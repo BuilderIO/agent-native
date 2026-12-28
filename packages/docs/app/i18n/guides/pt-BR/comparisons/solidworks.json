@@ -791,6 +791,22 @@
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
       "t": "No SolidCraft, criamos padrões retangulares e circulares e usamos o Mirror."
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Três rodadas em um Mac · 28 de dezembro de 2026"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "SolidCraft e FreeCAD em um Mac"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "9aef2f7eb590",
+      "t": "**Em um Mac, o SolidCraft reconstruiu uma peça e abriu um desenho antes do FreeCAD.** Os dois levaram pouco mais de seis segundos para terminar de abrir uma montagem. O modelo do SolidCraft estava na tela em cerca de um segundo, bem antes de a mensagem “Opened” parar de mudar. O SOLIDWORKS não estava neste teste."
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "bbdab67db631",
+      "t": "28 de dezembro de 2026 · O teste usou o app do SolidCraft para Mac do fabricante, 0.76.0, e o FreeCAD 26.3.0 para Mac. “Get” instala a edição web do SolidCraft, que este teste não cobriu. Os dois rodaram em um Mac mini com chip M4, 16 GB de memória e macOS 26.7. O modelo era a nossa própria placa com 1.200 furos. As três tarefas foram reconstruí-la depois de mudar a largura de 80 para 60 mm, abrir a montagem e abrir o desenho. A ordem mudou entre as rodadas e vale o tempo do meio de três. O cronômetro da reconstrução começava na primeira tecla. Cada tarefa terminava na última mudança na tela, incluindo a mensagem do próprio app de que tinha terminado. Na montagem, foi a mensagem “Opened” do SolidCraft, aos 6,45 segundos, embora o modelo estivesse na tela em cerca de um segundo. O tempo de reconstrução do SolidCraft inclui a barra de progresso. Esses resultados valem para um único modelo e não são combinados com o teste no Windows."
     }
   }
 }

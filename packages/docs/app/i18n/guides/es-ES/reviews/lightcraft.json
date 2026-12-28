@@ -137,8 +137,8 @@
       "t": "En LightCraft 0.23.0 para Mac, se abrieron nuestras fotos RAW de Canon. Comparamos fotos y oscurecimos un cielo en Lightroom 10.1 y LightCraft 0.23.0 para Mac. Colocamos el degradado por separado en cada aplicación, así que las dos imágenes cubren zonas ligeramente distintas. Comprobamos las valoraciones y las marcas en Lightroom y LightCraft 0.22.0 para Mac. Probamos Cielo y Sujeto en la edición web de LightCraft. Allí dibujamos un degradado sobre el cielo de una foto de un lago y ajustamos Exposición a +2.34. En un JPEG de la aurora boreal, ajustamos Reducción de ruido a 58."
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "Para la valoración por estrellas, exportamos un JPEG desde LightCraft 0.22.0 para Mac con Metadatos configurado en Todo. Las cinco estrellas aparecían en sus datos EXIF y XMP. No encontramos la marca Pick en ninguno de los dos, y no hemos abierto ese JPEG en Lightroom. "
+      "h": "9e162408dece",
+      "t": "En un Mac, instalamos LightCraft 0.23.0 a través de Get en Agent-Native Desktop 0.2.2508. Comprobamos el mensaje tras añadir una ubicación desde un archivo GPX, sin comprobar las coordenadas en una foto exportada.\n\nPara la valoración por estrellas, exportamos un JPEG desde LightCraft 0.22.0 para Mac con Metadatos configurado en Todo. Las cinco estrellas aparecían en sus datos EXIF y XMP. No encontramos la marca Pick en ninguno de los dos, y no hemos abierto ese JPEG en Lightroom. "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Copia de seguridad de la biblioteca"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "¿Puede LightCraft añadir una ubicación a partir de una ruta GPS?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "En LightCraft, elige Photo → Metadata → Auto-Tag from Tracklog y abre un archivo GPX. Ajusta la zona horaria para que coincida con la de tu cámara y elige Add Locations. Con UTC seleccionado, LightCraft informó de que había etiquetado nuestra única foto a partir de una ruta."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "Cómo comprobamos el etiquetado de ubicación"
     }
   }
 }

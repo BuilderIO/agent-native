@@ -113,8 +113,8 @@
       "t": "其他功能信息来自 CADCraft 的文档和公开代码。对于 DWG、剖面线、打印样式、3D 建模、图纸布局和 DXF，我们查阅了 Agent-Native 版本 0.21.0 的源代码。"
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "我们还查阅了 0.22.1 版的文档和代码，包括桌面应用中的 DWG、CSV 链接和关联图纸功能。AutoCAD 相关信息来自 Autodesk 的文档。"
+      "h": "31afd1f2e33e",
+      "t": "在装有 Agent-Native Desktop 0.2.2508 的 Mac 上，我们通过 Get 安装了 CADCraft，创建了一个两列表格，并在 Mac 文件选择器中选择了一个 CSV 文件。我们还查阅了 0.22.1 版的文档和代码，包括桌面应用中的 DWG、CSV 链接和关联图纸功能。AutoCAD 相关信息来自 Autodesk 的文档。"
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -393,8 +393,8 @@
       "t": "输入时无法预览最终的制表位、缩进或列位置。"
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "905298aeb971",
-      "t": "我们可以在此处安装的版本中创建表格，但 Data Link 不允许我们选择 CSV 文件。独立的桌面版只能链接 CSV 文件。无法链接 Excel 单元格区域，也无法将更改写回文件。"
+      "h": "2fc91d6b4f6e",
+      "t": "在 CADCraft 中，选中表格边框并选择 Insert → Data Link。选择一个 CSV 文件后，表格中填入了姓名和城市。我们没有检查后续对文件的更改是否会同步过去。无法链接 Excel 单元格区域，也无法将更改写回文件。"
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

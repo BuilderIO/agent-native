@@ -137,8 +137,8 @@
       "t": "No LightCraft 0.23.0 para Mac, nossas fotos RAW da Canon abriram. Comparamos fotos e escurecemos o céu no Lightroom 10.1 e no LightCraft 0.23.0 para Mac. Posicionamos o gradiente separadamente em cada aplicativo, então as duas imagens cobrem áreas um pouco diferentes. Verificamos as classificações e sinalizações no Lightroom e no LightCraft 0.22.0 para Mac. Testamos Sky e Subject na versão web do LightCraft. Nela, desenhamos um gradiente sobre o céu em uma foto de um lago e definimos Exposure como +2.34. Em um JPEG da aurora boreal, definimos Noise Reduction como 58."
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "Para a classificação por estrelas, exportamos um JPEG do LightCraft 0.22.0 para Mac com Metadata definido como All. As cinco estrelas estavam nos metadados EXIF e XMP. Não encontramos a sinalização Pick em nenhum deles e não abrimos esse JPEG no Lightroom. "
+      "h": "9e162408dece",
+      "t": "Em um Mac, instalamos o LightCraft 0.23.0 pelo Get no Agent-Native Desktop 0.2.2508. Conferimos a mensagem após adicionar uma localização a partir de um arquivo GPX, sem verificar as coordenadas em uma foto exportada.\n\nPara a classificação por estrelas, exportamos um JPEG do LightCraft 0.22.0 para Mac com Metadata definido como All. As cinco estrelas estavam nos metadados EXIF e XMP. Não encontramos a sinalização Pick em nenhum deles e não abrimos esse JPEG no Lightroom. "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Backup da biblioteca"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "O LightCraft consegue adicionar uma localização a partir de uma trilha GPS?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "No LightCraft, escolha Photo → Metadata → Auto-Tag from Tracklog e abra um arquivo GPX. Defina o fuso horário para corresponder ao da sua câmera e escolha Add Locations. Com UTC selecionado, o LightCraft informou que marcou nossa única foto a partir de uma trilha."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "Como verificamos a marcação de localização"
     }
   }
 }

@@ -61,8 +61,8 @@
       "t": "**Vérifiez le nombre de colonnes avant de modifier un tableau.** La modification d’une cellule suivie de l’enregistrement a effacé du texte dans une ligne comportant plus de cellules que d’en-têtes. En revanche, modifier le paragraphe juste en dessous n’a pas touché au texte supplémentaire."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "efed97a30528",
-      "t": "**Vous devrez peut-être exécuter Tout remplacer deux fois.** Typora a trouvé 5 149 correspondances mais en a laissé 118 inchangées jusqu’au second passage. Zettlr les a toutes changées en une fois."
+      "h": "98093d79ba96",
+      "t": "**Tout remplacer s’arrête en cours de route dans un très gros fichier.** Sur un fichier contenant 5 881 correspondances, Typora en a modifié 5 001 et en a laissé 880, trois fois de suite, et un second essai n’a rien changé. Zettlr a modifié les 5 881 en une fois."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",

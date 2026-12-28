@@ -791,6 +791,22 @@
     "cmp:solidworks:row:patterns-mirrors.note": {
       "h": "08c000558fd6",
       "t": "Dans SolidCraft, nous avons créé des répétitions rectangulaires et circulaires et utilisé Miroir."
+    },
+    "cmp:solidworks:add[0].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Trois tours sur un Mac · 28 décembre 2026"
+    },
+    "cmp:solidworks:add[0].metric": {
+      "h": "59480770d05a",
+      "t": "SolidCraft et FreeCAD sur un Mac"
+    },
+    "cmp:solidworks:add[0].summary": {
+      "h": "9aef2f7eb590",
+      "t": "**Sur un Mac, SolidCraft a reconstruit une pièce et ouvert un dessin plus tôt que FreeCAD.** Les deux ont mis un peu plus de six secondes à finir d’ouvrir un assemblage. Le modèle de SolidCraft était à l’écran au bout d’environ une seconde, bien avant que son message « Opened » cesse de changer. SOLIDWORKS ne faisait pas partie de ce test."
+    },
+    "cmp:solidworks:add[0].method": {
+      "h": "bbdab67db631",
+      "t": "28 décembre 2026 · Le test a utilisé l’app Mac SolidCraft 0.76.0 de l’éditeur et FreeCAD 26.3.0 pour Mac. « Get » installe l’édition web de SolidCraft, que ce test ne couvre pas. Les deux ont tourné sur un Mac mini avec puce M4, 16 Go de mémoire et macOS 26.7. Le modèle était notre propre plaque à 1 200 trous. Les trois tâches : la reconstruire après avoir changé sa largeur de 80 à 60 mm, ouvrir son assemblage et ouvrir son dessin. L’ordre changeait d’un tour à l’autre et le temps du milieu sur trois compte. Le chronomètre de la reconstruction partait à la première frappe. Chaque tâche s’arrêtait au dernier changement à l’écran, y compris le message de l’app annonçant qu’elle avait fini. Pour l’assemblage, c’était le message « Opened » de SolidCraft, à 6,45 secondes, alors que le modèle était à l’écran au bout d’environ une seconde. Le temps de reconstruction de SolidCraft inclut sa barre de progression. Ces résultats portent sur un seul modèle et ne sont pas combinés avec le test Windows."
     }
   }
 }

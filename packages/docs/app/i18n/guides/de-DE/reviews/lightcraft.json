@@ -137,8 +137,8 @@
       "t": "In LightCraft 0.23.0 für Mac ließen sich unsere Canon-RAW-Fotos öffnen. Wir haben Fotos verglichen und in Lightroom 10.1 sowie LightCraft 0.23.0 für Mac einen Himmel abgedunkelt. Den Verlauf haben wir in jeder App separat platziert, daher decken die beiden Bilder leicht unterschiedliche Bereiche ab. Bewertungen und Markierungen haben wir in Lightroom und LightCraft 0.22.0 für Mac geprüft. In der Web-Version von LightCraft haben wir Sky und Subject ausprobiert. Dort haben wir auf einem Seefoto einen Verlauf über den Himmel gezogen und Exposure auf +2.34 gesetzt. Bei einem JPEG der Nordlichter haben wir Noise Reduction auf 58 gesetzt."
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "Für die Sternebewertung haben wir in LightCraft 0.22.0 für Mac ein JPEG mit Metadata auf All exportiert. Die fünf Sterne waren in den EXIF- und XMP-Daten enthalten. Die Pick-Markierung konnten wir in keiner der beiden Datenarten finden, und wir haben das JPEG nicht in Lightroom geöffnet. "
+      "h": "9e162408dece",
+      "t": "Auf einem Mac installierten wir LightCraft 0.23.0 über Get in Agent-Native Desktop 0.2.2508. Wir prüften die Meldung nach dem Hinzufügen eines Standorts aus einer GPX-Datei, ohne die Koordinaten in einem exportierten Foto zu überprüfen.\n\nFür die Sternebewertung haben wir in LightCraft 0.22.0 für Mac ein JPEG mit Metadata auf All exportiert. Die fünf Sterne waren in den EXIF- und XMP-Daten enthalten. Die Pick-Markierung konnten wir in keiner der beiden Datenarten finden, und wir haben das JPEG nicht in Lightroom geöffnet. "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "Bibliothekssicherung"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "Kann LightCraft einen Standort aus einem GPS-Track hinzufügen?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "Wählen Sie in LightCraft Photo → Metadata → Auto-Tag from Tracklog und öffnen Sie eine GPX-Datei. Stellen Sie die Zeitzone passend zu Ihrer Kamera ein und wählen Sie Add Locations. Mit ausgewähltem UTC meldete LightCraft, dass es unser eines Foto anhand eines Tracks getaggt hat."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "Wie wir das Standort-Tagging geprüft haben"
     }
   }
 }

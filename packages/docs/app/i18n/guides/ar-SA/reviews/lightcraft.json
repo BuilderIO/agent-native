@@ -137,8 +137,8 @@
       "t": "في LightCraft 0.23.0 لنظام Mac، فُتحت صور RAW من Canon. قارنّا الصور وغمّقنا السماء في Lightroom 10.1 وLightCraft 0.23.0 لنظام Mac. وضعنا التدرج بشكل منفصل في كل تطبيق، لذا تغطي الصورتان مساحتين مختلفتين قليلًا. تحقّقنا من التقييمات والعلامات في Lightroom وLightCraft 0.22.0 لنظام Mac. جرّبنا Sky وSubject في إصدار الويب من LightCraft. ورسمنا هناك تدرجًا فوق السماء في صورة لبحيرة وضبطنا Exposure على +2.34. وفي صورة JPEG للشفق القطبي، ضبطنا Noise Reduction على 58."
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "بالنسبة إلى التقييم بالنجوم، صدّرنا صورة JPEG من LightCraft 0.22.0 لنظام Mac مع ضبط Metadata على All. ظهرت النجوم الخمس في EXIF وXMP. لم نعثر على علامة Pick في أي منهما، ولم نفتح صورة JPEG هذه في Lightroom. "
+      "h": "9e162408dece",
+      "t": "على Mac، ثبّتنا LightCraft 0.23.0 عبر Get في Agent-Native Desktop 0.2.2508. وتحققنا من الرسالة بعد إضافة موقع من ملف GPX، دون التحقق من الإحداثيات في صورة مُصدّرة.\n\nبالنسبة إلى التقييم بالنجوم، صدّرنا صورة JPEG من LightCraft 0.22.0 لنظام Mac مع ضبط Metadata على All. ظهرت النجوم الخمس في EXIF وXMP. لم نعثر على علامة Pick في أي منهما، ولم نفتح صورة JPEG هذه في Lightroom. "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "النسخة الاحتياطية للمكتبة"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "هل يستطيع LightCraft إضافة موقع من مسار GPS؟"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "في LightCraft، اختر Photo → Metadata → Auto-Tag from Tracklog وافتح ملف GPX. اضبط المنطقة الزمنية لتتطابق مع الكاميرا واختر Add Locations. ومع اختيار UTC، أفاد LightCraft بأنه أضاف الوسم إلى صورتنا الوحيدة من مسار واحد."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "كيف تحققنا من وسم المواقع"
     }
   }
 }

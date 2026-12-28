@@ -92,6 +92,62 @@ export const solidworksTrial: Trial = {
   ],
 };
 
+// A separate Mac test without SOLIDWORKS, so its times don’t set any grade.
+export const solidworksMacTrial: Trial = {
+  platform: "mac",
+  metric: "SolidCraft and FreeCAD on a Mac",
+  scope: "Three rounds on one Mac · December 28, 2026",
+  summary:
+    "**On a Mac, SolidCraft rebuilt a part and opened a drawing sooner than FreeCAD.** Both took a little over six seconds to finish opening an assembly. SolidCraft’s model was on screen after about a second, well before its “Opened” message stopped changing. SOLIDWORKS wasn’t in this test.",
+  method:
+    "December 28, 2026 · The test used the maker’s SolidCraft Mac app, 0.76.0, and FreeCAD 26.3.0 for Mac. Get installs SolidCraft’s web edition, which this test didn’t cover. Both ran on one Mac mini with an M4 chip, 16 GB of memory and macOS 26.7. The model was our own plate with 1,200 holes. The three jobs were rebuilding it after changing its width from 80 to 60 mm, opening its assembly and opening its drawing. The order changed between rounds and the middle time of three counts. The rebuild clock started at the first key press. Each job ended at the last change on screen, including an app’s own message that it had finished. For the assembly that was SolidCraft’s “Opened” message, at 6.45 seconds, although the model was on screen after about a second. SolidCraft’s rebuild time includes its progress bar. These results cover one model only and aren’t combined with the Windows test.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/cad-native-mac/README.md",
+  images: [],
+  runs: [
+    {
+      app: "SolidCraft",
+      tasks: [
+        {
+          task: "Rebuild a part after changing its width",
+          ms: [3187.4, 3193.8, 3184.6],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Open an assembly",
+          ms: [6447.9, 6461.5, 6445.4],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Open a drawing",
+          ms: [6762.6, 6799.7, 6733.9],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "FreeCAD",
+      tasks: [
+        {
+          task: "Rebuild a part after changing its width",
+          ms: [6600.6, 6596.5, 6624.3],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Open an assembly",
+          ms: [6332.4, 6346.5, 6348.4],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Open a drawing",
+          ms: [18723.2, 18544.0, 18617.8],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
+};
+
 export const solidworksPerformance = {
   summary,
   method,

@@ -113,8 +113,8 @@
       "t": "Weitere Angaben zu Funktionen stammen aus der Dokumentation und dem öffentlichen Code von CADCraft. Für DWG, Schraffuren, Plotstile, 3D-Modellierung, Blattlayouts und DXF haben wir die Quellen der Agent-Native-Version 0.21.0 gelesen."
     },
     "rev:cadcraft:method[2][0]": {
-      "h": "c9a3cf964cd7",
-      "t": "Wir haben außerdem die Dokumentation und den Code von 0.22.1 verwendet, darunter die Desktop-App für DWG, CSV-Verknüpfungen und verknüpfte Zeichnungen. Für AutoCAD haben wir die Dokumentation von Autodesk herangezogen."
+      "h": "31afd1f2e33e",
+      "t": "Auf einem Mac mit Agent-Native Desktop 0.2.2508 installierten wir CADCraft über Get, erstellten eine zweispaltige Tabelle und wählten eine CSV in der Mac-Dateiauswahl aus. Wir haben außerdem die Dokumentation und den Code von 0.22.1 verwendet, darunter die Desktop-App für DWG, CSV-Verknüpfungen und verknüpfte Zeichnungen. Für AutoCAD haben wir die Dokumentation von Autodesk herangezogen."
     },
     "rev:cadcraft:method[3][0]": {
       "h": "16dda4ea5753",
@@ -393,8 +393,8 @@
       "t": "Während der Eingabe können Sie die endgültige Position von Tabulatoren, Einzügen oder Spalten nicht in der Vorschau sehen."
     },
     "rev:cadcraft:note:linked-tables": {
-      "h": "905298aeb971",
-      "t": "In der Version, die Sie hier installieren, konnten wir eine Tabelle erstellen, aber Data Link ließ uns keine CSV-Datei auswählen. Die separate Desktop-App verknüpft nur CSV-Dateien. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
+      "h": "2fc91d6b4f6e",
+      "t": "Wählen Sie in CADCraft den Tabellenrahmen aus und wählen Sie Insert → Data Link. Durch die Auswahl einer CSV wurde unsere Tabelle mit Namen und Städten gefüllt. Wir haben nicht geprüft, ob spätere Änderungen an der Datei übernommen wurden. Sie können weder einen Zellbereich aus Excel verknüpfen noch Änderungen zurückschreiben."
     },
     "rev:cadcraft:note:plot-styles": {
       "h": "df859cc949b7",

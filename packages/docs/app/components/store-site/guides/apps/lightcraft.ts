@@ -140,7 +140,7 @@ export const lightcraft: AppGuide = {
       "In LightCraft 0.23.0 for Mac, our Canon RAW photos opened. We compared photos and darkened a sky in Lightroom 10.1 and LightCraft 0.23.0 for Mac. We placed the gradient separately in each app, so the two pictures cover slightly different areas. We checked ratings and flags in Lightroom and LightCraft 0.22.0 for Mac. We tried Sky and Subject in LightCraft’s web edition. There we drew a gradient over the sky on a lake photo and set Exposure to +2.34. On a JPEG of the northern lights, we set Noise Reduction to 58.",
     ],
     [
-      "For the star rating, we exported a JPEG from LightCraft 0.22.0 for Mac with Metadata set to All. The five stars were in its EXIF and XMP. We couldn’t find the Pick flag in either, and we haven’t opened that JPEG in Lightroom. ",
+      "On a Mac, we installed LightCraft 0.23.0 through Get in Agent-Native Desktop 0.2.2508. We checked the message after adding a location from a GPX file, without checking the coordinates in an exported photo.\n\nFor the star rating, we exported a JPEG from LightCraft 0.22.0 for Mac with Metadata set to All. The five stars were in its EXIF and XMP. We couldn’t find the Pick flag in either, and we haven’t opened that JPEG in Lightroom. ",
       {
         text: "How we checked the JPEG",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/README.md#keeping-a-rating-in-a-resized-jpeg",
@@ -398,6 +398,12 @@ export const lightcraft: AppGuide = {
       "**Use the Mac app to import a Lightroom Classic catalog.**\n\nThe side-by-side sunrise comparison shows the Mac app. The library backup message comes from the web app.",
       "Download LightCraft’s desktop app",
       "https://github.com/storytold/lightcraft/releases/latest",
+    ],
+    [
+      "Can LightCraft add a location from a GPS track?",
+      "In LightCraft, choose Photo → Metadata → Auto-Tag from Tracklog and open a GPX file. Set the time zone to match your camera and choose Add Locations. With UTC selected, LightCraft reported that it tagged our one photo from one track.",
+      "How we checked location tagging",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/README.md#adding-a-location-in-lightcraft",
     ],
   ],
   reports: [

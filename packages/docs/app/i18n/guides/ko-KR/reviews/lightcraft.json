@@ -137,8 +137,8 @@
       "t": "Mac용 LightCraft 0.23.0에서 Canon RAW 사진이 열렸습니다. Lightroom 10.1과 Mac용 LightCraft 0.23.0에서 사진을 비교하고 하늘을 어둡게 했습니다. 각 앱에서 그라데이션을 따로 적용해 두 사진의 편집 영역은 약간 다릅니다. Lightroom과 Mac용 LightCraft 0.22.0에서 별점과 플래그를 확인했습니다. LightCraft 웹 버전에서는 Sky와 Subject를 사용해 봤습니다. 호수 사진의 하늘에 그라데이션을 그리고 Exposure를 +2.34로 설정했습니다. 오로라 JPEG에서는 Noise Reduction을 58로 설정했습니다."
     },
     "rev:lightcraft:method[4][0]": {
-      "h": "5c54986fb86f",
-      "t": "별점을 확인하기 위해 Mac용 LightCraft 0.22.0에서 Metadata를 All로 설정해 JPEG를 내보냈습니다. 별 5개가 EXIF와 XMP에 기록되어 있었습니다. 두 항목 어디에서도 Pick 플래그를 찾지 못했고, 해당 JPEG를 Lightroom에서 열어 보지는 않았습니다. "
+      "h": "9e162408dece",
+      "t": "Mac에서 Agent-Native Desktop 0.2.2508의 Get을 통해 LightCraft 0.23.0을 설치했습니다. GPX 파일에서 위치를 추가한 뒤 표시된 메시지는 확인했지만, 내보낸 사진의 좌표는 확인하지 않았습니다.\n\n별점을 확인하기 위해 Mac용 LightCraft 0.22.0에서 Metadata를 All로 설정해 JPEG를 내보냈습니다. 별 5개가 EXIF와 XMP에 기록되어 있었습니다. 두 항목 어디에서도 Pick 플래그를 찾지 못했고, 해당 JPEG를 Lightroom에서 열어 보지는 않았습니다. "
     },
     "rev:lightcraft:method[4][1]": {
       "h": "6a91b2367555",
@@ -867,6 +867,18 @@
     "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
       "h": "4ce2a4a515e5",
       "t": "라이브러리 백업"
+    },
+    "rev:lightcraft:qa[6][0]": {
+      "h": "0ad919d40b0a",
+      "t": "LightCraft에서 GPS 트랙으로 위치를 추가할 수 있나요?"
+    },
+    "rev:lightcraft:qa[6][1]": {
+      "h": "211fd3b82c06",
+      "t": "LightCraft에서 Photo → Metadata → Auto-Tag from Tracklog를 선택하고 GPX 파일을 엽니다. 카메라에 맞게 시간대를 설정하고 Add Locations를 선택합니다. UTC를 선택하자 LightCraft는 트랙 하나에서 사진 한 장에 태그를 지정했다고 표시했습니다."
+    },
+    "rev:lightcraft:qa[6][2]": {
+      "h": "9cd6db540c83",
+      "t": "위치 태그 지정 확인 방법"
     }
   }
 }
