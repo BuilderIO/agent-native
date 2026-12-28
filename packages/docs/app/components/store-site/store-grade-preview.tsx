@@ -37,6 +37,7 @@ import {
   columnTextKeys,
   gradeTextCopy,
   gradeSampleLabel,
+  localizedFileSample,
   feedbackSample,
 } from "./store-grade-labels";
 import type { GradedProduct } from "./store-grade-table";
@@ -1074,7 +1075,15 @@ function CompatibilityPanel({
     return <p className={line}>{compatibility.instead + "."}</p>;
   }
   if (compatibility?.separate) {
-    return <p className={line}>{compatibility.note}</p>;
+    return (
+      <p className={line}>
+        {english
+          ? compatibility.note
+          : localizedFileSample(compatibility, t) +
+            " · " +
+            t("grades.separateFileTest")}
+      </p>
+    );
   }
   if (compatibility?.total) {
     const vars = {

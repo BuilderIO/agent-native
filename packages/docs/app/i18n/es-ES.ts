@@ -4817,16 +4817,23 @@ const esES = {
     otherFilesCount:
       "{{passed}} de {{total}} archivos distintos · Solo apertura",
     fileCount: "{{passed}} de {{total}} archivos",
-    saveProjectCount: "{{passed}} de {{total}} proyectos, solo fidelidad de guardado",
-    openFormatCount: "{{passed}} de {{total}} · solo apertura de archivos {{format}}",
-    otherFormatCount: "{{passed}} de {{total}} archivos {{format}} distintos, solo apertura",
+    saveProjectCount:
+      "{{passed}} de {{total}} proyectos, solo fidelidad de guardado",
+    openFormatCount:
+      "{{passed}} de {{total}} · solo apertura de archivos {{format}}",
+    otherFormatCount:
+      "{{passed}} de {{total}} archivos {{format}} distintos, solo apertura",
     themeColorCount: "{{passed}} de {{total}} temas, solo colores guardados",
     chatJsonCount: "{{passed}} de {{total}} chats, solo importación JSON",
-    blankLineCount: "{{passed}} de {{total}} proyectos, solo guardado exacto de líneas en blanco",
-    skillFileCount: "{{passed}} de {{total}} archivos de habilidades, solo apertura",
+    blankLineCount:
+      "{{passed}} de {{total}} proyectos, solo guardado exacto de líneas en blanco",
+    skillFileCount:
+      "{{passed}} de {{total}} archivos de habilidades, solo apertura",
     markdownTextCount: "{{passed}} de {{total}} archivos Markdown, solo texto",
-    markdownIndexCount: "{{passed}} de {{total}} archivos Markdown, solo indexación",
-    separateFileTest: "Esta prueba separada no cuenta para la nota general ni para las clasificaciones.",
+    markdownIndexCount:
+      "{{passed}} de {{total}} archivos Markdown, solo indexación",
+    separateFileTest:
+      "Esta prueba separada no cuenta para la nota general ni para las clasificaciones.",
     quickTake: "Resumen rápido",
     bookmarkCount: "{{passed}} de {{total}} marcadores",
     notYetGraded: "Aún sin nota",

@@ -4680,7 +4680,8 @@ const hiIN = {
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
     saveProjectCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सेव सटीकता",
     openFormatCount: "{{total}} में से {{passed}} · केवल {{format}} फ़ाइलें खोलना",
-    otherFormatCount: "{{total}} में से {{passed}} अलग-अलग {{format}} फ़ाइलें, केवल खोलना",
+    otherFormatCount:
+      "{{total}} में से {{passed}} अलग-अलग {{format}} फ़ाइलें, केवल खोलना",
     themeColorCount: "{{total}} में से {{passed}} थीम, केवल सेव किए गए रंग",
     chatJsonCount: "{{total}} में से {{passed}} चैट, केवल JSON इम्पोर्ट",
     blankLineCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सटीक खाली-पंक्ति सेव",

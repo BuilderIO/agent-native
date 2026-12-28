@@ -4832,15 +4832,20 @@ const deDE = {
     otherFilesCount: "{{passed}} von {{total}} anderen Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
     saveProjectCount: "{{passed}} von {{total}} Projekten, nur Speichertreue",
-    openFormatCount: "{{passed}} von {{total}} · nur Öffnen von {{format}}-Dateien",
-    otherFormatCount: "{{passed}} von {{total}} anderen {{format}}-Dateien, nur Öffnen",
+    openFormatCount:
+      "{{passed}} von {{total}} · nur Öffnen von {{format}}-Dateien",
+    otherFormatCount:
+      "{{passed}} von {{total}} anderen {{format}}-Dateien, nur Öffnen",
     themeColorCount: "{{passed}} von {{total}} Themes, nur gespeicherte Farben",
     chatJsonCount: "{{passed}} von {{total}} Chats, nur JSON-Import",
-    blankLineCount: "{{passed}} von {{total}} Projekten, nur exaktes Speichern von Leerzeilen",
+    blankLineCount:
+      "{{passed}} von {{total}} Projekten, nur exaktes Speichern von Leerzeilen",
     skillFileCount: "{{passed}} von {{total}} Skill-Dateien, nur Öffnen",
     markdownTextCount: "{{passed}} von {{total}} Markdown-Dateien, nur Text",
-    markdownIndexCount: "{{passed}} von {{total}} Markdown-Dateien, nur Indexierung",
-    separateFileTest: "Dieser separate Test fließt nicht in die Gesamtnote oder die Ranglisten ein.",
+    markdownIndexCount:
+      "{{passed}} von {{total}} Markdown-Dateien, nur Indexierung",
+    separateFileTest:
+      "Dieser separate Test fließt nicht in die Gesamtnote oder die Ranglisten ein.",
     quickTake: "Kurzfazit",
     bookmarkCount: "{{passed}} von {{total}} Lesezeichen",
     notYetGraded: "Noch nicht bewertet",

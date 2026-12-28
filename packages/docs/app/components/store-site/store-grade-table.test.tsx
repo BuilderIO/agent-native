@@ -15,6 +15,7 @@ import {
   pageOrders,
 } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
+import { DOCS_LOCALES } from "../docs-locale";
 import { methodologyMarkdown } from "./benchmark-methodology";
 import {
   alternativesGuide,
@@ -29,6 +30,7 @@ import { EvenIcon } from "./store-even-icon";
 import { separateTests } from "./store-fieldwork";
 import { fileGrade, guideScore } from "./store-file-results";
 import { display, letterGrade } from "./store-grade";
+import { localizedFileSample } from "./store-grade-labels";
 import { gradePanels, PreviewGrades } from "./store-grade-preview";
 import type { GradeReasons } from "./store-grade-reasons";
 import { appGrades, GradeTable, originalGrades } from "./store-grade-table";
@@ -2342,5 +2344,73 @@ it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
       assert.isDefined(result);
       expect(fileSample(result)).toBe("20 of 20 bookmarks");
     }
+  }
+});
+
+it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
+  "keeps the localized save scope in the compatibility cell, preview and panel in %s",
+  async (locale) => {
+    const guide = alternatives.find((g) => g.slug === "vs-code");
+    assert(guide);
+    const scores = guideScores(guide);
+    const app = guide.apps.find((a) => a.name === "Zed");
+    assert(app);
+    const row = scores.rows.find((r) => r.id === app.id);
+    assert(row);
+    const product = appGrades(
+      app,
+      app.name,
+      row,
+      scores.fieldwork,
+      "reports-zed",
+    );
+    const products = [product];
+    const messages = await loadDocsMessages(locale);
+    assert(messages);
+    const expected = messages.grades.saveProjectCount
+      .replace("{{passed}}", "9")
+      .replace("{{total}}", "10");
+    const panel = gradePanels({ product, products }).find(
+      (p) => p.label === "Compatibility",
+    )?.panel;
+    const view = testingRender(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={locale}
+        initialMessages={messages}
+      >
+        <GradeTable products={products} />
+        <PreviewGrades product={product} products={products} />
+        <section>{panel}</section>
+      </AgentNativeI18nProvider>,
+    );
+    expect(
+      view.getAllByText(expected).filter((el) => el.closest(".sr-only")),
+    ).toHaveLength(2);
+    expect(view.container.querySelector("section")?.textContent).toContain(
+      expected,
+    );
+    expect(view.container.textContent).toContain(
+      messages.grades.separateFileTest,
+    );
+    expect(view.container.textContent).not.toContain("save fidelity only");
+  },
+);
+
+it("selects the translation for each specific file test", () => {
+  for (const [slug, app, key] of [
+    ["warp", "iTerm2", "themeColorCount"],
+    ["chatgpt", "Open WebUI", "chatJsonCount"],
+    ["chatgpt", "Gemini", "markdownTextCount"],
+    ["chatgpt", "Jan", "markdownIndexCount"],
+    ["manus", "OpenClaw", "skillFileCount"],
+    ["claude-code", "Codex CLI", "blankLineCount"],
+    ["lucidchart", "drawDB", "openFormatCount"],
+    ["photoshop", "GIMP", "otherFilesCount"],
+    ["figma", "Agent-Native Design", "openingCount"],
+  ] as const) {
+    const result = fileGrade(slug, app);
+    assert(result);
+    expect(localizedFileSample(result, (key) => key)).toBe("grades." + key);
   }
 });
