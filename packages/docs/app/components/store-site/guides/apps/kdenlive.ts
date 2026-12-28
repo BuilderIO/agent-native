@@ -160,7 +160,7 @@ export const kdenlive: AppGuide = {
       "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. We haven’t spent long days editing in Kdenlive. We’ve opened finished short films, moved individual cuts and seen the color wheels and scopes, the captions track and finished timelines on a Mac.",
     ],
     [
-      "On a Mac, we turned on Object Mask but didn’t verify a finished cutout. We haven’t tried speech captions, multicam or backups. We planned 20 different timelines using public video clips and built them with a script.",
+      "We turned on Object Mask in Kdenlive 26.12.0 on a Mac. The model installer stopped at “opencv-python required”. Retrying didn’t finish setup. We haven’t tried speech captions, multicam or backups. We planned 20 different timelines using public video clips and built them with a script.",
     ],
     [
       "In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12. They aren’t projects downloaded from other people.",
@@ -335,7 +335,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a tool called Object Mask.** Click the person or draw a box around them to select the area to mask. On our Mac, Kdenlive 26.12.0’s installer stopped at “opencv-python required”. Retrying didn’t finish setup, so we couldn’t test the cutout.",
+            "**Yes, with a tool called Object Mask.** Click the person or draw a box around them to select the area to mask.",
           ],
         },
         {
@@ -345,7 +345,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**The catch is the setup.** Object Mask needs Python 3 and an object detection model.",
+            "**Install Python 3 and an object detection model first.** We couldn’t finish setting up Object Mask on a Mac, so we haven’t seen a finished cutout.",
           ],
         },
         {
