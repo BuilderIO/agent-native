@@ -509,8 +509,8 @@
       "t": "菊草葉"
     },
     "orig:midjourney:perf.summary": {
-      "h": "ed718ef2f046",
-      "t": "相較於 16 GB Mac 上的 ComfyUI，Midjourney 完成三項圖片工作都快得多。"
+      "h": "c8745d2b4c1c",
+      "t": "在 16 GB 的 Mac 上，Midjourney 完成三項圖片工作都比 ComfyUI 或 InvokeAI 快得多。"
     },
     "orig:midjourney:perf.scope": {
       "h": "c7bbff7041ca",
@@ -521,8 +521,8 @@
       "t": "2026 年 12 月 27 日，我們計時了使用每月 Basic 方案的 Midjourney 網站（V7、Fast 模式、正方形、Standard、關閉個人化），以及在一台 16 GB 記憶體的 M4 Mac 上搭配 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在這台 Mac 上運算，Midjourney 則透過我們的網路連線在自家伺服器上執行。每項工作是一次產生四張圖片的要求，各執行三次。從送出要求計時到四張完成的圖片全部顯示且進度標記消失，排隊等待也算在內。ComfyUI 的圖片為 1024 × 1024。撰寫提示、選擇 Remix、塗遮罩與載入步驟都在開始計時前完成。兩款應用程式修改圖片局部的方式不同。Midjourney 用 Remix Strong 依新提示重做圖片，ComfyUI 則重畫我們塗過的區域。Midjourney 從畫面上第一次顯示已收到要求時開始計時，ComfyUI 從按下 Run 時開始。在 Midjourney 的一次修改中，最後一張圖片先出現在側邊縮圖列，之後我們才能看到四張原尺寸圖片，我們採用較早的那個時間點。"
     },
     "orig:midjourney:perf.limits": {
-      "h": "1a12ba2c6f6d",
-      "t": "這裡量的是時間，不是圖片品質或操作反應。換一台電腦，ComfyUI 的時間會不同。"
+      "h": "084c74bdb636",
+      "t": "這裡量的是時間，不是圖片品質或操作反應。換一台電腦，ComfyUI 的時間會不同。InvokeAI 7.0.1 在同一台 Mac（macOS 26.7）上用相同的模型檔案、提示詞、種子和設定做了同樣的三項工作。它使用 torch 2.7.1，ComfyUI 使用 torch 2.16.0。兩者沒有輪流進行：ComfyUI 先完成了全部回合。InvokeAI 從我們按下 Invoke 時開始計時。它劃分取樣步驟和重繪局部的方式不同，所以兩個應用程式產生的圖片不一樣。"
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -661,12 +661,12 @@
       "t": "Level1Techs，2025"
     },
     "cmp:midjourney:trial.summary": {
-      "h": "ed718ef2f046",
-      "t": "相較於 16 GB Mac 上的 ComfyUI，Midjourney 完成三項圖片工作都快得多。"
+      "h": "c8745d2b4c1c",
+      "t": "在 16 GB 的 Mac 上，Midjourney 完成三項圖片工作都比 ComfyUI 或 InvokeAI 快得多。"
     },
     "cmp:midjourney:trial.method": {
-      "h": "c1c28f6a92d8",
-      "t": "2026 年 12 月 27 日，我們計時了使用每月 Basic 方案的 Midjourney 網站（V7、Fast 模式、正方形、Standard、關閉個人化），以及在一台 16 GB 記憶體的 M4 Mac 上搭配 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在這台 Mac 上運算，Midjourney 則透過我們的網路連線在自家伺服器上執行。每項工作是一次產生四張圖片的要求，各執行三次。從送出要求計時到四張完成的圖片全部顯示且進度標記消失，排隊等待也算在內。ComfyUI 的圖片為 1024 × 1024。撰寫提示、選擇 Remix、塗遮罩與載入步驟都在開始計時前完成。兩款應用程式修改圖片局部的方式不同。Midjourney 用 Remix Strong 依新提示重做圖片，ComfyUI 則重畫我們塗過的區域。Midjourney 從畫面上第一次顯示已收到要求時開始計時，ComfyUI 從按下 Run 時開始。在 Midjourney 的一次修改中，最後一張圖片先出現在側邊縮圖列，之後我們才能看到四張原尺寸圖片，我們採用較早的那個時間點。"
+      "h": "8d1334921853",
+      "t": "2026 年 12 月 27 日，我們計時了使用每月 Basic 方案的 Midjourney 網站（V7、Fast 模式、正方形、Standard、關閉個人化），以及在一台 16 GB 記憶體的 M4 Mac 上搭配 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在這台 Mac 上運算，Midjourney 則透過我們的網路連線在自家伺服器上執行。每項工作是一次產生四張圖片的要求，各執行三次。從送出要求計時到四張完成的圖片全部顯示且進度標記消失，排隊等待也算在內。ComfyUI 的圖片為 1024 × 1024。撰寫提示、選擇 Remix、塗遮罩與載入步驟都在開始計時前完成。兩款應用程式修改圖片局部的方式不同。Midjourney 用 Remix Strong 依新提示重做圖片，ComfyUI 則重畫我們塗過的區域。Midjourney 從畫面上第一次顯示已收到要求時開始計時，ComfyUI 從按下 Run 時開始。在 Midjourney 的一次修改中，最後一張圖片先出現在側邊縮圖列，之後我們才能看到四張原尺寸圖片，我們採用較早的那個時間點。這裡量的是時間，不是圖片品質或操作反應。換一台電腦，ComfyUI 的時間會不同。InvokeAI 7.0.1 在同一台 Mac（macOS 26.7）上用相同的模型檔案、提示詞、種子和設定做了同樣的三項工作。它使用 torch 2.7.1，ComfyUI 使用 torch 2.16.0。兩者沒有輪流進行：ComfyUI 先完成了全部回合。InvokeAI 從我們按下 Invoke 時開始計時。它劃分取樣步驟和重繪局部的方式不同，所以兩個應用程式產生的圖片不一樣。"
     },
     "cmp:midjourney:qa[0][0]": {
       "h": "303b751dadc9",
@@ -763,14 +763,6 @@
     "gr:alternatives/midjourney:InvokeAI:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "未測試"
-    },
-    "cmp:midjourney:add[0].summary": {
-      "h": "b6f219792521",
-      "t": "**在 16 GB Mac 上，兩款應用程式每張圖片至少預留一分鐘。** InvokeAI 在啟動後第一張圖片稍快，編輯既有圖片兩者時間約同。"
-    },
-    "cmp:midjourney:add[0].method": {
-      "h": "0e0518b72fd7",
-      "t": "我們在 2026 年 12 月 25 日於同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上為 InvokeAI 7.0.1 與 ComfyUI 計時。ComfyUI 計時使用其製作團隊 2026 年 12 月 16 日的公開原始碼，自稱為 0.49.0 版，不是我們的 Get 按鈕安裝的修改副本。兩者使用相同模型檔案（Juggernaut XL v9）、相同提示、1024 x 1024 大小，每張新圖片 20 步。更改圖片兩者都用 12 步。我們直接將請求送到每款應用程式。InvokeAI 第一張圖片花 95 秒，接著四張約花 6½ 分鐘，ComfyUI 則花 6¾ 分鐘。更改圖片每款約花一分鐘。每款應用程式每項工作做三次，輪流進行，取中間時間。輪次之間沒有一項工作差超過 2%。每款應用程式每項工作得零點一秒寬限，不扣分。這些計時衡量圖片生成與編輯，不是控制項回應速度。第一張圖片從請求計時，直到完成圖片寫入磁碟，包含載入模型。開啟應用程式不計時。再多四張圖片指連續四張新圖片，直到最後一個檔案完成。更改圖片指同一張圖片的一個新版本，直到檔案完成。更改圖片在兩款軟體中使用相同輸入圖片。兩款軟體的圖片並不相同，儘管設定相同。我們沒有評級圖片外觀好壞。InvokeAI 工作時總會畫小預覽，所以我們在 ComfyUI 中開啟了相同類型的預覽。每次開始前我們完整讀取一次模型檔案，所以兩款軟體都沒有因對方先用過而受益。每張圖片都得到新種子，所以兩款軟體都不能重用先前的圖片。提示相同，我們保留了每款應用程式自己重用先前步驟的方式開啟。ComfyUI 的記錄顯示它重用了已讀過的提示。InvokeAI 的記錄沒有說明它是否這樣做。測試期間 InvokeAI 視窗開啟，ComfyUI 則無視窗執行。我們沒有衡量那有多大影響。其餘保持每款應用程式自己的預設值。InvokeAI 以單一使用者模式執行，無帳號。我們是將 InvokeAI 與 ComfyUI 對比計時，而非直接與 Midjourney 對比。它的速度評分是把 InvokeAI 相對 ComfyUI 的結果套用到 ComfyUI 對比 Midjourney 的結果上得出的。這假設兩者在 Midjourney 的工作上差距相同，而我們並未實測。"
     }
   }
 }

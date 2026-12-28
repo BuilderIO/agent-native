@@ -304,13 +304,13 @@ export const t3: AppGuide = {
         {
           app: "Unfinished Conductor chats",
           cells: [
-            { status: "unknown", text: "Needs a Conductor sign-in to test" },
-            "We couldn’t confirm whether T3 Code can find a conversation you started in Conductor.",
+            { status: "partial", text: "Partly" },
+            "We imported one unfinished Codex chat. After we quit Conductor, we could continue it in T3 Code. The prompt, reply, model, folder and branch carried over. The running command, interrupted status and High effort setting didn’t. T3 Code showed Conductor’s hidden instructions as our own messages and used them for the chat title.",
           ],
         },
       ],
     },
-    body: "**Finish important conversations in Conductor before you switch.** If you import a Claude Code or Codex chat from your computer, send the agent any attachments again.",
+    body: "**Quit Conductor before you continue an imported Codex chat.** While Conductor was open, Codex wouldn’t accept our next message. If you import a Claude Code or Codex chat from your computer, send the agent any attachments again.",
     evidence: {
       label: "What T3 Code can import",
       href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/welcome-page.md",
@@ -325,7 +325,7 @@ export const t3: AppGuide = {
       "Conductor gets half credit for cloud jobs, which require at least a Pro plan.",
     ],
     [
-      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe used a free Conductor account only for the speed test.",
+      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",

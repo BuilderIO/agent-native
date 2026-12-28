@@ -1763,6 +1763,33 @@ export const mailKeyboardTriage: StudyClip = {
   alt: "Agent-Native Mail inbox on a fictional account where pressing j moves down the inbox by keyboard, pressing h opens the Remind me menu with next week highlighted, then pressing Escape closes the menu back to the inbox",
 };
 
+export const immichShareAlbum: StudyClip = {
+  src: "/store-preview/guides/immich/immich-share-an-album.mp4?v=63fe814f31",
+  poster:
+    "/store-preview/guides/immich/immich-share-an-album.webp?v=c7fbaf4e43",
+  width: 1280,
+  height: 800,
+  alt: "Self-hosted Immich 4.0.1 showing a fictional Coastal Lights album where opening Share and Options and scrolling through the create link form shows password, expiry, metadata, download and upload options, then canceling returns to the album without creating a link",
+};
+
+export const meetilyImportAudio: StudyClip = {
+  src: "/store-preview/guides/granola/meetily-import-audio.mp4?v=816e1f4cef",
+  poster:
+    "/store-preview/guides/granola/meetily-import-audio.webp?v=19b6c24b75",
+  width: 1280,
+  height: 800,
+  alt: "Meetily 0.5.1 desktop app importing a synthetic audio recording locally where the import dialog displays a timestamped transcript beginning The Cedar Workshop budget review, then returning to the Meetily home screen",
+};
+
+export const photocraftRemovingObjects: StudyClip = {
+  src: "/store-preview/guides/photocraft/photocraft-removing-objects.mp4?v=bba0eec531",
+  poster:
+    "/store-preview/guides/photocraft/photocraft-removing-objects.webp?v=401cb44146",
+  width: 1280,
+  height: 800,
+  alt: "PhotoCraft web editor with a synthetic sky photo where the Spot Healing Brush removes a small dark dust speck from the open sky, then undoing restores the original image with the speck",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",

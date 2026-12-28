@@ -696,6 +696,14 @@
     "alt:granola:app:meetily.rev.bad[4]": {
       "h": "dc13d852614a",
       "t": "**Die automatische Zusammenfassung erschien nicht immer.** Wir nahmen mit Meetily 0.5.1 auf einem Mac mehrmals eine zehnminütige Testbesprechung auf. Laut Protokoll waren zwei Zusammenfassungen etwa 69 und 79 Sekunden nach dem Klick auf Stopp fertig. Zweimal stoppten wir über die Menüleiste und sahen auch nach 11 Minuten keine Zusammenfassung. Warum, wissen wir nicht. Für eine Geschwindigkeitsnote gab es zu wenige vergleichbare Durchläufe."
+    },
+    "alt:granola:app:meetily.slides[3].clip.alt": {
+      "h": "022c1ce00bd3",
+      "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, wobei der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "022c1ce00bd3",
+      "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, wobei der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
     }
   }
 }

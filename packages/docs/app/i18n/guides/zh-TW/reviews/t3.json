@@ -93,8 +93,8 @@
       "t": "Conductor 的雲端工作只計一半分數，因為至少需要 Pro 方案。"
     },
     "rev:t3:method[1][0]": {
-      "h": "a390f38003ce",
-      "t": "我們在 2026 年 12 月比較了 T3 Code 0.1.17 (Beta) 和 Conductor 0.107.2。本文對兩款 App 的介紹，根據開發團隊的文件和使用者的經驗整理而成。\n\n這次評測拍攝了 T3 Code 訊息框的圖片，並與 Conductor 比較計時。我們另外用腳本測試它如何從編輯失敗中復原，測試內容刊載於方法頁面，不列入本次評測。\n\n我們只在速度測試中使用免費的 Conductor 帳戶。"
+      "h": "fbb3e46596af",
+      "t": "我們在 2026 年 12 月比較了 T3 Code 0.1.17 (Beta) 和 Conductor 0.107.2。本文對兩款 App 的介紹，根據開發團隊的文件和使用者的經驗整理而成。\n\n這次評測拍攝了 T3 Code 訊息框的圖片，並與 Conductor 比較計時。我們另外用腳本測試它如何從編輯失敗中復原，測試內容刊載於方法頁面，不列入本次評測。\n\n我們在速度測試中使用了免費的 Conductor 帳戶。12 月 27 日，我們也在全新的設定檔中測試了 T3 Code 的紀錄匯入。匯入的 Codex 對話記住了切換前的一個暗號詞。我們沒有測試來自 Conductor 的 Claude Code 對話。"
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -113,8 +113,8 @@
       "t": "可以把 Conductor 專案帶到 T3 Code 嗎？"
     },
     "rev:t3:compat.body": {
-      "h": "ca8b811731cf",
-      "t": "**切換前，請先在 Conductor 中完成重要對話。** 如果你從電腦匯入 Claude Code 或 Codex 對話，請重新傳送附件給代理。"
+      "h": "a9198d8602fd",
+      "t": "**繼續匯入的 Codex 對話前，請先結束 Conductor。** 當 Conductor 仍開啟時，Codex 不會接受我們的下一則訊息。如果你從電腦匯入 Claude Code 或 Codex 對話，請重新傳送附件給代理。"
     },
     "rev:t3:compat.evidence": {
       "h": "20949017b7d1",
@@ -153,12 +153,12 @@
       "t": "**T3 Code 表示，您可以從電腦匯入這些檔案。**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "b717b8284ec0",
-      "t": "測試需要登入 Conductor"
+      "h": "deb0147a950c",
+      "t": "部分支援"
     },
     "rev:t3:compat.table.row[2].c[1]": {
-      "h": "235bf1e7ee13",
-      "t": "我們無法確認 T3 Code 是否能找到你在 Conductor 中開始的對話。"
+      "h": "73950edccff2",
+      "t": "我們匯入了一段未完成的 Codex 對話。結束 Conductor 後，我們就能在 T3 Code 中繼續這段對話。提示詞、回覆、模型、資料夾和分支都保留了下來。執行中的指令、中斷狀態以及 High 推理強度設定沒有保留。T3 Code 將 Conductor 的隱藏指示顯示為我們自己的訊息，並將它用作對話標題。"
     },
     "rev:t3:story:copies.heading": {
       "h": "a063779bf693",

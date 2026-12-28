@@ -1,11 +1,10 @@
-import { invokeAiTrial, midjourneyTrial } from "../midjourney-performance";
+import { midjourneyTrial } from "../midjourney-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const midjourney: GuideData = {
   slug: "midjourney",
   trial: midjourneyTrial,
-  additionalTrials: [invokeAiTrial],
   gridIntro:
     "**Midjourney needs no local setup.** All three apps make pictures from words and edit parts of them.\n\nInvokeAI offers a gentler start on your own computer, while ComfyUI lets you reuse the same steps for another picture.",
   grid: {

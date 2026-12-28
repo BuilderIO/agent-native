@@ -109,8 +109,8 @@
       "t": "La fenêtre d’import d’AppFlowy avec deux choix, Text & Markdown et CSV"
     },
     "rev:appflowy:perf": {
-      "h": "5692c678e18f",
-      "t": "**AppFlowy a importé, exporté et rouvert une très longue page bien plus vite que Notion.** Notion coupe à 100,000 caractères un long fichier sans lignes vides, tout en indiquant que l’importation est terminée."
+      "h": "b11d6774d2e8",
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
     },
     "rev:appflowy:method[0][0]": {
       "h": "850ed7693d39",
@@ -385,20 +385,20 @@
       "t": "pour des notes liées dans des fichiers Markdown, si le code source ouvert ne vous importe pas"
     },
     "orig:notion:perf.summary": {
-      "h": "5692c678e18f",
-      "t": "**AppFlowy a importé, exporté et rouvert une très longue page bien plus vite que Notion.** Notion coupe à 100,000 caractères un long fichier sans lignes vides, tout en indiquant que l’importation est terminée."
+      "h": "b11d6774d2e8",
+      "t": "**AppFlowy a exporté et rouvert une très longue page le plus vite, et AFFiNE l’a importée le plus vite.** Notion a mis beaucoup plus de temps à l’importer. Il coupe aussi à 100 000 caractères un long fichier sans lignes vides, tout en annonçant que l’importation est terminée."
     },
     "orig:notion:perf.scope": {
       "h": "407d7c4254e2",
       "t": "Temps médians pour trois tâches avec une très longue page, trois passages chacune · 27 décembre 2026"
     },
     "orig:notion:perf.method": {
-      "h": "a1b41eb750a1",
-      "t": "Nous avons fait ce test le 27 décembre 2026 sur un Mac équipé d’une puce Apple M4 et de 16 Go de mémoire. Nous avons utilisé les apps Mac AppFlowy 0.16.0 et Notion 7.48.0, Notion étant connecté à un compte et à internet. Les deux ont reçu le même fichier de 135,007 mots. Chaque app a fait trois passages, en commençant à tour de rôle, et c’est le temps du milieu qui compte. Une importation se termine quand l’app l’annonce terminée et affiche la page dans la liste. Une exportation va du clic jusqu’à ce que la fenêtre d’enregistrement soit prête, puis de l’enregistrement jusqu’à ce que le fichier soit complet. Pour la réouverture, nous avons quitté complètement l’app et chronométré depuis son lancement jusqu’à ce que la longue page s’affiche et reste immobile. Chaque app dispose d’un dixième de seconde par action sans pénalité."
+      "h": "c3860d147635",
+      "t": "Nous avons fait ce test le 27 décembre 2026 sur un Mac avec une puce Apple M4 et 16 GB de mémoire. Nous avons utilisé les apps Mac AppFlowy 0.16.0, Notion 7.48.0 et AFFiNE 0.27.5. Notion était connecté à un espace de travail de test, AppFlowy et AFFiNE tournaient sans connexion au cloud, et le Mac est resté en ligne. Les trois ont reçu le même fichier de 135 007 mots. Chaque app a fait trois essais, et c’est le temps médian qui compte. AppFlowy et Notion ont alterné, puis AFFiNE a fait ses trois essais. Une importation va du dernier clic qui la lance jusqu’à ce que le message de fin de l’app soit entièrement à l’écran, avant l’ouverture de la page. Le temps pendant lequel le message reste ensuite à l’écran ne compte pas. Une exportation va du clic jusqu’à ce que la fenêtre d’enregistrement soit prête, puis d’Enregistrer jusqu’à ce que le fichier soit complet. Pour la réouverture, nous avons quitté l’app et mesuré depuis son lancement jusqu’à ce que la longue page s’affiche et ne bouge plus. Chaque app dispose d’un dixième de seconde par action sans pénalité."
     },
     "orig:notion:perf.limits": {
-      "h": "3c5de6ffcdc2",
-      "t": "Les six exportations contenaient tous les mots et la dernière ligne. Nous avons aussi mis les mêmes mots en un seul bloc sans lignes vides : Notion en a gardé 12,346, coupant le paragraphe à 100,000 caractères, tout en indiquant que l’importation était terminée. Avec une ligne vide toutes les 10 lignes, il a tout gardé. Ouvrir une page déjà importée prenait moins d’une seconde dans les deux apps, cela ne compte donc pas. Avec des pages plus courtes, l’écart peut sembler bien moindre."
+      "h": "585fb3effdf7",
+      "t": "Les neuf exportations contenaient tous les mots et la dernière ligne. AFFiNE enregistre un fichier Markdown, les deux autres un ZIP. Nous avons aussi mis les mêmes mots en un seul bloc sans lignes vides : Notion en a gardé 12 346, en coupant le paragraphe à 100 000 caractères, tout en annonçant que l’importation était terminée. Avec une ligne vide toutes les 10 lignes, il a tout gardé. L’ouverture de la page importée ne compte pas. Elle a pris moins d’une seconde dans AppFlowy et Notion et environ 1,7 seconde dans AFFiNE. Avec des pages plus courtes, l’écart peut être bien moins sensible."
     },
     "orig:notion:perf.evidence": {
       "h": "807d499e54d6",
