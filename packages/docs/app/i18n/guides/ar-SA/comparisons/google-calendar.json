@@ -176,6 +176,10 @@
       "h": "09cf945c4bfe",
       "t": "نطوّر Agent-Native Calendar، وهذا يتناول **تطبيقه الأحدث على الويب، المنفصل عن الإصدار مفتوح المصدر**."
     },
+    "alt:google-calendar:app:calendar.rev.clip.alt": {
+      "h": "5e64d4eab2a2",
+      "t": "في Agent-Native Calendar، يُفتح بحث عن «Orchid 30» فوق شبكة الأسبوع. وعند إغلاق البحث يظهر الأسبوع نفسه مرة أخرى."
+    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**احتفظ بتقويم Google.** تتم مزامنة التغييرات التي تجريها معه."

@@ -132,6 +132,10 @@
       "h": "a84c6d3eecf5",
       "t": "**O Open WebUI é ideal para uma casa ou uma equipe pequena que queira um app de chat compartilhado**, desde que alguém possa cuidar dele."
     },
+    "alt:chatgpt:app:open-webui.rev.clip.alt": {
+      "h": "436d70387991",
+      "t": "Página Web Search das Admin Settings do Open WebUI 0.14.3 em uma instância isolada onde ativar Enable Web Search revela a chave Web Search Confirmation, o seletor fechado Web Search Engine, Search Limits e Domain Filter List, e desativar os oculta novamente sem inserir chaves de API, sem escolher um mecanismo e sem executar nenhuma pesquisa"
+    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**Você pode pedir uma segunda opinião.** O guia mostra dois modelos respondendo à mesma pergunta lado a lado, para que você escolha qual resposta usar como ponto de partida."

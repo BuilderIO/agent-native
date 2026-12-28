@@ -172,6 +172,10 @@
       "h": "3b8214dea57b",
       "t": "**Clips funktioniert ähnlich wie Loom**: Für jede Aufnahme gibt es eine eigene Seite, auf der andere das Video ansehen und kommentieren können. Da Sie Ihren eigenen Speicher verbinden, gibt es keine feste Obergrenze von 25 Videos."
     },
+    "alt:loom:app:clips.rev.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips zeigt einen erfundenen Juniper Supply-Durchgang, pausiert am Anfang. Ein Klick auf den Kommentar-Zeitstempel 0:08 springt im Player direkt zu Delivery and settings, wobei der Kommentar auf der Timeline hervorgehoben ist, und Zurückspulen bringt Sie zum Anfang zurück."
+    },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
       "t": "**Kostenlos schneiden und Passwörter hinzufügen.** Passen Sie die Schnittenden auf der Zeitleiste an und machen Sie die Änderung rückgängig, wenn Sie es sich anders überlegen. Bei Loom sind beide Funktionen kostenpflichtig."

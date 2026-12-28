@@ -132,6 +132,10 @@
       "h": "a84c6d3eecf5",
       "t": "**Open WebUI는 함께 사용할 채팅 앱 하나를 원하는 가족이나 소규모 팀에 적합합니다**. 관리할 사람이 있다면 더욱 좋습니다."
     },
+    "alt:chatgpt:app:open-webui.rev.clip.alt": {
+      "h": "436d70387991",
+      "t": "격리된 Open WebUI 0.14.3 Admin Settings Web Search 페이지에서 Enable Web Search를 켜면 Web Search Confirmation 토글, 닫힌 Web Search Engine 선택기, Search Limits, Domain Filter List가 나타나고 끄면 다시 숨겨지며 API 키 입력, 엔진 선택, 검색 실행은 없습니다"
+    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**다른 의견도 받아볼 수 있습니다.** 가이드에는 두 모델이 같은 질문에 나란히 답하는 방법이 나와 있어, 이어서 작업할 답변을 고를 수 있습니다."

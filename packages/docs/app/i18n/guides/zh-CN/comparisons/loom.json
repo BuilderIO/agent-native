@@ -172,6 +172,10 @@
       "h": "3b8214dea57b",
       "t": "**Clips 的使用方式与 Loom 很像**，每段录制都有一个页面，方便观看和评论。因为您连接的是自己的存储空间，所以没有固定的 25 个视频上限。"
     },
+    "alt:loom:app:clips.rev.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips 显示一个虚构的 Juniper Supply 演练视频，暂停在开头。点击 0:08 的评论时间戳，播放器会直接跳转到 Delivery and settings 并高亮时间轴上的该条评论，然后向后拖动即可返回开头。"
+    },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
       "t": "**免费剪辑并添加密码。**在时间轴上调整剪辑的起止位置，改主意时也可以撤销。Loom 这两项功能都要收费。"

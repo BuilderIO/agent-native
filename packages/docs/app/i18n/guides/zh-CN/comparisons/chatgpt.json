@@ -132,6 +132,10 @@
       "h": "a84c6d3eecf5",
       "t": "**Open WebUI 适合想共用一个聊天应用的家庭或小团队**，前提是有人愿意负责维护。"
     },
+    "alt:chatgpt:app:open-webui.rev.clip.alt": {
+      "h": "436d70387991",
+      "t": "隔离的 Open WebUI 0.14.3 Admin Settings Web Search 页面中，开启 Enable Web Search 会显示 Web Search Confirmation 开关、关闭的 Web Search Engine 选择器、Search Limits 和 Domain Filter List，再次关闭后隐藏，且不输入 API 密钥、不选择引擎、不运行搜索"
+    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**您可以听听另一种意见。**它的指南展示了两个模型如何并排回答同一个问题，方便您选择要继续完善的回答。"

@@ -192,6 +192,10 @@
       "h": "c7896c14db36",
       "t": "**Getからインストールできるバージョンには、チャットアプリとスケジュール機能が含まれていません**が、手を加えることをいとわなければ、OpenClawで簡単な定期作業を低コストでこなせます。"
     },
+    "alt:manus:app:openclaw.rev.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "架空のデモワークスペースにおける Linux ターミナルで、cat が demo-notes SKILL.md ファイルを表示し、openclaw skills info demo-notes が何も実行せずスキルをローカルで認識し、clear でクリーンなプロンプトに戻ります"
+    },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
       "t": "**スマートフォンから依頼できます。** 旅行中、WhatsAppグループに毎日の旅程を投稿するためにOpenClawを使った人がいます。"

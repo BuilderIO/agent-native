@@ -176,6 +176,10 @@
       "h": "09cf945c4bfe",
       "t": "我们开发了 Agent-Native Calendar。这里介绍的是它的**较新版网页应用，与开源版本分开**。"
     },
+    "alt:google-calendar:app:calendar.rev.clip.alt": {
+      "h": "5e64d4eab2a2",
+      "t": "在 Agent-Native Calendar 中，周视图网格上方会打开对“Orchid 30”的搜索。关闭搜索后会再次显示同一周。"
+    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**继续使用你的 Google Calendar。**你所做的更改会与它同步。"
