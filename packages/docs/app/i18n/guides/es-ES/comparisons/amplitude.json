@@ -461,8 +461,8 @@
       "t": "Amplitude llama a esto Journeys. El plan gratuito de PostHog tiene recorridos básicos. Las funciones avanzadas de recorridos, como agrupar páginas similares, necesitan el plan de pago. Umami muestra los recorridos principales en de 3 a 7 pasos que eliges antes."
     },
     "cmp:amplitude:row:behavioral-cohorts.note": {
-      "h": "9ad26f60c8a1",
-      "t": "Amplitude deja las cohortes conductuales guardadas fuera de su plan gratuito. Umami te deja guardar un grupo que visitó una URL o activó un evento en un rango de fechas, incluso en tu propio servidor. Eso es más estrecho que las cohortes guardadas de PostHog, que pueden construir un grupo desde varias acciones."
+      "h": "db9c9fc27194",
+      "t": "Amplitude indica que guardar cohortes es de pago, pero el 28 de diciembre guardamos una en un espacio de trabajo gratuito nuevo. Umami te deja guardar un grupo que visitó una URL o activó un evento en un rango de fechas, incluso en tu propio servidor. Eso es más estrecho que las cohortes guardadas de PostHog, que pueden construir un grupo desde varias acciones."
     },
     "cmp:amplitude:row:session-replay.note": {
       "h": "47c4683538cf",

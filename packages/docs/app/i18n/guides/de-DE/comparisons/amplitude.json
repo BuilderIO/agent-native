@@ -461,8 +461,8 @@
       "t": "Amplitude nennt dies Journeys. Der kostenlose Tarif von PostHog hat grundlegende Pfade. Erweiterte Pfadfunktionen, wie das Gruppieren ähnlicher Seiten, brauchen den kostenpflichtigen Tarif. Umami zeigt die wichtigsten Journeys in 3 bis 7 Schritten, die Sie zuerst wählen."
     },
     "cmp:amplitude:row:behavioral-cohorts.note": {
-      "h": "9ad26f60c8a1",
-      "t": "Amplitude lässt gespeicherte Verhaltenskohorten aus seinem kostenlosen Tarif heraus. Umami lässt Sie eine Gruppe speichern, die eine URL besuchte oder ein Ereignis in einem Datumsbereich auslöste, auch auf Ihrem eigenen Server. Das ist enger als PostHogs gespeicherte Kohorten, die eine Gruppe aus mehreren Aktionen bauen können."
+      "h": "db9c9fc27194",
+      "t": "Laut Amplitude ist das Speichern von Kohorten kostenpflichtig. Am 28. Dezember konnten wir in einem neuen kostenlosen Arbeitsbereich eine Kohorte speichern. Umami lässt Sie eine Gruppe speichern, die eine URL besuchte oder ein Ereignis in einem Datumsbereich auslöste, auch auf Ihrem eigenen Server. Das ist enger als PostHogs gespeicherte Kohorten, die eine Gruppe aus mehreren Aktionen bauen können."
     },
     "cmp:amplitude:row:session-replay.note": {
       "h": "47c4683538cf",

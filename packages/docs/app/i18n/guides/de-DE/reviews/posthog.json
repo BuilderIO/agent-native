@@ -357,8 +357,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:posthog:note:behavioral-cohorts": {
-      "h": "6037a0223dde",
-      "t": "Amplitude bietet gespeicherte Verhaltenssegmente im kostenlosen Tarif nicht an. Plus umfasst 20."
+      "h": "b2e365438600",
+      "t": "Laut Amplitude ist das Speichern von Kohorten kostenpflichtig. Am 28. Dezember konnten wir in einem neuen kostenlosen Arbeitsbereich eine Kohorte speichern."
     },
     "rev:posthog:note:error-tracking": {
       "h": "7345e9c30be6",
