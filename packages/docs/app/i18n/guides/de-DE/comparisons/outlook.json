@@ -245,8 +245,8 @@
       "t": "Ist MailCraft ein gutes Zuhause für alte Outlook-Archive?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "6146ba711fd4",
-      "t": "**Behalten Sie Outlook für Ihre Archive.** Die von Agent-Native auf unserem Mac installierte MailCraft-App konnte unsere .pst-Datei nicht öffnen. In einem früheren Test importierte ein separates Kommandozeilenprogramm die E-Mails, aber MailCraft kann sie nicht wieder als .pst speichern."
+      "h": "c7eb14ea7215",
+      "t": "**Behalten Sie Outlook für Ihre Archive.** MailCraft in Agent-Native konnte unsere .pst-Datei auf dem Mac nicht öffnen. In einem früheren Test importierte ein separates Kommandozeilenprogramm die E-Mails, aber MailCraft kann sie nicht wieder als .pst speichern."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -537,8 +537,8 @@
       "t": "Kann ich meine alten Outlook-E-Mails zu MailCraft mitnehmen?"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "6146ba711fd4",
-      "t": "**Behalten Sie Outlook für Ihre Archive.** Die von Agent-Native auf unserem Mac installierte MailCraft-App konnte unsere .pst-Datei nicht öffnen. In einem früheren Test importierte ein separates Kommandozeilenprogramm die E-Mails, aber MailCraft kann sie nicht wieder als .pst speichern."
+      "h": "c7eb14ea7215",
+      "t": "**Behalten Sie Outlook für Ihre Archive.** MailCraft in Agent-Native konnte unsere .pst-Datei auf dem Mac nicht öffnen. In einem früheren Test importierte ein separates Kommandozeilenprogramm die E-Mails, aber MailCraft kann sie nicht wieder als .pst speichern."
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",

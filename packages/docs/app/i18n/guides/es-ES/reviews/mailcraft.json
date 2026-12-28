@@ -205,8 +205,8 @@
       "t": "¿Puedo usar MailCraft y Outlook al mismo tiempo?"
     },
     "rev:mailcraft:qa[1][1]": {
-      "h": "1ee792e19c85",
-      "t": "**Sí, si tu correo está en un servidor, ambas aplicaciones pueden mostrar el mismo buzón.** Conserva Outlook para tus archivos de correo. La aplicación MailCraft que Agent-Native instaló en nuestro Mac no pudo abrir nuestro archivo .pst. En una prueba anterior, una herramienta de línea de comandos independiente importó el correo, pero MailCraft no puede volver a guardarlo en un .pst."
+      "h": "e8206fd691ed",
+      "t": "**Sí, si tu correo está en un servidor, ambas aplicaciones pueden mostrar el mismo buzón.** Conserva Outlook para tus archivos de correo. En Mac, MailCraft en Agent-Native no pudo abrir nuestro archivo .pst. En una prueba anterior, una herramienta de línea de comandos independiente importó el correo, pero MailCraft no puede volver a guardarlo en un .pst."
     },
     "rev:mailcraft:qa[1][2]": {
       "h": "b9c83815329b",
