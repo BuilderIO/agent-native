@@ -711,6 +711,10 @@
     "rev:open-webui:story:bring-chats.clip.alt": {
       "h": "0dca92dfbfa4",
       "t": "Open WebUI होम जहाँ Settings, Data Controls, Import Chats पथ तीन सिंथेटिक ChatGPT वार्तालाप आयात करता है, Garden watering schedule खोलता है, फिर आयातित चैट हटाने से साफ़ होम वापस आ जाता है"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "Open WebUI होम जहाँ सिंथेटिक garden-handbook.md फ़ाइल संलग्न करके When should I water the tomatoes? टाइप करने से कंपोज़र के बगल में रेंडर किया दस्तावेज़ पूर्वावलोकन पैनल खुलता है, फिर फ़ाइल हटाकर इनपुट साफ़ करने से साफ़ होम वापस आ जाता है"
     }
   }
 }

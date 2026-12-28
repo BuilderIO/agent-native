@@ -1,5 +1,9 @@
 import { chatPerformance } from "../chatgpt-chat";
-import { openWebuiBringChats, openWebuiSwitchModel } from "../clips";
+import {
+  openWebuiBringChats,
+  openWebuiDocuments,
+  openWebuiSwitchModel,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -277,6 +281,7 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
+      clip: openWebuiDocuments,
       credit: [
         "Sources: ",
         {
