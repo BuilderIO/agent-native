@@ -621,8 +621,8 @@
       "t": "Kann ich Audacity und SoundCraft zusammen verwenden?"
     },
     "cmp:audition:qa[3][1]": {
-      "h": "8ad9924cdcc6",
-      "t": "**Ja, die beiden Apps ergänzen sich gut.** Bereinigen Sie jede Stimme in Audacity, exportieren Sie sie als WAV und mischen Sie sie anschließend in SoundCraft. Prüfen Sie den Sprachpegel, bevor Sie Musik hinzufügen. Unsere SoundCraft-WAV-Datei war pro Kanal bereits 3 dB leiser als die Mono-Aufnahme, und FilmCraft hat diesen Pegel beibehalten."
+      "h": "a9f4c9ff4ea2",
+      "t": "**Ja, die beiden Apps ergänzen sich gut.** Bereinigen Sie jede Stimme in Audacity, exportieren Sie sie als WAV und mischen Sie sie anschließend in SoundCraft. Prüfen Sie den Sprachpegel, bevor Sie Musik hinzufügen. In der Webversion von SoundCraft (0.21.0) wandelt Bounce Mix eine Mono-Aufnahme standardmäßig in Stereo um, 3 dB leiser auf jeder Seite. FilmCraft hat diesen Pegel beibehalten. Um den ursprünglichen Pegel zu behalten, wählen Sie den Clip aus und drücken Sie Cmd+Shift+K. Dadurch wird der Clip ohne Ihren Mix exportiert."
     },
     "cmp:audition:qa[3][2]": {
       "h": "f6036521f1d0",

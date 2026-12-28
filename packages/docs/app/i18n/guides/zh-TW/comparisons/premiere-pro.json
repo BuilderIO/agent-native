@@ -1017,8 +1017,8 @@
       "t": "我可以把其他應用程式產出的旁白、透明標題和海報合在一起嗎？"
     },
     "cmp:premiere-pro:qa[5][1]": {
-      "h": "14e4843d883a",
-      "t": "**可以。請先將 Kdenlive 專案設為 30 fps。** 匯入後它一直停留在 25 fps，直到我們手動變更。Kdenlive、Shotcut、FilmCraft 網頁版和 DaVinci Resolve 都將一段影片、一個 WAV、一個透明標題和一張 PNG 海報合成為可播放的 15 秒 1080p 影片。標題維持透明，旁白也維持同步。Kdenlive 多加了一格畫面。\n\n**檢查人聲音量。** 單聲道旁白最後可能會低 3 dB。將它加入立體聲專案時，Kdenlive 和 Shotcut 降低了音量。在我們的 Craft 測試中，SoundCraft 匯出的檔案原本就比較小聲。FilmCraft 和 Resolve 則保留了所收到立體聲檔案的音量。\n\n我們只量測了檔案，沒有人實際聆聽聲音，也沒有配樂。Shotcut 開啟的是事先準備好的專案，因此我們沒有檢查個別匯入警告。FilmCraft 在 Chrome 中執行。我們使用了 Resolve 的指令碼主控台和 Deliver 頁面。"
+      "h": "4b39a87eb6e7",
+      "t": "**可以。請先將 Kdenlive 專案設為 30 fps。** 匯入後它一直停留在 25 fps，直到我們手動變更。Kdenlive、Shotcut、FilmCraft 網頁版和 DaVinci Resolve 都將一段影片、一個 WAV、一個透明標題和一張 PNG 海報合成為可播放的 15 秒 1080p 影片。標題維持透明，旁白也維持同步。Kdenlive 多加了一格畫面。\n\n**檢查人聲音量。** 在 Kdenlive 和 Shotcut 中，將單聲道旁白加入立體聲專案會讓每個聲道低 3 dB。在我們的 Craft 測試中，SoundCraft 匯出的檔案原本就比較小聲。FilmCraft 和 Resolve 則保留了所收到立體聲檔案的音量。\n\n這些電平來自檔案量測結果，沒有人實際聆聽聲音，也沒有配樂。Shotcut 開啟的是事先準備好的專案，因此我們沒有檢查個別匯入警告。FilmCraft 在 Chrome 中執行。我們使用了 Resolve 的指令碼主控台和 Deliver 頁面。"
     },
     "cmp:premiere-pro:qa[5][2]": {
       "h": "fcb70cc4b132",
