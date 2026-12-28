@@ -133,8 +133,8 @@
       "t": "**打开和保存带插图的长文档时，LibreOffice Writer 最快；通篇替换草稿中的文字时，WordCraft 最快。**在 ONLYOFFICE 中，这项编辑耗时超过五分钟；在 Word 和另外两个编辑器中只需几秒。"
     },
     "rev:wordcraft:method[0][0]": {
-      "h": "3d6fa8efe176",
-      "t": "WordCraft 的功能评级从 B 降到了 C，因为 PDF 导出和比较两份草稿现在都按部分支持计算。在 Mac 应用中，短文档可以导出 PDF，但网页版没有生成文件。比较两份草稿需要使用 WordCraft 桌面应用。"
+      "h": "eb76e9061213",
+      "t": "WordCraft 的功能评级从 B 降到了 C，因为 PDF 导出和比较两份草稿现在都按部分支持计算。在 Mac 应用中，短文档可以导出 PDF，但网页版没有生成文件。比较两份草稿需要使用 WordCraft 桌面应用。 在另一项检查中，我们在 Mac 的 Chrome 上本地运行了 WordCraft web 0.21.0。我们在新文档中输入了一个词，并在未保存的情况下重新加载。确认警告后，WordCraft 返回了开始界面，没有最近文件列表，也没有恢复提示。"
     },
     "rev:wordcraft:method[1][0]": {
       "h": "240adf17ba04",
@@ -337,8 +337,8 @@
       "t": "WordCraft 适合处理重要文档吗？"
     },
     "rev:wordcraft:qa[1][1]": {
-      "h": "290e6fb8ca88",
-      "t": "WordCraft 表示其桌面应用**会保存恢复副本，但密码保护文件除外**。我们还没有在你这里安装的版本中检查恢复功能。"
+      "h": "0293de1fdbf7",
+      "t": "**在浏览器中重新加载 WordCraft 前请先保存。** 在网页版中，AutoSave 似乎处于关闭状态。我们确认了浏览器的重新加载警告后，丢失了未保存的修改。\n\nWordCraft 表示其桌面应用会为非密码保护的文件保存恢复副本。我们没有测试崩溃恢复，也没有测试开启 AutoSave 后的重新加载。"
     },
     "rev:wordcraft:qa[1][2]": {
       "h": "c4666edef3b8",

@@ -229,8 +229,8 @@
       "t": "쓰는 도중 WordCraft가 충돌하면 어떻게 되나요?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "866d0f38671b",
-      "t": "WordCraft는 데스크톱 앱이 **암호로 보호된 파일을 제외하고 복구 사본을 저장한다**고 말합니다. 웹 에디션에서는 복구를 확인하지 않았습니다."
+      "h": "0293de1fdbf7",
+      "t": "**브라우저에서 WordCraft를 새로고침하기 전에 저장하세요.** 웹 버전에서는 AutoSave가 꺼져 있는 것으로 보였습니다. 브라우저의 새로고침 경고를 확인하자 저장하지 않은 편집 내용이 사라졌습니다.\n\nWordCraft는 데스크톱 앱이 암호로 보호된 파일을 제외하고 복구 복사본을 저장한다고 설명합니다. 충돌 복구나 AutoSave를 켠 상태에서의 새로고침은 테스트하지 않았습니다."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

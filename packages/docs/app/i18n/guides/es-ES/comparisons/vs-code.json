@@ -137,8 +137,8 @@
       "t": "**Puede modificar la aplicación a su gusto.** Los mods pueden ir más allá de las extensiones. Por ejemplo, uno mueve los archivos abiertos a una barra lateral con búsqueda."
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "0c62b62fdcee",
-      "t": "**Puedes conservar tus atajos.** Coder indica que puedes copiar la configuración y los atajos de teclado de VS Code."
+      "h": "da67e840fbf0",
+      "t": "**Nuestro atajo personalizado sobrevivió a un reinicio.** En code-server autoalojado, nuestros ajustes copiados de VS Code también mantuvieron el tema claro, los números de línea relativos y el ajuste de línea."
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -509,8 +509,8 @@
       "t": "De Open VSX"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "bd8342529330",
-      "t": "**Coder indica que puedes copiar la configuración y los atajos de teclado de VS Code.** Python y Jupyter están en Open VSX."
+      "h": "ade878de0c9a",
+      "t": "**Nuestros ajustes y un atajo funcionaron en code-server autoalojado.** Python y Jupyter están en Open VSX."
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",

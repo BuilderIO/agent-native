@@ -137,8 +137,8 @@
       "t": "**アプリ自体を変更できます。**Mod では拡張機能より幅広いカスタマイズができます。たとえば、開いているファイルを検索できるサイドバーにまとめる Mod があります。"
     },
     "alt:vs-code:app:code-server.rev.good[2]": {
-      "h": "0c62b62fdcee",
-      "t": "**ショートカットを引き継げます。** Coder によると、VS Code の設定とキーボードショートカットをコピーできます。"
+      "h": "da67e840fbf0",
+      "t": "**カスタムショートカットは再起動後も残りました。** セルフホストのcode-serverでは、コピーしたVS Codeの設定によりライトテーマ、相対行番号、折り返しも維持されました。"
     },
     "alt:vs-code:app:code-server.rev.bad[0]": {
       "h": "c0bf775158c0",
@@ -509,8 +509,8 @@
       "t": "Open VSX から"
     },
     "alt:vs-code:compat.table.row[0].c[2]": {
-      "h": "bd8342529330",
-      "t": "**Coder によると、VS Code の設定とキーボードショートカットをコピーできます。** Python と Jupyter は Open VSX にあります。"
+      "h": "ade878de0c9a",
+      "t": "**設定と1つのショートカットはセルフホストのcode-serverで動作しました。** PythonとJupyterはOpen VSXにあります。"
     },
     "alt:vs-code:compat.table.row[1].c[0]": {
       "h": "9d1eca48679d",

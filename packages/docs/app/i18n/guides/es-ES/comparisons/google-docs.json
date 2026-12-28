@@ -229,8 +229,8 @@
       "t": "¿Qué pasa si WordCraft se cierra mientras escribo?"
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].a": {
-      "h": "866d0f38671b",
-      "t": "WordCraft afirma que su aplicación de escritorio **guarda copias de recuperación excepto en los archivos protegidos con contraseña**. No hemos comprobado la recuperación en la edición web."
+      "h": "0293de1fdbf7",
+      "t": "**Guarda antes de recargar WordCraft en el navegador.** En la edición web, AutoSave parecía estar desactivado. Confirmamos el aviso de recarga del navegador y perdimos nuestro cambio sin guardar.\n\nWordCraft dice que su aplicación de escritorio guarda copias de recuperación salvo en archivos protegidos con contraseña. No probamos la recuperación tras un cierre inesperado ni recargar con AutoSave activado."
     },
     "alt:google-docs:app:wordcraft.rev.qa[0].sources[0]": {
       "h": "b0b246d2efc7",

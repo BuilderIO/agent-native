@@ -57,8 +57,8 @@
       "t": "**Vos extensions et votre configuration trouveront-elles leurs marques dans VS Code (OSS) ?**"
     },
     "rev:code-server:v.good[0]": {
-      "h": "3a845283157c",
-      "t": "**Selon Coder, vous pouvez copier vos paramètres et raccourcis depuis VS Code.** Nous n’avons pas vérifié lesquels fonctionnent après le transfert."
+      "h": "da67e840fbf0",
+      "t": "**Notre raccourci personnalisé a survécu à un redémarrage.** Dans code-server auto-hébergé, nos paramètres copiés depuis VS Code ont aussi conservé le thème clair, les numéros de ligne relatifs et le retour à la ligne automatique."
     },
     "rev:code-server:v.good[1]": {
       "h": "b706811ad377",
@@ -105,8 +105,8 @@
       "t": "**Zed a été beaucoup plus rapide sur les trois tâches avec de gros fichiers.** VS Code arrive deuxième, suivi de Cursor. VS Code (OSS) a été le plus lent des quatre."
     },
     "rev:code-server:method[0][0]": {
-      "h": "a3742b73d0e5",
-      "t": "Nous avons retiré les notes Fonctionnalités et Global de VS Code (OSS), car nous n’avons pas pu vérifier suffisamment de fonctionnalités dans la version installée via Get. Les fonctionnalités indiquées comme inconnues peuvent tout de même fonctionner."
+      "h": "a11144cd9aca",
+      "t": "Nous avons retiré les notes Fonctionnalités et Global de VS Code (OSS), car nous n’avons pas pu vérifier suffisamment de fonctionnalités dans la version installée via Get. Les fonctionnalités indiquées comme inconnues peuvent tout de même fonctionner. Nous avons copié settings.json et keybindings.json créés pour le test dans code-server 4.150.0 auto-hébergé sur Mac. Avant et après le redémarrage du serveur, nous avons vérifié le thème, les numéros de ligne relatifs et le retour à la ligne automatique, puis utilisé Alt+Shift+U et vérifié le texte enregistré. Nous n’avons pas essayé ce transfert dans la version installée par Get."
     },
     "rev:code-server:method[1][0]": {
       "h": "86cd4ebc3157",
@@ -157,8 +157,8 @@
       "t": "Les réglages copiés ont fonctionné"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
-      "h": "97f79bbef548",
-      "t": "**Selon Coder, vous pouvez copier vos paramètres et raccourcis depuis VS Code.** Les onglets du navigateur sur votre propre hébergement peuvent intercepter certains raccourcis."
+      "h": "586319cd0349",
+      "t": "**Nos paramètres et un raccourci ont fonctionné dans code-server auto-hébergé.** Les onglets du navigateur en auto-hébergement peuvent intercepter certains raccourcis."
     },
     "rev:code-server:compat.table.row[2].c[0]": {
       "h": "afa18d17d255",
@@ -229,8 +229,8 @@
       "t": "Pouvez-vous garder vos raccourcis VS Code ?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "ca438a3e30dc",
-      "t": "**Vous pouvez copier vos raccourcis VS Code, selon Coder.** Dans une session auto-hébergée, le navigateur peut toujours intercepter un raccourci et fermer un onglet de navigateur quand vous vouliez fermer un fichier."
+      "h": "2502e8705e12",
+      "t": "**Alt+Shift+U a passé le texte sélectionné en majuscules.** Nous avons copié un raccourci personnalisé dans code-server 4.150.0 auto-hébergé sur Mac. Il a de nouveau fonctionné après le redémarrage du serveur et l’ouverture de l’éditeur dans un profil Chrome vierge. Le navigateur peut encore intercepter un raccourci et fermer un onglet quand vous vouliez fermer un fichier."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
