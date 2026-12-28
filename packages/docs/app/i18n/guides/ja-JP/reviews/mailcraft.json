@@ -437,12 +437,12 @@
       "t": "MailCraft は Outlook の3ペイン形式を保ちつつ、メール表示のスペースを広げるために1行のリボンを備えています。メッセージをピン留めしたり、フラグを付けたり、色分けしたりでき、アカウントを「すべての受信トレイ」にまとめることもできます。\n\n**Gmail はプロモーションとソーシャルのグループを維持しています。**他のアカウントについては、送信者を右クリックして独自の仕分けルールを作成できます。"
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "リボンを1行に折りたたんだMailCraftの受信トレイ。リーディングペインで合成された重要度の高い会議更新が開いています"
+      "h": "7812bd866088",
+      "t": "MailCraft のサンプルメッセージをスクロールしても、開いているメールは右側に表示されたままになります。"
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "折りたたまれたリボン"
+      "h": "92dc6202312b",
+      "t": "デモ受信トレイ (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -455,6 +455,14 @@
     "rev:mailcraft:story:meetings.b[2].img[0].detail": {
       "h": "0b20c69fc7ee",
       "t": "ローカルカレンダー"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "リボンを1行に折りたたんだMailCraftの受信トレイ。リーディングペインで合成された重要度の高い会議更新が開いています"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "折りたたまれたリボン"
     }
   }
 }

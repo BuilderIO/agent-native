@@ -125,8 +125,8 @@
       "t": "Lo que aporta"
     },
     "rev:svgedit:compat.table.takeaway": {
-      "h": "bd415bf89ae9",
-      "t": "**SVG-Edit no puede abrir ni guardar archivos .ai**, y 13 de 20 SVG exportados volvieron correctamente en Illustrator."
+      "h": "9d7b0c0392eb",
+      "t": "**SVG-Edit no puede abrir ni guardar archivos .ai.** Exporta primero un SVG y comprueba sus colores y sombreado cuando lo vuelvas a abrir en Illustrator."
     },
     "rev:svgedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -329,8 +329,8 @@
       "t": "¿Se puede editar un solo color después de vectorizar una foto?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**Al expandir el trazado, se pudieron editar las formas por separado.** Cambiamos una forma del ala de la mariposa en VectorCraft. El trazado de 16 colores pasó de naranja a marrón y añadió un efecto moteado al detalle fino. Nuestra foto tenía 2,000 píxeles de ancho, más que los 1,500 recomendados por la app."
+      "h": "d2785154a93a",
+      "t": "**Expandir el trazado hace que las zonas individuales sean editables**, aunque los colores pueden cambiar y los detalles finos pueden verse moteados. VectorCraft convirtió en marrones las zonas naranjas del ala de la mariposa. Nuestra foto medía 2.000 píxeles de ancho, por encima de los 1.500 recomendados por la aplicación."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -341,16 +341,16 @@
       "t": "**No hay que instalar nada y se guarda rápido.** Incluso con un mapa detallado de 19,533 formas, SVG-Edit cambió el color de las formas y guardó el SVG en un par de segundos."
     },
     "rev:svgedit:story:ungroup-and-curves.heading": {
-      "h": "1273d3f2b3a4",
-      "t": "¿Puedes desagrupar un dibujo importado y ajustar las curvas?"
+      "h": "6d98bfa956a4",
+      "t": "¿Puedo editar una parte de un dibujo importado?"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "7c01bfa0d55c",
-      "t": "**Sí, puedes desagrupar formas para editar una etiqueta o una curva, aunque las ilustraciones complejas pueden romperse.** En SVG-Edit, la pluma se llama Path tool, y al hacer clic derecho en un grupo puedes desagrupar los elementos para editar una pieza."
+      "h": "1cb399b12177",
+      "t": "**Haz clic con el botón derecho en un grupo y desagrupalo para editar una sola etiqueta o curva.** SVG-Edit llama a su pluma herramienta de ruta."
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
-      "h": "6a240f885a89",
-      "t": "13 de 20 SVG de Illustrator volvieron con buen aspecto tras editarlos, aunque dos dividieron el texto en piezas extra y la mayoría de problemas afectaban a colores o sombreado."
+      "h": "95ed1964c95e",
+      "t": "Las obras complejas pueden cambiar al volver a Illustrator. Dos dibujos dividieron el texto en piezas extra y la mayoría de los problemas implicaron colores o sombreado."
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
       "h": "312a19c02019",

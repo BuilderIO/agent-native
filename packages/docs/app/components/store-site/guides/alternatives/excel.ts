@@ -426,7 +426,8 @@ export const excelAlternatives: AlternativesGuide = {
           cells: [19, 19, 8, "Command-line tool"],
         },
       ],
-      caption: "We finished 20 workbooks in each app.",
+      caption:
+        "Each number counts how many of the 20 workbooks passed that check.",
     },
     body: "Univer lists Excel import and export as paid features, so it isn’t in this table.",
     evidence: {

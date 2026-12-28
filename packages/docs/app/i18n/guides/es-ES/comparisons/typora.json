@@ -57,8 +57,8 @@
       "t": "**Cuente las columnas antes de editar una tabla.** Al editar una celda y guardar, se borró texto de una fila con más celdas que encabezados. En cambio, al editar el párrafo de abajo, el texto sobrante se conservó."
     },
     "alt:typora:orig.rev.bad[3]": {
-      "h": "8c2b3bb58935",
-      "t": "**Replace All puede pasar por alto algunas coincidencias.** Replace All de Typora dejó 118 de 5,149 coincidencias sin cambios hasta ejecutarlo por segunda vez, mientras que Zettlr las cambió todas de una vez."
+      "h": "efed97a30528",
+      "t": "**Puede que necesites ejecutar Reemplazar todo dos veces.** Typora encontró 5.149 coincidencias pero dejó 118 sin cambiar hasta la segunda pasada. Zettlr las cambió todas de una sola vez."
     },
     "alt:typora:orig.rev.q[0].text": {
       "h": "b601af63e4af",
@@ -329,8 +329,8 @@
       "t": "Los archivos Markdown se pueden trasladar; **los temas y algunos detalles de las tablas no se conservan sin cambios**."
     },
     "alt:typora:compat.table.caption": {
-      "h": "930b74616ec4",
-      "t": "En Linux, 8 de 18 archivos Markdown públicos pasaron en MarkText y 3 de 18 en Zettlr. Typora mismo acertó 7 de ellos."
+      "h": "d9041c76e0fc",
+      "t": "Menos de la mitad de los 18 archivos Markdown públicos superó la prueba en cualquier editor. MarkText superó ocho y Zettlr tres en Linux. Typora superó siete en un Mac."
     },
     "alt:typora:compat.table.col[0]": {
       "h": "f8ca1b5f4f2e",
@@ -397,8 +397,8 @@
       "t": "para notas enlazadas, si el código abierto no le importa"
     },
     "orig:typora:perf.summary": {
-      "h": "7d098ddfad5e",
-      "t": "En un Mac, **Zettlr fue más rápido al cortar casi todo un libro y al guardarlo como PDF, y Typora fue más rápido al guardarlo como página web.** El corte tardó unos 1.86 segundos en Typora y 0.24 en Zettlr. El PDF tardó unos 6.2 segundos en Typora y 3.7 en Zettlr, y la página web (HTML) unos 1.9 en Typora y 2.8 en Zettlr."
+      "h": "215d3e493ee7",
+      "t": "En un Mac, **Zettlr cortó casi un libro entero en aproximadamente una octava parte del tiempo que tardó Typora.** Zettlr también guardó el libro como PDF más rápido, mientras que Typora terminó antes la página web (HTML)."
     },
     "orig:typora:perf.scope": {
       "h": "741bb8d2cbe8",
@@ -437,8 +437,8 @@
       "t": "**Cámbiate a MarkText** si te gusta cómo funciona Typora y quieres código abierto. Pruébalo primero en copias si tus archivos tienen tablas.\n\n**Cámbiate a Zettlr** si estás escribiendo una tesis, un libro o algo con fuentes.\n\n**¿Quién debería quedarse con Typora?** Quédate si lo has comprado y te gusta. Está pulida, sigue actualizándose y tus archivos nunca quedan encerrados. Puedes cambiar de opinión cualquier día."
     },
     "cmp:typora:method": {
-      "h": "f2aa5dc2d3c2",
-      "t": "Abrimos un plan de exposición en Typora 1.14.18 (prueba gratuita en un Mac) y una guía de cuatro capítulos en Zettlr 4.11.1, ambos en un Mac. En Linux probamos muchas de las funciones de la tabla en MarkText 0.24.0 y Zettlr 4.11.1, y guardamos una página web desde MarkText. En Linux cambiamos un encabezado en cada uno de los mismos 20 archivos públicos en MarkText y Zettlr, guardamos los archivos y los comparamos con los originales mediante una herramienta de línea de comandos. MarkText perdió texto de las tablas. Zettlr conservó todo el texto. Editamos 20 archivos, pero contamos 18. Dos son traducciones al chino y al árabe de otro archivo, una introducción a Vue. Uno de los 18 es solo una muestra breve de notas al pie. Un archivo superó la prueba si se veía bien en el editor probado y la copia guardada se abría en Typora con la edición aplicada y sin problemas nuevos. También abrimos cada original en Typora, cambiamos el primer encabezado, lo guardamos y volvimos a abrirlo. Contamos errores visibles, como texto que faltaba o era incorrecto, tablas, enlaces y código, incluso cuando Typora mostraba los mismos errores. No contamos diferencias de fuentes, colores o espaciado; imágenes que no venían con el archivo o no podían cargarse en línea; ajustes de imagen como {width=200px}; ni marcas específicas de sitios web como los cuadros :::, que GitHub también muestra como texto sin formato. Varios modelos de IA evaluaron nuestras capturas de pantalla. Tras la primera ronda decidimos cómo tratar esas imágenes, ajustes y marcas; después, otros modelos de IA volvieron a evaluar el archivo afectado en MarkText y Typora sin ver los resultados anteriores. En Zettlr, ese archivo no superó la prueba porque el HTML se mostraba como texto, así que no lo volvimos a evaluar. Para la copia guardada por el otro editor y abierta de nuevo en Typora, contamos solo los cambios. En Linux, los modos Focus y Typewriter de MarkText funcionaron juntos tal como se describía. No hemos usado MarkText en un Mac, probado sus soluciones para documentos grandes ni guardado un archivo de Word desde la aplicación. Salvo esa página web, lo que decimos sobre guardar en otros formatos procede de las guías de los creadores. Incluimos la imagen inicial de MarkText y la que muestra su esquema. La imagen propia de MarkText muestra una tabla y código. La de Typora muestra una búsqueda en una carpeta. Cuando la tabla no indica que probamos algo, la respuesta procede de las guías de los creadores, el código de la aplicación, las solicitudes abiertas en GitHub o, en el caso del complemento de Zotero para Typora, la página del propio complemento. Para la fila sobre Apple, ejecutamos la comprobación de línea de comandos del propio Mac en las tres descargas sin abrir MarkText. Los precios proceden de las páginas de cada creador.\n\nCada opinión es de una persona que describe su propia experiencia. Las fuentes de cada aplicación aparecen junto a sus opiniones. Las opiniones muestran tendencias, no lo que piensa todo el mundo. Nunca puntuamos las listas de informes de errores, porque la gente acude a ellas cuando algo falla. La mayoría de las opiniones sobre Typora proceden de Hacker News, que atrae a programadores.\n\nLa exposición de nuestras imágenes es un plan de muestra. Las estampas son obras reales de Katsushika Hokusai, de la colección Open Access de The Met."
+      "h": "60fa389f68aa",
+      "t": "Abrimos un plan de exposición en Typora 1.14.18 (prueba gratuita en un Mac) y una guía de cuatro capítulos en Zettlr 4.11.1, ambos en un Mac. En Linux, probamos muchas de las funciones de la tabla en MarkText 0.24.0 y Zettlr 4.11.1, y guardamos una página web desde MarkText. En Linux, cambiamos un encabezado en cada uno de los mismos 20 archivos públicos en MarkText y Zettlr, guardamos los archivos y los comparamos con los originales utilizando una herramienta de línea de comandos. MarkText perdió texto de las tablas. Zettlr conservó el texto intacto. Editamos 20 archivos pero contamos 18. Dos son traducciones al chino y al árabe de otro archivo, una introducción a Vue. Uno de los 18 es solo una breve muestra de nota al pie. Un archivo superaba la prueba si se veía bien en el editor que probamos y la copia guardada se abría en Typora con nuestra edición en su sitio y sin problemas nuevos. También abrimos cada original en Typora, cambiamos su primer encabezado, lo guardamos y lo volvimos a abrir. Contamos fallos visibles como texto, tablas, enlaces y código ausentes o incorrectos, incluso cuando Typora muestra los mismos. No contamos cosas como diferencias de fuentes, colores o espaciado, imágenes que no se suministraron con el archivo o que no pudieron cargarse en línea, ajustes de imagen como {width=200px}, ni marcas específicas de sitios web como las cajas :::, que GitHub también muestra como texto plano. Modelos de IA juzgaron nuestras capturas de pantalla. Decidimos cómo tratar esas imágenes, ajustes y marcas tras la primera ronda, y luego otros modelos de IA volvieron a juzgar el archivo afectado en MarkText y Typora, sin ver los resultados anteriores. En Zettlr, ese archivo falló porque el HTML se mostraba como texto, así que no lo volvimos a juzgar. Para la copia guardada por el otro editor y abierta de nuevo en Typora, contamos solo lo que había cambiado. En Linux, los modos Focus y Typewriter de MarkText funcionaron juntos tal como se describe. La descarga oficial de MarkText no abrió ninguna ventana en nuestro Mac. Para una comprobación separada del PDF compilamos MarkText 0.24.0 desde el código fuente en un Mac e inspeccionamos 12 de las 592 páginas del libro. En Linux comprobamos el texto del PDF exportado. No hemos probado las correcciones para documentos grandes ni guardado un archivo de Word desde MarkText. Aparte del PDF y la página web, lo que decimos sobre guardar en otros formatos procede de las guías de sus creadores. Tomamos tanto la imagen de apertura de MarkText como la que muestra su esquema. La imagen propia de MarkText muestra una tabla y código. La de Typora muestra una búsqueda en carpetas. Cuando la tabla no dice que probamos algo, la respuesta procede de las guías de los creadores, del código de la aplicación, de solicitudes abiertas en GitHub o, para el complemento Zotero de Typora, de la página propia del complemento. Para la fila sobre Apple, ejecutamos una comprobación propia de línea de comandos de un Mac en las tres descargas sin abrir MarkText. Los precios proceden de las páginas propias de cada creador.\n\nCada informe es una persona que describe su propio uso. Las fuentes de cada aplicación se enumeran junto a sus informes. Los informes muestran patrones, no lo que piensa todo el mundo. Las listas de informes de errores nunca se puntúan, porque la gente acude allí cuando algo se rompe. La mayoría de los informes de Typora proceden de Hacker News, que atrae a programadores.\n\nLa exposición de nuestras imágenes es un plan de muestra. Las láminas son obras reales de Katsushika Hokusai, de la colección Open Access de The Met."
     },
     "cmp:typora:row:format-in-place.note": {
       "h": "eefb18ef67df",
@@ -533,8 +533,8 @@
       "t": "¿Cuál es la mejor alternativa gratuita a Typora?"
     },
     "cmp:typora:qa[2][1]": {
-      "h": "c119ea3c22df",
-      "t": "**MarkText es la coincidencia más cercana** para la misma página única y limpia, aunque en Linux cambiar un encabezado y guardar perdió parte de una tabla, así que pruébalo primero en copias. **Zettlr es la mejor opción** para trabajo largo o académico."
+      "h": "3212e38cf4b1",
+      "t": "**MarkText es lo más parecido a la página única y limpia de Typora.** Conserva una copia de cualquier archivo con tablas. En Linux, parte de una tabla desapareció tras un cambio de encabezado y un guardado.\n\nPara una tesis o un libro con citas, elige Zettlr."
     },
     "cmp:typora:qa[2][2]": {
       "h": "9964a33f0263",
@@ -629,8 +629,8 @@
       "t": "Historial de versiones de Typora"
     },
     "cmp:typora:trial.summary": {
-      "h": "7d098ddfad5e",
-      "t": "En un Mac, **Zettlr fue más rápido al cortar casi todo un libro y al guardarlo como PDF, y Typora fue más rápido al guardarlo como página web.** El corte tardó unos 1.86 segundos en Typora y 0.24 en Zettlr. El PDF tardó unos 6.2 segundos en Typora y 3.7 en Zettlr, y la página web (HTML) unos 1.9 en Typora y 2.8 en Zettlr."
+      "h": "215d3e493ee7",
+      "t": "En un Mac, **Zettlr cortó casi un libro entero en aproximadamente una octava parte del tiempo que tardó Typora.** Zettlr también guardó el libro como PDF más rápido, mientras que Typora terminó antes la página web (HTML)."
     },
     "cmp:typora:trial.method": {
       "h": "15c2a61813ae",

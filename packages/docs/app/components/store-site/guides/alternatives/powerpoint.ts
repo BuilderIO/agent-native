@@ -363,7 +363,7 @@ export const powerpointAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "12 of 19 passed" },
             { status: "partial", text: "Opens, with losses" },
-            "In DeckCraft’s web editor, 12 of 19 decks looked right. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft.",
+            "Seven decks looked different in DeckCraft’s web editor. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft.",
           ],
         },
         {
@@ -392,9 +392,9 @@ export const powerpointAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check of 26 decks, speaker notes matched in all 26 and words in 25.",
+        "DeckCraft’s web editor couldn’t use the installed fonts we tried. In a separate set of 26 decks saved with the command-line tool, all kept their speaker notes and 25 kept the same text.",
     },
-    body: "**DeckCraft opened all 19 PowerPoint files, though 7 of 19 looked different in its web editor** (18 of 19 looked right back in PowerPoint). Open Slide can’t import a PowerPoint deck at all.\n\n**Google Slides opened all 11 files in a separate set, but layout was not graded.** We checked only that we could reach the last slide, so the grade says nothing about how slides look or how edits come back in PowerPoint.",
+    body: "**DeckCraft opened all 19 decks, but seven looked different in its web editor.** Back in PowerPoint, 18 looked right. Open Slide can’t import a PowerPoint deck.\n\n**Google Slides opened all 11 files in a separate set, but layout was not graded.** We checked only that we could reach the last slide, so the grade says nothing about how slides look or how edits come back in PowerPoint.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",

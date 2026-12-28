@@ -109,8 +109,8 @@
       "t": "匯入內容"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "dd931853f23f",
-      "t": "這裡沒有測試直接從 Todoist 匯入，也沒有測試真正的 Todoist CSV 匯出，而我們那份兩列的 CSV 在沒有警告的情況下捨棄了一個重複日期。"
+      "h": "9743c8963593",
+      "t": "在我們兩列的範例中，一個重複的截止日期毫無警告地消失了。我們還沒有試過直接轉移，或 Todoist 自己匯出的 CSV。"
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -133,8 +133,8 @@
       "t": "對應欄位後可匯入"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "75e7e5386456",
-      "t": "請自行設定標題和到期日欄位（在我們那份兩列的 CSV 中，未對應 priority 時，標題和純日期都成功帶入，而 @Rooms 這類標籤仍留在標題裡）。**「every Friday」這類重複日期可能會在沒有日期、沒有重複設定、也沒有警告的情況下到來**。"
+      "h": "e93008ad28cf",
+      "t": "選擇標題和截止日期欄，並讓優先順序留空，保留了兩個任務名稱和一般日期。@Rooms 留在標題中，而且**「every Friday」同時遺失了日期和重複設定**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -349,8 +349,8 @@
       "t": "Vikunja Android 測試版包含主畫面小工具。"
     },
     "rev:vikunja:note:repeating": {
-      "h": "0f2ec22d5f3b",
-      "t": "每月任務會在同一日期重複，目前不支援每月第一個星期二這類規則。我們輸入「每 2 週」時，Vikunja 設定了重複規則，也把今天設為到期日。"
+      "h": "37ca3920f763",
+      "t": "輸入「every 2 weeks」也會把第一次截止日期設為今天。每月的任務會在同一個日期重複，所以你無法把它排在每個月的第一個星期二。"
     },
     "rev:vikunja:note:subtasks": {
       "h": "653b2c705141",
@@ -361,8 +361,8 @@
       "t": "Todoist 免費方案可儲存 3 個。"
     },
     "rev:vikunja:note:import": {
-      "h": "faaf4e566aba",
-      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單，也能從 Todoist、Trello、TickTick 等服務匯入資料。對於以 Todoist 格式建立、只有兩列的 CSV，若使用 Vikunja 預設的欄位選項，匯入後會有兩個沒有標題、也沒有日期的任務。在應用程式中設定標題和到期日欄位並略過優先順序後，兩個任務名稱和一般日期都成功匯入；寫成 @Rooms 的標籤留在標題中，而「每週五」則匯入成沒有日期、沒有重複設定，也沒有任何警告的任務。"
+      "h": "9abf8fdccf6e",
+      "t": "Todoist 可以開啟 CSV 檔案和 Microsoft To Do 清單。Vikunja 提供從 Todoist、Trello、TickTick 等來源匯入。在一個用 Todoist 版面製作的兩列 CSV 中，Vikunja 自己的欄位選擇會產生兩個沒有標題、也沒有日期的任務。我們在應用程式中設定了標題和截止日期欄，並把優先順序排除後，兩個名稱和一般日期都傳進來了，寫為 @Rooms 的標籤留在標題中，「every Friday」則在沒有日期、沒有重複設定、也沒有警告的情況下傳進來。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

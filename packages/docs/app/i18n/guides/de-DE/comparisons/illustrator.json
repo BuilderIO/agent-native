@@ -353,8 +353,8 @@
       "t": "Was VectorCraft liest und schreibt"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**Keine dieser drei Apps kann natives .ai zuverlässig hin und her übertragen**, und SVG-Exporte können trotzdem Effekte oder Schriftarten verändern."
+      "h": "c566aa33d08d",
+      "t": "**Behalten Sie Illustrator, wenn ein Kunde eine bearbeitbare .ai-Datei zurück braucht.** Selbst eine SVG-Kopie kann Effekte oder Schriften verändern."
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": "Speichert .ai, aber nicht zuverlässig"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "11 von 20 Zeichnungen bestanden"
+      "h": "3cff4691b7b9",
+      "t": "11 bestanden, 8 fehlgeschlagen, 1 unklar"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "Einige **Pinsel und Effekte werden zu einfachen Formen**. Exportierte SVGs können rosa Kästen hinter Text und feine Linien über vollflächigen Kartengebieten bekommen (8 von 20 Zeichnungen scheiterten, 1 war unklar)."
+      "h": "ed9b08e09f5d",
+      "t": "Manche **Pinselstriche und Effekte werden zu einfachen Formen**. Exportierte SVGs können rosa Kästen hinter Text und feine Linien über einfarbige Bereiche einer Karte aufnehmen."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "Lässt sich nach dem Nachzeichnen eines Fotos eine einzelne Farbe bearbeiten?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**Das Erweitern der Nachzeichnung macht einzelne Flecken bearbeitbar**, obwohl Farben kippen und feine Details fleckig wirken können. Bei uns wurde Orange zu Braun auf einem Foto mit 2,000 Pixeln, über den von der App empfohlenen 1,500."
+      "h": "d2785154a93a",
+      "t": "**Das Erweitern der Nachzeichnung macht einzelne Flecken bearbeitbar**, obwohl Farben kippen und feine Details fleckig wirken können. VectorCraft verwandelte orange Flecken auf dem Flügel des Schmetterlings in braun. Unser Foto war 2,000 Pixel breit, über den empfohlenen 1,500 der App."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -665,20 +665,20 @@
       "t": "Der aktuelle Stand von VectorCraft"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "Funktioniert es auf einem iPad?"
+      "h": "b5221e464761",
+      "t": "Kann ich VectorCraft auf einem iPad verwenden?"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "Illustrator hat eine iPad-App. VectorCraft nicht. Es läuft auf Mac, Windows, Linux und in einem Desktop-Browser."
+      "h": "8903a50f62b8",
+      "t": "Nein. Illustrator hat eine iPad-App. VectorCraft läuft auf Mac, Windows, Linux und in einem Desktop-Browser."
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "Wo VectorCraft läuft"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "Und was ist mit Inkscape?"
+      "h": "b446647e4297",
+      "t": "Kann Inkscape eine Illustrator-Datei speichern?"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",

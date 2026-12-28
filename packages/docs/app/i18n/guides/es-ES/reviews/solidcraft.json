@@ -595,6 +595,14 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "Antes de imprimir, el mod opcional Check bed fit muestra cómo encajará la pieza en la cama de tu impresora. Puedes definir cuánto espacio dejar a su alrededor."
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "Una placa con orificios en SolidCraft. Check bed fit muestra que la pieza encaja en la cama de la impresora en las seis posiciones. La holgura se cambia a 25 mm y después se cierra el diálogo."
     }
   }
 }

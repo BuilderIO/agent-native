@@ -89,12 +89,12 @@
       "t": "Une tête d’imprimante 3D rouge et noire sur un rail dans FreeCAD, avec la liste de ses pièces à gauche"
     },
     "rev:freecad:slides[0].alt": {
-      "h": "360ecd2c4103",
-      "t": "Vue éclatée dans FreeCAD montrant les pièces d’un modèle de ferry fictif."
+      "h": "e567ed1ac76f",
+      "t": "Deux vis se soulèvent d'une plaque dans la vue éclatée de FreeCAD."
     },
     "rev:freecad:slides[0].clip.alt": {
-      "h": "360ecd2c4103",
-      "t": "Vue éclatée dans FreeCAD montrant les pièces d’un modèle de ferry fictif."
+      "h": "e567ed1ac76f",
+      "t": "Deux vis se soulèvent d'une plaque dans la vue éclatée de FreeCAD."
     },
     "rev:freecad:slides[1].alt": {
       "h": "363fb836fc74",
@@ -249,8 +249,8 @@
       "t": "Puis-je vérifier l’ajustement des pièces entre elles ?"
     },
     "rev:freecad:story:moving-assembly.body": {
-      "h": "b00c44668681",
-      "t": "**Vous pouvez vérifier le mouvement des pièces et repérer leurs chevauchements.** Une liaison peut permettre à une goupille de coulisser le long de son axe, et une vue éclatée aide à assembler les pièces.\n\nPour vérifier un jeu, sélectionnez deux pièces dans une position donnée. Nous n’avons pas vérifié la détection automatique des collisions pendant tout le mouvement."
+      "h": "37a2ee64c5f2",
+      "t": "**Vous pouvez vérifier comment les pièces bougent et où elles se chevauchent.** Une liaison peut laisser une broche coulisser le long de son axe, et une vue éclatée montre où va chaque pièce. Observez comment les deux vis se soulèvent de la plaque le long de leurs axes.\n\nPour un contrôle de jeu, sélectionnez deux pièces dans une position donnée. Nous n'avons pas vérifié la détection automatique de collisions tout au long du mouvement."
     },
     "rev:freecad:story:moving-assembly.img[0].alt": {
       "h": "1585f041570d",
@@ -595,6 +595,10 @@
     "gr:reviews/freecad:SOLIDWORKS:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Impossible de tester pour le moment"
+    },
+    "rev:freecad:story:moving-assembly.clip.alt": {
+      "h": "e567ed1ac76f",
+      "t": "Deux vis se soulèvent d'une plaque dans la vue éclatée de FreeCAD."
     }
   }
 }

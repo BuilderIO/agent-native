@@ -381,8 +381,8 @@
       "t": "ComfyUI 能做视频吗？"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].a": {
-      "h": "1dec97c782b6",
-      "t": "**可以，不过视频模型需要大量时间和内存。**一位用户在为照片制作动画时差点耗尽内存；另一位用户在 MacBook Pro 上花了一个多小时制作 9 秒视频。"
+      "h": "78f974312144",
+      "t": "**可以，但一个短片段可能需要大量时间和内存。** 一位 MacBook Pro 用户花了一个多小时制作了九秒视频。另一位用户在给照片制作动画时几乎用尽了内存。"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].sources[0]": {
       "h": "e866c9eddf22",

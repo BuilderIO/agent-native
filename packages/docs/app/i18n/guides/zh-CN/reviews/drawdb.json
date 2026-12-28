@@ -101,12 +101,12 @@
       "t": "drawDB 中自制的植物园架构。在侧边栏展开 gardens 表并点击 Add column，会在表卡片中添加第五行，并让 Problems 从 0 增至 2；随后撤销并收起表格，架构便恢复初始状态。"
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "58b8963e96c6",
-      "t": "drawDB 中虚构港口架构的导出对话框。"
+      "h": "a531c3f8988c",
+      "t": "drawDB 中的 Export as 菜单会打开航班数据库的 DBML 选项。"
     },
     "rev:drawdb:slides[1].clip.alt": {
-      "h": "58b8963e96c6",
-      "t": "drawDB 中虚构港口架构的导出对话框。"
+      "h": "a531c3f8988c",
+      "t": "drawDB 中的 Export as 菜单会打开航班数据库的 DBML 选项。"
     },
     "rev:drawdb:perf": {
       "h": "9ef495e661ae",
@@ -285,8 +285,8 @@
       "t": "我可以私下分享 drawDB 图表吗？"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "514cefc1b2f2",
-      "t": "**私密图表直接以文件形式发送更安全。**drawDB 的代码显示，打开 Share 时可能会先将副本上传到网上，再让您发送链接。dbdiagram.io 表示，新图表默认是私密的。"
+      "h": "bb7bfc8818a3",
+      "t": "**直接发送文件是私有图表更安全的选择。** 选择 File → Export as → DBML 即可发送表定义。drawDB 的代码表明，打开 Share 可能会在你发送链接之前就将副本放到网上。dbdiagram.io 表示，新建图表默认是私有的。"
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -587,6 +587,10 @@
     "gr:reviews/drawdb:dbdiagram.io:Performance.st": {
       "h": "f83d298e6751",
       "t": "未评分"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "a531c3f8988c",
+      "t": "drawDB 中的 Export as 菜单会打开航班数据库的 DBML 选项。"
     }
   }
 }

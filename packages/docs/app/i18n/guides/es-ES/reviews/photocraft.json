@@ -81,8 +81,8 @@
       "t": "**Los recortes y las eliminaciones grandes requieren trabajo manual.** Una estrella pequeña desapareció sin dejar rastro, pero al quitar un autobús quedó una zona irregular que hubo que reparar con el Tampón de clonar."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "e21eb41baf04",
-      "t": "**Las curvas rápidas pueden quedar dentadas.** Un pincel pequeño y duro dejó esquinas donde Photoshop dibujó una línea suave, aunque los pinceles grandes y suaves funcionaron bien."
+      "h": "136b0e846214",
+      "t": "**Los trazos rápidos pueden verse dentados en la app para Mac.** Un pincel duro pequeño dejó esquinas en los bucles cerrados. Una curva rápida en la edición web se veía suave."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
@@ -141,8 +141,8 @@
       "t": "Get instala la versión web distribuida por Agent-Native. Abrimos las plantillas de Photoshop en la versión web, y los archivos de muestra pequeños y los pósteres en la aplicación para Mac de PhotoCraft. Revelamos una foto RAW en la versión web y diez con la herramienta de línea de comandos de la aplicación para Mac. Para comprobar el color, desactivamos una capa de Tono/saturación en una foto de Hubble con capas en las dos aplicaciones para Mac y comparamos las imágenes. La tabla de funciones enlaza nuestras pruebas y la documentación de los creadores."
     },
     "rev:photocraft:method[5][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "Usamos la aplicación para Mac para los trazos de pincel, los recortes, la eliminación de objetos y los cambios de objetos inteligentes. Mantuvimos la configuración predeterminada para los recortes, la eliminación de objetos y los cambios. "
+      "h": "985d4ff51243",
+      "t": "Comparamos los trazos del pincel con Photoshop usando la app para Mac de PhotoCraft. También dibujamos una curva rápida en la edición web, donde los controles de tamaño y dureza no cambiaban el trazo. Usamos la app para Mac para recortes, eliminación de objetos e intercambios de Smart Object. Mantuvimos la configuración predeterminada para recortes, eliminación de objetos e intercambios."
     },
     "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
@@ -193,8 +193,8 @@
       "t": "La nota de Compatibilidad de PhotoCraft abarca 19 plantillas publicadas."
     },
     "rev:photocraft:method[10][0]": {
-      "h": "14199c9f22e4",
-      "t": "Imágenes: Un pincel duro dejó esquinas en los bucles que dibujamos rápidamente; con un pincel suave, el trazo quedó liso. Con un clic quedó gran parte del fondo alrededor del búho; dibujar un recuadro ayudó, pero aun así tuvimos que limpiar los bordes. Photoshop mantuvo lisos los bucles incluso al dibujar rápidamente con un pincel pequeño y duro."
+      "h": "88228928ff72",
+      "t": "En PhotoCraft para Mac, un clic dejó gran parte del fondo alrededor del búho. Dibujar un rectángulo ayudó, pero aún tuvimos que limpiar los bordes."
     },
     "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
@@ -221,12 +221,8 @@
       "t": "¿Qué tan suaves salen las curvas dibujadas con un ratón?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "318bf1b437c8",
-      "t": "Los pinceles grandes y suaves dejaron trazos lisos. **Las curvas rápidas con un pincel pequeño y duro salieron angulosas.** Usamos solo un ratón."
-    },
-    "rev:photocraft:story:brush-strokes.credit[0]": {
-      "h": "4dabf5d903d5",
-      "t": "Un ratón o un lápiz que envíe más posiciones puede dibujar curvas más suaves."
+      "h": "86a94df38b6a",
+      "t": "**En PhotoCraft para Mac, un pincel suave grande nos dio curvas suaves.** Con un pincel duro pequeño, los bucles cerrados dibujados rápidamente con ratón salieron angulosos. Photoshop mantuvo esos bucles suaves."
     },
     "rev:photocraft:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -743,6 +739,10 @@
     "rev:photocraft:story:cutouts.b[3].img[0].detail": {
       "h": "498b3f19aa47",
       "t": "con un recuadro"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].t[0]": {
+      "h": "2f360b4f0e3c",
+      "t": "En la edición web que obtienes aquí, un trazo rápido con ratón se veía suave. Cambiar los ajustes del pincel no cambiaba la línea, así que no pudimos comparar pinceles duros y suaves allí."
     }
   }
 }

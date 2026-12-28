@@ -381,8 +381,8 @@
       "t": "O ComfyUI pode fazer vídeos?"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].a": {
-      "h": "1dec97c782b6",
-      "t": "**Sim, mas os modelos de vídeo exigem muito tempo e memória.** Uma pessoa quase ficou sem memória ao animar uma foto, e outra levou mais de uma hora para criar nove segundos de vídeo em um MacBook Pro."
+      "h": "78f974312144",
+      "t": "**Sim, mas um clipe curto pode levar muito tempo e memória.** Um usuário de MacBook Pro passou mais de uma hora fazendo nove segundos de vídeo. Outro usuário quase ficou sem memória ao animar uma foto."
     },
     "alt:midjourney:app:comfyui.rev.qa[2].sources[0]": {
       "h": "e866c9eddf22",

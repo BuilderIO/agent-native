@@ -237,8 +237,8 @@
       "t": "Werden meine PowerPoint-Überschriften noch passen?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**Eine andere Schriftart kann dazu führen, dass eine Überschrift in eine zweite Zeile rutscht.** In der Foliensortierung erkennen Sie überladene Überschriften. Zoomen Sie heran, um kleine Beschriftungen zu prüfen.\n\nDeckCraft warnt, dass arabische oder hebräische Buchstaben als Kästchen erscheinen können. Auf dem Mac verwendet die separate Desktop-App installierte Schriftarten. Ein Nutzer hatte jedoch weiterhin Probleme mit einer arabischen Schriftart."
+      "h": "c0db9cc621f6",
+      "t": "**Eine andere Schriftart kann eine Überschrift in eine zweite Zeile schieben.** Die Folienübersicht hilft Ihnen, gedrängte Überschriften zu erkennen, aber zoomen Sie hinein, um kleine Beschriftungen zu prüfen.\n\nDie optionale Mod Flag overflow findet Text, der über seine Box hinausragt. Klicken Sie auf ein Ergebnis, um zur Folie zu springen und die Box auszuwählen.\n\nDeckCraft warnt, dass arabische oder hebräische Buchstaben als Kästchen erscheinen können. Auf dem Mac verwendet die separate Desktop-App installierte Schriftarten, auch wenn ein Nutzer dennoch Probleme mit einer arabischen Schriftart hatte."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -495,6 +495,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "Folie 7 der NASA-Präsentation im Webeditor von DeckCraft, wobei Überschrift und Aufzählungspunkte neu umgebrochen und weiterhin lesbar sind"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "Die integrierte Northern Lights-Präsentation von DeckCraft in der Slide Sorter-Ansicht. Flag overflow listet eine Textbox, die zu hoch ist, auf Folie 1. Ein Klick darauf öffnet die Folie mit ausgewähltem Untertitel, dessen zweite Zeile unterhalb der Box liegt. Danach erscheinen die Folien wieder."
     }
   }
 }

@@ -325,3 +325,18 @@ it("links each extra feedback summary to a real review section", () => {
     expect(sample.userNote.anchor).toBe("#reports-" + id);
   }
 });
+
+it("keeps a written-out cell under its own app on the Zen review", () => {
+  const review = reviewFor("zen");
+  if (!review) throw new Error("Missing review: zen");
+  const { grid } = reviewReport(review);
+  // The guide's table has Arc first; the review puts Zen first.
+  expect(grid.apps).toEqual(["Zen", "Arc"]);
+  const rows = grid.rows.filter((row) => row.shown?.length);
+  expect(rows).toHaveLength(2);
+  for (const row of rows) {
+    expect(row.shown).toEqual([1]);
+    expect(row.reasons).toEqual(["", "Arc has shut down"]);
+    expect(row.values[0]).toBe("verified");
+  }
+});

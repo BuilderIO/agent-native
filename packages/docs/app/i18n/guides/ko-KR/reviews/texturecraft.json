@@ -265,8 +265,8 @@
       "t": "게임 텍스처에 필요한 메모리 용량을 가늠할 수 있나요?"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "08ae41dad600",
-      "t": "**무료 Budget maps 모드는 프로젝트 텍스처에 필요한 메모리 용량을 추정합니다.** 여기서 너비와 높이를 절반으로 줄이면 예상 용량이 9.33 MB에서 2.33 MB로 줄어듭니다.\n\nTextureCraft에는 Unreal, Unity, Godot, Roblox용 내보내기 사전 설정이 있습니다. Adobe는 Painter에서 Unreal, Unity, Roblox를 지원한다고 안내합니다.\n\n두 앱 모두 스튜디오에서 맵을 다른 방식으로 패킹할 때 사용할 사용자 지정 템플릿을 지원한다고 합니다. 게임 엔진에서 내보낸 파일은 테스트하지 않았습니다."
+      "h": "17b11911e080",
+      "t": "**무료 Budget maps 모드는 프로젝트의 텍스처에 필요한 메모리를 추정해 줍니다.** 정지 이미지에서는 너비와 높이를 절반으로 줄이면 추정치가 9.33 MB에서 2.33 MB로 줄어듭니다.\n\n메모리를 줄이는 또 다른 방법도 있습니다. 클립에 등장하는 꽃병과 받침대에서는 압축 형식을 선택하고 밉 레벨을 끄면 추정치가 29.33 MB에서 7 MB로 낮아집니다.\n\nTextureCraft는 Unreal, Unity, Godot, Roblox용 내보내기 프리셋을 제공합니다. Adobe는 Painter용으로 Unreal, Unity, Roblox를 제공합니다.\n\n두 제품 모두 맵을 다르게 패킹하는 스튜디오를 위한 사용자 지정 템플릿을 설명합니다. 저희는 게임 엔진에서 이 내보내기 기능을 직접 시험해 보지는 않았습니다."
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -495,6 +495,10 @@
     "rev:texturecraft:story:painting-by-hand.clip.alt": {
       "h": "2089e8acb3db",
       "t": "왼쪽에 무늬 없는 흰색 구가, 오른쪽에 빈 평평한 텍스처가 표시된 TextureCraft 화면. 포인터가 구를 가로질러 굵은 검붉은 획을 칠하면 평평한 텍스처에도 함께 나타나며, 이어서 그 획이 실행 취소됩니다."
+    },
+    "rev:texturecraft:story:game-textures.clip.alt": {
+      "h": "5ed29f06f67e",
+      "t": "TextureCraft에서 Budget maps는 벽돌 꽃병과 받침대의 텍스처 맵에 필요한 메모리 양을 표시합니다. 밉 레벨 없이 압축 형식을 선택하면 총량이 29.33 MB에서 7 MB로 줄어듭니다. 그러면 창이 닫힙니다."
     }
   }
 }

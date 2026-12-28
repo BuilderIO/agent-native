@@ -353,8 +353,8 @@
       "t": "Ce que VectorCraft lit et écrit"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**Aucune de ces trois applications ne prend en charge de manière fiable l'aller-retour avec les fichiers .ai natifs**, et les exports SVG peuvent encore modifier les effets ou les polices."
+      "h": "c566aa33d08d",
+      "t": "**Gardez Illustrator si un client a besoin de recevoir un fichier .ai modifiable.** Même une copie en SVG peut modifier les effets ou les polices."
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": "Enregistre .ai, mais pas de manière fiable"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "Dessins 11 des 20 réussis"
+      "h": "3cff4691b7b9",
+      "t": "11 réussis, 8 échecs, 1 incertain"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "Certaines **brosses et effets deviennent des formes simples**. Les SVG exportés peuvent présenter des cadres roses derrière le texte et de fines lignes sur des zones de carte unies (8 dessins sur 20 ont échoué et 1 était incertain)."
+      "h": "ed9b08e09f5d",
+      "t": "Certains **pinceaux et effets deviennent de simples formes**. Les SVG exportés peuvent afficher des encadrés roses derrière le texte et de fines lignes sur les zones pleines d’une carte."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "Peut-on modifier une seule couleur après avoir vectorisé une photo ?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**Développer le tracé rend les zones individuelles modifiables**, même si les couleurs peuvent changer et les détails fins peuvent sembler mouchetés. Le nôtre a viré du orange au brun sur une photo de 2 000 pixels, au-dessus des 1 500 recommandés par l’application."
+      "h": "d2785154a93a",
+      "t": "**L’expansion du tracé rend les zones individuelles modifiables**, même si les couleurs peuvent changer et que les détails fins peuvent paraître mouchetés. VectorCraft a transformé des zones orange sur l’aile du papillon en brun. Notre photo faisait 2 000 pixels de large, au-dessus des 1 500 recommandés par l’application."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -665,20 +665,20 @@
       "t": "État actuel de VectorCraft"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "Est-ce compatible avec un iPad ?"
+      "h": "b5221e464761",
+      "t": "Puis-je utiliser VectorCraft sur un iPad ?"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "Illustrator propose une application pour iPad. VectorCraft n’en propose pas. Il fonctionne sur Mac, Windows, Linux et dans un navigateur de bureau."
+      "h": "8903a50f62b8",
+      "t": "Non. Illustrator a une application iPad. VectorCraft fonctionne sur Mac, Windows, Linux et dans un navigateur de bureau."
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "Systèmes compatibles avec VectorCraft"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "Et Inkscape ?"
+      "h": "b446647e4297",
+      "t": "Inkscape peut-il enregistrer un fichier Illustrator ?"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",

@@ -875,10 +875,17 @@
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "Umami": 0
+      "Umami": 0,
+      "PostHog": 263
     },
-    "counts": {
-      "PostHog": "In our test, self-hosted PostHog brought in 10 of 10 events and 5 of 5 users from a made-up Amplitude export, and passed 248 of 248 property checks, dates included. It’s a small test on our own data, so it has no letter. Times were stored a few milliseconds late, and OS version data was wrong. We added the import worker by hand and used our own file storage. We didn’t test Amplitude’s API route, PostHog Cloud, groups or importing twice."
+    "totals": {
+      "PostHog": 273
+    },
+    "importChecks": {
+      "PostHog": true
+    },
+    "notes": {
+      "PostHog": "PostHog imported all 10 events and 5 users and passed 248 property checks, but all 10 events showed the importer’s OS version instead of the visitor’s. We used our own storage and added the worker by hand. We didn’t test the direct API, PostHog Cloud, groups or repeat imports."
     },
     "instead": {
       "Umami": "Umami has no way to import Amplitude events"

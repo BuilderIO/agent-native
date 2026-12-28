@@ -549,8 +549,8 @@
       "t": "Thunderbird 片段：這是我們錄製的虛構 Orders 資料夾，沒有真實郵件。"
     },
     "orig:superhuman:perf.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman 開啟收件匣用了 0.65 秒，開啟一封郵件用了 0.71 秒。Agent-Native Mail 分別用了 2.53 秒和 1.86 秒。Mail 在搜尋方面快得多。七次搜尋總共用了 0.64 秒，Superhuman 則用了 2.14 秒。"
+      "h": "af0cc9dc2748",
+      "t": "Superhuman 讀取新郵件更快。收件匣和個別訊息都在一秒內開啟。Agent-Native Mail 尋找舊郵件更快，完成七次搜尋的時間不到前者的三分之一。"
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -573,8 +573,8 @@
       "t": "收件匣測試五輪，其他每項任務三輪 · Mac · 2026 年 12 月 27 日"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "39e9c7873cbb",
-      "t": "Superhuman 開啟收件匣用了 0.65 秒，開啟一封郵件用了 0.71 秒。Agent-Native Mail 分別用了 2.53 秒和 1.86 秒。Mail 在搜尋方面快得多。七次搜尋總共用了 0.64 秒，Superhuman 則用了 2.14 秒。"
+      "h": "af0cc9dc2748",
+      "t": "Superhuman 讀取新郵件更快。收件匣和個別訊息都在一秒內開啟。Agent-Native Mail 尋找舊郵件更快，完成七次搜尋的時間不到前者的三分之一。"
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -585,8 +585,8 @@
       "t": "Superhuman 開啟收件匣和郵件的速度比 Agent-Native Mail 快。"
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "7470024c0515",
-      "t": "Mail 完成了七次搜尋，只用了 0.64 秒。Superhuman 用了 2.14 秒。Mail 的 C 等級雖然接近 D 等級，但只要排除其中任何一輪，仍然維持在 C 等級。"
+      "h": "267f5b8057eb",
+      "t": "Mail 的優勢在於搜尋。它的 C 級接近 D 級，但排除任何一輪，仍能保持在 C 級。"
     }
   }
 }

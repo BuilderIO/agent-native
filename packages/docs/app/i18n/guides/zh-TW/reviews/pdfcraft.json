@@ -619,6 +619,10 @@
     "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "在掃描檢查方面，PdfCraft 的命令列工具在 Mac 上讀取了十頁轉為圖片的英文頁面。我們不計順序計算相符單字。我們沒有測試手寫字或掃描器。"
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "在 PdfCraft 網頁版中，把綠色頁面從第 2 頁拖到第 4 頁，黃色和紫色頁面就會往上移。"
     }
   }
 }

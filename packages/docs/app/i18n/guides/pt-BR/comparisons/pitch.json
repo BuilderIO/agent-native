@@ -337,8 +337,8 @@
       "t": "Suas apresentações do Pitch vão abrir?"
     },
     "alt:pitch:compat.body": {
-      "h": "d5d592e5bc46",
-      "t": "**Uma cópia exportada para PowerPoint não foi testada.** Um plano pago do Pitch pode exportar um arquivo PowerPoint para o DeckCraft, mas não testamos essa transferência.\n\n**Animações e vídeos carregados não sobrevivem à exportação.** Os vídeos viram imagens estáticas, e o Open Slide não consegue importar o deck exportado."
+      "h": "62212e2040a0",
+      "t": "**Uma exportação do Pitch para PowerPoint perde animações e transforma vídeos enviados em imagens estáticas.** A exportação exige um plano pago.\n\nO DeckCraft abre arquivos do PowerPoint, mas não tentamos um do Pitch. O Open Slide não consegue importar o deck exportado."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -677,8 +677,8 @@
       "t": "Posso mover minhas apresentações do Pitch para uma opção gratuita?"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "9cd85bf9f8fb",
-      "t": "**Exporte um arquivo do PowerPoint para o DeckCraft e mantenha o original no Pitch.** Confira se seu plano inclui a exportação, porque Open Slide não consegue importar o arquivo e não testamos uma exportação do Pitch no DeckCraft."
+      "h": "0c433218d2b9",
+      "t": "**Mantenha seu original do Pitch.** Um plano pago permite exportar um arquivo do PowerPoint, mas não tentamos abrir uma exportação do Pitch no DeckCraft. O Open Slide não consegue importá-la."
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",

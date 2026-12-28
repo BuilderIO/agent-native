@@ -595,6 +595,14 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "Vor dem Drucken zeigt die optionale Mod Check bed fit, in welcher Ausrichtung das Teil auf Ihr Druckbett passt. Sie können festlegen, wie viel Abstand Sie um das Teil herum lassen."
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "Eine Platte mit Bohrungen in SolidCraft. Check bed fit zeigt, dass das Teil in allen sechs Positionen auf das Druckbett passt. Der Abstand wird auf 25 mm geändert, dann schließt sich der Dialog."
     }
   }
 }

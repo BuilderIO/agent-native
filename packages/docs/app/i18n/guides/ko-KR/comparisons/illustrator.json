@@ -353,8 +353,8 @@
       "t": "VectorCraft가 읽고 쓰는 것"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**세 앱 모두 네이티브 .ai 파일을 안정적으로 왕복 변환하지 못하며**, SVG 내보내기에서도 효과나 글꼴이 여전히 달라질 수 있습니다."
+      "h": "c566aa33d08d",
+      "t": "**클라이언트가 편집 가능한 .ai 파일을 되돌려 받아야 한다면 Illustrator를 유지하세요.** SVG 복사본도 효과나 글꼴이 바뀔 수 있습니다."
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": ".ai 저장하지만 신뢰할 만하지 않음"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "그림 20개 중 11개 통과"
+      "h": "3cff4691b7b9",
+      "t": "11개 통과, 8개 실패, 1개 불명확"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "일부 **브러시와 효과가 단순한 도형으로 바뀝니다**. 내보낸 SVG에는 텍스트 뒤의 분홍색 상자와 단색 지도 영역을 가로지르는 가는 선이 생길 수 있습니다(그림 20개 중 8개가 실패했고 1개는 판단이 어려웠습니다)."
+      "h": "ed9b08e09f5d",
+      "t": "일부 **브러시와 효과가 일반 도형으로 바뀝니다**. 내보낸 SVG는 텍스트 뒤에 분홍색 상자가 생기고 지도에 단색으로 칠한 영역 위에 가는 선이 나타날 수 있습니다."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "사진을 벡터로 변환한 뒤 색 하나만 편집할 수 있나요?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**추적 결과를 확장하면 개별 영역을 편집할 수 있습니다**. 다만 색이 달라질 수 있고 세밀한 부분이 얼룩처럼 보일 수 있습니다. 권장 크기 1,500픽셀을 넘는 2,000픽셀 사진에서는 주황색이 갈색으로 바뀌었습니다."
+      "h": "d2785154a93a",
+      "t": "**추적을 확장하면 개별 패치를 편집할 수 있습니다**. 다만 색상이 달라지고 가는 디테일이 거칠게 보일 수 있습니다. VectorCraft는 나비 날개의 주황색 패치를 갈색으로 바꿨습니다. 우리 사진은 너비가 2,000픽셀이었고 앱이 권장한 1,500픽셀보다 컸습니다."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -665,20 +665,20 @@
       "t": "VectorCraft의 현재 상태"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "iPad에서도 사용할 수 있나요?"
+      "h": "b5221e464761",
+      "t": "iPad에서 VectorCraft를 사용할 수 있나요?"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "Illustrator에는 iPad 앱이 있습니다. VectorCraft에는 없습니다. Mac, Windows, Linux와 데스크톱 브라우저에서 실행됩니다."
+      "h": "8903a50f62b8",
+      "t": "아니요. Illustrator에는 iPad 앱이 있습니다. VectorCraft는 Mac, Windows, Linux와 데스크톱 브라우저에서 실행됩니다."
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "VectorCraft 실행 환경"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "Inkscape는 어떤가요?"
+      "h": "b446647e4297",
+      "t": "Inkscape가 Illustrator 파일을 저장할 수 있나요?"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",

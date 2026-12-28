@@ -221,16 +221,12 @@
       "t": "La même formule XLOOKUP dans Microsoft Excel, avec le même résultat"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "e3ec406e823c",
-      "t": "GridCraft indique aussi que Flash Fill peut compléter une colonne et que Goal Seek permet de retrouver une valeur à partir d’un résultat. La plupart des fonctions manquantes concernent des données externes, comme STOCKHISTORY et WEBSERVICE. Python dans Excel ne fonctionne pas non plus."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "f59a0189a8f5",
-      "t": "**Les dates et les virgules décimales peuvent être mal interprétées.** Une personne a signalé que GridCraft "
+      "h": "44bbbf93b424",
+      "t": "Dans l'édition web, changer un identifiant d'article de EQ-101 à EQ-102 met à jour le prix de 129 à 179. Ouvrez la cellule du prix pour voir quelles colonnes XLOOKUP utilise."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "5234c2877741",
-      "t": "Dans ce signalement, GridCraft a interprété 107,689 en allemand comme un nombre mille fois trop grand et a compris 1/4 comme le 4 janvier au lieu du 1er avril. Les noms de fonctions doivent être en anglais : saisissez donc SUM même si vous utilisez habituellement SUMME."
+      "h": "e3ec406e823c",
+      "t": "GridCraft indique aussi que Flash Fill peut compléter une colonne et que Goal Seek permet de retrouver une valeur à partir d’un résultat. La plupart des fonctions manquantes concernent des données externes, comme STOCKHISTORY et WEBSERVICE. Python dans Excel ne fonctionne pas non plus."
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
@@ -800,13 +796,37 @@
       "h": "8e62457b93b8",
       "t": "505 des 523 fonctions d’Excel"
     },
-    "rev:gridcraft:story:formulas.b[3].t[1]": {
+    "rev:gridcraft:story:formulas.b[3].img[0].detail": {
+      "h": "3fbbeba3459f",
+      "t": "Modification de l'identifiant de l'article dans l'édition web"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
+      "h": "070af4902fea",
+      "t": "Un tableau mensuel de deux lignes sur Sheet1 dans GridCraft. Données, Dépivoter les colonnes crée un tableau dépivoté de six lignes sur une nouvelle feuille, puis Annuler supprime la nouvelle feuille et revient au départ."
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
+      "h": "8a994c7817a0",
+      "t": "Deux lignes avec trois mois chacune deviennent six lignes sur une nouvelle feuille."
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].alt": {
+      "h": "7c8972bc667f",
+      "t": "Une liste fictive d’équipements dans l’édition web de GridCraft. Changer l’Item ID de EQ-101 à EQ-102 met à jour le prix XLOOKUP de 129 à 179, la cellule de prix s’ouvre pour afficher la formule, puis EQ-101 revient."
+    },
+    "rev:gridcraft:story:formulas.b[5].t[0]": {
+      "h": "f59a0189a8f5",
+      "t": "**Les dates et les virgules décimales peuvent être mal interprétées.** Une personne a signalé que GridCraft "
+    },
+    "rev:gridcraft:story:formulas.b[5].t[1]": {
       "h": "5219da002398",
       "t": "ignorait les paramètres régionaux"
     },
-    "rev:gridcraft:story:formulas.b[3].t[2]": {
+    "rev:gridcraft:story:formulas.b[5].t[2]": {
       "h": "7149fefb2520",
       "t": " sans avertissement."
+    },
+    "rev:gridcraft:story:formulas.b[6].t[0]": {
+      "h": "5234c2877741",
+      "t": "Dans ce signalement, GridCraft a interprété 107,689 en allemand comme un nombre mille fois trop grand et a compris 1/4 comme le 4 janvier au lieu du 1er avril. Les noms de fonctions doivent être en anglais : saisissez donc SUM même si vous utilisez habituellement SUMME."
     }
   }
 }

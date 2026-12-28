@@ -349,8 +349,8 @@
       "t": "**它沒有像 Google Sheets 那樣的共用連結。**多人可以編輯共用檔案，但變更要等每個人儲存後才會合併，而使用 Google 連結的人看不到您的副本。"
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "03ef07728328",
-      "t": "**前導零可能會消失。** 我們輸入 00123 時，Calc 將它變成了 123。"
+      "h": "9bcfdba6e3a8",
+      "t": "**前導零可能會消失。** Calc 在我們輸入時，就把產品代碼 00123 變成了 123。"
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -477,8 +477,8 @@
       "t": "開啟和儲存 Excel 檔案是付費功能。免費版適合從頭建立的試算表。"
     },
     "alt:google-sheets:compat.table.row[2].c[0]": {
-      "h": "209f3e632081",
-      "t": "另外測試 Excel 檔案"
+      "h": "de9d9033ba32",
+      "t": "僅限 Excel 檔案"
     },
     "alt:google-sheets:compat.table.row[2].c[1]": {
       "h": "5a37c219931c",
@@ -669,8 +669,8 @@
       "t": "重新計算、貼上與排序一份 120,000 列的工作簿"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "779c21f99263",
-      "t": "**GridCraft 在 2.1 秒內重新計算了 120,000 列，Google Sheets 則花了 6.2 秒。**另外兩項工作中，Google Sheets 較快。它貼上 60,000 列只花了 2.1 秒，GridCraft 花了 3 秒；排序工作簿也只花了 2.3 秒，GridCraft 花了 5.5 秒。"
+      "h": "25c5404c279f",
+      "t": "**GridCraft 重新計算 120,000 列的時間大約只有 Google Sheets 的三分之一。** Google Sheets 在重新整理資料方面更快。它排序試算表的時間不到一半，貼上 60,000 列也快了大約一秒。"
     },
     "cmp:google-sheets:trial.method": {
       "h": "d618e60d8468",
@@ -725,8 +725,8 @@
       "t": "速度慢的 Google 試算表在 GridCraft 中會比較快嗎？"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "90a6b0ecb23b",
-      "t": "**視工作而定。**使用 120,000 列的 Excel 工作簿時，GridCraft 重新計算的速度幾乎快了三倍，但貼上與排序則是 Google Sheets 較快。有使用者反映，GridCraft 處理大型檔案時會出現延遲或停滯。\n\n請下載一份 Excel 副本，除了等待時間，也請檢查總計是否正確。"
+      "h": "bf62fe836ee7",
+      "t": "**GridCraft 的網頁編輯器重新計算大型 Excel 試算表的速度幾乎是 Google Sheets 的三倍。** Google Sheets 在貼上和排序方面更快。有些使用者報告，GridCraft 在處理大型檔案時會延遲或凍結。\n\n下載一份 Excel 副本，除了等待時間外，也要檢查總計是否正確。"
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -817,8 +817,8 @@
       "t": "在 25,000 列資料上進行五項作業的三輪計時 · Linux · 2026 年 12 月 27 日"
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "98d8c151316c",
-      "t": "**在 Linux 上，LibreOffice Calc 在每一項作業都比 Univer Sheets 快。** 在 Calc 中貼上 25,000 列約花 0.6 秒，在 Univer Sheets 中則花了 2 秒；填充與重新計算在 Univer Sheets 中超過一秒，在 Calc 中幾乎即時完成；排序與篩選在兩者中都在五分之一秒或更短時間內完成。"
+      "h": "cbbb383652b7",
+      "t": "**在 Linux 上，LibreOffice Calc 每一項工作都比 Univer Sheets 更快完成。** 貼上 25,000 列時最容易看出差別。Calc 只花了遠小於一秒，Univer Sheets 需要大約兩秒。在 Calc 中，填入和重新計算都幾乎是瞬間完成。排序和篩選在兩個應用程式中都花了五分之一秒或更短。"
     },
     "cmp:google-sheets:add[1].method": {
       "h": "41f9178d156d",
@@ -833,8 +833,8 @@
       "t": "LibreOffice Calc 保留其在本頁 Mac 測試中獲得的速度等級。在此 Linux 測試中，它在每一項作業都最先完成。"
     },
     "cmp:google-sheets:trial.gn[Google Sheets]": {
-      "h": "008596290559",
-      "t": "我們在 Chrome 中針對重新計算、貼上與排序一份 120,000 列的 Excel 工作簿，對 Google Sheets 與 GridCraft 網頁版進行計時。Google Sheets 在線上運作，GridCraft 則在 Mac 上執行。"
+      "h": "d68b9cace21f",
+      "t": "此評級涵蓋在 Chrome 中重新計算、貼上和排序一個 120,000 列的 Excel 試算表。Google Sheets 在線上執行，GridCraft 的網頁版則在本機 Mac 上執行。"
     },
     "cmp:google-sheets:trial.gn[GridCraft]": {
       "h": "fa0fed175886",

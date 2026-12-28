@@ -34,7 +34,7 @@ export const openpencil: AppGuide = {
     ],
     bad: [
       "**Clients can’t click through a flow.** Switches and menus can respond in a preview and you can present slides, but use Figma or FigCraft to link whole screens.",
-      "**OpenPencil’s own view can look wrong even when the saved file is fine.** All 11 files we could judge looked different inside OpenPencil, while 19 of 20 returned copies matched back in Figma.",
+      "**OpenPencil’s preview can be misleading.** A logo disappeared in one design, yet almost every copy looked right when reopened in Figma.",
       "**Pictures can disappear or lose color.** Imported images can turn into gray boxes, lose embedded logos or flatten into black silhouettes.",
       "**Building a design system takes extra work.** You can’t replace text across a design, create new text and color styles or connect to Figma’s libraries.",
     ],
@@ -96,7 +96,7 @@ export const openpencil: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**19 of 20 returned copies matched in Figma**, though every design we could judge looked different inside OpenPencil itself.",
+        "**Check the finished design in Figma.** Every design we could judge looked different in OpenPencil, even though nearly all the saved copies matched in Figma.",
       columns: ["Result", "What to expect"],
       rows: [
         {

@@ -141,8 +141,8 @@
       "t": "**Audition의 컷과 효과는 Audacity에서 편집 가능한 상태로 남지 않습니다.** 프로젝트를 옮기려면 각 트랙을 오디오로 내보내야 하고, 편집한 WAV 파일은 Audition에서 그대로 돌아왔습니다."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "짧은 모노 WAV 파일에서 시험했습니다. 저희는 Audition에서 파형이 어떻게 보이는지 확인했고, 어떻게 들리는지는 확인하지 않았습니다."
+      "h": "2f5f09137923",
+      "t": "이 결과는 짧은 모노 WAV 파일이 Audition의 파형 표시에서 어떻게 보였는지를 다룹니다. 소리는 비교하지 않았습니다."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

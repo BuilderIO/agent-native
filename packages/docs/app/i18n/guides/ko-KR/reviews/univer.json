@@ -555,6 +555,10 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "제작자가 유료 상용 버전에서 판매하는 기능에 이제 0.5점을 주기 때문에 Univer Sheets의 기능 등급이 D에서 C로 올랐습니다. 무료 버전은 바뀌지 않았습니다."
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "가상의 창고 보급 표와 Quick pivot 패널이 열린 Univer Sheets입니다. Quick pivot 탭으로 전환하면 창고별, 품목별 상자 합계가 표시되고, 이후 Sheet1으로 돌아갑니다."
     }
   }
 }

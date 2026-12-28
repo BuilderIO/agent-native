@@ -437,12 +437,12 @@
       "t": "MailCraft 保留了 Outlook 的三窗格布局，并提供单行功能区，给邮件留出更多空间。你可以固定、标记或用颜色区分邮件，也可以在“全部收件箱”下合并多个账号。\n\n**Gmail 保留了“促销”和“社交”分组。** 对其他账号，右键点击发件人即可创建自己的分拣规则。"
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "功能区收起为一行的 MailCraft 收件箱，阅读窗格中打开了一封合成的高重要性会议更新"
+      "h": "7812bd866088",
+      "t": "滚动查看 MailCraft 的示例邮件时，右侧打开的邮件会保持在视图中。"
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "已收起的功能区"
+      "h": "92dc6202312b",
+      "t": "演示收件箱 (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -455,6 +455,14 @@
     "rev:mailcraft:story:meetings.b[2].img[0].detail": {
       "h": "0b20c69fc7ee",
       "t": "本地日历"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "功能区收起为一行的 MailCraft 收件箱，阅读窗格中打开了一封合成的高重要性会议更新"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "已收起的功能区"
     }
   }
 }

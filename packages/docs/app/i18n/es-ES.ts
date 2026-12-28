@@ -4667,6 +4667,9 @@ const esES = {
     scoreBreakdown: "Cómo se calcula por ahora la puntuación de {{app}}",
     gradeWeight: "{{n}}% de la nota",
     scoreWeight: "{{n}}% de la puntuación",
+    importChecks: "{{passed}} de {{total}} comprobaciones de importación",
+    amplitudeImport:
+      "PostHog importó los 10 eventos y los 5 usuarios y superó 248 comprobaciones de propiedades, pero en los 10 eventos mostró la versión del sistema operativo del importador en vez de la del visitante.",
     openingCount: "{{passed}} de {{total}} archivos · Solo apertura",
     otherFilesCount:
       "{{passed}} de {{total}} archivos distintos · Solo apertura",

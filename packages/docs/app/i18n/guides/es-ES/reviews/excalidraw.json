@@ -89,20 +89,16 @@
       "t": "**Conserva tus originales de Miro.** Si aún necesitas modificar un tablero, mantenlo en Miro y empieza tu próximo boceto en Excalidraw."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
-    },
-    "rev:excalidraw:slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
+      "h": "bf9e841e49f9",
+      "t": "Un diagrama de flujo de Excalidraw que muestra qué hacen el equipo de operaciones, la tripulación y los pasajeros cuando un vuelo se retrasa"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "e49c9b436257",
-      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+      "h": "c17b522a4a40",
+      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+      "h": "c17b522a4a40",
+      "t": "En un diagrama de flujo creado desde Mermaid, el cuadro Request access se desplaza hacia abajo y su flecha No lo sigue. Deshacer devuelve el cuadro a su posición original."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -225,8 +221,8 @@
       "t": "**Un boceto invita a dar opiniones sobre un diseño sin terminar.** Un usuario de Excalidraw dice que el aspecto «deja claro que los diseños son borradores y no planos definitivos»."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "a63f1aed9e9d",
-      "t": "Aquí la primera pregunta para un cliente es quién debe gestionar una interrupción del servicio. Para una entrega final, puedes alinear las líneas y elegir una fuente sencilla. No puedes poner una palabra en negrita dentro de una etiqueta, así que dale a una fecha límite su propia caja si necesita destacar."
+      "h": "212b881e6b45",
+      "t": "Aquí la primera pregunta para un cliente es quién debe encargarse de una interrupción del servicio. Para una entrega final, puedes alinear las líneas y elegir una fuente sencilla. No puedes poner en negrita una sola palabra dentro de una etiqueta, pero sí puedes resaltar un paso completo. Selecciona dos cuadros y cambia el color del trazo para teñir al mismo tiempo ambos contornos y sus etiquetas."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -559,6 +555,18 @@
     "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
       "h": "16d0ce21dc24",
       "t": "quién responde un ticket de soporte durante una interrupción"
+    },
+    "rev:excalidraw:slides[2].alt": {
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+    },
+    "rev:excalidraw:slides[2].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
+    },
+    "rev:excalidraw:story:customer-ready.clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Dos cuadros de componentes etiquetados (cuadro de diálogo para compartir y comprobación de acceso) unidos por una flecha en Excalidraw. Al seleccionar ambos e introducir un código hexadecimal de color azul apagado, tanto los contornos como las etiquetas pasan a azul y, al deshacer, vuelven al color carbón."
     }
   }
 }

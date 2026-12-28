@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "With 3,900 photos already in the library, **Immich took 25 seconds to add 300 more and show every preview**. Ente Photos took 1 minute 53 seconds. Downloading the same album took 0.95 seconds in Immich and 13.75 seconds in Ente.\n\nThe first sign-in on a new browser took 0.55 seconds in Immich and 5.73 seconds in Ente. Both apps reloaded an open library in under a second in practice, so we replaced that everyday task with first sign-in.";
+  "**Immich showed all 300 new previews in under half a minute.** Ente Photos needed nearly two minutes. Both libraries already held 3,900 photos. Immich also downloaded the album in under a second, while Ente needed almost 14.\n\nOn a new browser, signing in and seeing sharp previews took about a tenth as long in Immich as in Ente. Reloading an open library took under a second in both apps, so only the first sign-in counts toward the grade.";
 const scope =
   "Median of three rounds on one Linux computer · December 26–27, 2026";
 const method =
@@ -11,7 +11,7 @@ const limits =
 const note =
   "Immich went first in round 1 and Ente in rounds 2 and 4. We dropped round 3 for both apps after two frames arrived out of order in Ente, including on the one retry. Round 4 replaced it. Processor readings include the apps themselves, so we couldn’t compare background use separately.";
 const context =
-  "We timed self-hosted web apps on one Linux computer. First sign-in on a new browser includes the wait for sharp previews. Ente also encrypts and decrypts photos in the browser.";
+  "Both self-hosted apps ran on the same Linux computer. The first sign-in includes the wait for sharp previews. Ente also encrypts and decrypts photos in the browser.";
 
 export const localPhotosTrial: Trial = {
   fullGroup: true,
@@ -68,7 +68,7 @@ export const localPhotosTrial: Trial = {
 };
 
 const cloudSummary =
-  "Google Photos uploaded 24 photos about 1.5 seconds sooner. Immich downloaded the album in 1.5 seconds, compared with 8.8 seconds for Google Photos. Creating an album took about three seconds in both.";
+  "Google Photos uploaded 24 photos about a second and a half sooner. Immich was much quicker at downloading the album, finishing in less than a fifth of the time. Creating an album took about three seconds in either app.";
 
 export const googlePhotosPerformance = {
   summary: cloudSummary,

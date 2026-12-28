@@ -141,8 +141,8 @@
       "t": "**Les coupes et les effets d'Audition ne restent pas modifiables dans Audacity.** Déplacer un projet demande d'exporter chaque piste en audio, tandis que les fichiers WAV modifiés sont revenus intacts dans Audition."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "Testé sur de courts fichiers WAV mono. Nous avons vérifié l'apparence des formes d'onde dans Audition, pas leur son."
+      "h": "2f5f09137923",
+      "t": "Ce résultat couvre l'apparence des courts fichiers WAV mono dans l'affichage de forme d'onde d'Audition. Nous n'avons pas comparé le son."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",

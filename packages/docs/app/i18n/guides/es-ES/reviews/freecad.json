@@ -89,12 +89,12 @@
       "t": "Un cabezal de impresora 3D rojo y negro sobre un riel en FreeCAD, con sus piezas enumeradas a la izquierda"
     },
     "rev:freecad:slides[0].alt": {
-      "h": "360ecd2c4103",
-      "t": "Vista explosionada en FreeCAD con las piezas de un modelo de ferry inventado separadas."
+      "h": "e567ed1ac76f",
+      "t": "Dos tornillos salen de una placa en la vista explotada de FreeCAD."
     },
     "rev:freecad:slides[0].clip.alt": {
-      "h": "360ecd2c4103",
-      "t": "Vista explosionada en FreeCAD con las piezas de un modelo de ferry inventado separadas."
+      "h": "e567ed1ac76f",
+      "t": "Dos tornillos salen de una placa en la vista explotada de FreeCAD."
     },
     "rev:freecad:slides[1].alt": {
       "h": "363fb836fc74",
@@ -249,8 +249,8 @@
       "t": "¿Puedo comprobar cómo encajan las piezas?"
     },
     "rev:freecad:story:moving-assembly.body": {
-      "h": "b00c44668681",
-      "t": "**Puedes comprobar cómo se mueven las piezas y dónde se solapan.** Una articulación puede permitir que un pasador se deslice a lo largo de su eje, y una vista explosionada ayuda a montar las piezas.\n\nPara comprobar la holgura, selecciona dos piezas en una posición concreta. No hemos verificado la detección automática de colisiones durante todo el movimiento."
+      "h": "37a2ee64c5f2",
+      "t": "**Puedes comprobar cómo se mueven las piezas y dónde se solapan.** Una unión puede permitir que un pasador se deslice a lo largo de su eje, y una vista explotada muestra dónde va cada pieza. Observa cómo los dos tornillos salen de la placa a lo largo de sus ejes.\n\nPara comprobar la holgura, selecciona dos piezas en una posición concreta. No hemos verificado la detección automática de colisiones durante todo el movimiento."
     },
     "rev:freecad:story:moving-assembly.img[0].alt": {
       "h": "1585f041570d",
@@ -595,6 +595,10 @@
     "gr:reviews/freecad:SOLIDWORKS:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "Aún no se puede probar"
+    },
+    "rev:freecad:story:moving-assembly.clip.alt": {
+      "h": "e567ed1ac76f",
+      "t": "Dos tornillos salen de una placa en la vista explotada de FreeCAD."
     }
   }
 }

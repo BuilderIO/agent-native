@@ -595,6 +595,14 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "Antes de imprimir, o mod opcional Check bed fit mostra como a peça se encaixa na mesa da sua impressora. Você pode definir quanto espaço deixar ao redor dela."
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "Uma placa com furos no SolidCraft. O Check bed fit mostra que a peça se encaixa na mesa da impressora em todas as seis posições. A folga é alterada para 25 mm e depois a caixa de diálogo fecha."
     }
   }
 }

@@ -108,7 +108,7 @@ export const indesignAlternatives: AlternativesGuide = {
           "**Reuse a layout across a book.** Scribus supports parent pages, text styles, linked frames, tables with merged cells and a table of contents.",
         ],
         bad: [
-          "**Imported InDesign files usually break.** Scribus needs an IDML copy, and 19 of 20 layouts arrived with wrong fonts, red shapes or an empty page.",
+          "**Scribus needs an IDML copy.** Only one layout opened cleanly. The rest had wrong fonts, red shapes or an empty page.",
           "**You can’t send a layout back to InDesign.** It saves only its own .sla format and can’t export IDML, so skip it when a client needs an editable InDesign file.",
           "**Sharing means sending files.** Its feature list has no review links or online teamwork, so comments go through a PDF.",
         ],
@@ -192,7 +192,7 @@ export const indesignAlternatives: AlternativesGuide = {
         bad: [
           "**Install the original fonts first.** Missing fonts cost us three headings in a leaflet.",
           "**It’s still pre-alpha software.** Its makers warn that some installed fonts may not show up and that Windows and Linux have had little testing.",
-          "**It can’t save an .indd file.** It exports only IDML for InDesign, and only 5 of 16 returned layouts came back intact.",
+          "**DesignCraft can only send IDML back to InDesign.** Most layouts changed on the way back, sometimes losing entire front pages.",
         ],
         quotes: [
           {
@@ -269,7 +269,7 @@ export const indesignAlternatives: AlternativesGuide = {
     heading: "Will your InDesign files open?",
     table: {
       takeaway:
-        "**Most InDesign layouts change on import or return**, with 5 of 16 passing in DesignCraft and 1 of 20 opening cleanly in Scribus.",
+        "**Keep the original InDesign file.** Scribus struggled to open IDML layouts, and most files edited in DesignCraft changed when reopened in InDesign.",
       columns: [
         ".indd files in",
         "IDML layouts",
@@ -283,7 +283,7 @@ export const indesignAlternatives: AlternativesGuide = {
             { status: "partial", text: "Opens via command-line tool" },
             {
               status: "partial",
-              text: "5 of 16 came back right, 11 failed. None of the five had linked pictures, and four came from one project.",
+              text: "5 passed, 11 failed. None of the five that passed had linked pictures, and four came from one project.",
             },
             {
               status: "partial",

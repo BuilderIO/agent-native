@@ -741,8 +741,8 @@
       "t": "在 Mac 上，LightCraft 套用了 XMP 預設集中的曝光與對比度。需要 Adobe 獨立色彩設定檔的預設集，效果可能不同，或看起來沒有任何變化。darktable 不會把 Lightroom 預設集檔案匯入為預設集。它可以讀取 Lightroom 儲存在照片旁的小型設定檔 (XMP) 中的部分編輯，例如曝光與裁切，不過開發者提醒，結果不會完全一致。RawTherapee 載入的是它自己的 PP3 設定檔；我們沒有找到載入 Lightroom 預設集的方法。"
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "bcfe4837f116",
-      "t": "在 Lightroom 和 LightCraft 中，你可把編輯後的照片存成 JPEG，並選擇大小與品質。LightCraft 網頁版可全尺寸匯出最高 42 百萬畫素的單張 RAW 照片，但在我們試過的 45 至 60 百萬畫素單張匯出上當機，含 42 百萬畫素照片的批次也頻繁當機。darktable 和 RawTherapee 同樣可依你選擇的大小與品質匯出全尺寸 JPEG。"
+      "h": "2c5f9a989c55",
+      "t": "四款應用程式都可以選擇 JPEG 的尺寸和品質。LightCraft 的 0.23.0 網頁應用程式可匯出最高 42 百萬畫素的單張 RAW 照片，維持原始尺寸。但只要批次中包含一張 42 百萬畫素照片，它就會反覆崩潰，我們嘗試從 45 到 60 百萬畫素匯出的每一次單張匯出也都崩潰。"
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",

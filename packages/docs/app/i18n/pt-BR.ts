@@ -4649,6 +4649,9 @@ const ptBR = {
     scoreBreakdown: "Como a pontuação do {{app}} é composta por enquanto",
     gradeWeight: "{{n}}% da nota",
     scoreWeight: "{{n}}% da pontuação",
+    importChecks: "{{passed}} de {{total}} verificações de importação",
+    amplitudeImport:
+      "O PostHog importou os 10 eventos e os 5 usuários e passou em 248 verificações de propriedades, mas os 10 eventos mostraram a versão do sistema operacional do importador em vez da do visitante.",
     openingCount: "{{passed}} de {{total}} arquivos · Apenas abertura",
     otherFilesCount:
       "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",

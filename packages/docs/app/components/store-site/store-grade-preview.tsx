@@ -318,7 +318,11 @@ function FeaturePanel({
               </th>
               {columns.map((i) => (
                 <td key={i} className="py-1 text-center align-middle">
-                  <Mark status={row.values[i] ?? "unknown"} />
+                  {row.shown?.includes(i) ? (
+                    <span className="block text-xs">{row.reasons?.[i]}</span>
+                  ) : (
+                    <Mark status={row.values[i] ?? "unknown"} />
+                  )}
                 </td>
               ))}
             </tr>
@@ -787,16 +791,19 @@ export function gradePanels({
               : compatibility?.total
                 ? [
                     (
-                      (compatibility.openingOnly
-                        ? "{{passed}} of {{total}} files, opening only."
-                        : fileTests[row?.slug ?? ""]) ??
+                      (compatibility.importChecks
+                        ? "{{passed}} of {{total}} import checks."
+                        : compatibility.openingOnly
+                          ? "{{passed}} of {{total}} files, opening only."
+                          : fileTests[row?.slug ?? ""]) ??
                       compatibility.label + ": {{passed}} of {{total}}."
                     )
                       .replace("{{passed}}", String(compatibility.passed))
                       .replace("{{total}}", String(compatibility.total)),
                     tested && copy.tested.replace("{{format}}", tested),
                     compatibility.detail,
-                    "A grade needs 10 files with clear results. Small samples are less certain.",
+                    !compatibility.importChecks &&
+                      "A grade needs 10 files with clear results. Small samples are less certain.",
                   ]
                     .filter(Boolean)
                     .join(" ")

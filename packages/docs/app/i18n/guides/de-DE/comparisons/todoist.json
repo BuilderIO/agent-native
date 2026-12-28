@@ -317,16 +317,16 @@
       "t": "Kann ich meine Todoist-Projekte und Aufgaben mitbringen?"
     },
     "alt:todoist:compat.body": {
-      "h": "726027aa0bb1",
-      "t": "**Keine der beiden Apps wurde mit einem echten Todoist-Konto getestet.**\n\nIn unserer CSV-Prüfung mit zwei Zeilen ließ Vikunja sowohl das Datum als auch die Wiederholung aus einer Aufgabe mit Fälligkeit „every Friday“ ohne Warnung fallen."
+      "h": "11f642514762",
+      "t": "**Eine Aufgabe mit Fälligkeit „jeden Freitag“ verlor sowohl ihr Datum als auch ihre Wiederholung in Vikunja.** Der CSV-Import mit zwei Zeilen gab keine Warnung. Wir haben kein echtes Todoist-Konto in eine der beiden Apps übertragen."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Vikunjas Anleitung zum Importieren und Exportieren"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "dc0dde452321",
-      "t": "**Keiner der beiden Importeure wurde mit einem echten Todoist-Konto getestet**, und ein Vikunja-CSV-Import kann wiederkehrende Daten ohne Warnung fallen lassen."
+      "h": "0ed436f2a27f",
+      "t": "**Prüfen Sie wiederkehrende Termine nach einem CSV-Import in Vikunja.** Sie können ohne Warnung verschwinden. Keiner der beiden Importer wurde hier mit einem echten Todoist-Konto verifiziert."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -389,8 +389,8 @@
       "t": "Super Productivity versteht „every friday“ oder „next tuesday 10am“ nur mit einem @ davor."
     },
     "cmp:todoist:row:repeating.note": {
-      "h": "1db1abfe22aa",
-      "t": "Vikunja kann alle zwei Wochen oder am selben Tag jeden Monats wiederholen, aber nicht am dritten Freitag. Als wir „every 2 weeks“ in Vikunja eingaben, setzte es die Wiederholung und setzte außerdem heute als Fälligkeitsdatum."
+      "h": "ed3af8946984",
+      "t": "Vikunja kann jede zwei Wochen oder am selben Tag jeden Monat wiederholen, aber nicht am dritten Freitag. In Vikunja machte die Eingabe „alle 2 Wochen“ die erste Aufgabe heute fällig und stellte sie auf Wiederholung."
     },
     "cmp:todoist:row:projects.note": {
       "h": "752f07359582",
@@ -545,8 +545,8 @@
       "t": "Kann ich meine Aufgaben aus Todoist übertragen?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "584ea12d486b",
-      "t": "**Ja, beide Apps bieten Todoist-Importfunktionen.** Super Productivity benötigt einen Schlüssel aus den Todoist-Einstellungen und kann keine CSV-Dateien lesen. Sie können aber weiterhin jedes Projekt als CSV für Ihre Unterlagen speichern."
+      "h": "6efad9baf780",
+      "t": "**Beide Apps bieten Todoist-Importer**, obwohl wir kein echtes Konto verschoben haben. Super Productivity braucht einen Schlüssel aus den Einstellungen von Todoist und kann keine CSV-Dateien lesen.\n\nEine CSV-Kopie ist für Ihre Unterlagen immer noch nützlich. Wenn Sie sie in Vikunja importieren, prüfen Sie wiederkehrende Aufgaben auf fehlende Termine."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -673,8 +673,8 @@
       "t": "Super Productivity hat seine Geschwindigkeitsnote aus unserem Test vom 26. Dezember mit 3,000 Aufgaben. Es war nicht Teil des Tests mit Todoist."
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "fe3542ee9e7c",
-      "t": "Knappes Rennen. Vikunja importierte 300 Aufgaben in etwa 1 Sekunde, und Todoist brauchte 8.3. Vikunja brauchte 3.1 Sekunden, um ein Projekt zu öffnen und ans Ende zu scrollen, und Todoist 1.4."
+      "h": "58fe5d4fa391",
+      "t": "Vikunja kam einem B nahe. Es importierte 300 Aufgaben in etwa einem Achtel der Zeit, die Todoist brauchte, brauchte aber mehr als doppelt so lange, um das Projekt zu öffnen und zum Ende zu scrollen."
     },
     "alt:todoist:app:super-productivity.slides[2].clip.alt": {
       "h": "2efc2f6f80d4",
@@ -689,8 +689,8 @@
       "t": "Aufgaben online importieren, öffnen und erledigen"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "139c2d1c95c9",
-      "t": "Knappes Rennen. 300 Aufgaben zu importieren dauerte bei Todoist 8.3 Sekunden und bei Vikunja etwa 1. Todoist war schneller beim Öffnen eines Projekts und beim gleichzeitigen Erledigen von 250 Aufgaben."
+      "h": "d65b504660d3",
+      "t": "Todoist war schneller beim Öffnen des Projekts und beim Erledigen von 250 Aufgaben. Der Import von 300 Aufgaben dauerte etwa achtmal so lange wie in Vikunja. Todoist verdiente kaum ein C."
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",
@@ -709,12 +709,12 @@
       "t": "Wir haben ein Projekt mit 3.000 erfundenen Aufgaben geöffnet und neu geladen und in Headless Chrome auf demselben Mac nach acht davon gesucht, wobei der Vikunja-Server auf diesem Mac lief. Wir verwendeten Super Productivity 20.3.2 und Vikunja 2.9.1. Wir führten drei Durchgänge durch und wechselten ab, welche App zuerst startete. Wir maßen jede Suche vom letzten Tastenanschlag bis zum Erscheinen der richtigen Aufgabe und der Reaktion der Seite. Wir addierten die acht Wartezeiten und rechneten pro Suche eine Zehntelsekunde Toleranz ein, bevor Punkte abgezogen wurden. Vikunja zeigte 50 Aufgaben gleichzeitig an. Super Productivity zeichnete alle 3.000 Zeilen. Wir verwendeten das erste Bild, das unverändert blieb. Zählte man ab dem Zeitpunkt, zu dem die Titel lesbar waren, erhielt Vikunja 59 statt 70 Punkte, immer noch ein C. Diese Zeiten schließen den Start der Apps aus und sagen nichts darüber aus, wie lange ein entfernter Server für eine Antwort brauchen würde."
     },
     "cmp:todoist:add[0].gn[Super Productivity]": {
-      "h": "786372f98d67",
-      "t": "Zeitlich gemessen an einem Projekt mit 3,000 Aufgaben (Öffnen, Neuladen und Suchen), mit lokal laufendem Server von Vikunja."
+      "h": "c598082be917",
+      "t": "Diese Note betrifft das Öffnen, Neuladen und Durchsuchen eines Projekts mit 3,000 Aufgaben. Der Server von Vikunja lief lokal."
     },
     "cmp:todoist:add[0].gn[Vikunja]": {
-      "h": "786372f98d67",
-      "t": "Zeitlich gemessen an einem Projekt mit 3,000 Aufgaben (Öffnen, Neuladen und Suchen), mit lokal laufendem Server von Vikunja."
+      "h": "c598082be917",
+      "t": "Diese Note betrifft das Öffnen, Neuladen und Durchsuchen eines Projekts mit 3,000 Aufgaben. Der Server von Vikunja lief lokal."
     }
   }
 }

@@ -125,8 +125,8 @@
       "t": "您提供的文件"
     },
     "rev:svgedit:compat.table.takeaway": {
-      "h": "bd415bf89ae9",
-      "t": "**SVG-Edit 打不开也存不了 .ai 文件**，导出的 20 个 SVG 中有 13 个在 Illustrator 里恢复正确。"
+      "h": "9d7b0c0392eb",
+      "t": "**SVG-Edit 无法打开或保存 .ai 文件。** 请先导出一个 SVG，并在 Illustrator 中重新打开时检查其颜色和阴影。"
     },
     "rev:svgedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -329,8 +329,8 @@
       "t": "描摹照片后，能单独编辑一种颜色吗？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**展开描摹结果后，单个色块就可以编辑了。**我们在 VectorCraft 中更改了蝴蝶翅膀上的一个色块。16 色描摹将橙色变成了棕色，也让精细部分出现斑点。照片宽 2,000 像素，高于应用建议的 1,500 像素。"
+      "h": "d2785154a93a",
+      "t": "**展开描摹图后，各个色块都可以编辑了**，不过颜色可能发生偏移，细微细节可能看起来斑驳。VectorCraft 把蝴蝶翅膀上的橙色色块变成了棕色。我们的照片宽 2,000 像素，高于该应用建议的 1,500 像素。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -341,16 +341,16 @@
       "t": "**无需安装，保存也很快。** 即使处理一张包含 19,533 个形状的复杂地图，SVG-Edit 也能在几秒内给形状换色并保存 SVG。"
     },
     "rev:svgedit:story:ungroup-and-curves.heading": {
-      "h": "1273d3f2b3a4",
-      "t": "可以取消组合导入的图稿并调整曲线吗？"
+      "h": "6d98bfa956a4",
+      "t": "我可以编辑导入绘图的一部分吗？"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "7c01bfa0d55c",
-      "t": "**可以取消形状组合来编辑标签或曲线，但复杂 artwork 可能会损坏。** 在 SVG-Edit 里，钢笔叫 Path 工具，右键点击组合可以取消组合元素，从而编辑其中一部分。"
+      "h": "1cb399b12177",
+      "t": "**右键点击一个组并取消组合，即可编辑单个标签或曲线。** SVG-Edit 将其钢笔称为 Path 工具。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
-      "h": "6a240f885a89",
-      "t": "20个 Illustrator SVG 里有13个编辑后看起来正确，不过两个把文字拆成了额外的片段，大多数问题涉及颜色或着色。"
+      "h": "95ed1964c95e",
+      "t": "复杂的 artwork 返回 Illustrator 时可能发生变化。两幅绘图将文字拆成了额外的片段，大多数问题涉及颜色或阴影。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
       "h": "312a19c02019",

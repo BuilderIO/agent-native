@@ -721,8 +721,8 @@
       "t": "Cómo lo medimos y cada prueba"
     },
     "orig:google-photos:perf.summary": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos subió las 24 fotos alrededor de 1.5 segundos antes. Immich descargó el álbum en 1.5 segundos, frente a los 8.8 segundos de Google Photos. Crear un álbum llevó unos tres segundos en ambos casos."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos subió 24 fotos aproximadamente un segundo y medio antes. Immich fue mucho más rápido al descargar el álbum y terminó en menos de una quinta parte del tiempo. Crear un álbum llevó unos tres segundos en cualquiera de las aplicaciones."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -757,8 +757,8 @@
       "t": "Tres rondas emparejadas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos subió las 24 fotos alrededor de 1.5 segundos antes. Immich descargó el álbum en 1.5 segundos, frente a los 8.8 segundos de Google Photos. Crear un álbum llevó unos tres segundos en ambos casos."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos subió 24 fotos aproximadamente un segundo y medio antes. Immich fue mucho más rápido al descargar el álbum y terminó en menos de una quinta parte del tiempo. Crear un álbum llevó unos tres segundos en cualquiera de las aplicaciones."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -785,16 +785,16 @@
       "t": "Mediana de tres rondas en un ordenador Linux · 26 y 27 de diciembre de 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "0cbd18b2c1ab",
-      "t": "Con 3,900 fotos ya en la biblioteca, **Immich tardó 25 segundos en añadir 300 más y mostrar todas las vistas previas**. Ente Photos tardó 1 minuto y 53 segundos. Descargar el mismo álbum llevó 0.95 segundos en Immich y 13.75 segundos en Ente.\n\nEl primer inicio de sesión en un navegador nuevo llevó 0.55 segundos en Immich y 5.73 segundos en Ente. En la práctica, ambas aplicaciones recargaron una biblioteca abierta en menos de un segundo, así que sustituimos esa tarea cotidiana por el primer inicio de sesión."
+      "h": "97623f707e80",
+      "t": "**Immich mostró las 300 nuevas vistas previas en menos de medio minuto.** Ente Photos necesitó casi dos minutos. Ambas bibliotecas ya contenían 3.900 fotos. Immich también descargó el álbum en menos de un segundo, mientras que Ente necesitó casi 14.\n\nEn un navegador nuevo, iniciar sesión y ver vistas previas nítidas llevó aproximadamente una décima parte del tiempo en Immich que en Ente. Recargar una biblioteca abierta llevó menos de un segundo en ambas aplicaciones, así que solo el primer inicio de sesión cuenta para la nota."
     },
     "cmp:google-photos:add[0].gn[Immich]": {
-      "h": "f668a8c46b35",
-      "t": "Cronometramos aplicaciones web autoalojadas en un ordenador Linux. El primer inicio de sesión en un navegador nuevo incluye la espera hasta que las vistas previas se ven con nitidez. Ente también cifra y descifra las fotos en el navegador."
+      "h": "1b377c703bc8",
+      "t": "Ambas aplicaciones autohospedadas se ejecutaron en el mismo ordenador Linux. El primer inicio de sesión incluye la espera de las vistas previas nítidas. Ente también cifra y descifra fotos en el navegador."
     },
     "cmp:google-photos:add[0].gn[Ente Photos]": {
-      "h": "f668a8c46b35",
-      "t": "Cronometramos aplicaciones web autoalojadas en un ordenador Linux. El primer inicio de sesión en un navegador nuevo incluye la espera hasta que las vistas previas se ven con nitidez. Ente también cifra y descifra las fotos en el navegador."
+      "h": "1b377c703bc8",
+      "t": "Ambas aplicaciones autohospedadas se ejecutaron en el mismo ordenador Linux. El primer inicio de sesión incluye la espera de las vistas previas nítidas. Ente también cifra y descifra fotos en el navegador."
     }
   }
 }

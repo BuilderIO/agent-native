@@ -445,8 +445,8 @@
       "t": "Lucidchart 데이터베이스 다이어그램을 drawDB로 가져올 수 있나요?"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "006c51f71f03",
-      "t": "Lucidchart는 SQL을 내보낼 수 있고 drawDB는 SQL 파일을 열 수 있지만, Lucidchart에서 내보낸 파일은 테스트하지 않았습니다. 공개된 샘플 데이터베이스 SQL 파일 10개 중 5개를 drawDB에서 열었고, 나머지는 구문 오류로 열리지 않았습니다. Lucid에 따르면 내보낸 파일에는 관계가 포함되지 않으므로 테이블을 다시 연결할 수 있도록 다이어그램 사본을 보관하세요."
+      "h": "31c27e6fff46",
+      "t": "**테이블을 다시 연결할 수 있도록 다이어그램을 보관하세요.** Lucid는 SQL 내보내기에서 관계를 제외한다고 말합니다.\n\ndrawDB는 시도한 공개 SQL 샘플 10개 중 절반을 열었습니다. 나머지는 구문 오류가 났고 어느 것도 Lucidchart에서 온 것이 아닙니다."
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -549,8 +549,8 @@
       "t": "draw.io 개발팀은 키보드 단축키로 다이어그램을 복사해 붙여 넣기를 권장한다."
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "d6a0a991d1d4",
-      "t": "Lucidchart 기능에 관한 설명은 Lucid의 문서를 근거로 합니다. 첫 평가 등급은 Excalidraw와 Mermaid Live Editor용으로 공개된 Mermaid 파일과 drawDB용 샘플 SQL 파일을 사용했습니다. 어느 것도 Lucidchart에서 가져온 것이 아닙니다. draw.io는 공개된 Lucidchart VSDX 내보내기 파일 10개를 기준으로 평가했습니다. 더 오래된 VDX 파일은 그 등급에 포함되지 않았습니다. Lucid의 MCP 변환은 사용하지 않았습니다."
+      "h": "21cea17b5c3a",
+      "t": "Lucidchart 기능에 대해 우리가 말하는 내용은 Lucid 문서에서 왔습니다. 열기 등급은 Excalidraw와 Mermaid Live Editor용으로 게시된 Mermaid 파일, drawDB용 샘플 SQL 파일을 사용합니다. 어느 것도 Lucidchart에서 온 것이 아닙니다. draw.io 등급에는 게시된 Lucidchart VSDX 내보내기 10개만 반영됩니다. 이전 VDX 파일은 별개입니다. Lucid의 MCP 변환은 사용하지 않았습니다."
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -573,8 +573,8 @@
       "t": "SQL 작성 불가"
     },
     "alt:lucidchart:compat.table.row[0].c[2]": {
-      "h": "8125cd10858b",
-      "t": "Lucid의 MCP 서버는 다이어그램을 Mermaid 코드로 내보낼 수 있으며, 이 코드를 Excalidraw에 붙여 넣으면 단순한 상자와 선으로 표시할 수 있습니다. 공개된 .mmd 순서도 10개로 여는 단계를 테스트했고, 모두 편집 가능한 도형으로 열렸습니다. MCP 경로는 사용하지 않아 Lucidchart에서 만든 파일은 테스트하지 않았습니다."
+      "h": "19630a29d7dc",
+      "t": "Excalidraw는 공개 Mermaid 흐름도 10개를 모두 **편집 가능한 도형**으로 바꿨습니다. Lucid의 MCP 서버는 다이어그램을 Mermaid 텍스트로 변환할 수 있지만 우리 파일 중 어느 것도 그 경로로 오지 않았습니다."
     },
     "alt:lucidchart:compat.table.row[1].c[0]": {
       "h": "34e371ba3581",
@@ -597,8 +597,8 @@
       "t": "SQL 파일 읽기 가능"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "0d4c8899ae9e",
-      "t": "Lucidchart의 **SQL 내보내기는 관계를 생략하므로** 테이블이 연결되지 않은 채 도착합니다. 여기서는 공개된 샘플 데이터베이스 SQL 파일 10개 중 5개를 열었습니다(열기만). 나머지 다섯 개는 구문 오류로 멈췄고, 대개 CREATE TABLE을 넘어선 문장에서 발생했습니다. Lucidchart가 만든 SQL 내보내기는 테스트하지 않았고, PostgreSQL 파일의 뷰는 가져온 뒤 제외됐습니다."
+      "h": "9bb1fcd09fc6",
+      "t": "Lucid는 **SQL 내보내기에서 관계를 생략한다**고 말하므로 테이블을 다시 연결해야 합니다. 공개 SQL 샘플 10개 중 절반만 drawDB에서 열렸습니다. 나머지는 CREATE TABLE을 넘어서 자주 구문 오류가 났습니다. PostgreSQL 뷰 1개가 사라졌습니다. 이 파일들은 어느 것도 Lucidchart에서 온 것이 아니며 열기만 확인했습니다."
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,8 +609,8 @@
       "t": "웹 편집기는 SQL을 가져오지만 내보낼 수는 없습니다"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "aad1de4bce57",
-      "t": "VSDX 파일 10개는 모두 열렸지만, draw.io는 두 파일에서 일반 아포스트로피를 프라임 기호로 바꿨습니다. 별도 테스트에서 **오래된 VDX 파일 10개 중 0개가 열렸습니다**. 복사해 붙여넣기, JSON 가져오기, Lucidchart에서 draw.io로 SQL 옮기기는 시도하지 않았습니다."
+      "h": "69ac27b8f3ec",
+      "t": "VSDX 파일 10개는 모두 열렸지만 draw.io는 2개에서 작은따옴표를 프라임 표시로 바꿨습니다. **이전 VDX 파일 10개는 모두 거부됐습니다.** 복사해서 붙여넣기, JSON 가져오기, Lucidchart에서 draw.io로 SQL 이동은 시도하지 않았습니다."
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -661,8 +661,8 @@
       "t": "이동 실행 취소"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "5e78f5cda50c",
-      "t": "**Visio 내보내기는 유료 요금제에 있습니다.** Lucidchart는 유료 요금제에서 제공하며, draw.io에서는 Atlassian 에디션이 필요합니다."
+      "h": "95ef9c5dbf92",
+      "t": "**두 앱 모두 Visio 내보내기에 요금이 부과됩니다.** 유료 Lucidchart 플랜이나 Atlassian 에디션의 draw.io가 필요합니다."
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
@@ -881,8 +881,8 @@
       "t": "같은 가짜 다이어그램을 사용했습니다. 도형 80개와 연결선 79개로 이루어졌으며, M4 Mac 한 대의 Chrome에서 테스트했습니다. 두 앱 모두 온라인으로 실행했고 시간에는 연결 시간도 포함되었습니다. 이 테스트 중 다른 프로그램으로 Mac이 얼마나 바빴는지는 기록하지 않았습니다. .drawio 파일을 가져오는 것은 앱 자체 형식이기 때문에 draw.io에 유리합니다. 브라우저의 최신 선택기를 비활성화하고 표준 파일 입력을 사용했습니다. Lucidchart에서는 가져오기 대기를 문서 열기 클릭부터 다이어그램이 나타날 때까지의 대기에 더했으며, 그 클릭 이전의 간격은 제외했습니다. 무료 요금제에서는 문서가 세 개를 초과한 뒤 원래 다이어그램이 보기 전용이 되었습니다. 원래 시계가 그림이 안정되기 전에 멈춘 뒤 draw.io 가져오기를 다시 측정했습니다. 놓친 PDF 메뉴 클릭을 한 번 반복했습니다. 무료 요금제 제한으로 Lucidchart PDF 실행 두 번을 더 진행할 수 없어 총 다섯 번이 되었습니다. draw.io PDF는 일곱 번 모두 유지했으며 3~4초 또는 9~11초가 걸렸습니다. 이유는 알 수 없었습니다. 74.86에서 draw.io는 B보다 0.14점 낮았습니다. 한 라운드씩 제외하면 draw.io는 71.9에서 83.3, Lucidchart는 20.0에서 22.6이었고 등급은 항상 D였습니다."
     },
     "cmp:lucidchart:trial.gn[draw.io]": {
-      "h": "4290c2267e00",
-      "t": "접전이었습니다. 74.86에서 draw.io는 B 바로 아래였습니다. 다이어그램을 열고 가져오는 데 0.5초 미만이 걸렸지만 PDF 내보내기는 3.3초에서 11.1초까지 편차가 컸습니다."
+      "h": "8e930e7ce799",
+      "t": "74.86점에서 draw.io는 B를 간신히 놓쳤습니다. 다이어그램을 열고 가져오는 데 각각 0.5초도 안 걸렸지만 가장 느린 PDF 내보내기는 가장 빠른 것보다 3배 이상 오래 걸렸습니다."
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",
@@ -901,8 +901,8 @@
       "t": "Lucidchart와 가장 비슷한 무료 앱은 무엇인가요?"
     },
     "cmp:lucidchart:qa[1][1]": {
-      "h": "d0282c138a3e",
-      "t": "**draw.io**입니다. 정식 도형과 템플릿을 중심으로 만들어졌고 무료로 사용할 수 있어요. 직접 테스트에서는 VSDX와 VDX 파일을 열어 봤습니다. 실시간으로 함께 흐름을 그리려면 Excalidraw가 적합하며, 디자인은 훨씬 편안한 느낌입니다."
+      "h": "2cdb30683a79",
+      "t": "**형식적인 도형과 템플릿에서는 draw.io가 가장 가깝습니다.** Visio의 새 VSDX 형식으로 된 Lucidchart 내보내기 10개를 모두 열었고 시도한 이전 VDX 파일은 모두 거부했습니다. 여러 사람이 함께 흐름도를 스케치하려면 Excalidraw가 좋으며 모습이 훨씬 캐주얼합니다."
     },
     "cmp:lucidchart:qa[1][2]": {
       "h": "ee7c29805d77",
@@ -997,20 +997,20 @@
       "t": "Graphviz Online과 Mermaid Live Editor에서 세 차례에 걸쳐 네 가지 작업을 수행한 시간의 중앙값 · Linux · 2026년 12월 27일"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "b20b43994996",
-      "t": "Mermaid Live Editor가 큰 순서도를 열고 편집하고 교체하는 데 더 빨랐습니다. 노드 300개짜리 그래프를 여는 데 Mermaid Live Editor에서는 약 0.68초, Graphviz Online에서는 1.93초가 걸렸습니다. 레이블 하나를 바꾸는 데는 약 0.47초 대 3.21초, 전체 텍스트를 교체하는 데는 약 0.18초 대 4.47초가 걸렸습니다. 너비 1,216 픽셀인 PNG를 내보내는 데는 두 편집기 모두 약 0.31초가 걸렸습니다."
+      "h": "8580074bf5a5",
+      "t": "**Mermaid Live Editor는 레이블 변경이나 다이어그램 전체를 교체하는 붙여넣기 직후에 큰 흐름도를 거의 즉시 다시 그렸습니다.** Graphviz Online은 어느 변경이든 표시하는 데 몇 초가 걸렸습니다.\n\nMermaid는 차트를 더 빨리 열기도 했습니다. 둘 다 약 3분의 1초 만에 PNG로 저장했습니다."
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",
       "t": "2026년 12월 27일, 코어 8개와 메모리 30 GB를 갖춘 Linux 컴퓨터 한 대에서 Graphviz Online과 Mermaid Live Editor의 로컬 사본으로 오프라인으로 시간을 측정했습니다. Chromium 156을 사용했고 로그인하지 않았으며 각 앱 실행마다 새 빈 프로필을 사용했습니다. 노드 300개와 연결 450개로 순서도 하나를 만들어 DOT 텍스트와 Mermaid 텍스트로 각각 작성했습니다. 열기는 탐색을 시작해 전체 그림이 화면에 표시될 때까지, 레이블 변경은 노드 이름 하나를 키보드로 편집해 새 그림이 나타날 때까지, 교체는 같은 크기의 두 번째 그래프를 붙여 넣어 그려질 때까지, 내보내기는 다운로드 버튼을 클릭해 너비 1,216 픽셀인 PNG 파일이 완성될 때까지 측정했습니다. 두 편집기 모두 너비 1,216 픽셀로 내보냈습니다. 모든 작업이 끝난 뒤 노드 300개와 연결 450개, 레이블을 모두 확인했습니다. 각 앱은 작업당 감점 없이 0.1초를 받으며 적어도 한 앱에서 1초 이상 걸린 작업만 점수에 포함됩니다. 내보내기는 두 편집기 모두 1초 미만이었으므로 등급에 반영되지 않습니다. 세 차례에 걸쳐 어느 편집기를 먼저 실행할지 번갈아 바꿨습니다. 레이아웃은 편집기마다 다르게 보입니다. Graphviz Online은 그래프를 키가 큰 세로 열 하나처럼 그려 전체 그림을 한눈에 읽기 어렵습니다. 이 등급은 Linux에서 이 두 편집기만 비교한 결과이며 호스팅 페이지와 Excalidraw, draw.io, tldraw는 포함하지 않고 그 테스트들과 합치지도 않았습니다."
     },
     "cmp:lucidchart:add[0].gn[Graphviz Online]": {
-      "h": "5017ddac59b2",
-      "t": "이 등급은 다른 편집기와만 비교한 별도의 Linux 테스트에서 나온 결과이며 draw.io, Excalidraw 또는 tldraw 테스트와 합치지 않았습니다."
+      "h": "c269fd84207c",
+      "t": "이 별도의 Linux 테스트는 Graphviz Online과 Mermaid Live Editor만 비교합니다. 등급에는 draw.io, Excalidraw, tldraw가 포함되지 않습니다."
     },
     "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
-      "h": "5017ddac59b2",
-      "t": "이 등급은 다른 편집기와만 비교한 별도의 Linux 테스트에서 나온 결과이며 draw.io, Excalidraw 또는 tldraw 테스트와 합치지 않았습니다."
+      "h": "c269fd84207c",
+      "t": "이 별도의 Linux 테스트는 Graphviz Online과 Mermaid Live Editor만 비교합니다. 등급에는 draw.io, Excalidraw, tldraw가 포함되지 않습니다."
     },
     "cmp:lucidchart:speed[Mermaid Live Editor]": {
       "h": "c913c8305960",
@@ -1021,8 +1021,8 @@
       "t": "Mac에서 다이어그램 열기, 가져오기 및 내보내기"
     },
     "cmp:lucidchart:trial.gn[Lucidchart]": {
-      "h": "f01c5e0721ae",
-      "t": "Lucidchart는 도형 80개짜리 다이어그램을 가져오는 데 7.4초가 걸렸고 draw.io는 0.3초가 걸렸습니다. Lucidchart가 PDF를 더 빨리 내보냈으며 3.6초 대 8.9초였습니다."
+      "h": "4243b19f3f92",
+      "t": "Lucidchart는 draw.io 자체 형식으로 다이어그램을 가져오는 데 20배 이상 오래 걸렸습니다. 같은 다이어그램의 PDF에서는 Lucidchart가 draw.io보다 절반도 안 되는 시간이 걸렸습니다."
     },
     "cmp:lucidchart:add[1].metric": {
       "h": "9e7240a272cf",
@@ -1037,16 +1037,16 @@
       "t": "세 차례 진행한 좌석 배치도 8개의 중앙값 · 2026년 12월 26일"
     },
     "cmp:lucidchart:add[1].summary": {
-      "h": "d4f91266d8ec",
-      "t": "세 가지 작업 모두 Excalidraw가 더 빨랐습니다. 큰 좌석 배치도를 다시 정리할 때는 **실행 취소가 가장 큰 차이를 만들었습니다**. Excalidraw에서는 차트당 약 0.17초, draw.io에서는 0.37초가 걸렸습니다."
+      "h": "39e188c317fc",
+      "t": "**Excalidraw는 draw.io가 걸린 시간의 절반도 안 되는 시간에 큰 좌석 배치도에서 이동을 되돌렸습니다.** 차트를 열고 좌석을 이동하는 것은 Excalidraw에서 조금만 더 빨랐습니다."
     },
     "cmp:lucidchart:add[1].method": {
       "h": "5933354f771b",
       "t": "2026년 12월 26일, 테스트 페이지에서 draw.io 33.0.9 웹 편집기 전체 버전과 Excalidraw 0.18.1 오프라인 버전을 각각 로컬에서 실행했습니다. CPU 코어 10개, 메모리 16 GB, macOS 26.6.2를 갖춘 M4 Mac mini 한 대에서 headless Chrome 159.0.8154.113을 사용했습니다. 두 편집기의 실행 순서는 번갈아 바꿨습니다. 표시된 시간은 각각 좌석 배치도 8개를 포함하는 세 차례의 총 시간 중 중간값입니다. 배치도당 차이가 100 ms 이하면 같은 것으로 계산했기 때문에 실행 취소만 draw.io의 점수에 반영됐습니다. 좌석 3,240개가 있는 배치도에서 Excalidraw는 배치도를 약 31 ms 더 빨리 열고 좌석 전체를 약 49 ms 더 빨리 옮겼습니다. 첫 번째 차례에서 Excalidraw의 실행 취소 두 번은 각각 약 0.4초가 걸렸습니다. 두 기록 모두 포함했습니다. 작업을 시작한 시점부터 완성된 배치도가 표시되고 페이지가 다시 반응할 때까지 시간을 측정했습니다. 드래그 시간을 재기 전에 좌석을 선택했습니다. 열기 시간에는 편집한 draw.io 배치도를 나갈지 묻는 Chrome 알림도 포함됩니다. 별도 확인에서 알림 하나를 자동으로 확인하는 데 약 11 ms가 걸렸으며 등급에는 영향을 주지 않았습니다. Lucidchart는 이 테스트에 포함되지 않았습니다. 이 결과는 호스팅 서비스, draw.io 데스크톱 앱, 텍스트와 연결선이 있는 다이어그램에는 해당하지 않습니다."
     },
     "cmp:lucidchart:add[1].gn[draw.io]": {
-      "h": "0db3d86579e0",
-      "t": "draw.io는 간신히 A를 받았습니다. 첫 번째 차례를 제외하면 B를 받았을 겁니다. 차례를 하나씩 제외했을 때 점수는 89.9~93.0이었습니다. 좌석 3,240개가 있는 좌석 배치도 8개로 draw.io를 Excalidraw와 비교해 평가했습니다. 두 편집기 모두 로컬에서 오프라인으로 실행했습니다. Lucidchart는 이 테스트에 포함되지 않았습니다. Excalidraw의 A는 tldraw와 진행한 별도 테스트에서 나온 결과입니다."
+      "h": "519a8c4b431a",
+      "t": "draw.io는 간신히 A를 받았습니다. 1라운드를 제외하면 B가 됩니다. 한 번에 한 라운드씩 제외하면 점수는 89.9점에서 93.0점이 됩니다. 여기서 draw.io는 좌석 3,240개짜리 좌석 배치도 8개로 오프라인에서 Excalidraw와만 경쟁했습니다. Lucidchart는 이 테스트에 없었습니다. Excalidraw의 A는 tldraw에 대한 성능을 반영합니다."
     }
   }
 }
