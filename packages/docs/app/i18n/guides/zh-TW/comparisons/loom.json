@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "c2820b1433d8",
-      "t": "**Clips 在瀏覽器裡產生 MP4，長時間編輯可能會記憶體不足。** Cap 免費版可匯出最高 4K。"
+      "h": "9ab929b95ac3",
+      "t": "**長錄影可能會在 Clips 產生 MP4 時耗盡瀏覽器記憶體。** Cap 免費匯出最高 4K。"
     },
     "alt:loom:quickTake": {
       "h": "e9beeaeab918",

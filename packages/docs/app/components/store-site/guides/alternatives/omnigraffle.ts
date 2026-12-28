@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const omnigraffleAlternatives: AlternativesGuide = {
   slug: "omnigraffle",
-  lead: "**You can redraw a whole network as a circle or a spread graph in Graphviz Online.** You still cannot nudge one box by hand.",
+  lead: "**Graphviz Online can rearrange a whole network in a circle.** The hard part is nudging just one box by hand.",
   quickTake:
     "**OmniGraffle** for precise scale work on Apple devices. **Excalidraw** for sketching together with no account. **Graphviz Online** when connections already live in text.",
   overview:

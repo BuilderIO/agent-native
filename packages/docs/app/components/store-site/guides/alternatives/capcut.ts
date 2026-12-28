@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
-  lead: "**A gradual slowdown may vanish in FilmCraft preview and export.** Test speed ramps before promising them in a short.",
+  lead: "**A gradual slowdown can disappear in FilmCraft.** Check the speed ramp in the export before sending a cut.",
   quickTake:
     "**Concat** makes captioned shorts on your device. **Kdenlive** fits interviews needing colour matched across shots. **CapCut** is for iPhone editing and phone templates.",
   overview:

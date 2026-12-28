@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "2dfd70d823fc",
-      "t": "**Thunderbird が編集している間も、Google イベントは Google Calendar に残ります。** 予約と支払いはデスクトップアプリの外にあり、公開ページは移りません。"
+      "h": "bce95af6eb1c",
+      "t": "**Thunderbird は Google イベントを編集できます。** 公開予約ページと支払いはアプリの外に残ります。"
     },
     "alt:google-calendar:quickTake": {
       "h": "9667196964ab",

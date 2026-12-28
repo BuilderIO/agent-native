@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "d212b67c846a",
-      "t": "**Ein Kopfzeilen-Filter kann nicht geladene Zeilen übersehen.** Das Filter-by-Menü einer Zelle in DataGrip kann die ganze Tabelle ohne SQL filtern."
+      "h": "ac71831a09be",
+      "t": "**Ein Filter kann Zeilen übersehen, die du noch nicht geladen hast.** Wähle in DataGrip Filter by an einer Zelle, um die ganze Tabelle zu durchsuchen."
     },
     "alt:datagrip:quickTake": {
       "h": "c75854417927",

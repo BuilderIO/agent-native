@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "7494ef3427ce",
-      "t": "**在 LibreOffice Writer 编辑，再到 Word 打开：一份文档的脚注从 8 而非 1 开始。**"
+      "h": "d2d804171c96",
+      "t": "**文档从 LibreOffice Writer 返回时，请检查脚注。** 在 Word 里，我们的脚注从 8 而非 1 重新开始。"
     },
     "alt:word:quickTake": {
       "h": "541bd5aec840",

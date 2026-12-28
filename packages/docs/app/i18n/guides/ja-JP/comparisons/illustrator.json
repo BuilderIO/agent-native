@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:illustrator:lead": {
-      "h": "f6c0df833188",
-      "t": "**VectorCraftではIllustratorの図面内の小屋を動かせましたが、ブラシが1つ抜けていました。** 次の納品は完成したグラフィックですか、それとも他の人が編集しなければならないファイルですか？"
+      "h": "33232fce622c",
+      "t": "**VectorCraftで開いたIllustratorの図面で小屋を動かせました。** Brushesパネルからブラシが1つ欠けていました。"
     },
     "alt:illustrator:quickTake": {
       "h": "ce17ea166f3a",

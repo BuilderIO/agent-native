@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "15353d4b444c",
-      "t": "**Nextcloud 只在你运行或租用的服务器上提供 Dropbox 式链接和在线副本。** Syncthing 在你的电脑上保留副本，没有中央副本。"
+      "h": "3e4d5d7ae5b5",
+      "t": "**Nextcloud 需要服务器来提供 Dropbox 式分享链接。** Syncthing 无需中央服务器，把副本放在你的电脑上。"
     },
     "alt:dropbox:quickTake": {
       "h": "e340312492e8",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "038db9630c6f",
-      "t": "**Du kannst in Material Maker auf einer leeren Map ohne Warnung malen.** Prüfe zuerst das Bake."
+      "h": "5639a026525f",
+      "t": "**Prüfe das Bake, bevor du zu malen beginnst.** Material Maker kann dich ohne Warnung mit einer leeren Map zurücklassen."
     },
     "alt:substance-3d-painter:quickTake": {
       "h": "8965dcce6631",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "7494ef3427ce",
-      "t": "**حرر مستنداً في LibreOffice Writer ثم أعد فتحه في Word: في مستند واحد عاودت الحواشي من 8 لا 1.**"
+      "h": "d2d804171c96",
+      "t": "**افحص الحواشي عندما يعود مستند من LibreOffice Writer.** في Word عاودت حواشينا من 8 بدل 1."
     },
     "alt:word:quickTake": {
       "h": "541bd5aec840",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "15353d4b444c",
-      "t": "**Nextcloud는 운영하거나 빌린 서버에서만 Dropbox식 링크와 온라인 사본을 제공합니다.** Syncthing은 중앙 사본 없이 내 컴퓨터들에 사본을 둡니다."
+      "h": "3e4d5d7ae5b5",
+      "t": "**Nextcloud는 Dropbox식 공유 링크에 서버가 필요합니다.** Syncthing은 중앙 서버 없이 내 컴퓨터들에 사본을 둡니다."
     },
     "alt:dropbox:quickTake": {
       "h": "e340312492e8",

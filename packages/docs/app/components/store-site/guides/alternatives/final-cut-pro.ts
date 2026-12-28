@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const finalCutProAlternatives: AlternativesGuide = {
   slug: "final-cut-pro",
-  lead: "**Bring captions to FilmCraft as an SRT file, not a timeline.** Ours came back editable and saved as a new SRT.",
+  lead: "**Taking captions to FilmCraft?** We could edit the subtitles we brought in as an SRT file and save a new copy.",
   quickTake:
     "**Kdenlive** cuts multicam on Windows or Linux. **Shotcut** suits one camera plus captions. **Final Cut Pro** is for libraries and connected clips.",
   overview:

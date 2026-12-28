@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "abce945e8ea4",
-      "t": "**El tramado de CADCraft mantuvo libres los orificios y siguió editable en el DXF guardado.** La edición web aún necesita DXF, no DWG."
+      "h": "bba3989ba8ae",
+      "t": "**CADCraft nos permitió tramar una placa sin rellenar sus orificios.** Para editarla en la web, trae un archivo DXF en lugar de DWG."
     },
     "alt:autocad:quickTake": {
       "h": "fb6188fd7565",

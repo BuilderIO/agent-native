@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3ba78ac8e34d",
-      "t": "**L'édition Immich installée désactive la recherche par visage et par sujet.** Ente offre les deux après activation de la reconnaissance."
+      "h": "3d56a4637b58",
+      "t": "**Vous cherchez une photo par visage ?** Immich le permet sur votre propre serveur, mais l'édition Agent-Native l'omet."
     },
     "alt:google-photos:quickTake": {
       "h": "210dcbe642f4",

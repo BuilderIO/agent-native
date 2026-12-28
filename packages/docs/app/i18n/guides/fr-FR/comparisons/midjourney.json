@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:midjourney:lead": {
-      "h": "86482d1e55d2",
-      "t": "**Un PNG ComfyUI peut restaurer son graphe sans son modèle, mais ce modèle reste nécessaire pour l'exécuter.** Sans texte intégré, les mêmes pixels se chargent comme simple image."
+      "h": "5270a8cc8b5f",
+      "t": "**Un PNG ComfyUI peut ramener les étapes qui l'ont créé.** Retirez les données du flux de travail et vous n'obtenez que l'image."
     },
     "alt:midjourney:quickTake": {
       "h": "4c49e0d0fdeb",

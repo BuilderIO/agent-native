@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "4662e6f8286e",
-      "t": "**你的混音电平可能扛不住 SoundCraft 的导出。** 我们的单声道导出变成了更安静的立体声。"
+      "h": "658d31f93d4f",
+      "t": "**发送混音前请检查电平。** SoundCraft 把我们的单声道录音变成了更安静的立体声文件。"
     },
     "alt:audition:quickTake": {
       "h": "f22cfaedca2b",

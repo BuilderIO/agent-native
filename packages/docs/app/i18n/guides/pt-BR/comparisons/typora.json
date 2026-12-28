@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "598d863bf7c6",
-      "t": "**Salvar após mudar um título no MarkText apagou células extras numa linha com mais | do que o cabeçalho.** Desfazer não as restaurou."
+      "h": "e6500a33a4e1",
+      "t": "**Salvar no MarkText apagou partes de uma tabela com um | dentro de uma célula.** Mudar primeiro para a exibição do código-fonte manteve o texto."
     },
     "alt:typora:quickTake": {
       "h": "b42bc68b67c9",

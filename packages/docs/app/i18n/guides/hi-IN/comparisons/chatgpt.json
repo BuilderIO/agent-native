@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "0817da1a8da5",
-      "t": "**आयातित ChatGPT चैट ने Open WebUI में शीर्षक और क्रम रखे।** Linux पर, चयनकर्ता के अंदर का JSON दिखाने से पहले निर्यात अनज़िप करना पड़ा।"
+      "h": "23fc30418bf8",
+      "t": "**Open WebUI ने हमारे चैट शीर्षक और संदेश क्रम रखे।** Linux पर JSON चुनने से पहले हमें ChatGPT निर्यात अनज़िप करना पड़ा।"
     },
     "alt:chatgpt:quickTake": {
       "h": "4c2f21bd045e",

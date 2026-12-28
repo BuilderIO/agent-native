@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lightroomAlternatives: AlternativesGuide = {
   slug: "lightroom",
-  lead: "**Lightroom Classic exported a batch of raw photos in about half the time darktable took.** But darktable brightened the whole batch fastest. Which wait matters more on a shoot?",
+  lead: "**Lightroom Classic exported our raw photos in about half the time darktable took.** But darktable brightened the batch fastest.",
   quickTake:
     "Pick **darktable** for batch edits without a subscription. Keep **Lightroom Classic** if clients are waiting on JPEGs or you need your existing catalog.",
   overview:

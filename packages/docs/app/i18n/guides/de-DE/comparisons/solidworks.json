@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "4706ffbb17be",
-      "t": "**Eine Tabellenänderung kann FreeCAD Teile neu skalieren und eine abgerundete Kante brechen.** Andere Größen bleiben vielleicht, diese Kante verliert ihren Bezug."
+      "h": "0caf09197ed5",
+      "t": "**Wir haben einen Motorträger in FreeCAD neu skaliert.** Die neuen Maße blieben, aber eine abgerundete Kante verlor ihren Bezug."
     },
     "alt:solidworks:quickTake": {
       "h": "5d4014f856e7",

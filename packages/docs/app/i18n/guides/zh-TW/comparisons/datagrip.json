@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "d212b67c846a",
-      "t": "**表頭篩選器可能漏掉尚未載入的列。** DataGrip 儲存格的 Filter by 選單可以在不寫 SQL 的情況下篩選整張表。"
+      "h": "ac71831a09be",
+      "t": "**篩選器可能漏掉你尚未載入的列。** 在 DataGrip 中，選擇儲存格上的 Filter by 來搜尋整張表。"
     },
     "alt:datagrip:quickTake": {
       "h": "c75854417927",

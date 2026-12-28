@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:amplitude:lead": {
-      "h": "a50c3d524569",
-      "t": "**En la importación registrada, el SO del visitante se convirtió en la versión de sistema de PostHog.** Los eventos importados llevaban la versión del importador, así que los datos de SO tras importar son incorrectos."
+      "h": "6cb1027efbe5",
+      "t": "**Cada visitante parecía usar la misma versión de SO después de nuestro traslado a PostHog.** El importador había registrado su propia versión."
     },
     "alt:amplitude:quickTake": {
       "h": "9c7fa5417b9e",

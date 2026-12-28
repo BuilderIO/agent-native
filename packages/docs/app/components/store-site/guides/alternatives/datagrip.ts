@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const datagripAlternatives: AlternativesGuide = {
   slug: "datagrip",
-  lead: "**A filter can miss rows you haven’t loaded yet.** In DataGrip, use Filter by on a cell to search the whole table without writing SQL.",
+  lead: "**A filter can miss rows you haven’t loaded.** In DataGrip, choose Filter by on a cell to search the whole table.",
   quickTake:
     "**DataGrip** for complex SQL, rename previews, schema scripts, and Git. **DBeaver** for many database types in one free app. **DbGate** for free MongoDB and simple CSV or JSON export.",
   overview:

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "4662e6f8286e",
-      "t": "**Deine Mixpegel überleben SoundCrafts Export vielleicht nicht.** Unser Monoexport kam als leisere Stereodatei zurück."
+      "h": "658d31f93d4f",
+      "t": "**Prüfe die Pegel, bevor du die Mischung sendest.** SoundCraft machte aus unserer Monoaufnahme eine leisere Stereodatei."
     },
     "alt:audition:quickTake": {
       "h": "f22cfaedca2b",

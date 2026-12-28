@@ -11,7 +11,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const lucidchartAlternatives: AlternativesGuide = {
   slug: "lucidchart",
-  lead: "**Check the extension before moving your Visio diagrams to draw.io.** It opens modern VSDX files but leaves older VDX files behind.",
+  lead: "**Check the extension before moving Visio diagrams to draw.io.** It opens modern VSDX files but leaves older VDX files behind.",
   quickTake:
     "**Lucidchart** for formal team diagrams and Visio exchange. **draw.io** for polished formal templates. **Excalidraw** for live sketches, even started from Mermaid text.",
   overview:

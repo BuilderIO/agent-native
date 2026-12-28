@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:chatgpt:lead": {
-      "h": "0817da1a8da5",
-      "t": "**Los chats de ChatGPT importados conservaron títulos y orden en Open WebUI.** En Linux, hubo que descomprimir la exportación antes de que el selector mostrara el JSON interior."
+      "h": "23fc30418bf8",
+      "t": "**Open WebUI conservó los títulos de nuestros chats y el orden de los mensajes.** En Linux, tuvimos que descomprimir la exportación de ChatGPT antes de poder seleccionar el JSON."
     },
     "alt:chatgpt:quickTake": {
       "h": "4c2f21bd045e",

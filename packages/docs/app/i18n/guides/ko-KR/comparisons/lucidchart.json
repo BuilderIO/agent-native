@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:lucidchart:lead": {
-      "h": "31f2d0f03c1b",
-      "t": "**Lucidchart에서의 이관은 draw.io에서 파일 버전 하나에만 달릴 수 있습니다.** 최신 VSDX는 열리고 오래된 VDX는 열리지 않습니다."
+      "h": "8e29b114b0d6",
+      "t": "**Visio 다이어그램을 draw.io로 옮기기 전에 확장자를 확인하세요.** 최신 VSDX 파일은 열리지만 오래된 VDX 파일은 뒤에 남습니다."
     },
     "alt:lucidchart:quickTake": {
       "h": "1c67f16d1edd",

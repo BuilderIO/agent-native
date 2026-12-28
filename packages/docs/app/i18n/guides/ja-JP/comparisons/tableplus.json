@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "c01dcc19af64",
-      "t": "**ダイアグラム自体にテーブルやリンクを追加できます。** TablePlus はダイアグラムビューで構造を編集します。"
+      "h": "bc9ca8e85fdd",
+      "t": "**TablePlus では、ダイアグラムを描くことでデータベースを構築できます。** テーブルを追加してその場でリンクできます。"
     },
     "alt:tableplus:quickTake": {
       "h": "305e018e0155",

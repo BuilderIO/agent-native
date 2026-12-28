@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dropbox:lead": {
-      "h": "15353d4b444c",
-      "t": "**Nextcloud bietet Dropbox-Links und eine Onlinekopie nur auf einem Server, den Sie betreiben oder mieten.** Syncthing bewahrt Kopien auf Ihren eigenen Rechnern, ohne zentrale Kopie."
+      "h": "3e4d5d7ae5b5",
+      "t": "**Nextcloud braucht einen Server für Freigabelinks im Dropbox-Stil.** Syncthing bewahrt Kopien auf Ihren Computern ohne zentralen Server."
     },
     "alt:dropbox:quickTake": {
       "h": "e340312492e8",

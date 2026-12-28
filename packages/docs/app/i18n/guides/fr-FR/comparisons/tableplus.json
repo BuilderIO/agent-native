@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "c01dcc19af64",
-      "t": "**Vous pouvez ajouter des tables et des liens dans le schéma lui-même.** TablePlus y modifie la structure, dans la vue schéma."
+      "h": "bc9ca8e85fdd",
+      "t": "**Dans TablePlus, dessiner le schéma peut construire la base de données.** Vous pouvez ajouter des tables et les y relier."
     },
     "alt:tableplus:quickTake": {
       "h": "305e018e0155",

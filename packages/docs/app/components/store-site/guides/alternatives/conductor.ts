@@ -8,7 +8,7 @@ export const conductorAlternatives: AlternativesGuide = {
       text: "Emdash pictures: staged example with a made-up shop.",
     },
   ],
-  lead: "**Your new project copy may start without setup.** Agent-created copies in T3 Code skip setup without Full access. Emdash uses project setup scripts.",
+  lead: "**Will the new project be ready to run?** T3 Code skips setup for copies an agent creates without Full access.",
   quickTake:
     "**Conductor** for Mac cloud agents without running a server. **T3 Code** for Windows, Linux, Android, or multi-repo tasks. **Emdash** for a free cross-platform copy per task.",
   overview:

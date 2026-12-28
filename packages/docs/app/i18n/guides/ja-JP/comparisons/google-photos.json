@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3ba78ac8e34d",
-      "t": "**インストールされたImmich版は顔と被写体の検索を無効にします。** Enteは認識を有効にすれば両方を提供します。"
+      "h": "3d56a4637b58",
+      "t": "**顔で写真を探していますか？** Immichは自分のサーバーでそれに対応しますが、Agent-Native版では省略されます。"
     },
     "alt:google-photos:quickTake": {
       "h": "210dcbe642f4",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "c2820b1433d8",
-      "t": "**Clips fabrique le MP4 dans le navigateur, donc les longs montages peuvent manquer de mémoire.** Cap exporte jusqu’à 4K dans son plan gratuit."
+      "h": "9ab929b95ac3",
+      "t": "**Un long enregistrement peut épuiser la mémoire de ton navigateur pendant que Clips fabrique le MP4.** Cap exporte jusqu’à 4K gratuitement."
     },
     "alt:loom:quickTake": {
       "h": "e9beeaeab918",

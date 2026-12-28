@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "2dfd70d823fc",
-      "t": "**Ihre Google-Termine bleiben in Google Calendar, während Thunderbird sie bearbeitet.** Buchungen und Zahlungen bleiben außerhalb der Desktop-App, die öffentliche Seite zieht nicht um."
+      "h": "bce95af6eb1c",
+      "t": "**Thunderbird kann deine Google-Termine bearbeiten.** Deine öffentliche Buchungsseite und Zahlungen bleiben außerhalb der App."
     },
     "alt:google-calendar:quickTake": {
       "h": "9667196964ab",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "f3cf4d40a7a1",
-      "t": "**EffectCraft でアニメーションする前に、仕上げ経路を選びましょう。** コマンドラインからは透過 ProRes を書き出せましたが、Web の H.264 は失敗しました。"
+      "h": "77cdca049405",
+      "t": "**アニメーションをどう届けますか？** EffectCraft はコマンドラインから ProRes を書き出しましたが、Web での H.264 書き出しは失敗しました。"
     },
     "alt:after-effects:quickTake": {
       "h": "18a9ee04a175",

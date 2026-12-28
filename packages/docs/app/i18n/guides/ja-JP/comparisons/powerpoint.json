@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "b0e3aee1c104",
-      "t": "**DeckCraftは独自の印刷ダイアログではなくPDFビューアーで配布資料を印刷します。** PowerPoint for Macはノート行付きで1ページに数枚表示できます。"
+      "h": "0a4d4ce8807c",
+      "t": "**DeckCraftで配布資料を印刷するには迂回が必要です。** 各シートのスライドはPDFビューアーで並べます。"
     },
     "alt:powerpoint:quickTake": {
       "h": "c4d1ae48e0b7",

@@ -5,7 +5,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const googlePhotosAlternatives: AlternativesGuide = {
   slug: "google-photos",
-  lead: "**The installed Immich edition disables face and subject search.** Ente offers both after recognition is enabled.",
+  lead: "**Looking for a photo by face?** Immich supports that on your own server, but the Agent-Native edition leaves it out.",
   quickTake:
     "**Google Photos** for automatic family backup without running a server. **Ente Photos** for encrypted hosted backup. **Immich** for a large library on your own drives.",
   overview:

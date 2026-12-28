@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tableplus:lead": {
-      "h": "c01dcc19af64",
-      "t": "**आप diagram पर ही tables और links जोड़ सकते हैं।** TablePlus वहाँ, diagram view में structure edit करता है।"
+      "h": "bc9ca8e85fdd",
+      "t": "**TablePlus में diagram बनाना database बना सकता है।** आप वहीं tables जोड़कर उन्हें link कर सकते हैं।"
     },
     "alt:tableplus:quickTake": {
       "h": "305e018e0155",

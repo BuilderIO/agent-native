@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "aaa4c26b4d14",
-      "t": "**長いコマンドは Warp のエディターで作り直しやすくなります。** Warp は bash、zsh、fish、PowerShell に対応します。Ghostty と iTerm2 は選択したシェルを起動します。"
+      "h": "10beef14b2ee",
+      "t": "**長いコマンドの途中でタイプミスに気づきましたか？** Warp は実行前に段落のように編集できます。"
     },
     "alt:warp:quickTake": {
       "h": "ae0352f0930d",

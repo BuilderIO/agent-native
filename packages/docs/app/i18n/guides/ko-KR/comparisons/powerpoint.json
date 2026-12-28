@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "b0e3aee1c104",
-      "t": "**DeckCraft는 자체 인쇄 대화상자가 아니라 PDF 뷰어로 핸드아웃을 인쇄합니다.** PowerPoint for Mac은 메모 줄과 함께 페이지당 여러 슬라이드를 제공합니다."
+      "h": "0a4d4ce8807c",
+      "t": "**DeckCraft에서 핸드아웃을 인쇄하려면 우회해야 합니다.** 각 시트의 슬라이드를 PDF 뷰어에서 정리하게 됩니다."
     },
     "alt:powerpoint:quickTake": {
       "h": "c4d1ae48e0b7",

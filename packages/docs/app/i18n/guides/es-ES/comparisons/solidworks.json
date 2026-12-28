@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "4706ffbb17be",
-      "t": "**Un cambio en la hoja puede redimensionar piezas de FreeCAD y romper un borde redondeado.** Puede que otros tamaños sobrevivan, pero ese borde pierde su referencia."
+      "h": "0caf09197ed5",
+      "t": "**Redimensionamos un soporte de motor en FreeCAD.** Las nuevas dimensiones se mantuvieron, pero un borde redondeado perdió su referencia."
     },
     "alt:solidworks:quickTake": {
       "h": "5d4014f856e7",

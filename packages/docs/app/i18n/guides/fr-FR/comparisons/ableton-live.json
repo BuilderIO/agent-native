@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "1e6a04be9aa6",
-      "t": "Si vous chantez sur une boucle, ouvrir openDAW dans un navigateur vous donne un bouton d'enregistrement absent de la version installée."
+      "h": "7dceab65076d",
+      "t": "**Vous chantez sur une boucle ?** Vous pouvez enregistrer votre voix sur le site web d’openDAW, mais la version installée avec Get l’exclut."
     },
     "alt:ableton-live:quickTake": {
       "h": "751c58031a70",

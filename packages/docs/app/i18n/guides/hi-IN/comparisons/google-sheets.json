@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "df93cb9ec9a1",
-      "t": "**Sheets डाउनलोड ने GridCraft में QUERY को बिना चेतावनी पुराना रखा।** संपादन के बाद SUM अपडेट हुआ।"
+      "h": "11d8298e5123",
+      "t": "**GridCraft ने योग अपडेट किया, लेकिन डाउनलोड की गई Google शीट संपादित करने पर QUERY परिणाम चुपचाप अपरिवर्तित रखा।**"
     },
     "alt:google-sheets:quickTake": {
       "h": "d053e61a5320",

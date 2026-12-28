@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "52fc726b64d3",
-      "t": "**換應用時，你的舊 .pst 封存可能落下。** Thunderbird 需要 Windows 上的 Outlook 本身來匯入它，伺服器郵件則會自己過來。"
+      "h": "524a96d361ce",
+      "t": "**要把舊郵件封存帶到 Thunderbird？** 匯入 .pst 檔案需要 Windows 上的 Outlook。"
     },
     "alt:outlook:quickTake": {
       "h": "88b71f699f90",

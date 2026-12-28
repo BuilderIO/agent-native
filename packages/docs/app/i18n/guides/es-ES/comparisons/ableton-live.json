@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:ableton-live:lead": {
-      "h": "1e6a04be9aa6",
-      "t": "Si cantas sobre un loop, abrir openDAW en un navegador te da un botón de grabación que la versión instalada no tiene."
+      "h": "7dceab65076d",
+      "t": "**¿Cantando sobre un loop?** Puedes grabar tu voz en el sitio web de openDAW, pero la versión que instalas con Get la omite."
     },
     "alt:ableton-live:quickTake": {
       "h": "751c58031a70",

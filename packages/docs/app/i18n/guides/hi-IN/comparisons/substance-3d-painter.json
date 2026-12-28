@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "038db9630c6f",
-      "t": "**Material Maker में बिना चेतावनी खाली मैप पर पेंट करना पड़ सकता है।** पहले बेक जाँचें।"
+      "h": "5639a026525f",
+      "t": "**पेंट शुरू करने से पहले बेक जाँचें।** Material Maker बिना चेतावनी खाली मैप के साथ छोड़ सकता है।"
     },
     "alt:substance-3d-painter:quickTake": {
       "h": "8965dcce6631",

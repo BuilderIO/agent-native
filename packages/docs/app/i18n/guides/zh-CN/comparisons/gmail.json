@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "84fd7153402e",
-      "t": "**Thunderbird 可以离线阅读 Gmail，还能把多个收件箱放在一起看。** 它支持 Android，但在 iPhone 上你得用另一款邮件应用。"
+      "h": "147de1908c98",
+      "t": "**Thunderbird 可跨账户离线读取 Gmail。** 它可在 Android 上运行，但 iPhone 上还需要另一款应用。"
     },
     "alt:gmail:quickTake": {
       "h": "70d2516e3116",

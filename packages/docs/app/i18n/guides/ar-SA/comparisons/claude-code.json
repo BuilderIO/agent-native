@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "d0794242712d",
-      "t": "**قد تنجو تغييرات shell من التراجع في Claude Code.** تتخطى نقاط حفظه تغييرات shell فقط ومعظم المساعدين. يحتاج OpenCode Git. لا يلغي Codex CLI الملفات."
+      "h": "6a3d42aa386b",
+      "t": "**قد يترك التراجع في Claude Code بعض التحريرات.** تتخطى نقاط حفظه التغييرات التي تتم بأوامر shell."
     },
     "alt:claude-code:quickTake": {
       "h": "3397b98e7884",

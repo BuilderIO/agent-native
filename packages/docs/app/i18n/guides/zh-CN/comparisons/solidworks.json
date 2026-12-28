@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "4706ffbb17be",
-      "t": "**一处电子表格改动就能调整 FreeCAD 零件尺寸并断开一条圆边。** 其他尺寸可能没事，但那条边可能失去参照。"
+      "h": "0caf09197ed5",
+      "t": "**我们调整了 FreeCAD 中的电机支架尺寸。** 新尺寸保持住了，但一条圆边失去了参照。"
     },
     "alt:solidworks:quickTake": {
       "h": "5d4014f856e7",

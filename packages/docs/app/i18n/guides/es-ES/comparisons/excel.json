@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "68701e3b0e72",
-      "t": "**Escribe MAR1 en Excel para Mac y se convierte en 1 de marzo; 00123, en 123.** Con 1-2, Calc lo mantiene como texto y Excel lo convierte en fecha."
+      "h": "2a0620cb7cab",
+      "t": "**¿MAR1 es un código de producto o una fecha?** Excel para Mac lo convirtió en el 1 de marzo y quitó los ceros de 00123."
     },
     "alt:excel:quickTake": {
       "h": "77cde354da6b",

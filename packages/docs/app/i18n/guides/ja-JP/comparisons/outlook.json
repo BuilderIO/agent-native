@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "52fc726b64d3",
-      "t": "**乗り換え時に古い .pst アーカイブが残ることがあります。** Thunderbird に取り込むには Windows 上の Outlook 本体が必要で、サーバーのメールは自動で移ります。"
+      "h": "524a96d361ce",
+      "t": "**古いメールアーカイブを Thunderbird に持っていきますか？** .pst ファイルのインポートには Windows 上の Outlook が必要です。"
     },
     "alt:outlook:quickTake": {
       "h": "88b71f699f90",

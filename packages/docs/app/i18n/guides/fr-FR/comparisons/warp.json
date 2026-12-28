@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "aaa4c26b4d14",
-      "t": "**Une longue commande se retravaille plus facilement dans l'éditeur de Warp.** Warp prend en charge bash, zsh, fish et PowerShell. Ghostty et iTerm2 démarrent votre shell choisi."
+      "h": "10beef14b2ee",
+      "t": "**Une faute de frappe au milieu d'une longue commande ?** Warp vous laisse la modifier comme un paragraphe avant de l'exécuter."
     },
     "alt:warp:quickTake": {
       "h": "ae0352f0930d",

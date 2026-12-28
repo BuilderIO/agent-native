@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "a00b302ee560",
-      "t": "**Excalidraw 不能把标签里的单个词加粗，tldraw 和 AFFiNE 可以。** AFFiNE 也支持标签里的列表和链接。"
+      "h": "3f956b2febf8",
+      "t": "**想让标签里只有一个词突出？** 你可以在 tldraw 里加粗它，但 Excalidraw 会给整个标签套样式。"
     },
     "alt:tldraw:quickTake": {
       "h": "387f77d93782",

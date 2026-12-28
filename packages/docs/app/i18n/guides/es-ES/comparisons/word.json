@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "7494ef3427ce",
-      "t": "**Edita en LibreOffice Writer y vuelve a abrir en Word: en un documento, las notas empezaron en 8, no en 1.**"
+      "h": "d2d804171c96",
+      "t": "**Revisa las notas al pie cuando un documento vuelve de LibreOffice Writer.** En Word, las nuestras se reiniciaron en 8 en vez de 1."
     },
     "alt:word:quickTake": {
       "h": "541bd5aec840",

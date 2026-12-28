@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "1ed5f152ff47",
-      "t": "**一位访客用同一链接回到 Excalidraw，马上看到更新后的画图。** Mermaid Live Editor 则给每位访客一份副本。"
+      "h": "b3ad31dd7ef0",
+      "t": "**我们的访客重新打开 Excalidraw 链接，看到了最新画图。** Mermaid Live Editor 链接会给每位访客一份副本。"
     },
     "alt:miro:quickTake": {
       "h": "aab7d014206e",

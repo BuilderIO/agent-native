@@ -11,7 +11,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
-  lead: "**Choose your finishing route before animating in EffectCraft.** Its command line exported transparent ProRes. Web H.264 failed.",
+  lead: "**How will you deliver the animation?** EffectCraft exported ProRes from the command line, but our web export to H.264 failed.",
   quickTake:
     "**EffectCraft** suits titles for your channel from command line, not deadlines. **HyperFrames** remakes one template with new words. **Adobe After Effects** is needed for client .aep files and plug-ins.",
   overview:

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "7494ef3427ce",
-      "t": "**LibreOffice Writer에서 편집하고 Word에서 다시 열기: 한 문서에서 각주가 1이 아닌 8에서 시작했습니다.**"
+      "h": "d2d804171c96",
+      "t": "**문서가 LibreOffice Writer에서 돌아오면 각주를 확인하세요.** Word에서는 우리 각주가 1이 아닌 8에서 다시 시작했습니다."
     },
     "alt:word:quickTake": {
       "h": "541bd5aec840",

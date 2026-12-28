@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-designer:lead": {
-      "h": "c2225925ee64",
-      "t": "**MaterialCraft ने Designer में लौटी प्रतियों पर निर्यात आकार बदल दिया।** किसी ने यह बदलाव नहीं माँगा था, इसलिए भेजने से पहले निर्यात तुलना करें।"
+      "h": "7bdb2bcf0249",
+      "t": "**टेक्सचर आपके इरादे से अधिक तेज़ लौट सकता है।** MaterialCraft ने Designer के डिफ़ॉल्ट से अधिक रिज़ॉल्यूशन सहेजा।"
     },
     "alt:substance-3d-designer:quickTake": {
       "h": "c90ff0798bea",

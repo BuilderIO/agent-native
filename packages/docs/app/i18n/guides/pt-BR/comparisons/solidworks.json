@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "4706ffbb17be",
-      "t": "**Uma mudança na planilha pode redimensionar peças do FreeCAD e quebrar uma borda arredondada.** Outros tamanhos podem sobreviver, mas essa borda pode perder sua referência."
+      "h": "0caf09197ed5",
+      "t": "**Redimensionamos um suporte de motor no FreeCAD.** As novas dimensões permaneceram, mas uma borda arredondada perdeu sua referência."
     },
     "alt:solidworks:quickTake": {
       "h": "5d4014f856e7",

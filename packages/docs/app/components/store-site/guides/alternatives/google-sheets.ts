@@ -17,7 +17,7 @@ export const googleSheetsAlternatives: AlternativesGuide = {
       text: "LibreOffice Calc pivot picture: our test workbook pivot table in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
     },
   ],
-  lead: "**A Sheets download left QUERY stale in GridCraft, with no warning.** SUM updated after an edit.",
+  lead: "**GridCraft updated the sum but silently left the QUERY result unchanged** when we edited a downloaded Google sheet.",
   quickTake:
     "**Google Sheets** for shared links, permissions and IMPORTRANGE budgets. **LibreOffice Calc** for a private Excel file you own. **GridCraft** for a familiar private sheet, totals checked.",
   overview:

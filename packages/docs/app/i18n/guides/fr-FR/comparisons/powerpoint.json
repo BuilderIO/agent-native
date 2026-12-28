@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "b0e3aee1c104",
-      "t": "**DeckCraft imprime les documents via un lecteur PDF, pas son propre dialogue d’impression.** PowerPoint pour Mac propose plusieurs diapositives par page avec des lignes de notes."
+      "h": "0a4d4ce8807c",
+      "t": "**Imprimer des documents dans DeckCraft fait un détour.** Tu arrangeras les diapositives de chaque feuille dans un lecteur PDF."
     },
     "alt:powerpoint:quickTake": {
       "h": "c4d1ae48e0b7",

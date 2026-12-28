@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "aaa4c26b4d14",
-      "t": "**Ein langer Befehl lässt sich in Warps Editor leichter umarbeiten.** Warp unterstützt bash, zsh, fish und PowerShell. Ghostty und iTerm2 starten deine gewählte Shell."
+      "h": "10beef14b2ee",
+      "t": "**Ein Tippfehler mitten in einem langen Befehl?** Warp lässt dich ihn vor dem Ausführen wie einen Absatz bearbeiten."
     },
     "alt:warp:quickTake": {
       "h": "ae0352f0930d",

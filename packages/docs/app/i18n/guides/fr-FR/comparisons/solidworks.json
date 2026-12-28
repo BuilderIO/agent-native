@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:solidworks:lead": {
-      "h": "4706ffbb17be",
-      "t": "**Un changement de tableur peut redimensionner des pièces FreeCAD et casser un bord arrondi.** D’autres tailles peuvent tenir, mais ce bord perd sa référence."
+      "h": "0caf09197ed5",
+      "t": "**Nous avons redimensionné un support moteur dans FreeCAD.** Les nouvelles dimensions ont tenu, mais un bord arrondi a perdu sa référence."
     },
     "alt:solidworks:quickTake": {
       "h": "5d4014f856e7",

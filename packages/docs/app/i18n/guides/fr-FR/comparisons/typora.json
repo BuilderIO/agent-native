@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:typora:lead": {
-      "h": "598d863bf7c6",
-      "t": "**Enregistrer après un changement de titre dans MarkText a effacé des cellules en trop dans une ligne avec plus de | que son en-tête.** Annuler ne les a pas restaurées."
+      "h": "e6500a33a4e1",
+      "t": "**Enregistrer dans MarkText a effacé des parties d'un tableau avec un | dans une cellule.** Basculer d'abord en vue source a conservé le texte."
     },
     "alt:typora:quickTake": {
       "h": "b42bc68b67c9",

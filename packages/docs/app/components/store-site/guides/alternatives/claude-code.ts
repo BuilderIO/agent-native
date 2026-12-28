@@ -9,7 +9,7 @@ export const claudeCodeAlternatives: AlternativesGuide = {
       text: "Codex CLI pictures: earlier tries failed, and one broke the code.",
     },
   ],
-  lead: "**You can undo an edit in Claude Code and still be left with changes a shell command made.** Its checkpoints also miss most edits made by helper agents.",
+  lead: "**Undo in Claude Code can leave some edits behind.** Its checkpoints miss changes made through shell commands.",
   quickTake:
     "**Claude Code** for CLAUDE.md, hooks, and Anthropic cloud schedules. **OpenCode** for provider choice, local models, and free public models. **Codex CLI** for OpenAI, Ollama/LM Studio, and Codex Cloud.",
   overview:

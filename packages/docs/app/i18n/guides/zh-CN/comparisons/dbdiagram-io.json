@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "6e434b5d166a",
-      "t": "**一次重命名就可能让 drawDB 中的索引指向错误名称。** 保存的文件可能还带着旧名称。"
+      "h": "be88d3ca819a",
+      "t": "**在 drawDB 中重命名一列后，索引仍可能指向旧名称**，保存后也是如此。"
     },
     "alt:dbdiagram-io:quickTake": {
       "h": "ecb7c718a933",

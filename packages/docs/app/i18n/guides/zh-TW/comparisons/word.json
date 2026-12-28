@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:word:lead": {
-      "h": "7494ef3427ce",
-      "t": "**在 LibreOffice Writer 編輯，再到 Word 打開：一份文件的註腳從 8 而非 1 開始。**"
+      "h": "d2d804171c96",
+      "t": "**文件從 LibreOffice Writer 返回時，請檢查註腳。** 在 Word 裡，我們的註腳從 8 而非 1 重新開始。"
     },
     "alt:word:quickTake": {
       "h": "541bd5aec840",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:substance-3d-painter:lead": {
-      "h": "038db9630c6f",
-      "t": "**قد ترسم على خريطة فارغة في Material Maker دون أي تحذير.** افحص الخبز أولًا."
+      "h": "5639a026525f",
+      "t": "**افحص الخبز قبل أن تبدأ الرسم.** قد يتركك Material Maker دون تحذير بخريطة فارغة."
     },
     "alt:substance-3d-painter:quickTake": {
       "h": "8965dcce6631",

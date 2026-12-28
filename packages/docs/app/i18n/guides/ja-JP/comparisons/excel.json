@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "68701e3b0e72",
-      "t": "**Excel for Mac に MAR1 と入力すると3月1日になり、00123 は123になります。** 1-2 は Calc ではテキストのまま、Excel では日付になります。"
+      "h": "2a0620cb7cab",
+      "t": "**MAR1 は製品コード？ それとも日付？** Excel for Mac はそれを3月1日に変え、00123 からゼロを取り除きました。"
     },
     "alt:excel:quickTake": {
       "h": "77cde354da6b",

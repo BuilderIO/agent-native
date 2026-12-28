@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "f3cf4d40a7a1",
-      "t": "**在 EffectCraft 做动画前，先选好完成路径。** 命令行导出了透明 ProRes；网页 H.264 失败。"
+      "h": "77cdca049405",
+      "t": "**你打算如何交付动画？** EffectCraft 从命令行导出了 ProRes，但我们网页导出 H.264 失败了。"
     },
     "alt:after-effects:quickTake": {
       "h": "18a9ee04a175",

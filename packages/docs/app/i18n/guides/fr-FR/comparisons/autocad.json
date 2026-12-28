@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "abce945e8ea4",
-      "t": "**Le hachurage de CADCraft a gardé les trous libres et est resté modifiable dans le DXF enregistré.** L’édition web exige toujours DXF, pas DWG."
+      "h": "bba3989ba8ae",
+      "t": "**CADCraft nous a laissé hachurer une plaque sans remplir ses trous.** Pour l’éditer sur le web, apportez un fichier DXF au lieu d’un DWG."
     },
     "alt:autocad:quickTake": {
       "h": "fb6188fd7565",

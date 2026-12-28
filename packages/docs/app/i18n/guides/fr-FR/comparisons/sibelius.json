@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:sibelius:lead": {
-      "h": "264d31ff0bd2",
-      "t": "**Conserver la partition en texte LilyPond modifiable coûte une écoute facile.** L'entendre exige un lecteur séparé et une conversion."
+      "h": "5aa32a9a3eae",
+      "t": "**LilyPond vous permet de modifier la musique en texte.** Pour l'entendre, il faudra une conversion et un lecteur séparé."
     },
     "alt:sibelius:quickTake": {
       "h": "f4d316c8a95d",

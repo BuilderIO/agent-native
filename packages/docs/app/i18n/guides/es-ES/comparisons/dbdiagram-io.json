@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:dbdiagram-io:lead": {
-      "h": "6e434b5d166a",
-      "t": "**Un solo renombrado puede dejar un índice apuntando al nombre equivocado en drawDB.** El archivo guardado puede arrastrar el nombre antiguo."
+      "h": "be88d3ca819a",
+      "t": "**Renombra una columna en drawDB y un índice puede seguir apuntando al nombre antiguo**, incluso después de guardar."
     },
     "alt:dbdiagram-io:quickTake": {
       "h": "ecb7c718a933",

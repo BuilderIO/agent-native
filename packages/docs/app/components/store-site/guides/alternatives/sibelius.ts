@@ -10,7 +10,7 @@ export const sibeliusAlternatives: AlternativesGuide = {
       text: "Sibelius is a trademark of Avid, which has no connection to this guide.",
     },
   ],
-  lead: "**LilyPond lets you edit a score as plain text.** The tradeoff comes when you want to hear it. You’ll need to convert the score and open it in a separate player.",
+  lead: "**LilyPond lets you edit music as text.** To hear it, you’ll need a conversion step and a separate player.",
   quickTake:
     "**MuseScore Studio** handles teaching and scores over eight staves free. **LilyPond with Frescobaldi** favors printed page over easy playback. **Sibelius** is needed when partners expect its files.",
   overview:

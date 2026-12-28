@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "735125865199",
-      "t": "**你的新專案副本可能未經設定就啟動。** 在 T3 Code 中，沒有 Full access 時，代理建立的副本會略過設定。Emdash 使用專案設定指令碼。"
+      "h": "a722059e6a80",
+      "t": "**新專案能直接執行嗎？** 對於沒有 Full access 的代理建立的副本，T3 Code 會略過設定。"
     },
     "alt:conductor:quickTake": {
       "h": "07228f2425e5",

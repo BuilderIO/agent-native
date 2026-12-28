@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:tldraw:lead": {
-      "h": "a00b302ee560",
-      "t": "**O Excalidraw não consegue deixar uma única palavra em negrito num rótulo, enquanto o tldraw e o AFFiNE conseguem.** O AFFiNE também aceita listas e links em rótulos."
+      "h": "3f956b2febf8",
+      "t": "**Quer que só uma palavra se destaque num rótulo?** Você pode deixá-la em negrito no tldraw, mas o Excalidraw formata o rótulo inteiro."
     },
     "alt:tldraw:quickTake": {
       "h": "387f77d93782",

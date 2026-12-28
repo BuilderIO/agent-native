@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:outlook:lead": {
-      "h": "52fc726b64d3",
-      "t": "**Ihr altes .pst-Archiv kann beim Wechsel zurückbleiben.** Thunderbird braucht Outlook selbst unter Windows zum Import, Serverpost kommt von allein mit."
+      "h": "524a96d361ce",
+      "t": "**Ein altes Mail-Archiv nach Thunderbird mitnehmen?** Eine .pst-Datei zu importieren erfordert Outlook unter Windows."
     },
     "alt:outlook:quickTake": {
       "h": "88b71f699f90",

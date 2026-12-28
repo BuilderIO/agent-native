@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:premiere-pro:lead": {
-      "h": "5c7e9180ddfe",
-      "t": "O Kdenlive deixou editar uma cópia leve e ainda exportar as listras finas que só o original 4K podia mostrar. O truque no nosso Mac foi escolher x264."
+      "h": "4ef05ad15ed4",
+      "t": "**Listras finas desapareceram enquanto editávamos uma cópia de baixa resolução no Kdenlive.** Elas voltaram na exportação 4K."
     },
     "alt:premiere-pro:quickTake": {
       "h": "b4ec78d91969",

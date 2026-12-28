@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3ba78ac8e34d",
-      "t": "**安装的 Immich 版本关闭了人脸和主体搜索。** Ente 开启识别后两者都有。"
+      "h": "3d56a4637b58",
+      "t": "**在按人脸找照片？** Immich 在你自己的服务器上支持，但 Agent-Native 版本里没有。"
     },
     "alt:google-photos:quickTake": {
       "h": "210dcbe642f4",

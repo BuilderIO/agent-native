@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:arc:lead": {
-      "h": "835957ecad5a",
-      "t": "**Las pestañas no fijadas de Arc no se convertirán en pestañas de Zen.** Se importan espacios y fijadas, mientras la lista de enlaces de Arc son solo direcciones exportadas para reconstruir, sin contraseñas."
+      "h": "28e7d6052e73",
+      "t": "**Zen trae tus pestañas fijadas de Arc pero deja el resto atrás.** La lista de enlaces de Arc puede ayudarte a reconstruirlas."
     },
     "alt:arc:quickTake": {
       "h": "ee3940986102",

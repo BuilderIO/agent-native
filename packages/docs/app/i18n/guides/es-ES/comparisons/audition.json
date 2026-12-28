@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "4662e6f8286e",
-      "t": "**Tus niveles de mezcla pueden no sobrevivir a la exportación de SoundCraft.** Nuestra exportación mono volvió como estéreo más bajo."
+      "h": "658d31f93d4f",
+      "t": "**Revisa los niveles antes de enviar la mezcla.** SoundCraft convirtió nuestra grabación mono en un archivo estéreo más bajo."
     },
     "alt:audition:quickTake": {
       "h": "f22cfaedca2b",

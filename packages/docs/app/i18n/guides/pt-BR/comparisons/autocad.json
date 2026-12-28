@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "abce945e8ea4",
-      "t": "**A hachura do CADCraft manteve os furos livres e continuou editável no DXF salvo.** A edição web ainda precisa de DXF, não DWG."
+      "h": "bba3989ba8ae",
+      "t": "**O CADCraft nos deixou hachurar uma placa sem preencher seus furos.** Para editá-la na web, traga um arquivo DXF em vez de DWG."
     },
     "alt:autocad:quickTake": {
       "h": "fb6188fd7565",

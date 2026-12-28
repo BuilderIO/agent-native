@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "68701e3b0e72",
-      "t": "**Excel for Mac에 MAR1을 입력하면 3월 1일이 되고 00123은 123이 됩니다.** 1-2는 Calc에서 텍스트로 유지되고 Excel에서는 날짜가 됩니다."
+      "h": "2a0620cb7cab",
+      "t": "**MAR1은 제품 코드일까요, 날짜일까요?** Excel for Mac은 이를 3월 1일로 바꾸고 00123의 0을 제거했습니다."
     },
     "alt:excel:quickTake": {
       "h": "77cde354da6b",

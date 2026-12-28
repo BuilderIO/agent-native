@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:after-effects:lead": {
-      "h": "f3cf4d40a7a1",
-      "t": "**EffectCraft에서 애니메이션하기 전에 마무리 경로를 고르세요.** 명령줄에서는 투명 ProRes를 내보냈고 웹 H.264는 실패했습니다."
+      "h": "77cdca049405",
+      "t": "**애니메이션을 어떻게 전달하시겠습니까?** EffectCraft는 명령줄에서 ProRes를 내보냈지만 웹 H.264 내보내기는 실패했습니다."
     },
     "alt:after-effects:quickTake": {
       "h": "18a9ee04a175",

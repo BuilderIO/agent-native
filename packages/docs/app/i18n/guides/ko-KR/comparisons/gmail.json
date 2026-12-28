@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "84fd7153402e",
-      "t": "**Thunderbird에서 Gmail을 오프라인으로 읽고 여러 받은편지함을 한눈에 볼 수 있습니다.** Android에서는 쓸 수 있지만 iPhone에서는 다른 메일 앱이 필요합니다."
+      "h": "147de1908c98",
+      "t": "**Thunderbird는 계정을 가로질러 Gmail을 오프라인으로 읽을 수 있게 합니다.** Android에서 실행되지만 iPhone에서는 다른 앱이 필요합니다."
     },
     "alt:gmail:quickTake": {
       "h": "70d2516e3116",

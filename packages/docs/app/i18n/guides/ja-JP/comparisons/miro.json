@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:miro:lead": {
-      "h": "1ed5f152ff47",
-      "t": "**ゲストが同じリンクでExcalidrawに戻り、更新された図面を見ました。** Mermaid Live Editorは代わりに訪問者ごとにコピーを渡します。"
+      "h": "b3ad31dd7ef0",
+      "t": "**ゲストがExcalidrawのリンクを開き直し、最新の図面を見ました。** Mermaid Live Editorのリンクは各訪問者にコピーを渡します。"
     },
     "alt:miro:quickTake": {
       "h": "aab7d014206e",

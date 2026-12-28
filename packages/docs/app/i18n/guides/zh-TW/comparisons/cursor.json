@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "fc9bed939a06",
-      "t": "**拒絕編輯不等於恢復檢查點。** Cursor 在大的變更前儲存檢查點。Zed 拒絕代理編輯，但不保留檢查點清單。"
+      "h": "fc27608afb1a",
+      "t": "**如果後悔已經接受的編輯怎麼辦？** Cursor 在大的變更前儲存檢查點。"
     },
     "alt:cursor:quickTake": {
       "h": "1be335c8dfd5",

@@ -13,7 +13,7 @@ export const googleDocsAlternatives: AlternativesGuide = {
   credits: [
     { text: "Google Docs picture: only some paid plans have the video calls." },
   ],
-  lead: "**Your report can get longer without a single new word.** A long table added nine pages when we exported a United Nations budget to PDF from WordCraft.",
+  lead: "**Our budget grew by nine pages without a single new word.** A long table spread out in WordCraft’s PDF export.",
   quickTake:
     "**Google Docs** for daily work from one shared link. **LibreOffice Writer** for long solo reports and theses. **ONLYOFFICE** for shared editing through your own service.",
   overview:

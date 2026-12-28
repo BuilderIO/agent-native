@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:warp:lead": {
-      "h": "aaa4c26b4d14",
-      "t": "**من الأسهل إعادة صياغة أمر طويل في محرر Warp.** يدعم Warp bash وzsh وfish وPowerShell. يبدأ Ghostty وiTerm2 الـ shell الذي اخترته."
+      "h": "10beef14b2ee",
+      "t": "**لاحظت خطأ مطبعيا في منتصف أمر طويل؟** يتيح لك Warp تحريره كفقرة قبل تشغيله."
     },
     "alt:warp:quickTake": {
       "h": "ae0352f0930d",

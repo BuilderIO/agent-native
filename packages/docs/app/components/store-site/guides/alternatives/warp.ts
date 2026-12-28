@@ -5,7 +5,7 @@ import type { AlternativesGuide } from "../types";
 export const warpAlternatives: AlternativesGuide = {
   slug: "warp",
   credits: [{ text: "iTerm2 picture: needs shell integration." }],
-  lead: "**A long command is easier to rework in Warp's editor.** Warp supports bash, zsh, fish, and PowerShell. Ghostty and iTerm2 start your chosen shell.",
+  lead: "**Spotted a typo halfway through a long command?** Warp lets you edit it like a paragraph before you run it.",
   quickTake:
     "**Warp** for blocks, output links, long commands, or Windows. **Ghostty** for a quiet Mac or Linux terminal, no account. **iTerm2** for clickable Mac settings and history suggestions.",
   overview:

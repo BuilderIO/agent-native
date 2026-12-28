@@ -8,7 +8,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const premiereProAlternatives: AlternativesGuide = {
   slug: "premiere-pro",
-  lead: "**Can you edit a lightweight copy and still deliver sharp 4K video?** In Kdenlive for Mac, we chose x264 for the proxy. Fine stripes vanished while editing and came back in the export.",
+  lead: "**Fine stripes disappeared while we edited a low-resolution copy in Kdenlive.** They came back in the 4K export.",
   quickTake:
     "**Premiere Pro** is needed when clients want an editable project back. **Kdenlive** grades new interviews you finish yourself. **Shotcut** delivers finished video, not a handoff.",
   overview:

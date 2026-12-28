@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:gmail:lead": {
-      "h": "84fd7153402e",
-      "t": "**Thunderbird ならオフラインで Gmail を読んだり、複数の受信トレイをまとめて表示したりできます。** Android でも使えますが、iPhone では別のメールアプリが必要です。"
+      "h": "147de1908c98",
+      "t": "**Thunderbird ではアカウントを横断して Gmail をオフラインで読めます。** Android で動作しますが、iPhone では別のアプリが必要です。"
     },
     "alt:gmail:quickTake": {
       "h": "70d2516e3116",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-photos:lead": {
-      "h": "3ba78ac8e34d",
-      "t": "**설치된 Immich 판은 얼굴과 피사체 검색을 끕니다.** Ente는 인식을 켜면 둘 다 제공합니다."
+      "h": "3d56a4637b58",
+      "t": "**얼굴로 사진을 찾고 있나요?** Immich는 내 서버에서 이를 지원하지만, Agent-Native 판에서는 빠져 있습니다."
     },
     "alt:google-photos:quickTake": {
       "h": "210dcbe642f4",

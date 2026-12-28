@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "1b769e0ac263",
-      "t": "**في الحالات التي تحققنا منها، فهم Super Productivity عبارة “every friday” فقط بوضع @ في المقدمة.** لا يستطيع Vikunja التكرار في الجمعة الثالثة."
+      "h": "b780e6443af4",
+      "t": "**في Super Productivity، تحتاج “every friday” إلى @ في المقدمة.** يستطيع Vikunja تكرار مهمة أسبوعيا لكنه لا يستطيع اختيار الجمعة الثالثة من كل شهر."
     },
     "alt:todoist:quickTake": {
       "h": "f01187816b14",

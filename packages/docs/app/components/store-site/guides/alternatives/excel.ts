@@ -16,7 +16,7 @@ export const excelAlternatives: AlternativesGuide = {
       text: "LibreOffice Calc recalculation picture: our test workbook in Calc, December 2026, cropped to the Calc window from a larger screenshot.",
     },
   ],
-  lead: "**Is MAR1 a product code or a date?** Excel for Mac turned it into March 1 and dropped the zeros from 00123. Even 1-2 became a date in Excel, while Calc kept it as text.",
+  lead: "**Is MAR1 a product code or a date?** Excel for Mac turned it into March 1 and stripped the zeros from 00123.",
   quickTake:
     "**LibreOffice Calc** covers most Excel features free and runs some macros. **GridCraft** feels most like Excel. **Microsoft Excel** remains needed for Power Query, macros and live co-editing.",
   overview:

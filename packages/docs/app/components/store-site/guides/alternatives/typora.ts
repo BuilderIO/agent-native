@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
-  lead: "**Saving after a heading change in MarkText erased extra cells in a row with more pipes than its heading row.** Undo did not restore them.",
+  lead: "**Saving in MarkText erased parts of a table with a | inside a cell.** Switching to source view first kept the text.",
   quickTake:
     "**Typora** if bought and loved. **MarkText** for the same live page free, copies first for extra-pipe rows. **Zettlr** for theses, books and cited work.",
   overview:

@@ -4,7 +4,7 @@ import type { AlternativesGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const cursorAlternatives: AlternativesGuide = {
   slug: "cursor",
-  lead: "**Rejecting an edit is not restoring a checkpoint.** Cursor saves checkpoints before big changes. Zed rejects agent edits without checkpoint lists.",
+  lead: "**What if you regret an edit you already accepted?** Cursor saves checkpoints before big changes.",
   quickTake:
     "**Cursor** if Tab, editable plans, or checkpoints matter daily. **Zed** first if you mainly bring Claude Code or Codex. **VS Code (OSS)** if the familiar layout and your Open VSX extensions fit.",
   overview:

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:excel:lead": {
-      "h": "68701e3b0e72",
-      "t": "**Tapez MAR1 dans Excel pour Mac : il devient le 1er mars; 00123 devient 123.** Pour 1-2, Calc garde le texte, Excel en fait une date."
+      "h": "2a0620cb7cab",
+      "t": "**MAR1 est-il un code produit ou une date ?** Excel pour Mac en a fait le 1er mars et a retiré les zéros de 00123."
     },
     "alt:excel:quickTake": {
       "h": "77cde354da6b",

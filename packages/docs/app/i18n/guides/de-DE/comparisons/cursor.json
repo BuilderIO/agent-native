@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:cursor:lead": {
-      "h": "fc9bed939a06",
-      "t": "**Einen Edit ablehnen heißt nicht, einen Checkpoint wiederherzustellen.** Cursor speichert Checkpoints vor großen Änderungen. Zed lehnt Agent-Edits ohne Checkpoint-Listen ab."
+      "h": "fc27608afb1a",
+      "t": "**Was, wenn du einen bereits angenommenen Edit bereust?** Cursor speichert Checkpoints vor großen Änderungen."
     },
     "alt:cursor:quickTake": {
       "h": "1be335c8dfd5",

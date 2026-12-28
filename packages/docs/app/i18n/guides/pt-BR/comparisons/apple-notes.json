@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:apple-notes:lead": {
-      "h": "c97fc4b5459c",
-      "t": "**Você pode buscar o nome de uma loja dentro de um recibo digitalizado no Apple Notes.** A exportação em Markdown ainda vai uma nota por vez."
+      "h": "995d698d1654",
+      "t": "**O Apple Notes consegue encontrar o nome de uma loja dentro de um recibo digitalizado.** Tirar as notas em Markdown exige uma exportação por nota."
     },
     "alt:apple-notes:quickTake": {
       "h": "75b2d02d8ea2",

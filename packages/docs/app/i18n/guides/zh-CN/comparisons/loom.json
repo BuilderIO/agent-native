@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:loom:lead": {
-      "h": "c2820b1433d8",
-      "t": "**Clips 在浏览器里生成 MP4，长时间编辑可能会内存不足。** Cap 免费版可导出最高 4K。"
+      "h": "9ab929b95ac3",
+      "t": "**长录制可能会在 Clips 生成 MP4 时耗尽浏览器内存。** Cap 免费导出最高 4K。"
     },
     "alt:loom:quickTake": {
       "h": "e9beeaeab918",

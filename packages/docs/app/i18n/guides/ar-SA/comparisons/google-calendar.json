@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-calendar:lead": {
-      "h": "2dfd70d823fc",
-      "t": "**تبقى أحداثك في Google Calendar بينما يعدّلها Thunderbird.** تبقى الحجوزات والمدفوعات خارج تطبيق سطح المكتب، فلا تنتقل الصفحة العامة."
+      "h": "bce95af6eb1c",
+      "t": "**يستطيع Thunderbird تحرير أحداثك في Google.** تبقى صفحة الحجز العامة والمدفوعات خارج التطبيق."
     },
     "alt:google-calendar:quickTake": {
       "h": "9667196964ab",

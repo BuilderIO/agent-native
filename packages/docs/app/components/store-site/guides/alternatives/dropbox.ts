@@ -4,7 +4,7 @@ import { works } from "../works";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const dropboxAlternatives: AlternativesGuide = {
   slug: "dropbox",
-  lead: "**Nextcloud gives Dropbox-style links and an online copy only on a server you run or rent.** Syncthing keeps copies on your computers, with no central copy.",
+  lead: "**Nextcloud needs a server for Dropbox-style sharing links.** Syncthing keeps copies on your computers without a central server.",
   quickTake:
     "**Dropbox** when clients open shared links daily. **Nextcloud** for those links plus an online copy on your server. **Syncthing** for private sync between your own computers.",
   overview:

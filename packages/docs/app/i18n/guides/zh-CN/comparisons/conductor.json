@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:conductor:lead": {
-      "h": "735125865199",
-      "t": "**你的新项目副本可能未经设置就启动。** 在 T3 Code 中，没有 Full access 时，代理创建的副本会跳过设置。Emdash 使用项目设置脚本。"
+      "h": "a722059e6a80",
+      "t": "**新项目能直接运行吗？** 对于没有 Full access 的代理创建的副本，T3 Code 会跳过设置。"
     },
     "alt:conductor:quickTake": {
       "h": "07228f2425e5",

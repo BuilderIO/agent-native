@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "b0e3aee1c104",
-      "t": "**DeckCraft 不是用自己的打印对话框，而是通过 PDF 查看器打印讲义。** PowerPoint for Mac 可每页多张幻灯片并带笔记行。"
+      "h": "0a4d4ce8807c",
+      "t": "**在 DeckCraft 里打印讲义要绕点路。** 你要在 PDF 查看器里排每页的幻灯片。"
     },
     "alt:powerpoint:quickTake": {
       "h": "c4d1ae48e0b7",

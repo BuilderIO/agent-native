@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "96fc542d748f",
-      "t": "**Chrome छोड़ने का एक कारण Chrome एक्सटेंशन का उपयोग जारी रखना है।** Chrome uBlock Origin Lite देता है। Brave सेटिंग्स में असली अभी भी देता है, और Zen उपलब्ध होने पर सेटअप के दौरान देता है।"
+      "h": "e6119d34d175",
+      "t": "**Chrome छोड़ने का एक कारण Chrome एक्सटेंशन का उपयोग जारी रखना है।** Chrome के पास uBlock Origin Lite है, जबकि Brave और Zen अभी भी असली देते हैं।"
     },
     "alt:google-chrome:quickTake": {
       "h": "cd74b4fedfab",

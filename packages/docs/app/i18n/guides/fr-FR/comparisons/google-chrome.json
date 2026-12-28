@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-chrome:lead": {
-      "h": "96fc542d748f",
-      "t": "**Une raison de quitter Chrome est de continuer à utiliser une extension Chrome.** Chrome propose uBlock Origin Lite. Brave propose toujours l'original dans les réglages, et Zen le propose lors de la configuration quand il est disponible."
+      "h": "e6119d34d175",
+      "t": "**Une raison de quitter Chrome est de continuer à utiliser une extension Chrome.** Chrome a uBlock Origin Lite, tandis que Brave et Zen offrent encore l'original."
     },
     "alt:google-chrome:quickTake": {
       "h": "cd74b4fedfab",

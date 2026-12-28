@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:powerpoint:lead": {
-      "h": "b0e3aee1c104",
-      "t": "**يطبع DeckCraft النشرات عبر عارض PDF لا عبر مربع طباعة خاص به.** يقدم PowerPoint لنظام Mac شرائح عدة في الصفحة مع سطور ملاحظات."
+      "h": "0a4d4ce8807c",
+      "t": "**طباعة النشرات في DeckCraft تأخذ منعطفا.** سترتب الشرائح في كل ورقة داخل عارض PDF."
     },
     "alt:powerpoint:quickTake": {
       "h": "c4d1ae48e0b7",

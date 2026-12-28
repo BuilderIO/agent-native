@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:audition:lead": {
-      "h": "4662e6f8286e",
-      "t": "**믹스 레벨이 SoundCraft 내보내기에서 유지되지 않을 수 있습니다.** 모노 내보내기가 더 조용한 스테레오로 돌아왔습니다."
+      "h": "658d31f93d4f",
+      "t": "**믹스를 보내기 전에 레벨을 확인하세요.** SoundCraft는 모노 녹음을 더 조용한 스테레오 파일로 만들었습니다."
     },
     "alt:audition:quickTake": {
       "h": "f22cfaedca2b",

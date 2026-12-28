@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "abce945e8ea4",
-      "t": "**CADCraft のハッチは穴を空けたままにし、保存した DXF でも編集可能でした。** Web 版では DWG ではなく依然 DXF が必要です。"
+      "h": "bba3989ba8ae",
+      "t": "**CADCraft では、穴を埋めずにプレートをハッチできました。** Web で編集するには、DWG ではなく DXF ファイルを持ってきてください。"
     },
     "alt:autocad:quickTake": {
       "h": "fb6188fd7565",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:datagrip:lead": {
-      "h": "d212b67c846a",
-      "t": "**Un filtre d'en-tête peut manquer des lignes non chargées.** Le menu Filter by d'une cellule de DataGrip peut filtrer le tableau entier sans SQL."
+      "h": "ac71831a09be",
+      "t": "**Un filtre peut manquer des lignes que vous n'avez pas encore chargées.** Dans DataGrip, choisissez Filter by sur une cellule pour chercher dans tout le tableau."
     },
     "alt:datagrip:quickTake": {
       "h": "c75854417927",

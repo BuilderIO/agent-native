@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:autocad:lead": {
-      "h": "abce945e8ea4",
-      "t": "**Die Schraffur in CADCraft hielt die Bohrungen frei und blieb in der gespeicherten DXF bearbeitbar.** Die Webedition braucht weiterhin DXF statt DWG."
+      "h": "bba3989ba8ae",
+      "t": "**CADCraft ließ uns ein Blech schraffieren, ohne seine Bohrungen zu füllen.** Für die Bearbeitung im Web bringe eine DXF Datei statt einer DWG mit."
     },
     "alt:autocad:quickTake": {
       "h": "fb6188fd7565",

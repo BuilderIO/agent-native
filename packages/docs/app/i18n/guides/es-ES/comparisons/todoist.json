@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:todoist:lead": {
-      "h": "1b769e0ac263",
-      "t": "**En los casos revisados, Super Productivity entendió “every friday” solo con una @ delante.** Vikunja no puede repetir el tercer viernes."
+      "h": "b780e6443af4",
+      "t": "**En Super Productivity, “every friday” necesita una @ delante.** Vikunja puede repetir una tarea semanalmente pero no elegir el tercer viernes de cada mes."
     },
     "alt:todoist:quickTake": {
       "h": "f01187816b14",

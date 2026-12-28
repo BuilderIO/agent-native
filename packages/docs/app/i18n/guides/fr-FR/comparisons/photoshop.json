@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:photoshop:lead": {
-      "h": "593213e1d64e",
-      "t": "**Le client veut un dernier changement de formulation.** Quand nous avons fait passer un PSD par GIMP, le texte est devenu des pixels. Le masque a survécu, mais nous n’avons pas pu simplement retaper le titre."
+      "h": "d4ea12f36a0b",
+      "t": "**Le client veut un dernier changement de formulation.** Dans GIMP, le texte de notre PSD est devenu des pixels même si le masque a survécu."
     },
     "alt:photoshop:quickTake": {
       "h": "51ef82561be9",

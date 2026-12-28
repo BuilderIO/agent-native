@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "df93cb9ec9a1",
-      "t": "**下載的 Sheets 副本讓 GridCraft 裡的 QUERY 停在舊結果，且沒有警告。** SUM 在編輯後更新了。"
+      "h": "11d8298e5123",
+      "t": "**我們編輯下載的 Google 試算表時，GridCraft 更新了總和，卻悄悄讓 QUERY 的結果保持不變。**"
     },
     "alt:google-sheets:quickTake": {
       "h": "d053e61a5320",

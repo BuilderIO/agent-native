@@ -12,7 +12,7 @@ export const gmailAlternatives: AlternativesGuide = {
       text: "Thunderbird clip: our recording of an invented Orders folder - no real messages.",
     },
   ],
-  lead: "**Thunderbird lets you read Gmail offline and see several inboxes together.** It runs on Android, but you’ll need another mail app on an iPhone.",
+  lead: "**Thunderbird lets you read Gmail offline across accounts.** It runs on Android, but you’ll need another app on iPhone.",
   quickTake:
     "**Thunderbird** keeps offline desktop Gmail across accounts, free. **Agent-Native Mail** gives a lighter web inbox on the same Gmail. **Gmail** still fits if its tabs and phone apps work.",
   overview:

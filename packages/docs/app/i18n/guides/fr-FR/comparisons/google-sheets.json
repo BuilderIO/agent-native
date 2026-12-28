@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:google-sheets:lead": {
-      "h": "df93cb9ec9a1",
-      "t": "**Un téléchargement Sheets a laissé QUERY obsolète dans GridCraft, sans avertissement.** SUM s'est mis à jour après modification."
+      "h": "11d8298e5123",
+      "t": "**GridCraft a mis à jour la somme, mais a laissé en silence le résultat de QUERY inchangé** lorsque nous avons modifié une feuille Google téléchargée."
     },
     "alt:google-sheets:quickTake": {
       "h": "d053e61a5320",
