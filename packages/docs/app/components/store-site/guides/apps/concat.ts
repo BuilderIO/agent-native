@@ -1,3 +1,4 @@
+import { clipSlide, concatJoinClips } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -60,6 +61,7 @@ export const concat: AppGuide = {
       alt: "Concat on a Mac with a frozen waterfall beside the Lift, Gamma and Gain color wheels",
       credit: [works.fjords, works.macleod],
     },
+    clipSlide(concatJoinClips),
   ],
   hideOriginalGallery: true,
   headline: "What’s it like to cut a short in Concat?",

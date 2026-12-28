@@ -1737,6 +1737,15 @@ export const figcraftMountainWeather: StudyClip = {
   alt: "Dragging one invented Mountain Weather card across the canvas in FigCraft.",
 };
 
+export const concatJoinClips: StudyClip = {
+  src: "/store-preview/guides/concat-review/concat-join-clips.mp4?v=75f7cc4839",
+  poster:
+    "/store-preview/guides/concat-review/concat-join-clips.webp?v=a8de0e7eb6",
+  width: 1280,
+  height: 800,
+  alt: "Concat 0.2.15 desktop editor with a synthetic Trail-Cut project where dragging three color clips onto the timeline joins them back-to-back, scrubbing into the third clip shows its full preview, then deleting the clips clears the timeline back to empty",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",
