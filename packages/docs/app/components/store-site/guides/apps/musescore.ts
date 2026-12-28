@@ -116,7 +116,7 @@ export const musescore: AppGuide = {
   ],
   original: "sibelius",
   performance:
-    "MuseScore Studio transposed 240 bars in 0.33 seconds on Linux. The table’s grade comes from a Mac test against Sibelius First with a 1,920-bar score, where transposing took 25.92 seconds.",
+    "MuseScore Studio transposed a 240-bar score in 0.57 seconds on a Mac, against 0.40 in Sibelius First and 3.20 in LilyPond with Frescobaldi.",
   stories: [
     {
       kind: "images",
