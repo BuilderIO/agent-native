@@ -843,6 +843,10 @@
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "f85974c9cc92",
       "t": "L’édition web GridCraft en boucle locale avec une feuille vierge où enregistrer une macro nommée Answer42 tape 42 en B2, arrêter et l’exécuter en B5 rejoue 42 avec un toast Ran macro Answer42, puis trois annulations restaurent la feuille vierge"
+    },
+    "rev:gridcraft:story:pivottables.clip.alt": {
+      "h": "3b0f18d5a0b4",
+      "t": "L’édition web GridCraft en boucle locale avec un tableau fictif Region, Month et Sales sélectionné où Insert PivotTable, cocher Region, Month et Sales et déplacer Month vers Column Labels affiche les régions par Feb, Jan et Mar totalisant 1803, puis ramener Month et annuler restaure le tableau sélectionné"
     }
   }
 }

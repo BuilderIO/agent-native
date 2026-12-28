@@ -6,6 +6,7 @@ import {
   gridcraftFormula,
   gridcraftFormulas,
   gridcraftMacros,
+  gridcraftPivottables,
   gridcraftPivot,
   gridcraftFill,
 } from "../clips";
@@ -245,6 +246,7 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
+      clip: gridcraftPivottables,
     },
     {
       kind: "story",

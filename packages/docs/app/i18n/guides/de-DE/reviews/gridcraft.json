@@ -843,6 +843,10 @@
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "f85974c9cc92",
       "t": "Die GridCraft-Webedition auf Loopback mit einem leeren Blatt, bei der die Aufnahme eines Makros namens Answer42 42 in B2 tippt, Stoppen und Ausführen in B5 42 mit einem Toast Ran macro Answer42 wiederholt und drei Undos dann das leere Blatt wiederherstellen"
+    },
+    "rev:gridcraft:story:pivottables.clip.alt": {
+      "h": "3b0f18d5a0b4",
+      "t": "Die GridCraft-Webedition auf Loopback mit ausgewählter fiktiver Region-, Month- und Sales-Tabelle, bei der Insert PivotTable, das Ankreuzen von Region, Month und Sales und das Verschieben von Month zu Column Labels Regionen nach Feb, Jan und Mar mit Summe 1803 zeigt und das Zurückverschieben von Month und Undo dann die ausgewählte Tabelle wiederherstellen"
     }
   }
 }

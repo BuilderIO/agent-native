@@ -671,6 +671,15 @@ export const gridcraftMacros: StudyClip = {
   alt: "GridCraft web edition on loopback with a blank sheet where recording a macro named Answer42 types 42 at B2, stopping and running it at B5 replays 42 with a Ran macro Answer42 toast, then three undos restore the blank sheet",
 };
 
+export const gridcraftPivottables: StudyClip = {
+  src: "/store-preview/guides/gridcraft/gridcraft-pivottables.mp4?v=9338651b33",
+  poster:
+    "/store-preview/guides/gridcraft/gridcraft-pivottables.webp?v=2341e6ae65",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft web edition on loopback with a fictional Region, Month and Sales table selected where Insert PivotTable, checking Region, Month and Sales and moving Month to Column Labels shows regions by Feb, Jan and Mar totaling 1803, then moving Month back and undoing restores the selected table",
+};
+
 export const superProductivityPriority: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
   poster:

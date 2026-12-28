@@ -843,6 +843,10 @@
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "f85974c9cc92",
       "t": "本地回环的 GridCraft 网页版中有一张空白表，录制名为 Answer42 的宏会在 B2 输入 42，停止并在 B5 运行会播放 42 并弹出 Ran macro Answer42 提示，然后三次撤销恢复空白表"
+    },
+    "rev:gridcraft:story:pivottables.clip.alt": {
+      "h": "3b0f18d5a0b4",
+      "t": "本地回环的 GridCraft 网页版中选中了一张虚构的 Region、Month 和 Sales 表，Insert PivotTable、勾选 Region、Month 和 Sales 并把 Month 移到 Column Labels 会按 Feb、Jan 和 Mar 显示各区并合计 1803，然后把 Month 移回并撤销恢复选定的表"
     }
   }
 }

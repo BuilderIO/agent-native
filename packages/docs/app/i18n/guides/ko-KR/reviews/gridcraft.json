@@ -843,6 +843,10 @@
     "rev:gridcraft:story:macros.clip.alt": {
       "h": "f85974c9cc92",
       "t": "루프백의 GridCraft 웹 에디션에서 빈 시트를 보여주며 Answer42라는 매크로를 녹화하면 B2에 42가 입력되고, 중지하고 B5에서 실행하면 Ran macro Answer42 토스트와 함께 42가 재생되며, 세 번의 실행 취소로 빈 시트로 복원됩니다"
+    },
+    "rev:gridcraft:story:pivottables.clip.alt": {
+      "h": "3b0f18d5a0b4",
+      "t": "루프백의 GridCraft 웹 에디션에서 가상의 Region, Month, Sales 표가 선택되어 있고 Insert PivotTable, Region·Month·Sales 체크, Month를 Column Labels로 이동하면 Feb·Jan·Mar별 지역과 합계 1803이 나타나며, Month를 되돌리고 실행 취소하면 선택된 표로 복원됩니다"
     }
   }
 }
