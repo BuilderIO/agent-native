@@ -496,6 +496,10 @@
       "h": "ca0584aff9a2",
       "t": "Excel 템플릿: Microsoft"
     },
+    "orig:google-sheets:win.alt": {
+      "h": "a0489b51ecad",
+      "t": "카페의 주간 매출표와 품목별 판매 수량을 세로 막대그래프로 표시한 Google Sheets"
+    },
     "orig:google-sheets:plans": {
       "h": "23ff96ea8310",
       "t": "집에서는 **Google Sheets를 무료로 사용할 수 있습니다**."

@@ -496,6 +496,10 @@
       "h": "ca0584aff9a2",
       "t": "Plantilla de Excel: Microsoft"
     },
+    "orig:google-sheets:win.alt": {
+      "h": "a0489b51ecad",
+      "t": "Hojas de cálculo de Google con las ventas semanales de una cafetería y un gráfico de columnas por producto"
+    },
     "orig:google-sheets:plans": {
       "h": "23ff96ea8310",
       "t": "**No paga por Google Sheets en casa**."
