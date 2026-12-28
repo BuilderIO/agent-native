@@ -1,11 +1,11 @@
-import { acrobatTrial, onlyofficePdfTrial } from "../acrobat-performance";
+import { acrobatTrial, pdfEditorsTrial } from "../acrobat-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const acrobat: GuideData = {
   slug: "acrobat",
   trial: acrobatTrial,
-  additionalTrials: [onlyofficePdfTrial],
+  additionalTrials: [pdfEditorsTrial],
   grid: {
     apps: ["Adobe Acrobat", "PdfCraft", "ONLYOFFICE Document Editor"],
     rows: [

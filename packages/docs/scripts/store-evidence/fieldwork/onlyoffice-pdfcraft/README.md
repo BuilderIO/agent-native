@@ -1,5 +1,7 @@
 # ONLYOFFICE and PdfCraft speed test
 
+_A [December 28 test with four apps](../pdf-editors/README.md) replaces this one, and only that test counts toward a grade._
+
 **PdfCraft saved the edited book about 2.6 seconds sooner.** ONLYOFFICE was quicker when we skipped around the book, saving a little over half a second across eight page jumps.
 
 We ran this test on December 26, 2026. The [Acrobat comparison](../acrobat-pdfcraft/README.md) used different jobs. Its grades apply only to that comparison.
