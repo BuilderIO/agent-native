@@ -14,10 +14,7 @@ import {
   communitySample,
   pilotIds,
 } from "../components/store-site/store-community-data";
-import {
-  matchedTasks,
-  speedScores,
-} from "../components/store-site/store-fieldwork";
+import { matchedTasks } from "../components/store-site/store-fieldwork";
 import { letterGrade } from "../components/store-site/store-grade";
 import { featureIntro } from "../components/store-site/store-photo-report-data";
 import en from "../i18n/en-US";
@@ -317,53 +314,26 @@ it("lists every review on the directory page and its Markdown edition", () => {
   }
 });
 
-it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the MarkText review", () => {
+// oracle-change: One Mac test now times MarkText, Typora and Zettlr together.
+it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
   const guide = alternatives.find(({ slug }) => slug === "typora");
   assert.isDefined(guide);
+  for (const review of [
+    undefined,
+    reviews.find(({ id }) => id === "zettlr"),
+    reviews.find(({ id }) => id === "marktext"),
+  ]) {
+    const { rows, originalScores } = guideScores(guide, review);
+    const score = (app: string) =>
+      rows.find((row) => row.app === app)?.performance;
+    expect(score("Zettlr")).toBeCloseTo(74.79, 2);
+    expect(score("MarkText")).toBeCloseTo(29.21, 2);
+    expect(originalScores.performance).toBeCloseTo(38.52, 2);
+  }
   const performance = (
     rows: ReturnType<typeof guideScores>["rows"],
     app: string,
   ) => rows.find((row) => row.app === app)?.performance ?? null;
-  const letter = (
-    rows: ReturnType<typeof guideScores>["rows"],
-    app: string,
-  ) => {
-    const value = performance(rows, app);
-    return value === null ? null : letterGrade(value);
-  };
-  const alternativesRows = guideScores(guide).rows;
-  expect(performance(alternativesRows, "Zettlr")).toBeCloseTo(90.39, 1);
-  expect(letter(alternativesRows, "Zettlr")).toBe("A");
-  // oracle-change: The Typora guide now links to MarkText’s Linux test against Zettlr.
-  expect(performance(alternativesRows, "MarkText")).toBeCloseTo(48.42, 2);
-  expect(letter(alternativesRows, "MarkText")).toBe("D");
-  const zettlrReview = reviews.find(({ id }) => id === "zettlr");
-  assert.isDefined(zettlrReview);
-  const zettlrRows = guideScores(guide, zettlrReview).rows;
-  expect(letter(zettlrRows, "Zettlr")).toBe("A");
-  const macScores = speedScores(
-    ["Typora", "Zettlr"],
-    storeFieldwork("en-US", "typora")?.trial,
-  );
-  expect(macScores[0]?.score).toBeCloseTo(48.28, 1);
-  expect(letterGrade(macScores[0]?.score ?? 0)).toBe("D");
-  const marktextReview = reviews.find(({ id }) => id === "marktext");
-  assert.isDefined(marktextReview);
-  const { rows: marktextRows, originalScores: typora } = guideScores(
-    guide,
-    marktextReview,
-  );
-  expect(performance(marktextRows, "MarkText")).toBeCloseTo(48.42, 1);
-  expect(letter(marktextRows, "MarkText")).toBe("D");
-  expect(performance(marktextRows, "Zettlr")).toBeCloseTo(34.4, 1);
-  expect(letter(marktextRows, "Zettlr")).toBe("D");
-  // oracle-change: MarkText retains the Linux trial. Typora links to its December 26 Mac trial with Zettlr.
-  expect(typora.performance).toBe(macScores[0]?.score);
-  expect(typora.performanceHref).toBe(guide.path + "#performance");
-  expect(typora.performanceNote).toContain("December 26, 2026");
-  expect(typora.performanceNote).toContain(
-    "MarkText wasn't in that test, so don't compare the two letters.",
-  );
   const docsGuide = alternatives.find(({ slug }) => slug === "google-docs");
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);

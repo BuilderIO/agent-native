@@ -77,56 +77,31 @@ it("grades DBeaver from the test with each page’s own product", () => {
   );
 });
 
-// oracle-change: The Mac test grades Typora and Zettlr on the Typora guide and the Zettlr review. The MarkText review keeps the Linux grades.
-it("shows the Mac grades on the Typora guide and Zettlr review, and the Linux grades on the MarkText review", () => {
+// oracle-change: One Mac test now times MarkText, Typora and Zettlr, so every Typora page and review shows the same grades.
+it("shows one set of Mac grades on the Typora guide and the MarkText and Zettlr reviews", () => {
   const letter = (v: number | null) =>
     v === null ? null : v >= 90 ? "A" : v >= 75 ? "B" : v >= 50 ? "C" : "D";
-  const marktext = reviewFor("marktext");
-  assert(marktext);
-  const marktextReport = reviewReport(marktext);
-  expect(letter(marktextReport.score.performance)).toBe("D");
-  expect(marktextReport.score.performanceNote).toContain("Linux");
-  expect(marktextReport.score.performanceNote).toContain(
-    "Typora wasn't in this test",
-  );
-  // oracle-change: The review links to Typora’s separate Mac test without mixing it into the Linux trial.
-  expect(marktextReport.originalScores.performance).toBeCloseTo(48.28, 2);
-  expect(marktextReport.originalScores.performanceNote).toContain(
-    "December 26, 2026",
-  );
-  expect(marktextReport.originalSpeedHref).toBe(
-    "/apps/alternatives/typora/#performance",
-  );
-  expect(marktextReport.trials[0]?.runs.map(({ app }) => app)).toEqual([
-    "MarkText",
-    "Zettlr",
-  ]);
-  expect(marktextReport.trials[0]?.platform).toBe("linux");
-  expect(marktext.performanceText?.method).toContain("Ubuntu");
-  expect(marktext.performanceText?.limits).toContain("on Linux");
-  const zettlr = reviewFor("zettlr");
-  assert(zettlr);
-  const zettlrReport = reviewReport(zettlr);
-  expect(letter(zettlrReport.score.performance)).toBe("A");
-  expect(zettlrReport.score.performanceNote).toContain("Mac");
-  expect(letter(zettlrReport.originalScores.performance)).toBe("D");
-  expect(zettlrReport.trials[0]?.runs.map(({ app }) => app).sort()).toEqual([
-    "Typora",
-    "Zettlr",
-  ]);
   const guide = alternatives.find(({ slug }) => slug === "typora");
   assert(guide);
   const scores = guideScores(guide);
   const byApp = Object.fromEntries(
     scores.rows.map((row) => [row.app, row.performance]),
   );
-  // oracle-change: the published MarkText review supplies the Linux grade on the Typora guide.
   expect(letter(byApp.MarkText ?? null)).toBe("D");
-  expect(byApp.MarkText).toBe(marktextReport.score.performance);
-  expect(
-    scores.rows.find((row) => row.app === "MarkText")?.performanceHref,
-  ).toBe("/apps/reviews/marktext/#performance");
-  expect(letter(byApp.Zettlr ?? null)).toBe("A");
+  expect(letter(byApp.Zettlr ?? null)).toBe("C");
   expect(letter(scores.originalScores.performance)).toBe("D");
+  for (const id of ["marktext", "zettlr"] as const) {
+    const review = reviewFor(id);
+    assert(review);
+    const report = reviewReport(review);
+    expect(report.score.performance).toBe(
+      byApp[id === "marktext" ? "MarkText" : "Zettlr"],
+    );
+    expect(report.originalScores.performance).toBe(
+      scores.originalScores.performance,
+    );
+    expect(report.trials[0]?.runs.map(({ app }) => app)).toContain("Typora");
+    expect(report.trials[0]?.platform).toBe("mac");
+  }
   expect(scores.order).toEqual(scores.rows.map((row) => row.id));
 });

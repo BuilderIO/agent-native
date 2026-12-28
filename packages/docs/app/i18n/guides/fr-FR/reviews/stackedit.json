@@ -329,20 +329,20 @@
       "t": "pour les notes liées, si l’open source ne vous importe pas"
     },
     "orig:typora:perf.summary": {
-      "h": "215d3e493ee7",
-      "t": "Sur un Mac, **Zettlr a coupé presque tout un livre en environ un huitième du temps de Typora.** Zettlr a aussi enregistré le livre en PDF plus vite, tandis que Typora a terminé la page web (HTML) plus tôt."
+      "h": "5ab8e4f8a2d6",
+      "t": "Sur un Mac, **Zettlr a coupé presque un livre entier et l’a enregistré bien plus vite que MarkText ou Typora.** MarkText a enregistré le livre en PDF le plus vite, et Typora et Zettlr l’ont ouvert bien plus vite que MarkText."
     },
     "orig:typora:perf.scope": {
-      "h": "741bb8d2cbe8",
-      "t": "Typora et Zettlr sur un Mac, six séries chacun. MarkText ne faisait pas partie de ce test."
+      "h": "62894fef3e9e",
+      "t": "MarkText, Typora et Zettlr sur un Mac · 27 décembre 2026"
     },
     "orig:typora:perf.method": {
-      "h": "15c2a61813ae",
-      "t": "Le 26 décembre 2026, nous avons chronométré Typora 1.14.18 et Zettlr 4.11.1 sur un même Mac mini équipé d’une puce Apple M4 et de 16 Go de mémoire, sous macOS 26.6.2. Nous avons utilisé le même livre Markdown dans les deux applications, le texte de Moby-Dick avec deux lignes ajoutées, soit 1 828 228 octets, et une dernière ligne End pour la tâche de coupe, avec six séries chacun et chaque application commençant dans trois d’entre elles. Le temps médian compte pour chaque tâche, avec un dixième de seconde par tâche sans déduction, et une tâche ne compte que si au moins une application a eu besoin d’une seconde ou plus, y compris en écartant n’importe quelle série isolée. La coupe sélectionne tout sauf la dernière ligne End, puis coupe et enregistre, avec la même pause fixe de 230 ms entre les touches couper et enregistrer dans les deux applications ; cette pause fait partie des deux temps de coupe, et sans elle Typora obtiendrait 34,7, ce qui reste un D. L’export HTML utilise l’export HTML propre à chaque application, et le PDF utilise l’export PDF de Typora et le profil Simple PDF de Zettlr. Chaque chronomètre d’export démarre au dernier clic et s’arrête lorsque le fichier final est complet et correct. Nous avons vérifié le contenu de chaque fichier exporté par rapport au livre : chaque lettre dans l’ordre, y compris le numéro de chapitre que le HTML de Zettlr écrit sous forme de numérotation de liste. Lors des trois premières séries, le service de notifications de macOS était actif en arrière-plan ; nous n’avons vu aucune notification au-dessus des applications, mais nous avons vérifié avant et après chaque tâche, pas pendant. Nous avons aussi chronométré les mêmes petites tâches à plusieurs reprises pour mesurer la stabilité de ce Mac. Les temps ont varié de 5,1 % lors du premier contrôle, juste au-dessus de notre limite de 5 %, et de 4,5 % lors d’un second. Une variation de 5,1 % des temps d’une application pourrait faire passer Zettlr à B. Si les temps des deux applications variaient autant en sens inverse, Typora pourrait obtenir un C."
+      "h": "7bcea81ae536",
+      "t": "Nous avons fait ce test le 27 décembre 2026 sur un Mac mini avec puce Apple M4 et 16 Go de mémoire, sous macOS 26.6.2. Les versions étaient MarkText 0.24.0, Typora 1.14.18 et Zettlr 4.11.1. Les trois ont utilisé le même livre en Markdown, le texte de Moby-Dick avec deux lignes ajoutées, 1,828,228 octets ; la copie à couper avait aussi une dernière ligne « End ». MarkText et Typora ont été chronométrés en premier, avec quatre tours de coupe et d’export PDF et trois d’ouverture. Zettlr a fait trois tours plus tard dans la soirée, après qu’un nouveau passage de Typora est resté à moins de 3 % de ses temps précédents. Le temps médian compte pour chaque tâche. Pour couper, on sélectionne tout sauf la ligne « End », on coupe et on enregistre. Le chronomètre démarre à Commande-X et Commande-S suit environ 0.3 s plus tard. Chaque temps de coupe est le milieu entre le temps écoulé jusqu’à ce que le fichier enregistré ne contienne plus que cette ligne et ce même temps sans la pause. Il est donc approximatif : celui de Zettlr est d’environ 0.2 s, entre 0.04 et 0.37 s, et les lettres sont les mêmes aux deux extrémités. Pour le PDF, chaque app utilise son propre export, Zettlr avec le profil Simple PDF, et le temps passé dans une fenêtre d’enregistrement est exclu. Les trois PDF sont au format A4 mais mis en page différemment : 592 pages avec MarkText, 362 avec Typora et 453 avec Zettlr. L’ouverture va de la commande qui ouvre le fichier jusqu’à ce que le titre et le premier paragraphe restent affichés, et peut paraître jusqu’à 0.1 s plus rapide qu’en réalité. Environ cinq secondes plus tard, nous avons vérifié que la fin du livre était chargée. Chaque tâche bénéficie d’un dixième de seconde sans pénalité et ne compte que si au moins une app a mis une seconde ou plus."
     },
     "orig:typora:perf.limits": {
-      "h": "9b2514c40996",
-      "t": "Seuls Typora et Zettlr ont été chronométrés, sur un Mac. MarkText ne faisait pas partie de ce test, il n’a donc aucune note de vitesse ici. Cela couvre un long livre Markdown en texte brut sur un Mac, dans les deux versions citées, et le profil Simple PDF de Zettlr plutôt qu’une compilation LaTeX. Des livres riches en images ou des PDF LaTeX peuvent donner des résultats différents."
+      "h": "84e8f420d0a9",
+      "t": "Ceci porte sur un long livre Markdown en texte brut, sur un Mac, dans les trois versions citées. Des livres riches en images ou des PDF LaTeX peuvent donner d’autres résultats. La note de Zettlr est à une fraction de point sous un B."
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",

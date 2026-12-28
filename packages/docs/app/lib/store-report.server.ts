@@ -302,18 +302,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       note: "We timed pasting, filling and recalculating 25,000 rows against GridCraft in Chrome on Linux. We didn’t use Excel files. The timer could stop up to 0.35 seconds late, enough to change the grade.",
     };
   if (
-    slug === "typora" &&
-    name === "MarkText" &&
-    reviewId !== "marktext" &&
-    reviews.some(({ id }) => id === "marktext")
-  )
-    return {
-      source: "marktext",
-      href: "/apps/reviews/marktext/#performance",
-      replacesSourceNote: true,
-      note: "We timed cutting and saving a 1.8 MB book and exporting HTML and PDF against Zettlr on Linux. Typora wasn’t in this test.",
-    };
-  if (
     (slug === "omnigraffle" && name === "Graphviz Online") ||
     ((slug === "lucidchart" || slug === "miro") &&
       name === "Mermaid Live Editor")
@@ -336,28 +324,6 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       href: "/apps/reviews/stackedit/#performance",
       note: "StackEdit’s speed grade compares it with Zettlr on a Mac. Typora wasn’t in this test.",
     };
-  if (slug === "typora" && reviewId === "marktext") {
-    if (name === "MarkText")
-      return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        replacesSourceNote: true,
-        note: "MarkText’s speed grade compares it with Zettlr on Linux. Typora wasn't in this test.",
-      };
-    if (name === "Zettlr")
-      return {
-        source: "marktext",
-        href: "/apps/reviews/marktext/#performance",
-        replacesSourceNote: true,
-        note: "We timed Zettlr against MarkText on Linux, three rounds each, using the Pandoc it comes with. Typora wasn't in this test.",
-      };
-    if (name === "Typora")
-      return {
-        source: "typora",
-        replacesSourceNote: true,
-        note: "December 26, 2026 · From a separate test against Zettlr. MarkText wasn't in that test, so don't compare the two letters.",
-      };
-  }
   if (slug === "cursor" && name === "VS Code (OSS)")
     return {
       source: "vs-code",
