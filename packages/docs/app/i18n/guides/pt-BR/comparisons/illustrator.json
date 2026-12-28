@@ -105,8 +105,8 @@
       "t": "Experimente **abrir o arquivo .ai original** antes de pedir uma cópia em SVG."
     },
     "alt:illustrator:app:vectorcraft.rev.good[1]": {
-      "h": "342c1f86a0df",
-      "t": "**As ferramentas de desenho fazem mais do que criar contornos.** O VectorCraft inclui Pathfinder, malha de gradiente, vetorização de imagens e várias pranchetas em um arquivo."
+      "h": "221643979fc1",
+      "t": "**As ferramentas de desenho vão além de contornos.** Vetorizamos uma foto em formas editáveis. No VectorCraft 0.25.3 para a web, também reabrimos duas pranchetas em um único arquivo e exportamos cada uma separadamente como PNG e SVG."
     },
     "alt:illustrator:app:vectorcraft.rev.bad[0]": {
       "h": "e3d2bc36c8b9",
