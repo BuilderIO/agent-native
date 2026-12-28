@@ -279,7 +279,7 @@ export const powerpointPerformance = {
 };
 
 const impressSummary =
-  "**LibreOffice Impress made a PDF of a 465-slide deck in 30 seconds.** Open Slide needed about eight and DeckCraft 100. Impress opened the deck in under three seconds and saved a PowerPoint copy in under one. PowerPoint wasn’t timed in this test, so don’t compare Impress’s grade with PowerPoint’s.";
+  "**LibreOffice Impress made a PDF of a very long deck more than three times as fast as DeckCraft.** Open Slide needed only about a quarter of Impress’s time. Impress and DeckCraft opened the deck about equally fast, and DeckCraft was quickest to save a PowerPoint copy. PowerPoint wasn’t timed in this test, so don’t compare Impress’s grade with PowerPoint’s.";
 
 export const impressTrial: Trial = {
   graded: true,
