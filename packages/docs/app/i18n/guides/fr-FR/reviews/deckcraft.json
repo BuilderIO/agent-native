@@ -97,8 +97,8 @@
       "t": "Le trieur de DeckCraft réordonne des diapositives de ferry inventées dans un nouvel ordre."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "4ef8ca861d9c",
-      "t": "Nos notes sur la fenêtre du présentateur, l’impression des documents, les options PDF et le remplacement de polices concernent l’app Mac. Nous avons testé chaque action de collage une fois dans DeckCraft 0.20.0 sur le web, via une page web remplissant le presse-papiers dans Chromium sans interface sur Mac. Pour une vérification distincte dans DeckCraft 0.21.0 pour Mac, nous avons collé dans une zone de texte vide avec du HTML, du texte enrichi et du texte brut dans le presse-papiers, incluant gras, italique, un lien et deux puces. Nous avons vérifié les fichiers enregistrés. Après le collage par clic droit, nous avons fermé l’app et rouvert la présentation. La vidéo montre du texte brut dans l’éditeur web. Les menus uniquement en anglais concernent DeckCraft 0.20."
+      "h": "c6e1226f791d",
+      "t": "Nos remarques sur la fenêtre du présentateur, l’impression des documents, les options PDF et le remplacement des polices concernent l’application Mac. Pour le test web de DeckCraft 0.21.0, nous avons exécuté l’application web localement dans Chromium sans interface sur un Mac. Nous avons proposé du HTML et du texte brut avec le même texte, d’abord dans une zone de texte vide puis avec le titre sélectionné. Le HTML comprenait du gras, de l’italique, un lien et deux puces. Nous avons vérifié les résultats à l’écran, pas dans un fichier web enregistré. Dans l’application Mac, nous avons proposé du texte enrichi en plus du HTML et du texte brut, collé dans une zone de texte vide et vérifié les fichiers enregistrés. Après un clic droit suivi de Paste, nous avons fermé l’application et rouvert la présentation. La vidéo montre du texte brut dans l’éditeur web. Les menus uniquement en anglais concernent DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
       "h": "8abc2355bd0b",
@@ -273,8 +273,8 @@
       "t": "Quelle part d’une présentation existante puis-je réutiliser ?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "7ff82fd00350",
-      "t": "**Utilisez Command-V pour du texte brut dans l’éditeur web.** Dans DeckCraft 0.20.0 sur le web, le bouton Paste du ruban comme le collage par clic droit ont effacé le titre sélectionné sans rien insérer. Annuler l’a rétabli.\n\nSans sélection, Command-V a placé le texte dans une nouvelle zone par-dessus le titre.\n\nUn PNG collé n’est jamais apparu : utilisez donc le bouton Picture pour les images. Vous ne pouvez pas copier de diapositives ni de formes entre deux fenêtres DeckCraft.\n\n**Dans DeckCraft 0.21.0 pour Mac, utilisez Command-V ou le collage par clic droit pour conserver le gras et l’italique.** Les deux ont transformé le lien et les puces en texte ordinaire. Après un collage par clic droit, le gras et l’italique ont survécu à la fermeture puis à la réouverture de la présentation. Le bouton Paste de l’onglet Home a supprimé toute la mise en forme. Annuler a annulé le collage."
+      "h": "8c7ded3813be",
+      "t": "**Utilisez Command-V dans DeckCraft 0.21.0 sur le web.** Il a collé du texte brut sans gras, italique, liens ni puces. Il a remplacé un titre sélectionné et Undo l’a restauré. Dans une zone de texte vide, il a placé le texte dans une nouvelle zone. Ni le bouton Paste du ruban ni Paste par clic droit n’ont eu d’effet lors de notre test dans le navigateur.\n\nLors d’un test précédent avec l’éditeur web 0.20.0, les deux commandes de menu effaçaient le titre sélectionné. Undo le faisait revenir. Un PNG collé n’apparaissait jamais : utilisez donc le bouton Picture pour les images. Vous ne pouvez pas copier de diapositives ni de formes entre deux fenêtres DeckCraft.\n\n**Dans DeckCraft 0.21.0 pour Mac, utilisez Command-V ou le collage par clic droit pour conserver le gras et l’italique.** Les deux ont transformé le lien et les puces en texte ordinaire. Après un collage par clic droit, le gras et l’italique ont survécu à la fermeture puis à la réouverture de la présentation. Le bouton Paste de l’onglet Home a supprimé toute la mise en forme. Annuler a annulé le collage."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
