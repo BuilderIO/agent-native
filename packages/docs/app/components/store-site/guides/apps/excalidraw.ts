@@ -2,6 +2,7 @@ import {
   clipSlide,
   excalidrawArrowsAttached,
   excalidrawJoinLive,
+  excalidrawManyDrawings,
   excalidrawMermaid,
   excalidrawStroke,
   excalidrawTypedFlowchart,
@@ -245,6 +246,7 @@ export const excalidraw: AppGuide = {
           ],
         },
       ],
+      clip: excalidrawManyDrawings,
       credit: [
         "Sources: ",
         {
