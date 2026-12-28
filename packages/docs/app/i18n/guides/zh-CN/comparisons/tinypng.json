@@ -5,8 +5,8 @@
       "t": "你能用别的工具替代 TinyPNG，仍然**批量压缩整组产品照片**吗？还是必须逐张调整画质？"
     },
     "alt:tinypng:overview": {
-      "h": "a9387df443bc",
-      "t": "如果您想自动压缩上传到 WordPress 的图片，可以继续使用 TinyPNG。如果您想自行选择格式，Squoosh 会在保存前预览 AVIF 和 JPEG XL。"
+      "h": "f4d9d73aebb3",
+      "t": "如果您想自动压缩上传到 WordPress 的图片，可以继续使用 TinyPNG。在我们的测试中，它生成的 JPEG 体积最小。MAZANOKE 速度最快，但在我们使用的设置下生成的文件体积最大。如果您想自行选择格式，Squoosh 会在保存前预览 AVIF 和 JPEG XL。"
     },
     "alt:tinypng:orig.intro": {
       "h": "634477222eb9",
@@ -385,8 +385,8 @@
       "t": "对比免费的 TinyPNG 替代方案"
     },
     "orig:tinypng:perf.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE 在三个任务中完成速度最快。它把 JPEG 压缩用时 1.1 秒，相比之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。在 PNG 任务上，TinyPNG 以 5.3 秒胜过 Squoosh 的 6.8 秒。较早的测试只测了转换，没有包含 TinyPNG，并因 MAZANOKE 的 PNG 导出较慢而给它较低的分级。"
+      "h": "3310bc431133",
+      "t": "MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。它把 JPEG 压缩用时 1.1 秒，相比之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。在 PNG 任务上，TinyPNG 以 5.3 秒胜过 Squoosh 的 6.8 秒。较早的测试只测了转换，没有包含 TinyPNG，并因 MAZANOKE 的 PNG 导出较慢而给它较低的分级。"
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -529,8 +529,8 @@
       "t": "Hacker News，2025"
     },
     "cmp:tinypng:trial.summary": {
-      "h": "d0bfb86c0695",
-      "t": "MAZANOKE 在三个任务中完成速度最快。它把 JPEG 压缩用时 1.1 秒，相比之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。在 PNG 任务上，TinyPNG 以 5.3 秒胜过 Squoosh 的 6.8 秒。较早的测试只测了转换，没有包含 TinyPNG，并因 MAZANOKE 的 PNG 导出较慢而给它较低的分级。"
+      "h": "3310bc431133",
+      "t": "MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。它把 JPEG 压缩用时 1.1 秒，相比之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。在 PNG 任务上，TinyPNG 以 5.3 秒胜过 Squoosh 的 6.8 秒。较早的测试只测了转换，没有包含 TinyPNG，并因 MAZANOKE 的 PNG 导出较慢而给它较低的分级。"
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "Claude Code prende você aos modelos e à assinatura da Anthropic. **Uma alternativa gratuita, que permite escolher seu próprio modelo, consegue fazer os mesmos trabalhos de programação?**"
+      "h": "ce9f98a22bee",
+      "t": "O Claude Code usa os modelos da Anthropic. Você pode pagar por meio de uma assinatura do Claude ou pelo uso da API. **Uma alternativa gratuita, que permite escolher seu próprio modelo, consegue fazer os mesmos trabalhos de programação?**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

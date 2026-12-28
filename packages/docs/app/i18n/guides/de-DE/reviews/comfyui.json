@@ -97,8 +97,8 @@
       "t": "ComfyUIs Schritt zum Ändern der Größe neben dem kleineren Schmetterlingsfoto"
     },
     "rev:comfyui:perf": {
-      "h": "c8745d2b4c1c",
-      "t": "Midjourney war bei allen drei Bildaufgaben weit früher fertig als ComfyUI oder InvokeAI auf einem Mac mit 16 GB."
+      "h": "854206201558",
+      "t": "Midjourney V7 war bei allen drei Bildaufgaben weit früher fertig als ComfyUI oder InvokeAI auf einem Mac mit 16 GB."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -313,8 +313,8 @@
       "t": "Medianzeiten für drei Aufgaben mit jeweils drei Durchläufen · 27. Dezember 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "6d9cf454bac7",
-      "t": "Am 27. Dezember 2026 haben wir die Website von Midjourney im monatlichen Basic-Tarif (V7, Fast-Modus, quadratisch, Standard, Personalisierung aus) und ComfyUI 0.50.0 mit SDXL Base 1.0 auf einem Mac mit M4 und 16 GB Arbeitsspeicher gemessen. ComfyUI hat auf diesem Mac gerechnet, Midjourney auf seinen eigenen Servern über unsere Internetverbindung. Jede Aufgabe war eine Anfrage, die vier Bilder erzeugte, und wir haben sie dreimal ausgeführt. Gemessen haben wir vom Absenden der Anfrage, bis alle vier fertigen Bilder zu sehen waren und die Fortschrittsanzeige verschwunden war, einschließlich Wartezeit in einer Warteschlange. Die Bilder von ComfyUI waren 1024 × 1024 groß. Prompts schreiben, Remix wählen, die Maske malen und die Schritte laden geschah, bevor die Uhr lief. Die beiden Apps ändern einen Teil eines Bildes auf unterschiedliche Weise. Midjourney erzeugte das Bild mit Remix Strong aus einem neuen Prompt neu, während ComfyUI einen Bereich neu malte, den wir übermalt hatten. Bei Midjourney startete die Uhr beim ersten Zeichen auf dem Bildschirm, dass die Anfrage angekommen war, bei ComfyUI beim Klick auf Run. Bei einer Bearbeitung in Midjourney erschien das letzte Bild in der Seitenleiste, bevor wir alle vier in voller Größe sehen konnten, und wir haben diesen früheren Zeitpunkt verwendet."
+      "h": "f67ffa3a5a0e",
+      "t": "Midjourney hat V9 am 9. Dezember 2026 zum Standard gemacht. Wir haben V9 nicht gemessen. Am 27. Dezember 2026 haben wir die Website von Midjourney im monatlichen Basic-Tarif (V7, Fast-Modus, quadratisch, Standard, Personalisierung aus) und ComfyUI 0.50.0 mit SDXL Base 1.0 auf einem Mac mit M4 und 16 GB Arbeitsspeicher gemessen. ComfyUI hat auf diesem Mac gerechnet, Midjourney auf seinen eigenen Servern über unsere Internetverbindung. Jede Aufgabe war eine Anfrage, die vier Bilder erzeugte, und wir haben sie dreimal ausgeführt. Gemessen haben wir vom Absenden der Anfrage, bis alle vier fertigen Bilder zu sehen waren und die Fortschrittsanzeige verschwunden war, einschließlich Wartezeit in einer Warteschlange. Die Bilder von ComfyUI waren 1024 × 1024 groß. Prompts schreiben, Remix wählen, die Maske malen und die Schritte laden geschah, bevor die Uhr lief. Die beiden Apps ändern einen Teil eines Bildes auf unterschiedliche Weise. Midjourney erzeugte das Bild mit Remix Strong aus einem neuen Prompt neu, während ComfyUI einen Bereich neu malte, den wir übermalt hatten. Bei Midjourney startete die Uhr beim ersten Zeichen auf dem Bildschirm, dass die Anfrage angekommen war, bei ComfyUI beim Klick auf Run. Bei einer Bearbeitung in Midjourney erschien das letzte Bild in der Seitenleiste, bevor wir alle vier in voller Größe sehen konnten, und wir haben diesen früheren Zeitpunkt verwendet."
     },
     "orig:midjourney:perf.limits": {
       "h": "084c74bdb636",

@@ -1,8 +1,8 @@
 {
   "units": {
     "alt:claude-code:lead": {
-      "h": "aa2d8d427eca",
-      "t": "Claude CodeはAnthropicのモデルとサブスクリプションに縛られます。**好きなモデルを選べる無料の代替アプリでも、同じコーディング作業ができるでしょうか？**"
+      "h": "ce9f98a22bee",
+      "t": "Claude Code は Anthropic のモデルを使用します。Claude のサブスクリプションまたは API 利用で支払うことができます。**好きなモデルを選べる無料の代替アプリでも、同じコーディング作業ができるでしょうか？**"
     },
     "alt:claude-code:overview": {
       "h": "ab5eac512747",

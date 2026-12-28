@@ -81,12 +81,16 @@
       "t": "Puis-je renvoyer un fichier Visio à un collègue ?"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "53a165fe9542",
-      "t": "Lucid propose l’importation Visio avec toutes ses formules. Pour exporter un fichier Visio, vous avez besoin d’une formule payante. Notre nouveau compte gratuit a tout de même pu télécharger des fichiers Visio en décembre 2026."
+      "h": "495427f5780b",
+      "t": "Vous pouvez afficher gratuitement les fichiers Visio importés. Lucid liste la modification et l’exportation Visio parmi les fonctionnalités payantes. Notre nouveau compte gratuit a tout de même pu télécharger des fichiers Visio en décembre 2026."
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
       "t": "Comparaison des formules Lucid"
+    },
+    "alt:lucidchart:orig.rev.qa[0].sources[1]": {
+      "h": "c91cc6e87e4f",
+      "t": "Lucid sur l’importation de fichiers"
     },
     "alt:lucidchart:orig.rev.qa[1].q": {
       "h": "78219a19dee4",
@@ -669,8 +673,8 @@
       "t": "Passez à Excalidraw si vos diagrammes naissent d’une conversation et si la rapidité compte plus que le fini.\n\nPassez à Mermaid Live Editor si vos diagrammes appartiennent à des documents ou au code et changent souvent.\n\nPassez à drawDB si vous concevez surtout des bases de données.\n\nChoisissez draw.io pour des diagrammes formels construits à partir de modèles.\n\n**Restez avec Lucidchart si votre équipe partage une bibliothèque de diagrammes formels**, a besoin de ses icônes cloud et métier, ou échange des fichiers Visio. L’exportation Visio requiert un plan payant.\n\nConservez les originaux si vous ne pouvez pas vous permettre de les reconstruire."
     },
     "cmp:lucidchart:method": {
-      "h": "8180e093af0e",
-      "t": "Les notes de version de Lucid couvrent plusieurs applications. Nous n’avons pas pu déterminer quels mois Lucidchart lui-même avait changé, nous avons donc laissé le Développement de Lucidchart sans note.\n\nDans drawDB, nous avons utilisé une base de données fictive. Nous avons ajouté un tableau à la souris, saisi un tableau d’équipages et l’avons lié au tableau des vols. Nous avons chronométré Lucidchart sur le web. Nos remarques sur les fonctionnalités s’appuient également sur la documentation de Lucid et sur les retours de personnes qui l’utilisent.\n\nNous avons vérifié les fonctionnalités de draw.io dans son code public et sa documentation. Nous avons essayé d’ouvrir 10 fichiers VSDX de Lucidchart et 10 anciens fichiers VDX dans l’éditeur web. Seul le test VSDX compte pour la note."
+      "h": "f28797867549",
+      "t": "Dans drawDB, nous avons utilisé une base de données fictive. Nous avons ajouté un tableau à la souris, saisi un tableau d’équipages et l’avons lié au tableau des vols. Nous avons chronométré Lucidchart sur le web. Nos remarques sur les fonctionnalités s’appuient également sur la documentation de Lucid et sur les retours de personnes qui l’utilisent.\n\nNous avons vérifié les fonctionnalités de draw.io dans son code public et sa documentation. Nous avons essayé d’ouvrir 10 fichiers VSDX de Lucidchart et 10 anciens fichiers VDX dans l’éditeur web. Seul le test VSDX compte pour la note."
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",

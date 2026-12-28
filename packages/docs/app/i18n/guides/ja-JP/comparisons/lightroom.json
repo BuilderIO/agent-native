@@ -625,7 +625,7 @@
       "t": "大量の写真コレクションを整理するなら"
     },
     "orig:lightroom:perf.summary": {
-      "h": "31f6622c87a1",
+      "h": "702d4b968317",
       "t": "**仕上がった撮影データを書き出すのが最も速いのはLightroom Classicで、darktableが僅差で続きます。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
     },
     "orig:lightroom:perf.scope": {
@@ -881,7 +881,7 @@
       "t": "Cameraderie、2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "31f6622c87a1",
+      "h": "702d4b968317",
       "t": "**仕上がった撮影データを書き出すのが最も速いのはLightroom Classicで、darktableが僅差で続きます。** RawTherapeeは明らかに時間がかかり、LightCraftは開発元公式リリースにないクラッシュ修正を入れても数分かかることがあります。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
     },
     "cmp:lightroom:trial.method": {

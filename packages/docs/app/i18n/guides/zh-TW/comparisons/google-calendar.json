@@ -261,8 +261,8 @@
       "t": "如果您想找一款免費的桌面日曆來管理 Google 活動，**建議先試試 Thunderbird**。如果您對 Agent-Native Calendar 的模組感興趣，而且 Google 帳戶裡沒有重要資料，也可以試用看看。若客戶會預約您、您會收取預約費用，或您習慣用手機安排行程，建議繼續使用 Google Calendar。"
     },
     "cmp:google-calendar:method": {
-      "h": "c42bc652954a",
-      "t": "Google Calendar 的資訊取自 Google 說明頁面。本頁介紹的是較新的 Agent-Native Calendar 網頁應用程式。Focus Blocks 模組的資訊取自我們發布的圖片。無法確認的內容會標示為未知；未知資訊太多，因此無法評定其功能。Agent-Native Calendar 無法匯入我們為測試製作的四個含有重複活動的日曆檔案。應用程式提示我們改用 Google Calendar 匯入。測試的另外兩個不含重複活動的檔案則成功匯入。我們是 Agent-Native Calendar 的開發者。Thunderbird 的資訊是根據開發者提供的程式碼，評估目前穩定版本中的免費桌面日曆。Appointment 僅指開發者另行提供的登入預約服務。圖片部分，我們在 Linux 上開啟長期支援版本 Thunderbird 153.9，使用虛構的郵件和活動資料。我們沒有連結帳戶或測試功能。\n\n本頁的使用者評論由 Gemini 模型協助整理。其開發者 Google 也開發了 Google Calendar。\n\nGoogle Calendar 是 Google LLC 的商標。本指南未經 Google 認可，與 Google 也沒有任何關聯。"
+      "h": "6d2f1d666a58",
+      "t": "Google Calendar 的資訊取自 Google 說明頁面。本頁介紹的是較新的 Agent-Native Calendar 網頁應用程式。Focus Blocks 模組的資訊取自我們發布的圖片。我們將無法確認的功能標示為未知。這些功能不計入其「功能」評級。Agent-Native Calendar 無法匯入我們為測試製作的四個含有重複活動的日曆檔案。應用程式提示我們改用 Google Calendar 匯入。測試的另外兩個不含重複活動的檔案則成功匯入。我們是 Agent-Native Calendar 的開發者。Thunderbird 的資訊是根據開發者提供的程式碼，評估目前穩定版本中的免費桌面日曆。Appointment 僅指開發者另行提供的登入預約服務。圖片部分，我們在 Linux 上開啟長期支援版本 Thunderbird 153.9，使用虛構的郵件和活動資料。我們沒有連結帳戶或測試功能。\n\n本頁的使用者評論由 Gemini 模型協助整理。其開發者 Google 也開發了 Google Calendar。\n\nGoogle Calendar 是 Google LLC 的商標。本指南未經 Google 認可，與 Google 也沒有任何關聯。"
     },
     "cmp:google-calendar:row:views.note": {
       "h": "8f4b346f3235",

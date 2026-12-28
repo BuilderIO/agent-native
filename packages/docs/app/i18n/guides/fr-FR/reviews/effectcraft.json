@@ -509,8 +509,8 @@
       "t": "GitHub, 2026"
     },
     "rev:effectcraft:story:title-over-video.b[1].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Pour ajouter le titre dans un autre éditeur vidéo, enregistrez-le en ProRes 4444**, qui conserve l’arrière-plan transparent."
+      "h": "9513d66fb992",
+      "t": "**Pour un titre transparent, utilisez l’outil en ligne de commande Mac.** Son exportation ProRes 4444 a conservé l’arrière-plan transparent dans l’image que nous avons vérifiée. Nous n’avons pas vérifié la transparence dans l’éditeur web."
     },
     "rev:effectcraft:story:title-over-video.b[2].t[0]": {
       "h": "ab5ba9efe2f5",

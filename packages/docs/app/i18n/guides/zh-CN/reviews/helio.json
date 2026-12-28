@@ -93,14 +93,10 @@
       "t": "Ableton Live 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:helio:method[1][0]": {
-      "h": "0b23ec5b15ad",
-      "t": "Helio 没有“开发”评分，因为我们无法核实其更新记录中各版本的发布日期。"
-    },
-    "rev:helio:method[2][0]": {
       "h": "5b7b32d43030",
       "t": "我们在 Mac 上从 Helio 导出的一段 16 音符旋律中，每个音高、起始时间和音符时值都与我们写的一致。每个音符的 MIDI 力度从 96 降到了 95。在 Mac 版 Helio 3.18 中，我们将四个钢琴音符导出为 WAV 和 FLAC。两份立体声文件均长 16 秒，在 48 kHz 下解码出完全相同的音频采样。在另一项测试中，我们重新创建了该项目并点击了一次 Render to OGG，但没有生成文件，因此我们未能核验该导出。我们没有评判音质。"
     },
-    "rev:helio:method[3][0]": {
+    "rev:helio:method[2][0]": {
       "h": "53704dfd55fb",
       "t": "在 Mac 上的 Helio 3.18 中，我们在 Open a project 中选择了一个空的 Ableton Live 9.1.5 Set。Helio 返回了 Studio，但没有添加该项目。同一个命令打开了我们的两个音符 MIDI 文件。我们在 Helio 的代码中没有找到 Live Set 读取器。"
     },

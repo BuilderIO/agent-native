@@ -22,8 +22,8 @@
       "t": "**どのアプリでも音声入力できます。** Wispr Flow は料金ページでどのアプリでも音声入力できると挙げており、アプリ名と周囲のテキストボックスを考慮した整形を行います。"
     },
     "alt:wispr-flow:orig.rev.good[1]": {
-      "h": "2fde94e317c9",
-      "t": "**スマートフォンでも動作します。** Wispr Flow は Mac、Windows、iPhone、Android 向けアプリを提供しており、ここにある3つの無料アプリにはありません。"
+      "h": "93ba55839ebf",
+      "t": "**スマートフォンでも動作します。** Wispr Flow は Mac、Windows、iPhone、Android 向けアプリを提供しています。OpenWhispr も iPhone と iPad 向けアプリを提供しています。"
     },
     "alt:wispr-flow:orig.rev.bad[0]": {
       "h": "4062c09cd1d4",
@@ -34,6 +34,10 @@
       "t": "**Free と Pro ではモデルのトレーニングがデフォルトでオンです。** Wispr のヘルプセンターによれば、Settings > Data and Privacy でオフにするか、サインアップ時に「Don't use my data for training」を選ばない限り、その設定はオンになっています。"
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "41b2fbce16fb",
+      "t": "**ここに引用されている誤り率は競合他社によるものです。** 1 人の人物が 525 件の合成プロンプトを読み上げました。実際の結果は異なる場合があります。"
+    },
+    "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",
       "t": "**無料プランは使い切ります。** Free には週の音声入力枠が含まれます。Pro は月 $15、または年払いで月 $12 です。"
     },
@@ -50,8 +54,8 @@
       "t": "明らかな後退があります。Word Error Rate が 9.0% から 11.2% に上昇しました（低いほど優れています）"
     },
     "alt:wispr-flow:orig.rev.q[1].source": {
-      "h": "65fb754378fe",
-      "t": "Hacker News、June 2026"
+      "h": "fe5688bdd224",
+      "t": "合成プロンプトを読む1人の話者に対する競合他社のテスト、Hacker News、2026年6月"
     },
     "alt:wispr-flow:orig.rev.qa[0].q": {
       "h": "335c8cae951c",
@@ -314,8 +318,8 @@
       "t": "**クリーンアップをオンにしない限りフィラーは残ります。** 私たちのテストでは「um」と「you know」が残り、1文が誤った場所で分割され、$1,240 の前のスペースが欠けていました。"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
-      "h": "836ce706abf2",
-      "t": "**クラウドモードにはアカウントが必要であり、スマートフォンアプリはありません。** クラウド処理は接続するプロバイダーでのみ行われ、OpenWhispr の開発者は個人向けクラウド API と MCP 機能を有料と挙げています。スマートフォンアプリはありません。OpenWhispr は Mac、Windows、Linux 向けです。"
+      "h": "1433ded88ff6",
+      "t": "**クラウドモードにはアカウントが必要です。** プロバイダーは自分で接続します。OpenWhispr は個人向けクラウド API と MCP 機能を有料としています。"
     },
     "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
       "h": "9d6b7df65988",
@@ -414,12 +418,12 @@
       "t": "GitHub 上の OpenWhispr"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "c9deb42f7f20",
-      "t": "**無料アプリ3つすべてが自分のコンピューターで音声入力し、Wispr Flow はそのクラウドで音声入力します。** 失うものはスマートフォンアプリであり、得るものは週の枠のないオフライン音声入力です。"
+      "h": "58a60c6ba334",
+      "t": "**無料アプリ3つすべてが自分のコンピューターで音声入力し、Wispr Flow はそのクラウドで音声入力します。** iPhone では、週の利用枠がないオフライン音声入力として OpenWhispr をお試しください。"
     },
     "cmp:wispr-flow:takeaway": {
-      "h": "66b9e97b117c",
-      "t": "**Handy に切り替え**　無料で完全にオフラインの音声入力だけが欲しいなら。\n\n**Hex に切り替え**　自分で制御するクリーンアップステップとフィラー言葉の除去を伴うローカル音声入力が欲しいなら。\n\n**OpenWhispr に切り替え**　クリーンアップ、翻訳、アシスタントが欲しいなら。ローカルモデルでも、接続するプロバイダーでも可能です。\n\n**Wispr Flow を使い続けるべき人は誰ですか？** クラウドで問題なく、スマートフォンアプリが欲しく、月額料金よりあらゆる場所での洗練された整形を重視するなら使い続けてください。音声入力をモデルの改善に使われたくない場合は、Settings > Data and Privacy でモデルのトレーニング設定をオフにしてください。"
+      "h": "2e41fdf459dc",
+      "t": "**Handy に切り替え**　無料で完全にオフラインの音声入力だけが欲しいなら。\n\n**Hex に切り替え**　自分で制御するクリーンアップステップとフィラー言葉の除去を伴うローカル音声入力が欲しいなら。\n\n**OpenWhispr に切り替え**　クリーンアップ、翻訳、アシスタントが欲しいなら。ローカルモデルでも、接続するプロバイダーでも可能です。\n\n**Wispr Flow を使い続けるべき人は誰ですか？** スマートフォンとコンピューターの両方で音声入力を行い、洗練された整形に月額料金を払う価値があると感じるなら使い続けてください。iPhone でのオフライン音声入力なら、まずは OpenWhispr をお試しください。音声入力をモデルの改善に使われたくない場合は、Settings > Data and Privacy でモデルのトレーニング設定をオフにしてください。"
     },
     "cmp:wispr-flow:method": {
       "h": "fc2c755e7afb",
@@ -450,8 +454,8 @@
       "t": "Wispr Flow は Mac と Windows 向けに「Paste last transcript」ショートカットを挙げています。私たちの Linux テストでは、Ctrl+Alt+V を押すたびに Hex に 1 コピーが貼り付けられました。Handy と OpenWhispr には同等のショートカットは見つかりませんでした。どちらのアプリでも、履歴からディクテーションをコピーして自分で貼り付けてください。"
     },
     "cmp:wispr-flow:row:phones.note": {
-      "h": "0a8a56590893",
-      "t": "Wispr Flow は Mac、Windows、iPhone、Android で動作します。Hex、Handy、OpenWhispr は Mac、Windows、Linux 向けのデスクトップアプリです。"
+      "h": "fb5b37c5107a",
+      "t": "Wispr Flow は iPhone と Android で動作します。OpenWhispr は iPhone および iPad 向けアプリを提供しています。Hex と Handy は Mac、Windows、Linux で動作します。"
     },
     "cmp:wispr-flow:row:open-source.note": {
       "h": "221a3ca6370f",
@@ -558,12 +562,12 @@
       "t": "無料アプリはスマートフォンで動作しますか？"
     },
     "cmp:wispr-flow:qa[4][1]": {
-      "h": "4950190cdbf8",
-      "t": "**いいえ。** Hex、Handy、OpenWhispr は Mac、Windows、Linux 向けのデスクトップアプリです。Wispr Flow は iPhone と Android でも動作します。"
+      "h": "b7bff45a9410",
+      "t": "**OpenWhispr は iPhone と iPad で無料のオンデバイス音声入力を提供しています。** Hex と Handy はデスクトップアプリです。ここでの結果はデスクトップ版を対象としています。"
     },
     "cmp:wispr-flow:qa[4][2]": {
-      "h": "4f3971a8c233",
-      "t": "Wispr Flow の料金"
+      "h": "0f1e1e9e8992",
+      "t": "iPhone および iPad 向け OpenWhispr"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",

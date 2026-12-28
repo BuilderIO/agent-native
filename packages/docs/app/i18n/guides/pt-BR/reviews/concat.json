@@ -41,7 +41,7 @@
       "t": "**Um rótulo não segue alguém sozinho.** O CapCut pode fazer isso automaticamente, mas no Concat você faz keyframe da posição você mesmo ou o rótulo fica parado enquanto o assunto se afasta. Não se deixe enganar pela configuração Tracking em Text, que só muda o espaço entre as letras."
     },
     "rev:concat:takeaway": {
-      "h": "d6ef21512275",
+      "h": "fc8e7fa5f04c",
       "t": "**Mudaríamos para um novo vídeo curto construído em torno de uma narração.** O Concat permite corrigir as legendas, colocar as palavras na tela e manter um arquivo de legendas separado para a próxima versão.\n\n**A qualidade de áudio e a sincronização ainda não foram verificadas.** Não ouvimos uma mixagem finalizada, julgamos a redução de ruído de ouvido nem verificamos a sincronização labial.\n\n**Continue com o CapCut se você edita em um iPhone, depende dos modelos para celular dele, precisa de rastreamento automático de movimento ou compartilha projetos editáveis com outros usuários do CapCut.**"
     },
     "rev:concat:activity": {

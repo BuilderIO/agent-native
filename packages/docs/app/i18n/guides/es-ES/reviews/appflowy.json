@@ -117,22 +117,18 @@
       "t": "AppFlowy añadió fórmulas en la versión 0.14.5, en septiembre de 2026. Sus exportaciones Markdown tenían casi ningún salto de línea y ninguna de nuestras 12 páginas se veía bien al volver a Notion."
     },
     "rev:appflowy:method[1][0]": {
-      "h": "efbea5169149",
-      "t": "La nota de Desarrollo de Notion bajó de A a B después de revisar su lista completa de versiones y no encontrar entradas de junio ni de noviembre."
-    },
-    "rev:appflowy:method[2][0]": {
       "h": "b351fc394e08",
       "t": "Para la comprobación de funciones usamos AppFlowy 0.15.3 en un Mac en diciembre de 2026 sin cuenta. Importamos dos páginas Markdown y tres archivos CSV creados por nosotros con el formato de Notion. Creamos un tablero y un calendario y exportamos páginas y tablas. No iniciamos sesión en Notion ni en la nube de AppFlowy para esta comprobación. Para las funciones de Notion y las importaciones en la nube y el uso compartido de AppFlowy, usamos las guías, páginas de precios y notas de lanzamiento de los fabricantes. Probamos una fórmula por separado en un espacio de trabajo local en AppFlowy 0.16.0 en un Mac. El total se actualizó al editar la cantidad, pero la aplicación se quedó atascada al reiniciar. En otro espacio de trabajo local en 0.16.0, añadimos una Relation a Orders y activamos Two-way relation. AppFlowy añadió una columna en Products enlazada de vuelta a Orders. Comprobamos ambos enlaces tras renombrar el producto y reiniciar la aplicación. El 25 de diciembre de 2026, tanto AppFlowy 0.15.3 como 0.16.0 rechazaron el archivo Markdown de 1,4 MB en un Mac sin sesión iniciada. Ambas versiones aceptaron el archivo dividido en tres."
     },
-    "rev:appflowy:method[3][0]": {
+    "rev:appflowy:method[2][0]": {
       "h": "7df4036ac844",
       "t": "Para la nota de Compatibilidad, seleccionamos juntas diez páginas Markdown de una exportación pública de Notion del manual para empleados de Blendle. Usamos Text & Markdown en AppFlowy 0.15.3 en un Mac sin conexión. Comprobamos cada título y comparamos el principio y el final de cada página con el texto original. No importamos un archivo ZIP ni un espacio de trabajo completo. Los títulos incluían identificadores de archivo. No puntuamos el diseño, los enlaces, las imágenes ni las bases de datos."
     },
-    "rev:appflowy:method[4][0]": {
+    "rev:appflowy:method[3][0]": {
       "h": "5319b0d46613",
       "t": "Para la prueba independiente de vuelta, usamos 12 páginas que habíamos creado en Notion y exportado como Markdown. Elegimos las 12 antes de que los dos jueces vieran ninguna página de AppFlowy. Las abrimos en AppFlowy 0.15.3. Once se ejecutaron en un Mac sin cuenta y con el acceso a Internet de la app bloqueado. La primera se ejecutó en otro Mac, que sí estaba conectado; no registramos si AppFlowy se conectó a Internet o tenía una sesión iniciada. En cada página principal, cambiamos una frase corta, exportamos la página como Markdown y la importamos de nuevo en Notion. Le dimos a Notion el archivo ZIP tal como lo guardó AppFlowy. No probamos a descomprimirlo e importar solo el archivo Markdown. El navegador que usamos para Notion funcionaba con un llavero de prueba en lugar del almacén de contraseñas del propio Mac. Una página tiene una base de datos, que importamos como CSV y evaluamos solo dentro de AppFlowy. Otra tiene dos subpáginas, y evaluamos solo su página principal. Importamos esas partes más tarde de lo previsto, así que no penalizamos a AppFlowy porque aparecieran como páginas independientes. Ninguna de las 12 páginas tenía imágenes. Una página aprobaba si se veía bien en AppFlowy y de nuevo en Notion, con nuestro cambio incluido. Que un título apareciera dos veces o añadiera texto extra del nombre del archivo no hacía que una página suspendiera por sí solo. Los jueces eran dos modelos de IA distintos. Revisaron imágenes de todas las páginas, que mantenemos privadas."
     },
-    "rev:appflowy:method[5][0]": {
+    "rev:appflowy:method[4][0]": {
       "h": "81c263c9cc3b",
       "t": "Imágenes: sin cuenta, AppFlowy importa archivos de texto, Markdown y CSV."
     },

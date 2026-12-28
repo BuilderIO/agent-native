@@ -645,8 +645,8 @@
       "t": "Wir haben dieselben 16,060 erfundenen Ereignisse für 4,200 Benutzer in beiden Diensten geladen. In einem bereits geöffneten, angemeldeten Chrome 159-Browser auf einem M4 Mac haben wir auf einen Link zu einem gespeicherten Bericht geklickt und gemessen, wie lange es gedauert hat, bis die erwarteten Ergebnisse und das Diagramm erschienen sind. Die Zeiten umfassen die Netzwerk- und Serverarbeit. Unsere Verbindung erreichte 763 Mbps Download und 810 Mbps Upload. Die Zeiten schwankten stark. Ein PostHog-Retention-Bericht dauerte 15 Sekunden. Wir haben ihn behalten und die mittlere Zeit aus drei Durchläufen verwendet. Wir haben einen früheren Satz ersetzt, weil sich währenddessen eine andere App geöffnet hat. Beide Sätze ergaben dieselben Noten. Eine lokale Dateiübertragung von etwa 576 KB könnte sich mit der ersten Runde überschnitten haben, aber der langsame Bericht war in der dritten."
     },
     "orig:amplitude:perf.limits": {
-      "h": "82f76232fbee",
-      "t": "Wir haben selbst gehostete Versionen von PostHog und Umami unter Linux gestoppt. Der Store verbindet sich mit PostHog Cloud. PostHog und Umami haben wir selbst gehostet und getrennt auf einem Mac gemessen."
+      "h": "88adac347b3e",
+      "t": "Kostenloser Tarif hat kein monatliches Limit"
     },
     "orig:amplitude:perf.evidence": {
       "h": "807d499e54d6",

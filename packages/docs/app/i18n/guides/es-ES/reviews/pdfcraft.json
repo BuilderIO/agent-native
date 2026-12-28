@@ -61,8 +61,8 @@
       "t": "**Localice una página por su miniatura.** Puede detectar una página escaneada al revés o duplicada en un documento largo sin abrir cada página."
     },
     "rev:pdfcraft:v.good[1]": {
-      "h": "3fc36f8da025",
-      "t": "**Rellena formularios normales.** Tres formularios conservaron sus respuestas en otro lector tras un guardado desde la línea de comandos, aunque no los hemos comprobado en Acrobat."
+      "h": "307d9e4eb56d",
+      "t": "**Rellena formularios normales.** En la app web puedes introducir tu nombre y dirección, y luego escribir una firma y una fecha."
     },
     "rev:pdfcraft:v.good[2]": {
       "h": "6bdfd55e31c7",
@@ -153,8 +153,8 @@
       "t": "Get instala la edición web. Comprobamos Save con PdfCraft 0.23.2 en Agent-Native Desktop 0.2.2099 y comparamos la interfaz en las apps para Mac."
     },
     "rev:pdfcraft:method[1][0]": {
-      "h": "13ca2f14b8f1",
-      "t": "Nuestros 23 PDF incluían tres originales y 20 creados a partir de presentaciones publicadas. Por separado, dividimos un libro en diez archivos y rellenamos tres formularios desde la línea de comandos en Mac. Comprobamos las respuestas en MuPDF, no en Acrobat."
+      "h": "2d9713e6b4a0",
+      "t": "Nuestros 23 PDF incluían tres originales y 20 creados a partir de presentaciones publicadas. Por separado, dividimos un libro en diez archivos y rellenamos tres formularios desde la línea de comandos en Mac. Leímos seis campos por formulario en MuPDF. Nuestra comprobación aceptaba una coincidencia solo en el primer carácter, por lo que no pudo confirmar cada respuesta al completo. No comprobamos las respuestas en Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
       "h": "0ac8a82ba2cc",
@@ -261,8 +261,12 @@
       "t": "¿Puede PdfCraft rellenar y firmar un formulario?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "f85ea609ad0e",
-      "t": "**Las respuestas de formularios normales se mantenían visibles en otro lector, aunque no las hemos comprobado en Acrobat.** PdfCraft advierte de que algunos formularios gubernamentales antiguos tienen soporte limitado.\n\nPuedes escribir una firma y una fecha, como se muestra aquí. No puedes añadir una marca de tiempo fiable para probar cuándo firmaste."
+      "h": "74fb291c69fc",
+      "t": "**Vuelve a abrir la copia guardada y comprueba cada respuesta antes de enviarla.** Comprobamos tres formularios en otro lector, pero no verificamos cada carácter. PdfCraft advierte de que algunos formularios gubernamentales antiguos tienen soporte limitado.\n\nPuedes escribir una firma y una fecha, como se muestra aquí. No puedes añadir una marca de tiempo fiable para probar cuándo firmaste."
+    },
+    "rev:pdfcraft:story:forms.clip.alt": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Fill and Sign en un formulario de permiso ficticio WorkshopPermit.pdf donde al escribir un nombre, dirección, fecha y firma ficticios en los cuatro campos del formulario se rellena el formulario en blanco, y luego al deshacer se borran todos los campos volviendo a estar en blanco"
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -541,8 +545,8 @@
       "t": "El problema abierto de PdfCraft sobre las imágenes"
     },
     "rev:pdfcraft:note:fill-forms": {
-      "h": "5d397a759ec2",
-      "t": "Las respuestas se conservaron en las copias guardadas por PdfCraft de tres formularios ordinarios. Solo admite parcialmente un tipo de formulario antiguo que usan algunos gobiernos. En Acrobat Pro, el texto, la casilla de verificación y la selección de la lista de un formulario siguieron siendo editables tras guardar y volver a abrir."
+      "h": "2ea6f6acc52f",
+      "t": "Encontramos texto en los campos que comprobamos en tres formularios guardados. No verificamos cada carácter. Solo admite parcialmente un tipo de formulario antiguo que usan algunos gobiernos. En Acrobat Pro, el texto, la casilla de verificación y la selección de la lista de un formulario siguieron siendo editables tras guardar y volver a abrir."
     },
     "rev:pdfcraft:note:edit-text": {
       "h": "0cd757ca5e24",

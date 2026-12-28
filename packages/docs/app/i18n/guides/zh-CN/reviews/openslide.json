@@ -93,8 +93,8 @@
       "t": "2026 年 12 月 23 日，我们在 PowerPoint for Mac 16.118 中尝试了宏、更改字体和打印讲义。12 月 24 日，我们又在其中添加了图片和图表。Google 关于与 PowerPoint 对比的说明确认，用户可以在 SharePoint 或 OneDrive 上共同编辑演示文稿。我们没有亲自尝试这一点。"
     },
     "rev:openslide:method[2][0]": {
-      "h": "e65cb264d554",
-      "t": "我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此在兼容性上给了 0 分，总评为 C。在反方向，我们从 Chrome 中的 Agent-Native 版 Open Slide 2.6.0 导出了三页文字幻灯片，并在 Mac 版 PowerPoint 16.118 中检查了文字顺序和换行。我们没有测试纯图片导出。另外，一份来自 Open Slide core 2.6.0 和 CLI 2.0.1 的六页演示文稿在 Mac 版 PowerPoint 16.118 中打开时没有修复提示。我们没有检查 Windows 或视频。在另一份本地构建的 Open Slide 2.6.0 中，我们在代码里为一个矩形添加了 600 ms 淡入，另一个保持静态。我们在 Present 模式下前后切步看到了淡入效果。导出的幻灯片 XML 中包含两个形状，但没有动画时间信息。我们没有在 PowerPoint 中播放该文件。"
+      "h": "64b9af6f5fce",
+      "t": "我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此在兼容性上给了 0 分。在反方向，我们从 Chrome 中的 Agent-Native 版 Open Slide 2.6.0 导出了三页文字幻灯片，并在 Mac 版 PowerPoint 16.118 中检查了文字顺序和换行。我们没有测试纯图片导出。另外，一份来自 Open Slide core 2.6.0 和 CLI 2.0.1 的六页演示文稿在 Mac 版 PowerPoint 16.118 中打开时没有修复提示。我们没有检查 Windows 或视频。在另一份本地构建的 Open Slide 2.6.0 中，我们在代码里为一个矩形添加了 600 ms 淡入，另一个保持静态。我们在 Present 模式下前后切步看到了淡入效果。导出的幻灯片 XML 中包含两个形状，但没有动画时间信息。我们没有在 PowerPoint 中播放该文件。"
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",

@@ -61,8 +61,8 @@
       "t": "**Encontre uma página pela miniatura.** Você pode identificar uma digitalização de cabeça para baixo ou uma página duplicada em um documento longo sem abrir cada página."
     },
     "rev:pdfcraft:v.good[1]": {
-      "h": "3fc36f8da025",
-      "t": "**Preencha formulários comuns.** Três formulários mantiveram suas respostas em outro leitor após um salvamento pela linha de comando, embora não os tenhamos verificado no Acrobat."
+      "h": "307d9e4eb56d",
+      "t": "**Preencha formulários comuns.** No app web, você pode inserir seu nome e endereço e, em seguida, digitar uma assinatura e uma data."
     },
     "rev:pdfcraft:v.good[2]": {
       "h": "6bdfd55e31c7",
@@ -153,8 +153,8 @@
       "t": "O Get instala a versão web. Testamos Save com o PdfCraft 0.23.2 no Agent-Native Desktop 0.2.2099 e comparamos a interface nos apps para Mac."
     },
     "rev:pdfcraft:method[1][0]": {
-      "h": "13ca2f14b8f1",
-      "t": "Nossos 23 PDFs incluíam três originais e 20 criados a partir de apresentações publicadas. Separadamente, dividimos um livro em dez arquivos e preenchemos três formulários pela linha de comando no Mac. Conferimos as respostas no MuPDF, não no Acrobat."
+      "h": "2d9713e6b4a0",
+      "t": "Nossos 23 PDFs incluíam três originais e 20 criados a partir de apresentações publicadas. Separadamente, dividimos um livro em dez arquivos e preenchemos três formulários pela linha de comando no Mac. Lemos seis campos por formulário no MuPDF. Nossa verificação aceitou uma correspondência apenas no primeiro caractere, portanto não pôde confirmar todas as respostas por completo. Não conferimos as respostas no Acrobat."
     },
     "rev:pdfcraft:method[2][0]": {
       "h": "0ac8a82ba2cc",
@@ -261,8 +261,12 @@
       "t": "O PdfCraft pode preencher e assinar um formulário?"
     },
     "rev:pdfcraft:story:forms.body": {
-      "h": "f85ea609ad0e",
-      "t": "**Respostas comuns de formulário permaneceram visíveis em outro leitor, embora não as tenhamos verificado no Acrobat.** O PdfCraft avisa que alguns formulários governamentais mais antigos têm suporte limitado.\n\nVocê pode digitar uma assinatura e uma data, como mostrado aqui. Não é possível adicionar um carimbo de data/hora confiável para provar quando você assinou."
+      "h": "74fb291c69fc",
+      "t": "**Reabra a cópia salva e verifique cada resposta antes de enviá-la.** Verificamos três formulários em outro leitor, mas não verificamos cada caractere. O PdfCraft avisa que alguns formulários governamentais mais antigos têm suporte limitado.\n\nVocê pode digitar uma assinatura e uma data, como mostrado aqui. Não é possível adicionar um carimbo de data/hora confiável para provar quando você assinou."
+    },
+    "rev:pdfcraft:story:forms.clip.alt": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Fill and Sign em um formulário de permissão fictício WorkshopPermit.pdf onde digitar um nome, endereço, data e assinatura digitada fictícios nos quatro campos preenche o formulário em branco, e desfazer limpa todos os campos de volta para em branco"
     },
     "rev:pdfcraft:story:forms.img[0].alt": {
       "h": "5724f9b03b61",
@@ -541,8 +545,8 @@
       "t": "A issue aberta do PdfCraft sobre imagens"
     },
     "rev:pdfcraft:note:fill-forms": {
-      "h": "5d397a759ec2",
-      "t": "As respostas ficaram nas cópias salvas pelo PdfCraft de três formulários comuns. Ele oferece apenas suporte parcial a um tipo de formulário mais antigo usado por alguns governos. No Acrobat Pro, o texto, a caixa de seleção e a seleção de lista em um formulário continuaram editáveis depois de salvar e reabrir."
+      "h": "2ea6f6acc52f",
+      "t": "Encontramos texto nos campos que verificamos em três formulários salvos. Não verificamos cada caractere. Ele oferece apenas suporte parcial a um tipo de formulário mais antigo usado por alguns governos. No Acrobat Pro, o texto, a caixa de seleção e a seleção de lista em um formulário continuaram editáveis depois de salvar e reabrir."
     },
     "rev:pdfcraft:note:edit-text": {
       "h": "0cd757ca5e24",

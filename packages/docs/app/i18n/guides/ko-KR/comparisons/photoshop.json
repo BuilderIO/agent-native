@@ -361,8 +361,8 @@
       "t": "Camera Raw 필터"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "2842aeb3b1bf",
-      "t": "GIMP는 **필터를 직접 커스터마이징하거나 여러 이미지를 일괄 자동 처리**하려는 사용자를 위한 무료 사진 편집기입니다. 우리의 결과는 Linux용 GIMP 3.2.2만을 기준으로 합니다."
+      "h": "bd486e5a98f0",
+      "t": "GIMP는 **필터를 직접 커스터마이징하거나 여러 이미지를 일괄 자동 처리**하려는 사용자를 위한 무료 사진 편집기입니다. 우리의 속도 결과는 Mac용 GIMP 3.2.8과 Linux용 3.2.2를 다룹니다."
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",

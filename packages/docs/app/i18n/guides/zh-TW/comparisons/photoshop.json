@@ -361,8 +361,8 @@
       "t": "Camera Raw 濾鏡"
     },
     "alt:photoshop:app:gimp.intro": {
-      "h": "2842aeb3b1bf",
-      "t": "GIMP 是一款免費的相片編輯器，適合想要**自訂濾鏡或批次自動化處理圖片**的使用者。我們的測試結果僅涵蓋 Linux 上的 GIMP 3.2.2。"
+      "h": "bd486e5a98f0",
+      "t": "GIMP 是一款免費的相片編輯器，適合想要**自訂濾鏡或批次自動化處理圖片**的使用者。我們的速度測試結果涵蓋 Mac 上的 GIMP 3.2.8 和 Linux 上的 3.2.2。"
     },
     "alt:photoshop:app:gimp.rev.intro": {
       "h": "e0ad8b205087",

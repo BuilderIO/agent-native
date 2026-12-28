@@ -81,12 +81,16 @@
       "t": "我可以把 Visio 文件发回给同事吗？"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "53a165fe9542",
-      "t": "Lucid 列出的所有方案都支持导入 Visio 文件。要导出 Visio 文件，需要付费方案。不过，2026 年 12 月我们新注册的免费账户仍能下载 Visio 文件。"
+      "h": "495427f5780b",
+      "t": "你可以免费查看导入的 Visio 文件。Lucid 将编辑和 Visio 导出列为付费功能。2026 年 12 月我们新注册的免费账户仍能下载 Visio 文件。"
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
       "t": "Lucid 的方案对比"
+    },
+    "alt:lucidchart:orig.rev.qa[0].sources[1]": {
+      "h": "c91cc6e87e4f",
+      "t": "Lucid 关于导入文件的说明"
     },
     "alt:lucidchart:orig.rev.qa[1].q": {
       "h": "78219a19dee4",
@@ -669,8 +673,8 @@
       "t": "如果你的图表源于对话，且速度比精美更重要，就切换到 Excalidraw。\n\n如果你的图表属于文档或代码且经常变化，就切换到 Mermaid Live Editor。\n\n如果你主要设计数据库，就切换到 drawDB。\n\n需要用模板构建正式图表时，请选择 draw.io。\n\n**如果你的团队共享着一个正式图表库**，需要其云图标和业务图标，或者需要交换 Visio 文件，请继续使用 Lucidchart。导出为 Visio 需要付费套餐。\n\n如果负担不起重建的成本，就保留原文件。"
     },
     "cmp:lucidchart:method": {
-      "h": "8180e093af0e",
-      "t": "Lucid 的发行说明涵盖多个应用。我们无法判断哪些月份 Lucidchart 本身有变更，因此 Lucidchart 的 Development 未评级。\n\n在 drawDB 中，我们使用了虚构的数据库。我们用鼠标添加一个表，输入一个机组表格并将其与航班表格关联。我们在网页上对 Lucidchart 进行计时。我们的功能说明也参考了 Lucid 的文档和使用者报告。\n\n我们通过 draw.io 的公开代码和文档核查了其功能。我们尝试在网页编辑器中打开 10 个 Lucidchart VSDX 文件和 10 个较旧的 VDX 文件。只有 VSDX 测试计入评分。"
+      "h": "f28797867549",
+      "t": "在 drawDB 中，我们使用了虚构的数据库。我们用鼠标添加一个表，输入一个机组表格并将其与航班表格关联。我们在网页上对 Lucidchart 进行计时。我们的功能说明也参考了 Lucid 的文档和使用者报告。\n\n我们通过 draw.io 的公开代码和文档核查了其功能。我们尝试在网页编辑器中打开 10 个 Lucidchart VSDX 文件和 10 个较旧的 VDX 文件。只有 VSDX 测试计入评分。"
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",

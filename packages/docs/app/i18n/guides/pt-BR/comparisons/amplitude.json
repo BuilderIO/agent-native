@@ -645,8 +645,8 @@
       "t": "Carregamos os mesmos 16,060 eventos inventados para 4,200 usuários nos dois serviços. Em um Chrome 159 já aberto e com login feito, em um Mac M4, clicamos em um link de relatório salvo e medimos quanto tempo levou para os resultados esperados e o gráfico aparecerem. Os tempos incluem o trabalho de rede e do servidor. Nossa conexão mediu 763 Mbps de download e 810 Mbps de upload. Os tempos variaram muito. Um relatório de retenção do PostHog levou 15 segundos. Mantivemos esse resultado e usamos o tempo do meio entre três execuções. Substituímos um conjunto anterior porque outro app abriu durante ele. Ambos os conjuntos deram as mesmas letras. Uma transferência de arquivo local de cerca de 576 KB pode ter coincidido com a primeira rodada, mas o relatório lento estava na terceira."
     },
     "orig:amplitude:perf.limits": {
-      "h": "82f76232fbee",
-      "t": "Cronometramos versões auto-hospedadas do PostHog e do Umami no Linux. A Store conecta ao PostHog Cloud. Cronometramos o PostHog e o Umami auto-hospedados separadamente, em um Mac."
+      "h": "88adac347b3e",
+      "t": "Cronometramos o Amplitude em relação ao PostHog Cloud, o serviço ao qual você se conecta aqui. Testamos o PostHog e o Umami auto-hospedados separadamente no Linux."
     },
     "orig:amplitude:perf.evidence": {
       "h": "807d499e54d6",

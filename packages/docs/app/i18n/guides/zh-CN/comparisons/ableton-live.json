@@ -449,8 +449,8 @@
       "t": "**如果你用内置音色制作节拍和编曲、教音乐，或想在浏览器中打开工作室，请选择 openDAW。**\n\n**如果你习惯先写旋律，再考虑制作，请选择 Helio。**\n\n**如果你需要合并人声的多次录音，或在舞台上依赖 VST 乐器，请继续使用 Ableton Live。**这两款免费应用都无法打开 Live Set。"
     },
     "cmp:ableton-live:method": {
-      "h": "a98b04719ffb",
-      "t": "Ableton Live 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\nHelio 没有“开发活跃度”评级，因为无法核实其更新列表中各版本的发布日期。\n\nHelio 3.18 的代码中没有 Live Set 读取器。在 Mac 上选择 Live 9.1.5 的空 Set 会把我们带回 Studio，而不打开项目。同一命令打开了我们制作的一个 MIDI 文件。openDAW 也无法打开 Live Set。\n\nAbleton Live、openDAW 和 Helio 按各自能力、用户评价、价格和开发活跃度进行了对比。功能依据源代码和厂商帮助页面核查。\n\n反馈得分需要 3 份一手报告。缺陷跟踪器吸引的是遇到问题的人，因此引用但永不计分。"
+      "h": "271f3cb1164b",
+      "t": "Ableton Live 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\nHelio 3.18 的代码中没有 Live Set 读取器。在 Mac 上选择 Live 9.1.5 的空 Set 会把我们带回 Studio，而不打开项目。同一命令打开了我们制作的一个 MIDI 文件。openDAW 也无法打开 Live Set。\n\nAbleton Live、openDAW 和 Helio 按各自能力、用户评价、价格和开发活跃度进行了对比。功能依据源代码和厂商帮助页面核查。\n\n反馈得分需要 3 份一手报告。缺陷跟踪器吸引的是遇到问题的人，因此引用但永不计分。"
     },
     "cmp:ableton-live:row:microphone.note": {
       "h": "f8671e0fec2c",

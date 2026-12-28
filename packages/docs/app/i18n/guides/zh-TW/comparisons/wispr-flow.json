@@ -22,8 +22,8 @@
       "t": "**它能在任何應用程式裡口述。** Wispr Flow 在定價頁面列出在任何應用程式中口述，格式整理會考量應用程式名稱和周圍的文字框。"
     },
     "alt:wispr-flow:orig.rev.good[1]": {
-      "h": "2fde94e317c9",
-      "t": "**它也能在你的手機上執行。** Wispr Flow 提供 Mac、Windows、iPhone 和 Android 應用程式，這裡的三個免費應用程式都沒有。"
+      "h": "93ba55839ebf",
+      "t": "**它也能在你的手機上執行。** Wispr Flow 提供 Mac、Windows、iPhone 和 Android 應用程式。OpenWhispr 也提供 iPhone 和 iPad 應用程式。"
     },
     "alt:wispr-flow:orig.rev.bad[0]": {
       "h": "4062c09cd1d4",
@@ -34,6 +34,10 @@
       "t": "**Free 和 Pro 預設開啟模型訓練。** Wispr 的說明中心表示，除非你在 Settings > Data and Privacy 中關閉，或在註冊時選 Don't use my data for training，否則這個選項保持開啟。"
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "41b2fbce16fb",
+      "t": "**此處引用的錯誤率來自競品。**由一人朗讀 525 個合成提示詞。您的結果可能有所不同。"
+    },
+    "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",
       "t": "**免費方案會用完。** Free 包含每週口述額度。Pro 每月 $15，或按年計費每月 $12。"
     },
@@ -50,8 +54,8 @@
       "t": "有明顯的退步：Word Error Rate 從 9.0% 升到 11.2%（越低越好）"
     },
     "alt:wispr-flow:orig.rev.q[1].source": {
-      "h": "65fb754378fe",
-      "t": "Hacker News, June 2026"
+      "h": "fe5688bdd224",
+      "t": "競品針對單一講者朗讀合成提示詞的測試，Hacker News, June 2026"
     },
     "alt:wispr-flow:orig.rev.qa[0].q": {
       "h": "335c8cae951c",
@@ -314,8 +318,8 @@
       "t": "**除非開啟清理，否則填充詞會留著。** 在我們的測試中「um」和「you know」留著，一句在錯誤位置斷開，$1,240 前少了空格。"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
-      "h": "836ce706abf2",
-      "t": "**雲端模式需要帳號，而且沒有手機應用程式。** 雲端處理只在你連接供應商時發生，OpenWhispr 製作方列出個人雲端 API 和 MCP 功能是付費的。沒有手機應用程式；OpenWhispr 適用於 Mac、Windows 和 Linux。"
+      "h": "1433ded88ff6",
+      "t": "**雲端模式需要帳號。**您需自行連接服務商。OpenWhispr 對其個人雲端 API 與 MCP 功能收費。"
     },
     "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
       "h": "9d6b7df65988",
@@ -414,12 +418,12 @@
       "t": "GitHub 上的 OpenWhispr"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "c9deb42f7f20",
-      "t": "**三個免費應用程式都在你自己的電腦上口述；Wispr Flow 在它的雲端口述。** 你失去的是手機應用程式，得到的是沒有每週額度的離線口述。"
+      "h": "58a60c6ba334",
+      "t": "**三個免費應用程式都在你自己的電腦上口述；Wispr Flow 在它的雲端口述。** 在 iPhone 上，可以嘗試 OpenWhispr 進行沒有每週額度限制的離線口述。"
     },
     "cmp:wispr-flow:takeaway": {
-      "h": "66b9e97b117c",
-      "t": "如果你想要免費、完全離線的口述，什麼都不加，**改用 Handy**。\n\n如果你想要可控清理步驟的本機口述，並移除填充詞，**改用 Hex**。\n\n如果你想要清理、翻譯和助理，用本機模型或你連接的供應商，**改用 OpenWhispr**。\n\n**誰應該繼續用 Wispr Flow？** 如果雲端沒問題，你想要手機應用程式，而且到處精緻的格式比每月價格更重要，那就留下來。如果你不想讓你的口述被用來改善它的模型，請在 Settings > Data and Privacy 中關閉它的模型訓練選項。"
+      "h": "2e41fdf459dc",
+      "t": "如果你想要免費、完全離線的口述，什麼都不加，**改用 Handy**。\n\n如果你想要可控清理步驟的本機口述，並移除填充詞，**改用 Hex**。\n\n如果你想要清理、翻譯和助理，用本機模型或你連接的供應商，**改用 OpenWhispr**。\n\n**誰應該繼續用 Wispr Flow？** 如果您會在手機與電腦之間進行口述，且精緻的格式值得每月付費，那就留下來。如需在 iPhone 上進行離線口述，請先試用 OpenWhispr。如果您不希望自己的口述內容被用於改善其模型，請在 Settings > Data and Privacy 中關閉其模型訓練選項。"
     },
     "cmp:wispr-flow:method": {
       "h": "fc2c755e7afb",
@@ -450,8 +454,8 @@
       "t": "Wispr Flow 列出了適用於 Mac 與 Windows 的「貼上上一個逐字稿」快捷鍵。在我們的 Linux 測試中，Ctrl+Alt+V 在 Hex 中每按一次就貼上一份。我們在 Handy 或 OpenWhispr 中找不到對等快捷鍵。在這兩個 App 中，請從歷史記錄複製口述內容，再自行貼上。"
     },
     "cmp:wispr-flow:row:phones.note": {
-      "h": "0a8a56590893",
-      "t": "Wispr Flow 在 Mac、Windows、iPhone 和 Android 上執行。Hex、Handy 和 OpenWhispr 是適用於 Mac、Windows 和 Linux 的桌面應用程式。"
+      "h": "fb5b37c5107a",
+      "t": "Wispr Flow 在 iPhone 和 Android 上執行。OpenWhispr 提供 iPhone 和 iPad 應用程式。Hex 與 Handy 在 Mac、Windows 和 Linux 上執行。"
     },
     "cmp:wispr-flow:row:open-source.note": {
       "h": "221a3ca6370f",
@@ -558,12 +562,12 @@
       "t": "免費應用程式能在手機上運作嗎？"
     },
     "cmp:wispr-flow:qa[4][1]": {
-      "h": "4950190cdbf8",
-      "t": "**不能。** Hex、Handy 和 OpenWhispr 是適用於 Mac、Windows 和 Linux 的桌面應用程式。Wispr Flow 也在 iPhone 和 Android 上執行。"
+      "h": "b7bff45a9410",
+      "t": "**OpenWhispr 在 iPhone 和 iPad 上提供免費的裝置端口述。** Hex 與 Handy 是桌面應用程式。我們的測試結果涵蓋桌面版本。"
     },
     "cmp:wispr-flow:qa[4][2]": {
-      "h": "4f3971a8c233",
-      "t": "Wispr Flow 定價"
+      "h": "0f1e1e9e8992",
+      "t": "適用於 iPhone 和 iPad 的 OpenWhispr"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",

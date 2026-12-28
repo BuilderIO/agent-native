@@ -109,70 +109,66 @@
       "t": "Syncthing a été le plus rapide avec 400 petits fichiers. Dropbox a été le plus rapide avec un seul fichier volumineux et avec une modification de ce fichier. Google Drive a été le plus lent sur les trois tâches. Syncthing est passé de A (100) à B (76,6) parce que le test précédent le comparait uniquement à Nextcloud, tandis que celui-ci le compare à Dropbox et à Google Drive."
     },
     "rev:syncthing:method[0][0]": {
-      "h": "c5e06adece35",
-      "t": "Nous avons retiré la note de Développement de Dropbox, car nous n’avons pas pu confirmer si son application de synchronisation de fichiers avait changé en juillet, août ou septembre."
-    },
-    "rev:syncthing:method[1][0]": {
       "h": "9f750f89f4b3",
       "t": "Nous avons utilisé un script pour configurer deux copies locales de Syncthing 2.2.0 sur un Mac. Nous avons vérifié les règles d’exclusion dans l’un des trois dossiers partagés.\n\nSyncthing a répertorié une version du fichier de sous-titres et une du JPEG supprimé. Nous n’avons restauré aucun des deux fichiers.\n\nLe tableau des fonctionnalités s’appuie sur la documentation de Syncthing et les pages d’aide et de tarification de Dropbox."
     },
-    "rev:syncthing:method[2][0]": {
+    "rev:syncthing:method[1][0]": {
       "h": "6dc611a2e4d9",
       "t": "Syncthing explique comment "
     },
-    "rev:syncthing:method[2][1]": {
+    "rev:syncthing:method[1][1]": {
       "h": "01b481217c63",
       "t": "associer des appareils et partager des dossiers"
     },
-    "rev:syncthing:method[2][2]": {
+    "rev:syncthing:method[1][2]": {
       "h": "2bac7607784b",
       "t": " et comment "
     },
-    "rev:syncthing:method[2][3]": {
+    "rev:syncthing:method[1][3]": {
       "h": "8037dcf9117f",
       "t": "limiter les appareils autorisés à envoyer des modifications"
     },
+    "rev:syncthing:method[1][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "Découvrez comment Syncthing gère les "
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "44313c5a973b",
+      "t": "modifications en conflit"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "6201111b83a0",
+      "t": " et les "
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "eab85c969601",
+      "t": "anciennes versions"
+    },
     "rev:syncthing:method[2][4]": {
+      "h": "b02d69de2314",
+      "t": ", et comment Dropbox gère les "
+    },
+    "rev:syncthing:method[2][5]": {
+      "h": "3784a10c4006",
+      "t": "copies en conflit"
+    },
+    "rev:syncthing:method[2][6]": {
+      "h": "6201111b83a0",
+      "t": " et les "
+    },
+    "rev:syncthing:method[2][7]": {
+      "h": "6ac2bb81735c",
+      "t": "fichiers supprimés"
+    },
+    "rev:syncthing:method[2][8]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
     "rev:syncthing:method[3][0]": {
-      "h": "0f1f9452b2aa",
-      "t": "Découvrez comment Syncthing gère les "
-    },
-    "rev:syncthing:method[3][1]": {
-      "h": "44313c5a973b",
-      "t": "modifications en conflit"
-    },
-    "rev:syncthing:method[3][2]": {
-      "h": "6201111b83a0",
-      "t": " et les "
-    },
-    "rev:syncthing:method[3][3]": {
-      "h": "eab85c969601",
-      "t": "anciennes versions"
-    },
-    "rev:syncthing:method[3][4]": {
-      "h": "b02d69de2314",
-      "t": ", et comment Dropbox gère les "
-    },
-    "rev:syncthing:method[3][5]": {
-      "h": "3784a10c4006",
-      "t": "copies en conflit"
-    },
-    "rev:syncthing:method[3][6]": {
-      "h": "6201111b83a0",
-      "t": " et les "
-    },
-    "rev:syncthing:method[3][7]": {
-      "h": "6ac2bb81735c",
-      "t": "fichiers supprimés"
-    },
-    "rev:syncthing:method[3][8]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
-    },
-    "rev:syncthing:method[4][0]": {
       "h": "1a163a33a171",
       "t": "Images : elles montrent deux copies de Syncthing sur un même Mac, nommées Studio (affichée comme Studio Mac) et Laptop. Nous avons défini des règles d’exclusion pour un dossier sur Studio Mac ; le sous-dossier Archive et un fichier .tmp sont restés sur cette copie.\n\nLes trois entrées de Captions.txt correspondent à la première synchronisation et à deux modifications ultérieures. Nous n’avons restauré aucun des deux fichiers.\n\nNous avons ajouté un brouillon au dossier en réception seule sur Laptop ; onze secondes après son ajout, il était absent de Studio."
     },

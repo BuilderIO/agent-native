@@ -641,16 +641,16 @@
       "t": "تشغيل Excalidraw على خادمك الخاص"
     },
     "cmp:miro:qa[5][0]": {
-      "h": "dd6d221415d0",
-      "t": "ماذا أعلن Miro عن Bending Spoons؟"
+      "h": "3c889d29546c",
+      "t": "هل يمكنك استيراد ملفات Miro أو لوحات Lucidchart؟"
     },
     "cmp:miro:qa[5][1]": {
-      "h": "f20837d49441",
-      "t": "أعلن Miro في سبتمبر 2026 أنه وافق على الاستحواذ عليه من قبل Bending Spoons."
+      "h": "b7a47380af2a",
+      "t": "**لا.** لا يملك DiagramCraft أداة استيراد لملفات Miro، مع أنه يمكنك لصق نسخ من الصور في اللوحة. كما أنه لا يستورد لوحات Lucidchart."
     },
     "cmp:miro:qa[5][2]": {
-      "h": "6370e6d697b2",
-      "t": "إعلان Miro"
+      "h": "10d8747d4cde",
+      "t": "مستودع DiagramCraft على GitHub"
     },
     "cmp:miro:qa[6][0]": {
       "h": "ef439610b195",

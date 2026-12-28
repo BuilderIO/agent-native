@@ -261,7 +261,7 @@
       "t": "Google 일정용 무료 데스크톱 캘린더를 원하신다면 **먼저 Thunderbird를 사용해 보세요**. 모드가 마음에 들고 중요한 정보가 없는 Google 계정이 있다면 Agent-Native Calendar를 사용해 보세요. 고객이 예약을 하거나, 예약에 요금을 청구하거나, 휴대전화로 일정을 관리한다면 Google Calendar를 계속 사용하세요."
     },
     "cmp:google-calendar:method": {
-      "h": "c42bc652954a",
+      "h": "6d2f1d666a58",
       "t": "Google Calendar에 대한 답변은 Google 도움말 페이지를 바탕으로 했습니다. 이 페이지에서는 더 새로운 Agent-Native Calendar 웹 앱을 다룹니다. Focus Blocks 모드에 대한 내용은 공개된 이미지에서 확인했습니다. 확인할 수 없는 내용은 미확인으로 표시했으며, 기능 등급을 매기기에는 미확인 항목이 너무 많습니다. Agent-Native Calendar는 반복 일정이 있는 캘린더 파일 4개를 가져오지 못했습니다. 앱에서는 대신 Google Calendar로 가져오라고 안내했습니다. 테스트한 반복 일정 없는 파일 2개는 가져왔습니다. 저희가 Agent-Native Calendar를 만듭니다. Thunderbird에 대한 평가는 제작사의 코드로 확인한 현재 안정 버전의 무료 데스크톱 캘린더를 기준으로 했습니다. Appointment는 별도의 로그인형 예약 서비스로만 언급했습니다. 이미지는 Linux에서 Thunderbird 153.9 장기 지원 버전을 열어 가상의 메일과 일정을 넣어 확인했습니다. 계정을 연결하거나 기능을 테스트하지는 않았습니다.\n\n이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Gemini를 만든 Google은 Google Calendar도 만듭니다.\n\nGoogle Calendar는 Google LLC의 상표입니다. 이 안내서는 Google의 후원이나 제휴를 받지 않습니다."
     },
     "cmp:google-calendar:row:views.note": {

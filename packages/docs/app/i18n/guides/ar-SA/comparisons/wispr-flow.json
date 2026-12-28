@@ -22,8 +22,8 @@
       "t": "**يملي في أي تطبيق.** يسرد Wispr Flow الإملاء في أي تطبيق على صفحة أسعاره، مع تنسيق يراعي اسم التطبيق ومربع النص المحيط."
     },
     "alt:wispr-flow:orig.rev.good[1]": {
-      "h": "2fde94e317c9",
-      "t": "**يعمل على هاتفك أيضا.** يقدم Wispr Flow تطبيقات لـ Mac وWindows وiPhone وAndroid، وهو ما لا يملكه أي من التطبيقات المجانية الثلاثة هنا."
+      "h": "93ba55839ebf",
+      "t": "**يعمل على هاتفك أيضا.** يقدم Wispr Flow تطبيقات لـ Mac وWindows وiPhone وAndroid. كما يقدم OpenWhispr تطبيقًا لـ iPhone وiPad."
     },
     "alt:wispr-flow:orig.rev.bad[0]": {
       "h": "4062c09cd1d4",
@@ -34,6 +34,10 @@
       "t": "**تدريب النماذج مفعّل افتراضيا على Free وPro.** يقول مركز مساعدة Wispr إن الخيار مفعّل إلا إذا أوقفته في Settings > Data and Privacy، أو اخترت Don't use my data for training أثناء التسجيل."
     },
     "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "41b2fbce16fb",
+      "t": "**يتطلب تطبيق OpenWhispr المجاني لـ iPhone نظام iOS 26.** لن يُثبت على iPhone 11 أو الأقدم. يدعم Wispr Flow أجهزة iPhone الأقدم حتى iOS 18."
+    },
+    "alt:wispr-flow:orig.rev.bad[3]": {
       "h": "38ebd288a398",
       "t": "**الخطة المجانية تنفد.** تشمل Free مخصص إملاء أسبوعي. تكلف Pro‏ $15 شهريا، أو $12 شهريا عند الدفع سنويا."
     },
@@ -50,8 +54,8 @@
       "t": "هناك تراجع واضح: ارتفع Word Error Rate من 9.0% إلى 11.2% (الأقل أفضل)"
     },
     "alt:wispr-flow:orig.rev.q[1].source": {
-      "h": "65fb754378fe",
-      "t": "Hacker News، يونيو 2026"
+      "h": "fe5688bdd224",
+      "t": "اختبار لمنافس لمتحدث واحد يقرأ مطالبات اصطناعية، Hacker News، يونيو 2026"
     },
     "alt:wispr-flow:orig.rev.qa[0].q": {
       "h": "335c8cae951c",
@@ -314,8 +318,8 @@
       "t": "**الحشو يبقى إلا إذا فعّلت التنظيف.** في اختبارنا بقيت «um» و«you know»، وانقسمت جملة في موضع خاطئ، وغابت المسافة قبل $1,240."
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
-      "h": "836ce706abf2",
-      "t": "**الوضع السحابي يحتاج حسابا، ولا يوجد تطبيق هاتف.** المعالجة السحابية تحدث فقط مع مزود توصله، ويسرد صانع OpenWhispr ميزات API السحابية الشخصية وMCP كمدفوعة. لا توجد تطبيقات هاتف؛ OpenWhispr لـ Mac وWindows وLinux."
+      "h": "1433ded88ff6",
+      "t": "**الوضع السحابي يحتاج إلى حساب.** تقوم بربط مزود بنفسك. يفرض OpenWhispr رسومًا على ميزات واجهة برمجة التطبيقات السحابية الشخصية وميزات MCP الخاصة به."
     },
     "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
       "h": "9d6b7df65988",
@@ -414,12 +418,12 @@
       "t": "OpenWhispr على GitHub"
     },
     "cmp:wispr-flow:gridIntro": {
-      "h": "c9deb42f7f20",
-      "t": "**التطبيقات المجانية الثلاثة كلها تملي على حاسوبك؛ Wispr Flow يملي في سحابته.** ما تتخلى عنه هو تطبيقات الهاتف، وما تكسبه هو إملاء دون اتصال دون مخصص أسبوعي."
+      "h": "58a60c6ba334",
+      "t": "**التطبيقات المجانية الثلاثة كلها تملي على حاسوبك؛ Wispr Flow يملي في سحابته.** على iPhone، جرب OpenWhispr للإملاء دون اتصال بالإنترنت دون مخصص أسبوعي."
     },
     "cmp:wispr-flow:takeaway": {
-      "h": "66b9e97b117c",
-      "t": "**انتقل إلى Handy** إذا أردت إملاء مجانيا دون اتصال بالكامل ولا شيء آخر.\n\n**انتقل إلى Hex** إذا أردت إملاء محليا مع خطوات تنظيف تتحكم بها وكلمات حشو مزالة.\n\n**انتقل إلى OpenWhispr** إذا أردت تنظيفا وترجمة ومساعدا، على نماذج محلية أو مزود توصله.\n\n**من عليه البقاء مع Wispr Flow؟** ابق إذا كانت السحابة مقبولة، وتريد تطبيقات هاتف، والتنسيق المصقول في كل مكان أهم من السعر الشهري. أوقف خيار تدريب النماذج الخاص به في Settings > Data and Privacy إذا لم ترد استخدام إملائك لتحسين نماذجه."
+      "h": "2e41fdf459dc",
+      "t": "**انتقل إلى Handy** إذا أردت إملاء مجانيا دون اتصال بالكامل ولا شيء آخر.\n\n**انتقل إلى Hex** إذا أردت إملاء محليا مع خطوات تنظيف تتحكم بها وكلمات حشو مزالة.\n\n**انتقل إلى OpenWhispr** إذا أردت تنظيفا وترجمة ومساعدا، على نماذج محلية أو مزود توصله.\n\n**من عليه البقاء مع Wispr Flow؟** ابق إذا كنت تملي عبر هاتفك وحاسوبك والتنسيق المصقول يستحق السعر الشهري. للإملاء دون اتصال بالإنترنت على iPhone، جرب OpenWhispr أولاً. أوقف خيار تدريب النماذج الخاص به في Settings > Data and Privacy إذا كنت لا تريد استخدام إملائك لتحسين نماذجه."
     },
     "cmp:wispr-flow:method": {
       "h": "fc2c755e7afb",
@@ -450,8 +454,8 @@
       "t": "يذكر Wispr Flow اختصار Paste last transcript على Mac وWindows. في اختبارنا على Linux، لصق Ctrl+Alt+V نسخة واحدة عند كل ضغطة في Hex. لم نجد اختصارا مكافئا في Handy أو OpenWhispr. انسخ الإملاء من السجل والصقه بنفسك في أي من التطبيقين."
     },
     "cmp:wispr-flow:row:phones.note": {
-      "h": "0a8a56590893",
-      "t": "يعمل Wispr Flow على Mac وWindows وiPhone وAndroid. Hex وHandy وOpenWhispr هي تطبيقات سطح مكتب لـ Mac وWindows وLinux."
+      "h": "fb5b37c5107a",
+      "t": "يعمل Wispr Flow على iPhone وAndroid. يقدم OpenWhispr تطبيقًا لـ iPhone وiPad. يعمل Hex وHandy على Mac وWindows وLinux."
     },
     "cmp:wispr-flow:row:open-source.note": {
       "h": "221a3ca6370f",
@@ -558,12 +562,12 @@
       "t": "هل تعمل التطبيقات المجانية على الهواتف؟"
     },
     "cmp:wispr-flow:qa[4][1]": {
-      "h": "4950190cdbf8",
-      "t": "**لا.** Hex وHandy وOpenWhispr هي تطبيقات سطح مكتب لـ Mac وWindows وLinux. Wispr Flow يعمل أيضا على iPhone وAndroid."
+      "h": "b7bff45a9410",
+      "t": "**يقدم OpenWhispr إملاءً مجانيًا على الجهاز على iPhone وiPad.** Hex وHandy هما تطبيقا سطح مكتب. تغطي نتائجنا إصدارات سطح المكتب."
     },
     "cmp:wispr-flow:qa[4][2]": {
-      "h": "4f3971a8c233",
-      "t": "أسعار Wispr Flow"
+      "h": "0f1e1e9e8992",
+      "t": "OpenWhispr لـ iPhone وiPad"
     },
     "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
       "h": "00f7e70704ae",
