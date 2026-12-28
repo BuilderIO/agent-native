@@ -125,6 +125,30 @@ it("puts one sentence above the good points and Get after the review link", asyn
   }
 }, 60_000);
 
+it.each([
+  ["manus", "openclaw"],
+  ["chatgpt", "open-webui"],
+  ["loom", "clips"],
+  ["google-calendar", "calendar"],
+])(
+  "opens %s’s %s gallery with its workflow and keeps the stills",
+  async (slug, id) => {
+    const app = alternativesGuide(slug)?.apps[id];
+    const clip = app?.review?.clip;
+    assert(clip);
+    const root = await servedPage(slug);
+    const gallery = root
+      .querySelector("#option-" + id + " video")
+      ?.closest("figure");
+    expect(gallery?.querySelector("img")?.getAttribute("src")).toBe(
+      clip.poster,
+    );
+    expect(gallery?.querySelectorAll("[aria-pressed]").length).toBeGreaterThan(
+      1,
+    );
+  },
+);
+
 it("draws an app's icon the same way everywhere on a guide", async () => {
   const root = await servedPage("excel");
   const icons = [
@@ -733,7 +757,12 @@ it("shows a different view below the opening on Loom and Lightroom", async () =>
   const loom = await servedPage("loom");
   expect(
     loom.querySelector("#option-clips figure img")?.getAttribute("src"),
-  ).toContain("clips-cut.webp");
+  ).toContain("clips-timed-comment-clip.webp");
+  expect(
+    loom.querySelector(
+      '#option-clips figure button img[src*="clips-cut.webp"]',
+    ),
+  ).toBeTruthy();
   const lightroom = await servedPage("lightroom");
   const gallery = lightroom.querySelector("#option-darktable figure");
   expect(gallery?.querySelector("img")?.getAttribute("src")).toContain(
