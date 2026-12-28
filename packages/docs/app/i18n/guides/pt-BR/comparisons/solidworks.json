@@ -125,8 +125,8 @@
       "t": "O SolidCraft é uma boa opção para peças que você projeta do zero para impressão 3D. Você pode revisar alterações anteriores no navegador, mas o chat do Agent-Native não conseguiu criar uma peça no nosso teste."
     },
     "alt:solidworks:app:solidcraft.rev.good[0]": {
-      "h": "448b3a79dc33",
-      "t": "**Redimensione uma peça a partir do esboço.** O SolidCraft explica como a alteração de uma dimensão atualiza os recursos que dependem dela."
+      "h": "16227ad1b7d4",
+      "t": "**Mantenha vários tamanhos em um único design.** Dê um clique duplo em uma dimensão do esboço para alterá-la. Verifique o tamanho após reabrir se você já tiver extrudado a peça."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
       "h": "ae291682959c",
@@ -145,8 +145,8 @@
       "t": "**Peças nativas do SOLIDWORKS não abrem.** Você pode importar uma forma STEP, mas os esboços e as relações de posição ficam de fora, e as montagens importadas chegam rígidas até você adicionar juntas."
     },
     "alt:solidworks:app:solidcraft.rev.bad[1]": {
-      "h": "433b384e9dcc",
-      "t": "**Um usuário teve problemas de lentidão e bugs.** Depois de experimentar o SolidCraft, preferiu o FreeCAD."
+      "h": "323e5b8a08eb",
+      "t": "**Verifique o desenho antes de enviá-lo.** As vistas frontal e projetada funcionaram, mas as linhas de dimensão se sobrepuseram e as sugestões automáticas não estavam disponíveis."
     },
     "alt:solidworks:app:solidcraft.rev.bad[2]": {
       "h": "580dbe9db0c6",
@@ -497,60 +497,60 @@
       "t": "**Continue com o SOLIDWORKS se os clientes precisarem de uma montagem editável de volta.** Você também pode alterar um esboço e levar essa alteração para os projetos existentes.\n\n**Experimente o SolidCraft para peças novas que você vai imprimir em 3D.** O PrusaSlicer manteve os dois furos abertos nos nossos arquivos STL e o furo único aberto em um arquivo 3MF separado do aplicativo web. Não imprimimos nenhuma das duas peças.\n\n**Experimente o FreeCAD se quiser modelar uma peça e planejar a usinagem em um único aplicativo desktop gratuito.** Chapa metálica exige o complemento SheetMetal separado e uma dependência em Python."
     },
     "cmp:solidworks:method": {
-      "h": "c4296dd5e750",
-      "t": "Comparamos 21 recursos. Cada um vale um ponto, ou meio ponto quando o suporte é parcial. O acesso ao código-fonte conta em Personalização. Usamos a documentação do fabricante para o SOLIDWORKS Design Standard e não executamos o app. Não incluímos a conversão de esboços em sólidos na tabela de recursos, porque não foi possível testá-la no SOLIDWORKS.\n\nEm um Mac, tentamos criar uma peça com o Codex no Agent-Native 0.2.2439 e no SolidCraft 0.62.0. O chat conseguia ver o design, mas não tinha ferramentas para alterá-lo. Para o SolidCraft, usamos a documentação da versão 0.69.1 sobre recursos, formatos de arquivo compatíveis e diferenças entre as versões para navegador e desktop.\n\nNa nossa verificação repetida no Linux, nem o FreeCAD 26.3.0 nem o SolidCraft 0.73.0 abriram qualquer uma das 10 peças SLDPRT verificadas. Os dois abriram o arquivo STEP de controle. Testamos apenas a abertura, com importadores integrados e sem plugins.\n\nO FreeCAD mostrou no Mac os nomes das peças da mão robótica. As duas peças STEP que perderam as cores foram editadas no Linux.\n\nUm agente de IA trabalhou na própria janela do FreeCAD 26.3.0 no Linux (Debian 13), e nove verificações funcionaram. Ele criou e redimensionou um suporte, modelou uma rosca, moveu e separou pinos, verificou uma sobreposição, criou um desenho, alterou espessuras, simulou cortes e fez uma análise de tensão. Avisos de malha limitam o que a análise pode nos dizer. O SheetMetal recebeu crédito parcial porque o complemento e uma dependência precisaram ser instalados manualmente. A abertura de uma peça do SOLIDWORKS falhou.\n\nUm script dentro do FreeCAD no Linux editou arquivos, salvou cópias FCStd e as reabriu no FreeCAD. Também leu os arquivos STEP exportados. **17 de 20 arquivos passaram nas verificações de geometria.** O agente repetiu parte dos testes na própria janela do app, reabrindo as cópias FCStd no FreeCAD. **11 de 12 passaram.** Um motor importado tinha um componente inválido, e dois arquivos nativos do FreeCAD não conseguiram reconstruir após edições feitas por script. O suporte do motor também falhou quando o agente repetiu o teste na janela. O outro arquivo também falhou durante a migração, antes de qualquer edição. O conjunto incluía STEP, FCStd, IGES, STL, 3MF e DXF. As verificações de IGES avaliaram apenas superfícies. Para STL e 3MF, o agente moveu malhas na janela e verificou sua geometria com um script. Essas verificações cobriram 14 linhas de recursos do FreeCAD. Separadamente, uma macro no FreeCAD 26.3.0 para Mac exportou uma caixa vermelha e um cilindro azul como um arquivo GLB. Ambos mantiveram suas cores no Pré-Visualização (Preview). Não testamos texturas. Para importação OBJ, IA, renderização, lofts, varreduras e espessamento de superfícies, usamos a documentação.\n\nO SOLIDWORKS é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera. Verificamos as cópias salvas no próprio FreeCAD. Essas verificações não mostram se o SOLIDWORKS preservaria as edições.\n\nA maioria das avaliações do FreeCAD na loja de apps para Linux que contabilizamos foi positiva. A maioria dos comentários no Hacker News foi negativa. Última atualização: dezembro de 2026."
+      "h": "5f9ad01c782c",
+      "t": "Comparamos 21 recursos. Cada um vale um ponto, ou meio ponto quando o suporte é parcial. O acesso ao código-fonte conta em Personalização. Usamos a documentação do fabricante para o SOLIDWORKS Design Standard e não executamos o app. Não incluímos a conversão de esboços em sólidos na tabela de recursos, porque não foi possível testá-la no SOLIDWORKS.\n\nEm um Mac, tentamos criar uma peça com o Codex no Agent-Native 0.2.2439 e no SolidCraft 0.62.0. O chat conseguia ver o design, mas não tinha ferramentas para alterá-lo. Usamos a documentação da versão 0.69.1 do SolidCraft para verificar as diferenças entre as edições.\n\nEm um Mac no SolidCraft 0.62.0, a edição web instalada pelo Agent-Native, demos um clique duplo em uma dimensão do esboço e a alteramos para 80 mm. Posicionamos as vistas frontal e projetada com o cursor. Em uma verificação separada, uma alteração de 80 para 60 mm após a extrusão não persistiu quando reabrimos a peça. Usamos os comandos do SolidCraft para juntas de montagem, verificação de sobreposição, tamanhos de peças, padrões, espelhamento, loft, varredura, padrão plano, espessamento de superfície e exportações em OBJ, 3MF e IGES. Abrimos os resultados no app.\n\nNa nossa verificação repetida no Linux, nem o FreeCAD 26.3.0 nem o SolidCraft 0.73.0 abriram qualquer uma das 10 peças SLDPRT verificadas. Os dois abriram o arquivo STEP de controle. Testamos apenas a abertura, com importadores integrados e sem plugins.\n\nO FreeCAD mostrou no Mac os nomes das peças da mão robótica. As duas peças STEP que perderam as cores foram editadas no Linux.\n\nUm agente de IA trabalhou na própria janela do FreeCAD 26.3.0 no Linux (Debian 13), e nove verificações funcionaram. Ele criou e redimensionou um suporte, modelou uma rosca, moveu e separou pinos, verificou uma sobreposição, criou um desenho, alterou espessuras, simulou cortes e fez uma análise de tensão. Avisos de malha limitam o que a análise pode nos dizer. O SheetMetal recebeu crédito parcial porque o complemento e uma dependência precisaram ser instalados manualmente. A abertura de uma peça do SOLIDWORKS falhou.\n\nUm script dentro do FreeCAD no Linux editou arquivos, salvou cópias FCStd e as reabriu no FreeCAD. Também leu os arquivos STEP exportados. **17 de 20 arquivos passaram nas verificações de geometria.** O agente repetiu parte dos testes na própria janela do app, reabrindo as cópias FCStd no FreeCAD. **11 de 12 passaram.** Um motor importado tinha um componente inválido, e dois arquivos nativos do FreeCAD não conseguiram reconstruir após edições feitas por script. O suporte do motor também falhou quando o agente repetiu o teste na janela. O outro arquivo também falhou durante a migração, antes de qualquer edição. O conjunto incluía STEP, FCStd, IGES, STL, 3MF e DXF. As verificações de IGES avaliaram apenas superfícies. Para STL e 3MF, o agente moveu malhas na janela e verificou sua geometria com um script. Essas verificações cobriram 14 linhas de recursos do FreeCAD. Separadamente, uma macro no FreeCAD 26.3.0 para Mac exportou uma caixa vermelha e um cilindro azul como um arquivo GLB. Ambos mantiveram suas cores no Pré-Visualização (Preview). Não testamos texturas. Para o FreeCAD, usamos a documentação para importação OBJ, IA, renderização, lofts, varreduras e espessamento de superfícies.\n\nO SOLIDWORKS é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera. Verificamos as cópias salvas no próprio FreeCAD. Essas verificações não mostram se o SOLIDWORKS preservaria as edições.\n\nA maioria das avaliações do FreeCAD na loja de apps para Linux que contabilizamos foi positiva. A maioria dos comentários no Hacker News foi negativa. Última atualização: dezembro de 2026."
     },
     "cmp:solidworks:row:constrained-sketches.note": {
-      "h": "49fa048901fd",
-      "t": "No FreeCAD no Linux, alterar a largura do esboço reconstruiu a peça."
+      "h": "713ec1fddbe8",
+      "t": "No SolidCraft, dê um clique duplo em uma dimensão do esboço para alterá-la. Nosso esboço aceitou 80 mm. Um redimensionamento posterior após a extrusão não se manteve ao reabrir a peça em uma verificação separada. No FreeCAD no Linux, alterar a largura do esboço reconstruiu a peça."
     },
     "cmp:solidworks:row:solidworks-files.note": {
       "h": "b6b69d7fb67a",
       "t": "Nenhum dos apps abriu nossas peças nativas. O SolidCraft também não aceita montagens SLDASM, e não as testamos no FreeCAD. Peça um arquivo STEP."
     },
     "cmp:solidworks:row:assembly-motion.note": {
-      "h": "10800cca503f",
-      "t": "O SOLIDWORKS chama as conexões de relações de posicionamento. O guia de montagem do SolidCraft explica como usar juntas para controlar o movimento das peças. No FreeCAD no Linux, deslizamos pinos por um suporte."
+      "h": "6227633eb395",
+      "t": "O SOLIDWORKS chama as conexões de relações de posicionamento. Usamos os comandos do SolidCraft para unir peças em uma montagem. No FreeCAD no Linux, deslizamos pinos por um suporte."
     },
     "cmp:solidworks:row:dimensioned-drawings.note": {
-      "h": "6df5e09e9115",
-      "t": "A documentação do SolidCraft descreve folhas de desenho com várias vistas e dimensões. O FreeCAD no Linux exportou um PDF dimensionado. Nosso rascunho ainda precisava de indicações dos furos e da profundidade do rebaixo."
+      "h": "99c8fd7563d0",
+      "t": "O SolidCraft posicionou as vistas frontal e projetada. As dimensões do modelo foram importadas, mas as linhas se sobrepuseram e as sugestões automáticas não estavam disponíveis. O FreeCAD no Linux exportou um PDF dimensionado que ainda precisava de indicações dos furos e da profundidade do rebaixo."
     },
     "cmp:solidworks:row:step-files.note": {
-      "h": "0e240ee35227",
-      "t": "O guia de arquivos do SolidCraft lista importação e exportação STEP. Os esboços e as relações de posicionamento originais não são incluídos. No FreeCAD no Linux, conseguimos arredondar bordas de sólidos importados, embora algumas cores tenham mudado."
+      "h": "bc82eba1ef50",
+      "t": "O SolidCraft abriu nosso arquivo STEP. Os esboços e as relações de posicionamento originais não são incluídos. No FreeCAD no Linux, conseguimos arredondar bordas de sólidos importados, embora algumas cores tenham mudado."
     },
     "cmp:solidworks:row:configurations.note": {
-      "h": "6e6dbd62b0f3",
-      "t": "No FreeCAD no Linux, alteramos as espessuras mudando a célula da planilha usada pela peça. O FreeCAD também oferece tabelas de configuração, conforme a documentação."
+      "h": "9c3f456d0af6",
+      "t": "O SolidCraft manteve vários tamanhos em um único design. No FreeCAD no Linux, alteramos as espessuras mudando a célula da planilha usada pela peça."
     },
     "cmp:solidworks:row:interference.note": {
-      "h": "1cf78c4e772f",
-      "t": "A documentação do SolidCraft descreve verificações de interferência entre peças sólidas; o guia STEP informa que essas verificações ignoram superfícies abertas. No FreeCAD no Linux, a ferramenta Intersection mostrou onde duas peças selecionadas se sobrepunham."
+      "h": "84ecb5d60337",
+      "t": "O SolidCraft encontrou a sobreposição entre dois sólidos. Seu guia STEP informa que a verificação ignora superfícies abertas. A ferramenta Intersection do FreeCAD mostrou a sobreposição no Linux."
     },
     "cmp:solidworks:row:threads.note": {
-      "h": "578be9ee0162",
-      "t": "No FreeCAD no Linux, selecionar Threaded e Model Thread adicionou a espiral à geometria."
+      "h": "7b7d3722bfd3",
+      "t": "Adicionamos um furo roscado M5 no SolidCraft. No FreeCAD no Linux, selecionar Threaded e Model Thread adicionou a espiral à geometria."
     },
     "cmp:solidworks:row:flat-pattern.note": {
-      "h": "1615a5828eff",
-      "t": "As ferramentas de chapa metálica do FreeCAD são um complemento gratuito chamado SheetMetal. No Linux, tivemos que instalá-lo separadamente."
+      "h": "91a8b0c89031",
+      "t": "Desdobramos uma peça de chapa metálica no SolidCraft. O FreeCAD precisou do complemento separado SheetMetal no Linux."
     },
     "cmp:solidworks:row:exploded-views.note": {
       "h": "a956eecde638",
       "t": "A vista explodida salva no FreeCAD no Linux nos permitiu retirar os pinos juntos depois de reabrir a montagem com as peças de origem abertas."
     },
     "cmp:solidworks:row:lofts-and-sweeps.note": {
-      "h": "78389cc8f7da",
-      "t": "Faça a transição entre contornos ou estenda um contorno ao longo de um caminho."
+      "h": "c9df9f8a25fc",
+      "t": "O SolidCraft uniu contornos com um loft e estendeu um perfil ao longo de um caminho com uma varredura."
     },
     "cmp:solidworks:row:thickening.note": {
-      "h": "d5a58351a2a7",
-      "t": "Adicione espessura a uma superfície para transformá-la em um sólido."
+      "h": "1da5e3404b51",
+      "t": "O SolidCraft transformou uma superfície em um sólido adicionando espessura."
     },
     "cmp:solidworks:row:iges-files.note": {
-      "h": "420203f35559",
-      "t": "Os dois arquivos IGES que testamos foram importados para o FreeCAD no Linux como faces. Foi possível mover essas superfícies e salvá-las, mas elas não se transformaram em peças sólidas."
+      "h": "0cc3fc249020",
+      "t": "O SolidCraft reabriu sua exportação em IGES. O FreeCAD no Linux abriu os nossos dois arquivos IGES como faces. Eles continuaram editáveis após salvar, mas não se transformaram em sólidos."
     },
     "cmp:solidworks:row:product-renders.note": {
       "h": "118c52b95757",
@@ -729,8 +729,8 @@
       "t": "Posso criar um padrão plano de chapa metálica de graça?"
     },
     "cmp:solidworks:qa[3][1]": {
-      "h": "e6e108cd62e1",
-      "t": "Sim. Exportamos um DXF no FreeCAD no Linux depois de instalar manualmente o SheetMetal. O guia do SolidCraft também explica como desdobrar uma peça e exportar um DXF. Não verificamos as dobras em uma peça física."
+      "h": "f24c507d5508",
+      "t": "Sim. Exportamos um DXF no FreeCAD no Linux depois de instalar manualmente o SheetMetal. Criamos um padrão plano no SolidCraft. Seu guia explica como exportá-lo como DXF. Não verificamos as dobras em uma peça física."
     },
     "cmp:solidworks:qa[3][2]": {
       "h": "20e1d0e65577",
@@ -777,8 +777,8 @@
       "t": "para abrir peças do SOLIDWORKS no navegador; o plano gratuito é para uso não comercial e os documentos são públicos"
     },
     "cmp:solidworks:row:mesh-files.note": {
-      "h": "9c46e7c3d63c",
-      "t": "A exportação GLB do SolidCraft pode parar em peças transparentes e texturas de imagem. No FreeCAD para Linux movemos malhas STL e uma malha 3MF."
+      "h": "81256e9100b3",
+      "t": "O SolidCraft reabriu suas exportações em OBJ e 3MF. Não verificamos GLB nessa edição. O SolidCraft alerta que peças transparentes e texturas de imagem podem interromper a exportação em GLB. No FreeCAD no Linux, movemos malhas STL e uma malha 3MF."
     },
     "cmp:solidworks:row:stress-analysis.note": {
       "h": "b363c60f22f3",
@@ -787,6 +787,10 @@
     "cmp:solidworks:row:hole-tables.note": {
       "h": "ed34dcc7d575",
       "t": "O FreeCAD precisa de um complemento. Executamos o localizador do HoleTool a partir de um script. As posições e os diâmetros estavam corretos, mas ele marcou furos simples como roscados, informou a profundidade incorreta para um furo e deixou o desenho sem identificadores de furo."
+    },
+    "cmp:solidworks:row:patterns-mirrors.note": {
+      "h": "08c000558fd6",
+      "t": "No SolidCraft, criamos padrões retangulares e circulares e usamos o Mirror."
     }
   }
 }
