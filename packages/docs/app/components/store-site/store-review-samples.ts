@@ -365,7 +365,7 @@ const feedback: Partial<Record<string, string>> = {
   openpencil:
     "OpenPencil covers everyday Figma work for some designers, but sketching can feel sluggish.",
   lightcraft:
-    "The color controls feel familiar to Lightroom users. Masking draws criticism.",
+    "Lightroom users say the color controls feel familiar. Masking draws criticism.",
   comfyui:
     "Users like reusing workflows. Some find it hard to choose a model their computer can run.",
   squoosh:
@@ -377,8 +377,8 @@ const feedback: Partial<Record<string, string>> = {
   compositor:
     "Early reviews praise quick responses to feature requests. Compatibility reports flag trouble launching on macOS 15.",
   "code-server":
-    "Working in a browser makes coding practical on a modest tablet. Some proprietary extensions are hard to use there.",
-  zed: "Search and replace across files is a strength, though TypeScript checks can be slow.",
+    "Users like coding in a browser on a modest tablet. Some proprietary extensions are hard to use there.",
+  zed: "Users like searching and replacing text across files, though TypeScript checks can be slow.",
   ghostty:
     "Users like the uncluttered terminal. Linux reports include crashes.",
   opencode:
@@ -386,25 +386,25 @@ const feedback: Partial<Record<string, string>> = {
   openclaw:
     "People use it for daily planning, but model costs can add up quickly. The Agent-Native edition disables WhatsApp.",
   musescore:
-    "Hearing notes as you write helps with composing. Having to fill each bar exactly can get in the way of trying ideas.",
+    "Composers like hearing notes as they write. Having to fill each bar exactly can get in the way of trying ideas.",
   hyperframes:
-    "A first draft of a demo can save time. Editing the timeline can feel slow on Linux.",
+    "Users like getting a first draft of a demo quickly. Editing the timeline can feel slow on Linux.",
   kdenlive:
-    "Editors like the color controls and subtitle tools. Some report crashes or choppy previews after adding effects.",
+    "Editors like having more tools than iMovie offers. Some report choppy previews after adding effects.",
   filmcraft:
-    "The layout feels familiar if you’ve used Premiere. Basic edits went smoothly, but reconnecting missing footage can fail.",
+    "Premiere users say the layout feels familiar. Some editors had trouble reconnecting missing footage.",
   effectcraft:
     "Support for older Macs is a draw. Video memory use can climb as each frame renders.",
   appflowy:
-    "Project lists make planning easy. On Linux, an AppFlowy update has caused the app to stop working.",
+    "Users like planning projects in lists. Some people couldn't open the app after an update. Keep copies of anything important.",
   wordcraft:
     "Reports on stability are mixed. Changing a heading on a Mac has triggered a crash.",
   gridcraft:
-    "Everyday sheets feel responsive, though selecting cells in a large workbook can lag.",
+    "Users say everyday sheets feel responsive, though selecting cells in a large workbook can lag.",
   stackedit:
     "Writers like the simple Markdown editor and live preview. Editing on a phone can be unreliable.",
   dbeaver:
-    "Connecting different databases and local files is a strength. Finding data in the crowded sidebar can take too many clicks.",
+    "Users like connecting to different databases and local files. Finding data in the crowded sidebar can take too many clicks.",
   posthog:
     "Users like building dashboards by asking questions. Queries can be slow.",
   zen: "The sidebar and workspaces appeal to people switching from Arc. High memory use and slowdowns also come up.",
@@ -473,17 +473,17 @@ const userNotes: Partial<Record<string, string>> = {
   audacity:
     "People like how quickly they can trim a recording, but some have lost recordings.",
   univer:
-    "The spreadsheet engine is powerful, but the documentation can be hard to follow.",
+    "Users say the spreadsheet engine is powerful, but the documentation can be hard to follow.",
   deckcraft:
-    "DeckCraft runs on modest laptops. A concern for presenters is that private notes can appear on the shared screen.",
+    "Users say DeckCraft runs well on modest laptops. A concern for presenters is that private notes can appear on the shared screen.",
   openslide:
-    "Exported slides look good, but tables can be hard to edit in PowerPoint.",
+    "Users like how exported slides look, but tables can be hard to edit in PowerPoint.",
   pdfcraft:
     "Users like replacing an Acrobat subscription. Complaints include blurry text and trouble printing.",
   drawdb:
     "SQLite imports can bring over tables but leave out views. Large diagrams can also be hard to navigate.",
   mailcraft:
-    "Desktop connections can work, but an employer’s Microsoft 365 policy can block sign-in.",
+    "Workplace policies can block Microsoft 365 sign-in. Most reports come from people who ran into problems, so they don’t tell us how often this happens.",
 };
 
 function reviewNote({ id, name }: AppGuide): ReviewSample["note"] {

@@ -1184,9 +1184,12 @@ credit(
   "/store-preview/guides/photocraft/photocraft-paint-strokes.webp",
 );
 credit(
-  works.photosynthesis,
+  {
+    text: "Cosmic Cliffs · NASA, ESA, CSA, STScI",
+    href: "https://science.nasa.gov/asset/webb/cosmic-cliffs-in-the-carina-nebula-nircam-image/",
+  },
   "/store-preview/guides/google-chrome/brave-shields.webp",
-  "/store-preview/guides/google-chrome/brave-shields.webp?v=9713ec673f",
+  "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
 );
 credit(
   {

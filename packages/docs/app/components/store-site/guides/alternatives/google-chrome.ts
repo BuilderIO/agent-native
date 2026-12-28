@@ -131,8 +131,8 @@ export const googleChromeAlternatives: AlternativesGuide = {
       bad: "**Brave has its own sync.** If you want your tabs on your phone, you’ll need Brave there too. One person also reports seeing more checks that they’re human.",
       slides: [
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=9713ec673f",
-          alt: "Brave Shields is on for Wikipedia’s photosynthesis article and shows zero items blocked.",
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
+          alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
           width: 1280,
           height: 800,
         },

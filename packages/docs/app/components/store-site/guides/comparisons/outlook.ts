@@ -215,7 +215,7 @@ export const outlook: GuideData = {
     {
       name: "MailCraft",
       love: "**Another way to reach a mailbox** when Outlook won’t connect.",
-      miss: "**Signing in at work.** An employer’s Microsoft 365 policy can block third-party apps.\n\nMost reports come from MailCraft’s issue tracker. They show what can go wrong, not how often.",
+      miss: "**Signing in at work.** An employer’s Microsoft 365 policy can block third-party apps.\n\nMost reports come from people who ran into problems and posted on MailCraft’s issue tracker. They show what can go wrong, not how often.",
       quotes: [
         {
           text: "This morning, Outlook was stuck on “Trying to connect,” while MailCraft connected and worked without any issues. One feature preventing us from switching is the lack of support for the KnowBe4 Phish Alert Button (PAB).",

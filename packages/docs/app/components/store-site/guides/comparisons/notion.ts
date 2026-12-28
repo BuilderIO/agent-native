@@ -332,7 +332,7 @@ export const notion: GuideData = {
     {
       name: "AppFlowy",
       love: "**Organizing projects** with plans and to-do lists.",
-      miss: "**Reliable updates.** A Linux report describes the app breaking after an upgrade.",
+      miss: "**Reliable updates.** Some people couldn't open the app after an update. Keep copies of anything important.",
       quotes: [
         {
           text: "Good for making plans, todo lists, orginize project and so on.",

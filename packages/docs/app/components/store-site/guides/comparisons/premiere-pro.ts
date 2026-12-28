@@ -228,7 +228,7 @@ export const premierePro: GuideData = {
     },
     {
       name: "Kdenlive",
-      love: "**Room to grow beyond iMovie** without a steep learning curve.",
+      love: "**More room to grow than in iMovie**, with a gentler learning curve than Resolve.",
       miss: "Some editors report **stuttering when they scrub through effects** or trouble finding their way around the timeline.",
       quotes: [
         {
