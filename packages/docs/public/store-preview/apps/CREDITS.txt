@@ -3594,3 +3594,7 @@ guides/drawdb/drawdb-type-or-click.webp
 guides/memos/memos-look-after-memos.mp4
 guides/memos/memos-look-after-memos.webp
   Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo; its detail opens from the timestamp on this own server.
+
+guides/photocraft/photocraft-cutouts.mp4
+guides/photocraft/photocraft-cutouts.webp
+  PhotoCraft web 0.21.0 on loopback with a synthetic black rectangle shape standing in for the owl; Object Selection and a layer mask cut it out. Captured frame by frame and sped up.

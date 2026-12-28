@@ -2,6 +2,7 @@ import {
   clipSlide,
   photocraftBrightness,
   photocraftBrushStrokes,
+  photocraftCutouts,
 } from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { posterWindows } from "../photocraft-poster";
@@ -210,6 +211,7 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
+      clip: photocraftCutouts,
       credit: [...creditParts([works.owl])],
     },
     {

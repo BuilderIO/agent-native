@@ -747,6 +747,10 @@
     "rev:photocraft:story:brush-strokes.clip.alt": {
       "h": "be818efaafa0",
       "t": "L’éditeur web PhotoCraft sur un canevas blanc vierge avec l’outil Pinceau sélectionné où glisser sur le canevas peint une courbe en S noire lisse et met à jour l’histogramme, puis annuler vide le canevas jusqu’au blanc"
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "14b2225b4fec",
+      "t": "L’éditeur web PhotoCraft en boucle locale avec une forme de rectangle noir synthétique où glisser un cadre Object Selection et ajouter un masque de calque masque tout ce qui est hors du détourage sur transparence en damier, puis annuler restaure le rectangle sur blanc"
     }
   }
 }
