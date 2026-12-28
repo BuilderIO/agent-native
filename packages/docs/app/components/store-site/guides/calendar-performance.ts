@@ -72,6 +72,9 @@ export const calendarTrial: Trial = {
 const googleCalendarSummary =
   "**Agent-Native Calendar found five events in about a third of the time Google Calendar needed.** Agent-Native Calendar ran locally. Google Calendar’s times include the internet connection.";
 
+const calendarPairGradeNote =
+  "Google Calendar ran online and Agent-Native Calendar ran locally on the same Mac. We didn’t test the hosted edition of Agent-Native Calendar.";
+
 export const googleCalendarTrial: Trial = {
   fullGroup: true,
   graded: true,
@@ -83,10 +86,8 @@ export const googleCalendarTrial: Trial = {
   method:
     "We took turns going first on one Mac with the same 5,000 made-up events already loaded. We opened a fresh page and waited for the whole month to appear. We added the waits for five moves from June through October 2027 and, separately, five searches for known events. We left out the gaps between actions. We tested the local version of Agent-Native Calendar, so these results don’t tell you how fast its hosted version is.\n\nWe didn’t time imports. Google Calendar imported no events from a single file of 5,000 events in two attempts. A file of 1,000 worked. We loaded the full set in 20 files of 250 events each.",
   gradeNotes: {
-    "Agent-Native Calendar":
-      "This grade compares a local copy of Agent-Native Calendar with Google Calendar online, on the same Mac. It doesn’t cover the hosted edition.",
-    "Google Calendar":
-      "Google Calendar ran online. We compared it with a local copy of Agent-Native Calendar on the same Mac.",
+    "Agent-Native Calendar": calendarPairGradeNote,
+    "Google Calendar": calendarPairGradeNote,
   },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/google-calendar/README.md",

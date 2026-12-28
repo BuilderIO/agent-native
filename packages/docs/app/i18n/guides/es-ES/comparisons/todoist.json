@@ -701,8 +701,8 @@
       "t": "Importar, abrir y completar tareas en línea"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "8ccf51be605d",
-      "t": "Todoist tardó casi el triple que Vikunja en importar 300 tareas, pero necesitó alrededor de un tercio del tiempo para pasar de abrir el navegador a tener una tarea abierta."
+      "h": "e52ccf784fc4",
+      "t": "Vikunja importó la lista de tareas en aproximadamente un tercio del tiempo que necesitó Todoist. Abrir el navegador y una tarea llevó unas tres veces más tiempo."
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",

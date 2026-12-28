@@ -729,12 +729,12 @@
       "t": "Le 27 décembre 2026, nous avons utilisé les deux applications web dans Chrome 159.0.8154.113 sur un Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 27.2). Les deux tableaux contenaient les mêmes 1,600 notes autocollantes, avec le même texte, les mêmes tailles et les mêmes positions. Après un entraînement, nous avons fait trois manches, en alternant l'application qui commençait, et nous avons retenu le temps médian. Le premier dixième de seconde de retard sur l'application la plus rapide ne coûte aucun point. Nous avons chronométré depuis l'appui sur la touche, le clic ou le dépôt jusqu'au dernier changement visible sur le tableau. Une tâche ne compte pour la note que si au moins une application met une seconde ou plus. Miro conserve les tableaux sur ses serveurs, donc ses durées incluent notre connexion internet. Nous avons utilisé son offre gratuite. Excalidraw conservait le dessin dans le navigateur. Les deux avaient déjà été ouverts dans ce navigateur, donc une première visite peut prendre plus de temps. Pour le temps d'ouverture de Miro, nous avons exclu son assistant IA, qui a affiché une ancienne suggestion pendant quelques secondes supplémentaires. En le comptant, Miro prendrait près de six secondes et obtiendrait quand même un D. Les photos étaient des JPEG générés par ordinateur, d'environ 1.5 MB chacune. Nous avons chronométré jusqu'à ce que les dix photos soient sur le tableau, sans vérifier quand Miro avait terminé leur téléversement. Nous n'avons pas chronométré le dessin à main levée ni le travail collaboratif."
     },
     "cmp:miro:trial.gn[Miro]": {
-      "h": "cb7b174819e4",
-      "t": "Cette note compare l'offre gratuite de Miro à Excalidraw sur un tableau de 1,600 notes."
+      "h": "8eb2d3a24d3f",
+      "t": "Excalidraw a rouvert un tableau enregistré dans le navigateur. Miro a chargé le sien par Internet. Le temps d’attente peut donc varier selon votre connexion."
     },
     "cmp:miro:trial.gn[Excalidraw]": {
-      "h": "56925c75be4d",
-      "t": "Cette note compare Excalidraw uniquement à Miro sur un tableau de 1,600 notes."
+      "h": "8eb2d3a24d3f",
+      "t": "Excalidraw a rouvert un tableau enregistré dans le navigateur. Miro a chargé le sien par Internet. Le temps d’attente peut donc varier selon votre connexion."
     }
   }
 }

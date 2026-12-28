@@ -545,16 +545,16 @@
       "t": "我们在一台 Mac 上轮流先使用其中一款应用，两款应用中都已预先加载了相同的 5,000 条虚构事件。我们打开一个全新页面，并等待整个月份显示出来。我们分别统计了从 2027 年 6 月到 10 月五次月份切换的等待时间，以及五次已知事件搜索的等待时间。我们不计操作之间的间隔时间。我们测试的是 Agent-Native Calendar 的本地版本，因此这些结果不能说明其托管版本的运行速度。\n\n我们没有对导入时间计时。Google Calendar 在两次尝试中，都未能从单个包含 5,000 条事件的文件中导入任何事件。而包含 1,000 条事件的文件则可以导入。我们将完整的数据集拆分为 20 个文件，每个文件包含 250 条事件，然后进行加载。"
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "8a6920d5e61c",
-      "t": "Google Calendar 在线运行。我们在同一台 Mac 上，将它与 Agent-Native Calendar 的本地副本进行了对比。"
+      "h": "73a623512358",
+      "t": "在同一台 Mac 上，Google Calendar 在线运行，Agent-Native Calendar 在本地运行。我们没有测试 Agent-Native Calendar 的托管版。"
     },
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "每项任务三轮 · 2026年12月27日"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "9dac0b175802",
-      "t": "该评分在同一台 Mac 上比较 Agent-Native Calendar 的本地副本和在线的 Google Calendar，不涵盖托管版本。"
+      "h": "73a623512358",
+      "t": "在同一台 Mac 上，Google Calendar 在线运行，Agent-Native Calendar 在本地运行。我们没有测试 Agent-Native Calendar 的托管版。"
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",

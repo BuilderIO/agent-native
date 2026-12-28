@@ -701,8 +701,8 @@
       "t": "Importar, abrir e concluir tarefas on-line"
     },
     "cmp:todoist:trial.gn[Todoist]": {
-      "h": "8ccf51be605d",
-      "t": "O Todoist levou quase três vezes o tempo do Vikunja para importar 300 tarefas, mas precisou de cerca de um terço do tempo para ir da abertura do navegador até uma tarefa aberta."
+      "h": "e52ccf784fc4",
+      "t": "O Vikunja importou a lista de tarefas em cerca de um terço do tempo que o Todoist precisou. Abrir o navegador e uma tarefa levou cerca de três vezes mais tempo."
     },
     "cmp:todoist:add[0].metric": {
       "h": "e2733f35ff00",

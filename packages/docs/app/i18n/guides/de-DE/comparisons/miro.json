@@ -729,12 +729,12 @@
       "t": "Am 27. Dezember 2026 verwendeten wir beide Web-Apps in Chrome 159.0.8154.113 auf einem Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 27.2). Beide Boards enthielten dieselben 1.600 Haftnotizen mit denselben Texten, Größen und Positionen. Nach einer Übungsphase führten wir drei Durchgänge durch, wobei wir abwechselnd die Reihenfolge tauschten und die mittlere Zeit verwendeten. Die erste Zehntelsekunde Rückstand gegenüber der schnelleren Anwendung kostet keine Punkte. Wir maßen die Zeit vom Tastendruck, Klick oder Loslassen bis zur letzten sichtbaren Änderung auf dem Board. Eine Aufgabe zählt nur für die Bewertung, wenn mindestens eine Anwendung eine Sekunde oder länger braucht. Miro speichert Boards auf seinen Servern, daher enthalten seine Zeiten auch unsere Internetverbindung. Wir verwendeten seinen kostenlosen Tarif. Excalidraw speicherte die Zeichnung im Browser. Beide Anwendungen waren zuvor in diesem Browser geöffnet gewesen, sodass ein erster Besuch länger dauern kann. Für die Öffnungszeit von Miro haben wir seinen KI-Assistenten ausgeklammert, der noch einige Sekunden lang einen alten Vorschlag anzeigte. Würden wir ihn mitzählen, bräuchte Miro knapp sechs Sekunden und würde trotzdem die Note D erhalten. Die Fotos waren computergenerierte JPEGs von jeweils etwa 1,5 MB. Wir stoppten die Zeit, sobald alle zehn auf dem Board waren, und prüften nicht, wann Miro den Upload abgeschlossen hatte. Manuelles Zeichnen und gemeinsames Arbeiten haben wir nicht gestoppt."
     },
     "cmp:miro:trial.gn[Miro]": {
-      "h": "cb7b174819e4",
-      "t": "Diese Bewertung vergleicht den kostenlosen Tarif von Miro mit Excalidraw auf einem Board mit 1.600 Notizen."
+      "h": "8eb2d3a24d3f",
+      "t": "Excalidraw öffnete ein im Browser gespeichertes Board erneut. Miro lud sein Board über das Internet, daher kann die Wartezeit von Ihrer Verbindung abhängen."
     },
     "cmp:miro:trial.gn[Excalidraw]": {
-      "h": "56925c75be4d",
-      "t": "Diese Bewertung vergleicht Excalidraw nur mit Miro auf einem Board mit 1.600 Notizen."
+      "h": "8eb2d3a24d3f",
+      "t": "Excalidraw öffnete ein im Browser gespeichertes Board erneut. Miro lud sein Board über das Internet, daher kann die Wartezeit von Ihrer Verbindung abhängen."
     }
   }
 }

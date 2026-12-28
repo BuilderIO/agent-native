@@ -105,8 +105,8 @@
       "t": "**DataGrip fue más rápido para explorar, DBeaver para exportar.** DataGrip mostró antes un resultado grande de PostgreSQL. DBeaver terminó antes la exportación grande a CSV."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "91ca8c1be0cc",
-      "t": "Abrimos 10 archivos SQL publicados en DBeaver Community 26.3.1 en Linux y revisamos las pestañas del editor y el registro de apertura de archivos.\n\nEn un Mac, DBeaver 26.3.1 importó dos conexiones de archivos de proyecto de DataGrip que creamos a mano."
+      "h": "c8f514d440e5",
+      "t": "Abrimos 10 archivos SQL publicados en DBeaver Community 26.3.1 en Linux y revisamos las pestañas del editor y el registro de apertura de archivos.\n\nEn un Mac, DBeaver 26.3.1 importó dos conexiones de archivos de proyecto de DataGrip que creamos a mano.\n\nCambiamos el nombre de una columna en DBeaver Community 26.3.1 con dos scripts guardados conectados a SQLite. La vista previa solo mostró la sentencia ALTER TABLE. Ninguno de los dos scripts resaltó el nombre anterior."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -881,8 +881,8 @@
       "t": "No mostró las consultas afectadas"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "d24c4aa963f8",
-      "t": "**Busca tú mismo el nombre antiguo en el SQL guardado.** Cambiamos el nombre de una columna en DBeaver Community 26.3.1 con SQLite y dos scripts guardados y conectados. La vista previa mostró solo la sentencia ALTER TABLE, ningún script marcó el nombre antiguo y el error apareció solo al ejecutar cada consulta."
+      "h": "fa2b0086d15e",
+      "t": "**Busca el nombre anterior en el código SQL guardado.** DBeaver mostró una vista previa del cambio de columna, pero no indicó qué consultas dejarían de funcionar. El error solo apareció al ejecutarlas."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

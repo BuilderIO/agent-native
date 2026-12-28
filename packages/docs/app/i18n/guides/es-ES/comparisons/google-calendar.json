@@ -545,16 +545,16 @@
       "t": "Nos turnamos para ir primero en un mismo Mac con los mismos 5,000 eventos inventados ya cargados. Abrimos una página nueva y esperamos a que apareciera el mes completo. Sumamos las esperas de cinco movimientos de junio a octubre de 2027 y, por separado, cinco búsquedas de eventos conocidos. Excluimos las pausas entre acciones. Probamos la versión local de Agent-Native Calendar, así que estos resultados no indican la velocidad de su versión alojada.\n\nNo cronometramos las importaciones. Google Calendar no importó eventos desde un único archivo de 5,000 eventos en dos intentos. Un archivo de 1,000 sí funcionó. Cargamos el conjunto completo en 20 archivos de 250 eventos cada uno."
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "8a6920d5e61c",
-      "t": "Google Calendar funcionaba en línea. Lo comparamos con una copia local de Agent-Native Calendar en el mismo Mac."
+      "h": "73a623512358",
+      "t": "En el mismo Mac, Google Calendar funcionó en línea y Agent-Native Calendar en local. No probamos la versión alojada de Agent-Native Calendar."
     },
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "Tres rondas por tarea · 27 de diciembre de 2026"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "9dac0b175802",
-      "t": "Esta nota compara una copia local de Agent-Native Calendar con Google Calendar en línea, en el mismo Mac. No cubre la edición alojada."
+      "h": "73a623512358",
+      "t": "En el mismo Mac, Google Calendar funcionó en línea y Agent-Native Calendar en local. No probamos la versión alojada de Agent-Native Calendar."
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",

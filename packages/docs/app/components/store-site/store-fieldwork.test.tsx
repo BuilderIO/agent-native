@@ -401,9 +401,14 @@ it("uses the sticky-note board for Miro and the Excalidraw review", () => {
   ]);
   const row = rows.find((r) => r.app === "Excalidraw");
   expect(row?.performance).toBe(100);
-  expect(row?.performanceNote).toContain("1,600 notes");
+  // oracle-change: Keep the board size in timings and share the storage caveat.
+  expect(fieldwork?.trial?.method).toContain("1,600 sticky notes");
+  const note = fieldwork?.trial?.gradeNotes?.Miro;
+  expect(note).toContain("saved in the browser");
+  expect(note).toContain("over the internet");
+  expect(row?.performanceNote).toBe(note);
   expect(reviewReport(review).score.performance).toBe(100);
-  expect(reviewReport(review).score.performanceNote).toContain("1,600 notes");
+  expect(reviewReport(review).score.performanceNote).toBe(note);
 });
 
 // oracle-change: Only Lucidchart still borrows the seating-chart grade.

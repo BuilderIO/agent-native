@@ -105,8 +105,8 @@
       "t": "**DataGrip은 탐색에서 더 빠르고, DBeaver는 내보내기에서 더 빨랐습니다.** DataGrip이 큰 PostgreSQL 결과를 더 빨리 표시했습니다. DBeaver가 큰 CSV 내보내기를 더 빨리 마쳤습니다."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "91ca8c1be0cc",
-      "t": "Linux 환경의 DBeaver Community 26.3.1에서 공개된 SQL 파일 10개를 열고 편집기 탭과 파일 열기 로그를 확인했습니다.\n\nMac에서 DBeaver 26.3.1로 직접 작성한 DataGrip 프로젝트 파일의 연결 두 개를 가져왔습니다."
+      "h": "c8f514d440e5",
+      "t": "Linux 환경의 DBeaver Community 26.3.1에서 공개된 SQL 파일 10개를 열고 편집기 탭과 파일 열기 로그를 확인했습니다.\n\nMac에서 DBeaver 26.3.1로 직접 작성한 DataGrip 프로젝트 파일의 연결 두 개를 가져왔습니다.\n\nDBeaver Community 26.3.1에서 저장한 스크립트 두 개를 SQLite에 연결한 상태로 열 이름을 바꿨습니다. 미리 보기에는 ALTER TABLE 문만 표시됐습니다. 두 스크립트 모두 이전 이름을 강조 표시하지 않았습니다."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -881,8 +881,8 @@
       "t": "영향받는 쿼리를 보여 주지 않음"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "d24c4aa963f8",
-      "t": "**저장한 SQL에서 이전 이름을 직접 검색하세요.** SQLite에 저장한 스크립트 두 개를 연결한 DBeaver Community 26.3.1에서 열 이름을 바꿨습니다. 미리보기에는 ALTER TABLE 문만 나왔고, 두 스크립트 모두 이전 이름을 표시하지 않았으며, 오류는 각 쿼리를 실행할 때에야 나타났습니다."
+      "h": "fa2b0086d15e",
+      "t": "**저장한 SQL에서 이전 이름을 검색하세요.** DBeaver는 열 변경 내용을 미리 보여 줬지만 어떤 쿼리가 실패할지는 알려 주지 않았습니다. 오류는 쿼리를 실행할 때야 나타났습니다."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

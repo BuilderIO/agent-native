@@ -105,8 +105,8 @@
       "t": "**DataGrip 瀏覽較快，DBeaver 匯出較快。** DataGrip 較早顯示出一份大型 PostgreSQL 結果。DBeaver 較早完成了大型 CSV 匯出。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "91ca8c1be0cc",
-      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。\n\n在 Mac 上，DBeaver 26.3.1 從我們手動編寫的 DataGrip 專案檔中匯入了兩個連線。"
+      "h": "c8f514d440e5",
+      "t": "我們在 Linux 上的 DBeaver Community 26.3.1 中開啟了 10 個已公開的 SQL 檔案，並檢查了編輯器分頁與開檔日誌。\n\n在 Mac 上，DBeaver 26.3.1 從我們手動編寫的 DataGrip 專案檔中匯入了兩個連線。\n\n我們在 DBeaver Community 26.3.1 中將兩個已儲存的指令碼連上 SQLite，再重新命名一個欄位。預覽僅顯示 ALTER TABLE 陳述式。兩個指令碼都沒有醒目標示舊欄名。"
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -881,8 +881,8 @@
       "t": "未列出受影響的查詢"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "d24c4aa963f8",
-      "t": "**請自行在儲存的 SQL 中搜尋舊名稱。** 我們在 DBeaver Community 26.3.1 中使用 SQLite 並連接兩個已儲存的指令碼，重新命名了一個欄位。預覽只顯示 ALTER TABLE 陳述式，兩個指令碼都沒有標出舊名稱，直到執行各個查詢時才出現錯誤。"
+      "h": "fa2b0086d15e",
+      "t": "**在已儲存的 SQL 中搜尋舊欄名。** DBeaver 預覽了欄名變更，卻沒有指出哪些查詢會因此失效。直到執行查詢時才出現錯誤。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",

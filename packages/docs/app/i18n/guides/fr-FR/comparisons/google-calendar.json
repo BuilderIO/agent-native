@@ -545,16 +545,16 @@
       "t": "Nous avons alterné l'ordre de passage sur un même Mac, avec les mêmes 5 000 événements fictifs déjà chargés. Nous avons ouvert une page vierge et attendu l'affichage complet du mois. Nous avons additionné les attentes pour cinq déplacements de juin à octobre 2027 et, séparément, cinq recherches d'événements connus. Nous avons exclu les délais entre les actions. Nous avons testé la version locale d'Agent-Native Calendar, donc ces résultats ne disent rien sur la vitesse de sa version hébergée.\n\nNous n'avons pas chronométré les importations. Google Calendar n'a importé aucun événement depuis un seul fichier de 5 000 événements en deux tentatives. Un fichier de 1 000 événements a fonctionné. Nous avons chargé l'ensemble complet en 20 fichiers de 250 événements chacun."
     },
     "cmp:google-calendar:add[0].gn[Google Calendar]": {
-      "h": "8a6920d5e61c",
-      "t": "Google Calendar fonctionnait en ligne. Nous l'avons comparé à une copie locale d'Agent-Native Calendar sur le même Mac."
+      "h": "73a623512358",
+      "t": "Sur le même Mac, Google Calendar fonctionnait en ligne et Agent-Native Calendar en local. Nous n’avons pas testé la version hébergée d’Agent-Native Calendar."
     },
     "cmp:google-calendar:add[0].scope": {
       "h": "77bb340d2881",
       "t": "Trois séries par tâche · 27 décembre 2026"
     },
     "cmp:google-calendar:add[0].gn[Agent-Native Calendar]": {
-      "h": "9dac0b175802",
-      "t": "Cette note compare une copie locale d’Agent-Native Calendar à Google Calendar en ligne, sur le même Mac. Elle ne porte pas sur la version hébergée."
+      "h": "73a623512358",
+      "t": "Sur le même Mac, Google Calendar fonctionnait en ligne et Agent-Native Calendar en local. Nous n’avons pas testé la version hébergée d’Agent-Native Calendar."
     },
     "cmp:google-calendar:trial.gn[Google Calendar]": {
       "h": "a558a95ac44e",

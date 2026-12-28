@@ -96,7 +96,7 @@ export const dbeaver: AppGuide = {
           app: "Saved SQL after a column rename",
           cells: [
             { status: "missing", text: "Didn’t list the affected queries" },
-            "**Search your saved SQL for the old name** yourself. We renamed a column in DBeaver Community 26.3.1 with SQLite and two saved scripts connected. The preview showed only the ALTER TABLE statement, neither script marked the old name, and the error appeared only when we ran each query.",
+            "**Search your saved SQL for the old name.** DBeaver previewed the column change but didn’t flag the queries it would break. The error surfaced only when the queries ran.",
           ],
         },
       ],
@@ -113,7 +113,7 @@ export const dbeaver: AppGuide = {
     "This review covers DBeaver Community for Mac. We used the makers’ documentation for project imports, comparison tools, SQL suggestions, toolbar settings and AI chat.",
   method: [
     [
-      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.\n\nOn a Mac, DBeaver 26.3.1 imported two connections from DataGrip project files we wrote by hand.",
+      "We opened 10 published SQL files in DBeaver Community 26.3.1 on Linux and checked the editor tabs and the file-open log.\n\nOn a Mac, DBeaver 26.3.1 imported two connections from DataGrip project files we wrote by hand.\n\nWe renamed a column in DBeaver Community 26.3.1 with two saved scripts connected to SQLite. The preview showed only the ALTER TABLE statement. Neither script highlighted the old name.",
     ],
     [
       "We checked how version 26.3.1 displayed 50,000 rows after we raised the limit from 200. We measured one pause with PostgreSQL and two with SQLite.\n\nThe waits were about 20 seconds with PostgreSQL and about eight with SQLite.",
