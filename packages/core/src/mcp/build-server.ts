@@ -3927,7 +3927,9 @@ export async function createMCPServerForRequest(
     () =>
       filterActionsAvailableForDiscovery(scopeVisibleActions, {
         caller: "mcp",
-        userEmail: effectiveIdentity?.userEmail,
+        ...(effectiveIdentity?.userEmail
+          ? { userEmail: effectiveIdentity.userEmail }
+          : {}),
         orgId: orgId ?? null,
       }),
   );

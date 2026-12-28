@@ -303,6 +303,17 @@ export interface ActionRunContext {
    * cancellation does.
    */
   signalSource?: "http-request";
+  /**
+   * Tell an MCP client a long call is still working. Present only when the
+   * client sent a `progressToken`; elsewhere (in-app agent, HTTP) it is absent,
+   * so call it as `ctx.reportProgress?.(...)`. `progress` must increase; the
+   * framework counts up when it is left out.
+   */
+  reportProgress?: (update: {
+    message?: string;
+    progress?: number;
+    total?: number;
+  }) => void;
   actionName?: string;
   /** Present only on frontend GETs authorized by a scoped directory-widget read capability. */
   mcpDirectoryWidgetReadOnly?: true;
@@ -1651,6 +1662,13 @@ interface DefineActionWithSchema<
   endsTurn?: boolean;
   dedupe?: boolean;
   toolCallable?: boolean;
+  /** Per-request availability, evaluated for the caller on every MCP
+   *  `tools/list`, `tool-search` and `tools/call` and when the in-app agent's
+   *  tool search runs. Returning `false` hides the action from all of them and
+   *  an MCP call to it is refused as an unknown tool. */
+  agentDiscoveryAvailable?: (
+    context?: ActionRunContext,
+  ) => boolean | Promise<boolean>;
   capabilityScopes?: readonly string[];
   publicAgent?: PublicAgentActionConfig;
   link?: ActionLinkBuilder;
@@ -1845,6 +1863,9 @@ interface DefineActionWithParams<
   endsTurn?: boolean;
   dedupe?: boolean;
   toolCallable?: boolean;
+  agentDiscoveryAvailable?: (
+    context?: ActionRunContext,
+  ) => boolean | Promise<boolean>;
   capabilityScopes?: readonly string[];
   publicAgent?: PublicAgentActionConfig;
   link?: ActionLinkBuilder;
@@ -1936,6 +1957,9 @@ export interface ActionDefinition<TInput, TReturn> {
   readonly endsTurn?: boolean;
   readonly dedupe?: boolean;
   readonly toolCallable?: boolean;
+  readonly agentDiscoveryAvailable?: (
+    context?: ActionRunContext,
+  ) => boolean | Promise<boolean>;
   readonly capabilityScopes?: readonly string[];
   readonly publicAgent?: PublicAgentActionConfig;
   readonly link?: ActionLinkBuilder;
@@ -2769,6 +2793,9 @@ export function defineAction(options: any) {
     ...(typeof endsTurn === "boolean" ? { endsTurn } : {}),
     ...(typeof dedupe === "boolean" ? { dedupe } : {}),
     ...(typeof toolCallable === "boolean" ? { toolCallable } : {}),
+    ...(typeof options.agentDiscoveryAvailable === "function"
+      ? { agentDiscoveryAvailable: options.agentDiscoveryAvailable }
+      : {}),
     ...(Array.isArray(options.capabilityScopes) &&
     options.capabilityScopes.length > 0
       ? { capabilityScopes: options.capabilityScopes }

@@ -5,12 +5,13 @@ import { z } from "zod";
 import {
   callContainerTool,
   containerToolOutputSchema,
+  isContainerToolsEnabled,
   runContainerTool,
 } from "../server/lib/container-tools.js";
 
 export default defineAction({
   description:
-    "Run a shell command in a Builder app design's branch container, from the project root unless cwd is given. Use it to search the code (grep, rg, find), install packages, and run type checks or tests.",
+    "Run a shell command in the container of the Builder app behind a Design (designId), from the app repo root unless cwd is given. Use it to search code (rg, grep, find), install packages, and run type checks or tests. Can take minutes; timeoutMs caps it at 10 minutes.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
     command: z.string().min(1),
@@ -23,10 +24,14 @@ export default defineAction({
       .optional(),
   }),
   http: false,
-  mcpTool: false,
+  mcpTool: true,
+  agentDiscoveryAvailable: isContainerToolsEnabled,
   outputSchema: containerToolOutputSchema,
   run: async ({ designId, ...params }, ctx) => {
     const callId = ctx?.toolCallId ?? nanoid();
+    ctx?.reportProgress?.({
+      message: `running: ${params.command.slice(0, 80)}`,
+    });
     const stop = () => {
       callContainerTool(designId, "stop", { callId }, z.unknown(), ctx).catch(
         (error) => console.warn("[design:container-bash] stop failed", error),

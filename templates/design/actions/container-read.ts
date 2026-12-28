@@ -3,12 +3,13 @@ import { z } from "zod";
 
 import {
   containerToolOutputSchema,
+  isContainerToolsEnabled,
   runContainerTool,
 } from "../server/lib/container-tools.js";
 
 export default defineAction({
   description:
-    "Read a file from a Builder app design's code in its branch container. Paths are relative to the project root. The turn's first container call also returns the project's own instructions; follow them.",
+    "Read a file of the Builder app behind a Design (designId), in its container. path is relative to the app repo root. The first container call of a session also returns the project's own instructions; follow them.",
   schema: z.object({
     designId: z.string().describe("Design project ID backed by a Builder app."),
     path: z.string().min(1),
@@ -27,7 +28,8 @@ export default defineAction({
   }),
   readOnly: true,
   http: false,
-  mcpTool: false,
+  mcpTool: true,
+  agentDiscoveryAvailable: isContainerToolsEnabled,
   outputSchema: containerToolOutputSchema,
   run: async ({ designId, ...params }, ctx) => {
     const { result, projectInstructions } = await runContainerTool(

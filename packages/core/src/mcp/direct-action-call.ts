@@ -98,6 +98,7 @@ import {
 } from "./execute-action-call.js";
 import { openedAppText } from "./opened-app-text.js";
 import { mcpResponseOutputCheck } from "./output-contract.js";
+import { withMcpProgress } from "./progress.js";
 import { resultViewAnswer } from "./result-view.js";
 import { isMcpScriptApprovalRequestState } from "./script-approvals.js";
 
@@ -366,46 +367,49 @@ export function createDirectActionCall(scope: DirectActionCallScope) {
       });
     };
 
-    const outcome = await runMcpActionCallUnredacted(actionCallContext, {
-      name,
-      args,
-      // A tool the request leaves out is unknown here, as it is to tools/list.
-      callable: isAdvertisable(name) ? callableActions : {},
-      actionRunContext: {
-        ...mcpCallAttribution({
-          request,
-          envelope: ctx.mcpReq.envelope,
-          oauthClientId: effectiveIdentity?.oauthClientId,
-          userAgent: requestMeta?.clientName,
-        }),
-        signal: ctx.mcpReq.signal,
-      },
-      approval: {
-        state: () =>
-          isMcpActionConnectionState(rawRequestState) ||
-          isMcpScriptApprovalRequestState(rawRequestState)
-            ? undefined
-            : rawRequestState,
-        decision: () =>
-          (
-            acceptedContent(
-              ctx.mcpReq.inputResponses,
-              MCP_ACTION_APPROVAL_INPUT_KEY,
-            ) as Record<string, unknown> | undefined
-          )?.decision,
-        accepted: () =>
-          inputResponse(
-            ctx.mcpReq.inputResponses,
-            MCP_ACTION_APPROVAL_INPUT_KEY,
-          ).kind === "elicit" &&
-          (
+    const outcome = await withMcpProgress(ctx, (reportProgress) =>
+      runMcpActionCallUnredacted(actionCallContext, {
+        name,
+        args,
+        // A tool the request leaves out is unknown here, as it is to tools/list.
+        callable: isAdvertisable(name) ? callableActions : {},
+        actionRunContext: {
+          ...mcpCallAttribution({
+            request,
+            envelope: ctx.mcpReq.envelope,
+            oauthClientId: effectiveIdentity?.oauthClientId,
+            userAgent: requestMeta?.clientName,
+          }),
+          signal: ctx.mcpReq.signal,
+          ...(reportProgress ? { reportProgress } : {}),
+        },
+        approval: {
+          state: () =>
+            isMcpActionConnectionState(rawRequestState) ||
+            isMcpScriptApprovalRequestState(rawRequestState)
+              ? undefined
+              : rawRequestState,
+          decision: () =>
+            (
+              acceptedContent(
+                ctx.mcpReq.inputResponses,
+                MCP_ACTION_APPROVAL_INPUT_KEY,
+              ) as Record<string, unknown> | undefined
+            )?.decision,
+          accepted: () =>
             inputResponse(
               ctx.mcpReq.inputResponses,
               MCP_ACTION_APPROVAL_INPUT_KEY,
-            ) as { action?: unknown }
-          ).action === "accept",
-      },
-    });
+            ).kind === "elicit" &&
+            (
+              inputResponse(
+                ctx.mcpReq.inputResponses,
+                MCP_ACTION_APPROVAL_INPUT_KEY,
+              ) as { action?: unknown }
+            ).action === "accept",
+        },
+      }),
+    );
     if (outcome.status === "unknown-tool") {
       fail({
         errorType: "unknown_tool",

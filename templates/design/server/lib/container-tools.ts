@@ -38,12 +38,15 @@ function deployHost(): string | null {
   return url && URL.canParse(url) ? new URL(url).host : null;
 }
 
-export function isContainerToolsEnabled(): Promise<boolean> {
+/** A flag-service failure reads as off; only a missing LaunchDarkly peer dependency throws. Also the actions' `agentDiscoveryAvailable`, so one shared predicate checks the flag once per tool list. */
+export function isContainerToolsEnabled(
+  ctx?: Pick<ActionRunContext, "userEmail" | "orgId">,
+): Promise<boolean> {
   return isLaunchDarklyFlagEnabled(
     CONTAINER_TOOLS_FLAG_KEY,
     {
-      userEmail: getRequestUserEmail() ?? null,
-      orgId: getRequestOrgId() ?? null,
+      userEmail: ctx?.userEmail ?? getRequestUserEmail() ?? null,
+      orgId: ctx?.orgId ?? getRequestOrgId() ?? null,
       deployHost: deployHost(),
     },
     false,
@@ -60,6 +63,8 @@ export const toolResultSchema = z.object({
 
 const BUSY_RETRY_MS = 3_000;
 const BUSY_DEADLINE_MS = 3 * 60_000;
+// MCP calls carry no turn id, so a quiet gap ends their session; matches the socket's own idle close.
+const TURNLESS_IDLE_MS = 5 * 60_000;
 
 interface TurnSocket {
   turn: string;
@@ -68,9 +73,11 @@ interface TurnSocket {
   ready: Promise<string>;
   // Held until a call succeeds, so a failed first call does not lose them.
   instructions?: string | undefined;
+  activeCalls: number;
+  lastUsedAt: number;
 }
 
-// One socket per user and design, replaced each turn so each turn's first call takes the branch lock with `context`.
+// One socket per user and design, replaced each session so its first call takes the branch lock with `context`.
 const sockets = new Map<string, TurnSocket>();
 
 async function loadProjectContext(socket: FusionToolSocket): Promise<string> {
@@ -126,8 +133,10 @@ async function requireBranch(designId: string) {
 }
 
 /**
- * Calls a dev-tools method in the design's branch container. The turn's first
+ * Calls a dev-tools method in the design's branch container. A session's first
  * call also returns the project's own instructions (AGENTS.md, rules, skills).
+ * A session is one in-app agent turn or, for MCP calls, lasts until they go
+ * idle; a commit or a branch change also ends it.
  */
 export async function callContainerTool<T extends z.ZodType>(
   designId: string,
@@ -139,37 +148,58 @@ export async function callContainerTool<T extends z.ZodType>(
   const { app, key } = await requireBranch(designId);
   const turn = ctx?.turnId ?? ctx?.runId ?? "";
   let entry = sockets.get(key);
-  if (!entry || entry.turn !== turn || entry.branchName !== app.branchName) {
+  const idle =
+    turn === "" &&
+    entry?.activeCalls === 0 &&
+    Date.now() - entry.lastUsedAt > TURNLESS_IDLE_MS;
+  const open =
+    !entry ||
+    idle ||
+    entry.turn !== turn ||
+    entry.branchName !== app.branchName;
+  if (!entry || open) {
     entry?.socket.close();
     const socket = openFusionToolSocket({
       projectId: app.projectId,
       branchName: app.branchName,
     });
-    const created: TurnSocket = {
+    entry = {
       turn,
       branchName: app.branchName,
       socket,
       ready: loadProjectContext(socket),
+      activeCalls: 0,
+      lastUsedAt: Date.now(),
     };
-    sockets.set(key, created);
-    entry = created;
-    try {
-      created.instructions = await created.ready;
-    } catch (error) {
-      socket.close();
-      if (sockets.get(key) === created) sockets.delete(key);
-      throw error;
-    }
-  } else {
-    await entry.ready;
+    sockets.set(key, entry);
   }
-  const result = resultSchema.parse(await entry.socket.call(method, [params]));
-  const projectInstructions = entry.instructions;
-  entry.instructions = undefined;
-  return {
-    result,
-    ...(projectInstructions ? { projectInstructions } : {}),
-  };
+  const current = entry;
+  current.activeCalls += 1;
+  try {
+    if (open) {
+      try {
+        current.instructions = await current.ready;
+      } catch (error) {
+        current.socket.close();
+        if (sockets.get(key) === current) sockets.delete(key);
+        throw error;
+      }
+    } else {
+      await current.ready;
+    }
+    const result = resultSchema.parse(
+      await current.socket.call(method, [params]),
+    );
+    const projectInstructions = current.instructions;
+    current.instructions = undefined;
+    return {
+      result,
+      ...(projectInstructions ? { projectInstructions } : {}),
+    };
+  } finally {
+    current.activeCalls -= 1;
+    current.lastUsedAt = Date.now();
+  }
 }
 
 const commitResultSchema = z.discriminatedUnion("status", [
