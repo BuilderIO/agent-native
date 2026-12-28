@@ -941,12 +941,8 @@
       "t": "Kdenlive 的打开和导入时间包括它自己的小提示，这些提示在全部加载完成后才消失。去掉这些提示，Kdenlive 会得 D（30.1）。"
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "1dd5f0c60850",
-      "t": "**FilmCraft 打开项目的速度远快于 Premiere Pro。** 四款应用都能快速导出一段短的 H.264 视频。这些等级来自包含 Premiere Pro 的测试。FilmCraft、Kdenlive 和 Shotcut 的评测使用了另一项测试。"
-    },
-    "cmp:premiere-pro:trial.gn[FilmCraft]": {
-      "h": "ad9a71298879",
-      "t": "FilmCraft 的速度评级适用于 Mac 应用。Get 安装的是网页版，因此感受可能不同。"
+      "h": "206e9209e106",
+      "t": "**Mac 版 FilmCraft 打开项目远快于 Premiere Pro，并在 10 秒内导出了一分钟视频。** “Get”安装的是 FilmCraft 网页版。我们在另一台 Mac 上单独计时：打开项目 1.11 秒，导入素材 1.73 秒，八次跳转 1.12 秒，导出 121.6 秒，因为它不使用 Mac 的视频硬件。Premiere Pro、Kdenlive 和 Shotcut 的评级来自包含 Premiere Pro 的测试。"
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -977,16 +973,12 @@
       "t": "Kdenlive 的速度分级字母来自我们与 CapCut 的测试。Premiere Pro 没有参加那次测试。"
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "50b9061410ab",
-      "t": "Shotcut 的速度分级字母来自我们与 CapCut 的测试。Premiere Pro 没有参加那次测试。Shotcut 的打开时间包括它的“Opening”提示，该提示在项目出现后还会停留几秒。如果没有那个提示，Shotcut 会得 45.1 分而不是 23.9 分，仍然是 D。"
-    },
-    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
-      "h": "6cb86d5e0bc7",
-      "t": "Premiere Pro 的速度分级来自与 FilmCraft、Kdenlive 和 Shotcut 的一次单独测试。在那次测试里，FilmCraft 得了 A。项目打开大约五秒后，Premiere Pro 的 Progress Dashboard 图标会第二次发生变化。我们没有计入那第二次变化。如果计入，Premiere Pro 会得到 D (38.1)。"
+      "h": "4f698df3141d",
+      "t": "Shotcut 的速度评级来自我们与 CapCut 的测试。Premiere Pro 不在该测试中。"
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "2c7bfd805ca5",
-      "t": "FilmCraft 在我们与 CapCut 的测试中获得了速度字母评级。Premiere Pro 未包含在该测试中。FilmCraft 的速度评级适用于 Mac 应用。Get 安装的是网页版，因此感受可能不同。CapCut 从主屏幕启动，必须构建其编辑器。FilmCraft、Shotcut 和 Kdenlive 启动时已打开一个空编辑器。"
+      "h": "90f2f9f5b897",
+      "t": "FilmCraft 的速度评级来自我们与 CapCut 的测试。Premiere Pro 不在该测试中。CapCut 从主屏幕启动，需要先构建编辑器。FilmCraft、Shotcut 和 Kdenlive 启动时已打开一个空编辑器。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[2]": {
       "h": "e0bdf42616f8",

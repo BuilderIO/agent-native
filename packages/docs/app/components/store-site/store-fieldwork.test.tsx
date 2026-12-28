@@ -17,7 +17,7 @@ import {
 import { benchmarkRows, guideScores } from "../../lib/store-report.server";
 import { reviewReport } from "../../lib/store-review.server";
 import { reviews } from "./guides";
-import { concatWindowNote, startScreens } from "./guides/capcut-performance";
+import { startScreens } from "./guides/capcut-performance";
 import { guideData } from "./guides/comparisons";
 import { alternatives } from "./store-alternatives-data";
 import { UserFeedback } from "./store-community";
@@ -771,10 +771,9 @@ it("grades the five timed apps on CapCut and names the different starting screen
   const { originalScores, rows, fieldwork } = guideScores(guide);
   const trial = fieldwork?.trial;
   assert(trial);
-  expect(originalScores.performance).toBeCloseTo(57.65, 2);
-  expect(originalScores.performanceNote).toBe(
-    "CapCut opens projects from its home screen and builds its editor in that time. FilmCraft, Shotcut and Kdenlive already had an empty editor open. Concat also starts on a home screen and builds its editor when a project opens. Without the opening job, CapCut would get a B. CapCut had an A before FilmCraft and Concat joined, because the score compares each app with the fastest app in each job.",
-  );
+  // oracle-change: All five were timed again on December 28, with FilmCraft’s web edition and no notes beside the grades.
+  expect(originalScores.performance).toBeCloseTo(63.84, 2);
+  expect(originalScores.performanceNote).toBeUndefined();
   const timed = rows.filter((row) => row.performance !== null);
   expect(timed.map((row) => row.app).sort()).toEqual([
     "Concat",
@@ -783,22 +782,19 @@ it("grades the five timed apps on CapCut and names the different starting screen
     "Shotcut",
   ]);
   const speed = (app: string) => timed.find((row) => row.app === app);
-  // oracle-change: Import ends when all eleven clips appear, before the notice clears.
-  expect(speed("Concat")?.performance).toBeCloseTo(90.27, 2);
-  expect(speed("FilmCraft")?.performance).toBeCloseTo(85.27, 2);
-  expect(speed("Shotcut")?.performance).toBeCloseTo(23.93, 2);
-  expect(speed("Kdenlive")?.performance).toBeCloseTo(14.98, 2);
-  expect(speed("Shotcut")?.performanceNote).toContain(
-    "Shotcut would score 45.1 instead of 23.9, still a D.",
-  );
-  expect(originalScores.performanceNote).not.toContain("Opening");
+  // oracle-change: The December 28 rounds replace the earlier times.
+  expect(speed("Concat")?.performance).toBeCloseTo(64.64, 2);
+  expect(speed("FilmCraft")?.performance).toBeCloseTo(28.53, 2);
+  expect(speed("Shotcut")?.performance).toBeCloseTo(27.6, 2);
+  expect(speed("Kdenlive")?.performance).toBeCloseTo(20.97, 2);
   const view = render(
     <WorkflowTrial trial={trial} names={trialNames(fieldwork)} />,
   );
   // oracle-change: The result now comes first and how we timed it is in the details.
   expect(
     view
-      .getByText(/We timed FilmCraft 0\.21\.1/, { selector: "p" })
+      // oracle-change: One session now covers all five editors.
+      .getByText(/We tested CapCut 10\.0\.0/, { selector: "p" })
       .closest("details"),
   ).toBeTruthy();
   expect(view.getByText(new RegExp(startScreens))).toBeTruthy();
@@ -813,7 +809,8 @@ it("uses the CapCut test for FilmCraft’s review and the four-editor test for F
   assert(source && source.performance !== null);
   const macApp =
     "FilmCraft’s speed grade applies to the Mac app. Get installs the web edition, so it may feel different.";
-  expect(source.performanceNote).toBe(macApp + concatWindowNote);
+  // oracle-change: The CapCut page now grades the web edition, so it has no Mac app note.
+  expect(source.performanceNote).toBeUndefined();
   const finalCut = alternatives.find((page) => page.slug === "final-cut-pro");
   assert(finalCut);
   const shared = guideScores(finalCut).rows.find(
@@ -828,14 +825,18 @@ it("uses the CapCut test for FilmCraft’s review and the four-editor test for F
   const own = guideScores(premiere).rows.find(
     (item) => item.app === "FilmCraft",
   );
-  expect(own?.performanceNote).toBe(macApp);
-  expect(own && "performanceHref" in own && own.performanceHref).toBeFalsy();
+  // oracle-change: Get installs the web edition, so Premiere Pro’s page takes FilmCraft’s letter from the CapCut test of it.
+  expect(own?.performanceNote).toContain("our test with CapCut");
+  expect(own && "performanceHref" in own && own.performanceHref).toBe(
+    "/apps/alternatives/capcut/#performance",
+  );
   const review = reviews.find((item) => item.id === "filmcraft");
   assert(review);
   const { score } = reviewReport(review);
   expect(score.performance).toBe(source.performance);
   expect(score.performanceNote).toContain(startScreens);
-  expect(score.performanceNote?.split(macApp)).toHaveLength(2);
+  // oracle-change: The review takes the web edition’s grade from the CapCut test.
+  expect(score.performanceNote).not.toContain(macApp);
   expect(score.performanceNote).not.toContain("Concat");
   expect(reviewReport(review).originalScores.performanceNote).toContain(
     "Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
@@ -857,9 +858,8 @@ it("sends the Kdenlive and Shotcut reviews to the CapCut comparison for speed", 
     expect(score.performanceNote).toContain(
       `${review.name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     );
-    expect(score.performanceNote?.includes("“Opening” message")).toBe(
-      id === "shotcut",
-    );
+    // oracle-change: No notes sit beside the grades of the December 28 test.
+    expect(score.performanceNote).not.toContain("“Opening” message");
     const app = { id, name: review.name, icon: id + ".png" };
     const { container } = render(
       <MemoryRouter>

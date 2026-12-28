@@ -1,4 +1,45 @@
-# CapCut, FilmCraft, Shotcut, Kdenlive and Concat speed test · December 24 to 26, 2026
+# CapCut, Concat, FilmCraft, Shotcut and Kdenlive speed test
+
+## December 28, 2026
+
+This set replaces the December 24 to 26 grades kept below.
+
+| App                  | Score | Letter |
+| -------------------- | ----- | ------ |
+| CapCut 10.0.0        | 63.84 | C      |
+| Concat 0.2.14        | 64.64 | C      |
+| FilmCraft web 0.21.1 | 28.53 | D      |
+| Shotcut 26.11.15     | 27.60 | D      |
+| Kdenlive 26.12       | 20.97 | D      |
+
+We tested CapCut 10.0.0, Concat 0.2.14, FilmCraft’s web edition 0.21.1, Shotcut 26.11.15 and Kdenlive 26.12 on a Mac mini with M4 and 16 GB, macOS 26.6.2, with a 1920 × 1200 point screen. Each app did the same four jobs. Jumps and export ran three times. Opening and importing ran five times, because CapCut’s opening and Kdenlive’s import varied by more than 15%. After five rounds they still varied by about 20%. The middle time counts. A tenth of a second per job is free, and for the jumps a tenth of a second per jump. The order of the apps changed each round. We reran the first round in all five apps: Concat crashed when we quit it with its file window open, the macOS crash notice stayed on screen during later jobs, and Concat’s export had used the wrong bitrate. Each app filled the screen width, about 1918 × 959 points. The video preview was about 628 × 353 points in the four Mac apps and 574 × 323 in FilmCraft, which runs in a Chrome window. Importing ends at the last change on screen before it stays still. CapCut: 25 frames a second, hardware encoding and decoding on (its default), no smaller stand-in files, automatic rendering off, full preview, H.264 1080p at 20 Mbit/s, signed out. Shotcut: H.264 with the Mac’s hardware encoder at 20 Mbit/s, the hardware decoder for export turned on (it is off by default), no stand-in files or preview scaling, and a taller timeline so its preview matches CapCut’s size. Kdenlive: 1080p at 25 frames a second, hardware decoding, no stand-in files, full-size preview, H.264 hardware export at 20 Mbit/s with AAC sound at 192 kbit/s. Concat: we set the export rate to 35 Mbit/s, because its files come out below the number you type. FilmCraft: its hardware encoder setting was on, but the web edition encodes in software on one processor core, which is why its export took about two minutes. The exported files averaged 17.4 Mbit/s in CapCut, 15.8 in Concat, 19 in Shotcut and Kdenlive, and 20 in FilmCraft. FilmCraft’s file window opened in the project folder. The File menu, Open Project and folder clicks aren’t timed. With them, opening takes about 2.01 seconds and importing about 2.81, and FilmCraft would still get a D.
+
+Times in milliseconds, in round order. The last column is the median in seconds.
+
+| Job                                                   | App       | Rounds                       | Median  |
+| ----------------------------------------------------- | --------- | ---------------------------- | ------- |
+| Open a 10-minute 1080p project                        | CapCut    | 1514, 1355, 1365, 1306, 1224 | 1.355   |
+| Open a 10-minute 1080p project                        | Concat    | 112, 112, 130, 125, 126      | 0.125   |
+| Open a 10-minute 1080p project                        | FilmCraft | 1106, 1111, 1105, 1107, 1103 | 1.106   |
+| Open a 10-minute 1080p project                        | Shotcut   | 4920, 5443, 5420, 4934, 5023 | 5.023   |
+| Open a 10-minute 1080p project                        | Kdenlive  | 4407, 4395, 4372, 4421, 4324 | 4.395   |
+| Import 10 one-minute clips and a 10-minute soundtrack | CapCut    | 1286, 1240, 1306, 1279, 1255 | 1.279   |
+| Import 10 one-minute clips and a 10-minute soundtrack | Concat    | 5234, 5226, 5249, 5239, 5227 | 5.234   |
+| Import 10 one-minute clips and a 10-minute soundtrack | FilmCraft | 1708, 1735, 1713, 1725, 1752 | 1.725   |
+| Import 10 one-minute clips and a 10-minute soundtrack | Shotcut   | 2427, 2423, 2413, 2384, 2394 | 2.413   |
+| Import 10 one-minute clips and a 10-minute soundtrack | Kdenlive  | 5473, 4541, 4539, 4563, 4646 | 4.563   |
+| Jump to 8 points in a 10-minute edit                  | CapCut    | 476, 483, 485                | 0.483   |
+| Jump to 8 points in a 10-minute edit                  | Concat    | 641, 624, 647                | 0.641   |
+| Jump to 8 points in a 10-minute edit                  | FilmCraft | 1092, 1122, 1130             | 1.122   |
+| Jump to 8 points in a 10-minute edit                  | Shotcut   | 3174, 3182, 3182             | 3.182   |
+| Jump to 8 points in a 10-minute edit                  | Kdenlive  | 5584, 5580, 5635             | 5.584   |
+| Export 1 minute of 1080p video                        | CapCut    | 4897, 4855, 4842             | 4.855   |
+| Export 1 minute of 1080p video                        | Concat    | 7476, 7448, 7482             | 7.476   |
+| Export 1 minute of 1080p video                        | FilmCraft | 122086, 121640, 121343       | 121.640 |
+| Export 1 minute of 1080p video                        | Shotcut   | 8813, 8831, 8809             | 8.813   |
+| Export 1 minute of 1080p video                        | Kdenlive  | 9104, 9115, 9094             | 9.104   |
+
+## Earlier test, December 24 to 26, 2026
 
 ## Result
 

@@ -71,12 +71,13 @@ it("keeps Concat’s speed linked to CapCut and Shotcut’s measured against Pre
   const rows = benchmarkRows();
   expect(rows.find(({ id }) => id === "shotcut")).toMatchObject({
     slug: "premiere-pro",
-    performance: expect.closeTo(23.93, 1),
+    // oracle-change: Timed again on December 28.
+    performance: expect.closeTo(27.6, 1),
   });
   expect(rows.find(({ id }) => id === "concat")).toMatchObject({
     slug: "capcut",
-    // oracle-change: Import is graded until the clips are listed.
-    performance: expect.closeTo(90.27, 1),
+    // oracle-change: Timed again on December 28, with import graded in full.
+    performance: expect.closeTo(64.64, 1),
     performanceHref: "/apps/alternatives/capcut/#performance",
   });
   const view = show(<StoreBenchmarks rows={rows} />);

@@ -941,12 +941,8 @@
       "t": "Kdenlive の開く時間と読み込み時間には、すべての読み込みが終わると消える Kdenlive 自身の小さな表示が含まれます。それを除くと、Kdenlive は D（30.1）になります。"
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "1dd5f0c60850",
-      "t": "**FilmCraft は、プロジェクトを Premiere Pro よりはるかに早く開きました。** 4 製品すべてが短い H.264 動画を速く書き出しました。これらの評価は Premiere Pro を含むテストによるものです。FilmCraft、Kdenlive、Shotcut のレビューは別のテストを使用しています。"
-    },
-    "cmp:premiere-pro:trial.gn[FilmCraft]": {
-      "h": "ad9a71298879",
-      "t": "FilmCraftの速度グレードはMacアプリに適用されます。Getでインストールされるのはウェブ版であるため、体感は異なる場合があります。"
+      "h": "206e9209e106",
+      "t": "**Mac版FilmCraftはPremiere Proよりずっと早くプロジェクトを開き、1分の動画を10秒未満で書き出しました。** 「Get」でインストールされるのはFilmCraftのWeb版です。Web版は別のMacで個別に計測し、プロジェクトを開くのに1.11秒、素材の読み込みに1.73秒、8回のジャンプに1.12秒、書き出しに121.6秒でした。Macの動画ハードウェアを使わないためです。Premiere Pro、Kdenlive、Shotcutの評価はPremiere Proを含むテストによるものです。"
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -977,16 +973,12 @@
       "t": "Kdenliveの速度評価文字は、CapCutとのテストで得たものです。そのテストにPremiere Proは含まれていませんでした。"
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "50b9061410ab",
-      "t": "Shotcutの速度評価文字は、CapCutとのテストで得たものです。そのテストにPremiere Proは含まれていませんでした。Shotcutの起動時間には「Opening」メッセージの表示時間が含まれます。このメッセージはプロジェクトが表示された後も数秒間残ります。このメッセージがなければ、Shotcutのスコアは23.9ではなく45.1になり、それでもDとなります。"
-    },
-    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
-      "h": "6cb86d5e0bc7",
-      "t": "Premiere Proの速度評価は、FilmCraft、Kdenlive、Shotcutとの別のテストによるものです。そのテストでは、FilmCraftはAでした。Premiere ProのProgress Dashboardアイコンは、プロジェクトを開いてから約5秒後に2度目に変化します。その2度目の変化は除外しました。それを含めると、Premiere ProはD（38.1）になります。"
+      "h": "4f698df3141d",
+      "t": "Shotcutの速度評価はCapCutとのテストによるものです。Premiere Proはそのテストに含まれていません。"
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "2c7bfd805ca5",
-      "t": "FilmCraftはCapCutとのテストで速度の文字評価を得ました。そのテストにPremiere Proは含まれていませんでした。FilmCraftの速度グレードはMacアプリに適用されます。Getでインストールされるのはウェブ版であるため、体感は異なる場合があります。CapCutはホーム画面で始まり、エディターを構築する必要があります。FilmCraft、Shotcut、Kdenliveは空のエディターがすでに開かれた状態で始まります。"
+      "h": "90f2f9f5b897",
+      "t": "FilmCraftの速度評価はCapCutとのテストによるものです。Premiere Proはそのテストに含まれていません。CapCutはホーム画面から始まり、エディターを組み立てる必要があります。FilmCraft、Shotcut、Kdenliveは空のエディターが開いた状態で始まります。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[2]": {
       "h": "e0bdf42616f8",

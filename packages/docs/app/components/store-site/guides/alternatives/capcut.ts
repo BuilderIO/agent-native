@@ -412,7 +412,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft suits **short videos you’ll finish yourself**. Its makers still call it an alpha, and timelines from other editors haven’t carried over cleanly.",
         good: [
-          "**Drag along the timeline and the picture follows.** FilmCraft’s Mac app imported footage fastest among the five editors. Only Concat opened the project sooner. We haven’t timed the web edition Get installs.",
+          "**Drag along the timeline and the picture follows.** In our test, FilmCraft’s web edition brought in footage sooner than every editor except CapCut. Exporting is slow: about two minutes for a one-minute video.",
           "**Keep captions editable.** We corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
