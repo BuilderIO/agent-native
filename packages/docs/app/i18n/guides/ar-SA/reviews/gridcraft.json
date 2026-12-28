@@ -831,6 +831,10 @@
     "rev:gridcraft:story:charts.clip.alt": {
       "h": "d81fbd160aca",
       "t": "ورقة GridCraft مع جدول Month و Sales خيالي محددًا حيث ينشئ Insert ثم Clustered Column مخططًا عموديًا للمبيعات بجانب البيانات، ثم يعيد التراجع وإعادة تحديد الجدول التحديد البدئي الدقيق"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "إصدار GridCraft على الويب مع جدول واسع Region و Jan و Feb و Mar محددًا حيث يعيد Data ثم Unpivot Columns تشكيله في ستة صفوف Region و Month و Sales مرتبة على ورقة Sheet1 (Unpivoted) جديدة، ثم يعيد التراجع الجدول الواسع"
     }
   }
 }

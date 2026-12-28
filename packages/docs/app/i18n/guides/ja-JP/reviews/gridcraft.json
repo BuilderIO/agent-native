@@ -831,6 +831,10 @@
     "rev:gridcraft:story:charts.clip.alt": {
       "h": "d81fbd160aca",
       "t": "架空の Month と Sales テーブルが選択された GridCraft シートで、Insert と Clustered Column がデータの横に Sales 縦棒グラフを作成し、元に戻してテーブルを再選択すると元の選択に正確に戻ります"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "選択された広い Region、Jan、Feb、Mar テーブルを表示する GridCraft ウェブ版で、Data と Unpivot Columns がそれを新しい Sheet1 (Unpivoted) シート上で6行の Region、Month、Sales に整形し、元に戻すと広いテーブルに戻ります"
     }
   }
 }

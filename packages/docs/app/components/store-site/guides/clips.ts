@@ -522,6 +522,15 @@ export const gridcraftCharts: StudyClip = {
   alt: "GridCraft sheet with a fictional Month and Sales table selected where Insert and Clustered Column creates a Sales column chart beside the data, then undoing and reselecting the table restores the exact starting selection",
 };
 
+export const gridcraftCompareReshape: StudyClip = {
+  src: "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.mp4?v=21b7e2f6ea",
+  poster:
+    "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.webp?v=0b2457f06c",
+  width: 1280,
+  height: 800,
+  alt: "GridCraft web edition with a wide Region, Jan, Feb and Mar table selected where Data and Unpivot Columns reshapes it into six tidy Region, Month and Sales rows on a new Sheet1 (Unpivoted) sheet, then undoing restores the wide table",
+};
+
 export const superProductivityPriority: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-priority-clip.mp4?v=970af3d388",
   poster:

@@ -896,6 +896,8 @@ note(
   "/store-preview/guides/appflowy/appflowy-views.webp",
   "/store-preview/guides/brave/brave-vertical-tabs.mp4",
   "/store-preview/guides/brave/brave-vertical-tabs.webp",
+  "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.mp4",
+  "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
