@@ -1025,6 +1025,7 @@ function StickyMedia({ children }: { children: ReactNode }) {
 
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
+  files,
   openings,
   guide,
   apps,
@@ -1038,6 +1039,7 @@ function AppSections({
   page: Page;
   openings: ComponentProps<typeof EditorWindows>["windows"];
   screens: ReturnType<typeof guideScreens>;
+  files: boolean;
   grades: GradedProduct[];
   grid: FeatureGrid | undefined;
 }) {
@@ -1279,6 +1281,7 @@ function AppSections({
                 grades={
                   own && (
                     <PreviewGrades
+                      filesLive={files}
                       product={own}
                       products={grades}
                       grid={grid}
@@ -1605,6 +1608,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       )}
       <AppSections
+        files={files}
         openings={hero.windows}
         guide={guide}
         apps={apps}

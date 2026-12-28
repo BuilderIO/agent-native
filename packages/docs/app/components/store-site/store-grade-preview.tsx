@@ -1288,7 +1288,9 @@ export function gradePanels({
 }
 
 /** Every grade for one app in a row, or three to a row on a phone. */
-export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
+export function PreviewGrades(
+  props: Parameters<typeof gradePanels>[0] & { filesLive?: boolean },
+) {
   const { t, english } = usePreviewLocale();
   const textCopy = english ? undefined : gradeTextCopy(t);
   const { shown } = gradeCoverage(props.products);
@@ -1320,46 +1322,63 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
             href,
             go,
             panel,
-          }) => (
-            <GradeLink
-              key={label}
-              name={props.product.name}
-              label={label}
-              href={href}
-              go={go}
-              panel={panel}
-              className="block w-fit rounded"
-            >
-              <span aria-hidden className={"block text-xs leading-5 " + muted}>
-                {english ? label : t(columnTextKeys[label] ?? label)}
-              </span>
-              <span className="mt-0.5 flex min-h-7 items-center">
-                {native ? (
-                  <Native
-                    label={textCopy?.native}
-                    note={
-                      english
-                        ? native
-                        : t("grades.nativeNote", { app: props.product.name })
-                    }
-                  />
-                ) : value === null ? (
-                  <span className={"text-xs " + muted}>
-                    {gradeText({ value, reason }, textCopy)}
+          }) => {
+            const linked =
+              href !== "#file-compatibility" || props.filesLive !== false;
+            const content = (
+              <>
+                <span
+                  aria-hidden={linked}
+                  className={"block text-xs leading-5 " + muted}
+                >
+                  {english ? label : t(columnTextKeys[label] ?? label)}
+                </span>
+                <span className="mt-0.5 flex min-h-7 items-center">
+                  {native ? (
+                    <Native
+                      label={textCopy?.native}
+                      note={
+                        english
+                          ? native
+                          : t("grades.nativeNote", { app: props.product.name })
+                      }
+                    />
+                  ) : value === null ? (
+                    <span className={"text-xs " + muted}>
+                      {gradeText({ value, reason }, textCopy)}
+                    </span>
+                  ) : (
+                    <Grade value={value} field={label} />
+                  )}
+                </span>
+                {label === "User feedback" && count != null ? (
+                  <span className={"block max-w-32 text-xs " + muted}>
+                    {feedbackSample(count, t)}
                   </span>
                 ) : (
-                  <Grade value={value} field={label} />
+                  sample && <span className="sr-only"> {sample}</span>
                 )}
+              </>
+            );
+            const className = "block w-fit rounded";
+            return linked ? (
+              <GradeLink
+                key={label}
+                name={props.product.name}
+                label={label}
+                href={href}
+                go={go}
+                panel={panel}
+                className={className}
+              >
+                {content}
+              </GradeLink>
+            ) : (
+              <span key={label} className={className}>
+                {content}
               </span>
-              {label === "User feedback" && count != null ? (
-                <span className={"block max-w-32 text-xs " + muted}>
-                  {feedbackSample(count, t)}
-                </span>
-              ) : (
-                sample && <span className="sr-only"> {sample}</span>
-              )}
-            </GradeLink>
-          ),
+            );
+          },
         )}
       </div>
     </div>
