@@ -599,6 +599,10 @@
     "rev:openpencil:story:returned-to-figma.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:edit-a-figma-file.clip.alt": {
+      "h": "38b187c8b51f",
+      "t": "架空の Hello. タイトルが選択された全画面の OpenPencil デモキャンバスで、ダブルクリックするとタイトルが Spring launch notes are ready for everyone today に編集され、元に戻すと Hello. に復元されます"
     }
   }
 }

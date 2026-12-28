@@ -599,6 +599,10 @@
     "rev:openpencil:story:returned-to-figma.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:edit-a-figma-file.clip.alt": {
+      "h": "38b187c8b51f",
+      "t": "काल्पनिक Hello. टाइटल चयनित के साथ पूर्ण-स्क्रीन OpenPencil डेमो कैनवास जहाँ डबल-क्लिक करने से टाइटल Spring launch notes are ready for everyone today में संपादित होता है, फिर Undo करने से Hello. वापस आ जाता है"
     }
   }
 }

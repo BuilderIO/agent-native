@@ -3438,3 +3438,7 @@ guides/excalidraw/excalidraw-arrows-stay-attached.webp
 guides/stackedit/stackedit-math-in-stackedit.mp4
 guides/stackedit/stackedit-math-in-stackedit.webp
   StackEdit web editor with a fictional Wave speed note; the live preview renders v = lambda f as it is typed.
+
+guides/openpencil/openpencil-edit-text.mp4
+guides/openpencil/openpencil-edit-text.webp
+  OpenPencil web demo, signed out, editing the fictional tour card title; captured frame by frame and sped up.
