@@ -50,6 +50,10 @@ it("links to a rendered feature table with translated row labels on German revie
     </AgentNativeI18nProvider>,
   );
   expect(root.querySelector('a[href="#matrix"]')).toBeTruthy();
+  const comparison = root.querySelector(
+    '#matrix a[href^="/de-de/apps/alternatives/"]',
+  );
+  expect(comparison?.textContent).toContain("Alternativen zu");
   expect(root.querySelector("#matrix #feature-table")?.textContent).toContain(
     report.featureNames[0],
   );
