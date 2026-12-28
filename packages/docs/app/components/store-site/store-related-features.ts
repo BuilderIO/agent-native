@@ -67,8 +67,8 @@ export const relatedFeatures: Partial<
       "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDWriter.swift#L4-L41",
     ],
     "smart-filters": [
-      "missing",
-      "Compositor turns imported Smart Objects into pixels.",
+      "verified",
+      "In Compositor 2.2.1 for Mac, a Gaussian Blur filter layer stayed editable after we saved, quit and reopened the file. We tried only that filter. Imported Photoshop Smart Objects become pixels.",
       "https://github.com/robbietilton/Compositor/blob/e2b9831308bbfbaa5cd955f1e86c9e56e61139ba/Compositor/IO/PSD/PSDDocumentBuilder.swift#L42-L44",
     ],
     history: [

@@ -807,7 +807,12 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
     const row = rows.find((item) => item.id === id);
     ok(row);
     expect(row.values[0]).toBe("verified");
-    expect(row.tested).toEqual([3]);
+    // oracle-change: Only Gaussian Blur was reopened in Compositor 2.2.1.
+    expect(row.tested).toEqual(id === "smart-filters" ? [2, 3] : [3]);
+    if (id === "smart-filters") {
+      expect(row.values[2]).toBe("verified");
+      expect(row.note).toContain("Gaussian Blur");
+    }
     expect(row.values[3]).toBe("verified");
     expect(row.sources[0]).toMatch(source);
   }
