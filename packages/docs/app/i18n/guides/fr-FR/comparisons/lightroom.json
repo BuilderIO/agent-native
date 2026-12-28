@@ -905,8 +905,8 @@
       "t": "darktable a obtenu un C, et Lightroom Classic, RawTherapee et LightCraft un D. Ces résultats concernent Lightroom Classic, l’application de bureau incluse dans le même forfait Adobe."
     },
     "cmp:lightroom:trial.gn[LightCraft]": {
-      "h": "fafefff6a76c",
-      "t": "Agent-Native 0.2.2233 · Chrome 159 · LightCraft 0.23.0"
+      "h": "1f37ff26f5aa",
+      "t": "La note de vitesse de LightCraft couvre l’édition web Agent-Native avec un correctif pour les gros exports RAW."
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",

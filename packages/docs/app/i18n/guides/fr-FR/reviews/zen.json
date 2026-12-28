@@ -97,8 +97,8 @@
       "t": "Deux pages côte à côte en Zen, une avec une photo de la Terre entière et une avec la Terre au-dessus de la Lune, et les onglets dans une barre latérale à gauche"
     },
     "rev:zen:perf": {
-      "h": "98975f99f10d",
-      "t": "**Zen a affiché les miniatures plus vite que Chrome et Brave.** C'était la différence la plus marquée sur trois pages exigeantes stockées sur notre Mac. Zen a également ouvert un long manuel et trié un grand tableau plus rapidement."
+      "h": "84afbc615f21",
+      "t": "**Zen a affiché les miniatures plus vite que Chrome et Brave.** C'était la différence la plus marquée sur trois pages locales exigeantes sous macOS. Zen a également ouvert un long manuel et trié un grand tableau plus rapidement."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",

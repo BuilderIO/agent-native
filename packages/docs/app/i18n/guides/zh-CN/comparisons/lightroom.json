@@ -905,8 +905,8 @@
       "t": "darktable 得到 C，Lightroom Classic、RawTherapee 和 LightCraft 得到 D。这些结果针对 Lightroom Classic，也就是同一个 Adobe 计划里包含的桌面应用。"
     },
     "cmp:lightroom:trial.gn[LightCraft]": {
-      "h": "fafefff6a76c",
-      "t": "Agent-Native 0.2.2233 · Chrome 159 · LightCraft 0.23.0"
+      "h": "1f37ff26f5aa",
+      "t": "LightCraft 的速度评级对应包含大型 RAW 导出修复的 Agent-Native 网页版。"
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",

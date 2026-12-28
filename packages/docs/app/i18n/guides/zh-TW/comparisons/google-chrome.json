@@ -525,8 +525,8 @@
       "t": "Google Chrome 頂端有五個分頁，其中三個位於藍色的冬季旅行分頁群組，畫面顯示一篇虛構的 Larkhollow Journal 文章，配有海岸燈塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox 和 Zen 繪製縮圖的速度約為 Chrome 和 Brave 的四倍。**這是儲存在我們 Mac 上的三個高負載頁面中最大的差距。Firefox 和 Zen 開啟長篇手冊和排序大型表格的速度也更快。Chrome 和 Brave 全程都很接近。"
+      "h": "978d55c0630e",
+      "t": "**Firefox 和 Zen 繪製縮圖的速度約為 Chrome 和 Brave 的四倍。**這是 macOS 上三個高負載本機頁面中最大的差距。Firefox 和 Zen 開啟長篇手冊和排序大型表格的速度也更快。Chrome 和 Brave 全程都很接近。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox 和 Zen 繪製縮圖的速度約為 Chrome 和 Brave 的四倍。**這是儲存在我們 Mac 上的三個高負載頁面中最大的差距。Firefox 和 Zen 開啟長篇手冊和排序大型表格的速度也更快。Chrome 和 Brave 全程都很接近。"
+      "h": "978d55c0630e",
+      "t": "**Firefox 和 Zen 繪製縮圖的速度約為 Chrome 和 Brave 的四倍。**這是 macOS 上三個高負載本機頁面中最大的差距。Firefox 和 Zen 開啟長篇手冊和排序大型表格的速度也更快。Chrome 和 Brave 全程都很接近。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

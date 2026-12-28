@@ -525,8 +525,8 @@
       "t": "Google Chrome 顶部有五个标签页，其中三个归在蓝色的“Winter trip”标签组中，页面显示一篇虚构的 Larkhollow Journal 文章，配有海岸灯塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox 和 Zen 绘制缩略图的速度约为 Chrome 和 Brave 的四倍。** 这是存储在我们 Mac 上的三个高负载页面中最大的差距。Firefox 和 Zen 打开长篇手册和对大型表格排序的速度也更快。Chrome 和 Brave 在整个测试中表现接近。"
+      "h": "978d55c0630e",
+      "t": "**Firefox 和 Zen 绘制缩略图的速度约为 Chrome 和 Brave 的四倍。** 这是 macOS 上三个高负载本地页面中最大的差距。Firefox 和 Zen 打开长篇手册和对大型表格排序的速度也更快。Chrome 和 Brave 在整个测试中表现接近。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "27129c298264",
-      "t": "**Firefox 和 Zen 绘制缩略图的速度约为 Chrome 和 Brave 的四倍。** 这是存储在我们 Mac 上的三个高负载页面中最大的差距。Firefox 和 Zen 打开长篇手册和对大型表格排序的速度也更快。Chrome 和 Brave 在整个测试中表现接近。"
+      "h": "978d55c0630e",
+      "t": "**Firefox 和 Zen 绘制缩略图的速度约为 Chrome 和 Brave 的四倍。** 这是 macOS 上三个高负载本地页面中最大的差距。Firefox 和 Zen 打开长篇手册和对大型表格排序的速度也更快。Chrome 和 Brave 在整个测试中表现接近。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

@@ -469,29 +469,24 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
     );
   const app = apps.find(({ id }) => id === "figcraft");
   if (!app) throw new Error("FigCraft is missing from the Store apps");
-  appClip.mockReturnValue(real.appClip(app));
+  appClip.mockImplementation(real.appClip);
   const { container } = render(
     <MemoryRouter>
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  const figure = container.querySelector("figure");
-  const thumbnails = container.querySelectorAll<HTMLElement>(
-    "figure button[aria-pressed]",
+  // oracle-change: FigCraft has one credited clip, with no duplicate gallery thumbnail.
+  const poster = container.querySelector(
+    'img[src*="figcraft-cards-clip.webp"]',
   );
-  // oracle-change: The travel clip remains and the resize clip has been removed.
-  expect(thumbnails).toHaveLength(4);
-  const cards = thumbnails.item(1);
-  fireEvent.click(cards);
-  expect(cards.getAttribute("aria-pressed")).toBe("true");
-  // oracle-change: Pictures show no text. Their credits and notes are in the list at the bottom.
-  expect(figure?.textContent).toBe("");
-  const lines = [...container.querySelectorAll("li")].map(
-    (line) => line.textContent,
-  );
-  // oracle-change: Pictures with the same credit share a line.
-  const cardsLine = lines.find((line) => line.startsWith("1/4, 2/4"));
-  expect(cardsLine).toContain("Library of Congress");
+  expect(poster?.parentElement?.querySelector("video")).toBeTruthy();
+  expect(
+    container.querySelectorAll("figure button[aria-pressed]"),
+  ).toHaveLength(0);
+  expect(
+    container.querySelectorAll('img[src*="figcraft-cards-clip.webp"]'),
+  ).toHaveLength(1);
+  expect(container.textContent).toContain("Library of Congress");
   // oracle-change: The review link now sits beside the heading of the review sample.
   screen.getByRole("link", { name: "Read the full FigCraft review" });
 });

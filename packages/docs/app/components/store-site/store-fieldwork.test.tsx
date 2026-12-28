@@ -1044,12 +1044,12 @@ it("grades Lightroom Classic and darktable on the Lightroom guide", () => {
   assert(review);
   const report = reviewReport(review);
   expect(report.score.performance).toBeCloseTo(7.3048, 4);
-  // oracle-change: Timing details move out of visible gradeNotes into detailNotes/Show all timings.
+  // oracle-change: Keep the fix in the translated grade note and the compact timing in details.
   expect(report.score.performanceNote).toContain(
-    "LightCraft’s grade comes from a patched build that fixes its large-RAW export crash.",
+    "LightCraft’s speed grade covers the Agent-Native web edition with a fix for large RAW exports.",
   );
   expect(fieldwork.trial.detailNotes?.LightCraft).toContain(
-    "exporting 20 full-size JPEGs in Chrome took about six and a half minutes",
+    "20 JPEG · Chrome 159 · ≈ 6 min 30 s",
   );
   expect(report.score.performanceNote).not.toContain("159.0.8154.113");
   expect(fieldwork.trial.method).toContain("Google Chrome 159.0.8154.113");

@@ -905,8 +905,8 @@
       "t": "darktable은 C를, Lightroom Classic과 RawTherapee, LightCraft는 D를 받았습니다. 이 결과는 같은 Adobe 요금제에 포함된 데스크톱 앱 Lightroom Classic을 다룹니다."
     },
     "cmp:lightroom:trial.gn[LightCraft]": {
-      "h": "fafefff6a76c",
-      "t": "Agent-Native 0.2.2233 · Chrome 159 · LightCraft 0.23.0"
+      "h": "1f37ff26f5aa",
+      "t": "LightCraft의 속도 등급은 대용량 RAW 내보내기 수정이 적용된 Agent-Native 웹 버전을 기준으로 합니다."
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",

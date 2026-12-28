@@ -569,8 +569,8 @@
       "t": "Cómo guardar subtítulos de CapCut"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "2c518c5a564e",
-      "t": "Solo **Concat** abrió nuestros proyectos de CapCut. Los cortes sencillos se conservaron, pero un clip reproducido a doble velocidad desapareció en una prueba independiente."
+      "h": "b4604ede5439",
+      "t": "Solo **Concat** abrió nuestros proyectos de CapCut. Los cortes sencillos se conservaron. En otro proyecto, desapareció un clip reproducido a doble velocidad."
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -729,8 +729,8 @@
       "t": "CapCut requirió Pro para exportar vídeo estabilizado. Concat redujo el temblor en nuestra exportación. Kdenlive estabilizó un clip con temblor de cámara simulado recortando y haciendo zoom. Warp Stabilizer de FilmCraft dejó el temblor en la exportación."
     },
     "cmp:capcut:row:noise.note": {
-      "h": "f9ba974aee14",
-      "t": "CapCut nos permitió activar Reduce noise, pero pidió Pro al exportar. No pudimos juzgar la calidad del sonido. Medimos menos ruido en la exportación de Concat. Kdenlive tiene un efecto para eliminar ruido. En sonidos sintéticos, DeNoise de FilmCraft redujo el siseo en las pausas; no lo hemos probado con voz real."
+      "h": "2b08bc899ad7",
+      "t": "CapCut nos permitió activar Reduce noise, pero pidió Pro al exportar. No pudimos juzgar la calidad del sonido. El nivel de ruido bajó en la exportación de Concat. Kdenlive tiene un efecto para eliminar ruido. En sonidos sintéticos, DeNoise de FilmCraft redujo el siseo en las pausas; no lo hemos probado con voz real."
     },
     "cmp:capcut:row:cutout.note": {
       "h": "5a37b993a3c9",
@@ -953,8 +953,8 @@
       "t": "¿Qué alternativa genera subtítulos automáticamente?"
     },
     "cmp:capcut:qa[1][1]": {
-      "h": "6ae9da7284f5",
-      "t": "**Tanto Concat como Kdenlive crearon subtítulos en nuestro Mac.** Descarga primero un modelo de voz. Kdenlive también necesita su plugin Speech to Text. Shotcut también ofrece la descarga de un modelo.\n\nConcat te permite elegir un estilo de subtítulos antes de colocar el texto en la línea de tiempo. FilmCraft necesita un archivo de subtítulos o que escribas el texto."
+      "h": "449db6aa6b64",
+      "t": "**Concat y Kdenlive pueden generar subtítulos en Mac.** Descarga primero un modelo de voz. Kdenlive también necesita su plugin Speech to Text. Shotcut también ofrece la descarga de un modelo.\n\nConcat te permite elegir un estilo de subtítulos antes de colocar el texto en la línea de tiempo. FilmCraft necesita un archivo de subtítulos o que escribas el texto."
     },
     "cmp:capcut:qa[1][2]": {
       "h": "d9aa5f00e4d7",

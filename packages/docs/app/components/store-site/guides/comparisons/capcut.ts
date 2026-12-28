@@ -60,7 +60,7 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md?plain=1#L161",
         ],
-        note: "CapCut let us turn on Reduce noise but asked for Pro at export. We couldn’t judge the sound quality. We measured less noise in Concat’s export. Kdenlive has a noise removal effect. FilmCraft’s DeNoise left less hiss in pauses on synthetic sounds; real speech has not been tested there.",
+        note: "CapCut let us turn on Reduce noise but asked for Pro at export. We couldn’t judge the sound quality. The noise level dropped in Concat’s export. Kdenlive has a noise removal effect. FilmCraft’s DeNoise left less hiss in pauses on synthetic sounds; real speech has not been tested there.",
         tested: [0, 1, 2, 4],
       },
       {
@@ -362,7 +362,7 @@ export const capcut: GuideData = {
     ],
     [
       "Which alternative makes captions automatically?",
-      "**Concat and Kdenlive both made captions on our Mac.** Download a speech model first. Kdenlive also needs its Speech to Text plugin. Shotcut offers a model download too.\n\nConcat lets you pick a caption style before it places the words on the timeline. FilmCraft needs a subtitle file or typed captions.",
+      "**Concat and Kdenlive can generate captions on Mac.** Download a speech model first. Kdenlive also needs its Speech to Text plugin. Shotcut offers a model download too.\n\nConcat lets you pick a caption style before it places the words on the timeline. FilmCraft needs a subtitle file or typed captions.",
       "Concat’s guide to automatic captions",
       "https://concatapp.com/guides/auto-captions",
     ],

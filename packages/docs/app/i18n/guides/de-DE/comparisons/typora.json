@@ -549,12 +549,12 @@
       "t": "Verlangsamt ein ganzer Roman mein Tippen?"
     },
     "cmp:typora:qa[3][1]": {
-      "h": "f8721bb9b759",
-      "t": "**In keiner der drei Apps.** Wir haben Moby-Dick als eine einzige Datei auf einem M4-Mac geöffnet. In Typora, MarkText und Zettlr erschien jeder in der Mitte getippte Buchstabe in unter einer Achtelsekunde. Die Suche nach einem Wort nahe dem Ende dauerte etwa eine Viertelsekunde oder weniger."
+      "h": "656082d5ec09",
+      "t": "**In keiner der drei Apps.** Mit Moby-Dick in einer einzigen Datei fühlte sich das Tippen in der Mitte des Buches in Typora, MarkText und Zettlr schnell an. Jeder Buchstabe erschien in unter einer Achtelsekunde. Die Suche nach einem Wort nahe dem Ende dauerte etwa eine Viertelsekunde oder weniger."
     },
     "cmp:typora:qa[3][2]": {
-      "h": "068a541cc9ab",
-      "t": "Wie wir gemessen haben"
+      "h": "dd20f0902248",
+      "t": "Tipp- und Suchergebnisse (M4 Mac)"
     },
     "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",

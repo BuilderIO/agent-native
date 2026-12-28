@@ -449,8 +449,8 @@
       "t": "vom Hersteller von Arc, zum Importieren von Spaces und Passwörtern"
     },
     "orig:arc:perf.summary": {
-      "h": "98975f99f10d",
-      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen Seiten, die auf unserem Mac gespeichert waren. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
+      "h": "84afbc615f21",
+      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen lokalen Seiten unter macOS. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
     },
     "orig:arc:perf.scope": {
       "h": "566b0b4dc2e0",
@@ -577,8 +577,8 @@
       "t": "**Es fühlt sich wie Arc an.**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "b64e8dc6fb74",
-      "t": "**Hohe Speichernutzung und Verlangsamungen.** Eine Person fand Zen auf einem M1 Max langsam. Eine andere sagte, es lief auf einem älteren Computer gut."
+      "h": "ef7c5cd8b8bb",
+      "t": "**Hohe Speichernutzung und Verlangsamungen.** Ein M1-Max-Besitzer fand Zen langsam. Ein anderer sagte, es lief auf einem älteren Computer gut."
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "98975f99f10d",
-      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen Seiten, die auf unserem Mac gespeichert waren. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
+      "h": "84afbc615f21",
+      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen lokalen Seiten unter macOS. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

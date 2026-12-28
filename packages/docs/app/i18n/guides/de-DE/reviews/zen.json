@@ -97,8 +97,8 @@
       "t": "Zwei Seiten nebeneinander in Zen, eine mit einem Foto der ganzen Erde und eine mit der Erde über dem Mond, und die Tabs in einer Seitenleiste links"
     },
     "rev:zen:perf": {
-      "h": "98975f99f10d",
-      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen Seiten, die auf unserem Mac gespeichert waren. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
+      "h": "84afbc615f21",
+      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen lokalen Seiten unter macOS. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",

@@ -15,7 +15,8 @@ export const lightroomTrial: Trial = {
   gradeNotes: {
     "Lightroom Classic":
       "darktable earned a C, and Lightroom Classic, RawTherapee and LightCraft a D. These results cover Lightroom Classic, the desktop app included in the same Adobe plan.",
-    LightCraft: "Agent-Native 0.2.2233 · Chrome 159 · LightCraft 0.23.0",
+    LightCraft:
+      "LightCraft’s speed grade covers the Agent-Native web edition with a fix for large RAW exports.",
   },
   detailNotes: {
     darktable:

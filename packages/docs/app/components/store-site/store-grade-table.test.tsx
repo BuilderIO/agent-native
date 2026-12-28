@@ -2010,7 +2010,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
   const expectedBySlug: Record<string, string> = {
     // oracle-change: The additional long-note trial includes Obsidian.
     "apple-notes":
-      "Speed grades here come from two separate tests, so they can’t all be compared with each other. Obsidian was timed separately from Apple Notes, AFFiNE and Memos.",
+      "Compare Obsidian with Apple Notes, AFFiNE and Memos in the four-app table. The main table keeps the other three apps’ grades from their original comparison.",
     // oracle-change: All four editors now share one trial.
     // oracle-change: Helio and openDAW were retimed on a Mac on December 27.
     // oracle-change: Ableton Live’s page now grades all three apps from one session.
@@ -2044,7 +2044,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     word: "The table uses the illustrated Word test. We graded GenOffice Docs separately against LibreOffice Writer on a 2,400-page document. Writer keeps its Word test grade here.",
     // oracle-change: The separate PDF jobs have their own grades outside the Acrobat table.
     acrobat:
-      "ONLYOFFICE’s speed grade comes from a separate PDF test with PdfCraft, Stirling PDF and Preview. PdfCraft keeps its grade from the Acrobat test.",
+      "Compare ONLYOFFICE’s speed with PdfCraft, Stirling PDF and Preview in the four-app table. PdfCraft keeps its grade from the Acrobat test.",
     // oracle-change: Calc keeps its Mac grade in the table. Its Linux result against GenOffice is shown separately.
     // oracle-change: Univer Sheets was retimed on a Mac.
     excel:

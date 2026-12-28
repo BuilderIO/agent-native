@@ -1,7 +1,6 @@
 [
   "/apps/alternatives/acrobat/ An earlier test saved 56 of 600 pages as a new PDF.",
   "/apps/alternatives/acrobat/ In PdfCraft, only 10 of 23 files looked right after saving; 6 failed and 7 were too close to call.",
-  "/apps/alternatives/acrobat/ ONLYOFFICE’s speed grade comes from a separate PDF test against PdfCraft.",
   "/apps/alternatives/after-effects/ Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64).",
   "/apps/alternatives/amplitude/ We timed self-hosted PostHog.",
   "/apps/alternatives/apple-notes/ None of the 20 notes we tested came through intact, and for one note AFFiNE created no document at all.",
@@ -95,9 +94,7 @@
   "/apps/reviews/kdenlive/ Premiere Pro’s speed grade comes from a separate test with FilmCraft, Kdenlive and Shotcut.",
   "/apps/reviews/librecad/ We measured the PDF only, not a paper print.",
   "/apps/reviews/librecad/ We tested LibreCAD 2.2.1.6 on Linux (Debian 13.7).",
-  "/apps/reviews/lightcraft/ 6 of 8 batches with a 42 MP photo crashed",
   "/apps/reviews/lightcraft/ Graded on 10 published RAW photos from Canon, Fujifilm, Nikon and Sony cameras on Ubuntu 24.04.",
-  "/apps/reviews/lightcraft/ In a separate check with one Canon RAW file in LightCraft web 0.23.0, the Export window stayed open without an error message.",
   "/apps/reviews/marktext/ Typora itself got 7 right out of the 18 we counted for it.",
   "/apps/reviews/onlyoffice/ Only 4 of 12 looked right in both apps.",
   "/apps/reviews/open-webui/ 10 of 10 sample chats",

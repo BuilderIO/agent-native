@@ -186,9 +186,9 @@ it.each(DOCS_LOCALES)(
     expect(designerHtml).not.toContain("Overall lässt es aus.");
     expect(phoneCredits).toBe(1);
     for (const id of ["cadcraft-total-paths", "cadcraft-group-circles"]) {
-      expect(
-        cadHtml.includes("/store-preview/mods/" + id + "-result-800.webp"),
-      ).toBe(true);
+      // oracle-change: The two clips had a broken frame. Each card uses its static screenshot.
+      expect(cadHtml).toContain("/store-preview/mods/" + id + ".webp");
+      expect(cadHtml).not.toContain("/store-preview/mods/" + id + ".mp4");
       expect(cadHtml).toContain('href="' + prefix + "/apps/mods/" + id + '/"');
     }
     expect(oldDrawingExercise).toBe(false);

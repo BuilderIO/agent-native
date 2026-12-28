@@ -8,6 +8,13 @@ const limits =
   "We pasted into a blank note and waited for the last line to appear. Apple Notes kept the Markdown symbols as text. AFFiNE turned the text into formatted blocks. Memos showed lists and checkboxes in its editor before we clicked Save. Apple Notes and AFFiNE save on their own, so their time ends when the last line appears. For Memos we added the time from the click on Save until the saved memo was on screen and stored in full. Our script needed about 0.4 seconds between the paste and that click. Memos was idle then, so we left that out. If we counted it, Memos would take 1.10 seconds and Apple Notes would score 99.7, an A. To open the saved note we clicked it in the list and waited for the first screen of text. For search we entered a word that appeared just once, in the last line. After early untimed tries we settled on waiting for both the line and a confirmed match. We stopped at the first correct picture that stayed still for 0.2 seconds, excluding that wait. Apple Notes stored its notes on the Mac. Memos ran on the same Mac in Chrome 159.0.8154.113. An administrator raised its limit per memo from 8 to 1,024 KiB to fit our 933 KiB guide. Memos has no search inside a note, so we used Chrome’s. AFFiNE ran offline behind a proxy that refused connections. It crashed every time we quit it offline, after timing ended. We reopened each saved guide and saw its first and last lines. We found no lost work.";
 
 export const appleNotesTrial: Trial = {
+  separateGradeSources: {
+    shared: "Apple Notes",
+    other: "AFFiNE",
+    extra: "Obsidian",
+    sentence:
+      "Compare Obsidian with Apple Notes, AFFiNE and Memos in the four-app table. The main table keeps the other three apps’ grades from their original comparison.",
+  },
   fullGroup: true,
   gradeNotes: {
     "Apple Notes":

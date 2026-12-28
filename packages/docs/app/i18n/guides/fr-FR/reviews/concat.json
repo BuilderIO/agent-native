@@ -41,8 +41,8 @@
       "t": "**Une étiquette ne suivra pas quelqu’un toute seule.** CapCut peut le faire automatiquement, mais dans Concat, vous posez vous-même les images-clés de la position ou l’étiquette reste en place pendant que le sujet s’éloigne. Ne vous laissez pas tromper par le réglage Tracking sous Text, qui ne change que l’espace entre les lettres."
     },
     "rev:concat:takeaway": {
-      "h": "f85cdfdaccdb",
-      "t": "**Nous passerions à Concat pour corriger les sous-titres d’une voix off.** Concat vous permet de corriger les sous-titres, de mettre les mots à l’écran et de conserver un fichier de sous-titres séparé pour la version suivante.\n\n**Vérifiez votre mixage avant de partager.** Les trois prises ont été lues aux bons moments dans un export. Nous avons mesuré le minutage sans écouter ni vérifier la synchronisation labiale.\n\n**Gardez CapCut si vous montez sur un iPhone, si vous comptez sur ses modèles pour téléphone, si vous avez besoin d’un suivi de mouvement automatique ou si vous partagez des projets modifiables avec d’autres utilisateurs de CapCut.**"
+      "h": "255a77d83c2e",
+      "t": "**Nous passerions à Concat pour corriger les sous-titres d’une voix off.** Concat vous permet de corriger les sous-titres, de mettre les mots à l’écran et de conserver un fichier de sous-titres séparé pour la version suivante.\n\n**Vérifiez votre mixage avant de partager.** Les trois prises ont été lues aux bons moments dans un export. Nous avons vérifié uniquement le minutage, sans écouter ni vérifier la synchronisation labiale.\n\n**Gardez CapCut si vous montez sur un iPhone, si vous comptez sur ses modèles pour téléphone, si vous avez besoin d’un suivi de mouvement automatique ou si vous partagez des projets modifiables avec d’autres utilisateurs de CapCut.**"
     },
     "rev:concat:activity": {
       "h": "bc5306fae533",
@@ -477,8 +477,8 @@
       "t": "Concat dispose de roues Lift, Gamma et Gain sous Adjust. Nous n’y avons trouvé aucun scope. Les scopes de CapCut sont gratuits, mais l’exportation avec les roues chromatiques nécessite Pro."
     },
     "rev:concat:note:noise": {
-      "h": "04d132298251",
-      "t": "CapCut a demandé Pro pour exporter avec Reduce noise. Nous avons mesuré moins de bruit dans l’export de Concat mais nous n’avons pas jugé le son à l’oreille."
+      "h": "ba79cc0153a5",
+      "t": "CapCut a demandé Pro pour exporter avec Reduce noise. Le niveau de bruit a baissé dans l’export de Concat, mais nous n’avons pas jugé le son à l’oreille."
     },
     "rev:concat:note:steady": {
       "h": "77b635a62162",
