@@ -809,7 +809,7 @@ const zhCN = {
       "excalidraw-tidy-diagram": "整理图表",
       "excalidraw-code-window": "代码窗口",
       "excalidraw-slides": "画框演示",
-      "excalidraw-dark": "固定深色模式",
+      "excalidraw-dark": "修复版深色模式",
       "excalidraw-agent-mentions": "智能体提及",
       "excalidraw-export-grid": "导出网格",
       "excalidraw-highlight-words": "高亮关键词",
@@ -843,7 +843,7 @@ const zhCN = {
       "opencode-review": "查看进度",
       "openclaw-prompt-preflight": "发送前检查",
       "openclaw-session-brief-export": "复制交接摘要",
-      "opendaw-select-alternates": "选择备选音频",
+      "opendaw-select-alternates": "间隔选择音符",
       "opendaw-strip-silence": "消除静音片段",
       "helio-arpeggio-patterns": "琶音模式",
       "helio-custom-scale": "自定义音阶",
@@ -901,6 +901,16 @@ const zhCN = {
       "super-productivity-freshstart": "重新安排过期任务",
       "super-productivity-focus3": "今日三大重点",
       "super-productivity-quick-capture": "快速收集",
+      "lapce-review-changes": "审查更改",
+      "codeedit-review-changes": "审查更改",
+      "mailspring-split-inbox": "分区收件箱",
+      "chrome-devtools-quick-ports": "开发服务器快捷预设",
+      "chrome-devtools-responsive-bar": "响应式视口工具栏",
+      "mailspring-check-recipients": "检查收件人",
+      "mailspring-palette": "邮件命令",
+      "mailspring-smart-followups": "跟进提醒",
+      "storybook-story-jump": "快速跳转 Story",
+      "storybook-viewport-bar": "响应式视口工具栏",
     },
     modSummaries: {
       "excalidraw-run-diagram": "按下播放按钮，观察光点沿图中的箭头移动。",
@@ -1242,6 +1252,9 @@ const zhCN = {
       "immich-library-shortcuts":
         "按 Alt + Shift + 1, 2 或 3 打开照片、相册或收藏夹。",
       "zen-smart-history": "使用键盘在指定日期范围内搜索某个站点的历史记录。",
+      "excalidraw-dark": "在深色模式的纯黑画布上工作，同时保留照片原本的色彩。",
+      "chrome-devtools-quick-ports":
+        "一键填入 Vite、Next.js、Astro 或 Storybook 的 localhost 地址，不会扫描你的端口。",
     },
     modImages: {
       figcraft: {

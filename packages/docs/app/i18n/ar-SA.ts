@@ -846,7 +846,7 @@ const arSA = {
       "excalidraw-tidy-diagram": "ترتيب المخطط",
       "excalidraw-code-window": "نافذة البرمجة",
       "excalidraw-slides": "عرض الإطارات",
-      "excalidraw-dark": "الوضع الداكن الدائم",
+      "excalidraw-dark": "وضع داكن مُصلَح",
       "excalidraw-agent-mentions": "إشارات الوكلاء",
       "excalidraw-export-grid": "تصدير الشبكة",
       "excalidraw-highlight-words": "تمييز الكلمات",
@@ -880,7 +880,7 @@ const arSA = {
       "opencode-review": "مراجعة التقدم",
       "openclaw-prompt-preflight": "الفحص قبل الإرسال",
       "openclaw-session-brief-export": "نسخ تقرير التسليم",
-      "opendaw-select-alternates": "تحديد البدائل",
+      "opendaw-select-alternates": "تحديد النغمات بالتناوب",
       "opendaw-strip-silence": "إزالة فترات الصمت",
       "helio-arpeggio-patterns": "أنماط التتابعات النغمية",
       "helio-custom-scale": "سلّم موسيقي مخصص",
@@ -938,6 +938,16 @@ const arSA = {
       "super-productivity-freshstart": "إعادة جدولة المهام المتأخرة",
       "super-productivity-focus3": "أهم 3 مهام لليوم",
       "super-productivity-quick-capture": "التقاط سريع",
+      "lapce-review-changes": "مراجعة التغييرات",
+      "codeedit-review-changes": "مراجعة التغييرات",
+      "mailspring-split-inbox": "تقسيم البريد الوارد",
+      "chrome-devtools-quick-ports": "إعدادات خادم التطوير السريعة",
+      "chrome-devtools-responsive-bar": "شريط عرض الاستجابة",
+      "mailspring-check-recipients": "التحقق من المستلمين",
+      "mailspring-palette": "أوامر البريد",
+      "mailspring-smart-followups": "تذكيرات المتابعة",
+      "storybook-story-jump": "الانتقال السريع بين القصص",
+      "storybook-viewport-bar": "شريط عرض الاستجابة",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1342,6 +1352,10 @@ const arSA = {
         "اضغط على Alt + Shift + 1, 2 أو 3 لفتح الصور، الألبومات أو المفضلة.",
       "zen-smart-history":
         "ابحث في سجلك عن موقع معين ضمن نطاق زمني، مباشرة من لوحة المفاتيح.",
+      "excalidraw-dark":
+        "اعمل على لوحة سوداء بالكامل في الوضع الداكن مع احتفاظ صورك بألوانها.",
+      "chrome-devtools-quick-ports":
+        "أدخل عنوان localhost لـ Vite أو Next.js أو Astro أو Storybook بنقرة واحدة، دون فحص المنافذ.",
     },
     modImages: {
       figcraft: {

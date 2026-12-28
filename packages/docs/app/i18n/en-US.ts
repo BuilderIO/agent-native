@@ -959,6 +959,16 @@ const enUS = {
       "super-productivity-freshstart": "Reschedule overdue tasks",
       "super-productivity-focus3": "Today three",
       "super-productivity-quick-capture": "Quick capture",
+      "lapce-review-changes": "Review changes",
+      "codeedit-review-changes": "Review changes",
+      "mailspring-split-inbox": "Split inbox",
+      "chrome-devtools-quick-ports": "Quick Dev Server Presets",
+      "chrome-devtools-responsive-bar": "Responsive Viewport Bar",
+      "mailspring-check-recipients": "Check recipients",
+      "mailspring-palette": "Mail commands",
+      "mailspring-smart-followups": "Follow-up nudges",
+      "storybook-story-jump": "Quick Story Jump",
+      "storybook-viewport-bar": "Responsive Viewport Bar",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1366,6 +1376,10 @@ const enUS = {
         "Press Alt + Shift + 1, 2 or 3 to open Photos, Albums or Favorites.",
       "zen-smart-history":
         "Search your history for one site within a date range, from the keyboard.",
+      "excalidraw-dark":
+        "Work on a true black canvas in dark mode while your photos keep their colors.",
+      "chrome-devtools-quick-ports":
+        "Fill in the localhost address for Vite, Next.js, Astro or Storybook in one click. It doesn’t scan your ports.",
     },
     modImages: {
       figcraft: {

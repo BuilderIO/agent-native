@@ -855,7 +855,7 @@ const koKR = {
       "excalidraw-tidy-diagram": "다이어그램 정리",
       "excalidraw-code-window": "코드 창",
       "excalidraw-slides": "프레임 발표",
-      "excalidraw-dark": "고정 다크 모드",
+      "excalidraw-dark": "개선된 다크 모드",
       "excalidraw-agent-mentions": "에이전트 멘션",
       "excalidraw-export-grid": "그리드 내보내기",
       "excalidraw-highlight-words": "단어 강조",
@@ -889,7 +889,7 @@ const koKR = {
       "opencode-review": "진행 상황 검토",
       "openclaw-prompt-preflight": "전송 전 확인",
       "openclaw-session-brief-export": "인계 요약 복사",
-      "opendaw-select-alternates": "대체 트랙 선택",
+      "opendaw-select-alternates": "간격별 노트 선택",
       "opendaw-strip-silence": "무음 구간 제거",
       "helio-arpeggio-patterns": "아르페지오 패턴",
       "helio-custom-scale": "사용자 지정 음계",
@@ -947,6 +947,16 @@ const koKR = {
       "super-productivity-freshstart": "기한 지난 작업 일정 재조정",
       "super-productivity-focus3": "오늘의 핵심 작업 3개",
       "super-productivity-quick-capture": "빠른 캡처",
+      "lapce-review-changes": "변경 사항 검토",
+      "codeedit-review-changes": "변경 사항 검토",
+      "mailspring-split-inbox": "분할 받은편지함",
+      "chrome-devtools-quick-ports": "빠른 개발 서버 프리셋",
+      "chrome-devtools-responsive-bar": "반응형 뷰포트 바",
+      "mailspring-check-recipients": "받는 사람 확인",
+      "mailspring-palette": "메일 명령",
+      "mailspring-smart-followups": "후속 알림",
+      "storybook-story-jump": "빠른 스토리 이동",
+      "storybook-viewport-bar": "반응형 뷰포트 바",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1357,6 +1367,10 @@ const koKR = {
         "Alt + Shift + 1, 2 또는 3을 눌러 사진, 앨범 또는 즐겨찾기를 엽니다.",
       "zen-smart-history":
         "키보드로 날짜 범위를 지정하여 특정 사이트의 방문 기록을 검색합니다.",
+      "excalidraw-dark":
+        "사진의 색상을 유지하면서 다크 모드의 순수 검은색 캔버스에서 작업하세요.",
+      "chrome-devtools-quick-ports":
+        "한 번의 클릭으로 Vite, Next.js, Astro 또는 Storybook의 localhost 주소를 입력합니다. 포트를 스캔하지 않습니다.",
     },
     modImages: {
       figcraft: {

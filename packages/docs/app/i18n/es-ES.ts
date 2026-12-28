@@ -869,7 +869,7 @@ const esES = {
       "excalidraw-tidy-diagram": "Organizar diagrama",
       "excalidraw-code-window": "Ventana de código",
       "excalidraw-slides": "Presentar marcos",
-      "excalidraw-dark": "Modo oscuro fijo",
+      "excalidraw-dark": "Modo oscuro corregido",
       "excalidraw-agent-mentions": "Menciones de agentes",
       "excalidraw-export-grid": "Exportar cuadrícula",
       "excalidraw-highlight-words": "Resaltar palabras",
@@ -904,7 +904,7 @@ const esES = {
       "opencode-review": "Revisar progreso",
       "openclaw-prompt-preflight": "Comprobar antes de enviar",
       "openclaw-session-brief-export": "Copiar un traspaso",
-      "opendaw-select-alternates": "Seleccionar alternativas",
+      "opendaw-select-alternates": "Seleccionar notas alternas",
       "opendaw-strip-silence": "Eliminar silencios",
       "helio-arpeggio-patterns": "Patrones de arpegio",
       "helio-custom-scale": "Escala personalizada",
@@ -963,6 +963,16 @@ const esES = {
       "super-productivity-freshstart": "Reprogramar tareas vencidas",
       "super-productivity-focus3": "Tres de hoy",
       "super-productivity-quick-capture": "Captura rápida",
+      "lapce-review-changes": "Revisar cambios",
+      "codeedit-review-changes": "Revisar cambios",
+      "mailspring-split-inbox": "Bandeja de entrada dividida",
+      "chrome-devtools-quick-ports": "Accesos rápidos de servidor local",
+      "chrome-devtools-responsive-bar": "Barra de vista adaptable",
+      "mailspring-check-recipients": "Comprobar destinatarios",
+      "mailspring-palette": "Comandos de correo",
+      "mailspring-smart-followups": "Recordatorios de seguimiento",
+      "storybook-story-jump": "Salto rápido entre historias",
+      "storybook-viewport-bar": "Barra de vista adaptable",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1383,6 +1393,10 @@ const esES = {
         "Pulsa Alt + Shift + 1, 2 o 3 para abrir Fotos, Álbumes o Favoritos.",
       "zen-smart-history":
         "Busca en tu historial un sitio específico dentro de un rango de fechas, desde el teclado.",
+      "excalidraw-dark":
+        "Trabaja sobre un lienzo negro puro en modo oscuro mientras tus fotos conservan sus colores.",
+      "chrome-devtools-quick-ports":
+        "Rellena con un clic la dirección localhost para Vite, Next.js, Astro o Storybook sin escanear tus puertos.",
     },
     modImages: {
       figcraft: {

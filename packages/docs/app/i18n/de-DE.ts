@@ -868,7 +868,7 @@ const deDE = {
       "excalidraw-tidy-diagram": "Diagramm aufräumen",
       "excalidraw-code-window": "Code-Fenster",
       "excalidraw-slides": "Frames präsentieren",
-      "excalidraw-dark": "Fester Dunkelmodus",
+      "excalidraw-dark": "Korrigierter Dunkelmodus",
       "excalidraw-agent-mentions": "Agenten-Erwähnungen",
       "excalidraw-export-grid": "Raster exportieren",
       "excalidraw-highlight-words": "Wörter hervorheben",
@@ -903,7 +903,7 @@ const deDE = {
       "opencode-review": "Fortschritt überprüfen",
       "openclaw-prompt-preflight": "Vor dem Senden prüfen",
       "openclaw-session-brief-export": "Übergabe kopieren",
-      "opendaw-select-alternates": "Alternativen auswählen",
+      "opendaw-select-alternates": "Abwechselnde Noten auswählen",
       "opendaw-strip-silence": "Stille entfernen",
       "helio-arpeggio-patterns": "Arpeggio-Muster",
       "helio-custom-scale": "Benutzerdefinierte Tonleiter",
@@ -961,6 +961,16 @@ const deDE = {
       "super-productivity-freshstart": "Überfällige Aufgaben verschieben",
       "super-productivity-focus3": "Drei für heute",
       "super-productivity-quick-capture": "Schnellerfassung",
+      "lapce-review-changes": "Änderungen prüfen",
+      "codeedit-review-changes": "Änderungen prüfen",
+      "mailspring-split-inbox": "Geteilter Posteingang",
+      "chrome-devtools-quick-ports": "Schnellvorlagen für Dev-Server",
+      "chrome-devtools-responsive-bar": "Responsive-Viewport-Leiste",
+      "mailspring-check-recipients": "Empfänger prüfen",
+      "mailspring-palette": "Mail-Befehle",
+      "mailspring-smart-followups": "Nachfass-Hinweise",
+      "storybook-story-jump": "Schnellsprung zu Stories",
+      "storybook-viewport-bar": "Responsive-Viewport-Leiste",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1382,6 +1392,10 @@ const deDE = {
         "Drücken Sie Alt + Shift + 1, 2 oder 3, um Fotos, Alben oder Favoriten zu öffnen.",
       "zen-smart-history":
         "Durchsuchen Sie Ihren Verlauf per Tastatur nach einer Website innerhalb eines Zeitraums.",
+      "excalidraw-dark":
+        "Arbeiten Sie im Dunkelmodus auf einer tiefschwarzen Zeichenfläche, während Ihre Fotos ihre Farben behalten.",
+      "chrome-devtools-quick-ports":
+        "Fügt die localhost-Adresse für Vite, Next.js, Astro oder Storybook mit einem Klick ein, ohne Ihre Ports zu scannen.",
     },
     modImages: {
       figcraft: {
