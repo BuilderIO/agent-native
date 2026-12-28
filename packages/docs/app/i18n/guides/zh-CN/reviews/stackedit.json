@@ -365,8 +365,8 @@
       "t": "如何在 Zettlr 中设置项目"
     },
     "rev:stackedit:speed": {
-      "h": "1919390e6960",
-      "t": "我们在 Mac 上对比测试了 StackEdit 和 Zettlr 的速度。Typora 未参与此次测试。"
+      "h": "431cf2d0bd13",
+      "t": "StackEdit 的速度评级是在 Mac 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
     },
     "rev:stackedit:perf": {
       "h": "7a5aadbd63d0",
@@ -377,8 +377,8 @@
       "t": "**Zettlr 更快完成了全部三项编辑操作。** 粘贴文档在 StackEdit 中用时 1.53 秒，在 Zettlr 中用时 0.23 秒。在 5,881 处替换一个词在 StackEdit 中用时 2.95 秒，在 Zettlr 中用时 0.41 秒。撤销该更改分别用时 2.07 秒和 0.36 秒。StackEdit 的用时包含更新文本旁格式化预览的时间。"
     },
     "rev:stackedit:perfText.scope": {
-      "h": "1919390e6960",
-      "t": "我们在 Mac 上对比测试了 StackEdit 和 Zettlr 的速度。Typora 未参与此次测试。"
+      "h": "431cf2d0bd13",
+      "t": "StackEdit 的速度评级是在 Mac 上与 Zettlr 比较得出的。Typora 未包含在此次测试中。"
     },
     "rev:stackedit:perfText.method": {
       "h": "31e2169a89e2",

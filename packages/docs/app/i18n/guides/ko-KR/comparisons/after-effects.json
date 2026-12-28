@@ -641,8 +641,8 @@
       "t": "타임라인 아래에 Speed 그래프가 열려 있다."
     },
     "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "68a6b232ced3",
-      "t": "Linux에서 EffectCraft와 비교해 렌더링 시간을 측정했습니다. After Effects는 해당 테스트에 포함되지 않았습니다."
+      "h": "f4b391954dc4",
+      "t": "HyperFrames의 등급은 Linux에서 EffectCraft와의 렌더링 비교를 다룹니다. After Effects는 그 테스트의 일부가 아니었습니다."
     },
     "cmp:after-effects:add[0].scope": {
       "h": "8fec63f40577",
@@ -657,8 +657,8 @@
       "t": "각 앱에서 동일한 무음 10초짜리 장면 세 개를 만들었습니다. 프로세스를 시작하는 시점부터 H.264 파일에 대한 마지막 쓰기까지 각 렌더링 시간을 측정했습니다. 어느 앱을 먼저 실행할지 번갈아 했으며 EffectCraft부터 시작했습니다. 18개 영상 모두 1920 × 1080, 초당 25프레임으로 250프레임을 담고 있었습니다. EffectCraft는 텍스트에는 프로세서를, 나머지 두 작업에는 그래픽 카드를 선택했습니다. 이 등급은 렌더링만을 대상으로 합니다. After Effects를 상대로 한 EffectCraft의 등급은 별도의 Mac 테스트에서 나온 것입니다."
     },
     "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "e4088674f7ad",
-      "t": "Linux에서 NVIDIA L4를 갖춘 EffectCraft와 비교해 렌더링만 시간을 측정했습니다. 앱마다 품질 설정이 달랐습니다."
+      "h": "5e0e1931c529",
+      "t": "HyperFrames와 EffectCraft는 서로 다른 품질 설정을 사용했고 크기가 매우 다른 파일을 만들었습니다. 이 비교는 Linux에서 NVIDIA L4를 사용한 렌더링만 다룹니다."
     },
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",

@@ -641,8 +641,8 @@
       "t": "タイムラインの下に Speed グラフが開いています。"
     },
     "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "68a6b232ced3",
-      "t": "LinuxでEffectCraftに対してレンダリングを計測しました。After Effectsはそのテストには含まれていませんでした。"
+      "h": "f4b391954dc4",
+      "t": "HyperFramesのグレードはLinuxでEffectCraftを相手にレンダリングした結果を対象としています。After Effectsはそのテストに含まれていませんでした。"
     },
     "cmp:after-effects:add[0].scope": {
       "h": "8fec63f40577",
@@ -657,8 +657,8 @@
       "t": "各アプリで同じ、音声のない10秒間のシーンを3つ作成しました。各レンダリングは、処理を開始してからH.264ファイルへの最後の書き込みまでを計測しました。最初に実行するアプリを交互にし、EffectCraftから始めました。18本すべての動画に、1920 × 1080、25フレーム/秒で250フレームが含まれていました。EffectCraftはテキストにプロセッサを、他の2つの作業にグラフィックスカードを選択しました。これらのグレードはレンダリングのみを対象としています。After Effectsに対するEffectCraftのグレードは、別なMacテストに基づいています。"
     },
     "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "e4088674f7ad",
-      "t": "レンダリングのみを、NVIDIA L4を搭載したLinuxでEffectCraftに対して計測しました。各アプリは異なる品質設定を使用しました。"
+      "h": "5e0e1931c529",
+      "t": "HyperFramesとEffectCraftは異なる品質設定を使用し、生成されたファイルのサイズも大きく異なりました。この比較はLinux上のNVIDIA L4でのレンダリングのみを対象としています。"
     },
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",

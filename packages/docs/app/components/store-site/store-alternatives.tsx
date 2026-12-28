@@ -1162,6 +1162,7 @@ function AppSections({
             <div className={actionLinks}>
               {found && (
                 <Link
+                  data-an-prefetch="viewport"
                   to={found.path}
                   className={buttonClassName({
                     variant: "secondary",
@@ -1225,6 +1226,7 @@ function AppSections({
             <h3 className="m-0 text-2xl font-medium tracking-tight">
               {about ? (
                 <Link
+                  data-an-prefetch="viewport"
                   to={about}
                   className="inline-flex items-center gap-3 underline-offset-4 hover:underline"
                 >

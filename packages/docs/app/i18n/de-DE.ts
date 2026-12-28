@@ -1693,6 +1693,10 @@ const deDE = {
     alternativeToSince2023:
       "Die Berichte von AlternativeTo stammen aus der Zeit ab 2023.",
     ownVideo: "Gezählt aus Kommentaren unter unserem eigenen Video.",
+    trackerVerdicts:
+      "Die meisten dieser Berichte stammen aus dem eigenen GitHub-Tracker des Projekts, an den sich Menschen vor allem mit Problemen wenden. Absturz- und Fehlermeldungen ohne Gesamturteil werden nicht gezählt.",
+    trackerEarly:
+      "Die meisten dieser Berichte stammen aus dem eigenen GitHub-Tracker des Projekts, an den sich Menschen vor allem mit Problemen wenden. Absturz- und Fehlermeldungen ohne Gesamturteil werden nicht gezählt. Sie betreffen frühe Versionen, meist 0.1 bis 0.4, aus November und Dezember 2026.",
     noneFound:
       "Wir fanden keine Erfahrungsberichte aus erster Hand für eine Bewertung.",
     designSearch:
@@ -4688,6 +4692,8 @@ const deDE = {
     native: "Natives Format",
     nativeNote:
       "Das ist das eigene Dateiformat von {{app}}, daher gibt es nichts zu bewerten.",
+    weightedOther:
+      "{{app}}: Die Gesamtnote ist ein gewichteter Durchschnitt der anderen Noten.",
     borderline: "Grenzfall",
     borderlineNote:
       "{{column}} ({{app}}): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen {{low}} und {{high}}.",
@@ -4708,6 +4714,7 @@ const deDE = {
     notCompared: "Nicht verglichen",
     cantTestYet: "Noch nicht testbar",
     tooFewReports: "Zu wenige Berichte",
+    notEnoughReviews: "Noch nicht genug Bewertungen",
     new: "Neu",
     noDatedReleases: "Keine datierten Releases",
     couldntCheck: "Nicht prüfbar",

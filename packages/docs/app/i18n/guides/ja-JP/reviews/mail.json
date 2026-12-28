@@ -45,8 +45,8 @@
       "t": "**コンピューターで複数のGmailアカウントを扱っている場合は、Agent-Native Mailをお試しください。** Gmailアドレスを離れることなく、すべてを対象にした1回の検索、キーボードによる仕分け、カスタム受信トレイ分割が欲しい場合に適しています。\n\n**Chromeでのオフラインアクセスや、電話とデスクトップで1つのアプリに頼っている場合は、Gmailを使い続けてください。** 1つの受信トレイで散らかりを減らしたいだけなら、まずGmailのPromotionsタブとSocialタブをオフにしてください。"
     },
     "rev:mail:feedback": {
-      "h": "e9e467846fc2",
-      "t": "Builder.io は Agent-Native Mail を開発し、このサイトを運営しています。自社アプリも、他のアプリと同じ基準で評価しています。\n\nAgent-Native Mail の説明は、Apps & Mods の一覧、オープンソースのテンプレートコード、および合成メールを使用した公開スクリーンショットに基づいています。テストした Gmail アカウントは 1 つです。複数アカウントを横断する検索や、画像に写っている mod（Priority Inbox、Docked Compose、Unanswered questions、Split Reading Pane）は試していません。Gmail の機能説明は Google のヘルプページに基づいています。"
+      "h": "5b2d423181da",
+      "t": "Builder.ioはAgent-Native Mailを作成し、このサイトも運営しています。自社アプリも他のアプリと同じルールで評価しています。\n\nAgent-Native Mailの説明は、Apps & Modsの一覧、オープンソースのテンプレートコード、公開済みのスクリーンショットに基づいており、いずれも合成メールを使用しています。検索結果は単一のGmailアカウントを対象としています。アカウントをまたぐ検索は未検証であり、写真に示されたmod（Priority Inbox、Docked Compose、Unanswered questions、Split Reading Pane）も同様です。Gmailの機能の説明はGoogleのヘルプページに基づいています。"
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,8 +89,8 @@
       "t": "Web版Gmailのアップデートを5か月で確認しました。Googleの発表からは、すべての展開がいつ完了したかは分かりません。"
     },
     "rev:mail:method[1][0]": {
-      "h": "907d602441c3",
-      "t": "Apps & Mods の一覧、オープンソースのテンプレートコード、および合成メールを使用した公開スクリーンショットを使用しました。テストした Gmail アカウントは 1 つです。複数アカウントを横断する検索や、画像に写っている mod は試していません。"
+      "h": "c113f2fcc80a",
+      "t": "Apps & Modsでの一覧、オープンソースのテンプレートコード、合成メールの公開済みスクリーンショットを使用しました。検索結果は単一のGmailアカウントを対象としています。アカウントをまたぐ検索は未検証であり、写真に示されたmodも同様です。"
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",

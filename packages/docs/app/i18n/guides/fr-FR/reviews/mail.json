@@ -45,8 +45,8 @@
       "t": "**Essayez Agent-Native Mail si vous jonglez avec plusieurs comptes Gmail sur un ordinateur** et que vous voulez une seule recherche sur tous, un tri au clavier et des divisions personnalisées de la boîte de réception sans quitter votre adresse Gmail.\n\n**Restez avec Gmail si vous dépendez de l'accès hors ligne dans Chrome ou d'une seule application sur téléphone et ordinateur.** Si vous voulez seulement moins d'encombrement dans une seule boîte de réception, désactivez d'abord les onglets Promotions et Social de Gmail."
     },
     "rev:mail:feedback": {
-      "h": "e9e467846fc2",
-      "t": "Builder.io crée Agent-Native Mail et exploite ce site. Nous notons nos propres applications selon les mêmes règles que les autres.\n\nLes descriptions d'Agent-Native Mail proviennent de sa fiche Apps & Mods, du code de son modèle open source et de nos captures publiées, toutes avec des e-mails synthétiques. Nous avons testé un seul compte Gmail. Nous n'avons pas essayé la recherche multi-comptes ni les mods illustrés (Priority Inbox, Docked Compose, Unanswered questions et Split Reading Pane). Les descriptions des fonctions de Gmail proviennent des pages d'aide de Google."
+      "h": "5b2d423181da",
+      "t": "Builder.io crée Agent-Native Mail et exploite ce site. Nous notons nos propres applications selon les mêmes règles que les autres.\n\nLes descriptions d'Agent-Native Mail viennent de sa fiche Apps & Mods, du code de son modèle open-source et de nos captures d'écran publiées, toutes avec du courrier synthétique. Nos résultats de recherche couvrent un seul compte Gmail. La recherche multi-comptes reste non vérifiée, tout comme les mods illustrés (Priority Inbox, Docked Compose, Unanswered questions et Split Reading Pane). Les descriptions des fonctionnalités de Gmail viennent des pages d'aide de Google."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,8 +89,8 @@
       "t": "Nous avons confirmé des mises à jour de Gmail sur le web dans cinq mois. Les annonces de Google ne nous disent pas quand chaque déploiement s'est terminé."
     },
     "rev:mail:method[1][0]": {
-      "h": "907d602441c3",
-      "t": "Nous avons utilisé sa fiche dans Apps & Mods, le code du modèle open source et nos captures publiées d'e-mails synthétiques. Nous avons testé un seul compte Gmail. Nous n'avons pas essayé la recherche multi-comptes ni les mods illustrés."
+      "h": "c113f2fcc80a",
+      "t": "Nous avons utilisé sa fiche dans Apps & Mods, le code du modèle open-source et nos captures d'écran publiées de courrier synthétique. Nos résultats de recherche couvrent un seul compte Gmail. La recherche multi-comptes reste non vérifiée, tout comme les mods illustrés."
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",

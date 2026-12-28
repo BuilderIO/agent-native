@@ -365,7 +365,7 @@ export const excel: GuideData = {
       "GenOffice Sheets":
         "On a Mac, we compared GenOffice Sheets with GridCraft on opening a workbook and a CSV, pasting and saving with 120,000 rows.",
       GridCraft:
-        "We timed GridCraft for Mac. Get installs the web edition, which we timed separately against Google Sheets.",
+        "The Excel comparison covers GridCraft for Mac. Get installs the web edition covered in the Google Sheets comparison.",
     },
     runs: speed.runs.map(({ app, tasks }) => ({
       app,

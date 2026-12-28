@@ -213,8 +213,8 @@
       "t": "Pouvez-vous modifier une seule partie d’une image ?"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "0b96015f95e7",
-      "t": "**Oui, en associant un masque ou une image de référence au bon modèle.** Un masque indique à ComfyUI où se trouve un manteau, puis une autre étape lui donne une nouvelle couleur. Les modèles de contrôle peuvent suivre un contour, une pose ou un masque 3D."
+      "h": "bb38ba640344",
+      "t": "**Peignez un masque sur la partie que vous voulez remplacer.** Dans la photo ci-dessous, nous avons masqué le bus rouillé. ComfyUI l'a repeint en rouge rouille et a laissé le ciel, la montagne et le désert inchangés."
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
@@ -533,8 +533,8 @@
       "t": "Canvas ComfyUI en direct montrant les huit zones reliées du workflow d'inpainting du bus masqué, du chargement de la photo et du checkpoint au sampler jusqu'à l'aperçu du résultat enregistré"
     },
     "rev:comfyui:story:one-area.b[3].t[0]": {
-      "h": "8213fcd814eb",
-      "t": "Les utilisateurs chargent aussi des fichiers de style appelés LoRAs pour garder un rendu cohérent d'une bande dessinée à l'autre, ou restaurer de vieilles photos argentiques avant de les finir dans Photoshop ou Lightroom. Nous avons testé l'inpainting en local en peignant par-dessus un bus dans une photo du désert et en lançant l'inpainting SD 1.5 dans ComfyUI, qui a repeint le bus masqué en bus rouge rouille intact, tandis que le ciel, la montagne et le désert restaient inchangés. Nous n'avons pas testé nous-mêmes le contrôle de référence."
+      "h": "6b67c10d7bb6",
+      "t": "Le workflow ci-dessus utilise l'inpainting SD 1.5 sur votre propre ordinateur. Pour plus de contrôle sur la forme d'un remplacement, un modèle de contrôle peut suivre un contour ou une pose. Nous n'avons pas essayé cette étape supplémentaire."
     }
   }
 }

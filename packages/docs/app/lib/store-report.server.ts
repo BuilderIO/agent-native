@@ -24,6 +24,7 @@ import {
   pilotIds,
   communitySample,
   benchmarkFeedback,
+  isOwnApp,
   isRecounted,
   currentReports,
   reportsNeeded,
@@ -326,14 +327,14 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "omnigraffle",
       replacesSourceNote: true,
-      note: `We timed Graphviz Online against Mermaid Live Editor on Linux. ${original} wasn’t in this test.`,
+      note: `The Linux results compare Graphviz Online with Mermaid Live Editor. ${original} wasn’t in this test.`,
     };
   }
   if (name === "StackEdit" && reviewId === "stackedit")
     return {
       source: "stackedit",
       href: "/apps/reviews/stackedit/#performance",
-      note: "We timed StackEdit against Zettlr on a Mac. Typora wasn’t in this test.",
+      note: "StackEdit’s speed grade compares it with Zettlr on a Mac. Typora wasn’t in this test.",
     };
   if (slug === "typora" && reviewId === "marktext") {
     if (name === "MarkText")
@@ -341,7 +342,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
         source: "marktext",
         href: "/apps/reviews/marktext/#performance",
         replacesSourceNote: true,
-        note: "We timed MarkText against Zettlr on Linux, three rounds each. Typora wasn't in this test.",
+        note: "MarkText’s speed grade compares it with Zettlr on Linux. Typora wasn't in this test.",
       };
     if (name === "Zettlr")
       return {
@@ -602,7 +603,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
         feedback: feedback.score,
         feedbackGap: feedback.gap,
         feedbackSource: feedbackSource(row.app, feedback, sources),
-        feedbackCount: feedback.total || (isRecounted(row.app) ? 0 : undefined),
+        feedbackCount: isOwnApp(row.app)
+          ? undefined
+          : feedback.total || (isRecounted(row.app) ? 0 : undefined),
         reports: feedback.total,
         whyMissing: {
           Compatibility: noFileTest.get(id),
@@ -620,7 +623,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
     feedback: feedback.score,
     feedbackGap: feedback.gap,
     feedbackSource: feedbackSource(guide.name, feedback, originalSources),
-    feedbackCount: feedback.total || (isRecounted(guide.name) ? 0 : undefined),
+    feedbackCount: isOwnApp(guide.name)
+      ? undefined
+      : feedback.total || (isRecounted(guide.name) ? 0 : undefined),
     development: development(guide.name)?.score ?? null,
     compares: comparesFiles(guide.slug),
     compatibility: fileGrade(guide.slug, guide.name),

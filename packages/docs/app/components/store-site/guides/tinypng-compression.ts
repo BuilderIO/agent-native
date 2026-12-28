@@ -24,7 +24,7 @@ export const compressionTrial = {
     TinyPNG:
       "TinyPNG’s time includes uploading the picture and downloading the result.",
     Squoosh:
-      "We chose OxiPNG and WebP after opening the file in Squoosh. We tested squoosh.app. Get installs a modified version.",
+      "The times for squoosh.app include choosing OxiPNG and WebP after opening the file. Get installs a modified version.",
     MAZANOKE:
       "MAZANOKE finished all three jobs fastest and produced the largest compressed JPEGs.",
   },

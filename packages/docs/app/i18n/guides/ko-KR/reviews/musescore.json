@@ -89,12 +89,12 @@
       "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김했습니다. 별도의 Mac 테스트에서는 1,920마디 조옮김에 25.92초가 걸렸습니다. 표에서는 MuseScore Studio에 Linux 결과를 사용합니다."
     },
     "rev:musescore:method[0][0]": {
-      "h": "cc9d49790e90",
-      "t": "Linux에서 MuseScore Studio 4.7.8로 Sibelius 7.5.1에서 MusicXML로 내보낸 중세 악보 12개를 열었어요. 가져온 악보를 다시 MusicXML로 내보내 파트, 마디, 음높이, 기보된 리듬, 가사를 비교했어요. 기보된 리듬이 유지된 반올림 차이는 무시했어요."
+      "h": "5c3c0ca46012",
+      "t": "유난히 어려운 악보 63개는 13세기와 14세기 다성 음악을 위한 중세 음률 표기법(mensural notation)을 사용합니다. Sibelius 7.5.1에서 MusicXML로 내보낸 것입니다. 저희는 Linux에서 MuseScore Studio 4.7.8으로 이 악보들을 열고 내보낸 MusicXML을 파트별, 마디별로 원본과 비교했습니다."
     },
     "rev:musescore:method[1][0]": {
-      "h": "bfbc7a9d9ba1",
-      "t": "12개 중 8개가 일치했어요. 악보 하나에서는 가사 항목 두 개가 사라졌어요. 나머지 세 개는 MuseScore 변환기가 처리를 멈췄어요. 악보 경고를 무시하도록 설정했을 때는 세 악보 모두 일부 음표 길이가 바뀌었고, 그중 하나에서는 가사 항목 24개가 사라졌어요."
+      "h": "c7b80f153090",
+      "t": "경고를 무시하지 않고도 열린 악보 45개 중 41개는 일치했고 4개는 가사만 누락했습니다. 경고를 무시해야 했던 18개는 모두 튜플릿 괄호가 사라지고 음표 길이가 달라져 있었습니다. 두 그룹을 합쳐 15개에서는 한 음표에 들어간 항목 2개가 같은 절 번호를 공유할 때 가사가 누락되었습니다."
     },
     "rev:musescore:method[2][0]": {
       "h": "cbebe3967d5b",
@@ -153,12 +153,12 @@
       "t": "먼저 Sibelius Artist 또는 Ultimate에서 MusicXML을 내보내세요. 무료 버전인 Sibelius First에서는 내보낼 수 없습니다."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
-      "h": "5868a93f841a",
-      "t": "악보 12개 중 8개 일치"
+      "h": "70466fbc61e2",
+      "t": "63개 악보 중 41개 일치"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "50b31b9f9d14",
-      "t": "가져온 일부 악보는 가사를 잃을 수 있고, **악보 경고를 무시해야 할 수도 있습니다**. 그러면 음표 길이가 달라질 수 있습니다(저희 Sibelius 악보 12개 중 1개에서 가사 2개가 사라졌고, 3개는 경고를 무시해야 했으며, 그중 1개에서는 음표 길이가 바뀌고 가사 24개가 사라졌습니다)."
+      "h": "92e972983a63",
+      "t": "**가사와 리듬을 원본과 비교해 확인하세요.** MuseScore는 한 음표의 두 번째 가사를 가끔 누락했습니다. 경고를 무시해야 했던 악보 18개는 모두 음표 길이가 달라져 있었습니다."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -381,8 +381,8 @@
       "t": "유료 Ultimate 버전입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "MuseScore Studio는 Linux에서 240마디를 0.33초 만에 조옮김한 반면, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First는 훨씬 더 긴 악보로 Mac에서 별도로 측정했습니다."
+      "h": "dc48d34def3f",
+      "t": "MuseScore Studio는 Linux에서 마디 240개를 0.33초에 이조했고, Frescobaldi는 13.47초가 걸렸습니다. Sibelius First와의 Mac 비교에서는 훨씬 긴 악보를 사용하므로 시간을 직접 비교할 수 없습니다."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",

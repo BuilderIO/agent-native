@@ -10,7 +10,7 @@ export const concatWindowNote =
   " FilmCraft’s B, where it had an A before Concat joined, comes only from Concat opening the project faster: 0.11 against 0.29 seconds. Concat’s window was smaller than the areas we watched in the other editors, and we didn’t measure how much that helped.";
 
 export const filmcraftNote =
-  "We timed FilmCraft’s Mac app, not the web edition that Get installs.";
+  "FilmCraft’s speed grade applies to the Mac app. Get installs the web edition, so it may feel different.";
 
 export const concatNote =
   "Importing decides Concat’s grade. Its “Imported 11 files” notice lingered for about 5 seconds after the clips appeared, and without that wait Concat would score an A instead of a C. With Scrub copies left on (the default), importing can take longer." +

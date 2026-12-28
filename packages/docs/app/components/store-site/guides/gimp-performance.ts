@@ -15,7 +15,7 @@ export const gimpTrial: Trial = {
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/gimp-photocraft/README.md",
   gradeNotes: {
-    GIMP: "We timed GIMP against the web version of PhotoCraft on Linux. Photoshop wasn’t in this test.",
+    GIMP: "GIMP’s Linux results compare it with PhotoCraft’s web edition. Photoshop wasn’t in this test.",
   },
   images: [],
   runs: [

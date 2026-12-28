@@ -26,10 +26,11 @@ A comment on our Clips video that reports a sign-in fault is a bug report with n
 
 ## MaterialCraft
 
-| Report                                                                               | Date       | Counted  |
-| ------------------------------------------------------------------------------------ | ---------- | -------- |
-| [comment](https://www.youtube.com/watch?v=kWW9y_IFqf4&lc=UgyirdwP1boDKBdkDvt4AaABAg) | ~Dec 2026  | Negative |
-| [video](https://www.youtube.com/watch?v=QdZNn-8wxEs&t=302s)                          | 2026-12-16 | Negative |
+A second commenter here is counted with the [tracker reports](trackers-dec27.md).
+
+| Report                                                      | Date       | Counted  |
+| ----------------------------------------------------------- | ---------- | -------- |
+| [video](https://www.youtube.com/watch?v=QdZNn-8wxEs&t=302s) | 2026-12-16 | Negative |
 
 ## NoteCraft
 

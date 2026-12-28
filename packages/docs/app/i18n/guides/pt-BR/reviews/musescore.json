@@ -89,12 +89,12 @@
       "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundos no Linux. Em um teste separado em um Mac, transpor 1,920 compassos levou 25.92 segundos. A tabela usa o resultado do Linux para o MuseScore Studio."
     },
     "rev:musescore:method[0][0]": {
-      "h": "cc9d49790e90",
-      "t": "Abrimos 12 partituras medievais exportadas do Sibelius 7.5.1 como MusicXML no MuseScore Studio 4.7.8 em Linux. Lemos as partituras importadas de volta como MusicXML e comparamos partes, compassos, alturas, ritmos escritos e letras. Desconsideramos diferenças de arredondamento que mantiveram o ritmo escrito intacto."
+      "h": "5c3c0ca46012",
+      "t": "Essas 63 partituras excepcionalmente difíceis usam notação mensural medieval para polifonia dos séculos 13 e 14. Elas foram exportadas do Sibelius 7.5.1 como MusicXML. Abrimos essas partituras no MuseScore Studio 4.7.8 no Linux e comparamos o MusicXML exportado com cada original, parte por parte e compasso por compasso."
     },
     "rev:musescore:method[1][0]": {
-      "h": "bfbc7a9d9ba1",
-      "t": "Oito das 12 partituras corresponderam. Uma perdeu duas entradas de letra. O conversor do MuseScore parou nas outras três. Quando pedimos para ele ignorar os avisos da partitura, alterou algumas durações de notas nas três e removeu 24 entradas de letra em uma delas."
+      "h": "c7b80f153090",
+      "t": "Das 45 partituras que abriram sem avisos que exigissem atenção especial, 41 coincidiram e quatro perderam apenas a letra. Todas as 18 que exigiram ignorar avisos perderam os colchetes das quiálteras e apresentaram durações de notas alteradas. Nos dois grupos, 15 perderam a letra quando duas entradas em uma nota compartilhavam o mesmo número de verso."
     },
     "rev:musescore:method[2][0]": {
       "h": "cbebe3967d5b",
@@ -153,12 +153,12 @@
       "t": "Primeiro, exporte um arquivo MusicXML do Sibelius Artist ou Ultimate. A edição gratuita, Sibelius First, não permite exportar esse formato."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
-      "h": "5868a93f841a",
-      "t": "8 de 12 partituras corresponderam"
+      "h": "70466fbc61e2",
+      "t": "41 de 63 partituras coincidiram"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "50b31b9f9d14",
-      "t": "Algumas partituras importadas podem perder letras ou **exigir ignorar avisos da partitura**, o que pode alterar a duração das notas (nas nossas 12 partituras do Sibelius, uma perdeu duas letras e três precisaram ignorar avisos, com durações alteradas e 24 letras removidas em uma)."
+      "h": "92e972983a63",
+      "t": "**Verifique as letras e os ritmos em comparação com o original.** O MuseScore às vezes descartava a segunda letra em uma nota. Todas as 18 partituras que precisaram dispensar avisos apresentaram durações de notas alteradas."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -381,8 +381,8 @@
       "t": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem relação com este guia."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5e2dc977e14",
-      "t": "O MuseScore Studio transpôs 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. Medimos o Sibelius First separadamente em um Mac com uma partitura muito mais longa."
+      "h": "dc48d34def3f",
+      "t": "O MuseScore Studio transpos 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. A comparação no Mac com o Sibelius First usa uma partitura muito mais longa, então os tempos não são diretamente comparáveis."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
