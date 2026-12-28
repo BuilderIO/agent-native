@@ -201,8 +201,8 @@
       "t": "**ツールが多く、名前にも不慣れなため、学習の壁が高いです。** 最初の1週間は日常的な調整を探すのに手間がかかり、作業が遅くなることがあります。"
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
-      "h": "076375705a47",
-      "t": "**通常の「Noise Reduction」スライダーを使ってください。**Agent-NativeのLightCraftでは、RAWの書き出しにおいてAI Denoiseによる違いはありませんでした。"
+      "h": "9e843d19dd08",
+      "t": "**AIツールは設定が必要です。**被写体の選択、ノイズ低減、写真の拡大など、作業ごとにモデルをダウンロードする必要があります。「Sky」や「Subject」専用のボタンはありません。"
     },
     "alt:lightroom:app:darktable.rev.bad[3]": {
       "h": "014030289380",
@@ -347,6 +347,10 @@
     "alt:lightroom:app:lightcraft.rev.bad[3]": {
       "h": "a9578ed66013",
       "t": "**まだアルファ版ソフトウェアで、クラウドバックアップはありません。** すべてが1台のコンピューター上にあり、頼れるオンラインコピーはありません。"
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[4]": {
+      "h": "076375705a47",
+      "t": "**通常の「Noise Reduction」スライダーを使ってください。**Agent-NativeのLightCraftでは、RAWの書き出しにおいてAI Denoiseによる違いはありませんでした。"
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "3e3277e3245e",

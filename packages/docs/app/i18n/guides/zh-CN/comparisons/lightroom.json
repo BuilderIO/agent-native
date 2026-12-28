@@ -201,8 +201,8 @@
       "t": "**它工具众多、名称陌生，上手门槛很高。** 第一周里，找常用的调整项都会拖慢你的速度。"
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
-      "h": "076375705a47",
-      "t": "**使用常规的 Noise Reduction 滑块。**在 Agent-Native 提供的 LightCraft 中，AI Denoise 对我们的 RAW 导出结果没有任何影响。"
+      "h": "9e843d19dd08",
+      "t": "**AI 工具需要先设置。**每项任务都需要下载模型，包括选择主体、降噪或放大照片，而且没有专门的 Sky 或 Subject 按钮。"
     },
     "alt:lightroom:app:darktable.rev.bad[3]": {
       "h": "014030289380",
@@ -347,6 +347,10 @@
     "alt:lightroom:app:lightcraft.rev.bad[3]": {
       "h": "a9578ed66013",
       "t": "**它仍是 alpha 软件，也没有云备份。** 所有内容都保存在一台电脑上，没有在线副本可兜底。"
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[4]": {
+      "h": "076375705a47",
+      "t": "**使用常规的 Noise Reduction 滑块。**在 Agent-Native 提供的 LightCraft 中，AI Denoise 对我们的 RAW 导出结果没有任何影响。"
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "3e3277e3245e",

@@ -201,8 +201,8 @@
       "t": "**它工具繁多且名稱陌生，學習曲線很陡。** 第一週要找到日常調整選項可能會拖慢你的速度。"
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
-      "h": "076375705a47",
-      "t": "**請使用一般的 Noise Reduction 滑桿。**在 Agent-Native 的 LightCraft 中，AI Denoise 對我們的 RAW 匯出結果沒有任何影響。"
+      "h": "9e843d19dd08",
+      "t": "**AI 工具需要設定。**每項工作都得先下載模型，無論是選取主體、降噪或放大照片都一樣，而且沒有專用的 Sky 或 Subject 按鈕。"
     },
     "alt:lightroom:app:darktable.rev.bad[3]": {
       "h": "014030289380",
@@ -347,6 +347,10 @@
     "alt:lightroom:app:lightcraft.rev.bad[3]": {
       "h": "a9578ed66013",
       "t": "**它仍是 alpha 軟體，且沒有雲端備份。** 所有內容只存放在一台電腦上，沒有線上副本可備援。"
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[4]": {
+      "h": "076375705a47",
+      "t": "**請使用一般的 Noise Reduction 滑桿。**在 Agent-Native 的 LightCraft 中，AI Denoise 對我們的 RAW 匯出結果沒有任何影響。"
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "3e3277e3245e",

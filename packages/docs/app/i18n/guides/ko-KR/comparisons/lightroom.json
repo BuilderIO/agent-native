@@ -201,8 +201,8 @@
       "t": "**도구가 많고 이름이 낯설어 배우기가 어렵습니다.** 일상적인 조정을 찾는 데 첫 주에 속도가 늦어질 수 있습니다."
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
-      "h": "076375705a47",
-      "t": "**일반 Noise Reduction 슬라이더를 사용하세요.** Agent-Native의 LightCraft에서는 AI Denoise가 RAW 내보내기 결과에 아무런 차이를 만들지 않았습니다."
+      "h": "9e843d19dd08",
+      "t": "**AI 도구는 설정이 필요합니다.** 피사체 선택, 노이즈 감소, 사진 확대 등 각 작업에 모델을 다운로드해야 하며, 하늘이나 피사체를 바로 선택하는 전용 버튼은 없습니다."
     },
     "alt:lightroom:app:darktable.rev.bad[3]": {
       "h": "014030289380",
@@ -347,6 +347,10 @@
     "alt:lightroom:app:lightcraft.rev.bad[3]": {
       "h": "a9578ed66013",
       "t": "**아직 알파 소프트웨어이며 클라우드 백업이 없습니다.** 모든 것이 한 컴퓨터에 남아 있고 되돌아갈 온라인 사본이 없습니다."
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[4]": {
+      "h": "076375705a47",
+      "t": "**일반 Noise Reduction 슬라이더를 사용하세요.** Agent-Native의 LightCraft에서는 AI Denoise가 RAW 내보내기 결과에 아무런 차이를 만들지 않았습니다."
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "3e3277e3245e",

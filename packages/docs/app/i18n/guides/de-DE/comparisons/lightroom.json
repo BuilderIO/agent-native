@@ -201,8 +201,8 @@
       "t": "**Seine vielen Werkzeuge und ungewohnten Namen haben eine steile Lernkurve.** Alltagsanpassungen zu finden kann Sie in der ersten Woche ausbremsen."
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
-      "h": "076375705a47",
-      "t": "**Verwenden Sie den regulären Regler Noise Reduction.** AI Denoise machte bei unserem RAW-Export in LightCraft von Agent-Native keinen Unterschied."
+      "h": "9e843d19dd08",
+      "t": "**KI-Werkzeuge müssen eingerichtet werden.** Für jede Aufgabe müssen Sie ein Modell herunterladen, egal ob Sie ein Motiv auswählen, Rauschen reduzieren oder ein Foto vergrößern möchten. Eine eigene Schaltfläche für Himmel oder Motiv gibt es nicht."
     },
     "alt:lightroom:app:darktable.rev.bad[3]": {
       "h": "014030289380",
@@ -347,6 +347,10 @@
     "alt:lightroom:app:lightcraft.rev.bad[3]": {
       "h": "a9578ed66013",
       "t": "**Es ist noch Alpha-Software ohne Cloud-Backup.** Alles bleibt auf einem Computer, ohne Online-Kopie als Rückfallebene."
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[4]": {
+      "h": "076375705a47",
+      "t": "**Verwenden Sie den regulären Regler Noise Reduction.** AI Denoise machte bei unserem RAW-Export in LightCraft von Agent-Native keinen Unterschied."
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "3e3277e3245e",

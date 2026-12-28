@@ -201,8 +201,8 @@
       "t": "**Suas muitas ferramentas e nomes desconhecidos têm uma curva de aprendizado íngreme.** Encontrar ajustes do dia a dia pode deixar você mais lento na primeira semana."
     },
     "alt:lightroom:app:darktable.rev.bad[2]": {
-      "h": "076375705a47",
-      "t": "**Use o controle deslizante Noise Reduction comum.** O AI Denoise não fez diferença na nossa exportação RAW no LightCraft do Agent-Native."
+      "h": "9e843d19dd08",
+      "t": "**As ferramentas de IA precisam ser configuradas.** Cada tarefa exige o download de um modelo, seja para selecionar o objeto principal da foto, reduzir ruído ou ampliar uma foto, e não há um botão específico para Sky ou Subject."
     },
     "alt:lightroom:app:darktable.rev.bad[3]": {
       "h": "014030289380",
@@ -347,6 +347,10 @@
     "alt:lightroom:app:lightcraft.rev.bad[3]": {
       "h": "a9578ed66013",
       "t": "**Ele ainda é um software alpha sem backup na nuvem.** Tudo fica em um único computador, sem uma cópia online para recorrer."
+    },
+    "alt:lightroom:app:lightcraft.rev.bad[4]": {
+      "h": "076375705a47",
+      "t": "**Use o controle deslizante Noise Reduction comum.** O AI Denoise não fez diferença na nossa exportação RAW no LightCraft do Agent-Native."
     },
     "alt:lightroom:app:lightcraft.rev.q[0].text": {
       "h": "3e3277e3245e",
