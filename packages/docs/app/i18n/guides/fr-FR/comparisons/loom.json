@@ -61,12 +61,12 @@
       "t": "Combien coûte Loom ?"
     },
     "alt:loom:orig.rev.qa[0].a": {
-      "h": "7ebc7b19c505",
-      "t": "**Gratuit jusqu’à 25 vidéos de cinq minutes chacune.** L’offre Business coûte $18 par personne et par mois, et Business + AI coûte $24 par personne et par mois.\n\nLe paiement annuel revient moins cher. Ces prix proviennent d’une vérification effectuée le December 10, 2026. Consultez donc la liste des prix de Loom avant de payer."
+      "h": "56008b5bc887",
+      "t": "**Starter est gratuit pour jusqu’à 25 vidéos de cinq minutes chacune.** En facturation mensuelle, Business coûte $18 par personne et Business + AI coûte $24 par personne."
     },
     "alt:loom:orig.rev.qa[0].sources[0]": {
-      "h": "ff4a24fdec0c",
-      "t": "Avis de ScreenOtter sur Loom, December 10, 2026. ScreenOtter propose un enregistreur concurrent"
+      "h": "d060e6b301b2",
+      "t": "Formules et tarifs de Loom"
     },
     "alt:loom:orig.rev.qa[1].q": {
       "h": "3098c68ab3e6",
@@ -77,8 +77,8 @@
       "t": "**Business + AI**, à $24 par personne et par mois. Cette offre ajoute aussi des résumés et supprime les mots de remplissage."
     },
     "alt:loom:orig.rev.qa[1].sources[0]": {
-      "h": "ff4a24fdec0c",
-      "t": "Avis de ScreenOtter sur Loom, December 10, 2026. ScreenOtter propose un enregistreur concurrent"
+      "h": "d060e6b301b2",
+      "t": "Formules et tarifs de Loom"
     },
     "alt:loom:app:cap.intro": {
       "h": "c4d913b6bf23",
@@ -313,8 +313,8 @@
       "t": "**Essayez Cap si vous voulez enregistrer et monter sur votre propre ordinateur.** Sa formule gratuite est réservée à un usage personnel. Pour les enregistrements professionnels, il faut une licence de bureau payante ou Cap Pro.\n\n**Essayez Agent-Native Clips si vous avez atteint la limite de 25 vidéos de Loom ou ne voulez pas payer pour le découpage.** L’application est encore en version bêta, et vous devez connecter vous-même le stockage.\n\n**Gardez Loom si vous enregistrez sur votre téléphone** ou si vous voulez que Loom s’occupe de vos vidéos."
     },
     "cmp:loom:method": {
-      "h": "c21918ef2d41",
-      "t": "Nous n'avons pas noté Loom sur la Personnalisation.\n\nCe que nous disons sur les fonctionnalités, les plans et les prix de Loom provient de l'avis de ScreenOtter du 10 décembre 2026. Son auteur a essayé Loom en version d'essai et a tiré les détails des plans de la liste de prix et des pages d'aide de Loom.\n\nScreenOtter fabrique un enregistreur rival. Nous n'avons pas vérifié nous-mêmes la liste de prix de Loom, alors consultez-la avant de payer.\n\nPour Agent-Native Clips et Cap, nous avons utilisé leur documentation publique et leur code, y compris le code de tarification de Cap. Le tableau de prix de Cap ne liste les enregistrements locaux illimités que pour les plans payants, alors que la même page indique que les plans gratuits n'ont pas de limite de durée.\n\nLes notes de version de Clips mentionnent des enregistrements de plus de cinq minutes, et une application mobile Agent-Native qui enregistre la vidéo de la caméra. Le code de Cap est ouvert sous AGPLv3 et MIT, et une copie que vous compilez vous-même ne nécessite aucune licence payante.\n\nNous avons ouvert les mêmes 10 enregistrements MP4 de la documentation Microsoft de VS Code dans Cap 0.7.1 sur un Mac et dans le lecteur de fichiers bêta de Clips dans Chrome 159 sous Ubuntu 24.04. Les deux ont conservé les dimensions d'origine. Nous avons toléré un dixième de seconde pour la durée et comparé trois images par vidéo. Les 10 ont réussi dans les deux applications.\n\nNous avons aussi exporté les 10 depuis Cap sans nous connecter. Les réglages MP4 par défaut ont redimensionné chaque enregistrement. Par exemple, un enregistrement de 668 × 146 est devenu 1280 × 280. Seule l'ouverture comptait pour la note. Nous n'avons pas testé l'audio, les téléversements ni les liens Loom.\n\nPour l'image, nous avons enregistré une page web inventée dans Cap 0.7.1 sur un Mac le 24 décembre 2026, sans nous connecter. Pour les tests de vitesse, nous avons enregistré dans Chrome sur un compte d’essai Loom.\n\nNous avons laissé de côté, dans le tableau des fonctionnalités, le partage d'une vidéo par lien, car nous n'avons pas pu le vérifier dans Loom. Nous créons Agent-Native Clips."
+      "h": "cc86ff06b8e8",
+      "t": "Nous n'avons pas noté Loom sur la Personnalisation.\n\nLe 28 décembre 2026, nous avons vérifié les prix et limites d’enregistrement de Loom sur sa page de tarifs. Nous avons utilisé les pages d’aide d’Atlassian pour le floutage et les journaux du navigateur. Nous n’avons pas essayé ces deux fonctions dans un compte connecté. D’autres notes sur les fonctionnalités s’appuient sur un avis du 10 décembre 2026 de ScreenOtter, qui propose un enregistreur concurrent.\n\nPour Agent-Native Clips et Cap, nous avons utilisé leur documentation publique et leur code, y compris le code de tarification de Cap. Le tableau de prix de Cap ne liste les enregistrements locaux illimités que pour les plans payants, alors que la même page indique que les plans gratuits n'ont pas de limite de durée.\n\nLes notes de version de Clips mentionnent des enregistrements de plus de cinq minutes, et une application mobile Agent-Native qui enregistre la vidéo de la caméra. Le code de Cap est ouvert sous AGPLv3 et MIT, et une copie que vous compilez vous-même ne nécessite aucune licence payante.\n\nNous avons ouvert les mêmes 10 enregistrements MP4 de la documentation Microsoft de VS Code dans Cap 0.7.1 sur un Mac et dans le lecteur de fichiers bêta de Clips dans Chrome 159 sous Ubuntu 24.04. Les deux ont conservé les dimensions d'origine. Nous avons toléré un dixième de seconde pour la durée et comparé trois images par vidéo. Les 10 ont réussi dans les deux applications.\n\nNous avons aussi exporté les 10 depuis Cap sans nous connecter. Les réglages MP4 par défaut ont redimensionné chaque enregistrement. Par exemple, un enregistrement de 668 × 146 est devenu 1280 × 280. Seule l'ouverture comptait pour la note. Nous n'avons pas testé l'audio, les téléversements ni les liens Loom.\n\nPour l'image, nous avons enregistré une page web inventée dans Cap 0.7.1 sur un Mac le 24 décembre 2026, sans nous connecter. Pour les tests de vitesse, nous avons enregistré dans Chrome sur un compte d’essai Loom.\n\nNous avons laissé de côté, dans le tableau des fonctionnalités, le partage d'une vidéo par lien, car nous n'avons pas pu le vérifier dans Loom. Nous créons Agent-Native Clips."
     },
     "cmp:loom:row:record.note": {
       "h": "5545ad571935",
@@ -353,8 +353,8 @@
       "t": "Loom nécessite son offre Business + AI. Dans Agent-Native Clips, une assistante d’IA s’en charge, ce qui nécessite un compte d’IA. La fonction Clean up de la transcription de Cap supprime les mots de remplissage et raccourcit les pauses. Vous pouvez écouter chaque passage et choisir de le garder ou de le supprimer."
     },
     "cmp:loom:row:hide.note": {
-      "h": "dcc8734415e7",
-      "t": "Avec une offre payante, Loom peut flouter certaines parties d’une page web avant l’enregistrement, mais uniquement avec son extension Chrome. Dans Clips, vous dessinez un cadre après l’enregistrement, mais rien n’est masqué tant que vous ne choisissez pas Burn in. Cette action supprime définitivement l’original. Le masque de Cap peut flouter ou pixéliser, mais il reste au même endroit. Couvrez donc toute la zone où une fenêtre en mouvement passe. Regardez la vidéo en entier avant de la partager."
+      "h": "b1c1e1d4c9c9",
+      "t": "L’extension Chrome de Loom permet aux créateurs et aux administrateurs sur Business, Business + AI ou Enterprise de flouter des parties d’un site web avant ou pendant l’enregistrement. Elle ne peut pas flouter Google Docs, Notion ou Figma. Dans Clips, vous dessinez un cadre après l’enregistrement, mais rien n’est masqué tant que vous ne choisissez pas Burn in. Cette action supprime définitivement l’original. Le masque de Cap peut flouter ou pixéliser, mais il reste au même endroit. Couvrez donc toute la zone où une fenêtre en mouvement passe. Regardez la vidéo en entier avant de la partager."
     },
     "cmp:loom:row:password.note": {
       "h": "6ae8fbe25b92",
