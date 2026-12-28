@@ -4,7 +4,7 @@
  * original. Handy pastes the original if the hook exits non-zero, pastes nothing
  * if it succeeds with no output, and drops one trailing newline.
  */
-import { randomUUID } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import {
   chmod,
   link,
@@ -95,6 +95,36 @@ export function liveSnippetProblem(
 
 export type LiveSnippetState = "off" | "on" | "other-hook";
 
+function digest(snippets: unknown): string {
+  return createHash("sha256").update(JSON.stringify(snippets)).digest("hex");
+}
+
+/** The exact bytes we write, so that any hand edit to the saved file shows. */
+function configText(snippets: unknown): string {
+  return JSON.stringify({ version: 1, snippets, digest: digest(snippets) });
+}
+
+function missing(error: unknown): null {
+  if ((error as NodeJS.ErrnoException).code === "ENOENT") return null;
+  throw error;
+}
+
+async function configState(path: string): Promise<"none" | "ours" | "edited"> {
+  const stats = await lstat(path).catch(missing);
+  if (!stats) return "none";
+  if (!stats.isFile()) return "edited";
+  const text = await readFile(path, "utf8");
+  try {
+    const saved: unknown = JSON.parse(text);
+    if (!saved || typeof saved !== "object" || !("snippets" in saved))
+      return "edited";
+    return text === configText(saved.snippets) ? "ours" : "edited";
+  } catch (error) {
+    if (error instanceof SyntaxError) return "edited";
+    throw error;
+  }
+}
+
 async function hookState(hook: string): Promise<LiveSnippetState> {
   try {
     if (!(await lstat(hook)).isFile()) return "other-hook";
@@ -115,19 +145,24 @@ export function liveSnippetState(dataDir: string): Promise<LiveSnippetState> {
 export async function enableLiveSnippets(
   dataDir: string,
   snippets: readonly Snippet[],
-): Promise<"on" | "other-hook" | SnippetProblem> {
+): Promise<"on" | "other-hook" | "edited-snippets" | SnippetProblem> {
   const problem = liveSnippetProblem(snippets);
   if (problem) return problem;
   if (!(await lstat(dataDir)).isDirectory())
     throw new Error("Handy data folder is missing");
   const hooks = join(dataDir, "hooks");
   const hook = join(hooks, HOOK);
+  // Never write through a linked hooks folder: it may be someone's dotfiles.
+  const folder = await lstat(hooks).catch(missing);
+  if (folder && !folder.isDirectory()) return "other-hook";
   if ((await hookState(hook)) === "other-hook") return "other-hook";
+  if ((await configState(join(hooks, CONFIG))) === "edited")
+    return "edited-snippets";
   await mkdir(hooks, { recursive: true });
 
   const temp = join(hooks, `.agent-native-${randomUUID()}`);
   try {
-    await writeFile(temp, JSON.stringify({ version: 1, snippets }), {
+    await writeFile(temp, configText(snippets), {
       mode: 0o600,
       flag: "wx",
     });
@@ -151,17 +186,21 @@ export async function enableLiveSnippets(
 
 /**
  * Turn live snippets off. Also run this before uninstalling Handy: its data is
- * kept and shared with copies opened from Finder or at login.
+ * kept and shared with copies opened from Finder or at login. A saved snippet
+ * file that someone edited is kept.
  */
 export async function disableLiveSnippets(
   dataDir: string,
-): Promise<"off" | "other-hook"> {
+): Promise<"off" | "other-hook" | "edited-snippets"> {
   const hooks = join(dataDir, "hooks");
   const hook = join(hooks, HOOK);
   const state = await hookState(hook);
   // An edited copy of our hook may still read the saved snippets, so keep both.
   if (state === "other-hook") return state;
   if (state === "on") await rm(hook);
-  await rm(join(hooks, CONFIG), { force: true });
+  const config = join(hooks, CONFIG);
+  const saved = await configState(config);
+  if (saved === "edited") return "edited-snippets";
+  if (saved === "ours") await rm(config);
   return "off";
 }

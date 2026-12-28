@@ -3,6 +3,7 @@ import {
   mkdtemp,
   readdir,
   readFile,
+  rename,
   rm,
   stat,
   symlink,
@@ -139,4 +140,43 @@ test("someone else's hook is never replaced or removed", async (t) => {
     assert.equal(await disableLiveSnippets(dir), "other-hook");
     assert.deepEqual(await readdir(join(dir, "hooks")), ["transcription"]);
   }
+});
+
+test("a hand-edited snippet file is neither replaced nor removed", async (t) => {
+  for (const edit of [
+    (saved) => saved.replace("Thanks, Sam", "Cheers, Sam"),
+    (saved) => saved + "\n",
+    () => "{",
+  ]) {
+    const dir = await data(t);
+    const config = join(dir, "hooks", "agent-native-snippets.json");
+    assert.equal(await enableLiveSnippets(dir, snippets), "on");
+    const edited = edit(await readFile(config, "utf8"));
+    await writeFile(config, edited);
+    assert.equal(await enableLiveSnippets(dir, snippets), "edited-snippets");
+    assert.equal(await disableLiveSnippets(dir), "edited-snippets");
+    assert.equal(await readFile(config, "utf8"), edited);
+    assert.deepEqual(await readdir(join(dir, "hooks")), [
+      "agent-native-snippets.json",
+    ]);
+  }
+});
+
+test("a linked hooks folder is not written to", async (t) => {
+  const dir = await data(t);
+  const elsewhere = await data(t);
+  await symlink(elsewhere, join(dir, "hooks"));
+  assert.equal(await enableLiveSnippets(dir, snippets), "other-hook");
+  assert.deepEqual(await readdir(elsewhere), []);
+});
+
+test("turning off removes our files after the folder was moved and linked", async (t) => {
+  const dir = await data(t);
+  const moved = join(await data(t), "hooks");
+  assert.equal(await enableLiveSnippets(dir, snippets), "on");
+  await rename(join(dir, "hooks"), moved);
+  await symlink(moved, join(dir, "hooks"));
+  await writeFile(join(moved, "kept.txt"), "mine");
+  assert.equal(await disableLiveSnippets(dir), "off");
+  assert.deepEqual(await readdir(moved), ["kept.txt"]);
 });
