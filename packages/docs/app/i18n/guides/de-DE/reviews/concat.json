@@ -469,16 +469,16 @@
       "t": "Beide entfernen den Greenscreen. Bei Concat hinterließ der Chroma-Key Streifen in einem ungleichmäßigen blauen Himmel. Einen echten Greenscreen haben wir nicht getestet."
     },
     "rev:concat:note:cutout": {
-      "h": "cb6e39226736",
-      "t": "Beide entfernen automatisch den Hintergrund. Mit Personen haben wir keine der beiden Funktionen ausprobiert."
+      "h": "8a4cab7cb0a6",
+      "t": "CapCut entfernte den Hintergrund eines Standbilds in der Vorschau, verlangte für den Export aber Pro. Die automatische Freistellung von Concat haben wir nicht mit Personen ausprobiert."
     },
     "rev:concat:note:color": {
       "h": "9a3cb7eb785c",
       "t": "Beide haben Farbräder. Bei Concat finden Sie Lift, Gamma und Gain unter Adjust. Scopes konnten wir in keiner der beiden Apps bestätigen."
     },
     "rev:concat:note:noise": {
-      "h": "15f8c5808a97",
-      "t": "Beide entfernen Rauschen. Wir haben die Funktion in Concat eingeschaltet, das Ergebnis aber nicht angehört."
+      "h": "120fd16225df",
+      "t": "CapCut verlangte für den Export mit „Reduce noise“ Pro. Wir haben die Rauschentfernung in Concat eingeschaltet, das Ergebnis aber nicht angehört."
     },
     "rev:concat:note:steady": {
       "h": "10fcca1aaef5",

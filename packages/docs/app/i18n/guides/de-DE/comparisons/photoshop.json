@@ -141,8 +141,8 @@
       "t": "**Überblenden Sie zwei Fotos, ohne eines davon freizustellen.** Im Modus „Screen“ scheint der Leuchtturm mit der Küste durch das Bergfoto, bis Sie wieder zu „Normal“ wechseln."
     },
     "alt:photoshop:app:photocraft.rev.good[2]": {
-      "h": "7158940a9d58",
-      "t": "**Du kannst eine Freistellung später noch verfeinern.** Die Maske blieb bearbeitbar, nachdem das Projekt gespeichert und erneut geöffnet wurde."
+      "h": "a90e99b3fe5e",
+      "t": "**Du kannst Masken und Kurven weiter bearbeiten.** In der Version, die du hier installierst, konnten wir nach dem erneuten Öffnen der PSD weiterhin auf der Maske malen und den Punkt auf der Kurve verschieben."
     },
     "alt:photoshop:app:photocraft.rev.bad[0]": {
       "h": "76bcf12071b2",

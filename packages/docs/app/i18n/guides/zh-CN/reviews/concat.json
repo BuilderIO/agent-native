@@ -469,16 +469,16 @@
       "t": "两者都能移除绿幕背景。Concat 的色度键在不均匀的蓝天上留下了条纹；我们没有测试实际的绿幕。"
     },
     "rev:concat:note:cutout": {
-      "h": "cb6e39226736",
-      "t": "两者都能自动移除背景。我们没有在人像上测试过这两款应用。"
+      "h": "8a4cab7cb0a6",
+      "t": "CapCut 在预览中移除了静态图片的背景，但要求 Pro 才能导出。我们尚未在人像上测试 Concat 的自动抠图。"
     },
     "rev:concat:note:color": {
       "h": "9a3cb7eb785c",
       "t": "两者都有色轮；在 Concat 中，“提升”、“伽马”和“增益”位于“调整”下。我们无法确认任一应用是否支持示波器。"
     },
     "rev:concat:note:noise": {
-      "h": "15f8c5808a97",
-      "t": "两者都有降噪功能。我们在 Concat 中启用了该功能，但还没有试听结果。"
+      "h": "120fd16225df",
+      "t": "CapCut 在带有 Reduce noise 导出时要求 Pro。我们在 Concat 中启用了降噪功能，但还没有试听结果。"
     },
     "rev:concat:note:steady": {
       "h": "10fcca1aaef5",

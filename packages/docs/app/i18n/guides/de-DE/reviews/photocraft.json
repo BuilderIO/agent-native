@@ -29,8 +29,8 @@
       "t": "**Die Tastenkürzel für Pinsel und Verschieben sind dieselben wie in Photoshop, und jede Ebene liegt neben ihrer Maske.** Sie können mit der Bearbeitung beginnen, ohne die Grundlagen neu lernen zu müssen."
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "Sie können ein Projekt schließen, später zurückkehren und auf derselben Maske weiter malen."
+      "h": "329afeedf50e",
+      "t": "In der Version, die Sie hier installieren, blieben die Maske und die Kurven-Einstellungsebene bearbeitbar, nachdem wir die PSD gespeichert und erneut geöffnet hatten."
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",

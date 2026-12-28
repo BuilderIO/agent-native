@@ -29,8 +29,8 @@
       "t": "**Os atalhos de pincel e movimentação são iguais aos do Photoshop, e cada camada fica ao lado da sua máscara.** Você pode começar a editar sem reaprender o básico."
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "Você pode fechar um projeto, voltar a ele e continuar pintando na mesma máscara."
+      "h": "329afeedf50e",
+      "t": "Na versão que você instala aqui, a máscara e a camada de ajuste Curves continuaram editáveis depois de salvar e reabrir o PSD."
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",

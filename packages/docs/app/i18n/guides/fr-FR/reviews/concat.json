@@ -469,16 +469,16 @@
       "t": "Les deux permettent de supprimer un fond vert. La clé chromatique de Concat a laissé des traînées dans un ciel bleu irrégulier. Nous n’avons pas testé de véritable fond vert."
     },
     "rev:concat:note:cutout": {
-      "h": "cb6e39226736",
-      "t": "Les deux permettent de supprimer automatiquement l’arrière-plan. Nous n’avons essayé aucun des deux sur des personnes."
+      "h": "8a4cab7cb0a6",
+      "t": "CapCut a supprimé l’arrière-plan d’une image fixe dans l’aperçu mais a demandé Pro pour l’exporter. Nous n’avons pas essayé le détourage automatique de Concat sur des personnes."
     },
     "rev:concat:note:color": {
       "h": "9a3cb7eb785c",
       "t": "Les deux ont des roues chromatiques. Dans Concat, Lift, Gamma et Gain se trouvent sous Adjust. Nous n’avons pas pu confirmer la présence de scopes dans les deux applications."
     },
     "rev:concat:note:noise": {
-      "h": "15f8c5808a97",
-      "t": "Les deux proposent la réduction du bruit. Nous l’avons activée dans Concat, mais nous n’avons pas écouté le résultat."
+      "h": "120fd16225df",
+      "t": "CapCut a demandé Pro pour exporter avec Reduce noise. Nous avons activé la réduction du bruit dans Concat, mais nous n’avons pas écouté le résultat."
     },
     "rev:concat:note:steady": {
       "h": "10fcca1aaef5",

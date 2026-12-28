@@ -29,8 +29,8 @@
       "t": "**Los atajos del pincel y de la herramienta Mover son los mismos que en Photoshop, y cada capa aparece junto a su máscara.** Puede empezar a editar sin volver a aprender lo básico."
     },
     "rev:photocraft:result": {
-      "h": "b33a2072188d",
-      "t": "Puede cerrar un proyecto, volver a abrirlo y seguir pintando sobre la misma máscara."
+      "h": "329afeedf50e",
+      "t": "En la versión que instalas aquí, la máscara y la capa de ajuste Curvas siguieron siendo editables después de guardar y volver a abrir el PSD."
     },
     "rev:photocraft:snag": {
       "h": "2ed5f5300508",
