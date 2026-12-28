@@ -5014,6 +5014,11 @@ const deDE = {
       kept: "Wir haben die jüngste Arbeit noch nicht fertig gezählt, deshalb bleibt die bisherige Note.",
       uncounted: "Wir haben die jüngste Arbeit an {{app}} noch nicht gezählt.",
     },
+    monthlyChanges:
+      "Angekündigte Verbesserungen pro Monat, {{from}} bis {{to}}.",
+    weekOf: "Woche ab {{date}}. Gezählte Änderungen: {{count}}",
+    inMonth: "{{date}}. Verbesserungen: {{count}}",
+    unread: "{{date}}: nicht geprüft",
     weeklyChanges: "Gezählte Änderungen pro Woche, {{from}} bis {{to}}.",
     can: "Was {{app}} kann",
     half: "Teilweise Unterstützung oder ein Mod zählt als halb.",
