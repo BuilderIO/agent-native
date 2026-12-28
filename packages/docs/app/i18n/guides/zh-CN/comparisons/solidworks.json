@@ -125,8 +125,8 @@
       "t": "**通过草图调整零件尺寸。** SolidCraft 会说明更改某个尺寸后，依赖该尺寸的功能会如何更新。"
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "eeba4f555365",
-      "t": "**使用你自己的切片软件。** SolidCraft 的 Mac 命令行工具以 STL 格式导出了一块两孔板, 尺寸正确。SolidCraft 还列出了 3MF 导出。我们没有尝试 3MF, 也没有打印这个零件。"
+      "h": "9074fd8796ce",
+      "t": "**使用你自己的切片软件。** 在 PrusaSlicer 中，SolidCraft 的 Mac 命令行工具导出的两份 STL 文件都保留了平板的尺寸，两个孔在全部 40 层里都保持贯通。我们没有尝试 3MF，也没有打印这个零件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -489,8 +489,8 @@
       "t": "**SolidCraft 涵盖了设计 3D 打印零件的基本功能。** FreeCAD 还可以帮助您规划铣削加工的切割路径。\n\n如果您需要编辑草图或装配配合，请保留原始 SOLIDWORKS 文件。STEP 副本不包含这些内容。"
     },
     "cmp:solidworks:takeaway": {
-      "h": "8206f02247d9",
-      "t": "**如果客户需要可编辑的装配体返回，请继续使用 SOLIDWORKS。** 你还可以修改一个草图，并把改动带入现有设计。\n\n**打算 3D 打印的新零件，可以试试 SolidCraft。** 它能导出 STL 和 3MF 给切片软件，不过我们尚未测试这两种导出。\n\n**想在一款免费桌面应用里既建模又规划机加工，可以试试 FreeCAD。** 钣金需要单独的 SheetMetal 附加组件和一个 Python 依赖。"
+      "h": "1e2049bc3eba",
+      "t": "**如果客户需要可编辑的装配体返回，请继续使用 SOLIDWORKS。** 你还可以修改一个草图，并把改动带入现有设计。\n\n**打算 3D 打印的新零件，可以试试 SolidCraft。** 我们的 STL 文件在 PrusaSlicer 中让两个孔都保持贯通。SolidCraft 还列出了 3MF 导出。我们没有测试 3MF，也没有打印这个零件。\n\n**想在一款免费桌面应用里既建模又规划机加工，可以试试 FreeCAD。** 钣金需要单独的 SheetMetal 附加组件和一个 Python 依赖。"
     },
     "cmp:solidworks:method": {
       "h": "3c3cabe15f12",

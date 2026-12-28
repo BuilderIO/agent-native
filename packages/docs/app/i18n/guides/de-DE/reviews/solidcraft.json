@@ -45,8 +45,8 @@
       "t": "**SolidCraft eignet sich für neue Teile, die Sie zu drucken planen.** Skizzen bleiben bearbeitbar und es exportiert STL, 3MF und Zeichnungen mit mehreren Ansichten.\n\nFür Hobbyprojekte bietet SOLIDWORKS auch eine Makers-Edition für $48 pro Jahr. Kommerzielles SOLIDWORKS kann native Makers-Dateien nicht öffnen.\n\n**Behalten Sie SOLIDWORKS, wenn Kunden Ihre Skizzen oder Baugruppen überarbeiten müssen.** Eine STEP-Kopie lässt die Entwurfshistorie zurück.\n\nWenn Sie Schnitte für eine Fräse planen müssen, enthält SOLIDWORKS ein einfaches Fräsen im Abonnement. FreeCAD ist eine kostenlose Option für diese Aufgabe."
     },
     "rev:solidcraft:feedback": {
-      "h": "9008acde0202",
-      "t": "Wir haben SolidCraft 0.69.1 mit SOLIDWORKS Design Standard verglichen. Für Tastenkürzel, Zeichnungsblätter, Desktop-Chat und den Mesh-Export haben wir uns auf die Dokumentation von SolidCraft gestützt."
+      "h": "2d92fafb702d",
+      "t": "Wir haben SolidCraft 0.69.1 mit SOLIDWORKS Design Standard verglichen. Für Tastenkürzel, Zeichnungsblätter, Desktop-Chat und den 3MF-Export haben wir uns auf die Dokumentation von SolidCraft gestützt."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -93,8 +93,8 @@
       "t": "Ohne Plugins öffnete SolidCraft 0.73.0 unter Linux unsere STEP-Kontrolldatei, aber keines der 10 geprüften .sldprt-Bauteile. Wir haben nur das Öffnen getestet."
     },
     "rev:solidcraft:method[2][0]": {
-      "h": "c849887e3564",
-      "t": "Wir haben die Schnittansicht in SolidCraft 0.62.0 gespeichert. Das Bild zum Mesh-Export zeigt die Optionen in 0.69.1. Beide Bilder stammen aus der Web-App."
+      "h": "a62f017175b1",
+      "t": "Wir haben die Schnittansicht in SolidCraft 0.62.0 gespeichert. Das Bild zum Mesh-Export zeigt die Optionen in 0.69.1. Beide Bilder stammen aus der Web-App. Die Platte haben wir getrennt mit dem Mac-Befehlszeilentool von SolidCraft 0.75.0 exportiert. Beide STL-Meshes waren geschlossen, mit weniger als 0.01% Fehler im Volumen. Wir haben jede Datei in PrusaSlicer 2.7.2 geöffnet und mit 0.2 mm pro Schicht gesliced. Wir haben die Werkzeugwege aller 40 Schichten sowie die Vorschauen für die Schichten 1, 20 und 40 geprüft. Das Desktop-Exportfenster und die direkte Verbindung zu einem Slicer haben wir nicht getestet."
     },
     "rev:solidcraft:method[3][0]": {
       "h": "9576d3bcdc23",
@@ -157,8 +157,8 @@
       "t": "STL geprüft, 3MF dokumentiert"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "f27cfe9ed2c3",
-      "t": "Eine Platte mit zwei Löchern behielt ihre Maße als STL. Einen Slicer haben wir nicht ausprobiert und das Teil nicht gedruckt."
+      "h": "460e97e3e64e",
+      "t": "Beide STL-Dateien behielten die Maße der Platte in PrusaSlicer bei. Beide Löcher blieben in jeder Schicht offen. Das Teil haben wir nicht gedruckt."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint lädt das Bauteil in einen Online-Slicer hoch und erfordert eine Anmeldung bei Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "53c08ba51e6b",
-      "t": "Das Mac-Befehlszeilentool von SolidCraft (0.75.0) exportierte eine Platte mit den Maßen 60 × 40 × 8 mm und zwei Löchern. Sowohl die Standard-STL-Datei als auch die feinste STL-Datei waren geschlossene Meshes mit den richtigen Maßen und weniger als 0.01% Fehler im Volumen. Das Desktop-Exportfenster und 3MF haben wir nicht getestet."
+      "h": "d9c352d467d9",
+      "t": "Sowohl die Standard- als auch die feinste STL-Datei aus dem Mac-Befehlszeilentool von SolidCraft maßen in PrusaSlicer 60 × 40 × 8 mm. Beide Löcher blieben in jeder Datei über alle 40 Schichten hinweg offen. Das Teil haben wir nicht gedruckt und 3MF nicht getestet."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

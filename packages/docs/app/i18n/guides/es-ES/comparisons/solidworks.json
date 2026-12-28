@@ -125,8 +125,8 @@
       "t": "**Redimensione una pieza desde su croquis.** SolidCraft explica cómo al cambiar una dimensión se actualizan las funciones que dependen de ella."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "eeba4f555365",
-      "t": "**Usa tu propio laminador.** La herramienta de línea de comandos para Mac de SolidCraft exportó una placa con dos orificios como STL con las dimensiones correctas. SolidCraft también incluye exportación a 3MF. No probamos 3MF ni imprimimos la pieza."
+      "h": "9074fd8796ce",
+      "t": "**Usa tu propio laminador.** En PrusaSlicer, ambos archivos STL de la herramienta de línea de comandos para Mac de SolidCraft conservaron las dimensiones de la placa y ambos orificios permanecieron abiertos en las 40 capas. No probamos 3MF ni imprimimos la pieza."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -489,8 +489,8 @@
       "t": "**SolidCraft cubre lo básico para diseñar una pieza para impresión 3D.** FreeCAD también le permite planificar cortes para una fresadora.\n\nConserve los archivos SOLIDWORKS originales si necesita editar croquis o relaciones de posición del ensamblaje. Una copia STEP no conserva ninguno de los dos."
     },
     "cmp:solidworks:takeaway": {
-      "h": "8206f02247d9",
-      "t": "**Quédate con SOLIDWORKS si los clientes necesitan un ensamblaje editable de vuelta.** También puedes cambiar un boceto y llevar ese cambio a tus diseños existentes.\n\n**Prueba SolidCraft para piezas nuevas que imprimirás en 3D.** Exporta STL y 3MF para tu laminador, aunque no hemos probado ninguna de las dos exportaciones.\n\n**Prueba FreeCAD si quieres modelar una pieza y planificar el mecanizado en una sola aplicación gratuita de escritorio.** La chapa necesita el complemento separado SheetMetal y una dependencia de Python."
+      "h": "1e2049bc3eba",
+      "t": "**Quédate con SOLIDWORKS si los clientes necesitan un ensamblaje editable de vuelta.** También puedes cambiar un boceto y llevar ese cambio a tus diseños existentes.\n\n**Prueba SolidCraft para piezas nuevas que imprimirás en 3D.** Nuestros archivos STL mantuvieron ambos orificios abiertos en PrusaSlicer. SolidCraft también incluye exportación a 3MF. No probamos 3MF ni imprimimos la pieza.\n\n**Prueba FreeCAD si quieres modelar una pieza y planificar el mecanizado en una sola aplicación gratuita de escritorio.** La chapa necesita el complemento separado SheetMetal y una dependencia de Python."
     },
     "cmp:solidworks:method": {
       "h": "3c3cabe15f12",

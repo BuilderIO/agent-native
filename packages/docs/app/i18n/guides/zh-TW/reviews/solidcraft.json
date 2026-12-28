@@ -45,8 +45,8 @@
       "t": "**SolidCraft 適合你要列印的新零件。**草圖可繼續編輯，它也可以匯出 STL、3MF 和多視圖圖紙。\n\n對於嗜好專案，SOLIDWORKS 也提供每年 48 美元的 Makers 版。商業版 SOLIDWORKS 無法打開 Makers 原生檔案。\n\n**如果客戶需要修改你的草圖或組件，請保留 SOLIDWORKS。**STEP 副本不會保留設計歷史。\n\n如果你需要為銑床規劃切割，SOLIDWORKS 的訂閱包含基本銑削功能。FreeCAD 是這項工作的免費選項。"
     },
     "rev:solidcraft:feedback": {
-      "h": "9008acde0202",
-      "t": "我們比較了 SolidCraft 0.69.1 和 SOLIDWORKS Design Standard。至於快捷鍵、工程圖圖紙、桌面聊天和網格匯出，我們參考了 SolidCraft 的說明文件。"
+      "h": "2d92fafb702d",
+      "t": "我們比較了 SolidCraft 0.69.1 和 SOLIDWORKS Design Standard。至於快捷鍵、工程圖圖紙、桌面聊天和 3MF 匯出，我們參考了 SolidCraft 的說明文件。"
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -93,8 +93,8 @@
       "t": "未安裝外掛程式時，SolidCraft 0.73.0 在 Linux 上能開啟我們的 STEP 控制檔，但無法開啟 10 個經確認的 .sldprt 零件。我們只檢查了開啟情況。"
     },
     "rev:solidcraft:method[2][0]": {
-      "h": "c849887e3564",
-      "t": "我們在 SolidCraft 0.62.0 中儲存了剖面視圖。網格匯出圖片顯示的是 0.69.1 中的選項。兩張圖片都來自網頁版應用程式。"
+      "h": "a62f017175b1",
+      "t": "我們在 SolidCraft 0.62.0 中儲存了剖面視圖。網格匯出圖片顯示的是 0.69.1 中的選項。兩張圖片都來自網頁版應用程式。我們另外使用 SolidCraft 0.75.0 的 Mac 命令列工具匯出這塊平板。兩份 STL 網格皆為封閉網格，體積誤差小於 0.01%。我們在 PrusaSlicer 2.7.2 中開啟每個檔案，並以每層 0.2 mm 進行切片。我們檢查了全部 40 層的刀具路徑，以及第 1、20 和 40 層的預覽。我們沒有測試桌面匯出視窗，也沒有測試直接連線至切片軟體。"
     },
     "rev:solidcraft:method[3][0]": {
       "h": "9576d3bcdc23",
@@ -157,8 +157,8 @@
       "t": "STL 已檢查，3MF 有文件說明"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "f27cfe9ed2c3",
-      "t": "帶兩個孔的平板以 STL 格式匯出後仍保有原尺寸。我們沒有嘗試切片軟體，也沒有列印這項零件。"
+      "h": "460e97e3e64e",
+      "t": "兩份 STL 檔案在 PrusaSlicer 中都保留了平板的尺寸。兩個孔在每一層都保持貫通。我們沒有列印這項零件。"
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": "。EasyPrint 會將零件上傳到線上切片軟體，並需要登入 Printables。"
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "53c08ba51e6b",
-      "t": "SolidCraft 的 Mac 命令行工具（0.75.0）匯出了一塊 60 × 40 × 8 mm、帶兩個孔的平板。標準和最精細的 STL 檔案都是封閉網格，尺寸正確，體積誤差小於 0.01%。我們沒有測試桌面匯出視窗或 3MF。"
+      "h": "d9c352d467d9",
+      "t": "SolidCraft 的 Mac 命令列工具所匯出的標準和最精細兩份 STL 檔案，在 PrusaSlicer 中測得均為 60 × 40 × 8 mm。每個檔案中的兩個孔在全部 40 層都保持貫通。我們沒有列印這項零件，也沒有測試 3MF。"
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
