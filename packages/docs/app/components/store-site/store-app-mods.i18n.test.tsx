@@ -42,7 +42,7 @@ describe("ReviewMods i18n", () => {
     expect(deAudacityHtml).not.toContain("Open a mod below");
     expect(deAudacityHtml).toContain("Alle Mods anzeigen");
     expect(deAudacityHtml).toContain("Was sind Mods?");
-    expect(deAudacityHtml).toContain("KI-Konto");
+    expect(deAudacityHtml).not.toContain("KI-Konto");
     expect(deAudacityHtml).toContain("Agent-Native");
 
     const dePhotoCraftHtml = await renderReviewMods(
@@ -53,7 +53,7 @@ describe("ReviewMods i18n", () => {
     expect(dePhotoCraftHtml).not.toContain("What are mods?");
     expect(dePhotoCraftHtml).not.toContain("In the Agent-Native desktop app");
     expect(dePhotoCraftHtml).toContain("PhotoCraft");
-    expect(dePhotoCraftHtml).toContain("KI-Konto");
+    expect(dePhotoCraftHtml).not.toContain("KI-Konto");
 
     const enAudacityHtml = await renderReviewMods(
       "audacity",
@@ -62,17 +62,16 @@ describe("ReviewMods i18n", () => {
     );
     expect(enAudacityHtml).toContain("What are mods?");
     expect(enAudacityHtml).toContain("See all mods");
-    expect(enAudacityHtml).toContain("Open a mod below");
-    expect(enAudacityHtml).toContain("AI account connected to the app.");
+    // oracle-change: Lead with what mods do, leaving account setup to installation.
+    expect(enAudacityHtml).toContain("Add features</strong>");
+    expect(enAudacityHtml).not.toContain("AI account connected to the app.");
 
     const enPhotoCraftHtml = await renderReviewMods(
       "photocraft",
       "PhotoCraft",
       "en-US",
     );
-    expect(enPhotoCraftHtml).toContain(
-      "In the Agent-Native desktop app, you can ask AI for changes to PhotoCraft",
-    );
+    expect(enPhotoCraftHtml).toContain("add or change</strong> in PhotoCraft");
   });
 
   it.each(NON_ENGLISH_LOCALES)(
@@ -83,7 +82,7 @@ describe("ReviewMods i18n", () => {
     },
   );
 
-  it("localizes ReviewMods across all 10 non-English locales with AI connection disclosure preserved", async () => {
+  it("localizes ReviewMods across all 10 non-English locales with a highlighted benefit", async () => {
     for (const locale of NON_ENGLISH_LOCALES) {
       for (const [appId, name] of [
         ["audacity", "Audacity"],
@@ -95,6 +94,7 @@ describe("ReviewMods i18n", () => {
         expect(html).not.toContain("In the Agent-Native desktop app");
         expect(html).not.toContain("Open a mod below");
         expect(html).toContain("Agent-Native");
+        expect(html).toContain("<strong");
       }
     }
   });

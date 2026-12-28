@@ -93,8 +93,8 @@
       "t": "Plan Garden House ouvert dans QCAD Community avec le calque de vitrage sélectionné dans la liste des calques"
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l’a ouvert et en a fait un PDF plus vite.** Le déplacement a pris environ dix secondes dans AutoCAD et environ sept et demie dans QCAD Community. QCAD a aussi été le plus long à l’ouvrir et à créer le PDF."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l'a ouvert et a créé le PDF plus tôt.** QCAD Community a été le plus long à l'ouvrir et à créer le PDF."
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -493,8 +493,8 @@
       "t": "Plan d’étage de bureau dans AutoCAD pour Mac, avec des rangées de bureaux, des chaises vertes sélectionnées et une palette de formes répétées"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l’a ouvert et en a fait un PDF plus vite.** Le déplacement a pris environ dix secondes dans AutoCAD et environ sept et demie dans QCAD Community. QCAD a aussi été le plus long à l’ouvrir et à créer le PDF."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l'a ouvert et a créé le PDF plus tôt.** QCAD Community a été le plus long à l'ouvrir et à créer le PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -555,10 +555,6 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "Les personnes citées à propos de QCAD n’ont pas précisé quelle édition elles utilisaient. Dernière mise à jour : décembre 2026."
-    },
-    "rev:qcad:quickTake": {
-      "h": "28bd5e6627ee",
-      "t": "Choisissez **QCAD Community** pour un dessin à imprimer sur une seule feuille à une échelle précise."
     }
   }
 }

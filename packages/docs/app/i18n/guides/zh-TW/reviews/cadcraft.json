@@ -101,8 +101,8 @@
       "t": "CADCraft 格線上有三個圓形，並開啟 Tool Sets、Layers 和 Properties。開啟 File 選單、反白 Save As…，再關閉選單。圖面仍標示為尚未儲存。"
     },
     "rev:cadcraft:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "rev:cadcraft:method[0][0]": {
       "h": "b749e8e21b9f",
@@ -473,8 +473,8 @@
       "t": "Mac 版 AutoCAD 中的辦公室平面圖，排列著多排辦公桌，選取了綠色椅子，旁邊有一組重複圖形的工具板"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -543,10 +543,6 @@
     "rev:cadcraft:story:draft-a-panel.clip.alt": {
       "h": "0d8051efb8d0",
       "t": "CADCraft 網頁版應用中有合成的 Jubilee back panel DXF，預選 ANSI31 的 Hatch 對話框選一個內部點後用剖面線填滿面板，而每個孔、槽和缺口都留空，滾輪縮放後從 Properties 把剖面線改成青色，復原兩次即恢復素面板"
-    },
-    "rev:cadcraft:quickTake": {
-      "h": "e44968383361",
-      "t": "列印為 PDF 的個人 DXF 平面圖請使用 **CADCraft**。它目前仍處於 pre-alpha 階段，且已安裝的網頁版打不開 DWG 檔案。"
     }
   }
 }

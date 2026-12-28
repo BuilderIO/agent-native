@@ -135,7 +135,10 @@ export const sourcePackages = {
   },
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,
-    patchId: "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+    patchId: "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
+    previousPatchIds: [
+      "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+    ],
   },
   "vscode-agent-workbench": {
     manifest: vscodeAgentWorkbench,
@@ -408,7 +411,10 @@ export const sourcePackages = {
   },
   "photocraft-clean-cutout": {
     manifest: photocraftCleanCutout,
-    patchId: "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
+    patchId: "3eb6e0afc5911d1e5375363a52b14b6cdc5d37a4e5cab338c927cab5619b7e64",
+    previousPatchIds: [
+      "9584cbf4117aaf321e0ed909bb0b872288bd0476948e2e74662193246cf84761",
+    ],
   },
   "photocraft-history": {
     manifest: photocraftHistory,

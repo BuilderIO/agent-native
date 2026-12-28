@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips vous permet de raccourcir gratuitement des enregistrements d’écran. Découvrez quand configurer votre propre stockage et quand garder Loom."
     },
     "rev:clips:v.intro": {
-      "h": "94ad24eead01",
-      "t": "Vous pouvez annuler une coupe dans **Agent-Native Clips**. Mieux vaut décider qui peut regarder avant d’enregistrer."
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** vous permet d’enregistrer et de couper des vidéos d’écran gratuitement. Vérifiez les options de partage avant d’envoyer un lien. Par défaut, toute personne disposant du lien peut regarder."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -409,16 +409,12 @@
       "t": "**La lecture depuis votre propre stockage a échoué pour une personne.** C’est un rapport de bug sur GitHub, maintenant fermé, et nous ne les comptons pas comme des critiques."
     },
     "rev:clips:perf": {
-      "h": "d4c09a7cd638",
-      "t": "L'outil en ligne de commande de Cap a exporté une vidéo de 20 secondes environ huit fois plus vite que Clips. Clips a produit un fichier plus petit, 6.3 MB contre 18.5 MB. Les deux applications ont pris juste moins de dix secondes pour importer une vidéo de deux minutes."
+      "h": "45cea2cbd532",
+      "t": "L'outil en ligne de commande de Cap a exporté une vidéo bien plus vite que Clips. Clips a produit un fichier plus petit. Les deux applications ont importé une vidéo à peu près aussi vite."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips affichant une démonstration fictive de Juniper Supply en pause au début. En cliquant sur l'horodatage 0:08 du commentaire, le lecteur passe directement à Delivery and settings, le commentaire étant mis en évidence sur la timeline, puis un retour en arrière ramène au début."
-    },
-    "rev:clips:quickTake": {
-      "h": "0ae7ec90c185",
-      "t": "Vérifiez le partage avant d’enregistrer dans **Agent-Native Clips**. Les nouveaux enregistrements sont publics par défaut."
     }
   }
 }

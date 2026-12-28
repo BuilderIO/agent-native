@@ -94,7 +94,7 @@ export const typoraAlternatives: AlternativesGuide = {
         },
         {
           src: "/store-preview/guides/marktext/restored-marktext.webp",
-          alt: "MarkText in a dark theme with files and section headings beside a draft about tides",
+          alt: "MarkText using the Nord theme with files and section headings beside a draft about tides",
           width: 1920,
           height: 1200,
         },

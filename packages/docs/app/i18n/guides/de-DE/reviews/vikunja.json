@@ -57,8 +57,8 @@
       "t": "Vikunja ist eine Open-Source-To-do-App, die Sie auf Ihrem eigenen Server betreiben oder gegen Bezahlung hosten lassen können. Gemeinsame Projekte lassen sich als Liste, Board, Tabelle oder Zeitachse anzeigen. Die Handy-Apps sind noch nicht fertig, und Wiederholungen sind einfacher als bei Todoist."
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "Wöchentliche Fristen können ohne Warnung verschwinden, wenn du eine Todoist-CSV in selbst gehostetes **Vikunja** importierst."
+      "h": "746fe1abbf02",
+      "t": "Hoste **Vikunja** selbst, um Projekte zu teilen, ohne pro Person zu bezahlen. Todoist bietet dir mehr Optionen für wiederkehrende Aufgaben."
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -393,12 +393,12 @@
       "t": "Nicht getestet"
     },
     "rev:vikunja:perf": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide hakten 250 Aufgaben in unter zwei Sekunden ab."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide haben viele Aufgaben etwa gleich schnell als erledigt markiert."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide hakten 250 Aufgaben in unter zwei Sekunden ab."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide haben viele Aufgaben etwa gleich schnell als erledigt markiert."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -433,12 +433,8 @@
       "t": "Selbst gehostetes Vikunja 2.9.1 mit der Autumn-Launch-Projektliste, bei dem Share this project einen Link-Freigabe-Dialog mit Read-only-Berechtigung öffnet und Cancel den Dialog dann zurück zur Projektliste schließt"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "Selbst gehostetes Vikunja 2.9.1 mit einer fiktiven Studio-Pflegeliste, bei dem die Eingabe von Water studio ferns every 2 weeks eine Aufgabe in 2 Stunden fällig erstellt, das Öffnen ihrer Details Repeat Every 2 weeks zeigt und das Löschen sie dann die Liste wiederherstellt"
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "Bearbeite Daten in selbst gehostetem **Vikunja** in der Aufgabe selbst. Das Ziehen eines Zeitachsenbalkens kann die Frist unverändert lassen."
+      "h": "6a12207e4538",
+      "t": "Die Aufgabendetails in Vikunja zeigen, dass sich die Aufgabe alle zwei Wochen wiederholt."
     }
   }
 }

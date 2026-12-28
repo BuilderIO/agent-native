@@ -57,8 +57,8 @@
       "t": "O Univer Sheets incorpora uma planilha gratuita ao seu próprio app web, com fórmulas, classificação, filtros, comentários e regras de cores. Arquivos do Excel, gráficos e edição ao vivo são recursos pagos, a partir de $99 por mês."
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "Os clientes podem ajustar um orçamento de graça no **Univer Sheets**. Oferecer o download em Excel custa mais."
+      "h": "72287ed53945",
+      "t": "O **Univer Sheets** permite colocar uma planilha interativa no seu site de graça. Downloads em Excel e gráficos custam mais."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -413,8 +413,8 @@
       "t": "O modelo Project Planner da Microsoft aberto no Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**O GridCraft e o LibreOffice Calc classificaram a pasta de trabalho em menos de três segundos.** O Excel levou quase dez.\n\nO Calc também terminou primeiro quando alteramos uma taxa ou filtramos a lista. O Excel foi mais rápido para salvar a pasta de trabalho e atualizar uma Tabela Dinâmica."
+      "h": "ee0f9cdab8eb",
+      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel e o GridCraft colaram uma tabela grande quase de imediato, enquanto o Calc e o GenOffice Sheets levaram mais tempo. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Esses resultados não fazem parte das notas."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -568,17 +568,9 @@
       "h": "6505a284c0f2",
       "t": "A tabela fictícia Regional sales do Univer Sheets onde o menu suspenso do filtro Region limpa a seleção e marca apenas West para que Confirm deixe apenas os três pedidos do West, e então Select All e Confirm restauram os nove pedidos"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "O Univer Sheets 0.6.6 em loopback em uma página de orçamento fictícia Northwind Furniture onde mudar a quantidade de Oak side chair de 4 para 5 atualiza o total ao vivo para $3,360 e o depósito para $1,008 ao lado da planilha, e desfazer restaura $3,140"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "O Univer Sheets 1.6.3 em loopback com uma tabela fictícia de vendas regionais selecionada onde o item Quick pivot com botão direito abre a barra lateral do complemento gratuito com os campos Region, Month e Sales inferidos, Update pivot escreve a planilha de totais com Grand Total 3,767, e desfazer volta à planilha original"
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "Escolha o **Univer Sheets** para incorporar uma planilha ao site. Se os clientes precisarem de gráficos, reserve verba para um plano pago."
+      "h": "6d2d5e6ff180",
+      "t": "O Quick pivot no Univer Sheets agrupa as vendas por região e mês."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

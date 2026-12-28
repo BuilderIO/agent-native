@@ -22,7 +22,10 @@ import {
   type DownloadOption,
 } from "../components/desktop-download";
 import { DesktopLinkForm } from "../components/store-site/desktop-link";
-import { isLinuxOnly } from "../components/store-site/store-content";
+import {
+  isLinuxOnly,
+  supportsInstaller,
+} from "../components/store-site/store-content";
 import { readStoreDestination } from "../components/store-site/store-destination";
 import { useModCopy } from "../components/store-site/store-mods-copy";
 import { modHref } from "../components/store-site/store-pages";
@@ -339,7 +342,7 @@ export default function DownloadPage() {
     );
   }
   return (
-    <DesktopDownload ready={mobile === false} selected={!!selection}>
+    <DesktopDownload ready={mobile === false} appId={selection?.app.id}>
       {selection && (
         <div className="flex flex-col items-center gap-3 text-sm">
           {listing}
@@ -372,11 +375,11 @@ export default function DownloadPage() {
 
 function DesktopDownload({
   ready,
-  selected,
+  appId,
   children,
 }: {
   ready: boolean;
-  selected: boolean;
+  appId: string | undefined;
   children: React.ReactNode;
 }) {
   const t = useT();
@@ -386,7 +389,7 @@ function DesktopDownload({
     manifest,
     manifestError,
     mountResolutionError,
-    downloadOptions,
+    downloadOptions: installers,
     windowsAvailable,
     retry,
   } = useDesktopRelease(ready);
@@ -397,14 +400,23 @@ function DesktopDownload({
     Windows: useDesktopWaitlist("Windows"),
     Linux: useDesktopWaitlist("Linux"),
   };
-  const [visitorOS, setVisitorOS] = useState<"Windows" | "Linux">();
+  const selected = !!appId;
+  const linuxOnly = isLinuxOnly(appId);
+  const platforms = PLATFORMS.filter(
+    ({ name }) => !linuxOnly || name === "Linux",
+  );
+  const downloadOptions = installers.filter((o) =>
+    supportsInstaller(appId, o.kind),
+  );
+  const [detectedOS, setDetectedOS] = useState<"Windows" | "Linux">();
+  const visitorOS = linuxOnly ? "Linux" : detectedOS;
   const [isDesktopApp, setIsDesktopApp] = useState(false);
 
   useEffect(() => {
     const ua = navigator.userAgent;
     setIsDesktopApp(/AgentNativeDesktop/i.test(ua));
-    if (/Windows NT/i.test(ua)) setVisitorOS("Windows");
-    else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setVisitorOS("Linux");
+    if (/Windows NT/i.test(ua)) setDetectedOS("Windows");
+    else if (/Linux/i.test(ua) && !/Android/i.test(ua)) setDetectedOS("Linux");
   }, []);
 
   const isNightly = channel === "nightly";
@@ -517,7 +529,7 @@ function DesktopDownload({
 
   function handleOpenDesktop() {
     trackEvent("desktop open", {
-      platform: visitorOS?.toLowerCase() ?? "mac",
+      platform: detectedOS?.toLowerCase() ?? "mac",
     });
   }
 
@@ -692,7 +704,7 @@ function DesktopDownload({
       <PageSection>
         <GridInner className="flex flex-wrap items-center gap-[var(--spacing-4)] border-t border-solid border-[var(--b-border-default)] px-[var(--spacing-8)] py-[var(--spacing-5)]">
           <span className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] font-semibold tracking-[0.02em] text-[var(--b-text-secondary)] uppercase">
-            {t("downloadPage.allPlatforms")}
+            {linuxOnly ? "Linux" : t("downloadPage.allPlatforms")}
           </span>
           <div className="flex-1" />
           <ChannelToggle channel={channel} onChange={handleChannelChange} />
@@ -701,9 +713,9 @@ function DesktopDownload({
         <GridInner className="border-t border-solid border-[var(--b-border-default)]">
           <div
             id="platforms"
-            className="grid grid-cols-3 [&>*:not(:last-child)]:border-r [&>*:not(:last-child)]:border-solid [&>*:not(:last-child)]:border-[var(--b-border-subtle)] mobile:grid-cols-1 mobile:[&>*:not(:last-child)]:border-r-0 mobile:[&>*:not(:last-child)]:border-b mobile:[&>*:not(:last-child)]:border-solid mobile:[&>*:not(:last-child)]:border-[var(--b-border-subtle)]"
+            className="grid grid-cols-3 [&>*:only-child]:col-span-full [&>*:not(:last-child)]:border-r [&>*:not(:last-child)]:border-solid [&>*:not(:last-child)]:border-[var(--b-border-subtle)] mobile:grid-cols-1 mobile:[&>*:not(:last-child)]:border-r-0 mobile:[&>*:not(:last-child)]:border-b mobile:[&>*:not(:last-child)]:border-solid mobile:[&>*:not(:last-child)]:border-[var(--b-border-subtle)]"
           >
-            {PLATFORMS.map(({ name, icon: Icon }) => (
+            {platforms.map(({ name, icon: Icon }) => (
               <div
                 key={name}
                 id={name.toLowerCase()}

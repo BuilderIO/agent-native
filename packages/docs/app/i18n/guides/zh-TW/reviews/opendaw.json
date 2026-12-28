@@ -405,8 +405,8 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商標，本指南與該公司無關。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**面對音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 讓我們等了很久：移動全部音符花了約七秒，儲存音訊約十六秒。較小的歌曲可能感覺更快，但我們沒有測過。\n\n這些結果適用於 openDAW 的網站。「Get」安裝的是另一個版本。"
+      "h": "ac18dc5b229c",
+      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。較小的歌曲可能感覺較快，但我們沒有計時。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -463,10 +463,6 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "openDAW Studio 網頁版應用中有個預置的鼓和貝斯專案，應用選單反白了用於可攜式 .odb 捆綁包的 Save Bundle File to Disk，然後按下 Escape 關閉選單回到專案"
-    },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "試試 **openDAW** 的內建樂器。依賴 VST 外掛的部分請以音訊形式帶入。"
     }
   }
 }

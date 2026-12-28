@@ -53,8 +53,8 @@
       "t": "DBeaver Community 是免費的 SQL 編輯器，可在同一個視窗中管理多個資料庫。它會用線條連結資料表，並在執行前以 SQL 預覽編輯內容。跨多個查詢重新命名欄位需要多加留意，而查詢結果圖表則是付費功能。"
     },
     "rev:dbeaver:v.intro": {
-      "h": "1b4058f89bd2",
-      "t": "即使 **DBeaver** 看起來像凍住了，查詢可能已經完成。大型結果可能需要一些時間才能顯示出來。"
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community** 讓你可以免費在單一視窗中瀏覽多個資料庫並編輯 SQL。若要將查詢結果繪製成圖表則需額外付費。"
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "DBeaver Community 左側展開著一個三表圖書館資料庫，新建圖表會開啟一張 ER 圖，把 chapters、books 和 authors 連同其欄位與外鍵線連起來，然後關閉標籤頁即回到初始檢視"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "使用 **DBeaver** Community 免費探索陌生資料庫。重新命名欄位前，請先在已儲存的 SQL 中檢查參照。"
     }
   }
 }

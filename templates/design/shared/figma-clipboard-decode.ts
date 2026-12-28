@@ -5,6 +5,7 @@ import {
   guidKey,
   renderHtmlTemplates,
 } from "./fig-file-to-html.js";
+import { wrapLooseLayers } from "./fig-loose-layers.js";
 import { MAX_FIG_FRAME_HTML_BYTES } from "./import-limits.js";
 
 export const MAX_CLIPBOARD_BUFFER_BYTES = 8 * 1024 * 1024;
@@ -104,69 +105,20 @@ function normalizeClipboardDocument(
       .filter((n) => n.type === "CANVAS" && !n.internalOnly)
       .map((n) => guidKey(n.guid)),
   );
-  const wrappers: FigNode[] = [];
-  const patched = nodeChanges.map((n) => {
-    if (
-      !n.type ||
-      n.visible === false ||
-      TOP_LEVEL_FRAME_TYPES.has(n.type) ||
-      !pageKeys.has(guidKey(n.parentIndex?.guid))
-    ) {
-      return n;
-    }
-    const t = n.transform ?? { m00: 1, m01: 0, m02: 0, m10: 0, m11: 1, m12: 0 };
-    const w = n.size?.x ?? 0;
-    const h = n.size?.y ?? 0;
-    const corners = (
-      [
-        [0, 0],
-        [w, 0],
-        [0, h],
-        [w, h],
-      ] as Array<[number, number]>
-    ).map(([x, y]) => ({
-      x: t.m00 * x + t.m01 * y + t.m02,
-      y: t.m10 * x + t.m11 * y + t.m12,
-    }));
-    const minX = Math.min(...corners.map((c) => c.x));
-    const minY = Math.min(...corners.map((c) => c.y));
-    const wrapperGuid: Guid = {
-      sessionID: synBase,
-      localID: 2 + wrappers.length,
-    };
-    wrappers.push({
-      guid: wrapperGuid,
-      type: "FRAME",
-      ...(n.name !== undefined ? { name: n.name } : {}),
-      visible: true,
-      opacity: 1,
-      ...(n.parentIndex ? { parentIndex: n.parentIndex } : {}),
-      size: {
-        x: Math.max(...corners.map((c) => c.x)) - minX,
-        y: Math.max(...corners.map((c) => c.y)) - minY,
-      },
-      transform: { m00: 1, m01: 0, m02: minX, m10: 0, m11: 1, m12: minY },
-      fillPaints: [],
-      frameMaskDisabled: true,
-    });
-    wrapperKeys.add(guidKey(wrapperGuid));
-    return {
-      ...n,
-      parentIndex: { guid: wrapperGuid, position: "!" },
-      transform: { ...t, m02: t.m02 - minX, m12: t.m12 - minY },
-    };
-  });
-
-  if (wrappers.length === 0) {
-    return {
-      document:
-        nodeChanges === doc.nodeChanges ? document : { ...doc, nodeChanges },
-      wrapperKeys,
-    };
-  }
+  const wrapped = wrapLooseLayers(
+    nodeChanges,
+    (n) =>
+      Boolean(n.type) &&
+      n.visible !== false &&
+      !TOP_LEVEL_FRAME_TYPES.has(n.type ?? "") &&
+      pageKeys.has(guidKey(n.parentIndex?.guid)),
+  );
   return {
-    document: { ...doc, nodeChanges: [...patched, ...wrappers] },
-    wrapperKeys,
+    document:
+      wrapped.nodeChanges === doc.nodeChanges
+        ? document
+        : { ...doc, nodeChanges: wrapped.nodeChanges },
+    wrapperKeys: wrapped.wrapperKeys,
   };
 }
 

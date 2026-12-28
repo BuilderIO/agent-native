@@ -481,20 +481,20 @@
       "t": "Um rascunho não enviado no Gmail com uma pauta para um workshop de design"
     },
     "orig:gmail:perf.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**O Gmail mostrou a caixa de entrada cerca de meio segundo antes.** Ambos os apps abriram uma conversa longa a partir de um link direto em cerca de dois segundos."
+      "h": "70ad8eec836b",
+      "t": "**O Gmail mostrou a caixa de entrada mais cedo.** Os dois apps abriram uma conversa longa a partir de um link direto quase na mesma velocidade."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
       "t": "Em 27 de dezembro de 2026, usamos a mesma caixa de teste conectada nos dois apps hospedados em um Mac M4 no Chrome 159. Clicamos em um link em uma nova guia e aguardamos dez linhas legíveis da caixa de entrada, um resultado de busca por assunto sem obstrução ou a mensagem mais recente em uma conversa de 44 mensagens. Cada resultado precisava permanecer visível por dois quadros. Contamos a seleção de uma sugestão correspondente no Mail e a expansão do conteúdo cortado no Gmail quando necessário. Alternamos qual app ia primeiro. Pelo menos um app variou mais de 15% em cada tarefa, então adicionamos duas rodadas e usamos o valor do meio das cinco."
     },
     "orig:gmail:perf.limits": {
-      "h": "8514fba5f848",
-      "t": "Os tempos incluem a rede e os servidores. O navegador pode ter reutilizado dados em cache. A busca do Gmail variou de 2.33 a 5.97 segundos e a caixa de entrada do Mail de 1.46 a 2.30 segundos. Duas vezes, um atalho no Mail não conseguiu mostrar a mensagem em até 24 segundos. Nas cinco execuções cronometradas, usamos o link que o Mail criou quando abrimos a conversa. O Mail recebeu nota 90.84 (A). Retirar uma rodada de cada vez resultou em 86.99 a 90.77, com nota B em quatro dos cinco casos."
+      "h": "5bdbf1cde94f",
+      "t": "Os tempos incluem a rede e os servidores. O navegador pode ter reutilizado dados em cache. A busca do Gmail variou de 2.33 a 5.97 segundos e a caixa de entrada do Mail de 1.46 a 2.30 segundos. Duas vezes, um atalho no Mail não conseguiu mostrar a mensagem em até 24 segundos. Nas cinco execuções cronometradas, usamos o link que o Mail criou quando abrimos a conversa. O Mail recebeu nota 90.84 (A). Retirar uma rodada de cada vez resultou em 86.99 a 90.77, com nota B em quatro dos cinco casos. Nossa página do Superhuman usa um teste separado, então não compare tempos ou notas entre as duas páginas. Aqui, cada busca começou a partir de um link em uma nova aba, então o tempo inclui o carregamento do aplicativo. Lá, ambos os aplicativos já estavam abertos."
     },
     "cmp:gmail:trial.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**O Gmail mostrou a caixa de entrada cerca de meio segundo antes.** Ambos os apps abriram uma conversa longa a partir de um link direto em cerca de dois segundos."
+      "h": "70ad8eec836b",
+      "t": "**O Gmail mostrou a caixa de entrada mais cedo.** Os dois apps abriram uma conversa longa a partir de um link direto quase na mesma velocidade."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -505,8 +505,8 @@
       "t": "O Gmail abriu a caixa de entrada primeiro. Os tempos de busca dele variaram 80.3%."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "8ef1f694d3d4",
-      "t": "A caixa de entrada do Mail abriu muito mais rápido após a correção, mas a espera ainda variou 55.5%. Deixar de fora uma rodada por vez colocou o Mail em qualquer lado do ponto de corte entre A e B."
+      "h": "5520accd8098",
+      "t": "Esta nota compara o Mail apenas com o Gmail. A caixa de entrada do Mail abriu muito mais rápido após a correção, mas a espera ainda variou 55.5%. Deixar de fora uma rodada por vez colocou o Mail em qualquer lado do ponto de corte entre A e B."
     },
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",

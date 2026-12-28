@@ -7,8 +7,6 @@ export const appflowy: AppGuide = {
   id: "appflowy",
   name: "AppFlowy",
   path: "/apps/reviews/appflowy/",
-  quickTake:
-    "Choose **AppFlowy** for offline work without an account. Sharing a workspace in the cloud takes more setup.",
   title: "AppFlowy review: can you have Notion without the cloud?",
   description:
     "AppFlowy suits people who like how Notion works but want their notes on their own computer. Keep Notion if other people depend on your workspace.",
@@ -206,7 +204,7 @@ export const appflowy: AppGuide = {
     ],
     [
       "Does AppFlowy have formulas and linked tables?",
-      "Yes. A formula updated the total automatically in our local table. In another workspace, a linked order showed the product’s new name right away. The link still worked both ways after a restart. We couldn’t verify whether the formula still worked after reopening the table.",
+      "Yes. Our order total still updated when we changed the quantity after reopening AppFlowy. In another workspace, a linked order showed the product’s new name right away. The link still worked both ways after a restart.",
       "AppFlowy 0.14.5, which added formulas",
       "https://github.com/AppFlowy-IO/AppFlowy/releases/tag/0.14.5",
     ],
@@ -257,7 +255,7 @@ export const appflowy: AppGuide = {
       "AppFlowy added formulas in version 0.14.5 in September 2026. Its Markdown exports had almost no blank lines, and none of our 12 pages looked right back in Notion.",
     ],
     [
-      "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports and sharing, we used the makers’ guides, pricing pages and release notes. We tested a formula separately in a local workspace in AppFlowy 0.16.0 on a Mac. The total updated as we edited the quantity, but the app stalled on restart. In another local workspace in 0.16.0, we added a Relation to Orders and turned on Two-way relation. AppFlowy added a column in Products linking back to Orders. We checked both links after renaming the product and restarting the app. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three.",
+      "For the feature check we used AppFlowy 0.15.3 on a Mac in December 2026 without an account. We imported two Markdown pages and three CSV files we made in Notion’s format. We made a board and a calendar and exported pages and tables. We didn’t sign in to Notion or AppFlowy’s cloud for this check. For Notion’s features and AppFlowy’s cloud imports and sharing, we used the makers’ guides, pricing pages and release notes. We tested a formula separately in a local workspace in AppFlowy 0.16.0 on a Mac. We quit and reopened the app three times. Each time, the formula still multiplied the quantity by the price. During a separate unexpected exit, we lost one edit. In another local workspace in 0.16.0, we added a Relation to Orders and turned on Two-way relation. AppFlowy added a column in Products linking back to Orders. We checked both links after renaming the product and restarting the app. On December 25, 2026, AppFlowy 0.15.3 and 0.16.0 both refused the 1.4 MB Markdown file on a Mac, signed out. Both versions accepted the file split into three.",
     ],
     [
       "For the Compatibility grade, we selected ten Markdown pages together from one public Notion export of the Blendle employee handbook. We used Text & Markdown in AppFlowy 0.15.3 on an offline Mac. We checked each title and compared the beginning and end of each page with the original text. We didn’t import a ZIP or a whole workspace. The titles included file IDs. We didn’t score layout, links, pictures or databases.",

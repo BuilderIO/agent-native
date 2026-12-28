@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail 中的“新建拆分收件箱”表单，标签页名称为 Studio reviews，主题筛选条件为“Studio review”"
     },
     "rev:mail:perf": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail 显示收件箱的速度大约快了半秒。** 两款应用从直接链接打开一封长会话都用了约两秒。"
+      "h": "70ad8eec836b",
+      "t": "**Gmail 更快显示收件箱。** 两款应用通过直接链接打开一个长会话的速度大致相同。"
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "虚构账号的 Agent-Native Mail 收件箱中，按 j 通过键盘在收件箱向下移动，按 h 打开 Remind me 菜单并高亮显示下周，按 Escape 关闭菜单回到收件箱"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "想在多个收件箱间使用键盘快捷键，请试试 **Agent-Native Mail**。这个 alpha 版本需要联网。"
     }
   }
 }

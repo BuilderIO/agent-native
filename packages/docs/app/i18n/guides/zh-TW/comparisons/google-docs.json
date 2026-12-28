@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。點 Why share a studio? 標題，選 Center align 把標題置中到頁面，再點 Left align 回到左邊距。最後一點把游標放回標題。"
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構四行 Harbor 清單備忘錄。選三行清單點 Bullets，把它們變成縮排項目清單，再點 Bullets 還原成普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構四行 Harbor 清單備忘錄。選三行清單點 Bullets，把它們變成縮排項目清單，再點 Bullets 還原成普通行。"
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft 中一份帶修訂追蹤和留言的攝影合約"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft 中一篇帶方程式的研究論文"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft 中一份帶寬幅星雲照片的電子報"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft 適合需要編號圖表、註腳和參考書目的報告。Get 會安裝網頁版編輯器，我們能儲存 Word 檔案，卻無法匯出 PDF。"
@@ -1061,8 +1041,8 @@
       "t": "編輯並儲存一個 116,000 字詞的 Word 檔案"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**在 Mac 上，把一個詞取代 3,599 次、復原、儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上一行純文字則正常運作。"
+      "h": "208f3442d3c6",
+      "t": "**在 Mac 上，在一份長文件中取代一個詞、復原並儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上純文字與含格式文字都能正常運作。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1081,8 +1061,8 @@
       "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer 把一個詞取代 3,599 處，耗時不到五分之一秒。**GenOffice Docs 約 3 秒，ONLYOFFICE 12 秒，Google Docs 14 秒。復原操作，三款桌面應用程式耗時 2 到 3 秒，Google Docs 約 7 秒。"
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer 在長文件中取代一個字的速度遠快於 GenOffice Docs、ONLYOFFICE 和 Google Docs。** 三款桌面應用程式復原該操作的速度也都快於 Google Docs。"
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
@@ -1091,6 +1071,22 @@
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "適合多人協作編輯的開源端對端加密文件；提供免費公開伺服器"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft 中一份帶修訂追蹤和留言的攝影合約"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft 中一篇帶方程式的研究論文"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft 中一份帶寬幅星雲照片的電子報"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**在 Mac 上，在一份長文件中取代一個詞、復原並儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上純文字與含格式文字都能正常運作。"
     }
   }
 }

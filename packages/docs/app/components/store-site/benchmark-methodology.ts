@@ -188,20 +188,14 @@ export const methodSections: MethodSection[] = [
       {
         topic: topic(3),
         explanation: developmentRule,
-        sources: [["Release months", evidence + "activity/releases.json"]],
+        sources: [["Counts for each app", evidence + "activity/scores.json"]],
       },
       {
-        topic: "Release records",
+        topic: "What we count",
         explanation: developmentLimits,
         sources: [
-          ["Method and project mapping", evidence + "activity/README.md"],
+          ["Method and earlier grades", evidence + "activity/README.md"],
         ],
-      },
-      {
-        topic: "Newer apps",
-        explanation:
-          "Until December 24, 2026, an app needed at least six full months of releases. We now show how short a newer app’s record is. The small charts track changes to public code and don’t affect the grade.",
-        sources: [["Recorded activity", evidence + "activity/snapshot.json"]],
       },
       {
         topic: topic(4),

@@ -53,8 +53,8 @@
       "t": "O Agent-Native Calendar adiciona planejamento em várias contas, busca de horários disponíveis e links de reserva sobre o Google Calendar. Veja o que ele adiciona e onde o Google Calendar vence."
     },
     "rev:calendar:v.intro": {
-      "h": "9b97c60ed3f6",
-      "t": "Agendando entre fusos horários? **Agent-Native Calendar** mostra os relógios das duas cidades lado a lado e mantém eventos no Google Calendar."
+      "h": "c8b7ff402761",
+      "t": "O **Agent-Native Calendar** ajuda você a encontrar um horário entre várias agendas do Google no seu computador. Mantenha o Google Calendar no seu celular para receber alertas."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",
@@ -69,8 +69,8 @@
       "t": "**A navegação pelo teclado espelha o Google Calendar.** Troque de visualização com D, W ou M, avance com J ou K, mostre calendários de colegas com P, e pesquise eventos com / ou ⌘K."
     },
     "rev:calendar:v.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**A sincronização com o Google Calendar não funciona.** O app não consegue se conectar à sua conta do Google nem exibir eventos dela."
+      "h": "be02bda77dd6",
+      "t": "**Verifique o link de agendamento antes de compartilhá-lo.** No site hospedado, um convidado enviou o formulário e não recebeu confirmação nem erro. Nenhum evento apareceu."
     },
     "rev:calendar:v.bad[1]": {
       "h": "87d82a955e17",
@@ -81,8 +81,8 @@
       "t": "Uma semana de trabalho sintética no Agent-Native Calendar com blocos de eventos coloridos e três blocos de foco sugeridos na parte inferior, do mod opcional Focus Blocks"
     },
     "rev:calendar:method[0][0]": {
-      "h": "63aedd8bfc99",
-      "t": "Nossas descrições do Agent-Native Calendar vêm de sua listagem, de imagens publicadas de agendas sintéticas e do código de modelo de código aberto, além de testarmos seis arquivos de calendário (quatro com eventos recorrentes rejeitados, dois sem eventos recorrentes aceitos) e 12 arquivos ICS distintos pelo leitor de Importação (quatro da Mozilla, oito da biblioteca icalendar; três duplicatas exatas contadas uma vez; 21 eventos mantiveram seus títulos; salvar em uma conta não foi testado). Usamos um link de reserva recorrente em uma cópia local de desenvolvimento, com um calendário sintético e sem envio de e-mails. Um visitante sem login viu 14 de 16 horários em um dia com dois conflitos. Duas tentativas nesse dia foram rejeitadas como ocupadas. Uma reserva em outro dia foi concluída com sucesso. Não verificamos páginas de reserva hospedadas, sincronização de retorno, feeds externos ou mods ao vivo."
+      "h": "415ea5076106",
+      "t": "Nossas descrições do Agent-Native Calendar vêm de sua listagem, de imagens publicadas de agendas sintéticas e do código de modelo de código aberto, além de testarmos seis arquivos de calendário (quatro com eventos recorrentes rejeitados, dois sem eventos recorrentes aceitos) e 12 arquivos ICS distintos pelo leitor de Importação (quatro da Mozilla, oito da biblioteca icalendar; três duplicatas exatas contadas uma vez; 21 eventos mantiveram seus títulos; salvar em uma conta não foi testado). Usamos um link de reserva recorrente em uma cópia local de desenvolvimento, com um calendário sintético e sem envio de e-mails. Um visitante sem login viu 14 de 16 horários em um dia com dois conflitos. Duas tentativas nesse dia foram rejeitadas como ocupadas. Uma reserva em outro dia foi concluída com sucesso. No site hospedado, outro visitante sem login viu a disponibilidade correta. O envio para as 9:30 não mostrou confirmação nem erro, o horário continuou disponível e não apareceu nenhum evento no calendário do anfitrião. Não verificamos sincronização de retorno, feeds externos ou mods ao vivo."
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -429,8 +429,8 @@
       "t": " que expiram após uma reserva e "
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "a2f8295d446a",
-      "t": "**A página local de reservas ocultou dois conflitos de calendário.** Um visitante reservou às 10 a.m. e a reunião apareceu no calendário. O próximo visitante já não via esse horário. Dois outros horários apareciam como disponíveis, mas voltaram como ocupados quando o visitante tentou reservar.\n\nO Agent-Native Calendar não recebe pagamentos. Não verificamos reservas hospedadas, e-mails de lembrete nem a sincronização ao vivo com o Google."
+      "h": "8326a85995c0",
+      "t": "**No site hospedado, um visitante enviou o formulário, mas nenhum evento apareceu.** O horário continuou disponível. Não houve confirmação nem erro, então não sabemos o motivo.\n\nEm uma cópia local, um visitante reservou às 10 a.m. e a reunião apareceu no calendário. O próximo visitante já não via esse horário. Dois outros horários apareciam como disponíveis, mas voltaram como ocupados quando o visitante tentou reservar.\n\nO Agent-Native Calendar não recebe pagamentos. Não verificamos e-mails de lembrete nem a sincronização ao vivo com o Google."
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -499,14 +499,6 @@
     "rev:calendar:story:week-planning.b[3].img[0].alt": {
       "h": "25c1d8a13c42",
       "t": "Uma semana sintética no Agent-Native Calendar mostrando a barra lateral com Scheduling, Meet with e My calendars, Find a new time no painel do evento, e o mod opcional Conflict Preview sugerindo 1 PM e 2 PM para uma reunião sobreposta"
-    },
-    "rev:calendar:story:week-planning.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "No Agent-Native Calendar, uma busca por “Orchid 30” abre sobre a grade semanal. Fechar a busca mostra a mesma semana novamente."
-    },
-    "rev:calendar:quickTake": {
-      "h": "a220dc4c2619",
-      "t": "Use **Agent-Native Calendar** para planejar na sua mesa. Mantenha o Google Calendar para alertas no telefone e importação de eventos recorrentes."
     }
   }
 }

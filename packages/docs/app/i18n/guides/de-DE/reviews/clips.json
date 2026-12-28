@@ -53,8 +53,8 @@
       "t": "Mit Agent-Native Clips können Sie Bildschirmaufnahmen kostenlos kürzen. Erfahren Sie, wann es sich lohnt, eigenen Speicher einzurichten und wann Sie besser bei Loom bleiben."
     },
     "rev:clips:v.intro": {
-      "h": "94ad24eead01",
-      "t": "Du kannst einen Schnitt in **Agent-Native Clips** rückgängig machen. Entscheide lieber vorher, wer zuschauen darf."
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** lässt dich Bildschirmvideos kostenlos aufnehmen und zuschneiden. Überprüfe die Freigabe, bevor du einen Link sendest. Standardmäßig kann jeder mit dem Link zuschauen."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -409,16 +409,12 @@
       "t": "**Die Wiedergabe aus Ihrem eigenen Speicher ist bei einer Person fehlgeschlagen.** Dies ist ein Fehlerbericht auf GitHub, jetzt geschlossen, und wir zählen solche nicht als Reviews."
     },
     "rev:clips:perf": {
-      "h": "d4c09a7cd638",
-      "t": "Caps Befehlszeilentool exportierte ein 20-sekündiges Video etwa achtmal so schnell wie Clips. Clips erstellte eine kleinere Datei, 6.3 MB gegenüber 18.5 MB. Beide Apps brauchten knapp unter zehn Sekunden, um ein zweiminütiges Video zu importieren."
+      "h": "45cea2cbd532",
+      "t": "Das Befehlszeilentool von Cap hat ein Video deutlich schneller exportiert als Clips. Clips erzeugte eine kleinere Datei. Beide Apps haben ein Video etwa gleich schnell importiert."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips zeigt einen erfundenen Juniper Supply-Durchgang, pausiert am Anfang. Ein Klick auf den Kommentar-Zeitstempel 0:08 springt im Player direkt zu Delivery and settings, wobei der Kommentar auf der Timeline hervorgehoben ist, und Zurückspulen bringt Sie zum Anfang zurück."
-    },
-    "rev:clips:quickTake": {
-      "h": "0ae7ec90c185",
-      "t": "Prüfe die Freigabe, bevor du in **Agent-Native Clips** aufnimmst. Neue Aufnahmen sind standardmäßig öffentlich."
     }
   }
 }

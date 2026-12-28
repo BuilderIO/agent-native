@@ -93,12 +93,12 @@
       "t": "**Les groupes d’onglets ont leurs limites.** Vous pouvez créer des groupes d’onglets nommés, en haut ou dans la barre latérale. Pour disposer d’un espace distinct pour chaque projet, regardez Zen."
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Une page de notes fictive sur un pique-nique à Harbor dans Brave. La page défile vers le bas, passe devant des cartes colorées, marque une pause, puis remonte en haut."
+      "h": "437b52a5484b",
+      "t": "Le guide des Lofoten sur Wikivoyage dans Brave, avec un panorama de montagnes et une photo aérienne de Reine."
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Une page de notes fictive sur un pique-nique à Harbor dans Brave. La page défile vers le bas, passe devant des cartes colorées, marque une pause, puis remonte en haut."
+      "h": "d10c4ad11c9b",
+      "t": "Consultation de Lofoten dans Brave, puis passage en vue scindée avec Hallstatt et Matera côte à côte."
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -505,8 +505,8 @@
       "t": "Google Chrome avec cinq onglets en haut, dont trois réunis dans un groupe d’onglets bleu « Winter trip », affichant un article fictif de Larkhollow Journal avec une photo de phare sur la côte"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen a créé une page de vignettes plus de trois fois plus vite** que Chrome et Brave. Il a aussi terminé le long manuel et le grand tableau en premier. Chrome et Brave étaient proches sur les trois tâches, malgré leurs notes différentes."
+      "h": "a1947ce5c235",
+      "t": "**Firefox et Zen ont terminé les trois tâches plus vite que Chrome et Brave**, et ont dessiné une page de miniatures bien plus vite. Chrome et Brave étaient proches sur les trois tâches."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -585,8 +585,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "Brave 1.101.68 avec des onglets horizontaux sur une page locale de notes de pique-nique Harbor où activer Vertical Tabs affiche les onglets Studio schedule et Reading list dans la barre latérale, puis le désactiver restaure les onglets horizontaux"
+      "h": "77bc36bb29a1",
+      "t": "Quatre lieux ouverts en onglets verticaux dans Brave, à un clic les uns des autres."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",
@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Options d’importation"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "Choisissez **Brave** pour son bloqueur de publicité intégré. Gardez Chrome si vous comptez sur votre compte Google pour synchroniser vos appareils."
     }
   }
 }

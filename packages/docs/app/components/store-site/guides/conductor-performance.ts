@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const conductorSummary =
-  "**T3 Code showed a very large file in its terminal more than ten times as fast as Conductor.** Conductor reopened a project soonest. Conductor and T3 Code cloned one in less than half the time Emdash took.";
+  "**T3 Code showed a very large file in its terminal far sooner than Conductor.** Conductor reopened a project soonest. Conductor and T3 Code cloned one much sooner than Emdash.";
 export const conductorTrial = {
   summary: conductorSummary,
   graded: true,

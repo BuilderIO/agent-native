@@ -21,7 +21,6 @@ import {
   columnTextKeys,
   gradeTextCopy,
   gradeSampleLabel,
-  feedbackSample,
 } from "./store-grade-labels";
 import { GradeLink, type gradePanels } from "./store-grade-preview";
 import { Highlights } from "./store-highlights";
@@ -522,7 +521,11 @@ function Row({
             product.ungraded &&
             i > 0 &&
             !(native && column === "Compatibility");
-          const sample = gradeSampleLabel(item, english, t);
+          const sample = gradeSampleLabel(
+            { value, fileResult: item.fileResult },
+            english,
+            t,
+          );
           const mark = dash ? (
             <span className={plain}>
               <span aria-hidden>—</span>
@@ -541,28 +544,12 @@ function Row({
           ) : (
             <Grade value={value} field={column} />
           );
-          const period =
-            item.gone &&
-            column === "Development" &&
-            development(name)?.releases?.historicalPeriod;
-          const caption =
-            column === "User feedback" && item.count != null
-              ? feedbackSample(item.count, t)
-              : period || undefined;
-          const grade =
-            caption && !dash ? (
-              <span className="flex flex-col items-start gap-1">
-                {mark}
-                <span className="max-w-24 sm:max-w-36 whitespace-normal text-xs leading-4 text-[var(--b-text-secondary)]">
-                  {caption}
-                </span>
-              </span>
-            ) : (
-              <>
-                {mark}
-                {sample && <span className="sr-only"> {sample}</span>}
-              </>
-            );
+          const grade = (
+            <>
+              {mark}
+              {sample && <span className="sr-only"> {sample}</span>}
+            </>
+          );
           return (
             <td
               key={columnKeys[i]}

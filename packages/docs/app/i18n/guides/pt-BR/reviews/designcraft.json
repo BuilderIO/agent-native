@@ -9,8 +9,8 @@
       "t": "Revisado em dezembro de 2026 · Pré-alfa"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "Um artigo de revista cabe certinho na última coluna. **A matéria inteira ainda vai caber** quando outro designer reabrir o layout no InDesign?"
+      "h": "13ca3a14deed",
+      "t": "O DesignCraft permite diagramar newsletters, revistas e livros sem uma assinatura da Adobe. Compartilhar um layout editável exige mais cuidado do que enviar um PDF."
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -49,16 +49,16 @@
       "t": "**Escolha o DesignCraft se você controla o layout e entrega um PDF.** Ele é especialmente útil para um boletim recorrente, em que você pode reutilizar a tipografia e revisar cada edição rapidamente.\n\n**Continue usando o InDesign para produção compartilhada.** Assim, você evita corrigir layouts depois de repassá-los, e sua equipe pode revisar o mesmo documento por um link."
     },
     "rev:designcraft:activity": {
-      "h": "5706bcdf48a9",
-      "t": "O DesignCraft lançou uma atualização em novembro, **o único mês completo atrás de sua versão A**. Ainda é cedo para saber se as atualizações continuarão saindo todos os meses."
+      "h": "a1c32c96ff62",
+      "t": "Ainda é cedo para saber se as atualizações continuarão saindo todos os meses."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "O DesignCraft é uma alternativa gratuita ao InDesign para boletins, revistas e livros. Ele se destaca na publicação de PDFs, mas é mais difícil compartilhar layouts editáveis."
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "Um parágrafo pode empurrar um livro além do seu limite de páginas. Ligar os quadros de texto manualmente no **DesignCraft** dá mais controle."
+      "h": "ef7e2cc3050e",
+      "t": "Use o **DesignCraft** se você for entregar um PDF finalizado. Se outro designer for editar o arquivo, confira o layout no InDesign antes de entregá-lo."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -101,8 +101,8 @@
       "t": "A capa de uma revista de exemplo no DesignCraft. Ao abrir o painel Pages, a visualização muda para uma matéria de duas páginas e depois volta à capa."
     },
     "rev:designcraft:perf": {
-      "h": "0629665e660a",
-      "t": "**O DesignCraft economiza mais tempo quando você está enviando provas.** Exportar um PDF do livro inteiro pareceu cerca de seis vezes mais rápido que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto uma busca e substituição no livro inteiro pareceu rápida nos dois."
+      "h": "36516ae10bc2",
+      "t": "**O DesignCraft economiza mais tempo quando você envia provas**, com uma exportação em PDF do livro inteiro muito mais rápida que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto a busca e substituição em todo o livro pareceu rápida nos dois."
     },
     "rev:designcraft:method[0][0]": {
       "h": "0f6d23ddbeaf",
@@ -405,8 +405,8 @@
       "t": "Adobe InDesign 2027 com uma foto da Catedral de São Paulo na página esquerda e o quadro do título selecionado acima de duas colunas de texto à direita"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**O DesignCraft economiza mais tempo ao enviar provas.** Conseguimos exportar um novo PDF do livro inteiro em cerca de 2.5 segundos, em comparação com quase 15 segundos no InDesign.\n\nO DesignCraft também abriu o arquivo IDML mais rápido. A diferença foi menor em correções simples, nas quais os dois apps levaram cerca de um segundo para substituir uma palavra no livro inteiro."
+      "h": "36516ae10bc2",
+      "t": "**O DesignCraft economiza mais tempo quando você envia provas**, com uma exportação em PDF do livro inteiro muito mais rápida que no InDesign.\n\nO DesignCraft também abriu um livro longo visivelmente mais rápido, enquanto a busca e substituição em todo o livro pareceu rápida nos dois."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "Edição web do DesignCraft abrindo Window, Utilities e Data Merge mostrando No data source, onde clicar em Select Data Source não abre nenhum seletor de arquivos e mostra a mensagem Pass csv, rows, or bytes from the control channel, depois fechar o painel restaura o layout do convite"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "Experimente o pré-alfa do **DesignCraft** em publicações que você entrega em PDF. Confira os arquivos IDML no InDesign antes de entregá-los."
     }
   }
 }

@@ -93,8 +93,8 @@
       "t": "QCAD Community で開いた Garden House 平面図。レイヤー一覧でガラスのレイヤーが選択されています"
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**大きな図面の移動は LibreCAD が最も速く、図面を開く速さと PDF の作成は CADCraft が速い結果でした。** 移動には AutoCAD が約10秒、QCAD Community が約7.5秒かかりました。開くのと PDF 作成も QCAD が最も時間がかかりました。"
+      "h": "a1a14ee23898",
+      "t": "**大きな図面の移動は LibreCAD が最も速く、CADCraft は図面を開く動作と PDF の作成が速かったです。** QCAD Community は図面を開くことと PDF の作成に最も時間がかかりました。"
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -493,8 +493,8 @@
       "t": "AutoCAD for Macのオフィス平面図。デスクが並び、緑の椅子が選択され、繰り返し図形のパレットが表示されています"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**大きな図面の移動は LibreCAD が最も速く、図面を開く速さと PDF の作成は CADCraft が速い結果でした。** 移動には AutoCAD が約10秒、QCAD Community が約7.5秒かかりました。開くのと PDF 作成も QCAD が最も時間がかかりました。"
+      "h": "a1a14ee23898",
+      "t": "**大きな図面の移動は LibreCAD が最も速く、CADCraft は図面を開く動作と PDF の作成が速かったです。** QCAD Community は図面を開くことと PDF の作成に最も時間がかかりました。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -555,10 +555,6 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "QCAD について引用した人たちは、どのエディションを使ったか明らかにしていません。最終更新日 2026年12月。"
-    },
-    "rev:qcad:quickTake": {
-      "h": "28bd5e6627ee",
-      "t": "正確な縮尺で1枚に印刷する必要がある図面には **QCAD Community** を選んでください。"
     }
   }
 }

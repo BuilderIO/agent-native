@@ -205,20 +205,20 @@
       "t": "O lado direito está configurado de propósito para oito cores."
     },
     "alt:tinypng:app:squoosh.slides[1].alt": {
-      "h": "def07be9c3bf",
-      "t": "O Squoosh em loopback com a fotografia do Farol Heceta Head de Carol M. Highsmith onde descer o controle deslizante de Quality MozJPEG de 75 para 11 por etapas corta o arquivo de 374 kB para 48.8 kB com céu em blocos e bordas quebradas, arrastar a alça de comparação revela o lado comprimido, e restaurar Quality 75 volta ao início"
+      "h": "34f23fcad5f0",
+      "t": "Reduzir a qualidade do MozJPEG de 75 para 7 diminui um recorte de 95 kB de Heceta Head de 37,7 kB para 3,4 kB. Arrastar a divisória revela bordas quadriculadas."
     },
     "alt:tinypng:app:squoosh.slides[1].clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "O Squoosh em loopback com a fotografia do Farol Heceta Head de Carol M. Highsmith onde descer o controle deslizante de Quality MozJPEG de 75 para 11 por etapas corta o arquivo de 374 kB para 48.8 kB com céu em blocos e bordas quebradas, arrastar a alça de comparação revela o lado comprimido, e restaurar Quality 75 volta ao início"
+      "h": "34f23fcad5f0",
+      "t": "Reduzir a qualidade do MozJPEG de 75 para 7 diminui um recorte de 95 kB de Heceta Head de 37,7 kB para 3,4 kB. Arrastar a divisória revela bordas quadriculadas."
     },
     "alt:tinypng:app:squoosh.slides[2].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Uma imagem fictícia harbor-photo.png aberta no Squoosh. Ao ativar Resize e mudar Width de 640 para 320, Height passa a 240 e o arquivo de saída diminui de 3.83 kB para 1.91 kB. Depois, ao desativar Resize, a imagem volta ao tamanho inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar uma foto de farol de 640 para 320 pixels de largura reduz o JPEG de cerca de 21 kB para 8 kB."
     },
     "alt:tinypng:app:squoosh.slides[2].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Uma imagem fictícia harbor-photo.png aberta no Squoosh. Ao ativar Resize e mudar Width de 640 para 320, Height passa a 240 e o arquivo de saída diminui de 3.83 kB para 1.91 kB. Depois, ao desativar Resize, a imagem volta ao tamanho inicial."
+      "h": "0bc30fa99214",
+      "t": "Redimensionar uma foto de farol de 640 para 320 pixels de largura reduz o JPEG de cerca de 21 kB para 8 kB."
     },
     "alt:tinypng:app:squoosh.rev.intro": {
       "h": "ba26e050c240",
@@ -390,7 +390,7 @@
     },
     "orig:tinypng:perf.summary": {
       "h": "dc54f3a4a082",
-      "t": "**O Squoosh comprimiu o JPEG bem mais rápido que o TinyPNG**, enquanto o TinyPNG foi um pouco mais rápido no PNG. O MAZANOKE foi o mais rápido nas três tarefas, mas gerou os maiores JPEGs. O TinyPNG gerou os menores. As configurações de qualidade foram diferentes."
+      "t": "**O Squoosh comprimiu o JPEG bem antes do TinyPNG**, enquanto o TinyPNG foi um pouco mais rápido no PNG. O MAZANOKE foi o mais rápido nas três tarefas, mas gerou os JPEGs maiores. O TinyPNG gerou os menores. As configurações de qualidade foram diferentes."
     },
     "orig:tinypng:perf.scope": {
       "h": "d63962c323e7",
@@ -417,8 +417,8 @@
       "t": "**Use o MAZANOKE para reduzir o tamanho de uma pasta no computador** sem o limite de 5 MB do TinyPNG. **Escolha o Squoosh para conferir detalhes finos** de uma única foto antes de salvar.\n\n**Continue com o TinyPNG se seu site comprime automaticamente os novos envios** ou se você precisa remover o fundo. As duas ferramentas gratuitas funcionam localmente, sem enviar os originais.\n\nO código principal do Squoosh teve sua última alteração em agosto de 2024, e a versão estável mais recente do MAZANOKE é de setembro de 2026."
     },
     "cmp:tinypng:method": {
-      "h": "bd0ce542a585",
-      "t": "Comparamos o site gratuito do TinyPNG, o app web padrão do Squoosh e o app web MAZANOKE usando a documentação dos criadores e o código público. A opção de lote no Squoosh exige o mod Compress multiple images no Agent-Native. O MAZANOKE reduz arquivos no seu navegador, no seu dispositivo, na página hospedada dele ou em uma cópia que você mesmo executa. Executamos nossa própria cópia da versão 1.1.7 no Chrome em um Mac e deixamos as configurações como estavam, com a qualidade em 80%. Tentamos cinco fotos e quatro pequenos símbolos PNG (salvos com até 256 cores). Com a qualidade padrão de 80%, as cinco fotos reduziram de 8% a 62% (usando a economia mostrada pelo app), enquanto os quatro pequenos símbolos cresceram de 9% a 20% quando comparamos nós mesmos os tamanhos dos arquivos.\n\nUm script selecionou WebP mais rápido do que a maioria das pessoas selecionaria enquanto uma foto de 51 megapixels carregava. O Squoosh não produziu arquivo nem aviso nas três primeiras tentativas e funcionou todas as vezes depois que a foto carregou. No MAZANOKE, trocar logo após adicionar a foto produziu um JPEG com nome .webp em 2 de 8 tentativas.\n\nPara Desenvolvimento, contamos meses com um lançamento datado do app. Mudanças no código não contam como lançamentos.\n\nUm modelo Gemini ajudou a organizar as avaliações de usuários desta página. Seu criador, o Google, também cria o Squoosh.\n\nGoogle é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma."
+      "h": "6c60af0bcebb",
+      "t": "Comparamos o site gratuito do TinyPNG, o app web padrão do Squoosh e o app web MAZANOKE usando a documentação dos criadores e o código público. A opção de lote no Squoosh exige o mod Compress multiple images no Agent-Native. O MAZANOKE reduz arquivos no seu navegador, no seu dispositivo, na página hospedada dele ou em uma cópia que você mesmo executa. Executamos nossa própria cópia da versão 1.1.7 no Chrome em um Mac e deixamos as configurações como estavam, com a qualidade em 80%. Tentamos cinco fotos e quatro pequenos símbolos PNG (salvos com até 256 cores). Com a qualidade padrão de 80%, as cinco fotos reduziram de 8% a 62% (usando a economia mostrada pelo app), enquanto os quatro pequenos símbolos cresceram de 9% a 20% quando comparamos nós mesmos os tamanhos dos arquivos.\n\nUm script selecionou WebP mais rápido do que a maioria das pessoas selecionaria enquanto uma foto de 51 megapixels carregava. O Squoosh não produziu arquivo nem aviso nas três primeiras tentativas e funcionou todas as vezes depois que a foto carregou. No MAZANOKE, trocar logo após adicionar a foto produziu um JPEG com nome .webp em 2 de 8 tentativas.\n\nUm modelo Gemini ajudou a organizar as avaliações de usuários desta página. Seu criador, o Google, também cria o Squoosh.\n\nGoogle é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma."
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",
@@ -534,7 +534,7 @@
     },
     "cmp:tinypng:trial.summary": {
       "h": "dc54f3a4a082",
-      "t": "**O Squoosh comprimiu o JPEG bem mais rápido que o TinyPNG**, enquanto o TinyPNG foi um pouco mais rápido no PNG. O MAZANOKE foi o mais rápido nas três tarefas, mas gerou os maiores JPEGs. O TinyPNG gerou os menores. As configurações de qualidade foram diferentes."
+      "t": "**O Squoosh comprimiu o JPEG bem antes do TinyPNG**, enquanto o TinyPNG foi um pouco mais rápido no PNG. O MAZANOKE foi o mais rápido nas três tarefas, mas gerou os JPEGs maiores. O TinyPNG gerou os menores. As configurações de qualidade foram diferentes."
     },
     "cmp:tinypng:trial.method": {
       "h": "39158c90db6a",

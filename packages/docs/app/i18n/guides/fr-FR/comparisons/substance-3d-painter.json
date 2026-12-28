@@ -405,8 +405,8 @@
       "t": "Une machine à peindre verte avec des pots de couleur dans Substance 3D Painter, les matériaux à gauche et les calques à droite"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "5af73ca64382",
-      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter** sur un Mac, où Painter effectue le précalcul sur le processeur. Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter** sur un Mac, où Painter effectue le précalcul sur le processeur. Painter a exporté les textures bien plus vite.\n\nLe B à côté de Painter concerne l’application Mac TextureCraft. Get installe la version web, plus lente, qui a obtenu un D face à l’application Mac."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -521,8 +521,8 @@
       "t": "**Des défauts de jeunesse.** Un utilisateur a eu du mal à trouver des commandes importantes du pinceau, et un autre a rencontré des plantages au démarrage sous Windows avant qu’une mise à jour ultérieure ne supprime une vérification de mémoire suspectée."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "5af73ca64382",
-      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter** sur un Mac, où Painter effectue le précalcul sur le processeur. Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter** sur un Mac, où Painter effectue le précalcul sur le processeur. Painter a exporté les textures bien plus vite.\n\nLe B à côté de Painter concerne l’application Mac TextureCraft. Get installe la version web, plus lente, qui a obtenu un D face à l’application Mac."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "4447209bf69a",
@@ -695,6 +695,18 @@
     "cmp:substance-3d-painter:trial.scope": {
       "h": "b03eaf939d88",
       "t": "Temps médians pour trois tâches sur un Mac à puce M4 · 28 décembre 2026"
+    },
+    "cmp:substance-3d-painter:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "Trois séries sur un même Mac · 28 décembre 2026"
+    },
+    "cmp:substance-3d-painter:add[1].summary": {
+      "h": "30c861037af8",
+      "t": "**L’application Mac a précalculé les maps bien plus vite que TextureCraft dans un navigateur.** Elle a aussi importé le modèle et exporté les images plus vite. Painter ne faisait pas partie de cette comparaison."
+    },
+    "cmp:substance-3d-painter:add[1].method": {
+      "h": "4a25b8de0039",
+      "t": "Get installe TextureCraft 0.7.3 pour le web. Nous l’avons comparé à l’application Mac 0.7.4 de l’éditeur sur trois séries alternées sur un même Mac équipé d’une puce M4 et de 16 Go de mémoire. Chrome utilisait la puce graphique. Le temps médian de précalcul était d’environ 11 minutes sur le web et 23 secondes dans l’application. L’exportation de 18 images a pris environ 26 secondes et 3,5 secondes respectivement, et l’importation 5,3 et 0,5 seconde. La page web s’est figée pendant le précalcul, nous avons donc utilisé un chronomètre jusqu’à l’apparition de Bake finished. Le temps sur Mac inclut le retour au mode peinture. Les temps d’exportation sur le web sont approximatifs. Nous avons retenu la fin visible avant un redessin tardif. L’enregistreur a signalé un essai parce que le bouton a changé de couleur avant le clic."
     }
   }
 }

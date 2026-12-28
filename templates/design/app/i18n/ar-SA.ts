@@ -1616,6 +1616,8 @@ export default {
       figImportSaving: "جار حفظ {{saved}} من أصل {{total}} إطارًا",
       figImportFramesSkippedWarning:
         "تم تخطي {{count}} إطارًا لأنها معقدة جدًا للاستيراد: {{names}}",
+      figImportLayersSkippedWarning:
+        "طبقات خارج الإطارات لم يتم استيرادها ({{count}}): {{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:

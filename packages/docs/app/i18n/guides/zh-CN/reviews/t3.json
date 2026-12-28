@@ -1,36 +1,36 @@
 {
   "units": {
     "rev:t3:title": {
-      "h": "4f80f0266eed",
-      "t": "T3 Code 评测（2027）：它能取代 Conductor 吗？"
+      "h": "65477c7c16e9",
+      "t": "T3 Code 2027 年评测：在同一款应用中使用 Claude Code 和 Codex"
     },
     "rev:t3:edition": {
       "h": "0302aa551754",
       "t": "检查日期：2026年12月 · T3 Code 0.1.17 (Beta) · Mac、Windows 和 Linux"
     },
     "rev:t3:intro": {
-      "h": "cc64a89e0283",
-      "t": "T3 Code 是一款免费的编程智能体收件箱，还提供手机应用，让您外出时也能查看进度。我们开发的 Agent-Native Desktop 基于 T3 Code 构建。**合上笔记本电脑后，怎样才能让工作继续进行？**"
+      "h": "1241838f7065",
+      "t": "T3 Code 是一款免费的编程智能体收件箱，还提供手机应用，让您外出时也能查看进度。**合上笔记本电脑后，怎样才能让工作继续进行？**"
     },
     "rev:t3:choice": {
-      "h": "1bacb52c602f",
-      "t": "Conductor 的免费开源替代品"
+      "h": "a9b0bfeecd1c",
+      "t": "在同一款应用中使用 Claude Code 和 Codex"
     },
     "rev:t3:reason": {
       "h": "2a7e1fa2f515",
       "t": "使用 T3 Code，你可以在任务进行中切换智能体，也可以用手机继续处理。**它支持 Mac、Windows 和 Linux，也提供 iPhone 和 Android 应用。**"
     },
     "rev:t3:headline": {
-      "h": "7b1b8e52b301",
-      "t": "T3 Code 和 Conductor 相比怎么样？"
+      "h": "7c712ebf6d7f",
+      "t": "什么时候值得切换到 T3 Code？"
     },
     "rev:t3:body": {
-      "h": "509b4d024dbe",
-      "t": "**T3 Code 以对话为中心。** 你可以按需打开已更改的文件、终端或浏览器。Conductor 则为每个任务提供一个工作区，在聊天旁边显示更改和拉取请求。"
+      "h": "54f9f5f7142a",
+      "t": "**如果你会把代码从 ChatGPT 粘贴到编辑器中，T3 Code 可以帮你省去这一步。** 打开你的项目，选择一个编程智能体并提出修改请求。在保留更改之前，先在文件中审查它修改的代码行。如果只是需要解释或一段你想自己放置的代码片段，普通的聊天可能就足够了。"
     },
     "rev:t3:result": {
-      "h": "fc2186b1f6ae",
-      "t": "如果你经常同时运行多个智能体，T3 Code 的列表能让你不用逐个查看。需要你处理的任务会显示在顶部。"
+      "h": "9d17abebeab4",
+      "t": "**已经在用 Claude Code 或 Codex 了？** 如果你喜欢在一个项目中只与一个智能体协作，继续用它们就好。当你想要查看多个任务中哪一个需要回复，或者想在一个地方集中审查来自两个智能体的更改时，T3 Code 会很有用。"
     },
     "rev:t3:snag": {
       "h": "ee1c39665ce0",
@@ -57,8 +57,8 @@
       "t": "T3 Code 将您的编程代理集中到一个收件箱中。您可以通过手机查看它们的工作进度，但电脑必须保持开机。"
     },
     "rev:t3:v.intro": {
-      "h": "aa89a22c4336",
-      "t": "**T3 Code** 里分开的编程工作可能会改动相同的文件。请选择新建工作树，让修改彼此分开。"
+      "h": "077ffb41e2bc",
+      "t": "给 Claude Code 一个要修复的 Bug，给 Codex 一个要构建的功能。**T3 Code 会将这两项任务保留在同一个侧边栏中。**打开任意线程即可查看其更改。"
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -93,18 +93,14 @@
       "t": "Conductor 的云端任务只得一半分数，因为至少需要 Pro 套餐。"
     },
     "rev:t3:method[1][0]": {
-      "h": "fbb3e46596af",
-      "t": "我们于 2026 年 12 月将 T3 Code 0.1.17 (Beta) 与 Conductor 0.107.2 进行了比较。关于这两款应用的内容来自其开发者文档和用户反馈。\n\n本次评测中，我们截取了 T3 Code 消息框的图片，并将它与 Conductor 进行了计时对比。我们还在方法页面介绍了一项独立的脚本测试，用于检查它在编辑失败后如何恢复；该测试不计入本次评测。\n\n我们在速度测试中使用了免费的 Conductor 账号。12 月 27 日，我们还在全新配置文件中测试了 T3 Code 的历史记录导入。导入的 Codex 聊天记住了切换前的一个暗号词。我们没有测试来自 Conductor 的 Claude Code 聊天。"
+      "h": "46b219c4beba",
+      "t": "我们于 2026 年 12 月将 T3 Code 0.1.17 (Beta) 与 Conductor 0.107.2 进行了比较。除了下述各项检查外，我们还参考了开发者的文档和用户反馈。\n\n本次评测中，我们截取了 T3 Code 消息框的图片，并将它与 Conductor 进行了计时对比。我们还在方法页面介绍了一项独立的脚本测试，用于检查它在编辑失败后如何恢复；该测试不计入本次评测。\n\n我们在速度测试中使用了免费的 Conductor 账号。12 月 27 日，我们还在全新配置文件中测试了 T3 Code 的历史记录导入。导入的 Codex 聊天记住了切换前的一个暗号词。我们没有测试来自 Conductor 的 Claude Code 聊天，也没有测试整个工作区的迁移。\n\n对于单独的 ChatGPT 示例，我们使用了未登录的浏览器和一个示例 Git 项目。我们将回答粘贴到 greeting.js 中并检查了 diff。只有该文件发生了更改。无论是有名称的问候还是空的问候，在重启前后都能正常工作。我们没有在 T3 Code、Claude Code 或 Codex 中运行此次编辑。这些工具的操作说明来自链接中的指南。"
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
       "t": "我们比较的是管理任务的应用。你连接的智能体所编写的代码不在评分范围内。"
     },
     "rev:t3:method[3][0]": {
-      "h": "5983a6ff6e29",
-      "t": "评估开发情况时，我们检查了2025年12月至2026年11月发布的更新日期。只统计每款应用首次发布后的完整月份。"
-    },
-    "rev:t3:method[4][0]": {
       "h": "5b5f1a15c9da",
       "t": "这篇评测由 Claude 模型撰写、GPT 模型编辑，并由 Gemini 和 Muse 模型协助整理用户评价。Conductor 现已归 Meta 所有，Meta 也开发 Muse；Anthropic、Google 和 OpenAI 也都有用于运行编程智能体的自家应用。"
     },
@@ -213,8 +209,8 @@
       "t": "可以把同一个请求发送给多个模型吗？"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "8dc809536d65",
-      "t": "**每个模型都拿到同一个提示词和一份独立的项目副本。**在 Git 项目里，打开一个线程，按住 Shift 在选择器里点选多个模型。它们的答案会出现在不同的线程里，供你比较。"
+      "h": "ffdea0b5f07a",
+      "t": "**在 Git 项目里，按住 Shift 在选择器里点选多个模型。** 当我们选中两个模型时，T3 Code 选择了 New worktree。其指南说明每个模型都会获得一份独立的项目副本并在各自的线程中回复。我们在选择器这一步就停下了。"
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -361,8 +357,8 @@
       "t": "我可以在 T3 Code 中使用自己的 Claude 或 ChatGPT 套餐吗？"
     },
     "rev:t3:qa[0][1]": {
-      "h": "ef66ee25211e",
-      "t": "**可以。**T3 Code 使用您现有的 Claude Code 或 Codex 账号登录。如果需要安装其中任一工具，可以在欢迎页面进行安装。"
+      "h": "05d1de2c9b15",
+      "t": "**请确认你的方案是否包含 Claude Code 或 Codex。** T3 Code 使用编程智能体的登录凭据。如果需要安装该智能体，可以从欢迎页面开始。"
     },
     "rev:t3:qa[0][2]": {
       "h": "67ebf41b2037",
@@ -517,12 +513,12 @@
       "t": "Bluesky，2026"
     },
     "rev:t3:perf": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在终端中显示超大文件的速度是 Conductor 的十倍以上。** 重新打开项目最快的是 Conductor。Conductor 和 T3 Code 克隆项目所用时间不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
     },
     "rev:t3:perfText.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在终端中显示超大文件的速度是 Conductor 的十倍以上。** 重新打开项目最快的是 Conductor。Conductor 和 T3 Code 克隆项目所用时间不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
     },
     "rev:t3:perfText.scope": {
       "h": "18bbff5f9773",
@@ -541,8 +537,8 @@
       "t": "我们如何为这些应用计时，以及每次结果"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code 在终端中显示超大文件的速度是 Conductor 的十倍以上。** 重新打开项目最快的是 Conductor。Conductor 和 T3 Code 克隆项目所用时间不到 Emdash 的一半。"
+      "h": "afa27303984d",
+      "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** Conductor 重新打开项目最快。Conductor 和 T3 Code 克隆一个项目的速度都远快于 Emdash。"
     },
     "orig:conductor:perf.method": {
       "h": "203da092744b",
@@ -568,9 +564,25 @@
       "h": "8ab35adb3477",
       "t": "多模型选择器"
     },
-    "rev:t3:quickTake": {
-      "h": "e3eda3bd9ebb",
-      "t": "让电脑保持开机，用 **T3 Code** 从手机回复智能体。"
+    "rev:t3:story:switching.heading": {
+      "h": "e860ce864510",
+      "t": "如何在现有项目上试用 T3 Code？"
+    },
+    "rev:t3:story:switching.b[0].t[0]": {
+      "h": "6f83d046664d",
+      "t": "**在 T3 Code 中打开项目文件夹。** 尝试一个小请求，比如“当名字为空时显示 Hello, guest!。不要改动文件的其余部分。” 打开 diff 对比新旧代码行。如果它改动得太多，可以在多余的代码行上添加评论，要求它仅撤销这部分更改。"
+    },
+    "rev:t3:story:switching.b[1].t[0]": {
+      "h": "d37a34041cb6",
+      "t": "**如果继续留在 ChatGPT 中，请在编辑器中保存更改。**我们要求在名称为空时使用“guest”作为问候语。ChatGPT 要求我们上传该文件。当我们要求改为提供可粘贴的代码时，它给出了可以正常使用的修改代码。重启后该文件依然正常工作，但未登录的聊天链接打开的是一个空白对话。"
+    },
+    "rev:t3:story:switching.b[2].t[0]": {
+      "h": "73dffbd570e5",
+      "t": "**保留可能需要的任何说明副本。** 如果某项决策记录在 ChatGPT 对话中，请将相关内容粘贴到新线程中。我们尚未验证过导入 ChatGPT 历史记录的方法。"
+    },
+    "rev:t3:story:switching.b[3].t[0]": {
+      "h": "5defbc10ff5a",
+      "t": "对于最近的本地 Claude Code 或 Codex 对话，T3 Code 提供了导入选项。任何附件都需要重新发送。下方的 Conductor 示例展示了从一个 Codex 聊天中迁移过来的内容。"
     }
   }
 }

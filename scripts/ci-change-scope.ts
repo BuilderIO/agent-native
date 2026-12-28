@@ -93,6 +93,8 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ["scripts/ci-run-script-tests.ts", "scripts/ci-run-script-tests.test.ts"],
   ["scripts/ci-wait.ts", "scripts/ci-wait.test.ts"],
   ["scripts/ci-build-workspaces.ts", "scripts/ci-build-workspaces.test.ts"],
+  ["scripts/ci-tsup-cache.ts", "scripts/ci-tsup-cache.test.ts"],
+  ["scripts/prebuild-workspace-packages.ts", "scripts/ci-tsup-cache.test.ts"],
   [
     "scripts/chat-health.mjs",
     ["scripts/chat-health.test.ts", "scripts/chat-health-terminal.test.ts"],
@@ -1025,6 +1027,7 @@ export type ChangeScope = {
   full: boolean;
   nonDocsPaths: string[];
   checks: CheckSelection;
+  buildShards: number[];
   workspaceFilters: string[];
   testWorkspaceFilters: string[];
   visualTestCandidate: boolean;
@@ -2962,6 +2965,28 @@ function isCoreUnitSpec(path: string): boolean {
   );
 }
 
+// These workspaces build their dependencies on the same runner. Extra shards
+// otherwise repeat those builds after another checkout, install and Postgres start.
+function buildShardsFor(full: boolean, filters: readonly string[]): number[] {
+  const shards = [1, 2, 3, 4];
+  const targets = filters.filter((filter) => !filter.startsWith("!"));
+  if (
+    !full &&
+    targets.length > 0 &&
+    targets.every(
+      (filter) =>
+        filter === CORE_SPEC_FILTER ||
+        filter.startsWith("...{templates/") ||
+        filter === "...{packages/docs}" ||
+        filter === "...{packages/mods}" ||
+        filter === "...{packages/an-mod}",
+    )
+  ) {
+    return shards.slice(0, targets.length);
+  }
+  return shards;
+}
+
 export function classifyChangedPaths(
   paths: readonly string[],
   sameDirectoryPureDesignSpecRenames: readonly string[] = [],
@@ -3069,11 +3094,15 @@ export function classifyChangedPaths(
     designCanvasBroadWorkflowShards,
     docsOnly,
     docsChanged: changedPaths.some(
-      (path) => isDocsPath(path) || isStoreModInput(path),
+      (path) =>
+        path.startsWith("packages/docs/") ||
+        isDocsPath(path) ||
+        isStoreModInput(path),
     ),
     full,
     nonDocsPaths,
     checks,
+    buildShards: buildShardsFor(full, testWorkspaceFilters),
     workspaceFilters,
     testWorkspaceFilters,
     visualTestCandidate,
@@ -3329,6 +3358,7 @@ function writeOutputs(scope: ChangeScope, changelogOnly: boolean): void {
       `design_canvas_e2e_diagnostic_specs=${JSON.stringify(scope.designCanvasE2eDiagnosticSpecs)}`,
       `design_canvas_e2e_diagnostic_shards=${JSON.stringify(scope.designCanvasE2eDiagnosticShards)}`,
       `design_canvas_broad_workflow_shards=${JSON.stringify(scope.designCanvasBroadWorkflowShards)}`,
+      `build_shards=${JSON.stringify(scope.buildShards)}`,
       `workspace_filters=${JSON.stringify(scope.workspaceFilters)}`,
       `script_tests=${JSON.stringify(scope.scriptTests)}`,
       `query_budget_matrix=${JSON.stringify({ include: scope.queryBudgetShards })}`,

@@ -121,8 +121,8 @@
       "t": "FreeCAD 中带有两个孔的灰色支架。视图从斜角转为正上方，然后再转回来。"
     },
     "rev:freecad:perf": {
-      "h": "6e5d10d8cab3",
-      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 仅在第一次移动时较慢，而且在之前于 Mac 上进行的测试中，它打开同一文件用了约 8 秒。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 在打开大型模型、移动零件和导出模型三项操作中都最快。** SOLIDWORKS 打开模型和移动零件比 FreeCAD 快，但 FreeCAD 导出快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 的移动操作只有第一次较慢。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -513,8 +513,8 @@
       "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。"
+      "h": "d3f5585b5882",
+      "t": "**在 Windows 上，SolidCraft 在打开大型模型、移动零件和导出模型三项操作中都最快。** SOLIDWORKS 打开模型和移动零件比 FreeCAD 快，但 FreeCAD 导出快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 的移动操作只有第一次较慢。"
     },
     "orig:solidworks:perf.scope": {
       "h": "428ce516df11",
@@ -591,10 +591,6 @@
     "rev:freecad:story:moving-assembly.clip.alt": {
       "h": "e567ed1ac76f",
       "t": "在 FreeCAD 的爆炸视图中，2 颗螺丝从一块板上抬起。"
-    },
-    "rev:freecad:quickTake": {
-      "h": "034a5eff2844",
-      "t": "要做多种尺寸的零件，就选 **FreeCAD**。电子表格可以为每个版本设定厚度。"
     }
   }
 }

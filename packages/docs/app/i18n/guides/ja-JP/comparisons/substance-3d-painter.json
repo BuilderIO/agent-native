@@ -405,8 +405,8 @@
       "t": "Substance 3D Painterの、色の瓶が並ぶ緑色の塗装マシン。左側にマテリアル、右側にレイヤーが表示されています"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "5af73ca64382",
-      "t": "Painterがプロセッサでベイクを行うMac環境では、**TextureCraftのほうがSubstance 3D Painterより速くプロジェクトを作成し、マップをベイクしました**。テクスチャの書き出しは、Painterが約半分の時間で終えました。\n\nこの速度評価はTextureCraftのMacアプリ（バージョン0.7.4）に対するものです。GetではWeb版の0.7.3が開きますが、そちらの速度評価はまだありません。"
+      "h": "a4c8104e21fc",
+      "t": "**Mac では、TextureCraft がプロジェクトを作成し、マップをベイクする速さが Substance 3D Painter より早かったです。** Painter はプロセッサーでベイクします。Painter はテクスチャの書き出しの方がはるかに早かったです。\n\nPainter の横にある B は TextureCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、Mac アプリとの比較で D 評価でした。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -521,8 +521,8 @@
       "t": "**初期バージョン特有の使いにくさ。** あるユーザーは重要なブラシ設定を見つけにくいと感じ、別のユーザーは Windows で起動時にクラッシュしました。その後のアップデートで、原因と疑われたメモリチェックは削除されました。"
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "5af73ca64382",
-      "t": "Painterがプロセッサでベイクを行うMac環境では、**TextureCraftのほうがSubstance 3D Painterより速くプロジェクトを作成し、マップをベイクしました**。テクスチャの書き出しは、Painterが約半分の時間で終えました。\n\nこの速度評価はTextureCraftのMacアプリ（バージョン0.7.4）に対するものです。GetではWeb版の0.7.3が開きますが、そちらの速度評価はまだありません。"
+      "h": "a4c8104e21fc",
+      "t": "**Mac では、TextureCraft がプロジェクトを作成し、マップをベイクする速さが Substance 3D Painter より早かったです。** Painter はプロセッサーでベイクします。Painter はテクスチャの書き出しの方がはるかに早かったです。\n\nPainter の横にある B は TextureCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、Mac アプリとの比較で D 評価でした。"
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "4447209bf69a",
@@ -695,6 +695,18 @@
     "cmp:substance-3d-painter:trial.scope": {
       "h": "b03eaf939d88",
       "t": "M4チップ搭載Macでの3つの作業の中央値 · 2026年12月28日"
+    },
+    "cmp:substance-3d-painter:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "1 台の Mac で 3 回計測 · 2026 年 12 月 28 日"
+    },
+    "cmp:substance-3d-painter:add[1].summary": {
+      "h": "30c861037af8",
+      "t": "**Mac アプリの方が、ブラウザー版の TextureCraft よりもはるかに早くマップをベイクしました。** モデルの読み込みや画像の書き出しもより高速でした。この比較には Painter は含まれていません。"
+    },
+    "cmp:substance-3d-painter:add[1].method": {
+      "h": "4a25b8de0039",
+      "t": "Get でインストールされるのはウェブ版の TextureCraft 0.7.3 である。これを、M4 チップと 16 GB のメモリを搭載した 1 台の Mac 上で、開発元の Mac アプリ 0.7.4 と交互に 3 回比較した。Chrome ではグラフィックスチップを使用した。ベイクの中央値の所要時間は、ウェブ版が約 11 分、アプリ版が 23 秒であった。18 枚の画像の書き出しはそれぞれ約 26 秒と 3.5 秒、読み込みは 5.3 秒と 0.5 秒であった。ベイク中にウェブページがフリーズしたため、「Bake finished」が表示されるまでストップウォッチで計測した。Mac アプリの所要時間にはペイントモードに戻るまでの時間を含んでいる。ウェブ版の書き出し時間は概算であり、遅延した再描画の前に画面上で完了が確認できた時点を採用した。1 回の実行ではクリック前にボタンの色が変わったため、記録ツールによってフラグが立てられた。"
     }
   }
 }

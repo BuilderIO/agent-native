@@ -1,4 +1,3 @@
-import { calendarWeekPlanning } from "../clips";
 import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const calendar: AppGuide = {
@@ -7,8 +6,6 @@ export const calendar: AppGuide = {
   id: "calendar",
   name: "Agent-Native Calendar",
   path: "/apps/reviews/calendar/",
-  quickTake:
-    "Use **Agent-Native Calendar** for planning at your desk. Keep Google Calendar for phone alerts and importing recurring events.",
   title: "Agent-Native Calendar review 2027: Worth adding to Google Calendar?",
   description:
     "Agent-Native Calendar adds multi-account planning, slot finding and booking links on top of Google Calendar. See what it adds and where Google Calendar wins.",
@@ -19,14 +16,14 @@ export const calendar: AppGuide = {
     "Agent-Native Calendar works on top of your existing Google Calendar for multi-account planning, slot finding and booking links. **Nothing has to move, and Google Calendar stays beside it for phone alerts and recurring .ics imports.**",
   verdict: {
     intro:
-      "Scheduling across time zones? **Agent-Native Calendar** shows both cities’ clocks side by side and keeps events in Google Calendar.",
+      "**Agent-Native Calendar** helps you find a time across several Google calendars at your desk. Keep Google Calendar on your phone for alerts.",
     good: [
       "**Plan across accounts and teammates without moving your calendar.** Events stay in Google Calendar, with day, week and month views, teammate overlays, working locations and multi-calendar slot finding.",
       "**Booking links cover extras Google keeps on paid plans.** The open-source template code supports multiple durations, custom questions, required co-hosts, single-use links, guest reminder emails and Zoom or Google Meet links, though we haven’t tested them live.",
       "**Keyboard navigation mirrors Google Calendar.** Switch views with D, W or M, step with J or K, show teammate calendars with P, and search events from / or ⌘K.",
     ],
     bad: [
-      "**Guests can see times they can’t book.** Two slots looked free in our local copy but came back as taken. We haven’t checked live Google sync or hosted bookings.",
+      "**Check the booking link before you share it.** On the hosted site, a guest submitted the form and got no confirmation or error. No event appeared.",
       "**No payment collection, tasks list or phone app.** Keep Google Calendar for paid client bookings, task lists and phone notifications.",
       "**Repeating events don’t import from files.** It rejected all four .ics files with repeating events that we tried. Outlook and iCloud calendars connect only as read-only share links.",
     ],
@@ -185,7 +182,6 @@ export const calendar: AppGuide = {
           ],
         },
       ],
-      clip: calendarWeekPlanning,
     },
     {
       kind: "story",
@@ -230,7 +226,7 @@ export const calendar: AppGuide = {
         },
         {
           text: [
-            "**Two slots looked free but couldn’t be booked.** A guest booked 10 a.m. and the meeting appeared on the calendar. The next visitor no longer saw that slot. Two other times showed as available but came back as taken when the guest tried to book.\n\nAgent-Native Calendar doesn’t collect payments. We haven’t checked hosted bookings, reminder emails or live Google sync.",
+            "**On the hosted site, a guest submitted the form but no event appeared.** The slot stayed available. There was no confirmation or error, so we don’t know why.\n\nIn a local copy, a guest booked 10 a.m. and the meeting appeared on the calendar. The next visitor no longer saw that slot. Two other times showed as available but came back as taken when the guest tried to book.\n\nAgent-Native Calendar doesn’t collect payments. We haven’t checked reminder emails or live Google sync.",
           ],
         },
         {
@@ -328,7 +324,7 @@ export const calendar: AppGuide = {
   ],
   method: [
     [
-      "Our descriptions of Agent-Native Calendar come from its listing, published pictures of synthetic schedules and the open-source template code, apart from testing six calendar files (four with repeating events rejected, two without repeating events accepted) and 12 distinct ICS files through the Import reader (four from Mozilla, eight from the icalendar library; three exact duplicates counted once; 21 events kept their titles; saving to an account wasn’t tested). We used a recurring booking link on a local development copy with a synthetic calendar and no outbound email. A signed-out guest saw 14 of 16 slots on a day with two conflicts. Two attempts on that day were rejected as taken. A booking on another day succeeded. We haven’t checked hosted booking pages, sync-back, external feeds or mods live.",
+      "Our descriptions of Agent-Native Calendar come from its listing, published pictures of synthetic schedules and the open-source template code, apart from testing six calendar files (four with repeating events rejected, two without repeating events accepted) and 12 distinct ICS files through the Import reader (four from Mozilla, eight from the icalendar library; three exact duplicates counted once; 21 events kept their titles; saving to an account wasn’t tested). We used a recurring booking link on a local development copy with a synthetic calendar and no outbound email. A signed-out guest saw 14 of 16 slots on a day with two conflicts. Two attempts on that day were rejected as taken. A booking on another day succeeded. On the hosted site, a separate signed-out guest saw the correct availability. The 9:30 submission showed no confirmation or error, the time remained available and there was no event on the host calendar. We haven’t checked sync-back, external feeds or mods live.",
     ],
     [
       "Google Calendar is a trademark of Google LLC. This review isn’t endorsed by or affiliated with Google in any way.",

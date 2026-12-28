@@ -45,16 +45,16 @@
       "t": "**Agent-Native 안에서 편집기를 맞춤 설정하고 싶다면 VS Code (OSS)를 사용해 보세요.**\n\n**Pylance나 Microsoft의 C# 또는 C++ 도구에 의존한다면 VS Code를 유지하세요.** 노트북과 태블릿에서 하나의 프로젝트를 사용하려면 code-server를 직접 호스팅할 수 있습니다."
     },
     "rev:code-server:feedback": {
-      "h": "ecf2710c495b",
-      "t": "프로젝트 문서와 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다.\n\n개발은 2025년 12월부터 2026년 11월까지 날짜가 표시된 공개 릴리스가 나온 개월 수를 기준으로 합니다."
+      "h": "0cbaa5fff18f",
+      "t": "프로젝트 문서와 공개 코드, Open VSX 목록을 확인했습니다. AI 서비스에는 로그인하지 않았습니다."
     },
     "rev:code-server:desc": {
       "h": "c11ccdb86d89",
       "t": "VS Code (OSS)는 기존 프로젝트를 Agent-Native에서 열 수 있지만, 확장 프로그램 카탈로그에 Microsoft의 인기 도구 일부가 없습니다."
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "단축키는 **VS Code (OSS)**를 따라올 수 있습니다. Microsoft 확장 기능 일부는 남겨두어야 할 수도 있습니다."
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)**는 기존 프로젝트를 Agent-Native에서 열어줍니다. 일부 Microsoft 확장 프로그램이 없을 수 있으므로 전환하기 전에 Open VSX를 확인하세요."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",
@@ -905,16 +905,12 @@
       "t": "slots.ts를 표시하는 VS Code 편집기에서 Cmd+P Quick Open이 SlotPicker.tsx까지 필터링하고, 클릭하면 편집기가 그 파일로 전환되어 내부로 스크롤되며, 탭을 닫으면 slots.ts로 돌아갑니다"
     },
     "rev:code-server:story:open-files.clip.alt": {
-      "h": "d82df10e716b",
-      "t": "열린 shop-app 탭 여섯 개가 있는 루프백의 code-server 4.151.0에서 Command-P Quick Open이 열린 모든 파일을 나열하고 .test를 입력하면 cart.test.ts와 tax.test.ts로 좁혀지며, Escape와 cart.ts 클릭으로 시작 탭이 복원됩니다"
+      "h": "4400d117a6da",
+      "t": "Quick Open은 입력에 따라 파일 목록을 필터링합니다."
     },
     "rev:code-server:story:extensions.clip.alt": {
-      "h": "277cf364b4cb",
-      "t": "루프백의 code-server 4.151.0에서 합성 pricing.ts 워크스페이스가 열려 있는 가운데 Extensions 사이드바 검색 @id:python.vscode-pylance가 No extensions found를 표시하고, 검색을 지우면 Explorer와 pricing.ts로 복원됩니다"
-    },
-    "rev:code-server:quickTake": {
-      "h": "96b80f33c863",
-      "t": "여러 기기에서 접속하려면 **VS Code (OSS)**를 직접 호스팅하세요. 방문자가 호스트에서 명령을 실행할 수 있으므로 그 접근을 보호하세요."
+      "h": "d97fcd8aec76",
+      "t": "code-server에서 Pylance를 검색하면 확장 프로그램이 검색되지 않습니다."
     }
   }
 }

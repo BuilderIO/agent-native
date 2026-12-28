@@ -185,8 +185,8 @@
       "t": "**Gruppieren Sie Clips, bevor Sie eine Szene verschieben.** Legen Sie eine Aufnahme zusammen mit ihren Titeln und der Musik in eine Gruppe. Dann bleiben sie beim Verschieben an der richtigen Stelle. Wenn Sie das vergessen, bleiben sie zurück."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "0fef17b75c98",
-      "t": "**Untertitel und Freistellungen brauchen zusätzliche Einrichtung.** Kdenlive braucht Python und zusätzliche Downloads, um Sprache in Untertitel zu verwandeln oder eine Person freizustellen."
+      "h": "b590291c0dd5",
+      "t": "**Das Freistellen einer Person erforderte mehr als die integrierte Einrichtung.** Object Mask stürzte auf dem Mac ab, bis wir ältere Pakete im Terminal installierten."
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -245,8 +245,8 @@
       "t": "Kann ich auf einem Mac automatische Untertitel einrichten?"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "62b92a2c1be3",
-      "t": "**Wir konnten die Einrichtung auf dem Mac nicht bestätigen.** Kdenlive bietet Installationsanleitungen für Python nur für Windows und Linux.\n\nWenn Sie bereits Untertitel haben, können Sie im Untertitel-Editor SRT-Dateien öffnen."
+      "h": "82539cbd86dc",
+      "t": "**Ja.** Installieren Sie das Speech-to-Text-Plugin und fügen Sie ein VOSK-Modell hinzu. Wir mussten das Modell aus einer ZIP-Datei hinzufügen. Wählen Sie Sequenz > Untertitel > Spracherkennung.\n\nWenn Sie bereits Untertitel haben, akzeptiert der Untertitel-Editor SRT-Dateien."
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -421,8 +421,8 @@
       "t": "Probieren Sie Shotcut aus, wenn Ihr Material unterschiedliche Formate hat. Sie können **Auflösungen und Bildraten in einer Timeline mischen**, ohne einen separaten Import-Schritt."
     },
     "alt:final-cut-pro:app:shotcut.rev.good[0]": {
-      "h": "81de2c04fb71",
-      "t": "**Erstellen Sie Untertitel aus Sprache.** Sie laden das Sprachmodell direkt im Fenster Speech to Text herunter. Wir haben das nicht ausprobiert."
+      "h": "9535628038ef",
+      "t": "**Erstellen Sie Untertitel aus Sprache.** Sie laden das Sprachmodell direkt im Fenster Speech to Text herunter."
     },
     "alt:final-cut-pro:app:shotcut.rev.good[1]": {
       "h": "b1b00b43d1a2",
@@ -649,8 +649,8 @@
       "t": "für eine magnetische Timeline, die sich laut den Machern von Concat einschalten lässt"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro exportierte weit schneller als die kostenlosen Editoren.** Der Export eines einminütigen Films in ProRes dauerte damit etwa 6 Sekunden, in Kdenlive 17, in Shotcut 32 und in FilmCraft 74.\n\nFilmCraft öffnete ein zehnminütiges Projekt am schnellsten und sprang darin am schnellsten umher."
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro exportierte deutlich schneller als die kostenlosen Editoren.**\n\nFilmCraft war am schnellsten beim Öffnen eines langen Projekts und beim Springen darin."
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -673,12 +673,12 @@
       "t": "Apples Magnetic Timeline hält verbundene Clips standardmäßig bei einer Einstellung. **Wir haben in den drei spurbasierten Editoren kein Äquivalent gefunden.** Alle vier dokumentieren SRT-Untertitel, sodass Sie eine Untertiteldatei mitbringen können, selbst wenn Sie Ihre Schnittweise ändern."
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "78155141e153",
-      "t": "**Bleiben Sie bei Final Cut Pro, wenn Sie bestehende Bibliotheken überarbeiten müssen** oder sich darauf verlassen, wie verbundene Clips mit einer Szene mitziehen. Keiner der kostenlosen Editoren hat in unseren Tests eine Final-Cut-Pro-XML-Datei intakt geöffnet.\n\n**Schauen Sie sich Kdenlive an, wenn Sie unter Windows oder Linux mit mehreren Kameras filmen.** Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden. Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen.\n\n**Wählen Sie Shotcut für einen Einzelkamera-Schnitt mit Untertiteln.** Bewegen Sie den Abspielkopf vor dem Import einer SRT-Datei an den Anfang. So blieben unsere Untertitelzeiten intakt. Stand der Abspielkopf bei 10 Sekunden, verschob sich jeder Untertitel um 10 Sekunden nach hinten. Die automatische Transkription haben wir nicht getestet.\n\n**Probieren Sie FilmCraft für einen kurzen neuen Schnitt**, wenn Sie das Layout von Premiere Pro kennen. Seine Macher nennen es eine Alpha-Version, und wir haben seine Dateien nicht in Final Cut Pro geöffnet."
+      "h": "402d4563ed0c",
+      "t": "**Bleiben Sie bei Final Cut Pro, wenn Sie bestehende Bibliotheken überarbeiten müssen** oder sich darauf verlassen, wie verbundene Clips mit einer Szene mitziehen. Keiner der kostenlosen Editoren hat in unseren Tests eine Final-Cut-Pro-XML-Datei intakt geöffnet.\n\n**Schauen Sie sich Kdenlive an, wenn Sie unter Windows oder Linux mit mehreren Kameras filmen.** Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden. Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen.\n\n**Wählen Sie Shotcut für einen Einzelkamera-Schnitt mit Untertiteln.** Bewegen Sie den Abspielkopf vor dem Import einer SRT-Datei an den Anfang. So blieben unsere Untertitelzeiten intakt. Stand der Abspielkopf bei 10 Sekunden, verschob sich jeder Untertitel um 10 Sekunden nach hinten.\n\n**Probieren Sie FilmCraft für einen kurzen neuen Schnitt**, wenn Sie das Layout von Premiere Pro kennen. Seine Macher nennen es eine Alpha-Version, und wir haben seine Dateien nicht in Final Cut Pro geöffnet."
     },
     "cmp:final-cut-pro:method": {
-      "h": "92b4f38d69d2",
-      "t": "In der Web-Version von FilmCraft 0.21.1 wurde ein Clip, der über acht Sekunden von 100% auf 25% verlangsamt werden sollte, sowohl in der Vorschau als auch in der exportierten MOV mit normaler Geschwindigkeit abgespielt. Dieselbe Version importierte zwei Untertitel und speicherte beide in einer neuen SRT-Datei. Außerdem las sie die 11 FCPXML-Dateien.\n\nDer FilmCraft-Clip und die Bilder zeigen die Mac-App.\n\nWir haben dieselben mit Skripten erstellten Projekte in Kdenlive, der eigenständigen FilmCraft-Mac-App und Shotcut auf einem Mac geöffnet. Die Untertitel stammen aus dem Film.\n\nIn Kdenlive haben wir die Farbräder und Scopes zusammen gesehen. In FilmCraft und Shotcut haben wir die Scopes gesehen und die Farbräder anhand der Dokumentation geprüft.\n\nAußerdem haben wir die Menüs und Werkzeuge der drei Editoren auf fehlende Funktionen durchgesehen. Mit Get wird die Web-Version von FilmCraft 0.21.1 installiert.\n\nWir haben sie außerhalb der Desktop-App in Chrome 159.0.8154.113 unter macOS 26.6.2 ausgeführt. FilmCraft kann SRT-Untertitel importieren und als separate SRT-Datei speichern.\n\nIn der Web-Version enthielten die exportierten MP4- und MOV-Dateien weiterhin die Untertitel und den Ton. Die übrigen Funktionsprüfungen basieren auf der Dokumentation der Macher und öffentlich zugänglichem Quellcode.\n\nMit FilmCrafts Befehlszeilenwerkzeug haben wir einen FilmCraft-Schnitt als FCPXML exportiert und wieder in FilmCraft geöffnet. Final Cut Pro 13.0.1 haben wir nur für den Geschwindigkeitstest und für Bilder derselben Schnitte verwendet. Ein daraus stammendes Projekt haben wir nicht in FilmCraft geöffnet.\n\nWir haben auch die Transkription in Shotcut oder Kdenlive und das Ausschneiden einer Person in Kdenlive nicht ausprobiert. Final Cut Pro ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“.\n\nIn die Gesamtnote fließt sie nicht ein. Wir haben in Shotcut 26.11.15 unter Linux eine öffentliche FCPXML-Beispieldatei ausprobiert. Sie ließ sich nicht öffnen.\n\nUnser eigenes FCPXML-1.13-Testprojekt haben wir in Kdenlive 26.12.0 über Open, den OpenTimelineIO-Import, Add Clip und Drag-and-drop ausprobiert. Es ließ sich auf keinem dieser Wege öffnen. Im Kdenlive-Handbuch wird Open für .kdenlive-Projekte aufgeführt, der OpenTimelineIO-Import als separate Option.\n\nDie Funktionsangaben zu Final Cut Pro stammen von Apple, die Nutzerkommentare aus verlinkten Berichten. Für Kdenlive gibt es keine Übersicht über Codeänderungen, da die öffentliche Kopie, die wir auf GitHub gelesen haben, ein Spiegel ist.\n\nDie oben genannten Exportzeiten vom 22. Dezember stammen aus einem separaten, abgeschlossenen Test und gelten weiterhin. Dezember 2026."
+      "h": "dc553e8a87de",
+      "t": "22. Dezember 2026 · Jeweils drei Durchläufe in Final Cut Pro 13.0.1, Kdenlive 26.12.0 und Shotcut 26.11.15 auf einem M5 Pro MacBook Pro."
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "ec1e9e337b08",
@@ -689,20 +689,20 @@
       "t": "Wir haben in Shotcut kein Multicam-Werkzeug gefunden."
     },
     "cmp:final-cut-pro:row:captions.note": {
-      "h": "d474f6e54bd8",
-      "t": "Kdenlive benötigt Python und ein Sprachmodell, bietet aber keine Installationsanleitung für Python auf dem Mac. Shotcut hat einen Modell-Downloader in der App. Die Spracherkennung ist in FilmCraft deaktiviert."
+      "h": "6e16f5b13d09",
+      "t": "Kdenlive exportierte Untertitel auf dem Mac, nachdem wir das Speech-to-Text-Plugin installiert und ein VOSK-Modell aus einer ZIP-Datei hinzugefügt hatten. Shotcut hat einen Modell-Downloader in der App. Die Spracherkennung ist in FilmCraft deaktiviert."
     },
     "cmp:final-cut-pro:row:find.note": {
       "h": "0d65657f22ad",
       "t": "Apple führt Visual Search für Macs mit Apple-Chip auf Englisch (USA) auf. In Kdenlive, FilmCraft und Shotcut haben wir keine vergleichbare Suche nach Bildinhalten gefunden."
     },
     "cmp:final-cut-pro:row:tracking.note": {
-      "h": "7a0e944b79d9",
-      "t": "FilmCrafts Steuerelemente führen Maskenverfolgung auf. Wir konnten nicht bestätigen, dass sich ein Titel oder Bild an einem bewegten Objekt befestigen lässt."
+      "h": "6789805a7aa4",
+      "t": "Shotcut behielt eine Beschriftung auf einem sich bewegenden Motiv bei. Kopieren Sie in Kdenlive die Tracking-Keyframes in den Transform-Effekt eines Logos. Die Maske von FilmCraft verlor das Motiv in einem viersekündigen Clip."
     },
     "cmp:final-cut-pro:row:cutout.note": {
-      "h": "b7ab811ca92d",
-      "t": "Kdenlive benötigt Python und ein separates Modell. In Shotcut haben wir keine automatische Freistellung von Motiven gefunden, und FilmCraft bietet keine Objektmaskierung."
+      "h": "5d217f400c24",
+      "t": "Kdenlives Object Mask stürzte auf dem Mac ab, bis wir ältere Pakete im Terminal installierten. Wir haben keine sich bewegende Person getestet. In Shotcut oder FilmCraft haben wir keine automatische Motivfreistellung gefunden."
     },
     "cmp:final-cut-pro:row:srt.note": {
       "h": "5d698944889f",
@@ -717,8 +717,8 @@
       "t": "Final Cut Pro nennt diese Funktion Auditions. In Kdenlive, FilmCraft und Shotcut haben wir kein entsprechendes Werkzeug gefunden."
     },
     "cmp:final-cut-pro:row:ramps.note": {
-      "h": "104c070158d9",
-      "t": "Ein Clip, der allmählich langsamer werden sollte, wurde in FilmCraft sowohl in der Vorschau als auch in der exportierten MOV-Datei mit normaler Geschwindigkeit abgespielt."
+      "h": "3a8e0e9decdd",
+      "t": "Das Time Remap von Kdenlive änderte die Geschwindigkeit bei ausgewähltem „Smooth“ allmählich. Linear führte bei uns zu einem plötzlichen Sprung. Ein Clip, der allmählich langsamer werden sollte, wurde in FilmCraft sowohl in der Vorschau als auch in der exportierten MOV-Datei mit normaler Geschwindigkeit abgespielt."
     },
     "cmp:final-cut-pro:row:autoframe.note": {
       "h": "1337b7f0a5e1",
@@ -853,8 +853,8 @@
       "t": "Linux-App-Store, Mai 2026"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro exportierte weit schneller als die kostenlosen Editoren.** Der Export eines einminütigen Films in ProRes dauerte damit etwa 6 Sekunden, in Kdenlive 17, in Shotcut 32 und in FilmCraft 74.\n\nFilmCraft öffnete ein zehnminütiges Projekt am schnellsten und sprang darin am schnellsten umher."
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro exportierte deutlich schneller als die kostenlosen Editoren.**\n\nFilmCraft war am schnellsten beim Öffnen eines langen Projekts und beim Springen darin."
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -865,8 +865,8 @@
       "t": "Einen fertigen Film exportieren"
     },
     "cmp:final-cut-pro:add[0].summary": {
-      "h": "4a6e03b85f38",
-      "t": "**Final Cut Pro exportiert deutlich schneller.** Ein fünfminütiger Film dauerte 43 Sekunden, verglichen mit 99 Sekunden in Kdenlive und 186 Sekunden in Shotcut."
+      "h": "eff4901a8155",
+      "t": "**Final Cut Pro exportiert deutlich schneller** als Kdenlive und Shotcut."
     },
     "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",
@@ -937,8 +937,8 @@
       "t": "Welches Schnittprogramm eignet sich für ein YouTube-Interview?"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "daf4e0ee70a6",
-      "t": "**Kdenlive für mehrere Kameras, Shotcut für schnelle Untertitel.** Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden. Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen.\n\nShotcut kann direkt in der App ein Sprachmodell herunterladen. Das haben wir nicht ausprobiert."
+      "h": "528b60aa1643",
+      "t": "**Kdenlive für mehrere Kameras, Shotcut für schnelle Untertitel.** Klicken Sie während der Wiedergabe auf eine Einstellung, um dorthin zu schneiden. Beide Schnitte, die wir auf einem Mac gesetzt haben, wurden in das exportierte MP4 übernommen.\n\nShotcut kann direkt in der App ein Sprachmodell herunterladen."
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",

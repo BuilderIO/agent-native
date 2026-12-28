@@ -121,8 +121,8 @@
       "t": "Homebrew에는 확인한 12개월 모두 Excel for Mac의 새 버전이 등록되어 있습니다."
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "d2ef1f778971",
-      "t": "첫 테스트 후 원래 통합 문서 20개 중 2개를 교체했습니다. 결과를 본 적 없는 사람이 새 파일을 골랐고, 모든 앱에 같은 파일 2개를 사용했습니다. 20개 중 2개는 소프트웨어 라이브러리가 자체 테스트용으로 보관하는 예제 파일입니다. 10개는 제작사 웹사이트에서 가져왔습니다. 8개는 다른 사람이 공개 컬렉션에 올린 템플릿이며, 누가 만들었는지는 파일 자체에서만 확인할 수 있습니다. GridCraft의 웹 버전에서 셀 하나를 변경하고 사본을 저장한 뒤 Excel for Mac에서 확인했습니다. 12월 28일에는 GridCraft 제작사의 웹 버전과 Get으로 설치되는 버전 모두에서 같은 편집을 반복했습니다. 통합 문서 20개 모두 화면과 저장된 사본이 일치했습니다. 파일 등급은 편집 내용을 유지하고 두 앱에서 제대로 표시된 사본을 기준으로 산정합니다. GridCraft의 개발 등급은 첫 정식 출시 후 한 달인 2026년 11월만 반영합니다. 별도의 테스트에서는 다른 사람이 "
+      "h": "da28c176efb0",
+      "t": "첫 테스트 후 원래 통합 문서 20개 중 2개를 교체했습니다. 결과를 본 적 없는 사람이 새 파일을 골랐고, 모든 앱에 같은 파일 2개를 사용했습니다. 20개 중 2개는 소프트웨어 라이브러리가 자체 테스트용으로 보관하는 예제 파일입니다. 10개는 제작사 웹사이트에서 가져왔습니다. 8개는 다른 사람이 공개 컬렉션에 올린 템플릿이며, 누가 만들었는지는 파일 자체에서만 확인할 수 있습니다. GridCraft의 웹 버전에서 셀 하나를 변경하고 사본을 저장한 뒤 Excel for Mac에서 확인했습니다. 12월 28일에는 GridCraft 제작사의 웹 버전과 Get으로 설치되는 버전 모두에서 같은 편집을 반복했습니다. 통합 문서 20개 모두 화면과 저장된 사본이 일치했습니다. 파일 등급은 편집 내용을 유지하고 두 앱에서 제대로 표시된 사본을 기준으로 산정합니다. 별도의 테스트에서는 다른 사람이 "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -605,8 +605,8 @@
       "t": "Microsoft Excel에서 열린 Microsoft의 Project Planner 템플릿"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel의 절반도 안 되는 시간에 열었습니다.** LibreOffice Calc는 Excel보다 두 배 넘게, GridCraft는 거의 세 배 걸렸습니다.\n\nExcel과 GridCraft는 큰 표를 거의 즉시 붙여넣었고, Calc와 GenOffice Sheets는 몇 초가 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 바로 뒤를 이었습니다.\n\n**이전 테스트, 12월 22일:** 통합 문서의 재계산과 필터는 Calc가 가장 빨랐습니다. 정렬은 Calc와 GridCraft Mac 앱이 Excel보다 훨씬 빨랐습니다. 이 결과는 등급에 포함되지 않습니다."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel보다 훨씬 빨리 열었고, LibreOffice Calc와 GridCraft는 크게 뒤처졌습니다.**\n\nExcel과 GridCraft는 큰 표를 거의 즉시 붙여넣었지만, Calc와 GenOffice Sheets는 더 오래 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 근소하게 뒤따랐습니다.\n\n**이전 테스트(12월 22일):** 통합 문서 재계산과 필터는 Calc가 가장 빨랐습니다. Calc와 GridCraft의 Mac 앱은 정렬을 Excel보다 훨씬 빨리 끝냈습니다. 이 결과는 등급에 포함되지 않습니다."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -829,20 +829,16 @@
       "t": "선택된 넓은 Region, Jan, Feb, Mar 표가 있는 GridCraft 웹 에디션에서 Data와 Unpivot Columns가 이를 새 Sheet1 (Unpivoted) 시트의 깔끔한 Region, Month, Sales 여섯 행으로 재구성하고, 실행 취소하면 넓은 표로 복원됩니다"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "루프백의 GridCraft 웹 에디션에서 가상의 부품 목록을 보여주며 Lookup Monitor arm 아래에 =XLOOKUP(D2,A2:A6,B2:B6)을 입력하면 129가 실시간으로 계산되고, 결과를 다시 선택하면 129 옆에 수식이 나타나며, 실행 취소하면 빈 셀로 돌아갑니다"
+      "h": "aba340a42ebc",
+      "t": "GridCraft에서 Monitor arm에 대한 XLOOKUP 결과로 129를 표시합니다. 셀을 선택하면 수식이 표시됩니다."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "루프백의 GridCraft 웹 에디션에서 빈 시트를 보여주며 Answer42라는 매크로를 녹화하면 B2에 42가 입력되고, 중지하고 B5에서 실행하면 Ran macro Answer42 토스트와 함께 42가 재생되며, 세 번의 실행 취소로 빈 시트로 복원됩니다"
+      "h": "9d50263d2315",
+      "t": "매크로를 실행하면 두 번째 셀에 42가 입력됩니다."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "루프백의 GridCraft 웹 에디션에서 가상의 Region, Month, Sales 표가 선택되어 있고 Insert PivotTable, Region·Month·Sales 체크, Month를 Column Labels로 이동하면 Feb·Jan·Mar별 지역과 합계 1803이 나타나며, Month를 되돌리고 실행 취소하면 선택된 표로 복원됩니다"
-    },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "혼자 하는 작업에는 **GridCraft**를 사용하세요. 행을 삭제하기 전에 필터를 해제하세요. 숨긴 행도 사라질 수 있기 때문입니다."
+      "h": "fa5797f32586",
+      "t": "GridCraft의 피벗 테이블은 월별 열과 함께 지역별 매출을 표시합니다."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

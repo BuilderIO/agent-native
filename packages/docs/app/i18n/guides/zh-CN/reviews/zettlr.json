@@ -57,8 +57,8 @@
       "t": "Zettlr 是一款免费的开源写作应用，适合写论文、学位论文和书籍，能把引文、章节和互相关联的笔记集中在一处。导出为 Word 或 PDF 前，请检查它如何处理互相关联的笔记名称。"
     },
     "rev:zettlr:v.intro": {
-      "h": "0389ebb30f68",
-      "t": "当 **Zettlr** 在导出时移除链接，链接笔记的名称可能会从句子中消失。"
+      "h": "0a0a9be7f545",
+      "t": "**Zettlr** 在你写作时将章节、引用和链接笔记整合在一起。导出为 Word 或 PDF 时，请检查链接笔记的名称是否保留。"
     },
     "rev:zettlr:v.good[0]": {
       "h": "d7294135eea2",
@@ -475,10 +475,6 @@
     "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
       "h": "fe8e421e0918",
       "t": "如何在 Zettlr 中设置项目"
-    },
-    "rev:zettlr:quickTake": {
-      "h": "8c5778df56bd",
-      "t": "长草稿且需要引用时请选择 **Zettlr**。开始写作前请开启自动保存。"
     }
   }
 }

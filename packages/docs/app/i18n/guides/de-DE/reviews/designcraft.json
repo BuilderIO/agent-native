@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · Pre-Alpha"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "Ein Magazinartikel passt genau in die letzte Spalte. **Passt die ganze Geschichte noch hinein**, wenn ein anderer Designer das Layout in InDesign wieder öffnet?"
+      "h": "13ca3a14deed",
+      "t": "Mit DesignCraft können Sie Newsletter, Magazine und Bücher ohne Adobe-Abonnement gestalten. Das Teilen eines bearbeitbaren Layouts erfordert mehr Sorgfalt als das Versenden einer PDF-Datei."
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -49,16 +49,16 @@
       "t": "**Wählen Sie DesignCraft, wenn Sie das Layout selbst verwalten und ein PDF liefern.** Besonders praktisch ist die App für einen regelmäßig erscheinenden Newsletter, bei dem Sie die Typografie wiederverwenden und jede Ausgabe schnell Korrektur lesen können.\n\n**Verwenden Sie InDesign weiterhin für die gemeinsame Produktion.** So vermeiden Sie, Layouts nach einer Übergabe reparieren zu müssen, und Ihr Team kann dasselbe Dokument über einen Link prüfen."
     },
     "rev:designcraft:activity": {
-      "h": "5706bcdf48a9",
-      "t": "DesignCraft hat im November ein Update veröffentlicht, **dem einzigen vollen Monat hinter seinem A**. Es ist noch zu früh, um zu wissen, ob weiterhin jeden Monat Updates erscheinen."
+      "h": "a1c32c96ff62",
+      "t": "Es ist noch zu früh, um zu wissen, ob weiterhin jeden Monat Updates erscheinen."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "DesignCraft ist eine kostenlose Alternative zu InDesign für Newsletter, Zeitschriften und Bücher. Die App eignet sich besonders gut für die Veröffentlichung von PDFs, doch bearbeitbare Layouts lassen sich schwieriger teilen."
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "Ein Absatz kann ein Buch über sein Seitenlimit hinausdrängen. Das manuelle Verknüpfen von Textrahmen gibt Ihnen in **DesignCraft** mehr Kontrolle."
+      "h": "ef7e2cc3050e",
+      "t": "Verwenden Sie **DesignCraft**, wenn Sie eine fertige PDF-Datei liefern. Wenn ein anderer Designer die Datei bearbeiten wird, prüfen Sie das Layout in InDesign vor der Übergabe."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -101,8 +101,8 @@
       "t": "Das Cover eines Beispielmagazins in DesignCraft. Beim Öffnen des Bedienfelds „Pages“ wechselt die Ansicht zu einer zweiseitigen Doppelseite und dann zurück zum Cover."
     },
     "rev:designcraft:perf": {
-      "h": "0629665e660a",
-      "t": "**DesignCraft spart am meisten Zeit, wenn Sie Proofs ausgeben.** Der Export eines vollständigen Buch-PDFs fühlte sich ungefähr sechsmal schneller an als in InDesign.\n\nDesignCraft öffnete ein langes Buch außerdem spürbar schneller, während die Suche-und-Ersetzen im ganzen Buch in beiden schnell wirkte."
+      "h": "36516ae10bc2",
+      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
     },
     "rev:designcraft:method[0][0]": {
       "h": "0f6d23ddbeaf",
@@ -405,8 +405,8 @@
       "t": "Adobe InDesign 2027 mit einem Foto der São Paulo Cathedral auf der linken Seite und dem ausgewählten Schlagzeilenrahmen über zwei Textspalten auf der rechten Seite"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit.** Wir konnten ein neues PDF des ganzen Buchs in etwa 2.5 Sekunden exportieren, verglichen mit fast 15 Sekunden in InDesign.\n\nDesignCraft öffnete auch die IDML-Datei schneller. Bei kleinen Korrekturen war der Unterschied weniger wichtig: In beiden Apps dauerte es etwa eine Sekunde, ein Wort im ganzen Buch zu ersetzen."
+      "h": "36516ae10bc2",
+      "t": "**DesignCraft spart beim Versenden von Korrekturabzügen am meisten Zeit**, mit einem deutlich schnelleren PDF-Export des ganzen Buchs als bei InDesign.\n\nDesignCraft hat außerdem ein langes Buch spürbar schneller geöffnet, während eine Suche und Ersetzung im ganzen Buch in beiden schnell wirkte."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft Web-Edition öffnet Window, Utilities und Data Merge mit No data source, wobei ein Klick auf Select Data Source keinen Dateiauswahldialog öffnet und die Meldung Pass csv, rows, or bytes from the control channel zeigt, dann stellt Schließen des Panels das Einladungslayout wieder her"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "Probieren Sie die Vorab-Alpha von **DesignCraft** für Publikationen, die Sie als PDF liefern. Prüfen Sie IDML-Dateien in InDesign, bevor Sie sie übergeben."
     }
   }
 }

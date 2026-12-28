@@ -49,8 +49,8 @@
       "t": "RustyFiles 可以在 Mac 上并排显示两个文件夹，还能在解压 ZIP 前浏览其中的内容。不过，它创建的 ZIP 可能会漏掉链接文件。"
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "从 **RustyFiles** 发送 ZIP 前，请检查其中内容。链接文件可能未经警告消失。"
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles** 让你能在 Mac 上并排整理两个文件夹中的文件。在共享 ZIP 之前请先检查，因为链接文件可能会被遗漏。"
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -93,12 +93,12 @@
       "t": "RustyFiles，一个照片文件夹与整个项目并排显示"
     },
     "rev:rustyfiles:slides[0].alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files，在文件列表中重命名了一个虚构的渡轮时刻表文件。"
+      "h": "62bf5036d881",
+      "t": "RustyFiles 预览多个文件名的共用前缀。"
     },
     "rev:rustyfiles:slides[0].clip.alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files，在文件列表中重命名了一个虚构的渡轮时刻表文件。"
+      "h": "62bf5036d881",
+      "t": "RustyFiles 预览多个文件名的共用前缀。"
     },
     "rev:rustyfiles:slides[1].alt": {
       "h": "0f3067becb57",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 浏览一个虚构的 FieldKit.zip 压缩包，未进行解压。录屏已加速。"
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "在 Mac 上用 **RustyFiles** 并排整理照片。在 Agent-Native 版本中，AirDrop 请保留 Finder。"
     }
   }
 }

@@ -1,5 +1,5 @@
 // i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
-import { handyDictation, hexDictation, openWhisprDictation } from "../clips";
+import { hexDictation, openWhisprDictation } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 export const wisprFlowAlternatives: AlternativesGuide = {
@@ -186,7 +186,6 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         },
       ],
       review: {
-        clip: handyDictation,
         intro:
           "**Handy is the plain, offline pick.** Press a shortcut, speak, and Handy pastes the transcription into your text field. Its maker says nothing is sent to the cloud.",
         quotes: [

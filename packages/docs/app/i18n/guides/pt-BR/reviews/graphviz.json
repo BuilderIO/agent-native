@@ -556,25 +556,17 @@
       "h": "193ca7001e06",
       "t": "Rotas aéreas dispostas como uma rede com o mecanismo fdp no Graphviz Online, com o texto DOT à esquerda e o gráfico à direita. Arrastar desloca toda a rede dentro do quadro, depois de volta ao ponto inicial."
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "O Graphviz Online com um grafo de rotas circular fictício em layout dot onde alternar Engine para neato e digitar HillStation [pos=\"1,5!\"] fixa HillStation no topo central enquanto os outros lugares se acomodam ao redor, e desfazer e voltar para dot restaura o layout"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "O Graphviz Online com um fluxograma fictício de atraso de voo onde digitar C -> D; conecta Announce a Board ao vivo na prévia, e restaurar o texto original desconecta Board de novo"
-    },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "O Graphviz Online com um mapa de rotas circular fictício ao lado de seu editor DOT onde arrastar o mapa e ocultar o editor dá a janela inteira ao mapa, e mostrar o editor de novo restaura a vista dividida"
     },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "O Graphviz Online com um diagrama de rotas fictício de três clusters em layout horizontal LR onde dar dois cliques em LR e digitar TB redesenha os clusters na vertical, e desfazer a digitação restaura o layout horizontal exato"
     },
     "orig:omnigraffle:perf.summary": {
-      "h": "418a4a11044a",
-      "t": "**O Excalidraw foi o mais rápido no conjunto das nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo mais cedo, mas levou mais de quatro vezes o tempo dos outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
+      "h": "3c7e65e4541c",
+      "t": "**O Excalidraw foi o mais rápido no geral nas nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo no menor tempo, mas foi bem mais lento que os outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
     },
     "orig:omnigraffle:perf.scope": {
       "h": "cd6454198007",
@@ -593,12 +585,8 @@
       "t": "Como medimos e todas as rodadas"
     },
     "rev:graphviz:perf": {
-      "h": "418a4a11044a",
-      "t": "**O Excalidraw foi o mais rápido no conjunto das nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo mais cedo, mas levou mais de quatro vezes o tempo dos outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
-    },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "Escolha o **Graphviz Online** quando seu diagrama começa como uma lista de conexões. Mantenha diagramas sensíveis longe de links compartilhados."
+      "h": "3c7e65e4541c",
+      "t": "**O Excalidraw foi o mais rápido no geral nas nossas três tarefas de fluxograma.** O Graphviz Online abriu o grafo no menor tempo, mas foi bem mais lento que os outros dois para mudar um rótulo ou trocar o grafo. O OmniGraffle foi o mais lento para abri-lo."
     },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",

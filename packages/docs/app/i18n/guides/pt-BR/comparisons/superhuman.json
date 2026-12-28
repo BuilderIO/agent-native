@@ -557,8 +557,8 @@
       "t": "Clipe do Thunderbird: nossa gravação de uma pasta Orders inventada - sem mensagens reais."
     },
     "orig:superhuman:perf.summary": {
-      "h": "af0cc9dc2748",
-      "t": "O Superhuman foi mais rápido para ler novos e-mails. Tanto a caixa de entrada quanto uma mensagem individual abriram em menos de um segundo. O Agent-Native Mail foi mais rápido para encontrar e-mails antigos, terminando sete buscas em menos de um terço do tempo."
+      "h": "f21b9b208a40",
+      "t": "O Superhuman abriu a caixa de entrada e mensagens individuais mais rápido. Com ambos os aplicativos já abertos, o Agent-Native Mail encontrou mensagens antigas mais rápido."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -569,8 +569,8 @@
       "t": "Abrimos a mesma caixa de correio no Chrome 159 em um Mac M4, usando a extensão oficial do Superhuman e a versão hospedada do Agent-Native Mail. Alternamos qual aplicativo ia primeiro. A partir de um link em uma nova guia com sessão iniciada, esperamos até conseguir ler dez linhas da caixa de entrada ou o assunto e a primeira linha de uma mensagem. Para sete buscas diferentes por assunto, somamos as esperas desde o momento em que pressionamos Enter até vermos a linha correspondente, excluindo a digitação e as pausas."
     },
     "orig:superhuman:perf.limits": {
-      "h": "8c909c28e4e9",
-      "t": "Os tempos incluem atrasos de rede e do servidor. O Chrome pode ter reutilizado dados em cache. Os tempos da caixa de entrada do Mail variaram 22%, então adicionamos duas rodadas para ambos os aplicativos. O Mail obteve 50.53, pouco acima dos 50 necessários para um C. Excluir uma rodada por vez resultou em 50.6 a 50.9 para o Mail e 85.3 a 86.0 para o Superhuman. Nenhuma das notas por letra mudou."
+      "h": "6f8561157c99",
+      "t": "Os tempos incluem atrasos de rede e do servidor. O Chrome pode ter reutilizado dados em cache. Os tempos da caixa de entrada do Mail variaram 22%, então adicionamos duas rodadas para ambos os aplicativos. O Mail obteve 50.53, pouco acima dos 50 necessários para um C. Excluir uma rodada por vez resultou em 50.6 a 50.9 para o Mail e 85.3 a 86.0 para o Superhuman. Nenhuma das notas por letra mudou. Nossa página do Gmail usa um teste separado, então não compare tempos ou notas entre as duas páginas. Lá, cada busca começou a partir de um link em uma nova aba, então o tempo inclui o carregamento do aplicativo. Aqui, ambos os aplicativos já estavam abertos. Ambos os testes cronometraram a caixa de entrada a partir de um link em uma nova aba, mas em sessões separadas. O Mail levou 2.53 segundos aqui e 1.52 segundos lá, e não sabemos por quê."
     },
     "orig:superhuman:perf.evidence": {
       "h": "376ee62811ea",
@@ -581,8 +581,8 @@
       "t": "Cinco rodadas para a caixa de entrada e três para cada outra tarefa · Mac · 27 de dezembro de 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "af0cc9dc2748",
-      "t": "O Superhuman foi mais rápido para ler novos e-mails. Tanto a caixa de entrada quanto uma mensagem individual abriram em menos de um segundo. O Agent-Native Mail foi mais rápido para encontrar e-mails antigos, terminando sete buscas em menos de um terço do tempo."
+      "h": "f21b9b208a40",
+      "t": "O Superhuman abriu a caixa de entrada e mensagens individuais mais rápido. Com ambos os aplicativos já abertos, o Agent-Native Mail encontrou mensagens antigas mais rápido."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -593,8 +593,8 @@
       "t": "O Superhuman abriu a caixa de entrada e uma mensagem mais rápido que o Agent-Native Mail."
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "267f5b8057eb",
-      "t": "A vantagem do Mail foi a busca. Seu C estava perto de um D, mas deixar de fora qualquer rodada o manteve em C."
+      "h": "a5b1ee059a46",
+      "t": "Esta nota compara o Mail apenas com o Superhuman. A vantagem do Mail foi a busca. Seu C estava perto de um D, mas deixar de fora qualquer rodada o manteve em C."
     }
   }
 }

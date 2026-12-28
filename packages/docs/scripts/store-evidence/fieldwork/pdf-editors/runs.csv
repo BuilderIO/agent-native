@@ -1,0 +1,37 @@
+app,task,round,ms
+PdfCraft,Open a 600-page PDF,1,1787
+PdfCraft,Open a 600-page PDF,2,1802
+PdfCraft,Open a 600-page PDF,3,1786
+PdfCraft,Jump to eight pages,1,1503
+PdfCraft,Jump to eight pages,2,1485
+PdfCraft,Jump to eight pages,3,1516
+PdfCraft,Delete page 444 and save a new PDF,1,1996
+PdfCraft,Delete page 444 and save a new PDF,2,2003
+PdfCraft,Delete page 444 and save a new PDF,3,2001
+ONLYOFFICE Document Editor,Open a 600-page PDF,1,2917
+ONLYOFFICE Document Editor,Open a 600-page PDF,2,2947
+ONLYOFFICE Document Editor,Open a 600-page PDF,3,2936
+ONLYOFFICE Document Editor,Jump to eight pages,1,1793
+ONLYOFFICE Document Editor,Jump to eight pages,2,1770
+ONLYOFFICE Document Editor,Jump to eight pages,3,1750
+ONLYOFFICE Document Editor,Delete page 444 and save a new PDF,1,1815
+ONLYOFFICE Document Editor,Delete page 444 and save a new PDF,2,1804
+ONLYOFFICE Document Editor,Delete page 444 and save a new PDF,3,1764
+Stirling PDF,Open a 600-page PDF,1,2298
+Stirling PDF,Open a 600-page PDF,2,2231
+Stirling PDF,Open a 600-page PDF,3,2252
+Stirling PDF,Jump to eight pages,1,7198
+Stirling PDF,Jump to eight pages,2,7181
+Stirling PDF,Jump to eight pages,3,7221
+Stirling PDF,Delete page 444 and save a new PDF,1,2934
+Stirling PDF,Delete page 444 and save a new PDF,2,2892
+Stirling PDF,Delete page 444 and save a new PDF,3,2932
+Preview,Open a 600-page PDF,1,2847
+Preview,Open a 600-page PDF,2,2817
+Preview,Open a 600-page PDF,3,2832
+Preview,Jump to eight pages,1,3833
+Preview,Jump to eight pages,2,3866
+Preview,Jump to eight pages,3,3850
+Preview,Delete page 444 and save a new PDF,1,5178
+Preview,Delete page 444 and save a new PDF,2,5178
+Preview,Delete page 444 and save a new PDF,3,5211

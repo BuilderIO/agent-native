@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**On a Mac, HyperFrames rendered these videos about two to five times as fast as EffectCraft’s web edition.** It took 5.5 to 19 seconds, and EffectCraft took 16 to 92.";
+  "**On a Mac, HyperFrames rendered these videos much faster than EffectCraft’s web edition.**";
 
 export const renderPerformance = {
   summary,

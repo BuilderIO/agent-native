@@ -121,8 +121,8 @@
       "t": "O Homebrew lista uma nova versão do Excel para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "d2ef1f778971",
-      "t": "Substituímos duas das nossas 20 pastas de trabalho originais depois da primeira rodada. Uma pessoa que não tinha visto nenhum resultado escolheu as novas, e todos os aplicativos receberam as mesmas duas. Duas das 20 são arquivos de exemplo que uma biblioteca de software mantém para seus próprios testes. Dez vieram dos sites dos próprios editores. Oito são modelos de uma coleção pública de outra pessoa, e só conseguimos identificar quem os criou pelos próprios arquivos. Alteramos uma célula na versão web do GridCraft, salvamos uma cópia e a conferimos no Excel para Mac. Em 28 de dezembro, repetimos as edições tanto na versão web dos criadores do GridCraft quanto na edição que o Get instala. As telas e as cópias salvas coincidiram em todas as 20 pastas de trabalho. A nota de compatibilidade de arquivos considera as cópias que mantiveram a edição e ficaram corretas nos dois aplicativos. A nota de Desenvolvimento do GridCraft cobre apenas seu primeiro mês completo, novembro de 2026. Em um teste separado, outra pessoa executou "
+      "h": "da28c176efb0",
+      "t": "Substituímos duas das nossas 20 pastas de trabalho originais depois da primeira rodada. Uma pessoa que não tinha visto nenhum resultado escolheu as novas, e todos os aplicativos receberam as mesmas duas. Duas das 20 são arquivos de exemplo que uma biblioteca de software mantém para seus próprios testes. Dez vieram dos sites dos próprios editores. Oito são modelos de uma coleção pública de outra pessoa, e só conseguimos identificar quem os criou pelos próprios arquivos. Alteramos uma célula na versão web do GridCraft, salvamos uma cópia e a conferimos no Excel para Mac. Em 28 de dezembro, repetimos as edições tanto na versão web dos criadores do GridCraft quanto na edição que o Get instala. As telas e as cópias salvas coincidiram em todas as 20 pastas de trabalho. A nota de compatibilidade de arquivos considera as cópias que mantiveram a edição e ficaram corretas nos dois aplicativos. Em um teste separado, outra pessoa executou "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -605,8 +605,8 @@
       "t": "O modelo Project Planner da Microsoft aberto no Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande em menos da metade do tempo do Excel.** O LibreOffice Calc levou mais que o dobro do tempo do Excel, e o GridCraft quase o triplo.\n\nO Excel e o GridCraft colaram uma tabela grande quase na hora, enquanto o Calc e o GenOffice Sheets levaram alguns segundos. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a classificaram muito mais rápido que o Excel. Esses resultados não contam para as notas."
+      "h": "ee0f9cdab8eb",
+      "t": "**O GenOffice Sheets abriu uma pasta de trabalho grande muito antes do Excel**, com o LibreOffice Calc e o GridCraft bem atrás.\n\nO Excel e o GridCraft colaram uma tabela grande quase de imediato, enquanto o Calc e o GenOffice Sheets levaram mais tempo. O Excel foi o mais rápido para salvar, com o GenOffice Sheets logo atrás.\n\n**Teste anterior, 22 de dezembro:** o Calc recalculou e filtrou a pasta de trabalho mais rápido. O Calc e o app para Mac do GridCraft a ordenaram muito mais rápido que o Excel. Esses resultados não fazem parte das notas."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -829,20 +829,16 @@
       "t": "A edição web do GridCraft com uma tabela larga Region, Jan, Feb e Mar selecionada onde Data e Unpivot Columns a remodela em seis linhas organizadas Region, Month e Sales em uma nova planilha Sheet1 (Unpivoted), e desfazer restaura a tabela larga"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "A edição web do GridCraft em loopback com uma lista de peças fictícia onde digitar =XLOOKUP(D2,A2:A6,B2:B6) sob Lookup Monitor arm calcula 129 ao vivo, reselecionar o resultado mostra a fórmula ao lado de 129, e desfazer a remove de volta para a célula vazia"
+      "h": "aba340a42ebc",
+      "t": "O GridCraft mostra 129 como o resultado de XLOOKUP para Monitor arm. Selecionar a célula mostra a fórmula."
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "A edição web do GridCraft em loopback com uma planilha em branco onde gravar uma macro chamada Answer42 digita 42 em B2, parar e executar em B5 reproduz 42 com um aviso Ran macro Answer42, e três desfazer restauram a planilha em branco"
+      "h": "9d50263d2315",
+      "t": "Executar a macro insere 42 em uma segunda célula."
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "A edição web do GridCraft em loopback com uma tabela fictícia Region, Month e Sales selecionada onde Insert PivotTable, marcar Region, Month e Sales e mover Month para Column Labels mostra as regiões por Feb, Jan e Mar totalizando 1803, e mover Month de volta e desfazer restaura a tabela selecionada"
-    },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "Use o **GridCraft** para trabalho individual. Limpe os filtros antes de excluir linhas, porque as linhas ocultas também podem desaparecer."
+      "h": "fa5797f32586",
+      "t": "A tabela dinâmica do GridCraft mostra as vendas por região com uma coluna para cada mês."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

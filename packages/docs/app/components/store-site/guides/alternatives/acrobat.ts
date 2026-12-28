@@ -1,10 +1,4 @@
-import {
-  acrobatOrganize,
-  acrobatRedaction,
-  clipSlide,
-  pdfcraftPageJump,
-  pdfcraftRotate,
-} from "../clips";
+import { acrobatOrganize, clipSlide, pdfcraftPageJump } from "../clips";
 import type { AlternativesGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -109,16 +103,15 @@ export const acrobatAlternatives: AlternativesGuide = {
       intro:
         "PdfCraft is a free, open-source PDF editor that **runs locally without an account**.",
       slides: [
-        clipSlide(pdfcraftRotate),
-        clipSlide(pdfcraftPageJump),
         {
           src: "/store-preview/guides/acrobat/document-pdfcraft.webp",
-          alt: "Two spreads of NASA’s Earth at Night in PdfCraft, with tools on the left and bookmarks on the right.",
+          alt: "NASA’s Earth at Night in PdfCraft, with bookmarks beside the two-page spread.",
         },
         {
           src: "/store-preview/guides/acrobat/organize-pdfcraft.webp",
-          alt: "Page thumbnails of Earth at Night in PdfCraft’s Organize pages view.",
+          alt: "Selecting a page about Mount Etna in PdfCraft’s page organizer.",
         },
+        clipSlide(pdfcraftPageJump),
         {
           src: "/store-preview/guides/acrobat/edit-pdfcraft.webp",
           alt: "PdfCraft in editing mode with boxes around each block of text on a page about Mount Etna.",
@@ -128,11 +121,6 @@ export const acrobatAlternatives: AlternativesGuide = {
           alt: "The cover of Earth at Night in PdfCraft.",
         },
         clipSlide(acrobatOrganize),
-        {
-          ...clipSlide(acrobatRedaction),
-          caption:
-            "The clip shows PdfCraft’s web edition. In PdfCraft, click … and then Apply before you save, and search the saved copy for the word. Don’t use it on pages with photos. It can delete the whole picture.",
-        },
       ],
       review: {
         intro:

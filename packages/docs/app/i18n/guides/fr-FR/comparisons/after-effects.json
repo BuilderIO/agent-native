@@ -593,8 +593,8 @@
       "t": "Hashnode, 2026"
     },
     "orig:after-effects:perf.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**Attendez-vous à des rendus nettement plus lents dans EffectCraft.** Le rendu a pris environ dix fois plus longtemps que dans After Effects, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes chronométrages utilisaient une seule animation de formes, les projets avec vidéo, texte ou effets peuvent donc se comporter différemment."
+      "h": "9f9d8c842afe",
+      "t": "**Attendez-vous à des rendus bien plus lents dans EffectCraft.** After Effects était très en avance sur le rendu, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes mesures ont utilisé une seule animation composée uniquement de formes, donc les projets avec vidéo, texte ou effets peuvent se comporter différemment."
     },
     "orig:after-effects:perf.scope": {
       "h": "b8e3637e53ec",
@@ -621,8 +621,8 @@
       "t": "After Effects et EffectCraft sur un Mac"
     },
     "cmp:after-effects:trial.summary": {
-      "h": "96d503c6ebb0",
-      "t": "**Attendez-vous à des rendus nettement plus lents dans EffectCraft.** Le rendu a pris environ dix fois plus longtemps que dans After Effects, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes chronométrages utilisaient une seule animation de formes, les projets avec vidéo, texte ou effets peuvent donc se comporter différemment."
+      "h": "9f9d8c842afe",
+      "t": "**Attendez-vous à des rendus bien plus lents dans EffectCraft.** After Effects était très en avance sur le rendu, tandis que la construction et le parcours des aperçus restaient plus proches.\n\nCes mesures ont utilisé une seule animation composée uniquement de formes, donc les projets avec vidéo, texte ou effets peuvent se comporter différemment."
     },
     "cmp:after-effects:trial.method": {
       "h": "f88456ae385d",
@@ -649,8 +649,8 @@
       "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
     },
     "cmp:after-effects:add[0].summary": {
-      "h": "15ec06cd865e",
-      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
+      "h": "eeaa957b11b3",
+      "t": "**Sur Mac, HyperFrames a rendu ces vidéos bien plus vite que l'édition web d'EffectCraft.**"
     },
     "cmp:after-effects:add[0].method": {
       "h": "3cf9a4ada665",

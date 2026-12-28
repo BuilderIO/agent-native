@@ -49,8 +49,8 @@
       "t": "O RustyFiles mostra duas pastas lado a lado no Mac e permite explorar um ZIP antes de descompactá-lo, mas um ZIP criado por ele pode deixar arquivos vinculados de fora."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "Antes de enviar um ZIP do **RustyFiles**, confira o que há dentro. Arquivos vinculados podem desaparecer sem aviso."
+      "h": "0b56185cf8aa",
+      "t": "O **RustyFiles** facilita a organização de arquivos entre duas pastas lado a lado em um Mac. Confira os arquivos ZIP antes de compartilhá-los, já que arquivos vinculados podem ser deixados de fora."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -93,12 +93,12 @@
       "t": "RustyFiles, uma pasta de fotografias ao lado do projeto inteiro"
     },
     "rev:rustyfiles:slides[0].alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files com um arquivo fictício de horários de balsa renomeado na lista de arquivos."
+      "h": "62bf5036d881",
+      "t": "O RustyFiles mostra a prévia de um prefixo compartilhado para vários nomes de arquivos."
     },
     "rev:rustyfiles:slides[0].clip.alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files com um arquivo fictício de horários de balsa renomeado na lista de arquivos."
+      "h": "62bf5036d881",
+      "t": "O RustyFiles mostra a prévia de um prefixo compartilhado para vários nomes de arquivos."
     },
     "rev:rustyfiles:slides[1].alt": {
       "h": "0f3067becb57",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "Navegação no RustyFiles 1.3.3 dentro de um arquivo FieldKit.zip fictício, sem extraí-lo. A gravação está acelerada."
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Organize fotos lado a lado no **RustyFiles** no Mac. Mantenha o Finder para o AirDrop na edição Agent-Native."
     }
   }
 }

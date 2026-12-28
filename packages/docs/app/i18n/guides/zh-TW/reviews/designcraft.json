@@ -9,8 +9,8 @@
       "t": "2026 年 12 月審查 · 預先測試版"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "雜誌文章剛好填滿最後一欄。**整篇文章還能完整排進版面嗎**？另一位設計師用 InDesign 重新開啟版面時，會是這樣嗎？"
+      "h": "13ca3a14deed",
+      "t": "DesignCraft 讓你不必訂閱 Adobe 即可排版電子報、雜誌和書籍。分享可編輯的排版檔案需要比傳送 PDF 更加謹慎。"
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -49,16 +49,16 @@
       "t": "**如果您負責掌控版面並交付 PDF，請選擇 DesignCraft。**它特別適合定期發行的電子報，您可以重複使用字體排版，並快速校對每一期。\n\n**多人協作製作時，請繼續使用 InDesign。**交接後就不必修復版面，團隊也能透過連結檢視同一份文件。"
     },
     "rev:designcraft:activity": {
-      "h": "5706bcdf48a9",
-      "t": "DesignCraft 在 11 月推出更新，**距離它的 A 版只隔了完整的一個月**。目前還很難知道之後是否會每個月持續更新。"
+      "h": "a1c32c96ff62",
+      "t": "目前還很難知道之後是否會每個月持續更新。"
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "DesignCraft 是製作電子報、雜誌和書籍的免費 InDesign 替代方案。它很適合發佈 PDF，但要分享可編輯的版面就比較麻煩。"
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "一段文字就可能讓一本書超過頁數上限。在 **DesignCraft** 中手動連結文字框能讓您更有掌控力。"
+      "h": "ef7e2cc3050e",
+      "t": "如果你交付的是已完成的 PDF，請使用 **DesignCraft**。如果會有另一位設計師編輯該檔案，交接前請先在 InDesign 中檢查排版。"
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -101,8 +101,8 @@
       "t": "DesignCraft 中的範例雜誌封面。打開 Pages 面板會切換到跨兩頁的文章版面，再返回封面。"
     },
     "rev:designcraft:perf": {
-      "h": "0629665e660a",
-      "t": "**寄出校樣時，DesignCraft 最省時間。** 匯出一本完整書籍的 PDF，感覺約比 InDesign 快六倍。\n\nDesignCraft 開啟一本長書也明顯更快，整本書的尋找與取代在兩款中都感覺很快。"
+      "h": "36516ae10bc2",
+      "t": "**寄出校樣時，DesignCraft 最能節省時間**，匯出整本書的 PDF 速度比 InDesign 快得多。\n\nDesignCraft 開啟長書也明顯較快，而全書尋找與取代在兩者中都感覺很快。"
     },
     "rev:designcraft:method[0][0]": {
       "h": "0f6d23ddbeaf",
@@ -457,8 +457,8 @@
       "t": "Adobe InDesign 2027，左頁為 São Paulo Cathedral 的照片，右頁的標題框已選取，位於兩欄文字上方"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**寄送校樣時，DesignCraft 最能節省時間。**我們大約 2.5 秒就能匯出整本書的新 PDF；InDesign 則接近 15 秒。\n\nDesignCraft 開啟 IDML 檔案也比較快。處理小幅修正時，差距就沒那麼明顯，兩款應用程式替換整本書中的一個詞都大約需要一秒。"
+      "h": "36516ae10bc2",
+      "t": "**寄出校樣時，DesignCraft 最能節省時間**，匯出整本書的 PDF 速度比 InDesign 快得多。\n\nDesignCraft 開啟長書也明顯較快，而全書尋找與取代在兩者中都感覺很快。"
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft 網頁版開啟 Window、Utilities 和 Data Merge 後顯示 No data source，點擊 Select Data Source 不會開啟檔案選擇器，而是顯示訊息 Pass csv, rows, or bytes from the control channel，然後關閉面板恢復邀請函版面"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "對於以 PDF 交付的出版品，不妨試試 **DesignCraft** 的預 alpha 版。移交前請先在 InDesign 中檢查 IDML 檔案。"
     }
   }
 }

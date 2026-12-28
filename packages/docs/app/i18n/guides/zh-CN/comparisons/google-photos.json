@@ -369,8 +369,8 @@
       "t": "Agent-Native 版 Immich 会备份我的手机吗？"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "ad354baaadb3",
-      "t": "**不可以，它只能在一台电脑上运行，也没有针对手机连接进行设置。**我们尚未在 Agent-Native 版本中测试手机备份或共享相册。"
+      "h": "2c1552faee9d",
+      "t": "**不可以。您的手机无法连接到 Get 安装的版本。** 如需手机备份，请使用完整的 Immich 服务器。在模拟的 Android 14 手机上，即使应用处于关闭状态，新照片也会自动备份。"
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -401,8 +401,8 @@
       "t": "**确认日期、说明文字和相册在新照片库中无误后，再删除 Google 中的副本。**"
     },
     "alt:google-photos:compat.table.caption": {
-      "h": "eb307b0c1bed",
-      "t": "结果遵循各厂商的导入指引。本指南我们没有在任何一款应用里完整跑过 Takeout 导入。"
+      "h": "5f8fe1113073",
+      "t": "我们使用的是模拟的 Takeout 图库，而不是从 Google 账号导出的真实数据。"
     },
     "alt:google-photos:compat.table.col[0]": {
       "h": "0595bf97573a",
@@ -425,8 +425,8 @@
       "t": "相册在它的数据库里"
     },
     "alt:google-photos:compat.table.row[0].c[2]": {
-      "h": "afa6fc8f0819",
-      "t": "immich-go 是一款独立的社区工具，会读取照片旁边的详情文件。**请将数据库与照片一起备份**。"
+      "h": "7c877d529638",
+      "t": "请使用 immich-go，并**将数据库与照片一起备份**。如果一张照片及其编辑版本被堆叠在一起，请检查两个副本。我们的相册下载包含了两者，但浏览器全量下载仅包含原图。"
     },
     "alt:google-photos:compat.table.row[1].c[0]": {
       "h": "e73e62123f59",
@@ -437,8 +437,8 @@
       "t": "桌面导出相册为文件夹"
     },
     "alt:google-photos:compat.table.row[1].c[2]": {
-      "h": "8c3dc772626b",
-      "t": "每张照片都需要和 Google 为它生成的详情文件放在一起。**网页应用无法导出相册。**"
+      "h": "67ed71251d80",
+      "t": "在 Ente 桌面应用中，选择 **Separate albums**。从 ZIP 或文件夹导入时，全部四个示例相册均已成功恢复。请将每张照片与其详情文件放在一起。网页版无法导出相册。"
     },
     "alt:google-photos:cred[0].text": {
       "h": "351cb7e54b99",
@@ -489,12 +489,12 @@
       "t": "**如果您愿意为存储付费，也希望由服务商负责维护，可以继续使用 Google Photos 自动备份家人的照片。**\n\n**如果您想要加密备份，又不想管理服务器，可以选择 Ente Photos。**它的托管方案从 10 GB 免费存储开始，之后也可以迁移到自己的服务器。\n\n**如果您想把大型照片库存储在自己的硬盘上，可以选择 Immich。**从一开始就准备好在其他地方保存一份副本。\n\n这两款完整应用都提供熟悉的时间线、相册和人脸分组。先让您选的服务与 Google Photos 并行运行几个月，再决定是否迁移。"
     },
     "cmp:google-photos:method": {
-      "h": "7752e47acc6f",
-      "t": "我们使用开发者提供的指南、公开代码和套餐详情，对比了 Immich 和 Ente Photos 与 Google Photos。Agent-Native 不提供 Ente Photos，因此在能完成相应任务时，我们将其完整托管版和自托管版都按完整版本计入。您在此处安装的 Immich 版本仅接受来自同一台电脑的连接。手机备份和共享相册未得分。我们检查了服务器设置，但没有从手机上传照片，也没有邀请任何人。Immich 按您在此处安装的版本评级。\n\nGoogle Photos 的图片来自 Google Photos 页面，由 Google 提供。我们裁剪了主图。Ente Photos 的两张图片均拍摄于 2026年12月24日，拍摄地点是其网页应用，连接到我们自行运行的一份 Ente 服务器副本。图片中的照片均采用开放许可。\n\n在“开发”方面，我们统计了 2025年12月至 2026年11月期间每个月是否有注明日期的版本发布。Immich 在这 12 个月中有 9 个月发布了版本。Ente Photos 桌面版在这 12 个月中有 11 个月发布了版本。\n\n在功能评分中，完整支持计 1 分，部分支持计半分，不支持不计分。Google Photos 得分为 16 分中的 13.5 分。Immich 得分为 16 分中的 9.5 分。Ente Photos 得分为 16 分中的 12.5 分。\n\n每款应用的用户反馈来源都列在其报告中。产品至少需要 3 条反馈才能获得评级。我们不会把公开的漏洞列表转换成评分，因为人们会在那里报告问题。\n\n本页的用户评价由 Gemini 模型协助分类。其开发者 Google 也开发了 Google Photos。\n\nGoogle Photos 是 Google LLC 的商标。本指南未经 Google 认可，也与 Google 没有任何关联。\n\n对于本页的功能列表，我们确认 Google Photos 有 16 项功能中的 13 项完全支持；Immich 有 5 项完全支持、4 项部分支持；Ente Photos 有 9 项完全支持、7 项部分支持。"
+      "h": "d1a51cee6432",
+      "t": "我们使用开发者提供的指南、公开代码和套餐详情，对比了 Immich、Ente Photos 与 Google Photos。Agent-Native 不提供 Ente Photos，因此在能完成相应任务时，我们将其完整托管版和自托管版都按完整版本计入。Immich 按您在此处安装的版本评级，该版本仅接受来自同一台电脑的连接。手机备份和共享相册未得分。我们检查了本地服务器设置，但没有邀请任何人。在模拟的 Android 14 手机上，即使应用处于关闭状态，Immich 应用也会将新照片备份到标准 Immich 服务器。我们没有测试实体手机、iPhone、熄屏备份或重启手机后的备份。\n\n我们使用 immich-go 将模拟的 Google Takeout 文件夹导入到 Immich 4.0.1 中。浏览器的全量下载逐字节返回了 21 张不同原图中的 20 张。编辑后的副本与原图堆叠在一起。该次全量下载只返回了原图，但相册下载同时包含了两者。我们没有尝试拆分堆叠。源照片没有内嵌日期或位置信息。本地服务器上的 Ente Photos 桌面版 2.0.1 在选择 Separate albums 后，从 ZIP 或文件夹恢复了全部四个相册。其导出结果逐字节保留了全部 22 个文件（包括一个重复文件），并附带相册文件夹和 JSON 附属文件。\n\nGoogle Photos 的图片来自 Google Photos 页面，由 Google 提供。我们裁剪了主图。Ente Photos 的两张图片均拍摄于 2026年12月24日，拍摄地点是其网页应用，连接到我们自行运行的一份 Ente 服务器副本。图片中的照片均采用开放许可。\n\n在功能评分中，完整支持计 1 分，部分支持计半分，不支持不计分。Google Photos 得分为 16 分中的 13.5 分。Immich 得分为 16 分中的 9.5 分。Ente Photos 得分为 16 分中的 12.5 分。\n\n每款应用的用户反馈来源都列在其报告中。产品至少需要 3 条反馈才能获得评级。我们不会把公开的漏洞列表转换成评分，因为人们会在那里报告问题。\n\n本页的用户评价由 Gemini 模型协助分类。其开发者 Google 也开发了 Google Photos。\n\nGoogle Photos 是 Google LLC 的商标。本指南未经 Google 认可，也与 Google 没有任何关联。\n\n对于本页的功能列表，我们确认 Google Photos 有 16 项功能中的 13 项完全支持；Immich 有 5 项完全支持、4 项部分支持；Ente Photos 有 9 项完全支持、7 项部分支持。"
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "b527b9429e96",
-      "t": "在 iPhone 和 Android 手机上开启备份后，Google Photos 和 Immich 完整版都可以自动备份照片。在 Immich 中，您可以选择要包含的相册。您的手机无法连接到 Get 安装的 Immich 副本。Ente Photos 会在后台以原画质备份所选手机相册，但 Ente 表示，目前 iOS 和部分 Android 手机上后台同步不够稳定；首次备份内容较多时，iPhone 可能需要保持应用打开。"
+      "h": "f5ec5cbe459f",
+      "t": "在 Google Photos 中开启备份，或在 Immich 手机应用中选择相册。在模拟的 Android 14 手机上，即使应用处于关闭状态，新照片也能上传到标准 Immich 服务器。您的手机无法连接到 Get 安装的版本。Ente Photos 会在后台以原画质备份所选手机相册，但 Ente 表示，目前 iOS 和部分 Android 手机上的后台同步不够稳定；首次在 iPhone 上进行大量备份时，可能需要保持应用打开。"
     },
     "cmp:google-photos:row:timeline.note": {
       "h": "20fe233009e4",
@@ -725,8 +725,8 @@
       "t": "计时方法和每次运行的结果"
     },
     "orig:google-photos:perf.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos 上传这些照片快了大约一秒半。Immich 下载相册快得多，不到五分之一的时间就完成了。两款应用创建相册都大约需要三秒。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 更快地上传了照片。Immich 下载相册快得多。两款应用创建相册的时间大致相同。"
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -761,8 +761,8 @@
       "t": "每项任务进行三轮配对测试 · Mac · 2026年12月27日"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "96bf9481dadf",
-      "t": "Google Photos 上传这些照片快了大约一秒半。Immich 下载相册快得多，不到五分之一的时间就完成了。两款应用创建相册都大约需要三秒。"
+      "h": "506bb4f86334",
+      "t": "Google Photos 更快地上传了照片。Immich 下载相册快得多。两款应用创建相册的时间大致相同。"
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -771,10 +771,6 @@
     "cmp:google-photos:trial.gn[Immich]": {
       "h": "0ae40a7b38e3",
       "t": "我们通过中继访问租用的 Immich 服务器。针对 Ente Photos 的 Linux 测试使用了不同的配置和不同的任务。"
-    },
-    "alt:google-photos:app:immich.rev.clip.alt": {
-      "h": "eff54c48bc1d",
-      "t": "Immich 的 Landscapes 相册以网格形式显示 13 张照片。第一张照片是绿色海岸上方的白色房屋，全屏打开后，依次切换到暮色中的山谷和雾气弥漫的荒原，然后返回网格视图。"
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
       "h": "0447b4507ec0",

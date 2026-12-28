@@ -121,8 +121,8 @@
       "t": "深色主題的 MarkText，頁面上有標題、表格、程式碼區塊和公式"
     },
     "alt:typora:app:marktext.slides[1].alt": {
-      "h": "6277935f8c39",
-      "t": "深色主題的 MarkText，旁邊有檔案和章節標題，中央是關於潮汐的草稿"
+      "h": "3bfcde3482f9",
+      "t": "使用 Nord 主題的 MarkText，在關於潮汐的草稿旁顯示檔案與章節標題"
     },
     "alt:typora:app:marktext.rev.intro": {
       "h": "a634b4afdcaf",
@@ -545,28 +545,28 @@
       "t": "Zettlr"
     },
     "cmp:typora:qa[3][0]": {
+      "h": "5652836bd4ee",
+      "t": "一整本小說會拖慢我的打字速度嗎？"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "656082d5ec09",
+      "t": "**三款 App 都沒有變慢。** 將《白鯨記》放在單一檔案中時，在 Typora、MarkText 與 Zettlr 中於書本中段打字感覺很快。每個字母都在不到八分之一秒內出現。在結尾附近搜尋字詞則耗時約四分之一秒或更短。"
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "dd20f0902248",
+      "t": "輸入與搜尋結果（M4 Mac）"
+    },
+    "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",
       "t": "我可以在別款應用程式中開啟 Typora 檔案嗎？"
     },
-    "cmp:typora:qa[3][1]": {
+    "cmp:typora:qa[4][1]": {
       "h": "b84549606a2b",
       "t": "**可以。** 這些都是一般的 Markdown 檔案，幾乎任何 Markdown 編輯器都能開啟。"
     },
-    "cmp:typora:qa[3][2]": {
+    "cmp:typora:qa[4][2]": {
       "h": "40a0116928ea",
       "t": "Typora 快速入門"
-    },
-    "cmp:typora:qa[4][0]": {
-      "h": "885e5cf835c8",
-      "t": "Typora 可以在 iPhone 或 Android 上執行嗎？"
-    },
-    "cmp:typora:qa[4][1]": {
-      "h": "00ed3f3e557e",
-      "t": "**不行。** 它支援 Mac、Windows 和 Linux。"
-    },
-    "cmp:typora:qa[4][2]": {
-      "h": "bbbc057c39df",
-      "t": "Typora 的執行平台"
     },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
@@ -651,6 +651,18 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr 正在虛構的 Mountain Lakes 筆記中搜尋「mountain」。結果清單列出各章節的符合項目，選取一項即可在符合處開啟該章節。"
+    },
+    "cmp:typora:qa[5][0]": {
+      "h": "885e5cf835c8",
+      "t": "Typora 可以在 iPhone 或 Android 上執行嗎？"
+    },
+    "cmp:typora:qa[5][1]": {
+      "h": "00ed3f3e557e",
+      "t": "**不行。** 它支援 Mac、Windows 和 Linux。"
+    },
+    "cmp:typora:qa[5][2]": {
+      "h": "bbbc057c39df",
+      "t": "Typora 的執行平台"
     }
   }
 }

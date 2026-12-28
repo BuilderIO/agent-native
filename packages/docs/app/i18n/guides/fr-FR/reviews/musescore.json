@@ -381,8 +381,8 @@
       "t": "L’édition payante Ultimate. Sibelius est une marque commerciale d’Avid, qui n’a aucun lien avec ce guide."
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio a ouvert une longue partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, tous deux l’ont transposée en moins d’une seconde et ont exporté le MIDI presque immédiatement. LilyPond avec Frescobaldi a pris plusieurs secondes pour ouvrir la partition et la transposer."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio a ouvert la partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, les deux l'ont transposée et ont exporté le MIDI presque instantanément, tandis que LilyPond avec Frescobaldi a été beaucoup plus lent à l'ouvrir et à la transposer.\n\nSur une partition beaucoup plus longue, Sibelius a transposé bien plus vite, tandis que MuseScore a ouvert et collé bien plus vite."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio affiche une partition à cordes fictive en quatre parties où ouvrir File puis Export affiche la boîte de dialogue d’export avec des cases pour Main score et les parties, puis Cancel ramène à la partition au repos"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "Écrivez gratuitement des partitions orchestrales complètes dans **MuseScore Studio**. Prévoyez du temps pour placer vous-même les tournes de page aux pauses."
     }
   }
 }

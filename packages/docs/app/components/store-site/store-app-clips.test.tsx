@@ -11,7 +11,6 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
 import { pictureCredit } from "./guides/picture-credits";
-import type { AppClip } from "./store-app-clips";
 import { AppDetail } from "./store-apps";
 import { apps, appScreenshots, featuredApps } from "./store-content";
 import { EditorWindows } from "./store-editor-windows";
@@ -19,7 +18,7 @@ import { PromoTile } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
 const { appClip, page } = vi.hoisted(() => ({
-  appClip: vi.fn<() => AppClip | undefined>(),
+  appClip: vi.fn<typeof import("./store-app-clips").appClip>(),
   page: { locale: "en-US" },
 }));
 vi.mock("./store-app-clips", async (original) => ({
@@ -351,7 +350,7 @@ it("plays at once when someone presses play before the wait is over", async () =
   const { download, moving, settle, show } = startPlayer({ reduced: true });
   const { videos, button } = show();
   fireEvent.click(button);
-  await settle(16); // The playback coordinator selects a clip on the next frame.
+  await settle(16);
   expect(download).toHaveBeenCalledTimes(1);
   expect(moving(videos)).toEqual([true]);
 });
@@ -396,7 +395,10 @@ it("stops a clip when data saving is turned on", async () => {
 it("keeps the poster after autoplay is refused until the play button is used", async () => {
   const { moving, settle, show } = startPlayer();
   const refused = new DOMException("Not allowed", "NotAllowedError");
-  vi.spyOn(HTMLMediaElement.prototype, "play").mockRejectedValueOnce(refused);
+  // oracle-change: Both places in view now try to play, so both are refused.
+  vi.spyOn(HTMLMediaElement.prototype, "play")
+    .mockRejectedValueOnce(refused)
+    .mockRejectedValueOnce(refused);
   const { videos, button } = show(2);
   const pictures = () => document.querySelectorAll('img[src="blob:clip"]');
   await settle();
@@ -433,12 +435,9 @@ it("downloads a failed clip once more, for every place that shows it", async () 
   expect(moving(videos)).toEqual([false, false]);
   await settle(1000);
   expect(download).toHaveBeenCalledTimes(2);
-  // oracle-change: Both places share the retry, but only one can play at once.
-  expect(moving(videos)).toEqual([true, false]);
-  fireEvent.click(screen.getByRole("button", { name: "desktopHome.playFilm" }));
-  await settle(16);
-  expect(moving(videos)).toEqual([false, true]);
-  expect(download).toHaveBeenCalledTimes(2);
+  // oracle-change: Steve asked for every clip in view to play together, so both
+  // places start and nobody has to press play to move playback between them.
+  expect(moving(videos)).toEqual([true, true]);
 });
 
 it("keeps the still after a second failure", async () => {
@@ -469,29 +468,24 @@ it("opens FigCraft on one picture at a time, with its credits at the bottom", as
     );
   const app = apps.find(({ id }) => id === "figcraft");
   if (!app) throw new Error("FigCraft is missing from the Store apps");
-  appClip.mockReturnValue(real.appClip(app));
+  appClip.mockImplementation(real.appClip);
   const { container } = render(
     <MemoryRouter>
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  const figure = container.querySelector("figure");
-  const thumbnails = container.querySelectorAll<HTMLElement>(
-    "figure button[aria-pressed]",
+  // oracle-change: FigCraft has one credited clip, with no duplicate gallery thumbnail.
+  const poster = container.querySelector(
+    'img[src*="figcraft-cards-clip.webp"]',
   );
-  // oracle-change: The travel clip remains and the resize clip has been removed.
-  expect(thumbnails).toHaveLength(4);
-  const cards = thumbnails.item(1);
-  fireEvent.click(cards);
-  expect(cards.getAttribute("aria-pressed")).toBe("true");
-  // oracle-change: Pictures show no text. Their credits and notes are in the list at the bottom.
-  expect(figure?.textContent).toBe("");
-  const lines = [...container.querySelectorAll("li")].map(
-    (line) => line.textContent,
-  );
-  // oracle-change: Pictures with the same credit share a line.
-  const cardsLine = lines.find((line) => line.startsWith("1/4, 2/4"));
-  expect(cardsLine).toContain("Library of Congress");
+  expect(poster?.parentElement?.querySelector("video")).toBeTruthy();
+  expect(
+    container.querySelectorAll("figure button[aria-pressed]"),
+  ).toHaveLength(0);
+  expect(
+    container.querySelectorAll('img[src*="figcraft-cards-clip.webp"]'),
+  ).toHaveLength(1);
+  expect(container.textContent).toContain("Library of Congress");
   // oracle-change: The review link now sits beside the heading of the review sample.
   screen.getByRole("link", { name: "Read the full FigCraft review" });
 });

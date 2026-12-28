@@ -15,3 +15,19 @@ Mail’s inbox times varied by 22.22% across three rounds, so both apps ran two 
 Server and network waits count. The browser could reuse cached data. Download and upload speeds were 811 and 707 Mbps before the test and 850 and 771 Mbps afterwards.
 
 Superhuman scored 85.60 (B) and Mail 50.53 (C). Omitting each round in turn gave 85.26 to 85.98 and 50.61 to 50.87 respectively. The Gmail comparison and Mail review use their separate Gmail test.
+
+## Why Mail’s times differ on our Gmail and Superhuman pages
+
+Agent-Native Mail got an A against Gmail and a C against Superhuman. Each grade compares only the two apps in that test, so the letters can’t be ranked against each other.
+
+|                     | Gmail test                                                           | Superhuman test                    |
+| ------------------- | -------------------------------------------------------------------- | ---------------------------------- |
+| Search clock starts | Click on a link in a new tab                                         | Return, with the app already open  |
+| Search clock stops  | The matching result is visible, after picking a suggestion if needed | The matching row has settled       |
+| Searches per round  | One                                                                  | Seven, added up                    |
+| Mail’s median       | 4.60 s for one, including loading the app                            | 0.64 s for all seven               |
+| Inbox clock starts  | Click on a link in a new tab                                         | Click on a link in a new tab       |
+| Inbox clock stops   | Ten readable rows for two frames                                     | Ten readable subjects and previews |
+| Mail’s inbox median | 1.52 s                                                               | 2.53 s                             |
+
+The two searches are different jobs. The inbox jobs are close to the same, but we ran them in separate sessions on December 27, 2026. We don’t know why Mail’s inbox took about a second longer in the Superhuman test.

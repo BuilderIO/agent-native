@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "Votre équipe change la couleur d’un bouton utilisé dans une douzaine de créations. **Chaque copie sera-t-elle mise à jour**, même dans un autre fichier ?"
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft vous permet de concevoir des écrans et de les relier dans un prototype hors ligne. Vous aurez besoin de Figma pour modifier à plusieurs en temps réel."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft est une application de design gratuite et open source qui fonctionne hors ligne. Elle permet de dessiner, de créer des prototypes et de transmettre des éléments aux développeurs, mais une copie Figma peut perdre des commentaires et des remplissages à motif."
     },
     "rev:figcraft:v.intro": {
-      "h": "45df225a7a34",
-      "t": "Essayez une copie avant de passer un projet Figma hors ligne. Les fichiers complexes peuvent faire planter **FigCraft** pendant l’import."
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft** fonctionne mieux pour les designs que vous commencez vous-même. Essayez d’abord une copie d’un projet Figma existant, car les fichiers complexes peuvent planter lors de l’importation."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",
@@ -84,41 +84,9 @@
       "h": "ec6d063601b2",
       "t": "**Les plugins de Figma ne fonctionneront pas.** FigCraft ne possède que son propre petit système de plugins."
     },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "Une page de voyage dans FigCraft avec une carte de titre et six cartes de voyage. La page se rétrécit, les cartes passent à moins de colonnes, puis la page s’élargit de nouveau."
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "Une page de voyage dans FigCraft avec une carte de titre et six cartes de voyage. La page se rétrécit, les cartes passent à moins de colonnes, puis la page s’élargit de nouveau."
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "9e1dd906a2f0",
-      "t": "Liens de prototype FigCraft reliant les écrans d’une maquette fictive d’application de ferry."
-    },
-    "rev:figcraft:slides[1].clip.alt": {
-      "h": "9e1dd906a2f0",
-      "t": "Liens de prototype FigCraft reliant les écrans d’une maquette fictive d’application de ferry."
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "2ee0c68984a5",
-      "t": "Écran d’une application de café dans la vue développeur de FigCraft, avec la taille, la position, le rayon des angles, la couleur et le CSS du bouton sélectionné dans le panneau de droite"
-    },
-    "rev:figcraft:slides[3].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "Écran de l’article Pot of House Filter ouvert dans le lecteur de prototypes de FigCraft"
-    },
-    "rev:figcraft:slides[4].alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectangle dans FigCraft passe d’angles vifs à des angles arrondis, puis revient à des angles vifs lorsque le rayon des angles change."
-    },
-    "rev:figcraft:slides[4].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "Un rectangle dans FigCraft passe d’angles vifs à des angles arrondis, puis revient à des angles vifs lorsque le rayon des angles change."
-    },
     "rev:figcraft:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft est resté rapide sur les trois tâches.** Dupliquer quelques centaines de formes a pris une douzaine de secondes à OpenPencil, et c’est Agent-Native Design (le nôtre) qui s’est figé le plus longtemps en collant un grand dessin.\n\nL’export d’une image semblait rapide dans les trois, même si Design a mis environ une seconde."
+      "h": "7283a8976deb",
+      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nL'export d'une image a semblé rapide dans les trois, bien que Design ait été plus lent."
     },
     "rev:figcraft:method[0][0]": {
       "h": "b075618d4baa",
@@ -220,45 +188,25 @@
       "h": "dbb8e79acb58",
       "t": "**FigCraft peut réorganiser une grille lorsque vous redimensionnez la page.** Avec le retour à la ligne activé, les deux premiers trajets passent sous le titre quand la mise en page passe de quatre colonnes à deux."
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "Page de voyage dans FigCraft avec une carte de titre et six cartes de séjour. La page se rétrécit, les cartes passent à un nombre inférieur de colonnes, puis la page s’élargit à nouveau."
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "Pouvez-vous modifier un bouton partout où il apparaît ?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "65c1681bbb73",
-      "t": "**Une seule modification du bouton a mis à jour les quatre cartes produit.** Il n’a pas fallu recolorer chaque copie séparément."
+      "h": "c8e9544df599",
+      "t": "**Changez la couleur du bouton principal et les copies liées se mettent à jour ensemble.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
       "t": "FigCraft ne maintient la synchronisation de ces copies qu’au sein d’un même fichier. Les bibliothèques d’équipe de Figma vous permettent de publier le changement dans d’autres fichiers."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "Quatre produits dans FigCraft, chacun avec un bouton blanc « Add to bag », et le bouton principal sélectionné en dessous"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "Les mêmes quatre produits après que le bouton principal est devenu orange, les quatre boutons « Add to bag » étant eux aussi orange"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "Que pouvez-vous transmettre à un développeur ?"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**Un développeur qui ouvre le fichier FigCraft peut copier directement le CSS depuis la maquette.** Pour le bouton de commande de l’application de café, le panneau indique la taille exacte, le rayon des angles et la couleur d’arrière-plan."
+      "h": "b634a02b1643",
+      "t": "**Sélectionnez un calque dans FigCraft pour voir sa taille et copier son CSS.**"
     },
     "rev:figcraft:story:developer-handoff.b[1].t[0]": {
       "h": "4a212e5d1ca3",
@@ -272,22 +220,6 @@
       "h": "3293d4be8042",
       "t": "FigCraft nécessite une configuration MCP distincte pour examiner les calques et prendre des captures d’écran."
     },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "Bouton Add to order de l’application de café sélectionné dans FigCraft, avec une taille de 220 × 48 pixels."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "Bouton sélectionné"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "Le CSS de FigCraft affiche la même taille de 220 × 48, un rayon d’angle de 24 pixels et la couleur d’arrière-plan #B5652B."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "CSS du bouton"
-    },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
       "t": "Pouvez-vous prototyper un parcours avant de le créer ?"
@@ -299,14 +231,6 @@
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
       "h": "ce4c15f2f85d",
       "t": "C’est un choix plus faible pour un prototype que vous envoyez à quelqu’un d’autre. Restez sur Figma si un client doit ouvrir des superpositions ou faire défiler une partie d’un écran. FigCraft 0.21.0 lui permet de faire défiler un écran haut entier dans l’export web."
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "Trois écrans d’une application de café dans FigCraft, avec des flèches du bouton Order vers l’écran de l’article, puis de Add to order vers le panier"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -481,8 +405,8 @@
       "t": "pour les équipes qui veulent un serveur de conception open source et des prototypes"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft est resté rapide sur les trois tâches.** Dupliquer quelques centaines de formes a pris une douzaine de secondes à OpenPencil, et c’est Agent-Native Design (le nôtre) qui s’est figé le plus longtemps en collant un grand dessin.\n\nL’export d’une image semblait rapide dans les trois, même si Design a mis environ une seconde."
+      "h": "7283a8976deb",
+      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nL'export d'une image a semblé rapide dans les trois, bien que Design ait été plus lent."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",
@@ -528,10 +452,6 @@
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
     },
-    "rev:figcraft:quickTake": {
-      "h": "35626aa53499",
-      "t": "L’alpha de **FigCraft** vous permet de relier les écrans dans un prototype. Sans collaboration en direct, convenez de qui garde le fichier le plus récent."
-    },
     "rev:figcraft:method[4][0]": {
       "h": "14aac4ad2678",
       "t": "Dans l’application web publique de FigCraft, deux navigateurs ont pu modifier un fichier ensemble à l’aide d’un code sans expiration. Nous n’avons pas pu confirmer la réutilisation d’une bibliothèque publiée dans un autre fichier. L’édition Agent-Native bloque ce serveur."
@@ -567,6 +487,14 @@
     "rev:figcraft:method[6][2]": {
       "h": "83cda36670ac",
       "t": ". Nous ne les avons pas essayés."
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "Six cartes de voyage passent sur moins de colonnes à mesure que la page rétrécit dans FigCraft."
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "Six cartes de voyage passent sur moins de colonnes à mesure que la page rétrécit dans FigCraft."
     }
   }
 }

@@ -1,6 +1,6 @@
 import type { Trial } from "../store-fieldwork";
 const summary =
-  "**Excalidraw opened a complex drawing in under a second. OmniGraffle took nearly ten seconds just to show its window.** On the same Mac, duplicating a large group of shapes and deleting it each took over ten seconds in OmniGraffle and under a second in Excalidraw.";
+  "**Excalidraw opened a complex drawing far sooner than OmniGraffle.** On the same Mac, it also duplicated and deleted a large group of shapes far sooner.";
 export const omniMacTrial: Trial = {
   summary,
   fullGroup: true,
@@ -59,7 +59,7 @@ export const omniMacTrial: Trial = {
 
 export const omniTrioPerformance = {
   summary: // i18n-ignore: Translated under cmp:omnigraffle:trial.summary and orig:omnigraffle:perf.summary.
-    "**Excalidraw was quickest overall at our three flowchart jobs.** Graphviz Online opened the graph soonest but took over four times as long as the other two to change a label or swap the graph. OmniGraffle was slowest to open it.",
+    "**Excalidraw was quickest overall at our three flowchart jobs.** Graphviz Online opened the graph soonest but was much slower than the other two to change a label or swap the graph. OmniGraffle was slowest to open it.",
   method:
     "On December 28, 2026 we ran OmniGraffle 7.26.1, Excalidraw on excalidraw.com and Graphviz Online on one Mac mini with an M1 chip, 16 GB of memory and macOS 26.6.2, with the two websites in Chrome 159. All three used a grid of 300 nodes and 450 connections. We opened it, changed one node’s label and replaced it with a second 300-node graph. Each time ran until the last change on screen, read from one screen recorder. We changed which app went first over three rounds and used the middle time for each job.",
   limits:

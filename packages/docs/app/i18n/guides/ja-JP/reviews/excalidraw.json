@@ -53,8 +53,8 @@
       "t": "Excalidraw は手描き風の無料ホワイトボードです。簡単なフローチャートを、移動できるボックスに変換できます。Miro には有料プランで使える、ワークショップ向けの投票機能やタイマーがあります。"
     },
     "rev:excalidraw:v.intro": {
-      "h": "cea6daf9f5a2",
-      "t": "送ったPNGをチームメンバーは編集できるでしょうか。**Excalidraw**では、シーンを埋め込んだかどうかによります。"
+      "h": "5a5944724d27",
+      "t": "**Excalidraw** は、チームメンバーと一緒にスケッチするのに適しています。投票やタイマーを使用するワークショップの場合は、別のツールを併用する必要があります。"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "555a465df623",
@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "Excalidrawはブラウザから混雑したボードをほぼ瞬時に開き直しました。Miroはインターネット経由で読み込み、3秒強かかりました。小さいボードでは、その差ははるかに小さく感じられるかもしれません。"
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "Draft、Review、Publish ボックスのある Excalidraw キャンバスで、Review ボックスを下にドラッグすると両方の結合矢印が伸びて接続したままとなり、Undo で Review と両矢印が元の位置に戻ります"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Draft、Review、Publish 図を表示する Excalidraw ウェブアプリで、Save to ダイアログが Save to disk、Shareable link、Excalidraw+ のオプションを表示して開き、Escape でダイアログが閉じて図に戻ります"
@@ -579,10 +575,6 @@
     "rev:excalidraw:method[3][0]": {
       "h": "a5a1bd46d56b",
       "t": "セルフホスト版の Web アプリで、Embed scene をオンとオフにして同じ図を PNG と SVG として書き出しました。各ファイルごとに Linux 上で Chromium を個別に起動し、空のキャンバスへドロップしました。File > Open は使っていません。互換性グレードに含まれるのは Mermaid テストのみです。"
-    },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "素早い共有スケッチには**Excalidraw**を選んでください。無料のワークショップでは、投票と時間管理に別の方法が必要です。"
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",

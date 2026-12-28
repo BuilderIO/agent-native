@@ -57,8 +57,8 @@
       "t": "OpenPencil vous permet de modifier gratuitement des fichiers Figma locaux. Découvrez comment il gère les changements de design et ce qui vous manquera : les prototypes, les plugins et les bibliothèques d’équipe."
     },
     "rev:openpencil:v.intro": {
-      "h": "0d9ca2879c0a",
-      "t": "Un design peut sembler incorrect dans **OpenPencil** et revenir intact quand votre collègue l’ouvrira dans Figma."
+      "h": "e5ed1e986ae0",
+      "t": "**OpenPencil** vous permet de modifier des fichiers Figma hors ligne sans compte. Restez sur Figma si vous devez relier des écrans dans un prototype."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -97,8 +97,8 @@
       "t": "La carte Summit Pass dans OpenPencil. Le remplissage corail du badge EARLY ACCESS est glissé dans le sélecteur de couleur jusqu’au bleu royal #4AB7FF, puis annulé pour revenir au corail."
     },
     "rev:openpencil:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft est resté rapide sur les trois tâches.** Dupliquer quelques centaines de formes a pris une douzaine de secondes à OpenPencil, et c’est Agent-Native Design (le nôtre) qui s’est figé le plus longtemps en collant un grand dessin.\n\nL’export d’une image semblait rapide dans les trois, même si Design a mis environ une seconde."
+      "h": "7283a8976deb",
+      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nL'export d'une image a semblé rapide dans les trois, bien que Design ait été plus lent."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -151,10 +151,6 @@
     "rev:openpencil:method[6][2]": {
       "h": "c6cd6f6d03d4",
       "t": " et des paramètres de la version Agent-Native. Nous n’avons pas testé la modification en direct ni le chat IA."
-    },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "Le développement correspond à la part des mois civils complets ayant connu une version publique depuis la première sortie, dans la limite des 12 derniers mois. OpenPencil est sorti pour la première fois le 1er mars 2026 et n’a publié aucune version en juin ni en juillet."
     },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
@@ -497,8 +493,8 @@
       "t": "pour les équipes qui souhaitent un serveur de conception open source et des prototypes"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft est resté rapide sur les trois tâches.** Dupliquer quelques centaines de formes a pris une douzaine de secondes à OpenPencil, et c’est Agent-Native Design (le nôtre) qui s’est figé le plus longtemps en collant un grand dessin.\n\nL’export d’une image semblait rapide dans les trois, même si Design a mis environ une seconde."
+      "h": "7283a8976deb",
+      "t": "**FigCraft est resté rapide dans les trois tâches.** OpenPencil a été lent à dupliquer de nombreuses formes, et Agent-Native Design (que nous développons) a été le plus long à se figer lors du collage d'un grand dessin.\n\nL'export d'une image a semblé rapide dans les trois, bien que Design ait été plus lent."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",
@@ -603,10 +599,6 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "Le canevas plein écran de la démo OpenPencil avec le titre fictif Hello. sélectionné où double-cliquer modifie le titre en Spring launch notes are ready for everyone today, puis annuler restaure Hello."
-    },
-    "rev:openpencil:quickTake": {
-      "h": "efe6b29ef44d",
-      "t": "Utilisez **OpenPencil** pour concevoir hors ligne sans compte. Gardez Figma pour les prototypes qui relient des écrans entiers."
     }
   }
 }

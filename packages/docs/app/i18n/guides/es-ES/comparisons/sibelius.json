@@ -337,8 +337,8 @@
       "t": "La edición de pago Ultimate. Sibelius es una marca comercial de Avid, que no tiene relación con esta guía."
     },
     "orig:sibelius:perf.summary": {
-      "h": "979fb5394231",
-      "t": "**MuseScore Studio abrió la partitura más rápido que nadie. Sibelius First fue el más rápido en cambiar su tonalidad.** En un Mac, ambos la transpusieron en menos de un segundo y exportaron MIDI casi al instante. LilyPond con Frescobaldi tardó varios segundos en abrirla y transponerla.\n\nEn una partitura mucho más larga, Sibelius transpuso mucho más rápido, mientras que MuseScore abrió y pegó mucho más rápido."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio abrió la partitura más rápido. Sibelius First fue el más rápido al cambiar su tonalidad.** En un Mac, ambos la transpusieron y exportaron MIDI casi al instante, mientras que LilyPond con Frescobaldi tardó mucho más en abrirla y transponerla.\n\nEn una partitura mucho más larga, Sibelius transpuso mucho más rápido, mientras que MuseScore abrió y pegó mucho más rápido."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -473,8 +473,8 @@
       "t": "**Echan de menos una introducción de notas más fluida.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "979fb5394231",
-      "t": "**MuseScore Studio abrió la partitura más rápido que nadie. Sibelius First fue el más rápido en cambiar su tonalidad.** En un Mac, ambos la transpusieron en menos de un segundo y exportaron MIDI casi al instante. LilyPond con Frescobaldi tardó varios segundos en abrirla y transponerla.\n\nEn una partitura mucho más larga, Sibelius transpuso mucho más rápido, mientras que MuseScore abrió y pegó mucho más rápido."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio abrió la partitura más rápido. Sibelius First fue el más rápido al cambiar su tonalidad.** En un Mac, ambos la transpusieron y exportaron MIDI casi al instante, mientras que LilyPond con Frescobaldi tardó mucho más en abrirla y transponerla.\n\nEn una partitura mucho más larga, Sibelius transpuso mucho más rápido, mientras que MuseScore abrió y pegó mucho más rápido."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -627,10 +627,6 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
-    },
-    "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "f5674e63a97a",
-      "t": "La partitura del Cuarteto de cuerda en sol mayor para cuatro pentagramas en MuseScore Studio. El cursor de reproducción azul recorre los compases y luego vuelve al principio."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

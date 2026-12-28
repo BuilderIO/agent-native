@@ -121,8 +121,8 @@
       "t": "確認した12か月すべてで、HomebrewにMac版Excelの新しいバージョンが掲載されていました。"
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "d2ef1f778971",
-      "t": "最初のテスト後、元のブック20個のうち2個を入れ替えました。結果を見ていない人に新しいブックを選んでもらい、すべてのアプリで同じ2個を使いました。20個のうち2個は、ソフトウェアライブラリがテスト用に保持しているサンプルファイルです。10個は各発行元のウェブサイトから入手しました。8個は別の人が公開しているコレクションのテンプレートで、作成者はファイル自体からしか確認できません。GridCraftのWeb版でセルを1つ変更してコピーを保存し、Mac版Excelで確認しました。12月28日には、GridCraftの開発元が提供するWeb版とGetでインストールされる版の両方で同じ編集を繰り返しました。20個すべてのブックで、画面表示と保存されたコピーが一致しました。ファイルの評価は、編集内容が保持され、両方のアプリで正しく表示されたコピーの数に基づきます。GridCraftの「開発」評価は、最初の1か月間にあたる2026年11月のみが対象です。別のテストでは、別の人が "
+      "h": "da28c176efb0",
+      "t": "最初のテスト後、元のブック20個のうち2個を入れ替えました。結果を見ていない人に新しいブックを選んでもらい、すべてのアプリで同じ2個を使いました。20個のうち2個は、ソフトウェアライブラリがテスト用に保持しているサンプルファイルです。10個は各発行元のウェブサイトから入手しました。8個は別の人が公開しているコレクションのテンプレートで、作成者はファイル自体からしか確認できません。GridCraftのWeb版でセルを1つ変更してコピーを保存し、Mac版Excelで確認しました。12月28日には、GridCraftの開発元が提供するWeb版とGetでインストールされる版の両方で同じ編集を繰り返しました。20個すべてのブックで、画面表示と保存されたコピーが一致しました。ファイルの評価は、編集内容が保持され、両方のアプリで正しく表示されたコピーの数に基づきます。別のテストでは、別の人が "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -605,8 +605,8 @@
       "t": "Microsoft Excel で開いた Microsoft の Project Planner テンプレート"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets は大きなブックを Excel の半分未満の時間で開きました。** LibreOffice Calc は Excel の2倍以上、GridCraft は3倍近くかかりました。\n\nExcel と GridCraft は大きな表をほぼ一瞬で貼り付け、Calc と GenOffice Sheets は数秒かかりました。保存は Excel が最速で、GenOffice Sheets が僅差で続きました。\n\n**以前のテスト（12月22日）:** ブックの再計算とフィルタは Calc が最速でした。並べ替えは Calc と GridCraft の Mac アプリが Excel よりずっと速く終えました。これらの結果は評価に含まれません。"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets は大きなブックを Excel よりはるかに早く開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel と GridCraft は大きな表をほぼ一瞬で貼り付けましたが、Calc と GenOffice Sheets は時間がかかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。これらの結果は評価には含まれません。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -829,20 +829,16 @@
       "t": "選択された広い Region、Jan、Feb、Mar テーブルを表示する GridCraft ウェブ版で、Data と Unpivot Columns がそれを新しい Sheet1 (Unpivoted) シート上で6行の Region、Month、Sales に整形し、元に戻すと広いテーブルに戻ります"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "ループバック上の GridCraft ウェブ版で架空の部品リストを表示し、Lookup Monitor arm の下に =XLOOKUP(D2,A2:A6,B2:B6) と入力すると 129 がライブ計算され、結果を再選択すると 129 の横に式が表示され、元に戻すと空のセルに戻ります"
+      "h": "aba340a42ebc",
+      "t": "GridCraft で Monitor arm に対する XLOOKUP の結果として 129 が表示されています。セルを選択すると数式が表示されます。"
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "ループバック上の GridCraft ウェブ版で空白シートを表示し、Answer42 というマクロを記録すると B2 に 42 が入力され、停止して B5 で実行すると Ran macro Answer42 トーストとともに 42 が再生され、3回の元に戻しで空白シートに戻ります"
+      "h": "9d50263d2315",
+      "t": "マクロを実行すると、2つ目のセルに 42 が入力されます。"
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "ループバック上の GridCraft ウェブ版で架空の Region、Month、Sales テーブルが選択され、Insert PivotTable、Region、Month、Sales にチェックして Month を Column Labels に移動すると Feb、Jan、Mar ごとの地域と合計1803が表示され、Month を戻して元に戻すと選択テーブルに戻ります"
-    },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "単独作業には **GridCraft** を使ってください。行を削除する前にフィルターを解除してください。非表示の行も消えてしまうからです。"
+      "h": "fa5797f32586",
+      "t": "GridCraft のピボットテーブルには、月ごとの列で地域別の売上が表示されます。"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

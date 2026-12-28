@@ -17,8 +17,8 @@
       "t": "يجمع Microsoft Word **تخطيط الصفحات والتغييرات المتعقبة والتحرير المباشر في مستند واحد**."
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac أثناء التدقيق الإملائي والنحوي في مقال عن القهوة"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word في الوضع الداكن يعرض ملاحظات حديقة مجتمعية وجدولًا لمهام الربيع والفرق وتواريخ الاستحقاق."
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -135,42 +135,6 @@
     "alt:word:app:wordcraft.slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "قالب Open Studio Handbook في WordCraft 0.21.0. يؤدي النقر على العنوان Why share a studio? واختيار Center إلى توسيط العنوان في الصفحة، ثم يعيده النقر على Left align إلى الهامش الأيسر. وتعيد النقرة الأخيرة المؤشر إلى العنوان."
-    },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "مذكرة قائمة تحقق Harbor من أربعة أسطر، من تأليفنا، في WordCraft 0.21.0. يؤدي تحديد أسطر القائمة الثلاثة والنقر على Bullets إلى تحويلها إلى قائمة نقطية بمسافة بادئة، ثم تعيد النقرة على Bullets الأسطر إلى نص عادي."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "مذكرة قائمة تحقق Harbor من أربعة أسطر، من تأليفنا، في WordCraft 0.21.0. يؤدي تحديد أسطر القائمة الثلاثة والنقر على Bullets إلى تحويلها إلى قائمة نقطية بمسافة بادئة، ثم تعيد النقرة على Bullets الأسطر إلى نص عادي."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "عقد تصوير فوتوغرافي مع تغييرات متعقبة وتعليقات في WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "ورقة بحثية تتضمن معادلات في WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "نشرة إخبارية تتضمن صورة سديم عريضة في WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
     },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
@@ -665,12 +629,12 @@
       "t": "قارن بدائل Microsoft Word المجانية"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "يتحقق Microsoft Word for Mac من الإملاء والقواعد في مقال عن القهوة"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word في الوضع الداكن يعرض ملاحظات حديقة مجتمعية وجدولًا لمهام الربيع والفرق وتواريخ الاستحقاق."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "يتحقق Microsoft Word for Mac من الإملاء والقواعد في مقال عن القهوة"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word في الوضع الداكن يعرض ملاحظات حديقة مجتمعية وجدولًا لمهام الربيع والفرق وتواريخ الاستحقاق."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -1145,8 +1109,8 @@
       "t": "تحرير مستند Word من 2,400 صفحة"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**استغرق LibreOffice Writer 2.74 ثانية لفتح المستند وتحرير السطر الأخير. استغرق GenOffice Docs 34.92 ثانية.** ظهر النص مبكرًا في GenOffice، لكننا كنا بحاجة إلى الصفحة الأخيرة. استُغرق نحو 33 ثانية في انتظار تحميل جميع الصفحات البالغ عددها 2,400 صفحة. قد تبدو المستندات الأقصر مختلفة.\n\nحصل GenOffice Docs على الدرجة D وحصل LibreOffice Writer على الدرجة A. استخدمنا ملفات ومهام مختلفة في اختبار Word المصوّر، لذلك لا يمكن مقارنة الدرجات عبر الاختبارات."
+      "h": "957836a483bd",
+      "t": "**فتح LibreOffice Writer المستند الطويل وسمح لنا بتحرير سطره الأخير أسرع بكثير من GenOffice Docs.** ظهر النص أسرع في GenOffice، لكننا كنا بحاجة إلى الصفحة الأخيرة، وهو يحمّل المستند كاملًا أولًا. قد تبدو المستندات الأقصر مختلفة.\n\nحصل GenOffice Docs على الدرجة D وحصل LibreOffice Writer على الدرجة A. استخدمنا ملفات ومهامّ مختلفة في اختبار Word الموضّح، لذلك لا تكون الدرجات قابلة للمقارنة بين الاختبارات."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "للتحرير المباشر المجاني في المتصفح؛ وهو ليس مفتوح المصدر"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "عقد تصوير فوتوغرافي مع تغييرات متعقبة وتعليقات في WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "ورقة بحثية تتضمن معادلات في WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "نشرة إخبارية تتضمن صورة سديم عريضة في WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "كتابة جملة في اتفاقية خدمات افتراضية في WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "تغيير حجم الورق من Letter إلى A4 ثم إعادته إلى Letter في مستند افتراضي لنموذج موسمي في WordCraft."
     }
   }
 }

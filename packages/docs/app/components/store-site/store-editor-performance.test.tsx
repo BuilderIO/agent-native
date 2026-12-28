@@ -1,4 +1,6 @@
+// @vitest-environment jsdom
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { fireEvent, render } from "@testing-library/react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import { expect, it } from "vitest";
@@ -10,6 +12,12 @@ import {
   abletonLivePerformance,
   abletonLiveTrial,
 } from "./guides/ableton-live-performance";
+import { cloudPerformance, cloudTrial } from "./guides/amplitude-cloud";
+import {
+  onenoteNotecraftTrial,
+  onenotePerformance,
+  onenoteTrial,
+} from "./guides/onenote-performance";
 import {
   solidworksPerformance,
   solidworksTrial,
@@ -20,7 +28,48 @@ import {
   wordTrial,
 } from "./guides/word-performance";
 import { EditorPerformance } from "./store-editor-performance";
+import { TimingChart } from "./store-editor-timing";
 import { guideScore } from "./store-file-results";
+
+it("keeps the cloud test setup in How we timed it", () => {
+  const view = render(
+    <MemoryRouter>
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <EditorPerformance
+          trial={cloudTrial}
+          extras={[]}
+          slug="posthog"
+          text={cloudPerformance}
+          summary={cloudPerformance.summary}
+        />
+      </AgentNativeI18nProvider>
+    </MemoryRouter>,
+  );
+  const how = view.getByText("How we timed it").closest("details");
+  expect(how).not.toBeNull();
+  expect(view.getByText(/We opened saved/).closest("details")).toBe(how);
+  expect(view.getByText(/PostHog Cloud opened/).closest("details")).toBeNull();
+  view.unmount();
+});
+
+it("shows the NoteCraft paste result once alongside the AFFiNE result", () => {
+  const view = render(
+    <MemoryRouter>
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <EditorPerformance
+          trial={onenoteTrial}
+          extras={[onenoteNotecraftTrial]}
+          slug="notecraft"
+          text={onenotePerformance}
+          summary={onenotePerformance.summary}
+        />
+      </AgentNativeI18nProvider>
+    </MemoryRouter>,
+  );
+  expect(view.getAllByText(/NoteCraft pasted/)).toHaveLength(1);
+  expect(view.getAllByText(/NoteCraft opened/)).toHaveLength(1);
+  view.unmount();
+});
 
 it("shows Word document sizes as secondary text and keeps setup in expanded timings", () => {
   const html = renderToStaticMarkup(
@@ -37,8 +86,12 @@ it("shows Word document sizes as secondary text and keeps setup in expanded timi
     </MemoryRouter>,
   );
   // oracle-change: Keep workload sizes visible but reserve setup details for expanded timings.
-  const [chart = "", body = ""] = html.split("</summary>");
-  const [expanded = "", below = ""] = body.split("</details>");
+  // oracle-change: How it was timed is its own section under all the timings.
+  const [chart = "", ...rest] = html.split("</summary>");
+  const [timings = "", how = "", below = ""] = rest
+    .join("</summary>")
+    .split("</details>");
+  const expanded = timings + how;
   expect(chart).toContain("Open an illustrated document");
   for (const size of [
     "836,000 words · 49 images",
@@ -147,4 +200,30 @@ it("keeps timed-version details in the method/how-we-tested blocks of Markdown p
   expect(afterRows).toContain(
     "We timed FreeCAD 26.3.0 on Windows. Most other checks on this page used 26.3.0 on Linux.",
   );
+});
+
+// A bar is elapsed time: 1.8 s is shorter than 3.3 s, and each bar says what it is.
+it("draws shorter bars for faster times and names each one", () => {
+  const view = render(
+    <TimingChart
+      names={["Fast", "Slow"]}
+      rows={[{ task: "Open the file", values: [1800, 3300] }]}
+    />,
+  );
+  const [fast, slow] = view.getAllByRole("button") as [
+    HTMLElement,
+    HTMLElement,
+  ];
+  expect(fast.getAttribute("aria-label")).toBe("Open the file, Fast: 1.80 s");
+  expect(slow.getAttribute("aria-label")).toBe("Open the file, Slow: 3.30 s");
+  const width = (bar: HTMLElement) =>
+    Number.parseFloat(
+      (bar.querySelector("[style*='%']") as HTMLElement).style.width,
+    );
+  expect(width(slow)).toBe(100);
+  expect(width(fast)).toBeCloseTo((100 * 1800) / 3300);
+  fireEvent.click(fast);
+  expect(document.activeElement).toBe(fast);
+  fireEvent.keyDown(fast, { key: "Escape" });
+  expect(document.activeElement).not.toBe(fast);
 });

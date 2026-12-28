@@ -53,8 +53,8 @@
       "t": "O Agent-Native Clips permite cortar gravações de tela de graça. Veja quando vale a pena configurar seu próprio armazenamento e quando é melhor continuar com o Loom."
     },
     "rev:clips:v.intro": {
-      "h": "94ad24eead01",
-      "t": "Você pode desfazer um corte no **Agent-Native Clips**. Vale a pena decidir quem pode assistir antes de gravar."
+      "h": "cffebf1bc35f",
+      "t": "O **Agent-Native Clips** permite gravar e cortar vídeos da tela de graça. Verifique o compartilhamento antes de enviar um link. Por padrão, qualquer pessoa com o link pode assistir."
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -409,16 +409,12 @@
       "t": "**A reprodução a partir do seu próprio armazenamento falhou para uma pessoa.** Este é um relatório de bug no GitHub, agora fechado, e não contamos esses como análises."
     },
     "rev:clips:perf": {
-      "h": "d4c09a7cd638",
-      "t": "A ferramenta de linha de comando do Cap exportou um vídeo de 20 segundos cerca de oito vezes mais rápido que o Clips. O Clips gerou um arquivo menor, 6.3 MB contra 18.5 MB. Ambos os apps levaram pouco menos de dez segundos para importar um vídeo de dois minutos."
+      "h": "45cea2cbd532",
+      "t": "A ferramenta de linha de comando do Cap exportou um vídeo muito antes do Clips. O Clips gerou um arquivo menor. Os dois apps importaram um vídeo quase na mesma velocidade."
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips mostrando uma demonstração inventada da Juniper Supply pausada no início. Clicar no timestamp do comentário em 0:08 leva o player diretamente para Delivery and settings com o comentário destacado na linha do tempo, e depois voltar retorna ao início."
-    },
-    "rev:clips:quickTake": {
-      "h": "0ae7ec90c185",
-      "t": "Confira o compartilhamento antes de gravar no **Agent-Native Clips**. Gravações novas são públicas por padrão."
     }
   }
 }

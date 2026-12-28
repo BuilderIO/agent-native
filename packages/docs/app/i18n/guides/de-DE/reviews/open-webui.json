@@ -105,8 +105,8 @@
       "t": "Wir haben geprüft, welche Funktionen die Apps bieten. Die Qualität einer Antwort hängt vom gewählten Modell ab."
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "Das Aktivitätsdiagramm zählt Codeänderungen. Bei der Entwicklungsbewertung zählen Monate mit einem datierten App-Release."
+      "h": "d1a5366dce5b",
+      "t": "Das Aktivitätsdiagramm zählt Codeänderungen."
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "Web-Search-Seite in den Admin Settings von Open WebUI 0.14.3 in einer isolierten Instanz, auf der das Einschalten von Enable Web Search den Schalter Web Search Confirmation, das geschlossene Auswahlfeld Web Search Engine, Search Limits und Domain Filter List einblendet und das erneute Ausschalten sie wieder ausblendet, ohne API-Schlüssel einzugeben, eine Engine auszuwählen oder eine Suche auszuführen"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "Wähle **Open WebUI** für lokalen Chat. Die Vollversion bietet Dokumentensuche, die die installierte Edition auslässt."
     }
   }
 }

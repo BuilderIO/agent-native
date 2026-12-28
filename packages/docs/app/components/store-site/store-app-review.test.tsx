@@ -22,7 +22,7 @@ import type { AppReviewText, ReviewQuote } from "./guides/types";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { AppReview } from "./store-app-review";
-import { development } from "./store-development";
+import { activitySummary, development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
 import { QuestionColumns } from "./store-question-columns";
 import { StoreReview } from "./store-review";
@@ -125,22 +125,24 @@ it("puts one sentence above the good points and Get after the review link", asyn
   }
 }, 60_000);
 
-// oracle-change: The setup video belongs only beside setup instructions on the review.
-it("leads the Open WebUI option with an answer and no setup video", async () => {
-  const section = (await servedPage("chatgpt")).querySelector(
-    "#option-open-webui",
-  );
-  assert(section);
-  expect(section.querySelector("video")).toBeNull();
-  expect(
-    section.querySelector('img[src*="open-webui-retry.webp"]'),
-  ).not.toBeNull();
-});
+// oracle-change: Use the existing stills instead of the flashing album, unrelated search or setup video.
+it.each([
+  ["chatgpt", "open-webui", "open-webui-retry.webp"],
+  ["google-calendar", "calendar", "calendar-conflict-preview-2.webp"],
+  ["google-photos", "immich", "immich.webp"],
+])(
+  "opens %s’s %s option with the relevant still and no video",
+  async (slug, id, still) => {
+    const section = (await servedPage(slug)).querySelector("#option-" + id);
+    assert(section);
+    expect(section.querySelector("video")).toBeNull();
+    expect(section.querySelector('img[src*="' + still + '"]')).not.toBeNull();
+  },
+);
 
 it.each([
   ["manus", "openclaw"],
   ["loom", "clips"],
-  ["google-calendar", "calendar"],
 ])(
   "opens %s’s %s gallery with its workflow and keeps the stills",
   async (slug, id) => {
@@ -172,8 +174,7 @@ it("draws an app's icon the same way everywhere on a guide", async () => {
 });
 
 it.each([
-  // oracle-change: A clip shows a short credit and no caption, and this one uses an archive photo.
-  ["photoshop", "photocraft", "https://www.loc.gov/item/2011630340/"],
+  // oracle-change: Only Lightroom still opens with the archive clip.
   ["lightroom", "lightcraft", "https://www.loc.gov/item/2015630916/"],
 ])(
   "opens the gallery in the %s guide with the clip and its credit",
@@ -204,6 +205,16 @@ it.each([
       expect(text).toContain(credit);
   },
 );
+
+// oracle-change: Hold the rapid blend-mode previews and keep the mountain still.
+it("opens the PhotoCraft comparison with a still rather than the flashing preview", async () => {
+  const root = await servedPage("photoshop");
+  const section = root.querySelector("#option-photocraft");
+  expect(
+    section?.querySelector('img[src*="photocraft-blend-clip.webp"]'),
+  ).toBeTruthy();
+  expect(section?.querySelector("figure video")).toBeNull();
+});
 
 it("takes the clip off the page while a picture is open", () => {
   const clip = {
@@ -256,10 +267,12 @@ it("serves every grade panel, highlight and answer in the page", async () => {
     "Not yet graded",
   );
   expect(panels).toHaveLength(names.length);
-  const commits = development("PhotoCraft")?.changes?.commits.at(-1);
+  // oracle-change: The panel says what the Development grade counted.
+  const counted = development("PhotoCraft");
+  assert.isDefined(counted);
   expect(
     panels[names.indexOf("PhotoCraft Development")]?.textContent,
-  ).toContain(commits?.toLocaleString("en-US"));
+  ).toContain(activitySummary(counted));
   expect(
     [...(section?.querySelectorAll("a") ?? [])].find((link) =>
       // oracle-change: Every link to a review now reads “Read our … review”.
@@ -628,8 +641,9 @@ it("puts text on the left, pictures on the right, FAQs in the text column, and p
   expect(textPos).toBeLessThan(picturePos);
   expect(picturePos).toBeLessThan(faqPos);
   expect(html).toContain("lg:col-start-1 lg:row-start-1");
+  // oracle-change: Both columns now stretch to bound their sticky children.
   expect(html).toContain(
-    "max-lg:order-3 lg:col-start-2 lg:row-start-1 lg:self-stretch",
+    "lg:self-stretch max-lg:order-3 lg:col-start-2 lg:row-start-1",
   );
   expect(html).toMatch(
     /max-lg:order-7 lg:col-start-1[^"]*"><h4[^>]*>FAQs<\/h4>/,
@@ -686,6 +700,51 @@ it("unsticks when a smaller window no longer fits the gallery", () => {
   fireEvent(window, new Event("resize"));
   expect(sticky.className).not.toContain("lg:sticky");
   delete (sticky as { scrollHeight?: number }).scrollHeight;
+});
+
+it("releases a column as media grows and sticks again after collapse", () => {
+  const callbacks = new Set<() => void>();
+  vi.stubGlobal(
+    "ResizeObserver",
+    class {
+      constructor(private update: () => void) {}
+      observe() {
+        callbacks.add(this.update);
+      }
+      disconnect() {
+        callbacks.delete(this.update);
+      }
+    },
+  );
+  onTestFinished(() => {
+    vi.unstubAllGlobals();
+  });
+  const view = render(
+    <AppReview
+      text={text([])}
+      slides={[{ src: "/late.webp", alt: "Late picture" }]}
+      feedbackId="reports-app"
+      actions={null}
+    />,
+  );
+  const media = view.container.querySelector("figure")?.parentElement;
+  assert(media);
+  for (const height of [
+    window.innerHeight - 130,
+    window.innerHeight - 129,
+    100,
+  ]) {
+    Object.defineProperty(media, "scrollHeight", {
+      configurable: true,
+      value: height,
+    });
+    act(() => {
+      callbacks.forEach((update) => update());
+    });
+    expect(media.classList.contains("lg:sticky")).toBe(
+      height <= window.innerHeight - 130,
+    );
+  }
 });
 
 it("emphasizes exact words and favors a second source for the other viewpoint", () => {
@@ -758,8 +817,14 @@ it.each(["lucidchart", "omnigraffle"])(
     );
     assert(pair);
     expect(pair.textContent).toContain("Mermaid Live EditorA100");
-    expect(pair.nextElementSibling?.textContent).toContain(
-      "separate Linux test",
+    // oracle-change: The two grades stay visible together. Their scope is now in How we timed it.
+    const method = [
+      ...(pair.closest("section")?.querySelectorAll("details") ?? []),
+    ].find((item) =>
+      item.querySelector("summary")?.textContent.includes("How we timed it"),
+    );
+    expect(method?.textContent).toContain(
+      "separate Linux test compares only Graphviz Online and Mermaid Live Editor",
     );
   },
 );
@@ -784,8 +849,16 @@ it("shows a different view below the opening on Loom and Lightroom", async () =>
   );
 });
 
+// oracle-change: The responsive card demo replaces the coffee gallery.
+it("shows responsive cards in the Figma comparison without the coffee mockups", async () => {
+  const root = await servedPage("figma");
+  expect(root.innerHTML).toContain("figcraft-cards-clip");
+  expect(root.innerHTML).not.toMatch(
+    /figcraft-(developer|prototype-play)|mountain-weather-figcraft/,
+  );
+});
+
 it.each([
-  ["figma", "figcraft", "figcraft-developer.webp"],
   ["figma", "openpencil", "openpencil.webp"],
   ["todoist", "super-productivity", "super-productivity-timer"],
 ])("keeps the selected still ahead of videos on %s", async (slug, id, src) => {

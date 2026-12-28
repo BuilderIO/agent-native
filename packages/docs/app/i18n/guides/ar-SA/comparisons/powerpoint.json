@@ -773,12 +773,12 @@
       "t": "ثلاث أو خمس جولات لكل مهمة · Mac · 27 و28 ديسمبر 2026"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "c3c54803c115",
-      "t": "**يحفظ PowerPoint عرضاً تقديمياً طويلاً بصيغة PDF في بضع ثوانٍ، بينما تحتاج نسخة الويب من DeckCraft إلى نحو أربع دقائق.** ويكرر DeckCraft كل شريحة في نحو خُمس الوقت الذي يحتاجه PowerPoint، فيما يفتح PowerPoint العرض أسرع بنحو ثانية. وأصبح تصدير PDF في DeckCraft منذ ذلك الحين أسرع بنحو الضعف."
+      "h": "5b6a263504ba",
+      "t": "**يحفظ PowerPoint العرض التقديمي الطويل بصيغة PDF أسرع بكثير من نسخة الويب من DeckCraft، ويفتح العرض أسرع قليلًا.** ويكرّر DeckCraft كل شريحة أسرع بكثير. وقد أصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "4b5740128a43",
-      "t": "**كان PowerPoint أول من أنشأ ملف PDF لعرض من 465 شريحة.** استغرق بضع ثوانٍ، وOpen Slide نحو تسع، وإصدار الويب من DeckCraft قرابة أربع دقائق. وحفظ DeckCraft ملف PowerPoint قبل PowerPoint بقليل، وفتح PowerPoint العرض أولًا. وأصبح تصدير PDF في DeckCraft منذ ذلك الحين أسرع بنحو الضعف."
+      "h": "0b40a68f8af0",
+      "t": "**أنشأ PowerPoint ملف PDF لعرض تقديمي طويل جدًا في أقصر وقت**، متقدمًا على Open Slide، بينما تأخرت نسخة الويب من DeckCraft كثيرًا. حفظ DeckCraft ملف PowerPoint أسرع قليلًا من PowerPoint، وفتح PowerPoint العرض أولًا. وقد أصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -789,16 +789,16 @@
       "t": "ثلاث جولات للفتح وخمس لكل تصدير · Mac · 27 و28 ديسمبر 2026"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "2ab664384aa4",
-      "t": "**حفظ Google Slides عرضاً تقديمياً طويلاً بصيغة PDF في نحو 20 ثانية، بينما استغرق DeckCraft أقل من دقيقتين.** أما في ملف PowerPoint، فانقلبت النتيجة: حفظ DeckCraft الملف بشكل شبه فوري، بينما استغرق Google Slides نحو ست ثوانٍ."
+      "h": "c5dc81822f63",
+      "t": "**حفظ Google Slides عرضًا تقديميًا طويلًا بصيغة PDF أسرع بكثير من DeckCraft.** أما في ملف PowerPoint فانقلبت الميزة، وحفظ DeckCraft أسرع بكثير."
     },
     "cmp:powerpoint:add[0].method": {
       "h": "e484ecb53467",
       "t": "فتحنا نسخًا جديدة من عرض PowerPoint نفسه المكون من 465 شريحة في Chrome 159. عمل Google Slides عبر الإنترنت، بينما عمل DeckCraft web 0.20.0 محليًا. وتعود أوقات Google Slides إلى 27 ديسمبر 2026 وأوقات DeckCraft إلى 28 ديسمبر، على جهازي Mac mini من الطراز نفسه، لكل منهما شريحة M4 وذاكرة 16 GB.\n\nعمل كلا التطبيقين في 27 ديسمبر، لكن DeckCraft عمل بالإصدار الذي ينشره مطوّروه. يثبّت Get نسخة Agent-Native الخاصة، التي تنشئ ملفات PDF في نحو نصف الوقت، لذا قسنا وقتها بدلًا من ذلك. ولمقارنة جهازي Mac، شغّلنا أولًا إصدار المطوّرين مرة واحدة على الجهاز الثاني. وقد أنشأ ملف PDF في 195.9 ثانية، مقابل 196.7 على جهاز Mac الأول، وكانت المهمتان الأخريان متقاربتين أيضًا.\n\nحوّل Google الملف قبل التوقيت وفقد 310 أرقام شرائح. استبدل DeckCraft الخطوط بأخرى. وفي الصفحات التي قارنّاها، بدت الصور في ملفي PDF من DeckCraft متطابقة عند التكبير بنسبة 200%. ويستخدم إصدار Get خطًا أكثر سُمكًا، لذا تلتف بعض التسميات إلى سطر إضافي. توقفنا عندما ظهرت الشريحة الأخيرة وشعارها مع تحديد صورتها المصغّرة. وفي عمليات التصدير، قسنا حتى اكتمال التنزيل، واحتوى كل ملف مُحتسب على 465 صفحة أو شريحة. أعدنا محاولة ملف PDF نائب من Google في الجولة الأولى. أجرينا ثلاث جولات وأضفنا جولتين لكلا التصديرين لأن أوقات Google تباينت بأكثر من 15%. شمل تنزيل PowerPoint من Google الانتظار على الشبكة وتراوح من 5.1 إلى 9.1 ثانية. كان النطاق مقسومًا على الوسيط 65.4% لذلك التنزيل و23.3% لملف PDF من Google. أما في DeckCraft فكان 12.2% لملف PowerPoint وأقل من 1% لملف PDF."
     },
     "cmp:powerpoint:add[1].summary": {
-      "h": "1769609c7c2f",
-      "t": "**كرر DeckCraft ‏31 شريحة في حوالي ثلث وقت PowerPoint.** وحفظ PowerPoint الملف في نصف الوقت. وفتحه كلاهما في حوالي ثلاث ثوان."
+      "h": "653b3845f2df",
+      "t": "**كرّر DeckCraft الشرائح أسرع بكثير من PowerPoint.** حفظ PowerPoint الملف أسرع. وفتحه الاثنان بسرعة متقاربة تقريبًا."
     },
     "cmp:powerpoint:add[1].scope": {
       "h": "e19b1e3b3fb1",
@@ -813,8 +813,8 @@
       "t": "فتح عرض من 31 شريحة وتكراره وحفظه في تطبيق DeckCraft لنظام Mac"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "4b5740128a43",
-      "t": "**كان PowerPoint أول من أنشأ ملف PDF لعرض من 465 شريحة.** استغرق بضع ثوانٍ، وOpen Slide نحو تسع، وإصدار الويب من DeckCraft قرابة أربع دقائق. وحفظ DeckCraft ملف PowerPoint قبل PowerPoint بقليل، وفتح PowerPoint العرض أولًا. وأصبح تصدير PDF في DeckCraft منذ ذلك الحين أسرع بنحو الضعف."
+      "h": "0b40a68f8af0",
+      "t": "**أنشأ PowerPoint ملف PDF لعرض تقديمي طويل جدًا في أقصر وقت**، متقدمًا على Open Slide، بينما تأخرت نسخة الويب من DeckCraft كثيرًا. حفظ DeckCraft ملف PowerPoint أسرع قليلًا من PowerPoint، وفتح PowerPoint العرض أولًا. وقد أصبح تصدير PDF في DeckCraft أسرع منذ ذلك الحين."
     },
     "orig:powerpoint:perf.scope": {
       "h": "89bc25f3d5f9",
@@ -853,8 +853,8 @@
       "t": "ثلاث جولات لكل مهمة · Mac · 28 ديسمبر 2026"
     },
     "cmp:powerpoint:add[3].summary": {
-      "h": "c326cff2fdfa",
-      "t": "**أنشأ LibreOffice Impress ملف PDF لعرض طويل جدًا أسرع بأكثر من ثلاث مرات من DeckCraft.** احتاج Open Slide إلى نحو ربع وقت Impress فقط. فتح Impress و DeckCraft العرض بالسرعة نفسها تقريبًا، وكان DeckCraft الأسرع في حفظ نسخة PowerPoint. لم يُقَس وقت PowerPoint في هذا الاختبار، لذلك لا تقارن درجة Impress بدرجة PowerPoint."
+      "h": "7fe5ce14edb3",
+      "t": "**أنشأ LibreOffice Impress ملف PDF لعرض تقديمي طويل جدًا أسرع بكثير من DeckCraft**، وكان Open Slide أسرع منه أيضًا. فتح Impress وDeckCraft العرض بسرعة متقاربة تقريبًا، وكان DeckCraft الأسرع في حفظ نسخة PowerPoint. لم يُقَس زمن PowerPoint في هذا الاختبار، لذلك لا تقارن درجة Impress بدرجة PowerPoint."
     },
     "cmp:powerpoint:add[3].method": {
       "h": "bcd1f3e23bcf",

@@ -17,8 +17,8 @@
       "t": "Microsoft Word vereint **Seitenlayout, nachverfolgte Änderungen und gemeinsames Bearbeiten in Echtzeit in einem Dokument**."
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -135,42 +135,6 @@
     "alt:word:app:wordcraft.slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "Die Vorlage „Open Studio Handbook“ in WordCraft 0.21.0. Wenn Sie auf die Überschrift „Why share a studio?“ klicken und „Center align“ wählen, wird sie auf der Seite zentriert. Mit einem Klick auf „Left align“ rückt sie wieder an den linken Rand. Ein letzter Klick setzt den Cursor zurück in den Titel."
-    },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein ausgedachtes vierzeiliges Memo mit einer Harbor-Checkliste in WordCraft 0.21.0. Wenn Sie die drei Checklisten-Zeilen auswählen und auf „Bullets“ klicken, werden sie zu einer eingerückten Aufzählung. Ein erneuter Klick auf „Bullets“ stellt die einfachen Zeilen wieder her."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Ein ausgedachtes vierzeiliges Memo mit einer Harbor-Checkliste in WordCraft 0.21.0. Wenn Sie die drei Checklisten-Zeilen auswählen und auf „Bullets“ klicken, werden sie zu einer eingerückten Aufzählung. Ein erneuter Klick auf „Bullets“ stellt die einfachen Zeilen wieder her."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Ein Fotografievertrag mit nachverfolgten Änderungen und Kommentaren in WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Eine wissenschaftliche Arbeit mit Gleichungen in WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
     },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
@@ -665,12 +629,12 @@
       "t": "Kostenlose Alternativen zu Microsoft Word im Vergleich"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word für Mac prüft Rechtschreibung und Grammatik in einem Artikel über Kaffee"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word im Dunkelmodus mit Notizen eines Gemeinschaftsgartens und einer Tabelle mit Frühlingsaufgaben, Teams und Fristen."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -1145,8 +1109,8 @@
       "t": "Bearbeiten eines 2,400-seitigen Word-Dokuments"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**LibreOffice Writer brauchte 2.74 Sekunden, um das Dokument zu öffnen und die letzte Zeile zu bearbeiten. GenOffice Docs brauchte 34.92 Sekunden.** In GenOffice erschien der Text früher, aber wir brauchten die letzte Seite. Etwa 33 Sekunden entfielen auf das Warten, bis alle 2,400 Seiten geladen waren. Kürzere Dokumente können sich anders anfühlen.\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Im dargestellten Word-Test haben wir unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten nicht zwischen den Tests vergleichbar."
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer hat das lange Dokument geöffnet und uns erlaubt, seine letzte Zeile deutlich früher zu bearbeiten als GenOffice Docs.** Der Text erschien in GenOffice früher, aber wir brauchten die letzte Seite, und dort wird zuerst das ganze Dokument geladen. Kürzere Dokumente können sich anders anfühlen.\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Wir haben im illustrierten Word-Test unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten zwischen den Tests nicht vergleichbar."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "für kostenlose Live-Bearbeitung im Browser; nicht Open Source"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Ein Fotografievertrag mit nachverfolgten Änderungen und Kommentaren in WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Eine wissenschaftliche Arbeit mit Gleichungen in WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "Einen Satz in eine ausgedachte Dienstleistungsvereinbarung in WordCraft eingeben."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "Das Papierformat in einem ausgedachten saisonalen Modelldokument in WordCraft von Letter auf A4 und wieder zurück ändern."
     }
   }
 }

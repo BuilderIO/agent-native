@@ -421,8 +421,8 @@
       "t": "Ableton과 Live는 Ableton AG의 상표이며, Ableton AG는 이 가이드와 관련이 없습니다."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**음표가 매우 빽빽한 곡에서도 Helio와 Ableton Live는 계속 빨랐습니다.** openDAW는 기다려야 했습니다. 모든 음표를 옮기는 데 약 7초, 오디오 저장에 약 16초가 걸렸습니다. 작은 곡은 더 빠르게 느껴질 수 있지만 측정하지 않았습니다.\n\n이 결과는 openDAW 웹사이트에 대한 것입니다. Get은 다른 에디션을 설치합니다."
+      "h": "ac18dc5b229c",
+      "t": "**음표가 아주 빽빽한 곡에서도 Helio와 Ableton Live는 빠르게 동작했습니다.** openDAW는 모든 음표를 옮기고 오디오를 저장할 때 기다리게 했습니다. 작은 곡은 더 빠르게 느껴질 수 있지만 측정하지는 않았습니다.\n\n이 결과는 openDAW 웹사이트에 해당합니다. Get은 다른 에디션을 설치합니다."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -581,8 +581,8 @@
       "t": "GitHub, 2025"
     },
     "cmp:ableton-live:trial.summary": {
-      "h": "58834fe0eea1",
-      "t": "**음표가 매우 빽빽한 곡에서도 Helio와 Ableton Live는 계속 빨랐습니다.** openDAW는 기다려야 했습니다. 모든 음표를 옮기는 데 약 7초, 오디오 저장에 약 16초가 걸렸습니다. 작은 곡은 더 빠르게 느껴질 수 있지만 측정하지 않았습니다.\n\n이 결과는 openDAW 웹사이트에 대한 것입니다. Get은 다른 에디션을 설치합니다."
+      "h": "ac18dc5b229c",
+      "t": "**음표가 아주 빽빽한 곡에서도 Helio와 Ableton Live는 빠르게 동작했습니다.** openDAW는 모든 음표를 옮기고 오디오를 저장할 때 기다리게 했습니다. 작은 곡은 더 빠르게 느껴질 수 있지만 측정하지는 않았습니다.\n\n이 결과는 openDAW 웹사이트에 해당합니다. Get은 다른 에디션을 설치합니다."
     },
     "cmp:ableton-live:trial.method": {
       "h": "86a37b726cdb",

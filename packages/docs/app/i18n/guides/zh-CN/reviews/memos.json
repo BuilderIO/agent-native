@@ -85,8 +85,8 @@
       "t": "**请选择您信任的服务器。** 即使标记为私密的笔记，服务器运营者也能读取；如果自己运行服务器，则需要管理更新和备份。"
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记。AFFiNE 花了约 18 秒。** Memos 打开它不到一秒，而且粘贴和保存最快。同一项粘贴和保存操作在 AFFiNE 中花了几分钟。Apple Notes 和 Memos 查找单词也更快。笔记较短时，差距可能小得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记，远远领先于 AFFiNE。** Memos 打开它也很快，粘贴和保存最快，而 AFFiNE 在这些操作上耗时要长得多。Apple Notes 和 Memos 查找单词也更快。较短的笔记可能感觉差距小得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes 中选中了 #coast 和 #packing，显示两条匹配笔记：“Friday at the shore”和“Saturday picnic”"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes 打开一篇约 176,000 个单词的笔记用了 0.14 秒。**Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴文本时，Memos 用时最短，在点击 Save 前用了 0.40 秒；Apple Notes 用了 1.17 秒，AFFiNE 用了 4 分钟 51 秒。在 Memos 中使用 Chrome 搜索查找一个词用了 0.13 秒，Apple Notes 用了 0.19 秒，AFFiNE 用了 1.86 秒。笔记较短时，体验上的差距可能会小得多。"
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes 几乎瞬间打开了一篇很长的笔记，远远领先于 AFFiNE。** Memos 打开它也很快，粘贴和保存最快，而 AFFiNE 在这些操作上耗时要长得多。Apple Notes 和 Memos 查找单词也更快。较短的笔记可能感觉差距小得多。"
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -544,21 +544,13 @@
       "h": "d4b805380569",
       "t": "带有 Tags 侧边栏的 Memos 完整时间线动态中，点击 #garden 会把动态过滤到只剩 Balcony garden 清单这一条笔记，然后再次点击 #garden 恢复全部笔记"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "Memos 动态显示三条虚构笔记，在 Search 中输入 notebook 会过滤到两条匹配笔记并高亮 notebook，然后移除过滤条件恢复全部三条笔记"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "本地回环中的 Memos 26.11.3 有一篇虚构的 Weekend camping pack list 备忘录，从其时间戳打开备忘录详情会在这台自己的服务器上显示 Edit、Write a comment 和 Share 操作，然后 Home 回到时间线"
+      "h": "0148243b8619",
+      "t": "在 Memos 中打开笔记会显示编辑、评论和分享选项。"
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "本地回环中的 Memos 26.11.3 有一篇虚构的 Weekend camping pack list 备忘录，从时间戳打开其详情并展开 Share 会显示 Copy Link、Share as image 和 Manage share links 且不创建链接，然后 Home 回到时间线"
-    },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "用 **Memos** 写快速的个人笔记。若每个人都需要勾选条目，共享清单请放在别处。"
+      "h": "96e9a0f5e94d",
+      "t": "Memos 支持将笔记作为图片或链接分享。"
     },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",

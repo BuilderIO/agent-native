@@ -230,9 +230,8 @@ vectorcraft-flag-fractional-edges-result.webp
 vectorcraft-flag-fractional-edges-result-800.webp
   Recorded in VectorCraft 0.25.3 (MIT or Apache-2.0), Agent-Native web edition, with our Flag fractional edges mod, using a made-up sheet of 18 icons. A smooth wipe compares recorded before and flagged frames.
 
-squoosh-crop-freely.mp4
 squoosh-crop-freely-result.webp
-  Squoosh with Crop freely on a photo. The poster is the finished result from the clip.
+  Squoosh with Crop freely on a photo. The picture shows the finished result.
   Photo by Tingwei Zhang on Unsplash. Cropped.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
@@ -681,12 +680,10 @@ filmcraft-zoom-clicks-result.webp
 filmcraft-zoom-clicks-result-800.webp
   Recorded in FilmCraft 0.21.1 (MIT or Apache-2.0) web edition with Zoom clicks mod, using the built-in Demo Project and three invented CSV click rows; added the pointer overlay.
 
-cadcraft-group-circles.mp4
 cadcraft-group-circles-result.webp
 cadcraft-group-circles-result-800.webp
   Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition with Group circles mod (Total paths command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.
 
-cadcraft-total-paths.mp4
 cadcraft-total-paths-result.webp
 cadcraft-total-paths-result-800.webp
   Recorded in CADCraft 0.21.0 (MIT or Apache-2.0) web edition with Total paths mod (Group circles command also in the Tools menu), using an invented three-circle sample drawing; trimmed static pauses and added the pointer overlay.
@@ -889,7 +886,6 @@ audacity-detect-plosives-result.webp
 audacity-detect-plosives-result-800.webp
   Recorded in Audacity 4.0.2 (GPL-3.0) with the Detect plosives mod, using a synthetic voice recording with three low thumps. We captured it frame by frame and sped it up.
 
-audacity-tame-sibilance.mp4
 audacity-tame-sibilance-result.webp
 audacity-tame-sibilance-result-800.webp
   Recorded in Audacity 4.0.2 (GPL-3.0) with the Tame sibilance mod, using synthetic harmonic voice tones with three harsh sibilant bursts. We captured it frame by frame and sped it up.

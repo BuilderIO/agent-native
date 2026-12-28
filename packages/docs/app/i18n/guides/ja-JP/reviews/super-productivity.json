@@ -49,8 +49,8 @@
       "t": "Super Productivity は、タイマーとデイリープランナーを備えた無料のToDoリストです。作業時間の見積もりを合計できるので、時間単位で仕事を計画する人に向いています。1人で1台のパソコンを使う場合に適しています。1日中スマートフォンからタスクを追加したり、プロジェクトを共有したりするなら、Todoist のほうが便利です。"
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "時間の見積もりを空欄にすると、午後の作業が**Super Productivity**の1日の合計から消えてしまうことがあります。"
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** は、1 日の計画を立て、各タスクにかかった時間を追跡するのに役立ちます。チームメンバーと一緒に作業を計画する場合は、Todoist のほうが適しています。"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -97,20 +97,20 @@
       "t": "Todoist のタスクを Super Productivity に移せますか？"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "公式 Mac アプリでは、インポーターは、Todoist の設定からコピーしたキーを使ってアカウントに接続します。**そのキーはパスワードと同じように扱ってください。**\n\nSuper Productivity では、追加する前に取り込まれる内容を確認できます。"
+      "h": "d5f2fedaa4ae",
+      "t": "Mac アプリで、Settings で **Todoist** を検索し、**Import from Todoist** を選択します。\n\nTodoist で **Settings → Integrations → Developer** を開き、API トークンをコピーします。**パスワードと同じように扱ってください。** Super Productivity に貼り付けて **Load preview** を選択し、インポートするプロジェクトを選択します。"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Super Productivity に取り込まれる Todoist の内容"
+      "h": "a3afd41eb11d",
+      "t": "Mac 版 Super Productivity をダウンロード"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "移行する内容"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**これらの結果は公式 Mac アプリのものです。** Get でインストールしたバージョンでは、Todoist または Microsoft To Do のインポーターを開けませんでした。"
+      "h": "25558a03d72d",
+      "t": "**これらの結果は公式 Mac アプリのものです。** Agent-Native では、Todoist と Microsoft To Do のどちらのインポーターも開きませんでした。"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "Todoist のほうが手軽です。所要時間を見積もらずに締め切りを登録できます。ただし、タスクに所要時間を設定するには Pro が必要です。"
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "見積もり合計約9時間の架空タスク3件を表示する Super Productivity ウェブアプリの Today ビューで、Order supplies を明日に予定すると消えて約7時間の2件が残り、Inbox から今日に予定し直すと約9時間の3件に戻ります"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -433,8 +429,8 @@
       "t": "**Super Productivity は大きなプロジェクトを開くことと再読み込みが Vikunja より明らかに速いです。** プロジェクトが開いてしまえば、検索はどちらも同じくらい速く感じられます。Todoist はプロジェクトを未完了タスク 300 件までに制限するため、これらの計測には含まれていません。"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**プロジェクトの取り込みは Vikunja の方が速く、最初のタスクを開くまでは Todoist の方が速いです。** 250 件を一括完了するのはどちらも 2 秒未満でした。"
+      "h": "435e86bb87fc",
+      "t": "**プロジェクトの読み込みは Vikunja の方が速く、最初のタスクに入るまでは Todoist の方が速いです。** 多数のタスクを完了にする操作は、どちらもほぼ同じ速さでした。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Linux 上の Super Productivity 20.4.0WB ウェブアプリ、2026年12月27日。今日の画面の上部をそのまま切り取っています。オフラインで Settings を開くと切り取りの下に NG0750 エラーが表示されたため、Focus mode と Schedule は表示されません。"
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Super Productivity の Today リストで、Sketch garden layout のライブタイマーを開始すると Working today が 30m の見積もりに対して 1m まで進み、一時停止して Time Spent を 0m にリセットすると元の表示に戻ります"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "架空の Today タスク2件を表示する Super Productivity ウェブアプリ 20.4.0WB で、Settings、Plugins、Integrations が GitHub Issues を含むイシュープロバイダープラグインを一覧表示し（接続なし）、Today で元のリストに戻ります"
@@ -512,9 +504,9 @@
       "h": "35e2c7a24f86",
       "t": "スマートフォンのスクリーンショット"
     },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "スマホとの同期には開発元から**Super Productivity**を入手してください。Agent-Native版はタスクを一台のコンピュータに留めます。"
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity に今日のタスクが 3 件、残りの作業時間が約 9 時間と表示されています。"
     }
   }
 }

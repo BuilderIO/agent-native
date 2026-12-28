@@ -57,8 +57,8 @@
       "t": "ComfyUIなら、画像を作る手順を保存して無料で再利用できます。Midjourneyなら文章を入力するだけで始められますが、手間をかけて設定する価値はあるでしょうか？"
     },
     "rev:comfyui:v.intro": {
-      "h": "e8e88d0e6b98",
-      "t": "同じスタイルでもう一枚必要ですか？**ComfyUI** は元のPNGの中にワークフローを保存できます。"
+      "h": "4df958442483",
+      "t": "**ComfyUI** を使えば、一連の画像編集手順を保存して新しい画像で再利用できます。アイデアを試したいだけなら、Midjourney のほうが設定の手間が少なくなります。"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -529,12 +529,12 @@
       "t": "上記のワークフローでは、SD 1.5インペインティングをお使いのコンピューターで使用します。置換の形状をより細かく制御するには、コントロールモデルが輪郭やポーズに従うことができます。その追加のステップはまだ試していません。"
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "ComfyUI の空白キャンバスに保存済みワークフロー PNG をドロップすると、4つの接続されたノード（Load Image、Upscale Image、Sharpen Image、Preview Image）が設定とともに復元されプレビューは空のままとなり、ワークフローをクリアすると空白キャンバスに戻ります"
+      "h": "c53bbd0591a6",
+      "t": "接続された4つのノードがComfyUIキャンバスに表示され、その後キャンバスがクリアされる。"
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "CPU ループバック上の ComfyUI 0.50.0 フロントエンド 1.62.4 で合成庭園画像ワークフローを表示し、中央の Upscale Image ボックスを512から1024にスクラブして右へドラッグして戻してもリンクは接続されたままで、512 を入力し直すと元のワークフローに戻ります"
+      "h": "5f9785cc6a28",
+      "t": "ComfyUI で Upscale Image ノードを移動しても接続は保持されます。"
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",
@@ -551,10 +551,6 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
-    },
-    "rev:comfyui:quickTake": {
-      "h": "dd6cf978e088",
-      "t": "ローカルモデルで繰り返せる作業には **ComfyUI** を選んでください。プロンプトからアイデアを試すならMidjourneyの方が簡単です。"
     }
   }
 }

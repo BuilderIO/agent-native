@@ -105,8 +105,8 @@
       "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
     },
     "rev:texturecraft:perf": {
-      "h": "5af73ca64382",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter** auf einem Mac, auf dem Painter über den Prozessor bäckt. Painter exportierte die Texturen in etwa der halben Zeit.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von TextureCraft, Version 0.7.4. Get öffnet die Web-Version 0.7.3, die noch keine Geschwindigkeitsnote hat."
+      "h": "40e07e95b080",
+      "t": "Diese Note gilt für die Web-Version von TextureCraft, die über „Get“ installiert wird. Sie war auf demselben Mac deutlich langsamer als die Mac-App des Entwicklers. Für anspruchsvolle Aufgaben empfiehlt sich die Mac-App des Entwicklers. Diese haben wir gegen Substance Painter gemessen."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -441,8 +441,8 @@
       "t": "Eine grüne Malmaschine mit Farbtöpfen in Substance 3D Painter, Materialien links und Ebenen rechts"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit.\n\nDie Geschwindigkeitsnote gilt für die Mac-App von TextureCraft, Version 0.7.4. Get öffnet die Web-Version 0.7.3, die noch keine Geschwindigkeitsnote hat."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft hat ein Projekt angelegt und seine Maps schneller gebacken als Substance 3D Painter** auf einem Mac, wo Painter über den Prozessor backt. Painter hat die Texturen deutlich schneller exportiert.\n\nDas B neben Painter gilt für die Mac-App von TextureCraft. Mit „Get“ wird die langsamere Web-Version installiert, die gegen die Mac-App ein D erhielt."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "In TextureCraft listet Budget maps, wie viel Speicher die Texturkarten einer Vase aus Ziegelstein und ihres Ständers benötigen. Die Wahl komprimierter Formate ohne Mip-Ebenen senkt die Gesamtmenge von 29.33 MB auf 7 MB. Dann schließt sich das Fenster."
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "Bei einem neuen Projekt in **TextureCraft** kannst du auf der flachen Textur malen und jeden Strich am Modell sehen."
     }
   }
 }

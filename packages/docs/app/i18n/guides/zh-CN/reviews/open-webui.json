@@ -105,8 +105,8 @@
       "t": "我们核对了这些应用提供的功能。回答质量取决于你选择的模型。"
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "活动图统计代码变更次数。开发评分统计应用发布带日期版本的月份数。"
+      "h": "d1a5366dce5b",
+      "t": "活动图统计代码变更次数。"
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "隔离的 Open WebUI 0.14.3 Admin Settings Web Search 页面中，开启 Enable Web Search 会显示 Web Search Confirmation 开关、关闭的 Web Search Engine 选择器、Search Limits 和 Domain Filter List，再次关闭后隐藏，且不输入 API 密钥、不选择引擎、不运行搜索"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "本地聊天请选择 **Open WebUI**。完整版本提供文档搜索，而安装版本则将其省略。"
     }
   }
 }

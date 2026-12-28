@@ -557,8 +557,8 @@
       "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
     },
     "orig:superhuman:perf.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman war beim Lesen neuer Mails schneller. Sowohl der Posteingang als auch eine einzelne Nachricht öffneten sich in unter einer Sekunde. Agent-Native Mail war beim Finden alter Mails schneller und beendete sieben Suchen in weniger als einem Drittel der Zeit."
+      "h": "f21b9b208a40",
+      "t": "Superhuman öffnete den Posteingang und einzelne Nachrichten schneller. Wenn beide Apps bereits geöffnet waren, fand Agent-Native Mail alte Nachrichten schneller."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -569,8 +569,8 @@
       "t": "Wir öffneten dasselbe Postfach in Chrome 159 auf einem M4 Mac, mit der offiziellen Erweiterung von Superhuman und der gehosteten Version von Agent-Native Mail. Wir wechselten ab, welche App zuerst an der Reihe war. Von einem Link in einem neuen, angemeldeten Tab warteten wir, bis wir zehn Zeilen im Posteingang lesen konnten oder Betreff und erste Zeile einer Nachricht. Für sieben verschiedene Betreffsuchen addierten wir die Wartezeiten vom Drücken der Eingabetaste bis zum Erscheinen der passenden Zeile, ohne Tippen und Pausen."
     },
     "orig:superhuman:perf.limits": {
-      "h": "8c909c28e4e9",
-      "t": "Die Zeiten umfassen Netzwerk- und Serververzögerungen. Chrome könnte zwischengespeicherte Daten wiederverwendet haben. Die Posteingangszeiten von Mail schwankten um 22%, daher fügten wir für beide Apps zwei weitere Runden hinzu. Mail erreichte 50.53, knapp über den 50, die für ein C nötig sind. Das Weglassen jeweils einer Runde ergab für Mail 50.6 bis 50.9 und für Superhuman 85.3 bis 86.0. Keine der beiden Noten änderte sich."
+      "h": "6f8561157c99",
+      "t": "Die Zeiten umfassen Netzwerk- und Serververzögerungen. Chrome könnte zwischengespeicherte Daten wiederverwendet haben. Die Posteingangszeiten von Mail schwankten um 22%, daher fügten wir für beide Apps zwei weitere Runden hinzu. Mail erreichte 50.53, knapp über den 50, die für ein C nötig sind. Das Weglassen jeweils einer Runde ergab für Mail 50.6 bis 50.9 und für Superhuman 85.3 bis 86.0. Keine der beiden Noten änderte sich. Unsere Gmail-Seite verwendet einen separaten Test, vergleichen Sie daher keine Zeiten oder Noten zwischen den beiden Seiten. Dort startete jede Suche über einen Link in einem neuen Tab, sodass die Zeit das Laden der App beinhaltet. Hier waren beide Apps bereits geöffnet. Beide Tests maßen den Posteingang über einen Link in einem neuen Tab, jedoch in separaten Sitzungen. Mail brauchte hier 2.53 Sekunden und dort 1.52 Sekunden, und wir wissen nicht, warum."
     },
     "orig:superhuman:perf.evidence": {
       "h": "376ee62811ea",
@@ -581,8 +581,8 @@
       "t": "Fünf Runden für den Posteingang und drei für jede andere Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "af0cc9dc2748",
-      "t": "Superhuman war beim Lesen neuer Mails schneller. Sowohl der Posteingang als auch eine einzelne Nachricht öffneten sich in unter einer Sekunde. Agent-Native Mail war beim Finden alter Mails schneller und beendete sieben Suchen in weniger als einem Drittel der Zeit."
+      "h": "f21b9b208a40",
+      "t": "Superhuman öffnete den Posteingang und einzelne Nachrichten schneller. Wenn beide Apps bereits geöffnet waren, fand Agent-Native Mail alte Nachrichten schneller."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",
@@ -593,8 +593,8 @@
       "t": "Superhuman öffnete den Posteingang und eine Nachricht schneller als Agent-Native Mail."
     },
     "cmp:superhuman:trial.gn[Agent-Native Mail]": {
-      "h": "267f5b8057eb",
-      "t": "Mails Vorteil war die Suche. Sein C war nahe an einem D, aber das Weglassen einer beliebigen Runde hielt es bei C."
+      "h": "a5b1ee059a46",
+      "t": "Diese Note vergleicht Mail nur mit Superhuman. Mails Vorteil war die Suche. Sein C war nahe an einem D, aber das Weglassen einer beliebigen Runde hielt es bei C."
     }
   }
 }

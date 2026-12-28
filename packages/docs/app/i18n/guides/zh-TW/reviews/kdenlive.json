@@ -77,8 +77,8 @@
       "t": "**它不適合多人共用專案。** Kdenlive 無法開啟我們的 Premiere Pro 專案，而我們在兩者之間轉移的時間軸，沒有一個能完整保留。Kdenlive 自己的時間軸在其他剪輯軟體中也可能遺失標題和色彩。"
     },
     "rev:kdenlive:v.bad[2]": {
-      "h": "7e6126a15a3c",
-      "t": "**自動字幕與去背需要額外設定。**兩者都使用 Python 3。字幕需下載語音模型，去背需下載物件偵測模型。"
+      "h": "691e43d0dfcd",
+      "t": "**自動字幕需要外掛程式和語音模型。**在 Mac 上使用 Kdenlive 安裝的套件時，Object Mask 當機了。"
     },
     "rev:kdenlive:win.alt": {
       "h": "e4c5037343b6",
@@ -117,8 +117,8 @@
       "t": "功能表中的大多數項目來自 Kdenlive 26.12 使用手冊，以及 Adobe 或 Frame.io 的網頁，每項都附有來源連結。我們沒有長時間使用 Kdenlive 剪輯。我們在 Mac 上開啟過完成的短片、移動過個別剪輯，也看過色輪、示波器、字幕軌和完成的時間軸。"
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "b96f72669e0e",
-      "t": "在 Mac 上的 Kdenlive 26.12.0 中，即使將寬度設為 640 像素，Automatic (VideoToolBox) 仍把代理維持在 4K。切換至 x264 後我們取得了 640 × 360 的副本。我們將它放上時間軸，並在關閉 Use Proxy Clips 的情況下匯出。4K 匯出保留了原片中在代理裡消失的細條紋。\n\n我們在 Mac 上的 Kdenlive 26.12.0 中開啟了 Object Mask。模型安裝程式停在「opencv-python required」，重試也未能完成安裝。我們沒有試過語音字幕。為了檢查備份，我們先儲存包含一個片段的專案，在另一條軌道加入第二個片段後再儲存一次。備份檔與第一次儲存逐位元組一致，開啟它時磁碟上的第二個檔案保持不變。在另一個六秒的獨立專案中，我們使用 Multicam Tool 在播放期間點擊切換兩個機位。我們檢查了已儲存時間軸中的切點，並比對了匯出的 1280 × 720 MP4 影格。我們沒有測試數字鍵或自動對齊。我們以公開影片片段規劃了 20 條不同的時間軸，並以腳本建立。"
+      "h": "270f8cf7d0f7",
+      "t": "在 Mac 上的 Kdenlive 26.12.0 中，即使將寬度設為 640 像素，Automatic (VideoToolBox) 仍把代理維持在 4K。切換至 x264 後我們取得了 640 × 360 的副本。我們將它放上時間軸，並在關閉 Use Proxy Clips 的情況下匯出。4K 匯出保留了原片中在代理裡消失的細條紋。\n\n我們在 Mac 上的 Kdenlive 26.12.0 中開啟了 Object Mask。模型安裝程式停在「opencv-python required」，重試也未能完成安裝。在全新的設定檔中，模型下載也失敗了。在我們手動新增模型後，建立遮罩時發生當機，直到我們在終端機中安裝了較舊的套件。\n\n字幕方面，我們安裝了帶有 VOSK 的 Speech to Text 外掛程式，並在應用程式內下載失敗後從 ZIP 檔案新增了小型英文模型。在合成語音中，匯出的 MP4 將「sailings」顯示為「sailing」，將「kiosk」顯示為「key as」。有一段短片段直到我們在結尾加上靜音後才產生字幕。\n\n在帶有模擬晃動的片段上，經過防手震處理後，影格之間的移動量從 16.1 像素降至 0.4 像素。我們沒有測試手持拍攝素材。\n\n為了檢查備份，我們先儲存包含一個片段的專案，在另一條軌道加入第二個片段後再儲存一次。備份檔與第一次儲存逐位元組一致，開啟它時磁碟上的第二個檔案保持不變。在另一個六秒的獨立專案中，我們使用 Multicam Tool 在播放期間點擊切換兩個機位。我們檢查了已儲存時間軸中的切點，並比對了匯出的 1280 × 720 MP4 影格。我們沒有測試數字鍵或自動對齊。我們以公開影片片段規劃了 20 條不同的時間軸，並以腳本建立。"
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -273,8 +273,8 @@
       "t": "聆聽影片並在您的電腦上撰寫字幕"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[2]": {
-      "h": "91cdd6e03926",
-      "t": "，不過這部分我們沒有測試過。"
+      "h": "85e633f41dbf",
+      "t": "在您自己的電腦上。我們在匯出的 MP4 中看到了字幕。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
       "h": "bd99d039d245",
@@ -285,8 +285,8 @@
       "t": "**您可以看到每段字幕如何對齊影片。**選取一段字幕後，文字和時間會在時間軸旁開啟，方便您修改。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "9d15d9abf919",
-      "t": "**請先設定 Python 3 並下載語音模型。** Premiere Pro 也能轉錄語音，不過你需要校正一些用字。"
+      "h": "5f609b3ad477",
+      "t": "**請先安裝 Speech to Text 外掛程式與語音模型。**我們必須從 ZIP 檔案新增該模型。匯出前請先檢查文字。"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -381,16 +381,16 @@
       "t": "Kdenlive 不用綠幕也能去除人物背景嗎？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "4ff448e68dc6",
-      "t": "**理論上可以，使用名為 Object Mask 的工具。**我們無法在 Mac 上完成設定。它的設計目的是讓您點選人物或在人物周圍畫框。"
+      "h": "38dafea11c4d",
+      "t": "**標準 Mac 設定在我們的測試中失敗了。**當我們嘗試進行去背時，Object Mask 當機了。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
-      "h": "370694f2b441",
-      "t": "在建立遮罩前，您可以補上漏選的部分或排除多餘的部分。如果您確實有綠幕，也有專門的工具可以使用。"
+      "h": "07ff69a3985d",
+      "t": "我們只有在終端機中安裝了較舊的套件後才成功取得遮罩。我們沒有測試移動中的人物。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "7e5ae47c7882",
-      "t": "**請先安裝 Python 3 與物件偵測模型。**我們在 Mac 上未能完成 Object Mask 的設定，因此尚未看到完成的去背結果。"
+      "h": "d4d9fb158f12",
+      "t": "**如果您有綠幕，請改用 Chroma Key。**替換後的背景出現在我們匯出的 MP4 中。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -485,16 +485,16 @@
       "t": "Kdenlive 允許您將一個序列當成片段放進另一個序列。"
     },
     "rev:kdenlive:note:captions": {
-      "h": "6556eb2519cd",
-      "t": "Premiere Pro 可以轉錄語音，但需要修正一些內容。Kdenlive 則需要先設定 Python 3 和語音模型。"
+      "h": "1bcf13f31d37",
+      "t": "Premiere Pro 可以轉錄語音，但需要修正一些內容。在我們安裝了 Speech to Text 外掛程式並從 ZIP 檔案新增 VOSK 模型後，Kdenlive 在 Mac 上成功匯出字幕。"
     },
     "rev:kdenlive:note:steady": {
-      "h": "6b47343cc7f6",
-      "t": "Kdenlive 有 Stabilize 指令。我們沒有用晃動畫面測試過。"
+      "h": "02fe1e2d2a5f",
+      "t": "Kdenlive 透過裁切和放大減少了模擬的相機晃動。"
     },
     "rev:kdenlive:note:cutout": {
-      "h": "eaefb456b573",
-      "t": "Premiere Pro 可以在單一影格中描出人物輪廓。我們沒有測試追蹤功能。Kdenlive 的 Object Mask 需要 Python 3 與物件偵測模型。"
+      "h": "3afae1157f1e",
+      "t": "Premiere Pro 可以在單一影格中描出人物輪廓。我們沒有測試追蹤功能。Kdenlive 的 Object Mask 在 Mac 上當機，直到我們在終端機中安裝了較舊的套件。我們沒有測試移動中的人物。"
     },
     "rev:kdenlive:note:mixer": {
       "h": "194c5cdc06db",
@@ -643,10 +643,6 @@
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.clip.alt": {
       "h": "5273dbd57281",
       "t": "在 Kdenlive 的 Lift/Gamma/Gain 效果中，拖動 Gamma 色輪會將合成預覽片段推向暖品紅色，隨後平滑地恢復中性"
-    },
-    "rev:kdenlive:quickTake": {
-      "h": "e15c5a663f67",
-      "t": "試試 **Kdenlive** 來剪你自己編輯的影片。給自動字幕預留額外的設定時間。"
     }
   }
 }

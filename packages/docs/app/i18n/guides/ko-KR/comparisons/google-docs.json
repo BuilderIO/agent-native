@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 고르면 제목이 페이지 중앙에 오고, Left align을 클릭하면 왼쪽 여백으로 돌아와요. 마지막 클릭으로 커서를 제목에 다시 둬요."
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0의 만든 4줄 Harbor 체크리스트 메모. 체크리스트 줄 3개를 선택하고 Bullets를 클릭하면 들여쓴 글머리 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 돌아와요."
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0의 만든 4줄 Harbor 체크리스트 메모. 체크리스트 줄 3개를 선택하고 Bullets를 클릭하면 들여쓴 글머리 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 돌아와요."
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraft에서 변경 추적과 댓글이 있는 사진 계약서"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraft에서 수식이 있는 연구 논문"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraft에서 넓은 성운 사진이 있는 뉴스레터"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft는 번호가 매겨진 그림, 각주, 참고 문헌이 필요한 보고서에 적합합니다. Get을 선택하면 웹 편집기가 설치됩니다. 여기서는 Word 파일을 저장할 수 있었지만 PDF로 내보낼 수는 없었습니다."
@@ -1061,8 +1041,8 @@
       "t": "116,000단어 Word 파일 편집하고 저장하기"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 단어를 3,599번 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트 한 줄이 Command-V로 정상적으로 붙여넣어졌습니다."
+      "h": "208f3442d3c6",
+      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 긴 문서 전체에서 단어를 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트와 서식이 있는 텍스트 모두 Command-V로 정상적으로 붙여넣어졌습니다."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1081,8 +1061,8 @@
       "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer는 한 단어를 3,599번 바꾸는 데 0.2초도 걸리지 않았습니다.** GenOffice Docs는 약 3초, ONLYOFFICE는 12초, Google Docs는 14초가 걸렸습니다. 실행 취소는 데스크톱 앱 세 개에서 2~3초, Google Docs에서 약 7초였습니다."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer는 긴 문서에서 단어를 바꾸는 작업을 GenOffice Docs, ONLYOFFICE, Google Docs보다 훨씬 빨리 끝냈습니다.** 세 데스크톱 앱은 모두 실행 취소도 Google Docs보다 빨랐습니다."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
@@ -1091,6 +1071,22 @@
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "함께 편집하는 오픈 소스 종단간 암호화 문서용, 무료 공개 서버 이용 가능"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraft에서 변경 추적과 댓글이 있는 사진 계약서"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraft에서 수식이 있는 연구 논문"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraft에서 넓은 성운 사진이 있는 뉴스레터"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**Mac에서 WordCraft와 LibreOffice Writer는 긴 문서 전체에서 단어를 바꾸고, 실행 취소하고, Word 파일을 저장하는 일을 Google Docs보다 빨리 끝냈습니다.** 바꾸기와 저장은 LibreOffice Writer가, 실행 취소는 WordCraft가 가장 빨랐습니다. 제작사가 배포하는 WordCraft 웹 버전에서는 텍스트가 나타나지 않아 붙여넣기는 제외했습니다. Get으로 설치되는 버전에서는 일반 텍스트와 서식이 있는 텍스트 모두 Command-V로 정상적으로 붙여넣어졌습니다."
     }
   }
 }

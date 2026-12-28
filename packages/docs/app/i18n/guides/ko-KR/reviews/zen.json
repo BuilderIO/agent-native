@@ -97,8 +97,8 @@
       "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
     },
     "rev:zen:perf": {
-      "h": "80b89a621d60",
-      "t": "**Zen은 세 작업 모두에서 Chrome과 Brave보다 먼저 끝냈습니다.** 가장 큰 차이는 썸네일을 그리는 속도였습니다."
+      "h": "84afbc615f21",
+      "t": "**Zen은 Chrome과 Brave보다 썸네일을 더 빠르게 그렸습니다.** macOS의 까다로운 로컬 페이지 세 개에서 나타난 가장 큰 차이점이었습니다. Zen은 긴 설명서를 열고 대형 표를 정렬하는 작업도 더 빠르게 처리했습니다."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -253,12 +253,12 @@
       "t": "Netflix를 재생할 수 있나요?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**Mac의 Zen 1.28b에서 보호된 테스트 영상이 재생됐습니다.** Netflix 자체는 써 보지 않았습니다."
+      "h": "14adc444c6c9",
+      "t": "**전환하기 전에 Netflix를 확인하세요.** Zen에서 보호된 영상을 재생할 수 있었지만, Netflix 자체는 사용해 보지 않았습니다."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "Netflix가 사용하는 복사 방지 기술인 Widevine을 쓰는 공개 영상 두 개가 Mac의 1.28b에서 재생됐습니다. 하나는 5분 앞으로 건너뛸 수 있었고 다른 하나는 1080p로 재생됐습니다. Zen은 1.27.1b에서는 보호된 영상이 재생되지 않았다고 했습니다."
+      "h": "5e31e582e702",
+      "t": "두 샘플 영상 모두 Netflix가 사용하는 것과 동일한 복사 방지 기술인 Widevine을 사용했습니다. 하나는 1080p로 재생되었습니다."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -281,8 +281,8 @@
       "t": "웹 주소의 일부와 일치하는 링크가 열릴 공간을 직접 고릅니다."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "Mac의 Zen 1.28b에서는 페이지에서 조건에 맞는 링크를 클릭하자 선택한 스페이스로 전환되었습니다. 같은 링크를 Zen 바깥에서 열면 그 스페이스의 백그라운드에 탭이 열렸습니다. 조건에 맞지 않는 외부 링크는 별도의 작은 창으로 열렸습니다."
+      "h": "38fc6c50e765",
+      "t": "Zen에서 조건에 맞는 링크를 클릭하면 스페이스가 전환됩니다. 다른 앱에서 연 링크는 지정된 스페이스의 백그라운드에서 열립니다. 조건에 맞지 않는 외부 링크는 별도의 작은 창으로 열렸습니다."
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -381,8 +381,8 @@
       "t": "**하루를 정리하는 방식.**"
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "e8604d542931",
-      "t": "**속도와 넉넉한 메모리.** 한 사용자는 Zen이 가끔 메모리를 전부 차지한다고 해요. 또 다른 사용자는 너무 느려서 예전 브라우저로 돌아갔어요."
+      "h": "abf9fb45d7a7",
+      "t": "**높은 메모리 사용량과 속도 저하.** 한 사용자는 Zen이 가끔 메모리를 전부 차지한다고 말했습니다. 또 다른 사용자는 Zen이 느리게 느껴져 이전 브라우저로 돌아갔습니다."
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -465,16 +465,16 @@
       "t": "Zen에서는 이 기능을 Glance라고 불러요."
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "Mac의 Zen 1.28b에서 조건에 맞는 링크를 클릭하자 선택한 스페이스로 전환되었습니다."
+      "h": "7246746a3214",
+      "t": "규칙에 일치하는 링크를 클릭하면 Zen이 선택한 스페이스로 전환됩니다."
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen에서는 Boosts라고도 불러요."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "Mac의 Zen 1.28b에서 보호된 테스트 영상이 재생됐습니다. Netflix 자체는 써 보지 않았습니다. Zen은 1.27.1b에서는 보호된 영상이 재생되지 않았다고 했습니다."
+      "h": "5c7ccbbdf3d9",
+      "t": "전환하기 전에 스트리밍 서비스를 사용해 보세요. Mac의 Zen에서 보호된 영상이 재생되었지만, Netflix는 확인하지 않았습니다."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",
@@ -505,8 +505,8 @@
       "t": "**Zen은 Chrome과 Brave보다 3배 넘게 빠르게 썸네일 페이지를 그렸습니다.** 긴 설명서와 큰 표도 가장 먼저 표시했습니다. 등급은 달랐지만 세 항목 모두 Chrome과 Brave의 결과는 비슷했습니다."
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Mac mini 한 대에서 세 가지 작업을 각각 세 차례 실행했습니다."
+      "h": "566b0b4dc2e0",
+      "t": "Mac mini 한 대에 저장된 까다로운 세 페이지에서 각각 3회씩 진행했습니다. 이 등급은 웹사이트가 얼마나 빨리 로드되는지는 측정하지 않습니다."
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -625,20 +625,12 @@
       "t": "NASA/Bill Anders"
     },
     "rev:zen:slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
+      "h": "075fedb677a3",
+      "t": "Zen Browser에서 National Park Service의 옐로스톤 가이드를 스크롤하는 모습."
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen은 가로수에 관한 기사를 기온 차트까지 아래로 스크롤한 뒤 다시 위쪽으로 돌아갑니다."
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "루프백으로 제공되는 가상의 로컬 Studio schedule 및 Session notes 샘플 페이지가 있는 Mac용 Zen Browser 1.27.1b에서 notes 탭을 마우스 오른쪽 버튼으로 클릭해 Add Split View를 선택하면 기본 Zen 분할 보기에서 Session notes가 왼쪽, Studio schedule이 오른쪽에 나타나고, notes 창을 닫고 notes 탭을 다시 열면 단일 페이지로 복원됩니다"
-    },
-    "rev:zen:quickTake": {
-      "h": "c0bbb160bf00",
-      "t": "프로젝트마다 별도 공간이 필요하다면 **Zen**을 선택하세요. 탭은 옆에 고정돼 있어 위로 옮길 수 없습니다."
+      "h": "075fedb677a3",
+      "t": "Zen Browser에서 National Park Service의 옐로스톤 가이드를 스크롤하는 모습."
     }
   }
 }

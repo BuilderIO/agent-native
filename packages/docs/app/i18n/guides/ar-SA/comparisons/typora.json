@@ -121,8 +121,8 @@
       "t": "MarkText في مظهر داكن مع عنوان وجدول وكتلة شفرة ومعادلة على صفحة واحدة"
     },
     "alt:typora:app:marktext.slides[1].alt": {
-      "h": "6277935f8c39",
-      "t": "MarkText في مظهر داكن مع ملفات وعناوين أقسام بجانب مسودة حول المد والجزر"
+      "h": "3bfcde3482f9",
+      "t": "تطبيق MarkText باستخدام سمة Nord مع ملفات وعناوين أقسام بجانب مسودة حول حركة المد والجزر"
     },
     "alt:typora:app:marktext.rev.intro": {
       "h": "a634b4afdcaf",
@@ -545,28 +545,28 @@
       "t": "Zettlr"
     },
     "cmp:typora:qa[3][0]": {
+      "h": "5652836bd4ee",
+      "t": "هل تبطئ رواية كاملة سرعة الكتابة لدي؟"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "656082d5ec09",
+      "t": "**لم يحدث ذلك في أي من التطبيقات الثلاثة.** مع وضع Moby-Dick في ملف واحد، بدا الكتابة في منتصف الكتاب سريعة في Typora وMarkText وZettlr. ظهر كل حرف خلال أقل من ثُمن ثانية. واستغرق البحث عن كلمة قرب النهاية نحو ربع ثانية أو أقل."
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "dd20f0902248",
+      "t": "نتائج الكتابة والبحث (M4 Mac)"
+    },
+    "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",
       "t": "هل يمكنني فتح ملفات Typora في تطبيق آخر؟"
     },
-    "cmp:typora:qa[3][1]": {
+    "cmp:typora:qa[4][1]": {
       "h": "b84549606a2b",
       "t": "**نعم.** هذه ملفات Markdown عادية، ويمكن لأي محرر Markdown تقريبًا فتحها."
     },
-    "cmp:typora:qa[3][2]": {
+    "cmp:typora:qa[4][2]": {
       "h": "40a0116928ea",
       "t": "بدء Typora السريع"
-    },
-    "cmp:typora:qa[4][0]": {
-      "h": "885e5cf835c8",
-      "t": "هل يعمل Typora على iPhone أو Android؟"
-    },
-    "cmp:typora:qa[4][1]": {
-      "h": "00ed3f3e557e",
-      "t": "**لا.** فهو متاح لأجهزة Mac وWindows وLinux."
-    },
-    "cmp:typora:qa[4][2]": {
-      "h": "bbbc057c39df",
-      "t": "أين يعمل Typora"
     },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
@@ -651,6 +651,18 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr يبحث في ملاحظات Mountain Lakes المختلقة عن mountain. تعرض النتائج المطابقات عبر الفصول، واختيار إحداها يفتح ذلك الفصل عند موضع المطابقة."
+    },
+    "cmp:typora:qa[5][0]": {
+      "h": "885e5cf835c8",
+      "t": "هل يعمل Typora على iPhone أو Android؟"
+    },
+    "cmp:typora:qa[5][1]": {
+      "h": "00ed3f3e557e",
+      "t": "**لا.** فهو متاح لأجهزة Mac وWindows وLinux."
+    },
+    "cmp:typora:qa[5][2]": {
+      "h": "bbbc057c39df",
+      "t": "أين يعمل Typora"
     }
   }
 }

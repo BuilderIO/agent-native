@@ -230,14 +230,9 @@ describe("docs agent web generation", () => {
     const testing = index?.split("### Still being tested")[1];
     expect(testing).toContain(rows?.at(placed));
     expect(testing).not.toContain(rows?.at(placed - 1));
-    // oracle-change: A single full month earns a Development grade with proof of updates. RustyFiles has no full month yet.
-    expect(index).toContain("Development · New");
-    expect(index).toContain(
-      "Development · A · 100/100 (a release in 1 of 1 full month)",
-    );
-    expect(index).toContain(
-      "Development · A · 100/100 (a release in 12 of 12 months)",
-    );
+    // oracle-change: Development grades come from counted work, so the index no longer names release months.
+    expect(index).toContain("Development · A · 100/100");
+    expect(index).not.toContain("(a release in");
     // oracle-change: The 19 published templates now earn a grade. The guide and reviews retain the sample details.
     for (const app of ["PhotoCraft", "Compositor"]) {
       const result = ranked.find((row) => row.app === app);
@@ -307,9 +302,17 @@ describe("docs agent web generation", () => {
     const acrobat = pages.find(
       ({ path }) => path === "/apps/alternatives/acrobat/",
     )?.markdown;
-    expect(acrobat).toContain("ONLYOFFICE earned a C and PdfCraft an A");
+    // oracle-change: All four editors now have whole-window results in the PDF table.
+    expect(acrobat).toContain(
+      "ONLYOFFICE was slightly quicker at deleting a page and saving a copy",
+    );
     expect(acrobat).not.toContain("We haven’t timed ONLYOFFICE");
-    for (const app of ["ONLYOFFICE Document Editor", "PdfCraft"])
+    for (const app of [
+      "ONLYOFFICE Document Editor",
+      "PdfCraft",
+      "Stirling PDF",
+      "Preview",
+    ])
       expect(acrobat).toContain("- Jump to eight pages · " + app + " · ");
     const sheets = pages.find(
       ({ path }) => path === "/apps/alternatives/google-sheets/",

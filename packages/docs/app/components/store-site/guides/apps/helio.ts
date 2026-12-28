@@ -7,8 +7,6 @@ export const helio: AppGuide = {
   id: "helio",
   name: "Helio",
   path: "/apps/reviews/helio/",
-  quickTake:
-    "Try a different ending in **Helio** on Mac and return to a saved version. Record vocals elsewhere.",
   title: "Helio review: A free, calm place to write music in 2027",
   description:
     "Helio is a free app for writing melodies and chords on one shared note grid. Recording voices or guitar and mixing happen in another app.",
@@ -30,7 +28,7 @@ export const helio: AppGuide = {
   ],
   verdict: {
     intro:
-      "Spot a wrong note before you hear it. **Helio** highlights your chosen scale behind both melody and bass.",
+      "**Helio** puts melodies, chords and bass on one grid so you can write parts together. You’ll need another app to record vocals or guitar.",
     good: [
       "**It helps you stay in key.** Name a scale and its rows turn lighter, so a wrong note stands out before you hear it. Helio’s chord menu also starts with chords that fit.",
       "**You can sketch on a phone.** Helio has mobile and desktop editions. If you start a tune on your phone, you’ll need to move the file to your computer yourself.",

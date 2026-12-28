@@ -57,8 +57,8 @@
       "t": "NoteCraft 桌面应用会将笔记保存在普通文件夹中。我们尝试迁移了五个 OneNote 笔记本，并检查图片、手写内容和页面日期的处理情况。"
     },
     "rev:notecraft:v.intro": {
-      "h": "bbf3ac08ef80",
-      "t": "错误行上的高亮可能会改变笔记的含义。使用 **NoteCraft 的独立导入器** 后，请检查笔迹。"
+      "h": "416b308123db",
+      "t": "**NoteCraft** 为你在电脑文件夹中提供了一个自由形式的笔记本。对于需要与他人共同编辑的笔记本，请继续使用 OneNote。"
     },
     "rev:notecraft:v.good[0]": {
       "h": "140d3c723461",
@@ -357,8 +357,8 @@
       "t": "Homebrew 显示，在我们核查的 12 个月中，每个月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "29a97bb1ce11",
-      "t": "**NoteCraft 粘贴一篇 176,000 词的笔记用了大约五分之一秒。** OneNote 需要稍超过三秒。在 NoteCraft 中剪切整篇笔记并撤销剪切也用了五分之一秒或更短。在 OneNote 中，每项操作都需要大约一秒半。\n\n**NoteCraft 几乎立即打开了整篇笔记。在 AFFiNE 中等待接近 18 秒。** 对于日常笔记，差距可能比这个 176,000 词的示例要小。选择 HTML 以在 NoteCraft 中保留表格文字。保存的笔记是完整的，但纯文本导出丢失了表格中的全部 1,332 个词。此处的导出时间是针对 HTML 的。"
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft 打开整篇笔记的速度远快于 AFFiNE。** 对于日常笔记，差距可能比这篇 176,000 词的示例小。如果要在 NoteCraft 中保留表格文字，请选择 HTML。保存的笔记是完整的，但纯文本导出丢失了表格中全部 1,332 个词。此处的导出时间针对 HTML。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -387,10 +387,6 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "印刷文字搜索结果"
-    },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "选择 **NoteCraft** 在桌面文件夹中保存个人笔记。共享笔记本应放在别处。"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

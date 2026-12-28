@@ -210,7 +210,7 @@ export const lightroomAlternatives: AlternativesGuide = {
     },
     lightcraft: {
       intro:
-        "LightCraft puts the filmstrip and editing sliders where Lightroom users expect them. **Get is paused because large RAW exports crashed the web app**, though our edits survived.",
+        "LightCraft puts the filmstrip and editing sliders where Lightroom users expect them. Colors can differ even with the same Lightroom settings.",
       slides: [
         {
           src: "/store-preview/guides/lightroom/edit-lightcraft.webp",
@@ -259,7 +259,7 @@ export const lightroomAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does LightCraft work with my camera?",
-            a: "**Most Canon, Nikon, Sony, Fujifilm and Panasonic RAW files are supported, though large web exports crashed.** The Mac app opened our Canon files, while the web app crashed on our 45-to-60-megapixel exports and most 42-megapixel batches.\n\nLightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files.",
+            a: "**Most Canon, Nikon, Sony, Fujifilm and Panasonic RAW files are supported.**\n\nLightCraft lists only preview support for Nikon High Efficiency files, uncompressed files from some Nikon models and compressed Olympus and OM System files.",
             sources: [
               [
                 "LightCraft’s camera notes",
@@ -401,9 +401,9 @@ export const lightroomAlternatives: AlternativesGuide = {
             { status: "partial", text: "Desktop imports Classic catalogs" },
             {
               status: "partial",
-              text: "Large RAW exports crashed in the web app",
+              text: "61 MP · Full size",
             },
-            "Smart Collections become ordinary albums. Individual RAW exports worked up to 42 MP, but **45 to 60 MP photos and batches containing a 42 MP photo crashed** the web app without warning.",
+            "Smart Collections become ordinary albums. **On one 16 GB Mac, LightCraft exported a 61 MP Sony RAW photo at full size.**",
           ],
         },
         {
@@ -423,7 +423,7 @@ export const lightroomAlternatives: AlternativesGuide = {
       caption:
         "On a Mac, LightCraft applied both presets we made, one XMP and one .lrtemplate. We didn’t try importing a catalog or reading edits from an XMP file beside a RAW photo. LightCraft opens some Nikon, Olympus and OM System files only as previews.",
     },
-    body: "Even matching Lightroom preset values can produce different skin tones and skies in LightCraft, and large RAW exports crashed its web app.",
+    body: "Colors can differ even with the same Lightroom settings.",
     evidence: {
       label: "darktable's manual on importing sidecar files from other apps",
       href: "https://docs.darktable.org/usermanual/5.8/en/overview/sidecar-files/sidecar-import/",

@@ -337,8 +337,8 @@
       "t": "L’édition payante Ultimate. Sibelius est une marque commerciale d’Avid, qui n’a aucun lien avec ce guide."
     },
     "orig:sibelius:perf.summary": {
-      "h": "979fb5394231",
-      "t": "**MuseScore Studio a ouvert la partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, tous deux l’ont transposée en moins d’une seconde et ont exporté le MIDI presque immédiatement. LilyPond avec Frescobaldi a pris plusieurs secondes pour ouvrir la partition et la transposer.\n\nSur une partition beaucoup plus longue, Sibelius a transposé nettement plus vite, tandis que MuseScore a ouvert et collé nettement plus vite."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio a ouvert la partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, les deux l'ont transposée et ont exporté le MIDI presque instantanément, tandis que LilyPond avec Frescobaldi a été beaucoup plus lent à l'ouvrir et à la transposer.\n\nSur une partition beaucoup plus longue, Sibelius a transposé bien plus vite, tandis que MuseScore a ouvert et collé bien plus vite."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -473,8 +473,8 @@
       "t": "**Ils regrettent une saisie de notes plus fluide.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "979fb5394231",
-      "t": "**MuseScore Studio a ouvert la partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, tous deux l’ont transposée en moins d’une seconde et ont exporté le MIDI presque immédiatement. LilyPond avec Frescobaldi a pris plusieurs secondes pour ouvrir la partition et la transposer.\n\nSur une partition beaucoup plus longue, Sibelius a transposé nettement plus vite, tandis que MuseScore a ouvert et collé nettement plus vite."
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio a ouvert la partition le plus vite. Sibelius First a été le plus rapide pour en changer la tonalité.** Sur Mac, les deux l'ont transposée et ont exporté le MIDI presque instantanément, tandis que LilyPond avec Frescobaldi a été beaucoup plus lent à l'ouvrir et à la transposer.\n\nSur une partition beaucoup plus longue, Sibelius a transposé bien plus vite, tandis que MuseScore a ouvert et collé bien plus vite."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -627,10 +627,6 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
-    },
-    "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "f5674e63a97a",
-      "t": "La partition du Quatuor à cordes en sol avec quatre portées dans MuseScore Studio. La tête de lecture bleue traverse les mesures, puis revient au début."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

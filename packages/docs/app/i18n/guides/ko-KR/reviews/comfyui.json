@@ -57,8 +57,8 @@
       "t": "ComfyUI에서는 그림을 만드는 단계를 저장해 무료로 다시 사용할 수 있습니다. Midjourney에서는 문장 하나로 바로 시작할 수 있는데, 추가 설정을 할 만한 가치가 있을까요?"
     },
     "rev:comfyui:v.intro": {
-      "h": "e8e88d0e6b98",
-      "t": "같은 스타일로 한 장 더 필요하세요? **ComfyUI**는 워크플로를 원본 PNG 안에 저장할 수 있습니다."
+      "h": "4df958442483",
+      "t": "**ComfyUI**를 사용하면 일련의 이미지 편집 과정을 저장하고 새로운 사진에 재사용할 수 있습니다. 아이디어를 빠르게 시험해보고 싶다면 Midjourney가 설정하기에 더 간단합니다."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -529,12 +529,12 @@
       "t": "위의 워크플로는 내 컴퓨터에서 SD 1.5 인페인팅을 사용합니다. 교체 모양을 더 세밀하게 제어하려면 컨트롤 모델이 윤곽선이나 포즈를 따를 수 있습니다. 우리는 그 추가 단계를 시도하지 않았습니다."
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "ComfyUI 빈 캔버스에 저장된 워크플로 PNG를 떨어뜨리면 설정과 빈 미리보기와 함께 연결된 노드 네 개(Load Image, Upscale Image, Sharpen Image, Preview Image)가 복원되고, 워크플로를 지우면 빈 캔버스로 돌아갑니다"
+      "h": "c53bbd0591a6",
+      "t": "ComfyUI 캔버스에 연결된 4개의 노드가 나타난 뒤 캔버스가 지워집니다."
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "CPU 루프백의 ComfyUI 0.50.0 프런트엔드 1.62.4에서 합성 정원 이미지 워크플로를 보여주며 가운데 Upscale Image 상자를 512에서 1024로 스크럽하고 오른쪽으로 끌었다 돌아와도 링크가 연결된 상태이며, 512를 다시 입력하면 시작 워크플로로 복원됩니다"
+      "h": "5f9785cc6a28",
+      "t": "ComfyUI에서 Upscale Image 노드를 이동해도 연결이 그대로 유지됩니다."
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",
@@ -551,10 +551,6 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
-    },
-    "rev:comfyui:quickTake": {
-      "h": "dd6cf978e088",
-      "t": "로컬 모델로 반복 가능한 작업에는 **ComfyUI**를 선택하세요. 프롬프트로 아이디어를 시도하려면 Midjourney가 더 간단합니다."
     }
   }
 }

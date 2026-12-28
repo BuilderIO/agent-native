@@ -85,8 +85,8 @@
       "t": "**Les importations peuvent perdre des tables et des vues.** De nombreux fichiers DBML ne s’ouvraient pas, et les tables d’un fichier PostgreSQL sont arrivées sans la vue."
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**Les grandes importations peuvent figer la page.** L’application publique a cessé de répondre après l’apparition du diagramme, puis s’est rétablie ; nous n’avons pas vérifié cette pause dans la version que vous installez ici."
+      "h": "1fbd5830fb8e",
+      "t": "**Laissez un moment aux grandes importations.** L'application web publique a marqué une pause après l'apparition du diagramme, puis s'est rétablie."
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -581,8 +581,8 @@
       "t": "Un utilisateur de dbdiagram.io indique qu’il faut se connecter pour exporter. drawDB a enregistré un PNG sans compte."
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "2c5073bba096",
-      "t": "drawDB 1.9.0 auto-hébergé en boucle locale avec un diagramme de vols synthétique airlines, airports et flights où File et Export as ouvrent le sous-menu avec DBML en surbrillance, puis Escape et un clic sur le canevas vide ferment les menus et reviennent au diagramme sans déclencher d’export"
+      "h": "e2b12a2a29a7",
+      "t": "Le menu d'exportation du diagramme propose DBML."
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "L’éditeur drawDB avec le DBML authors et books à côté d’un diagramme à deux tables où taper un bloc de table loans ajoute la carte loans et sa clé étrangère vers books en direct, puis annuler restaure le diagramme à deux tables"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "Esquissez dans **drawDB** sans compte. Téléchargez une copie du projet avant de changer de navigateur."
     }
   }
 }

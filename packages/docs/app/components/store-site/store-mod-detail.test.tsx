@@ -304,7 +304,8 @@ it("plays Darkroom in the main image slot and keeps its poster link separate fro
   );
 });
 
-it("keeps the Tag your agent speed disclosure in collapsed credits", () => {
+// oracle-change: The video and after image show a different port than requested.
+it("keeps only the initial command for Tag your agent", () => {
   const { container } = render(
     <SnackbarProvider>
       <MemoryRouter>
@@ -312,9 +313,10 @@ it("keeps the Tag your agent speed disclosure in collapsed credits", () => {
       </MemoryRouter>
     </SnackbarProvider>,
   );
-  const note = screen.getByText("Typing and waiting are sped up.");
-  expect(note.closest("details:not([open])")).not.toBeNull();
-  expect(container.querySelector("article video")).not.toBeNull();
+  expect(container.querySelector("article video")).toBeNull();
+  expect(container.innerHTML).not.toContain("ghostty-tag-agent-after");
+  expect(container.innerHTML).toContain("ghostty-tag-agent.webp");
+  expect(modCardVideo(findMod("ghostty-tag-agent"))).toBeUndefined();
 });
 
 const galleries = mods.flatMap((mod) => {
@@ -612,6 +614,22 @@ it.each(aloneMods.filter(modCardVideo).map((mod) => mod.id))(
   },
 );
 
+it("links to both LightCraft mods on cards and rows", () => {
+  const list = modsForApp("lightcraft");
+  const { container } = render(
+    <MemoryRouter>
+      <ModPromoGrid list={list} />
+      <ModRows list={list} />
+    </MemoryRouter>,
+  );
+  for (const mod of list) {
+    expect(
+      container.querySelectorAll('a[href="/apps/mods/' + mod.id + '/"]').length,
+    ).toBeGreaterThanOrEqual(2);
+  }
+  expect(container.textContent).not.toContain("store.getPaused");
+});
+
 it("says when a mod can't be installed and plays its clip only on its own page", () => {
   for (const id of withdrawnMods) {
     const mod = findMod(id);
@@ -625,6 +643,54 @@ it("says when a mod can't be installed and plays its clip only on its own page",
     expect(container.textContent).toContain("store.modDetail.unavailable");
     expect(modCardVideo(mod)).toBeUndefined();
   }
+});
+
+// oracle-change: Explode layers is withheld from Desktop, so its page offers
+// the terminal command instead of saying it is unavailable, with no Get link.
+it("gives Explode layers its terminal command and no Desktop Get button", () => {
+  const mod = findMod("figcraft-explode-layers");
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(container.textContent).not.toContain("store.modDetail.unavailable");
+  expect(
+    screen.getByRole("button", { name: "store.terminalInstall" }),
+  ).toBeTruthy();
+  expect(screen.queryByText("store.modDetail.get")).toBeNull();
+  expect(installCommand(mod)).toBe(
+    "npx an-mod@latest figcraft figcraft-explode-layers",
+  );
+});
+
+it.each([
+  "cadcraft-group-circles",
+  "cadcraft-total-paths",
+  "pdfcraft-interleave-scans",
+  "audacity-tame-sibilance",
+  "squoosh-crop-freely",
+  "pdfcraft-agent-mentions",
+])("keeps %s available with a still and no playback", (id) => {
+  const mod = findMod(id);
+  const { container } = render(
+    <SnackbarProvider>
+      <MemoryRouter>
+        <StoreModDetail mod={mod} />
+      </MemoryRouter>
+    </SnackbarProvider>,
+  );
+  expect(modVideo(mod)).toBeUndefined();
+  expect(modCardVideo(mod)).toBeUndefined();
+  expect(container.querySelector("article video")).toBeNull();
+  expect(container.querySelector("article img")).toBeTruthy();
+  expect(
+    screen
+      .getByRole("link", { name: "store.modDetail.get" })
+      .getAttribute("href"),
+  ).toBe("/download/#store=mod/" + id);
 });
 
 // oracle-change: The earlier clip did not use the released brush patch.

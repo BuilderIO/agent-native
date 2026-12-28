@@ -49,8 +49,8 @@
       "t": "RustyFiles zeigt auf dem Mac zwei Ordner nebeneinander und lässt Sie ZIP-Dateien vor dem Entpacken durchsuchen. Bei selbst erstellten ZIP-Dateien können jedoch verknüpfte Dateien fehlen."
     },
     "rev:rustyfiles:v.intro": {
-      "h": "bc68a3e0e550",
-      "t": "Prüfe den Inhalt, bevor du eine ZIP von **RustyFiles** sendest. Verknüpfte Dateien können ohne Warnung verschwinden."
+      "h": "0b56185cf8aa",
+      "t": "**RustyFiles** macht es einfach, Dateien auf einem Mac zwischen zwei nebeneinanderliegenden Ordnern zu sortieren. Prüfe ZIP-Dateien vor dem Teilen, da verknüpfte Dateien weggelassen werden können."
     },
     "rev:rustyfiles:v.good[0]": {
       "h": "ad280335df5d",
@@ -93,12 +93,12 @@
       "t": "RustyFiles: ein Fotoordner neben dem gesamten Projekt"
     },
     "rev:rustyfiles:slides[0].alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files mit einer umbenannten, erfundenen Fährplan-Datei in der Dateiliste."
+      "h": "62bf5036d881",
+      "t": "RustyFiles zeigt eine Vorschau für ein gemeinsames Präfix mehrerer Dateinamen."
     },
     "rev:rustyfiles:slides[0].clip.alt": {
-      "h": "d1a4d8a174fc",
-      "t": "Rusty Files mit einer umbenannten, erfundenen Fährplan-Datei in der Dateiliste."
+      "h": "62bf5036d881",
+      "t": "RustyFiles zeigt eine Vorschau für ein gemeinsames Präfix mehrerer Dateinamen."
     },
     "rev:rustyfiles:slides[1].alt": {
       "h": "0f3067becb57",
@@ -555,10 +555,6 @@
     "rev:rustyfiles:slides[3].clip.alt": {
       "h": "7a7fb652d280",
       "t": "RustyFiles 1.3.3 beim Durchsuchen eines erfundenen FieldKit.zip-Archivs, ohne es zu entpacken. Die Aufnahme ist beschleunigt."
-    },
-    "rev:rustyfiles:quickTake": {
-      "h": "81bde129cdd3",
-      "t": "Sortiere Fotos nebeneinander in **RustyFiles** auf dem Mac. Behalte Finder für AirDrop in der Agent-Native-Edition."
     }
   }
 }

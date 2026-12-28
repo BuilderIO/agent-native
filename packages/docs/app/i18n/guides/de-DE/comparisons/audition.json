@@ -417,8 +417,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "cdf73527ec31",
-      "t": "**Audition und Audacity lassen dich weniger warten, wenn eine lange Aufnahme zum Exportieren bereit ist.** Das Begrenzen und Speichern einer halbstündigen Aufnahme dauerte in beiden nur wenige Sekunden, im Vergleich zu knapp einer Minute in SoundCraft, einer Pause, die du bei jedem erneuten Export spüren wirst.\n\nDas Öffnen einer langen Aufnahme und das Mischen eines Dutzends kurzer Spuren waren in allen drei schnell genug, um nicht zu entscheiden. Andere Bearbeitungsarbeiten und Effekte wurden nicht zeitlich gemessen."
+      "h": "69b385ed53ee",
+      "t": "**Audition und Audacity lassen Sie deutlich weniger warten als SoundCraft, wenn eine lange Aufnahme exportbereit ist**, eine Pause, die Sie jedes Mal spüren, wenn Sie einen Export wiederholen.\n\nDas Öffnen einer langen Aufnahme und das Mischen von einem Dutzend kurzer Spuren ging bei allen dreien schnell genug, dass dies nicht entscheidend ist. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -573,8 +573,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:audition:trial.summary": {
-      "h": "cdf73527ec31",
-      "t": "**Audition und Audacity lassen dich weniger warten, wenn eine lange Aufnahme zum Exportieren bereit ist.** Das Begrenzen und Speichern einer halbstündigen Aufnahme dauerte in beiden nur wenige Sekunden, im Vergleich zu knapp einer Minute in SoundCraft, einer Pause, die du bei jedem erneuten Export spüren wirst.\n\nDas Öffnen einer langen Aufnahme und das Mischen eines Dutzends kurzer Spuren waren in allen drei schnell genug, um nicht zu entscheiden. Andere Bearbeitungsarbeiten und Effekte wurden nicht zeitlich gemessen."
+      "h": "69b385ed53ee",
+      "t": "**Audition und Audacity lassen Sie deutlich weniger warten als SoundCraft, wenn eine lange Aufnahme exportbereit ist**, eine Pause, die Sie jedes Mal spüren, wenn Sie einen Export wiederholen.\n\nDas Öffnen einer langen Aufnahme und das Mischen von einem Dutzend kurzer Spuren ging bei allen dreien schnell genug, dass dies nicht entscheidend ist. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
     },
     "cmp:audition:trial.method": {
       "h": "93a0c54b5a04",

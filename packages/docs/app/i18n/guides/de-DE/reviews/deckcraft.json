@@ -53,8 +53,8 @@
       "t": "DeckCraft ist ein kostenloser Open-Source-Editor für Vorträge, die Sie selbst erstellen. Die Registerkarten, Miniaturansichten und Sprechernotizen sind dort, wo PowerPoint-Nutzer sie erwarten. Videos in einem Vortrag und komplexe Animationen müssen Sie vorher testen. Die Webversion kann keine Schriftarten verwenden, die auf Ihrem Computer installiert sind."
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Das Einfügen einer Gliederung in **DeckCraft** im Web kann Links und Fettdruck entfernen oder eine markierte Überschrift ersetzen."
+      "h": "daf140be2341",
+      "t": "**DeckCraft** platziert Folien und Vortragsnotizen dort, wo PowerPoint-Nutzer sie erwarten. Probe vor der Präsentation, besonders wenn das Deck benutzerdefinierte Schriftarten oder Animationen verwendet."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",
@@ -501,8 +501,8 @@
       "t": "Die integrierte Northern Lights-Präsentation von DeckCraft in der Slide Sorter-Ansicht. Flag overflow listet eine Textbox, die zu hoch ist, auf Folie 1. Ein Klick darauf öffnet die Folie mit ausgewähltem Untertitel, dessen zweite Zeile unterhalb der Box liegt. Danach erscheinen die Folien wieder."
     },
     "rev:deckcraft:perf": {
-      "h": "4b5740128a43",
-      "t": "**PowerPoint erstellte am frühesten ein PDF aus einer Präsentation mit 465 Folien.** Es brauchte wenige Sekunden, Open Slide etwa neun und die Webversion von DeckCraft fast vier Minuten. DeckCraft speicherte eine PowerPoint-Datei etwas früher als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen etwa doppelt so schnell geworden."
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint hat ein PDF aus einer sehr langen Präsentation am schnellsten erstellt**, vor Open Slide, während die Web-Edition von DeckCraft weit zurücklag. DeckCraft speicherte eine PowerPoint-Datei etwas schneller als PowerPoint, und PowerPoint öffnete die Präsentation zuerst. Der PDF-Export von DeckCraft ist inzwischen schneller geworden."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
       "h": "16a9dbd84616",
@@ -515,10 +515,6 @@
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
       "h": "0424a72cc18a",
       "t": "Der DeckCraft-Webeditor mit ausgewähltem Northern-Lights-Titel auf Folie 1, bei dem Command-V den Klartext Aurora Season Guide in passender Formatierung einfügt und Undo dann Northern Lights wiederherstellt"
-    },
-    "rev:deckcraft:quickTake": {
-      "h": "d068a7bc4e87",
-      "t": "Üben Sie auf dem Präsentationscomputer. Die Web-Edition von **DeckCraft** kann Ihre installierten Schriftarten nicht verwenden."
     }
   }
 }

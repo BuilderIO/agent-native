@@ -557,12 +557,12 @@
       "t": "我可以把任务从 Todoist 迁出吗？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "0280323d276c",
-      "t": "**从官方渠道下载 Super Productivity 以从 Todoist 导入。** 导入工具在 Agent-Native 中无法打开。它需要 Todoist 设置中的密钥，且无法读取 CSV 文件。我们的任务、日期和子任务都成功导入了。\n\n在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。如果你改用 CSV，请检查每个截止日期。"
+      "h": "ed637e5b1102",
+      "t": "**使用官方 Mac 应用。** 导入工具在 Agent-Native 中无法打开。在 Settings 中搜索 **Todoist**，选择 **Import from Todoist**，并使用你的 Todoist API token 加载预览。导入工具无法读取 CSV 文件。\n\n在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。如果你改用 CSV，请检查每个截止日期。"
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "如何从 Todoist 切换到 Super Productivity"
+      "h": "a3afd41eb11d",
+      "t": "下载 Mac 版 Super Productivity"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",
@@ -641,8 +641,8 @@
       "t": "Linux 应用商店，2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**导入项目时 Vikunja 更快；进入第一条任务时 Todoist 更早。**两者都在两秒以内完成了 250 条任务的勾选。"
+      "h": "435e86bb87fc",
+      "t": "**Vikunja 导入项目更快。Todoist 更快让你进入第一个任务。** 两者标记大量任务完成的速度大致相同。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "每项任务测五轮 · Mac 和网页版 · 2026 年 12 月 27 日"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**导入项目时 Vikunja 更快；进入第一条任务时 Todoist 更早。**两者都在两秒以内完成了 250 条任务的勾选。"
+      "h": "435e86bb87fc",
+      "t": "**Vikunja 导入项目更快。Todoist 更快让你进入第一个任务。** 两者标记大量任务完成的速度大致相同。"
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

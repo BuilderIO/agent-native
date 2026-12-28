@@ -93,12 +93,12 @@
       "t": "**Tab-Gruppen bieten nur begrenzte Möglichkeiten.** Sie können benannte Tab-Gruppen oben oder seitlich anzeigen. Wenn Sie für jedes Projekt einen eigenen Bereich möchten, sehen Sie sich Zen an."
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
+      "h": "437b52a5484b",
+      "t": "Der Lofoten-Reiseführer auf Wikivoyage in Brave, mit einem Bergpanorama und einer Luftaufnahme von Reine."
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Eine erfundene Notizseite für ein Picknick am Hafen in Brave. Die Seite scrollt an farbigen Karten vorbei nach unten, hält kurz an und scrollt dann wieder nach oben."
+      "h": "d10c4ad11c9b",
+      "t": "Stöbern im Lofoten-Artikel in Brave, dann Wechsel in die geteilte Ansicht mit Hallstatt und Matera nebeneinander."
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -505,8 +505,8 @@
       "t": "Google Chrome mit fünf Tabs oben, drei davon in einer blauen Tabgruppe „Winter trip“, mit einem erfundenen Artikel aus dem Larkhollow Journal und dem Foto eines Leuchtturms an der Küste"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen zeichnete eine Seite mit Miniaturansichten mehr als dreimal so schnell** wie Chrome und Brave. Auch das lange Handbuch und die große Tabelle waren damit zuerst fertig. Chrome und Brave lagen bei allen drei Aufgaben dicht beieinander, trotz ihrer unterschiedlichen Bewertungen."
+      "h": "a1947ce5c235",
+      "t": "**Firefox und Zen haben alle drei Aufgaben schneller abgeschlossen als Chrome und Brave**, und eine Seite mit Vorschaubildern deutlich schneller gezeichnet. Chrome und Brave lagen bei allen drei Aufgaben eng beieinander."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -585,8 +585,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "Brave 1.101.68 mit horizontalen Tabs auf einer lokalen Harbor-Picknick-Notizseite, bei dem das Einschalten von Vertical Tabs die Tabs Studio schedule und Reading list in der Seitenleiste zeigt und das Ausschalten dann die horizontalen Tabs wiederherstellt"
+      "h": "77bc36bb29a1",
+      "t": "Vier Orte als vertikale Tabs in Brave geöffnet, jeweils einen Klick entfernt."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",
@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "Importoptionen"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "Wähle **Brave**, wenn dir ein eingebauter Werbeblocker wichtig ist. Bleib bei Chrome, wenn du deine Geräte über dein Google-Konto synchronisieren willst."
     }
   }
 }

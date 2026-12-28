@@ -5,8 +5,8 @@
       "t": "**Thunderbird peut modifier vos événements Google.** Votre page publique de réservation et vos paiements restent hors de l'application."
     },
     "alt:google-calendar:quickTake": {
-      "h": "821937283989",
-      "t": "**Gardez Google Calendar** pour les réservations payantes sur une formule éligible. **Thunderbird** vous permet de modifier vos événements Google sur ordinateur. **Agent-Native Calendar** laisse vos invités choisir un créneau."
+      "h": "c4c93afa6733",
+      "t": "**Gardez Google Calendar** pour les réservations payantes sur une formule éligible. **Thunderbird** vous permet de modifier vos événements Google sur ordinateur. **Agent-Native Calendar** affiche vos créneaux libres sur tous vos calendriers."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -180,10 +180,6 @@
       "h": "09cf945c4bfe",
       "t": "Nous proposons Agent-Native Calendar, et cet article porte sur sa **nouvelle application web, distincte de la version open source**."
     },
-    "alt:google-calendar:app:calendar.rev.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "Dans Agent-Native Calendar, une recherche pour « Orchid 30 » s’ouvre par-dessus la grille de la semaine. Fermer la recherche affiche de nouveau la même semaine."
-    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**Gardez votre Google Calendar.** Les modifications que vous apportez se synchronisent avec celui-ci."
@@ -193,12 +189,12 @@
       "t": "**Votre famille n’a rien à changer.** Le partage se configure dans Google Calendar : un calendrier partagé le reste."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**Les invités peuvent choisir un horaire.** Ils choisissent parmi vos plages disponibles dans Agent-Native Calendar."
+      "h": "a36b7c9aad9e",
+      "t": "**Voyez quand vous êtes libre.** La page de réservation a exclu un créneau déjà pris."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**Les invités peuvent voir des créneaux qu’ils ne peuvent pas réserver.** Deux créneaux semblaient libres dans notre copie locale mais sont revenus comme déjà pris. Nous n’avons vérifié ni la synchronisation Google en direct ni les réservations hébergées."
+      "h": "be02bda77dd6",
+      "t": "**Vérifiez le lien de réservation avant de le partager.** Sur le site hébergé, un invité a envoyé le formulaire sans obtenir de confirmation ni d’erreur. Aucun événement n’est apparu."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -305,8 +301,8 @@
       "t": "Google Calendar vous permet de gérer des tâches à côté des événements. Thunderbird affiche une liste de tâches à côté de l’agenda. Les tâches peuvent figurer dans les agendas qui les prennent en charge. Nous n’avons trouvé aucune liste de tâches dans Agent-Native Calendar."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "Un compte Google personnel gratuit donne accès à une page de réservation, mais Workspace Frontline et Essentials n’en comprennent aucune. Les invités peuvent choisir parmi vos plages disponibles dans Agent-Native Calendar. Le calendrier de bureau de Thunderbird n’a pas de page de réservation. Son service Appointment, proposé séparément par ses créateurs, en crée une et vous demande de vous connecter avec un compte Thunderbird."
+      "h": "e9bcc4baddb0",
+      "t": "Un compte Google personnel gratuit donne accès à une page de réservation, mais Workspace Frontline et Essentials n’en comprennent aucune. Agent-Native Calendar a affiché les créneaux disponibles, mais l’envoi d’un formulaire par un invité sur le site hébergé n’a créé aucun événement. Le calendrier de bureau de Thunderbird n’a pas de page de réservation. Son service Appointment, proposé séparément par ses créateurs, en crée une et vous demande de vous connecter avec un compte Thunderbird."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -389,8 +385,8 @@
       "t": "Agent-Native Calendar est-il une alternative gratuite à Calendly ?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "Les invités peuvent choisir parmi vos plages disponibles. Un compte Google personnel gratuit comprend déjà une page de réservation, vous pouvez donc commencer par là."
+      "h": "a62d4ac573fc",
+      "t": "Agent-Native Calendar a affiché les créneaux libres, mais notre invité n’a obtenu aucune confirmation et aucun événement n’est apparu. Un compte Google personnel gratuit comprend déjà une page de réservation, vous pouvez donc commencer par là."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",
@@ -537,8 +533,8 @@
       "t": "Ouverture d'un mois, navigation entre les mois et recherche d'événements"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "e8cd3367d6a1",
-      "t": "**Agent-Native Calendar a trouvé cinq événements en environ un tiers du temps nécessaire à Google Calendar.** Agent-Native Calendar fonctionnait localement. Les temps de Google Calendar incluent la connexion internet."
+      "h": "24a64a575c50",
+      "t": "**Agent-Native Calendar a trouvé les événements bien plus vite que Google Calendar.** Agent-Native Calendar fonctionnait en local. Les temps de Google Calendar incluent la connexion Internet."
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
@@ -569,8 +565,8 @@
       "t": "Trois séries par tâche · Un Mac · 27 décembre 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar a importé un calendrier complet en quelques secondes. Thunderbird a pris près de trois minutes.** Sur le même Mac, Agent-Native Calendar changeait aussi de mois plus vite, tandis que Thunderbird était légèrement plus rapide pour trouver des événements."
+      "h": "347376540405",
+      "t": "**Agent-Native Calendar a importé un calendrier complet bien plus vite que Thunderbird.** Sur le même Mac, Agent-Native Calendar a aussi changé de mois plus rapidement, tandis que Thunderbird était légèrement plus rapide pour trouver des événements."
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

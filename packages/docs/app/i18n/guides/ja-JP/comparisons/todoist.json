@@ -557,12 +557,12 @@
       "t": "Todoist のタスクを移行できますか？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "0280323d276c",
-      "t": "**Todoist からインポートするには、開発元から Super Productivity をダウンロードしてください。** Agent-Native ではインポーターが開きませんでした。Todoist の設定からキーが必要で、CSV ファイルは読み取れません。当社のタスク、日付、サブタスクは引き継がれました。\n\nセルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。代わりに CSV を使用する場合は、すべての期限を確認してください。"
+      "h": "ed637e5b1102",
+      "t": "**開発元の Mac アプリを使用してください。** Agent-Native ではインポーターが開きませんでした。Settings で **Todoist** を検索し、**Import from Todoist** を選択して、Todoist の API トークンを使ってプレビューを読み込みます。インポーターは CSV ファイルを読み取れません。\n\nセルフホストのサーバーでは、Vikunja の Todoist インポーターは初期状態でオフになっています。サーバー管理者が Todoist に登録して有効にする必要があります。代わりに CSV を使用する場合は、すべての期限を確認してください。"
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "Todoist から Super Productivity に乗り換える方法"
+      "h": "a3afd41eb11d",
+      "t": "Mac 版 Super Productivity をダウンロード"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",
@@ -641,8 +641,8 @@
       "t": "Linux app store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**プロジェクトの取り込みは Vikunja の方が速く、最初のタスクを開くまでは Todoist の方が速いです。** 250 件を一括完了するのはどちらも 2 秒未満でした。"
+      "h": "435e86bb87fc",
+      "t": "**プロジェクトの読み込みは Vikunja の方が速く、最初のタスクに入るまでは Todoist の方が速いです。** 多数のタスクを完了にする操作は、どちらもほぼ同じ速さでした。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "作業ごとに5回 · Macとウェブ · 2026年12月27日"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**プロジェクトの取り込みは Vikunja の方が速く、最初のタスクを開くまでは Todoist の方が速いです。** 250 件を一括完了するのはどちらも 2 秒未満でした。"
+      "h": "435e86bb87fc",
+      "t": "**プロジェクトの読み込みは Vikunja の方が速く、最初のタスクに入るまでは Todoist の方が速いです。** 多数のタスクを完了にする操作は、どちらもほぼ同じ速さでした。"
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

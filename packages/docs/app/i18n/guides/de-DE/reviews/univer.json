@@ -57,8 +57,8 @@
       "t": "Univer Sheets bindet eine kostenlose Tabellenkalkulation in deine eigene Web-App ein, mit Formeln, Sortieren, Filtern, Kommentaren und Farbregeln. Excel-Dateien, Diagramme und gemeinsames Bearbeiten in Echtzeit sind kostenpflichtig, ab $99 pro Monat."
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "In **Univer Sheets** können Kunden ein Angebot kostenlos anpassen. Der Download als Excel-Datei kostet extra."
+      "h": "72287ed53945",
+      "t": "**Univer Sheets** lässt dich kostenlos eine interaktive Tabellenkalkulation auf deiner Website einbinden. Excel-Downloads und Diagramme kosten extra."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -413,8 +413,8 @@
       "t": "Microsofts Vorlage Project Planner in Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft und LibreOffice Calc sortierten die Arbeitsmappe in weniger als drei Sekunden.** Excel brauchte fast zehn.\n\nCalc war auch am schnellsten, als wir einen Satz änderten oder die Liste filterten. Excel speicherte die Arbeitsmappe am schnellsten und aktualisierte eine PivotTable am schnellsten."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets hat eine große Arbeitsmappe deutlich schneller geöffnet als Excel**, während LibreOffice Calc und GridCraft weit zurücklagen.\n\nExcel und GridCraft fügten eine große Tabelle fast sofort ein, während Calc und GenOffice Sheets länger brauchten. Excel war am schnellsten beim Speichern, dicht gefolgt von GenOffice Sheets.\n\n**Früherer Test, 22. Dezember:** Calc hat die Arbeitsmappe am schnellsten neu berechnet und gefiltert. Calc und die Mac-App von GridCraft sortierten sie deutlich schneller als Excel. Diese Ergebnisse fließen nicht in die Noten ein."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -568,17 +568,9 @@
       "h": "6505a284c0f2",
       "t": "Die fiktive Regional-sales-Tabelle in Univer Sheets, bei der das Dropdown-Menü des Region-Filters die Auswahl löscht und nur West auswählt, sodass Confirm nur die drei West-Bestellungen stehen lässt, und Select All mit Confirm dann alle neun Bestellungen wiederherstellt"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "Univer Sheets 0.6.6 auf Loopback in einer fiktiven Northwind-Furniture-Angebotsseite, bei der die Änderung der Oak-side-chair-Menge von 4 auf 5 die Live-Summe auf $3,360 und die Anzahlung auf $1,008 neben dem Blatt aktualisiert und Undo dann $3,140 wiederherstellt"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "Univer Sheets 1.6.3 auf Loopback mit ausgewählter fiktiver Regional-Sales-Tabelle, bei dem der Rechtsklick-Eintrag Quick pivot die Sidebar des kostenlosen Add-ons mit abgeleiteten Region-, Month- und Sales-Feldern öffnet, Update pivot das Summenblatt mit Grand Total 3,767 schreibt und Undo dann zum Originalblatt zurückkehrt"
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "Mit **Univer Sheets** bettest du eine Tabelle in deine Website ein. Brauchen deine Kunden Diagramme, plane einen kostenpflichtigen Tarif ein."
+      "h": "6d2d5e6ff180",
+      "t": "Quick pivot in Univer Sheets gruppiert Umsätze nach Region und Monat."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

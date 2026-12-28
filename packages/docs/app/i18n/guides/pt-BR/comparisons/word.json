@@ -17,8 +17,8 @@
       "t": "O Microsoft Word reúne **layout de página, alterações controladas e edição ao vivo em um único documento**."
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word no modo escuro exibindo anotações de uma horta comunitária e uma tabela com tarefas da primavera, equipes e prazos."
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -135,42 +135,6 @@
     "alt:word:app:wordcraft.slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "O modelo Open Studio Handbook no WordCraft 0.21.0. Ao clicar no título Why share a studio? e escolher Center align, o título fica centralizado na página. Ao clicar em Left align, ele volta à margem esquerda. Um último clique coloca o cursor de volta no título."
-    },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando fictício de lista de verificação do Harbor, com quatro linhas, no WordCraft 0.21.0. Ao selecionar as três linhas da lista e clicar em Bullets, elas viram uma lista com marcadores recuada. Ao clicar em Bullets de novo, voltam a ser linhas simples."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Um memorando fictício de lista de verificação do Harbor, com quatro linhas, no WordCraft 0.21.0. Ao selecionar as três linhas da lista e clicar em Bullets, elas viram uma lista com marcadores recuada. Ao clicar em Bullets de novo, voltam a ser linhas simples."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Um contrato de fotografia com alterações controladas e comentários no WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Um artigo de pesquisa com equações no WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Um boletim informativo com uma foto ampla de uma nebulosa no WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "Digitando uma frase em um contrato de prestação de serviços fictício no WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "Digitando uma frase em um contrato de prestação de serviços fictício no WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
     },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
@@ -665,12 +629,12 @@
       "t": "Compare alternativas gratuitas ao Microsoft Word"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word no modo escuro exibindo anotações de uma horta comunitária e uma tabela com tarefas da primavera, equipes e prazos."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac verificando a ortografia e a gramática em um artigo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word no modo escuro exibindo anotações de uma horta comunitária e uma tabela com tarefas da primavera, equipes e prazos."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -1145,8 +1109,8 @@
       "t": "Editar um documento do Word de 2,400 páginas"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**O LibreOffice Writer levou 2.74 segundos para abrir o documento e editar a última linha. O GenOffice Docs levou 34.92 segundos.** O texto apareceu mais cedo no GenOffice, mas precisávamos da última página. Cerca de 33 segundos foram gastos esperando todas as 2,400 páginas carregarem. Documentos mais curtos podem parecer diferentes.\n\nO GenOffice Docs recebeu nota D e o LibreOffice Writer nota A. Usamos arquivos e tarefas diferentes no teste ilustrado do Word, então as notas não são comparáveis entre testes."
+      "h": "957836a483bd",
+      "t": "**O LibreOffice Writer abriu o documento longo e nos deixou editar a última linha bem antes do GenOffice Docs.** O texto apareceu mais cedo no GenOffice, mas precisávamos da última página, e ele carrega o documento inteiro primeiro. Documentos mais curtos podem parecer diferentes.\n\nO GenOffice Docs recebeu nota D e o LibreOffice Writer nota A. Usamos arquivos e tarefas diferentes no teste ilustrado do Word, então as notas não são comparáveis entre os testes."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "para edição ao vivo gratuita no navegador; não é de código aberto"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Um contrato de fotografia com alterações controladas e comentários no WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Um artigo de pesquisa com equações no WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Um boletim informativo com uma foto ampla de uma nebulosa no WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "Digitando uma frase em um contrato de prestação de serviços fictício no WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "Digitando uma frase em um contrato de prestação de serviços fictício no WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "Alterando o tamanho do papel de Letter para A4 e de volta em um documento fictício de modelo sazonal no WordCraft."
     }
   }
 }

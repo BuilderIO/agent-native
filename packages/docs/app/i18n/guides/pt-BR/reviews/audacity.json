@@ -49,8 +49,8 @@
       "t": "O Audacity é uma boa opção para quem grava e limpa áudios de fala e quer parar de pagar. Continue com o Audition se você processa arquivos por pasta ou troca sessões com outras pessoas."
     },
     "rev:audacity:v.intro": {
-      "h": "e0816f413663",
-      "t": "Uma pausa numa entrevista dá ao **Audacity** uma amostra do ruído do ventilador para reduzir em toda a gravação."
+      "h": "a70cdf3303e2",
+      "t": "O **Audacity** permite editar entrevistas e limpar o ruído de fundo de graça. O Audition economiza tempo se você precisar aplicar os mesmos efeitos a uma pasta inteira."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Um episódio narrado no Audacity 4, com uma faixa colorida para o narrador, o tema, a música de fundo e a música de encerramento"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora levou apenas alguns segundos em qualquer um dos dois, contra quase um minuto no SoundCraft, uma pausa que você sentirá toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o suficiente nos três para não decidirem a escolha. Outras tarefas de edição e efeitos não foram cronometrados."
+      "h": "69b385ed53ee",
+      "t": "**O Audition e o Audacity fazem você esperar bem menos que o SoundCraft quando uma gravação longa está pronta para exportar**, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o bastante nos três para não decidir a comparação. Outras tarefas de edição e efeitos não foram cronometradas."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Ajustar os picos de uma gravação de meia hora e salvá-la levou cerca de sete segundos em cada um deles e cerca de 49 segundos no SoundCraft, uma espera que você vai sentir toda vez que exportar de novo.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas levou alguns segundos nos três, então isso não ajuda a decidir. Esses foram os únicos trabalhos que cronometramos."
+      "h": "69b385ed53ee",
+      "t": "**O Audition e o Audacity fazem você esperar bem menos que o SoundCraft quando uma gravação longa está pronta para exportar**, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o bastante nos três para não decidir a comparação. Outras tarefas de edição e efeitos não foram cronometradas."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -515,10 +515,6 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "Envelope de volume"
-    },
-    "rev:audacity:quickTake": {
-      "h": "188fc95826e8",
-      "t": "Escolha **Audacity** para editar entrevistas. O Audition salva você se aplicar os mesmos efeitos a uma pasta inteira."
     }
   }
 }

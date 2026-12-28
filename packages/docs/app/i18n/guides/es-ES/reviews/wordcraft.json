@@ -53,8 +53,8 @@
       "t": "WordCraft es un procesador de textos gratuito con las pestañas, los estilos y las herramientas de revisión de Word, pensado para documentos que escribes y editas por tu cuenta. No puede ejecutar macros de Word ni editar documentos en directo con otras personas."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "Revisa los saltos de página antes de enviar un informe. Las tablas largas pueden añadir páginas a los PDF creados con la herramienta de línea de comandos de **WordCraft**."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** ofrece gratis herramientas conocidas de Word a quienes escriben por su cuenta. Conserva Word para macros o para editar un documento con compañeros de equipo en tiempo real."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -91,30 +91,6 @@
     "rev:wordcraft:slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "La plantilla Open Studio Handbook en WordCraft 0.21.0. Hacer clic en el encabezado Why share a studio? y elegir Center align centra el encabezado en la página, y luego hacer clic en Left align lo devuelve al margen izquierdo. Un último clic coloca el cursor de nuevo en el título."
-    },
-    "rev:wordcraft:slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Un memorando inventado de cuatro líneas de la lista de verificación de Harbor en WordCraft 0.21.0. Seleccionar las tres líneas de la lista y hacer clic en Bullets las convierte en una lista con viñetas y sangría, y luego hacer clic de nuevo en Bullets restaura las líneas simples."
-    },
-    "rev:wordcraft:slides[4].alt": {
-      "h": "b026a4edce8d",
-      "t": "Un boletín en WordCraft con una foto amplia y dos columnas de texto."
-    },
-    "rev:wordcraft:slides[5].alt": {
-      "h": "bc31215f4be5",
-      "t": "Aplicando estilos de encabezado a un informe inventado en WordCraft."
-    },
-    "rev:wordcraft:slides[5].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "Aplicando estilos de encabezado a un informe inventado en WordCraft."
-    },
-    "rev:wordcraft:slides[6].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Ensanchando una columna de tabla en un itinerario inventado en WordCraft."
-    },
-    "rev:wordcraft:slides[6].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "Ensanchando una columna de tabla en un itinerario inventado en WordCraft."
     },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
@@ -253,28 +229,28 @@
       "t": "Puedes fusionar celdas, ordenar filas y repetir encabezados. Los usuarios informaron de **anchos de columna que cambiaban y problemas al cambiar estilos de tabla**.\n\nUna foto ancha puede estar encima de dos columnas de texto. WordCraft incluye el ajuste de texto alrededor de imágenes, pero solo puede mostrar un gráfico de Word, no editarlo."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "2fe90dec664f",
-      "t": "Ensanchamiento de la columna de destino en un itinerario ferroviario en WordCraft"
+      "h": "d429b1d7cb0b",
+      "t": "Una tabla de fechas de viaje en WordCraft, con las herramientas de tabla abiertas encima."
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "1dc1f8524447",
-      "t": "Los informes abiertos sobre los problemas de la tabla incluyen "
+      "h": "3d804dca5c21",
+      "t": "Archivo de Carol M. Highsmith, Biblioteca del Congreso"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
+      "h": "4ca5371c02af",
+      "t": ". Los informes abiertos sobre los problemas de la tabla incluyen "
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "estilos de tabla"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
       "t": " y "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "0e4b5f08a787",
       "t": "ancho de columnas"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -565,12 +541,12 @@
       "t": "Compare alternativas gratuitas a Microsoft Word"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac revisa la ortografía y la gramática en un artículo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en modo oscuro mostrando notas de un huerto comunitario y una tabla con tareas de primavera, equipos y fechas límite."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac revisa la ortografía y la gramática en un artículo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en modo oscuro mostrando notas de un huerto comunitario y una tabla con tareas de primavera, equipos y fechas límite."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -708,22 +684,6 @@
       "h": "a0e77757db06",
       "t": "Word te permite elegir un rango de páginas. En Agent-Native, elige Imprimir en WordCraft y luego imprime desde tu visor de PDF. Para páginas seleccionadas, usa el diálogo de impresión de Chrome. No hemos verificado los rangos de páginas a través de Agent-Native."
     },
-    "rev:wordcraft:slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Un memorando inventado de cuatro líneas de la lista de verificación de Harbor en WordCraft 0.21.0. Seleccionar las tres líneas de la lista y hacer clic en Bullets las convierte en una lista con viñetas y sangría, y luego hacer clic de nuevo en Bullets restaura las líneas simples."
-    },
-    "rev:wordcraft:slides[4].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA y STScI"
-    },
-    "rev:wordcraft:slides[7].alt": {
-      "h": "199c9fffb533",
-      "t": "Poniendo en negrita la línea de fecha en una carta inventada de tres líneas en WordCraft."
-    },
-    "rev:wordcraft:slides[7].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "Poniendo en negrita la línea de fecha en una carta inventada de tres líneas en WordCraft."
-    },
     "hl:wordcraft[0].text": {
       "h": "3c068a6a74db",
       "t": "no se me ha cerrado nunca y ya tiene el 90% de las funciones."
@@ -756,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft web 0.21.0 con un informe ficticio Winter Light Archive donde References y Table of Contents construye una tabla de contenido Automatic Table 1 desde los encabezados al principio del documento, y luego deshacer la quita de vuelta a la vista inicial"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "Usa **WordCraft** para borradores en solitario. Guarda antes de recargar la edición web porque no hay historial de versiones al que recurrir."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**Los números de página pueden diferir de los de Word.** Las tablas largas alargaron un presupuesto varias páginas."
@@ -775,6 +731,22 @@
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",
       "t": "**La exportación a PDF no generó ningún archivo en la versión que instalas aquí.** Funcionó en un documento corto en la aplicación para Mac de WordCraft. Comparar dos borradores también requiere la aplicación de escritorio."
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "Un boletín en WordCraft con una foto amplia y dos columnas de texto."
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA y STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**Comprueba una tabla después de pegarla en otra aplicación.** Una de las tres tablas que cortamos de WordCraft llegó como texto sin formato. En NoteCraft, las tablas también absorbieron las líneas circundantes como filas adicionales."
     }
   }
 }

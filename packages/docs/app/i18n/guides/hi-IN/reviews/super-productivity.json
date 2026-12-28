@@ -49,8 +49,8 @@
       "t": "Super Productivity एक मुफ़्त टू-डू लिस्ट है, जिसमें टाइमर और दिन की योजना बनाने वाला प्लानर है। यह आपके समय के अनुमानों को जोड़ता है और उन लोगों के लिए अच्छा है जो घंटे के हिसाब से अपना काम तय करते हैं। यह एक कंप्यूटर पर काम करने वाले एक व्यक्ति के लिए उपयुक्त है; अगर आप दिनभर फ़ोन से काम जोड़ते हैं या प्रोजेक्ट साझा करते हैं, तो Todoist बेहतर रहेगा।"
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "यदि आप समय का अनुमान खाली छोड़ दें तो दोपहर का काम **Super Productivity** में आपके दैनिक कुल से गायब हो सकता है।"
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** आपके दिन की योजना बनाने और प्रत्येक कार्य में लगने वाले समय को ट्रैक करने में मदद करता है। टीम के साथियों के साथ काम की योजना बनाने के लिए Todoist बेहतर है।"
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -97,20 +97,20 @@
       "t": "क्या आप अपने Todoist टास्क Super Productivity में ला सकते हैं?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "आधिकारिक Mac ऐप में, इंपोर्टर Todoist की सेटिंग से कॉपी की गई key के ज़रिए आपके अकाउंट से जुड़ता है। **उस key को पासवर्ड की तरह सुरक्षित रखें।**\n\nकुछ भी जोड़ने से पहले Super Productivity आपको दिखाता है कि उसे क्या मिला।"
+      "h": "d5f2fedaa4ae",
+      "t": "Mac ऐप में, Settings में **Todoist** खोजें और **Import from Todoist** चुनें।\n\nTodoist में, **Settings → Integrations → Developer** खोलें और अपना API टोकन कॉपी करें। **इसे पासवर्ड की तरह सुरक्षित रखें।** इसे Super Productivity में पेस्ट करें और इंपोर्ट करने से पहले प्रोजेक्ट चुनने के लिए **Load preview** चुनें।"
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Todoist से Super Productivity में क्या इम्पोर्ट होता है"
+      "h": "a3afd41eb11d",
+      "t": "Mac के लिए Super Productivity डाउनलोड करें"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "आप क्या ला सकते हैं"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**ये परिणाम आधिकारिक Mac ऐप के लिए हैं।** Get से इंस्टॉल किया गया वर्शन Todoist या Microsoft To Do इंपोर्टर नहीं खोल सका।"
+      "h": "25558a03d72d",
+      "t": "**ये परिणाम आधिकारिक Mac ऐप के लिए हैं।** Agent-Native में, न तो Todoist और न ही Microsoft To Do इंपोर्टर खुला।"
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "Todoist में कम मेहनत लगती है। आप यह सूची बना सकते हैं कि क्या-क्या करना है, बिना यह अंदाज़ा लगाए कि उसमें कितना समय लगेगा। वहाँ काम के लिए समय तय करने हेतु Pro चाहिए।"
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "लगभग नौ घंटे अनुमानित कुल तीन काल्पनिक कार्यों के साथ Super Productivity वेब ऐप Today दृश्य जहाँ Order supplies को कल के लिए नियोजित करने से वह हट जाता है और लगभग सात घंटे के दो कार्य बचते हैं, फिर Inbox से उसे आज के लिए नियोजित करने पर लगभग नौ घंटे के तीन कार्य वापस आ जाते हैं"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -433,8 +429,8 @@
       "t": "**Super Productivity बड़े प्रोजेक्ट को Vikunja की तुलना में ध्यान देने योग्य तेज़ी से खोलता और फिर से लोड करता है।** प्रोजेक्ट खुलने के बाद, दोनों में खोज समान तेज़ लगती है; Todoist प्रोजेक्टों को 300 खुले कार्यों तक सीमित करता है, इसलिए यह इन समयों में नहीं है।"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**प्रोजेक्ट इंपोर्ट करने में Vikunja तेज़ है। Todoist आपको पहले टास्क तक जल्दी पहुँचाता है।** दोनों ने 250 टास्क दो सेकंड से कम समय में पूरे मार्क किए।"
+      "h": "435e86bb87fc",
+      "t": "**प्रोजेक्ट इंपोर्ट करने में Vikunja तेज़ है। पहले टास्क तक पहुँचने में Todoist जल्दी है।** दोनों ने कई टास्क लगभग बराबर तेज़ी से पूरे चिह्नित किए।"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Linux पर Super Productivity 20.4.0WB वेब ऐप, 27 दिसंबर 2026। Today स्क्रीन के ऊपर वाले हिस्से का मूल क्रॉप। ऑफ़लाइन Settings खोलने पर क्रॉप के नीचे NG0750 त्रुटि आई, इसलिए Focus mode और Schedule नहीं दिखाए गए हैं।"
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Super Productivity Today सूची जहाँ Sketch garden layout पर लाइव टाइमर शुरू करने से यह तब तक चलता है जब तक Working today उसके 30m अनुमान के विरुद्ध 1m नहीं हो जाता, फिर पॉज़ करके Time Spent को 0m रीसेट करने से शुरुआती दृश्य वापस आ जाता है"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "दो काल्पनिक Today कार्यों के साथ Super Productivity वेब ऐप 20.4.0WB जहाँ Settings, Plugins और Integrations GitHub Issues सहित कोई जुड़ा न होने पर इश्यू प्रोवाइडर प्लगइन सूचीबद्ध करता है, फिर Today शुरुआती सूची पर वापस आता है"
@@ -512,9 +504,9 @@
       "h": "35e2c7a24f86",
       "t": "फ़ोन स्क्रीनशॉट"
     },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "फ़ोन सिंक के लिए **Super Productivity** उसके निर्माता से लें। Agent-Native संस्करण कार्यों को एक ही कंप्यूटर पर रखता है।"
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity में आज के तीन काम दिख रहे हैं, जिन्हें पूरा करने में लगभग नौ घंटे और लगेंगे।"
     }
   }
 }

@@ -17,8 +17,8 @@
       "t": "Microsoft Word combina **el diseño de página, los cambios controlados y la edición en directo en un solo documento**."
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac revisa la ortografía y la gramática de un artículo sobre el café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en modo oscuro mostrando notas de un huerto comunitario y una tabla con tareas de primavera, equipos y fechas límite."
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -135,42 +135,6 @@
     "alt:word:app:wordcraft.slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "La plantilla Open Studio Handbook en WordCraft 0.21.0. Al hacer clic en el título Why share a studio? y elegir Center align, el título queda centrado en la página; al hacer clic en Left align, vuelve al margen izquierdo. Un último clic coloca el cursor en el título."
-    },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Un memorando inventado de Harbor con una lista de comprobación de cuatro líneas en WordCraft 0.21.0. Al seleccionar las tres líneas de la lista y hacer clic en Bullets, se convierten en una lista con viñetas y sangría; al volver a hacer clic en Bullets, vuelven a ser líneas normales."
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Un memorando inventado de Harbor con una lista de comprobación de cuatro líneas en WordCraft 0.21.0. Al seleccionar las tres líneas de la lista y hacer clic en Bullets, se convierten en una lista con viñetas y sangría; al volver a hacer clic en Bullets, vuelven a ser líneas normales."
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Un contrato de fotografía con cambios registrados y comentarios en WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Un artículo de investigación con ecuaciones en WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Un boletín con una amplia fotografía de una nebulosa en WordCraft"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "Escribir una frase en un contrato de servicios inventado en WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "Escribir una frase en un contrato de servicios inventado en WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
     },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
@@ -665,12 +629,12 @@
       "t": "Alternativas gratuitas a Microsoft Word: comparación"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac revisando la ortografía y la gramática de un artículo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en modo oscuro mostrando notas de un huerto comunitario y una tabla con tareas de primavera, equipos y fechas límite."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word para Mac revisando la ortografía y la gramática de un artículo sobre café"
+      "h": "8d5cb5cf909a",
+      "t": "Microsoft Word en modo oscuro mostrando notas de un huerto comunitario y una tabla con tareas de primavera, equipos y fechas límite."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -1145,8 +1109,8 @@
       "t": "Edición de un documento de Word de 2,400 páginas"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**LibreOffice Writer tardó 2.74 segundos en abrir el documento y editar la última línea. GenOffice Docs tardó 34.92 segundos.** El texto apareció antes en GenOffice, pero necesitábamos la última página. Unos 33 segundos se fueron en esperar a que cargaran las 2,400 páginas. Los documentos más cortos pueden parecer distintos.\n\nGenOffice Docs obtuvo una D y LibreOffice Writer una A. Usamos archivos y tareas distintos en la prueba de Word ilustrada, así que las notas no son comparables entre pruebas."
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer abrió el documento largo y nos permitió editar su última línea mucho antes que GenOffice Docs.** El texto apareció antes en GenOffice, pero necesitábamos la última página, y primero carga todo el documento. Los documentos más cortos pueden sentirse distintos.\n\nGenOffice Docs obtuvo una D y LibreOffice Writer una A. Usamos archivos y tareas distintos en la prueba ilustrada de Word, así que las notas no son comparables entre pruebas."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "para edición en directo gratuita en el navegador; no es de código abierto"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Un contrato de fotografía con cambios registrados y comentarios en WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Un artículo de investigación con ecuaciones en WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Un boletín con una amplia fotografía de una nebulosa en WordCraft"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "Escribir una frase en un contrato de servicios inventado en WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "Escribir una frase en un contrato de servicios inventado en WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "Cambiar el tamaño del papel de Letter a A4 y volver a Letter en un documento inventado sobre un modelo de temporada en WordCraft."
     }
   }
 }

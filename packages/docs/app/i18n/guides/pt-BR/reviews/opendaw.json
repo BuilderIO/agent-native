@@ -405,8 +405,8 @@
       "t": "Ableton e Live são marcas registradas da Ableton AG, que não tem relação com este guia."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio e Ableton Live se mantiveram rápidos com uma música muito densa.** O openDAW nos fez esperar: mover todas as notas levou cerca de sete segundos, e salvar o áudio, cerca de dezesseis. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nEsses resultados valem para o site do openDAW. O Get instala uma edição diferente."
+      "h": "ac18dc5b229c",
+      "t": "**O Helio e o Ableton Live continuaram rápidos com uma música muito densa.** O openDAW nos fez esperar ao mover cada nota e ao salvar o áudio. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nEsses resultados valem para o site do openDAW. O Get instala outra edição."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -463,10 +463,6 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "O aplicativo web openDAW Studio com um projeto de bateria e baixo preparado onde o menu do aplicativo destaca Save Bundle File to Disk para o pacote .odb portátil, e Escape fecha o menu de volta ao projeto"
-    },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "Experimente o **openDAW** por seus instrumentos embutidos. Traga como áudio as partes que dependem de plug-ins VST."
     }
   }
 }

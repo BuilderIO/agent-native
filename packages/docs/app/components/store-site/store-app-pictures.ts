@@ -1,4 +1,4 @@
-import { clipSlide, figcraftCards, lightcraftNightfall } from "./guides/clips";
+import { clipSlide, lightcraftNightfall } from "./guides/clips";
 import type { GuideSlide, StudyClip } from "./guides/types";
 import { libraryOfCongress, works } from "./guides/works";
 import type { App } from "./store-content";
@@ -8,6 +8,7 @@ import type { App } from "./store-content";
 export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
   clip?: Omit<StudyClip, "caption">;
   note?: "macApp";
+  optionalMod?: string;
   /** Opens the gallery, ahead of the listing pictures. */
   lead?: boolean;
 };
@@ -20,7 +21,6 @@ export type AppPicture = Omit<GuideSlide, "caption" | "clip"> & {
  * credits at the bottom.
  */
 const pictures: Record<string, AppPicture[]> = {
-  figcraft: [clipSlide(figcraftCards)],
   compositor: [
     {
       src: "/store-preview/samples/riviera-compositor.webp",
@@ -239,6 +239,12 @@ const pictures: Record<string, AppPicture[]> = {
     },
   ],
   brave: [
+    {
+      src: "/store-preview/apps/brave.webp?v=e6e3a86e8993",
+      width: 1600,
+      height: 1045,
+      alt: "Reading about Hallstatt in Brave, with its best-known view on screen.",
+    },
     {
       lead: true,
       src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
@@ -468,12 +474,14 @@ const pictures: Record<string, AppPicture[]> = {
   mail: [
     {
       src: "/store-preview/apps/mail.webp?v=priority",
+      optionalMod: "mail-priority-inbox",
       width: 992,
       height: 620,
       alt: "A mail list grouped by priority High, Medium and Low under All, Important, Other and Studio tabs, showing senders and subject lines",
     },
     {
       src: "/store-preview/apps/mail-2.webp?v=questions",
+      optionalMod: "mail-unanswered-questions",
       width: 1440,
       height: 900,
       alt: "An open mail thread titled Notes from the studio visit Update 2 with a reply, an Unanswered questions panel showing one question still open, and a draft reply below",

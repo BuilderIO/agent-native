@@ -17,7 +17,8 @@ export type NativeExternalAppId =
   | "openwhispr"
   | "audacity"
   | "anarlog"
-  | "mixxx";
+  | "mixxx"
+  | "kdenlive";
 
 export interface NativeExternalLaunchOptions {
   /** Opt-in unpacked local WebExtension directories for this isolated launch (disabled by default). */

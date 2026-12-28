@@ -1,10 +1,4 @@
-import {
-  stackeditKeepingNotesSafe,
-  stackeditLivePreview,
-  stackeditMath,
-  stackeditMermaidPreview,
-  stackeditSync,
-} from "../clips";
+import { stackeditLivePreview, stackeditMath } from "../clips";
 import { stackeditPerformance } from "../stackedit-zettlr-performance";
 import type { AppGuide } from "../types";
 
@@ -13,8 +7,6 @@ export const stackedit: AppGuide = {
   id: "stackedit",
   name: "StackEdit",
   path: "/apps/reviews/stackedit/",
-  quickTake:
-    "Choose **StackEdit** for short Markdown drafts. Pictures stored beside your file stay behind when you import it.",
   title:
     "StackEdit review: is it still a good free Typora alternative in 2027?",
   description:
@@ -177,7 +169,6 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      clip: stackeditMermaidPreview,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],
@@ -230,7 +221,6 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      clip: stackeditSync,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],
@@ -251,7 +241,6 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
-      clip: stackeditKeepingNotesSafe,
     },
   ],
   questions: [

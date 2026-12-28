@@ -453,8 +453,8 @@
       "t": "Les deux permettent d’ouvrir le profil d’une personne et d’afficher ses événements. Amplitude les regroupe par session, du plus récent au plus ancien. PostHog permet aussi de les rechercher et de les filtrer."
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud a ouvert plus vite la tendance quotidienne et le rapport de rétention. Amplitude a ouvert un peu plus vite l'entonnoir en trois étapes."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",
@@ -511,10 +511,6 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "PostHog sous Linux affiche un entonnoir d’inscription fictif. Sur 403 visiteurs de la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrits. Le graphique indique que 361 visiteurs ont abandonné à la première étape. Sélectionner cette étape ouvre une liste de visiteurs."
-    },
-    "rev:posthog:quickTake": {
-      "h": "bb34ffd974f2",
-      "t": "Estimez les coûts de **PostHog** Cloud selon la part des événements liés à des utilisateurs connus. Les événements anonymes coûtent moins cher."
     }
   }
 }

@@ -337,8 +337,8 @@
       "t": "إصدار Ultimate المدفوع. Sibelius علامة تجارية لـ Avid، التي لا علاقة لها بهذا الدليل."
     },
     "orig:sibelius:perf.summary": {
-      "h": "979fb5394231",
-      "t": "**فتح MuseScore Studio النوتة بأسرع ما يمكن. وكان Sibelius First الأسرع في تغيير مقامها.** على Mac، نقل كلاهما المقام في أقل من ثانية وصدّر MIDI فورًا تقريبًا. استغرق LilyPond مع Frescobaldi عدة ثوانٍ لفتح النوتة ونقل مقامها.\n\nفي نوتة أطول بكثير، نقل Sibelius المقام أسرع بكثير، بينما فتح MuseScore ولصق أسرع بكثير."
+      "h": "4c68c39033a3",
+      "t": "**فتح MuseScore Studio النوتة الموسيقية أسرع من غيره. وكان Sibelius First الأسرع في تغيير مقامها.** على Mac، نقل الاثنان المقام وصدّرا MIDI تقريبًا فورًا، بينما استغرق LilyPond مع Frescobaldi وقتًا أطول بكثير لفتحها ونقل مقامها.\n\nفي نوتة أطول بكثير، نقل Sibelius المقام أسرع بكثير، بينما فتح MuseScore ولصق أسرع بكثير."
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -473,8 +473,8 @@
       "t": "**يفتقدون إدخال نوتات أسلَس.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "979fb5394231",
-      "t": "**فتح MuseScore Studio النوتة بأسرع ما يمكن. وكان Sibelius First الأسرع في تغيير مقامها.** على Mac، نقل كلاهما المقام في أقل من ثانية وصدّر MIDI فورًا تقريبًا. استغرق LilyPond مع Frescobaldi عدة ثوانٍ لفتح النوتة ونقل مقامها.\n\nفي نوتة أطول بكثير، نقل Sibelius المقام أسرع بكثير، بينما فتح MuseScore ولصق أسرع بكثير."
+      "h": "4c68c39033a3",
+      "t": "**فتح MuseScore Studio النوتة الموسيقية أسرع من غيره. وكان Sibelius First الأسرع في تغيير مقامها.** على Mac، نقل الاثنان المقام وصدّرا MIDI تقريبًا فورًا، بينما استغرق LilyPond مع Frescobaldi وقتًا أطول بكثير لفتحها ونقل مقامها.\n\nفي نوتة أطول بكثير، نقل Sibelius المقام أسرع بكثير، بينما فتح MuseScore ولصق أسرع بكثير."
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -627,10 +627,6 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News، 2022"
-    },
-    "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "f5674e63a97a",
-      "t": "درجة String Quartet in G ذات المساطر الأربع في MuseScore Studio. يمر مؤشر التشغيل الأزرق عبر المقاييس، ثم يعود إلى البداية."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

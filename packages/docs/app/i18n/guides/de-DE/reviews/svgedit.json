@@ -97,8 +97,8 @@
       "t": "Eine ausgedachte Campingplatz-Zeichnung in SVG-Edit 7.5.0. Das große grüne Zelt ist ausgewählt und bewegt sich nach rechts zum See und dann zurück an seinen Platz."
     },
     "rev:svgedit:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte mit ungefähr gleichem Tempo**, wobei SVG-Edit etwa eine Sekunde zurücklag. Bei einem einfachen Logo bemerkst du den Unterschied vielleicht weniger.\n\n**Das Speichern als SVG fühlte sich in allen drei schnell an**, wobei VectorCraft einen kleinen Vorsprung hatte."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte etwa im gleichen Tempo**, wobei SVG-Edit etwas zurücklag. Bei einem einfachen Logo fällt der Unterschied vielleicht weniger auf.\n\n**Das Speichern als SVG fühlte sich bei allen drei schnell an**, wobei VectorCraft leicht vorne lag."
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
@@ -305,8 +305,8 @@
       "t": "Alle kostenlosen Illustrator-Alternativen im Vergleich"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator und VectorCraft öffneten unsere detaillierte Karte in etwa 3.5 Sekunden und waren damit ungefähr eine Sekunde schneller als SVG-Edit. Bei einem einfachen Logo fällt der Unterschied möglicherweise geringer aus.\n\n**Das Speichern einer SVG-Datei ging bei allen drei Apps schnell.** VectorCraft war zuerst fertig, und selbst die langsamste App brauchte weniger als 2.5 Sekunden."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte etwa im gleichen Tempo**, wobei SVG-Edit etwas zurücklag. Bei einem einfachen Logo fällt der Unterschied vielleicht weniger auf.\n\n**Das Speichern als SVG fühlte sich bei allen drei schnell an**, wobei VectorCraft leicht vorne lag."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -429,12 +429,8 @@
       "t": "Die SVG-Edit-Hausillustration, bei der die Auswahl des blauen Hauskörpers und die Wahl eines Orangetons nur die Wände umfärbt, während Dach, Fenster, Tür und Sonne unverändert bleiben, und Undo dann die blauen Wände wiederherstellt"
     },
     "rev:svgedit:story:limits-and-print.clip.alt": {
-      "h": "f588bd092ecd",
-      "t": "SVG-Edit 7.5.0 auf Loopback mit einem roten Logo-Rechteck auf der Zeichenfläche, bei dem sich der Export-Dialog mit PNG-Bildtyp und Quality 100 öffnet und Escape den Dialog dann zurück zur Zeichenfläche schließt"
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "Nutze **SVG-Edit**, um eine Web-Grafik im Browser zu reparieren. Bitte um eine SVG-Kopie, wenn du eine Illustrator-Datei erhältst."
+      "h": "1b4bbb871f70",
+      "t": "Der Export-Dialog von SVG-Edit zeigt PNG als Bildtyp an."
     }
   }
 }

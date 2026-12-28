@@ -1,8 +1,6 @@
 import {
   clipSlide,
-  superProductivityPlanDay,
   superProductivityPriority,
-  superProductivityTrackTime,
   superProductivityIntegrationsFocus,
 } from "../clips";
 import { localTasksPerformance } from "../todoist-performance";
@@ -14,8 +12,6 @@ export const superProductivity: AppGuide = {
   performance: localTasksPerformance.summary,
   name: "Super Productivity",
   path: "/apps/reviews/super-productivity/",
-  quickTake:
-    "For phone sync, get **Super Productivity** from its maker. The Agent-Native edition keeps tasks on one computer.",
   title: "Super Productivity review: does Todoist know how long your day is?",
   description:
     "Super Productivity is a free to-do list with a timer and a day planner that adds up your time estimates, for people who plan their work by the hour. It suits one person at one computer; Todoist fits better if you add tasks from your phone all day or share projects.",
@@ -28,7 +24,7 @@ export const superProductivity: AppGuide = {
   slides: [clipSlide(superProductivityPriority)],
   verdict: {
     intro:
-      "An afternoon’s work can disappear from your daily total in **Super Productivity** if you leave the time estimate blank.",
+      "**Super Productivity** helps you plan your day and track how long each task takes. Todoist is better for planning work with teammates.",
     good: [
       "**You can compare your estimate with the time you spent.** A timer on each task shows where the hours went, which helps if you bill by the hour.",
       "**You can see if the work will fit.** The planner adds up your estimates for each day, and a task without an estimate adds nothing to the total, so allow for those yourself.",
@@ -54,7 +50,7 @@ export const superProductivity: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**These results are for the official Mac app.** The version installed with Get couldn’t open the Todoist or Microsoft To Do importer.",
+        "**These results are for the official Mac app.** In Agent-Native, neither the Todoist nor the Microsoft To Do importer opened.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -85,10 +81,10 @@ export const superProductivity: AppGuide = {
         },
       ],
     },
-    body: "In the official Mac app, the importer connects to your account with a key you copy from Todoist’s settings. **Treat that key like a password.**\n\nSuper Productivity shows you what it found before adding anything.",
+    body: "In the Mac app, search Settings for **Todoist** and choose **Import from Todoist**.\n\nIn Todoist, open **Settings → Integrations → Developer** and copy your API token. **Treat it like a password.** Paste it into Super Productivity and choose **Load preview** to select projects before importing.",
     evidence: {
-      label: "What Super Productivity imports from Todoist",
-      href: "https://super-productivity.com/docs/how-to/import-from-todoist/",
+      label: "Download Super Productivity for Mac",
+      href: "https://super-productivity.com/download/",
     },
   },
   takeaway:
@@ -115,8 +111,18 @@ export const superProductivity: AppGuide = {
             "Todoist asks for less. You can list what’s due without guessing how long it takes, but giving tasks a length there needs Pro.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Super Productivity",
+              src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day.webp?v=99e11de807",
+              alt: "Super Productivity shows three tasks with about nine hours of work remaining today.",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
       ],
-      clip: superProductivityPlanDay,
     },
     {
       kind: "story",
@@ -145,7 +151,6 @@ export const superProductivity: AppGuide = {
           ],
         },
       ],
-      clip: superProductivityTrackTime,
       credit: [
         "Super Productivity 20.4.0WB web app on Linux, December 27, 2026. Native crop of the top of the Today screen. Opening Settings offline raised an NG0750 error below the crop, so Focus mode and Schedule are not shown.",
       ],

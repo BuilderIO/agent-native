@@ -1,324 +1,223 @@
-import releases from "../../../scripts/store-evidence/activity/releases.json";
-import projects from "../../../scripts/store-evidence/activity/repos.json";
-import snapshot from "../../../scripts/store-evidence/activity/snapshot.json";
-import { display, gradeStatusLabel, letterGrade } from "./store-grade";
+import keptGrades from "../../../scripts/store-evidence/activity/kept.json";
+import counted from "../../../scripts/store-evidence/activity/scores.json";
+import { display, letterGrade } from "./store-grade";
 
-export const { months } = snapshot;
 export const developmentTitle = "Active development";
 export const developmentRule =
-  "Established commercial products still sold and supported get an A when we verify a dated release and continued support. For other apps, we count the share of full months with at least one dated release in the past year, starting when the app came out. If records are missing, we check the letter both with and without updates in every unknown month. We show the lower score only if both letters agree. Otherwise we show the minimum number of months with updates and leave the grade blank. An app with fewer than six full months also needs at least two public updates after its first release, two weeks or more apart. Every grade counts toward Overall. Short records are less certain.";
+  "Open source apps: We look at the code merged in the last 26 weeks, or since the app started if it’s newer. 60% of the grade is how much real work landed: merged pull requests and direct changes, each counted once. 40% is how many weeks had some. Bots, generated files, translations and tiny edits don’t count. Closed source apps: We count the real improvements the maker announced from December 2025 to November 2026. 60% of the grade is how many there were, with full marks at 12. 40% is how many months had one, with full marks at six. A month with only documented fixes counts half.";
 export const developmentLimits =
-  "We use the maker’s dated release notes for the app, with or without version numbers, including Mac App Store histories for Mac apps. When we can’t read the maker’s notes, we also accept public version histories such as Homebrew’s and dated news reports of a release. For web apps, we also count a successful public deployment when we can show that it changed something people see in the app. For established products, updates to the mobile app, operating system or official plugin can show continued support. For monthly counts we exclude undated announcements, partial rollouts, previews, nightly builds, phone and tablet updates, community roundups, code changes alone and releases of a library or package alone.";
+  "For open source apps, a change to 100 or more lines of code counts as one, and a change to 10 to 99 lines as half. One week counts for at most 20. For closed source apps, one yearly update with nothing else can’t get above a C. An app that has ended or released nothing gets an F. An app we haven’t finished counting keeps its earlier grade.";
 
-type Releases = {
-  commercialRelease?: string;
+export type ActivityRecord = {
+  kind: "open" | "closed";
+  status: "complete" | "ended";
+  score: number;
+  from: string;
+  to: string;
+  /** Open source: counted changes per week, oldest first. */
+  weeks?: number[];
+  /** The points behind the grade, by week. */
+  weekPoints?: number[];
+  prsOpened?: number;
+  prsMerged?: number;
+  repo?: string;
+  /** Pull request totals cover more than this app, so we don’t show them. */
+  partOfRepo?: boolean;
+  /** ONLYOFFICE’s grade comes from release notes, because its code comes out in batches. */
+  fromNotes?: boolean;
+  /** draw.io publishes one commit a release, so its change log is counted. */
+  fromChangeLog?: boolean;
+  /** Ships VS Code’s editor, so that project’s work is counted. */
+  shipsVsCode?: boolean;
+  /** Closed source: December 2025 to November 2026. */
+  improvements?: number;
+  /** Improvements by month from December 2025. null means we couldn’t read that month. */
+  months?: (number | null)[];
+  monthsWithOne?: number;
+  monthsFixOnly?: number;
+  atLeast?: boolean;
+  fixOnly?: boolean;
   source?: string;
-  secondSource?: string;
-  discontinued?: boolean;
-  historicalPeriod?: string;
-  first?: string;
-  /** Two public updates after the first release. Records under six full months need them. */
-  updates?: string[];
-  counted: number;
-  released: number;
-  unknown?: number;
-  unversioned?: boolean;
+  endedOn?: string;
 };
-const releasesByProduct = new Map<string, Releases>(Object.entries(releases));
-const activityByRepo = new Map(Object.entries(snapshot.repositories));
+
+type Kept = { score: number | null; discontinued?: boolean };
+
+const records = new Map(
+  Object.entries(counted as Record<string, ActivityRecord>),
+);
+const earlier = new Map(Object.entries(keptGrades as Record<string, Kept>));
 const siteNames: Partial<Record<string, string>> = {
   "Adobe Photoshop": "Photoshop",
   "Visual Studio Code": "VS Code",
   "Brave Browser": "Brave",
   "Zen Browser": "Zen",
-  // One download, so one release history.
+  // One download, so one history.
   "ONLYOFFICE Document Editor": "ONLYOFFICE",
   "ONLYOFFICE Spreadsheet Editor": "ONLYOFFICE",
 };
 
-const twoWeeks = 14 * 24 * 60 * 60 * 1000;
-/** Two updates after the first release, at least two weeks apart. */
-function steady({ first, updates = [] }: Releases) {
-  const [one, two] = updates;
-  return Boolean(
-    first &&
-    one &&
-    two &&
-    first < one &&
-    Date.parse(two) - Date.parse(one) >= twoWeeks,
-  );
-}
-
-export function currentCommercialRelease(record?: Releases) {
-  const date = record?.commercialRelease;
-  return Boolean(
-    date &&
-    record.source &&
-    !record.discontinued &&
-    /^\d{4}-\d{2}-\d{2}$/.test(date) &&
-    date <= "2026-12-27",
-  );
-}
-
-function releaseStatus(record: Releases | undefined) {
-  if (currentCommercialRelease(record)) return undefined;
-  if (record?.unversioned) return "No dated releases";
-  if (record && (!record.counted || (record.counted < 6 && !steady(record))))
-    return "New";
-  if (!record) return "No public record";
-  if (record.unknown) {
-    const { released, unknown, counted } = record;
-    if (
-      released + unknown > counted ||
-      letterGrade((100 * released) / counted) !==
-        letterGrade((100 * (released + unknown)) / counted)
-    )
-      return "No public record";
-  }
-  return undefined;
-}
-
-export function releaseScore(record: Releases) {
-  if (currentCommercialRelease(record)) return 100;
-  return releaseStatus(record)
-    ? null
-    : (100 * record.released) / record.counted;
-}
-
-// Every chart repeats the same months from the release snapshot.
-const monthLabels = new Map<string, string>();
-
-export function formatDevelopmentMonth(
-  month: string,
-  locale: string,
-  style: "long" | "short" = "long",
-) {
-  const key = `${locale}:${style}:${month}`;
-  const cached = monthLabels.get(key);
-  if (cached !== undefined) return cached;
-  const label = new Date(month + "-01T00:00:00Z").toLocaleDateString(locale, {
-    month: style,
+export function formatDevelopmentDate(iso: string, locale: string) {
+  return new Date(iso + "T00:00:00Z").toLocaleDateString(locale, {
+    dateStyle: "long",
     timeZone: "UTC",
   });
-  monthLabels.set(key, label);
-  return label;
 }
 
-export function formatDevelopmentDate(
-  iso: string,
-  locale: string,
-  includeYear = true,
-) {
-  return new Date(iso + "T00:00:00Z").toLocaleDateString(
-    locale,
-    includeYear
-      ? { dateStyle: "long", timeZone: "UTC" }
-      : { month: "long", day: "numeric", timeZone: "UTC" },
-  );
-}
-
-const [firstMonth = "", lastMonth = ""] = [months.at(0), months.at(-1)];
-
-export function developmentStartMonth(counted: number) {
-  const from = new Date(lastMonth + "-01T00:00:00Z");
-  from.setUTCMonth(from.getUTCMonth() - counted + 1);
-  return from.toISOString().slice(0, 7);
-}
-
-export function formatDevelopmentPeriod(
-  first: string,
-  locale: string,
-  formatRange: (start: string, end: string) => string,
-) {
-  const endMonth = `${formatDevelopmentMonth(lastMonth, locale)} ${lastMonth.slice(0, 4)}`;
-  if (!first || first === lastMonth) return endMonth;
-  const startMonth =
-    formatDevelopmentMonth(first, locale) +
-    (first.slice(0, 4) === lastMonth.slice(0, 4)
-      ? ""
-      : " " + first.slice(0, 4));
-  return formatRange(startMonth, endMonth);
-}
-
-const periodFrom = (first: string) =>
-  formatDevelopmentPeriod(first, "en-US", (start, end) => `${start} to ${end}`);
-export const activityPeriod = periodFrom(firstMonth);
-
-function activity(name: string) {
-  const project = projects.find((item) => item.name === name);
-  if (!project) return;
-  const stats = activityByRepo.get(project.repo);
-  if (!stats) throw new Error("Missing activity snapshot for " + project.repo);
-  if (stats.mirror) return;
-  if (stats.commits.length !== months.length)
-    throw new Error("Incomplete activity for " + project.repo);
-  // Leave out the months before the code existed. A new project starts at its
-  // first change, because its repository can be made before any code is in it.
-  const start =
-    stats.created.slice(0, 7) < firstMonth
-      ? 0
-      : stats.commits.findIndex(Boolean);
-  if (start < 0) return;
+/** What the chart draws: counted changes by week, or improvements by month. */
+function changesOf(record: ActivityRecord | undefined) {
+  if (!record || record.status === "ended") return;
+  const monthly = record.kind === "closed";
+  const values: (number | null)[] | undefined = monthly
+    ? record.months
+    : record.weeks;
+  // Nothing to draw when we couldn’t read any month.
+  if (!values?.some((value) => value !== null)) return;
   return {
-    start,
-    labels: months
-      .slice(start)
-      .map((month) => formatDevelopmentMonth(month, "en-US", "short")),
-    period: periodFrom(months[start] ?? ""),
-    commits: stats.commits.slice(start),
-    archived: stats.archived,
-    scope: project.scope,
-    url: "https://github.com/" + stats.repo,
+    unit: monthly ? ("month" as const) : ("week" as const),
+    values,
+    from: record.from,
+    to: record.to,
+    url: monthly
+      ? record.source
+      : record.repo && "https://github.com/" + record.repo,
   };
 }
 
 export function development(product: string) {
   const name = siteNames[product] ?? product;
-  const record = releasesByProduct.get(name);
-  const changes = activity(name);
-  if (!record && !changes) return;
+  const record = records.get(name);
+  const before = earlier.get(name);
+  if (!record && !before) return;
+  const score = record ? record.score : (before?.score ?? null);
   return {
     name,
-    status: releaseStatus(record),
-    score: record ? releaseScore(record) : null,
-    releases: record,
-    changes,
-  } as const;
+    record,
+    score,
+    status: score === null ? ("No public record" as const) : undefined,
+    // An app that shut down has a grade now, so it shows that instead.
+    discontinued: record?.status === "ended" ? undefined : before?.discontinued,
+    changes: changesOf(record),
+  };
 }
 export type ProductDevelopment = NonNullable<ReturnType<typeof development>>;
-
-const fullRecord = 6;
-/** The release line of one app, ending in a period only when more follows. */
-export function releaseLine(
-  item: ProductDevelopment,
-  reasons?: DevelopmentReasons,
-) {
-  const explained = item.score === null && reasons?.has(item.name);
-  // A reason already says when a new app came out.
-  const more = [explained ? undefined : newSince(item), item.changes?.scope]
-    .filter(Boolean)
-    .join(" ");
-  const summary = releaseSummary(item, reasons);
-  return more ? summary.replace(/\.$/, "") + ". " + more : summary;
-}
-
-/** When an app with a short record came out, and how short the record is. */
-export function newSince({ releases, score }: ProductDevelopment) {
-  if (currentCommercialRelease(releases)) return;
-  if (!releases?.first || releases.counted >= fullRecord) return;
-  const { first, counted, released } = releases;
-  const day = new Date(first + "T00:00:00Z").toLocaleDateString("en-US", {
-    dateStyle: "long",
-    timeZone: "UTC",
-  });
-  const since = `First released on ${day}.`;
-  if (!counted) return since + " It has no full month on record yet.";
-  if (score === null) return since;
-  const record =
-    counted === 1 && released === 1
-      ? "a public update in its only full month"
-      : "public updates in " +
-        (released < counted
-          ? `${released} of its ${counted} full months`
-          : counted === 2
-            ? "both of its full months"
-            : `all ${counted} of its full months`);
-  return `${since} It had ${record} so far.`;
-}
-
-export function partialReleaseNote(record?: Releases) {
-  if (currentCommercialRelease(record)) return;
-  if (!record?.unknown || !record.released || record.unversioned) return;
-  const { counted, released, unknown } = record;
-  const missing =
-    released + unknown === counted && unknown > 1 ? "the other " : "";
-  return `At least ${released} of the last ${counted} months had a dated release. We couldn’t find release dates for ${missing}${unknown} ${unknown === 1 ? "month" : "months"}.`;
-}
-
-export function releaseMonths(project: ProductDevelopment | undefined) {
-  if (currentCommercialRelease(project?.releases)) return;
-  if (!project?.releases || project.score === null) return;
-  const { counted, released, unknown } = project.releases;
-  if (unknown) return `at least ${released} of ${counted} months`;
-  return counted < 6
-    ? `${released} of ${counted} full month${counted === 1 ? "" : "s"}`
-    : `${released} of ${counted} months`;
-}
-
-export const releaseGradeNotes: Partial<Record<string, string>> = {
-  Arc: "Arc had a release every month from December 2025 to November 2026. It shut down on December 22, 2026.",
-  "SVG-Edit":
-    "SVG-Edit’s release list shows nothing between December 2025 and November 2026. Version 7.5.0 followed on December 7, 2026.",
-};
-
-const releaseNotes: Partial<Record<string, string>> = {
-  Photoshop:
-    "Adobe calls 27.11 its September release, but it came out on October 5.",
-};
 
 /** Why apps have no grade, by the name `development` gives them. */
 export type DevelopmentReasons = ReadonlyMap<string, string>;
 
-/** What we found. Without a grade that’s the reason, when there is one. */
-export function releaseSummary(
-  { name, score, releases, status }: ProductDevelopment,
-  reasons?: DevelopmentReasons,
-) {
-  if (currentCommercialRelease(releases)) {
-    const summary = "Established commercial product, still updated regularly.";
-    if (name === "Apple Notes" || name === "Finder")
-      return (
-        summary +
-        " " +
-        name +
-        " is part of macOS, which Apple updated on December 21, 2026."
+/** Each sentence behind one grade, as a key and values so each language can say it. */
+export function activityFacts({ record, score }: ProductDevelopment): {
+  key: ActivityKey;
+  values: Record<string, number | string>;
+}[] {
+  const one = (key: ActivityKey, values = {}) => ({ key, values });
+  if (!record) return [one(score === null ? "uncounted" : "kept")];
+  if (record.status === "ended")
+    return [
+      record.endedOn ? one("ended", { date: record.endedOn }) : one("nothing"),
+    ];
+  if (record.kind === "open") {
+    const weeks = record.weeks ?? [];
+    const facts = [
+      one("open", {
+        changes: weeks.reduce((sum, count) => sum + count, 0),
+        busy: weeks.filter((count) => count > 0).length,
+        weeks: weeks.length,
+      }),
+    ];
+    if (
+      !record.partOfRepo &&
+      record.prsMerged !== undefined &&
+      record.prsOpened !== undefined
+    )
+      facts.push(
+        one("pullRequests", {
+          merged: record.prsMerged,
+          opened: record.prsOpened,
+        }),
       );
-    if (name === "TinyPNG")
-      return (
-        summary +
-        " TinyPNG updated its WordPress plugin to 3.9.1 on December 10, 2026."
-      );
-    if (name === "AutoCAD")
-      return (
-        summary +
-        " Autodesk released AutoCAD 2027 on March 25, 2026 and has since announced 2027.1."
-      );
-    if (name === "Skydive")
-      return "Skydive is a mode of ChatGPT for Mac. The grade covers ChatGPT, whose new desktop app came out on July 9, 2026. OpenAI added Skydive on December 14.";
-    return summary;
+    // A count that ends early also has fewer weeks, but the app isn’t new.
+    if (weeks.length < 26 && record.from > "2026-06-29")
+      facts.push(one("newApp"));
+    if (record.shipsVsCode) facts.push(one("shipsVsCode"));
+    return facts;
   }
-  const historical = releases?.discontinued && releaseGradeNotes[name];
-  if (historical && score !== null) return historical;
-  const partial = partialReleaseNote(releases);
-  if (partial) return partial;
-  if (score === null || !releases)
-    return reasons?.get(name) ?? gradeStatusLabel(status ?? "No public record");
-  const { counted, released, first } = releases;
-  const every = released === counted;
-  if (counted >= 12 || !first) {
-    const note = releaseNotes[name];
-    return (
-      (every
-        ? `a public release in each of the last ${counted} months`
-        : `public releases in ${released} of the last ${counted} months`) +
-      (note ? ". " + note : "")
-    );
-  }
-  // The first, partial month never counts, so name the months that do.
-  const from = new Date(lastMonth + "-01T00:00:00Z");
-  from.setUTCMonth(from.getUTCMonth() - counted + 1);
-  const period = periodFrom(from.toISOString().slice(0, 7));
-  if (counted < 6)
-    return `public releases in ${released} of ${counted} full month${counted === 1 ? "" : "s"}, ${period}`;
-  return every
-    ? `a public release in all ${counted} of its full months, ${period}`
-    : `public releases in ${released} of its ${counted} full months, ${period}`;
+  if (record.fixOnly) return [one("fixOnly")];
+  const facts = [
+    one(record.atLeast ? "closedAtLeast" : "closed", {
+      count: record.improvements ?? 0,
+      months: record.monthsWithOne ?? 0,
+    }),
+  ];
+  if (record.monthsFixOnly)
+    facts.push(one("fixMonths", { months: record.monthsFixOnly }));
+  if (record.fromNotes) facts.push(one("fromNotes"));
+  if (record.fromChangeLog) facts.push(one("fromChangeLog"));
+  return facts;
 }
 
-export function changesText({ changes }: ProductDevelopment) {
-  return changes?.commits
-    .map((count, i) => `${changes.labels[i]} ${count.toLocaleString("en-US")}`)
-    .join(", ");
+type ActivityKey =
+  | "open"
+  | "pullRequests"
+  | "newApp"
+  | "shipsVsCode"
+  | "fromNotes"
+  | "fromChangeLog"
+  | "closed"
+  | "closedAtLeast"
+  | "fixMonths"
+  | "fixOnly"
+  | "ended"
+  | "nothing"
+  | "kept"
+  | "uncounted";
+
+function englishFact({
+  key,
+  values,
+}: ReturnType<typeof activityFacts>[number]) {
+  const count = (name: string) => Number(values[name]).toLocaleString("en-US");
+  switch (key) {
+    case "open":
+      return `Changes counted: ${count("changes")}. Weeks with at least one: ${count("busy")} out of ${count("weeks")}.`;
+    case "pullRequests":
+      return `Pull requests merged in the same weeks: ${count("merged")}. Opened: ${count("opened")}.`;
+    case "newApp":
+      return "This app is newer than 26 weeks, so we count every full week since it started.";
+    case "shipsVsCode":
+      return "This app ships Microsoft’s open-source VS Code editor, so we count the work done there.";
+    case "fromChangeLog":
+      return "draw.io publishes each release as one code change, so we count the improvements in its change log.";
+    case "fromNotes":
+      return "ONLYOFFICE publishes its code in batches, so we count the improvements in its release notes.";
+    case "closed":
+      return `Improvements announced from December 2025 to November 2026: ${count("count")}. Months with one: ${count("months")}.`;
+    case "closedAtLeast":
+      return `Improvements announced from December 2025 to November 2026: at least ${count("count")}. Months with one: at least ${count("months")}.`;
+    case "fixMonths":
+      return `Months with only fixes: ${count("months")}.`;
+    case "fixOnly":
+      return "Only fixes came out from December 2025 to November 2026.";
+    case "ended":
+      return `It shut down on ${formatDevelopmentDate(String(values.date), "en-US")}.`;
+    case "nothing":
+      return "Nothing came out from December 2025 to November 2026.";
+    case "kept":
+      return "We haven’t finished counting its recent work, so it keeps its earlier grade.";
+    case "uncounted":
+      return "We haven’t counted its recent work yet.";
+  }
+}
+
+export function activitySummary(
+  item: ProductDevelopment,
+  reasons?: DevelopmentReasons,
+) {
+  if (item.score === null) {
+    const reason = reasons?.get(item.name);
+    if (reason) return reason;
+  }
+  return activityFacts(item).map(englishFact).join(" ");
 }
 
 export function developmentMarkdown(
@@ -326,47 +225,23 @@ export function developmentMarkdown(
   reasons?: DevelopmentReasons,
 ) {
   const items = names.map(development).filter((item) => item !== undefined);
-  const charts = items.flatMap(({ changes }) => (changes ? [changes] : []));
-  // One project’s months start with the project. Several share the full period.
-  const period =
-    (charts.length === 1 ? charts.at(0)?.period : undefined) ?? activityPeriod;
-  const charted = items.flatMap((item) => {
-    const line = changesText(item);
-    return line && item.changes
-      ? [
-          `- [${item.name}](${item.changes.url}): ${line}` +
-            (item.changes.scope ? `. ${item.changes.scope}` : ""),
-        ]
-      : [];
-  });
   return [
-    ...items.map((item) =>
-      [
-        "- " +
-          (item.releases?.source
-            ? `[${item.name}](${item.releases.source})`
-            : item.name),
-        item.releases?.secondSource
-          ? `[Second source](${item.releases.secondSource})`
-          : undefined,
-        item.releases?.discontinued
-          ? gradeStatusLabel("No longer available")
+    ...items.map((item) => {
+      const link = item.changes?.url ?? item.record?.source;
+      return [
+        "- " + (link ? `[${item.name}](${link})` : item.name),
+        item.discontinued
+          ? "No longer available"
           : item.score === null
             ? undefined
             : `${letterGrade(item.score)} (${display(item.score)})`,
-        releaseSummary(item, reasons),
-        item.score === null && reasons?.has(item.name)
-          ? undefined
-          : newSince(item),
+        activitySummary(item, reasons),
       ]
         .filter(Boolean)
-        .join(" · "),
-    ),
+        .join(" · ");
+    }),
     "",
     developmentRule + " " + developmentLimits,
     "",
-    ...(charted.length
-      ? [`Changes to public code per month, ${period}:`, "", ...charted, ""]
-      : []),
   ];
 }

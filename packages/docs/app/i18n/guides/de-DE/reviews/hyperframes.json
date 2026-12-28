@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, unter Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**Auf dem Mac renderte HyperFrames diese Videos etwa zwei- bis fünfmal so schnell wie die Webversion von EffectCraft.** Es brauchte 5,5 bis 19 Sekunden, EffectCraft 16 bis 92."
+      "h": "eeaa957b11b3",
+      "t": "**Auf einem Mac hat HyperFrames diese Videos deutlich schneller gerendert als die Web-Edition von EffectCraft.**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**Auf dem Mac renderte HyperFrames diese Videos etwa zwei- bis fünfmal so schnell wie die Webversion von EffectCraft.** Es brauchte 5,5 bis 19 Sekunden, EffectCraft 16 bis 92."
+      "h": "eeaa957b11b3",
+      "t": "**Auf einem Mac hat HyperFrames diese Videos deutlich schneller gerendert als die Web-Edition von EffectCraft.**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",
@@ -421,12 +421,8 @@
       "t": "So haben wir gemessen, alle Durchläufe"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "Die HyperFrames-Studio-Vorschau einer Titelkarte Autumn show, bei der ein Klick auf den Titel seine Inspector-Einstellungen öffnet, die Bearbeitung des Textes zu Winter show und der Größe von 58px auf 76px die Vorschau live aktualisiert und die Wiederherstellung von Autumn show mit 58px die Auswahl des Titels dann aufhebt"
-    },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "Nutze **HyperFrames** für Videos, die du aus Daten erzeugst. Behalte After Effects für Green-Screen-Arbeit."
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio zeigt in der Vorschau, wie sich der Titel von Autumn show zu Winter show und wieder zurück ändert."
     }
   }
 }

@@ -93,12 +93,12 @@
       "t": "**分頁群組的功能有限。** 您可以命名分頁群組，並將群組放在上方或側邊。如果您想為每個專案建立獨立空間，可以看看 Zen。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一個虛構的 Harbor 野餐筆記頁面。畫面向下捲過幾張彩色卡片，停一下，再捲回頂端。"
+      "h": "437b52a5484b",
+      "t": "Brave 中開啟的 Wikivoyage 羅浮敦指南，畫面呈現群山全景與雷訥空拍照片。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave 中一個虛構的 Harbor 野餐筆記頁面。畫面向下捲過幾張彩色卡片，停一下，再捲回頂端。"
+      "h": "d10c4ad11c9b",
+      "t": "在 Brave 中瀏覽羅浮敦頁面，接著切換為分割檢視並排顯示哈修塔特與馬泰拉。"
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -505,8 +505,8 @@
       "t": "Google Chrome 上方顯示五個分頁，其中三個分頁位於藍色的 Winter trip 分頁群組中，頁面是虛構的 Larkhollow Journal 文章，附有海岸燈塔照片"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "Zen 畫出一頁縮圖的速度比 Chrome 和 Brave **快上三倍以上**。它也最先完成長篇手冊和大型表格。儘管評分不同，Chrome 和 Brave 在這三項測試中的表現相近。"
+      "h": "a1947ce5c235",
+      "t": "**Firefox 和 Zen 完成三項工作都快於 Chrome 和 Brave**，繪製縮圖頁面的速度也遠快得多。Chrome 和 Brave 在三項工作中都很接近。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -585,8 +585,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "Brave 1.101.68 在本機 Harbor picnic notes 頁面以橫向標籤顯示，開啟 Vertical Tabs 後側邊欄會顯示 Studio schedule 和 Reading list 標籤，再關閉即恢復橫向標籤"
+      "h": "77bc36bb29a1",
+      "t": "Brave 中以垂直分頁開啟的四個地點，一鍵即可切換。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",
@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "匯入選項"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "想用瀏覽器內建的廣告封鎖功能，可以選 **Brave**。如果仰賴 Google 帳戶同步裝置，就繼續用 Chrome。"
     }
   }
 }

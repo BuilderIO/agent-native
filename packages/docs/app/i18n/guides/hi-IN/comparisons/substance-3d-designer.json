@@ -329,8 +329,8 @@
       "t": "Substance 3D Designer में पत्थर का मटीरियल, जुड़े हुए ब्लॉक्स, सिलिंडर पर और सपाट इमेज के रूप में दिखाया गया है"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**Mac पर ग्राफ़ खोलने और बदलाव दिखाने में Material Maker सबसे तेज़ रहा।** Designer ने तीनों मैप एक सेकंड से कम में सेव किए, जबकि MaterialCraft को करीब दो और Material Maker को करीब ग्यारह सेकंड लगे।\n\nयह स्पीड ग्रेड MaterialCraft 0.5.0 के Mac ऐप के लिए है। Get वेब वर्ज़न खोलता है, जिसे उन्हीं कामों में लगभग 2 से 8 गुना समय लगा।"
+      "h": "e475e3e16be5",
+      "t": "**Mac पर ग्राफ़ खोलने और बदलाव दिखाने में Material Maker सबसे तेज़ था।** Designer ने तीनों मैप MaterialCraft से पहले सहेजे, जबकि Material Maker काफ़ी पीछे रहा।\n\nDesigner के बगल वाला D, MaterialCraft के Mac ऐप के लिए है। Get ज़्यादा धीमा वेब संस्करण इंस्टॉल करता है, जिसे Material Maker के मुकाबले भी D मिला।"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "6e0eea62d497",
-      "t": "**Mac पर ग्राफ़ खोलने और बदलाव दिखाने में Material Maker सबसे तेज़ रहा।** Designer ने तीनों मैप एक सेकंड से कम में सेव किए, जबकि MaterialCraft को करीब दो और Material Maker को करीब ग्यारह सेकंड लगे।\n\nयह स्पीड ग्रेड MaterialCraft 0.5.0 के Mac ऐप के लिए है। Get वेब वर्ज़न खोलता है, जिसे उन्हीं कामों में लगभग 2 से 8 गुना समय लगा।"
+      "h": "e475e3e16be5",
+      "t": "**Mac पर ग्राफ़ खोलने और बदलाव दिखाने में Material Maker सबसे तेज़ था।** Designer ने तीनों मैप MaterialCraft से पहले सहेजे, जबकि Material Maker काफ़ी पीछे रहा।\n\nDesigner के बगल वाला D, MaterialCraft के Mac ऐप के लिए है। Get ज़्यादा धीमा वेब संस्करण इंस्टॉल करता है, जिसे Material Maker के मुकाबले भी D मिला।"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",
@@ -585,16 +585,16 @@
       "t": "Material Maker 1.8 लकड़ी का मैटेरियल बना रहा है, बीच में Warp और Blend ब्लॉक जुड़े हुए हैं, बाईं ओर ब्लॉक लाइब्रेरी है, और नीचे दाईं ओर 3D पूर्वावलोकन में एक गोल किनारों वाले क्यूब पर लकड़ी का दाना दिख रहा है"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "324b04e9e6c1",
-      "t": "**एक समय में एक मान बदलने पर Material Maker, MaterialCraft के वेब वर्ज़न से अधिक तेज़ी से प्रतिक्रिया देता है।** वहाँ स्तरों को समायोजित करना लगभग तुरंत अपडेट होता है, जबकि MaterialCraft लगभग नौ सेकंड तक रुक सकता है।\n\nMaterial Maker प्रोजेक्ट भी तेज़ी से खोलता है और तैयार टेक्सचर तेज़ी से एक्सपोर्ट करता है। Substance 3D Designer यहाँ शामिल नहीं है, और अन्य ग्राफ़ों पर परिणाम भिन्न हो सकते हैं।"
+      "h": "116558a32946",
+      "t": "**एक बार में एक मान बदलने पर, खासकर लेवल समायोजित करते समय, Material Maker, MaterialCraft के वेब संस्करण से कहीं तेज़ी से प्रतिक्रिया देता है।**\n\nMaterial Maker प्रोजेक्ट भी तेज़ी से खोलता है और तैयार टेक्सचर तेज़ी से एक्सपोर्ट करता है। Substance 3D Designer यहाँ शामिल नहीं है, और दूसरे ग्राफ़ पर नतीजे अलग हो सकते हैं।"
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "954b97b45b2a",
       "t": "एक Mac पर 4,096 × 4,096 पिक्सेल में तीन राउंड · 28 दिसंबर 2026"
     },
     "cmp:substance-3d-designer:add[0].method": {
-      "h": "6959fad706ae",
-      "t": "हमने 26 दिसंबर, 2026 को एक ही Ubuntu 24.04 Linux machine (16 virtual CPUs, 64 GB memory, NVIDIA L4 GPU) पर Material Maker 1.8 (NVIDIA L4 पर Vulkan इस्तेमाल करने वाला native Linux build) और MaterialCraft web 0.5.0 (उसी NVIDIA L4 पर --use-angle=gl के ज़रिए hardware OpenGL के साथ Chrome for Testing 159.0.8154.112 में) का समय नापा। दोनों apps ने दो 4096x4096 8-bit PNG bitmaps से खुद बनाया गया वही graph चलाया, जिसे Levels/Tones और Multiply blend से गुज़ारकर BaseColour, Height और Roughness maps बनाए गए। MaterialCraft अंदरूनी तौर पर WebAssembly में एक CPU thread पर प्रति channel 16 bits पर calculate करता है और एक uncompressed ZIP file के अंदर 8-bit Raw PNGs export करता है; Material Maker default रूप से प्रति channel 16-bit floating point (rgba16f) में GPU पर node graphs render करता है और तीन अलग 8-bit PNG files export करता है। हर app ने तीनों काम पाँच बार बारी-बारी के क्रम में चलाए, एक समय में एक app खुला, एक नए process में, और बीच वाला समय गिना जाता है। हर app को हर काम के लिए 0.1 सेकंड बिना कटौती के मिलता है, और कोई काम तभी गिना जाता है जब कम से कम एक app को एक सेकंड या उससे ज़्यादा लगा हो। Opening, project file की पुष्टि करने से शुरू होता है और तब तक चलता है जब तक 512-pixel preview बनना पूरा करके दो सेकंड तक बदलना बंद नहीं कर देता। एक Levels bound बदलने से color input का Red output maximum 2048-pixel preview पर 0.90 से 0.00 हो जाता है, तब तक जब तक preview दो सेकंड के लिए recolored result पर स्थिर नहीं हो जाता। Exporting, Export/Open पर क्लिक करने से शुरू होता है और तब तक चलता है जब तक output files दो सेकंड तक बदलना बंद नहीं कर देतीं, एक नए session में जिसमें पहले कोई export न हुआ हो। हमने Linux पर NVIDIA L4 graphics card के साथ test किया, macOS या Windows पर नहीं। यह अलग Linux test, Material Maker की तुलना MaterialCraft से करता है। यह test एक bitmap-based Levels और Multiply graph को कवर करता है; procedural noises, FX-Maps और बड़े multi-graph projects अलग नतीजे दे सकते हैं।"
+      "h": "fc5c17e5c071",
+      "t": "हमने 26 दिसंबर, 2026 को एक ही Ubuntu 24.04 Linux machine (16 virtual CPUs, 64 GB memory, NVIDIA L4 GPU) पर Material Maker 1.8 (NVIDIA L4 पर Vulkan इस्तेमाल करने वाला native Linux build) और MaterialCraft web 0.5.0 (उसी NVIDIA L4 पर --use-angle=gl के ज़रिए hardware OpenGL के साथ Chrome for Testing 159.0.8154.112 में) का समय नापा। दोनों apps ने दो 4096x4096 8-bit PNG bitmaps से खुद बनाया गया वही graph चलाया, जिसे Levels/Tones और Multiply blend से गुज़ारकर BaseColour, Height और Roughness maps बनाए गए। MaterialCraft अंदरूनी तौर पर WebAssembly में एक CPU thread पर प्रति channel 16 bits पर calculate करता है और एक uncompressed ZIP file के अंदर 8-bit Raw PNGs export करता है; Material Maker default रूप से प्रति channel 16-bit floating point (rgba16f) में GPU पर node graphs render करता है और तीन अलग 8-bit PNG files export करता है। हर app ने तीनों काम पाँच बार बारी-बारी के क्रम में चलाए, एक समय में एक app खुला, एक नए process में, और बीच वाला समय गिना जाता है। हर app को हर काम के लिए 0.1 सेकंड बिना कटौती के मिलता है, और कोई काम तभी गिना जाता है जब कम से कम एक app को एक सेकंड या उससे ज़्यादा लगा हो। Opening, project file की पुष्टि करने से शुरू होता है और तब तक चलता है जब तक 512-pixel preview बनना पूरा करके दो सेकंड तक बदलना बंद नहीं कर देता। एक Levels bound बदलने से color input का Red output maximum 2048-pixel preview पर 0.90 से 0.00 हो जाता है, तब तक जब तक preview दो सेकंड के लिए recolored result पर स्थिर नहीं हो जाता। Exporting, Export/Open पर क्लिक करने से शुरू होता है और तब तक चलता है जब तक output files दो सेकंड तक बदलना बंद नहीं कर देतीं, एक नए session में जिसमें पहले कोई export न हुआ हो। हमने Linux पर NVIDIA L4 graphics card के साथ test किया, macOS या Windows पर नहीं। यह Linux test, Material Maker की तुलना उस MaterialCraft web संस्करण से करता है जिसे Get इंस्टॉल करता है। Mac पर हमने उसी project के साथ तीन बारी-बारी के राउंड में MaterialCraft 0.5.0 के दोनों संस्करणों की तुलना भी की। Opening में वेब पर 7.7 सेकंड और Mac app में 4.0 सेकंड लगे, editing में 6.2 और 1.5, और exporting में 17.6 और 2.2 सेकंड लगे। यह test एक bitmap-based Levels और Multiply graph को कवर करता है; procedural noises, FX-Maps और बड़े multi-graph projects अलग नतीजे दे सकते हैं।"
     }
   }
 }

@@ -591,10 +591,6 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "O Mermaid Live Editor com um fluxograma fictício de plano de voo de cinco nós onde abrir o menu Export destaca Download PNG ao lado de SVG, e pressionar Escape fecha o menu e restaura o editor"
-    },
-    "rev:mermaid:quickTake": {
-      "h": "1627c9deb353",
-      "t": "Escolha o **Mermaid Live Editor** para diagramas que você revisa como texto. Envie um link novo após cada alteração."
     }
   }
 }

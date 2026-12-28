@@ -5,6 +5,7 @@ import * as Y from "yjs";
 export interface CollabBlock {
   /** The block's Yjs item id; a block rebuilt from text gets a new one. */
   itemId: string;
+  identityId: string | undefined;
   type: string;
   text: string;
 }
@@ -59,6 +60,10 @@ export async function collabBlocks(
         if (!id) throw new Error(`a ${FRAGMENT} block has no Yjs item`);
         return {
           itemId: `${id.client}:${id.clock}`,
+          identityId:
+            node instanceof Y.XmlElement
+              ? node.getAttribute("identityId")
+              : undefined,
           type: node instanceof Y.XmlElement ? node.nodeName : "text",
           text: plainText(node),
         };

@@ -49,8 +49,8 @@
       "t": "O SoundCraft é um estúdio de mixagem gratuito e de código aberto para finalizar um programa com vozes e músicas limpas. É na recuperação de gravações com ruído e nas sessões compartilhadas pela equipe que o Audition se diferencia."
     },
     "rev:soundcraft:v.intro": {
-      "h": "4ec1068155b5",
-      "t": "No **SoundCraft**, o final de uma gravação longa pode ser cortado silenciosamente se a sessão usar uma taxa de amostragem diferente."
+      "h": "b92c352ec648",
+      "t": "O **SoundCraft** permite mixar vozes e músicas que você já gravou. Para gravar a partir de um microfone, use o aplicativo para desktop do desenvolvedor."
     },
     "rev:soundcraft:v.good[0]": {
       "h": "f6e58e06ff98",
@@ -97,8 +97,8 @@
       "t": "SoundCraft com a sessão Midnight Groove e uma faixa inventada de arpejo de porto. Ampliar a linha do tempo mostra o som da nova faixa como uma onda suave, depois voltar ao zoom mostra a visão mais ampla."
     },
     "rev:soundcraft:perf": {
-      "h": "cdf73527ec31",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Limitar e salvar uma gravação de meia hora levou apenas alguns segundos em qualquer um dos dois, contra quase um minuto no SoundCraft, uma pausa que você sentirá toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o suficiente nos três para não decidirem a escolha. Outras tarefas de edição e efeitos não foram cronometrados."
+      "h": "69b385ed53ee",
+      "t": "**O Audition e o Audacity fazem você esperar bem menos que o SoundCraft quando uma gravação longa está pronta para exportar**, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o bastante nos três para não decidir a comparação. Outras tarefas de edição e efeitos não foram cronometradas."
     },
     "rev:soundcraft:method[0][0]": {
       "h": "e4a17394e0c9",
@@ -393,8 +393,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**O Audition e o Audacity fazem você esperar menos quando uma gravação longa está pronta para exportar.** Reduzir os picos de uma gravação de meia hora e salvá-la levou cerca de sete segundos em cada um deles e cerca de 49 no SoundCraft. Você vai sentir essa espera toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas levou alguns segundos nos três apps, então isso não vai ajudar a decidir. Esses foram os únicos trabalhos que cronometramos."
+      "h": "69b385ed53ee",
+      "t": "**O Audition e o Audacity fazem você esperar bem menos que o SoundCraft quando uma gravação longa está pronta para exportar**, uma pausa que você vai sentir toda vez que refizer uma exportação.\n\nAbrir uma gravação longa e mixar uma dúzia de faixas curtas foi rápido o bastante nos três para não decidir a comparação. Outras tarefas de edição e efeitos não foram cronometradas."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -467,10 +467,6 @@
     "rev:soundcraft:slides[2].credit.text": {
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
-    },
-    "rev:soundcraft:quickTake": {
-      "h": "9480a8dcc8ad",
-      "t": "Mixe arquivos WAV existentes no **SoundCraft**. Grave as vozes em outro lugar, porque a edição instalada não pode usar um microfone."
     }
   }
 }

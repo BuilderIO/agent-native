@@ -97,8 +97,8 @@
       "t": "在 SVG-Edit 7.5.0 中绘制的虚构露营地。选中了绿色的大帐篷，帐篷向右移动到湖边，然后回到原位。"
     },
     "rev:svgedit:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator 和 VectorCraft 打开一张细节丰富的地图速度大致相同**，SVG-Edit 慢了大约一秒。换成简单标志，差别可能就没那么明显。\n\n**三款应用保存为 SVG 都很快**，VectorCraft 稍稍领先。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 稍慢一些。对于简单的徽标，差异可能较小。\n\n**三款应用保存为 SVG 的速度都很快**，VectorCraft 略微领先。"
     },
     "rev:svgedit:method[0][0]": {
       "h": "7f3993414f0b",
@@ -305,8 +305,8 @@
       "t": "比较所有免费的 Illustrator 替代品"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator 和 VectorCraft 打开我们的详细地图约需 3.5 秒，比 SVG-Edit 快约一秒。处理简单 Logo 时，差异可能没那么明显。\n\n**三款应用保存 SVG 都很快。** VectorCraft 最先完成，最慢的也不到 2.5 秒。"
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator 和 VectorCraft 打开详细地图的速度大致相同**，SVG-Edit 稍慢一些。对于简单的徽标，差异可能较小。\n\n**三款应用保存为 SVG 的速度都很快**，VectorCraft 略微领先。"
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -429,12 +429,8 @@
       "t": "SVG-Edit 的小房子插图中，选中蓝色房屋主体并点选橙色色板后，只有墙面变了颜色，屋顶、窗户、门和太阳都不变，然后撤销恢复蓝色墙面"
     },
     "rev:svgedit:story:limits-and-print.clip.alt": {
-      "h": "f588bd092ecd",
-      "t": "本地回环中的 SVG-Edit 7.5.0 画布上有一个红色标志矩形，Export 对话框打开显示 PNG 图片类型和 Quality 100，然后按 Escape 关闭对话框回到画布"
-    },
-    "rev:svgedit:quickTake": {
-      "h": "b6d05f454a6b",
-      "t": "要在浏览器里修复网页图形，请用 **SVG-Edit**。如果收到 Illustrator 文件，请对方给一份 SVG 副本。"
+      "h": "1b4bbb871f70",
+      "t": "SVG-Edit 的导出对话框将 PNG 显示为图像类型。"
     }
   }
 }

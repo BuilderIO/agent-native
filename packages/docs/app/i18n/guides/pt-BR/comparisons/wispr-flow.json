@@ -586,20 +586,12 @@
       "t": "Tempo entre parar o ditado e ver o texto"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "3db39b0f8b11",
-      "t": "O Handy mostrou o texto final em menos de 0.4 segundos depois que paramos de gravar. O Wispr Flow levou cerca de meio segundo para a frase curta e pouco menos de um segundo para cada trecho mais longo. A nota de velocidade cobre apenas a espera pelo texto finalizado depois que soltamos o atalho, em três gravações de comprimentos diferentes. Nos três testes de jardim, o OpenWhispr escreveu “overlooking theoking the water” em vez de “overlooking the water”. O Handy, o Hex e o Wispr Flow acertaram as palavras nas nove tentativas de cada um. O OpenWhispr acertou em quatro de nove."
+      "h": "a16b4c725c98",
+      "t": "O Handy mostrou o texto final no menor tempo depois que paramos de gravar, e o Wispr Flow ficou logo atrás. A nota de velocidade cobre apenas a espera pelo texto final depois que soltamos o atalho. Nos três testes do jardim, o OpenWhispr escreveu “overlooking theoking the water” em vez de “overlooking the water”. O Handy, o Hex e o Wispr Flow acertaram as palavras em todas as vezes. O OpenWhispr não."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",
       "t": "Reproduzimos as mesmas três gravações sintéticas em inglês por um microfone virtual em um único Mac a 48 kHz. O Handy 0.10.3 e o Hex 3.9.1 usaram o Parakeet Unified English. O OpenWhispr 1.12.8 usou o Ribbon 1 com limpeza desativada. Iniciamos o cronômetro quando soltamos a tecla de parada e paramos no primeiro quadro da tela que mostrava o texto final em um campo de texto vazio. Também verificamos o quadro anterior. O Handy, o Hex e o OpenWhispr começaram primeiro uma vez cada. Testamos o Wispr Flow 1.6.1959 depois, no mesmo Mac mini M4, com as mesmas gravações. O Mac permaneceu online durante todo o teste. Ignoramos pontuação, maiúsculas e minúsculas, espaços e números escritos como dígitos ao verificar as palavras. Usamos o tempo do meio entre três medições por gravação. As gravações duraram 2.822, 64.364 e 66.365 segundos. O tempo de gravação é excluído."
-    },
-    "alt:wispr-flow:app:handy.rev.clip.alt": {
-      "h": "a6b921b4cb43",
-      "t": "Em uma demo separada no Mac usando o modelo Parakeet Unified English 0.6B do Handy, uma gravação sintética cola Field notes sync check. 3 bench notes ready for Friday review em um documento TextEdit em branco antes de limpar de volta ao vazio"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.caption": {
-      "h": "d9620068a635",
-      "t": "Em uma demo separada no Mac, o Handy usou o Parakeet Unified English 0.6B para transcrever uma gravação para o TextEdit."
     }
   }
 }

@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Final Cut Pro exported far faster than the free editors.** Exporting a one-minute film to ProRes took it about 6 seconds, Kdenlive 17, Shotcut 32 and FilmCraft 74.\n\nFilmCraft was the quickest to open a ten-minute project and to jump around it.";
+  "**Final Cut Pro exported far faster than the free editors.**\n\nFilmCraft was the quickest to open a long project and to jump around it.";
 const method =
   "We timed Final Cut Pro 13.0.1, Kdenlive 26.12.0, FilmCraft 0.21.1’s Mac app and Shotcut 26.11.15 on December 27 and 28, 2026, in one sitting on one MacBook Pro (M5 Pro, 18 cores, 48 GB of memory, macOS 27.2). Each did three rounds, taking turns, and the middle time counts. Each app gets a tenth of a second per job without a deduction, for the jumps a tenth per jump, and a job only counts if at least one app needed a second or more. Opening runs from confirming the switch to a ten-minute edit until all of it has stopped changing on screen, with the app already running. Final Cut Pro needed three actions for that and the others one, and our pauses between actions aren’t counted. For the jumps we clicked the same eight places on the timeline and added up the eight waits, each until the final picture was there. The export is a separate one-minute edit at 1080p and 25 frames a second in ProRes 422 Proxy with stereo sound. It ends when the finished file last changes. The edits use the same source files, a title and music.";
 const limits =

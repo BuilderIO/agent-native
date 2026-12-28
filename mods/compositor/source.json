@@ -4,20 +4,20 @@
   "name": "Compositor",
   "license": {
     "spdx": "MIT",
-    "url": "https://github.com/robbietilton/Compositor/blob/v1.9.5/LICENSE"
+    "url": "https://github.com/robbietilton/Compositor/blob/v2.2.1/LICENSE"
   },
   "upstream": {
     "repository": "https://github.com/robbietilton/Compositor",
-    "tag": "v1.9.5",
-    "commit": "e2b9831308bbfbaa5cd955f1e86c9e56e61139ba",
+    "tag": "v2.2.1",
+    "commit": "bc83bd51e8b0e5c8c853dc5cfcdeba4edde6c558",
     "macosArm64Dmg": {
-      "url": "https://github.com/robbietilton/Compositor/releases/download/v1.9.5/Compositor.dmg",
-      "sha256": "88cf83fc9ba33f4bfc4cf559c1cbb8999ea3c7d7eb50e73bb1149e9b42e65d31",
-      "bytes": 9483184,
+      "url": "https://github.com/robbietilton/Compositor/releases/download/v2.2.1/Compositor.dmg",
+      "sha256": "616746940b069c0908d6b996bd4ebe552ea4c10729375f9fa9b49e3c76e4673b",
+      "bytes": 9642303,
       "bundleName": "Compositor.app",
       "bundleId": "com.wonderassembly.compositor",
-      "bundleVersion": "91",
-      "shortVersion": "1.9.5",
+      "bundleVersion": "96",
+      "shortVersion": "2.2.1",
       "teamId": "3E4X3B9Z9T",
       "executableName": "Compositor",
       "architectures": ["arm64"],

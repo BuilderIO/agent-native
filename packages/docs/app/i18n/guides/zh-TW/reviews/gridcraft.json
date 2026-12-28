@@ -121,8 +121,8 @@
       "t": "在我們檢查的 12 個月份中，Homebrew 每個月都列出一個新版 Excel for Mac。"
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "d2ef1f778971",
-      "t": "第一輪測試後，我們換掉了原本 20 個活頁簿中的 2 個。由一位沒看過任何測試結果的人挑選新版檔案，且每個應用程式都使用相同的這 2 個檔案。20 個檔案中有 2 個是軟體函式庫保留作為自身測試用的範例檔。10 個來自發行者自己的網站。8 個是其他人公開收藏中的範本，我們只能從檔案本身判斷製作者。我們在 GridCraft 的網頁版中修改一個儲存格、儲存副本，再用 Excel for Mac 檢查。12 月 28 日，我們在 GridCraft 開發者提供的網頁版以及透過 Get 安裝的版本中重複了這些修改。全部 20 個活頁簿的畫面與儲存的副本都完全相符。檔案評分會計算成功保留修改，且在兩個應用程式中看起來都正確的副本。GridCraft 的開發評分只涵蓋第一個完整月份，也就是 2026 年 11 月。另一項測試中，另一位使用者使用 GridCraft 命令列工具的早期版本 0.5.0，處理 "
+      "h": "da28c176efb0",
+      "t": "第一輪測試後，我們換掉了原本 20 個活頁簿中的 2 個。由一位沒看過任何測試結果的人挑選新版檔案，且每個應用程式都使用相同的這 2 個檔案。20 個檔案中有 2 個是軟體函式庫保留作為自身測試用的範例檔。10 個來自發行者自己的網站。8 個是其他人公開收藏中的範本，我們只能從檔案本身判斷製作者。我們在 GridCraft 的網頁版中修改一個儲存格、儲存副本，再用 Excel for Mac 檢查。12 月 28 日，我們在 GridCraft 開發者提供的網頁版以及透過 Get 安裝的版本中重複了這些修改。全部 20 個活頁簿的畫面與儲存的副本都完全相符。檔案評分會計算成功保留修改，且在兩個應用程式中看起來都正確的副本。另一項測試中，另一位使用者使用 GridCraft 命令列工具的早期版本 0.5.0，處理 "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -605,8 +605,8 @@
       "t": "在 Microsoft Excel 中開啟的 Microsoft Project Planner 範本"
     },
     "orig:excel:perf.summary": {
-      "h": "732831a12a39",
-      "t": "**GenOffice Sheets 開啟大型活頁簿所用時間不到 Excel 的一半。** LibreOffice Calc 耗時是 Excel 的兩倍多，GridCraft 接近三倍。\n\nExcel 和 GridCraft 幾乎瞬間貼上了大型表格，Calc 和 GenOffice Sheets 則用了幾秒。儲存最快的是 Excel，GenOffice Sheets 緊隨其後。\n\n**較早的測試（12 月 22 日）：** Calc 重新計算和篩選活頁簿最快。Calc 和 GridCraft 的 Mac 應用程式排序比 Excel 快得多。這些結果不計入評級。"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets 開啟大型活頁簿的速度遠快於 Excel**，LibreOffice Calc 和 GridCraft 則遠遠落後。\n\nExcel 和 GridCraft 幾乎同時貼上大型表格，而 Calc 和 GenOffice Sheets 花的時間較長。儲存最快的是 Excel，GenOffice Sheets 緊追在後。\n\n**較早的測試（12 月 22 日）：** Calc 重新計算和篩選活頁簿最快。Calc 和 GridCraft 的 Mac 應用程式排序速度遠快於 Excel。這些結果不計入評級。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -829,20 +829,16 @@
       "t": "GridCraft 網頁版中選取了一張寬表 Region、Jan、Feb 和 Mar，Data 和 Unpivot Columns 會把它在新的 Sheet1 (Unpivoted) 工作表上重塑為整齊的六列 Region、Month 和 Sales，然後復原即恢復寬表"
     },
     "rev:gridcraft:story:formulas.clip.alt": {
-      "h": "bf14ce957202",
-      "t": "本機 loopback 的 GridCraft 網頁版裡有一份虛構零件清單，在 Lookup Monitor arm 下輸入 =XLOOKUP(D2,A2:A6,B2:B6) 會即時算出 129，重新選取結果會在 129 旁顯示公式，然後復原即移除它回到空儲存格"
+      "h": "aba340a42ebc",
+      "t": "GridCraft 顯示 Monitor arm 的 XLOOKUP 結果為 129。選取該儲存格會顯示公式。"
     },
     "rev:gridcraft:story:macros.clip.alt": {
-      "h": "f85974c9cc92",
-      "t": "本機 loopback 的 GridCraft 網頁版中有一張空白表，錄製名為 Answer42 的巨集會在 B2 輸入 42，停止並在 B5 執行會播放 42 並彈出 Ran macro Answer42 提示，然後三次復原即恢復空白表"
+      "h": "9d50263d2315",
+      "t": "執行巨集會在第二個儲存格中輸入 42。"
     },
     "rev:gridcraft:story:pivottables.clip.alt": {
-      "h": "3b0f18d5a0b4",
-      "t": "本機 loopback 的 GridCraft 網頁版中選取了一張虛構的 Region、Month 和 Sales 表，Insert PivotTable、勾選 Region、Month 和 Sales 並把 Month 移到 Column Labels 會按 Feb、Jan 和 Mar 顯示各區並合計 1803，然後把 Month 移回並復原即恢復選取的表"
-    },
-    "rev:gridcraft:quickTake": {
-      "h": "a512f220bda9",
-      "t": "獨自工作時用 **GridCraft**。刪列前先清除篩選，因為隱藏列也可能一起消失。"
+      "h": "fa5797f32586",
+      "t": "GridCraft 的樞紐分析表依地區顯示銷售額，並為每個月份建立獨立欄位。"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

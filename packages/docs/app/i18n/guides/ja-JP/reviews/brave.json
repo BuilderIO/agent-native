@@ -93,12 +93,12 @@
       "t": "**タブグループでできることには限りがあります。** 名前付きのタブグループを作り、上部またはサイドバーに表示できます。プロジェクトごとに独立した場所が欲しい場合は、Zen を検討してください。"
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave で架空の Harbor ピクニックメモページを表示しています。色付きのカードを通り過ぎて下へスクロールし、少し止まってから上へ戻ります。"
+      "h": "437b52a5484b",
+      "t": "Brave で開いた Wikivoyage のロフォーテンガイド。山並みのパノラマとレーヌの空撮写真が表示されています。"
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave で架空の Harbor ピクニックメモページを表示しています。色付きのカードを通り過ぎて下へスクロールし、少し止まってから上へ戻ります。"
+      "h": "d10c4ad11c9b",
+      "t": "Brave でロフォーテンの記事を閲覧し、ハルシュタットとマテーラを並べた分割表示へ切り替えています。"
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -505,8 +505,8 @@
       "t": "上部に5つのタブを表示した Google Chrome。そのうち3つは青い「Winter trip」タブグループに入っています。海岸の灯台の写真が載った、架空の「Larkhollow Journal」の記事を表示"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen はサムネイル1ページ分を描画する速度が Chrome や Brave の3倍以上でした**。長いマニュアルと大きな表も最初に処理を終えました。Chrome と Brave は評価が異なるものの、3つの項目ではほぼ同じ結果でした。"
+      "h": "a1947ce5c235",
+      "t": "**Firefox と Zen は 3 つの作業すべてを Chrome と Brave より早く終え、サムネイルのページの描画もはるかに早かったです。** Chrome と Brave は 3 つの作業すべてで僅差でした。"
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -585,8 +585,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "ローカルの Harbor picnic notes ページで横タブを表示する Brave 1.101.68 で、Vertical Tabs をオンにするとサイドバーに Studio schedule と Reading list のタブが表示され、オフに戻すと横タブに戻ります"
+      "h": "77bc36bb29a1",
+      "t": "Brave の垂直タブに4つの場所が開いており、ワンクリックで切り替えられます。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",
@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "インポートオプション"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "広告ブロック機能を内蔵したブラウザなら **Brave** が便利です。Google アカウントで端末を同期したいなら Chrome を使い続けましょう。"
     }
   }
 }

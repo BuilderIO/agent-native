@@ -373,8 +373,8 @@
       "t": "比較 tldraw 替代方案"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw 與 Excalidraw 感覺都瞬間完成**，每項工作都在三分之一秒或更短內完成，不過 Excalidraw 較快的復原讓它領先一個評級。在同一看板上，AFFiNE 明顯落後，每次編輯要花好幾秒。"
+      "h": "db75a80f961a",
+      "t": "**tldraw 和 Excalidraw 在每項工作中都感覺即時**，不過 Excalidraw 復原較快，因此高一個評級。在同一個白板上，AFFiNE 明顯落後。"
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -597,8 +597,8 @@
       "t": "三輪測試之中位數 · 2026 年 12 月 26 日"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw 與 Excalidraw 感覺都瞬間完成**，每項工作都在三分之一秒或更短內完成，不過 Excalidraw 較快的復原讓它領先一個評級。在同一看板上，AFFiNE 明顯落後，每次編輯要花好幾秒。"
+      "h": "db75a80f961a",
+      "t": "**tldraw 和 Excalidraw 在每項工作中都感覺即時**，不過 Excalidraw 復原較快，因此高一個評級。在同一個白板上，AFFiNE 明顯落後。"
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

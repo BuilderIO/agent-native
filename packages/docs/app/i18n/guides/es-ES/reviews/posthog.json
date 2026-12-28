@@ -453,8 +453,8 @@
       "t": "Ambas permiten abrir la ficha de una persona y ver sus eventos. Amplitude los agrupa por sesión, empezando por la más reciente. PostHog también permite buscarlos y filtrarlos."
     },
     "rev:posthog:perf": {
-      "h": "9a2cd42072f0",
-      "t": "PostHog Cloud abrió los informes de tendencias y de retención en unos 1,8 segundos cada uno. Amplitude tardó unos 3,3 segundos en cada uno. El embudo de tres pasos tardó unos 1,5 segundos en Amplitude y 1,8 segundos en PostHog Cloud."
+      "h": "d1c69d2ea1b9",
+      "t": "PostHog Cloud abrió antes la tendencia diaria y el informe de retención. Amplitude abrió el embudo de tres pasos un poco antes."
     },
     "hl:posthog[0].text": {
       "h": "aeebf4557278",
@@ -511,10 +511,6 @@
     "rev:posthog:story:funnels.clip.alt": {
       "h": "64de09c79a2a",
       "t": "PostHog en Linux muestra un embudo de registro ficticio. De 403 visitantes de la página principal, 42 llegaron a la página de registro y 21 se registraron. El gráfico muestra que 361 visitantes abandonaron en el primer paso. Seleccionar ese paso abre una lista de visitantes."
-    },
-    "rev:posthog:quickTake": {
-      "h": "bb34ffd974f2",
-      "t": "Estima los costos de **PostHog** Cloud según la proporción de eventos ligados a usuarios conocidos. Los eventos anónimos cuestan menos."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Vikunja 是一款开源待办应用，可以部署在自己的服务器上，也可以付费使用托管服务。共享项目可显示为列表、看板、表格或时间线。它的手机应用尚未完成，重复日期的设置也比 Todoist 简单。"
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "将 Todoist 格式的 CSV 导入自托管 **Vikunja** 时，每周期限可能毫无警告地消失。"
+      "h": "746fe1abbf02",
+      "t": "自托管 **Vikunja** 可以共享项目而无需按人头付费。Todoist 为重复任务提供了更多选项。"
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -393,12 +393,12 @@
       "t": "未测试"
     },
     "rev:vikunja:perf": {
-      "h": "66cddafa543d",
-      "t": "**导入项目时 Vikunja 更快；进入第一条任务时 Todoist 更早。**两者都在两秒以内完成了 250 条任务的勾选。"
+      "h": "435e86bb87fc",
+      "t": "**Vikunja 导入项目更快。Todoist 更快让你进入第一个任务。** 两者标记大量任务完成的速度大致相同。"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**导入项目时 Vikunja 更快；进入第一条任务时 Todoist 更早。**两者都在两秒以内完成了 250 条任务的勾选。"
+      "h": "435e86bb87fc",
+      "t": "**Vikunja 导入项目更快。Todoist 更快让你进入第一个任务。** 两者标记大量任务完成的速度大致相同。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -433,12 +433,8 @@
       "t": "自托管 Vikunja 2.9.1 的 Autumn Launch 项目列表中，Share this project 会打开一个设为只读权限的链接共享对话框，然后 Cancel 关闭对话框回到项目列表"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "自托管 Vikunja 2.9.1 里有一份虚构的 Studio upkeep 列表，输入 Water studio ferns every 2 weeks 会创建时间在 2 小时后的任务，打开其详情显示 Repeat Every 2 weeks，然后删除后恢复列表"
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "在自托管 **Vikunja** 中，请在任务内部编辑日期。拖动时间线条块可能会让截止日期保持不变。"
+      "h": "6a12207e4538",
+      "t": "Vikunja 中的任务详情显示该任务每两周重复一次。"
     }
   }
 }

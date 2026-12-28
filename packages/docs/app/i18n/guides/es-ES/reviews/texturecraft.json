@@ -105,8 +105,8 @@
       "t": "La cámara en gris en el modo de horneado de TextureCraft, con una lista de mapas para hornear a la izquierda"
     },
     "rev:texturecraft:perf": {
-      "h": "5af73ca64382",
-      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter** en un Mac, donde Painter hornea en el procesador. Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nLa nota de velocidad corresponde a la aplicación para Mac de TextureCraft, versión 0.7.4. Get abre la versión web, 0.7.3, que todavía no tiene nota de velocidad."
+      "h": "40e07e95b080",
+      "t": "Esta nota corresponde a la versión web de TextureCraft, que es la que instala Get. Fue mucho más lenta que la app de Mac del desarrollador en el mismo Mac. Para trabajos pesados, usa la app de Mac del desarrollador. Esa es la que cronometramos frente a Substance Painter."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -441,8 +441,8 @@
       "t": "Una máquina de pintura verde con tarros de colores en Substance 3D Painter, con los materiales a la izquierda y las capas a la derecha"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter.** Painter exportó las texturas en aproximadamente la mitad de tiempo.\n\nLa nota de velocidad corresponde a la aplicación para Mac de TextureCraft, versión 0.7.4. Get abre la versión web, 0.7.3, que todavía no tiene nota de velocidad."
+      "h": "a4c8104e21fc",
+      "t": "**TextureCraft creó un proyecto y horneó sus mapas antes que Substance 3D Painter** en un Mac, donde Painter hornea en el procesador. Painter exportó las texturas mucho antes.\n\nLa B junto a Painter corresponde a la app de Mac de TextureCraft. Get instala la edición web, más lenta, que obtuvo una D frente a la app de Mac."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -499,10 +499,6 @@
     "rev:texturecraft:story:game-textures.clip.alt": {
       "h": "5ed29f06f67e",
       "t": "En TextureCraft, Budget maps enumera cuánta memoria necesitan los mapas de textura de un jarrón de ladrillo y su soporte. Elegir formatos comprimidos sin niveles mip baja el total de 29.33 MB a 7 MB. Después se cierra la ventana."
-    },
-    "rev:texturecraft:quickTake": {
-      "h": "1e9a4751ec88",
-      "t": "Empieza de cero en **TextureCraft** si quieres pintar sobre una textura plana y ver cada pincelada en el modelo."
     }
   }
 }

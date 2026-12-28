@@ -15,8 +15,6 @@ export const mermaid: AppGuide = {
   id: "mermaid",
   name: "Mermaid Live Editor",
   path: "/apps/reviews/mermaid/",
-  quickTake:
-    "Choose **Mermaid Live Editor** for diagrams you revise as text. Send a fresh link after each change.",
   title:
     "Mermaid Live Editor review 2027: A free Lucidchart alternative for diagrams you type",
   description:

@@ -1599,6 +1599,8 @@ export default {
       figImportSaving: "{{total}}개 중 {{saved}}개 프레임 저장 중",
       figImportFramesSkippedWarning:
         "너무 복잡해서 가져올 수 없는 프레임 {{count}}개를 건너뛰었습니다: {{names}}",
+      figImportLayersSkippedWarning:
+        "프레임 밖에 있는 레이어 {{count}}개를 가져오지 않았습니다: {{names}}",
       figUploadImagesSkippedWarning:
         "Skipped embedded images ({{count}}) because browser uploads have a per-image limit.",
       htmlDescription:

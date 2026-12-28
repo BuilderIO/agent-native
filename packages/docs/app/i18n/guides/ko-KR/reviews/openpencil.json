@@ -57,8 +57,8 @@
       "t": "OpenPencil에서는 로컬 Figma 파일을 무료로 편집할 수 있어요. 디자인을 수정할 때 어떻게 작동하는지, 프로토타입, 플러그인, 팀 라이브러리가 없으면 어떤 점이 아쉬운지 알아보세요."
     },
     "rev:openpencil:v.intro": {
-      "h": "0d9ca2879c0a",
-      "t": "디자인은 **OpenPencil**에서 잘못돼 보일 수 있지만 동료가 Figma에서 열면 온전하게 돌아올 수 있습니다."
+      "h": "e5ed1e986ae0",
+      "t": "**OpenPencil**을 사용하면 계정 없이도 오프라인에서 Figma 파일을 편집할 수 있습니다. 화면을 프로토타입으로 연결해야 한다면 Figma를 계속 사용하세요."
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -97,8 +97,8 @@
       "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 로열 블루 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
     },
     "rev:openpencil:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft는 세 작업 모두에서 계속 빨랐습니다.** 도형 수백 개를 복제하는 데 OpenPencil은 약 12초가 걸렸고, 큰 그림을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(자사 제품)이었습니다.\n\n이미지 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design은 약 1초가 걸렸습니다."
+      "h": "7283a8976deb",
+      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n그림 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design이 더 느렸습니다."
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -151,10 +151,6 @@
     "rev:openpencil:method[6][2]": {
       "h": "c6cd6f6d03d4",
       "t": "와 Agent-Native 버전의 설정을 바탕으로 산정했습니다. 실시간 편집이나 AI 채팅은 테스트하지 않았습니다."
-    },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "개발 점수는 최초 공개 이후 최근 12개월을 기준으로, 공개 릴리스가 있었던 달의 비율을 계산합니다. OpenPencil은 2026년 3월 1일에 처음 공개되었으며 6월과 7월에는 릴리스가 없었습니다."
     },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
@@ -497,8 +493,8 @@
       "t": "오픈 소스 디자인 서버와 프로토타입을 원하는 팀에 적합"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft는 세 작업 모두에서 계속 빨랐습니다.** 도형 수백 개를 복제하는 데 OpenPencil은 약 12초가 걸렸고, 큰 그림을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(자사 제품)이었습니다.\n\n이미지 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design은 약 1초가 걸렸습니다."
+      "h": "7283a8976deb",
+      "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n그림 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design이 더 느렸습니다."
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",
@@ -603,10 +599,6 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "가상의 Hello. 제목이 선택된 전체 화면 OpenPencil 데모 캔버스에서 두 번 클릭하면 제목이 Spring launch notes are ready for everyone today으로 편집되고, 실행 취소하면 Hello.로 복원됩니다"
-    },
-    "rev:openpencil:quickTake": {
-      "h": "efe6b29ef44d",
-      "t": "계정 없이 오프라인으로 디자인하려면 **OpenPencil**을 쓰고, 화면 전체를 연결하는 프로토타입에는 Figma를 유지하세요."
     }
   }
 }

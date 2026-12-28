@@ -62,7 +62,7 @@ export const localPhotosTrial: Trial = {
 };
 
 const cloudSummary =
-  "Google Photos uploaded the photos about a second and a half sooner. Immich was much quicker at downloading the album, finishing in less than a fifth of the time. Creating an album took about three seconds in either app.";
+  "Google Photos uploaded the photos sooner. Immich was much quicker at downloading the album. Creating an album took about the same time in either app.";
 
 export const googlePhotosPerformance = {
   summary: cloudSummary,

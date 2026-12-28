@@ -1,0 +1,2486 @@
+{
+  "Ableton Live": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 65.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 5,
+    "monthsWithOne": 2,
+    "monthsFixOnly": 8,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://www.ableton.com/en/release-notes/live-12/",
+    "months": [0, 0, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0]
+  },
+  "Adobe Acrobat": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 16,
+    "monthsWithOne": 7,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://news.adobe.com/news/2026/09/adobe-productivity-agent-in-acrobat-now-transforms-complex-documents",
+    "months": [2, 3, null, null, 0, 1, 1, 1, 0, 7, 0, 1]
+  },
+  "Adobe After Effects": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 93.3,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 21,
+    "monthsWithOne": 5,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://blog.adobe.com/en/publish/2026/01/20/new-ai-powered-video-editing-tools-premiere-major-motion-design-upgrades-after-effects",
+    "months": [null, 7, null, null, 4, null, 3, null, null, 1, null, 6]
+  },
+  "Adobe Illustrator": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 19,
+    "monthsWithOne": 6,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://community.adobe.com/questions-652/illustrator-30-2-partner-models-firefly-boards-tiff-export-cloud-export-scaling-enhancements-and-more-1549448",
+    "months": [null, null, 5, 2, null, 3, 6, null, 1, 2, null, 0]
+  },
+  "Adobe InDesign": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 93.3,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 12,
+    "monthsWithOne": 5,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://community.adobe.com/announcements-670/indesign-21-3-edit-with-adobe-express-enhanced-flex-layout-and-more-1554728",
+    "months": [null, 2, null, 3, null, null, 1, 0, 3, 0, null, 3]
+  },
+  "Adobe Lightroom": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 21,
+    "monthsWithOne": 6,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://community.adobe.com/announcements-678/lightroom-10-0-fix-blinks-shoot-tethered-and-add-cinematic-glow-1654101",
+    "months": [null, null, 2, null, 3, 0, 3, null, 2, 2, null, 9]
+  },
+  "AFFiNE": {
+    "kind": "open",
+    "status": "complete",
+    "score": 98.5,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      18, 10, 8, 15, 8, 2, 14, 10, 10, 2, 7, 13, 3, 2, 8, 0, 2, 6, 18, 4, 9, 54,
+      13, 6, 6, 13
+    ],
+    "weekPoints": [
+      14, 9.5, 5.5, 12, 6.5, 2, 12, 8.5, 9.5, 1.5, 6.5, 9, 2.5, 1.5, 7.5, 0, 2,
+      4.5, 15.5, 4, 7, 40, 12, 5.5, 5, 11.5
+    ],
+    "prsOpened": 541,
+    "prsMerged": 329,
+    "repo": "toeverything/AFFiNE"
+  },
+  "Agent-Native Calendar": {
+    "kind": "open",
+    "status": "complete",
+    "score": 97.7,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      7, 15, 10, 7, 6, 10, 9, 14, 21, 19, 8, 11, 23, 12, 6, 1, 4, 3, 4, 2, 11,
+      9, 3, 1, 0, 3
+    ],
+    "weekPoints": [
+      6.5, 13.5, 8, 5, 4.5, 7.5, 7, 11.5, 15.5, 16, 6, 10, 20, 9.5, 5, 0.5, 3,
+      2.5, 3, 2, 9, 7, 2, 1, 0, 1.5
+    ],
+    "prsOpened": 9705,
+    "prsMerged": 9096,
+    "repo": "BuilderIO/agent-native",
+    "partOfRepo": true
+  },
+  "Agent-Native Clips": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      24, 36, 35, 29, 16, 40, 21, 48, 53, 38, 30, 34, 46, 41, 39, 39, 32, 38,
+      29, 29, 36, 17, 24, 16, 13, 28
+    ],
+    "weekPoints": [
+      20, 29.5, 29.5, 24.5, 14, 32, 18.5, 39, 40, 31.5, 23.5, 26.5, 37.5, 34.5,
+      31.5, 34.5, 27, 32.5, 25.5, 26, 29.5, 15, 21, 14, 10.5, 26
+    ],
+    "prsOpened": 9705,
+    "prsMerged": 9096,
+    "repo": "BuilderIO/agent-native",
+    "partOfRepo": true
+  },
+  "Agent-Native Design": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      51, 22, 19, 11, 17, 25, 13, 23, 36, 34, 37, 108, 117, 85, 104, 56, 52, 40,
+      27, 23, 41, 60, 126, 59, 53, 39
+    ],
+    "weekPoints": [
+      46, 20.5, 16, 9.5, 16, 17.5, 10, 20, 30, 27.5, 32, 100, 98, 72, 92.5, 49,
+      44, 34.5, 21.5, 19.5, 36, 46, 101.5, 50.5, 41, 31
+    ],
+    "prsOpened": 9705,
+    "prsMerged": 9096,
+    "repo": "BuilderIO/agent-native",
+    "partOfRepo": true
+  },
+  "Agent-Native Mail": {
+    "kind": "open",
+    "status": "complete",
+    "score": 98.5,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      5, 10, 8, 7, 1, 6, 6, 13, 14, 18, 13, 17, 43, 34, 5, 4, 7, 7, 6, 10, 14,
+      23, 5, 1, 3, 5
+    ],
+    "weekPoints": [
+      3.5, 8, 6.5, 5, 0.5, 3.5, 4, 11, 10.5, 14, 11, 14, 36.5, 30, 3, 3.5, 6, 7,
+      5, 9, 12.5, 19, 3.5, 0.5, 1.5, 4
+    ],
+    "prsOpened": 9705,
+    "prsMerged": 9096,
+    "repo": "BuilderIO/agent-native",
+    "partOfRepo": true
+  },
+  "Amplitude": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 54,
+    "monthsWithOne": 12,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://amplitude.com/releases/feed.xml",
+    "months": [7, 3, 6, 5, 4, 7, 5, 4, 4, 3, 4, 2]
+  },
+  "Anarlog": {
+    "kind": "open",
+    "status": "complete",
+    "score": 98.5,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      82, 38, 112, 80, 125, 119, 132, 180, 86, 153, 118, 77, 60, 116, 57, 15,
+      32, 10, 0, 6, 32, 53, 99, 279, 192, 232
+    ],
+    "weekPoints": [
+      64.5, 27, 97.5, 69.5, 103.5, 96.5, 114, 154.5, 71, 128.5, 101, 66, 53.5,
+      105, 49, 12, 26.5, 7.5, 0, 4, 27.5, 47.5, 89.5, 237, 164, 188.5
+    ],
+    "prsOpened": 3514,
+    "prsMerged": 3232,
+    "repo": "fastrepl/anarlog"
+  },
+  "AppFlowy": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      1, 4, 5, 9, 8, 14, 17, 24, 13, 4, 22, 16, 12, 6, 14, 20, 19, 20, 26, 6, 7,
+      3, 22, 25, 44, 45
+    ],
+    "weekPoints": [
+      1, 3, 4, 9, 6.5, 13.5, 16.5, 23, 12, 4, 20, 14.5, 11.5, 5, 14, 19.5, 18.5,
+      18, 23, 5, 7, 3, 19, 22, 37, 42
+    ],
+    "prsOpened": 647,
+    "prsMerged": 433,
+    "repo": "AppFlowy-IO/AppFlowy"
+  },
+  "Apple Notes": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 23.3,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 2,
+    "monthsWithOne": 1,
+    "monthsFixOnly": 2,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://macrumors.com/2026/09/17/new-features-changes-macos-27/",
+    "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0]
+  },
+  "Arc": {
+    "kind": "closed",
+    "status": "ended",
+    "score": 0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 1,
+    "monthsWithOne": 1,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://macrumors.com/2026/12/22/arc-browser-shuts-down-today",
+    "endedOn": "2026-12-22",
+    "months": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      null,
+      1,
+      null
+    ]
+  },
+  "ArmorPaint": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      33, 14, 24, 7, 9, 11, 40, 31, 27, 11, 29, 45, 13, 51, 60, 48, 77, 29, 46,
+      23, 10, 65, 32, 20, 58, 13
+    ],
+    "weekPoints": [
+      21, 8, 15.5, 3.5, 6.5, 7.5, 25, 22, 20, 6, 19, 29.5, 11, 36, 41.5, 34.5,
+      52.5, 20.5, 27.5, 13.5, 9.5, 48.5, 23, 13, 40.5, 9
+    ],
+    "prsOpened": 77,
+    "prsMerged": 30,
+    "repo": "armory3d/armory",
+    "partOfRepo": true
+  },
+  "Audacity": {
+    "kind": "open",
+    "status": "complete",
+    "score": 99.2,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      19, 19, 19, 10, 16, 9, 5, 1, 16, 9, 16, 18, 13, 12, 6, 6, 10, 12, 8, 7, 8,
+      9, 13, 13, 49, 3
+    ],
+    "weekPoints": [
+      12.5, 14, 13, 6.5, 14, 7.5, 4, 0.5, 11, 6.5, 10.5, 13, 9.5, 9, 4, 5.5,
+      7.5, 9.5, 6, 6, 7, 7.5, 10, 10.5, 39, 2
+    ],
+    "prsOpened": 691,
+    "prsMerged": 526,
+    "repo": "audacity/audacity"
+  },
+  "Brave": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      82, 95, 191, 139, 137, 100, 208, 109, 105, 199, 85, 105, 145, 123, 179,
+      77, 20, 169, 107, 123, 254, 104, 127, 288, 116, 36
+    ],
+    "weekPoints": [
+      63, 73.5, 132.5, 111, 111, 76.5, 144, 86.5, 77, 140, 66, 85.5, 105.5, 94,
+      128, 62.5, 17, 118, 84.5, 101.5, 194.5, 87, 105, 206.5, 98, 29.5
+    ],
+    "prsOpened": 5279,
+    "prsMerged": 4444,
+    "repo": "brave/brave-core"
+  },
+  "CADCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-12",
+    "to": "2026-12-27",
+    "weeks": [133, 216, 152, 155, 63, 153, 138, 175, 120, 199, 726],
+    "weekPoints": [
+      104, 146.5, 109.5, 114.5, 43, 109, 111, 137.5, 85, 147.5, 532
+    ],
+    "prsOpened": 3122,
+    "prsMerged": 2165,
+    "repo": "storytold/cadcraft"
+  },
+  "Cap": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      142, 35, 52, 133, 27, 100, 15, 8, 12, 28, 56, 24, 14, 12, 31, 161, 449,
+      122, 247, 375, 358, 260, 393, 352, 118, 159
+    ],
+    "weekPoints": [
+      98.5, 25, 36, 106.5, 19, 77.5, 11.5, 7, 11, 27.5, 49, 20, 12, 10.5, 26,
+      131.5, 380.5, 102.5, 205, 297, 274, 191, 301, 288, 93, 124.5
+    ],
+    "prsOpened": 4147,
+    "prsMerged": 2433,
+    "repo": "CapSoftware/Cap"
+  },
+  "ChartDB": {
+    "kind": "open",
+    "status": "complete",
+    "score": 4.4,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "weekPoints": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2.5, 0, 0, 0, 0, 0, 0,
+      0, 0
+    ],
+    "prsOpened": 49,
+    "prsMerged": 22,
+    "repo": "chartdb/chartdb"
+  },
+  "ChatGPT": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 89,
+    "monthsWithOne": 12,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "months": [4, 3, 6, 7, 2, 5, 7, 6, 10, 23, 10, 6]
+  },
+  "Claude Code": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 57,
+    "monthsWithOne": 12,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://code.claude.com/docs/en/changelog.md",
+    "months": [4, 4, 8, 3, 7, 6, 6, 3, 2, 8, 3, 3]
+  },
+  "CodeEdit": {
+    "kind": "open",
+    "status": "complete",
+    "score": 2.7,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "weekPoints": [
+      0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "prsOpened": 12,
+    "prsMerged": 1,
+    "repo": "CodeEditApp/CodeEdit"
+  },
+  "Codex CLI": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      16, 168, 195, 238, 180, 230, 268, 329, 281, 278, 327, 354, 391, 301, 256,
+      194, 233, 323, 327, 286, 387, 292, 372, 385, 369, 276
+    ],
+    "weekPoints": [
+      12, 140.5, 170.5, 204.5, 155, 202, 230.5, 282, 248, 255, 303.5, 328,
+      340.5, 253, 218.5, 167.5, 206.5, 279.5, 293.5, 246, 335, 245, 318, 338,
+      316.5, 231.5
+    ],
+    "prsOpened": 8256,
+    "prsMerged": 7947,
+    "repo": "openai/codex"
+  },
+  "ComfyUI": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      10, 25, 14, 13, 26, 19, 23, 24, 17, 30, 38, 26, 31, 29, 36, 23, 30, 20,
+      27, 31, 33, 18, 38, 32, 35, 21
+    ],
+    "weekPoints": [
+      7.5, 17, 10.5, 9, 19, 15, 18.5, 18, 15, 21, 27.5, 18.5, 22.5, 23.5, 29,
+      16.5, 24, 17.5, 21, 22.5, 24.5, 12.5, 27.5, 25.5, 26, 16.5
+    ],
+    "prsOpened": 2599,
+    "prsMerged": 1101,
+    "repo": "Comfy-Org/ComfyUI"
+  },
+  "Compositor": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-09-21",
+    "to": "2026-12-27",
+    "weeks": [93, 39, 50, 30, 33, 34, 32, 2, 31, 23, 17, 6, 11, 17],
+    "weekPoints": [
+      66.5, 28.5, 36, 24, 24.5, 22.5, 23.5, 1, 19.5, 17, 12.5, 4, 10.5, 14
+    ],
+    "prsOpened": 180,
+    "prsMerged": 64,
+    "repo": "robbietilton/Compositor"
+  },
+  "Concat": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-08-31",
+    "to": "2026-12-27",
+    "weeks": [
+      51, 26, 87, 85, 52, 23, 121, 74, 19, 72, 70, 85, 101, 45, 31, 31, 27
+    ],
+    "weekPoints": [
+      44.5, 21.5, 70, 75, 37.5, 19, 95.5, 53, 17.5, 54, 56, 64.5, 84, 38, 23,
+      29, 22.5
+    ],
+    "prsOpened": 322,
+    "prsMerged": 128,
+    "repo": "jub0t/Concat"
+  },
+  "Conductor": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 80,
+    "monthsWithOne": 12,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://www.conductor.build/changelog",
+    "months": [11, 8, 6, 8, 5, 4, 8, 6, 4, 10, 1, 9]
+  },
+  "Cursor": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 60,
+    "monthsWithOne": 12,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://cursor.com/changelog/page/14",
+    "months": [6, 4, 5, 6, 6, 11, 8, 3, 4, 2, 3, 2]
+  },
+  "darktable": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      7, 10, 3, 40, 10, 35, 26, 25, 23, 28, 34, 31, 17, 39, 11, 45, 42, 36, 57,
+      41, 39, 24, 28, 33, 13, 1
+    ],
+    "weekPoints": [
+      3.5, 6, 1.5, 29.5, 7, 24.5, 17.5, 17, 16, 17.5, 23.5, 20, 10.5, 26, 9,
+      32.5, 29, 26, 44.5, 28, 26, 17, 19.5, 22, 8, 1
+    ],
+    "prsOpened": 1436,
+    "prsMerged": 1215,
+    "repo": "darktable-org/darktable"
+  },
+  "DataGrip": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 93.3,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 31,
+    "monthsWithOne": 5,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://www.jetbrains.com/help/datagrip/2025.3/release-notes-datagrip.html",
+    "months": [8, null, null, 7, null, 1, null, 8, null, null, null, 7]
+  },
+  "dbdiagram.io": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 85.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 9,
+    "monthsWithOne": 7,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://docs.dbdiagram.io/release-notes/page/2/",
+    "months": [2, 0, 1, 1, 1, 0, 0, 1, 2, 1, 0, 0]
+  },
+  "DBeaver": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      22, 27, 18, 16, 24, 21, 20, 33, 29, 42, 49, 32, 23, 31, 32, 43, 52, 39,
+      68, 48, 71, 79, 83, 76, 37, 45
+    ],
+    "weekPoints": [
+      15.5, 19, 13, 11, 17, 12.5, 14, 21, 20.5, 31, 36, 23.5, 14.5, 22.5, 25.5,
+      33.5, 38.5, 31, 52, 36.5, 51.5, 63.5, 62.5, 57.5, 27.5, 37
+    ],
+    "prsOpened": 1642,
+    "prsMerged": 1415,
+    "repo": "dbeaver/dbeaver"
+  },
+  "DbGate": {
+    "kind": "open",
+    "status": "complete",
+    "score": 71.7,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      3, 0, 5, 9, 4, 5, 7, 2, 2, 0, 3, 9, 11, 2, 1, 2, 5, 2, 1, 3, 1, 4, 1, 0,
+      5, 0
+    ],
+    "weekPoints": [
+      1.5, 0, 4.5, 5, 3, 4, 5, 1.5, 2, 0, 2.5, 5.5, 7.5, 2, 1, 2, 3, 2, 1, 3, 1,
+      3, 0.5, 0, 4.5, 0
+    ],
+    "prsOpened": 117,
+    "prsMerged": 65,
+    "repo": "dbgate/dbgate"
+  },
+  "DeckCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-12",
+    "to": "2026-12-27",
+    "weeks": [417, 179, 108, 103, 74, 46, 175, 86, 56, 47, 47],
+    "weekPoints": [317, 117, 72, 68, 51, 33.5, 138, 54.5, 36.5, 34.5, 29],
+    "prsOpened": 2121,
+    "prsMerged": 1260,
+    "repo": "storytold/deckcraft"
+  },
+  "DesignCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-05",
+    "to": "2026-12-27",
+    "weeks": [315, 426, 232, 150, 146, 208, 72, 41, 186, 129, 520, 172],
+    "weekPoints": [
+      259, 312, 163.5, 100.5, 99, 154.5, 50, 30, 138, 97, 370.5, 122
+    ],
+    "prsOpened": 2919,
+    "prsMerged": 2122,
+    "repo": "storytold/designcraft"
+  },
+  "draw.io": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 16,
+    "monthsWithOne": 12,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://github.com/jgraph/drawio/blob/dev/ChangeLog",
+    "fromChangeLog": true,
+    "months": [1, 2, 4, 1, 1, 1, 1, 1, 1, 1, 1, 1]
+  },
+  "drawDB": {
+    "kind": "open",
+    "status": "complete",
+    "score": 58.3,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      4, 2, 2, 1, 0, 2, 3, 1, 2, 3, 1, 1, 3, 2, 0, 2, 2, 2, 2, 1, 2, 2, 1, 2, 1,
+      2
+    ],
+    "weekPoints": [
+      3, 1, 1, 1, 0, 2, 2.5, 0.5, 1, 2.5, 0.5, 0.5, 2.5, 1, 0, 2, 2, 1.5, 1.5,
+      0.5, 1.5, 1, 0.5, 1, 1, 1.5
+    ],
+    "prsOpened": 185,
+    "prsMerged": 103,
+    "repo": "drawdb-io/drawdb"
+  },
+  "Dropbox": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 45,
+    "monthsWithOne": 10,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://www.dropbox.com/release-notes",
+    "months": [1, 1, null, 4, 1, 4, 6, 2, 7, 13, 6, null]
+  },
+  "EffectCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-05",
+    "to": "2026-12-27",
+    "weeks": [354, 417, 151, 394, 251, 177, 155, 46, 78, 158, 350, 170],
+    "weekPoints": [
+      259, 287.5, 102, 282, 199.5, 131, 120.5, 35.5, 64, 123.5, 256, 130
+    ],
+    "prsOpened": 3295,
+    "prsMerged": 2155,
+    "repo": "storytold/effectcraft"
+  },
+  "Emdash": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      27, 74, 148, 98, 57, 240, 79, 16, 18, 34, 30, 24, 17, 11, 16, 4, 7, 25, 8,
+      1, 2, 33, 120, 52, 49, 186
+    ],
+    "weekPoints": [
+      22.5, 64, 129, 86, 49.5, 210, 70.5, 15, 16, 29, 25, 22.5, 15.5, 8, 14,
+      3.5, 5.5, 24, 8, 1, 2, 31, 115, 45.5, 38.5, 163
+    ],
+    "prsOpened": 1096,
+    "prsMerged": 852,
+    "repo": "generalaction/emdash"
+  },
+  "Ente Photos": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      21, 111, 24, 24, 51, 70, 48, 53, 32, 34, 47, 42, 10, 40, 53, 54, 91, 57,
+      45, 35, 73, 76, 48, 63, 70, 27
+    ],
+    "weekPoints": [
+      12.5, 74.5, 19.5, 19.5, 37.5, 55, 36.5, 42.5, 22.5, 26.5, 40, 33, 6, 31,
+      44.5, 46, 78, 44.5, 38.5, 27, 57.5, 56, 38, 48, 51.5, 19
+    ],
+    "prsOpened": 4020,
+    "prsMerged": 3522,
+    "repo": "ente/ente",
+    "partOfRepo": true
+  },
+  "Excalidraw": {
+    "kind": "open",
+    "status": "complete",
+    "score": 98.2,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      3, 10, 10, 6, 2, 16, 2, 0, 2, 1, 5, 5, 16, 8, 6, 5, 5, 10, 2, 7, 8, 6, 10,
+      19, 9, 3
+    ],
+    "weekPoints": [
+      2.5, 9.5, 9, 5, 2, 12, 2, 0, 2, 1, 4.5, 5, 13.5, 7.5, 4.5, 4, 4.5, 8.5, 2,
+      6, 6.5, 5.5, 9.5, 17.5, 7.5, 3
+    ],
+    "prsOpened": 1196,
+    "prsMerged": 204,
+    "repo": "excalidraw/excalidraw"
+  },
+  "FigCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-12",
+    "to": "2026-12-27",
+    "weeks": [312, 221, 316, 208, 209, 88, 179, 365, 338, 115, 183],
+    "weekPoints": [
+      221, 143, 253.5, 146, 151, 66, 140.5, 267.5, 298.5, 96, 143.5
+    ],
+    "prsOpened": 2954,
+    "prsMerged": 2450,
+    "repo": "storytold/figcraft"
+  },
+  "Figma": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 37,
+    "monthsWithOne": 12,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://www.figma.com/release-notes/",
+    "months": [2, 1, 3, 1, 1, 1, 5, 3, 5, 2, 8, 5]
+  },
+  "FilmCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-05",
+    "to": "2026-12-27",
+    "weeks": [413, 174, 216, 328, 164, 122, 70, 373, 246, 289, 155, 22],
+    "weekPoints": [
+      314, 128, 139, 234.5, 116.5, 90.5, 51, 262.5, 155, 217.5, 115.5, 13
+    ],
+    "prsOpened": 4124,
+    "prsMerged": 2032,
+    "repo": "storytold/filmcraft"
+  },
+  "Final Cut Pro": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 90.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 17,
+    "monthsWithOne": 4,
+    "monthsFixOnly": 1,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://support.apple.com/102825",
+    "months": [0, 3, 0, 0, 0, 0, 7, 0, 0, 1, 0, 6]
+  },
+  "Finder": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 11.7,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 1,
+    "monthsWithOne": 1,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://macrumors.com/2026/09/17/new-features-changes-macos-27/",
+    "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]
+  },
+  "Firefox": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      713, 880, 720, 884, 914, 769, 781, 1046, 765, 1027, 1073, 1200, 1307, 618,
+      1210, 1231, 758, 1057, 1276, 1401, 1633, 1442, 1425, 1524, 1462, 507
+    ],
+    "weekPoints": [
+      508, 644.5, 535, 635, 642.5, 546, 565.5, 749, 561.5, 736, 768.5, 873,
+      943.5, 440.5, 838, 907, 539.5, 764, 912, 966.5, 1171.5, 1040.5, 1029,
+      1087.5, 1057, 366.5
+    ],
+    "repo": "mozilla-firefox/firefox"
+  },
+  "FreeCAD": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      21, 43, 38, 24, 29, 37, 42, 40, 53, 37, 91, 50, 56, 46, 41, 36, 12, 13,
+      52, 29, 30, 22, 17, 55, 38, 42
+    ],
+    "weekPoints": [
+      17, 30, 26.5, 16.5, 20, 26, 31.5, 28, 37, 28.5, 69.5, 40.5, 44.5, 34.5,
+      25.5, 26, 8, 8.5, 39, 23, 25, 16, 13, 41, 29, 27.5
+    ],
+    "prsOpened": 2508,
+    "prsMerged": 1872,
+    "repo": "FreeCAD/FreeCAD"
+  },
+  "GenOffice Docs": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-08-03",
+    "to": "2026-12-27",
+    "weeks": [
+      10, 7, 3, 4, 9, 17, 31, 47, 50, 19, 21, 14, 21, 39, 25, 37, 28, 22, 25, 5,
+      14
+    ],
+    "weekPoints": [
+      8.5, 6, 3, 3.5, 7.5, 10.5, 20, 30, 35.5, 14.5, 18, 12.5, 18, 32.5, 21,
+      27.5, 20.5, 17.5, 22.5, 4, 11
+    ],
+    "prsOpened": 2211,
+    "prsMerged": 1764,
+    "repo": "genspark-ai/genoffice",
+    "partOfRepo": true
+  },
+  "GenOffice Sheets": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-08-03",
+    "to": "2026-12-27",
+    "weeks": [
+      10, 4, 4, 7, 8, 17, 20, 41, 47, 18, 17, 12, 24, 35, 16, 16, 12, 18, 17,
+      13, 42
+    ],
+    "weekPoints": [
+      9, 4, 4, 7, 5, 10, 16, 28, 29.5, 14, 13, 10, 23.5, 30.5, 12, 13, 8.5, 14,
+      15, 12, 37.5
+    ],
+    "prsOpened": 2211,
+    "prsMerged": 1764,
+    "repo": "genspark-ai/genoffice",
+    "partOfRepo": true
+  },
+  "Ghostty": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      11, 28, 5, 17, 23, 64, 43, 52, 36, 15, 8, 10, 17, 38, 16, 32, 21, 29, 51,
+      20, 6, 36, 16, 36, 21, 2
+    ],
+    "weekPoints": [
+      9.5, 23.5, 4, 11.5, 18.5, 45.5, 34.5, 43, 28, 12.5, 6, 8.5, 11.5, 26.5,
+      13.5, 21.5, 17.5, 21.5, 41.5, 14, 4.5, 26, 11.5, 25.5, 15, 1
+    ],
+    "prsOpened": 1403,
+    "prsMerged": 1111,
+    "repo": "ghostty-org/ghostty"
+  },
+  "GIMP": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      16, 11, 16, 33, 25, 27, 25, 27, 49, 13, 11, 31, 19, 21, 16, 46, 39, 38,
+      19, 9, 19, 23, 18, 20, 9, 5
+    ],
+    "weekPoints": [
+      11, 5.5, 8.5, 22, 18, 19.5, 15.5, 17, 27, 7, 6, 18, 11, 12.5, 8.5, 32.5,
+      25.5, 21.5, 11, 5.5, 13, 12, 10.5, 13.5, 7, 3
+    ],
+    "prsOpened": 268,
+    "prsMerged": 228,
+    "repo": "GNOME/gimp"
+  },
+  "Gmail": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 95.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 11,
+    "monthsWithOne": 7,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://blog.google/products-and-platforms/products/gmail/gmail-is-entering-the-gemini-era/",
+    "months": [1, 3, 1, 0, 0, 2, 0, 1, 0, 2, 0, 1]
+  },
+  "Google Calendar": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 63.3,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 6,
+    "monthsWithOne": 5,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://workspaceupdates.googleblog.com/2026/01/improved-meeting-suggestions-gemini-calendar.html",
+    "months": [0, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 2]
+  },
+  "Google Chrome": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 18,
+    "monthsWithOne": 8,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://support.google.com/chrome/a/answer/10314655",
+    "months": [1, 4, 3, 1, 4, 1, 0, 2, null, null, 2, null]
+  },
+  "Google Docs": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 95.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 11,
+    "monthsWithOne": 7,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://workspaceupdates.googleblog.com/2026/02/listen-to-audio-summaries-in-google-docs.html",
+    "months": [0, 0, 1, 0, 1, 1, 0, 2, 0, 2, 1, 3]
+  },
+  "Google Sheets": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 21,
+    "monthsWithOne": 9,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://workspaceupdates.googleblog.com/2026/02/forecast-data-in-connected-sheets-BigQueryML-TimesFM.html",
+    "months": [0, 0, 1, 0, 4, 1, 1, 2, 1, 5, 5, 1]
+  },
+  "Google Slides": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 75.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 7,
+    "monthsWithOne": 6,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://workspaceupdates.googleblog.com/2026/04/enerate-beautiful-and-editable-slides-with-ease-in-Google-Slides.html",
+    "months": [0, 0, 0, 1, 0, 0, 1, 0, 1, 2, 1, 1]
+  },
+  "Granola": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 12,
+    "monthsWithOne": 9,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://granola.ai/updates",
+    "months": [2, 1, 1, 2, 1, 1, null, null, null, 1, 1, 2]
+  },
+  "Graphviz Online": {
+    "kind": "open",
+    "status": "complete",
+    "score": 0,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "weekPoints": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "prsOpened": 1,
+    "prsMerged": 0,
+    "repo": "dreampuf/GraphvizOnline"
+  },
+  "GridCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-12",
+    "to": "2026-12-27",
+    "weeks": [190, 463, 134, 224, 136, 92, 46, 54, 107, 64, 40],
+    "weekPoints": [125, 308, 88.5, 154.5, 97.5, 67.5, 35, 41.5, 71, 53.5, 26],
+    "prsOpened": 3336,
+    "prsMerged": 1493,
+    "repo": "storytold/gridcraft"
+  },
+  "Helio": {
+    "kind": "open",
+    "status": "complete",
+    "score": 32.1,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 3, 0, 2, 2, 2, 0, 1, 2, 0, 0, 0, 1, 0, 1, 0, 1, 2, 1, 2, 0, 0, 0, 0, 0,
+      1
+    ],
+    "weekPoints": [
+      0, 2.5, 0, 2, 1, 1.5, 0, 1, 1.5, 0, 0, 0, 0.5, 0, 0.5, 0, 1, 1, 1, 1.5, 0,
+      0, 0, 0, 0, 0.5
+    ],
+    "prsOpened": 3,
+    "prsMerged": 3,
+    "repo": "helio-fm/helio-sequencer"
+  },
+  "Hermes Agent": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      779, 482, 727, 1149, 1253, 768, 1291, 1092, 1201, 2269, 2401, 3815, 3024,
+      2100, 2156, 1262, 987, 1311, 1458, 2162, 987, 1231, 2713, 2575, 2105, 2436
+    ],
+    "weekPoints": [
+      577, 358.5, 547, 891.5, 963, 590, 970, 849, 917.5, 1856, 1703.5, 2530,
+      2071, 1433, 1476.5, 875, 671.5, 915, 986, 1502.5, 675.5, 836.5, 1892,
+      1895, 1456, 1777
+    ],
+    "prsOpened": 88126,
+    "prsMerged": 21366,
+    "repo": "NousResearch/hermes-agent"
+  },
+  "HyperFrames": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      98, 164, 210, 60, 79, 66, 87, 89, 53, 80, 90, 160, 220, 307, 196, 165,
+      368, 409, 271, 256, 520, 435, 274, 441, 240, 386
+    ],
+    "weekPoints": [
+      80.5, 144, 170, 54.5, 69.5, 62.5, 82, 76.5, 45, 60.5, 75.5, 141.5, 193,
+      257, 163, 134, 285, 304, 207.5, 210.5, 429.5, 341.5, 219, 354, 191.5, 313
+    ],
+    "prsOpened": 8573,
+    "prsMerged": 6864,
+    "repo": "heygen-com/hyperframes"
+  },
+  "Immich": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      11, 26, 20, 45, 35, 26, 34, 43, 29, 18, 16, 27, 28, 43, 35, 19, 39, 45,
+      54, 22, 79, 59, 43, 23, 31, 31
+    ],
+    "weekPoints": [
+      8.5, 15.5, 12.5, 28.5, 30, 18.5, 28.5, 35.5, 20, 13, 11, 21, 21.5, 30, 24,
+      15, 28, 32, 43, 16, 58, 46, 30.5, 15.5, 18.5, 23
+    ],
+    "prsOpened": 2654,
+    "prsMerged": 1925,
+    "repo": "immich-app/immich"
+  },
+  "Inkscape": {
+    "kind": "open",
+    "status": "complete",
+    "score": 91.7,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      17, 10, 1, 15, 16, 10, 6, 7, 11, 2, 1, 15, 16, 12, 14, 13, 18, 12, 4, 5,
+      2, 0, 4, 6, 0, 4
+    ],
+    "weekPoints": [
+      11, 7, 0.5, 8.5, 11, 5, 4, 4, 6, 1.5, 0.5, 9.5, 8.5, 7, 9, 8, 10.5, 7.5,
+      3, 3, 1.5, 0, 2.5, 3.5, 0, 3
+    ],
+    "prsOpened": 333,
+    "prsMerged": 306,
+    "repo": "inkscape/inkscape"
+  },
+  "InvokeAI": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      13, 9, 10, 19, 34, 61, 149, 119, 102, 132, 189, 132, 147, 116, 66, 55, 63,
+      58, 69, 31, 48, 48, 34, 29, 31, 15
+    ],
+    "weekPoints": [
+      12, 9, 10, 17.5, 30.5, 52, 115.5, 102, 88.5, 107.5, 164, 113.5, 126, 90,
+      59.5, 47, 59, 52.5, 63.5, 29, 45.5, 40, 30, 24.5, 28.5, 10.5
+    ],
+    "prsOpened": 950,
+    "prsMerged": 756,
+    "repo": "invoke-ai/InvokeAI"
+  },
+  "iTerm2": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      56, 43, 103, 53, 90, 150, 27, 25, 51, 11, 68, 53, 37, 44, 76, 128, 204,
+      184, 63, 90, 102, 151, 216, 193, 219, 40
+    ],
+    "weekPoints": [
+      41, 34.5, 78, 36.5, 63.5, 103.5, 20.5, 19, 38, 8.5, 46.5, 41.5, 31.5, 33,
+      62.5, 110.5, 153, 139.5, 50, 60.5, 85, 131.5, 187.5, 152.5, 190.5, 33
+    ],
+    "prsOpened": 234,
+    "prsMerged": 71,
+    "repo": "gnachman/iTerm2"
+  },
+  "Jan": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-11-15",
+    "weeks": [
+      2, 5, 8, 7, 5, 125, 27, 24, 18, 4, 78, 20, 28, 28, 32, 24, 27, 96, 24, 99
+    ],
+    "weekPoints": [
+      2, 4.5, 7, 6, 4, 101, 23.5, 22, 16, 3.5, 69.5, 18, 27.5, 24, 26.5, 20,
+      24.5, 76, 21.5, 78.5
+    ],
+    "prsOpened": 772,
+    "prsMerged": 514,
+    "repo": "janhq/jan"
+  },
+  "Kdenlive": {
+    "kind": "open",
+    "status": "complete",
+    "score": 77.1,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      2, 7, 8, 4, 0, 3, 4, 11, 3, 0, 0, 0, 0, 0, 0, 0, 1, 15, 10, 26, 35, 16, 7,
+      5, 15, 5
+    ],
+    "weekPoints": [
+      1, 4.5, 5, 2, 0, 2, 2, 6, 2, 0, 0, 0, 0, 0, 0, 0, 0.5, 9, 6, 16.5, 21.5,
+      10, 4, 3.5, 9, 3.5
+    ],
+    "repo": "KDE/kdenlive"
+  },
+  "Lapce": {
+    "kind": "open",
+    "status": "complete",
+    "score": 41.5,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 5, 0, 0, 1,
+      65, 207
+    ],
+    "weekPoints": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 3, 0, 0, 0, 0, 0, 0, 3, 0, 0, 1,
+      49, 164.5
+    ],
+    "prsOpened": 199,
+    "prsMerged": 169,
+    "repo": "lapce/lapce"
+  },
+  "LibreCAD": {
+    "kind": "open",
+    "status": "complete",
+    "score": 99.2,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      1, 3, 4, 3, 10, 5, 6, 4, 4, 6, 14, 21, 19, 26, 22, 49, 13, 14, 15, 11, 16,
+      4, 18, 14, 31, 17
+    ],
+    "weekPoints": [
+      0.5, 2, 3.5, 2.5, 6.5, 4.5, 5.5, 3.5, 2.5, 6, 12, 16.5, 16.5, 23.5, 19.5,
+      41, 11, 13, 14.5, 10, 12.5, 3.5, 17, 11.5, 27.5, 15
+    ],
+    "prsOpened": 546,
+    "prsMerged": 492,
+    "repo": "LibreCAD/LibreCAD"
+  },
+  "LibreOffice Calc": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      7, 65, 21, 51, 19, 3, 3, 42, 15, 29, 17, 40, 9, 12, 14, 17, 16, 15, 15, 7,
+      13, 5, 2, 20, 15, 40
+    ],
+    "weekPoints": [
+      3.5, 43.5, 15.5, 35.5, 11.5, 2, 2.5, 26.5, 8.5, 18, 9, 24.5, 5.5, 7, 8.5,
+      10, 9, 8, 9, 4, 7.5, 4, 1, 13.5, 7.5, 24
+    ],
+    "repo": "LibreOffice/core",
+    "partOfRepo": true
+  },
+  "LibreOffice Writer": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      14, 10, 11, 36, 26, 12, 12, 39, 25, 16, 15, 15, 33, 32, 7, 32, 26, 22, 19,
+      25, 17, 16, 6, 25, 30, 20
+    ],
+    "weekPoints": [
+      10, 6, 5.5, 19.5, 14.5, 7.5, 7, 22.5, 13.5, 10, 8.5, 10.5, 19, 19.5, 3.5,
+      17, 15, 11.5, 11.5, 14.5, 9.5, 10, 4.5, 15, 19, 12.5
+    ],
+    "repo": "LibreOffice/core",
+    "partOfRepo": true
+  },
+  "LightCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-05",
+    "to": "2026-12-27",
+    "weeks": [389, 339, 275, 211, 177, 109, 77, 101, 115, 361, 519, 453],
+    "weekPoints": [
+      301.5, 248.5, 205.5, 154, 121, 77.5, 57, 79, 82.5, 256.5, 393, 339
+    ],
+    "prsOpened": 4337,
+    "prsMerged": 2884,
+    "repo": "storytold/lightcraft"
+  },
+  "LilyPond and Frescobaldi": {
+    "kind": "open",
+    "status": "complete",
+    "score": 92.0,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      2, 5, 8, 7, 2, 4, 1, 15, 2, 2, 3, 0, 1, 0, 7, 7, 16, 15, 11, 12, 27, 9,
+      12, 13, 15, 25
+    ],
+    "weekPoints": [
+      1, 2.5, 5, 4, 1.0, 3, 0.5, 8, 1, 1.5, 1.5, 0, 0.5, 0, 5, 3.5, 11, 8, 6, 7,
+      19.5, 5, 7.5, 9, 10, 16.0
+    ],
+    "repo": "lilypond/lilypond"
+  },
+  "Loom": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 33.3,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 4,
+    "monthsWithOne": 2,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://loomreleases.atlassian.com/announcements/new-record-for-agents-mcp-tools-and-ai-search-and-chat-in-loom",
+    "months": [0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 3, 0]
+  },
+  "Lucidchart": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 56,
+    "monthsWithOne": 11,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://community.lucid.co/product-updates/lucid-suite-release-notes-april-2026-13296",
+    "months": [3, null, 6, 2, 8, 6, 6, 8, 4, 3, 6, 4]
+  },
+  "MailCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-19",
+    "to": "2026-12-27",
+    "weeks": [112, 147, 102, 184, 138, 162, 99, 178, 144, 153],
+    "weekPoints": [101, 133.5, 85.5, 158, 113, 130.5, 82.5, 152, 112.5, 136.5],
+    "prsOpened": 1817,
+    "prsMerged": 1441,
+    "repo": "UCSLabs/mailcraft"
+  },
+  "Manus": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 46,
+    "monthsWithOne": 11,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://manus.im/blog/product",
+    "months": [11, 4, 2, 5, 3, 8, 4, 4, 1, 2, 2, 0]
+  },
+  "MarkText": {
+    "kind": "open",
+    "status": "complete",
+    "score": 83.8,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      40, 0, 0, 0, 0, 0, 0, 0, 0, 13, 25, 58, 39, 13, 29, 26, 58, 51, 20, 6, 1,
+      3, 3, 2, 0, 0
+    ],
+    "weekPoints": [
+      27, 0, 0, 0, 0, 0, 0, 0, 0, 8.5, 18.5, 48, 35, 11.5, 24.5, 21.5, 49.5,
+      45.5, 17, 5.5, 0.5, 2, 2.5, 1.5, 0, 0
+    ],
+    "prsOpened": 639,
+    "prsMerged": 455,
+    "repo": "marktext/marktext"
+  },
+  "Material Maker": {
+    "kind": "open",
+    "status": "complete",
+    "score": 29.5,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 14, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 1, 9, 5, 0, 0, 0, 0, 2, 0, 0,
+      0, 3
+    ],
+    "weekPoints": [
+      0, 9.5, 0, 0, 0, 0, 0, 0, 0, 0, 0.5, 0, 0, 0, 1, 5, 3.5, 0, 0, 0, 0, 1.5,
+      0, 0, 0, 2
+    ],
+    "prsOpened": 188,
+    "prsMerged": 161,
+    "repo": "RodZill4/material-maker"
+  },
+  "MaterialCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-11-02",
+    "to": "2026-12-27",
+    "weeks": [83, 24, 17, 113, 109, 11, 21, 6],
+    "weekPoints": [62.5, 18.5, 13.5, 89.5, 64, 7.5, 17.5, 5.5],
+    "prsOpened": 401,
+    "prsMerged": 259,
+    "repo": "storytold/materialcraft"
+  },
+  "MAZANOKE": {
+    "kind": "open",
+    "status": "complete",
+    "score": 3.8,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "weekPoints": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "prsOpened": 1,
+    "prsMerged": 1,
+    "repo": "civilblur/mazanoke"
+  },
+  "Meetily": {
+    "kind": "open",
+    "status": "complete",
+    "score": 36.5,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 0, 0, 0, 0, 0, 0, 0, 6, 3, 7, 2, 0, 0, 0, 0, 2, 5, 6, 4, 0, 0, 0, 0, 1,
+      0
+    ],
+    "weekPoints": [
+      0, 0, 0, 0, 0, 0, 0, 0, 4, 3, 6, 1.5, 0, 0, 0, 0, 2, 5, 4, 3.5, 0, 0, 0,
+      0, 0.5, 0
+    ],
+    "prsOpened": 279,
+    "prsMerged": 34,
+    "repo": "Zackriya-Solutions/meeting-minutes"
+  },
+  "Memos": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      9, 19, 16, 10, 10, 15, 8, 14, 14, 27, 22, 24, 18, 3, 18, 21, 13, 20, 1,
+      18, 21, 34, 9, 23, 51, 80
+    ],
+    "weekPoints": [
+      7, 15.5, 14.5, 8, 8.5, 13, 7, 12.5, 13, 22, 20.5, 19.5, 15.5, 2.5, 15.5,
+      16, 9.5, 16, 1, 15.5, 15, 25.5, 7.5, 16.5, 38, 54.5
+    ],
+    "prsOpened": 534,
+    "prsMerged": 355,
+    "repo": "usememos/memos"
+  },
+  "Mermaid Live Editor": {
+    "kind": "open",
+    "status": "complete",
+    "score": 49.6,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 2, 1, 0, 0, 0, 0, 0, 6, 4, 1, 11, 3,
+      5, 11
+    ],
+    "weekPoints": [
+      0, 1, 0, 0, 0, 0, 1, 0, 1, 1, 0, 1, 1, 1, 0, 0, 0, 0, 0, 6, 3, 1, 8, 2, 4,
+      7.5
+    ],
+    "prsOpened": 134,
+    "prsMerged": 109,
+    "repo": "mermaid-js/mermaid-live-editor"
+  },
+  "Microsoft Excel": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 23,
+    "monthsWithOne": 8,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://techcommunity.microsoft.com/blog/excelblog/whats-new-in-excel-june-2026/4523402",
+    "months": [null, 3, null, 2, 2, null, 4, 4, 3, null, 4, 1]
+  },
+  "Microsoft OneNote": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 85.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 9,
+    "monthsWithOne": 6,
+    "monthsFixOnly": 1,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://www.microsoft.com/releasecommunications/api/v2/m365?$filter=products/any(p:p%20eq%20%27OneNote%27",
+    "months": [0, 0, 0, 2, 1, 2, 1, 0, 2, 0, 1, 0]
+  },
+  "Microsoft Outlook": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 13,
+    "monthsWithOne": 8,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://learn.microsoft.com/en-us/officeupdates/release-notes-office-for-mac",
+    "months": [null, 1, null, null, 3, 1, 2, 1, null, 1, 2, 2]
+  },
+  "Microsoft PowerPoint": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 21,
+    "monthsWithOne": 6,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://www.microsoft.com/releasecommunications/api/v2/m365/548646",
+    "months": [null, null, 2, 8, 5, null, 3, 2, null, null, 1, null]
+  },
+  "Microsoft Word": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 90.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 10,
+    "monthsWithOne": 7,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://www.microsoft.com/releasecommunications/api/v2/m365/543241",
+    "months": [null, null, 1, 2, 2, 2, null, null, 1, 1, 1, null]
+  },
+  "Miro": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 54,
+    "monthsWithOne": 11,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://miro.com/whats-new/",
+    "months": [null, 6, 5, 6, 4, 2, 6, 4, 1, 7, 8, 5]
+  },
+  "muCommander": {
+    "kind": "open",
+    "status": "complete",
+    "score": 31.1,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 1, 0, 1, 1, 0, 0, 3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 2, 0, 0,
+      22
+    ],
+    "weekPoints": [
+      0, 1, 0, 1, 0.5, 0, 0, 1.5, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 5.5, 0, 1,
+      0, 0, 15
+    ],
+    "prsOpened": 53,
+    "prsMerged": 48,
+    "repo": "mucommander/mucommander"
+  },
+  "MuseScore Studio": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      18, 18, 18, 23, 17, 24, 14, 17, 15, 6, 5, 14, 14, 21, 24, 24, 19, 20, 25,
+      25, 41, 32, 41, 40, 47, 15
+    ],
+    "weekPoints": [
+      13, 14.5, 14.5, 19, 13.5, 21, 11, 13, 11, 4, 3, 11, 11, 14.5, 17, 16.5,
+      13.5, 14.5, 18.5, 22.5, 37, 25.5, 32, 34, 38, 11
+    ],
+    "prsOpened": 1078,
+    "prsMerged": 853,
+    "repo": "musescore/MuseScore"
+  },
+  "Nextcloud": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      33, 28, 37, 34, 40, 56, 42, 41, 49, 36, 35, 69, 35, 46, 41, 46, 29, 31,
+      70, 29, 31, 36, 106, 86, 92, 23
+    ],
+    "weekPoints": [
+      24, 21, 27, 24.5, 29.5, 39, 32, 31.5, 32.5, 26.5, 27, 52.5, 25, 33.5, 32,
+      36, 23, 25, 55, 23.5, 23.5, 27.5, 78, 62, 71.5, 18
+    ],
+    "prsOpened": 5928,
+    "prsMerged": 4905,
+    "repo": "nextcloud/server"
+  },
+  "NoteCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-19",
+    "to": "2026-12-27",
+    "weeks": [109, 38, 45, 130, 93, 52, 90, 112, 34, 77],
+    "weekPoints": [87.5, 28, 34.5, 99.5, 77, 44, 72, 92.5, 28, 59.5],
+    "prsOpened": 701,
+    "prsMerged": 631,
+    "repo": "AlienTechSoftware/notecraft"
+  },
+  "Notion": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 56,
+    "monthsWithOne": 10,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://www.notion.com/releases/2026-04-14",
+    "months": [1, 3, 3, 10, 9, 6, 0, 9, 2, 5, 8, 0]
+  },
+  "OmniGraffle": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 13.3,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 0,
+    "monthsWithOne": 0,
+    "monthsFixOnly": 4,
+    "atLeast": false,
+    "fixOnly": true,
+    "source": "",
+    "months": [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  "ONLYOFFICE": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 90.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 37,
+    "monthsWithOne": 4,
+    "monthsFixOnly": 1,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://github.com/ONLYOFFICE/DocumentServer/releases",
+    "fromNotes": true,
+    "months": [5, 0, 13, 0, 0, 3, 0, 0, 0, 0, 16, 0]
+  },
+  "Open Slide": {
+    "kind": "open",
+    "status": "complete",
+    "score": 80,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      1, 7, 16, 6, 0, 0, 1, 4, 3, 3, 0, 1, 16, 1, 5, 3, 6, 2, 1, 2, 4, 25, 9, 0,
+      0, 1
+    ],
+    "weekPoints": [
+      1, 7, 11.5, 5.5, 0, 0, 1, 3, 2.5, 2.5, 0, 1, 13.5, 1, 3.5, 3, 4.5, 1.5, 1,
+      2, 3, 19, 8, 0, 0, 1
+    ],
+    "prsOpened": 397,
+    "prsMerged": 249,
+    "repo": "open-slide/open-slide"
+  },
+  "Open WebUI": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      155, 12, 176, 136, 109, 9, 132, 82, 97, 58, 48, 48, 72, 32, 180, 139, 157,
+      137, 214, 97, 166, 166, 213, 206, 244, 87
+    ],
+    "weekPoints": [
+      90, 6.5, 125, 80.5, 65.5, 7, 84, 50, 55, 36, 27.5, 27.5, 39.5, 19, 116.5,
+      90, 89, 90.5, 137, 62, 115.5, 105.5, 140.5, 132, 165, 49
+    ],
+    "prsOpened": 5528,
+    "prsMerged": 2700,
+    "repo": "open-webui/open-webui"
+  },
+  "OpenClaw": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      1764, 3011, 3435, 1452, 3533, 1830, 2371, 1814, 3363, 4147, 4401, 3811,
+      3728, 3940, 2913, 5937, 5390, 4568, 2864, 2254, 2224, 2956, 3621, 4109,
+      4806, 2813
+    ],
+    "weekPoints": [
+      58.5, 62.5, 77.5, 71.5, 39, 77.5, 75.5, 71, 67, 64, 72, 73, 60, 74, 54,
+      71.5, 78.5, 48.5, 63, 63.5, 59, 47, 64, 75, 57, 75.5
+    ],
+    "prsOpened": 103882,
+    "prsMerged": 81209,
+    "repo": "openclaw/openclaw"
+  },
+  "OpenCode": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      316, 254, 260, 231, 238, 199, 314, 362, 480, 354, 230, 222, 199, 192, 187,
+      207, 580, 623, 709, 756, 910, 663, 767, 1547, 1326, 936
+    ],
+    "weekPoints": [
+      242.5, 199, 196.5, 178.5, 168.5, 145, 229, 260, 350.5, 267, 178, 157,
+      148.5, 144.5, 140.5, 155.5, 445, 492.5, 599, 571.5, 683, 502, 625.5,
+      1344.5, 1128, 747.5
+    ],
+    "prsOpened": 22489,
+    "prsMerged": 11660,
+    "repo": "anomalyco/opencode"
+  },
+  "openDAW": {
+    "kind": "open",
+    "status": "complete",
+    "score": 98.5,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      53, 44, 41, 32, 12, 29, 27, 47, 44, 0, 16, 33, 29, 8, 31, 19, 83, 78, 65,
+      102, 109, 44, 15, 14, 7, 11
+    ],
+    "weekPoints": [
+      46, 33, 28, 24.5, 8.5, 19.5, 23, 34, 34.5, 0, 12.5, 28, 20, 6, 22.5, 14,
+      61.5, 60, 54, 80.5, 81.5, 34, 12, 8, 3.5, 8.5
+    ],
+    "prsOpened": 117,
+    "prsMerged": 57,
+    "repo": "andremichelle/openDAW"
+  },
+  "OpenPencil": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      35, 3, 57, 47, 25, 8, 42, 23, 17, 33, 26, 24, 12, 66, 158, 72, 153, 121,
+      192, 176, 99, 138, 219, 124, 59, 54
+    ],
+    "weekPoints": [
+      30.5, 3, 50, 39.5, 20, 7.5, 37, 19.5, 15, 27, 23, 20, 11.5, 58, 146, 65.5,
+      143.5, 114, 178, 160.5, 91.5, 122.5, 195.5, 111.5, 55, 50
+    ],
+    "prsOpened": 2282,
+    "prsMerged": 1995,
+    "repo": "open-pencil/open-pencil"
+  },
+  "PdfCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-05",
+    "to": "2026-12-27",
+    "weeks": [468, 519, 591, 241, 232, 482, 428, 123, 172, 143, 288, 168],
+    "weekPoints": [
+      358.5, 386, 430, 174.5, 183, 393.5, 330, 89, 127, 99, 192.5, 117
+    ],
+    "prsOpened": 6378,
+    "prsMerged": 3358,
+    "repo": "storytold/pdfcraft"
+  },
+  "PhotoCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-05",
+    "to": "2026-12-27",
+    "weeks": [
+      1267, 1141, 1072, 441, 769, 886, 588, 547, 1498, 1665, 1538, 4224
+    ],
+    "weekPoints": [
+      972, 804, 729, 305, 588.5, 707, 420, 411, 1127, 1152.5, 1113, 2840.5
+    ],
+    "prsOpened": 17321,
+    "prsMerged": 11596,
+    "repo": "storytold/photocraft"
+  },
+  "Photoshop": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 32,
+    "monthsWithOne": 8,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://community.adobe.com/announcements-710/photoshop-v27-6-is-live-rotate-in-3d-clean-up-faster-and-create-with-smarter-ai-1557783",
+    "months": [null, 4, 1, null, 8, 2, 1, null, 7, null, 2, 7]
+  },
+  "Pitch": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 20,
+    "monthsWithOne": 9,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://pitch.com/whats-new/custom-guides-and-quality-of-life-updates",
+    "months": [0, 3, 4, 2, 2, 1, 1, 0, 4, 0, 1, 2]
+  },
+  "Pixelmator Pro": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 58.3,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 7,
+    "monthsWithOne": 3,
+    "monthsFixOnly": 1,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://support.apple.com/en-us/126257",
+    "months": [0, 2, 0, 0, 0, 0, 4, 0, 0, 0, 0, 1]
+  },
+  "PostHog": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-06",
+    "weeks": [
+      942, 921, 1048, 912, 895, 978, 990, 999, 991, 1094, 1093, 1237, 1333,
+      1449, 1325, 1484, 1619, 1485, 1629, 1907, 1681, 1760, 1745
+    ],
+    "weekPoints": [
+      747.5, 745, 872.5, 741.5, 691.5, 797, 800, 822, 788, 884, 905.5, 1028.5,
+      1092.5, 1212.5, 1120, 1235, 1328, 1226, 1361.5, 1598, 1398, 1501.5, 1468.5
+    ],
+    "prsOpened": 76896,
+    "prsMerged": 34259,
+    "repo": "PostHog/posthog"
+  },
+  "Premiere Pro": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 93.3,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 22,
+    "monthsWithOne": 5,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://community.adobe.com/announcements-727/welcome-to-adobe-premiere-27-0-1655028",
+    "months": [null, 5, null, 0, 3, null, 3, null, null, 3, null, 8]
+  },
+  "QCAD Community": {
+    "kind": "open",
+    "status": "complete",
+    "score": 94.9,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      13, 2, 3, 3, 8, 3, 6, 4, 6, 23, 6, 11, 13, 6, 5, 0, 26, 9, 17, 1, 8, 4, 9,
+      9, 22, 0
+    ],
+    "weekPoints": [
+      10.5, 1.5, 2, 2, 4.5, 3, 4.5, 3, 4.5, 14, 4, 8, 9, 3.5, 4, 0, 18, 5.5,
+      9.5, 0.5, 5.5, 3.5, 5.5, 7.5, 15.5, 0
+    ],
+    "prsOpened": 13,
+    "prsMerged": 14,
+    "repo": "qcad/qcad"
+  },
+  "RawTherapee": {
+    "kind": "open",
+    "status": "complete",
+    "score": 17.8,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 0, 2, 1, 0, 2, 0, 0, 0, 0, 1, 1, 1, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "weekPoints": [
+      0, 0, 1.5, 1, 0, 1.5, 0, 0, 0, 0, 0.5, 1, 0.5, 0, 1, 0.5, 0, 0, 0, 0, 0,
+      0, 0, 0, 0, 0
+    ],
+    "prsOpened": 56,
+    "prsMerged": 25,
+    "repo": "Beep6581/RawTherapee"
+  },
+  "RustyFiles": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-11-09",
+    "to": "2026-12-27",
+    "weeks": [250, 236, 209, 452, 474, 680, 1431],
+    "weekPoints": [198.5, 170, 140, 301.5, 315, 440, 930.5],
+    "prsOpened": 2667,
+    "prsMerged": 2042,
+    "repo": "gelenmedya/rustyfiles"
+  },
+  "Scribus": {
+    "kind": "open",
+    "status": "complete",
+    "score": 91.7,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      9, 4, 2, 2, 12, 7, 2, 3, 7, 8, 3, 8, 4, 2, 2, 15, 3, 0, 12, 10, 7, 11, 12,
+      19, 4, 23
+    ],
+    "weekPoints": [
+      6, 2.5, 1, 1.5, 8, 4.5, 1.5, 2, 4.5, 4.5, 1.5, 4.5, 2.5, 1, 1, 8.5, 1.5,
+      0, 8.5, 6.5, 4, 7.5, 6.5, 12, 3.5, 15
+    ],
+    "repo": "scribusproject/scribus"
+  },
+  "Shotcut": {
+    "kind": "open",
+    "status": "complete",
+    "score": 89.8,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      6, 6, 6, 3, 1, 8, 12, 5, 7, 9, 9, 4, 3, 2, 2, 9, 2, 9, 1, 4, 2, 20, 1, 19,
+      11, 9
+    ],
+    "weekPoints": [
+      4.5, 3, 3.5, 1.5, 0.5, 5, 6.5, 2.5, 4, 6, 5, 4, 2.5, 1.5, 1, 5.5, 1.5, 6,
+      0.5, 3, 2, 14.5, 0.5, 14, 9.5, 7
+    ],
+    "prsOpened": 71,
+    "prsMerged": 57,
+    "repo": "mltframework/shotcut"
+  },
+  "Sibelius": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 95.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 11,
+    "monthsWithOne": 7,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://www.scoringnotes.com/news/sibelius-2026-2/",
+    "months": [1, 0, 2, 0, 0, 2, 1, 0, 2, 2, 0, 1]
+  },
+  "SolidCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-12",
+    "to": "2026-12-27",
+    "weeks": [769, 692, 796, 508, 1190, 1284, 1974, 1831, 2241, 1142, 2664],
+    "weekPoints": [
+      623.5, 525.5, 620, 416, 999.5, 1077, 1718.5, 1516.5, 1779, 941, 2290.5
+    ],
+    "prsOpened": 22126,
+    "prsMerged": 17180,
+    "repo": "tangency-labs/solidcraft"
+  },
+  "SoundCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-12",
+    "to": "2026-12-27",
+    "weeks": [124, 152, 68, 53, 56, 40, 158, 50, 248, 271, 972],
+    "weekPoints": [91, 99.5, 43.5, 35, 42, 32, 109.5, 35.5, 186.5, 201, 721.5],
+    "prsOpened": 2487,
+    "prsMerged": 1777,
+    "repo": "storytold/soundcraft"
+  },
+  "Squoosh": {
+    "kind": "open",
+    "status": "complete",
+    "score": 0,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "weekPoints": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "prsOpened": 31,
+    "prsMerged": 1,
+    "repo": "GoogleChromeLabs/squoosh"
+  },
+  "StackEdit": {
+    "kind": "open",
+    "status": "complete",
+    "score": 0,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "weekPoints": [
+      0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      0
+    ],
+    "prsOpened": 1,
+    "prsMerged": 0,
+    "repo": "benweet/stackedit"
+  },
+  "Substance 3D Designer": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 80.0,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 8,
+    "monthsWithOne": 2,
+    "monthsFixOnly": 8,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/release-notes/all-changes",
+    "months": [4, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0]
+  },
+  "Substance 3D Painter": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 12,
+    "monthsWithOne": 3,
+    "monthsFixOnly": 8,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://experienceleague.adobe.com/en/docs/substance-3d-painter/using/release-notes/all-changes",
+    "months": [0, 0, 0, 4, 0, 0, 4, 0, 0, 0, 4, 0]
+  },
+  "Super Productivity": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      57, 56, 82, 48, 52, 34, 30, 31, 55, 28, 66, 23, 78, 60, 103, 71, 84, 93,
+      115, 79, 74, 80, 117, 57, 35, 165
+    ],
+    "weekPoints": [
+      48, 49, 76, 39.5, 42, 29.5, 25.5, 26.5, 46, 23.5, 56, 20.5, 65, 54.5,
+      84.5, 57.5, 73.5, 82, 93.5, 69.5, 56.5, 66, 91, 50, 28.5, 143.5
+    ],
+    "prsOpened": 2630,
+    "prsMerged": 1997,
+    "repo": "super-productivity/super-productivity"
+  },
+  "Superhuman": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 20,
+    "monthsWithOne": 11,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://new.superhuman.com/agentic-writing-327878",
+    "months": [2, 0, 1, 1, 1, 2, 2, 2, 1, 2, 2, 4]
+  },
+  "SVG-Edit": {
+    "kind": "open",
+    "status": "complete",
+    "score": 36.8,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      0, 6, 1, 1, 2, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 4, 5,
+      226
+    ],
+    "weekPoints": [
+      0, 3.5, 0.5, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+      3, 3, 170.5
+    ],
+    "prsOpened": 279,
+    "prsMerged": 252,
+    "repo": "SVG-Edit/svgedit"
+  },
+  "Syncthing": {
+    "kind": "open",
+    "status": "complete",
+    "score": 54.8,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      1, 0, 3, 8, 4, 4, 1, 1, 1, 0, 2, 1, 3, 2, 3, 4, 1, 2, 0, 0, 1, 2, 1, 5, 5,
+      1
+    ],
+    "weekPoints": [
+      0.5, 0, 1.5, 4.5, 2.5, 2.5, 1, 0.5, 0.5, 0, 1, 0.5, 1.5, 1.5, 1.5, 2, 0.5,
+      1.5, 0, 0, 1, 1.5, 0.5, 2.5, 3.5, 1
+    ],
+    "prsOpened": 107,
+    "prsMerged": 77,
+    "repo": "syncthing/syncthing"
+  },
+  "T3 Code": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      10, 16, 66, 98, 114, 126, 175, 96, 110, 622, 238, 254, 217, 176, 517, 864,
+      1121, 1161, 626, 1941, 1062, 1824, 1771, 1637, 2387, 1769
+    ],
+    "weekPoints": [
+      7.5, 13, 47.5, 79, 91, 96, 126.5, 72, 92.5, 486.5, 189, 215, 169, 141.5,
+      431, 629, 914, 860.5, 459.5, 1420, 774.5, 1185.5, 1186, 1043.5, 1497.5,
+      1221.5
+    ],
+    "prsOpened": 42418,
+    "prsMerged": 22758,
+    "repo": "pingdotgg/t3code"
+  },
+  "TablePlus": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 31,
+    "monthsWithOne": 8,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://tableplus.com/blog/2017/02/changelogs.html",
+    "months": [1, 0, 0, 0, 0, 2, 7, 1, 2, 3, 8, 7]
+  },
+  "TextureCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-19",
+    "to": "2026-12-27",
+    "weeks": [4, 38, 90, 59, 180, 164, 41, 253, 51, 1],
+    "weekPoints": [3.5, 28.5, 69.5, 47, 134.5, 132.5, 31.5, 195, 44, 1],
+    "prsOpened": 911,
+    "prsMerged": 500,
+    "repo": "storytold/texturecraft"
+  },
+  "Thunderbird": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      32, 49, 35, 26, 28, 39, 44, 47, 82, 56, 75, 48, 53, 64, 93, 118, 61, 79,
+      94, 153, 68, 86, 87, 88, 90, 20
+    ],
+    "weekPoints": [
+      24, 41, 25.5, 19.5, 24, 28, 34, 32.5, 64, 43, 54.5, 35, 39, 49, 64.5,
+      86.5, 43.5, 64.5, 74, 109, 55, 66, 63.5, 69, 71, 16
+    ],
+    "repo": "thunderbird/thunderbird-desktop"
+  },
+  "TinyPNG": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 61.7,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 5,
+    "monthsWithOne": 3,
+    "monthsFixOnly": 5,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://tinypng.com/blog/official-tinify-plugin-for-figma-optimize-image",
+    "months": [0, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 3]
+  },
+  "tldraw": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-06",
+    "weeks": [
+      19, 17, 11, 12, 14, 32, 38, 111, 24, 25, 88, 41, 81, 37, 3, 18, 16, 24,
+      40, 37, 43, 45, 53
+    ],
+    "weekPoints": [
+      14, 11.5, 10, 10.5, 11, 27, 31.5, 68.5, 18, 17.5, 65.5, 30.5, 63, 27, 2,
+      15, 14, 16.5, 31.5, 33.5, 35, 38, 42
+    ],
+    "prsOpened": 1838,
+    "prsMerged": 1346,
+    "repo": "tldraw/tldraw"
+  },
+  "Todoist": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 18,
+    "monthsWithOne": 8,
+    "monthsFixOnly": 0,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://www.todoist.com/help/articles/changelog-HD3jJAtLd",
+    "months": [2, 1, 0, 0, 3, 0, 0, 1, 1, 2, 6, 2]
+  },
+  "Typora": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 66.7,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 6,
+    "monthsWithOne": 2,
+    "monthsFixOnly": 7,
+    "atLeast": false,
+    "fixOnly": false,
+    "source": "https://support.typora.io/What's-New-1.13/",
+    "months": [0, 0, 0, 0, 3, 0, 0, 3, 0, 0, 0, 0]
+  },
+  "Umami": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      9, 5, 7, 20, 13, 25, 5, 9, 3, 10, 29, 19, 7, 8, 28, 7, 4, 30, 17, 9, 16,
+      8, 24, 36, 41, 9
+    ],
+    "weekPoints": [
+      6.5, 3.5, 5, 15.5, 9, 19, 4.5, 5, 2.5, 8, 22.5, 13.5, 6, 7.5, 20.5, 6, 3,
+      23, 13.5, 8, 13, 6.5, 17, 31, 30, 9
+    ],
+    "prsOpened": 386,
+    "prsMerged": 164,
+    "repo": "umami-software/umami"
+  },
+  "Univer Sheets": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      8, 19, 26, 15, 18, 14, 22, 16, 11, 2, 14, 10, 9, 10, 20, 26, 17, 9, 24,
+      35, 50, 11, 41, 21, 8, 10
+    ],
+    "weekPoints": [
+      4.5, 14.5, 22.5, 13.5, 14.5, 10.5, 16, 9.5, 8, 1.5, 11, 9, 7, 6.5, 18.5,
+      22, 15.5, 7.5, 21.5, 29, 38, 9, 32, 18.5, 6.5, 9.5
+    ],
+    "prsOpened": 1231,
+    "prsMerged": 918,
+    "repo": "dream-num/univer",
+    "partOfRepo": true
+  },
+  "VectorCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-05",
+    "to": "2026-12-27",
+    "weeks": [576, 817, 582, 544, 833, 1218, 724, 922, 582, 621, 664, 1972],
+    "weekPoints": [
+      460, 626.5, 443, 420, 652, 1041.5, 640.5, 671.5, 463.5, 495.5, 579, 1654
+    ],
+    "prsOpened": 12500,
+    "prsMerged": 11182,
+    "repo": "storytold/vectorcraft"
+  },
+  "Vikunja": {
+    "kind": "open",
+    "status": "complete",
+    "score": 99.2,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      23, 16, 44, 10, 51, 15, 4, 69, 114, 128, 50, 127, 39, 245, 1, 41, 188, 25,
+      226, 66, 21, 24, 84, 87, 168, 14
+    ],
+    "weekPoints": [
+      18, 13, 32, 7, 38.5, 8.5, 2, 54.5, 77, 89, 35.5, 94.5, 28.5, 158, 0.5,
+      24.5, 130.5, 17.5, 154, 40.5, 15.5, 16.5, 68, 59.5, 116, 8
+    ],
+    "prsOpened": 1068,
+    "prsMerged": 852,
+    "repo": "go-vikunja/vikunja"
+  },
+  "VS Code": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      245, 254, 240, 221, 327, 357, 372, 276, 305, 333, 308, 223, 406, 421, 360,
+      486, 554, 455, 446, 511, 429, 504, 394, 309, 415, 93
+    ],
+    "weekPoints": [
+      183, 196.5, 190.5, 175, 260.5, 286, 289, 224.5, 247, 266.5, 248, 180.5,
+      348.5, 361.5, 312.5, 407, 468.5, 377, 368, 413.5, 357.5, 411, 323.5, 257,
+      313.5, 66
+    ],
+    "prsOpened": 15901,
+    "prsMerged": 11689,
+    "repo": "microsoft/vscode"
+  },
+  "VS Code (OSS)": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      245, 254, 240, 221, 327, 357, 372, 276, 305, 333, 308, 223, 406, 421, 360,
+      486, 554, 455, 446, 511, 429, 504, 394, 309, 415, 93
+    ],
+    "weekPoints": [
+      183, 196.5, 190.5, 175, 260.5, 286, 289, 224.5, 247, 266.5, 248, 180.5,
+      348.5, 361.5, 312.5, 407, 468.5, 377, 368, 413.5, 357.5, 411, 323.5, 257,
+      313.5, 66
+    ],
+    "prsOpened": 15901,
+    "prsMerged": 11689,
+    "repo": "microsoft/vscode",
+    "shipsVsCode": true
+  },
+  "Warp": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      83, 85, 104, 133, 124, 72, 48, 66, 56, 29, 41, 36, 21, 28, 36, 36, 23, 8,
+      12, 35, 46, 17, 21, 29, 27, 10
+    ],
+    "weekPoints": [
+      69, 73, 88, 115.5, 109, 61.5, 39.5, 56, 50, 26.5, 37, 30, 17.5, 25, 34.5,
+      33.5, 21, 6.5, 9.5, 32, 39, 15.5, 19.5, 25.5, 26, 9.5
+    ],
+    "prsOpened": 3176,
+    "prsMerged": 1587,
+    "repo": "warpdotdev/warp"
+  },
+  "Wispr Flow": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 17,
+    "monthsWithOne": 8,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://wisprflow.ai/whats-new",
+    "months": [null, null, null, 2, 3, 0, 1, 1, 3, 2, 3, 2]
+  },
+  "WordCraft": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-10-12",
+    "to": "2026-12-27",
+    "weeks": [664, 410, 143, 221, 131, 149, 214, 483, 347, 246, 238],
+    "weekPoints": [
+      494.5, 272.5, 103.5, 170, 95, 111, 146.5, 316, 244, 168.5, 161.5
+    ],
+    "prsOpened": 6829,
+    "prsMerged": 3865,
+    "repo": "storytold/wordcraft"
+  },
+  "Yogurt": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-11-16",
+    "to": "2026-12-27",
+    "weeks": [187, 107, 79, 205, 222, 18],
+    "weekPoints": [134, 82, 61.5, 148.5, 173.5, 12.5],
+    "prsOpened": 256,
+    "prsMerged": 157,
+    "repo": "FrigadeHQ/yogurt"
+  },
+  "Zed": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      99, 115, 102, 140, 97, 50, 56, 104, 81, 81, 60, 73, 78, 87, 97, 73, 109,
+      73, 59, 86, 87, 88, 127, 51, 46, 10
+    ],
+    "weekPoints": [
+      78, 87, 80, 106, 71.5, 35.5, 45, 82, 66.5, 65.5, 49, 63, 64.5, 76, 82,
+      60.5, 90, 60, 50, 65, 70.5, 69.5, 100.5, 39.5, 38.5, 8
+    ],
+    "prsOpened": 4597,
+    "prsMerged": 2929,
+    "repo": "zed-industries/zed"
+  },
+  "Zen": {
+    "kind": "open",
+    "status": "complete",
+    "score": 100,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      4, 2, 3, 5, 7, 10, 2, 7, 15, 11, 11, 14, 13, 18, 19, 15, 11, 15, 19, 16,
+      17, 14, 16, 19, 24, 18
+    ],
+    "weekPoints": [
+      3, 1, 1.5, 3, 5, 7, 1, 4.5, 10.5, 8, 7.5, 11, 9.5, 12.5, 15, 10, 9, 11.5,
+      13.5, 15.5, 12, 10.5, 12.5, 15.5, 15, 12.5
+    ],
+    "prsOpened": 1028,
+    "prsMerged": 557,
+    "repo": "zen-browser/desktop"
+  },
+  "Zettlr": {
+    "kind": "open",
+    "status": "complete",
+    "score": 63.6,
+    "from": "2026-06-29",
+    "to": "2026-12-27",
+    "weeks": [
+      2, 8, 0, 4, 3, 1, 0, 0, 1, 0, 4, 2, 0, 1, 3, 7, 1, 12, 9, 12, 8, 2, 0, 2,
+      0, 10
+    ],
+    "weekPoints": [
+      1, 4.5, 0, 2.5, 2, 0.5, 0, 0, 1, 0, 3, 2, 0, 0.5, 2, 4, 0.5, 8, 6.5, 8, 4,
+      1, 0, 1.5, 0, 7
+    ],
+    "prsOpened": 168,
+    "prsMerged": 71,
+    "repo": "Zettlr/Zettlr"
+  }
+}

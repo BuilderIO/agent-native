@@ -81,8 +81,8 @@
       "t": "كتل متصلة وبلاطة خضراء مزججة على مكعّب مستدير في MaterialCraft على Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "6e0eea62d497",
-      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nتقييم السرعة خاص بتطبيق MaterialCraft 0.5.0 لنظام Mac. يفتح Get نسخة الويب، التي استغرقت نحو ضعفين إلى 8 أضعاف الوقت في المهام نفسها."
+      "h": "2aaf0c35fe09",
+      "t": "تخص هذه الدرجة نسخة الويب من MaterialCraft، وهي ما يثبّته Get. وقد فتح تطبيق Mac من المطوّر الرسم البياني وعدّله وصدّره بشكل أسرع، لكنه حصل أيضًا على D."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "مادة حجرية في Substance 3D Designer، معروضة كوحدات مترابطة، وعلى أسطوانة، وكصورة مسطحة"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**كان Material Maker الأسرع على Mac في فتح المخطط وإظهار التغيير.** حفظ Designer الخرائط الثلاث في أقل من ثانية، بينما استغرق MaterialCraft نحو ثانيتين وMaterial Maker نحو إحدى عشرة ثانية.\n\nتقييم السرعة خاص بتطبيق MaterialCraft 0.5.0 لنظام Mac. يفتح Get نسخة الويب، التي استغرقت نحو ضعفين إلى 8 أضعاف الوقت في المهام نفسها."
+      "h": "e475e3e16be5",
+      "t": "**فتح Material Maker الرسم البياني وأظهر تغييرًا أسرع من غيره على Mac.** حفظ Designer الخرائط الثلاث أسرع من غيره، متقدمًا على MaterialCraft، بينما تأخر Material Maker كثيرًا.\n\nالدرجة D بجانب Designer تخص تطبيق MaterialCraft لنظام Mac. أما Get فيثبّت نسخة الويب الأبطأ، والتي حصلت أيضًا على D أمام Material Maker."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -427,10 +427,6 @@
     "rev:materialcraft:story:check-the-finish.clip.alt": {
       "h": "6362c5e6a3e8",
       "t": "مخطط العينة Atomic ومعاينة 3D لمكعب Rounded cube في MaterialCraft. ضبط Base Color على النحاسي ورفع Metalness إلى 1 يحول المكعب الأبيض إلى نحاس معدني لامع بنقش منقط، ويميل العرض ثلاثي الأبعاد لالتقاط الانعكاسات على طول الزوايا، ثم تعود الإعدادات إلى المظهر الأبيض."
-    },
-    "rev:materialcraft:quickTake": {
-      "h": "4d02b8374ea5",
-      "t": "شارك مشروع **MaterialCraft** في المتصفح دون حساب. جرّب الأنماط المفصلة مبكرًا لأن الأنسجة الدقيقة قد تسبب أخطاء."
     }
   }
 }

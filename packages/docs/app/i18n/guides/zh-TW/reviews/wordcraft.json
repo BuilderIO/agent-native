@@ -53,8 +53,8 @@
       "t": "WordCraft 是免費的文書處理程式，提供 Word 的索引標籤、樣式和校閱工具，適合自己撰寫和編輯文件。它無法執行 Word 巨集，也不能和同事即時共同編輯。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "傳送報告前請檢查分頁。長表格可能會讓用 **WordCraft** 命令列工具產生的 PDF 多出頁面。"
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** 為獨立作者提供熟悉的免費 Word 工具。若需要巨集或與隊友即時協同編輯文件，請保留 Word。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -91,30 +91,6 @@
     "rev:wordcraft:slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0 中的 Open Studio Handbook 範本。按一下 Why share a studio? 標題並選擇 Center align，標題會在頁面中置中；按 Left align 則回到左邊距。最後按一下把游標放回標題中。"
-    },
-    "rev:wordcraft:slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的四行 Harbor 檢核表備忘錄。選取三行檢核表項目並按下 Bullets，它們會變成縮排的項目符號清單；再按一次 Bullets 就恢復成普通行文。"
-    },
-    "rev:wordcraft:slides[4].alt": {
-      "h": "b026a4edce8d",
-      "t": "WordCraft 中一份通訊，帶有寬幅照片和兩欄文字。"
-    },
-    "rev:wordcraft:slides[5].alt": {
-      "h": "bc31215f4be5",
-      "t": "在 WordCraft 中對虛構報告套用標題樣式。"
-    },
-    "rev:wordcraft:slides[5].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "在 WordCraft 中對虛構報告套用標題樣式。"
-    },
-    "rev:wordcraft:slides[6].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "在 WordCraft 中寬化虛構行程中的表格欄。"
-    },
-    "rev:wordcraft:slides[6].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "在 WordCraft 中寬化虛構行程中的表格欄。"
     },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
@@ -253,28 +229,28 @@
       "t": "你可以合併儲存格、排序列並重複標題。使用者回報**欄寬移位，以及難以變更表格樣式**。\n\n寬照片可以放在兩欄文字上方。WordCraft 列出了圖片周圍的文字繞排，但它只能顯示 Word 圖表，無法編輯。"
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "2fe90dec664f",
-      "t": "在 WordCraft 的鐵路行程表中加寬目的地欄位"
+      "h": "d429b1d7cb0b",
+      "t": "WordCraft 中的旅行日期表格，上方開啟了表格工具。"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "1dc1f8524447",
-      "t": "公開的表格問題報告包括 "
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
+      "h": "4ca5371c02af",
+      "t": "。公開的表格問題報告包括 "
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "表格樣式"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
       "t": "和"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "0e4b5f08a787",
       "t": "欄寬"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -565,12 +541,12 @@
       "t": "比較免費的 Microsoft Word 替代方案"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在檢查一篇咖啡文章的拼字和文法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Mac 正在檢查一篇咖啡文章的拼字和文法"
+      "h": "8d5cb5cf909a",
+      "t": "深色模式下的 Microsoft Word，顯示社區花園筆記以及春季任務、團隊與截止日期表格。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -708,22 +684,6 @@
       "h": "a0e77757db06",
       "t": "Word 讓你選擇頁面範圍。在 Agent-Native 中，請在 WordCraft 中選 Print，再從你的 PDF 檢視器列印。需要選取頁面時，請用 Chrome 的列印對話框。我們尚未透過 Agent-Native 驗證頁面範圍。"
     },
-    "rev:wordcraft:slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0 中一份虛構的四行 Harbor 檢核表備忘錄。選取三行檢核表項目並按下 Bullets，它們會變成縮排的項目符號清單；再按一次 Bullets 就恢復成普通行文。"
-    },
-    "rev:wordcraft:slides[4].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA、ESA、CSA 與 STScI"
-    },
-    "rev:wordcraft:slides[7].alt": {
-      "h": "199c9fffb533",
-      "t": "在 WordCraft 中把虛構三行信件的日期行加粗。"
-    },
-    "rev:wordcraft:slides[7].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "在 WordCraft 中把虛構三行信件的日期行加粗。"
-    },
     "hl:wordcraft[0].text": {
       "h": "3c068a6a74db",
       "t": "它沒有讓我那當機過，而且已有 90% 的功能到位。"
@@ -756,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "WordCraft 網頁版 0.21.0 中有一篇虛構的 Winter Light Archive Report，References 和 Table of Contents 會從文件頂端的標題產生 Automatic Table 1 目錄，然後復原即移除它回到初始檢視"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "單獨草稿請使用 **WordCraft**。重新載入網頁版前請先儲存，因為沒有版本歷史可以退回去。"
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**頁碼可能與 Word 不同。** 很長的表格讓一份預算增加了好幾頁。"
@@ -775,6 +731,22 @@
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",
       "t": "**在您在此安裝的版本中，PDF 匯出沒有產生任何檔案。**在 WordCraft 的 Mac 應用程式中處理短文件時運作正常。比較兩份草稿也需要桌面應用程式。"
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "WordCraft 中一份通訊，帶有寬幅照片和兩欄文字。"
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA、ESA、CSA 與 STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**將表格貼到其他應用程式後請進行檢查。**我們從 WordCraft 剪下的三個表格中，有一個貼上後變成了純文字。在 NoteCraft 中，表格還將周圍的行納入作為額外的列。"
     }
   }
 }

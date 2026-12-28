@@ -1365,8 +1365,8 @@
       "t": "Erstellen Sie Grafiken, die bei jeder Größe scharf bleiben"
     },
     "app:lightcraft:overview": {
-      "h": "8d22a1a8d449",
-      "t": "LightCraft ist eine kostenlose Open-Source-Alternative zu Lightroom. Sortieren Sie damit ein Fotoshooting und bearbeiten Sie Fotos, ohne die Originale zu verändern. Zoomen Sie zwei Aufnahmen gleichzeitig heran oder wechseln Sie mit dem optionalen Blink Compare-Mod zwischen ihnen, um zu sehen, welche schärfer ist. Speichern Sie Ihre Auswahl als PDF-Kontaktbogen mit Dateinamen, bereit zum Drucken.\n\nFür RAW-Dateien oder einen Lightroom Classic-Katalog verwenden Sie LightCraft als eigenständige App. Smart Collections werden zu gewöhnlichen Alben, die nicht mehr automatisch aktualisiert werden. Wir haben Get pausiert, nachdem die Webversion bei großen RAW-Exporten wiederholt abgestürzt ist."
+      "h": "96002c93b7e4",
+      "t": "LightCraft ist eine kostenlose Open-Source-Alternative zu Lightroom. Sortieren Sie damit ein Fotoshooting und bearbeiten Sie Fotos, ohne die Originale zu verändern. Zoomen Sie zwei Aufnahmen gleichzeitig heran oder wechseln Sie mit dem optionalen Blink Compare-Mod zwischen ihnen, um zu sehen, welche schärfer ist. Speichern Sie Ihre Auswahl als PDF-Kontaktbogen mit Dateinamen, bereit zum Drucken.\n\nNutze die Mac-App, um einen Lightroom Classic-Katalog zu importieren. Smart-Sammlungen werden zu normalen Alben."
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",

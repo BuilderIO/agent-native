@@ -557,12 +557,12 @@
       "t": "Kann ich meine Aufgaben aus Todoist übertragen?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "0280323d276c",
-      "t": "**Laden Sie Super Productivity vom Entwickler herunter, um aus Todoist zu importieren.** Der Importer öffnete sich in Agent-Native nicht. Er benötigt einen Schlüssel aus den Einstellungen von Todoist und kann keine CSV-Dateien lesen. Unsere Aufgaben, Termine und die Teilaufgabe wurden übernommen.\n\nAuf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Wenn Sie stattdessen eine CSV-Datei verwenden, prüfen Sie jeden Fälligkeitstermin."
+      "h": "ed637e5b1102",
+      "t": "**Verwenden Sie die Mac-App des Entwicklers.** Der Importer öffnete sich in Agent-Native nicht. Suchen Sie in Settings nach **Todoist**, wählen Sie **Import from Todoist** und verwenden Sie Ihr Todoist-API-Token, um eine Vorschau zu laden. Der Importer kann keine CSV-Dateien lesen.\n\nAuf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Wenn Sie stattdessen eine CSV-Datei verwenden, prüfen Sie jeden Fälligkeitstermin."
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "So wechselst du von Todoist zu Super Productivity"
+      "h": "a3afd41eb11d",
+      "t": "Super Productivity für Mac herunterladen"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",
@@ -641,8 +641,8 @@
       "t": "Linux App Store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide hakten 250 Aufgaben in unter zwei Sekunden ab."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide haben viele Aufgaben etwa gleich schnell als erledigt markiert."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "Fünf Durchgänge pro Aufgabe · Mac und Web · 27. Dezember 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide hakten 250 Aufgaben in unter zwei Sekunden ab."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importiert ein Projekt schneller. Todoist bringt Sie schneller zur ersten Aufgabe.** Beide haben viele Aufgaben etwa gleich schnell als erledigt markiert."
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

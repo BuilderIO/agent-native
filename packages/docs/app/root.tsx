@@ -8,7 +8,10 @@ import {
   getLocaleInitScript,
   useT,
 } from "@agent-native/core/client/i18n";
-import { recoverFromStaleChunkError } from "@agent-native/core/client/route-chunk-recovery";
+import {
+  recoverFromStaleChunkError,
+  rememberRouteChunkRecoveryNavigation,
+} from "@agent-native/core/client/route-chunk-recovery";
 import {
   AgentNativeRouteWarmup,
   isClientRouteUrl,
@@ -45,6 +48,7 @@ import {
   useMatches,
   useHref,
   useNavigate,
+  useNavigation,
   useRouteError,
   useLocation,
   useNavigationType,
@@ -69,6 +73,7 @@ import {
   canonicalPathForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
+import { DOCS_ORIGIN, externalLinkProps } from "./components/external-links";
 import { STORE_META } from "./components/store-site/store-page-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,
@@ -90,7 +95,7 @@ import { newStoreSeed, StoreSeedProvider } from "./store-seed";
 import tokensCss from "./components/website-redesign/tokens.css?url";
 import appCss from "./global.css?url";
 
-const SITE_URL = "https://www.agent-native.com";
+const SITE_URL = DOCS_ORIGIN;
 const LOCALE_INIT_SCRIPT_SELECTOR = "script[data-agent-native-locale-init]";
 const GITHUB_STAR_REVALIDATION_DELAY_MS = 1_500;
 
@@ -327,6 +332,15 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       (link.target && link.target !== "_self") ||
       link.hasAttribute("download")
     ) {
+      return;
+    }
+
+    // Cover plain anchors from page content as well as the rich-text renderers.
+    // Leave the browser in charge of navigation, including keyboard activation.
+    const external = externalLinkProps(link.href, window.location.origin);
+    if (external) {
+      link.target = external.target;
+      link.relList.add("noopener", "noreferrer");
       return;
     }
 
@@ -626,8 +640,27 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+// Tells stale-chunk recovery where the router is going, so a navigation started
+// by the keyboard or by code lands there after the reload, not on the old page.
+function useRememberPendingNavigation() {
+  const { location } = useNavigation();
+  useEffect(() => {
+    if (!location) return;
+    const remember = () =>
+      rememberRouteChunkRecoveryNavigation(
+        `${location.pathname}${location.search}${location.hash}`,
+      );
+    remember();
+    // A target expires after 15s, and a slow connection can fail later than
+    // that. Renew it for as long as the router is still loading the page.
+    const renew = setInterval(remember, 5_000);
+    return () => clearInterval(renew);
+  }, [location]);
+}
+
 export default function Root() {
   const { pathname } = useLocation();
+  useRememberPendingNavigation();
   const site = useRef<typeof import("./lib/site-analytics") | undefined>(
     undefined,
   );
@@ -840,10 +873,15 @@ function LocalizedError({ error }: { error: unknown }) {
   if (recovering) {
     return (
       <DocsChrome>
-        <main className="mx-auto flex min-h-[60vh] max-w-[600px] flex-col items-center justify-center px-6 text-center">
-          <p className="text-base text-[var(--fg-secondary)]">
-            {t("errors.loadingLatest")}
-          </p>
+        <main
+          aria-busy="true"
+          aria-label={t("errors.loadingLatest")}
+          className="mx-auto min-h-[60vh] w-full max-w-[1100px] animate-pulse px-6 py-16"
+        >
+          <div className="h-9 w-2/3 rounded-lg bg-[var(--docs-border)]" />
+          <div className="mt-6 h-4 w-full rounded bg-[var(--docs-border)]" />
+          <div className="mt-3 h-4 w-5/6 rounded bg-[var(--docs-border)]" />
+          <div className="mt-10 h-64 w-full rounded-xl bg-[var(--docs-border)]" />
         </main>
       </DocsChrome>
     );

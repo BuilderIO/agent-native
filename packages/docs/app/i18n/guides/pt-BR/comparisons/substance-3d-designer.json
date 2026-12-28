@@ -329,8 +329,8 @@
       "t": "Um material de pedra no Substance 3D Designer, mostrado como blocos conectados, em um cilindro e como imagem plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do app MaterialCraft 0.5.0 para Mac. O Get abre a versão web, que levou cerca de 2 a 8 vezes mais tempo nas mesmas tarefas."
+      "h": "e475e3e16be5",
+      "t": "**No Mac, o Material Maker abriu o grafo e mostrou uma mudança no menor tempo.** O Designer salvou os três mapas no menor tempo, à frente do MaterialCraft, com o Material Maker bem atrás.\n\nA nota D ao lado do Designer é do aplicativo para Mac do MaterialCraft. O Get instala a edição web, mais lenta, que também recebeu nota D contra o Material Maker."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "6e0eea62d497",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nA nota de velocidade é do app MaterialCraft 0.5.0 para Mac. O Get abre a versão web, que levou cerca de 2 a 8 vezes mais tempo nas mesmas tarefas."
+      "h": "e475e3e16be5",
+      "t": "**No Mac, o Material Maker abriu o grafo e mostrou uma mudança no menor tempo.** O Designer salvou os três mapas no menor tempo, à frente do MaterialCraft, com o Material Maker bem atrás.\n\nA nota D ao lado do Designer é do aplicativo para Mac do MaterialCraft. O Get instala a edição web, mais lenta, que também recebeu nota D contra o Material Maker."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",
@@ -585,16 +585,16 @@
       "t": "Material Maker 1.8 criando um material de madeira, com blocos Warp e Blend conectados no meio, a biblioteca de blocos à esquerda, e a textura da madeira em um cubo arredondado na pré-visualização 3D no canto inferior direito"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "324b04e9e6c1",
-      "t": "**O Material Maker responde mais rápido do que a versão web do MaterialCraft** quando você muda um valor por vez. Ajustar os níveis atualiza quase instantaneamente ali, enquanto o MaterialCraft pode pausar por quase nove segundos.\n\nO Material Maker também abre projetos e exporta texturas prontas mais rápido. O Substance 3D Designer não está incluído aqui, e os resultados podem diferir em outros grafos."
+      "h": "116558a32946",
+      "t": "**O Material Maker responde bem mais rápido que a versão web do MaterialCraft** quando você muda um valor por vez, especialmente ao ajustar níveis.\n\nO Material Maker também abre projetos e exporta texturas prontas mais rápido. O Substance 3D Designer não está incluído aqui, e os resultados podem variar em outros grafos."
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "954b97b45b2a",
       "t": "Três rodadas em um Mac a 4,096 × 4,096 pixels · 28 de dezembro de 2026"
     },
     "cmp:substance-3d-designer:add[0].method": {
-      "h": "6959fad706ae",
-      "t": "Cronometramos o Material Maker 1.8 (build nativa para Linux usando Vulkan na NVIDIA L4) e o MaterialCraft web 0.5.0 (no Chrome for Testing 159.0.8154.112 com OpenGL por hardware via --use-angle=gl na mesma NVIDIA L4) em 26 de dezembro de 2026, na mesma máquina Linux Ubuntu 24.04 (16 CPUs virtuais, 64 GB de memória, GPU NVIDIA L4). Os dois apps executaram o mesmo grafo criado por nós, construído a partir de dois bitmaps PNG 4096x4096 de 8 bits, passando por Levels/Tones e uma mescla Multiply para produzir mapas BaseColour, Height e Roughness. O MaterialCraft calcula internamente a 16 bits por canal em uma thread de CPU no WebAssembly e exporta PNGs Raw de 8 bits dentro de um único arquivo ZIP sem compressão; o Material Maker renderiza grafos de nós na GPU em ponto flutuante de 16 bits por canal (rgba16f) por padrão e exporta três arquivos PNG separados de 8 bits. Cada app executou as três tarefas cinco vezes em ordem alternada, com um app aberto por vez em um processo novo, e vale o tempo do meio. Cada app tem um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. A abertura vai da confirmação do arquivo de projeto até a prévia de 512 pixels terminar de ser desenhada e parar de mudar por dois segundos. Mudar um limite de Levels define o máximo da saída Red da entrada de cor de 0.90 para 0.00 na prévia de 2048 pixels até a prévia se estabilizar no resultado com as cores alteradas por dois segundos. A exportação vai do clique em Export/Open até os arquivos de saída pararem de mudar por dois segundos, em uma sessão nova sem exportação anterior. Testamos no Linux com uma placa de vídeo NVIDIA L4, não no macOS nem no Windows. Este teste separado no Linux compara o Material Maker com o MaterialCraft. Este teste cobre um grafo Levels e Multiply baseado em bitmap; ruídos procedurais, FX-Maps e projetos maiores com vários grafos podem dar resultados diferentes."
+      "h": "fc5c17e5c071",
+      "t": "Cronometramos o Material Maker 1.8 (build nativa para Linux usando Vulkan na NVIDIA L4) e o MaterialCraft web 0.5.0 (no Chrome for Testing 159.0.8154.112 com OpenGL por hardware via --use-angle=gl na mesma NVIDIA L4) em 26 de dezembro de 2026, na mesma máquina Linux Ubuntu 24.04 (16 CPUs virtuais, 64 GB de memória, GPU NVIDIA L4). Os dois apps executaram o mesmo grafo criado por nós, construído a partir de dois bitmaps PNG 4096x4096 de 8 bits, passando por Levels/Tones e uma mescla Multiply para produzir mapas BaseColour, Height e Roughness. O MaterialCraft calcula internamente a 16 bits por canal em uma thread de CPU no WebAssembly e exporta PNGs Raw de 8 bits dentro de um único arquivo ZIP sem compressão; o Material Maker renderiza grafos de nós na GPU em ponto flutuante de 16 bits por canal (rgba16f) por padrão e exporta três arquivos PNG separados de 8 bits. Cada app executou as três tarefas cinco vezes em ordem alternada, com um app aberto por vez em um processo novo, e vale o tempo do meio. Cada app tem um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. A abertura vai da confirmação do arquivo de projeto até a prévia de 512 pixels terminar de ser desenhada e parar de mudar por dois segundos. Mudar um limite de Levels define o máximo da saída Red da entrada de cor de 0.90 para 0.00 na prévia de 2048 pixels até a prévia se estabilizar no resultado com as cores alteradas por dois segundos. A exportação vai do clique em Export/Open até os arquivos de saída pararem de mudar por dois segundos, em uma sessão nova sem exportação anterior. Testamos no Linux com uma placa de vídeo NVIDIA L4, não no macOS nem no Windows. Este teste no Linux compara o Material Maker com a edição web do MaterialCraft que o Get instala. Em um Mac, também comparamos as duas edições do MaterialCraft 0.5.0 em três rodadas alternadas com o mesmo projeto. A abertura levou 7,7 segundos na web e 4,0 no aplicativo para Mac, a edição 6,2 e 1,5, e a exportação 17,6 e 2,2. Este teste cobre um grafo Levels e Multiply baseado em bitmap; ruídos procedurais, FX-Maps e projetos maiores com vários grafos podem dar resultados diferentes."
     }
   }
 }

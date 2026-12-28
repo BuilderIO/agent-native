@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "Die Vorlage Open Studio Handbook in WordCraft 0.21.0. Das Anklicken der Überschrift Why share a studio? und die Wahl von Mittig ausrichten zentriert die Überschrift auf der Seite, dann bringt das Anklicken von Links ausrichten sie zum linken Rand zurück. Ein letzter Klick setzt den Cursor zurück in den Titel."
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Eine ausgedachte vierzeilige Harbor-Checklisten-Notiz in WordCraft 0.21.0. Das Auswählen der drei Checklisten-Zeilen und das Anklicken von Aufzählungszeichen verwandelt sie in eine eingerückte Aufzählungsliste, dann stellt das erneute Anklicken von Aufzählungszeichen einfache Zeilen wieder her."
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Eine ausgedachte vierzeilige Harbor-Checklisten-Notiz in WordCraft 0.21.0. Das Auswählen der drei Checklisten-Zeilen und das Anklicken von Aufzählungszeichen verwandelt sie in eine eingerückte Aufzählungsliste, dann stellt das erneute Anklicken von Aufzählungszeichen einfache Zeilen wieder her."
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Ein Fotografievertrag mit nachverfolgten Änderungen und Kommentaren in WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Ein Forschungsartikel mit Gleichungen in WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft eignet sich für Berichte mit nummerierten Abbildungen, Fußnoten und Literaturverzeichnis. Get installiert den Web-Editor. Damit konnten wir eine Word-Datei speichern, aber kein PDF exportieren."
@@ -1061,8 +1041,8 @@
       "t": "Bearbeiten und Speichern einer Word-Datei mit 116,000 Wörtern"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort 3,599 Mal, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Das Einfügen haben wir ausgelassen, weil der Text in der von den Entwicklern veröffentlichten Web-Edition von WordCraft nicht erschien. In der Version, die Get installiert, wurde eine Zeile einfacher Text mit Command-V wie vorgesehen eingefügt."
+      "h": "208f3442d3c6",
+      "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort in einem langen Dokument, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Das Einfügen haben wir ausgelassen, weil der Text in der von den Entwicklern veröffentlichten Web-Edition von WordCraft nicht erschien. In der Version, die Get installiert, wurden einfacher und formatierter Text mit Command-V wie vorgesehen eingefügt."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1081,8 +1061,8 @@
       "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer ersetzte ein Wort 3.599-mal in weniger als einer Fünftelsekunde.** GenOffice Docs brauchte etwa 3 Sekunden, ONLYOFFICE 12 und Google Docs 14. Rückgängig dauerte in den drei Desktop-Apps 2 bis 3 Sekunden und in Google Docs etwa 7."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer hat ein Wort im ganzen langen Dokument deutlich schneller ersetzt als GenOffice Docs, ONLYOFFICE und Google Docs.** Alle drei Desktop-Apps haben die Änderung ebenfalls schneller rückgängig gemacht als Google Docs."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
@@ -1091,6 +1071,22 @@
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "für Ende-zu-Ende-verschlüsselte Open-Source-Dokumente, die gemeinsam bearbeitet werden; kostenlose öffentliche Server sind verfügbar"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Ein Fotografievertrag mit nachverfolgten Änderungen und Kommentaren in WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Ein Forschungsartikel mit Gleichungen in WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort in einem langen Dokument, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Das Einfügen haben wir ausgelassen, weil der Text in der von den Entwicklern veröffentlichten Web-Edition von WordCraft nicht erschien. In der Version, die Get installiert, wurden einfacher und formatierter Text mit Command-V wie vorgesehen eingefügt."
     }
   }
 }

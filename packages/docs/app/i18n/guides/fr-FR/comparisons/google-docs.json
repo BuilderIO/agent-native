@@ -156,26 +156,6 @@
       "h": "7699e2e2189d",
       "t": "Le modèle Open Studio Handbook dans WordCraft 0.21.0. Cliquer sur le titre Why share a studio? et choisir Center align centre le titre sur la page, puis cliquer sur Left align le ramène à la marge gauche. Un dernier clic remet le curseur dans le titre."
     },
-    "alt:google-docs:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "Un mémo fictif de quatre lignes Harbor checklist dans WordCraft 0.21.0. Sélectionner les trois lignes de la liste et cliquer sur Bullets les transforme en liste à puces indentée, puis cliquer à nouveau sur Bullets restaure des lignes simples."
-    },
-    "alt:google-docs:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "Un mémo fictif de quatre lignes Harbor checklist dans WordCraft 0.21.0. Sélectionner les trois lignes de la liste et cliquer sur Bullets les transforme en liste à puces indentée, puis cliquer à nouveau sur Bullets restaure des lignes simples."
-    },
-    "alt:google-docs:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "Un contrat de photographie avec des changements suivis et des commentaires dans WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "Un article de recherche avec des équations dans WordCraft"
-    },
-    "alt:google-docs:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "Un bulletin d’information avec une large photographie de nébuleuse dans WordCraft"
-    },
     "alt:google-docs:app:wordcraft.rev.intro": {
       "h": "f35c32a0fd92",
       "t": "WordCraft convient à un rapport avec des figures numérotées, des notes de bas de page et une bibliographie. Get installe l’éditeur web, avec lequel nous avons pu enregistrer un fichier Word, mais pas exporter un PDF."
@@ -1061,8 +1041,8 @@
       "t": "Modification et enregistrement d’un fichier Word de 116,000 mots"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "b4418ca68867",
-      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot 3,599 fois, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, une ligne de texte brut s’est collée normalement avec Command-V."
+      "h": "208f3442d3c6",
+      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot dans tout un long document, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, et WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, le texte brut comme le texte mis en forme se sont collés avec Command-V comme ils le devaient."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1081,8 +1061,8 @@
       "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"
     },
     "cmp:google-docs:add[0].summary": {
-      "h": "7e37a119fb3c",
-      "t": "**LibreOffice Writer a remplacé un mot 3 599 fois en moins d’un cinquième de seconde.** GenOffice Docs a mis environ 3 secondes, ONLYOFFICE 12 et Google Docs 14. L’annulation a pris 2 à 3 secondes dans les trois applications de bureau et environ 7 dans Google Docs."
+      "h": "c7af17027824",
+      "t": "**LibreOffice Writer a remplacé un mot dans tout un long document bien plus vite que GenOffice Docs, ONLYOFFICE et Google Docs.** Les trois applications de bureau l'ont aussi annulé plus vite que Google Docs."
     },
     "cmp:google-docs:add[0].method": {
       "h": "70ea7bbe3e89",
@@ -1091,6 +1071,22 @@
     "orig:google-docs:ch[0].fit": {
       "h": "dd3f02615382",
       "t": "pour des documents open source chiffrés de bout en bout modifiables à plusieurs ; des serveurs publics gratuits sont disponibles"
+    },
+    "alt:google-docs:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "Un contrat de photographie avec des changements suivis et des commentaires dans WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "Un article de recherche avec des équations dans WordCraft"
+    },
+    "alt:google-docs:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "Un bulletin d’information avec une large photographie de nébuleuse dans WordCraft"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**WordCraft et LibreOffice Writer ont remplacé un mot dans tout un long document, l’ont annulé et ont enregistré un fichier Word plus vite que Google Docs sur un Mac.** LibreOffice Writer a été le plus rapide pour remplacer et enregistrer, et WordCraft pour annuler. Nous avons exclu le collage car le texte n’apparaissait pas dans l’édition web de WordCraft publiée par ses créateurs. Dans la version installée par Get, le texte brut comme le texte mis en forme se sont collés avec Command-V comme ils le devaient."
     }
   }
 }

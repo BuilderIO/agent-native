@@ -85,16 +85,16 @@
       "t": "**Bei manchen Encodern brauchen große Dateien Geduld.** OxiPNG blieb in unserem Test bei einem sehr großen Foto hängen. Ein Android-Nutzer berichtete außerdem von einem Speicherfehler beim Wechsel zu AVIF."
     },
     "rev:squoosh:slides[0].alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabedatei von 3.83 kB auf 1.91 kB verkleinert. Wenn Sie Resize anschließend deaktivieren, wird der Ausgangszustand wiederhergestellt."
+      "h": "0bc30fa99214",
+      "t": "Das Verkleinern eines Leuchtturmfotos von 640 auf 320 Pixel Breite reduziert das JPEG von etwa 21 kB auf 8 kB."
     },
     "rev:squoosh:slides[0].clip.alt": {
-      "h": "b3ad3d67bcf1",
-      "t": "Ein erfundenes Bild namens harbor-photo.png ist in Squoosh geöffnet. Wenn Sie Resize aktivieren und Width von 640 auf 320 ändern, wird Height auf 240 angepasst und die Ausgabedatei von 3.83 kB auf 1.91 kB verkleinert. Wenn Sie Resize anschließend deaktivieren, wird der Ausgangszustand wiederhergestellt."
+      "h": "0bc30fa99214",
+      "t": "Das Verkleinern eines Leuchtturmfotos von 640 auf 320 Pixel Breite reduziert das JPEG von etwa 21 kB auf 8 kB."
     },
     "rev:squoosh:perf": {
       "h": "dc54f3a4a082",
-      "t": "**Squoosh komprimierte das JPEG weitaus schneller als TinyPNG**, während TinyPNG bei der PNG etwas schneller war. MAZANOKE hat alle drei Aufgaben am schnellsten erledigt, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
+      "t": "**Squoosh hat das JPEG deutlich schneller komprimiert als TinyPNG**, während TinyPNG beim PNG etwas schneller war. MAZANOKE war bei allen drei Aufgaben am schnellsten, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",
@@ -161,16 +161,16 @@
       "t": "Wie klein kann ein JPEG werden, bevor es blockig aussieht?"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "78e74bcb1411",
-      "t": "**Bei Qualität 11 fiel das Leuchtturmfoto unter 50 kB und die Kanten brachen auf.** Das Herunterstellen des JPEG-Reglers von 75 auf 11 verkleinerte die Datei von 374 kB auf 48.8 kB."
+      "h": "ec399a7a9a81",
+      "t": "**Zieh die Trennlinie über den Leuchtturm, um die blockigen Kanten zu sehen.** Das Senken der MozJPEG-Qualität von 75 auf 7 verkleinerte diesen Ausschnitt von 37,7 kB auf 3,4 kB."
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG wählt die Einstellungen automatisch. In Squoosh wird die geteilte Vorschau beim Verschieben des Reglers aktualisiert. So können Sie entscheiden, ob sich die kleinere Datei trotz Detailverlust lohnt."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "def07be9c3bf",
-      "t": "Squoosh auf Loopback mit dem Heceta-Head-Lighthouse-Foto von Carol M. Highsmith, bei dem das schrittweise Absenken des MozJPEG-Quality-Reglers von 75 auf 11 die Datei mit blockigem Himmel und gebrochenen Kanten von 374 kB auf 48.8 kB kürzt, das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
+      "h": "34f23fcad5f0",
+      "t": "Das Senken der MozJPEG-Qualität von 75 auf 7 verkleinert einen 95-kB-Ausschnitt von Heceta Head von 37,7 kB auf 3,4 kB. Beim Ziehen der Trennlinie werden blockige Kanten sichtbar."
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -193,8 +193,8 @@
       "t": "Mit dem optionalen Mod Compress multiple images in Agent-Native speichern Sie mehrere JPEGs zusammen in einer ZIP-Datei oder einzeln, ohne die Originale anzutasten. Exportieren Sie transparente Logos einzeln oder probieren Sie MAZANOKE für kostenlose lokale Stapelverarbeitung von WebP- und PNG-Dateien aus."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Startseite von Squoosh, drei hineingezogene Fotos, ein Stapelblatt, das sie von 2.06 MB auf 558 kB komprimiert und auf den Ergebnissen verharrt, dann zurück zur Startseite schließt."
+      "h": "1a3fdbff7293",
+      "t": "Squoosh hat drei Fotos von 2,06 MB auf 558 kB komprimiert."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -361,8 +361,8 @@
       "t": "Die kostenlose Alternative zu TinyPNG im Vergleich"
     },
     "orig:tinypng:perf.summary": {
-      "h": "c6c99b37130e",
-      "t": "**Bei einem großen WebP war MAZANOKE zuerst fertig.** Für PNG brauchte Squoosh mit Browser PNG etwa zwei Sekunden, MAZANOKE dagegen eine Minute und 45 Sekunden.\n\nSquoosh erhält jedes Pixel, während MAZANOKE die Farben reduziert und eine Datei speichert, die nur ein Drittel so groß ist. Probieren Sie Browser PNG aus, wenn OxiPNG hängen bleibt, wie es bei uns der Fall war.\n\nDer langsame PNG-Export hat MAZANOKEs Bewertung gesenkt. Wir haben TinyPNGs Online-Dienst nicht gemessen."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh hat das JPEG deutlich schneller komprimiert als TinyPNG**, während TinyPNG beim PNG etwas schneller war. MAZANOKE war bei allen drei Aufgaben am schnellsten, erzeugte aber die größten JPEGs. TinyPNG erzeugte die kleinsten. Die Qualitätseinstellungen unterschieden sich."
     },
     "orig:tinypng:perf.scope": {
       "h": "694dea681fb9",
@@ -593,20 +593,12 @@
       "t": "CC0 1.0"
     },
     "rev:squoosh:story:transparent.clip.alt": {
-      "h": "10e8e149bb84",
-      "t": "Squoosh mit einem transparenten Sechseck-Logo, bei dem das Original links sitzt und MozJPEG rechts den transparenten Hintergrund zu Schwarz abflacht, der Wechsel zu verlustfreiem WebP dann den transparenten Hintergrund wiederherstellt und die Dateigröße senkt, und der Zurückwechsel zu MozJPEG dann zum Anfang zurückkehrt"
+      "h": "d2b835b69998",
+      "t": "MozJPEG färbt den transparenten Hintergrund einer Blume schwarz (17,6 kB). WebP hält ihn bei 20,2 kB oder verlustfrei bei 133 kB transparent."
     },
     "rev:squoosh:story:formats-and-limits.clip.alt": {
-      "h": "11aa1d6f8a9a",
-      "t": "Squoosh auf Loopback mit einem Matterhorn-Foto bei Quality 75 und 100 kB, bei dem Limit size 200 kB und Fit die Quality auf 86 bei 191 kB anheben und das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt, und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "210106433da1",
-      "t": "Der Squoosh-Batch-Arbeitsbereich auf Loopback mit seinen beiden eingebauten Demo-JPEGs panda-photo.jpg und artwork-scan.jpg, bei dem die Batchliste von 5.71 MB auf 1.25 MB geht, das Öffnen von Compare und Zurückkehren die Ergebnisse behält und ein Klick auf Save all JPEGs sie dann herunterlädt, bevor sich der Arbeitsbereich wiederherstellt"
-    },
-    "rev:squoosh:quickTake": {
-      "h": "60506a41c3f6",
-      "t": "Nutze **Squoosh** für ein einzelnes Bild, das sich Feineinstellung von Hand lohnt. TinyPNG ist für einen ganzen Ordner einfacher."
+      "h": "ef26d0b3880a",
+      "t": "Squoosh passt ein Foto mit 191 kB unter ein Limit von 200 kB ein."
     }
   }
 }

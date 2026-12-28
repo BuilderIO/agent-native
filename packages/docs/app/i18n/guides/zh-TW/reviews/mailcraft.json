@@ -29,8 +29,8 @@
       "t": "**MailCraft 免費使用，您可以保留原本的電子郵件地址和服務商。**MailCraft for Business 提供組織用的付費部署與支援；您原本支付的任何信箱費用仍會照常收取。"
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**你的帳號可能才是卡點所在。** 雇主可以在 Microsoft 365 中封鎖外部應用程式，而 MailCraft 的製作者警告，許多較新的 Outlook.com 帳號無法透過它寄信。我們尚未測試正式帳號。"
+      "h": "39addd43ed98",
+      "t": "**你的帳號可能才是卡點所在。** 雇主可以在 Microsoft 365 中封鎖外部應用程式，而 MailCraft 的製作者警告，許多較新的 Outlook.com 帳號無法透過它寄信。"
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -97,8 +97,8 @@
       "t": "MailCraft 日曆中一週的虛構會議"
     },
     "rev:mailcraft:perf": {
-      "h": "9da631b7c125",
-      "t": "**在 Mac 上，MailCraft 桌面應用程式在顯示收件匣、搜尋和開啟郵件方面最快。** MailCraft 和 Thunderbird 在不到一秒內開啟了一批郵件，而 Outlook 約用了三秒。Outlook 比 Thunderbird 更早顯示收件匣，但搜尋更慢。"
+      "h": "7837c4348a1e",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式顯示收件匣、搜尋和開啟郵件的速度最快。** Outlook 開啟一批郵件比 MailCraft 和 Thunderbird 慢。它顯示收件匣比 Thunderbird 快，但搜尋較慢。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -117,8 +117,8 @@
       "t": "您要帶入的內容"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**正式帳號需要桌面應用程式。** 能運作的範圍取決於你的服務提供者，我們尚未測試任何一家的正式帳號。"
+      "h": "1025caffb67f",
+      "t": "**請使用 Mac 應用程式處理正式郵件。** 切換前請先確認你可以正常傳送與接收郵件。"
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -313,8 +313,8 @@
       "t": "協助小型公司的郵件服務移出 Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "9da631b7c125",
-      "t": "**在 Mac 上，MailCraft 桌面應用程式在顯示收件匣、搜尋和開啟郵件方面最快。** MailCraft 和 Thunderbird 在不到一秒內開啟了一批郵件，而 Outlook 約用了三秒。Outlook 比 Thunderbird 更早顯示收件匣，但搜尋更慢。"
+      "h": "7837c4348a1e",
+      "t": "**在 Mac 上，MailCraft 桌面應用程式顯示收件匣、搜尋和開啟郵件的速度最快。** Outlook 開啟一批郵件比 MailCraft 和 Thunderbird 慢。它顯示收件匣比 Thunderbird 快，但搜尋較慢。"
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -463,10 +463,6 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "收合的功能區"
-    },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "切換之前先確認版本。在 Mac 之外，取得會在沒有即時郵件的瀏覽器裡開啟 **MailCraft**。"
     },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",

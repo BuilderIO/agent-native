@@ -337,8 +337,8 @@
       "t": "有料版のUltimateです。SibeliusはAvidの商標です。このガイドはAvidとは関係ありません。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "979fb5394231",
-      "t": "**MuseScore Studio が楽譜を開くのが最も速く、Sibelius First が調を変えるのが最も速かったです。** Mac では両方とも1秒未満で移調し、MIDIをほぼ瞬時に書き出しました。LilyPond と Frescobaldi では、楽譜を開いて移調するのに数秒かかりました。\n\nはるかに長い楽譜では、Sibelius の方が移調がはるかに速く、MuseScore の方が開く処理と貼り付けがはるかに速かったです。"
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio は楽譜を最も速く開きました。Sibelius First は調を変えるのが最も速かったです。** Mac では、両者とも移調と MIDI の書き出しがほぼ瞬時でした。一方、LilyPond と Frescobaldi は楽譜を開くことと移調に大幅に時間がかかりました。\n\nはるかに長い楽譜では、Sibelius の移調がはるかに速く、MuseScore は開く動作と貼り付けがはるかに速かったです。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -473,8 +473,8 @@
       "t": "**音符をもっとスムーズに入力したいという声があります。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "979fb5394231",
-      "t": "**MuseScore Studio が楽譜を開くのが最も速く、Sibelius First が調を変えるのが最も速かったです。** Mac では両方とも1秒未満で移調し、MIDIをほぼ瞬時に書き出しました。LilyPond と Frescobaldi では、楽譜を開いて移調するのに数秒かかりました。\n\nはるかに長い楽譜では、Sibelius の方が移調がはるかに速く、MuseScore の方が開く処理と貼り付けがはるかに速かったです。"
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio は楽譜を最も速く開きました。Sibelius First は調を変えるのが最も速かったです。** Mac では、両者とも移調と MIDI の書き出しがほぼ瞬時でした。一方、LilyPond と Frescobaldi は楽譜を開くことと移調に大幅に時間がかかりました。\n\nはるかに長い楽譜では、Sibelius の移調がはるかに速く、MuseScore は開く動作と貼り付けがはるかに速かったです。"
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -627,10 +627,6 @@
     "cmp:sibelius:fb[1].q[1].source": {
       "h": "a19bd6d1c9ee",
       "t": "Hacker News, 2022"
-    },
-    "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "f5674e63a97a",
-      "t": "MuseScore Studio で開いた、ト調の String Quartet の 4 段譜スコアです。青いプレイヘッドが小節を横切って進み、その後開始位置に戻ります。"
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",

@@ -57,8 +57,8 @@
       "t": "تضمّن Univer Sheets جدول بيانات مجانيًا في تطبيق الويب الخاص بك، مع الصيغ والفرز والتصفية والتعليقات وقواعد الألوان. أما ملفات Excel والمخططات والتحرير المباشر فهي ميزات مدفوعة، تبدأ أسعارها من $99 شهريًا."
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "يمكن للعملاء تعديل عرض السعر مجانًا في **Univer Sheets**. توفير تنزيله بصيغة Excel يتطلب رسومًا إضافية."
+      "h": "72287ed53945",
+      "t": "يتيح لك **Univer Sheets** وضع جدول بيانات تفاعلي على موقعك الإلكتروني مجانًا. تتطلب تنزيلات Excel والرسوم البيانية تكلفة إضافية."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -413,8 +413,8 @@
       "t": "قالب Project Planner من Microsoft مفتوح في Microsoft Excel"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**فرز GridCraft وLibreOffice Calc المصنف في أقل من ثلاث ثوانٍ.** استغرق Excel نحو عشر ثوانٍ.\n\nكما أنهى Calc أولًا عند تغيير معدل أو تصفية القائمة. وكان Excel الأسرع في حفظ المصنف وتحديث جدول محوري."
+      "h": "ee0f9cdab8eb",
+      "t": "**فتح GenOffice Sheets مصنفًا كبيرًا أسرع بكثير من Excel**، مع تأخر LibreOffice Calc وGridCraft كثيرًا.\n\nلصق Excel وGridCraft جدولًا كبيرًا تقريبًا فورًا، بينما استغرق Calc وGenOffice Sheets وقتًا أطول. كان Excel الأسرع في الحفظ، وتبعه GenOffice Sheets عن قرب.\n\n**اختبار سابق، 22 ديسمبر:** أعاد Calc حساب المصنف وفلترته أسرع من غيره. وفرزه Calc وتطبيق Mac الخاص بـ GridCraft أسرع بكثير من Excel. هذه النتائج لا تدخل ضمن الدرجات."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -568,17 +568,9 @@
       "h": "6505a284c0f2",
       "t": "جدول Regional sales الخيالي في Univer Sheets حيث يمسح منسدل مرشح Region التحديد ويعلّم West فقط بحيث يترك Confirm الطلبات الغربية الثلاثة فقط، ثم يعيد Select All وConfirm الطلبات التسعة كلها"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "Univer Sheets 0.6.6 على loopback في صفحة عرض أسعار Northwind Furniture خيالية حيث يؤدي تغيير كمية Oak side chair من 4 إلى 5 إلى تحديث الإجمالي المباشر إلى $3,360 والوديعة إلى $1,008 بجانب الورقة، ثم يعيد التراجع $3,140"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "Univer Sheets 1.6.3 على loopback مع جدول مبيعات إقليمية خيالي محددًا حيث يفتح عنصر Quick pivot بالنقر الأيمن الشريط الجانبي للإضافة المجانية مع حقول Region و Month و Sales المستنتجة، ويكتب Update pivot ورقة الإجماليات بمجموع Grand Total بقيمة 3,767، ثم يعيد Undo الورقة الأصلية"
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "اختر **Univer Sheets** لتضمين جدول بيانات في موقعك. ضع في الحسبان تكلفة خطة مدفوعة إذا احتاج عملاؤك إلى رسوم بيانية."
+      "h": "6d2d5e6ff180",
+      "t": "يجمع Quick pivot في Univer Sheets المبيعات حسب المنطقة والشهر."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

@@ -85,22 +85,13 @@ export const univerFilterRegion: StudyClip = {
   alt: "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders",
 };
 
-export const univerOwnPage: StudyClip = {
-  src: "/store-preview/guides/univer/univer-in-your-own-page.mp4?v=de1cc0ba84",
-  poster:
-    "/store-preview/guides/univer/univer-in-your-own-page.webp?v=fc677f8a64",
-  width: 1280,
-  height: 800,
-  alt: "Univer Sheets 0.6.6 on loopback in a fictional Northwind Furniture quote page where changing Oak side chair quantity from 4 to 5 updates the live total to $3,360 and deposit to $1,008 beside the sheet, then undoing restores $3,140",
-};
-
 export const univerWhatCostsExtra: StudyClip = {
   src: "/store-preview/guides/univer/univer-what-costs-extra.mp4?v=6f4511bf36",
   poster:
     "/store-preview/guides/univer/univer-what-costs-extra.webp?v=51eae4fd8d",
   width: 1280,
   height: 800,
-  alt: "Univer Sheets 1.6.3 on loopback with a fictional Regional sales table selected where the right-click Quick pivot item opens the free add-on sidebar with inferred Region, Month and Sales fields, Update pivot writes the totals sheet with Grand Total 3,767, then Undo returns to the original sheet",
+  alt: "Quick pivot in Univer Sheets groups sales by region and month.",
 };
 
 export const helioScales: StudyClip = {
@@ -125,7 +116,7 @@ export const hyperframesWithoutCode: StudyClip = {
     "/store-preview/guides/hyperframes-review/hyperframes-without-code.webp?v=0f1ee5dc82",
   width: 1280,
   height: 800,
-  alt: "HyperFrames Studio preview of an Autumn show title card where clicking the title opens its Inspector settings, editing the words to Winter show and the size from 58px to 76px updates the preview live, then restoring Autumn show at 58px deselects the title",
+  alt: "HyperFrames Studio shows the title changing from Autumn show to Winter show in the preview and back again.",
 };
 
 export const solidcraftPlate: StudyClip = {
@@ -142,7 +133,7 @@ export const solidcraftRevisePart: StudyClip = {
     "/store-preview/guides/solidcraft-review/solidcraft-revise-a-part.webp?v=ac91e7005e",
   width: 1280,
   height: 800,
-  alt: "SolidCraft web app editing the Holes sketch on the Sample Plate, changing one bolt hole diameter from 10.10 mm to 16.00 mm so the 3D plate rebuilds, then undoing back to the original size",
+  alt: "A hole changes size in the SolidCraft sketch. The edit is undone before the sketch is finished.",
 };
 
 export const solidcraftInspectSection: StudyClip = {
@@ -160,7 +151,7 @@ export const figcraftCards: StudyClip = {
     "/store-preview/guides/figcraft/figcraft-cards-clip.webp?v=8fd019d005",
   width: 1280,
   height: 800,
-  alt: "A travel page in FigCraft with a title card and six trip cards. The page narrows, the cards wrap into fewer columns, then the page widens again.",
+  alt: "Six travel cards wrap into fewer columns as the page narrows in FigCraft.",
 };
 
 export const graphvizEdit: StudyClip = {
@@ -205,24 +196,6 @@ export const graphvizFlowchart: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Graphviz Online with a fictional flight-delay flowchart where typing C -> D; connects Announce to Board live in the preview, then restoring the original text disconnects Board again",
-};
-
-export const graphvizShare: StudyClip = {
-  src: "/store-preview/guides/graphviz-review/graphviz-share.mp4?v=45c1aa4af9",
-  poster:
-    "/store-preview/guides/graphviz-review/graphviz-share.webp?v=be4148f382",
-  width: 1280,
-  height: 800,
-  alt: "Graphviz Online with a fictional circular routes map beside its DOT editor where panning the map and hiding the editor gives the map the whole window, then showing the editor again restores the split view",
-};
-
-export const graphvizExact: StudyClip = {
-  src: "/store-preview/guides/graphviz-review/graphviz-exact.mp4?v=ada2388b97",
-  poster:
-    "/store-preview/guides/graphviz-review/graphviz-exact.webp?v=a496524c18",
-  width: 1280,
-  height: 800,
-  alt: 'Graphviz Online with a fictional circular routes graph in dot layout where switching Engine to neato and typing HillStation [pos="1,5!"] pins HillStation at top-center while the other places settle around it, then undoing and switching back to dot restores the layout',
 };
 
 export const graphvizArrange: StudyClip = {
@@ -286,33 +259,6 @@ export const stackeditMath: StudyClip = {
   alt: "StackEdit split editor where typing a display-math block with v = lambda f in the Markdown pane renders the KaTeX equation in the live preview, then deleting the block restores the seed note",
 };
 
-export const stackeditMermaidPreview: StudyClip = {
-  src: "/store-preview/guides/stackedit/stackedit-mermaid-preview.mp4?v=405079bcec",
-  poster:
-    "/store-preview/guides/stackedit/stackedit-mermaid-preview.webp?v=6841a378f1",
-  width: 1280,
-  height: 800,
-  alt: "StackEdit split view with a fictional Seedling care Markdown note on the left and its preview on the right where typing a Mermaid flowchart block renders a Seed, Sprout, Repot diagram live in the preview, then removing the block restores the original note",
-};
-
-export const stackeditKeepingNotesSafe: StudyClip = {
-  src: "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.mp4?v=2b582416a6",
-  poster:
-    "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.webp?v=c2c6e96c07",
-  width: 1280,
-  height: 800,
-  alt: "StackEdit split editor with a fictional Autumn trip notes Markdown note where opening Import and Export shows Export as Markdown highlighted in the panel, then closing the panel returns to the split editor",
-};
-
-export const stackeditSync: StudyClip = {
-  src: "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.mp4?v=23bf641052",
-  poster:
-    "/store-preview/guides/stackedit/stackedit-sync-in-stackedit.webp?v=93a8430d4b",
-  width: 1280,
-  height: 800,
-  alt: "StackEdit web editor signed out with a fictional Autumn trip notes Markdown note where opening Synchronize from the side menu lists Dropbox, GitHub, GitLab and Google Drive account links with no account connected, then closing returns to the note",
-};
-
 export const readestReader: StudyClip = {
   src: "/store-preview/apps/readest-clip.mp4?v=7e7fcf9dc9",
   poster: "/store-preview/apps/readest-clip.webp?v=bec602d617",
@@ -340,10 +286,10 @@ export const superProductivityTasks: StudyClip = {
 export const comfyuiReopenWorkflow: StudyClip = {
   src: "/store-preview/guides/comfyui/comfyui-reopen-workflow.mp4?v=4f026785eb",
   poster:
-    "/store-preview/guides/comfyui/comfyui-reopen-workflow.webp?v=1f4c374027",
+    "/store-preview/guides/comfyui/comfyui-reopen-workflow.webp?v=b3dc9805d7",
   width: 1280,
   height: 800,
-  alt: "ComfyUI blank canvas where dropping a saved workflow PNG restores four connected nodes (Load Image, Upscale Image, Sharpen Image and Preview Image) with their settings and an empty preview, then clearing the workflow returns to the blank canvas",
+  alt: "Four connected nodes appear on the ComfyUI canvas, then the canvas clears.",
 };
 
 export const comfyuiBoxes: StudyClip = {
@@ -351,7 +297,7 @@ export const comfyuiBoxes: StudyClip = {
   poster: "/store-preview/guides/comfyui/comfyui-boxes.webp?v=5464979842",
   width: 1280,
   height: 800,
-  alt: "ComfyUI 0.50.0 frontend 1.62.4 on CPU loopback with a synthetic garden image workflow where scrubbing the middle Upscale Image box from 512 to 1024 and dragging it right and back keeps links wired, then typing 512 back restores the starting workflow",
+  alt: "Moving the Upscale Image node in ComfyUI keeps its connections intact.",
 };
 
 export const codeServerEdit: StudyClip = {
@@ -385,7 +331,7 @@ export const codeServerOpenFiles: StudyClip = {
     "/store-preview/guides/code-server/code-server-open-files.webp?v=ea81b25635",
   width: 1280,
   height: 800,
-  alt: "code-server 4.151.0 loopback with six open shop-app tabs where Command-P Quick Open lists every open file and typing .test narrows it to cart.test.ts and tax.test.ts, then Escape and clicking cart.ts restores the starting tabs",
+  alt: "Quick Open filters the file list as you type.",
 };
 
 export const codeServerExtensions: StudyClip = {
@@ -394,7 +340,7 @@ export const codeServerExtensions: StudyClip = {
     "/store-preview/guides/code-server/code-server-extensions.webp?v=e240e672a8",
   width: 1280,
   height: 800,
-  alt: "code-server 4.151.0 on loopback with a synthetic pricing.ts workspace open where the Extensions sidebar search for @id:python.vscode-pylance shows No extensions found, then clearing the search restores the Explorer and pricing.ts",
+  alt: "Searching for Pylance in code-server returns no extensions.",
 };
 
 export const wordcraftLongDocuments: StudyClip = {
@@ -422,20 +368,12 @@ export const wordcraftAlign: StudyClip = {
   alt: "The Open Studio Handbook template in WordCraft 0.21.0. Clicking the Why share a studio? heading and choosing Center align centers the heading on the page, then clicking Left align returns it to the left margin. A last click puts the cursor back in the title.",
 };
 
-export const wordcraftList: StudyClip = {
-  src: "/store-preview/guides/word/wordcraft-list-clip.mp4?v=42fb9b54cb",
-  poster: "/store-preview/guides/word/wordcraft-list-clip.webp?v=8476627a3d",
-  width: 1280,
-  height: 800,
-  alt: "A made-up four-line Harbor checklist memo in WordCraft 0.21.0. Selecting the three checklist lines and clicking Bullets turns them into an indented bulleted list, then clicking Bullets again restores plain lines.",
-};
-
 export const squooshQuality: StudyClip = {
-  src: "/store-preview/guides/squoosh/squoosh-quality.mp4?v=cbaddbbbdf",
-  poster: "/store-preview/guides/squoosh/squoosh-quality.webp?v=a5358f61e1",
+  src: "/store-preview/guides/squoosh/squoosh-quality.mp4?v=1242e26f5a",
+  poster: "/store-preview/guides/squoosh/squoosh-quality.webp?v=483d1a3e09",
   width: 1280,
-  height: 800,
-  alt: "Squoosh on loopback with the Heceta Head Lighthouse photograph by Carol M. Highsmith where stepping the MozJPEG Quality slider down from 75 to 11 cuts the file from 374 kB to 48.8 kB with blocky sky and broken edges, dragging the compare handle reveals the compressed side, then restoring Quality 75 returns to the start",
+  height: 960,
+  alt: "Lowering MozJPEG quality from 75 to 7 cuts a 95 kB crop of Heceta Head from 37.7 kB to 3.4 kB. Dragging the divider reveals blocky edges.",
 };
 
 export const openslideDeck: StudyClip = {
@@ -468,7 +406,7 @@ export const memosLookAfter: StudyClip = {
     "/store-preview/guides/memos/memos-look-after-memos.webp?v=e0ee33b9da",
   width: 1280,
   height: 800,
-  alt: "Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo where opening the memo detail from its timestamp shows Edit, Write a comment and Share actions on this own server, then Home returns to the timeline",
+  alt: "Opening a note in Memos shows options to edit, comment and share.",
 };
 
 export const memosCapturePlatforms: StudyClip = {
@@ -477,7 +415,7 @@ export const memosCapturePlatforms: StudyClip = {
     "/store-preview/guides/memos/memos-capture-and-platforms.webp?v=04df9101a4",
   width: 1280,
   height: 800,
-  alt: "Memos 26.11.3 on loopback with a fictional Weekend camping pack list memo where opening its detail from the timestamp and expanding Share shows Copy Link, Share as image and Manage share links with no link created, then Home returns to the timeline",
+  alt: "Memos lets you share a note as an image or a link.",
 };
 
 export const memosOrganizeByTag: StudyClip = {
@@ -486,14 +424,6 @@ export const memosOrganizeByTag: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Memos full timeline feed with a Tags sidebar where clicking #garden filters the feed to the single Balcony garden checklist note, then clicking #garden again restores all notes",
-};
-
-export const memosFindNote: StudyClip = {
-  src: "/store-preview/guides/memos/memos-find-a-note.mp4?v=b91fb23d7d",
-  poster: "/store-preview/guides/memos/memos-find-a-note.webp?v=bea27afb96",
-  width: 1280,
-  height: 800,
-  alt: "Memos feed showing three fictional notes where typing notebook in Search filters to the two matching notes with notebook highlighted, then removing the filter restores all three notes",
 };
 
 export const openpencilCard: StudyClip = {
@@ -539,15 +469,6 @@ export const excalidrawJoinLive: StudyClip = {
   alt: "Two signed-out Excalidraw windows side by side in one live room where a guest draws a Guest idea box that appears live on the host canvas, then Undo removes it on both screens",
 };
 
-export const excalidrawArrowsAttached: StudyClip = {
-  src: "/store-preview/guides/excalidraw/excalidraw-arrows-stay-attached.mp4?v=ec8edb6def",
-  poster:
-    "/store-preview/guides/excalidraw/excalidraw-arrows-stay-attached.webp?v=253d6a36a5",
-  width: 1280,
-  height: 800,
-  alt: "Excalidraw canvas with Draft, Review and Publish boxes where dragging the Review box down stretches both bound arrows so they stay attached to it, then Undo returns Review and both arrows to their starting places",
-};
-
 export const excalidrawTypedFlowchart: StudyClip = {
   src: "/store-preview/guides/excalidraw/excalidraw-typed-flowchart.mp4?v=2e46c62ed3",
   poster:
@@ -569,19 +490,10 @@ export const excalidrawManyDrawings: StudyClip = {
 export const excalidrawCustomerReady: StudyClip = {
   src: "/store-preview/guides/excalidraw/excalidraw-customer-ready.mp4?v=c9ca1f625e",
   poster:
-    "/store-preview/guides/excalidraw/excalidraw-customer-ready.webp?v=35a6c34f78",
+    "/store-preview/guides/excalidraw/excalidraw-customer-ready.webp?v=de27f5c6de",
   width: 1280,
   height: 800,
   alt: "Excalidraw web app where drawing two labeled boxes for On-call engineer and Support queue, selecting both and clicking the red Stroke swatch tints both outlines and label text red at once, then restoring black and deleting returns to the blank canvas",
-};
-
-export const pdfcraftRotate: StudyClip = {
-  src: "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.mp4?v=89a5fcfb3b",
-  poster:
-    "/store-preview/guides/pdfcraft/pdfcraft-rotate-clip.webp?v=c2134c6301",
-  width: 1280,
-  height: 800,
-  alt: "PdfCraft’s Organize pages view with a made-up three-page PDF. Clicking the rotate button under page two turns it clockwise through four quarter turns back to upright.",
 };
 
 export const pdfcraftPageJump: StudyClip = {
@@ -598,7 +510,7 @@ export const gridcraftEdit: StudyClip = {
   poster: "/store-preview/apps/gridcraft-clip.webp?v=0a645fc169",
   width: 1280,
   height: 800,
-  alt: "GridCraft web edition with a made-up monthly visits and sales table. Cell B2 changes from 120 to 165, then changes back to 120.",
+  alt: "Changing a value in a GridCraft spreadsheet.",
 };
 
 export const gridcraftFill: StudyClip = {
@@ -651,7 +563,7 @@ export const gridcraftFormulas: StudyClip = {
     "/store-preview/guides/gridcraft/gridcraft-formulas.webp?v=6db0e5bc74",
   width: 1280,
   height: 800,
-  alt: "GridCraft web edition on loopback with a fictional parts list where typing =XLOOKUP(D2,A2:A6,B2:B6) under Lookup Monitor arm calculates 129 live, reselecting the result shows the formula beside 129, then undoing removes it back to the empty cell",
+  alt: "GridCraft shows 129 as the XLOOKUP result for Monitor arm. Selecting the cell shows the formula.",
 };
 
 export const gridcraftMacros: StudyClip = {
@@ -659,7 +571,7 @@ export const gridcraftMacros: StudyClip = {
   poster: "/store-preview/guides/gridcraft/gridcraft-macros.webp?v=eb964bce5e",
   width: 1280,
   height: 800,
-  alt: "GridCraft web edition on loopback with a blank sheet where recording a macro named Answer42 types 42 at B2, stopping and running it at B5 replays 42 with a Ran macro Answer42 toast, then three undos restore the blank sheet",
+  alt: "Running the macro enters 42 in a second cell.",
 };
 
 export const gridcraftPivottables: StudyClip = {
@@ -668,7 +580,7 @@ export const gridcraftPivottables: StudyClip = {
     "/store-preview/guides/gridcraft/gridcraft-pivottables.webp?v=2341e6ae65",
   width: 1280,
   height: 800,
-  alt: "GridCraft web edition on loopback with a fictional Region, Month and Sales table selected where Insert PivotTable, checking Region, Month and Sales and moving Month to Column Labels shows regions by Feb, Jan and Mar totaling 1803, then moving Month back and undoing restores the selected table",
+  alt: "GridCraft’s pivot table shows sales by region with a column for each month.",
 };
 
 export const superProductivityPriority: StudyClip = {
@@ -678,24 +590,6 @@ export const superProductivityPriority: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel.",
-};
-
-export const superProductivityPlanDay: StudyClip = {
-  src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day.mp4?v=ca9f4db18f",
-  poster:
-    "/store-preview/guides/super-productivity/super-productivity-plan-a-day.webp?v=99e11de807",
-  width: 1280,
-  height: 800,
-  alt: "Super Productivity web app Today view with three fictional tasks totaling about nine hours estimated where planning Order supplies for tomorrow removes it leaving two tasks at about seven hours, then planning it for today from Inbox restores three tasks at about nine hours",
-};
-
-export const superProductivityTrackTime: StudyClip = {
-  src: "/store-preview/guides/super-productivity/super-productivity-track-time.mp4?v=02626f827e",
-  poster:
-    "/store-preview/guides/super-productivity/super-productivity-track-time.webp?v=885cfb8fcc",
-  width: 1280,
-  height: 800,
-  alt: "Super Productivity Today list where starting the live timer on Sketch garden layout runs until Working today ticks to 1m against its 30m estimate, then pausing and resetting Time Spent to 0m restores the starting view",
 };
 
 export const superProductivityIntegrationsFocus: StudyClip = {
@@ -758,15 +652,6 @@ export const soundcraftMixer: StudyClip = {
   alt: "The mixer in SoundCraft’s web edition with ten channels. In the Maximizer on the master channel, the threshold is dragged from 0 down to −17 dB, then back to 0.",
 };
 
-export const figcraftRadius: StudyClip = {
-  src: "/store-preview/guides/figcraft/figcraft-radius-clip.mp4?v=0b0b309b7a",
-  poster:
-    "/store-preview/guides/figcraft/figcraft-radius-clip.webp?v=7f0cc8e578",
-  width: 1280,
-  height: 800,
-  alt: "A rectangle in FigCraft changes from sharp corners to rounded corners and back again as the corner radius changes.",
-};
-
 export const lightcraftExposure: StudyClip = {
   src: "/store-preview/guides/lightroom/lightcraft-exposure-clip.mp4?v=0bb62e1bcc",
   poster:
@@ -801,29 +686,20 @@ export const actualBudgetRegister: StudyClip = {
   alt: "An empty Everyday register in Actual Budget with a 0.00 balance. Clicking Add New enters a 42.50 payment that updates the balance to -42.50, then deleting the row returns the register to 0.00.",
 };
 
-export const photocraftBrightness: StudyClip = {
-  src: "/store-preview/guides/photocraft/photocraft-brightness-clip.mp4?v=7ecf2a92cd",
-  poster:
-    "/store-preview/guides/photocraft/photocraft-brightness-clip.webp?v=394993bf52",
-  width: 1280,
-  height: 800,
-  alt: "The Heceta Head lighthouse photo in PhotoCraft. The Color & Tone Brightness slider is dragged from 0% to +69%, then back to 0%.",
-};
-
 export const squooshResize: StudyClip = {
-  src: "/store-preview/guides/squoosh/squoosh-resize-clip.mp4?v=03efaffb23",
-  poster: "/store-preview/guides/squoosh/squoosh-resize-clip.webp?v=6b94d9cc15",
+  src: "/store-preview/guides/squoosh/squoosh-resize-clip.mp4?v=f8f332613f",
+  poster: "/store-preview/guides/squoosh/squoosh-resize-clip.webp?v=f329df66ca",
   width: 1280,
-  height: 800,
-  alt: "A made-up harbor-photo.png image open in Squoosh. Turning Resize on and changing Width from 640 to 320 updates Height to 240 and drops the output from 3.83 kB to 1.91 kB, then turning Resize off restores the start.",
+  height: 960,
+  alt: "Resizing a lighthouse photo from 640 to 320 pixels wide takes the JPEG from about 21 kB to 8 kB.",
 };
 
 export const squooshTransparent: StudyClip = {
-  src: "/store-preview/guides/squoosh/squoosh-transparent.mp4?v=cc9598f94f",
-  poster: "/store-preview/guides/squoosh/squoosh-transparent.webp?v=219e9a2470",
+  src: "/store-preview/guides/squoosh/squoosh-transparent.mp4?v=6bc28c7928",
+  poster: "/store-preview/guides/squoosh/squoosh-transparent.webp?v=57079331cb",
   width: 1280,
-  height: 800,
-  alt: "Squoosh with a transparent hexagon logo where the original sits on the left and MozJPEG flattening the transparent background to black on the right, then switching to lossless WebP restores the transparent background and cuts the file size, then switching back to MozJPEG returns to the start",
+  height: 960,
+  alt: "MozJPEG turns a flower’s transparent background black (17.6 kB). WebP keeps it clear at 20.2 kB, or 133 kB lossless.",
 };
 
 export const squooshFormatsLimits: StudyClip = {
@@ -832,31 +708,7 @@ export const squooshFormatsLimits: StudyClip = {
     "/store-preview/guides/squoosh/squoosh-formats-and-limits.webp?v=1f8352730d",
   width: 1280,
   height: 800,
-  alt: "Squoosh on loopback with a Matterhorn photo at Quality 75 and 100 kB where setting Limit size 200 kB and Fit raises Quality to 86 at 191 kB and dragging the compare handle reveals the compressed side, then restoring Quality 75 returns to the start",
-};
-
-export const squooshManyImages: StudyClip = {
-  src: "/store-preview/guides/squoosh/squoosh-many-images.mp4?v=08592d1dfb",
-  poster: "/store-preview/guides/squoosh/squoosh-many-images.webp?v=51bfd2e468",
-  width: 1280,
-  height: 800,
-  alt: "Squoosh Batch workspace on loopback with its two built-in demo JPEGs panda-photo.jpg and artwork-scan.jpg where the batch list goes from 5.71 MB to 1.25 MB, opening Compare and returning keeps the results, then clicking Save all JPEGs downloads them before the workspace restores",
-};
-
-export const ghosttySplit: StudyClip = {
-  src: "/store-preview/apps/ghostty-clip.mp4?v=1ce8b9fc19",
-  poster: "/store-preview/apps/ghostty-clip.webp?v=de564eb0fb",
-  width: 1280,
-  height: 800,
-  alt: "Ghostty with a list of project files and three passing checks. The window splits in two, git status runs on the right, the divider widens and returns, and then the right pane closes.",
-};
-
-export const musescorePlay: StudyClip = {
-  src: "/store-preview/apps/musescore-clip.mp4?v=b92029c369",
-  poster: "/store-preview/apps/musescore-clip.webp?v=c02619e9d6",
-  width: 1280,
-  height: 800,
-  alt: "The four-staff String Quartet in G score in MuseScore Studio. The blue playhead sweeps across the bars, then returns to the start.",
+  alt: "Squoosh fits a photo under a 200 kB limit at 191 kB.",
 };
 
 export const musescoreNotationParts: StudyClip = {
@@ -884,15 +736,6 @@ export const audacityPlay: StudyClip = {
   alt: "A spoken sentence in Audacity 4 with one word highlighted from 1.18 to 1.74 seconds. A smooth wipe replaces the selected word with a solid 1,000 Hz sine tone block, then restores the spoken waveform. Cropped.",
 };
 
-export const calendarWeekPlanning: StudyClip = {
-  src: "/store-preview/guides/calendar/calendar-week-planning.mp4?v=9a11e35975",
-  poster:
-    "/store-preview/guides/calendar/calendar-week-planning.webp?v=223b48e80b",
-  width: 1280,
-  height: 800,
-  alt: "In Agent-Native Calendar, a search for “Orchid 30” opens over the week grid. Closing the search shows the same week again.",
-};
-
 export const compositorDailyEditing: StudyClip = {
   src: "/store-preview/guides/compositor/compositor-daily-editing.mp4?v=be74e67518",
   poster:
@@ -903,19 +746,24 @@ export const compositorDailyEditing: StudyClip = {
 };
 
 export const braveScroll: StudyClip = {
-  src: "/store-preview/apps/brave-clip.mp4?v=290bcb2bd2",
-  poster: "/store-preview/apps/brave-clip.webp?v=9f7cddf280",
+  src: "/store-preview/apps/brave-clip.mp4?v=ead90d20d4",
+  poster: "/store-preview/apps/brave-clip.webp?v=41faafdfbb",
   width: 1280,
   height: 800,
-  alt: "A made-up Harbor picnic notes page in Brave. The page scrolls down past colored cards, pauses, then scrolls back to the top.",
+  alt: "Browsing Lofoten in Brave, then switching to a split view with Hallstatt and Matera side by side.",
+};
+
+export const braveSlide: GuideSlide = {
+  ...clipSlide(braveScroll),
+  alt: "The Lofoten guide on Wikivoyage in Brave, with a mountain panorama and an aerial photo of Reine.",
 };
 
 export const braveVerticalTabs: StudyClip = {
-  src: "/store-preview/guides/brave/brave-vertical-tabs.mp4?v=238f6b2502",
-  poster: "/store-preview/guides/brave/brave-vertical-tabs.webp?v=e0f7e4b75b",
+  src: "/store-preview/guides/brave/brave-vertical-tabs.mp4?v=b6c644de3f",
+  poster: "/store-preview/guides/brave/brave-vertical-tabs.webp?v=58e5d2ab09",
   width: 1280,
   height: 800,
-  alt: "Brave 1.101.68 with horizontal tabs on a local Harbor picnic notes page where switching on Vertical Tabs shows the Studio schedule and Reading list tabs in the sidebar, then switching back restores the horizontal tabs",
+  alt: "Four places open as vertical tabs in Brave, one click apart.",
 };
 
 export const zedChanges: StudyClip = {
@@ -927,19 +775,11 @@ export const zedChanges: StudyClip = {
 };
 
 export const zenScroll: StudyClip = {
-  src: "/store-preview/apps/zen-clip.mp4?v=24b2cffec2",
-  poster: "/store-preview/apps/zen-clip.webp?v=1539a176db",
+  src: "/store-preview/apps/zen-clip.mp4?v=6cdebf0be3",
+  poster: "/store-preview/apps/zen-clip.webp?v=21109b9b5a",
   width: 1280,
   height: 800,
-  alt: "Zen scrolls down an article about street trees to a temperature chart, then back toward the top.",
-};
-
-export const zenSplitView: StudyClip = {
-  src: "/store-preview/guides/zen/zen-split-view.mp4?v=1672236030",
-  poster: "/store-preview/guides/zen/zen-split-view.webp?v=8c8c46d9ac",
-  width: 1280,
-  height: 800,
-  alt: "Zen Browser 1.27.1b for Mac with fictional local Studio schedule and Session notes sample pages served on loopback where right-clicking the notes tab and choosing Add Split View shows Session notes left and Studio schedule right in native Zen split view, then closing the notes pane and reopening the notes tab restores the single page",
+  alt: "Scrolling the National Park Service Yellowstone guide in Zen Browser.",
 };
 
 export const notecraftDrag: StudyClip = {
@@ -1142,7 +982,7 @@ export const dbeaverFerries: StudyClip = {
 
 export const dbeaverErDiagram: StudyClip = {
   src: "/store-preview/guides/dbeaver/dbeaver-er-diagram.mp4?v=19033227ee",
-  poster: "/store-preview/guides/dbeaver/dbeaver-er-diagram.webp?v=b56378d1ea",
+  poster: "/store-preview/guides/dbeaver/dbeaver-er-diagram.webp?v=cf5a8c616e",
   width: 1280,
   height: 800,
   alt: "DBeaver Community with a three-table library database expanded on the left where creating a new diagram opens an ER diagram connecting chapters, books and authors with their columns and foreign-key lines, then closing the tab returns to the starting view",
@@ -1181,7 +1021,7 @@ export const svgeditLimitsPrint: StudyClip = {
     "/store-preview/guides/illustrator/svgedit-limits-and-print.webp?v=503d0fa0f7",
   width: 1280,
   height: 800,
-  alt: "SVG-Edit 7.5.0 loopback with a red logo rectangle on the canvas where the Export dialog opens showing PNG image type and Quality 100, then Escape closes the dialog back to the canvas",
+  alt: "SVG-Edit’s export dialog shows PNG as the image type.",
 };
 
 export const openclawSkills: StudyClip = {
@@ -1294,14 +1134,6 @@ export const zettlrSearchClip: StudyClip = {
   alt: "Zettlr searching invented Mountain Lakes notes for mountain. The results list matches across chapters, and picking one opens that chapter at the match.",
 };
 
-export const ghosttySearchClip: StudyClip = {
-  src: "/store-preview/guides/ghostty/ghostty-search-clip.mp4?v=e9dcc79065",
-  poster: "/store-preview/guides/ghostty/ghostty-search-clip.webp?v=4f4f17eea5",
-  width: 1280,
-  height: 800,
-  alt: "Ghostty steps through search results in terminal output.",
-};
-
 export const kdenliveCaptions: StudyClip = {
   src: "/store-preview/guides/kdenlive/kdenlive-captions-clip.mp4?v=1cfd3db729",
   poster:
@@ -1365,24 +1197,6 @@ export const notecraftChecklist: StudyClip = {
   alt: "NoteCraft checklist with invented ferry launch tasks.",
 };
 
-export const figcraftPrototype: StudyClip = {
-  src: "/store-preview/guides/figcraft/figcraft-prototype-link-clip.mp4?v=1b5a082683",
-  poster:
-    "/store-preview/guides/figcraft/figcraft-prototype-link-clip.webp?v=c16a35d204",
-  width: 1280,
-  height: 800,
-  alt: "FigCraft prototype links joining the screens of an invented ferry app mock.",
-};
-
-export const figcraftAutoLayout: StudyClip = {
-  src: "/store-preview/guides/figma/figcraft-auto-layout-clip.mp4?v=7b84391cb4",
-  poster:
-    "/store-preview/guides/figma/figcraft-auto-layout-clip.webp?v=5a37384050",
-  width: 1280,
-  height: 800,
-  alt: "FigCraft auto layout spacing adjusted on an invented ferry card mock.",
-};
-
 export const mermaidPicture: StudyClip = {
   src: "/store-preview/apps/mermaid-picture-clip.mp4?v=dec367b745",
   poster: "/store-preview/apps/mermaid-picture-clip.webp?v=a5ec7eaafa",
@@ -1420,7 +1234,7 @@ export const drawdbShare: StudyClip = {
   poster: "/store-preview/guides/drawdb/drawdb-share.webp?v=a183d6746c",
   width: 1280,
   height: 800,
-  alt: "Self-hosted drawDB 1.9.0 on loopback with a synthetic flights diagram of airlines, airports and flights where File and Export as opens the submenu with DBML highlighted, then Escape and an empty-canvas click close the menus back to the diagram with no export triggered",
+  alt: "The diagram’s export menu offers DBML.",
 };
 
 export const rustyfilesRename: StudyClip = {
@@ -1428,7 +1242,7 @@ export const rustyfilesRename: StudyClip = {
   poster: "/store-preview/apps/rustyfiles-clip.webp?v=eb57e08d94",
   width: 1280,
   height: 800,
-  alt: "Rusty Files with an invented ferry schedule file renamed in the file list.",
+  alt: "RustyFiles previews a shared prefix for several filenames.",
 };
 
 export const pdfcraftOcr: StudyClip = {
@@ -1479,31 +1293,13 @@ export const acrobatOrganize: StudyClip = {
   alt: "Four made-up FieldGuide.pdf pages in PdfCraft’s Organize pages view, with page 2 selected and rotate and delete controls ready beneath the thumbnail.",
 };
 
-export const acrobatRedaction: StudyClip = {
-  src: "/store-preview/guides/acrobat/redaction-pdfcraft-clip.mp4?v=20d96efadc",
-  poster:
-    "/store-preview/guides/acrobat/redaction-pdfcraft-clip.webp?v=d9ec06e926",
-  width: 1280,
-  height: 800,
-  alt: "PdfCraft’s Redact a PDF tools marking a sample code line on a made-up text-only RedactionExample.pdf page.",
-};
-
-export const pdfcraftRedact: StudyClip = {
-  src: "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.mp4?v=c621fd38a9",
-  poster:
-    "/store-preview/guides/pdfcraft-review/redact-pdfcraft-clip.webp?v=598427eb91",
-  width: 1280,
-  height: 800,
-  alt: "Redacting part of a PDF page in PdfCraft.",
-};
-
 export const pdfcraftEditText: StudyClip = {
   src: "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.mp4?v=8bf643d100",
   poster:
     "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.webp?v=feb10d1e67",
   width: 1280,
   height: 800,
-  alt: "PdfCraft web 0.23.2 on loopback with a synthetic one-line PDF reading The quick invented fox visits the harbor where double-clicking and dragging over invented and typing curious replaces the word in place, then one undo restores invented",
+  alt: "A word changes in place in PdfCraft.",
 };
 
 export const pdfcraftForms: StudyClip = {
@@ -1513,15 +1309,6 @@ export const pdfcraftForms: StudyClip = {
   width: 1280,
   height: 800,
   alt: "PdfCraft web 0.23.2 Fill and Sign on a fictional WorkshopPermit.pdf permit form where typing a fictional name, address, date and typed signature into the four form fields fills the blank form, then undoing clears every field back to blank",
-};
-
-export const pdfcraftRedaction: StudyClip = {
-  src: "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.mp4?v=d74ea7d5de",
-  poster:
-    "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp?v=895bb69559",
-  width: 1280,
-  height: 800,
-  alt: "PdfCraft web 0.23.2 on loopback with a synthetic field report PDF where drawing a redaction mark over the fictional Account code PINE-4082 and applying redactions covers it with a solid black bar, then undoing twice removes the mark and restores the page",
 };
 
 export const wordcraftContract: StudyClip = {
@@ -1539,33 +1326,6 @@ export const wordcraftPaper: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Changing the paper size from Letter to A4 and back in an invented seasonal model document in WordCraft.",
-};
-
-export const wordcraftReportFull: StudyClip = {
-  src: "/store-preview/guides/wordcraft/report-wordcraft-clip.mp4?v=1be6bc5963",
-  poster:
-    "/store-preview/guides/wordcraft/report-wordcraft-clip.webp?v=d1aae20e01",
-  width: 1280,
-  height: 800,
-  alt: "Applying heading styles to an invented report in WordCraft.",
-};
-
-export const wordcraftTable: StudyClip = {
-  src: "/store-preview/guides/wordcraft/table-wordcraft-clip.mp4?v=93ad10c2e4",
-  poster:
-    "/store-preview/guides/wordcraft/table-wordcraft-clip.webp?v=250d7ca8e1",
-  width: 1280,
-  height: 800,
-  alt: "Widening a table column in an invented itinerary in WordCraft.",
-};
-
-export const wordcraftLetter: StudyClip = {
-  src: "/store-preview/guides/wordcraft/letter-wordcraft-clip.mp4?v=441de865ce",
-  poster:
-    "/store-preview/guides/wordcraft/letter-wordcraft-clip.webp?v=c50aaf8554",
-  width: 1280,
-  height: 800,
-  alt: "Bolding the date line in an invented three-line letter in WordCraft.",
 };
 
 export const wordcraftTrackedChanges: StudyClip = {
@@ -1593,15 +1353,6 @@ export const photocraftBrushStrokes: StudyClip = {
   width: 1280,
   height: 800,
   alt: "PhotoCraft web editor on a blank white canvas with the Brush tool selected where dragging across the canvas paints a smooth black S-curve and updates the histogram, then undoing clears the canvas back to blank",
-};
-
-export const photocraftCutouts: StudyClip = {
-  src: "/store-preview/guides/photocraft/photocraft-cutouts.mp4?v=1b46604337",
-  poster:
-    "/store-preview/guides/photocraft/photocraft-cutouts.webp?v=38675cbaa1",
-  width: 1280,
-  height: 800,
-  alt: "PhotoCraft web editor on loopback with a synthetic black rectangle shape where dragging an Object Selection box and adding a layer mask hides everything outside the cutout on checkerboard transparency, then undoing restores the rectangle on white",
 };
 
 export const deckcraftEditClip: StudyClip = {
@@ -1666,15 +1417,6 @@ export const effectcraftTitle: StudyClip = {
   alt: "Increasing the size of an invented Harbor Nights title layer in EffectCraft, from 72px to 92px.",
 };
 
-export const figcraftMountainWeather: StudyClip = {
-  src: "/store-preview/guides/figma/mountain-weather-figcraft-clip.mp4?v=b27522017e",
-  poster:
-    "/store-preview/guides/figma/mountain-weather-figcraft-clip.webp?v=98fd254d96",
-  width: 1280,
-  height: 800,
-  alt: "Dragging one invented Mountain Weather card across the canvas in FigCraft.",
-};
-
 export const posthogSignupFunnel: StudyClip = {
   src: "/store-preview/guides/posthog/posthog-signup-funnel.mp4?v=4f239bf612",
   poster:
@@ -1699,15 +1441,6 @@ export const immichShareAlbum: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Self-hosted Immich 4.0.1 showing a fictional Coastal Lights album where opening Share and Options and scrolling through the create link form shows password, expiry, metadata, download and upload options, then canceling returns to the album without creating a link",
-};
-
-export const meetilyImportAudio: StudyClip = {
-  src: "/store-preview/guides/granola/meetily-import-audio.mp4?v=816e1f4cef",
-  poster:
-    "/store-preview/guides/granola/meetily-import-audio.webp?v=19b6c24b75",
-  width: 1280,
-  height: 800,
-  alt: "Meetily 0.5.1 desktop app importing a synthetic audio recording locally where the import dialog displays a timestamped transcript beginning The Cedar Workshop budget review, then returning to the Meetily home screen",
 };
 
 export const photocraftRemovingObjects: StudyClip = {
@@ -1752,18 +1485,7 @@ export const vectorcraftPrintAndType: StudyClip = {
     "/store-preview/guides/vectorcraft/vectorcraft-print-and-type.webp?v=f8adf0bc7b",
   width: 1280,
   height: 800,
-  alt: "VectorCraft 0.25.3 showing a multicolor CMYK poster with Separations Preview open, turning off Magenta, Yellow and Black plates to leave Cyan active alone rendering monochrome plate density on the canvas, then turning all four plates back on to restore full color",
-};
-
-export const handyDictation: StudyClip = {
-  src: "/store-preview/guides/wispr-flow/handy-dictation-clip.mp4?v=36011d9c1b",
-  poster:
-    "/store-preview/guides/wispr-flow/handy-dictation-clip.webp?v=88adae6a09",
-  width: 1280,
-  height: 800,
-  alt: "In a separate Mac demo using Handy's Parakeet Unified English 0.6B model, a synthetic recording pastes Field notes sync check. 3 bench notes ready for Friday review into a blank TextEdit document before clearing back to empty",
-  caption:
-    "In a separate Mac demo, Handy used Parakeet Unified English 0.6B to transcribe a recording into TextEdit.",
+  alt: "VectorCraft shows the black plate on its own, then restores all four colors.",
 };
 
 export const cadcraftPlan: StudyClip = {
@@ -1816,7 +1538,7 @@ export const vikunjaRepeating: StudyClip = {
     "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.webp?v=299c833e24",
   width: 1280,
   height: 800,
-  alt: "Self-hosted Vikunja 2.9.1 with a fictional Studio upkeep list where typing Water studio ferns every 2 weeks creates a task due in 2 hours, opening its detail shows Repeat Every 2 weeks, then deleting it restores the list",
+  alt: "The task details in Vikunja show that the task repeats every two weeks.",
 };
 
 export const notecraftPage: StudyClip = {
@@ -1872,15 +1594,6 @@ export const effectcraftTilt3d: StudyClip = {
   alt: "EffectCraft’s 3D Showcase sample with its camera, lights and cards listed in the timeline. The title, reading Classic 3D, tips fifteen degrees on its X axis and back.",
 };
 
-export const immichLandscapes: StudyClip = {
-  src: "/store-preview/guides/immich/immich-landscapes-clip.mp4?v=2e01c9779c",
-  poster:
-    "/store-preview/guides/immich/immich-landscapes-clip.webp?v=0be8033941",
-  width: 1280,
-  height: 800,
-  alt: "Immich's Landscapes album with 13 photos in a grid. The first photo, white houses above a green coast, opens full-screen, then steps to a dusky valley and a misty heath before returning to the grid.",
-};
-
 export const librecadIsland: StudyClip = {
   src: "/store-preview/guides/librecad/librecad-island-clip.mp4?v=c8f67ee3ad",
   poster:
@@ -1915,4 +1628,13 @@ export const clipsTimedComment: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Agent-Native Clips showing an invented Juniper Supply walkthrough paused at the start. Clicking the 0:08 comment timestamp jumps the player straight to Delivery and settings with the comment highlighted on the timeline, then scrubbing back returns to the start.",
+};
+
+export const concatJoinClips: StudyClip = {
+  src: "/store-preview/guides/concat-review/concat-join-clips.mp4?v=bb9fa9a37a",
+  poster:
+    "/store-preview/guides/concat-review/concat-join-clips.png?v=8dd535c096",
+  width: 1100,
+  height: 900,
+  alt: "Three ocean clips snap together on Concat’s timeline and play in sequence.",
 };

@@ -49,16 +49,16 @@
       "t": "功能对比表参考了两家厂商的文档以及 Agent-Native 版 OpenClaw 的公开设置。发票和行程对话是 OpenClaw 的示例。Manus 的图片来自其指南。"
     },
     "rev:openclaw:activity": {
-      "h": "3f78e3363905",
-      "t": "**从 2026 年 6 月到 11 月，OpenClaw 的公开代码每月有超过 7,000 次更改。**图表包含对原始项目的自动化更改。开发评分按有日期的版本发布月份计分。"
+      "h": "557e5bd2b0d8",
+      "t": "**从 2026 年 6 月到 11 月，OpenClaw 的公开代码每月有超过 7,000 次更改。**"
     },
     "rev:openclaw:desc": {
       "h": "371fec7b3272",
       "t": "OpenClaw 会在你管理的电脑上运行 AI 助手。你选择的版本决定了它能否按计划执行任务。"
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "夜间报告需要一台保持唤醒的电脑。**OpenClaw** 的 Agent-Native 版本会完全停用定时功能。"
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** 让你能在自己的电脑上运行 AI 助手，并通过普通文件编辑其记忆。如需定时任务，请从官方获取 OpenClaw。"
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -213,8 +213,8 @@
       "t": "OpenClaw 每周望远镜新闻自动化，已设置为每周一早上发送到某个聊天，目前尚无活动"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "有用户每天早上用 OpenClaw 查询白银价格。"
+      "h": "e38792ed824f",
+      "t": "有用户每天早上用 OpenClaw 获取白银价格。我们自己没有连续一整周运行定时任务。"
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",
@@ -687,10 +687,6 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "模型设置"
-    },
-    "rev:openclaw:quickTake": {
-      "h": "01473202b838",
-      "t": "如果你想在普通文件中阅读和编辑助手记住的内容，请选择 **OpenClaw**。"
     }
   }
 }

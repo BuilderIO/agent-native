@@ -409,8 +409,8 @@
       "t": "O formulário New Split Inbox no Agent-Native Mail, com Studio reviews como nome da aba e “Studio review” como filtro de assunto"
     },
     "rev:mail:perf": {
-      "h": "04f8ff3d62ea",
-      "t": "**O Gmail mostrou a caixa de entrada cerca de meio segundo antes.** Ambos os apps abriram uma conversa longa a partir de um link direto em cerca de dois segundos."
+      "h": "70ad8eec836b",
+      "t": "**O Gmail mostrou a caixa de entrada mais cedo.** Os dois apps abriram uma conversa longa a partir de um link direto quase na mesma velocidade."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Caixa de entrada do Agent-Native Mail em uma conta fictícia onde pressionar j desce pela caixa de entrada pelo teclado, pressionar h abre o menu Remind me com a próxima semana destacada e pressionar Escape fecha o menu de volta à caixa de entrada"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "Experimente o **Agent-Native Mail** para atalhos de teclado entre caixas de entrada. Este alfa precisa de conexão com a internet."
     }
   }
 }

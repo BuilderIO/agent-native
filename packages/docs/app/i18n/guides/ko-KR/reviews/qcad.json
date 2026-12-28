@@ -93,8 +93,8 @@
       "t": "QCAD Community에서 열린 Garden House 평면도. 레이어 목록에서 유리 레이어가 선택돼 있어요."
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**큰 도면 이동은 LibreCAD가 가장 빨랐고, 도면 열기와 PDF 만들기는 CADCraft가 빨랐습니다.** 이동에는 AutoCAD가 약 10초, QCAD Community가 약 7.5초 걸렸습니다. 여는 것과 PDF 만들기도 QCAD가 가장 오래 걸렸습니다."
+      "h": "a1a14ee23898",
+      "t": "**큰 도면을 이동하는 작업은 LibreCAD가 가장 빨랐고, 도면을 여는 작업과 PDF 생성은 CADCraft가 더 빨랐습니다.** QCAD Community는 도면을 여는 작업과 PDF 생성 모두 가장 오래 걸렸습니다."
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -493,8 +493,8 @@
       "t": "AutoCAD for Mac의 사무실 평면도. 책상이 여러 줄로 배치되어 있고 초록색 의자가 선택되어 있으며 반복 도형 팔레트가 보입니다"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**큰 도면 이동은 LibreCAD가 가장 빨랐고, 도면 열기와 PDF 만들기는 CADCraft가 빨랐습니다.** 이동에는 AutoCAD가 약 10초, QCAD Community가 약 7.5초 걸렸습니다. 여는 것과 PDF 만들기도 QCAD가 가장 오래 걸렸습니다."
+      "h": "a1a14ee23898",
+      "t": "**큰 도면을 이동하는 작업은 LibreCAD가 가장 빨랐고, 도면을 여는 작업과 PDF 생성은 CADCraft가 더 빨랐습니다.** QCAD Community는 도면을 여는 작업과 PDF 생성 모두 가장 오래 걸렸습니다."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -555,10 +555,6 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "QCAD에 관해 인용된 사용자들이 어떤 에디션을 사용했는지는 밝히지 않았어요. 마지막 업데이트: 2026년 12월."
-    },
-    "rev:qcad:quickTake": {
-      "h": "28bd5e6627ee",
-      "t": "정확한 축척으로 한 장에 인쇄해야 하는 도면에는 **QCAD Community**를 선택하세요."
     }
   }
 }

@@ -409,8 +409,8 @@
       "t": "El formulario New Split Inbox en Agent-Native Mail, con Studio reviews como nombre de la pestaña y “Studio review” como filtro de asunto"
     },
     "rev:mail:perf": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail mostró la bandeja de entrada unos medio segundo antes.** Ambas apps abrieron una conversación larga desde un enlace directo en unos dos segundos."
+      "h": "70ad8eec836b",
+      "t": "**Gmail mostró la bandeja de entrada antes.** Ambas apps abrieron una conversación larga desde un enlace directo casi a la misma velocidad."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Bandeja de entrada de Agent-Native Mail en una cuenta ficticia donde pulsar j baja por la bandeja con el teclado, pulsar h abre el menú Remind me con la próxima semana resaltada y pulsar Escape cierra el menú de vuelta a la bandeja de entrada"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "Prueba **Agent-Native Mail** para atajos de teclado entre bandejas. Esta versión alfa necesita conexión a internet."
     }
   }
 }

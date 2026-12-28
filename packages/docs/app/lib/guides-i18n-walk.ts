@@ -89,6 +89,7 @@ const question: Rule = (v, k, f) =>
         sources: list(first),
       })(v, k, f);
 const compatibility = fields({
+  ...words("warning", "sampleDetails"),
   heading: text,
   body: text,
   evidence: fields({ label: ["", text] }),
@@ -208,7 +209,6 @@ const review = fields(
     ...words(
       "title",
       "edition",
-      "quickTake",
       "intro",
       "launch",
       "speed",

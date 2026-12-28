@@ -105,8 +105,8 @@
       "t": "Verificamos quais recursos os aplicativos oferecem. A qualidade de uma resposta depende do modelo escolhido."
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "O gráfico de atividade conta as alterações no código. A nota de Desenvolvimento conta os meses em que o aplicativo teve um lançamento com data registrada."
+      "h": "d1a5366dce5b",
+      "t": "O gráfico de atividade conta as alterações no código."
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "Página Web Search das Admin Settings do Open WebUI 0.14.3 em uma instância isolada onde ativar Enable Web Search revela a chave Web Search Confirmation, o seletor fechado Web Search Engine, Search Limits e Domain Filter List, e desativar os oculta novamente sem inserir chaves de API, sem escolher um mecanismo e sem executar nenhuma pesquisa"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "Escolha o **Open WebUI** para chat local. A edição completa oferece busca de documentos que a edição instalada deixa de fora."
     }
   }
 }

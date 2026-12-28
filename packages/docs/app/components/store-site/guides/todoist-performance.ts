@@ -79,7 +79,7 @@ export const localTasksPerformance = {
 };
 
 const remoteSummary =
-  "**Vikunja is quicker at importing a project. Todoist gets you into the first task sooner.** Both finished marking 250 tasks complete in under two seconds.";
+  "**Vikunja is quicker at importing a project. Todoist gets you into the first task sooner.** Both marked many tasks complete about equally fast.";
 const remoteScope = "Five rounds per job · Mac and web · December 27, 2026";
 const remoteMethod =
   "We used Chrome 159 on a Mac with an M5 Pro chip and imported the same 300 made-up tasks from a CSV file into a fresh project in each app. Todoist ran on its own servers. We ran Vikunja 2.9.1 on a separate M4 Mac mini and reached it over a private internet connection, with 300 tasks per page instead of the usual 50. The times include the connection. A small request took about 0.2 seconds to either one. The apps took turns going first. We stopped timing the import when the new project showed all 300 tasks. For the second job we quit Chrome, emptied its disk cache, started it with the project’s address and stopped when the first task’s details were open. For the last job we stopped when only the 50 remaining tasks were listed. After each job we reloaded and checked every task, its date and whether it was complete.";

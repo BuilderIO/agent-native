@@ -18,8 +18,6 @@ export const gridcraft: AppGuide = {
   name: "GridCraft",
   path: "/apps/reviews/gridcraft/",
   opensWithClip: true,
-  quickTake:
-    "Use **GridCraft** for solo work. Clear filters before deleting rows because hidden rows can disappear too.",
   title: "GridCraft review: Can it replace Microsoft Excel in 2027?",
   description:
     "GridCraft is a free, open-source spreadsheet with Excel’s layout and XLSX files. Macros, Power Query and shared workbooks are where Excel differs.",
@@ -408,7 +406,7 @@ export const gridcraft: AppGuide = {
       "Homebrew lists a new version of Excel for Mac in each of the 12 months we checked.",
     ],
     [
-      "We replaced two of our original 20 workbooks after the first round. Someone who hadn’t seen any results picked the new ones, and every app got the same two. Two of the 20 are sample files that a software library keeps for its own tests. Ten came from their publishers’ own websites. Eight are templates from someone else’s public collection, and we can tell who made them only from the files themselves. We changed one cell in GridCraft’s web version, saved a copy and checked it in Excel for Mac. On December 28, we repeated the edits in both the web version from GridCraft’s makers and the edition Get installs. The screens and saved copies matched for all 20 workbooks. The file grade counts copies that kept the edit and looked right in both apps. GridCraft’s Development grade covers only its first full month, November 2026. In a separate test, someone else ran ",
+      "We replaced two of our original 20 workbooks after the first round. Someone who hadn’t seen any results picked the new ones, and every app got the same two. Two of the 20 are sample files that a software library keeps for its own tests. Ten came from their publishers’ own websites. Eight are templates from someone else’s public collection, and we can tell who made them only from the files themselves. We changed one cell in GridCraft’s web version, saved a copy and checked it in Excel for Mac. On December 28, we repeated the edits in both the web version from GridCraft’s makers and the edition Get installs. The screens and saved copies matched for all 20 workbooks. The file grade counts copies that kept the edit and looked right in both apps. In a separate test, someone else ran ",
       {
         text: "a collection of 663 workbooks",
         href: "https://github.com/storytold/gridcraft/issues/891",

@@ -373,8 +373,8 @@
       "t": "tldraw के विकल्पों की तुलना करें"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw और Excalidraw दोनों तुरंत लगे**, हर काम एक तिहाई सेकंड या उससे कम में पूरा किया, हालाँकि Excalidraw के तेज़ undo ने उसे एक grade आगे रखा। AFFiNE उसी board पर काफ़ी पीछे रहा, हर एडिट में कई सेकंड लेते हुए।"
+      "h": "db75a80f961a",
+      "t": "**tldraw और Excalidraw दोनों हर काम में तुरंत लगे**, हालाँकि Excalidraw का तेज़ undo उसे एक ग्रेड आगे ले गया। उसी बोर्ड पर AFFiNE साफ़ तौर पर पीछे रहा।"
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -597,8 +597,8 @@
       "t": "तीन राउंड का मीडियन · December 26, 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw और Excalidraw दोनों तुरंत लगे**, हर काम एक तिहाई सेकंड या उससे कम में पूरा किया, हालाँकि Excalidraw के तेज़ undo ने उसे एक grade आगे रखा। AFFiNE उसी board पर काफ़ी पीछे रहा, हर एडिट में कई सेकंड लेते हुए।"
+      "h": "db75a80f961a",
+      "t": "**tldraw और Excalidraw दोनों हर काम में तुरंत लगे**, हालाँकि Excalidraw का तेज़ undo उसे एक ग्रेड आगे ले गया। उसी बोर्ड पर AFFiNE साफ़ तौर पर पीछे रहा।"
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

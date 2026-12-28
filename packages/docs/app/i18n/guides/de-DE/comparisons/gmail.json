@@ -481,20 +481,20 @@
       "t": "Ein nicht gesendeter Gmail-Entwurf mit einer Agenda für einen Design-Workshop"
     },
     "orig:gmail:perf.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail zeigte den Posteingang etwa eine halbe Sekunde früher.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink in etwa zwei Sekunden."
+      "h": "70ad8eec836b",
+      "t": "**Gmail hat den Posteingang früher angezeigt.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink etwa gleich schnell."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
       "t": "Am 27. Dezember 2026 haben wir dasselbe angemeldete Testpostfach in beiden gehosteten Apps auf einem M4 Mac in Chrome 159 verwendet. Wir haben in einem neuen Tab auf einen Link geklickt und auf zehn lesbare Posteingangszeilen, ein unverdecktes Ergebnis einer Betreffsuche oder die neueste Nachricht in einer Unterhaltung mit 44 Nachrichten gewartet. Jedes Ergebnis musste für zwei Frames sichtbar bleiben. Wir haben das Auswählen eines passenden Vorschlags in Mail und das Aufklappen gekürzter Inhalte in Gmail bei Bedarf mitgezählt. Wir haben uns abgewechselt, welche App zuerst startete. Bei jeder Aufgabe variierte mindestens eine App um mehr als 15 %, sodass wir zwei weitere Durchgänge hinzugefügt und die Mitte aller fünf verwendet haben."
     },
     "orig:gmail:perf.limits": {
-      "h": "8514fba5f848",
-      "t": "Die Zeiten umfassen Netzwerk und Server. Der Browser könnte zwischengespeicherte Daten wiederverwendet haben. Die Gmail-Suche reichte von 2,33 bis 5,97 Sekunden und der Posteingang von Mail von 1,46 bis 2,30 Sekunden. Zweimal zeigte eine Verknüpfung in Mail die Nachricht nicht innerhalb von 24 Sekunden an. Für alle fünf gemessenen Durchgänge haben wir den Link verwendet, den Mail erstellt, als wir die Unterhaltung geöffnet haben. Mail erzielte 90,84 (A). Wenn jeweils ein Durchgang weggelassen wurde, ergaben sich 86,99 bis 90,77, in vier von fünf Fällen ein B."
+      "h": "5bdbf1cde94f",
+      "t": "Die Zeiten umfassen Netzwerk und Server. Der Browser könnte zwischengespeicherte Daten wiederverwendet haben. Die Gmail-Suche reichte von 2,33 bis 5,97 Sekunden und der Posteingang von Mail von 1,46 bis 2,30 Sekunden. Zweimal zeigte eine Verknüpfung in Mail die Nachricht nicht innerhalb von 24 Sekunden an. Für alle fünf gemessenen Durchgänge haben wir den Link verwendet, den Mail erstellt, als wir die Unterhaltung geöffnet haben. Mail erzielte 90,84 (A). Wenn jeweils ein Durchgang weggelassen wurde, ergaben sich 86,99 bis 90,77, in vier von fünf Fällen ein B. Unsere Superhuman-Seite verwendet einen separaten Test, vergleichen Sie daher keine Zeiten oder Noten zwischen den beiden Seiten. Hier startete jede Suche über einen Link in einem neuen Tab, sodass die Zeit das Laden der App beinhaltet. Dort waren beide Apps bereits geöffnet."
     },
     "cmp:gmail:trial.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail zeigte den Posteingang etwa eine halbe Sekunde früher.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink in etwa zwei Sekunden."
+      "h": "70ad8eec836b",
+      "t": "**Gmail hat den Posteingang früher angezeigt.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink etwa gleich schnell."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -505,8 +505,8 @@
       "t": "Gmail öffnete den Posteingang zuerst. Seine Suchzeiten variierten um 80,3 %."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "8ef1f694d3d4",
-      "t": "Der Posteingang von Mail öffnete sich nach der Korrektur viel schneller, aber die Wartezeit schwankte immer noch um 55.5%. Das Weglassen einer Runde nach der anderen brachte Mail auf beide Seiten der Grenze zwischen A und B."
+      "h": "5520accd8098",
+      "t": "Diese Note vergleicht Mail nur mit Gmail. Der Posteingang von Mail öffnete sich nach der Korrektur viel schneller, aber die Wartezeit schwankte immer noch um 55.5%. Das Weglassen einer Runde nach der anderen brachte Mail auf beide Seiten der Grenze zwischen A und B."
     },
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",

@@ -49,8 +49,8 @@
       "t": "Audacity convient aux personnes qui enregistrent et nettoient des voix et veulent arrêter de payer. Gardez Audition si vous traitez les fichiers par dossier ou échangez des sessions."
     },
     "rev:audacity:v.intro": {
-      "h": "e0816f413663",
-      "t": "Une pause dans une entrevue donne à **Audacity** un échantillon du bruit du ventilateur à réduire dans tout l’enregistrement."
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** vous permet d’éditer des entretiens et d’éliminer le bruit de fond gratuitement. Audition vous fait gagner du temps si vous devez appliquer les mêmes effets à tout un dossier."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Un épisode narré dans Audacity 4, avec une piste colorée chacune pour le narrateur, le thème, la musique de fond et la musique de clôture"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition et Audacity vous font moins attendre lorsqu'un long enregistrement est prêt à exporter.** Limiter et enregistrer un enregistrement d'une demi-heure n'a pris que quelques secondes dans l'un ou l'autre, contre près d'une minute dans SoundCraft, une pause que vous ressentirez à chaque nouvel export.\n\nOuvrir un long enregistrement et mixer une douzaine de pistes courtes ont été assez rapides dans les trois applications pour ne pas les départager. D'autres tâches de montage et effets n'ont pas été chronométrés."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition et Audacity vous font moins attendre quand un long enregistrement est prêt à être exporté.** Limiter les pics d’un enregistrement d’une demi-heure et l’enregistrer a pris environ sept secondes dans les deux applications, contre environ 49 dans SoundCraft. Vous sentirez cette attente chaque fois que vous referez un export.\n\nL’ouverture d’un long enregistrement et le mixage d’une douzaine de pistes courtes ont pris quelques secondes dans les trois applications, donc ces tâches ne les départageront pas. Ce sont les seules tâches que nous avons chronométrées."
+      "h": "69b385ed53ee",
+      "t": "**Audition et Audacity vous font bien moins attendre que SoundCraft lorsqu'un long enregistrement est prêt à être exporté**, une pause que vous ressentirez à chaque nouvel export.\n\nL'ouverture d'un long enregistrement et le mixage d'une douzaine de pistes courtes ont été assez rapides dans les trois pour ne pas trancher. Les autres tâches de montage et les effets n'ont pas été chronométrés."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -515,10 +515,6 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "Enveloppe de volume"
-    },
-    "rev:audacity:quickTake": {
-      "h": "188fc95826e8",
-      "t": "Choisissez **Audacity** pour monter des entrevues. Audition vous sauve si vous appliquez les mêmes effets à tout un dossier."
     }
   }
 }

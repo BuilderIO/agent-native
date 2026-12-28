@@ -6,8 +6,6 @@ export const musescore: AppGuide = {
   id: "musescore",
   name: "MuseScore Studio",
   path: "/apps/reviews/musescore/",
-  quickTake:
-    "Write full orchestral scores free in **MuseScore Studio**. Leave time to place page turns at rests yourself.",
   title: "MuseScore Studio review: Can it replace Sibelius in 2027?",
   description:
     "MuseScore Studio writes full scores with linked parts you can print and export for free, at orchestra size. See what survives a move from Sibelius and where layout shifts.",

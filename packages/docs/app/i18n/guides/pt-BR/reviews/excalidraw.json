@@ -53,8 +53,8 @@
       "t": "O Excalidraw é um quadro branco gratuito com aparência de desenho à mão que transforma um fluxograma curto em caixas que você pode mover. O Miro oferece votação e cronômetro para workshops nos planos pagos."
     },
     "rev:excalidraw:v.intro": {
-      "h": "cea6daf9f5a2",
-      "t": "Um colega pode editar o PNG que você enviou? No **Excalidraw**, isso depende de incorporar ou não a cena."
+      "h": "5a5944724d27",
+      "t": "O **Excalidraw** é uma boa opção para fazer esboços com colegas de equipe. Para um workshop com votações e cronômetros, você precisará de outra ferramenta junto com ele."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "555a465df623",
@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "O Excalidraw reabriu um quadro cheio quase instantaneamente do navegador. O Miro o carregou pela internet em um pouco mais de três segundos. Quadros menores podem parecer muito mais próximos."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "A tela do Excalidraw com caixas Draft, Review e Publish onde arrastar a caixa Review para baixo estica ambas as setas vinculadas para que permaneçam presas a ela, e Undo devolve Review e as duas setas ao lugar inicial"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "O aplicativo web Excalidraw com um diagrama Draft, Review e Publish onde a caixa Save to abre mostrando as opções Save to disk, Shareable link e Excalidraw+, e Escape fecha a caixa de volta para o diagrama"
@@ -579,10 +575,6 @@
     "rev:excalidraw:method[3][0]": {
       "h": "a5a1bd46d56b",
       "t": "Exportamos o mesmo desenho como PNG e SVG com Embed scene ativado e desativado no app web auto-hospedado. Iniciamos o Chromium no Linux separadamente para cada arquivo e o soltamos em uma tela em branco. Não usamos File > Open. Apenas o teste com Mermaid conta para a nota de Compatibilidade."
-    },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "Escolha o **Excalidraw** para esboços compartilhados rápidos. Oficinas gratuitas precisam de outra forma de votar e controlar o tempo."
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",

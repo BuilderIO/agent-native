@@ -1,4 +1,3 @@
-import { clipSlide, photocraftBrightness } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
 
@@ -205,7 +204,6 @@ export const pixelmatorAlternatives: AlternativesGuide = {
       good: "PhotoCraft can edit in CMYK for print and run recorded steps over a folder of images. It also has a pen tool for logos and **runs on older Intel Macs**.",
       bad: "**Users report crashes in PhotoCraft, which is still in early alpha.** Cutouts needed cleanup on the Mac, and there’s no AI enlargement tool.",
       slides: [
-        clipSlide(photocraftBrightness),
         {
           src: "/store-preview/guides/photocraft/photocraft-cutout-box.webp",
           alt: "The owl in PhotoCraft after drawing a box around it, with background left behind the head and between the ears",

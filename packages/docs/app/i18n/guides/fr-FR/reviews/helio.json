@@ -49,8 +49,8 @@
       "t": "Helio est une application gratuite pour écrire des mélodies et des accords sur une même grille de notes. Pour enregistrer des voix ou de la guitare et faire le mixage, il faut utiliser une autre application."
     },
     "rev:helio:v.intro": {
-      "h": "2b4ed74a8a5a",
-      "t": "Repérez une fausse note avant de l’entendre. **Helio** met en évidence votre gamme choisie derrière la mélodie et la basse."
+      "h": "0a58d7d991d0",
+      "t": "**Helio** place les mélodies, les accords et la basse sur une même grille pour vous permettre de composer les différentes parties ensemble. Vous aurez besoin d’une autre application pour enregistrer le chant ou la guitare."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -85,8 +85,8 @@
       "t": "Quatre parties de couleurs différentes dans l’éditeur de notes de Helio, avec A Dorian et A Ionian indiqués en haut"
     },
     "rev:helio:perf": {
-      "h": "58834fe0eea1",
-      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre : déplacer toutes les notes a pris environ sept secondes, et enregistrer l’audio environ seize. Des morceaux plus petits peuvent sembler plus rapides, mais nous n’en avons chronométré aucun.\n\nCes résultats concernent le site web d’openDAW. Get installe une autre édition."
+      "h": "ac18dc5b229c",
+      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Les morceaux plus petits peuvent sembler plus rapides, mais nous n'en avons chronométré aucun.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -377,8 +377,8 @@
       "t": "Ableton et Live sont des marques déposées d’Ableton AG, qui n’a aucun lien avec ce guide."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre : déplacer toutes les notes a pris environ sept secondes, et enregistrer l’audio environ seize. Des morceaux plus petits peuvent sembler plus rapides, mais nous n’en avons chronométré aucun.\n\nCes résultats concernent le site web d’openDAW. Get installe une autre édition."
+      "h": "ac18dc5b229c",
+      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Les morceaux plus petits peuvent sembler plus rapides, mais nous n'en avons chronométré aucun.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Helio 3.18 pour Mac avec son air de démonstration intégré montrant des sections A Dorian et A Ionian où changer l’armure A Dorian en A Phrygian modifie les lignes surlignées sans déplacer les notes, puis revenir restaure A Dorian"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "Essayez une autre fin dans **Helio** sur Mac et revenez à une version enregistrée. Enregistrez la voix ailleurs."
     }
   }
 }

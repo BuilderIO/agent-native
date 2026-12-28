@@ -57,8 +57,8 @@
       "t": "Univer Sheets आपके वेब ऐप में एक मुफ़्त स्प्रेडशीट जोड़ता है, जिसमें फ़ॉर्मूले, सॉर्टिंग, फ़िल्टरिंग, टिप्पणियाँ और रंग के नियम मिलते हैं। Excel फ़ाइलें, चार्ट और लाइव एडिटिंग सशुल्क सुविधाएँ हैं। इनकी कीमत $99 प्रति माह से शुरू होती है।"
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "**Univer Sheets** में ग्राहक मुफ़्त में कोटेशन बदल सकते हैं। Excel डाउनलोड की सुविधा देने के लिए भुगतान करना होगा।"
+      "h": "72287ed53945",
+      "t": "**Univer Sheets** आपको अपनी वेबसाइट पर मुफ़्त में एक इंटरैक्टिव स्प्रेडशीट डालने की सुविधा देता है। Excel डाउनलोड और चार्ट के लिए अतिरिक्त लागत लगती है।"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -413,8 +413,8 @@
       "t": "Microsoft Excel में Microsoft का Project Planner टेम्पलेट खुला हुआ"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft और LibreOffice Calc ने वर्कबुक को तीन सेकंड से कम समय में क्रमबद्ध किया।** Excel को लगभग दस सेकंड लगे।\n\nरेट बदलने या सूची फ़िल्टर करने पर भी Calc ने काम सबसे पहले पूरा किया। वर्कबुक सहेजने और PivotTable रीफ़्रेश करने में Excel सबसे तेज़ था।"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets ने बड़ी वर्कबुक Excel से कहीं जल्दी खोली, जबकि LibreOffice Calc और GridCraft काफ़ी पीछे रहे।**\n\nExcel और GridCraft ने बड़ी तालिका लगभग तुरंत पेस्ट कर दी, जबकि Calc और GenOffice Sheets को ज़्यादा समय लगा। सेव करने में Excel सबसे तेज़ था, GenOffice Sheets उसके ठीक पीछे था।\n\n**पिछला परीक्षण, 22 दिसंबर:** वर्कबुक की पुनर्गणना और फ़िल्टर में Calc सबसे तेज़ रहा। Calc और GridCraft के Mac ऐप ने उसे Excel से कहीं तेज़ सॉर्ट किया। ये नतीजे ग्रेड में शामिल नहीं हैं।"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -568,17 +568,9 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets की काल्पनिक Regional sales तालिका जहाँ Region फ़िल्टर ड्रॉपडाउन चयन साफ़ करता है और केवल West चेक करता है जिससे Confirm केवल तीन West ऑर्डर छोड़ता है, फिर Select All और Confirm सभी नौ ऑर्डर वापस लाते हैं"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "लूपबैक पर काल्पनिक Northwind Furniture कोट पृष्ठ में Univer Sheets 0.6.6 जहाँ Oak side chair मात्रा 4 से 5 बदलने पर शीट के बगल में लाइव कुल $3,360 और जमा $1,008 अद्यतन होता है, फिर Undo करने से $3,140 वापस आ जाता है"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "लूपबैक पर Univer Sheets 1.6.3 के साथ काल्पनिक चुनी हुई Regional sales टेबल जहाँ राइट-क्लिक Quick pivot आइटम अनुमानित Region, Month और Sales फ़ील्ड के साथ मुफ़्त ऐड-ऑन साइडबार खोलता है, Update pivot Grand Total 3,767 वाली कुल शीट लिखता है, फिर Undo मूल शीट पर वापस आता है"
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "वेबसाइट में स्प्रेडशीट जोड़ने के लिए **Univer Sheets** चुनें। ग्राहकों को चार्ट चाहिए तो सशुल्क प्लान का खर्च जोड़ें।"
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets में Quick pivot बिक्री को क्षेत्र और महीने के अनुसार समूहीकृत करता है।"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

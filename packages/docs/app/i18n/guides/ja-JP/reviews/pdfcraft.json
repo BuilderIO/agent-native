@@ -53,8 +53,8 @@
       "t": "PdfCraftは、ファイルの結合、ページの並べ替え、フォームへの入力ができる無料のPDFエディターです。テストでは、単語を1つ変更しただけでレイアウトがずれ、墨消ししたはずの隠しテキストも残りました。"
     },
     "rev:pdfcraft:v.intro": {
-      "h": "c7fb8ae40e67",
-      "t": "**PdfCraft** で名前を黒塗りした後も、画面読み上げソフトが画像説明から名前を読み上げられます。"
+      "h": "409247e5ea21",
+      "t": "**PdfCraft** を使えば、PDF の結合やページの並べ替えが簡単に行えます。機密情報の墨消しを行う場合は、クリーンアップ機能を有効にした Acrobat Pro を使用してください。PdfCraft のコマンドラインツールでは、画像の説明文に黒塗りされた名前が残ってしまうことがあります。"
     },
     "rev:pdfcraft:v.good[0]": {
       "h": "c331458b2852",
@@ -95,54 +95,6 @@
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
       "t": "PdfCraftで表示した旅行ガイドのページ。左側にツール、中央にサムネイルと選択中のページが表示されています"
-    },
-    "rev:pdfcraft:slides[0].alt": {
-      "h": "9998b5e8c7fc",
-      "t": "PdfCraftで開いたNASAのEarth at Night。左にツール一覧、中央に見開きページ、右にブックマークが表示されている"
-    },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "021490284b6d",
-      "t": "架空の3ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目の下にある回転ボタンをクリックすると、時計回りに90度ずつ4回回転して元の向きに戻る。"
-    },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "021490284b6d",
-      "t": "架空の3ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目の下にある回転ボタンをクリックすると、時計回りに90度ずつ4回回転して元の向きに戻る。"
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "架空の2ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目のサムネイルをクリックすると選択され、Pages selectedが1から2に変わり、1ページ目をクリックすると再びそのページが選択される。"
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "架空の2ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目のサムネイルをクリックすると選択され、Pages selectedが1から2に変わり、1ページ目をクリックすると再びそのページが選択される。"
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "4636059a8485",
-      "t": "画像のみの架空ページを開いたPdfCraftのテキスト修正ビュー。OCRを実行すると「Harbor ferry at nine」の行を読み取り、4つの単語それぞれを枠で囲む。"
-    },
-    "rev:pdfcraft:slides[4].alt": {
-      "h": "05f1fb7959f0",
-      "t": "Mac版PdfCraftのページサムネイル。エトナ山についてのページが選択されています。"
-    },
-    "rev:pdfcraft:slides[4].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:slides[5].alt": {
-      "h": "23884d1c08c4",
-      "t": "PdfCraftでPDFページの一部を墨消ししています。"
-    },
-    "rev:pdfcraft:slides[5].clip.alt": {
-      "h": "23884d1c08c4",
-      "t": "PdfCraftでPDFページの一部を墨消ししています。"
-    },
-    "rev:pdfcraft:slides[6].alt": {
-      "h": "a813b78ade76",
-      "t": "段落が選択されたMac版PdfCraft。下にはエトナ山の写真があります。"
-    },
-    "rev:pdfcraft:slides[6].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
     },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
@@ -321,8 +273,8 @@
       "t": "PdfCraftで個人情報を黒塗りできますか？"
     },
     "rev:pdfcraft:story:redaction.body": {
-      "h": "5d688138003b",
-      "t": "**単語に印を付けるだけでは削除されません。**PdfCraftで保存する前に「…」から「Apply」を選び、保存したコピーでその単語を検索してください。写真のあるページでは使わないでください。写真全体が消えることがあります。\n\n「Apply」を押す前に保存すると、警告なしでPDFに単語が残りました。「Apply」を押してから保存したコピーでは検索結果はゼロでした。動画はPdfCraftのウェブ版です。\n\nAcrobatは写真を残しましたが、別のページで近くの単語を削除してしまいました。Acrobatの既定のクリーンアップでは、確認したすべての場所からその単語が消えましたが、ほとんどのページが選択可能なテキストを失い、画像になってしまいました。\n\nPdfCraftのコマンドラインツールではページから単語が消えても、しおりと非表示の画像説明に残りました。クリーンアップでしおりは削除されましたが、説明には単語が残りました。"
+      "h": "42c0e4d6df2e",
+      "t": "**単語に印を付けるだけでは削除されません。**PdfCraftで保存する前に「…」から「Apply」を選び、保存したコピーでその単語を検索してください。写真のあるページでは使わないでください。写真全体が消えることがあります。\n\n「Apply」を押す前に保存すると、警告なしでPDFに単語が残りました。「Apply」を押してから保存したコピーでは検索結果はゼロでした。\n\nAcrobatは写真を残しましたが、別のページで近くの単語を削除してしまいました。Acrobatの既定のクリーンアップでは、確認したすべての場所からその単語が消えましたが、ほとんどのページが選択可能なテキストを失い、画像になってしまいました。\n\nPdfCraftのコマンドラインツールではページから単語が消えても、しおりと非表示の画像説明に残りました。クリーンアップでしおりは削除されましたが、説明には単語が残りました。"
     },
     "rev:pdfcraft:story:redaction.img[0].alt": {
       "h": "c3dac168bd72",
@@ -596,22 +548,6 @@
       "h": "a7d10919ffe7",
       "t": "PdfCraftはタイムスタンプサーバーに問い合わせて署名日時を検証することはできません。"
     },
-    "rev:pdfcraft:slides[0].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
-    "rev:pdfcraft:slides[3].caption": {
-      "h": "0f07397b7d54",
-      "t": "このページは架空のものです。"
-    },
-    "rev:pdfcraft:slides[3].clip.alt": {
-      "h": "4636059a8485",
-      "t": "画像のみの架空ページを開いたPdfCraftのテキスト修正ビュー。OCRを実行すると「Harbor ferry at nine」の行を読み取り、4つの単語それぞれを枠で囲む。"
-    },
-    "rev:pdfcraft:slides[3].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "このページは架空のものです。"
-    },
     "rev:pdfcraft:method[6][0]": {
       "h": "1d3c5e437ff2",
       "t": "Mac 用 PdfCraft 0.23.2 と Mac 用 Acrobat Pro 26.003.22210 を試しました。Mac 上で PdfCraft のコマンドラインツールをテキスト編集、フォーム、署名、コメント、スキャン読み取りに使い、ファイル数には含めない個別のチェックとして行いました。墨消しは両 Mac アプリと PdfCraft のコマンドラインツールでテストしました。その他の機能は制作者のドキュメントから来ています。PdfCraft の公開イシューリストの問題は評価に影響しません。\n\nAgent-Native Desktop 0.2.2458からインストールしたPdfCraftで単語に印を付け、「…」メニューから「Apply」を選びました。「Apply」を押す前に保存すると、警告なしでPDFに単語が残りました。「Apply」を押してから保存したコピーでは検索結果はゼロでした。"
@@ -629,24 +565,64 @@
       "t": "PdfCraft のウェブ版では、緑色のページを2ページ目から4ページ目へドラッグすると、黄色と紫色のページが上に移動します。"
     },
     "rev:pdfcraft:story:edit-text.clip.alt": {
-      "h": "98a0d95a1cd5",
-      "t": "ループバック上の PdfCraft ウェブ 0.23.2 で The quick invented fox visits the harbor と書かれた合成1行PDFを表示し、ダブルクリックして invented をドラッグ選択し curious と入力すると単語がその場で置き換わり、1回の元に戻しで invented に復元されます"
-    },
-    "rev:pdfcraft:story:redaction.clip.alt": {
-      "h": "bdc1a389c1be",
-      "t": "ループバック上の PdfCraft ウェブ 0.23.2 で合成フィールドレポートPDFを表示し、架空の Account code PINE-4082 の上にレダクションマークを描いてレダクションを適用すると黒いバーで覆われ、2回の元に戻しでマークが消えてページに戻ります"
+      "h": "d58d21589023",
+      "t": "PdfCraft で単語がその場で変更されます。"
     },
     "forms": {
       "h": "baf2be633c1c",
       "t": "PdfCraft web 0.23.2 の Fill and Sign で架空の WorkshopPermit.pdf 許可フォームに架空の氏名、住所、日付、入力した署名を4つのフォームフィールドに入力すると空のフォームが埋まり、元に戻すとすべてのフィールドが空に戻ります"
     },
-    "rev:pdfcraft:quickTake": {
-      "h": "f85201d4a444",
-      "t": "ページの整理とフォーム入力には **PdfCraft** を使い、機密情報の塗りつぶしには別のツールを選んでください。"
-    },
     "rev:pdfcraft:v.bad[5]": {
       "h": "b0fa578969d2",
       "t": "**コマンドラインツールは既定では元のファイルを上書きします。** 元の PDF に手を付けたくない場合は、新しいファイル名を指定してください。"
+    },
+    "rev:pdfcraft:slides[0].alt": {
+      "h": "e8b1cfe82566",
+      "t": "PdfCraftで表示されたNASAのEarth at Night。見開きページの横にブックマークを表示。"
+    },
+    "rev:pdfcraft:slides[0].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "dd03f82d80a5",
+      "t": "PdfCraftのページオーガナイザーでMount Etnaに関するページを選択。"
+    },
+    "rev:pdfcraft:slides[1].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "架空の2ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目のサムネイルをクリックすると選択され、Pages selectedが1から2に変わり、1ページ目をクリックすると再びそのページが選択される。"
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "架空の2ページPDFを開いたPdfCraftのOrganize pagesビュー。2ページ目のサムネイルをクリックすると選択され、Pages selectedが1から2に変わり、1ページ目をクリックすると再びそのページが選択される。"
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "4636059a8485",
+      "t": "画像のみの架空ページを開いたPdfCraftのテキスト修正ビュー。OCRを実行すると「Harbor ferry at nine」の行を読み取り、4つの単語それぞれを枠で囲む。"
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "このページは架空のものです。"
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "画像のみの架空ページを開いたPdfCraftのテキスト修正ビュー。OCRを実行すると「Harbor ferry at nine」の行を読み取り、4つの単語それぞれを枠で囲む。"
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "このページは架空のものです。"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "a813b78ade76",
+      "t": "段落が選択されたMac版PdfCraft。下にはエトナ山の写真があります。"
+    },
+    "rev:pdfcraft:slides[4].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
     }
   }
 }

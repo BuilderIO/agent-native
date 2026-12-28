@@ -6,7 +6,6 @@ import {
 import {
   clipSlide,
   squooshFormatsLimits,
-  squooshManyImages,
   squooshQuality,
   squooshResize,
   squooshTransparent,
@@ -20,8 +19,6 @@ export const squoosh: AppGuide = {
   id: "squoosh",
   name: "Squoosh",
   path: "/apps/reviews/squoosh/",
-  quickTake:
-    "Use **Squoosh** for a single image worth tuning by hand. TinyPNG is easier for a whole folder.",
   title: "Squoosh review: Can it replace TinyPNG in 2027?",
   intro:
     "**How small can you shrink a photo** before fine detail breaks up, without uploading it to someone else’s server? And is tuning each image by hand worth giving up TinyPNG’s batch queue?",
@@ -160,7 +157,7 @@ export const squoosh: AppGuide = {
       blocks: [
         {
           text: [
-            "**At quality 11, the lighthouse photo fell below 50 kB and the edges broke up.** Moving the JPEG slider down from 75 to 11 cut the file from 374 kB to 48.8 kB.",
+            "**Drag the divider across the lighthouse to see the blocky edges.** Lowering MozJPEG quality from 75 to 7 cut this crop from 37.7 kB to 3.4 kB.",
           ],
         },
         {
@@ -258,12 +255,14 @@ export const squoosh: AppGuide = {
             {
               label: "Squoosh",
               detail: "with the mod",
-              ...workflowImage(squooshBatch),
+              src: squooshBatch.alone.poster,
+              alt: "Squoosh compressed three photos from 2.06 MB to 558 kB.",
+              width: squooshBatch.width,
+              height: squooshBatch.height,
             },
           ],
         },
       ],
-      clip: squooshManyImages,
       credit: [
         "Shown with our ",
         {

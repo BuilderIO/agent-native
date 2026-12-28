@@ -57,8 +57,8 @@
       "t": "Univer Sheets は、数式、並べ替え、フィルター、コメント、色のルールを使える無料のスプレッドシートを自分の Web アプリに組み込めます。Excel ファイル、グラフ、リアルタイム編集は有料機能で、料金は月額 $99 からです。"
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "**Univer Sheets** で顧客が見積もりを変更するのは無料です。Excel 形式でのダウンロード機能は有料です。"
+      "h": "72287ed53945",
+      "t": "**Univer Sheets** を使えば、インタラクティブなスプレッドシートを Web サイトに無料で設置できます。Excel のダウンロードやグラフの利用は有料です。"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -413,8 +413,8 @@
       "t": "Microsoft の Project Planner テンプレートを Microsoft Excel で開いた画面"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraftとLibreOffice Calcは、3秒以内にブックを並べ替えました。** Excelは10秒近くかかりました。\n\nレートの変更やリストのフィルターでも、Calcが最初に完了しました。ブックの保存とPivotTableの更新はExcelが最速でした。"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets は大きなブックを Excel よりはるかに早く開き、LibreOffice Calc と GridCraft は大きく遅れました。**\n\nExcel と GridCraft は大きな表をほぼ一瞬で貼り付けましたが、Calc と GenOffice Sheets は時間がかかりました。保存は Excel が最も速く、GenOffice Sheets が僅差で続きました。\n\n**以前のテスト（12 月 22 日）:** ブックの再計算とフィルターは Calc が最も速かったです。Calc と GridCraft の Mac アプリは、並べ替えを Excel よりはるかに速く行いました。これらの結果は評価には含まれません。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -568,17 +568,9 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets の架空の Regional sales 表で、Region フィルターのドロップダウンが選択をクリアして West のみをチェックし、Confirm を押すと West の注文3件だけが残り、その後 Select All と Confirm で9件すべてが戻ります"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "ループバック上の架空 Northwind Furniture 見積ページにおける Univer Sheets 0.6.6 で、Oak side chair の数量を4から5に変えるとシートの横でライブ合計が $3,360、頭金が $1,008 に更新され、元に戻すと $3,140 に復元されます"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "ループバック上の Univer Sheets 1.6.3 で架空の Regional sales テーブルが選択され、右クリックの Quick pivot 項目が推定された Region、Month、Sales フィールドを持つ無料アドオンサイドバーを開き、Update pivot が Grand Total 3,767 の合計シートを書き込み、Undo で元のシートに戻ります"
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "サイトに表計算機能を組み込むなら **Univer Sheets** が便利です。顧客がグラフを使う場合は有料プランの予算も確保しましょう。"
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets の Quick pivot で売上が地域と月別にグループ化されます。"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

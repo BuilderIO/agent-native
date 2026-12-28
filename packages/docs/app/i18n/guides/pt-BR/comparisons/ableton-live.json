@@ -421,8 +421,8 @@
       "t": "Ableton e Live são marcas registradas da Ableton AG, que não tem relação com este guia."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio e Ableton Live se mantiveram rápidos com uma música muito densa.** O openDAW nos fez esperar: mover todas as notas levou cerca de sete segundos, e salvar o áudio, cerca de dezesseis. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nEsses resultados valem para o site do openDAW. O Get instala uma edição diferente."
+      "h": "ac18dc5b229c",
+      "t": "**O Helio e o Ableton Live continuaram rápidos com uma música muito densa.** O openDAW nos fez esperar ao mover cada nota e ao salvar o áudio. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nEsses resultados valem para o site do openDAW. O Get instala outra edição."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -581,8 +581,8 @@
       "t": "GitHub, 2025"
     },
     "cmp:ableton-live:trial.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio e Ableton Live se mantiveram rápidos com uma música muito densa.** O openDAW nos fez esperar: mover todas as notas levou cerca de sete segundos, e salvar o áudio, cerca de dezesseis. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nEsses resultados valem para o site do openDAW. O Get instala uma edição diferente."
+      "h": "ac18dc5b229c",
+      "t": "**O Helio e o Ableton Live continuaram rápidos com uma música muito densa.** O openDAW nos fez esperar ao mover cada nota e ao salvar o áudio. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nEsses resultados valem para o site do openDAW. O Get instala outra edição."
     },
     "cmp:ableton-live:trial.method": {
       "h": "86a37b726cdb",

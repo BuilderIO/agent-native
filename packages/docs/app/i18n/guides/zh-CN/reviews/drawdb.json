@@ -85,8 +85,8 @@
       "t": "**导入可能丢失表和视图。** 许多 DBML 文件打不开，一个 PostgreSQL 文件的表导进来时视图不见了。"
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**大文件导入可能让页面卡死。** 公开版应用在图表出现后停止响应，随后又恢复；我们没有在此处安装的版本中检查这种停顿。"
+      "h": "1fbd5830fb8e",
+      "t": "**大文件导入请稍候片刻。** 公开版 Web 应用在图表出现后出现了停顿，随后恢复正常。"
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -581,8 +581,8 @@
       "t": "一位 dbdiagram.io 用户反馈，导出时需要登录。drawDB 无需账号即可保存 PNG。"
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "2c5073bba096",
-      "t": "本地回环自托管 drawDB 1.9.0 里有一张由 airlines、airports 和 flights 组成的合成航班图，File 和 Export as 打开子菜单并高亮 DBML，然后按 Escape 并单击空白画布关闭菜单回到图上且不触发任何导出"
+      "h": "e2b12a2a29a7",
+      "t": "该图表的导出菜单提供 DBML 选项。"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "drawDB 编辑器里 authors 和 books 的 DBML 在两张表图旁，输入 loans 表块会实时添加 loans 卡片及其指向 books 的外键，然后撤销恢复两张表图"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "无需账号即可在 **drawDB** 中绘制草图。切换浏览器前，请先下载一份项目副本。"
     }
   }
 }

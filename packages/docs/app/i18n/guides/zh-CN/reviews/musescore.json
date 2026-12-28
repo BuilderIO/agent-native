@@ -381,8 +381,8 @@
       "t": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio 打开长乐谱最快，Sibelius First 改变调性最快。**在 Mac 上，两者都在一秒内完成移调，并几乎立即导出 MIDI。用 LilyPond 加 Frescobaldi 打开和移调该乐谱则需要数秒。"
+      "h": "4c68c39033a3",
+      "t": "**MuseScore Studio 打开乐谱最快。Sibelius First 修改调号最快。** 在 Mac 上，两者都几乎瞬间完成移调并导出 MIDI，而使用 Frescobaldi 的 LilyPond 打开和移调乐谱则慢得多。\n\n在长得多的乐谱上，Sibelius 移调快得多，而 MuseScore 打开和粘贴快得多。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -451,10 +451,6 @@
     "rev:musescore:story:notation-and-parts.clip.alt": {
       "h": "068622363608",
       "t": "MuseScore Studio 显示一份虚构的四声部弦乐乐谱，打开 File 和 Export 会显示带有 Main score 和各声部复选框的导出对话框，然后 Cancel 回到静止的乐谱"
-    },
-    "rev:musescore:quickTake": {
-      "h": "e57d8c2e23bf",
-      "t": "在 **MuseScore Studio** 中免费编写完整的管弦乐乐谱。留出时间自行在休止处设置翻页位置。"
     }
   }
 }

@@ -49,16 +49,16 @@
       "t": "A tabela de recursos reúne a documentação dos dois criadores e as configurações públicas da versão Agent-Native do OpenClaw. Os chats de fatura e de viagem são exemplos do OpenClaw. As imagens do Manus vêm de seus guias."
     },
     "rev:openclaw:activity": {
-      "h": "3f78e3363905",
-      "t": "**O código público do OpenClaw mudou mais de 7.000 vezes por mês** de junho a novembro de 2026. O gráfico inclui alterações automatizadas no projeto original. A nota de Desenvolvimento conta os meses com uma versão datada."
+      "h": "557e5bd2b0d8",
+      "t": "**O código público do OpenClaw mudou mais de 7.000 vezes por mês** de junho a novembro de 2026."
     },
     "rev:openclaw:desc": {
       "h": "371fec7b3272",
       "t": "O OpenClaw executa um assistente de IA em um computador que você gerencia. A versão escolhida determina se ele pode trabalhar com agendamentos."
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "Relatórios durante a noite precisam de um computador que fique acordado. A edição Agent-Native do **OpenClaw** desativa os agendamentos por completo."
+      "h": "2a4396fa450c",
+      "t": "O **OpenClaw** permite executar um assistente de IA no seu próprio computador e editar sua memória em arquivos comuns. Para tarefas agendadas, obtenha o OpenClaw diretamente do desenvolvedor."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -213,8 +213,8 @@
       "t": "Automação do OpenClaw para notícias semanais sobre telescópio, ativa em um agendamento de segunda-feira de manhã para um chat, ainda sem atividade"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Uma pessoa usa o OpenClaw para consultar o preço da prata todas as manhãs."
+      "h": "e38792ed824f",
+      "t": "Uma pessoa usa o OpenClaw para consultar o preço da prata todas as manhãs. Nós mesmos não executamos uma tarefa agendada durante uma semana inteira."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",
@@ -687,10 +687,6 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Configurações de modelos"
-    },
-    "rev:openclaw:quickTake": {
-      "h": "01473202b838",
-      "t": "Escolha o **OpenClaw** se quiser ler e editar em arquivos comuns o que seu assistente lembra."
     }
   }
 }

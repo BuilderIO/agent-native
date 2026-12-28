@@ -556,25 +556,17 @@
       "h": "193ca7001e06",
       "t": "Graphviz Online에서 fdp 엔진으로 네트워크처럼 배치한 항공 노선으로, 왼쪽에는 DOT 텍스트, 오른쪽에는 그래프가 있습니다. 드래그하면 네트워크 전체가 프레임 안에서 이동한 뒤 시작 위치로 돌아갑니다."
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "dot 레이아웃의 가상의 원형 경로 그래프가 있는 Graphviz Online에서 Engine을 neato로 바꾸고 HillStation [pos=\"1,5!\"]을 입력하면 HillStation이 상단 중앙에 고정되고 다른 장소들이 그 주변에 자리 잡으며, 실행 취소하고 dot으로 돌아가면 레이아웃이 복원됩니다"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "가상의 항공편 지연 순서도를 보여주는 Graphviz Online에서 C -> D;를 입력하면 미리보기에서 Announce가 Board에 실시간으로 연결되고, 원래 텍스트로 복원하면 Board가 다시 분리됩니다"
-    },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "DOT 편집기 옆에 가상의 원형 경로 지도가 있는 Graphviz Online에서 지도를 팬하고 편집기를 숨기면 지도가 전체 창을 차지하고, 편집기를 다시 표시하면 분할 보기로 복원됩니다"
     },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "가로 LR 레이아웃의 가상 세 클러스터 경로 다이어그램이 있는 Graphviz Online에서 LR을 더블 클릭하고 TB를 입력하면 클러스터가 세로로 다시 그려지고, 입력을 실행 취소하면 정확한 가로 레이아웃으로 복원됩니다"
     },
     "orig:omnigraffle:perf.summary": {
-      "h": "418a4a11044a",
-      "t": "**세 가지 순서도 작업 전체에서는 Excalidraw가 가장 빨랐습니다.** Graphviz Online은 그래프를 가장 빨리 열었지만, 레이블을 바꾸거나 그래프를 교체하는 데는 다른 두 앱보다 네 배 넘게 걸렸습니다. 여는 것은 OmniGraffle이 가장 느렸습니다."
+      "h": "3c7e65e4541c",
+      "t": "**세 가지 플로차트 작업을 종합하면 Excalidraw가 가장 빨랐습니다.** Graphviz Online은 그래프를 가장 빨리 열었지만, 레이블을 바꾸거나 그래프를 교체하는 작업은 나머지 두 앱보다 훨씬 오래 걸렸습니다. OmniGraffle은 여는 속도가 가장 느렸습니다."
     },
     "orig:omnigraffle:perf.scope": {
       "h": "cd6454198007",
@@ -593,12 +585,8 @@
       "t": "측정 방법 및 전체 실행 기록"
     },
     "rev:graphviz:perf": {
-      "h": "418a4a11044a",
-      "t": "**세 가지 순서도 작업 전체에서는 Excalidraw가 가장 빨랐습니다.** Graphviz Online은 그래프를 가장 빨리 열었지만, 레이블을 바꾸거나 그래프를 교체하는 데는 다른 두 앱보다 네 배 넘게 걸렸습니다. 여는 것은 OmniGraffle이 가장 느렸습니다."
-    },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "다이어그램이 연결 목록에서 시작될 때 **Graphviz Online**을 선택하세요. 민감한 다이어그램은 공유 링크에 올리지 마세요."
+      "h": "3c7e65e4541c",
+      "t": "**세 가지 플로차트 작업을 종합하면 Excalidraw가 가장 빨랐습니다.** Graphviz Online은 그래프를 가장 빨리 열었지만, 레이블을 바꾸거나 그래프를 교체하는 작업은 나머지 두 앱보다 훨씬 오래 걸렸습니다. OmniGraffle은 여는 속도가 가장 느렸습니다."
     },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",

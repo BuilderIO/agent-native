@@ -57,8 +57,8 @@
       "t": "O aplicativo de desktop do NoteCraft salva as anotações em pastas comuns. Testamos a transferência de cinco blocos de anotações do OneNote e verificamos o que aconteceu com as imagens, a escrita à mão e as datas das páginas."
     },
     "rev:notecraft:v.intro": {
-      "h": "bbf3ac08ef80",
-      "t": "Destaques na linha errada podem mudar o sentido de uma nota. Confira as marcas da caneta depois de usar o **importador separado do NoteCraft**."
+      "h": "416b308123db",
+      "t": "O **NoteCraft** oferece um caderno de formato livre em pastas no seu computador. Mantenha o OneNote para cadernos que você edita com outras pessoas."
     },
     "rev:notecraft:v.good[0]": {
       "h": "140d3c723461",
@@ -357,8 +357,8 @@
       "t": "O Homebrew lista uma nova versão do OneNote para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:notecraft:perf": {
-      "h": "29a97bb1ce11",
-      "t": "**O NoteCraft colou uma nota de 176,000 palavras em cerca de um quinto de segundo.** O OneNote precisou de pouco mais de três segundos. Cortar a nota inteira e desfazer o corte também levou um quinto de segundo ou menos no NoteCraft. Cada um levou cerca de um segundo e meio no OneNote.\n\n**O NoteCraft abriu a nota inteira quase imediatamente. No AFFiNE, a espera foi de quase 18 segundos.** A diferença pode ser menor com notas do dia a dia do que com este exemplo de 176,000 palavras. Escolha HTML para manter o texto de tabelas no NoteCraft. A nota salva estava completa, mas a exportação em texto simples perdeu todas as 1,332 palavras de suas tabelas. O tempo de exportação aqui é para HTML."
+      "h": "29cb35219ebb",
+      "t": "**O NoteCraft abriu a nota inteira bem antes do AFFiNE.** A diferença pode ser menor com notas do dia a dia do que com este exemplo de 176.000 palavras. Escolha HTML para manter o texto das tabelas no NoteCraft. A nota salva estava completa, mas a exportação em texto simples perdeu todas as 1.332 palavras das tabelas. O tempo de exportação aqui é para HTML."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -387,10 +387,6 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "Resultado de busca de texto impresso"
-    },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "Escolha o **NoteCraft** para notas pessoais em pastas do desktop. Mantenha um caderno compartilhado em outro lugar."
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

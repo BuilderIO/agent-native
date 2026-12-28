@@ -6,6 +6,8 @@ import { listings } from "./store-listing-data";
 
 export type Listing = {
   alternative?: string;
+  /** Keep the comparison link without making a replacement claim in the headline. */
+  leadWithSummary?: boolean;
   overview: string;
   features: readonly string[];
 };
@@ -59,7 +61,7 @@ export function useListingCopy(id: string): Listing | undefined {
   if (!base) return undefined;
   const key = `store.listing.${id}`;
   return {
-    alternative: base.alternative,
+    ...base,
     overview: t(`${key}.overview`, { defaultValue: base.overview }),
     features: base.features.map((feature, index) =>
       t(`${key}.features.${index}`, { defaultValue: feature }),

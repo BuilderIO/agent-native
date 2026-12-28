@@ -160,6 +160,7 @@ const koKR = {
     cliSetup: "스킬 및 CLI 가이드 보기",
     cliTerminal: "터미널",
     cliSkills: "에이전트 스킬",
+    optionalMod: "선택 사항인 모드",
     macApp: "Mac 앱입니다.",
     exampleAnswer: "예시 답변입니다.",
     fullComparison: "전체 비교 보기",
@@ -422,10 +423,7 @@ const koKR = {
         task: "제안된 명령어 바꾸기",
         workflow:
           "빈 프롬프트에 @claude 또는 @codex를 입력하고 오류에 관해 물어보세요. 에이전트가 오류를 설명하고 프롬프트에 명령어 하나를 입력합니다. 바꾸고 싶으면 Command-R을 누르고 요청하세요. Return 키를 누르기 전에는 아무것도 실행되지 않습니다.",
-        beforeAlt:
-          "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
-        alt: "변경을 요청한 뒤 PORT=3002 npm run dev가 실행되었고 서버가 포트 3002에서 준비되었습니다.",
-        clipNote: "입력과 대기 시간은 빠르게 재생됩니다.",
+        alt: "터미널에 포트 3000이 예약되어 있다는 오류가 보입니다. Claude가 프롬프트에 PORT=3001 npm run dev를 입력했고 그 아래에 짧은 설명이 있습니다.",
       },
       "ghostty-toggle-tabs": {
         task: "마지막으로 사용한 터미널 탭으로 돌아가기",
@@ -750,7 +748,7 @@ const koKR = {
       },
       lightcraft: {
         overview:
-          "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 사진을 함께 확대하거나 선택 사항인 ‘깜박임 비교’ 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 고른 사진은 파일 이름이 있는 PDF 밀착 인화지로 저장해 바로 인쇄할 수 있습니다.\n\nRAW 파일이나 Lightroom Classic 카탈로그에는 독립 실행형 LightCraft를 사용하세요. 스마트 컬렉션은 더 이상 자동으로 업데이트되지 않는 일반 앨범이 됩니다. 큰 RAW 파일을 내보낼 때 웹 버전이 반복해서 충돌하여 받기를 일시 중지했습니다.",
+          "LightCraft는 원본을 바꾸지 않고 촬영한 사진을 정리하고 편집할 수 있는 무료 오픈 소스 Lightroom 대안입니다. 두 사진을 함께 확대하거나 선택 사항인 ‘깜박임 비교’ 모드로 번갈아 보면서 어느 쪽이 더 선명한지 확인하세요. 고른 사진은 파일 이름이 있는 PDF 밀착 인화지로 저장해 바로 인쇄할 수 있습니다.\n\nLightroom Classic 카탈로그를 가져오려면 Mac 앱을 사용하세요. 스마트 컬렉션은 일반 앨범으로 바뀝니다.",
       },
     },
     modNames: {
@@ -1147,7 +1145,7 @@ const koKR = {
       "photocraft-history-wipe":
         "구분선을 드래그해 캔버스와 작업 내역에 고정한 버전을 비교하세요.",
       "photocraft-clean-cutout":
-        "Mac으로 피사체를 오려냅니다. 동물의 털이 사진을 가득 채워 Mac이 피사체를 찾지 못하면 PhotoCraft의 기본 오려내기 기능을 사용합니다.",
+        "macOS 14 이상에서 Agent-Native Desktop으로 Apple의 피사체 감지를 사용하세요. 독립 실행형 PhotoCraft는 자체 오려내기 기능을 사용합니다.",
       "pdfcraft-compare-ocr":
         "스캔한 PDF의 텍스트를 새 OCR 결과와 비교하고 선택한 수정만 적용하세요.",
       "hyperframes-linked-narration":
@@ -1407,10 +1405,6 @@ const koKR = {
     installCount_one: "{{formatted}}회 설치",
     installCount_other: "{{formatted}}회 설치",
     terminalInstall: "터미널에서 설치",
-    getPaused:
-      "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
-    getPausedSaving:
-      "Mac 앱의 저장 문제를 수정하는 동안 받기를 일시 중지했습니다.",
     excalidrawIntro:
       "공유 화이트보드에 순서도를 그려 보세요. Tidy diagram을 추가해 연결된 도형을 정렬하거나 스프레드시트의 셀을 편집 가능한 표로 붙여넣을 수 있습니다.",
     otherAlternatives: "{{product}}의 다른 대안",
@@ -1421,9 +1415,6 @@ const koKR = {
     photocraftIntro:
       "레이어와 마스크로 사진을 편집하세요. Agent-Native에서 PhotoCraft에 구분선을 추가하면 선을 드래그해 편집한 사진과 이전 버전을 비교할 수 있습니다.",
     modDetail: {
-      modRequest:
-        "에이전트에게 “{{app}}에 {{mod}} 모드를 추가해 줘”라고 요청하세요.",
-      customizeQuestion: "앱을 원하는 대로 바꿀 수 있나요?",
       about: "{{app}} 소개",
       more: "{{app}}의 다른 모드",
       alternativeInfo:
@@ -1640,7 +1631,7 @@ const koKR = {
       loopcraft: "비트 제작과 편곡.",
       stencilcraft: "절단용 도안 제작.",
       opencode: "원하는 AI 모델로 코드를 작성하고 편집하세요.",
-      t3: "코딩 에이전트와 프로젝트 관리.",
+      t3: "한 앱에서 사용하는 Claude Code와 Codex.",
       excalidraw: "손으로 그린 듯한 화이트보드에서 다이어그램을 스케치하세요.",
       mermaid: "텍스트로 순서도와 시퀀스 다이어그램 만들기.",
       squoosh: "이미지 압축과 화질 비교.",
@@ -3977,10 +3968,11 @@ const koKR = {
       "에이전트에게 원하는 변경 사항을 설명하고 저장하기 전에 테스트하세요.",
     openMods: "모드 열기",
     setupApp: "나만의 {{app}}",
-    setupIntro: "새 기능을 추가하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
+    setupIntro:
+      "**새 기능을 추가**하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
     getVia: "Agent-Native로 받기",
     customizeApp:
-      "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 기능을 추가하세요.",
+      "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 **기능을 추가**하세요.",
     appOnly: "앱만 사용",
     appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
     viaTitle: "Agent-Native로 {{app}} 받기",
@@ -4819,15 +4811,15 @@ const koKR = {
     seeAllMods: "모든 모드 보기",
     whatAreMods: "모드란 무엇인가요?",
     modIntroTarget:
-      "Agent-Native 데스크톱 앱에서는 AI에게 {{name}} 변경을 요청할 수 있습니다. 기존 모드를 사용하려면 아래에서 하나를 열어 해당 페이지에서 가져오세요. 두 경우 모두 앱에 연결된 AI 계정이 필요합니다.",
-    modIntroExisting:
-      "아래에서 모드를 열어 Agent-Native 데스크톱 앱에서 가져오세요. 앱에 연결된 AI 계정이 필요합니다.",
-    modIntroPaused:
-      "모드는 앱에 연결된 AI 계정으로 Agent-Native 데스크톱 앱에서 실행됩니다.",
+      "{{name}}에서 **추가하거나 변경할 내용**을 설명하면 Agent-Native가 모드를 만들어 줍니다. 아래에서 **커뮤니티 모드를 설치**할 수도 있습니다.",
+    modIntroExisting: "Agent-Native에서 커뮤니티 모드로 **기능을 추가하세요**.",
+    modIntroPaused: "모드는 Agent-Native에서 실행됩니다.",
     modIntroUnavailable:
-      "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
+      "{{name}}에 **추가하고 싶은 기능**을 Agent-Native에 설명하세요. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
+    devChartsWeekly:
+      "주별로 센 변경 수를 같은 눈금으로 표시합니다. 각 차트는 앱에서 처음 센 주부터 시작합니다.",
     downloadMeasurements: "측정값 {{count}}개 다운로드(CSV)",
     publisherImage: "제작사 제공 이미지",
     appWithMod: "{{mod}} 모드를 적용한 {{app}}",
@@ -4840,8 +4832,9 @@ const koKR = {
     sourcesPrefix: "출처: ",
     sourceLink: "출처",
     performanceTitle: "성능",
-    longerBarsFaster: "막대가 길수록 더 빠릅니다",
-    medianLongerBarsFaster: "중앙값 소요 시간 · 막대가 길수록 더 빠릅니다",
+    shorterBarsFaster: "막대가 짧을수록 빠릅니다",
+    medianShorterBarsFaster: "중앙값 시간 · 막대가 짧을수록 빠릅니다",
+    howWeTimed: "측정 방법",
     showAllTimings: "전체 소요 시간 보기",
     hideTimings: "소요 시간 숨기기",
     speedByTask: "작업별 속도",
@@ -4849,21 +4842,7 @@ const koKR = {
     roundOther: "{{count}}회",
     activeDevelopment: "개발 활성도",
     howWeGradeDevelopment: "개발 활동 평가 방식",
-    devChartAllSameScale:
-      "{{period}} 동안 각 프로젝트의 공개 코드에 반영된 월별 변경 사항 (모두 동일한 기준 스케일 적용).",
-    devChartOneLine: "{{period}} 동안 공개 코드에 반영된 월별 변경 사항.",
-    devChartSingleMonth:
-      "공개 코드에 반영된 변경 사항 (자동 생성된 변경 사항 포함).",
-    devChartMixed: "공개 코드에 반영된 월별 변경 사항.",
-    devChartMixedSameScale:
-      "공개 코드에 반영된 월별 변경 사항입니다. 모든 선형 차트는 동일한 스케일을 사용합니다.",
-    devChartsFootnote:
-      "이 차트는 자동 생성된 변경 사항을 포함하여 각 프로젝트의 메인 브랜치에 반영된 변경 건수를 집계합니다. 등급 평가에는 영향을 미치지 않습니다.",
     dataAndMethod: "데이터 및 산출 방식",
-    secondSource: "두 번째 출처",
-    sinceMonth: "{{month}} 이후",
-    changeInPeriodOne: "{{period}} 동안의 변경 사항",
-    changeInPeriodOther: "{{period}} 동안의 변경 사항",
     moreTasks: "더 많은 작업",
     performanceComparison: "성능 비교",
     methodology: "측정 방법",
@@ -4879,24 +4858,40 @@ const koKR = {
     sheetsSample:
       "이 등급은 Excel 통합 문서를 올바른 내용으로 여는 작업을 다룹니다. 차트, 그림, 색상 또는 변경 내용을 Google Sheets로 다시 저장하는 것은 포함하지 않습니다.",
     developmentRule:
-      "계속 판매되고 지원되는 기존 상용 제품은 날짜가 명시된 릴리스와 지속적인 지원을 확인하면 A를 받습니다. 다른 앱은 출시 시점부터 지난 1년간 날짜가 명시된 릴리스가 하나 이상 있는 온전한 달의 비율을 계산합니다. 기록이 누락된 경우 알 수 없는 모든 달에 업데이트가 있다고 가정한 경우와 없다고 가정한 경우의 등급 문자를 모두 확인합니다. 두 등급 문자가 일치할 때만 더 낮은 점수를 표시합니다. 그렇지 않으면 업데이트가 있는 최소 개월 수를 표시하고 등급은 비워 둡니다. 온전한 달이 6개월 미만인 앱은 첫 릴리스 이후 2주 이상 간격으로 최소 두 번의 공개 업데이트도 필요합니다. 모든 등급은 종합 점수에 반영됩니다. 짧은 기록은 확실성이 낮습니다.",
+      "오픈 소스 앱: 최근 26주(더 새로운 앱은 시작 이후)에 병합된 코드를 봅니다. 등급의 60%는 실제로 반영된 작업의 양으로, 병합된 풀 리퀘스트와 직접 변경을 각각 한 번씩 셉니다. 40%는 변경이 있었던 주의 수입니다. 봇, 생성된 파일, 번역, 아주 작은 수정은 세지 않습니다. 비공개 소스 앱: 제작사가 2025년 12월부터 2026년 11월까지 발표한 실질적인 개선을 셉니다. 등급의 60%는 그 개수로, 12개면 만점입니다. 40%는 개선이 있었던 달의 수로, 6개월이면 만점입니다. 문서화된 수정만 있었던 달은 절반으로 셉니다.",
     developmentLimits:
-      "Mac 앱의 Mac App Store 기록을 포함해 버전 번호 유무와 관계없이 제작사의 날짜가 명시된 릴리스 노트를 사용합니다. 제작사의 노트를 읽을 수 없는 경우 Homebrew 같은 공개 버전 기록과 릴리스를 다룬 날짜 있는 뉴스 보도도 인정합니다. 웹 앱의 경우 사용자가 앱에서 보는 요소가 바뀌었음을 입증할 수 있으면 성공적인 공개 배포도 포함합니다. 기존 상용 제품은 모바일 앱, 운영체제 또는 공식 플러그인 업데이트로 지속적인 지원을 입증할 수 있습니다. 월별 집계에서는 날짜 없는 공지, 부분 배포, 프리뷰, 나이틀리 빌드, 스마트폰 및 태블릿 업데이트, 커뮤니티 요약, 코드 변경만 있는 경우, 라이브러리나 패키지만 단독으로 릴리스된 경우는 제외합니다.",
+      "오픈 소스 앱에서는 코드 100줄 이상을 바꾼 변경을 1, 10~99줄을 바꾼 변경을 0.5로 셉니다. 한 주는 최대 20까지 셉니다. 비공개 소스 앱은 1년에 한 번의 업데이트뿐이면 C를 넘을 수 없습니다. 서비스가 끝났거나 아무것도 출시하지 않은 앱은 F입니다. 아직 다 세지 못한 앱은 이전 등급을 유지합니다.",
   },
   gradePreview: {
+    activity: {
+      fromChangeLog:
+        "draw.io는 각 릴리스를 코드 변경 한 건으로 공개하므로 변경 기록의 개선 사항을 셉니다.",
+      shipsVsCode:
+        "이 앱은 Microsoft의 오픈 소스 편집기 VS Code를 제공하므로 그 프로젝트의 작업을 셉니다.",
+      fromNotes:
+        "ONLYOFFICE는 코드를 묶어서 공개하므로 릴리스 노트의 개선 사항을 셉니다.",
+      pullRequests:
+        "같은 기간에 병합된 풀 리퀘스트: {{merged}}건. 열린 요청: {{opened}}건.",
+      newApp:
+        "이 앱은 나온 지 26주가 안 되어, 시작 이후의 모든 온전한 주를 셉니다.",
+      fixMonths: "수정만 있었던 달: {{months}}개월.",
+      open: "센 변경: {{changes}}건. 변경이 있었던 주: {{weeks}}주 중 {{busy}}주.",
+      closed:
+        "2025년 12월부터 2026년 11월까지 발표된 개선: {{count}}건. 개선이 있었던 달: {{months}}개월.",
+      closedAtLeast:
+        "2025년 12월부터 2026년 11월까지 발표된 개선: 최소 {{count}}건. 개선이 있었던 달: 최소 {{months}}개월.",
+      fixOnly: "2025년 12월부터 2026년 11월까지 수정 사항만 나왔습니다.",
+      ended: "{{date}}에 서비스를 종료했습니다.",
+      nothing: "2025년 12월부터 2026년 11월까지 아무것도 나오지 않았습니다.",
+      kept: "최근 작업 집계를 마치지 못해 이전 등급을 유지합니다.",
+      uncounted: "아직 {{app}}의 최근 작업을 집계하지 않았습니다.",
+    },
+    monthlyChanges: "월별 발표된 개선 수, {{from}}~{{to}}.",
+    weekOf: "{{date}} 주: 변경 {{count}}건",
+    inMonth: "{{date}}: 개선 {{count}}건",
+    unread: "{{date}}: 확인하지 않음",
+    weeklyChanges: "주별로 센 변경 수, {{from}}~{{to}}.",
     can: "{{app}}가 할 수 있는 것",
-    releases: "{{app}}에는 {{summary}}가 있었습니다",
-    noReleases: "{{app}}의 공개 릴리스 기록을 찾지 못했습니다.",
-    tooFewMonths: "{{app}}의 릴리스 기록에서 모든 달을 확인하지 못했습니다.",
-    noVersions: "{{app}}의 날짜가 있는 릴리스 노트를 찾지 못했습니다.",
-    noMonth: "{{app}}에는 아직 확인할 수 있는 한 달 분량의 릴리스가 없습니다.",
-    fewUpdates:
-      "{{app}}는 새 앱이며, 최소 2주 간격으로 이뤄진 업데이트 2건을 확인하지 못했습니다.",
-    changes: "매월 공개 코드에 대한 변경 사항({{period}}, 자동 변경 포함). ",
-    scale: "모든 선 차트에 동일한 척도를 사용합니다. ",
-    line: "등급에는 영향을 주지 않습니다.",
-    oneLine: "이 선은 등급에 영향을 주지 않습니다.",
-    month: "이 수치에는 공개 코드에 대한 자동 변경이 포함됩니다. ",
     half: "부분 지원 또는 모드는 절반으로 계산합니다.",
     share:
       "등급을 매기려면 직접 확인한 보고가 3건 필요합니다. 10건 미만은 표본이 작습니다. 의견이 엇갈리는 보고는 절반으로 계산합니다.",
@@ -4933,54 +4928,10 @@ const koKR = {
     feedbackShare: "보고 {{total}}건 ({{pct}}% 긍정)",
     feedbackOneReport: "보고 1건",
     feedbackNoReports: "아직 공개 보고 없음",
-    commercialActive:
-      "오래된 상용 제품으로, 여전히 정기적으로 업데이트되고 있습니다.",
     borderlineRange:
       "이 등급은 경계선상에 있습니다. 한 라운드를 제외하면 점수는 {{low}}에서 {{high}} 사이입니다.",
     partlyTested:
       "지금까지 등급이 매겨진 영역 {{total}}개 중 {{done}}개를 테스트했습니다.",
-    commercialMacOS:
-      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. {{app}}은 macOS의 일부이며, Apple이 {{date}}에 업데이트했습니다.",
-    commercialTinyPNG:
-      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. TinyPNG가 {{date}}에 WordPress 플러그인을 3.9.1로 업데이트했습니다.",
-    commercialAutoCAD:
-      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. Autodesk가 {{date}}에 AutoCAD 2027을 출시했고 이후 2027.1을 발표했습니다.",
-    commercialSkydive:
-      "Skydive는 Mac용 ChatGPT의 모드입니다. 이 등급은 새 데스크톱 앱이 {{chatgptDate}}에 출시된 ChatGPT를 기준으로 합니다. OpenAI는 {{skydiveDate}}에 Skydive를 추가했습니다.",
-    gradeNoteArc:
-      "Arc는 {{period}} 매달 릴리스를 내놓았습니다. {{date}}에 서비스를 종료했습니다.",
-    gradeNoteSvgEdit:
-      "SVG-Edit의 릴리스 목록에는 {{period}}에 릴리스가 없습니다. 이후 7.5.0 버전이 {{date}}에 출시되었습니다.",
-    partialOneUnknown:
-      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 1개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
-    partialOtherUnknown:
-      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 나머지 {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
-    partialManyUnknown:
-      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
-    releasesEveryLast:
-      "{{app}}은 최근 {{counted}}개월 동안 매달 공개 릴리스가 있었습니다.",
-    releasesOfLast:
-      "{{app}}은 최근 {{counted}}개월 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    releasesPhotoshopNote:
-      "Adobe는 27.11을 9월 릴리스라고 부르지만, 실제로는 {{date}}에 출시되었습니다.",
-    releasesOfOneFull:
-      "{{app}}은 온전한 1개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    releasesOfShortFull:
-      "{{app}}은 온전한 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    releasesAllFull:
-      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 모두에 공개 릴리스가 있었습니다.",
-    releasesOfItsFull:
-      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
-    newSinceOnlyMonth:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달은 1개월뿐이며 그 기간에 공개 업데이트가 있었습니다.",
-    newSinceBothMonths:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 2개월 모두에 공개 업데이트가 있었습니다.",
-    newSinceAllMonths:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 모두에 공개 업데이트가 있었습니다.",
-    newSinceSomeMonths:
-      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 중 {{released}}개월에 공개 업데이트가 있었습니다.",
-    periodRange: "{{start}}~{{end}}",
-    periodBetween: "{{start}}와 {{end}} 사이",
     theGood: "좋은 점",
     theBad: "아쉬운 점",
   },
@@ -5085,7 +5036,7 @@ const koKR = {
     handoff: "두 Mac 앱 비교",
     existing:
       "PhotoCraft에서 저장한 26개 파일 모두 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했습니다. 패턴과 색조/채도 보정에서는 여전히 색상이 달라질 수 있었습니다.",
-    breakdown: "PhotoCraft는 Photoshop과 얼마나 일치했나요?",
+    breakdown: "PSD 파일 {{total}}개의 색상 차이",
     uncounted:
       "이 결과에는 32-bit 이미지나 대지(아트보드)가 포함되지 않습니다.",
     identical: "동일",

@@ -586,20 +586,12 @@
       "t": "받아쓰기를 중지한 시점부터 텍스트가 보이는 순간까지의 시간"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "3db39b0f8b11",
-      "t": "Handy는 녹음을 중지한 후 0.4초 미만에 최종 텍스트를 표시했습니다. Wispr Flow는 짧은 문장에서 약 0.5초가 걸렸고, 더 긴 구간마다 1초 미만이 걸렸습니다. 속도 등급은 길이가 다른 세 개의 녹음에서 단축 키를 놓은 뒤 완성된 텍스트가 나올 때까지 기다린 시간만을 다룹니다. 세 번의 정원 테스트 모두에서 OpenWhispr는 “overlooking the water” 대신 “overlooking theoking the water”로 적었습니다. Handy와 Hex, Wispr Flow는 각각 아홉 번씩 시도한 모두에서 단어를 올바르게 알아들었습니다. OpenWhispr는 아홉 번 중 네 번만 그렇게 했습니다."
+      "h": "a16b4c725c98",
+      "t": "녹음을 멈춘 뒤 최종 텍스트가 가장 빨리 나타난 것은 Handy였고, Wispr Flow가 바로 뒤를 이었습니다. 이 속도 등급은 단축키에서 손을 뗀 뒤 완성된 텍스트가 나올 때까지의 대기 시간만 다룹니다. 세 번의 garden 테스트 모두에서 OpenWhispr는 “overlooking the water” 대신 “overlooking theoking the water”라고 적었습니다. Handy, Hex, Wispr Flow는 매번 단어를 정확히 인식했습니다. OpenWhispr는 그렇지 못했습니다."
     },
     "cmp:wispr-flow:trial.method": {
       "h": "2f7d6b75c00a",
       "t": "같은 합성 영어 녹음 세 개를 한 대의 Mac에서 48 kHz로 가상 마이크를 통해 재생했습니다. Handy 0.10.3과 Hex 3.9.1은 Parakeet Unified English를 사용했습니다. OpenWhispr 1.12.8은 정리를 끈 상태의 Ribbon 1을 사용했습니다. 중지 키를 놓은 시점에 시계를 시작했고, 빈 텍스트 입력 필드에 최종 텍스트가 처음 표시된 화면 프레임에서 멈췄습니다. 바로 앞 프레임도 확인했습니다. Handy와 Hex, OpenWhispr는 각각 한 번씩 먼저였습니다. Wispr Flow 1.6.1959는 나중에 같은 M4 Mac mini에서 같은 녹음으로 테스트했습니다. Mac은 내내 온라인 상태였습니다. 단어를 확인할 때는 구두점, 대소문자, 띄어쓰기, 숫자로 쓰인 숫자는 무시했습니다. 각 녹음마다 세 번의 시간 중 중간값을 사용했습니다. 녹음 길이는 2.822초, 64.364초, 66.365초였습니다. 녹음 시간은 포함하지 않았습니다."
-    },
-    "alt:wispr-flow:app:handy.rev.clip.alt": {
-      "h": "a6b921b4cb43",
-      "t": "Handy의 Parakeet Unified English 0.6B 모델을 사용하는 별도 Mac 데모에서 합성 녹음이 빈 TextEdit 문서에 Field notes sync check. 3 bench notes ready for Friday review를 붙여 넣은 뒤 다시 비워집니다"
-    },
-    "alt:wispr-flow:app:handy.rev.clip.caption": {
-      "h": "d9620068a635",
-      "t": "별도 Mac 데모에서 Handy는 Parakeet Unified English 0.6B를 사용해 녹음을 TextEdit으로 전사했습니다."
     }
   }
 }

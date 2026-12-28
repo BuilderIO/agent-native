@@ -132,42 +132,6 @@
       "h": "c29f586e7bb6",
       "t": "FigCraft 可让您离线设计，并且无需账号就能**将屏幕关联成可点击的原型**。"
     },
-    "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "2ee0c68984a5",
-      "t": "FigCraft 开发者视图中的咖啡应用界面，右侧面板显示选中按钮的尺寸、位置、圆角半径、颜色和 CSS"
-    },
-    "alt:figma:app:figcraft.slides[1].alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft 中的扁平风格海报，名为 First light，紫色山丘后方升起一轮黄色太阳。指针将太阳向上拖到天空中，再将它拖回山丘后方。"
-    },
-    "alt:figma:app:figcraft.slides[1].clip.alt": {
-      "h": "f2b03ef2bd4c",
-      "t": "FigCraft 中的扁平风格海报，名为 First light，紫色山丘后方升起一轮黄色太阳。指针将太阳向上拖到天空中，再将它拖回山丘后方。"
-    },
-    "alt:figma:app:figcraft.slides[2].alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形随圆角半径变化，在直角和圆角之间切换。"
-    },
-    "alt:figma:app:figcraft.slides[2].clip.alt": {
-      "h": "7a6a036a9def",
-      "t": "FigCraft 中的矩形随圆角半径变化，在直角和圆角之间切换。"
-    },
-    "alt:figma:app:figcraft.slides[3].alt": {
-      "h": "1f91248d3356",
-      "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
-    },
-    "alt:figma:app:figcraft.slides[4].alt": {
-      "h": "1c5d1d3f30e4",
-      "t": "FigCraft 中并排放着一张海报、一本节目册封面和一张票券，三者都展示了葛饰北斋的富士山版画。海报处于选中状态，左侧显示页面和图层，右侧显示尺寸和颜色。"
-    },
-    "alt:figma:app:figcraft.slides[5].alt": {
-      "h": "f7759dc703ff",
-      "t": "在 FigCraft 画布上拖动一张虚构的 Mountain Weather 卡片。"
-    },
-    "alt:figma:app:figcraft.slides[5].clip.alt": {
-      "h": "f7759dc703ff",
-      "t": "在 FigCraft 画布上拖动一张虚构的 Mountain Weather 卡片。"
-    },
     "alt:figma:app:figcraft.rev.intro": {
       "h": "de576b33c7a3",
       "t": "**个人项目可以保存在您的电脑上。**共享组件需要服务器，但 Get 安装的版本无法连接到该服务器。"
@@ -185,8 +149,8 @@
       "t": "**试试新布局，同时保留旧布局。**你可以在同一个文件中为早期版本命名并保留它们。"
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "327d7fa3558d",
-      "t": "**在一处更改按钮颜色。** 四个关联副本全部更新了新颜色。"
+      "h": "c8e9544df599",
+      "t": "**更改主按钮的颜色，关联的副本会同步更新。**"
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "c142b766058b",
@@ -533,8 +497,8 @@
       "t": "适合想要开源设计服务器和原型工具的团队"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三项任务都很快。** 复制几百个形状，OpenPencil 用了大约十二秒；粘贴大型图稿时停顿最久的是 Agent-Native Design（我们的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 用了大约一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",
@@ -561,8 +525,8 @@
       "t": "**如果你独自设计，可以试用 FigCraft 进行离线原型开发。** 如果要快速编辑本地 Figma 文件，可以使用 OpenPencil，但需知道复杂设计可能发生变化。\n\n**如果你想从文字描述开始，且不需要将 Figma 文件返回，可以选择 Agent-Native Design 创建交互式网页。**\n\n**如果你的团队需要协作编辑**，共享组件库，依赖插件，或者每天都要交换可编辑文件，请继续使用 Figma。"
     },
     "cmp:figma:method": {
-      "h": "5ecbfd81977f",
-      "t": "您在此处安装的 FigCraft 版本缺少桌面助手和连接自有 AI 账户的选项。这两项均未得分。\n\n格式限制方面，我们使用了各厂商的文档。功能依据每个项目的文档，以及在我们说明之处的实测。在 FigCraft 0.20.0 网页版中，我们检查了 Share、资源库、Publish 和 Agent 控件。在 Mac 版 FigCraft 0.21.0 中，我们还收窄了一个导入的 Figma 画框。里面的内容折行了，但画框裁掉了第三行。我们还在公开网页应用 (0.21.0) 中检查了资源库发布，并在 Agent-Native 中重复了实验性 .fig 导出。其他 FigCraft 功能来自其文档。OpenPencil 的功能评级依据其文档和 Agent-Native 版本的设置。Agent-Native 安装的是 FigCraft 网页版。仅独立桌面应用具备的功能不得分。Agent-Native Design 方面，我们阅读了文档和代码，包括可复用组件的测试。我们尚未试用其设计工具。“功能”得分是应用覆盖列表的比例，部分支持计为半分。\n\n我们用每款编辑器试用了相同的 21 份 Figma 设计。文件检查使用桌面版 OpenPencil 0.18.0 和浏览器中的 FigCraft 0.20.0。\n\nGet 安装的是 OpenPencil 网页应用。我们取回的 20 份副本来自其 Mac 应用。有一份设计在 Linux 桌面应用中超时，我们将这次重试排除在计数之外。FigCraft 返回了 19 份副本，导入两份设计时崩溃。Figma 无需修复即可打开全部 39 份返回副本。每一份中，我们修改的标题都与输入内容完全一致，位置正确且仍可编辑。\n\n除该处修改外，我们在 Figma 中检查的画面与原稿一致的情况，OpenPencil 副本为 20 份中的 19 份，FigCraft 副本为 19 份中的 5 份。我们只能判断 20 份 OpenPencil 副本中 11 份、19 份 FigCraft 副本中 6 份的设计在另一编辑器中的首次外观。这些首次画面中每一份都存在差异。有一份设计中，OpenPencil 将两张图片画成灰色方块，并遗漏了 Figma 标志。只要某份设计在任一步骤失败，我们就只计一次。由此 FigCraft 得到 18 个明确结果，OpenPencil 得到 12 个，包括两次崩溃和一次超时。我们排除了三份 FigCraft 副本和九份 OpenPencil 副本，它们在 Figma 中看起来正确，但我们无法核查其首次画面。这可能使评级看起来更差。Agent-Native Design 在 Linux 上打开了全部 21 份设计，标题文字完好，因此其单独评级仅涵盖打开文件。我们没有检查外观，也没有将副本送回 Figma。Figma 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们用 Safari 并运行 Figma 字体助手，在 Figma 中检查了原稿和返回副本。我们使用 Safari 是因为在当前设置下无法完成桌面端登录。有两份设计中，我们用于编辑的 Mac 与用于检查的 Mac 上 Avenir 和 Avenir Next 的版本不同。\n\n开发活跃度是从首次发布以来有公开发布的完整自然月所占比例，最多统计最近 12 个月。发布历史不足六个完整月份的应用，还需要在首次发布之后至少有两次公开更新，且间隔至少两周。FigCraft 首次发布于 2026 年 10 月，因此其评级只涵盖一个完整月份。\n\n每款应用的用户反馈来源都列在其报告旁边。评级为正面报告所占比例，混合报告计为半张，一款应用需要 3 份报告才能获得评级。我们没有找到 Agent-Native Design 的公开评论。在 GitHub 上报告的问题永远不计入评级。"
+      "h": "6149cfd2d6fe",
+      "t": "您在此处安装的 FigCraft 版本缺少桌面助手和连接自有 AI 账户的选项。这两项均未得分。\n\n格式限制方面，我们使用了各厂商的文档。功能依据每个项目的文档，以及在我们说明之处的实测。在 FigCraft 0.20.0 网页版中，我们检查了 Share、资源库、Publish 和 Agent 控件。在 Mac 版 FigCraft 0.21.0 中，我们还收窄了一个导入的 Figma 画框。里面的内容折行了，但画框裁掉了第三行。我们还在公开网页应用 (0.21.0) 中检查了资源库发布，并在 Agent-Native 中重复了实验性 .fig 导出。其他 FigCraft 功能来自其文档。OpenPencil 的功能评级依据其文档和 Agent-Native 版本的设置。Agent-Native 安装的是 FigCraft 网页版。仅独立桌面应用具备的功能不得分。Agent-Native Design 方面，我们阅读了文档和代码，包括可复用组件的测试。我们尚未试用其设计工具。“功能”得分是应用覆盖列表的比例，部分支持计为半分。\n\n我们用每款编辑器试用了相同的 21 份 Figma 设计。文件检查使用桌面版 OpenPencil 0.18.0 和浏览器中的 FigCraft 0.20.0。\n\nGet 安装的是 OpenPencil 网页应用。我们取回的 20 份副本来自其 Mac 应用。有一份设计在 Linux 桌面应用中超时，我们将这次重试排除在计数之外。FigCraft 返回了 19 份副本，导入两份设计时崩溃。Figma 无需修复即可打开全部 39 份返回副本。每一份中，我们修改的标题都与输入内容完全一致，位置正确且仍可编辑。\n\n除该处修改外，我们在 Figma 中检查的画面与原稿一致的情况，OpenPencil 副本为 20 份中的 19 份，FigCraft 副本为 19 份中的 5 份。我们只能判断 20 份 OpenPencil 副本中 11 份、19 份 FigCraft 副本中 6 份的设计在另一编辑器中的首次外观。这些首次画面中每一份都存在差异。有一份设计中，OpenPencil 将两张图片画成灰色方块，并遗漏了 Figma 标志。只要某份设计在任一步骤失败，我们就只计一次。由此 FigCraft 得到 18 个明确结果，OpenPencil 得到 12 个，包括两次崩溃和一次超时。我们排除了三份 FigCraft 副本和九份 OpenPencil 副本，它们在 Figma 中看起来正确，但我们无法核查其首次画面。这可能使评级看起来更差。Agent-Native Design 在 Linux 上打开了全部 21 份设计，标题文字完好，因此其单独评级仅涵盖打开文件。我们没有检查外观，也没有将副本送回 Figma。Figma 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们用 Safari 并运行 Figma 字体助手，在 Figma 中检查了原稿和返回副本。我们使用 Safari 是因为在当前设置下无法完成桌面端登录。有两份设计中，我们用于编辑的 Mac 与用于检查的 Mac 上 Avenir 和 Avenir Next 的版本不同。\n\n每款应用的用户反馈来源都列在其报告旁边。评级为正面报告所占比例，混合报告计为半张，一款应用需要 3 份报告才能获得评级。我们没有找到 Agent-Native Design 的公开评论。在 GitHub 上报告的问题永远不计入评级。"
     },
     "cmp:figma:row:open-figma.note": {
       "h": "76623a4e97cd",
@@ -697,8 +661,8 @@
       "t": "Open Source Design 论坛，2026"
     },
     "cmp:figma:trial.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三项任务都很快。** 复制几百个形状，OpenPencil 用了大约十二秒；粘贴大型图稿时停顿最久的是 Agent-Native Design（我们的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 用了大约一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
     },
     "cmp:figma:trial.method": {
       "h": "b14d6696cb19",
@@ -769,8 +733,8 @@
       "t": "为什么这次比较没有包含 Penpot？"
     },
     "cmp:figma:qa[5][1]": {
-      "h": "18b7a2691249",
-      "t": "Penpot 是适合团队使用的优秀开源选择，也支持原型。**它不能直接打开 Figma 文件。**您必须先在 Figma 中用插件转换每个文件。我们选择的是能直接处理原始 Figma 文件的应用。"
+      "h": "ddc708f4ea0b",
+      "t": "Penpot 是适合团队使用的优秀开源选择，也支持原型。**它不能直接打开 Figma 文件。**您必须先在 Figma 中用插件转换每个文件。我们打开了 Penpot 的示例转换文件。组件和文本图层都在，但部分换行显得很奇怪。我们没有在 Figma 中运行导出插件。"
     },
     "cmp:figma:qa[5][2]": {
       "h": "a9723ba16b1a",
@@ -791,10 +755,6 @@
     "alt:figma:app:openpencil.slides[3].alt": {
       "h": "541823f5d23f",
       "t": "在 OpenPencil 中打开 IT-Wallet 设计稿，选中标题下方的文字，该应用会警告有 5 种字体不可用或已被替换"
-    },
-    "alt:figma:app:figcraft.slides[3].clip.alt": {
-      "h": "1f91248d3356",
-      "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
       "h": "48e74ea314de",
@@ -847,6 +807,14 @@
     "cmp:figma:speed[FigCraft]": {
       "h": "1256d1b10d2d",
       "t": "FigCraft 的评分针对查看与 Figma 相同的文件，不包括编辑。OpenPencil 和 Agent-Native Design 按编辑表现评分。"
+    },
+    "alt:figma:app:figcraft.slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "在 FigCraft 中，随着页面变窄，六张旅行卡片换行排列为更少的列。"
+    },
+    "alt:figma:app:figcraft.slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "在 FigCraft 中，随着页面变窄，六张旅行卡片换行排列为更少的列。"
     }
   }
 }

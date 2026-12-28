@@ -93,8 +93,8 @@
       "t": "QCAD Community 中開啟的 Garden House 平面圖，圖層清單中選定玻璃圖層"
     },
     "rev:qcad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "rev:qcad:method[0][0]": {
       "h": "4ad508650dcd",
@@ -493,8 +493,8 @@
       "t": "AutoCAD for Mac 中的辦公室平面圖，有多排辦公桌、選取中的綠色椅子，以及重複圖形的工具面板"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面和產生 PDF 較快。** 移動圖面，AutoCAD 花了約十秒，QCAD Community 約七秒半。QCAD 開啟圖面和產生 PDF 也最慢。"
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD 移動大型圖面最快，而 CADCraft 開啟圖面與產生 PDF 較快。** QCAD Community 開啟圖面和產生 PDF 花費最長。"
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -555,10 +555,6 @@
     "rev:qcad:method[15][0]": {
       "h": "87882379c172",
       "t": "引用中提到 QCAD 的使用者沒有說明自己使用哪個版本。最後更新於 2026 年 12 月。"
-    },
-    "rev:qcad:quickTake": {
-      "h": "28bd5e6627ee",
-      "t": "需要按精確比例列印在單張紙上的圖紙，請選擇 **QCAD Community**。"
     }
   }
 }

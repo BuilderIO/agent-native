@@ -1005,8 +1005,8 @@
       "t": "Graphviz Online과 Mermaid Live Editor에서 세 차례에 걸쳐 네 가지 작업을 수행한 시간의 중앙값 · Linux · 2026년 12월 27일"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "8580074bf5a5",
-      "t": "**Mermaid Live Editor는 레이블 변경이나 다이어그램 전체를 교체하는 붙여넣기 직후에 큰 흐름도를 거의 즉시 다시 그렸습니다.** Graphviz Online은 어느 변경이든 표시하는 데 몇 초가 걸렸습니다.\n\nMermaid는 차트를 더 빨리 열기도 했습니다. 둘 다 약 3분의 1초 만에 PNG로 저장했습니다."
+      "h": "aa1d0188f272",
+      "t": "**레이블을 바꾸거나 다이어그램 전체를 교체하는 붙여넣기를 한 뒤, Mermaid Live Editor는 큰 플로차트를 Graphviz Online보다 훨씬 빨리 다시 그렸습니다.** Mermaid는 차트를 여는 속도도 더 빨랐습니다. PNG 저장은 두 앱이 거의 같았습니다."
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",

@@ -49,8 +49,8 @@
       "t": "Helio es una aplicación gratuita para escribir melodías y acordes en una misma cuadrícula de notas. Para grabar voces o guitarra y mezclar, necesitas otra aplicación."
     },
     "rev:helio:v.intro": {
-      "h": "2b4ed74a8a5a",
-      "t": "Detecta una nota equivocada antes de oírla. **Helio** resalta tu escala elegida tras la melodía y el bajo."
+      "h": "0a58d7d991d0",
+      "t": "**Helio** coloca melodías, acordes y bajos en una sola cuadrícula para que puedas componer las partes juntas. Necesitarás otra aplicación para grabar voces o guitarras."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -85,8 +85,8 @@
       "t": "Cuatro partes de distintos colores en el editor de notas de Helio, con A Dorian y A Ionian indicadas en la parte superior"
     },
     "rev:helio:perf": {
-      "h": "58834fe0eea1",
-      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
+      "h": "ac18dc5b229c",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar al mover cada nota y al guardar el audio. Las canciones más pequeñas quizá se sientan más rápidas, pero no medimos ninguna.\n\nEstos resultados se aplican a la web de openDAW. Get instala otra edición."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -377,8 +377,8 @@
       "t": "Ableton y Live son marcas registradas de Ableton AG, que no tiene relación con esta guía."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar: mover todas las notas llevó unos siete segundos y guardar el audio, unos dieciséis. Las canciones más pequeñas pueden sentirse más rápidas, pero no cronometramos ninguna.\n\nEstos resultados corresponden a la web de openDAW. Get instala una edición distinta."
+      "h": "ac18dc5b229c",
+      "t": "**Helio y Ableton Live se mantuvieron rápidos con una canción muy densa.** openDAW nos hizo esperar al mover cada nota y al guardar el audio. Las canciones más pequeñas quizá se sientan más rápidas, pero no medimos ninguna.\n\nEstos resultados se aplican a la web de openDAW. Get instala otra edición."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Helio 3.18 para Mac con su melodía de demostración integrada mostrando secciones A Dorian y A Ionian donde cambiar la armadura A Dorian a A Phrygian cambia las filas resaltadas con las notas sin moverse, y luego volver restaura A Dorian"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "Prueba otro final en **Helio** en Mac y vuelve a una versión guardada. Graba la voz en otro lugar."
     }
   }
 }

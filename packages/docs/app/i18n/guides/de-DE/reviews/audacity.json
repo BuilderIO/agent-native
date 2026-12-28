@@ -49,8 +49,8 @@
       "t": "Audacity eignet sich für alle, die Sprache aufnehmen und nachbearbeiten möchten, ohne weiter dafür zu bezahlen. Behalten Sie Audition, wenn Sie Dateien stapelweise verarbeiten oder Sessions austauschen."
     },
     "rev:audacity:v.intro": {
-      "h": "e0816f413663",
-      "t": "Eine Interviewpause gibt **Audacity** eine Probe vom Lüftergeräusch, um es in der ganzen Aufnahme zu reduzieren."
+      "h": "a70cdf3303e2",
+      "t": "**Audacity** lässt dich Interviews kostenlos bearbeiten und Hintergrundgeräusche bereinigen. Audition spart Zeit, wenn du dieselben Effekte auf einen ganzen Ordner anwenden musst."
     },
     "rev:audacity:v.good[0]": {
       "h": "90dc46e799c5",
@@ -85,8 +85,8 @@
       "t": "Eine vertonte Episode in Audacity 4, mit einer farbigen Spur jeweils für Erzähler, Titelmusik, Hintergrundmusik und Schlussmusik"
     },
     "rev:audacity:perf": {
-      "h": "cdf73527ec31",
-      "t": "**Audition und Audacity lassen dich weniger warten, wenn eine lange Aufnahme zum Export bereit ist.** Das Begrenzen und Speichern einer halbstündigen Aufnahme dauerte in beiden nur wenige Sekunden, verglichen mit knapp einer Minute in SoundCraft, einer Pause, die du bei jedem erneuten Export spürst.\n\nDas Öffnen einer langen Aufnahme und das Mischen eines Dutzends kurzer Spuren waren in allen dreien schnell genug, um die Entscheidung nicht zu beeinflussen. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
+      "h": "69b385ed53ee",
+      "t": "**Audition und Audacity lassen Sie deutlich weniger warten als SoundCraft, wenn eine lange Aufnahme exportbereit ist**, eine Pause, die Sie jedes Mal spüren, wenn Sie einen Export wiederholen.\n\nDas Öffnen einer langen Aufnahme und das Mischen von einem Dutzend kurzer Spuren ging bei allen dreien schnell genug, dass dies nicht entscheidend ist. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
     },
     "rev:audacity:method[0][0]": {
       "h": "e5e4098b2a26",
@@ -401,8 +401,8 @@
       "t": "Kevin MacLeod"
     },
     "orig:audition:perf.summary": {
-      "h": "66a9a48f2774",
-      "t": "**Audition und Audacity lassen Sie weniger warten, wenn eine lange Aufnahme zum Export bereit ist.** Die Spitzen in einer halbstündigen Aufnahme zu begrenzen und sie zu speichern dauerte bei beiden etwa sieben Sekunden, bei SoundCraft etwa 49 Sekunden. Diese Wartezeit fällt bei jedem erneuten Export an.\n\nEine lange Aufnahme zu öffnen und ein Dutzend kurzer Spuren zu mischen dauerte bei allen drei Apps nur wenige Sekunden. Das gibt also keinen Ausschlag. Das sind die einzigen Aufgaben, die wir gemessen haben."
+      "h": "69b385ed53ee",
+      "t": "**Audition und Audacity lassen Sie deutlich weniger warten als SoundCraft, wenn eine lange Aufnahme exportbereit ist**, eine Pause, die Sie jedes Mal spüren, wenn Sie einen Export wiederholen.\n\nDas Öffnen einer langen Aufnahme und das Mischen von einem Dutzend kurzer Spuren ging bei allen dreien schnell genug, dass dies nicht entscheidend ist. Andere Bearbeitungsaufgaben und Effekte wurden nicht gemessen."
     },
     "orig:audition:perf.scope": {
       "h": "171f83ad8584",
@@ -515,10 +515,6 @@
     "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
       "h": "465045299b29",
       "t": "Volume-Envelope"
-    },
-    "rev:audacity:quickTake": {
-      "h": "188fc95826e8",
-      "t": "Wähle **Audacity** zum Schneiden von Interviews. Audition hilft, wenn du dieselben Effekte auf einen ganzen Ordner anwendest."
     }
   }
 }

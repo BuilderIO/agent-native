@@ -53,8 +53,8 @@
       "t": "Excalidraw est un tableau blanc gratuit au style dessiné à la main qui transforme un petit organigramme en cases que vous pouvez déplacer. Miro propose le vote et un minuteur pour les ateliers dans ses forfaits payants."
     },
     "rev:excalidraw:v.intro": {
-      "h": "cea6daf9f5a2",
-      "t": "Un coéquipier peut-il modifier le PNG que vous avez envoyé ? Dans **Excalidraw**, cela dépend de l’incorporation de la scène."
+      "h": "5a5944724d27",
+      "t": "**Excalidraw** convient bien pour esquisser des idées en équipe. Pour un atelier avec des votes et des minuteurs, vous aurez besoin d’un autre outil à ses côtés."
     },
     "rev:excalidraw:v.good[0]": {
       "h": "555a465df623",
@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "Excalidraw a rouvert un tableau bondé presque instantanément depuis le navigateur. Miro l’a chargé par internet en un peu plus de trois secondes. Les plus petits tableaux peuvent sembler beaucoup plus proches."
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "Le canevas Excalidraw avec les encadrés Draft, Review et Publish où glisser l’encadré Review vers le bas étire les deux flèches liées pour qu’elles restent attachées, puis Undo ramène Review et les deux flèches à leur place de départ"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "L’application web Excalidraw avec un diagramme Draft, Review et Publish où la boîte Save to s’ouvre en affichant les options Save to disk, Shareable link et Excalidraw+, puis Escape ferme la boîte et revient au diagramme"
@@ -579,10 +575,6 @@
     "rev:excalidraw:method[3][0]": {
       "h": "a5a1bd46d56b",
       "t": "Nous avons exporté le même dessin en PNG et en SVG avec Embed scene activé puis désactivé dans l’application web auto-hébergée. Nous avons lancé Chromium sous Linux séparément pour chaque fichier et l’avons déposé sur un canevas vide. Nous n’avons pas utilisé File > Open. Seul le test Mermaid compte pour la note de Compatibilité."
-    },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "Choisissez **Excalidraw** pour des croquis partagés rapides. Les ateliers gratuits ont besoin d’un autre moyen pour voter et garder le temps."
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",

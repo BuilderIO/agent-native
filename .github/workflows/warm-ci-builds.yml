@@ -1,0 +1,42 @@
+name: Warm CI workspace builds
+
+# A cache written by a PR is private to that PR. Refresh the shared copy
+# after its inputs merge, without making test lanes wait for a producer.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "packages/*/src/**"
+      - "packages/*/package.json"
+      - "packages/actions/**"
+      - "packages/pinpoint/**"
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - ".pnpmfile.cjs"
+      - "scripts/prebuild-workspace-packages.ts"
+      - "scripts/ci-tsup-cache.ts"
+      - ".github/actions/setup-pnpm/**"
+      - ".github/workflows/warm-ci-builds.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: warm-ci-builds
+  cancel-in-progress: true
+
+jobs:
+  warm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup-pnpm
+        with:
+          ci-bundles: "publish"
+          restore-dist-cache: "true"

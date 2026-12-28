@@ -141,8 +141,8 @@
       "t": "**O Zen oferece um importador do Arc.** O Zen diz que importa os espaços, as abas fixadas, as pastas e os nomes das abas do Arc. Segundo o Zen, você pode usar logins diferentes em cada espaço e abrir um link sobre a página que está lendo."
     },
     "alt:arc:app:zen.bad": {
-      "h": "62a7bc83ef78",
-      "t": "**Suas extensões do Chrome ficam para trás.** O Zen usa complementos do Firefox e não tem aplicativo para celular. Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix."
+      "h": "dda4e5af842e",
+      "t": "**Suas extensões do Chrome ficam para trás.** O Zen usa complementos do Firefox e não tem aplicativo para celular."
     },
     "alt:arc:app:zen.slides[0].alt": {
       "h": "15ca3e86dae9",
@@ -157,8 +157,8 @@
       "t": "**Confira suas guias fixadas antes de remover o Arc.** O Zen para Mac se ofereceu para importá-las. Não conseguimos testar a transferência com espaços reais do Arc."
     },
     "alt:arc:app:zen.rev.good[1]": {
-      "h": "bb8abaa49c42",
-      "t": "**Os links continuam indo para o lugar certo.** No Zen 1.28b em um Mac, clicar em um link correspondente em uma página nos levou ao espaço escolhido. Abrir o mesmo link a partir de outro aplicativo o colocou lá em segundo plano."
+      "h": "51823858f33c",
+      "t": "**Envie links para o espaço certo.** Clique em um link correspondente no Zen para trocar de espaço. Um link de outro aplicativo abre no espaço atribuído em segundo plano."
     },
     "alt:arc:app:zen.rev.good[2]": {
       "h": "f18999c6c27e",
@@ -173,8 +173,8 @@
       "t": "**Suas extensões do Chrome ficam para trás.** Muitas têm uma versão para Firefox, mas nem todas. Uma pessoa que migrou e continuou usando o Zen diz que às vezes as extensões são piores."
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "cc092ca14b0e",
-      "t": "**Não testamos a Netflix no Zen.** Um vídeo de teste protegido foi reproduzido no 1.28b em um Mac. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
+      "h": "2af3a84e8fff",
+      "t": "**Teste seu serviço de streaming antes de mudar.** O Zen reproduziu vídeo protegido em um Mac, mas não testamos a Netflix."
     },
     "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
@@ -449,12 +449,12 @@
       "t": "da criadora do Arc, para importar espaços e senhas"
     },
     "orig:arc:perf.summary": {
-      "h": "80b89a621d60",
-      "t": "**O Zen terminou todas as três tarefas à frente do Chrome e do Brave.** A maior diferença foi ao desenhar miniaturas."
+      "h": "84afbc615f21",
+      "t": "**O Zen desenhou miniaturas mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas locais exigentes no macOS. O Zen também abriu um manual longo e ordenou uma tabela grande mais rapidamente."
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Três tarefas, três rodadas cada em um Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Três páginas exigentes armazenadas em um Mac mini, três rodadas cada. Essas notas não medem a rapidez com que os sites carregam."
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -505,8 +505,8 @@
       "t": "Brave: grupos de abas."
     },
     "cmp:arc:row:peek-at-a-link-without-leaving-the-page.note": {
-      "h": "936e242f632f",
-      "t": "Zen: o recurso se chama Glance. No Brave, não vimos nenhuma prévia ao passar o cursor, no menu do botão direito nem com Shift-clique, mas o Brave pode abrir um link ao lado da página na visualização dividida. Não testamos Option-clique nem clique com o botão do meio."
+      "h": "27b7e281df52",
+      "t": "O Zen chama sua prévia de link de Glance. No Brave, você pode abrir um link ao lado da página atual na visualização dividida."
     },
     "cmp:arc:row:chrome-extensions.note": {
       "h": "bd31459968d5",
@@ -533,8 +533,8 @@
       "t": "Zen: também são chamados de Boosts. Brave: com uma extensão."
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "85b5d3b5660e",
-      "t": "Um vídeo de teste protegido foi reproduzido no Zen 1.28b e no Brave 1.101.68 em um Mac. No Brave foi preciso ativar o Widevine antes. Não testamos a Netflix. O Zen disse que vídeo protegido não funcionava no 1.27.1b. Não foi possível testar o Arc: uma instalação nova do Arc 1.178.2 em um Mac mostrou só uma mensagem de despedida, sem como fazer login."
+      "h": "7643e4f49e05",
+      "t": "O Zen e o Brave reproduziram vídeo protegido em um Mac. No Brave, ative o Widevine primeiro. Não testamos a Netflix. O Arc não permite mais fazer login."
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
       "h": "486d4bfa5dbb",
@@ -577,8 +577,8 @@
       "t": "**Parece o Arc.**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "b9e7e0fb0d2b",
-      "t": "**Rapidez e sites com a aparência certa.** O Zen usa o mecanismo do Firefox, e alguns sites funcionam pior nele."
+      "h": "ef7c5cd8b8bb",
+      "t": "**Alto uso de memória e lentidão.** Um dono de M1 Max achou o Zen lento. Outro disse que ele funcionou bem em um computador mais antigo."
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "80b89a621d60",
-      "t": "**O Zen terminou todas as três tarefas à frente do Chrome e do Brave.** A maior diferença foi ao desenhar miniaturas."
+      "h": "84afbc615f21",
+      "t": "**O Zen desenhou miniaturas mais rápido do que o Chrome e o Brave.** Essa foi a maior diferença em três páginas locais exigentes no macOS. O Zen também abriu um manual longo e ordenou uma tabela grande mais rapidamente."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",
@@ -805,12 +805,12 @@
       "t": "Mastodon, 2026"
     },
     "alt:arc:app:zen.slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+      "h": "075fedb677a3",
+      "t": "Rolando o guia de Yellowstone do National Park Service no Zen Browser."
     },
     "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+      "h": "075fedb677a3",
+      "t": "Rolando o guia de Yellowstone do National Park Service no Zen Browser."
     },
     "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",

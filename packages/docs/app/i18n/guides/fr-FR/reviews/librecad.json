@@ -93,8 +93,8 @@
       "t": "Une maison à trois chambres avec des pièces étiquetées et un abri pour voiture dans LibreCAD, avec le vitrage mis en évidence dans l’Arborescence des calques"
     },
     "rev:librecad:perf": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l’a ouvert et en a fait un PDF plus vite.** Le déplacement a pris environ dix secondes dans AutoCAD et environ sept et demie dans QCAD Community. QCAD a aussi été le plus long à l’ouvrir et à créer le PDF."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l'a ouvert et a créé le PDF plus tôt.** QCAD Community a été le plus long à l'ouvrir et à créer le PDF."
     },
     "rev:librecad:method[0][0]": {
       "h": "c0df9bff1966",
@@ -509,8 +509,8 @@
       "t": "Un plan d’étage de bureau dans AutoCAD pour Mac, avec des rangées de bureaux, des chaises vertes sélectionnées et une palette de formes répétées"
     },
     "orig:autocad:perf.summary": {
-      "h": "6cc5cd87fc01",
-      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l’a ouvert et en a fait un PDF plus vite.** Le déplacement a pris environ dix secondes dans AutoCAD et environ sept et demie dans QCAD Community. QCAD a aussi été le plus long à l’ouvrir et à créer le PDF."
+      "h": "a1a14ee23898",
+      "t": "**LibreCAD a déplacé un grand dessin le plus vite, tandis que CADCraft l'a ouvert et a créé le PDF plus tôt.** QCAD Community a été le plus long à l'ouvrir et à créer le PDF."
     },
     "orig:autocad:perf.scope": {
       "h": "b7be81ae8909",
@@ -579,10 +579,6 @@
     "rev:librecad:story:zoom-to-detail.clip.alt": {
       "h": "308c89b95d4c",
       "t": "Plan d’étage LibreCAD d’un studio fictif. Window Zoom encadre l’îlot de cuisine et affiche sa cote 2410, puis Auto Zoom ramène au plan complet."
-    },
-    "rev:librecad:quickTake": {
-      "h": "b2b5c59e8081",
-      "t": "Utilisez **LibreCAD** pour une seule feuille dessinée à l’échelle. Gardez AutoCAD si le client a besoin d’un DWG en retour."
     }
   }
 }

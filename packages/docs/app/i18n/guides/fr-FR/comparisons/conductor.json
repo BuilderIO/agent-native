@@ -125,8 +125,8 @@
       "t": "Conductor sur la confidentialité"
     },
     "alt:conductor:app:t3.intro": {
-      "h": "8e9214fda7b6",
-      "t": "T3 Code est une application open source qui rassemble vos agents de codage dans une seule fenêtre et **vous permet de continuer depuis votre téléphone**. Agent-Native Desktop, que nous développons, est basé sur lui."
+      "h": "860d5b8bdc81",
+      "t": "T3 Code est une application open source qui rassemble vos agents de codage dans une seule fenêtre et **vous permet de continuer depuis votre téléphone**."
     },
     "alt:conductor:app:t3.slides[0].alt": {
       "h": "428370c913cd",
@@ -417,8 +417,8 @@
       "t": "**Passez à T3 Code** si vous utilisez Windows ou Linux, si vous avez un téléphone Android ou si vous avez besoin de plusieurs dépôts dans une tâche.\n\n**Passez à Emdash** si vous souhaitez continuer à travailler presque comme dans Conductor. Chaque tâche dispose de sa propre copie du projet, avec les modifications et la pull request dans une seule fenêtre. C’est gratuit sur Mac, Windows et Linux.\n\n**Restez sur Conductor** si vous souhaitez que les agents tournent dans le cloud sans avoir à gérer un serveur, ou si son parcours de la tâche à la pull request fusionnée vous convient déjà."
     },
     "cmp:conductor:method": {
-      "h": "f7df63bd473a",
-      "t": "Conductor obtient un demi-point pour les tâches cloud, qui requièrent au moins un plan Pro.\n\nVersions pour la comparaison de fonctionnalités. Conductor 0.107.2, T3 Code 0.1.17 (Beta) et Emdash v1.2.24, décembre 2026. Les fonctionnalités et les prix viennent des pages propres de chaque produit, lues le 24 décembre 2026.\n\nScore de fonctionnalités. Un point pour une prise en charge complète, un demi-point pour une prise en charge partielle, aucun pour une fonction absente, sur 13 lignes. Conductor obtient 11, T3 Code 12 et Emdash 9,5. Emdash perd des points parce qu’il n’a ni application pour téléphone ni discussion partagée, qu’il ne conserve qu’un dépôt par projet, et qu’il a besoin d’une machine distante à vous pour continuer à travailler lorsque votre ordinateur portable est fermé.\n\nCompatibilité. T3 Code 0.1.18 et Emdash 1.2.26 ont chacun enregistré notre modification dans 10 des 10 projets npm publiés. Dans l’éditeur Files de chaque application, nous avons ajouté le mot « Example » et une espace au début de chaque description dans package.json. Nous avons comparé les 74 fichiers octet par octet. Seules les 10 descriptions ont changé. Ce test séparé couvre l’enregistrement de modifications sans agent d’IA. Nous n’avons pas rouvert les projets dans Conductor.\n\nAvis utilisateurs. La plupart des rapports sur Conductor et T3 Code viennent de Hacker News. Sans Hacker News, il ne resterait que 5 des 55 rapports de Conductor, trop peu pour une note. Les éloges et les critiques de Conductor étaient presque également répartis. Un rapport positif vaut un point et un rapport mitigé un demi-point. La liste publique des problèmes de T3 Code ne recueille que des problèmes, alors elle ne compte pas. Une note d’avis requiert 3 rapports de première main.\n\nDéveloppement. Le nombre de mois avec une sortie publique datée, sur les 12 derniers mois complets, ou chaque mois complet depuis la première sortie si cette période est plus courte. Conductor a eu des sorties dans 12 mois sur 12. T3 Code a sorti une version dans chacun des huit mois complets d’avril à novembre 2026. Emdash a eu une sortie stable pour bureau dans chacun des 12 mois de décembre 2025 à novembre 2026.\n\nCaptures. Toutes les captures de Conductor et de T3 Code sont celles de leurs éditeurs, et certaines montrent des projets inventés. Nous avons pris nous-mêmes les deux captures d’Emdash sur un Mac. La boutique qui y figure est inventée, et nous avons fait les modifications à la main, sans agent. Nous avons utilisé un compte Conductor gratuit pour le test de vitesse. Nous avons aussi essayé d’importer une conversation Codex inachevée de Conductor vers T3 Code. Pour la comparaison de fonctionnalités, nous avons utilisé la documentation et les rapports utilisateurs de T3 Code, ainsi que la documentation et le code d’Emdash.\n\nClaude a rédigé ce guide, GPT l’a modifié, et Gemini ainsi que des modèles Muse ont aidé à trier les avis utilisateurs. Conductor fait maintenant partie de Meta, qui produit aussi Muse, et Anthropic, OpenAI et Google ont chacun leurs propres applications pour exécuter des agents de codage."
+      "h": "2698466da1ec",
+      "t": "Conductor obtient un demi-point pour les tâches cloud, qui requièrent au moins un plan Pro.\n\nVersions pour la comparaison de fonctionnalités. Conductor 0.107.2, T3 Code 0.1.17 (Beta) et Emdash v1.2.24, décembre 2026. Les fonctionnalités et les prix viennent des pages propres de chaque produit, lues le 24 décembre 2026.\n\nScore de fonctionnalités. Un point pour une prise en charge complète, un demi-point pour une prise en charge partielle, aucun pour une fonction absente, sur 13 lignes. Conductor obtient 11, T3 Code 12 et Emdash 9,5. Emdash perd des points parce qu’il n’a ni application pour téléphone ni discussion partagée, qu’il ne conserve qu’un dépôt par projet, et qu’il a besoin d’une machine distante à vous pour continuer à travailler lorsque votre ordinateur portable est fermé.\n\nCompatibilité. T3 Code 0.1.18 et Emdash 1.2.26 ont chacun enregistré notre modification dans 10 des 10 projets npm publiés. Dans l’éditeur Files de chaque application, nous avons ajouté le mot « Example » et une espace au début de chaque description dans package.json. Nous avons comparé les 74 fichiers octet par octet. Seules les 10 descriptions ont changé. Ce test séparé couvre l’enregistrement de modifications sans agent d’IA. Nous n’avons pas rouvert les projets dans Conductor.\n\nAvis utilisateurs. La plupart des rapports sur Conductor et T3 Code viennent de Hacker News. Sans Hacker News, il ne resterait que 5 des 55 rapports de Conductor, trop peu pour une note. Les éloges et les critiques de Conductor étaient presque également répartis. Un rapport positif vaut un point et un rapport mitigé un demi-point. La liste publique des problèmes de T3 Code ne recueille que des problèmes, alors elle ne compte pas. Une note d’avis requiert 3 rapports de première main.\n\nCaptures. Toutes les captures de Conductor et de T3 Code sont celles de leurs éditeurs, et certaines montrent des projets inventés. Nous avons pris nous-mêmes les deux captures d’Emdash sur un Mac. La boutique qui y figure est inventée, et nous avons fait les modifications à la main, sans agent. Nous avons utilisé un compte Conductor gratuit pour le test de vitesse. Nous avons aussi essayé d’importer une conversation Codex inachevée de Conductor vers T3 Code. Pour la comparaison de fonctionnalités, nous avons utilisé la documentation et les rapports utilisateurs de T3 Code, ainsi que la documentation et le code d’Emdash.\n\nClaude a rédigé ce guide, GPT l’a modifié, et Gemini ainsi que des modèles Muse ont aidé à trier les avis utilisateurs. Conductor fait maintenant partie de Meta, qui produit aussi Muse, et Anthropic, OpenAI et Google ont chacun leurs propres applications pour exécuter des agents de codage."
     },
     "cmp:conductor:row:separate-copies.note": {
       "h": "121170ce0e3d",
@@ -657,8 +657,8 @@
       "t": "Flux de travail Conductor"
     },
     "orig:conductor:perf.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code a affiché un très gros fichier dans son terminal plus de dix fois plus vite que Conductor.** Conductor a rouvert un projet le plus tôt. Conductor et T3 Code en ont cloné un en moins de la moitié du temps d’Emdash."
+      "h": "afa27303984d",
+      "t": "**T3 Code a affiché un très gros fichier dans son terminal bien plus vite que Conductor.** Conductor a rouvert un projet le plus vite. Conductor et T3 Code en ont cloné un bien plus vite qu'Emdash."
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -681,8 +681,8 @@
       "t": "Temps médian de trois séries par tâche · Mac · 28 décembre 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "9c32db92a2ad",
-      "t": "**T3 Code a affiché un très gros fichier dans son terminal plus de dix fois plus vite que Conductor.** Conductor a rouvert un projet le plus tôt. Conductor et T3 Code en ont cloné un en moins de la moitié du temps d’Emdash."
+      "h": "afa27303984d",
+      "t": "**T3 Code a affiché un très gros fichier dans son terminal bien plus vite que Conductor.** Conductor a rouvert un projet le plus vite. Conductor et T3 Code en ont cloné un bien plus vite qu'Emdash."
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",

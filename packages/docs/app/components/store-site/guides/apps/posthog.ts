@@ -7,8 +7,6 @@ export const posthog: AppGuide = {
   id: "posthog",
   name: "PostHog",
   path: "/apps/reviews/posthog/",
-  quickTake:
-    "Estimate **PostHog** Cloud costs using the share of events tied to known users. Anonymous events cost less.",
   title: "PostHog review: Can it replace Amplitude?",
   description:
     "PostHog helps engineers trace a drop in signups from a chart to a recorded visit and assign an error to a teammate.",

@@ -753,8 +753,8 @@
       "t": "Ein Deck mit 465 Folien bearbeiten"
     },
     "cmp:pitch:add[0].summary": {
-      "h": "02af0c6fac37",
-      "t": "**Mit 465 Folien war DeckCraft bei allem außer dem Öffnen des Decks schneller als Pitch.** Alle Folien zu duplizieren dauerte bei DeckCraft 0.4 Sekunden und bei Pitch 2.2. Das Rückgängigmachen dauerte 0.3 Sekunden und 2.2."
+      "h": "1e4678f4572c",
+      "t": "**Bei einer sehr langen Präsentation war DeckCraft schneller als Pitch bei allem außer beim Öffnen.**"
     },
     "cmp:pitch:add[0].method": {
       "h": "b0c9eefa0ea8",

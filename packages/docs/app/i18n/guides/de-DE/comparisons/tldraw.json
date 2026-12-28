@@ -373,8 +373,8 @@
       "t": "Alternativen zu tldraw im Vergleich"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw und Excalidraw fühlten sich beide augenblicklich an**, sie erledigten jede Aufgabe in einem Drittel einer Sekunde oder weniger, obwohl Excalidraws schnelleres Undo es eine Note voraus brachte. AFFiNE lag auf demselben Board spürbar dahinter und brauchte mehrere Sekunden pro Bearbeitung."
+      "h": "db75a80f961a",
+      "t": "**tldraw und Excalidraw fühlten sich bei jeder Aufgabe sofort an**, wobei Excalidraw mit dem schnelleren Rückgängigmachen um eine Note vorne lag. AFFiNE lag auf derselben Tafel deutlich zurück."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -597,8 +597,8 @@
       "t": "Median aus drei Durchgängen · 26. Dezember 2026"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw und Excalidraw fühlten sich beide augenblicklich an**, sie erledigten jede Aufgabe in einem Drittel einer Sekunde oder weniger, obwohl Excalidraws schnelleres Undo es eine Note voraus brachte. AFFiNE lag auf demselben Board spürbar dahinter und brauchte mehrere Sekunden pro Bearbeitung."
+      "h": "db75a80f961a",
+      "t": "**tldraw und Excalidraw fühlten sich bei jeder Aufgabe sofort an**, wobei Excalidraw mit dem schnelleren Rückgängigmachen um eine Note vorne lag. AFFiNE lag auf derselben Tafel deutlich zurück."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

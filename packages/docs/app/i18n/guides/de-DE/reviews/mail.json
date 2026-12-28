@@ -409,8 +409,8 @@
       "t": "Das Formular “New Split Inbox” in Agent-Native Mail, mit “Studio reviews” als Tabname und “Studio review” als Betreff-Filter"
     },
     "rev:mail:perf": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail zeigte den Posteingang etwa eine halbe Sekunde früher.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink in etwa zwei Sekunden."
+      "h": "70ad8eec836b",
+      "t": "**Gmail hat den Posteingang früher angezeigt.** Beide Apps öffneten eine lange Unterhaltung über einen Direktlink etwa gleich schnell."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
@@ -423,10 +423,6 @@
     "rev:mail:story:keyboard-triage.clip.alt": {
       "h": "40b6883c2cf5",
       "t": "Posteingang von Agent-Native Mail mit einem fiktiven Konto, in dem die Taste j per Tastatur nach unten durch den Posteingang bewegt, die Taste h das Menü Remind me mit hervorgehobener nächster Woche öffnet und Escape das Menü zurück zum Posteingang schließt"
-    },
-    "rev:mail:quickTake": {
-      "h": "d49155e367fa",
-      "t": "Versuche **Agent-Native Mail** für Kurzbefehle über alle Postfächer hinweg. Diese Alpha-Version braucht eine Internetverbindung."
     }
   }
 }

@@ -33,6 +33,18 @@ function find(root: ParentNode, selector: string) {
   return element;
 }
 
+it("opens Immich with its photo grid and keeps the sharing demo in its story", () => {
+  const review = reviewFor("immich");
+  assert(review);
+  expect(appClip(review)).toBeUndefined();
+  const page = show(review);
+  expect(
+    page.querySelector('header img[src*="/apps/immich.webp"]'),
+  ).not.toBeNull();
+  expect(page.querySelector("header video")).toBeNull();
+  expect(page.querySelector("#share-an-album video")).not.toBeNull();
+});
+
 it("shows the PhotoCraft paint demo in the brush strokes story", () => {
   const review = reviews.find((item) => item.id === "photocraft");
   assert(review);
@@ -48,18 +60,8 @@ it.each(reviews)(
     const page = show(review);
     const gallery = find(page, "#interface");
     expect(page.querySelector('img[src*="photocraft-brush"]')).toBeNull();
-    for (const example of page.querySelectorAll("[data-mod-example]")) {
-      const poster = find(example, "img").getAttribute("src");
-      expect(find(example, "a").getAttribute("href")).toContain(
-        example.getAttribute("data-mod-example"),
-      );
-      expect(example.querySelector("video")).not.toBeNull();
-      expect(
-        [...page.querySelectorAll("#mods img")].map((img) =>
-          img.getAttribute("src"),
-        ),
-      ).not.toContain(poster);
-    }
+    // oracle-change: A single mod should never precede the feature comparison.
+    expect(page.querySelector("[data-mod-example]")).toBeNull();
     const rendered = [
       ...gallery.querySelectorAll("button[aria-label], img[alt]"),
     ].map((el) => el.getAttribute("aria-label") ?? el.getAttribute("alt"));
@@ -128,17 +130,18 @@ it.each(reviews)(
   },
 );
 
-it("pairs FigCraft with Figma and keeps four distinct gallery previews", () => {
+it("opens FigCraft with responsive cards and keeps the Figma tab", () => {
   const review = reviewFor("figcraft");
   assert(review);
   const page = show(review);
   const header = find(page, "header");
   expect(header.querySelectorAll("button[aria-pressed]")).toHaveLength(2);
   expect(header.querySelector('[aria-hidden="false"] img')).toBeTruthy();
-  const previews = find(page, "#interface").querySelectorAll(
-    "button[aria-pressed]",
+  // oracle-change: The responsive layout replaces the coffee mockups.
+  expect(header.innerHTML).toContain("figcraft-cards-clip");
+  expect(page.innerHTML).not.toMatch(
+    /figcraft-(developer|prototype-play|radius|prototype-link|component-before|component-after|button-css|order-button)/,
   );
-  expect(previews.length).toBe(4);
 });
 
 it("keeps both header tabs for PhotoCraft’s matched poster pictures", () => {
@@ -155,7 +158,7 @@ it("keeps both header tabs for PhotoCraft’s matched poster pictures", () => {
 it("puts a workflow’s text before its pictures, in two columns", () => {
   const review = reviewFor("figcraft");
   assert(review);
-  const story = find(show(review), "#developer-handoff > div");
+  const story = find(show(review), "#back-in-figma > div");
   expect(story.className).toContain("lg:grid-cols-");
   const text = [...story.children].at(0);
   const pictures = [...story.children].at(1);

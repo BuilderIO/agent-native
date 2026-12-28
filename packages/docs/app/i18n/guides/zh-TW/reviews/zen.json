@@ -97,8 +97,8 @@
       "t": "Zen 中兩個頁面並排，一個有整個地球的照片，另一個有月球上方的地球，分頁在左側邊欄"
     },
     "rev:zen:perf": {
-      "h": "80b89a621d60",
-      "t": "**Zen 在三項工作中都比 Chrome 和 Brave 先完成。** 最大的差距在於繪製縮圖。"
+      "h": "84afbc615f21",
+      "t": "**Zen 繪製縮圖的速度比 Chrome 和 Brave 更快。**這是 macOS 上三個高負載本機頁面中最大的差距。Zen 開啟長篇手冊和排序大型表格的速度也更快。"
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -253,12 +253,12 @@
       "t": "可以播放 Netflix 嗎？"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "5e444a0d535e",
-      "t": "**一部受保護的測試影片在 Mac 上的 Zen 1.28b 中可以播放。** 我們沒有試用 Netflix 本身。"
+      "h": "14adc444c6c9",
+      "t": "**切換前請先確認 Netflix。** 我們可以在 Zen 中播放受保護影片，但沒有測試 Netflix 本身。"
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "59f11ced9bf9",
-      "t": "兩部使用 Widevine（Netflix 採用的版權保護技術）的公開影片在 Mac 上的 1.28b 中播放成功。其中一部可以向後跳五分鐘，另一部以 1080p 播放。Zen 曾表示 1.27.1b 無法播放受保護影片。"
+      "h": "5e31e582e702",
+      "t": "兩部範例影片均使用 Widevine（與 Netflix 相同的版權保護技術）。其中一部以 1080p 播放。"
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -281,8 +281,8 @@
       "t": "您能選取網址的一部分，並選擇相符的連結要在哪些空間開啟。"
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
-      "h": "338d97a472c9",
-      "t": "在 Mac 上的 Zen 1.28b 中，點選頁面上符合條件的連結會切換至所選的工作區。從 Zen 外部開啟同一個連結時，會在該工作區的背景新增一個分頁。不符合條件的外部連結則會在獨立的小視窗中開啟。"
+      "h": "38fc6c50e765",
+      "t": "在 Zen 中點選符合條件的連結即可切換工作區。從其他應用程式開啟的連結會在指派的工作區背景中開啟。不符合條件的外部連結則會在獨立的小視窗中開啟。"
     },
     "rev:zen:story:links-in-the-right-space.credit[0]": {
       "h": "c707ee4ecc24",
@@ -381,8 +381,8 @@
       "t": "**它安排日常工作的方式。**"
     },
     "rev:zen:rep:fb[0].miss": {
-      "h": "e8604d542931",
-      "t": "**速度快，也有充足的記憶體可用。**有人表示 Zen 有時會吃光記憶體。另一位使用者覺得它太慢，於是換回舊的瀏覽器。"
+      "h": "abf9fb45d7a7",
+      "t": "**高記憶體用量與速度變慢。**有人表示 Zen 有時會吃光記憶體。另一人則因為覺得 Zen 很慢而換了回去。"
     },
     "rev:zen:rep:fb[0].q[0].text": {
       "h": "f215e80968e7",
@@ -465,16 +465,16 @@
       "t": "Zen 將這項功能稱為 Glance。"
     },
     "rev:zen:note:links-that-open-in-the-right-space": {
-      "h": "1e5f562df561",
-      "t": "在 Mac 上的 Zen 1.28b 中，點選符合條件的連結會切換至所選的工作區。"
+      "h": "7246746a3214",
+      "t": "點選符合規則的連結，Zen 就會切換至你所選的工作區。"
     },
     "rev:zen:note:change-how-a-site-looks": {
       "h": "858a8781abd2",
       "t": "Zen 也將這項功能稱為 Boosts。"
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "621b4bb10576",
-      "t": "一部受保護的測試影片在 Mac 上的 Zen 1.28b 中可以播放。我們沒有試用 Netflix 本身。Zen 曾表示 1.27.1b 無法播放受保護影片。"
+      "h": "5c7ccbbdf3d9",
+      "t": "切換前請先試用你的串流服務。 Zen 可以在 Mac 上播放受保護影片，但我們沒有測試 Netflix。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "bdddf723d1f4",
@@ -505,8 +505,8 @@
       "t": "**Zen 繪製一頁縮圖的速度比 Chrome 和 Brave 快了三倍以上**。它也最先完成長篇手冊和大型表格的測試。儘管評級不同，Chrome 和 Brave 在這三項測試中的表現都很接近。"
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "三項工作，每項在一台 Mac mini 上測試三輪。"
+      "h": "566b0b4dc2e0",
+      "t": "儲存在一台 Mac mini 上的三個高負載頁面，各測三輪。這些評級不衡量網站的載入速度。"
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -625,20 +625,12 @@
       "t": "NASA/Bill Anders"
     },
     "rev:zen:slides[1].alt": {
-      "h": "b1180a643652",
-      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
+      "h": "075fedb677a3",
+      "t": "在 Zen Browser 中捲動瀏覽 National Park Service 的黃石指南。"
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "b1180a643652",
-      "t": "Zen 向下捲動一篇關於行道樹的文章，來到溫度圖表，然後再向上捲回頂端。"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
-      "h": "202d26596fd1",
-      "t": "Mac 版 Zen Browser 1.27.1b 裡有在本地 loopback 上提供的虛構本地 Studio schedule 和 Session notes 範例頁面，右擊 notes 標籤並選擇 Add Split View 會在原生 Zen 分割檢視中左顯 Session notes、右顯 Studio schedule，然後關閉 notes 窗格並重新開啟 notes 標籤即恢復單頁"
-    },
-    "rev:zen:quickTake": {
-      "h": "c0bbb160bf00",
-      "t": "想讓每個專案都有獨立空間，可以選 **Zen**。分頁固定在側邊，不能移到上方。"
+      "h": "075fedb677a3",
+      "t": "在 Zen Browser 中捲動瀏覽 National Park Service 的黃石指南。"
     }
   }
 }

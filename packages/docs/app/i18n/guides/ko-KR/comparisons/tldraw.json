@@ -373,8 +373,8 @@
       "t": "tldraw 대안 비교"
     },
     "orig:tldraw:perf.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw와 Excalidraw 모두 즉각적으로 느껴졌으며** 모든 작업을 1/3초 이하에 마쳤지만, Excalidraw의 빠른 실행 취소 덕분에 등급이 한 단계 앞섰습니다. AFFiNE는 같은 보드에서 눈에 띄게 뒤처졌고 편집당 몇 초가 걸렸습니다."
+      "h": "db75a80f961a",
+      "t": "**tldraw와 Excalidraw는 모든 작업에서 즉각적으로 느껴졌습니다.** Excalidraw는 실행 취소가 더 빨라서 한 등급 높게 평가되었습니다. 같은 보드에서 AFFiNE은 눈에 띄게 뒤처졌습니다."
     },
     "orig:tldraw:perf.scope": {
       "h": "d647cce2abdc",
@@ -597,8 +597,8 @@
       "t": "3회 라운드 중앙값 · 2026년 12월 26일"
     },
     "cmp:tldraw:trial.summary": {
-      "h": "e82f50511ed2",
-      "t": "**tldraw와 Excalidraw 모두 즉각적으로 느껴졌으며** 모든 작업을 1/3초 이하에 마쳤지만, Excalidraw의 빠른 실행 취소 덕분에 등급이 한 단계 앞섰습니다. AFFiNE는 같은 보드에서 눈에 띄게 뒤처졌고 편집당 몇 초가 걸렸습니다."
+      "h": "db75a80f961a",
+      "t": "**tldraw와 Excalidraw는 모든 작업에서 즉각적으로 느껴졌습니다.** Excalidraw는 실행 취소가 더 빨라서 한 등급 높게 평가되었습니다. 같은 보드에서 AFFiNE은 눈에 띄게 뒤처졌습니다."
     },
     "cmp:tldraw:trial.method": {
       "h": "3db64b5809f0",

@@ -369,12 +369,12 @@
       "t": "StackEditの速度グレードはMacでZettlrと比較したものです。このテストにTyporaは含まれていませんでした。"
     },
     "rev:stackedit:perf": {
-      "h": "97222351252a",
-      "t": "**Zettlr は 3 回の編集すべてをそれぞれ 0.5 秒未満で終えました。** 最も大きな違いは、5,881 か所で単語を置換したときに出ました。StackEdit はテキストと書式付きプレビューを更新するのにほぼ 3 秒必要でした。変更を取り消すのにさらに 2 秒かかりました。"
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr は 3 つの編集をほぼ同時に完了しました。** 最も大きな差は、単語を何千回も置換するときに出ました。StackEdit は、テキストと横の書式付きプレビューを更新し、変更を取り消すのにはるかに長くかかりました。"
     },
     "rev:stackedit:perfText.summary": {
-      "h": "97222351252a",
-      "t": "**Zettlr は 3 回の編集すべてをそれぞれ 0.5 秒未満で終えました。** 最も大きな違いは、5,881 か所で単語を置換したときに出ました。StackEdit はテキストと書式付きプレビューを更新するのにほぼ 3 秒必要でした。変更を取り消すのにさらに 2 秒かかりました。"
+      "h": "3eb6b84cc3a5",
+      "t": "**Zettlr は 3 つの編集をほぼ同時に完了しました。** 最も大きな差は、単語を何千回も置換するときに出ました。StackEdit は、テキストと横の書式付きプレビューを更新し、変更を取り消すのにはるかに長くかかりました。"
     },
     "rev:stackedit:perfText.scope": {
       "h": "431cf2d0bd13",
@@ -491,22 +491,6 @@
     "rev:stackedit:story:math-in-stackedit.clip.alt": {
       "h": "bd0e52efa895",
       "t": "Markdown ペインに v = lambda f のディスプレイ数式ブロックを入力するとライブプレビューに KaTeX 数式がレンダリングされる StackEdit の分割エディターで、ブロックを削除するとシードノートに戻ります"
-    },
-    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
-      "h": "77e3134a00a4",
-      "t": "左に架空の Seedling care Markdown ノート、右にそのプレビューがある StackEdit の分割表示で、Mermaid フローチャートブロックを入力すると Seed、Sprout、Repot の図がプレビューにライブレンダリングされ、ブロックを取り除くと元のノートに戻ります"
-    },
-    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
-      "h": "aa379462c2d8",
-      "t": "架空の Autumn trip notes Markdown ノートを表示する StackEdit 分割エディターで、Import and Export を開くとパネルで Export as Markdown がハイライトされ、パネルを閉じると分割エディターに戻ります"
-    },
-    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
-      "h": "358e406c31ae",
-      "t": "サインアウトした StackEdit ウェブエディターで架空の Autumn trip notes Markdown ノートを表示し、サイドメニューから Synchronize を開くと Dropbox、GitHub、GitLab、Google Drive のアカウントリンクが一覧表示され、閉じるとノートに戻ります"
-    },
-    "rev:stackedit:quickTake": {
-      "h": "22cd3e633b13",
-      "t": "短いMarkdown下書きには**StackEdit**を選び、ファイルの横にある画像はインポート時に残されることを覚えておいてください。"
     }
   }
 }

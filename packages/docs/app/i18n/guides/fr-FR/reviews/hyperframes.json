@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, sous Linux"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
+      "h": "eeaa957b11b3",
+      "t": "**Sur Mac, HyperFrames a rendu ces vidéos bien plus vite que l'édition web d'EffectCraft.**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**Sur Mac, HyperFrames a effectué le rendu de ces vidéos environ deux à cinq fois plus vite que la version web d’EffectCraft.** Il a mis de 5,5 à 19 secondes, et EffectCraft de 16 à 92."
+      "h": "eeaa957b11b3",
+      "t": "**Sur Mac, HyperFrames a rendu ces vidéos bien plus vite que l'édition web d'EffectCraft.**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",
@@ -421,12 +421,8 @@
       "t": "Notre méthode de chronométrage et chaque essai"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "L’aperçu HyperFrames Studio d’une carte de titre Autumn show où cliquer le titre ouvre ses paramètres Inspector, modifier les mots en Winter show et la taille de 58px à 76px met à jour l’aperçu en direct, puis restaurer Autumn show à 58px désélectionne le titre"
-    },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "Utilisez **HyperFrames** pour des vidéos générées à partir de données. Gardez After Effects pour le fond vert."
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio montre le titre passer de Autumn show à Winter show dans l’aperçu, puis revenir en arrière."
     }
   }
 }

@@ -1,4 +1,4 @@
-import { braveScroll, clipSlide, zenScroll } from "../clips";
+import { braveSlide, clipSlide, zenScroll } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress, works } from "../works";
 
@@ -142,7 +142,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           width: 1440,
           height: 900,
         },
-        clipSlide(braveScroll),
+        braveSlide,
         {
           src: "/store-preview/guides/google-chrome/brave-shields-options.webp",
           alt: "Brave with Shields advanced options open over the local Larkhollow Journal page, showing controls for trackers and ads, HTTPS upgrades, scripts, fingerprinting and third-party cookies",
@@ -235,7 +235,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
       intro:
         "**Zen organizes tabs by project in a sidebar**, but you’ll need Firefox versions of your Chrome extensions.",
       good: "**Each project gets its own set of tabs.** You can put up to four pages in one window or peek at a link without losing your place.",
-      bad: "**Zen needs Firefox add-ons instead of Chrome extensions, and has no phone app.** A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix.",
+      bad: "**Zen needs Firefox add-ons instead of Chrome extensions, and has no phone app.**",
       slides: [
         {
           src: "/store-preview/apps/zen.webp",
@@ -255,7 +255,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
           "**You can check a link without losing your place.** Glance opens it over the page you’re on. Close it, or keep it as a tab. Up to four pages can also sit side by side.",
         ],
         bad: [
-          "**We haven’t tried Netflix itself in Zen.** A protected test video played in 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
+          "**Try your streaming service before switching.** Zen played protected video on a Mac, but we didn’t check Netflix.",
           "**There’s no Zen phone app.** You can use Firefox on your phone with the same Mozilla account.",
           "**Interactive sites looked wrong in Zen for one person, and Zen sometimes uses up memory for another.**",
         ],

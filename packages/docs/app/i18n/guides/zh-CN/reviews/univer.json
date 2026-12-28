@@ -57,8 +57,8 @@
       "t": "Univer Sheets 可在你自己的 Web 应用中嵌入免费电子表格，支持公式、排序、筛选、批注和颜色规则。Excel 文件、图表和实时编辑是付费功能，价格从每月 $99 起。"
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "客户可以在 **Univer Sheets** 中免费修改报价单。提供 Excel 下载功能则要额外付费。"
+      "h": "72287ed53945",
+      "t": "**Univer Sheets** 让你能在网站上免费嵌入交互式电子表格。Excel 下载和图表功能需要额外付费。"
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -413,8 +413,8 @@
       "t": "Microsoft Excel 中打开的 Microsoft Project Planner 模板"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft 和 LibreOffice Calc 在三秒内完成了工作簿排序。**Excel 则用了将近十秒。\n\n修改费率或筛选列表时，Calc 也最先完成。保存工作簿和刷新数据透视表时，Excel 速度最快。"
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets 打开大型工作簿的速度远快于 Excel**，LibreOffice Calc 和 GridCraft 则远远落后。\n\nExcel 和 GridCraft 几乎同时粘贴了大型表格，而 Calc 和 GenOffice Sheets 用时更长。保存最快的是 Excel，GenOffice Sheets 紧随其后。\n\n**较早的测试（12 月 22 日）：** Calc 重新计算和筛选工作簿最快。Calc 和 GridCraft 的 Mac 应用排序速度远快于 Excel。这些结果不计入等级。"
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -568,17 +568,9 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets 虚构的 Regional sales 表中，Region 筛选下拉菜单清除选择并仅勾选 West，点击 Confirm 后只剩下三笔 West 订单，然后 Select All 和 Confirm 恢复全部九笔订单"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "本地回环的虚构 Northwind Furniture 报价页面中运行 Univer Sheets 0.6.6，把 Oak side chair 数量从 4 改为 5 会把表格旁的实时总价更新为 $3,360、定金更新为 $1,008，然后撤销恢复 $3,140"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "本地回环中的 Univer Sheets 1.6.3 里选定了一张虚构的 Regional sales 表，右击 Quick pivot 项会打开带推断出的 Region、Month 和 Sales 字段的免费插件侧边栏，Update pivot 写出总计为 Grand Total 3,767 的汇总表，然后撤销回到原表"
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "想在网站里嵌入电子表格，可以选 **Univer Sheets**。如果客户需要图表，记得把付费套餐计入预算。"
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets 中的 Quick pivot 按地区和月份对销售额进行分组。"
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

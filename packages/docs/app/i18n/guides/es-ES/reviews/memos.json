@@ -85,8 +85,8 @@
       "t": "**Elija un servidor de confianza.** Quien lo gestione puede leer incluso las notas marcadas como privadas, y si lo administra usted tendrá que encargarse de las actualizaciones y las copias de seguridad."
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**Apple Notes abrió una nota muy larga casi al instante. AFFiNE tardó unos 18 segundos.** Memos la abrió en menos de un segundo y fue la más rápida al pegarla y guardarla. El mismo pegado y guardado tardó varios minutos en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. Las notas más cortas pueden sentirse mucho más parecidas."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes con #coast y #packing seleccionadas y dos notas coincidentes, «Viernes junto al mar» y «Picnic del sábado»"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**Apple Notes abrió una nota de unas 176,000 palabras en 0.14 segundos.** Memos tardó 0.79 segundos y AFFiNE, 18.3. Memos fue el más rápido al pegar el texto, con 0.40 segundos antes de Guardar, frente a 1.17 segundos en Apple Notes y 4 minutos 51 segundos en AFFiNE. Encontrar una palabra tardó 0.13 segundos en Memos con la búsqueda de Chrome, 0.19 en Apple Notes y 1.86 en AFFiNE. Con notas más breves, las diferencias pueden ser mucho menores."
+      "h": "dde0ce7e3ebd",
+      "t": "**Apple Notes abrió una nota muy larga casi al instante, muy por delante de AFFiNE.** Memos también la abrió rápido y fue el más veloz al pegarla y guardarla, algo que tardó mucho más en AFFiNE. Apple Notes y Memos también encontraron una palabra más rápido. En notas más cortas, la diferencia puede parecer mucho menor."
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -544,21 +544,13 @@
       "h": "d4b805380569",
       "t": "El feed completo de la línea de tiempo de Memos con una barra lateral de etiquetas donde hacer clic en #garden filtra el feed hasta la única nota de lista de verificación Balcony garden, y luego hacer clic en #garden de nuevo restaura todas las notas"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "El feed de Memos muestra tres notas ficticias donde escribir notebook en la búsqueda filtra hasta las dos notas coincidentes con notebook resaltado, y luego quitar el filtro restaura las tres notas"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "Memos 26.11.3 en bucle local con una nota ficticia de lista de equipaje de camping de fin de semana donde abrir el detalle de la nota desde su marca de tiempo muestra las acciones Edit, Write a comment y Share en este servidor propio, y luego Home vuelve a la línea de tiempo"
+      "h": "0148243b8619",
+      "t": "Abrir una nota en Memos muestra opciones para editar, comentar y compartir."
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "Memos 26.11.3 en bucle local con una nota ficticia de lista de equipaje de camping de fin de semana donde abrir su detalle desde la marca de tiempo y expandir Share muestra Copy Link, Share as image y Manage share links sin crear ningún enlace, y luego Home vuelve a la línea de tiempo"
-    },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "Usa **Memos** para notas personales rápidas. Mantén las listas compartidas en otro lugar si todos deben marcar elementos."
+      "h": "96e9a0f5e94d",
+      "t": "Memos permite compartir una nota como imagen o enlace."
     },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",

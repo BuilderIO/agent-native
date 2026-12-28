@@ -9,8 +9,8 @@
       "t": "2026년 12월 검토 · 프리알파"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "잡지 기사가 마지막 단에 딱 맞게 들어갑니다. 다른 디자이너가 InDesign에서 레이아웃을 다시 열어도 **기사 전체가 계속 맞게 들어갈까요**?"
+      "h": "13ca3a14deed",
+      "t": "DesignCraft를 사용하면 Adobe 구독 없이도 뉴스레터, 잡지, 서적의 레이아웃을 디자인할 수 있습니다. 편집 가능한 레이아웃을 공유할 때는 PDF를 보낼 때보다 더 주의가 필요합니다."
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -49,16 +49,16 @@
       "t": "**레이아웃을 직접 관리하고 PDF를 납품한다면 DesignCraft를 선택하세요.** 특히 타이포그래피를 재사용하고 매호 빠르게 교정할 수 있는 정기 뉴스레터 작업에 유용합니다.\n\n**함께 제작한다면 InDesign을 계속 사용하세요.** 작업을 넘겨받은 뒤 레이아웃을 손보는 일을 줄이고, 팀원들이 링크로 같은 문서를 검토할 수 있습니다."
     },
     "rev:designcraft:activity": {
-      "h": "5706bcdf48a9",
-      "t": "DesignCraft는 11월에 업데이트를 출시했습니다. **A를 받은 뒤 온전히 지난 첫 달입니다.** 업데이트가 매달 계속될지는 아직 알기 어렵습니다."
+      "h": "a1c32c96ff62",
+      "t": "업데이트가 매달 계속될지는 아직 알기 어렵습니다."
     },
     "rev:designcraft:desc": {
       "h": "c748801126dc",
       "t": "DesignCraft는 뉴스레터, 잡지, 책을 만들 때 쓸 수 있는 무료 InDesign 대안입니다. PDF를 만들어 배포할 때는 강점을 발휘하지만, 편집 가능한 레이아웃을 공유하기는 더 어렵습니다."
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "단락 하나가 책을 페이지 제한을 넘게 만들 수 있습니다. **DesignCraft**에서 텍스트 프레임을 직접 연결하면 더 잘 통제할 수 있습니다."
+      "h": "ef7e2cc3050e",
+      "t": "완성된 PDF를 전달할 때는 **DesignCraft**를 사용하세요. 다른 디자이너가 파일을 편집해야 한다면 전달하기 전에 InDesign에서 레이아웃을 확인하세요."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",
@@ -101,8 +101,8 @@
       "t": "DesignCraft 샘플 잡지의 표지입니다. Pages 패널을 열면 두 페이지짜리 기사 펼침면으로 바뀌고, 다시 표지로 돌아옵니다."
     },
     "rev:designcraft:perf": {
-      "h": "0629665e660a",
-      "t": "**외주 교정본을 보낼 때 DesignCraft가 시간을 가장 많이 아껴줍니다.** 전체 책 PDF 내보내기는 InDesign보다 대략 여섯 배 빠르게 느껴졌습니다.\n\nDesignCraft가 긴 책도 눈에 띄게 더 빨리 열었고, 책 전체 찾기 및 바꾸기는 양쪽 모두 빠르게 느껴졌습니다."
+      "h": "36516ae10bc2",
+      "t": "**발송용 교정본을 보낼 때 DesignCraft가 시간을 가장 많이 절약합니다.** 전체 책 PDF 내보내기가 InDesign보다 훨씬 빠릅니다.\n\nDesignCraft는 긴 책을 여는 속도도 눈에 띄게 빨랐고, 책 전체 찾기 및 바꾸기는 두 앱 모두 빠르게 느껴졌습니다."
     },
     "rev:designcraft:method[0][0]": {
       "h": "0f6d23ddbeaf",
@@ -405,8 +405,8 @@
       "t": "왼쪽 페이지에 상파울루 대성당 사진이 있고 오른쪽에는 두 단의 텍스트 위에 제목 프레임이 선택된 Adobe InDesign 2027 화면"
     },
     "orig:indesign:perf.summary": {
-      "h": "4d4e7318c253",
-      "t": "**교정본을 보낼 때 DesignCraft를 사용하면 시간을 가장 많이 절약할 수 있습니다.** 책 전체를 새 PDF로 내보내는 데 약 2.5초가 걸렸고, InDesign에서는 거의 15초가 걸렸습니다.\n\nDesignCraft는 IDML 파일도 더 빨리 열었습니다. 책 전체에서 단어 하나를 바꾸는 데 두 앱 모두 약 1초가 걸려, 작은 수정에서는 차이가 덜 중요했습니다."
+      "h": "36516ae10bc2",
+      "t": "**발송용 교정본을 보낼 때 DesignCraft가 시간을 가장 많이 절약합니다.** 전체 책 PDF 내보내기가 InDesign보다 훨씬 빠릅니다.\n\nDesignCraft는 긴 책을 여는 속도도 눈에 띄게 빨랐고, 책 전체 찾기 및 바꾸기는 두 앱 모두 빠르게 느껴졌습니다."
     },
     "orig:indesign:perf.scope": {
       "h": "0b066cf2a6d9",
@@ -515,10 +515,6 @@
     "rev:designcraft:story:data-merge.clip.alt": {
       "h": "ba6a834fcc8f",
       "t": "DesignCraft 웹 에디션에서 Window, Utilities, Data Merge를 열면 No data source가 표시되고 Select Data Source를 클릭해도 파일 선택기가 열리지 않으며 Pass csv, rows, or bytes from the control channel 메시지가 표시되고 패널을 닫으면 초대 레이아웃으로 돌아갑니다"
-    },
-    "rev:designcraft:quickTake": {
-      "h": "e9f34af098d5",
-      "t": "PDF로 전달하는 출판물에는 **DesignCraft** 프리알파를 써보세요. 넘기기 전에 InDesign에서 IDML 파일을 확인하세요."
     }
   }
 }

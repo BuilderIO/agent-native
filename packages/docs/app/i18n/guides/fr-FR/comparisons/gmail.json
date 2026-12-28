@@ -481,20 +481,20 @@
       "t": "Un brouillon Gmail non envoyé avec l'ordre du jour d'un atelier de design"
     },
     "orig:gmail:perf.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail a affiché la boîte de réception environ une demi-seconde plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct en environ deux secondes."
+      "h": "70ad8eec836b",
+      "t": "**Gmail a affiché la boîte de réception plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct à peu près aussi vite."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
       "t": "Le 27 décembre 2026, nous avons utilisé la même boîte de test connectée dans les deux applications web hébergées sur un Mac M4 dans Chrome 159. Nous avons cliqué sur un lien dans un nouvel onglet et attendu dix lignes lisibles dans la boîte de réception, un résultat de recherche par objet bien visible ou le dernier message d'une conversation de 44 messages. Chaque résultat devait rester visible pendant deux images. Nous avons inclus la sélection d'une suggestion correspondante dans Mail et le dépliage du contenu tronqué dans Gmail lorsque c'était nécessaire. Nous alternions l'application qui passait en premier. Au moins une application a varié de plus de 15 % sur chaque tâche, nous avons donc ajouté deux passages et retenu la valeur médiane des cinq."
     },
     "orig:gmail:perf.limits": {
-      "h": "8514fba5f848",
-      "t": "Les temps incluent le réseau et les serveurs. Le navigateur a pu réutiliser des données en cache. La recherche Gmail variait de 2,33 à 5,97 secondes et la boîte de réception de Mail de 1,46 à 2,30 secondes. À deux reprises, un raccourci dans Mail n'a pas réussi à afficher le message dans les 24 secondes. Pour les cinq passages chronométrés, nous avons utilisé le lien que Mail a créé lorsque nous avons ouvert la conversation. Mail a obtenu 90,84 (A). Retirer un passage à la fois donnait de 86,99 à 90,77, avec un B dans quatre des cinq cas."
+      "h": "5bdbf1cde94f",
+      "t": "Les temps incluent le réseau et les serveurs. Le navigateur a pu réutiliser des données en cache. La recherche Gmail variait de 2,33 à 5,97 secondes et la boîte de réception de Mail de 1,46 à 2,30 secondes. À deux reprises, un raccourci dans Mail n'a pas réussi à afficher le message dans les 24 secondes. Pour les cinq passages chronométrés, nous avons utilisé le lien que Mail a créé lorsque nous avons ouvert la conversation. Mail a obtenu 90,84 (A). Retirer un passage à la fois donnait de 86,99 à 90,77, avec un B dans quatre des cinq cas. Notre page Superhuman utilise un test distinct, alors ne comparez pas les temps ou les notes entre les deux pages. Ici, chaque recherche commençait depuis un lien dans un nouvel onglet, le temps inclut donc le chargement de l'application. Là-bas, les deux applications étaient déjà ouvertes."
     },
     "cmp:gmail:trial.summary": {
-      "h": "04f8ff3d62ea",
-      "t": "**Gmail a affiché la boîte de réception environ une demi-seconde plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct en environ deux secondes."
+      "h": "70ad8eec836b",
+      "t": "**Gmail a affiché la boîte de réception plus tôt.** Les deux applications ont ouvert une longue conversation depuis un lien direct à peu près aussi vite."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -505,8 +505,8 @@
       "t": "Gmail a ouvert la boîte de réception en premier. Ses temps de recherche variaient de 80,3 %."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "8ef1f694d3d4",
-      "t": "La boîte de réception de Mail s'est ouverte beaucoup plus vite après le correctif, mais l'attente variait encore de 55.5 %. Retirer un tour à la fois plaçait Mail d'un côté ou de l'autre du seuil entre A et B."
+      "h": "5520accd8098",
+      "t": "Cette note compare Mail avec Gmail uniquement. La boîte de réception de Mail s'est ouverte beaucoup plus vite après le correctif, mais l'attente variait encore de 55.5 %. Retirer un tour à la fois plaçait Mail d'un côté ou de l'autre du seuil entre A et B."
     },
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",

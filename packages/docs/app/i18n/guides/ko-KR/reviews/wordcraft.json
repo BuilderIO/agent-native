@@ -53,8 +53,8 @@
       "t": "WordCraft는 Word의 탭, 스타일, 검토 도구를 갖춘 무료 워드 프로세서로, 혼자 작성하고 편집하는 문서에 적합합니다. Word 매크로를 실행하거나 동료와 실시간으로 함께 편집할 수는 없습니다."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "보고서를 보내기 전에 페이지 나누기를 확인하세요. 긴 표는 **WordCraft** 명령줄 도구로 만든 PDF에 페이지를 더할 수 있습니다."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft**는 개인 작성자에게 익숙한 Word 도구를 무료로 제공합니다. 매크로를 사용하거나 팀원과 실시간으로 문서를 편집하려면 Word를 계속 사용하세요."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",
@@ -91,30 +91,6 @@
     "rev:wordcraft:slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0의 Open Studio Handbook 템플릿. Why share a studio? 제목을 클릭하고 Center align을 선택하면 제목이 페이지 가운데에 배치되고, Left align을 클릭하면 왼쪽 여백으로 돌아갑니다. 마지막 클릭으로 커서가 제목으로 돌아갑니다."
-    },
-    "rev:wordcraft:slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0의 만들어낸 Harbor 체크리스트 메모 4줄짜리. 체크리스트 줄 세 개를 선택하고 Bullets를 클릭하면 들여쓴 글머리표 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 복원됩니다."
-    },
-    "rev:wordcraft:slides[4].alt": {
-      "h": "b026a4edce8d",
-      "t": "넓은 사진과 텍스트 두 열이 있는 WordCraft 뉴스레터."
-    },
-    "rev:wordcraft:slides[5].alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft의 가상의 보고서에 제목 스타일을 적용하는 모습."
-    },
-    "rev:wordcraft:slides[5].clip.alt": {
-      "h": "bc31215f4be5",
-      "t": "WordCraft의 가상의 보고서에 제목 스타일을 적용하는 모습."
-    },
-    "rev:wordcraft:slides[6].alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft의 가상의 일정표에서 표 열 너비를 넓히는 모습."
-    },
-    "rev:wordcraft:slides[6].clip.alt": {
-      "h": "24acbbe3d2bc",
-      "t": "WordCraft의 가상의 일정표에서 표 열 너비를 넓히는 모습."
     },
     "rev:wordcraft:perf": {
       "h": "bdb5695d0c5e",
@@ -253,28 +229,28 @@
       "t": "셀을 합치고, 행을 정렬하고, 제목을 반복할 수 있습니다. 사용자는 **열 너비 이동과 테이블 스타일 변경 어려움을** 보고했습니다.\n\n넓은 사진이 텍스트 두 열 위에 자리할 수 있습니다. WordCraft는 이미지 주변 텍스트 줄바꿈을 안내하지만, Word 차트는 표시만 할 수 있고 편집할 수는 없습니다."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "2fe90dec664f",
-      "t": "WordCraft에서 철도 일정표의 도착 열 너비 넓히기"
+      "h": "d429b1d7cb0b",
+      "t": "WordCraft에서 여행 날짜를 정리한 표. 위에 표 도구가 열려 있습니다."
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "1dc1f8524447",
-      "t": "표 문제에 관한 공개 보고서는 다음을 포함합니다 "
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
+      "h": "4ca5371c02af",
+      "t": ". 표 문제에 관한 공개 보고서는 다음을 포함합니다 "
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "표 스타일"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
       "t": " 및 "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "0e4b5f08a787",
       "t": "열 너비"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -565,12 +541,12 @@
       "t": "무료 Microsoft Word 대안 비교"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "커피에 관한 글에서 맞춤법과 문법을 검사하는 Microsoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "다크 모드의 Microsoft Word에 커뮤니티 정원 메모와 봄철 작업, 팀, 마감일 표가 표시되어 있습니다."
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "커피에 관한 글에서 맞춤법과 문법을 검사하는 Microsoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "다크 모드의 Microsoft Word에 커뮤니티 정원 메모와 봄철 작업, 팀, 마감일 표가 표시되어 있습니다."
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -708,22 +684,6 @@
       "h": "a0e77757db06",
       "t": "Word에서는 페이지 범위를 선택할 수 있습니다. Agent-Native에서는 WordCraft에서 Print를 선택한 뒤 PDF 뷰어에서 인쇄하세요. 선택한 페이지에는 Chrome 인쇄 대화상자를 사용하세요. Agent-Native를 통한 페이지 범위는 아직 검증하지 않았습니다."
     },
-    "rev:wordcraft:slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0의 만들어낸 Harbor 체크리스트 메모 4줄짜리. 체크리스트 줄 세 개를 선택하고 Bullets를 클릭하면 들여쓴 글머리표 목록이 되고, Bullets를 다시 클릭하면 일반 줄로 복원됩니다."
-    },
-    "rev:wordcraft:slides[4].credit.text": {
-      "h": "dc1b0c4ed9c6",
-      "t": "NASA, ESA, CSA 및 STScI"
-    },
-    "rev:wordcraft:slides[7].alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft의 가상의 세 줄 편지에서 날짜 줄을 굵게 만드는 모습."
-    },
-    "rev:wordcraft:slides[7].clip.alt": {
-      "h": "199c9fffb533",
-      "t": "WordCraft의 가상의 세 줄 편지에서 날짜 줄을 굵게 만드는 모습."
-    },
     "hl:wordcraft[0].text": {
       "h": "3c068a6a74db",
       "t": "제게 충돌한 적이 없고 이미 기능의 90%가 갖춰져 있습니다."
@@ -756,10 +716,6 @@
       "h": "40d9ecb51e45",
       "t": "가상의 Winter Light Archive Report가 있는 WordCraft 웹 0.21.0에서 References와 Table of Contents가 문서 상단 제목들로 Automatic Table 1 목차를 만들고, 실행 취소하면 사라져 시작 화면으로 돌아갑니다"
     },
-    "rev:wordcraft:quickTake": {
-      "h": "016a3d1f4058",
-      "t": "혼자 쓰는 초안에는 **WordCraft**를 사용하세요. 웹 에디션을 다시 불러오기 전에 저장하세요. 되돌아갈 버전 기록이 없기 때문입니다."
-    },
     "rev:wordcraft:v.bad[3]": {
       "h": "234b618dbc1b",
       "t": "**페이지 번호는 Word와 다를 수 있습니다.** 긴 테이블이 예산서를 몇 페이지나 늘렸습니다."
@@ -775,6 +731,22 @@
     "rev:wordcraft:v.bad[0]": {
       "h": "92367355e9c2",
       "t": "**여기서 설치하는 버전에서는 PDF 내보내기 시 파일이 생성되지 않았습니다.** WordCraft Mac 앱에서는 짧은 문서로 정상 작동했습니다. 초안 두 개를 비교하는 작업 역시 데스크톱 앱이 필요합니다."
+    },
+    "rev:wordcraft:slides[3].alt": {
+      "h": "b026a4edce8d",
+      "t": "넓은 사진과 텍스트 두 열이 있는 WordCraft 뉴스레터."
+    },
+    "rev:wordcraft:slides[3].credit.text": {
+      "h": "dc1b0c4ed9c6",
+      "t": "NASA, ESA, CSA 및 STScI"
+    },
+    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:wordcraft:v.bad[4]": {
+      "h": "14c3e6848c73",
+      "t": "**표를 다른 앱에 붙여넣은 후 확인하세요.** WordCraft에서 잘라낸 세 개의 표 중 하나는 일반 텍스트로 들어갔습니다. NoteCraft에서는 표 주변의 줄도 추가 행으로 포함되었습니다."
     }
   }
 }

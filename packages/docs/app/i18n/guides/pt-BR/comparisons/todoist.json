@@ -557,12 +557,12 @@
       "t": "Posso tirar minhas tarefas do Todoist?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "0280323d276c",
-      "t": "**Baixe o Super Productivity de seu criador para importar do Todoist.** O importador não abriu no Agent-Native. Ele precisa de uma chave das configurações do Todoist e não consegue ler arquivos CSV. Nossas tarefas, datas e subtarefa foram transferidas.\n\nEm um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Se você usar um CSV em vez disso, confira cada data de vencimento."
+      "h": "ed637e5b1102",
+      "t": "**Use o app para Mac do criador.** O importador não abriu no Agent-Native. Pesquise por **Todoist** em Settings, escolha **Import from Todoist** e use seu token de API do Todoist para carregar uma prévia. O importador não consegue ler arquivos CSV.\n\nEm um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Se você usar um CSV em vez disso, confira cada data de vencimento."
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "Como trocar o Todoist pelo Super Productivity"
+      "h": "a3afd41eb11d",
+      "t": "Baixe o Super Productivity para Mac"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",
@@ -641,8 +641,8 @@
       "t": "Loja de aplicativos Linux, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa antes.** Ambos marcaram 250 tarefas como concluídas em menos de dois segundos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "Cinco rodadas por tarefa · Mac e web · 27 de dezembro de 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa antes.** Ambos marcaram 250 tarefas como concluídas em menos de dois segundos."
+      "h": "435e86bb87fc",
+      "t": "**O Vikunja importa um projeto mais rápido. O Todoist leva você à primeira tarefa mais cedo.** Ambos marcaram muitas tarefas como concluídas quase na mesma velocidade."
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

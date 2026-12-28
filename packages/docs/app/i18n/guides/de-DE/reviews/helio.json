@@ -49,8 +49,8 @@
       "t": "Helio ist eine kostenlose App, mit der Sie Melodien und Akkorde auf einem gemeinsamen Notenraster schreiben können. Stimmen oder Gitarre aufnehmen und abmischen müssen Sie in einer anderen App."
     },
     "rev:helio:v.intro": {
-      "h": "2b4ed74a8a5a",
-      "t": "Erkenne eine falsche Note, bevor du sie hörst. **Helio** hebt deine gewählte Tonleiter hinter Melodie und Bass hervor."
+      "h": "0a58d7d991d0",
+      "t": "**Helio** platziert Melodien, Akkorde und Bass auf einem gemeinsamen Raster, sodass du Stimmen zusammen schreiben kannst. Für die Aufnahme von Gesang oder Gitarre benötigst du eine andere App."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -85,8 +85,8 @@
       "t": "Vier verschiedenfarbige Teile im Noteneditor von Helio, oben mit den Angaben A Dorian und A Ionian"
     },
     "rev:helio:perf": {
-      "h": "58834fe0eea1",
-      "t": "**Helio und Ableton Live blieben auch bei einem sehr dichten Song flott.** openDAW ließ uns warten: Alle Noten zu verschieben dauerte etwa sieben Sekunden, das Speichern des Audios etwa sechzehn. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDie Ergebnisse gelten für die Website von openDAW. „Get“ installiert eine andere Edition."
+      "h": "ac18dc5b229c",
+      "t": "**Helio und Ableton Live blieben bei einem sehr dichten Song flott.** openDAW ließ uns warten, wenn wir jede Note verschoben und das Audio gespeichert haben. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Mit „Get“ wird eine andere Edition installiert."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -377,8 +377,8 @@
       "t": "Ableton und Live sind Marken der Ableton AG. Dieses Unternehmen hat nichts mit diesem Guide zu tun."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**Helio und Ableton Live blieben auch bei einem sehr dichten Song flott.** openDAW ließ uns warten: Alle Noten zu verschieben dauerte etwa sieben Sekunden, das Speichern des Audios etwa sechzehn. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDie Ergebnisse gelten für die Website von openDAW. „Get“ installiert eine andere Edition."
+      "h": "ac18dc5b229c",
+      "t": "**Helio und Ableton Live blieben bei einem sehr dichten Song flott.** openDAW ließ uns warten, wenn wir jede Note verschoben und das Audio gespeichert haben. Kleinere Songs fühlen sich vielleicht schneller an, aber wir haben keinen gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Mit „Get“ wird eine andere Edition installiert."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Helio 3.18 für Mac mit seiner eingebauten Demo-Melodie, die Abschnitte in A-Dorisch und A-Ionisch zeigt, bei dem das Wechseln der A-Dorisch-Tonart zu A-Phrygisch die hervorgehobenen Zeilen bei unbewegten Noten ändert und das Zurückwechseln dann A-Dorisch wiederherstellt"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "Probiere auf dem Mac in **Helio** ein anderes Ende und kehre zu einer gespeicherten Version zurück. Nimm Gesang anderswo auf."
     }
   }
 }

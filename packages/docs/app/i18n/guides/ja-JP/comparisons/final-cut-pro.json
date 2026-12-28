@@ -185,8 +185,8 @@
       "t": "**シーンを動かす前にクリップをグループ化してください。** ショットをタイトルや音楽と一緒にグループ化すると、移動しても位置がそろったままです。グループ化しないと、タイトルや音楽は元の位置に残ります。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "0fef17b75c98",
-      "t": "**キャプションとカットアウトには追加の設定が必要です。** Kdenlive では、音声をキャプションに変換したり、人を切り抜いたりするのに Python と追加ダウンロードが必要です。"
+      "h": "b590291c0dd5",
+      "t": "**人物の切り抜きには標準のセットアップ以上の手順が必要でした。** Object Mask は、Terminal で古いパッケージをインストールするまで Mac でクラッシュしました。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -245,8 +245,8 @@
       "t": "Mac で自動字幕を設定できますか？"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "62b92a2c1be3",
-      "t": "**Mac のセットアップ方法は確認できませんでした。** Kdenlive が案内している Python のインストール手順は Windows と Linux 向けのみです。\n\nキャプションがすでにある場合は、字幕エディタで SRT ファイルを読み込めます。"
+      "h": "82539cbd86dc",
+      "t": "**はい。** Speech to Text プラグインをインストールし、VOSK モデルを追加してください。モデルは ZIP から追加する必要がありました。Sequence > Subtitles > Speech Recognition を選択してください。\n\nキャプションがすでにある場合は、字幕エディターで SRT ファイルを読み込めます。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -421,8 +421,8 @@
       "t": "素材の形式がそろっていない場合は Shotcut を試してください。別途読み込む手順なしで、**解像度やフレームレートの異なる素材を1つのタイムラインで使えます**。"
     },
     "alt:final-cut-pro:app:shotcut.rev.good[0]": {
-      "h": "81de2c04fb71",
-      "t": "**音声からキャプションを作成できます。** Speech to Text ウィンドウ内で音声モデルをダウンロードします。こちらでは試していません。"
+      "h": "9535628038ef",
+      "t": "**音声からキャプションを作成できます。** Speech to Text ウィンドウ内で音声モデルをダウンロードします。"
     },
     "alt:final-cut-pro:app:shotcut.rev.good[1]": {
       "h": "b1b00b43d1a2",
@@ -649,8 +649,8 @@
       "t": "Concatの開発元によると、オンに切り替えられるマグネティックタイムライン向け"
     },
     "orig:final-cut-pro:perf.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro の書き出しは、無料の編集アプリよりはるかに速い結果でした。** 1分の映像の ProRes への書き出しは約6秒で、Kdenlive は17秒、Shotcut は32秒、FilmCraft は74秒でした。\n\n10分のプロジェクトを開く速さと、その中を移動する速さは FilmCraft が一番でした。"
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro の書き出しは、無料の編集ソフトよりはるかに速かったです。**\n\n長いプロジェクトを開くこととその中での移動は、FilmCraft が最も速かったです。"
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -673,12 +673,12 @@
       "t": "Apple の Magnetic Timeline は、デフォルトで接続されたクリップをショットと一緒に保持します。**3 つのトラックベース エディタに対応するものは見つかりませんでした。** 4 つすべてが SRT キャプションをドキュメント化しているため、編集方法を変更しても字幕ファイルを持ち込めます。"
     },
     "cmp:final-cut-pro:takeaway": {
-      "h": "78155141e153",
-      "t": "**既存のライブラリを改訂する必要がある場合や、結合クリップがシーンに合わせて動く仕組みに依存している場合は Final Cut Pro を使い続けてください**。私たちのテストでは、無料エディタのどれも Final Cut Pro XML ファイルをそのまま開けませんでした。\n\n**Windows や Linux で複数カメラを使って撮影するなら Kdenlive を検討してください。** 再生中にアングルをクリックするとそこへカットされます。Mac で入れた 2 か所のカットはどちらも書き出した MP4 に反映されました。\n\n**字幕付きの単一カメラ編集には Shotcut を選んでください。** SRT ファイルを読み込む前に再生ヘッドを先頭へ移動すると、字幕のタイミングがそのまま保たれました。再生ヘッドを 10 秒の位置に置くと、すべての字幕が 10 秒後ろへずれました。自動文字起こしは試していません。\n\n**Premiere Pro のレイアウトを知っている場合は、短い新しい編集に FilmCraft を試してください**。製作者はこれをアルファと呼んでおり、私たちはそのファイルを Final Cut Pro で開いていません。"
+      "h": "402d4563ed0c",
+      "t": "**既存のライブラリを改訂する必要がある場合や、結合クリップがシーンに合わせて動く仕組みに依存している場合は Final Cut Pro を使い続けてください**。私たちのテストでは、無料エディタのどれも Final Cut Pro XML ファイルをそのまま開けませんでした。\n\n**Windows や Linux で複数カメラを使って撮影するなら Kdenlive を検討してください。** 再生中にアングルをクリックするとそこへカットされます。Mac で入れた 2 か所のカットはどちらも書き出した MP4 に反映されました。\n\n**字幕付きの単一カメラ編集には Shotcut を選んでください。** SRT ファイルを読み込む前に再生ヘッドを先頭へ移動すると、字幕のタイミングがそのまま保たれました。再生ヘッドを 10 秒の位置に置くと、すべての字幕が 10 秒後ろへずれました。\n\n**Premiere Pro のレイアウトを知っている場合は、短い新しい編集に FilmCraft を試してください**。製作者はこれをアルファと呼んでおり、私たちはそのファイルを Final Cut Pro で開いていません。"
     },
     "cmp:final-cut-pro:method": {
-      "h": "92b4f38d69d2",
-      "t": "FilmCraft 0.21.1のウェブ版では、8秒かけて再生速度を100%から25%に下げる設定のクリップが、プレビューと書き出したMOVの両方で通常速度のまま再生されました。同じ版に字幕を2つ読み込むと、新しいSRTファイルに両方が保存されました。また、11個のFCPXMLファイルも読み込めました。\n\nFilmCraftのクリップと画像にはMacアプリ版を使用しています。\n\nスクリプトで作成した同じプロジェクトを、Mac上のKdenlive、単体版のFilmCraft Macアプリ、Shotcutで開きました。字幕には映画の字幕を使いました。\n\nKdenliveではカラーホイールとスコープを一緒に確認しました。FilmCraftとShotcutではスコープを確認し、カラーホイールについてはドキュメントを調べました。\n\n3つのエディターのメニューとツールも確認し、対応していない機能を調べました。GetからインストールされるのはFilmCraft 0.21.1のウェブ版です。\n\nデスクトップアプリの外で、macOS 26.6.2上のChrome 159.0.8154.113から実行しました。FilmCraftはSRT字幕を読み込み、別のSRTファイルとして保存できます。\n\nウェブ版で書き出したMP4とMOVには、字幕と音声の両方が含まれていました。その他の機能確認には、開発元のドキュメントと公開ソースコードを参照しました。\n\nFilmCraftのコマンドラインツールで編集を1つFCPXMLとして書き出し、FilmCraftに再読み込みしました。Final Cut Pro 13.0.1は速度計測と同じ編集の画像撮影にのみ使い、そこから書き出したプロジェクトをFilmCraftで開いてはいません。\n\nShotcutやKdenliveでの文字起こし、Kdenliveで人物を切り抜く機能も試していません。Final Cut Proは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。\n\n総合評価には含めません。Linux上のShotcut 26.11.15で公開サンプルのFCPXMLファイルを1つ試しましたが、開けませんでした。\n\nKdenlive 26.12.0で独自のFCPXML 1.13テストプロジェクトを試しました。「Open」、OpenTimelineIOの読み込み、「Add Clip」、ドラッグ＆ドロップのいずれでも開けませんでした。Kdenliveのマニュアルでは、「Open」は.kdenliveプロジェクト用、OpenTimelineIOの読み込みは別の選択肢として記載されています。\n\nFinal Cut Proの機能情報はAppleの資料、ユーザーのコメントはリンク先のレポートに基づいています。GitHubで確認した公開コピーはミラーのため、Kdenliveにはコード変更のグラフがありません。\n\n上記の12月22日の書き出し時間は、別に完了したテストのもので、引き続き有効です。2026年12月。"
+      "h": "dc553e8a87de",
+      "t": "2026年12月22日 · M5 Pro MacBook Pro 上で Final Cut Pro 13.0.1、Kdenlive 26.12.0、Shotcut 26.11.15 をそれぞれ3ラウンド実施。"
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "ec1e9e337b08",
@@ -689,20 +689,20 @@
       "t": "Shotcut にマルチカムツールは見つかりませんでした。"
     },
     "cmp:final-cut-pro:row:captions.note": {
-      "h": "d474f6e54bd8",
-      "t": "Kdenlive では Python と音声モデルが必要ですが、Mac 向けの Python インストール手順はありません。Shotcut にはアプリ内のモデルダウンローダーがあります。FilmCraft では音声認識がオフになっています。"
+      "h": "6e16f5b13d09",
+      "t": "Kdenlive は Speech to Text プラグインをインストールし、ZIP から VOSK モデルを追加した後、Mac でキャプションをエクスポートしました。Shotcut にはアプリ内にモデルダウンローダーがあります。FilmCraft では音声認識がオフになっています。"
     },
     "cmp:final-cut-pro:row:find.note": {
       "h": "0d65657f22ad",
       "t": "Apple によると、Visual Search は米国英語に設定した Apple シリコン搭載 Mac で利用できます。Kdenlive、FilmCraft、Shotcut には、画像の内容で検索する同等の機能は見つかりませんでした。"
     },
     "cmp:final-cut-pro:row:tracking.note": {
-      "h": "7a0e944b79d9",
-      "t": "FilmCraft のコントロール一覧にはマスクのトラッキングがあります。動くオブジェクトにタイトルや画像を追従させる方法は確認できませんでした。"
+      "h": "6789805a7aa4",
+      "t": "Shotcut は動く被写体にラベルを保持しました。Kdenlive では、トラッキングのキーフレームをロゴの Transform エフェクトにコピーしてください。FilmCraft のマスクは4秒のクリップで被写体を見失いました。"
     },
     "cmp:final-cut-pro:row:cutout.note": {
-      "h": "b7ab811ca92d",
-      "t": "Kdenlive では Python と別途モデルが必要です。Shotcut には人物を自動で切り抜く機能が見つからず、FilmCraft にはオブジェクトマスキング機能がありません。"
+      "h": "5d217f400c24",
+      "t": "Kdenlive の Object Mask は、Terminal で古いパッケージをインストールするまで Mac でクラッシュしました。動く人物のテストはしていません。Shotcut または FilmCraft には被写体の自動切り抜き機能は見つかりませんでした。"
     },
     "cmp:final-cut-pro:row:srt.note": {
       "h": "5d698944889f",
@@ -717,8 +717,8 @@
       "t": "Final Cut Pro ではこれらをオーディションと呼びます。Kdenlive、FilmCraft、Shotcut には同等のツールは見つかりませんでした。"
     },
     "cmp:final-cut-pro:row:ramps.note": {
-      "h": "104c070158d9",
-      "t": "徐々に遅くなるよう設定したクリップは、FilmCraft ではプレビューでも書き出した MOV でも通常速度で再生されました。"
+      "h": "3a8e0e9decdd",
+      "t": "Kdenlive の Time Remap は Smooth を選択すると速度を段階的に変更しました。Linear では急激なジャンプが発生しました。徐々に遅くなるよう設定したクリップは、FilmCraft ではプレビューでもエクスポートした MOV でも通常速度で再生されました。"
     },
     "cmp:final-cut-pro:row:autoframe.note": {
       "h": "1337b7f0a5e1",
@@ -853,8 +853,8 @@
       "t": "Linux アプリストア、2026年5月"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "e6c5d9d89e5c",
-      "t": "**Final Cut Pro の書き出しは、無料の編集アプリよりはるかに速い結果でした。** 1分の映像の ProRes への書き出しは約6秒で、Kdenlive は17秒、Shotcut は32秒、FilmCraft は74秒でした。\n\n10分のプロジェクトを開く速さと、その中を移動する速さは FilmCraft が一番でした。"
+      "h": "7f624e7c91fc",
+      "t": "**Final Cut Pro の書き出しは、無料の編集ソフトよりはるかに速かったです。**\n\n長いプロジェクトを開くこととその中での移動は、FilmCraft が最も速かったです。"
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -865,8 +865,8 @@
       "t": "完成した動画の書き出し"
     },
     "cmp:final-cut-pro:add[0].summary": {
-      "h": "4a6e03b85f38",
-      "t": "**Final Cut Pro のほうが書き出しは大幅に速いです。** 5分の動画は43秒で完了しました。Kdenlive は99秒、Shotcut は186秒でした。"
+      "h": "eff4901a8155",
+      "t": "**Final Cut Pro は、書き出しが Kdenlive や Shotcut よりはるかに速いです。**"
     },
     "cmp:final-cut-pro:add[0].method": {
       "h": "dc553e8a87de",
@@ -937,8 +937,8 @@
       "t": "YouTube のインタビュー動画には、どの編集アプリを使えばよいですか？"
     },
     "cmp:final-cut-pro:qa[5][1]": {
-      "h": "daf4e0ee70a6",
-      "t": "**複数カメラなら Kdenlive、手軽な字幕なら Shotcut。** 再生中にアングルをクリックするとそこへカットされます。Mac で入れた 2 か所のカットはどちらも書き出した MP4 に反映されました。\n\nShotcut はアプリ内から音声モデルをダウンロードできます。そちらは試していません。"
+      "h": "528b60aa1643",
+      "t": "**複数カメラなら Kdenlive、手軽な字幕なら Shotcut。** 再生中にアングルをクリックするとそこへカットされます。Mac で入れた 2 か所のカットはどちらも書き出した MP4 に反映されました。\n\nShotcut はアプリ内から音声モデルをダウンロードできます。"
     },
     "cmp:final-cut-pro:qa[5][2]": {
       "h": "14e080ff588a",

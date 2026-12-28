@@ -49,8 +49,8 @@
       "t": "Super Productivity est une liste de tâches gratuite avec un minuteur et un planificateur quotidien qui additionne les durées estimées, pour les personnes qui organisent leur travail heure par heure. Elle convient à une personne sur un seul ordinateur ; Todoist est plus adapté si vous ajoutez des tâches depuis votre téléphone tout au long de la journée ou si vous partagez des projets."
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "Un après-midi de travail peut disparaître de votre total quotidien dans **Super Productivity** si vous laissez l'estimation de durée vide."
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity** vous aide à planifier votre journée et à suivre le temps passé sur chaque tâche. Todoist convient mieux pour planifier le travail en équipe."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -97,20 +97,20 @@
       "t": "Pouvez-vous importer vos tâches Todoist dans Super Productivity ?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "Dans l’application Mac officielle, l’importateur se connecte à votre compte avec une clé que vous copiez dans les paramètres de Todoist. **Traitez cette clé comme un mot de passe.**\n\nSuper Productivity vous montre ce qu’il a trouvé avant d’ajouter quoi que ce soit."
+      "h": "d5f2fedaa4ae",
+      "t": "Dans l’application Mac, recherchez **Todoist** dans Settings et choisissez **Import from Todoist**.\n\nDans Todoist, ouvrez **Settings → Integrations → Developer** et copiez votre jeton API. **Traitez-le comme un mot de passe.** Collez-le dans Super Productivity et choisissez **Load preview** pour sélectionner les projets avant d’importer."
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Ce que Super Productivity importe depuis Todoist"
+      "h": "a3afd41eb11d",
+      "t": "Télécharger Super Productivity pour Mac"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "Ce que vous transférez"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**Ces résultats concernent l’application Mac officielle.** La version installée avec Obtenir n’a pas pu ouvrir l’importateur Todoist ou Microsoft To Do."
+      "h": "25558a03d72d",
+      "t": "**Ces résultats concernent l’application Mac officielle.** Dans Agent-Native, ni l’importateur Todoist ni l’importateur Microsoft To Do ne s’est ouvert."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "Todoist demande moins d’efforts. Vous pouvez lister les échéances sans estimer le temps nécessaire, mais indiquer une durée pour une tâche nécessite Pro."
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "La vue Aujourd’hui de l’application web Super Productivity avec trois tâches fictives totalisant environ neuf heures estimées où planifier Order supplies pour demain la retire, laissant deux tâches à environ sept heures, puis la planifier pour aujourd’hui depuis la Boîte de réception restaure trois tâches à environ neuf heures"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -433,8 +429,8 @@
       "t": "**Super Productivity ouvre et recharge un gros projet nettement plus vite que Vikunja.** Une fois le projet ouvert, la recherche semble également rapide dans l'un comme dans l'autre ; Todoist plafonne les projets à 300 tâches ouvertes, il n'apparaît donc pas dans ces chronométrages."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**Vikunja importe un projet plus vite. Todoist vous amène plus tôt à la première tâche.** Les deux ont marqué 250 tâches comme terminées en moins de deux secondes."
+      "h": "435e86bb87fc",
+      "t": "**Vikunja importe un projet plus vite. Todoist vous amène plus tôt à la première tâche.** Les deux ont marqué de nombreuses tâches comme terminées à peu près aussi vite."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Application web Super Productivity 20.4.0WB sur Linux, le 27 décembre 2026. Recadrage natif du haut de l’écran Today. L’ouverture de Settings hors ligne a déclenché une erreur NG0750 sous le recadrage, si bien que Focus mode et Schedule ne sont pas affichés."
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "La liste Aujourd’hui de Super Productivity où démarrer le minuteur en direct sur Sketch garden layout tourne jusqu’à ce que Working today atteigne 1m contre son estimation de 30m, puis mettre en pause et réinitialiser Time Spent à 0m restaure la vue de départ"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "L’application web Super Productivity 20.4.0WB avec deux tâches fictives Aujourd’hui où Settings, Plugins et Integrations liste les extensions de fournisseurs de tickets, dont GitHub Issues, sans aucune connectée, puis Aujourd’hui revient à la liste de départ"
@@ -512,9 +504,9 @@
       "h": "35e2c7a24f86",
       "t": "Capture d’écran du téléphone"
     },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "Pour la synchronisation téléphone, prenez **Super Productivity** auprès de son créateur. L'édition Agent-Native garde les tâches sur un seul ordinateur."
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity affiche trois tâches et environ neuf heures de travail restantes pour aujourd’hui."
     }
   }
 }

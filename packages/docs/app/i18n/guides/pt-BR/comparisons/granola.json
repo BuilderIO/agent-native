@@ -701,14 +701,6 @@
       "h": "dc13d852614a",
       "t": "**O resumo automático nem sempre apareceu.** Gravamos várias vezes uma reunião simulada de 10 minutos com o Meetily 0.5.1 em um Mac. Segundo o registro do app, dois resumos ficaram prontos cerca de 69 e 79 segundos depois de clicarmos em Parar. Duas vezes paramos pela barra de menus e nenhum resumo apareceu em 11 minutos. Não sabemos por quê. Tivemos poucos testes comparáveis para dar uma nota à velocidade."
     },
-    "alt:granola:app:meetily.slides[3].clip.alt": {
-      "h": "022c1ce00bd3",
-      "t": "App de desktop Meetily 0.5.1 importando localmente uma gravação de áudio sintética onde a caixa de diálogo de importação exibe uma transcrição com marcas de tempo começando com The Cedar Workshop budget review e depois volta à tela inicial do Meetily"
-    },
-    "alt:granola:app:meetily.slides[3].alt": {
-      "h": "022c1ce00bd3",
-      "t": "App de desktop Meetily 0.5.1 importando localmente uma gravação de áudio sintética onde a caixa de diálogo de importação exibe uma transcrição com marcas de tempo começando com The Cedar Workshop budget review e depois volta à tela inicial do Meetily"
-    },
     "orig:granola:ch[0].chk": {
       "h": "7c05274264fb",
       "t": "Dezembro de 2026"
@@ -732,6 +724,10 @@
     "orig:granola:ch[1].src": {
       "h": "8d39cfb040bd",
       "t": "Preços do Otter"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "28d94a542b9a",
+      "t": "O Meetily exibindo a transcrição de uma gravação de reunião importada."
     }
   }
 }

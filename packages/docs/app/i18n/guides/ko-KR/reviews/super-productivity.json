@@ -49,8 +49,8 @@
       "t": "Super Productivity는 시간 단위로 업무를 계획하는 사람을 위한 무료 할 일 목록 앱입니다. 타이머와 하루 계획표가 있어 예상 시간을 합산해 줍니다. 한 사람이 한 컴퓨터에서 쓰기에 적합하고, 하루 종일 휴대폰으로 작업을 추가하거나 프로젝트를 공유한다면 Todoist가 더 잘 맞습니다."
     },
     "rev:super-productivity:v.intro": {
-      "h": "be4f95404cb1",
-      "t": "시간 견적을 비워 두면 오후 작업이 **Super Productivity**의 일일 합계에서 사라질 수 있습니다."
+      "h": "49ee39d04f8c",
+      "t": "**Super Productivity**는 하루 일정을 계획하고 각 작업에 소요된 시간을 추적하는 데 도움을 줍니다. 팀원과 함께 업무를 계획하려면 Todoist가 더 좋습니다."
     },
     "rev:super-productivity:v.good[0]": {
       "h": "8fd6c051f0d3",
@@ -97,20 +97,20 @@
       "t": "Todoist 작업을 Super Productivity로 가져올 수 있나요?"
     },
     "rev:super-productivity:compat.body": {
-      "h": "223893964ed4",
-      "t": "공식 Mac 앱에서 가져오기 기능을 사용하려면 Todoist 설정에서 복사한 키로 계정에 연결해야 합니다. **이 키는 비밀번호처럼 취급하세요.**\n\nSuper Productivity는 항목을 추가하기 전에 가져올 내용을 보여 줍니다."
+      "h": "d5f2fedaa4ae",
+      "t": "Mac 앱의 Settings에서 **Todoist**를 검색하고 **Import from Todoist**를 선택하세요.\n\nTodoist에서 **Settings → Integrations → Developer**를 열고 API 토큰을 복사하세요. **비밀번호처럼 취급하세요.** Super Productivity에 붙여넣고 **Load preview**를 선택하여 가져오기 전에 프로젝트를 선택하세요."
     },
     "rev:super-productivity:compat.evidence": {
-      "h": "ec2e2d8646d8",
-      "t": "Todoist에서 Super Productivity로 가져오는 항목"
+      "h": "a3afd41eb11d",
+      "t": "Mac용 Super Productivity 다운로드"
     },
     "rev:super-productivity:compat.table.rowLabel": {
       "h": "910d55dffc5e",
       "t": "가져오는 항목"
     },
     "rev:super-productivity:compat.table.takeaway": {
-      "h": "6af26e243880",
-      "t": "**이 결과는 공식 Mac 앱 기준입니다.** 받기로 설치한 버전은 Todoist 또는 Microsoft To Do 가져오기 기능을 열 수 없었습니다."
+      "h": "25558a03d72d",
+      "t": "**이 결과는 공식 Mac 앱 기준입니다.** Agent-Native에서는 Todoist 및 Microsoft To Do 가져오기 도구가 모두 열리지 않았습니다."
     },
     "rev:super-productivity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -159,10 +159,6 @@
     "rev:super-productivity:story:plan-a-day.b[2].t[0]": {
       "h": "004ea8d7199a",
       "t": "Todoist는 더 간편합니다. 걸리는 시간을 짐작하지 않고도 마감할 일을 목록에 적을 수 있지만, 작업 시간을 지정하려면 Pro가 필요합니다."
-    },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "예상 합계 약 9시간인 가상 작업 세 개가 있는 Super Productivity 웹 앱 Today 보기에서 Order supplies를 내일로 계획하면 사라져 약 7시간의 작업 두 개가 남고, 받은편지함에서 오늘로 다시 계획하면 약 9시간의 작업 세 개로 복원됩니다"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
@@ -433,8 +429,8 @@
       "t": "**Super Productivity가 큰 프로젝트를 열고 다시 불러오는 속도가 Vikunja보다 눈에 띄게 더 빠릅니다.** 프로젝트가 열리면 검색은 양쪽 모두 동등하게 빠르게 느껴집니다. Todoist는 프로젝트를 열린 작업 300개로 제한하므로 이 시간 측정에는 포함되지 않았습니다."
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**프로젝트 가져오기는 Vikunja가 더 빠르고, 첫 번째 작업에 들어가기는 Todoist가 더 빠릅니다.** 두 앱 모두 작업 250개를 2초 미만 만에 완료 처리했습니다."
+      "h": "435e86bb87fc",
+      "t": "**프로젝트 가져오기는 Vikunja가 더 빠르고, 첫 번째 작업으로 들어가는 것은 Todoist가 더 빠릅니다.** 많은 작업을 완료 표시하는 속도는 두 앱이 거의 같았습니다."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Linux의 Super Productivity 20.4.0WB 웹 앱, 2026년 12월 27일. Today 화면 상단의 원본 크롭입니다. 크롭 아래에서 Settings를 오프라인으로 열면 NG0750 오류가 발생해 Focus mode와 Schedule은 표시되지 않습니다."
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Super Productivity Today 목록에서 Sketch garden layout의 실시간 타이머를 시작하면 Working today가 30m 예상 대비 1m로 올라가고, 일시 정지하고 Time Spent를 0m으로 재설정하면 시작 화면으로 복원됩니다"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "가상의 Today 작업 두 개가 있는 Super Productivity 웹 앱 20.4.0WB에서 Settings, Plugins, Integrations가 GitHub Issues를 포함한 이슈 제공자 플러그인을 연결 없음으로 나열하고, Today를 누르면 시작 목록으로 돌아갑니다"
@@ -512,9 +504,9 @@
       "h": "35e2c7a24f86",
       "t": "휴대폰 스크린샷"
     },
-    "rev:super-productivity:quickTake": {
-      "h": "c961dd2715f8",
-      "t": "휴대폰 동기화를 원하면 개발자에게서 **Super Productivity**를 받으세요. Agent-Native 에디션은 작업을 한 컴퓨터에만 둡니다."
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity에 오늘 할 일 3개와 남은 작업 시간 약 9시간이 표시됩니다."
     }
   }
 }

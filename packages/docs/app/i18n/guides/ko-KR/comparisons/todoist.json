@@ -557,12 +557,12 @@
       "t": "Todoist에서 작업을 옮길 수 있나요?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "0280323d276c",
-      "t": "**Todoist에서 가져오려면 개발사에서 Super Productivity를 다운로드하세요.** 가져오기 도구는 Agent-Native에서 열리지 않았습니다. Todoist 설정의 키가 필요하며 CSV 파일은 읽을 수 없습니다. 저희 작업, 날짜, 하위 작업이 이전되었습니다.\n\n자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 대신 CSV를 사용하는 경우 모든 마감일을 확인하세요."
+      "h": "ed637e5b1102",
+      "t": "**개발사의 Mac 앱을 사용하세요.** 가져오기 도구는 Agent-Native에서 열리지 않았습니다. Settings에서 **Todoist**를 검색하고 **Import from Todoist**를 선택한 다음 Todoist API 토큰을 사용하여 미리보기를 불러오세요. 가져오기 도구는 CSV 파일을 읽을 수 없습니다.\n\n자체 호스팅 서버에서는 Vikunja의 Todoist 가져오기 도구가 기본적으로 꺼져 있습니다. 서버 관리자가 Todoist에 등록하고 활성화해야 합니다. 대신 CSV를 사용하는 경우 모든 마감일을 확인하세요."
     },
     "cmp:todoist:qa[2][2]": {
-      "h": "f34268e42a88",
-      "t": "Todoist에서 Super Productivity로 전환하는 방법"
+      "h": "a3afd41eb11d",
+      "t": "Mac용 Super Productivity 다운로드"
     },
     "cmp:todoist:qa[3][0]": {
       "h": "623cb650f32f",
@@ -641,8 +641,8 @@
       "t": "Linux app store, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**프로젝트 가져오기는 Vikunja가 더 빠르고, 첫 번째 작업에 들어가기는 Todoist가 더 빠릅니다.** 두 앱 모두 작업 250개를 2초 미만 만에 완료 처리했습니다."
+      "h": "435e86bb87fc",
+      "t": "**프로젝트 가져오기는 Vikunja가 더 빠르고, 첫 번째 작업으로 들어가는 것은 Todoist가 더 빠릅니다.** 많은 작업을 완료 표시하는 속도는 두 앱이 거의 같았습니다."
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -673,8 +673,8 @@
       "t": "작업마다 다섯 차례 · Mac과 웹 · 2026년 12월 27일"
     },
     "cmp:todoist:trial.summary": {
-      "h": "66cddafa543d",
-      "t": "**프로젝트 가져오기는 Vikunja가 더 빠르고, 첫 번째 작업에 들어가기는 Todoist가 더 빠릅니다.** 두 앱 모두 작업 250개를 2초 미만 만에 완료 처리했습니다."
+      "h": "435e86bb87fc",
+      "t": "**프로젝트 가져오기는 Vikunja가 더 빠르고, 첫 번째 작업으로 들어가는 것은 Todoist가 더 빠릅니다.** 많은 작업을 완료 표시하는 속도는 두 앱이 거의 같았습니다."
     },
     "cmp:todoist:trial.method": {
       "h": "4d1e047722a8",

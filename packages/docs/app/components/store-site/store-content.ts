@@ -17,6 +17,10 @@ export function isLinuxOnly(appId: string | undefined) {
   return appId === "immich";
 }
 
+export function supportsInstaller(appId: string | undefined, kind: string) {
+  return !isLinuxOnly(appId) || kind === "linux-appimage-x64";
+}
+
 export const firstPartyNames = {
   mail: "Agent-Native Mail",
   calendar: "Agent-Native Calendar",
@@ -806,7 +810,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   appflowy: [[1920, 960, "bffc6d60f579"]],
   brave: [
-    [1600, 1045],
+    [1600, 1045, "e6e3a86e8993"],
     [1600, 999],
   ],
   cadcraft: [
@@ -843,11 +847,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   excalidraw: [
     [2040, 1275],
     [2040, 1275],
-  ],
-  figcraft: [
-    [1440, 900],
-    [1440, 900],
-    [1440, 900],
   ],
   filmcraft: [
     [2400, 1285],
@@ -1039,6 +1038,13 @@ export type Screenshot = { src: string; width: number; height: number };
 // /store-preview/apps. A version sets apart one whose credit is filed for the
 // Store, because our guides credit the same file themselves.
 const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
+  figcraft: [
+    {
+      src: "/store-preview/guides/figcraft/figcraft-cards-clip.webp",
+      width: 1280,
+      height: 800,
+    },
+  ],
   hex: [
     {
       src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
@@ -1327,17 +1333,19 @@ export function supportsLargeCards(appId: string) {
 }
 
 // Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
-export const withdrawnMods = new Set(["figcraft-explode-layers"]);
+export const withdrawnMods = new Set<string>();
 
-// Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
-// stay. Remove an ID once a Desktop release installs the fixed version.
-const paused = new Map([["lightcraft", "store.getPaused"]]);
-export const isPaused = (id: string) => paused.has(id);
-export const pauseReason = (id: string) => paused.get(id);
-export const englishTextExplainsPause = (id: string) =>
-  id === "lightcraft" && isPaused(id);
-export const isListed = (id: string) => !withdrawnMods.has(id);
-export const isReleased = (id: string) => isListed(id) && !paused.has(id);
+// The terminal build works, but Desktop must not offer it yet because its
+// keyboard flow is unverified in Desktop. Its source stays in the catalog
+// so the terminal command keeps working, and the site shows that command
+// instead of a Desktop Get button. Remove an ID once Desktop offers it.
+export const withheldFromDesktop = new Set(["figcraft-explode-layers"]);
+export const isWithheldFromDesktop = (id: string) =>
+  withheldFromDesktop.has(id);
+
+export const isListed = (id: string) =>
+  !withdrawnMods.has(id) && !withheldFromDesktop.has(id);
+export const isReleased = isListed;
 
 // Never drawn for a large or featured card. Its own page keeps its pictures.
 const rowOnly = new Set(["jspaint"]);

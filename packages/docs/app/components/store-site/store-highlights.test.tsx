@@ -140,18 +140,22 @@ describe("store Highlights and plain-text stripping", () => {
     const firstHeading = html.indexOf(first.heading);
     const firstMedia = html.indexOf("mentor-queue-original");
     const secondHeading = html.indexOf(second.heading);
-    const secondMedia = html.indexOf("<video");
+    const secondMedia = html.indexOf("figcraft-cards-widths");
     expect(firstHeading).toBeGreaterThanOrEqual(0);
     expect(firstHeading).toBeLessThan(firstMedia);
     expect(firstMedia).toBeLessThan(secondHeading);
     expect(secondHeading).toBeLessThan(secondMedia);
     expect(html).toContain("lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]");
-    expect(html.match(/lg:col-start-2/g)).toHaveLength(2);
+    // oracle-change: Each pair now uses grid order and two sticky column wrappers.
+    expect(html.match(/lg:self-stretch/g)).toHaveLength(4);
     expect(html).not.toContain("lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]");
   });
 
   it("keeps solo text-only stories stacked in the left column at the same width as illustrated stories", () => {
-    const studies = reviewSections(solidcraft);
+    // oracle-change: Exercise the solo layout independently of the revision clip.
+    const first = reviewSections(solidcraft).at(0);
+    assert(first?.kind === "story");
+    const studies = [{ ...first, clip: undefined }];
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <MemoryRouter>
@@ -201,7 +205,8 @@ describe("store Highlights and plain-text stripping", () => {
     }
   });
 
-  it("includes the Desktop + AI account note above Mods in listing Markdown and on notecraft/lightcraft web pages", () => {
+  // oracle-change: Connection requirements belong in setup.
+  it("describes mods without an account prompt above Mods in listing Markdown and on notecraft/lightcraft web pages", () => {
     const pages = new Map(
       buildStorePages("true").map((page) => [page.path, page.markdown]),
     );
@@ -211,8 +216,8 @@ describe("store Highlights and plain-text stripping", () => {
       assert.isDefined(md);
       const modsSection = md.split("## Mods\n\n").at(1) ?? "";
       const beforeBullets = modsSection.split("\n- ").at(0) ?? "";
-      expect(beforeBullets).toContain("Agent-Native desktop app");
-      expect(beforeBullets).toContain("AI account");
+      expect(beforeBullets).toContain("Agent-Native");
+      expect(beforeBullets).not.toContain("AI account");
     }
 
     for (const id of ["notecraft", "lightcraft"]) {
@@ -230,11 +235,9 @@ describe("store Highlights and plain-text stripping", () => {
       );
       const modsSection =
         html.split('id="mods"').at(1)?.split("</section>").at(0) ?? "";
-      expect(modsSection).toContain("Agent-Native desktop app");
-      expect(modsSection).toContain("AI account");
-      expect(modsSection.includes(enUS.store.getPaused)).toBe(
-        id === "lightcraft",
-      );
+      expect(modsSection).toContain("Agent-Native");
+      expect(modsSection).not.toContain("AI account");
+      expect(modsSection).not.toContain("Get is paused");
     }
   });
 });

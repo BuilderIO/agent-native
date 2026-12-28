@@ -1,5 +1,5 @@
 import { browserPerformance } from "../browser-performance";
-import { braveScroll, braveVerticalTabs, clipSlide } from "../clips";
+import { braveSlide, braveVerticalTabs } from "../clips";
 import type { AppGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -8,8 +8,6 @@ export const brave: AppGuide = {
   id: "brave",
   name: "Brave",
   path: "/apps/reviews/brave/",
-  quickTake:
-    "Choose **Brave** for built-in ad blocking. Stick with Chrome if you rely on your Google Account to sync devices.",
   title: "Brave Browser review 2027: Is it worth switching from Chrome?",
   description:
     "Brave suits Chrome users who want built-in ad blocking and access to the Chrome Web Store. Keep Chrome if you rely on Google to sync your devices.",
@@ -21,7 +19,7 @@ export const brave: AppGuide = {
   choice: "A free Google Chrome alternative with built-in ad blocking",
   reason:
     "Brave says it blocks third-party ads from the start, and it takes Chrome extensions.",
-  slides: [clipSlide(braveScroll)],
+  slides: [braveSlide],
   hideOriginalGallery: true,
   headline: "What can I keep from Chrome?",
   body: "**Your tab groups can look much the same in Brave.** As in Chrome, you can name a group, move your tabs to a sidebar or put two pages side by side.",

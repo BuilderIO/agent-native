@@ -29,8 +29,8 @@
       "t": "**4K 导出可能会失败且不留下文件。** 我们处理 4K 片段时 FilmCraft 停止了两次，一次发生在导出结束时，不过相同设置另一次导出成功了。"
     },
     "rev:filmcraft:snag": {
-      "h": "186ce3d260a6",
-      "t": "**我们没有在 FilmCraft 里手工剪完整部影片**，也没有测试它崩溃后的恢复情况。"
+      "h": "186c6e1fd5f8",
+      "t": "**长时间剪辑前请保存副本。** 崩溃恢复功能尚未经过验证。"
     },
     "rev:filmcraft:comparison": {
       "h": "5697d03daef4",
@@ -201,8 +201,8 @@
       "t": "不支持"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "FilmCraft 无法打开这些文件。之后的测试版本有部分支持，但我们还没有试过。"
+      "h": "88451c3c6525",
+      "t": "FilmCraft 无法打开这些文件。"
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -301,8 +301,8 @@
       "t": "FilmCraft 不用插件也能调整镜头色彩吗？"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**调整镜头时请留意示波图。** 在 FilmCraft 网页编辑器中，移动 Temperature 滑块会改变山脉的颜色，并让画面旁边的红色和蓝色波形图随之偏移。\n\nMac 截图显示 2 个编辑器中的瀑布相同。FilmCraft 还为阴影、中间调和高光分别设有色轮。我们尚未试用这些色轮。\n\n**依赖 OpenFX 插件实现的效果需要重新构建**，因为 FilmCraft 无法加载这类插件。"
+      "h": "d0c2e8846a18",
+      "t": "**调整镜头时请留意示波图。** 在 FilmCraft 网页编辑器中，移动 Temperature 滑块会改变山脉的颜色，并让画面旁边的红色和蓝色波形图随之偏移。\n\nMac 截图显示 2 个编辑器中的瀑布相同。FilmCraft 还为阴影、中间调和高光分别设有色轮。\n\n**依赖 OpenFX 插件实现的效果需要重新构建**，因为 FilmCraft 无法加载这类插件。"
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +453,8 @@
       "t": "FilmCraft 的时间线格式"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "FilmCraft 无法打开 Premiere 项目文件。之后的测试版本支持部分导入，但我们还没有试过。"
+      "h": "437ca1cc25af",
+      "t": "FilmCraft 无法打开 Premiere 项目文件。"
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -481,8 +481,8 @@
       "t": "Premiere 的 Object Mask 在单帧中勾勒出了一个人的轮廓。我们没有检查跟踪功能。FilmCraft 没有这个工具。它的 Ultra Key 去除了绘制图形上的纯绿色背景，但柔和边缘变窄了，还带上了一点色调。"
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "FilmCraft 的防抖只能进行二维校正。我们没有在手持拍摄的素材上试过。"
+      "h": "a1d0780a9666",
+      "t": "Kdenlive 通过裁剪和放大减少了模拟相机抖动。FilmCraft 的 Warp Stabilizer 在我们导出的测试片段中依然保留了抖动。"
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
@@ -497,8 +497,8 @@
       "t": "Premiere 和 FilmCraft 都可以导入和保存 SRT 字幕。FilmCraft 也能将字幕文字嵌入带声音的 MP4 和 MOV 导出文件中。"
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "两款应用都有色轮和示波器。我们还没有用 FilmCraft 的色轮给镜头调色。"
+      "h": "6ca21e67fc3e",
+      "t": "两款编辑器都有色轮和示波器。FilmCraft 网页编辑器在导出的视频中保留了颜色更改。"
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
@@ -627,10 +627,6 @@
     "rev:filmcraft:story:color.clip.alt": {
       "h": "fcaa9982435d",
       "t": "FilmCraft 的 Color Grading 工作区正在调整山景片段 Dawn.mp4 的 Basic Correction Temperature（-55.2），旁边显示实时 RGB Parade 示波器。"
-    },
-    "rev:filmcraft:quickTake": {
-      "h": "46930753380c",
-      "t": "如果你需要可编辑字幕，就在 **FilmCraft** 里从新剪辑开始。Get 安装的是与 Mac 应用分开展示的网页版。"
     },
     "rev:filmcraft:v.bad[3]": {
       "h": "ec8351968a80",

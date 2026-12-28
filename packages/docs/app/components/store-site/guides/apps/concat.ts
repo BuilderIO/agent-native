@@ -1,3 +1,4 @@
+import { concatJoinClips } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -6,8 +7,6 @@ export const concat: AppGuide = {
   id: "concat",
   name: "Concat",
   path: "/apps/reviews/concat/",
-  quickTake:
-    "Try the **Concat** beta for short videos you shoot yourself, especially if you reuse a caption style.",
   title: "Concat review 2027: Can it replace CapCut for captioned shorts?",
   description:
     "Concat suits people who cut and caption their own videos for free. Keep CapCut if you edit on an iPhone or start with ready-made templates.",
@@ -18,7 +17,7 @@ export const concat: AppGuide = {
     "Concat can turn a voiceover into captions on your computer. You can correct the words, change their timing and save a separate subtitle file for free.",
   verdict: {
     intro:
-      "Speed up the narration in **Concat** and the captions follow. The next clip can stay put, leaving a gap.",
+      "**Concat** makes it easy to cut and caption short videos on your computer. CapCut is a better fit if you edit on your phone or start from templates.",
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
       "**You can finish a video without paying.** You don’t need an account. Our standard export and a six-second 4K clip both came out without a visible watermark. On Mac, CapCut can generate captions for free, but exporting a video with them may require Pro.",
@@ -95,11 +94,12 @@ export const concat: AppGuide = {
     {
       kind: "story",
       id: "join-clips",
+      clip: concatJoinClips,
       heading: "Can you line up and preview several clips on the timeline?",
       blocks: [
         {
           text: [
-            "**Yes. Dragging clips onto track V1 snaps them back-to-back in order.** Scrubbing the playhead across the sequence previews each shot immediately, and selecting clips on the track lets you clear them when you want to start over.",
+            "**Yes. Drag the clips onto track V1.** They snap together in order. Press Play to watch the joined sequence.",
           ],
         },
       ],
@@ -146,7 +146,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "background-removal",
       heading: "Can you place a picture over your video in Concat?",
-      body: "**Yes, with a photo or a second video.** Our circular photo mask stayed in place after reopening.\n\nUsing Concat’s MCP tools, we put a smaller video in the top right corner of another one. The layout survived reopening, and both videos played in the exported MP4. We haven’t tested a live webcam.\n\n**Don’t count on Concat to clean up an uneven background.** Color keying left streaks along edges on an uneven sky in our test, and we haven’t tried an actual green screen or automatic person cutout.",
+      body: "**Yes, with a photo or a second video.** Our circular photo mask stayed in place after reopening.\n\nUsing Concat’s MCP tools, we put a smaller video in the top right corner of another one. The layout survived reopening, and both videos played in the exported MP4. We haven’t tested a live webcam.\n\n**Don’t count on Concat to clean up an uneven background.** Color keying left streaks along edges on an uneven sky in our test, though we could remove a green background in a separate export. Automatic cutout also isolated a person.",
       images: [
         {
           label: "Concat, circular mask",
@@ -169,7 +169,7 @@ export const concat: AppGuide = {
           app: "CapCut project",
           cells: [
             { status: "partial", text: "One-way import" },
-            "Cuts, speed changes, music and picture-in-picture survived. Check titles and transitions before you export.",
+            "Simple cuts survived. In a more complex edit, the clip playing at double speed disappeared.",
           ],
         },
         {
@@ -190,14 +190,14 @@ export const concat: AppGuide = {
       caption:
         "We couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.",
     },
-    body: "**Check the imported timeline.** Effects, filters, transitions, stickers, keyframes and masks stay behind, and we found no way to send an editable timeline back to CapCut.\n\n**Select the individual project folder.** Choosing its parent folder gives an error.",
+    body: "In Concat, choose **File → Open project** and select the project folder itself. Choosing its parent folder gives an error.\n\n**Compare the timeline with CapCut before deleting anything.** Outside the ten scored projects, one edit lost a double-speed clip, effects, transitions, music fades and title styling. In another, the sticker and rectangular mask disappeared. Size and position stayed at their final values instead of changing during playback. If you delete a clip, check for a gap before exporting.",
     evidence: {
       label: "What Concat leaves out on import",
       href: "https://github.com/jub0t/Concat/blob/v0.2.14/src/crates/concat-host/src/capcut.rs#L90-L95",
     },
   },
   takeaway:
-    "**We’d switch to Concat to correct captions for a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version.\n\n**Audio quality and sync aren’t verified yet.** We haven’t listened to a finished mix, judged noise reduction by ear or checked lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.**",
+    "**We’d switch to Concat to correct captions for a voiceover.** Concat lets you correct the captions, put the words on screen and keep a separate subtitle file for the next version.\n\n**Check your mix before sharing.** All three takes played at the right times in one export. We checked timing only, without listening or checking lip sync.\n\n**Keep CapCut if you edit on an iPhone, rely on its phone templates, need automatic motion tracking or share editable projects with other CapCut users.**",
   activity:
     "Concat first came out in August 2026. It had **a public release in September, October and November**, its first three full months. That’s a short history for a beta.",
   method: [
@@ -217,7 +217,7 @@ export const concat: AppGuide = {
       "Six video excerpts had no audio track and six had silent tracks. The Linux machine had no audio output.",
     ],
     [
-      "We set fades, mixed music with narration and enabled Reduce noise, but couldn’t listen to the mix or judge noise reduction.",
+      "In a project we made in CapCut 10.0.0 outside the ten scored projects, Concat 0.2.14 lost a sticker and a rectangular mask. Scale and position keyframes became fixed at their final values. Deleting the middle clip left a gap. After saving, quitting and reopening, we could still edit the clips and change their size and position. No warning appeared in the first eight seconds. We didn’t check other mask shapes.\n\nWith audio tracks in the source clips, Concat exported a 20.28-second MP4 that matched its preview at four points. The double-speed clip was missing. With no audio tracks in the source videos, export failed.\n\nOn Mac, Concat 0.2.14 kept all three speech takes within 0.1 ms of their expected positions with effects off. In a separate single-clip export with Reduce noise on, the audio was 25 ms late throughout. We didn’t isolate the cause or listen to the mix.",
     ],
     [
       "On Linux, we checked the controls for titles, stickers and masks against Concat’s published source. Concat confirmed a template save.",
@@ -278,18 +278,18 @@ export const concat: AppGuide = {
     ramps:
       "CapCut asked for Pro when we tried to export with the Montage speed curve on Mac. Concat’s Hero speed curve shortened narration and shifted captions automatically. The Montage curve shortened a clip and left a gap before the next photo.",
     green:
-      "CapCut removed a green background in a free Mac export. Concat’s color key left streaks on an uneven blue sky; we didn’t test an actual green screen.",
+      "CapCut removed a green background in a free Mac export. Concat removed a green background in the exported video, but its color key left streaks on an uneven blue sky.",
     cutout:
-      "CapCut removed the background from a still picture in the preview but asked for Pro to export it. We haven’t tried Concat’s automatic cutout on people.",
+      "CapCut removed the background from a still picture in the preview but asked for Pro to export it. Concat isolated a person in the exported video.",
     color:
       "Concat has Lift, Gamma and Gain wheels under Adjust. We found no scopes there. CapCut’s scopes are free, but exporting with the color wheels needs Pro.",
     noise:
-      "CapCut asked for Pro to export with Reduce noise. We turned on noise removal in Concat but haven’t listened to the result.",
+      "CapCut asked for Pro to export with Reduce noise. The noise level dropped in Concat’s export, but we didn’t judge the sound by ear.",
     steady:
-      "CapCut asked for Pro to export stabilized video on Mac. We haven’t tried Concat’s stabilization on handheld footage.",
+      "CapCut asked for Pro to export stabilized video on Mac. Concat reduced shake in our exported test clip.",
     tracking:
       "CapCut required Pro to export a video with a sticker tracking a moving object. Concat’s Tracking setting only changes letter spacing. We found no automatic motion tracking for stickers, titles or masks, so use position keyframes instead.",
-    tts: "CapCut for Mac exported generated speech for free. We didn’t judge the voice quality or try text to speech in Concat.",
+    tts: "CapCut for Mac exported generated speech for free. Concat generated speech after a 366 MB voice download. We didn’t judge voice quality.",
     phone:
       "CapCut offers iPhone and Android versions. Concat has an Android version, but its iPhone builds have stopped.",
     watermark:

@@ -57,8 +57,8 @@
       "t": "ComfyUI 可以保存生成图片的步骤，方便您免费重复使用。既然在 Midjourney 里输入一句话就能开始，这些额外的设置值得吗？"
     },
     "rev:comfyui:v.intro": {
-      "h": "e8e88d0e6b98",
-      "t": "需要同风格的另一张图？**ComfyUI** 可以把工作流保存在原始 PNG 内部。"
+      "h": "4df958442483",
+      "t": "**ComfyUI** 让你能保存一系列图像编辑操作并在新图片中重复使用。如果你只是想尝试某个想法，Midjourney 所需的配置更少。"
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",
@@ -529,12 +529,12 @@
       "t": "上面的工作流程使用 SD 1.5 inpainting，在你自己的电脑上运行。如果想要更控制替换形状，控制模型可以遵循轮廓或姿势。我们还没有尝试这一步。"
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "ComfyUI 空白画布上，放下一个已保存的工作流 PNG 会恢复四个已连接的节点（Load Image、Upscale Image、Sharpen Image 和 Preview Image）及其设置，预览为空，然后清除工作流回到空白画布"
+      "h": "c53bbd0591a6",
+      "t": "ComfyUI 画布上出现四个相连的节点，随后画布清空。"
     },
     "rev:comfyui:story:boxes.clip.alt": {
-      "h": "aa85733958a4",
-      "t": "CPU 本地回环的 ComfyUI 0.50.0 前端 1.62.4 里有一条合成花园图像工作流，把中间的 Upscale Image 框从 512 拖到 1024 并向右拖再拖回，链接保持连接，然后输回 512 恢复初始工作流"
+      "h": "5f9785cc6a28",
+      "t": "在 ComfyUI 中移动 Upscale Image 节点时保持其连接完好。"
     },
     "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
       "h": "5931a4b655de",
@@ -551,10 +551,6 @@
     "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
       "h": "3fb0cf8301a2",
       "t": "ComfyUI API 600x450"
-    },
-    "rev:comfyui:quickTake": {
-      "h": "dd6cf978e088",
-      "t": "需要用本地模型做可重复的工作时请选择 **ComfyUI**。从提示词尝试想法，Midjourney 更简单。"
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Vikunja 是一款開源待辦事項應用程式，可在自己的伺服器上執行，也可以付費使用代管服務。您可以和別人共用專案，並以清單、看板、表格或時間軸檢視。手機應用程式尚未完成，重複日期的設定也比 Todoist 簡單。"
     },
     "rev:vikunja:v.intro": {
-      "h": "40dfc6f0cd58",
-      "t": "將 Todoist 格式的 CSV 匯入自架版 **Vikunja** 時，每週期限可能毫無警告地消失。"
+      "h": "746fe1abbf02",
+      "t": "自架 **Vikunja** 可讓你分享專案而無需按人頭付費。Todoist 則為週期性任務提供更多選項。"
     },
     "rev:vikunja:v.good[0]": {
       "h": "99fbde328fd6",
@@ -393,12 +393,12 @@
       "t": "未測試"
     },
     "rev:vikunja:perf": {
-      "h": "66cddafa543d",
-      "t": "**匯入專案時 Vikunja 較快；進入第一項任務時 Todoist 較早。**兩者都在兩秒以內將 250 項任務標記完成。"
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
     },
     "orig:todoist:perf.summary": {
-      "h": "66cddafa543d",
-      "t": "**匯入專案時 Vikunja 較快；進入第一項任務時 Todoist 較早。**兩者都在兩秒以內將 250 項任務標記完成。"
+      "h": "435e86bb87fc",
+      "t": "**匯入專案時 Vikunja 較快。進入第一項工作時 Todoist 較快。** 兩者標記大量工作完成的速度大致相同。"
     },
     "orig:todoist:perf.scope": {
       "h": "bc23906f083f",
@@ -433,12 +433,8 @@
       "t": "自架 Vikunja 2.9.1 的 Autumn Launch 專案清單中，Share this project 會開啟一個設為唯讀權限的連結共享對話框，然後 Cancel 關閉對話框回到專案清單"
     },
     "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
-      "h": "c69cfa268cd4",
-      "t": "自架 Vikunja 2.9.1 裡有一份虛構的 Studio upkeep 清單，輸入 Water studio ferns every 2 weeks 會建立期限在 2 小時後的任務，開啟其詳情顯示 Repeat Every 2 weeks，然後刪除後即恢復清單"
-    },
-    "rev:vikunja:quickTake": {
-      "h": "15fc118ff564",
-      "t": "在自架版 **Vikunja** 中，請在任務內部編輯日期。拖曳時間軸條塊可能會讓截止日期保持不變。"
+      "h": "6a12207e4538",
+      "t": "Vikunja 中的工作詳情顯示該工作每兩週重複一次。"
     }
   }
 }

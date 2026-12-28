@@ -3004,6 +3004,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "Escribe con títulos, listas e imágenes"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "Buscar en todas las páginas"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "Crear tus propias plantillas"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "Sincronizar tus dispositivos"
       }
     },
     "omnigraffle": {
@@ -8240,6 +8252,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "Écrire avec des titres, des listes et des images"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "Rechercher dans toutes les pages"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "Créer ses propres modèles"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "Synchroniser ses appareils"
       }
     },
     "omnigraffle": {
@@ -13504,6 +13528,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "Mit Überschriften, Listen & Bildern schreiben"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "Alle Seiten durchsuchen"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "Eigene Vorlagen erstellen"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "Geräte synchronisieren"
       }
     },
     "omnigraffle": {
@@ -18732,6 +18768,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "Escrever com títulos, listas e imagens"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "Pesquisar em todas as páginas"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "Criar seus próprios modelos"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "Sincronizar seus dispositivos"
       }
     },
     "omnigraffle": {
@@ -23964,6 +24012,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "使用标题、列表和图片写作"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "搜索所有页面"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "创建自己的模板"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "在设备间同步"
       }
     },
     "omnigraffle": {
@@ -29180,6 +29240,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "使用標題、清單與圖片編寫"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "搜尋所有頁面"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "建立自己的範本"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "在裝置間同步"
       }
     },
     "omnigraffle": {
@@ -34372,6 +34444,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "見出し・リスト・画像を使って書く"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "すべてのページを検索"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "独自のテンプレートを作成"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "デバイス間で同期"
       }
     },
     "omnigraffle": {
@@ -39572,6 +39656,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "제목, 목록, 사진으로 글쓰기"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "모든 페이지 검색"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "나만의 템플릿 만들기"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "기기 간 동기화"
       }
     },
     "omnigraffle": {
@@ -44808,6 +44904,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "शीर्षकों, सूचियों और चित्रों के साथ लिखें"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "सभी पेजों में खोजें"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "अपने टेम्पलेट बनाएँ"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "अपने डिवाइस सिंक में रखें"
       }
     },
     "omnigraffle": {
@@ -50072,6 +50180,18 @@
       "format-pages": {
         "english": "Write with headings, lists and pictures",
         "name": "الكتابة بالعناوين والقوائم والصور"
+      },
+      "search": {
+        "english": "Search every page",
+        "name": "البحث في جميع الصفحات"
+      },
+      "templates": {
+        "english": "Make your own templates",
+        "name": "إنشاء قوالبك الخاصة"
+      },
+      "sync": {
+        "english": "Keep your devices in sync",
+        "name": "مزامنة أجهزتك"
       }
     },
     "omnigraffle": {

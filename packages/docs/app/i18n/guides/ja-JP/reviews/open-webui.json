@@ -105,8 +105,8 @@
       "t": "アプリが提供する機能を確認しました。回答の質は、選ぶモデルによって異なります。"
     },
     "rev:open-webui:method[3][0]": {
-      "h": "452183266835",
-      "t": "アクティビティのグラフはコード変更の回数を示しています。開発の評価では、日付付きのアプリリリースがあった月を数えています。"
+      "h": "d1a5366dce5b",
+      "t": "アクティビティのグラフはコード変更の回数を示しています。"
     },
     "rev:open-webui:method[4][0]": {
       "h": "03e9926f9894",
@@ -723,10 +723,6 @@
     "rev:open-webui:story:extra-setup.clip.alt": {
       "h": "436d70387991",
       "t": "隔離された Open WebUI 0.14.3 の Admin Settings Web Search ページで、Enable Web Search をオンにすると Web Search Confirmation トグル、閉じた Web Search Engine セレクター、Search Limits、Domain Filter List が表示され、オフに戻すと再び隠れ、API キーの入力、エンジンの選択、検索の実行はいずれもありません"
-    },
-    "rev:open-webui:quickTake": {
-      "h": "3e8bb06f2062",
-      "t": "ローカルチャットには **Open WebUI** を選んでください。フル版にはドキュメント検索があり、インストール版では省かれています。"
     }
   }
 }

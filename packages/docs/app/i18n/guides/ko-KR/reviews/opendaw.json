@@ -405,8 +405,8 @@
       "t": "Ableton과 Live는 Ableton AG의 상표이며, Ableton AG는 이 가이드와 관련이 없습니다."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**음표가 매우 빽빽한 곡에서도 Helio와 Ableton Live는 계속 빨랐습니다.** openDAW는 기다려야 했습니다. 모든 음표를 옮기는 데 약 7초, 오디오 저장에 약 16초가 걸렸습니다. 작은 곡은 더 빠르게 느껴질 수 있지만 측정하지 않았습니다.\n\n이 결과는 openDAW 웹사이트에 대한 것입니다. Get은 다른 에디션을 설치합니다."
+      "h": "ac18dc5b229c",
+      "t": "**음표가 아주 빽빽한 곡에서도 Helio와 Ableton Live는 빠르게 동작했습니다.** openDAW는 모든 음표를 옮기고 오디오를 저장할 때 기다리게 했습니다. 작은 곡은 더 빠르게 느껴질 수 있지만 측정하지는 않았습니다.\n\n이 결과는 openDAW 웹사이트에 해당합니다. Get은 다른 에디션을 설치합니다."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -463,10 +463,6 @@
     "rev:opendaw:story:saving.clip.alt": {
       "h": "95be6411a97d",
       "t": "시딩된 드럼과 베이스 프로젝트가 있는 openDAW Studio 웹 앱에서 앱 메뉴가 휴대용 .odb 번들을 위한 Save Bundle File to Disk를 강조 표시하고, Escape를 누르면 메뉴가 닫혀 프로젝트로 돌아갑니다"
-    },
-    "rev:opendaw:quickTake": {
-      "h": "e001144e855f",
-      "t": "내장 악기를 위해 **openDAW**를 써 보세요. VST 플러그인에 의존하는 파트는 오디오로 가져오세요."
     }
   }
 }

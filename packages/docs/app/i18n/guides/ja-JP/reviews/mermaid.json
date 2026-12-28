@@ -591,10 +591,6 @@
     "rev:mermaid:story:picture.clip.alt": {
       "h": "de45d73d615c",
       "t": "架空の5ノードのフライトプランフローチャートを表示する Mermaid Live Editor で、Export メニューを開くと SVG の横で Download PNG がハイライトされ、Escape を押すとメニューが閉じてエディターに戻ります"
-    },
-    "rev:mermaid:quickTake": {
-      "h": "1627c9deb353",
-      "t": "テキストとして修正する図には **Mermaid Live Editor** を選んでください。変更のたびに新しいリンクを送りましょう。"
     }
   }
 }

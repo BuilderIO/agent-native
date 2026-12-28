@@ -49,8 +49,8 @@
       "t": "Helio 是一款免費應用程式，可在同一個音符網格上編寫旋律與和弦。錄製人聲或吉他，以及混音，都要在另一款應用程式中進行。"
     },
     "rev:helio:v.intro": {
-      "h": "2b4ed74a8a5a",
-      "t": "在聽見之前先發現錯音。**Helio** 會在旋律和低音的背後醒目顯示你選擇的音階。"
+      "h": "0a58d7d991d0",
+      "t": "**Helio** 將旋律、和弦與低音整合在同一個網格上，方便你一同編寫各個聲部。若要錄製人聲或吉他，你還需要其他應用程式。"
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",
@@ -85,8 +85,8 @@
       "t": "Helio 音符編輯器中的四個不同顏色聲部，上方標示 A Dorian 和 A Ionian"
     },
     "rev:helio:perf": {
-      "h": "58834fe0eea1",
-      "t": "**面對音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 讓我們等了很久：移動全部音符花了約七秒，儲存音訊約十六秒。較小的歌曲可能感覺更快，但我們沒有測過。\n\n這些結果適用於 openDAW 的網站。「Get」安裝的是另一個版本。"
+      "h": "ac18dc5b229c",
+      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。較小的歌曲可能感覺較快，但我們沒有計時。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -377,8 +377,8 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商標；Ableton AG 與本指南無關。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "58834fe0eea1",
-      "t": "**面對音符非常密集的歌曲，Helio 和 Ableton Live 依然很快。** openDAW 讓我們等了很久：移動全部音符花了約七秒，儲存音訊約十六秒。較小的歌曲可能感覺更快，但我們沒有測過。\n\n這些結果適用於 openDAW 的網站。「Get」安裝的是另一個版本。"
+      "h": "ac18dc5b229c",
+      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。較小的歌曲可能感覺較快，但我們沒有計時。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
@@ -451,10 +451,6 @@
     "rev:helio:story:scales.clip.alt": {
       "h": "8178f9032b6c",
       "t": "Mac 版 Helio 3.18 的內建範例曲顯示 A Dorian 和 A Ionian 段落，把 A Dorian 調號循環到 A Phrygian 會改變反白列而音符不動，再循環回去即恢復 A Dorian"
-    },
-    "rev:helio:quickTake": {
-      "h": "26feb28554ab",
-      "t": "在 Mac 上試試 **Helio** 的不同結尾，再回到已儲存的版本。人聲請在別處錄製。"
     }
   }
 }

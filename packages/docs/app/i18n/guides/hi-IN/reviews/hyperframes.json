@@ -397,12 +397,12 @@
       "t": "GitHub, 2026, Linux पर"
     },
     "rev:hyperframes:perf": {
-      "h": "15ec06cd865e",
-      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से लगभग दो से पाँच गुना तेज़ रेंडर किए।** इसमें 5.5 से 19 सेकंड लगे, और EffectCraft में 16 से 92 सेकंड।"
+      "h": "eeaa957b11b3",
+      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से कहीं तेज़ी से रेंडर किए।**"
     },
     "rev:hyperframes:perfText.summary": {
-      "h": "15ec06cd865e",
-      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से लगभग दो से पाँच गुना तेज़ रेंडर किए।** इसमें 5.5 से 19 सेकंड लगे, और EffectCraft में 16 से 92 सेकंड।"
+      "h": "eeaa957b11b3",
+      "t": "**Mac पर HyperFrames ने ये वीडियो EffectCraft के वेब संस्करण से कहीं तेज़ी से रेंडर किए।**"
     },
     "rev:hyperframes:perfText.scope": {
       "h": "d63962c323e7",
@@ -421,12 +421,8 @@
       "t": "हमने समय कैसे मापा और हर बार के नतीजे"
     },
     "rev:hyperframes:story:without-code.clip.alt": {
-      "h": "2917a143a5e2",
-      "t": "Autumn show टाइटल कार्ड का HyperFrames Studio पूर्वावलोकन जहाँ टाइटल पर क्लिक करने से उसके Inspector सेटिंग्स खुलते हैं, शब्दों को Winter show में और आकार को 58px से 76px में संपादित करने से पूर्वावलोकन लाइव अपडेट होता है, फिर Autumn show को 58px पर बहाल करने से टाइटल का चयन हट जाता है"
-    },
-    "rev:hyperframes:quickTake": {
-      "h": "980453560c8c",
-      "t": "डेटा से बनाए जाने वाले वीडियो के लिए **HyperFrames** का उपयोग करें। ग्रीन-स्क्रीन काम के लिए After Effects रखें।"
+      "h": "1384cf00c551",
+      "t": "HyperFrames Studio पूर्वावलोकन में टाइटल को Autumn show से Winter show में और फिर वापस बदलते हुए दिखाता है।"
     }
   }
 }

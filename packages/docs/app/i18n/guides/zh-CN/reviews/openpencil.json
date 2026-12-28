@@ -57,8 +57,8 @@
       "t": "OpenPencil 可免费编辑本地 Figma 文件。看看它如何处理设计改动，以及在原型、插件和团队库方面有哪些不足。"
     },
     "rev:openpencil:v.intro": {
-      "h": "0d9ca2879c0a",
-      "t": "设计在 **OpenPencil** 中可能看起来不对，但同事用 Figma 打开时仍能完好返回。"
+      "h": "e5ed1e986ae0",
+      "t": "**OpenPencil** 让你无需账号即可离线编辑 Figma 文件。如果你需要将界面串联为原型，请继续使用 Figma。"
     },
     "rev:openpencil:v.good[0]": {
       "h": "0d04df1d7c84",
@@ -97,8 +97,8 @@
       "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "rev:openpencil:perf": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三项任务都很快。** 复制几百个形状，OpenPencil 用了大约十二秒；粘贴大型图稿时停顿最久的是 Agent-Native Design（我们的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 用了大约一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
     },
     "rev:openpencil:method[0][0]": {
       "h": "b075618d4baa",
@@ -151,10 +151,6 @@
     "rev:openpencil:method[6][2]": {
       "h": "c6cd6f6d03d4",
       "t": "和 Agent-Native 版本的设置。我们没有测试实时编辑或 AI 聊天。"
-    },
-    "rev:openpencil:method[7][0]": {
-      "h": "e2f0698615e4",
-      "t": "开发评分是指自首次发布以来，有公开版本的完整自然月占比，最多统计最近 12 个月。OpenPencil 于 March 1, 2026 首次发布，6 月和 7 月没有发布版本。"
     },
     "rev:openpencil:compat.heading": {
       "h": "9286d9b4a3c7",
@@ -497,8 +493,8 @@
       "t": "适合想要开源设计服务器和原型工具的团队"
     },
     "orig:figma:perf.summary": {
-      "h": "f087c9184a9f",
-      "t": "**FigCraft 三项任务都很快。** 复制几百个形状，OpenPencil 用了大约十二秒；粘贴大型图稿时停顿最久的是 Agent-Native Design（我们的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 用了大约一秒。"
+      "h": "7283a8976deb",
+      "t": "**FigCraft 在三项任务中都保持快速。** OpenPencil 复制大量形状较慢，而粘贴大型图稿时停顿最久的是 Agent-Native Design（我们自己的产品）。\n\n导出图片在三者中都感觉很快，不过 Design 稍慢。"
     },
     "orig:figma:perf.scope": {
       "h": "99ae484e6bae",
@@ -603,10 +599,6 @@
     "rev:openpencil:story:edit-a-figma-file.clip.alt": {
       "h": "38b187c8b51f",
       "t": "OpenPencil 全屏演示画布上选中了虚构的 Hello. 标题，双击把它编辑为 Spring launch notes are ready for everyone today，然后撤销恢复 Hello."
-    },
-    "rev:openpencil:quickTake": {
-      "h": "efe6b29ef44d",
-      "t": "用 **OpenPencil** 无需账号离线设计。需要链接整个页面的原型时请保留 Figma。"
     }
   }
 }

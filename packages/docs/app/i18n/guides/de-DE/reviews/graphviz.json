@@ -556,25 +556,17 @@
       "h": "193ca7001e06",
       "t": "Flugrouten, die als Netzwerk mit der fdp-Engine in Graphviz Online angeordnet sind, mit dem DOT-Text links und dem Graphen rechts. Ziehen verschiebt das gesamte Netzwerk im Rahmen, dann zurück an den Ausgangspunkt."
     },
-    "rev:graphviz:story:exact.clip.alt": {
-      "h": "bbbcbd78c577",
-      "t": "Graphviz Online mit einem fiktiven kreisförmigen Routengraphen im dot-Layout, bei dem der Wechsel der Engine zu neato und das Tippen von HillStation [pos=\"1,5!\"] HillStation oben in der Mitte festpinnt, während sich die anderen Orte darum ordnen, und Undo und der Wechsel zurück zu dot dann das Layout wiederherstellen"
-    },
     "rev:graphviz:story:flowchart.clip.alt": {
       "h": "05d89f29c88f",
       "t": "Graphviz Online mit einem fiktiven Flugverspätungs-Flussdiagramm, bei dem die Eingabe von C -> D; Announce live in der Vorschau mit Board verbindet und die Wiederherstellung des ursprünglichen Textes Board dann wieder trennt"
-    },
-    "rev:graphviz:story:share.clip.alt": {
-      "h": "87d36aa625fe",
-      "t": "Graphviz Online mit einer fiktiven kreisförmigen Routenkarte neben seinem DOT-Editor, bei dem das Verschieben der Karte und das Ausblenden des Editors der Karte das ganze Fenster gibt und das erneute Einblenden des Editors dann die geteilte Ansicht wiederherstellt"
     },
     "rev:graphviz:story:arrange.clip.alt": {
       "h": "c9546fc67fc1",
       "t": "Graphviz Online mit einem fiktiven Drei-Cluster-Routendiagramm in horizontalem LR-Layout, bei dem ein Doppelklick auf LR und das Tippen von TB die Cluster vertikal neu zeichnet und Undo der Eingabe dann das genaue horizontale Layout wiederherstellt"
     },
     "orig:omnigraffle:perf.summary": {
-      "h": "418a4a11044a",
-      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online öffnete den Graphen am schnellsten, brauchte aber mehr als viermal so lange wie die beiden anderen, um eine Beschriftung zu ändern oder den Graphen auszutauschen. OmniGraffle öffnete ihn am langsamsten."
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online hat den Graphen am schnellsten geöffnet, war aber beim Ändern einer Beschriftung oder beim Austauschen des Graphen deutlich langsamer als die beiden anderen. OmniGraffle war beim Öffnen am langsamsten."
     },
     "orig:omnigraffle:perf.scope": {
       "h": "cd6454198007",
@@ -593,12 +585,8 @@
       "t": "So haben wir gemessen und alle Durchläufe"
     },
     "rev:graphviz:perf": {
-      "h": "418a4a11044a",
-      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online öffnete den Graphen am schnellsten, brauchte aber mehr als viermal so lange wie die beiden anderen, um eine Beschriftung zu ändern oder den Graphen auszutauschen. OmniGraffle öffnete ihn am langsamsten."
-    },
-    "rev:graphviz:quickTake": {
-      "h": "44f46f902761",
-      "t": "Wähle **Graphviz Online**, wenn dein Diagramm als Verbindungsliste beginnt. Halte sensible Diagramme von geteilten Links fern."
+      "h": "3c7e65e4541c",
+      "t": "**Excalidraw war bei unseren drei Flussdiagramm-Aufgaben insgesamt am schnellsten.** Graphviz Online hat den Graphen am schnellsten geöffnet, war aber beim Ändern einer Beschriftung oder beim Austauschen des Graphen deutlich langsamer als die beiden anderen. OmniGraffle war beim Öffnen am langsamsten."
     },
     "rev:graphviz:v.bad[4]": {
       "h": "7e39f6df81ed",

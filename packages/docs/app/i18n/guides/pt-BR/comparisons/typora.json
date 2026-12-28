@@ -121,8 +121,8 @@
       "t": "MarkText em um tema escuro com um título, uma tabela, um bloco de código e uma fórmula em uma página"
     },
     "alt:typora:app:marktext.slides[1].alt": {
-      "h": "6277935f8c39",
-      "t": "MarkText em um tema escuro com arquivos e títulos de seção ao lado de um rascunho sobre marés"
+      "h": "3bfcde3482f9",
+      "t": "MarkText usando o tema Nord com arquivos e títulos de seção ao lado de um rascunho sobre marés"
     },
     "alt:typora:app:marktext.rev.intro": {
       "h": "a634b4afdcaf",
@@ -545,28 +545,28 @@
       "t": "Zettlr"
     },
     "cmp:typora:qa[3][0]": {
+      "h": "5652836bd4ee",
+      "t": "Um romance inteiro vai deixar minha digitação lenta?"
+    },
+    "cmp:typora:qa[3][1]": {
+      "h": "656082d5ec09",
+      "t": "**Não deixou em nenhum dos três apps.** Com Moby-Dick em um único arquivo, digitar no meio do livro pareceu rápido no Typora, MarkText e Zettlr. Cada letra apareceu em menos de um oitavo de segundo. Pesquisar uma palavra perto do fim levou cerca de um quarto de segundo ou menos."
+    },
+    "cmp:typora:qa[3][2]": {
+      "h": "dd20f0902248",
+      "t": "Resultados de digitação e busca (M4 Mac)"
+    },
+    "cmp:typora:qa[4][0]": {
       "h": "c654b53f351e",
       "t": "Posso abrir arquivos do Typora em outro app?"
     },
-    "cmp:typora:qa[3][1]": {
+    "cmp:typora:qa[4][1]": {
       "h": "b84549606a2b",
       "t": "**Sim.** São arquivos Markdown comuns, então quase qualquer editor de Markdown pode abri-los."
     },
-    "cmp:typora:qa[3][2]": {
+    "cmp:typora:qa[4][2]": {
       "h": "40a0116928ea",
       "t": "Guia rápido do Typora"
-    },
-    "cmp:typora:qa[4][0]": {
-      "h": "885e5cf835c8",
-      "t": "O Typora funciona no iPhone ou no Android?"
-    },
-    "cmp:typora:qa[4][1]": {
-      "h": "00ed3f3e557e",
-      "t": "**Não.** Ele é para Mac, Windows e Linux."
-    },
-    "cmp:typora:qa[4][2]": {
-      "h": "bbbc057c39df",
-      "t": "Onde o Typora roda"
     },
     "cmp:typora:gridIntro": {
       "h": "89500d8696bd",
@@ -651,6 +651,18 @@
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",
       "t": "Zettlr pesquisando notas inventadas de Mountain Lakes por \"mountain\". A lista de resultados mostra correspondências em vários capítulos, e selecionar uma abre esse capítulo na correspondência."
+    },
+    "cmp:typora:qa[5][0]": {
+      "h": "885e5cf835c8",
+      "t": "O Typora funciona no iPhone ou no Android?"
+    },
+    "cmp:typora:qa[5][1]": {
+      "h": "00ed3f3e557e",
+      "t": "**Não.** Ele é para Mac, Windows e Linux."
+    },
+    "cmp:typora:qa[5][2]": {
+      "h": "bbbc057c39df",
+      "t": "Onde o Typora roda"
     }
   }
 }

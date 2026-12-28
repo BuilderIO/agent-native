@@ -49,16 +49,16 @@
       "t": "La tabla de funciones se basa tanto en la documentación de ambas empresas como en los ajustes públicos de la versión Agent-Native de OpenClaw. Los chats sobre la factura y el viaje son ejemplos de OpenClaw. Las imágenes de Manus provienen de sus guías."
     },
     "rev:openclaw:activity": {
-      "h": "3f78e3363905",
-      "t": "**El código público de OpenClaw cambió más de 7.000 veces al mes** entre junio y noviembre de 2026. El gráfico incluye cambios automatizados en el proyecto original. La nota de Desarrollo cuenta los meses con una versión publicada y fechada."
+      "h": "557e5bd2b0d8",
+      "t": "**El código público de OpenClaw cambió más de 7.000 veces al mes** entre junio y noviembre de 2026."
     },
     "rev:openclaw:desc": {
       "h": "371fec7b3272",
       "t": "OpenClaw ejecuta un asistente de IA en un ordenador que usted controla. La edición que elija determina si puede trabajar según un horario."
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "Los informes nocturnos necesitan un equipo que permanezca despierto. La edición Agent-Native de **OpenClaw** desactiva la programación por completo."
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** te permite ejecutar un asistente de IA en tu propio ordenador y editar su memoria en archivos normales. Para tareas programadas, obtén OpenClaw desde su desarrollador."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",
@@ -213,8 +213,8 @@
       "t": "Automatización de OpenClaw para noticias semanales sobre telescopios, activa con una programación los lunes por la mañana para enviarlas a un chat, sin actividad todavía"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Una persona usa OpenClaw para consultar el precio de la plata cada mañana."
+      "h": "e38792ed824f",
+      "t": "Una persona usa OpenClaw para consultar el precio de la plata cada mañana. Nosotros mismos no ejecutamos una tarea programada durante una semana completa."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",
@@ -687,10 +687,6 @@
     "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
       "h": "f873c1e1b69c",
       "t": "Ajustes de modelos"
-    },
-    "rev:openclaw:quickTake": {
-      "h": "01473202b838",
-      "t": "Elige **OpenClaw** si quieres leer y editar lo que tu asistente recuerda en archivos ordinarios."
     }
   }
 }

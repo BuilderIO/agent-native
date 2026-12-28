@@ -29,8 +29,8 @@
       "t": "**MailCraft は無料で、メールアドレスとプロバイダーはそのまま使えます。** MailCraft for Business では、組織向けに有料の導入支援とサポートを利用できます。現在支払っているメールボックスの料金は引き続きかかります。"
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**アカウントがつまずきの原因になることがあります。** 雇用主がMicrosoft 365で外部アプリをブロックすることがあり、MailCraftの開発者は新しいOutlook.comアカウントの多くがそこから送信できないと警告しています。ライブアカウントはテストしていません。"
+      "h": "39addd43ed98",
+      "t": "**アカウントがつまずきの原因になることがあります。** 雇用主がMicrosoft 365で外部アプリをブロックすることがあり、MailCraftの開発者は新しいOutlook.comアカウントの多くがそこから送信できないと警告しています。"
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -97,8 +97,8 @@
       "t": "MailCraft のカレンダー上の作り話の会議 1 週分"
     },
     "rev:mailcraft:perf": {
-      "h": "9da631b7c125",
-      "t": "**MacではMailCraftのデスクトップアプリが、受信箱の表示、検索、メッセージを開く処理で最速でした。** MailCraftとThunderbirdはメッセージのまとまりを1秒未満で開きましたが、Outlookは約3秒かかりました。OutlookはThunderbirdより早く受信箱を表示しましたが、検索は遅かったです。"
+      "h": "7837c4348a1e",
+      "t": "**Mac では、MailCraft のデスクトップアプリが受信トレイの表示、検索、メッセージを開く動作で最も速かったです。** Outlook はメッセージの一括表示が MailCraft や Thunderbird より遅かったです。受信トレイの表示は Thunderbird より早かったものの、検索は遅かったです。"
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -117,8 +117,8 @@
       "t": "持ち込むアカウント"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**ライブアカウントにはデスクトップアプリが必要です。** 機能するかどうかはプロバイダーによって異なり、いずれもテストしていません。"
+      "h": "1025caffb67f",
+      "t": "**実際のメール利用には Mac アプリを使用してください。** 乗り換える前にメッセージの送受信ができることを確認してください。"
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -313,8 +313,8 @@
       "t": "小規模企業のメールを Microsoft から移行するためのアプリ"
     },
     "orig:outlook:perf.summary": {
-      "h": "9da631b7c125",
-      "t": "**MacではMailCraftのデスクトップアプリが、受信箱の表示、検索、メッセージを開く処理で最速でした。** MailCraftとThunderbirdはメッセージのまとまりを1秒未満で開きましたが、Outlookは約3秒かかりました。OutlookはThunderbirdより早く受信箱を表示しましたが、検索は遅かったです。"
+      "h": "7837c4348a1e",
+      "t": "**Mac では、MailCraft のデスクトップアプリが受信トレイの表示、検索、メッセージを開く動作で最も速かったです。** Outlook はメッセージの一括表示が MailCraft や Thunderbird より遅かったです。受信トレイの表示は Thunderbird より早かったものの、検索は遅かったです。"
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -463,10 +463,6 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "折りたたまれたリボン"
-    },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "切り替える前に版を確認してください。Mac以外では、入手が **MailCraft** を実メールなしでブラウザに開きます。"
     },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",

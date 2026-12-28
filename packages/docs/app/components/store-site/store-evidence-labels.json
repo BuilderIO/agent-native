@@ -18,7 +18,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "ابنِ مكوناً إضافياً لـ UXP مع لوحة مخصصة لتعديلات الصور المتكررة.",
     "Build a custom browser from source to change the layout of vertical tabs.": "ابنِ متصفحاً مخصصاً من المصدر لتغيير تخطيط علامات التبويب العمودية.",
     "Build a custom terminal client from source to change how command output appears in blocks.": "ابنِ عميل طرفية مخصصاً من المصدر لتغيير كيفية ظهور مخرجات الأوامر في كتل.",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "ابنِ مكوناً إضافياً يقرأ الطبقات المحددة ويحدّث خصائصها دفعة واحدة.",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "ابنِ ملحقاً لسير العمل لتبادل البيانات مع تطبيق آخر من داخل Final Cut Pro.",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "ابنِ ملحقاً يضيف قائمة منسدلة إلى Lucidchart ويشغّل أوامرك الخاصة.",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "ابنِ ملحقاً يحقن CSS أو JavaScript لتغيير مظهر وسلوك مواقع ويب محددة.",
@@ -62,7 +61,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "عدّل كود مصدر محرر الصوت وابنِ إصدارك الخاص مع تغييرات على التحرير متعدد المسارات أو التسجيل.",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "عدّل محرك الصوت وأعد بناءه لتغيير كيفية معالجة المتصفح للصوت.",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "عدّل كود مصدر محرر التصميم لتغيير أدوات لوحة الرسم أو كيفية استيراده لملفات Figma.",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "عدّل كود مصدر محرر التصميم لتغيير كيفية ترتيب التخطيط التلقائي (auto layout) للمكونات داخل الإطارات.",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "عدّل كود مصدر محرر التصميم لتغيير كيفية تصديره للتصميم كصفحة ويب أو صورة أو ملف PDF.",
     "Edit the file manager’s source to customize folder navigation or file previews.": "عدّل كود مصدر مدير الملفات لتخصيص التنقل بين المجلدات أو معاينات الملفات.",
     "Edit the layout engine to change how text flows between linked frames.": "عدّل محرك التخطيط لتغيير كيفية تدفق النص بين الإطارات المرتبطة.",
@@ -190,7 +188,9 @@
     "Zen Browser for desktop, built on Firefox.": "متصفح Zen Browser لسطح المكتب، مبني على Firefox.",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "كود darktable عام، لذا يمكنك تعديله وبناء نسختك الخاصة. يمكنك أيضاً إضافة أدوات صغيرة باستخدام النصوص البرمجية.",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "كود iTerm2 عام، لذا يمكنك تعديله وبناء نسختك الخاصة. تغطي إعداداته ملفات التعريف والمفاتيح والألوان.",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "كود muCommander عام، لذا يمكنك تعديله وبناء نسختك الخاصة. تغيّر إعداداته أشرطة الأدوات والسمات واختصارات لوحة المفاتيح."
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "كود muCommander عام، لذا يمكنك تعديله وبناء نسختك الخاصة. تغيّر إعداداته أشرطة الأدوات والسمات واختصارات لوحة المفاتيح.",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "في Agent-Native، يمكنك تعديل الكود المصدري للمحرر، أو تثبيت إضافات المجتمع، أو وصف ميزة تريد إضافتها.",
+    "You can use or build plugins within Figma’s plugin API.": "يمكنك استخدام الإضافات أو بناؤها ضمن واجهة برمجة إضافات Figma."
   },
   "de-DE": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Fügen Sie Live Intro VST2- oder VST3-Instrumente und -Effekte hinzu oder nutzen Sie Audio Units auf dem Mac.",
@@ -211,7 +211,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "Erstellen Sie ein UXP-Plugin mit einem benutzerdefinierten Bedienfeld für sich wiederholende Bildbearbeitungen.",
     "Build a custom browser from source to change the layout of vertical tabs.": "Kompilieren Sie einen benutzerdefinierten Browser aus dem Quellcode, um das Layout vertikaler Tabs zu ändern.",
     "Build a custom terminal client from source to change how command output appears in blocks.": "Kompilieren Sie einen benutzerdefinierten Terminal-Client aus dem Quellcode, um zu ändern, wie die Befehlsausgabe in Blöcken dargestellt wird.",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "Erstellen Sie ein Plugin, das ausgewählte Ebenen liest und deren Eigenschaften im Batch aktualisiert.",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "Erstellen Sie eine Workflow-Erweiterung, um Daten direkt aus Final Cut Pro heraus mit einer anderen App auszutauschen.",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "Erstellen Sie eine Erweiterung, die Lucidchart ein Dropdown-Menü hinzufügt und Ihre eigenen Befehle ausführt.",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "Erstellen Sie eine Erweiterung, die CSS oder JavaScript einschleust, um das Aussehen und Verhalten ausgewählter Websites zu ändern.",
@@ -255,7 +254,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "Bearbeiten Sie den Quellcode des Audio-Editors und erstellen Sie Ihre eigene Version mit Änderungen an Mehrspur-Bearbeitung oder -Aufnahme.",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "Bearbeiten Sie die Audio-Engine und kompilieren Sie sie neu, um zu ändern, wie der Browser Ton verarbeitet.",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "Bearbeiten Sie den Quellcode des Design-Editors, um Canvas-Werkzeuge oder den Import von Figma-Dateien anzupassen.",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "Bearbeiten Sie den Quellcode des Design-Editors, um zu ändern, wie Auto-Layout Komponenten innerhalb von Frames anordnet.",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "Bearbeiten Sie den Quellcode des Design-Editors, um zu ändern, wie ein Design als Webseite, Bild oder PDF exportiert wird.",
     "Edit the file manager’s source to customize folder navigation or file previews.": "Bearbeiten Sie den Quellcode des Dateimanagers, um die Ordnernavigation oder Dateivorschauen anzupassen.",
     "Edit the layout engine to change how text flows between linked frames.": "Bearbeiten Sie die Layout-Engine, um zu ändern, wie Text zwischen verknüpften Frames fließt.",
@@ -383,7 +381,9 @@
     "Zen Browser for desktop, built on Firefox.": "Zen Browser für den Desktop, basierend auf Firefox.",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "Der Code von darktable ist öffentlich, sodass Sie ihn ändern und Ihre eigene Version erstellen können. Sie können auch kleine Werkzeuge mit Skripten hinzufügen.",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "Der Code von iTerm2 ist öffentlich, sodass Sie ihn ändern und Ihre eigene Version erstellen können. Seine Einstellungen umfassen Profile, Tasten und Farben.",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "Der Code von muCommander ist öffentlich, sodass Sie ihn ändern und Ihre eigene Version erstellen können. Seine Einstellungen ändern Symbolleisten, Themes und Tastaturkürzel."
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "Der Code von muCommander ist öffentlich, sodass Sie ihn ändern und Ihre eigene Version erstellen können. Seine Einstellungen ändern Symbolleisten, Themes und Tastaturkürzel.",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "In Agent-Native können Sie den Quellcode des Editors ändern, Community-Mods installieren oder eine Funktion beschreiben, die Sie hinzufügen möchten.",
+    "You can use or build plugins within Figma’s plugin API.": "Sie können Plugins innerhalb der Plugin-API von Figma verwenden oder erstellen."
   },
   "es-ES": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Añade instrumentos y efectos VST2 o VST3 a Live Intro, o usa Audio Units en Mac.",
@@ -404,7 +404,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "Crea un plugin de UXP con un panel personalizado para ediciones de imagen repetitivas.",
     "Build a custom browser from source to change the layout of vertical tabs.": "Compila un navegador personalizado desde el código fuente para cambiar la disposición de las pestañas verticales.",
     "Build a custom terminal client from source to change how command output appears in blocks.": "Compila un cliente de terminal personalizado desde el código fuente para cambiar cómo aparece la salida de los comandos en bloques.",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "Crea un plugin que lea las capas seleccionadas y actualice sus propiedades por lotes.",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "Crea una extensión de flujo de trabajo para intercambiar datos con otra aplicación desde Final Cut Pro.",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "Crea una extensión que añada un menú desplegable a Lucidchart y ejecute tus propios comandos.",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "Crea una extensión que inyecte CSS o JavaScript para cambiar el aspecto y el comportamiento de sitios web seleccionados.",
@@ -448,7 +447,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "Edita el código fuente del editor de audio y compila tu propia versión con cambios en la edición multipista o la grabación.",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "Edita el motor de audio y recompílalo para cambiar cómo procesa el sonido el navegador.",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "Edita el código fuente del editor de diseño para cambiar las herramientas del lienzo o cómo importa archivos de Figma.",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "Edita el código fuente del editor de diseño para cambiar cómo auto layout organiza los componentes dentro de los marcos.",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "Edita el código fuente del editor de diseño para cambiar cómo exporta un diseño como página web, imagen o PDF.",
     "Edit the file manager’s source to customize folder navigation or file previews.": "Edita el código fuente del gestor de archivos para personalizar la navegación por carpetas o las vistas previas de archivos.",
     "Edit the layout engine to change how text flows between linked frames.": "Edita el motor de maquetación para cambiar cómo fluye el texto entre marcos vinculados.",
@@ -576,7 +574,9 @@
     "Zen Browser for desktop, built on Firefox.": "Zen Browser para escritorio, basado en Firefox.",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "El código de darktable es público, por lo que puedes modificarlo y compilar tu propia copia. También puedes añadir pequeñas herramientas mediante scripts.",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "El código de iTerm2 es público, por lo que puedes modificarlo y compilar tu propia copia. Sus ajustes cubren perfiles, teclas y colores.",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "El código de muCommander es público, por lo que puedes modificarlo y compilar tu propia copia. Sus ajustes permiten cambiar barras de herramientas, temas y atajos."
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "El código de muCommander es público, por lo que puedes modificarlo y compilar tu propia copia. Sus ajustes permiten cambiar barras de herramientas, temas y atajos.",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "En Agent-Native, puedes modificar el código fuente del editor, instalar mods de la comunidad o describir una función que quieras añadir.",
+    "You can use or build plugins within Figma’s plugin API.": "Puedes usar o crear plugins dentro de la API de plugins de Figma."
   },
   "fr-FR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Ajoutez des instruments et des effets VST2 ou VST3 à Live Intro, ou utilisez des Audio Units sur Mac.",
@@ -597,7 +597,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "Créez un plugin UXP avec un panneau personnalisé pour les retouches d'images répétitives.",
     "Build a custom browser from source to change the layout of vertical tabs.": "Compilez un navigateur personnalisé depuis les sources pour modifier la disposition des onglets verticaux.",
     "Build a custom terminal client from source to change how command output appears in blocks.": "Compilez un client de terminal personnalisé depuis les sources pour modifier la façon dont la sortie des commandes s'affiche en blocs.",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "Créez un plugin qui lit les calques sélectionnés et met à jour leurs propriétés par lot.",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "Créez une extension de flux de travail pour échanger des données avec une autre application depuis Final Cut Pro.",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "Créez une extension qui ajoute un menu déroulant à Lucidchart et exécute vos propres commandes.",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "Créez une extension qui injecte du CSS ou du JavaScript pour modifier l'apparence et le comportement des sites Web sélectionnés.",
@@ -641,7 +640,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "Modifiez le code source de l'éditeur audio et compilez votre propre version avec des modifications apportées à l'édition multipiste ou à l'enregistrement.",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "Modifiez le moteur audio et recompilez-le pour changer la façon dont le navigateur traite le son.",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "Modifiez le code source de l'éditeur de design pour changer les outils de canevas ou la façon dont il importe les fichiers Figma.",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "Modifiez le code source de l'éditeur de design pour changer la façon dont l'auto layout organise les composants dans les cadres.",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "Modifiez le code source de l'éditeur de design pour changer la façon dont il exporte une création sous forme de page Web, d'image ou de PDF.",
     "Edit the file manager’s source to customize folder navigation or file previews.": "Modifiez le code source du gestionnaire de fichiers pour personnaliser la navigation dans les dossiers ou les aperçus de fichiers.",
     "Edit the layout engine to change how text flows between linked frames.": "Modifiez le moteur de mise en page pour changer la façon dont le texte s'enchaîne entre les cadres liés.",
@@ -769,7 +767,9 @@
     "Zen Browser for desktop, built on Firefox.": "Zen Browser pour ordinateur de bureau, basé sur Firefox.",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "Le code de darktable est public, vous pouvez donc le modifier et compiler votre propre version. Vous pouvez également ajouter de petits outils avec des scripts.",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "Le code d'iTerm2 est public, vous pouvez donc le modifier et compiler votre propre version. Ses paramètres couvrent les profils, les touches et les couleurs.",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "Le code de muCommander est public, vous pouvez donc le modifier et compiler votre propre version. Ses paramètres modifient les barres d'outils, les thèmes et les raccourcis."
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "Le code de muCommander est public, vous pouvez donc le modifier et compiler votre propre version. Ses paramètres modifient les barres d'outils, les thèmes et les raccourcis.",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "Dans Agent-Native, vous pouvez modifier le code source de l’éditeur, installer des mods de la communauté ou décrire une fonctionnalité à ajouter.",
+    "You can use or build plugins within Figma’s plugin API.": "Vous pouvez utiliser ou créer des plugins dans le cadre de l’API de plugins de Figma."
   },
   "hi-IN": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live Intro में VST2 या VST3 इंस्ट्रूमेंट्स और इफेक्ट्स जोड़ें, या Mac पर Audio Units का उपयोग करें।",
@@ -790,7 +790,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "बार-बार होने वाले इमेज संपादनों के लिए कस्टम पैनल के साथ एक UXP प्लगइन बनाएं।",
     "Build a custom browser from source to change the layout of vertical tabs.": "वर्टिकल टैब्स के लेआउट को बदलने के लिए सोर्स से एक कस्टम ब्राउज़र बिल्ड करें।",
     "Build a custom terminal client from source to change how command output appears in blocks.": "कमांड आउटपुट ब्लॉक्स में कैसे दिखाई देता है इसे बदलने के लिए सोर्स से एक कस्टम टर्मिनल क्लाइंट बिल्ड करें।",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "एक प्लगइन बनाएं जो चयनित लेयर्स को पढ़ता है और उनके गुणों को एक साथ अपडेट करता है।",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "Final Cut Pro के अंदर से किसी अन्य ऐप के साथ डेटा का आदान-प्रदान करने के लिए एक वर्कफ़्लो एक्सटेंशन बनाएं।",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "एक एक्सटेंशन बनाएं जो Lucidchart में ड्रॉपडाउन मेनू जोड़ता है और आपके अपने कमांड चलाता है।",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "एक एक्सटेंशन बनाएं जो चुनी हुई वेबसाइट्स के दिखने और काम करने के तरीके को बदलने के लिए CSS या JavaScript इंजेक्ट करता है।",
@@ -834,7 +833,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "मल्टीट्रैक एडिटिंग या रिकॉर्डिंग में बदलाव के साथ ऑडियो एडिटर का सोर्स संपादित करें और अपना खुद का वर्ज़न बिल्ड करें।",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "ब्राउज़र ध्वनि को कैसे प्रोसेस करता है, इसे बदलने के लिए ऑडियो इंजन को संपादित करें और इसे फिर से बनाएं।",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "कैनवास टूल्स या Figma फ़ाइलों को आयात करने के तरीके को बदलने के लिए डिज़ाइन एडिटर के सोर्स को संपादित करें।",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "फ़्रेम के अंदर ऑटो लेआउट कंपोनेंट्स को कैसे व्यवस्थित करता है, इसे बदलने के लिए डिज़ाइन एडिटर के सोर्स को संपादित करें।",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "किसी डिज़ाइन को वेब पेज, चित्र या PDF के रूप में निर्यात करने के तरीके को बदलने के लिए डिज़ाइन एडिटर के सोर्स को संपादित करें।",
     "Edit the file manager’s source to customize folder navigation or file previews.": "फ़ोल्डर नेविगेशन या फ़ाइल पूर्वावलोकन को कस्टमाइज़ करने के लिए फ़ाइल मैनेजर के सोर्स को संपादित करें।",
     "Edit the layout engine to change how text flows between linked frames.": "लिंक्ड फ़्रेम्स के बीच टेक्स्ट कैसे प्रवाहित होता है, इसे बदलने के लिए लेआउट इंजन को संपादित करें।",
@@ -962,7 +960,9 @@
     "Zen Browser for desktop, built on Firefox.": "Firefox पर निर्मित डेस्कटॉप के लिए Zen Browser।",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "darktable का कोड सार्वजनिक है, इसलिए आप इसे बदल सकते हैं और अपनी खुद की कॉपी बना सकते हैं। आप स्क्रिप्ट्स के साथ छोटे टूल्स भी जोड़ सकते हैं।",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "iTerm2 का कोड सार्वजनिक है, इसलिए आप इसे बदल सकते हैं और अपनी खुद की कॉपी बना सकते हैं। इसकी सेटिंग्स प्रोफाइल, कुंजियों और रंगों को कवर करती हैं।",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommander का कोड सार्वजनिक है, इसलिए आप इसे बदल सकते हैं और अपनी खुद की कॉपी बना सकते हैं। इसकी सेटिंग्स टूलबार, थीम और शॉर्टकट बदलती हैं।"
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommander का कोड सार्वजनिक है, इसलिए आप इसे बदल सकते हैं और अपनी खुद की कॉपी बना सकते हैं। इसकी सेटिंग्स टूलबार, थीम और शॉर्टकट बदलती हैं।",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "Agent-Native में, आप एडिटर का सोर्स कोड बदल सकते हैं, कम्युनिटी मॉड्स इंस्टॉल कर सकते हैं या कोई ऐसी सुविधा बता सकते हैं जिसे आप जोड़ना चाहते हैं।",
+    "You can use or build plugins within Figma’s plugin API.": "आप Figma के प्लगइन API के भीतर प्लगइन का उपयोग या निर्माण कर सकते हैं।"
   },
   "ja-JP": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live IntroにVST2またはVST3のインストゥルメントやエフェクトを追加するか、MacでAudio Unitsを使用します。",
@@ -983,7 +983,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "繰り返しの画像編集向けにカスタムパネルを備えたUXPプラグインを構築します。",
     "Build a custom browser from source to change the layout of vertical tabs.": "ソースからカスタムブラウザをビルドして、垂直タブのレイアウトを変更します。",
     "Build a custom terminal client from source to change how command output appears in blocks.": "ソースからカスタムターミナルクライアントをビルドして、コマンド出力がブロック内にどのように表示されるかを変更します。",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "選択したレイヤーを読み取り、そのプロパティを一括更新するプラグインを構築します。",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "Final Cut Pro内から他のアプリとデータをやり取りするワークフロー拡張機能を構築します。",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "Lucidchartにドロップダウンメニューを追加し、独自のコマンドを実行する拡張機能を構築します。",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "CSSまたはJavaScriptを挿入して、選択したWebサイトの外観や動作を変更する拡張機能を構築します。",
@@ -1027,7 +1026,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "オーディオエディタのソースを編集し、マルチトラック編集や録音に変更を加えた独自のバージョンをビルドします。",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "オーディオエンジンを編集して再ビルドし、ブラウザがサウンドを処理する方法を変更します。",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "デザインエディタのソースを編集して、キャンバスツールやFigmaファイルのインポート方法を変更します。",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "デザインエディタのソースを編集して、オートレイアウトがフレーム内のコンポーネントを配置する方法を変更します。",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "デザインエディタのソースを編集して、デザインをWebページ、画像、またはPDFとしてエクスポートする方法を変更します。",
     "Edit the file manager’s source to customize folder navigation or file previews.": "ファイルマネージャーのソースを編集して、フォルダーナビゲーションやファイルプレビューをカスタマイズします。",
     "Edit the layout engine to change how text flows between linked frames.": "レイアウトエンジンを編集して、リンクされたフレーム間でテキストが流れる方法を変更します。",
@@ -1155,7 +1153,9 @@
     "Zen Browser for desktop, built on Firefox.": "Firefox上に構築されたデスクトップ向けZen Browser。",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "darktableのコードは公開されているため、変更して独自のコピーをビルドできます。スクリプトで小さなツールを追加することもできます。",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "iTerm2のコードは公開されているため、変更して独自のコピーをビルドできます。その設定ではプロファイル、キー、カラーをカバーしています。",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommanderのコードは公開されているため、変更して独自のコピーをビルドできます。その設定でツールバー、テーマ、ショートカットを変更できます。"
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommanderのコードは公開されているため、変更して独自のコピーをビルドできます。その設定でツールバー、テーマ、ショートカットを変更できます。",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "Agent-Native では、エディタのソースコードを変更したり、コミュニティの mod をインストールしたり、追加したい機能を説明して作ったりできます。",
+    "You can use or build plugins within Figma’s plugin API.": "Figma のプラグイン API の範囲内でプラグインを利用または開発できます。"
   },
   "ko-KR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Live Intro에 VST2 또는 VST3 악기 및 이펙트를 추가하거나 Mac에서 Audio Units를 사용하세요.",
@@ -1176,7 +1176,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "반복적인 이미지 편집을 위한 커스텀 패널이 포함된 UXP 플러그인을 빌드하세요.",
     "Build a custom browser from source to change the layout of vertical tabs.": "소스에서 커스텀 브라우저를 빌드하여 세로 탭의 레이아웃을 변경하세요.",
     "Build a custom terminal client from source to change how command output appears in blocks.": "소스에서 커스텀 터미널 클라이언트를 빌드하여 명령 출력이 블록 형태로 표시되는 방식을 변경하세요.",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "선택한 레이어를 읽고 속성을 일괄 업데이트하는 플러그인을 빌드하세요.",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "Final Cut Pro 내부에서 다른 앱과 데이터를 교환할 수 있는 워크플로 확장 프로그램을 빌드하세요.",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "Lucidchart에 드롭다운 메뉴를 추가하고 자체 명령을 실행하는 확장 프로그램을 빌드하세요.",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "선택한 웹사이트의 모양과 동작 방식을 변경하기 위해 CSS 또는 JavaScript를 주입하는 확장 프로그램을 빌드하세요.",
@@ -1220,7 +1219,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "오디오 에디터의 소스를 편집하고 멀티트랙 편집이나 녹음 방식을 수정한 자체 버전을 빌드하세요.",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "오디오 엔진을 편집하고 다시 빌드하여 브라우저의 사운드 처리 방식을 변경하세요.",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "디자인 에디터의 소스를 편집하여 캔버스 도구나 Figma 파일 가져오기 방식을 변경하세요.",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "디자인 에디터의 소스를 편집하여 오토 레이아웃이 프레임 내 컴포넌트를 배치하는 방식을 변경하세요.",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "디자인 에디터의 소스를 편집하여 디자인을 웹페이지, 이미지 또는 PDF로 내보내는 방식을 변경하세요.",
     "Edit the file manager’s source to customize folder navigation or file previews.": "파일 관리자의 소스를 편집하여 폴더 탐색이나 파일 미리보기를 커스터마이징하세요.",
     "Edit the layout engine to change how text flows between linked frames.": "레이아웃 엔진을 편집하여 연결된 프레임 간에 텍스트가 흐르는 방식을 변경하세요.",
@@ -1348,7 +1346,9 @@
     "Zen Browser for desktop, built on Firefox.": "Firefox 기반으로 구축된 데스크톱용 Zen Browser입니다.",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "darktable의 코드는 공개되어 있으므로 직접 수정하고 빌드할 수 있습니다. 스크립트로 작은 도구를 추가할 수도 있습니다.",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "iTerm2의 코드는 공개되어 있으므로 직접 수정하고 빌드할 수 있습니다. 설정에서 프로필, 키, 색상을 구성할 수 있습니다.",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommander의 코드는 공개되어 있으므로 직접 수정하고 빌드할 수 있습니다. 설정에서 툴바, 테마 및 단축키를 변경할 수 있습니다."
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommander의 코드는 공개되어 있으므로 직접 수정하고 빌드할 수 있습니다. 설정에서 툴바, 테마 및 단축키를 변경할 수 있습니다.",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "Agent-Native에서는 에디터의 소스 코드를 수정하거나, 커뮤니티 모드를 설치하거나, 추가하고 싶은 기능을 설명해 넣을 수 있습니다.",
+    "You can use or build plugins within Figma’s plugin API.": "Figma의 플러그인 API 범위 안에서 플러그인을 사용하거나 직접 만들 수 있습니다."
   },
   "pt-BR": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "Adicione instrumentos e efeitos VST2 ou VST3 ao Live Intro, ou use Audio Units no Mac.",
@@ -1369,7 +1369,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "Crie um plugin UXP com um painel personalizado para edições repetitivas de imagens.",
     "Build a custom browser from source to change the layout of vertical tabs.": "Compile um navegador personalizado a partir do código-fonte para alterar o layout das guias verticais.",
     "Build a custom terminal client from source to change how command output appears in blocks.": "Compile um cliente de terminal personalizado a partir do código-fonte para alterar como a saída de comandos é exibida em blocos.",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "Crie um plugin que lê as camadas selecionadas e atualiza suas propriedades em massa.",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "Crie uma extensão de fluxo de trabalho para trocar dados com outro app de dentro do Final Cut Pro.",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "Crie uma extensão que adiciona um menu suspenso ao Lucidchart e executa seus próprios comandos.",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "Crie uma extensão que injeta CSS ou JavaScript para alterar a aparência e o comportamento de sites selecionados.",
@@ -1413,7 +1412,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "Edite o código-fonte do editor de áudio e compile sua própria versão com alterações na edição multipista ou na gravação.",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "Edite o motor de áudio e recompile-o para alterar como o navegador processa o som.",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "Edite o código-fonte do editor de design para alterar as ferramentas da tela de desenho ou como ele importa arquivos do Figma.",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "Edite o código-fonte do editor de design para alterar como o auto layout organiza componentes dentro de frames.",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "Edite o código-fonte do editor de design para alterar como ele exporta um design como página da web, imagem ou PDF.",
     "Edit the file manager’s source to customize folder navigation or file previews.": "Edite o código-fonte do gerenciador de arquivos para personalizar a navegação por pastas ou a pré-visualização de arquivos.",
     "Edit the layout engine to change how text flows between linked frames.": "Edite o motor de layout para alterar como o texto flui entre quadros vinculados.",
@@ -1541,7 +1539,9 @@
     "Zen Browser for desktop, built on Firefox.": "Zen Browser para desktop, baseado no Firefox.",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "O código do darktable é público, então você pode alterá-lo e compilar sua própria cópia. Você também pode adicionar pequenas ferramentas com scripts.",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "O código do iTerm2 é público, então você pode alterá-lo e compilar sua própria cópia. Suas configurações cobrem perfis, teclas e cores.",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "O código do muCommander é público, então você pode alterá-lo e compilar sua própria cópia. Suas configurações alteram barras de ferramentas, temas e atalhos."
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "O código do muCommander é público, então você pode alterá-lo e compilar sua própria cópia. Suas configurações alteram barras de ferramentas, temas e atalhos.",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "No Agent-Native, você pode alterar o código-fonte do editor, instalar mods da comunidade ou descrever um recurso que deseja adicionar.",
+    "You can use or build plugins within Figma’s plugin API.": "Você pode usar ou criar plugins dentro da API de plugins do Figma."
   },
   "zh-CN": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "为 Live Intro 添加 VST2 或 VST3 乐器及效果器，或在 Mac 上使用 Audio Units。",
@@ -1562,7 +1562,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "构建带有自定义面板的 UXP 插件以处理重复性图像编辑。",
     "Build a custom browser from source to change the layout of vertical tabs.": "从源码构建自定义浏览器以更改垂直标签页的布局。",
     "Build a custom terminal client from source to change how command output appears in blocks.": "从源码构建自定义终端客户端以更改命令输出在块中的显示方式。",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "构建一个读取所选图层并批量更新其属性的插件。",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "构建工作流扩展，以便在 Final Cut Pro 内部与其他应用交换数据。",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "构建一个为 Lucidchart 添加下拉菜单并运行自定义命令的扩展。",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "构建一个注入 CSS 或 JavaScript 的扩展，以更改所选网站的外观和行为。",
@@ -1606,7 +1605,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "编辑音频编辑器的源码并构建你自己的版本，修改多轨编辑或录音功能。",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "编辑音频引擎并重新构建它，以更改浏览器处理声音的方式。",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "编辑设计编辑器的源码以更改画布工具或其导入 Figma 文件的方式。",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "编辑设计编辑器的源码以更改自动布局在画框内排列组件的方式。",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "编辑设计编辑器的源码以更改其将设计导出为网页、图片或 PDF 的方式。",
     "Edit the file manager’s source to customize folder navigation or file previews.": "编辑文件管理器的源码以自定义文件夹导航或文件预览。",
     "Edit the layout engine to change how text flows between linked frames.": "编辑排版引擎以更改文本在链接画框之间流动的方式。",
@@ -1734,7 +1732,9 @@
     "Zen Browser for desktop, built on Firefox.": "Zen Browser 桌面版，基于 Firefox 构建。",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "darktable 的代码是公开的，因此你可以修改代码并构建自己的副本。你还可以通过脚本添加小型工具。",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "iTerm2 的代码是公开的，因此你可以修改代码并构建自己的副本。其设置涵盖配置文件、按键和颜色。",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommander 的代码是公开的，因此你可以修改代码并构建自己的副本。其设置可更改工具栏、主题和快捷键。"
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommander 的代码是公开的，因此你可以修改代码并构建自己的副本。其设置可更改工具栏、主题和快捷键。",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "在 Agent-Native 中，你可以修改编辑器的源代码、安装社区 mod，或描述想要添加的功能。",
+    "You can use or build plugins within Figma’s plugin API.": "你可以在 Figma 的插件 API 范围内使用或开发插件。"
   },
   "zh-TW": {
     "Add VST2 or VST3 instruments and effects to Live Intro, or use Audio Units on Mac.": "在 Live Intro 中新增 VST2 或 VST3 樂器與效果器，或在 Mac 上使用 Audio Units。",
@@ -1755,7 +1755,6 @@
     "Build a UXP plugin with a custom panel for repetitive image edits.": "建置包含自訂面板的 UXP 外掛程式，以處理重複的影像編輯。",
     "Build a custom browser from source to change the layout of vertical tabs.": "從原始碼建置自訂瀏覽器，以變更垂直分頁的版面配置。",
     "Build a custom terminal client from source to change how command output appears in blocks.": "從原始碼建置自訂終端機用戶端，以變更指令輸出在區塊中的顯示方式。",
-    "Build a plugin that reads selected layers and updates their properties in bulk.": "建置一個能讀取選取圖層並批次更新其屬性的外掛程式。",
     "Build a workflow extension to exchange data with another app from inside Final Cut Pro.": "建置工作流程擴充功能，從 Final Cut Pro 內部與另一個應用程式交換資料。",
     "Build an extension that adds a dropdown menu to Lucidchart and runs your own commands.": "建置擴充功能，為 Lucidchart 新增下拉式選單並執行您自己的指令。",
     "Build an extension that injects CSS or JavaScript to change how selected websites look and behave.": "建置插入 CSS 或 JavaScript 的擴充功能，以變更所選網站的外觀與行為。",
@@ -1799,7 +1798,6 @@
     "Edit the audio editor’s source and build your own version with changes to multitrack editing or recording.": "編輯音訊編輯器的原始碼並建置您自己的版本，自訂多軌編輯或錄音功能。",
     "Edit the audio engine and rebuild it to change how the browser processes sound.": "編輯音訊引擎並重新建置，以變更瀏覽器處理聲音的方式。",
     "Edit the design editor’s source to change canvas tools or how it imports Figma files.": "編輯設計編輯器的原始碼以變更畫布工具，或修改匯入 Figma 檔案的方式。",
-    "Edit the design editor’s source to change how auto layout arranges components inside frames.": "編輯設計編輯器的原始碼，以變更自動版面配置在框架內排列組件的方式。",
     "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.": "編輯設計編輯器的原始碼，以變更將設計匯出為網頁、圖片或 PDF 的方式。",
     "Edit the file manager’s source to customize folder navigation or file previews.": "編輯檔案管理員的原始碼以自訂資料夾導覽或檔案預覽。",
     "Edit the layout engine to change how text flows between linked frames.": "編輯排版引擎以變更文字在連結框架之間的流動方式。",
@@ -1927,6 +1925,8 @@
     "Zen Browser for desktop, built on Firefox.": "適用於桌面端的 Zen Browser，以 Firefox 為基礎建置。",
     "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.": "darktable 的程式碼是公開的，因此您可以修改並建置自己的複本。您也可以透過指令碼新增小型工具。",
     "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.": "iTerm2 的程式碼是公開的，因此您可以修改並建置自己的複本。其設定包含設定檔、按鍵與顏色。",
-    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommander 的程式碼是公開的，因此您可以修改並建置自己的複本。其設定可變更工具列、佈景主題與快捷鍵。"
+    "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.": "muCommander 的程式碼是公開的，因此您可以修改並建置自己的複本。其設定可變更工具列、佈景主題與快捷鍵。",
+    "In Agent-Native, you can change the editor’s source code, install community mods or describe a feature you want to add.": "在 Agent-Native 中，你可以修改編輯器的原始碼、安裝社群 mod，或描述想要新增的功能。",
+    "You can use or build plugins within Figma’s plugin API.": "你可以在 Figma 的外掛程式 API 範圍內使用或開發外掛程式。"
   }
 }

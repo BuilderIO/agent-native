@@ -53,8 +53,8 @@
       "t": "Excalidraw 是免費白板工具，採用手繪風格，能把簡短的流程圖轉成可移動的方框。Miro 的付費方案則提供投票和計時器，方便舉辦工作坊。"
     },
     "rev:excalidraw:v.intro": {
-      "h": "cea6daf9f5a2",
-      "t": "隊友能編輯您寄出的 PNG 嗎？在 **Excalidraw** 中，這取決於您是否嵌入了場景。"
+      "h": "5a5944724d27",
+      "t": "**Excalidraw** 非常適合與隊友一起繪製草圖。若是需要投票和計時器的工作坊，你還會需要搭配其他工具。"
     },
     "rev:excalidraw:v.good[0]": {
       "h": "555a465df623",
@@ -568,10 +568,6 @@
       "h": "ce34a9f90f87",
       "t": "Excalidraw 從瀏覽器幾乎瞬間重新開啟了一個擁擠的畫板。Miro 透過網際網路載入它，花了三秒多一點。較小的畫板感覺起來可能要接近得多。"
     },
-    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
-      "h": "7b1af0df49ff",
-      "t": "Excalidraw 畫布上有 Draft、Review 和 Publish 三個方框，把 Review 方框往下拖會拉伸兩條綁定箭頭並讓它們保持連接，然後 Undo 把 Review 和兩條箭頭都恢復到起點"
-    },
     "rev:excalidraw:story:many-drawings.clip.alt": {
       "h": "ef890eae25c7",
       "t": "Excalidraw 網頁版應用裡有一張 Draft、Review、Publish 圖，Save to 對話框開啟顯示 Save to disk、Shareable link 和 Excalidraw+ 選項，然後按下 Escape 關閉對話框回到圖上"
@@ -579,10 +575,6 @@
     "rev:excalidraw:method[3][0]": {
       "h": "a5a1bd46d56b",
       "t": "我們在自架網頁應用程式中，分別於開啟與關閉 Embed scene 的狀態下，將同一張圖匯出為 PNG 與 SVG。我們在 Linux 上為每個檔案分別啟動 Chromium，並將它拖放到空白畫布上。我們沒有使用 File > Open。相容性等級僅計入 Mermaid 測試。"
-    },
-    "rev:excalidraw:quickTake": {
-      "h": "882c939979ab",
-      "t": "快速共用草圖請選擇 **Excalidraw**。免費研討會進行投票和計時需要另找辦法。"
     },
     "rev:excalidraw:v.good[4]": {
       "h": "1077e26aa124",

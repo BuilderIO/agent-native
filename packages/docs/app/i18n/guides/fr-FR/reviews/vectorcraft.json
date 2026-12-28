@@ -101,8 +101,8 @@
       "t": "Contributeurs de VectorCraft"
     },
     "rev:vectorcraft:perf": {
-      "h": "79c1b093e979",
-      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, avec SVG-Edit en retard d’environ une seconde. Sur un simple logo, vous remarquerez peut-être moins de différence.\n\n**L’enregistrement en SVG semblait rapide dans les trois applications**, avec VectorCraft légèrement en tête."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit étant un peu en retrait. Sur un logo simple, vous remarquerez peut-être moins de différence.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement en tête."
     },
     "rev:vectorcraft:method[0][0]": {
       "h": "7f3993414f0b",
@@ -349,8 +349,8 @@
       "t": "Comparer toutes les alternatives gratuites à Illustrator"
     },
     "orig:illustrator:perf.summary": {
-      "h": "5451df834ad6",
-      "t": "Illustrator et VectorCraft ont ouvert notre carte détaillée en environ 3.5 secondes, soit à peu près une seconde avant SVG-Edit. Sur un logo simple, la différence pourrait être moins visible.\n\n**L’enregistrement d’un SVG a été rapide dans les trois applications.** VectorCraft a terminé en premier, et même la plus lente a mis moins de 2.5 secondes."
+      "h": "c9d476e9fc41",
+      "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, SVG-Edit étant un peu en retrait. Sur un logo simple, vous remarquerez peut-être moins de différence.\n\n**L'enregistrement en SVG a semblé rapide dans les trois**, avec VectorCraft légèrement en tête."
     },
     "orig:illustrator:perf.scope": {
       "h": "e54cb4173b8e",
@@ -473,8 +473,8 @@
       "t": "Summit.svg dans VectorCraft : des crêtes de montagne superposées et un soleil aligné sur le milieu cible, avec les tracés vectoriels individuels conservés dans le panneau Layers."
     },
     "rev:vectorcraft:story:print-and-type.clip.alt": {
-      "h": "14dc8d77b324",
-      "t": "VectorCraft 0.25.3 affiche une affiche CMYK multicolore avec Separations Preview ouvert, où désactiver les plaques Magenta, Yellow et Black laisse Cyan seul actif et rend la densité monochrome de la plaque sur le canevas, puis réactiver les quatre plaques restaure la pleine couleur"
+      "h": "8e8b48b3b5d8",
+      "t": "VectorCraft affiche la plaque noire seule, puis restaure les quatre couleurs."
     },
     "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
       "h": "60aa4ecd2aac",
@@ -483,10 +483,6 @@
     "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
       "h": "a40174995a7d",
       "t": "Détail de la plaque Cyan"
-    },
-    "rev:vectorcraft:quickTake": {
-      "h": "31dd84c21b12",
-      "t": "Essayez **VectorCraft** pour créer vos propres dessins SVG. Gardez le fichier Illustrator si votre client doit modifier les effets."
     }
   }
 }

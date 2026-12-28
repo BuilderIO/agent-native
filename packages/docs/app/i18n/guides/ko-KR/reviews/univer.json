@@ -57,8 +57,8 @@
       "t": "Univer Sheets는 수식, 정렬, 필터링, 댓글, 색상 규칙을 지원하는 무료 스프레드시트를 웹 앱에 넣을 수 있게 해줍니다. Excel 파일, 차트, 실시간 편집은 유료 기능이며 월 $99부터 시작합니다."
     },
     "rev:univer:v.intro": {
-      "h": "cc39b110b2e8",
-      "t": "**Univer Sheets**에서 고객이 견적서를 수정하는 건 무료입니다. Excel 다운로드 기능을 제공하려면 비용이 듭니다."
+      "h": "72287ed53945",
+      "t": "**Univer Sheets**를 사용하면 대화형 스프레드시트를 웹사이트에 무료로 삽입할 수 있습니다. Excel 다운로드 및 차트 기능은 추가 비용이 발생합니다."
     },
     "rev:univer:v.good[0]": {
       "h": "0b20bb5c386a",
@@ -413,8 +413,8 @@
       "t": "Microsoft Excel에서 Microsoft Project Planner 템플릿을 연 모습"
     },
     "orig:excel:perf.summary": {
-      "h": "bc072fa02fc1",
-      "t": "**GridCraft와 LibreOffice Calc는 3초 안에 통합 문서를 정렬했습니다.** Excel은 거의 10초가 걸렸습니다.\n\n요율을 바꾸거나 목록을 필터링했을 때도 Calc가 가장 먼저 끝났습니다. 통합 문서 저장과 피벗 테이블 새로 고침은 Excel이 가장 빨랐습니다."
+      "h": "ee0f9cdab8eb",
+      "t": "**GenOffice Sheets는 큰 통합 문서를 Excel보다 훨씬 빨리 열었고, LibreOffice Calc와 GridCraft는 크게 뒤처졌습니다.**\n\nExcel과 GridCraft는 큰 표를 거의 즉시 붙여넣었지만, Calc와 GenOffice Sheets는 더 오래 걸렸습니다. 저장은 Excel이 가장 빨랐고 GenOffice Sheets가 근소하게 뒤따랐습니다.\n\n**이전 테스트(12월 22일):** 통합 문서 재계산과 필터는 Calc가 가장 빨랐습니다. Calc와 GridCraft의 Mac 앱은 정렬을 Excel보다 훨씬 빨리 끝냈습니다. 이 결과는 등급에 포함되지 않습니다."
     },
     "orig:excel:perf.scope": {
       "h": "b43a49c636dd",
@@ -568,17 +568,9 @@
       "h": "6505a284c0f2",
       "t": "Univer Sheets의 가상의 Regional sales 표에서 Region 필터 드롭다운이 선택을 지우고 West만 체크하여 Confirm을 누르면 West 주문 세 건만 남고, 이후 Select All과 Confirm으로 아홉 건 모두 복원됩니다"
     },
-    "rev:univer:story:in-your-own-page.clip.alt": {
-      "h": "4893f4674c97",
-      "t": "루프백의 가상의 Northwind Furniture 견적 페이지에서 Univer Sheets 0.6.6을 보여주며 Oak side chair 수량을 4에서 5로 바꾸면 시트 옆에서 실시간 합계가 $3,360, 보증금이 $1,008로 업데이트되고, 실행 취소하면 $3,140으로 복원됩니다"
-    },
     "rev:univer:story:what-costs-extra.clip.alt": {
-      "h": "a808ac6ffc46",
-      "t": "루프백의 Univer Sheets 1.6.3에서 가상의 Regional sales 표가 선택되어 있고 마우스 오른쪽 버튼의 Quick pivot 항목이 추론된 Region, Month, Sales 필드가 있는 무료 애드온 사이드바를 열며, Update pivot이 Grand Total 3,767 합계 시트를 쓰고, 실행 취소하면 원래 시트로 돌아갑니다"
-    },
-    "rev:univer:quickTake": {
-      "h": "1041f4a2ed6a",
-      "t": "웹사이트에 스프레드시트를 넣으려면 **Univer Sheets**를 선택하세요. 고객에게 차트가 필요하다면 유료 요금제 비용도 고려하세요."
+      "h": "6d2d5e6ff180",
+      "t": "Univer Sheets의 Quick pivot이 매출을 지역 및 월별로 그룹화합니다."
     },
     "orig:excel:perf.short[f9bacf4cae35]": {
       "h": "1509f561f241",

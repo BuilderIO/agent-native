@@ -85,8 +85,8 @@
       "t": "**匯入時可能遺失表格和檢視。** 許多 DBML 檔案無法開啟，而一個 PostgreSQL 檔案的表格帶入時少了檢視。"
     },
     "rev:drawdb:v.bad[4]": {
-      "h": "7e96ace9e7a4",
-      "t": "**大型匯入可能導致頁面凍結。** 公開應用程式在圖表出現後停止回應，隨後又恢復；我們沒有檢查您在此安裝的版本是否也有這個停頓。"
+      "h": "1fbd5830fb8e",
+      "t": "**進行大型匯入時請稍候。** 公開網頁應用程式在圖表出現後曾短暫停頓，隨後便恢復正常。"
     },
     "rev:drawdb:win.alt": {
       "h": "bbf4d8ea78ff",
@@ -581,8 +581,8 @@
       "t": "有一位 dbdiagram.io 使用者表示，匯出時需要登入。drawDB 不需帳戶就能儲存 PNG。"
     },
     "rev:drawdb:story:share.clip.alt": {
-      "h": "2c5073bba096",
-      "t": "本機 loopback 自架 drawDB 1.9.0 裡有一張由 airlines、airports 和 flights 組成的合成航班圖，File 和 Export as 開啟子選單並反白 DBML，然後按下 Escape 並單擊空白畫布關閉選單回到圖上且不觸發任何匯出"
+      "h": "e2b12a2a29a7",
+      "t": "圖表的匯出選單提供 DBML 選項。"
     },
     "rev:drawdb:story:sql.clip.alt": {
       "h": "56caf2e9145a",
@@ -595,10 +595,6 @@
     "rev:drawdb:story:type-or-click.clip.alt": {
       "h": "8c9fdff7cb34",
       "t": "drawDB 編輯器裡 authors 和 books 的 DBML 在兩張表圖旁，輸入 loans 表塊會即時加入 loans 卡片及其指向 books 的外鍵，然後復原即恢復兩張表圖"
-    },
-    "rev:drawdb:quickTake": {
-      "h": "fb92353ba208",
-      "t": "無需帳號即可在 **drawDB** 中繪製草圖。切換瀏覽器前，請先下載一份專案副本。"
     }
   }
 }

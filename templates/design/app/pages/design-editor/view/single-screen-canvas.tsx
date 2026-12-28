@@ -29,6 +29,7 @@ import type { EditorScreenChangeHandlers } from "../domains/use-editor-screen-ch
 import type { EditorScreenInspector } from "../domains/use-editor-screen-inspector";
 import type { EditorScreenRendering } from "../domains/use-editor-screen-rendering";
 import type { EditorSelectionAndStyles } from "../domains/use-editor-selection-and-styles";
+import type { EditorSourceAndSync } from "../domains/use-editor-source-and-sync";
 import type { EditorToolsAndVectors } from "../domains/use-editor-tools-and-vectors";
 import {
   getPrototypeDestinationFrameId,
@@ -56,6 +57,7 @@ export function renderSingleScreenCanvas({
   editorScreenInspector,
   editorLayerActions,
   editorScreenRendering,
+  editorSourceAndSync,
   id,
   design,
   activeScreenLayoutGridStep,
@@ -83,6 +85,7 @@ export function renderSingleScreenCanvas({
   editorScreenInspector: EditorScreenInspector;
   editorLayerActions: EditorLayerActions;
   editorScreenRendering: EditorScreenRendering;
+  editorSourceAndSync: EditorSourceAndSync;
   id: string;
   design: DesignData;
   activeScreenLayoutGridStep: number;
@@ -202,6 +205,7 @@ export function renderSingleScreenCanvas({
     handleVisualStructureChange,
     handleVisualDuplicateChange,
   } = editorScreenChangeHandlers;
+  const { importDroppedDesignFiles } = editorSourceAndSync;
   const {
     handleSingleScreenDropFiles,
     handleCanvasFigmaClipboardPaste,
@@ -507,7 +511,14 @@ export function renderSingleScreenCanvas({
               }
             : undefined
         }
-        onDropFiles={canEditDesign ? handleSingleScreenDropFiles : undefined}
+        onDropFiles={
+          canEditDesign
+            ? (files, target) => {
+                const media = importDroppedDesignFiles(files);
+                if (media.length) handleSingleScreenDropFiles(media, target);
+              }
+            : undefined
+        }
         clearSelectionRequest={overviewClearSelectionRequest}
         selectedSelector={selectedCanvasSelector}
         selectedSelectorCandidates={selectedCanvasSelectorCandidates}

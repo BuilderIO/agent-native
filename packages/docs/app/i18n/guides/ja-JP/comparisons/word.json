@@ -17,8 +17,8 @@
       "t": "Microsoft Wordは、**ページレイアウト、変更履歴、リアルタイム編集を1つの文書にまとめています**。"
     },
     "alt:word:orig.slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "Microsoft Word for Macで、コーヒーについての記事のスペルと文法をチェックしている画面"
+      "h": "8d5cb5cf909a",
+      "t": "ダークモードの Microsoft Word に、コミュニティガーデンのメモと春の作業・担当チーム・期限の表が表示されています。"
     },
     "alt:word:orig.slides[1].alt": {
       "h": "8543bacd7bde",
@@ -135,42 +135,6 @@
     "alt:word:app:wordcraft.slides[2].clip.alt": {
       "h": "7699e2e2189d",
       "t": "WordCraft 0.21.0の「Open Studio Handbook」テンプレート。「Why share a studio?」の見出しをクリックして「Center align」を選ぶと、見出しがページ中央に配置されます。次に「Left align」をクリックすると左余白に戻ります。最後にクリックすると、カーソルがタイトルに戻ります。"
-    },
-    "alt:word:app:wordcraft.slides[3].alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0で作成した、架空のHarborチェックリストメモ。チェック項目3行を選んで「Bullets」をクリックすると、字下げされた箇条書きになります。もう一度「Bullets」をクリックすると、通常の行に戻ります。"
-    },
-    "alt:word:app:wordcraft.slides[3].clip.alt": {
-      "h": "557798b1e2b6",
-      "t": "WordCraft 0.21.0で作成した、架空のHarborチェックリストメモ。チェック項目3行を選んで「Bullets」をクリックすると、字下げされた箇条書きになります。もう一度「Bullets」をクリックすると、通常の行に戻ります。"
-    },
-    "alt:word:app:wordcraft.slides[4].alt": {
-      "h": "c8fdaeeaf7c5",
-      "t": "WordCraftで変更履歴とコメントが付いた写真撮影契約書"
-    },
-    "alt:word:app:wordcraft.slides[5].alt": {
-      "h": "a7870ccd7a51",
-      "t": "WordCraftで作成した数式入りの研究論文"
-    },
-    "alt:word:app:wordcraft.slides[6].alt": {
-      "h": "564dd1dd5b34",
-      "t": "WordCraftで作成した、幅広の星雲写真が載ったニュースレター"
-    },
-    "alt:word:app:wordcraft.slides[7].alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraftで架空の業務委託契約書に文章を入力している画面。"
-    },
-    "alt:word:app:wordcraft.slides[7].clip.alt": {
-      "h": "51ff8b13ab39",
-      "t": "WordCraftで架空の業務委託契約書に文章を入力している画面。"
-    },
-    "alt:word:app:wordcraft.slides[8].alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraftで架空の季節モデル文書の用紙サイズをLetterからA4に変更し、元に戻している画面。"
-    },
-    "alt:word:app:wordcraft.slides[8].clip.alt": {
-      "h": "e50ab0e0b087",
-      "t": "WordCraftで架空の季節モデル文書の用紙サイズをLetterからA4に変更し、元に戻している画面。"
     },
     "alt:word:app:wordcraft.rev.intro": {
       "h": "37d5cae0674c",
@@ -665,12 +629,12 @@
       "t": "無料のMicrosoft Word代替アプリを比較"
     },
     "orig:word:win.alt": {
-      "h": "e34472ba8b5a",
-      "t": "コーヒーに関する記事のスペルと文法を確認するMicrosoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "ダークモードの Microsoft Word に、コミュニティガーデンのメモと春の作業・担当チーム・期限の表が表示されています。"
     },
     "orig:word:slides[0].alt": {
-      "h": "e34472ba8b5a",
-      "t": "コーヒーに関する記事のスペルと文法を確認するMicrosoft Word for Mac"
+      "h": "8d5cb5cf909a",
+      "t": "ダークモードの Microsoft Word に、コミュニティガーデンのメモと春の作業・担当チーム・期限の表が表示されています。"
     },
     "orig:word:slides[1].alt": {
       "h": "8543bacd7bde",
@@ -1145,8 +1109,8 @@
       "t": "2,400 ページの Word ドキュメントの編集"
     },
     "cmp:word:add[0].summary": {
-      "h": "13be2ba058dc",
-      "t": "**LibreOffice Writer はドキュメントを開いて最終行を編集するまでに 2.74 秒かかりました。GenOffice Docs は 34.92 秒かかりました。** GenOffice ではテキストが早く表示されましたが、必要なのは最終ページでした。全 2,400 ページの読み込みを待つ時間に約 33 秒が費やされました。より短いドキュメントでは体感が異なる場合があります。\n\nGenOffice Docs は D、LibreOffice Writer は A という評価でした。図解された Word テストでは異なるファイルと作業を使用したため、評価をテスト間で比較することはできません。"
+      "h": "957836a483bd",
+      "t": "**LibreOffice Writer は長いドキュメントを開き、最終行の編集に取りかかるまでが GenOffice Docs より大幅に早かったです。** テキストは GenOffice の方が早く表示されましたが、必要だったのは最終ページで、GenOffice は先にドキュメント全体を読み込みます。短いドキュメントでは感じ方が異なるかもしれません。\n\nGenOffice Docs は D、LibreOffice Writer は A の評価でした。図解付きの Word テストでは別のファイルと作業を使ったため、テスト間で評価を比べることはできません。"
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1159,6 +1123,34 @@
     "orig:word:ch[0].fit": {
       "h": "00d40f964434",
       "t": "ブラウザーでの無料ライブ編集向け。オープンソースではありません"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraftで変更履歴とコメントが付いた写真撮影契約書"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraftで作成した数式入りの研究論文"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraftで作成した、幅広の星雲写真が載ったニュースレター"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraftで架空の業務委託契約書に文章を入力している画面。"
+    },
+    "alt:word:app:wordcraft.slides[6].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraftで架空の業務委託契約書に文章を入力している画面。"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraftで架空の季節モデル文書の用紙サイズをLetterからA4に変更し、元に戻している画面。"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraftで架空の季節モデル文書の用紙サイズをLetterからA4に変更し、元に戻している画面。"
     }
   }
 }

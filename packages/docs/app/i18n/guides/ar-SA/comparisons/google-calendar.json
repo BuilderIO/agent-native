@@ -5,8 +5,8 @@
       "t": "**يستطيع Thunderbird تحرير أحداثك في Google.** تبقى صفحة الحجز العامة والمدفوعات خارج التطبيق."
     },
     "alt:google-calendar:quickTake": {
-      "h": "821937283989",
-      "t": "**احتفظ بـ Google Calendar** للحجوزات المدفوعة على خطة مؤهلة. **Thunderbird** يتيح لك تعديل أحداث Google على سطح المكتب. **Agent-Native Calendar** يتيح للضيوف اختيار الوقت."
+      "h": "c4c93afa6733",
+      "t": "**احتفظ بـ Google Calendar** للحجوزات المدفوعة على خطة مؤهلة. **Thunderbird** يتيح لك تعديل أحداث Google على سطح المكتب. **Agent-Native Calendar** يعرض الأوقات المتاحة عبر التقويمات."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -180,10 +180,6 @@
       "h": "09cf945c4bfe",
       "t": "نطوّر Agent-Native Calendar، وهذا يتناول **تطبيقه الأحدث على الويب، المنفصل عن الإصدار مفتوح المصدر**."
     },
-    "alt:google-calendar:app:calendar.rev.clip.alt": {
-      "h": "5e64d4eab2a2",
-      "t": "في Agent-Native Calendar، يُفتح بحث عن «Orchid 30» فوق شبكة الأسبوع. وعند إغلاق البحث يظهر الأسبوع نفسه مرة أخرى."
-    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**احتفظ بتقويم Google.** تتم مزامنة التغييرات التي تجريها معه."
@@ -193,12 +189,12 @@
       "t": "**لا تحتاج عائلتك إلى تغيير أي شيء.** تتم المشاركة في Google Calendar، لذا يظل التقويم المشترك متاحًا للجميع."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**يمكن للضيوف اختيار موعد.** يختارون من الأوقات المتاحة للحجز في Agent-Native Calendar."
+      "h": "a36b7c9aad9e",
+      "t": "**اعرف متى تكون متفرغًا.** استبعدت صفحة الحجز وقتًا كان محجوزًا بالفعل."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**لم ينجح استيراد ملفات ‎.ics التي تحتوي على أحداث متكررة في اختبارنا.** أخبرنا Agent-Native Calendar باستخدام Google Calendar بدلاً من ذلك. لقد استورد بالفعل ملفات ‎.ics التي لا تحتوي على أحداث متكررة."
+      "h": "be02bda77dd6",
+      "t": "**تحقق من رابط الحجز قبل مشاركته.** على الموقع المستضاف، أرسل ضيف النموذج ولم يتلقَّ أي تأكيد أو رسالة خطأ. ولم يظهر أي حدث."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -305,8 +301,8 @@
       "t": "يتيح لك Google Calendar الاحتفاظ بالمهام إلى جانب الأحداث. ويحتوي Thunderbird على قائمة مهام بجانب التقويم. ويمكن أن تكون المهام ضمن التقاويم التي تدعمها. لم نعثر على قائمة مهام في Agent-Native Calendar."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "يوفّر حساب Google شخصي مجاني صفحة حجز واحدة، لكن Workspace Frontline وEssentials لا يوفّران أي صفحة. يمكن للضيوف الاختيار من الأوقات المتاحة للحجز في Agent-Native Calendar. لا يتضمن تقويم Thunderbird لسطح المكتب صفحة حجز. تنشئ خدمة المواعيد المنفصلة من مطوّريه صفحة حجز، وتطلب منك تسجيل الدخول باستخدام حساب Thunderbird."
+      "h": "e9bcc4baddb0",
+      "t": "يوفّر حساب Google شخصي مجاني صفحة حجز واحدة، لكن Workspace Frontline وEssentials لا يوفّران أي صفحة. عرض Agent-Native Calendar الأوقات المتاحة، لكن إرسال ضيف للنموذج على الموقع المستضاف لم يُنشئ حدثًا. لا يتضمن تقويم Thunderbird لسطح المكتب صفحة حجز. تنشئ خدمة المواعيد المنفصلة من مطوّريه صفحة حجز، وتطلب منك تسجيل الدخول باستخدام حساب Thunderbird."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -389,8 +385,8 @@
       "t": "هل Agent-Native Calendar بديل مجاني لـ Calendly؟"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "يمكن للضيوف الاختيار من الأوقات المتاحة للحجز. يتضمن حساب Google شخصي مجاني صفحة حجز واحدة، لذا ابدأ بها."
+      "h": "a62d4ac573fc",
+      "t": "عرض Agent-Native Calendar الأوقات المتاحة، لكن ضيفنا لم يتلقَّ أي تأكيد ولم يظهر أي حدث. يتضمن حساب Google شخصي مجاني بالفعل صفحة حجز واحدة، لذا ابدأ بها."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",
@@ -537,8 +533,8 @@
       "t": "فتح شهر والتنقل بين الأشهر والبحث عن الأحداث"
     },
     "cmp:google-calendar:add[0].summary": {
-      "h": "e8cd3367d6a1",
-      "t": "**عثر Agent-Native Calendar على خمسة أحداث في حوالي ثلث الوقت الذي احتاجه Google Calendar.** عمل Agent-Native Calendar محليًا. تشمل أوقات Google Calendar الاتصال بالإنترنت."
+      "h": "24a64a575c50",
+      "t": "**عثر Agent-Native Calendar على الأحداث أسرع بكثير من Google Calendar.** عمل Agent-Native Calendar محليًا. تتضمن أوقات Google Calendar الاتصال بالإنترنت."
     },
     "cmp:google-calendar:add[0].method": {
       "h": "fcf1764b3148",
@@ -569,8 +565,8 @@
       "t": "ثلاث جولات لكل مهمة · جهاز Mac واحد · 27 ديسمبر 2026"
     },
     "cmp:google-calendar:add[1].summary": {
-      "h": "6d7e8494cf11",
-      "t": "**استورد Agent-Native Calendar تقويماً كاملاً في ثوانٍ. استغرق Thunderbird قرابة ثلاث دقائق.** على الحاسوب نفسه، بدّل Agent-Native Calendar بين الأشهر أيضاً بسرعة أكبر، بينما كان Thunderbird أسرع قليلاً في العثور على الأحداث."
+      "h": "347376540405",
+      "t": "**استورد Agent-Native Calendar تقويمًا كاملًا أسرع بكثير من Thunderbird.** على الجهاز نفسه، بدّل Agent-Native Calendar بين الأشهر أسرع أيضًا، بينما كان Thunderbird أسرع قليلًا في العثور على الأحداث."
     },
     "cmp:google-calendar:add[1].method": {
       "h": "a48a41fa4de1",

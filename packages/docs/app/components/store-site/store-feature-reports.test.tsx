@@ -577,12 +577,20 @@ it("lists the apps in the section menu and marks the one being read", async () =
     ok(target);
     target.getBoundingClientRect = () => new DOMRect(0, tops[id], 0, 0);
   }
-  const menu = view.container.querySelector("[popover]");
+  const menu = view.container.querySelector<HTMLElement>("[popover]");
   ok(menu);
   const links = [...menu.querySelectorAll("a")];
   const current = () =>
     links.find((link) => link.hasAttribute("aria-current"))?.textContent;
   const button = view.getByRole("button", { name: /^Apps/ });
+  // The native popover can paint before the later toggle event.
+  button.getBoundingClientRect = () => new DOMRect(120, 68, 90, 32);
+  fireEvent(
+    menu,
+    Object.assign(new Event("beforetoggle"), { newState: "open" }),
+  );
+  expect(menu.style.top).toBe("113px");
+  expect(menu.style.left).toBe("100px");
   const icons = () =>
     [...button.querySelectorAll<HTMLElement>("[aria-hidden] > span")].map(
       (icon) => icon.style.opacity,
@@ -590,7 +598,7 @@ it("lists the apps in the section menu and marks the one being read", async () =
   const picker = view.getByRole("combobox") as HTMLSelectElement;
   expect(links.map((link) => link.textContent)).toEqual([
     "Excel",
-    "GridCraftA91",
+    "GridCraft91A",
   ]);
   // User feedback starts inside the original's section, which is still the apps.
   fireEvent.scroll(window);
@@ -601,7 +609,7 @@ it("lists the apps in the section menu and marks the one being read", async () =
   expect(picker.value).toBe("option-original");
   tops["option-gridcraft"] = 128;
   fireEvent.scroll(window);
-  expect(current()).toBe("GridCraftA91");
+  expect(current()).toBe("GridCraft91A");
   expect(button.textContent).toBe("Apps: GridCraft");
   expect(icons()).toEqual(["0", "1"]);
   expect(picker.value).toBe("option-gridcraft");
@@ -638,7 +646,7 @@ it("shows an unfinished score in the section menu like any other", async () => {
     />,
   );
   expect(view.container.querySelector("[popover] a")?.textContent).toBe(
-    "KdenliveB84",
+    "Kdenlive84B",
   );
 });
 
@@ -1088,11 +1096,14 @@ it("keeps performance observations in the page when readers collapse longer char
     name: "Show all 5 tasks",
   });
   const bars = view
-    .getByText("Task 1")
-    .parentElement?.querySelectorAll<HTMLElement>("div[style*='%']");
-  expect(bars?.[0]?.style.width).toBe("100%");
-  expect(bars?.[1]?.style.width).toBe("50%");
-  const last = view.getByText("Task 5").parentElement;
+    .getAllByText("Task 1", { selector: "span" })[0]
+    ?.parentElement?.querySelectorAll<HTMLElement>("span[style*='%']");
+  // oracle-change: A bar is now elapsed time, so the faster app’s is shorter.
+  expect(bars?.[0]?.style.width).toBe("50%");
+  expect(bars?.[1]?.style.width).toBe("100%");
+  const last = view.getAllByText("Task 5", {
+    selector: "span",
+  })[0]?.parentElement;
   expect(last?.hidden).toBe(true);
   fireEvent.click(toggle);
   expect(last?.hidden).toBe(false);

@@ -2,7 +2,7 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "**DesignCraft saves the most time when you’re sending out proofs.** Exporting a full-book PDF felt roughly six times faster than in InDesign.\n\nDesignCraft also opened a long book noticeably faster, while a book-wide find-and-replace felt quick in both.";
+  "**DesignCraft saves the most time when you’re sending out proofs**, with a much faster full-book PDF export than InDesign.\n\nDesignCraft also opened a long book noticeably faster, while a book-wide find-and-replace felt quick in both.";
 const method =
   "We timed each app on its own Mac mini of the same model (M4, 10 cores, 16 GB of memory, macOS 26.6.2) on December 25, 2026. We used Adobe InDesign 2027 (22.0.1.10) and DesignCraft 0.22.0 in Google Chrome 159 with an empty profile. Each app did every job three times and the middle time counts. The clock stops when the picture has stopped changing or the file is complete. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. The book is a 69.8 MB IDML file with its pictures inside, made from a 28-page booklet repeated four times. Opening runs from the first click on File > Open until the first page has finished appearing. Replacing runs from the first click on Edit > Find/Change until the app has reported 52 replacements, its window is closed and the page has stopped changing. Exporting runs from the first click on File > Export until the PDF of the book with the replaced word is completely written. Starting the apps wasn’t timed.";
 const limits =
@@ -69,7 +69,7 @@ export const indesignPerformance = {
 };
 
 const scribusSummary =
-  "**DesignCraft opened, exported and saved a 112-page book sooner than Scribus on a Mac.** The biggest gap was the PDF export, about 3 seconds against 19.";
+  "**DesignCraft opened, exported and saved a long book sooner than Scribus on a Mac.** The biggest gap was the PDF export.";
 
 export const scribusTrial: Trial = {
   graded: true,

@@ -29,8 +29,8 @@
       "t": "**O MailCraft é gratuito, e você mantém seu endereço e provedor.** O MailCraft for Business oferece implantação e suporte pagos para organizações, e as cobranças da sua caixa de e-mail que você já paga continuam."
     },
     "rev:mailcraft:snag": {
-      "h": "61a03ce455af",
-      "t": "**Sua conta pode ser o ponto difícil.** Empregadores podem bloquear apps externos no Microsoft 365, e os criadores do MailCraft avisam que muitas contas Outlook.com mais novas não conseguem enviar por ele. Não testamos contas ativas."
+      "h": "39addd43ed98",
+      "t": "**Sua conta pode ser o ponto difícil.** Empregadores podem bloquear apps externos no Microsoft 365, e os criadores do MailCraft avisam que muitas contas Outlook.com mais novas não conseguem enviar por ele."
     },
     "rev:mailcraft:comparison": {
       "h": "5697d03daef4",
@@ -97,8 +97,8 @@
       "t": "Uma semana de reuniões inventadas no calendário do MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "9da631b7c125",
-      "t": "**O app de desktop do MailCraft foi o mais rápido no Mac para mostrar a caixa de entrada, buscar e abrir mensagens.** O MailCraft e o Thunderbird abriram um lote de mensagens em menos de um segundo, enquanto o Outlook levou cerca de três segundos. O Outlook mostrou a caixa de entrada mais cedo que o Thunderbird, mas buscou mais devagar."
+      "h": "7837c4348a1e",
+      "t": "**O aplicativo de desktop do MailCraft foi o mais rápido no Mac para mostrar a caixa de entrada, pesquisar e abrir mensagens.** O Outlook abriu um lote de mensagens mais devagar que o MailCraft e o Thunderbird. Ele mostrou a caixa de entrada mais cedo que o Thunderbird, mas pesquisou mais devagar."
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
@@ -117,8 +117,8 @@
       "t": "O que você traz"
     },
     "rev:mailcraft:compat.table.takeaway": {
-      "h": "8ad7dbe50343",
-      "t": "**Contas ativas precisam do app de desktop.** O que funciona depende do seu provedor, e não testamos nenhum deles."
+      "h": "1025caffb67f",
+      "t": "**Use o app para Mac para e-mails ativos.** Verifique se você consegue enviar e receber uma mensagem antes de mudar."
     },
     "rev:mailcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -313,8 +313,8 @@
       "t": "para transferir o e-mail de uma pequena empresa para fora da Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "9da631b7c125",
-      "t": "**O app de desktop do MailCraft foi o mais rápido no Mac para mostrar a caixa de entrada, buscar e abrir mensagens.** O MailCraft e o Thunderbird abriram um lote de mensagens em menos de um segundo, enquanto o Outlook levou cerca de três segundos. O Outlook mostrou a caixa de entrada mais cedo que o Thunderbird, mas buscou mais devagar."
+      "h": "7837c4348a1e",
+      "t": "**O aplicativo de desktop do MailCraft foi o mais rápido no Mac para mostrar a caixa de entrada, pesquisar e abrir mensagens.** O Outlook abriu um lote de mensagens mais devagar que o MailCraft e o Thunderbird. Ele mostrou a caixa de entrada mais cedo que o Thunderbird, mas pesquisou mais devagar."
     },
     "orig:outlook:perf.scope": {
       "h": "9db6bfcfacc0",
@@ -463,10 +463,6 @@
     "rev:mailcraft:story:daily-triage.img[1].detail": {
       "h": "99cdd31b403c",
       "t": "Faixa de opções recolhida"
-    },
-    "rev:mailcraft:quickTake": {
-      "h": "ed4bd5031984",
-      "t": "Confira a edição antes de mudar. Fora do Mac, o obter abre o **MailCraft** em um navegador sem e-mail real."
     },
     "rev:mailcraft:v.bad[4]": {
       "h": "6663c1cbe7c0",

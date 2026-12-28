@@ -57,8 +57,8 @@
       "t": "Die Desktop-App von NoteCraft speichert Notizen in gewöhnlichen Ordnern. Wir haben fünf OneNote-Notizbücher übertragen und geprüft, was mit Bildern, Handschrift und Seitendaten passiert."
     },
     "rev:notecraft:v.intro": {
-      "h": "bbf3ac08ef80",
-      "t": "Hervorhebungen auf der falschen Zeile können die Bedeutung einer Notiz verändern. Prüfe Stiftmarkierungen, nachdem du den **separaten Importer von NoteCraft** verwendet hast."
+      "h": "416b308123db",
+      "t": "**NoteCraft** bietet dir ein Freiform-Notizbuch in Ordnern auf deinem Computer. Behalte OneNote für Notizbücher, die du gemeinsam mit anderen bearbeitest."
     },
     "rev:notecraft:v.good[0]": {
       "h": "140d3c723461",
@@ -357,8 +357,8 @@
       "t": "Homebrew führt in jedem der 12 geprüften Monate eine neue Version von OneNote für Mac auf."
     },
     "rev:notecraft:perf": {
-      "h": "29a97bb1ce11",
-      "t": "**NoteCraft fügte eine Notiz mit 176,000 Wörtern in etwa einer fünftel Sekunde ein.** OneNote brauchte knapp über drei Sekunden. Das Ausschneiden der ganzen Notiz und das Rückgängigmachen des Ausschneidens dauerte in NoteCraft ebenfalls eine fünftel Sekunde oder weniger. Jedes dauerte in OneNote etwa anderthalb Sekunden.\n\n**NoteCraft öffnete die ganze Notiz fast sofort. In AFFiNE betrug die Wartezeit fast 18 Sekunden.** Der Abstand kann bei alltäglichen Notizen kleiner sein als bei diesem Beispiel mit 176,000 Wörtern. Wähle HTML, um Tabellentext in NoteCraft zu behalten. Die gespeicherte Notiz war vollständig, aber der Klartext-Export verlor alle 1,332 Wörter in ihren Tabellen. Die Exportzeit hier gilt für HTML."
+      "h": "29cb35219ebb",
+      "t": "**NoteCraft hat die gesamte Notiz deutlich schneller geöffnet als AFFiNE.** Der Abstand dürfte bei alltäglichen Notizen kleiner sein als bei diesem Beispiel mit 176,000 Wörtern. Wählen Sie HTML, damit der Tabellentext in NoteCraft erhalten bleibt. Die gespeicherte Notiz war vollständig, aber der Export als Klartext hat alle 1,332 Wörter in ihren Tabellen verloren. Die Exportzeit hier gilt für HTML."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -387,10 +387,6 @@
     "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
       "h": "3c8b445822ff",
       "t": "Treffer für gedruckten Text"
-    },
-    "rev:notecraft:quickTake": {
-      "h": "bf5e2c16bdff",
-      "t": "Wähle **NoteCraft** für persönliche Notizen in Desktopordnern. Behalte ein gemeinsam genutztes Notizbuch anderswo."
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

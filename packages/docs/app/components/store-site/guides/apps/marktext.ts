@@ -7,8 +7,6 @@ export const marktext: AppGuide = {
   id: "marktext",
   name: "MarkText",
   path: "/apps/reviews/marktext/",
-  quickTake:
-    "Choose **MarkText** for notes that show formatting as you type. Our Mac blocked the unsigned download.",
   title: "MarkText review: can a free app replace Typora in 2027?",
   description:
     "MarkText is a free, open-source Markdown editor that formats your writing in place, like Typora. It suits simple notes, but check tables before you save, and its Mac download is rejected by Mac checks.",
@@ -16,7 +14,7 @@ export const marktext: AppGuide = {
     "MarkText is a free Markdown editor that works much like Typora, for people who want **that clean-page writing without paying**. It is being updated again after a four-year gap.",
   verdict: {
     intro:
-      "**MarkText** can lose text when saving a table with a vertical bar inside a cell. Make a copy first.",
+      "**MarkText** suits short notes if you want Typora’s live formatting for free. Back up tables before editing, especially if a cell contains a vertical bar.",
     good: [
       "**Simple notes look finished as you write.** Headings, bold text, links and lists turn into finished text as you type. Put your cursor back on a word and its symbols return.",
       "**Code, formulas and diagrams appear in the page.** You see colored code, equations and flowcharts right in the document.",
@@ -40,7 +38,7 @@ export const marktext: AppGuide = {
     src: "/store-preview/guides/marktext/nord-marktext.webp",
     width: 1920,
     height: 1200,
-    alt: "MarkText in a dark theme with three files open in tabs and the Passage report page beside its table of contents",
+    alt: "MarkText using the Nord theme with three files open in tabs and the Passage report page beside its table of contents",
   },
   slides: [
     {

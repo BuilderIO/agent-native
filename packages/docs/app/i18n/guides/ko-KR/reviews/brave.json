@@ -93,12 +93,12 @@
       "t": "**탭 그룹 기능에는 한계가 있습니다.** 이름을 붙인 탭 그룹을 위쪽이나 사이드바에 표시할 수 있습니다. 프로젝트마다 별도의 공간을 원한다면 Zen을 살펴보세요."
     },
     "rev:brave:slides[0].alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave에 표시된 Harbor 피크닉 메모 페이지의 가상 화면입니다. 페이지가 아래로 스크롤되며 색색의 카드를 지나 잠시 멈춘 다음 위로 돌아옵니다."
+      "h": "437b52a5484b",
+      "t": "Brave에서 연 Wikivoyage의 로포텐 가이드. 산악 파노라마와 레이네의 항공 사진이 보입니다."
     },
     "rev:brave:slides[0].clip.alt": {
-      "h": "77c9ffa1c576",
-      "t": "Brave에 표시된 Harbor 피크닉 메모 페이지의 가상 화면입니다. 페이지가 아래로 스크롤되며 색색의 카드를 지나 잠시 멈춘 다음 위로 돌아옵니다."
+      "h": "d10c4ad11c9b",
+      "t": "Brave에서 로포텐을 둘러본 뒤, 할슈타트와 마테라를 나란히 띄운 분할 보기로 전환합니다."
     },
     "rev:brave:perf": {
       "h": "80b89a621d60",
@@ -505,8 +505,8 @@
       "t": "위쪽에 탭 5개가 있는 Google Chrome. 그중 3개는 파란색 Winter trip 탭 그룹에 있습니다. 해안 등대 사진이 담긴 가상의 Larkhollow Journal 기사가 표시되어 있습니다"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "cbd5d6405dc1",
-      "t": "**Zen은 Chrome과 Brave보다 세 배 넘게 빠르게** 썸네일 한 페이지를 그렸습니다. 긴 사용 설명서와 큰 표도 가장 먼저 끝냈습니다. 등급은 달랐지만 세 항목 모두 Chrome과 Brave의 결과는 비슷했습니다."
+      "h": "a1947ce5c235",
+      "t": "**Firefox와 Zen은 세 작업 모두 Chrome과 Brave보다 빨리 끝냈고, 썸네일 페이지도 훨씬 빨리 그렸습니다.** Chrome과 Brave는 세 작업 모두 비슷했습니다."
     },
     "orig:google-chrome:perf.scope": {
       "h": "57778abae4c2",
@@ -585,8 +585,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
-      "h": "abad0ef979fa",
-      "t": "로컬 Harbor picnic notes 페이지에서 가로 탭을 보여주는 Brave 1.101.68로, Vertical Tabs를 켜면 사이드바에 Studio schedule과 Reading list 탭이 나타나고, 끄면 가로 탭으로 복원됩니다"
+      "h": "77bc36bb29a1",
+      "t": "Brave에서 세로 탭으로 열린 네 곳, 클릭 한 번으로 이동할 수 있습니다."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].alt": {
       "h": "1fe94c6ac4aa",
@@ -595,10 +595,6 @@
     "rev:brave:story:can-i-bring-everything-from-chrome.b[3].img[0].detail": {
       "h": "64759ebf5596",
       "t": "가져오기 옵션"
-    },
-    "rev:brave:quickTake": {
-      "h": "5553f135ff1f",
-      "t": "광고 차단 기능이 내장된 브라우저를 원한다면 **Brave**를 선택하세요. Google 계정으로 기기를 동기화해야 한다면 Chrome을 유지하세요."
     }
   }
 }

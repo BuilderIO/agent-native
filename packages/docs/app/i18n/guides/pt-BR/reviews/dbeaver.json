@@ -53,8 +53,8 @@
       "t": "O DBeaver Community é um editor SQL gratuito que reúne vários bancos de dados em uma janela. Ele desenha linhas entre as tabelas e mostra as alterações em SQL antes de executá-las. Renomear uma coluna em várias consultas exige cuidado, e os gráficos dos resultados das consultas são um recurso pago."
     },
     "rev:dbeaver:v.intro": {
-      "h": "1b4058f89bd2",
-      "t": "Sua consulta pode ter terminado mesmo que o **DBeaver** pareça congelado. Resultados grandes podem demorar para aparecer."
+      "h": "6ef7124d0d4f",
+      "t": "O **DBeaver Community** permite explorar vários bancos de dados e editar SQL em uma janela de graça. Gráficos dos resultados das suas consultas custam mais."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",
@@ -927,10 +927,6 @@
     "rev:dbeaver:st:database-diagram.clip.alt": {
       "h": "cdb50637fefe",
       "t": "O DBeaver Community com um banco de dados de biblioteca de três tabelas expandido à esquerda onde criar um novo diagrama abre um diagrama ER conectando chapters, books e authors com suas colunas e linhas de chave estrangeira, e fechar a guia volta à visualização inicial"
-    },
-    "rev:dbeaver:quickTake": {
-      "h": "919dd00cea1b",
-      "t": "Explore bancos desconhecidos de graça com o **DBeaver** Community. Antes de renomear uma coluna, confira as referências no seu SQL salvo."
     }
   }
 }

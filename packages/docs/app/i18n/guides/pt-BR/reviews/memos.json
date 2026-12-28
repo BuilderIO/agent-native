@@ -85,8 +85,8 @@
       "t": "**Escolha um servidor em que você confia.** Quem o opera pode ler até mesmo notas marcadas como privadas, e manter seu próprio servidor significa gerenciar atualizações e backups."
     },
     "rev:memos:perf": {
-      "h": "b1ae652c95e6",
-      "t": "**O Apple Notes abriu uma nota muito longa quase instantaneamente. O AFFiNE levou cerca de 18 segundos.** O Memos a abriu em menos de um segundo e foi o mais rápido para colar e salvá-la. A mesma colagem e salvamento levou vários minutos no AFFiNE. O Apple Notes e o Memos também encontraram uma palavra mais rápido. Notas mais curtas podem parecer muito mais próximas."
+      "h": "dde0ce7e3ebd",
+      "t": "**O Apple Notes abriu uma nota muito longa quase instantaneamente, bem à frente do AFFiNE.** O Memos também a abriu rápido e foi o mais veloz para colar e salvar, o que levou bem mais tempo no AFFiNE. O Apple Notes e o Memos também encontraram uma palavra mais rápido. Em notas mais curtas, a diferença pode parecer bem menor."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -321,8 +321,8 @@
       "t": "Apple Notes com #coast e #packing selecionadas e duas notas correspondentes: sexta-feira à beira-mar e piquenique no sábado"
     },
     "orig:apple-notes:perf.summary": {
-      "h": "c3336ca8e274",
-      "t": "**O Apple Notes abriu uma nota com cerca de 176,000 palavras em 0.14 segundos.** O Memos levou 0.79 segundos e o AFFiNE, 18.3. O Memos foi o mais rápido para colar o texto, levando 0.40 segundos antes de Salvar, contra 1.17 segundos no Apple Notes e 4 minutos e 51 segundos no AFFiNE. Para encontrar uma palavra, o Memos levou 0.13 segundos usando a busca do Chrome, o Apple Notes levou 0.19 e o AFFiNE, 1.86. Com notas mais curtas, o desempenho pode ser bem parecido."
+      "h": "dde0ce7e3ebd",
+      "t": "**O Apple Notes abriu uma nota muito longa quase instantaneamente, bem à frente do AFFiNE.** O Memos também a abriu rápido e foi o mais veloz para colar e salvar, o que levou bem mais tempo no AFFiNE. O Apple Notes e o Memos também encontraram uma palavra mais rápido. Em notas mais curtas, a diferença pode parecer bem menor."
     },
     "orig:apple-notes:perf.scope": {
       "h": "be5f17cabe97",
@@ -544,21 +544,13 @@
       "h": "d4b805380569",
       "t": "O feed completo da linha do tempo do Memos com uma barra lateral de tags onde clicar em #garden filtra o feed para a única nota de lista de verificação Balcony garden, e clicar em #garden novamente restaura todas as notas"
     },
-    "rev:memos:story:find-a-note.clip.alt": {
-      "h": "c9f13d5311af",
-      "t": "O feed do Memos mostra três notas fictícias onde digitar notebook na busca filtra para as duas notas correspondentes com notebook destacado, e remover o filtro restaura as três notas"
-    },
     "rev:memos:story:look-after-memos.clip.alt": {
-      "h": "1ed528be868a",
-      "t": "O Memos 26.11.3 em loopback com uma nota fictícia de lista de preparo para camping de fim de semana onde abrir o detalhe da nota a partir de seu carimbo de data mostra as ações Edit, Write a comment e Share neste servidor próprio, e Home volta à linha do tempo"
+      "h": "0148243b8619",
+      "t": "Abrir uma nota no Memos mostra opções para editar, comentar e compartilhar."
     },
     "rev:memos:story:capture-and-platforms.clip.alt": {
-      "h": "f607c64f4158",
-      "t": "O Memos 26.11.3 em loopback com uma nota fictícia de lista de preparo para camping de fim de semana onde abrir seu detalhe a partir do carimbo de data e expandir Share mostra Copy Link, Share as image e Manage share links sem criar nenhum link, e Home volta à linha do tempo"
-    },
-    "rev:memos:quickTake": {
-      "h": "4ff22562c05d",
-      "t": "Use o **Memos** para notas pessoais rápidas. Mantenha listas compartilhadas em outro lugar se todos precisarem marcar itens."
+      "h": "96e9a0f5e94d",
+      "t": "O Memos permite compartilhar uma nota como imagem ou link."
     },
     "rev:memos:v.bad[3]": {
       "h": "e2ba5e96b6cc",

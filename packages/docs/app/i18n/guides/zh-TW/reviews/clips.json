@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips 可免費剪輯螢幕錄影。看看什麼情況值得設定自己的儲存空間，以及什麼時候繼續使用 Loom 比較合適。"
     },
     "rev:clips:v.intro": {
-      "h": "94ad24eead01",
-      "t": "你可以在 **Agent-Native Clips** 裡撤銷一次剪輯。錄影前先決定誰可以看，會更穩妥。"
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** 讓你可以免費錄製並剪輯螢幕影片。傳送連結前請先確認分享設定；在預設情況下，任何知道連結的人都可以觀看。"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",
@@ -409,16 +409,12 @@
       "t": "**從自己儲存空間播放有一人失敗。**這是 GitHub 上的一份錯誤報告，現已關閉，我們不將其計為評測。"
     },
     "rev:clips:perf": {
-      "h": "d4c09a7cd638",
-      "t": "Cap 的命令列工具匯出 20 秒影片的速度，大約是 Clips 的八倍。Clips 做出的檔案比較小，6.3 MB 對 18.5 MB。兩個應用程式匯入兩分鐘影片，都花了不到十秒。"
+      "h": "45cea2cbd532",
+      "t": "Cap 的命令列工具匯出影片的速度遠快於 Clips。Clips 產生的檔案較小。兩款應用程式匯入影片的速度大致相同。"
     },
     "rev:clips:story:comments.clip.alt": {
       "h": "8832efe9f6f5",
       "t": "Agent-Native Clips 顯示一個虛構的 Juniper Supply 導覽畫面，暫停在開頭。點擊 0:08 留言時間戳，播放器會直接跳到 Delivery and settings，並在時間軸上標出該留言，接著往回拖曳即可回到開頭。"
-    },
-    "rev:clips:quickTake": {
-      "h": "0ae7ec90c185",
-      "t": "在 **Agent-Native Clips** 裡錄影前，請先檢查分享設定。新錄影預設公開。"
     }
   }
 }

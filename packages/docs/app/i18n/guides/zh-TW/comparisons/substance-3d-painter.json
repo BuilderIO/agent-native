@@ -405,8 +405,8 @@
       "t": "Substance 3D Painter 中，一台綠色繪畫機器旁放著幾罐顏料，左側是材質，右側是圖層"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "5af73ca64382",
-      "t": "**在 Mac 上，TextureCraft 建立專案和烘焙貼圖都比 Substance 3D Painter 快**，而在 Mac 上 Painter 是在處理器上進行烘焙。Painter 匯出紋理只用了大約一半的時間。\n\n這項速度評級針對 TextureCraft 的 Mac 應用程式 0.7.4 版。Get 開啟的是 0.7.3 網頁版，目前尚無速度評級。"
+      "h": "a4c8104e21fc",
+      "t": "**在 Mac 上，TextureCraft 建立專案並烘焙貼圖的速度快於 Substance 3D Painter**，而 Painter 是在處理器上烘焙。Painter 匯出紋理則快得多。\n\nPainter 旁邊的 B 評級針對 TextureCraft 的 Mac 應用程式。Get 安裝的是較慢的網頁版，與 Mac 應用程式相比獲得 D 評級。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -521,8 +521,8 @@
       "t": "**早期版本仍有不順手之處。**有位使用者覺得一些重要的筆刷控制項不容易找到，另一位則在 Windows 上遇到啟動當機，後續更新移除了被懷疑有問題的記憶體檢查。"
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "5af73ca64382",
-      "t": "**在 Mac 上，TextureCraft 建立專案和烘焙貼圖都比 Substance 3D Painter 快**，而在 Mac 上 Painter 是在處理器上進行烘焙。Painter 匯出紋理只用了大約一半的時間。\n\n這項速度評級針對 TextureCraft 的 Mac 應用程式 0.7.4 版。Get 開啟的是 0.7.3 網頁版，目前尚無速度評級。"
+      "h": "a4c8104e21fc",
+      "t": "**在 Mac 上，TextureCraft 建立專案並烘焙貼圖的速度快於 Substance 3D Painter**，而 Painter 是在處理器上烘焙。Painter 匯出紋理則快得多。\n\nPainter 旁邊的 B 評級針對 TextureCraft 的 Mac 應用程式。Get 安裝的是較慢的網頁版，與 Mac 應用程式相比獲得 D 評級。"
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "4447209bf69a",
@@ -695,6 +695,18 @@
     "cmp:substance-3d-painter:trial.scope": {
       "h": "b03eaf939d88",
       "t": "一台 M4 晶片 Mac 上三項工作的中位時間 · 2026年12月28日"
+    },
+    "cmp:substance-3d-painter:add[1].scope": {
+      "h": "5dd67cccd9f9",
+      "t": "單台 Mac 三輪測試 · 2026 年 12 月 28 日"
+    },
+    "cmp:substance-3d-painter:add[1].summary": {
+      "h": "30c861037af8",
+      "t": "**Mac 應用程式烘焙貼圖的速度遠快於瀏覽器中的 TextureCraft。** 它匯入模型與匯出影像的速度也更快。Painter 未列入此項比較。"
+    },
+    "cmp:substance-3d-painter:add[1].method": {
+      "h": "4a25b8de0039",
+      "t": "Get 安裝的是 TextureCraft 0.7.3 網頁版。我們在一台配備 M4 晶片與 16 GB 記憶體的 Mac 上，以三輪交替測試將它與開發商的 Mac 應用程式 0.7.4 進行比較。Chrome 使用顯示晶片運算。烘焙的中位時間在網頁版約為 11 分鐘，在應用程式中為 23 秒。匯出 18 張影像分別耗時約 26 秒與 3.5 秒，匯入分別為 5.3 秒與 0.5 秒。烘焙期間網頁會凍結，因此我們使用碼錶計時，直到出現「Bake finished」為止。Mac 應用程式的時間包含返回繪製模式。網頁版匯出時間為近似值，我們以延遲重繪前的可見完成時間為準。由於按鈕在點擊前變色，錄影工具標記了其中一次測試。"
     }
   }
 }

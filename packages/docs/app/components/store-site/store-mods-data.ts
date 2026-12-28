@@ -219,26 +219,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "In FilmCraft, Zoom clicks turns three pasted click positions into Position and Scale keyframes on a sunset clip. Then one undo takes them away again.",
     },
   },
-  "cadcraft-group-circles": {
-    src: "/store-preview/mods/cadcraft-group-circles.mp4?v=0cc1bdba14",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/cadcraft-group-circles-result.webp?v=f289c1e9af",
-      alt: "Three circles in a CADCraft drawing. Group circles in the Tools menu counts two of one diameter and one of another, with center coordinates. Then the window closes.",
-    },
-  },
-  "cadcraft-total-paths": {
-    src: "/store-preview/mods/cadcraft-total-paths.mp4?v=c0ee0a77ce",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/cadcraft-total-paths-result.webp?v=5c959d8aaa",
-      alt: "Three circles in a CADCraft drawing. Total paths in the Tools menu adds up their lengths to 24.515 drawing units and shows the total by layer. Then the window closes.",
-    },
-  },
   "openpencil-stress-test-text": {
     src: "/store-preview/mods/openpencil-stress-test-text.mp4?v=f79d914db8",
     width: 1280,
@@ -261,16 +241,6 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "squoosh-batch-compression": squooshBatch,
-  "squoosh-crop-freely": {
-    src: "/store-preview/mods/squoosh-crop-freely.mp4?v=24d1f2de82",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/squoosh-crop-freely-result.webp?v=25b375c82a",
-      alt: "In Squoosh, a mountain photo is cropped to a 640 by 440 section of the ridge, then restored.",
-    },
-  },
   "squoosh-limit-size": squooshLimit,
   "vectorcraft-flag-fractional-edges": {
     src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=5f6615f2fb",
@@ -322,16 +292,6 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "lightcraft-blink-compare": lightcraftBlinkCompare,
-  "pdfcraft-agent-mentions": {
-    src: "/store-preview/mods/pdfcraft-agent-mentions.mp4?v=c4495995ad",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/pdfcraft-agent-mentions-result.webp?v=4da606b8a9",
-      alt: "A contract clause in PdfCraft. In the Comments panel, a comment tags @Claude asking what would trigger a renewal, and the comment posts to the thread.",
-    },
-  },
   "pdfcraft-find-blanks": {
     src: "/store-preview/mods/pdfcraft-find-blanks.mp4?v=5dc700228f",
     width: 1280,
@@ -903,16 +863,6 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up Harbor fares note in StackEdit, with the text next to its preview. Pasted spreadsheet cells become a table, then undo removes it.",
     },
   },
-  "pdfcraft-interleave-scans": {
-    src: "/store-preview/mods/pdfcraft-interleave-scans.mp4?v=579cd536cd",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/pdfcraft-interleave-scans-result.webp?v=3041ef5b38",
-      alt: "A made-up Harbor PDF in PdfCraft. Interleave scans previews how three front pages and three reversed back pages will alternate into a six-page file, creates the combined file, and closes it without saving.",
-    },
-  },
   "opendesign-check-tap-targets": {
     src: "/store-preview/mods/opendesign-check-tap-targets.mp4?v=9df47d973f",
     width: 1280,
@@ -1007,8 +957,8 @@ const siteClips: Record<string, ModClip> = {
     width: 1280,
     height: 800,
     alone: {
-      poster: "/store-preview/mods/drawdb-copy-join-result.webp?v=c9c54714c1",
-      alt: "A made-up five-table Harbor ferry schema in drawDB. Copy join picks bookings and harbors, shows the three-table SQL join to copy, and closes back to the diagram.",
+      poster: "/store-preview/mods/drawdb-copy-join-poster.webp?v=c9c54714c1",
+      alt: "Copy join in drawDB: from bookings to harbors, the mod writes the three-table SQL join, ready to copy.",
     },
   },
   "pdfcraft-compare-ocr": {
@@ -1160,19 +1110,11 @@ const siteClips: Record<string, ModClip> = {
       alt: "In Audacity, the Detect plosives mod labels three low thumps in a synthetic voice recording. Undo removes the labels and restores the waveform view.",
     },
   },
-  "audacity-tame-sibilance": {
-    src: "/store-preview/mods/audacity-tame-sibilance.mp4?v=6a07be4158",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/audacity-tame-sibilance-result.webp?v=c1bb960a4b",
-      alt: "In Audacity, Tame sibilance softens three harsh sibilant bursts in synthetic harmonic voice tones. Undo restores the original waveform.",
-    },
-  },
 };
 
 export function modVideo(mod: Mod): ModClip | undefined {
+  // The recorded command uses a different port from the one requested.
+  if (mod.id === "ghostty-tag-agent") return undefined;
   const clips: Record<string, StoreClip> = videos;
   return siteClips[mod.id] ?? clips[mod.id];
 }
@@ -2117,6 +2059,10 @@ export function modPicture(name: string) {
 }
 
 export function modImage(mod: Mod) {
+  // The old screenshot showed invented fares on real rail sites.
+  if (mod.id === "zen-ask-my-tabs") return undefined;
+  if (mod.id === "drawdb-copy-join")
+    return "/store-preview/mods/drawdb-copy-join-result.webp?v=70aaf0b3ed";
   if (mod.id === "photocraft-darkroom")
     return "/store-preview/mods/photocraft-darkroom.webp?v=b9eda91446";
   if (mod.id === "photocraft-history-wipe")
@@ -2165,7 +2111,6 @@ export const illustratedMods = [
   "mailspring-smart-followups",
   "mailspring-check-recipients",
   "zen-agent-split-view",
-  "zen-ask-my-tabs",
   "zen-website-redesign",
   "zen-tab-cleanup",
   "zen-smart-history",

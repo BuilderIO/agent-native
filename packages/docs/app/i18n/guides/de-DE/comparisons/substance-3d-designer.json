@@ -329,8 +329,8 @@
       "t": "Ein Steinmaterial in Substance 3D Designer: als verbundene Bausteine, auf einem Zylinder und als flaches Bild"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "6e0eea62d497",
-      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nDie Geschwindigkeitsnote gilt für die Mac-App MaterialCraft 0.5.0. Get öffnet die Web-Version, die bei denselben Aufgaben etwa 2- bis 8-mal so lange brauchte."
+      "h": "e475e3e16be5",
+      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung am schnellsten angezeigt.** Designer hat die drei Maps am schnellsten gespeichert, vor MaterialCraft, während Material Maker weit zurücklag.\n\nDas D neben Designer gilt für die Mac-App von MaterialCraft. Mit „Get“ wird die langsamere Web-Version installiert, die gegen Material Maker ebenfalls ein D erhielt."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "6e0eea62d497",
-      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nDie Geschwindigkeitsnote gilt für die Mac-App MaterialCraft 0.5.0. Get öffnet die Web-Version, die bei denselben Aufgaben etwa 2- bis 8-mal so lange brauchte."
+      "h": "e475e3e16be5",
+      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung am schnellsten angezeigt.** Designer hat die drei Maps am schnellsten gespeichert, vor MaterialCraft, während Material Maker weit zurücklag.\n\nDas D neben Designer gilt für die Mac-App von MaterialCraft. Mit „Get“ wird die langsamere Web-Version installiert, die gegen Material Maker ebenfalls ein D erhielt."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",
@@ -585,16 +585,16 @@
       "t": "Material Maker 1.8 erstellt ein Holzmaterial, mit Warp- und Blend-Blöcken, die in der Mitte verbunden sind, der Blockbibliothek auf der linken Seite und der Holzmaserung auf einem abgerundeten Würfel in der 3D-Vorschau unten rechts"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "324b04e9e6c1",
-      "t": "**Material Maker reagiert schneller als die Webversion von MaterialCraft**, wenn man einen Wert nach dem anderen ändert. Das Anpassen von Pegeln aktualisiert sich dort fast augenblicklich, während MaterialCraft fast neun Sekunden pausieren kann.\n\nMaterial Maker öffnet Projekte auch schneller und exportiert fertige Texturen schneller. Substance 3D Designer ist hier nicht enthalten, und Ergebnisse können sich bei anderen Graphen unterscheiden."
+      "h": "116558a32946",
+      "t": "**Material Maker reagiert deutlich schneller als die Web-Version von MaterialCraft**, wenn Sie jeweils einen Wert ändern, besonders beim Anpassen von Pegeln.\n\nMaterial Maker öffnet Projekte außerdem schneller und exportiert fertige Texturen schneller. Substance 3D Designer ist hier nicht enthalten, und die Ergebnisse können bei anderen Graphen abweichen."
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "954b97b45b2a",
       "t": "Drei Runden auf einem Mac mit 4,096 × 4,096 Pixeln · 28. Dezember 2026"
     },
     "cmp:substance-3d-designer:add[0].method": {
-      "h": "6959fad706ae",
-      "t": "Wir haben Material Maker 1.8 (native Linux-Build mit Vulkan auf der NVIDIA L4) und MaterialCraft web 0.5.0 (in Chrome for Testing 159.0.8154.112 mit Hardware-OpenGL über --use-angle=gl auf derselben NVIDIA L4) am 26. Dezember 2026 auf derselben Ubuntu 24.04 Linux-Maschine (16 virtuelle CPUs, 64 GB Arbeitsspeicher, NVIDIA L4 GPU) vermessen. Beide Apps führten denselben selbst erstellten Graph aus, der aus zwei 4096x4096 8-Bit-PNG-Bitmapgrafiken über Levels/Tones und eine Multiply-Mischung aufgebaut wurde, um BaseColour-, Height- und Roughness-Karten zu erzeugen. MaterialCraft rechnet intern mit 16 Bit pro Kanal auf einem CPU-Thread in WebAssembly und exportiert 8-Bit-Raw-PNGs in einer unkomprimierten ZIP-Datei; Material Maker rendert Knotengraphen standardmäßig auf der GPU in 16-Bit-Gleitkommazahlen pro Kanal (rgba16f) und exportiert drei separate 8-Bit-PNG-Dateien. Jede App führte alle drei Aufgaben fünfmal in wechselnder Reihenfolge aus, jeweils eine App offen in einem neuen Prozess, und es zählt die mittlere Zeit. Jede App bekommt pro Aufgabe eine Zehntelsekunde ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder mehr brauchte. Das Öffnen läuft von der Bestätigung der Projektdatei, bis die Vorschau von 512 Pixeln fertig gezeichnet ist und sich zwei Sekunden lang nicht mehr verändert. Das Ändern einer Levels-Grenze setzt das Maximum des Red-Ausgangs des Farbeingangs von 0.90 auf 0.00 bei einer Vorschau von 2048 Pixeln, bis sich die Vorschau zwei Sekunden lang auf dem neu eingefärbten Ergebnis stabilisiert hat. Der Export läuft vom Klick auf Export/Open, bis sich die Ausgabedateien zwei Sekunden lang nicht mehr verändern, in einer neuen Sitzung ohne vorherigen Export. Wir haben unter Linux mit einer NVIDIA L4-Grafikkarte getestet, nicht unter macOS oder Windows. Dieser separate Linux-Test vergleicht Material Maker mit MaterialCraft. Dieser Test umfasst einen bitmapbasierten Levels- und Multiply-Graph; prozedurale Rauschmuster, FX-Maps und größere Multi-Graph-Projekte könnten andere Ergebnisse liefern."
+      "h": "fc5c17e5c071",
+      "t": "Wir haben Material Maker 1.8 (native Linux-Build mit Vulkan auf der NVIDIA L4) und MaterialCraft web 0.5.0 (in Chrome for Testing 159.0.8154.112 mit Hardware-OpenGL über --use-angle=gl auf derselben NVIDIA L4) am 26. Dezember 2026 auf derselben Ubuntu 24.04 Linux-Maschine (16 virtuelle CPUs, 64 GB Arbeitsspeicher, NVIDIA L4 GPU) vermessen. Beide Apps führten denselben selbst erstellten Graph aus, der aus zwei 4096x4096 8-Bit-PNG-Bitmapgrafiken über Levels/Tones und eine Multiply-Mischung aufgebaut wurde, um BaseColour-, Height- und Roughness-Karten zu erzeugen. MaterialCraft rechnet intern mit 16 Bit pro Kanal auf einem CPU-Thread in WebAssembly und exportiert 8-Bit-Raw-PNGs in einer unkomprimierten ZIP-Datei; Material Maker rendert Knotengraphen standardmäßig auf der GPU in 16-Bit-Gleitkommazahlen pro Kanal (rgba16f) und exportiert drei separate 8-Bit-PNG-Dateien. Jede App führte alle drei Aufgaben fünfmal in wechselnder Reihenfolge aus, jeweils eine App offen in einem neuen Prozess, und es zählt die mittlere Zeit. Jede App bekommt pro Aufgabe eine Zehntelsekunde ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder mehr brauchte. Das Öffnen läuft von der Bestätigung der Projektdatei, bis die Vorschau von 512 Pixeln fertig gezeichnet ist und sich zwei Sekunden lang nicht mehr verändert. Das Ändern einer Levels-Grenze setzt das Maximum des Red-Ausgangs des Farbeingangs von 0.90 auf 0.00 bei einer Vorschau von 2048 Pixeln, bis sich die Vorschau zwei Sekunden lang auf dem neu eingefärbten Ergebnis stabilisiert hat. Der Export läuft vom Klick auf Export/Open, bis sich die Ausgabedateien zwei Sekunden lang nicht mehr verändern, in einer neuen Sitzung ohne vorherigen Export. Wir haben unter Linux mit einer NVIDIA L4-Grafikkarte getestet, nicht unter macOS oder Windows. Dieser Linux-Test vergleicht Material Maker mit der Web-Version von MaterialCraft, die über „Get“ installiert wird. Auf einem Mac haben wir außerdem die beiden Versionen von MaterialCraft 0.5.0 in drei abwechselnden Durchläufen mit demselben Projekt verglichen. Das Öffnen dauerte 7,7 Sekunden im Web und 4,0 in der Mac-App, das Bearbeiten 6,2 und 1,5 sowie das Exportieren 17,6 und 2,2. Dieser Test umfasst einen bitmapbasierten Levels- und Multiply-Graph; prozedurale Rauschmuster, FX-Maps und größere Multi-Graph-Projekte könnten andere Ergebnisse liefern."
     }
   }
 }

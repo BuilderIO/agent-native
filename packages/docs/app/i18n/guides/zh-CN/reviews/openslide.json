@@ -45,16 +45,16 @@
       "t": "**选择 Agent-Native 版本**，从一份示例演示文稿开始，自己动手修改。**选择终端版本**，让 Claude Code 或 Codex 先帮你写一份初稿。\n\n如果你的工作大多从 PPTX 文件开始，那就保留 PowerPoint。如果客户需要更新图表中的数字，请在 PowerPoint 中构建。我们导出的图表是一张图片。"
     },
     "rev:openslide:feedback": {
-      "h": "1f01e93ea599",
-      "t": "Open Slide 的评级涵盖功能、兼容性、性能、开发和用户反馈。功能评级对有局限或需要 mod 的任务给予部分分数。用于跳过幻灯片和打印讲义的 mod 在 Agent-Native 版本中可用。我们在 Open Slide 2.6.0 的源代码中没有找到 PowerPoint 导入器。我们在 Agent-Native 版本中尝试导入了一个 PowerPoint 文件。我们还把一条评论固定到 Agent-Native 版本本地构建中的自有示例幻灯片上。关于该版本的其余细节来自其源代码。我们根据制作者的文档和 Open Slide 的代码检查了其他功能。Claude Code 遵循了 Open Slide 2.6.0 随 CLI 2.0.1 安装的幻灯片编写指南。我们单独检查了导出的 PowerPoint 文件，与三张幻灯片的测试分开进行。我们没有使用内置的智能体面板。对于开发评级，我们统计最近 12 个完整月份中有发布记录的月份数，对于较新的应用，从上线后的第一个完整月份开始算起。引文来自 Open Slide 的公开问题列表，那是出了问题时人们去的地方，不影响评级。"
+      "h": "aa33648413ab",
+      "t": "Open Slide 的评级涵盖功能、兼容性、性能、开发和用户反馈。功能评级对有局限或需要 mod 的任务给予部分分数。用于跳过幻灯片和打印讲义的 mod 在 Agent-Native 版本中可用。我们在 Open Slide 2.6.0 的源代码中没有找到 PowerPoint 导入器。我们在 Agent-Native 版本中尝试导入了一个 PowerPoint 文件。我们还把一条评论固定到 Agent-Native 版本本地构建中的自有示例幻灯片上。关于该版本的其余细节来自其源代码。我们根据制作者的文档和 Open Slide 的代码检查了其他功能。Claude Code 遵循了 Open Slide 2.6.0 随 CLI 2.0.1 安装的幻灯片编写指南。我们单独检查了导出的 PowerPoint 文件，与三张幻灯片的测试分开进行。我们没有使用内置的智能体面板。引文来自 Open Slide 的公开问题列表，那是出了问题时人们去的地方，不影响评级。"
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
       "t": "Open Slide 可以手动在 Agent-Native 中制作新的宽屏演示文稿，也可以在终端中通过 Claude Code 和 Codex 制作，无需导入现有 PowerPoint (.pptx) 文件。"
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "在 **Open Slide** 中制作的幻灯片可能已可展示，却难以在 PowerPoint 中更新，尤其是图表。"
+      "h": "c76623f801e5",
+      "t": "**Open Slide** 让你能手动或通过编程智能体构建新的演示文稿。它无法打开现有的 PowerPoint 文稿。"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",
@@ -441,12 +441,8 @@
       "t": "Open Slide 导出的演示文稿，在 PowerPoint 中打开，SCIENCE 文本框被选中进行编辑"
     },
     "rev:openslide:perf": {
-      "h": "4b5740128a43",
-      "t": "**最早把 465 页演示文稿做成 PDF 的是 PowerPoint。** PowerPoint 用了几秒，Open Slide 约九秒，DeckCraft 网页版将近四分钟。DeckCraft 保存 PowerPoint 文件比 PowerPoint 稍早，而 PowerPoint 最先打开演示文稿。此后，DeckCraft 的 PDF 导出速度提升到了大约两倍。"
-    },
-    "rev:openslide:quickTake": {
-      "h": "24e4e6711523",
-      "t": "在 **Open Slide** 中手动搭建幻灯片，或让编程代理从终端起草。"
+      "h": "0b40a68f8af0",
+      "t": "**PowerPoint 将超长演示文稿导出为 PDF 的速度最快，领先于 Open Slide，DeckCraft 网页版则远远落后。** DeckCraft 保存 PowerPoint 文件比 PowerPoint 略快，但 PowerPoint 先打开了演示文稿。DeckCraft 的 PDF 导出此后已变得更快。"
     },
     "rev:openslide:qa[6][0]": {
       "h": "10661b8e3939",

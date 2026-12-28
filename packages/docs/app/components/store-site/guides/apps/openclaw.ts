@@ -8,8 +8,6 @@ export const openclaw: AppGuide = {
   id: "openclaw",
   name: "OpenClaw",
   path: "/apps/reviews/openclaw/",
-  quickTake:
-    "Choose **OpenClaw** if you want to read and edit what your assistant remembers in ordinary files.",
   title: "OpenClaw review 2027: A free Manus alternative",
   description:
     "OpenClaw runs an AI assistant on a computer you manage, and the edition you choose determines whether it can work on a schedule.",
@@ -19,7 +17,7 @@ export const openclaw: AppGuide = {
     "OpenClaw’s own download can run jobs on a schedule and send the results to a chat app. Scheduled tasks and chat app connections aren’t available in the OpenClaw version you get in Agent-Native.",
   verdict: {
     intro:
-      "Overnight reports need a computer that stays awake. The Agent-Native edition of **OpenClaw** disables scheduling altogether.",
+      "**OpenClaw** lets you run an AI assistant on your own computer and edit its memory in ordinary files. For scheduled tasks, get OpenClaw from its maker.",
     good: [
       "**The full version can send updates to chat apps.** OpenClaw documents connections to WhatsApp, iMessage and Discord.",
       "**You choose where the model runs.** Models can run on your own computer or at a provider you choose.",
@@ -90,7 +88,7 @@ export const openclaw: AppGuide = {
   feedback:
     "The feature table draws on both makers’ documentation and the public settings for the Agent-Native version of OpenClaw. The invoice and trip chats are OpenClaw’s examples. The Manus pictures come from its guides.",
   activity:
-    "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026. The chart includes automated changes to the original project. The Development grade counts months with a dated release.",
+    "**OpenClaw’s public code changed more than 7,000 times a month** from June through November 2026.",
   method: [
     [
       "OpenClaw earned no points for schedules or chat apps because the version you install here turns both off.",
@@ -257,7 +255,7 @@ export const openclaw: AppGuide = {
         },
         {
           text: [
-            "One person uses OpenClaw to get the price of silver each morning.",
+            "One person uses OpenClaw to get the price of silver each morning. We didn’t run a scheduled job ourselves for a full week.",
           ],
         },
         {
