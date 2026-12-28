@@ -628,7 +628,7 @@ const milliseconds = new Intl.NumberFormat("en-US", {
 });
 
 // Match on the recorded task, never on the shorter display label.
-const labels: Record<string, string> = {
+const labels: Partial<Record<string, string>> = {
   "Change C6 and download a workbook copy": "Edit C6 and download a copy",
   "Paste, fill eight totals and verify 54 copied cells":
     "Paste, fill and verify 54 cells",
