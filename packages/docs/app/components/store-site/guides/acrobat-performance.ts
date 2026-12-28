@@ -85,7 +85,7 @@ export const acrobatPerformance = {
 };
 
 const pdfEditorSummary =
-  "**PdfCraft opened a 600-page book soonest, and ONLYOFFICE was quickest at jumping between pages.** The two were close at deleting a page and saving a copy. Stirling PDF opened the book quickly but was slower at both other jobs. Preview was slowest at all three, with its longest wait when saving.";
+  "**PdfCraft opened a 600-page book soonest and was quickest at jumping between pages.** ONLYOFFICE was slightly quicker at deleting a page and saving a copy. Stirling PDF was slowest at jumping, and Preview was slowest at saving.";
 
 export const pdfEditorsTrial: Trial = {
   graded: true,
@@ -96,7 +96,7 @@ export const pdfEditorsTrial: Trial = {
   scope: "Three rounds on one Mac, December 28, 2026",
   summary: pdfEditorSummary,
   method:
-    "We ran PdfCraft 0.23.2 in Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 and Preview 11.0 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. The order changed each round, and the middle of three times counts. For opening and for eight page jumps, each clock stopped when the page itself was finished and still. For deleting a page and saving, it stopped when the new file was complete, and all 599 remaining pages were right in every saved file. The first tenth of a second behind the fastest app costs no points, or eight tenths for the eight jumps. If we wait for the whole window to settle instead of the page, ONLYOFFICE gets a B and Preview a C, and the other two keep their grades. Stirling PDF needs one more click to open a second file, and that wait counts. Preview went back to the last page we had viewed in the book, while the others started on page 1. A check with a fresh copy gave Preview the same grade. We timed opening and jumping about an hour after saving, in new rounds of the same apps. This replaces our December 26 test of PdfCraft and ONLYOFFICE, where ONLYOFFICE took more than twice as long to save. We don’t know why it was slower then.",
+    "We ran PdfCraft 0.23.2 in Chrome 159, ONLYOFFICE Desktop Editors 10.0.0, Stirling PDF 3.6.3 and Preview 11.0 on the same Mac with an M4 chip, 16 GB of memory and macOS 26.6.2. The order changed each round, and the middle of three times counts. For opening and for eight page jumps, the clock stopped when the whole window, including the page, was finished and still. For deleting a page and saving, it stopped when the new file was complete, and all 599 remaining pages were right in every saved file. The first tenth of a second behind the fastest app costs no points, or eight tenths for the eight jumps. If we stop at the finished page and ignore toolbars and side panels, ONLYOFFICE gets an A and Preview a D, and the other two keep their grades. Stirling PDF needs one more click to open a second file, and that wait counts. Preview went back to the last page we had viewed in the book, while the others started on page 1. A check with a fresh copy gave Preview the same grade. We timed opening and jumping about an hour after saving, in new rounds of the same apps. This replaces our December 26 test of PdfCraft and ONLYOFFICE, where ONLYOFFICE took more than twice as long to save. We don’t know why it was slower then.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/pdf-editors/README.md",
   images: [],
@@ -127,12 +127,12 @@ export const pdfEditorsTrial: Trial = {
       tasks: [
         {
           task: "Open a 600-page PDF",
-          ms: [2417, 2447, 2436],
+          ms: [2917, 2947, 2936],
           rounds: [1, 2, 3],
         },
         {
           task: "Jump to eight pages",
-          ms: [859, 856, 884],
+          ms: [1793, 1770, 1750],
           rounds: [1, 2, 3],
           actions: 8,
         },
@@ -153,7 +153,7 @@ export const pdfEditorsTrial: Trial = {
         },
         {
           task: "Jump to eight pages",
-          ms: [3550, 3580, 3636],
+          ms: [7198, 7181, 7221],
           rounds: [1, 2, 3],
           actions: 8,
         },
@@ -174,7 +174,7 @@ export const pdfEditorsTrial: Trial = {
         },
         {
           task: "Jump to eight pages",
-          ms: [3651, 3733, 3702],
+          ms: [3833, 3866, 3850],
           rounds: [1, 2, 3],
           actions: 8,
         },
