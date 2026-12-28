@@ -55,7 +55,7 @@ export const kdenlive: AppGuide = {
     bad: [
       "**Some editors report crashes or choppy previews** when they add effects. Kdenlive keeps older copies of your project that you can go back to.",
       "**It’s a poor fit for shared projects.** Kdenlive wouldn’t open our Premiere Pro projects, and none of the timelines we moved between the two came back intact. Its own timelines can also lose titles and color in other editors.",
-      "**Two of its cleverest tools need setting up.** Before Kdenlive can turn speech into captions or cut a person out of a shot, you install Python, a free programming tool, and then download more on top. On a Mac you’ll have to work out the Python part yourself.",
+      "**Automatic captions and cutouts need extra setup.** Both use Python 3. Download a speech model for captions and an object detection model for cutouts.",
     ],
   },
   headline: "How does Kdenlive feel next to Premiere Pro?",
@@ -75,11 +75,11 @@ export const kdenlive: AppGuide = {
       "You can switch cameras while the footage plays. We haven’t tried switching angles.",
     nest: "Kdenlive lets you use one sequence as a clip inside another.",
     captions:
-      "Premiere Pro transcribed speech, with some corrections needed. Kdenlive needs Python and a speech model first, with Python setup steps only for Windows and Linux.",
+      "Premiere Pro transcribed speech, with some corrections needed. Kdenlive needs Python 3 and a speech model first.",
     steady:
       "Kdenlive has a Stabilize command. We haven’t tested it on shaky footage.",
     cutout:
-      "Premiere Pro outlined a person on one frame. We didn’t test tracking. Kdenlive’s Object Mask needs Python and a separate download.",
+      "Premiere Pro outlined a person on one frame. We didn’t test tracking. Kdenlive’s Object Mask needs Python 3 and an object detection model.",
     mixer:
       "Kdenlive has a track mixer, but we found no way to record fader moves.",
     srt: "We imported and exported SRT files in Premiere Pro. In Kdenlive we saw the film’s own subtitles on the timeline.",
@@ -160,7 +160,7 @@ export const kdenlive: AppGuide = {
       "Most rows in the feature table come from Kdenlive’s 26.12 manual and Adobe’s or Frame.io’s pages, and each links to its source. We haven’t spent long days editing in Kdenlive. We’ve opened finished short films, moved individual cuts and seen the color wheels and scopes, the captions track and finished timelines on a Mac.",
     ],
     [
-      "We haven’t tried its speech captions, Object Mask, multicam or backups ourselves. We planned 20 different timelines using public video clips and built them with a script.",
+      "On a Mac, we turned on Object Mask but didn’t verify a finished cutout. We haven’t tried speech captions, multicam or backups. We planned 20 different timelines using public video clips and built them with a script.",
     ],
     [
       "In an order we’d set beforehand, we exported timelines from Premiere Pro and tested the first 12. They aren’t projects downloaded from other people.",
@@ -255,7 +255,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**On a Mac, expect to look up the setup yourself.** You need Python and a speech model, and Kdenlive’s Python steps only cover Windows and Linux. Premiere Pro can transcribe speech too, though you’ll need to correct some words.",
+            "**Set up Python 3 and download a speech model first.** Premiere Pro can transcribe speech too, though you’ll need to correct some words.",
           ],
         },
       ],
@@ -335,7 +335,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a tool called Object Mask.** You click the person, or draw a box around them, and Kdenlive makes a mask for that part of the clip. We haven’t tried it.",
+            "**Yes, with a tool called Object Mask.** Click the person or draw a box around them to select the area to mask. We didn’t verify a finished cutout on Mac.",
           ],
         },
         {
@@ -345,7 +345,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**The catch is the setup.** Like captions, it needs Python and an extra download first, and there are no Python steps for the Mac.",
+            "**The catch is the setup.** Object Mask needs Python 3 and an object detection model.",
           ],
         },
         {
