@@ -49,7 +49,7 @@ export const audacity: AppGuide = {
     ],
   },
   headline: "How does Audacity feel next to Adobe Audition?",
-  body: "**The everyday jobs for podcasts, voice-overs and interviews carry over.** You record a voice, reduce steady noise, dip a music bed under narration directly on the clip and export an MP3.\n\nThe biggest change is that there’s no mixer window. Version 4 also has a new look, and one person couldn’t get used to its waveform colors.",
+  body: "**The everyday jobs for podcasts, voice-overs and interviews carry over.** On our Mac, we had to open Audacity from Finder to record. You can reduce steady noise, dip a music bed under narration directly on the clip and export an MP3.\n\nThe biggest change is that there’s no mixer window. Version 4 also has a new look, and one person couldn’t get used to its waveform colors.",
   result:
     "**You can spot a stray tone in the spectrogram and select it**, in either app. In Audacity we cut a high beep over speech without shortening the recording. A beep at the same pitch as the voice is harder to separate.",
   snag: "**Version 4 converts an older project into a copy that version 3 can’t open.** Finish any project you need to share with a version 3 user before moving it to version 4.",
@@ -299,7 +299,7 @@ export const audacity: AppGuide = {
     multitrack:
       "Audacity 4 has no mixer window. Each track has its own volume and effects.",
     recording:
-      "The standard app records from a microphone. We haven’t checked recording in the Agent-Native version.",
+      "On our Mac, Audacity 4.0.2 recorded when we opened it from Finder. The same app gave a sample rate error when we launched it from Agent-Native. We used BlackHole 2ch, a virtual audio input. We didn’t test a physical microphone.",
     "volume-automation": "",
     "wav-mix":
       "Choose mono in Audacity’s export settings for a single voice recorded in mono.",
@@ -314,7 +314,7 @@ export const audacity: AppGuide = {
   questions: [
     [
       "Can Audacity record from a microphone or an old tape?",
-      "**Yes.** Audacity records from any microphone your computer recognizes, and you can digitize tapes through your computer’s audio input or a USB audio adapter.\n\nGet Audacity from its own site for recording; we haven’t checked microphone recording in the Agent-Native version.",
+      "**If recording fails on a Mac, try opening Audacity from Finder.** The same app recorded from a virtual input when opened from Finder but gave a sample rate error in Agent-Native. We didn’t test a physical microphone. For tapes, connect the player to your computer’s audio input or a USB audio adapter.",
       "Recording in Audacity",
       "https://www.audacityteam.org/manual/menu-bar/record/",
     ],

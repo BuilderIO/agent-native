@@ -94,7 +94,7 @@ export const auditionAlternatives: AlternativesGuide = {
   apps: {
     audacity: {
       intro:
-        "Audacity is the free audio editor that has taught a generation to record and trim sound. **For a day that is mostly voices, it covers the whole job**: record, clean, cut, export.",
+        "**Audacity is a free choice for editing speech.** On our Mac, we had to open it from Finder to record.",
       unique:
         "**Audacity can learn the sound of steady hiss for free.** Its manual recommends selecting a stretch of noise without speech to build a noise profile, then applying noise reduction to the recording. Loud or changing noise won’t come out as cleanly.",
       good: "In Audacity’s spectrogram you can select a beep separately from the voice, just as in Audition. **Audacity 4 lets you select several clips and move, trim or stretch them together**, which helps when you’re arranging a whole show.",
@@ -109,7 +109,7 @@ export const auditionAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "**Audacity is the free choice for recording and tidying up voices.** It has no mixer window, so a show with many tracks is easier in Audition or SoundCraft.",
+          "**Audacity can clean up a voice recording for free.** It has no mixer window, so a show with many tracks is easier in Audition or SoundCraft.",
         good: [
           "**Everyday voice editing is low-friction.** One REAPER user still keeps Audacity for recording voice clips with less hassle, and you can dip music under speech on a volume line.",
           "**Steady hiss can be reduced for free.** Audacity documents sampling a stretch of background noise to clean the rest of the recording.",
@@ -149,7 +149,7 @@ export const auditionAlternatives: AlternativesGuide = {
           },
           {
             q: "Which Audacity should I use to record a voice?",
-            a: "**The download from Audacity’s site is the one to record with.** Its manual explains how to choose a microphone.\n\nWe haven’t checked microphone recording in the Agent-Native version.",
+            a: "**If recording fails on a Mac, try opening Audacity from Finder.** On our Mac, Audacity 4.0.2 recorded when we opened it from Finder. The same app gave a sample rate error when we launched it from Agent-Native. We used BlackHole 2ch, a virtual audio input. We didn’t test a physical microphone.",
             sources: [
               [
                 "Recording in Audacity",
