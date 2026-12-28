@@ -191,6 +191,8 @@ export type Compatibility = {
   evidence: { label: string; href: string };
   /** Adds the interactive results for the PSD sample set. */
   samples?: "psd";
+  warning?: string;
+  sampleDetails?: string;
 };
 
 /** Whoever made a picture, file, song or photo. See works.ts for the licensed ones. */

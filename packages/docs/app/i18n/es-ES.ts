@@ -5202,7 +5202,7 @@ const esES = {
     handoff: "Cómo se comparan las dos apps para Mac",
     existing:
       "Los 26 archivos guardados en PhotoCraft se volvieron a abrir en Photoshop. El único cambio fue una capa vacía. Los motivos y los ajustes de Tono/Saturación aún podían alterar los colores.",
-    breakdown: "¿Hasta qué punto coincidió PhotoCraft con Photoshop?",
+    breakdown: "Diferencias de color en {{total}} archivos PSD",
     uncounted:
       "Estos resultados no cubren imágenes de 32-bit ni mesas de trabajo.",
     identical: "Idéntico",

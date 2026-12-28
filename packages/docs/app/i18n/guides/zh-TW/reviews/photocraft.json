@@ -205,12 +205,12 @@
       "t": "色相和亮度片段展示的是此處提供的版本。"
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "舊 PSD 開啟後會看起來一樣嗎？"
+      "h": "4d391812085f",
+      "t": "我的 PSD 在 PhotoCraft 裡看起來會一樣嗎？"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Text、Levels 和 Curves 在我們的小型 Mac 樣本中看起來正確。** 遮罩、圖案、Hue/Saturation，以及與混合模式並用的剪裁效果出現了差異。\n\n色彩比對不包括 32 位元檔案和畫板。\n\n**大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 開啟了我們的 604 MB 檔案，但拒絕了 708 MB 檔案。它估算光像素就需要 2.84 GB 記憶體，超過了 2.15 GB 的上限。"
+      "h": "60f71ee7f492",
+      "t": "**編輯前請檢查紋理、陰影和亮部。** 有些細節在 PhotoCraft 裡看起來比較平，但我們用 Photoshop 重新開啟儲存的檔案後，就恢復了原貌。\n\n**如果要把檔案傳回去，也請檢查文字。** 標題可能仍可編輯，位置卻偏移了。"
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -751,6 +751,14 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft 網頁編輯器中，污點修復筆將合成天空照片開闊天空中的一小塊深色塵斑去除，復原後恢復帶塵斑的原圖"
+    },
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "網頁版可能無法開啟特別大的 PSD 檔案。"
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text、Levels 和 Curves 在我們的小型 Mac 樣本中看起來正確。** 遮罩、圖案、Hue/Saturation，以及與混合模式並用的剪裁效果出現了差異。\n\n**大型 PSD 可能會超出網頁應用程式的記憶體上限。** PhotoCraft 開啟了我們的 604 MB 檔案，但拒絕了 708 MB 檔案。它估算光像素就需要 2.84 GB 記憶體，超過了 2.15 GB 的上限。"
     }
   }
 }

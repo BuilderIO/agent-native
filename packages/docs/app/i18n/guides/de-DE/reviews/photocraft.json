@@ -205,12 +205,12 @@
       "t": "Die Farbton- und Helligkeitsclips zeigen die hier verfügbare Version."
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "Sehen Ihre alten PSD-Dateien genauso aus?"
+      "h": "4d391812085f",
+      "t": "Sieht meine PSD-Datei in PhotoCraft genauso aus?"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Text, Ebenen und Kurven sahen in unseren kleinen Mac-Stichproben richtig aus.** Masken, Muster, Farbton/Sättigung und das Freistellen mit Mischmodi zeigten Unterschiede.\n\nDer Farbvergleich schließt 32-Bit-Dateien und Zeichenflächen aus.\n\n**Eine große PSD kann das Speicherlimit der Web-App überschreiten.** PhotoCraft öffnete unsere 604-MB-Datei, lehnte aber eine 708-MB-Datei ab. Es schätzte, dass allein die Pixel 2,84 GB Speicher benötigten, über seinem Limit von 2,15 GB."
+      "h": "60f71ee7f492",
+      "t": "**Prüfe vor dem Bearbeiten Texturen, Schatten und Glanzlichter.** Manche wirkten in PhotoCraft flacher, sahen aber wieder richtig aus, als wir die gespeicherte Datei in Photoshop öffneten.\n\n**Prüfe vor dem Zurücksenden auch den Text.** Eine Überschrift kann bearbeitbar bleiben und trotzdem verrutschen."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -751,6 +751,14 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "PhotoCraft Web-Editor mit einem synthetischen Himmelsfoto, bei dem der Fleckreparaturpinsel einen kleinen dunklen Staubfleck aus dem offenen Himmel entfernt und ein Rückgängigmachen das Originalbild mit dem Fleck wiederherstellt"
+    },
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "Sehr große PSD-Dateien lassen sich in der Web-App unter Umständen nicht öffnen."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Text, Ebenen und Kurven sahen in unseren kleinen Mac-Stichproben richtig aus.** Masken, Muster, Farbton/Sättigung und das Freistellen mit Mischmodi zeigten Unterschiede.\n\n**Eine große PSD kann das Speicherlimit der Web-App überschreiten.** PhotoCraft öffnete unsere 604-MB-Datei, lehnte aber eine 708-MB-Datei ab. Es schätzte, dass allein die Pixel 2,84 GB Speicher benötigten, über seinem Limit von 2,15 GB."
     }
   }
 }

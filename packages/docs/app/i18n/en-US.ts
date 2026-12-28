@@ -5092,7 +5092,7 @@ const enUS = {
     handoff: "How the two Mac apps compare",
     existing:
       "All 26 files saved in PhotoCraft reopened in Photoshop. The only edit was an empty layer. Patterns and Hue/Saturation adjustments could still shift colors.",
-    breakdown: "How closely did PhotoCraft match Photoshop?",
+    breakdown: "Color differences across {{total}} PSDs",
     uncounted: "These results don’t cover 32-bit images or artboards.",
     identical: "Identical",
     accepted: "Small differences",

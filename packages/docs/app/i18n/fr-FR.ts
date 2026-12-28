@@ -5243,7 +5243,7 @@ const frFR = {
     handoff: "Comparaison des deux applications Mac",
     existing:
       "Les 26 fichiers enregistrés dans PhotoCraft se sont tous rouverts dans Photoshop. La seule modification était un calque vide. Les motifs et les réglages Teinte/Saturation pouvaient tout de même décaler les couleurs.",
-    breakdown: "Dans quelle mesure PhotoCraft correspondait-il à Photoshop ?",
+    breakdown: "Différences de couleur sur {{total}} fichiers PSD",
     uncounted:
       "Ces résultats ne couvrent pas les images 32 bits ni les plans de travail.",
     identical: "Identique",

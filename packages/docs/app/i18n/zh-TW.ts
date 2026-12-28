@@ -4873,7 +4873,7 @@ const messages = {
     handoff: "兩款 Mac 應用程式比較",
     existing:
       "PhotoCraft 儲存的全部 26 個檔案都能在 Photoshop 中重新開啟。唯一的編輯只是新增空白圖層。圖樣與色相/飽和度調整仍可能造成色偏。",
-    breakdown: "PhotoCraft 與 Photoshop 的一致程度如何？",
+    breakdown: "{{total}} 個 PSD 檔案的色彩差異",
     uncounted: "這些結果不涵蓋 32-bit 影像或工作區域。",
     identical: "完全相同",
     accepted: "微小差異",

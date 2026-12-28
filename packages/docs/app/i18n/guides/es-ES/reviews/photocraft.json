@@ -205,12 +205,12 @@
       "t": "Los clips de tono y brillo muestran la versión disponible aquí."
     },
     "rev:photocraft:compat.heading": {
-      "h": "5142c9bd3efd",
-      "t": "¿Sus antiguos PSD se verán igual?"
+      "h": "4d391812085f",
+      "t": "¿Se verá igual mi PSD en PhotoCraft?"
     },
     "rev:photocraft:compat.body": {
-      "h": "faf8e7a3cd43",
-      "t": "**Texto, Levels y Curves se veían bien en nuestras pequeñas muestras en Mac.** Las máscaras, los patrones, Hue/Saturation y el recorte con modos de fusión mostraron diferencias.\n\nLa comparación de color excluye los archivos de 32 bits y las mesas de trabajo.\n\n**Un PSD grande puede superar el límite de memoria de la aplicación web.** PhotoCraft abrió nuestro archivo de 604 MB, pero rechazó uno de 708 MB. Estimó que solo los píxeles necesitaban 2,84 GB de memoria, por encima de su límite de 2,15 GB."
+      "h": "60f71ee7f492",
+      "t": "**Revisa las texturas, las sombras y las luces antes de editar.** Algunas se veían más planas en PhotoCraft, pero recuperaron su aspecto al volver a abrir el archivo guardado en Photoshop.\n\n**Si vas a devolver el archivo, revisa también el texto.** Un título puede seguir siendo editable y haberse desplazado."
     },
     "rev:photocraft:compat.evidence": {
       "h": "c7db2f782044",
@@ -751,6 +751,14 @@
     "rev:photocraft:story:removing-objects.clip.alt": {
       "h": "f8c755c8441d",
       "t": "Editor web de PhotoCraft con una foto sintética del cielo donde el Pincel corrector de manchas elimina una pequeña mota de polvo oscura del cielo abierto y deshacer restaura la imagen original con la mota"
+    },
+    "rev:photocraft:compat.warning": {
+      "h": "28e51189ed61",
+      "t": "Es posible que la aplicación web no abra archivos PSD muy grandes."
+    },
+    "rev:photocraft:compat.sampleDetails": {
+      "h": "b8acfac569b9",
+      "t": "**Texto, Levels y Curves se veían bien en nuestras pequeñas muestras en Mac.** Las máscaras, los patrones, Hue/Saturation y el recorte con modos de fusión mostraron diferencias.\n\n**Un PSD grande puede superar el límite de memoria de la aplicación web.** PhotoCraft abrió nuestro archivo de 604 MB, pero rechazó uno de 708 MB. Estimó que solo los píxeles necesitaban 2,84 GB de memoria, por encima de su límite de 2,15 GB."
     }
   }
 }
