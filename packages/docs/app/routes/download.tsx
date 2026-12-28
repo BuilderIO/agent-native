@@ -788,7 +788,10 @@ function DesktopDownload({
                           className={`${GRID_ROW_CLASS} text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]`}
                         >
                           <span className={GRID_LABEL_CLASS}>
-                            {t(option.gridLabelKey)}
+                            {withInstallerVersion(
+                              t(option.gridLabelKey),
+                              option,
+                            )}
                           </span>{" "}
                           <span className={GRID_META_CLASS}>
                             {name === "Windows" ? "exe" : "AppImage"}
