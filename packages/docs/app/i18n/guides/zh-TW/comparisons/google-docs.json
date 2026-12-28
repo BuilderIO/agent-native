@@ -5,8 +5,8 @@
       "t": "**你們是要共同撰寫文件，還是要準備可供列印的報告？**共編草稿在線上看起來沒問題，但匯出後頁數仍可能會增加。"
     },
     "alt:google-docs:quickTake": {
-      "h": "bdd25c057dee",
-      "t": "共編草稿可用 **Google Docs**，透過自家服務即時編輯可用 **ONLYOFFICE**，長篇報告則用 **LibreOffice Writer**。列印前請先檢查分頁位置。"
+      "h": "f0a5643cfa82",
+      "t": "共同撰寫草稿請用 **Google Docs**。\n想透過自建服務進行即時協作可選 **ONLYOFFICE**。\n撰寫長篇報告可試試 **LibreOffice Writer**，列印前請先檢查分頁。"
     },
     "alt:google-docs:overview": {
       "h": "4278d9174558",

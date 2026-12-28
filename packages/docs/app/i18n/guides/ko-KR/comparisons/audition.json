@@ -5,8 +5,8 @@
       "t": "**팟캐스트라면 목소리 정리만으로도 충분할 수 있습니다.** 전체 믹싱에는 여러 트랙이 어우러지는 방식을 세밀하게 제어할 수 있어야 합니다."
     },
     "alt:audition:quickTake": {
-      "h": "c2ebc06240cd",
-      "t": "내레이션의 일정한 잡음을 제거할 때는 **Audacity**, 깔끔한 트랙을 믹싱할 때는 **SoundCraft**, 까다로운 복구나 OMF 전달에는 **Adobe Audition**을 사용하세요."
+      "h": "ae735c48ef30",
+      "t": "내레이션의 일정한 배경 소음을 제거할 때는 **Audacity**를 사용하세요.\n깔끔한 트랙 믹싱에는 **SoundCraft**를 선택하세요.\n까다로운 오디오 복구나 OMF 전달이 필요하다면 **Adobe Audition**을 유지하세요."
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

@@ -5,8 +5,8 @@
       "t": "**क्या आपकी शीट को लोगों या दूसरी शीट्स से लाइव अपडेट की जरूरत है?** एक लोकल वर्कबुक सही दिखते हुए भी पुराने नतीजे दिखा सकती है।"
     },
     "alt:google-sheets:quickTake": {
-      "h": "43afb28d928c",
-      "t": "साझा बजट और IMPORTRANGE के लिए **Google Sheets** बनाए रखें। लोकल Excel फाइलों के लिए **LibreOffice Calc** का उपयोग करें। **GridCraft** में एडिट करने के बाद फॉर्मूला के नतीजे जांच लें।"
+      "h": "4001dbab7e59",
+      "t": "शेयर्ड बजट और IMPORTRANGE के लिए **Google Sheets** ही रखें।\nलोकल Excel फ़ाइलों के लिए **LibreOffice Calc** इस्तेमाल करें।\n**GridCraft** में एडिट करने के बाद फ़ॉर्मूला के नतीजे ज़रूर जांच लें।"
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

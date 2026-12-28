@@ -5,8 +5,8 @@
       "t": "**ComfyUIのPNGは、それを作った手順を取り戻せます。**ワークフローデータを取り除くと、残るのは画像だけです。"
     },
     "alt:midjourney:quickTake": {
-      "h": "4c49e0d0fdeb",
-      "t": "**Midjourney**は一文からの素早い表紙アイデア用。**InvokeAI**は1か所ずつのレタッチ用。**ComfyUI**はカタログ全体に保存手順を再実行する場合。"
+      "h": "f8a07cc8f51a",
+      "t": "一文でカバー案を作るなら**Midjourney**。\n部分ごとにレタッチするなら**InvokeAI**。\n保存した手順をカタログ全体で再実行するなら**ComfyUI**。"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

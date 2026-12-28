@@ -5,8 +5,8 @@
       "t": "**ComfyUI 的 PNG 能帶回造出它的步驟。** 去掉工作流資料，就只剩圖片。"
     },
     "alt:midjourney:quickTake": {
-      "h": "4c49e0d0fdeb",
-      "t": "**Midjourney** 用一句話快速出書封想法。**InvokeAI** 一次修一處。**ComfyUI** 對整個目錄重跑保存的步驟。"
+      "h": "f8a07cc8f51a",
+      "t": "一句話發想封面靈感就選 **Midjourney**。\n逐區局部修圖可用 **InvokeAI**。\n跨圖庫重複執行已儲存的流程就選 **ComfyUI**。"
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

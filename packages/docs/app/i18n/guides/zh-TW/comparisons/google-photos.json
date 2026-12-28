@@ -5,8 +5,8 @@
       "t": "**誰來負責備份你的照片？**自架圖庫能給你完整掌控權，但也代表你得自行負責第二份備份。"
     },
     "alt:google-photos:quickTake": {
-      "h": "8823decadd44",
-      "t": "需要自動家庭備份可選 **Google Photos**，重視加密託管儲存可選 **Ente Photos**。想在自有硬體上使用人臉搜尋，請架設完整版 **Immich** 伺服器，Get 版本未包含此功能。"
+      "h": "ce20c747f54d",
+      "t": "家庭照片自動備份請選 **Google Photos**。\n需要加密雲端儲存就選 **Ente Photos**。\n想在自有硬體上使用人臉搜尋，請架設完整版 **Immich** 伺服器，Get 版本未包含此功能。"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

@@ -5,8 +5,8 @@
       "t": "**Voulez-vous que l’éditeur planifie et effectue les modifications, ou avez-vous déjà un agent de code qui vous convient ?**"
     },
     "alt:cursor:quickTake": {
-      "h": "c33a92a63742",
-      "t": "Choisissez **Cursor** pour les complétions Tab, les plans modifiables et les points de contrôle. Essayez **Zed** avec Claude Code ou Codex. Optez pour **VS Code (OSS)** pour une interface familière si vos extensions sont sur Open VSX."
+      "h": "1574c8eac8d6",
+      "t": "Choisissez **Cursor** pour la complétion par Tab, les plans modifiables et les points de contrôle.\nEssayez **Zed** avec Claude Code ou Codex.\nOptez pour **VS Code (OSS)** pour une interface familière si vos extensions sont sur Open VSX."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

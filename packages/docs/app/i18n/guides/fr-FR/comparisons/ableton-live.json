@@ -5,8 +5,8 @@
       "t": "**Démarrer un morceau à partir de boucles est plus simple que de déplacer un set Live avec tous ses instruments et plug-ins intacts.**"
     },
     "alt:ableton-live:quickTake": {
-      "h": "ecbc7b46cf37",
-      "t": "Gardez **Ableton Live** pour les plug-ins VST. Essayez **Helio** pour les mélodies ou **openDAW** pour les instruments intégrés. Pour enregistrer des voix dans openDAW, utilisez son site web. L’édition Get ne propose pas d’enregistrement au microphone."
+      "h": "613b25952858",
+      "t": "Gardez **Ableton Live** pour les plug-ins VST.\nEssayez **Helio** pour composer des mélodies.\nChoisissez **openDAW** pour ses instruments intégrés. Pour enregistrer des voix, utilisez le site web. L'édition Get ne prend pas en charge l'enregistrement au micro."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

@@ -5,8 +5,8 @@
       "t": "**你的代理應該在哪裡運作？**你可以在雲端執行任務，或在自己的電腦上為每個代理提供獨立的專案副本。"
     },
     "alt:conductor:quickTake": {
-      "h": "7f59d45b808f",
-      "t": "在 Mac 上使用雲端代理可選 **Conductor**，在 Windows 或 Linux 上進行跨儲存庫開發可選 **T3 Code**，想為每個任務建立免費工作區則選 **Emdash**。"
+      "h": "40d619df3cb3",
+      "t": "在 Mac 上使用雲端代理就選 **Conductor**。\n在 Windows 或 Linux 上進行多儲存庫開發可用 **T3 Code**。\n想為每項任務建立免費獨立工作區可試試 **Emdash**。"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

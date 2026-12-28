@@ -5,8 +5,8 @@
       "t": "**Ein ComfyUI-PNG kann die Schritte zurückbringen, aus denen es entstand.** Entfernen Sie die Workflow-Daten, und Sie erhalten nur das Bild."
     },
     "alt:midjourney:quickTake": {
-      "h": "4c49e0d0fdeb",
-      "t": "**Midjourney** für schnelle Cover-Ideen aus einem Satz. **InvokeAI** zum Nachbearbeiten einzelner Bereiche. **ComfyUI** zum erneuten Ausführen gespeicherter Schritte für einen Katalog."
+      "h": "f8a07cc8f51a",
+      "t": "**Midjourney** für Cover-Ideen aus einem einzigen Satz.\n**InvokeAI**, um gezielt einzelne Bereiche zu retuschieren.\n**ComfyUI**, um gespeicherte Schritte auf einen ganzen Katalog anzuwenden."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

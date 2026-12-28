@@ -5,8 +5,8 @@
       "t": "**Onde seus agentes devem trabalhar?** Você pode executar tarefas na nuvem ou dar a cada agente uma cópia separada do projeto no seu computador."
     },
     "alt:conductor:quickTake": {
-      "h": "7f59d45b808f",
-      "t": "Escolha o **Conductor** para agentes na nuvem no Mac, o **T3 Code** para trabalho em vários repositórios no Windows ou Linux e o **Emdash** para ter um espaço de trabalho gratuito por tarefa."
+      "h": "40d619df3cb3",
+      "t": "Escolha o **Conductor** para agentes na nuvem no Mac.\nUse o **T3 Code** para trabalhar com vários repositórios no Windows ou Linux.\nExperimente o **Emdash** para ter um workspace gratuito por tarefa."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

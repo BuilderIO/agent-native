@@ -5,8 +5,8 @@
       "t": "**Un PNG ComfyUI peut ramener les étapes qui l'ont créé.** Retirez les données du flux de travail et vous n'obtenez que l'image."
     },
     "alt:midjourney:quickTake": {
-      "h": "4c49e0d0fdeb",
-      "t": "**Midjourney** pour des idées de couverture rapides en une phrase. **InvokeAI** pour retoucher une zone à la fois. **ComfyUI** pour relancer les étapes enregistrées sur un catalogue."
+      "h": "f8a07cc8f51a",
+      "t": "**Midjourney** pour des idées de couvertures en une phrase.\n**InvokeAI** pour retoucher une zone à la fois.\n**ComfyUI** pour relancer des étapes enregistrées sur tout un catalogue."
     },
     "alt:midjourney:overview": {
       "h": "477e8489253a",

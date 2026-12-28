@@ -5,8 +5,8 @@
       "t": "**最快的压缩工具给出了最大的 JPEG。** MAZANOKE 先完成，但在我们的设置下 TinyPNG 最省空间。"
     },
     "alt:tinypng:quickTake": {
-      "h": "9cb19848d29d",
-      "t": "私人照片文件夹选 **MAZANOKE**，想看一张图能丢多少细节选 **Squoosh**，想自动压缩 WordPress 上传选 **TinyPNG**。"
+      "h": "9b706060e0f1",
+      "t": "压缩整文件夹的私密照片选 **MAZANOKE**。\n想直观对比单张图片能承受多少细节损失用 **Squoosh**。\n需要自动压缩 WordPress 上传图片选 **TinyPNG**。"
     },
     "alt:tinypng:overview": {
       "h": "f4d9d73aebb3",

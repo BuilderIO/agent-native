@@ -5,8 +5,8 @@
       "t": "**你比較想保留自己的 Claude Code 自動化流程，還是為每個專案挑選不同的模型？**"
     },
     "alt:claude-code:quickTake": {
-      "h": "077ab0ec7cd0",
-      "t": "需要 CLAUDE.md、hooks 與雲端排程請保留 **Claude Code**。**OpenCode** 支援本機與免費公開模型。使用 Codex Cloud、Ollama 或 LM Studio 可選 **Codex CLI**。"
+      "h": "e91f110b5c9f",
+      "t": "需要 CLAUDE.md、hooks 與雲端排程請保留 **Claude Code**。\n**OpenCode** 支援本機模型與免費公開模型。\n使用 Codex Cloud、Ollama 或 LM Studio 請選 **Codex CLI**。"
     },
     "alt:claude-code:overview": {
       "h": "1f580256f6bd",

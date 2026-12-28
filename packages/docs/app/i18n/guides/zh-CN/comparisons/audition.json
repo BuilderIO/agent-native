@@ -5,8 +5,8 @@
       "t": "**做播客时，你可能只需要清理人声。**而完整的混音则需要控制多条音轨如何融合。"
     },
     "alt:audition:quickTake": {
-      "h": "c2ebc06240cd",
-      "t": "用 **Audacity** 去除旁白中的稳定底噪，用 **SoundCraft** 混音干净的音轨，遇到复杂修复或 OMF 交接则使用 **Adobe Audition**。"
+      "h": "ae735c48ef30",
+      "t": "去除旁白中的持续底噪用 **Audacity**。\n混音干净音轨选 **SoundCraft**。\n复杂音频修复或 OMF 工程交接保留 **Adobe Audition**。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",

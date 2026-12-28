@@ -5,8 +5,8 @@
       "t": "**क्या आप अपने Claude Code ऑटोमेशन बनाए रखना चाहेंगे या हर प्रोजेक्ट के लिए अलग मॉडल चुनना चाहेंगे?**"
     },
     "alt:claude-code:quickTake": {
-      "h": "077ab0ec7cd0",
-      "t": "CLAUDE.md, हुक्स और क्लाउड शेड्यूल के लिए **Claude Code** बनाए रखें। **OpenCode** लोकल और मुफ्त पब्लिक मॉडल्स को सपोर्ट करता है। Codex Cloud, Ollama या LM Studio के लिए **Codex CLI** चुनें।"
+      "h": "e91f110b5c9f",
+      "t": "CLAUDE.md, हुक्स और क्लाउड शेड्यूल के लिए **Claude Code** ही रखें।\n**OpenCode** लोकल और मुफ़्त पब्लिक मॉडल्स को सपोर्ट करता है।\nCodex Cloud, Ollama या LM Studio के लिए **Codex CLI** चुनें।"
     },
     "alt:claude-code:overview": {
       "h": "1f580256f6bd",

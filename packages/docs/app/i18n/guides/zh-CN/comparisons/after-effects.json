@@ -5,8 +5,8 @@
       "t": "**每周数据图表可以复用同一套动画。**而定制特效镜头则需要对每个图层进行更精细的控制。"
     },
     "alt:after-effects:quickTake": {
-      "h": "2fa7d04d24ee",
-      "t": "需要可复用模板就选 **HyperFrames**，需要通过命令行导出标题动画就选 **EffectCraft**。处理客户的 .aep 文件和插件时，请保留 **After Effects**。"
+      "h": "69a5cf6e3b85",
+      "t": "需要可复用模板选 **HyperFrames**。\n想通过命令行导出字幕标题用 **EffectCraft**。\n处理客户的 .aep 工程文件和插件时保留 **After Effects**。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",

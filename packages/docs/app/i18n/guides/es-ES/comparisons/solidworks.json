@@ -5,8 +5,8 @@
       "t": "**Un proveedor puede abrir tu pieza y aun así no tener forma de editar el boceto que le dio forma.** ¿Qué debe sobrevivir a la entrega?"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "**SOLIDWORKS** si los proveedores editan bocetos y relaciones. **SolidCraft** para piezas en el navegador que imprimes tú. **FreeCAD** cuando vienen dibujos y planificación CNC."
+      "h": "9d56177a659d",
+      "t": "**SOLIDWORKS** si los proveedores editan bocetos y relaciones de posición.\n**SolidCraft** para piezas en el navegador que imprimes tú mismo.\n**FreeCAD** cuando se suman planos y planificación CNC."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",

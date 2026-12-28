@@ -5,8 +5,8 @@
       "t": "**Un client de base de données gratuit peut suffire pour les requêtes courantes.** Modifier un schéma visuellement ou comparer des tables entières peut changer l’édition dont vous avez besoin."
     },
     "alt:tableplus:quickTake": {
-      "h": "8624a89a5907",
-      "t": "Utilisez **TablePlus** pour l’iPhone, les tableaux de bord en direct et l’édition de diagrammes. **DBeaver** gère SQL gratuitement et **DbGate** inclut MongoDB. Tous deux facturent les graphiques et les comparaisons avancées."
+      "h": "8fe2e4903252",
+      "t": "Utilisez **TablePlus** pour l'iPhone, les tableaux de bord en direct et l'édition de diagrammes.\n**DBeaver** gère SQL gratuitement. Les graphiques et comparaisons avancées sont payants.\n**DbGate** inclut MongoDB et facture également les graphiques et comparaisons avancées."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

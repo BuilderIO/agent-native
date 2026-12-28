@@ -5,8 +5,8 @@
       "t": "**從循環樂段開始創作音軌，比把整個 Live 專案連同樂器和外掛程式完整搬移過來容易得多。**"
     },
     "alt:ableton-live:quickTake": {
-      "h": "ecbc7b46cf37",
-      "t": "如果需要 VST 外掛程式，建議保留 **Ableton Live**。編寫旋律可試試 **Helio**，想用內建樂器則可選 **openDAW**。若要在 openDAW 錄製人聲，請使用其網頁版，Get 版本不支援麥克風錄音。"
+      "h": "613b25952858",
+      "t": "使用 VST 外掛請保留 **Ableton Live**。\n創作旋律可試試 **Helio**。\n喜歡內建樂器可選 **openDAW**；錄製人聲請改用網頁版，Get 版本不支援麥克風錄音。"
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",

@@ -5,8 +5,8 @@
       "t": "**Durchsuchst und exportierst du hauptsächlich Daten, oder änderst du die Struktur der Datenbank?** Das Umbenennen einer Spalte kann gespeicherte Abfragen unbrauchbar machen."
     },
     "alt:datagrip:quickTake": {
-      "h": "e8b8818266ad",
-      "t": "Wähle **DataGrip**, um Umbenennungen in der Vorschau zu prüfen und Schema-Skripte zu generieren. **DBeaver** verbindet sich kostenlos mit vielen Datenbanktypen. **DbGate** unterstützt MongoDB und exportiert CSV oder JSON."
+      "h": "dc6f2d4a7eec",
+      "t": "Wähle **DataGrip**, um Umbenennungen in der Vorschau zu prüfen und Schema-Skripte zu erzeugen.\n**DBeaver** verbindet sich kostenlos mit vielen Datenbanktypen.\n**DbGate** unterstützt MongoDB und exportiert CSV oder JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

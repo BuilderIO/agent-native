@@ -5,8 +5,8 @@
       "t": "**Quelle version d'un fichier garder ?** VS Code place les deux côtés d'un conflit au-dessus du résultat pendant la fusion."
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** pour la taille du catalogue, Copilot, Live Share et les notebooks. **VS Code (OSS)** pour des agents Open VSX. **Zed** pour la vitesse, Vim et la collaboration en direct."
+      "h": "1f7bdfe97b04",
+      "t": "**VS Code** pour la taille du catalogue, Copilot, Live Share et les notebooks.\n**VS Code (OSS)** pour les agents Open VSX.\n**Zed** pour la rapidité, Vim et la collaboration en direct."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

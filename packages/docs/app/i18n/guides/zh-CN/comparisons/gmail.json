@@ -5,8 +5,8 @@
       "t": "**Thunderbird 可跨账户离线读取 Gmail。** 它可在 Android 上运行，但 iPhone 上还需要另一款应用。"
     },
     "alt:gmail:quickTake": {
-      "h": "70d2516e3116",
-      "t": "**Thunderbird** 在桌面跨账户免费离线保留 Gmail。**Agent-Native Mail** 在同一 Gmail 上提供更轻的网页收件箱。**Gmail** 适合标签页和手机应用已经够用的情况。"
+      "h": "9902f91eba3e",
+      "t": "**Thunderbird** 免费支持多账号桌面端离线管理 Gmail。\n**Agent-Native Mail** 在同一个 Gmail 上提供更轻量的网页收件箱。\n如果它的分类标签和手机端已经够用，**Gmail** 依然合适。"
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",

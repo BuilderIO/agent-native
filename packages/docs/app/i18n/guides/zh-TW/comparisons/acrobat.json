@@ -5,8 +5,8 @@
       "t": "**刪除 PDF 頁面可能會留下內容。** 我們從儲存在 ONLYOFFICE 的副本裡找回了原文。"
     },
     "alt:acrobat:quickTake": {
-      "h": "174b8d8a8146",
-      "t": "合併文件用 **PdfCraft**，改錯別字用 **ONLYOFFICE**。敏感塗黑留給 **Acrobat**，分享前先檢查儲存的副本。"
+      "h": "f4f7eb3448b9",
+      "t": "合併文件請用 **PdfCraft**。\n修正錯字可用 **ONLYOFFICE**。\n進行敏感資訊塗黑遮蔽時請保留 **Acrobat**，並在分享前再次檢查存檔複本。"
     },
     "alt:acrobat:overview": {
       "h": "f805dd6a3bfd",

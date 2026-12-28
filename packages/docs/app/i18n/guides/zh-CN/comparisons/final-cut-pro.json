@@ -5,8 +5,8 @@
       "t": "**开始新剪辑时的选择，比重新打开旧的 Final Cut 资源库多得多。**更换剪辑软件也会改变片段之间的关联方式。"
     },
     "alt:final-cut-pro:quickTake": {
-      "h": "583361396c2b",
-      "t": "处理现有资源库和关联片段请保留 **Final Cut Pro**。在 Windows 或 Linux 上进行多机位剪辑用 **Kdenlive**，制作带字幕的单机位素材则用 **Shotcut**。"
+      "h": "9cfdc7a4f514",
+      "t": "需要继续使用现有资源库和关联片段时保留 **Final Cut Pro**。\n在 Windows 或 Linux 上做多机位剪辑用 **Kdenlive**。\n单机位素材加字幕试试 **Shotcut**。"
     },
     "alt:final-cut-pro:overview": {
       "h": "1cf378ff4f20",

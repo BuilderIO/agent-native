@@ -5,8 +5,8 @@
       "t": "**모든 도형을 정밀하게 배치해야 하나요, 아니면 연결 관계만 보여 주면 되나요?**"
     },
     "alt:omnigraffle:quickTake": {
-      "h": "91f35f0cc08e",
-      "t": "Apple 기기에서 축척 도면을 그릴 때는 **OmniGraffle**, 계정 없이 게스트와 스케치할 때는 **Excalidraw**, 텍스트로 연결 구조를 자동 배치할 때는 **Graphviz Online**을 사용하세요."
+      "h": "12f94d1956e8",
+      "t": "Apple 기기에서 축척 도면을 그릴 때는 **OmniGraffle**을 사용하세요.\n계정 없이 게스트와 스케치하려면 **Excalidraw**를 써보세요.\n텍스트에서 연결 구조를 자동 배치하려면 **Graphviz Online**을 고르세요."
     },
     "alt:omnigraffle:overview": {
       "h": "a7bff0543d2a",

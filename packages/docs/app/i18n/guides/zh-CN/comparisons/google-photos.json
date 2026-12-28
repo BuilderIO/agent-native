@@ -5,8 +5,8 @@
       "t": "**谁来负责备份你的照片？**自建相册库能给你完全的控制权，但也意味着你要自己负责第二份备份。"
     },
     "alt:google-photos:quickTake": {
-      "h": "8823decadd44",
-      "t": "需要家庭自动备份选 **Google Photos**，需要加密托管存储选 **Ente Photos**。如果想在自有硬件上使用人脸搜索，请部署完整版 **Immich** 服务器，Get 版本不包含该功能。"
+      "h": "ce20c747f54d",
+      "t": "家庭照片自动备份选 **Google Photos**。\n加密托管存储选 **Ente Photos**。\n想在自有硬件上使用人脸搜索，请部署完整的 **Immich** 服务器，Get 版不含此功能。"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

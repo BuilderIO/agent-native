@@ -5,8 +5,8 @@
       "t": "**Ein kostenloser Datenbank-Client reicht für alltägliche Abfragen oft aus.** Wenn du Schemata visuell bearbeitest oder ganze Tabellen vergleichst, kann das bestimmen, welche Edition du brauchst."
     },
     "alt:tableplus:quickTake": {
-      "h": "8624a89a5907",
-      "t": "Nutze **TablePlus** für iPhone, Live-Dashboards und Diagrammbearbeitung. **DBeaver** verarbeitet SQL kostenlos und **DbGate** unterstützt MongoDB. Beide verlangen eine Gebühr für Diagramme und erweiterte Vergleiche."
+      "h": "8fe2e4903252",
+      "t": "Nutze **TablePlus** für iPhone, Live-Dashboards und das Bearbeiten von Diagrammen.\n**DBeaver** deckt SQL kostenlos ab. Diagramme und erweiterte Vergleiche kosten extra.\n**DbGate** unterstützt auch MongoDB und berechnet ebenfalls extra für Diagramme und erweiterte Vergleiche."
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

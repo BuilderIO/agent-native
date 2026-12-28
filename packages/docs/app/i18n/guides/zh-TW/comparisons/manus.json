@@ -5,8 +5,8 @@
       "t": "**Manus 能把一份需求做成成品簡報。** 用 OpenClaw 或 Hermes Agent 時，排版要自己收尾。"
     },
     "alt:manus:quickTake": {
-      "h": "d7f0ee47e893",
-      "t": "**Manus** 不用設定就有可展示的託管簡報。**Hermes Agent** 自己跑定時任務和聊天應用時用。**OpenClaw** 用於本機檔案和可自行編輯的記憶。"
+      "h": "01036c6156a8",
+      "t": "免設定即可產出雲端託管、可直接簡報的投影片請選 **Manus**。\n若想自行執行排程與串接聊天應用程式可選 **Hermes Agent**。\n需要本機檔案與可自行編輯的記憶系統就選 **OpenClaw**。"
     },
     "alt:manus:overview": {
       "h": "4d0f6f8d8479",

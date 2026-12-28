@@ -5,8 +5,8 @@
       "t": "**에이전트를 어디에서 실행할까요?** 클라우드에서 작업을 돌릴 수도 있고, 컴퓨터에 에이전트별로 별도의 프로젝트 사본을 줄 수도 있습니다."
     },
     "alt:conductor:quickTake": {
-      "h": "7f59d45b808f",
-      "t": "Mac에서 클라우드 에이전트를 쓰려면 **Conductor**, Windows나 Linux에서 멀티 리포지토리 작업을 하려면 **T3 Code**, 작업마다 무료 워크스페이스를 쓰려면 **Emdash**를 선택하세요."
+      "h": "40d619df3cb3",
+      "t": "Mac에서 클라우드 에이전트를 쓰려면 **Conductor**를 선택하세요.\nWindows나 Linux에서 멀티 레포 작업을 한다면 **T3 Code**를 사용하세요.\n작업별 무료 워크스페이스가 필요하면 **Emdash**를 써보세요."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",

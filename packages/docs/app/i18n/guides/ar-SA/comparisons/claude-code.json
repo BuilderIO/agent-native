@@ -5,8 +5,8 @@
       "t": "**هل تفضل الاحتفاظ بأتمتة Claude Code أم اختيار نموذج مختلف لكل مشروع؟**"
     },
     "alt:claude-code:quickTake": {
-      "h": "077ab0ec7cd0",
-      "t": "احتفظ بأداة **Claude Code** لملف CLAUDE.md والخطافات والجداول السحابية. يدعم **OpenCode** النماذج المحلية والنماذج العامة المجانية. اختر **Codex CLI** لاستخدام Codex Cloud أو Ollama أو LM Studio."
+      "h": "e91f110b5c9f",
+      "t": "احتفظ بـ **Claude Code** لملف CLAUDE.md والخطافات والجداول السحابية.\n**OpenCode** يدعم النماذج المحلية والنماذج العامة المجانية.\nاختر **Codex CLI** لـ Codex Cloud أو Ollama أو LM Studio."
     },
     "alt:claude-code:overview": {
       "h": "1f580256f6bd",

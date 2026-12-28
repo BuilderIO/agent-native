@@ -5,8 +5,8 @@
       "t": "**Soll der Editor Änderungen planen und umsetzen, oder hast du bereits einen Coding-Agenten, der dir gefällt?**"
     },
     "alt:cursor:quickTake": {
-      "h": "c33a92a63742",
-      "t": "Wähle **Cursor** für Tab-Vervollständigungen, bearbeitbare Pläne und Checkpoints. Probiere **Zed** mit Claude Code oder Codex aus. Greife zu **VS Code (OSS)** für ein vertrautes Layout, wenn deine Erweiterungen auf Open VSX verfügbar sind."
+      "h": "1574c8eac8d6",
+      "t": "Wähle **Cursor** für Tab-Vervollständigungen, bearbeitbare Pläne und Checkpoints.\nProbiere **Zed** mit Claude Code oder Codex.\nNimm **VS Code (OSS)** für ein vertrautes Layout, wenn deine Erweiterungen auf Open VSX liegen."
     },
     "alt:cursor:overview": {
       "h": "53955bbbc502",

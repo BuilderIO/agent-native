@@ -5,8 +5,8 @@
       "t": "**免費資料庫用戶端也許就能應付日常查詢。**但視覺化編輯結構或比對整張資料表，可能會影響你需要的版本。"
     },
     "alt:tableplus:quickTake": {
-      "h": "8624a89a5907",
-      "t": "需要 iPhone 版、即時儀表板與圖表編輯可用 **TablePlus**。**DBeaver** 可免費處理 SQL，**DbGate** 則支援 MongoDB，但這兩者在圖表與進階比對功能上皆須付費。"
+      "h": "8fe2e4903252",
+      "t": "需要 iPhone 支援、即時儀表板與圖表編輯就用 **TablePlus**。\n**DBeaver** 可免費處理 SQL，但圖表與進階比對需額外付費。\n**DbGate** 支援 MongoDB，同樣對圖表與進階比對收費。"
     },
     "alt:tableplus:overview": {
       "h": "931b302c6983",

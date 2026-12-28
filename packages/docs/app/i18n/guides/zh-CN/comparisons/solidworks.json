@@ -5,8 +5,8 @@
       "t": "**供应商能打开您的零件，却仍没有办法编辑塑造它的草图。** 交接时什么必须保留下来？"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "供应商需要编辑草图和配合时用 **SOLIDWORKS**。浏览器中设计并自行打印零件用 **SolidCraft**。需要图纸与 CNC 规划一起出现时用 **FreeCAD**。"
+      "h": "9d56177a659d",
+      "t": "供应商需要编辑草图和配合关系时用 **SOLIDWORKS**。\n自己在浏览器里设计并 3D 打印零件，选 **SolidCraft**。\n涉及工程图和 CNC 加工规划时用 **FreeCAD**。"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
