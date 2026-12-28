@@ -433,8 +433,8 @@
       "t": "So haben wir gemessen und alle Durchläufe"
     },
     "cmp:indesign:gridIntro": {
-      "h": "e451e2e1705a",
-      "t": "**InDesign liegt bei langen Büchern, großen Tabellen und Teamüberprüfungen vorn.** Alle drei decken alltägliche Layoutarbeit ab.\n\nWir testeten den .indd-Import in der Linux-App und im Befehlszeilentool von DesignCraft sowie PDF/X im Befehlszeilentool. In der Webversion, die Get installiert, haben wir beides nicht getestet."
+      "h": "c37d475fa8fb",
+      "t": "**InDesign liegt bei langen Büchern, großen Tabellen und Teamüberprüfungen vorn.** Alle drei decken alltägliche Layoutarbeit ab.\n\nSowohl die Linux-App als auch das Befehlszeilentool von DesignCraft öffneten .indd-Dateien. Unsere PDF/X-Ergebnisse gelten nur für das Befehlszeilentool. In der Webversion, die Get installiert, haben wir beides nicht getestet."
     },
     "cmp:indesign:takeaway": {
       "h": "379800b596d2",

@@ -433,8 +433,8 @@
       "t": "Comment nous avons chronométré les tâches, avec tous les essais"
     },
     "cmp:indesign:gridIntro": {
-      "h": "e451e2e1705a",
-      "t": "**InDesign prend l’avantage sur les longs livres, les gros tableaux et les relectures en équipe.** Les trois couvrent le travail de mise en page quotidien.\n\nNous avons testé l’import .indd dans l’application Linux et l’outil en ligne de commande de DesignCraft, ainsi que PDF/X dans l’outil en ligne de commande. Nous n’avons essayé aucun des deux dans la version web qu’installe Get."
+      "h": "c37d475fa8fb",
+      "t": "**InDesign prend l’avantage sur les longs livres, les gros tableaux et les relectures en équipe.** Les trois couvrent le travail de mise en page quotidien.\n\nL’application Linux et l’outil en ligne de commande de DesignCraft ont tous deux ouvert des fichiers .indd. Nos résultats PDF/X ne couvrent que l’outil en ligne de commande. Nous n’avons essayé aucun des deux dans la version web qu’installe Get."
     },
     "cmp:indesign:takeaway": {
       "h": "379800b596d2",

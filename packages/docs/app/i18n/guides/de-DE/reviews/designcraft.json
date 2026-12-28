@@ -181,8 +181,8 @@
       "t": "Kann ich ein altes InDesign-Layout wiederverwenden?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "386a2fd5d350",
-      "t": "**Unter Linux öffneten wir einen .indd-Flyer und änderten eine Überschrift.** Die Änderung blieb beim erneuten Öffnen der DesignCraft-Kopie erhalten, aber vier Schriften fehlten und Text lief über seine Rahmen hinaus. In einer separaten Prüfung verloren alle vier .indd-Dateien, die wir mit dem Befehlszeilentool öffneten, Text."
+      "h": "00a1d88574f3",
+      "t": "**Unter Linux öffneten wir einen .indd-Flyer und änderten eine Überschrift.** Die Änderung blieb beim erneuten Öffnen der DesignCraft-Kopie erhalten, aber vier Schriften fehlten und Text lief über seine Rahmen hinaus. Das Befehlszeilentool verlor Text in allen vier separat getesteten .indd-Dateien."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",

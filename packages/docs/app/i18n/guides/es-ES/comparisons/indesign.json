@@ -433,8 +433,8 @@
       "t": "Cómo medimos el tiempo y cada ejecución"
     },
     "cmp:indesign:gridIntro": {
-      "h": "e451e2e1705a",
-      "t": "**InDesign se impone en libros largos, tablas grandes y revisiones en equipo.** Los tres cubren el trabajo diario de maquetación.\n\nProbamos la importación de .indd en la aplicación de Linux y la herramienta de línea de comandos de DesignCraft, y PDF/X en la herramienta de línea de comandos. No hemos probado ninguno en la versión web que instala Get."
+      "h": "c37d475fa8fb",
+      "t": "**InDesign se impone en libros largos, tablas grandes y revisiones en equipo.** Los tres cubren el trabajo diario de maquetación.\n\nTanto la aplicación de Linux como la herramienta de línea de comandos de DesignCraft abrieron archivos .indd. Nuestros resultados de PDF/X cubren solo la herramienta de línea de comandos. No hemos probado ninguno en la versión web que instala Get."
     },
     "cmp:indesign:takeaway": {
       "h": "379800b596d2",

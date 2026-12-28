@@ -433,8 +433,8 @@
       "t": "Como cronometramos e cada rodada"
     },
     "cmp:indesign:gridIntro": {
-      "h": "e451e2e1705a",
-      "t": "**O InDesign sai na frente em livros longos, tabelas grandes e revisões em equipe.** Os três cobrem o trabalho diário de diagramação.\n\nTestamos a importação de .indd no app para Linux e na ferramenta de linha de comando do DesignCraft, e PDF/X na ferramenta de linha de comando. Não testamos nenhum dos dois na versão web que o Get instala."
+      "h": "c37d475fa8fb",
+      "t": "**O InDesign sai na frente em livros longos, tabelas grandes e revisões em equipe.** Os três cobrem o trabalho diário de diagramação.\n\nTanto o app para Linux quanto a ferramenta de linha de comando do DesignCraft abriram arquivos .indd. Nossos resultados de PDF/X cobrem apenas a ferramenta de linha de comando. Não testamos nenhum dos dois na versão web que o Get instala."
     },
     "cmp:indesign:takeaway": {
       "h": "379800b596d2",

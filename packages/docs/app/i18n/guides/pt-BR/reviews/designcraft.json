@@ -181,8 +181,8 @@
       "t": "Posso reutilizar um layout antigo do InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "386a2fd5d350",
-      "t": "**No Linux, abrimos um folheto .indd e alteramos um título.** A edição sobreviveu quando reabrimos a cópia do DesignCraft, mas faltavam quatro fontes e o texto transbordou dos quadros. Em uma verificação separada, todos os quatro arquivos .indd que abrimos com a ferramenta de linha de comando perderam texto."
+      "h": "00a1d88574f3",
+      "t": "**No Linux, abrimos um folheto .indd e alteramos um título.** A edição sobreviveu quando reabrimos a cópia do DesignCraft, mas faltavam quatro fontes e o texto transbordou dos quadros. A ferramenta de linha de comando perdeu texto em todos os quatro arquivos .indd que testamos separadamente."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",

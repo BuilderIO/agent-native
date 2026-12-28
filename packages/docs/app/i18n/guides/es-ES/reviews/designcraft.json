@@ -181,8 +181,8 @@
       "t": "¿Puedo reutilizar un diseño antiguo de InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "386a2fd5d350",
-      "t": "**En Linux abrimos un folleto .indd y cambiamos un titular.** La edición sobrevivió al volver a abrir la copia de DesignCraft, pero faltaban cuatro fuentes y el texto se desbordó de sus marcos. En una comprobación aparte, los cuatro archivos .indd que abrimos con la herramienta de línea de comandos perdieron texto."
+      "h": "00a1d88574f3",
+      "t": "**En Linux abrimos un folleto .indd y cambiamos un titular.** La edición sobrevivió al volver a abrir la copia de DesignCraft, pero faltaban cuatro fuentes y el texto se desbordó de sus marcos. La herramienta de línea de comandos perdió texto en los cuatro archivos .indd que probamos por separado."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",

@@ -181,8 +181,8 @@
       "t": "Puis-je réutiliser une ancienne mise en page InDesign ?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "386a2fd5d350",
-      "t": "**Sur Linux, nous avons ouvert un prospectus .indd et modifié un titre.** La modification a survécu à la réouverture de la copie DesignCraft, mais quatre polices manquaient et le texte débordait de ses cadres. Dans un contrôle séparé, les quatre fichiers .indd ouverts avec l’outil en ligne de commande ont perdu du texte."
+      "h": "00a1d88574f3",
+      "t": "**Sur Linux, nous avons ouvert un prospectus .indd et modifié un titre.** La modification a survécu à la réouverture de la copie DesignCraft, mais quatre polices manquaient et le texte débordait de ses cadres. L’outil en ligne de commande a perdu du texte dans les quatre fichiers .indd essayés séparément."
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",

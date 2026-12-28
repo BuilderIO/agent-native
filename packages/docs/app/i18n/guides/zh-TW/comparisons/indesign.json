@@ -433,8 +433,8 @@
       "t": "計時方式與每次執行結果"
     },
     "cmp:indesign:gridIntro": {
-      "h": "e451e2e1705a",
-      "t": "**InDesign 在長篇書籍、大型表格與團隊審查方面領先。** 三款軟體都能應付日常版面工作。\n\n我們在 DesignCraft 的 Linux 應用程式與命令列工具中測試了 .indd 匯入，並在命令列工具中測試了 PDF/X。我們沒有在 Get 安裝的網頁版測試這兩項。"
+      "h": "c37d475fa8fb",
+      "t": "**InDesign 在長篇書籍、大型表格與團隊審查方面領先。** 三款軟體都能應付日常版面工作。\n\nDesignCraft 的 Linux 應用程式與命令列工具都能開啟 .indd 檔案。我們的 PDF/X 結果僅涵蓋命令列工具。我們沒有在 Get 安裝的網頁版測試這兩項。"
     },
     "cmp:indesign:takeaway": {
       "h": "379800b596d2",
