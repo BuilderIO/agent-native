@@ -109,8 +109,8 @@
       "t": "O que você importa"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "2f83f3c46b31",
-      "t": "**Não confie em uma importação CSV para datas de vencimento.** Nenhuma das 16 datas que digitamos no Todoist chegou certa, e as prioridades foram invertidas. Parte da perda vem da exportação do Todoist, que omite a próxima data de uma tarefa recorrente. “Toda sexta-feira” perdeu a data e a repetição."
+      "h": "e8a15714489e",
+      "t": "**Não confie em uma importação CSV para datas de vencimento.** Nenhuma das 16 datas que digitamos no Todoist chegou certa, e as prioridades foram invertidas. Parte da perda vem da exportação do Todoist, que omite a próxima data de uma tarefa recorrente. “Toda sexta-feira” perdeu a data e a repetição. Os títulos das tarefas chegaram nos 10 modelos que abrimos, que não tinham datas."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",

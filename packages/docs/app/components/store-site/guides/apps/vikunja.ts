@@ -63,7 +63,7 @@ export const vikunja: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Don’t rely on a CSV import for due dates.** No date typed into Todoist arrived right, and priorities were reversed. Part of the loss comes from Todoist’s export, which leaves out the next date of a repeating task. “Every Friday” lost both the date and the repeat.",
+        "**Don’t rely on a CSV import for due dates.** No date typed into Todoist arrived right, and priorities were reversed. Part of the loss comes from Todoist’s export, which leaves out the next date of a repeating task. “Every Friday” lost both the date and the repeat. Task titles did come through in all 10 templates we opened, which had no dates.",
       columns: ["Result", "What to expect"],
       rows: [
         {

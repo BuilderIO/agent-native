@@ -109,8 +109,8 @@
       "t": "Was Sie importieren"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "2f83f3c46b31",
-      "t": "**Verlassen Sie sich bei Fälligkeitsterminen nicht auf einen CSV-Import.** Keiner der 16 Termine, die wir in Todoist eingetippt hatten, kam richtig an, und die Prioritäten wurden umgekehrt. Ein Teil des Verlusts liegt am Export von Todoist, der den nächsten Termin einer wiederkehrenden Aufgabe weglässt. Bei „jeden Freitag“ gingen sowohl der Termin als auch die Wiederholung verloren."
+      "h": "e8a15714489e",
+      "t": "**Verlassen Sie sich bei Fälligkeitsterminen nicht auf einen CSV-Import.** Keiner der 16 Termine, die wir in Todoist eingetippt hatten, kam richtig an, und die Prioritäten wurden umgekehrt. Ein Teil des Verlusts liegt am Export von Todoist, der den nächsten Termin einer wiederkehrenden Aufgabe weglässt. Bei „jeden Freitag“ gingen sowohl der Termin als auch die Wiederholung verloren. Die Aufgabentitel kamen in allen 10 geöffneten Vorlagen an, die keine Termine hatten."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -109,8 +109,8 @@
       "t": "Ce que vous importez"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "2f83f3c46b31",
-      "t": "**Ne comptez pas sur une importation CSV pour les échéances.** Aucune des 16 dates saisies dans Todoist n’est arrivée correctement, et les priorités ont été inversées. Une partie de la perte vient de l’export de Todoist, qui omet la prochaine date d’une tâche récurrente. La tâche « chaque vendredi » a perdu sa date et sa récurrence."
+      "h": "e8a15714489e",
+      "t": "**Ne comptez pas sur une importation CSV pour les échéances.** Aucune des 16 dates saisies dans Todoist n’est arrivée correctement, et les priorités ont été inversées. Une partie de la perte vient de l’export de Todoist, qui omet la prochaine date d’une tâche récurrente. La tâche « chaque vendredi » a perdu sa date et sa récurrence. Les titres des tâches sont bien arrivés dans les 10 modèles ouverts, qui n’avaient pas de dates."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
