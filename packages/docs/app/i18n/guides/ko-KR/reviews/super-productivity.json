@@ -161,8 +161,8 @@
       "t": "Todoist는 더 간편합니다. 걸리는 시간을 짐작하지 않고도 마감할 일을 목록에 적을 수 있지만, 작업 시간을 지정하려면 Pro가 필요합니다."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Super Productivity의 Today 화면에 있는 임의로 만든 작업 세 개와 약 9시간의 예상 작업 시간. Order supplies를 내일로 계획해 목록에서 제외하면 작업이 두 개, 예상 시간이 약 7시간으로 줄어듭니다."
+      "h": "0573cddd2d89",
+      "t": "예상 합계 약 9시간인 가상 작업 세 개가 있는 Super Productivity 웹 앱 Today 보기에서 Order supplies를 내일로 계획하면 사라져 약 7시간의 작업 두 개가 남고, 받은편지함에서 오늘로 다시 계획하면 약 9시간의 작업 세 개로 복원됩니다"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",

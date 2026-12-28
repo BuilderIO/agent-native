@@ -161,8 +161,8 @@
       "t": "Todoist demande moins d’efforts. Vous pouvez lister les échéances sans estimer le temps nécessaire, mais indiquer une durée pour une tâche nécessite Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Trois tâches fictives dans la vue Aujourd’hui de Super Productivity, pour environ neuf heures de travail estimées. L’ouverture de Order supplies et son report à demain la retire de la liste, qui ne contient alors plus que deux tâches et environ sept heures de travail."
+      "h": "0573cddd2d89",
+      "t": "La vue Aujourd’hui de l’application web Super Productivity avec trois tâches fictives totalisant environ neuf heures estimées où planifier Order supplies pour demain la retire, laissant deux tâches à environ sept heures, puis la planifier pour aujourd’hui depuis la Boîte de réception restaure trois tâches à environ neuf heures"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",

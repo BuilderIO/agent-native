@@ -657,12 +657,12 @@ export const superProductivityPriority: StudyClip = {
 };
 
 export const superProductivityPlanDay: StudyClip = {
-  src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.mp4?v=c2eb96ee3e",
+  src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day.mp4?v=ca9f4db18f",
   poster:
-    "/store-preview/guides/super-productivity/super-productivity-plan-a-day-clip.webp?v=400b87787d",
+    "/store-preview/guides/super-productivity/super-productivity-plan-a-day.webp?v=99e11de807",
   width: 1280,
   height: 800,
-  alt: "Three made-up tasks in Super Productivity’s Today view with about nine hours of estimated work. Opening Order supplies and planning it for tomorrow takes it off the list, leaving two tasks and about seven hours.",
+  alt: "Super Productivity web app Today view with three fictional tasks totaling about nine hours estimated where planning Order supplies for tomorrow removes it leaving two tasks at about seven hours, then planning it for today from Inbox restores three tasks at about nine hours",
 };
 
 export const superProductivityTrackTime: StudyClip = {

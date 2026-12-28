@@ -161,8 +161,8 @@
       "t": "Todoist 用起来更省事。你可以直接列出待办事项，不必猜测每项任务要花多久；但要为任务设置时长，需要 Pro。"
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Super Productivity 的“Today”视图中有三项虚构任务，预估工作量约为九小时。打开“Order supplies”，将其安排到明天，它便会从清单中移除，只剩两项任务，预估工作量约为七小时。"
+      "h": "0573cddd2d89",
+      "t": "Super Productivity 网页版的 Today 视图里有三个虚构任务，预估合计约九小时，把 Order supplies 安排到明天会将其移除，留下约七小时的两个任务，然后从 Inbox 安排回今天恢复约九小时的三个任务"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
