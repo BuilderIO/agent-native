@@ -86,9 +86,8 @@ export const comfyui: AppGuide = {
             {
               status: "verified",
               text: "Workflow restored",
-              source: "https://docs.comfy.org/basic-concepts/workflow",
             },
-            "Our PNG restored the steps even without the model. You’ll need the model to run them.",
+            "You can reopen the workflow without the model. To run it again, you’ll need the model and any source images or add-ons it uses.",
           ],
         },
         {

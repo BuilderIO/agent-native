@@ -165,8 +165,8 @@
       "t": "Workflow restauré"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
-      "h": "fcbffa0ea327",
-      "t": "Notre PNG a restauré les étapes même sans le modèle. Vous aurez besoin du modèle pour les exécuter."
+      "h": "7789fa8e5f47",
+      "t": "Vous pouvez rouvrir le workflow sans le modèle. Pour le relancer, il vous faudra le modèle ainsi que les éventuelles images sources et extensions utilisées."
     },
     "rev:comfyui:compat.table.row[2].c[0]": {
       "h": "87ab7dffe537",
