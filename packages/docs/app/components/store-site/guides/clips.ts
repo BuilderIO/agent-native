@@ -78,6 +78,14 @@ export const openWebuiSwitchModel: StudyClip = {
   alt: "Open WebUI 0.14.3 chat home showing the llama3.2:3b model selector where typing /model opens the model list, selecting qwen2.5:7b updates the selector in the same chat, then selecting llama3.2:3b again restores the original model",
 };
 
+export const univerFormulas: StudyClip = {
+  src: "/store-preview/guides/univer/univer-formulas.mp4?v=57fcf11849",
+  poster: "/store-preview/guides/univer/univer-formulas.webp?v=d5a2336568",
+  width: 1280,
+  height: 800,
+  alt: "Univer Sheets bird-count table where typing =SUM(B2:E2) into the empty Annual cell for Pine Ridge calculates 190 on Enter, clicking the cell shows the formula while 190 stays displayed, then deleting it restores the empty cell",
+};
+
 export const hyperframesFilm: StudyClip = {
   src: "/store-preview/apps/hyperframes-clip.mp4?v=82292a3368",
   poster: "/store-preview/apps/hyperframes-clip.webp?v=e45d350d90",

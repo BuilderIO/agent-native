@@ -3386,3 +3386,7 @@ guides/marktext/marktext-export.webp
 guides/open-webui/open-webui-switch-model.mp4
 guides/open-webui/open-webui-switch-model.webp
   Open WebUI v0.14.3 on local loopback with a stub /v1/models list (llama3.2:3b, qwen2.5:7b, mistral:7b); model selection switch only, no message sent and no external provider contacted.
+
+guides/univer/univer-formulas.mp4
+guides/univer/univer-formulas.webp
+  Univer Sheets 1.7.0 local loopback bundle with an invented bird-count table; =SUM(B2:E2) calculates 190 for Pine Ridge.

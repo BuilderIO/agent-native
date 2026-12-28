@@ -559,6 +559,10 @@
     "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
       "h": "42257525eaee",
       "t": "Univer Sheets 顯示一張虛構的倉庫供應表，並開啟 Quick pivot 面板。切換到 Quick pivot 標籤頁後，會顯示各倉庫與項目的箱數總計，之後畫面回到 Sheet1。"
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "Univer Sheets 鳥類計數表中，在 Pine Ridge 空白的 Annual 儲存格輸入 =SUM(B2:E2)，按下 Enter 計算出 190，點選該儲存格會顯示公式而 190 仍保持顯示，然後刪除即可恢復空白儲存格"
     }
   }
 }
