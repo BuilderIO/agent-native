@@ -101,8 +101,8 @@
       "t": "Compositor com o sol movido para a esquerda, atrás do litoral da Riviera"
     },
     "rev:compositor:perf": {
-      "h": "562314cf48bf",
-      "t": "**O Compositor exportou um PNG em tamanho real em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. O Compositor também abriu e salvou um PSD em camadas mais rápido, por menos de meio segundo por tarefa."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor abriu um PSD de 604 MB e exportou um PNG em tamanho real em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. Também salvou um PSD em camadas mais rápido, por cerca de um terço de segundo."
     },
     "rev:compositor:method[0][0]": {
       "h": "3cbe3aa032c0",
