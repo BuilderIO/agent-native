@@ -147,7 +147,7 @@ it.each([
       "https://www.ableton.com/en/press/",
     );
     expect(
-      view.container.textContent?.match(/Image from the publisher/g)?.length ??
+      view.container.textContent.match(/Image from the publisher/g)?.length ??
         0,
     ).toBe(locale === "en-US" ? 1 : 0);
     expect(view.container.textContent).toContain("No AI model ran.");
