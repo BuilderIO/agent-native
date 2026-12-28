@@ -1365,8 +1365,8 @@
       "t": "創作在任何尺寸下都保持銳利的作品"
     },
     "app:lightcraft:overview": {
-      "h": "0ea21aa3c7d7",
-      "t": "LightCraft 是免費的開源 Lightroom 替代方案，可用來整理一組拍攝作品並編輯照片，同時保留原始檔案。您可以同時放大檢視兩個畫面，或使用選用的 Blink Compare 模組在兩者間切換，看看哪張更清晰。您可以將挑選結果儲存為 PDF 聯絡表，附上檔名，方便列印。\n\n若要處理 RAW 檔案或 Lightroom Classic 目錄，請使用獨立版 LightCraft。智慧型收藏集會轉為一般相簿，不再自動更新。我們匯出大型 RAW 檔案時，網頁版當機了。"
+      "h": "96002c93b7e4",
+      "t": "LightCraft 是免費的開源 Lightroom 替代方案，可用來整理一組拍攝作品並編輯照片，同時保留原始檔案。您可以同時放大檢視兩個畫面，或使用選用的 Blink Compare 模組在兩者間切換，看看哪張更清晰。您可以將挑選結果儲存為 PDF 聯絡表，附上檔名，方便列印。\n\n請用 Mac 版匯入 Lightroom Classic 編目。智慧型收藏集會變成一般相簿。"
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",

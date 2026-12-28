@@ -761,7 +761,7 @@ const esES = {
       },
       lightcraft: {
         overview:
-          "LightCraft es una alternativa gratuita y de código abierto a Lightroom para ordenar una sesión y editar fotos sin modificar los originales. Amplía dos tomas a la vez o alterna entre ellas con el mod opcional Comparación parpadeante para ver cuál es más nítida. Puedes guardar tus elegidas en una hoja de contactos en PDF con los nombres de archivo, lista para imprimir.\n\nPara archivos RAW o un catálogo de Lightroom Classic, usa la versión independiente de LightCraft. Las colecciones inteligentes pasan a ser álbumes normales que ya no se actualizan solos. La aplicación web se cerró al exportar archivos RAW grandes.",
+          "LightCraft es una alternativa gratuita y de código abierto a Lightroom para ordenar una sesión y editar fotos sin modificar los originales. Amplía dos tomas a la vez o alterna entre ellas con el mod opcional Comparación parpadeante para ver cuál es más nítida. Puedes guardar tus elegidas en una hoja de contactos en PDF con los nombres de archivo, lista para imprimir.\n\nUsa la aplicación para Mac para importar un catálogo de Lightroom Classic. Las colecciones inteligentes se convierten en álbumes normales.",
       },
     },
     modNames: {

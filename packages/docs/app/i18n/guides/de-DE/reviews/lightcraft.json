@@ -45,20 +45,20 @@
       "t": "**Wählen Sie Lightroom für die Bearbeitung auf dem Smartphone, die Cloud-Synchronisierung oder gemeinsam genutzte Webalben.** LightCraft speichert einen Fotoshoot auf einem Computer, daher brauchen Sie eine eigene Möglichkeit, ihn zu teilen."
     },
     "rev:lightcraft:takeaway": {
-      "h": "509ed3d0c625",
-      "t": "**Die eigenständige App passt zum Bearbeiten auf einem einzigen Computer, wenn du Alpha-Grenzen und andere RAW-Farben akzeptieren kannst.** Beim Export großer RAW-Dateien stürzte die Web-App ab.\n\nBehalte Lightroom, wenn du auf deinem Telefon bearbeitest, Webalben teilst oder brauchst, dass Jahre fertiger Bearbeitungen gleich aussehen."
+      "h": "4a1bcf00eac1",
+      "t": "**LightCraft passt zum Bearbeiten auf einem einzigen Computer, wenn du Alpha-Grenzen und andere RAW-Farben akzeptieren kannst.**\n\nBehalte Lightroom, wenn du auf deinem Telefon bearbeitest, Webalben teilst oder brauchst, dass Jahre fertiger Bearbeitungen gleich aussehen."
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
       "t": "Eine Person fand das Layout von LightCraft Lightroom sehr ähnlich. Eine andere konnte ihre Fotos nicht ansprechend gestalten. Eine dritte war von der Maskierung enttäuscht."
     },
     "rev:lightcraft:desc": {
-      "h": "ef126541d355",
-      "t": "LightCraft hat ein vertrautes Lightroom-Layout. Nutze für große RAW-Exporte die eigenständige Version von LightCraft."
+      "h": "ea040b7f1215",
+      "t": "LightCraft hat ein vertrautes Lightroom-Layout. Selbst bei gleichen Lightroom-Einstellungen können die Farben abweichen."
     },
     "rev:lightcraft:v.intro": {
-      "h": "4d6cb8f1ab19",
-      "t": "**LightCraft** bietet dir vertraute Lightroom-Bedienelemente zum Bearbeiten von RAW-Fotos. Nutze für große RAW-Exporte die eigenständige Version von LightCraft."
+      "h": "3061773df65a",
+      "t": "**LightCraft** bietet dir vertraute Lightroom-Bedienelemente zum Bearbeiten von RAW-Fotos. Selbst bei gleichen Lightroom-Einstellungen können die Farben abweichen."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**Ihre Originale bleiben unverändert.** Die Desktop-App speichert Ihre Bearbeitungen separat auf Ihrem Computer."
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "845bb6dfcc95",
-      "t": "**Beim Export großer RAW-Dateien stürzte die Web-App ab.** Unsere Änderungen blieben erhalten und kleinere Stapel ließen sich exportieren."
+      "h": "2dfdf4584f30",
+      "t": "**Nutze die Mac-App, um einen Lightroom Classic-Katalog zu importieren.**"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -117,8 +117,8 @@
       "t": "Im Fotoraster von LightCraft sind Löwenmäulchen, das Matterhorn und ein Leuchtturm an der Küste zu sehen. Das Matterhorn wird über einer Leiste mit kleinen Bildern groß angezeigt, dann kehrt die Ansicht zum Raster zurück."
     },
     "rev:lightcraft:perf": {
-      "h": "d925cef13833",
-      "t": "In unseren Tests **exportierte Lightroom Classic RAW-Fotos fast doppelt so schnell wie darktable.** RawTherapee braucht spürbar länger, und LightCraft kann selbst mit einem Absturzfix, den die eigene Veröffentlichung der Hersteller nicht enthält, mehrere Minuten brauchen.\n\nEinen neuen Ordner zu öffnen fühlt sich in darktable und RawTherapee fast augenblicklich an, und darktable hellt einen Stapel am schnellsten auf."
+      "h": "db6e2c4a72bd",
+      "t": "In unseren Tests **exportierte Lightroom Classic RAW-Fotos fast doppelt so schnell wie darktable.** RawTherapee brauchte länger, LightCraft etwa sechseinhalb Minuten.\n\nEinen neuen Ordner zu öffnen fühlt sich in darktable und RawTherapee fast augenblicklich an, und darktable hellt einen Stapel am schnellsten auf."
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -129,8 +129,8 @@
       "t": "Für LightCraft 0.23.0 haben die Entwickler Dateien von 557 der 1,446 Kameramodelle auf Adobes Liste verifiziert."
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "51d7f8fb1e13",
-      "t": "Wir prüften den Katalogimport und RAW-Exporte in der Web-Edition 0.23.0. Alle fünf einzelnen RAW-Fotos bis zu 42 Megapixeln wurden in voller Größe exportiert, während alle vier von 45 bis 60 Megapixeln (von einer Nikon D850, Canon EOS R5, Fujifilm GFX 50R und Sony a7R IV) ohne Meldung abstürzten. Stapel mit 12 und 20 Fotos bis zu 30 Megapixeln wurden exportiert, und ein Stapel mit 14 kleineren Fotos funktionierte beide Male. Stapel mit einem 42-Megapixel-Foto stürzten in 6 von 8 Versuchen ab. In einem separaten Stapeltest mit 20 großen RAW-Fotos erzeugten fünf Versuche keine Dateien (einer lief in einem sichtbaren Fenster auf einem M4 Mac mini mit macOS 27.2 und vier liefen im Verborgenen)."
+      "h": "7f613c04e2b1",
+      "t": "Agent-Native 0.2.2490 · Auf einem Mac mit 16 GB RAM exportierte LightCraft ein Sony-RAW-Foto mit 61 MP in voller Größe. Wir öffneten das JPEG erneut mit 9504 × 6336 Pixeln. Alle sieben Fotos eines gemischten Stapels ließen sich aus der ZIP-Datei in voller Größe öffnen.\n\nFrühere Tests der Web-App · Wir prüften den Katalogimport und RAW-Exporte in der Web-Edition 0.23.0. Alle fünf einzelnen RAW-Fotos bis zu 42 Megapixeln wurden in voller Größe exportiert, während alle vier von 45 bis 60 Megapixeln (von einer Nikon D850, Canon EOS R5, Fujifilm GFX 50R und Sony a7R IV) ohne Meldung abstürzten. Stapel mit 12 und 20 Fotos bis zu 30 Megapixeln wurden exportiert, und ein Stapel mit 14 kleineren Fotos funktionierte beide Male. Stapel mit einem 42-Megapixel-Foto stürzten in 6 von 8 Versuchen ab. In einem separaten Stapeltest mit 20 großen RAW-Fotos erzeugten fünf Versuche keine Dateien (einer lief in einem sichtbaren Fenster auf einem M4 Mac mini mit macOS 27.2 und vier liefen im Verborgenen).\n\n**Die Bearbeitung blieb erhalten, auch wenn das JPEG nicht erschien.** In einer separaten Prüfung mit einer einzigen Canon RAW-Datei in LightCraft web 0.23.0 blieb das Exportfenster ohne Fehlermeldung geöffnet. Als wir Chrome beendeten und wieder öffneten, stand die Belichtung immer noch auf +1."
     },
     "rev:lightcraft:method[3][0]": {
       "h": "ee21f6f4bf0b",
@@ -165,8 +165,8 @@
       "t": "Was du mitbringst"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "78c307cc3a3a",
-      "t": "Die unten stehenden Exportergebnisse gelten für die hier angebotene Webversion, in der **Dateien mit 45 bis 60 Megapixeln und Stapel mit 42 Megapixeln abstürzten**."
+      "h": "0d23a51b2cf0",
+      "t": "Agent-Native 0.2.2490 · **Auf einem Mac mit 16 GB RAM exportierte LightCraft ein Sony-RAW-Foto mit 61 MP in voller Größe.**"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,20 +177,20 @@
       "t": "Was dich erwartet"
     },
     "rev:lightcraft:compat.table.row[0].c[0]": {
-      "h": "b4e0d6264cd6",
-      "t": "Volle Größe bis zu 42 MP"
+      "h": "725fcc79c4f0",
+      "t": "61 MP · Volle Größe"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "787f34ef27d0",
-      "t": "Einzelne RAW-Fotos bis zu 42 Megapixeln wurden in voller Größe exportiert. **Fotos von 45 bis 60 Megapixeln ließen die App ohne Warnung abstürzen** und hinterließen keine exportierte Datei."
+      "h": "55efcceaa0ed",
+      "t": "Wir öffneten das JPEG erneut mit 9504 × 6336 Pixeln."
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
-      "h": "ee28f82fe6a1",
-      "t": "6 von 8 Stapel-Exporten mit einem 42-MP-Foto stürzten ab"
+      "h": "73dc739235b1",
+      "t": "7/7 · Volle Größe"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "5c01d286fc9a",
-      "t": "Kleinere RAW-Stapel (bis zu 30 Megapixel) wurden sauber exportiert. **Stapel mit einem Foto mit 42 Megapixeln oder mehr stürzten wiederholt ab und erzeugten keine Dateien.**"
+      "h": "021f017f18d7",
+      "t": "Alle sieben Fotos eines gemischten Stapels ließen sich aus der ZIP-Datei in voller Größe öffnen."
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "3e1bfa679d7c",
@@ -361,8 +361,8 @@
       "t": "Wann brauche ich LightCraft für Mac?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "ecbb3e7bbfdd",
-      "t": "**Nutze die Mac-App, um einen Lightroom-Katalog zu übernehmen.** Die Web-App konnte keinen Katalog importieren und keine Preset-Datei auswählen, und große RAW-Exporte stürzten wiederholt ab.\n\nDer Vergleich der Sonnenaufgänge nebeneinander zeigt die Mac-App. Die Meldung zur Bibliothekssicherung stammt aus der Web-App."
+      "h": "aefb9d4c9f5f",
+      "t": "**Nutze die Mac-App, um einen Lightroom Classic-Katalog zu importieren.**\n\nDer Vergleich der Sonnenaufgänge nebeneinander zeigt die Mac-App. Die Meldung zur Bibliothekssicherung stammt aus der Web-App."
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "ad5ba8b6faee",
@@ -481,8 +481,8 @@
       "t": "zum Organisieren einer großen Fotosammlung"
     },
     "orig:lightroom:perf.summary": {
-      "h": "63b2390185d8",
-      "t": "**Lightroom Classic sparte beim Exportieren am meisten Zeit.** Der Export der Fotoserie als JPEGs in voller Größe dauerte in Lightroom Classic etwa acht Sekunden, in darktable doppelt so lange und in RawTherapee über eine Minute.\n\nLightCraft brauchte selbst mit unserer Fehlerbehebung für den Exportabsturz etwa sechseinhalb Minuten. In der Version der Entwickler fehlt diese Fehlerbehebung.\n\nBeim Sortieren zeigten darktable und RawTherapee die Fotos fast sofort an, wobei RawTherapee nur den Ordner öffnete. LightCraft zeigte die erste vollständige Reihe von Vorschaubildern schneller als Lightroom Classic. darktable hellte den Stapel am schnellsten auf."
+      "h": "db6e2c4a72bd",
+      "t": "In unseren Tests **exportierte Lightroom Classic RAW-Fotos fast doppelt so schnell wie darktable.** RawTherapee brauchte länger, LightCraft etwa sechseinhalb Minuten.\n\nEinen neuen Ordner zu öffnen fühlt sich in darktable und RawTherapee fast augenblicklich an, und darktable hellt einen Stapel am schnellsten auf."
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -573,8 +573,8 @@
       "t": "Nicht getestet"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "02cd9cd55400",
-      "t": "LightCraft unterstützt die meisten Dateien von Canon, Nikon, Sony, Fujifilm und Panasonic. Komprimierte Olympus- und OM System-Dateien, Nikon High Efficiency-Dateien und manche unkomprimierten Nikon-Dateien öffnen sich nur als die eingebettete JPEG-Vorschau. In der Web-App funktionierten einzelne RAW-Exporte bis zu 42 Megapixeln, während die einzelnen Dateien mit 45 bis 60 Megapixeln, die wir probierten, und Stapel mit einem Foto mit 42 Megapixeln wiederholt abstürzten (Bearbeitungen überlebten das erneute Öffnen)."
+      "h": "7405a6cf770c",
+      "t": "LightCraft unterstützt die meisten Dateien von Canon, Nikon, Sony, Fujifilm und Panasonic. Komprimierte Olympus- und OM System-Dateien, Nikon High Efficiency-Dateien und manche unkomprimierten Nikon-Dateien öffnen sich nur als die eingebettete JPEG-Vorschau."
     },
     "rev:lightcraft:note:import-photos": {
       "h": "7f90a3031304",
@@ -601,8 +601,8 @@
       "t": "Auf einem Mac wandte LightCraft die Belichtungs- und Kontrastwerte beider von uns erstellten Presets an, eines XMP und eines .lrtemplate. Presets, die ein separates Adobe-Farbprofil benötigen, können anders aussehen oder keine sichtbare Wirkung haben."
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "7d77e010c5a8",
-      "t": "Beide Apps können JPEGs in der Größe ändern und ihre Qualität anpassen. Die Web-App von LightCraft exportierte einzelne RAW-Fotos bis zu 42 Megapixeln in voller Größe, stürzte aber bei den einzelnen Exporten mit 45 bis 60 Megapixeln, die wir probierten, und wiederholt bei Stapeln mit einem Foto mit 42 Megapixeln ab."
+      "h": "ebdc61180caa",
+      "t": "Beide Apps können JPEGs in der Größe ändern und ihre Qualität anpassen. Auf einem Mac mit 16 GB RAM exportierte LightCraft ein Sony-RAW-Foto mit 61 MP in voller Größe. Alle sieben Fotos eines gemischten Stapels ließen sich aus der ZIP-Datei in voller Größe öffnen."
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -833,12 +833,12 @@
       "t": "Canon RAW, dieselben Regler"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**In der Web-Edition können große RAW-Dateien beim Export die App zum Absturz bringen.** Alle fünf einzelnen Fotos bis zu 42 Megapixeln wurden in voller Größe exportiert. Alle vier Fotos von 45 bis 60 Megapixeln ließen die App abstürzen, aber die Bearbeitungen waren noch da, als wir sie erneut öffneten."
+      "h": "7cd73cc0c1b1",
+      "t": "**Auf einem Mac mit 16 GB RAM exportierte LightCraft ein Sony-RAW-Foto mit 61 MP in voller Größe.** Wir öffneten das JPEG erneut mit 9504 × 6336 Pixeln."
     },
     "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "Stapel von Fotos bis zu 30 Megapixeln funktionierten. Mit einem Foto mit 42 Megapixeln im Stapel stürzten sechs von acht Exporten ab."
+      "h": "021f017f18d7",
+      "t": "Alle sieben Fotos eines gemischten Stapels ließen sich aus der ZIP-Datei in voller Größe öffnen."
     },
     "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
       "h": "cedbb1899378",
@@ -853,8 +853,8 @@
       "t": "LightCraft mit seiner integrierten LC01347-Beispiel-Landschaft geöffnet. Das Ziehen des Belichtungsreglers von 0.00 auf +2.34 hellt das Bild auf und verschiebt das Histogramm nach rechts, dann setzt ein Doppelklick auf den Regler die Belichtung auf 0.00 zurück."
     },
     "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
-      "h": "94403a23cc6e",
-      "t": "**Die Bearbeitung blieb erhalten, auch wenn das JPEG nicht erschien.** In einer separaten Prüfung mit einer einzigen Canon RAW-Datei in LightCraft web 0.23.0 blieb das Exportfenster ohne Fehlermeldung geöffnet. Als wir Chrome beendeten und wieder öffneten, stand die Belichtung immer noch auf +1."
+      "h": "7099d11609f7",
+      "t": "Öffne vor dem Teilen eine exportierte JPEG-Datei und prüfe die Abmessungen und Farben."
     },
     "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",
