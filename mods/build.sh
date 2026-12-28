@@ -175,8 +175,10 @@ elif [[ "$app" == notecraft ]]; then
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "notecraft-ui-egui") | .version == "0.0.42" and .license == "MIT OR Apache-2.0"'
 fi
-if [[ "$app" == designcraft || "$app" == cadcraft || "$app" == lightcraft ]]; then
+if compgen -G "$mods/$app/*-file-window.patch" >/dev/null; then
   git apply "$mods/shared/001-file-window.patch"
+  rustc --edition=2024 --test crates/ui-egui/src/file_window.rs -o "$work/test-picker"
+  "$work/test-picker"
 fi
 for patch in "$mods/$app/"*.patch; do
   IFS= read -r first < "$patch" || exit 1
@@ -304,7 +306,10 @@ EOF
     sed 's/ | Jpan,Latn | / | Jpan,Hans,Latn | /' > "$out/fonts/manifest.txt"
   grep -Fq ' | Jpan,Hans,Latn | ' "$out/fonts/manifest.txt"
 fi
-if test -f ATTRIBUTION.md; then
+if [[ "$app" == designcraft ]]; then
+  cp NOTICE LICENSE-* ASSETS.md "$out/"
+  cp ASSETS.md "$out/ATTRIBUTION.md"
+elif test -f ATTRIBUTION.md; then
   cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
 else
   cp NOTICE LICENSE-* assets/ATTRIBUTION.md "$out/"
@@ -321,7 +326,7 @@ if [[ -n "${CRAFT_I18N_DIR:-}" ]]; then
   mkdir -p "$out/i18n-notices"
   cp "$CRAFT_I18N_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/i18n-notices/"
 fi
-if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == pdfcraft || "$app" == lightcraft ]]; then
+if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == pdfcraft || "$app" == lightcraft || "$app" == designcraft || "$app" == cadcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
   done

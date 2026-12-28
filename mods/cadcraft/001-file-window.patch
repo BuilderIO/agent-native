@@ -1,5 +1,5 @@
 diff --git a/apps/cadcraft-web/src/main.rs b/apps/cadcraft-web/src/main.rs
-index 14e5328..76f534f 100644
+index 14e5328..5693d76 100644
 --- a/apps/cadcraft-web/src/main.rs
 +++ b/apps/cadcraft-web/src/main.rs
 @@ -10,6 +10,12 @@
@@ -19,11 +19,11 @@ index 14e5328..76f534f 100644
          /// document title when it changed (so the tab and an embedding page name the open
          /// drawing), and reports unsaved changes to that page.
          fn logic(&mut self, ctx: &egui::Context, _frame: &mut eframe::Frame) {
-+        if let Some(finish) = self.0.services.file_window.finish()
-+            && let Err(error) = finish(&mut self.0)
-+        {
-+            self.0.set_status(error);
-+        }
++            if let Some(finish) = self.0.services.file_window.finish()
++                && let Err(error) = finish(&mut self.0)
++            {
++                self.0.set_status(error);
++            }
              // Background reads are consume-based and run on hidden ticks too. Dropped files are
              // input and are read from `ui` only.
              self.1.drain(&mut self.0);
@@ -31,7 +31,7 @@ index 14e5328..76f534f 100644
                  self.1.take_dropped(ui.ctx());
              }
              self.0.ui(ui);
-+        crate::browser_picker::show(&mut self.0.services.file_window, ui.ctx());
++            crate::browser_picker::show(&mut self.0.services.file_window, ui.ctx());
          }
      }
  
@@ -77,7 +77,7 @@ index 71c577b..3949001 100644
      let start = usize_param(p, "startRow");
      let r = edit(s, p, id, |t| {
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index a165fb3..056aba8 100644
+index a165fb3..e0ad59b 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
 @@ -17,6 +17,9 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
@@ -99,6 +99,19 @@ index a165fb3..056aba8 100644
      pub pick_open: Option<Box<dyn Fn() -> Option<String>>>,
      pub pick_save: Option<Box<dyn Fn(&str) -> Option<String>>>,
      /// Where set, the file dialogs are shown with this instead of calling `pick_open` /
+@@ -622,7 +627,11 @@ impl CadApp {
+         // The bars as the interface shows them now (a `ui.set` may have just changed one), and any
+         // MENUBAR or TOOLBAR request applied at once.
+         self.sync_bars();
+-        let r = self.session.execute(id, &params).map_err(|e| e.to_string());
++        let r = self.session.execute(id, &params).map_err(|e| match e {
++            #[cfg(target_arch = "wasm32")]
++            cadcraft_engine::EngineError::BadParams { msg, .. } if matches!(id, "datalink" | "script" | "appload" | "compare") => msg,
++            other => other.to_string(),
++        });
+         self.sync_bars();
+         if let Ok(v) = &r
+             && let Some(m) = v.get("message").and_then(Value::as_str)
 diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
 index 2176fdd..b37ed6f 100644
 --- a/crates/ui-egui/src/menus.rs

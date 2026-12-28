@@ -48,22 +48,26 @@ index 8680629..62635e8 100644
          let title = self.app.page_title(self.files.is_dirty() || self.flushing.get());
          if title != self.title
 diff --git a/crates/engine/src/cmd/keywords.rs b/crates/engine/src/cmd/keywords.rs
-index a36dd2b..fbaa7da 100644
+index a36dd2b..32bd7e7 100644
 --- a/crates/engine/src/cmd/keywords.rs
 +++ b/crates/engine/src/cmd/keywords.rs
 @@ -154,10 +154,16 @@ const CAPTURE_ONE_REFUSES: [char; 4] = [';', ',', '<', '>'];
  
  /// A keyword list file's text: at most `MAX_LIST_BYTES`, UTF-8 (with or without a byte-order mark).
  fn read_list(path: &str) -> Result<String> {
+-    use std::io::Read;
+-    let file = std::fs::File::open(path).map_err(|e| bad("keyword.import", format!("{path}: {e}")))?;
+-    let mut bytes = Vec::new();
+-    file.take(MAX_LIST_BYTES + 1).read_to_end(&mut bytes).map_err(|e| bad("keyword.import", format!("{path}: {e}")))?;
 +    #[cfg(target_arch = "wasm32")]
 +    let bytes = crate::read_file::read_regular(path, MAX_LIST_BYTES).map_err(|e| bad("keyword.import", e.to_string()))?;
 +    #[cfg(not(target_arch = "wasm32"))]
 +    let bytes = {
-     use std::io::Read;
-     let file = std::fs::File::open(path).map_err(|e| bad("keyword.import", format!("{path}: {e}")))?;
-     let mut bytes = Vec::new();
-     file.take(MAX_LIST_BYTES + 1).read_to_end(&mut bytes).map_err(|e| bad("keyword.import", format!("{path}: {e}")))?;
-+    bytes
++        use std::io::Read;
++        let file = std::fs::File::open(path).map_err(|e| bad("keyword.import", format!("{path}: {e}")))?;
++        let mut bytes = Vec::new();
++        file.take(MAX_LIST_BYTES + 1).read_to_end(&mut bytes).map_err(|e| bad("keyword.import", format!("{path}: {e}")))?;
++        bytes
 +    };
      if bytes.len() as u64 > MAX_LIST_BYTES {
          return Err(bad("keyword.import", format!("{path}: larger than {} MB, not a keyword list", MAX_LIST_BYTES >> 20)));
@@ -86,26 +90,34 @@ index 0b9bf8c..1ff7cbd 100644
          _ => e.to_string(),
      })
 diff --git a/crates/engine/src/cmd/print.rs b/crates/engine/src/cmd/print.rs
-index 2d9615c..758a4ea 100644
+index 2d9615c..18d84c3 100644
 --- a/crates/engine/src/cmd/print.rs
 +++ b/crates/engine/src/cmd/print.rs
-@@ -498,6 +498,8 @@ fn template_import(s: &mut Session, p: &Value) -> Result<Value> {
+@@ -498,12 +498,18 @@ fn template_import(s: &mut Session, p: &Value) -> Result<Value> {
      const ID: &str = "print.template.import";
      let path = std::path::Path::new(template_path(p, ID)?);
      let folder = folder_param(s, p, ID)?.flatten();
+-    let meta = std::fs::metadata(path).map_err(|e| bad(ID, format!("{}: {e}", path.display())))?;
+-    if !meta.is_file() {
+-        return Err(bad(ID, format!("{}: not a file", path.display())));
+-    }
+-    if meta.len() > MAX_FILE {
+-        return Err(bad(ID, format!("{}: {} bytes is too large for a print template (at most {} KB)", path.display(), meta.len(), MAX_FILE / 1024)));
 +    #[cfg(not(target_arch = "wasm32"))]
 +    {
-     let meta = std::fs::metadata(path).map_err(|e| bad(ID, format!("{}: {e}", path.display())))?;
-     if !meta.is_file() {
-         return Err(bad(ID, format!("{}: not a file", path.display())));
-@@ -505,6 +507,7 @@ fn template_import(s: &mut Session, p: &Value) -> Result<Value> {
-     if meta.len() > MAX_FILE {
-         return Err(bad(ID, format!("{}: {} bytes is too large for a print template (at most {} KB)", path.display(), meta.len(), MAX_FILE / 1024)));
++        let meta = std::fs::metadata(path).map_err(|e| bad(ID, format!("{}: {e}", path.display())))?;
++        if !meta.is_file() {
++            return Err(bad(ID, format!("{}: not a file", path.display())));
++        }
++        if meta.len() > MAX_FILE {
++            return Err(bad(
++                ID,
++                format!("{}: {} bytes is too large for a print template (at most {} KB)", path.display(), meta.len(), MAX_FILE / 1024),
++            ));
++        }
      }
-+    }
      let bytes = crate::read_file::read_regular(path, MAX_FILE).map_err(|e| bad(ID, format!("{}: {e}", path.display())))?;
      let mut t = PrintTemplate::from_file(&bytes).map_err(|e| bad(ID, format!("{}: {e}", path.display())))?;
-     if s.print_templates.len() >= MAX_TEMPLATES {
 diff --git a/crates/engine/src/lib.rs b/crates/engine/src/lib.rs
 index 4d155a0..c35d544 100644
 --- a/crates/engine/src/lib.rs
@@ -120,10 +132,10 @@ index 4d155a0..c35d544 100644
  pub mod rename;
  pub mod segment;
 diff --git a/crates/engine/src/read_file.rs b/crates/engine/src/read_file.rs
-index 0259ead..872691d 100644
+index 0259ead..9f500d5 100644
 --- a/crates/engine/src/read_file.rs
 +++ b/crates/engine/src/read_file.rs
-@@ -48,8 +48,32 @@ pub(crate) fn open_for_read(path: impl AsRef<Path>) -> io::Result<std::fs::File>
+@@ -48,8 +48,36 @@ pub(crate) fn open_for_read(path: impl AsRef<Path>) -> io::Result<std::fs::File>
      options.open(path)
  }
  
@@ -146,10 +158,14 @@ index 0259ead..872691d 100644
 +    #[cfg(target_arch = "wasm32")]
 +    if let Some(result) = IMPORT.with_borrow(|picked| {
 +        let (name, bytes) = picked.as_ref()?;
-+        if path.as_ref() != Path::new(name) { return None; }
++        if path.as_ref() != Path::new(name) {
++            return None;
++        }
 +        Some(if bytes.len() as u64 > max {
 +            Err(io::Error::new(io::ErrorKind::InvalidData, "The selected file is too large."))
-+        } else { Ok(bytes.clone()) })
++        } else {
++            Ok(bytes.clone())
++        })
 +    }) {
 +        return result;
 +    }
@@ -157,27 +173,32 @@ index 0259ead..872691d 100644
  }
  
 diff --git a/crates/engine/src/slide_template.rs b/crates/engine/src/slide_template.rs
-index 0ff0c09..8de041a 100644
+index 0ff0c09..8a10303 100644
 --- a/crates/engine/src/slide_template.rs
 +++ b/crates/engine/src/slide_template.rs
-@@ -404,6 +404,8 @@ fn read_user(file: &str, path: &Path) -> Result<Template, String> {
+@@ -404,12 +404,15 @@ fn read_user(file: &str, path: &Path) -> Result<Template, String> {
  /// Read a template file the user picked (import): size-capped, then [`parse`]d. Its name is the
  /// document's, else the file's.
  pub fn read_file(path: &Path) -> Result<Parsed, String> {
+-    let meta = std::fs::metadata(path).map_err(|e| format!("{}: {e}", path.display()))?;
+-    if !meta.is_file() {
+-        return Err(format!("{}: not a file", path.display()));
+-    }
+-    if meta.len() > MAX_FILE {
+-        return Err(format!("{}: {} bytes is too large for a slideshow template (at most {} KB)", path.display(), meta.len(), MAX_FILE / 1024));
 +    #[cfg(not(target_arch = "wasm32"))]
 +    {
-     let meta = std::fs::metadata(path).map_err(|e| format!("{}: {e}", path.display()))?;
-     if !meta.is_file() {
-         return Err(format!("{}: not a file", path.display()));
-@@ -411,6 +413,7 @@ pub fn read_file(path: &Path) -> Result<Parsed, String> {
-     if meta.len() > MAX_FILE {
-         return Err(format!("{}: {} bytes is too large for a slideshow template (at most {} KB)", path.display(), meta.len(), MAX_FILE / 1024));
++        let meta = std::fs::metadata(path).map_err(|e| format!("{}: {e}", path.display()))?;
++        if !meta.is_file() {
++            return Err(format!("{}: not a file", path.display()));
++        }
++        if meta.len() > MAX_FILE {
++            return Err(format!("{}: {} bytes is too large for a slideshow template (at most {} KB)", path.display(), meta.len(), MAX_FILE / 1024));
++        }
      }
-+    }
      let bytes = crate::read_file::read_regular(path, MAX_FILE).map_err(|e| format!("{}: {e}", path.display()))?;
      let mut p = parse(&bytes).map_err(|e| format!("{}: {e}", path.display()))?;
-     if p.name.is_none() {
-@@ -603,6 +606,18 @@ impl Session {
+@@ -603,6 +606,19 @@ impl Session {
      /// " (3)"…; returns the template and whether it was renamed.
      pub fn import_slide_template(&mut self, path: &Path) -> Result<(Arc<Template>, bool), String> {
          let p = read_file(path)?;
@@ -188,7 +209,8 @@ index 0ff0c09..8de041a 100644
 +            if listing.templates.len() >= MAX_TEMPLATES || listing.by_name(&name).is_some() {
 +                return Err("Choose a different template name or remove an existing template.".into());
 +            }
-+            let template = Arc::new(Template { id: format!("{USER}{name}"), name, description: p.description, builtin: false, path: None, look: p.look });
++            let template =
++                Arc::new(Template { id: format!("{USER}{name}"), name, description: p.description, builtin: false, path: None, look: p.look });
 +            listing.templates.push(template.clone());
 +            self.slide_templates_cache = Some((stamp(None), Arc::new(listing)));
 +            return Ok((template, false));
@@ -196,16 +218,46 @@ index 0ff0c09..8de041a 100644
          let dir = self.templates_dir()?;
          let base = p.name.clone().ok_or_else(|| format!("{}: the template has no name, nor a file name to take one from", path.display()))?;
          let mut name = base.clone();
+diff --git a/crates/ui-egui/src/dialogs.rs b/crates/ui-egui/src/dialogs.rs
+index ca259f3..ab2fa0f 100644
+--- a/crates/ui-egui/src/dialogs.rs
++++ b/crates/ui-egui/src/dialogs.rs
+@@ -1007,6 +1007,7 @@ fn fixed_ok_label(app: &LightcraftApp, dlg: &Dialog, informational: bool) -> &'s
+         Dialog::LightroomResult { first: Some(_), .. } => "Show in Library",
+         Dialog::ContactSheet { .. } => "Choose PDF…",
+         Dialog::SlideshowExport { .. } => "Export…",
++        Dialog::Print if cfg!(target_arch = "wasm32") => "Done",
+         Dialog::Print => "Print to PDF…",
+         Dialog::Merge { .. } => "Merge",
+         Dialog::DenoiseModel { info, .. } if !informational && info["download"].is_string() => "Accept & Download",
+diff --git a/crates/ui-egui/src/dialogs/confirm.rs b/crates/ui-egui/src/dialogs/confirm.rs
+index 693b715..14fb81a 100644
+--- a/crates/ui-egui/src/dialogs/confirm.rs
++++ b/crates/ui-egui/src/dialogs/confirm.rs
+@@ -225,6 +225,7 @@ pub fn confirm_dialog(app: &mut LightcraftApp, dlg: &Dialog) -> Result<serde_jso
+         ),
+         Dialog::ContactSheet { options } => app.run("app.contactSheet", json!(options)),
+         Dialog::SlideshowExport { settings } => app.run("app.slideshowExport", json!(settings)),
++        Dialog::Print if cfg!(target_arch = "wasm32") => Ok(serde_json::Value::Null),
+         Dialog::Print => app.run("app.print", json!({})),
+         Dialog::CopySettings { groups } => app.run("develop.copy", json!({"groups": groups})),
+         Dialog::PasteSettings { groups } => app.run("develop.paste", json!({"groups": groups})),
 diff --git a/crates/ui-egui/src/dialogs/print_view.rs b/crates/ui-egui/src/dialogs/print_view.rs
-index 2ff4454..8565126 100644
+index 2ff4454..c38cf28 100644
 --- a/crates/ui-egui/src/dialogs/print_view.rs
 +++ b/crates/ui-egui/src/dialogs/print_view.rs
-@@ -355,13 +355,26 @@ fn templates_section(app: &mut LightcraftApp, ui: &mut Ui, t: &Tokens, pu: &mut
+@@ -355,11 +355,26 @@ fn templates_section(app: &mut LightcraftApp, ui: &mut Ui, t: &Tokens, pu: &mut
              }
              run(app, &ctx, "print.template.save", params);
          }
 -        if app.services.pick_print_templates.is_some() && text_button(ui, "printTemplateImport", "Import…", false).clicked() {
-+        if (cfg!(target_arch = "wasm32") || app.services.pick_print_templates.is_some()) && text_button(ui, "printTemplateImport", "Import…", false).clicked() {
+-            let paths = app.services.pick_print_templates.as_mut().map(|pick| pick()).unwrap_or_default();
+-            for path in paths {
+-                if let Some(r) = run(app, &ctx, "print.template.import", json!({"path": path, "folder": folder})) {
+-                    app.toast(&ctx, crate::i18n::tr_format!("Imported {name}", name = r["name"].as_str().unwrap_or_default()));
++        if (cfg!(target_arch = "wasm32") || app.services.pick_print_templates.is_some())
++            && text_button(ui, "printTemplateImport", "Import…", false).clicked()
++        {
 +            #[cfg(target_arch = "wasm32")]
 +            {
 +                let ctx = ctx.clone();
@@ -218,68 +270,87 @@ index 2ff4454..8565126 100644
 +            }
 +            #[cfg(not(target_arch = "wasm32"))]
 +            {
-             let paths = app.services.pick_print_templates.as_mut().map(|pick| pick()).unwrap_or_default();
-             for path in paths {
-                 if let Some(r) = run(app, &ctx, "print.template.import", json!({"path": path, "folder": folder})) {
-                     app.toast(&ctx, crate::i18n::tr_format!("Imported {name}", name = r["name"].as_str().unwrap_or_default()));
++                let paths = app.services.pick_print_templates.as_mut().map(|pick| pick()).unwrap_or_default();
++                for path in paths {
++                    if let Some(r) = run(app, &ctx, "print.template.import", json!({"path": path, "folder": folder})) {
++                        app.toast(&ctx, crate::i18n::tr_format!("Imported {name}", name = r["name"].as_str().unwrap_or_default()));
++                    }
                  }
              }
-+            }
          }
-     });
-     let folders: Vec<Option<String>> = std::iter::once(None).chain(app.session.print_template_folders.iter().cloned().map(Some)).collect();
 diff --git a/crates/ui-egui/src/dialogs/settings/slide_templates.rs b/crates/ui-egui/src/dialogs/settings/slide_templates.rs
-index 4915084..5db16cf 100644
+index 4915084..826a5a4 100644
 --- a/crates/ui-egui/src/dialogs/settings/slide_templates.rs
 +++ b/crates/ui-egui/src/dialogs/settings/slide_templates.rs
-@@ -299,14 +299,27 @@ pub fn section(app: &mut LightcraftApp, ui: &mut egui::Ui, t: &Tokens) {
+@@ -299,17 +299,33 @@ pub fn section(app: &mut LightcraftApp, ui: &mut egui::Ui, t: &Tokens) {
              }
          }
          ui.data_mut(|d| d.insert_temp(mem, name));
 -        if app.services.pick_slideshow_templates.is_some() && crate::widgets::text_button(ui, "slideshowTemplateImport", "Import…", false).clicked()
-+        if (cfg!(target_arch = "wasm32") || app.services.pick_slideshow_templates.is_some()) && crate::widgets::text_button(ui, "slideshowTemplateImport", "Import…", false).clicked()
++        if (cfg!(target_arch = "wasm32") || app.services.pick_slideshow_templates.is_some())
++            && crate::widgets::text_button(ui, "slideshowTemplateImport", "Import…", false).clicked()
          {
+-            let paths = app.services.pick_slideshow_templates.as_mut().map(|pick| pick()).unwrap_or_default();
+-            for path in paths {
+-                act(app, &ctx, "slideshow.templates.import", json!({"path": path}), |r| {
+-                    crate::i18n::tr_format!("Imported {name}", name = r["name"].as_str().unwrap_or_default())
 +            #[cfg(target_arch = "wasm32")]
 +            {
 +                let ctx = ctx.clone();
-+                
++
 +                crate::pick::ask_import(app, &["json"], move |app, name| {
 +                    let result = app.run("slideshow.templates.import", json!({"path": name}))?;
 +                    app.toast(&ctx, crate::i18n::tr_format!("Imported {name}", name = result["name"].as_str().unwrap_or_default()));
 +                    Ok(())
-+                });
-+            }
-+            #[cfg(not(target_arch = "wasm32"))]
-+            {
-             let paths = app.services.pick_slideshow_templates.as_mut().map(|pick| pick()).unwrap_or_default();
-             for path in paths {
-                 act(app, &ctx, "slideshow.templates.import", json!({"path": path}), |r| {
-                     crate::i18n::tr_format!("Imported {name}", name = r["name"].as_str().unwrap_or_default())
                  });
              }
++            #[cfg(not(target_arch = "wasm32"))]
++            {
++                let paths = app.services.pick_slideshow_templates.as_mut().map(|pick| pick()).unwrap_or_default();
++                for path in paths {
++                    act(app, &ctx, "slideshow.templates.import", json!({"path": path}), |r| {
++                        crate::i18n::tr_format!("Imported {name}", name = r["name"].as_str().unwrap_or_default())
++                    });
++                }
 +            }
          }
      });
-     if app.session.slide_templates_dir.is_none() {
+-    if app.session.slide_templates_dir.is_none() {
++    if cfg!(target_arch = "wasm32") {
++        hint(ui, t, "Imported templates are available until you close this window.");
++    } else if app.session.slide_templates_dir.is_none() {
+         hint(ui, t, "Your own templates need a settings folder, which this build doesn't have; the built-in ones work.");
+     } else {
+         hint(
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index cc31c00..047763b 100644
+index cc31c00..c17bff5 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -16,6 +16,9 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
+@@ -15,6 +15,9 @@ pub const UPDATE_APP: craft_update::app::App = craft_update::app::App {
+     ..craft_update::suite::LIGHTCRAFT
  };
  
- #[cfg(not(target_arch = "wasm32"))]
 +#[cfg(any(target_arch = "wasm32", test))]
 +pub mod file_window;
 +
+ #[cfg(not(target_arch = "wasm32"))]
  pub mod agents;
  pub mod brush_live;
- pub mod canvas_keys;
 diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
-index 9795c4f..3978b8d 100644
+index 9795c4f..9b14ffa 100644
 --- a/crates/ui-egui/src/menus.rs
 +++ b/crates/ui-egui/src/menus.rs
-@@ -43,7 +43,7 @@ pub fn ui_enabled(app: &LightcraftApp, id: &str) -> bool {
+@@ -31,7 +31,8 @@ pub fn ui_enabled(app: &LightcraftApp, id: &str) -> bool {
+     match id {
+         "library.selectOnlyActive" => app.session.active().is_some(),
+         "view.thumbSizeUp" | "view.thumbSizeDown" => thumb_size_view(app),
+-        "dialog.contactSheet" | "app.contactSheet" | "dialog.print" | "app.print" => {
++        "dialog.print" => app.session.active().is_some() && app.export.is_none(),
++        "dialog.contactSheet" | "app.contactSheet" | "app.print" => {
+             !cfg!(target_arch = "wasm32") && app.session.active().is_some() && app.export.is_none()
+         }
+         "dialog.slideshowExport" | "app.slideshowExport" => {
+@@ -43,7 +44,7 @@ pub fn ui_enabled(app: &LightcraftApp, id: &str) -> bool {
          "app.export" | "dialog.export" | "dialog.createPreset" | "dialog.rename" | "dialog.captureTime" | "dialog.copySettings" => {
              app.session.active().is_some()
          }
@@ -315,48 +386,66 @@ index e5310e7..a301caa 100644
          if item(ui, "load", can_load, crate::i18n::tr("Load Tracklog…")).clicked() {
              run(app, ui, "map.loadTrackLog", json!({}));
 diff --git a/crates/ui-egui/src/panels/mask_effects.rs b/crates/ui-egui/src/panels/mask_effects.rs
-index 1fe8261..d9dd08b 100644
+index 1fe8261..d70c66c 100644
 --- a/crates/ui-egui/src/panels/mask_effects.rs
 +++ b/crates/ui-egui/src/panels/mask_effects.rs
-@@ -383,7 +383,7 @@ fn menu(app: &mut LightcraftApp, ui: &mut egui::Ui, mask: &Mask, current: Option
+@@ -383,7 +383,9 @@ fn menu(app: &mut LightcraftApp, ui: &mut egui::Ui, mask: &Mask, current: Option
          open_manage(app);
          close = true;
      }
 -    if action(ui, "maskEffectMenu:import", "Import Presets…", app.services.pick_preset_files.is_some(), true).clicked {
-+    if action(ui, "maskEffectMenu:import", "Import Presets…", (cfg!(target_arch = "wasm32") || app.services.pick_preset_files.is_some()), true).clicked {
++    if action(ui, "maskEffectMenu:import", "Import Presets…", (cfg!(target_arch = "wasm32") || app.services.pick_preset_files.is_some()), true)
++        .clicked
++    {
          let _ = app.run("file.importPresets", json!({}));
          close = true;
      }
 diff --git a/crates/ui-egui/src/pick.rs b/crates/ui-egui/src/pick.rs
-index a0b82e5..3c5026c 100644
+index a0b82e5..04940fd 100644
 --- a/crates/ui-egui/src/pick.rs
 +++ b/crates/ui-egui/src/pick.rs
-@@ -101,6 +101,18 @@ pub fn ask(
+@@ -101,6 +101,31 @@ pub fn ask(
      request: PickRequest,
      now: impl FnOnce(&mut Services) -> Option<Vec<String>>,
  ) -> Picked {
 +    #[cfg(target_arch = "wasm32")]
-+    if matches!(command, "file.importPresets" | "file.importCurvePresets" | "file.importKeywords" | "photo.tagFromTracklog" | "map.loadTrackLog")
++    if command == "photo.tagFromTracklog" {
++        // The time-zone prompt runs on a later frame, after the temporary import has expired.
++        let mut params = params.clone();
++        let library = app.session.library_generation();
++        app.services.file_window.ask(&["gpx"], 50 << 20, move |app, name, bytes| {
++            if app.session.library_generation() != library {
++                return Err("Return to the original library and choose the file again.".into());
++            }
++            params["path"] = json!(name);
++            params["gpx"] = Value::String(String::from_utf8(bytes).map_err(|_| "Choose a UTF-8 GPX file.")?);
++            app.run("photo.tagFromTracklog", params).map(|_| ())
++        });
++        return Picked::Later;
++    }
++    #[cfg(target_arch = "wasm32")]
++    if matches!(command, "file.importPresets" | "file.importCurvePresets" | "file.importKeywords" | "map.loadTrackLog")
 +        && let Some((_, extensions)) = request.filter.as_ref()
 +    {
 +        let command = command.to_owned();
 +        let params = params.clone();
 +        let kind = request.kind;
-+        ask_import(app, extensions, move |app, name| {
-+            app.run(&command, with_answer(&params, key, kind, &[name])).map(|_| ())
-+        });
++        ask_import(app, extensions, move |app, name| app.run(&command, with_answer(&params, key, kind, &[name])).map(|_| ()));
 +        return Picked::Later;
 +    }
      if app.pending_picks.iter().any(|p| p.command == command) {
          return Picked::Later;
      }
-@@ -121,6 +133,18 @@ pub fn ask(
+@@ -121,6 +146,21 @@ pub fn ask(
      }
  }
  
 +#[cfg(target_arch = "wasm32")]
-+pub fn ask_import(app: &mut LightcraftApp, extensions: &'static [&'static str],
-+    apply: impl FnOnce(&mut LightcraftApp, String) -> Result<(), String> + 'static) {
++pub fn ask_import(
++    app: &mut LightcraftApp,
++    extensions: &'static [&'static str],
++    apply: impl FnOnce(&mut LightcraftApp, String) -> Result<(), String> + 'static,
++) {
 +    let library = app.session.library_generation();
 +    app.services.file_window.ask(extensions, 64 << 20, move |app, name, bytes| {
 +        if app.session.library_generation() != library {

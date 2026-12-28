@@ -1,9 +1,9 @@
 diff --git a/crates/ui-egui/src/browser_picker.rs b/crates/ui-egui/src/browser_picker.rs
 new file mode 100644
-index 0000000..529ba56
+index 0000000..6236222
 --- /dev/null
 +++ b/crates/ui-egui/src/browser_picker.rs
-@@ -0,0 +1,54 @@
+@@ -0,0 +1,60 @@
 +use crate::picker_ui::file_window::{FileWindow, Request};
 +use wasm_bindgen::{JsCast, closure::Closure};
 +use wasm_bindgen_futures::{JsFuture, spawn_local};
@@ -23,7 +23,11 @@ index 0000000..529ba56
 +        return;
 +    };
 +    input.set_type("file");
-+    input.set_accept(&format!(".{}", request.extensions.join(",.")));
++    if !request.extensions.is_empty() {
++        input.set_accept(&format!(".{}", request.extensions.join(",.")));
++    }
++    let failure = send.clone();
++    let repaint = ctx.clone();
 +    let ctx = ctx.clone();
 +    let done = Closure::once_into_js(move |event: web_sys::Event| {
 +        let file = event
@@ -45,6 +49,8 @@ index 0000000..529ba56
 +        .add_event_listener_with_callback("cancel", done.unchecked_ref())
 +        .is_err()
 +    {
++        let _ = failure.send(Err("Could not open the file window.".into()));
++        repaint.request_repaint();
 +        return;
 +    }
 +    input.click();
@@ -60,10 +66,10 @@ index 0000000..529ba56
 +}
 diff --git a/crates/ui-egui/src/file_window.rs b/crates/ui-egui/src/file_window.rs
 new file mode 100644
-index 0000000..8af007e
+index 0000000..2119639
 --- /dev/null
 +++ b/crates/ui-egui/src/file_window.rs
-@@ -0,0 +1,128 @@
+@@ -0,0 +1,142 @@
 +#[cfg(test)]
 +mod tests {
 +    use super::*;
@@ -83,6 +89,18 @@ index 0000000..8af007e
 +            assert!(!called);
 +            assert!(window.finish().is_none());
 +        }
++    }
++
++    #[test]
++    fn unrestricted_picks_still_enforce_size() {
++        let request = Request {
++            extensions: &[],
++            limit: 4,
++        };
++        assert!(request.check("README", 4).is_ok());
++        assert!(request.check("photo.xyz", 4).is_ok());
++        assert!(request.check("README", 5).is_err());
++        assert!(request.check("README", 0).is_err());
 +    }
 +
 +    #[test]
@@ -117,11 +135,13 @@ index 0000000..8af007e
 +
 +impl Request {
 +    pub fn check(&self, name: &str, size: usize) -> Result<(), String> {
-+        if !name.rsplit_once('.').is_some_and(|(_, ext)| {
-+            self.extensions
-+                .iter()
-+                .any(|allowed| ext.eq_ignore_ascii_case(allowed))
-+        }) {
++        if !self.extensions.is_empty()
++            && !name.rsplit_once('.').is_some_and(|(_, ext)| {
++                self.extensions
++                    .iter()
++                    .any(|allowed| ext.eq_ignore_ascii_case(allowed))
++            })
++        {
 +            return Err(format!(
 +                "Choose a file ending in .{}.",
 +                self.extensions.join(", .")
