@@ -457,8 +457,8 @@
       "t": "Zen 会在侧边栏中保留文件夹。"
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen 需要安装 Archive idle tabs 模组才能实现此功能。"
+      "h": "7134430c1a4e",
+      "t": "Zen 会一直保持旧标签页打开，直到你手动关闭。"
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

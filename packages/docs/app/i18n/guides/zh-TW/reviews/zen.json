@@ -457,8 +457,8 @@
       "t": "Zen 會在側邊欄保留資料夾。"
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen 需要 Archive idle tabs 模組才能使用這項功能。"
+      "h": "7134430c1a4e",
+      "t": "Zen 會讓舊分頁保持開啟，直到你手動關閉。"
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

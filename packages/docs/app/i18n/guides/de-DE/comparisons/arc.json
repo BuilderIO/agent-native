@@ -217,12 +217,8 @@
       "t": "Räumt Zen alte Tabs wie Arc auf?"
     },
     "alt:arc:app:zen.rev.qa[0].a": {
-      "h": "5379bb348973",
-      "t": "**Nicht von selbst.** Angeheftete und offene Tabs bleiben getrennt, aber die offenen bleiben, bis Sie sie schließen. Unser Archive-idle-tabs-Mod durchsucht ungenutzte Tabs und legt sie ab, sobald Sie zustimmen."
-    },
-    "alt:arc:app:zen.rev.qa[0].sources[0]": {
-      "h": "8d7cdb40a9ed",
-      "t": "Archive idle tabs"
+      "h": "1ee2be3e97ae",
+      "t": "**Nicht von selbst.** Angeheftete und offene Tabs bleiben getrennt, aber die offenen bleiben, bis Sie sie schließen."
     },
     "alt:arc:app:zen.rev.qa[1].q": {
       "h": "c5ff586d1913",
@@ -513,8 +509,8 @@
       "t": "Zen: Verwendet Firefox-Add-ons."
     },
     "cmp:arc:row:old-tabs-cleared-away.note": {
-      "h": "744c8f5e2c02",
-      "t": "Zen: Inaktive Tabs archivieren. Wir haben in den Brave-Einstellungen nach „archive“, „close“ und „inactive“ gesucht und keine Option gefunden, die alte Tabs automatisch schließt oder archiviert. Memory Saver gibt den Speicher eines Tabs frei, lässt den Tab aber geöffnet."
+      "h": "caaabd75b708",
+      "t": "Zen lässt alte Tabs geöffnet, bis Sie sie schließen. Wir haben in den Brave-Einstellungen nach „archive“, „close“ und „inactive“ gesucht und keine Option gefunden, die alte Tabs automatisch schließt oder archiviert. Memory Saver gibt den Speicher eines Tabs frei, lässt den Tab aber geöffnet."
     },
     "cmp:arc:row:pinned-tabs-that-stay-put.note": {
       "h": "b2fd40a25209",

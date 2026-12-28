@@ -457,8 +457,8 @@
       "t": "Zen conserve les dossiers dans la barre latérale."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen a besoin du mod Archive idle tabs pour cela."
+      "h": "7134430c1a4e",
+      "t": "Zen garde les anciens onglets ouverts jusqu’à ce que vous les fermiez."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

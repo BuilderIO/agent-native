@@ -457,8 +457,8 @@
       "t": "Zen behält Ordner in der Seitenleiste."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Dafür benötigt Zen den Mod „Archive idle tabs“."
+      "h": "7134430c1a4e",
+      "t": "Zen lässt alte Tabs geöffnet, bis Sie sie schließen."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

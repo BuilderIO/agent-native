@@ -457,8 +457,8 @@
       "t": "Zen은 사이드바에 폴더를 보관해요."
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "Zen에서 이 기능을 사용하려면 Archive idle tabs 모드가 필요해요."
+      "h": "7134430c1a4e",
+      "t": "Zen은 오래된 탭을 직접 닫을 때까지 열어 둡니다."
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",

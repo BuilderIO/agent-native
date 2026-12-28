@@ -457,8 +457,8 @@
       "t": "Zen साइडबार में फ़ोल्डर रखता है।"
     },
     "rev:zen:note:old-tabs-cleared-away": {
-      "h": "aaac4dfabb6d",
-      "t": "इसके लिए Zen में Archive idle tabs मॉड की ज़रूरत है।"
+      "h": "7134430c1a4e",
+      "t": "Zen पुराने टैब तब तक खुले रखता है जब तक आप उन्हें बंद न करें।"
     },
     "rev:zen:note:peek-at-a-link-without-leaving-the-page": {
       "h": "df0584cf738a",
