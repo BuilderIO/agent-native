@@ -876,6 +876,8 @@ note(
   "/store-preview/guides/squoosh/squoosh-transparent.webp",
   "/store-preview/guides/illustrator/svgedit-recolor-icon.mp4",
   "/store-preview/guides/illustrator/svgedit-recolor-icon.webp",
+  "/store-preview/guides/mermaid-review/mermaid-picture.mp4",
+  "/store-preview/guides/mermaid-review/mermaid-picture.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

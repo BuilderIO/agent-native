@@ -591,6 +591,10 @@
     "rev:mermaid:story:database.clip.alt": {
       "h": "0dd9848768c7",
       "t": "محرر Mermaid Live Editor مع مخطط علاقات قاعدة بيانات خيالي للمطارات حيث تؤدي كتابة BOOKING ||--|{ TICKET : \"issues\" إلى إضافة جدول TICKET مرتبط أسفل BOOKING، ثم تؤدي إزالة السطر إلى استعادة مخطط الجداول الثلاثة"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "محرر Mermaid Live Editor مع مخطط انسيابي خيالي لخطة رحلة من خمس عقد حيث يؤدي فتح قائمة Export إلى تمييز Download PNG بجانب SVG، ثم يؤدي الضغط على Escape إلى إغلاق القائمة واستعادة المحرر"
     }
   }
 }

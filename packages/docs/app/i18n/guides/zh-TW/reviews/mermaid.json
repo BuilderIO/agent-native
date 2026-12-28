@@ -591,6 +591,10 @@
     "rev:mermaid:story:database.clip.alt": {
       "h": "0dd9848768c7",
       "t": "Mermaid Live Editor 顯示一張虛構的機場資料庫 erDiagram，輸入 BOOKING ||--|{ TICKET : \"issues\" 會在 BOOKING 下方新增一個已連結的 TICKET 表格，然後刪除該行即恢復三表圖"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "Mermaid Live Editor 顯示一張虛構的五節點航班計畫流程圖，開啟 Export 選單後 Download PNG 在 SVG 旁反白，然後按下 Escape 關閉選單並恢復編輯器"
     }
   }
 }
