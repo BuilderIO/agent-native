@@ -107,7 +107,7 @@ export const openaiSkydive: GuideData = {
     ],
   },
   gridIntro:
-    "Freefall, Opensky, DeskDive and LocalDive are covered on this page without grades. Their columns show what our Linux tests and their makers’ docs support, not a ranking. **In our Dec 26, 2026 tests on rented Linux machines with local models, none of the four changed the requested cell correctly in a made-up spreadsheet.** DeskDive’s highlight is guidance, not an edit.",
+    "Freefall, Opensky, DeskDive and LocalDive are covered on this page without grades. Their columns show what our Linux tests and their makers’ docs support, not a ranking. On a Mac order form, Freefall finished 8 of 9 attempts. DeskDive’s highlight is guidance, not an edit.",
   feedback: [
     {
       name: "Skydive",
@@ -159,7 +159,7 @@ export const openaiSkydive: GuideData = {
     ],
     [
       "Did we test Skydive itself?",
-      "**Yes. Skydive finished all nine attempts on a Mac.** We used Default speed in the GPT-6 model family. From Send to the requested action, the median was 0.85 seconds to select Wednesday Muffins, 0.77 to tick Gift wrap and 1.69 to type “Ring the bell” and save it. Each saved note survived a reload. We used different Macs for the other apps, so we compare completed attempts without awarding speed grades.",
+      "**Yes. Skydive finished all nine attempts on a Mac.** We used Default speed in the GPT-6 model family. From Send to the requested action, the median was 0.85 seconds to select Wednesday Muffins, 0.77 to tick Gift wrap and 1.69 to type “Ring the bell” and save it. Each saved note survived a reload. Freefall used Claude Sonnet 5 in Safari. Where we tried two setups of an app, we count the better one. We used different Macs for the other apps, so we compare completed attempts without awarding speed grades.",
       "All attempts and repeat checks",
       "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/skydive-bakery/README.md",
     ],
