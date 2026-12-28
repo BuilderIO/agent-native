@@ -93,8 +93,8 @@
       "t": "**内存占用和网站故障让一些人望而却步。** 一位用户报告称内存占用很高。另一位因为交互式网站显示异常，回到了 Arc。"
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 并排显示锡安和黄石国家公园指南。"
     },
     "rev:zen:perf": {
       "h": "84afbc615f21",
@@ -197,8 +197,8 @@
       "t": "Zen 表示，这些容器仍会共用历史记录和扩展。如果工作内容必须完全隔离，请为工作使用另一个浏览器。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen 的 Manage Spaces 界面，显示 Personal 空间和 Work 空间，每个空间都打开了不同的标签页"
+      "h": "805319185363",
+      "t": "Zen Spaces 并排显示 Personal 和 Work，各自带有独立的标签页。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,36 +213,36 @@
       "t": "**分屏视图最适合对照查看两个页面。** 将两份草稿并排放置，它们的标签页会共用侧边栏中的一行。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中并排显示的两个页面：一个是完整地球的照片，另一个是从月球上方看到地球的照片；左侧为标签页侧边栏"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 并排显示锡安和黄石国家公园指南。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "一个窗口最多可以放四个网页。在笔记本电脑上，每个网页可用的空间会很有限。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "锡安国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · 来源："
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen 的分屏视图指南"
+      "h": "7af0ef53ae3a",
+      "t": "黄石国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -289,8 +289,8 @@
       "t": "在普通标签页中，点击时需要按住 Shift。从固定标签页打开指向其他网站的链接时，则会自动以这种方式打开。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "Trail guide 文章上方显示 Zen 的 Glance 面板，其中有一张手绘的 Cedar Ridge 环线地图，文章仍显示在面板后方"
+      "h": "604463223288",
+      "t": "Zen Glance 在优胜美地指南上方打开 Half Dome 文章。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -597,12 +597,12 @@
       "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "锡安国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "黄石国家公园 · Wikivoyage 贡献者"
     },
     "rev:zen:slides[1].alt": {
       "h": "075fedb677a3",
@@ -611,6 +611,30 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "075fedb677a3",
       "t": "在 Zen Browser 中滚动浏览 National Park Service 的黄石指南。"
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen 侧边栏在打开的标签页上方分组显示 Essentials、固定标签页以及 Outdoors 和 Trail reading 文件夹。"
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "优胜美地国家公园 · Wikivoyage 贡献者"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 来源："
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen 的分屏视图指南"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

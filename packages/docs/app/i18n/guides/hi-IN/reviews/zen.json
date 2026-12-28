@@ -93,8 +93,8 @@
       "t": "**मेमोरी और साइट की गड़बड़ियों ने कुछ लोगों को दूर किया।** एक उपयोगकर्ता ज़्यादा मेमोरी उपयोग बताता है। दूसरा Arc पर वापस गया क्योंकि इंटरैक्टिव साइटें ग़लत दिखती थीं।"
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen में बगल-बगल दो पेज, एक पूरी पृथ्वी की फ़ोटो के साथ और एक चंद्रमा के ऊपर पृथ्वी के साथ, और बाईं ओर साइडबार में टैब"
+      "h": "c773bac31abb",
+      "t": "Zen Split View में Zion और Yellowstone राष्ट्रीय उद्यानों की गाइड अगल-बगल दिखती हैं।"
     },
     "rev:zen:perf": {
       "h": "84afbc615f21",
@@ -197,8 +197,8 @@
       "t": "Zen के मुताबिक, कंटेनर आपकी हिस्ट्री और एक्सटेंशन फिर भी साझा करते हैं। अगर काम पूरी तरह अलग रखना ज़रूरी है, तो उसके लिए दूसरा ब्राउज़र इस्तेमाल करें।"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen की Manage Spaces स्क्रीन, जिसमें Personal और Work स्पेस दिखते हैं और दोनों में अलग-अलग टैब खुले हैं"
+      "h": "805319185363",
+      "t": "Zen Spaces में Personal और Work अगल-बगल दिखते हैं, दोनों के अपने अलग टैब के साथ।"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,36 +213,36 @@
       "t": "**दो पेजों की तुलना करने के लिए स्प्लिट व्यू सबसे उपयोगी है।** दो ड्राफ़्ट साथ-साथ रखें; उनके टैब साइडबार में एक ही कतार साझा करते हैं।"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen में साथ-साथ दिखाए गए दो पेज, एक में पूरी पृथ्वी की तस्वीर और दूसरे में चंद्रमा के ऊपर पृथ्वी, और बाईं ओर साइडबार में टैब"
+      "h": "c773bac31abb",
+      "t": "Zen Split View में Zion और Yellowstone राष्ट्रीय उद्यानों की गाइड अगल-बगल दिखती हैं।"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "एक विंडो में ज़्यादा से ज़्यादा चार पेज रखे जा सकते हैं। लैपटॉप पर हर पेज के लिए बहुत कम जगह बचती है।"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "Zion National Park · Wikivoyage योगदानकर्ता"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · स्रोत: "
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen की स्प्लिट व्यू गाइड"
+      "h": "7af0ef53ae3a",
+      "t": "Yellowstone National Park · Wikivoyage योगदानकर्ता"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "।"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -289,8 +289,8 @@
       "t": "सामान्य टैब में, क्लिक करते समय Shift दबाए रखना होगा। पिन किए गए टैब से दूसरी साइटों के लिंक अपने आप इसी तरह खुलते हैं।"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "ट्रेल गाइड लेख के ऊपर Zen का Glance पैनल। लेख पीछे दिखाई दे रहा है और पैनल में हाथ से बनाया गया Cedar Ridge लूप मैप दिखता है"
+      "h": "604463223288",
+      "t": "Zen Glance में Yosemite गाइड के ऊपर Half Dome लेख खुलता है।"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -597,12 +597,12 @@
       "t": "Zen में बगल-बगल दो पेज, एक पूरी पृथ्वी की फ़ोटो के साथ और एक चंद्रमा के ऊपर पृथ्वी के साथ, और बाईं ओर साइडबार में टैब"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "Zion National Park · Wikivoyage योगदानकर्ता"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "Yellowstone National Park · Wikivoyage योगदानकर्ता"
     },
     "rev:zen:slides[1].alt": {
       "h": "075fedb677a3",
@@ -611,6 +611,30 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "075fedb677a3",
       "t": "Zen Browser में National Park Service की Yellowstone गाइड स्क्रॉल करना।"
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen का साइडबार एक खुले टैब के ऊपर Essentials, पिन किए गए टैब तथा Outdoors और Trail reading फ़ोल्डरों को समूहित करता है।"
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "Yosemite National Park · Wikivoyage योगदानकर्ता"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · स्रोत: "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen की स्प्लिट व्यू गाइड"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "।"
     }
   }
 }
