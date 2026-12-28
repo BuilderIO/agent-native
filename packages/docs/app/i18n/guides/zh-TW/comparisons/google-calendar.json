@@ -5,8 +5,8 @@
       "t": "**Thunderbird 可以編輯你的 Google 日程。** 你的公開預約頁面和付款留在應用之外。"
     },
     "alt:google-calendar:quickTake": {
-      "h": "821937283989",
-      "t": "**保留 Google Calendar** 以在符合資格的方案中使用付費預約。**Thunderbird** 讓你在桌面上編輯 Google 活動。**Agent-Native Calendar** 讓訪客自行挑選時間。"
+      "h": "c4c93afa6733",
+      "t": "**保留 Google Calendar** 以在符合資格的方案中使用付費預約。**Thunderbird** 讓你在桌面上編輯 Google 活動。**Agent-Native Calendar** 可跨行事曆顯示空閒時段。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,12 +189,12 @@
       "t": "**你的家人不必做任何變更。**分享設定在 Google Calendar 中管理，因此共用行事曆仍會保持共用。"
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**邀請對象可以自行選擇時間。**他們可以從 Agent-Native Calendar 中選擇你開放預約的時段。"
+      "h": "a36b7c9aad9e",
+      "t": "**查看你的空閒時間。**預約頁面排除了已被占用的時段。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**訪客可能會看到無法預約的時段。**在我們的本機副本中，有兩個時段看似空閒，但預約時卻顯示已被占用。我們尚未檢查即時 Google 同步或代管預約。"
+      "h": "be02bda77dd6",
+      "t": "**分享前先檢查預約連結。**在託管網站上，訪客提交表單後既沒有收到確認訊息，也沒有出現錯誤。行事曆上也沒有出現任何活動。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -301,8 +301,8 @@
       "t": "Google Calendar 可讓您將工作事項和活動放在一起管理。Thunderbird 在日曆旁提供工作事項清單。工作事項可存放在支援此功能的日曆中。我們在 Agent-Native Calendar 中沒有找到工作事項清單。"
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "免費的個人 Google 帳戶可以建立一個預約頁面，但 Workspace Frontline 和 Essentials 不包含這項功能。邀請對象可以從 Agent-Native Calendar 中選擇你開放預約的時段。Thunderbird 桌面版日曆沒有預約頁面。其開發者另有獨立的 Appointment 服務，可建立預約頁面，但需要登入 Thunderbird 帳戶。"
+      "h": "e9bcc4baddb0",
+      "t": "免費的個人 Google 帳戶可以建立一個預約頁面，但 Workspace Frontline 和 Essentials 不包含這項功能。Agent-Native Calendar 顯示了可預約時段，但訪客在託管網站上提交表單後並未建立活動。Thunderbird 桌面版日曆沒有預約頁面。其開發者另有獨立的 Appointment 服務，可建立預約頁面，但需要登入 Thunderbird 帳戶。"
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -385,8 +385,8 @@
       "t": "Agent-Native Calendar 是免費的 Calendly 替代方案嗎？"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "邀請對象可以從你開放預約的時段中選擇。免費的個人 Google 帳戶已包含一個預約頁面，可以先從這裡開始使用。"
+      "h": "a62d4ac573fc",
+      "t": "Agent-Native Calendar 顯示了空閒時段，但我們的訪客沒有收到確認訊息，也沒有出現活動。免費的個人 Google 帳戶已包含一個預約頁面，可以先從這裡開始使用。"
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",

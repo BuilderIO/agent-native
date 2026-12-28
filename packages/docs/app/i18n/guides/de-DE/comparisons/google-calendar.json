@@ -5,8 +5,8 @@
       "t": "**Thunderbird kann deine Google-Termine bearbeiten.** Deine öffentliche Buchungsseite und Zahlungen bleiben außerhalb der App."
     },
     "alt:google-calendar:quickTake": {
-      "h": "821937283989",
-      "t": "**Behalten Sie Google Calendar** für bezahlte Buchungen in einem berechtigten Tarif. Mit **Thunderbird** können Sie Google-Termine auf Ihrem Desktop bearbeiten. Mit **Agent-Native Calendar** können Gäste einen Termin auswählen."
+      "h": "c4c93afa6733",
+      "t": "**Behalten Sie Google Calendar** für bezahlte Buchungen in einem berechtigten Tarif. Mit **Thunderbird** können Sie Google-Termine auf Ihrem Desktop bearbeiten. **Agent-Native Calendar** zeigt freie Zeiten über mehrere Kalender hinweg an."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -189,12 +189,12 @@
       "t": "**Ihre Familie muss nichts ändern.** Die Freigabe wird in Google Kalender eingerichtet. Ein geteilter Kalender bleibt also geteilt."
     },
     "alt:google-calendar:app:calendar.rev.good[2]": {
-      "h": "dea0cbdf3472",
-      "t": "**Gäste können eine Zeit auswählen.** Sie wählen aus Ihren buchbaren Zeiten in Agent-Native Calendar."
+      "h": "a36b7c9aad9e",
+      "t": "**Sehen Sie, wann Sie frei haben.** Die Buchungsseite ließ eine Zeit aus, die bereits belegt war."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "b00d82490b23",
-      "t": "**Gäste können Zeiten sehen, die sie nicht buchen können.** Zwei Zeitfenster sahen in unserer lokalen Kopie frei aus, kamen aber als belegt zurück. Den Live-Abgleich mit Google und gehostete Buchungen haben wir nicht geprüft."
+      "h": "be02bda77dd6",
+      "t": "**Prüfen Sie den Buchungslink, bevor Sie ihn teilen.** Auf der gehosteten Website schickte ein Gast das Formular ab und erhielt weder eine Bestätigung noch eine Fehlermeldung. Es erschien kein Termin."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -301,8 +301,8 @@
       "t": "In Google Calendar können Sie Aufgaben neben Terminen verwalten. Thunderbird bietet neben dem Kalender eine Aufgabenliste. Aufgaben können in Kalendern gespeichert werden, die sie unterstützen. In Agent-Native Calendar haben wir keine Aufgabenliste gefunden."
     },
     "cmp:google-calendar:row:booking.note": {
-      "h": "bf07180f4581",
-      "t": "Ein kostenloses privates Google-Konto bietet eine Buchungsseite, Workspace Frontline und Essentials jedoch nicht. Gäste können aus Ihren buchbaren Zeiten in Agent-Native Calendar wählen. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Der separate Appointment-Dienst der Entwickler erstellt eine solche Seite und verlangt eine Anmeldung mit einem Thunderbird-Konto."
+      "h": "e9bcc4baddb0",
+      "t": "Ein kostenloses privates Google-Konto bietet eine Buchungsseite, Workspace Frontline und Essentials jedoch nicht. Agent-Native Calendar zeigte verfügbare Zeiten an, aber die Buchung eines Gastes auf der gehosteten Website erstellte keinen Termin. Der Desktop-Kalender von Thunderbird hat keine Buchungsseite. Der separate Appointment-Dienst der Entwickler erstellt eine solche Seite und verlangt eine Anmeldung mit einem Thunderbird-Konto."
     },
     "cmp:google-calendar:row:conflicts.note": {
       "h": "2c3dcc5a04a4",
@@ -385,8 +385,8 @@
       "t": "Ist Agent-Native Calendar eine kostenlose Calendly-Alternative?"
     },
     "cmp:google-calendar:qa[2][1]": {
-      "h": "63bf21e893f3",
-      "t": "Gäste können aus Ihren buchbaren Zeiten wählen. Ein kostenloses privates Google-Konto enthält bereits eine Buchungsseite. Beginnen Sie also damit."
+      "h": "a62d4ac573fc",
+      "t": "Agent-Native Calendar zeigte freie Zeiten an, aber unser Gast erhielt keine Bestätigung und es erschien kein Termin. Ein kostenloses privates Google-Konto enthält bereits eine Buchungsseite. Beginnen Sie also damit."
     },
     "cmp:google-calendar:qa[2][2]": {
       "h": "903a4e0d600e",
