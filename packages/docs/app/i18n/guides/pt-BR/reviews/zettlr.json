@@ -113,8 +113,8 @@
       "t": "**Em um Mac, o Zettlr recortou quase todo um livro e o salvou muito mais rápido que o MarkText ou o Typora.** Salvou o livro inteiro como PDF mais rápido que o Typora, porém mais devagar que o MarkText, e o abriu quase tão rápido quanto o Typora."
     },
     "rev:zettlr:method[0][0]": {
-      "h": "e0f24061c343",
-      "t": "Usamos o Zettlr 4.11.1 em dezembro de 2026, em um Mac e no Linux (Debian 13). No Mac, abrimos um guia com quatro capítulos, fizemos uma busca e examinamos a janela de exportação. No Linux, 3 de 18 arquivos passaram no Zettlr; o próprio Typora acertou 7 deles."
+      "h": "c5f3f48396d4",
+      "t": "Usamos o Zettlr 4.11.1 em dezembro de 2026, em um Mac e no Linux (Debian 13). O Zettlr 4.11.1 no Mac exportou quatro capítulos em ordem para um único arquivo HTML sem precisar de uma conta. Duas chaves de citação viraram (Nair 2025) e (Park 2024), com ambas as fontes na bibliografia. Escrevemos o arquivo de biblioteca manualmente no formato CSL JSON do Zotero. Não o exportamos do Zotero. No Linux, 3 de 18 arquivos passaram no Zettlr; o próprio Typora acertou 7 deles."
     },
     "rev:zettlr:method[1][0]": {
       "h": "b168687e489c",
@@ -377,12 +377,12 @@
       "t": "Flathub, 2025"
     },
     "rev:zettlr:note:citations": {
-      "h": "dd263e30ba6f",
-      "t": "No Zettlr, primeiro você salva sua biblioteca do Zotero em um arquivo. O Typora não tem esse recurso integrado. Um complemento gratuito chamado typora-plugin-zotero foi criado para conectar o Typora ao Zotero. Ele precisa de um sistema de plugins separado e de um plugin do Zotero chamado Better BibTeX, ambos configurados manualmente. Não testamos essa opção."
+      "h": "56d89301c86f",
+      "t": "No Zettlr, escolha uma biblioteca CSL JSON em Settings > Citations para incluir citações e uma bibliografia na sua exportação. O Typora não tem esse recurso integrado. Um complemento gratuito chamado typora-plugin-zotero foi criado para conectar o Typora ao Zotero. Ele precisa de um sistema de plugins separado e de um plugin do Zotero chamado Better BibTeX, ambos configurados manualmente. Não testamos essa opção."
     },
     "rev:zettlr:note:one-document": {
-      "h": "b8dd968844a4",
-      "t": "No Zettlr, uma pasta pode se tornar um projeto. Usuários já pediram esse recurso para o Typora, e a solicitação continua em aberto."
+      "h": "bfb6039b4870",
+      "t": "No Zettlr, escolha Enable Project para a pasta, organize os capítulos em ordem e escolha um formato em Profiles. Exporte o projeto para obter um único documento. File > Export salva apenas o capítulo atual. Usuários já pediram esse recurso para o Typora, e a solicitação continua em aberto."
     },
     "rev:zettlr:note:daily-count": {
       "h": "3fe8896b317c",

@@ -65,8 +65,8 @@
       "t": "**추가 비용이 전혀 없습니다.** 유료 버전이나 광고, 계정이 필요 없고 작업마다 알림 시간을 설정할 수 있습니다. Todoist 무료 플랜은 시간이 설정된 모든 작업에 알림 설정 하나를 적용하며, 작업별로 따로 설정하려면 Pro가 필요합니다."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "aef2cdd4c884",
-      "t": "**Todoist에서 가져오려면 공식 Mac 앱을 사용하세요.** 가져오기 기능은 스토어 버전에서 열리지 않았습니다. 프로젝트, 작업, 라벨, 마감일을 가져올 수 있고 대부분의 영어 반복 작업은 반복 설정이 유지됩니다. 섹션, 미리 알림, 완료한 작업은 가져오지 않으므로 Todoist를 해지하기 전에 프로젝트 한두 개를 확인해 보세요."
+      "h": "3953ea2db873",
+      "t": "**Todoist에서 가져오려면 공식 Mac 앱을 사용하세요.** 가져오기 기능은 Agent-Native에서 열리지 않았습니다. 프로젝트, 작업, 라벨, 마감일을 가져올 수 있고 대부분의 영어 반복 작업은 반복 설정이 유지됩니다. 섹션, 미리 알림, 완료한 작업은 가져오지 않으므로 Todoist를 해지하기 전에 프로젝트 한두 개를 확인해 보세요."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -217,8 +217,8 @@
       "t": "Super Productivity는 Jira와 GitHub를 지원하나요?"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "6b84dd8a131b",
-      "t": "**GitHub의 경우 공식 앱을 사용하세요.** 스토어 버전에는 해당 플러그인이 없습니다. 사용자에 따르면 공식 앱에서 기록한 시간을 Jira에 다시 기록할 수 있습니다. 스토어 버전에서는 Jira를 테스트하지 않았습니다."
+      "h": "c0fa264b6d4e",
+      "t": "**GitHub의 경우 공식 앱을 사용하세요.** Agent-Native에는 GitHub 플러그인이 없습니다. 사용자에 따르면 공식 앱에서 기록한 시간을 Jira에 다시 기록할 수 있습니다. Agent-Native에서는 Jira를 테스트하지 않았습니다."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +277,8 @@
       "t": "Super Productivity의 iPhone 위젯은 2026년 12월에 출시되었습니다."
     },
     "rev:super-productivity:note:import": {
-      "h": "50c8813264eb",
-      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Super Productivity의 공식 Mac 앱은 Todoist 작업을 가져왔습니다. 스토어 버전에서는 두 가져오기 도구 모두 열리지 않았습니다."
+      "h": "3f7266244cc8",
+      "t": "Todoist는 CSV 파일과 Microsoft To Do 목록을 엽니다. Super Productivity의 공식 Mac 앱은 Todoist 작업을 가져왔습니다. Agent-Native에서는 두 가져오기 도구 모두 열리지 않았습니다."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +305,8 @@
       "t": "Jira나 GitHub의 이슈를 중심으로 하루 일정을 짤 수 있나요?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "2990f8b7db0f",
-      "t": "**GitHub 이슈는 공식 앱을 사용하세요.** 스토어 버전에는 GitHub 플러그인이 없습니다. 켜세요 "
+      "h": "635ce106a8a2",
+      "t": "**GitHub 이슈는 공식 앱을 사용하세요.** Agent-Native에는 GitHub 플러그인이 없습니다. 켜세요 "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",

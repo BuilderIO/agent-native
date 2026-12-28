@@ -65,8 +65,8 @@
       "t": "**Rien ne coûte plus cher.** Pas de version payante, pas de publicités ni de compte, et vous choisissez l’heure du rappel pour chaque tâche ; l’offre gratuite de Todoist utilise un seul réglage de rappel pour toutes les tâches avec une heure définie, et un rappel distinct par tâche nécessite Pro."
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "aef2cdd4c884",
-      "t": "**Utilisez l’application Mac officielle pour importer depuis Todoist.** L’importateur ne s’est pas ouvert dans notre version du Store. Les projets, tâches, libellés et échéances sont transférés, et la plupart des tâches récurrentes en anglais le restent. En revanche, les sections, rappels et tâches terminées ne sont pas transférés. Vérifiez donc un ou deux projets avant de résilier Todoist."
+      "h": "3953ea2db873",
+      "t": "**Utilisez l’application Mac officielle pour importer depuis Todoist.** L’importateur ne s’est pas ouvert dans Agent-Native. Les projets, tâches, libellés et échéances sont transférés, et la plupart des tâches récurrentes en anglais le restent. En revanche, les sections, rappels et tâches terminées ne sont pas transférés. Vérifiez donc un ou deux projets avant de résilier Todoist."
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -217,8 +217,8 @@
       "t": "Super Productivity fonctionne-t-elle avec Jira et GitHub ?"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "6b84dd8a131b",
-      "t": "**Utilisez l’application officielle pour GitHub.** Notre version du Store ne dispose pas de ce plugin. Des utilisateurs indiquent pouvoir enregistrer le temps passé dans Jira sur l’application officielle. Nous n’avons pas testé Jira dans la version du Store."
+      "h": "c0fa264b6d4e",
+      "t": "**Utilisez l’application officielle pour GitHub.** Le plugin GitHub est manquant dans Agent-Native. Des utilisateurs indiquent pouvoir enregistrer le temps passé dans Jira sur l’application officielle. Nous n’avons pas testé Jira dans Agent-Native."
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +277,8 @@
       "t": "Le widget iPhone de Super Productivity est arrivé en décembre 2026."
     },
     "rev:super-productivity:note:import": {
-      "h": "50c8813264eb",
-      "t": "Todoist ouvre les fichiers CSV et les listes Microsoft To Do. L’application Mac officielle de Super Productivity a importé nos tâches Todoist. La version du Store n’a pu ouvrir aucun des deux importateurs."
+      "h": "3f7266244cc8",
+      "t": "Todoist ouvre les fichiers CSV et les listes Microsoft To Do. L’application Mac officielle de Super Productivity a importé nos tâches Todoist. Aucun des deux importateurs ne s’est ouvert dans Agent-Native."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +305,8 @@
       "t": "Puis-je planifier une journée autour de problèmes de Jira ou GitHub ?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "2990f8b7db0f",
-      "t": "**Pour les tickets GitHub, utilisez l’application officielle.** Notre version du Store ne dispose pas du plugin GitHub. Activez "
+      "h": "635ce106a8a2",
+      "t": "**Pour les tickets GitHub, utilisez l’application officielle.** Le plugin GitHub est manquant dans Agent-Native. Activez "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",

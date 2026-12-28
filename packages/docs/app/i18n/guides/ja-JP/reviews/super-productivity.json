@@ -65,8 +65,8 @@
       "t": "**追加料金はかかりません。**有料版、広告、アカウントは不要で、タスクごとにリマインダーの時刻を選べます。Todoist の無料プランでは、時間を設定したすべてのタスクに同じリマインダー設定が使われ、タスクごとに設定するには Pro が必要です。"
     },
     "rev:super-productivity:v.good[3]": {
-      "h": "aef2cdd4c884",
-      "t": "**Todoist からのインポートには公式 Mac アプリを使用してください。** Store 版ではインポーターが開きませんでした。プロジェクト、タスク、ラベル、期限を取り込めます。英語の繰り返しタスクの多くは繰り返し設定も引き継がれますが、セクション、リマインダー、完了済みのタスクは引き継がれません。Todoist を解約する前に、プロジェクトをいくつか確認してください。"
+      "h": "3953ea2db873",
+      "t": "**Todoist からのインポートには公式 Mac アプリを使用してください。** Agent-Native ではインポーターが開きませんでした。プロジェクト、タスク、ラベル、期限を取り込めます。英語の繰り返しタスクの多くは繰り返し設定も引き継がれますが、セクション、リマインダー、完了済みのタスクは引き継がれません。Todoist を解約する前に、プロジェクトをいくつか確認してください。"
     },
     "rev:super-productivity:v.bad[0]": {
       "h": "bed6e3ebaad4",
@@ -217,8 +217,8 @@
       "t": "Super Productivity は Jira と GitHub に対応していますか？"
     },
     "rev:super-productivity:qa[2][1]": {
-      "h": "6b84dd8a131b",
-      "t": "**GitHub には公式アプリを使用してください。** 当社の Store 版にはそのプラグインがありません。公式アプリでは記録した時間を Jira に戻せるというユーザーの報告があります。Store 版での Jira はテストしていません。"
+      "h": "c0fa264b6d4e",
+      "t": "**GitHub には公式アプリを使用してください。** Agent-Native には GitHub プラグインがありません。公式アプリでは記録した時間を Jira に戻せるというユーザーの報告があります。Agent-Native での Jira はテストしていません。"
     },
     "rev:super-productivity:qa[2][2]": {
       "h": "0b231b93ddc4",
@@ -277,8 +277,8 @@
       "t": "Super Productivity の iPhone ウィジェットは2026年12月に登場しました。"
     },
     "rev:super-productivity:note:import": {
-      "h": "50c8813264eb",
-      "t": "Todoist は CSV ファイルと Microsoft To Do のリストを開けます。Super Productivity の公式 Mac アプリは当社の Todoist タスクをインポートしました。Store 版はどちらのインポーターも開けませんでした。"
+      "h": "3f7266244cc8",
+      "t": "Todoist は CSV ファイルと Microsoft To Do のリストを開けます。Super Productivity の公式 Mac アプリは当社の Todoist タスクをインポートしました。Agent-Native ではどちらのインポーターも開きませんでした。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -305,8 +305,8 @@
       "t": "Jira や GitHub の課題をもとに 1 日を計画できますか？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "2990f8b7db0f",
-      "t": "**GitHub の課題には公式アプリを使用してください。** 当社の Store 版には GitHub プラグインがありません。有効にしてください "
+      "h": "635ce106a8a2",
+      "t": "**GitHub の課題には公式アプリを使用してください。** Agent-Native には GitHub プラグインがありません。有効にしてください "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",

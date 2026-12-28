@@ -113,8 +113,8 @@
       "t": "**在 Mac 上，Zettlr 剪下書的大部分並儲存的速度遠快於 MarkText 和 Typora。** 它將整本書儲存為 PDF 比 Typora 快、比 MarkText 慢，開啟速度幾乎和 Typora 一樣快。"
     },
     "rev:zettlr:method[0][0]": {
-      "h": "e0f24061c343",
-      "t": "我們在 2026 年 12 月於 Mac 和 Linux（Debian 13）上使用 Zettlr 4.11.1。在 Mac 上，我們開啟一份分成四章的指南、搜尋內容並查看匯出視窗。在 Linux 上，Zettlr 的 18 個檔案中有 3 個通過；Typora 本身則有 7 個正確開啟。"
+      "h": "c5f3f48396d4",
+      "t": "我們在 2026 年 12 月於 Mac 和 Linux（Debian 13）上使用 Zettlr 4.11.1。Mac 上的 Zettlr 4.11.1 在無需帳號的情況下，依序將四個章節匯出為一個 HTML 檔案。兩個引用鍵變為 (Nair 2025) 和 (Park 2024)，且兩個來源都包含在參考文獻中。我們手動以 Zotero 的 CSL JSON 格式編寫文庫檔案，而不是從 Zotero 匯出。在 Linux 上，Zettlr 的 18 個檔案中有 3 個通過；Typora 本身則有 7 個正確開啟。"
     },
     "rev:zettlr:method[1][0]": {
       "h": "b168687e489c",
@@ -377,12 +377,12 @@
       "t": "Flathub，2025"
     },
     "rev:zettlr:note:citations": {
-      "h": "dd263e30ba6f",
-      "t": "在 Zettlr 中，你得先將 Zotero 資料庫儲存成檔案。Typora 沒有內建功能。有款名為 typora-plugin-zotero 的免費外掛，專門用來連接 Typora 和 Zotero。它需要另外安裝外掛系統，以及名為 Better BibTeX 的 Zotero 外掛，兩者都得手動設定。我們尚未測試。"
+      "h": "56d89301c86f",
+      "t": "在 Zettlr 中，在 Settings > Citations 下選擇 CSL JSON 文庫，即可在匯出時包含引用與參考文獻。Typora 沒有內建功能。有款名為 typora-plugin-zotero 的免費外掛，專門用來連接 Typora 和 Zotero。它需要另外安裝外掛系統，以及名為 Better BibTeX 的 Zotero 外掛，兩者都得手動設定。我們尚未測試。"
     },
     "rev:zettlr:note:one-document": {
-      "h": "b8dd968844a4",
-      "t": "在 Zettlr 中，可以將資料夾設為一個專案。有人曾要求 Typora 加入這項功能，目前要求仍未結案。"
+      "h": "bfb6039b4870",
+      "t": "在 Zettlr 中，為資料夾選擇 Enable Project，將章節依序排列，並在 Profiles 下選擇格式。匯出專案即可獲得單一文件。File > Export 只會儲存當前章節。有人曾要求 Typora 加入這項功能，目前要求仍未結案。"
     },
     "rev:zettlr:note:daily-count": {
       "h": "3fe8896b317c",
