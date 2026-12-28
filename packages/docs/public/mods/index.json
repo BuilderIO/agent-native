@@ -3427,7 +3427,7 @@
       "id": "dbgate-confirm-writes",
       "app": "dbgate",
       "title": "Confirm before writes",
-      "summary": "Ask before an UPDATE or DELETE that has no WHERE clause runs.",
+      "summary": "Ask before DROP, TRUNCATE, or an UPDATE or DELETE without WHERE runs from a query.",
       "url": "https://github.com/BuilderIO/agent-native/tree/main/mods/dbgate/dbgate-confirm-writes",
       "status": "source",
       "source": {
@@ -3435,8 +3435,8 @@
         "version": 1,
         "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
         "manifest": "57a07850545f105bf39c3226c284b81c1c410160e97cc02a1fdce645b2f77e32",
-        "patch": "2e7064fea8c51a9bd816a1edc0d6ae1208ef1677f924ae1775adeaeea4cf2f42",
-        "identity": "2e7064fea8c51a9bd816a1edc0d6ae1208ef1677f924ae1775adeaeea4cf2f42"
+        "patch": "7a16a9b78f335bb1432a75ae12127d33ddcb6c57914105fec706ef8a1424a4b0",
+        "identity": "7a16a9b78f335bb1432a75ae12127d33ddcb6c57914105fec706ef8a1424a4b0"
       }
     },
     {
@@ -3451,8 +3451,8 @@
         "version": 1,
         "base": "a2b36ee098b586811c89d5dcbe454c44023ee389",
         "manifest": "5d14a1820da157103d61af01bd3598410403ced5e25727ab2043b533410844dc",
-        "patch": "01c67e32aaf14748eddb7d9f459759022236835f266bceaace43c821478fd5ea",
-        "identity": "01c67e32aaf14748eddb7d9f459759022236835f266bceaace43c821478fd5ea"
+        "patch": "1a4cb1720adce508e565e44e45ea06ac499f3ab8a1fc0792fa917378e63067d3",
+        "identity": "1a4cb1720adce508e565e44e45ea06ac499f3ab8a1fc0792fa917378e63067d3"
       }
     },
     {
