@@ -655,7 +655,8 @@ it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel 
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
-  expect(speed("Univer Sheets")).toBeCloseTo(19.91, 2);
+  // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
+  expect(speed("Univer Sheets")).toBeCloseTo(4.747, 2);
   // oracle-change: LibreOffice Calc ran the same three jobs against GridCraft’s web edition on December 28.
   expect(speed("LibreOffice Calc")).toBeCloseTo(54.86, 2);
   // oracle-change: Google Sheets and GridCraft’s web edition completed three jobs on the same workbook.
@@ -674,12 +675,13 @@ it("grades Univer Sheets through GridCraft on a Mac and keeps GridCraft's Excel 
   assert(mac);
   expect(mac.apart).toBe(true);
   // oracle-change: Linked tests are now scaled job by job and need the same jobs and close shared times.
-  expect(mac.linkThrough).toBeUndefined();
+  // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
+  expect(mac.linkThrough).toBe("GridCraft");
   expect(fieldwork?.additionalTrials?.at(1)?.linkThrough).toBe("GridCraft");
   expect(mac.runs.map(({ tasks }) => tasks.length)).toEqual([3, 3]);
   expect(
     100 / (speedRatios(["Univer Sheets", "GridCraft"], mac)[0] ?? 0),
-  ).toBeCloseTo(19.91306613428, 8);
+  ).toBeCloseTo(19.73833113299, 8);
 });
 
 // oracle-change: The December 27 Mac audio test grades Live separately from the December 26 Linux MIDI test.
@@ -2060,7 +2062,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     word: ["GenOffice Docs"],
     excel: ["GenOffice Sheets", "Univer Sheets"],
     // oracle-change: Calc is linked through GridCraft, and Univer is not.
-    "google-sheets": ["GridCraft", "Univer Sheets"],
+    "google-sheets": ["GridCraft"],
     powerpoint: ["Google Slides", "Open Slide"],
     acrobat: ["ONLYOFFICE Document Editor"],
     onenote: ["AFFiNE"],

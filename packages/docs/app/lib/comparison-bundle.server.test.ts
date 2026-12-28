@@ -190,7 +190,8 @@ it("explains the separate Univer grade and links to the original test in each la
     assert(page && "translatedSpeedNotes" in page);
     // oracle-change: Univer was retimed against GridCraft on a Mac.
     // oracle-change: Univer Sheets keeps the grade from its own test with GridCraft.
-    expect(page.score.performance).toBeCloseTo(19.913066, 5);
+    // oracle-change: Univer Sheets was rerun within 15% of GridCraft, so it’s on Google Sheets’ scale.
+    expect(page.score.performance).toBeCloseTo(4.746907, 5);
     expect(page.translatedSpeedNotes).toEqual([]);
     assert("performanceNote" in page.score);
     expect(page.score.performanceNote).toBeTruthy();
