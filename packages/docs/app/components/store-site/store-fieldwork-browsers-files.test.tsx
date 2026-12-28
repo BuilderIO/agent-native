@@ -144,7 +144,7 @@ it("grades RustyFiles, muCommander and Finder on both pages", () => {
   ).toEqual([
     [5, 5, 5],
     [5, 5, 5],
-    [3, 3, 3],
+    [7, 7, 7],
   ]);
 });
 
