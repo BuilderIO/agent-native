@@ -141,9 +141,10 @@ it.each(reviews)(
     // oracle-change: Only installable mods appear in guides, including links to the shelf.
     const hasMods = offersMods(review.id);
     const order = [
-      "interface",
-      "matrix",
-      "file-compatibility",
+      // oracle-change: T3 leads with switching workflows before the interface and feature matrix.
+      ...(review.id === "t3"
+        ? ["file-compatibility", "interface", "matrix"]
+        : ["interface", "matrix", "file-compatibility"]),
       ...(timed ? ["performance"] : []),
       "prices",
       "reports",
@@ -533,7 +534,7 @@ it("shows a review's credits outside Sources and grading, and none when it has n
   expect(figcraft).not.toContain("figcraft-resize-clip");
   expect(figcraft).not.toContain('id="credits"');
   // oracle-change: The moving cards now lead the page, with a static comparison in the story.
-  expect(figcraft).toContain("figcraft-cards-clip");
+  expect(figcraft).toContain("figcraft-design-lead");
   expect(
     figcraft.split('id="trip-card-layout"')[1]?.split("</section>")[0],
   ).toContain("figcraft-cards-widths");

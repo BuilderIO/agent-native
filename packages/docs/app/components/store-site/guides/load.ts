@@ -78,6 +78,18 @@ async function load(name: string) {
   loaded.add(name);
 }
 
+/**
+ * Downloads the guides a page reads without putting them in the registry, so
+ * the page showing now doesn't change.
+ */
+export async function downloadGuides(pathname: string) {
+  if (!import.meta.env.GUIDES_SPLIT) return;
+  // `guidesFor` returns only names that have a file.
+  await Promise.all(
+    guidesFor(pathname).map(async (name) => files["./" + name + ".ts"]?.()),
+  );
+}
+
 async function loadCards() {
   const { default: cards } = await import("virtual:guide-cards");
   const reviews = entries("apps");

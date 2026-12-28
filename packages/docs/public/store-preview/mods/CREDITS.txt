@@ -158,10 +158,10 @@ figcraft-simulate-colorblindness-result-800.webp
   https://www.loc.gov/item/2011630476/
 
 figcraft-stress-test-text.mp4
+figcraft-stress-test-text.webp
 figcraft-stress-test-text-result.webp
-  FigCraft with Stress test text on our own made-up coffee order screen; the shop and prices are made up. The poster is the finished result from the clip.
-  Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910. Cleveland Museum of Art, CC0 (1991.314.1).
-  https://clevelandart.org/art/1991.314.1
+figcraft-stress-test-text-result-800.webp
+  Stress Test Text shows how the layout handles longer text. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
 
 openpencil-simulate-colorblindness.mp4
 openpencil-simulate-colorblindness-result.webp
@@ -534,9 +534,10 @@ openslide-loop-slides-result-800.webp
   Recorded in Open Slide (MIT), Agent-Native version, with our Loop slides mod. We made the sample deck, and its claims and numbers are made up. We added the pointer and smoothed the playback.
 
 squoosh-choose-background.mp4
+squoosh-choose-background.webp
 squoosh-choose-background-result.webp
 squoosh-choose-background-result-800.webp
-  Recorded in Squoosh (Apache-2.0) with our Choose background mod and a sample logo we made. A smooth wipe compares recorded default-black and #88C8F9 background frames.
+  Switching between white and blue backgrounds in Squoosh.
 
 openslide-speaker-teleprompter.mp4
 openslide-speaker-teleprompter-result.webp
@@ -554,9 +555,10 @@ actual-budget-find-repeats-result-800.webp
   Recorded in Actual Budget 26.12.0 (MIT) with our Find possible duplicates mod on a made-up Everyday account with sample rows. We added the pointer.
 
 pireel-import-captions.mp4
+pireel-import-captions.webp
 pireel-import-captions-result.webp
 pireel-import-captions-result-800.webp
-  Recorded in Pireel 0.1.0 (AGPL-3.0), Agent-Native Store build, with our Import captions mod. We made the sample test-bars clip and captions, trimmed pauses, and added the pointer.
+  Click Import SRT and pick your .srt file. The captions appear in the transcript, timeline and video. Original harbor drawing and sample captions.
 
 openpencil-merge-shades.mp4
 openpencil-merge-shades-result.webp
@@ -569,9 +571,10 @@ openpencil-export-sets-result-800.webp
   Recorded in a local OpenPencil web build (MIT) with our Export sets mod. We made the sample card, trimmed pauses, and added the pointer.
 
 excalidraw-export-grid.mp4
+excalidraw-export-grid.webp
 excalidraw-export-grid-result.webp
 excalidraw-export-grid-result-800.webp
-  Recorded in a local Excalidraw web build (MIT) with our Export grid mod. We drew the sample shapes and added the pointer.
+  Exporting a drawing with the grid in Excalidraw.
 
 lightcraft-focus-peaking.mp4
 lightcraft-focus-peaking-result.webp
@@ -694,9 +697,10 @@ openpencil-stress-test-text-result-800.webp
   Recorded in OpenPencil (MIT, local web build) with Stress test text mod (Export sets button also visible in the Export panel), using an invented Harbor trips board; trimmed static pauses and added the pointer overlay.
 
 pireel-correct-all.mp4
+pireel-correct-all.webp
 pireel-correct-all-result.webp
 pireel-correct-all-result-800.webp
-  Recorded in Pireel Studio 0.1.0 (AGPL-3.0-only) web edition with Find and replace mod (Import captions button also visible in the transcript toolbar), using an invented Harbor Route slide and captions; trimmed static pauses and added the pointer overlay.
+  Replacing Brigton with Brighton updates all three matches in Pireel and the caption on screen. Original harbor drawing and sample captions.
 
 excalidraw-insert-equation.mp4
 excalidraw-insert-equation-result.webp
@@ -744,9 +748,10 @@ designcraft-weigh-copies-result-800.webp
   Recorded in DesignCraft 0.22.0 (open source) with the Weigh copies mod, using the built-in Quarterly Spring Issue sample. The Size cover mod is briefly visible in the menu. We trimmed static pauses.
 
 filmcraft-copy-chapters.mp4
+filmcraft-copy-chapters.webp
 filmcraft-copy-chapters-result.webp
 filmcraft-copy-chapters-result-800.webp
-  Recorded in FilmCraft (MIT or Apache-2.0, web build) with the Copy chapters mod, using the built-in Demo Project with three markers. We trimmed static pauses.
+  Copy Chapters copies chapter timestamps from your markers in FilmCraft.
 
 hyperframes-copy-chapters.mp4
 hyperframes-copy-chapters-result.webp
@@ -774,9 +779,10 @@ solidcraft-compare-blanks-result-800.webp
   Recorded in SolidCraft 0.62.0 (open source) with the Compare blanks mod, using the built-in Sample Plate. The Check bed fit mod’s button is also visible. We trimmed static pauses and added the pointer.
 
 pdfcraft-split-spreads.mp4
+pdfcraft-split-spreads.webp
 pdfcraft-split-spreads-result.webp
 pdfcraft-split-spreads-result-800.webp
-  Recorded in PdfCraft (open source web build) with the Split spreads mod, using a made-up PDF. We trimmed static pauses.
+  PdfCraft splits three two-page spreads into six individual pages.
 
 mermaid-number-edges.mp4
 mermaid-number-edges-result.webp
@@ -834,9 +840,10 @@ jsoncrack-find-outliers-result-800.webp
   Recorded in JSON Crack (Apache-2.0) with the Find outliers mod, using made-up Harbor sailings. We trimmed static pauses and added the pointer.
 
 gridcraft-compare-sheets.mp4
+gridcraft-compare-sheets.webp
 gridcraft-compare-sheets-result.webp
 gridcraft-compare-sheets-result-800.webp
-  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0) with the Compare sheets mod, using a made-up workbook with two sheets. We trimmed static pauses, sped it up and added the pointer.
+  GridCraft highlights 22 differences between two sheets.
 
 materialcraft-find-dead-ends.mp4
 materialcraft-find-dead-ends-result.webp
@@ -877,9 +884,10 @@ figcraft-classic-tools-result-800.webp
   https://www.loc.gov/item/2011630476/
 
 figcraft-compare-gaps.mp4
+figcraft-compare-gaps.webp
 figcraft-compare-gaps-result.webp
 figcraft-compare-gaps-result-800.webp
-  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Compare gaps mod, using a made-up row of four squares. We added the pointer.
+  Compare Gaps marks the odd gap in red. It measures 8 px under the tags and 18 px elsewhere. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
 
 audacity-detect-plosives.mp4
 audacity-detect-plosives-result.webp
@@ -891,32 +899,28 @@ audacity-tame-sibilance-result-800.webp
   Recorded in Audacity 4.0.2 (GPL-3.0) with the Tame sibilance mod, using synthetic harmonic voice tones with three harsh sibilant bursts. We captured it frame by frame and sped it up.
 
 figcraft-export-presets.mp4
+figcraft-export-presets.webp
 figcraft-export-presets-result.webp
 figcraft-export-presets-result-800.webp
-  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Export presets mod, using a made-up rectangle. We trimmed static pauses and added the pointer.
+  Presets adds PNG export rows at 1x, 2x and 3x in FigCraft. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
 
 figcraft-merge-shades.mp4
+figcraft-merge-shades.webp
 figcraft-merge-shades-result.webp
 figcraft-merge-shades-result-800.webp
-  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Merge shades mod on our own made-up Where to next? travel cards, selecting six near-identical gray elements. A smooth wipe compares the Merge shades dialog (6 similar shades) and the merged single-fill result with no pointer or menu navigation.
-  Photo: Sunset silhouettes a saguaro cactus in the Sonoran Desert, near Marana, north of Tucson, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
-  https://www.loc.gov/item/2018703803/
-  Photo: Heceta Head Lighthouse, Yachats, Oregon. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
-  https://www.loc.gov/item/2011630340/
-  Photo: Flowers at the Desert Botanical Garden, Phoenix, Arizona. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
-  https://www.loc.gov/item/2011634320/
-  Photo: City at night, Houston, Texas. Carol M. Highsmith Archive, Library of Congress, Prints and Photographs Division. Cropped.
-  https://www.loc.gov/item/2011630476/
+  Merge Shades finds near-identical colors and lets you choose which to keep. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
 
 figcraft-swatch-pinning.mp4
+figcraft-swatch-pinning.webp
 figcraft-swatch-pinning-result.webp
 figcraft-swatch-pinning-result-800.webp
-  Recorded in FigCraft (MIT or Apache-2.0, web build) with the Pinned Swatches mod, using a made-up rectangle. We added the pointer.
+  Pinning a teal swatch in FigCraft and applying it to the title. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
 
 gridcraft-unpivot-columns.mp4
+gridcraft-unpivot-columns.webp
 gridcraft-unpivot-columns-result.webp
 gridcraft-unpivot-columns-result-800.webp
-  Recorded in GridCraft 0.20.0 (MIT or Apache-2.0) with the Unpivot columns mod, using a made-up table. We trimmed static pauses, sped it up and added the pointer.
+  GridCraft turns three monthly columns into nine rows on a new sheet and leaves the original intact.
 
 drawdb-find-unindexed-keys.mp4
 drawdb-find-unindexed-keys-result.webp
@@ -1011,11 +1015,10 @@ Recorded in SVG-Edit 7.5.0 (MIT), Agent-Native web edition, with our Select
 matching paint mod, using a made-up sample drawing. We trimmed pauses and
 added the pointer.
 figcraft-check-tap-zones.mp4
+figcraft-check-tap-zones.webp
 figcraft-check-tap-zones-result.webp
 figcraft-check-tap-zones-result-800.webp
-  Recorded in FigCraft 0.20.0 (MIT OR Apache-2.0) with the Check tap zones mod on our own made-up coffee order screen; the shop and prices are made up. We added the pointer overlay and kept the 48 px audit result as the poster.
-  Coffee Pot, Louis Rorimer and Rokesley Shop, about 1910. Cleveland Museum of Art, CC0 (1991.314.1).
-  https://clevelandart.org/art/1991.314.1
+  Check Tap Zones flags a 42 px Back button on the trail screen. Ridgeline by ArtCraft Team and FigCraft contributors (MIT), Inter (SIL OFL 1.1). See /store-preview/guides/figcraft/CREDITS.md.
 
 wordcraft-find-repeats.mp4
 wordcraft-find-repeats-result.webp
@@ -1036,3 +1039,33 @@ openpencil-copy-all-text.mp4
 openpencil-copy-all-text-result.webp
 openpencil-copy-all-text-result-800.webp
   Recorded in OpenPencil (MIT) web edition running the Copy all text mod on an invented Harbor Ferries card. The clip was retimed to remove duplicated frames and has a pointer overlay; the companion Export sets button is also visible in this build.
+
+ghostty-toggle-tabs.mp4
+ghostty-toggle-tabs.webp
+ghostty-toggle-tabs-result.webp
+ghostty-toggle-tabs-result-800.webp
+  Press Command+B to switch between Shell and Logs in Ghostty. The output is fictional.
+
+cadcraft-group-circles.mp4
+cadcraft-group-circles.webp
+cadcraft-group-circles-result.webp
+cadcraft-group-circles-result-800.webp
+  CADCraft groups 11 circles by their four diameters.
+
+cadcraft-total-paths.mp4
+cadcraft-total-paths.webp
+cadcraft-total-paths-result.webp
+cadcraft-total-paths-result-800.webp
+  Total Paths adds up the selected path lengths in CADCraft.
+
+svgedit-select-matching-paint.mp4
+svgedit-select-matching-paint.webp
+svgedit-select-matching-paint-result.webp
+svgedit-select-matching-paint-result-800.webp
+  Select matching paint selects three coral roofs in SVG-Edit. Choosing teal changes all three.
+
+photocraft-history-wipe.mp4
+photocraft-history-wipe.webp
+photocraft-history-wipe-result.webp
+photocraft-history-wipe-result-800.webp
+  Comparing the earlier and current edits with History Wipe in PhotoCraft.

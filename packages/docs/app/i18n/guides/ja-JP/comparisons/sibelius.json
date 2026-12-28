@@ -5,8 +5,8 @@
       "t": "**LilyPond では音楽をテキストとして編集できます。** 聴くには変換ステップと別のプレーヤーが必要です。"
     },
     "alt:sibelius:quickTake": {
-      "h": "f4d316c8a95d",
-      "t": "**MuseScore Studio** は無料で教えるためや 8 段以上の五線譜に。**LilyPond with Frescobaldi** は再生のしやすさより印刷ページを優先します。**Sibelius** は相手がそのファイルを期待するときに残ります。"
+      "h": "c15beb772985",
+      "t": "**MuseScore Studio**は教育用途や8段を超えるスコアも無料で扱えます。\n**LilyPond with Frescobaldi**は手軽な再生よりも印刷品質を重視しています。\n相手先が専用ファイルを求める場合は**Sibelius**が必要です。"
     },
     "alt:sibelius:overview": {
       "h": "a9d667f9ec6d",

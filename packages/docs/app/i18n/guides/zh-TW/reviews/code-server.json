@@ -85,12 +85,12 @@
       "t": "在 VS Code (OSS) 編輯器中開啟筆記本"
     },
     "rev:code-server:slides[0].alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。搜尋 morning 會在第 1 行和第 4 行標出這個字。接著在底部輸入一則註解，再將它刪除，檔案便回復原狀。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中編輯 TypeScript 檔案裡的 buildAgenda 函式。"
     },
     "rev:code-server:slides[0].clip.alt": {
-      "h": "101195dd15c5",
-      "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。搜尋 morning 會在第 1 行和第 4 行標出這個字。接著在底部輸入一則註解，再將它刪除，檔案便回復原狀。"
+      "h": "04f40ca89d08",
+      "t": "在 VS Code (OSS) 中編輯 TypeScript 檔案裡的 buildAgenda 函式。"
     },
     "rev:code-server:slides[1].alt": {
       "h": "a1393e3ab1ca",

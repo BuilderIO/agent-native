@@ -5,8 +5,8 @@
       "t": "**Quitter Arc implique de décider quelles parties de votre configuration conserver.** Sauvegardez d’abord vos liens, en particulier les onglets non épinglés."
     },
     "alt:arc:quickTake": {
-      "h": "b4285c1612ca",
-      "t": "Choisissez **Zen** pour les espaces, les onglets épinglés et les aperçus de liens. Nous n’avons pas pu vérifier l’importation. **Brave** prend en charge les extensions Chrome et les téléphones, mais vous devrez recréer vos groupes. Gardez **Arc** tant que vous n’avez pas vérifié vos connexions."
+      "h": "1cd05614805e",
+      "t": "Choisissez **Zen** pour les espaces, les épingles et les aperçus de liens. Nous n'avons pas pu vérifier l'importation.\n**Brave** prend en charge les extensions Chrome et les téléphones, mais vous devrez reconstruire vos groupes.\nGardez **Arc** tant que vous n'avez pas vérifié vos connexions."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -265,8 +265,8 @@
       "t": "Brave avec cinq onglets dans la barre latérale gauche, affichant un magazine fictif appelé Larkhollow Journal, avec des photos d’un lac, d’un sommet de montagne et d’un phare côtier"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave avec le panneau Shields ouvert sur une page d’horaire locale, montrant Shields activé, 5 traceurs, des publicités et plus encore bloqués, et les options avancées déployées"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields au-dessus des Cosmic Cliffs de Webb sur une page de la NASA, indiquant quatre traqueurs, publicités et autres éléments bloqués."
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",

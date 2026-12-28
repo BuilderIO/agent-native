@@ -5,8 +5,8 @@
       "t": "**Dein Lieferant kann das Bauteil öffnen und die zugrunde liegende Skizze womöglich trotzdem nicht bearbeiten.** Was muss bei der Übergabe erhalten bleiben?"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "**SOLIDWORKS**, wenn Lieferanten Skizzen und Verbindungen bearbeiten. **SolidCraft** für Browserteile zum selbst Drucken. **FreeCAD**, wenn Zeichnungen und CNC Planung dazukommen."
+      "h": "9d56177a659d",
+      "t": "**SOLIDWORKS**, wenn Zulieferer Skizzen und Verknüpfungen bearbeiten.\n**SolidCraft** für Bauteile im Browser, die du selbst druckst.\n**FreeCAD**, wenn Zeichnungen und CNC-Planung dazukommen."
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -117,8 +117,8 @@
       "t": "Ein in SolidCraft aufgeschnittenes Teil, dessen schraffierte Schnittflächen das Innere zeigen"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
+      "h": "3e69444c1bae",
+      "t": "Ein Bauteil in SolidCraft drehen und zur Ausgangsansicht zurückkehren."
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "Noch nicht testbar"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "Eine graue Platte mit einem erhöhten Zylinder und zwei Löchern in SolidCraft. Durch Ziehen dreht sich die Ansicht etwa ein Drittel um das Teil und dann zurück zur Ausgangsposition."
+      "h": "3e69444c1bae",
+      "t": "Ein Bauteil in SolidCraft drehen und zur Ausgangsansicht zurückkehren."
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

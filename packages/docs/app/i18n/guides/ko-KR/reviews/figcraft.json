@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**FigCraft에서 레이어를 선택하여 크기를 확인하고 CSS를 복사하세요.**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Figma의 Dev Mode에서는 Dev 또는 Full 좌석을 사용하는 팀원이 디자인 옆에서 치수와 코드를 확인할 수 있습니다. FigCraft는 무료지만, Figma로 내보낼 때 치수와 개발자 메모가 포함되지 않으므로 따로 보내세요."
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**둘 다 MCP를 지원하므로 AI 코딩 도우미가 디자인을 읽을 수 있습니다.** Figma 서버는 Code Connect를 통해 디자인을 코드베이스의 구성 요소와 연결할 수 있습니다."
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "레이어를 확인하고 스크린샷을 찍으려면 FigCraft에 별도의 MCP 설정이 필요합니다."
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": "를 바탕으로 작성했습니다. 직접 사용해 보지는 않았습니다."
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraft에서 페이지 너비가 좁아짐에 따라 6개의 여행 카드가 더 적은 열로 자동 정렬되는 모습."
+      "h": "ec3d0e672baf",
+      "t": "FigCraft에서 등산로 사진과 Start hike 버튼이 있는 하이킹 앱 화면을 편집하는 모습."
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraft에서 페이지 너비가 좁아짐에 따라 6개의 여행 카드가 더 적은 열로 자동 정렬되는 모습."
+      "h": "ec3d0e672baf",
+      "t": "FigCraft에서 등산로 사진과 Start hike 버튼이 있는 하이킹 앱 화면을 편집하는 모습."
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft에서 하이킹 앱의 등산로 카드 레이아웃을 조정하는 모습."
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft에서 하이킹 앱의 등산로 카드 레이아웃을 조정하는 모습."
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft에서 등산로 카드의 모서리 반경을 변경하는 모습."
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft에서 등산로 카드의 모서리 반경을 변경하는 모습."
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "기본 버튼의 색상을 바꾸면 하이킹 앱의 연결된 복사본도 함께 업데이트됩니다."
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "FigCraft에서 하이킹 앱 프로토타입을 재생하는 모습."
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "레이어를 확인하고 스크린샷을 찍으려면 FigCraft에 별도의 MCP 설정이 필요합니다."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "하이킹 앱에서 선택된 Start hike 버튼."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike 버튼은 너비 353픽셀, 높이 52픽셀이며 모서리 반경은 16픽셀입니다."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

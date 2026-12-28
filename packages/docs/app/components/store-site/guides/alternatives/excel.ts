@@ -18,7 +18,7 @@ export const excelAlternatives: AlternativesGuide = {
   ],
   lead: "**What has to keep working in your Excel files?** Starting a spreadsheet is easier than moving a workbook full of macros and queries.",
   quickTake:
-    "Keep **Excel** for Power Query, VBA and live co-editing. **LibreOffice Calc** runs some Excel macros for free. **GridCraft** has the most familiar layout.",
+    "Keep **Excel** for Power Query, VBA and live co-editing.\n**LibreOffice Calc** runs some Excel macros for free.\n**GridCraft** has the most familiar layout.",
   overview:
     "**LibreOffice Calc covers the most Excel features on our list.** GridCraft looks and works the most like Excel. GenOffice Sheets puts an AI agent beside your spreadsheet. Univer Sheets is for developers building a spreadsheet into an app.",
   original: {

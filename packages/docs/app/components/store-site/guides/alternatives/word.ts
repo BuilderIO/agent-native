@@ -13,7 +13,7 @@ export const wordAlternatives: AlternativesGuide = {
   slug: "word",
   lead: "**Writing on your own gives you more freedom to switch editors.** When documents go back to Word, page breaks, footnotes and tracked changes can shift.",
   quickTake:
-    "Keep **Microsoft Word** for exact layout and macros. Try **LibreOffice Writer** for long solo projects or **ONLYOFFICE** for shared drafts through a connected service.",
+    "Keep **Microsoft Word** for exact layout and macros.\nTry **LibreOffice Writer** for long solo projects.\nUse **ONLYOFFICE** for shared drafts through a connected service.",
   overview:
     "**Page breaks, footnotes and tracked changes can shift** between editors. All four alternatives are free on Mac, Windows and Linux.\n\nWordCraft has familiar tabs, while LibreOffice Writer lets you manage a long report from its sidebar.\n\nONLYOFFICE lets a team edit one copy online. GenOffice says its assistant can show edits as tracked changes.",
   original: {

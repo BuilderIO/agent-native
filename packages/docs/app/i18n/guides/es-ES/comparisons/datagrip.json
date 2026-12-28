@@ -5,8 +5,8 @@
       "t": "**¿Sueles consultar y exportar datos, o cambiar la estructura de la base de datos?** Renombrar una columna puede romper consultas guardadas."
     },
     "alt:datagrip:quickTake": {
-      "h": "e8b8818266ad",
-      "t": "Elige **DataGrip** para previsualizar cambios de nombre y generar scripts de esquema. **DBeaver** se conecta gratis a muchos tipos de bases de datos. **DbGate** admite MongoDB y exporta a CSV o JSON."
+      "h": "dc6f2d4a7eec",
+      "t": "Elige **DataGrip** para previsualizar renombrados y generar scripts de esquema.\n**DBeaver** se conecta a muchos tipos de bases de datos gratis.\n**DbGate** maneja MongoDB y exporta a CSV o JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

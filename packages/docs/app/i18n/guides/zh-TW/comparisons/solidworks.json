@@ -5,8 +5,8 @@
       "t": "**供應商能開啟您的零件，卻仍沒有辦法編輯塑造它的草圖。** 交接時什麼必須保留下來？"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "供應商需要編輯草圖與配合時用 **SOLIDWORKS**。在瀏覽器中設計並自行列印零件用 **SolidCraft**。需要圖紙與 CNC 規劃一起出現時用 **FreeCAD**。"
+      "h": "9d56177a659d",
+      "t": "若供應商需要編輯草圖與結合條件，請用 **SOLIDWORKS**。\n在瀏覽器設計自印零件就選 **SolidCraft**。\n需要工程圖與 CNC 加工規劃時則選 **FreeCAD**。"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -117,8 +117,8 @@
       "t": "SolidCraft 中剖開的零件，可看見內部，剖切面以剖面線標示"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
+      "h": "3e69444c1bae",
+      "t": "在 SolidCraft 中旋轉零件並返回初始視角。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "目前無法測試"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraft 中的灰色板件，上方有凸起的圓柱和兩個孔。拖曳時，視角繞著零件轉過約三分之一圈，再回到起始位置。"
+      "h": "3e69444c1bae",
+      "t": "在 SolidCraft 中旋轉零件並返回初始視角。"
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

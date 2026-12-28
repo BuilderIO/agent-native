@@ -22,6 +22,8 @@ With N weeks in the window and p points in a week:
 
 Syncthing has 33.5 points over 26 weeks, with 16 full weeks, 6 half weeks and 4 empty ones: 25.5 + 29.2, a C.
 
+Count every commit that reached the main branch in the window, not only first parents. In October 2026 Kdenlive merged `master` into `work/audiolevels` and then moved `master` onto it, so first parents alone skip seven weeks of work and give 77.1 instead of 96.7.
+
 Pull requests opened and merged cover the same weeks and don't set the grade. We leave them off where they cover more than the app.
 
 All of an app's main repositories count together. LilyPond and Frescobaldi share one guide entry, so their weekly points are added. An app that ships another project's program nearly unchanged is graded on that project.

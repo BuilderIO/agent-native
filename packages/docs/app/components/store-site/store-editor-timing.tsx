@@ -2,6 +2,7 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useId, useState, type ReactNode } from "react";
 
+import { ChartMark } from "./store-chart-tooltip";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { EditorOpen, editorOpenMethod } from "./store-editor-open";
@@ -10,8 +11,7 @@ import { Grade, type ScoreRange } from "./store-grade";
 import { Highlights } from "./store-highlights";
 import {
   desktopEditors,
-  formatMilliseconds,
-  formatDuration,
+  taskTimes,
   largeEditorTask,
   extensionHeading,
   textNavigation,
@@ -39,41 +39,39 @@ export function TimeBar({
   task,
   app,
   time,
+  color,
   thin = false,
   children,
 }: {
   task: string;
   app: string;
   time: string;
+  /** The bar’s color class. */
+  color: string | undefined;
   thin?: boolean;
   /** The drawn bar. */
   children: ReactNode;
 }) {
   return (
-    <button
-      type="button"
-      aria-label={`${task.replace(/\n/g, " ")}, ${app}: ${time}`}
-      // Safari doesn’t focus a tapped button by itself.
-      onClick={(event) => event.currentTarget.focus()}
-      onKeyDown={(event) => {
-        if (event.key === "Escape") event.currentTarget.blur();
+    <ChartMark
+      label={`${task.replace(/\n/g, " ")}, ${app}: ${time}`}
+      tip={{
+        title: task,
+        rows: [
+          {
+            name: app,
+            value: time,
+            ...(color && { swatch: { className: color } }),
+          },
+        ],
       }}
       className={
-        "group/bar relative block w-full cursor-default border-0 bg-transparent p-0 text-start focus-visible:outline-2 focus-visible:outline-offset-2 " +
+        "block w-full rounded-sm p-0 hover:brightness-110 focus-visible:outline-offset-2 " +
         (thin ? "py-1" : "py-1.5")
       }
     >
       {children}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute bottom-full end-0 z-30 mb-1 hidden w-max max-w-[min(16rem,75vw)] rounded-md border border-[var(--b-border-default)] bg-popover px-2.5 py-1.5 text-xs font-normal whitespace-normal text-popover-foreground shadow-md group-hover/bar:block group-focus/bar:block"
-      >
-        <span className="block whitespace-pre-line">{task}</span>
-        <span className="block font-medium tabular-nums">
-          {app} · {time}
-        </span>
-      </span>
-    </button>
+    </ChartMark>
   );
 }
 type Row = { task: string; values: number[]; image?: string; names?: string[] };
@@ -89,7 +87,8 @@ export function TimingChart({
   taskLabels?: Record<string, string> | undefined;
 }) {
   const t = useT();
-  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   const [expanded, setExpanded] = useState(false);
   const id = useId();
   return (
@@ -97,8 +96,9 @@ export function TimingChart({
       <figcaption className="mb-3 text-sm text-[var(--b-text-secondary)]">
         {english ? article.median : t("guideSections.medianShorterBarsFaster")}
       </figcaption>
-      <div id={id}>
+      <div id={id} data-chart>
         {rows.map(({ task, values, image, names: editors = names }, index) => {
+          const times = taskTimes(values, locale);
           const displayTask = (!english && taskLabels?.[task]) || task;
           return (
             <div
@@ -137,7 +137,7 @@ export function TimingChart({
               </span>
               {showAll && task === "Launch to Open dialog" ? (
                 <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm tabular-nums">
-                  {values.map((value, i) => (
+                  {times.map((time, i) => (
                     <span
                       key={editors[i]}
                       className="inline-flex items-center gap-2"
@@ -146,7 +146,7 @@ export function TimingChart({
                         compact="inline"
                         name={measurement(editors[i], task)}
                       />
-                      {formatDuration(value)}
+                      {time}
                     </span>
                   ))}
                 </div>
@@ -164,7 +164,11 @@ export function TimingChart({
                       <TimeBar
                         task={displayTask}
                         app={measurement(editors[i], task)}
-                        time={formatDuration(value)}
+                        time={measurement(times[i], task)}
+                        color={timingColor(
+                          names,
+                          measurement(editors[i], task),
+                        )}
                       >
                         <span className="block h-3 rounded-sm bg-white/5">
                           <span
@@ -176,7 +180,7 @@ export function TimingChart({
                           />
                         </span>
                       </TimeBar>
-                      <span className="text-end">{formatDuration(value)}</span>
+                      <span className="text-end">{times[i]}</span>
                     </div>
                   ))}
                 </div>
@@ -383,6 +387,7 @@ function SpeedRow({
   names: string[];
   values: number[];
 }) {
+  const times = taskTimes(values, useOptionalLocale()?.locale);
   const colors: Record<string, string> = {
     "VS Code": "bg-sky-300",
     Zed: "bg-amber-200",
@@ -392,6 +397,7 @@ function SpeedRow({
   return (
     <div
       role="group"
+      data-chart
       aria-label={label}
       className="grid items-center gap-3 border-t border-[var(--b-border-subtle)] py-4 md:grid-cols-[15rem_1fr]"
     >
@@ -411,7 +417,8 @@ function SpeedRow({
             <TimeBar
               task={label}
               app={name}
-              time={formatMilliseconds(measurement(values[i], name))}
+              time={measurement(times[i], name)}
+              color={colors[name]}
             >
               <span className="block h-3 rounded-sm bg-white/5">
                 <span
@@ -422,9 +429,7 @@ function SpeedRow({
                 />
               </span>
             </TimeBar>
-            <span className="text-end">
-              {formatMilliseconds(measurement(values[i], name))}
-            </span>
+            <span className="text-end">{times[i]}</span>
           </div>
         ))}
       </div>

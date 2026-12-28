@@ -6,8 +6,8 @@
       "t": "El dictado gratuito puede eliminar todas las muletillas y aun así **escribir mal el nombre de tu cliente**. ¿Cuánto tendrás que corregir?"
     },
     "alt:wispr-flow:quickTake": {
-      "h": "17793e11efc8",
-      "t": "Elige **Handy** para dictar sin conexión, **Hex** para pulir el texto mientras dictas u **OpenWhispr** para dictar en un iPhone."
+      "h": "6579fa67eb93",
+      "t": "Elige **Handy** para dictado sencillo sin conexión.\nEscoge **Hex** para eliminar muletillas.\nUsa **OpenWhispr** para dictar en un iPhone."
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",

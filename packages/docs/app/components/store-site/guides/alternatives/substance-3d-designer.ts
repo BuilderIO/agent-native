@@ -6,7 +6,7 @@ export const substance3dDesignerAlternatives: AlternativesGuide = {
   slug: "substance-3d-designer",
   lead: "**Does the next artist need to adjust the material, or just use the finished textures?**",
   quickTake:
-    "Keep **Substance 3D Designer** for SBSAR sliders in Painter. Choose **MaterialCraft** for familiar controls and image exports, or **Material Maker** to build game materials.",
+    "Keep **Substance 3D Designer** for SBSAR sliders in Painter.\nChoose **MaterialCraft** for familiar controls and image exports.\nTry **Material Maker** to build game materials.",
   overview:
     "Material Maker has published versions since 2018. MaterialCraft looks more like Designer, but it first shipped in November 2026 and some detailed materials stop with an error.",
   original: {

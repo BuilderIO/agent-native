@@ -6,7 +6,7 @@ export const typoraAlternatives: AlternativesGuide = {
   slug: "typora",
   lead: "**Seeing a formatted page as you type is handy for short drafts.** A thesis also needs citations and a way to organize chapters.",
   quickTake:
-    "Keep **Typora** if you like its live formatting. **MarkText** gives you a similar view for free, with a risk of losing table text. Choose **Zettlr** for books and theses.",
+    "Keep **Typora** if you like its live formatting.\n**MarkText** gives you a similar view for free, with a risk of losing table text.\nChoose **Zettlr** for books and theses.",
   overview:
     "MarkText keeps Typora’s finished-page view. **Save a copy before editing tables.** On Linux, saving a heading change erased parts of an untouched table with a | inside a cell. Switching to source view first kept the text.\n\nZettlr kept the text intact and adds tools for citations and chapters. Some tables still looked like code in Zettlr.",
   original: {

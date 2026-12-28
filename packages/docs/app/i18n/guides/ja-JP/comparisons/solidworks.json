@@ -5,8 +5,8 @@
       "t": "**サプライヤーはあなたの部品を開けても、それを形づくったスケッチを編集する方法を持たないことがあります。** 引き渡しで生き残る必要があるのは何でしょうか？"
     },
     "alt:solidworks:quickTake": {
-      "h": "5d4014f856e7",
-      "t": "サプライヤーがスケッチと結合を編集するなら **SOLIDWORKS**。自分でプリントするブラウザ製部品なら **SolidCraft**。図面と CNC 計画も必要なら **FreeCAD**。"
+      "h": "9d56177a659d",
+      "t": "取引先がスケッチや合致（メイト）を編集するなら**SOLIDWORKS**。\n自分で3Dプリントするパーツをブラウザで作るなら**SolidCraft**。\n図面作成やCNC加工計画が必要になったら**FreeCAD**。"
     },
     "alt:solidworks:overview": {
       "h": "05d770bbc905",
@@ -117,8 +117,8 @@
       "t": "内部を見せるために切り開かれ、切断面にハッチングが施されたSolidCraftの部品"
     },
     "alt:solidworks:app:solidcraft.slides[1].alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
+      "h": "3e69444c1bae",
+      "t": "SolidCraft でパーツを回転させ、元の視点に戻している様子。"
     },
     "alt:solidworks:app:solidcraft.rev.intro": {
       "h": "811b6f5de426",
@@ -765,8 +765,8 @@
       "t": "まだテストできません"
     },
     "alt:solidworks:app:solidcraft.slides[1].clip.alt": {
-      "h": "bc379eb6efb9",
-      "t": "SolidCraftの灰色のプレート。円柱が1つ突き出し、穴が2つ開いています。ドラッグすると、視点が部品の周りを約3分の1周してから、元の位置に戻ります。"
+      "h": "3e69444c1bae",
+      "t": "SolidCraft でパーツを回転させ、元の視点に戻している様子。"
     },
     "alt:solidworks:app:solidcraft.slides[0].caption": {
       "h": "05c4669b86cc",

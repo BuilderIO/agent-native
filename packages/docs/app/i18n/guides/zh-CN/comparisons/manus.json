@@ -5,8 +5,8 @@
       "t": "**Manus 能把一份需求做成成品幻灯片。** 用 OpenClaw 或 Hermes Agent 时，排版要自己收尾。"
     },
     "alt:manus:quickTake": {
-      "h": "d7f0ee47e893",
-      "t": "**Manus** 不用设置就有可展示的托管幻灯片。**Hermes Agent** 自己跑定时任务和聊天应用时用。**OpenClaw** 用于可自行编辑的本地文件和记忆。"
+      "h": "01036c6156a8",
+      "t": "免配置直接生成可展示的托管演示文稿选 **Manus**。\n自己运行定时任务和聊天应用选 **Hermes Agent**。\n需要本地文件和可自行编辑的记忆选 **OpenClaw**。"
     },
     "alt:manus:overview": {
       "h": "4d0f6f8d8479",

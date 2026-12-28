@@ -5,8 +5,8 @@
       "t": "**시트에 다른 사람이나 다른 시트의 실시간 업데이트가 필요한가요?** 로컬 통합 문서는 겉보기에 멀쩡해도 오래된 결과를 보여 줄 수 있습니다."
     },
     "alt:google-sheets:quickTake": {
-      "h": "43afb28d928c",
-      "t": "공유 예산표와 IMPORTRANGE에는 **Google Sheets**를 유지하세요. 로컬 Excel 파일에는 **LibreOffice Calc**를 사용하세요. **GridCraft**에서는 수정 후 수식 결과를 확인하세요."
+      "h": "4001dbab7e59",
+      "t": "공유 예산표와 IMPORTRANGE를 쓴다면 **Google Sheets**를 유지하세요.\n로컬 Excel 파일 작업에는 **LibreOffice Calc**를 사용하세요.\n**GridCraft**에서는 편집 후 수식 결과를 꼭 확인하세요."
     },
     "alt:google-sheets:overview": {
       "h": "a2ccc71a5d70",

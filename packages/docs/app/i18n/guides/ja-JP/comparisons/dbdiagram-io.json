@@ -5,8 +5,8 @@
       "t": "**白紙のスケッチから始めますか、それとも既存のデータベースから始めますか？** 前者には設計変更のしやすさが、後者には信頼できるインポート機能が求められます。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "c8033aea2755",
-      "t": "新しいDBML設計と無料のSQLエクスポートには**drawDB**を使いましょう。SQLや稼働中のデータベースから始めるなら**ChartDB**、図の公開やVS Code内での作業には**dbdiagram.io**を選んでください。"
+      "h": "09a2cf38f408",
+      "t": "新しいDBML設計と無料のSQLエクスポートには**drawDB**を使用してください。\nSQLや稼働中のデータベースから始めるなら**ChartDB**を選びましょう。\n図の公開やVS Code内での作業には**dbdiagram.io**を選びましょう。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -149,12 +149,12 @@
       "t": "下に crew_members テーブルを入力し、図のそばに DBML テキストとして表示された架空の flights データベースが drawDB にあります"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].alt": {
-      "h": "36884e8b02b3",
-      "t": "drawDBで、架空のharbor_ferriesテーブルのStructureパネルにあるフィールドエディターにフィールド名を入力しています。"
+      "h": "69a22595520e",
+      "t": "drawDB で DBML を入力すると、ferries にリンクされた sailings テーブルが追加されます。"
     },
     "alt:dbdiagram-io:app:drawdb.slides[4].clip.alt": {
-      "h": "36884e8b02b3",
-      "t": "drawDBで、架空のharbor_ferriesテーブルのStructureパネルにあるフィールドエディターにフィールド名を入力しています。"
+      "h": "69a22595520e",
+      "t": "drawDB で DBML を入力すると、ferries にリンクされた sailings テーブルが追加されます。"
     },
     "alt:dbdiagram-io:app:drawdb.rev.intro": {
       "h": "d5f5026e5f5c",

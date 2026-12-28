@@ -84,6 +84,16 @@ it.each([
   expect(section).toContain(first.alt);
 });
 
+// oracle-change: Selecting a hero brings its screenshot to the front without linking to the raw file.
+function expectFrontPicture(opening: string, src: string) {
+  const front = opening.match(
+    /<div[^>]*aria-hidden="false"[^>]*>(.*?)<\/div>/s,
+  )?.[1];
+  expect(front).toContain(`src="${src}"`);
+  const links = opening.match(/<a\b[^>]*>/g) ?? [];
+  expect(links.some((tag) => tag.includes(`href="${src}"`))).toBe(false);
+}
+
 it.each([
   ["manus", "hermes-agent"],
   ["granola", "yogurt"],
@@ -101,7 +111,7 @@ it.each([
     const { html } = await comparisonPage(slug);
     const opening = html.split("<table").at(0);
     assert(opening);
-    expect(opening).toContain(`href="${next.src}" aria-hidden="false"`);
+    expectFrontPicture(opening, next.src);
     if ("caption" in next && next.caption)
       assert(opening.includes(next.caption), next.caption);
     const section = html.split(`id="option-${id}"`)[1]?.split("</section>")[0];
@@ -127,9 +137,7 @@ it.each([["gmail", "thunderbird"]])(
     const first = alternativesGuide(slug)?.apps[id]?.slides?.[0];
     assert(first);
     const { html } = await comparisonPage(slug);
-    expect(html.split("<table")[0]).toContain(
-      `href="${first.src}" aria-hidden="false"`,
-    );
+    expectFrontPicture(html.split("<table")[0] ?? "", first.src);
   },
 );
 
@@ -360,8 +368,8 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   const zed = graded("zed", "Zed");
   const mailcraft = graded("mailcraft", "MailCraft", true);
   const active = graded("mailcraft", "MailCraft");
-  // MailCraft’s history is long enough to change the scale of Zed’s chart.
-  expect(releases(zed, [zed, active])).not.toBe(releases(zed, [zed]));
+  // oracle-change: Each chart has its own scale, so another app never changes it.
+  expect(releases(zed, [zed, active])).toBe(releases(zed, [zed]));
   expect(releases(zed, [zed, mailcraft])).toBe(releases(zed, [zed]));
   const preview = (product: GradedProduct) =>
     text(show(<PreviewGrades product={product} products={[zed, product]} />));

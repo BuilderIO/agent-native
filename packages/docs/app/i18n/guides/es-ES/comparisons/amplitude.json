@@ -5,8 +5,8 @@
       "t": "**Cambiar de herramienta de analítica puede implicar reconstruir tus paneles.** Empezar de cero te da más libertad para decidir qué medir."
     },
     "alt:amplitude:quickTake": {
-      "h": "90138f5fe643",
-      "t": "Quédate con **Amplitude** para los gráficos y cohortes que ya tienes. Elige **PostHog** para feature flags y seguimiento de errores, o aloja **Umami** tú mismo para embudos y grabaciones de sesiones sin tarifas por evento."
+      "h": "9b6769ade5af",
+      "t": "Quédate con **Amplitude** para gráficos y cohortes existentes.\nElige **PostHog** para feature flags y seguimiento de errores.\nAloja **Umami** por tu cuenta para embudos y repeticiones sin pagar por evento."
     },
     "alt:amplitude:overview": {
       "h": "b9ef890b0e20",

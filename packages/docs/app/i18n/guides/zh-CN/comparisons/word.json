@@ -5,8 +5,8 @@
       "t": "**独自写作时更换编辑器更自由。**但文档一旦发回 Word，分页符、脚注和修订记录都可能错位。"
     },
     "alt:word:quickTake": {
-      "h": "2e4c75a51019",
-      "t": "需要精确排版和宏就保留 **Microsoft Word**。长篇个人项目可以试试 **LibreOffice Writer**，通过联网服务协作草稿则用 **ONLYOFFICE**。"
+      "h": "6e03d17c6f53",
+      "t": "需要精确排版和宏功能时保留 **Microsoft Word**。\n个人长篇文档试试 **LibreOffice Writer**。\n通过连接的服务协作起草文档用 **ONLYOFFICE**。"
     },
     "alt:word:overview": {
       "h": "3c75a63f6897",

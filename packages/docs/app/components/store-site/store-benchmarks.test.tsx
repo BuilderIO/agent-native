@@ -445,7 +445,10 @@ it("links each app in a single row and keeps grade explanations in the desktop c
     "/apps/reviews/excalidraw/",
   );
   expect(row.querySelector("th [aria-expanded]")).toBeNull();
-  expect(row.cells.item(2)?.querySelector("a, button")).toBeNull();
+  // oracle-change: Overall links straight to the same study as the app name.
+  expect(row.cells.item(2)?.querySelector("a")?.getAttribute("href")).toBe(
+    row.querySelector("th a")?.getAttribute("href"),
+  );
   const grades = Array.from(row.cells).slice(3);
   expect(grades).toHaveLength(benchmarkFields.length);
   const performanceLink =
@@ -771,7 +774,10 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     const tr = header?.closest("tr");
     if (!tr) throw new Error("Missing score row for " + app);
     const panel = tr.cells.item(2);
-    expect(panel?.querySelector("a, button")).toBeNull();
+    // oracle-change: Overall links straight to the same study as the app name.
+    expect(panel?.querySelector("a")?.getAttribute("href")).toBe(
+      tr.querySelector("th a")?.getAttribute("href"),
+    );
     // oracle-change: Our own apps waiting only for reviews say how Overall works instead.
     const expected = onlyWaitsForReviews(app, waiting)
       ? ["weighted average"]
@@ -1133,9 +1139,10 @@ it("lets a long name in the chart break before an inner capital", () => {
       {null}
     </Ranking>,
   );
+  // oracle-change: The chart tooltip names the app, so the name has no title of its own.
   const name = view
     .getByRole("link", { name: /^muCommander · / })
-    .querySelector("[title]");
+    .querySelector("wbr")?.parentElement;
   expect(name?.innerHTML).toBe("mu<wbr>Commander");
   expect(name?.textContent).toBe("muCommander");
 });
@@ -1161,4 +1168,22 @@ it("starts the chart over after another filter or weight", () => {
   press(view, "Next apps in the chart");
   press(view, "Reset");
   expect(chart(view)).toEqual(top());
+});
+
+it("shows a bar’s grades in the chart tooltip and never underlines its name", () => {
+  const view = show(<StoreBenchmarks rows={benchmarkRows()} />);
+  const [link] = view.getAllByRole("link", { name: / · [\d.]+$/ }) as [
+    HTMLElement,
+  ];
+  fireEvent.pointerMove(link, {
+    pointerType: "mouse",
+    clientX: 40,
+    clientY: 90,
+  });
+  const tip = link.querySelector('[role="tooltip"]');
+  expect(tip?.textContent).toContain("Features");
+  expect(tip?.textContent).toContain("Development");
+  fireEvent.pointerLeave(link, { pointerType: "mouse" });
+  expect(link.querySelector('[role="tooltip"]')).toBeNull();
+  expect(view.container.innerHTML).not.toContain("group-hover:underline");
 });

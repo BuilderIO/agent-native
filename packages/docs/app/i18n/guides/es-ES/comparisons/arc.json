@@ -5,8 +5,8 @@
       "t": "**Dejar Arc implica decidir qué partes de tu configuración quieres conservar.** Guarda tus enlaces primero, sobre todo las pestañas sin fijar."
     },
     "alt:arc:quickTake": {
-      "h": "b4285c1612ca",
-      "t": "Elige **Zen** para espacios, pestañas fijadas y vistas previas de enlaces. No pudimos verificar la importación. **Brave** admite extensiones de Chrome y móviles, pero tendrás que reconstruir los grupos. Quédate con **Arc** hasta haber comprobado tus inicios de sesión."
+      "h": "1cd05614805e",
+      "t": "Elige **Zen** por espacios, pestañas fijadas y vistas previas de enlaces. No pudimos verificar la importación.\n**Brave** admite extensiones de Chrome y móviles, pero tendrás que rehacer los grupos.\nQuédate con **Arc** hasta que hayas comprobado los inicios de sesión."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -265,8 +265,8 @@
       "t": "Brave con cinco pestañas en la barra lateral izquierda, donde se muestra una revista ficticia llamada Larkhollow Journal con fotos de un lago, una cumbre y un faro costero"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave con el panel Shields abierto sobre una página de programación local, mostrando Shields activado, 5 rastreadores, anuncios y más bloqueados, y las opciones avanzadas expandidas"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields sobre Cosmic Cliffs del telescopio Webb en una página de la NASA, mostrando cuatro rastreadores, anuncios y otros elementos bloqueados."
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",

@@ -182,7 +182,9 @@ const deadOnTranslatedPages = new Set([
   "file-compatibility",
 ]);
 const unlinked = "flex min-h-14 items-center px-3 py-2 ";
-const cell = unlinked + "no-underline! hover:bg-[var(--b-bg-raised)]";
+const cell =
+  unlinked +
+  "no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:bg-black/5 dark:focus-visible:bg-white/5 focus-visible:outline-2 focus-visible:-outline-offset-2";
 const besideEdge =
   " min-[360px]:max-[460px]:min-w-min min-[360px]:max-[460px]:max-w-12 min-[360px]:max-[460px]:wrap-normal";
 const plain =
@@ -191,12 +193,18 @@ const plain =
 export function QuickTake({ text }: { text: string }) {
   const t = useT();
   return (
-    <p className="m-0 text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
-      <strong className="me-2 font-medium text-[var(--b-text-primary)]">
+    <div className="text-pretty text-base leading-relaxed text-[var(--b-text-secondary)]">
+      <strong className="font-medium text-[var(--b-text-primary)]">
         {t("grades.quickTake")}
-      </strong>{" "}
-      <Highlights text={text} />
-    </p>
+      </strong>
+      <ul className="m-0 mt-1 list-none space-y-1 p-0">
+        {text.split("\n").map((choice) => (
+          <li key={choice}>
+            <Highlights text={choice} />
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
@@ -365,7 +373,7 @@ export function GradeTable({
         </table>
       </div>
       {((english && about) || everyNote.length > 0) && (
-        <GuideQuestion question={t("grades.about")}>
+        <GuideQuestion compact question={t("grades.about")}>
           <div className="pb-6">
             {english && lines(details)}
             {[...everyNote, ...(english ? files : [])].map((text) => (
@@ -467,12 +475,13 @@ function Row({
         {href ? (
           <a
             href={localizeStoreHref(href, locale)}
-            className={label + " group/app no-underline!"}
+            className={
+              label +
+              " group/app rounded no-underline! hover:bg-black/5 dark:hover:bg-white/5 focus-visible:outline-2"
+            }
           >
             {icon}
-            <span className="underline-offset-4 group-hover/app:underline">
-              {name}
-            </span>
+            <span>{name}</span>
             <IconArrowDown
               size={15}
               aria-hidden
@@ -546,7 +555,13 @@ function Row({
           );
           const grade = (
             <>
+              {i === 0 && reason && (
+                <span className="sr-only">
+                  {name} {columnLabels[i]}{" "}
+                </span>
+              )}
               {mark}
+              {i === 0 && reason && <span className="sr-only">{reason}</span>}
               {sample && <span className="sr-only"> {sample}</span>}
             </>
           );
@@ -555,7 +570,21 @@ function Row({
               key={columnKeys[i]}
               className={"p-0" + above + (shown.indexOf(true) < i ? line : "")}
             >
-              {panel ? (
+              {i === 0 ? (
+                product.href ? (
+                  <a
+                    className={cell}
+                    href={localizeStoreHref(product.href, locale)}
+                    aria-label={[name, columnLabels[i], text, reason]
+                      .filter(Boolean)
+                      .join(" · ")}
+                  >
+                    {grade}
+                  </a>
+                ) : (
+                  <span className={unlinked}>{grade}</span>
+                )
+              ) : panel ? (
                 <GradeLink
                   name={name}
                   {...panel}

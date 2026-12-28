@@ -5,8 +5,8 @@
       "t": "**製作 Podcast 時，你可能只需要清理人聲。**但完整混音則需要控制多條音軌合在一起的聽覺效果。"
     },
     "alt:audition:quickTake": {
-      "h": "c2ebc06240cd",
-      "t": "去除旁白中的穩定雜音可用 **Audacity**，將乾淨音軌進行混音可用 **SoundCraft**，高難度音訊修復或 OMF 交接則使用 **Adobe Audition**。"
+      "h": "ae735c48ef30",
+      "t": "消除旁白中的穩定背景雜音可用 **Audacity**。\n混音乾淨音軌建議選擇 **SoundCraft**。\n遇到高難度音訊修復或 OMF 專案交付時，請保留 **Adobe Audition**。"
     },
     "alt:audition:overview": {
       "h": "d6bd6acf4af9",
@@ -129,12 +129,12 @@
       "t": "Kevin MacLeod"
     },
     "alt:audition:app:audacity.slides[1].alt": {
-      "h": "8c3da430ac1e",
-      "t": "Audacity 4 中一句口說句子，從 1.18 秒到 1.74 秒標亮了一個字。平滑的擦拭把選取的字換成一塊實心的 1,000 Hz 正弦音色，之後再還原口說波形。已裁切。"
+      "h": "6f14357db6b9",
+      "t": "在 Audacity 中於第 59 秒處修剪人聲錄音並復原剪輯。"
     },
     "alt:audition:app:audacity.slides[1].clip.alt": {
-      "h": "8c3da430ac1e",
-      "t": "Audacity 4 中一句口說句子，從 1.18 秒到 1.74 秒標亮了一個字。平滑的擦拭把選取的字換成一塊實心的 1,000 Hz 正弦音色，之後再還原口說波形。已裁切。"
+      "h": "6f14357db6b9",
+      "t": "在 Audacity 中於第 59 秒處修剪人聲錄音並復原剪輯。"
     },
     "alt:audition:app:audacity.rev.intro": {
       "h": "ddba946d58f5",

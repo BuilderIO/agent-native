@@ -1505,7 +1505,8 @@ it("splits blank-line paragraphs in timed and untimed WorkflowTrial summaries", 
   ]);
 });
 
-it("rounds a matched median to two decimal places in the chart", () => {
+// oracle-change: Times in the chart keep a decimal only to tell two apps apart.
+it("shows a matched median in whole milliseconds in the chart", () => {
   // oracle-change: Use synthetic samples in place of the withdrawn browser runs.
   const names = ["A", "B"];
   const trial: Trial = {
@@ -1519,7 +1520,7 @@ it("rounds a matched median to two decimal places in the chart", () => {
     ],
   };
   const view = render(<WorkflowTrial trial={trial} names={names} />);
-  expect(within(view.getByRole("figure")).getByText("120.01 ms")).toBeTruthy();
+  expect(within(view.getByRole("figure")).getByText("120 ms")).toBeTruthy();
 });
 
 it("keeps five verified fits per app without grading Lucidchart navigation", () => {
@@ -1634,8 +1635,12 @@ it("keeps the old database timings out of the archive and the guide", () => {
 it("grades all four editors on the Final Cut Pro page from one test", () => {
   const data = storeFieldwork("en-US", "final-cut-pro");
   assert.isDefined(data?.trial);
-  const [exporting, ...rest] = data.additionalTrials ?? [];
+  const [exporting, others, ...rest] = data.additionalTrials ?? [];
   assert.isDefined(exporting);
+  // oracle-change: A December 28 test without Final Cut Pro adds times that set no grade.
+  assert.isDefined(others);
+  expect(others.graded).toBeUndefined();
+  expect(others.runs.map(({ app }) => app)).not.toContain("Final Cut Pro");
   expect(rest).toEqual([]);
   const timed = ["Final Cut Pro", "Kdenlive", "FilmCraft", "Shotcut"];
   expect(data.trial.runs.map(({ app }) => app)).toEqual(timed);

@@ -1063,7 +1063,7 @@ const koKR = {
       "cadcraft-group-circles":
         "독립된 원을 지름별로 비교하고 레이어별로 중심 좌표를 복사합니다.",
       "filmcraft-copy-chapters":
-        "타임라인 마커를 YouTube 챕터로 미리 보고 타임스탬프를 복사하세요.",
+        "YouTube 동영상용으로 마커에서 챕터 타임스탬프를 복사합니다.",
       "filmcraft-zoom-clicks":
         "기록한 클릭을 동영상 클립에서 편집할 수 있는 줌 키프레임으로 변환하세요.",
       "zed-test-screenshot":
@@ -1122,7 +1122,7 @@ const koKR = {
       "presenton-comments": "@Claude에게 슬라이드 다듬기를 요청합니다.",
       "presenton-flag-overflow": "텍스트가 잘린 슬라이드로 이동합니다.",
       "pireel-import-captions":
-        "SRT 파일을 타임라인에서 편집할 수 있는 자막으로 가져옵니다.",
+        "Import SRT를 클릭하고 .srt 파일을 선택해 편집 가능한 자막을 타임라인에 추가합니다.",
       "pireel-correct-all":
         "자막 시간을 바꾸지 않고 각 자막 안에서 반복되는 텍스트를 바꿉니다.",
       "musescore-find-parallels":
@@ -1329,7 +1329,7 @@ const koKR = {
       "dbeaver-copy-mermaid":
         "편집 가능한 데이터베이스 관계 다이어그램을 README에 바로 붙여넣으세요.",
       "ghostty-toggle-tabs":
-        "사이에 다른 탭이 여섯 개 있어도 로그와 셸 사이를 바로 오갈 수 있습니다.",
+        "Command+B를 눌러 Shell과 Logs 사이를 전환합니다. 데모에서는 가상의 출력을 사용합니다.",
       "zed-compare-syntax":
         "서식 수정이 가득한 파일에서 바뀐 표현식 하나만 확인하세요.",
       "zed-open-workspace":
@@ -1861,6 +1861,7 @@ const koKR = {
     notFoundTitle: "페이지를 찾을 수 없음",
     notFoundBody: "찾는 페이지가 없거나 이동되었습니다.",
     goHome: "홈으로",
+    refresh: "페이지 새로고침",
     readDocs: "문서 읽기",
     genericTitle: "문제가 발생했습니다",
     genericBody: "예상치 못한 오류가 발생했습니다.",
@@ -4821,8 +4822,8 @@ const koKR = {
       "{{name}}에 **추가하고 싶은 기능**을 Agent-Native에 설명하세요. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
-    devChartsWeekly:
-      "주별로 센 변경 수를 같은 눈금으로 표시합니다. 각 차트는 앱에서 처음 센 주부터 시작합니다.",
+    chartScale:
+      "차트마다 눈금이 다르므로 막대 높이가 아니라 숫자를 비교하세요. ‘보통’은 건수가 있었던 주 또는 달의 중간값입니다.",
     downloadMeasurements: "측정값 {{count}}개 다운로드(CSV)",
     publisherImage: "제작사 제공 이미지",
     appWithMod: "{{mod}} 모드를 적용한 {{app}}",
@@ -4866,6 +4867,38 @@ const koKR = {
       "오픈 소스 앱에서는 코드 100줄 이상을 바꾼 변경을 1, 10~99줄을 바꾼 변경을 0.5로 셉니다. 한 주는 최대 20까지 셉니다. 비공개 소스 앱은 1년에 한 번의 업데이트뿐이면 C를 넘을 수 없습니다. 서비스가 끝났거나 아무것도 출시하지 않은 앱은 F입니다. 아직 다 세지 못한 앱은 이전 등급을 유지합니다.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "{{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
+      weekNew:
+        "시작한 뒤 {{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
+      weekSome:
+        "{{total}}주 중 {{busy}}주에 변경이 있었고, 그런 주에는 보통 약 {{usual}}건이었습니다.",
+      weekFew: "{{total}}주 중 {{busy}}주에만 변경이 있었습니다.",
+      weekNone: "이 {{total}}주 동안 집계된 변경이 없었습니다.",
+      monthAll: "매달 개선이 있었고, 보통 한 달에 약 {{usual}}건이었습니다.",
+      monthAllLeast:
+        "매달 개선이 있었고, 보통 한 달에 {{usual}}건 이상이었습니다.",
+      monthEvery: "매달 개선이 있었습니다.",
+      monthSome:
+        "{{total}}개월 중 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 약 {{usual}}건이었습니다.",
+      monthSomeLeast:
+        "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 {{usual}}건 이상이었습니다.",
+      monthFew: "{{total}}개월 중 {{busy}}개월에만 개선이 있었습니다.",
+      monthLeast: "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었습니다.",
+      monthFixes: "수정만 나왔고 개선은 없었습니다.",
+      monthNone: "이 {{total}}개월 동안 발표된 개선이 없었습니다.",
+      monthUnread: "확인할 수 있었던 달에는 개선을 찾지 못했습니다.",
+    },
+    week: "주별로 센 변경 수",
+    month: "월별로 발표된 개선 수",
+    weekScale: "가장 높은 막대: 한 주 {{count}}건",
+    monthScale: "가장 높은 막대: 한 달 {{count}}건",
+    changes: "집계된 변경",
+    improvements: "개선",
+    notRead: "이 달은 확인할 수 없었습니다",
+    notReadKey: "확인할 수 없었던 달",
+    unread: "{{date}}: 이 달은 확인할 수 없었습니다",
     activity: {
       fromChangeLog:
         "draw.io는 각 릴리스를 코드 변경 한 건으로 공개하므로 변경 기록의 개선 사항을 셉니다.",
@@ -4889,10 +4922,8 @@ const koKR = {
       kept: "최근 작업 집계를 마치지 못해 이전 등급을 유지합니다.",
       uncounted: "아직 {{app}}의 최근 작업을 집계하지 않았습니다.",
     },
-    monthlyChanges: "월별 발표된 개선 수, {{from}}~{{to}}.",
     weekOf: "{{date}} 주: 변경 {{count}}건",
     inMonth: "{{date}}: 개선 {{count}}건",
-    unread: "{{date}}: 확인하지 않음",
     weeklyChanges: "주별로 센 변경 수, {{from}}~{{to}}.",
     can: "{{app}}가 할 수 있는 것",
     half: "부분 지원 또는 모드는 절반으로 계산합니다.",

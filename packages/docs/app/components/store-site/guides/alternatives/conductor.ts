@@ -10,7 +10,7 @@ export const conductorAlternatives: AlternativesGuide = {
   ],
   lead: "**Where should your agents work?** You can run tasks in the cloud or give each agent a separate copy of your project on your computer.",
   quickTake:
-    "Choose **Conductor** for cloud agents on Mac, **T3 Code** for multi-repo work on Windows or Linux and **Emdash** for a free workspace per task.",
+    "Choose **Conductor** for cloud agents on Mac.\nUse **T3 Code** for multi-repo work on Windows or Linux.\nTry **Emdash** for a free workspace per task.",
   overview:
     "**T3 Code lists conversations, while Conductor and Emdash list tasks as workspaces.** Conductor puts the pull request beside the chat so you can see what’s left before you merge. T3 Code brings a conversation back to the top when an agent needs an answer. Emdash gives each task its own copy of the project, with the changes and pull request in the same window.",
   original: {

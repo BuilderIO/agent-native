@@ -85,8 +85,8 @@
       "t": "Quatre parties de couleurs différentes dans l’éditeur de notes de Helio, avec A Dorian et A Ionian indiqués en haut"
     },
     "rev:helio:perf": {
-      "h": "ac18dc5b229c",
-      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Les morceaux plus petits peuvent sembler plus rapides, mais nous n'en avons chronométré aucun.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
+      "h": "93cec7dae87e",
+      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Dans un morceau plus petit, déplacer la ligne de basse a pris environ une demi-seconde, mais l'audio a saturé à l'export au volume par défaut.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -377,8 +377,8 @@
       "t": "Ableton et Live sont des marques déposées d’Ableton AG, qui n’a aucun lien avec ce guide."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "ac18dc5b229c",
-      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Les morceaux plus petits peuvent sembler plus rapides, mais nous n'en avons chronométré aucun.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
+      "h": "93cec7dae87e",
+      "t": "**Helio et Ableton Live sont restés rapides avec un morceau très dense.** openDAW nous a fait attendre lors du déplacement de chaque note et de l'enregistrement de l'audio. Dans un morceau plus petit, déplacer la ligne de basse a pris environ une demi-seconde, mais l'audio a saturé à l'export au volume par défaut.\n\nCes résultats concernent le site web d'openDAW. Get installe une autre édition."
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",

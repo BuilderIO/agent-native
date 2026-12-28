@@ -126,8 +126,8 @@
   },
   "Codex CLI": {
     "label": "Free",
-    "note": "The open-source coding agent is free. OpenAI models need a ChatGPT plan or API credit. Models on your own computer through Ollama or LM Studio need neither.",
-    "url": "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/README.md"
+    "note": "The CLI is free to install. For OpenAI models, sign in with a ChatGPT account that includes CLI access or use a separately billed API key. Local models through Ollama or LM Studio need neither.",
+    "url": "https://developers.openai.com/codex/auth/"
   },
   "ComfyUI": {
     "label": "Free",

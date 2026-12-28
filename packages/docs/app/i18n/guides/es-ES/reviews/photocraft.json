@@ -721,12 +721,12 @@
       "t": "En la versión que instalas aquí, un trazo rápido con ratón se veía suave, pero **cambiar el tamaño o la dureza del pincel no cambió la línea**."
     },
     "rev:photocraft:story:brush-strokes.clip.alt": {
-      "h": "be818efaafa0",
-      "t": "El editor web de PhotoCraft en un lienzo blanco en blanco con la herramienta Pincel seleccionada donde arrastrar por el lienzo pinta una curva S negra suave y actualiza el histograma, y luego deshacer limpia el lienzo de nuevo"
+      "h": "6db52bff5e06",
+      "t": "Pintando pinceladas sobre la foto de un faro costero en el espacio de trabajo predeterminado de PhotoCraft."
     },
     "rev:photocraft:story:removing-objects.clip.alt": {
-      "h": "f8c755c8441d",
-      "t": "Editor web de PhotoCraft con una foto sintética del cielo donde el Pincel corrector de manchas elimina una pequeña mota de polvo oscura del cielo abierto y deshacer restaura la imagen original con la mota"
+      "h": "f0d5796d1b97",
+      "t": "Quitando un salvavidas de la arena de la playa con la herramienta de corrección en el espacio de trabajo predeterminado de PhotoCraft."
     },
     "rev:photocraft:compat.warning": {
       "h": "28e51189ed61",

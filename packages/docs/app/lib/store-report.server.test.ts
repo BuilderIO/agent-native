@@ -345,7 +345,12 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
       const parts = edition?.markdown?.split(heading);
       expect(parts).toHaveLength(2);
       expect(parts?.[1]?.split("\n")[0]).toBeTruthy();
-      expect(parts?.[1]?.startsWith(page.quickTake)).toBe(locale === "en-US");
+      // oracle-change: Each recommendation now has its own Markdown bullet.
+      const choices = page.quickTake
+        .split("\n")
+        .map((choice) => "- " + choice)
+        .join("\n");
+      expect(parts?.[1]?.startsWith(choices)).toBe(locale === "en-US");
     }
     expect(pages.some(({ path }) => path === guide.path)).toBe(true);
     expect(

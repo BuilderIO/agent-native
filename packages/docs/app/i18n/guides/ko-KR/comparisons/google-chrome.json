@@ -5,8 +5,8 @@
       "t": "**Chrome을 떠나는 한 가지 이유는 Chrome이 버린 확장을 계속 사용하는 것입니다.** 원래의 uBlock Origin은 어디에서 여전히 사용할 수 있을까요?"
     },
     "alt:google-chrome:quickTake": {
-      "h": "cd74b4fedfab",
-      "t": "**Firefox**는 최고의 만능형입니다. Chrome 확장을 유지하고 싶나요? **Brave**. 탭에 짓눌리나요? **Zen**의 프로젝트 워크스페이스가 뛰어납니다."
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox**가 가장 무난한 만능 브라우저예요.\n**Brave**는 기존 Chrome 확장 프로그램을 그대로 쓸 수 있게 해줘요.\n**Zen**은 프로젝트별 워크스페이스로 탭을 깔끔하게 정리해줘요."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -145,8 +145,8 @@
       "t": "**Brave에는 자체 동기화가 있습니다.** 탭을 휴대폰에 담으려면 거기에도 Brave가 필요합니다. 사람 한 사람은 자신이 인간인지 확인하는 것을 더 많이 본다고도 보고합니다."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "로컬 일정 페이지 위에 Shields 패널이 열린 Brave 화면으로, Shields가 켜져 있고 트래커 5개, 광고 등이 더 차단됐으며 확장된 고급 옵션을 보여준다"
+      "h": "14a8395c5b4c",
+      "t": "NASA 페이지의 Webb 우주망원경 Cosmic Cliffs 위에 열린 Brave Shields로, 추적기와 광고 등 4개 항목이 차단된 상태가 표시됩니다."
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -853,16 +853,16 @@
       "t": "NASA Earth Observatory 페이지를 보여 주며 왼쪽 사이드바에 탭이 내려가는 Google Chrome 화면"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "macOS에서 Firefox가 NASA의 Earth 페이지를 열고 있으며, 우주에서 본 지구 사진 위에 Earth 탭과 science.nasa.gov 주소창이 보이고, 옆에는 Earth, Your home. Our mission.이라는 문구가 표시되어 있다."
+      "h": "9453ba58f4d5",
+      "t": "교토 가이드 옆에 Japan trip과 Try this food로 묶인 세로 탭을 표시한 Firefox."
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "macOS의 Firefox가 NASA의 Moon 페이지에서 Reader View로 열려 있고, Earth, Mars, Earth's Moon 탭과 science.nasa.gov 주소창이 Caela Barry의 기사 Earth's Moon 위에 있으며, 그 왼쪽에 Reader View 컨트롤이 있는 모습"
+      "h": "5deda5df7a49",
+      "t": "Firefox 읽기 도구 보기로 연 O. Henry의 The Gift of the Magi."
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "macOS의 Firefox가 NASA의 Apollo 11 페이지로 열려 있고, Apollo 11 탭과 nasa.gov 주소창이 임무 정보 위에 있으며, 달에서 펼쳐진 U.S. flag를 마주 보고 있는 Buzz Aldrin의 사진이 있는 모습"
+      "h": "f844a6c06b99",
+      "t": "오코노미야키 레시피 위에 떠 있는 Firefox 창에서 재생 중인 Spring."
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
       "h": "075fedb677a3",

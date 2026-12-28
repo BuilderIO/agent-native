@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**在 FigCraft 中選取圖層以查看其尺寸並複製其 CSS。**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Figma 的 Dev Mode 會在設計旁顯示尺寸和程式碼，供擁有 Dev 或 Full 席位的團隊成員使用。FigCraft 免費，但匯出的 Figma 檔案不包含尺寸和開發人員備註，因此請另外傳送這些資訊。"
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**兩者都支援 MCP，讓 AI 程式碼助理讀取設計。**Figma 的伺服器可透過 Code Connect，將設計連結到程式碼庫中的元件。"
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "FigCraft 需要另外設定 MCP，才能檢視圖層和擷取螢幕截圖。"
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": "。我們尚未試用這些功能。"
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "在 FigCraft 中，隨著頁面變窄，六張旅遊卡片換行排列成較少的欄數。"
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中編輯帶有步道照片與 Start hike 按鈕的健行應用程式畫面。"
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "在 FigCraft 中，隨著頁面變窄，六張旅遊卡片換行排列成較少的欄數。"
+      "h": "ec3d0e672baf",
+      "t": "在 FigCraft 中編輯帶有步道照片與 Start hike 按鈕的健行應用程式畫面。"
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中調整健行應用程式步道卡片的版面配置。"
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "在 FigCraft 中調整健行應用程式步道卡片的版面配置。"
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中變更步道卡片的圓角半徑。"
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "在 FigCraft 中變更步道卡片的圓角半徑。"
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "變更主按鈕顏色時，健行應用程式中的連結副本也會同步更新。"
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "在 FigCraft 中播放健行應用程式原型。"
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "FigCraft 需要另外設定 MCP，才能檢視圖層和擷取螢幕截圖。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "在健行應用程式中選取的 Start hike 按鈕。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Start hike 按鈕寬 353 像素、高 52 像素，圓角為 16 像素。"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

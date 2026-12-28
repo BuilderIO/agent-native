@@ -13,7 +13,7 @@ export const afterEffectsAlternatives: AlternativesGuide = {
   slug: "after-effects",
   lead: "**A weekly chart can reuse the same animation.** A custom effects shot calls for more control over each layer.",
   quickTake:
-    "Pick **HyperFrames** for reusable templates or **EffectCraft** for titles you can export from the command line. Keep **After Effects** for client .aep files and plug-ins.",
+    "Pick **HyperFrames** for reusable templates.\nUse **EffectCraft** for titles you can export from the command line.\nKeep **After Effects** for client .aep files and plug-ins.",
   overview:
     "EffectCraft works like After Effects on a timeline, with layers, keyframes and a speed graph. HyperFrames turns a web page into a video, so one template can be remade with new words or numbers. **Neither runs After Effects plug-ins or reopens a client’s .aep as layers you can trust.**",
   original: {

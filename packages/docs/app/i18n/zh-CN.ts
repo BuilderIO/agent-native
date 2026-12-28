@@ -1002,7 +1002,7 @@ const zhCN = {
         "按图层汇总直线、圆弧、圆和轻量多段线的长度，用于估算切割成本。块会被跳过。",
       "cadcraft-group-circles": "按直径比较独立的圆，并按图层复制圆心坐标。",
       "filmcraft-copy-chapters":
-        "将时间线标记预览为 YouTube 章节并复制时间戳。",
+        "从你的标记复制适用于 YouTube 视频的章节时间戳。",
       "filmcraft-zoom-clicks":
         "将录制的点击转换为视频片段上可编辑的缩放关键帧。",
       "zed-test-screenshot":
@@ -1054,7 +1054,8 @@ const zhCN = {
       "opendesign-check-tap-targets": "在当前预览尺寸下查找过小的按钮和链接。",
       "presenton-comments": "让 @Claude 优化单页幻灯片。",
       "presenton-flag-overflow": "跳转到文字被裁切的幻灯片。",
-      "pireel-import-captions": "将 SRT 文件导入时间线，生成可编辑的字幕。",
+      "pireel-import-captions":
+        "点击 Import SRT 并选择你的 .srt 文件，向时间线添加可编辑字幕。",
       "pireel-correct-all": "替换每条字幕中重复出现的文字，不改变时间。",
       "musescore-find-parallels":
         "在两个声部同时起音且各奏单音的位置，查找平行五度和平行八度。",
@@ -1225,7 +1226,7 @@ const zhCN = {
         "在决定保留哪张之前，查看几张近乎重复的照片中哪张细节最清晰。",
       "dbeaver-copy-mermaid": "将可编辑的数据库关系图直接粘贴到 README 中。",
       "ghostty-toggle-tabs":
-        "即使中间隔着六个其他标签页，也能直接在日志和 shell 之间切换。",
+        "按 Command+B 在 Shell 和 Logs 之间切换。演示中使用虚构输出。",
       "zed-compare-syntax":
         "在满是格式修改的文件中，准确找出被修改的那一个表达式。",
       "zed-open-workspace":
@@ -1729,6 +1730,7 @@ const zhCN = {
     notFoundTitle: "页面未找到",
     notFoundBody: "你要查找的页面不存在或已移动。",
     goHome: "返回首页",
+    refresh: "刷新页面",
     readDocs: "阅读文档",
     genericTitle: "出现问题",
     genericBody: "发生了意外错误。",
@@ -4606,8 +4608,8 @@ const zhCN = {
       "告诉 Agent-Native 你想为 {{name}} **添加哪些功能**。下方的模组暂时无法安装。",
   },
   guideSections: {
-    devChartsWeekly:
-      "每周计入的改动数，使用同一刻度。每张图从该应用第一个计入的周开始。",
+    chartScale:
+      "每张图都有自己的刻度，请比较数字，而不是条形的高度。“通常”指有记录的那些周或月的中位数。",
     downloadMeasurements: "下载 {{count}} 条测量数据（CSV）",
     publisherImage: "图片由发布方提供",
     appWithMod: "使用 {{mod}} 模组的 {{app}}",
@@ -4651,6 +4653,36 @@ const zhCN = {
       "开源应用中，改动 100 行及以上代码计为 1，改动 10 到 99 行计为 0.5。一周最多计 20。闭源应用如果一年只有一次更新而没有别的，最高只能得 C。已停止运营或什么都没发布的应用得 F。尚未统计完成的应用保留原有评级。",
   },
   gradePreview: {
+    takeaway: {
+      weekAll: "这 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
+      weekNew:
+        "自开始以来的 {{total}} 周每周都有改动，通常每周约 {{usual}} 项。",
+      weekSome:
+        "{{total}} 周中有 {{busy}} 周有改动，这些周通常各约 {{usual}} 项。",
+      weekFew: "{{total}} 周中只有 {{busy}} 周有改动。",
+      weekNone: "这 {{total}} 周没有计入的改动。",
+      monthAll: "每个月都有改进，通常每月约 {{usual}} 项。",
+      monthAllLeast: "每个月都有改进，通常每月 {{usual}} 项或更多。",
+      monthEvery: "每个月都有改进。",
+      monthSome:
+        "{{total}} 个月中有 {{busy}} 个月有改进，这些月通常各约 {{usual}} 项。",
+      monthSomeLeast:
+        "{{total}} 个月中至少有 {{busy}} 个月有改进，这些月通常各有 {{usual}} 项或更多。",
+      monthFew: "{{total}} 个月中只有 {{busy}} 个月有改进。",
+      monthLeast: "{{total}} 个月中至少有 {{busy}} 个月有改进。",
+      monthFixes: "只发布了修复，没有改进。",
+      monthNone: "这 {{total}} 个月没有公布任何改进。",
+      monthUnread: "在我们能查到的月份里，没有发现改进。",
+    },
+    week: "每周计入的改动数",
+    month: "每月公布的改进数",
+    weekScale: "最高的条形：每周 {{count}} 项",
+    monthScale: "最高的条形：每月 {{count}} 项",
+    changes: "计入的改动",
+    improvements: "改进",
+    notRead: "我们无法查到这个月的情况",
+    notReadKey: "我们无法查到的月份",
+    unread: "{{date}}：我们无法查到这个月的情况",
     activity: {
       fromChangeLog:
         "draw.io 把每个版本作为一次代码改动发布，因此我们统计其更新日志中的改进。",
@@ -4672,10 +4704,8 @@ const zhCN = {
       kept: "我们尚未统计完它近期的工作，因此沿用原有评级。",
       uncounted: "我们尚未统计 {{app}} 近期的工作。",
     },
-    monthlyChanges: "每月公布的改进数，{{from}}至{{to}}。",
     weekOf: "{{date}}起的一周：{{count}} 项改动",
     inMonth: "{{date}}：{{count}} 项改进",
-    unread: "{{date}}：未核实",
     weeklyChanges: "每周计入的改动数，{{from}}至{{to}}。",
     can: "{{app}} 能做什么",
     half: "部分支持或一个模组计为一半。",

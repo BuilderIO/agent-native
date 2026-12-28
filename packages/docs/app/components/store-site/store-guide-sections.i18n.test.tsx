@@ -10,7 +10,7 @@ import {
   abletonLivePerformance,
   abletonLiveTrial,
 } from "./guides/ableton-live-performance";
-import { LeadQuote, MoreQuotes } from "./store-app-review";
+import { LeadQuote } from "./store-app-review";
 import { Development } from "./store-development-chart";
 import { EditorPerformance } from "./store-editor-performance";
 
@@ -67,7 +67,6 @@ describe("Guide shared sections i18n", () => {
             open={false}
             onToggle={() => {}}
           />
-          <MoreQuotes quotes={sampleQuotes} panel="quotes-panel" open />
         </AgentNativeI18nProvider>
       </MemoryRouter>,
     );
@@ -108,7 +107,6 @@ describe("Guide shared sections i18n", () => {
               open={false}
               onToggle={() => {}}
             />
-            <MoreQuotes quotes={sampleQuotes} panel="quotes-panel" open />
           </AgentNativeI18nProvider>
         </MemoryRouter>,
       );

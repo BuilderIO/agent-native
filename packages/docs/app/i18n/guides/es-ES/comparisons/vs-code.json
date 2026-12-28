@@ -5,8 +5,8 @@
       "t": "**¿Qué versión de un archivo deberías quedarte?** VS Code pone ambas partes de un conflicto sobre el resultado al fusionar."
     },
     "alt:vs-code:quickTake": {
-      "h": "6600b1a6bd85",
-      "t": "**VS Code** por tamaño de catálogo, Copilot, Live Share y notebooks. **VS Code (OSS)** por agentes de Open VSX. **Zed** por velocidad, Vim y colaboración en vivo."
+      "h": "1f7bdfe97b04",
+      "t": "**VS Code** por tamaño de catálogo, Copilot, Live Share y notebooks.\n**VS Code (OSS)** para agentes de Open VSX.\n**Zed** por velocidad, Vim y colaboración en vivo."
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",

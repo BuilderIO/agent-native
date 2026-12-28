@@ -490,7 +490,12 @@ export function buildAlternativesPages(
           opening("lead") ?? description,
           "",
           ...(quickTake
-            ? ["## " + messages[locale].grades.quickTake, "", quickTake, ""]
+            ? [
+                "## " + messages[locale].grades.quickTake,
+                "",
+                ...quickTake.split("\n").map((choice) => "- " + choice),
+                "",
+              ]
             : []),
           ...(slug === "photoshop"
             ? [

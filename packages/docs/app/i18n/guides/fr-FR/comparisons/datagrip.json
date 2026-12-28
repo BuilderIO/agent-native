@@ -5,8 +5,8 @@
       "t": "**Consultez-vous et exportez-vous surtout des données, ou modifiez-vous la structure de la base de données ?** Renommer une colonne peut casser des requêtes enregistrées."
     },
     "alt:datagrip:quickTake": {
-      "h": "e8b8818266ad",
-      "t": "Choisissez **DataGrip** pour prévisualiser les renommages et générer des scripts de schéma. **DBeaver** se connecte gratuitement à de nombreux types de bases de données. **DbGate** gère MongoDB et exporte en CSV ou JSON."
+      "h": "dc6f2d4a7eec",
+      "t": "Choisissez **DataGrip** pour prévisualiser les renommages et générer des scripts de schéma.\n**DBeaver** se connecte gratuitement à de nombreux types de bases de données.\n**DbGate** gère MongoDB et exporte en CSV ou JSON."
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",

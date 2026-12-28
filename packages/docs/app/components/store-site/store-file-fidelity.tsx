@@ -11,7 +11,6 @@ import type { Credit, FileCell, Inline } from "./guides/types";
 import { works } from "./guides/works";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
-import { EditorialColumn } from "./store-editorial-column";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 import { CreditLine, creditText } from "./store-picture-credit";
@@ -504,7 +503,7 @@ export function PsdFidelity({
         </div>
       )}
       <div className="grid min-w-0 gap-6 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-x-12">
-        <EditorialColumn contentClass="grid min-w-0 content-start gap-3.5">
+        <div className="grid min-w-0 content-start gap-3.5">
           <Heading
             className={
               "m-0 font-medium tracking-tight " +
@@ -526,10 +525,10 @@ export function PsdFidelity({
           {solo?.warning && (
             <p className="m-0 leading-relaxed">{solo.warning}</p>
           )}
-        </EditorialColumn>
-        <EditorialColumn>
+        </div>
+        <div className="min-w-0">
           <PixelBenchmark />
-        </EditorialColumn>
+        </div>
       </div>
       <FileDetails summary={summaryText}>
         <p className="my-4 lg:max-w-[75%]">

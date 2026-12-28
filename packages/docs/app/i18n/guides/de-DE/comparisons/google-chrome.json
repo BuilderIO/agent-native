@@ -5,8 +5,8 @@
       "t": "**Ein Grund für den Wechsel von Chrome ist eine Erweiterung, die Chrome nicht mehr unterstützt.** Wo läuft das ursprüngliche uBlock Origin noch?"
     },
     "alt:google-chrome:quickTake": {
-      "h": "cd74b4fedfab",
-      "t": "**Firefox** ist der beste Allrounder. Chrome-Erweiterungen behalten? **Brave**. In Tabs ertrinken? **Zen** hat exzellente Projekt-Arbeitsbereiche."
+      "h": "8cf82c78e1f4",
+      "t": "**Firefox** ist der beste Allrounder.\n**Brave** lässt dich deine Chrome-Erweiterungen behalten.\n**Zen** ordnet Tabs in Workspaces für jedes Projekt."
     },
     "alt:google-chrome:overview": {
       "h": "118cdc4a2902",
@@ -145,8 +145,8 @@
       "t": "**Brave hat seine eigene Synchronisierung.** Wenn Sie Ihre Tabs auf dem Telefon wollen, brauchen Sie Brave dort auch. Eine Person berichtet außerdem von mehr Prüfungen, ob sie ein Mensch ist."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave mit geöffnetem Shields-Panel über einer lokalen Zeitplanseite, mit aktiviertem Shields, 5 blockierten Trackern, Anzeigen und mehr sowie den aufgeklappten erweiterten Optionen"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields über Webbs Cosmic Cliffs auf einer NASA-Seite mit vier blockierten Trackern, Anzeigen und weiteren Elementen."
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -853,16 +853,16 @@
       "t": "Google Chrome mit Tabs entlang der linken Seitenleiste, die die Seite NASA Earth Observatory zeigt"
     },
     "alt:google-chrome:app:firefox.slides[0].alt": {
-      "h": "9e0136c0c178",
-      "t": "Firefox unter macOS geöffnet auf der NASA-Earth-Seite, wobei der Tab „Earth“ und die Adressleiste mit science.nasa.gov über einem Foto der Erde aus dem Weltraum sichtbar sind, daneben die Worte „Earth, Your home. Our mission.“"
+      "h": "9453ba58f4d5",
+      "t": "Firefox mit vertikalen Tabs in den Gruppen Japan trip und Try this food neben einem Reiseführer für Kyoto."
     },
     "alt:google-chrome:app:firefox.slides[1].alt": {
-      "h": "d216d2dfcb2b",
-      "t": "Firefox unter macOS in der Reader-Ansicht auf der Mondseite der NASA, mit den Tabs Erde, Mars und Erdmond und der Adressleiste science.nasa.gov über dem Artikel Erdmond von Caela Barry und seinen Bedienelementen für die Reader-Ansicht auf der linken Seite"
+      "h": "5deda5df7a49",
+      "t": "The Gift of the Magi von O. Henry in der Leseansicht von Firefox."
     },
     "alt:google-chrome:app:firefox.slides[2].alt": {
-      "h": "0110f1751c41",
-      "t": "Firefox unter macOS, geöffnet auf der Apollo-11-Seite der NASA, mit dem Tab Apollo 11 und der Adressleiste nasa.gov über den Missionsfakten und einem Foto von Buzz Aldrin auf dem Mond, der der aufgestellten US-Flagge zugewandt steht"
+      "h": "f844a6c06b99",
+      "t": "Spring läuft in einem schwebenden Firefox-Fenster über einem Rezept für Okonomiyaki."
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
       "h": "075fedb677a3",

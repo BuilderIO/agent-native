@@ -72,7 +72,6 @@ import {
   DesignSamples,
 } from "./store-editor-timing";
 import { EditorWindows, heroGrid, heroText } from "./store-editor-windows";
-import { EditorialColumn } from "./store-editorial-column";
 import { appIcon, brandIcon, EvenIcon } from "./store-even-icon";
 import { EvidenceLabels } from "./store-evidence-labels";
 import { ExtensionCatalog } from "./store-extension-catalog";
@@ -1173,7 +1172,7 @@ function AppSections({
                   data-an-prefetch="viewport"
                   to={localizeStoreHref(found.path, page.locale)}
                   className={buttonClassName({
-                    variant: "cta",
+                    variant: "secondary",
                     className: "max-w-full whitespace-normal! text-start",
                   })}
                 >
@@ -1303,10 +1302,7 @@ function AppSections({
                     : "mt-4"
                 }
               >
-                <EditorialColumn
-                  enabled={slides.length > 0 || Boolean(shot)}
-                  contentClass="flex min-w-0 max-w-prose flex-col items-start gap-5"
-                >
+                <div className="flex min-w-0 max-w-prose flex-col items-start gap-5">
                   {notes.map(
                     ([heading, copy]) =>
                       copy && (
@@ -1346,18 +1342,18 @@ function AppSections({
                   <div className="flex w-full flex-wrap items-center justify-between gap-x-5 gap-y-3">
                     {actions}
                   </div>
-                </EditorialColumn>
+                </div>
                 {gallery.length > 0 ? (
-                  <EditorialColumn>
+                  <div className="min-w-0">
                     <InterfaceGallery
                       slides={gallery}
                       shownAbove={shownAbove}
                       largeThumbs
                     />
-                  </EditorialColumn>
+                  </div>
                 ) : (
                   illustration && (
-                    <EditorialColumn>
+                    <div className="min-w-0">
                       <StoreScreenshot
                         {...illustration}
                         hero={false}
@@ -1368,7 +1364,7 @@ function AppSections({
                           <PictureCredit src={illustration.src} />
                         </p>
                       )}
-                    </EditorialColumn>
+                    </div>
                   )
                 )}
               </div>

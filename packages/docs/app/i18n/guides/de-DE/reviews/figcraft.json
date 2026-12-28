@@ -208,17 +208,13 @@
       "h": "b634a02b1643",
       "t": "**Wählen Sie eine Ebene in FigCraft aus, um ihre Größe zu sehen und ihr CSS zu kopieren.**"
     },
-    "rev:figcraft:story:developer-handoff.b[1].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
       "h": "4a212e5d1ca3",
       "t": "Figma Dev Mode zeigt Maße und Code neben dem Design für Teammitglieder mit einem Dev- oder Full-Sitz. FigCraft ist kostenlos, aber beim Figma-Export fehlen Maße und Entwicklernotizen. Schicken Sie diese daher separat."
     },
-    "rev:figcraft:story:developer-handoff.b[2].t[0]": {
+    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
       "h": "39242f35f1f9",
       "t": "**Beide unterstützen MCP, wodurch ein KI-Coding-Assistent ein Design lesen kann.** Über Code Connect kann Figma Designs mit Komponenten in Ihrer Codebasis verknüpfen."
-    },
-    "rev:figcraft:story:developer-handoff.b[3].t[0]": {
-      "h": "3293d4be8042",
-      "t": "Für die Prüfung von Ebenen und das Erstellen von Screenshots braucht FigCraft eine separate MCP-Einrichtung."
     },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
@@ -489,12 +485,56 @@
       "t": ". Wir haben diese Funktionen nicht ausprobiert."
     },
     "rev:figcraft:slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "Sechs Reisekarten brechen in weniger Spalten um, während die Seite in FigCraft schmaler wird."
+      "h": "ec3d0e672baf",
+      "t": "Einen Bildschirm einer Wander-App mit Wegfoto und einer Start-hike-Schaltfläche in FigCraft bearbeiten."
     },
     "rev:figcraft:slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "Sechs Reisekarten brechen in weniger Spalten um, während die Seite in FigCraft schmaler wird."
+      "h": "ec3d0e672baf",
+      "t": "Einen Bildschirm einer Wander-App mit Wegfoto und einer Start-hike-Schaltfläche in FigCraft bearbeiten."
+    },
+    "rev:figcraft:slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "Das Layout der Wegkarten einer Wander-App in FigCraft anpassen."
+    },
+    "rev:figcraft:slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "Das Layout der Wegkarten einer Wander-App in FigCraft anpassen."
+    },
+    "rev:figcraft:slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "Den Eckenradius einer Wegkarte in FigCraft ändern."
+    },
+    "rev:figcraft:slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "Den Eckenradius einer Wegkarte in FigCraft ändern."
+    },
+    "rev:figcraft:story:change-every-button.clip.alt": {
+      "h": "2dd50fdbd4af",
+      "t": "Ändert man die Farbe der Hauptschaltfläche, werden ihre verknüpften Kopien in der Wander-App mitaktualisiert."
+    },
+    "rev:figcraft:story:clickable-prototype.clip.alt": {
+      "h": "ecefa01ef542",
+      "t": "Den Prototyp der Wander-App in FigCraft abspielen."
+    },
+    "rev:figcraft:story:developer-handoff.b[4].t[0]": {
+      "h": "3293d4be8042",
+      "t": "Für die Prüfung von Ebenen und das Erstellen von Screenshots braucht FigCraft eine separate MCP-Einrichtung."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].alt": {
+      "h": "407f26ccb911",
+      "t": "Die ausgewählte Schaltfläche Start hike in der Wander-App."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[0].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].alt": {
+      "h": "5a3e3437518a",
+      "t": "Die Schaltfläche Start hike ist 353 Pixel breit, 52 Pixel hoch und hat 16-Pixel-Ecken."
+    },
+    "rev:figcraft:story:developer-handoff.b[1].img[1].detail": {
+      "h": "053f8cfe2a5f",
+      "t": "FigCraft"
     }
   }
 }

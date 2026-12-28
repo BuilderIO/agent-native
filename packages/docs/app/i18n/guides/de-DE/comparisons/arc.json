@@ -5,8 +5,8 @@
       "t": "**Arc zu verlassen bedeutet zu entscheiden, welche Teile deines Setups du behalten möchtest.** Sichere zuerst deine Links, besonders nicht angeheftete Tabs."
     },
     "alt:arc:quickTake": {
-      "h": "b4285c1612ca",
-      "t": "Wähle **Zen** für Spaces, angeheftete Tabs und Link-Vorschauen. Den Import konnten wir nicht verifizieren. **Brave** unterstützt Chrome-Erweiterungen und Smartphones, aber du musst Gruppen neu anlegen. Behalte **Arc**, bis du alle Anmeldungen geprüft hast."
+      "h": "1cd05614805e",
+      "t": "Wähle **Zen** für Spaces, Pins und Link-Vorschauen. Den Import konnten wir nicht verifizieren.\n**Brave** unterstützt Chrome-Erweiterungen und Smartphones, aber du musst Gruppen neu anlegen.\nBleib bei **Arc**, bis du deine Anmeldungen geprüft hast."
     },
     "alt:arc:overview": {
       "h": "a3e0034bd980",
@@ -265,8 +265,8 @@
       "t": "Brave mit fünf Tabs in der linken Seitenleiste. Zu sehen ist das erfundene Magazin Larkhollow Journal mit Fotos von einem See, einem Berggipfel und einem Leuchtturm an der Küste"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave mit geöffnetem Shields-Panel über einer lokalen Zeitplanseite, mit aktiviertem Shields, 5 blockierten Trackern, Anzeigen und mehr sowie den aufgeklappten erweiterten Optionen"
+      "h": "14a8395c5b4c",
+      "t": "Brave Shields über Webbs Cosmic Cliffs auf einer NASA-Seite mit vier blockierten Trackern, Anzeigen und weiteren Elementen."
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",

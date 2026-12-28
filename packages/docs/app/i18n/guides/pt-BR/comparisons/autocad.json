@@ -5,8 +5,8 @@
       "t": "**Você pode manter o desenho e ainda perder partes das pranchas que precisa imprimir.** O que seu cliente vai receber quando trocar o AutoCAD?"
     },
     "alt:autocad:quickTake": {
-      "h": "bf02403a0f24",
-      "t": "Use o **CADCraft** para plantas em DXF entregues como PDF. Ele ainda está em pré-alfa. Mantenha o **AutoCAD** se um cliente precisar de um desenho editável de volta."
+      "h": "086e5938ae54",
+      "t": "Use o **CADCraft** para plantas DXF que você entrega em PDF. Ele ainda está em pré-alfa.\nMantenha o **AutoCAD** se o cliente precisar de um desenho editável de volta."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",

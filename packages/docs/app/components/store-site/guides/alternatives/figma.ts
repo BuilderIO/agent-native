@@ -2,7 +2,9 @@ import {
   clipSlide,
   openpencilBadge,
   openpencilCard,
-  figcraftCards,
+  figcraftDesign,
+  figcraftLayout,
+  figcraftRadius,
 } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { works } from "../works";
@@ -18,7 +20,7 @@ export const figmaAlternatives: AlternativesGuide = {
   keepAppOrder: true,
   lead: "**A design can look wrong in another app and still come back intact in Figma.** What will your teammates see?",
   quickTake:
-    "**OpenPencil** for a quick text edit you’ll send back to Figma. **FigCraft** makes more sense for a solo prototype. Keep **Figma** for a team that edits the same file together.",
+    "**OpenPencil** for a quick text edit you’ll send back to Figma.\n**FigCraft** makes more sense for a solo prototype.\nKeep **Figma** for a team that edits the same file together.",
   overview:
     "FigCraft and OpenPencil let you start with a Figma file. Agent-Native Design starts with a description of the page you want to build.",
   original: {
@@ -106,7 +108,11 @@ export const figmaAlternatives: AlternativesGuide = {
     figcraft: {
       intro:
         "FigCraft lets you design offline and **link screens into a clickable prototype** without an account.",
-      slides: [clipSlide(figcraftCards)],
+      slides: [
+        clipSlide(figcraftDesign),
+        clipSlide(figcraftLayout),
+        clipSlide(figcraftRadius),
+      ],
       review: {
         intro:
           "**A solo project can stay on your computer.** For shared components, FigCraft needs a server that the version Get installs can’t reach.",

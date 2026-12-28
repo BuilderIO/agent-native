@@ -5,8 +5,8 @@
       "t": "**다른 앱에서 어긋나 보인 디자인도 Figma로 돌아오면 원래 모습 그대로일 수 있습니다.** 팀원에게는 어떻게 보일까요?"
     },
     "alt:figma:quickTake": {
-      "h": "8320ba3e1fef",
-      "t": "Figma로 다시 보낼 빠른 텍스트 수정에는 **OpenPencil**. 혼자 프로토타입을 만들려면 **FigCraft**가 더 맞습니다. 같은 파일을 함께 편집하는 팀을 위해서는 **Figma**를 유지하세요."
+      "h": "aacb32aa1836",
+      "t": "텍스트만 빠르게 수정해 Figma로 다시 보낼 때는 **OpenPencil**이 편해요.\n혼자 프로토타입을 만든다면 **FigCraft**가 더 합리적이에요.\n팀이 같은 파일을 함께 편집한다면 **Figma**를 유지하세요."
     },
     "alt:figma:overview": {
       "h": "3b33c0812f29",
@@ -809,12 +809,28 @@
       "t": "FigCraft의 등급은 Figma와 같은 파일 보기를 대상으로 하며 편집은 포함하지 않습니다. OpenPencil과 Agent-Native Design은 편집으로 평가했습니다."
     },
     "alt:figma:app:figcraft.slides[0].alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraft에서 페이지 너비가 좁아짐에 따라 6개의 여행 카드가 더 적은 열로 자동 정렬되는 모습."
+      "h": "ec3d0e672baf",
+      "t": "FigCraft에서 등산로 사진과 Start hike 버튼이 있는 하이킹 앱 화면을 편집하는 모습."
     },
     "alt:figma:app:figcraft.slides[0].clip.alt": {
-      "h": "0872cc2da6cf",
-      "t": "FigCraft에서 페이지 너비가 좁아짐에 따라 6개의 여행 카드가 더 적은 열로 자동 정렬되는 모습."
+      "h": "ec3d0e672baf",
+      "t": "FigCraft에서 등산로 사진과 Start hike 버튼이 있는 하이킹 앱 화면을 편집하는 모습."
+    },
+    "alt:figma:app:figcraft.slides[1].alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft에서 하이킹 앱의 등산로 카드 레이아웃을 조정하는 모습."
+    },
+    "alt:figma:app:figcraft.slides[1].clip.alt": {
+      "h": "0219ba218837",
+      "t": "FigCraft에서 하이킹 앱의 등산로 카드 레이아웃을 조정하는 모습."
+    },
+    "alt:figma:app:figcraft.slides[2].alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft에서 등산로 카드의 모서리 반경을 변경하는 모습."
+    },
+    "alt:figma:app:figcraft.slides[2].clip.alt": {
+      "h": "f79485ffdcb7",
+      "t": "FigCraft에서 등산로 카드의 모서리 반경을 변경하는 모습."
     }
   }
 }

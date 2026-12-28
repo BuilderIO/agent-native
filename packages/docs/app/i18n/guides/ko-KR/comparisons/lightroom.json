@@ -5,8 +5,8 @@
       "t": "**수년간 쌓인 카탈로그 편집 기록을 유지하시겠습니까, 아니면 구독 없이 사진 정리를 새로 시작하시겠습니까?** 새 편집기는 같은 RAW 파일도 다르게 렌더링할 수 있습니다."
     },
     "alt:lightroom:quickTake": {
-      "h": "4ca152c7ee48",
-      "t": "구독 없이 배치 편집하려면 **darktable**을 고르세요. 클라이언트가 JPEG를 기다리거나 기존 카탈로그가 필요하면 **Lightroom Classic**을 유지하세요."
+      "h": "0191cad56009",
+      "t": "구독 없이 일괄 편집을 하려면 **darktable**을 고르세요.\n클라이언트가 JPEG 납품을 기다리거나 기존 카탈로그가 필요하다면 **Lightroom Classic**을 유지하세요."
     },
     "alt:lightroom:overview": {
       "h": "95f5093eb22b",

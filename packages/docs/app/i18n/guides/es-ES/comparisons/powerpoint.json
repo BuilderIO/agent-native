@@ -5,8 +5,8 @@
       "t": "**¿Redactará tu equipo las diapositivas en conjunto o necesitas que una presentación existente se reproduzca exactamente como la ensayaste?**"
     },
     "alt:powerpoint:quickTake": {
-      "h": "f09bf817ff01",
-      "t": "Usa **PowerPoint en la web** para ediciones básicas gratuitas, **Google Slides** para colaborar y **DeckCraft** para trabajar sin conexión. Quédate con **PowerPoint** de escritorio para vídeos y animaciones complejas."
+      "h": "ab2c51c489b7",
+      "t": "Usa **PowerPoint en la web** para ediciones básicas gratis.\nElige **Google Slides** para colaborar.\nPrueba **DeckCraft** para trabajar sin conexión.\nQuédate con **PowerPoint** de escritorio para vídeo y animaciones complejas."
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -129,12 +129,12 @@
       "t": "Arrastrar una forma en la presentación Northern Lights incluida en DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[6].alt": {
-      "h": "24e3987ce150",
-      "t": "Aplicar la transición Fade en una presentación inventada llamada Harbor Trip en DeckCraft."
+      "h": "3c572a7390c6",
+      "t": "Previsualizando una transición Fade en la presentación Northern Lights de DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
-      "h": "24e3987ce150",
-      "t": "Aplicar la transición Fade en una presentación inventada llamada Harbor Trip en DeckCraft."
+      "h": "3c572a7390c6",
+      "t": "Previsualizando una transición Fade en la presentación Northern Lights de DeckCraft."
     },
     "alt:powerpoint:app:deckcraft.rev.intro": {
       "h": "a217481367ab",

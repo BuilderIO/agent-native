@@ -5,8 +5,8 @@
       "t": "**Thunderbird ではアカウントを横断して Gmail をオフラインで読めます。** Android で動作しますが、iPhone では別のアプリが必要です。"
     },
     "alt:gmail:quickTake": {
-      "h": "70d2516e3116",
-      "t": "**Thunderbird** は複数アカウントの Gmail をデスクトップで無料オフラインに保ちます。**Agent-Native Mail** は同じ Gmail 上に軽い Web 受信トレイを提供します。**Gmail** はタブとスマホアプリで足りる場合に合います。"
+      "h": "9902f91eba3e",
+      "t": "**Thunderbird**は複数アカウントのGmailをデスクトップで無料・オフライン管理できます。\n**Agent-Native Mail**は同じGmail上でより軽量なWeb受信トレイを提供します。\nタブ分けやモバイルアプリで十分なら**Gmail**のままが適しています。"
     },
     "alt:gmail:overview": {
       "h": "ae0f644a424d",

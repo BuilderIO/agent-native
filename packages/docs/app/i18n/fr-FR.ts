@@ -1082,7 +1082,7 @@ const frFR = {
       "cadcraft-group-circles":
         "Comparez les cercles isolés par diamètre et copiez les coordonnées de leurs centres par calque.",
       "filmcraft-copy-chapters":
-        "Affichez les marqueurs de la timeline sous forme de chapitres YouTube et copiez les horodatages.",
+        "Copiez les horodatages de chapitres depuis vos marqueurs pour une vidéo YouTube.",
       "filmcraft-zoom-clicks":
         "Transformez les clics enregistrés en images clés de zoom modifiables sur un clip vidéo.",
       "zed-test-screenshot":
@@ -1143,7 +1143,7 @@ const frFR = {
       "presenton-flag-overflow":
         "Accédez aux diapositives dont le texte est coupé.",
       "pireel-import-captions":
-        "Importez un fichier SRT sous forme de sous-titres modifiables sur la timeline.",
+        "Cliquez sur Import SRT et choisissez votre fichier .srt pour ajouter des sous-titres modifiables sur la timeline.",
       "pireel-correct-all":
         "Remplacez le texte répété dans chaque sous-titre sans modifier le minutage.",
       "musescore-find-parallels":
@@ -1356,7 +1356,7 @@ const frFR = {
       "dbeaver-copy-mermaid":
         "Collez directement dans un README un diagramme modifiable des relations de la base de données.",
       "ghostty-toggle-tabs":
-        "Passez directement des journaux à un shell et inversement, même si six autres onglets les séparent.",
+        "Appuyez sur Command+B pour basculer entre Shell et Logs. La démo utilise une sortie fictive.",
       "zed-compare-syntax":
         "Repérez l’unique expression modifiée au milieu d’un fichier rempli de modifications de mise en forme.",
       "zed-open-workspace":
@@ -1935,6 +1935,7 @@ const frFR = {
     notFoundTitle: "Page introuvable",
     notFoundBody: "La page recherchée n'existe pas ou a été déplacée.",
     goHome: "Accueil",
+    refresh: "Actualiser la page",
     readDocs: "Lire la documentation",
     genericTitle: "Une erreur s'est produite",
     genericBody: "Une erreur inattendue est survenue.",
@@ -4971,8 +4972,8 @@ const frFR = {
       "Décrivez dans Agent-Native la fonctionnalité à **ajouter à {{name}}**. Les mods ci-dessous ne sont pas encore disponibles à l’installation.",
   },
   guideSections: {
-    devChartsWeekly:
-      "Changements comptés par semaine, à la même échelle. Chaque graphique commence à la première semaine comptée de l’application.",
+    chartScale:
+      "Chaque graphique a sa propre échelle : comparez les chiffres, pas la hauteur des barres. « En général » désigne la valeur médiane des semaines ou des mois où il y en a eu.",
     downloadMeasurements: "Télécharger les {{count}} mesures (CSV)",
     publisherImage: "Image fournie par l’éditeur",
     appWithMod: "{{app}} avec le mod {{mod}}",
@@ -5018,6 +5019,44 @@ const frFR = {
       "Pour les applications open source, un changement de 100 lignes de code ou plus compte pour un, et de 10 à 99 lignes pour un demi. Une semaine compte au maximum pour 20. Pour les applications propriétaires, une seule mise à jour annuelle sans rien d’autre ne peut pas dépasser C. Une application arrêtée ou qui n’a rien publié reçoit F. Une application dont le décompte n’est pas terminé garde sa note précédente.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "Des changements sont arrivés pendant chacune des {{total}} semaines, en général environ {{usual}} par semaine.",
+      weekNew:
+        "Des changements sont arrivés pendant chacune des {{total}} semaines depuis ses débuts, en général environ {{usual}} par semaine.",
+      weekSome:
+        "Des changements sont arrivés pendant {{busy}} semaines sur {{total}}, en général environ {{usual}} à chaque fois.",
+      weekFew:
+        "Semaines avec des changements : seulement {{busy}} sur {{total}}.",
+      weekNone: "Aucun changement compté pendant ces {{total}} semaines.",
+      monthAll:
+        "Des améliorations sont arrivées chaque mois, en général environ {{usual}} par mois.",
+      monthAllLeast:
+        "Des améliorations sont arrivées chaque mois, en général {{usual}} ou plus par mois.",
+      monthEvery: "Des améliorations sont arrivées chaque mois.",
+      monthSome:
+        "Des améliorations sont arrivées pendant {{busy}} mois sur {{total}}, en général environ {{usual}} à chaque fois.",
+      monthSomeLeast:
+        "Des améliorations sont arrivées pendant au moins {{busy}} mois sur {{total}}, en général {{usual}} ou plus à chaque fois.",
+      monthFew:
+        "Des améliorations sont arrivées pendant seulement {{busy}} mois sur {{total}}.",
+      monthLeast:
+        "Des améliorations sont arrivées pendant au moins {{busy}} mois sur {{total}}.",
+      monthFixes: "Seuls des correctifs sont sortis, sans améliorations.",
+      monthNone:
+        "Aucune amélioration n’a été annoncée pendant ces {{total}} mois.",
+      monthUnread:
+        "Nous n’avons trouvé aucune amélioration dans les mois que nous avons pu consulter.",
+    },
+    week: "Changements comptés par semaine",
+    month: "Améliorations annoncées par mois",
+    weekScale: "Barre la plus haute : {{count}} par semaine",
+    monthScale: "Barre la plus haute : {{count}} par mois",
+    changes: "Changements comptés",
+    improvements: "Améliorations",
+    notRead: "Nous n’avons pas pu consulter ce mois",
+    notReadKey: "Mois que nous n’avons pas pu consulter",
+    unread: "{{date}} : nous n’avons pas pu consulter ce mois",
     activity: {
       fromChangeLog:
         "draw.io publie chaque version en un seul changement de code : nous comptons donc les améliorations de son journal des modifications.",
@@ -5043,10 +5082,8 @@ const frFR = {
       uncounted:
         "Nous n’avons pas encore compté le travail récent sur {{app}}.",
     },
-    monthlyChanges: "Améliorations annoncées par mois, du {{from}} au {{to}}.",
     weekOf: "Semaine du {{date}}. Changements comptés : {{count}}",
     inMonth: "{{date}}. Améliorations : {{count}}",
-    unread: "{{date}} : non vérifié",
     weeklyChanges: "Changements comptés par semaine, du {{from}} au {{to}}.",
     can: "Ce que {{app}} sait faire",
     half: "Une prise en charge partielle ou un mod compte pour moitié.",

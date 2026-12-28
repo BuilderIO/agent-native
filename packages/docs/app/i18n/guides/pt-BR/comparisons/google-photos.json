@@ -5,8 +5,8 @@
       "t": "**Quem vai manter o backup das suas fotos?** Rodar sua própria biblioteca dá controle, mas torna você responsável por uma segunda cópia."
     },
     "alt:google-photos:quickTake": {
-      "h": "8823decadd44",
-      "t": "Escolha o **Google Photos** para backups automáticos da família ou o **Ente Photos** para armazenamento hospedado criptografado. Para busca por rosto no seu próprio hardware, use o servidor completo do **Immich**. A edição Get omite esse recurso."
+      "h": "ce20c747f54d",
+      "t": "Escolha o **Google Photos** para backups automáticos de família.\nOpte pelo **Ente Photos** para armazenamento hospedado criptografado.\nPara busca por rostos no seu próprio hardware, use o servidor completo do **Immich**. A edição Get não inclui esse recurso."
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",

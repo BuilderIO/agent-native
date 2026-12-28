@@ -5,8 +5,8 @@
       "t": "**Teilst du Befehlsergebnisse mit Teammitgliedern oder arbeitest du hauptsächlich in deiner eigenen Shell?**"
     },
     "alt:warp:quickTake": {
-      "h": "8d3e1ec1ac52",
-      "t": "Wähle **Warp** für Befehlsblöcke, Ausgabe-Links oder Windows. **Ghostty** benötigt auf Mac oder Linux kein Konto. **iTerm2** bietet Mac-Einstellungen und Vorschläge aus deinem Verlauf."
+      "h": "789ea73d71f5",
+      "t": "Wähle **Warp** für Befehlsblöcke, Ausgabe-Links oder Windows.\n**Ghostty** kommt auf Mac und Linux ohne Konto aus.\n**iTerm2** bietet Mac-Einstellungen und Vorschläge aus deinem Verlauf."
     },
     "alt:warp:overview": {
       "h": "0d3b4e7634a8",

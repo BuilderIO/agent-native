@@ -5,8 +5,8 @@
       "t": "**Où vos agents doivent-ils travailler ?** Vous pouvez exécuter les tâches dans le cloud ou donner à chaque agent une copie distincte de votre projet sur votre ordinateur."
     },
     "alt:conductor:quickTake": {
-      "h": "7f59d45b808f",
-      "t": "Choisissez **Conductor** pour les agents cloud sur Mac, **T3 Code** pour le travail multi-dépôts sur Windows ou Linux et **Emdash** pour un espace de travail gratuit par tâche."
+      "h": "40d619df3cb3",
+      "t": "Choisissez **Conductor** pour des agents cloud sur Mac.\nUtilisez **T3 Code** pour travailler sur plusieurs dépôts sous Windows ou Linux.\nEssayez **Emdash** pour disposer d'un espace de travail gratuit par tâche."
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
@@ -569,8 +569,8 @@
       "t": "Puis-je utiliser mon forfait Claude ou ChatGPT avec T3 Code ou Emdash ?"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "86943f4ae668",
-      "t": "**Oui.** T3 Code exécute Claude Code ou Codex auquel vous vous êtes déjà connecté, et Emdash détecte les agents installés sur votre machine et les exécute aussi avec vos propres forfaits."
+      "h": "bd3e2e95b22f",
+      "t": "**Vérifiez que votre offre inclut Claude Code ou Codex CLI.** T3 Code et Emdash utilisent les agents auxquels vous vous connectez. Codex CLI s’installe gratuitement. Si vous utilisez une clé API OpenAI, l’utilisation est facturée séparément de ChatGPT."
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -653,8 +653,8 @@
       "t": "Bluesky, 2026"
     },
     "cmp:conductor:link[0]": {
-      "h": "5ce0faed26bc",
-      "t": "Flux de travail Conductor"
+      "h": "09ffc8a855e8",
+      "t": "Connexion et facturation de Codex CLI"
     },
     "orig:conductor:perf.summary": {
       "h": "afa27303984d",
@@ -687,6 +687,10 @@
     "cmp:conductor:trial.method": {
       "h": "203da092744b",
       "t": "28 décembre 2026 · Nous avons utilisé Conductor 0.107.2, T3 Code Beta et Emdash sur un Mac avec une puce M4, 16 GB de mémoire et macOS 27.0.1. Le clonage a utilisé T3 Code 0.1.18 et Emdash 1.2.29. La réouverture et le terminal ont utilisé T3 Code 0.1.17 et Emdash 1.2.24. Rien n’a été envoyé à un modèle d’IA. Conductor était connecté, T3 Code n’avait aucun fournisseur d’IA configuré et Emdash utilisait OpenCode 2.6.7.\n\nNous avons enregistré l’écran à 60 images par seconde. Chaque tâche se terminait au dernier grand changement dans la fenêtre, suivi de cinq secondes de calme qui ne comptent pas. Les applications passaient en premier à tour de rôle, et nous avons retenu le temps médian de trois séries.\n\nPour le clonage, nous avons copié un projet de 21 501 fichiers et additionné le temps que chaque application mettait à répondre à chaque clic et à chaque Retour, jusqu’à ce que la discussion du nouveau projet soit prête pour la saisie. La saisie et nos pauses ne comptent pas. Conductor demandait quatre actions et les autres cinq. À la première série, notre premier clic dans Conductor n’a rien fait : nous avons donc écarté cette série pour les trois applications et en avons fait une quatrième. Dans la quatrième série de Conductor, un rafraîchissement tardif a ajouté environ six secondes. Nous l’avons gardé.\n\nPour la réouverture, nous avons quitté toutes les applications et chronométré depuis un clic dans le Dock jusqu’à ce que la discussion du projet cloné soit prête pour la saisie. Emdash a mis 8,2 secondes à la première série et environ 3,4 secondes ensuite.\n\nPour le terminal, nous avons appuyé sur Retour sur une commande qui affiche un fichier de 110 MB et 5 millions de lignes, et chronométré jusqu’à l’apparition de la dernière ligne. Chaque application gardait sa taille de terminal habituelle. Un passage d’Emdash a pris 7,1 secondes, contre environ 3 pour les autres."
+    },
+    "cmp:conductor:link[1]": {
+      "h": "5ce0faed26bc",
+      "t": "Flux de travail Conductor"
     }
   }
 }

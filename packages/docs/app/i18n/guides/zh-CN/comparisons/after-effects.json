@@ -5,8 +5,8 @@
       "t": "**每周数据图表可以复用同一套动画。**而定制特效镜头则需要对每个图层进行更精细的控制。"
     },
     "alt:after-effects:quickTake": {
-      "h": "2fa7d04d24ee",
-      "t": "需要可复用模板就选 **HyperFrames**，需要通过命令行导出标题动画就选 **EffectCraft**。处理客户的 .aep 文件和插件时，请保留 **After Effects**。"
+      "h": "69a5cf6e3b85",
+      "t": "需要可复用模板选 **HyperFrames**。\n想通过命令行导出字幕标题用 **EffectCraft**。\n处理客户的 .aep 工程文件和插件时保留 **After Effects**。"
     },
     "alt:after-effects:overview": {
       "h": "780c082899bc",
@@ -657,12 +657,12 @@
       "t": "我们为两款应用搭建了相同的三个 12 秒无声场景：大量移动的彩色矩形、三个淡入的标题，以及两张图片加一段视频素材。每款应用都在同一台搭载 M4 芯片、16 GB 内存、运行 macOS 27.2 的 Mac 上，保存了 1920 × 1080、每秒 25 帧、共 300 帧的 ProRes 422 HQ 视频。我们使用 HyperFrames 命令行工具 0.10.42，以及在 Chrome 159.0.8154.113 中运行的 EffectCraft 网页版 0.26.0。EffectCraft 从点击 Render 开始计时，HyperFrames 从渲染命令启动开始计时，两者都在视频文件写完时结束。我们交替决定先运行哪款应用，第一轮从 EffectCraft 开始。这些评级只涉及渲染，不包括预览或剪辑。EffectCraft 相对 After Effects 的评级来自另一项测试。在配备 NVIDIA L4 显卡的 Linux 上渲染其他场景时，EffectCraft 更快。"
     },
     "alt:after-effects:app:effectcraft.slides[3].alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+      "h": "7f7cc23d213d",
+      "t": "在 EffectCraft 的图表视图中编辑曲线。"
     },
     "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+      "h": "7f7cc23d213d",
+      "t": "在 EffectCraft 的图表视图中编辑曲线。"
     },
     "orig:after-effects:ch[0].fit": {
       "h": "8932a3f505ba",

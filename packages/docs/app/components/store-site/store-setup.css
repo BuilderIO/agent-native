@@ -6,6 +6,7 @@
   gap: 0.25rem 0.5rem;
 }
 .store-recommended {
+  transform: translateY(-2px);
   display: inline-flex;
   align-items: center;
   border-radius: 999px;

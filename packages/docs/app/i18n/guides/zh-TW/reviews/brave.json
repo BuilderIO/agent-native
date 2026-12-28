@@ -225,8 +225,8 @@
       "t": "Brave 自家的起始頁面上仍可能會看到廣告。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
-      "h": "8d8b2c6a7a82",
-      "t": "Brave 在本機排程頁面上方開啟 Shields 面板，顯示 Shields 已啟用、5 個追蹤器、廣告等已被封鎖，並展開進階選項"
+      "h": "14a8395c5b4c",
+      "t": "NASA 頁面上韋伯望遠鏡 Cosmic Cliffs 影像上方開啟的 Brave Shields，顯示已封鎖 4 個追蹤器、廣告及其他項目。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
       "h": "106bd5433860",
@@ -281,8 +281,8 @@
       "t": "**瀏覽器本身仍可能顯示廣告。**有人因為起始頁上的廣告而離開 Brave。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
-      "h": "be21f54dcef8",
-      "t": "Brave 的起始頁使用素色背景和搜尋框。下方的統計顯示已封鎖 0 個追蹤器和廣告，另有 Rewards 面板提供獎勵；在你啟用前，這些獎勵都不會啟動"
+      "h": "74b79a55e9a6",
+      "t": "Brave 新分頁，顯示已封鎖的追蹤器與廣告數量。"
     },
     "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
       "h": "d0b3b9edd263",

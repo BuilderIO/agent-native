@@ -793,12 +793,12 @@
       "t": "ウェブ版でのアイテムIDの変更"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
-      "h": "070af4902fea",
-      "t": "GridCraft の Sheet1 にある2行の月次表です。「Data, Unpivot Columns」を実行すると、新しいシートに6行のピボット解除された表が作成され、Undo を実行すると新しいシートが削除されて元の状態に戻ります。"
+      "h": "5b2bbd6bca4d",
+      "t": "GridCraft は 3 つの月別列を新しいシート上で 9 行に変換し、元のシートはそのまま残します。"
     },
     "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
-      "h": "8a994c7817a0",
-      "t": "3か月分のデータを含む2行が、新しいシートで6行になります。"
+      "h": "4df51d8fe31b",
+      "t": "各 3 か月分を含む 3 行が、新しいシート上で 9 行になります。"
     },
     "rev:gridcraft:story:formulas.b[3].img[0].alt": {
       "h": "7c8972bc667f",

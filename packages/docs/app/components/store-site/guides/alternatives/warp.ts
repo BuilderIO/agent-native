@@ -6,7 +6,7 @@ export const warpAlternatives: AlternativesGuide = {
   credits: [{ text: "iTerm2 picture: needs shell integration." }],
   lead: "**Do you share command results with teammates or mostly work in your own shell?**",
   quickTake:
-    "Pick **Warp** for command blocks, output links or Windows. **Ghostty** needs no account on Mac or Linux. **iTerm2** offers Mac settings and suggestions from your history.",
+    "Pick **Warp** for command blocks, output links or Windows.\n**Ghostty** needs no account on Mac or Linux.\n**iTerm2** offers Mac settings and suggestions from your history.",
   overview:
     "**The difference shows up when you go back to an old command.** Warp gives each result its own box, with a menu to copy or share it. With Ghostty you select what one command printed. With iTerm2 you can click a command and search only its output. ",
   original: {

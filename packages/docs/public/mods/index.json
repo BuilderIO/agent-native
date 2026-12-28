@@ -1549,15 +1549,15 @@
         "version": 1,
         "base": "83fb95624b0439ee660c2679b43b38c8b63769cd",
         "manifest": "f48191e8f2c37c5379fac1c5be4fa062a2934faf3ece2887d6beb10926ce870f",
-        "patch": "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
-        "identity": "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d"
+        "patch": "9ee64a89cb1616385c3e70a2829a7361811ab3a9386e2b8b61cbed68bfde62a5",
+        "identity": "9ee64a89cb1616385c3e70a2829a7361811ab3a9386e2b8b61cbed68bfde62a5"
       }
     },
     {
       "id": "ghostty-toggle-tabs",
       "app": "ghostty",
       "title": "Toggle tabs",
-      "summary": "Jump straight between logs and a shell even when six other tabs sit between them.",
+      "summary": "Press Command+B to switch between Shell and Logs. The demo uses fictional output.",
       "url": "https://www.agent-native.com/apps/mods/ghostty-toggle-tabs/",
       "status": "desktop"
     },
@@ -3029,7 +3029,7 @@
       "id": "filmcraft-copy-chapters",
       "app": "filmcraft",
       "title": "Copy chapters",
-      "summary": "Preview timeline markers as YouTube chapters and copy the timestamps.",
+      "summary": "Copy chapter timestamps from your markers for a YouTube video.",
       "url": "https://www.agent-native.com/apps/mods/filmcraft-copy-chapters/",
       "status": "source",
       "source": {
@@ -3477,7 +3477,7 @@
       "id": "pireel-import-captions",
       "app": "pireel",
       "title": "Import captions",
-      "summary": "Bring an SRT file onto the timeline as editable captions.",
+      "summary": "Click Import SRT and pick your .srt file to add editable captions to the timeline.",
       "url": "https://www.agent-native.com/apps/mods/pireel-import-captions/",
       "status": "source",
       "source": {

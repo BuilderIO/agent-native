@@ -11,6 +11,8 @@ import {
 } from "../../../../mods/desktop/store/videoPlayback";
 import { pictureCredit } from "./guides/picture-credits";
 import { pictureCopies } from "./store-picture-copies";
+import { ClipCredit } from "./store-picture-credit";
+import { PictureLink } from "./store-picture-dialog";
 
 /** Up to a full-width picture. Smaller places name their own size. */
 export const pictureSizes = "(min-width: 1024px) 960px, 92vw";
@@ -144,13 +146,20 @@ export function StoreVideo({
       style={fill ? undefined : { aspectRatio: width / height }}
       className={`group/clip block rounded-[inherit] ${fill ? "absolute inset-0" : "relative w-full"}`}
     >
-      {zoom ? (
-        <a
-          href={still ? undefined : poster}
+      {zoom && !still ? (
+        <PictureLink
+          alt={alt}
+          caption={
+            <>
+              {alt}
+              <ClipCredit src={src} />
+            </>
+          }
+          href={poster}
           className="absolute inset-0 cursor-zoom-in rounded-[inherit]"
         >
           {image}
-        </a>
+        </PictureLink>
       ) : (
         image
       )}

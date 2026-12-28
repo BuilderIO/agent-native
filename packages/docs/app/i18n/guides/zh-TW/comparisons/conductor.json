@@ -5,8 +5,8 @@
       "t": "**你的代理應該在哪裡運作？**你可以在雲端執行任務，或在自己的電腦上為每個代理提供獨立的專案副本。"
     },
     "alt:conductor:quickTake": {
-      "h": "7f59d45b808f",
-      "t": "在 Mac 上使用雲端代理可選 **Conductor**，在 Windows 或 Linux 上進行跨儲存庫開發可選 **T3 Code**，想為每個任務建立免費工作區則選 **Emdash**。"
+      "h": "40d619df3cb3",
+      "t": "在 Mac 上使用雲端代理就選 **Conductor**。\n在 Windows 或 Linux 上進行多儲存庫開發可用 **T3 Code**。\n想為每項任務建立免費獨立工作區可試試 **Emdash**。"
     },
     "alt:conductor:overview": {
       "h": "d6b141391a9f",
@@ -569,8 +569,8 @@
       "t": "我可以在 T3 Code 或 Emdash 使用 Claude 或 ChatGPT 方案嗎？"
     },
     "cmp:conductor:qa[1][1]": {
-      "h": "86943f4ae668",
-      "t": "**可以。**T3 Code 會執行您已登入的 Claude Code 或 Codex；Emdash 會尋找您機器上已安裝的代理，也能使用您自己的方案來執行。"
+      "h": "bd3e2e95b22f",
+      "t": "**請確認你的方案包含 Claude Code 或 Codex CLI。** T3 Code 與 Emdash 會使用你登入的代理。Codex CLI 可免費安裝。如果你使用 OpenAI API 金鑰，用量會與 ChatGPT 分開計費。"
     },
     "cmp:conductor:qa[1][2]": {
       "h": "ace8d96403cf",
@@ -653,8 +653,8 @@
       "t": "Bluesky，2026"
     },
     "cmp:conductor:link[0]": {
-      "h": "5ce0faed26bc",
-      "t": "Conductor 工作流程"
+      "h": "09ffc8a855e8",
+      "t": "Codex CLI 登入與計費"
     },
     "orig:conductor:perf.summary": {
       "h": "afa27303984d",
@@ -687,6 +687,10 @@
     "cmp:conductor:trial.method": {
       "h": "203da092744b",
       "t": "2026 年 12 月 28 日 · 我們在配備 M4、16 GB 記憶體和 macOS 27.0.1 的 Mac 上使用 Conductor 0.107.2、T3 Code Beta 和 Emdash。複製使用 T3 Code 0.1.18 和 Emdash 1.2.29，重新開啟和終端機使用 T3 Code 0.1.17 和 Emdash 1.2.24。沒有向任何 AI 模型傳送內容。Conductor 已登入，T3 Code 未設定 AI 供應商，Emdash 使用 OpenCode 2.6.7。\n\n我們以每秒 60 幀錄製螢幕。每項工作以視窗最後一次大幅變化結束，之後五秒靜止時間不計入。各應用程式輪流先開始，取三輪的中間時間。\n\n複製時，我們複製了一個有 21,501 個檔案的專案，並把應用程式回應每次點按和 Return 的時間相加，直到新專案的聊天室可以輸入。打字和我們的停頓不計。Conductor 需要四次操作，其他應用程式需要五次。第一輪中，我們在 Conductor 的第一次點按沒有任何效果，因此三款應用程式都拿掉這一輪，另做第四輪。Conductor 第四輪中，一次延遲的重繪增加了約六秒。我們予以保留。\n\n重新開啟時，我們結束所有應用程式，從點按 Dock 開始計時，直到複製專案的聊天室可以輸入。Emdash 第一輪用時 8.2 秒，之後約 3.4 秒。\n\n終端機測試中，我們對顯示 110 MB、500 萬行檔案的指令按下 Return，計時到最後一行出現。各應用程式保持平常的終端機大小。Emdash 有一次用時 7.1 秒，其餘約 3 秒。"
+    },
+    "cmp:conductor:link[1]": {
+      "h": "5ce0faed26bc",
+      "t": "Conductor 工作流程"
     }
   }
 }

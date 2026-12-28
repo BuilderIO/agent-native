@@ -31,6 +31,7 @@ export interface NativeExternalModSpec {
   readonly id: string;
   readonly name: string;
   readonly summary: string;
+  readonly unavailable?: string | undefined;
 }
 
 export interface NativeExternalAppStatus {

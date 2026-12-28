@@ -5,8 +5,8 @@
       "t": "**O Nextcloud precisa de um servidor para links de compartilhamento no estilo Dropbox.** O Syncthing guarda cópias nos seus computadores sem um servidor central."
     },
     "alt:dropbox:quickTake": {
-      "h": "d0a0fef6ca17",
-      "t": "**Google Drive** para um link que qualquer pessoa pode abrir. **Nextcloud** para compartilhar a partir do seu próprio servidor. **Syncthing** para sincronização privada entre seus computadores."
+      "h": "35130784148f",
+      "t": "**Google Drive** para um link que qualquer pessoa consegue abrir.\n**Nextcloud** para compartilhar a partir do seu próprio servidor.\n**Syncthing** para sincronização privada entre seus computadores."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",

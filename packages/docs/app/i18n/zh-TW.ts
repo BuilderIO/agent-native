@@ -1007,7 +1007,7 @@ const messages = {
         "按圖層匯總直線、圓弧、圓和輕量聚合線的長度，用於估算切割成本。圖塊會被略過。",
       "cadcraft-group-circles": "按直徑比較獨立的圓，並按圖層複製圓心坐標。",
       "filmcraft-copy-chapters":
-        "將時間線標記預覽為 YouTube 章節並複製時間戳。",
+        "從你的標記複製適用於 YouTube 影片的章節時間戳記。",
       "filmcraft-zoom-clicks":
         "將錄制的點選轉換為影片片段上可編輯的縮放關鍵幀。",
       "zed-test-screenshot":
@@ -1058,7 +1058,8 @@ const messages = {
       "opendesign-check-tap-targets": "在當前預覽尺寸下查找過小的按鈕和連結。",
       "presenton-comments": "讓 @Claude 優化單頁投影片。",
       "presenton-flag-overflow": "跳轉到文字被裁切的投影片。",
-      "pireel-import-captions": "將 SRT 檔案匯入時間線，生成可編輯的字幕。",
+      "pireel-import-captions":
+        "按一下 Import SRT 並選擇你的 .srt 檔案，將可編輯字幕加入時間軸。",
       "pireel-correct-all": "替換每條字幕中重複出現的文字，不改變時間。",
       "musescore-find-parallels":
         "在兩個聲部同時起音且各奏單音的位置，查找平行五度和平行八度。",
@@ -1233,7 +1234,7 @@ const messages = {
         "決定保留哪張前，先看哪張近乎重複的照片細節最清晰。",
       "dbeaver-copy-mermaid": "將可編輯的資料庫關係圖直接貼到 README 中。",
       "ghostty-toggle-tabs":
-        "即使中間隔著其他六個分頁，也能直接在記錄和 shell 之間切換。",
+        "按下 Command+B 在 Shell 與 Logs 之間切換。示範使用虛構輸出。",
       "zed-compare-syntax":
         "在滿是格式編輯的檔案中，一眼看出被修改的那一個運算式。",
       "zed-open-workspace":
@@ -1743,6 +1744,7 @@ const messages = {
     notFoundTitle: "頁面未找到",
     notFoundBody: "你要尋找的頁面不存在或已移動。",
     goHome: "返回首頁",
+    refresh: "重新整理頁面",
     readDocs: "閱讀檔案",
     genericTitle: "出現問題",
     genericBody: "發生了意外錯誤。",
@@ -4624,8 +4626,8 @@ const messages = {
       "告訴 Agent-Native 你想為 {{name}} **新增哪些功能**。下方的模組尚無法安裝。",
   },
   guideSections: {
-    devChartsWeekly:
-      "每週計入的變更數，使用同一刻度。每張圖從該應用程式第一個計入的週開始。",
+    chartScale:
+      "每張圖都有自己的刻度，請比較數字，而不是長條的高度。「通常」指有紀錄的那些週或月的中位數。",
     downloadMeasurements: "下載 {{count}} 筆測量資料（CSV）",
     publisherImage: "圖片由發行商提供",
     appWithMod: "使用 {{mod}} 模組的 {{app}}",
@@ -4669,6 +4671,36 @@ const messages = {
       "開源應用程式中，變更 100 行以上程式碼計為 1，變更 10 到 99 行計為 0.5。一週最多計 20。閉源應用程式如果一年只有一次更新而沒有別的，最高只能得 C。已停止營運或什麼都沒發布的應用程式得 F。尚未統計完成的應用程式保留原有評級。",
   },
   gradePreview: {
+    takeaway: {
+      weekAll: "這 {{total}} 週每週都有變更，通常每週約 {{usual}} 項。",
+      weekNew:
+        "自開始以來的 {{total}} 週每週都有變更，通常每週約 {{usual}} 項。",
+      weekSome:
+        "{{total}} 週中有 {{busy}} 週有變更，這些週通常各約 {{usual}} 項。",
+      weekFew: "{{total}} 週中只有 {{busy}} 週有變更。",
+      weekNone: "這 {{total}} 週沒有計入的變更。",
+      monthAll: "每個月都有改進，通常每月約 {{usual}} 項。",
+      monthAllLeast: "每個月都有改進，通常每月 {{usual}} 項或更多。",
+      monthEvery: "每個月都有改進。",
+      monthSome:
+        "{{total}} 個月中有 {{busy}} 個月有改進，這些月通常各約 {{usual}} 項。",
+      monthSomeLeast:
+        "{{total}} 個月中至少有 {{busy}} 個月有改進，這些月通常各有 {{usual}} 項或更多。",
+      monthFew: "{{total}} 個月中只有 {{busy}} 個月有改進。",
+      monthLeast: "{{total}} 個月中至少有 {{busy}} 個月有改進。",
+      monthFixes: "只推出了修正，沒有改進。",
+      monthNone: "這 {{total}} 個月沒有公布任何改進。",
+      monthUnread: "在我們能查到的月份裡，沒有發現改進。",
+    },
+    week: "每週計入的變更數",
+    month: "每月公布的改進數",
+    weekScale: "最高的長條：每週 {{count}} 項",
+    monthScale: "最高的長條：每月 {{count}} 項",
+    changes: "計入的變更",
+    improvements: "改進",
+    notRead: "我們無法查到這個月的情況",
+    notReadKey: "我們無法查到的月份",
+    unread: "{{date}}：我們無法查到這個月的情況",
     activity: {
       fromChangeLog:
         "draw.io 把每個版本作為一次程式碼變更發布，因此我們統計其更新日誌中的改進。",
@@ -4691,10 +4723,8 @@ const messages = {
       kept: "我們尚未統計完它近期的工作，因此沿用原有評級。",
       uncounted: "我們尚未統計 {{app}} 近期的工作。",
     },
-    monthlyChanges: "每月公布的改進數，{{from}}至{{to}}。",
     weekOf: "{{date}}起的一週：{{count}} 項變更",
     inMonth: "{{date}}：{{count}} 項改進",
-    unread: "{{date}}：未查核",
     weeklyChanges: "每週計入的變更數，{{from}}至{{to}}。",
     can: "{{app}} 能做什麼",
     half: "部分支援或模組以一半計算。",

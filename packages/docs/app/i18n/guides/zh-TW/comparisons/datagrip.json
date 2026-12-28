@@ -5,8 +5,8 @@
       "t": "**你大多只是瀏覽與匯出資料，還是會修改資料庫結構？**重新命名欄位可能會導致已儲存的查詢失效。"
     },
     "alt:datagrip:quickTake": {
-      "h": "e8b8818266ad",
-      "t": "想預覽重新命名影響並產生結構指令碼可選 **DataGrip**。**DBeaver** 可免費連線多種資料庫類型。**DbGate** 支援 MongoDB，並能匯出 CSV 或 JSON。"
+      "h": "dc6f2d4a7eec",
+      "t": "需要預覽重新命名與產生結構描述腳本請選 **DataGrip**。\n**DBeaver** 可免費連線多種資料庫。\n**DbGate** 支援 MongoDB，並可匯出 CSV 或 JSON。"
     },
     "alt:datagrip:overview": {
       "h": "402a820c396f",
