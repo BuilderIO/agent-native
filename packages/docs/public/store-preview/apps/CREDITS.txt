@@ -3494,3 +3494,7 @@ guides/graphviz-review/graphviz-flowchart.webp
 guides/powerpoint/deckcraft-presenting.mp4
 guides/powerpoint/deckcraft-presenting.webp
   DeckCraft web 0.21.0 built-in Northern Lights deck; the Transitions tab applies Push to slide 1. Captured frame by frame and sped up.
+
+guides/open-webui/open-webui-bring-chats.mp4
+guides/open-webui/open-webui-bring-chats.webp
+  Open WebUI v0.14.3 on loopback with three synthetic ChatGPT-format conversations; importing shows the Garden watering schedule chat before deletion restores the clean home.

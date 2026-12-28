@@ -707,6 +707,10 @@
     "rev:open-webui:story:models-and-tools.clip.alt": {
       "h": "0f83bd1a4204",
       "t": "A tela inicial do chat do Open WebUI 0.14.3 mostra o seletor de modelo llama3.2:3b onde digitar /model abre a lista de modelos, selecionar qwen2.5:7b atualiza o seletor no mesmo chat, e selecionar llama3.2:3b novamente restaura o modelo original"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "A tela inicial do Open WebUI onde o caminho Settings, Data Controls, Import Chats importa três conversas sintéticas do ChatGPT, abre Garden watering schedule, e excluir as conversas importadas volta à tela inicial limpa"
     }
   }
 }

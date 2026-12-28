@@ -707,6 +707,10 @@
     "rev:open-webui:story:models-and-tools.clip.alt": {
       "h": "0f83bd1a4204",
       "t": "Open WebUI 0.14.3 聊天首页显示 llama3.2:3b 模型选择器，输入 /model 会打开模型列表，选择 qwen2.5:7b 会在同一聊天中更新选择器，然后再次选择 llama3.2:3b 恢复原模型"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "Open WebUI 首页通过 Settings、Data Controls、Import Chats 路径导入三段合成的 ChatGPT 对话，打开 Garden watering schedule，然后删除导入的对话回到干净的首页"
     }
   }
 }
