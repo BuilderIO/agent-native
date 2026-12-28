@@ -2,10 +2,12 @@ import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
 import {
   chmodSync,
+  copyFileSync,
   existsSync,
   mkdirSync,
   mkdtempSync,
   readFileSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -253,3 +255,17 @@ for a in "$@"; do case "$a" in avformat:*) head -c 4096 /dev/zero > "\${a#avform
     assert.equal(existsSync(join(work, "written")), false);
   },
 );
+
+test("only a real .kdenlive file is accepted as the project", async () => {
+  const { profile } = await install([TALL]);
+  const work = mkdtempSync(join(tmpdir(), "kdenlive-kind-"));
+  const tall = join(profile, "AgentNative", TALL, "vertical_copy.mjs");
+  const source = join(work, "talk.kdenlive");
+  writeFileSync(source, project());
+  copyFileSync(source, join(work, "talk.xml"));
+  symlinkSync(source, join(work, "link.kdenlive"));
+  mkdirSync(join(work, "folder.kdenlive"));
+  for (const name of ["talk.xml", "link.kdenlive", "folder.kdenlive"]) {
+    assert.throws(() => script(tall, [join(work, name), "--dry-run"]), name);
+  }
+});

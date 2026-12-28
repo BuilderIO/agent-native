@@ -5,7 +5,7 @@
 
 export const KDENLIVE_PROJECT_JS = String.raw`// Read and write a saved Kdenlive project (MLT XML). No dependencies, so it
 // runs on the Node inside Desktop without developer tools.
-import { readFileSync } from "node:fs";
+import { lstatSync, readFileSync } from "node:fs";
 
 export class Unsupported extends Error {}
 
@@ -178,6 +178,8 @@ const SUBTITLES = "kdenlive:sequenceproperties.subtitlesList";
 
 export class Project {
   constructor(path) {
+    if (!/\.kdenlive$/i.test(path) || !lstatSync(path, { throwIfNoEntry: false })?.isFile())
+      throw new Unsupported("Name a .kdenlive project file, not a link or a folder.");
     this.root = parseXml(readFileSync(path, "utf8"));
     const profile = this.root.all("profile")[0];
     if (this.root.tag !== "mlt" || !profile) throw new Unsupported("This is not a Kdenlive project.");
