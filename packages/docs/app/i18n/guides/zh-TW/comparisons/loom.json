@@ -172,6 +172,10 @@
       "h": "3b8214dea57b",
       "t": "**Clips 的使用方式和 Loom 很像**，每段錄影都有自己的頁面，方便大家觀看和留言。您可以連接自己的儲存空間，因此沒有固定的 25 部影片上限。"
     },
+    "alt:loom:app:clips.rev.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips 顯示一個虛構的 Juniper Supply 導覽畫面，暫停在開頭。點擊 0:08 留言時間戳，播放器會直接跳到 Delivery and settings，並在時間軸上標出該留言，接著往回拖曳即可回到開頭。"
+    },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
       "t": "**免費修剪並設定密碼。**在時間軸上調整剪輯的起訖位置，如果改變心意，也可以復原。Loom 這兩項功能都要收費。"

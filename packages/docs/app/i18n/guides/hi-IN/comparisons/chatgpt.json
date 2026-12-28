@@ -132,6 +132,10 @@
       "h": "a84c6d3eecf5",
       "t": "**Open WebUI उन घरों या छोटी टीमों के लिए सही है जिन्हें एक साझा चैट ऐप चाहिए**, और जिनमें कोई इसका ध्यान रखने को तैयार हो।"
     },
+    "alt:chatgpt:app:open-webui.rev.clip.alt": {
+      "h": "436d70387991",
+      "t": "एक अलग-थलग Open WebUI 0.14.3 के Admin Settings के Web Search पृष्ठ पर Enable Web Search चालू करने से Web Search Confirmation टॉगल, बंद Web Search Engine चयनकर्ता, Search Limits और Domain Filter List दिखाई देते हैं, और इसे फिर बंद करने से वे दोबारा छिप जाते हैं, बिना कोई API कुंजी डाले, कोई इंजन चुने या कोई खोज चलाए"
+    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**आप दूसरी राय ले सकते हैं।** इसकी गाइड में दो मॉडल एक ही सवाल का जवाब साथ-साथ देते हैं, ताकि आप चुन सकें कि किस जवाब को आगे बढ़ाना है।"

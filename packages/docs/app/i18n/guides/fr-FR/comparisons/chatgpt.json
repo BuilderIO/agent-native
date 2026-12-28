@@ -132,6 +132,10 @@
       "h": "a84c6d3eecf5",
       "t": "**Open WebUI convient à un foyer ou à une petite équipe qui souhaite partager une seule application de chat**, à condition qu’une personne accepte de s’en occuper."
     },
+    "alt:chatgpt:app:open-webui.rev.clip.alt": {
+      "h": "436d70387991",
+      "t": "Page Web Search des Admin Settings d’Open WebUI 0.14.3 dans une instance isolée où l’activation de Enable Web Search affiche le commutateur Web Search Confirmation, le sélecteur fermé Web Search Engine, Search Limits et Domain Filter List, puis sa désactivation les masque à nouveau sans saisir de clés API, sans choisir de moteur et sans lancer de recherche"
+    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**Vous pouvez demander un deuxième avis.** Son guide montre deux modèles qui répondent côte à côte à la même question. Vous pouvez ainsi choisir la réponse sur laquelle vous appuyer."

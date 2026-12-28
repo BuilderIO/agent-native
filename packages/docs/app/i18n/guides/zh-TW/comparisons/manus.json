@@ -192,6 +192,10 @@
       "h": "c7896c14db36",
       "t": "如果您願意花時間調整設定，OpenClaw 可以用很低的費用處理小型例行工作，但**透過 Get 安裝的版本不包含聊天應用程式和排程功能**。"
     },
+    "alt:manus:app:openclaw.rev.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "虛構示範工作區的 Linux 終端機中，cat 顯示 demo-notes SKILL.md 檔案，openclaw skills info demo-notes 在本機辨識該技能且不執行任何內容，然後 clear 回到乾淨的提示字元"
+    },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
       "t": "**您可以用手機提出需求。** 有人出遊時用 OpenClaw 在 WhatsApp 群組中發布每日行程。"

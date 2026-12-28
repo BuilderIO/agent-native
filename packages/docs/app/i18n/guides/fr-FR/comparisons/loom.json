@@ -172,6 +172,10 @@
       "h": "3b8214dea57b",
       "t": "**Clips fonctionne à peu près comme Loom**, avec une page pour chaque enregistrement où les personnes peuvent regarder et commenter. Comme vous connectez votre propre stockage, il n’y a pas de limite fixe de 25 vidéos."
     },
+    "alt:loom:app:clips.rev.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips affichant une démonstration fictive de Juniper Supply en pause au début. En cliquant sur l'horodatage 0:08 du commentaire, le lecteur passe directement à Delivery and settings, le commentaire étant mis en évidence sur la timeline, puis un retour en arrière ramène au début."
+    },
     "alt:loom:app:clips.rev.good[0]": {
       "h": "61734300559b",
       "t": "**Raccourcissez les vidéos et ajoutez des mots de passe gratuitement.** Ajustez les extrémités d’un extrait sur la timeline et annulez vos modifications si vous changez d’avis. Loom facture ces deux fonctions."

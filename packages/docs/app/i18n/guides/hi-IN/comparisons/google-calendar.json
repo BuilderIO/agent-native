@@ -176,6 +176,10 @@
       "h": "09cf945c4bfe",
       "t": "हम Agent-Native Calendar बनाते हैं, और यह इसके **नए वेब ऐप के बारे में है, जो ओपन-सोर्स वर्शन से अलग है**।"
     },
+    "alt:google-calendar:app:calendar.rev.clip.alt": {
+      "h": "5e64d4eab2a2",
+      "t": "Agent-Native Calendar में, सप्ताह ग्रिड के ऊपर “Orchid 30” की खोज खुलती है। खोज बंद करने पर वही सप्ताह फिर से दिखता है।"
+    },
     "alt:google-calendar:app:calendar.rev.good[0]": {
       "h": "d7388aa5a584",
       "t": "**अपना Google Calendar रखें।** आपके किए बदलाव उसमें सिंक हो जाते हैं।"

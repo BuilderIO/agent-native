@@ -192,6 +192,10 @@
       "h": "c7896c14db36",
       "t": "OpenClaw puede encargarse de pequeñas tareas recurrentes por poco dinero si te gusta trastear, aunque **la versión que instala Get no incluye sus apps de chat ni las tareas programadas**."
     },
+    "alt:manus:app:openclaw.rev.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "Una terminal Linux en un espacio de demostración ficticio donde cat muestra el archivo demo-notes SKILL.md y openclaw skills info demo-notes reconoce la habilidad localmente sin ejecutar nada, y luego clear vuelve al indicador limpio"
+    },
     "alt:manus:app:openclaw.rev.good[0]": {
       "h": "a0986c2dd412",
       "t": "**Puedes pedirle cosas desde el móvil.** Una persona usó OpenClaw para publicar un itinerario diario en un grupo de WhatsApp durante un viaje."

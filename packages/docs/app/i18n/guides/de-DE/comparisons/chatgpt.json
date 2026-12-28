@@ -132,6 +132,10 @@
       "h": "a84c6d3eecf5",
       "t": "**Open WebUI eignet sich für einen Haushalt oder ein kleines Team, das eine gemeinsame Chat-App nutzen möchte** und jemanden hat, der sich darum kümmert."
     },
+    "alt:chatgpt:app:open-webui.rev.clip.alt": {
+      "h": "436d70387991",
+      "t": "Web-Search-Seite in den Admin Settings von Open WebUI 0.14.3 in einer isolierten Instanz, auf der das Einschalten von Enable Web Search den Schalter Web Search Confirmation, das geschlossene Auswahlfeld Web Search Engine, Search Limits und Domain Filter List einblendet und das erneute Ausschalten sie wieder ausblendet, ohne API-Schlüssel einzugeben, eine Engine auszuwählen oder eine Suche auszuführen"
+    },
     "alt:chatgpt:app:open-webui.rev.good[0]": {
       "h": "9de5e4ffd368",
       "t": "**Sie können eine zweite Meinung einholen.** Die Anleitung zeigt zwei Modelle, die dieselbe Frage nebeneinander beantworten. So können Sie auswählen, auf welcher Antwort Sie aufbauen möchten."
