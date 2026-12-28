@@ -1755,6 +1755,14 @@ export const posthogSignupFunnel: StudyClip = {
   alt: "PostHog on Linux with a fictional signup funnel where of 403 homepage visitors, 42 reached the signup page and 21 signed up, and selecting the first drop-off opens a list of the 361 visitors who did not reach the signup page",
 };
 
+export const mailKeyboardTriage: StudyClip = {
+  src: "/store-preview/guides/mail/mail-keyboard-triage.mp4?v=9faa2910ac",
+  poster: "/store-preview/guides/mail/mail-keyboard-triage.webp?v=f8629d51cf",
+  width: 1280,
+  height: 800,
+  alt: "Agent-Native Mail inbox on a fictional account where pressing j moves down the inbox by keyboard, pressing h opens the Remind me menu with next week highlighted, then pressing Escape closes the menu back to the inbox",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",

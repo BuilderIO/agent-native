@@ -8,6 +8,7 @@ import {
   cadcraftPlan,
   concatJoinClips,
   posthogSignupFunnel,
+  mailKeyboardTriage,
   marimoGarden,
   materialcraftAtomic,
   mermaidTickets,
@@ -240,6 +241,7 @@ const clips: Record<string, AppClip> = {
   cadcraft: cadcraftPlan,
   concat: concatJoinClips,
   posthog: posthogSignupFunnel,
+  mail: mailKeyboardTriage,
   "chrome-devtools": {
     src: "/store-preview/apps/chrome-devtools-clip.mp4?v=86b65fd9a3",
     poster: "/store-preview/apps/chrome-devtools-clip.webp?v=9a7c225098",
