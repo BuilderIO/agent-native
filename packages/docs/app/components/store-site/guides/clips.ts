@@ -1752,7 +1752,7 @@ export const posthogSignupFunnel: StudyClip = {
     "/store-preview/guides/posthog/posthog-signup-funnel.webp?v=11702591ea",
   width: 1280,
   height: 800,
-  alt: "PostHog on Linux with a fictional signup funnel where of 403 homepage visitors, 42 reached the signup page and 21 signed up, and selecting the first drop-off opens a list of the 361 visitors who did not reach the signup page",
+  alt: "PostHog on Linux shows a fictional signup funnel. Of 403 homepage visitors, 42 reached the signup page and 21 signed up. The chart shows 361 visitors dropped off at the first step. Selecting that step opens a visitor list.",
 };
 
 export const mailKeyboardTriage: StudyClip = {
