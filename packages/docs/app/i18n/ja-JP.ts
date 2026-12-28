@@ -825,6 +825,142 @@ const jaJP = {
       "musescore-check-page-turns": "譜めくりをチェック",
       "audacity-detect-plosives": "破裂音を検出",
       "audacity-tame-sibilance": "歯擦音を抑える",
+      "figcraft-classic-tools": "クラシックUI",
+      "figcraft-original-tabs": "オリジナルタブ",
+      "figcraft-agent-mentions": "エージェントメンション",
+      "figcraft-compare-gaps": "余白の比較",
+      "figcraft-export-presets": "エクスポートセット",
+      "figcraft-merge-shades": "類似色の統合",
+      "figcraft-simulate-colorblindness": "色覚シミュレーション",
+      "figcraft-stress-test-text": "テキストのストレステスト",
+      "figcraft-swatch-pinning": "スウォッチの固定",
+      "openpencil-simulate-colorblindness": "色覚シミュレーション",
+      "openpencil-agent-mentions": "エージェントメンション",
+      "openpencil-merge-shades": "類似色の統合",
+      "openpencil-remap-fonts": "フォントのリマップ",
+      "openpencil-spacing-guides": "余白の比較",
+      "openpencil-stress-test-text": "テキストのストレステスト",
+      "openpencil-copy-all-text": "全テキストをコピー",
+      "openpencil-export-sets": "エクスポートセット",
+      "design-check-tap-zones": "タップ領域の確認",
+      "design-stress-text": "テキストのストレステスト",
+      "photocraft-history-wipe": "スライダーで編集前後を比較",
+      "photocraft-darkroom": "ダークルームレイアウト",
+      "photocraft-agent-mentions": "エージェントメンション",
+      "photocraft-layer-names": "レイヤー名の検索・置換",
+      "photocraft-separate-texture": "テクスチャの分離",
+      "compositor-compare-edits": "編集前後の比較",
+      "immich-library-shortcuts": "ライブラリショートカット",
+      "immich-selection-focus": "選択アイテムにフォーカス",
+      "immich-thumbnail-privacy": "サムネイルをぼかす",
+      "immich-compare-details": "詳細の比較",
+      "immich-rank-sharpness": "鮮明度のランク付け",
+      "excalidraw-tidy-diagram": "図の整理",
+      "excalidraw-code-window": "コードウィンドウ",
+      "excalidraw-slides": "フレームのプレゼン",
+      "excalidraw-dark": "改善版ダークモード",
+      "excalidraw-agent-mentions": "エージェントメンション",
+      "excalidraw-export-grid": "グリッドのエクスポート",
+      "excalidraw-highlight-words": "単語のハイライト",
+      "excalidraw-insert-equation": "数式の挿入",
+      "excalidraw-paste-table": "表の貼り付け",
+      "excalidraw-select-branch": "ブランチの選択",
+      "comfyui-compare-workflows": "ワークフローの比較",
+      "comfyui-trace-inputs": "入力のトレース",
+      "squoosh-batch-compression": "複数画像の一括圧縮",
+      "squoosh-choose-background": "背景の選択",
+      "squoosh-crop-freely": "自由クロップ",
+      "squoosh-limit-size": "ファイルサイズ制限",
+      "squoosh-presets": "圧縮レシピ",
+      "simple-sidebar": "シンプルサイドバー",
+      "browser-element-picker": "ブラウザ要素ピッカー",
+      inbox: "受信トレイ",
+      "last-project": "最後のプロジェクトで新規チャット",
+      "code-server-ask-selection": "選択したコードについて質問",
+      "code-server-modern-workbench": "モダンワークベンチ",
+      "code-server-vertical-tabs": "垂直タブ",
+      "code-server-route-comments": "コメントのルーティング",
+      "zed-agent-tasks": "Zedから質問",
+      "zed-compare-syntax": "構文の比較",
+      "zed-open-workspace": "ワークスペースを開く",
+      "zed-cursor-mode": "Cursorモード",
+      "ghostty-assistant-handoff":
+        "アシスタントへのスクロールバック・画面引き継ぎ",
+      "ghostty-fix-this-error": "エラーを修正",
+      "ghostty-natural-language-terminal": "コマンドの提案",
+      "ghostty-toggle-tabs": "タブの切り替え",
+      "opencode-diff-bookmarks": "差分ブックマーク",
+      "opencode-review": "進捗のレビュー",
+      "openclaw-prompt-preflight": "送信前チェック",
+      "openclaw-session-brief-export": "引き継ぎ情報のコピー",
+      "opendaw-select-alternates": "一定間隔のノートを選択",
+      "opendaw-strip-silence": "無音部分の削除",
+      "helio-arpeggio-patterns": "アルペジオパターン",
+      "helio-custom-scale": "カスタムスケール",
+      "hyperframes-copy-chapters": "チャプターをコピー",
+      "hyperframes-linked-narration": "ナレーションの差し替え",
+      "appflowy-agent-mentions": "エージェントメンション",
+      "appflowy-assistant": "選択したテキストについてアシスタントに質問",
+      "appflowy-export-markdown": "Markdownエクスポート",
+      "memos-carry-unfinished": "未完了タスクの引き継ぎ",
+      "memos-split-headings": "見出しで分割",
+      "gridcraft-compare-sheets": "シートの比較",
+      "gridcraft-unpivot-columns": "列のアンピボット",
+      "univer-match-names": "名前の照合",
+      "univer-agent-mentions": "エージェントメンション",
+      "univer-compare-sheets": "シートの比較",
+      "univer-formula-auditor": "数式の監査",
+      "univer-split-rows": "行の分割",
+      "univer-unpivot-columns": "列のアンピボット",
+      "univer-highlight-duplicates": "重複のハイライト",
+      "univer-quick-pivot": "クイックピボット",
+      "univer-keep-latest": "最新データのみ保持",
+      "openslide-agent-mentions": "エージェントメンション",
+      "openslide-loop-slides": "スライドのループ再生",
+      "openslide-print-handouts": "配布資料の印刷",
+      "openslide-skip-slides": "スライドのスキップ",
+      "openslide-speaker-notes": "スライドタイミングのリハーサル",
+      "pdfcraft-agent-mentions": "エージェントメンション",
+      "pdfcraft-compare-ocr": "スキャンテキストの比較",
+      "pdfcraft-find-blanks": "空白ページの検出",
+      "pdfcraft-find-duplicates": "重複ページの検出",
+      "dbeaver-assistant": "SQLについてアシスタントに質問",
+      "dbeaver-copy-mermaid": "Mermaidをコピー",
+      "dbeaver-query-studio": "クエリスタジオ",
+      "posthog-pin-baseline": "ベースラインを固定",
+      "zen-agent-split-view": "エージェントスプリットビュー",
+      "zen-ask-my-tabs": "タブを横断して質問",
+      "zen-link-scrolling": "スクロールの連動",
+      "zen-smart-history": "過去の訪問履歴を検索",
+      "zen-snooze-tabs": "タブのスヌーズ",
+      "zen-tab-cleanup": "非アクティブなタブをアーカイブ",
+      "zen-website-redesign": "サイト閲覧スタイル",
+      "brave-ask-my-tabs": "選択したタブの比較",
+      "rustyfiles-compare-folders": "フォルダーの比較",
+      "syncthing-sync-help": "同期レポートをコピー",
+      "syncthing-test-ignores": "除外設定のテスト",
+      "mail-priority-inbox": "優先トレイ",
+      "mail-split-pane": "閲覧ペインの分割",
+      "mail-compose-dock": "ドッキング作成画面",
+      "mail-unanswered-questions": "未回答の質問",
+      "clips-copy-chapters": "チャプターをコピー",
+      "clips-loop-selection": "選択範囲をループ再生",
+      "calendar-conflict-preview": "予定重複のプレビュー",
+      "calendar-focus-blocks": "フォーカスブロック",
+      "calendar-meeting-briefs": "ミーティング前ブリーフィング",
+      "super-productivity-freshstart": "期限超過タスクの再スケジュール",
+      "super-productivity-focus3": "今日の3大タスク",
+      "super-productivity-quick-capture": "クイックキャプチャ",
+      "lapce-review-changes": "変更のレビュー",
+      "codeedit-review-changes": "変更のレビュー",
+      "mailspring-split-inbox": "受信トレイの分割",
+      "chrome-devtools-quick-ports": "開発サーバープリセット",
+      "chrome-devtools-responsive-bar": "レスポンシブビューポートバー",
+      "mailspring-check-recipients": "宛先の確認",
+      "mailspring-palette": "メールコマンド",
+      "mailspring-smart-followups": "フォローアップ通知",
+      "storybook-story-jump": "クイックストーリー移動",
+      "storybook-viewport-bar": "レスポンシブビューポートバー",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1231,6 +1367,14 @@ const jaJP = {
         "使い慣れた VS Code や Cursor のショートカットで、Cursor のライトテーマとダークテーマが使えます。",
       "code-server-route-comments":
         "// @Claude や // @ChatGPT のレビューメモを、適用前に確認できる的を絞った編集に変換します。",
+      "immich-library-shortcuts":
+        "Alt + Shift + 1, 2 または 3 を押して、写真、アルバム、お気に入りを開きます。",
+      "zen-smart-history":
+        "キーボード操作で、指定した期間内の特定サイトの履歴を検索します。",
+      "excalidraw-dark":
+        "写真の色を保ったまま、ダークモードで純黒のキャンバス上で作業できます。",
+      "chrome-devtools-quick-ports":
+        "Vite、Next.js、Astro、Storybook の localhost アドレスをワンクリックで入力します。ポートのスキャンは行いません。",
     },
     modImages: {
       figcraft: {
@@ -1247,6 +1391,8 @@ const jaJP = {
       },
     },
     freeAlternative: "{{product}} に代わる無料のオープンソースアプリ",
+    installCount_one: "{{formatted}}件のインストール",
+    installCount_other: "{{formatted}}件のインストール",
     terminalInstall: "ターミナルからインストール",
     getPaused:
       "RAW 写真でクラッシュする問題を修正しているため、入手を一時停止しています。",
@@ -1283,8 +1429,78 @@ const jaJP = {
         "OCR Verify で埋め込みテキストと新しいスキャン結果を比較します。請求書番号はそのままにし、修正した合計金額を選んで変更を適用します。",
       hyperframes:
         "「Narration」で字幕を選び、その行を編集してから録音を選びます。両方のテイクを聴き、新しいテイクが次のキューまでに収まるか確認します。変更を適用すると、テキストと音声が同時に更新されます。",
-      toolbarDiscussion: "Figma ユーザーが上部ツールバーを望む理由",
       host: "{{app}} 用の Mod",
+    },
+    community: {
+      all: "すべて",
+      official: "公式",
+      community: "コミュニティ",
+      originLabel: "提供元",
+      shelf: "コミュニティ Mod",
+      appsShelf: "コミュニティアプリ",
+      byCreator: "{{creator}} さん",
+      revision: "リビジョン {{revision}}",
+      basicPassedDetail: "基本チェックに合格",
+      basicFailed: "基本チェックに失敗しました",
+      basicPending: "基本チェック保留中",
+      basicNotRun: "基本チェック未実行",
+      aiPassed:
+        "AI はコードに明らかなセキュリティ上の問題を検出しませんでした。",
+      aiFailed: "Agent-Native AI スキャンで問題が見つかりました",
+      aiPending: "Agent-Native AI スキャン保留中",
+      securityChecks: "セキュリティチェック",
+      loadingChanges: "変更を読み込み中…",
+      changesError: "変更を読み込めませんでした。",
+      viewChanges: "コードの変更を表示",
+      howChecksBody:
+        "チェックで有害なコードを見落とす場合があります。Mod はアプリと同じファイル、アカウント、ツールを使用できます。削除しても実行済みの操作は元に戻りません。",
+      t3Access:
+        "この Mod は T3 Code のチャット、ファイル、エージェントツールにアクセスできます。",
+      accessTitle: "このコードは何ができますか？",
+      accessDescription:
+        "コミュニティのコードはアプリのあらゆる部分を変更できます。ファイルを読む、コマンドを実行する、インターネット経由でデータを送信する可能性があります。",
+      hostWarning:
+        "{{creator}} を信頼できる場合にのみインストールしてください。このコードは独立した審査を受けていません。",
+      hostWarningAccess: "この Mod は {{app}} で {{access}} を使用できます。",
+      loading: "コミュニティ Mod を読み込み中…",
+      appsLoading: "コミュニティアプリを読み込み中…",
+      loadError:
+        "現在コミュニティ Mod を読み込めません。公式 Mod は引き続き利用できます。",
+      loadErrorTitle: "コミュニティ Mod を読み込めません",
+      empty: "現在コミュニティ Mod は掲載されていません。",
+      appsLoadErrorTitle: "コミュニティアプリを読み込めません",
+      appsLoadError:
+        "現在コミュニティアプリを読み込めません。公式アプリは引き続き利用できます。",
+      appsEmpty: "現在コミュニティアプリは掲載されていません。",
+      retry: "再試行",
+      share: "リンクをコピー",
+      copied: "リンクをコピーしました",
+      copyFailed: "アドレスバーからリンクをコピーしてください。",
+      inspect: "ターミナルで確認",
+      homepage: "作成者のホームページ",
+      source: "GitHub でソースを表示",
+    },
+    report: {
+      button: "報告",
+      title: "この Mod を報告",
+      appTitle: "このアプリを報告",
+      body: "{{name}} で何が起きたか教えてください。",
+      reasonLabel: "問題点は？",
+      reasonPlaceholder: "このリビジョンの問題を説明してください。",
+      reasonHint: "パスワードや個人情報は含めないでください。",
+      send: "報告を送信",
+      sending: "送信中…",
+      cancel: "キャンセル",
+      done: "完了",
+      sentTitle: "ご報告ありがとうございます",
+      sentBody:
+        "このリビジョンを確認します。報告してもインストール済みのコピーは変わりません。不要な場合は Agent-Native で Mod を削除してください。",
+      appSentBody:
+        "この報告を確認します。インストール済みのコピーは削除するまでコンピューターに残ります。",
+      error:
+        "報告を送信できませんでした。入力内容は保持されています。少し待って再試行してください。",
+      limit:
+        "報告が集中しています。入力内容は保持されています。しばらく待って再試行してください。",
     },
     storeName: "アプリと Mod",
     discover: "見つける",
@@ -1571,6 +1787,16 @@ const jaJP = {
     twoRecent:
       "最近の利用者の体験談は2件だけで、評価に必要な件数に達しませんでした。",
     mobileReports: "{{total}}件のうち{{mobile}}件はiPhone・iPad版の感想です。",
+    newerOnComputer:
+      "iPhoneとiPadについての報告は以前のものです。新しい報告の多くは、パソコンやウェブでの利用についてです。",
+    macLaunch:
+      "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
+    alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
+    ownVideo: "当社の動画に寄せられたコメントを数えたものです。",
+    trackerVerdicts:
+      "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。",
+    trackerEarly:
+      "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。いずれも初期バージョン（主に 0.1〜0.4）についての 2026年11月・12月の報告です。",
     noneFound: "評価のもとになる利用者の感想は見つかりませんでした。",
     designSearch:
       "Agent-Native チーム以外の利用者による最近の体験談は見つかりませんでした。",
@@ -4425,6 +4651,8 @@ const jaJP = {
     sourcesAndGrading: "出典と評価方法",
     license: "ライセンス",
     credits: "クレジット",
+    relatedGuides: "関連ガイド",
+    appReview: "{{app}} レビュー",
     relatedLinks: "関連リンク",
   },
   desktopHome: {
@@ -4482,8 +4710,8 @@ const jaJP = {
     sourceLink: "無料のオープンソース",
   },
   speed: {
-    pictureAppsTimed:
-      "InvokeAIとComfyUIの速度のグレードは、同じMacで同じモデルを使い、この2つのアプリだけを比べたものです。それでも、どちらのアプリでも1枚につき少なくとも1分かかりました。計測したのは、開発元が公開している2026年12月16日時点のコードのComfyUIで、当サイトの「入手」ボタンでインストールされる変更版ではありません。Midjourneyはこのテストに含まれていません。",
+    linkedTests:
+      "{{shared}}は2つのテストに参加しており、これを基準に{{extra}}を{{other}}とのテストと同じ尺度に置きました。これは、それらの作業でも{{extra}}と{{shared}}の差が同じになると仮定しています。",
     separateTests:
       "{{shared}}は2つの比較に含まれています。そのグレードは{{other}}とのテストに基づいています。{{extra}}のグレードは{{shared}}との別のテストに基づいています。",
     timedVersion:
@@ -4504,12 +4732,8 @@ const jaJP = {
       "draw.io はぎりぎりで A 評価でした。初回を除くと B 評価になります。1 回ずつ除いて計算したスコアは 89.9～93.0 点でした。各3,240席の座席表8枚で draw.io を Excalidraw と比較して評価しました。どちらもローカル環境でオフラインで実行し、Lucidchart は今回のテストに含めていません。Excalidraw の A 評価は tldraw と比較した別のテストの結果です。",
     syncAppsTimed:
       "1 台の Linux マシン上の 2 つのローカルフォルダーで、Syncthing と Nextcloud の同期時間を測りました。変更の検出を待つ時間も含みます。ネットワーク速度の測定や Dropbox、Google Drive のテストはしていません。",
-    databaseAppsTimed:
-      "drawDBとChartDBの速度のグレードは、2,000個のテーブルを持つ架空のデータベース1つを使い、この2つのアプリだけを比べたものです。どちらもMacに置いたコピーをブラウザで動かしました。dbdiagram.ioはこのテストに含まれていません。",
     mailAppsTimed:
       "MailCraftとThunderbirdに対する速度評価は、Linuxで架空のメッセージ100,000件を用いて、その2つのアプリだけを比較したものです。MailCraftのデスクトップアプリはLinuxで測りました。Outlookはそのテストには含まれていません。",
-    noteAppsTimed:
-      "AppFlowyとAFFiNEの速度のグレードは、同じMacで架空の長い文書を使い、この2つのアプリだけを比べたものです。Notionはこのテストに含まれていません。",
   },
   grades: {
     app: "アプリ",
@@ -4527,19 +4751,171 @@ const jaJP = {
     scoreBreakdown: "{{app}} の現時点のスコアの内訳",
     gradeWeight: "評価の {{n}}%",
     scoreWeight: "スコアの {{n}}%",
+    importChecks: "インポートの確認 {{total}} 項目中 {{passed}} 項目に合格",
+    amplitudeImport:
+      "PostHog は全 10 件のイベントと 5 人のユーザーを取り込み、プロパティの確認 248 項目に合格しましたが、全 10 件で訪問者ではなくインポートツールの OS バージョンが表示されました。",
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
+    otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",
-    reference: "基準となるアプリ",
-    referenceNote:
-      "元のアプリを互換性の基準とし、総合評価では互換性を満点として扱います。互換性を個別にテストしていないため、テスト済みの割合には含めません。",
+    native: "ネイティブ形式",
+    nativeNote: "{{app}}独自の形式のため、評価する対象はありません。",
+    weightedOther: "{{app}}：総合評価は他の評価の加重平均です。",
     borderline: "ボーダーライン",
     borderlineNote:
       "{{column}}（{{app}}）：このグレードはボーダーラインです。1ラウンドを除くとスコアは {{low}} 〜 {{high}} です。",
     roundOmitted: "1ラウンドを除く",
     rangeTo: "〜",
+  },
+  reviewMods: {
+    modsTitle: "モッド",
+    seeAllMods: "すべてのモッドを見る",
+    whatAreMods: "モッドとは何ですか？",
+    modIntroTarget:
+      "Agent-Nativeデスクトップアプリでは、AIに{{name}}への変更を依頼できます。既存のモッドを使用するには、下のいずれかを開いて、そのページから入手してください。いずれもアプリに接続されたAIアカウントが必要です。",
+    modIntroExisting:
+      "下のモッドを開いて、Agent-Nativeデスクトップアプリで入手してください。アプリに接続されたAIアカウントが必要です。",
+    modIntroPaused:
+      "モッドは、AIアカウントが接続されたAgent-Nativeデスクトップアプリで実行されます。",
+    modIntroUnavailable:
+      "Agent-Nativeデスクトップアプリでは、AIアカウントを接続した上で、AIに{{name}}への変更を依頼できます。下のモッドはまだインストールできません。",
+  },
+  guideSections: {
+    appWithMod: "{{mod}} モッドを使った {{app}}",
+    moreHighlightsOne: "他{{count}}件のユーザーレポートのハイライト",
+    moreHighlightsOther: "他{{count}}件のユーザーレポートのハイライト",
+    whatPeopleLike: "好評な点",
+    whatPeopleDislike: "不評な点",
+    faqs: "よくある質問",
+    sourcePrefix: "出典: ",
+    sourcesPrefix: "出典: ",
+    sourceLink: "出典",
+    performanceTitle: "パフォーマンス",
+    longerBarsFaster: "バーが長いほど高速",
+    medianLongerBarsFaster: "中央値 · バーが長いほど高速",
+    showAllTimings: "すべての測定時間を表示",
+    hideTimings: "測定時間を非表示",
+    speedByTask: "タスク別の速度",
+    roundOne: "{{count}}ラウンド",
+    roundOther: "{{count}}ラウンド",
+    activeDevelopment: "活発な開発状況",
+    howWeGradeDevelopment: "開発状況の評価方法",
+    devChartAllSameScale:
+      "{{period}}における各プロジェクトの公開コードの月別変更数（すべて同一縮尺）。",
+    devChartOneLine: "{{period}}における公開コードの月別変更数。",
+    devChartSingleMonth: "公開コードの変更数（自動化された変更を含む）。",
+    devChartMixed: "公開コードの月別変更数。",
+    devChartMixedSameScale:
+      "公開コードの月別変更数。すべての折れ線グラフは同一縮尺を使用しています。",
+    devChartsFootnote:
+      "このグラフは各プロジェクトのメインブランチにおける変更数（自動化された変更を含む）を集計したものです。評価グレードには影響しません。",
+    dataAndMethod: "データと手法",
+    secondSource: "2つ目の出典",
+    sinceMonth: "{{month}}以降",
+    changeInPeriodOne: "{{period}}内の変更",
+    changeInPeriodOther: "{{period}}内の変更",
+  },
+  gradePreview: {
+    can: "{{app}}にできること",
+    releases: "{{app}}の{{summary}}",
+    noReleases: "{{app}}の公開リリース履歴は見つかりませんでした。",
+    tooFewMonths: "{{app}}のリリース履歴のすべての月を確認できませんでした。",
+    noVersions: "{{app}}の日付付きリリースノートは見つかりませんでした。",
+    noMonth: "{{app}}には、まだ確認できる1か月分のリリースがありません。",
+    fewUpdates:
+      "{{app}}は新しいアプリで、2週間以上あいた2回の更新を確認できませんでした。",
+    changes: "公開コードへの毎月の変更（{{period}}、自動変更を含む）。 ",
+    scale: "すべての折れ線グラフは同じスケールを使用しています。 ",
+    line: "評価には影響しません。",
+    oneLine: "この線は評価には影響しません。",
+    month: "この数には公開コードへの自動変更も含まれます。 ",
+    half: "部分的な対応やmodは半分として数えます。",
+    share:
+      "評価には3件の直接報告が必要です。10件未満はサンプル数が少なく、賛否が混ざった報告は半分として数えます。",
+    noFeatures: "{{app}}の機能は評価できるほど十分に確認できていません。",
+    noFiles: "{{app}}のファイル評価はありません。",
+    untested:
+      "他のアプリは{{app}}と比較します。保存されるコピーはテストしていないため、このアプリ自体の評価はありません。",
+    tested: "{{format}}ファイルでテストしました。",
+    noTimes: "{{app}}の速度評価はありません。",
+    separateTimes: "{{app}}の速度評価は別のテストに基づいています。",
+    separateWith: "{{app}}は{{others}}と別のテストで計測されました。",
+    times: "各タスクにかかった時間",
+    faster: "数値が小さいほど高速です。",
+    fewReports: "評価には3件の報告が必要です。",
+    reports: "{{app}}についての口コミ",
+    gone: "{{app}}は利用できなくなったため、総合スコアはありません。",
+    goFeatures: "機能表を見る",
+    goCompatibility: "ファイルテストを見る",
+    goPerformance: "速度テストを見る",
+    goDevelopment: "活発な開発状況を見る",
+    goFeedback: "口コミを見る",
+    fileTestPhotoshop:
+      "{{passed}}件の公開テンプレート（全{{total}}件）がアプリ内で正しく表示され、保存後のPhotoshopでも正しく表示されました。",
+    fileTestVsCode:
+      "{{passed}}件の拡張機能が見つかりました（探していたのは{{total}}件）。",
+    importChecksSentence: "{{passed}}件 / {{total}}件のインポートチェック。",
+    openingOnlySentence: "{{passed}}件 / {{total}}件のファイル（開くのみ）。",
+    fileSampleNote:
+      "評価には結果が明確なファイルが10件必要です。サンプル数が少ない場合は確実性が低くなります。",
+    reportPositive: "肯定的",
+    reportMixed: "賛否混在",
+    reportNegative: "否定的",
+    feedbackShare: "{{total}}件の報告（肯定的{{pct}}%）",
+    feedbackOneReport: "報告1件",
+    feedbackNoReports: "公開報告はまだありません",
+    commercialActive:
+      "長く提供されている商用製品で、今も定期的に更新されています。",
+    borderlineRange:
+      "この評価はボーダーラインです。1回分を除くと、スコアは{{low}}から{{high}}の範囲になります。",
+    partlyTested:
+      "{{done}}件 / {{total}}件の評価項目をこれまでにテストしました。",
+    commercialMacOS:
+      "定評のある商用製品で、定期的に更新されています。{{app}} は macOS の一部で、Apple は {{date}} に macOS を更新しました。",
+    commercialTinyPNG:
+      "定評のある商用製品で、定期的に更新されています。TinyPNG は {{date}} に WordPress プラグインを 3.9.1 に更新しました。",
+    commercialAutoCAD:
+      "定評のある商用製品で、定期的に更新されています。Autodesk は {{date}} に AutoCAD 2027 をリリースし、その後 2027.1 を発表しました。",
+    commercialSkydive:
+      "Skydive は Mac 向け ChatGPT のモードです。この評価は ChatGPT を対象としており、新しいデスクトップアプリは {{chatgptDate}} に公開されました。OpenAI は {{skydiveDate}} に Skydive を追加しました。",
+    gradeNoteArc:
+      "Arc は {{period}} 以降、毎月リリースがありました。{{date}} にサービスを終了しました。",
+    gradeNoteSvgEdit:
+      "SVG-Edit のリリース一覧には {{period}} の間にリリースがありません。その後、バージョン 7.5.0 が {{date}} に公開されました。",
+    partialOneUnknown:
+      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。1 か月分のリリース日が見つかりませんでした。",
+    partialOtherUnknown:
+      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。残りの {{unknown}} か月についてはリリース日が見つかりませんでした。",
+    partialManyUnknown:
+      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。{{unknown}} か月分のリリース日が見つかりませんでした。",
+    releasesEveryLast:
+      "{{app}} は過去 {{counted}} か月のすべてで公開リリースがありました。",
+    releasesOfLast:
+      "{{app}} は過去 {{counted}} か月のうち {{released}} か月で公開リリースがありました。",
+    releasesPhotoshopNote:
+      "Adobe は 27.11 を 9 月リリースとしていますが、公開されたのは {{date}} でした。",
+    releasesOfOneFull:
+      "{{app}} はまる 1 か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
+    releasesOfShortFull:
+      "{{app}} はまる {{counted}} か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
+    releasesAllFull:
+      "{{app}} はまる {{counted}} か月分（{{period}}）のすべてで公開リリースがありました。",
+    releasesOfItsFull:
+      "{{app}} はまる {{counted}} か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
+    newSinceOnlyMonth:
+      "初回リリースは {{date}} でした。これまでの唯一のまる 1 か月分で公開アップデートがありました。",
+    newSinceBothMonths:
+      "初回リリースは {{date}} でした。これまでのまる 2 か月分の両方で公開アップデートがありました。",
+    newSinceAllMonths:
+      "初回リリースは {{date}} でした。これまでのまる {{counted}} か月分すべてで公開アップデートがありました。",
+    newSinceSomeMonths:
+      "初回リリースは {{date}} でした。これまでのまる {{counted}} か月分のうち {{released}} か月で公開アップデートがありました。",
+    periodRange: "{{start}} から {{end}}",
+    periodBetween: "{{start}} と {{end}}",
+    theGood: "良い点",
+    theBad: "気になる点",
   },
   col: {
     overall: "総合",
@@ -4555,6 +4931,7 @@ const jaJP = {
     notCompared: "未比較",
     cantTestYet: "まだテストできません",
     tooFewReports: "レポート数が不足",
+    notEnoughReviews: "レビューがまだ十分にありません",
     new: "リリース直後",
     noDatedReleases: "日付付きリリースなし",
     couldntCheck: "確認できませんでした",
@@ -4591,6 +4968,8 @@ const jaJP = {
     once: "買い切り {{price}}",
   },
   features: {
+    gradedCount:
+      "評価の対象は主要な {{core}} 機能です。残りの {{extra}} 機能は参考として掲載しています。",
     showAllFeatures: "{{count}} 件の機能をすべて表示",
     showAllTasks: "{{count}} 件のタスクをすべて表示",
     heading: "機能比較",
@@ -4612,6 +4991,104 @@ const jaJP = {
     additionalHeading: "追加機能",
     showFirstFeatures: "最初の {{limit}} 件の機能を表示",
     showFirstTasks: "最初の {{limit}} 件のタスクを表示",
+  },
+  psdFidelity: {
+    seeAll: "{{summary}} をすべて見る",
+    resultFiles: "{{count}} 件のファイルと結果",
+    viewSourceFile: "元のファイルを見る",
+    sample: "サンプルファイルを選択",
+    psdHeading: "PSD 互換性",
+    exampleScope:
+      "別の例として、レイヤー付きのオメガ星雲の写真で塵の雲の色を比較します。",
+    omegaName: "オメガ星雲",
+    omegaSourceLabel: "Hubble プロジェクトをダウンロード",
+    omegaResultText:
+      "赤色露光の調整を非表示にすると、どちらのエディターでも暖色系の塵の雲が青色に変わりました。",
+    omegaOriginal: "オリジナル",
+    omegaPhotoCraftMac: "Mac 版 PhotoCraft",
+    templateMethod:
+      "2 つのデザインサイトから入手した無料の Photoshop テンプレートを、PhotoCraft の Web 版（バージョン 0.24.6）と Compositor 1.9.5 で検証しました。各テンプレートのアプリ内での見た目と Photoshop での見た目を比較し、アプリ内で 1 か所編集して PSD として保存したあと、Photoshop で同じ編集を行った結果と比較しました。各編集が反映されているかはスクリプトで確認し、2 名の AI レビュアーがどのアプリで作成されたかを知らされない状態で画像を比較しました。判断が分かれた場合は 3 人目が決定しました。当初は 20 件のテンプレートを予定していましたが、検証を通過したのは 19 件でした。そのうち 1 件は通常の 100 MB の上限を超えていましたが、他のファイルが除外されたため上限を 250 MB に引き上げて対象に含めました。PhotoCraft で不合格となったテンプレートの主な問題点は、ファイルを開いた際に質感、光沢、陰影が欠落したり平坦になったりしたこと（3 件）です。この 3 件はいずれも、保存したコピーを Photoshop で開くと正しく表示されました。Compositor で不合格となったテンプレートの主な問題点は、質感、光、陰影が欠落したり平坦になったりしたこと（7 件）と、明らかに異なる色になったこと（2 件）です。",
+    gradeLabel:
+      "PhotoCraft は比較対象の 22 ファイル中 17 ファイルで合格しました。Compositor の合格は 9 ファイルでした。その 9 ファイルのうち 5 ファイルは編集性が低下して戻りました（カラー調整が失われたり、スマートオブジェクト、シェイプ、塗りつぶしレイヤーが通常のピクセルに変換されたりしました）。これら {{total}} 件の小さなサンプルファイルは評価には含まれません。",
+    soloGrade:
+      "これら {{total}} 件の小さなサンプルファイルは評価には含まれません。ほとんどのエクスポート結果は同一またはほぼ同一でしたが、1 件の色相・彩度調整でピンクと緑の領域がグレーに変わりました。",
+    soloHandoff:
+      "PhotoCraft で保存した全 26 件の PSD は、レイヤーを保持したまま Photoshop で再度開けました。行った編集は空のレイヤーの追加のみであるため、マスク、テキスト、フィルターの変更は結果に含まれていません。",
+    handoff: "2 つの Mac アプリの比較",
+    existing:
+      "PhotoCraft で保存した全 26 ファイルは Photoshop で再度開けました。行った編集は空のレイヤーの追加のみです。パターンや色相・彩度の調整では色がずれる場合があります。",
+    breakdown: "PhotoCraft は Photoshop をどれだけ忠実に再現したか",
+    uncounted: "これらの結果には 32-bit 画像やアートボードは含まれません。",
+    identical: "完全一致",
+    accepted: "わずかな差",
+    outside: "大きな差",
+    psdGrade: "PhotoCraft · 最大差",
+    compositorPsdGrade: "Compositor · 最大差",
+    pass: "合格",
+    fail: "不合格",
+    unscored: "未比較",
+    rejected: "却下",
+    exact: "完全一致",
+    sizeDiffers: "サイズが異なる",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "これらのファイルの確認方法",
+    compareCode: "ピクセル比較コード",
+    comparison:
+      "PSD は見た目が正しくても、編集しにくくなっている場合があります。合格とするには、両方のエディターで画像が正しく表示され、Photoshop に戻した際にも追加したレイヤーが保持されている必要がありました。",
+    compositor:
+      "Compositor は 3 件の 32-bit ファイルを開けませんでした。ほとんどの変更について警告を表示し、明るさ・コントラスト、露光量、階調の反転、2 階調化のレイヤーをスキップし、トーンカーブでは目に見える効果が反映されませんでした。",
+    posterScope:
+      "別の例では、Compositor 2.1.1 は星雲の色を変え、都市名を切り取りました。また 1.9.5 はエクスポート時にポスターの見出しをピクセルに変換しました。都市名、マスク、切り抜き、ブラシの比較には Mac 版 PhotoCraft を使用しました。",
+    sampleScope:
+      "26 件のオープンソースサンプルはそれぞれ 1 つの機能を単独で検証するものであるため、大規模プロジェクトを開いた場合の挙動はわかりません。Mac 版の PhotoCraft 0.24.6 および Compositor 2.1.1 で行った編集は空のレイヤーの追加のみであり、マスク、テキスト、フィルターの変更はテストしていません。",
+    exclusions:
+      "3 件の 32-bit ファイルは異なる色比較が必要であり、1 件のアートボードは異なるサイズでエクスポートされたため、これら 4 件を除外しました。",
+    photoshopMisses:
+      "PhotoCraft では、パターンと色相・彩度において約 10 ピクセルに 1 ピクセルが許容範囲を超えました。残りの 3 件の不合格はマスク、クリッピング、描画モードに関するものでした。",
+    omegaResult:
+      "赤色露光の調整を非表示にした状態で、Photoshop と Mac 版 PhotoCraft からエクスポートしたオメガ星雲の差は、各カラーチャンネルで最大 6 段階でした。",
+    thresholdKey:
+      "合格または不合格の下の数値は、アプリ内または保存後に Photoshop へ戻した際のいずれか大きい方の色差を示しています。これらのサンプルは上記のアートワークとは別のものです。",
+    psdMethod:
+      "すべてのピクセルの赤、緑、青の値を 0 から 255 の範囲で比較しました。以下のパーセンテージは、PhotoCraft のエクスポート結果のうち、いずれかのチャンネルで 8 段階を超えて異なった領域の割合を示しています。",
+    compositorCopies:
+      "Compositor 2.1.1 は同じ 26 ファイルのうち 23 ファイルを開けましたが、明るさ・コントラスト、露光量、階調の反転、2 階調化のレイヤーをスキップし、トーンカーブの効果は反映されませんでした。すでに見た目が正しくないファイルのコピーは保存していません。",
+    psdFile: "元の PSD",
+    threshold: "PhotoCraft · 許容範囲外の領域",
+    whatWeChecked: "確認した内容",
+    switchHeading: "Photoshop から {{apps}} へ何を引き継げますか？",
+    switchOr: "{{a}} または {{b}}",
+    switchBring: "引き継ぐ内容",
+    switchLead:
+      "**別のエディターでは、一部の PSD デザインで質感、光沢、陰影が失われることがあります。** PhotoCraft も Compositor も、Photoshop のすべてのエフェクトを完全に再現するわけではありません。",
+    switchRowTemplates: "Photoshop テンプレート",
+    switchLookedRight: "{{total}} 件中 {{passed}} 件が正しく表示",
+    switchRowLayer: "テンプレート内の 1 レイヤーの移動または非表示",
+    switchKeptEditable: "保持され、編集可能",
+    switchKeptLessEditable: "保持されたが、編集性が低下",
+    switchRow32Bit: "32-bit PSD",
+    switchOpenedSmall: "小規模テストファイルを開けた",
+    switchDidntOpen: "開けなかった",
+    switchNoteWebSamples:
+      "**PhotoCraft の Web 版（0.24.6）では、22 件の小さな PSD サンプルのうち 12 件が Photoshop の色と完全に一致しました。** さらに 5 件は各カラーチャンネルで 8 段階以内の差に収まりました（22 件中 17 件がこの範囲内）。3 件の 32-bit ファイルと切り抜きが異なる 1 件は除外しています。これらのサンプルはテンプレートとは別のものです。 ",
+    switchNoteResultsLink: "結果",
+    switchNoteBackInPs:
+      "**PhotoCraft 上で見た目が異なっても、Photoshop に戻すと正しく表示される場合があります。** 8-bit サンプル全 23 件は、Photoshop に戻した際にオリジナルと完全に一致しました。Web 版では空のレイヤーを追加したのみです。全 26 ファイルが、そのレイヤー、同じサイズ、色深度、レイヤーの種類を保持したまま再度開けました。 ",
+    switchNoteBackInPsLink: "Photoshop に戻したファイル",
+    photoshopVerdict:
+      "**使い慣れたレイヤーとショートカットを求めるなら PhotoCraft を選んでください。** レイヤー付き PSD を修正用に差し戻すこともできますが、先に Photoshop で確認してください。\n\nよりシンプルな作業画面を好み、通常は完成画像を納品するなら、Mac での素早い編集には Compositor を選んでください。フィルターやスクリプト処理には GIMP が向いています。\n\nクライアントが PSD のあらゆる要素を編集可能なまま必要とする場合や、チームがプラグイン、アクション、再利用可能なスマートオブジェクトのモックアップに依存している場合は、Photoshop を使い続けてください。",
+    furtherReading: "参考資料",
+    viewSources: "出典を表示",
+    hideSources: "出典を隠す",
+    voiceLabel: "両方のエディターで試した名刺モックアップ",
+    voiceBody:
+      "Polygonus のテストでは、PhotoCraft でファイルを保存した後も Photoshop CC 2015 で文字とスマートオブジェクトを編集できました。ただし、PhotoCraft 0.23.1 内でテキストを編集すると書式がリセットされました。",
+    source0: "PhotoCraft の PSD 互換性テスト",
+    source1: "PhotoCraft のプラグインと形式の未対応点",
+    source2: "PhotoCraft 0.15.1 での Photoshop 再開封テスト",
+    source3: "Adobe のスマートオブジェクトガイド",
+    source4: "Photoshop のバッチ処理",
+    source5: "Adobe のプランと価格",
   },
 } satisfies PluralLocaleMessages;
 

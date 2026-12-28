@@ -537,8 +537,8 @@
       "t": "預期情況"
     },
     "alt:final-cut-pro:compat.table.row[0].c[0]": {
-      "h": "8707cb6b5755",
-      "t": "我們找不到有文件記載的方法"
+      "h": "d6dfb15a5464",
+      "t": "未列出資源庫匯入"
     },
     "alt:final-cut-pro:compat.table.row[0].c[1]": {
       "h": "0da8e948bcc3",
@@ -549,8 +549,8 @@
       "t": "我們的 FCPXML 專案無法開啟。你能帶入的是原始素材或完成的電影。"
     },
     "alt:final-cut-pro:compat.table.row[1].c[0]": {
-      "h": "8707cb6b5755",
-      "t": "我們找不到有文件記載的方法"
+      "h": "d6dfb15a5464",
+      "t": "未列出資源庫匯入"
     },
     "alt:final-cut-pro:compat.table.row[1].c[1]": {
       "h": "a8ccec394fd6",
@@ -673,8 +673,8 @@
       "t": "**如果需要修訂現有的資料庫，就繼續使用 Final Cut Pro**，或仰賴連結片段隨場景移動的方式。在我們的測試中，沒有任何一款免費編輯器能完整開啟 Final Cut Pro XML 檔案。\n\n**如果你在 Windows 或 Linux 上用多台攝影機拍攝，可以看看 Kdenlive。** 它可以在播放時在不同角度之間切換，但我們沒有試用過。\n\n**單機位編輯並需要字幕時，就選 Shotcut。** 你可以匯入 SRT 檔案，或在應用程式中下載語音模型，而我們沒有試用過這個功能。\n\n**如果你熟悉 Premiere Pro 的版面，可以試試 FilmCraft 來剪輯一個簡短的新作品。** 它的開發者稱它為 alpha，而我們沒有在 Final Cut Pro 中開啟過它的檔案。"
     },
     "cmp:final-cut-pro:method": {
-      "h": "75add6519a11",
-      "t": "在 FilmCraft 0.21.1 網頁版中，一段設定為在八秒內從 100% 減速至 25% 的片段，在預覽和匯出的 MOV 中都以正常速度播放。同一版本匯入兩條字幕，並將兩條都儲存到新的 SRT 檔案。它也能讀取 11 個 FCPXML 檔案。\n\nFilmCraft 的片段和圖片展示的是 Mac 應用程式。\n\n我們在 Mac 上以同一份程式產生的專案，分別開啟 Kdenlive、獨立版 FilmCraft Mac 應用程式和 Shotcut。字幕取自影片。\n\n我們同時看到了 Kdenlive 的色輪和示波器。在 FilmCraft 和 Shotcut 中，我們看到了示波器，並依照文件確認色輪功能。\n\n我們也檢視了三款剪輯軟體的選單和工具，確認缺少的功能。Get 會安裝 FilmCraft 0.21.1 網頁版。\n\n我們在 macOS 26.6.2 的 Chrome 159.0.8154.113 中，於桌面應用程式外執行它。FilmCraft 可以匯入 SRT 字幕，並另存為獨立的 SRT 檔案。\n\n在網頁版中，匯出的 MP4 和 MOV 都保留了字幕和聲音。其他功能檢查依據開發者文件和公開原始碼。\n\n我們使用 FilmCraft 命令列工具，將一份 FilmCraft 剪輯匯出為 FCPXML，再用 FilmCraft 重新開啟。我們只在速度測試和拍攝相同剪輯的圖片時使用 Final Cut Pro 13.0.1，沒有在 FilmCraft 中開啟 Final Cut Pro 的專案。\n\n我們也沒有試過 Shotcut 或 Kdenlive 的轉錄功能，也沒有試過 Kdenlive 的人物移除功能。Final Cut Pro 是其自有格式的參考標準，因此我們沒有另外測試。\n\n整體評分因此獲得滿分。我們在 Linux 上的 Shotcut 26.11.15 中試開一個公開的 FCPXML 範例檔案，但無法開啟。\n\n我們在 Kdenlive 26.12.0 中透過 Open、OpenTimelineIO 匯入、Add Clip 和拖放方式，試著開啟自己的 FCPXML 1.13 測試專案，但都無法開啟。Kdenlive 手冊列出 Open 可開啟 .kdenlive 專案，而 OpenTimelineIO 匯入則是另一個選項。\n\nFinal Cut Pro 的功能資訊來自 Apple，使用者評論來自連結的報告。Kdenlive 沒有程式碼變更圖表，因為我們在 GitHub 看到的公開版本是鏡像。\n\n2026 年 12 月 24 日，我們無法完成公平的 Final Cut Pro 與 Kdenlive 速度測試。在任何人查看測試時間之前，我們就丟棄了三組測試結果。\n\n之後，我們準備下一組測試時，Kdenlive 在設定期間第二次閃退。\n\n按照我們的規則，計時測試前閃退兩次就不評速度分數。\n\nKdenlive 在 12 月 24 日閃退三次，但都不是在計時工作期間。第一次是在清理一組已丟棄的測試時，當時它的匯出預設仍開著。\n\n那次不算入次數限制，因為測試組已經結束。第二次是在設定新測試組並開啟第一個測試專案時。\n\n第三次是在它的 Open 視窗中，準備輸入測試專案資料夾時，當時沒有開啟任何專案。Shotcut 當天在設定期間閃退兩次，兩次都是在第一個專案仍開啟時開啟第二個測試專案。\n\n我們不知道這兩款應用程式為何閃退。我們的測試工具會從外部讀取應用程式視窗，因此無法排除這造成影響的可能。\n\n上述 2026 年 12 月 22 日的匯出和開啟時間，來自另一項已完成的測試，結果仍然有效。2026 年 12 月。"
+      "h": "132eb0e79695",
+      "t": "在 FilmCraft 0.21.1 網頁版中，一段設定為在八秒內從 100% 減速至 25% 的片段，在預覽和匯出的 MOV 中都以正常速度播放。同一版本匯入兩條字幕，並將兩條都儲存到新的 SRT 檔案。它也能讀取 11 個 FCPXML 檔案。\n\nFilmCraft 的片段和圖片展示的是 Mac 應用程式。\n\n我們在 Mac 上以同一份程式產生的專案，分別開啟 Kdenlive、獨立版 FilmCraft Mac 應用程式和 Shotcut。字幕取自影片。\n\n我們同時看到了 Kdenlive 的色輪和示波器。在 FilmCraft 和 Shotcut 中，我們看到了示波器，並依照文件確認色輪功能。\n\n我們也檢視了三款剪輯軟體的選單和工具，確認缺少的功能。Get 會安裝 FilmCraft 0.21.1 網頁版。\n\n我們在 macOS 26.6.2 的 Chrome 159.0.8154.113 中，於桌面應用程式外執行它。FilmCraft 可以匯入 SRT 字幕，並另存為獨立的 SRT 檔案。\n\n在網頁版中，匯出的 MP4 和 MOV 都保留了字幕和聲音。其他功能檢查依據開發者文件和公開原始碼。\n\n我們使用 FilmCraft 命令列工具，將一份 FilmCraft 剪輯匯出為 FCPXML，再用 FilmCraft 重新開啟。我們只在速度測試和拍攝相同剪輯的圖片時使用 Final Cut Pro 13.0.1，沒有在 FilmCraft 中開啟 Final Cut Pro 的專案。\n\n我們也沒有試過 Shotcut 或 Kdenlive 的轉錄功能，也沒有試過 Kdenlive 的人物移除功能。Final Cut Pro 是自身格式的基準，因此相容性顯示為「原生格式」。\n\n整體評分不計入這一項。我們在 Linux 上的 Shotcut 26.11.15 中試開一個公開的 FCPXML 範例檔案，但無法開啟。\n\n我們在 Kdenlive 26.12.0 中透過 Open、OpenTimelineIO 匯入、Add Clip 和拖放方式，試著開啟自己的 FCPXML 1.13 測試專案，但都無法開啟。Kdenlive 手冊列出 Open 可開啟 .kdenlive 專案，而 OpenTimelineIO 匯入則是另一個選項。\n\nFinal Cut Pro 的功能資訊來自 Apple，使用者評論來自連結的報告。Kdenlive 沒有程式碼變更圖表，因為我們在 GitHub 看到的公開版本是鏡像。\n\n2026 年 12 月 24 日，我們無法完成公平的 Final Cut Pro 與 Kdenlive 速度測試。在任何人查看測試時間之前，我們就丟棄了三組測試結果。\n\n之後，我們準備下一組測試時，Kdenlive 在設定期間第二次閃退。\n\n按照我們的規則，計時測試前閃退兩次就不評速度分數。\n\nKdenlive 在 12 月 24 日閃退三次，但都不是在計時工作期間。第一次是在清理一組已丟棄的測試時，當時它的匯出預設仍開著。\n\n那次不算入次數限制，因為測試組已經結束。第二次是在設定新測試組並開啟第一個測試專案時。\n\n第三次是在它的 Open 視窗中，準備輸入測試專案資料夾時，當時沒有開啟任何專案。Shotcut 當天在設定期間閃退兩次，兩次都是在第一個專案仍開啟時開啟第二個測試專案。\n\n我們不知道這兩款應用程式為何閃退。我們的測試工具會從外部讀取應用程式視窗，因此無法排除這造成影響的可能。\n\n上述 2026 年 12 月 22 日的匯出和開啟時間，來自另一項已完成的測試，結果仍然有效。2026 年 12 月。"
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "ec1e9e337b08",
@@ -973,8 +973,8 @@
       "t": "**播放時錄下混音調整。**混音器可以在播放時錄下推桿的移動，之後也能在時間軸上調整。我們沒有錄製混音。"
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
-      "h": "2d4f13a445b5",
-      "t": "FilmCraft 的速度評級來自我們與 CapCut 的測試。Final Cut Pro 未包含在該測試中。我們計時的是 FilmCraft 的 Mac 應用程式，而不是 Get 所安裝的網頁版。那個網頁版在我們準備另一項測試時，處理 4K 檔案曾經停止運作兩次。CapCut 從主畫面啟動，必須先建立其編輯器。FilmCraft、Shotcut 與 Kdenlive 則直接以已開啟的空編輯器啟動。"
+      "h": "141cc433d328",
+      "t": "FilmCraft 在我們與 CapCut 的測試中得到了速度字母等級。Final Cut Pro 並未參加那次測試。FilmCraft 的速度等級適用於 Mac 應用程式。「Get」安裝的是網頁版，所以感受可能不同。我們在準備另一項測試時，那個網頁版用 4K 檔案停止運作了兩次。CapCut 從主畫面開始，必須建構其編輯器。FilmCraft、Shotcut 和 Kdenlive 則以已經開啟的空白編輯器開始。"
     },
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",

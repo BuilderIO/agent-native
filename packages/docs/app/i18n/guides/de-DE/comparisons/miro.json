@@ -5,8 +5,8 @@
       "t": "Alle auf ein Whiteboard zu bringen, ist nur der Anfang eines Workshops. **Bringt dich eine kostenlose Miro-Alternative von der ersten Skizze bis zu einer Abstimmung mit Zeitlimit?**"
     },
     "alt:miro:overview": {
-      "h": "0641bbb4b7d9",
-      "t": "Excalidraw führt die Live-Zusammenarbeit im kostenlosen Editor auf. Über einen Mermaid Live Editor-Link erhält jede Person eine eigene Kopie, die sie bearbeiten kann."
+      "h": "30c07e14be13",
+      "t": "Im kostenlosen Editor von Excalidraw zeichnen alle auf derselben Zeichenfläche. Ein Link zum Mermaid Live Editor gibt jeder Person eine separate Kopie zum Ändern."
     },
     "alt:miro:orig.intro": {
       "h": "2ab115a8549b",
@@ -153,8 +153,8 @@
       "t": "Excalidraw lässt den größten Teil des Fensters der Zeichnung. **Bewegen Sie einen Schritt, und seine Pfeile bewegen sich mit**, sodass ein Plan im Meeting neu geordnet werden kann, ohne die Verbindungen neu zu zeichnen."
     },
     "alt:miro:app:excalidraw.rev.good[0]": {
-      "h": "f6469503fb04",
-      "t": "**Sie können gemeinsam skizzieren.** Excalidraw führt Live-Zusammenarbeit kostenlos auf. Ein Nutzer beschreibt, in Echtzeit mit Kollegen zu skizzieren."
+      "h": "cc8e57c47cac",
+      "t": "**Gäste können einer Besprechung mit demselben Link erneut beitreten.** Ein Gast hat eine Form hinzugefügt, ist gegangen und sofort zu der aktualisierten Zeichnung zurückgekehrt, während der Host noch dort war."
     },
     "alt:miro:app:excalidraw.rev.good[1]": {
       "h": "40883f4bd7f4",
@@ -365,8 +365,8 @@
       "t": "**Keine der Alternativen importiert ein ganzes Miro-Board.** Nur Mermaid-Flussdiagramme (.mmd) kommen als bearbeitbare Diagramme mit."
     },
     "alt:miro:compat.table.caption": {
-      "h": "e180eaf4bf65",
-      "t": "Beide Noten decken das Öffnen derselben 10 veröffentlichten Flussdiagramme im .mmd-Format ab, das Miro für Mermaid-Diagramme exportiert. Wir haben sie nicht aus Miro exportiert oder die Rückreise getestet."
+      "h": "4addfa55ad75",
+      "t": "Wir haben in beiden Apps dieselben 10 veröffentlichten Mermaid-Flussdiagramme geöffnet. Sie nutzen das .mmd-Format, das Miro exportiert. Wir haben sie nicht aus Miro exportiert und keinen Rückweg getestet."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "f1a1dbe53946",
@@ -672,18 +672,6 @@
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
     },
-    "gr:alternatives/miro:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro speichert seine Boards online. Eine Zeitmessung würde daher auch Miros Server und Ihre Internetverbindung einbeziehen."
-    },
-    "gr:alternatives/miro:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
-    "cmp:miro:speed[Excalidraw]": {
-      "h": "d6b324697c9f",
-      "t": "Die Geschwindigkeitsnote von Excalidraw stammt aus unserem Sitzplan-Test mit tldraw. Beide Editoren liefen offline auf unseren eigenen Testseiten mit jeweils 3.240 Plätzen pro Diagramm. Miro war in diesem Test nicht dabei."
-    },
     "cmp:miro:qa[7][0]": {
       "h": "8fd6293c2746",
       "t": "Wer sollte wechseln, und wer sollte bei Miro bleiben?"
@@ -697,8 +685,48 @@
       "t": "Alles in Miros Tarifen"
     },
     "cmp:miro:speed[Mermaid Live Editor]": {
-      "h": "031146cff2c6",
-      "t": "Wir haben Graphviz Online gegen Mermaid Live Editor unter Linux gemessen. Miro war in diesem Test nicht enthalten."
+      "h": "1e4a239a59aa",
+      "t": "Die Linux-Ergebnisse vergleichen Graphviz Online mit Mermaid Live Editor. Miro war nicht in diesem Test."
+    },
+    "orig:miro:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Wie wir beide Apps und jede Runde gemessen haben"
+    },
+    "orig:miro:perf.summary": {
+      "h": "f00e3bf2159b",
+      "t": "**Excalidraw öffnete ein Board mit 1.600 Haftnotizen in einer Viertelsekunde erneut. Miro brauchte etwas mehr als drei Sekunden.** Das Duplizieren aller Notizen dauerte in Excalidraw etwa eine Drittelsekunde und in Miro eineinhalb Sekunden. Zehn Fotos hinzuzufügen dauerte in Excalidraw unter zwei Sekunden, in Miro dagegen über vier Sekunden. Löschen, Exportieren und Zoomen nahmen in beiden Anwendungen deutlich weniger als eine Sekunde in Anspruch. Bei kleineren Boards kann sich der Unterschied deutlich geringer anfühlen."
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "Medianzeiten für drei Aufgaben auf einem Board mit 1.600 Haftnotizen, drei Durchgänge pro Anwendung · 27. Dezember 2026"
+    },
+    "orig:miro:perf.method": {
+      "h": "26d264ddbc88",
+      "t": "Am 27. Dezember 2026 verwendeten wir beide Web-Apps in Chrome 159.0.8154.113 auf einem Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 27.2). Beide Boards enthielten dieselben 1.600 Haftnotizen mit denselben Texten, Größen und Positionen. Nach einer Übungsphase führten wir drei Durchgänge durch, wobei wir abwechselnd die Reihenfolge tauschten und die mittlere Zeit verwendeten. Die erste Zehntelsekunde Rückstand gegenüber der schnelleren Anwendung kostet keine Punkte. Wir maßen die Zeit vom Tastendruck, Klick oder Loslassen bis zur letzten sichtbaren Änderung auf dem Board. Eine Aufgabe zählt nur für die Bewertung, wenn mindestens eine Anwendung eine Sekunde oder länger braucht."
+    },
+    "orig:miro:perf.limits": {
+      "h": "24d8d9b90f59",
+      "t": "Miro speichert Boards auf seinen Servern, daher enthalten seine Zeiten auch unsere Internetverbindung. Wir verwendeten seinen kostenlosen Tarif. Excalidraw speicherte die Zeichnung im Browser. Beide Anwendungen waren zuvor in diesem Browser geöffnet gewesen, sodass ein erster Besuch länger dauern kann. Für die Öffnungszeit von Miro haben wir seinen KI-Assistenten ausgeklammert, der noch einige Sekunden lang einen alten Vorschlag anzeigte. Würden wir ihn mitzählen, bräuchte Miro knapp sechs Sekunden und würde trotzdem die Note D erhalten. Die Fotos waren computergenerierte JPEGs von jeweils etwa 1,5 MB. Wir stoppten die Zeit, sobald alle zehn auf dem Board waren, und prüften nicht, wann Miro den Upload abgeschlossen hatte. Manuelles Zeichnen und gemeinsames Arbeiten haben wir nicht gestoppt."
+    },
+    "cmp:miro:trial.scope": {
+      "h": "42358f5072fb",
+      "t": "Medianzeiten für drei Aufgaben auf einem Board mit 1.600 Haftnotizen, drei Durchgänge pro Anwendung · 27. Dezember 2026"
+    },
+    "cmp:miro:trial.summary": {
+      "h": "f00e3bf2159b",
+      "t": "**Excalidraw öffnete ein Board mit 1.600 Haftnotizen in einer Viertelsekunde erneut. Miro brauchte etwas mehr als drei Sekunden.** Das Duplizieren aller Notizen dauerte in Excalidraw etwa eine Drittelsekunde und in Miro eineinhalb Sekunden. Zehn Fotos hinzuzufügen dauerte in Excalidraw unter zwei Sekunden, in Miro dagegen über vier Sekunden. Löschen, Exportieren und Zoomen nahmen in beiden Anwendungen deutlich weniger als eine Sekunde in Anspruch. Bei kleineren Boards kann sich der Unterschied deutlich geringer anfühlen."
+    },
+    "cmp:miro:trial.method": {
+      "h": "68b836a64b83",
+      "t": "Am 27. Dezember 2026 verwendeten wir beide Web-Apps in Chrome 159.0.8154.113 auf einem Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher, macOS 27.2). Beide Boards enthielten dieselben 1.600 Haftnotizen mit denselben Texten, Größen und Positionen. Nach einer Übungsphase führten wir drei Durchgänge durch, wobei wir abwechselnd die Reihenfolge tauschten und die mittlere Zeit verwendeten. Die erste Zehntelsekunde Rückstand gegenüber der schnelleren Anwendung kostet keine Punkte. Wir maßen die Zeit vom Tastendruck, Klick oder Loslassen bis zur letzten sichtbaren Änderung auf dem Board. Eine Aufgabe zählt nur für die Bewertung, wenn mindestens eine Anwendung eine Sekunde oder länger braucht. Miro speichert Boards auf seinen Servern, daher enthalten seine Zeiten auch unsere Internetverbindung. Wir verwendeten seinen kostenlosen Tarif. Excalidraw speicherte die Zeichnung im Browser. Beide Anwendungen waren zuvor in diesem Browser geöffnet gewesen, sodass ein erster Besuch länger dauern kann. Für die Öffnungszeit von Miro haben wir seinen KI-Assistenten ausgeklammert, der noch einige Sekunden lang einen alten Vorschlag anzeigte. Würden wir ihn mitzählen, bräuchte Miro knapp sechs Sekunden und würde trotzdem die Note D erhalten. Die Fotos waren computergenerierte JPEGs von jeweils etwa 1,5 MB. Wir stoppten die Zeit, sobald alle zehn auf dem Board waren, und prüften nicht, wann Miro den Upload abgeschlossen hatte. Manuelles Zeichnen und gemeinsames Arbeiten haben wir nicht gestoppt."
+    },
+    "cmp:miro:trial.gn[Miro]": {
+      "h": "cb7b174819e4",
+      "t": "Diese Bewertung vergleicht den kostenlosen Tarif von Miro mit Excalidraw auf einem Board mit 1.600 Notizen."
+    },
+    "cmp:miro:trial.gn[Excalidraw]": {
+      "h": "56925c75be4d",
+      "t": "Diese Bewertung vergleicht Excalidraw nur mit Miro auf einem Board mit 1.600 Notizen."
     }
   }
 }

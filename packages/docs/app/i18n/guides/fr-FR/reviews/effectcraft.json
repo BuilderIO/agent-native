@@ -85,8 +85,8 @@
       "t": "Un film sur la Norvège arctique ouvert dans EffectCraft, avec les réglages d'un effet de lueur à gauche, le titre au-dessus d'une rivière enneigée et les calques en bas"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects est la référence pour son propre format ; nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "9312a55f2b27",
+      "t": "After Effects sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",
@@ -137,8 +137,8 @@
       "t": "Nous avons vérifié les fonctionnalités d’EffectCraft à l’aide de sa documentation et de son code source. Nous avons essayé les exports H.264 dans la version web (0.26.0) sur des Mac mini M4, une fois manuellement sur macOS 26.6.2 et deux fois avec un script sur 27.0.1."
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "Avec l’outil en ligne de commande pour Mac version 0.27.0, nous avons exporté un titre transparent en ProRes 4444, puis vérifié son rendu par-dessus un autre clip avec FFmpeg. Le rendu d’un film 1080p d’une minute sur le processeur avec cet outil a utilisé jusqu’à environ 8 GB de mémoire. Nous n’avons pas mesuré le rendu par GPU dans l’application de bureau."
+      "h": "0ba78dbd829a",
+      "t": "Nous avons exporté un titre ProRes 4444 de trois secondes avec l'outil en ligne de commande Mac 0.27.0. Nous avons vérifié une image par-dessus une vidéo dans FFmpeg. L'arrière-plan transparaissait à travers la barre semi-transparente et restait inchangé dans les zones claires. Le rendu d'un film 1080p d'une minute sur le CPU avec cet outil a utilisé environ 8 GB de mémoire au plus fort. Nous n'avons pas mesuré le rendu GPU dans l'application de bureau."
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -181,8 +181,8 @@
       "t": "13 sur 16 correspondaient à l’ouverture"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "Les 16 projets se sont ouverts. Trois présentaient des différences dans les paramètres de composition imbriquée, la résolution de prévisualisation, ou la taille et la durée de la composition. Ces petits fichiers ne contenaient aucun métrage externe."
+      "h": "f491cc06b8bf",
+      "t": "Les 16 projets se sont tous ouverts, mais aucun n’utilisait de séquences externes. Trois avaient des réglages différents pour les compositions imbriquées, la résolution de prévisualisation ou la taille et la durée de la composition."
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "Quel contrôle avez-vous sur les mouvements ?"
+      "h": "e509622b9e6b",
+      "t": "Puis-je contrôler la façon dont un titre accélère et ralentit ?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**Vous disposez d’une grande partie des outils que vous utiliseriez dans After Effects.** Réglez le minutage de chaque calque avec des images clés, puis façonnez sa vitesse dans un éditeur de graphiques sous l’image."
+      "h": "8aa2ac5476ff",
+      "t": "Comme dans After Effects, les images clés définissent le timing de chaque calque. **Le Graph Editor vous permet de façonner la vitesse entre les images clés.**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "La courbe indique la vitesse de déplacement à chaque instant. Un pic correspond à la vitesse maximale, et les extrémités plates indiquent le début et l’arrêt du mouvement."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**Si vous préférez ne pas toucher aux graphiques, Easy Ease adoucit le début et la fin du mouvement.** Il y a aussi "
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease adoucit le début et la fin sans vous obliger à modifier la courbe. Il y a aussi "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,20 +313,8 @@
       "t": "Peut-on placer un titre sur sa propre vidéo ?"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**Oui.** Placez le titre au-dessus de votre clip dans la timeline : il s’affichera par-dessus la vidéo."
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Un titre blanc sur un port dessiné au coucher du soleil dans EffectCraft, avec le calque du titre au-dessus de harbor.mp4 dans la timeline"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Pour ajouter le titre dans un autre éditeur vidéo, enregistrez-le en ProRes 4444**, qui conserve l’arrière-plan transparent."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "Cela a fonctionné lors de notre export en ligne de commande. Nous ne l’avons pas essayé dans l’édition que vous installez avec Get."
+      "h": "9b55abe55f38",
+      "t": "**Un titre sur un calque au-dessus de votre clip apparaît sur la vidéo.**"
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Pour ajouter le titre dans un autre éditeur vidéo, enregistrez-le en ProRes 4444**, qui conserve l’arrière-plan transparent."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "La vidéo en dessous transparaissait à travers une barre translucide dans notre titre. Nous avons exporté depuis la ligne de commande et combiné les clips dans FFmpeg. Nous n'avons pas essayé cela dans l'édition que vous installez avec Get."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Un film sur la Norvège arctique ouvert dans EffectCraft. Les mots Norvège arctique apparaissent lettre par lettre au-dessus d'une rivière enneigée, une ligne plus petite apparaît en fondu en dessous, puis la tête de lecture revient au début."
     }
   }
 }

@@ -105,8 +105,8 @@
       "t": "**Illustrator et VectorCraft ont ouvert une carte détaillée à peu près au même rythme**, avec SVG-Edit en retard d’environ une seconde. Sur un simple logo, vous remarquerez peut-être moins de différence.\n\n**L’enregistrement en SVG semblait rapide dans les trois applications**, avec VectorCraft légèrement en tête."
     },
     "rev:vectorcraft:method[0][0]": {
-      "h": "4b9fcecc5b6f",
-      "t": "Illustrator est la référence pour son propre format : nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "7f3993414f0b",
+      "t": "Illustrator sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:vectorcraft:method[1][0]": {
       "h": "662ae0ae1f37",
@@ -125,8 +125,8 @@
       "t": "Vos fichiers Illustrator s’ouvriront-ils dans VectorCraft ?"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "27e0beba83f9",
-      "t": "**Les calques et les effets actifs peuvent changer lorsqu’ils sont enregistrés à nouveau en .ai**, et 8 SVG exportés sur 20 ont échoué au retour dans Illustrator (un était ambigu)."
+      "h": "b5838ee592ab",
+      "t": "**Gardez le fichier .ai d'origine si vous avez besoin de ses calques et effets dynamiques.** Réenregistrer en .ai peut modifier les deux."
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "Votre fichier"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "3c0a4ef2a5d8",
-      "t": "**Les pinceaux et les effets peuvent s’aplatir en simples formes**, et seuls 11 SVG exportés sur 20 sont revenus intacts dans Illustrator."
+      "h": "6b5b9e4172b5",
+      "t": "**Les pinceaux et les effets peuvent s'aplatir en formes plates.** Même les SVG peuvent prendre des cadres roses derrière le texte lorsque vous les rouvrez dans Illustrator."
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,16 +169,16 @@
       "t": "11 fichiers sur 20 ont réussi"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "978d0d672b61",
-      "t": "**Les cadres roses derrière le texte** et les fines lignes sur les zones pleines des cartes étaient les deux problèmes les plus fréquents dans les huit dessins qui ont échoué."
+      "h": "abcb9876eaee",
+      "t": "Huit dessins ont échoué et un était difficile à juger. Les problèmes les plus courants étaient **des cadres roses derrière le texte** et des lignes fines sur des zones pleines dans les cartes."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "Peut-on créer un logo à partir de formes simples ?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**Vous pouvez créer un logo à partir de formes simples tout en gardant la possibilité de modifier chaque élément.** Les éléments restent séparés jusqu’à ce que vous utilisiez Pathfinder pour les fusionner ou découper l’un avec l’autre, ce que SVG-Edit ne permet pas."
+      "h": "a6013bbf5ef6",
+      "t": "**Vous pouvez créer un logo à partir de formes simples tout en continuant d'ajuster les éléments.** Avec le soleil sur son propre calque, vous pouvez le placer derrière les montagnes sans toucher aux crêtes. Pathfinder vous permet de fusionner des formes ou d'en soustraire une d'une autre, une étape que SVG-Edit ne sait pas faire."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -189,24 +189,24 @@
       "t": "Envoyez un PDF si le client veut seulement consulter ou imprimer le logo. S’il attend un fichier .ai modifiable, faites le travail dans Illustrator."
     },
     "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "16240e9f2126",
-      "t": "Votre tablette graphique fonctionnera-t-elle ?"
+      "h": "d63cdb6b2e3e",
+      "t": "La pression du stylet est-elle fiable dans VectorCraft ?"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "69ec2f3b77bc",
-      "t": "**Des rapports de bugs ouverts concernent les tablettes de dessin.** Sur le suivi de bugs de VectorCraft, des personnes signalent des clics manqués et des lignes qui ignorent la pression, même si un utilisateur sous Linux affirme qu’une mise à jour a réglé le problème chez lui."
+      "h": "03eb9ca5801b",
+      "t": "**Certains utilisateurs de tablette rapportent qu’appuyer plus fort ne change rien à la ligne.** Le suivi de bogues de VectorCraft contient aussi des rapports de clics manqués. Un utilisateur Linux dit qu’une mise à jour a résolu son problème."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
       "h": "61b67bb4bca0",
       "t": "Nous n’avons pas testé de tablette nous-mêmes. Les utilisateurs signalent aussi la réassignation des raccourcis d’empilement de calques sur Mac et des points de contrôle qui se bloquent après une distorsion d’enveloppe."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
-      "h": "3012de4c1e01",
-      "t": "La vectorisation d’images est-elle assez bonne pour être utilisée ?"
+      "h": "1ad1cccb0056",
+      "t": "Une image tracée ressemble-t-elle de près à l’original ?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "2bd6de1c8f2e",
-      "t": "**Le tracé fonctionne mieux pour une illustration stylisée que pour une copie fidèle.** Les couleurs peuvent décaler et les détails fins peuvent paraître mouchetés, comme sur ce papillon où l'orange est devenu marron.\n\nExpand permet de recolorer des formes individuelles, mais cela est lent sur une photo chargée. VectorCraft recommande de commencer avec une image de 1,500 pixels de large maximum."
+      "h": "bda581d18317",
+      "t": "**L’orange du papillon est devenu brun après le traçage.** Les détails fins peuvent aussi paraître tachetés. Le traçage est donc un meilleur point de départ pour une illustration stylisée que pour une copie fidèle.\n\nExpand vous permet de recolorer des formes individuelles, mais c’est lent sur une photo chargée. VectorCraft recommande de partir d’une image de 1 500 pixels de large maximum."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -241,8 +241,8 @@
       "t": "Puis-je envoyer un fichier VectorCraft à quelqu’un qui utilise Illustrator ?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "b2b3787d1aa5",
-      "t": "**Le PDF fonctionne pour la visualisation ou l’impression**, tandis que 11 SVG exportés sur 20 sont revenus intacts dans Illustrator. VectorCraft enregistre aussi les fichiers .ai, même si des calques et des effets peuvent disparaître."
+      "h": "123c1e597f7d",
+      "t": "**Envoyez un PDF pour la consultation ou l'impression.** Pour les modifications, guettez les calques et effets manquants dans les fichiers .ai et les traits ou cadres parasites dans les SVG."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -369,8 +369,8 @@
       "t": "Peut-on modifier une seule couleur après avoir vectorisé une photo ?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**L’extension du tracé a permis de modifier les formes individuellement.** Nous avons modifié une forme sur l’aile du papillon dans VectorCraft. Le tracé en 16 couleurs est passé de l’orange au brun et a rendu les détails fins mouchetés. Notre photo faisait 2 000 pixels de large, au-delà des 1 500 recommandés par l’application."
+      "h": "d2785154a93a",
+      "t": "**L’expansion du tracé rend les zones individuelles modifiables**, même si les couleurs peuvent changer et que les détails fins peuvent paraître mouchetés. VectorCraft a transformé des zones orange sur l’aile du papillon en brun. Notre photo faisait 2 000 pixels de large, au-dessus des 1 500 recommandés par l’application."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -385,8 +385,8 @@
       "t": "Dans Agent-Native, deux mods en lecture seule vous aident à peaufiner les icônes avant l’export : Compare gaps signale l’espace irrégulier dans une rangée ou une colonne de formes, et Flag fractional edges contourne les formes dont les bords tombent entre deux pixels entiers à l’échelle d’export."
     },
     "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "Comment gère-t-il la typographie, les fichiers d’impression et l’automatisation ?"
+      "h": "6441423ad246",
+      "t": "Puis-je préparer un design pour l’impression ?"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
       "h": "1e75e3e6c465",
@@ -455,6 +455,26 @@
     "hl:vectorcraft[2].source": {
       "h": "0e606e5ba20f",
       "t": "Signs101, 2026"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator avec un voilier sélectionné sur une affiche d’un lac de montagne et le panneau Calques ouvert"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "Summit.svg dans VectorCraft : des crêtes de montagne superposées et un soleil aligné sur le milieu cible, avec les tracés vectoriels individuels conservés dans le panneau Layers."
+    },
+    "rev:vectorcraft:story:print-and-type.clip.alt": {
+      "h": "14dc8d77b324",
+      "t": "VectorCraft 0.25.3 affiche une affiche CMYK multicolore avec Separations Preview ouvert, où désactiver les plaques Magenta, Yellow et Black laisse Cyan seul actif et rend la densité monochrome de la plaque sur le canevas, puis réactiver les quatre plaques restaure la pleine couleur"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
+      "h": "60aa4ecd2aac",
+      "t": "Détail du panneau Separations Preview de VectorCraft avec seul l’œil Cyan actif à côté du segment de cercle sombre à pleine densité de la plaque Cyan"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
+      "h": "a40174995a7d",
+      "t": "Détail de la plaque Cyan"
     }
   }
 }

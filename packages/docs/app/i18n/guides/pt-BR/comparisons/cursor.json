@@ -836,14 +836,6 @@
       "h": "5f1009f86533",
       "t": "Sem registro público"
     },
-    "gr:alternatives/cursor:Cursor:Performance.s": {
-      "h": "2e9bdaaf987f",
-      "t": "O Cursor e o VS Code levaram cerca do mesmo tempo em três tarefas com arquivos grandes. Ainda não há nenhuma letra porque o Zed ainda não terminou o mesmo teste."
-    },
-    "gr:alternatives/cursor:Cursor:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Não avaliado"
-    },
     "gr:alternatives/cursor:VS Code (OSS):Features.s": {
       "h": "585f6e7e2cf3",
       "t": "Não conseguimos confirmar se a versão que o Get instala inclui o Copilot ou suporta notebooks, depuração e testes."
@@ -860,25 +852,41 @@
       "h": "6cd49c0652e4",
       "t": "Impossível testar ainda"
     },
-    "cmp:cursor:speed[Zed]": {
-      "h": "5afa3dcd0586",
-      "t": "As notas de velocidade do VS Code (OSS) e do Zed vêm do nosso teste de 24 de dezembro contra o VS Code. O Cursor não estava nesse teste."
-    },
     "cmp:cursor:speed[VS Code (OSS)]": {
-      "h": "5afa3dcd0586",
-      "t": "As notas de velocidade do VS Code (OSS) e do Zed vêm do nosso teste de 24 de dezembro contra o VS Code. O Cursor não estava nesse teste."
+      "h": "f08301dd1ff0",
+      "t": "O VS Code (OSS) tem sua nota de velocidade do nosso teste de December 24. Ele não estava no teste com o Cursor."
     },
     "cmp:cursor:trial.scope": {
-      "h": "d2a466439f03",
-      "t": "Cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "e4190445263b",
+      "t": "De três a cinco rodadas por tarefa · Mac · December 27, 2026"
     },
     "cmp:cursor:trial.summary": {
-      "h": "5092fe16e37c",
-      "t": "O Cursor e o VS Code ficaram próximos em três arquivos grandes. O Cursor ordenou um pouco mais rápido. O VS Code foi um pouco mais rápido ao transformar o texto em maiúsculas e remover espaços extras."
+      "h": "35a9bd4969f5",
+      "t": "**O Zed foi muito mais rápido nas três tarefas com arquivos grandes.** O Cursor ordenou um pouco mais rápido que o VS Code. O VS Code foi um pouco mais rápido ao converter o texto para maiúsculas e remover linhas duplicadas."
     },
     "cmp:cursor:trial.method": {
-      "h": "1b243ea371a0",
-      "t": "Usamos o VS Code 1.151.1 da Microsoft e o Cursor, agora chamado Grok Build 3.36.4, desconectados, com perfis novos, em um Mac mini M4 com 16 GB de memória e macOS 26.6.2. Usamos arquivos de texto inventados de 27, 49 e 42 MB. A mesma extensão em cada editor executou cada comando diretamente e o cronometrou até o salvamento. Conferimos os 30 arquivos salvos. Este teste deixa de fora a inicialização, abrir arquivos, digitar, a IA e projetos com muitos arquivos. Alternamos qual app ia primeiro. Planejamos três rodadas e adicionamos duas depois que os tempos do Cursor ao transformar em maiúsculas variaram mais de 15%. Não damos nenhuma letra neste teste porque o Zed ordenou muito mais rápido que o VS Code em 24 de dezembro e ainda não terminou estas tarefas. Aquele teste anterior usou arquivos e tarefas diferentes, então os tempos não são diretamente comparáveis."
+      "h": "461b6db7311f",
+      "t": "December 27, 2026 · Testamos o Microsoft VS Code 1.151.1, o Cursor (agora Grok Build) 3.36.4 e o Zed 1.33.0 em um Mac mini M4 com 16 GB de memória e macOS 26.6.2. Usamos perfis novos, sem login, e arquivos de texto inventados de 27 e 49 MB. Conferimos cada arquivo salvo em relação ao resultado esperado. Não medimos a inicialização, a abertura de arquivos, a digitação, a IA nem projetos com muitos arquivos. Arquivos pequenos podem gerar resultados diferentes.\n\nNo VS Code e no Cursor, uma extensão cronometrava cada comando até o aplicativo informar que o arquivo havia sido salvo. O Zed não conseguia executá-la, então cronometramos do momento logo antes do atalho de teclado até a última alteração no arquivo em disco. No VS Code e no Cursor, alternávamos quem começava primeiro na ordenação e na conversão para maiúsculas. Acrescentamos duas rodadas às três planejadas para as duas tarefas porque os tempos do Cursor na conversão para maiúsculas variaram mais de 15%. O Zed executou essas tarefas mais tarde naquele dia. Reiniciávamos o Zed antes de cada tarefa e os outros uma vez por rodada. Ao verificar as duas tarefas de novo, com uma reinicialização antes de cada uma, os tempos mudaram no máximo 13.4%, na conversão para maiúsculas no VS Code. Não conseguimos remover os espaços no fim das linhas no Zed no arquivo grande, então escolhemos a remoção de duplicatas antes de cronometrar essa tarefa. Os três alternavam quem começava primeiro. O teste de December 24 usou arquivos e tarefas diferentes, então seus tempos não são diretamente comparáveis."
+    },
+    "cmp:cursor:trial.gn[Cursor]": {
+      "h": "094c211b181d",
+      "t": "O Cursor levou 2.5 segundos para ordenar 800,000 linhas e salvar. O Zed levou 0.2. O VS Code foi praticamente tão lento quanto o Cursor nas três tarefas com arquivos grandes."
+    },
+    "cmp:cursor:add[0].scope": {
+      "h": "bbf1007bf70c",
+      "t": "Cinco rodadas em um Mac · 27 de dezembro de 2026"
+    },
+    "cmp:cursor:add[0].metric": {
+      "h": "063ed07d8416",
+      "t": "Cursor e code-server autônomo"
+    },
+    "cmp:cursor:add[0].summary": {
+      "h": "8df52c0f08a6",
+      "t": "**O Cursor concluiu todas as três edições grandes mais cedo.** Mudar um arquivo inteiro para letras maiúsculas levou cerca de metade do tempo no Cursor. Esta comparação usa o code-server autônomo. A nota do VS Code (OSS) na tabela cobre a versão dentro do Agent-Native."
+    },
+    "cmp:cursor:add[0].method": {
+      "h": "cb8df01baf99",
+      "t": "O Cursor foi executado como o aplicativo desktop Grok Build 3.36.4 desconectado em um Mac M4 com macOS 26.6.2. Executamos o code-server 4.150.0 (Code 1.150.0) diretamente no Mac, com o Chrome em execução sem janela visível. Ambos começaram com perfis novos. Uma extensão cronometrou cada comando até salvar o arquivo. Selecionamos o texto antes e verificamos cada arquivo salvo depois. Adicionamos duas rodadas porque os tempos de letras maiúsculas do Cursor variaram mais de 15%."
     }
   }
 }

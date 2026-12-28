@@ -4558,21 +4558,29 @@ function ReviewPinCluster({
 // content has rendered, so the frame measures itself before the first paint.
 function ReviewPopoverFrame({
   anchor,
+  openedFromPeek = false,
   children,
 }: {
   anchor: ReviewPopoverAnchor;
   children: ReactNode;
+  openedFromPeek?: boolean;
 }) {
   const origin = useContext(ReviewPeekOriginContext);
-  const placement = origin?.placement ?? null;
+  const placement = openedFromPeek ? origin?.placement : undefined;
   const ref = useRef<HTMLDivElement>(null);
   const [height, setHeight] = useState(0);
   const measure = useCallback(() => {
     const element = ref.current;
     if (!element) return;
-    // scrollHeight is the full content height even while maxHeight scrolls it.
+    const history = element.querySelector<HTMLElement>("[data-review-history]");
+    const hiddenHistory = history
+      ? history.scrollHeight - history.clientHeight
+      : 0;
     setHeight(
-      element.scrollHeight + element.offsetHeight - element.clientHeight,
+      element.scrollHeight +
+        element.offsetHeight -
+        element.clientHeight +
+        hiddenHistory,
     );
   }, []);
   useLayoutEffect(measure);
@@ -4581,6 +4589,8 @@ function ReviewPopoverFrame({
     if (!element) return;
     const observer = new ResizeObserver(measure);
     observer.observe(element);
+    const messages = element.querySelector("[data-review-history] > div");
+    if (messages) observer.observe(messages);
     return () => observer.disconnect();
   }, [measure]);
   const box = getReviewPopoverBox(
@@ -4588,7 +4598,7 @@ function ReviewPopoverFrame({
     anchor.region,
     placement ?? anchor.preferred,
     height,
-    placement !== null,
+    placement !== undefined,
   );
   const revealed = useRef(false);
   useEffect(() => {
@@ -4607,7 +4617,7 @@ function ReviewPopoverFrame({
     <div
       ref={ref}
       data-review-popover
-      className="absolute z-[260] overflow-y-auto overflow-x-hidden rounded-popup shadow-elevation-4"
+      className="absolute z-[260] overflow-y-auto overflow-x-hidden rounded-popup bg-popover shadow-elevation-4 ring-1 ring-border"
       style={{
         left: box.left,
         top: box.top,
@@ -4660,7 +4670,7 @@ function DraftComposer({
   return (
     <ReviewPopoverFrame anchor={anchor}>
       <ReviewThreadCardFrame
-        className="w-full"
+        className="w-full border-0 shadow-none"
         title={
           reprompt
             ? t("designEditor.nodeRewrite.composerTitle")
@@ -4992,10 +5002,10 @@ function ReviewThreadPopover({
     />
   );
   return (
-    <ReviewPopoverFrame anchor={anchor}>
+    <ReviewPopoverFrame anchor={anchor} openedFromPeek={openedFromPeek}>
       <ReviewThreadCardFrame
         ref={cardRef}
-        className="w-full"
+        className="max-h-[inherit] w-full overflow-visible border-0 shadow-none"
         title={t("review.threadTitle")}
         menu={
           <ReviewThreadMenu
@@ -5030,35 +5040,37 @@ function ReviewThreadPopover({
         onClose={onClose}
         closeLabel={t("review.closeThread")}
       >
-        <div className={cn("flex flex-col", !canReply && "pb-3")}>
-          {detached ? (
-            <Text role="status" className="px-3 pt-2 text-fg-muted">
-              {t("review.nodeDetached")}
-            </Text>
+        <div data-review-history className="min-h-8 overflow-y-auto">
+          <div className={cn("flex flex-col", !canReply && "pb-3")}>
+            {detached ? (
+              <Text role="status" className="px-3 pt-2 text-fg-muted">
+                {t("review.nodeDetached")}
+              </Text>
+            ) : null}
+            {commentItem(thread.root, "root")}
+            {thread.replies.map((reply) => commentItem(reply, "reply"))}
+          </div>
+          {reviewAgent ? (
+            <ReviewAgentRequestStatus
+              className={cn(!canReply && "pb-3")}
+              request={agentRequest}
+              thread={thread}
+              starting={reviewAgent.startingThreadIds.has(thread.root.threadId)}
+              startingAgentName={reviewAgent.startingAgentName(
+                thread.root.threadId,
+              )}
+              stopping={
+                agentRequest !== undefined &&
+                reviewAgent.stoppingRequestIds.has(agentRequest.requestId)
+              }
+              onStop={(request) => void reviewAgent.stop(request)}
+              onOpen={reviewAgent.open}
+              onRetry={(request) => void reviewAgent.retry(request)}
+            />
           ) : null}
-          {commentItem(thread.root, "root")}
-          {thread.replies.map((reply) => commentItem(reply, "reply"))}
         </div>
-        {reviewAgent ? (
-          <ReviewAgentRequestStatus
-            className={cn(!canReply && "pb-3")}
-            request={agentRequest}
-            thread={thread}
-            starting={reviewAgent.startingThreadIds.has(thread.root.threadId)}
-            startingAgentName={reviewAgent.startingAgentName(
-              thread.root.threadId,
-            )}
-            stopping={
-              agentRequest !== undefined &&
-              reviewAgent.stoppingRequestIds.has(agentRequest.requestId)
-            }
-            onStop={(request) => void reviewAgent.stop(request)}
-            onOpen={reviewAgent.open}
-            onRetry={(request) => void reviewAgent.retry(request)}
-          />
-        ) : null}
         {canReply ? (
-          <div className="group/reply flex items-start gap-2 px-3 py-4">
+          <div className="group/reply flex shrink-0 items-start gap-2 px-3 py-4">
             <div className="mt-2 shrink-0 group-has-data-expanded/reply:mt-0.5">
               <ReviewCurrentUserAvatar email={currentUserEmail} />
             </div>

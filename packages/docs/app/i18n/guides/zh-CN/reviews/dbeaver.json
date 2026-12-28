@@ -77,8 +77,8 @@
       "t": "**一些常用工具需要额外付费。** DBeaver 将查询结果图表和 MongoDB 支持列在 Lite 版中，价格为每年 $113。要比较两张完整表中的行，需要每年 $255 的 Enterprise 版或 Ultimate 版。"
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**重命名列时需要格外小心。** JetBrains 展示了 DataGrip 如何列出重命名会影响的查询。我们没能在 DBeaver 中找到相应功能，因此请检查已保存的 SQL，确认旧名称是否仍在使用。"
+      "h": "e1cfe3cb6af4",
+      "t": "**重命名列需要更加小心。** JetBrains 展示了 DataGrip 如何列出受影响的查询。在一次 SQLite 测试中，DBeaver 26.3.1 没有列出我们的查询，请在保存的 SQL 中查找旧名称。"
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -341,12 +341,12 @@
       "t": "Hacker News，2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver 能处理日常查询吗？"
+      "h": "f8c2a984fc89",
+      "t": "DBeaver 怎么处理大型查询结果？"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**您无需离开 SQL 编辑器即可查看结果。**DBeaver 可以在您输入时建议表名和列名。\n\n**加载前先筛选大量结果。**提高行数上限后，DBeaver 在 PostgreSQL 和 SQLite 上都暂停了一会儿，随后自行恢复。"
+      "h": "3906a8dc4984",
+      "t": "**你不用离开 SQL 编辑器就能查看结果。**输入时，DBeaver 可以建议表名和列名。\n\n**结果越大，编辑器停顿越明显。**我们调高行数上限后，DBeaver 在 PostgreSQL 和 SQLite 上都卡住了，然后自己恢复了。先过滤查询，可以减少它需要加载的内容。"
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -877,12 +877,12 @@
       "t": "在 DBeaver 中仅限付费版提供的每项功能，DBeaver Community 版得半分。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "未找到受影响查询的列表"
+      "h": "237ae23382a2",
+      "t": "未列出受影响的查询"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "需要你**自己在已保存的 SQL 中搜索旧名称**。"
+      "h": "d24c4aa963f8",
+      "t": "**请自行在保存的 SQL 中搜索旧名称。** 我们在 DBeaver Community 26.3.1 中使用 SQLite 并连接两个已保存的脚本，重命名了一列。预览只显示 ALTER TABLE 语句，两个脚本都没有标出旧名称，直到运行各个查询时才出现错误。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community 左侧展开着一个三表图书馆数据库，新建图表会打开一张 ER 图，把 chapters、books 和 authors 连同其列与外键线连起来，然后关闭标签页回到初始视图"
     }
   }
 }

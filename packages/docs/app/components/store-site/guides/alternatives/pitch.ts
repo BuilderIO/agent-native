@@ -297,8 +297,12 @@ export const pitchAlternatives: AlternativesGuide = {
           app: "DeckCraft",
           cells: [
             { status: "partial", text: "12 of 19 passed" },
-            { status: "unknown", text: "Not tried" },
-            "Of 19 PowerPoint files, **12 looked right in DeckCraft and back in PowerPoint** with our edit intact. We haven’t tried a deck exported from Pitch.",
+            {
+              status: "partial",
+              text: "Needs a paid Pitch plan",
+              source: "https://pitch.com/pricing",
+            },
+            "Of 19 PowerPoint files, **12 looked right in DeckCraft and back in PowerPoint** with our edit intact. Pitch exports PowerPoint only on paid plans (the free plan exports a PDF with Pitch branding), and we haven’t tried one.",
           ],
         },
         {
@@ -313,7 +317,7 @@ export const pitchAlternatives: AlternativesGuide = {
       caption:
         "Pitch itself imports widescreen PPTX files only, and parts can go missing: our NASA cover lost its telescope picture and its black background turned cream.",
     },
-    body: "**An exported PowerPoint copy is untested.** A paid Pitch plan can export a PowerPoint file for DeckCraft, but we haven’t tested that transfer.\n\n**Animations and uploaded videos don't survive the export.** Videos become still pictures, and Open Slide can’t import the exported deck.",
+    body: "**A PowerPoint export from Pitch loses animations and turns uploaded videos into still pictures.** Export requires a paid plan.\n\nDeckCraft opens PowerPoint files, but we haven’t tried one from Pitch. Open Slide can’t import the exported deck.",
     evidence: {
       label: "Pitch on PowerPoint export",
       href: "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",

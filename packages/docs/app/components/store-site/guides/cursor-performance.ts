@@ -1,14 +1,18 @@
 import type { Trial } from "../store-fieldwork";
-
 const summary =
-  "Cursor and VS Code were close on three large files. Cursor sorted slightly faster. VS Code was slightly faster at changing text to uppercase and removing extra spaces.";
-export const cursorTrial: Trial = {
+  "**Zed was much faster at all three large-file jobs.** Cursor sorted slightly faster than VS Code. VS Code was slightly faster at changing text to uppercase and removing duplicate lines.";
+export const cursorTrial = {
   summary,
   fullGroup: true,
   platform: "mac",
-  scope: "Five rounds per job · Mac · December 27, 2026",
+  ownSession: ["Zed"],
+  scope: "Three to five rounds per job · Mac · December 27, 2026",
+  gradeNotes: {
+    Cursor:
+      "Cursor took 2.5 seconds to sort 800,000 lines and save. Zed took 0.2. VS Code was about as slow as Cursor in all three large-file jobs.",
+  },
   method:
-    "We used Microsoft’s VS Code 1.151.1 and Cursor, now called Grok Build 3.36.4, signed out with fresh profiles on an M4 Mac mini with 16 GB of memory and macOS 26.6.2. We used made-up text files of 27, 49 and 42 MB. The same extension in each editor ran each command directly and timed it through saving. We checked all 30 saved files. This test leaves out startup, opening files, typing, AI and projects with many files. We alternated which app went first. We planned three rounds and added two after Cursor’s uppercase times varied by more than 15%. We give no letters for this test because Zed sorted much faster than VS Code on December 24 and hasn’t finished these jobs. That earlier test used different files and tasks, so the times aren’t directly comparable.",
+    "December 27, 2026 · We tested Microsoft VS Code 1.151.1, Cursor (now Grok Build) 3.36.4 and Zed 1.33.0 on one M4 Mac mini with 16 GB of memory and macOS 26.6.2. We used fresh profiles, signed out, and made-up text files of 27 and 49 MB. We checked every saved file against the expected result. We didn’t measure startup, opening files, typing, AI or projects with many files. Small files may give different results.\n\nIn VS Code and Cursor an extension timed each command until the app reported the file saved. Zed couldn’t run it, so we timed from just before the keyboard shortcut to the last file change on disk. VS Code and Cursor took turns going first on sorting and uppercase. We added two rounds to the planned three for both jobs because Cursor’s uppercase times varied by more than 15%. Zed ran those jobs later that day. We restarted Zed before each job and the others once per round. Rechecking both jobs with a restart before each changed times by at most 13.4%, for uppercase in VS Code. We couldn’t trim trailing spaces in Zed on the large file, so we chose duplicate removal before timing that job. All three took turns going first. The December 24 test used different files and jobs, so its times aren’t directly comparable.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/vs-code-cursor/README.md",
   images: [],
@@ -27,9 +31,9 @@ export const cursorTrial: Trial = {
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Trim trailing spaces on 1,200,000 lines and save",
-          ms: [1254.82, 1258.68, 1312.55, 1285.42, 1290.25],
-          rounds: [1, 2, 3, 4, 5],
+          task: "Remove duplicate lines from 5,440,000 lines and save",
+          ms: [2828.65, 2909.63, 2829.11],
+          rounds: [1, 2, 3],
         },
       ],
     },
@@ -47,12 +51,31 @@ export const cursorTrial: Trial = {
           rounds: [1, 2, 3, 4, 5],
         },
         {
-          task: "Trim trailing spaces on 1,200,000 lines and save",
-          ms: [1429.44, 1419.25, 1426.01, 1414.71, 1458.54],
-          rounds: [1, 2, 3, 4, 5],
+          task: "Remove duplicate lines from 5,440,000 lines and save",
+          ms: [3166.56, 3095.79, 3094.93],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Zed",
+      tasks: [
+        {
+          task: "Sort 800,000 lines and save",
+          ms: [170.87, 171.16, 167.72],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Change 49 MB of text to uppercase and save",
+          ms: [144.91, 145.29, 144.12],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Remove duplicate lines from 5,440,000 lines and save",
+          ms: [378.77, 367.1, 371.99],
+          rounds: [1, 2, 3],
         },
       ],
     },
   ],
-  unranked: true,
-};
+} satisfies Trial;

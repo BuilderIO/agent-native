@@ -41,20 +41,20 @@
       "t": "Recursos"
     },
     "rev:zen:tradeoff": {
-      "h": "4ef886819f78",
-      "t": "O Zen cobre espaços, pastas, exibição dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.** O vídeo protegido não reproduzia na versão que analisamos, embora o Zen diga que uma versão posterior corrige isso. Não testamos a correção."
+      "h": "eec65e588259",
+      "t": "O Zen cobre espaços, pastas, visualização dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.** Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix."
     },
     "rev:zen:takeaway": {
-      "h": "354aeb0e47d1",
-      "t": "**Experimente o Zen se quiser de volta a barra lateral do Arc.**\n\nO vídeo protegido não reproduziu no Mac nem no Windows na versão que analisamos; o Zen afirma que uma versão posterior corrige isso, mas não testamos a correção. Mantenha um segundo navegador se precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe quiser o mesmo navegador no celular e no computador, experimente o Brave."
+      "h": "413395308031",
+      "t": "**Teste o Zen se você quer sua barra lateral do Arc de volta.**\n\nDois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix. Mantenha um segundo navegador se você precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe você quer o mesmo navegador no celular e no computador, teste o Brave em vez disso."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
       "t": "A avaliação de recursos do Zen é uma comparação com o Arc. O guia do Chrome usa uma lista de critérios diferente."
     },
     "rev:zen:desc": {
-      "h": "9491b69dd003",
-      "t": "O Zen agrupa abas em espaços, como o Arc. Segundo o Zen, o importador ignora abas desafixadas, e vídeos protegidos não funcionam na versão para Mac e Windows que analisamos."
+      "h": "c7415964250b",
+      "t": "O Zen agrupa abas em espaços como o Arc. O Zen diz que o importador ignora abas não fixadas."
     },
     "rev:zen:v.intro": {
       "h": "1f69c413e961",
@@ -77,8 +77,8 @@
       "t": "**Você pode começar com um bloqueador de anúncios.** Durante a configuração, o Zen oferece instalar o uBlock Origin completo. Ele vem pré-selecionado quando disponível, mas você pode recusar."
     },
     "rev:zen:v.bad[0]": {
-      "h": "c499812f97bc",
-      "t": "**O vídeo protegido não reproduziu na versão que analisamos.** Netflix, Disney+, Prime Video e o player web do Spotify falharam no Mac e no Windows. O Zen afirma que uma versão posterior corrige o vídeo protegido, mas não testamos a correção."
+      "h": "5ac940fb4124",
+      "t": "**Não testamos a Netflix.** Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -125,8 +125,8 @@
       "t": "Última atualização em dezembro de 2026. Esta análise aborda o Zen 1.27.1b para Mac."
     },
     "rev:zen:method[2][0]": {
-      "h": "749694d2db7e",
-      "t": "Consultamos a documentação e as notas de versão do Zen sobre acessos e streaming. Lemos o código para verificar o que ele importa do Arc e como oferece o uBlock Origin durante a configuração."
+      "h": "51b512f47b70",
+      "t": "Usamos a documentação do Zen para logins e streaming no 1.27.1b. Em 27 de dezembro, reproduzimos vídeos públicos do Widevine do Shaka Player e da Bitmovin no Zen 1.28b em um Mac. Não fizemos login em nenhum serviço de streaming. Lemos o código dele para verificar o que ele importa do Arc e como oferece o uBlock Origin durante a configuração."
     },
     "rev:zen:cred[0].text": {
       "h": "c04a274cf294",
@@ -161,8 +161,8 @@
       "t": "O que esperar"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, mas não testado aqui"
+      "h": "ccb81b2fd66c",
+      "t": "O código do Zen os importa"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "Salve também a lista de links na tela do Arc sem sessão iniciada e confira se consegue entrar nos sites de que precisa."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, mas não testado aqui"
+      "h": "f9ceeda4756f",
+      "t": "Veio no nosso teste"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Segundo o Zen, ele importa favoritos e histórico do Chrome. As extensões do Chrome não são transferidas, então procure versões para Firefox."
+      "h": "6385f3cf9dd3",
+      "t": "Nossos favoritos, o histórico e a senha salva de teste vieram. As extensões do Chrome não funcionam no Zen, mas mais um clique adicionou o Dark Reader, que tínhamos no Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "Ele consegue separar trabalho e vida pessoal?"
+      "h": "d64623df827e",
+      "t": "Posso manter sessão iniciada em duas contas no mesmo site?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "Ele reproduz Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**A Netflix não reproduzia no Mac nem no Windows na versão que analisamos.** O Zen diz que uma versão posterior corrige o vídeo protegido, e não testamos essa correção."
+      "h": "5e444a0d535e",
+      "t": "**Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac.** Não testamos a Netflix."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "A correção não foi testada, então o vídeo protegido ainda pode falhar."
+      "h": "59f11ced9bf9",
+      "t": "Dois vídeos públicos com Widevine, a proteção contra cópia que a Netflix usa, foram reproduzidos no 1.28b em um Mac. Em um deles conseguimos avançar cinco minutos, e o outro rodou em 1080p. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Os links podem abrir no espaço certo?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Os links de trabalho podem abrir junto com suas abas de trabalho.** O Zen descreve o envio de um endereço da web escolhido para um espaço escolhido, de forma parecida com o Air Traffic Control do Arc."
+      "h": "4d3623191d61",
+      "t": "**O Zen pode enviar links correspondentes para um espaço escolhido.** Por exemplo, um link para o site da sua empresa poderia abrir junto com suas abas de trabalho, muito parecido com o Air Traffic Control no Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "Você escolhe parte de um endereço da web e o espaço em que os links correspondentes devem abrir. O exemplo mostra o Zen 1.28b."
+      "h": "c97310078cc2",
+      "t": "Você escolhe parte de um endereço web e o espaço onde os links correspondentes devem abrir."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",
@@ -333,8 +333,8 @@
       "t": "Vai trocar o Chrome?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**O Zen diz que importa favoritos e histórico do Chrome.** Se você depende do Google para sincronizar abas abertas, confira como vai compartilhá-las com seu celular antes de trocar."
+      "h": "655c7c3ed09b",
+      "t": "**O Zen trouxe do Chrome nossos favoritos, histórico e senha de teste.** Se você depende do Google para sincronizar as abas abertas, veja como compartilhá-las com o celular antes de mudar."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "Posso usar minhas extensões do Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**Não, o Zen usa complementos do Firefox.** Extensões do Chrome não são transferidas, incluindo gerenciadores de senha."
+      "h": "885c4c8976d0",
+      "t": "**Não do jeito que estão, porque o Zen usa complementos do Firefox.** A importação do Chrome pode oferecer algum de novo: o Dark Reader foi instalado com um clique. Confira se o seu gerenciador de senhas tem um complemento para Firefox."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -473,8 +473,8 @@
       "t": "O Zen também chama isso de Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "4a80ad81206f",
-      "t": "O vídeo protegido não reproduzia na versão que analisamos. O Zen diz que uma versão posterior corrige isso; não testamos. Se o Arc reproduzia vídeo protegido não consta nas páginas que pudemos ler, e o Arc não está mais disponível para teste."
+      "h": "621b4bb10576",
+      "t": "Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac. Não testamos a Netflix. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
@@ -631,6 +631,10 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "O Zen rola um artigo sobre árvores de rua até um gráfico de temperatura e depois volta em direção ao topo."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
+      "h": "202d26596fd1",
+      "t": "O Zen Browser 1.27.1b para Mac com páginas de amostra locais fictícias Studio schedule e Session notes servidas em loopback onde clicar com o botão direito na aba de notas e escolher Add Split View mostra Session notes à esquerda e Studio schedule à direita na vista dividida nativa do Zen, e fechar o painel de notas e reabrir a aba de notas restaura a página única"
     }
   }
 }

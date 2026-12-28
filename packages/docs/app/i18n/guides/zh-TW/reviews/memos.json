@@ -85,8 +85,8 @@
       "t": "**Apple Notes 封存檔無路可入。**Memos 的匯入頁面只接受它自己的 ZIP 備份，並拒絕了我們的 Apple Notes Markdown 檔案。"
     },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes 在 0.14 秒內開啟了一篇約 176,000 字的筆記。** Memos 花了 0.79 秒，AFFiNE 花了 18.3 秒。貼上在 Memos 中最快，在 AFFiNE 中最慢，慢了幾分鐘。尋找一個單字在 Apple Notes 和 Memos 中很快，在 AFFiNE 中較慢。較短的筆記感覺可能接近得多。"
+      "h": "0173b7be2816",
+      "t": "**Apple Notes 開啟一篇約 176,000 字的筆記只花了 0.14 秒。** Memos 花了 0.79 秒，AFFiNE 花了 18.3 秒。貼上和儲存最快的是 Memos，最慢的是 AFFiNE，差距以分鐘計。在 Apple Notes 和 Memos 中尋找一個單字很快，在 AFFiNE 中則較慢。如果筆記較短，體感差距可能小很多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -365,12 +365,12 @@
       "t": "目前無法測試"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Memos 在 Windows、Linux 和手機上都好用嗎？"
+      "h": "9c9c592614d2",
+      "t": "我能在手機和電腦上開啟同一份筆記嗎？"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**可以，只要裝置能連上您的伺服器，就能在 Windows、Linux、Mac 或手機上的任何瀏覽器使用。** Apple Notes 沒有 Windows 或 Linux 版應用程式，只能透過瀏覽器使用 iCloud.com。"
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 版本會把您的筆記留在同一台 Mac 上。**如果您自己架設 Memos 伺服器，就能在任何能連上它的手機或電腦上，用瀏覽器開啟您的筆記。"
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": "，在手機上離線使用自架的 Memos；也可以透過 Tailscale 或 WireGuard 等私人 VPN 連線到伺服器。"
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**需要注意的是：** Memos 不會自動儲存編輯內容，忘記儲存可能會遺失變更；在同一個動態消息中瀏覽多年的筆記，也可能會覺得速度慢。Agent-Native 版本會將所有筆記存放在單一 Mac 上的一個本機 SQLite 檔案中，不需要網路伺服器。"
+      "h": "74fcc1b36800",
+      "t": "Memos 不會自動儲存編輯，所以忘記儲存就可能遺失變更。在同一個資訊流中捲動多年筆記也可能感覺很慢。"
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",
@@ -535,6 +535,26 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "有位 Memos 使用者表示，獲分享檢查清單的人無法勾選項目。如果家人只需要查看清單，使用連結會更方便。您可以將連結設定成一天、一週或一個月後失效。"
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos 顯示一份虛構的 Weekend camping pack list 清單，開啟 Share 和 Manage share links，然後在連結過期選單中選擇 7 days，而不會建立連結"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "帶有 Tags 側邊欄的 Memos 完整時間軸動態中，點選 #garden 會把動態篩選到只剩 Balcony garden 清單這一條筆記，然後再次點選 #garden 即恢復全部筆記"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "Memos 動態顯示三條虛構筆記，在 Search 中輸入 notebook 會篩選到兩條相符筆記並標示 notebook，然後移除篩選條件即恢復全部三條筆記"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "本機 loopback 中的 Memos 26.11.3 有一篇虛構的 Weekend camping pack list 備忘錄，從其時間戳開啟備忘錄詳情會在這台自己的伺服器上顯示 Edit、Write a comment 和 Share 操作，然後 Home 即回到時間軸"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "本機 loopback 中的 Memos 26.11.3 有一篇虛構的 Weekend camping pack list 備忘錄，從時間戳開啟其詳情並展開 Share 會顯示 Copy Link、Share as image 和 Manage share links 且不建立連結，然後 Home 即回到時間軸"
     }
   }
 }

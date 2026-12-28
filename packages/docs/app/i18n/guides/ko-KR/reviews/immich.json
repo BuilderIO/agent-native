@@ -141,20 +141,20 @@
       "t": "예상되는 사항"
     },
     "rev:immich:compat.table.row[0].c[0]": {
-      "h": "ec7b429bab74",
-      "t": "이전 테스트 안 됨"
+      "h": "22253ef820dc",
+      "t": "immich-go가 Takeout을 가져옴"
     },
     "rev:immich:compat.table.row[0].c[1]": {
       "h": "913198bb56a6",
       "t": "추가 파일은 사진과 함께 보관하세요. Google Takeout에서 댓글을 별도 파일로 저장할 수 있기 때문입니다. 별도의 가져오기 도구 immich-go가 이 파일을 읽습니다."
     },
     "rev:immich:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "테스트 안 됨"
+      "h": "8ad0ab937151",
+      "t": "immich-go가 둘 다 안내"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "6df1d6c43449",
-      "t": "이 항목들이 가져와지는지는 확인하지 못했습니다. Immich에서 만든 앨범과 이름은 Immich 데이터베이스에 저장되므로 **사진과 함께 데이터베이스도 백업하세요**."
+      "h": "1afff0df43ab",
+      "t": "직접 해 보지는 않았으며, immich-go 안내서에는 둘 다 나와 있습니다. Immich에서 만든 앨범과 이름은 데이터베이스에 저장되므로 **사진과 함께 백업하세요**."
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -185,16 +185,16 @@
       "t": "휴대폰 앱은 앱을 열 때와 백그라운드에서 주기적으로 선택한 앨범을 백업하며, 기본값은 Wi-Fi를 사용합니다. iPhone은 백그라운드 앱이 실행될 시기를 결정하고, 일부 Android 휴대폰은 전력을 절약하려고 백그라운드 앱을 일시 중단합니다."
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "43a8e9055d8e",
-      "t": "앨범을 얼마나 쉽게 공유할 수 있나요?"
+      "h": "f743e750ab48",
+      "t": "Immich를 사용하지 않는 가족과 앨범을 공유할 수 있나요?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "c3068162edb5",
-      "t": "**서버에 계정이 있는 사람과는 쉽게 공유할 수 있지만, 다른 사람과는 더 번거롭습니다.** 계정이 있는 사람은 앨범에 자신의 사진을 추가할 수 있습니다. "
+      "h": "419ae7964031",
+      "t": "**서버에 연결할 수만 있다면 게스트는 링크를 사용할 수 있습니다.** 서버에 계정이 있는 사람은 앨범에 자기 사진을 추가할 수 있습니다."
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
-      "h": "b94572d9d66c",
-      "t": "다른 사람과 공유하려면 비밀번호와 만료일, 선택적 업로드를 설정한 링크를 만들 수 있어요. 게스트도 서버에 안전하게 접속할 방법이 필요하므로, 친척에게 앨범을 자주 보낸다면 Google Photos가 더 간편해요."
+      "h": "7d3f10a90cbf",
+      "t": "게스트에게는 링크에 비밀번호와 만료일을 설정하고 업로드를 허용할지 결정할 수 있습니다. 그래도 서버에 안전하게 연결하는 방법이 필요하므로, 친척에게 앨범을 자주 보낸다면 Google Photos가 더 간단합니다."
     },
     "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",
@@ -505,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos가 사진 24장을 약 1.5초 더 빨리 업로드했습니다. Immich는 앨범을 1.5초 만에 다운로드한 반면 Google Photos는 8.8초가 걸렸습니다. 앨범을 만드는 데는 둘 다 약 세 초가 걸렸습니다."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos는 사진 24장을 약 1.5초 더 빨리 업로드했습니다. Immich는 앨범 내려받기가 훨씬 빨라 시간의 5분의 1 미만에 마쳤습니다. 앨범 만들기는 두 앱 모두 약 3초가 걸렸습니다."
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",
@@ -519,6 +519,10 @@
     "rev:immich:win.alt": {
       "h": "6824363fc8da",
       "t": "날짜별로 묶인 등대와 사막 사진이 있는 Immich의 Travel highlights 앨범"
+    },
+    "rev:immich:story:share-an-album.clip.alt": {
+      "h": "0e9823dae0f9",
+      "t": "셀프 호스팅 Immich 4.0.1에서 가상의 Coastal Lights 앨범을 표시하고 공유와 옵션을 열어 링크 만들기 양식을 스크롤하면 비밀번호, 만료, 메타데이터, 다운로드, 업로드 옵션이 표시되고 취소하면 링크를 만들지 않고 앨범으로 돌아갑니다"
     }
   }
 }

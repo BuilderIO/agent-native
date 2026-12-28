@@ -101,12 +101,12 @@
       "t": "Compositor con el sol desplazado a la izquierda, detrás de la costa de Riviera"
     },
     "rev:compositor:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo** que tardó PhotoCraft en el mismo Mac. Compositor también abrió y guardó un PSD con capas más rápido, por menos de medio segundo por tarea."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor abrió un PSD de 604 MB y exportó un PNG a tamaño completo en cerca de la mitad del tiempo** que tardó PhotoCraft en el mismo Mac. También guardó un PSD por capas más rápido, en aproximadamente un tercio de segundo menos."
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop es la referencia para su propio formato, así que no lo probamos por separado. En General, obtiene la puntuación máxima."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",
@@ -201,16 +201,16 @@
       "t": "**Compositor no puede abrir archivos PXD.** Pixelmator Pro puede exportar un PNG o un PSD en su lugar."
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "¿Qué funciona bien para los carteles y qué aspectos necesitan mejorar?"
+      "h": "3dfb237b5140",
+      "t": "¿Puedo seguir editando un póster con capas?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**Compositor es adecuado para gráficos con capas en Mac que se guardan en su propio formato .comp.** Los titulares, las capas y las máscaras siguen siendo editables al volver a abrir un proyecto y, en nuestra prueba de velocidad en Mac, abrió y exportó un archivo grande con capas más rápido que PhotoCraft."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "En su rastreador de errores, los usuarios señalan problemas del día a día: cambiar el tamaño o el espaciado de las letras afectaba a toda la capa de texto y no solo a las palabras seleccionadas, los atajos fallaban en teclados en otros idiomas y a algunas personas les costaba quitar una selección o cambiar de capa activa."
+      "h": "0fb133acc3d5",
+      "t": "Los usuarios del rastreador de errores dicen que cambiar el tamaño de la fuente o el interletraje a veces cambiaba toda la capa cuando seleccionaban solo unas palabras. Otros tuvieron problemas para borrar una selección, cambiar de capa o usar atajos de teclado en teclados que no sean en inglés."
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "¿Debería conectar ChatGPT o Claude?"
+      "h": "8f4852c6f8a1",
+      "t": "¿Puede ChatGPT o Claude editar las capas de mi proyecto?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**Conecta un asistente solo si quieres que trabaje en el proyecto abierto.** El código de Compositor admite inspeccionar y editar capas, pero no hemos probado ninguna de las dos cosas con ChatGPT ni con Claude."
+      "h": "350bb4a74ca6",
+      "t": "La app para Mac de Compositor incluye código que permite a un asistente inspeccionar y editar capas mediante MCP, aunque no lo hemos probado con ChatGPT ni con Claude. **La versión de Agent-Native desactiva la automatización mediante MCP.**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "Puede hacer todo lo demás de esta reseña sin conectar ninguno de los dos. La copia de Agent-Native Store desactiva la automatización de MCP y usa una carpeta privada para los ajustes, aunque macOS puede seguir compartiendo los archivos recientes con otras copias de Compositor."
+      "h": "c494bb2e1e11",
+      "t": "Puedes hacer todo lo demás de esta reseña sin conectar ninguno de los dos. La versión de Agent-Native usa una carpeta de ajustes privada, aunque macOS aún puede compartir archivos recientes con otras copias de Compositor."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**Las 12 capas sobrevivieron, pero los colores cambiaron.** En nuestra foto de la nebulosa, las sombras verdes se volvieron amarillo mostaza y la exportación no contenía nada de azul.\n\nCompositor nos avisó de que los ajustes podrían verse diferentes."
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "¿Se conservarán las letras?"
+      "h": "656caf8e5e06",
+      "t": "¿Caben las letras de mi póster?"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Imagen de Photoshop: El título es una imagen en este archivo, así que para cambiar el texto hay que sustituir las letras."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Compositor 1.9.5 para Mac con un póster sintético en capas de degradado de mar y arena, disco solar y capas de texto de titular WORKSHOP donde hacer doble clic en el titular y escribir ATELIER edita la palabra del lienzo mientras el nombre de la capa sigue siendo WORKSHOP, y luego deshacer restaura WORKSHOP"
     }
   }
 }

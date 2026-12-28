@@ -137,7 +137,7 @@ export const figcraft: AppGuide = {
     "One user said FigCraft had replaced Figma for most of their work after a couple of months.",
   method: [
     [
-      "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Figma is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We changed a heading in each design FigCraft’s 0.20.0 web edition could import. Figma opened every returned copy without repair, with the heading in place.",
@@ -247,12 +247,12 @@ export const figcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Change one button and its linked copies update throughout the file.** Switching the main button below from white to orange updates all four product cards at once.",
+            "We changed the main button from white to orange. **All four product cards picked up the change at once.**",
           ],
         },
         {
           text: [
-            "**For a button shared across files, choose Figma’s team libraries.** Here, linked copies update inside one design, but you can’t publish the change to other files.",
+            "FigCraft keeps those copies in sync only within one file. Figma’s team libraries let you publish the change to other files.",
           ],
         },
         {

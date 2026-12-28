@@ -1,3 +1,4 @@
+import { clipSlide, meetilyImportAudio } from "../clips";
 import type { AlternativesGuide } from "../types";
 // i18n-copy-ignore: i18n-raw-literal-disable-file for English source translated by the guide loader.
 const granolaDocs = "https://docs.granola.ai/help-center";
@@ -229,6 +230,7 @@ export const granolaAlternatives: AlternativesGuide = {
           width: 2000,
           height: 1250,
         },
+        clipSlide(meetilyImportAudio),
       ],
       review: {
         intro:
@@ -251,6 +253,7 @@ export const granolaAlternatives: AlternativesGuide = {
           "**There’s no notepad for the call.** You can add context before making a summary, but there was nowhere to type while recording. The note we added afterward didn’t make it into any of the three summaries, and the box was empty after a restart.",
           "**A second summary can be worse than the first.** The one we asked for replaced our edit and moved Priya’s deadline from Thursday to Tuesday.",
           "**It adds things nobody said.** Each of those four summaries did. On the Mac, the table correctly gave Sam the photo licenses, but the decisions said Sam took over from Jon. It was Maya. That summary and one from Linux also handed the website to another team, when only Maya was moving.",
+          "**The automatic summary didn’t always appear.** We recorded a 10-minute mock meeting several times with Meetily 0.5.1 on a Mac. The app logged two summaries as ready about 69 and 79 seconds after we pressed Stop. Twice we stopped from the menu bar and saw no summary within 11 minutes. We don’t know why. We had too few comparable runs to grade speed.",
         ],
         questions: [
           {

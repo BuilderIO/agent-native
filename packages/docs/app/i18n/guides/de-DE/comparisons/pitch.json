@@ -337,8 +337,8 @@
       "t": "Werden Ihre Pitch-Decks sich öffnen?"
     },
     "alt:pitch:compat.body": {
-      "h": "d5d592e5bc46",
-      "t": "**Eine exportierte PowerPoint-Kopie ist ungetestet.** Ein kostenpflichtiger Pitch-Plan kann eine PowerPoint-Datei für DeckCraft exportieren, aber wir haben diese Übertragung nicht getestet.\n\n**Animationen und hochgeladene Videos überstehen den Export nicht.** Videos werden zu Standbildern, und Open Slide kann das exportierte Deck nicht importieren."
+      "h": "62212e2040a0",
+      "t": "**Ein PowerPoint-Export aus Pitch verliert Animationen und verwandelt hochgeladene Videos in Standbilder.** Der Export erfordert einen kostenpflichtigen Plan.\n\nDeckCraft öffnet PowerPoint-Dateien, aber wir haben keine aus Pitch versucht. Open Slide kann die exportierte Präsentation nicht importieren."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -369,12 +369,12 @@
       "t": "12 von 19 bestanden"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "Nicht ausprobiert"
+      "h": "938e12a6eafa",
+      "t": "Erfordert einen bezahlten Pitch-Tarif"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "Von 19 PowerPoint-Dateien **sahen 12 in DeckCraft und zurück in PowerPoint richtig aus** mit unserer intakten Bearbeitung. Wir haben kein aus Pitch exportiertes Deck probiert."
+      "h": "360a38d759d6",
+      "t": "Von 19 PowerPoint-Dateien sahen **12 in DeckCraft und zurück in PowerPoint richtig aus**, unsere Änderung blieb erhalten. Pitch exportiert PowerPoint nur in bezahlten Tarifen (der kostenlose exportiert ein PDF mit Pitch-Branding), und wir haben keinen solchen Export ausprobiert."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -677,8 +677,8 @@
       "t": "Kann ich meine Pitch-Decks zu einer kostenlosen Option verschieben?"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "9cd85bf9f8fb",
-      "t": "**Exportieren Sie eine PowerPoint-Datei für DeckCraft und behalten Sie Ihr Original in Pitch.** Prüfen Sie, ob Ihr Tarif den Export umfasst, denn Open Slide kann die Datei nicht importieren und wir haben den Export aus Pitch in DeckCraft nicht ausprobiert."
+      "h": "0c433218d2b9",
+      "t": "**Behalten Sie Ihr Pitch-Original.** Ein kostenpflichtiger Plan lässt Sie eine PowerPoint-Datei exportieren, aber wir haben nicht versucht, einen Pitch-Export in DeckCraft zu öffnen. Open Slide kann ihn nicht importieren."
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",
@@ -743,6 +743,30 @@
     "cmp:pitch:fb[2].q[3].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "cmp:pitch:add[0].scope": {
+      "h": "fc6aea1e1a41",
+      "t": "Drei Durchgänge mit vier Aufgaben · Mac · 27. Dezember 2026"
+    },
+    "cmp:pitch:add[0].metric": {
+      "h": "5587f9b17cbd",
+      "t": "Ein Deck mit 465 Folien bearbeiten"
+    },
+    "cmp:pitch:add[0].summary": {
+      "h": "02af0c6fac37",
+      "t": "**Mit 465 Folien war DeckCraft bei allem außer dem Öffnen des Decks schneller als Pitch.** Alle Folien zu duplizieren dauerte bei DeckCraft 0.4 Sekunden und bei Pitch 2.2. Das Rückgängigmachen dauerte 0.3 Sekunden und 2.2."
+    },
+    "cmp:pitch:add[0].method": {
+      "h": "b0c9eefa0ea8",
+      "t": "27. Dezember 2026 · Wir haben in beiden Apps dieselbe 465 Folien umfassende PowerPoint-Datei verwendet. Sie wiederholt unser 93 Folien umfassendes Deck fünfmal und ist 51.5 MB groß. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2.\n\nDas Öffnen war nicht dieselbe Arbeit. Pitch öffnete ein Deck, das wir bereits online importiert hatten, und DeckCraft web 0.20.0 öffnete die Datei von dem Mac, auf dem auch DeckCraft selbst lief. Die Zeiten von Pitch umfassen seine Server und unsere Verbindung.\n\nWir haben alle Folien ausgewählt, bevor die Uhr startete. Wir haben sie in Pitch mit einer einzigen Tastenkombination dupliziert und in DeckCraft mit Kopieren und Einfügen. Jede Zeit endet mit der letzten Änderung in der Folie und in der Folienliste. Wir haben die Anzahl der Folien nach dem Duplizieren und nach dem Rückgängigmachen geprüft.\n\nFür jede Aufgabe haben wir die mittlere der drei Zeiten verwendet. Wir haben das Öffnen und das Springen erneut gemessen, weil eine Wartezeit in unserem Skript in die ersten Zeiten von Pitch geraten war. Die Zeiten von Pitch für das Öffnen und das Rückgängigmachen variierten um mehr als 15%, ebenso die von DeckCraft für das Springen und das Duplizieren, also haben wir eine vierte Runde zur Kontrolle durchgeführt. Mitgezählt ergeben sich dieselben Noten. Eine fünfte Runde haben wir nicht durchgeführt, sie hätte sie nicht ändern können."
+    },
+    "cmp:pitch:add[0].gn[Pitch]": {
+      "h": "b372414ae0cb",
+      "t": "Pitch öffnete das Deck am schnellsten, und es war bereits importiert. Bei den anderen drei Aufgaben dauerte es länger."
+    },
+    "cmp:pitch:add[0].gn[DeckCraft]": {
+      "h": "aafdc33f0bbc",
+      "t": "Die Web-Version von DeckCraft erhielt hier ein A und ein D bei dem Deck mit 93 Folien. Dieser Test maß andere Aufgaben, darunter das Ersetzen von Bildern und den Export eines PDFs. Die Tabelle zeigt die Note aus diesem Test."
     }
   }
 }

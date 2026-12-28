@@ -101,12 +101,12 @@
       "t": "Compositorで太陽をリヴィエラの海岸線の背後、左側に移動した画面"
     },
     "rev:compositor:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor はフルサイズ PNG の書き出しに、PhotoCraft の約半分の時間がかかりました。** Compositor はレイヤー付き PSD の読み込みと保存も速く、タスクごとに半秒未満の差でした。"
+      "h": "30db4e5f5a13",
+      "t": "**Compositor は 604 MB の PSD を開き、フルサイズの PNG を書き出すのにかかった時間が PhotoCraft の約半分だった**。同じ Mac で比較したもので、レイヤー付き PSD の保存も約3分の1秒ほど速かった。"
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshopは自社形式の基準となるため、個別のテストは行いませんでした。「総合」では満点として扱います。"
+      "h": "3cbe3aa032c0",
+      "t": "Photoshopは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",
@@ -201,16 +201,16 @@
       "t": "**Compositor では PXD ファイルを開けません。** 代わりに Pixelmator Pro で PNG や PSD として書き出せます。"
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "ポスター作成で便利な点と、使いにくい点は？"
+      "h": "3dfb237b5140",
+      "t": "レイヤーを含むポスターを編集し続けられますか？"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**Compositor は、独自の .comp 形式で保存するレイヤー付きの Mac 用グラフィックに向いています。** プロジェクトを開き直しても、見出し、レイヤー、マスクは編集可能なままです。Mac での計測では、大きなレイヤー付きファイルの読み込みと書き出しが PhotoCraft より高速でした。"
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "バグトラッカーでは、日常的な使いにくさがユーザーから報告されています。フォントサイズや文字間隔を変えると選択した語句だけでなくテキストレイヤー全体に適用されたり、英語以外のキーボードでショートカットが動かなかったり、選択範囲の解除やアクティブなレイヤーの切り替えで戸惑ったりすることがあるようです。"
+      "h": "0fb133acc3d5",
+      "t": "バグトラッカーのユーザーによると、ほんの一部の単語だけを選択したつもりでも、フォントサイズや文字間隔を変更するとレイヤー全体が変わることがあったそうです。選択範囲を解除したり、レイヤーを切り替えたり、英語以外のキーボードでショートカットを使ったりするのに苦労した人もいました。"
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "ChatGPT や Claude に接続する必要はありますか？"
+      "h": "8f4852c6f8a1",
+      "t": "ChatGPT や Claude に、プロジェクトのレイヤーを編集してもらえますか？"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**アシスタントを開いているプロジェクトで作業させたい場合のみ接続してください。** Compositor のコードはレイヤーの検査と編集をサポートしていますが、当社は ChatGPT または Claude ではどちらも試していません。"
+      "h": "350bb4a74ca6",
+      "t": "Compositor の Mac アプリには、MCP を通じてアシスタントがレイヤーを調べたり編集したりできるコードがありますが、ChatGPT や Claude で試したことはありません。**Agent-Native 版では MCP による自動化は無効になっています。**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "で使われます。"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "このレビューのほかの作業は、どちらのアプリも接続せずに行えます。Agent-Native Store 版では MCP による自動化が無効になり、専用の設定フォルダが使われます。ただし macOS が、Compositor の別のコピーと最近使ったファイルを共有することはあります。"
+      "h": "c494bb2e1e11",
+      "t": "どちらにも接続しなくても、このレビューで紹介するその他のことはすべて行えます。Agent-Native 版ではプライベートな設定フォルダーを使いますが、macOS は最近使ったファイルを Compositor の他のコピーと共有することがあります。"
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**12レイヤーすべてが残りましたが、色が変わりました。** 星雲の写真では、緑の影がマスタードイエローに変わり、書き出した画像には青が含まれていませんでした。\n\nCompositor は、調整の見え方が異なる可能性があると警告しました。"
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "文字は正しく表示されますか？"
+      "h": "656caf8e5e06",
+      "t": "ポスターの文字は、きちんと収まりますか？"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Photoshopの画像：このファイルではタイトルが画像になっているため、文言を変えるには文字部分を差し替える必要があります。"
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Mac 用 Compositor 1.9.5 で海と砂のグラデーション、太陽円盤、WORKSHOP 見出しテキストレイヤーからなる合成レイヤーポスターを表示し、見出しをダブルクリックして ATELIER と入力するとレイヤー名が WORKSHOP のままキャンバスの単語が編集され、元に戻すと WORKSHOP に復元されます"
     }
   }
 }

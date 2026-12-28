@@ -1,16 +1,25 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
+
 import {
   activityPeriod,
   changesText,
+  currentCommercialRelease,
   development,
   developmentLimits,
   developmentRule,
+  developmentStartMonth,
   developmentTitle,
+  formatDevelopmentDate,
+  formatDevelopmentMonth,
+  formatDevelopmentPeriod,
+  months as developmentMonths,
+  releaseGradeNotes,
   releaseLine,
   type DevelopmentReasons,
   type ProductDevelopment,
 } from "./store-development";
 import { EditorLabel } from "./store-editor-label";
-import { Grade } from "./store-grade";
+import { Grade, gradeStatusLabel } from "./store-grade";
 import { Highlights } from "./store-highlights";
 
 // i18n-ignore: English comparison guides.
@@ -46,13 +55,44 @@ export function chartPeak(items: readonly Charted[]) {
   );
 }
 
-function chartNote(charts: readonly Charted[]) {
+function chartNote(
+  charts: readonly Charted[],
+  locale: string,
+  t: ReturnType<typeof useT>,
+) {
+  const english = locale === "en-US";
+  const formatRange = (start: string, end: string) =>
+    t("gradePreview.periodRange", { start, end });
   const lines = charts.filter(hasLine).length;
   const first = charts.at(0);
-  if (first && charts.length === 1)
-    return lines ? text.one + first.changes.period + "." : text.month;
-  if (lines === charts.length) return text.scale + activityPeriod + text.shared;
-  return text.mixed + (lines > 1 ? text.lines : "");
+  if (first && charts.length === 1) {
+    if (english)
+      return lines ? text.one + first.changes.period + "." : text.month;
+    return lines
+      ? t("guideSections.devChartOneLine", {
+          period: formatDevelopmentPeriod(
+            developmentMonths[first.changes.start] ?? "",
+            locale,
+            formatRange,
+          ),
+        })
+      : t("guideSections.devChartSingleMonth");
+  }
+  if (lines === charts.length) {
+    return english
+      ? text.scale + activityPeriod + text.shared
+      : t("guideSections.devChartAllSameScale", {
+          period: formatDevelopmentPeriod(
+            developmentMonths[0] ?? "",
+            locale,
+            formatRange,
+          ),
+        });
+  }
+  if (english) return text.mixed + (lines > 1 ? text.lines : "");
+  return lines > 1
+    ? t("guideSections.devChartMixedSameScale")
+    : t("guideSections.devChartMixed");
 }
 
 /** `alone` fills the width. Charts side by side keep one time axis instead. */
@@ -60,20 +100,38 @@ export function ChangesLine({
   item,
   peak,
   alone = false,
+  ariaLabel,
 }: {
   item: Charted;
   peak: number;
   alone?: boolean;
+  ariaLabel?: string;
 }) {
+  const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   const { commits, start, period } = item.changes;
   const [only = 0] = commits;
+  const formatRange = (s: string, e: string) =>
+    t("gradePreview.periodRange", { start: s, end: e });
+  const startMonthKey = developmentMonths[start] ?? "";
+  const localizedPeriod = english
+    ? period
+    : formatDevelopmentPeriod(startMonthKey, locale, formatRange);
   if (!hasLine(item))
     return (
       <p className="m-0 flex min-h-12 flex-wrap content-end items-baseline gap-x-1.5 text-sm">
         <span className="text-xl font-medium tabular-nums">
-          {only.toLocaleString("en-US")}
+          {only.toLocaleString(locale)}
         </span>{" "}
-        {only === 1 ? "change" : "changes"} in {period}
+        {english
+          ? `${only === 1 ? "change" : "changes"} in ${period}`
+          : t(
+              only === 1
+                ? "guideSections.changeInPeriodOne"
+                : "guideSections.changeInPeriodOther",
+              { period: localizedPeriod },
+            )}
       </p>
     );
   const skipped = alone ? 0 : start;
@@ -87,11 +145,22 @@ export function ChangesLine({
     ].join(","),
   );
   const started = period.split(" to ")[0] ?? period;
+  const defaultAriaLabel = english
+    ? `Changes to ${item.name}’s public code per month, ${period}: ${changesText(item)}`
+    : `${item.name}: ${t("gradePreview.changes", { period: localizedPeriod })} ${commits
+        .map((count, i) => {
+          const monthKey = developmentMonths[start + i];
+          const label = monthKey
+            ? formatDevelopmentMonth(monthKey, locale, "short")
+            : (item.changes.labels[i] ?? "");
+          return `${label} ${count.toLocaleString(locale)}`;
+        })
+        .join(", ")}`;
   return (
     <div className="min-w-0">
       <div
         role="img"
-        aria-label={`Changes to ${item.name}’s public code per month, ${period}: ${changesText(item)}`}
+        aria-label={ariaLabel ?? defaultAriaLabel}
         className="h-12 border-b border-[var(--b-border-subtle)] text-[var(--b-text-link)]"
       >
         <svg
@@ -125,11 +194,136 @@ export function ChangesLine({
       </div>
       {skipped > 0 && (
         <p className="mt-1.5 mb-0 text-right text-xs text-[var(--b-text-secondary)]">
-          Since {started}
+          {english
+            ? `Since ${started}`
+            : t("guideSections.sinceMonth", {
+                month: formatDevelopmentMonth(startMonthKey, locale, "long"),
+              })}
         </p>
       )}
     </div>
   );
+}
+
+/** A shut-down app keeps its release history, but no letter for it. */
+function Letter({ item }: { item: ProductDevelopment }) {
+  return item.releases?.discontinued ? (
+    <span>{gradeStatusLabel("No longer available")}</span>
+  ) : (
+    <Grade value={item.score} />
+  );
+}
+
+function localizedReleaseLine(
+  item: ProductDevelopment,
+  locale: string,
+  t: ReturnType<typeof useT>,
+  reasons?: DevelopmentReasons,
+) {
+  const { name, releases, score, status } = item;
+  const formatRange = (start: string, end: string) =>
+    t("gradePreview.periodRange", { start, end });
+  const formatBetween = (start: string, end: string) =>
+    t("gradePreview.periodBetween", { start, end });
+  if (currentCommercialRelease(releases)) {
+    if (name === "Apple Notes" || name === "Finder")
+      return t("gradePreview.commercialMacOS", {
+        app: name,
+        date: formatDevelopmentDate("2026-12-21", locale),
+      });
+    if (name === "TinyPNG")
+      return t("gradePreview.commercialTinyPNG", {
+        date: formatDevelopmentDate("2026-12-10", locale),
+      });
+    if (name === "AutoCAD")
+      return t("gradePreview.commercialAutoCAD", {
+        date: formatDevelopmentDate("2026-03-25", locale),
+      });
+    if (name === "Skydive")
+      return t("gradePreview.commercialSkydive", {
+        chatgptDate: formatDevelopmentDate("2026-07-09", locale),
+        skydiveDate: formatDevelopmentDate("2026-12-14", locale, false),
+      });
+    return t("gradePreview.commercialActive");
+  }
+  if (releases?.discontinued && releaseGradeNotes[name] && score !== null) {
+    if (name === "Arc")
+      return t("gradePreview.gradeNoteArc", {
+        period: formatDevelopmentPeriod("2025-12", locale, formatRange),
+        date: formatDevelopmentDate("2026-12-22", locale),
+      });
+    if (name === "SVG-Edit")
+      return t("gradePreview.gradeNoteSvgEdit", {
+        period: formatDevelopmentPeriod("2025-12", locale, formatBetween),
+        date: formatDevelopmentDate("2026-12-07", locale),
+      });
+  }
+  if (releases?.unknown && releases.released && !releases.unversioned) {
+    const { counted, released, unknown } = releases;
+    if (unknown === 1)
+      return t("gradePreview.partialOneUnknown", { released, counted });
+    if (released + unknown === counted)
+      return t("gradePreview.partialOtherUnknown", {
+        released,
+        counted,
+        unknown,
+      });
+    return t("gradePreview.partialManyUnknown", {
+      released,
+      counted,
+      unknown,
+    });
+  }
+  if (score === null && reasons?.has(name)) {
+    return reasons.get(name) ?? releaseLine(item, reasons);
+  }
+  if (score !== null && releases) {
+    const { counted, released, first } = releases;
+    const every = released === counted;
+    if (counted >= 12 || !first) {
+      const base = every
+        ? t("gradePreview.releasesEveryLast", { app: name, counted })
+        : t("gradePreview.releasesOfLast", { app: name, released, counted });
+      if (name === "Photoshop")
+        return (
+          base +
+          " " +
+          t("gradePreview.releasesPhotoshopNote", {
+            date: formatDevelopmentDate("2026-10-05", locale, false),
+          })
+        );
+      return base;
+    }
+    const period = formatDevelopmentPeriod(
+      developmentStartMonth(counted),
+      locale,
+      formatRange,
+    );
+    if (counted < 6)
+      return counted === 1
+        ? t("gradePreview.releasesOfOneFull", { app: name, released, period })
+        : t("gradePreview.releasesOfShortFull", {
+            app: name,
+            released,
+            counted,
+            period,
+          });
+    return every
+      ? t("gradePreview.releasesAllFull", { app: name, counted, period })
+      : t("gradePreview.releasesOfItsFull", {
+          app: name,
+          released,
+          counted,
+          period,
+        });
+  }
+  if (status === "No dated releases")
+    return t("gradePreview.noVersions", { app: name });
+  if (!releases) return t("gradePreview.noReleases", { app: name });
+  if (status !== "New") return t("gradePreview.tooFewMonths", { app: name });
+  return releases.counted
+    ? t("gradePreview.fewUpdates", { app: name })
+    : t("gradePreview.noMonth", { app: name });
 }
 
 function Releases({
@@ -142,6 +336,9 @@ function Releases({
   graded?: boolean;
   reasons?: DevelopmentReasons | undefined;
 }) {
+  const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   return (
     <ul className="mt-3 mb-0 grid list-none gap-1 p-0">
       {items.map((item) => (
@@ -158,7 +355,7 @@ function Releases({
               {" "}
               (
               <a className={link} href={item.releases.secondSource}>
-                second source
+                {english ? "second source" : t("guideSections.secondSource")}
               </a>
               )
             </>
@@ -166,10 +363,13 @@ function Releases({
           {graded && item.score !== null && (
             <>
               {" "}
-              <Grade value={item.score} />
+              <Letter item={item} />
             </>
           )}
-          {": " + releaseLine(item, reasons)}
+          {": " +
+            (english
+              ? releaseLine(item, reasons)
+              : localizedReleaseLine(item, locale, t, reasons))}
         </li>
       ))}
     </ul>
@@ -186,6 +386,9 @@ export function Development({
   reasons?: DevelopmentReasons;
   note?: string | undefined;
 }) {
+  const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   const items = names.map(development).filter((item) => item !== undefined);
   if (!items.length) return null;
   const charts = items.filter(hasChanges);
@@ -211,7 +414,7 @@ export function Development({
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
       <h2 className="m-0 text-2xl font-medium tracking-tight">
-        {developmentTitle}
+        {english ? developmentTitle : t("guideSections.activeDevelopment")}
       </h2>
       {note && (
         <p className={"mt-4 mb-0 max-w-[68ch] leading-relaxed " + muted}>
@@ -234,13 +437,15 @@ export function Development({
                     >
                       <EditorLabel name={item.name} />
                     </a>
-                    <Grade value={item.score} />
+                    <Letter item={item} />
                   </div>
                   <ChangesLine item={item} peak={peak} alone />
                 </li>
               ))}
             </ul>
-            <p className={"mt-3 mb-0 text-sm " + muted}>{chartNote(charts)}</p>
+            <p className={"mt-3 mb-0 text-sm " + muted}>
+              {chartNote(charts, locale, t)}
+            </p>
           </div>
           <div
             className={
@@ -272,7 +477,7 @@ export function Development({
                       >
                         <EditorLabel name={item.name} />
                       </a>
-                      <Grade value={item.score} />
+                      <Letter item={item} />
                     </div>
                     <ChangesLine
                       item={item}
@@ -283,7 +488,7 @@ export function Development({
                 ))}
               </ul>
               <p className={"mt-4 mb-0 text-sm " + muted}>
-                {chartNote(charts)}
+                {chartNote(charts, locale, t)}
               </p>
             </>
           )}
@@ -295,19 +500,21 @@ export function Development({
         </>
       )}
       <details className={"mt-5 max-w-[68ch] text-sm leading-relaxed " + muted}>
-        <summary className="w-fit cursor-pointer">{text.method}</summary>
+        <summary className="w-fit cursor-pointer">
+          {english ? text.method : t("guideSections.howWeGradeDevelopment")}
+        </summary>
         <p className="mt-3 mb-0">
           {developmentRule} {developmentLimits}
         </p>
         {charted.length > 0 && <Releases items={charted} />}
         {charts.length > 0 && (
           <p className="mt-3 mb-0">
-            {text.charts}{" "}
+            {english ? text.charts : t("guideSections.devChartsFootnote")}{" "}
             <a
               className={link}
               href="https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/activity/README.md"
             >
-              {text.source}
+              {english ? text.source : t("guideSections.dataAndMethod")}
             </a>
           </p>
         )}

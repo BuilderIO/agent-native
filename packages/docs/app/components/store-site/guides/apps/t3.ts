@@ -1,11 +1,12 @@
-import { terminalPerformance } from "../conductor-performance";
+import { t3Copies } from "../clips";
+import { conductorPerformance } from "../conductor-performance";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const t3: AppGuide = {
   id: "t3",
-  performance: terminalPerformance.summary,
-  performanceText: terminalPerformance,
+  performance: conductorPerformance.summary,
+  performanceText: conductorPerformance,
   name: "T3 Code",
   path: "/apps/reviews/t3/",
   title: "T3 Code review 2027: Can it replace Conductor?",
@@ -79,12 +80,12 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but you have to ask for it.** Conductor gives each task its own copy automatically.",
+            "**Choose New worktree to give a task its own copy.** Conductor does this automatically.",
           ],
         },
         {
           text: [
-            "**T3 Code starts in the copy you already have**, so two agents could end up changing the same files. Choose New worktree below the message box before you send the second one, or make it the default for the project.",
+            "**Current checkout shares the files you’re already editing.** That’s the default, so two agents can change the same files. Switch the setting below the message box before starting the second task, or set New worktree as the project default.",
           ],
         },
         {
@@ -104,6 +105,7 @@ export const t3: AppGuide = {
           ],
         },
       ],
+      clip: t3Copies,
       credit: [
         "Sources: ",
         {
@@ -130,7 +132,19 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. In a Git project, choose several models with Shift-click in a new thread’s model picker.** Each one works on the same prompt in its own thread and its own copy of the project, and you compare the results yourself.",
+            "**Each model gets the same prompt and a separate copy of the project.** In a Git project, start a thread and Shift-click several models in the picker. Their answers arrive in separate threads for you to compare.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "T3 Code",
+              detail: "Multi-model picker",
+              src: "/store-preview/guides/t3-review/t3-several-models.webp?v=49d7eeba27",
+              alt: "T3 Code in a clean Fieldnotes Git repository with the model picker open showing both Flint 1.1 Free and Muse Ember 1.1 Free checkmarked, both listed in the empty composer, and New worktree from main automatically selected, with no prompt sent",
+              width: 740,
+              height: 475,
+            },
           ],
         },
       ],
@@ -302,13 +316,13 @@ export const t3: AppGuide = {
         {
           app: "Unfinished Conductor chats",
           cells: [
-            { status: "unknown", text: "Not checked" },
-            "We couldn’t confirm whether T3 Code can find a conversation you started in Conductor.",
+            { status: "partial", text: "Partly" },
+            "We imported one unfinished Codex chat. After we quit Conductor, we could continue it in T3 Code. The prompt, reply, model, folder and branch carried over. The running command, interrupted status and High effort setting didn’t. T3 Code showed Conductor’s hidden instructions as our own messages and used them for the chat title.",
           ],
         },
       ],
     },
-    body: "**Finish important conversations in Conductor before you switch.** If you import a Claude Code or Codex chat from your computer, send the agent any attachments again.",
+    body: "**Quit Conductor before you continue an imported Codex chat.** While Conductor was open, Codex wouldn’t accept our next message. If you import a Claude Code or Codex chat from your computer, send the agent any attachments again.",
     evidence: {
       label: "What T3 Code can import",
       href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/welcome-page.md",
@@ -323,7 +337,7 @@ export const t3: AppGuide = {
       "Conductor gets half credit for cloud jobs, which require at least a Pro plan.",
     ],
     [
-      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them.\n\nFor this review we opened T3 Code only for the picture of its message box. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe didn’t use a Conductor account.",
+      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. What we say about both apps comes from their makers’ documentation and from people who use them.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. A separate scripted test of how it recovers from a failed edit is on our method page and doesn’t count here.\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",

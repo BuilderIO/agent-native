@@ -97,8 +97,8 @@
       "t": "Etapa de redimensionamento do ComfyUI ao lado da foto menor da borboleta"
     },
     "rev:comfyui:perf": {
-      "h": "b6f219792521",
-      "t": "**Reserve pelo menos um minuto por imagem em qualquer um dos apps em um Mac com 16 GB.** O InvokeAI é um pouco mais rápido na primeira imagem depois da abertura, enquanto editar uma imagem existente leva cerca do mesmo tempo nos dois."
+      "h": "ed718ef2f046",
+      "t": "O Midjourney terminou as três tarefas de imagem muito antes do ComfyUI em um Mac de 16 GB."
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -109,12 +109,12 @@
       "t": "Consultamos a documentação dos dois aplicativos e lemos relatos de pessoas que os usaram. Get instala uma cópia modificada do ComfyUI 0.49.0, que não testamos."
     },
     "rev:comfyui:method[2][0]": {
-      "h": "3e69455ed116",
-      "t": "Não compramos um plano do Midjourney nem testamos o quanto cada aplicativo segue um comando ou uma imagem de referência."
+      "h": "95f82dfacd40",
+      "t": "Usamos um plano Basic do Midjourney apenas no teste de velocidade. Não testamos o quanto cada aplicativo segue um comando ou uma imagem de referência."
     },
     "rev:comfyui:cred[0].text": {
-      "h": "e4b2c0b53a94",
-      "t": "Imagens do ComfyUI: nenhum modelo de IA usado."
+      "h": "227230db2e38",
+      "t": "Imagens do ComfyUI: as etapas da borboleta redimensionam uma foto real sem nenhum modelo de IA, e o ônibus no deserto foi repintado localmente com inpainting SD 1.5 no ComfyUI."
     },
     "rev:comfyui:cred[1].text": {
       "h": "40214e142360",
@@ -141,8 +141,8 @@
       "t": "Você pode editar no ComfyUI imagens prontas baixadas do Midjourney, mas precisará montar as etapas por conta própria e fornecer os modelos de IA usados nelas."
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "ef3fd52a1e33",
-      "t": "Não testamos essas opções de arquivo na versão oferecida aqui nem compramos um plano do Midjourney."
+      "h": "779ceabd7811",
+      "t": "Não testamos essas opções de arquivo na versão oferecida aqui nem no Midjourney."
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "Você pode começar uma nova edição a partir de uma imagem baixada do Midjourney, mas ela **não inclui um workflow do ComfyUI para reabrir**."
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documentado, não testado"
+      "h": "3920b9304ed7",
+      "t": "Documentado pelo ComfyUI"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
       "h": "68c678714451",
@@ -177,8 +177,8 @@
       "t": "Você pode executar o exemplo sem um modelo. Forneça arquivos de modelo para gerar uma imagem a partir de palavras."
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "25a763e93fc6",
-      "t": "Como você altera um fluxo de trabalho?"
+      "h": "7e5a60af8668",
+      "t": "Você consegue mudar uma etapa sem reconstruir o fluxo de trabalho?"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
       "h": "66d22fe78835",
@@ -201,20 +201,20 @@
       "t": "**Sim, arrastar um PNG do ComfyUI para a tela restaura o fluxo de trabalho**, desde que os metadados ainda estejam no arquivo. Um usuário relatou que carregou um layout completo simplesmente arrastando uma captura de tela da documentação para o editor. Nós soltamos um PNG salvo em uma tela em branco e as seis caixas voltaram com suas configurações, com as caixas de resultado vazias até o Run."
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "e421f94f429c",
-      "t": "Você pode editar uma pasta de fotos de uma só vez?"
+      "h": "f3d97cefe0d2",
+      "t": "Você consegue aplicar a mesma edição a uma pasta de fotos?"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "ec501d1e85c1",
-      "t": "**Exporte o fluxo de trabalho como JSON e automatize-o pela API do ComfyUI.** Os termos do Midjourney não permitem entradas automatizadas, então o ComfyUI é mais adequado quando dezenas de fotos precisam do mesmo enquadramento ou redimensionamento."
+      "h": "104e53dfc943",
+      "t": "**Edições em lote exigem um pouco de programação.** Exporte o fluxo de trabalho como JSON e depois use a API do ComfyUI para rodá-lo em cada foto. Os termos do Midjourney excluem entrada automatizada."
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
       "t": "Você pode alterar apenas uma parte da imagem?"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "0b96015f95e7",
-      "t": "**Sim, combinando uma máscara ou imagem de referência com o modelo certo.** Uma máscara informa ao ComfyUI onde está um casaco, enquanto outra etapa aplica uma nova cor, e os modelos de controle podem seguir um contorno, uma pose ou uma máscara 3D."
+      "h": "bb38ba640344",
+      "t": "**Pinte uma máscara sobre a parte que você quer substituir.** Na foto abaixo, mascaramos o ônibus enferrujado. O ComfyUI o repintou de vermelho enferrujado e deixou o céu, a montanha e o deserto inalterados."
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
@@ -305,20 +305,20 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "76e28c65c12a",
-      "t": "**Reserve pelo menos um minuto por imagem em qualquer um dos aplicativos, em um Mac como o nosso.** O InvokeAI gerou a primeira imagem cerca de 13 segundos antes do ComfyUI, mas editar uma imagem existente levou praticamente o mesmo tempo nos dois.\n\nCronometramos a geração e a edição de imagens, não a rapidez de resposta dos controles. A comparação não inclui o Midjourney nem a cópia modificada do ComfyUI instalada pelo botão Get."
+      "h": "ed718ef2f046",
+      "t": "O Midjourney terminou as três tarefas de imagem muito antes do ComfyUI em um Mac de 16 GB."
     },
     "orig:midjourney:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "Tempos medianos para três tarefas, três rodadas cada · 25 de dezembro de 2026"
+      "h": "c7bbff7041ca",
+      "t": "Tempos medianos para três tarefas, três rodadas cada · 27 de dezembro de 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "fe56da5b6f44",
-      "t": "Cronometramos o InvokeAI 7.0.1 e o ComfyUI em Dec 25, 2026, no mesmo Mac mini (M4, 10 cores, 16 GB de memória, macOS 26.6.2). Cronometramos o ComfyUI usando o código público original de seus criadores, de Dec 16, 2026, que se identifica como versão 0.49.0, e não a cópia modificada instalada pelo nosso botão Get. Os dois usaram o mesmo arquivo de modelo (Juggernaut XL v9), o mesmo prompt, o tamanho 1024 x 1024 e 20 etapas para cada imagem nova. Para alterar uma imagem, foram usadas 12 etapas em ambos. Enviamos as solicitações diretamente a cada aplicativo. O InvokeAI levou 95 segundos para a primeira imagem e cerca de 6½ minutos para mais quatro, enquanto o ComfyUI levou 6¾ minutos. Alterar uma imagem levou cerca de um minuto em cada um. Cada aplicativo executou cada tarefa três vezes, alternadamente, e usamos o tempo intermediário. Nenhuma tarefa variou mais de 2% entre as rodadas. Cada aplicativo recebe um décimo de segundo por tarefa, sem desconto."
+      "h": "6d9cf454bac7",
+      "t": "Em 27 de dezembro de 2026, cronometramos o site do Midjourney no plano mensal Basic (V7, modo Fast, quadrado, Standard, personalização desligada) e o ComfyUI 0.50.0 com SDXL Base 1.0 em um Mac M4 com 16 GB de memória. O ComfyUI trabalhou nesse Mac, enquanto o Midjourney rodou nos próprios servidores, pela nossa conexão de internet. Cada tarefa foi um único pedido que gerava quatro imagens, e a executamos três vezes. Cronometramos do envio do pedido até as quatro imagens prontas aparecerem e a marca de progresso sumir, incluindo qualquer espera na fila. As imagens do ComfyUI tinham 1024 × 1024. Escrever os comandos, escolher Remix, pintar a máscara e carregar as etapas aconteceu antes de o relógio começar. Os dois apps alteram parte de uma imagem de formas diferentes. O Midjourney refez a imagem a partir de um novo comando com Remix Strong, enquanto o ComfyUI repintou uma área que tínhamos coberto. O relógio do Midjourney começou no primeiro sinal na tela de que ele tinha recebido o pedido, e o do ComfyUI quando clicamos em Run. Em uma edição no Midjourney, a última imagem apareceu na faixa lateral antes de conseguirmos ver as quatro em tamanho real, e usamos esse momento anterior."
     },
     "orig:midjourney:perf.limits": {
-      "h": "a6b22cd56b5d",
-      "t": "O tempo da primeira imagem vai do envio da solicitação até a imagem final ser salva no disco, incluindo o carregamento do modelo. O tempo para abrir o app não foi cronometrado. Quatro imagens a mais significa criar quatro imagens novas em sequência, até o último arquivo estar pronto. Alterar uma imagem significa criar uma nova versão de uma imagem escolhida, até o arquivo estar pronto. Para alterar uma imagem, os dois apps usaram a mesma imagem de entrada. As imagens dos dois apps não são idênticas, embora as configurações sejam. Não avaliamos a qualidade visual. O InvokeAI sempre mostra pequenas prévias durante o trabalho, então ativamos o mesmo tipo de prévia no ComfyUI. Antes de cada execução, lemos o arquivo completo do modelo uma vez, para que nenhum app fosse beneficiado por ele já ter sido usado pelo outro. Cada imagem recebeu uma nova seed, para que nenhum app pudesse reutilizar uma imagem anterior. O prompt foi o mesmo, e mantivemos ativada a opção padrão de cada app para reutilizar etapas anteriores. O log do ComfyUI mostra que ele reutilizou o prompt que já havia lido. Os registros do InvokeAI não informam se ele fez isso. A janela do InvokeAI ficou aberta durante o teste, enquanto o ComfyUI foi executado sem janela. Não medimos o impacto disso. Todo o resto permaneceu nas configurações padrão de cada app. O InvokeAI foi executado no modo para um único usuário, sem conta."
+      "h": "1a12ba2c6f6d",
+      "t": "Isto mede tempo, não a qualidade das imagens nem a resposta dos controles. Outros computadores darão outros tempos no ComfyUI."
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -340,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/comfyui:Midjourney:Performance.s": {
-      "h": "db9b34e49aca",
-      "t": "O Midjourney cria imagens nos próprios servidores, enquanto o ComfyUI normalmente usa o seu computador. Por isso, uma cronometragem compararia principalmente as máquinas."
-    },
-    "gr:reviews/comfyui:Midjourney:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
-    },
     "rev:comfyui:story:boxes.b[2].t[1]": {
       "h": "d54081f1225f",
       "t": "App Mode"
@@ -365,20 +357,16 @@
       "t": "O PNG salvo guarda apenas o gráfico do fluxo de trabalho, não a foto de origem, os modelos ou os complementos para os quais ele aponta. Remova os metadados das cópias compartilhadas se você quer manter seus prompts e configurações privados."
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "6960686d4291",
-      "t": "Um corte quadrado que serve para sapatos pode cortar as alças de uma bolsa. Em um Mac de 16 GB, gerar quatro imagens em sequência pode levar mais de seis minutos."
-    },
-    "rev:comfyui:story:one-area.b[1].t[0]": {
-      "h": "77485442d6f3",
-      "t": "Os usuários também carregam arquivos de estilo chamados LoRAs para manter uma aparência consistente em uma história em quadrinhos ou restaurar fotos antigas em película antes de finalizá-las no Photoshop ou no Lightroom. Não testamos pessoalmente o retoque de áreas nem o controle por referência."
+      "h": "5c7d183062a4",
+      "t": "Redimensionar um catálogo de fotos de produtos é direto. Recortar exige mais cuidado. O mesmo corte quadrado que enquadra um par de tênis pode cortar as alças de uma bolsa."
     },
     "rev:comfyui:story:hardware.heading": {
       "h": "404f2dcdad1a",
       "t": "De que hardware você precisa para imagens ou vídeos?"
     },
     "rev:comfyui:story:hardware.b[0].t[0]": {
-      "h": "df22a73def54",
-      "t": "**Conte com um minuto ou mais por imagem em um Mac com 16 GB e muito mais tempo para vídeos.** O ComfyUI Desktop precisa de um chip da Apple e pelo menos 8 GB de memória, com 16 GB recomendados. Modelos maiores precisam de mais."
+      "h": "c24f4e9bb00c",
+      "t": "**Gerar quatro imagens seguidas pode levar mais de seis minutos em um Mac com 16 GB.** O ComfyUI Desktop precisa de Apple silicon e pelo menos 8 GB de memória, com 16 GB recomendados, e modelos maiores precisam de mais."
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
       "h": "e6dc783d4f7c",
@@ -515,6 +503,54 @@
     "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
       "h": "99d424e17670",
       "t": "Você também pode exportar um fluxo de trabalho como JSON para compartilhar ou acompanhar alterações."
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].alt": {
+      "h": "17276ae61d61",
+      "t": "Foto original no deserto de um ônibus enferrujado em frente a uma montanha sob um céu limpo, antes da edição"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].alt": {
+      "h": "e1aaf859110d",
+      "t": "A mesma foto do deserto depois que o inpainting do ComfyUI repintou apenas o ônibus mascarado como um ônibus íntegro vermelho-ferrugem, com o céu, a montanha e o deserto inalterados"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[2].img[0].alt": {
+      "h": "15e1cf823d6e",
+      "t": "Canvas ao vivo do ComfyUI mostrando as oito caixas ligadas do workflow de inpainting mascarado do ônibus, do carregamento da foto e do checkpoint pelo sampler até a prévia do resultado salvo"
+    },
+    "rev:comfyui:story:one-area.b[3].t[0]": {
+      "h": "6b67c10d7bb6",
+      "t": "O fluxo de trabalho acima usa o preenchimento SD 1.5 no seu próprio computador. Para mais controle sobre a forma de uma substituição, um modelo de controle pode seguir um contorno ou uma pose. Ainda não tentamos essa etapa extra."
+    },
+    "rev:comfyui:story:recipe-in-picture.clip.alt": {
+      "h": "6e692895487e",
+      "t": "A tela em branco do ComfyUI onde soltar um PNG de fluxo de trabalho salvo restaura quatro nós conectados (Load Image, Upscale Image, Sharpen Image e Preview Image) com suas configurações e uma prévia vazia, e depois limpar o fluxo de trabalho volta à tela em branco"
+    },
+    "rev:comfyui:story:boxes.clip.alt": {
+      "h": "aa85733958a4",
+      "t": "O ComfyUI 0.50.0 frontend 1.62.4 em CPU loopback com um fluxo de trabalho de imagem de jardim sintético onde arrastar a caixa central Upscale Image de 512 para 1024 e arrastá-la para a direita e de volta mantém os links conectados, e digitar 512 de volta restaura o fluxo inicial"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "Quatro fotos de produtos sintéticas (caneca azul, luminária âmbar, tigela sálvia e vaso de argila) em 1200x900 antes do redimensionamento em uma folha de contato 2x2"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "Originais 1200x900"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "As mesmas quatro fotos de produtos sintéticas em 600x450 após executar o fluxo de trabalho de redimensionamento em lote da API local do ComfyUI com nós LoadImage, ImageScale e SaveImage sem download de modelo, em uma folha de contato 2x2"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API 600x450"
     }
   }
 }

@@ -97,12 +97,12 @@
       "t": "Le trieur de DeckCraft réordonne des diapositives de ferry inventées dans un nouvel ordre."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "Nos remarques sur la fenêtre du présentateur, l’impression des documents, les options PDF et le remplacement des polices concernent l’application Mac. Les avertissements liés au collage et les menus disponibles uniquement en anglais concernent DeckCraft 0.20."
+      "h": "88f44dd02390",
+      "t": "Nos notes sur la fenêtre du présentateur, l'impression des documents, les options PDF et le remplacement des polices concernent l'application Mac. Nous avons essayé chaque action de collage une fois dans DeckCraft 0.20.0 sur le web, en utilisant une page web pour remplir le presse-papiers dans Chromium headless sur un Mac. Nous n'avons pas testé le collage dans l'application Mac. Les menus en anglais uniquement concernent DeckCraft 0.20."
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",
@@ -177,8 +177,8 @@
       "t": "Puis-je compter sur DeckCraft pour une présentation en direct ?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**Les effets peuvent sembler différents dans DeckCraft, et les notes de l’orateur peuvent atteindre l’écran du public.** Les deux applications placent les effets entre diapositives sur l’onglet Transitions, mais certains effets semblent différents dans DeckCraft.\n\nDeckCraft ouvre les notes de l’orateur dans une fenêtre séparée. Gardez-la sur votre propre écran, car un présentateur a vu les notes aussi sur l’écran du public.\n\nDeckCraft indique 64 effets d’animation et ne prend pas en charge la vidéo WMV. Des utilisateurs ont signalé un plantage sur un MacBook Pro avec Touch Bar et une vidéo qui ne démarrait pas sous Linux."
+      "h": "e28bdbc07153",
+      "t": "**Un présentateur a vu ses notes apparaître sur l’affichage du public.** DeckCraft ouvre les notes dans une fenêtre distincte, donc leur placement compte quand vous partagez un écran.\n\nVous trouverez les transitions de diapositives sur le même onglet que dans PowerPoint, mais certaines paraissent différentes dans DeckCraft.\n\nDeckCraft liste 64 effets d’animation et ne prend pas en charge la vidéo WMV. Des utilisateurs ont signalé un plantage sur un MacBook Pro avec Touch Bar et une vidéo qui ne démarrait pas sous Linux."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,12 +233,12 @@
       "t": "Vidéos et mode Présentateur"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "Mes diapositives PowerPoint auront-elles le même aspect dans DeckCraft ?"
+      "h": "7c18f7133c10",
+      "t": "Mes titres PowerPoint tiendront-ils toujours ?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**Une police différente peut faire passer un titre sur deux lignes.** Le trieur de diapositives vous aide à repérer les titres trop longs, mais zoomez pour vérifier les petites légendes.\n\nDeckCraft prévient que les lettres arabes ou hébraïques peuvent s’afficher sous forme de carrés. Sur Mac, l’application de bureau séparée utilise les polices installées, même si un utilisateur a rencontré des difficultés avec une police arabe."
+      "h": "c0db9cc621f6",
+      "t": "**Une autre police peut faire passer un titre sur une deuxième ligne.** Le trieur de diapositives vous aide à repérer les titres trop serrés, mais zoomez pour vérifier les petites étiquettes.\n\nLe mod optionnel Flag overflow trouve le texte qui dépasse de sa zone. Cliquez sur un résultat pour accéder à la diapositive et sélectionner la zone.\n\nDeckCraft avertit que les lettres arabes ou hébraïques peuvent s'afficher sous forme de carrés. Sur Mac, l'application de bureau distincte utilise les polices installées, même si un utilisateur a quand même eu des difficultés avec une police arabe."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -269,12 +269,12 @@
       "t": "Polices Web et prise en charge des langues dans DeckCraft"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "Puis-je réutiliser des diapositives, des images et du texte dans DeckCraft ?"
+      "h": "37bd714e1f36",
+      "t": "Quelle part d’une présentation existante puis-je réutiliser ?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**Vous ne pouvez pas copier des diapositives ou des formes entre deux fenêtres DeckCraft.** Si une image collée n’apparaît pas, utilisez le bouton Picture. Des utilisateurs ont signalé ce problème sur plusieurs systèmes.\n\nPour du texte provenant d’une autre application, essayez le raccourci clavier. Selon des utilisateurs, le bouton Paste et l’option Paste du menu contextuel peuvent effacer le texte sélectionné sans insérer le texte de remplacement.\n\nAppuyez sur Annuler si cela se produit. Nous n’avons pas essayé de coller du contenu depuis d’autres applications."
+      "h": "cf8d2ccb9235",
+      "t": "**Utilisez Command-V pour le texte brut dans l'éditeur web.** Le bouton Coller du ruban et le Coller du clic droit ont tous deux effacé le titre sélectionné sans rien insérer. Annuler l'a rétabli.\n\nCommand-V a conservé les mots d'une page web, mais a supprimé le gras, l'italique, un lien et les puces. Sans sélection, le texte est arrivé dans une nouvelle zone par-dessus le titre.\n\nUn PNG collé n'est jamais apparu : utilisez donc le bouton Image pour les images. Vous ne pouvez pas copier de diapositives ni de formes entre deux fenêtres DeckCraft."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -495,6 +495,26 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "Diapositive 7 de la présentation NASA dans l’éditeur web de DeckCraft, avec le titre et les puces recomposés et toujours lisibles"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "La présentation intégrée Northern Lights de DeckCraft dans le trieur de diapositives. Flag overflow liste une zone de texte trop haute, sur la diapositive 1. Un clic dessus ouvre la diapositive avec ce sous-titre sélectionné, sa deuxième ligne sous la zone. Les diapositives réapparaissent ensuite."
+    },
+    "rev:deckcraft:perf": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint enregistre une présentation de 465 diapositives en PDF en quelques secondes, alors que l’édition web de DeckCraft met presque quatre minutes.** DeckCraft duplique toutes les diapositives en environ un cinquième du temps nécessaire à PowerPoint. PowerPoint ouvre la présentation environ une seconde plus tôt."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "L’éditeur web DeckCraft affiche la diapositive de titre Northern Lights sur une ligne où agrandir le titre pousse le titre sur deux lignes dans la diapositive comme dans la miniature, puis annuler restaure le titre sur une ligne"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "L’éditeur web DeckCraft sur le deck Northern Lights où l’onglet Transitions applique une transition Push à la diapositive 1 et change Duration de 0.7s à 1s, puis annuler et ouvrir l’onglet Home restaure la vue de départ"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "L’éditeur web DeckCraft avec le titre Northern Lights sélectionné sur la diapositive 1 où Command-V colle le texte brut Aurora Season Guide dans le style correspondant, puis annuler restaure Northern Lights"
     }
   }
 }

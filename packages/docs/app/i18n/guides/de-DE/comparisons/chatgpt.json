@@ -413,8 +413,8 @@
       "t": "Einmal pro Projekt hochladen"
     },
     "alt:chatgpt:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "Nicht bestätigt"
+      "h": "127a99958175",
+      "t": "Kein ChatGPT-Import aufgeführt"
     },
     "alt:chatgpt:compat.table.row[1].c[2]": {
       "h": "3b0760c18a07",
@@ -696,25 +696,17 @@
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
-    "gr:alternatives/chatgpt:Gemini:Compatibility.s": {
-      "h": "a25e00e4b2bb",
-      "t": "Wir haben nicht geprüft, ob frühere Chats übernommen werden. Für Gemini benötigen Sie ein Google-Konto."
-    },
-    "gr:alternatives/chatgpt:Gemini:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "orig:chatgpt:perf.summary": {
-      "h": "8e3ccacf37b7",
-      "t": "Die Geschwindigkeit misst, wie schnell du die App nutzen kannst. Sie misst nicht, wie schnell KI-Antworten eintreffen. Wir haben gemessen, wie lange es dauert, die App zum Tippen zu öffnen, einen langen gespeicherten Chat zu öffnen und zu einem anderen langen Chat zu wechseln. Wir haben dieselben synthetischen Konversationen auf einem Mac verwendet und die mittlere Zeit von drei Durchgängen genommen. Open WebUIs lokaler Server lief bereits, als wir Chrome gestartet haben. Mit Serverstart lag seine mediane Startzeit bei 5,51 Sekunden."
+      "h": "e98acd868e2d",
+      "t": "Wie schnell können Sie mit dem Tippen beginnen oder zwischen langen Unterhaltungen wechseln? Das deckt die Geschwindigkeitsnote ab. Sie sagt nichts darüber aus, wie lange die KI zum Antworten braucht. Der lokale Server von Open WebUI lief bereits, als wir Chrome starteten. Ihn von Grund auf zu starten, brachte die typische Wartezeit auf etwa fünfeinhalb Sekunden."
     },
     "orig:chatgpt:perf.scope": {
       "h": "d63962c323e7",
       "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "orig:chatgpt:perf.method": {
-      "h": "9b612fa1c468",
-      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abwechselnd verwendet, beginnend mit Open WebUI. Wir haben vom Start bis zur Eingabe eines Zeichens im Composer gemessen. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, als seine letzte Zeile erschien."
+      "h": "64d74b50cdbf",
+      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abwechselnd getestet, beginnend mit Open WebUI. Wir haben die Zeit vom Start gemessen, bis der Composer ein Zeichen akzeptierte. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, als die letzte Zeile erschien. Wir haben dieselben synthetischen Unterhaltungen auf einem Mac verwendet und die mittlere Zeit aus drei Läufen genommen."
     },
     "orig:chatgpt:perf.limits": {
       "h": "c39a3f81cd87",
@@ -725,20 +717,20 @@
       "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:chatgpt:trial.summary": {
-      "h": "8e3ccacf37b7",
-      "t": "Die Geschwindigkeit misst, wie schnell du die App nutzen kannst. Sie misst nicht, wie schnell KI-Antworten eintreffen. Wir haben gemessen, wie lange es dauert, die App zum Tippen zu öffnen, einen langen gespeicherten Chat zu öffnen und zu einem anderen langen Chat zu wechseln. Wir haben dieselben synthetischen Konversationen auf einem Mac verwendet und die mittlere Zeit von drei Durchgängen genommen. Open WebUIs lokaler Server lief bereits, als wir Chrome gestartet haben. Mit Serverstart lag seine mediane Startzeit bei 5,51 Sekunden."
+      "h": "e98acd868e2d",
+      "t": "Wie schnell können Sie mit dem Tippen beginnen oder zwischen langen Unterhaltungen wechseln? Das deckt die Geschwindigkeitsnote ab. Sie sagt nichts darüber aus, wie lange die KI zum Antworten braucht. Der lokale Server von Open WebUI lief bereits, als wir Chrome starteten. Ihn von Grund auf zu starten, brachte die typische Wartezeit auf etwa fünfeinhalb Sekunden."
     },
     "cmp:chatgpt:trial.method": {
-      "h": "916608bc862d",
-      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir uns zwischen Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abgewechselt, beginnend mit Open WebUI. Wir haben die Zeit vom Start bis zur Eingabe eines Zeichens im Eingabefeld gemessen. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, sobald die letzte Zeile erschien. Der separate Start von Open WebUI mit gestopptem Server dauerte 5,4 bis 6,6 Sekunden. Er zählt nicht für die Note. Dieser Test mit gespeicherten Chats schloss ChatGPT und Gemini aus."
+      "h": "ae19b67cb4e7",
+      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abwechselnd getestet, beginnend mit Open WebUI. Wir haben die Zeit vom Start gemessen, bis der Composer ein Zeichen akzeptierte. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, als die letzte Zeile erschien. Wir haben dieselben synthetischen Unterhaltungen auf einem Mac verwendet und die mittlere Zeit aus drei Läufen genommen. Der separate Start von Open WebUI mit gestopptem Server dauerte 5,4 bis 6,6 Sekunden. Er zählt nicht zur Note. Dieser Test mit gespeicherten Chats schloss ChatGPT und Gemini aus."
     },
     "cmp:chatgpt:trial.gn[Open WebUI]": {
       "h": "63589b14e41c",
       "t": "Der lokale Server lief bereits. Diese Zeiten messen die Oberfläche, nicht KI-Antworten."
     },
     "cmp:chatgpt:trial.gn[Jan]": {
-      "h": "825570c0d09d",
-      "t": "Wir haben gemessen, wie lange die Desktop-App zum Starten und zum Öffnen gespeicherter Chats braucht. KI-Antworten haben wir nicht gemessen."
+      "h": "46a8bc8c0c5c",
+      "t": "Die Note von Jan deckt den Start und das Öffnen gespeicherter Chats ab. Sie schließt die Wartezeit auf eine KI-Antwort aus."
     },
     "orig:chatgpt:perf.evidence": {
       "h": "807d499e54d6",
@@ -749,8 +741,8 @@
       "t": "Drei Runden pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:chatgpt:add[0].summary": {
-      "h": "1b3248f82b13",
-      "t": "Wir haben das Öffnen des Nachrichtenfelds, das Einfügen eines langen Berichts und das Ersetzen des Entwurfs auf der abgemeldeten ChatGPT-Website und in Open WebUI auf demselben Mac gemessen. Wir haben keine Zeit für KI-Antworten gemessen. Die Öffnungszeiten variierten zwischen den Runden um etwa ein Drittel."
+      "h": "e1e28917b46f",
+      "t": "Die abgemeldete ChatGPT-Website war eher zum Tippen bereit, obwohl die Öffnungszeiten um etwa ein Drittel variierten. Open WebUI auf demselben Mac fügte einen Bericht mit 10,000 Zeilen mehr als fünfmal so schnell ein und ersetzte ihn mehr als dreimal so schnell. Diese Ergebnisse betreffen nur das Entwerfen. Keine der beiden Apps sandte den Bericht an eine KI."
     },
     "cmp:chatgpt:add[0].method": {
       "h": "9596b372f5f9",
@@ -761,28 +753,32 @@
       "t": "Diese Note umfasst das Bearbeiten eines Entwurfs im Vergleich zu Open WebUI. Der Test mit gespeicherten Chats mit Jan nutzte einen anderen Mac und andere Aufgaben."
     },
     "cmp:chatgpt:add[0].gn[Open WebUI]": {
-      "h": "e3790be7770a",
-      "t": "Die Note von Open WebUI in der Haupttabelle stammt aus dem Test mit gespeicherten Chats mit Jan."
+      "h": "5ec5824b87f1",
+      "t": "Diese Note bezieht sich auf das Bearbeiten eines Entwurfs im Vergleich mit ChatGPT. Der Test mit gespeicherten Chats gegen Jan nutzte einen anderen Mac und andere Aufgaben."
     },
     "cmp:chatgpt:add[1].scope": {
       "h": "5c96f4389fa9",
       "t": "Entwürfe bearbeiten · Sieben Runden auf einem Mac · 27. Dezember 2026"
     },
     "cmp:chatgpt:add[1].summary": {
-      "h": "b48a5e27194b",
-      "t": "Gemini öffnete sich etwas früher und leerte den Entwurf schneller. Open WebUI ersetzte ihn in 0,46 Sekunden gegenüber 7,05 Sekunden in Gemini. Wir haben die Editoren gestoppt, nicht KI-Antworten."
+      "h": "88c032a21105",
+      "t": "Gemini öffnete sich etwas eher und leerte den Entwurf schneller. Das Ersetzen des Entwurfs war eine andere Geschichte. Open WebUI wurde gewöhnlich in unter einer halben Sekunde fertig, während Gemini in sechs der sieben Versuche etwa sieben Sekunden brauchte. Dies sind Bearbeitungszeiten, keine KI-Antwortzeiten."
     },
     "cmp:chatgpt:add[1].method": {
       "h": "c048eb1b1221",
       "t": "Wir haben Gemini ohne Anmeldung über das Internet und Open WebUI 0.14.3 auf demselben M4 Mac verwendet, mit bereits laufendem Server. Wir haben Chrome 159 verwendet. Abgemeldetes Gemini hat Entwürfe bei 32.000 Zeichen abgeschnitten, daher haben wir in beiden Apps dasselbe Protokoll mit 28.900 Zeichen verwendet. Wir haben nichts gesendet. Das Einfügen dauerte in beiden Apps nach der mittleren Zeit weniger als eine Sekunde, daher haben wir es durch das Leeren des Entwurfs ersetzt. Geminis Einfügezeiten schwankten zwischen 0,30 und 1,41 Sekunden. Weil die Zeiten schwankten, haben wir vor Runde vier beschlossen, sieben Runden zu fahren, und haben alle behalten. Geminis Öffnungszeiten schwankten um 59,7 %, das Ersetzen um 105,7 % und das Leeren um 23,6 %. Ein Ersetzen dauerte 0,35 Sekunden und die anderen sechs dauerten 6,9 bis 7,8 Sekunden. Google zeigte drei Layouts. Wir wissen nicht, warum sich die Zeiten unterschieden."
     },
     "cmp:chatgpt:add[1].gn[Gemini]": {
-      "h": "58675313b28d",
-      "t": "Wir haben die abgemeldete Website gegen Open WebUI getestet, das auf demselben Mac lief. Das misst das Bearbeiten eines Entwurfs, nicht, wie schnell Antworten eintreffen."
+      "h": "a9b7321cf16e",
+      "t": "Diese Note betrifft das Bearbeiten von Entwürfen auf der abgemeldeten Gemini-Website im Vergleich zu Open WebUI auf demselben Mac. Sie sagt nichts darüber aus, wie schnell Antworten eintreffen."
     },
     "cmp:chatgpt:add[1].gn[Open WebUI]": {
-      "h": "f8d7268e8d24",
-      "t": "Die Haupttabelle verwendet Open WebUIs separaten Test gegen Jan."
+      "h": "3f5382cf6fac",
+      "t": "Die Haupttabelle verwendet den separaten Test von Open WebUI gegen ChatGPT."
+    },
+    "cmp:chatgpt:speed[Open WebUI]": {
+      "h": "5ec5824b87f1",
+      "t": "Diese Note bezieht sich auf das Bearbeiten eines Entwurfs im Vergleich mit ChatGPT. Der Test mit gespeicherten Chats gegen Jan nutzte einen anderen Mac und andere Aufgaben."
     }
   }
 }

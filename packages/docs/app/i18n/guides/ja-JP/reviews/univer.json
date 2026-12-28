@@ -93,8 +93,8 @@
       "t": "XLOOKUPとFILTERは動作し、数量を変更すると合計が更新されました。見積もりでは30%の手付金が示され、売上例では全体で22,574、南地域で9,698となっています。"
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excelは自身のファイル形式の基準となるため、個別のテストは行いませんでした。「総合」では満点として扱います。"
+      "h": "00cc0b0646ca",
+      "t": "Excelは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",
@@ -145,12 +145,12 @@
       "t": "Univer では、**Excel のインポートとエクスポートを商用機能として提供**しており、料金は月額 $99 からです。有料版は試していません。"
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "確認せずにセルを貼り付ける"
+      "h": "688a964d1bf3",
+      "t": "別々のセルに貼り付けられた"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "この方法でリストを移行することは試していません。"
+      "h": "e5652ab291dc",
+      "t": "架空の小さなリストを貼り付けると、値はそれぞれ別のセルに入りました。"
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -161,8 +161,8 @@
       "t": "開発者が設定を追加するまで、Univer Sheets は何も保存しません。お客様が使い始める前に、**変更をどこに保存するか**を決めましょう。"
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "見積もりツールを作れますか？"
+      "h": "b91e1d95022a",
+      "t": "顧客は私のウェブサイトで注文の料金を計算できますか？"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "。"
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Univer は売上レポートに役立ちますか？"
+      "h": "ab324347d7dd",
+      "t": "ある地域の売上を構成する注文はどれか確認できますか？"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -555,6 +555,26 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "Univer Sheetsの機能評価はDからCに上がりました。提供元が有料の商用版で販売している機能にも、今回は0.5点を付けるようにしたためです。無料版に変更はありません。"
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "架空の倉庫備品表と Quick pivot パネルが開いた状態の Univer Sheets です。Quick pivot タブに切り替えると、倉庫別およびアイテム別のケース合計が表示され、その後 Sheet1 に戻ります。"
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "Univer Sheets の鳥類カウント表で、Pine Ridge の空の Annual セルに =SUM(B2:E2) と入力して Enter を押すと 190 が計算され、セルをクリックすると 190 が表示されたまま数式が表示され、削除すると空のセルに戻ります"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Univer Sheets の架空の Regional sales 表で、Region フィルターのドロップダウンが選択をクリアして West のみをチェックし、Confirm を押すと West の注文3件だけが残り、その後 Select All と Confirm で9件すべてが戻ります"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "ループバック上の架空 Northwind Furniture 見積ページにおける Univer Sheets 0.6.6 で、Oak side chair の数量を4から5に変えるとシートの横でライブ合計が $3,360、頭金が $1,008 に更新され、元に戻すと $3,140 に復元されます"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "ループバック上の Univer Sheets 1.6.3 で架空の Regional sales テーブルが選択され、右クリックの Quick pivot 項目が推定された Region、Month、Sales フィールドを持つ無料アドオンサイドバーを開き、Update pivot が Grand Total 3,767 の合計シートを書き込み、Undo で元のシートに戻ります"
     }
   }
 }

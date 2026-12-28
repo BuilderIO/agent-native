@@ -41,20 +41,20 @@
       "t": "Funktionen"
     },
     "rev:zen:tradeoff": {
-      "h": "4ef886819f78",
-      "t": "Zen deckt Spaces, Ordner, geteilte Ansicht und Linkvorschauen ab. **Sie brauchen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Geschütztes Video spielte in der von uns geprüften Version nicht, obwohl Zen sagt, eine spätere Version behebe das. Wir haben die Korrektur nicht getestet."
+      "h": "eec65e588259",
+      "t": "Zen bietet Bereiche, Ordner, geteilte Ansicht und Linkvorschauen. **Sie benötigen Firefox-Add-ons anstelle von Chrome-Erweiterungen.** Zwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert."
     },
     "rev:zen:takeaway": {
-      "h": "354aeb0e47d1",
-      "t": "**Probier Zen aus, wenn du deine Arc-Seitenleiste zurückhaben willst.**\n\nGeschützte Videos ließen sich in der von uns getesteten Version weder auf dem Mac noch unter Windows abspielen; Zen gibt an, dass eine spätere Version das behebt, wir haben den Fix aber nicht getestet. Behalte einen zweiten Browser, wenn du eine Chrome-Erweiterung brauchst, für die es kein Firefox-Pendant gibt.\n\nWenn du denselben Browser auf Telefon und Computer willst, nimm stattdessen Brave."
+      "h": "413395308031",
+      "t": "**Probieren Sie Zen aus, wenn Sie Ihre Arc-Seitenleiste zurückhaben möchten.**\n\nZwei öffentliche Widevine-Testvideos wurden in Zen 1.28b auf einem Mac abgespielt. Wir haben Netflix nicht ausprobiert. Behalten Sie einen zweiten Browser, wenn Sie eine Chrome-Erweiterung ohne Firefox-Entsprechung benötigen.\n\nWenn Sie denselben Browser auf Handy und Computer möchten, probieren Sie stattdessen Brave aus."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
       "t": "Die Funktionsbewertung von Zen vergleicht den Browser mit Arc. Für den Chrome-Ratgeber gilt eine andere Checkliste."
     },
     "rev:zen:desc": {
-      "h": "9491b69dd003",
-      "t": "Zen gruppiert Tabs in Spaces, ähnlich wie Arc. Laut Zen überspringt der Import nicht angeheftete Tabs. Geschützte Videos lassen sich in der von uns getesteten Mac- und Windows-Version nicht abspielen."
+      "h": "c7415964250b",
+      "t": "Zen gruppiert Tabs wie Arc in Bereichen. Laut Zen überspringt der Import nicht angeheftete Tabs."
     },
     "rev:zen:v.intro": {
       "h": "1f69c413e961",
@@ -77,8 +77,8 @@
       "t": "**Sie können direkt mit einem Werbeblocker starten.** Zen bietet während der Einrichtung an, die vollständige Version von uBlock Origin zu installieren. Wenn verfügbar, ist sie vorausgewählt. Sie können das Angebot ablehnen."
     },
     "rev:zen:v.bad[0]": {
-      "h": "c499812f97bc",
-      "t": "**Geschützte Videos ließen sich in der von uns getesteten Version nicht abspielen.** Netflix, Disney+, Prime Video und der Webplayer von Spotify funktionierten auf Mac und Windows nicht. Zen gibt an, dass eine spätere Version geschützte Videos behebt, wir haben den Fix aber nicht getestet."
+      "h": "5ac940fb4124",
+      "t": "**Netflix selbst haben wir nicht ausprobiert.** Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Laut Zen lief geschütztes Video in 1.27.1b nicht."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -125,8 +125,8 @@
       "t": "Zuletzt aktualisiert im Dezember 2026. Dieser Test behandelt Zen 1.27.1b für Mac."
     },
     "rev:zen:method[2][0]": {
-      "h": "749694d2db7e",
-      "t": "Für Informationen zu Anmeldungen und Streaming haben wir die Dokumentation und Versionshinweise von Zen verwendet. Wir haben den Code gelesen, um zu prüfen, was beim Import aus Arc übernommen wird und wie Zen während der Einrichtung uBlock Origin anbietet."
+      "h": "51b512f47b70",
+      "t": "Wir haben die Dokumentation von Zen für Anmeldungen und Streaming in 1.27.1b verwendet. Am 27. Dezember haben wir öffentliche Widevine-Videos von Shaka Player und Bitmovin in Zen 1.28b auf einem Mac abgespielt. Wir haben uns bei keinem Streamingdienst angemeldet. Wir haben seinen Code gelesen, um zu prüfen, was er aus Arc importiert und wie er uBlock Origin während der Einrichtung anbietet."
     },
     "rev:zen:cred[0].text": {
       "h": "c04a274cf294",
@@ -161,8 +161,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Dokumentiert, hier nicht ausprobiert"
+      "h": "ccb81b2fd66c",
+      "t": "Zens Code importiert sie"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "Speichern Sie auch die Linkliste auf dem abgemeldeten Bildschirm von Arc und prüfen Sie, ob Sie sich bei den benötigten Websites anmelden können."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Dokumentiert, hier nicht ausprobiert"
+      "h": "f9ceeda4756f",
+      "t": "Im Test übernommen"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Laut Zen werden Lesezeichen und Verlauf aus Chrome importiert. Chrome-Erweiterungen werden nicht übernommen. Suchen Sie daher nach Firefox-Versionen."
+      "h": "6385f3cf9dd3",
+      "t": "Unsere Test-Lesezeichen, der Verlauf und das gespeicherte Passwort wurden übernommen. Chrome-Erweiterungen laufen nicht in Zen, aber ein weiterer Klick ergänzte Dark Reader, das wir in Chrome hatten."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "Kann ich Arbeit und Privates getrennt halten?"
+      "h": "d64623df827e",
+      "t": "Kann ich auf derselben Website in zwei Konten eingeloggt bleiben?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "Kann ich damit Netflix abspielen?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**Netflix spielte in der von uns geprüften Version auf Mac oder Windows nicht.** Zen sagt, eine spätere Version behebe geschütztes Video, und wir haben diese Korrektur nicht getestet."
+      "h": "5e444a0d535e",
+      "t": "**Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac.** Netflix selbst haben wir nicht ausprobiert."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "Der Fix wurde nicht getestet, daher kann es weiterhin vorkommen, dass geschützte Videos nicht laufen."
+      "h": "59f11ced9bf9",
+      "t": "Zwei öffentliche Videos mit Widevine, dem Kopierschutz, den Netflix nutzt, liefen in 1.28b auf einem Mac. In einem konnten wir fünf Minuten vorspringen, das andere lief in 1080p. Laut Zen lief geschütztes Video in 1.27.1b nicht."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Können Links im passenden Space geöffnet werden?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Arbeitslinks können zusammen mit Ihren Arbeitstabs geöffnet werden.** Zen beschreibt, wie sich eine ausgewählte Webadresse an einen ausgewählten Arbeitsbereich senden lässt, ähnlich wie mit Air Traffic Control in Arc."
+      "h": "4d3623191d61",
+      "t": "**Zen kann passende Links an einen gewählten Bereich senden.** Zum Beispiel könnte ein Link zu der Website deiner Firma neben deinen Arbeitstabs geöffnet werden, ähnlich wie Air Traffic Control in Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "Sie wählen einen Teil einer Webadresse und den Bereich aus, in dem passende Links geöffnet werden sollen. Das Beispiel zeigt Zen 1.28b."
+      "h": "c97310078cc2",
+      "t": "Sie wählen einen Teil einer Webadresse und den Bereich, in dem passende Links geöffnet werden sollen."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",
@@ -333,8 +333,8 @@
       "t": "Wechseln Sie von Chrome?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Laut Zen werden Chrome-Lesezeichen und der Verlauf importiert.** Wenn Sie offene Tabs über Google synchronisieren, prüfen Sie vor dem Wechsel, wie Sie sie mit Ihrem Smartphone teilen können."
+      "h": "655c7c3ed09b",
+      "t": "**Zen übernahm unsere Test-Lesezeichen, den Verlauf und das Passwort aus Chrome.** Wenn Sie offene Tabs über Google synchronisieren, prüfen Sie vor dem Wechsel, wie Sie sie mit Ihrem Telefon teilen."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "Kann ich meine Chrome-Erweiterungen verwenden?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**Nein, Zen verwendet Firefox-Add-ons.** Chrome-Erweiterungen, einschließlich Passwortmanagern, werden nicht übernommen."
+      "h": "885c4c8976d0",
+      "t": "**Nicht unverändert, denn Zen nutzt Firefox-Add-ons.** Beim Import aus Chrome kann Zen eines wieder anbieten: Dark Reader war nach einem Klick installiert. Prüfen Sie, ob es für Ihren Passwortmanager ein Firefox-Add-on gibt."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -473,8 +473,8 @@
       "t": "Zen nennt diese Funktion ebenfalls Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "4a80ad81206f",
-      "t": "Geschütztes Video spielte in der von uns geprüften Version nicht. Zen sagt, eine spätere Version behebe das; wir haben das nicht getestet. Ob Arc geschütztes Video abspielte, geht aus den Seiten, die wir lesen konnten, nicht hervor, und Arc ist nicht mehr zum Ausprobieren verfügbar."
+      "h": "621b4bb10576",
+      "t": "Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Netflix selbst haben wir nicht ausprobiert. Laut Zen lief geschütztes Video in 1.27.1b nicht."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
@@ -631,6 +631,10 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
+      "h": "202d26596fd1",
+      "t": "Zen Browser 1.27.1b für Mac mit fiktiven lokalen Studio-schedule- und Session-notes-Beispielseiten auf Loopback, bei dem ein Rechtsklick auf den Notizen-Tab und Add Split View Session notes links und Studio schedule rechts in nativer Zen-Split-Ansicht zeigt und das Schließen des Notizen-Bereichs und erneute Öffnen des Notizen-Tabs dann die einzelne Seite wiederherstellt"
     }
   }
 }

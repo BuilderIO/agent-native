@@ -1,4 +1,15 @@
-import { clipSlide, gridcraftPivot, gridcraftFill } from "../clips";
+import { gridcraftUnpivot, workflowImage } from "../../workflow-clips";
+import {
+  clipSlide,
+  gridcraftCharts,
+  gridcraftCompareReshape,
+  gridcraftFormula,
+  gridcraftFormulas,
+  gridcraftMacros,
+  gridcraftPivottables,
+  gridcraftPivot,
+  gridcraftFill,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -54,11 +65,16 @@ export const gridcraft: AppGuide = {
     {
       kind: "story",
       id: "formulas",
-      heading: "Do your formulas work in GridCraft?",
+      heading: "Which Excel formulas can I use in GridCraft?",
       blocks: [
         {
           text: [
-            "**XLOOKUP found the same price in both apps** on a short price list.",
+            "GridCraft lists ",
+            {
+              text: "505 of Excel’s 523 functions",
+              href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
+            },
+            " as working, including SUM, IF, COUNTIF, FILTER, UNIQUE and LET. **XLOOKUP returned the same price for a monitor arm in both apps.**",
           ],
         },
         {
@@ -82,12 +98,18 @@ export const gridcraft: AppGuide = {
         },
         {
           text: [
-            "GridCraft lists ",
+            "In the web edition, changing one item ID from EQ-101 to EQ-102 updates the price from 129 to 179. Open the price cell to see which columns XLOOKUP uses.",
+          ],
+        },
+        {
+          images: [
             {
-              text: "505 of Excel’s 523 functions",
-              href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/function-parity.md",
+              label: "GridCraft",
+              detail: "Changing the item ID in the web edition",
+              ...clipSlide(gridcraftFormula),
+              width: gridcraftFormula.width,
+              height: gridcraftFormula.height,
             },
-            " as working, including SUM, IF, COUNTIF, FILTER, UNIQUE and LET.",
           ],
         },
         {
@@ -111,6 +133,7 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
+      clip: gridcraftFormulas,
     },
     {
       kind: "story",
@@ -143,20 +166,21 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
+      clip: gridcraftMacros,
     },
     {
       kind: "story",
       id: "pivottables",
-      heading: "Can GridCraft make PivotTables?",
+      heading: "Can I group sales by month in a PivotTable?",
       blocks: [
         {
           text: [
-            "**Yes, but dates can end up in the totals.** GridCraft initially added our dates as amounts instead of grouping sales by month.",
+            "**GridCraft initially added our dates together as if they were sales figures.** We had to move the dates into monthly groups.",
           ],
         },
         {
           text: [
-            "Excel grouped the dates automatically. Grouping them by month in GridCraft gave us the same totals on Mac.",
+            "Excel grouped the dates automatically. Both Mac apps then gave us the same totals.",
           ],
         },
         {
@@ -177,7 +201,7 @@ export const gridcraft: AppGuide = {
               text: "couldn’t drag the date field",
               href: "https://github.com/storytold/gridcraft/issues/4903",
             },
-            " into place. Allow time to set up the grouping before a deadline.",
+            " into place.",
           ],
         },
         {
@@ -222,6 +246,7 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
+      clip: gridcraftPivottables,
     },
     {
       kind: "story",
@@ -233,12 +258,23 @@ export const gridcraft: AppGuide = {
             "**Keep Excel for imports you repeat each month.** GridCraft has no Power Query. For a one-off job, optional Agent-Native mods can compare two sheets or turn monthly columns into rows for a PivotTable.",
           ],
         },
+        {
+          images: [
+            {
+              label: "GridCraft with the Unpivot Columns mod",
+              detail:
+                "Two rows with three months each become six rows on a new sheet.",
+              ...workflowImage(gridcraftUnpivot),
+            },
+          ],
+        },
       ],
+      clip: gridcraftCompareReshape,
     },
     {
       kind: "story",
       id: "charts",
-      heading: "Are the charts ready for clients?",
+      heading: "Can I give two charts the same scale?",
       blocks: [
         {
           text: [
@@ -267,6 +303,7 @@ export const gridcraft: AppGuide = {
           ],
         },
       ],
+      clip: gridcraftCharts,
     },
     {
       kind: "story",
@@ -364,7 +401,7 @@ export const gridcraft: AppGuide = {
       "The size reports describe a 74 MB file rejected because one sheet exceeded 512 MB unpacked, a 100 MB file that opened and a sheet with 8.4 million filled cells that opened. The PivotTable picture, date-field report and filtered-row report concern GridCraft 0.20.0. The picture shows the web editor. We checked the totals in the Mac app.",
     ],
     [
-      "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Excel is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Homebrew lists a new version of Excel for Mac in each of the 12 months we checked.",

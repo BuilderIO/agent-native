@@ -137,12 +137,12 @@
       "t": "Graphviz Online で都市を円形に配置して描いた航空路線。"
     },
     "rev:graphviz:method[0][0]": {
-      "h": "9817af7c031d",
-      "t": "Graphviz Online のユーザーからの評価は、まだ採点されていません。OmniGraffle のユーザーからの評価に使った情報源は、レポートに記載しています。"
+      "h": "45ad372ac0f9",
+      "t": "各アプリのユーザー評価の情報源は、それぞれのレポートに記載しています。"
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle は独自形式の基準となるアプリのため、個別のテストは行っていません。総合評価では満点として扱っています。"
+      "h": "c1c50eeefd0e",
+      "t": "OmniGraffleは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",
@@ -189,12 +189,12 @@
       "t": "リストを入力または貼り付けて、メニューからレイアウトを選びます。"
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "ファイルを開けませんでした"
+      "h": "a1e073465097",
+      "t": "テストの DOT ファイルを読み込めました"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle は DOT 言語の一部のみへの対応を挙げています。Omni アカウントなしで試した1つの DOT ファイルは開けず、理由は分かりませんでした。"
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle は DOT 言語の一部のみ対応としています。OmniGraffle 7.26.1 ではテストの DOT ファイルをラベル付きで読み込めました。Omni アカウントなしで行った以前の試行では開けませんでした。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Graphviz Online で、左に航空路線のリスト、右に同じ路線を都市の円形配置として描いた図"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Graphviz Online で、つながった都市を近くにまとめて、ゆるやかなネットワーク状に配置した同じ都市"
+      "h": "06f42e70904f",
+      "t": "Graphviz Online で航空路線のネットワークをパンしながら、路線一覧が表示されたままになる様子"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "DOT リストを編集せずに、Engine メニューからレイアウトを切り替えられる。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**接続関係を確認したい場合は、Patchwork を避けましょう。** 都市は表示されましたが、ルートはすべて省かれていました。"
+      "h": "5882e73761d2",
+      "t": "**Patchwork では、都市 18 件すべては保持されましたが、路線 51 件はすべて落ちました。** 試した他の 7 件のレイアウトでは、すべての接続が表示されました。"
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Onlineで見やすいフローチャートを作れますか？"
+      "h": "b11317fa6a98",
+      "t": "フローチャートの矢印がラベルに重なったらどうなりますか？"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**線がタイトルを横切ったり、長い迂回をしたりすることがあります。** 手動エディターでボックスを手作業で配置すると、チーム間のフローチャートの受け渡しが明確になります。"
+      "h": "9cd9450e4f4b",
+      "t": "**矢印をドラッグして邪魔にならない場所へ移すことはできません。** Graphviz Online は線を自動でルーティングしますが、見出しを横切ったり、チーム間を大きく迂回したりすることがあります。"
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "ワイヤーフレームやアプリのデザインをお探しの方に"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online はテキストから図を自動配置しますが、ビジュアルエディターでは図形を配置します。そのため、ラベルを変更する手順は異なります。"
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできません"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "OmniGraffle では、図形を動かしても線がつながったままです。Graphviz Online では接続を入力するため、図形をドラッグできません。"
@@ -565,8 +557,20 @@
       "t": "Graphviz Online で fdp エンジンを用いてネットワークとしてレイアウトされた航空路線。左に DOT テキスト、右にグラフがあります。ドラッグするとネットワーク全体が枠内でパンし、開始位置に戻ります。"
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online の作り話のフェリー航路リスト。Engine メニューで circo を選ぶと、Harbor が中央に、他の停留所が周りに配置されて地図が再描画されます。地図は移動されて戻され、次に dot が最初のレイアウトを取り戻します。"
+      "h": "bbbcbd78c577",
+      "t": "dot レイアウトの架空円形ルートグラフを表示する Graphviz Online で、Engine を neato に切り替えて HillStation [pos=\"1,5!\"] と入力すると HillStation が上部中央に固定され、他の場所がその周りに落ち着き、元に戻して dot に戻すとレイアウトが復元されます"
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "架空のフライト遅延フローチャートを表示する Graphviz Online で、C -> D; と入力するとプレビューで Announce と Board がライブ接続され、元のテキストに戻すと Board が再び切り離されます"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "DOT エディターの横に架空の円形ルートマップを表示する Graphviz Online で、マップをパンしてエディターを隠すとマップがウィンドウ全体になり、エディターを再表示すると分割表示に戻ります"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "横向き LR レイアウトの架空3クラスタールート図を表示する Graphviz Online で、LR をダブルクリックして TB と入力するとクラスターが縦に描き直され、入力を元に戻すと正確な横レイアウトに戻ります"
     }
   }
 }

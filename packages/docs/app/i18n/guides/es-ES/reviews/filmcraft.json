@@ -229,8 +229,8 @@
       "t": "**No es una opción para seguir trabajando en el proyecto.** FilmCraft no puede abrir un proyecto de Premiere y ninguna de las líneas de tiempo que exportamos desde Premiere se abrió correctamente."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "e383a0cdefd4",
-      "t": "Recibes los cortes sin las imágenes, e indicar a FilmCraft dónde encontrar el material no recuperó las nuestras. En este, el clip se reproduce a la izquierda, pero la edición no puede usarlo."
+      "h": "7904b2d3b615",
+      "t": "Los cortes llegaron sin las imágenes. Volver a enlazar el metraje no devolvió las imágenes a la línea de tiempo."
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",
@@ -301,8 +301,8 @@
       "t": "¿Puede FilmCraft ajustar el color de un plano sin complementos?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "b30fa71568b1",
-      "t": "**Para una corrección básica, sí.** Los monitores de señal aparecen junto al plano, como en Premiere, para que puedas vigilar las luces mientras ajustas la imagen.\n\nTambién hay ruedas independientes para sombras, tonos medios y luces, aunque solo hemos mirado los monitores de señal.\n\n**Tendrás que recrear cualquier estilo que dependa de un plugin OpenFX**, porque FilmCraft no puede cargarlo."
+      "h": "c243faab39fa",
+      "t": "**Vigila los scopes mientras ajustas la toma.** En el editor web de FilmCraft, mover el control deslizante Temperature cambia el color de las montañas y desplaza los gráficos rojo y azul situados junto a la imagen.\n\nLas capturas de pantalla en Mac muestran la misma cascada en ambos editores. FilmCraft también tiene ruedas independientes para las sombras, los tonos medios y las luces altas. No hemos probado esas ruedas.\n\n**Un aspecto que depende de un complemento OpenFX necesita reconstruirse**, porque FilmCraft no puede cargar uno."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -349,12 +349,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "rev:filmcraft:story:audio.heading": {
-      "h": "6c18a3bb4008",
-      "t": "¿FilmCraft tiene una mesa de mezclas de sonido completa?"
+      "h": "75675e029b4b",
+      "t": "¿Puedo bajar la música cuando alguien empieza a hablar?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "837467ffa830",
-      "t": "**Sí, y te resultará familiar de Premiere.** Puedes bajar la música bajo una voz mientras se reproduce, y luego corregir los movimientos del fader en la línea de tiempo. No hemos grabado una mezcla nosotros mismos.\n\n**Los complementos de audio se quedan atrás.** FilmCraft no puede cargar VST3 ni Audio Units, así que una mezcla que depende de ellos necesita reconstruirse."
+      "h": "6750526c4ff5",
+      "t": "Como en Premiere, **puedes bajar la música durante la reproducción y editar los movimientos del fader en la línea de tiempo.** No hemos grabado una mezcla por nuestra cuenta.\n\n**Los complementos de audio se quedan fuera.** FilmCraft no puede cargar VST3 ni Audio Units, así que una mezcla que dependa de ellos necesita reconstruirse."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -621,8 +621,12 @@
       "t": "En Premiere Pro 27.0.1 probamos subtítulos, archivos SRT, controles de color, fotogramas clave, una máscara en un fotograma y la importación de líneas de tiempo. Comprobamos los demás controles en los menús y la documentación."
     },
     "rev:filmcraft:method[19][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro es la referencia de su propio formato, así que no lo probamos por separado. En General, cuenta como la máxima puntuación."
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "Espacio de trabajo Color Grading de FilmCraft, ajustando Basic Correction Temperature (-55.2) en el clip de paisaje montañoso Dawn.mp4, junto a los medidores RGB Parade en tiempo real."
     }
   }
 }

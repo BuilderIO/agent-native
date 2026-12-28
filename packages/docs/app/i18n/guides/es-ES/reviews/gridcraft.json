@@ -117,8 +117,8 @@
       "t": "Los informes sobre el tamaño describen un archivo de 74 MB que se rechazó porque una hoja superaba los 512 MB al descomprimirse, un archivo de 100 MB que se abrió y una hoja con 8.4 millones de celdas rellenadas que también se abrió. El informe de la imagen de la tabla dinámica, el del campo de fecha y el de las filas filtradas se refieren a GridCraft 0.20.0. La imagen muestra el editor web. Comprobamos los totales en la app para Mac."
     },
     "rev:gridcraft:method[3][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como nota máxima."
+      "h": "00cc0b0646ca",
+      "t": "Excel es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:gridcraft:method[4][0]": {
       "h": "9e68834c0bef",
@@ -201,12 +201,12 @@
       "t": "GridCraft indica que los gráficos, las imágenes y los comentarios no se conservan."
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "¿Funcionan tus fórmulas en GridCraft?"
+      "h": "fbd5e27fbaaf",
+      "t": "¿Qué fórmulas de Excel puedo usar en GridCraft?"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**XLOOKUP encontró el mismo precio en ambas aplicaciones** en una lista corta de precios."
+      "h": "9c93b21abfe3",
+      "t": "GridCraft indica que funcionan "
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,36 +221,12 @@
       "t": "La misma fórmula XLOOKUP en Microsoft Excel, con el mismo resultado"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraft indica que funcionan "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "505 de las 523 funciones de Excel"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": ", incluidas SUM, IF, COUNTIF, FILTER, UNIQUE y LET."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "e3ec406e823c",
-      "t": "GridCraft también incluye Relleno rápido para completar una columna y Buscar objetivo para calcular el valor necesario para obtener un resultado. La mayoría de las carencias tienen que ver con datos externos, como STOCKHISTORY y WEBSERVICE. Python en Excel tampoco funciona."
+      "h": "44bbbf93b424",
+      "t": "En la edición web, al cambiar un ID de artículo de EQ-101 a EQ-102, el precio se actualiza de 129 a 179. Abre la celda del precio para ver qué columnas utiliza XLOOKUP."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "f59a0189a8f5",
-      "t": "**Las fechas y las comas decimales pueden interpretarse mal.** Un usuario informó de que GridCraft "
-    },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "ignoraba la configuración regional"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": "sin avisar."
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
-      "h": "5234c2877741",
-      "t": "En ese informe, GridCraft interpretó 107,689 en alemán como un número mil veces mayor y entendió 1/4 como el 4 de enero en lugar del 1 de abril. Los nombres de las fórmulas deben estar en inglés, así que escribe SUM aunque suelas usar SUMME."
+      "h": "e3ec406e823c",
+      "t": "GridCraft también incluye Relleno rápido para completar una columna y Buscar objetivo para calcular el valor necesario para obtener un resultado. La mayoría de las carencias tienen que ver con datos externos, como STOCKHISTORY y WEBSERVICE. Python en Excel tampoco funciona."
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
@@ -285,16 +261,16 @@
       "t": "La herramienta de línea de comandos de GridCraft conservó el código de macros en seis archivos .xlsm editables. No hemos verificado que las macros sigan funcionando en Excel ni que la app de escritorio las conserve."
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "¿Puede GridCraft crear tablas dinámicas?"
+      "h": "8d883765936d",
+      "t": "¿Puedo agrupar las ventas por mes en una tabla dinámica?"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**Sí, pero las fechas pueden acabar en los totales.** GridCraft añadió primero nuestras fechas como cantidades en lugar de agrupar las ventas por mes."
+      "h": "dad7ca0a8471",
+      "t": "**GridCraft sumó al principio nuestras fechas como si fueran cifras de ventas.** Tuvimos que mover las fechas a grupos mensuales."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "Excel agrupó las fechas automáticamente. Agruparlas por mes en GridCraft nos dio los mismos totales en Mac."
+      "h": "8cb8756e42ea",
+      "t": "Excel agrupó las fechas automáticamente. Ambas aplicaciones para Mac nos dieron después los mismos totales."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +289,8 @@
       "t": "no pudo arrastrar el campo de fecha"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": "a su sitio. Reserva tiempo para configurar la agrupación antes de la fecha límite."
+      "h": "e335dd95e026",
+      "t": " a su sitio."
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +341,8 @@
       "t": "**Siga usando Excel para las importaciones que repite cada mes.** GridCraft no tiene Power Query. Para una tarea puntual, los mods opcionales de Agent-Native pueden comparar dos hojas o convertir columnas mensuales en filas para una tabla dinámica."
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "¿Están listos los gráficos para los clientes?"
+      "h": "3418d27bf91c",
+      "t": "¿Puedo dar a dos gráficos la misma escala?"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",
@@ -811,6 +787,66 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf, 2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": " como funcionales, incluidas SUM, IF, COUNTIF, FILTER, UNIQUE y LET. **XLOOKUP devolvió el mismo precio para un brazo de monitor en ambas aplicaciones.**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "505 de las 523 funciones de Excel"
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].detail": {
+      "h": "3fbbeba3459f",
+      "t": "Cambio del ID del artículo en la edición web"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
+      "h": "070af4902fea",
+      "t": "Una tabla mensual de dos filas en Sheet1 en GridCraft. Data, Unpivot Columns crea una tabla de seis filas sin pivotar en una hoja nueva y, a continuación, Undo elimina la hoja nueva y vuelve al estado inicial."
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
+      "h": "8a994c7817a0",
+      "t": "Dos filas con tres meses cada una se convierten en seis filas en una hoja nueva."
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].alt": {
+      "h": "7c8972bc667f",
+      "t": "Una lista inventada de equipos en la edición web de GridCraft. Cambiar el Item ID de EQ-101 a EQ-102 actualiza el precio de XLOOKUP de 129 a 179, la celda de precio se abre para mostrar la fórmula y luego vuelve EQ-101."
+    },
+    "rev:gridcraft:story:formulas.b[5].t[0]": {
+      "h": "f59a0189a8f5",
+      "t": "**Las fechas y las comas decimales pueden interpretarse mal.** Un usuario informó de que GridCraft "
+    },
+    "rev:gridcraft:story:formulas.b[5].t[1]": {
+      "h": "5219da002398",
+      "t": "ignoraba la configuración regional"
+    },
+    "rev:gridcraft:story:formulas.b[5].t[2]": {
+      "h": "7149fefb2520",
+      "t": "sin avisar."
+    },
+    "rev:gridcraft:story:formulas.b[6].t[0]": {
+      "h": "5234c2877741",
+      "t": "En ese informe, GridCraft interpretó 107,689 en alemán como un número mil veces mayor y entendió 1/4 como el 4 de enero en lugar del 1 de abril. Los nombres de las fórmulas deben estar en inglés, así que escribe SUM aunque suelas usar SUMME."
+    },
+    "rev:gridcraft:story:charts.clip.alt": {
+      "h": "d81fbd160aca",
+      "t": "Una hoja de GridCraft con una tabla ficticia Month y Sales seleccionada donde Insert y Clustered Column crea un gráfico de columnas Sales junto a los datos, y luego deshacer y volver a seleccionar la tabla restaura la selección inicial exacta"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "La edición web de GridCraft con una tabla ancha Region, Jan, Feb y Mar seleccionada donde Data y Unpivot Columns la reorganiza en seis filas ordenadas Region, Month y Sales en una nueva hoja Sheet1 (Unpivoted), y luego deshacer restaura la tabla ancha"
+    },
+    "rev:gridcraft:story:formulas.clip.alt": {
+      "h": "bf14ce957202",
+      "t": "La edición web de GridCraft en bucle local con una lista de piezas ficticia donde escribir =XLOOKUP(D2,A2:A6,B2:B6) bajo Lookup Monitor arm calcula 129 en vivo, volver a seleccionar el resultado muestra la fórmula junto a 129, y luego deshacer la quita de vuelta a la celda vacía"
+    },
+    "rev:gridcraft:story:macros.clip.alt": {
+      "h": "f85974c9cc92",
+      "t": "La edición web de GridCraft en bucle local con una hoja en blanco donde grabar una macro llamada Answer42 escribe 42 en B2, detenerla y ejecutarla en B5 reproduce 42 con un aviso Ran macro Answer42, y luego tres deshacer restauran la hoja en blanco"
+    },
+    "rev:gridcraft:story:pivottables.clip.alt": {
+      "h": "3b0f18d5a0b4",
+      "t": "La edición web de GridCraft en bucle local con una tabla ficticia Region, Month y Sales seleccionada donde Insert PivotTable, marcar Region, Month y Sales y mover Month a Column Labels muestra las regiones por Feb, Jan y Mar sumando 1803, y luego mover Month de vuelta y deshacer restaura la tabla seleccionada"
     }
   }
 }

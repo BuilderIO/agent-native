@@ -85,8 +85,8 @@
       "t": "在 EffectCraft 中開啟一部關於北極挪威的影片，左側為發光效果設定，雪河上方顯示標題，底部則是圖層列"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects 是自家格式的參照標準，因此我們沒有另外測試。整體評分中，After Effects 視為滿分。"
+      "h": "9312a55f2b27",
+      "t": "After Effects 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",
@@ -137,8 +137,8 @@
       "t": "我們根據 EffectCraft 的說明文件和原始碼檢查其功能。在 M4 Mac mini 上，我們使用網頁版（0.26.0）測試 H.264 輸出：在 macOS 26.6.2 上手動測試一次，在 27.0.1 上用指令碼測試兩次。"
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "我們使用 0.27.0 Mac 命令列工具輸出透明背景的 ProRes 4444 標題，並用 FFmpeg 檢查它疊在另一段影片上的效果。使用該工具以 CPU 算圖一分鐘的 1080p 影片，記憶體用量最高時約占 8 GB。我們尚未測量桌面應用程式使用 GPU 算圖的記憶體用量。"
+      "h": "0ba78dbd829a",
+      "t": "我們以 0.27.0 的 Mac 命令行工具匯出了一段三秒的 ProRes 4444 標題。在 FFmpeg 中，我們在一段影片上方檢查了其中一幀畫面。背景會透過程半透明的列條顯示出來，在透明區域則保持不變。以該工具在中央處理器（CPU）上渲染一部一分鐘的 1080p 影片時，記憶體用量在巔峰時約為 8 GB。我們尚未量測桌面應用程式中的圖形處理器（GPU）渲染。"
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -181,8 +181,8 @@
       "t": "16 個專案中有 13 個開啟後相符"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "16 個專案都能開啟。有 3 個在巢狀合成設定、預覽解析度，或合成大小和長度方面有所差異。這些小型檔案都沒有外部影片素材。"
+      "h": "f491cc06b8bf",
+      "t": "全部 16 個專案都能開啟，但沒有一個使用外部影片素材。其中三個的巢狀合成設定、預覽解析度，或合成的大小與時長不同。"
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "你能多細緻地控制動態？"
+      "h": "e509622b9e6b",
+      "t": "我能控制標題加速和減速的方式嗎？"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**您在 After Effects 常用的大部分功能都找得到。**您可以用關鍵影格設定每個圖層的時間，再用畫面下方的 Graph Editor 調整速度變化。"
+      "h": "8aa2ac5476ff",
+      "t": "和 After Effects 一樣，關鍵影格設定每圖層的時機。**Graph Editor 讓你塑造關鍵影格之間的速度。**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "這條線表示物件在每個時間點的移動速度。線條的高點代表速度最快，平坦的兩端則代表開始和停止。"
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**如果您不想調整曲線，Easy Ease 可以幫您柔化動態的起始和結束。**此外還有"
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease 能柔化起點和終點，不必你親自編輯曲線。另外還有 "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,20 +313,8 @@
       "t": "可以在自己的影片上加標題嗎？"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**可以。**把標題放在時間軸中片段的上方，標題就會顯示在影片上。"
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraft 中，夕陽下的港口插畫上方有白色標題；時間軸中的標題圖層位於 harbor.mp4 上方"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**若要在其他影片編輯器中加入標題，請將它儲存為 ProRes 4444**，這種格式會保留透明背景。"
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "我們從命令列匯出時可正常運作。尚未在透過 Get 安裝的版本中測試。"
+      "h": "9b55abe55f38",
+      "t": "**放在片段上方圖層的標題會出現在影片畫面上。**"
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**若要在其他影片編輯器中加入標題，請將它儲存為 ProRes 4444**，這種格式會保留透明背景。"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "下方的影片會透過我們標題中一條半透明的列條顯示出來。我們從命令行匯出，並在 FFmpeg 中合併這些片段。我們尚未試過在以「Get」安裝的版本中這樣做。"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "一部關於 Arctic Norway 的影片在 EffectCraft 中開啟。文字 Arctic Norway 在覆蓋著白雪的河面上逐字浮現，下方較小的文字行隨之淡入，隨後播放頭回到起點。"
     }
   }
 }

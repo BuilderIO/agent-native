@@ -6,6 +6,12 @@ export const illustrator: OriginalGuide = {
   slug: "illustrator",
   name: "Adobe Illustrator",
   icon: "/store-preview/brands/illustrator.png",
+  window: {
+    src: "/store-preview/guides/illustrator/lake-poster-illustrator.webp",
+    width: 1540,
+    height: 950,
+    alt: "Adobe Illustrator with a sailboat selected on a mountain lake poster and the Layers panel open",
+  },
   slides: [],
   plans:
     "Illustrator costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
@@ -17,7 +23,7 @@ export const illustrator: OriginalGuide = {
       kind: "images",
       id: "vectorcraft-trace-a-photo",
       heading: "Can you edit a single color after tracing a photo?",
-      body: "**Expanding the trace makes individual patches editable**, though colors can shift and fine detail can look speckled. Ours turned orange to brown on a 2,000-pixel photo, above the app’s recommended 1,500.",
+      body: "**Expanding the trace makes individual patches editable**, though colors can shift and fine detail can look speckled. VectorCraft turned orange patches on the butterfly’s wing brown. Our photo was 2,000 pixels across, above the app’s recommended 1,500.",
       images: [
         {
           label: "After Image Trace",

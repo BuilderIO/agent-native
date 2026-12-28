@@ -93,12 +93,12 @@
       "t": "왼쪽에는 입력한 텍스트 줄이 있고 오른쪽에는 지연된 항공편에 대해 누가 누구에게 알리는지 보여주는 다이어그램이 있는 Mermaid Live Editor"
     },
     "rev:mermaid:slides[0].alt": {
-      "h": "c2afe396fe86",
-      "t": "가상의 페리 노선 다이어그램을 Mermaid에서 그림으로 내보낸 모습."
+      "h": "7b5c4fb71700",
+      "t": "“날짜 선택”에서 “홀 예약”으로 이어지는 Mermaid 다이어그램을 확대했다가 다시 축소합니다."
     },
     "rev:mermaid:slides[0].clip.alt": {
-      "h": "c2afe396fe86",
-      "t": "가상의 페리 노선 다이어그램을 Mermaid에서 그림으로 내보낸 모습."
+      "h": "7b5c4fb71700",
+      "t": "“날짜 선택”에서 “홀 예약”으로 이어지는 Mermaid 다이어그램을 확대했다가 다시 축소합니다."
     },
     "rev:mermaid:slides[1].alt": {
       "h": "fbbab9831c96",
@@ -169,8 +169,8 @@
       "t": "가져올 항목"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "df1a50e1675f",
-      "t": "등급은 Mermaid 파일을 여는 것만 다룹니다. Lucidchart에서 옮길 때 무엇이 살아남는지는 아직 검증하지 않았습니다."
+      "h": "a561470ad070",
+      "t": "등급은 Mermaid 파일을 여는 것만 다룹니다. Lucidchart 다이어그램을 여기로 바로 옮기는 방법은 찾지 못했습니다."
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "게시된 순서도 10개가 모두 Mermaid Live Editor에서 렌더링되었습니다. Lucidchart에서 온 것은 하나도 없습니다."
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "문서화됨, 여기서는 테스트하지 않음"
+      "h": "4ed3122b9e3a",
+      "t": "Lucid 설명상 유료 요금제"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
       "h": "ea9c1d37d93e",
@@ -201,8 +201,8 @@
       "t": "Lucid MCP를 통해, 테스트하지 않음"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "aa72c7aece8e",
-      "t": "Lucidchart의 내보내기 메뉴에는 Mermaid가 나열되지 않습니다. Lucid의 MCP 서버는 다이어그램을 .mmd로 저장할 Mermaid 코드로 내보낼 수 있지만, 저희는 그 경로를 시도하지 않았습니다."
+      "h": "f08c755a8abc",
+      "t": "Lucidchart 내보내기 메뉴에는 Mermaid가 없으며, 저희 시험에서는 이 편집기가 열 수 있는 파일이 없었습니다. Lucid의 MCP 서버는 다이어그램을 .mmd로 저장할 Mermaid 코드로 내보낼 수 있지만, 저희는 그 경로를 시도하지 않았습니다."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -221,20 +221,20 @@
       "t": "뒤에 나오는 메시지를 일일이 옮기지 않고도 단계를 추가할 수 있습니다. 단계에 번호를 매기거나 메모를 추가하고, 짧은 문장으로 두 가지 가능한 결과를 표시할 수도 있습니다."
     },
     "rev:mermaid:story:flowchart.heading": {
-      "h": "5b96d4a313bc",
-      "t": "Mermaid로 깔끔한 순서도를 그릴 수 있나요?"
+      "h": "4299d7fd8b1b",
+      "t": "팀이 순서도에 단계를 추가하면 어떻게 되나요?"
     },
     "rev:mermaid:story:flowchart.b[0].t[0]": {
-      "h": "a318bd25fa10",
-      "t": "**팀마다 별도의 레인을 두면 각 결정 단계에서 누가 업무를 이어받는지 명확해집니다.** 각 상자의 위치를 직접 정해야 한다면 Lucidchart가 더 많은 제어 기능을 제공합니다."
+      "h": "ebf8fe7c65ff",
+      "t": "**텍스트를 편집하면 Mermaid가 상자들을 재배열합니다.** 이 비행 지연 계획에서는 별도 레인이 각 결정 지점에서 운영, 승무원, 승객에게 일어나는 일을 보여 줍니다."
     },
     "rev:mermaid:story:flowchart.b[1].img[0].alt": {
       "h": "004050f73a27",
       "t": "Mermaid Live Editor의 지연 항공편 계획입니다. 왼쪽에는 텍스트가 있고 오른쪽에는 운영팀, 승무원, 승객을 위한 레인이 각각 있습니다."
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "56efaa70bcb9",
-      "t": "단계를 추가하면 Mermaid가 공간을 만들어 줍니다."
+      "h": "d41a706dd1fc",
+      "t": "상자 위치를 직접 정해야 한다면 Lucidchart가 더 많은 제어권을 줍니다."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
@@ -541,12 +541,12 @@
       "t": "3라운드에 걸쳐 좌석 배치 차트 8개의 중앙값 · 2026년 12월 26일"
     },
     "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "2026년 12월 26일, 테스트 페이지에서 draw.io 웹 편집기 전체 버전 33.0.9와 Excalidraw 0.18.1 오프라인 버전을 직접 실행했습니다. CPU 코어 10개와 메모리 16 GB를 갖춘 M4 Mac mini 한 대에서 macOS 26.6.2와 헤드리스 Chrome 159.0.8154.113을 사용했습니다. 편집기 실행 순서는 번갈아 바꿨습니다. 표시된 각 시간은 차트 8개를 측정한 3회 라운드 총합의 중앙값입니다. 차트당 차이가 100 ms 이하인 경우는 동일한 것으로 계산했으며, 실행 취소 항목만 draw.io의 점수를 낮췄습니다."
+      "h": "22ec5c9d1e93",
+      "t": "한 대의 M4 Mac에서 Chrome으로 도형 80개와 연결선 79개가 있는 같은 가상의 다이어그램을 사용했습니다. 두 앱 모두 온라인으로 실행했고, 측정 시간에는 연결 시간도 포함됩니다. 이 테스트 중 다른 프로그램들로 인해 Mac이 얼마나 바빴는지는 기록하지 않았습니다. .drawio 파일을 가져오는 작업은 앱 자체 형식이기 때문에 draw.io에 유리합니다. 브라우저의 최신 선택기를 비활성화하고 draw.io의 표준 파일 입력을 사용했습니다. Lucidchart에서는 Open document를 클릭한 시점부터 다이어그램이 나타날 때까지의 대기 시간에 가져오기 대기 시간을 더했고, 그 클릭 이전의 간격은 제외했습니다. 무료 요금제에서는 문서가 3개를 넘으면 원래 다이어그램이 보기 전용이 되었습니다."
     },
     "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "좌석이 3,240개인 차트에서 Excalidraw는 차트를 약 31ms 더 빨리 열었고 모든 좌석을 약 49ms 더 빨리 이동했습니다. 첫 번째 라운드에서 Excalidraw의 실행 취소 두 번은 각각 약 0.4초가 걸렸습니다. 두 결과 모두 포함했습니다. 완성된 차트가 표시되고 페이지가 다시 반응할 때까지 각 작업 시간을 쟀습니다. 드래그 시간을 재기 전에 좌석을 선택했습니다. 차트를 여는 시간에는 수정된 draw.io 차트에서 나갈지 묻는 Chrome 확인 창이 포함됩니다. 별도 확인에서 자동으로 확인했으며, 창마다 약 11ms가 걸렸고 등급에는 영향을 주지 않았습니다. 이 테스트에는 Lucidchart가 포함되지 않았습니다. 이 결과는 호스팅 서비스, draw.io 데스크톱 앱, 텍스트와 연결선을 포함한 다이어그램에는 적용되지 않습니다."
+      "h": "a3a040f81e0d",
+      "t": "draw.io 가져오기는 원래 측정에서 그림이 안정되기 전에 시계가 멈춘 뒤 다시 시간을 측정했습니다. PDF 메뉴 클릭을 한 번 누락한 경우 다시 실행했습니다. 무료 요금제의 제한으로 Lucidchart PDF 실행을 두 번 더 하지 못해 총 다섯 번만 측정했습니다. draw.io PDF 라운드는 일곱 번 모두 유지했는데, 각각 3초에서 4초가 걸리거나 9초에서 11초가 걸렸습니다. 이유는 알 수 없었습니다. 74.86점으로 draw.io는 B보다 0.14점 아래였습니다. 라운드를 한 번에 하나씩 제외하면 draw.io는 71.9점에서 83.3점, Lucidchart는 20.0점에서 22.6점이 되었고, Lucidchart는 항상 D였습니다."
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -565,20 +565,12 @@
       "t": "이동 실행 취소"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
-      "h": "715958059c56",
-      "t": "이 기능은 테스트하지 않았습니다. Lucidchart 계정이 필요합니다."
+      "h": "ea659ef067bd",
+      "t": "이는 테스트하지 않았습니다."
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "표를 추가하는 작업은 텍스트 편집일 수도 있고 도형 그리기일 수도 있어 두 앱에서 같은 작업을 비교하기 어렵습니다."
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
     },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",
@@ -587,6 +579,22 @@
     "rev:mermaid:compat.table.row[3].c[1]": {
       "h": "d68512ff1642",
       "t": "편집기의 공유 노트에 따르면 **링크는 공유했을 때의 상태 그대로 다이어그램을 담고 있습니다.**"
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "가상 항공편 지연 3레인 순서도를 보여주는 Mermaid Live Editor에서 D --> E를 입력하면 Notify gate agent에서 Post boarding time으로 레인을 가로지르는 화살표가 추가되어 레이아웃이 재배열되고, 그 줄을 삭제하면 원래 다이어그램으로 돌아옵니다"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "가상의 항공편 지연 시퀀스 다이어그램을 보여주는 Mermaid Live Editor에서 Gate->>Passengers: Boarding time를 입력하면 새 인수인계 화살표가 추가되고 뒤쪽 Gate change 메시지가 아래로 이동하며, 그 줄을 삭제하면 원래 다이어그램으로 돌아옵니다"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "가상의 공항 데이터베이스 erDiagram을 보여주는 Mermaid Live Editor에서 BOOKING ||--|{ TICKET : \"issues\"를 입력하면 BOOKING 아래에 연결된 TICKET 테이블이 추가되고, 그 줄을 삭제하면 세 테이블 다이어그램으로 돌아옵니다"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "가상의 다섯 노드 항공편 계획 순서도를 보여주는 Mermaid Live Editor에서 Export 메뉴를 열면 SVG 옆의 Download PNG가 강조 표시되고, Escape를 누르면 메뉴가 닫히며 편집기가 복원됩니다"
     }
   }
 }

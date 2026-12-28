@@ -1,3 +1,4 @@
+import { openclawSkills } from "../clips";
 import { manusPerformance } from "../manus-performance";
 import type { AppGuide } from "../types";
 
@@ -126,11 +127,11 @@ export const openclaw: AppGuide = {
     {
       kind: "story",
       id: "research",
-      heading: "Can OpenClaw research something for you?",
+      heading: "Can OpenClaw compare travel costs and track fares?",
       blocks: [
         {
           text: [
-            "**It can gather the facts, but Manus is better for presenting them.** One example in OpenClaw’s documentation compares the cost of visiting two cities, then tracks the fares.",
+            "**OpenClaw can keep watching fares after it compares two trips.** Its documentation shows a cost comparison for Victoria and Vancouver followed by an alert when prices drop.",
           ],
         },
         {
@@ -195,6 +196,18 @@ export const openclaw: AppGuide = {
         {
           text: [
             "The Agent-Native edition keeps its gateway on loopback with token auth, stores state in its own folder instead of touching an existing OpenClaw setup, and disables schedules, chat channels, hooks, Tailscale and auto-updates.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "OpenClaw",
+              detail: "Models settings",
+              src: "/store-preview/guides/openclaw/openclaw-model-picker.webp?v=52ca00cf29",
+              alt: "OpenClaw Settings Models page in an isolated local profile showing 15 unconnected hosted providers including OpenAI, Anthropic, Google and Copilot above the local Pull a Model section for Ollama and llmman, with no account connected and no prompt sent",
+              width: 1532,
+              height: 2318,
+            },
           ],
         },
       ],
@@ -327,7 +340,7 @@ export const openclaw: AppGuide = {
     {
       kind: "story",
       id: "skills",
-      heading: "Can you teach OpenClaw something new?",
+      heading: "Can I reuse a Manus skill in OpenClaw?",
       blocks: [
         {
           text: [
@@ -368,6 +381,7 @@ export const openclaw: AppGuide = {
           ],
         },
       ],
+      clip: openclawSkills,
       credit: [
         "Sources: ",
         {

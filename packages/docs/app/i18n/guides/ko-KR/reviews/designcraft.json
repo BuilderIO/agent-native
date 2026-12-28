@@ -105,8 +105,8 @@
       "t": "여기 제공되는 버전인 웹용 DesignCraft 0.22.0을 사용했습니다. .indd 가져오기와 PDF/X는 별도의 0.23.0 명령줄 도구로 확인했습니다. .indd 파일 네 개가 모두 거기서 열렸지만 각각 텍스트를 잃었습니다. 원본 글꼴이 없으면 한 전단지에서 24곳에서 텍스트가 들어가지 않았고, 원본 글꼴과 사진을 모두 설치해도 28페이지 소책자에서 프레임 세 개가 텍스트를 잘라냈습니다."
     },
     "rev:designcraft:method[1][0]": {
-      "h": "9a54990ef9e8",
-      "t": "InDesign은 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합에서는 만점으로 계산합니다."
+      "h": "efc4a616a151",
+      "t": "InDesign은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
@@ -157,12 +157,12 @@
       "t": "이미지 폴더를 선택하자 사라졌던 이미지가 복구됐지만, DesignCraft가 이미지 파일을 문서에 포함했습니다. EPS 이미지는 여전히 표시되지 않았습니다."
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "DesignCraft는 긴 기사를 얼마나 잘 다루나요?"
+      "h": "3a30a1b7efc0",
+      "t": "그림을 옮기면 텍스트가 줄 바꿈되나요?"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**기사 레이아웃을 완성한 뒤에도 사진을 옮길 수 있습니다.** 그림 한쪽의 열이 좁아지고 사진이 있던 자리를 채우는 모습을 확인해 보세요."
+      "h": "4ef76f12a95b",
+      "t": "**그림을 옮기면 열이 다시 흐릅니다.** 선이 그쪽으로 이동한 쪽에서는 짧아지고, 비워진 자리에서는 빈 공간을 채웁니다."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "오래된 InDesign 레이아웃을 다시 사용할 수 있나요?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**가져온 .indd 파일은 텍스트를 잃었습니다.** DesignCraft의 별도 가져오기 도구는 시도한 네 개를 모두 열었지만, 모든 파일에서 텍스트가 누락됐습니다."
+      "h": "deb83454920a",
+      "t": "DesignCraft의 별도 가져오기 도구는 시도한 .indd 파일 네 개를 모두 열었습니다. **모든 파일에서 텍스트가 사라졌습니다.**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft는 경고 없이 미주를 제거하기도 하며, .indd로 다시 저장할 수 없습니다."
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "레이아웃 스타일을 바꾸기는 얼마나 쉬운가요?"
+      "h": "aba0aba645bb",
+      "t": "뉴스레터의 제목을 한 번에 모두 바꿀 수 있나요?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",
@@ -393,12 +393,12 @@
       "t": "무료 InDesign 대안 비교"
     },
     "orig:indesign:win.alt": {
-      "h": "65fb5a69c25a",
-      "t": "InDesign으로 만든 Open-o-Meter 워크시트로, 빨간색 질문 열 개와 완전 비공개에서 완전 공개까지의 척도가 표시되어 있음"
+      "h": "6faf8f5d7eb1",
+      "t": "왼쪽 페이지에 상파울루 대성당 사진이 있고 오른쪽에는 두 단의 텍스트 위에 제목 프레임이 선택된 Adobe InDesign 2027 화면"
     },
     "orig:indesign:slides[0].alt": {
-      "h": "65fb5a69c25a",
-      "t": "InDesign으로 만든 Open-o-Meter 워크시트로, 빨간색 질문 열 개와 완전 비공개에서 완전 공개까지의 척도가 표시되어 있음"
+      "h": "6faf8f5d7eb1",
+      "t": "왼쪽 페이지에 상파울루 대성당 사진이 있고 오른쪽에는 두 단의 텍스트 위에 제목 프레임이 선택된 Adobe InDesign 2027 화면"
     },
     "orig:indesign:perf.summary": {
       "h": "4d4e7318c253",
@@ -503,6 +503,14 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "이 페이지에서 앱을 사용한다면 IDML 사본도 요청하세요. 여기서 확인한 형식입니다."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft 웹 앱 내보내기 대화상자에서 Commercial Printing 사전 설정의 PDF/X Standard가 처음에 None으로 설정되어 있고 PDF/X-4를 선택하면 Preset 레이블이 Custom으로 바뀌며 취소를 누르면 내보내지 않고 대화상자가 닫힙니다"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft 웹 에디션에서 Window, Utilities, Data Merge를 열면 No data source가 표시되고 Select Data Source를 클릭해도 파일 선택기가 열리지 않으며 Pass csv, rows, or bytes from the control channel 메시지가 표시되고 패널을 닫으면 초대 레이아웃으로 돌아갑니다"
     }
   }
 }

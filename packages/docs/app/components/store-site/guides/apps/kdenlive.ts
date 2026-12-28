@@ -1,4 +1,9 @@
-import { clipSlide, kdenliveCaptions, kdenlivePlay } from "../clips";
+import {
+  clipSlide,
+  kdenliveCaptions,
+  kdenlivePlay,
+  kdenliveTimelineEdit,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -98,7 +103,12 @@ export const kdenlive: AppGuide = {
         {
           app: "Final Cut Pro library",
           cells: [
-            { status: "unknown", text: "No documented import" },
+            {
+              status: "missing",
+              text: "No library import listed",
+              source:
+                "https://docs.kdenlive.org/en/user_interface/menu/file_menu.html",
+            },
             "We found no documented way to open a Final Cut Pro library directly in Kdenlive.",
           ],
         },
@@ -138,7 +148,7 @@ export const kdenlive: AppGuide = {
   studies: {},
   method: [
     [
-      "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Premiere Pro is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "For Kdenlive’s Compatibility grade, we tried three Premiere projects published for a file converter, with our own stand-in footage, in Kdenlive 26.12.0 on macOS 26.6.2. Each time it said it couldn’t open the file.",
@@ -254,29 +264,30 @@ export const kdenlive: AppGuide = {
     {
       kind: "story",
       id: "can-you-trust-kdenlive-with-an-important-project",
-      heading: "Can you trust Kdenlive with an important project?",
+      heading: "What can I recover if an edit goes wrong?",
       blocks: [
         {
           text: [
-            "**It depends whom you ask.** One editor has made documentaries in Kdenlive for seven years, and another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
+            "**Kdenlive makes a backup each time you save.** File > Open Backup File lets you reach earlier versions from the last hour, day and week.",
           ],
         },
         {
           text: [
-            "**You can go back to an earlier save.** Kdenlive makes a backup each time you save and keeps older ones from the last hour, day and week. Choose Open Backup File in the File menu to open one.",
+            "One editor has made documentaries in Kdenlive for seven years, and another reported losing work less often than in Premiere Pro. A third reported crashes in earlier versions.",
           ],
         },
         {
           text: [
-            "**We haven’t tested crash recovery**, so we can’t say how much of an edit you’d get back.",
+            "We haven’t tested crash recovery, so we can’t say how much work you’d get back after the last save.",
           ],
         },
       ],
+      clip: kdenliveTimelineEdit,
     },
     {
       kind: "story",
       id: "can-kdenlive-do-serious-color-work",
-      heading: "Can Kdenlive do serious color work?",
+      heading: "Can I grade 10-bit footage without losing color depth?",
       blocks: [
         {
           images: [
@@ -291,7 +302,7 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**Yes, for most videos, but 10-bit footage can lose its extra depth.** Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture.",
+            "**You can lose the extra color depth of 10-bit footage when you add effects or transitions.** Separate wheels change the shadows, midtones and highlights, and the scopes show what each move does to the picture.",
           ],
         },
         {
@@ -301,12 +312,12 @@ export const kdenlive: AppGuide = {
         },
         {
           text: [
-            "**You can match two shots by looking at the scopes instead of guessing.** You can also load a ready-made look, called a LUT.",
+            "The scopes also help you match the color of two shots. You can also load a ready-made look, called a LUT.",
           ],
         },
         {
           text: [
-            "**Filming in 10-bit to push the color later may not pay off.** A finished video ",
+            "Kdenlive’s export guide says a finished video ",
             {
               text: "keeps that extra depth",
               href: "https://docs.kdenlive.org/en/exporting/render.html",

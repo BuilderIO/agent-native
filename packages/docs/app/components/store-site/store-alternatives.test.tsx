@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import { assert, expect, it, vi } from "vitest";
 
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
+import en from "../../i18n/en-US";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import * as bundles from "../../lib/guides-i18n.server";
 import { localizedSpeed } from "../../lib/store-report.server";
@@ -28,17 +29,56 @@ import {
 } from "./store-alternatives-data";
 import { appClip } from "./store-app-clips";
 import { feedbackMarkdown } from "./store-community-data";
+import { comparisonPage } from "./store-comparison";
 import { appScreenshots, isReleased, storeApps } from "./store-content";
 import { hasGuideTimings } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
-import { modsForApp } from "./store-mods-data";
+import { isReleasedMod, modsForApp } from "./store-mods-data";
 import { FeatureReport } from "./store-photo-report";
 import type { FeatureGrid } from "./store-photo-report-data";
 import { appValues, originalValues } from "./store-scoring";
 import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
+
+it.each(DOCS_LOCALES.slice(1))(
+  "lists the same installable mods in %s as in English, including inactive tabs",
+  async (locale) => {
+    const messages = await loadDocsMessages(locale);
+    assert(messages);
+    for (const guide of alternatives) {
+      const expected = comparisonPage("en-US", en, guide).tasks;
+      const actual = comparisonPage(locale, messages, guide).tasks;
+      expect(actual.map(({ mod }) => mod.id).sort()).toEqual(
+        expected.map(({ mod }) => mod.id).sort(),
+      );
+      expect(actual.every(({ mod }) => isReleasedMod(mod))).toBe(true);
+    }
+  },
+);
+
+it("shows a non-indexed mod only with its translated name and summary", () => {
+  const guide = alternatives.find((g) => g.slug === "google-photos");
+  assert(guide);
+  const id = "immich-library-shortcuts";
+  function visible(name: string, summary: string) {
+    const store = {
+      ...en.store,
+      modNames: { ...en.store.modNames, [id]: name },
+      modSummaries: { ...en.store.modSummaries, [id]: summary },
+    };
+    const page = comparisonPage(
+      "de-DE",
+      { alternatives: en.alternatives, store },
+      guide,
+    );
+    return page.tasks.some((task) => task.mod.id === id);
+  }
+  expect(visible("Tastenkürzel", "Fotos öffnen")).toBe(true);
+  expect(visible("", "Fotos öffnen")).toBe(false);
+  expect(visible("Tastenkürzel", "")).toBe(false);
+});
 
 it("keeps the same two outside editors on the English and German Typora pages", () => {
   const guide = alternatives.find(({ slug }) => slug === "typora");
@@ -359,7 +399,11 @@ it.each([
     // oracle-change: Design guides now surface the same published mods as the Store catalog.
     expect(
       page.tasks.filter((t) => t.mod.app === app).map((t) => t.mod.id),
-    ).toEqual(modsForApp(app).map((m) => m.id));
+    ).toEqual(
+      modsForApp(app)
+        .filter(isReleasedMod)
+        .map((m) => m.id),
+    );
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
         <MemoryRouter initialEntries={[path]}>
@@ -453,7 +497,11 @@ it("leads the Figma guide with FigCraft and OpenPencil before Agent-Native Desig
   ]);
   expect(
     page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
-  ).toEqual(modsForApp("figcraft").map((m) => m.id));
+  ).toEqual(
+    modsForApp("figcraft")
+      .filter(isReleasedMod)
+      .map((m) => m.id),
+  );
   const html = renderToStaticMarkup(
     <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
       <MemoryRouter initialEntries={[path]}>
@@ -887,7 +935,7 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
       "Shotcut would score 45.1 instead of 23.9, still a D.",
     );
     expect(text).toContain(
-      "We timed FilmCraft’s Mac app, not the web edition that Get installs.",
+      "FilmCraft’s speed grade applies to the Mac app. Get installs the web edition, so it may feel different.",
     );
   }
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
@@ -1406,10 +1454,7 @@ it.each([
     "arc",
     "Leistung (Brave Browser): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
   ],
-  [
-    "solidworks",
-    "Wir haben die Geschwindigkeit von SolidCraft 0.71.0 auf einem Mac gemessen.",
-  ],
+  ["solidworks", "Wir haben SolidCraft 0.71.0 unter Windows gemessen."],
   [
     "lightroom",
     "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo.",
@@ -1473,6 +1518,24 @@ it.each([
           </MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      if (slug === "photoshop") {
+        const review = sitePathForLocale("/apps/reviews/photocraft/", locale);
+        assert(
+          html.includes('href="' + review + '#template-test"'),
+          "Keep the review language and section",
+        );
+        for (const section of ["matrix", "prices"]) {
+          const content = html
+            .split('id="' + section + '"')
+            .at(1)
+            ?.split("</section>")
+            .at(0);
+          assert(
+            content?.includes('href="' + review + '"'),
+            path + section + " missing " + review,
+          );
+        }
+      }
       for (const id of ids) {
         const row = page.scores?.find((item) => item.id === id);
         assert(row, path + id);
@@ -1483,8 +1546,13 @@ it.each([
           decodeHtml(html).includes(note);
         // oracle-change: Paired trials explain all rows together, including rows without an individual note.
         const paired = page.fieldwork?.trial?.pairedGradeNotice;
+        // oracle-change: GIMP and PhotoCraft are now graded in the test with Photoshop itself, so no mismatch is left to explain beside them.
+        const direct =
+          page.fieldwork?.trial?.runs.some((run) => run.app === "PhotoCraft") &&
+          ["gimp", "photocraft"].includes(id);
         expect(
           row.performance === null ||
+            direct ||
             translated ||
             Boolean(paired && decodeHtml(html).includes(paired)),
         ).toBe(true);
@@ -1624,3 +1692,60 @@ for (const { slug, names, sources } of [
     },
   );
 }
+
+// oracle-change: The Midjourney page’s grades now come from one test, so it has no two-test notice.
+it.each(["conductor", "tableplus", "substance-3d-designer"])(
+  "links German %s grades to timings and translates the two-test notice",
+  async (slug) => {
+    const path = "/de-de/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug, locale: "de-de" },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error(path);
+    const messages = await loadDocsMessages("de-DE");
+    assert(messages);
+    const renderPage = (data: typeof page) =>
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="de-DE"
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={data} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+    const checkLinks = (html: string) => {
+      expect(html.includes('id="performance"')).toBe(true);
+      expect(html.split("<tbody")[1]?.split("</tbody>")[0]).toContain(
+        'href="#performance"',
+      );
+    };
+    const html = renderPage(page);
+    checkLinks(html);
+    expect(html.includes("Speed grades here come from two tests")).toBe(false);
+    expect(
+      html.includes(
+        page.separateTests?.linked
+          ? "war in zwei Tests dabei"
+          : "kommt in zwei Vergleichen vor",
+      ),
+    ).toBe(true);
+    if (slug === "midjourney") {
+      const fieldwork = page.fieldwork;
+      assert(fieldwork?.trial);
+      checkLinks(
+        renderPage({
+          ...page,
+          fieldwork: {
+            ...fieldwork,
+            trial: undefined,
+            additionalTrials: [fieldwork.trial],
+          },
+        }),
+      );
+    }
+  },
+);

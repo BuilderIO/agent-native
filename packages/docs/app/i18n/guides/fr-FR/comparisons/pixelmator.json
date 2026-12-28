@@ -249,12 +249,12 @@
       "t": "**Les utilisateurs signalent des plantages dans PhotoCraft, encore en alpha précoce.** Les détourages nécessitaient un nettoyage sur le Mac, et il n’y a pas d’outil d’agrandissement IA."
     },
     "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Une scène de port inventée ouverte dans PhotoCraft, avec un calque de réglage Luminosité et contraste. Faire glisser Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
+      "h": "c9601c587c8c",
+      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
     },
     "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Une scène de port inventée ouverte dans PhotoCraft, avec un calque de réglage Luminosité et contraste. Faire glisser Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
+      "h": "c9601c587c8c",
+      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
     },
     "alt:pixelmator:app:photocraft.slides[1].alt": {
       "h": "69afae2c877d",
@@ -393,8 +393,8 @@
       "t": "16 sur 19 ont réussi"
     },
     "alt:pixelmator:compat.table.row[1].c[2]": {
-      "h": "ef03ef236683",
-      "t": "**Aucun de nos dix fichiers PXD ne s’est ouvert.** Avec des fichiers Photoshop en calques, 16 modèles sur 19 ont conservé leur apparence et notre modification."
+      "h": "c60ee4402a11",
+      "t": "**Un PSD avec calques est le meilleur point de départ.** La plupart des modèles Photoshop ont conservé à la fois leur apparence et notre modification."
     },
     "alt:pixelmator:cred[0].text": {
       "h": "8addad66a108",
@@ -409,8 +409,8 @@
       "t": "Les extraits en noir et blanc et sur la luminosité montrent la version web de PhotoCraft."
     },
     "orig:pixelmator:plans": {
-      "h": "ef4aa840f60f",
-      "t": "Vous pouvez **acheter Pixelmator Pro pour Mac en un seul paiement de $49.99** ou vous abonner à Apple Creator Studio pour $12.99 par mois ou $129 par an. L’application incluse dans l’abonnement propose Warp.\n\nApple a publié la version 3.8 de l’application Mac à achat unique en avril 2026. Nous avons testé la version 5.0 de l’application incluse dans l’abonnement.\n\nPrix aux États-Unis vérifiés en décembre 2026."
+      "h": "599608ac1b02",
+      "t": "Vous pouvez **acheter Pixelmator Pro pour Mac une seule fois pour $49.99** ou vous abonner à Apple Creator Studio pour $12.99 par mois ou 129 $ par an. L'application par abonnement inclut Warp.\n\nLes exemples ici utilisent l'application par abonnement, version 5.0. Apple a publié la version 3.8 de l'application Mac autonome en avril 2026.\n\nPrix aux États-Unis vérifiés en décembre 2026."
     },
     "orig:pixelmator:guideLink": {
       "h": "272bc10d70d7",
@@ -453,8 +453,8 @@
       "t": "pour modifier rapidement un PSD dans un navigateur"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "a7c0c1ade280",
-      "t": "**Pixelmator Pro a ouvert et redimensionné notre grand PSD plus vite**, vous passez donc moins de temps à attendre avant de commencer une modification. Compositor a gagné environ une seconde sur l’exportation PNG.\n\nNous avons mesuré une version de Compositor plus ancienne que celle utilisée pour la plupart des vérifications de fonctionnalités. PhotoCraft ne faisait pas partie de cette comparaison.\n\nLe 27 décembre, nous avons mesuré les trois applications avec une autre image. Les applications continuaient parfois à travailler entre deux clics pendant l’enregistrement. Compter ce temps changerait chaque note et l’application qui enregistre le plus vite, alors nous avons laissé ce second test sans note."
+      "h": "3c0b59769314",
+      "t": "**Pixelmator Pro a ouvert et redimensionné notre gros PSD plus vite**, donc vous attendez moins avant de commencer une modification. Compositor a gagné environ une seconde sur l'export PNG.\n\nLes notes de vitesse couvrent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions Compositor ici sont issues de 2.1.1.\n\nPhotoCraft a rejoint une comparaison séparée le 27 décembre avec une image différente. Les applications enregistraient parfois en arrière-plan entre les clics. Compter ce travail changeait chaque note et l'application qui enregistrait le plus vite, donc ces résultats ne sont pas notés."
     },
     "orig:pixelmator:perf.scope": {
       "h": "2b4574c24087",
@@ -497,12 +497,12 @@
       "t": "**Seul Pixelmator Pro propose des modèles prêts à l’emploi** et, dans la version avec abonnement, l’agrandissement par IA. Les trois applications gèrent les calques, les masques, le texte, les changements de couleur et l’exportation PNG.\n\nPhotoCraft modifie directement les fichiers CMJN et est le seul logiciel présenté ici à proposer des versions officielles pour Windows et Linux."
     },
     "cmp:pixelmator:takeaway": {
-      "h": "d533abf105c8",
-      "t": "**Gardez Pixelmator Pro si vous devez encore rouvrir d’anciens projets .pxd** ou si vous dépendez de ses modèles prêts à l’emploi. Aucun des deux éditeurs gratuits n’ouvre directement les fichiers Pixelmator Pro.\n\nSi vous avez déjà payé une fois et si l’application fait ce qu’il vous faut, gardez-la. Pour Warp seul, les deux applications gratuites offrent une option gratuite.\n\n**Choisissez Compositor pour des retouches rapides, des affiches et des couvertures** sur un Mac Apple silicon avec macOS 26 ou plus récent. Il a moins de panneaux à apprendre, mais l’export d’un PSD transforme le texte en pixels.\n\n**Choisissez PhotoCraft si vous échangez des fichiers Photoshop** ou si vous utilisez aussi Windows ou Linux. Le texte modifiable a survécu dans l’application Mac de PhotoCraft, même si les détourages nécessitaient un nettoyage et que ses éditeurs la qualifient encore d’alpha précoce."
+      "h": "9dff4eff8962",
+      "t": "**Gardez Pixelmator Pro si vous avez encore besoin de rouvrir d'anciens projets .pxd** ou si vous comptez sur ses modèles prêts à l'emploi. Aucun des éditeurs gratuits n'ouvre directement les fichiers Pixelmator Pro.\n\nSi vous avez déjà payé une seule fois et que l'application fait ce qu'il vous faut, gardez-la. Si tout ce que vous voulez, c'est Warp, les deux alternatives l'incluent gratuitement.\n\n**Choisissez Compositor pour des retouches rapides, des affiches et des couvertures** sur un Mac Apple silicon avec macOS 26 ou ultérieur. Il a moins de panneaux à apprendre, mais exporter un PSD transforme le texte en pixels.\n\n**Choisissez PhotoCraft si vous échangez des fichiers Photoshop** ou si vous utilisez aussi Windows ou Linux. Le texte modifiable a survécu dans l'application Mac de PhotoCraft, même si les détours ont nécessité un nettoyage et que ses créateurs le qualifient encore d'alpha précoce."
     },
     "cmp:pixelmator:method": {
-      "h": "8d4433576f9c",
-      "t": "Les fonctionnalités viennent de la documentation de chaque application et de l’utilisation des applications. Le score correspond à la part de la liste couverte par une application, la prise en charge partielle comptant pour moitié. A vaut 90 ou plus, B 75 ou plus, C 50 ou plus, et tout ce qui est en dessous vaut D.\n\nNous avons noté Pixelmator Pro 5.0, la version par abonnement d’Apple Creator Studio. Nous n’avons pas exécuté l’application à 49,99 $ en achat unique, alors elle manque peut-être certaines de ces fonctionnalités. Dans 5.0, nous avons ouvert un PSD à sept calques et pu sélectionner séparément le titre, le masque et le réglage Curves. Nous ne l’avons pas modifié ni renvoyé à Photoshop.\n\nNous avons utilisé Remove Background une fois sur une photo de hibou, et Repair Selection une fois sur une photo de bus. Le contour autour du bus était le même que celui que nous avions utilisé dans les applications gratuites. Nous ne comptons pas un essai antérieur avec un pinceau large, qui couvrait beaucoup plus de la photo et faisait moins bien. Deux réviseurs IA ont jugé les trois captures du bus sans savoir quelle application avait produit chacune. Tous deux ont dit partly pour Compositor. Ils n’étaient pas d’accord sur Pixelmator Pro : l’un a dit yes et l’autre partly. Nous avions décidé à l’avance d’utiliser partly si cela arrivait. Ils n’étaient pas d’accord non plus sur PhotoCraft : l’un a dit partly et l’autre no. Nous avons utilisé partly là aussi. Nous avons aussi essayé huit autres fonctionnalités dans 5.0 avec des fichiers d’échantillon : dessiner avec l’outil plume, modifier un SVG, rogner une vidéo, exporter pour le web, enregistrer en CMYK, Warp, l’outil de clonage et Super Resolution. Nous avons ouvert une photo de papillon dans Pixelmator Pro 5.0 pour montrer les commandes de couleur.\n\nNous avons ouvert la zone de description d’image mais n’avons pas généré d’image. Nous avons confirmé la génération d’images, le rognage et le redressement, ainsi que l’édition sur iPad dans la documentation d’Apple le 26 décembre 2026. Les fonctionnalités restantes viennent du guide utilisateur, de la page produit et des fiches App Store d’Apple.\n\nPhotoCraft obtient un demi-point pour les photos RAW. Son édition web, celle que Get installe, a développé et enregistré celle que nous avons essayée, mais l’aperçu est resté vide.\n\nPhotoCraft était en version 0.24.6. Nous avons modifié des PSD en calques et lancé les vérifications de détourage et de suppression d’objets dans son application Mac.\n\nNous avons développé dix fichiers RAW avec son outil en ligne de commande. Dans l’édition web, nous avons éclairci un Canon CR2 et l’avons enregistré en PSD.\n\nGet installe l’édition web, aussi en version 0.24.6. Les autres fonctionnalités de PhotoCraft viennent de sa documentation.\n\nCompositor était en version 2.1.1. Dans son application Mac, nous avons lancé les vérifications de détourage et de suppression d’objets sur les mêmes photos. Nous avons lancé nos vérifications PSD dans la version 1.9.5. Deux sont ressorties fausses, alors nous les avons répétées dans 2.1.1. Les deux sont encore ressorties fausses. Dans notre copie de test 2.1.1, nous avons désactivé l’accès Internet, les vérifications de mises à jour et l’accès aux dossiers utilisés par les outils de codage IA, et n’avons changé aucun autre réglage. Les autres fonctionnalités de Compositor viennent de sa documentation et de son code.\n\nPixelmator Pro est la référence pour son propre format, alors nous ne l’avons pas testé séparément. Il compte pour la note maximale dans Overall.\n\nNous avons essayé les mêmes 10 fichiers .pxd publiés sur un Mac dans Compositor 2.1.1 et l’édition web 0.24.6 de PhotoCraft dans Chrome 159. Compositor n’a pas pu les lire et PhotoCraft a rejeté le type de fichier.\n\nLes 16 réussites sur 19 aux modèles PSD de PhotoCraft étaient dans l’édition web. Les comptes de fichiers PSD dans les avis des applications gratuites concernent Photoshop, pas Pixelmator Pro.\n\nNous comptons les mois avec une sortie datée sur les 12 derniers mois complets ou, pour une application plus récente, sur les mois complets écoulés depuis sa sortie. Une application avec moins de six mois complets doit aussi compter deux mises à jour publiques après sa première sortie, à au moins deux semaines d’écart. Pour Pixelmator Pro, nous comptons les deux éditions Mac.\n\nLes sources des avis utilisateurs de chaque application sont répertoriées avec ses rapports. La note correspond à la part d’avis positifs, les rapports mitigés comptant pour moitié, et une application a besoin d’au moins 3 rapports au total pour en obtenir une. Les commentaires venant de GitHub ne comptent jamais, parce que les gens s’y rendent pour signaler des problèmes."
+      "h": "1032a98986e8",
+      "t": "Dans l'application web de LightCraft, 6 lots sur 8 avec une photo RAW de 42 mégapixels ont planté. Les quatre exports individuels de 45 à 60 mégapixels ont aussi planté.\n\nLes fonctions viennent de la documentation de chaque application et de leur utilisation. Le score est la part de la liste couverte par une application, avec un soutien partiel comptant pour moitié. A vaut 90 ou plus, B vaut 75 ou plus, C vaut 50 ou plus, et tout ce qui est inférieur vaut D.\n\nNous avons noté Pixelmator Pro 5.0, la version par abonnement d'Apple Creator Studio. Nous n'avons pas essayé l'application à $49.99 en paiement unique, donc elle peut manquer certaines de ces fonctions. Dans 5.0, nous avons ouvert un PSD à sept calques et pu sélectionner séparément le titre, le masque et le réglage Courbes. Nous ne l'avons ni modifié ni renvoyé à Photoshop.\n\nNous avons utilisé Supprimer l'arrière-plan une fois sur une photo de hibou, et Réparer la sélection une fois sur une photo de bus. Le contour autour du bus était le même que dans les applications gratuites. Nous ne comptons pas un essai antérieur avec un pinceau large, qui couvrait beaucoup plus de la photo et faisait moins bien. Deux évaluateurs IA ont jugé les trois photos du bus sans savoir quelle application les avait produites. Les deux ont dit partiellement pour Compositor. Ils ont divergé sur Pixelmator Pro : l'un a dit oui et l'autre a dit partiellement. Nous avions décidé à l'avance d'utiliser partiellement si cela se produisait. Ils ont aussi divergé sur PhotoCraft : l'un a dit partiellement et l'autre a dit non. Nous avons aussi utilisé partiellement. Nous avons aussi essayé huit fonctions supplémentaires dans 5.0 avec des fichiers exemples : dessiner avec l'outil plume, modifier un SVG, rogner une vidéo, exporter pour le web, enregistrer en CMJN, Warp, l'outil clone et Super Résolution. Nous avons ouvert une photo de papillon dans Pixelmator Pro 5.0 pour montrer les commandes de couleur.\n\nNous avons ouvert la zone de description d'image mais n'avons pas généré d'image. Nous avons confirmé la génération d'image, le recadrage et le redressement, et la modification sur iPad dans la documentation d'Apple le 26 décembre 2026. Les fonctions restantes viennent du guide utilisateur, de la page produit et des fiches App Store d'Apple.\n\nPhotoCraft obtient un demi-crédit pour les photos RAW. Son édition web, celle que Get installe, a développé et enregistré celle que nous avons essayée, mais l'aperçu est resté vide.\n\nPhotoCraft était en version 0.24.6. Nous avons modifié des PSD avec calques et lancé les vérifications de détourage et de suppression d'objet dans son application Mac.\n\nNous avons développé dix fichiers RAW avec son outil en ligne de commande. Dans l'édition web, nous avons éclairci un Canon CR2 et l'avons enregistré en PSD.\n\nGet installe l'édition web, aussi en version 0.24.6. Les autres fonctions de PhotoCraft viennent de sa documentation.\n\nCompositor était en version 2.1.1. Dans son application Mac, nous avons lancé les vérifications de détourage et de suppression d'objet sur les mêmes photos. Nous avons lancé nos vérifications PSD dans la version 1.9.5. Deux sont sorties fausses, donc nous les avons répétées dans 2.1.1. Les deux sont encore sorties fausses. Dans notre copie de test 2.1.1, nous avons désactivé l'accès internet, les vérifications de mise à jour et l'accès aux dossiers utilisés par les outils de code IA, et n'avons modifié aucun autre réglage. Les autres fonctions de Compositor viennent de sa documentation et de son code.\n\nPixelmator Pro est la référence pour son propre format, donc sa Compatibilité indique Natif. À l'ensemble, il est laissé de côté.\n\nNous avons essayé les mêmes 10 fichiers .pxd publiés sur un Mac dans Compositor 2.1.1 et l'édition web 0.24.6 de PhotoCraft dans Chrome 159. Compositor n'a pas pu les lire et PhotoCraft a refusé le type de fichier.\n\nLes 16 réussites sur 19 modèles PSD de PhotoCraft étaient dans l'édition web. Les nombres de fichiers PSD dans les évaluations des applications gratuites concernent Photoshop, pas Pixelmator Pro.\n\nNous comptons les mois avec une version datée sur les 12 derniers mois complets ou, pour une application plus récente, sur les mois complets depuis sa sortie. Une application de moins de six mois a aussi besoin de deux mises à jour publiques après sa première version, à au moins deux semaines d'intervalle. Pour Pixelmator Pro, nous comptons les deux éditions Mac.\n\nLes sources de retours utilisateurs de chaque application sont listées avec ses rapports. La note est la part positive, avec les rapports mitigés comptant pour moitié, et une application a besoin d'au moins 3 rapports au total pour en obtenir une. Les commentaires GitHub ne comptent jamais, car les gens y vont pour signaler des problèmes."
     },
     "cmp:pixelmator:row:layers-and-groups.note": {
       "h": "cf8878e4f686",
@@ -521,8 +521,8 @@
       "t": "Dans les trois applications, prévoyez quelques retouches après avoir supprimé un grand objet. Sur la même photo de bus, après avoir tracé un contour et lancé une fois le remplissage automatique dans chaque application, la version par abonnement de Pixelmator Pro s’en est le mieux sortie, mais elle a laissé un morceau de colline en double et une pile de rochers dédoublée. Compositor a laissé un trou dans l’horizon et l’application Mac de PhotoCraft a laissé un amas de rochers répétés avec un contour visible. Les deux applications gratuites ont supprimé une petite étoile, que nous n’avons pas essayé d’enlever dans Pixelmator Pro."
     },
     "cmp:pixelmator:row:remove-a-background.note": {
-      "h": "299c5ff7e6da",
-      "t": "Nous avons essayé l’outil automatique de chaque application sur une photo de chouette. La version par abonnement de Pixelmator Pro a conservé la plupart des plumes fines, mais a laissé apparaître un peu d’arrière-plan entre les plumes d’une oreille et estompé la pointe claire de l’autre. Supprimer l’arrière-plan dans Compositor a enlevé presque tout l’arrière-plan, mais a laissé une petite zone entre les plumes d’une oreille et coupé les plumes les plus fines. Un clic dans l’application Mac de PhotoCraft a laissé la majeure partie de l’arrière-plan autour de la chouette. Même en traçant un rectangle autour d’elle, il en restait derrière sa tête et entre ses aigrettes."
+      "h": "0a1f8c0eaded",
+      "t": "Le détourage automatique de Pixelmator Pro a conservé la plupart des plumes fines du hibou dans l'application par abonnement. Un peu d'arrière-plan transparaissait dans une oreille, et la pointe pâle de l'autre s'est estompée. Compositor a retiré presque tout l'arrière-plan mais a coupé les plumes les plus fines et laissé une tache dans une oreille. PhotoCraft pour Mac a laissé la plupart de l'arrière-plan en place. Même en dessinant un cadre autour du hibou, il en restait derrière sa tête et entre ses aigrettes."
     },
     "cmp:pixelmator:row:editable-text.note": {
       "h": "a4bde3cde8d6",
@@ -661,8 +661,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "a7c0c1ade280",
-      "t": "**Pixelmator Pro a ouvert et redimensionné notre grand PSD plus vite**, vous passez donc moins de temps à attendre avant de commencer une modification. Compositor a gagné environ une seconde sur l’exportation PNG.\n\nNous avons mesuré une version de Compositor plus ancienne que celle utilisée pour la plupart des vérifications de fonctionnalités. PhotoCraft ne faisait pas partie de cette comparaison.\n\nLe 27 décembre, nous avons mesuré les trois applications avec une autre image. Les applications continuaient parfois à travailler entre deux clics pendant l’enregistrement. Compter ce temps changerait chaque note et l’application qui enregistre le plus vite, alors nous avons laissé ce second test sans note."
+      "h": "3c0b59769314",
+      "t": "**Pixelmator Pro a ouvert et redimensionné notre gros PSD plus vite**, donc vous attendez moins avant de commencer une modification. Compositor a gagné environ une seconde sur l'export PNG.\n\nLes notes de vitesse couvrent Compositor 1.9.5 et Pixelmator Pro. La plupart des fonctions Compositor ici sont issues de 2.1.1.\n\nPhotoCraft a rejoint une comparaison séparée le 27 décembre avec une image différente. Les applications enregistraient parfois en arrière-plan entre les clics. Compter ce travail changeait chaque note et l'application qui enregistrait le plus vite, donc ces résultats ne sont pas notés."
     },
     "cmp:pixelmator:trial.method": {
       "h": "71afd8c69b2a",
@@ -721,8 +721,8 @@
       "t": "Et si je retouche surtout des photos RAW ?"
     },
     "cmp:pixelmator:qa[4][1]": {
-      "h": "ba8aaacb1c5c",
-      "t": "**L’app Mac gratuite de LightCraft peut trier et modifier toute une collection de photos.** Les éditeurs présentés ici se concentrent sur une image à la fois.\n\nDans l’app web de LightCraft, 6 lots sur 8 avec une photo RAW de 42 mégapixels ont planté. Les quatre exportations individuelles de 45 à 60 mégapixels ont également planté."
+      "h": "202ec769b2c2",
+      "t": "**L'application Mac gratuite de LightCraft peut trier et modifier toute une collection de photos.** Les éditeurs ici se concentrent sur une image à la fois.\n\nPour les photos RAW haute résolution, restez avec l'application Mac. L'application web a planté sur la plupart des lots contenant une photo de 42 mégapixels et sur chaque export individuel essayé de 45 à 60 mégapixels."
     },
     "cmp:pixelmator:qa[4][2]": {
       "h": "ee8612879576",
@@ -749,8 +749,32 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "d555a19bb504",
-      "t": "Nous avons chronométré l’ouverture, l’exportation PNG et l’enregistrement PSD contre Compositor sur un Mac M4 avec un PSD en couches de 604 MB. PhotoCraft n’a pas pu ouvrir le fichier plus grand que nous avons utilisé pour Pixelmator Pro, donc nous ne les avons pas chronométrés directement."
+      "h": "5b934bb12fde",
+      "t": "Nous avons chronométré l’ouverture, l’exportation PNG et l’enregistrement PSD par rapport à Compositor sur un M4 Mac avec un PSD multicouche de 604 MB. PhotoCraft n’a pas pu ouvrir le fichier plus volumineux dans le test principal de Pixelmator Pro."
+    },
+    "cmp:pixelmator:add[0].scope": {
+      "h": "d29af73a8ecd",
+      "t": "Trois séries sur un M5 Mac · 27 décembre 2026"
+    },
+    "cmp:pixelmator:add[0].summary": {
+      "h": "fc19d0952dd4",
+      "t": "PhotoCraft a exporté le PNG complet le plus rapidement. Compositor a enregistré le PSD avec calques le plus rapidement. Ces résultats sont distincts des notes principales."
+    },
+    "cmp:pixelmator:add[0].method": {
+      "h": "57e32749c31c",
+      "t": "Nous avons ouvert le même PSD à trois calques sur un M5 Mac équipé de 48 GB de mémoire et de macOS 27.2. L’ouverture comprenait la sélection d’un autre calque et la confirmation de l’invite de mémoire de PhotoCraft. Nous avons compté le travail effectué pendant l’affichage de la boîte de dialogue d’enregistrement jusqu’à la dernière modification du fichier. Les neuf PSD enregistrés se sont tous rouverts avec leurs trois calques nommés."
+    },
+    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
+      "h": "3fae2434e436",
+      "t": "Cette note dépend de ce que nous comptons. Pixelmator Pro et PhotoCraft ont continué à travailler pendant que la fenêtre d’enregistrement était ouverte, et nous comptons ce travail. Sans lui, Pixelmator Pro obtiendrait un A (100), et Compositor (74.5) et PhotoCraft (73.9) un C. Nous ne savons pas quelle part de ce travail un utilisateur devrait attendre."
+    },
+    "cmp:pixelmator:add[0].gn[Compositor]": {
+      "h": "3fae2434e436",
+      "t": "Cette note dépend de ce que nous comptons. Pixelmator Pro et PhotoCraft ont continué à travailler pendant que la fenêtre d’enregistrement était ouverte, et nous comptons ce travail. Sans lui, Pixelmator Pro obtiendrait un A (100), et Compositor (74.5) et PhotoCraft (73.9) un C. Nous ne savons pas quelle part de ce travail un utilisateur devrait attendre."
+    },
+    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
+      "h": "3fae2434e436",
+      "t": "Cette note dépend de ce que nous comptons. Pixelmator Pro et PhotoCraft ont continué à travailler pendant que la fenêtre d’enregistrement était ouverte, et nous comptons ce travail. Sans lui, Pixelmator Pro obtiendrait un A (100), et Compositor (74.5) et PhotoCraft (73.9) un C. Nous ne savons pas quelle part de ce travail un utilisateur devrait attendre."
     }
   }
 }

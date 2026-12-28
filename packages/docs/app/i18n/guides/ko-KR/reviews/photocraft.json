@@ -81,20 +81,20 @@
       "t": "**오려내기와 큰 영역 제거에는 직접 손봐야 합니다.** 작은 별은 깔끔하게 사라졌지만, 버스를 제거한 자리에는 Clone Stamp로 보정해야 하는 거친 흔적이 남았습니다."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "e21eb41baf04",
-      "t": "**빠르게 그린 곡선은 울퉁불퉁해 보일 수 있습니다.** 작은 하드 브러시로 그렸을 때 Photoshop은 매끄러운 선을 그렸지만 PhotoCraft에는 모서리가 남았습니다. 큰 소프트 브러시는 문제없었습니다."
+      "h": "136b0e846214",
+      "t": "**Mac 앱에서는 빠른 획이 거칠게 보일 수 있습니다.** 작은 하드 브러시는 촘촘한 루프에 모서리를 남겼습니다. 웹 에디션에서 빠르게 그린 곡선은 부드럽게 보였습니다."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "빨간색 조정 레이어를 숨긴 PhotoCraft의 Bug Nebula"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft에서 Brightness and Contrast 조정 레이어를 적용해 연 항구 장면입니다. Brightness를 0에서 64로 드래그하면 이미지가 밝아지고, 다시 0으로 되돌리면 처음 상태로 돌아옵니다."
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft의 Heceta Head 등대 사진입니다. 색상 및 톤(Color & Tone)의 밝기(Brightness) 슬라이더가 0%에서 +69%까지 드래그된 뒤 0%로 돌아갑니다."
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft에서 Brightness and Contrast 조정 레이어를 적용해 연 항구 장면입니다. Brightness를 0에서 64로 드래그하면 이미지가 밝아지고, 다시 0으로 되돌리면 처음 상태로 돌아옵니다."
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft의 Heceta Head 등대 사진입니다. 색상 및 톤(Color & Tone)의 밝기(Brightness) 슬라이더가 0%에서 +69%까지 드래그된 뒤 0%로 돌아갑니다."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -113,16 +113,16 @@
       "t": "Photoshop은 클릭 한 번으로 부엉이 주변 배경을 제거했습니다"
     },
     "rev:photocraft:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 레이어가 있는 PSD를 열고 저장하는 데도 더 빨랐고, 작업당 반 초 미만이 차이였습니다."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor는 604 MB PSD를 열고 전체 크기 PNG를 내보내는 데 걸린 시간이 PhotoCraft가 같은 Mac에서 걸린 시간의 약 절반이었다.** 레이어가 있는 PSD를 저장하는 데도 약 3분의 1초 더 빨랐다."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
       "t": "연간 미국 플랜에서는 Photoshop이 단독으로 월 22.99달러, Lightroom과 함께 월 19.99달러입니다."
     },
     "rev:photocraft:method[1][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop은 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점을 받는 것으로 계산합니다."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:photocraft:method[2][0]": {
       "h": "930322083d34",
@@ -141,8 +141,8 @@
       "t": "Get을 선택하면 Agent-Native가 패키징한 웹 버전이 설치됩니다. Photoshop 템플릿은 웹 버전에서, 작은 샘플 파일과 포스터는 PhotoCraft Mac 앱에서 열었습니다. RAW 사진 한 장은 웹 버전에서 현상했고, 열 장은 Mac 앱의 명령줄 도구로 현상했습니다. 색상 확인을 위해 두 Mac 앱에서 레이어가 있는 Hubble 사진의 Hue/Saturation 레이어 하나를 끄고 두 이미지를 비교했습니다. 기능 표에는 테스트와 제작사 문서 링크가 있습니다."
     },
     "rev:photocraft:method[5][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "브러시 선, 오려내기, 개체 제거와 Smart Object 교체에는 Mac 앱을 사용했습니다. 오려내기, 개체 제거와 교체는 기본 설정으로 진행했습니다. "
+      "h": "985d4ff51243",
+      "t": "PhotoCraft의 Mac 앱을 사용해 브러시 획을 Photoshop과 비교했습니다. 웹 에디션에서도 빠르게 곡선을 그어 봤는데, 크기나 경도를 조절해도 획이 달라지지 않았습니다. 잘라내기, 오브젝트 제거, Smart Object 교체에는 Mac 앱을 사용했습니다. 잘라내기, 오브젝트 제거, 교체에는 기본 설정을 유지했습니다."
     },
     "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
@@ -193,8 +193,8 @@
       "t": "PhotoCraft의 호환성 등급은 공개된 템플릿 19개를 기준으로 합니다."
     },
     "rev:photocraft:method[10][0]": {
-      "h": "14199c9f22e4",
-      "t": "사진: 빠르게 그린 고리에는 하드 브러시로 그렸을 때 모서리가 남았지만, 소프트 브러시로 그리면 선이 매끄러웠습니다. 한 번 클릭했을 때 올빼미 주변 배경 대부분이 남았습니다. 상자를 그리면 도움이 됐지만 가장자리는 여전히 정리해야 했습니다. Photoshop에서는 작은 하드 브러시로 빠르게 그려도 고리가 매끄럽게 유지됐습니다."
+      "h": "88228928ff72",
+      "t": "Mac용 PhotoCraft에서는 한 번의 클릭으로 올빼미 주변 배경이 많이 남았습니다. 상자를 그려 선택하니 도움이 됐지만, 여전히 가장자리를 다듬어야 했습니다."
     },
     "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
@@ -217,16 +217,12 @@
       "t": "결과 26개 모두 보기"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "브러시 선이 매끄럽게 그려지나요?"
+      "h": "1f60b98faff2",
+      "t": "마우스로 그린 곡선은 얼마나 매끈한가요?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**큰 부드러운 브러시는 부드러운 획을 만들었지만, 작고 딱딱한 브러시로 빠르게 그린 곡선은 각지게 나왔습니다.** 마우스로만 작업했습니다."
-    },
-    "rev:photocraft:story:brush-strokes.credit[0]": {
-      "h": "4dabf5d903d5",
-      "t": "더 많은 위치 정보를 보내는 마우스나 펜을 사용하면 곡선을 더 부드럽게 그릴 수 있습니다."
+      "h": "86a94df38b6a",
+      "t": "**Mac용 PhotoCraft에서는 큰 소프트 브러시로 부드러운 곡선을 얻을 수 있었습니다.** 작은 하드 브러시로 마우스를 빠르게 움직여 그린 촘촘한 루프는 각지게 나왔습니다. Photoshop에서는 그런 루프도 부드럽게 유지됐습니다."
     },
     "rev:photocraft:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -261,8 +257,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "사진에서 사물을 제거할 수 있나요?"
+      "h": "99914add5936",
+      "t": "객체를 제거한 뒤 PhotoCraft는 빈틈을 얼마나 잘 메우나요?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,12 +729,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "PhotoCraft 웹 에디션에서 같은 올빼미를 대상으로 Object Selection을 드래그하면 눈과 부리는 유지되지만 귀깃 두 개와 몸통은 놓치며, 레이어 마스크를 추가하면 나머지를 가릴 수 있다."
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "PhotoCraft 웹 에디션에서 Object Selection은 올빼미의 눈과 부리는 유지했지만 귀깃 두 개와 몸통은 놓쳤다. 레이어 마스크로 나머지를 가리고, Undo로 사진을 복원한다."
+      "h": "e896984049a5",
+      "t": "PhotoCraft 웹 에디션에서는 Object Selection이 올빼미의 눈과 부리는 유지했지만, 귀 깃 두 개와 몸통은 놓쳤습니다. 레이어 마스크를 적용하면 그 선택 범위 밖의 모든 것이 숨겨집니다."
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
@@ -747,6 +739,22 @@
     "rev:photocraft:story:cutouts.b[3].img[0].detail": {
       "h": "498b3f19aa47",
       "t": "상자 사용"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].t[0]": {
+      "h": "2f360b4f0e3c",
+      "t": "여기에서 제공되는 웹 에디션에서는 마우스로 빠르게 그린 획이 부드럽게 보였습니다. 브러시 설정을 바꿔도 선이 달라지지 않아, 하드 브러시와 소프트 브러시를 비교할 수 없었습니다."
+    },
+    "rev:photocraft:story:brush-strokes.clip.alt": {
+      "h": "be818efaafa0",
+      "t": "붓 도구가 선택된 빈 흰색 캔버스의 PhotoCraft 웹 편집기에서 캔버스를 가로질러 끌면 부드러운 검은 S자 곡선이 그려지고 히스토그램이 업데이트되며, 실행 취소하면 캔버스가 빈 상태로 돌아갑니다"
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "14b2225b4fec",
+      "t": "루프백의 PhotoCraft 웹 편집기에서 합성 검은 직사각형 모양을 보여주며, Object Selection 상자를 끌고 레이어 마스크를 추가하면 컷아웃 바깥이 체커보드 투명도로 숨겨지고, 실행 취소하면 흰색 위 직사각형으로 복원됩니다"
+    },
+    "rev:photocraft:story:removing-objects.clip.alt": {
+      "h": "f8c755c8441d",
+      "t": "PhotoCraft 웹 편집기에서 합성 하늘 사진의 열린 하늘에서 스팟 복원 브러시가 작은 어두운 먼지 얼룩을 제거하고 실행 취소하면 얼룩이 있는 원래 이미지로 돌아갑니다"
     }
   }
 }

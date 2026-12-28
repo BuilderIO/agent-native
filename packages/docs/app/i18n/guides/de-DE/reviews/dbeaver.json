@@ -77,8 +77,8 @@
       "t": "**Einige vertraute Funktionen kosten extra.** Diagramme aus Abfrageergebnissen und MongoDB-Unterstützung gibt es bei DBeaver in Lite für $113 pro Jahr. Um die Zeilen zweier vollständiger Tabellen zu vergleichen, brauchen Sie Enterprise für $255 pro Jahr oder Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Beim Umbenennen einer Spalte ist mehr Vorsicht gefragt.** JetBrains zeigt, wie DataGrip die Abfragen auflistet, die von einer Umbenennung betroffen wären. Ein entsprechendes Werkzeug haben wir in DBeaver nicht gefunden. Prüfen Sie daher Ihr gespeichertes SQL auf den alten Namen."
+      "h": "e1cfe3cb6af4",
+      "t": "**Beim Umbenennen einer Spalte ist mehr Sorgfalt nötig.** JetBrains zeigt, wie DataGrip die betroffenen Abfragen auflistet. DBeaver 26.3.1 hat unsere in einem SQLite-Test nicht aufgelistet. Suchen Sie deshalb in gespeichertem SQL nach dem alten Namen."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -162,7 +162,7 @@
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
-      "t": "Nicht auf der Importliste"
+      "t": "Nicht in der Importliste"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
       "h": "ad7154e5d23e",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "Kann DBeaver alltägliche Abfragen bewältigen?"
+      "h": "f8c2a984fc89",
+      "t": "Wie geht DBeaver mit großen Abfrageergebnissen um?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**Sie können die Ergebnisse lesen, ohne den SQL-Editor zu verlassen.** DBeaver kann während der Eingabe Tabellen- und Spaltennamen vorschlagen.\n\n**Filtern Sie große Ergebnisse, bevor Sie sie laden.** Als wir das Zeilenlimit erhöhten, pausierte DBeaver sowohl bei PostgreSQL als auch bei SQLite und lief anschließend von selbst weiter."
+      "h": "3906a8dc4984",
+      "t": "**Sie können die Ergebnisse lesen, ohne den SQL-Editor zu verlassen.** DBeaver kann beim Tippen Tabellennamen und Spaltennamen vorschlagen.\n\n**Größere Ergebnisse ließen den Editor stocken.** Als wir das Zeilenlimit erhöhten, hing DBeaver sowohl bei PostgreSQL als auch bei SQLite, erholte sich dann aber von selbst. Wenn Sie die Abfrage zuerst filtern, muss er weniger laden."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -877,12 +877,12 @@
       "t": "Jede Funktion, die nur in einer kostenpflichtigen Edition von DBeaver verfügbar ist, bringt einen halben Punkt für DBeaver Community."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "Keine Liste betroffener Abfragen gefunden"
+      "h": "237ae23382a2",
+      "t": "Betroffene Abfragen nicht aufgelistet"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Durchsuche dein gespeichertes SQL selbst nach dem alten Namen**."
+      "h": "d24c4aa963f8",
+      "t": "**Suchen Sie selbst in gespeichertem SQL nach dem alten Namen.** Wir haben in DBeaver Community 26.3.1 mit SQLite und zwei verbundenen, gespeicherten Skripten eine Spalte umbenannt. Die Vorschau zeigte nur die ALTER-TABLE-Anweisung, kein Skript markierte den alten Namen, und der Fehler erschien erst beim Ausführen der Abfragen."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community mit einer links ausgeklappten Drei-Tabellen-Bibliotheksdatenbank, bei dem das Erstellen eines neuen Diagramms ein ER-Diagramm öffnet, das chapters, books und authors mit ihren Spalten und Fremdschlüssellinien verbindet, und das Schließen des Tabs dann zur Ausgangsansicht zurückkehrt"
     }
   }
 }

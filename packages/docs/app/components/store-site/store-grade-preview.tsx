@@ -1,6 +1,7 @@
 import { useT, useOptionalLocale } from "@agent-native/core/client/i18n";
 import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
+import { localizeStoreHref } from "../docs-locale";
 import { comparedFiles } from "./guides/formats";
 import {
   fewReports,
@@ -9,8 +10,16 @@ import {
   type Reports,
 } from "./store-community-data";
 import {
+  currentCommercialRelease,
   development,
+  developmentStartMonth,
+  formatDevelopmentDate,
+  formatDevelopmentMonth,
+  formatDevelopmentPeriod,
+  months as developmentMonths,
   newSince,
+  partialReleaseNote,
+  releaseGradeNotes,
   releaseSummary,
   type ProductDevelopment,
 } from "./store-development";
@@ -22,7 +31,7 @@ import {
 } from "./store-development-chart";
 import { matchedTasks, type Trial } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { Grade, referenceApp } from "./store-grade";
+import { Grade, Native } from "./store-grade";
 import {
   columnTextKeys,
   gradeTextCopy,
@@ -45,6 +54,7 @@ import {
   partlyTested,
   testedText,
   type RankingRows,
+  onlyWaitsForReviews,
 } from "./store-scoring";
 
 // i18n-ignore: English comparison guides.
@@ -81,7 +91,15 @@ const copy = {
   gone: "{{app}} is no longer available, so it has no overall score.",
   method: "How we grade",
 };
-const go: Partial<Record<string, string>> = {
+const goKeys: Partial<Record<string, string>> = {
+  Overall: "grades.howWeGrade",
+  Features: "gradePreview.goFeatures",
+  Compatibility: "gradePreview.goCompatibility",
+  Performance: "gradePreview.goPerformance",
+  Development: "gradePreview.goDevelopment",
+  "User feedback": "gradePreview.goFeedback",
+};
+const goText: Partial<Record<string, string>> = {
   Overall: copy.method,
   Features: "See the features table",
   Compatibility: "See the file tests",
@@ -95,16 +113,32 @@ const fileTests: Partial<Record<string, string>> = {
     "{{passed}} of {{total}} published templates looked right in the app and again in Photoshop after saving.",
   "vs-code": "{{passed}} of {{total}} extensions we looked for were available.",
 };
+const fileTestKeys: Partial<Record<string, string>> = {
+  photoshop: "gradePreview.fileTestPhotoshop",
+  "vs-code": "gradePreview.fileTestVsCode",
+};
 const muted = "text-[var(--b-text-secondary)]";
 const title = "m-0 mb-2 font-medium";
 const line = "m-0 text-sm " + muted;
 
 const about = (text: string, { name }: { name: string }) =>
   text.replaceAll("{{app}}", name);
-function list(items: string[]) {
+function list(items: string[], locale = "en-US") {
+  if (locale !== "en-US" && items.length > 1) {
+    return new Intl.ListFormat(locale, {
+      style: "long",
+      type: "conjunction",
+    }).format(items);
+  }
   return [items.slice(0, -1).join(", "), items.at(-1)]
     .filter(Boolean)
     .join(" and ");
+}
+function usePreviewLocale() {
+  const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
+  return { t, locale, english };
 }
 
 // Only one panel is open at a time.
@@ -121,10 +155,11 @@ let pendingHover: ReturnType<typeof setTimeout> | undefined;
 export function GradeLink({
   name,
   label,
-  href,
+  href: destination,
   go,
   panel,
   side = "top",
+  navigateOnTouch = false,
   className = "",
   children,
 }: {
@@ -135,10 +170,22 @@ export function GradeLink({
   panel: ReactNode;
   /** Where the panel opens when there's room. A table's goes below its row. */
   side?: "top" | "bottom";
+  /** Ranking cells share the whole row’s destination, even on touch screens. */
+  navigateOnTouch?: boolean;
   className?: string;
   children: ReactNode;
 }) {
+  const { t, english, locale } = usePreviewLocale();
+  const href = localizeStoreHref(destination, locale);
   const id = useId();
+  const localizedLabel = english ? label : t(columnTextKeys[label] ?? label);
+  const localizedGo = english
+    ? go
+    : go === copy.method
+      ? t("grades.howWeGrade")
+      : goKeys[label] && go === goText[label]
+        ? t(goKeys[label])
+        : go;
   const [open, setOpen] = useState(false);
   const anchor = useRef<HTMLAnchorElement>(null);
   const box = useRef<HTMLDivElement>(null);
@@ -240,14 +287,14 @@ export function GradeLink({
         }}
         onClick={(event) => {
           clearTimeout(timer.current);
-          if (touch.current && !open) {
+          if (!navigateOnTouch && touch.current && !open) {
             event.preventDefault();
             show();
           } else setOpen(false);
           touch.current = false;
         }}
       >
-        <span className="sr-only">{name + " " + label + " "}</span>
+        <span className="sr-only">{name + " " + localizedLabel + " "}</span>
         {children}
       </a>
       <div
@@ -264,7 +311,7 @@ export function GradeLink({
             onClick={() => setOpen(false)}
             className="mt-3 inline-block text-sm underline! underline-offset-4"
           >
-            {go}
+            {localizedGo}
           </a>
         </div>
       </div>
@@ -281,20 +328,31 @@ function FeaturePanel({
   products: GradedProduct[];
   grid: FeatureGrid | undefined;
 }) {
+  const { t, english } = usePreviewLocale();
   const place = (item: GradedProduct | undefined) =>
     grid && item
       ? grid.apps.findIndex((app) => app === item.name || app === item.listed)
       : -1;
   const own = place(product);
   if (!grid || own < 0)
-    return <p className={line}>{about(copy.noFeatures, product)}</p>;
+    return (
+      <p className={line}>
+        {english
+          ? about(copy.noFeatures, product)
+          : t("gradePreview.noFeatures", { app: product.name })}
+      </p>
+    );
   // Beside the original, in the page's own order. The original stands alone.
   const columns = products.flatMap((item) =>
     item === product || !item.id ? (place(item) >= 0 ? [place(item)] : []) : [],
   );
   return (
     <>
-      <p className={title}>{about(copy.can, product)}</p>
+      <p className={title}>
+        {english
+          ? about(copy.can, product)
+          : t("gradePreview.can", { app: product.name })}
+      </p>
       <table className={"my-0 w-full text-sm " + muted}>
         <thead>
           <tr>
@@ -317,14 +375,20 @@ function FeaturePanel({
               </th>
               {columns.map((i) => (
                 <td key={i} className="py-1 text-center align-middle">
-                  <Mark status={row.values[i] ?? "unknown"} />
+                  {row.shown?.includes(i) ? (
+                    <span className="block text-xs">{row.reasons?.[i]}</span>
+                  ) : (
+                    <Mark status={row.values[i] ?? "unknown"} />
+                  )}
                 </td>
               ))}
             </tr>
           ))}
         </tbody>
       </table>
-      <p className={line + " mt-2"}>{copy.half}</p>
+      <p className={line + " mt-2"}>
+        {english ? copy.half : t("gradePreview.half")}
+      </p>
     </>
   );
 }
@@ -336,8 +400,16 @@ function DevelopmentPanel({
   product: GradedProduct;
   products: GradedProduct[];
 }) {
+  const { t, locale, english } = usePreviewLocale();
   const item = development(product.name) ?? development(product.listed);
-  if (!item) return <p className={line}>{about(copy.noReleases, product)}</p>;
+  if (!item)
+    return (
+      <p className={line}>
+        {english
+          ? about(copy.noReleases, product)
+          : t("gradePreview.noReleases", { app: product.name })}
+      </p>
+    );
   const since = newSince(item);
   const charted = hasChanges(item) ? item : undefined;
   const charts = products
@@ -345,20 +417,187 @@ function DevelopmentPanel({
       ({ name, listed }) => development(name) ?? development(listed) ?? [],
     )
     .filter(hasChanges);
+  const formatRange = (start: string, end: string) =>
+    t("gradePreview.periodRange", { start, end });
+  const formatBetween = (start: string, end: string) =>
+    t("gradePreview.periodBetween", { start, end });
+  const summaryLine = (() => {
+    if (english) return about(releaseLine(item), product);
+    const { name, releases, score, status } = item;
+    if (currentCommercialRelease(releases)) {
+      if (name === "Apple Notes" || name === "Finder")
+        return t("gradePreview.commercialMacOS", {
+          app: name,
+          date: formatDevelopmentDate("2026-12-21", locale),
+        });
+      if (name === "TinyPNG")
+        return t("gradePreview.commercialTinyPNG", {
+          date: formatDevelopmentDate("2026-12-10", locale),
+        });
+      if (name === "AutoCAD")
+        return t("gradePreview.commercialAutoCAD", {
+          date: formatDevelopmentDate("2026-03-25", locale),
+        });
+      if (name === "Skydive")
+        return t("gradePreview.commercialSkydive", {
+          chatgptDate: formatDevelopmentDate("2026-07-09", locale),
+          skydiveDate: formatDevelopmentDate("2026-12-14", locale, false),
+        });
+      return t("gradePreview.commercialActive");
+    }
+    if (releases?.discontinued && releaseGradeNotes[name] && score !== null) {
+      if (name === "Arc")
+        return t("gradePreview.gradeNoteArc", {
+          period: formatDevelopmentPeriod("2025-12", locale, formatRange),
+          date: formatDevelopmentDate("2026-12-22", locale),
+        });
+      if (name === "SVG-Edit")
+        return t("gradePreview.gradeNoteSvgEdit", {
+          period: formatDevelopmentPeriod("2025-12", locale, formatBetween),
+          date: formatDevelopmentDate("2026-12-07", locale),
+        });
+    }
+    if (releases?.unknown && releases.released && !releases.unversioned) {
+      const { counted, released, unknown } = releases;
+      if (unknown === 1)
+        return t("gradePreview.partialOneUnknown", { released, counted });
+      if (released + unknown === counted)
+        return t("gradePreview.partialOtherUnknown", {
+          released,
+          counted,
+          unknown,
+        });
+      return t("gradePreview.partialManyUnknown", {
+        released,
+        counted,
+        unknown,
+      });
+    }
+    if (score !== null && releases) {
+      const { counted, released, first } = releases;
+      const every = released === counted;
+      if (counted >= 12 || !first) {
+        const base = every
+          ? t("gradePreview.releasesEveryLast", { app: product.name, counted })
+          : t("gradePreview.releasesOfLast", {
+              app: product.name,
+              released,
+              counted,
+            });
+        if (name === "Photoshop")
+          return (
+            base +
+            " " +
+            t("gradePreview.releasesPhotoshopNote", {
+              date: formatDevelopmentDate("2026-10-05", locale, false),
+            })
+          );
+        return base;
+      }
+      const period = formatDevelopmentPeriod(
+        developmentStartMonth(counted),
+        locale,
+        formatRange,
+      );
+      if (counted < 6)
+        return counted === 1
+          ? t("gradePreview.releasesOfOneFull", {
+              app: product.name,
+              released,
+              period,
+            })
+          : t("gradePreview.releasesOfShortFull", {
+              app: product.name,
+              released,
+              counted,
+              period,
+            });
+      return every
+        ? t("gradePreview.releasesAllFull", {
+            app: product.name,
+            counted,
+            period,
+          })
+        : t("gradePreview.releasesOfItsFull", {
+            app: product.name,
+            released,
+            counted,
+            period,
+          });
+    }
+    if (status === "No dated releases")
+      return t("gradePreview.noVersions", { app: product.name });
+    if (!releases) return t("gradePreview.noReleases", { app: product.name });
+    if (status !== "New")
+      return t("gradePreview.tooFewMonths", { app: product.name });
+    return releases.counted
+      ? t("gradePreview.fewUpdates", { app: product.name })
+      : t("gradePreview.noMonth", { app: product.name });
+  })();
+  const localizedSince = (() => {
+    if (english) return since;
+    if (!since || item.score === null || !item.releases?.first) return;
+    const { first, counted, released } = item.releases;
+    const date = formatDevelopmentDate(first, locale);
+    if (counted === 1 && released === 1)
+      return t("gradePreview.newSinceOnlyMonth", { date });
+    if (released === counted && counted === 2)
+      return t("gradePreview.newSinceBothMonths", { date });
+    if (released === counted)
+      return t("gradePreview.newSinceAllMonths", { date, counted });
+    return t("gradePreview.newSinceSomeMonths", { date, released, counted });
+  })();
+  const devCell = product.cells.at(4);
+  const englishPartial = partialReleaseNote(item.releases);
+  const englishGradeNote = releaseGradeNotes[item.name];
+  const headingLine = english
+    ? (devCell?.reason?.sentence ?? devCell?.sourceNote ?? summaryLine)
+    : ((devCell?.reason?.sentence && devCell.reason.sentence !== englishPartial
+        ? devCell.reason.sentence
+        : undefined) ??
+      (devCell?.sourceNote &&
+      devCell.sourceNote !== englishPartial &&
+      devCell.sourceNote !== englishGradeNote
+        ? devCell.sourceNote
+        : undefined) ??
+      summaryLine);
+  const chartPeriod = charted
+    ? english
+      ? charted.changes.period
+      : formatDevelopmentPeriod(
+          developmentMonths[charted.changes.start] ?? "",
+          locale,
+          formatRange,
+        )
+    : "";
   return (
     <>
-      <p className={title}>
-        {product.cells.at(4)?.reason?.sentence ??
-          product.cells.at(4)?.sourceNote ??
-          about(releaseLine(item), product)}
-      </p>
-      {item.score !== null && since && (
-        <p className={line + " mt-1.5"}>{since}</p>
+      <p className={title}>{headingLine}</p>
+      {item.score !== null && localizedSince && (
+        <p className={line + " mt-1.5"}>{localizedSince}</p>
       )}
       {charted && (
         <>
           <div className="mt-3">
-            <ChangesLine item={charted} peak={chartPeak(charts)} alone />
+            <ChangesLine
+              item={charted}
+              peak={chartPeak(charts)}
+              alone
+              {...(english
+                ? {}
+                : {
+                    ariaLabel: `${t("gradePreview.changes", { period: chartPeriod })} ${charted.changes.commits
+                      .map((count, i) => {
+                        const monthKey =
+                          developmentMonths[charted.changes.start + i];
+                        const label = monthKey
+                          ? formatDevelopmentMonth(monthKey, locale, "short")
+                          : charted.changes.labels[i];
+                        return `${label} ${count.toLocaleString(locale)}`;
+                      })
+                      .join(", ")}`,
+                  })}
+            />
           </div>
           {hasLine(charted) && (
             <ol
@@ -368,26 +607,42 @@ function DevelopmentPanel({
                 muted
               }
             >
-              {charted.changes.commits.map((count, i) => (
-                <li key={charted.changes.labels[i]} className="text-center">
-                  <span className="block text-[var(--b-text-primary)]">
-                    {count.toLocaleString("en-US")}
-                  </span>
-                  {charted.changes.labels[i]}
-                </li>
-              ))}
+              {charted.changes.commits.map((count, i) => {
+                const monthKey = developmentMonths[charted.changes.start + i];
+                const label =
+                  english || !monthKey
+                    ? charted.changes.labels[i]
+                    : formatDevelopmentMonth(monthKey, locale, "short");
+                return (
+                  <li key={charted.changes.labels[i]} className="text-center">
+                    <span className="block text-[var(--b-text-primary)]">
+                      {count.toLocaleString(locale)}
+                    </span>
+                    {label}
+                  </li>
+                );
+              })}
             </ol>
           )}
           <p className={line + " mt-2"}>
             {hasLine(charted)
-              ? copy.changes.replace("{{period}}", charted.changes.period)
-              : copy.month}
+              ? english
+                ? copy.changes.replace("{{period}}", chartPeriod)
+                : t("gradePreview.changes", { period: chartPeriod })
+              : english
+                ? copy.month
+                : t("gradePreview.month")}
             {charted.changes.scope ? charted.changes.scope + " " : ""}
             {!hasLine(charted)
-              ? copy.line
+              ? english
+                ? copy.line
+                : t("gradePreview.line")
               : charts.filter(hasLine).length > 1
-                ? copy.scale + copy.oneLine
-                : copy.oneLine}
+                ? (english ? copy.scale : t("gradePreview.scale")) +
+                  (english ? copy.oneLine : t("gradePreview.oneLine"))
+                : english
+                  ? copy.oneLine
+                  : t("gradePreview.oneLine")}
           </p>
         </>
       )}
@@ -414,6 +669,7 @@ function PerformancePanel({
   trials: readonly Trial[];
   taskLabels: Record<string, string>;
 }) {
+  const { t, locale, english } = usePreviewLocale();
   const hasApp = (trial: Trial, item: { name: string; listed: string }) =>
     trial.runs.some(({ app }) => app === item.name || app === item.listed);
   const timed = products.filter((item) =>
@@ -467,17 +723,19 @@ function PerformancePanel({
       trial.gradeNotes?.[product.listed],
     ])
     .find(Boolean);
+  const separateTimesText = english
+    ? about(copy.separateTimes, product)
+    : t("gradePreview.separateTimes", { app: product.name });
+  const noTimesText = english
+    ? about(copy.noTimes, product)
+    : t("gradePreview.noTimes", { app: product.name });
   if (!timed.includes(product)) {
     if (hasGrade)
-      return (
-        <p className={line}>
-          {gradeNote ?? about(copy.separateTimes, product)}
-        </p>
-      );
+      return <p className={line}>{gradeNote ?? separateTimesText}</p>;
     // An untimed app’s grade note says why there is no timing to show.
     return (
       <p className={line}>
-        {about(copy.noTimes, product)}
+        {noTimesText}
         {gradeNote ? " " + gradeNote : ""}
       </p>
     );
@@ -485,9 +743,7 @@ function PerformancePanel({
   if (columns.length < 2 || !rows.length) {
     return (
       <p className={line}>
-        {hasGrade
-          ? (gradeNote ?? about(copy.separateTimes, product))
-          : about(copy.noTimes, product)}
+        {hasGrade ? (gradeNote ?? separateTimesText) : noTimesText}
       </p>
     );
   }
@@ -498,8 +754,12 @@ function PerformancePanel({
     : [];
   return (
     <>
-      <p className="m-0 font-medium">{copy.times}</p>
-      <p className={line + " mb-2"}>{copy.faster}</p>
+      <p className="m-0 font-medium">
+        {english ? copy.times : t("gradePreview.times")}
+      </p>
+      <p className={line + " mb-2"}>
+        {english ? copy.faster : t("gradePreview.faster")}
+      </p>
       <table className={"my-0 w-full text-sm tabular-nums " + muted}>
         <thead>
           <tr>
@@ -535,10 +795,15 @@ function PerformancePanel({
       </table>
       {separateOthers.length > 0 && (
         <p className={line + " mt-2"}>
-          {about(copy.separateWith, product).replace(
-            "{{others}}",
-            list(separateOthers),
-          )}
+          {english
+            ? about(copy.separateWith, product).replace(
+                "{{others}}",
+                list(separateOthers, locale),
+              )
+            : t("gradePreview.separateWith", {
+                app: product.name,
+                others: list(separateOthers, locale),
+              })}
         </p>
       )}
     </>
@@ -560,27 +825,63 @@ function FeedbackPanel({
   graded: boolean;
   reports: Reports | undefined;
 }) {
+  const { t, locale, english } = usePreviewLocale();
   const explanation = product.cells
     .at(3)
     ?.reason?.sentence?.replaceAll("'", "’");
   const summary = reports && feedbackSummary(reports);
+  const fewReportsText = english
+    ? copy.fewReports
+    : t("gradePreview.fewReports");
   if (!reports || !summary?.counts)
     return (
-      <p className={line}>{explanation ?? summary?.text ?? copy.fewReports}</p>
+      <p className={line}>
+        {explanation ??
+          (english ? (summary?.text ?? fewReportsText) : fewReportsText)}
+      </p>
     );
   const { counts, text } = summary;
+  const kinds = english
+    ? reportKinds
+    : [
+        t("gradePreview.reportPositive"),
+        t("gradePreview.reportMixed"),
+        t("gradePreview.reportNegative"),
+      ];
+  const total = counts.reduce((a, b) => a + b, 0);
+  const pct = total
+    ? Math.round(
+        (((counts.at(0) ?? 0) + 0.5 * (counts.at(1) ?? 0)) / total) * 100,
+      )
+    : 0;
+  const headingText = english
+    ? text
+    : total === 1
+      ? t("gradePreview.feedbackOneReport")
+      : t("gradePreview.feedbackShare", { total, pct });
   return (
     <>
-      <p className={title}>{about(copy.reports, product)}</p>
+      <p className={title}>
+        {english
+          ? about(copy.reports, product)
+          : t("gradePreview.reports", { app: product.name })}
+      </p>
       <div className="grid gap-1.5">
         <p className={line}>
-          {text}
-          {": " + list(counts.map((n, i) => n + " " + reportKinds[i]))}.
+          {headingText}
+          {": " +
+            list(
+              counts.map((n, i) => n + " " + kinds[i]),
+              locale,
+            )}
+          .
         </p>
         {graded ? (
-          <p className={line}>{copy.share}</p>
+          <p className={line}>
+            {english ? copy.share : t("gradePreview.share")}
+          </p>
         ) : (
-          <p className={line}>{explanation ?? copy.fewReports}</p>
+          <p className={line}>{explanation ?? fewReportsText}</p>
         )}
       </div>
     </>
@@ -591,7 +892,7 @@ type Graded = GradeValue & {
   sample?: string | undefined;
   label: string;
   value: number | null;
-  standard?: string | undefined;
+  native?: string | undefined;
 };
 
 function OverallPanel({
@@ -605,8 +906,14 @@ function OverallPanel({
   const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   const textCopy = english ? undefined : gradeTextCopy(t);
   const { pending, overall } = product;
+  const onlyReviews = onlyWaitsForReviews(product.name, pending?.waiting);
+  const unfinished = pending && !onlyReviews;
   const reason = pending && (
-    <p className={line}>{pendingText(pending, product.name)}</p>
+    <p className={line}>
+      {onlyReviews && !english
+        ? t("grades.weightedOther", { app: product.name })
+        : pendingText(pending, product.name)}
+    </p>
   );
   if (overall === null) {
     // The same sentence as under the table, so the two can’t disagree.
@@ -614,7 +921,13 @@ function OverallPanel({
     return explanation ? (
       <p className={line}>{explanation}</p>
     ) : (
-      (reason ?? <p className={line}>{about(copy.gone, product)}</p>)
+      (reason ?? (
+        <p className={line}>
+          {english
+            ? about(copy.gone, product)
+            : t("gradePreview.gone", { app: product.name })}
+        </p>
+      ))
     );
   }
   const counted = grades.filter(
@@ -629,7 +942,7 @@ function OverallPanel({
   return (
     <>
       <p className={title}>
-        {t(pending ? "grades.scoreBreakdown" : "grades.overallBreakdown", {
+        {t(unfinished ? "grades.scoreBreakdown" : "grades.overallBreakdown", {
           app: product.name,
         })}
       </p>
@@ -640,7 +953,7 @@ function OverallPanel({
               {
                 label,
                 value,
-                standard,
+                native,
                 reason,
                 sample,
                 count,
@@ -655,12 +968,24 @@ function OverallPanel({
                 </th>
                 <td className="py-1 text-end">
                   {(value !== null || hiddenPerformance) &&
-                    t(pending ? "grades.scoreWeight" : "grades.gradeWeight", {
-                      n: Math.round((100 * (weights[i] ?? 0)) / sum),
-                    })}
+                    t(
+                      unfinished ? "grades.scoreWeight" : "grades.gradeWeight",
+                      {
+                        n: Math.round((100 * (weights[i] ?? 0)) / sum),
+                      },
+                    )}
                 </td>
                 <td className="py-1 ps-3 text-end">
-                  {value === null ? (
+                  {native ? (
+                    <Native
+                      label={textCopy?.native}
+                      note={
+                        english
+                          ? native
+                          : t("grades.nativeNote", { app: product.name })
+                      }
+                    />
+                  ) : value === null ? (
                     gradeText(
                       {
                         value,
@@ -670,11 +995,7 @@ function OverallPanel({
                       textCopy,
                     )
                   ) : (
-                    <Grade
-                      value={value}
-                      field={label}
-                      reference={standard && referenceApp}
-                    />
+                    <Grade value={value} field={label} />
                   )}
                   {label === "User feedback" && count != null && (
                     <span className="block text-xs">
@@ -694,7 +1015,14 @@ function OverallPanel({
       </table>
       {reason}
       {partlyTested(product.measured) && (
-        <p className={line + " mt-1.5"}>{testedText(product.measured)}</p>
+        <p className={line + " mt-1.5"}>
+          {english
+            ? testedText(product.measured)
+            : t("gradePreview.partlyTested", {
+                done: product.measured ?? 0,
+                total: 5,
+              })}
+        </p>
       )}
     </>
   );
@@ -703,6 +1031,110 @@ function OverallPanel({
 const weightOf: Partial<Record<string, number>> = Object.fromEntries(
   [1, 2, 3, 5, 4].map((column, i) => [gradeColumns[column], defaults[i]]),
 );
+
+function CompatibilityPanel({
+  product,
+  files,
+  compatibility,
+  slug,
+  tested,
+}: {
+  product: GradedProduct;
+  files: GradedProduct["cells"][number] | undefined;
+  compatibility:
+    | NonNullable<GradedProduct["cells"][number]>["fileResult"]
+    | ReturnType<typeof guideScore>["compatibility"]
+    | undefined;
+  slug: string | undefined;
+  tested: string | undefined;
+}) {
+  const { t, english } = usePreviewLocale();
+  if (files?.native) {
+    return (
+      <p className={line}>
+        {english ? files.native : t("grades.nativeNote", { app: product.name })}
+      </p>
+    );
+  }
+  if (compatibility?.instead) {
+    return <p className={line}>{compatibility.instead + "."}</p>;
+  }
+  if (compatibility?.separate) {
+    return <p className={line}>{compatibility.note}</p>;
+  }
+  if (compatibility?.total) {
+    const vars = {
+      passed: String(compatibility.passed),
+      total: String(compatibility.total),
+    };
+    const fileTestKey = fileTestKeys[slug ?? ""];
+    const countLine = english
+      ? (
+          (compatibility.importChecks
+            ? "{{passed}} of {{total}} import checks."
+            : compatibility.openingOnly
+              ? "{{passed}} of {{total}} files, opening only."
+              : fileTests[slug ?? ""]) ??
+          compatibility.label + ": {{passed}} of {{total}}."
+        )
+          .replace("{{passed}}", vars.passed)
+          .replace("{{total}}", vars.total)
+      : compatibility.importChecks
+        ? t("gradePreview.importChecksSentence", vars)
+        : compatibility.openingOnly
+          ? t("gradePreview.openingOnlySentence", vars)
+          : fileTestKey
+            ? t(fileTestKey, vars)
+            : t("grades.fileCount", vars) + ".";
+    const formatLine =
+      tested &&
+      (english
+        ? copy.tested.replace("{{format}}", tested)
+        : t("gradePreview.tested", { format: tested }));
+    const sampleLine =
+      !compatibility.importChecks &&
+      (english
+        ? "A grade needs 10 files with clear results. Small samples are less certain."
+        : t("gradePreview.fileSampleNote"));
+    return (
+      <p className={line}>
+        {[
+          countLine,
+          formatLine,
+          english ? compatibility.detail : undefined,
+          sampleLine,
+        ]
+          .filter(Boolean)
+          .join(" ")}
+      </p>
+    );
+  }
+  return (
+    <p className={line}>
+      {files?.note ??
+        compatibility?.note ??
+        (english
+          ? about(product.id ? copy.noFiles : copy.untested, product)
+          : t(product.id ? "gradePreview.noFiles" : "gradePreview.untested", {
+              app: product.name,
+            }))}
+    </p>
+  );
+}
+
+function BorderlineLine({ range }: { range: readonly [number, number] }) {
+  const { t, english } = usePreviewLocale();
+  return (
+    <p className={line + " mt-1.5"}>
+      {english
+        ? borderlineNote(range)
+        : t("gradePreview.borderlineRange", {
+            low: range[0].toFixed(1),
+            high: range[1].toFixed(1),
+          })}
+    </p>
+  );
+}
 
 /**
  * Every grade that applies to one product, in page order, each with its panel.
@@ -739,7 +1171,7 @@ export function gradePanels({
             value: cell.value ?? null,
             hiddenPerformance: cell.hiddenPerformance,
             reason: cell.reason,
-            standard: cell.standard,
+            native: cell.native,
             range: cell.range,
             note: cell.value == null ? undefined : cell.note,
             tally: fileTally(cell),
@@ -762,33 +1194,13 @@ export function gradePanels({
       <FeaturePanel product={product} products={products} grid={grid} />
     ),
     Compatibility: (
-      <p className={line}>
-        {compatibility?.instead
-          ? compatibility.instead + "."
-          : compatibility?.separate
-            ? compatibility.note
-            : compatibility?.total
-              ? [
-                  (
-                    (compatibility.openingOnly
-                      ? "{{passed}} of {{total}} files, opening only."
-                      : fileTests[row?.slug ?? ""]) ??
-                    compatibility.label + ": {{passed}} of {{total}}."
-                  )
-                    .replace("{{passed}}", String(compatibility.passed))
-                    .replace("{{total}}", String(compatibility.total)),
-                  tested && copy.tested.replace("{{format}}", tested),
-                  compatibility.detail,
-                  "A grade needs 10 files with clear results. Small samples are less certain.",
-                ]
-                  .filter(Boolean)
-                  .join(" ")
-              : files?.standard
-                ? files.standard
-                : (files?.note ??
-                  compatibility?.note ??
-                  about(product.id ? copy.noFiles : copy.untested, product))}
-      </p>
+      <CompatibilityPanel
+        product={product}
+        files={files}
+        compatibility={compatibility}
+        slug={row?.slug}
+        tested={tested}
+      />
     ),
     Performance: (
       <PerformancePanel
@@ -805,21 +1217,21 @@ export function gradePanels({
       label: gradeColumns.at(0) ?? "",
       value: product.overall,
       reason: product.overallReason,
-      standard: undefined,
+      native: undefined,
       range: undefined,
       note: undefined,
       count: undefined,
       tally: undefined,
       sample: undefined,
       href: "#scoring",
-      go: go.Overall ?? "",
+      go: goText.Overall ?? "",
       panel: <OverallPanel product={product} grades={grades} />,
     },
     ...grades.map(
       ({
         label,
         value,
-        standard,
+        native,
         range,
         note,
         count,
@@ -837,7 +1249,7 @@ export function gradePanels({
         return {
           label,
           value,
-          standard,
+          native,
           range,
           note,
           count,
@@ -845,7 +1257,7 @@ export function gradePanels({
           tally,
           sample,
           href: performanceHref ?? "#" + target,
-          go: (target === "scoring" ? copy.method : go[label]) ?? "",
+          go: (target === "scoring" ? copy.method : goText[label]) ?? "",
           panel: (
             <>
               {label === "User feedback" ? (
@@ -866,9 +1278,7 @@ export function gradePanels({
                 panels[label]
               )}
               {note && <p className={line + " mt-1.5"}>{note}</p>}
-              {range && (
-                <p className={line + " mt-1.5"}>{borderlineNote(range)}</p>
-              )}
+              {range && <BorderlineLine range={range} />}
             </>
           ),
         };
@@ -878,11 +1288,14 @@ export function gradePanels({
 }
 
 /** Every grade for one app in a row, or three to a row on a phone. */
-export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
-  const t = useT();
+export function PreviewGrades(
+  props: Parameters<typeof gradePanels>[0] & { filesLive?: boolean },
+) {
+  const { t, english } = usePreviewLocale();
+  const textCopy = english ? undefined : gradeTextCopy(t);
   const { shown } = gradeCoverage(props.products);
-  const graded = gradePanels(props).filter(({ label, value, count }) =>
-    value === null
+  const graded = gradePanels(props).filter(({ label, value, count, native }) =>
+    value === null && !native
       ? (label === "User feedback" && count != null) ||
         (props.product.ungraded && label === "Overall")
       : shown[gradeColumns.findIndex((grade) => grade === label)],
@@ -902,48 +1315,70 @@ export function PreviewGrades(props: Parameters<typeof gradePanels>[0]) {
           ({
             label,
             value,
-            standard,
+            native,
             reason,
             sample,
             count,
             href,
             go,
             panel,
-          }) => (
-            <GradeLink
-              key={label}
-              name={props.product.name}
-              label={label}
-              href={href}
-              go={go}
-              panel={panel}
-              className="block w-fit rounded"
-            >
-              <span aria-hidden className={"block text-xs leading-5 " + muted}>
-                {label}
-              </span>
-              <span className="mt-0.5 flex min-h-7 items-center">
-                {value === null ? (
-                  <span className={"text-xs " + muted}>
-                    {gradeText({ value, reason })}
+          }) => {
+            const linked =
+              href !== "#file-compatibility" || props.filesLive !== false;
+            const content = (
+              <>
+                <span
+                  aria-hidden={linked}
+                  className={"block text-xs leading-5 " + muted}
+                >
+                  {english ? label : t(columnTextKeys[label] ?? label)}
+                </span>
+                <span className="mt-0.5 flex min-h-7 items-center">
+                  {native ? (
+                    <Native
+                      label={textCopy?.native}
+                      note={
+                        english
+                          ? native
+                          : t("grades.nativeNote", { app: props.product.name })
+                      }
+                    />
+                  ) : value === null ? (
+                    <span className={"text-xs " + muted}>
+                      {gradeText({ value, reason }, textCopy)}
+                    </span>
+                  ) : (
+                    <Grade value={value} field={label} />
+                  )}
+                </span>
+                {label === "User feedback" && count != null ? (
+                  <span className={"block max-w-32 text-xs " + muted}>
+                    {feedbackSample(count, t)}
                   </span>
                 ) : (
-                  <Grade
-                    value={value}
-                    field={label}
-                    reference={standard && referenceApp}
-                  />
+                  sample && <span className="sr-only"> {sample}</span>
                 )}
+              </>
+            );
+            const className = "block w-fit rounded";
+            return linked ? (
+              <GradeLink
+                key={label}
+                name={props.product.name}
+                label={label}
+                href={href}
+                go={go}
+                panel={panel}
+                className={className}
+              >
+                {content}
+              </GradeLink>
+            ) : (
+              <span key={label} className={className}>
+                {content}
               </span>
-              {label === "User feedback" && count != null ? (
-                <span className={"block max-w-32 text-xs " + muted}>
-                  {feedbackSample(count, t)}
-                </span>
-              ) : (
-                sample && <span className="sr-only"> {sample}</span>
-              )}
-            </GradeLink>
-          ),
+            );
+          },
         )}
       </div>
     </div>

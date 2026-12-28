@@ -109,8 +109,8 @@
       "t": "AppFlowy 的导入窗口，包含 Text & Markdown 和 CSV 两个选项"
     },
     "rev:appflowy:perf": {
-      "h": "464c390ee8af",
-      "t": "**AppFlowy 打开很长页面的速度比 AFFiNE 快得多**，导入一个页面也更快。AFFiNE 跳到长页面末尾更快。这里没有对 Notion 计时，因此这说明不了它如何比较。"
+      "h": "b11d6774d2e8",
+      "t": "**超长页面的导出和重新打开，AppFlowy 最快；导入则是 AFFiNE 最快。** Notion 导入它所花的时间长得多。没有空行的长文件，它还会在 100,000 个字符处截断，却提示导入已完成。"
     },
     "rev:appflowy:method[0][0]": {
       "h": "850ed7693d39",
@@ -193,20 +193,20 @@
       "t": "12 个页面编辑都保留了，但 Notion 用 ##、> 和 | 代替了小标题、引用和表格。"
     },
     "rev:appflowy:compat.table.row[3].c[0]": {
-      "h": "53e01425f846",
-      "t": "有云端导入指南"
+      "h": "c24028fb4c66",
+      "t": "通过 AppFlowy 云端"
     },
     "rev:appflowy:compat.table.row[3].c[1]": {
       "h": "8d160d1e0668",
       "t": "您可以通过 AppFlowy 的云服务导入整个工作区。我们尚未试过这个选项。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.heading": {
-      "h": "6cfe0445cb29",
-      "t": "日期和图片能保留吗？"
+      "h": "80932961c129",
+      "t": "导入笔记时，AppFlowy 会保留我的日期和图片吗？"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.body": {
-      "h": "cd3a540cd388",
-      "t": "**导入的 CSV 日期在美国太平洋时间下提前了一天**，再次导出表格也修不好。\n\n**在我们的文件中，存放在 Markdown 页面旁的图片没有完整文件路径就加载不出来**。"
+      "h": "5bbd36bb367c",
+      "t": "电脑设为美国太平洋时间时，**导入的 CSV 里的日期往回退了一天。**再导出表格，错误的日期也保留着。\n\nAppFlowy 在一张存放在 Markdown 页面旁的图片位置显示了“Loading image…”。我们的图片需要完整文件路径才能加载。"
     },
     "rev:appflowy:story:moving-dates-and-pictures-to-appflowy.img[0].alt": {
       "h": "4bddff653c4e",
@@ -217,12 +217,12 @@
       "t": "AppFlowy 中导入的页面，版画应显示的位置写着“Loading image…”"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.heading": {
-      "h": "96889b222bfc",
-      "t": "可以再次从 AppFlowy 导出内容吗？"
+      "h": "42f184a0c414",
+      "t": "把页面迁回 Notion 时，哪些内容会变？"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.body": {
-      "h": "d0a91cf0ad8f",
-      "t": "**可以，但要准备在 Notion 里重新排版。** 编辑能回到导出的 Markdown ZIP 文件里（我们 12 个都回来了），不过 Notion 可能显示 ## 这类原始标记，而不是小标题。\n\n我们没有试过分别导入解压后的文件。若要一份能看的副本，把页面另存为 PDF 或 HTML，把表格另存为 PDF 或 CSV。\n\nMarkdown 导出会把图片放进一个配套文件夹。Export Markdown mod 会把工作区保存为嵌套文件夹，但会跳过附件、聊天和数据库。"
+      "h": "e65699befebf",
+      "t": "**12 页全部保留了我们的编辑，但没有一页保留格式。**把 Markdown ZIP 导入 Notion 时，有些小标题成了带 ## 前缀的普通文字。\n\n我们没有试过分别导入解包后的文件。要一份可读的副本，请把页面另存为 PDF 或 HTML，把表格存为 PDF 或 CSV。\n\nMarkdown 导出会把图片放进附带文件夹。Export Markdown mod 把工作区存为嵌套文件夹，但跳过了附件、聊天和数据库。"
     },
     "rev:appflowy:story:getting-work-out-of-appflowy.img[0].alt": {
       "h": "6cdcc6f19fa2",
@@ -385,20 +385,20 @@
       "t": "适合在 Markdown 文件中建立关联笔记，前提是您不在意是否开源"
     },
     "orig:notion:perf.summary": {
-      "h": "51f63282ac1b",
-      "t": "**AppFlowy 打开一篇约 90,000 字的页面用时约三分之一秒。** AFFiNE 将近六秒。导入并打开同样长度的页面，AppFlowy 用时 1.5 秒，AFFiNE 用时 7.4 秒。跳到页面末尾时，AFFiNE 更快，用时 0.6 秒，而 AppFlowy 用时 1.3 秒。我们选择了很长的页面，让差异足以计时。本次测试没有包含 Notion，因此这些用时无法说明它与其他应用相比如何。"
+      "h": "b11d6774d2e8",
+      "t": "**超长页面的导出和重新打开，AppFlowy 最快；导入则是 AFFiNE 最快。** Notion 导入它所花的时间长得多。没有空行的长文件，它还会在 100,000 个字符处截断，却提示导入已完成。"
     },
     "orig:notion:perf.scope": {
-      "h": "08331165f49d",
-      "t": "三个超长页面任务的中位用时，每项五轮 · 2026 年 12 月 26 日"
+      "h": "407d7c4254e2",
+      "t": "超长页面三项任务的中位时间，各三轮 · 2026年12月27日"
     },
     "orig:notion:perf.method": {
-      "h": "22df519074b5",
-      "t": "我们于 2026 年 12 月 26 日在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上为 AppFlowy 0.15.3 和 AFFiNE 0.27.4 计时。两款应用使用相同的三个自制 Markdown 文件，每个文件约 90,000 字、约 475 KB。我们没有登录任何一款应用。每款应用的每项任务都运行五次，两款应用轮流先开始，取中间用时。每轮都从同一份预先准备好的工作空间副本重新开始。每项任务用时不到 0.1 秒的应用可得十分，且不扣分。"
+      "h": "c3860d147635",
+      "t": "我们于 2026 年 12 月 27 日在一台配备 Apple M4 芯片和 16 GB 内存的 Mac 上做了这项测试。使用的是 Mac 版 AppFlowy 0.16.0、Notion 7.48.0 和 AFFiNE 0.27.5。Notion 登录了一个测试工作区，AppFlowy 和 AFFiNE 未登录云端，Mac 全程联网。三者使用同一个 135,007 词的文件。每个应用做三轮，取中间值。AppFlowy 和 Notion 轮流进行，AFFiNE 随后连做三轮。导入从启动它的最后一次点击算起，到应用的完成提示完整显示在屏幕上为止，此时页面尚未打开。提示之后停留在屏幕上的时间不计。导出从点击算起到保存窗口就绪，再从点击保存算到文件写完。重新打开时，我们完全退出应用，从启动算到长页面显示并静止。每个应用的每次操作有十分之一秒不扣分。"
     },
     "orig:notion:perf.limits": {
-      "h": "3a0ff1750d9b",
-      "t": "结果显示在屏幕上并静止 0.2 秒后，任务即结束；这 0.2 秒不计入用时。两款应用都不会自动打开导入的页面，因此导入分为两部分计时：从确认文件到可以打开页面，以及从点击页面到页面显示出来。脚本在两部分之间所用的时间不计入。AppFlowy 的第一部分在导入窗口关闭时结束。屏幕上的 “Import completed” 提示还会多显示约两秒半。即使把这段时间也算进去，两个等级仍不变。跳到页面末尾只需按一次 End 键。这是 AFFiNE 唯一胜出的任务，也让 AppFlowy 未能获得 A。我们还计时了在长页面中查找单词。中间用时在 AppFlowy 中为 0.78 秒，在 AFFiNE 中略低于一秒。只有至少一款应用用时达到一秒的任务才会计入，因此这项没有计入。若计入，两个等级仍不变。在本次测试之外的一次单独检查中，AFFiNE 打开一篇约 10,000 字的页面用时约 0.4 秒，因此日常笔记的体验可能接近得多。两款应用都在离线环境中运行，使用本地代理阻止所有连接。AppFlowy 还使用了 Mac 自带的网络阻止功能。在这种离线设置下，每次退出 AFFiNE 都会崩溃，且发生在计时之后。崩溃后重新打开页面时，页面的第一个标题和最后一行都还在。我们不确定正常联网时是否也会发生这种情况。AppFlowy 可以正常退出。"
+      "h": "585fb3effdf7",
+      "t": "九次导出都包含全部词语和最后一行。AFFiNE 保存一个 Markdown 文件，另外两个保存 ZIP。我们还把同样的词语放进一个没有空行的段落：Notion 在 100,000 个字符处截断了段落，只保留了 12,346 个词，却提示导入已完成。每 10 行加一个空行时，它保留了全部内容。打开导入后的页面不计时。AppFlowy 和 Notion 用时不到一秒，AFFiNE 约 1.7 秒。页面较短时，差别可能小得多。"
     },
     "orig:notion:perf.evidence": {
       "h": "807d499e54d6",
@@ -463,6 +463,10 @@
     "hl:appflowy[1].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store，2026"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
+      "h": "3fa4f5268054",
+      "t": "Mac 版 AppFlowy 0.16.0 的 Grid 表格视图里显示 New Workshop tasks 数据库，切到 Board 视图会显示 Review、Build 和 Host 列，再切回 Grid 恢复表格"
     }
   }
 }

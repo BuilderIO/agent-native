@@ -45,8 +45,8 @@
       "t": "**Choisissez PostHog si les ingénieurs cherchent à résoudre des problèmes dans votre parcours d’inscription.** Ils peuvent consulter les enregistrements, attribuer les erreurs et tester une correction avec un indicateur de fonctionnalité.\n\nAvant de changer d’outil, estimez le coût en fonction de la part d’événements liés à des personnes identifiées.\n\n**Gardez Amplitude si l’équipe s’appuie déjà sur ses tableaux de bord** et si l’offre gratuite répond à vos besoins. Vous pouvez enregistrer davantage de visites gratuitement et vous n’aurez pas à recréer ces graphiques."
     },
     "rev:posthog:feedback": {
-      "h": "6b2495cac1ac",
-      "t": "Nous avons utilisé la documentation des créateurs pour les fonctionnalités, les prix et les limites de migration de PostHog Cloud et d’Amplitude. Les images de replay et de funnel sont des captures provenant de notre propre serveur exécutant le projet de démonstration de PostHog avec des données d’exemple.\n\nLes retours d’utilisateurs excluent les traqueurs de bogues. Dernière mise à jour : décembre 2026."
+      "h": "7005c5c2166b",
+      "t": "Nous avons utilisé la documentation des créateurs pour les fonctionnalités, les prix et les limites de migration de PostHog Cloud et d’Amplitude. Nous avons testé l’import Amplitude sur notre propre PostHog auto-hébergé. Les images de replay et de funnel sont des captures provenant de notre propre serveur exécutant le projet de démonstration de PostHog avec des données d’exemple.\n\nLes retours d’utilisateurs excluent les traqueurs de bogues. Dernière mise à jour : décembre 2026."
     },
     "rev:posthog:desc": {
       "h": "4702869fd8d3",
@@ -85,8 +85,8 @@
       "t": "Peut-on transférer l’historique d’Amplitude vers PostHog ?"
     },
     "rev:posthog:compat.body": {
-      "h": "2256d6d3e7e1",
-      "t": "**Utilisez les deux services en parallèle avant de comparer les totaux.** PostHog indique qu’il filtre les robots par défaut, contrairement à Amplitude. Le nombre de visiteurs peut donc différer."
+      "h": "690dff3b43d9",
+      "t": "**Le PostHog auto-hébergé a pris en charge notre export Amplitude fictif.** Les 10 événements et les 5 utilisateurs sont arrivés, et les 248 vérifications de propriétés ont réussi, dates comprises. Les heures ont été enregistrées avec quelques millisecondes de retard. Chaque événement indiquait la version système de l’outil d’import (12.0.0) comme version du système du visiteur : cette donnée est donc fausse après un import. Nous avons ajouté le processus d’import à la main et utilisé notre propre stockage de fichiers local, une installation standard peut donc se comporter autrement. Nous n’avons pas testé l’import direct par l’API d’Amplitude, PostHog Cloud, les groupes ni un second import.\n\n**Utilisez les deux services en parallèle avant de comparer les totaux.** PostHog indique qu’il filtre les robots par défaut, contrairement à Amplitude. Le nombre de visiteurs peut donc différer."
     },
     "rev:posthog:compat.evidence": {
       "h": "68c27a499f3a",
@@ -125,12 +125,12 @@
       "t": "Vous devrez recréer ces éléments dans PostHog."
     },
     "rev:posthog:story:funnels.heading": {
-      "h": "09548661eaee",
-      "t": "PostHog peut-il me montrer où les personnes abandonnent ?"
+      "h": "1f63c84abad0",
+      "t": "À quel endroit les visiteurs abandonnent-ils l’inscription ?"
     },
     "rev:posthog:story:funnels.body": {
-      "h": "207b03d407a3",
-      "t": "**Oui, et vous pouvez aller de l’abandon à un enregistrement de ce qui s’est passé.** PostHog relie un entonnoir, comme la vue produit vers le panier vers le paiement, aux enregistrements de session des personnes qui sont parties. Dans le propre graphique page d’accueil vers inscription de PostHog (données d’échantillon), 403 personnes ont vu la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrites, si bien que la plus grande chute est visible avant même d’ouvrir un enregistrement.\n\nCela évite à un ingénieur de deviner quelle page regarder.\n\n**Ne vous attendez pas à ce que vos chiffres correspondent à ceux d’Amplitude au début.** PostHog ignore les étapes terminées après la date de fin du graphique, si bien qu’une inscription du vendredi qui se convertit le samedi sort d’un graphique se terminant le vendredi."
+      "h": "fe6fdf17b055",
+      "t": "**La plus grosse chute dans l’entonnoir d’exemple de PostHog se produit avant le formulaire d’inscription.** Sur 403 visiteurs de la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrits.\n\nÀ partir de cette première chute, vous pouvez ouvrir les enregistrements des visites terminées avant l’inscription et voir ce que les visiteurs ont cliqué sur la page d’accueil.\n\n**Ne vous attendez pas à ce que vos chiffres correspondent d’emblée à ceux d’Amplitude.** PostHog ignore les étapes terminées après la date de fin du graphique : une inscription du vendredi convertie le samedi disparaît donc d’un graphique se terminant le vendredi."
     },
     "rev:posthog:story:funnels.img[0].alt": {
       "h": "560c111a679d",
@@ -177,12 +177,12 @@
       "t": "Résultats d’expérience (données d’exemple)"
     },
     "rev:posthog:story:session-replay.heading": {
-      "h": "c283cfc4df55",
-      "t": "PostHog peut-il me montrer ce qui n’a pas fonctionné ?"
+      "h": "fbe281efe39f",
+      "t": "Puis-je aller directement au clic qui a posé problème ?"
     },
     "rev:posthog:story:session-replay.body": {
-      "h": "3cbf16c6728e",
-      "t": "**Oui, et PostHog rejoue la visite avec ses clics marqués sur la chronologie.** La liste des enregistrements se trouve à côté de la lecture, et la chronologie orange indique où les clics ont eu lieu, pour que vous puissiez sauter à un moment au lieu de regarder toute la visite.\n\nPostHog et Amplitude masquent tous deux par défaut ce que les personnes saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître.\n\nL’image montre l’écran de relecture de session de PostHog lui-même, exécuté en local avec des données de démonstration inventées : une visite d’un gestionnaire de fichiers à 00:04 sur 00:11, avec le curseur sur un fichier qu’il a ouvert. Elle illustre l’écran, pas un vrai client."
+      "h": "b88af1c02b76",
+      "t": "**PostHog signale les clics sur la frise orange.** Sélectionnez un enregistrement dans la liste à côté du lecteur et accédez directement à un clic.\n\nPostHog et Amplitude masquent par défaut ce que les visiteurs saisissent dans les formulaires, tandis que d’autres textes de la page peuvent rester visibles.\n\nNous avons exécuté PostHog en local avec des données d’exemple. Quatre secondes après le début de cette visite de onze secondes, le pointeur se trouve sur le fichier ouvert par le visiteur."
     },
     "rev:posthog:story:session-replay.img[0].alt": {
       "h": "efe2338f7aa5",
@@ -507,6 +507,10 @@
     "rev:posthog:win.caption": {
       "h": "144ef691967f",
       "t": "Tableau de bord de la documentation de PostHog (données d’exemple)."
+    },
+    "rev:posthog:story:funnels.clip.alt": {
+      "h": "64de09c79a2a",
+      "t": "PostHog sous Linux affiche un entonnoir d’inscription fictif. Sur 403 visiteurs de la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrits. Le graphique indique que 361 visiteurs ont abandonné à la première étape. Sélectionner cette étape ouvre une liste de visiteurs."
     }
   }
 }

@@ -1,5 +1,5 @@
 import { auditionPerformance } from "../audition-performance";
-import { audacityNoiseReduction, clipSlide } from "../clips";
+import { audacitySteadyNoise } from "../clips";
 import { auditionQuote } from "../review-quotes";
 import type { AppGuide } from "../types";
 import { works } from "../works";
@@ -31,7 +31,6 @@ export const audacity: AppGuide = {
       width: 2200,
       height: 1380,
     },
-    clipSlide(audacityNoiseReduction),
   ],
   verdict: {
     intro:
@@ -67,7 +66,12 @@ export const audacity: AppGuide = {
         {
           app: "Audition session",
           cells: [
-            { status: "unknown", text: "Export tracks as audio" },
+            {
+              status: "missing",
+              text: "No session import listed",
+              source:
+                "https://manual.audacityteam.org/man/importing_audio.html",
+            },
             "We haven’t tested this transfer from Audition; export each track as its own audio file.",
           ],
         },
@@ -87,7 +91,7 @@ export const audacity: AppGuide = {
         },
       ],
       caption:
-        "Tested on short mono WAV files. We checked how the waveforms looked in Audition, not how they sound.",
+        "This result covers how short mono WAV files looked in Audition’s waveform display. We didn’t compare the sound.",
     },
     body: "**Drop exported Audition tracks at the start of a new Audacity project** to line them up.",
     evidence: {
@@ -139,10 +143,10 @@ export const audacity: AppGuide = {
           images: [
             {
               label: "Audacity",
-              src: "/store-preview/guides/audacity/audacity-noise-reduction.webp",
+              src: "/store-preview/guides/audacity/audacity-noise-reduction.webp?v=3dae2225df",
               alt: "The Noise reduction window in Audacity, with a button to learn the noise and sliders for how much to take out",
-              width: 1440,
-              height: 900,
+              width: 1280,
+              height: 800,
             },
           ],
         },
@@ -152,6 +156,7 @@ export const audacity: AppGuide = {
           ],
         },
       ],
+      clip: audacitySteadyNoise,
       credit: [
         "Source: ",
         {
@@ -168,7 +173,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a track for the voice and one for each piece of music.** In the episode pictured under “How does Audacity feel next to Adobe Audition?”, the narrator, theme, background and closing music each have a color.",
+            "Our podcast has four color-coded tracks. The narrator, opening theme, background music and closing music each have their own volume control.",
           ],
         },
         {
@@ -177,8 +182,20 @@ export const audacity: AppGuide = {
           ],
         },
         {
+          images: [
+            {
+              label: "Audacity",
+              detail: "Volume envelope",
+              src: "/store-preview/guides/audacity/audacity-voice-music-envelope.webp?v=9362b7757b",
+              alt: "Audacity narrator waveform above the green Theme track volume envelope dipping down under the voice and rising again afterward, with track labels visible inside the clips",
+              width: 440,
+              height: 355,
+            },
+          ],
+        },
+        {
           text: [
-            "**There’s no mixer window**, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
+            "There’s no mixer window, so you set the volume and effects one track at a time. That’s fine for an interview. For a show with twenty tracks, Audition is easier to manage.",
           ],
         },
       ],
@@ -190,7 +207,7 @@ export const audacity: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. Select the word, then choose Generate > Tone.** The tone fills exactly the part you selected, so the rest of the sentence stays where it was.",
+            "Select the word and choose Generate > Tone. **The bleep replaces the word without shifting the rest of the sentence.**",
           ],
         },
         {
@@ -198,18 +215,18 @@ export const audacity: AppGuide = {
             {
               label: "Before",
               detail: "Audacity",
-              src: "/store-preview/guides/audacity/audacity-bleep-before.webp",
-              alt: "The waveform of a spoken sentence in Audacity 4, with the word Tuesday selected",
+              src: "/store-preview/guides/audacity/audacity-bleep-before.webp?v=14edb04ac7",
+              alt: "The waveform of a spoken sentence in Audacity 4, with the word audio selected",
               width: 1280,
-              height: 480,
+              height: 800,
             },
             {
               label: "After",
               detail: "Audacity",
-              src: "/store-preview/guides/audacity/audacity-bleep-after.webp",
+              src: "/store-preview/guides/audacity/audacity-bleep-after.webp?v=3d4f2c6fda",
               alt: "The same sentence with a solid block of tone where the word was and the speech on either side unchanged",
               width: 1280,
-              height: 480,
+              height: 800,
             },
           ],
         },
@@ -223,7 +240,7 @@ export const audacity: AppGuide = {
     {
       kind: "story",
       id: "beep",
-      heading: "Can you take a beep out without cutting the words around it?",
+      heading: "Can you remove a beep that overlaps speech?",
       blocks: [
         {
           text: [
@@ -234,10 +251,10 @@ export const audacity: AppGuide = {
           images: [
             {
               label: "Audacity",
-              src: "/store-preview/guides/audacity/audacity-spectrogram.webp",
+              src: "/store-preview/guides/audacity/audacity-spectrogram.webp?v=4e15dfa1e7",
               alt: "Five beeps shown as bright bars in Audacity’s spectrogram, with the third one selected",
-              width: 1440,
-              height: 900,
+              width: 1280,
+              height: 800,
             },
           ],
         },

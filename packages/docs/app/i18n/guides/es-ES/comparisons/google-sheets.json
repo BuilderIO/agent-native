@@ -349,8 +349,8 @@
       "t": "**No hay un enlace compartido como en Google Sheets.** Varias personas pueden editar un archivo compartido, pero los cambios solo se combinan cuando cada persona guarda, y quienes tengan el enlace de Google nunca verán su copia."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "03ef07728328",
-      "t": "**Los ceros iniciales pueden desaparecer.** Cuando escribimos 00123, Calc lo convirtió en 123."
+      "h": "9bcfdba6e3a8",
+      "t": "**Los ceros a la izquierda pueden desaparecer.** Calc convirtió el código de producto 00123 en 123 en cuanto lo introdujimos."
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -477,8 +477,8 @@
       "t": "Abrir y guardar archivos de Excel es una función de pago. La edición gratuita es adecuada para hojas que crea desde cero."
     },
     "alt:google-sheets:compat.table.row[2].c[0]": {
-      "h": "209f3e632081",
-      "t": "Archivos de Excel probados por separado"
+      "h": "de9d9033ba32",
+      "t": "Solo archivos de Excel"
     },
     "alt:google-sheets:compat.table.row[2].c[1]": {
       "h": "5a37c219931c",
@@ -661,20 +661,20 @@
       "t": "Algunas personas echan en falta **funciones de Excel**. Una persona informó de ralentizaciones y bloqueos con hojas grandes."
     },
     "cmp:google-sheets:trial.scope": {
-      "h": "9117e50be8a9",
-      "t": "Google Sheets pasó a A28 en **13.65 ms** y la versión local de Univer Sheets en Agent-Native tardó **23.8 ms**. Seleccionar 30 nombres tardó unos 25 ms en Google Sheets y 22 ms en Univer. Estas pequeñas diferencias solo corresponden a la selección."
+      "h": "beb1853941bc",
+      "t": "Cinco rondas para recalcular y tres para pegar y ordenar · Mac · 27 de diciembre de 2026"
     },
     "cmp:google-sheets:trial.metric": {
-      "h": "30227949a625",
-      "t": "Selección de celdas en Google Sheets y Univer Sheets"
+      "h": "ab11486f7217",
+      "t": "Recalcular, pegar y ordenar un libro de 120.000 filas"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "be71dcc57bcb",
-      "t": "**Seleccionar un bloque de celdas llevaba aproximadamente lo mismo en ambos editores.** Eso dice poco sobre la rapidez con la que se actualizan las fórmulas."
+      "h": "25c5404c279f",
+      "t": "**GridCraft recalculó 120,000 filas en aproximadamente un tercio del tiempo que necesitó Google Sheets.** Google Sheets fue más rápido reorganizando datos. Ordenó el libro en menos de la mitad del tiempo y pegó 60,000 filas aproximadamente un segundo antes."
     },
     "cmp:google-sheets:trial.method": {
-      "h": "889bbb65247c",
-      "t": "21 de diciembre de 2026 · M4 Max · Chrome 159.0.8154.113. Abrimos la lista pública de clases de Google en modo de solo lectura y cargamos las mismas 186 celdas en la versión de Agent-Native de Univer Sheets 1.6.3 en Chrome. Tras el calentamiento, alternamos seis pares por tarea. Desde A1 cronometramos Enter tras escribir A28 en el cuadro de nombres. Desde A2 cronometramos Command-Shift-Down. Nos detuvimos tras dos fotogramas con la dirección esperada y el foco en la cuadrícula, y luego comprobamos las filas resaltadas y el texto copiado. Las 24 comprobaciones pasaron. Ambos editores seleccionaron los mismos 30 nombres en el mismo orden. Google Sheets y Univer Sheets Core también produjeron los mismos ocho totales en una comprobación de fórmulas aparte. 19 de diciembre de 2026 · Google Sheets en Chrome en un M4 y Univer Sheets Core 1.6.3 en un M5 Pro. Ambas pruebas empezaron con un pegado. Sheets copió 54 celdas para verificarlas, mientras que Univer leyó los totales directamente. Las máquinas distintas, los retrasos por script y la carga en segundo plano impiden comparar estos tiempos de fórmulas. No probamos la importación ni la exportación de libros. El 20 de diciembre, seis pares adicionales en Univer Sheets 1.6.3 en un M2 Pro cronometraron un pegado por script y una actualización de fórmula hasta que el lienzo recibió los valores esperados. Los totales subieron en 80 en las 12 hojas. En una prueba aparte en el M5 Pro compartido, Univer funcionó junto a un editor de audio. Verificamos las celdas pegadas, los resultados de las fórmulas y deshacer en ambos tamaños de tabla."
+      "h": "d618e60d8468",
+      "t": "27 de diciembre de 2026 · Usamos el mismo libro de Excel en ambas apps, con 120.000 filas, 12 columnas y fórmulas en cinco de ellas. Google Sheets lo abrió como un archivo de Excel, sin convertirlo a su propio formato. No probamos una hoja en el formato de Google. Ambas apps se ejecutaron en Chrome 159.0.8154.113 en un mismo Mac con un chip M4, 16 GB de memoria y macOS 26.6.2. Google Sheets funcionó en línea. GridCraft web 0.20.0 se ejecutó desde una copia en ese Mac.\n\nPara recalcular, cambiamos un tipo de cambio. Pegamos 60.000 filas en una hoja nueva y ordenamos las 120.000 por tres columnas. Usamos clics y teclas en Google Sheets, pero un script dio las instrucciones directamente a GridCraft, así que los tiempos de GridCraft no incluyen los menús. Nos detuvimos en el último cambio grande en las celdas y comprobamos cada resultado.\n\nUsamos el tiempo intermedio para cada tarea. Google Sheets fue primero en las rondas 1, 3 y 4, y GridCraft en las rondas 2 y 5. Añadimos dos rondas para recalcular porque los tres primeros tiempos de Google oscilaron entre 5,6 y 12,4 segundos. No sabemos por qué uno tardó 12,4. Los tiempos de Google incluyen sus servidores y nuestra conexión, que midió unos 800 Mbps después de la ronda 3.\n\nGoogle Sheets una vez ordenó por las columnas equivocadas porque nuestra configuración había fallado, así que descartamos ese tiempo y repetimos la ordenación. Planeábamos medir también un filtro, pero falló dos veces en la práctica y medimos pegar en su lugar. Con un libro de 30.000 filas, GridCraft terminó en menos de un segundo, así que elegimos el más grande."
     },
     "cmp:google-sheets:add[0].scope": {
       "h": "309a8d33f8ff",
@@ -725,8 +725,8 @@
       "t": "¿Una hoja de Google Sheets lenta funcionará más rápido en GridCraft?"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "95ceb8011fd6",
-      "t": "**No hemos cronometrado Google Sheets, así que no te cambies solo por la velocidad.** Las notas de velocidad se basan en libros de Excel, y algunos usuarios informan de retrasos o bloqueos con archivos grandes en GridCraft.\n\nDescarga una copia de Excel y comprueba los totales y el tiempo de espera."
+      "h": "bf62fe836ee7",
+      "t": "**El editor web de GridCraft recalculó un libro de Excel grande casi tres veces más rápido que Google Sheets.** Google Sheets fue más rápido pegando y ordenando. Algunos usuarios informan de retrasos o bloqueos con archivos grandes en GridCraft.\n\nDescarga una copia en Excel y comprueba los totales además de la espera."
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
-      "h": "ca2f4ed89c41",
-      "t": "No encontramos una forma justa de medir el tiempo de estas apps y compararlas. Google Sheets funciona con los servidores de Google, así que nuestros tiempos medirían en parte la conexión a internet."
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Aún no se puede probar"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets: comando para congelar la selección"
@@ -805,8 +797,8 @@
       "t": "La calificación de velocidad de LibreOffice Calc procede de nuestra prueba frente a Excel. Google Sheets no participó en esa prueba."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "dd7876a92631",
-      "t": "La calificación de velocidad de GridCraft procede de nuestra prueba frente a Excel. Google Sheets no participó en esa prueba. Cronometramos GridCraft para Mac. Get instala la edición web, que no hemos cronometrado."
+      "h": "b8c93be711a4",
+      "t": "La nota de velocidad de GridCraft procede de nuestra prueba frente a Excel. En nuestra prueba separada frente a Google Sheets, su edición web obtuvo una C. Esta nota corresponde a la app de GridCraft para Mac. La edición web, la que instala Get, también obtuvo una D frente a Excel para Mac."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -825,8 +817,8 @@
       "t": "Tres rondas cronometradas de cinco tareas sobre 25,000 filas · Linux · 27 de diciembre de 2026"
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "98d8c151316c",
-      "t": "**LibreOffice Calc fue más rápido que Univer Sheets en Linux en todas las tareas.** Pegar 25,000 filas llevó a Calc unos 0.6 segundos frente a los 2 segundos de Univer Sheets, rellenar y recalcular llevó más de un segundo en Univer Sheets y fue casi instantáneo en Calc, y ordenar y filtrar terminó en una quinta parte de segundo o menos en ambas aplicaciones."
+      "h": "cbbb383652b7",
+      "t": "**LibreOffice Calc terminó cada trabajo antes que Univer Sheets en Linux.** La diferencia fue más fácil de ver al pegar 25,000 filas. Calc tardó mucho menos de un segundo y Univer Sheets necesitó aproximadamente dos. Rellenar y recalcular fueron casi instantáneos en Calc. Ordenar y filtrar tomó una quinta parte de un segundo o menos en ambas aplicaciones."
     },
     "cmp:google-sheets:add[1].method": {
       "h": "41f9178d156d",
@@ -839,6 +831,14 @@
     "cmp:google-sheets:add[1].gn[LibreOffice Calc]": {
       "h": "d63d3652a64d",
       "t": "LibreOffice Calc conserva la nota de velocidad que obtuvo en la prueba en Mac de esta página. En esta prueba en Linux terminó primero en cada tarea."
+    },
+    "cmp:google-sheets:trial.gn[Google Sheets]": {
+      "h": "d68b9cace21f",
+      "t": "Esta nota cubre recalcular, pegar y ordenar un libro de Excel de 120,000 filas en Chrome. Google Sheets se ejecutó en línea y la edición web de GridCraft se ejecutó localmente en el Mac."
+    },
+    "cmp:google-sheets:trial.gn[GridCraft]": {
+      "h": "fa0fed175886",
+      "t": "La edición web de GridCraft obtuvo una C en esta prueba frente a Google Sheets. La tabla muestra la calificación de su app para Mac de nuestra prueba con Excel."
     }
   }
 }

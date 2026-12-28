@@ -145,8 +145,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "725227d5a45d",
+      "t": "Kopiert die öffentliche MP4"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
@@ -161,8 +161,8 @@
       "t": "Spielt das Video direkt von Loom ab, statt es zu kopieren. **Sie können es daher nicht in Clips bearbeiten.**"
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "d185bfd77c91",
+      "t": "Importiert öffentliche Transkripte"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",
@@ -173,12 +173,12 @@
       "t": "Kann ich einen Fehler am Anfang oder Ende herausschneiden?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "c5028de8927f",
-      "t": "**Ja, und anders als bei Loom ist das Kürzen kostenlos.** Die herausgeschnittenen Teile bleiben grau auf der Zeitleiste, sodass Sie sie wiederherstellen können."
+      "h": "01ecedfde501",
+      "t": "Das Zuschneiden ist in Clips kostenlos, anders als in Loom. Die Teile, die du abschneidest, bleiben grau auf der Zeitleiste, sodass du sie zurückholen kannst."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "657f4b32ea5c",
-      "t": "**Durch das Kürzen ändert sich nur, was abgespielt wird.** Die herausgeschnittenen Teile bleiben in der Originaldatei. Wenn darauf etwas Privates zu sehen ist, exportieren Sie das bearbeitete Video, prüfen Sie es und teilen Sie einen neuen Upload davon."
+      "h": "379ba13d87a5",
+      "t": "**Das Zuschneiden lässt das Originalmaterial in der Datei.** Wenn du etwas Privates abgeschnitten hast, exportiere das bearbeitete Video, prüfe es und teile nur den neuen Upload."
     },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
@@ -209,16 +209,16 @@
       "t": "Die Freigabeoptionen in Agent-Native Clips sind auf „anyone with the link“ eingestellt. Daneben ist ein Schalter für ein Passwort zu sehen."
     },
     "rev:clips:story:comments.heading": {
-      "h": "babda53c3f4c",
-      "t": "Können andere einen bestimmten Moment in Ihrem Video kommentieren?"
+      "h": "679b17f7fee6",
+      "t": "Kann ein Prüfer auf einen Moment in der Aufnahme zeigen?"
     },
     "rev:clips:story:comments.b[0].t[0]": {
-      "h": "86b856cf2627",
-      "t": "**Ja. Jeder Kommentar ist einer Stelle in der Aufnahme zugeordnet**, sodass niemand beschreiben muss, welchen Moment er meint."
+      "h": "0cc58e1f9716",
+      "t": "**Jeder Kommentar ist an einen Punkt auf der Zeitleiste gebunden.** Ein Prüfer kann einen Fehler markieren, ohne die Zeit aufzuschreiben."
     },
     "rev:clips:story:comments.b[1].t[0]": {
-      "h": "9eddce7efb28",
-      "t": "Markierungen auf der Zeitleiste zeigen, wo die Kommentare stehen. Sie können jeden Kommentar als erledigt markieren. Das Hinzufügen von Kommentaren haben wir nicht selbst ausprobiert."
+      "h": "cc00b4ad7d60",
+      "t": "Markierungen auf der Timeline zeigen, wo sich die Kommentare befinden, und Sie können jeden davon als erledigt markieren."
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",
@@ -309,8 +309,8 @@
       "t": "Clips kann Ihr Webcam-Bild über der aufgezeichneten Bildschirmaufnahme einblenden."
     },
     "rev:clips:note:comments": {
-      "h": "5c66565ec7dd",
-      "t": "In beiden Apps können Sie an einer bestimmten Stelle im Video einen Kommentar hinterlassen. Wir haben die Kommentarfunktion nicht getestet."
+      "h": "f89db2ed19be",
+      "t": "In beiden Apps können Sie zu einem bestimmten Zeitpunkt im Video einen Kommentar hinterlassen. Ein Klick auf den Zeitstempel eines Kommentars in Clips springt direkt zu diesem Frame."
     },
     "rev:clips:note:viewers": {
       "h": "dbba4829b77d",
@@ -413,8 +413,12 @@
       "t": "**Die Wiedergabe aus Ihrem eigenen Speicher ist bei einer Person fehlgeschlagen.** Dies ist ein Fehlerbericht auf GitHub, jetzt geschlossen, und wir zählen solche nicht als Reviews."
     },
     "rev:clips:perf": {
-      "h": "a8e1051996d9",
-      "t": "Cap exportierte ein 20-sekündiges Video in 1.55 Sekunden, und Clips brauchte 12.93 Sekunden. Beide erzeugten ein neues Video. Clips erzeugte die kleinere Datei, 6.3 MB gegenüber 18.5 MB. Der Import eines zweiminütigen Videos dauerte in beiden Apps knapp unter zehn Sekunden."
+      "h": "d4c09a7cd638",
+      "t": "Caps Befehlszeilentool exportierte ein 20-sekündiges Video etwa achtmal so schnell wie Clips. Clips erstellte eine kleinere Datei, 6.3 MB gegenüber 18.5 MB. Beide Apps brauchten knapp unter zehn Sekunden, um ein zweiminütiges Video zu importieren."
+    },
+    "rev:clips:story:comments.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips zeigt einen erfundenen Juniper Supply-Durchgang, pausiert am Anfang. Ein Klick auf den Kommentar-Zeitstempel 0:08 springt im Player direkt zu Delivery and settings, wobei der Kommentar auf der Timeline hervorgehoben ist, und Zurückspulen bringt Sie zum Anfang zurück."
     }
   }
 }

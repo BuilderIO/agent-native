@@ -70,9 +70,9 @@ export const granola: GuideData = {
       {
         id: "fix-transcript",
         name: "Fix a wrong word in the transcript",
-        values: ["unknown", "missing", "verified", "missing"],
-        tested: [1, 2, 3],
-        note: "In Anarlog, stop recording and choose the pencil above the transcript. Our correction and Jon’s name were still there after a restart. We found no way to do this in Yogurt or Meetily, whose users have asked for it since March 2026. Granola’s help page says you can copy or delete parts of a transcript, but doesn’t mention changing a word.",
+        values: ["missing", "missing", "verified", "missing"],
+        tested: [0, 1, 2, 3],
+        note: "In Anarlog, stop recording and choose the pencil above the transcript. Our correction and Jon’s name were still there after a restart. We found no way to do this in Yogurt or Meetily, whose users have asked for it since March 2026. In Granola for Mac 7.971.5, typing over a selected word left it unchanged, and we found no control for editing the transcript.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
           "https://github.com/Zackriya-Solutions/meetily/issues/377",

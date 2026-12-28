@@ -77,8 +77,8 @@
       "t": "**Os clientes não podem clicar para percorrer um fluxo.** Botões e menus podem responder em uma prévia, e você pode apresentar slides, mas use o Figma ou o FigCraft para conectar telas inteiras."
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "edc560eeea5c",
-      "t": "**A própria visualização do OpenPencil pode parecer errada mesmo quando o arquivo salvo está certo.** Todos os 11 arquivos que pudemos avaliar pareceram diferentes dentro do OpenPencil, enquanto 19 de 20 cópias retornadas coincidiram de volta no Figma."
+      "h": "4881cb010e4d",
+      "t": "**A prévia do OpenPencil pode enganar.** Um logotipo desapareceu em um design, mas quase todas as cópias pareceram certas quando reabertas no Figma."
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -93,16 +93,16 @@
       "t": "Texto selecionado abaixo do título no IT-Wallet. O OpenPencil avisa que cinco estilos de fonte estão indisponíveis ou foram substituídos."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Selecionar o selo laranja Boarding e clicar no sinal de mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Edit traz o laranja de volta."
+      "h": "48e74ea314de",
+      "t": "O cartão Summit Pass no OpenPencil. O preenchimento coral do selo EARLY ACCESS é arrastado no seletor de cores até o azul royal #4AB7FF e depois desfeito de volta para coral."
     },
     "rev:openpencil:perf": {
       "h": "1d3d3bcddf69",
       "t": "**O FigCraft pareceu visivelmente mais rápido em um design grande**, especialmente ao abrir um arquivo pesado ou duplicar dezenas de objetos de uma vez. O OpenPencil demorou mais para abrir, e o Agent-Native Design (que nós criamos) pausou por mais tempo ao duplicar.\n\n**Exportar um PNG grande pareceu rápido nos três**, com pouca diferença entre eles. O Agent-Native Design salva as mudanças enquanto você desenha, enquanto o FigCraft e o OpenPencil salvam quando você salva."
     },
     "rev:openpencil:method[0][0]": {
-      "h": "30bef1721906",
-      "t": "O Figma é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "b075618d4baa",
+      "t": "O Figma é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:openpencil:method[1][0]": {
       "h": "dbf546845db8",
@@ -173,8 +173,8 @@
       "t": "O que você traz"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "fd66507ffbee",
-      "t": "**19 de 20 cópias retornadas coincidiram no Figma**, embora cada design que pudemos avaliar tenha parecido diferente dentro do próprio OpenPencil."
+      "h": "8d3e21c7f91a",
+      "t": "**Verifique o design final no Figma.** Todo design que pudemos julgar pareceu diferente no OpenPencil, embora quase todas as cópias salvas correspondessem no Figma."
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -241,16 +241,16 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:design-system.heading": {
-      "h": "28d90a43b6f8",
-      "t": "É possível usar um sistema de design no OpenPencil?"
+      "h": "3aa5aa3c7811",
+      "t": "Posso reutilizar componentes do Figma em toda a equipe?"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "ba8b28f8c8f9",
-      "t": "**Reutilizar um componente é mais fácil do que usar uma biblioteca da equipe.** O cabeçalho do IT-Wallet tem opções para Color, Navigation e User Status, mas os mesmos cinco avisos sobre fontes continuam valendo."
+      "h": "1bb7794d5827",
+      "t": "**Você pode reutilizar um componente importado, mas o OpenPencil não consegue se conectar às bibliotecas de equipe do Figma.** O cabeçalho IT-Wallet ainda oferece as opções Color, Navigation e User Status, junto com avisos sobre cinco fontes."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "7574a905c754",
-      "t": "Você pode reutilizar estilos, mas não criar novos estilos de texto ou cor. Continue usando o Figma para publicar uma alteração em vários arquivos, pois o OpenPencil não consegue se conectar às bibliotecas compartilhadas do Figma."
+      "h": "f5f1f0c4b737",
+      "t": "Você pode aplicar estilos existentes, mas não criar estilos de texto ou cor novos. Para compartilhar componentes entre arquivos, publique uma biblioteca do OpenPencil ou mantenha a biblioteca atual da equipe no Figma."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -509,8 +509,8 @@
       "t": "Cronometramos o OpenPencil 0.18.0 (seu app para Mac) e o FigCraft 0.20.0 (no Chrome 159) em 25 de dezembro de 2026, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2), sem conexão com a internet. O teste usou um único design com 9,704 camadas e 36 imagens, então arquivos pequenos podem ter resultados mais próximos. O FigCraft foi executado a partir de uma cópia local, por isso os tempos não incluem o carregamento do app web. Cada app realizou cada tarefa três vezes. Os tempos de abertura do OpenPencil foram bem diferentes entre si, então os dois apps abriram o design mais duas vezes. Consideramos o tempo do meio. Cada app recebe um décimo de segundo por tarefa, sem desconto."
     },
     "orig:figma:perf.limits": {
-      "h": "3a7538203c91",
-      "t": "A abertura começa quando o arquivo é entregue ao app (19.6 MB, 36 imagens) e termina quando a página está totalmente desenhada. A duplicação começa com Cmd+D e termina quando as duas cópias estão desenhadas e nada mais muda na janela. A exportação soma duas esperas: de Export até a janela de exportação do app aparecer, e do clique em salvar até o arquivo ser gravado. A primeira abertura do OpenPencil levou 15.8 segundos; as quatro seguintes, de 12.4 a 12.7. O OpenPencil substituiu cinco fontes que não estavam no Mac. O FigCraft aproximou alguns estilos de linha vetorial e filtros de imagem. Cinco dos 75 objetos do design estão ocultos. O OpenPencil também os duplica; o FigCraft os omite. O FigCraft também teria ignorado 23 objetos bloqueados, então desbloqueamos esses objetos antes, fora do tempo medido. Uma pessoa fez uma comparação separada de imagens da página inteira e de cinco quadros dos dois apps, sem saber os tempos. Pelo que as imagens mostram, nada estava faltando. Medimos usando imagens da janela. As imagens do FigCraft apareceram com até 0.9 segundo de diferença durante a abertura do arquivo, então ele pode ter terminado um pouco antes do tempo registrado. Se considerarmos o momento mais cedo possível, as duas letras continuam iguais. Seja qual for a única rodada que excluirmos, o FigCraft é mais rápido nas três tarefas e as duas letras continuam iguais. Conferimos se o app estava em primeiro plano antes de cada ação, mas não gravamos a tela durante todo o teste, então uma breve interrupção pode ter passado despercebida."
+      "h": "092a25b74163",
+      "t": "Os resultados cobrem um design em um Mac. O FigCraft e o Agent-Native Design rodaram localmente no Chrome, e o OpenPencil rodou como um app de Mac. A nota do Figma cobre apenas a visualização."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -521,8 +521,8 @@
       "t": "IT-Wallet da Designers Italia"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "Um cartão fictício de balsa de fim de semana no OpenPencil. Selecionar o selo laranja Boarding e clicar no sinal de mais ao lado de Fill adiciona um preenchimento cinza que cobre o laranja. Desfazer no menu Edit traz o laranja de volta."
+      "h": "48e74ea314de",
+      "t": "O cartão Summit Pass no OpenPencil. O preenchimento coral do selo EARLY ACCESS é arrastado no seletor de cores até o azul royal #4AB7FF e depois desfeito de volta para coral."
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",
@@ -565,12 +565,12 @@
       "t": "Um arquivo editado volta intacto ao Figma?"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "c89ef18ca23a",
-      "t": "**Arquivos que parecem diferentes dentro do OpenPencil muitas vezes voltam a parecer corretos no Figma.** O Figma abriu todas as 20 cópias salvas por nós com os títulos ainda editáveis, e 19 corresponderam ao original, exceto pela edição."
+      "h": "fc7ee1ad00cf",
+      "t": "**Um design pode parecer errado no OpenPencil e ainda assim voltar intacto ao Figma.** O Figma reabriu todas as 20 cópias com títulos editáveis. Em 19 delas, só a nossa edição mudou o design."
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "A própria visualização do OpenPencil é o ponto fraco. Todos os 11 designs que pudemos avaliar pareceram diferentes ao abrir, com problemas como caixas cinzentas, um logotipo faltando e ciclistas transformados em silhuetas pretas."
+      "h": "32379b140531",
+      "t": "Todos os 11 designs que conseguimos verificar no OpenPencil pareceram diferentes lá. Um logotipo desapareceu de um deles, e cinco ciclistas viraram silhuetas pretas em outro."
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",
@@ -599,6 +599,10 @@
     "rev:openpencil:story:returned-to-figma.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:edit-a-figma-file.clip.alt": {
+      "h": "38b187c8b51f",
+      "t": "A tela cheia da demo do OpenPencil com o título fictício Hello. selecionado onde duplo clique edita o título para Spring launch notes are ready for everyone today, e desfazer restaura Hello."
     }
   }
 }

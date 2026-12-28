@@ -92,13 +92,9 @@
       "h": "63db6670c378",
       "t": "Un film de voyage ouvert dans Shotcut, avec un filtre de contraste à gauche, un fjord enneigé intitulé Arctic Norway dans l’aperçu, et des titres, des séquences et de la musique sur la timeline"
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "Export vertical de quinze secondes dans Shotcut d'un clip fictif de ferry."
-    },
     "rev:shotcut:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro est la référence pour son propre format : nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:shotcut:method[1][0]": {
       "h": "4ca5efd418ee",
@@ -209,8 +205,8 @@
       "t": "Aucun des nôtres ne s’est ouvert comme un montage lorsque nous avons essayé l’un de chaque. L’import EDL et OpenTimelineIO est prévu, si bien que pour l’instant **seules les images et les vidéos finies sont transférées**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "Limites signalées par les créateurs"
+      "h": "afc2e6af09e6",
+      "t": "Coupes d’une seule piste vidéo"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",
@@ -261,8 +257,8 @@
       "t": "Shotcut peut-il créer une vidéo verticale pour TikTok ou Reels ?"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**Oui. Dans un projet vertical, vous agrandissez chaque plan large jusqu'à ce qu'il remplisse le cadre.** Shotcut ne trouvera pas le sujet pour vous, vous placez donc chaque plan vous-même."
+      "h": "dcdc7e16a141",
+      "t": "Dans un projet vertical, vous agrandissez chaque plan large jusqu’à ce qu’il remplisse le cadre. **Shotcut ne trouvera pas le sujet à votre place** : vous placez chaque plan vous-même."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +297,8 @@
       "t": "Shotcut peut-il suivre un sujet en mouvement ?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**Oui. Motion Tracker a suivi une cabane rouge dans notre clip dès que nous avons tracé une boîte autour d'elle.** "
+      "h": "3aaff895b887",
+      "t": "Nous avons dessiné un cadre autour d’un chalet rouge. **Motion Tracker a suivi le chalet à travers le clip.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +524,6 @@
       "h": "f83d298e6751",
       "t": "Non évalué"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "Export vertical de quinze secondes dans Shotcut d'un clip fictif de ferry."
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut suivant un point sur un clip fictif d'étude de ferry à travers l'aperçu."
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut suivant un point sur un clip fictif d'étude de ferry à travers l'aperçu."
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "Non seulement il était parfaitement stable, mais l'expérience de montage était excellente en 1080p60fps."
@@ -585,12 +569,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "Comment fonctionne un montage multi-pistes dans Shotcut ?"
+      "h": "e987b2d110c9",
+      "t": "Shotcut peut-il gérer un film multipiste, du montage à l’export ?"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**Titres, fondus, couleur et musique tiennent tous sur une seule timeline, mais les exportations sont lentes.** Un film de cinq minutes a pris environ quatre fois plus de temps à exporter que dans Final Cut Pro sur le même Mac."
+      "h": "c52e8f158226",
+      "t": "Titres, fondus enchaînés, couleur et musique tiennent sur une seule timeline. **Notre film de cinq minutes a pris environ quatre fois plus de temps à exporter que dans Final Cut Pro** sur le même Mac."
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -662,7 +646,7 @@
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
       "h": "814eec7ed5f4",
-      "t": "le cadre vert suit la cabane"
+      "t": "le cadre vert suit le cabanon"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -682,19 +666,59 @@
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
       "h": "adc9f8c7b5fb",
-      "t": "Une vidéo verticale d’une aurore boréale dans Shotcut, avec le texte « Voici à quoi ressemble une aurore boréale vue d’en haut »"
+      "t": "Une vidéo verticale d’une aurore dans Shotcut, avec les mots This is what aurora looks like from above"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
-      "t": "un projet vertical, avec un plan large agrandi pour le remplir"
+      "t": "un projet vertical, avec un clip large agrandi pour le remplir"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "Shotcut 26.11.15 sur macOS montrant une carte-titre étalonnée de bord de mer sur la timeline et un export terminé vérifié dans le panneau Jobs"
+      "h": "74c42656f29b",
+      "t": "Shotcut 26.11.15 sur macOS affichant une carte de titre de côte sur la timeline et un export terminé coché dans le panneau Jobs"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "export terminé dans le panneau Jobs"
+      "h": "e4e678b07706",
+      "t": "Exemple d'export séparé"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Un projet Shotcut vertical 720 sur 1280 montrant des images d'aurore de la NASA avec un titre NORTHERN LIGHTS. Le défilement vers l'avant traverse le tourbillon vert d'aurore, puis le défilement vers l'arrière revient au début."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "Un projet Shotcut vertical 720 sur 1280 montrant des images d'aurore de la NASA avec un titre NORTHERN LIGHTS. Le défilement vers l'avant traverse le tourbillon vert d'aurore, puis le défilement vers l'arrière revient au début."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 avec un cadre vert Motion Tracker suivant un surfeur chevauchant une vague vers la droite à travers l'aperçu, puis retour pas à pas au début."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 avec un cadre vert Motion Tracker suivant un surfeur chevauchant une vague vers la droite à travers l'aperçu, puis retour pas à pas au début."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut dans un projet vertical 9:16 avec un clip large de ballon sur la timeline où changer Position X de Size, Position & Rotate de -545 à -260 centre le ballon dans le cadre vertical, puis restaurer -545 ramène au cadrage initial"
     }
   }
 }

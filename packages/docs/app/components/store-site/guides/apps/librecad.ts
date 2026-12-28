@@ -49,7 +49,7 @@ export const librecad: AppGuide = {
   ],
   originalLead: "/store-preview/guides/autocad/office-plan-autocad.webp",
   headline: "How familiar is LibreCAD after AutoCAD?",
-  body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @. To inspect one detail, Window Zoom boxes around the 2,410 mm kitchen island, and Auto Zoom returns to the full plan.",
+  body: "**Layers and snaps feel familiar, but the shortcuts change.** You can still enter a point relative to the last one with @.",
   result:
     "Type “tm” to trim a line. The familiar “tr” starts a circle instead.\n\nIn the Layer Tree, hide the furniture to see the floor plan or lock a section to select what’s underneath it.",
   snag: "Snap to both endpoints before adding a dimension. Placing it by eye made our part look longer than it was.",
@@ -100,7 +100,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "repeated-symbols",
       heading: "Can I change every copy of a symbol at once?",
-      body: "**Change a symbol once and every copy updates**, provided the copies share a block.\n\nEach insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
+      body: "**Only copies that share a block update together.**\n\nEach insert from the Library Browser creates an independent block. Place subsequent copies from the Block List to keep them linked.",
       images: [
         {
           label: "LibreCAD, a shared planting symbol",
@@ -134,10 +134,23 @@ export const librecad: AppGuide = {
       ],
     },
     {
+      kind: "story",
+      id: "zoom-to-detail",
+      heading: "How do I check a dimension on a busy plan?",
+      blocks: [
+        {
+          text: [
+            "**Window Zoom takes you straight to the detail you box in.** Here it makes the kitchen island’s 2,410 mm width easy to read. Auto Zoom brings the whole studio back into view.",
+          ],
+        },
+      ],
+      clip: librecadIsland,
+    },
+    {
       kind: "images",
       id: "print-a-plan",
       heading: "Can I export a floor plan to scale?",
-      body: "**Yes, for a single sheet.** With the right drawing units, our 1:50 PDF matched the expected length to the nearest millimeter.\n\nA mix-up between meters and millimeters can still look convincing in the preview. We measured the PDF only, not a paper print.",
+      body: "For a single sheet, yes. With the right drawing units, **our 1:50 PDF matched the expected length to the nearest millimeter.**\n\nA mix-up between meters and millimeters can still look convincing in the preview. We measured the PDF only, not a paper print.",
       images: [
         {
           label: "LibreCAD, A3 print preview",
@@ -213,7 +226,7 @@ export const librecad: AppGuide = {
       "Our first view of two others showed only a corner, so we couldn’t judge how they looked.",
     ],
     [
-      "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "The drawing used millimeters. At 1:50, a script measured a 13.5 m span at 270.065 mm in the A3 PDF, against 270 mm expected.",

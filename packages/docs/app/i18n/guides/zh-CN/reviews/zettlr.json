@@ -13,8 +13,8 @@
       "t": "Zettlr 是一款免费的 Markdown 编辑器，适合需要写较长内容的用户，尤其适合**草稿逐渐发展成需要引用资料的章节**的作者。它内置引用、关联笔记和整篇文档导出功能；短篇内容则不需要这么多工具。"
     },
     "rev:zettlr:speed": {
-      "h": "86cf6a5c6a88",
-      "t": "在 Mac 上与 Typora 计时对比，每种六轮。在 Linux 上与 MarkText 对比，Zettlr 得了 D（34.4），因为 MarkText 导出快得多。"
+      "h": "cb74e97e9c3b",
+      "t": "在 Mac 上与 MarkText 和 Typora 对比计时。"
     },
     "rev:zettlr:choice": {
       "h": "644461021962",
@@ -69,8 +69,8 @@
       "t": "**分开的章节可以合并成一份文档。**将它们放进一个项目，选好顺序，然后保存为一个文件。"
     },
     "rev:zettlr:v.good[2]": {
-      "h": "0820c2a56fd7",
-      "t": "**我们对标题的编辑没有动其余文字。** 保存的文件保留了每个词，即便在屏幕上看起来不同（在 Linux 上测试）。"
+      "h": "96ac5a027d8f",
+      "t": "**更改标题后，其余文字保持完整。** 在 Linux 上，即使屏幕上看起来不同的文件，保存时也保留了每个词。"
     },
     "rev:zettlr:v.bad[0]": {
       "h": "feda4e11a620",
@@ -109,8 +109,8 @@
       "t": "Zettlr 显示一幅画、一张图表，以及一个显示已写 46 个、目标 50 个单词的圆环"
     },
     "rev:zettlr:perf": {
-      "h": "55cfabb91cb0",
-      "t": "**在 Mac 上，Zettlr 将整本书保存为 PDF 约需 3.7 秒，Typora 约需 6.2 秒。** 删除几乎整本书并保存，在 Zettlr 中约需 0.24 秒，在 Typora 中约需 1.86 秒。Typora 将书保存为网页（HTML）更快，约 1.9 秒对 2.8 秒。在 Linux 上与 MarkText 的单独测试中，Zettlr 得了 D（34.4），因为 MarkText 导出快得多。该测试收录在我们的 MarkText 评测中。"
+      "h": "0880f2734223",
+      "t": "**在 Mac 上，Zettlr 剪切书的大部分并保存的速度远快于 MarkText 和 Typora。** 它将整本书保存为 PDF 比 Typora 快、比 MarkText 慢，打开速度几乎与 Typora 一样快。"
     },
     "rev:zettlr:method[0][0]": {
       "h": "e0f24061c343",
@@ -181,8 +181,8 @@
       "t": "Zettlr 能和 Zotero 配合使用吗？"
     },
     "rev:zettlr:story:citations-in-zettlr.body": {
-      "h": "d64777f88e4c",
-      "t": "**可以，这也是选择 Zettlr 写论文的一个重要理由。**输入 @ 和部分姓名即可找到书目，然后按 Tab 添加引用。\n\n你引用过的书目会显示在页面旁边；导出时，最终参考文献列表会采用你的学校或期刊要求的格式。Typora 没有自己的 Zotero 连接功能。\n\n**Zotero 需要先进行一些设置。**你需要将文献库保存到文件中；如果选择“保持更新”，免费的 Zotero 插件 Better BibTeX 可以让该文件保持最新。\n\n我们在 Linux 上用一个小型书目文件测试了这些建议，没有实际使用 Zotero。写作时引用的显示效果相同，因此建议尽早导出一页，检查格式。"
+      "h": "71621f741cee",
+      "t": "**你不用离开草稿就能引用 Zotero 库里的书。**输入 @ 和名字的一部分调出这本书，再按 Tab 把它加上。\n\n引用过的书列在页面旁边，导出时成品列表会用你学校或期刊的样式。Typora 没有自己的 Zotero 链接。\n\n**Zotero 需要先做些设置。**你把库存成文件，如果选择“Keep updated”，一个名叫 Better BibTeX 的免费 Zotero 附加组件可以保持该文件最新。\n\n我们在 Linux 上用一个小书目文件试了建议，并没有真用 Zotero 试，写作时引用看起来都一样，所以尽早导出一页来检查样式。"
     },
     "rev:zettlr:story:citations-in-zettlr.img[0].alt": {
       "h": "26a94bbb8bcd",
@@ -245,8 +245,8 @@
       "t": "Zettlr 能把章节合并成一份文档吗？"
     },
     "rev:zettlr:story:chapters-in-zettlr.body": {
-      "h": "b9343b28fcd9",
-      "t": "**分开文件中的章节会变成一本书。** 在项目中选择文件及其顺序即可。\n\n即使笔记和早期草稿在同一文件夹，你也可以把它们排除在外。若你重命名或新增章节，请自己更新列表。\n\n我们还没有用它导出过成品书。Typora 用户曾请求一种合并文件的方法，该请求仍未关闭。"
+      "h": "c0624fc38520",
+      "t": "**项目让你选择包含哪些章节，以及按什么顺序。**每章可以各自放在自己的文件里。\n\n即便笔记和早期草稿在同一文件夹，你也可以不把它们算进去。如果你给章节改名或新增章节，得自己更新列表。\n\n我们还没有用它导出过一本成品书。Typora 用户要求过合并文件的办法，那个请求还开着。"
     },
     "rev:zettlr:story:chapters-in-zettlr.img[0].alt": {
       "h": "6b5b7b1870dd",
@@ -441,20 +441,20 @@
       "t": "适合管理关联笔记，如果你不在意是否开源"
     },
     "orig:typora:perf.summary": {
-      "h": "a2fe9e31d281",
-      "t": "在 Linux 上，**Zettlr 切分并保存书稿的速度最快，而 MarkText 导出 HTML 和 PDF 的速度最快。**Zettlr 切分并保存约需 0.3 秒，而 MarkText 约需 3.6 秒。MarkText 导出 HTML 不到半秒，而 Zettlr 约需 4.6 秒；导出 PDF 时，MarkText 约需 1.8 秒，而 Zettlr 约需 5.7 秒。两款应用导出的内容都保留了书稿中的每个字；切分完成后只剩下书稿的最后一行，这是预期结果。"
+      "h": "5ab8e4f8a2d6",
+      "t": "在 Mac 上，**Zettlr 剪切几乎整本书并保存的速度远快于 MarkText 和 Typora。** MarkText 将书保存为 PDF 最快，Typora 和 Zettlr 打开书的速度远快于 MarkText。"
     },
     "orig:typora:perf.scope": {
-      "h": "8d71b070db9f",
-      "t": "在 Linux 上对 MarkText 和 Zettlr 进行了计时，每款应用各进行三轮。Typora 未参与本次测试。"
+      "h": "62894fef3e9e",
+      "t": "Mac 上的 MarkText、Typora 和 Zettlr · 2026年12月27日"
     },
     "orig:typora:perf.method": {
-      "h": "d70f8a9354c1",
-      "t": "2026 年 12 月 26 日，我们在一台 Linux 电脑（Ubuntu 24.04、8 个虚拟 CPU、16 GB 内存）上为 MarkText 0.24.0 和 Zettlr 4.11.1 计时。两款应用都使用官方 Linux 版本，无需账户或登录。Zettlr 使用其内置的 Pandoc；MarkText 则需要额外安装一个系统库才能启动。我们在两款应用中使用了同一本 Markdown 书籍，即《白鲸》的文本并额外添加两行，共 1,828,228 字节。每款应用各进行三轮，并在每轮交替先启动的应用。每项任务取中间用时，每项任务扣除十分之一秒；只有至少一款应用用时达到一秒的任务才计入结果。剪切操作会选中除最后一行 End 之外的全部内容，然后剪切并保存；两款应用在剪切和保存按键之间都固定暂停 230 毫秒，扣除这段暂停后，输入的字符相同。HTML 导出使用各应用自带的 HTML 导出功能，PDF 则使用 Zettlr 的 Simple PDF 配置和 MarkText 的 PDF 导出功能。每次导出的计时从最后一次点击开始。随后计时器再等一秒，确认生成的文件已停止变化，并从每次导出用时中扣除这一秒。计时器在点击后 0.3 秒首次检查文件，因此更快的导出仍会显示至少 0.3 秒；所以 MarkText 的 HTML 导出时间可能比显示的更短。我们检查了每个导出文件的内容是否与原书一致：每个字母都按原顺序保留，包括 Pandoc 以列表编号形式生成的章节数字。"
+      "h": "7bcea81ae536",
+      "t": "我们于2026年12月27日在一台配备 Apple M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上进行了这项测试。版本为 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款应用使用同一本 Markdown 书（《白鲸》正文另加两行，1,828,228 字节）；用于剪切的副本末尾还有一行“End”。先测 MarkText 和 Typora，剪切和导出 PDF 各四轮，打开三轮。当晚稍后 Zettlr 进行了三轮，此前 Typora 复测结果与之前时间相差不超过3%。每项任务取中间时间。剪切时选中“End”行以外的全部内容，剪切并保存。计时从 Command-X 开始，约0.3秒后按 Command-S。每个剪切时间是“保存的文件只剩那一行所用时间”与“同一时间减去该间隔”的中点，因此是近似值：Zettlr 约0.2秒，介于0.04和0.37秒之间，取任一端等级字母都不变。PDF 使用各应用自带的导出（Zettlr 用 Simple PDF），不计停留在保存窗口的时间。三个 PDF 都是 A4，但版式不同：MarkText 592页，Typora 362页，Zettlr 453页。打开时间从打开文件的命令算起，到标题和第一段稳定显示为止，显示值可能比实际快最多0.1秒。约五秒后我们检查了书的末尾已载入。每项任务有0.1秒不扣分，只有至少一款应用用时1秒或以上的任务才计入。"
     },
     "orig:typora:perf.limits": {
-      "h": "eec15df004dc",
-      "t": "只有 MarkText 和 Zettlr 在 Linux 上参与了计时。Typora 未参与本次测试，因此没有速度评分。"
+      "h": "dc72a8f1717e",
+      "t": "本测试只涉及一台 Mac 上、上述三个版本处理的一本纯文字长篇 Markdown 书。图片很多的书或 LaTeX PDF 可能得出不同结果。"
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",

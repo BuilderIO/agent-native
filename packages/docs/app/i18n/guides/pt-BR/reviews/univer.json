@@ -93,8 +93,8 @@
       "t": "XLOOKUP e FILTER funcionaram, e alterar uma quantidade atualizou o total. O orçamento mostra um sinal de 30% e o exemplo de vendas mostra 22,574 no total e 9,698 no Sul."
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "O Excel é a referência para o próprio formato, então não o testamos separadamente. Ele recebe pontuação máxima em Geral."
+      "h": "00cc0b0646ca",
+      "t": "O Excel é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",
@@ -145,12 +145,12 @@
       "t": "O Univer lista **importação e exportação do Excel como recursos comerciais**, a partir de $99 por mês. Não testamos a versão comercial."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "Colar células sem conferir"
+      "h": "688a964d1bf3",
+      "t": "Colado em células separadas"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "Não tentamos mover uma lista dessa forma."
+      "h": "e5652ab291dc",
+      "t": "Colamos uma pequena lista fictícia, e cada valor ficou em sua própria célula."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -161,8 +161,8 @@
       "t": "O Univer Sheets não armazena nada até que um desenvolvedor adicione esse recurso. **Decida onde as alterações serão salvas** antes que os clientes usem o aplicativo."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "Posso criar uma ferramenta de orçamento?"
+      "h": "b91e1d95022a",
+      "t": "Os clientes podem precificar um pedido no meu site?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "O Univer é útil para relatórios de vendas?"
+      "h": "ab324347d7dd",
+      "t": "Posso ver quais pedidos compõem as vendas de uma região?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -555,6 +555,26 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "A nota do Univer Sheets em recursos passou de D para C porque agora damos meio ponto aos recursos que o criador vende na versão comercial paga. A versão gratuita não mudou."
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "Univer Sheets com uma tabela inventada de suprimentos de armazém e o painel Quick pivot aberto. Alternar para a aba Quick pivot mostra os totais por caixa, separados por armazém e item, e depois o Sheet1 volta."
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "A tabela de contagem de aves do Univer Sheets onde digitar =SUM(B2:E2) na célula Annual vazia de Pine Ridge calcula 190 ao pressionar Enter, clicar na célula mostra a fórmula enquanto 190 permanece exibido, e excluí-la restaura a célula vazia"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "A tabela fictícia Regional sales do Univer Sheets onde o menu suspenso do filtro Region limpa a seleção e marca apenas West para que Confirm deixe apenas os três pedidos do West, e então Select All e Confirm restauram os nove pedidos"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "O Univer Sheets 0.6.6 em loopback em uma página de orçamento fictícia Northwind Furniture onde mudar a quantidade de Oak side chair de 4 para 5 atualiza o total ao vivo para $3,360 e o depósito para $1,008 ao lado da planilha, e desfazer restaura $3,140"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "O Univer Sheets 1.6.3 em loopback com uma tabela fictícia de vendas regionais selecionada onde o item Quick pivot com botão direito abre a barra lateral do complemento gratuito com os campos Region, Month e Sales inferidos, Update pivot escreve a planilha de totais com Grand Total 3,767, e desfazer volta à planilha original"
     }
   }
 }

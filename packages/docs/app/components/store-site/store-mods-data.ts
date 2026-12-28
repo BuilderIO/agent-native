@@ -10,6 +10,17 @@ import {
   withdrawnMods,
 } from "./store-content";
 import { publicHost, unlistedHosts } from "./store-mod-hosts";
+import {
+  gridcraftUnpivot,
+  squooshBatch,
+  solidcraftCheckBedFit,
+  univerQuickPivot,
+  deckcraftFlagOverflow,
+  lightcraftBlinkCompare,
+  texturecraftBudgetMaps,
+  squooshLimit,
+  verticalTabs,
+} from "./workflow-clips";
 
 /**
  * A clip with `alone` plays by itself on its mod page in place of the before
@@ -238,16 +249,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "A board with three trip cards in OpenPencil. Stress test text puts a copy beside it with longer words, so you can compare how they fit. Then the copy is dismissed.",
     },
   },
-  "texturecraft-budget-maps": {
-    src: "/store-preview/mods/texturecraft-budget-maps.mp4?v=c9c480664f",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/texturecraft-budget-maps-result.webp?v=dd7de98d36",
-      alt: "In TextureCraft, Budget maps lists how much memory the texture maps of a brick vase and its stand need. Choosing compressed formats without mip levels lowers the total from 29.33 MB to 7 MB. Then the window closes.",
-    },
-  },
+  "texturecraft-budget-maps": texturecraftBudgetMaps,
   "texturecraft-check-seams": {
     src: "/store-preview/mods/texturecraft-check-seams.mp4?v=94858f8277",
     width: 1280,
@@ -258,16 +260,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "In TextureCraft, Check seams lists four places where a brick texture doesn’t match at its top and bottom edges and circles them on the flat view. With the Normal map chosen, it reports a clean wrap. Then the window closes.",
     },
   },
-  "squoosh-batch-compression": {
-    src: "/store-preview/mods/squoosh-batch-compression.mp4?v=56e3c84188",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/squoosh-batch-compression-result.webp?v=6313cb90b4",
-      alt: "Squoosh landing page, three photos dropped in, batch sheet compressing them from 2.06 MB to 558 kB and holding on the results, then closing back to the landing page.",
-    },
-  },
+  "squoosh-batch-compression": squooshBatch,
   "squoosh-crop-freely": {
     src: "/store-preview/mods/squoosh-crop-freely.mp4?v=24d1f2de82",
     width: 1280,
@@ -278,15 +271,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "In Squoosh, a mountain photo is cropped to a 640 by 440 section of the ridge, then restored.",
     },
   },
-  "squoosh-limit-size": {
-    src: "/store-preview/mods/squoosh-limit-size.mp4?v=e5f7097063",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster: "/store-preview/mods/squoosh-limit-size-result.webp?v=9ae4292812",
-      alt: "In Squoosh, a photo of an old bus in the desert with a 200 KB limit drops to quality 10 and 193 kB, then returns to its earlier settings.",
-    },
-  },
+  "squoosh-limit-size": squooshLimit,
   "vectorcraft-flag-fractional-edges": {
     src: "/store-preview/mods/vectorcraft-flag-fractional-edges.mp4?v=5f6615f2fb",
     width: 1280,
@@ -336,16 +321,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "A Mountain Weather poster in OpenPencil. The Remap fonts dialog changes the handwritten title to Inter, then Undo restores it.",
     },
   },
-  "lightcraft-blink-compare": {
-    src: "/store-preview/mods/lightcraft-blink-compare.mp4?v=59d6e8979c",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/lightcraft-blink-compare-result.webp?v=257cd1ed24",
-      alt: "LightCraft showing the Matterhorn side by side in black and white and in color. Blink Compare alternates the two at full size in the same spot, then returns to side by side.",
-    },
-  },
+  "lightcraft-blink-compare": lightcraftBlinkCompare,
   "pdfcraft-agent-mentions": {
     src: "/store-preview/mods/pdfcraft-agent-mentions.mp4?v=c4495995ad",
     width: 1280,
@@ -506,16 +482,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "A made-up TypeScript file open in VS Code (OSS). Selecting lines 24 to 27 and pressing Ctrl+K opens a question box labeled @welcome.ts:24-27 above the highlighted function, then Escape closes it.",
     },
   },
-  "code-server-vertical-tabs": {
-    src: "/store-preview/mods/code-server-vertical-tabs.mp4?v=1a3735ecd8",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/code-server-vertical-tabs-result.webp?v=be5a12baf1",
-      alt: "Five made-up TypeScript files open in VS Code (OSS). Typing .test in the Tabs sidebar narrows the list to cart.test.ts and tax.test.ts. With the filter cleared, clicking cart.test.ts opens that file, then the file explorer comes back.",
-    },
-  },
+  "code-server-vertical-tabs": verticalTabs,
   "mailcraft-split-inbox": {
     src: "/store-preview/mods/mailcraft-split-inbox.mp4?v=a263fa8d75",
     width: 1280,
@@ -606,16 +573,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "Four colored squares in a row in OpenPencil. With all four selected, Compare gaps shows two gray labels of 24 pixels and a red one of 40 where the gap is wider. Then the labels are hidden and the squares are deselected.",
     },
   },
-  "deckcraft-flag-overflow": {
-    src: "/store-preview/mods/deckcraft-flag-overflow.mp4?v=be56bc0fe0",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/deckcraft-flag-overflow-result.webp?v=07b1a5afba",
-      alt: "DeckCraft’s built-in Northern Lights deck in the Slide Sorter. Flag overflow lists one text box that is too tall, on slide 1. Clicking it opens the slide with that subtitle selected, its second line below the box. Then the slides come back.",
-    },
-  },
+  "deckcraft-flag-overflow": deckcraftFlagOverflow,
   "soundcraft-select-alternates": {
     src: "/store-preview/mods/soundcraft-select-alternates.mp4?v=d85d1c2dbe",
     width: 1280,
@@ -685,15 +643,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "Univer Sheets with a made-up inventory table containing repeated SKUs. Switching to the Latest records tab shows five rows (L-101 to L-105) with the newest date for each SKU, then Sheet1 comes back.",
     },
   },
-  "univer-quick-pivot": {
-    src: "/store-preview/mods/univer-quick-pivot.mp4?v=49d4290e1a",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster: "/store-preview/mods/univer-quick-pivot-result.webp?v=b6c944e0d7",
-      alt: "Univer Sheets with a made-up warehouse supply table and the Quick pivot panel open. Switching to the Quick pivot tab shows case totals by warehouse and item, then Sheet1 comes back.",
-    },
-  },
+  "univer-quick-pivot": univerQuickPivot,
   "univer-split-rows": {
     src: "/store-preview/mods/univer-split-rows.mp4?v=b61c3b32d5",
     width: 1280,
@@ -892,16 +842,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "A reply about a release checklist in MailCraft. Two people are added, and Check audience warns that one address is outside the company. Then the draft is thrown away without being sent.",
     },
   },
-  "solidcraft-check-bed-fit": {
-    src: "/store-preview/mods/solidcraft-check-bed-fit.mp4?v=c3e68ec271",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/solidcraft-check-bed-fit-result.webp?v=c4a35a6940",
-      alt: "A plate with holes in SolidCraft. Check bed fit shows that the part fits the printer bed in all six positions. The clearance is changed to 25 mm, then the dialog closes.",
-    },
-  },
+  "solidcraft-check-bed-fit": solidcraftCheckBedFit,
   "solidcraft-compare-blanks": {
     src: "/store-preview/mods/solidcraft-compare-blanks.mp4?v=6cc39e5e1d",
     width: 1280,
@@ -1091,13 +1032,13 @@ const siteClips: Record<string, ModClip> = {
     },
   },
   "figcraft-compare-gaps": {
-    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=5a3c17b8d2",
+    src: "/store-preview/mods/figcraft-compare-gaps.mp4?v=ef019aa354",
     width: 1280,
     height: 800,
     alone: {
       poster:
-        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=e57f1b5c16",
-      alt: "Four squares in a row on a FigCraft canvas. Selecting them and opening Compare gaps labels the two 24 pixel gaps and highlights the wider 40 pixel gap in red, then clears the selection.",
+        "/store-preview/mods/figcraft-compare-gaps-result.webp?v=04a7dfe9c7",
+      alt: "A music-player screen in FigCraft with four stat tiles in a row. Selecting the tiles and choosing Compare gaps labels the two 12-pixel gaps and highlights the wider 28-pixel gap in red, then Escape clears the measurements.",
     },
   },
   "figcraft-classic-tools": {
@@ -1140,16 +1081,7 @@ const siteClips: Record<string, ModClip> = {
       alt: "The fill color picker open for a rectangle in FigCraft. Right-clicking the swatch pins it with a blue outline, then right-clicking again unpins it back to the start.",
     },
   },
-  "gridcraft-unpivot-columns": {
-    src: "/store-preview/mods/gridcraft-unpivot-columns.mp4?v=a2004dc7b8",
-    width: 1280,
-    height: 800,
-    alone: {
-      poster:
-        "/store-preview/mods/gridcraft-unpivot-columns-result.webp?v=206fb6f27c",
-      alt: "A two-row monthly table on Sheet1 in GridCraft. Data, Unpivot Columns creates a six-row unpivoted table on a new sheet, then Undo removes the new sheet back to the start.",
-    },
-  },
+  "gridcraft-unpivot-columns": gridcraftUnpivot,
   "drawdb-find-unindexed-keys": {
     src: "/store-preview/mods/drawdb-find-unindexed-keys.mp4?v=5d269652fd",
     width: 1280,

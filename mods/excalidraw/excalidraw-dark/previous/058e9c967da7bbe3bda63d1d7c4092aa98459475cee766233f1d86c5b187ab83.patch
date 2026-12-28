@@ -1,0 +1,131 @@
+diff --git a/excalidraw-app/useHandleAppTheme.ts b/excalidraw-app/useHandleAppTheme.ts
+index e319611..c7564a6 100644
+--- a/excalidraw-app/useHandleAppTheme.ts
++++ b/excalidraw-app/useHandleAppTheme.ts
+@@ -10,6 +10,9 @@ const getDarkThemeMediaQuery = (): MediaQueryList | undefined =>
+
+ export const useHandleAppTheme = () => {
+   const [appTheme, setAppTheme] = useState<Theme | "system">(() => {
++    if (window.parent !== window) {
++      return "system";
++    }
+     return (
+       (localStorage.getItem(STORAGE_KEYS.LOCAL_STORAGE_THEME) as
+         | Theme
+@@ -54,7 +57,9 @@ export const useHandleAppTheme = () => {
+   }, [appTheme, editorTheme, setAppTheme]);
+
+   useLayoutEffect(() => {
+-    localStorage.setItem(STORAGE_KEYS.LOCAL_STORAGE_THEME, appTheme);
++    if (window.parent === window) {
++      localStorage.setItem(STORAGE_KEYS.LOCAL_STORAGE_THEME, appTheme);
++    }
+
+     if (appTheme === "system") {
+       setEditorTheme(
+diff --git a/packages/excalidraw/components/App.tsx b/packages/excalidraw/components/App.tsx
+index 70c4d3d..2e84d41 100644
+--- a/packages/excalidraw/components/App.tsx
++++ b/packages/excalidraw/components/App.tsx
+@@ -76,7 +76,6 @@ import {
+   TAP_TWICE_TIMEOUT,
+   TEXT_TO_CENTER_SNAP_THRESHOLD,
+   THEME,
+-  THEME_FILTER,
+   TOUCH_CTX_MENU_TIMEOUT,
+   VERTICAL_ALIGN,
+   YOUTUBE_STATES,
+@@ -1417,7 +1416,6 @@ class App extends React.Component<AppProps, AppState> {
+             }}
+             style={{
+               background: this.state.viewBackgroundColor,
+-              filter: isDarkTheme ? THEME_FILTER : "none",
+               zIndex: 2,
+               border: "none",
+               display: "block",
+diff --git a/packages/excalidraw/components/HintViewer.scss b/packages/excalidraw/components/HintViewer.scss
+index 7ed7e62..c12a8bc 100644
+--- a/packages/excalidraw/components/HintViewer.scss
++++ b/packages/excalidraw/components/HintViewer.scss
+@@ -31,8 +31,11 @@ $wide-viewport-width: 1000px;
+   }
+
+   &.theme--dark {
+-    .HintViewer {
+-      color: var(--color-gray-60);
++    .HintViewer > span {
++      align-self: center;
++      background: var(--island-bg-color);
++      border-radius: var(--border-radius-md);
++      color: var(--text-primary-color);
+     }
+   }
+ }
+diff --git a/packages/excalidraw/css/styles.scss b/packages/excalidraw/css/styles.scss
+index 6f1d9cd..c6b359d 100644
+--- a/packages/excalidraw/css/styles.scss
++++ b/packages/excalidraw/css/styles.scss
+@@ -118,16 +118,6 @@ body.excalidraw-cursor-resize * {
+     pointer-events: none;
+   }
+
+-  &.theme--dark {
+-    // The percentage is inspired by
+-    // https://material.io/design/color/dark-theme.html#properties, which
+-    // recommends surface color of #121212, 93% yields #111111 for #FFF
+-
+-    canvas {
+-      filter: var(--theme-filter);
+-    }
+-  }
+-
+   .FixedSideContainer {
+     padding-top: var(--sat, 0);
+     padding-right: var(--sar, 0);
+diff --git a/packages/excalidraw/css/theme.scss b/packages/excalidraw/css/theme.scss
+index fd6a8da..e5fdd31 100644
+--- a/packages/excalidraw/css/theme.scss
++++ b/packages/excalidraw/css/theme.scss
+@@ -170,7 +170,6 @@
+   }
+
+   &.theme--dark {
+-    --theme-filter: invert(93%) hue-rotate(180deg);
+     --button-destructive-bg-color: #5a0000;
+     --button-destructive-color: #{$oc-red-3};
+
+diff --git a/packages/excalidraw/renderer/renderElement.ts b/packages/excalidraw/renderer/renderElement.ts
+index d93469c..70616eb 100644
+--- a/packages/excalidraw/renderer/renderElement.ts
++++ b/packages/excalidraw/renderer/renderElement.ts
+@@ -253,11 +253,6 @@ const generateElementCanvas = (
+
+   const rc = rough.canvas(canvas);
+
+-  // in dark theme, revert the image color filter
+-  if (shouldResetImageFilter(element, renderConfig, appState)) {
+-    context.filter = IMAGE_INVERT_FILTER;
+-  }
+-
+   drawElementOnCanvas(element, rc, context, renderConfig, appState);
+
+   context.restore();
+diff --git a/packages/excalidraw/renderer/staticScene.ts b/packages/excalidraw/renderer/staticScene.ts
+index 90ed8af..b4f01ca 100644
+--- a/packages/excalidraw/renderer/staticScene.ts
++++ b/packages/excalidraw/renderer/staticScene.ts
+@@ -233,7 +233,13 @@ const _renderStaticScene = ({
+     normalizedHeight,
+     theme: appState.theme,
+     isExporting,
+-    viewBackgroundColor: appState.viewBackgroundColor,
++    // Keep both black and white ink visible without recoloring the drawing.
++    viewBackgroundColor:
++      !isExporting &&
++      appState.theme === "dark" &&
++      appState.viewBackgroundColor === "#ffffff"
++        ? "#73767c"
++        : appState.viewBackgroundColor,
+   });
+
+   // Apply zoom

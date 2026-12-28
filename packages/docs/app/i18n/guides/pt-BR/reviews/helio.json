@@ -85,12 +85,12 @@
       "t": "Quatro partes em cores diferentes no editor de notas do Helio, com A Dorian e A Ionian indicadas na parte superior"
     },
     "rev:helio:perf": {
-      "h": "46054e8734b3",
-      "t": "**Helio continua rápido até com uma música muito densa.** Abrir as notas, mudar todas para um novo tom e salvar o áudio final levou menos de um segundo em cada tarefa.\n\nNo openDAW, tivemos que esperar com a mesma música. Mover todas as notas levou vários segundos e salvar o áudio quase meio minuto, então espere pausas em um arranjo grande. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nCronometramos o site do openDAW, não a edição instalada pelo Get. Testamos o Ableton Live separadamente em um Mac com 16 faixas de áudio."
+      "h": "3206895d621f",
+      "t": "**O Helio continua rápido mesmo com uma música muito densa.** Abrir as notas, mover todas para uma nova tonalidade e salvar o áudio finalizado foram feitos cada um em menos de um segundo.\n\nO openDAW fez a gente esperar na mesma música. Mover cada nota levou vários segundos e salvar o áudio levou quase meio minuto, então espere pausas em um arranjo grande. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nEstes resultados se aplicam ao site do openDAW. O Get instala uma edição diferente. Os resultados do Ableton Live no Mac cobrem 16 faixas de áudio, então eles não mostram como ele lida com esta música MIDI."
     },
     "rev:helio:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "Ableton Live é a referência para o próprio formato, então não o testamos separadamente. Ele recebe pontuação máxima em Geral."
+      "h": "ffc54f2df904",
+      "t": "O Ableton Live é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:helio:method[1][0]": {
       "h": "0b23ec5b15ad",
@@ -133,12 +133,12 @@
       "t": "O que esperar"
     },
     "rev:helio:compat.table.row[0].c[0]": {
-      "h": "2bc8e8952d2f",
-      "t": "Não testado com um arquivo do Live"
+      "h": "ae96c7b35c10",
+      "t": "As 8 notas chegaram"
     },
     "rev:helio:compat.table.row[0].c[1]": {
-      "h": "56afd6cf1d66",
-      "t": "Helio abre arquivos MIDI, então exporte o clipe do Live como MIDI."
+      "h": "1c83fe5b1282",
+      "t": "Exporte o clipe do Live como MIDI. Fizemos isso no Live 12 com uma melodia curta de 8 notas, e o Helio 3.18 mostrou as 8 com as mesmas alturas e na mesma ordem. Verificamos apenas as notas."
     },
     "rev:helio:compat.table.row[1].c[0]": {
       "h": "74e8477e28e0",
@@ -161,8 +161,8 @@
       "t": "Helio pode me ajudar a compor em uma escala que não conheço?"
     },
     "rev:helio:story:scales.body": {
-      "h": "00b0c4965da2",
-      "t": "**Sim. Helio destaca as linhas que pertencem à sua escala**, facilitando identificar uma nota que não se encaixa.\n\nUma melodia pode mudar de escala no meio, e as linhas mais claras mudam junto. O mod Custom scale adiciona Studio Blues, uma escala que você pode editar. No clipe, Morning Tune vai de C Ionian para C Phrygian quando C Phrygian é escolhida e Apply é pressionada, então um conjunto diferente de linhas acende. Undo então traz C Ionian de volta. Essa mudança integrada é separada do Studio Blues que continua ao lado.\n\nDepois de mudar a escala, ouça o trecho novamente, porque algumas notas podem se deslocar."
+      "h": "b46c27359b80",
+      "t": "**O Helio acende as linhas da sua escala.** Uma nota em uma linha mais escura se destaca imediatamente.\n\nAs linhas destacadas acompanham as mudanças de escala dentro de uma melodia. Mude de C Jônio para C Frígio e as linhas destacadas mudam com você.\n\nO Helio cuida dessas escalas sozinho. O mod Custom scale adiciona Studio Blues, a escala editável mostrada aqui.\n\nMudar a escala também pode mover notas, então o mesmo trecho pode soar diferente."
     },
     "rev:helio:story:scales.img[0].alt": {
       "h": "05c970186158",
@@ -177,8 +177,8 @@
       "t": "Helio pode transformar acordes em arpejos?"
     },
     "rev:helio:story:arpeggios.body": {
-      "h": "d0bb536c2c58",
-      "t": "**Sim, mas é mais fácil começar com Ableton Live.** O arpejador do Live já vem com o aplicativo.\n\nNo Helio, primeiro você precisa de um padrão, que pode criar com suas próprias notas ou obter pelo mod Arpeggio patterns, mostrado aqui com cinco opções. Seu acorde precisa ter pelo menos três notas, e desfazer restaura o acorde."
+      "h": "c9c63aed6a9a",
+      "t": "**O Helio precisa de um padrão antes de conseguir dividir um acorde em notas individuais.** O Ableton Live já vem com um arpejador pronto para usar.\n\nCrie um padrão a partir das suas próprias notas ou escolha um dos cinco no mod Arpeggio patterns. Seu acorde precisa de pelo menos três notas, e desfazer o traz de volta."
     },
     "rev:helio:story:arpeggios.img[0].alt": {
       "h": "976852e40adb",
@@ -189,12 +189,12 @@
       "t": "Dá para voltar a uma versão anterior?"
     },
     "rev:helio:story:saving.body": {
-      "h": "d6359b2ca846",
-      "t": "**Sim. Você pode salvar versões dentro de um projeto**, então testar uma ideia nova não significa perder a antiga nem manter uma pasta cheia de cópias. A página Versões lista as alterações do projeto à esquerda, faixa por faixa, com uma árvore de revisões à direita que começa em Início do projeto.\n\nUma melodia editada continuou salva após sair e reabrir."
+      "h": "1c0f74da0798",
+      "t": "**O Helio salva versões dentro do projeto e se ramifica a partir de qualquer ponto anterior.** Experimentar uma ideia nova não significa perder a antiga nem manter uma pasta cheia de cópias.\n\nNa árvore de Revisão à direita, Base arrangement se divide em Alternate ending e Strings variation. Uma melodia editada continuou salva após sair e reabrir."
     },
     "rev:helio:story:saving.img[0].alt": {
-      "h": "c291c2dbc26a",
-      "t": "A página Versions do Helio com uma lista Project changes à esquerda e uma Revision tree à direita mostrando Project start"
+      "h": "b7e2eec9ac38",
+      "t": "Página Versões do Helio com um painel vazio de alterações do Project à esquerda e uma árvore de Revisão à direita onde Base arrangement se ramifica para Alternate ending e Strings variation acima de Project start"
     },
     "rev:helio:qa[0][0]": {
       "h": "bab29552cb68",
@@ -381,8 +381,8 @@
       "t": "Ableton e Live são marcas registradas da Ableton AG, que não tem relação com este guia."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio continua rápido até com uma música muito densa.** Abrir as notas, mudar todas para um novo tom e salvar o áudio final levou menos de um segundo em cada tarefa.\n\nNo openDAW, tivemos que esperar com a mesma música. Mover todas as notas levou vários segundos e salvar o áudio quase meio minuto, então espere pausas em um arranjo grande. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nCronometramos o site do openDAW, não a edição instalada pelo Get. Não cronometramos Ableton Live."
+      "h": "3206895d621f",
+      "t": "**O Helio continua rápido mesmo com uma música muito densa.** Abrir as notas, mover todas para uma nova tonalidade e salvar o áudio finalizado foram feitos cada um em menos de um segundo.\n\nO openDAW fez a gente esperar na mesma música. Mover cada nota levou vários segundos e salvar o áudio levou quase meio minuto, então espere pausas em um arranjo grande. Músicas menores podem parecer mais rápidas, mas não cronometramos nenhuma.\n\nEstes resultados se aplicam ao site do openDAW. O Get instala uma edição diferente. Os resultados do Ableton Live no Mac cobrem 16 faixas de áudio, então eles não mostram como ele lida com esta música MIDI."
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
@@ -451,6 +451,10 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "Gravação de tela original do Helio 3.18 no Ubuntu 24.04 com um projeto MIDI inventado de três faixas chamado Morning Tune."
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "8178f9032b6c",
+      "t": "O Helio 3.18 para Mac com sua melodia de demonstração integrada mostrando seções A Dorian e A Ionian onde alternar a armadura A Dorian para A Phrygian muda as linhas destacadas sem mover as notas, e alternar de volta restaura A Dorian"
     }
   }
 }

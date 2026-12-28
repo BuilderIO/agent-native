@@ -27,6 +27,7 @@ const statusTextKeys: Record<string, string> = {
   "Doesn't apply": "status.doesNotApply",
   "Doesn’t apply": "status.doesNotApply",
   "Too few reports": "status.tooFewReports",
+  "Not enough reviews yet": "status.notEnoughReviews",
   New: "status.new",
   "No dated releases": "status.noDatedReleases",
   "No public record": "status.couldntCheck",
@@ -39,7 +40,7 @@ export function gradeTextCopy(t: Translator): GradeTextCopy {
     notYetGraded: t("grades.notYetGraded"),
     discontinued: t("grades.noLongerAvailable"),
     doesNotApply: t("grades.doesNotApply"),
-    reference: t("grades.reference"),
+    native: t("grades.native"),
     borderline: t("grades.borderline"),
     roundOmitted: t("grades.roundOmitted"),
     rangeJoiner: t("grades.rangeTo"),
@@ -69,6 +70,7 @@ export function gradeSampleLabel(
   const result = item.fileResult;
   const specificSample =
     result?.separate &&
+    !result.otherFiles &&
     (!result.openingOnly || result.format || result.sampleLabel);
   return english || specificSample
     ? gradeSample(item)
@@ -83,9 +85,13 @@ export function gradeSampleLabel(
         ? item.fileResult.instead
           ? t("grades.noImport")
           : t(
-              item.fileResult.openingOnly
-                ? "grades.openingCount"
-                : "grades.fileCount",
+              item.fileResult.importChecks
+                ? "grades.importChecks"
+                : item.fileResult.otherFiles
+                  ? "grades.otherFilesCount"
+                  : item.fileResult.openingOnly
+                    ? "grades.openingCount"
+                    : "grades.fileCount",
               {
                 passed: item.fileResult.passed,
                 total: item.fileResult.total,

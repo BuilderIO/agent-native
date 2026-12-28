@@ -578,12 +578,12 @@
       "t": "Tiempo desde que detienes el dictado hasta que ves el texto"
     },
     "cmp:wispr-flow:trial.summary": {
-      "h": "fc48a34a1427",
-      "t": "Handy mostró el texto final en menos de 0.4 segundos después de que dejamos de grabar. Estas notas miden solo la velocidad. En las tres pruebas del jardín, OpenWhispr escribió “overlooking theoking the water” en lugar de “overlooking the water”. No pudimos iniciar sesión en Wispr Flow, así que no tiene tiempo ni nota aquí."
+      "h": "3db39b0f8b11",
+      "t": "Handy mostró el texto final en menos de 0.4 segundos después de detener la grabación. Wispr Flow tardó alrededor de medio segundo para la frase corta y justo menos de un segundo para cada pasaje más largo. La nota de velocidad cubre solo la espera hasta el texto terminado después de soltar el atajo, en tres grabaciones de distinta duración. En las tres pruebas del jardín, OpenWhispr escribió “overlooking theoking the water” en lugar de “overlooking the water”. Handy, Hex y Wispr Flow acertaron las palabras en los nueve intentos cada uno. OpenWhispr lo hizo en cuatro de nueve."
     },
     "cmp:wispr-flow:trial.method": {
-      "h": "211ef8dfb718",
-      "t": "Reproducimos las mismas tres grabaciones sintéticas en inglés a través de un micrófono virtual en un solo Mac a 48 kHz. Handy 0.10.3 y Hex 3.9.1 usaron Parakeet Unified English. OpenWhispr 1.12.8 usó Ribbon 1 con la limpieza desactivada. Empezamos a contar cuando soltamos la tecla de detener y paramos en el primer fotograma de pantalla que mostraba el texto final en un campo de texto vacío. Comprobamos también el fotograma anterior. Cada app fue la primera una vez. Tomamos el tiempo intermedio de los tres tiempos por grabación. Las grabaciones duraron 2.822, 64.364 y 66.365 segundos. El tiempo de grabación queda excluido."
+      "h": "2f7d6b75c00a",
+      "t": "Reprodujimos las mismas tres grabaciones sintéticas en inglés a través de un micrófono virtual en un Mac a 48 kHz. Handy 0.10.3 y Hex 3.9.1 usaron Parakeet Unified English. OpenWhispr 1.12.8 usó Ribbon 1 con la limpieza desactivada. Pusimos en marcha el cronómetro cuando soltamos la tecla de detención y lo detuvimos en el primer fotograma de pantalla que mostraba el texto final en un campo de texto vacío. También comprobamos el fotograma anterior. Handy, Hex y OpenWhispr quedaron primeros una vez cada uno. Probamos Wispr Flow 1.6.1959 más tarde en el mismo Mac mini M4 con las mismas grabaciones. El Mac estuvo en línea durante todo el proceso. Al comprobar las palabras, ignoramos la puntuación, las mayúsculas, los espacios y los números escritos como dígitos. Usamos el tiempo intermedio de tres mediciones por grabación. Las grabaciones duraron 2.822, 64.364 y 66.365 segundos. El tiempo de grabación queda excluido."
     }
   }
 }

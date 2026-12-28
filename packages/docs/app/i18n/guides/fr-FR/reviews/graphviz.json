@@ -137,12 +137,12 @@
       "t": "Itinéraires aériens représentés par un cercle de villes dans Graphviz Online."
     },
     "rev:graphviz:method[0][0]": {
-      "h": "9817af7c031d",
-      "t": "Les avis des utilisateurs sur Graphviz Online ne sont pas encore évalués. Les sources d’avis des utilisateurs sur OmniGraffle sont indiquées avec ses rapports."
+      "h": "45ad372ac0f9",
+      "t": "Les sources d’avis des utilisateurs de chaque application sont indiquées avec leurs rapports."
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "c1c50eeefd0e",
+      "t": "OmniGraffle sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",
@@ -189,12 +189,12 @@
       "t": "Saisissez ou collez la liste, puis choisissez une mise en page dans le menu."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Notre fichier ne s’est pas ouvert"
+      "h": "a1e073465097",
+      "t": "Notre fichier DOT a été importé"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle indique une prise en charge d’une partie seulement du langage DOT. Le seul fichier DOT que nous avons essayé sans compte Omni ne s’ouvrait pas, et nous n’avons pas pu savoir pourquoi."
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle n’annonce qu’une prise en charge partielle du langage DOT. OmniGraffle 7.26.1 a importé notre fichier DOT avec ses libellés ; lors d’un essai précédent sans compte Omni, un fichier ne s’ouvrait pas."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Liste d’itinéraires aériens à gauche et les mêmes itinéraires représentés par un cercle de villes à droite dans Graphviz Online"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Les mêmes villes dans Graphviz Online, organisées en réseau plus libre, avec les villes liées rapprochées"
+      "h": "06f42e70904f",
+      "t": "Un panoramique sur le réseau de routes aériennes dans Graphviz Online pendant que la liste des routes reste en vue"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "Vous pouvez changer de disposition depuis le menu Engine sans modifier la liste DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**Évitez Patchwork si vous devez voir les liens.** Il a affiché les villes, mais aucun itinéraire."
+      "h": "5882e73761d2",
+      "t": "**Patchwork a conservé les 18 villes mais a fait tomber les 51 routes.** Les sept autres mises en page que nous avons essayées montraient chaque connexion."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Online peut-il dessiner un bon organigramme ?"
+      "h": "b11317fa6a98",
+      "t": "Que se passe-t-il si une flèche de flowchart croise une étiquette ?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**Les lignes peuvent traverser un titre ou faire un long détour.** Placer les boîtes à la main dans un éditeur manuel peut rendre un organigramme transmis entre équipes plus clair."
+      "h": "9cd9450e4f4b",
+      "t": "**Vous ne pouvez pas traîner une flèche hors du chemin.** Graphviz Online route les lignes pour vous, parfois à travers un titre ou sur un long détour entre équipes."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "pour les maquettes filaires et la conception d’applications"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online crée des diagrammes à partir de texte, tandis que les éditeurs visuels permettent de placer des formes. Modifier une étiquette demande donc un travail différent."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Pas encore testable"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "Dans OmniGraffle, la ligne reste attachée à la forme quand vous la déplacez. Dans Graphviz Online, vous saisissez les connexions et ne pouvez pas faire glisser les formes."
@@ -565,8 +557,20 @@
       "t": "Des lignes aériennes disposées en réseau avec le moteur fdp dans Graphviz Online, avec le texte DOT à gauche et le graphe à droite. Faire glisser déplace tout le réseau dans le cadre, puis le ramène à son point de départ."
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Une liste inventée de lignes de ferry dans Graphviz Online. Choisir circo dans le menu Engine redessine la carte avec Harbor au centre et les autres arrêts autour. La carte est déplacée puis remise en place, puis dot ramène la première disposition."
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online avec un graphe d’itinéraires circulaire fictif en mise en page dot où passer Engine à neato et taper HillStation [pos=\"1,5!\"] épingle HillStation en haut au centre pendant que les autres lieux se rangent autour, puis annuler et revenir à dot restaure la mise en page"
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online avec un organigramme fictif de retard de vol où taper C -> D; relie Announce à Board en direct dans l’aperçu, puis restaurer le texte d’origine déconnecte Board de nouveau"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "Graphviz Online avec une carte d’itinéraires circulaire fictive à côté de son éditeur DOT où déplacer la carte et masquer l’éditeur donne toute la fenêtre à la carte, puis réafficher l’éditeur restaure la vue partagée"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online avec un diagramme d’itinéraires fictif à trois groupes en mise en page horizontale LR où double-cliquer LR et taper TB redessine les groupes à la verticale, puis annuler la saisie restaure la mise en page horizontale exacte"
     }
   }
 }

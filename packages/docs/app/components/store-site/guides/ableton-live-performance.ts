@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Helio stays quick even with a very dense song.** Opening the notes, moving them all to a new key and saving the finished audio were each done in under a second.\n\nopenDAW made us wait on the same song. Moving every note took several seconds and saving the audio took nearly half a minute, so expect pauses in a big arrangement. Smaller songs may feel quicker, but we didn’t time one.\n\nWe timed openDAW’s website, not the edition Get installs. We tested Ableton Live separately on a Mac with 16 audio tracks.";
+  "**Helio stays quick even with a very dense song.** Opening the notes, moving them all to a new key and saving the finished audio were each done in under a second.\n\nopenDAW made us wait on the same song. Moving every note took several seconds and saving the audio took nearly half a minute, so expect pauses in a big arrangement. Smaller songs may feel quicker, but we didn’t time one.\n\nThese results apply to openDAW’s website. Get installs a different edition. Ableton Live’s Mac results cover 16 audio tracks, so they don’t show how it handles this MIDI song.";
 const method =
   "We timed Helio 3.18 (its native Linux desktop build from the official GitHub 3.18 release) and openDAW Studio (web release fd15acfc-48b9-4f13-b96c-326309ab7083 in Chrome for Testing 159.0.8154.112) on December 26, 2026, on the same Ubuntu 24.04 Linux machine (8 cores, 32 GB of memory, no graphics card). Helio rendered audio through a local 48 kHz dummy JACK server. Both apps worked on the same self-made CC0 Format 0 MIDI file (24,000 notes arranged as 2,000 twelve-note chords at 120 BPM, 125 seconds long) and the same self-made 3 KB CC0 sine-wave SoundFont loaded into each app’s built-in SoundFont player before timing started. Each app ran all three jobs three times in alternating order, one app open at a time with a fresh profile, and the middle time counts. Each app gets a tenth of a second per job without a deduction, and a job only counts if at least one app needed a second or more. Importing runs from confirming the MIDI file until the piano roll stops changing for two seconds; in openDAW the first job includes opening the note editor, so this adds the wait to import onto the timeline and the wait after double-clicking the region header to open the note editor. Transposing adds the wait for Ctrl+A and the wait for Up arrow in both apps until the piano roll stops changing for two seconds. Exporting times audio synthesis and writing the 24 MB WAV file to disk in both apps without counting file-dialog navigation: in Helio from clicking Render until the WAV file stops changing; in openDAW from clicking Export until the Save button appears plus from pressing Return in the save window until the WAV file stops changing.";
 const limits =
@@ -14,7 +14,7 @@ export const abletonLiveTrial: Trial = {
     other: "Helio",
     extra: "Ableton Live",
     sentence:
-      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
+      "Ableton Live’s and openDAW’s speed grades compare them on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
   },
   summary,
   method: method + " " + limits,
@@ -22,7 +22,7 @@ export const abletonLiveTrial: Trial = {
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/helio-opendaw/README.md",
   gradeNotes: {
     "Ableton Live":
-      "We timed Ableton Live against openDAW on a Mac with 16 audio tracks. openDAW keeps its grade from the MIDI test against Helio on Linux.",
+      "This grade compares Ableton Live with openDAW on a Mac with 16 audio tracks. Helio’s grade compares it with openDAW on MIDI jobs on Linux.",
     openDAW: "Opening the note editor counts in openDAW’s first job.",
   },
   detailNotes: {
@@ -86,14 +86,14 @@ export const abletonLivePerformance = {
 };
 
 const audioSummary =
-  "Ableton Live was ready to play all 16 tracks in 2.05 seconds. openDAW took 5.51 seconds. Live also finished the WAV export and reopened the saved session sooner.";
+  "All 16 tracks appeared in about a fifth of a second in Ableton Live and five and a half seconds in openDAW. Live can play the tracks while it draws their waveforms. Live also finished the WAV export and reopened the saved session sooner.";
 export const liveAudioTrial: Trial = {
   summary: audioSummary,
   metric: "Mixing 16 audio tracks on a Mac",
   scope:
     "Three imports, three exports and five reopens · Mac · December 27, 2026",
   method:
-    "On one M4 Mac with 16 GB of memory and macOS 26.6.2, we imported 16 synthetic stereo WAV files of 90 seconds each into the Ableton Live 12 Suite desktop trial and openDAW in Chrome 159. openDAW took the same files in an uncompressed ZIP. We stopped when all tracks were in place and ready to play. Pressing the space bar immediately afterwards started playback in every round. Live continued analysing for about 11 seconds after that. We didn’t measure when its waveforms appeared. We timed each stereo mix through the last change to the complete WAV on disk, leaving out time spent entering the path. We checked the 44.1 kHz, 16-bit files after timing. We repeated import and export for both apps because the first clocks stopped at different points. We used the three new rounds for those tasks and kept the five original rounds for reopening each app’s own saved session. Live’s reopening times ranged from 0.82 to 1.01 seconds. We alternated which app went first.",
+    "On one M4 Mac with 16 GB of memory and macOS 26.6.2, we imported 16 synthetic stereo WAV files of 90 seconds each into the Ableton Live 12 Suite desktop trial and openDAW in Chrome 159. openDAW took the same files in an uncompressed ZIP. We repeated the imports using screen recordings because the earlier software checks could lag behind the screen. We stopped at the first frame showing all 16 tracks in place with the import dialog gone. The median was 192.8 ms in Live and 5594.9 ms in openDAW. In a separate check, both apps started playback on the first press of the space bar. Live was still drawing its waveforms. We timed each stereo mix through the last change to the complete WAV on disk, leaving out time spent entering the path. We checked the 44.1 kHz, 16-bit files after timing. We repeated the exports because the original clocks stopped at different points. We kept all five rounds for reopening each app’s own saved session. Live’s reopening times ranged from 0.82 to 1.01 seconds. We alternated which app went first.",
   platform: "mac",
   graded: true,
   apart: true,
@@ -107,7 +107,7 @@ export const liveAudioTrial: Trial = {
       tasks: [
         {
           task: "Import 16 audio tracks",
-          ms: [1886.92307472229, 2046.0009574890137, 2067.086935043335],
+          ms: [149.1, 192.8, 195.7],
           rounds: [1, 2, 3],
         },
         {
@@ -127,7 +127,7 @@ export const liveAudioTrial: Trial = {
       tasks: [
         {
           task: "Import 16 audio tracks",
-          ms: [5450.26707649231, 5505.249261856079, 5561.355113983154],
+          ms: [5491.0, 5594.9, 5609.6],
           rounds: [1, 2, 3],
         },
         {

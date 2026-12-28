@@ -101,8 +101,8 @@
       "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 慢了大約一秒。若只是簡單標誌，你可能比較不容易注意到差異。\n\n**將檔案存為 SVG 時，三款應用程式都感覺很快**，VectorCraft 稍微領先一點。"
     },
     "rev:svgedit:method[0][0]": {
-      "h": "4b9fcecc5b6f",
-      "t": "Illustrator 是其自有格式的參考標準，因此我們沒有另外測試。整體評分中將它視為滿分。"
+      "h": "7f3993414f0b",
+      "t": "Illustrator 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:svgedit:method[1][0]": {
       "h": "d21bfd45644f",
@@ -125,8 +125,8 @@
       "t": "您提供的檔案"
     },
     "rev:svgedit:compat.table.takeaway": {
-      "h": "bd415bf89ae9",
-      "t": "**SVG-Edit 無法開啟或儲存 .ai 檔案**，而且匯出的 20 個 SVG 中有 13 個在 Illustrator 中正確返回。"
+      "h": "9d7b0c0392eb",
+      "t": "**SVG-Edit 不能開啟或儲存 .ai 檔案。** 先匯出 SVG，在 Illustrator 中重新開啟時檢查它的色彩和陰影。"
     },
     "rev:svgedit:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,12 +169,12 @@
       "t": "大多數問題都和顏色或陰影有關。有一張圖在編輯前看起來就已經不對了。"
     },
     "rev:svgedit:story:recolor-icon.heading": {
-      "h": "9470431e392e",
-      "t": "SVG-Edit 能替圖示換色嗎？"
+      "h": "e9098bdda753",
+      "t": "我能只幫圖示的一個部分換色嗎？"
     },
     "rev:svgedit:story:recolor-icon.body": {
-      "h": "6b2f9121d7ba",
-      "t": "**可以，而且很適合快速改一次顏色。** 請直接開啟 SVG，不要匯入，這樣每個部分都能保持可選取；接著點選形狀，並從色彩列挑選顏色。\n\n如果您需要在 Agent-Native 中一次更新整個圖示裡相同的純色，可使用選用的 Select matching paint 模組，選取所有使用完全相同填滿色或筆畫色的未鎖定形狀。"
+      "h": "b9d0d8559854",
+      "t": "**直接開啟 SVG 檔案，就能保留各個部件可被選取的狀態。**在這裡，您可以只選取前面的帳篷，再從下方的色條挑選顏色。匯入圖形可能會讓您無法單獨選取帳篷。\n\n如果您需要在 Agent-Native 中一次更新整個圖示裡相同的純色，可選用的「選取相同填色」模組能選取所有使用該確切填色或描邊、且未鎖定的圖形。"
     },
     "rev:svgedit:story:recolor-icon.img[0].alt": {
       "h": "1d9b62f3b503",
@@ -329,8 +329,8 @@
       "t": "描繪照片後，可以編輯單一顏色嗎？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**展開描圖結果後，就能編輯個別區塊。**我們在 VectorCraft 中更改了蝴蝶翅膀上的一個區塊。16 色描圖將橘色改成棕色，也讓細節出現斑點。我們使用的照片寬 2,000 像素，超過應用程式建議的 1,500 像素。"
+      "h": "d2785154a93a",
+      "t": "**展開描摹後，每個獨立色塊都變得可編輯**，不過顏色可能偏移，細節也可能看起來斑駁。VectorCraft 把蝴蝶翅膀上的橙色色塊變成了棕色。我們的照片寬 2,000 像素，高於應用程式建議的 1,500 像素。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -341,32 +341,32 @@
       "t": "**不用安裝，儲存也很快。** 即使是有 19,533 個形狀的詳細地圖，SVG-Edit 也能在幾秒內替形狀換色並儲存 SVG。"
     },
     "rev:svgedit:story:ungroup-and-curves.heading": {
-      "h": "1273d3f2b3a4",
-      "t": "可以取消群組並調整匯入圖稿的曲線嗎？"
+      "h": "6d98bfa956a4",
+      "t": "我可以編輯匯入圖稿中的單一部分嗎？"
     },
     "rev:svgedit:story:ungroup-and-curves.b[0].t[0]": {
-      "h": "7c01bfa0d55c",
-      "t": "**可以取消群組來編輯標籤或曲線，不過複雜圖稿可能會損壞。** 在 SVG-Edit 中，鋼筆工具稱為 Path tool，按一下滑鼠右鍵點選群組即可取消群組元素，進而編輯其中某一部分。"
+      "h": "1cb399b12177",
+      "t": "**右鍵點選群組並解除群組，就能編輯單一標籤或曲線。** SVG-Edit 把它的鋼筆稱為路徑工具。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[1].t[0]": {
-      "h": "6a240f885a89",
-      "t": "20 個 Illustrator SVG 中有 13 個編輯後看起來正確，不過兩個把文字拆成了額外的片段，大多數問題與顏色或陰影有關。"
+      "h": "95ed1964c95e",
+      "t": "複雜的圖稿在傳回 Illustrator 時可能發生變化。兩張圖稿把文字拆成了額外的片段，大多數問題都涉及色彩或陰影。"
     },
     "rev:svgedit:story:ungroup-and-curves.b[2].t[0]": {
       "h": "312a19c02019",
       "t": "在 SVG-Edit 的錯誤追蹤器上，使用者也回報，匯入的圖稿在取消群組後會損壞，或控制點會漂移，而且在 Linux 上縮放時，曲線控制柄也會移位。"
     },
     "rev:svgedit:story:limits-and-print.heading": {
-      "h": "881b3d3da2dd",
-      "t": "SVG-Edit 在標誌和印刷工作上有哪些限制？"
+      "h": "9fce867b781a",
+      "t": "我能把標誌以向量 PDF 寄給印刷廠嗎？"
     },
     "rev:svgedit:story:limits-and-print.b[0].t[0]": {
-      "h": "9568412624c1",
-      "t": "**請用 SVG-Edit 修補單一畫布的網頁圖稿，不要用來處理完整的品牌或印刷專案。** 它無法合併或互相切割形狀、將相片描繪成向量、重複使用文字樣式，也無法在單一檔案中放入多個畫板。"
+      "h": "36a960848770",
+      "t": "**SVG-Edit 匯出 PDF 時，會把圖稿壓平成像素。**印刷廠無法把這些圖形當成向量來編輯。"
     },
     "rev:svgedit:story:limits-and-print.b[1].t[0]": {
-      "h": "b79bdb85acca",
-      "t": "它匯出的 PDF 會嵌入扁平化的點陣圖，而非可編輯的向量，也沒有供印刷廠使用的 PDF/X 或油墨分色預覽。在 Linux 上，我們的測試瀏覽器也封鎖了 SVG-Edit 的 Save As 視窗。"
+      "h": "74a71e2ad69a",
+      "t": "這裡沒有 PDF/X 匯出，也沒有分色預覽。標誌設計也有其他限制。您無法合併或裁切圖形、把照片追蹤成向量、重複使用文字樣式，或在一個檔案中保留多個畫板。在 Linux 上，我們的測試瀏覽器還封鎖了 SVG-Edit 的「另存新檔」視窗。"
     },
     "rev:svgedit:qa[4][0]": {
       "h": "5b0066994991",
@@ -411,6 +411,22 @@
     "hl:svgedit[2].source": {
       "h": "b790d9018dc6",
       "t": "LightBurn Software Forum, 2023"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator，畫面顯示山湖海報上選取了一艘帆船，圖層面板已開啟"
+    },
+    "rev:svgedit:story:ungroup-and-curves.clip.alt": {
+      "h": "ebbd67f1101c",
+      "t": "在 SVG-Edit 7.5.0 中開啟的虛構 Trail Camp 營火徽章。按右鍵會取消形狀群組，拖曳外層火焰頂部的曲線節點可重塑火焰形狀，拖回原位並重新群組後即可恢復初始狀態。"
+    },
+    "rev:svgedit:story:recolor-icon.clip.alt": {
+      "h": "fd575dc23714",
+      "t": "SVG-Edit 的小房子插圖中，選取藍色房屋主體並點選橙色色票後，只有牆面變了顏色，屋頂、窗戶、門和太陽都不變，然後復原即恢復藍色牆面"
+    },
+    "rev:svgedit:story:limits-and-print.clip.alt": {
+      "h": "f588bd092ecd",
+      "t": "本機 loopback 中的 SVG-Edit 7.5.0 畫布上有一個紅色標誌矩形，Export 對話框開啟顯示 PNG 圖像類型和 Quality 100，然後按下 Escape 關閉對話框回到畫布"
     }
   }
 }

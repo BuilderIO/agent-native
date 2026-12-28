@@ -1044,21 +1044,13 @@
       "h": "f83d298e6751",
       "t": "未评分"
     },
-    "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "36f321eeb748",
-      "t": "我们没能找到公平比较这些应用速度的方法。Google Docs 使用 Google 的服务器，因此我们的计时结果也会受到网络连接的影响。"
-    },
-    "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "cmp:google-docs:speed[LibreOffice Writer]": {
       "h": "47d9630aac39",
       "t": "LibreOffice Writer 的速度评级来自我们与 Microsoft Word 的测试。Google Docs 没有参与该测试。"
     },
     "cmp:google-docs:speed[WordCraft]": {
-      "h": "7961b418f9b0",
-      "t": "WordCraft 的速度评级来自我们与 Microsoft Word 的测试。Google Docs 没有参与该测试。"
+      "h": "dd6baf3570e0",
+      "t": "这个速度等级来自我们与 Microsoft Word、LibreOffice Writer 和 ONLYOFFICE 的测试。在我们单独与 Google Docs 进行的测试中，WordCraft 获得 A 级。"
     },
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
@@ -1067,6 +1059,30 @@
     "cmp:google-docs:speed[GenOffice Docs]": {
       "h": "4ce2a595e7ee",
       "t": "Google Docs 未参加此次测试。在 Mac 上，我们将 GenOffice Docs 与 LibreOffice Writer 进行了对比，任务是在一份 2,400 页的文档中打开、编辑、保存和替换文本。"
+    },
+    "cmp:google-docs:trial.scope": {
+      "h": "f4cdfabb3f76",
+      "t": "替换和下载各三轮，撤销五轮 · Mac · 2026年12月27日"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "c6f9151fb55a",
+      "t": "编辑和下载一份 116,000 字的 Word 文件"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "5964590384e1",
+      "t": "**将一个单词替换 3,599 次，WordCraft 只用了半秒，Google Docs 则用了 15 秒。** 撤销该操作在 WordCraft 中用了 0.36 秒，在 Google Docs 中用了 21 秒。下载 Word 文件的差距较小，分别为 0.69 秒和 1.13 秒。我们原本还打算为粘贴计时，但在网页版 WordCraft 0.21.0 中，两次尝试按 Command-V 粘贴后页面都是空白的。"
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "bafe624143de",
+      "t": "2026年12月27日 · 我们在两个应用中使用了同一份 Word 文件，其中有 3,600 个短段落，约 116,000 字，没有图片。Google Docs 将其打开为 Word 文件，没有转换为 Google 自己的格式。我们没有测试 Google 格式的文档。两个应用都在一台配备 M4 芯片、16 GB 内存并运行 macOS 27.2 的 Mac 上，通过 Chrome 159.0.8154.113 运行。Google Docs 在线运行。WordCraft web 0.21.0 从该 Mac 上的副本运行。\n\n我们将 “glacier” 替换为 “icefield”，计时范围从点击全部替换到文档中最后一处更改完成。对于撤销，我们从按下键盘快捷键开始计时。随后我们统计了每次运行后导出的文件中的字数。\n\n下载任务的工作内容并不相同。Google 返回的是未作更改的原始 Word 文件。WordCraft 则必须在我们已经撤销的一次编辑之后写入一份新文件，其耗时包括这部分时间。我们用命令而非点击来启动 WordCraft 的保存。我们先在一次未计时的保存之后测得 WordCraft 下载耗时为 0.09 秒或更短，但没有采用这些时间。我们在 Google 最后一次下载约 20 分钟之后重新测了一次。\n\n每项任务我们都采用中间值。第 1、3 和 4 轮由 Google Docs 先行，第 2 和 5 轮由 WordCraft 先行。我们为撤销多加了两轮，因为 Google 前三次的时间在 20.7 秒到 29.9 秒之间。五次时间都在 14.4 秒到 29.9 秒之间。Google 的耗时包括其服务器以及我们的网络连接，测试前测得网络速度约为 750 Mbps。\n\n我们没有测试跳转到文末和放大全部文字，因为两个应用都在一秒以内完成。我们还试了一份长度两倍的文件，但 Google Docs 打不开。"
+    },
+    "cmp:google-docs:trial.gn[Google Docs]": {
+      "h": "5dcdc3083a38",
+      "t": "我们在 Chrome 中将 Google Docs 与 WordCraft 进行了计时对比，测试内容包括替换一个单词 3,599 次、撤销该操作以及下载一份 Word 文件。Google Docs 在线运行，WordCraft 则在 Mac 上运行。此处其他评分来自我们的 Word 测试，因此无法与本次测试直接比较。"
+    },
+    "cmp:google-docs:trial.gn[WordCraft]": {
+      "h": "5bdae82e0883",
+      "t": "WordCraft 在本次与 Google Docs 的对比测试中获得 A 级。表格中显示的是它在我们与 Microsoft Word 测试中的评分。"
     }
   }
 }

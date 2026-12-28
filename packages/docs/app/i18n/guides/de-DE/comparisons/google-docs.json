@@ -1044,21 +1044,13 @@
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
     },
-    "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "36f321eeb748",
-      "t": "Wir konnten keine faire Methode finden, um die Geschwindigkeit dieser Apps miteinander zu vergleichen. Google Docs arbeitet mit Googles Servern, daher würden unsere Messwerte teilweise auch die Internetverbindung abbilden."
-    },
-    "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "cmp:google-docs:speed[LibreOffice Writer]": {
       "h": "47d9630aac39",
       "t": "LibreOffice Writer erhielt seine Geschwindigkeitsnote in unserem Test mit Microsoft Word. Google Docs war in diesem Test nicht dabei."
     },
     "cmp:google-docs:speed[WordCraft]": {
-      "h": "7961b418f9b0",
-      "t": "WordCraft erhielt seine Geschwindigkeitsnote in unserem Test mit Microsoft Word. Google Docs war in diesem Test nicht dabei."
+      "h": "dd6baf3570e0",
+      "t": "Diese Geschwindigkeitsnote stammt aus unserem Test mit Microsoft Word, zusammen mit LibreOffice Writer und ONLYOFFICE. In unserem separaten Test gegen Google Docs erhielt WordCraft ein A."
     },
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
@@ -1067,6 +1059,30 @@
     "cmp:google-docs:speed[GenOffice Docs]": {
       "h": "4ce2a595e7ee",
       "t": "Google Docs war in diesem Test nicht dabei. Auf einem Mac haben wir GenOffice Docs mit LibreOffice Writer beim Öffnen, Bearbeiten, Speichern und Ersetzen von Text in einem 2,400-seitigen Dokument verglichen."
+    },
+    "cmp:google-docs:trial.scope": {
+      "h": "f4cdfabb3f76",
+      "t": "Drei Runden für Ersetzen und Herunterladen und fünf für Rückgängig machen · Mac · 27. Dezember 2026"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "c6f9151fb55a",
+      "t": "Bearbeiten und Herunterladen einer Word-Datei mit 116,000 Wörtern"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "5964590384e1",
+      "t": "**Das Ersetzen eines Wortes 3,599 Mal dauerte in WordCraft eine halbe Sekunde und in Google Docs 15 Sekunden.** Das Rückgängig machen dauerte in WordCraft 0.36 Sekunden und in Google Docs 21 Sekunden. Das Herunterladen einer Word-Datei lag näher beieinander, bei 0.69 und 1.13 Sekunden. Wir wollten auch die Zeit fürs Einfügen messen, aber in WordCraft 0.21.0 im Web blieb die Seite beim Einfügen mit Command-V in beiden Versuchen leer."
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "bafe624143de",
+      "t": "27. Dezember 2026 · Wir verwendeten in beiden Apps dieselbe Word-Datei mit 3,600 kurzen Absätzen, etwa 116,000 Wörtern und ohne Bilder. Google Docs öffnete sie als Word-Datei, ohne sie in sein eigenes Format zu konvertieren. Wir testeten kein Dokument im Format von Google. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 27.2. Google Docs arbeitete online. WordCraft web 0.21.0 lief von einer Kopie auf diesem Mac.\n\nWir ersetzten „glacier“ durch „icefield“ und stoppten die Zeit vom Klick auf „Alle ersetzen“ bis zur letzten Änderung im Dokument. Für das Rückgängig machen stoppten wir die Zeit ab der Tastenkombination. Anschließend zählten wir nach jedem Durchlauf die Wörter in einer exportierten Datei.\n\nDie Downloadvorgänge waren nicht dieselbe Arbeit. Google gab die ursprüngliche Word-Datei unverändert zurück. WordCraft musste eine neue Datei schreiben, nachdem eine Bearbeitung rückgängig gemacht worden war, und seine Zeit umfasst das. Wir starteten das Speichern in WordCraft mit einem Befehl statt mit einem Klick. Zuerst stoppten wir den Download in WordCraft nach einem nicht gestoppten Speichern mit 0.09 Sekunden oder weniger und verwendeten diese Zeiten nicht. Wir stoppten ihn erneut etwa 20 Minuten nach Googles letztem Download.\n\nWir verwendeten für jede Aufgabe die mittlere Zeit. Google Docs ging in den Runden 1, 3 und 4 zuerst, WordCraft in den Runden 2 und 5. Wir fügten zwei Runden für das Rückgängig machen hinzu, weil Googles erste drei Zeiten zwischen 20.7 und 29.9 Sekunden lagen. Alle fünf lagen zwischen 14.4 und 29.9. Googles Zeiten umfassen seine Server und unsere Verbindung, die vor dem Test etwa 750 Mbps maß.\n\nWir ließen das Springen ans Ende und das Vergrößern des gesamten Textes aus, weil beide Apps in unter einer Sekunde fertig waren. Wir versuchten eine Datei mit doppelter Länge, aber Google Docs öffnete sie nicht."
+    },
+    "cmp:google-docs:trial.gn[Google Docs]": {
+      "h": "5dcdc3083a38",
+      "t": "Wir stoppten Google Docs gegen WordCraft in Chrome beim Ersetzen eines Wortes 3,599 Mal, beim Rückgängig machen und beim Herunterladen einer Word-Datei. Google Docs arbeitete online und WordCraft lief auf dem Mac. Die anderen Noten hier stammen aus unseren Word-Tests, sodass sie mit dieser nicht direkt verglichen werden können."
+    },
+    "cmp:google-docs:trial.gn[WordCraft]": {
+      "h": "5bdae82e0883",
+      "t": "WordCraft erhielt in diesem Test gegen Google Docs ein A. Die Tabelle zeigt seine Note aus unserem Test mit Microsoft Word."
     }
   }
 }

@@ -460,14 +460,6 @@
       "h": "5f1009f86533",
       "t": "Kein öffentlicher Nachweis"
     },
-    "gr:alternatives/superhuman:Superhuman:Performance.s": {
-      "h": "6390bc643520",
-      "t": "Wir haben die Geschwindigkeit dieser Apps nicht gemessen. Superhuman erfordert einen kostenpflichtigen Tarif."
-    },
-    "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",
       "t": "**Kein einheitlicher Posteingang für mehrere Konten.** Superhuman verbindet mehrere Gmail- und Microsoft 365-Konten. Der Community-Leiter schrieb jedoch, dass keine Pläne bestehen, sie in einem Posteingang zusammenzuführen."
@@ -545,8 +537,8 @@
       "t": "Superhuman-Community-Thread"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "23adb68890fe",
-      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Superhuman war in diesem Test nicht dabei. Gemessen unter Linux in einem lokalen Ordner mit 100,000 erfundenen Nachrichten; Outlook wurde nicht gemessen. Gemessen wurde die Desktop-App von MailCraft, nicht die Browser- oder Mac-Edition. Thunderbirds Suche war sein Quick Filter. Thunderbird würde bis zu den ersten Ergebnissen weiterhin ein D erhalten."
+      "h": "fdde67ce4255",
+      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Superhuman war in diesem Test nicht dabei. Der Linux-Vergleich verwendete einen lokalen Ordner mit 100,000 erfundenen Nachrichten. Gemessen wurde die Desktop-App von MailCraft, nicht die Browser- oder Mac-Edition. Die Suche in Thunderbird war der Schnellfilter. Thunderbird würde auch dann noch ein D erhalten, wenn bis zu den ersten Ergebnissen gezählt wird."
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
@@ -556,9 +548,45 @@
       "h": "661dff04b06f",
       "t": "Thunderbird-Clip: unsere Aufnahme eines erfundenen Orders-Ordners - keine echten Nachrichten."
     },
-    "cmp:superhuman:speed[Agent-Native Mail]": {
-      "h": "8577b4ba11c3",
-      "t": "Wir haben den Posteingang, die Suche und einen Thread mit 44 Nachrichten gegen Gmail in Chrome auf einem M4 Mac mit etwa 200 Unterhaltungen gemessen. Superhuman war in diesem Test nicht dabei."
+    "orig:superhuman:perf.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman war beim Lesen neuer Mails schneller. Sowohl der Posteingang als auch eine einzelne Nachricht öffneten sich in unter einer Sekunde. Agent-Native Mail war beim Finden alter Mails schneller und beendete sieben Suchen in weniger als einem Drittel der Zeit."
+    },
+    "orig:superhuman:perf.scope": {
+      "h": "67559622f850",
+      "t": "Fünf Runden für den Posteingang und drei für jede andere Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "orig:superhuman:perf.method": {
+      "h": "c733822262d3",
+      "t": "Wir öffneten dasselbe Postfach in Chrome 159 auf einem M4 Mac, mit der offiziellen Erweiterung von Superhuman und der gehosteten Version von Agent-Native Mail. Wir wechselten ab, welche App zuerst an der Reihe war. Von einem Link in einem neuen, angemeldeten Tab warteten wir, bis wir zehn Zeilen im Posteingang lesen konnten oder Betreff und erste Zeile einer Nachricht. Für sieben verschiedene Betreffsuchen addierten wir die Wartezeiten vom Drücken der Eingabetaste bis zum Erscheinen der passenden Zeile, ohne Tippen und Pausen."
+    },
+    "orig:superhuman:perf.limits": {
+      "h": "8c909c28e4e9",
+      "t": "Die Zeiten umfassen Netzwerk- und Serververzögerungen. Chrome könnte zwischengespeicherte Daten wiederverwendet haben. Die Posteingangszeiten von Mail schwankten um 22%, daher fügten wir für beide Apps zwei weitere Runden hinzu. Mail erreichte 50.53, knapp über den 50, die für ein C nötig sind. Das Weglassen jeweils einer Runde ergab für Mail 50.6 bis 50.9 und für Superhuman 85.3 bis 86.0. Keine der beiden Noten änderte sich."
+    },
+    "orig:superhuman:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Wie wir beide Apps und jede Runde gemessen haben"
+    },
+    "cmp:superhuman:trial.scope": {
+      "h": "67559622f850",
+      "t": "Fünf Runden für den Posteingang und drei für jede andere Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "cmp:superhuman:trial.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman war beim Lesen neuer Mails schneller. Sowohl der Posteingang als auch eine einzelne Nachricht öffneten sich in unter einer Sekunde. Agent-Native Mail war beim Finden alter Mails schneller und beendete sieben Suchen in weniger als einem Drittel der Zeit."
+    },
+    "cmp:superhuman:trial.method": {
+      "h": "f295aaed30b8",
+      "t": "Wir öffneten dasselbe Postfach in Chrome 159 auf einem M4 Mac, mit der offiziellen Erweiterung von Superhuman und der gehosteten Version von Agent-Native Mail. Wir wechselten ab, welche App zuerst an der Reihe war. Von einem Link in einem neuen, angemeldeten Tab warteten wir, bis wir zehn Zeilen im Posteingang lesen konnten oder Betreff und erste Zeile einer Nachricht. Für sieben verschiedene Betreffsuchen addierten wir die Wartezeiten vom Drücken der Eingabetaste bis zum Erscheinen der passenden Zeile, ohne Tippen und Pausen. Die Zeiten umfassen Netzwerk- und Serververzögerungen. Chrome könnte zwischengespeicherte Daten wiederverwendet haben. Die Posteingangszeiten von Mail schwankten um 22%, daher fügten wir für beide Apps zwei weitere Runden hinzu. Mail erreichte 50.53, knapp über den 50, die für ein C nötig sind. Das Weglassen jeweils einer Runde ergab für Mail 50.6 bis 50.9 und für Superhuman 85.3 bis 86.0. Keine der beiden Noten änderte sich."
+    },
+    "cmp:superhuman:trial.gn[Superhuman]": {
+      "h": "0ccc21129731",
+      "t": "Superhuman öffnete den Posteingang und eine Nachricht schneller als Agent-Native Mail."
+    },
+    "cmp:superhuman:trial.gn[Agent-Native Mail]": {
+      "h": "267f5b8057eb",
+      "t": "Mails Vorteil war die Suche. Sein C war nahe an einem D, aber das Weglassen einer beliebigen Runde hielt es bei C."
     }
   }
 }

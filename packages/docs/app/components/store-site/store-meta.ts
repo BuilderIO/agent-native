@@ -1,51 +1,13 @@
 import enUS from "../../i18n/en-US";
 import { localeAlternates } from "../../lib/site-content-seo";
-import {
-  DEFAULT_SOCIAL_IMAGE,
-  SITE_URL,
-  storeSocialImageMeta,
-  agentNativeSocialImageUrl,
-  socialImageTitle,
-  withDefaultSocialImage,
-} from "../../seo";
+import { SITE_URL, socialImageTitle } from "../../seo";
 import { DOCS_LOCALES, sitePathForLocale } from "../docs-locale";
 import { stripHighlights } from "./store-highlights";
 import { isModIndexable } from "./store-mod-details";
 import type { Mod } from "./store-mods-data";
+import { pageMeta, STORE_META } from "./store-page-meta";
 import { modsHub, modsHubPage, storeModPage } from "./store-pages";
-
-const { title, tagline, apps } = enUS.store;
-export function pageMeta(
-  title: string,
-  imageTitle: string | null = title,
-  description: string = tagline,
-  card?: string,
-) {
-  const cleanTitle = stripHighlights(title);
-  const cleanDescription = stripHighlights(description);
-  const cleanImageTitle =
-    imageTitle === null ? null : stripHighlights(imageTitle);
-  return withDefaultSocialImage(
-    [
-      { title: cleanTitle },
-      { name: "description", content: cleanDescription },
-      { name: "twitter:title", content: cleanTitle },
-      { name: "twitter:description", content: cleanDescription },
-      ...storeSocialImageMeta(card, cleanImageTitle ?? cleanTitle),
-    ],
-    cleanImageTitle === null
-      ? DEFAULT_SOCIAL_IMAGE
-      : agentNativeSocialImageUrl(cleanImageTitle),
-  );
-}
-export const STORE_META = {
-  home: pageMeta("Agent-Native · " + title.replace(/\.$/, ""), null),
-  apps: pageMeta(
-    enUS.store.appsPageTitle + " · Agent-Native",
-    apps,
-    enUS.store.intro,
-  ),
-};
+export { pageMeta, STORE_META } from "./store-page-meta";
 
 export function markdownAlternate(path: string) {
   return {
@@ -76,7 +38,7 @@ export function storeHubMeta(
     : locale || card
       ? pageMeta(
           messages.store.appsPageTitle + " · Agent-Native",
-          socialImageTitle(messages.store.apps, apps),
+          socialImageTitle(messages.store.apps, enUS.store.apps),
           messages.store.intro,
           card,
         )

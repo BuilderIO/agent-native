@@ -14,10 +14,7 @@ import {
   communitySample,
   pilotIds,
 } from "../components/store-site/store-community-data";
-import {
-  matchedTasks,
-  speedScores,
-} from "../components/store-site/store-fieldwork";
+import { matchedTasks } from "../components/store-site/store-fieldwork";
 import { letterGrade } from "../components/store-site/store-grade";
 import { featureIntro } from "../components/store-site/store-photo-report-data";
 import en from "../i18n/en-US";
@@ -162,7 +159,7 @@ it("keeps the local OpenClaw edition distinct from upstream automation and names
   ]);
   // oracle-change: The version and edition moved from the row to the method.
   expect(watermark?.note).toContain(
-    "We saw none in our desktop exports from Concat, Kdenlive and Shotcut, or in a free 720p export from FilmCraft.",
+    "We saw none in Concat’s standard export or a six-second 4K clip, in desktop exports from Kdenlive and Shotcut, or in a free 720p export from FilmCraft.",
   );
   // oracle-change: The method says what FilmCraft does with captions instead of listing the seconds we checked.
   expect(guideData("capcut")?.method).toContain(
@@ -317,44 +314,27 @@ it("lists every review on the directory page and its Markdown edition", () => {
   }
 });
 
-it("shows the Mac grades for Typora and Zettlr, and the Linux grades on the MarkText review", () => {
+// oracle-change: One Mac test now times MarkText, Typora and Zettlr together.
+it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
   const guide = alternatives.find(({ slug }) => slug === "typora");
   assert.isDefined(guide);
+  for (const review of [
+    undefined,
+    reviews.find(({ id }) => id === "zettlr"),
+    reviews.find(({ id }) => id === "marktext"),
+  ]) {
+    const { rows, originalScores } = guideScores(guide, review);
+    const score = (app: string) =>
+      rows.find((row) => row.app === app)?.performance;
+    expect(score("Zettlr")).toBeCloseTo(74.79, 2);
+    expect(letterGrade(score("Zettlr") ?? 0)).toBe("C");
+    expect(score("MarkText")).toBeCloseTo(29.21, 2);
+    expect(originalScores.performance).toBeCloseTo(38.52, 2);
+  }
   const performance = (
     rows: ReturnType<typeof guideScores>["rows"],
     app: string,
   ) => rows.find((row) => row.app === app)?.performance ?? null;
-  const letter = (
-    rows: ReturnType<typeof guideScores>["rows"],
-    app: string,
-  ) => {
-    const value = performance(rows, app);
-    return value === null ? null : letterGrade(value);
-  };
-  const alternativesRows = guideScores(guide).rows;
-  expect(performance(alternativesRows, "Zettlr")).toBeCloseTo(90.39, 1);
-  expect(letter(alternativesRows, "Zettlr")).toBe("A");
-  // oracle-change: The Typora guide now links to MarkText’s Linux test against Zettlr.
-  expect(performance(alternativesRows, "MarkText")).toBeCloseTo(48.42, 2);
-  expect(letter(alternativesRows, "MarkText")).toBe("D");
-  const zettlrReview = reviews.find(({ id }) => id === "zettlr");
-  assert.isDefined(zettlrReview);
-  const zettlrRows = guideScores(guide, zettlrReview).rows;
-  expect(letter(zettlrRows, "Zettlr")).toBe("A");
-  const macScores = speedScores(
-    ["Typora", "Zettlr"],
-    storeFieldwork("en-US", "typora")?.trial,
-  );
-  expect(macScores[0]?.score).toBeCloseTo(48.28, 1);
-  expect(letterGrade(macScores[0]?.score ?? 0)).toBe("D");
-  const marktextReview = reviews.find(({ id }) => id === "marktext");
-  assert.isDefined(marktextReview);
-  const marktextRows = guideScores(guide, marktextReview).rows;
-  expect(performance(marktextRows, "MarkText")).toBeCloseTo(48.42, 1);
-  expect(letter(marktextRows, "MarkText")).toBe("D");
-  expect(performance(marktextRows, "Zettlr")).toBeCloseTo(34.4, 1);
-  expect(letter(marktextRows, "Zettlr")).toBe("D");
-  expect(performance(marktextRows, "Typora")).toBeNull();
   const docsGuide = alternatives.find(({ slug }) => slug === "google-docs");
   const gmailGuide = alternatives.find(({ slug }) => slug === "gmail");
   assert.isDefined(docsGuide);
@@ -388,8 +368,8 @@ it("reviews an app from its guide's own feature list when the original has no co
 
 // oracle-change: Compositor has timings, so the review without any gets its own check.
 it("shows no timings on a review without performance text", () => {
-  // oracle-change: Immich now has measured times. Calendar still has no performance test.
-  const review = reviews.find(({ id }) => id === "calendar");
+  // oracle-change: Calendar now has measured times. Concat has no performance text.
+  const review = reviews.find(({ id }) => id === "concat");
   assert.isDefined(review);
   expect(review.performance).toBeUndefined();
   expect(reviewReport(review).trials).toEqual([]);

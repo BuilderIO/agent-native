@@ -1,11 +1,13 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
 import macApps from "../../../scripts/store-evidence/psd-import/mac-apps/results.json";
 import psds from "../../../scripts/store-evidence/psd-import/sources.json";
+import { localizeStoreHref } from "../docs-locale";
 import { benchmarkMethodology } from "./benchmark-pages";
 import type { Switching } from "./guides/switching";
-import type { Credit } from "./guides/types";
+import type { Credit, FileCell, Inline } from "./guides/types";
 import { works } from "./guides/works";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
@@ -13,6 +15,15 @@ import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
 import { CreditLine, creditText } from "./store-picture-credit";
 import { SwitchingAnswer } from "./store-switching";
+
+function usePsdCopy() {
+  const i18n = useOptionalLocale();
+  const translate = useT();
+  const isLocalized = Boolean(i18n && i18n.locale !== "en-US");
+  const psdText = (key: string, params?: Record<string, string | number>) =>
+    isLocalized ? translate("psdFidelity." + key, params) : undefined;
+  return { locale: i18n?.locale, isLocalized, psdText };
+}
 
 export type FileView = {
   name: string;
@@ -35,6 +46,7 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
   compact?: boolean;
   children: (file: T) => React.ReactNode;
 }) {
+  const { psdText } = usePsdCopy();
   const [selected, select] = useState(0);
   useEffect(() => {
     if (!files.some((item) => item.anchor)) return;
@@ -60,7 +72,7 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
             : "my-5 grid max-w-3xl grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3"
         }
         role="group"
-        aria-label={article.sample}
+        aria-label={psdText("sample") ?? article.sample}
       >
         {files.map((sample, i) => {
           const { name, anchor } = sample;
@@ -107,6 +119,7 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
 }
 
 export function FileGallery({ files }: { files: FileView[] }) {
+  const { psdText } = usePsdCopy();
   return (
     <SampleTabs
       compact
@@ -151,7 +164,9 @@ export function FileGallery({ files }: { files: FileView[] }) {
               </span>
             )}
             <a className="underline! underline-offset-4" href={file.source}>
-              {file.sourceLabel ?? "View source file"}
+              {file.sourceLabel ??
+                psdText("viewSourceFile") ??
+                "View source file"}
             </a>
           </div>
         </>
@@ -167,11 +182,12 @@ export function FileDetails({
   summary: string;
   children: React.ReactNode;
 }) {
+  const { psdText } = usePsdCopy();
   return (
     <details className="group mt-6 border-y border-[var(--b-border-subtle)] text-sm leading-relaxed text-[var(--b-text-secondary)]">
       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 py-4 [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-2 text-[var(--b-text-primary)]">
-          {article.seeAll} {summary}
+          {psdText("seeAll", { summary }) ?? article.seeAll + " " + summary}
           <IconChevronDown
             size={17}
             aria-hidden
@@ -186,7 +202,7 @@ export function FileDetails({
     </details>
   );
 }
-const omegaNebula: FileView = {
+const omegaNebula: FileView & { sourceLabel: string } = {
   anchor: "psd-m17",
   name: "Omega Nebula", // i18n-ignore: English editorial edition only.
   source: "https://esahubble.org/projects/fits_liberator/m17data/",
@@ -241,23 +257,26 @@ export const templateMethod =
   "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).";
 
 function PixelBenchmark() {
+  const { psdText } = usePsdCopy();
   return (
     <figure id="psd-benchmark" className="mx-0 my-6 max-w-3xl scroll-mt-36">
-      <figcaption className="mb-4 font-medium">{article.breakdown}</figcaption>
+      <figcaption className="mb-4 font-medium">
+        {psdText("breakdown") ?? article.breakdown}
+      </figcaption>
       <div className="grid gap-3">
         {[
           {
-            label: article.identical,
+            label: psdText("identical") ?? article.identical,
             count: exactCount,
             color: "bg-emerald-400",
           },
           {
-            label: article.accepted,
+            label: psdText("accepted") ?? article.accepted,
             count: psdGrade.passed - exactCount,
             color: "bg-amber-300",
           },
           {
-            label: article.outside,
+            label: psdText("outside") ?? article.outside,
             count: psdGrade.total - psdGrade.passed,
             color: "bg-rose-400",
           },
@@ -281,7 +300,7 @@ function PixelBenchmark() {
         ))}
       </div>
       <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        {article.uncounted}
+        {psdText("uncounted") ?? article.uncounted}
       </p>
     </figure>
   );
@@ -298,28 +317,35 @@ const psdsByDifference = psds
   .sort((a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1));
 
 function GradingLinks({ folder }: { folder: "psd-import" }) {
+  const { locale, psdText } = usePsdCopy();
   return (
     <div className="mb-4 flex flex-wrap gap-x-6 gap-y-2">
       <a
         className="underline! underline-offset-4"
-        href={benchmarkMethodology.path + "#evidence"}
+        href={localizeStoreHref(
+          benchmarkMethodology.path + "#evidence",
+          locale,
+        )}
       >
-        {article.gradeMethod}
+        {psdText("gradeMethod") ?? article.gradeMethod}
       </a>
       <a
         className="underline! underline-offset-4"
         href={evidenceUrl.replace("/README.md", "/" + folder + "/compare.py")}
       >
-        {article.compareCode}
+        {psdText("compareCode") ?? article.compareCode}
       </a>
     </div>
   );
 }
 
 function PsdResult({ opened, ...result }: MacResult & { opened: boolean }) {
+  const { psdText } = usePsdCopy();
   const difference = peakDifference(result);
   if (difference === undefined)
-    return opened ? article.unscored : article.rejected;
+    return opened
+      ? (psdText("unscored") ?? article.unscored)
+      : (psdText("rejected") ?? article.rejected);
   const passed = passesPsd(result);
   return (
     <>
@@ -330,11 +356,95 @@ function PsdResult({ opened, ...result }: MacResult & { opened: boolean }) {
             : "text-rose-300 light:text-rose-800"
         }
       >
-        {passed ? article.pass : article.fail}
+        {passed
+          ? (psdText("pass") ?? article.pass)
+          : (psdText("fail") ?? article.fail)}
       </span>
       <span className="block text-xs">{difference}</span>
     </>
   );
+}
+
+function localizeSwitching(
+  switching: Switching,
+  psdText: (
+    key: string,
+    params?: Record<string, string | number>,
+  ) => string | undefined,
+): Switching {
+  const translateCell = (cell: FileCell): FileCell => {
+    if (typeof cell !== "object") return cell;
+    const lookedRight = /^(\d+) of (\d+) looked right$/.exec(cell.text);
+    if (lookedRight) {
+      return {
+        ...cell,
+        text:
+          psdText("switchLookedRight", {
+            passed: Number(lookedRight[1]),
+            total: Number(lookedRight[2]),
+          }) ?? cell.text,
+      };
+    }
+    const map: Record<string, string> = {
+      "Kept, still editable": "switchKeptEditable",
+      "Kept, but less editable": "switchKeptLessEditable",
+      "Opened our small test file": "switchOpenedSmall",
+      "Didn’t open": "switchDidntOpen",
+    };
+    const key = map[cell.text];
+    return key ? { ...cell, text: psdText(key) ?? cell.text } : cell;
+  };
+  const rowMap: Record<string, string> = {
+    "Photoshop templates": "switchRowTemplates",
+    "Moving or hiding one layer in them": "switchRowLayer",
+    "32-bit PSDs": "switchRow32Bit",
+  };
+  const cols = switching.table.columns;
+  const appsText =
+    cols.length === 2
+      ? (psdText("switchOr", { a: cols[0] ?? "", b: cols[1] ?? "" }) ??
+        cols.join(" or "))
+      : cols.join(", ");
+  const translateNote = (parts: Inline[]): Inline[] =>
+    parts.map((part) => {
+      if (typeof part === "string") {
+        if (part.startsWith("**In PhotoCraft’s web edition (0.24.6)"))
+          return psdText("switchNoteWebSamples") ?? part;
+        if (
+          part.startsWith(
+            "**A file can look different in PhotoCraft and still look right back in Photoshop.**",
+          )
+        )
+          return psdText("switchNoteBackInPs") ?? part;
+        return part;
+      }
+      if (part.text === "Results")
+        return { ...part, text: psdText("switchNoteResultsLink") ?? part.text };
+      if (part.text === "Files back in Photoshop")
+        return {
+          ...part,
+          text: psdText("switchNoteBackInPsLink") ?? part.text,
+        };
+      return part;
+    });
+  return {
+    ...switching,
+    heading: psdText("switchHeading", { apps: appsText }) ?? switching.heading,
+    table: {
+      ...switching.table,
+      rowLabel: psdText("switchBring") ?? switching.table.rowLabel,
+      takeaway: psdText("switchLead") ?? switching.table.takeaway,
+      rows: switching.table.rows.map((row) => {
+        const key = rowMap[row.app];
+        return {
+          ...row,
+          app: (key && psdText(key)) || row.app,
+          cells: row.cells.map(translateCell),
+        };
+      }),
+    },
+    notes: switching.notes.map(translateNote),
+  };
 }
 
 /** `solo` is a review's own heading and introduction. */
@@ -347,18 +457,46 @@ export function PsdFidelity({
   switching?: Switching | undefined;
   score?: number | null | undefined;
 } = {}) {
+  const { isLocalized, psdText } = usePsdCopy();
   const Heading = switching ? "h3" : "h2";
+  const localizedSwitching =
+    switching && isLocalized
+      ? localizeSwitching(switching, psdText)
+      : switching;
+  const localizedMethod = psdText("templateMethod") ?? templateMethod;
+  const examples: FileView[] = isLocalized
+    ? [
+        {
+          ...omegaNebula,
+          name: psdText("omegaName") ?? omegaNebula.name,
+          sourceLabel: psdText("omegaSourceLabel") ?? omegaNebula.sourceLabel,
+          result: psdText("omegaResultText") ?? omegaNebula.result,
+          images: omegaNebula.images.map((img) => ({
+            ...img,
+            label:
+              img.label === "Original"
+                ? (psdText("omegaOriginal") ?? img.label)
+                : img.label === "PhotoCraft for Mac"
+                  ? (psdText("omegaPhotoCraftMac") ?? img.label)
+                  : img.label,
+          })),
+        },
+      ]
+    : psdExamples;
+  const summaryText =
+    psdText("resultFiles", { count: psds.length }) ??
+    psds.length + " " + article.resultFiles;
   return (
     <section
       id="file-compatibility"
       className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      {switching && (
+      {localizedSwitching && (
         <div className="mb-8 grid gap-4">
           <SwitchingAnswer
-            switching={switching}
+            switching={localizedSwitching}
             score={score}
-            method={solo ? undefined : templateMethod}
+            method={solo ? undefined : localizedMethod}
           />
         </div>
       )}
@@ -368,34 +506,46 @@ export function PsdFidelity({
           (switching ? "text-xl" : "text-2xl")
         }
       >
-        {solo?.heading ?? article.psdHeading}
+        {solo?.heading ?? psdText("psdHeading") ?? article.psdHeading}
       </Heading>
       {!solo && !switching && (
         <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-          {templateMethod}
+          {localizedMethod}
         </p>
       )}
       <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        {solo ? <Highlights text={solo.body} /> : article.comparison}
+        {solo ? (
+          <Highlights text={solo.body} />
+        ) : (
+          (psdText("comparison") ?? article.comparison)
+        )}
       </p>
       <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-        <span>{solo ? article.soloGrade : article.gradeLabel}</span>
+        <span>
+          {solo
+            ? (psdText("soloGrade", { total: psdGrade.total }) ??
+              article.soloGrade)
+            : (psdText("gradeLabel", { total: psdGrade.total }) ??
+              article.gradeLabel)}
+        </span>
       </p>
       <PixelBenchmark />
       {!solo && (
         <p className="max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
-          {article.compositor}
+          {psdText("compositor") ?? article.compositor}
         </p>
       )}
       <p className="mb-3 mt-6 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
-        {article.exampleScope}
+        {psdText("exampleScope") ?? article.exampleScope}
       </p>
-      <FileGallery files={psdExamples} />
+      <FileGallery files={examples} />
       <p
         id="psd-handoff"
         className="mt-5 max-w-[72ch] scroll-mt-36 leading-relaxed text-[var(--b-text-secondary)]"
       >
-        {solo ? article.soloHandoff : article.existing}
+        {solo
+          ? (psdText("soloHandoff") ?? article.soloHandoff)
+          : (psdText("existing") ?? article.existing)}
       </p>
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
         <a
@@ -404,39 +554,55 @@ export function PsdFidelity({
             "/psd-import/mac-apps/README.md",
           )}
         >
-          {article.handoff}
+          {psdText("handoff") ?? article.handoff}
         </a>
       </div>
-      <FileDetails summary={psds.length + " " + article.resultFiles}>
-        <p className="my-4 lg:max-w-[75%]">{article.sampleScope}</p>
-        <p className="my-4 lg:max-w-[75%]">{article.psdMethod}</p>
-        <p className="my-4 lg:max-w-[75%]">{article.exclusions}</p>
-        <p className="my-4 lg:max-w-[75%]">{article.photoshopMisses}</p>
+      <FileDetails summary={summaryText}>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("sampleScope") ?? article.sampleScope}
+        </p>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("psdMethod") ?? article.psdMethod}
+        </p>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("exclusions") ?? article.exclusions}
+        </p>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("photoshopMisses") ?? article.photoshopMisses}
+        </p>
         {!solo && (
           <>
-            <p className="my-4 lg:max-w-[75%]">{article.compositorCopies}</p>
-            <p className="my-4 lg:max-w-[75%]">{article.posterScope}</p>
+            <p className="my-4 lg:max-w-[75%]">
+              {psdText("compositorCopies") ?? article.compositorCopies}
+            </p>
+            <p className="my-4 lg:max-w-[75%]">
+              {psdText("posterScope") ?? article.posterScope}
+            </p>
           </>
         )}
-        <p className="my-4 lg:max-w-[75%]">{article.thresholdKey}</p>
-        <p className="my-4 lg:max-w-[75%]">{article.omegaResult}</p>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("thresholdKey") ?? article.thresholdKey}
+        </p>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("omegaResult") ?? article.omegaResult}
+        </p>
         <GradingLinks folder="psd-import" />
 
         <table className="w-full table-fixed text-left text-xs [overflow-wrap:anywhere] sm:text-sm">
           <thead>
             <tr>
               <th scope="col" className="w-[32%] font-medium">
-                {article.psdFile}
+                {psdText("psdFile") ?? article.psdFile}
               </th>
               <th scope="col" className="text-right font-medium">
-                {article.threshold}
+                {psdText("threshold") ?? article.threshold}
               </th>
               <th scope="col" className="w-[22%] ps-2 text-right font-medium">
-                {article.psdGrade}
+                {psdText("psdGrade") ?? article.psdGrade}
               </th>
               {!solo && (
                 <th scope="col" className="w-[24%] ps-2 text-right font-medium">
-                  {article.compositorPsdGrade}
+                  {psdText("compositorPsdGrade") ?? article.compositorPsdGrade}
                 </th>
               )}
             </tr>
@@ -471,11 +637,12 @@ export function PsdFidelity({
                     </span>
                   )}
                   {row.mac.photocraft.maxDelta === 0
-                    ? "Exact"
+                    ? (psdText("exact") ?? "Exact")
                     : row.over8Percent === undefined
                       ? row.depth === 8
-                        ? "Size differs"
-                        : row.depth + "-bit"
+                        ? (psdText("sizeDiffers") ?? "Size differs")
+                        : (psdText("bitDepth", { depth: row.depth }) ??
+                          row.depth + "-bit")
                       : row.over8Percent.toFixed(2) + "%"}
                 </td>
                 <td className="ps-2 text-right tabular-nums">
@@ -503,7 +670,7 @@ const article = {
   exampleScope:
     "Compare the color of the dust clouds in this separate example, a layered photo of the Omega Nebula.",
   gradeLabel:
-    "PhotoCraft passed 17 of the 22 files we could compare. Compositor passed nine. " +
+    "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. " +
     compositorPsdDetail +
     " " +
     psdNote,
@@ -512,10 +679,10 @@ const article = {
     psdNote +
     " One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
   soloHandoff:
-    "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. Adding an empty layer tells us nothing about whether edits to masks, text or filters survive.",
+    "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
   handoff: "How the two Mac apps compare",
   existing:
-    "All 26 files saved in PhotoCraft reopened in Photoshop after we added an empty layer. Patterns and Hue/Saturation adjustments could change color visibly.",
+    "All 26 files saved in PhotoCraft reopened in Photoshop. The only edit was an empty layer. Patterns and Hue/Saturation adjustments could still shift colors.",
   breakdown: "How closely did PhotoCraft match Photoshop?",
   // i18n-ignore: English editorial edition only.
   uncounted: "These results don’t cover 32-bit images or artboards.",
@@ -543,9 +710,9 @@ const article = {
   photoshopMisses:
     "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
   omegaResult:
-    "In the separate Omega Nebula example, we hid the adjustment on the red exposure in Photoshop and PhotoCraft on Mac. The exports differed by no more than six levels per color channel.",
+    "With the red exposure adjustment hidden, the Omega Nebula exports from Photoshop and PhotoCraft on Mac differed by at most six levels per color channel.",
   thresholdKey:
-    "The number under Pass or Fail is the largest difference we found, in the app or in Photoshop after saving. These samples are separate from the artwork above.",
+    "The number under Pass or Fail shows the larger color difference, either in the app or back in Photoshop after saving. These samples are separate from the artwork above.",
   psdMethod:
     "We compared the red, green and blue values of every pixel on a scale of 0 to 255. The percentages below show how much of PhotoCraft’s export differed by more than eight levels in any channel.",
   compositorCopies:

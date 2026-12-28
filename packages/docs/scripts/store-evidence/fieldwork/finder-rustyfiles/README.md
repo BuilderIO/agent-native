@@ -12,15 +12,21 @@ We made the ZIP to unpack with the Mac's own `zip` command (293,494,288 bytes). 
 
 After every job, a script checked the names, sizes, contents and executable marks of all files against the original.
 
-[All 39 counted times in milliseconds](runs.csv)
+[All 51 counted times in milliseconds](runs.csv)
 
 ## muCommander and the grades
 
-December 25, 2026 · We timed muCommander 1.6.2 in three rounds on another M4 Mac mini with 10 cores and 16 GB of memory, also on macOS 26.6.2. We used the same files, packed again for muCommander. RustyFiles gets a C (70.3) and muCommander a D (31.8).
+December 25, 2026 · We timed muCommander 1.6.2 in three rounds on another M4 Mac mini with 10 cores and 16 GB of memory, also on macOS 26.6.2. We used the same files, packed again for muCommander. RustyFiles gets a C (70.3) and muCommander a D (31.7).
 
 When we repeated Finder's test on a second Mac of the same model, it was 5 to 9% faster in every job. Finder's grade is close: leaving out round 2 or round 4 would make it a D instead of a C, and the scores without single rounds run from 49.1 to 54.5. The other two grades would stay the same even with a 20% difference in Finder's times.
 
 Our window checks ran in all three tests, but we didn't record how much time they took.
+
+### Four more muCommander rounds
+
+December 27, 2026 · We ran rounds 4 to 7 on a third M4 Mac mini (16 GB, macOS 26.6.2) with muCommander 1.6.2, the same folder contents, jobs and start and end rules. The ZIP and the source disk image were packed again, so they aren't byte-identical to December 25. All four rounds passed their checks. muCommander's times are the middle of all seven rounds, and its grade is still D.
+
+Two read-only remote checks ran on that Mac at about 17:58 PT, before round 4, and 18:13 PT, during round 6, although our plan said nobody looks then. We kept every round, as decided beforehand. Two earlier starts stopped before any timed input, once on a wrong folder path in our script and once on a system window.
 
 ## Finder and RustyFiles
 

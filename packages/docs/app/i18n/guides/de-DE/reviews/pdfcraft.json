@@ -229,8 +229,8 @@
       "t": "Die Entwickler von PdfCraft weisen darauf hin, dass **beim Word-Export das Layout verloren geht**. Rechnen Sie also damit, das Ergebnis nachzubearbeiten."
     },
     "rev:pdfcraft:story:pages.heading": {
-      "h": "92a3b3c9533b",
-      "t": "Kann PdfCraft Seiten zusammenfügen, aufteilen und neu anordnen?"
+      "h": "b7d1d6e82bf8",
+      "t": "Kann ich Seiten aus mehreren PDFs in der gewünschten Reihenfolge zusammenstellen?"
     },
     "rev:pdfcraft:story:pages.body": {
       "h": "6c15fcacd225",
@@ -277,12 +277,12 @@
       "t": "PdfCrafts Liste von Lücken bei Formularen und Unterschriften"
     },
     "rev:pdfcraft:story:edit-text.heading": {
-      "h": "0ffea60ca8d0",
-      "t": "Kann PdfCraft den Text in einem PDF bearbeiten?"
+      "h": "84f609931eab",
+      "t": "Kann ich einen Tippfehler korrigieren, ohne das Layout zu stören?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "d59245e556ee",
-      "t": "**Wenn Sie das Originaldokument haben, bearbeiten Sie es dort und erstellen Sie ein neues PDF.** Eine kleine Textänderung kann die Seite um sie herum stören: Das Ersetzen eines Wortes verschob Aufzählungen und Einzüge auf einer Seite, obwohl die Schrift gleich blieb.\n\nAuf dem Mac markieren Kästen den Text, den Sie bearbeiten können. PdfCraft verwendet nur offen lizenzierte Schriften, die auf Ihrem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
+      "h": "1ced940e4bf7",
+      "t": "**Ein einziges Wort zu ersetzen verschob die Aufzählungszeichen und Einzüge auf unserer Seite**, obwohl die Schrift gleich blieb. Wenn du das Originaldokument hast, bearbeite es dort und erstelle eine frische PDF-Datei.\n\nAuf dem Mac markieren Kästen den bearbeitbaren Text. PdfCraft verwendet nur offen lizenzierte Schriften, die auf deinem Computer installiert sind, sodass die Ersatzschrift anders aussehen kann."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -613,12 +613,28 @@
       "t": "Wir probierten PdfCraft 0.23.2 für Mac und Acrobat Pro 26.003.22210 für Mac aus. Wir nutzten das Befehlszeilenwerkzeug von PdfCraft auf einem Mac für Textbearbeitungen, Formulare, Signaturen, Kommentare und das Lesen von Scans, als separate Prüfungen, die nicht Teil der Dateizählung sind. Wir testeten die Schwärzung in beiden Mac-Apps und mit dem Befehlszeilenwerkzeug von PdfCraft. Weitere Funktionen stammen aus der Dokumentation der Hersteller. Probleme auf der öffentlichen Issue-Liste von PdfCraft beeinflussen keine Bewertung."
     },
     "rev:pdfcraft:method[7][0]": {
-      "h": "24d4e56f60da",
-      "t": "Für die Kompatibilität drehten wir die erste Seite und löschten die zweite in der Web-Edition von PdfCraft. Alle 23 behielten beide Änderungen. In 10 sahen die Seiten richtig aus, sechs scheiterten, und bei sieben konnten unsere KI-Leser nicht sagen, ob die Seiten übereinstimmten. Diese sieben zählen nicht als bestanden. 16 Dateien hatten klare Ergebnisse. Ein früheres A wurde entfernt, weil es für das Befehlszeilenwerkzeug von PdfCraft galt, und wir testen nun die Web-Edition. Wir verglichen 91 der 886 Seiten mit den Originalen. PdfCraft zeigte eine weiße Linie bis zu zwei Pixel Breite am Rand mancher Seiten, und Acrobat tat dies nicht. Wir hatten vor dem Zählen entschieden, dass diese Linie allein eine Seite nicht scheitern lässt. Keine Datei bestand wegen dieser Linie, aber drei endeten als „nicht zu sagen“ statt als gescheitert. Wir wählten die erste, dritte, mittlere und letzte Seite jedes Dokuments sowie drei Seiten des kürzesten. KI-Leser verglichen die Originale in PdfCraft und Acrobat sowie die Originale mit den geänderten Kopien. Adobe erstellte PDF, sodass wir die Kompatibilität von Acrobat als 100 zählen. Wir testeten die Kompatibilität nicht separat."
+      "h": "e2dcbac9fc21",
+      "t": "Für die Kompatibilität drehten wir die erste Seite und löschten die zweite in der Web-Edition von PdfCraft. Alle 23 behielten beide Änderungen. In 10 sahen die Seiten richtig aus, sechs scheiterten, und bei sieben konnten unsere KI-Leser nicht sagen, ob die Seiten übereinstimmten. Diese sieben zählen nicht als bestanden. 16 Dateien hatten klare Ergebnisse. Ein früheres A wurde entfernt, weil es für das Befehlszeilenwerkzeug von PdfCraft galt, und wir testen nun die Web-Edition. Wir verglichen 91 der 886 Seiten mit den Originalen. PdfCraft zeigte eine weiße Linie bis zu zwei Pixel Breite am Rand mancher Seiten, und Acrobat tat dies nicht. Wir hatten vor dem Zählen entschieden, dass diese Linie allein eine Seite nicht scheitern lässt. Keine Datei bestand wegen dieser Linie, aber drei endeten als „nicht zu sagen“ statt als gescheitert. Wir wählten die erste, dritte, mittlere und letzte Seite jedes Dokuments sowie drei Seiten des kürzesten. KI-Leser verglichen die Originale in PdfCraft und Acrobat sowie die Originale mit den geänderten Kopien. Adobe hat PDF entwickelt, daher steht bei der Kompatibilität von Acrobat „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "Für die Scan-Prüfung las das Befehlszeilenwerkzeug von PdfCraft auf einem Mac zehn englische Seiten, die in Bilder umgewandelt worden waren. Wir zählten übereinstimmende Wörter unabhängig von der Reihenfolge. Wir testeten weder Handschrift noch einen Scanner."
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "In der Web-Edition von PdfCraft verschiebt das Ziehen der grünen Seite von Seite zwei zu Seite vier die gelbe und die violette Seite nach oben."
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen einzeiligen PDF mit dem Text The quick invented fox visits the harbor, bei dem Doppelklick und Ziehen über invented und Tippen von curious das Wort an Ort und Stelle ersetzt und ein Undo dann invented wiederherstellt"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen Feldbericht-PDF, bei dem das Zeichnen einer Schwärzungsmarkierung über den fiktiven Account-Code PINE-4082 und das Anwenden der Schwärzungen ihn mit einem durchgehenden schwarzen Balken abdeckt und zweifaches Undo dann die Markierung entfernt und die Seite wiederherstellt"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft Web 0.23.2 Ausfüllen und Signieren bei einem fiktiven WorkshopPermit.pdf-Formular, bei dem die Eingabe eines fiktiven Namens, einer Adresse, eines Datums und einer getippten Unterschrift in die vier Formularfelder das leere Formular ausfüllt und ein Rückgängigmachen jedes Feld wieder leert"
     }
   }
 }

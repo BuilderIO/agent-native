@@ -121,8 +121,8 @@
       "t": "在另一組已儲存的文件中，有些隱藏批註與頁面的連結遺失了。"
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word 是自家格式的參照標準，因此我們沒有另外測試。整體評分中，Word 以滿分計算。"
+      "h": "240adf17ba04",
+      "t": "Word 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",
@@ -253,12 +253,12 @@
       "t": "。"
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "32bb8d84b770",
-      "t": "團隊可以一起寫文件嗎？"
+      "h": "de581f67176e",
+      "t": "兩個人能同時編輯同一份草稿嗎？"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "322852574aa8",
-      "t": "**可以，但前提是你的團隊有共用文件的地方。** ONLYOFFICE 說明，它可以透過其雲端、Nextcloud、Dropbox 或你自己的伺服器即時編輯，或在儲存時交換變更。\n\n一名使用者稱讚了一年的團隊編輯體驗，但 2023 年的一次更新破壞了另一個團隊與檔案伺服器的連線。我們自己還沒有試過共同編輯。"
+      "h": "e380d3ed9fe6",
+      "t": "根據 ONLYOFFICE 的說法，**你可以即時共同編輯，或在每次儲存時分享變更。** 兩種方式都需要透過它的雲端、Nextcloud、Dropbox 或你自己的伺服器共用儲存空間。\n\n一位使用者盛讚團隊編輯用了一年，但 2023 年的一次更新破壞了另一支團隊的檔案伺服器連線。我們自己沒有試用共同編輯功能。"
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "能處理論文或長篇報告嗎？"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "ef7443a5c294",
-      "t": "**全書搜尋取代和更新後的目錄清單結果正確。** 在一份預算 PDF 中，有些文字在頁面內移位了。\n\nONLYOFFICE 列出了腳註、方程式、標題面板，以及 Zotero 和 Mendeley 的外掛。一名使用者在設定個別字詞樣式時遇到困難。\n\n若你偏好內建書目，LibreOffice Writer 就包含此功能。有人曾用它寫完一篇博士論文。"
+      "h": "85a8bf1cc585",
+      "t": "**我們能在一整本書中取代文字，並正確更新目錄。** 在一份預算 PDF 中，有些文字在頁面內移動了位置。\n\nONLYOFFICE 列出腳註、方程式、標題面板，以及 Zotero 和 Mendeley 的外掛。有人在調整個別字詞的樣式時遇到困難。\n\n若你想要內建參考文獻，LibreOffice Writer 已包含此功能。有人曾用它寫完一篇論文。"
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -699,6 +699,10 @@
     "rev:onlyoffice:method[9][0]": {
       "h": "910ce01d0df0",
       "t": "我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用、其 AI 寫作面板、文字欄和尋找與取代。2026 年 12 月 24 日，我們在未實際列印的情況下，查看 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 列印視窗中頁面的選擇方式。在 Chrome 中，WordCraft 把第 2 和第 3 頁列印為 PDF。Agent-Native 的簽署版本在 Preview 中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取的頁面。桌面版 Word 沒有 Microsoft 的 Linux 版本，因此「在 Linux 上執行」在 Word 上計為零，不改變其 Features 評級。"
+    },
+    "rev:onlyoffice:story:long-documents.clip.alt": {
+      "h": "c7d53ca47fa8",
+      "t": "在 ONLYOFFICE 中，點擊側邊欄的標題，就能從潮汐報告的目錄跳到接近文末的圖表。"
     }
   }
 }

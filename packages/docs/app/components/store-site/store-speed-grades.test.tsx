@@ -20,7 +20,7 @@ type Job = {
   rounds?: number[];
   /** Seconds. One number stands for three steady rounds. */
   times: Partial<Record<string, number | Rounds>>;
-  actions?: 1 | 4 | 7 | 8 | 20;
+  actions?: 1 | 2 | 4 | 5 | 7 | 8 | 10 | 20 | 24;
 };
 const rounds = (time: number | Rounds) =>
   (typeof time === "number" ? [time, time, time] : time).map((s) => s * 1000);
@@ -54,7 +54,7 @@ function trialOf(jobs: readonly Job[]): Trial {
 const pair = (
   fast: number | Rounds,
   slow: number | Rounds,
-  actions?: 1 | 4 | 7 | 8 | 20,
+  actions?: 1 | 2 | 4 | 5 | 7 | 8 | 10 | 20 | 24,
 ) =>
   ({ times: { Fast: fast, Slow: slow }, ...(actions && { actions }) }) as Job;
 type Tasks = Trial["runs"][number]["tasks"];
@@ -204,7 +204,7 @@ it("allows a tenth of a second for each repeated action", () => {
   ]);
   expect(withoutQuickTasks(three(pair(0.4, 0.8, 8)))).toBeUndefined();
   // Every repeat count gets the same tenth of a second per action.
-  for (const actions of [4, 7, 20] as const) {
+  for (const actions of [4, 5, 7, 8, 10, 20, 24] as const) {
     expect(
       speedScores(names, three(pair(0.8, 4 * (0.8 + actions / 10), actions))),
     ).toEqual([{ score: 100 }, { score: expect.closeTo(25, 10) }]);
@@ -309,6 +309,12 @@ it("fails instead of guessing which round a time is from", () => {
     })),
   };
   expect(() => speedScores(names, mixed)).toThrow("Apps ran different rounds");
+  expect(() =>
+    speedScores(names, {
+      ...mixed,
+      extendedTasks: ["Job 0", "Job 1", "Job 2"],
+    }),
+  ).toThrow("Apps ran different rounds");
 });
 
 it("scores an app from its own session, and shows times without a grade", () => {

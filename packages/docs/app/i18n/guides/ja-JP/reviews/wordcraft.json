@@ -137,8 +137,8 @@
       "t": "WordCraft の機能評価は B から C に下がりました。PDF 書き出しと原稿の比較を、部分的に対応している機能として数えるようになったためです。Mac アプリでは短い文書を PDF に書き出せましたが、ウェブ版ではファイルを取得できませんでした。原稿の比較には WordCraft のデスクトップアプリが必要です。"
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word は自社形式の基準となるため、別途テストしていません。総合評価では満点として扱います。"
+      "h": "240adf17ba04",
+      "t": "Wordは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",
@@ -245,12 +245,12 @@
       "t": "テキストを覆うコメントを示すレビュアーのレポート"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "ページ番号は信用できますか？"
+      "h": "f525fe36b336",
+      "t": "改ページで表の見出しはまとまったままになりますか？"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**同僚からページを指定されたら、表のタイトルで探しましょう。** ページ数が一致していても、表が次のページに移動していることがあります。"
+      "h": "d2727fd42fc3",
+      "t": "**改ページ位置で表の見出しを確認してください。** ある13ページの論文では、Wordは列見出しをひとまとまりに保ちました。WordCraftでは「Percentage」がページの下端に、「(%)」が次のページの上端に分かれました。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,32 +265,28 @@
       "t": "セルを結合し、行を並べ替え、見出しを繰り返せます。ユーザーは **列幅のずれや表スタイル変更の困難**を報告しています。\n\n幅の広い写真は、2列のテキストの上に置くことができます。WordCraft は画像へのテキストの回り込みを挙げていますが、Word のグラフを表示するだけで編集はできません。"
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "WordCraft で旅行の日程をまとめた表。上部に表のツールが開いています。"
+      "h": "2fe90dec664f",
+      "t": "WordCraft の路線案内で書き先の列を広げているところ"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
+      "h": "1dc1f8524447",
+      "t": "表の問題に関する公開中のレポートには、次のものが含まれます "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": "。表に関する問題は未解決の報告として、"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "表のスタイル"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "6201111b83a0",
-      "t": "と"
+      "t": " および "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "0e4b5f08a787",
       "t": "列幅"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "cdb4ee2aea69",
-      "t": "があります。"
+      "t": "。"
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -763,6 +759,14 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Linux app store reviews, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "WordCraft ウェブエディターの Review タブで、架空のスタジオ賃貸契約の変更履歴付き編集を受け付け、料金が月 $850 と表示され、別の校閲者のマークとコメントが残り、その後元の変更履歴に戻すために元に戻します"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "架空の Winter Light Archive Report を表示する WordCraft ウェブ 0.21.0 で、References と Table of Contents がドキュメント冒頭の見出しから Automatic Table 1 目次を構築し、元に戻すと消えて元の表示に戻ります"
     }
   }
 }

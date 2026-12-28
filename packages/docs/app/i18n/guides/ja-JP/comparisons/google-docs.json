@@ -1044,21 +1044,13 @@
       "h": "f83d298e6751",
       "t": "評価対象外"
     },
-    "gr:alternatives/google-docs:Google Docs:Performance.s": {
-      "h": "36f321eeb748",
-      "t": "これらのアプリを公平に比較できる時間計測の方法が見つかりませんでした。Google DocsはGoogleのサーバーを使うため、計測時間にはインターネット接続の影響も含まれます。"
-    },
-    "gr:alternatives/google-docs:Google Docs:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだテストできていません"
-    },
     "cmp:google-docs:speed[LibreOffice Writer]": {
       "h": "47d9630aac39",
       "t": "LibreOffice Writer の速度評価は Microsoft Word とのテストで得たものです。Google Docs はそのテストには含まれていません。"
     },
     "cmp:google-docs:speed[WordCraft]": {
-      "h": "7961b418f9b0",
-      "t": "WordCraft の速度評価は Microsoft Word とのテストで得たものです。Google Docs はそのテストには含まれていません。"
+      "h": "dd6baf3570e0",
+      "t": "この速度の評価は、LibreOffice Writer や ONLYOFFICE と並べて行った Microsoft Word とのテストによるものです。Google Docs との別テストでは、WordCraft は A を獲得しました。"
     },
     "cmp:google-docs:speed[ONLYOFFICE Document Editor]": {
       "h": "44e6e0bb622e",
@@ -1067,6 +1059,30 @@
     "cmp:google-docs:speed[GenOffice Docs]": {
       "h": "4ce2a595e7ee",
       "t": "Google Docs はこのテストには含まれていませんでした。Mac では、2,400ページの文書を開く、編集する、保存する、テキストを置き換える作業について、GenOffice Docs と LibreOffice Writer を比較しました。"
+    },
+    "cmp:google-docs:trial.scope": {
+      "h": "f4cdfabb3f76",
+      "t": "置き換えとダウンロードは3ラウンド、元に戻す操作は5ラウンド - Mac - 2026年12月27日"
+    },
+    "cmp:google-docs:trial.metric": {
+      "h": "c6f9151fb55a",
+      "t": "116,000語の Word ファイルの編集とダウンロード"
+    },
+    "cmp:google-docs:trial.summary": {
+      "h": "5964590384e1",
+      "t": "**単語を3,599回置き換えるのに、WordCraftは0.5秒、Google Docsは15秒かかりました。** 元に戻す操作は WordCraft が0.36秒、Google Docs が21秒でした。Word ファイルのダウンロードは0.69秒と1.13秒で、もっと接近していました。 貼り付けの時間も計る予定でしたが、Web版の WordCraft 0.21.0 では、Command-V で貼り付けても2回の試行とも画面のページは空白のままでした。"
+    },
+    "cmp:google-docs:trial.method": {
+      "h": "bafe624143de",
+      "t": "2026年12月27日 - 両アプリで同じ Word ファイルを使いました。短い段落が3,600個、約116,000語で、写真はありません。Google Docs は Google 独自の形式に変換せず、Word ファイルとして開きました。Google の形式のドキュメントはテストしていません。どちらのアプリも、M4 チップ、16 GB のメモリ、macOS 27.2 を搭載した1台の Mac 上の Google Chrome 159.0.8154.113 で実行しました。Google Docs はオンラインで動作しました。WordCraft web 0.21.0 はその Mac 上のコピーから実行しました。\n\n「glacier」を「icefield」に置き換え、［すべて置換］をクリックしてからドキュメントの最後の変更までの時間を計測しました。元に戻す操作はキーボードショートカットから計測しました。その後、各実行後に書き出したファイルの単語数を数えました。\n\nダウンロードの作業は同じではありませんでした。Google は元の Word ファイルをそのまま返しました。WordCraft は、元に戻した編集の後に新しいファイルを作成しなければならず、その時間も含まれています。WordCraft の保存はクリックではなくコマンドで開始しました。WordCraft のダウンロードはまず、計測しない保存の後に計っており、0.09秒以下でしたが、それらの時間は使っていません。Google の最後のダウンロードから約20分後に再計測しました。\n\n各作業では中央値の時間を使いました。Google Docs が先だったのはラウンド1、3、4で、WordCraft が先だったのはラウンド2と5です。Google の最初の3回の元に戻す時間が20.7秒から29.9秒の範囲だったため、元に戻す操作にはラウンドを2つ追加しました。5回すべてでは14.4秒から29.9秒の範囲でした。Google の時間にはサーバーと接続が含まれており、接続はテスト前に約750 Mbps と計測されました。\n\n末尾への移動とすべてのテキストの拡大は、どちらのアプリも1秒未満で終えたため除外しました。2倍の長さのファイルも試しましたが、Google Docs は開けませんでした。"
+    },
+    "cmp:google-docs:trial.gn[Google Docs]": {
+      "h": "5dcdc3083a38",
+      "t": "Chrome で、単語を3,599回置き換える作業、元に戻す操作、Word ファイルのダウンロードについて Google Docs と WordCraft を計測しました。Google Docs はオンラインで動作し、WordCraft は Mac 上で実行しました。ここでの他の評価は Word テストによるものなので、このテストとは直接比較できません。"
+    },
+    "cmp:google-docs:trial.gn[WordCraft]": {
+      "h": "5bdae82e0883",
+      "t": "WordCraft は Google Docs とのこのテストで A を獲得しました。表に示しているのは Microsoft Word とのテストでの評価です。"
     }
   }
 }

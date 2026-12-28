@@ -1,3 +1,4 @@
+import { mailKeyboardTriage } from "../clips";
 import { mailPerformance } from "../gmail-mail";
 import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -68,7 +69,12 @@ export const mail: AppGuide = {
         {
           app: "Gmail account",
           cells: [
-            { status: "unknown", text: "Listed, not tested" },
+            {
+              status: "verified",
+              text: "Signs in with Google",
+              source:
+                "https://github.com/BuilderIO/agent-native/tree/main/templates/mail",
+            },
             "Our listing says you can use the Gmail account you already have. **You can keep using Gmail beside it**.",
           ],
         },
@@ -97,7 +103,7 @@ export const mail: AppGuide = {
   takeaway:
     "**Try Agent-Native Mail if you juggle several Gmail accounts on a computer** and want one search across all of them, keyboard triage and custom inbox splits without leaving your Gmail address.\n\n**Stay with Gmail if you rely on offline access in Chrome or one app across phone and desktop.** If you only want less clutter in a single inbox, switch off Gmail’s Promotions and Social tabs first.",
   feedback:
-    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nDescriptions of Agent-Native Mail come from its Apps & Mods listing, its open-source template code and our published screenshots, all using synthetic mail. We tested one Gmail account. We haven’t tried searching across accounts or using the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
+    "Builder.io makes Agent-Native Mail and runs this site. We grade our own apps by the same rules as the others.\n\nDescriptions of Agent-Native Mail come from its Apps & Mods listing, its open-source template code and our published screenshots, all using synthetic mail. Our search results cover a single Gmail account. Cross-account search remains unverified, as do the pictured mods (Priority Inbox, Docked Compose, Unanswered questions and Split Reading Pane). Gmail’s feature descriptions come from Google’s help pages.",
   original: "gmail",
   notes: {
     accounts:
@@ -132,14 +138,14 @@ export const mail: AppGuide = {
       kind: "images",
       id: "multi-account-search",
       heading: "Can I search several Gmail accounts at once?",
-      body: "**Yes. Multi-account search is the main workflow Gmail’s web app doesn’t give you.** Connect more than one Gmail account and one inbox shows their conversations together instead of making you switch tabs.\n\nA single search covers every connected account with the search terms you know from Gmail, such as from: and is:unread. The Mail project documents this, and we tested search with only one account.",
+      body: "**Mail’s documentation says one search covers every connected Gmail account.** You can narrow the results with Gmail filters like from: and is:unread.\n\nA subject search found the right conversation in the one mailbox we connected. We haven’t tested a search across two accounts.",
       images: [],
     },
     {
       kind: "images",
       id: "keyboard-triage",
-      heading: "How does reading, replying and clearing threads work?",
-      body: "**You can read, reply, snooze and archive without reaching for the mouse.** Your reply sits right below the message history, E marks a thread done and H sets a reminder.\n\nThe checklist flagging a missed question in this made-up thread comes from the optional Unanswered questions mod. We haven’t tested it on real mail.",
+      heading: "Can I clear my inbox without using the mouse?",
+      body: "**Press E to mark a thread done or H to set a reminder.** You can read, reply, snooze and archive from the keyboard, with your draft right below the conversation.\n\nThe checklist beside the draft comes from the optional Unanswered questions mod. It flags one missed question in this sample thread.",
       images: [
         {
           label: "Agent-Native Mail with the Unanswered questions mod",
@@ -149,20 +155,20 @@ export const mail: AppGuide = {
           height: 900,
         },
       ],
+      clip: mailKeyboardTriage,
     },
     {
       kind: "images",
       id: "splits-and-rules",
-      heading:
-        "Can I split my inbox, automate sorting or read beside the list?",
-      body: "**You can build your own inbox tabs and describe sorting rules in plain words.** Add Split creates a tab for a topic or person, and rules can label, archive, star or trash incoming mail.\n\nGmail already has a reading pane in its Inbox settings. Agent-Native Mail adds one through the optional Split Reading Pane mod shown here, which we haven’t tried.",
+      heading: "How can I sort incoming mail into tabs?",
+      body: "**Choose Add Split to give a person or topic its own inbox tab.** You can also describe a rule in plain words to label, archive, star or trash incoming messages.\n\nReading a message beside your inbox is a separate feature. The optional Split Reading Pane mod adds it to Mail. Gmail includes a reading pane in its Inbox settings.",
       images: [
         {
-          label: "Agent-Native Mail with the Split Reading Pane mod",
-          src: "/store-preview/mods/mail-split-pane.webp?v=2b8bf469e3",
-          alt: "Agent-Native Mail with a synthetic conversation list and Add Split button on the left and an open thread on the right, using the optional Split Reading Pane mod",
-          width: 1248,
-          height: 780,
+          label: "Agent-Native Mail",
+          src: "/store-preview/guides/mail/new-split.webp",
+          alt: "The New Split Inbox form in Agent-Native Mail, with Studio reviews as the tab name and “Studio review” as the subject filter",
+          width: 1022,
+          height: 1126,
         },
       ],
     },
@@ -210,7 +216,7 @@ export const mail: AppGuide = {
       "We confirmed Gmail updates on the web in five months. Google’s announcements don’t tell us when every rollout finished.",
     ],
     [
-      "We used its listing in Apps & Mods, the open-source template code and our published screenshots of synthetic mail. We tested one Gmail account. We haven’t tried searching across accounts or using the pictured mods.",
+      "We used its listing in Apps & Mods, the open-source template code and our published screenshots of synthetic mail. Our search results cover a single Gmail account. Cross-account search remains unverified, as do the pictured mods.",
     ],
     [
       "Both apps open the same mailbox. We haven’t tested how well rules, signatures and settings come across, so there’s no Compatibility grade.",

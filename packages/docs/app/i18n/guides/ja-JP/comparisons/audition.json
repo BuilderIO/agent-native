@@ -242,7 +242,7 @@
     },
     "alt:audition:app:soundcraft.slides[4].clip.alt": {
       "h": "bca578b26882",
-      "t": "SoundCraftで、作成した6秒間のトーン録音全体が見えるように拡大しています。"
+      "t": "SoundCraft で作成した、6秒間の架空の音の録音全体を拡大して表示しています。"
     },
     "alt:audition:app:soundcraft.rev.intro": {
       "h": "c686b025292e",
@@ -361,8 +361,8 @@
       "t": "20件中20件がAuditionで再び開けました"
     },
     "alt:audition:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未検証"
+      "h": "1229dbd0e5c8",
+      "t": "セッションの読み込みは記載なし"
     },
     "alt:audition:compat.table.row[0].c[2]": {
       "h": "00cb26d6d465",
@@ -373,8 +373,8 @@
       "t": "20件中20件がAuditionで再び開けました"
     },
     "alt:audition:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未検証"
+      "h": "1229dbd0e5c8",
+      "t": "セッションの読み込みは記載なし"
     },
     "alt:audition:compat.table.row[1].c[2]": {
       "h": "a67a58621dab",

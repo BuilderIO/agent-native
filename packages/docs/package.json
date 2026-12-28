@@ -27,6 +27,8 @@
   "dependencies": {
     "@agent-native/core": "workspace:*",
     "@agent-native/toolkit": "workspace:*",
+    "@codemirror/state": "6.7.6",
+    "@codemirror/view": "6.43.13",
     "@electric-sql/pglite": "^0.5.8",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",

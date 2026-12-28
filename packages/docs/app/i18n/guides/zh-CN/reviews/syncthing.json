@@ -89,12 +89,12 @@
       "t": "**处理冲突编辑需要花时间。**如果两台设备在同步前修改了同一条笔记，你可能会得到两个副本，需要手动整理。"
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上运行的 Syncthing 2.2.0 中，出现了一个名为 Harbor notes 的示例文件夹。打开文件夹查看详情后，再将它从 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 文件夹卡片展开显示详情，然后又收起。"
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上运行的 Syncthing 2.2.0 中，出现了一个名为 Harbor notes 的示例文件夹。打开文件夹查看详情后，再将它从 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 文件夹卡片展开显示详情，然后又收起。"
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",
@@ -241,8 +241,8 @@
       "t": "笔记本电脑休眠时还能同步吗？"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "d96663e0f3c7",
-      "t": "**两台电脑需要同时联网。**如果您在桌面电脑上编辑照片时，笔记本电脑处于睡眠状态，请让桌面电脑保持开机，直到笔记本电脑能收到照片。"
+      "h": "a9cfccb01743",
+      "t": "**直接传输时，两台电脑需要同时在线。**如果您在台式机上编辑了一张照片，而笔记本电脑处于睡眠状态，请让台式机保持开机，直到笔记本电脑能取到这张照片。"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -317,16 +317,16 @@
       "t": "可以阻止某个副本把更改传回去吗？"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "f884dd0e376e",
-      "t": "**可以。只接收文件夹不会让您的本地编辑内容传播出去，同时仍会接收其他电脑上的更新。**在一份副本中添加草稿后，11 秒后另一份副本中仍然没有。"
+      "h": "3fcd7c02434e",
+      "t": "只接收文件夹会接受您其他电脑的更新，但您的编辑会保留在本机。我们在同一台 Mac 上运行的两个副本中，给其中一个添加了一份草稿。11 秒后，另一个副本仍然没有这份草稿。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
       "t": "“Earth from Above”处于只接收模式，包含一项本地添加内容，另一台设备列为 Studio Mac"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
-      "h": "d2ed59cade3a",
-      "t": "您仍然可以向该副本添加文件。Syncthing 会将其标记为本地添加，而不会发送到其他设备。"
+      "h": "05aa4d718b6f",
+      "t": "Syncthing 将这份草稿标记为本地新增内容。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
       "h": "86695a0ef4fb",
@@ -579,6 +579,18 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky，2026"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
+      "h": "4bee27557942",
+      "t": "Syncthing 主页列出一个虚构的 Studio drafts 文件夹，打开 Edit 和 File Versioning 标签页并选择 Simple File Versioning 后，会显示其 Keep Versions 选项，然后关闭恢复主页"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
+      "h": "115e5197ac66",
+      "t": "Workshop Notes 文件夹中的 Syncthing 最近更改同时列出了 Desk Mac 的 meeting-notes.md 和冲突副本 meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md（来自 Studio Laptop）"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
+      "h": "d053d72a81a0",
+      "t": "最近的更改"
     }
   }
 }

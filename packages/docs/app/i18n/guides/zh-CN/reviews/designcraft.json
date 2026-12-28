@@ -105,8 +105,8 @@
       "t": "这里能用的是网页版 DesignCraft 0.22.0。我们用单独的0.23.0命令行工具检查了 .indd 导入和 PDF/X。四个 .indd 文件都在那里打开了，但每个都丢了文字：一份传单没有原字体时有24处文字放不下，即便有了原字体和图片，一本28页的小册子仍有三个框架截断了文字。"
     },
     "rev:designcraft:method[1][0]": {
-      "h": "9a54990ef9e8",
-      "t": "InDesign 是自有格式的参照标准，因此我们没有单独测试。在总体评分中，它获得满分。"
+      "h": "efc4a616a151",
+      "t": "InDesign 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
@@ -157,12 +157,12 @@
       "t": "选择图片文件夹后，丢失的图片恢复了，但 DesignCraft 将它们嵌入了文件。EPS 图片仍然缺失。"
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "DesignCraft 处理长篇文章的效果如何？"
+      "h": "3a30a1b7efc0",
+      "t": "移动图片时，文字会跟着环绕吗？"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**文章排好版后，您仍然可以移动图片。**观察文字栏如何在画作一侧变窄，并填满图片移开后留下的空间。"
+      "h": "4ef76f12a95b",
+      "t": "**移动这幅画时，各栏会重新排版。**画作移入的一侧行会变短，移出的一侧则会填满空出的空间。"
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "我可以重复使用旧的 InDesign 版面吗？"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**导入的 .indd 文件丢失了文字。** DesignCraft 单独的导入工具打开了我们试过的全部 4 个文件，而每个文件都丢了文字。"
+      "h": "deb83454920a",
+      "t": "DesignCraft 单独的导入工具打开了我们试的全部四个 .indd 文件。**每个文件都丢了文字。**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft 还会在无警告的情况下丢弃尾注，而且无法保存回 .indd。"
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "重新设置版面样式有多容易？"
+      "h": "aba0aba645bb",
+      "t": "我能一次改掉简报里的所有标题吗？"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",
@@ -445,12 +445,12 @@
       "t": "对比免费的 InDesign 替代品"
     },
     "orig:indesign:win.alt": {
-      "h": "65fb5a69c25a",
-      "t": "在 InDesign 中制作的 Open-o-Meter 工作表，包含十个红色问题以及从完全封闭到完全开放的刻度"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027，左侧页面是圣保罗大教堂的照片，右侧选中了两栏正文上方的标题框"
     },
     "orig:indesign:slides[0].alt": {
-      "h": "65fb5a69c25a",
-      "t": "在 InDesign 中制作的 Open-o-Meter 工作表，包含十个红色问题以及从完全封闭到完全开放的刻度"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027，左侧页面是圣保罗大教堂的照片，右侧选中了两栏正文上方的标题框"
     },
     "orig:indesign:perf.summary": {
       "h": "4d4e7318c253",
@@ -503,6 +503,14 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "如果您使用此页面提供的应用，请同时索要 IDML 副本。这是我们在这里验证过的格式。"
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft 网页应用导出对话框中，Commercial Printing 预设的 PDF/X Standard 最初设置为 None，选择 PDF/X-4 后 Preset 标签变为 Custom，然后取消关闭对话框且不导出"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft 网页版打开 Window、Utilities 和 Data Merge 后显示 No data source，点击 Select Data Source 不会打开文件选择器，而是显示消息 Pass csv, rows, or bytes from the control channel，然后关闭面板恢复邀请函布局"
     }
   }
 }

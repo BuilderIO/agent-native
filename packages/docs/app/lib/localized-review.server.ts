@@ -10,12 +10,17 @@ import {
   comparisonBundleInput,
   missingPairedNotes,
 } from "./comparison-bundle.server";
+import {
+  localizeFeatureGrid,
+  localizedFeatureRows,
+} from "./feature-rows.server";
 import { walkGuideData } from "./guides-i18n-walk";
 import { loadGuideI18n, resolveUnit } from "./guides-i18n.server";
 import { localizedReviewCopy } from "./localized-review-copy.server";
 import { socialCard } from "./social-card.server";
 import { localizedSpeed } from "./store-report.server";
 import { reviewReport } from "./store-review.server";
+import { localizedTaskLabels } from "./task-labels.server";
 export async function loadLocalizedReview(
   localeSegment: string | undefined,
   reviewId: string | undefined,
@@ -31,6 +36,7 @@ export async function loadLocalizedReview(
       ...reviewReport(review),
       original: reviewOriginal(review),
       questions: undefined as ReturnType<typeof questionsFor>,
+      taskLabels: undefined as Record<string, string> | undefined,
       locale,
       card: socialCard(review.path),
     };
@@ -39,6 +45,7 @@ export async function loadLocalizedReview(
   if (!applied) return null;
   const base = reviewReport(review);
   const slug = review.original;
+  const labels = localizedFeatureRows(locale, slug, base.grid);
   const bundle = loadGuideI18n(locale, "comparison", slug);
   const { trial, additionalTrials, speedNotes } = comparisonBundleInput(slug);
   const local = walkGuideData(
@@ -62,7 +69,7 @@ export async function loadLocalizedReview(
         : undefined;
     return localizedSpeed(row, paired, note);
   }
-  function translateTrial(item: Trial) {
+  function translateTrial(item: Trial): Trial {
     const matches = (source: Trial) =>
       source.source === item.source &&
       source.summary === item.summary &&
@@ -75,21 +82,32 @@ export async function loadLocalizedReview(
           ? local.trial
           : undefined;
     if (!translated) return item;
-    return {
+    const localized = {
       ...item,
-      gradeNotes: translated.gradeNotes,
-      detailNotes: translated.detailNotes,
       method: translated.method,
       summary: translated.summary,
     };
+    if (translated.gradeNotes) localized.gradeNotes = translated.gradeNotes;
+    else delete localized.gradeNotes;
+    if (translated.detailNotes) localized.detailNotes = translated.detailNotes;
+    else delete localized.detailNotes;
+    return localized;
   }
   const score = visible(base.score);
   const originalScores = visible(base.originalScores);
   const reason = applied.gr?.[review.name]?.Performance?.sentence;
   const originalOnly =
     score.performance === null && originalScores.performance !== null;
+  const original = applied.orig ?? reviewOriginal(review);
+  const guidePath = "/apps/alternatives/" + slug + "/";
+  const related = base.related.map((item) =>
+    item.path === guidePath && original.guideLink
+      ? { ...item, name: original.guideLink }
+      : item,
+  );
   return {
     ...base,
+    related,
     score,
     originalScores,
     originalSpeedHref:
@@ -109,10 +127,16 @@ export async function loadLocalizedReview(
         : [],
     trials: base.trials.map(translateTrial),
     panelTrials: base.panelTrials.map(translateTrial),
+    ...labels,
+    grid: localizeFeatureGrid(locale, slug, base.grid, labels),
+    taskLabels: localizedTaskLabels(locale, [
+      ...base.trials,
+      ...base.panelTrials,
+    ]),
     review: applied.rev,
-    original: applied.orig ?? reviewOriginal(review),
-    highlights: applied.hl ?? base.highlights,
-    questions: applied.rev.questions,
+    original,
+    highlights: applied.hl ?? [],
+    ...(applied.rev.questions && { questions: applied.rev.questions }),
     locale,
     card: socialCard(review.path),
   };

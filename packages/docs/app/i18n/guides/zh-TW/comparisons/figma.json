@@ -169,8 +169,8 @@
       "t": "**個人專案可以留在自己的電腦上。**若要共用元件，FigCraft 需要連到伺服器，但透過 Get 安裝的版本無法連上該伺服器。"
     },
     "alt:figma:app:figcraft.rev.good[0]": {
-      "h": "a2419833c167",
-      "t": "**將設計和 CSS 交給開發人員。**我們把畫面連結成原型，也能在 FigCraft 中查看按鈕的尺寸、顏色和 CSS。"
+      "h": "97a6b3151c4a",
+      "t": "**開發者可以在 FigCraft 中檢視按鈕的大小、顏色和 CSS。** 你也可以將畫面連結成可點擊的原型。"
     },
     "alt:figma:app:figcraft.rev.good[1]": {
       "h": "4632bc28ced9",
@@ -181,8 +181,8 @@
       "t": "**試試新版面，不會弄丟舊版。**您可以在同一個檔案中為先前的版本命名並保留。"
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "f0e677813d52",
-      "t": "**在不同畫面重複使用同一個按鈕。**我們更改主要按鈕的顏色後，四個已連結的副本也都跟著變更。"
+      "h": "327d7fa3558d",
+      "t": "**在一個地方變更按鈕顏色。** 四個連結的副本都更新成了新顏色。"
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "480668e975b8",
@@ -261,12 +261,12 @@
       "t": "OpenPencil 中選取了專輯封面，旁邊是 Lumen 音樂播放器的資料庫和設定畫面"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章填色在色彩選擇器中被拖曳為皇家藍 #4AB7FF，然後復原回珊瑚色。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章被拖向右側，然後回到原來的位置。"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -477,8 +477,8 @@
       "t": "不存 Figma 檔案"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "畫面連結，未測試"
+      "h": "fced4aeeb424",
+      "t": "畫面連結無法運作"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",
@@ -541,8 +541,8 @@
       "t": "2026 年 12 月 26 日，我們在 Chrome 159 中本機執行 FigCraft 0.20.0 與 Agent-Native Design（a1d352b14d74），並以 Mac 應用程式執行 OpenPencil 0.18.0。三者都在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上離線執行。我們另外加上 Design 用於 PNG 匯出的瀏覽器元件。時間不包含載入網頁應用程式。\n\n這是一份有 9,704 個圖層與 36 張圖片的設計。小型檔案感覺可能接近得多。我們採用每項工作的三個時間中間值，每項給予零點一秒寬限。Figma 不在此測試中。\n\n開啟從交出檔案計時，直到全部 70 個可見物件可見。我們計入等待 Design 的「適合畫面」、在 FigCraft 中關閉匯入報告，以及在 OpenPencil 中隱藏面板。FigCraft 圖片在開啟期間相隔最高 0.84 秒出現。以最早可能完成時間計算，三者評級不變。\n\n複製方面，我們先移除了五個隱藏物件，並解鎖其餘物件。我們從 Cmd+D 計時，直到副本繪出且可用，再檢查儲存檔案。Design 移動了檢視，將部分副本留在畫面外。我們以 2% 縮放重新開啟看板時，部分物件看起來空白，直到我們選取全部 140 個。在兩次較早的本機測試中，Design 版本 7b3da0bac267 只儲存了 70 個副本中的 58 與 57 個。新版本每次都儲存全部 70 個。Design 繪製完成時就已儲存全部 70 個副本；事後手動儲存，在 FigCraft 花另 7.5 秒，在 OpenPencil 花 14.2 秒，包括我們在儲存視窗中的選擇。\n\n匯出方面，我們計入等待匯出視窗與等待完成 PNG 的時間。OpenPencil 回報五款字型缺失或被替代。FigCraft 近似了部分線條樣式與濾鏡，且沒有繪出匯出圖框外兩個小光暈。"
     },
     "orig:figma:perf.limits": {
-      "h": "15537813d92d",
-      "t": "我們在同一台 Mac 上測試了一份設計。FigCraft 和 Agent-Native Design 在 Chrome 中本機執行，OpenPencil 則以 Mac 應用程式執行。Figma 的個別測試僅涵蓋檢視。"
+      "h": "092a25b74163",
+      "t": "結果涵蓋 Mac 上的一個設計。FigCraft 和 Agent-Native Design 在 Chrome 中本機運行，OpenPencil 則以 Mac 應用程式運行。Figma 的評級僅涵蓋檢視。"
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -557,8 +557,8 @@
       "t": "**若你獨自設計，可試用 FigCraft 來建立離線原型。** 若只需快速修改本機的 Figma 檔案，可使用 OpenPencil，但要知道複雜設計可能會移位。\n\n**若你想從描述開始建立互動式網頁，且不需要把 Figma 檔案寄回，可選擇 Agent-Native Design。**\n\n**若你的團隊共同編輯、共用元件庫、依賴外掛，或每天交換可編輯檔案，請繼續使用 Figma。**"
     },
     "cmp:figma:method": {
-      "h": "ea6a3ab34ddf",
-      "t": "FigCraft 的「功能」分數會為其桌面助理，以及連結你自己的 AI 帳戶，各給一半分數。\n\n我們使用各廠商的文件來確認格式限制。功能資訊來自各專案的文件，並在有說明之處，來自實際試用應用程式的結果。在 FigCraft 0.20.0 網頁版中，我們檢查了 Share、library、Publish 與 Agent 控制項。其他 FigCraft 功能來自其文件。我們根據 OpenPencil 的文件與 Agent-Native 版本的設定，為其功能評分。Get 安裝的是 FigCraft 網頁版。凡是只有其桌面應用程式能做到的功能，我們都計為部分支援。就 Agent-Native Design 而言，我們閱讀了其文件與程式碼，包括可重用元件的測試。我們尚未試用其設計工具。「功能」分數為應用程式涵蓋清單項目的比例，部分支援計為一半。\n\n我們在每個編輯器中都試用了相同的 21 份 Figma 設計。我們的檔案檢查使用桌面版的 OpenPencil 0.18.0，以及瀏覽器中的 FigCraft 0.20.0。\n\nGet 安裝的是 OpenPencil 網頁應用程式。我們取回的 20 份副本來自其 Mac 應用程式。其中一份設計在 Linux 桌面應用程式中逾時，我們將該次重試排除在計數之外。FigCraft 回傳了 19 份副本，並在匯入兩份設計時當機。Figma 無需修復便成功開啟了全部 39 份回傳副本。在每一份副本中，我們更改的標題都與輸入內容完全一致，位置正確，且仍可編輯。\n\n除了該次編輯之外，在 Figma 中檢查的畫面中，有 20 份 OpenPencil 副本中的 19 份與原稿相符，FigCraft 的 19 份副本中則有 5 份相符。我們只能在 20 份 OpenPencil 副本中的 11 份，以及 19 份 FigCraft 副本中的 6 份中，判斷設計在另一個編輯器中初次開啟時的樣貌。我們在每一份初次畫面中都看到了差異。在一份設計中，OpenPencil 將兩張圖片畫成灰色方塊，並遺漏了 Figma 標誌。只要一份設計在任一步驟失敗，我們就將其只計算一次。由此我們得到 FigCraft 的 18 項明確結果，以及 OpenPencil 的 12 項，包括兩次當機與一次逾時。我們排除了在 Figma 中看起來正確的 FigCraft 三份副本與 OpenPencil 九份副本，因為我們無法核對它們的初次畫面。這可能會讓評級看起來更差。Agent-Native Design 在 Linux 上成功開啟了全部 21 份設計，標題文字完整無缺，因此其獨立評級只涵蓋開啟檔案的部分。我們未檢查它們的樣貌，也未將副本傳回 Figma。Figma 是其自身格式的參考，因此我們未對其進行獨立測試。它在「整體」項目中計為滿分。\n\n我們在 Safari 中，於 Figma 字型輔助程式運行時，檢查了原稿與回傳副本。我們使用 Safari，是因為在我們的環境中無法完成桌面版登入。就兩份設計而言，用於編輯它們的 Mac 與用於檢查它們的 Mac 具有不同版本的 Avenir 與 Avenir Next。\n\n開發是指首次發布以來具有公開發布紀錄的完整曆月比例，最多計算過去 12 個月。若一款應用程式不足六個完整月份，還必須在首次發布後至少有兩次公開更新，且兩次相隔至少兩週。FigCraft 首次發布於 2026年10月，因此其評級涵蓋一個完整月份。\n\n每款應用程式的使用者回饋來源都列在其報告旁。評級為正面報告的比例，混合評價的報告計為一半，應用程式需要 3 份報告才能獲得評級。我們未發現 Agent-Native Design 的任何公開評論。在 GitHub 上回報的問題永遠不計入評級。"
+      "h": "6ab268f99679",
+      "t": "FigCraft 的「功能」分數會為其桌面助理，以及連結你自己的 AI 帳戶，各給一半分數。\n\n我們使用各廠商的文件來確認格式限制。功能資訊來自各專案的文件，並在有說明之處，來自實際試用應用程式的結果。在 FigCraft 0.20.0 網頁版中，我們檢查了 Share、library、Publish 與 Agent 控制項。其他 FigCraft 功能來自其文件。我們根據 OpenPencil 的文件與 Agent-Native 版本的設定，為其功能評分。Get 安裝的是 FigCraft 網頁版。凡是只有其桌面應用程式能做到的功能，我們都計為部分支援。就 Agent-Native Design 而言，我們閱讀了其文件與程式碼，包括可重用元件的測試。我們尚未試用其設計工具。「功能」分數為應用程式涵蓋清單項目的比例，部分支援計為一半。\n\n我們在每個編輯器中都試用了相同的 21 份 Figma 設計。我們的檔案檢查使用桌面版的 OpenPencil 0.18.0，以及瀏覽器中的 FigCraft 0.20.0。\n\nGet 安裝的是 OpenPencil 網頁應用程式。我們取回的 20 份副本來自其 Mac 應用程式。其中一份設計在 Linux 桌面應用程式中逾時，我們將該次重試排除在計數之外。FigCraft 回傳了 19 份副本，並在匯入兩份設計時當機。Figma 無需修復便成功開啟了全部 39 份回傳副本。在每一份副本中，我們更改的標題都與輸入內容完全一致，位置正確，且仍可編輯。\n\n除了該次編輯之外，在 Figma 中檢查的畫面中，有 20 份 OpenPencil 副本中的 19 份與原稿相符，FigCraft 的 19 份副本中則有 5 份相符。我們只能在 20 份 OpenPencil 副本中的 11 份，以及 19 份 FigCraft 副本中的 6 份中，判斷設計在另一個編輯器中初次開啟時的樣貌。我們在每一份初次畫面中都看到了差異。在一份設計中，OpenPencil 將兩張圖片畫成灰色方塊，並遺漏了 Figma 標誌。只要一份設計在任一步驟失敗，我們就將其只計算一次。由此我們得到 FigCraft 的 18 項明確結果，以及 OpenPencil 的 12 項，包括兩次當機與一次逾時。我們排除了在 Figma 中看起來正確的 FigCraft 三份副本與 OpenPencil 九份副本，因為我們無法核對它們的初次畫面。這可能會讓評級看起來更差。Agent-Native Design 在 Linux 上成功開啟了全部 21 份設計，標題文字完整無缺，因此其獨立評級只涵蓋開啟檔案的部分。我們未檢查它們的樣貌，也未將副本傳回 Figma。Figma 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n我們在 Safari 中，於 Figma 字型輔助程式運行時，檢查了原稿與回傳副本。我們使用 Safari，是因為在我們的環境中無法完成桌面版登入。就兩份設計而言，用於編輯它們的 Mac 與用於檢查它們的 Mac 具有不同版本的 Avenir 與 Avenir Next。\n\n開發是指首次發布以來具有公開發布紀錄的完整曆月比例，最多計算過去 12 個月。若一款應用程式不足六個完整月份，還必須在首次發布後至少有兩次公開更新，且兩次相隔至少兩週。FigCraft 首次發布於 2026年10月，因此其評級涵蓋一個完整月份。\n\n每款應用程式的使用者回饋來源都列在其報告旁。評級為正面報告的比例，混合評價的報告計為一半，應用程式需要 3 份報告才能獲得評級。我們未發現 Agent-Native Design 的任何公開評論。在 GitHub 上回報的問題永遠不計入評級。"
     },
     "cmp:figma:row:open-figma.note": {
       "h": "76623a4e97cd",
@@ -741,8 +741,8 @@
       "t": "客戶能點過我的原型嗎？"
     },
     "cmp:figma:qa[3][1]": {
-      "h": "c5804088c7b8",
-      "t": "**在 Figma 中可以，在 FigCraft 中部分可以。**Figma 會提供可更新的連結。FigCraft 可以匯出一個可離線開啟的檔案，但畫面會立即切換，而且不包含捲動和覆蓋層。Agent-Native Design 支援簡報期間在畫面之間建立連結，但我們尚未測試。OpenPencil 目前還無法連結畫面。"
+      "h": "d00fb66eb897",
+      "t": "**Figma 提供的連結會即時更新，客戶隨時都能看到最新版本。** FigCraft 匯出的檔案可以離線點選瀏覽，但畫面一有更動，檔案就跟不上，而且少了捲動和覆蓋層。Agent-Native Design 在簡報時支援畫面之間的連結，這方面我們還沒有測試。OpenPencil 目前還不能在畫面之間建立連結。"
     },
     "cmp:figma:qa[3][2]": {
       "h": "cbcb5707fecf",
@@ -793,8 +793,8 @@
       "t": "在虛構的渡輪卡片模型中調整 FigCraft 自動版面配置的間距。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 裡一張自製的週末渡輪卡。選取橘色的登船徽章，點選填滿旁邊的加號，會加上蓋住橘色的灰色填滿。編輯選單裡的復原會把橘色帶回來。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章填色在色彩選擇器中被拖曳為皇家藍 #4AB7FF，然後復原回珊瑚色。"
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一張虛構的 Weekend ferry 卡片。橘色的 Boarding 徽章及其標籤被拖到右邊，越過 Book seats 按鈕，再拖回起始位置。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章被拖向右側，然後回到原來的位置。"
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",
@@ -821,24 +821,28 @@
       "t": "Designers Italia"
     },
     "cmp:figma:add[0].scope": {
-      "h": "df4e1ff1bc75",
-      "t": "僅檢視 · 在同一台 Mac 上進行三輪測試 · 2026 年 12 月 27 日"
+      "h": "8df5ecb2de7d",
+      "t": "僅供檢視 · 在一台 Mac 上進行五輪測試 · 2026 年 12 月 27 日"
     },
     "cmp:figma:add[0].summary": {
-      "h": "108ae2d22962",
-      "t": "FigCraft 開啟同一份 59 頁的設計用了 1.92 秒，Figma 則用了 4.80 秒。Figma 是在未登入的狀態下於其線上 Community 預覽中執行，因此開啟時間包含網路等待時間。FigCraft 則是在測試用的 Mac 本身執行。我們僅量測檢視。"
+      "h": "043721b97b5e",
+      "t": "**FigCraft 在不到 Figma 線上所需時間的一半內開啟了本機設計。** Figma 未登入的 Community 預覽必須等待網路。只有檢視會計入這些評級。\n\n使用 Figma 帳號時，在 Figma 中用鍵盤移動畫格較快。縮放感覺大致相同。FigCraft 開啟已儲存設計較快，這受惠於本機檔案和已開啟的編輯器。"
     },
     "cmp:figma:add[0].method": {
-      "h": "e0b79434f549",
-      "t": "我們在配備 16 GB 記憶體的 M4 Mac 上使用 Chrome 159 進行測試。我們在關閉瀏覽器快取的情況下開啟 USWDS Design Kit Beta。在 FigCraft 0.20.0 中，我們放入本機檔案，並關閉匯入報告。我們在四個相符的頁面之間切換了 20 次，並在同一組色票上放大與縮小了五次。我們計算每次等待畫布更新的時間。各應用程式將頁面調整至適合畫面的方式不同。FigCraft 的頁面切換時間在各輪之間相差 36%。我們全數保留了三輪結果。"
+      "h": "89e3739682de",
+      "t": "我們在一台配備 16 GB 記憶體的 M4 Mac 上使用 Chrome 159。我們在關閉瀏覽器快取的情況下開啟 USWDS Design Kit Beta。在 FigCraft 0.20.0 中，我們放入本機檔案並關閉匯入報告。我們在四個對應頁面之間切換 20 次，並在相同的色票上縮放五次。我們對 20 次頁面切換和 10 次縮放動作計時，直到畫布更新為止。Figma 得到 74.22 分，剛好低於 B 級。每次去掉其中一輪，成績就會落在 72.61 到 74.60 之間，每次都是 C 級。兩款應用程式對頁面的符合方式不同。FigCraft 的頁面切換在各輪之間有 36% 的差異。我們保留全部五輪的結果。\n\n不計等級的已登入編輯測試：在一台配備 M2 Pro 的 Mac mini 上，Figma 用鍵盤移動畫框七次的速度較快（2.71 秒，FigCraft 為 4.96 秒）。縮放七次的表現相當（2.36 秒和 2.43 秒）。FigCraft 開啟已儲存設計只需要 0.66 秒，Figma 為 2.41 秒，部分原因是 FigCraft 的檔案在本機且編輯器已經載入，而 Figma 則是從雲端載入。"
     },
     "cmp:figma:add[0].gn[Figma]": {
-      "h": "c3d079113b73",
-      "t": "我們量測了在測試用 Mac 上的 FigCraft 中，以及在 Figma 未登入的線上預覽中，檢視同一份 59 頁檔案的時間。Figma 的開啟時間包含網路時間。我們未量測在 Figma 中編輯的時間。"
+      "h": "385103affb87",
+      "t": "Figma 的評級涵蓋在其未登入線上預覽中檢視一份 59 頁的設計。開啟包含等待網路的時間。FigCraft 在本機開啟了同一個檔案。已登入編輯不計入評級。"
     },
     "cmp:figma:add[0].gn[FigCraft]": {
-      "h": "9d04688ddc8a",
-      "t": "FigCraft 保留其在個別編輯測試中的評級。"
+      "h": "1256d1b10d2d",
+      "t": "FigCraft 的評分針對檢視與 Figma 相同的檔案，不含編輯。OpenPencil 與 Agent-Native Design 依編輯表現評分。"
+    },
+    "cmp:figma:speed[FigCraft]": {
+      "h": "1256d1b10d2d",
+      "t": "FigCraft 的評分針對檢視與 Figma 相同的檔案，不含編輯。OpenPencil 與 Agent-Native Design 依編輯表現評分。"
     }
   }
 }

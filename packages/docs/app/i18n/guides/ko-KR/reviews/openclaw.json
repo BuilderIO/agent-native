@@ -157,12 +157,12 @@
       "t": "**계정을 다시 연결하고 예약 작업을 다시 설정해야 합니다.** Agent-Native 버전에서는 예약 작업과 채팅 앱이 꺼져 있습니다."
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "OpenClaw가 대신 조사해 줄 수 있나요?"
+      "h": "587f38c777dc",
+      "t": "OpenClaw이 여행 비용을 비교하고 요금을 추적할 수 있나요?"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**정보를 모으는 데는 쓸 수 있지만, 보기 좋게 보여 주는 데는 Manus가 더 낫습니다.** OpenClaw 문서의 한 예시는 두 도시를 방문하는 비용을 비교한 뒤 요금을 추적합니다."
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw은 두 여행을 비교한 뒤에도 요금을 계속 지켜볼 수 있습니다.** 문서에는 Victoria와 Vancouver의 비용 비교에 이어 가격이 떨어졌을 때 알림을 받는 예시가 나옵니다."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "."
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "OpenClaw에 새로운 내용을 가르칠 수 있나요?"
+      "h": "76910e9367d4",
+      "t": "Manus 스킬을 OpenClaw에서 재사용할 수 있나요?"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",
@@ -443,14 +443,6 @@
     "gr:reviews/openclaw:Manus:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
-    },
-    "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "d278293de18f",
-      "t": "Manus는 로그인이 필요해서 로컬 명령어 테스트에 포함할 수 없었습니다."
-    },
-    "gr:reviews/openclaw:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "아직 테스트할 수 없음"
     },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
@@ -681,8 +673,20 @@
       "t": "Agent default, Read only, Ask me, Auto-review, Full access 선택지가 있는 OpenClaw 권한 메뉴"
     },
     "rev:openclaw:perf": {
-      "h": "9183e173fa67",
-      "t": "Hermes Agent는 스킬을 나열하고 도움말을 여는 데 더 빨랐습니다. OpenClaw는 긴 대화의 마지막 메시지로 돌아오는 데 더 빨랐습니다. 저희는 AI 모델에 답을 묻지 않고 로컬 명령어만 측정했습니다."
+      "h": "890dd7b9a819",
+      "t": "Manus는 데스크톱 메시지 상자에서 더 빠르게 텍스트를 입력했습니다. OpenClaw는 화면을 더 빠르게 전환했습니다. 두 어시스턴트 중 어느 쪽이 더 빠르게 답변하는지는 측정하지 않았습니다."
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "가상의 데모 워크스페이스에서 cat이 demo-notes SKILL.md 파일을 표시하고 openclaw skills info demo-notes가 아무것도 실행하지 않고 스킬을 로컬에서 인식하며, clear를 하면 깨끗한 프롬프트로 돌아가는 Linux 터미널"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "격리된 로컬 프로필의 OpenClaw Settings Models 페이지에 OpenAI, Anthropic, Google, Copilot을 포함한 연결되지 않은 호스팅 제공업체 15개가 Ollama와 llmman을 위한 로컬 Pull a Model 섹션 위에 표시되며 연결된 계정이나 전송된 프롬프트는 없습니다"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "모델 설정"
     }
   }
 }

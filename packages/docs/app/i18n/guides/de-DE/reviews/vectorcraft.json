@@ -105,8 +105,8 @@
       "t": "**Illustrator und VectorCraft öffneten eine detaillierte Karte mit ungefähr gleichem Tempo**, wobei SVG-Edit etwa eine Sekunde zurücklag. Bei einem einfachen Logo bemerkst du den Unterschied vielleicht weniger.\n\n**Das Speichern als SVG fühlte sich in allen drei schnell an**, wobei VectorCraft einen kleinen Vorsprung hatte."
     },
     "rev:vectorcraft:method[0][0]": {
-      "h": "4b9fcecc5b6f",
-      "t": "Illustrator ist der Maßstab für das eigene Format. Deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "7f3993414f0b",
+      "t": "Illustrator ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:vectorcraft:method[1][0]": {
       "h": "662ae0ae1f37",
@@ -125,8 +125,8 @@
       "t": "Lassen sich Ihre Illustrator-Dateien in VectorCraft öffnen?"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "27e0beba83f9",
-      "t": "**Ebenen und Live-Effekte können sich verändern, wenn sie als .ai zurückgespeichert werden**, und 8 von 20 exportierten SVGs waren in Illustrator nicht mehr in Ordnung (eines war unklar)."
+      "h": "b5838ee592ab",
+      "t": "**Behalte die ursprüngliche .ai-Datei, wenn du ihre Ebenen und Live-Effekte brauchst.** Das Zurückspeichern nach .ai kann beides verändern."
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "Ihre Datei"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "3c0a4ef2a5d8",
-      "t": "**Pinsel und Effekte können zu einfachen Formen reduziert werden**, und nur 11 von 20 exportierten SVGs kamen in Illustrator intakt zurück."
+      "h": "6b5b9e4172b5",
+      "t": "**Pinselstriche und Effekte können zu einfachen Formen abflachen.** Selbst SVGs können rosa Kästen hinter Text bekommen, wenn du sie erneut in Illustrator öffnest."
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,16 +169,16 @@
       "t": "11 von 20 bestanden"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "978d0d672b61",
-      "t": "**Rosa Kästen hinter Text** und feine Linien über einfarbigen Flächen auf Karten waren die beiden häufigsten Probleme bei den acht Zeichnungen, die scheiterten."
+      "h": "abcb9876eaee",
+      "t": "Acht Zeichnungen schlugen fehl und eine war schwer zu beurteilen. Die häufigsten Probleme waren **rosa Kästen hinter Text** und feine Linien über einfarbigen Bereichen auf Karten."
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "Können Sie ein Logo aus einfachen Formen erstellen?"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**Sie können ein Logo aus einfachen Formen erstellen und die einzelnen Teile trotzdem weiter anpassen.** Die Teile bleiben getrennt, bis Sie sie mit Pathfinder verbinden oder eines aus einem anderen ausschneiden. Das kann SVG-Edit nicht."
+      "h": "a6013bbf5ef6",
+      "t": "**Sie können ein Logo aus einfachen Formen aufbauen und die Teile trotzdem noch anpassen.** Mit der Sonne auf einer eigenen Ebene können Sie sie hinter die Berge verschieben, ohne die Bergkämme zu berühren. Mit Pathfinder können Sie Formen verbinden oder eine Form aus einer anderen herausschneiden, was SVG-Edit nicht kann."
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -189,24 +189,24 @@
       "t": "Senden Sie eine PDF, wenn der Kunde das Logo nur ansehen oder drucken muss. Erwartet er eine bearbeitbare .ai-Datei, erledigen Sie den Auftrag in Illustrator."
     },
     "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "16240e9f2126",
-      "t": "Funktioniert dein Grafiktablett?"
+      "h": "d63cdb6b2e3e",
+      "t": "Wie zuverlässig ist die Stiftdruckempfindlichkeit in VectorCraft?"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "69ec2f3b77bc",
-      "t": "**Für Zeichentabletts gibt es offene Fehlerberichte.** Leute im Bugtracker von VectorCraft berichten von verpassten Klicks und Linien, die den Druck ignorieren, obwohl ein Linux-Nutzer sagt, ein Update habe sein Problem behoben."
+      "h": "03eb9ca5801b",
+      "t": "**Manche Tablet-Nutzer berichten, dass stärkeres Andrücken keinen Unterschied für die Linie macht.** Auch im Bug-Tracker von VectorCraft gibt es Berichte über verpasste Klicks. Ein Linux-Nutzer sagt, ein Update habe sein Problem behoben."
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
       "h": "61b67bb4bca0",
       "t": "Wir haben selbst kein Tablet getestet. Nutzer berichten außerdem vom Neubelegen von Tastenkürzeln zur Ebenenstapelung auf dem Mac und von festhängenden Kontrollpunkten nach einer Hüllkurvenverzerrung."
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
-      "h": "3012de4c1e01",
-      "t": "Ist das Bildnachzeichnen gut genug für die Praxis?"
+      "h": "1ad1cccb0056",
+      "t": "Wie genau entspricht ein nachgezeichnetes Bild dem Original?"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "2bd6de1c8f2e",
-      "t": "**Das Nachzeichnen funktioniert für stilisierte Grafiken besser als für eine getreue Kopie.** Farben können sich verschieben und feine Details können gesprenkelt aussehen, wie bei diesem Schmetterling, wo Orange braun wurde.\n\nMit Expand können Sie einzelne Formen neu einfärben, aber das ist bei einem geschäftigen Foto langsam. VectorCraft empfiehlt, mit einem Bild zu beginnen, das nicht breiter als 1,500 Pixel ist."
+      "h": "bda581d18317",
+      "t": "**Das Orange des Schmetterlings wurde nach dem Nachzeichnen braun.** Auch feine Details können gesprenkelt wirken. Dadurch ist das Nachzeichnen ein besserer Ausgangspunkt für eine stilisierte Illustration als für eine originalgetreue Kopie.\n\nMit Expand können Sie einzelne Formen neu einfärben, das ist bei einem detailreichen Foto aber langsam. VectorCraft empfiehlt, mit einem Bild zu beginnen, das nicht breiter als 1,500 Pixel ist."
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -241,8 +241,8 @@
       "t": "Kann ich eine VectorCraft-Datei an jemanden mit Illustrator schicken?"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "b2b3787d1aa5",
-      "t": "**PDF funktioniert zum Anzeigen oder Drucken**, während 11 von 20 exportierten SVGs in Illustrator intakt zurückkamen. VectorCraft speichert auch .ai-Dateien, aber Ebenen und Effekte können fehlen."
+      "h": "123c1e597f7d",
+      "t": "**Sende ein PDF zum Ansehen oder Drucken.** Achte bei Bearbeitungen bei .ai-Dateien auf fehlende Ebenen und Effekte und bei SVGs auf verirrte Linien oder Kästen."
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -369,8 +369,8 @@
       "t": "Kannst du nach dem Nachzeichnen eines Fotos eine einzelne Farbe bearbeiten?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**Durch Erweitern der Nachzeichnung ließen sich einzelne Flächen bearbeiten.** In VectorCraft haben wir eine Fläche auf dem Schmetterlingsflügel geändert. Bei der Nachzeichnung mit 16 Farben wurde Orange zu Braun, und feine Details wurden fleckig. Unser Foto war 2,000 Pixel breit und damit größer als die von der App empfohlenen 1,500 Pixel."
+      "h": "d2785154a93a",
+      "t": "**Das Erweitern der Nachzeichnung macht einzelne Flecken bearbeitbar**, obwohl Farben kippen und feine Details fleckig wirken können. VectorCraft verwandelte orange Flecken auf dem Flügel des Schmetterlings in braun. Unser Foto war 2,000 Pixel breit, über den empfohlenen 1,500 der App."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -385,8 +385,8 @@
       "t": "In Agent-Native helfen zwei schreibgeschützte Mods dabei, Symbole vor dem Export zu optimieren: Compare gaps markiert den ungewöhnlichen Abstand in einer Reihe oder Spalte aus Formen, und Flag fractional edges umrandet Formen, deren Kanten bei der Exportgröße zwischen ganzen Pixeln liegen."
     },
     "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "Wie gut funktioniert es mit Typografie, Druckdateien und Automatisierung?"
+      "h": "6441423ad246",
+      "t": "Kann ich ein Design für den Druck vorbereiten?"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
       "h": "1e75e3e6c465",
@@ -455,6 +455,26 @@
     "hl:vectorcraft[2].source": {
       "h": "0e606e5ba20f",
       "t": "Signs101, 2026"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator mit ausgewähltem Segelboot auf einem Plakat zu einem Bergsee und geöffnetem Ebenenpanel"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "Summit.svg in VectorCraft mit geschichteten Bergkämmen und einer Sonne, die auf den Zielmittelpunkt ausgerichtet ist. Die einzelnen Vektorpfade bleiben im Ebenen-Bedienfeld erhalten."
+    },
+    "rev:vectorcraft:story:print-and-type.clip.alt": {
+      "h": "14dc8d77b324",
+      "t": "VectorCraft 0.25.3 zeigt ein mehrfarbiges CMYK-Poster mit geöffneter Separationsvorschau, wobei das Ausschalten der Magenta-, Yellow- und Black-Platten nur Cyan aktiv lässt, das monochrome Plattendichte auf der Leinwand rendert, und das Wiedereinschalten aller vier Platten die Vollfarbe wiederherstellt"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
+      "h": "60aa4ecd2aac",
+      "t": "Detail des VectorCraft Separations Preview Panels mit nur aktivem Cyan-Auge neben dem dunklen Volldichte-Kreissegment der Cyan-Platte"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
+      "h": "a40174995a7d",
+      "t": "Cyan-Plattendetail"
     }
   }
 }

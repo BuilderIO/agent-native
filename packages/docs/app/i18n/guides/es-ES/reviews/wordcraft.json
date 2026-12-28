@@ -137,8 +137,8 @@
       "t": "La nota de Funciones de WordCraft bajó de B a C porque ahora contamos la exportación a PDF y la comparación de dos borradores como funciones parcialmente disponibles. La exportación a PDF funcionó con un documento corto en la aplicación para Mac, pero la versión web no nos dio ningún archivo. Para comparar dos borradores hace falta la aplicación de escritorio de WordCraft."
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word es la referencia para su propio formato, así que no lo probamos por separado. En General cuenta como nota máxima."
+      "h": "240adf17ba04",
+      "t": "Word es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",
@@ -245,12 +245,12 @@
       "t": "El informe de comentarios de un revisor cubriendo el texto"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "¿Puedo fiarme de los números de página?"
+      "h": "f525fe36b336",
+      "t": "¿Los encabezados de tabla se mantienen juntos en un salto de página?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**Busca una tabla por su título si un compañero te indica una página.** Aunque coincida el número de páginas, una tabla puede pasar a la página siguiente."
+      "h": "d2727fd42fc3",
+      "t": "**Revisa los encabezados de tabla en los saltos de página.** En un artículo de 13 páginas, Word mantuvo juntos los encabezados de columna. WordCraft dejó «Percentage» al final de una página y «(%)» al principio de la siguiente."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,30 +265,26 @@
       "t": "Puedes fusionar celdas, ordenar filas y repetir encabezados. Los usuarios informaron de **anchos de columna que cambiaban y problemas al cambiar estilos de tabla**.\n\nUna foto ancha puede estar encima de dos columnas de texto. WordCraft incluye el ajuste de texto alrededor de imágenes, pero solo puede mostrar un gráfico de Word, no editarlo."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "Una tabla con fechas de viaje en WordCraft, con las herramientas de tabla abiertas encima."
+      "h": "2fe90dec664f",
+      "t": "Ensanchamiento de la columna de destino en un itinerario ferroviario en WordCraft"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Archivo de Carol M. Highsmith, Biblioteca del Congreso"
+      "h": "1dc1f8524447",
+      "t": "Los informes abiertos sobre los problemas de la tabla incluyen "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": ". Los problemas con las tablas son informes abiertos: "
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "estilos de tabla"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "6201111b83a0",
       "t": " y "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "0e4b5f08a787",
-      "t": "ancho de las columnas"
+      "t": "ancho de columnas"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
@@ -763,6 +759,14 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Reseñas de la tienda de aplicaciones de Linux, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "El editor web de WordCraft en la pestaña Review acepta ediciones con control de cambios en un contrato de alquiler de estudio ficticio para que la tarifa indique $850 por mes mientras permanecen las marcas y el comentario de otro revisor, y luego deshace hasta volver a los cambios registrados originales"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "WordCraft web 0.21.0 con un informe ficticio Winter Light Archive donde References y Table of Contents construye una tabla de contenido Automatic Table 1 desde los encabezados al principio del documento, y luego deshacer la quita de vuelta a la vista inicial"
     }
   }
 }

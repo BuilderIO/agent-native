@@ -109,8 +109,8 @@
       "t": "Ce que vous importez"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "dd931853f23f",
-      "t": "Ni l’importation directe depuis Todoist ni une vraie exportation CSV de Todoist n’ont été testées ici, et notre CSV à deux lignes a supprimé une date répétitive sans avertissement."
+      "h": "9743c8963593",
+      "t": "Une échéance récurrente a disparu sans avertissement dans notre exemple à deux lignes. Nous n'avons pas essayé de transfert direct ni de CSV exporté par Todoist lui-même."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -121,8 +121,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:vikunja:compat.table.row[0].c[0]": {
-      "h": "b7c8508f860a",
-      "t": "Non connecté ici"
+      "h": "80259beac1fb",
+      "t": "Indiqué dans son guide d’import"
     },
     "rev:vikunja:compat.table.row[0].c[1]": {
       "h": "53ba0515e2c3",
@@ -133,16 +133,16 @@
       "t": "Fonctionne après l’association des colonnes"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "75e7e5386456",
-      "t": "Définissez vous-même les colonnes du titre et de la date d’échéance (dans notre CSV à deux lignes, laisser la priorité non mappée a emporté les deux noms et la date simple, tandis qu’une étiquette comme @Rooms restait dans le titre). **Les dates répétitives comme “every Friday” peuvent arriver sans date, sans répétition et sans avertissement**."
+      "h": "e93008ad28cf",
+      "t": "Choisir les colonnes titre et date d'échéance et laisser la priorité vide a préservé à la fois les noms de tâches et la date ordinaire. @Rooms est resté dans le titre, et **« every Friday » a perdu à la fois la date et la répétition**."
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
-      "h": "9a3f2bf6abb9",
-      "t": "Puis-je partager un projet dans Vikunja ?"
+      "h": "8ca830222fe8",
+      "t": "Puis-je partager un projet sans obliger tout le monde à s’inscrire ?"
     },
     "rev:vikunja:story:sharing-in-vikunja.body": {
-      "h": "08bd07536b8e",
-      "t": "**Oui, mais le partage gratuit de Todoist peut déjà suffire.** Todoist permet jusqu’à cinq personnes dans chacun de cinq projets personnels, avec cinq projets d’équipe en plus.\n\nVikunja prend sens lorsque vous dépassez cela, ou lorsque vous voulez les tâches sur votre propre serveur, où le partage est gratuit pour un nombre illimité de personnes.\n\nVous pouvez partager avec une personne, avec une équipe, ou par un lien qui fonctionne sans compte. Chaque partage peut être réglé en lecture seule ou modifiable, et vous pouvez supprimer un partage utilisateur ou par lien directement depuis le panneau pour mettre fin à l’accès.\n\n**L’hébergement payant répartit le partage selon la formule.** La formule à 4 € permet uniquement le partage par lien, tandis que le partage entre comptes commence à 10 € par mois pour jusqu’à cinq personnes."
+      "h": "69fa354c4157",
+      "t": "**Toute personne avec un lien de partage peut ouvrir le projet sans compte.** Vous décidez si elle peut modifier les tâches ou seulement les lire.\n\nTodoist laisse jusqu’à cinq personnes dans chacun de cinq projets personnels gratuits, avec cinq projets d’équipe en plus. Si vous lancez Vikunja sur votre propre serveur, vous pouvez partager gratuitement avec autant de personnes que vous voulez.\n\nVous pouvez aussi donner à une personne ou une équipe un accès en lecture ou en modification. Pour arrêter de partager avec un utilisateur ou désactiver un lien, retirez-le dans le panneau de partage.\n\nSur l’hébergement payant de Vikunja, le plan à 4 € partage uniquement par lien. Le partage entre comptes commence à 10 € par mois pour jusqu’à cinq personnes."
     },
     "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
       "h": "f2a338d041e6",
@@ -161,8 +161,8 @@
       "t": "Vikunja peut-il afficher mes tâches sur une chronologie ?"
     },
     "rev:vikunja:story:timeline-in-vikunja.body": {
-      "h": "9ad3594401b8",
-      "t": "**Oui, et c’est gratuit.** Chaque projet peut prendre la forme d’une liste, d’un tableau, d’une table ou d’une frise chronologique, et vous passez de l’un à l’autre en un clic.\n\nDans la frise chronologique, appelée Gantt dans Vikunja, chaque tâche est une barre allant de sa date de début à sa date de fin. Vous pouvez faire glisser une barre pour modifier ses dates.\n\nSi vous raisonnez en semaines et en mois, sachez que Vikunja n’intègre pas de calendrier. Todoist en propose un, mais uniquement dans ses offres payantes."
+      "h": "a26037d0d52c",
+      "t": "**Chaque projet inclut une timeline gratuite.** Un clic bascule entre la timeline, la liste, le tableau kanban et le tableau.\n\nSur la timeline, appelée Gantt dans Vikunja, chaque tâche est une barre de son début à sa fin. Modifiez les dates d’une tâche pour déplacer sa barre. Glisser la barre n’a pas changé les dates dans la version gratuite auto-hébergée que nous avons essayée.\n\nSi vous pensez en semaines et en mois, notez qu’il n’y a pas de calendrier dans Vikunja. Todoist en a un, mais seulement sur ses plans payants."
     },
     "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
       "h": "09a74b7623ae",
@@ -349,8 +349,8 @@
       "t": "La version de test Android de Vikunja comprend un widget d’écran d’accueil."
     },
     "rev:vikunja:note:repeating": {
-      "h": "0f2ec22d5f3b",
-      "t": "Les tâches mensuelles se répètent à la même date, et les règles comme le premier mardi du mois ne sont pas encore prises en charge. Quand nous avons saisi « toutes les 2 semaines », Vikunja a défini la répétition et a aussi fixé la date d’échéance à aujourd’hui."
+      "h": "37ca3920f763",
+      "t": "Taper « every 2 weeks » définit aussi la première échéance à aujourd'hui. Les tâches mensuelles se répètent à la même date, donc vous ne pouvez pas en programmer une pour le premier mardi de chaque mois."
     },
     "rev:vikunja:note:subtasks": {
       "h": "653b2c705141",
@@ -361,8 +361,8 @@
       "t": "L’offre gratuite de Todoist enregistre trois éléments."
     },
     "rev:vikunja:note:import": {
-      "h": "faaf4e566aba",
-      "t": "Todoist ouvre les fichiers CSV et les listes Microsoft To Do. Il permet aussi d’importer des données depuis Todoist, Trello, TickTick et d’autres applications. Avec un fichier CSV de deux lignes créé au format Todoist, les colonnes choisies par défaut dans Vikunja auraient créé deux tâches sans titre ni date. Après avoir défini dans l’application les colonnes du titre et de la date d’échéance, et exclu la priorité, les deux noms et la date simple ont été importés. Une étiquette écrite sous la forme @Rooms est restée dans le titre, et « tous les vendredis » a été importé sans date, sans répétition et sans avertissement."
+      "h": "9abf8fdccf6e",
+      "t": "Todoist ouvre les fichiers CSV et les listes Microsoft To Do. Vikunja propose des imports depuis Todoist, Trello, TickTick et d'autres. Dans un CSV à deux lignes créé dans la mise en forme de Todoist, les propres choix de colonnes de Vikunja auraient donné deux tâches sans titre et sans dates. Après avoir défini les colonnes titre et date d'échéance dans l'application et laissé la priorité de côté, les deux noms et la date simple sont arrivés, une étiquette écrite @Rooms est restée dans le titre, et « every Friday » est arrivé sans date, sans répétition et sans avertissement."
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",
@@ -384,14 +384,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/vikunja:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu le tester avec les mêmes 3 000 tâches."
-    },
-    "gr:reviews/vikunja:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "gr:reviews/vikunja:Vikunja:Compatibility.s": {
       "h": "3e7c09e68f08",
       "t": "Nous n’avons pas évalué ce point. Vikunja peut importer des tâches Todoist, mais son guide ne mentionne aucun format d’export que Todoist puisse ouvrir."
@@ -401,24 +393,24 @@
       "t": "Non testé"
     },
     "rev:vikunja:perf": {
-      "h": "5ee0cabc9493",
-      "t": "**Super Productivity ouvre et recharge un gros projet nettement plus vite que Vikunja.** Une fois le projet ouvert, la recherche semble également rapide dans l'un comme dans l'autre ; Todoist plafonne les projets à 300 tâches ouvertes, il n'apparaît donc pas dans ces chronométrages."
+      "h": "c2120d57689d",
+      "t": "**Vikunja a importé 300 tâches en environ 1 seconde. Todoist a pris environ 8 secondes.** Todoist a été plus rapide pour ouvrir un projet et faire défiler jusqu’à la fin, ainsi que pour terminer 250 tâches à la fois."
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity a ouvert le projet en 1,2 seconde, contre 2,8 pour Vikunja.** Le rechargement a pris environ 2 secondes dans Super Productivity et 2,8 dans Vikunja. Une fois le projet ouvert, les huit recherches ont pris environ 1,8 seconde au total dans l’une comme dans l’autre application. Todoist limite chaque projet à 300 tâches ouvertes, nous n’avons donc pas pu l’inclure."
+      "h": "c2120d57689d",
+      "t": "**Vikunja a importé 300 tâches en environ 1 seconde. Todoist a pris environ 8 secondes.** Todoist a été plus rapide pour ouvrir un projet et faire défiler jusqu’à la fin, ainsi que pour terminer 250 tâches à la fois."
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "Médiane de trois séries · 26 décembre 2026"
+      "h": "bc23906f083f",
+      "t": "Cinq séries par tâche · Mac et web · 27 décembre 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "Nous avons ouvert et rechargé un projet contenant 3 000 tâches fictives et recherché huit d’entre elles dans Chrome en mode headless sur le même Mac, avec le serveur de Vikunja exécuté sur ce Mac. Nous avons utilisé Super Productivity 20.3.2 et Vikunja 2.9.1. Nous avons effectué trois séries en alternant l’application lancée en premier. Nous avons chronométré chaque recherche depuis la dernière frappe jusqu’à l’apparition de la bonne tâche et la réponse de la page. Nous avons additionné les huit temps d’attente, en accordant un dixième de seconde par recherche avant de déduire des points."
+      "h": "e613e99e8769",
+      "t": "Nous avons utilisé Chrome 159 sur un Mac et importé les mêmes 300 tâches depuis un fichier CSV dans un nouveau projet dans chaque application. Todoist tournait sur ses propres serveurs. Nous avons exécuté Vikunja 2.9.1 sur un Mac mini M4 distinct via une connexion Internet privée, avec 300 tâches par page au lieu des 50 habituelles. Nous avons inclus le temps de connexion. Une petite requête a pris environ 0.19 secondes pour Todoist et 0.21 pour Vikunja. Un autre serveur ou une autre connexion pourrait changer les résultats. Les applications ont pris chacune leur tour pour commencer. Après chaque série, nous avons rechargé et vérifié les 300 tâches, leurs dates et les 250 qui étaient terminées."
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "Vikunja affichait 50 tâches à la fois. Super Productivity a dessiné toutes les 3 000 lignes. Nous avons retenu la première image restée inchangée. En comptant à partir du moment où les titres étaient lisibles, Vikunja obtenait 59 points au lieu de 70, ce qui reste un C. Ces temps excluent le démarrage des applications et n’indiquent pas le délai de réponse d’un serveur distant."
+      "h": "9b9d0d04233b",
+      "t": "Nous avons ajouté deux séries parce que certains temps ont varié de plus de 15 %. Les trois premières seules donnaient à Todoist un D et à Vikunja un B. Avec les cinq, les deux ont obtenu un C. Retirer une série à la fois donnait à Todoist 49.28 à 50.38 (D à C) et à Vikunja 73.30 à 74.82 (toujours C). Nous avons laissé au moins 15 minutes entre les séries de Todoist après qu’il a rejeté une requête antérieure pour envoi excessif.\n\nDans un contrôle distinct en trois séries avec Vikunja sur le même Mac que Chrome, l’import a pris 3.0 secondes, l’ouverture et le défilement 0.6, et la fin de 250 tâches 1.2. Vikunja vérifie immédiatement si l’import est terminé, puis toutes les trois secondes. Sur le même Mac, cette première vérification semble être arrivée trop tôt, alors l’import a attendu la deuxième. Sur le serveur distant, la première vérification l’a déjà trouvé terminé. Ces temps locaux ne comptent pas pour les notes."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -431,6 +423,18 @@
     "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
       "h": "c1078a187efb",
       "t": "Le panneau Partager ce projet de Vikunja pour un projet fictif Neighborhood Tool Library, partagé en lecture seule avec l’utilisateur sam et avec un lien de partage actif en lecture seule réglé sur List view, chacun avec un bouton de suppression"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
+      "h": "ace95ae12c53",
+      "t": "Vikunja 2.9.1 passe d’une liste de tâches fictive sur l’exposition d’automne à la timeline Gantt après avoir décalé de deux jours plus tard les dates de Track lighting pour que sa barre se décale vers la droite, puis restaure les dates d’origine et la vue en liste"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
+      "h": "c521e68475d6",
+      "t": "Vikunja 2.9.1 auto-hébergé avec la liste de projets Autumn Launch où Share this project ouvre une boîte de partage par lien réglée en lecture seule, puis Cancel ferme la boîte et revient à la liste de projets"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "c69cfa268cd4",
+      "t": "Vikunja 2.9.1 auto-hébergé avec une liste fictive d’entretien du studio où taper Water studio ferns every 2 weeks crée une tâche due dans 2 heures, ouvrir son détail affiche Repeat Every 2 weeks, puis la supprimer restaure la liste"
     }
   }
 }

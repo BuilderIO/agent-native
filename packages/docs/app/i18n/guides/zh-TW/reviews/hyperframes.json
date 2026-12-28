@@ -81,8 +81,8 @@
       "t": "**手動修剪可能很麻煩。** 一位剪輯完整影片的使用者發現，在效能強勁的 Linux 電腦上，時間軸慢得令人難以忍受。"
     },
     "rev:hyperframes:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects 是其自有格式的標準參照，因此我們沒有另外測試。整體評分中將它視為滿分。"
+      "h": "9312a55f2b27",
+      "t": "After Effects 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:hyperframes:method[1][0]": {
       "h": "6b3274f4ce67",
@@ -133,8 +133,8 @@
       "t": "HyperFrames 支援影片、圖片、音訊和字型。您可以先在 After Effects 製作想保留的內容，再把它當成影片素材放進 HyperFrames；也可以將動畫重新製作成網頁。"
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
+      "h": "1ad5a99adb92",
+      "t": "據 HeyGen 表示支援 Lottie"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",
@@ -177,16 +177,16 @@
       "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
-      "h": "f969d68c0c49",
-      "t": "可以用新數字再次製作相同影片嗎？"
+      "h": "ecf3c2eeda58",
+      "t": "我能不重建動畫圖表就更新它嗎？"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "90fb0088cb81",
-      "t": "**可以，只要把圖表做成能從資料讀取數字的範本即可。**輸入明年的數據，數字、長條和年份就會更新。"
+      "h": "4578848745b7",
+      "t": "**圖表範本能依新資料重繪長條。** 在渡輪報告中，把 2025 年數字換成 2026 年數字，即可改變年份、標籤和長條高度。"
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "609137a6ef41",
-      "t": "版面會維持不變，因此您不必重新製作圖表。一般影片無法這樣更新。"
+      "h": "1d02d342477d",
+      "t": "版面保持不動。你需要原始範本才能這樣做，因為匯出的影片讀不到新數字。"
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "同一張長條圖換成 2026 年數據，乘客數從 1 月的 520 人增加到 6 月的 870 人"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "3f9dba1c7913",
-      "t": "**這很適合每週銷售報告**，或是為清單中的每個人製作的開場影片。如果影片只需要製作一次，建立範本就多了一道工序。"
+      "h": "f6ea2615aaa2",
+      "t": "範本能為週銷售報告或清單中每個人的個人化開場省下時間。若你只需要影片一次，建立範本就是額外工作。"
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",
@@ -419,6 +419,10 @@
     "rev:hyperframes:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "計時方式與每次測試結果"
+    },
+    "rev:hyperframes:story:without-code.clip.alt": {
+      "h": "2917a143a5e2",
+      "t": "HyperFrames Studio 中 Autumn show 標題卡的預覽，點選標題會開啟其 Inspector 設定，把文字編輯為 Winter show、字型大小從 58px 改為 76px 會即時更新預覽，然後把 Autumn show 恢復為 58px 並取消選取標題"
     }
   }
 }

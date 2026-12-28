@@ -359,16 +359,16 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   expect(preview(active)).toContain("Development");
   expect(preview(mailcraft)).toContain("OverallNot graded");
   expect(preview(mailcraft)).not.toMatch(/Development|release|six full months/);
-  // The reference app has a dash under Compatibility, so there this one says it in words.
-  const compatibility = (standard?: string) => {
-    const files = (product: GradedProduct, standard?: string) => ({
+  // oracle-change: Steve decided on December 27, 2026 that the original says Native. Beside it, this one says it in words.
+  const compatibility = (native?: string) => {
+    const files = (product: GradedProduct, native?: string) => ({
       ...product,
       cells: product.cells.map((cell, i) =>
-        i === 1 ? { ...cell, value: 100, standard } : cell,
+        i === 1 ? { ...cell, value: native ? null : 100, native } : cell,
       ),
     });
     const products = [
-      files(graded("lapce", "Lapce"), standard),
+      files(graded("lapce", "Lapce"), native),
       files(zed),
       mailcraft,
     ];
@@ -381,11 +381,24 @@ it("shows no releases or grades for an app we don’t grade, even when we have i
   expect(compatibility("Lapce defines this format.")).toBe("Not graded");
 });
 
-it("shows the dictation comparison separately from Wispr Flow", async () => {
+// oracle-change: The signed-in Wispr Flow session adds a fourth measured result.
+it("shows Wispr Flow alongside the three earlier dictation results", async () => {
   const { html } = await comparisonPage("wispr-flow", "en-us");
   expect(html).toContain("Time from stopping dictation to seeing the text");
   expect(html).toContain("overlooking theoking the water");
   expect(html).toContain("46.6");
   expect(html).toContain("24.6");
+  expect(html).toContain("57.3");
+  expect(html).not.toContain("couldn’t sign in to Wispr Flow");
   expect(html).not.toContain('id="score-wispr-flow"');
+});
+
+it("reports bakery task completions separately from the Linux spreadsheet test", async () => {
+  const { html } = await comparisonPage("openai-skydive");
+  expect(html).toContain(
+    "Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0",
+  );
+  expect(html).toContain("Skydive finished all nine attempts");
+  expect(html).toContain("skydive-bakery/README.md");
+  expect(html).not.toContain("We haven’t run Skydive");
 });

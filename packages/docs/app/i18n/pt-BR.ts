@@ -834,6 +834,143 @@ const ptBR = {
       "musescore-check-page-turns": "Verificar viradas de página",
       "audacity-detect-plosives": "Detectar plosivas",
       "audacity-tame-sibilance": "Domar a sibilância",
+      "figcraft-classic-tools": "Interface clássica",
+      "figcraft-original-tabs": "Abas originais",
+      "figcraft-agent-mentions": "Menções a agentes",
+      "figcraft-compare-gaps": "Comparar espaçamentos",
+      "figcraft-export-presets": "Conjuntos de exportação",
+      "figcraft-merge-shades": "Mesclar tonalidades",
+      "figcraft-simulate-colorblindness": "Simular daltonismo",
+      "figcraft-stress-test-text": "Teste de estresse de texto",
+      "figcraft-swatch-pinning": "Amostras fixadas",
+      "openpencil-simulate-colorblindness": "Simular daltonismo",
+      "openpencil-agent-mentions": "Menções a agentes",
+      "openpencil-merge-shades": "Mesclar tonalidades",
+      "openpencil-remap-fonts": "Remapear fontes",
+      "openpencil-spacing-guides": "Comparar espaçamentos",
+      "openpencil-stress-test-text": "Teste de estresse de texto",
+      "openpencil-copy-all-text": "Copiar todo o texto",
+      "openpencil-export-sets": "Conjuntos de exportação",
+      "design-check-tap-zones": "Verificar áreas de toque",
+      "design-stress-text": "Estressar texto",
+      "photocraft-history-wipe": "Comparar versões com um controle deslizante",
+      "photocraft-darkroom": "Layout de câmara escura",
+      "photocraft-agent-mentions": "Menções a agentes",
+      "photocraft-layer-names": "Localizar e substituir nomes de camadas",
+      "photocraft-separate-texture": "Separar textura",
+      "compositor-compare-edits": "Comparar edições",
+      "immich-library-shortcuts": "Atalhos da biblioteca",
+      "immich-selection-focus": "Foco na seleção",
+      "immich-thumbnail-privacy": "Desfocar miniaturas",
+      "immich-compare-details": "Comparar detalhes",
+      "immich-rank-sharpness": "Classificar nitidez",
+      "excalidraw-tidy-diagram": "Organizar diagrama",
+      "excalidraw-code-window": "Janela de código",
+      "excalidraw-slides": "Apresentar quadros",
+      "excalidraw-dark": "Modo escuro corrigido",
+      "excalidraw-agent-mentions": "Menções a agentes",
+      "excalidraw-export-grid": "Exportar grade",
+      "excalidraw-highlight-words": "Destacar palavras",
+      "excalidraw-insert-equation": "Inserir equação",
+      "excalidraw-paste-table": "Colar tabela",
+      "excalidraw-select-branch": "Selecionar ramificação",
+      "comfyui-compare-workflows": "Comparar fluxos de trabalho",
+      "comfyui-trace-inputs": "Rastrear entradas",
+      "squoosh-batch-compression": "Comprimir várias imagens",
+      "squoosh-choose-background": "Escolher plano de fundo",
+      "squoosh-crop-freely": "Recortar livremente",
+      "squoosh-limit-size": "Limitar tamanho",
+      "squoosh-presets": "Receitas de compressão",
+      "simple-sidebar": "Barra lateral simples",
+      "browser-element-picker": "Seletor de elementos do navegador",
+      inbox: "Caixa de entrada",
+      "last-project": "Novo chat no último projeto",
+      "code-server-ask-selection": "Perguntar sobre o código selecionado",
+      "code-server-modern-workbench": "Bancada moderna",
+      "code-server-vertical-tabs": "Abas verticais",
+      "code-server-route-comments": "Encaminhar comentários",
+      "zed-agent-tasks": "Perguntar a partir do Zed",
+      "zed-compare-syntax": "Comparar sintaxe",
+      "zed-open-workspace": "Abrir espaço de trabalho",
+      "zed-cursor-mode": "Modo Cursor",
+      "ghostty-assistant-handoff":
+        "Histórico do assistente e transferência de tela",
+      "ghostty-fix-this-error": "Corrigir erros",
+      "ghostty-natural-language-terminal": "Sugerir comandos",
+      "ghostty-toggle-tabs": "Alternar abas",
+      "opencode-diff-bookmarks": "Marcadores de diff",
+      "opencode-review": "Revisar progresso",
+      "openclaw-prompt-preflight": "Verificar antes de enviar",
+      "openclaw-session-brief-export": "Copiar resumo de transferência",
+      "opendaw-select-alternates": "Selecionar notas alternadas",
+      "opendaw-strip-silence": "Remover silêncio",
+      "helio-arpeggio-patterns": "Padrões de arpejo",
+      "helio-custom-scale": "Escala personalizada",
+      "hyperframes-copy-chapters": "Copiar capítulos",
+      "hyperframes-linked-narration": "Substituir narração",
+      "appflowy-agent-mentions": "Mencionar agentes",
+      "appflowy-assistant":
+        "Perguntar a um assistente sobre o texto selecionado",
+      "appflowy-export-markdown": "Exportar Markdown",
+      "memos-carry-unfinished": "Transferir pendências",
+      "memos-split-headings": "Dividir cabeçalhos",
+      "gridcraft-compare-sheets": "Comparar planilhas",
+      "gridcraft-unpivot-columns": "Desdinamizar colunas",
+      "univer-match-names": "Corresponder nomes",
+      "univer-agent-mentions": "Menções a agentes",
+      "univer-compare-sheets": "Comparar planilhas",
+      "univer-formula-auditor": "Auditar fórmulas",
+      "univer-split-rows": "Dividir linhas",
+      "univer-unpivot-columns": "Desdinamizar colunas",
+      "univer-highlight-duplicates": "Destacar duplicados",
+      "univer-quick-pivot": "Tabela dinâmica rápida",
+      "univer-keep-latest": "Manter mais recentes",
+      "openslide-agent-mentions": "Menções a agentes",
+      "openslide-loop-slides": "Repetir slides",
+      "openslide-print-handouts": "Imprimir folhetos",
+      "openslide-skip-slides": "Pular slides",
+      "openslide-speaker-notes": "Ensaiar tempo dos slides",
+      "pdfcraft-agent-mentions": "Menções a agentes",
+      "pdfcraft-compare-ocr": "Comparar texto digitalizado",
+      "pdfcraft-find-blanks": "Encontrar páginas em branco",
+      "pdfcraft-find-duplicates": "Encontrar páginas duplicadas",
+      "dbeaver-assistant": "Perguntar a um assistente sobre SQL",
+      "dbeaver-copy-mermaid": "Copiar Mermaid",
+      "dbeaver-query-studio": "Estúdio de consultas",
+      "posthog-pin-baseline": "Fixar linha de base",
+      "zen-agent-split-view": "Visualização dividida com agente",
+      "zen-ask-my-tabs": "Perguntar entre abas",
+      "zen-link-scrolling": "Vincular rolagem",
+      "zen-smart-history": "Encontrar uma visita passada",
+      "zen-snooze-tabs": "Adiar abas",
+      "zen-tab-cleanup": "Arquivar abas inativas",
+      "zen-website-redesign": "Estilos de leitura do site",
+      "brave-ask-my-tabs": "Comparar abas selecionadas",
+      "rustyfiles-compare-folders": "Comparar pastas",
+      "syncthing-sync-help": "Copiar relatório de sincronização",
+      "syncthing-test-ignores": "Testar regras de ignorar",
+      "mail-priority-inbox": "Caixa prioritária",
+      "mail-split-pane": "Painel de leitura dividido",
+      "mail-compose-dock": "Composição fixada",
+      "mail-unanswered-questions": "Perguntas não respondidas",
+      "clips-copy-chapters": "Copiar capítulos",
+      "clips-loop-selection": "Repetir seleção",
+      "calendar-conflict-preview": "Prévia de conflitos",
+      "calendar-focus-blocks": "Blocos de foco",
+      "calendar-meeting-briefs": "Resumos pré-reunião",
+      "super-productivity-freshstart": "Reagendar tarefas atrasadas",
+      "super-productivity-focus3": "Três prioridades de hoje",
+      "super-productivity-quick-capture": "Captura rápida",
+      "lapce-review-changes": "Revisar alterações",
+      "codeedit-review-changes": "Revisar alterações",
+      "mailspring-split-inbox": "Caixa de entrada dividida",
+      "chrome-devtools-quick-ports": "Predefinições de servidor dev",
+      "chrome-devtools-responsive-bar": "Barra de viewport responsiva",
+      "mailspring-check-recipients": "Verificar destinatários",
+      "mailspring-palette": "Comandos de e-mail",
+      "mailspring-smart-followups": "Lembretes de acompanhamento",
+      "storybook-story-jump": "Acesso rápido a stories",
+      "storybook-viewport-bar": "Barra de viewport responsiva",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1248,6 +1385,14 @@ const ptBR = {
         "Use os temas claro e escuro do Cursor com atalhos conhecidos do VS Code e do Cursor.",
       "code-server-route-comments":
         "Transforme uma nota de revisão // @Claude ou // @ChatGPT em uma edição direcionada que você pode inspecionar antes de aplicar.",
+      "immich-library-shortcuts":
+        "Pressione Alt + Shift + 1, 2 ou 3 para abrir Fotos, Álbuns ou Favoritos.",
+      "zen-smart-history":
+        "Pesquise seu histórico para um site em um intervalo de datas usando o teclado.",
+      "excalidraw-dark":
+        "Trabalhe em uma tela preta pura no modo escuro enquanto suas fotos mantêm as cores.",
+      "chrome-devtools-quick-ports":
+        "Preencha com um clique o endereço localhost para Vite, Next.js, Astro ou Storybook, sem escanear suas portas.",
     },
     modImages: {
       figcraft: {
@@ -1265,6 +1410,9 @@ const ptBR = {
       },
     },
     freeAlternative: "Alternativa gratuita e de código aberto ao {{product}}",
+    installCount_one: "{{formatted}} instalação",
+    installCount_many: "{{formatted}} instalações",
+    installCount_other: "{{formatted}} instalações",
     terminalInstall: "Instalar pelo terminal",
     getPaused:
       "O download está pausado enquanto corrigimos uma falha com fotos RAW.",
@@ -1299,9 +1447,78 @@ const ptBR = {
         "No OCR Verify, compare o texto incorporado com a nova digitalização. Mantenha o número da fatura, selecione o total corrigido e aplique as alterações.",
       hyperframes:
         "Em “Narration”, selecione uma legenda, edite a linha e escolha uma gravação. Ouça as duas gravações e confira se a nova termina antes da próxima deixa. Aplique a alteração para atualizar o texto e o áudio ao mesmo tempo.",
-      toolbarDiscussion:
-        "Por que usuários do Figma pediram uma barra de ferramentas no topo",
       host: "Um mod para {{app}}",
+    },
+    community: {
+      all: "Tudo",
+      official: "Oficial",
+      community: "Comunidade",
+      originLabel: "Origem",
+      shelf: "Mods da comunidade",
+      appsShelf: "Aplicativos da comunidade",
+      byCreator: "Por {{creator}}",
+      revision: "Revisão {{revision}}",
+      basicPassedDetail: "Verificações básicas concluídas com sucesso",
+      basicFailed: "Verificações básicas falharam",
+      basicPending: "Verificações básicas pendentes",
+      basicNotRun: "Verificações básicas não executadas",
+      aiPassed:
+        "A IA não encontrou problemas de segurança evidentes no código.",
+      aiFailed: "A verificação com IA do Agent-Native encontrou problemas",
+      aiPending: "Verificação com IA do Agent-Native pendente",
+      securityChecks: "Verificações de segurança",
+      loadingChanges: "Carregando alterações…",
+      changesError: "Não foi possível carregar as alterações.",
+      viewChanges: "Ver alterações no código",
+      howChecksBody:
+        "As verificações podem não detectar código malicioso. Um mod pode usar os mesmos arquivos, contas e ferramentas do aplicativo. Removê-lo não desfaz ações anteriores.",
+      t3Access:
+        "Este mod pode acessar suas conversas, arquivos e ferramentas de agente no T3 Code.",
+      accessTitle: "O que esse código pode fazer?",
+      accessDescription:
+        "O código da comunidade pode alterar qualquer parte do aplicativo. Ele pode ler seus arquivos, executar comandos ou enviar dados pela internet.",
+      hostWarning:
+        "Só instale se confiar em {{creator}}. Este código não passou por uma análise independente.",
+      hostWarningAccess: "Este mod pode usar {{access}} em {{app}}.",
+      loading: "Carregando mods da comunidade…",
+      appsLoading: "Carregando aplicativos da comunidade…",
+      loadError:
+        "Os mods da comunidade não estão carregando agora. Os mods oficiais continuam funcionando.",
+      loadErrorTitle: "Os mods da comunidade não estão carregando",
+      empty: "Nenhum mod da comunidade está listado agora.",
+      appsLoadErrorTitle: "Os aplicativos da comunidade não estão carregando",
+      appsLoadError:
+        "Os aplicativos da comunidade não estão carregando agora. Os aplicativos oficiais continuam funcionando.",
+      appsEmpty: "Nenhum aplicativo da comunidade está listado agora.",
+      retry: "Tentar novamente",
+      share: "Copiar link",
+      copied: "Link copiado",
+      copyFailed: "Copie o link da barra de endereços.",
+      inspect: "Verificar no terminal",
+      homepage: "Página do criador",
+      source: "Ver código-fonte no GitHub",
+    },
+    report: {
+      button: "Denunciar",
+      title: "Denunciar este mod",
+      appTitle: "Denunciar este aplicativo",
+      body: "Conte o que aconteceu com {{name}}.",
+      reasonLabel: "O que está errado?",
+      reasonPlaceholder: "Descreva o problema com esta revisão.",
+      reasonHint: "Não inclua senhas nem dados privados.",
+      send: "Enviar denúncia",
+      sending: "Enviando…",
+      cancel: "Cancelar",
+      done: "Concluído",
+      sentTitle: "Obrigado pela denúncia",
+      sentBody:
+        "Vamos analisar esta revisão. Denunciar não altera sua cópia instalada; remova o mod no Agent-Native se não quiser mantê-lo.",
+      appSentBody:
+        "Vamos analisar esta denúncia. Sua cópia instalada permanecerá no seu computador até você removê-la.",
+      error:
+        "Não conseguimos enviar a denúncia. Seu texto continua aqui; tente novamente em instantes.",
+      limit:
+        "Muitas denúncias agora. Seu texto continua aqui; tente mais tarde.",
     },
     storeName: "Apps e mods",
     discover: "Descobrir",
@@ -1599,6 +1816,17 @@ const ptBR = {
       "Encontramos dois relatos recentes em primeira mão, insuficientes para dar uma nota.",
     mobileReports:
       "Dos {{total}} relatos, {{mobile}} são sobre o aplicativo para iPhone e iPad.",
+    newerOnComputer:
+      "Os relatos sobre iPhone e iPad são os mais antigos. Os mais novos são em sua maioria sobre o uso no computador ou na web.",
+    macLaunch:
+      "Os dois relatos negativos são de pessoas cujo Mac não conseguiu abrir o app (macOS Sequoia).",
+    alternativeToSince2023:
+      "Os relatos do AlternativeTo são de 2023 em diante.",
+    ownVideo: "Contado a partir de comentários no nosso próprio vídeo.",
+    trackerVerdicts:
+      "A maioria destes relatos vem do próprio rastreador do projeto no GitHub, aonde as pessoas vão principalmente com problemas. Relatos de travamentos e bugs sem uma opinião geral não são contados.",
+    trackerEarly:
+      "A maioria destes relatos vem do próprio rastreador do projeto no GitHub, aonde as pessoas vão principalmente com problemas. Relatos de travamentos e bugs sem uma opinião geral não são contados. Eles tratam de versões iniciais, em geral 0.1 a 0.4, de novembro e dezembro de 2026.",
     noneFound: "Não encontramos relatos em primeira mão para dar uma nota.",
     designSearch:
       "Não encontramos relatos recentes em primeira mão de pessoas de fora da equipe do Agent-Native.",
@@ -4465,6 +4693,8 @@ const ptBR = {
     sourcesAndGrading: "Fontes e avaliação",
     license: "Licença",
     credits: "Créditos",
+    relatedGuides: "Guias relacionados",
+    appReview: "Análise do {{app}}",
     relatedLinks: "Links relacionados",
   },
   desktopHome: {
@@ -4521,8 +4751,8 @@ const ptBR = {
     sourceLink: "gratuito e de código aberto",
   },
   speed: {
-    pictureAppsTimed:
-      "Nossas notas de velocidade do InvokeAI e do ComfyUI comparam apenas esses dois aplicativos, com o mesmo modelo no mesmo Mac. Mesmo assim, cada imagem levou pelo menos um minuto nos dois. Cronometramos o ComfyUI a partir do código público do próprio criador, de 16 de dezembro de 2026, não a cópia modificada que o nosso botão Obter instala. O Midjourney não participou desse teste.",
+    linkedTests:
+      "O {{shared}} participou de dois testes, e o usamos para colocar {{extra}} na mesma escala do teste com {{other}}. Isso supõe que a diferença entre {{extra}} e {{shared}} seria a mesma nessas tarefas.",
     separateTests:
       "{{shared}} aparece em duas comparações. Sua nota vem do teste com {{other}}. A nota de {{extra}} vem de um teste separado contra {{shared}}.",
     timedVersion:
@@ -4543,12 +4773,8 @@ const ptBR = {
       "O draw.io conseguiu A por pouco. Sem a primeira rodada, ficaria com B. Ao excluir uma rodada de cada vez, a pontuação variou de 89,9 a 93,0. Avaliamos o draw.io em comparação com o Excalidraw usando oito mapas de 3.240 assentos cada. Os dois editores rodaram localmente e sem conexão com a internet. O Lucidchart ficou fora do teste. A nota A do Excalidraw vem de outro teste com o tldraw.",
     syncAppsTimed:
       "Medimos o tempo de sincronização do Syncthing e do Nextcloud entre duas pastas locais no mesmo computador Linux. Incluímos a espera até cada aplicativo detectar as mudanças. Não medimos a velocidade da rede nem testamos o Dropbox ou o Google Drive.",
-    databaseAppsTimed:
-      "Nossas notas de velocidade do drawDB e do ChartDB comparam apenas esses dois aplicativos, com um único banco de dados inventado de 2.000 tabelas. Os dois rodaram no navegador a partir de cópias em um Mac. O dbdiagram.io não participou desse teste.",
     mailAppsTimed:
       "Nossas notas de velocidade para o MailCraft e o Thunderbird comparam apenas esses dois apps, no Linux, com 100,000 mensagens inventadas. Cronometramos o app para desktop do MailCraft no Linux. O Outlook não estava nesse teste.",
-    noteAppsTimed:
-      "Nossas notas de velocidade do AppFlowy e do AFFiNE comparam apenas esses dois aplicativos, com documentos longos inventados no mesmo Mac. O Notion não participou desse teste.",
   },
   grades: {
     app: "App",
@@ -4566,19 +4792,180 @@ const ptBR = {
     scoreBreakdown: "Como a pontuação do {{app}} é composta por enquanto",
     gradeWeight: "{{n}}% da nota",
     scoreWeight: "{{n}}% da pontuação",
+    importChecks: "{{passed}} de {{total}} verificações de importação",
+    amplitudeImport:
+      "O PostHog importou os 10 eventos e os 5 usuários e passou em 248 verificações de propriedades, mas os 10 eventos mostraram a versão do sistema operacional do importador em vez da do visitante.",
     openingCount: "{{passed}} de {{total}} arquivos · Apenas abertura",
+    otherFilesCount:
+      "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
     notYetGraded: "Ainda sem nota",
     noLongerAvailable: "Não está mais disponível",
     doesNotApply: "Não se aplica",
-    reference: "App de referência",
-    referenceNote:
-      "O app original é a referência de compatibilidade e recebe todos os pontos dessa categoria na nota geral. Como não testamos a compatibilidade dele separadamente, essa categoria não entra no percentual testado.",
+    native: "Formato nativo",
+    nativeNote: "É o formato do próprio {{app}}, então não há o que avaliar.",
+    weightedOther:
+      "{{app}}: a nota geral é uma média ponderada das outras notas.",
     borderline: "no limite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está no limite. A pontuação varia de {{low}} a {{high}} com uma rodada omitida.",
     roundOmitted: "com uma rodada omitida",
     rangeTo: "a",
+  },
+  reviewMods: {
+    modsTitle: "Mods",
+    seeAllMods: "Ver todos os mods",
+    whatAreMods: "O que são mods?",
+    modIntroTarget:
+      "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}. Para usar um mod existente, abra um abaixo e obtenha-o na página dele. Ambos precisam de uma conta de IA conectada ao app.",
+    modIntroExisting:
+      "Abra um mod abaixo e obtenha-o no app para desktop do Agent-Native. Você precisará de uma conta de IA conectada ao app.",
+    modIntroPaused:
+      "Os mods funcionam no app para desktop do Agent-Native com uma conta de IA conectada.",
+    modIntroUnavailable:
+      "No app para desktop do Agent-Native, você pode pedir à IA alterações em {{name}}, com uma conta de IA conectada. Os mods abaixo ainda não estão disponíveis para instalação.",
+  },
+  guideSections: {
+    appWithMod: "{{app}} com o mod {{mod}}",
+    moreHighlightsOne: "Mais {{count}} destaque de relato de usuário",
+    moreHighlightsOther: "Mais {{count}} destaques de relatos de usuários",
+    whatPeopleLike: "O que as pessoas gostam",
+    whatPeopleDislike: "O que as pessoas não gostam",
+    faqs: "Perguntas frequentes",
+    sourcePrefix: "Fonte: ",
+    sourcesPrefix: "Fontes: ",
+    sourceLink: "fonte",
+    performanceTitle: "Desempenho",
+    longerBarsFaster: "Barras mais longas são mais rápidas",
+    medianLongerBarsFaster:
+      "Tempo mediano · Barras mais longas são mais rápidas",
+    showAllTimings: "Mostrar todos os tempos",
+    hideTimings: "Ocultar tempos",
+    speedByTask: "Velocidade por tarefa",
+    roundOne: "{{count}} rodada",
+    roundOther: "{{count}} rodadas",
+    activeDevelopment: "Desenvolvimento ativo",
+    howWeGradeDevelopment: "Como avaliamos o desenvolvimento",
+    devChartAllSameScale:
+      "Alterações no código público de cada projeto por mês, {{period}}, todas na mesma escala.",
+    devChartOneLine: "Alterações em seu código público por mês, {{period}}.",
+    devChartSingleMonth:
+      "Alterações em seu código público, incluindo alterações automatizadas.",
+    devChartMixed: "Alterações mensais no código público.",
+    devChartMixedSameScale:
+      "Alterações mensais no código público. Todos os gráficos de linha usam a mesma escala.",
+    devChartsFootnote:
+      "O gráfico contabiliza as alterações no branch principal de cada projeto, incluindo alterações automatizadas. Isso não afeta a avaliação.",
+    dataAndMethod: "Dados e metodologia",
+    secondSource: "segunda fonte",
+    sinceMonth: "Desde {{month}}",
+    changeInPeriodOne: "alteração em {{period}}",
+    changeInPeriodOther: "alterações em {{period}}",
+  },
+  gradePreview: {
+    can: "O que {{app}} pode fazer",
+    releases: "{{app}} teve {{summary}}",
+    noReleases:
+      "Não encontramos um histórico público de lançamentos de {{app}}.",
+    tooFewMonths:
+      "Não conseguimos verificar todos os meses do histórico de lançamentos de {{app}}.",
+    noVersions: "Não encontramos notas de lançamento datadas de {{app}}.",
+    noMonth:
+      "{{app}} ainda não tem um mês completo de lançamentos para verificar.",
+    fewUpdates:
+      "{{app}} é novo, e ainda não confirmamos duas atualizações com pelo menos duas semanas de intervalo.",
+    changes:
+      "Mudanças no código público a cada mês, {{period}}, incluindo as automatizadas. ",
+    scale: "Todos os gráficos de linhas usam a mesma escala. ",
+    line: "Isso não afeta a nota.",
+    oneLine: "A linha não afeta a nota.",
+    month: "Esta contagem inclui mudanças automatizadas no código público. ",
+    half: "Suporte parcial ou um mod conta como metade.",
+    share:
+      "Uma nota precisa de 3 relatos em primeira mão. Menos de 10 é uma amostra pequena. Relatos mistos contam como metade.",
+    noFeatures:
+      "Ainda não verificamos recursos suficientes de {{app}} para avaliá-los.",
+    noFiles: "{{app}} não tem nota de arquivos.",
+    untested:
+      "Comparamos as outras opções com {{app}}. Não testamos as cópias que ele salva, então ele não tem nota própria.",
+    tested: "Testamos com arquivos {{format}}.",
+    noTimes: "{{app}} não tem nota de velocidade.",
+    separateTimes: "A nota de velocidade de {{app}} vem de um teste separado.",
+    separateWith:
+      "{{app}} foi cronometrado em um teste separado com {{others}}.",
+    times: "Quanto tempo cada tarefa levou",
+    faster: "Menor é mais rápido.",
+    fewReports: "Uma nota precisa de 3 relatos.",
+    reports: "O que as pessoas dizem sobre {{app}}",
+    gone: "{{app}} não está mais disponível, então não tem pontuação geral.",
+    goFeatures: "Ver a tabela de recursos",
+    goCompatibility: "Ver os testes de arquivos",
+    goPerformance: "Ver os testes de velocidade",
+    goDevelopment: "Ver o desenvolvimento ativo",
+    goFeedback: "Ver o que as pessoas dizem",
+    fileTestPhotoshop:
+      "{{passed}} de {{total}} modelos publicados pareceram corretos no app e novamente no Photoshop depois de salvar.",
+    fileTestVsCode:
+      "{{passed}} de {{total}} extensões que procuramos estavam disponíveis.",
+    importChecksSentence: "{{passed}} de {{total}} verificações de importação.",
+    openingOnlySentence: "{{passed}} de {{total}} arquivos, somente abertura.",
+    fileSampleNote:
+      "Uma nota precisa de 10 arquivos com resultados claros. Amostras pequenas são menos confiáveis.",
+    reportPositive: "positivo",
+    reportMixed: "misto",
+    reportNegative: "negativo",
+    feedbackShare: "{{total}} relatos ({{pct}}% positivos)",
+    feedbackOneReport: "1 relato",
+    feedbackNoReports: "Nenhum relato público ainda",
+    commercialActive:
+      "Produto comercial consolidado, ainda atualizado regularmente.",
+    borderlineRange:
+      "Esta nota está no limite. A pontuação vai de {{low}} a {{high}} com uma rodada excluída.",
+    partlyTested: "Testado em {{done}} de {{total}} áreas avaliadas até agora.",
+    commercialMacOS:
+      "Produto comercial consolidado, que ainda recebe atualizações regulares. {{app}} faz parte do macOS, que a Apple atualizou em {{date}}.",
+    commercialTinyPNG:
+      "Produto comercial consolidado, que ainda recebe atualizações regulares. A TinyPNG atualizou seu plugin para WordPress para a versão 3.9.1 em {{date}}.",
+    commercialAutoCAD:
+      "Produto comercial consolidado, que ainda recebe atualizações regulares. A Autodesk lançou o AutoCAD 2027 em {{date}} e já anunciou a versão 2027.1.",
+    commercialSkydive:
+      "O Skydive é um modo do ChatGPT para Mac. A avaliação cobre o ChatGPT, cujo novo aplicativo para desktop foi lançado em {{chatgptDate}}. A OpenAI adicionou o Skydive em {{skydiveDate}}.",
+    gradeNoteArc:
+      "O Arc teve um lançamento todos os meses de {{period}}. Ele foi descontinuado em {{date}}.",
+    gradeNoteSvgEdit:
+      "A lista de lançamentos do SVG-Edit não mostra nada entre {{period}}. A versão 7.5.0 foi lançada depois, em {{date}}.",
+    partialOneUnknown:
+      "Pelo menos {{released}} dos últimos {{counted}} meses tiveram um lançamento com data definida. Não encontramos datas de lançamento para 1 mês.",
+    partialOtherUnknown:
+      "Pelo menos {{released}} dos últimos {{counted}} meses tiveram um lançamento com data definida. Não encontramos datas de lançamento para os outros {{unknown}} meses.",
+    partialManyUnknown:
+      "Pelo menos {{released}} dos últimos {{counted}} meses tiveram um lançamento com data definida. Não encontramos datas de lançamento para {{unknown}} meses.",
+    releasesEveryLast:
+      "{{app}} teve um lançamento público em cada um dos últimos {{counted}} meses.",
+    releasesOfLast:
+      "{{app}} teve lançamentos públicos em {{released}} dos últimos {{counted}} meses.",
+    releasesPhotoshopNote:
+      "A Adobe chama a 27.11 de seu lançamento de setembro, mas ela saiu em {{date}}.",
+    releasesOfOneFull:
+      "{{app}} teve lançamentos públicos em {{released}} de 1 mês completo, {{period}}.",
+    releasesOfShortFull:
+      "{{app}} teve lançamentos públicos em {{released}} de {{counted}} meses completos, {{period}}.",
+    releasesAllFull:
+      "{{app}} teve um lançamento público em todos os {{counted}} meses completos, {{period}}.",
+    releasesOfItsFull:
+      "{{app}} teve lançamentos públicos em {{released}} de seus {{counted}} meses completos, {{period}}.",
+    newSinceOnlyMonth:
+      "Lançado pela primeira vez em {{date}}. Teve uma atualização pública em seu único mês completo até agora.",
+    newSinceBothMonths:
+      "Lançado pela primeira vez em {{date}}. Teve atualizações públicas nos dois meses completos até agora.",
+    newSinceAllMonths:
+      "Lançado pela primeira vez em {{date}}. Teve atualizações públicas em todos os {{counted}} meses completos até agora.",
+    newSinceSomeMonths:
+      "Lançado pela primeira vez em {{date}}. Teve atualizações públicas em {{released}} de seus {{counted}} meses completos até agora.",
+    periodRange: "{{start}} a {{end}}",
+    periodBetween: "{{start}} e {{end}}",
+    theGood: "O lado bom",
+    theBad: "O lado ruim",
   },
   col: {
     overall: "Geral",
@@ -4594,6 +4981,7 @@ const ptBR = {
     notCompared: "Não comparado",
     cantTestYet: "Ainda não dá para testar",
     tooFewReports: "Poucos relatos",
+    notEnoughReviews: "Ainda não há avaliações suficientes",
     new: "Novo",
     noDatedReleases: "Sem lançamentos com data",
     couldntCheck: "Não foi possível verificar",
@@ -4630,6 +5018,8 @@ const ptBR = {
     once: "{{price}} uma única vez",
   },
   features: {
+    gradedCount:
+      "A nota considera {{core}} funções principais. As outras {{extra}} aparecem apenas para consulta.",
     showAllFeatures: "Mostrar todos os {{count}} recursos",
     showAllTasks: "Mostrar todas as {{count}} tarefas",
     heading: "Comparação de recursos",
@@ -4651,6 +5041,104 @@ const ptBR = {
     additionalHeading: "Recursos adicionais",
     showFirstFeatures: "Mostrar os primeiros {{limit}} recursos",
     showFirstTasks: "Mostrar as primeiras {{limit}} tarefas",
+  },
+  psdFidelity: {
+    seeAll: "Ver todos os {{summary}}",
+    resultFiles: "{{count}} arquivos e resultados",
+    viewSourceFile: "Ver arquivo de origem",
+    sample: "Escolha um arquivo de exemplo",
+    psdHeading: "Compatibilidade com PSD",
+    exampleScope:
+      "Compare a cor das nuvens de poeira neste exemplo separado, uma foto em camadas da Nebulosa de Ômega.",
+    omegaName: "Nebulosa de Ômega",
+    omegaSourceLabel: "Baixar o projeto do Hubble",
+    omegaResultText:
+      "Ocultar o ajuste na exposição vermelha deixou as nuvens de poeira quentes azuis nos dois editores.",
+    omegaOriginal: "Original",
+    omegaPhotoCraftMac: "PhotoCraft para Mac",
+    templateMethod:
+      "Usamos modelos gratuitos do Photoshop de dois sites de design na edição web do PhotoCraft, versão 0.24.6, e no Compositor 1.9.5. Comparamos a aparência de cada modelo no app e no Photoshop. Depois, fizemos uma edição no app, salvamos um PSD e o comparamos no Photoshop com a mesma edição feita lá. Um script verificou se cada edição estava presente. Dois revisores de IA compararam as imagens sem saber qual app as gerou. Quando discordaram, um terceiro decidiu. Planejamos 20 modelos, mas apenas 19 passaram nas nossas verificações. Um download era maior que o nosso limite habitual de 100 MB. Depois que outros ficaram de fora, aumentamos o limite para 250 MB para incluí-lo. Principais problemas nos modelos que falharam no PhotoCraft: textura, brilho ou sombreamento ausente ou mais plano ao abrir o arquivo (3). Nos três casos, a cópia salva ficou correta no Photoshop. Principais problemas nos modelos que falharam no Compositor: textura, luz ou sombreamento ausente ou mais plano (7) e cores claramente diferentes (2).",
+    gradeLabel:
+      "O PhotoCraft passou em 17 dos 22 arquivos elegíveis para comparação. O Compositor passou em nove. Cinco desses nove voltaram menos editáveis: um ajuste de cor foi descartado, ou Smart Objects, formas ou camadas de preenchimento viraram pixels comuns. Estes {{total}} pequenos arquivos de exemplo não contam para a nota.",
+    soloGrade:
+      "Estes {{total}} pequenos arquivos de exemplo não contam para a nota. Um ajuste de Matiz/Saturação deixou áreas rosas e verdes cinzentas, embora a maioria das exportações tenha ficado idêntica ou quase idêntica.",
+    soloHandoff:
+      "Todos os 26 PSDs do PhotoCraft reabriram no Photoshop com suas camadas. A única edição foi uma camada vazia, portanto esses resultados não cobrem alterações em máscaras, texto ou filtros.",
+    handoff: "Como os dois apps para Mac se comparam",
+    existing:
+      "Todos os 26 arquivos salvos no PhotoCraft reabriram no Photoshop. A única edição foi uma camada vazia. Padrões e ajustes de Matiz/Saturação ainda podiam alterar as cores.",
+    breakdown: "Quão fielmente o PhotoCraft correspondeu ao Photoshop?",
+    uncounted: "Esses resultados não cobrem imagens 32-bit nem pranchetas.",
+    identical: "Idêntico",
+    accepted: "Pequenas diferenças",
+    outside: "Diferenças maiores",
+    psdGrade: "PhotoCraft · Diferença máxima",
+    compositorPsdGrade: "Compositor · Diferença máxima",
+    pass: "Aprovado",
+    fail: "Reprovado",
+    unscored: "Não comparado",
+    rejected: "Rejeitado",
+    exact: "Exato",
+    sizeDiffers: "Tamanho diferente",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "Como verificamos esses arquivos",
+    compareCode: "Código de comparação de pixels",
+    comparison:
+      "Um PSD pode parecer correto e ainda ser mais difícil de editar. Para ser aprovado, a imagem precisava parecer correta nos dois editores e manter uma camada adicionada ao voltar para o Photoshop.",
+    compositor:
+      "O Compositor não conseguiu abrir os três arquivos 32-bit. Ele avisou sobre a maioria das alterações, ignorou camadas de Brilho/Contraste, Exposição, Inverter e Limiar e não mostrou efeito visível para Curvas.",
+    posterScope:
+      "Em exemplos separados, o Compositor 2.1.1 alterou as cores da nebulosa e cortou o nome da cidade, enquanto a versão 1.9.5 transformou o título de um pôster em pixels na exportação. Usamos o app do PhotoCraft para Mac nas comparações de nome da cidade, máscara, recorte e pincel.",
+    sampleScope:
+      "Cada um dos 26 arquivos de exemplo de código aberto isola um recurso, portanto esses resultados não mostram como projetos grandes abrem. Nossa única edição no PhotoCraft 0.24.6 ou no Compositor 2.1.1 para Mac foi uma camada vazia, então não testamos alterações em máscaras, texto ou filtros.",
+    exclusions:
+      "Três arquivos 32-bit precisavam de uma comparação de cores diferente, e uma prancheta foi exportada em tamanhos diferentes. Excluímos esses quatro.",
+    photoshopMisses:
+      "No PhotoCraft, cerca de um em cada dez pixels excedeu o limite em padrões e Matiz/Saturação. As outras três falhas envolveram máscaras, recorte e mesclagem.",
+    omegaResult:
+      "Com o ajuste de exposição vermelha oculto, as exportações da Nebulosa de Ômega no Photoshop e no PhotoCraft para Mac diferiram em no máximo seis níveis por canal de cor.",
+    thresholdKey:
+      "O número abaixo de Aprovado ou Reprovado mostra a maior diferença de cor, seja no app ou de volta no Photoshop depois de salvar. Esses exemplos são separados da arte acima.",
+    psdMethod:
+      "Comparamos os valores de vermelho, verde e azul de cada pixel em uma escala de 0 a 255. As porcentagens abaixo mostram quanto da exportação do PhotoCraft diferiu em mais de oito níveis em qualquer canal.",
+    compositorCopies:
+      "O Compositor 2.1.1 abriu 23 dos mesmos 26 arquivos, ignorando camadas de Brilho/Contraste, Exposição, Inverter e Limiar e sem mostrar efeito para Curvas. Não salvamos cópias que já pareciam erradas.",
+    psdFile: "PSD de origem",
+    threshold: "PhotoCraft · Área fora da tolerância",
+    whatWeChecked: "O que verificamos",
+    switchHeading: "O que posso trazer do Photoshop para {{apps}}?",
+    switchOr: "{{a}} ou {{b}}",
+    switchBring: "O que você traz",
+    switchLead:
+      "**Alguns designs PSD perdem textura, brilho ou sombreamento em outro editor.** Nem o PhotoCraft nem o Compositor reproduzem todos os efeitos do Photoshop.",
+    switchRowTemplates: "Modelos do Photoshop",
+    switchLookedRight: "{{passed}} de {{total}} pareceram corretos",
+    switchRowLayer: "Mover ou ocultar uma camada neles",
+    switchKeptEditable: "Mantido, ainda editável",
+    switchKeptLessEditable: "Mantido, mas menos editável",
+    switchRow32Bit: "PSDs 32-bit",
+    switchOpenedSmall: "Abriu nosso pequeno arquivo de teste",
+    switchDidntOpen: "Não abriu",
+    switchNoteWebSamples:
+      "**Na edição web do PhotoCraft (0.24.6), 12 de 22 pequenos arquivos de exemplo PSD corresponderam exatamente às cores do Photoshop.** Outros cinco ficaram dentro de oito níveis por canal de cor (17 de 22 nessa faixa), excluindo três arquivos 32-bit e um com corte diferente; esses exemplos são separados dos modelos. ",
+    switchNoteResultsLink: "Resultados",
+    switchNoteBackInPs:
+      "**Um arquivo pode parecer diferente no PhotoCraft e ainda ficar correto de volta no Photoshop.** Todos os 23 exemplos de oito bits corresponderam exatamente aos originais de volta no Photoshop. Adicionamos apenas uma camada vazia na edição web. Todos os 26 arquivos reabriram com essa camada, as mesmas dimensões, profundidade de cor e tipos de camada. ",
+    switchNoteBackInPsLink: "Arquivos de volta no Photoshop",
+    photoshopVerdict:
+      "**Escolha o PhotoCraft para camadas e atalhos familiares.** Você pode devolver um PSD em camadas para revisões, mas confira primeiro no Photoshop.\n\nEscolha o Compositor para edições rápidas no Mac se preferir um espaço de trabalho mais simples e geralmente entregar uma imagem finalizada. Escolha o GIMP para filtros e scripts.\n\nMantenha o Photoshop quando um cliente precisar que cada parte de um PSD continue editável ou quando sua equipe depender de plug-ins, ações ou mockups reutilizáveis com Smart Objects.",
+    furtherReading: "Leitura complementar",
+    viewSources: "Ver fontes",
+    hideSources: "Ocultar fontes",
+    voiceLabel: "Um mockup de cartão de visitas nos dois editores",
+    voiceBody:
+      "No teste da Polygonus, o Photoshop CC 2015 ainda conseguiu editar o texto e os Smart Objects depois que o PhotoCraft salvou o arquivo. Editar o texto dentro do PhotoCraft 0.23.1 redefiniu a formatação.",
+    source0: "Testes de compatibilidade PSD do PhotoCraft",
+    source1: "Lacunas de plug-ins e formatos do PhotoCraft",
+    source2: "Teste de reabertura no Photoshop com PhotoCraft 0.15.1",
+    source3: "Guia da Adobe sobre Smart Objects",
+    source4: "Processamento em lote no Photoshop",
+    source5: "Planos e preços da Adobe",
   },
 } satisfies PluralLocaleMessages;
 

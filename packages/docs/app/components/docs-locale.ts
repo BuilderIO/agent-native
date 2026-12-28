@@ -173,6 +173,13 @@ export function sitePathForLocale(
     : `/${localeSegment(docsLocale)}${unprefixedPath}`;
 }
 
+/** Localize Store destinations without rewriting queries, fragments or external URLs. */
+export function localizeStoreHref(href: string, locale: unknown) {
+  return href.replace(/^\/apps\/[^?#]*/, (path) =>
+    sitePathForLocale(path, locale),
+  );
+}
+
 export function localizeDocsHref(href: string, locale: DocsLocale): string {
   const suffixIndex = href.search(/[?#]/);
   const path = suffixIndex === -1 ? href : href.slice(0, suffixIndex);

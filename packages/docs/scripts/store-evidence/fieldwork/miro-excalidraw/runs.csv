@@ -1,0 +1,37 @@
+app,task,round,ms,counts
+Miro,"Open a board with 1,600 notes",1,3188.8,yes
+Miro,"Open a board with 1,600 notes",2,3380.2,yes
+Miro,"Open a board with 1,600 notes",3,3242.5,yes
+Excalidraw,"Open a board with 1,600 notes",1,241.9,yes
+Excalidraw,"Open a board with 1,600 notes",2,276.1,yes
+Excalidraw,"Open a board with 1,600 notes",3,246.6,yes
+Miro,"Duplicate all 1,600 notes",1,1656.1,yes
+Miro,"Duplicate all 1,600 notes",2,1556.2,yes
+Miro,"Duplicate all 1,600 notes",3,1543.5,yes
+Excalidraw,"Duplicate all 1,600 notes",1,311.7,yes
+Excalidraw,"Duplicate all 1,600 notes",2,269.4,yes
+Excalidraw,"Duplicate all 1,600 notes",3,312.8,yes
+Miro,Add ten 12-megapixel photos,1,4439.1,yes
+Miro,Add ten 12-megapixel photos,2,4401.6,yes
+Miro,Add ten 12-megapixel photos,3,4419.2,yes
+Excalidraw,Add ten 12-megapixel photos,1,1768.8,yes
+Excalidraw,Add ten 12-megapixel photos,2,1691.7,yes
+Excalidraw,Add ten 12-megapixel photos,3,1764.6,yes
+Miro,"Delete the 1,600 copies",1,178.6,no
+Miro,"Delete the 1,600 copies",2,168.8,no
+Miro,"Delete the 1,600 copies",3,174.0,no
+Excalidraw,"Delete the 1,600 copies",1,103.8,no
+Excalidraw,"Delete the 1,600 copies",2,104.4,no
+Excalidraw,"Delete the 1,600 copies",3,107.4,no
+Miro,Export a PNG,1,246.5,no
+Miro,Export a PNG,2,290.2,no
+Miro,Export a PNG,3,301.9,no
+Excalidraw,Export a PNG,1,361.6,no
+Excalidraw,Export a PNG,2,361.8,no
+Excalidraw,Export a PNG,3,363.3,no
+Miro,Zoom from 100% to the whole board,1,209.6,no
+Miro,Zoom from 100% to the whole board,2,213.7,no
+Miro,Zoom from 100% to the whole board,3,212.8,no
+Excalidraw,Zoom from 100% to the whole board,1,277.1,no
+Excalidraw,Zoom from 100% to the whole board,2,244.0,no
+Excalidraw,Zoom from 100% to the whole board,3,257.2,no

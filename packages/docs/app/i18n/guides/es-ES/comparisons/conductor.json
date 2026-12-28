@@ -409,8 +409,8 @@
       "t": "**Cámbiate a T3 Code** si usas Windows o Linux, tienes un móvil Android o necesitas varios repositorios en una misma tarea.\n\n**Cámbiate a Emdash** si quieres seguir trabajando de una forma parecida a como lo haces en Conductor. Cada tarea tiene su propia copia del proyecto, con los cambios y la solicitud de incorporación de cambios en una sola ventana. Es gratis en Mac, Windows y Linux.\n\n**Quédate con Conductor** si quieres que los agentes trabajen en la nube sin tener que ocuparte de un servidor, o si ya te resulta cómodo su proceso desde la tarea hasta la solicitud de incorporación de cambios fusionada.\n\nAgent-Native Desktop, que desarrollamos nosotros, está basado en T3 Code."
     },
     "cmp:conductor:method": {
-      "h": "4e85f4cffa60",
-      "t": "Conductor obtiene medio punto por los trabajos en la nube, que requieren al menos un plan Pro.\n\nVersiones para la comparativa de funciones. Conductor 0.107.2, T3 Code 0.1.17 (Beta) y Emdash v1.2.24, diciembre de 2026. Las funciones y los precios proceden de las páginas propias de cada producto, leídas el 24 de diciembre de 2026.\n\nPuntuación de funciones. Un punto si hay compatibilidad, medio si es parcial, ninguno si falta, en 13 filas. Conductor obtiene 10, T3 Code 12 y Emdash 9.5. Emdash pierde puntos porque no tiene aplicación para teléfono ni chat compartido, mantiene un repositorio por proyecto y necesita una máquina remota tuya para seguir trabajando con el portátil cerrado.\n\nCompatibilidad. T3 Code 0.1.18 y Emdash 1.2.26 guardaron nuestra edición en 10 de 10 proyectos npm publicados. En el editor de Archivos de cada aplicación añadimos la palabra “Example” y un espacio al principio de cada descripción en package.json. Comparamos los 74 archivos byte a byte. Solo cambiaron las 10 descripciones. Esta prueba independiente cubre guardar ediciones sin un agente de IA. No reabrimos los proyectos en Conductor.\n\nComentarios de usuarios. La mayoría de los informes sobre Conductor y T3 Code procede de Hacker News. Sin Hacker News solo quedarían 5 de los 55 informes de Conductor, demasiado pocos para una nota. Los elogios y las críticas a Conductor estaban casi a partes iguales. Un informe positivo vale un punto y uno mixto medio. La lista pública de incidencias de T3 Code solo recoge problemas, así que no cuenta. Una nota de comentarios necesita 3 informes de primera mano.\n\nDesarrollo. El número de meses con una versión pública con fecha, de los últimos 12 meses completos, o todos los meses completos desde la primera versión si ese periodo es más corto. Conductor tuvo versiones en 12 de 12 meses. T3 Code publicó una versión en cada uno de los ocho meses completos de abril a noviembre de 2026. Emdash tuvo una versión de escritorio estable en cada uno de los 12 meses de diciembre de 2025 a noviembre de 2026.\n\nImágenes. Todas las imágenes de Conductor y T3 Code son de sus propios fabricantes y algunas muestran proyectos inventados. Nosotros tomamos las dos imágenes de Emdash en un Mac. La tienda que aparece es inventada e hicimos los cambios a mano, sin un agente. No usamos una cuenta de Conductor, así que nada de lo que decimos sobre Conductor procede de nuestras propias pruebas. Para la comparativa de funciones usamos la documentación y los informes de usuarios de T3 Code, y la documentación y el código de Emdash.\n\nClaude redactó esta guía, GPT la editó y los modelos Gemini y Muse ayudaron a ordenar las reseñas de usuarios. Conductor ahora forma parte de Meta, que también produce Muse, y Anthropic, OpenAI y Google tienen sus propias aplicaciones para ejecutar agentes de codificación."
+      "h": "00d07cffbb53",
+      "t": "Conductor obtiene medio punto por los trabajos en la nube, que requieren al menos un plan Pro.\n\nVersiones para la comparativa de funciones. Conductor 0.107.2, T3 Code 0.1.17 (Beta) y Emdash v1.2.24, diciembre de 2026. Las funciones y los precios proceden de las páginas propias de cada producto, leídas el 24 de diciembre de 2026.\n\nPuntuación de funciones. Un punto si hay compatibilidad, medio si es parcial, ninguno si falta, en 13 filas. Conductor obtiene 10, T3 Code 12 y Emdash 9.5. Emdash pierde puntos porque no tiene aplicación para teléfono ni chat compartido, mantiene un repositorio por proyecto y necesita una máquina remota tuya para seguir trabajando con el portátil cerrado.\n\nCompatibilidad. T3 Code 0.1.18 y Emdash 1.2.26 guardaron nuestra edición en 10 de 10 proyectos npm publicados. En el editor de Archivos de cada aplicación añadimos la palabra “Example” y un espacio al principio de cada descripción en package.json. Comparamos los 74 archivos byte a byte. Solo cambiaron las 10 descripciones. Esta prueba independiente cubre guardar ediciones sin un agente de IA. No reabrimos los proyectos en Conductor.\n\nComentarios de usuarios. La mayoría de los informes sobre Conductor y T3 Code procede de Hacker News. Sin Hacker News solo quedarían 5 de los 55 informes de Conductor, demasiado pocos para una nota. Los elogios y las críticas a Conductor estaban casi a partes iguales. Un informe positivo vale un punto y uno mixto medio. La lista pública de incidencias de T3 Code solo recoge problemas, así que no cuenta. Una nota de comentarios necesita 3 informes de primera mano.\n\nDesarrollo. El número de meses con una versión pública con fecha, de los últimos 12 meses completos, o todos los meses completos desde la primera versión si ese periodo es más corto. Conductor tuvo versiones en 12 de 12 meses. T3 Code publicó una versión en cada uno de los ocho meses completos de abril a noviembre de 2026. Emdash tuvo una versión de escritorio estable en cada uno de los 12 meses de diciembre de 2025 a noviembre de 2026.\n\nImágenes. Todas las imágenes de Conductor y T3 Code son de sus propios fabricantes y algunas muestran proyectos inventados. Nosotros tomamos las dos imágenes de Emdash en un Mac. La tienda que aparece es inventada e hicimos los cambios a mano, sin un agente. Usamos una cuenta gratuita de Conductor para la prueba de velocidad. También probamos a importar un chat de Codex sin terminar desde Conductor a T3 Code. Para la comparativa de funciones usamos la documentación y los informes de usuarios de T3 Code, y la documentación y el código de Emdash.\n\nClaude redactó esta guía, GPT la editó y los modelos Gemini y Muse ayudaron a ordenar las reseñas de usuarios. Conductor ahora forma parte de Meta, que también produce Muse, y Anthropic, OpenAI y Google tienen sus propias aplicaciones para ejecutar agentes de codificación."
     },
     "cmp:conductor:row:separate-copies.note": {
       "h": "121170ce0e3d",
@@ -636,14 +636,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/conductor:Conductor:Performance.s": {
-      "h": "f87c0c9377d3",
-      "t": "No pudimos cronometrar Conductor 0.107.2 porque la primera pantalla solo nos permitía continuar si creábamos una cuenta, así que no pudimos abrir un proyecto sin una cuenta."
-    },
-    "gr:alternatives/conductor:Conductor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
     "cmp:conductor:fb[1].q[4].text": {
       "h": "fcbe264e277e",
       "t": "Lo instalé en mi portátil, configuré el túnel de t3 connect desde mi teléfono y puedo ejecutar varios agentes/hilos en mi portátil desde cualquier lugar."
@@ -657,42 +649,58 @@
       "t": "Flujo de trabajo de Conductor"
     },
     "orig:conductor:perf.summary": {
-      "h": "a616ff16229d",
-      "t": "T3 Code imprimió cuatro millones de líneas en 1.20 segundos y Emdash tardó 2.29 segundos. T3 Code también reabrió el proyecto antes."
+      "h": "e8df90b67aa8",
+      "t": "Conductor volvió a abrirse y clonó un proyecto antes. T3 Code mostró mucho antes un archivo muy grande en su terminal."
     },
     "orig:conductor:perf.scope": {
       "h": "d2a466439f03",
       "t": "Cinco rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "orig:conductor:perf.method": {
-      "h": "f71dbc963d25",
-      "t": "Usamos T3 Code Beta 0.1.17 y Emdash 1.2.24 con un proyecto Git local de muestra en un Mac M4 con 16 GB de memoria y macOS 26.6.2. Dejamos la red activada, pero no hicimos llamadas a modelos ni pushes. Sumamos 12 ciclos desde el clic para abrir un terminal hasta que el nuevo indicador de comandos tenía el foco y desde el cierre hasta que el indicador de comandos original recuperaba el foco, incluida la confirmación de T3 Code. Cronometramos la impresión de un archivo de 88 MB desde que se pulsaba Enter hasta la última línea y un indicador de comandos nuevo. Después de cerrar la aplicación, cronometramos cada inicio hasta que aparecía el nombre del proyecto y el control del terminal se podía usar. Emdash restaura el terminal automáticamente. En T3 Code haces clic para abrirlo. Comprobamos el indicador de comandos después de cronometrar. T3 Code fue primero en las rondas impares. Añadimos la cuarta y la quinta ronda porque un terminal tardó 1.05 segundos en abrirse en la segunda ronda, lo que llevó el total de esa ronda a 2.15 segundos. Conservamos las cinco rondas, incluida la variación del 91.7% en esa tarea."
+      "h": "8eedb6aff191",
+      "t": "Usamos T3 Code Beta 0.1.17 y Conductor 0.107.2 en un Mac con M4, 16 GB de memoria y macOS 27.0.1, y se turnaron para empezar. Grabamos la pantalla a 60 fotogramas por segundo y cronometramos cada tarea desde una pulsación o un clic hasta el último cambio en la ventana de la app. Para el archivo, escribimos un comando que muestra un archivo de 22 MB y 1.000.000 de líneas, y cronometramos desde que pulsamos Retorno hasta que aparecieron la última línea y un nuevo indicador. Para reabrir, cerramos las dos apps y cronometramos desde el clic en el icono del Dock hasta que se dibujó el chat vacío del proyecto más reciente. Para clonar, copiamos un proyecto de 21.501 archivos desde un servidor Git en el mismo Mac y cronometramos hasta que se dibujó el chat vacío del proyecto nuevo. Cada ronda añadió un proyecto más a cada app. En T3 Code, reabrir y clonar terminaron cuando apareció el nombre de la rama. El terminal de T3 Code es un panel ancho en la parte inferior y el de Conductor es más estrecho, en un lateral. Añadir una carpeta de proyecto y abrir la lista de cambios llevó menos de un segundo en las dos apps, así que ninguna de las dos cuenta."
     },
     "orig:conductor:perf.limits": {
-      "h": "25154db89870",
-      "t": "Probamos el trabajo local en el terminal frente a Emdash. Conductor no estaba en la prueba y no cronometramos las respuestas de la IA."
+      "h": "81d674f95f3a",
+      "t": "Solo cronometramos trabajo en el Mac, no respuestas de la IA."
     },
     "orig:conductor:perf.evidence": {
-      "h": "b766b5aaa688",
-      "t": "Cómo cronometramos los terminales y cada ejecución"
+      "h": "79dae7b411bf",
+      "t": "Cómo cronometramos las dos apps y cada ejecución"
     },
     "cmp:conductor:trial.scope": {
       "h": "d2a466439f03",
       "t": "Cinco rondas por tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "a616ff16229d",
-      "t": "T3 Code imprimió cuatro millones de líneas en 1.20 segundos y Emdash tardó 2.29 segundos. T3 Code también reabrió el proyecto antes."
+      "h": "e8df90b67aa8",
+      "t": "Conductor volvió a abrirse y clonó un proyecto antes. T3 Code mostró mucho antes un archivo muy grande en su terminal."
     },
     "cmp:conductor:trial.method": {
-      "h": "f71dbc963d25",
-      "t": "Usamos T3 Code Beta 0.1.17 y Emdash 1.2.24 con un proyecto Git local de muestra en un Mac M4 con 16 GB de memoria y macOS 26.6.2. Dejamos la red activada, pero no hicimos llamadas a modelos ni pushes. Sumamos 12 ciclos desde el clic para abrir un terminal hasta que el nuevo indicador de comandos tenía el foco y desde el cierre hasta que el indicador de comandos original recuperaba el foco, incluida la confirmación de T3 Code. Cronometramos la impresión de un archivo de 88 MB desde que se pulsaba Enter hasta la última línea y un indicador de comandos nuevo. Después de cerrar la aplicación, cronometramos cada inicio hasta que aparecía el nombre del proyecto y el control del terminal se podía usar. Emdash restaura el terminal automáticamente. En T3 Code haces clic para abrirlo. Comprobamos el indicador de comandos después de cronometrar. T3 Code fue primero en las rondas impares. Añadimos la cuarta y la quinta ronda porque un terminal tardó 1.05 segundos en abrirse en la segunda ronda, lo que llevó el total de esa ronda a 2.15 segundos. Conservamos las cinco rondas, incluida la variación del 91.7% en esa tarea."
+      "h": "8eedb6aff191",
+      "t": "Usamos T3 Code Beta 0.1.17 y Conductor 0.107.2 en un Mac con M4, 16 GB de memoria y macOS 27.0.1, y se turnaron para empezar. Grabamos la pantalla a 60 fotogramas por segundo y cronometramos cada tarea desde una pulsación o un clic hasta el último cambio en la ventana de la app. Para el archivo, escribimos un comando que muestra un archivo de 22 MB y 1.000.000 de líneas, y cronometramos desde que pulsamos Retorno hasta que aparecieron la última línea y un nuevo indicador. Para reabrir, cerramos las dos apps y cronometramos desde el clic en el icono del Dock hasta que se dibujó el chat vacío del proyecto más reciente. Para clonar, copiamos un proyecto de 21.501 archivos desde un servidor Git en el mismo Mac y cronometramos hasta que se dibujó el chat vacío del proyecto nuevo. Cada ronda añadió un proyecto más a cada app. En T3 Code, reabrir y clonar terminaron cuando apareció el nombre de la rama. El terminal de T3 Code es un panel ancho en la parte inferior y el de Conductor es más estrecho, en un lateral. Añadir una carpeta de proyecto y abrir la lista de cambios llevó menos de un segundo en las dos apps, así que ninguna de las dos cuenta."
     },
-    "cmp:conductor:trial.gn[T3 Code]": {
+    "cmp:conductor:trial.gn[Emdash]": {
       "h": "3d7daa783cf5",
       "t": "Comparamos T3 Code y Emdash en un solo Mac M4 usando comandos locales en el terminal y un reinicio del proyecto. Conductor quedó fuera de esta prueba."
     },
-    "cmp:conductor:trial.gn[Emdash]": {
+    "cmp:conductor:add[0].scope": {
+      "h": "d2a466439f03",
+      "t": "Cinco rondas por tarea · Mac · 27 de diciembre de 2026"
+    },
+    "cmp:conductor:add[0].summary": {
+      "h": "a616ff16229d",
+      "t": "T3 Code imprimió cuatro millones de líneas en 1.20 segundos y Emdash tardó 2.29 segundos. T3 Code también reabrió el proyecto antes."
+    },
+    "cmp:conductor:add[0].method": {
+      "h": "0ed30ee3af76",
+      "t": "Usamos T3 Code Beta 0.1.17 y Emdash 1.2.24 con un proyecto Git local de muestra en un Mac M4 con 16 GB de memoria y macOS 26.6.2. Dejamos la red activada, pero no hicimos llamadas a modelos ni pushes. Sumamos 12 ciclos desde el clic para abrir un terminal hasta que el nuevo indicador de comandos tenía el foco y desde el cierre hasta que el indicador de comandos original recuperaba el foco, incluida la confirmación de T3 Code. Cronometramos la impresión de un archivo de 88 MB desde que se pulsaba Enter hasta la última línea y un indicador de comandos nuevo. Después de cerrar la aplicación, cronometramos cada inicio hasta que aparecía el nombre del proyecto y el control del terminal se podía usar. Emdash restaura el terminal automáticamente. En T3 Code haces clic para abrirlo. Comprobamos el indicador de comandos después de cronometrar. T3 Code fue primero en las rondas impares. Añadimos la cuarta y la quinta ronda porque un terminal tardó 1.05 segundos en abrirse en la segunda ronda, lo que llevó el total de esa ronda a 2.15 segundos. Conservamos las cinco rondas, incluida la variación del 91.7% en esa tarea. Cronometramos Emdash frente a T3 Code, no directamente frente a Conductor. Para su nota de velocidad tomamos cómo quedó Emdash respecto a T3 Code y lo aplicamos al resultado de T3 Code frente a Conductor. Esto supone que la diferencia entre las dos sería la misma en las tareas de Conductor, algo que no medimos."
+    },
+    "cmp:conductor:add[0].gn[T3 Code]": {
+      "h": "3d7daa783cf5",
+      "t": "Comparamos T3 Code y Emdash en un solo Mac M4 usando comandos locales en el terminal y un reinicio del proyecto. Conductor quedó fuera de esta prueba."
+    },
+    "cmp:conductor:add[0].gn[Emdash]": {
       "h": "3d7daa783cf5",
       "t": "Comparamos T3 Code y Emdash en un solo Mac M4 usando comandos locales en el terminal y un reinicio del proyecto. Conductor quedó fuera de esta prueba."
     }

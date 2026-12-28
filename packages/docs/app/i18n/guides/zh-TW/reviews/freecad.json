@@ -89,12 +89,12 @@
       "t": "FreeCAD 中紅黑相間的 3D 印表機工具頭位於導軌上，左側列出零件"
     },
     "rev:freecad:slides[0].alt": {
-      "h": "360ecd2c4103",
-      "t": "FreeCAD 爆炸視圖，展示一個虛構渡輪模型的零件分解。"
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
     },
     "rev:freecad:slides[0].clip.alt": {
-      "h": "360ecd2c4103",
-      "t": "FreeCAD 爆炸視圖，展示一個虛構渡輪模型的零件分解。"
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
     },
     "rev:freecad:slides[1].alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "FreeCAD 中的灰色支架有兩個孔。視圖從斜角轉為正上方，再轉回來。"
     },
     "rev:freecad:perf": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**開啟和匯出大型 STEP 組件時，SolidCraft 感覺比 FreeCAD 靈敏得多。** FreeCAD 縮放整個模型時略快一點，不過在該任務中當機過一次。\n\nSOLIDWORKS 只在 Windows 上執行，所以這裡沒有計時，其他機型上的速度也可能不同。"
+      "h": "d47871d84ad6",
+      "t": "**在 Windows 上用 4,000 個零件的模型做三項工作，SolidCraft 全部最快。** 開啟模型、匯出模型和移動一個零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。開啟和移動零件時 SOLIDWORKS 快於 FreeCAD，匯出時 FreeCAD 快得多。\n\n這只是一個由許多相同零件組成的模型，其他模型的速度可能不同。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",
@@ -157,8 +157,8 @@
       "t": "最後更新日期：2026 年 12 月。"
     },
     "rev:freecad:method[8][0]": {
-      "h": "5924e05ed5cb",
-      "t": "SOLIDWORKS 是自家格式的參照標準，因此我們沒有另外測試。整體評分中，SOLIDWORKS 以滿分計。"
+      "h": "96f512dcc7ca",
+      "t": "SOLIDWORKS 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:freecad:cred[0].text": {
       "h": "a25a28ec6ca2",
@@ -225,12 +225,12 @@
       "t": "展開彎曲零件時可以匯出孔洞挖除完整的平面 DXF（我們的保留了全部五個），不過我們沒有彎折實體零件來驗證折彎餘量。"
     },
     "rev:freecad:story:resize-a-part.heading": {
-      "h": "2f179b8c53ff",
-      "t": "修改零件容易嗎？"
+      "h": "425e8ddafd5c",
+      "t": "我能在不重畫孔的情況下調整零件大小嗎？"
     },
     "rev:freecad:story:resize-a-part.body": {
-      "h": "93ae98a03722",
-      "t": "**FreeCAD 適用於由同一草圖建立的零件家族。** 將尺寸連結到試算表，就能更改大小而不必重畫孔位。\n\n更改由哪個試算表儲存格控制零件厚度，可以調整本體大小，同時保持凹槽和通孔對齊。\n\n如果下一版依賴 SOLIDWORKS 草圖，請保留原始檔。我們試過的原生零件都無法開啟，而且我們尚未驗證草圖或組件配合能否轉移。"
+      "h": "ba988eecc42c",
+      "t": "**一張草圖可以驅動一整系列零件。** 把它的尺寸連到試算表儲存格，在那裡更改數值即可。\n\n變更控制零件厚度的試算表儲存格，可以調整主體大小，同時保持凹槽和貫通孔對齊。\n\n若下一個版本依賴 SOLIDWORKS 草圖，請保留原始檔案。我們嘗試的原生零件都無法開啟，也尚未驗證草圖或組件配合關係是否能轉移。"
     },
     "rev:freecad:story:resize-a-part.img[0].alt": {
       "h": "6467d3256200",
@@ -249,8 +249,8 @@
       "t": "我可以檢查零件是否能組合在一起嗎？"
     },
     "rev:freecad:story:moving-assembly.body": {
-      "h": "b00c44668681",
-      "t": "**您可以檢查零件如何移動，以及彼此在哪裡重疊。**接頭可以讓插銷沿軸線滑動，爆炸圖則能幫助他人組裝零件。\n\n要檢查間隙，請在特定位置選取兩個零件。我們尚未確認系統會在整個移動過程中自動偵測碰撞。"
+      "h": "37a2ee64c5f2",
+      "t": "**你可以檢查零件如何移動，以及會在哪裡重疊。** 接合點可以讓插銷沿著軸線滑動，分解檢視則顯示每個零件的裝配位置。注意那兩顆螺絲如何沿著各自的軸線從板件中抬起。\n\n要檢查間隙時，請在特定位置選取兩個零件。我們還沒有驗證整個運動過程中是否能自動偵測碰撞。"
     },
     "rev:freecad:story:moving-assembly.img[0].alt": {
       "h": "1585f041570d",
@@ -494,39 +494,39 @@
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
-      "t": "**商用 SOLIDWORKS 的 Design Standard 方案，美國單一使用者每年起價 $2,820**，未含當地稅金。\n\nProfessional 方案每年 $3,456，增加寫實算圖功能。Premium 方案每年 $4,716，增加電纜佈線功能。\n\n個人專案可使用 SOLIDWORKS for Makers，每年 $48。商用 SOLIDWORKS 無法開啟原生 Makers 檔案。\n\n價格查詢日期：2026 年 12 月。"
+      "t": "**商用 SOLIDWORKS 的 Design Standard 方案，美國單一使用者每年起價 $2,820**，未含當地稅金。\n\nProfessional 方案每年 $3,456，增加逼真渲染功能。Premium 方案每年 $4,716，增加電纜佈線功能。\n\n個人專案可選 SOLIDWORKS for Makers，每年 $48。商用 SOLIDWORKS 無法開啟 Makers 原生檔案。\n\n價格查詢日期：2026 年 12 月。"
     },
     "orig:solidworks:guideLink": {
       "h": "41705c39216b",
-      "t": "查看免費的 SOLIDWORKS 替代方案"
+      "t": "查看 SOLIDWORKS 免費替代方案"
     },
     "orig:solidworks:slides[0].alt": {
       "h": "ac0833fe0ed3",
-      "t": "SOLIDWORKS 中的機台控制面板，小型緊固件以藍色選取"
+      "t": "SOLIDWORKS 中的機台控制面板，藍色選取了小型緊固件"
     },
     "orig:solidworks:slides[1].alt": {
       "h": "2c4408c6be0e",
-      "t": "SOLIDWORKS 中，電纜穿過透明的電子設備外殼"
+      "t": "SOLIDWORKS 中可透視的電子設備外殼，電纜已佈線其中"
     },
     "orig:solidworks:slides[1].caption": {
       "h": "fbb2498de6a7",
       "t": "需要 Premium 方案。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**相較於 FreeCAD，SolidCraft 用起來很快**，尤其是在開啟大型模型時。在 SolidCraft 中，我們大約一秒就能看到完整模型；FreeCAD 則要八秒。\n\nSolidCraft 匯出模型所花的時間也大約只有一半。FreeCAD 調整模型大小快了半秒，不過執行這項工作時當機了一次。\n\n我們在 Mac 上測試了一個大型模型。SOLIDWORKS 在 Windows 上執行，我們沒有測量它的速度。"
+      "h": "d47871d84ad6",
+      "t": "**在 Windows 上用 4,000 個零件的模型做三項工作，SolidCraft 全部最快。** 開啟模型、匯出模型和移動一個零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。開啟和移動零件時 SOLIDWORKS 快於 FreeCAD，匯出時 FreeCAD 快得多。\n\n這只是一個由許多相同零件組成的模型，其他模型的速度可能不同。"
     },
     "orig:solidworks:perf.scope": {
-      "h": "a691251ea6ff",
-      "t": "三項工作各自使用一個包含 4,000 個零件的模型，重複三次後的中位時間 · 2026 年 12 月 25 日"
+      "h": "428ce516df11",
+      "t": "4,000 個零件模型三項工作的中位時間 · 2026 年 12 月 27 日"
     },
     "orig:solidworks:perf.method": {
-      "h": "9a01649e6e0b",
-      "t": "2026 年 12 月 25 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上，用同一個檔案為 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac 應用程式計時。每個應用程式的每項工作都執行三次，採用中間值。當畫面停止變化或檔案寫入完成時，計時停止。每項工作都給應用程式 0.1 秒的寬限時間，不扣分。另一位檢查者在不知道時間的情況下，檢視了練習畫面。每次匯出後，我們都重新開啟檔案並檢查全部 4,000 個零件。模型是 32.6 MB 的 STEP 檔，包含 4,000 個相同的鑽孔板件，由我們自己的指令碼建立。\n\n開啟時間從匯入視窗中最後一次點擊開始，直到整個模型顯示完成為止。將大小加倍的時間，則是把每次點擊或按鍵後的等待時間加總：包括放大預覽顯示前的等待，以及按下 OK 後的等待。在 FreeCAD 中，還包括確認原點後等候縮放欄位出現的時間。匯出時間從點擊 Save 開始，直到檔案完整寫入為止。FreeCAD 將大小加倍的工作提早約半秒完成。SolidCraft 匯出花了 0.7 秒，FreeCAD 則花了 1.4 秒。我們沒有測量 SOLIDWORKS。"
+      "h": "485ffcf9bd82",
+      "t": "2026 年 12 月 27 日，我們在同一部租用的 Windows 電腦（Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543）上用同一個檔案測試 SOLIDWORKS Design Professional for Makers 2027 SP0.0、FreeCAD 26.3.0 和 SolidCraft 0.71.0。模型是用我們自己的指令碼產生的 32.6 MB STEP 檔案，包含 4,000 片相同的鑽孔板。每款應用程式都將它當成一組 4,000 個實體開啟，並使用自己的畫面指令。三項工作是：開啟模型、原樣匯出為 STEP、將一片角落的板移動 10 mm。每款應用程式的每項工作至少做三次，取中間值。SolidCraft 做了四輪，其他應用程式三輪；四輪時取中間兩個時間的平均值。計時從執行指令的那次點擊開始，到畫面不再變化且應用程式恢復回應，或匯出檔案寫完時結束。會自行消失的通知不計入。每項工作有 0.1 秒寬限，不扣分。每次開啟前，我們都清除 SolidCraft 儲存的匯入副本。每次移動都是開啟檔案後的第一次修改。雖然預覽已顯示移動結果，FreeCAD 在按下確定後仍花了約 11 秒才套用；在一次練習中，先改過同一片板之後，這次移動只花了半秒。"
     },
     "orig:solidworks:perf.limits": {
-      "h": "549e344e3655",
-      "t": "FreeCAD 在四次計時嘗試中當機一次，發生在將大小加倍的第二個步驟。我們不知道當機原因。測試指令碼可能有影響。我們排除那次嘗試並重做該輪，只有重做的結果列入計分。先前另一次未計時的嘗試中，FreeCAD 在我們點擊 OK 縮放模型時也曾當機。另外，在其他未計時的嘗試中，我們正常結束 FreeCAD 後，macOS 顯示「FreeCAD quit unexpectedly」。若當時已先匯出檔案，檔案就已完整寫入。\n\nSolidCraft 的匯出視窗開啟時，計時開始前就已完成部分匯出工作。若把這些工作也加進兩個應用程式的時間，評分和各項工作的最快應用程式都不變（FreeCAD 45.6，SolidCraft 97.5）。若只加到其中一個應用程式，FreeCAD 的分數會落在 40.8 到 47.4 之間，仍是 D。\n\n在 FreeCAD 練習的兩個步驟中，檢查者比我們的計時器早看到完成畫面：開啟時早 0.46 秒，將大小加倍時早 0.16 秒。扣除這些時間後，FreeCAD 得分為 43.3，SolidCraft 為 96.4。等第都沒有變。SolidCraft 在 Open 視窗中等待時，仍持續使用一個處理器核心約 14% 的效能。我們在任何列入計分的測試前，都為兩個應用程式提高了這類背景工作的限制。放大後的模型位置有所不同：FreeCAD 以原點為中心縮放，SolidCraft 則以模型中心為基準。兩者大小相同。計分前，我們停止或擱置了另外十二次嘗試，沒有一次是因為任一應用程式出錯。"
+      "h": "40ebe2008234",
+      "t": "我們原本也打算測試將所有零件尺寸放大一倍。練習時 SOLIDWORKS 未能在 10 分鐘限時內完成（花了約 14 分鐘），FreeCAD 當機兩次，因此刪去這項工作。SOLIDWORKS 保留 3D Interconnect 的預設值。開啟後它會詢問是否執行匯入診斷，開啟時間到這個提示為止。螢幕角落的一次閃爍讓計時停得太晚，我們據此更正了 SOLIDWORKS 的一次開啟時間。我們透過遠端桌面操作電腦，但計時在電腦本機進行。租用的電腦在 SolidCraft 第五輪之前自行關機。第五輪無論結果如何都不會改變任何評級。"
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
@@ -534,51 +534,51 @@
     },
     "orig:solidworks:st:resize-a-part.heading": {
       "h": "fdd8c7bf05ff",
-      "t": "可以只根據一個尺寸調整零件，而不用重新繪製孔洞嗎？"
+      "t": "能不能只改一個尺寸就調整零件，而不必重新畫孔？"
     },
     "orig:solidworks:st:resize-a-part.body": {
       "h": "56e8f549eab2",
-      "t": "在 Linux 上使用 FreeCAD 可以，只要將厚度連結到試算表儲存格。**設為 14、16 和 22 mm 時，托架的凹槽和兩個螺紋孔都保持在原位**，不過每種尺寸仍需編輯儲存格參照。SolidCraft 的建模指南說明了如何從草圖尺寸更新相依特徵；我們尚未在這個零件上測試。"
+      "t": "在 Linux 上的 FreeCAD 可以，只要將厚度連結到試算表儲存格。**設定為 14、16 和 22 mm 時，載具的凹槽和兩個螺紋孔都維持在原位**，不過每次設定尺寸時仍要編輯儲存格參照。SolidCraft 的建模指南說明，可以透過草圖尺寸更新相依特徵；我們尚未在這個零件上測試。"
     },
     "orig:solidworks:st:resize-a-part.img[0].alt": {
       "h": "6467d3256200",
-      "t": "FreeCAD 草圖中以紅色標示板件的寬度和深度"
+      "t": "FreeCAD 的草圖以紅色標示板件的寬度和深度"
     },
     "orig:solidworks:st:resize-a-part.img[1].alt": {
       "h": "d127ddca0c68",
-      "t": "托架旁的 FreeCAD 試算表，選取了 22 mm 的儲存格"
+      "t": "載具放在 FreeCAD 試算表旁，已選取 22 mm 的儲存格"
     },
     "orig:solidworks:st:resize-a-part.img[2].alt": {
       "h": "c49a0feb9c31",
-      "t": "FreeCAD 中孔內螺旋螺紋的近照"
+      "t": "FreeCAD 中，孔內螺旋螺紋的近距離畫面"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "將工程圖送到加工廠前，應該檢查哪些項目？"
+      "h": "d662a2760e1c",
+      "t": "FreeCAD 施工圖還缺少什麼？"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "我們的 FreeCAD 工程圖在 PDF 中保留了全部四個視圖和六個尺寸。送出前，**請檢查標題欄中的範例材料和公差值**。我們的圖面仍需要補上孔洞標註和凹槽深度。在另一個支架上，我們檢查了兩個零件是否重疊。藍色月牙形區域標示出它們在該位置會互相碰撞。我們沒有測試完整的運動範圍。"
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD 的圖紙範本在標題列中預設填了佔位用的材質和公差數值。**我們匯出的 PDF 保留了全部四個視圖和六個尺寸，但仍缺少孔位標註和凹袋深度。\n\nFreeCAD 也能標示兩個選取零件在固定位置的重疊處，如圖中的藍色新月形所示。我們沒有測試在完整運動範圍內的碰撞偵測。"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
-      "t": "FreeCAD 中的 A3 圖紙，顯示托架的四個視圖和六個尺寸"
+      "t": "FreeCAD 中的 A3 圖紙，顯示載具的四個視圖和六個尺寸"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
       "h": "85074ccb3de7",
-      "t": "FreeCAD 中中央孔旁的藍色月牙形區域，標示出重疊的材料"
+      "t": "FreeCAD 中，中央孔旁的藍色月牙形區域標出重疊的材料"
     },
     "orig:solidworks:st:milling-simulation.heading": {
       "h": "4121ea486599",
-      "t": "切削金屬前，可以檢查 CNC 刀具會留下什麼嗎？"
+      "t": "切割金屬前，能不能先檢查 CNC 刀具會留下什麼？"
     },
     "orig:solidworks:st:milling-simulation.body": {
       "h": "4be7ffc76f85",
-      "t": "**虛擬刀具在角落留下了兩條細屑。**FreeCAD 讓我們在切削金屬前就發現了它們。GRBL 程式涵蓋了凹槽和外緣，螺紋孔則留給另一道工序。FreeCAD 提示找不到機器。我們沒有確認切削設定，也沒有在銑床上執行程式。SolidCraft 將加工功能列在開發藍圖上。"
+      "t": "**虛擬刀具在角落留下了兩條薄片。**FreeCAD 讓我們能在切割金屬前發現它們。GRBL 程式涵蓋凹槽和外緣，螺紋孔則留給另一道工序。FreeCAD 提醒我們找不到機台。我們沒有確認切割設定，也沒有在銑床上執行程式。SolidCraft 將加工功能列在開發路線圖中。"
     },
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
-      "t": "FreeCAD 模擬畫面，刀具抬高在凹槽上方，角落留有狹窄的細條"
+      "t": "FreeCAD 的模擬畫面，刀具抬在凹槽上方，角落留有狹窄條帶"
     },
     "gr:reviews/freecad:FreeCAD:Compatibility.s": {
       "h": "942597cc0972",
@@ -588,13 +588,9 @@
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
     },
-    "gr:reviews/freecad:SOLIDWORKS:Performance.s": {
-      "h": "5da366f0cba4",
-      "t": "SOLIDWORKS 只支援 Windows，因此我們無法在與 FreeCAD 相同的 Mac 上為它計時。"
-    },
-    "gr:reviews/freecad:SOLIDWORKS:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
+    "rev:freecad:story:moving-assembly.clip.alt": {
+      "h": "e567ed1ac76f",
+      "t": "在 FreeCAD 的分解圖中，兩顆螺絲從板件上被抬起。"
     }
   }
 }

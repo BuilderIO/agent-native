@@ -169,8 +169,8 @@
       "t": "암호로 보호된 섹션과 원래 페이지 날짜는 가져오지 않습니다."
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "확인된 항목 없음"
+      "h": "3397774f9fef",
+      "t": "되돌릴 방법 없음"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "손바닥과 펜 버튼 문제에 관한 신고"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "NoteCraft에서 노트를 다시 찾을 수 있나요?"
+      "h": "43fed2711ea2",
+      "t": "자리에서 이탈하지 않고 페이지 전반을 검색할 수 있나요?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",
@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "OneNote에 로그인하지 않아 속도를 측정할 전자필기장이 없었습니다."
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트 안 함"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "지금까지 공개 리뷰가 1건뿐입니다."
@@ -365,8 +357,8 @@
       "t": "Homebrew에서는 저희가 확인한 12개월 각각에 Mac용 OneNote의 새 버전이 나열되어 있습니다."
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft가 약 4분의 1초에 노트를 열었습니다. AFFiNE은 17.5초가 걸렸습니다.** 약 176,000단어인 만든 노트 하나이며, 더 짧은 노트에서는 훨씬 비슷하게 느껴질 수 있습니다. NoteCraft는 노트 전체를 저장했지만 일반 텍스트 사본은 표의 단어 1,332개를 모두 빼먹었으므로 대신 HTML 내보내기 시간을 쟀습니다."
+      "h": "29a97bb1ce11",
+      "t": "**NoteCraft는 176,000단어짜리 메모를 약 5분의 1초에 붙여넣었습니다.** OneNote는 3초 조금 넘게 필요했습니다. 메모 전체를 잘라내고 자르기를 되돌리는 것도 NoteCraft에서는 5분의 1초 이하가 걸렸습니다. OneNote에서는 각각 약 1.5초가 걸렸습니다.\n\n**NoteCraft는 메모 전체를 거의 즉시 열었습니다. AFFiNE에서는 대기가 거의 18초였습니다.** 이 176,000단어 예제보다 일상적인 메모에서는 격차가 더 작을 수 있습니다. NoteCraft에서 표 텍스트를 유지하려면 HTML을 선택하세요. 저장된 메모는 완전했지만, 일반 텍스트 내보내기는 표의 단어 1,332개를 모두 잃었습니다. 여기서 내보내기 시간은 HTML에 대한 것입니다."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -383,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "저희는 2026년 12월 Mac에서 직접 만든 노트들로 NoteCraft 0.0.42를 사용했습니다. 학생들이 공개적으로 공유한 강의 노트북 5개에 가져오기 도구를 실행해 그중 하나를 NoteCraft에서 열기도 했습니다. 2026년 12월 24일에는 Mac에서 Agent-Native Desktop 0.2.2099의 NoteCraft 0.0.34를 시도했습니다. 종료하고 다시 연 뒤 File을 클릭해 노트북을 내보내려고 했습니다."
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "가상의 다섯 페이지 노트북이 열린 NoteCraft Desktop 0.0.42에서 Search all pages에 Aurora를 입력하면 페이지 옆에 결과 드롭다운이 열리고 다섯 개 일치 중 일치하는 closing-notes 스니펫이 강조 표시되며, 검색을 지우면 열린 페이지로 돌아갑니다"
     }
   }
 }

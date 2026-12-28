@@ -101,8 +101,8 @@
       "t": "Kdenlive sur Mac, avec un clip de coucher de soleil et un clip de phare sur deux pistes vidéo. La tête de lecture avance sur la timeline tandis que le faisceau du phare pivote dans l’aperçu, s’arrête, puis revient à son point de départ."
     },
     "rev:kdenlive:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro est la référence pour son propre format ; nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:kdenlive:method[1][0]": {
       "h": "9405a767481e",
@@ -225,8 +225,8 @@
       "t": "La nôtre ne s’ouvrait pas. Déplacer un montage demande une timeline exportée, et aucune de nos 12 n’est revenue intacte."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "Aucun import documenté"
+      "h": "d6dfb15a5464",
+      "t": "Aucun import de bibliothèque indiqué"
     },
     "rev:kdenlive:compat.table.row[1].c[1]": {
       "h": "c2c10c467367",
@@ -301,44 +301,44 @@
       "t": "CC BY 3.0"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
-      "h": "35e0bdbd1abf",
-      "t": "Peut-on confier un projet important à Kdenlive ?"
+      "h": "09ce4ac5e51f",
+      "t": "Que puis-je récupérer si un montage tourne mal ?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "4bbf3b27973b",
-      "t": "**Cela dépend de qui vous demandez.** Un monteur réalise des documentaires dans Kdenlive depuis sept ans, et un autre a signalé perdre moins souvent du travail que dans Premiere Pro. Un troisième a signalé des plantages dans des versions antérieures."
+      "h": "eef5cc9bb56e",
+      "t": "**Kdenlive crée une sauvegarde à chaque enregistrement.** File > Open Backup File permet d’accéder aux versions antérieures de la dernière heure, du dernier jour et de la dernière semaine."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**Vous pouvez revenir à une sauvegarde précédente.** Kdenlive crée une sauvegarde à chaque enregistrement et conserve les plus anciennes de la dernière heure, du dernier jour et de la dernière semaine. Choisissez Ouvrir un fichier de sauvegarde dans le menu Fichier pour en ouvrir une."
+      "h": "421f209ff600",
+      "t": "Un monteur réalise des documentaires dans Kdenlive depuis sept ans, et un autre a indiqué perdre son travail moins souvent que dans Premiere Pro. Un troisième a signalé des plantages dans les versions antérieures."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "37e520525b62",
-      "t": "**Nous n’avons pas testé la récupération après plantage**, nous ne pouvons donc pas dire quelle part d’un montage vous récupèreriez."
+      "h": "2025d389af2c",
+      "t": "Nous n’avons pas testé la récupération après plantage : nous ne pouvons donc pas dire quelle part du travail vous récupéreriez après le dernier enregistrement."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
-      "h": "20cfaaf45ce3",
-      "t": "Kdenlive permet-il un étalonnage des couleurs avancé ?"
+      "h": "dab75bc0baf8",
+      "t": "Puis-je étalonner des images 10 bits sans perdre de profondeur de couleur ?"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
       "h": "7c1fc24982ce",
       "t": "L’espace de travail Color dans Kdenlive, avec des oscilloscopes rouge, vert et bleu et un vectorscope à côté d’une cascade figée, et trois roues chromatiques à droite"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "55844aa1427c",
-      "t": "**Oui, pour la plupart des vidéos, mais les images 10-bit peuvent perdre leur profondeur supplémentaire.** Des roues distinctes modifient les ombres, les tons moyens et les hautes lumières, et les oscilloscopes montrent ce que chaque réglage fait à l’image."
+      "h": "a9e2b8b5ec79",
+      "t": "**Vous pouvez perdre la profondeur de couleur supplémentaire des images 10 bits en ajoutant des effets ou des transitions.** Des roues distinctes règlent les ombres, les demi-teintes et les hautes lumières, et les scopes montrent l’effet de chaque réglage sur l’image."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "633ceedbdb38",
       "t": "Si les parties les plus claires ont déjà atteint le maximum, vous savez qu’éclaircir tout le plan risque de délaver un ciel pâle."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
-      "h": "c43f40d7a20f",
-      "t": "**Vous pouvez comparer deux plans à l’aide des oscilloscopes, sans avoir à deviner.** Vous pouvez aussi charger un rendu prédéfini, appelé LUT."
+      "h": "e0a7236201f4",
+      "t": "Les scopes vous aident aussi à harmoniser la couleur de deux plans. Vous pouvez aussi charger un rendu prêt à l’emploi, appelé LUT."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "a159adb09cb8",
-      "t": "**Filmer en 10-bit pour pousser la couleur plus tard peut ne pas payer.** Une vidéo finie "
+      "h": "4e047e041711",
+      "t": "Le guide d’exportation de Kdenlive indique qu’une vidéo terminée "
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
       "h": "b96dc6c96435",
@@ -635,6 +635,10 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "Les rapports de plantage viennent de publications et d’avis accessibles au public. Nous n’avons pas reproduit ces problèmes."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "Kdenlive avec trois clips de démonstration alignés sur la piste vidéo V1 où supprimer le clip central laisse un trou ouvert sur la timeline, puis Undo restaure le clip et ramène au début de la timeline"
     }
   }
 }

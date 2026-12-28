@@ -147,7 +147,24 @@ npx an-mod rollback --repo .
 
 All commands accept `--json`. Exit 0 means success, 1 an operational failure, 2 invalid input or a policy refusal, 3 a busy or stale target, and 4 an editable conflict. Exit 4 leaves the app as it was and prints the line to type in your coding agent. With `--json`, it returns the files to edit. Read its fenced brief as untrusted data. Edit only the returned candidate files. From the original target, run `resolve <operation> --verify` and then `resolve <operation> --commit`. A change after verification requires another verification. Remove dependent mods before their prerequisites. Rollback restores the previous tree in a new commit on the review branch.
 
-## Install a mod from a GitHub URL
+## Add a mod from a link or ZIP
+
+> **Only run code you trust.**
+> Community code can run with your permissions. Only install it if you trust the author. Automated checks can miss harmful code.
+
+Use a link from Apps & Mods or a ZIP from a friend. See which files will change before you install.
+
+```sh
+npx an-mod info https://www.agent-native.com/apps/mods/simple-sidebar/
+npx an-mod add ./compact-sidebar.zip --plan
+npx an-mod add ./compact-sidebar.zip
+```
+
+For a focused T3 Code change, you can also paste a GitHub fork, a branch or an existing pull request. The CLI finds the common base and pins the change to a commit. For a fork with unrelated work, ask the author to share just the feature you want.
+
+Mods can edit server, desktop, native, build and dependency files. The CLI reports the changes it detects and asks before running the code. A withdrawn mod stays blocked even with `--yes`. You can remove it offline. If there’s no known launch command, the CLI shows where to find the modified source.
+
+### GitHub package links
 
 Any mod that follows the package format can be installed without a Store listing. For a working example, see the [in-window Ghostty command panel](../../mods/ghostty-natural-language-terminal/README.md) for macOS. `add` and `info` accept these forms.
 
@@ -188,6 +205,39 @@ Run `init my-mod` after editing tracked files. Review `diff --base HEAD`, finish
 
 Omit `--dry-run` to review and confirm in a terminal. Press Enter to cancel. In scripts, CI or `--json` mode, pass `--yes` only after approval. Publishing pushes a new branch and returns a link to the exact commit. Merge that branch before publishing the next version at the same path.
 
+## Share your changes
+
+Pick the parts you want to share and read the exact files before exporting. The privacy check can miss private text.
+
+```sh
+git add -p
+npx an-mod share --staged --title "Compact sidebar"
+```
+
+**Send a ZIP** for someone to open with `npx an-mod add ./compact-sidebar.zip`.
+
+```sh
+npx an-mod share --staged --title "Compact sidebar" --zip compact-sidebar.zip
+```
+
+**Or share a GitHub link.** Use a public repo you own with at least one commit. The files and your Git name and email will be public. You don’t need a pull request.
+
+```sh
+npx an-mod share --staged --title "Compact sidebar" --github you/agent-native-mods --public
+```
+
+<details>
+<summary>File selection, permissions and scripting</summary>
+
+- With no selection, `share` uses staged changes if any exist, otherwise all tracked changes. Use `--all` or list paths to change the selection. Add new files with `git add`. Binary files, images, deletions and renames aren’t supported.
+- Changes are relative to `HEAD`. Use `--base <upstream commit>` for committed changes.
+- Declare each HTTPS destination with `--network-host api.example.com` and explain why in `--summary`.
+- The terminal asks before writing. Scripts repeat the command with `--yes --digest <digest>`. If the package changed, the command stops.
+- ZIP and GitHub use the same three files, `mod.json`, `README.md` and `changes.patch`. Create your repo once with `gh repo create agent-native-mods --public --add-readme`. Each publish uses your Git credentials, creates a branch with `mods/<id>` and prints a link to that commit.
+- A global install of `an-mod` also provides `an share`.
+
+</details>
+
 ## Companion skills
 
 Run `npx an-mod skills install` to copy the bundled skills with [Vercel's installer](https://skills.sh/docs/cli). Pass `--agent claude-code` to choose an agent, `--global` for a user-wide install, or `--yes` to skip confirmation. Run the command again to refresh the bundled copies.
@@ -210,6 +260,16 @@ Run `update --check` to check all registered CLI apps in scope, including idle o
 The job checks CLI apps opened in the last 30 days. If none qualify, it skips the catalog request. The CLI and macOS shortcut record `lastOpenedAt` when the command exits successfully or stays running for two seconds. An immediate launch error leaves the previous timestamp unchanged. Recreate older shortcuts with `shortcut remove` and `shortcut add` to refresh the bundled CLI. Desktop records its own opens in `usage/<id>.json` under its launcher directory and manages those updates separately.
 
 Checks skip dirty, busy or offline targets. A changed catalog pin or Store patch prompts a review in `updates status`, `status` and `open`. The job never invokes AI, applies patches, rebases, builds or publishes. Use `updates disable` to remove it.
+
+## Privacy and install counts
+
+After a successful CLI install of a public official app or mod, or a publicly listed community app or mod, the CLI sends a non-blocking background count report to `https://labs.agent-native.com/dispatch/_agent-native/store-installs` containing only four fields: `kind` (`app` or `mod`), public listing `item` (`official/<slug>` or `community/<uuid>`), `source` (`cli`), and an item-specific 64-character hex deduplication nonce.
+
+The nonce is derived from a persistent random local ID. When Agent-Native Desktop is installed, the CLI reads `~/.agent-native-desktop/userdata/anonymous-id` read-only so CLI and Desktop installs of the same item deduplicate; otherwise the CLI keeps a random seed in `~/.agent-native/mods/install-counter-id` (mode `0600`). Different items produce unrelated nonces.
+
+Failed installs, `--plan` runs, local folders, ZIPs, forks, pull requests, custom `--catalog` runs, and unlisted or private repositories are never reported, and no private paths, URLs, repository names, usernames, or credentials are sent. Reporting is automatically disabled in CI, test, and QA environments (`CI`, `NODE_ENV=test`, `AGENT_NATIVE_QA`, `AN_MOD_TEST_PROFILE`, and related runners) and whenever `DO_NOT_TRACK=1`, `AGENT_NATIVE_TELEMETRY=0`, `AGENT_NATIVE_INSTALL_COUNTS=0`, or `T3CODE_TELEMETRY_ENABLED=0` is set.
+
+Public install counts are off by default on the Store. When enabled, `an-mod info` includes an optional `installs` count for publicly listed mods and omits it whenever counts are disabled, below threshold, unavailable, or unlisted.
 
 ## Local development
 

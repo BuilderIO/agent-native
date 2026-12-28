@@ -18,7 +18,7 @@ export const zettlr: AppGuide = {
     good: [
       "**Citing a source takes a few letters.** Type @ and part of a name, pick the book, and Zettlr builds the reference list from a Zotero library. Typora has no Zotero link of its own.",
       "**Separate chapters become one document.** Put them in a project, choose their order and save them all as one file.",
-      "**Our heading edits left the rest of the text alone.** Saved files kept every word, even when they looked different on screen (tested on Linux).",
+      "**Changing a heading left the rest of the text intact.** On Linux, even files that looked different on screen kept every word when saved.",
     ],
     bad: [
       "**Autosave is off at first.** A forced quit on Linux loses unsaved work. Turn autosave on before you write anything.",
@@ -28,10 +28,9 @@ export const zettlr: AppGuide = {
     ],
   },
   edition: "Tested December 2026 on Mac and Linux",
-  speed:
-    "Timed on a Mac against Typora, six rounds each. On Linux against MarkText, Zettlr got a D (34.4), because MarkText exports much faster.",
+  speed: "Timed on a Mac against MarkText and Typora.",
   performance:
-    "**On a Mac, Zettlr saved a whole book as a PDF in about 3.7 seconds, and Typora took about 6.2.** Cutting almost all of the book and saving took about 0.24 seconds in Zettlr and 1.86 in Typora. Typora was faster at saving the book as a web page (HTML), at about 1.9 seconds against 2.8. In a separate test on Linux against MarkText, Zettlr got a D (34.4), because MarkText exports much faster. That test is in our MarkText review.",
+    "**Zettlr cut most of a book and saved it far faster than MarkText or Typora on a Mac.** It saved the whole book as a PDF faster than Typora but slower than MarkText, and opened it almost as quickly as Typora.",
   choice: "A free Typora alternative for papers, theses and books",
   reason:
     "Zettlr keeps notes, sources and chapters in one place for free. **For a thesis, paper or book, that covers citations, linked notes and exporting the whole thing as one document.**",
@@ -108,7 +107,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "citations-in-zettlr",
       heading: "Does Zettlr work with Zotero?",
-      body: "**Yes, and it’s a strong reason to choose Zettlr for a thesis.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style.",
+      body: "**You can cite a book from your Zotero library without leaving your draft.** Type @ and part of a name to bring up a book, then press Tab to add it.\n\nThe books you’ve cited are listed beside your page, and the finished list appears in your school’s or journal’s style when you export. Typora has no Zotero link of its own.\n\n**Zotero needs some setup first.** You save your library to a file, and a free Zotero add-on called Better BibTeX can keep that file up to date if you choose “Keep updated”.\n\nWe tried the suggestions with a small book file on Linux, not with Zotero itself, and citations look the same while you write, so export a page early to check the style.",
       images: [
         {
           label: "Zettlr on Linux, two books cited in a chapter",
@@ -179,7 +178,7 @@ export const zettlr: AppGuide = {
       kind: "images",
       id: "chapters-in-zettlr",
       heading: "Can Zettlr turn chapters into one document?",
-      body: "**Chapters in separate files become one book.** Choose the files and their order in a project.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe haven’t exported a finished book from it. Typora users have asked for a way to combine files, and the request is still open.",
+      body: "**A project lets you choose which chapters to include and in what order.** Each chapter can stay in its own file.\n\nYou can leave out notes and earlier drafts even if they’re in the same folder. If you rename a chapter or add one, update the list yourself.\n\nWe haven’t exported a finished book from it. Typora users have asked for a way to combine files, and the request is still open.",
       images: [
         {
           label: "A chapter open in Preview in Zettlr on Linux",

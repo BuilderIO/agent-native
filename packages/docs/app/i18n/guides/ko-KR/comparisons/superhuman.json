@@ -460,14 +460,6 @@
       "h": "5f1009f86533",
       "t": "공개 기록 없음"
     },
-    "gr:alternatives/superhuman:Superhuman:Performance.s": {
-      "h": "6390bc643520",
-      "t": "이 앱들의 속도를 측정하지 않았습니다. Superhuman은 유료 요금제가 필요합니다."
-    },
-    "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "시험하지 않음"
-    },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",
       "t": "**계정 간 통합 받은편지함이 없습니다.** Superhuman은 여러 Gmail 및 Microsoft 365 계정을 연결할 수 있지만, 커뮤니티 책임자는 여러 계정을 하나의 받은편지함으로 합칠 계획이 없다고 밝혔습니다."
@@ -545,8 +537,8 @@
       "t": "Superhuman 커뮤니티 게시물"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "23adb68890fe",
-      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급 문자를 받았습니다. Superhuman은 그 테스트에 포함되지 않았습니다. Linux에서 만든 메시지 100,000개가 든 로컬 폴더로 시간을 쟀습니다. Outlook은 시간을 재지 않았습니다. MailCraft의 데스크톱 앱을 측정했고, 브라우저나 Mac 에디션은 측정하지 않았습니다. Thunderbird의 검색은 Quick Filter였습니다. Thunderbird는 첫 결과까지만 세어도 여전히 D를 받습니다."
+      "h": "fdde67ce4255",
+      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급을 받았습니다. Superhuman은 그 테스트에 포함되지 않았습니다. Linux 비교에서는 가상의 메시지 100,000개로 만든 로컬 폴더를 사용했습니다. 시간을 측정한 것은 MailCraft 데스크톱 앱이며, 브라우저판이나 Mac판이 아닙니다. Thunderbird의 검색은 Quick Filter였습니다. 첫 결과까지만 측정해도 Thunderbird는 여전히 D 등급을 받습니다."
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
@@ -556,9 +548,45 @@
       "h": "661dff04b06f",
       "t": "Thunderbird 클립: 가상의 Orders 폴더를 녹화한 영상입니다. 실제 메시지는 없습니다."
     },
-    "cmp:superhuman:speed[Agent-Native Mail]": {
-      "h": "8577b4ba11c3",
-      "t": "M4 Mac의 Chrome에서 대화 약 200개가 있는 환경에서 Gmail과 비교해 받은편지함, 검색, 메시지 44개짜리 스레드를 측정했습니다. Superhuman은 이 테스트에 포함되지 않았습니다."
+    "orig:superhuman:perf.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman은 새 메일을 읽는 데 더 빨랐습니다. 받은편지함과 개별 메시지 모두 1초 미만에 열렸습니다. Agent-Native Mail은 오래된 메일을 찾는 데 더 빨랐고, 검색 7개를 3분의 1 미만의 시간에 마쳤습니다."
+    },
+    "orig:superhuman:perf.scope": {
+      "h": "67559622f850",
+      "t": "받은편지함 5라운드, 나머지 작업마다 3라운드 · Mac · 2026년 12월 27일"
+    },
+    "orig:superhuman:perf.method": {
+      "h": "c733822262d3",
+      "t": "동일한 M4 Mac에서 Chrome 159로 같은 메일함을 열었고, Superhuman 공식 확장 프로그램과 Agent-Native Mail의 호스트 버전을 사용했습니다. 어느 앱을 먼저 실행할지는 번갈아 정했습니다. 로그인한 새 탭에서 링크를 여는 경우부터, 받은편지함 행 10개를 읽을 수 있게 되거나 메시지의 제목과 첫 줄을 볼 수 있게 될 때까지 시간을 측정했습니다. 서로 다른 제목으로 7차례 검색할 때는 타이핑과 멈춤 시간은 제외하고, Return 키를 누른 순간부터 일치하는 행이 보일 때까지의 대기 시간을 모두 합산했습니다."
+    },
+    "orig:superhuman:perf.limits": {
+      "h": "8c909c28e4e9",
+      "t": "시간에는 네트워크와 서버 지연이 포함되어 있습니다. Chrome이 캐시된 데이터를 재사용했을 수 있습니다. Mail의 받은편지함 시간은 22% 차이가 나서 두 앱 모두 라운드를 2개 더 추가했습니다. Mail은 50.53점을 받아 C 등급 기준인 50점을 간신히 넘었습니다. 라운드 하나씩 제외하면 Mail은 50.6점에서 50.9점, Superhuman은 85.3점에서 86.0점이 되었지만 어느 등급 문자도 바뀌지 않았습니다."
+    },
+    "orig:superhuman:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "두 앱과 모든 라운드의 측정 방법"
+    },
+    "cmp:superhuman:trial.scope": {
+      "h": "67559622f850",
+      "t": "받은편지함 5라운드, 나머지 작업마다 3라운드 · Mac · 2026년 12월 27일"
+    },
+    "cmp:superhuman:trial.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman은 새 메일을 읽는 데 더 빨랐습니다. 받은편지함과 개별 메시지 모두 1초 미만에 열렸습니다. Agent-Native Mail은 오래된 메일을 찾는 데 더 빨랐고, 검색 7개를 3분의 1 미만의 시간에 마쳤습니다."
+    },
+    "cmp:superhuman:trial.method": {
+      "h": "f295aaed30b8",
+      "t": "동일한 M4 Mac에서 Chrome 159로 같은 메일함을 열었고, Superhuman 공식 확장 프로그램과 Agent-Native Mail의 호스트 버전을 사용했습니다. 어느 앱을 먼저 실행할지는 번갈아 정했습니다. 로그인한 새 탭에서 링크를 여는 경우부터, 받은편지함 행 10개를 읽을 수 있게 되거나 메시지의 제목과 첫 줄을 볼 수 있게 될 때까지 시간을 측정했습니다. 서로 다른 제목으로 7차례 검색할 때는 타이핑과 멈춤 시간은 제외하고, Return 키를 누른 순간부터 일치하는 행이 보일 때까지의 대기 시간을 모두 합산했습니다. 시간에는 네트워크와 서버 지연이 포함되어 있습니다. Chrome이 캐시된 데이터를 재사용했을 수 있습니다. Mail의 받은편지함 시간은 22% 차이가 나서 두 앱 모두 라운드를 2개 더 추가했습니다. Mail은 50.53점을 받아 C 등급 기준인 50점을 간신히 넘었습니다. 라운드 하나씩 제외하면 Mail은 50.6점에서 50.9점, Superhuman은 85.3점에서 86.0점이 되었지만 어느 등급 문자도 바뀌지 않았습니다."
+    },
+    "cmp:superhuman:trial.gn[Superhuman]": {
+      "h": "0ccc21129731",
+      "t": "Superhuman은 Agent-Native Mail보다 받은편지함과 메시지를 더 빨리 열었습니다."
+    },
+    "cmp:superhuman:trial.gn[Agent-Native Mail]": {
+      "h": "267f5b8057eb",
+      "t": "Mail의 강점은 검색이었습니다. C 등급은 D에 가까웠지만, 어떤 라운드를 빼도 C를 유지했습니다."
     }
   }
 }

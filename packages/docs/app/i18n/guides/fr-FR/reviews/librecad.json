@@ -21,8 +21,8 @@
       "t": "LibreCAD est-il familier après AutoCAD ?"
     },
     "rev:librecad:body": {
-      "h": "974e29901491",
-      "t": "**Les calques et les points d’accroche semblent familiers, mais les raccourcis changent.** Vous pouvez toujours saisir un point par rapport au précédent avec @. Pour examiner un détail, Window Zoom encadre l’îlot de cuisine de 2,410 mm, et Auto Zoom ramène au plan complet."
+      "h": "9358543af2b6",
+      "t": "**Les calques et les accrochages semblent familiers, mais les raccourcis changent.** Vous pouvez toujours saisir un point par rapport au précédent avec @."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -185,8 +185,8 @@
       "t": "Dans notre première vue de deux autres fichiers, seul un coin était visible : nous n’avons donc pas pu juger leur apparence."
     },
     "rev:librecad:method[14][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD sert de référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:librecad:method[15][0]": {
       "h": "de3f6ea5727b",
@@ -249,8 +249,8 @@
       "t": "Puis-je modifier toutes les copies d’un symbole en même temps ?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**Modifiez un symbole une fois, et toutes ses copies sont mises à jour**, à condition qu’elles partagent un bloc.\n\nChaque insertion depuis le navigateur de bibliothèque crée un bloc indépendant. Placez les copies suivantes depuis la liste des blocs pour les garder liées."
+      "h": "dff4548e7b5d",
+      "t": "**Seules les copies qui partagent un bloc se mettent à jour ensemble.**\n\nChaque insertion depuis le Library Browser crée un bloc indépendant. Placez les copies suivantes depuis le Block List pour les garder liées."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -281,8 +281,8 @@
       "t": "Puis-je exporter un plan d’étage à l’échelle ?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**Oui, pour une seule feuille.** Avec les bonnes unités de dessin, notre PDF 1:50 correspondait à la longueur attendue au millimètre près.\n\nUne confusion entre mètres et millimètres peut quand même sembler convaincante dans l'aperçu. Nous n'avons mesuré que le PDF, pas une impression papier."
+      "h": "370e67b88d57",
+      "t": "Pour une seule feuille, oui. Avec les bonnes unités de dessin, **notre PDF 1:50 correspondait à la longueur attendue au millimètre près.**\n\nUne confusion entre mètres et millimètres peut paraître convaincante dans l’aperçu. Nous avons mesuré uniquement le PDF, pas une impression papier."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -591,6 +591,18 @@
     "rev:librecad:method[17][0]": {
       "h": "c336dee94253",
       "t": "Les commentaires cités ici proviennent de Hacker News. Dernière mise à jour : décembre 2026."
+    },
+    "rev:librecad:story:zoom-to-detail.heading": {
+      "h": "4e8e5ef74529",
+      "t": "Comment vérifier une cote sur un plan chargé ?"
+    },
+    "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
+      "h": "906205f9e377",
+      "t": "**Zoom fenêtre vous emmène directement au détail que vous encadrez.** Ici, il rend la largeur de 2,410 mm de l'îlot de cuisine facile à lire. Zoom automatique ramène tout le studio en vue."
+    },
+    "rev:librecad:story:zoom-to-detail.clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "Plan d’étage LibreCAD d’un studio fictif. Window Zoom encadre l’îlot de cuisine et affiche sa cote 2410, puis Auto Zoom ramène au plan complet."
     }
   }
 }

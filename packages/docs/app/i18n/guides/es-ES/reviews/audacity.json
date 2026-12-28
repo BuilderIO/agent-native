@@ -141,8 +141,8 @@
       "t": "**Los cortes y efectos de Audition no permanecen editables en Audacity.** Mover un proyecto implica exportar cada pista como audio, mientras que los archivos WAV editados volvieron intactos en Audition."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "Probado en archivos WAV mono cortos. Comprobamos cómo se veían las formas de onda en Audition, no cómo suenan."
+      "h": "2f5f09137923",
+      "t": "Este resultado cubre cómo se veían los archivos WAV mono cortos en la pantalla de forma de onda de Audition. No comparamos el sonido."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "Qué esperar"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "Exportar pistas como audio"
+      "h": "1229dbd0e5c8",
+      "t": "No se indica importación de sesiones"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "La ventana de reducción de ruido de Audacity, con un botón para aprender el ruido y controles deslizantes para ajustar cuánto eliminar"
+      "t": "La ventana de reducción de ruido en Audacity, con un botón para aprender el ruido y controles deslizantes para ajustar cuánto eliminar"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "¿Se puede mezclar una voz con música en Audacity?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**Sí, con una pista para la voz y otra para cada pieza de música.** En el episodio que se muestra bajo \"How does Audacity feel next to Adobe Audition?\", el narrador, el tema, la música de fondo y la música de cierre tienen cada uno un color."
+      "h": "4fb50cf8d305",
+      "t": "Nuestro podcast tiene cuatro pistas codificadas por colores. El narrador, la sintonía inicial, la música de fondo y la música final tienen cada uno su propio control de volumen."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**Puedes bajar el volumen de la música en el propio clip mientras suena la voz** y volver a subirlo cuando termina la voz."
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**No hay ventana de mezclador**, así que ajustas el volumen y los efectos pista a pista. Eso está bien para una entrevista. Para un programa con veinte pistas, Audition es más fácil de gestionar."
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "No hay ventana de mezclador, así que ajustas el volumen y los efectos pista a pista. Para una entrevista va bien. Para un programa con veinte pistas, Audition es más fácil de gestionar."
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "¿Puede quitar un pitido sin cortar las palabras de alrededor?"
+      "h": "006c1ef7bb7c",
+      "t": "¿Puedes eliminar un pitido que se solapa con la voz?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -460,33 +460,17 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction ejecutándose en Audacity 4.0.2 con audio sintético de banco de pruebas con una selección de perfil solo de ruido."
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "Audio sintético de banco de pruebas. Pausas recortadas; se reproduce más rápido que en tiempo real."
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction ejecutándose en Audacity 4.0.2 con audio sintético de banco de pruebas con una selección de perfil solo de ruido."
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "Audio sintético de banco de pruebas. Pausas recortadas; se reproduce más rápido que en tiempo real."
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "¿Puedes censurar una palabra con un pitido en Audacity?"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**Sí. Selecciona la palabra y luego elige Generar > Tono.** El tono rellena exactamente la parte que seleccionaste, así que el resto de la frase se queda donde estaba."
+      "h": "451a5079b4af",
+      "t": "Selecciona la palabra y elige Generate > Tone. **El pitido reemplaza la palabra sin desplazar el resto de la frase.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "La forma de onda de una frase hablada en Audacity 4, con la palabra Tuesday seleccionada"
+      "h": "72d1c16e4be1",
+      "t": "La forma de onda de una frase hablada en Audacity 4, con la palabra audio seleccionada"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",
@@ -519,6 +503,18 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Audacity 4.0.2 para Mac con una pista de introducción de pódcast generada con zumbido constante de 60 Hz y narración ficticia donde seleccionar la entrada solo de zumbido, obtener su perfil de ruido y aplicar Noise Reduction adelgaza la banda de zumbido mientras la narración permanece intacta, y luego deshacer restaura la gruesa forma de onda de zumbido"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Forma de onda del narrador de Audacity sobre la envolvente de volumen verde de la pista Theme que baja bajo la voz y vuelve a subir después, con etiquetas de pista visibles dentro de los clips"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "Envolvente de volumen"
     }
   }
 }

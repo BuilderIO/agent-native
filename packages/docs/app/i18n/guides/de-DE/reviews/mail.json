@@ -45,8 +45,8 @@
       "t": "**Probiere Agent-Native Mail aus, wenn du auf einem Computer mehrere Gmail-Konten jonglierst** und eine Suche über alle, eine Sichtung über die Tastatur und eigene Posteingangsaufteilungen willst, ohne deine Gmail-Adresse aufzugeben.\n\n**Bleibe bei Gmail, wenn du dich auf Offline-Zugriff in Chrome oder eine App für Handy und Desktop verlässt.** Wenn du nur weniger Unordnung in einem einzigen Posteingang willst, schalte zuerst Gmails Tabs Promotions und Social aus."
     },
     "rev:mail:feedback": {
-      "h": "e9e467846fc2",
-      "t": "Builder.io erstellt Agent-Native Mail und betreibt diese Seite. Wir bewerten unsere eigenen Apps nach denselben Regeln wie die anderen.\n\nBeschreibungen von Agent-Native Mail stammen aus dem Eintrag in Apps & Mods, dem Open-Source-Template-Code und unseren veröffentlichten Screenshots, alle mit synthetischer Mail. Wir haben ein Gmail-Konto getestet. Wir haben noch nicht versucht, über mehrere Konten hinweg zu suchen oder die abgebildeten Mods zu verwenden (Priority Inbox, Docked Compose, Unanswered questions und Split Reading Pane). Die Funktionsbeschreibungen von Gmail stammen von den Hilfeseiten von Google."
+      "h": "5b2d423181da",
+      "t": "Builder.io erstellt Agent-Native Mail und betreibt diese Website. Wir bewerten unsere eigenen Apps nach denselben Regeln wie die anderen.\n\nBeschreibungen von Agent-Native Mail stammen aus seinem Eintrag in Apps & Mods, seinem Open-Source-Vorlagencode und unseren veröffentlichten Screenshots, alle mit synthetischen E-Mails. Unsere Suchergebnisse decken ein einzelnes Gmail-Konto ab. Die Suche über Konten hinweg bleibt ungeprüft, ebenso die abgebildeten Mods (Priority Inbox, Docked Compose, Unanswered questions und Split Reading Pane). Die Funktionsbeschreibungen für Gmail stammen von Googles Hilfeseiten."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,8 +89,8 @@
       "t": "Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Ausrollung abgeschlossen war."
     },
     "rev:mail:method[1][0]": {
-      "h": "907d602441c3",
-      "t": "Wir haben den Eintrag in Apps & Mods, den Open-Source-Template-Code und unsere veröffentlichten Screenshots synthetischer Mail verwendet. Wir haben ein Gmail-Konto getestet. Wir haben noch nicht versucht, über mehrere Konten hinweg zu suchen oder die abgebildeten Mods zu verwenden."
+      "h": "c113f2fcc80a",
+      "t": "Wir haben seinen Eintrag in Apps & Mods, den Open-Source-Vorlagencode und unsere veröffentlichten Screenshots synthetischer E-Mails verwendet. Unsere Suchergebnisse decken ein einzelnes Gmail-Konto ab. Die Suche über Konten hinweg bleibt ungeprüft, ebenso die abgebildeten Mods."
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",
@@ -133,8 +133,8 @@
       "t": "Was dich erwartet"
     },
     "rev:mail:compat.table.row[0].c[0]": {
-      "h": "4e6c104d9eb4",
-      "t": "Im Eintrag aufgeführt, nicht getestet"
+      "h": "0f283902011f",
+      "t": "Anmeldung mit Google"
     },
     "rev:mail:compat.table.row[0].c[1]": {
       "h": "b48e6cc7cf40",
@@ -381,36 +381,36 @@
       "t": "Kann ich mehrere Gmail-Konten gleichzeitig durchsuchen?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Ja. Die Suche über mehrere Konten hinweg ist der Hauptworkflow, den die Web-App von Gmail dir nicht bietet.** Verbinde mehr als ein Gmail-Konto, und ein Posteingang zeigt deren Unterhaltungen zusammen, statt dich zwischen Tabs wechseln zu lassen.\n\nEine einzelne Suche deckt jedes verbundene Konto mit den Suchbegriffen ab, die du von Gmail kennst, wie from: und is:unread. Das Mail-Projekt dokumentiert dies, und wir haben die Suche nur mit einem Konto getestet."
+      "h": "a7b729e791a7",
+      "t": "**In der Dokumentation von Mail heißt es, eine Suche decke jedes verbundene Gmail-Konto ab.** Du kannst die Ergebnisse mit Gmail-Filtern wie from: und is:unread eingrenzen.\n\nEine Betreffsuche fand die richtige Unterhaltung in dem einen Postfach, das wir verbunden haben. Eine Suche über zwei Konten haben wir noch nicht getestet."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "Wie funktionieren Lesen, Antworten und Erledigen von Threads?"
+      "h": "fc40a42d19cd",
+      "t": "Kann ich meinen Posteingang leeren, ohne die Maus zu verwenden?"
     },
     "rev:mail:story:keyboard-triage.body": {
-      "h": "579fd02ee538",
-      "t": "**Du kannst lesen, antworten, zurückstellen und archivieren, ohne zur Maus zu greifen.** Deine Antwort steht direkt unter dem Nachrichtenverlauf, E markiert einen Thread als erledigt und H setzt eine Erinnerung.\n\nDie Checkliste, die eine übersehene Frage in diesem erfundenen Thread markiert, stammt vom optionalen Unanswered questions-Mod. Wir haben es nicht mit echter Mail getestet."
+      "h": "61d177212764",
+      "t": "**Drücke E, um einen Thread als erledigt zu markieren, oder H, um eine Erinnerung zu setzen.** Du kannst von der Tastatur aus lesen, antworten, zurückstellen und archivieren, mit deinem Entwurf direkt unter der Unterhaltung.\n\nDie Checkliste neben dem Entwurf stammt von der optionalen Mod Unanswered questions. Sie markiert eine übersehene Frage in diesem Beispiel-Thread."
     },
     "rev:mail:story:keyboard-triage.img[0].alt": {
       "h": "53c5a711be7d",
       "t": "Ein geöffneter synthetischer Thread in Agent-Native Mail mit einem Antwortentwurf, den Steuerelementen Send later und Remind me, Tastaturhinweisen am unteren Rand und dem optionalen Unanswered questions-Mod, das eine übersehene Frage markiert"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "Kann ich meinen Posteingang aufteilen, die Sortierung automatisieren oder neben der Liste lesen?"
+      "h": "3a2a46e82433",
+      "t": "Wie sortiere ich eingehende Mails in Tabs?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "23a4fb4471a5",
-      "t": "**Du kannst deine eigenen Posteingangs-Tabs erstellen und Sortierregeln in einfachen Worten beschreiben.** Add Split erstellt einen Tab für ein Thema oder eine Person, und Regeln können eingehende Mail labeln, archivieren, mit einem Stern versehen oder in den Papierkorb verschieben.\n\nGmail hat bereits einen Lesebereich in seinen Posteingangseinstellungen. Agent-Native Mail fügt einen über das hier gezeigte optionale Split Reading Pane-Mod hinzu, das wir nicht ausprobiert haben."
+      "h": "ff8b08c7f5bf",
+      "t": "**Wähle „Add Split“, um einer Person oder einem Thema einen eigenen Posteingang-Tab zu geben.** Du kannst eine Regel auch in einfachen Worten beschreiben, um eingehende Nachrichten zu etikettieren, zu archivieren, mit einem Stern zu versehen oder zu löschen.\n\nDas Lesen einer Nachricht neben dem Posteingang ist eine separate Funktion. Die optionale Split Reading Pane Mod fügt sie Mail hinzu. Gmail enthält einen Lesebereich in seinen Posteingang-Einstellungen."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "Agent-Native Mail mit einer synthetischen Konversationsliste und der Add Split-Schaltfläche links und einem geöffneten Thread rechts, mit dem optionalen Split Reading Pane-Mod"
+      "h": "c5ab48c4299e",
+      "t": "Das Formular “New Split Inbox” in Agent-Native Mail, mit “Studio reviews” als Tabname und “Studio review” als Betreff-Filter"
     },
     "rev:mail:perf": {
-      "h": "bbb771f17ecd",
-      "t": "Nachdem wir Agent-Native Mail behoben und am 27. Dezember erneut getestet hatten, erschienen die ersten zehn Posteingangszeilen in 1,52 Sekunden, gegenüber 17,92 Sekunden zuvor. Gmail brauchte 1,04 Sekunden. Mail öffnete die Unterhaltung mit 44 Nachrichten in 2,00 Sekunden und Gmail in 2,15 Sekunden."
+      "h": "5de15cc49eb1",
+      "t": "Gmail zeigte den Posteingang immer noch zuerst, um etwa eine halbe Sekunde. Der Abstand war früher viel größer. Unsere Korrektur vom 27. Dezember senkte die Wartezeit für die ersten zehn Zeilen in Agent-Native Mail von fast 18 Sekunden auf etwa anderthalb Sekunden. Beide Apps öffneten eine Konversation mit 44 Nachrichten in etwa zwei Sekunden."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
@@ -419,6 +419,10 @@
     "rev:mail:slides[1].caption": {
       "h": "342da78b4b1e",
       "t": "Gezeigt mit unserem Docked Compose-Mod."
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "Posteingang von Agent-Native Mail mit einem fiktiven Konto, in dem die Taste j per Tastatur nach unten durch den Posteingang bewegt, die Taste h das Menü Remind me mit hervorgehobener nächster Woche öffnet und Escape das Menü zurück zum Posteingang schließt"
     }
   }
 }

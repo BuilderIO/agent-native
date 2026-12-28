@@ -3,6 +3,18 @@
 All notable user-facing changes to Clips are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-27
+
+### Improved
+
+- Finished clips reopen and begin playing faster without waiting on sequential account or sidebar requests.
+- Brand-new recording links open from a static edge shell with a dead-center play button that starts playback reliably even while post-recording processing updates the video file.
+
+### Fixed
+
+- Trashed or newly private clips disappear from their shared and embedded pages within about two minutes, and brand-new recording links load their page data correctly.
+- Videos with no sound can now be trimmed and exported as MP4
+
 ## 2026-12-22
 
 ### Fixed
@@ -1260,16 +1272,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 ### Fixed
 
 - Shared clips now clearly show sign-in, let signed-in viewers comment, and use neutral messaging for confirmed no-audio transcripts.
-
-## 2026-08-14
-
-### Improved
-
-- Meetings now opens on your history instead of a wall of upcoming cards: past meetings with notes but no linked recording are back in the list, older ones keep loading as you go, and search reaches attendee names and transcript text so you can find a call by what was said in it.
-
-### Fixed
-
-- Long desktop recordings now complete or abort resumable uploads cleanly, preserve local recovery copies, and show the actual upload error when saving fails.
-- Clips now uses consistent text-only share controls with compact copy actions and an expandable Share with agents section across recordings and meetings.
 
 For the full list of updates, see the [changelog folder](./changelog/).

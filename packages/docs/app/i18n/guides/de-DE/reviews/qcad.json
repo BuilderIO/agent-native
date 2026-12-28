@@ -177,8 +177,8 @@
       "t": "QCAD Community fügte zu 14 der 18 Kopien, die es speicherte, einen leeren Seiten-Tab hinzu und zu 17 ungenutzte Linientypen. Alle 12 Zeichnungen, die in beiden Apps richtig aussahen, hatten beide Änderungen."
     },
     "rev:qcad:method[12][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD ist der Maßstab für das eigene Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:qcad:method[13][0]": {
       "h": "d39937f04d71",
@@ -261,12 +261,12 @@
       "t": "CC BY 3.0"
     },
     "rev:qcad:story:repeated-holes.heading": {
-      "h": "fdff40643337",
-      "t": "Lässt sich ein wiederholtes Bauteil überall gleichzeitig ändern?"
+      "h": "4190ace9c974",
+      "t": "Kann ich acht Schraubenlöcher in einem Arbeitsgang skalieren?"
     },
     "rev:qcad:story:repeated-holes.body": {
-      "h": "8beaaf8c1aeb",
-      "t": "**Bearbeiten Sie den Block einmal, und jede Kopie übernimmt die Änderung.** Wenn sich auch der Abstand ändert, müssen Sie das kreisförmige Muster erneut anordnen, da jede Kopie ihre eigene Position hat."
+      "h": "3cedaa1b4530",
+      "t": "**Wenn die Löcher Kopien eines Blocks sind, aktualisiert das Ändern ihres Durchmessers alle acht.** Ihre Positionen bleiben unverändert. Das Ändern des Abstands bedeutet, das kreisförmige Muster neu zu legen."
     },
     "rev:qcad:story:repeated-holes.img[0].alt": {
       "h": "15e753a95607",
@@ -293,8 +293,8 @@
       "t": "Kann man sich bei einer maßstabsgetreuen Zeichnung auf ein PDF verlassen?"
     },
     "rev:qcad:story:scaled-sheets.body": {
-      "h": "45a4a0d57431",
-      "t": "**QCAD hielt den Maßstab auf einer einblättrigen PDF genau**, aber ein fester Maßstab kann die Zeichnung über die druckbaren Ränder hinausschieben."
+      "h": "acb766c25e15",
+      "t": "**Unsere einblättrige A3-PDF lag innerhalb von 0.1 mm von der erwarteten Größe.** Bei 1:50 maß eine 13.6 m lange Spanne in der Datei 272.1 mm statt 272 mm. Wir haben sie nicht auf Papier gedruckt. Bei festem Maßstab kann ein größerer Plan über die druckbaren Ränder hinausragen."
     },
     "rev:qcad:story:scaled-sheets.img[0].alt": {
       "h": "7650d8ca33c2",

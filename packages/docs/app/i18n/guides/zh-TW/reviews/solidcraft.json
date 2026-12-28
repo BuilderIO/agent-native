@@ -41,8 +41,8 @@
       "t": "**原生 SOLIDWORKS 零件打不開。** STEP 副本能讓你在 SolidCraft 中編輯形狀，但會留下原始草圖和組合關係。"
     },
     "rev:solidcraft:takeaway": {
-      "h": "24026ddb1091",
-      "t": "**SolidCraft 適合你打算列印的新零件。** 草圖保持可編輯，它也能匯出 STL、3MF 和多檢視圖面，儘管我們自己尚未測試網格匯出。\n\n對於愛好專案，SOLIDWORKS 也提供每年 48 美元的 Makers 版本。商用 SOLIDWORKS 無法開啟原生 Makers 檔案。\n\n**如果客戶需要修改你的草圖或組件，請保留 SOLIDWORKS。** STEP 副本會留下設計歷史。\n\n如果你需要為銑床規劃切割，SOLIDWORKS 的訂閱包含基本銑削功能。FreeCAD 是這項工作的免費選項。"
+      "h": "4b3ad7ef47aa",
+      "t": "**SolidCraft 適合你要列印的新零件。**草圖可繼續編輯，它也可以匯出 STL、3MF 和多視圖圖紙。\n\n對於嗜好專案，SOLIDWORKS 也提供每年 48 美元的 Makers 版。商業版 SOLIDWORKS 無法打開 Makers 原生檔案。\n\n**如果客戶需要修改你的草圖或組件，請保留 SOLIDWORKS。**STEP 副本不會保留設計歷史。\n\n如果你需要為銑床規劃切割，SOLIDWORKS 的訂閱包含基本銑削功能。FreeCAD 是這項工作的免費選項。"
     },
     "rev:solidcraft:feedback": {
       "h": "9008acde0202",
@@ -81,8 +81,8 @@
       "t": "**銑削需要另一套工具。** SOLIDWORKS 訂閱方案包含基本銑削功能，而 SolidCraft 將加工功能列在開發規劃中。"
     },
     "rev:solidcraft:perf": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**開啟和匯出大型 STEP 組件時，SolidCraft 感覺比 FreeCAD 靈敏得多。** FreeCAD 縮放整個模型時略快一點，不過在該任務中當機過一次。\n\nSOLIDWORKS 只在 Windows 上執行，所以這裡沒有計時，其他機型上的速度也可能不同。"
+      "h": "d47871d84ad6",
+      "t": "**在 Windows 上用 4,000 個零件的模型做三項工作，SolidCraft 全部最快。** 開啟模型、匯出模型和移動一個零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。開啟和移動零件時 SOLIDWORKS 快於 FreeCAD，匯出時 FreeCAD 快得多。\n\n這只是一個由許多相同零件組成的模型，其他模型的速度可能不同。"
     },
     "rev:solidcraft:method[0][0]": {
       "h": "df3c66419458",
@@ -97,8 +97,8 @@
       "t": "我們在 SolidCraft 0.62.0 中儲存了剖面視圖。網格匯出圖片顯示的是 0.69.1 中的選項。兩張圖片都來自網頁版應用程式。"
     },
     "rev:solidcraft:method[3][0]": {
-      "h": "992d40bf72fb",
-      "t": "SOLIDWORKS 在「整體」評分中，其原生格式獲得滿分。我們沒有另外測試這項目。"
+      "h": "9576d3bcdc23",
+      "t": "SLDPRT 是 SOLIDWORKS 自己的格式，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:solidcraft:method[4][0]": {
       "h": "43fcab7af548",
@@ -153,12 +153,12 @@
       "t": "您可以在匯入的形狀上新增功能，但**原始草圖和配合關係不會一併匯入**。組合件中的零件一開始會鎖在一起，因此請先解除鎖定，再依需要新增關節，讓零件可以移動。"
     },
     "rev:solidcraft:compat.table.row[2].c[0]": {
-      "h": "db663a864076",
-      "t": "文件列出的匯出格式"
+      "h": "4f0ca20494c2",
+      "t": "STL 已檢查，3MF 有文件說明"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "cfb8e2b8a7b1",
-      "t": "SolidCraft 的檔案指南有記載，不過我們尚未在切片軟體中測試 STL 或 3MF 匯出。"
+      "h": "f27cfe9ed2c3",
+      "t": "帶兩個孔的平板以 STL 格式匯出後仍保有原尺寸。我們沒有嘗試切片軟體，也沒有列印這項零件。"
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -193,20 +193,20 @@
       "t": "**匯入的 STEP 組件一開始會鎖在一起。** 它們沒有草圖或組合關係就到來了，所以請使用 Unlock Contents，並在零件應該滑動或轉動的位置加上接頭。"
     },
     "rev:solidcraft:story:inspect-a-section.heading": {
-      "h": "ea11a31f849f",
-      "t": "列印前可以查看零件內部嗎？"
+      "h": "0b2edb30ff4f",
+      "t": "我該如何判斷孔是否完全貫通？"
     },
     "rev:solidcraft:story:inspect-a-section.b[0].t[0]": {
-      "h": "6f1abf922503",
-      "t": "**可以，剖面視圖能讓您檢視零件的切面。** 這個軸承板上的斜線，標示出切面穿過實體材料的位置。"
+      "h": "dc3052de5789",
+      "t": "**剖面檢視會切過零件。** 在這塊軸承板上，條紋標示實體材料。若孔沒有完全貫通，底部會留下一條材料。"
     },
     "rev:solidcraft:story:inspect-a-section.b[1].img[0].alt": {
       "h": "8606555ed4a1",
       "t": "SolidCraft 中軸承板的剖面，切面上有斜線"
     },
     "rev:solidcraft:story:inspect-a-section.b[2].t[0]": {
-      "h": "66b9ce273cf1",
-      "t": "使用剖切功能確認孔的深度。若要確認螺栓是否合適，也請檢查直徑。"
+      "h": "48fa75266948",
+      "t": "對螺栓來說，深度只是問題的一半。它的直徑也必須符合孔的尺寸。"
     },
     "rev:solidcraft:story:build-with-ai.heading": {
       "h": "a11990b422ad",
@@ -253,8 +253,8 @@
       "t": "。EasyPrint 會將零件上傳到線上切片軟體，並需要登入 Printables。"
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "a6b75a8c4937",
-      "t": "我們沒有親自試用 STL 或 3MF 匯出功能。"
+      "h": "53c08ba51e6b",
+      "t": "SolidCraft 的 Mac 命令行工具（0.75.0）匯出了一塊 60 × 40 × 8 mm、帶兩個孔的平板。標準和最精細的 STL 檔案都是封閉網格，尺寸正確，體積誤差小於 0.01%。我們沒有測試桌面匯出視窗或 3MF。"
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",
@@ -470,99 +470,91 @@
     },
     "orig:solidworks:plans": {
       "h": "544ff8d54128",
-      "t": "**商用 SOLIDWORKS 的 Design Standard 方案，美國單一使用者每年起價為 $2,820**，未含當地稅金。\n\nProfessional 方案每年 $3,456，增加寫實渲染功能。Premium 方案每年 $4,716，增加纜線佈線功能。\n\n個人專案可使用 SOLIDWORKS for Makers，每年 $48。商用 SOLIDWORKS 無法開啟原生 Makers 檔案。\n\n價格查詢於 2026 年 12 月。"
+      "t": "**商用 SOLIDWORKS 的 Design Standard 方案，美國單一使用者每年起價 $2,820**，未含當地稅金。\n\nProfessional 方案每年 $3,456，增加逼真渲染功能。Premium 方案每年 $4,716，增加電纜佈線功能。\n\n個人專案可選 SOLIDWORKS for Makers，每年 $48。商用 SOLIDWORKS 無法開啟 Makers 原生檔案。\n\n價格查詢日期：2026 年 12 月。"
     },
     "orig:solidworks:guideLink": {
       "h": "41705c39216b",
-      "t": "查看免費的 SOLIDWORKS 替代方案"
+      "t": "查看 SOLIDWORKS 免費替代方案"
     },
     "orig:solidworks:slides[0].alt": {
       "h": "ac0833fe0ed3",
-      "t": "SOLIDWORKS 中的機器控制面板，已選取藍色的小型緊固件"
+      "t": "SOLIDWORKS 中的機台控制面板，藍色選取了小型緊固件"
     },
     "orig:solidworks:slides[1].alt": {
       "h": "2c4408c6be0e",
-      "t": "SOLIDWORKS 中的半透明電子設備外殼，內部已佈設纜線"
+      "t": "SOLIDWORKS 中可透視的電子設備外殼，電纜已佈線其中"
     },
     "orig:solidworks:slides[1].caption": {
       "h": "fbb2498de6a7",
       "t": "需要 Premium 方案。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "0aa6b1dbffed",
-      "t": "**和 FreeCAD 相比，SolidCraft 用起來很快**，尤其是開啟大型模型時。在 SolidCraft 中，大約一秒就能看到完整模型；FreeCAD 則需要八秒。\n\nSolidCraft 匯出模型所需的時間也大約只有一半。FreeCAD 調整模型大小快了半秒，不過過程中當機了一次。\n\n我們在 Mac 上測試了一個大型模型。SOLIDWORKS 在 Windows 上執行，我們沒有測量它的耗時。"
+      "h": "d47871d84ad6",
+      "t": "**在 Windows 上用 4,000 個零件的模型做三項工作，SolidCraft 全部最快。** 開啟模型、匯出模型和移動一個零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。開啟和移動零件時 SOLIDWORKS 快於 FreeCAD，匯出時 FreeCAD 快得多。\n\n這只是一個由許多相同零件組成的模型，其他模型的速度可能不同。"
     },
     "orig:solidworks:perf.scope": {
-      "h": "a691251ea6ff",
-      "t": "三項工作各測三輪後的中位時間，使用含 4,000 個零件的單一模型 · 2026 年 12 月 25 日"
+      "h": "428ce516df11",
+      "t": "4,000 個零件模型三項工作的中位時間 · 2026 年 12 月 27 日"
     },
     "orig:solidworks:perf.method": {
-      "h": "9a01649e6e0b",
-      "t": "我們在 2026 年 12 月 25 日，使用同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）和同一個檔案，測量 FreeCAD 26.3.0 與 SolidCraft 0.71.0 Mac 應用程式的用時。每個應用程式都將每項作業執行三次，並採用中間值。當畫面停止變化或檔案寫入完成時，計時就會停止。每項作業的基準時間為 0.1 秒，不會扣分。另一位審查者在不知道用時的情況下檢查了練習圖片。每次匯出後，我們都重新開啟檔案並檢查全部 4,000 個零件。模型是由我們自己的腳本製作，為 32.6 MB 的 STEP 檔案，內含 4,000 個相同的鑽孔板。開啟的計時從匯入視窗中最後一次點擊開始，到整個模型完全顯示為止。將尺寸加倍的計時，會加總每次點擊或按鍵後的等待時間：直到放大的預覽出現，以及按下 OK 之後的等待時間。在 FreeCAD 中，也包含確認原點後等待縮放欄位出現的時間。匯出的計時從點擊 Save 開始，到檔案完全寫入為止。FreeCAD 將尺寸加倍的作業完成得快了約半秒。SolidCraft 匯出花了 0.7 秒，FreeCAD 則花了 1.4 秒。我們尚未測量 SOLIDWORKS 的用時。"
+      "h": "485ffcf9bd82",
+      "t": "2026 年 12 月 27 日，我們在同一部租用的 Windows 電腦（Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543）上用同一個檔案測試 SOLIDWORKS Design Professional for Makers 2027 SP0.0、FreeCAD 26.3.0 和 SolidCraft 0.71.0。模型是用我們自己的指令碼產生的 32.6 MB STEP 檔案，包含 4,000 片相同的鑽孔板。每款應用程式都將它當成一組 4,000 個實體開啟，並使用自己的畫面指令。三項工作是：開啟模型、原樣匯出為 STEP、將一片角落的板移動 10 mm。每款應用程式的每項工作至少做三次，取中間值。SolidCraft 做了四輪，其他應用程式三輪；四輪時取中間兩個時間的平均值。計時從執行指令的那次點擊開始，到畫面不再變化且應用程式恢復回應，或匯出檔案寫完時結束。會自行消失的通知不計入。每項工作有 0.1 秒寬限，不扣分。每次開啟前，我們都清除 SolidCraft 儲存的匯入副本。每次移動都是開啟檔案後的第一次修改。雖然預覽已顯示移動結果，FreeCAD 在按下確定後仍花了約 11 秒才套用；在一次練習中，先改過同一片板之後，這次移動只花了半秒。"
     },
     "orig:solidworks:perf.limits": {
-      "h": "549e344e3655",
-      "t": "FreeCAD 在四次計時嘗試中當機一次，發生在將尺寸加倍的第二個步驟。我們不知道當機原因，測試指令碼可能有影響。我們排除該次嘗試並重做了一輪，只有重做的結果列入計算。在先前一次未計時的嘗試中，我們按下 OK 縮放模型時，FreeCAD 也曾當機。另外，在其他未計時的嘗試中，我們正常結束 FreeCAD 後，macOS 顯示「FreeCAD quit unexpectedly」。若我們先匯出檔案，檔案當時已完整匯出。SolidCraft 在計時開始前已完成部分匯出工作，當時匯出視窗仍開啟。將這些工作時間都計入兩個應用程式後，評分和各項作業中最快的應用程式都不變（FreeCAD 45.6，SolidCraft 97.5）。如果只為其中一個應用程式加上這段時間，FreeCAD 的分數會是 40.8 到 47.4，仍是 D。在 FreeCAD 練習的兩個步驟中，讀者比我們的計時器更早看到完成畫面：開啟時早 0.46 秒，尺寸加倍時早 0.16 秒。扣除這些時間後，FreeCAD 得分為 43.3，SolidCraft 為 96.4。字母評等都不變。SolidCraft 在 Open 視窗中等待時，仍持續使用約一個處理器核心的 14% 效能。在任何計入評分的回合開始前，我們已為兩個應用程式提高這類背景工作的限制。放大後的模型位置有所不同：FreeCAD 以原點為中心縮放，SolidCraft 則以模型中心為中心。尺寸相同。評分前，我們停止或擱置了另外 12 次嘗試，原因都不是任一應用程式故障。"
+      "h": "40ebe2008234",
+      "t": "我們原本也打算測試將所有零件尺寸放大一倍。練習時 SOLIDWORKS 未能在 10 分鐘限時內完成（花了約 14 分鐘），FreeCAD 當機兩次，因此刪去這項工作。SOLIDWORKS 保留 3D Interconnect 的預設值。開啟後它會詢問是否執行匯入診斷，開啟時間到這個提示為止。螢幕角落的一次閃爍讓計時停得太晚，我們據此更正了 SOLIDWORKS 的一次開啟時間。我們透過遠端桌面操作電腦，但計時在電腦本機進行。租用的電腦在 SolidCraft 第五輪之前自行關機。第五輪無論結果如何都不會改變任何評級。"
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "計時方式和每次測試紀錄"
+      "t": "計時方式與每次測試結果"
     },
     "orig:solidworks:st:resize-a-part.heading": {
       "h": "fdd8c7bf05ff",
-      "t": "能不能只修改一個尺寸，就調整零件大小而不必重畫孔洞？"
+      "t": "能不能只改一個尺寸就調整零件，而不必重新畫孔？"
     },
     "orig:solidworks:st:resize-a-part.body": {
       "h": "56e8f549eab2",
-      "t": "在 Linux 上使用 FreeCAD 可以，只要將厚度連結到試算表儲存格即可。**尺寸設為 14、16 和 22 mm 時，我們的支架凹槽和兩個螺紋孔都維持在原位**，但每種尺寸仍要修改儲存格參照。SolidCraft 的建模指南說明了如何根據草圖尺寸更新相依特徵；我們尚未在這個零件上測試。"
+      "t": "在 Linux 上的 FreeCAD 可以，只要將厚度連結到試算表儲存格。**設定為 14、16 和 22 mm 時，載具的凹槽和兩個螺紋孔都維持在原位**，不過每次設定尺寸時仍要編輯儲存格參照。SolidCraft 的建模指南說明，可以透過草圖尺寸更新相依特徵；我們尚未在這個零件上測試。"
     },
     "orig:solidworks:st:resize-a-part.img[0].alt": {
       "h": "6467d3256200",
-      "t": "FreeCAD 草圖以紅色標示板材的寬度和深度"
+      "t": "FreeCAD 的草圖以紅色標示板件的寬度和深度"
     },
     "orig:solidworks:st:resize-a-part.img[1].alt": {
       "h": "d127ddca0c68",
-      "t": "FreeCAD 電子表格旁的載體，已選取 22 mm 儲存格"
+      "t": "載具放在 FreeCAD 試算表旁，已選取 22 mm 的儲存格"
     },
     "orig:solidworks:st:resize-a-part.img[2].alt": {
       "h": "c49a0feb9c31",
       "t": "FreeCAD 中，孔內螺旋螺紋的近距離畫面"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.heading": {
-      "h": "63fed8b55d21",
-      "t": "將工程圖送到加工廠前，應該先檢查什麼？"
+      "h": "d662a2760e1c",
+      "t": "FreeCAD 施工圖還缺少什麼？"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.body": {
-      "h": "87841f775c1f",
-      "t": "我們的 FreeCAD 工程圖在 PDF 中保留了全部四個視圖和六個尺寸。送出前，**請檢查標題欄中的範例材料和公差值**。我們的圖面還需要補上孔的標註和凹槽深度。另一個支架上，我們檢查了兩個零件是否重疊。藍色新月形區域顯示它們在該位置會碰撞。我們沒有測試完整的運動範圍。"
+      "h": "176e5059e2c5",
+      "t": "**FreeCAD 的圖紙範本在標題列中預設填了佔位用的材質和公差數值。**我們匯出的 PDF 保留了全部四個視圖和六個尺寸，但仍缺少孔位標註和凹袋深度。\n\nFreeCAD 也能標示兩個選取零件在固定位置的重疊處，如圖中的藍色新月形所示。我們沒有測試在完整運動範圍內的碰撞偵測。"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[0].alt": {
       "h": "26d391c79fd1",
-      "t": "FreeCAD 中的 A3 圖紙，顯示載體的四個視圖和六個尺寸"
+      "t": "FreeCAD 中的 A3 圖紙，顯示載具的四個視圖和六個尺寸"
     },
     "orig:solidworks:st:shop-drawing-and-overlaps.img[1].alt": {
       "h": "85074ccb3de7",
-      "t": "FreeCAD 中，中央孔旁的藍色新月形區域標示出重疊的材料"
+      "t": "FreeCAD 中，中央孔旁的藍色月牙形區域標出重疊的材料"
     },
     "orig:solidworks:st:milling-simulation.heading": {
       "h": "4121ea486599",
-      "t": "切割金屬前，可以先檢查 CNC 刀具會留下什麼嗎？"
+      "t": "切割金屬前，能不能先檢查 CNC 刀具會留下什麼？"
     },
     "orig:solidworks:st:milling-simulation.body": {
       "h": "4be7ffc76f85",
-      "t": "**虛擬刀具在角落留下了兩條細屑。**FreeCAD 讓我們在切割金屬前就發現了它們。GRBL 程式涵蓋凹槽和外緣，螺紋孔則留待另一道工序加工。FreeCAD 提示找不到機器。我們沒有確認切割設定，也沒有在銑床上執行程式。SolidCraft 將加工功能列在開發路線圖上。"
+      "t": "**虛擬刀具在角落留下了兩條薄片。**FreeCAD 讓我們能在切割金屬前發現它們。GRBL 程式涵蓋凹槽和外緣，螺紋孔則留給另一道工序。FreeCAD 提醒我們找不到機台。我們沒有確認切割設定，也沒有在銑床上執行程式。SolidCraft 將加工功能列在開發路線圖中。"
     },
     "orig:solidworks:st:milling-simulation.img[0].alt": {
       "h": "b0f73bb1ab83",
-      "t": "FreeCAD 的模擬畫面，刀具抬高在凹槽上方，角落留有細長條"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Performance.s": {
-      "h": "6dbfc791ce67",
-      "t": "SOLIDWORKS 只能在 Windows 上執行，因此我們無法在與 SolidCraft 相同的 Mac 上測試執行時間。"
-    },
-    "gr:reviews/solidcraft:SOLIDWORKS:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
+      "t": "FreeCAD 的模擬畫面，刀具抬在凹槽上方，角落留有狹窄條帶"
     },
     "gr:reviews/solidcraft:SolidCraft:Compatibility.s": {
       "h": "942597cc0972",
@@ -595,6 +587,22 @@
     "hl:solidcraft[2].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:solidcraft:story:3d-printing.b[4].t[0]": {
+      "h": "eb6da4973dfa",
+      "t": "列印前，選配的 Check bed fit mod 會顯示零件在列印平台上的擺放方向。你可以設定要在零件周圍留多少空間。"
+    },
+    "rev:solidcraft:story:3d-printing.b[5].img[0].alt": {
+      "h": "58dc12b9a786",
+      "t": "SolidCraft 中有一塊帶孔的板子。Check bed fit 顯示零件在六種位置下都放得進列印平台。將間隙改為 25 mm 後，對話框關閉。"
+    },
+    "rev:solidcraft:story:revise-a-part.clip.alt": {
+      "h": "f0f907738db2",
+      "t": "SolidCraft 網頁應用程式正在編輯 Sample Plate 上的 Holes 草圖，將一個螺栓孔的直徑從 10.10 mm 改為 16.00 mm，使 3D 板件重新建構，然後復原變更並回到原始尺寸"
+    },
+    "rev:solidcraft:story:inspect-a-section.clip.alt": {
+      "h": "c2f9cf3ad4cd",
+      "t": "SolidCraft 顯示其內建的 Sample Plate 零件，開啟 25 mm 的 Section Analysis 會切出一個剖面，穿過中央軸套孔和兩側的孔，讓每個孔都明顯貫通，然後關閉剖面即恢復實心板材"
     }
   }
 }

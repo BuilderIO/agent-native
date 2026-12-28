@@ -269,8 +269,8 @@
       "t": "**Chaque projet possède son propre ensemble d'onglets.** Vous pouvez afficher jusqu'à quatre pages dans une seule fenêtre ou consulter un lien sans perdre votre place."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4f6b46a15eab",
-      "t": "**Zen requiert des modules Firefox plutôt que des extensions Chrome, et n’a pas d’application mobile.** La diffusion en continu rencontrait des problèmes dans la version que nous avons examinée. Zen indique qu’une version ultérieure corrige la vidéo protégée."
+      "h": "4a7092a58bff",
+      "t": "**Zen demande des modules Firefox à la place des extensions Chrome et n’a pas d’application mobile.** Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac. Nous n’avons pas essayé Netflix."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -301,8 +301,8 @@
       "t": "**Vous pouvez consulter un lien sans perdre votre place.** Un coup d'œil l'ouvre sur la page sur laquelle vous vous trouvez. Fermez-le ou conservez-le sous forme d'onglet. Jusqu'à quatre pages peuvent également être placées côte à côte."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "ffc2afcea0cc",
-      "t": "**La vidéo et la musique protégées ne se lisaient pas dans la version que nous avons examinée.** Zen indique qu’une version ultérieure corrige le problème, même si nous n’avons pas testé le correctif."
+      "h": "cc092ca14b0e",
+      "t": "**Nous n’avons pas essayé Netflix dans Zen.** Une vidéo de test protégée a fonctionné dans la 1.28b sur un Mac. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -437,8 +437,8 @@
       "t": "Les étapes de Google pour exporter les mots de passe"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave, Zen et Firefox importent les favoris Chrome.** Les extensions et les mots de passe ne les accompagnent pas."
+      "h": "ba98345ac5af",
+      "t": "**Brave, Zen et Firefox importent les favoris de Chrome.** Zen et Firefox ont aussi repris notre mot de passe enregistré de test."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -549,8 +549,8 @@
       "t": "Brave reprend la plupart des fonctions de Chrome et ajoute le blocage que Chrome ne propose pas. **Ce qu’il ne peut pas reprendre, c’est le compte Google.**\n\nZen est un navigateur d’un autre genre : il excelle dans l’organisation des onglets, mais n’a pas d’application mobile. Firefox propose les modules complémentaires et la synchronisation de Mozilla, avec une interface différente."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "71d55a84afb1",
-      "t": "**Restez avec Chrome** si vos mots de passe, votre téléphone et votre travail passent tous par un compte Google, ou si un employeur gère votre navigateur.\n\nPassez à Brave si vous voulez surtout supprimer les publicités. **Il installe des extensions depuis le Chrome Web Store**, et vous pouvez garder Chrome installé pendant que vous vérifiez les sites dont vous dépendez.\n\nPassez à Zen si votre vrai problème est le trop grand nombre d’onglets et si vous travaillez principalement sur un ordinateur. La vidéo et la musique protégées ne se lisaient pas dans la version que nous avons examinée, même si Zen indique qu’une version ultérieure corrige le problème."
+      "h": "b29f9b0d9abb",
+      "t": "**Restez avec Chrome** si vos mots de passe, votre téléphone et votre travail passent tous par un compte Google, ou si un employeur gère votre navigateur.\n\nPassez à Brave si vous voulez surtout supprimer les publicités. **Il installe des extensions depuis le Chrome Web Store**, et vous pouvez garder Chrome installé pendant que vous vérifiez les sites dont vous dépendez.\n\nPassez à Zen si votre vrai problème est le trop grand nombre d'onglets et que vous travaillez principalement sur un ordinateur. Deux vidéos publiques avec protection contre la copie ont fonctionné sur un Mac dans Zen 1.28b. Nous n'avons pas essayé les services par abonnement dans cette version."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -589,8 +589,8 @@
       "t": "Google Chrome : uniquement les annonces très intrusives. Firefox : les traqueurs connus sont bloqués automatiquement, mais il faut une extension pour bloquer les annonces elles-mêmes. Zen propose uBlock Origin, une extension gratuite, pendant la configuration lorsqu’elle est disponible. Vous pouvez refuser."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "1557569a8dd0",
-      "t": "Google indique que Chrome prend en charge Widevine, le composant utilisé par Netflix pour les vidéos protégées. Brave indique qu’il demande votre accord avant d’installer Widevine. Zen indique que la version 1.28b lit les vidéos protégées. Google indique que Firefox Browser prend en charge Widevine. Nous n’avons testé la lecture sur aucun de ces navigateurs."
+      "h": "e92e8e3bf971",
+      "t": "Une vidéo de test protégée a fonctionné dans Chrome, Brave 1.101.68 et Zen 1.28b sur un Mac. Dans Brave, il a d’abord fallu activer Widevine. Nous n’avons pas essayé Netflix. Google indique que Firefox Browser prend en charge Widevine ; nous n’y avons pas lu de vidéo."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -713,24 +713,24 @@
       "t": "23 décembre 2026 · Nous avons effectué ces tests sur un Mac mini équipé d’une puce M4, de 16 GB et de macOS 26.6.2. Chrome 159.0.8154.113, Brave 1.101.68 et Zen 1.27.1b ont ouvert nos propres pages de test, enregistrées sur ce Mac, dans de nouveaux profils déconnectés. Chaque navigateur utilisait un onglet standard. La fenêtre de Zen était plus petite que celles des deux autres, mais la partie testée avait la même taille et était entièrement visible dans les trois navigateurs. Juste avant et après chaque tâche, nous avons vérifié que rien ne masquait la partie de la fenêtre mesurée. Zen active automatiquement un mode développeur pour les pages enregistrées sur le Mac. Nous l’avons désactivé pour notre page de test. Une notification de macOS était probablement à l’écran pendant nos tests. Elle se trouvait en dehors des trois fenêtres de navigateur. Nous avons répété une série de tests parce qu’un programme de mise à jour était en cours d’exécution. Nous avons vérifié de la même manière si des programmes de mise à jour étaient en cours d’exécution dans les trois navigateurs. Pour Chrome et Brave, nous avons aussi vérifié si le journal du programme de mise à jour avait changé. Nous n’avons pas pu effectuer cette deuxième vérification pour Zen. Nous avons chronométré ces navigateurs deux fois. Nous avons utilisé uniquement le deuxième passage, car lors du premier, Zen a ouvert les pages dans de petites fenêtres et une astuce masquait une partie de la page."
     },
     "cmp:google-chrome:trial.gn[Firefox]": {
-      "h": "bc3674a5c4c8",
-      "t": "La note de Firefox provient d’un test Linux distinct réalisé avec Brave, Zen et Chromium. Brave et Zen conservent leurs notes obtenues sur Mac."
+      "h": "f02ebe0442a4",
+      "t": "La note de Firefox couvre le deuxième test sur Mac avec Chrome et Zen. Chrome, Brave et Zen conservent leurs notes du premier test."
     },
     "cmp:google-chrome:add[0].summary": {
-      "h": "5a8a86ccb52d",
-      "t": "Sous Linux, Firefox a égalé Zen de près sur les trois tâches. Brave et Chromium ont pris plus longtemps sur chacune. Chrome, Brave et Zen conservent leurs notes sur Mac ci-dessus."
+      "h": "d24f5d9e6cbf",
+      "t": "Firefox et Zen étaient à peu près aussi rapides. Les deux ont terminé les trois tâches plus tôt que Chrome, et ont dessiné une page de vignettes environ quatre fois plus vite."
     },
     "cmp:google-chrome:add[0].method": {
-      "h": "d0d8aef890d4",
-      "t": "26 décembre 2026 · Nous avons testé Firefox 162.0.2, Brave 1.101.68, Zen 1.28b et Chromium 156.0.8078.159 de Debian sur une machine Linux (Ubuntu 24.04.5, 16 processeurs virtuels, 64 GB de mémoire). Chaque navigateur a été testé en premier une fois sur quatre passages par tâche. Nous avons chronométré les mêmes trois tâches sur une page locale, dans des profils vierges. Les navigateurs effectuaient le rendu en logiciel, sans carte graphique. Cela peut affecter chaque navigateur différemment, donc les temps sous Linux ne peuvent pas être comparés à ceux sur Mac. Firefox a affiché les vignettes en 663 à 814 millisecondes."
+      "h": "416c76bf3e2d",
+      "t": "27 décembre 2026 · Nous avons exécuté Chrome 159.0.8154.113, Firefox 162.0.2 et Zen 1.28b sur un Mac mini (M4, 10 cœurs, 16 GB de mémoire), dans de nouveaux profils non connectés. Chaque navigateur est passé en premier une fois en trois manches. Un script a ouvert notre page de test locale dans chaque navigateur et l'a laissée tranquille pendant que le chronomètre tournait. Nous avons vérifié une capture de chaque résultat. Les temps ne couvrent pas le démarrage d'un navigateur, le chargement des sites web ni le changement d'onglet."
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",
       "t": "Puis-je tout transférer ?"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Les éditeurs de Brave indiquent que le navigateur importe les favoris de Chrome. Les notes de version de Zen indiquent qu’il importe les favoris et l’historique de Chrome.\n\nSi vous choisissez Zen, vérifiez qu’une version Firefox de chacune de vos extensions existe avant de vous décider. **Commencez par votre gestionnaire de mots de passe et tout outil de connexion professionnel**, car ce sont ceux qui risquent de vous bloquer.\n\nVous pouvez aussi enregistrer dans un fichier les mots de passe de votre compte Google. Dans Chrome, ouvrez Google Password Manager, puis Settings, et choisissez Download file à côté de Export Passwords. Toute personne qui ouvre ce fichier peut le lire : supprimez-le dès que vous avez terminé.\n\nOn oublie souvent le téléphone. **Pour retrouver les mêmes favoris et onglets partout, utilisez le même navigateur sur les deux appareils.** Les éditeurs de Brave indiquent que le navigateur se synchronise avec les téléphones. Zen n’a pas d’application mobile, mais ses éditeurs indiquent qu’il se synchronise avec un compte Mozilla gratuit, que Firefox sur votre téléphone peut également utiliser."
+      "h": "2fd91b87cdad",
+      "t": "Les éditeurs de Brave indiquent que le navigateur importe les favoris de Chrome. Zen a repris nos favoris, l’historique et le mot de passe enregistré de test.\n\nSi vous choisissez Zen, vérifiez qu’une version Firefox de chacune de vos extensions existe avant de vous décider. **Commencez par votre gestionnaire de mots de passe et tout outil de connexion professionnel**, car ce sont ceux qui risquent de vous bloquer.\n\nVous pouvez aussi enregistrer dans un fichier les mots de passe de votre compte Google. Dans Chrome, ouvrez Google Password Manager, puis Settings, et choisissez Download file à côté de Export Passwords. Toute personne qui ouvre ce fichier peut le lire : supprimez-le dès que vous avez terminé.\n\nOn oublie souvent le téléphone. **Pour retrouver les mêmes favoris et onglets partout, utilisez le même navigateur sur les deux appareils.** Les éditeurs de Brave indiquent que le navigateur se synchronise avec les téléphones. Zen n’a pas d’application mobile, mais ses éditeurs indiquent qu’il se synchronise avec un compte Mozilla gratuit, que Firefox sur votre téléphone peut également utiliser."
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",
@@ -871,6 +871,18 @@
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen défile vers le bas dans un article sur les arbres de rue jusqu’à un graphique de température, puis revient vers le haut."
+    },
+    "cmp:google-chrome:add[1].summary": {
+      "h": "5a8a86ccb52d",
+      "t": "Sous Linux, Firefox a égalé Zen de près sur les trois tâches. Brave et Chromium ont pris plus longtemps sur chacune. Chrome, Brave et Zen conservent leurs notes sur Mac ci-dessus."
+    },
+    "cmp:google-chrome:add[1].method": {
+      "h": "d0d8aef890d4",
+      "t": "26 décembre 2026 · Nous avons testé Firefox 162.0.2, Brave 1.101.68, Zen 1.28b et Chromium 156.0.8078.159 de Debian sur une machine Linux (Ubuntu 24.04.5, 16 processeurs virtuels, 64 GB de mémoire). Chaque navigateur a été testé en premier une fois sur quatre passages par tâche. Nous avons chronométré les mêmes trois tâches sur une page locale, dans des profils vierges. Les navigateurs effectuaient le rendu en logiciel, sans carte graphique. Cela peut affecter chaque navigateur différemment, donc les temps sous Linux ne peuvent pas être comparés à ceux sur Mac. Firefox a affiché les vignettes en 663 à 814 millisecondes."
+    },
+    "cmp:google-chrome:trial.gn[Google Chrome]": {
+      "h": "55027f3a5202",
+      "t": "C'est limite. Chrome a obtenu 50.5 dans notre premier test, juste assez pour un C. Dans un deuxième test le 27 décembre, il a obtenu 49.8, juste en dessous du seuil."
     }
   }
 }

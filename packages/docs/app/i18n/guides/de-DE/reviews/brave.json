@@ -69,8 +69,8 @@
       "t": "**Sie können weiterhin die vollständige Version von uBlock Origin verwenden.** Chrome führt sie nicht mehr aus. Brave bietet in den Erweiterungseinstellungen eine eigene Version für genauere Kontrolle, zusätzlich zum Chrome Web Store."
     },
     "rev:brave:v.good[2]": {
-      "h": "c805999c46a0",
-      "t": "**Sie können Ihre Lesezeichen übernehmen.** Brave gibt an, dass Sie sie aus Chrome importieren können. Verwenden Sie beide Browser weiter, während Sie die Websites prüfen, auf die Sie angewiesen sind."
+      "h": "9ee943956e14",
+      "t": "**Deine Lesezeichen kannst du mitnehmen.** Unsere kamen samt Ordnern aus Chrome an. Behalte beide Browser, während du die wichtigen Websites prüfst."
     },
     "rev:brave:v.good[3]": {
       "h": "1a8ddc064137",
@@ -109,8 +109,8 @@
       "t": "Zuletzt aktualisiert im Dezember 2026. Wir haben Brave 1.101.67 und Google Chrome 159.0.8154.113 für Mac anhand der Dokumentation und Versionshinweise der Browser verglichen."
     },
     "rev:brave:method[1][0]": {
-      "h": "15e4a92ca173",
-      "t": "Unsere Antworten zum Importieren von Lesezeichen, Synchronisieren von Geräten und Blockieren von Werbung stammen von Brave. Die Wiedergabe mit einem Netflix-Konto haben wir nicht überprüft."
+      "h": "20276a40de93",
+      "t": "Den Lesezeichenimport haben wir mit erfundenen Chrome-Daten ausprobiert. Unsere Angaben zum Gerätesync und zur Werbeblockierung stammen von Brave. In Brave 1.101.68 haben wir auf einem Mac ein geschütztes Testvideo abgespielt, Netflix aber nicht ausprobiert."
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -165,24 +165,24 @@
       "t": "Was Sie erwartet"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "Import laut Dokumentation"
+      "h": "d32779564a3f",
+      "t": "Braves Code importiert sie"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "9dd9086ef9c6",
-      "t": "**Brave gibt an, dass Sie Chrome-Lesezeichen importieren können.** Wir haben den Import nicht getestet."
+      "h": "96767188e3ba",
+      "t": "**Brave importiert Chrome-Lesezeichen.** Alle drei Testlesezeichen kamen samt Ordnern an."
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Dokumentiert, nicht getestet"
+      "h": "4e27a1114fe0",
+      "t": "Nur Erweiterungen aus dem Web Store"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Laut Brave können Sie Erweiterungen aus dem Chrome Web Store installieren. Außerdem gibt es eine eigene Version von uBlock Origin."
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "Aus Chrome exportieren"
+      "h": "ce2731d5b486",
+      "t": "Per Datei, kein Direktimport"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",
@@ -197,28 +197,28 @@
       "t": "Brave verwendet statt Google einen eigenen privaten Synchronisierungscode. Installieren Sie Brave auf Ihrem Smartphone, um Tabs und Passwörter zu teilen."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
-      "h": "e0ad109b6952",
-      "t": "Kann ich alles aus Chrome übernehmen?"
+      "h": "2598e25371a5",
+      "t": "Was wird von Chrome übernommen?"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "787fbc608b80",
-      "t": "**Sie können Ihre Lesezeichen und Erweiterungen übernehmen.** Brave gibt an, dass Sie Chrome-Lesezeichen importieren und Erweiterungen aus dem Chrome Web Store installieren können."
+      "h": "d149657d8875",
+      "t": "**Brave sagt, dass es deine Chrome-Lesezeichen importieren kann.** Du kannst Erweiterungen aus dem Chrome Web Store installieren."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "749371180074",
       "t": "**Ihr Google-Konto synchronisiert die beiden Browser nicht.** Um Tabs und Passwörter mit Ihrem Smartphone zu teilen, installieren Sie Brave dort und verknüpfen Sie Ihre Geräte mit einem privaten Synchronisierungscode."
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
-      "h": "68785a721717",
-      "t": "Sie können Chrome behalten, während Sie den Browser ausprobieren. Beginnen Sie mit ein paar Websites, die Sie täglich nutzen, und prüfen Sie, ob Sie sich anmelden können und Ihr Passwortmanager funktioniert."
+      "h": "d1510f73f375",
+      "t": "Du kannst Chrome neben Brave installiert lassen, während du umsteigst."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
       "h": "f7aab2348dd4",
       "t": "Kann der Browser ohne Einrichtung Werbung blockieren?"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "40fbd7dfebe8",
-      "t": "**Sie müssen nichts Zusätzliches installieren.** Laut Brave blockiert Shields standardmäßig Werbung und Tracker von Drittanbietern. Klicken Sie in der Adressleiste auf den Löwen, um zu sehen, was auf der gerade geöffneten Seite blockiert wurde."
+      "h": "bbb4a5d0b4ef",
+      "t": "**Es gibt nichts Zusätzliches zu installieren.** Brave sagt, dass Shields Werbeanzeigen und Tracker von Drittanbietern standardmäßig blockiert. Auf unseren beiden Beispielseiten meldete der Löwe in der Adressleiste fünf blockierte Elemente bei Harbor Ferries und keine bei Larkhollow Journal."
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",
@@ -365,8 +365,8 @@
       "t": "Funktioniert Netflix?"
     },
     "rev:brave:qa[4][1]": {
-      "h": "eaf0ef88b43f",
-      "t": "**Brave fordert Sie auf, Widevine für geschützte Videos zu installieren.** Wir haben die Wiedergabe mit einem Netflix-Konto nicht getestet."
+      "h": "b283f0e04a0c",
+      "t": "**Schalten Sie für geschützte Videos Widevine ein.** Danach lief ein geschütztes Testvideo in Brave 1.101.68 auf einem Mac. Netflix selbst haben wir nicht ausprobiert."
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -477,8 +477,8 @@
       "t": "Chrome hat Gemini. Brave hat Leo."
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "7e1040821a9f",
-      "t": "Fordert zur Installation von Widevine für geschützte Videos wie Netflix auf (dokumentiert; nicht mit einem Netflix-Konto getestet)."
+      "h": "ea14a55d0a8d",
+      "t": "Ein geschütztes Testvideo lief in Brave 1.101.68 auf einem Mac, nachdem wir Widevine eingeschaltet hatten. Netflix selbst haben wir nicht ausprobiert."
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",
@@ -583,6 +583,10 @@
     "hl:brave[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
+      "h": "abad0ef979fa",
+      "t": "Brave 1.101.68 mit horizontalen Tabs auf einer lokalen Harbor-Picknick-Notizseite, bei dem das Einschalten von Vertical Tabs die Tabs Studio schedule und Reading list in der Seitenleiste zeigt und das Ausschalten dann die horizontalen Tabs wiederherstellt"
     }
   }
 }

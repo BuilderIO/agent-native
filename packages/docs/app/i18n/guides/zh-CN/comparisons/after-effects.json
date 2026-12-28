@@ -121,16 +121,16 @@
       "t": "EffectCraft 显示 Signal Sweep 动画，时间轴下方打开着 Speed graph 和速度控制柄"
     },
     "alt:after-effects:app:effectcraft.slides[1].alt": {
+      "h": "03702415ce75",
+      "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
+    },
+    "alt:after-effects:app:effectcraft.slides[2].alt": {
       "h": "1a49896fd5d2",
       "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
     },
-    "alt:after-effects:app:effectcraft.slides[2].alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
-    },
     "alt:after-effects:app:effectcraft.slides[2].clip.alt": {
-      "h": "95daf58e058b",
-      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+      "h": "1a49896fd5d2",
+      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
     },
     "alt:after-effects:app:effectcraft.rev.intro": {
       "h": "eef72816d01b",
@@ -238,7 +238,7 @@
     },
     "alt:after-effects:app:hyperframes.slides[0].clip.alt": {
       "h": "2f81535cbc5b",
-      "t": "一部关于挪威北极地区的影片，使用 HyperFrames 制作。拖动播放头，画面从片名移到白雪覆盖的河流，再到特罗姆瑟日照时长图表，最后回到片名。"
+      "t": "HyperFrames 中播放着一部关于挪威北极地区的影片。拖动播放头，可以从叠在雪河上的标题移动到特罗姆瑟日照时长图表，再回到标题。"
     },
     "alt:after-effects:app:hyperframes.rev.intro": {
       "h": "70436ad869cb",
@@ -377,8 +377,8 @@
       "t": "**如果你厌倦了按月付费，在自己的频道上可以用 EffectCraft 做标题、下方字幕条和分层图形。** 开发方仍称其为 alpha 版本，暂不建议用于有截止日期的工作。\n\n**如果你反复制作同一条视频，只是替换文字或数字，或者你已经在使用编程智能体，可以选择 HyperFrames。**\n\n**如果客户给你发送 .aep 文件，你的风格依赖付费插件**，或者延期交付的代价高于订阅费，请继续使用 After Effects。两款免费应用都无法运行 After Effects 插件，也不足以让人放心地完成客户项目。"
     },
     "cmp:after-effects:method": {
-      "h": "0dce4f63ba16",
-      "t": "After Effects 是其自身格式的参照标准，因此我们没有单独测试它。它在总评中计为满分。\n\n我们从各应用能做什么、用户如何评价、价格和开发活跃度等方面比较了 After Effects、EffectCraft 和 HyperFrames。功能得分来自各应用的文档和源代码，以及 Adobe 自己的帮助页面。\n\n我们综合不同来源的一手意见。有问题跟踪器和支持论坛帮助我们识别问题，但不计入反馈评级。\n\n我们试用的全部16个已发布的 After Effects 项目（来自 Fortiche 的 py-aep 收藏，包含40个合成且无外部素材）都能在 macOS 26.6.2 的 Chrome 159 中用 EffectCraft 0.26.0 打开；我们核对了名称、尺寸、帧率、时长、图层数量、背景、工作区域和嵌套合成设置；其中三个与已发布数据不同。\n\n我们还在 After Effects 里用公开的视频片段制作了20个不同的项目。它们不是从别人那里下载的项目。\n\n在 EffectCraft 的网页版（0.26.0）中，我们制作的项目里的视频在重新选择每个片段之前一直缺失。\n\n为了做文件检查，我们在 EffectCraft 网页版（0.26.0）中打开每个项目，重新选择每个缺失片段，编辑标题并移动一个关键帧。我们保存每个项目，并在 EffectCraft 中重新打开。\n\n只要缺失一个视频图层，该项目就算不通过。重新选择缺失片段并保存后，20个项目中有8个丢失了视频图层，另外12个项目在 After Effects 中显示了彩条。\n\n我们用 After Effects 打开了20个保存副本中的13个，其中一个已经丢失了视频图层。\n\n另外7个我们没有在 After Effects 中打开，因为它们已经在 EffectCraft 中丢失了视频图层。这13个项目里，标题和移动后的关键帧都保持可编辑。\n\n两个不知道哪个文件是哪个的 AI 模型比较了保留视频图层的12个项目的画面。两个模型都否决了全部12个。\n\n我们先从一个单独的文件夹打开这些保存副本。随后，我们又把这12个项目从存放原项目的文件夹打开，片段就留在原项目期望它们出现的位置。\n\nAfter Effects 显示的仍是同样的彩条。在我们试的那个项目中，把片段放进与项目相同的文件夹后，视频就恢复了。\n\n在另一项单独检查中，After Effects 打开了一个带移动后关键帧的简单练习项目，关键帧仍可编辑。\n\n那个项目不在20个项目之列。我们把同样的20个项目运行了两遍。\n\n计数来自第一遍，我们在那一遍重新选择了缺失片段。看到那个结果后，我们再跑一遍，这次放着缺失片段不动。After Effects 打开时，20个项目都保留了视频。网页版中稍宽的 Arial 标题也出现了。\n\n我们查阅了 EffectCraft 的文档和源代码。在网页版（0.26.0）中，三次 H.264 导出全部失败，没有生成视频，ProRes 则可以。\n\n用 EffectCraft 0.27.0 的 Mac 命令行工具在 CPU 上渲染一分钟的1080p 影片，峰值内存占用约为8 GB。\n\n我们用同一工具导出了一条透明的 ProRes 4444 标题，并用 FFmpeg 将其叠加在另一片段上检查。 \n\n我们根据 HyperFrames 的文档和源代码核对了其功能。在 Get 提供的0.10.42编辑器中，我们的两次 MP4 导出在 Mac 上都失败了。命令行工具可以制作 MP4。\n\n为了确认 HyperFrames 0.10.42 能否打开 .aep 文件，我们扫描了 Ubuntu 24.04.5 上命令行版安装的762个文件，没有找到导入器。FFmpeg 没有 .aep 读取器，它打开的 Studio 编辑器只支持导入视频、图片、音频和字体。"
+      "h": "9599a38f4a0b",
+      "t": "After Effects 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们从各应用能做什么、用户如何评价、价格和开发活跃度等方面比较了 After Effects、EffectCraft 和 HyperFrames。功能得分来自各应用的文档和源代码，以及 Adobe 自己的帮助页面。\n\n我们综合不同来源的一手意见。有问题跟踪器和支持论坛帮助我们识别问题，但不计入反馈评级。\n\n我们试用的全部16个已发布的 After Effects 项目（来自 Fortiche 的 py-aep 收藏，包含40个合成且无外部素材）都能在 macOS 26.6.2 的 Chrome 159 中用 EffectCraft 0.26.0 打开；我们核对了名称、尺寸、帧率、时长、图层数量、背景、工作区域和嵌套合成设置；其中三个与已发布数据不同。\n\n我们还在 After Effects 里用公开的视频片段制作了20个不同的项目。它们不是从别人那里下载的项目。\n\n在 EffectCraft 的网页版（0.26.0）中，我们制作的项目里的视频在重新选择每个片段之前一直缺失。\n\n为了做文件检查，我们在 EffectCraft 网页版（0.26.0）中打开每个项目，重新选择每个缺失片段，编辑标题并移动一个关键帧。我们保存每个项目，并在 EffectCraft 中重新打开。\n\n只要缺失一个视频图层，该项目就算不通过。重新选择缺失片段并保存后，20个项目中有8个丢失了视频图层，另外12个项目在 After Effects 中显示了彩条。\n\n我们用 After Effects 打开了20个保存副本中的13个，其中一个已经丢失了视频图层。\n\n另外7个我们没有在 After Effects 中打开，因为它们已经在 EffectCraft 中丢失了视频图层。这13个项目里，标题和移动后的关键帧都保持可编辑。\n\n两个不知道哪个文件是哪个的 AI 模型比较了保留视频图层的12个项目的画面。两个模型都否决了全部12个。\n\n我们先从一个单独的文件夹打开这些保存副本。随后，我们又把这12个项目从存放原项目的文件夹打开，片段就留在原项目期望它们出现的位置。\n\nAfter Effects 显示的仍是同样的彩条。在我们试的那个项目中，把片段放进与项目相同的文件夹后，视频就恢复了。\n\n在另一项单独检查中，After Effects 打开了一个带移动后关键帧的简单练习项目，关键帧仍可编辑。\n\n那个项目不在20个项目之列。我们把同样的20个项目运行了两遍。\n\n计数来自第一遍，我们在那一遍重新选择了缺失片段。看到那个结果后，我们再跑一遍，这次放着缺失片段不动。After Effects 打开时，20个项目都保留了视频。网页版中稍宽的 Arial 标题也出现了。\n\n我们查阅了 EffectCraft 的文档和源代码。在网页版（0.26.0）中，三次 H.264 导出全部失败，没有生成视频，ProRes 则可以。\n\n用 EffectCraft 0.27.0 的 Mac 命令行工具在 CPU 上渲染一分钟的1080p 影片，峰值内存占用约为8 GB。\n\n我们用同一工具导出了一条透明的 ProRes 4444 标题，并用 FFmpeg 将其叠加在另一片段上检查。 \n\n我们根据 HyperFrames 的文档和源代码核对了其功能。在 Get 提供的0.10.42编辑器中，我们的两次 MP4 导出在 Mac 上都失败了。命令行工具可以制作 MP4。\n\n为了确认 HyperFrames 0.10.42 能否打开 .aep 文件，我们扫描了 Ubuntu 24.04.5 上命令行版安装的762个文件，没有找到导入器。FFmpeg 没有 .aep 读取器，它打开的 Studio 编辑器只支持导入视频、图片、音频和字体。"
     },
     "cmp:after-effects:row:keyframes.note": {
       "h": "caf441139822",
@@ -633,16 +633,16 @@
       "t": "这个速度评级只比较 After Effects 和 EffectCraft。HyperFrames 未参加这项测试。"
     },
     "alt:after-effects:app:effectcraft.slides[1].clip.alt": {
-      "h": "1a49896fd5d2",
-      "t": "EffectCraft 显示自带的片头标题。将播放头向前拖动，字母、圆环和标语逐渐出现；再向后拖动，可以看到它们仍在出现。"
+      "h": "03702415ce75",
+      "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
     },
     "alt:after-effects:app:effectcraft.slides[0].caption": {
       "h": "af17052bd769",
       "t": "时间线下方打开着 Speed 图表。"
     },
     "cmp:after-effects:trial.gn[HyperFrames]": {
-      "h": "68a6b232ced3",
-      "t": "我们在 Linux 上对渲染与 EffectCraft 进行了计时对比。After Effects 不在这次测试范围内。"
+      "h": "f4b391954dc4",
+      "t": "HyperFrames 的评级涵盖在 Linux 上与 EffectCraft 的渲染比较。After Effects 未包含在该测试中。"
     },
     "cmp:after-effects:add[0].scope": {
       "h": "8fec63f40577",
@@ -657,12 +657,20 @@
       "t": "我们在每个应用中构建了相同的三个十秒无声场景。我们从启动进程计时，直到最后一次写入 H.264 文件为止。我们交替决定哪个应用先运行，从 EffectCraft 开始。全部 18 段视频都包含 250 帧，分辨率为 1920 × 1080，每秒 25 帧。EffectCraft 为文字选择处理器，为其他两项任务选择显卡。这些评分只涵盖渲染。EffectCraft 与 After Effects 对比的评分来自另一次 Mac 测试。"
     },
     "cmp:after-effects:add[0].gn[HyperFrames]": {
-      "h": "e4088674f7ad",
-      "t": "我们只对渲染计时，在 Linux 上与 EffectCraft（NVIDIA L4）对比。这些应用使用的质量设置不同。"
+      "h": "5e0e1931c529",
+      "t": "HyperFrames 和 EffectCraft 使用了不同的画质设置，生成的文件大小差异很大。此比较仅涵盖渲染，在 Linux 上使用 NVIDIA L4 进行。"
     },
     "cmp:after-effects:add[0].gn[EffectCraft]": {
       "h": "8f130b80446b",
       "t": "这项渲染评分与在 Mac 上与 After Effects 对比的测试相互独立。"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].alt": {
+      "h": "95daf58e058b",
+      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
+    },
+    "alt:after-effects:app:effectcraft.slides[3].clip.alt": {
+      "h": "95daf58e058b",
+      "t": "EffectCraft 的时间轴下方打开着图表视图，曲线上显示速度控制柄。"
     }
   }
 }

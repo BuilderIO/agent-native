@@ -413,8 +413,8 @@
       "t": "**使用 MAZANOKE 縮小電腦中的整個資料夾，**不受 TinyPNG 的 5 MB 限制。**使用 Squoosh 檢查單張照片的細節，**再儲存檔案。\n\n**如果您的網站會自動壓縮新上傳的圖片，或需要移除背景，請繼續使用 TinyPNG。** 這兩款免費工具都會在本機處理，不必上傳原始檔。\n\nSquoosh 的主要程式碼最後一次更新是在 2024 年 8 月；MAZANOKE 最新的穩定版則於 2026 年 9 月發布。"
     },
     "cmp:tinypng:method": {
-      "h": "1ab93e7d077e",
-      "t": "我們使用製作團隊的文件與公開程式碼，比較 TinyPNG 的免費網站、標準版 Squoosh 網頁應用程式與 MAZANOKE 網頁應用程式。Squoosh 的批次選項需要 Agent-Native 中的 Compress multiple images 模組。MAZANOKE 在你的裝置瀏覽器中縮小檔案，可透過其託管頁面，或你自己執行的副本。我們在 Mac 的 Chrome 中執行自己那份 1.1.7 版副本，設定不動，品質為 80%。我們試了五張照片與四個小型 PNG 符號（以最高 256 色儲存）。在預設的 80% 品質下，五張照片縮小了 8% 到 62%（使用應用程式顯示的節省比例），四個小符號在我們自己比較檔案大小時則增大了 9% 到 20%。\n\n在「開發」方面，我們計算應用程式有帶日期發行的月份。程式碼變更不算發行。\n\nGemini 模型協助整理本頁的使用者評論。它的製作團隊 Google 也製作 Squoosh。\n\nGoogle 是 Google LLC 的商標。本指南並未獲得 Google 的背書，也與 Google 沒有關聯。"
+      "h": "bd0ce542a585",
+      "t": "我們依據開發者的文件和公開程式碼，比較了 TinyPNG 的免費網站、標準的 Squoosh 網頁應用程式和 MAZANOKE 網頁應用程式。Squoosh 的批次處理選項需要 Agent-Native 中的 Compress multiple images mod。MAZANOKE 可在你的裝置瀏覽器中、其託管頁面，或你自行運行的副本中縮小檔案。我們在 Mac 的 Chrome 中運行了自己的一份 1.1.7 版，並保持其預設設定，品質為 80%。我們嘗試了五張照片和四個小型 PNG 圖示（以最多 256 色儲存）。在預設 80% 品質下，五張照片縮小了 8% 至 62%（採用應用程式顯示的節省幅度），而我們自行比較檔案大小時，四個小型圖示則增大了 9% 至 20%。\n\n在一張 51 百萬畫素照片載入期間，腳本選擇 WebP 的速度比大多數人更快。Squoosh 在最初三次嘗試中都沒有產生檔案或警告，照片載入後則每次都能正常運作。在 MAZANOKE 中，剛加入照片後切換格式，在 8 次嘗試中有 2 次產生了名稱為 .webp 的 JPEG。\n\n關於開發，我們以應用程式有帶日期發布的月份來計算。程式碼的變更不計為發布。\n\n一個 Gemini 模型協助整理了本頁的使用者評論。其開發商 Google 也製作了 Squoosh。\n\nGoogle 是 Google LLC 的商標。本指南未獲得 Google 的認可，也與 Google 沒有任何關聯。"
     },
     "cmp:tinypng:row:shrink-jpeg-photos.note": {
       "h": "0d17de6ee48a",
@@ -437,8 +437,8 @@
       "t": "TinyPNG 免費方案每次可處理 20 張圖片。Squoosh 一次開啟一張。免費的 Compress multiple images 模組可在 Agent-Native 中執行的 Squoosh 副本加入批次處理功能，但只會儲存 JPEG。MAZANOKE 可一次處理多張圖片，並以同一組設定依序處理。"
     },
     "cmp:tinypng:row:convert-to-webp.note": {
-      "h": "6fb50e074fc3",
-      "t": "TinyPNG 免費方案每次提供三次轉檔。MAZANOKE 可將整批圖片存成 WebP。處理超大型照片時，請等 Squoosh 載入完成後再選擇 WebP。在 MAZANOKE 中，請先選擇格式，再加入照片。我們用一張 51 百萬像素的照片測試，並以比大多數人操作更快的指令碼點擊。在 Squoosh 中過早選擇 WebP，三次測試都沒有產生檔案，也沒有任何訊息。等照片載入後再選擇，每次都能成功。在 MAZANOKE 中加入照片後立即選擇 WebP，8 次測試有 2 次得到副檔名為 .webp 的 JPEG。"
+      "h": "1898d5e20c36",
+      "t": "TinyPNG 每次工作階段包含三次免費轉換。MAZANOKE 可以一次轉換整個批次，但請在加入大型照片前先選擇 WebP。加入後立即切換有時會產生名為 .webp 的 JPEG。在 Squoosh 中，請等照片載入完畢，否則匯出可能無聲無息地失敗。兩個問題都出現在異常快速的自動點擊情況下。"
     },
     "cmp:tinypng:row:open-iphone-heic-photos.note": {
       "h": "4765bccec780",
@@ -541,8 +541,8 @@
       "t": "TinyPNG 的時間包含上傳圖片和下載結果。"
     },
     "cmp:tinypng:trial.gn[Squoosh]": {
-      "h": "625ebde55480",
-      "t": "我們在 Squoosh 中開啟檔案後選擇了 OxiPNG 和 WebP。我們測試的是 squoosh.app。Get 安裝的是修改過的版本。"
+      "h": "824f72f05f41",
+      "t": "squoosh.app 的時間包括在開啟檔案後選擇 OxiPNG 和 WebP。「Get」安裝的是修改過的版本。"
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
       "h": "9a8398a111a7",

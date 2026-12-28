@@ -6,7 +6,7 @@ import { loadLocalizedReview } from "../lib/localized-review.server";
 import { loader as englishLoader } from "./apps.reviews.$slug";
 import { redirectLocalizedSiteContent } from "./localized-site-content-redirect";
 
-export { default, meta } from "./apps.reviews.$slug";
+export { clientLoader, default, meta } from "./apps.reviews.$slug";
 
 export async function loader(args: LoaderFunctionArgs) {
   const { params, request } = args;

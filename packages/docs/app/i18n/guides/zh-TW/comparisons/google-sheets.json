@@ -349,8 +349,8 @@
       "t": "**它沒有像 Google Sheets 那樣的共用連結。**多人可以編輯共用檔案，但變更要等每個人儲存後才會合併，而使用 Google 連結的人看不到您的副本。"
     },
     "alt:google-sheets:app:libreoffice.rev.bad[1]": {
-      "h": "03ef07728328",
-      "t": "**前導零可能會消失。** 我們輸入 00123 時，Calc 將它變成了 123。"
+      "h": "9bcfdba6e3a8",
+      "t": "**前導零可能會消失。** Calc 在我們輸入時，就把產品代碼 00123 變成了 123。"
     },
     "alt:google-sheets:app:libreoffice.rev.bad[2]": {
       "h": "fd7ea7d033de",
@@ -477,8 +477,8 @@
       "t": "開啟和儲存 Excel 檔案是付費功能。免費版適合從頭建立的試算表。"
     },
     "alt:google-sheets:compat.table.row[2].c[0]": {
-      "h": "209f3e632081",
-      "t": "另外測試 Excel 檔案"
+      "h": "de9d9033ba32",
+      "t": "僅限 Excel 檔案"
     },
     "alt:google-sheets:compat.table.row[2].c[1]": {
       "h": "5a37c219931c",
@@ -661,20 +661,20 @@
       "t": "有人想念某些**Excel 功能**。有位使用者回報大型試算表會變慢，也會當機。"
     },
     "cmp:google-sheets:trial.scope": {
-      "h": "9117e50be8a9",
-      "t": "Google Sheets 移至 A28 花了 **13.65 ms**，本機 Agent-Native 版 Univer Sheets 花了 **23.8 ms**。在 Google Sheets 中選取 30 個名稱約花 25 ms，在 Univer 中約花 22 ms。這些小幅差異只涵蓋選取操作。"
+      "h": "beb1853941bc",
+      "t": "重新計算共五輪，貼上與排序共三輪 · Mac · 2026 年 12 月 27 日"
     },
     "cmp:google-sheets:trial.metric": {
-      "h": "30227949a625",
-      "t": "在 Google Sheets 和 Univer Sheets 中選取儲存格"
+      "h": "ab11486f7217",
+      "t": "重新計算、貼上與排序一份 120,000 列的工作簿"
     },
     "cmp:google-sheets:trial.summary": {
-      "h": "be71dcc57bcb",
-      "t": "**選取一個儲存格區塊在兩款編輯器中花費的時間差不多。** 這對了解公式更新的速度幫助不大。"
+      "h": "25c5404c279f",
+      "t": "**GridCraft 重新計算 120,000 列的時間大約只有 Google Sheets 的三分之一。** Google Sheets 在重新整理資料方面更快。它排序試算表的時間不到一半，貼上 60,000 列也快了大約一秒。"
     },
     "cmp:google-sheets:trial.method": {
-      "h": "889bbb65247c",
-      "t": "2026 年 12 月 21 日，M4 Max，Chrome 159.0.8154.113。我們以唯讀模式開啟 Google 的公開班級名單，並在 Chrome 中載入 Agent-Native 版 Univer Sheets 1.6.3 的相同 186 個儲存格。暖機之後，每項任務我們交替進行六組。從 A1 出發，我們在名稱方塊中輸入 A28 後計時 Enter 鍵。從 A2 出發，我們計時 Command-Shift-Down。等到連續兩幀都顯示預期的位址且焦點在網格上，我們便停止計時，接著核對醒目標示的列和複製的文字。全部 24 項查核都通過。兩款編輯器都以相同順序選取了相同的 30 個名稱。Google Sheets 和 Univer Sheets Core 在另一項公式查核中也產生了相同的八個總計。2026 年 12 月 19 日，Google Sheets 在 M4 的 Chrome 中執行，Univer Sheets Core 1.6.3 則在 M5 Pro 上執行。兩項測試都是從貼上開始。Sheets 為了驗證複製了 54 個儲存格，Univer 則直接讀取總計。機器不同、指令碼延遲不同、背景負載也不同，因此無法比較這些公式時間。我們沒有測試活頁簿的匯入或匯出。12 月 20 日，我們在 M2 Pro 上的 Univer Sheets 1.6.3 中額外進行了六組測試，計時指令碼貼上和公式更新，直到畫布收到預期的值為止。全部 12 張工作表的總計都增加了 80。在另一項於共用的 M5 Pro 上的測試中，Univer 與一款音訊編輯器同時運行。我們在兩種表格大小下都驗證了貼上的儲存格、公式結果和復原功能。"
+      "h": "d618e60d8468",
+      "t": "2026 年 12 月 27 日 · 我們在兩款應用程式中使用同一份 Excel 工作簿，內含 120,000 列、12 欄，其中五欄有公式。Google Sheets 將它開啟為 Excel 檔案，沒有轉成 Google 自己的格式。我們沒有測試 Google 格式的工作表。兩款應用程式都在同一部配有 M4 晶片、16 GB 記憶體與 macOS 26.6.2 的 Mac 上，於 Chrome 159.0.8154.113 中執行。Google Sheets 在線上運作。GridCraft web 0.20.0 則從該部 Mac 上的副本執行。\n\n進行重新計算時，我們變更了一個匯率。我們將 60,000 列貼入新的工作表，並依三欄排序全部 120,000 列。在 Google Sheets 中，我們使用點按與按鍵操作；GridCraft 的指令則由腳本直接下達，因此 GridCraft 的時間不包含選單操作時間。我們在儲存格最後一次大幅變更完成時計時，並逐一檢查每個結果。\n\n每項工作我們採用中間值。第 1、3、4 輪由 Google Sheets 先行，第 2、5 輪則由 GridCraft 先行。我們為重新計算多加了兩輪，因為 Google 前三次的時間介於 5.6 秒至 12.4 秒之間。我們不知道其中一次為什麼花了 12.4 秒。Google 的時間包含其伺服器與我們的連線時間，第 3 輪之後測得連線速度約為 800 Mbps。\n\nGoogle Sheets 有一次依錯誤的欄位排序，因為我們的設定出錯，因此我們將那次時間排除，並重做排序。原本計畫也要計時篩選，但實際試作時失敗了兩次，於是改以貼上計時。使用 30,000 列的工作簿時，GridCraft 在不到一秒內便完成，因此我們選擇了較大的那份。"
     },
     "cmp:google-sheets:add[0].scope": {
       "h": "309a8d33f8ff",
@@ -725,8 +725,8 @@
       "t": "速度慢的 Google 試算表在 GridCraft 中會比較快嗎？"
     },
     "cmp:google-sheets:qa[2][1]": {
-      "h": "95ceb8011fd6",
-      "t": "**我們沒有測量 Google Sheets 的速度，因此不要只為了速度而更換。**這裡的速度評等來自 Excel 活頁簿；有些使用者回報 GridCraft 處理大型檔案時會延遲或卡住。\n\n下載一份 Excel 副本，除了等待時間，也要檢查總計。"
+      "h": "bf62fe836ee7",
+      "t": "**GridCraft 的網頁編輯器重新計算大型 Excel 試算表的速度幾乎是 Google Sheets 的三倍。** Google Sheets 在貼上和排序方面更快。有些使用者報告，GridCraft 在處理大型檔案時會延遲或凍結。\n\n下載一份 Excel 副本，除了等待時間外，也要檢查總計是否正確。"
     },
     "cmp:google-sheets:qa[2][2]": {
       "h": "bebed331b4f3",
@@ -788,14 +788,6 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:alternatives/google-sheets:Google Sheets:Performance.s": {
-      "h": "ca2f4ed89c41",
-      "t": "我們找不到公平比較這些應用程式速度的方法。Google Sheets 會連線至 Google 的伺服器，因此測得的時間有一部分會反映網路連線速度。"
-    },
-    "gr:alternatives/google-sheets:Google Sheets:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
     "cmp:google-sheets:link[3]": {
       "h": "618c6229acd1",
       "t": "Univer Sheets：凍結選取範圍指令"
@@ -805,8 +797,8 @@
       "t": "LibreOffice Calc 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。"
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "dd7876a92631",
-      "t": "GridCraft 的速度評級來自我們與 Excel 的測試。Google Sheets 未包含在該測試中。我們測試的是 Mac 版 GridCraft。Get 安裝的是網頁版，我們尚未對其計時。"
+      "h": "b8c93be711a4",
+      "t": "GridCraft 的速度等級來自我們將它與 Excel 進行測試的結果。在另一項我們將它與 Google Sheets 進行測試的結果中，它的網頁版獲得了 C。此等級適用於 GridCraft 的 Mac 應用程式。「Get」安裝的網頁版在與 Mac 版 Excel 的比較中同樣獲得 D。"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
@@ -825,8 +817,8 @@
       "t": "在 25,000 列資料上進行五項作業的三輪計時 · Linux · 2026 年 12 月 27 日"
     },
     "cmp:google-sheets:add[1].summary": {
-      "h": "98d8c151316c",
-      "t": "**在 Linux 上，LibreOffice Calc 在每一項作業都比 Univer Sheets 快。** 在 Calc 中貼上 25,000 列約花 0.6 秒，在 Univer Sheets 中則花了 2 秒；填充與重新計算在 Univer Sheets 中超過一秒，在 Calc 中幾乎即時完成；排序與篩選在兩者中都在五分之一秒或更短時間內完成。"
+      "h": "cbbb383652b7",
+      "t": "**在 Linux 上，LibreOffice Calc 每一項工作都比 Univer Sheets 更快完成。** 貼上 25,000 列時最容易看出差別。Calc 只花了遠小於一秒，Univer Sheets 需要大約兩秒。在 Calc 中，填入和重新計算都幾乎是瞬間完成。排序和篩選在兩個應用程式中都花了五分之一秒或更短。"
     },
     "cmp:google-sheets:add[1].method": {
       "h": "41f9178d156d",
@@ -839,6 +831,14 @@
     "cmp:google-sheets:add[1].gn[LibreOffice Calc]": {
       "h": "d63d3652a64d",
       "t": "LibreOffice Calc 保留其在本頁 Mac 測試中獲得的速度等級。在此 Linux 測試中，它在每一項作業都最先完成。"
+    },
+    "cmp:google-sheets:trial.gn[Google Sheets]": {
+      "h": "d68b9cace21f",
+      "t": "此評級涵蓋在 Chrome 中重新計算、貼上和排序一個 120,000 列的 Excel 試算表。Google Sheets 在線上執行，GridCraft 的網頁版則在本機 Mac 上執行。"
+    },
+    "cmp:google-sheets:trial.gn[GridCraft]": {
+      "h": "fa0fed175886",
+      "t": "在這次與 Google Sheets 的測試中，GridCraft 網頁版得到 C 級。表中顯示的是其 Mac 應用程式在我們的 Excel 測試中得到的評級。"
     }
   }
 }

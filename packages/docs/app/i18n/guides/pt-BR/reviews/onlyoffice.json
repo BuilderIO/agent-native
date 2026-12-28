@@ -121,8 +121,8 @@
       "t": "Em um conjunto separado de documentos salvos, alguns comentários ocultos perderam seus links com a página."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "c7ab263b670f",
-      "t": "O Word é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "240adf17ba04",
+      "t": "O Word é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",
@@ -253,12 +253,12 @@
       "t": "."
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "32bb8d84b770",
-      "t": "Uma equipe pode escrever em conjunto?"
+      "h": "de581f67176e",
+      "t": "Podemos editar o mesmo rascunho ao mesmo tempo?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "322852574aa8",
-      "t": "**Sim, se sua equipe tem um lugar compartilhado para documentos.** O ONLYOFFICE descreve edição ao vivo ou troca de mudanças ao salvar por meio de sua nuvem, Nextcloud, Dropbox ou seu próprio servidor.\n\nUm usuário elogiou um ano de edição em equipe, enquanto uma atualização de 2023 quebrou a conexão com o servidor de arquivos de outra equipe. Não experimentamos coautoria por conta própria."
+      "h": "e380d3ed9fe6",
+      "t": "Segundo a ONLYOFFICE, **você pode editar junto ao vivo ou compartilhar as alterações toda vez que salvar.** As duas opções precisam de armazenamento compartilhado pelo cloud dela, Nextcloud, Dropbox ou seu próprio servidor.\n\nUm usuário elogiou um ano de edição em equipe, enquanto uma atualização de 2023 quebrou a conexão de outro time com o servidor de arquivos. Não testamos a coautoria por conta própria."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "Ele dá conta de uma tese ou de um relatório longo?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "ef7443a5c294",
-      "t": "**Uma substituição em todo o livro e uma lista de conteúdo atualizada saíram certas.** Em um PDF de orçamento, algum texto se moveu dentro das páginas.\n\nO ONLYOFFICE lista notas de rodapé, equações, um painel de Títulos e plugins para Zotero e Mendeley. Uma pessoa teve dificuldade para estilizar palavras individuais.\n\nSe você prefere uma bibliografia integrada, o LibreOffice Writer inclui uma. Uma pessoa escreveu uma dissertação nele."
+      "h": "85a8bf1cc585",
+      "t": "**Conseguimos substituir texto em um livro inteiro e atualizar o sumário corretamente.** Em um PDF de orçamento, parte do texto se deslocou dentro das páginas.\n\nA ONLYOFFICE lista notas de rodapé, equações, um painel de Títulos e plugins para Zotero e Mendeley. Uma pessoa teve dificuldade para estilizar palavras individuais.\n\nSe você prefere uma bibliografia integrada, o LibreOffice Writer tem uma. Uma pessoa escreveu uma dissertação nele."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -699,6 +699,10 @@
     "rev:onlyoffice:method[9][0]": {
       "h": "910ce01d0df0",
       "t": "Testamos o Word 16.118 nós mesmos em 23 de dezembro de 2026 para citações, seu painel de escrita com IA, colunas de texto e localizar e substituir. Em 24 de dezembro, procuramos a escolha de páginas nas janelas de impressão do Word, do ONLYOFFICE 10.0.0 e do GenOffice Docs 0.15.259, sem imprimir. No Chrome, o WordCraft imprimiu as páginas 2 e 3 em um PDF. Uma build assinada do Agent-Native abriu o PDF do WordCraft no Preview, mas não verificamos a impressão de páginas selecionadas a partir daí. O Word para desktop não tem versão para Linux da Microsoft, então Runs on Linux conta como zero para o Word e deixa sua letra em Features inalterada."
+    },
+    "rev:onlyoffice:story:long-documents.clip.alt": {
+      "h": "c7d53ca47fa8",
+      "t": "No ONLYOFFICE, clicar em títulos na barra lateral salta do conteúdo de um relatório de marés para um gráfico perto do final."
     }
   }
 }

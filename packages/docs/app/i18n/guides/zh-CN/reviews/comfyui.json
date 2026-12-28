@@ -97,8 +97,8 @@
       "t": "ComfyUI 的调整尺寸步骤与缩小后的蝴蝶照片并排显示"
     },
     "rev:comfyui:perf": {
-      "h": "b6f219792521",
-      "t": "**在 16 GB 的 Mac 上，两个应用中每张图片至少预留一分钟。**InvokeAI 在启动后的第一张图片上稍快，而编辑现有图片在两个应用中耗时大致相同。"
+      "h": "ed718ef2f046",
+      "t": "与 16 GB Mac 上的 ComfyUI 相比，Midjourney 完成全部三项图片任务都快得多。"
     },
     "rev:comfyui:method[0][0]": {
       "h": "d6e2ecdb1236",
@@ -109,12 +109,12 @@
       "t": "我们查看了两款应用的文档，也阅读了用户的亲身体验。Get 会安装经过修改的 ComfyUI 0.49.0 副本，我们没有测试这个副本。"
     },
     "rev:comfyui:method[2][0]": {
-      "h": "3e69455ed116",
-      "t": "我们没有购买 Midjourney 套餐，也没有测试两款应用遵循提示词或参考图片的准确程度。"
+      "h": "95f82dfacd40",
+      "t": "我们仅在速度测试中使用了 Midjourney Basic 套餐。我们没有测试两款应用遵循提示词或参考图片的准确程度。"
     },
     "rev:comfyui:cred[0].text": {
-      "h": "e4b2c0b53a94",
-      "t": "ComfyUI 图片：未使用 AI 模型。"
+      "h": "227230db2e38",
+      "t": "ComfyUI 图片: 蝴蝶步骤是在没有 AI 模型的情况下缩放一张真实照片, 沙漠公共汽车则是在 ComfyUI 中用 SD 1.5 局部重绘在本地重绘的。"
     },
     "rev:comfyui:cred[1].text": {
       "h": "40214e142360",
@@ -141,8 +141,8 @@
       "t": "您可以在 ComfyUI 中编辑 Midjourney 下载的成品，但需要自己搭建步骤，并提供这些步骤所用的 AI 模型。"
     },
     "rev:comfyui:compat.table.caption": {
-      "h": "ef3fd52a1e33",
-      "t": "我们尚未在此处提供的版本中尝试这些文件选项，也没有购买 Midjourney 套餐。"
+      "h": "779ceabd7811",
+      "t": "我们没有在此处提供的版本或 Midjourney 中尝试这些文件选项。"
     },
     "rev:comfyui:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "您可以从 Midjourney 下载的图片开始新的编辑，但其中**不包含可重新打开的 ComfyUI 工作流**。"
     },
     "rev:comfyui:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "文档有说明，未经测试"
+      "h": "3920b9304ed7",
+      "t": "ComfyUI 文档中有说明"
     },
     "rev:comfyui:compat.table.row[1].c[1]": {
       "h": "68c678714451",
@@ -177,8 +177,8 @@
       "t": "无需模型即可运行示例。要根据文字生成图片，请提供模型文件。"
     },
     "rev:comfyui:story:boxes.heading": {
-      "h": "25a763e93fc6",
-      "t": "如何更改工作流？"
+      "h": "7e5a60af8668",
+      "t": "不重建工作流程，我能只改其中一个步骤吗？"
     },
     "rev:comfyui:story:boxes.b[0].t[0]": {
       "h": "66d22fe78835",
@@ -201,20 +201,20 @@
       "t": "**是的，将 ComfyUI PNG 拖到画布上即可还原其工作流**，前提是文件中仍保留元数据。有用户表示，只要把文档中的截图拖进编辑器，就能加载完整布局。我们把保存好的 PNG 拖到空白画布上，六个框就连同各自的设置一起恢复了，在点击 Run 之前结果框都是空的。"
     },
     "rev:comfyui:story:many-pictures.heading": {
-      "h": "e421f94f429c",
-      "t": "可以一次编辑一个文件夹里的照片吗？"
+      "h": "f3d97cefe0d2",
+      "t": "我能把同样的编辑应用到一整个文件夹的照片吗？"
     },
     "rev:comfyui:story:many-pictures.b[0].t[0]": {
-      "h": "ec501d1e85c1",
-      "t": "**将工作流导出为 JSON，并通过 ComfyUI 的 API 自动运行。**Midjourney 的条款不允许自动化输入，因此如果数十张图片需要使用相同的构图或尺寸调整，ComfyUI 会更合适。"
+      "h": "104e53dfc943",
+      "t": "**批量编辑需要一些编程。**把工作流程导出为 JSON，再用 ComfyUI 的 API 对每张照片运行。Midjourney 的条款不允许自动化输入。"
     },
     "rev:comfyui:story:one-area.heading": {
       "h": "16053d6d4ad9",
       "t": "可以只修改图片的一部分吗？"
     },
     "rev:comfyui:story:one-area.b[0].t[0]": {
-      "h": "0b96015f95e7",
-      "t": "**可以，搭配蒙版或参考图，并使用合适的模型即可。**蒙版可以告诉 ComfyUI 外套的位置，再通过另一个步骤为它更换颜色；控制模型则可以按照轮廓、姿势或 3D 蒙版生成。"
+      "h": "bb38ba640344",
+      "t": "**在你想要替换的部分上涂抹一个蒙版。**在下图照片中，我们对生锈的巴士加了蒙版。ComfyUI 将其重新绘制为锈红色，而天空、山脉和沙漠保持不变。"
     },
     "rev:comfyui:qa[0][0]": {
       "h": "303b751dadc9",
@@ -305,20 +305,20 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "76e28c65c12a",
-      "t": "**在像我们这样的 Mac 上，使用任一应用，每张图片都至少预留一分钟。**InvokeAI 比 ComfyUI 约早 13 秒生成第一张图片，但在两款应用中编辑已有图片所需的时间差不多。\n\n我们计时的是图像生成和编辑，而不是控件的响应速度。对比不包括 Midjourney，也不包括 Get 安装的修改版 ComfyUI。"
+      "h": "ed718ef2f046",
+      "t": "与 16 GB Mac 上的 ComfyUI 相比，Midjourney 完成全部三项图片任务都快得多。"
     },
     "orig:midjourney:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "三项任务各运行三轮的中位用时 · 2026 年 12 月 25 日"
+      "h": "c7bbff7041ca",
+      "t": "三项任务各运行三轮的中位用时 · 2026 年 12 月 27 日"
     },
     "orig:midjourney:perf.method": {
-      "h": "fe56da5b6f44",
-      "t": "我们于 2026 年 12 月 25 日在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上测试了 InvokeAI 7.0.1 和 ComfyUI。ComfyUI 使用的是其开发者于 2026 年 12 月 16 日公开发布的代码，该版本标记为 0.49.0，而不是 Get 按钮安装的修改版。两款应用使用相同的模型文件（Juggernaut XL v9）、提示词、1024 x 1024 尺寸，以及每张新图片 20 步的设置。两款应用编辑图片时都用了 12 步。我们直接向每款应用发送请求。InvokeAI 生成第一张图片用了 95 秒，之后生成另外四张约用了 6½ 分钟；ComfyUI 则用了 6¾ 分钟。两款应用编辑一张图片都约需一分钟。每款应用轮流完成每项任务三次，取中间值作为结果。每款应用每轮的耗时差异都不超过 2%。每款应用每项任务获得十分之一秒的时间评分，不扣分。"
+      "h": "6d9cf454bac7",
+      "t": "2026 年 12 月 27 日，我们测量了使用每月 Basic 套餐的 Midjourney 网站（V7、Fast 模式、正方形、Standard、关闭个性化），以及在一台 16 GB 内存的 M4 Mac 上运行 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在这台 Mac 上完成运算，Midjourney 则通过我们的网络连接在自己的服务器上运行。每项任务是一次生成四张图片的请求，各运行三次。从发出请求计时到四张成图全部显示且进度标记消失，排队等待也计算在内。ComfyUI 的图片为 1024 × 1024。编写提示词、选择 Remix、涂抹蒙版和载入步骤都在开始计时前完成。两款应用修改图片局部的方式不同。Midjourney 用 Remix Strong 按新提示词重做图片，ComfyUI 则重绘我们涂抹过的区域。Midjourney 从屏幕上首次显示已收到请求时开始计时，ComfyUI 从点击 Run 时开始。在 Midjourney 的一次修改中，最后一张图片先出现在侧边缩略图栏，之后我们才能看到四张原尺寸图片，我们采用了较早的那个时刻。"
     },
     "orig:midjourney:perf.limits": {
-      "h": "a6b22cd56b5d",
-      "t": "第一张图片的计时从发送请求开始，到成图保存到磁盘为止，其中包括加载模型的时间。打开应用不计时。“另外四张图片”指连续生成四张新图片，直到最后一个文件完成。“修改图片”指为指定图片生成一个新版本，计时到文件完成为止。两款应用修改时使用了相同的输入图片。两款应用生成的图片并不完全相同，但设置相同。我们没有评估图片的观感。InvokeAI 工作时总会显示小预览，因此我们在 ComfyUI 中也开启了同类预览。每次开始前，我们都会完整读取一次模型文件，因此任何一款应用都不会因另一款此前读过该文件而占优。每张图片都使用新的随机种子，因此两款应用都无法复用之前生成的图片。提示词相同，并且保留了每款应用默认的复用先前步骤设置。ComfyUI 的日志显示它复用了已读取的提示词。InvokeAI 的记录没有说明是否复用了提示词。测试期间，InvokeAI 窗口保持打开，ComfyUI 则在没有窗口的情况下运行。我们没有测量这会带来多大影响。其他设置都保留为各应用的默认值。InvokeAI 以单用户模式运行，无需账号。"
+      "h": "1a12ba2c6f6d",
+      "t": "这里测量的是时间，不是图片质量或操作响应。换一台电脑，ComfyUI 的时间会不同。"
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -340,14 +340,6 @@
       "h": "51e3a01219f2",
       "t": "未经测试"
     },
-    "gr:reviews/comfyui:Midjourney:Performance.s": {
-      "h": "db9b34e49aca",
-      "t": "Midjourney 在自己的服务器上生成图片，而 ComfyUI 通常使用您的电脑，因此计时结果主要反映的是设备差异。"
-    },
-    "gr:reviews/comfyui:Midjourney:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "rev:comfyui:story:boxes.b[2].t[1]": {
       "h": "d54081f1225f",
       "t": "应用模式"
@@ -365,20 +357,16 @@
       "t": "保存的 PNG 只存储工作流图，不存储它所指向的源照片、模型或插件。如果你想让提示词和设置保持私密，分享副本前请移除元数据。"
     },
     "rev:comfyui:story:many-pictures.b[1].t[0]": {
-      "h": "6960686d4291",
-      "t": "适合鞋的方裁会把手袋的提手切掉。在 16 GB 的 Mac 上，连续生成四张图片可能要六分多钟。"
-    },
-    "rev:comfyui:story:one-area.b[1].t[0]": {
-      "h": "77485442d6f3",
-      "t": "用户还会加载称为 LoRA 的风格文件，让漫画中的画风保持一致；也有人先修复老胶片照片，再用 Photoshop 或 Lightroom 完成处理。我们还没有亲自测试局部重绘或参考控制。"
+      "h": "5c7d183062a4",
+      "t": "批量调整产品照片的尺寸并不难。裁剪则需要更仔细。同样是方形裁剪，框住一双鞋的构图，可能会把手提包的提手剪掉。"
     },
     "rev:comfyui:story:hardware.heading": {
       "h": "404f2dcdad1a",
       "t": "生成图片或视频需要什么硬件？"
     },
     "rev:comfyui:story:hardware.b[0].t[0]": {
-      "h": "df22a73def54",
-      "t": "**使用 16 GB 的 Mac 时，每张图片至少要预留一分钟，生成视频则需要久得多。**ComfyUI Desktop 需要 Apple 芯片和至少 8 GB 内存，建议使用 16 GB；较大的模型需要更多内存。"
+      "h": "c24f4e9bb00c",
+      "t": "**在 16 GB 的 Mac 上连续生成四张图片可能需要六分钟以上。**ComfyUI Desktop 需要 Apple silicon 芯片和至少 8 GB 内存，推荐 16 GB，模型越大，需要的内存越多。"
     },
     "rev:comfyui:story:hardware.b[1].t[0]": {
       "h": "e6dc783d4f7c",
@@ -515,6 +503,54 @@
     "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
       "h": "99d424e17670",
       "t": "您也可以将工作流导出为 JSON，以便于分享或跟踪变更。"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].alt": {
+      "h": "17276ae61d61",
+      "t": "编辑前的原始沙漠照片: 一辆生锈的公共汽车位于清晰天空下的山前"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].alt": {
+      "h": "e1aaf859110d",
+      "t": "同一张沙漠照片在 ComfyUI 局部重绘后: 仅把遮罩的公共汽车重绘为一辆完整的铁锈红公共汽车, 天空、山脉和沙漠保持不变"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[2].img[0].alt": {
+      "h": "15e1cf823d6e",
+      "t": "实时 ComfyUI 画布, 显示遮罩公共汽车局部重绘工作流的全部八个连线框, 从加载照片和检查点, 经过采样器, 到保存的结果预览"
+    },
+    "rev:comfyui:story:one-area.b[3].t[0]": {
+      "h": "6b67c10d7bb6",
+      "t": "上面的工作流程使用 SD 1.5 inpainting，在你自己的电脑上运行。如果想要更控制替换形状，控制模型可以遵循轮廓或姿势。我们还没有尝试这一步。"
+    },
+    "rev:comfyui:story:recipe-in-picture.clip.alt": {
+      "h": "6e692895487e",
+      "t": "ComfyUI 空白画布上，放下一个已保存的工作流 PNG 会恢复四个已连接的节点（Load Image、Upscale Image、Sharpen Image 和 Preview Image）及其设置，预览为空，然后清除工作流回到空白画布"
+    },
+    "rev:comfyui:story:boxes.clip.alt": {
+      "h": "aa85733958a4",
+      "t": "CPU 本地回环的 ComfyUI 0.50.0 前端 1.62.4 里有一条合成花园图像工作流，把中间的 Upscale Image 框从 512 拖到 1024 并向右拖再拖回，链接保持连接，然后输回 512 恢复初始工作流"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "2x2 联系表中调整大小前的四张合成产品照片（蓝色马克杯、琥珀色台灯、鼠尾草色碗和陶花瓶），尺寸 1200x900"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "1200x900 原图"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "使用 LoadImage、ImageScale 和 SaveImage 节点运行 ComfyUI 本地 API 批量调整大小工作流且无模型下载后，变为 600x450 的同样四张合成产品照片，呈现在 2x2 联系表中"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API 600x450"
     }
   }
 }

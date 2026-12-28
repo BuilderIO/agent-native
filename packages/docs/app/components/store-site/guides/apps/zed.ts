@@ -1,3 +1,4 @@
+import { zedChanges } from "../clips";
 import type { AppGuide } from "../types";
 import { vsCodePerformance } from "../vs-code-performance";
 import { creditParts, works } from "../works";
@@ -88,13 +89,11 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "Don’t cancel anything yet. **An agent may not behave in Zed the way it does in its own app.** One person used Codex in Zed but preferred Claude in its own app.",
+            "**An agent may behave differently inside Zed.** One person used Codex in Zed but preferred Claude in its own app.",
           ],
         },
         {
-          text: [
-            "We haven’t connected these agents ourselves, so try your usual work first.",
-          ],
+          text: ["We haven’t connected these agents ourselves."],
         },
       ],
       credit: [
@@ -124,7 +123,7 @@ export const zed: AppGuide = {
     {
       kind: "story",
       id: "changes",
-      heading: "Is Zed good for reviewing changes?",
+      heading: "How easy is it to review changes across several files?",
       blocks: [
         {
           text: [
@@ -156,10 +155,11 @@ export const zed: AppGuide = {
         },
         {
           text: [
-            "**If that’s most of your day, try a large change in both before you switch.**",
+            "**Zed keeps the whole review together.** VS Code lets you focus on one file at a time.",
           ],
         },
       ],
+      clip: zedChanges,
       credit: [
         "Sources: ",
         { text: "Git in Zed", href: "https://zed.dev/docs/git" },
@@ -195,7 +195,7 @@ export const zed: AppGuide = {
     {
       kind: "story",
       id: "conflicts",
-      heading: "Is Zed enough for merge conflicts?",
+      heading: "Can I combine two versions of a conflicting line?",
       blocks: [
         {
           text: [

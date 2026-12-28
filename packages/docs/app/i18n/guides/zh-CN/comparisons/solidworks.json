@@ -125,8 +125,8 @@
       "t": "**通过草图调整零件尺寸。** SolidCraft 会说明更改某个尺寸后，依赖该尺寸的功能会如何更新。"
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "b75cf8d30012",
-      "t": "**使用您自己的切片软件。** SolidCraft 支持导出 STL 和 3MF 文件，不过我们没有亲自测试这些导出文件。"
+      "h": "eeba4f555365",
+      "t": "**使用你自己的切片软件。** SolidCraft 的 Mac 命令行工具以 STL 格式导出了一块两孔板, 尺寸正确。SolidCraft 还列出了 3MF 导出。我们没有尝试 3MF, 也没有打印这个零件。"
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -417,20 +417,20 @@
       "t": "需要 Premium 套餐。"
     },
     "orig:solidworks:perf.summary": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**打开和导出沉重的 STEP 装配体时，SolidCraft 感觉比 FreeCAD 利落很多。** 缩放整个模型时 FreeCAD 稍快一些，不过那项任务中它崩溃过一次。\n\nSOLIDWORKS 在这里不计时间，因为它只能在 Windows 上运行，不同机型的速度也可能不同。"
+      "h": "d47871d84ad6",
+      "t": "**在 Windows 上用 4,000 个零件的模型做三项任务，SolidCraft 全部最快。** 打开模型、导出模型和移动一个零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。打开和移动零件时 SOLIDWORKS 快于 FreeCAD，导出时 FreeCAD 快得多。\n\n这只是一个由许多相同零件组成的模型，其他模型上的速度可能不同。"
     },
     "orig:solidworks:perf.scope": {
-      "h": "a691251ea6ff",
-      "t": "一个含 4,000 个零件的模型完成三项任务的中位用时，每项任务进行三轮 · 2026年12月25日"
+      "h": "428ce516df11",
+      "t": "4,000 个零件模型三项任务的中位时间 · 2026 年 12 月 27 日"
     },
     "orig:solidworks:perf.method": {
-      "h": "9a01649e6e0b",
-      "t": "2026年12月25日，我们在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上，用相同文件为 FreeCAD 26.3.0 和 SolidCraft 0.71.0 Mac 应用计时。每款应用都完成每项任务三次，取中间值。画面停止变化或文件写入完成时，计时结束。每项任务每款应用可获 0.1 秒宽限，不扣分。另一位评审在不知道用时的情况下检查了操作画面。每次导出后，我们都会重新打开文件并检查全部 4,000 个零件。模型是一个 32.6 MB 的 STEP 文件，包含 4,000 个相同的钻孔板，由我们自己的脚本生成。打开操作从导入窗口中最后一次点击开始，直到整个模型显示完毕。调整模型尺寸的操作会将每次点击或按键后的等待时间相加：直到放大预览显示，以及点击 OK 后。FreeCAD 还包括确认原点后等待比例字段出现的时间。导出操作从点击 Save 开始，到文件完全写入为止。FreeCAD 调整模型尺寸快了约半秒。SolidCraft 导出用了 0.7 秒，FreeCAD 用了 1.4 秒。我们没有为 SOLIDWORKS 计时。"
+      "h": "485ffcf9bd82",
+      "t": "2026 年 12 月 27 日，我们在同一台租用的 Windows 电脑（Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543）上用同一个文件测试了 SOLIDWORKS Design Professional for Makers 2027 SP0.0、FreeCAD 26.3.0 和 SolidCraft 0.71.0。模型是由我们自己的脚本生成的 32.6 MB STEP 文件，包含 4,000 块相同的带孔板。每款应用都将它作为一组 4,000 个实体打开，并使用自己的界面命令。三项任务是：打开模型、原样导出为 STEP、将一块角板移动 10 mm。每款应用的每项任务至少做三次，取中间值。SolidCraft 做了四轮，其他应用三轮；四轮时取中间两个时间的平均值。计时从执行命令的那次点击开始，到画面不再变化且应用恢复响应，或导出文件写完时结束。自行消失的提示不计入。每项任务有 0.1 秒的宽限，不扣分。每次打开前，我们都清除了 SolidCraft 保存的导入副本。每次移动都是打开文件后的第一次修改。虽然预览已显示移动结果，FreeCAD 在点击确定后仍用了约 11 秒才应用；在一次练习中，先改过同一块板之后，这次移动只用了半秒。"
     },
     "orig:solidworks:perf.limits": {
-      "h": "549e344e3655",
-      "t": "FreeCAD 在四次计时尝试中崩溃过一次，发生在调整模型尺寸的第二步。我们不知道崩溃原因。测试脚本可能有影响。我们没有计入那次尝试，而是重做了该轮，只计入重做结果。在更早的一次未计时尝试中，FreeCAD 也在我们点击 OK 调整模型尺寸时崩溃过。另外，在其他未计时的尝试中，我们正常退出 FreeCAD 后，macOS 显示“FreeCAD quit unexpectedly”。如果我们先导出了文件，该文件已经完整写入。SolidCraft 在计时开始前、导出窗口打开时，已经完成了部分导出工作。把这部分工作计入两款应用后，评分和每项任务的最快应用都不变（FreeCAD 45.6，SolidCraft 97.5）。如果只给其中一款应用计入这部分工作，FreeCAD 得分会是 40.8 至 47.4，仍为 D。在 FreeCAD 的两项操作中，评审看到最终画面的时间早于我们的计时，打开时早了 0.46 秒，调整模型尺寸时早了 0.16 秒。扣除这些时间后，FreeCAD 得分为 43.3，SolidCraft 为 96.4。字母等级都不变。SolidCraft 在打开窗口等待期间，持续使用约一个处理器核心的 14%。在计入任何一轮结果之前，我们已为两款应用调高这类后台工作的限制。调整后的模型最终位置有所不同：FreeCAD 围绕原点缩放，SolidCraft 围绕模型中心缩放。尺寸相同。评分前我们停止或搁置了另外十二次尝试，原因都不是应用故障。"
+      "h": "40ebe2008234",
+      "t": "我们原本还打算测试将所有零件尺寸放大一倍。练习时 SOLIDWORKS 未能在 10 分钟限时内完成（用了约 14 分钟），FreeCAD 崩溃了两次，因此去掉了这项任务。SOLIDWORKS 保留了 3D Interconnect 的默认设置。打开后它会询问是否运行导入诊断，打开时间到这个提示为止。屏幕角落的一次闪烁让计时停晚了，我们据此更正了 SOLIDWORKS 的一次打开时间。我们通过远程桌面操作电脑，但计时在电脑本机进行。租用的电脑在 SolidCraft 第五轮之前自行关机。第五轮无论结果如何都不会改变任何评级。"
     },
     "orig:solidworks:perf.evidence": {
       "h": "807d499e54d6",
@@ -493,8 +493,8 @@
       "t": "**如果客户需要可编辑的装配体返回，请继续使用 SOLIDWORKS。** 你还可以修改一个草图，并把改动带入现有设计。\n\n**打算 3D 打印的新零件，可以试试 SolidCraft。** 它能导出 STL 和 3MF 给切片软件，不过我们尚未测试这两种导出。\n\n**想在一款免费桌面应用里既建模又规划机加工，可以试试 FreeCAD。** 钣金需要单独的 SheetMetal 附加组件和一个 Python 依赖。"
     },
     "cmp:solidworks:method": {
-      "h": "1a9449157107",
-      "t": "我们比较了 19 项功能。每项计 1 分，部分支持计半分。源代码访问计入“自定义”。SOLIDWORKS Design Standard 的信息参考了开发者文档，我们没有实际运行。由于无法在 SOLIDWORKS 中尝试将草图转换为实体，因此该项没有列入功能表。\n\nSolidCraft 的功能、支持的文件格式，以及浏览器版和桌面版的差异，参考了 0.69.1 版文档。\n\n在 Linux 上进行复测时，FreeCAD 26.3.0 和 SolidCraft 0.73.0 都无法打开已验证的 10 个 SLDPRT 零件。两者都能打开 STEP 对照文件。我们只测试了打开功能，使用内置导入器，未安装插件。\n\nFreeCAD 在 Mac 上显示了机械手各零件的名称。两个丢失颜色的 STEP 零件是在 Linux 上编辑的。\n\nAI 智能体在 Linux（Debian 13）上操作 FreeCAD 26.3.0 自带的窗口，九项检查成功。它创建并调整了支架尺寸、建模螺纹、移动并分开销钉、检查零件重叠、制作工程图、更改厚度、模拟切削并进行应力分析。网格警告限制了分析结果的参考价值。SheetMetal 只获得部分分数，因为插件和一个依赖项都需要手动安装。打开 SOLIDWORKS 零件时失败。\n\nLinux 版 FreeCAD 中的脚本编辑了文件、保存了 FCStd 副本，并在 FreeCAD 中重新打开。脚本也读取了导出的 STEP 文件。**20 个文件中有 17 个通过几何检查。** 智能体随后在应用自带的窗口中复测了部分文件，并在 FreeCAD 中重新打开 FCStd 副本。**12 个中有 11 个通过。** 一个导入的电机包含无效组件，两个原生 FreeCAD 文件在脚本编辑后无法重建。智能体在窗口中复测时，电机支架也失败了。另一个文件在迁移过程中、编辑之前就失败了。文件集包括 STEP、FCStd、IGES、STL、3MF 和 DXF。IGES 检查仅涉及曲面。对于 STL 和 3MF，智能体在窗口中移动网格，并用脚本检查其几何形状。窗口操作和文件检查合计覆盖了 FreeCAD 功能表中的 14 项。OBJ 导入、AI、渲染、GLB 导出、放样、扫掠和曲面加厚则参考了文档。\n\nSOLIDWORKS 是其自有格式的参考标准，因此我们没有单独测试。它在“总体”中计满分。我们直接在 FreeCAD 中检查了 FreeCAD 保存的副本。这些检查无法说明 SOLIDWORKS 是否会保留这些编辑内容。\n\n我们统计的 Linux 应用商店 FreeCAD 评价大多是正面的。Hacker News 评论大多是负面的。最后更新于 2026 年 12 月。"
+      "h": "3c3cabe15f12",
+      "t": "我们比较了 19 项功能。每项计 1 分，部分支持计半分。源代码访问计入“自定义”。SOLIDWORKS Design Standard 的信息参考了开发者文档，我们没有实际运行。由于无法在 SOLIDWORKS 中尝试将草图转换为实体，因此该项没有列入功能表。\n\nSolidCraft 的功能、支持的文件格式，以及浏览器版和桌面版的差异，参考了 0.69.1 版文档。\n\n在 Linux 上进行复测时，FreeCAD 26.3.0 和 SolidCraft 0.73.0 都无法打开已验证的 10 个 SLDPRT 零件。两者都能打开 STEP 对照文件。我们只测试了打开功能，使用内置导入器，未安装插件。\n\nFreeCAD 在 Mac 上显示了机械手各零件的名称。两个丢失颜色的 STEP 零件是在 Linux 上编辑的。\n\nAI 智能体在 Linux（Debian 13）上操作 FreeCAD 26.3.0 自带的窗口，九项检查成功。它创建并调整了支架尺寸、建模螺纹、移动并分开销钉、检查零件重叠、制作工程图、更改厚度、模拟切削并进行应力分析。网格警告限制了分析结果的参考价值。SheetMetal 只获得部分分数，因为插件和一个依赖项都需要手动安装。打开 SOLIDWORKS 零件时失败。\n\nLinux 版 FreeCAD 中的脚本编辑了文件、保存了 FCStd 副本，并在 FreeCAD 中重新打开。脚本也读取了导出的 STEP 文件。**20 个文件中有 17 个通过几何检查。** 智能体随后在应用自带的窗口中复测了部分文件，并在 FreeCAD 中重新打开 FCStd 副本。**12 个中有 11 个通过。** 一个导入的电机包含无效组件，两个原生 FreeCAD 文件在脚本编辑后无法重建。智能体在窗口中复测时，电机支架也失败了。另一个文件在迁移过程中、编辑之前就失败了。文件集包括 STEP、FCStd、IGES、STL、3MF 和 DXF。IGES 检查仅涉及曲面。对于 STL 和 3MF，智能体在窗口中移动网格，并用脚本检查其几何形状。窗口操作和文件检查合计覆盖了 FreeCAD 功能表中的 14 项。OBJ 导入、AI、渲染、GLB 导出、放样、扫掠和曲面加厚则参考了文档。\n\nSOLIDWORKS 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。我们直接在 FreeCAD 中检查了 FreeCAD 保存的副本。这些检查无法说明 SOLIDWORKS 是否会保留这些编辑内容。\n\n我们统计的 Linux 应用商店 FreeCAD 评价大多是正面的。Hacker News 评论大多是负面的。最后更新于 2026 年 12 月。"
     },
     "cmp:solidworks:row:constrained-sketches.note": {
       "h": "49fa048901fd",
@@ -677,24 +677,24 @@
       "t": "Hacker News，2025，谈的是 1.0 版本"
     },
     "cmp:solidworks:trial.summary": {
-      "h": "0b4ca7e3b9b6",
-      "t": "**打开和导出沉重的 STEP 装配体时，SolidCraft 感觉比 FreeCAD 利落很多。** 缩放整个模型时 FreeCAD 稍快一些，不过那项任务中它崩溃过一次。\n\nSOLIDWORKS 在这里不计时间，因为它只能在 Windows 上运行，不同机型的速度也可能不同。"
+      "h": "d47871d84ad6",
+      "t": "**在 Windows 上用 4,000 个零件的模型做三项任务，SolidCraft 全部最快。** 打开模型、导出模型和移动一个零件，它都比 SOLIDWORKS 和 FreeCAD 先完成。打开和移动零件时 SOLIDWORKS 快于 FreeCAD，导出时 FreeCAD 快得多。\n\n这只是一个由许多相同零件组成的模型，其他模型上的速度可能不同。"
     },
     "cmp:solidworks:trial.method": {
-      "h": "94da5623872d",
-      "t": "2026 年 12 月 25 日，我们在同一台 Mac mini（M4、10 核、16 GB 内存、macOS 26.6.2）上，用同一个文件测试了 FreeCAD 26.3.0 和 SolidCraft 0.71.0 的 Mac 应用。每款应用的每项任务都做了三次，取中间值。图片停止变化或文件完成写入时，计时结束。每款应用每项任务都有 0.1 秒的基础分，不扣分。另一位评审在不知道计时结果的情况下检查了操作截图。每次导出后，我们都会重新打开文件并检查全部 4,000 个零件。模型是一个 32.6 MB 的 STEP 文件，包含 4,000 个相同的钻孔板，由我们自己的脚本生成。打开计时从导入窗口中最后一次点击开始，到整个模型完全显示为止。放大计时会累加每次点击或按键后的等待时间：直到放大的预览显示，以及点击 OK 之后。在 FreeCAD 中，还包括确认原点后等待缩放字段显示的时间。导出计时从点击 Save 开始，到文件完全写入为止。FreeCAD 完成放大操作的速度快了约半秒。SolidCraft 导出用时 0.7 秒，FreeCAD 用时 1.4 秒。我们没有测试 SOLIDWORKS。FreeCAD 在四次计时尝试中崩溃过一次，发生在放大操作的第二步。我们不知道崩溃的原因，测试脚本可能也有影响。我们排除了那次尝试并重新进行该轮测试，只计入重测结果。在一次未计时的早期尝试中，FreeCAD 也在点击 OK 缩放模型时崩溃。另有几次未计时的尝试中，我们正常退出 FreeCAD 后，macOS 提示“FreeCAD quit unexpectedly”。如果先导出文件，文件已经完整写入。SolidCraft 在计时开始前、导出窗口打开时就已完成部分导出。把这部分工作也计入两款应用后，评分和每项任务中最快的应用都不变（FreeCAD 45.6，SolidCraft 97.5）。如果只给其中一款应用加上这部分时间，FreeCAD 的得分会在 40.8 到 47.4 之间，仍然是 D。FreeCAD 的练习操作中，有两步是评审比我们的计时更早看到最终画面，打开时早 0.46 秒，放大时早 0.16 秒。扣除这些时间后，FreeCAD 得 43.3 分，SolidCraft 得 96.4 分。字母等级不变。SolidCraft 在打开窗口等待时，仍持续使用约一个处理器核心的 14%。在所有计入评分的测试开始前，我们已为两款应用提高了这类后台任务的限制。放大后的模型位置不同：FreeCAD 以原点为中心缩放，SolidCraft 以模型中心为基准。模型大小相同。评分前我们停止或搁置了其他 12 次尝试，都不是因为任何一款应用出现故障。"
-    },
-    "cmp:solidworks:trial.gn[SOLIDWORKS]": {
-      "h": "9026c8614ae5",
-      "t": "SOLIDWORKS 只能在 Windows 上运行，因此我们无法在与 FreeCAD 和 SolidCraft 相同的 Mac 上为它计时。"
+      "h": "6ca0be0664d2",
+      "t": "2026 年 12 月 27 日，我们在同一台租用的 Windows 电脑（Shadow, AMD EPYC 7543P, 8 threads, 28 GB RAM, NVIDIA RTX A4500, Windows 11 Home 10.0.26300, 2389 × 1543）上用同一个文件测试了 SOLIDWORKS Design Professional for Makers 2027 SP0.0、FreeCAD 26.3.0 和 SolidCraft 0.71.0。模型是由我们自己的脚本生成的 32.6 MB STEP 文件，包含 4,000 块相同的带孔板。每款应用都将它作为一组 4,000 个实体打开，并使用自己的界面命令。三项任务是：打开模型、原样导出为 STEP、将一块角板移动 10 mm。每款应用的每项任务至少做三次，取中间值。SolidCraft 做了四轮，其他应用三轮；四轮时取中间两个时间的平均值。计时从执行命令的那次点击开始，到画面不再变化且应用恢复响应，或导出文件写完时结束。自行消失的提示不计入。每项任务有 0.1 秒的宽限，不扣分。每次打开前，我们都清除了 SolidCraft 保存的导入副本。每次移动都是打开文件后的第一次修改。虽然预览已显示移动结果，FreeCAD 在点击确定后仍用了约 11 秒才应用；在一次练习中，先改过同一块板之后，这次移动只用了半秒。 我们原本还打算测试将所有零件尺寸放大一倍。练习时 SOLIDWORKS 未能在 10 分钟限时内完成（用了约 14 分钟），FreeCAD 崩溃了两次，因此去掉了这项任务。SOLIDWORKS 保留了 3D Interconnect 的默认设置。打开后它会询问是否运行导入诊断，打开时间到这个提示为止。屏幕角落的一次闪烁让计时停晚了，我们据此更正了 SOLIDWORKS 的一次打开时间。我们通过远程桌面操作电脑，但计时在电脑本机进行。租用的电脑在 SolidCraft 第五轮之前自行关机。第五轮无论结果如何都不会改变任何评级。"
     },
     "cmp:solidworks:trial.dn[SolidCraft]": {
-      "h": "5472ff3f4917",
-      "t": "我们在 Mac 上测试了 SolidCraft 0.71.0 的用时。本页大多数其他检查依据其 0.69.1 版文档。"
+      "h": "19eec97e2d93",
+      "t": "我们在 Windows 上测试了 SolidCraft 0.71.0。本页其他大多数检查依据其 0.69.1 文档。"
     },
     "cmp:solidworks:trial.dn[FreeCAD]": {
-      "h": "c050f1eca372",
-      "t": "我们在 Mac 上测试了 FreeCAD 26.3.0 的用时。本页大多数其他检查使用的是 Linux 上的 26.3.0 版。"
+      "h": "6935b2bc4684",
+      "t": "我们在 Windows 上测试了 FreeCAD 26.3.0。本页其他大多数检查使用 Linux 版 26.3.0。"
+    },
+    "cmp:solidworks:trial.dn[SOLIDWORKS]": {
+      "h": "d139a02f5913",
+      "t": "我们在 Windows 上测试了 SOLIDWORKS Design Professional for Makers 2027。本页其他检查依据厂商文档。"
     },
     "cmp:solidworks:qa[0][0]": {
       "h": "d2de72eaa270",
@@ -761,14 +761,6 @@
       "t": "我们没有付费版 SOLIDWORKS，也没有配备通过其认证显卡的 Windows 电脑。"
     },
     "gr:alternatives/solidworks:FreeCAD:Compatibility.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Performance.s": {
-      "h": "9026c8614ae5",
-      "t": "SOLIDWORKS 只能在 Windows 上运行，因此我们无法在与 FreeCAD 和 SolidCraft 相同的 Mac 上为它计时。"
-    },
-    "gr:alternatives/solidworks:SOLIDWORKS:Performance.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
     },

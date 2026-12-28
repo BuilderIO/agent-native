@@ -145,8 +145,8 @@
       "t": "大多數圖面只顯示單一零件，其中八份的圖形數量少於 20 個。這些圖面無法呈現應用程式處理整套建築圖紙的能力。"
     },
     "rev:cadcraft:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD 是其自有格式的參考標準，因此我們沒有另外測試。整體評分中，AutoCAD 以滿分計算。"
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:cadcraft:method[11][0]": {
       "h": "b05f22977fb7",
@@ -233,12 +233,12 @@
       "t": "如何確認沒有標示尺寸的孔洞大小？"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "e6f268ec7c28",
-      "t": "**點選圓圈即可讀取其直徑。** Properties 會同時顯示半徑和直徑。"
+      "h": "dd74acb0f387",
+      "t": "選取圓圈並開啟「Properties」，查看它的半徑和直徑。"
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a6c2228c0abf",
-      "t": "在另一塊雙通風口板上，左邊孔洞量起來是 98 個圖面單位。只有圖面使用毫米時，這才代表 98 mm。"
+      "h": "da2184807814",
+      "t": "我們雙孔板的左側孔量起來寬度為 98 單位。**只有在圖面使用毫米時，這才是 98 mm。**"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -535,6 +535,14 @@
     "rev:cadcraft:story:draft-a-panel.credit[3]": {
       "h": "75d0c45c6c13",
       "t": "）。我們加入了圖案填充。"
+    },
+    "rev:cadcraft:story:check-a-hole.clip.alt": {
+      "h": "14ec6ba64a27",
+      "t": "CADCraft 網頁版顯示一塊帶兩個通風口的板材圖面，選取左側圓形會開啟包含 Radius 49.0000 和 Diameter 98.0000 的 Properties，然後按下 Escape 清除選取"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "CADCraft 網頁版應用中有合成的 Jubilee back panel DXF，預選 ANSI31 的 Hatch 對話框選一個內部點後用剖面線填滿面板，而每個孔、槽和缺口都留空，滾輪縮放後從 Properties 把剖面線改成青色，復原兩次即恢復素面板"
     }
   }
 }

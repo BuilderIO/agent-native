@@ -77,8 +77,8 @@
       "t": "**고객이 흐름을 직접 클릭해 볼 수는 없어요.** 미리 보기에서는 토글과 메뉴가 반응하고 슬라이드를 발표할 수도 있지만, 전체 화면을 연결하려면 Figma나 FigCraft를 사용하세요."
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "edc560eeea5c",
-      "t": "**저장된 파일이 멀쩡해도 OpenPencil 자체 뷰는 잘못 보일 수 있습니다.** 판단할 수 있었던 파일 11개 모두 OpenPencil 안에서는 다르게 보였고, 돌아간 사본 20개 중 19개는 Figma에서 일치했습니다."
+      "h": "4881cb010e4d",
+      "t": "**OpenPencil의 미리보기는 오해의 소지가 있습니다.** 한 디자인에서는 로고가 사라졌지만, Figma에서 다시 열면 복사본 거의 대부분이 올바르게 보였습니다."
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -93,16 +93,16 @@
       "t": "IT-Wallet에서 제목 아래 텍스트가 선택된 화면. OpenPencil이 5개 글꼴 스타일을 사용할 수 없거나 대체되었다고 경고합니다."
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil에서 만든 가상의 Weekend ferry 카드. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 다시 주황색으로 돌아옵니다."
+      "h": "48e74ea314de",
+      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 로열 블루 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
     },
     "rev:openpencil:perf": {
       "h": "1d3d3bcddf69",
       "t": "**FigCraft는 큰 디자인에서 눈에 띄게 더 빠르게 느껴졌습니다.** 특히 무거운 파일을 열거나 객체 수십 개를 한 번에 복제할 때 그랬습니다. OpenPencil은 여는 데 더 오래 걸렸고, Agent-Native Design(저희가 만든 제품)은 복제하는 동안 가장 오래 멈췄습니다.\n\n**큰 PNG 내보내기는 세 제품 모두 빠르게 느껴졌고** 차이는 작았습니다. Agent-Native Design은 그리는 대로 변경 사항을 저장하고, FigCraft와 OpenPencil은 사용자가 저장할 때 저장합니다."
     },
     "rev:openpencil:method[0][0]": {
-      "h": "30bef1721906",
-      "t": "Figma는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점으로 계산합니다."
+      "h": "b075618d4baa",
+      "t": "Figma은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:openpencil:method[1][0]": {
       "h": "dbf546845db8",
@@ -173,8 +173,8 @@
       "t": "파일을 가져올 때"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "fd66507ffbee",
-      "t": "**돌아온 사본 20개 중 19개가 Figma와 일치했습니다.** 다만 판단할 수 있었던 모든 디자인은 OpenPencil 자체에서는 다르게 보였습니다."
+      "h": "8d3e21c7f91a",
+      "t": "**완성된 디자인은 Figma에서 확인하세요.** 판단할 수 있는 모든 디자인은 OpenPencil에서 다르게 보였지만, 저장된 복사본의 거의 전부는 Figma에서 일치했습니다."
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -241,16 +241,16 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:design-system.heading": {
-      "h": "28d90a43b6f8",
-      "t": "OpenPencil에서 디자인 시스템을 운영할 수 있나요?"
+      "h": "3aa5aa3c7811",
+      "t": "Figma 컴포넌트를 팀 전체에서 재사용할 수 있나요?"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "ba8b28f8c8f9",
-      "t": "**구성 요소를 재사용하는 일은 팀 라이브러리를 운영하는 것보다 쉬워요.** IT-Wallet 헤더에는 Color, Navigation, User Status 옵션이 있지만, 앞서 언급한 다섯 가지 글꼴 경고는 그대로 적용돼요."
+      "h": "1bb7794d5827",
+      "t": "**가져온 컴포넌트는 재사용할 수 있지만, OpenPencil은 Figma 팀 라이브러리에 연결할 수 없습니다.** IT-Wallet 헤더에는 여전히 Color, Navigation, User Status 옵션이 표시되며, 폰트 다섯 개에 대한 경고도 함께 나타납니다."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "7574a905c754",
-      "t": "스타일은 재사용할 수 있지만 새 텍스트 스타일이나 색상 스타일은 만들 수 없습니다. 파일 전체에 변경 사항을 적용하려면 Figma를 계속 사용하세요. OpenPencil은 Figma의 공유 라이브러리에 연결할 수 없습니다."
+      "h": "f5f1f0c4b737",
+      "t": "기존 스타일은 적용할 수 있지만 새 텍스트 스타일이나 색상 스타일은 만들 수 없습니다. 파일 간에 컴포넌트를 공유하려면 OpenPencil 라이브러리를 게시하거나, 팀의 기존 라이브러리를 Figma에 두세요."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -509,8 +509,8 @@
       "t": "인터넷 연결을 끊고 2026년 12월 25일에 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 OpenPencil 0.18.0(Mac 앱)과 FigCraft 0.20.0(Chrome 159)을 측정했어요. 이 디자인 하나는 레이어 9,704개와 이미지 36개로 구성되어 있어 작은 파일에서는 차이가 더 적게 느껴질 수 있어요. FigCraft는 로컬 복사본으로 실행했으므로 웹 앱을 불러오는 시간은 측정에 포함되지 않았어요. 각 앱에서 작업을 세 번씩 수행했어요. OpenPencil의 열기 시간은 편차가 커서 두 앱 모두 디자인을 두 번 더 열었어요. 가운데 값을 기록했어요. 각 작업에 대해 앱마다 0.1초씩 점수를 주고 감점은 적용하지 않았어요."
     },
     "orig:figma:perf.limits": {
-      "h": "3a7538203c91",
-      "t": "열기 시간은 파일(19.6 MB, 이미지 36개)을 앱에 전달한 순간부터 페이지가 완전히 표시될 때까지입니다. 복사 시간은 Cmd+D를 누른 순간부터 사본 두 개가 모두 표시되고 창의 내용이 더 이상 바뀌지 않을 때까지입니다. 내보내기 시간은 두 구간을 합산했습니다. Export를 누른 순간부터 앱의 내보내기 창이 나타날 때까지, 그리고 저장을 누른 순간부터 파일이 저장될 때까지입니다. OpenPencil은 처음 열 때 15.8초가 걸렸고, 이후 네 번은 12.4초에서 12.7초 사이였습니다. OpenPencil은 Mac에 없는 글꼴 다섯 개를 대체했습니다. FigCraft는 일부 벡터 선 스타일과 이미지 필터를 비슷하게 표현했습니다. 디자인의 객체 75개 중 다섯 개는 숨겨져 있습니다. OpenPencil은 숨겨진 객체도 복사하지만 FigCraft는 제외합니다. FigCraft는 잠긴 객체 23개도 제외할 수 있어, 측정 전에 잠금을 해제했습니다. 별도의 검토자가 두 앱에서 전체 페이지와 프레임 다섯 개의 이미지를 비교했으며, 측정 시간은 알지 못했습니다. 이미지상으로는 빠진 항목이 없었습니다. 창을 찍은 이미지로 시간을 측정했습니다. 파일을 여는 동안 FigCraft의 이미지가 표시된 시간은 최대 0.9초 차이가 났으므로, 실제 완료 시점은 측정값보다 조금 빨랐을 수 있습니다. 가능한 가장 이른 시점으로 계산해도 두 등급은 같습니다. 어느 한 번의 측정 결과를 제외해도 FigCraft가 세 작업 모두에서 더 빠르고 두 등급은 그대로입니다. 작업 전에 앱이 전면에 있는지 확인했지만, 화면을 계속 녹화하지는 않아 잠깐의 방해가 있었더라도 알아차리지 못했을 수 있습니다."
+      "h": "092a25b74163",
+      "t": "결과는 Mac에서 디자인 1개를 다룹니다. FigCraft와 Agent-Native Design은 Chrome에서 로컬로 실행됐고 OpenPencil은 Mac 앱으로 실행됐습니다. Figma 등급은 보기만 다룹니다."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -521,8 +521,8 @@
       "t": "IT-Wallet (Designers Italia 제작)"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil에서 만든 가상의 Weekend ferry 카드. 주황색 Boarding 배지를 선택하고 Fill 옆의 더하기 버튼을 클릭하면 주황색을 덮는 회색 채우기가 추가됩니다. Edit 메뉴에서 Undo를 선택하면 다시 주황색으로 돌아옵니다."
+      "h": "48e74ea314de",
+      "t": "OpenPencil의 Summit Pass 카드입니다. 산호색 EARLY ACCESS 배지 채우기가 색상 선택기에서 로열 블루 #4AB7FF로 드래그된 뒤 다시 산호색으로 되돌려집니다."
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",
@@ -565,12 +565,12 @@
       "t": "편집한 파일이 Figma로 온전하게 돌아옵니까?"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "c89ef18ca23a",
-      "t": "**OpenPencil 안에서 다르게 보이는 파일이 Figma로 돌아오면 종종 원래대로 올바르게 보입니다.** Figma는 저희가 저장한 복사본 20개 모두를 제목을 여전히 편집할 수 있게 열었으며, 19개는 편집 내용을 제외하고 원본과 일치했습니다."
+      "h": "fc7ee1ad00cf",
+      "t": "**디자인이 OpenPencil에서 잘못 보이더라도 Figma에서는 온전히 돌아올 수 있습니다.** Figma는 사본 20개를 모두 편집 가능한 제목과 함께 다시 열었습니다. 그중 19개에서는 저희가 수정한 부분만 디자인이 달라졌습니다."
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "OpenPencil 자체 뷰가 약한 부분입니다. 저희가 판단할 수 있는 디자인 11개 모두 열었을 때 다르게 보였으며, 회색 상자, 누락된 로고, 검은 실루엣으로 바뀐 사이클 선수 같은 문제가 있었습니다."
+      "h": "32379b140531",
+      "t": "OpenPencil에서 확인할 수 있었던 디자인 11개는 모두 그곳에서 다르게 보였습니다. 하나는 로고가 사라졌고, 다른 하나에서는 자전거를 타는 사람 다섯 명이 검은 실루엣으로 바뀌었습니다."
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",
@@ -599,6 +599,10 @@
     "rev:openpencil:story:returned-to-figma.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:edit-a-figma-file.clip.alt": {
+      "h": "38b187c8b51f",
+      "t": "가상의 Hello. 제목이 선택된 전체 화면 OpenPencil 데모 캔버스에서 두 번 클릭하면 제목이 Spring launch notes are ready for everyone today으로 편집되고, 실행 취소하면 Hello.로 복원됩니다"
     }
   }
 }

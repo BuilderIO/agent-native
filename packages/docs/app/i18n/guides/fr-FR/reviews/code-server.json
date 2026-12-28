@@ -101,8 +101,8 @@
       "t": "Un fichier TypeScript ouvert dans VS Code (OSS). Le curseur est placé sur la fonction plan à la ligne 6, puis le repli masque le corps de la fonction à la ligne 7. Le dépliage réaffiche la ligne 7, puis le curseur revient à la ligne 1."
     },
     "rev:code-server:perf": {
-      "h": "9a4eb835f530",
-      "t": "**Sur les gros fichiers, VS Code a été le plus rapide pour remplacer le texte partout. Zed a été le plus rapide pour trier et modifier de nombreux endroits à la fois.** VS Code (OSS) dans Agent-Native a été le plus lent aux trois tâches."
+      "h": "35a9bd4969f5",
+      "t": "**Zed a été nettement plus rapide sur les trois tâches impliquant de gros fichiers.** Cursor a trié légèrement plus vite que VS Code. VS Code a été légèrement plus rapide pour passer le texte en majuscules et supprimer les lignes en double."
     },
     "rev:code-server:method[0][0]": {
       "h": "a3742b73d0e5",
@@ -153,8 +153,8 @@
       "t": "Les deux éditeurs ouvrent les mêmes dossiers locaux et dépôts Git sans convertir les fichiers du projet."
     },
     "rev:code-server:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "Documenté, pas testé"
+      "h": "5cbea556ec71",
+      "t": "Les réglages copiés ont fonctionné"
     },
     "rev:code-server:compat.table.row[1].c[1]": {
       "h": "97f79bbef548",
@@ -165,20 +165,20 @@
       "t": "36 sur 50 répertoriées"
     },
     "rev:code-server:compat.table.row[2].c[1]": {
-      "h": "3c743a9b032a",
-      "t": "Open VSX recensait 36 des 50 extensions VS Code les plus installées que nous avons vérifiées (dont GitLens, Prettier et ESLint) ; **Pylance, Live Share, Remote SSH, Dev Containers et Microsoft C#/C++ étaient manquants.**"
+      "h": "8863072ee258",
+      "t": "Sur les 50 extensions VS Code les plus installées, Open VSX en listait 36, dont GitLens, Prettier et ESLint. **Pylance, Live Share, Remote SSH, Dev Containers et les outils C# et C++ de Microsoft manquaient.**"
     },
     "rev:code-server:story:extensions.heading": {
       "h": "81f552705129",
       "t": "Les extensions VS Code fonctionnent-elles dans VS Code (OSS) ?"
     },
     "rev:code-server:story:extensions.b[0].t[0]": {
-      "h": "83cfc721428b",
-      "t": "**C’est la raison la plus probable de rester sur VS Code.** VS Code (OSS) obtient ses extensions d’Open VSX, un catalogue distinct de celui de Microsoft. On y trouve de nombreuses extensions populaires, dont GitLens, Prettier et ESLint."
+      "h": "c5f75971901b",
+      "t": "**Vous trouverez GitLens, Prettier et ESLint dans Open VSX**, le catalogue d'extensions pour VS Code (OSS)."
     },
     "rev:code-server:story:extensions.b[1].t[0]": {
-      "h": "041d33fdda86",
-      "t": "Pylance, les outils C# et C++ de Microsoft, Live Share et Remote SSH n’y figuraient pas. Si votre travail dépend de l’un d’eux, cela peut suffire à trancher."
+      "h": "62d6655f2266",
+      "t": "Pylance, les outils C# et C++ de Microsoft, Live Share et Remote SSH n’y étaient pas. Si vous en dépendez, changer signifie trouver un remplaçant."
     },
     "rev:code-server:story:extensions.b[2].img[0].alt": {
       "h": "bb689ad47a87",
@@ -229,8 +229,8 @@
       "t": "Pouvez-vous garder vos raccourcis VS Code ?"
     },
     "rev:code-server:story:feel.b[0].t[0]": {
-      "h": "01b053bf834e",
-      "t": "**Selon Coder, vous pouvez copier vos raccourcis VS Code, mais vérifiez lesquels fonctionnent.** Si vous hébergez l’éditeur vous-même, votre navigateur conserve certains raccourcis, comme celui qui ferme un onglet."
+      "h": "ca438a3e30dc",
+      "t": "**Vous pouvez copier vos raccourcis VS Code, selon Coder.** Dans une session auto-hébergée, le navigateur peut toujours intercepter un raccourci et fermer un onglet de navigateur quand vous vouliez fermer un fichier."
     },
     "rev:code-server:story:feel.b[1].img[0].alt": {
       "h": "d9f008db502a",
@@ -405,12 +405,12 @@
       "t": "Avec seulement quelques fichiers ouverts, les onglets habituels conviennent très bien."
     },
     "rev:code-server:story:open-files.b[2].t[0]": {
-      "h": "6bb8b21d9b44",
-      "t": "Si vous divisez la fenêtre, la liste est regroupée par côté, ce qui vous permet de repérer chaque fichier. Vous pouvez aussi y faire une recherche."
+      "h": "26871aab060a",
+      "t": "Si vous divisez la fenêtre, la liste est regroupée par côté, de sorte que vous pouvez repérer quel fichier se trouve où. Tapez .test pour réduire la liste aux fichiers comme cart.test.ts et tax.test.ts."
     },
     "rev:code-server:story:open-files.b[3].img[0].alt": {
-      "h": "6a6b22c55235",
-      "t": "VS Code (OSS) avec le mod Vertical Tabs affichant six fichiers ouverts en deux groupes à côté du code"
+      "h": "90f65f2740f3",
+      "t": "Cinq fichiers TypeScript inventés sont ouverts dans VS Code (OSS). Taper .test dans la barre latérale Onglets réduit la liste à cart.test.ts et tax.test.ts. Une fois le filtre effacé, cliquer sur cart.test.ts ouvre ce fichier, puis l’explorateur de fichiers revient."
     },
     "rev:code-server:qa[0][0]": {
       "h": "c45358a4da99",
@@ -553,8 +553,8 @@
       "t": "VS Code (OSS) est basé sur le cœur open source de VS Code. L’application que vous téléchargez depuis Microsoft ajoute des composants propriétaires à ce cœur."
     },
     "rev:code-server:note:vscode-extensions": {
-      "h": "b34a0b72c039",
-      "t": "VS Code (OSS) utilise Open VSX. Nous avons trouvé 36 des 50 extensions VS Code les plus installées dans son catalogue."
+      "h": "3093d6e70b1c",
+      "t": "VS Code (OSS) utilise Open VSX. Son catalogue listait GitLens, Prettier et ESLint mais manquait de Pylance et Live Share."
     },
     "rev:code-server:note:panels": {
       "h": "44145d36deaf",
@@ -701,20 +701,20 @@
       "t": "pour une application de bureau construite à partir du même cœur ouvert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**VS Code a terminé Remplacer tout en premier sur les fichiers volumineux.** Zed a gagné plusieurs secondes lors du tri de plus d’un million de lignes et s’est aussi montré le plus rapide pour les modifications simultanées. VS Code (OSS) dans Agent-Native a été le plus lent sur les trois opérations."
+      "h": "35a9bd4969f5",
+      "t": "**Zed a été nettement plus rapide sur les trois tâches impliquant de gros fichiers.** Cursor a trié légèrement plus vite que VS Code. VS Code a été légèrement plus rapide pour passer le texte en majuscules et supprimer les lignes en double."
     },
     "orig:vs-code:perf.scope": {
-      "h": "fce4f140907e",
-      "t": "Trois tâches, cinq passages chacune sur un seul Mac mini."
+      "h": "e4190445263b",
+      "t": "Trois à cinq tours par tâche · Mac · 27 décembre 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "94c50d7966e5",
-      "t": "24 décembre 2026 · VS Code (OSS) s’exécutait dans Agent-Native, où le Store l’installe, et non comme application de bureau distincte. Nous avons utilisé des fichiers texte fictifs d’environ 47 et 95 MB. Les résultats ne décrivent pas l’utilisation de petits fichiers au quotidien. Nous n’avons pas chronométré le démarrage des applications, l’ouverture des fichiers, la saisie, les extensions ni les projets contenant beaucoup de fichiers. Nous avons effectué ces tests sur un Mac mini avec M4, 16 GB et macOS 26.6.2. Versions utilisées : VS Code 1.151.1, Zed 1.33.0 et VS Code (OSS), soit code-server 4.150.0 dans Agent-Native 0.2.2050. Toutes les applications étaient déconnectées, avec de nouveaux profils, sans extensions ajoutées, et avec l’IA et les mises à jour désactivées. Cinq passages, en alternant l’application qui commençait. Chaque mesure va de la première pression sur une touche jusqu’à l’enregistrement du fichier terminé sur le disque. Un script a effectué les saisies. Ce test remplace nos notes précédentes pour VS Code et Zed, publiées le 23 décembre."
+      "h": "461b6db7311f",
+      "t": "27 décembre 2026 · Nous avons testé Microsoft VS Code 1.151.1, Cursor (aujourd'hui Grok Build) 3.36.4 et Zed 1.33.0 sur un seul M4 Mac mini doté de 16 GB de mémoire sous macOS 26.6.2. Nous avons utilisé des profils neufs, sans connexion, et des fichiers texte fictifs de 27 et 49 MB. Nous avons vérifié chaque fichier enregistré par rapport au résultat attendu. Nous n'avons mesuré ni le démarrage, ni l'ouverture des fichiers, ni la frappe, ni l'IA, ni les projets comportant de nombreux fichiers. De petits fichiers peuvent donner des résultats différents.\n\nDans VS Code et Cursor, une extension chronométrait chaque commande jusqu'à ce que l'application signale l'enregistrement du fichier. Zed ne pouvait pas l'exécuter, nous avons donc chronométré depuis juste avant le raccourci clavier jusqu'à la dernière modification du fichier sur le disque. VS Code et Cursor se sont relayés pour commencer en premier sur le tri et le passage en majuscules. Nous avons ajouté deux tours aux trois prévus pour les deux tâches, car les temps de passage en majuscules de Cursor variaient de plus de 15%. Zed a exécuté ces tâches plus tard dans la journée. Nous redémarrions Zed avant chaque tâche et les autres une fois par tour. En revérifiant les deux tâches avec un redémarrage avant chacune, les temps ont varié d'au plus 13.4%, pour le passage en majuscules dans VS Code. Nous n'avons pas pu supprimer les espaces en fin de ligne dans Zed sur le gros fichier, nous avons donc choisi la suppression des doublons avant de chronométrer cette tâche. Les trois se sont relayés pour commencer en premier. Le test du 24 décembre utilisait des fichiers et des tâches différents, ses temps ne sont donc pas directement comparables."
     },
     "orig:vs-code:perf.limits": {
-      "h": "29591fd50d52",
-      "t": "VS Code (OSS) ouvre et enregistre les fichiers par l’intermédiaire d’un petit serveur local, tandis que les deux autres travaillent directement sur le fichier. Ses temps incluent cette opération et le travail effectué par Agent-Native. VS Code (OSS) utilise code-server 4.150.0, qui ne correspond pas à la version de VS Code 1.151.1. Les fenêtres des applications avaient la même taille, mais pas la zone de texte. Dans Agent-Native, elle était beaucoup plus étroite. Nous n’avons pas mesuré l’effet éventuel sur les temps. Nous avons relevé la limite pour les fichiers volumineux dans les deux VS Codes et attribué aux trois éditeurs les mêmes raccourcis pour les tâches. Avant les tâches de chaque application, nous avons cliqué une fois dans le texte. Sans ce clic, VS Code (OSS) ne récupérait pas le clavier après le changement d’application. Le score accorde une marge de 0.1 seconde par tâche par rapport au meilleur temps, pour que les écarts minimes ne comptent pas. Avec une marge de 0.1 seconde par pression de touche, VS Code obtiendrait 50.0 (C), VS Code (OSS) 19.2 (D) et Zed 92.7 (A). Le classement resterait le même."
+      "h": "f08301dd1ff0",
+      "t": "VS Code (OSS) tient sa note de rapidité de notre test du 24 décembre. Il ne participait pas au test avec Cursor."
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -852,14 +852,6 @@
       "h": "f83d298e6751",
       "t": "Non évalué"
     },
-    "gr:reviews/code-server:Cursor:Performance.s": {
-      "h": "2e9bdaaf987f",
-      "t": "Cursor et VS Code ont pris à peu près le même temps sur trois tâches avec de gros fichiers. Il n’y a pas encore de lettre, car Zed n’a pas terminé le même test."
-    },
-    "gr:reviews/code-server:Cursor:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "Non noté"
-    },
     "hl:code-server[0].text": {
       "h": "74e1e14ee97f",
       "t": "Si vous déportez l’ordinateur dans le cloud et que vous n’avez rien de graphiquement intense à faire, cela rend l’utilisation quotidienne d’une tablette peu puissante très facile."
@@ -907,6 +899,18 @@
     "hl:code-server[5].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:code-server:story:feel.clip.alt": {
+      "h": "f8964a7595e2",
+      "t": "L’éditeur VS Code sur slots.ts où Cmd+P Quick Open filtre jusqu’à SlotPicker.tsx, cliquer dessus bascule l’éditeur vers ce fichier et défile dedans, puis fermer l’onglet ramène à slots.ts"
+    },
+    "rev:code-server:story:open-files.clip.alt": {
+      "h": "d82df10e716b",
+      "t": "code-server 4.151.0 en boucle locale avec six onglets ouverts de l’application boutique où Command-P Quick Open liste chaque fichier ouvert et taper .test le réduit à cart.test.ts et tax.test.ts, puis Escape et un clic sur cart.ts restaurent les onglets de départ"
+    },
+    "rev:code-server:story:extensions.clip.alt": {
+      "h": "277cf364b4cb",
+      "t": "code-server 4.151.0 en boucle locale avec un espace de travail synthétique pricing.ts ouvert où la recherche de la barre latérale Extensions pour @id:python.vscode-pylance affiche No extensions found, puis effacer la recherche restaure Explorer et pricing.ts"
     }
   }
 }

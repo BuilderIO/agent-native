@@ -145,8 +145,8 @@
       "t": "La plupart représentent une seule pièce, et huit comportent moins de 20 formes. Ils ne montrent pas comment une application gère un jeu complet de feuilles de construction."
     },
     "rev:cadcraft:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD sert de référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:cadcraft:method[11][0]": {
       "h": "b05f22977fb7",
@@ -233,12 +233,12 @@
       "t": "Comment vérifier la taille d’un trou sans indication ?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "e6f268ec7c28",
-      "t": "**Sélectionnez le cercle pour lire son diamètre.** Propriétés affiche le rayon et le diamètre."
+      "h": "dd74acb0f387",
+      "t": "Sélectionnez le cercle et ouvrez Properties pour voir son rayon et son diamètre."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a6c2228c0abf",
-      "t": "Sur une plaque distincte à deux évents, le trou de gauche mesurait 98 unités de dessin. Cela signifie 98 mm seulement si le dessin utilise les millimètres."
+      "h": "da2184807814",
+      "t": "Le trou gauche de notre plaque à deux évents mesurait 98 unités de large. **Cela fait 98 mm uniquement si le dessin utilise des millimètres.**"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -535,6 +535,14 @@
     "rev:cadcraft:story:draft-a-panel.credit[3]": {
       "h": "75d0c45c6c13",
       "t": "). Nous avons ajouté le hachurage."
+    },
+    "rev:cadcraft:story:check-a-hole.clip.alt": {
+      "h": "14ec6ba64a27",
+      "t": "L’application web CADCraft affiche le dessin d’une plaque à deux bouches de ventilation où sélectionner le cercle de gauche ouvre Properties avec Radius 49.0000 et Diameter 98.0000, puis Escape efface la sélection"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "L’application web CADCraft avec le DXF synthétique Jubilee back panel où la boîte Hatch avec ANSI31 présélectionné choisit un point intérieur et remplit le panneau de hachures en laissant chaque trou, fente et découpe libre, zoomant avec la molette, puis recolorer les hachures en cyan depuis Properties et annuler deux fois restaure le panneau nu"
     }
   }
 }

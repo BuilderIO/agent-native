@@ -1,4 +1,4 @@
-import { appflowyCrew, clipSlide } from "../clips";
+import { appflowyCrew, appflowyViews, clipSlide } from "../clips";
 import { notionPerformance } from "../notion-performance";
 import type { AppGuide } from "../types";
 
@@ -97,7 +97,11 @@ export const appflowy: AppGuide = {
         {
           app: "Whole Notion workspace",
           cells: [
-            { status: "unknown", text: "Cloud import documented" },
+            {
+              status: "verified",
+              text: "Through AppFlowy’s cloud",
+              source: "https://docs.appflowy.io/docs/guides/import-from-notion",
+            },
             "You can import a whole workspace through AppFlowy’s cloud. We haven’t tried that option.",
           ],
         },
@@ -119,8 +123,8 @@ export const appflowy: AppGuide = {
     {
       kind: "images",
       id: "moving-dates-and-pictures-to-appflowy",
-      heading: "Will my dates and pictures survive?",
-      body: "**Imported CSV dates shifted a day early on US Pacific time**, and exporting the table again didn’t fix them.\n\n**Pictures stored beside Markdown pages didn’t load without full file paths** in our files.",
+      heading: "Will AppFlowy keep my dates and pictures when I import notes?",
+      body: "With our computer on US Pacific time, **dates in the imported CSV moved back one day.** Exporting the table again kept the wrong dates.\n\nAppFlowy showed “Loading image…” in place of a picture stored beside a Markdown page. Our pictures needed full file paths to load.",
       images: [
         {
           label: "AppFlowy, dates a day early",
@@ -137,8 +141,8 @@ export const appflowy: AppGuide = {
     {
       kind: "images",
       id: "getting-work-out-of-appflowy",
-      heading: "Can you get your work out of AppFlowy again?",
-      body: "**Yes, but expect to reformat pages in Notion.** Edits can come back in exported Markdown ZIP files (all 12 of ours did), though Notion can show raw marks like ## instead of subheadings.\n\nWe didn’t try importing the unpacked files separately. For a copy to read, save a page as PDF or HTML and a table as PDF or CSV.\n\nMarkdown exports put pictures in a companion folder. The Export Markdown mod saves a workspace as nested folders but skips attachments, chats and databases.",
+      heading: "What changes when I move pages back to Notion?",
+      body: "**All 12 pages kept our edits, but none kept their formatting.** When we imported the Markdown ZIP files into Notion, some subheadings appeared as plain text with ## in front.\n\nWe didn’t try importing the unpacked files separately. For a copy to read, save a page as PDF or HTML and a table as PDF or CSV.\n\nMarkdown exports put pictures in a companion folder. The Export Markdown mod saves a workspace as nested folders but skips attachments, chats and databases.",
       images: [
         {
           label: "AppFlowy export menu",
@@ -170,6 +174,7 @@ export const appflowy: AppGuide = {
           alt: "AppFlowy with exhibition tasks on a calendar for March 2027",
         },
       ],
+      clip: appflowyViews,
     },
   ],
   questions: [

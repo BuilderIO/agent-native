@@ -21,8 +21,8 @@
       "t": "用过 AutoCAD 后，LibreCAD 用起来有多熟悉？"
     },
     "rev:librecad:body": {
-      "h": "974e29901491",
-      "t": "**图层和捕捉用起来很熟悉，但快捷键不一样。** 你仍然可以用 @ 输入相对于上一个点的点。要查看某个细节，Window Zoom 会框住 2,410 mm 的厨房岛，Auto Zoom 则返回完整平面图。"
+      "h": "9358543af2b6",
+      "t": "**图层和捕捉用起来很熟悉，但快捷键有所变化。** 你仍然可以使用 @ 输入相对于前一个点的位置。"
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -185,8 +185,8 @@
       "t": "另外两份图纸的初始视图只显示了一个角落，因此我们无法判断整体效果。"
     },
     "rev:librecad:method[14][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD 是其自身格式的参照，因此我们没有单独测试。它在总体评分中计为满分。"
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:librecad:method[15][0]": {
       "h": "de3f6ea5727b",
@@ -249,8 +249,8 @@
       "t": "我能一次修改某个符号的所有副本吗？"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**修改一次符号，所有副本都会更新**，前提是这些副本共用一个块。\n\n从 Library Browser 插入的每个实例都会创建一个独立的块。之后请从 Block List 放置副本，以保持它们之间的关联。"
+      "h": "dff4548e7b5d",
+      "t": "**只有共享同一块的副本才会一起更新。**\n\n从 Library Browser 插入的每一个块都是独立的。要让后续副本保持关联，请从 Block List 中放置。"
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -281,8 +281,8 @@
       "t": "我能按比例导出平面图吗？"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**可以，单页没问题。** 单位正确时，我们的 1:50 PDF 与预期长度最接近到毫米。\n\n米和毫米搞混了，在预览里仍可能看起来很逼真。我们只测了 PDF，没有测纸质打印。"
+      "h": "370e67b88d57",
+      "t": "单页可以做到。只要绘图单位正确，**我们的 1:50 PDF 与预期长度的误差在最近毫米之内。**\n\n米和毫米混淆仍可能在预览中看起来很可信。我们只测量了 PDF，没有打在纸上打印。"
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -591,6 +591,18 @@
     "rev:librecad:method[17][0]": {
       "h": "c336dee94253",
       "t": "这里引用的评论来自 Hacker News。最后更新于 2026 年 12 月。"
+    },
+    "rev:librecad:story:zoom-to-detail.heading": {
+      "h": "4e8e5ef74529",
+      "t": "图纸很复杂时，我如何检查某个尺寸？"
+    },
+    "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
+      "h": "906205f9e377",
+      "t": "**Window Zoom 会直接带你查看所框选的细节。** 这里它让厨房中岛 2,410 mm 的宽度变得易于阅读。Auto Zoom 则会把整个工作室重新显示在视图中。"
+    },
+    "rev:librecad:story:zoom-to-detail.clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "一个虚构工作室的 LibreCAD 平面图。Window Zoom 框住厨房岛，显示其 2410 的尺寸，然后 Auto Zoom 返回完整平面图。"
     }
   }
 }

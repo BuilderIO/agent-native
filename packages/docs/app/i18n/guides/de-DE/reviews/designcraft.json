@@ -105,8 +105,8 @@
       "t": "Wir verwendeten DesignCraft 0.22.0 für das Web, die hier verfügbare Version. Wir prüften den .indd-Import und PDF/X mit dem separaten Befehlszeilentool 0.23.0. Alle vier .indd-Dateien öffneten sich dort, aber jede verlor Text: ohne die ursprünglichen Schriften passte Text an 24 Stellen in einem Flyer nicht mehr, und selbst mit den ursprünglichen Schriften und Bildern schnitten drei Rahmen Text in einem 28-seitigen Heft ab."
     },
     "rev:designcraft:method[1][0]": {
-      "h": "9a54990ef9e8",
-      "t": "InDesign ist der Maßstab für sein eigenes Format, daher haben wir es nicht gesondert getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "efc4a616a151",
+      "t": "InDesign ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
@@ -157,12 +157,12 @@
       "t": "Nachdem wir den Bilderordner ausgewählt hatten, waren die fehlenden Bilder wieder da. DesignCraft bettete sie jedoch in die Datei ein. EPS-Bilder blieben verschwunden."
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "Wie gut kommt DesignCraft mit einem langen Artikel zurecht?"
+      "h": "3a30a1b7efc0",
+      "t": "Wird der Text umgebrochen, während ich ein Bild verschiebe?"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**Sie können ein Bild auch noch verschieben, nachdem das Layout des Artikels fertig ist.** Beobachten Sie, wie sich die Spalten auf einer Seite des Gemäldes verengen und den freigewordenen Platz wieder ausfüllen."
+      "h": "4ef76f12a95b",
+      "t": "**Die Spalten fließen neu, während Sie das Gemälde verschieben.** Die Zeilen verkürzen sich auf der Seite, in die es hineinrückt, und füllen den Raum, den es hinter sich lässt."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "Kann ich ein altes InDesign-Layout wiederverwenden?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**Importierte .indd-Dateien verloren Text.** Das separate Importwerkzeug von DesignCraft öffnete alle vier, die wir probiert haben, und jede verlor Text."
+      "h": "deb83454920a",
+      "t": "Das separate Importwerkzeug von DesignCraft öffnete alle vier getesteten .indd-Dateien. **Jede Datei verlor Text.**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft entfernt außerdem Endnoten ohne Warnung und kann nicht zurück nach .indd speichern."
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "Wie einfach lässt sich ein Layout neu gestalten?"
+      "h": "aba0aba645bb",
+      "t": "Kann ich jede Überschrift in einem Newsletter auf einmal ändern?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",
@@ -393,12 +393,12 @@
       "t": "Die kostenlose InDesign-Alternative im Vergleich"
     },
     "orig:indesign:win.alt": {
-      "h": "65fb5a69c25a",
-      "t": "Das in InDesign erstellte Open-o-Meter-Arbeitsblatt mit zehn Fragen in Rot und einer Skala von vollständig geschlossen bis vollständig offen"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027 mit einem Foto der São Paulo Cathedral auf der linken Seite und dem ausgewählten Schlagzeilenrahmen über zwei Textspalten auf der rechten Seite"
     },
     "orig:indesign:slides[0].alt": {
-      "h": "65fb5a69c25a",
-      "t": "Das in InDesign erstellte Open-o-Meter-Arbeitsblatt mit zehn Fragen in Rot und einer Skala von vollständig geschlossen bis vollständig offen"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027 mit einem Foto der São Paulo Cathedral auf der linken Seite und dem ausgewählten Schlagzeilenrahmen über zwei Textspalten auf der rechten Seite"
     },
     "orig:indesign:perf.summary": {
       "h": "4d4e7318c253",
@@ -503,6 +503,14 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "Wenn Sie die App auf dieser Seite verwenden, fragen Sie auch nach einer IDML-Kopie. Dieses Format haben wir dort überprüft."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft Web-App Exportdialog mit der Voreinstellung Commercial Printing, bei der PDF/X Standard zuerst auf None steht und die Auswahl von PDF/X-4 die Preset-Bezeichnung auf Custom ändert, dann schließt Abbrechen den Dialog ohne Export"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft Web-Edition öffnet Window, Utilities und Data Merge mit No data source, wobei ein Klick auf Select Data Source keinen Dateiauswahldialog öffnet und die Meldung Pass csv, rows, or bytes from the control channel zeigt, dann stellt Schließen des Panels das Einladungslayout wieder her"
     }
   }
 }

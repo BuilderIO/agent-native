@@ -137,12 +137,12 @@
       "t": "Flugrouten als Kreis aus Städten in Graphviz Online dargestellt."
     },
     "rev:graphviz:method[0][0]": {
-      "h": "9817af7c031d",
-      "t": "Das Nutzer-Feedback zu Graphviz Online wurde noch nicht bewertet. Die Quellen zum Nutzer-Feedback für OmniGraffle sind in den entsprechenden Berichten aufgeführt."
+      "h": "45ad372ac0f9",
+      "t": "Die Quellen für Nutzer-Feedback zu jeder App sind zusammen mit den jeweiligen Berichten aufgeführt."
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle dient als Referenz für sein eigenes Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+      "h": "c1c50eeefd0e",
+      "t": "OmniGraffle ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",
@@ -189,12 +189,12 @@
       "t": "Geben Sie die Liste ein oder fügen Sie sie ein. Wählen Sie anschließend im Menü ein Layout aus."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Unsere Datei ließ sich nicht öffnen"
+      "h": "a1e073465097",
+      "t": "Unsere DOT-Datei wurde importiert"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle führt Unterstützung nur für einen Teil der DOT-Sprache auf. Die eine DOT-Datei, die wir ohne ein Omni-Konto probierten, ließ sich nicht öffnen, und wir konnten nicht sagen warum."
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle führt nur teilweise Unterstützung für die DOT-Sprache auf. OmniGraffle 7.26.1 importierte unsere DOT-Datei samt Beschriftungen; bei einem früheren Versuch ohne Omni-Konto ließ sich eine nicht öffnen."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Links eine Liste von Flugverbindungen, rechts dieselben Verbindungen als Kreis aus Städten in Graphviz Online"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Dieselben Städte in Graphviz Online als lockeres Netzwerk, in dem verbundene Städte nahe beieinander liegen"
+      "h": "06f42e70904f",
+      "t": "Während das Streckennetz der Fluggesellschaften in Graphviz Online durchsucht wird, bleibt die Routenliste in Sicht"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "Sie können im Menü Engine zwischen Layouts wechseln, ohne die DOT-Liste zu bearbeiten."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**Vermeiden Sie Patchwork, wenn Sie Verbindungen sehen müssen.** Es zeigte die Städte, ließ aber alle Routen weg."
+      "h": "5882e73761d2",
+      "t": "**Patchwork behielt alle 18 Städte, ließ aber alle 51 Routen weg.** Die anderen sieben Layouts, die wir ausprobierten, zeigten jede Verbindung."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Kann Graphviz Online ein gutes Flussdiagramm zeichnen?"
+      "h": "b11317fa6a98",
+      "t": "Was passiert, wenn ein Pfeil in einem Flussdiagramm eine Beschriftung kreuzt?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**Linien können eine Überschrift kreuzen oder einen langen Umweg nehmen.** Das Platzieren von Kästen von Hand in einem manuellen Editor kann eine Flussdiagramm-Übergabe zwischen Teams klarer machen."
+      "h": "9cd9450e4f4b",
+      "t": "**Sie können einen Pfeil nicht aus dem Weg ziehen.** Graphviz Online führt die Linien für Sie, manchmal über eine Überschrift oder auf einem langen Umweg zwischen Teams."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "für Wireframes und App-Designs"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online erstellt Diagramme aus Text, während Sie in visuellen Editoren Formen platzieren. Daher ist das Ändern einer Beschriftung mit unterschiedlichem Aufwand verbunden."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "In OmniGraffle bleibt die Linie an einer Form befestigt, wenn Sie diese verschieben. In Graphviz Online geben Sie die Verbindungen ein und können die Formen nicht ziehen."
@@ -565,8 +557,20 @@
       "t": "Flugrouten, die als Netzwerk mit der fdp-Engine in Graphviz Online angeordnet sind, mit dem DOT-Text links und dem Graphen rechts. Ziehen verschiebt das gesamte Netzwerk im Rahmen, dann zurück an den Ausgangspunkt."
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Eine erfundene Liste von Fährrouten in Graphviz Online. Die Auswahl von circo im Engine-Menü zeichnet die Karte mit Harbor in der Mitte und den anderen Haltestellen darum neu. Die Karte wird verschoben und zurückgesetzt, dann stellt dot das erste Layout wieder her."
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online mit einem fiktiven kreisförmigen Routengraphen im dot-Layout, bei dem der Wechsel der Engine zu neato und das Tippen von HillStation [pos=\"1,5!\"] HillStation oben in der Mitte festpinnt, während sich die anderen Orte darum ordnen, und Undo und der Wechsel zurück zu dot dann das Layout wiederherstellen"
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online mit einem fiktiven Flugverspätungs-Flussdiagramm, bei dem die Eingabe von C -> D; Announce live in der Vorschau mit Board verbindet und die Wiederherstellung des ursprünglichen Textes Board dann wieder trennt"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "Graphviz Online mit einer fiktiven kreisförmigen Routenkarte neben seinem DOT-Editor, bei dem das Verschieben der Karte und das Ausblenden des Editors der Karte das ganze Fenster gibt und das erneute Einblenden des Editors dann die geteilte Ansicht wiederherstellt"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online mit einem fiktiven Drei-Cluster-Routendiagramm in horizontalem LR-Layout, bei dem ein Doppelklick auf LR und das Tippen von TB die Cluster vertikal neu zeichnet und Undo der Eingabe dann das genaue horizontale Layout wiederherstellt"
     }
   }
 }

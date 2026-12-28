@@ -1,6 +1,8 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, useState, type ReactNode } from "react";
 
+import { localizeStoreHref } from "../docs-locale";
 import { clipSlide } from "./guides/clips";
 import type { AppReviewText, ReviewQuote, Verdict } from "./guides/types";
 import { Highlights } from "./store-highlights";
@@ -45,6 +47,9 @@ function QuotedWords({
 
 /** One person's exact words with a link to the post. */
 export function Quote({ quote }: { quote: Omit<ReviewQuote, "kind"> }) {
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
+  const sourceLabel = english ? copy.source : t("guideSections.sourceLink");
   return (
     <blockquote
       className={"m-0 border-0 p-0 leading-relaxed text-pretty " + muted}
@@ -53,10 +58,10 @@ export function Quote({ quote }: { quote: Omit<ReviewQuote, "kind"> }) {
       <a
         href={quote.url}
         title={quote.source}
-        aria-label={copy.source + " · " + quote.source}
+        aria-label={sourceLabel + " · " + quote.source}
         className={"inline text-sm " + sourceLink}
       >
-        {copy.source}
+        {sourceLabel}
       </a>
     </blockquote>
   );
@@ -72,10 +77,20 @@ export function GoodAndBad({
   className?: string;
   level?: "h2" | "h4";
 }) {
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   return (
     <div className={className}>
-      <Points label={copy.good} points={verdict.good} level={level} />
-      <Points label={copy.bad} points={verdict.bad} level={level} />
+      <Points
+        label={english ? copy.good : t("gradePreview.theGood")}
+        points={verdict.good}
+        level={level}
+      />
+      <Points
+        label={english ? copy.bad : t("gradePreview.theBad")}
+        points={verdict.bad}
+        level={level}
+      />
     </div>
   );
 }
@@ -125,20 +140,32 @@ function Points({
 }
 
 function Questions({ items }: { items: AppReviewText["questions"] }) {
+  const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
+  const english = locale === "en-US";
   return (
     <div className={"min-w-0 pt-5 max-lg:order-7 lg:col-start-1 " + rule}>
-      <h4 className={heading + " mb-1"}>{copy.questions}</h4>
+      <h4 className={heading + " mb-1"}>
+        {english ? copy.questions : t("guideSections.faqs")}
+      </h4>
       <div className="min-w-0 [&>details:last-child]:border-b-0">
         {items.map(({ q, a, sources }) => (
           <GuideQuestion key={q} question={q}>
             <div className={body + " max-w-3xl pb-4"}>
               <Highlights text={a} />
               <p className="m-0 mt-1.5 text-sm">
-                {copy.sources[Math.min(sources.length, 2) - 1]}
+                {english
+                  ? copy.sources[Math.min(sources.length, 2) - 1]
+                  : sources.length > 1
+                    ? t("guideSections.sourcesPrefix")
+                    : t("guideSections.sourcePrefix")}
                 {sources.map(([label, href], i) => (
                   <Fragment key={href}>
                     {i > 0 && ", "}
-                    <a href={href} className={sourceLink}>
+                    <a
+                      href={localizeStoreHref(href, locale)}
+                      className={sourceLink}
+                    >
                       {label}
                     </a>
                   </Fragment>
@@ -181,8 +208,15 @@ export function LeadQuote({
   open,
   onToggle,
 }: QuoteProps & { onToggle: () => void }) {
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   const { shown, rest } = splitQuotes(quotes);
   if (!shown.length) return null;
+  const moreLabel = english
+    ? rest.length + copy.more + (rest.length > 1 ? "s" : "")
+    : rest.length === 1
+      ? t("guideSections.moreHighlightsOne", { count: rest.length })
+      : t("guideSections.moreHighlightsOther", { count: rest.length });
   return (
     <div>
       <div className="grid gap-4">
@@ -198,7 +232,7 @@ export function LeadQuote({
           onClick={onToggle}
           className="mt-2 flex min-h-11 cursor-pointer items-center gap-2 text-sm lg:min-h-8"
         >
-          {rest.length + copy.more + (rest.length > 1 ? "s" : "")}
+          {moreLabel}
           <IconChevronDown
             size={15}
             aria-hidden
@@ -217,8 +251,14 @@ export function MoreQuotes({
   open,
   className = "",
 }: QuoteProps & { className?: string }) {
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   const { rest } = splitQuotes(quotes);
   if (!rest.length) return null;
+  const likeLabel = english ? copy.like : t("guideSections.whatPeopleLike");
+  const dislikeLabel = english
+    ? copy.dislike
+    : t("guideSections.whatPeopleDislike");
   return (
     <div
       id={panel}
@@ -227,8 +267,8 @@ export function MoreQuotes({
     >
       {(
         [
-          [copy.like, "good"],
-          [copy.dislike, "bad"],
+          [likeLabel, "good"],
+          [dislikeLabel, "bad"],
         ] as const
       ).map(([label, side]) => {
         const group = rest.filter(({ kind }) => kind === side);

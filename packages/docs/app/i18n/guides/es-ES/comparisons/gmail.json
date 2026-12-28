@@ -461,8 +461,8 @@
       "t": "**Necesitas una conexión.** Agent-Native Mail no tiene modo sin conexión ni una app de teléfono propia."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "e9a55cb8c91f",
-      "t": "Thunderbird obtuvo su letra de velocidad en nuestra prueba con MailCraft. Gmail no estaba en esa prueba. Cronometrado en Linux en una carpeta local de 100.000 mensajes inventados; Outlook no se cronometró. Se cronometró la app de escritorio de MailCraft, no la edición para navegador ni para Mac. La búsqueda de Thunderbird fue su Quick Filter. Thunderbird seguiría obteniendo una D aunque contáramos hasta los primeros resultados."
+      "h": "b95d8f6c88cf",
+      "t": "Thunderbird obtuvo su nota de velocidad en nuestra prueba con MailCraft. Gmail no formaba parte de esa prueba. La comparación en Linux utilizó una carpeta local con 100,000 mensajes inventados. Se midió el tiempo de la aplicación de escritorio de MailCraft, no el del navegador ni el de la edición para Mac. La búsqueda de Thunderbird fue su Filtro rápido. Aun contando hasta los primeros resultados, Thunderbird seguiría obteniendo una D."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
@@ -477,8 +477,8 @@
       "t": "Un borrador de Gmail sin enviar con el programa de un taller de diseño"
     },
     "orig:gmail:perf.summary": {
-      "h": "bbb771f17ecd",
-      "t": "Después de corregir Agent-Native Mail y volver a probarlo el 27 de diciembre, las primeras diez filas de la bandeja de entrada aparecieron en 1.52 segundos, frente a los 17.92 segundos anteriores. Gmail tardó 1.04 segundos. Mail abrió la conversación de 44 mensajes en 2.00 segundos y Gmail en 2.15."
+      "h": "5de15cc49eb1",
+      "t": "Gmail aún mostró la bandeja de entrada primero, por aproximadamente medio segundo. La diferencia solía ser mucho mayor. Nuestra corrección del 27 de diciembre redujo la espera para las primeras diez filas en Agent-Native Mail de casi 18 segundos a aproximadamente un segundo y medio. Ambas aplicaciones abrieron una conversación de 44 mensajes en aproximadamente dos segundos."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
@@ -489,8 +489,8 @@
       "t": "Los tiempos incluyen la red y los servidores. Es posible que el navegador reutilizara datos en caché. La búsqueda en Gmail osciló entre 2.33 y 5.97 segundos y la bandeja de entrada de Mail entre 1.46 y 2.30 segundos. En dos ocasiones, un acceso directo en Mail no mostró el mensaje en 24 segundos. En las cinco ejecuciones cronometradas usamos el enlace que Mail creó cuando abrimos la conversación. Mail obtuvo 90.84 (A). Si omitíamos una ronda cada vez, el resultado iba de 86.99 a 90.77, con una B en cuatro de los cinco casos."
     },
     "cmp:gmail:trial.summary": {
-      "h": "bbb771f17ecd",
-      "t": "Después de corregir Agent-Native Mail y volver a probarlo el 27 de diciembre, las primeras diez filas de la bandeja de entrada aparecieron en 1.52 segundos, frente a los 17.92 segundos anteriores. Gmail tardó 1.04 segundos. Mail abrió la conversación de 44 mensajes en 2.00 segundos y Gmail en 2.15."
+      "h": "5de15cc49eb1",
+      "t": "Gmail aún mostró la bandeja de entrada primero, por aproximadamente medio segundo. La diferencia solía ser mucho mayor. Nuestra corrección del 27 de diciembre redujo la espera para las primeras diez filas en Agent-Native Mail de casi 18 segundos a aproximadamente un segundo y medio. Ambas aplicaciones abrieron una conversación de 44 mensajes en aproximadamente dos segundos."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -501,8 +501,8 @@
       "t": "Gmail abrió primero la bandeja de entrada. Sus tiempos de búsqueda variaron un 80.3%."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "4d7b4fa60d88",
-      "t": "Después de la corrección, Mail abrió la bandeja de entrada en 1.52 segundos. Sus tiempos para esa tarea variaron un 55.5%. Si omitíamos una ronda cada vez, las notas iban de B a A."
+      "h": "8ef1f694d3d4",
+      "t": "La bandeja de entrada de Mail se abrió mucho más rápido tras la corrección, pero la espera aún varió un 55.5%. Omitir una ronda cada vez colocó a Mail a uno u otro lado del límite entre A y B."
     },
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",

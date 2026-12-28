@@ -13,8 +13,8 @@
       "t": "Lucidchart 可让团队在浏览器中使用**规范图形并实时协作编辑**。导出为 Visio 文件需要付费套餐。"
     },
     "alt:lucidchart:orig.rev.intro": {
-      "h": "208d8f497f95",
-      "t": "Lucidchart 是这里打磨得最完善、功能最全面的选择，提供**规范图标包和团队实时协作编辑**。不过，我们对它的所有评价都来自 Lucid 自己的页面和用户。"
+      "h": "b24c23e9ead5",
+      "t": "Lucidchart 是这里打磨得最全面的一款通用型应用，拥有**正式的图标库和实时多人协作编辑功能**，不过我们关于其功能的说明都来自 Lucid 自己的页面和用户反馈。"
     },
     "alt:lucidchart:orig.rev.good[0]": {
       "h": "40a8d8e1bcbf",
@@ -81,8 +81,8 @@
       "t": "我可以把 Visio 文件发回给同事吗？"
     },
     "alt:lucidchart:orig.rev.qa[0].a": {
-      "h": "76c2762c913f",
-      "t": "Lucid 列出的所有方案都支持导入 Visio 文件。要导出 Visio 文件，需要付费方案。"
+      "h": "53a165fe9542",
+      "t": "Lucid 列出的所有方案都支持导入 Visio 文件。要导出 Visio 文件，需要付费方案。不过，2026 年 12 月我们新注册的免费账户仍能下载 Visio 文件。"
     },
     "alt:lucidchart:orig.rev.qa[0].sources[0]": {
       "h": "4f272d4cec59",
@@ -445,8 +445,8 @@
       "t": "我可以把 Lucidchart 的数据库图表导入 drawDB 吗？"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "006c51f71f03",
-      "t": "Lucidchart 可以导出 SQL，drawDB 可以打开 SQL 文件，但我们没有测试 Lucidchart 导出的文件。我们在 drawDB 中打开了 10 个公开示例数据库 SQL 文件中的 5 个，其余文件都因语法错误而无法打开。Lucid 表示其导出文件不包含关联关系，因此请保留图表副本，以便重新连接表格。"
+      "h": "2c955e03cc79",
+      "t": "在我们的测试中不能。我们的 Lucidchart 免费账户没有给出任何 drawDB 能用的 SQL 文件，drawDB 也拒绝了 JSON 导出。Lucid 表示其 SQL 导出不含关系，所以请保留一份图表以便重新连接各表。\n\ndrawDB 打开了我们尝试的十个公开 SQL 样本中的一半。其余的遇到了语法错误，而且没有一个来自 Lucidchart。"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -549,8 +549,8 @@
       "t": "draw.io 的开发商建议用键盘快捷键复制并粘贴图表。"
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "4de16aa5f4dc",
-      "t": "关于 Lucidchart 的说法来自 Lucid 的文档。开头的评分使用了 Excalidraw 和 Mermaid Live Editor 发布的 Mermaid 文件，以及 drawDB 的示例 SQL 文件。这些文件都不是来自 Lucidchart。我们用 10 个公开发布的 Lucidchart VSDX 导出文件评估了 draw.io。较早的 VDX 文件没有计入评分。我们没有使用 Lucid 的 MCP 转换功能。"
+      "h": "42545f057e48",
+      "t": "关于 Lucidchart 功能的说法来自 Lucid 的文档。初始评级对 Excalidraw 和 Mermaid Live Editor 使用已发布的 Mermaid 文件，对 drawDB 使用样本 SQL 文件。没有一个来自 Lucidchart。我们还试了自己两张小图的导出文件。只有十个已发布的 Lucidchart VSDX 导出计入 draw.io 的评级。旧版 VDX 文件单独计算。我们没有使用 Lucid 的 MCP 转换。"
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -565,40 +565,40 @@
       "t": "预期情况"
     },
     "alt:lucidchart:compat.table.row[0].c[0]": {
-      "h": "34e371ba3581",
-      "t": "Mermaid 文本可以打开，未测试 Lucid 转换方式"
+      "h": "54dd328a63af",
+      "t": "Lucidchart 文件：仅作图片打开"
     },
     "alt:lucidchart:compat.table.row[0].c[1]": {
       "h": "6584f6fe9571",
       "t": "不能编写 SQL"
     },
     "alt:lucidchart:compat.table.row[0].c[2]": {
-      "h": "8125cd10858b",
-      "t": "Lucid 的 MCP 服务器可以将图表导出为 Mermaid 代码，你可以把代码粘贴到 Excalidraw，生成简单的方框和线条。我们用 10 个公开发布的 .mmd 流程图测试了打开步骤，它们都成功打开并转换为可编辑的形状。我们没有使用 MCP 方式，因此没有测试 Lucidchart 创建的文件。"
+      "h": "d4bc113fdf3d",
+      "t": "我们试了自己用 Lucidchart 画的小图的导出文件。**SVG 和 PNG 只能作为图片打开**，没有任何内容可编辑，Excalidraw 拒绝了 VSDX 和 JSON 文件。另外，10 个公开的 .mmd 流程图（均非来自 Lucidchart）能作为可编辑图形打开。我们没有尝试 Lucid 的 MCP 转 Mermaid 途径。"
     },
     "alt:lucidchart:compat.table.row[1].c[0]": {
-      "h": "34e371ba3581",
-      "t": "Mermaid 文本可以打开，未测试 Lucid 转换方式"
+      "h": "599ad38183ea",
+      "t": "没有可打开的 Lucidchart 文件"
     },
     "alt:lucidchart:compat.table.row[1].c[1]": {
       "h": "bf6ce4e3bdf8",
       "t": "可以绘制表格，不能编写 SQL"
     },
     "alt:lucidchart:compat.table.row[1].c[2]": {
-      "h": "8ccd42fcd48e",
-      "t": "在这里通过 Open MMD file 可以打开相同的 Mermaid 文本。我们尝试的 10 个公开发布的 .mmd 流程图都成功渲染。你可以编辑文本来修改图表，但不能拖动形状。我们没有使用 Lucid 的 MCP 方式，因此没有测试 Lucidchart 创建的文件。"
+      "h": "b1356deed1bc",
+      "t": "我们的 Lucidchart 免费账户**没有提供 Mermaid 或其他图表文本导出**，所以这里没有可打开的内容。另外，我们试过的 10 个公开 .mmd 流程图全部能显示，均非来自 Lucidchart。你通过编辑文本修改图表，无法拖动图形。我们没有尝试 Lucid 的 MCP 途径。"
     },
     "alt:lucidchart:compat.table.row[2].c[0]": {
-      "h": "2c9804abf58c",
-      "t": "SQL 部分可打开，未测试 Lucid 转换方式"
+      "h": "5ae1112cc14c",
+      "t": "没有可用的 Lucidchart 文件"
     },
     "alt:lucidchart:compat.table.row[2].c[1]": {
       "h": "bab5637b388c",
       "t": "可以读取 SQL 文件"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "0d4c8899ae9e",
-      "t": "Lucidchart 的 **SQL 导出会省略关系**，所以表格导入后彼此之间没有连接。我们在这里打开了 10 个已发布的示例数据库 SQL 文件中的 5 个（仅测试打开）；另外五个在语法错误处停了下来，通常是在 CREATE TABLE 之外的语句上。我们没有测试任何由 Lucidchart 生成的 SQL 导出，而且一个 PostgreSQL 文件的视图在导入后被漏掉了。"
+      "h": "b052628e1c64",
+      "t": "我们的 Lucidchart 免费账户**没有给出任何 drawDB 能用的 SQL 文件**。我们的表是用普通矩形画的。drawDB 也拒绝了 Lucidchart 的 JSON 导出。十个公开 SQL 样本中只有一半能在 drawDB 中打开。其余的遇到了语法错误，通常不止 CREATE TABLE。一个 PostgreSQL 视图不见了。这些文件没有一个来自 Lucidchart，我们只检查了打开情况。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,8 +609,8 @@
       "t": "网页编辑器可以导入 SQL，但不能导出 SQL"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "aad1de4bce57",
-      "t": "全部 10 个 VSDX 文件都打开了，但 draw.io 在其中两个文件里把直撇号改成了 prime 记号。在单独测试中，**10 个较旧的 VDX 文件中有 0 个打开**。我们没有尝试复制粘贴、导入 JSON，或把 Lucidchart 中的 SQL 移到 draw.io 中。"
+      "h": "7e8b761b5b43",
+      "t": "10 个 VSDX 文件全部打开，但 draw.io 在其中两个文件中把直撇号改成了撇号标记。**全部十个旧版 VDX 文件都被拒绝了。**我们自己的两个小图表导出为 VSDX 后，也**作为可编辑形状打开**，移动形状时连接线保持连接。 我们没有尝试复制粘贴、导入 JSON 或把 SQL 从 Lucidchart 移入 draw.io。"
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -629,20 +629,20 @@
       "t": "适合在 Mac 上精确绘图"
     },
     "orig:lucidchart:perf.summary": {
-      "h": "d4f91266d8ec",
-      "t": "Excalidraw 在三项任务中都更快。重新排布大型座位图时，**撤销操作带来的差异最大**。在 Excalidraw 中每张图约耗时 0.17 秒，在 draw.io 中约耗时 0.37 秒。"
+      "h": "501a415f7550",
+      "t": "Lucidchart 导出 PDF 的速度更快。draw.io 打开和导入图表的速度更快。本次测试中，Lucidchart 获 D 级，draw.io 获 C 级。12 月 26 日的座位图测试采用了不同的任务。"
     },
     "orig:lucidchart:perf.scope": {
-      "h": "289b1890d2c8",
-      "t": "三轮测试中八张座位图的耗时中位数 · 2026年12月26日"
+      "h": "2d40577dd474",
+      "t": "2026 年 12 月 27 日 · Mac"
     },
     "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "2026年12月26日，我们在自己的测试页面中运行了本地完整版本的 draw.io 33.0.9 网页编辑器和 Excalidraw 0.18.1 离线版。测试使用一台配备 10 个 CPU 核心、16 GB 内存并运行 macOS 26.6.2 的 M4 Mac mini，搭载无头 Chrome 159.0.8154.113。我们交替安排两款编辑器的测试顺序。每项显示的耗时都是三轮总耗时的中间值，每轮包含八张图表。每张图表相差不超过 100 毫秒时，我们视为持平，因此只有撤销操作让 draw.io 失分。"
+      "h": "22ec5c9d1e93",
+      "t": "我们使用同一张自制的图表（包含 80 个形状和 79 条连接线），在同一台配备 M4 芯片的 Mac 上通过 Chrome 进行测试。两个应用都是在线运行，计时包含连接时间。我们没有记录测试期间这台 Mac 运行其他程序的繁忙程度。导入 .drawio 文件对 draw.io 有利，因为这是它自身的原生格式。我们使用的是标准文件输入方式，并禁用了浏览器的新版文件选择器。对于 Lucidchart，我们将导入等待时间算入从点击“打开文档”到图表出现的等待时间中，但不包括点击前的间隔。免费版套餐在我们文档超过三份后，将原始图表设为仅查看。"
     },
     "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "在一张有 3,240 个座位的图表上，Excalidraw 打开图表快约 31 毫秒，移动所有座位快约 49 毫秒。第一轮中，Excalidraw 的两次撤销各耗时约 0.4 秒。我们保留了这两次结果。每项操作都从开始计时，直到图表完成显示且页面再次响应。拖动计时前，我们先选中了座位。打开图表时，Chrome 会询问是否离开已编辑的 draw.io 图表。我们自动确认了提示；在单独检查中，每条提示约耗时 11 毫秒，不影响评分。Lucidchart 未参与此测试。这些结果不涵盖托管服务、draw.io 桌面应用，也不适用于包含文本和连接线的图表。"
+      "h": "a3a040f81e0d",
+      "t": "我们在原始计时在绘图稳定前就停止后，重新对 draw.io 的导入进行了计时。我们还重复了一次未点中的 PDF 菜单点击。免费版套餐的限制阻止了另外两次 Lucidchart 的 PDF 测试，因此它只有五次记录。我们保留了 draw.io PDF 测试的全部七轮，每轮耗时要么是 3 到 4 秒，要么是 9 到 11 秒。我们无法确定原因。draw.io 得分为 74.86，比 B 级低了 0.14 分。每次去掉其中一轮后，draw.io 的得分范围为 71.9 到 83.3，Lucidchart 的得分范围为 20.0 到 22.6，始终为 D 级。"
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -661,16 +661,16 @@
       "t": "撤销移动"
     },
     "cmp:lucidchart:gridIntro": {
-      "h": "5e78f5cda50c",
-      "t": "**Visio 导出在付费套餐中。** Lucidchart 在付费套餐中提供此功能，在 draw.io 中需要 Atlassian 版本。"
+      "h": "95ef9c5dbf92",
+      "t": "**两款应用导出 Visio 都收费。** 你需要付费的 Lucidchart 计划或 draw.io 的 Atlassian 版本。"
     },
     "cmp:lucidchart:takeaway": {
       "h": "9eb377f3a9cf",
       "t": "如果你的图表源于对话，且速度比精美更重要，就切换到 Excalidraw。\n\n如果你的图表属于文档或代码且经常变化，就切换到 Mermaid Live Editor。\n\n如果你主要设计数据库，就切换到 drawDB。\n\n需要用模板构建正式图表时，请选择 draw.io。\n\n**如果你的团队共享着一个正式图表库**，需要其云图标和业务图标，或者需要交换 Visio 文件，请继续使用 Lucidchart。导出为 Visio 需要付费套餐。\n\n如果负担不起重建的成本，就保留原文件。"
     },
     "cmp:lucidchart:method": {
-      "h": "d1eb98808e65",
-      "t": "Lucid 的发布说明涵盖多个应用。我们无法确认 Lucidchart 本身在哪些月份有更新，因此没有给 Lucidchart 的开发情况评分。\n\n在 drawDB 中，我们使用了一个虚构的数据库。我们用鼠标添加了一张表，输入一张 crew 表，并将它连接到 flights 表。我们没有亲自使用过 Lucidchart，而是参考了 Lucid 的文档和用户反馈。\n\n我们根据 draw.io 的公开代码和文档检查了它的功能。我们尝试在网页版编辑器中打开 10 个 Lucidchart VSDX 文件和 10 个较早的 VDX 文件。只有 VSDX 测试计入评分。"
+      "h": "8180e093af0e",
+      "t": "Lucid 的发行说明涵盖多个应用。我们无法判断哪些月份 Lucidchart 本身有变更，因此 Lucidchart 的 Development 未评级。\n\n在 drawDB 中，我们使用了虚构的数据库。我们用鼠标添加一个表，输入一个机组表格并将其与航班表格关联。我们在网页上对 Lucidchart 进行计时。我们的功能说明也参考了 Lucid 的文档和使用者报告。\n\n我们通过 draw.io 的公开代码和文档核查了其功能。我们尝试在网页编辑器中打开 10 个 Lucidchart VSDX 文件和 10 个较旧的 VDX 文件。只有 VSDX 测试计入评分。"
     },
     "cmp:lucidchart:row:flowcharts.note": {
       "h": "48959d3ac42b",
@@ -741,8 +741,8 @@
       "t": "Lucidchart 的 SQL 省略了表间链接。drawDB 的 PostgreSQL 导出代码会为表间链接写出外键。标准 draw.io 网页编辑器可以导入 SQL，但没有把图导出为 SQL 的选项。"
     },
     "cmp:lucidchart:row:visio.note": {
-      "h": "6b470ed1578d",
-      "t": "免费版 Lucidchart 可以打开 Visio 文件。编辑文件或保存文件需要付费方案。在 draw.io 中，请选择 VSDX。我们的测试中，10 个 VSDX 文件全部成功打开，10 个较早的 VDX 文件则全部无法打开。"
+      "h": "58f13c23933d",
+      "t": "免费版 Lucidchart 可以打开 Visio 文件。编辑文件或保存文件需要付费方案。不过，2026 年 12 月我们新注册的免费账户仍能下载 Visio 文件。在 draw.io 中，请选择 VSDX。我们的测试中，10 个 VSDX 文件全部成功打开，10 个较早的 VDX 文件则全部无法打开。"
     },
     "cmp:lucidchart:row:ai.note": {
       "h": "a7e8501108ea",
@@ -869,20 +869,20 @@
       "t": "Hacker News，2025"
     },
     "cmp:lucidchart:trial.scope": {
-      "h": "289b1890d2c8",
-      "t": "八张座位表、三轮测试的总耗时中位数 · 2026 年 12 月 26 日"
+      "h": "2d40577dd474",
+      "t": "2026 年 12 月 27 日 · Mac"
     },
     "cmp:lucidchart:trial.summary": {
-      "h": "d4f91266d8ec",
-      "t": "Excalidraw 在三项任务中都更快。重新排列大型座位表时，**撤销操作带来的差异最大**。Excalidraw 每张表约耗时 0.17 秒，draw.io 约耗时 0.37 秒。"
+      "h": "501a415f7550",
+      "t": "Lucidchart 导出 PDF 的速度更快。draw.io 打开和导入图表的速度更快。本次测试中，Lucidchart 获 D 级，draw.io 获 C 级。12 月 26 日的座位图测试采用了不同的任务。"
     },
     "cmp:lucidchart:trial.method": {
-      "h": "5933354f771b",
-      "t": "2026 年 12 月 26 日，我们在自己的测试页面中离线运行了 draw.io 33.0.9 完整网页版编辑器和 Excalidraw 0.18.1 的本地副本。测试使用一台配备 10 核 CPU、16 GB 内存并运行 macOS 26.6.2 的 M4 Mac mini，搭配无头模式的 Chrome 159.0.8154.113。我们轮流让两个编辑器先运行。文中每项耗时均取三轮总耗时的中间值，每轮包含八张座位表。每张表相差不超过 100 ms 的成绩视为相同，因此只有撤销操作耗时让 draw.io 扣分。在一张有 3,240 个座位的表上，Excalidraw 打开图表快约 31 ms，移动所有座位快约 49 ms。第一轮中，Excalidraw 两次撤销各耗时约 0.4 秒。我们保留了这两次记录。每项操作的计时从开始到图表完成显示且页面恢复响应为止。拖动前，我们先选中了座位。打开图表的耗时包含 Chrome 询问是否离开已编辑的 draw.io 图表的时间。我们自动确认了提示；另行检查发现，每次提示约耗时 11 ms，且不会影响评分。此次测试没有包含 Lucidchart。测试结果不适用于托管服务、draw.io 桌面应用，也不适用于包含文字和连接线的图表。"
+      "h": "7bec33ba5ff3",
+      "t": "我们在同一台 M4 Mac 的 Chrome 上使用了同一个包含 80 个形状和 79 个连接器的虚构图表。两款应用都在线运行，计时包含连接时间。本次测试期间，我们没有记录 Mac 是否有其他程序在忙碌运行。导入 .drawio 文件对 draw.io 有利，因为这是该应用的自有格式。我们使用其标准文件输入框，并禁用了浏览器较新的文件选择器。对于 Lucidchart，我们将导入等待时间计入从点击“打开文档”到图表出现之间的等待时间，不包括点击之前的间隔。免费版在我们拥有超过三个文档后，将原始图表设为只能查看。我们在原始计时在绘图稳定前停止后，重新对 draw.io 导入计时。我们重复进行了一次点错的 PDF 菜单点击。免费版的限制阻止了两次更多的 Lucidchart PDF 运行，因此它共有五次。我们保留了全部七轮 draw.io PDF 测试，每轮耗时 3 到 4 秒或 9 到 11 秒。我们无法确定原因。draw.io 在 74.86 分时低于 B 级 0.14 分。每次去掉一轮后重新计算，draw.io 的分数为 71.9 到 83.3，Lucidchart 为 20.0 到 22.6，始终为 D 级。"
     },
     "cmp:lucidchart:trial.gn[draw.io]": {
-      "h": "0db3d86579e0",
-      "t": "draw.io 勉强拿到 A。去掉第一轮，它就会得 B。每次单独去掉一轮，得分范围为 89.9 到 93.0。我们用八张座位表对 draw.io 和 Excalidraw 进行评分，每张表有 3,240 个座位。两个编辑器都在本地离线运行。此次测试没有包含 Lucidchart。Excalidraw 的 A 级成绩来自与 tldraw 的另一项测试。"
+      "h": "8e930e7ce799",
+      "t": "得分为 74.86 时，draw.io 只差一点就达到 B 级。打开和导入图表各用不到半秒，但最慢的 PDF 导出用时是最快的三倍多。"
     },
     "cmp:lucidchart:qa[0][0]": {
       "h": "1004f8544c3c",
@@ -901,8 +901,8 @@
       "t": "哪款免费应用最接近 Lucidchart？"
     },
     "cmp:lucidchart:qa[1][1]": {
-      "h": "d0282c138a3e",
-      "t": "**draw.io**，因为它以正式图形和模板为核心，而且也是免费的。我们的实测包括打开 VSDX 和 VDX 文件。如果你想和他人实时一起绘制流程图，可以选 Excalidraw，它的风格随意得多。"
+      "h": "2cdb30683a79",
+      "t": "**draw.io 在正式图形和模板方面最接近。** 它打开了全部十个 Visio 新格式 VSDX 的 Lucidchart 导出，并拒绝了我们尝试的每个旧版 VDX 文件。如果你想实时一起勾画流程，Excalidraw 是首选，而且它的风格随意得多。"
     },
     "cmp:lucidchart:qa[1][2]": {
       "h": "ee7c29805d77",
@@ -913,8 +913,8 @@
       "t": "我能用免费应用打开 Lucidchart 文件吗？"
     },
     "cmp:lucidchart:qa[2][1]": {
-      "h": "6b64e05a4eb9",
-      "t": "**draw.io 可以导入 Lucidchart JSON，但那个文件可能很难拿到。** 其开发商建议用键盘快捷键复制并粘贴图表。Lucid 表示，与其相连的 AI 助手可以把图表转换为 Mermaid 文本，然后粘贴到 Mermaid Live Editor 或 Excalidraw 中。我们还没有测试粘贴到 draw.io 或把图表转换为 Mermaid。否则，请把完成的图表另存为 PDF 或 SVG，并重绘仍要修改的图表。Lucidchart 导出的 SQL 不带关系，drawDB 可以读取 SQL，但我们尚未验证这一转移过程。"
+      "h": "5ca603ebbe35",
+      "t": "**draw.io 可以导入 Lucidchart JSON，但那个文件可能很难拿到。** 其开发商建议用键盘快捷键复制并粘贴图表。Lucid 表示，与其相连的 AI 助手可以把图表转换为 Mermaid 文本，然后粘贴到 Mermaid Live Editor 或 Excalidraw 中。我们的两个小图表导出为 VSDX 后，在 draw.io 中作为可编辑形状打开。我们还没有测试粘贴到 draw.io 或把图表转换为 Mermaid。否则，请把完成的图表另存为 PDF 或 SVG，并重绘仍要修改的图表。Lucid 表示其 SQL 导出不含关系，而我们的免费账户没有给出任何 drawDB 能用的 SQL 文件。"
     },
     "cmp:lucidchart:qa[2][2]": {
       "h": "22a19c726843",
@@ -977,18 +977,10 @@
       "t": "draw.io 33.0.9 对 Visio 文件的处理"
     },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.s": {
-      "h": "715958059c56",
-      "t": "我们尚未测试此项功能。需要 Lucidchart 账号。"
+      "h": "ea659ef067bd",
+      "t": "我们还没有测试过这一点。"
     },
     "gr:alternatives/lucidchart:Lucidchart:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
-    "gr:alternatives/lucidchart:Lucidchart:Performance.s": {
-      "h": "6e07ce0cc0f1",
-      "t": "我们在本地副本上离线计时测试了 draw.io 和 Excalidraw。Lucidchart 在线运行且需要账号，因此没有纳入测试。"
-    },
-    "gr:alternatives/lucidchart:Lucidchart:Performance.st": {
       "h": "51e3a01219f2",
       "t": "未测试"
     },
@@ -997,32 +989,64 @@
       "t": "Excalidraw 的速度评级来自我们与 tldraw 进行的座位图测试。两款编辑器均在我们自有的测试页面中离线运行，每张图有 3,240 个座位。Lucidchart 没有参与该测试。"
     },
     "cmp:lucidchart:speed[drawDB]": {
-      "h": "89f102a4bbb4",
-      "t": "drawDB 的速度评级来自我们与 ChartDB 的测试。Lucidchart 没有参与该测试。两个速度评级都非常接近，我们在测试后修改了一条规则。起初，我们在图表出现且页面首次做出响应时停止计时。之后我们发现，drawDB 的页面在导入后会再次停止响应，持续约 22 秒。我们确认，即使不录制也会出现这种情况。现在，计时仅在两款应用的三项任务中，两秒内不再出现长时间卡顿才会停止。一款既不了解这两款应用也不了解这些时间的 AI 模型推荐了这条规则。按第一条规则，drawDB 会得到 A，ChartDB 会得到 D。如果只等待一秒就判断是否再次卡顿，drawDB 会得到 A，ChartDB 会得到 C。"
+      "h": "2878530682f7",
+      "t": "drawDB 的速度等级来自我们与 ChartDB 的测试。Lucidchart 没有参加那次测试。"
     },
     "cmp:lucidchart:add[0].scope": {
       "h": "8415a66a196a",
       "t": "四项任务在 Graphviz Online 和 Mermaid Live Editor 中各运行三轮的中位时间 · Linux · 2026 年 12 月 27 日"
     },
     "cmp:lucidchart:add[0].summary": {
-      "h": "b20b43994996",
-      "t": "Mermaid Live Editor 在打开、编辑和替换大型流程图时更快。打开 300 个节点的图表在 Mermaid Live Editor 中约需 0.68 秒，在 Graphviz Online 中约需 1.93 秒。更改一个标签约需 0.47 秒，而对方为 3.21 秒。替换全部文本约需 0.18 秒，而对方为 4.47 秒。导出一张宽 1,216 像素的 PNG 在两款应用中都约需 0.31 秒。"
+      "h": "8580074bf5a5",
+      "t": "**标签更改或粘贴替换整个图表后，Mermaid Live Editor 几乎立即重绘了一张大型流程图。** Graphviz Online 显示任一更改都要几秒。\n\nMermaid 打开图表也更快。两款应用保存 PNG 都约需三分之一秒。"
     },
     "cmp:lucidchart:add[0].method": {
       "h": "12ef4df101c5",
       "t": "2026 年 12 月 27 日，我们在一台 Linux 电脑（8 核、30 GB 内存）上离线对本地副本的 Graphviz Online 和 Mermaid Live Editor 进行计时，浏览器为 Chromium 156，未登录，且每款应用每轮都使用全新的空配置。我们制作了一张包含 300 个节点和 450 条连接的流程图，并分别用 DOT 文本和 Mermaid 文本写出。打开计时从导航开始，直到整张图出现在屏幕上为止。更改标签的计时从用键盘编辑一个节点名称开始，直到新的图出现为止。替换计时从粘贴第二张同等大小的图开始，直到它绘制完成为止。导出计时从点击下载开始，直到 PNG 文件完整生成为止，两款编辑器都导出宽 1,216 像素的图片。每项任务完成后，我们都检查了全部 300 个节点、450 条连接和标签。每款应用每项任务有十分之一秒的宽限时间，不扣分；只有至少一款应用耗时达到一秒或更久时，该任务才计入评分。导出在两款应用中都不到一秒，因此不计入评分。我们在三轮测试中轮流让两款编辑器先运行。两款编辑器呈现的布局不同。Graphviz Online 将这张图绘制成一列高大的竖列，因此很难一眼看清全貌。这些评分只比较 Linux 上的这两款编辑器。它们不涵盖托管页面、Excalidraw、draw.io 或 tldraw，也不会与那些测试合并计算。"
     },
     "cmp:lucidchart:add[0].gn[Graphviz Online]": {
-      "h": "5017ddac59b2",
-      "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
+      "h": "c269fd84207c",
+      "t": "这项独立的 Linux 测试只比较 Graphviz Online 和 Mermaid Live Editor。评级不包括 draw.io、Excalidraw 或 tldraw。"
     },
     "cmp:lucidchart:add[0].gn[Mermaid Live Editor]": {
-      "h": "5017ddac59b2",
-      "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
+      "h": "c269fd84207c",
+      "t": "这项独立的 Linux 测试只比较 Graphviz Online 和 Mermaid Live Editor。评级不包括 draw.io、Excalidraw 或 tldraw。"
     },
     "cmp:lucidchart:speed[Mermaid Live Editor]": {
-      "h": "a328ba94802d",
-      "t": "我们在 Linux 上对 Graphviz Online 和 Mermaid Live Editor 进行了计时对比。本次测试不包括 Lucidchart。"
+      "h": "c913c8305960",
+      "t": "Linux 结果将 Graphviz Online 与 Mermaid Live Editor 进行比较。Lucidchart 未包含在此次测试中。"
+    },
+    "cmp:lucidchart:trial.metric": {
+      "h": "5c05fd0c9a94",
+      "t": "在 Mac 上打开、导入和导出图表"
+    },
+    "cmp:lucidchart:trial.gn[Lucidchart]": {
+      "h": "4243b19f3f92",
+      "t": "导入 draw.io 自有格式的图表时，Lucidchart 用时超过对方的 20 倍。对于同一图表的 PDF，Lucidchart 用时不到 draw.io 的一半。"
+    },
+    "cmp:lucidchart:add[1].metric": {
+      "h": "9e7240a272cf",
+      "t": "离线制作八张座位图"
+    },
+    "cmp:lucidchart:add[1].gn[Lucidchart]": {
+      "h": "5f819e6ba7d8",
+      "t": "Lucidchart 并未参加此次测试。它和 draw.io 在表格中的成绩来自我们 12 月 27 日的测试。"
+    },
+    "cmp:lucidchart:add[1].scope": {
+      "h": "289b1890d2c8",
+      "t": "三轮测试中八张座位图的耗时中位数 · 2026年12月26日"
+    },
+    "cmp:lucidchart:add[1].summary": {
+      "h": "39e188c317fc",
+      "t": "**Excalidraw 撤销移动的用时不到 draw.io 的一半**，这是在一张大型座位图上测得的。打开图表和移动座位的速度，Excalidraw 也只略快一些。"
+    },
+    "cmp:lucidchart:add[1].method": {
+      "h": "5933354f771b",
+      "t": "2026 年 12 月 26 日，我们在自己的测试页面中离线运行了 draw.io 33.0.9 完整网页版编辑器和 Excalidraw 0.18.1 的本地副本。测试使用一台配备 10 核 CPU、16 GB 内存并运行 macOS 26.6.2 的 M4 Mac mini，搭配无头模式的 Chrome 159.0.8154.113。我们轮流让两个编辑器先运行。文中每项耗时均取三轮总耗时的中间值，每轮包含八张座位表。每张表相差不超过 100 ms 的成绩视为相同，因此只有撤销操作耗时让 draw.io 扣分。在一张有 3,240 个座位的表上，Excalidraw 打开图表快约 31 ms，移动所有座位快约 49 ms。第一轮中，Excalidraw 两次撤销各耗时约 0.4 秒。我们保留了这两次记录。每项操作的计时从开始到图表完成显示且页面恢复响应为止。拖动前，我们先选中了座位。打开图表的耗时包含 Chrome 询问是否离开已编辑的 draw.io 图表的时间。我们自动确认了提示；另行检查发现，每次提示约耗时 11 ms，且不会影响评分。此次测试没有包含 Lucidchart。测试结果不适用于托管服务、draw.io 桌面应用，也不适用于包含文字和连接线的图表。"
+    },
+    "cmp:lucidchart:add[1].gn[draw.io]": {
+      "h": "519a8c4b431a",
+      "t": "draw.io 勉强获得了 A 级。没有第一轮的话，它会得到 B 级。每次去掉一轮，得分从 89.9 到 93.0 不等。这里 draw.io 只与 Excalidraw 竞争，离线测试了八张座位图，每张 3,240 个座位。Lucidchart 不在本项测试中。Excalidraw 的 A 级反映了它相对于 tldraw 的表现。"
     }
   }
 }

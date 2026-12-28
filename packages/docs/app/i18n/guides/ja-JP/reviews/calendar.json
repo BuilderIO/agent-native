@@ -81,8 +81,8 @@
       "t": "Agent-Native Calendarの合成された勤務週間。色分けされたイベントブロックがあり、下部にオプションのFocus Blocksモッドによるフォーカスブロックの提案が3つあります"
     },
     "rev:calendar:method[0][0]": {
-      "h": "a9ed44e2e856",
-      "t": "Agent-Native Calendarの説明は、そのリスティング、合成スケジュールの公開画像、オープンソースのテンプレートコードに基づいています。ただし、6つのカレンダーファイルのテスト（繰り返しイベント付き4件は拒否、繰り返しイベントなし2件は受け入れ）と、Importリーダーによる12件の異なるICSファイル（Mozillaから4件、icalendarライブラリから8件。完全な重複3件は1回と数えました。21件のイベントはタイトルを保持しました。アカウントへの保存はテストしていません）も行いました。予約ページ、同期戻し、外部フィード、モッドはライブではテストしていません。"
+      "h": "63aedd8bfc99",
+      "t": "Agent-Native Calendar についての説明は、その掲載情報、合成されたスケジュールの公開画像、オープンソースのテンプレートコードに基づいています。ただし、次の点についてはテストを行いました。繰り返し予定のあるファイル4件が拒否され、繰り返し予定のないファイル2件が受け付けられたカレンダーファイル6件と、インポートリーダーを通じた ICS ファイル12件 (Mozilla のもの4件、icalendar ライブラリのもの8件、完全な重複3件は1回として数えます。21件の予定のタイトルは保持されました。アカウントへの保存はテストしていません) です。また、合成カレンダーを使用するローカルの開発コピーで繰り返し予約リンクを使い、外向きのメールは送信しませんでした。サインアウトしたゲストは、2件の競合がある日に16枠中14枠を見ました。その日の2回の試みはいずれも取得済みとして拒否されました。別の日の予約は成功しました。ホスト型の予約ページ、逆同期、外部フィード、実稼働中の Mod はまだ確認していません。"
     },
     "rev:calendar:method[1][0]": {
       "h": "e4452dace800",
@@ -105,8 +105,8 @@
       "t": "Google Calendar のスマートフォンアプリで Outlook と Apple のカレンダーを使う方法"
     },
     "rev:calendar:story:bookings.heading": {
-      "h": "1618369f1183",
-      "t": "Google Calendarを離れずに有料の予約リンクを置き換えられますか？"
+      "h": "16b2ce8d6e75",
+      "t": "予約を受けるのに有料プランは必要ですか？"
     },
     "rev:calendar:qa[0][0]": {
       "h": "b6466b696a7c",
@@ -240,14 +240,6 @@
       "h": "f83d298e6751",
       "t": "評価なし"
     },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "両アプリ向けに 5,000 件の作り話イベントを用いたテストを用意しましたが、最初のジョブを計測する前に Google Calendar で停止しました。そのため、まだ比較できる時間はありません。"
-    },
-    "gr:reviews/calendar:Agent-Native Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
       "h": "bbe21f821464",
       "t": "公開レビューはまだありません。"
@@ -263,14 +255,6 @@
     "gr:reviews/calendar:Google Calendar:Compatibility.st": {
       "h": "f83d298e6751",
       "t": "評価なし"
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.s": {
-      "h": "ae8725e99c92",
-      "t": "両アプリ向けに 5,000 件の作り話イベントを用いたテストを用意しましたが、最初のジョブを計測する前に Google Calendar で停止しました。そのため、まだ比較できる時間はありません。"
-    },
-    "gr:reviews/calendar:Google Calendar:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
     },
     "rev:calendar:compat.table.rowLabel": {
       "h": "910d55dffc5e",
@@ -393,8 +377,8 @@
       "t": "Google Calendarでは予定とタスクを一緒に管理できます。Agent-Native Calendarにはタスクリストが見つかりませんでした。"
     },
     "rev:calendar:note:booking": {
-      "h": "5bfa93b36a71",
-      "t": "無料の個人向けGoogleアカウントでは予約ページを1つ利用できますが、Workspace FrontlineとEssentialsには予約ページがありません。掲載情報によると、Agent-Native Calendarではゲストが予約可能な時間から選べますが、予約ページはテストしていません。"
+      "h": "b23addb00ca9",
+      "t": "無料の個人用 Google アカウントでは予約ページを1つ取得できますが、Workspace Frontline と Essentials には含まれません。Agent-Native Calendar のローカルコピーでは、予約ページは予定が入っている時間を除外し、ゲストが枠を予約するとその枠を削除しました。"
     },
     "rev:calendar:note:conflicts": {
       "h": "6c7af021a0a2",
@@ -429,32 +413,24 @@
       "t": "**繰り返しイベントはファイルからインポートされません。** 試した繰り返しイベント付き.icsファイル4件すべてを拒否しました。OutlookとiCloudカレンダーは読み取り専用の共有リンクとしてのみ接続します。"
     },
     "rev:calendar:story:week-planning.heading": {
-      "h": "ee005b41733c",
-      "t": "アカウントとチームメイトを横断した週間計画はどのように処理しますか？"
-    },
-    "rev:calendar:story:week-planning.body": {
-      "h": "16a8d0f3367e",
-      "t": "**複数アカウントの重ね合わせ、チームメイトのスケジュール、空き枠検索を1つのキーボード駆動グリッドに組み合わせています。** D、W、Mで日、週、月を切り替え、Pでチームメイトのカレンダーを表示し、⌘Kでイベントを検索します。\n\n会議を移動する必要がある場合、「Find a new time」は接続されたカレンダーを横断して調べます。この作られた週間では、1 PMと2 PMを提案する重なりパネルはオプションのConflict Previewモッドによるもので、ライブではテストしていません。"
-    },
-    "rev:calendar:story:week-planning.img[0].alt": {
-      "h": "25c1d8a13c42",
-      "t": "サイドバーにScheduling、Meet with、My calendarsを表示し、イベントパネルにFind a new timeを表示し、重なる会議に対して1 PMと2 PMを提案するオプションのConflict Previewモッドがある、Agent-Native Calendarの合成された週間"
+      "h": "7393b60bec6a",
+      "t": "全員に合う時間はどうやって見つけますか？"
     },
     "rev:calendar:story:bookings.b[0].t[0]": {
-      "h": "a445b9346be5",
-      "t": "**基本的な予約ページ1つで十分なら、Google Calendarは既にすべての個人アカウントに無料で1つを提供しています。** 追加機能にはGoogleに支払います。対象となる有料プランは複数のカレンダーを一度に確認し、ゲストへのリマインダーを送信し、Stripe支払いを受け付けます。"
+      "h": "8b704ea27938",
+      "t": "**どちらのカレンダーでも、無料の予約リンクを利用できます。** 個人の Google カレンダー アカウントには予約ページが 1 つ含まれます。対象となる有料プランでは、複数のカレンダーを同時に確認し、ゲストにリマインダーを送信し、Stripe で支払いを受け取れます。"
     },
     "rev:calendar:story:bookings.b[1].t[0]": {
-      "h": "57ff6859078b",
-      "t": "Agent-Native Calendarのオープンソースのテンプレートコードでは、予約リンクは "
+      "h": "f1db87b95ed8",
+      "t": "Agent-Native Calendar のコードには "
     },
     "rev:calendar:story:bookings.b[1].t[4]": {
       "h": "e312089a6f07",
       "t": " サポートし、1回の予約後に期限切れになるものや、"
     },
     "rev:calendar:story:bookings.b[3].t[0]": {
-      "h": "5bc84dc445c5",
-      "t": "Agent-Native Calendarの予約ページ、リマインダーメール、ライブの同期戻しはテストしておらず、支払いを回収する方法もありません。"
+      "h": "28689bb3e33a",
+      "t": "**ローカルの予約ページでは、カレンダーの競合が2件隠されていました。** ゲストは午前10時に予約し、会議がカレンダーに表示されました。次の訪問者はその枠をもう見ることができませんでした。他の2つの時間帯は空きとして表示されましたが、ゲストが予約しようとすると取得済みとして戻されました。\n\nAgent-Native Calendar は支払いを受け付けません。ホスト型の予約、リマインダーメール、実稼働中の Google との同期はまだ確認していません。"
     },
     "rev:calendar:story:planning-limits.heading": {
       "h": "bcaca1b6ccd8",
@@ -463,10 +439,6 @@
     "rev:calendar:story:planning-limits.body": {
       "h": "3e6a50df0944",
       "t": "**タスクリスト、電話のアラート、繰り返しイベント付き.icsファイルはすべてGoogle Calendarにとどまります。** 試した繰り返しイベントなしのファイル2件は受け入れられました。\n\nGoogleのFocus timeは、対象となる仕事用および学校用プランで招待を自動で辞退することもできます。Agent-Native CalendarのオプションのFocus Blocksモッドは60分から120分の空き時間だけを提案し、テストしていません。"
-    },
-    "rev:calendar:story:week-planning.credit[0]": {
-      "h": "83af58472a77",
-      "t": "Conflict Preview Mod を使用した画面です。"
     },
     "rev:calendar:story:bookings.b[1].t[1]": {
       "h": "62cc7cecabca",
@@ -495,6 +467,42 @@
     "rev:calendar:slides[0].alt": {
       "h": "9756b198f78b",
       "t": "2 つのタイムゾーンの横に Studio planning、Review new concepts、Design workshop の 3 件のイベントが表示された Agent-Native Calendar の週表示"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar は 5,000 件の予定を 1.2 秒で読み込みました。Thunderbird は約 3 分かかりました。** 5 か月分を移動するのも Agent-Native Calendar の方が速かったです。5 件の予定を探すのは Thunderbird の方が少し速かったです。"
+    },
+    "rev:calendar:story:week-planning.b[0].t[0]": {
+      "h": "6ea373b478fc",
+      "t": "**接続したすべてのアカウントと並べて、チームメートのカレンダーを見ることができます。** W キーで週表示に切り替え、P キーで空き状況を確認します。D と M で日表示と月表示に切り替え、⌘K で予定を検索します。"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].alt": {
+      "h": "292e98765941",
+      "t": "日曜日のギャラリー見学から土曜日のオープンスタジオまでの7日間のスタジオ予定。水曜日の午前にデザインワークショップがあります"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].detail": {
+      "h": "0a22a898199a",
+      "t": "1月7日 (日) から1月13日 (土) までの19件の予定"
+    },
+    "rev:calendar:story:week-planning.b[2].t[0]": {
+      "h": "2879c1efe980",
+      "t": "会議の予定を変更するには、[新しい時間を探す] でカレンダー全体の空き時間を検索します。オプションの Mod である Conflict Preview を使うと、ここに表示されている重なりパネルが追加されます。その候補である午後1時と午後2時は、サンプル週におけるものです。"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].alt": {
+      "h": "008afcdc19e8",
+      "t": "ゲストフォームでは、12月28日 (月) 午前10時30分 (太平洋標準時) の会議を予約する前に、名前とメールアドレスの入力を求められます"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].detail": {
+      "h": "f767f93ec5b1",
+      "t": "予約前、午前10時30分が選択されています"
+    },
+    "rev:calendar:story:week-planning.b[3].img[0].alt": {
+      "h": "25c1d8a13c42",
+      "t": "サイドバーにScheduling、Meet with、My calendarsを表示し、イベントパネルにFind a new timeを表示し、重なる会議に対して1 PMと2 PMを提案するオプションのConflict Previewモッドがある、Agent-Native Calendarの合成された週間"
+    },
+    "rev:calendar:story:week-planning.clip.alt": {
+      "h": "5e64d4eab2a2",
+      "t": "Agent-Native Calendar で、週グリッドの上に「Orchid 30」の検索が開きます。検索を閉じると、同じ週が再び表示されます。"
     }
   }
 }

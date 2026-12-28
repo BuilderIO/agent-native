@@ -81,8 +81,8 @@
       "t": "**Manuelles Kürzen kann mühsam sein.** Eine Person, die ein ganzes Video bearbeitet hatte, fand die Timeline auf einem leistungsstarken Linux-Computer quälend langsam."
     },
     "rev:hyperframes:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects ist der Maßstab für sein eigenes Format und wurde deshalb nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "9312a55f2b27",
+      "t": "After Effects ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:hyperframes:method[1][0]": {
       "h": "6b3274f4ce67",
@@ -133,8 +133,8 @@
       "t": "HyperFrames unterstützt Video, Bilder, Audio und Schriftarten. Rendern Sie in After Effects, was Sie behalten möchten, und fügen Sie es in HyperFrames als Filmmaterial ein, oder erstellen Sie die Animation als Webseite neu."
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
+      "h": "1ad5a99adb92",
+      "t": "Unterstützt Lottie, laut HeyGen"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",
@@ -177,16 +177,16 @@
       "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
-      "h": "f969d68c0c49",
-      "t": "Können Sie dasselbe Video mit neuen Zahlen erneut erstellen?"
+      "h": "ecf3c2eeda58",
+      "t": "Kann ich ein animiertes Diagramm aktualisieren, ohne es neu aufzubauen?"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "90fb0088cb81",
-      "t": "**Ja, wenn Sie das Diagramm als Vorlage erstellen, die ihre Zahlen aus Daten bezieht.** Tragen Sie die Zahlen für nächstes Jahr ein, dann ändern sich die Zahlen, Balken und Jahresangaben."
+      "h": "4578848745b7",
+      "t": "**Eine Diagramm-Vorlage kann die Balken aus neuen Daten neu zeichnen.** Im Fährbericht ändert das Ersetzen der Zahlen von 2025 durch die von 2026 das Jahr, die Beschriftungen und die Balkenhöhen."
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "609137a6ef41",
-      "t": "Das Layout bleibt unverändert, Sie müssen das Diagramm also nicht neu erstellen. Ein normales Video aktualisiert sich nicht auf diese Weise."
+      "h": "1d02d342477d",
+      "t": "Das Layout bleibt unverändert. Dafür brauchst du die Original-Vorlage, da ein exportiertes Video die neuen Zahlen nicht lesen kann."
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "Dasselbe Balkendiagramm mit Zahlen für 2026, von 520 im Januar auf 870 im Juni"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "3f9dba1c7913",
-      "t": "**Das eignet sich für einen wöchentlichen Vertriebsbericht** oder für ein Intro, das Sie für jede Person auf einer Liste erstellen. Wenn Sie das Video nur einmal benötigen, ist eine Vorlage zusätzlicher Aufwand."
+      "h": "f6ea2615aaa2",
+      "t": "Eine Vorlage spart Zeit bei einem wöchentlichen Verkaufsbericht oder einer personalisierten Einleitung für jede Person auf einer Liste. Wenn du das Video nur einmal brauchst, ist es zusätzliche Arbeit, eine Vorlage zu erstellen."
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",
@@ -419,6 +419,10 @@
     "rev:hyperframes:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "rev:hyperframes:story:without-code.clip.alt": {
+      "h": "2917a143a5e2",
+      "t": "Die HyperFrames-Studio-Vorschau einer Titelkarte Autumn show, bei der ein Klick auf den Titel seine Inspector-Einstellungen öffnet, die Bearbeitung des Textes zu Winter show und der Größe von 58px auf 76px die Vorschau live aktualisiert und die Wiederherstellung von Autumn show mit 58px die Auswahl des Titels dann aufhebt"
     }
   }
 }

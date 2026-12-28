@@ -145,8 +145,8 @@
       "t": "Qué puedes esperar"
     },
     "rev:clips:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "725227d5a45d",
+      "t": "Copia el MP4 público"
     },
     "rev:clips:compat.table.row[0].c[1]": {
       "h": "1033f408ca53",
@@ -161,8 +161,8 @@
       "t": "Reproduce el vídeo desde Loom en lugar de copiarlo, así que **no puedes editarlo en Clips**."
     },
     "rev:clips:compat.table.row[2].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "d185bfd77c91",
+      "t": "Importa transcripciones públicas"
     },
     "rev:clips:compat.table.row[2].c[1]": {
       "h": "8db1eac2f209",
@@ -173,12 +173,12 @@
       "t": "¿Puedo quitar un error del principio o del final?"
     },
     "rev:clips:story:fix-a-mistake.b[0].t[0]": {
-      "h": "c5028de8927f",
-      "t": "**Sí, y a diferencia de Loom, recortar es gratis.** Las partes que recortas permanecen en gris en la línea de tiempo, para que puedas recuperarlas."
+      "h": "01ecedfde501",
+      "t": "Recortar es gratis en Clips, a diferencia de Loom. Las partes que cortas quedan en la línea de tiempo en gris, para que puedas recuperarlas."
     },
     "rev:clips:story:fix-a-mistake.b[1].t[0]": {
-      "h": "657f4b32ea5c",
-      "t": "**Recortar solo cambia lo que se reproduce.** Las partes recortadas siguen en el archivo original, así que, si muestran algo privado, exporta el vídeo editado, revísalo y comparte una nueva copia subida."
+      "h": "379ba13d87a5",
+      "t": "**El recorte deja el material original en el archivo.** Si cortas algo privado, exporta el video editado, revísalo y comparte solo la nueva subida."
     },
     "rev:clips:story:hide-private-details.heading": {
       "h": "7300bf7f996b",
@@ -209,16 +209,16 @@
       "t": "Las opciones para compartir de Agent-Native Clips, configuradas para que cualquiera con el enlace pueda acceder, con un interruptor para añadir una contraseña"
     },
     "rev:clips:story:comments.heading": {
-      "h": "babda53c3f4c",
-      "t": "¿Pueden comentar un momento concreto de tu vídeo?"
+      "h": "679b17f7fee6",
+      "t": "¿Puede un revisor señalar un momento concreto de la grabación?"
     },
     "rev:clips:story:comments.b[0].t[0]": {
-      "h": "86b856cf2627",
-      "t": "**Sí. Cada comentario conserva su posición en la grabación**, así que nadie tiene que explicar a qué momento se refiere."
+      "h": "0cc58e1f9716",
+      "t": "**Cada comentario está vinculado a un punto de la línea de tiempo.** Un revisor puede señalar un error sin apuntar la hora."
     },
     "rev:clips:story:comments.b[1].t[0]": {
-      "h": "9eddce7efb28",
-      "t": "Los marcadores de la línea de tiempo indican dónde están los comentarios, y puedes marcar cada uno como resuelto. No hemos probado a añadir comentarios."
+      "h": "cc00b4ad7d60",
+      "t": "Los marcadores de la línea de tiempo muestran dónde están los comentarios, y puedes marcar cada uno como resuelto."
     },
     "rev:clips:qa[0][0]": {
       "h": "8e912913775e",
@@ -309,8 +309,8 @@
       "t": "Los clips pueden mostrar la imagen de su cámara web sobre la pantalla que está grabando."
     },
     "rev:clips:note:comments": {
-      "h": "5c66565ec7dd",
-      "t": "En ambas aplicaciones puede dejar un comentario en un momento concreto del vídeo. No probamos la función de comentarios."
+      "h": "f89db2ed19be",
+      "t": "En ambas aplicaciones puedes dejar un comentario en un momento concreto del video. Al hacer clic en la marca de tiempo de un comentario en Clips, saltas directamente a ese fotograma."
     },
     "rev:clips:note:viewers": {
       "h": "dbba4829b77d",
@@ -413,8 +413,12 @@
       "t": "**La reproducción desde tu propio almacenamiento falló para una persona.** Este es un informe de errores en GitHub, ahora cerrado, y no contamos esos como reseñas."
     },
     "rev:clips:perf": {
-      "h": "a8e1051996d9",
-      "t": "Cap exportó un vídeo de 20 segundos en 1.55 segundos y Clips tardó 12.93 segundos. Ambas crearon un vídeo nuevo. Clips generó el archivo más pequeño, 6.3 MB frente a 18.5 MB. Importar un vídeo de dos minutos llevó algo menos de diez segundos en ambas aplicaciones."
+      "h": "d4c09a7cd638",
+      "t": "La herramienta de línea de comandos de Cap exportó un video de 20 segundos aproximadamente ocho veces más rápido que Clips. Clips creó un archivo más pequeño, 6.3 MB frente a 18.5 MB. Ambas aplicaciones tardaron poco menos de diez segundos en importar un video de dos minutos."
+    },
+    "rev:clips:story:comments.clip.alt": {
+      "h": "8832efe9f6f5",
+      "t": "Agent-Native Clips mostrando un recorrido inventado de Juniper Supply pausado al inicio. Al hacer clic en la marca de tiempo 0:08 del comentario, el reproductor salta directamente a Delivery and settings con el comentario resaltado en la línea de tiempo, y luego al retroceder vuelve al inicio."
     }
   }
 }

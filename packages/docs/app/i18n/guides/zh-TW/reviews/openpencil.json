@@ -77,8 +77,8 @@
       "t": "**客戶無法點擊操作流程。**預覽中可操作切換開關和選單，也能展示投影片；若要連結整個畫面，請使用 Figma 或 FigCraft。"
     },
     "rev:openpencil:v.bad[1]": {
-      "h": "edc560eeea5c",
-      "t": "**即使儲存的檔案沒有問題，OpenPencil 自身的檢視也可能看起來不正確。** 我們能夠判斷的 11 個檔案在 OpenPencil 內部看起來都不同，而返回的 20 份副本中有 19 份在 Figma 中相符。"
+      "h": "4881cb010e4d",
+      "t": "**OpenPencil 的預覽可能具有誤導性。** 一張設計中的標誌消失了，但幾乎每一份副本在 Figma 中重新開啟時看起來都正確。"
     },
     "rev:openpencil:v.bad[2]": {
       "h": "fc3eb113b37c",
@@ -93,16 +93,16 @@
       "t": "在 IT-Wallet 中選取標題下方的文字。OpenPencil 警告有五種字型無法使用或已被取代。"
     },
     "rev:openpencil:slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中自製的 Weekend ferry 卡片。選取橘色 Boarding 徽章並點擊「填滿」旁的加號，會新增一個覆蓋橘色的灰色填滿。點擊「編輯」選單中的「復原」即可恢復橘色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章填色在色彩選擇器中被拖曳為皇家藍 #4AB7FF，然後復原回珊瑚色。"
     },
     "rev:openpencil:perf": {
       "h": "1d3d3bcddf69",
       "t": "**處理大型設計時，FigCraft 明顯比較快**，尤其是在開啟大型檔案或一次複製數十個物件時。OpenPencil 開啟時間較長，而 Agent-Native Design（我們的產品）在複製時停頓最久。\n\n**三者匯出大型 PNG 都感覺很快**，彼此差距不大。Agent-Native Design 會在繪製時自動儲存變更，而 FigCraft 和 OpenPencil 則在你操作時才儲存。"
     },
     "rev:openpencil:method[0][0]": {
-      "h": "30bef1721906",
-      "t": "Figma 是自家格式的參考標準，因此我們沒有另外測試。整體評分中，Figma 按滿分計。"
+      "h": "b075618d4baa",
+      "t": "Figma 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:openpencil:method[1][0]": {
       "h": "dbf546845db8",
@@ -173,8 +173,8 @@
       "t": "您需要準備什麼"
     },
     "rev:openpencil:compat.table.takeaway": {
-      "h": "fd66507ffbee",
-      "t": "**返回的 20 份副本中有 19 份在 Figma 中相符**，不過我們能夠判斷的每個設計在 OpenPencil 本身內部都看起來不同。"
+      "h": "8d3e21c7f91a",
+      "t": "**在 Figma 中檢查完成後的設計。** 我們能判斷的每一張設計在 OpenPencil 中看起來都不同，儘管幾乎所有存檔副本在 Figma 中都相符。"
     },
     "rev:openpencil:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -241,16 +241,16 @@
       "t": "CC BY 4.0"
     },
     "rev:openpencil:story:design-system.heading": {
-      "h": "28d90a43b6f8",
-      "t": "可以在 OpenPencil 中使用設計系統嗎？"
+      "h": "3aa5aa3c7811",
+      "t": "我能在團隊間共用 Figma 元件嗎？"
     },
     "rev:openpencil:story:design-system.b[0].t[0]": {
-      "h": "ba8b28f8c8f9",
-      "t": "**重用元件比使用團隊程式庫容易。**IT-Wallet 標頭有 Color、Navigation 和 User Status 選項，但相同的五個字型警告仍然適用。"
+      "h": "1bb7794d5827",
+      "t": "**你可以重用匯入的元件，但 OpenPencil 無法連接到 Figma 的團隊程式庫。** IT-Wallet 頁首仍提供 Color、Navigation 和 User Status 選項，並對五種字體發出警告。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "7574a905c754",
-      "t": "您可以重複使用樣式，但無法建立新的文字或顏色樣式。若要將變更發布到多個檔案，請繼續使用 Figma，因為 OpenPencil 無法連接 Figma 的共用程式庫。"
+      "h": "f5f1f0c4b737",
+      "t": "你可以套用現有的樣式，但無法建立新的文字或色彩樣式。若要在多個檔案間共用元件，請發佈 OpenPencil 程式庫，或繼續在 Figma 中使用團隊既有的程式庫。"
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -509,8 +509,8 @@
       "t": "2026 年 12 月 25 日，我們在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）上測試 OpenPencil 0.18.0（Mac 應用程式）和 FigCraft 0.20.0（在 Chrome 159 中執行），全程未連接網際網路。這次測試使用一個包含 9,704 個圖層和 36 張圖片的設計，因此小型檔案的體感差距可能較小。FigCraft 使用本機副本執行，所以測試時間不包含載入網頁應用程式。每個應用程式各執行每項工作三次。OpenPencil 的開啟時間差距很大，因此兩個應用程式都再開啟設計兩次。採用中間值。每個應用程式每項工作可得 0.1 分，無須扣分。"
     },
     "orig:figma:perf.limits": {
-      "h": "3a7538203c91",
-      "t": "開啟時間從交出檔案（19.6 MB、36 張圖片）開始，直到頁面完全繪製完成為止。複製時間從按下 Cmd+D 開始，直到兩份副本都繪製完成，且視窗內容不再變動為止。匯出時間是兩段等待時間相加：從按下 Export 到應用程式的匯出視窗出現，以及從按下儲存到檔案寫入完成。OpenPencil 第一次開啟花了 15.8 秒，之後四次花了 12.4 到 12.7 秒。OpenPencil 替換了 Mac 上沒有的五種字型。FigCraft 近似呈現了部分向量線條樣式和圖片濾鏡。這份設計的 75 個物件中有五個是隱藏的。OpenPencil 也會複製這些物件，FigCraft 則不會。FigCraft 也會略過 23 個已鎖定的物件，因此我們在計時以外先將它們解除鎖定。另一位審查者在不知道任何時間的情況下，比較了兩個應用程式的整頁圖片和五個畫框圖片。從圖片來看，沒有內容遺漏。我們根據視窗截圖計時。FigCraft 開啟檔案時，截圖時間最多相差 0.9 秒，因此它實際完成的時間可能比記錄的時間稍早。若以最早可能的時間計算，兩項字母評分都不變。無論排除哪一次測試，FigCraft 在三項工作上都比較快，兩項字母評分也都不變。我們在操作前確認應用程式位於前景，但沒有全程錄下畫面，因此短暫的干擾可能未被發現。"
+      "h": "092a25b74163",
+      "t": "結果涵蓋 Mac 上的一個設計。FigCraft 和 Agent-Native Design 在 Chrome 中本機運行，OpenPencil 則以 Mac 應用程式運行。Figma 的評級僅涵蓋檢視。"
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -521,8 +521,8 @@
       "t": "IT-Wallet，作者 Designers Italia"
     },
     "rev:openpencil:slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中自製的 Weekend ferry 卡片。選取橘色 Boarding 徽章並點擊「填滿」旁的加號，會新增一個覆蓋橘色的灰色填滿。點擊「編輯」選單中的「復原」即可恢復橘色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽章填色在色彩選擇器中被拖曳為皇家藍 #4AB7FF，然後復原回珊瑚色。"
     },
     "rev:openpencil:slides[2].alt": {
       "h": "128fbccdb97e",
@@ -565,12 +565,12 @@
       "t": "編輯過的檔案回到 Figma 後還完整無缺嗎？"
     },
     "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
-      "h": "c89ef18ca23a",
-      "t": "**在 OpenPencil 裡看起來不一樣的檔案，回到 Figma 後往往又恢復正常。** Figma 開啟了我們儲存的全部 20 份副本，標題仍可編輯，其中 19 份除了編輯處之外都與原檔一致。"
+      "h": "fc7ee1ad00cf",
+      "t": "**設計在 OpenPencil 裡看起來可能有誤，回到 Figma 卻可能完整無損。**Figma 重新開啟了全部 20 份副本，標題都還能編輯。其中 19 份，只有我們的編輯改變了設計。"
     },
     "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
-      "h": "7f076ae13f39",
-      "t": "OpenPencil 自己的檢視是弱點。我們能判斷的 11 份設計在開啟時外觀都不一樣，問題包括灰色方塊、少了標誌，以及把自行車騎士變成黑色剪影。"
+      "h": "32379b140531",
+      "t": "我們能在 OpenPencil 中檢查的 11 份設計，在那裡看起來全都不同了。其中一份少了標誌，另一份裡五位自行車手變成了黑色剪影。"
     },
     "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
       "h": "454c605c5baa",
@@ -599,6 +599,10 @@
     "rev:openpencil:story:returned-to-figma.credit[2]": {
       "h": "c46701fbec13",
       "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:edit-a-figma-file.clip.alt": {
+      "h": "38b187c8b51f",
+      "t": "OpenPencil 全螢幕演示畫布上選取了虛構的 Hello. 標題，雙擊把它編輯為 Spring launch notes are ready for everyone today，然後還原即恢復 Hello."
     }
   }
 }

@@ -1,5 +1,10 @@
 import enUS from "../../i18n/en-US";
-import { countedReports, feedbackFinding } from "./store-community-data";
+import {
+  countedReports,
+  feedbackFinding,
+  isOwnApp,
+  notEnoughReviews,
+} from "./store-community-data";
 import { development } from "./store-development";
 import type { GradeValue, ProductGrades } from "./store-scoring";
 
@@ -11,6 +16,7 @@ export type GradeReason = {
     | "Can't test yet"
     | "Doesn't apply"
     | "Too few reports"
+    | "Not enough reviews yet"
     | "New"
     | "No dated releases"
     | "No public record"
@@ -39,6 +45,8 @@ export function missingReason(
   if (cell.value != null) return;
   // The table already shows this count in the open, so it isn’t repeated here.
   if (grade === "Compatibility" && cell.note) return { status: "Not graded" };
+  if (grade === "User feedback" && isOwnApp(product.name))
+    return { status: notEnoughReviews, sentence: notEnoughReviews + "." };
   if (grade === "User feedback" && cell.count) {
     const finding = feedbackFinding(product.name, cell.count);
     return {

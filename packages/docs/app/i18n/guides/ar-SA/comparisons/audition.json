@@ -242,7 +242,7 @@
     },
     "alt:audition:app:soundcraft.slides[4].clip.alt": {
       "h": "bca578b26882",
-      "t": "تكبير العرض لإظهار تسجيل نغمة مبتكر كامل مدته ست ثوانٍ في SoundCraft."
+      "t": "تكبير لعرض تسجيل كامل لنغمات مبتكرة مدته ست ثوانٍ في SoundCraft."
     },
     "alt:audition:app:soundcraft.rev.intro": {
       "h": "c686b025292e",
@@ -361,8 +361,8 @@
       "t": "أُعيد فتح 20 من أصل 20 في Audition"
     },
     "alt:audition:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "لم نجرّب"
+      "h": "1229dbd0e5c8",
+      "t": "لا يُذكر استيراد للجلسات"
     },
     "alt:audition:compat.table.row[0].c[2]": {
       "h": "00cb26d6d465",
@@ -373,8 +373,8 @@
       "t": "أُعيد فتح 20 من أصل 20 في Audition"
     },
     "alt:audition:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "لم نجرّب"
+      "h": "1229dbd0e5c8",
+      "t": "لا يُذكر استيراد للجلسات"
     },
     "alt:audition:compat.table.row[1].c[2]": {
       "h": "a67a58621dab",

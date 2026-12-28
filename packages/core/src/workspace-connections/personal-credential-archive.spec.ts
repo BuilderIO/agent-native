@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
 import { getScopedDbExec, type DbExec } from "../db/client.js";
+import { useMigratedPglite } from "../db/migrated-pglite.harness.js";
 import { __resetSecretsRegistry } from "../secrets/register.js";
 import {
   getRequestContext,
@@ -45,7 +46,7 @@ vi.mock("../db/client.js", async (importOriginal) => {
 type TestPglite = Awaited<ReturnType<typeof createTestPglite>>;
 type Row = Record<string, unknown>;
 type Context = Parameters<typeof runWithRequestContext>[0];
-type Statement = { sql: string; args: unknown[] };
+type Statement = { sql: string; args: readonly unknown[] };
 type Hook = () => void | Promise<void>;
 
 const LOCK_SQL = "SELECT pg_advisory_xact_lock(hashtextextended(?, 0::bigint))";
@@ -58,8 +59,6 @@ const ORG_ID = "org-personal-archive";
 const MISSING_ID = `pconn1:${"1".repeat(64)}`;
 const STATIC_MESSAGE =
   "Personal credential archive outcome could not be confirmed.";
-const ORG_MEMBERS_DDL =
-  "CREATE TABLE IF NOT EXISTS org_members (org_id TEXT, email TEXT, role TEXT, joined_at BIGINT, federation_removal_pending_at TIMESTAMPTZ)";
 
 let pglite: TestPglite;
 let statements: Statement[] = [];
@@ -93,8 +92,7 @@ function instrument(exec: DbExec): DbExec {
   return {
     execute: async (input) => {
       const sql = typeof input === "string" ? input : input.sql;
-      const args: unknown[] =
-        typeof input === "string" ? [] : (input.args ?? []);
+      const args = typeof input === "string" ? [] : (input.args ?? []);
       if (recording) {
         // raw-sql-ok: records the forwarded statement for assertions
         statements.push({ sql, args });
@@ -114,18 +112,8 @@ function instrument(exec: DbExec): DbExec {
 }
 
 function buildExec(): DbExec {
-  const raw: DbExec = {
-    execute: async (input) => {
-      if (typeof input === "string") {
-        await pglite.exec(input);
-        return { rows: [], rowsAffected: 0 };
-      }
-      const result = await pglite.query(input.sql, input.args ?? []);
-      return { rows: result.rows, rowsAffected: result.affectedRows ?? 0 };
-    },
-  };
   return {
-    ...instrument(raw),
+    ...instrument(pglite),
     transaction: async <T>(fn: (tx: DbExec) => Promise<T>): Promise<T> => {
       const result = await pglite.transaction((tx) => fn(instrument(tx)));
       const hook = afterCommit;
@@ -247,6 +235,8 @@ async function expectArchiveError(
   expect(typed.message).toBe(STATIC_MESSAGE);
 }
 
+const migratedSchema = useMigratedPglite();
+
 beforeEach(async () => {
   process.env.SECRETS_ENCRYPTION_KEY = "personal-archive-test-key";
   __resetSecretsRegistry();
@@ -257,10 +247,9 @@ beforeEach(async () => {
   afterCommit = null;
   memberReads = 0;
   memberHooks = new Map();
-  pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+  pglite = await createTestPglite({ loadDataDir: migratedSchema() });
   currentExec = buildExec();
   await ensureWorkspaceConnectionsTable();
-  await pglite.exec(ORG_MEMBERS_DDL);
 }, 30_000);
 
 afterEach(async () => {

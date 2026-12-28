@@ -353,8 +353,8 @@
       "t": "VectorCraft 讀取和寫入什麼"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**這三款應用程式都無法可靠地來回轉換原生 .ai 檔案**，而且 SVG 匯出仍可能改變特效或字型。"
+      "h": "c566aa33d08d",
+      "t": "**如果客戶需要可編輯的 .ai 檔案，請保留 Illustrator。** 即使是 SVG 副本，也可能改變效果或字體。"
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": "會存 .ai，但不可靠"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "20 幅圖稿中，11 幅通過"
+      "h": "3cff4691b7b9",
+      "t": "11 項通過，8 項失敗，1 項不明確"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "部分**筆刷和特效會變成平面形狀**。匯出的 SVG 可能會出現文字後方的粉紅色方塊，以及橫跨純色地圖區域的細線（20 張圖中有 8 張失敗，1 張不明確）。"
+      "h": "ed9b08e09f5d",
+      "t": "有些**筆刷和效果會變成純色形狀**。匯出的 SVG 可能會在文字後面出現粉紅色方框，並在地圖的純色區域橫跨細線。"
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "描繪照片後，可以只編輯一種顏色嗎？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**展開描摹後，每個色塊都可以個別編輯**，不過顏色可能偏移，細節也可能顯得斑駁。在我們的 2,000 像素照片上，橘色變成了棕色，這張照片超過應用程式建議的 1,500 像素。"
+      "h": "d2785154a93a",
+      "t": "**展開描摹後，每個獨立色塊都變得可編輯**，不過顏色可能偏移，細節也可能看起來斑駁。VectorCraft 把蝴蝶翅膀上的橙色色塊變成了棕色。我們的照片寬 2,000 像素，高於應用程式建議的 1,500 像素。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -473,8 +473,8 @@
       "t": "若交付的是 PDF 或 SVG，**請選 VectorCraft 做標誌、圖示、海報和地圖**。它能開啟許多舊版 .ai 檔案，但當客戶需要可編輯的 .ai 檔案回傳，或需日常使用手寫板時，仍需要 Illustrator。\n\n需要可編輯的 SVG 和多頁圖稿時，請選 Inkscape。若只是偶爾修補圖示中的顏色、曲線或文字，請用 SVG-Edit。\n\nSVG-Edit 的維護者已宣布正在尋找接手者，因此長期維護狀況不明。"
     },
     "cmp:illustrator:method": {
-      "h": "db7686b2cde9",
-      "t": "Illustrator 是自家格式的基準，所以我們沒有另外測試它。它在總分中計為滿分。\n\n我們在 Illustrator 中開啟每一張已發表的圖稿，並匯出成 SVG 供其他應用程式使用。20 張中有 14 張原本就是 SVG。20 張匯出的圖稿中，有 7 張在我們於 Illustrator 重新開啟時就已經看起來不一樣了。我們不計那些 Illustrator 自家版本的 SVG 也會顯示的差異。這個規則決定了每個應用程式中的兩張圖稿。沒有這個規則，SVG-Edit 會保住它的 C，VectorCraft 的通過數會是 20 張中有 9 張，而不是 11 張。兩個不同的 AI 模型比較了這些圖片，意見不一致的地方由另一位檢視者決定，使用與前兩者之一相同的模型。在 SVG-Edit 中，20 張圖稿有 15 張看起來正確，其中 14 張保住了我們的編輯，13 張放回 Illustrator 後也看起來正確。在 VectorCraft 中，12 張看起來正確，12 張全都保住了我們的編輯，11 張放回 Illustrator 後也看起來正確。我們無法判斷第十二張，它在 VectorCraft 中看起來正確，但在 Illustrator 副本上我們的檢視者意見分歧，所以 VectorCraft 有 19 項明確結果。兩個應用程式在不同 Mac 上的桌面瀏覽器中執行，所以安裝的字型不同；Illustrator 在一台 Mac 上重新開啟儲存的副本。一張圖稿通過的條件是：它在該程式中看起來正確，在 Illustrator 中重新開啟時沒有修復提示且我們的編輯還在，並且在那裡仍然看起來正確。有一張圖稿被排除，因為它同時也是這組圖稿中另一張的一部分，所以剩下 20 張。\n\n12 個檔案的開啟次數來自 Linux 上的 Inkscape 1.2.2。我們另外在 Linux 上以預設 PDF 匯入設定（包括「Draw missing fonts」）在 Inkscape 1.4.3 中開啟了兩張國家公園管理局的地圖。我們沒有嘗試儲存並重新開啟這些地圖。\n\n我們關於 VectorCraft 的 .ai 支援的說法來自其開發者的文件。"
+      "h": "6f99fb878c24",
+      "t": "Illustrator 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\n我們在 Illustrator 中開啟每一張已發表的圖稿，並匯出成 SVG 供其他應用程式使用。20 張中有 14 張原本就是 SVG。20 張匯出的圖稿中，有 7 張在我們於 Illustrator 重新開啟時就已經看起來不一樣了。我們不計那些 Illustrator 自家版本的 SVG 也會顯示的差異。這個規則決定了每個應用程式中的兩張圖稿。沒有這個規則，SVG-Edit 會保住它的 C，VectorCraft 的通過數會是 20 張中有 9 張，而不是 11 張。兩個不同的 AI 模型比較了這些圖片，意見不一致的地方由另一位檢視者決定，使用與前兩者之一相同的模型。在 SVG-Edit 中，20 張圖稿有 15 張看起來正確，其中 14 張保住了我們的編輯，13 張放回 Illustrator 後也看起來正確。在 VectorCraft 中，12 張看起來正確，12 張全都保住了我們的編輯，11 張放回 Illustrator 後也看起來正確。我們無法判斷第十二張，它在 VectorCraft 中看起來正確，但在 Illustrator 副本上我們的檢視者意見分歧，所以 VectorCraft 有 19 項明確結果。兩個應用程式在不同 Mac 上的桌面瀏覽器中執行，所以安裝的字型不同；Illustrator 在一台 Mac 上重新開啟儲存的副本。一張圖稿通過的條件是：它在該程式中看起來正確，在 Illustrator 中重新開啟時沒有修復提示且我們的編輯還在，並且在那裡仍然看起來正確。有一張圖稿被排除，因為它同時也是這組圖稿中另一張的一部分，所以剩下 20 張。\n\n12 個檔案的開啟次數來自 Linux 上的 Inkscape 1.2.2。我們另外在 Linux 上以預設 PDF 匯入設定（包括「Draw missing fonts」）在 Inkscape 1.4.3 中開啟了兩張國家公園管理局的地圖。我們沒有嘗試儲存並重新開啟這些地圖。\n\n我們關於 VectorCraft 的 .ai 支援的說法來自其開發者的文件。"
     },
     "cmp:illustrator:row:open-ai-files.note": {
       "h": "82231da3c82e",
@@ -665,20 +665,20 @@
       "t": "VectorCraft 目前的狀態"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "可以在 iPad 上使用嗎？"
+      "h": "b5221e464761",
+      "t": "我可以在 iPad 上使用 VectorCraft 嗎？"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "Illustrator 有 iPad 版應用程式，VectorCraft 則沒有。它可在 Mac、Windows、Linux 和桌面瀏覽器上執行。"
+      "h": "8903a50f62b8",
+      "t": "不行。Illustrator 有 iPad 應用程式。VectorCraft 可在 Mac、Windows、Linux 和桌面瀏覽器中運行。"
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "VectorCraft 可在哪裡執行"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "那 Inkscape 呢？"
+      "h": "b446647e4297",
+      "t": "Inkscape 能儲存 Illustrator 檔案嗎？"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",
@@ -687,6 +687,10 @@
     "cmp:illustrator:qa[4][2]": {
       "h": "8c27d11d5fba",
       "t": "Inkscape"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator，畫面顯示山湖海報上選取了一艘帆船，圖層面板已開啟"
     }
   }
 }

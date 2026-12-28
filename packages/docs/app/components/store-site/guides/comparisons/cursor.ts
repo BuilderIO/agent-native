@@ -1,10 +1,21 @@
 import { cursorTrial } from "../cursor-performance";
+import { cursorStandaloneTrial } from "../cursor-standalone";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const cursor: GuideData = {
   slug: "cursor",
-  trial: cursorTrial,
+  trial: {
+    ...cursorTrial,
+    separateGradeSources: {
+      shared: "Cursor",
+      other: "Zed",
+      extra: "code-server",
+      sentence:
+        "The table compares Cursor with VS Code and Zed. The separate code-server result covers the standalone editor. VS Code (OSS) in the table runs inside Agent-Native.",
+    },
+  },
+  additionalTrials: [cursorStandaloneTrial],
   grid: {
     apps: ["Cursor", "VS Code (OSS)", "Zed"],
     rows: [

@@ -353,8 +353,8 @@
       "t": "Was VectorCraft liest und schreibt"
     },
     "alt:illustrator:compat.table.takeaway": {
-      "h": "50635148d62e",
-      "t": "**Keine dieser drei Apps kann natives .ai zuverlässig hin und her übertragen**, und SVG-Exporte können trotzdem Effekte oder Schriftarten verändern."
+      "h": "c566aa33d08d",
+      "t": "**Behalten Sie Illustrator, wenn ein Kunde eine bearbeitbare .ai-Datei zurück braucht.** Selbst eine SVG-Kopie kann Effekte oder Schriften verändern."
     },
     "alt:illustrator:compat.table.caption": {
       "h": "7d9230c827c4",
@@ -385,12 +385,12 @@
       "t": "Speichert .ai, aber nicht zuverlässig"
     },
     "alt:illustrator:compat.table.row[0].c[2]": {
-      "h": "92c043558798",
-      "t": "11 von 20 Zeichnungen bestanden"
+      "h": "3cff4691b7b9",
+      "t": "11 bestanden, 8 fehlgeschlagen, 1 unklar"
     },
     "alt:illustrator:compat.table.row[0].c[3]": {
-      "h": "47ac37bac151",
-      "t": "Einige **Pinsel und Effekte werden zu einfachen Formen**. Exportierte SVGs können rosa Kästen hinter Text und feine Linien über vollflächigen Kartengebieten bekommen (8 von 20 Zeichnungen scheiterten, 1 war unklar)."
+      "h": "ed9b08e09f5d",
+      "t": "Manche **Pinselstriche und Effekte werden zu einfachen Formen**. Exportierte SVGs können rosa Kästen hinter Text und feine Linien über einfarbige Bereiche einer Karte aufnehmen."
     },
     "alt:illustrator:compat.table.row[1].c[0]": {
       "h": "3340a18108ef",
@@ -457,8 +457,8 @@
       "t": "Lässt sich nach dem Nachzeichnen eines Fotos eine einzelne Farbe bearbeiten?"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "04e8c01eabc7",
-      "t": "**Das Erweitern der Nachzeichnung macht einzelne Flecken bearbeitbar**, obwohl Farben kippen und feine Details fleckig wirken können. Bei uns wurde Orange zu Braun auf einem Foto mit 2,000 Pixeln, über den von der App empfohlenen 1,500."
+      "h": "d2785154a93a",
+      "t": "**Das Erweitern der Nachzeichnung macht einzelne Flecken bearbeitbar**, obwohl Farben kippen und feine Details fleckig wirken können. VectorCraft verwandelte orange Flecken auf dem Flügel des Schmetterlings in braun. Unser Foto war 2,000 Pixel breit, über den empfohlenen 1,500 der App."
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -473,8 +473,8 @@
       "t": "**Wählen Sie VectorCraft für Logos, Icons, Poster und Karten**, wenn Sie PDFs oder SVGs liefern. Es kann viele ältere .ai-Dateien öffnen, aber Illustrator bleibt nötig, wenn Kunden bearbeitbare .ai-Dateien zurückbrauchen oder für die tägliche Arbeit auf dem Tablet.\n\nWählen Sie Inkscape für bearbeitbare SVGs und mehrseitige Zeichnungen. Nutzen Sie SVG-Edit für die gelegentliche Korrektur einer Farbe, Kurve oder eines Wortes in einem Icon.\n\nDer Betreuer von SVG-Edit hat angekündigt, einen Nachfolger zu suchen, die langfristige Pflege ist also ungewiss."
     },
     "cmp:illustrator:method": {
-      "h": "db7686b2cde9",
-      "t": "Illustrator ist die Referenz für sein eigenes Format, daher haben wir es nicht gesondert getestet. Es zählt als volle Punktzahl in der Gesamtbewertung.\n\nWir haben jede veröffentlichte Zeichnung in Illustrator geöffnet und als SVG für die anderen Apps exportiert. Vierzehn der 20 waren bereits SVGs. Sieben der 20 exportierten Zeichnungen sahen beim erneuten Öffnen in Illustrator bereits anders aus. Wir haben Unterschiede nicht gezählt, die auch Illustrators eigene SVG-Version zeigt. Das entschied über zwei Zeichnungen in jeder App. Ohne diese Regel würde SVG-Edit sein C behalten und VectorCraft hätte 9 von 20 bestandenen statt 11. Zwei verschiedene KI-Modelle verglichen die Bilder. Wo sie sich uneinig waren, entschied ein weiterer Leser, mit demselben Modell wie einer der ersten beiden. In SVG-Edit sahen 15 der 20 Zeichnungen richtig aus, 14 davon behielten unsere Bearbeitung, und 13 sahen auch zurück in Illustrator richtig aus. In VectorCraft sahen 12 richtig aus, alle 12 behielten unsere Bearbeitung, und 11 sahen auch zurück in Illustrator richtig aus. Bei der zwölften konnten wir es nicht sagen, die in VectorCraft richtig aussah, bei der Kopie zurück in Illustrator aber unsere Leser spaltete, sodass VectorCraft 19 klare Ergebnisse hat. Die beiden Apps liefen in Desktop-Browsern auf getrennten Macs, sodass ihre installierten Schriften unterschiedlich waren; Illustrator öffnete die gespeicherten Kopien auf einem Mac. Eine Zeichnung bestand nur, wenn sie in der App richtig aussah, sich in Illustrator ohne Reparaturaufforderung mit unserer Bearbeitung erneut öffnen ließ und dort weiterhin richtig aussah. Eine Zeichnung wurde ausgelassen, weil sie auch Teil einer anderen Zeichnung im Set ist, sodass 20 übrig bleiben.\n\nDie Zahl von 12 geöffneten Dateien stammt aus Inkscape 1.2.2 unter Linux. Wir haben zwei Karten des National Park Service gesondert in Inkscape 1.4.3 unter Linux mit den standardmäßigen PDF-Importeinstellungen geöffnet, einschließlich „Fehlende Schriften zeichnen“. Wir haben nicht versucht, die Karten zu speichern und erneut zu öffnen.\n\nWas wir über die .ai-Unterstützung von VectorCraft sagen, stammt aus der Dokumentation der Hersteller."
+      "h": "6f99fb878c24",
+      "t": "Illustrator ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nWir haben jede veröffentlichte Zeichnung in Illustrator geöffnet und als SVG für die anderen Apps exportiert. Vierzehn der 20 waren bereits SVGs. Sieben der 20 exportierten Zeichnungen sahen beim erneuten Öffnen in Illustrator bereits anders aus. Wir haben Unterschiede nicht gezählt, die auch Illustrators eigene SVG-Version zeigt. Das entschied über zwei Zeichnungen in jeder App. Ohne diese Regel würde SVG-Edit sein C behalten und VectorCraft hätte 9 von 20 bestandenen statt 11. Zwei verschiedene KI-Modelle verglichen die Bilder. Wo sie sich uneinig waren, entschied ein weiterer Leser, mit demselben Modell wie einer der ersten beiden. In SVG-Edit sahen 15 der 20 Zeichnungen richtig aus, 14 davon behielten unsere Bearbeitung, und 13 sahen auch zurück in Illustrator richtig aus. In VectorCraft sahen 12 richtig aus, alle 12 behielten unsere Bearbeitung, und 11 sahen auch zurück in Illustrator richtig aus. Bei der zwölften konnten wir es nicht sagen, die in VectorCraft richtig aussah, bei der Kopie zurück in Illustrator aber unsere Leser spaltete, sodass VectorCraft 19 klare Ergebnisse hat. Die beiden Apps liefen in Desktop-Browsern auf getrennten Macs, sodass ihre installierten Schriften unterschiedlich waren; Illustrator öffnete die gespeicherten Kopien auf einem Mac. Eine Zeichnung bestand nur, wenn sie in der App richtig aussah, sich in Illustrator ohne Reparaturaufforderung mit unserer Bearbeitung erneut öffnen ließ und dort weiterhin richtig aussah. Eine Zeichnung wurde ausgelassen, weil sie auch Teil einer anderen Zeichnung im Set ist, sodass 20 übrig bleiben.\n\nDie Zahl von 12 geöffneten Dateien stammt aus Inkscape 1.2.2 unter Linux. Wir haben zwei Karten des National Park Service gesondert in Inkscape 1.4.3 unter Linux mit den standardmäßigen PDF-Importeinstellungen geöffnet, einschließlich „Fehlende Schriften zeichnen“. Wir haben nicht versucht, die Karten zu speichern und erneut zu öffnen.\n\nWas wir über die .ai-Unterstützung von VectorCraft sagen, stammt aus der Dokumentation der Hersteller."
     },
     "cmp:illustrator:row:open-ai-files.note": {
       "h": "82231da3c82e",
@@ -665,20 +665,20 @@
       "t": "Der aktuelle Stand von VectorCraft"
     },
     "cmp:illustrator:qa[3][0]": {
-      "h": "f44a9222be7f",
-      "t": "Funktioniert es auf einem iPad?"
+      "h": "b5221e464761",
+      "t": "Kann ich VectorCraft auf einem iPad verwenden?"
     },
     "cmp:illustrator:qa[3][1]": {
-      "h": "1740c78c5f2d",
-      "t": "Illustrator hat eine iPad-App. VectorCraft nicht. Es läuft auf Mac, Windows, Linux und in einem Desktop-Browser."
+      "h": "8903a50f62b8",
+      "t": "Nein. Illustrator hat eine iPad-App. VectorCraft läuft auf Mac, Windows, Linux und in einem Desktop-Browser."
     },
     "cmp:illustrator:qa[3][2]": {
       "h": "e224b6a29cdd",
       "t": "Wo VectorCraft läuft"
     },
     "cmp:illustrator:qa[4][0]": {
-      "h": "e966010f9b45",
-      "t": "Und was ist mit Inkscape?"
+      "h": "b446647e4297",
+      "t": "Kann Inkscape eine Illustrator-Datei speichern?"
     },
     "cmp:illustrator:qa[4][1]": {
       "h": "f6a69d6c0467",
@@ -687,6 +687,10 @@
     "cmp:illustrator:qa[4][2]": {
       "h": "8c27d11d5fba",
       "t": "Inkscape"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator mit ausgewähltem Segelboot auf einem Plakat zu einem Bergsee und geöffnetem Ebenenpanel"
     }
   }
 }

@@ -85,8 +85,8 @@
       "t": "Um filme sobre o Ártico norueguês aberto no EffectCraft, com as configurações de um efeito de brilho à esquerda, o título sobre um rio nevado e as camadas na parte inferior"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "O After Effects é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "9312a55f2b27",
+      "t": "O After Effects é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",
@@ -137,8 +137,8 @@
       "t": "Conferimos os recursos do EffectCraft na documentação e no código-fonte. Testamos as exportações em H.264 na versão web (0.26.0) em Mac minis M4, uma vez manualmente no macOS 26.6.2 e duas vezes por script no 27.0.1."
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "Exportamos um título transparente em ProRes 4444 com a ferramenta de linha de comando para Mac 0.27.0 e o conferimos sobre outro clipe com o FFmpeg. Renderizar um filme de um minuto em 1080p usando a CPU com essa ferramenta consumiu cerca de 8 GB de memória no pico. Não medimos a renderização com GPU no app para desktop."
+      "h": "0ba78dbd829a",
+      "t": "Exportamos um título ProRes 4444 de três segundos com a ferramenta de linha de comando para Mac 0.27.0. Verificamos um quadro sobre um vídeo no FFmpeg. O fundo aparecia através da barra semitransparente e permaneceu inalterado nas áreas transparentes. Renderizar um filme 1080p de um minuto na CPU com essa ferramenta usou cerca de 8 GB de memória no pico. Não medimos a renderização por GPU no app para desktop."
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -181,8 +181,8 @@
       "t": "13 de 16 corresponderam ao abrir"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "Os 16 abriram. Três apresentaram diferenças nas configurações de composição aninhada, na resolução da prévia ou no tamanho e na duração da composição. Esses arquivos pequenos não tinham filmagens externas."
+      "h": "f491cc06b8bf",
+      "t": "Todos os 16 projetos abriram, mas nenhum usou imagens externas. Três tinham configurações diferentes para composições aninhadas, resolução da prévia ou tamanho e duração da composição."
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "Quanto controle você tem sobre o movimento?"
+      "h": "e509622b9e6b",
+      "t": "Consigo controlar como um título acelera e desacelera?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**Você encontra boa parte do que usaria no After Effects.** Você define o tempo de cada camada com quadros-chave e depois ajusta a velocidade dela em um Editor de Gráficos abaixo da imagem."
+      "h": "8aa2ac5476ff",
+      "t": "Como no After Effects, os quadros-chave definem a duração de cada camada. **O Graph Editor permite moldar a velocidade entre os quadros-chave.**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "A linha mostra a velocidade do movimento em cada instante. O pico indica onde o movimento é mais rápido, e as extremidades planas mostram onde ele começa e para."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**Se você não quiser mexer em um gráfico, o Easy Ease suaviza o início e o fim para você.** Também há "
+      "h": "e6d455fdbae8",
+      "t": "O Easy Ease suaviza o início e o fim sem exigir que você edite a curva. Também há "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,20 +313,8 @@
       "t": "Dá para colocar um título sobre seu próprio vídeo?"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**Sim.** Coloque o título acima do clipe na linha do tempo para que ele apareça sobre o vídeo."
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Um título branco sobre um porto desenhado ao pôr do sol no EffectCraft, com a camada do título acima de harbor.mp4 na linha do tempo"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Para adicionar o título em outro editor de vídeo, salve-o como ProRes 4444**, que mantém o fundo transparente."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "Isso funcionou quando exportamos pela linha de comando. Não testamos na versão instalada com Get."
+      "h": "9b55abe55f38",
+      "t": "**Um título em uma camada acima do seu clipe aparece sobre o vídeo.**"
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Para adicionar o título em outro editor de vídeo, salve-o como ProRes 4444**, que mantém o fundo transparente."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "O vídeo por baixo aparecia através de uma barra translúcida no nosso título. Exportamos pela linha de comando e combinamos os clipes no FFmpeg. Não tentamos isso na edição que você instala com Get."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Um filme sobre a Noruega Ártica aberto no EffectCraft. As palavras Noruega Ártica surgem letra por letra sobre um rio coberto de neve, uma linha menor aparece abaixo com fade e, em seguida, a linha de reprodução volta ao início."
     }
   }
 }

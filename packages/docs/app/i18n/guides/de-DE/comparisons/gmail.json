@@ -461,8 +461,8 @@
       "t": "**Sie brauchen eine Verbindung.** Agent-Native Mail hat keinen eigenen Offline-Modus und keine eigene Handy-App."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "e9a55cb8c91f",
-      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Gmail war in diesem Test nicht dabei. Gemessen unter Linux in einem lokalen Ordner mit 100,000 erfundenen Nachrichten; Outlook wurde nicht gemessen. Gemessen wurde die Desktop-App von MailCraft, nicht die Browser- oder Mac-Edition. Thunderbirds Suche war sein Quick Filter. Thunderbird würde bis zu den ersten Ergebnissen weiterhin ein D erhalten."
+      "h": "b95d8f6c88cf",
+      "t": "Thunderbird erhielt seine Geschwindigkeitsnote in unserem Test mit MailCraft. Gmail war in diesem Test nicht dabei. Der Linux-Vergleich verwendete einen lokalen Ordner mit 100,000 erfundenen Nachrichten. Gemessen wurde die Desktop-App von MailCraft, nicht die Browser- oder Mac-Edition. Die Suche in Thunderbird war der Schnellfilter. Thunderbird würde auch dann noch ein D erhalten, wenn bis zu den ersten Ergebnissen gezählt wird."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
@@ -477,8 +477,8 @@
       "t": "Ein nicht gesendeter Gmail-Entwurf mit einer Agenda für einen Design-Workshop"
     },
     "orig:gmail:perf.summary": {
-      "h": "bbb771f17ecd",
-      "t": "Nachdem wir Agent-Native Mail behoben und am 27. Dezember erneut getestet hatten, erschienen die ersten zehn Posteingangszeilen in 1,52 Sekunden, gegenüber 17,92 Sekunden zuvor. Gmail brauchte 1,04 Sekunden. Mail öffnete die Unterhaltung mit 44 Nachrichten in 2,00 Sekunden und Gmail in 2,15 Sekunden."
+      "h": "5de15cc49eb1",
+      "t": "Gmail zeigte den Posteingang immer noch zuerst, um etwa eine halbe Sekunde. Der Abstand war früher viel größer. Unsere Korrektur vom 27. Dezember senkte die Wartezeit für die ersten zehn Zeilen in Agent-Native Mail von fast 18 Sekunden auf etwa anderthalb Sekunden. Beide Apps öffneten eine Konversation mit 44 Nachrichten in etwa zwei Sekunden."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
@@ -489,8 +489,8 @@
       "t": "Die Zeiten umfassen Netzwerk und Server. Der Browser könnte zwischengespeicherte Daten wiederverwendet haben. Die Gmail-Suche reichte von 2,33 bis 5,97 Sekunden und der Posteingang von Mail von 1,46 bis 2,30 Sekunden. Zweimal zeigte eine Verknüpfung in Mail die Nachricht nicht innerhalb von 24 Sekunden an. Für alle fünf gemessenen Durchgänge haben wir den Link verwendet, den Mail erstellt, als wir die Unterhaltung geöffnet haben. Mail erzielte 90,84 (A). Wenn jeweils ein Durchgang weggelassen wurde, ergaben sich 86,99 bis 90,77, in vier von fünf Fällen ein B."
     },
     "cmp:gmail:trial.summary": {
-      "h": "bbb771f17ecd",
-      "t": "Nachdem wir Agent-Native Mail behoben und am 27. Dezember erneut getestet hatten, erschienen die ersten zehn Posteingangszeilen in 1,52 Sekunden, gegenüber 17,92 Sekunden zuvor. Gmail brauchte 1,04 Sekunden. Mail öffnete die Unterhaltung mit 44 Nachrichten in 2,00 Sekunden und Gmail in 2,15 Sekunden."
+      "h": "5de15cc49eb1",
+      "t": "Gmail zeigte den Posteingang immer noch zuerst, um etwa eine halbe Sekunde. Der Abstand war früher viel größer. Unsere Korrektur vom 27. Dezember senkte die Wartezeit für die ersten zehn Zeilen in Agent-Native Mail von fast 18 Sekunden auf etwa anderthalb Sekunden. Beide Apps öffneten eine Konversation mit 44 Nachrichten in etwa zwei Sekunden."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -501,8 +501,8 @@
       "t": "Gmail öffnete den Posteingang zuerst. Seine Suchzeiten variierten um 80,3 %."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "4d7b4fa60d88",
-      "t": "Nach der Behebung öffnete Mail den Posteingang in 1,52 Sekunden. Seine Zeiten für diese Aufgabe variierten um 55,5 %. Wenn jeweils ein Durchgang weggelassen wurde, ergaben sich Noten von B bis A."
+      "h": "8ef1f694d3d4",
+      "t": "Der Posteingang von Mail öffnete sich nach der Korrektur viel schneller, aber die Wartezeit schwankte immer noch um 55.5%. Das Weglassen einer Runde nach der anderen brachte Mail auf beide Seiten der Grenze zwischen A und B."
     },
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",

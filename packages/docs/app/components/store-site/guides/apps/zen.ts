@@ -1,5 +1,5 @@
 import { browserPerformance } from "../browser-performance";
-import { clipSlide, zenScroll } from "../clips";
+import { clipSlide, zenScroll, zenSplitView } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -10,7 +10,7 @@ export const zen: AppGuide = {
   path: "/apps/reviews/zen/",
   title: "Zen review 2027: Is it the new Arc?",
   description:
-    "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs and protected video won’t play in the Mac and Windows release we reviewed.",
+    "Zen groups tabs in spaces like Arc. Zen says its importer skips unpinned tabs.",
   intro:
     "Zen is a free browser built on Firefox that organizes tabs into spaces by project. **Can your Arc setup, tabs, pins and sign-ins, come with you?**",
   performance: browserPerformance.summary,
@@ -55,12 +55,12 @@ export const zen: AppGuide = {
       "Zen describes sending a site to a chosen space, much like Arc’s Air Traffic Control.",
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
-      "Protected video didn’t play in the release we reviewed. Zen says a later release fixes it; we haven’t tested that. Whether Arc played protected video isn’t stated on the pages we could read, and Arc is no longer available to try.",
+      "A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b.",
     "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
   },
   comparison: "Features",
   tradeoff:
-    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.** Protected video wouldn’t play in the release we reviewed, though Zen says a later release fixes it. We haven’t tested the fix.",
+    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.** Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
   compatibility: {
     heading: "Bringing your things from Arc or Chrome",
     table: {
@@ -72,7 +72,12 @@ export const zen: AppGuide = {
         {
           app: "Arc spaces, folders and pinned tabs",
           cells: [
-            { status: "unknown", text: "Documented, not tried here" },
+            {
+              status: "verified",
+              text: "Zen’s code imports them",
+              source:
+                "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/migration/ZenMigrationUtils.sys.mjs",
+            },
             "Zen’s code and release notes describe this import. **Choose “All profiles” if you used more than one.**\n\nWe couldn’t try the import ourselves.",
           ],
         },
@@ -84,10 +89,14 @@ export const zen: AppGuide = {
           ],
         },
         {
-          app: "Chrome bookmarks and history",
+          app: "Chrome bookmarks, history and passwords",
           cells: [
-            { status: "unknown", text: "Documented, not tried here" },
-            "Zen says it imports bookmarks and history from Chrome. Chrome extensions don’t carry over, so look for Firefox versions.",
+            {
+              status: "verified",
+              text: "Came across in our test",
+              source: "https://zen-browser.app/release-notes/",
+            },
+            "Our test bookmarks, history and saved password came across. Chrome extensions don’t run in Zen, but one more click added Dark Reader, which we had in Chrome.",
           ],
         },
       ],
@@ -99,7 +108,7 @@ export const zen: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zen if you want your Arc sidebar back.**\n\nProtected video wouldn’t play on Mac or Windows in the release we reviewed; Zen says a later release fixes it, though we haven’t tested the fix. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
+    "**Try Zen if you want your Arc sidebar back.**\n\nTwo public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
   feedback:
     "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
   credits: [
@@ -122,14 +131,14 @@ export const zen: AppGuide = {
     ],
     ["Last updated December 2026. This review covers Zen 1.27.1b for Mac."],
     [
-      "We used Zen’s documentation and release notes for sign-ins and streaming. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
+      "We used Zen’s documentation for sign-ins and streaming in 1.27.1b. On December 27, we played public Widevine videos from Shaka Player and Bitmovin in Zen 1.28b on a Mac. We didn’t sign in to a streaming service. We read its code to check what it imports from Arc and how it offers uBlock Origin during setup.",
     ],
   ],
   stories: [
     {
       kind: "story",
       id: "can-it-keep-work-and-home-apart",
-      heading: "Can it keep work and home apart?",
+      heading: "Can I stay signed in to two accounts on the same site?",
       blocks: [
         {
           text: [
@@ -184,6 +193,7 @@ export const zen: AppGuide = {
           ],
         },
       ],
+      clip: zenSplitView,
       credit: [
         ...creditParts([works.blueMarble, works.earthrise]),
         " · Source: ",
@@ -201,12 +211,12 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Netflix wouldn’t play on Mac or Windows in the release we reviewed.** Zen says a later release fixes protected video, and we haven’t tested that fix.",
+            "**A protected test video played in Zen 1.28b on a Mac.** We didn’t try Netflix itself.",
           ],
         },
         {
           text: [
-            "The fix hasn’t been tested, so protected video may still fail.",
+            "Two public videos using Widevine, the copy protection Netflix uses, played in 1.28b on a Mac. We could skip ahead five minutes in one, and the other played at 1080p. Zen said protected video didn’t work in 1.27.1b.",
           ],
         },
       ],
@@ -218,7 +228,7 @@ export const zen: AppGuide = {
       blocks: [
         {
           text: [
-            "**Work links can open with your work tabs.** Zen describes sending a chosen web address to a chosen space, much like Air Traffic Control in Arc.",
+            "**Zen can send matching links to a chosen space.** For example, a link to your company’s site could open alongside your work tabs, much like Air Traffic Control in Arc.",
           ],
         },
         {
@@ -235,7 +245,7 @@ export const zen: AppGuide = {
         },
         {
           text: [
-            "You choose part of a web address and the space where matching links should open. The example shows Zen 1.28b.",
+            "You choose part of a web address and the space where matching links should open.",
           ],
         },
         {
@@ -272,9 +282,9 @@ export const zen: AppGuide = {
             {
               label: "Zen",
               detail: "Glance",
-              src: "/store-preview/guides/arc/zen-glance.webp",
+              src: "/store-preview/guides/arc/zen-glance.webp?v=558a96016d",
               alt: "A Zen glance panel over a trail guide article, showing a hand-drawn Cedar Ridge loop map while the article stays visible behind it",
-              width: 1440,
+              width: 1185,
               height: 900,
             },
           ],
@@ -291,7 +301,7 @@ export const zen: AppGuide = {
     ],
     [
       "Coming from Chrome instead?",
-      "**Zen says it imports Chrome bookmarks and history.** If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
+      "**Zen brought our test bookmarks, history and password from Chrome.** If you rely on Google to sync open tabs, check how you’ll share them with your phone before switching.",
       "Best Google Chrome alternatives",
       "/apps/alternatives/google-chrome/",
     ],
@@ -303,7 +313,7 @@ export const zen: AppGuide = {
     ],
     [
       "Can I use my Chrome extensions?",
-      "**No, Zen uses Firefox add-ons.** Chrome extensions don’t carry over, including password managers.",
+      "**Not as they are, because Zen uses Firefox add-ons.** Its Chrome import can offer one again: Dark Reader installed after one click. Check that your password manager has a Firefox add-on.",
       "Zen’s FAQ",
       "https://docs.zen-browser.app/faq",
     ],
@@ -375,7 +385,7 @@ export const zen: AppGuide = {
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
     ],
     bad: [
-      "**Protected video wouldn’t play in the release we reviewed.** Netflix, Disney+, Prime Video and Spotify’s web player failed on Mac and Windows. Zen says a later release fixes protected video, though we haven’t tested the fix.",
+      "**We haven’t tried Netflix itself.** A protected test video played in Zen 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
       "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",

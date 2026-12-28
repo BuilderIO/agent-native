@@ -461,8 +461,8 @@
       "t": "**手早いフローチャートやラフなワイヤーフレームを作るなら、Excalidraw に切り替えましょう。** 同僚が全員 Mac を使っていない場合にも向いています。\n\n**システム、経路、家系図など、つながりの図が中心で、文字入力に抵抗がないなら、Graphviz Online に切り替えましょう。**\n\n**縮尺どおりに描いたり、複数のレイヤーにわたって正確に配置したりする必要があるなら、OmniGraffle を使い続けましょう。** その用途にこれほど合うものは、このページでは見つかりませんでした。"
     },
     "cmp:omnigraffle:method": {
-      "h": "781421ab9662",
-      "t": "OmniGraffle は自社形式の基準となるアプリのため、個別のテストは行いませんでした。「総合」では満点として扱っています。\n\nExcalidraw では Mermaid のテキストを3つのボックスと2本の矢印に変換しました。また、他の人が OmniGraffle で作成し、公開していたファイル2つと SVG 1つも試しました。Excalidraw ではファイル2つとも開けず、SVG は1枚の画像として読み込まれました。Graphviz Online のウェブエディター（ecaf161a）を、Mac の Chrome 159 上でローカル実行しました。入力したテキストが DOT パーサーに送られるコードを確認し、Share が図のテキストを外部のリンク短縮サービス2つに送ることもコードで確認しました。公開されている .graffle ファイル2つのテキスト全体を入力すると、どちらも1行目で構文エラーになりました。DOT 図は、どちらを試す前も後も正常に動作しました。Excalidraw の未テスト機能（図形ライブラリなど）は、ドキュメントとソースコードに基づいています。OmniGraffle に関するその他の情報は、公式ページと利用者の声に基づいています。アカウントなしで DOT ファイルを1つ開こうとしましたが、開けませんでした。OmniGraffle の画像は Omni Group 提供で、開発元自身の図を掲載しています。OmniGraffle は Omni Group の商標です。経路図は Postgres Professional の Airlines デモデータベースから取得しました。引用には元の投稿へのリンクを付けています。"
+      "h": "a898deed3a7b",
+      "t": "OmniGraffleは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。\n\nExcalidraw では Mermaid のテキストを3つのボックスと2本の矢印に変換しました。また、他の人が OmniGraffle で作成し、公開していたファイル2つと SVG 1つも試しました。Excalidraw ではファイル2つとも開けず、SVG は1枚の画像として読み込まれました。Graphviz Online のウェブエディター（ecaf161a）を、Mac の Chrome 159 上でローカル実行しました。入力したテキストが DOT パーサーに送られるコードを確認し、Share が図のテキストを外部のリンク短縮サービス2つに送ることもコードで確認しました。公開されている .graffle ファイル2つのテキスト全体を入力すると、どちらも1行目で構文エラーになりました。DOT 図は、どちらを試す前も後も正常に動作しました。Excalidraw の未テスト機能（図形ライブラリなど）は、ドキュメントとソースコードに基づいています。OmniGraffle に関するその他の情報は、公式ページと利用者の声に基づいています。アカウントなしで DOT ファイルを1つ開こうとしましたが、開けませんでした。OmniGraffle の画像は Omni Group 提供で、開発元自身の図を掲載しています。OmniGraffle は Omni Group の商標です。経路図は Postgres Professional の Airlines デモデータベースから取得しました。引用には元の投稿へのリンクを付けています。"
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -709,8 +709,8 @@
       "t": "OmniGraffle に近い使い方ができる無料アプリはありますか？"
     },
     "cmp:omnigraffle:qa[5][1]": {
-      "h": "70e848724521",
-      "t": "**見た目や使い方が近いのは draw.io で、無料です。** 標準的な図形に対応し、どのコンピューターでも使えます。まだレビューは行っていません。"
+      "h": "243c88ff8073",
+      "t": "**正式なダイアグラムには draw.io を試してください。** 無料のブラウザ版エディタには、Mac でも Windows でも既製の図形とテンプレートがあります。"
     },
     "cmp:omnigraffle:qa[5][2]": {
       "h": "0468da0ddde9",
@@ -721,20 +721,12 @@
       "t": "OmniGraffle から乗り換えるべき人、使い続けるべき人は？"
     },
     "cmp:omnigraffle:qa[6][1]": {
-      "h": "bebd548161af",
-      "t": "**複数のプラットフォームを使うチームや手早いスケッチには無料ツールが向いています。精密さや大規模な図には OmniGraffle が向いています。** Mac と Windows の両方で標準的な図形が必要なら、ここで紹介したどちらのブラウザーツールよりも使い方が近い draw.io も検討してみてください。"
+      "h": "e92cb514f83c",
+      "t": "**スケールに合わせた正確な図面には OmniGraffle を使い続けてください。** 無料ツールは、異なるコンピュータにいる人とスケッチするのを容易にします。Mac だけでなく Windows でも正式な図形が必要な場合は、ここのどちらのブラウザツールよりもスタイルが近い draw.io も検討してください。"
     },
     "cmp:omnigraffle:qa[6][2]": {
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard と Pro の全機能"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online はテキストから図を配置しますが、ビジュアルエディターでは図形を配置するため、ラベルを変更する作業も異なります。"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "まだ評価できません"
     },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
@@ -753,24 +745,44 @@
       "t": "Graphviz Online と Mermaid Live Editor で4つの作業を各3ラウンド実行したときの中央値 · Linux · 2026年12月27日"
     },
     "cmp:omnigraffle:trial.summary": {
-      "h": "b20b43994996",
-      "t": "Mermaid Live Editor のほうが、大きなフローチャートを開く、編集する、置き換える作業で速かったです。ノード300個のグラフを開くのにかかった時間は、Mermaid Live Editor が約0.68秒、Graphviz Online が約1.93秒でした。ラベルを1つ変更するのにかかった時間は約0.47秒で、Graphviz Online の約3.21秒より短く、テキスト全体を置き換えるのにかかった時間は約0.18秒で、Graphviz Online の約4.47秒より短かったです。幅1,216ピクセルの PNG を書き出す時間は、どちらも約0.31秒でした。"
+      "h": "8580074bf5a5",
+      "t": "**Mermaid Live Editor は、ラベルの変更後やダイアグラム全体を置き換える貼り付けの後でも、大きなフローチャートをほぼ即座に再描画しました**。Graphviz Online は、どちらの変更の表示にも数秒かかりました。\n\nMermaid のほうがチャートを開くのも速かったです。どちらのアプリも PNG の保存は約 0.33 秒でした。"
     },
     "cmp:omnigraffle:trial.method": {
       "h": "12ef4df101c5",
       "t": "2026年12月27日に、1台の Linux コンピューター（8コア、メモリ30 GB）で、Graphviz Online と Mermaid Live Editor のローカルコピーを、サインインせずに Chromium 156 でオフラインで実行し、各アプリのターンごとに新しい空のプロファイルを使って計測しました。ノード300個、接続450件のフローチャートを1つ作り、DOT テキストと Mermaid テキストの両方で書きました。開く作業では、図全体が画面に表示されるまでのナビゲーション時間を計測しました。ラベルを変更する作業では、1つのノード名をキーボードで編集してから新しい図が表示されるまでの時間を計測しました。置き換える作業では、同じサイズの2つ目のグラフを貼り付けてから描画されるまでの時間を計測しました。書き出す作業では、ダウンロードをクリックしてから幅1,216ピクセルの PNG ファイルが完成するまでの時間を、両エディターで計測しました。各作業の後に、ノード300個、接続450件、すべてのラベルを確認しました。各アプリには作業ごとに0.1秒の余裕があり、減点はしません。作業は、少なくとも一方のアプリで1秒以上かかった場合にのみ評価に数えます。書き出しは両アプリとも1秒未満だったため、評価には数えません。先に実行するエディターは、3ラウンドにわたって交互に入れ替えました。レイアウトはエディターごとに異なって見えます。Graphviz Online はグラフを背の高い1列として描くため、全体をひと目で読み取るのが難しくなります。これらの評価は、Linux 上のこの2つのエディターだけを比較したものです。ホスト型ページ、Excalidraw、draw.io、tldraw は対象に含めておらず、これらのテスト結果とも統合していません。"
     },
     "cmp:omnigraffle:trial.gn[Graphviz Online]": {
-      "h": "5017ddac59b2",
-      "t": "この評価は、もう一方のエディターだけを対象にした別の Linux テストに基づいています。draw.io、Excalidraw、tldraw との結果は統合していません。"
+      "h": "c269fd84207c",
+      "t": "この別途実施した Linux テストでは、Graphviz Online と Mermaid Live Editor のみを比較します。評価には draw.io、Excalidraw、tldraw は含まれません。"
     },
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
-      "h": "5017ddac59b2",
-      "t": "この評価は、もう一方のエディターだけを対象にした別の Linux テストに基づいています。draw.io、Excalidraw、tldraw との結果は統合していません。"
+      "h": "c269fd84207c",
+      "t": "この別途実施した Linux テストでは、Graphviz Online と Mermaid Live Editor のみを比較します。評価には draw.io、Excalidraw、tldraw は含まれません。"
     },
     "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "b26494ebe49e",
-      "t": "LinuxでGraphviz OnlineとMermaid Live Editorの時間を計測しました。OmniGraffleはこのテストには含まれていませんでした。"
+      "h": "4c8bde0c9645",
+      "t": "Linuxでの結果はGraphviz OnlineとMermaid Live Editorの比較です。このテストにOmniGraffleは含まれていませんでした。"
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "1つの作業につき3ラウンド · 2026年12月27日"
+    },
+    "cmp:omnigraffle:add[0].metric": {
+      "h": "9e7f6efbec66",
+      "t": "Mac での OmniGraffle と Excalidraw"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "99d2803fbad7",
+      "t": "Excalidraw は図形 2,400 個の図面を 1 秒未満で開きました。OmniGraffle はウィンドウを表示するだけでも約 10 秒近くかかりました。図形 10,000 個を複製することと削除することは、OmniGraffle ではどちらも 10 秒以上かかり、Excalidraw では 1 秒未満でした。"
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "1a68b0283caa",
+      "t": "2026年12月27日 · macOS 26.6.2 を搭載した1台の Mac で、OmniGraffle 7.26.1 と Chrome 159 上の Excalidraw を実行しました。Excalidraw はオフラインになる前に読み込みました。同じ図を、各アプリ独自の形式で作成しました。どちらのアプリもすでに起動していました。OmniGraffle は画面を記録できなかったため、ウィンドウが表示された時点で「開く」操作の計測を終了しました。Excalidraw では、図が表示されるまで待機しました。これにより OmniGraffle が有利な条件になります。以前のテストには OmniGraffle の起動も含まれていたため、「開く」操作をやり直しました。\n\n計測開始前に、10,000個すべての図形を選択しました。キーを押してから図形が20,000個になるか、キャンバスが空になるまでを計測しました。OmniGraffle の選択状態と Excalidraw のキャンバスを確認しました。計測ツールはすでに起動していたため、計測時間にはスクリプトの起動や待機時間は含まれていません。OmniGraffle での練習では、キー1回で選択範囲を移動する操作がタイムアウトしたため、1ラウンド目の前に「移動」を「削除」に置き換えました。アプリによって保存ダイアログの異なる段階で書き出しが始まったため、PNG 書き出しは取りやめました。先に実行するアプリを交互に入れ替え、3ラウンドすべてを保持しました。Excalidraw の削除時間は144 ms から191 ms の範囲で、中央値に対するばらつきは32.4% でした。47 ms の差は、許容範囲である100 ms 以内でした。"
+    },
+    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
+      "h": "0431420570cf",
+      "t": "Excalidraw との Mac 比較では、OmniGraffle のウィンドウが表示された時点でクレジットを与えます。Graphviz Online の結果は別途実施した Linux 比較によるものです。"
     }
   }
 }

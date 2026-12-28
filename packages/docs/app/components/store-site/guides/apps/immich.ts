@@ -1,4 +1,4 @@
-import { clipSlide, immichLandscapes } from "../clips";
+import { clipSlide, immichLandscapes, immichShareAlbum } from "../clips";
 import { googlePhotosPerformance } from "../google-photos-performance";
 import type { AppGuide } from "../types";
 
@@ -78,15 +78,25 @@ export const immich: AppGuide = {
         {
           app: "Google Photos library (Takeout)",
           cells: [
-            { status: "unknown", text: "Migration not tested" },
+            {
+              status: "verified",
+              text: "immich-go imports Takeout",
+              source:
+                "https://github.com/simulot/immich-go/blob/main/docs/commands/upload.md",
+            },
             "Keep the extra files beside your photos because Google Takeout can put comments there. The separate importer immich-go reads those files.",
           ],
         },
         {
           app: "Albums and people's names",
           cells: [
-            { status: "unknown", text: "Not tested" },
-            "We haven’t checked whether these come across. Albums and names you make in Immich live in its database, so **back that up along with the photos**.",
+            {
+              status: "verified",
+              text: "immich-go lists both",
+              source:
+                "https://github.com/simulot/immich-go/blob/main/docs/commands/upload.md",
+            },
+            "We haven’t tried it; immich-go’s guide lists both. Albums and names you make in Immich live in its database, so **back that up along with the photos**.",
           ],
         },
       ],
@@ -185,16 +195,16 @@ export const immich: AppGuide = {
     {
       kind: "story",
       id: "share-an-album",
-      heading: "How easy is album sharing?",
+      heading: "Can I share an album with family who don’t use Immich?",
       blocks: [
         {
           text: [
-            "**Easy with people on your server, harder with everyone else.** People with an account can add their own photos to an album. ",
+            "**Guests can use a link if they can reach your server.** People with an account on the server can add their own photos to an album. ",
           ],
         },
         {
           text: [
-            "For everyone else, you can make a link with a password, an end date and optional uploads. Guests still need a secure way to reach your server, so Google Photos is simpler if you often send albums to relatives.",
+            "For guests, you can set a password and an expiry date on the link and decide whether to allow uploads. Guests still need a secure way to reach your server, so Google Photos is simpler if you often send albums to relatives.",
           ],
         },
         {
@@ -209,6 +219,7 @@ export const immich: AppGuide = {
           ],
         },
       ],
+      clip: immichShareAlbum,
       credit: [
         { text: "Immich", href: "https://docs.immich.app/features/sharing" },
       ],

@@ -77,8 +77,8 @@
       "t": "**Algunas herramientas conocidas son de pago.** DBeaver incluye los gráficos de resultados de consultas y la compatibilidad con MongoDB en Lite, por $113 al año. Comparar las filas de dos tablas completas requiere Enterprise, por $255 al año, o Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Cambiar el nombre de una columna requiere más cuidado.** JetBrains muestra cómo DataGrip enumera las consultas afectadas por un cambio de nombre. No encontramos una función equivalente en DBeaver, así que compruebe si el nombre antiguo aparece en su SQL guardado."
+      "h": "e1cfe3cb6af4",
+      "t": "**Cambiar el nombre de una columna exige más cuidado.** JetBrains muestra cómo DataGrip lista las consultas afectadas. DBeaver 26.3.1 no listó las nuestras en una prueba con SQLite, así que busca el nombre antiguo en tu SQL guardado."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "¿Puede DBeaver gestionar las consultas del día a día?"
+      "h": "f8c2a984fc89",
+      "t": "¿Cómo maneja DBeaver los resultados grandes de consultas?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**Puede leer los resultados sin salir del editor SQL.** DBeaver puede sugerir nombres de tablas y columnas mientras escribe.\n\n**Filtre los resultados grandes antes de cargarlos.** Al aumentar el límite de filas, DBeaver se detuvo tanto con PostgreSQL como con SQLite y luego se recuperó por sí solo."
+      "h": "3906a8dc4984",
+      "t": "**Puedes leer los resultados sin salir del editor SQL.** DBeaver puede sugerir nombres de tablas y columnas mientras escribes.\n\n**Los resultados más grandes hacían que el editor se pausara.** Cuando subimos el límite de filas, DBeaver se bloqueó tanto en PostgreSQL como en SQLite y luego se recuperó solo. Filtrar la consulta primero reduce lo que tiene que cargar."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -877,12 +877,12 @@
       "t": "Cada función disponible solo en una edición de pago de DBeaver suma medio punto para DBeaver Community."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "No se encontró ninguna lista de consultas afectadas"
+      "h": "237ae23382a2",
+      "t": "No mostró las consultas afectadas"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Busca el nombre antiguo en tu SQL guardado** por tu cuenta."
+      "h": "d24c4aa963f8",
+      "t": "**Busca tú mismo el nombre antiguo en el SQL guardado.** Cambiamos el nombre de una columna en DBeaver Community 26.3.1 con SQLite y dos scripts guardados y conectados. La vista previa mostró solo la sentencia ALTER TABLE, ningún script marcó el nombre antiguo y el error apareció solo al ejecutar cada consulta."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community con una base de datos de biblioteca de tres tablas expandida a la izquierda donde crear un diagrama nuevo abre un diagrama ER que conecta chapters, books y authors con sus columnas y líneas de clave externa, y luego cerrar la pestaña vuelve a la vista inicial"
     }
   }
 }

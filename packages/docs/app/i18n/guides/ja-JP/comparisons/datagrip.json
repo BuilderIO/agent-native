@@ -189,8 +189,8 @@
       "t": "**無料の比較は構造で止まります。** Community はスキーマ間の差分を一覧できます。テーブル全体の2つの行を比較するには Enterprise または Ultimate が必要です。"
     },
     "alt:datagrip:app:dbeaver.rev.bad[2]": {
-      "h": "80d39491d224",
-      "t": "**リネームで保存済み SQL が残されます。** DataGrip はリネーム前に列を使うクエリを挙げます。DBeaver に同等のリストは見つかりませんでした。"
+      "h": "dc95d02470b8",
+      "t": "**列名を変更しても保存した SQL は更新されません。** DataGrip は列名の変更前に、その列を使うクエリを一覧表示します。SQLite での確認では DBeaver 26.3.1 にそのような一覧は表示されませんでした。"
     },
     "alt:datagrip:app:dbeaver.rev.q[0].text": {
       "h": "2175fe278c1e",
@@ -425,16 +425,16 @@
       "t": "接続については、DataGrip プロジェクトフォルダーをインポートし、**パスワードと SSH キーは別途用意してください**。スキーマに合わせたスクリプト生成やテーブル全体の比較には Enterprise または Ultimate が必要です。"
     },
     "alt:datagrip:compat.table.row[2].c[0]": {
-      "h": "8c3e12edb678",
-      "t": "SQL ファイルは開きます。接続は不明です"
+      "h": "f02a9ee342da",
+      "t": "SQL ファイルは開けます。接続は読み込めません"
     },
     "alt:datagrip:compat.table.row[2].c[1]": {
       "h": "8f19e9cb65d3",
       "t": "比較は Premium です"
     },
     "alt:datagrip:compat.table.row[2].c[2]": {
-      "h": "ab3c65b66ab1",
-      "t": "DbGate が DataGrip 接続をインポートできるか確認していません。サーバーアドレス、ユーザー名、パスワードを手元に用意してください。"
+      "h": "96f91651caaa",
+      "t": "DbGate には DataGrip の読み込みの記載がありません。サーバーのアドレス、ユーザー名、パスワードを用意してください。"
     },
     "orig:datagrip:plans": {
       "h": "cab65bc1a2f0",

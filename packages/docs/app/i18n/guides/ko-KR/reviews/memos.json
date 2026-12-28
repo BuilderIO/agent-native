@@ -85,8 +85,8 @@
       "t": "**Apple Notes 아카이브를 가져올 방법은 없습니다.** Memos 가져오기 페이지는 자체 ZIP 백업을 예상하며 저희의 Apple Notes Markdown 파일을 거부했습니다."
     },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes가 약 176,000단어인 노트를 0.14초에 열었습니다.** Memos는 0.79초, AFFiNE은 18.3초가 걸렸습니다. 붙여넣기는 Memos가 가장 빠르고 AFFiNE이 몇 분 차이로 가장 느렸습니다. 단어 하나 찾기는 Apple Notes와 Memos가 빠르고 AFFiNE이 더 느렸습니다. 더 짧은 노트에서는 훨씬 비슷하게 느껴질 수 있습니다."
+      "h": "0173b7be2816",
+      "t": "**Apple Notes는 약 176,000단어 분량의 메모를 0.14초 만에 열었다.** Memos는 0.79초가 걸렸고 AFFiNE는 18.3초가 걸렸다. 붙여넣고 저장하는 작업은 Memos가 가장 빠르고 AFFiNE는 몇 분 차이로 가장 느렸다. 단어 하나를 찾는 작업은 Apple Notes와 Memos가 빠르고 AFFiNE가 더 느렸다. 더 짧은 메모에서는 차이가 훨씬 작게 느껴질 수 있다."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -365,12 +365,12 @@
       "t": "아직 테스트할 수 없음"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Memos는 Windows, Linux, 휴대폰에서 잘 작동하나요?"
+      "h": "9c9c592614d2",
+      "t": "같은 노트를 휴대폰과 컴퓨터에서 열 수 있나요?"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**기기가 서버에 접속할 수 있다면 Windows, Linux, Mac 또는 휴대폰의 브라우저에서 모두 사용할 수 있습니다.** Apple Notes는 Windows나 Linux용 앱이 없으며 브라우저에서 iCloud.com을 이용해야 합니다."
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 에디션은 노트를 Mac 한 대에 보관합니다.** 직접 Memos 서버를 실행한다면 연결할 수 있는 모든 휴대폰이나 컴퓨터의 브라우저에서 노트를 열 수 있습니다."
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": "를 함께 사용하거나 Tailscale 또는 WireGuard 같은 비공개 VPN으로 서버에 접속합니다."
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**단점:** Memos는 수정 내용을 자동 저장하지 않아 저장을 잊으면 변경 사항을 잃을 수 있고, 피드 하나에서 몇 년 치 메모를 스크롤하다 보면 느리게 느껴질 수 있습니다. Agent-Native 버전은 네트워크 서버 없이 한 대의 Mac에 있는 로컬 SQLite 파일 하나에 모든 메모를 저장합니다."
+      "h": "74fcc1b36800",
+      "t": "Memos는 편집 내용을 자동으로 저장하지 않으므로 저장하는 것을 잊으면 변경 사항을 잃을 수 있습니다. 한 피드에서 수년간의 노트를 스크롤하는 것도 느리게 느껴질 수 있습니다."
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",
@@ -535,6 +535,26 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Memos 사용자 한 명은 체크리스트를 공유한 사람들이 항목을 체크할 수 없었다고 전했습니다. 가족이 목록을 읽기만 하면 되는 경우에는 링크가 더 편리합니다. 링크는 하루, 일주일, 한 달 뒤에 만료되도록 설정할 수 있습니다."
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos는 가상의 Weekend camping pack list 체크리스트를 보여 주며 Share와 Manage share links를 열고 링크를 만들지 않은 채 링크 만료 메뉴에서 7 days를 선택합니다"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "Tags 사이드바가 있는 Memos의 전체 타임라인 피드에서 #garden을 클릭하면 피드가 Balcony garden 체크리스트 노트 하나로 필터링되고, #garden을 다시 클릭하면 모든 노트가 복원됩니다"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "가상의 노트 세 개를 표시하는 Memos 피드에서 Search에 notebook을 입력하면 notebook이 강조 표시된 일치 노트 두 개로 필터링되고, 필터를 제거하면 노트 세 개 모두 복원됩니다"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "루프백의 Memos 26.11.3에서 가상의 Weekend camping pack list 메모를 보여주며, 타임스탬프에서 메모 상세를 열면 이 자체 서버에서 Edit, Write a comment, Share 동작이 나타나고, Home을 누르면 타임라인으로 돌아갑니다"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "루프백의 Memos 26.11.3에서 가상의 Weekend camping pack list 메모를 보여주며, 타임스탬프에서 상세를 열고 Share를 펼치면 링크를 만들지 않고 Copy Link, Share as image, Manage share links가 나타나고, Home을 누르면 타임라인으로 돌아갑니다"
     }
   }
 }

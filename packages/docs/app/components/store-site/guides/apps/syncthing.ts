@@ -1,4 +1,4 @@
-import { clipSlide, syncthingFolder } from "../clips";
+import { clipSlide, syncthingFileVersioning, syncthingFolder } from "../clips";
 import { syncPerformance } from "../dropbox-sync";
 import type { AppGuide } from "../types";
 
@@ -156,7 +156,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "**Both computers need to be online at the same time.** If you edit a photo on your desktop while your laptop is asleep, keep the desktop on until the laptop can get the photo.",
+            "**For a direct transfer, both computers need to be online at the same time.** If you edit a photo on your desktop while your laptop is asleep, keep the desktop on until the laptop can get the photo.",
           ],
         },
         {
@@ -201,6 +201,18 @@ export const syncthing: AppGuide = {
         {
           text: [
             "One Obsidian user describes sorting out conflicting notes by hand. Dropbox describes the same problem when two people edit offline: a conflicted copy to sort out.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Syncthing",
+              detail: "Recent Changes",
+              src: "/store-preview/guides/dropbox/syncthing-sync-conflict.webp?v=e37c871de0",
+              alt: "Syncthing Recent Changes in the Workshop Notes folder listing both meeting-notes.md from Desk Mac and the conflicting copy meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md from Studio Laptop.",
+              width: 1450,
+              height: 435,
+            },
           ],
         },
       ],
@@ -249,6 +261,7 @@ export const syncthing: AppGuide = {
           ],
         },
       ],
+      clip: syncthingFileVersioning,
     },
     {
       kind: "story",
@@ -257,7 +270,7 @@ export const syncthing: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes. A receive-only folder keeps your local edits from spreading while it still takes updates from your other computers.** A draft added on one copy was still missing from the other eleven seconds later.",
+            "A receive-only folder accepts updates from your other computers but keeps your edits local. We added a draft to one of two copies running on the same Mac. Eleven seconds later, the other copy still didn’t have it.",
           ],
         },
         {
@@ -272,9 +285,7 @@ export const syncthing: AppGuide = {
           ],
         },
         {
-          text: [
-            "You can still add a file to that copy. Syncthing marks it as a local addition instead of sending it to your other devices.",
-          ],
+          text: ["Syncthing marked the draft as a local addition."],
         },
         {
           text: [

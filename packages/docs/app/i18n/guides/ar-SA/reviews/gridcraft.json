@@ -117,8 +117,8 @@
       "t": "تصف تقارير الحجم ملفًا بحجم 74 MB رُفض لأن إحدى أوراقه تجاوزت 512 MB بعد فك الضغط، وملفًا بحجم 100 MB فُتح، وورقة فيها 8.4 مليون خلية معبأة فُتحت. ويتعلق تقرير صورة PivotTable وتقرير حقل التاريخ وتقرير الصفوف التي تمت تصفيتها بـ GridCraft 0.20.0. وتُظهر الصورة محرر الويب. تحقّقنا من الإجماليات في تطبيق Mac."
     },
     "rev:gridcraft:method[3][0]": {
-      "h": "aa002ef2757e",
-      "t": "يُعد Excel المرجع لتنسيقه، لذلك لم نختبره على حدة. ويحصل على العلامة الكاملة في الإجمالي."
+      "h": "00cc0b0646ca",
+      "t": "Excel هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي."
     },
     "rev:gridcraft:method[4][0]": {
       "h": "9e68834c0bef",
@@ -201,12 +201,12 @@
       "t": "يقول GridCraft إن المخططات والصور والتعليقات لا تنتقل."
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "هل تعمل صيغك في GridCraft؟"
+      "h": "fbd5e27fbaaf",
+      "t": "ما صيغ Excel التي يمكنني استخدامها في GridCraft؟"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**وجد XLOOKUP السعر نفسه في التطبيقين** على قائمة أسعار قصيرة."
+      "h": "9c93b21abfe3",
+      "t": "يسرد GridCraft "
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,36 +221,12 @@
       "t": "صيغة XLOOKUP نفسها في Microsoft Excel، وتعطي النتيجة نفسها"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "يسرد GridCraft "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "505 من أصل 523 دالة في Excel"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": " على أنها تعمل، ومنها SUM وIF وCOUNTIF وFILTER وUNIQUE وLET."
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "e3ec406e823c",
-      "t": "يسرد GridCraft أيضًا Flash Fill لإكمال عمود وGoal Seek للرجوع إلى نتيجة. وتتعلق معظم النواقص بالبيانات الخارجية، مثل STOCKHISTORY وWEBSERVICE. ولا تعمل Python in Excel أيضًا."
+      "h": "44bbbf93b424",
+      "t": "في إصدار الويب، يؤدي تغيير معرف عنصر من EQ-101 إلى EQ-102 إلى تحديث السعر من 129 إلى 179. افتح خلية السعر لمعرفة الأعمدة التي يستخدمها XLOOKUP."
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "f59a0189a8f5",
-      "t": "**قد تُقرأ التواريخ والفواصل العشرية بشكل خاطئ.** أبلغ أحد المستخدمين أن GridCraft "
-    },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "تجاهل الإعدادات الإقليمية"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": " دون أي تنبيه."
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
-      "h": "5234c2877741",
-      "t": "في ذلك التقرير، قرأ GridCraft الرقم 107,689 بالألمانية على أنه أكبر بألف مرة، واعتبر 1/4 تاريخ 4 يناير بدلًا من 1 أبريل. يجب أن تكون أسماء الصيغ بالإنجليزية، لذا اكتب SUM حتى لو كنت تستخدم عادةً SUMME."
+      "h": "e3ec406e823c",
+      "t": "يسرد GridCraft أيضًا Flash Fill لإكمال عمود وGoal Seek للرجوع إلى نتيجة. وتتعلق معظم النواقص بالبيانات الخارجية، مثل STOCKHISTORY وWEBSERVICE. ولا تعمل Python in Excel أيضًا."
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
@@ -285,16 +261,16 @@
       "t": "احتفظت أداة سطر الأوامر في GridCraft بتعليمات الماكرو البرمجية في ستة ملفات .xlsm قابلة للتحرير. لم نتحقق من أن وحدات الماكرو ما تزال تعمل في Excel أو أن تطبيق سطح المكتب يحفظها."
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "هل يستطيع GridCraft إنشاء جداول محورية؟"
+      "h": "8d883765936d",
+      "t": "هل يمكنني تجميع المبيعات حسب الشهر في PivotTable؟"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**نعم، لكن التواريخ قد ينتهي بها الأمر في المجاميع.** أضاف GridCraft تواريخنا في البداية كمبالغ بدلًا من تجميع المبيعات حسب الشهر."
+      "h": "dad7ca0a8471",
+      "t": "**جمع GridCraft في البداية تواريخنا معًا كما لو كانت أرقام مبيعات.** واضطررنا إلى نقل التواريخ إلى مجموعات شهرية."
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "جمّع Excel التواريخ تلقائيا. وتجميعها حسب الشهر في GridCraft أعطانا الإجماليات نفسها على Mac."
+      "h": "8cb8756e42ea",
+      "t": "جمّع Excel التواريخ تلقائيًا. ثم أعطى كلا تطبيقَي Mac المجموعات نفسها."
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +289,8 @@
       "t": "من سحب حقل التاريخ"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": " إلى مكانه. خصص وقتًا لإعداد التجميع قبل الموعد النهائي."
+      "h": "e335dd95e026",
+      "t": " في مكانها."
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +341,8 @@
       "t": "**احتفظ بـ Excel لاستيراد البيانات الذي تكرره كل شهر.** لا يتضمن GridCraft ميزة Power Query. وللمهام التي تُنفّذ مرة واحدة، يمكن لتعديلات Agent-Native الاختيارية مقارنة ورقتي عمل أو تحويل الأعمدة الشهرية إلى صفوف لاستخدامها في PivotTable."
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "هل المخططات جاهزة للعملاء؟"
+      "h": "3418d27bf91c",
+      "t": "هل يمكنني إعطاء مخططين المقياس نفسه؟"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",
@@ -811,6 +787,66 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf، 2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": " على أنها تعمل، بما في ذلك SUM وIF وCOUNTIF وFILTER وUNIQUE وLET. **أعاد XLOOKUP السعر نفسه لذراع شاشة في التطبيقين.**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "505 من أصل 523 دالة في Excel"
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].detail": {
+      "h": "3fbbeba3459f",
+      "t": "تغيير معرف العنصر في إصدار الويب"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
+      "h": "070af4902fea",
+      "t": "جدول شهري من صفين في Sheet1 في GridCraft. ينشئ أمر Data, Unpivot Columns جدولًا غير محوري من ستة صفوف في ورقة جديدة، ثم يزيل Undo الورقة الجديدة ويعود إلى البداية."
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
+      "h": "8a994c7817a0",
+      "t": "يصبح صفان يحتوي كل منهما على ثلاثة أشهر ستة صفوف في ورقة جديدة."
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].alt": {
+      "h": "7c8972bc667f",
+      "t": "قائمة معدات مصنوعة في طبعة ويب GridCraft. تغيير Item ID من EQ-101 إلى EQ-102 يحدّث سعر XLOOKUP من 129 إلى 179، وتُفتح خلية السعر لإظهار الصيغة، ثم يعود EQ-101."
+    },
+    "rev:gridcraft:story:formulas.b[5].t[0]": {
+      "h": "f59a0189a8f5",
+      "t": "**قد تُقرأ التواريخ والفواصل العشرية بشكل خاطئ.** أبلغ أحد المستخدمين أن GridCraft "
+    },
+    "rev:gridcraft:story:formulas.b[5].t[1]": {
+      "h": "5219da002398",
+      "t": "تجاهل الإعدادات الإقليمية"
+    },
+    "rev:gridcraft:story:formulas.b[5].t[2]": {
+      "h": "7149fefb2520",
+      "t": " دون أي تنبيه."
+    },
+    "rev:gridcraft:story:formulas.b[6].t[0]": {
+      "h": "5234c2877741",
+      "t": "في ذلك التقرير، قرأ GridCraft الرقم 107,689 بالألمانية على أنه أكبر بألف مرة، واعتبر 1/4 تاريخ 4 يناير بدلًا من 1 أبريل. يجب أن تكون أسماء الصيغ بالإنجليزية، لذا اكتب SUM حتى لو كنت تستخدم عادةً SUMME."
+    },
+    "rev:gridcraft:story:charts.clip.alt": {
+      "h": "d81fbd160aca",
+      "t": "ورقة GridCraft مع جدول Month و Sales خيالي محددًا حيث ينشئ Insert ثم Clustered Column مخططًا عموديًا للمبيعات بجانب البيانات، ثم يعيد التراجع وإعادة تحديد الجدول التحديد البدئي الدقيق"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "إصدار GridCraft على الويب مع جدول واسع Region و Jan و Feb و Mar محددًا حيث يعيد Data ثم Unpivot Columns تشكيله في ستة صفوف Region و Month و Sales مرتبة على ورقة Sheet1 (Unpivoted) جديدة، ثم يعيد التراجع الجدول الواسع"
+    },
+    "rev:gridcraft:story:formulas.clip.alt": {
+      "h": "bf14ce957202",
+      "t": "إصدار GridCraft على الويب على loopback مع قائمة قطع خيالية حيث تحسب كتابة =XLOOKUP(D2,A2:A6,B2:B6) تحت Lookup Monitor arm القيمة 129 مباشرة، ويُظهر إعادة تحديد النتيجة الصيغة بجانب 129، ثم يزيل التراجع الصيغة ويعيد الخلية الفارغة"
+    },
+    "rev:gridcraft:story:macros.clip.alt": {
+      "h": "f85974c9cc92",
+      "t": "إصدار GridCraft على الويب على loopback مع ورقة فارغة حيث يؤدي تسجيل ماكرو باسم Answer42 إلى كتابة 42 في B2، ويعيد الإيقاف والتشغيل في B5 تشغيل 42 مع تنبيه Ran macro Answer42، ثم تعيد ثلاث تراجعات الورقة الفارغة"
+    },
+    "rev:gridcraft:story:pivottables.clip.alt": {
+      "h": "3b0f18d5a0b4",
+      "t": "إصدار GridCraft على الويب على loopback مع جدول Region و Month و Sales خيالي محددًا حيث يُظهر Insert PivotTable وتحديد Region و Month و Sales ونقل Month إلى Column Labels المناطق حسب Feb و Jan و Mar بمجموع 1803، ثم يعيد نقل Month عودة والتراجع الجدول المحدد"
     }
   }
 }

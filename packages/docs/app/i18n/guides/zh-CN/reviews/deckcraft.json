@@ -97,12 +97,12 @@
       "t": "DeckCraft 排序器将虚构的渡轮幻灯片排列成新顺序。"
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "关于演讲者窗口、打印讲义、PDF 选项和字体替换的说明针对 Mac 应用。有关粘贴的警告和仅支持英文菜单的说明针对 DeckCraft 0.20。"
+      "h": "88f44dd02390",
+      "t": "我们关于演示者窗口、讲义打印、PDF 选项和字体替换的说明针对的是 Mac 应用。我们在 Mac 上的无头 Chromium 中用一个网页填充剪贴板, 然后在网页版 DeckCraft 0.20.0 中每种粘贴操作各试了一次。我们没有测试 Mac 应用中的粘贴。仅英文菜单的说明针对 DeckCraft 0.20。"
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint 是其自身格式的参照，因此我们没有单独测试。它在总体评分中获得满分。"
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",
@@ -177,8 +177,8 @@
       "t": "我可以用 DeckCraft 进行现场演讲吗？"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**效果在 DeckCraft 中可能看起来不同，演讲者备注也可能出现在观众显示屏上。** 两个应用都把幻灯片之间的效果放在 Transitions 标签页，但有些效果在 DeckCraft 中看起来不同。\n\nDeckCraft 在单独窗口打开演讲者备注。请把它留在你自己的屏幕上，因为一位演讲者发现备注也出现在了观众显示屏上。\n\nDeckCraft 列出了 64 种动画效果，不支持 WMV 视频。用户反馈在带 Touch Bar 的 MacBook Pro 上崩溃过，在 Linux 上还有视频无法启动的情况。"
+      "h": "e28bdbc07153",
+      "t": "**一位演讲者的演讲者备注出现在了观众屏幕上。**DeckCraft 在单独窗口打开备注，所以共享屏幕时它出现在哪里很重要。\n\n你会在和 PowerPoint 相同的选项卡里找到幻灯片切换，但有些在 DeckCraft 里看起来不一样。\n\nDeckCraft 列出 64 种动画效果，不支持 WMV 视频。用户报告在带 Touch Bar 的 MacBook Pro 上崩溃过，在 Linux 上有视频起不来。"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,12 +233,12 @@
       "t": "视频和演讲者视图"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "我的 PowerPoint 幻灯片在 DeckCraft 中看起来会一样吗？"
+      "h": "7c18f7133c10",
+      "t": "我的 PowerPoint 标题还放得下吗？"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**字体不同可能会让标题挤到第二行。**幻灯片浏览器有助于发现过长的标题，但请放大检查小标签。\n\nDeckCraft 提醒，阿拉伯字母或希伯来字母可能显示成方框。在 Mac 上，单独的桌面应用可以使用已安装的字体，但仍有一位用户遇到阿拉伯字体显示问题。"
+      "h": "c0db9cc621f6",
+      "t": "**换一种字体可能会把标题挤到第 2 行。** 幻灯片排序视图能帮你发现拥挤的标题，但查看小标签时需要放大。\n\n可选的 Flag overflow 模组可以找出溢出文本框的文字。点击某个结果即可跳转到对应幻灯片并选中该文本框。\n\nDeckCraft 提醒，阿拉伯语或希伯来语字母可能会显示为方框。在 Mac 上，单独的桌面应用会使用已安装的字体，不过仍有一位用户反映阿拉伯字体存在问题。"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -269,12 +269,12 @@
       "t": "DeckCraft 的网络字体和语言支持"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "我可以在 DeckCraft 中重复使用幻灯片、图片和文字吗？"
+      "h": "37bd714e1f36",
+      "t": "现有演示文稿中，我能复用多少内容？"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**无法在两个 DeckCraft 窗口之间复制幻灯片或形状。**如果粘贴的图片没有出现，请使用“图片”按钮。用户报告称，这个问题在多个系统上都会出现。\n\n要粘贴其他应用中的文本，请尝试使用键盘快捷键。用户表示，“粘贴”按钮和右键菜单中的“粘贴”可能会删除选中的文本，却不插入替换内容。\n\n如果出现这种情况，请按撤销。我们没有亲自测试从其他应用粘贴内容。"
+      "h": "cf8d2ccb9235",
+      "t": "**在网页编辑器中使用 Command-V 粘贴纯文本。** 功能区的粘贴按钮和右键菜单的粘贴都会清除选中的标题, 而且什么都不插入。撤销可以恢复它。\n\nCommand-V 保留了网页内容的文字, 但去掉了粗体、斜体、链接和项目符号。如果没有选中任何内容, 文本会落入一个覆盖在标题上方的新文本框中。\n\n粘贴的 PNG 从未出现, 所以图片请使用图片按钮。你无法在两个 DeckCraft 窗口之间复制幻灯片或形状。"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -495,6 +495,26 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "DeckCraft 网页编辑器中的 NASA 演示文稿第 7 页，标题和项目符号已重新换行，仍然清晰易读"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "DeckCraft 内置的 Northern Lights 演示文稿显示在 Slide Sorter 中。Flag overflow 列出了第 1 张幻灯片上 1 个过高的文本框。点击它会打开该幻灯片并选中副标题，其中第 2 行位于文本框下方。随后又回到幻灯片列表视图。"
+    },
+    "rev:deckcraft:perf": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint 只需几秒就能把 465 张幻灯片存为 PDF，而 DeckCraft 网页版需要将近四分钟。** DeckCraft 复制全部幻灯片的用时约为 PowerPoint 的五分之一。PowerPoint 打开演示文稿大约快一秒。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "DeckCraft 网页版编辑器里 Northern Lights 标题页显示为一行，放大标题会把标题挤到幻灯片和缩略图中都变成两行，然后撤销恢复单行标题"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "DeckCraft 网页版编辑器的 Northern Lights 文稿中，Transitions 标签页给第 1 张幻灯片应用 Push 转场，并把 Duration 从 0.7s 改为 1s，然后撤销并打开 Home 标签页恢复初始视图"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "DeckCraft 网页版编辑器里第 1 张幻灯片选中了 Northern Lights 标题，Command-V 会以匹配样式粘贴纯文本 Aurora Season Guide，然后撤销恢复 Northern Lights"
     }
   }
 }

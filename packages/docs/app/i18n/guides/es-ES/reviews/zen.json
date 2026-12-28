@@ -41,20 +41,20 @@
       "t": "Funciones"
     },
     "rev:zen:tradeoff": {
-      "h": "4ef886819f78",
-      "t": "Zen incluye espacios, carpetas, vista dividida y vistas previas de enlaces. **Necesitarás complementos de Firefox en lugar de extensiones de Chrome.** El vídeo protegido no se reproducía en la versión que revisamos, aunque Zen afirma que una versión posterior lo corrige. No hemos probado la corrección."
+      "h": "eec65e588259",
+      "t": "Zen cubre espacios, carpetas, vista dividida y vistas previas de enlaces. **Necesitarás complementos de Firefox en lugar de extensiones de Chrome.** Dos vídeos de prueba públicos de Widevine se reprodujeron en Zen 1.28b en un Mac. No probamos Netflix."
     },
     "rev:zen:takeaway": {
-      "h": "354aeb0e47d1",
-      "t": "**Prueba Zen si quieres recuperar tu barra lateral de Arc.**\n\nEl video protegido no se reprodujo en Mac ni en Windows en la versión que revisamos; Zen afirma que una versión posterior lo corrige, aunque no hemos probado la corrección. Conserva un segundo navegador si necesitas una extensión de Chrome sin equivalente en Firefox.\n\nSi quieres el mismo navegador en tu teléfono y tu ordenador, prueba Brave en su lugar."
+      "h": "413395308031",
+      "t": "**Prueba Zen si quieres recuperar tu barra lateral de Arc.**\n\nDos vídeos de prueba públicos de Widevine se reprodujeron en Zen 1.28b en un Mac. No probamos Netflix. Mantén un segundo navegador si necesitas una extensión de Chrome sin equivalente en Firefox.\n\nSi quieres el mismo navegador en tu móvil y tu ordenador, prueba Brave en su lugar."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
       "t": "La nota de Zen en funciones lo compara con Arc. La guía de Chrome usa una lista de criterios distinta."
     },
     "rev:zen:desc": {
-      "h": "9491b69dd003",
-      "t": "Zen agrupa las pestañas en espacios, como Arc. Zen indica que su importador omite las pestañas sin fijar y que los vídeos protegidos no se reproducen en la versión para Mac y Windows que analizamos."
+      "h": "c7415964250b",
+      "t": "Zen agrupa las pestañas en espacios como Arc. Zen dice que su importador omite las pestañas sin fijar."
     },
     "rev:zen:v.intro": {
       "h": "1f69c413e961",
@@ -77,8 +77,8 @@
       "t": "**Puede empezar con un bloqueador de anuncios.** Zen ofrece instalar uBlock Origin completo durante la configuración. Viene preseleccionado cuando está disponible, pero puede rechazarlo."
     },
     "rev:zen:v.bad[0]": {
-      "h": "c499812f97bc",
-      "t": "**El video protegido no se reprodujo en la versión que revisamos.** Netflix, Disney+, Prime Video y el reproductor web de Spotify fallaron en Mac y Windows. Zen afirma que una versión posterior corrige el video protegido, aunque no hemos probado la corrección."
+      "h": "5ac940fb4124",
+      "t": "**No hemos probado Netflix.** Un vídeo de prueba protegido se reprodujo en Zen 1.28b en un Mac. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -125,8 +125,8 @@
       "t": "Última actualización: diciembre de 2026. Esta reseña analiza Zen 1.27.1b para Mac."
     },
     "rev:zen:method[2][0]": {
-      "h": "749694d2db7e",
-      "t": "Consultamos la documentación y las notas de versión de Zen sobre las sesiones y la reproducción en streaming. Leímos su código para comprobar qué importa de Arc y cómo ofrece uBlock Origin durante la configuración."
+      "h": "51b512f47b70",
+      "t": "Usamos la documentación de Zen para el inicio de sesión y el streaming en la versión 1.27.1b. El 27 de diciembre reprodujimos vídeos públicos de Widevine de Shaka Player y Bitmovin en Zen 1.28b en un Mac. No iniciamos sesión en ningún servicio de streaming. Leímos su código para comprobar qué importa desde Arc y cómo ofrece uBlock Origin durante la configuración."
     },
     "rev:zen:cred[0].text": {
       "h": "c04a274cf294",
@@ -161,8 +161,8 @@
       "t": "Qué puede esperar"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, no probado aquí"
+      "h": "ccb81b2fd66c",
+      "t": "El código de Zen los importa"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "Guarde también la lista de enlaces desde la pantalla de Arc con la sesión cerrada y compruebe que puede iniciar sesión en los sitios que necesita."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "Documentado, no probado aquí"
+      "h": "f9ceeda4756f",
+      "t": "Llegó en nuestra prueba"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Zen indica que importa los marcadores y el historial de Chrome. Las extensiones de Chrome no se trasladan, así que busque versiones para Firefox."
+      "h": "6385f3cf9dd3",
+      "t": "Llegaron nuestros marcadores, el historial y la contraseña guardada de prueba. Las extensiones de Chrome no funcionan en Zen, pero un clic más añadió Dark Reader, que teníamos en Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "¿Puede mantener separados el trabajo y la vida personal?"
+      "h": "d64623df827e",
+      "t": "¿Puedo mantener iniciada la sesión en dos cuentas en el mismo sitio?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "¿Puede reproducir Netflix?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**Netflix no se reproducía en Mac ni en Windows en la versión que revisamos.** Zen afirma que una versión posterior corrige el vídeo protegido, y no hemos probado esa corrección."
+      "h": "5e444a0d535e",
+      "t": "**Un vídeo de prueba protegido se reprodujo en Zen 1.28b en un Mac.** No probamos Netflix."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "No se ha probado la corrección, así que el video protegido puede seguir fallando."
+      "h": "59f11ced9bf9",
+      "t": "Dos vídeos públicos con Widevine, la protección anticopia que usa Netflix, se reprodujeron en la 1.28b en un Mac. En uno pudimos saltar cinco minutos y el otro se reprodujo en 1080p. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "¿Pueden abrirse los enlaces en el espacio adecuado?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Los enlaces de trabajo pueden abrirse con tus pestañas del trabajo.** Zen explica que puedes enviar una dirección web concreta a un espacio concreto, de forma parecida a Air Traffic Control de Arc."
+      "h": "4d3623191d61",
+      "t": "**Zen puede enviar enlaces coincidentes a un espacio elegido.** Por ejemplo, un enlace a la web de tu empresa podría abrirse junto a tus pestañas de trabajo, de forma muy parecida a Air Traffic Control en Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "Elija una parte de una dirección web y el espacio donde deben abrirse los enlaces que coincidan. El ejemplo muestra Zen 1.28b."
+      "h": "c97310078cc2",
+      "t": "Eliges una parte de una dirección web y el espacio donde deben abrirse los enlaces coincidentes."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",
@@ -333,8 +333,8 @@
       "t": "¿Vienes de Chrome?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Zen afirma que importa los marcadores y el historial de Chrome.** Si dependes de Google para sincronizar las pestañas abiertas, comprueba cómo las compartirás con el teléfono antes de cambiarte."
+      "h": "655c7c3ed09b",
+      "t": "**Zen trajo de Chrome nuestros marcadores, historial y contraseña de prueba.** Si dependes de Google para sincronizar las pestañas abiertas, comprueba cómo compartirlas con tu teléfono antes de cambiar."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "¿Puedo usar mis extensiones de Chrome?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**No, Zen usa complementos de Firefox.** Las extensiones de Chrome no se trasladan, incluidos los gestores de contraseñas."
+      "h": "885c4c8976d0",
+      "t": "**No tal cual, porque Zen usa complementos de Firefox.** Su importación desde Chrome puede ofrecer alguna de nuevo: Dark Reader se instaló con un clic. Comprueba que tu gestor de contraseñas tenga un complemento para Firefox."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -473,8 +473,8 @@
       "t": "Zen también llama a esto Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "4a80ad81206f",
-      "t": "El vídeo protegido no se reproducía en la versión que revisamos. Zen afirma que una versión posterior lo corrige; no lo hemos probado. Si Arc reproducía vídeo protegido no se indica en las páginas que pudimos leer, y Arc ya no está disponible para probarlo."
+      "h": "621b4bb10576",
+      "t": "Un vídeo de prueba protegido se reprodujo en Zen 1.28b en un Mac. No probamos Netflix. Zen dijo que el vídeo protegido no funcionaba en la 1.27.1b."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
@@ -631,6 +631,10 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen se desplaza hacia abajo en un artículo sobre árboles urbanos hasta un gráfico de temperaturas y luego vuelve hacia la parte superior."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
+      "h": "202d26596fd1",
+      "t": "Zen Browser 1.27.1b para Mac con páginas de muestra locales ficticias Studio schedule y Session notes servidas en bucle local donde hacer clic derecho en la pestaña de notas y elegir Add Split View muestra Session notes a la izquierda y Studio schedule a la derecha en la vista dividida nativa de Zen, y luego cerrar el panel de notas y reabrir la pestaña de notas restaura la página única"
     }
   }
 }

@@ -13,8 +13,8 @@
       "t": "Uma alternativa gratuita ao Microsoft Outlook para e-mail e calendários"
     },
     "rev:mailcraft:reason": {
-      "h": "801154d6b329",
-      "t": "O MailCraft combina o layout de três painéis do Outlook clássico com busca local rápida, regras de caixa de entrada, visualizações de calendário e importação de arquivos .pst. **A pergunta em aberto é a sua conta de trabalho**, porque não testamos login, envio nem convites para reuniões em uma conta real."
+      "h": "d46f4c3b8989",
+      "t": "O MailCraft combina o layout de três painéis do Outlook clássico com busca local rápida, regras de caixa de entrada, visões de calendário e importação de .pst pela linha de comando. **Sua empresa pode bloquear o login.** Login, envio e convites de reunião ainda não foram verificados em uma conta de trabalho real."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -37,8 +37,8 @@
       "t": "Recursos"
     },
     "rev:mailcraft:tradeoff": {
-      "h": "5c488357a692",
-      "t": "**O app de desktop do MailCraft parece o mais forte para lidar com várias caixas de entrada com pastas, regras e importações de arquivo .pst do Outlook clássico.** Seus criadores descrevem uma visualização All Inboxes e regras no servidor para contas Microsoft.\n\nDois limites importam para uma conta de trabalho: o MailCraft não pode abrir nem salvar anexos de mensagens criptografadas, e não pode reservar uma sala de reunião."
+      "h": "02fa83df3f49",
+      "t": "**O app de desktop do MailCraft parece o mais forte para lidar com várias caixas de entrada com pastas e regras do Outlook clássico.** Seus criadores descrevem uma visualização All Inboxes e regras no servidor para contas Microsoft.\n\nDois limites importam para uma conta de trabalho: o MailCraft não pode abrir nem salvar anexos de mensagens criptografadas, e não pode reservar uma sala de reunião."
     },
     "rev:mailcraft:takeaway": {
       "h": "c439731aa260",
@@ -49,8 +49,8 @@
       "t": "Usamos a documentação, as notas de lançamento e a lista de lacunas conhecidas do MailCraft, junto com relatos de pessoas que o usam. Na edição no navegador, 0.17.1, escolhemos o comando de importação de .pst. O MailCraft disse que o navegador não podia importar o arquivo. Não selecionamos um arquivo nem conectamos uma conta.\n\nAlém da velocidade dele, que cronometramos no Linux no MailCraft 0.19.0 com 100,000 mensagens sintéticas, nossas informações sobre o app de desktop do MailCraft vêm da documentação dele. As descrições da compilação da edição para Mac e da cópia da caixa de correio do navegador (incluindo rascunhos salvos e a manutenção da caixa de correio existente do navegador) vêm do código do Agent-Native Desktop (Desktop público 0.2.2286), não de testes em contas ativas, e todas as capturas de tela e clipes do MailCraft mostram correio sintético de exemplo. Usamos páginas da Microsoft registradas até 21 de dezembro de 2026 para o Outlook. Para o Outlook for Mac 16.118, verificamos os comandos de menu em inglês e as opções de conta nos arquivos do app. Não conectamos uma caixa de correio, não enviamos mensagens nem reservamos salas. Relatos no rastreador de problemas do próprio MailCraft não contam para uma nota, porque as pessoas vão até lá quando algo quebra. Os criadores do MailCraft são independentes de nós, mas fizemos os dois mods para ele. As citações de issues do GitHub mostradas aqui não entram na contagem de relatos de usuários."
     },
     "rev:mailcraft:desc": {
-      "h": "31a30dadea91",
-      "t": "O MailCraft é um app gratuito de correio e calendário no estilo do Outlook clássico, com busca local rápida e importação de .pst. Veja onde ele corresponde ao Outlook e onde para."
+      "h": "9d5652d5aba0",
+      "t": "O MailCraft é um app gratuito de e-mail e calendário no estilo do Outlook clássico, com busca local rápida. Veja onde ele se iguala ao Outlook e onde para."
     },
     "rev:mailcraft:v.intro": {
       "h": "bce2ce0831c8",
@@ -61,16 +61,16 @@
       "t": "**Espaço de trabalho familiar do Outlook clássico.** Pastas, lista de mensagens e painel de leitura lado a lado, você pode encolher a faixa de opções para uma linha, e Calendar, Contacts e Tasks ficam na mesma janela."
     },
     "rev:mailcraft:v.good[1]": {
-      "h": "0bb4bc3f48cb",
-      "t": "**Busca local rápida e importação de arquivos .pst.** O app de desktop do MailCraft ordenou e pesquisou 100,000 mensagens inventadas em menos de um segundo no Linux, e seus criadores dizem que ele importa correio, contatos, compromissos de calendário, tarefas e notas de arquivos .pst do Outlook (embora as notas ainda não tenham um visualizador e ele não consiga salvar um .pst de saída)."
+      "h": "e3c2845f0d35",
+      "t": "**Busca local rápida.** O app de desktop do MailCraft ordenou e pesquisou 100.000 mensagens fictícias em menos de um segundo no Linux, e a ferramenta de linha de comando importou os e-mails de um .pst do Outlook de teste (ele não consegue salvar de volta como .pst)."
     },
     "rev:mailcraft:v.good[2]": {
       "h": "3d023cdf4ca2",
       "t": "**Agendamento de reuniões para contas de trabalho do Microsoft 365.** O app de desktop dele verifica os horários livres de colegas, envia convites com links do Teams, acompanha respostas e sugere outro horário, embora você não possa reservar uma sala."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "a325be77fdb3",
-      "t": "**Contas ativas não são testadas na nossa edição para Mac, e outros sistemas recebem a edição no navegador.** Em um Mac, o Get compila a edição nativa a partir do código-fonte mantendo intacta qualquer caixa de correio existente do navegador; em outros lugares, o Get abre a edição no navegador, que lê correio de exemplo e arquivos locais .eml ou .mbox sem se conectar a uma caixa de entrada ativa."
+      "h": "b3d378f3e0de",
+      "t": "**Fora do Mac, o Get abre uma caixa de entrada no navegador que não consegue se conectar ao e-mail real.** Ele lê mensagens de exemplo e arquivos locais .eml ou .mbox. Em um Mac, o Get compila o aplicativo nativo a partir do código-fonte e deixa sua caixa de entrada do navegador intacta. Contas reais continuam não verificadas nessa edição."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "169567419b96",
@@ -97,16 +97,16 @@
       "t": "Uma semana de reuniões inventadas no calendário do MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "14c460a61ef6",
-      "t": "**O app para desktop do MailCraft foi mais rápido nas três tarefas em uma pasta de 100.000 mensagens.** Ordenar e encontrar e-mails levou menos de um segundo nele, contra vários segundos no Thunderbird.\n\nA lista do Thunderbird pode continuar mudando por mais de um segundo depois que os resultados aparecem primeiro. A diferença pode ser menor em uma caixa de correio comum. Não cronometramos o Outlook."
+      "h": "e1f036f85e93",
+      "t": "**O app de desktop do MailCraft foi mais rápido nas três tarefas em uma pasta com 100,000 mensagens.** Ordenar e encontrar e-mails levou menos de um segundo ali, contra vários segundos no Thunderbird.\n\nA lista do Thunderbird pode continuar mudando por mais de um segundo depois que os resultados aparecem pela primeira vez. A diferença pode ser menor em uma caixa de correio comum. O Outlook não fez parte desta comparação no Linux."
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
       "t": "O MailCraft funciona com Gmail, Outlook.com e caixas de correio locais?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "1f8cfaf99d39",
-      "t": "**Somente contas Microsoft 365 têm agendamento completo de reuniões, e não o testamos.** Calendários iCloud, Fastmail e Nextcloud podem ser exibidos, mas não alterados.\n\nDesinstalar o MailCraft para Mac exclui o correio armazenado localmente pela edição para Mac, incluindo cópias importadas, enquanto sua caixa de correio do navegador, o correio no servidor e as senhas salvas no Keychain permanecem."
+      "h": "3cdf5ae49cc4",
+      "t": "**O MailCraft lista agendamento completo de reuniões apenas para contas de trabalho do Microsoft 365.** O agendamento real continua não verificado. Os calendários do iCloud, Fastmail e Nextcloud podem ser exibidos, mas não alterados.\n\nDesinstalar o MailCraft para Mac exclui os e-mails armazenados localmente pela edição para Mac, incluindo cópias importadas, enquanto sua caixa de entrada do navegador, os e-mails do servidor e as senhas salvas no Keychain permanecem."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",
@@ -145,48 +145,44 @@
       "t": "Usuários existentes do navegador mantêm sua caixa de correio do navegador e seus mods como estão. Depois que você salvar os rascunhos abertos e sair da edição para Mac, **Bring my mail** copia sua caixa de correio do navegador salva (incluindo rascunhos salvos) para a edição para Mac, até 32 MB por caixa de correio; as cópias nativas anteriores continuam podendo ser trocadas."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "Importação descrita pelos criadores"
+      "h": "f461cdc448dd",
+      "t": "Só pela linha de comando no nosso teste"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "199a7e5a01cf",
-      "t": "O MailCraft diz que o aplicativo para desktop importa mensagens, contatos, eventos do calendário e tarefas de um arquivo .pst do Outlook e os mantém no computador. As notas e entradas do diário são preservadas, mas ainda não há uma tela para lê-las, e o MailCraft não pode exportar um arquivo .pst."
+      "h": "460e7d197e2a",
+      "t": "Na versão 0.19.0 em um Mac, escolher um .pst na janela de importação não trouxe nada. A ferramenta de linha de comando do MailCraft adicionou 7 mensagens do mesmo arquivo. O MailCraft não consegue salvar de volta um .pst."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "Descrito pelos criadores"
+      "h": "7b6532014ad5",
+      "t": "Segundo os criadores"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",
       "t": "Você recebe correio, um calendário e convites, com verificações de livre/ocupado, links do Teams e acompanhamento de respostas. Seu empregador pode precisar permitir apps externos primeiro."
     },
     "rev:mailcraft:story:old-mail.heading": {
-      "h": "08728ce34acc",
-      "t": "Posso trazer arquivos antigos do Outlook ou uma caixa de correio do navegador?"
+      "h": "89a79287683f",
+      "t": "Posso abrir um arquivo antigo do Outlook em formato .pst no MailCraft?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "96a947de480d",
-      "t": "**No app de desktop, um arquivo .pst do Outlook é importado como uma cópia local separada.** O MailCraft não pode abrir arquivos .ost nem salvar um novo .pst, e não testamos a importação, então guarde o arquivo original.\n\n**Em um Mac, atualizar a partir da edição no navegador deixa sua caixa de correio do navegador e seus mods intactos.** Salve os rascunhos abertos e saia da edição para Mac, depois escolha **Bring my mail** para copiar até 32 MB por caixa de correio."
+      "h": "eca5f05110bb",
+      "t": "**Importe um arquivo .pst do Outlook pela linha de comando.** A edição no navegador nos parou antes mesmo de escolher um arquivo.\n\nEm um Mac, a janela de importação da 0.19.0 não trouxe nada de um .pst, mas a ferramenta de linha de comando importou os e-mails. O MailCraft diz que não abre arquivos .ost nem salva um novo .pst."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
       "t": "Janela de importação do MailCraft com dados sintéticos, com opções sobre para onde devem ir o correio e o calendário de um arquivo .pst antigo do Outlook"
     },
-    "rev:mailcraft:story:old-mail.credit[0]": {
-      "h": "e9aa90f48fef",
-      "t": "Use o aplicativo para desktop para importar seus próprios dados."
-    },
     "rev:mailcraft:story:meetings.heading": {
-      "h": "c7c3a416ccfd",
-      "t": "Posso gerenciar minhas reuniões por ele?"
+      "h": "999f21557c00",
+      "t": "Quais contas podem enviar convites de reunião?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "dbd4297d0e65",
-      "t": "**Isso depende do endereço usado para enviar os convites.** Com uma conta corporativa do Microsoft 365, o aplicativo para desktop verifica quando os colegas estão disponíveis, envia convites, adiciona um link do Teams e acompanha as respostas."
+      "h": "671f2678bed5",
+      "t": "**Use uma conta de trabalho do Microsoft 365 para convites e links do Teams.** O MailCraft diz que seu app para desktop pode verificar quando colegas estão livres e acompanhar as respostas deles."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "a133d3556227",
-      "t": "O app pergunta antes de enviar atualizações ou cancelamentos. Não tentamos isso."
+      "h": "3ab64d87151d",
+      "t": "Podemos preencher os detalhes da reunião e adicionar participantes sem fazer login. Fechamos o rascunho sem enviá-lo. O MailCraft afirma que pede confirmação antes de enviar atualizações ou cancelamentos."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -209,8 +205,8 @@
       "t": "Posso usar o MailCraft e o Outlook ao mesmo tempo?"
     },
     "rev:mailcraft:qa[1][1]": {
-      "h": "810e841e9dcc",
-      "t": "**Sim, com o aplicativo para desktop do MailCraft.** Se seus e-mails ficam em um servidor (Microsoft 365, Gmail), os dois aplicativos mostram a mesma caixa de e-mail. Um arquivo .pst importado é uma cópia separada, e as alterações feitas depois não serão sincronizadas."
+      "h": "a68f4797e6ee",
+      "t": "**Sim, com o app de desktop do MailCraft.** Se seus e-mails estão em um servidor (Microsoft 365, Gmail), os dois apps mostram a mesma caixa; um arquivo .pst importado é uma cópia separada, e mudanças posteriores não passam. No nosso teste da 0.19.0 no Mac, só a ferramenta de linha de comando importou um."
     },
     "rev:mailcraft:qa[1][2]": {
       "h": "b9c83815329b",
@@ -317,20 +313,20 @@
       "t": "para transferir o e-mail de uma pequena empresa para fora da Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "37bb48823a12",
-      "t": "**O aplicativo para desktop do MailCraft foi mais rápido nas três tarefas em uma pasta com 100,000 mensagens.** Ordenar por remetente levou meio segundo, contra cerca de 2.6 segundos no Thunderbird. Encontrar as mensagens de um remetente levou 0.3 segundos, contra cerca de 2.7.\n\nO Thunderbird mostrou os primeiros resultados depois de pouco mais de um segundo, mas a lista continuou mudando. Medimos o tempo até ela parar de mudar.\n\nA diferença pode ser menor em uma caixa de correio comum. Não medimos o Outlook."
+      "h": "91c11f47c8db",
+      "t": "O Outlook mostrou a caixa de entrada mais cedo após a abertura. O Thunderbird encontrou mensagens mais rápido e abriu sete mensagens baixadas em cerca de um quarto do tempo que o Outlook levou."
     },
     "orig:outlook:perf.scope": {
-      "h": "6c442352092a",
-      "t": "Tempo mediano até a lista de mensagens parar de mudar, três rodadas cada · 26 de dezembro de 2026"
+      "h": "d65fa2873ae4",
+      "t": "Tempo do meio de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "6e45700557e9",
-      "t": "Em 26 de dezembro de 2026, executamos o MailCraft 0.19.0 e o Thunderbird 162.0 no mesmo computador virtual Linux (8 núcleos de processador, Ubuntu 24.04, sem tela física). Os dois tinham as mesmas 100,000 mensagens fictícias, sem conta ou servidor de e-mail. Medimos o aplicativo para desktop do MailCraft, não a versão web instalada pelo Get. Cada aplicativo realizou cada tarefa três vezes, alternando entre eles, e usamos o tempo do meio. Cada aplicativo recebe uma tolerância de um décimo de segundo por tarefa sem perder pontos."
+      "h": "3c349ab9ca09",
+      "t": "Ambos os apps usaram e-mails fictícios no nosso próprio servidor local. Abrimos cada app depois de encerrá-lo e paramos quando as linhas da caixa de entrada ficaram legíveis. Em Arquivo, buscamos sete mensagens conhecidas e abrimos sete mensagens. Somamos as esperas de cada tarefa e deixamos de fora as pausas entre ações. O Quick Filter do Thunderbird busca conforme o texto chega, então começamos o cronômetro dele quando colamos a busca. No Outlook, pressionamos Return para iniciar cada busca."
     },
     "orig:outlook:perf.limits": {
-      "h": "05f6cf6861a4",
-      "t": "O MailCraft importou as mensagens por conta própria. No Thunderbird, colocamos o arquivo de e-mail em uma pasta local vinculada a uma entrada de feed vazia. A busca completa não abrange esse tipo de pasta, então usamos o Filtro rápido, que pesquisa a pasta aberta. Cada medição vai do último clique ou colagem até a lista de mensagens parar de mudar. Acrescentamos essa regra depois de observar um tempo do Thunderbird. Contar apenas até o primeiro resultado aparecer dá as mesmas letras. Medimos usando imagens capturadas com 0.05 segundos de intervalo, então os 0.05 segundos do MailCraft para abrir a pasta significam apenas que ele já estava pronto na imagem seguinte. Não testamos nenhum dos aplicativos em um Mac ou Windows, com uma conta ativa ou durante o download de e-mails."
+      "h": "5d7e0305acb2",
+      "t": "Para abertura e busca, usamos o primeiro quadro legível. Para cada mensagem, cronometramos o clique até o painel de leitura parar de mudar. Ambos os apps já tinham baixado a pasta. Eles ordenaram as mensagens de forma diferente, então as mensagens tinham o mesmo formato e tamanho, mas conteúdos diferentes. Um servidor remoto poderia mudar os tempos. O Outlook obteve 74.78, logo abaixo dos 75 necessários para um B. Deixar de fora uma rodada por vez deu de 74.65 a 75.59, um C ou um B."
     },
     "orig:outlook:perf.evidence": {
       "h": "807d499e54d6",
@@ -352,17 +348,9 @@
       "h": "6cd49c0652e4",
       "t": "Ainda não é possível testar"
     },
-    "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "a2a1a628d6db",
-      "t": "Não medimos o tempo do Outlook. Nosso teste de e-mail foi feito no Linux, e a Microsoft oferece seu aplicativo Outlook para desktop no Windows e no Mac."
-    },
-    "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "rev:mailcraft:story:meetings.b[2].img[0].alt": {
-      "h": "574a3d03d394",
-      "t": "Uma semana de reuniões inventadas no calendário do MailCraft"
+      "h": "fd16b6a5104e",
+      "t": "Janela Nova reunião do MailCraft com dois participantes obrigatórios e uma revisão de cartaz de meia hora no Studio B"
     },
     "rev:mailcraft:note:all-inboxes": {
       "h": "5c43be41027f",
@@ -409,8 +397,8 @@
       "t": "O Outlook para Mac oferece suporte a S/MIME com um certificado. O app para desktop do MailCraft pode assinar e criptografar e-mails, mas ainda não permite abrir nem salvar os arquivos anexados a uma mensagem criptografada."
     },
     "rev:mailcraft:note:pst": {
-      "h": "8c32a0e6e498",
-      "t": "O Outlook para Mac oferece um comando de importação para arquivos .pst do Windows. O app para desktop do MailCraft importa o arquivo, mas não consegue salvar um. A edição para navegador não consegue importá-lo."
+      "h": "dd82e3ea5f95",
+      "t": "O Outlook para Mac oferece um comando de importação para arquivos .pst do Windows. A ferramenta de linha de comando do MailCraft importa os e-mails, mas a janela de importação no Mac não trouxe nada no nosso teste da 0.19.0. Ele não consegue salvar um .pst. A edição no navegador não consegue importá-lo."
     },
     "rev:mailcraft:note:m365": {
       "h": "3ced2d55aa3e",
@@ -441,20 +429,20 @@
       "t": "A caixa de entrada de demonstração embutida, não uma caixa de correio real."
     },
     "rev:mailcraft:story:daily-triage.heading": {
-      "h": "a6dfb8bfd4f0",
-      "t": "Como funciona a triagem do dia a dia em comparação com o Outlook?"
+      "h": "13afc82c03df",
+      "t": "Quanto da minha caixa de entrada do Outlook vai parecer familiar?"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "43fcc7b5feeb",
-      "t": "**A triagem clássica de três painéis continua limpa, com uma faixa de opções de uma linha quando você quer mais espaço.** Você pode fixar, sinalizar ou codificar por cores mensagens e combinar contas em All Inboxes.\n\n**A organização automática exige uma configuração manual maior que no Outlook.** Contas Gmail mantêm os grupos Promoções e Social do Gmail, enquanto para outras contas você cria regras clicando com o botão direito em um remetente."
+      "h": "46640f3440e4",
+      "t": "O MailCraft mantém o layout de três painéis do Outlook e oferece uma faixa de opções de uma única linha para deixar mais espaço para o e-mail. Você pode fixar, sinalizar ou codificar por cores as mensagens e combinar contas em Todas as caixas de entrada.\n\n**O Gmail mantém seus grupos Promoções e Social.** Para outras contas, clique com o botão direito em um remetente para criar suas próprias regras de organização."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "Caixa de entrada do MailCraft com a faixa de opções recolhida em uma linha, mostrando uma atualização sintética de reunião de alta importância aberta no painel de leitura"
+      "h": "7812bd866088",
+      "t": "Rolar pelas mensagens de exemplo do MailCraft mantém o e-mail aberto visível à direita."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "Faixa de opções recolhida"
+      "h": "92dc6202312b",
+      "t": "Caixa de entrada de demonstração (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -463,6 +451,18 @@
     "rev:mailcraft:compat.table.row[4].c[1]": {
       "h": "b89df61c4ee6",
       "t": "O Outlook.com recebe e-mails e eventos do calendário, mas muitas contas mais recentes não conseguem enviar e-mails, e os convites podem nunca chegar. O Gmail recebe e-mails, mas não contatos, e não consegue enviar convites por e-mail. É possível ver o calendário por um link da web, mas não fazer alterações. Os rascunhos ficam salvos apenas nesse computador."
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].detail": {
+      "h": "0b20c69fc7ee",
+      "t": "Calendário local"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "Caixa de entrada do MailCraft com a faixa de opções recolhida em uma linha, mostrando uma atualização sintética de reunião de alta importância aberta no painel de leitura"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "Faixa de opções recolhida"
     }
   }
 }

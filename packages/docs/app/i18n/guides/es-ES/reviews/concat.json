@@ -61,8 +61,8 @@
       "t": "**Puede llevarse los subtítulos.** Corrija errores en la lista de subtítulos junto al vídeo y exporte el texto y los tiempos corregidos como un archivo SRT que podrá reutilizar fuera de Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "048476014545",
-      "t": "**Puedes terminar un vídeo sin pagar.** No necesitas una cuenta y nuestra exportación estándar no tenía marca de agua (no hemos comprobado 4K), mientras que algunas opciones de subtítulos de CapCut pueden activar un aviso de Pro al exportar."
+      "h": "0a9ce631161e",
+      "t": "**Puedes terminar un vídeo sin pagar.** No necesitas una cuenta. Nuestra exportación estándar y un clip 4K de seis segundos salieron ambos sin una marca de agua visible. Algunas opciones de subtítulos de CapCut pueden activar un aviso de Pro al exportar."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -77,8 +77,8 @@
       "t": "**Los subtítulos automáticos oyen mal las palabras.** Incluso con una voz de ordenador clara, Concat se equivocó en dos palabras (“university” por “universe” y “weights” por “waits”)."
     },
     "rev:concat:v.bad[2]": {
-      "h": "01821626291c",
-      "t": "**No hay plantillas listas ni app actual para iPhone.** La galería de plantillas de Concat empieza vacía (puedes guardar tus propios proyectos como plantillas, aunque no probamos reutilizar una), y sus versiones de teléfono cubren solo Android."
+      "h": "e08728fc2f47",
+      "t": "**No hay plantillas listas para usar ni una aplicación actual para iPhone.** Creas tus propias plantillas a partir de proyectos existentes. En teléfonos, Concat solo está disponible para Android."
     },
     "rev:concat:win.alt": {
       "h": "29ac68a539f3",
@@ -181,8 +181,8 @@
       "t": "Los subtítulos se proporcionaron por separado, así que ese recorrido no muestra cómo exporta subtítulos Concat. Tampoco se transfirieron proyectos editables en ningún sentido."
     },
     "rev:concat:method[12][0]": {
-      "h": "c4b20b740247",
-      "t": "La app para Mac mostraba “No templates yet” y ofrecía guardar un proyecto como plantilla. Usamos los ajustes de exportación predeterminados y comprobamos el principio, la mitad y el final para ver si había marca de agua."
+      "h": "75cc688f0f02",
+      "t": "Comprobamos el inicio, el centro y el final de la exportación predeterminada en Mac en busca de una marca de agua.\n\nEn Concat 0.2.14 beta en un Mac, usamos la interfaz de scripts de la aplicación para dos comprobaciones. Después de mover el proyecto original, rellenamos un hueco de plantilla con un clip distinto. Los cambios en el proyecto nuevo sobrevivieron a un reinicio y dejaron intactos la plantilla y el original. No compartimos la plantilla entre ordenadores.\n\nLa exportación en 4K fue un clip H.264 silencioso de seis segundos sin títulos ni efectos. Los 150 fotogramas se decodificaron a 3840 × 2160. Comprobamos el inicio, el centro y el final en busca de una marca de agua."
     },
     "rev:concat:method[13][0]": {
       "h": "8afd789c49ef",
@@ -293,8 +293,8 @@
       "t": "¿Cuánto trabajo cuesta corregir los subtítulos automáticos?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "2f7d61dc17ad",
-      "t": "**Poco, si Concat se equivoca con la misma palabra en todo el texto.** Reemplazar todo corrige todas las apariciones a la vez.\n\nTambién puedes hacer los subtítulos más grandes o poner una franja oscura detrás. Dales estilo en el panel Text, porque crear un estilo nuevo en el panel de generación de subtítulos no cambia los que ya tienes."
+      "h": "9dd2d9158167",
+      "t": "**Replace all corrige un error repetido de una sola pasada.** Si Concat escribe mal un nombre en todo el video, solo necesitas corregirlo una vez.\n\nTambién puedes hacerlos más grandes o poner una franja oscura detrás. Dales estilo en el Text panel, porque un estilo nuevo en el panel de generación de subtítulos no cambia los subtítulos que ya tienes."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "¿Qué pasa con la edición cuando cambias la velocidad de un clip?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "85805b9b6d5c",
-      "t": "**Los subtítulos pueden seguir los cambios de velocidad, aunque no hemos comprobado la sincronización de oído.** Cambiar la velocidad de una voz en off desplazó sus subtítulos junto con el audio en nuestra edición.\n\n**Espera cerrar los huecos tú mismo.** Acortar un clip puede dejar un hueco vacío antes del siguiente, así que puede que tengas que arrastrarlo hasta su sitio."
+      "h": "ba1d90d53939",
+      "t": "Cuando cambiamos la velocidad de una voz en off, sus subtítulos se movieron con el audio en la línea de tiempo. No hemos comprobado el tiempo a oído.\n\n**Acelerar un clip puede dejar un hueco antes del siguiente.** Puede que tengas que arrastrar el clip siguiente de vuelta a su sitio."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -457,8 +457,8 @@
       "t": "Los subtítulos automáticos de Concat necesitaron corregir dos palabras en una voz sintética. CapCut indica que algunas opciones de subtítulos requieren Pro; no hemos verificado los subtítulos automáticos de CapCut con un plan gratuito."
     },
     "rev:concat:note:templates": {
-      "h": "625bc0997088",
-      "t": "CapCut ofrece su galería completa en teléfonos y plantillas oficiales en la versión de escritorio. La galería de Concat está vacía al principio; puede guardar un proyecto como plantilla, aunque no probamos a reutilizarla."
+      "h": "5f0847f9187b",
+      "t": "CapCut ofrece diseños listos para usar. En Concat puedes guardar tu propia introducción y reutilizarla con metraje nuevo. Elige el clip de sustitución al crear el proyecto. Los títulos y la disolvencia seguían siendo editables, y el clip fijo venía incluido incluso después de mover el proyecto original."
     },
     "rev:concat:note:ramps": {
       "h": "760ba8c557cf",
@@ -497,8 +497,8 @@
       "t": "CapCut tiene versiones para iPhone y Android. Concat tiene versión para Android, pero ya no se publican versiones para iPhone."
     },
     "rev:concat:note:watermark": {
-      "h": "6945f63675cd",
-      "t": "CapCut afirma que una exportación web gratuita a 4K puede llevar una marca de agua. Nuestra exportación estándar de Concat no tenía marca de agua, aunque no hemos comprobado 4K."
+      "h": "a6aba39f6250",
+      "t": "CapCut afirma que una exportación gratuita en 4K para la web puede llevar una marca de agua. Ni la exportación estándar de Concat ni un clip 4K de seis segundos mostraron una marca de agua al inicio, en el centro ni al final."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",
@@ -587,6 +587,18 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "Sin calificar"
+    },
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "¿Puedes alinear y previsualizar varios clips en la línea de tiempo?"
+    },
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**Sí. Arrastrar clips a la pista V1 los encaja consecutivos en orden.** Desplazar el cursor de reproducción sobre la secuencia previsualiza cada toma al instante, y seleccionar clips en la pista permite borrarlos cuando quieras empezar de nuevo."
+    },
+    "rev:concat:story:join-clips.clip.alt": {
+      "h": "5a33da67cb8e",
+      "t": "Editor de escritorio Concat 0.2.15 con un proyecto sintético Trail-Cut donde arrastrar tres clips de color a la línea de tiempo los une seguidos, desplazar el cabezal hasta el tercer clip muestra su vista previa completa y borrar los clips vuelve a vaciar la línea de tiempo"
     }
   }
 }

@@ -101,12 +101,12 @@
       "t": "Compositor mit der Sonne, die hinter der Riviera-Küste nach links verschoben wurde"
     },
     "rev:compositor:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit,** die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte eine Ebenen-PSD außerdem schneller, um weniger als eine halbe Sekunde pro Aufgabe."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor öffnete eine 604 MB große PSD und exportierte eine PNG in voller Größe in etwa der halben Zeit**, die PhotoCraft auf demselben Mac benötigte. Auch das Speichern einer mehrlagigen PSD war schneller, um etwa eine Drittelsekunde."
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop ist der Maßstab für das eigene Format. Deshalb haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",
@@ -201,16 +201,16 @@
       "t": "**Compositor kann keine PXD-Dateien öffnen.** Pixelmator Pro kann stattdessen ein PNG oder eine PSD exportieren."
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "Was funktioniert gut für Poster, und wo gibt es noch Schwächen?"
+      "h": "3dfb237b5140",
+      "t": "Kann ich ein Poster mit mehreren Ebenen weiter bearbeiten?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**Compositor eignet sich für Grafiken mit Ebenen auf dem Mac, die Sie im eigenen .comp-Format speichern.** Überschriften, Ebenen und Masken bleiben bearbeitbar, wenn Sie ein Projekt erneut öffnen. In unserem Geschwindigkeitstest auf dem Mac öffnete und exportierte Compositor eine große Datei mit Ebenen schneller als PhotoCraft."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "Im Fehler-Tracker berichten Nutzer von Problemen im Alltag: Änderungen an Schriftgröße oder Laufweite betrafen eine ganze Textebene statt nur die ausgewählten Wörter, Tastenkürzel funktionierten auf nicht englischen Tastaturen nicht, und das Aufheben einer Auswahl oder der Wechsel zwischen aktiven Ebenen sorgte für Schwierigkeiten."
+      "h": "0fb133acc3d5",
+      "t": "Nutzer im Bug-Tracker berichten, dass das Ändern von Schriftgröße oder Zeichenabstand manchmal die ganze Ebene veränderte, wenn sie nur wenige Wörter ausgewählt hatten. Andere hatten Schwierigkeiten, eine Auswahl aufzuheben, Ebenen zu wechseln oder Tastenkürzel auf nicht-englischen Tastaturen zu verwenden."
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "Sollten Sie ChatGPT oder Claude verbinden?"
+      "h": "8f4852c6f8a1",
+      "t": "Können ChatGPT oder Claude die Ebenen in meinem Projekt bearbeiten?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**Verbinden Sie einen Assistenten nur, wenn er am geöffneten Projekt arbeiten soll.** Der Code von Compositor unterstützt das Untersuchen und Bearbeiten von Layern, aber wir haben beides weder mit ChatGPT noch mit Claude versucht."
+      "h": "350bb4a74ca6",
+      "t": "Die Mac-App von Compositor enthält Code, mit dem ein Assistent Ebenen über MCP prüfen und bearbeiten kann, wir haben dies jedoch weder mit ChatGPT noch mit Claude ausprobiert. **Die Agent-Native-Version deaktiviert die MCP-Automatisierung.**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "Alle anderen Funktionen in diesem Test können Sie nutzen, ohne eine der beiden Apps zu verbinden. In der Version aus dem Agent-Native Store ist die MCP-Automatisierung ausgeschaltet und es wird ein privater Einstellungsordner verwendet. macOS kann aber weiterhin kürzlich verwendete Dateien mit anderen Compositor-Kopien teilen."
+      "h": "c494bb2e1e11",
+      "t": "Alles andere in dieser Bewertung können Sie erledigen, ohne eines der beiden zu verbinden. Die Agent-Native-Version verwendet einen privaten Einstellungsordner, allerdings kann macOS die zuletzt verwendeten Dateien weiterhin mit anderen Kopien von Compositor teilen."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**Alle 12 Ebenen überlebten, aber die Farben änderten sich.** In unserem Nebelfoto wurden grüne Schatten senfgelb und der Export enthielt kein Blau.\n\nCompositor warnte uns, dass Anpassungen anders aussehen könnten."
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "Wird Ihre Schrift vollständig angezeigt?"
+      "h": "656caf8e5e06",
+      "t": "Passt die Beschriftung auf meinem Poster?"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Photoshop-Bild: Der Titel ist in dieser Datei ein Bild. Um den Wortlaut zu ändern, müssen Sie also die Schrift ersetzen."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Compositor 1.9.5 für Mac mit einem synthetischen Layer-Poster aus Meer- und Sandverlauf, Sonnenscheibe und WORKSHOP-Schlagzeilen-Textlayern, bei dem ein Doppelklick auf die Schlagzeile und Tippen von ATELIER das Wort auf der Zeichenfläche ändert, während der Layer-Name WORKSHOP bleibt, und Undo dann WORKSHOP wiederherstellt"
     }
   }
 }

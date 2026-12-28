@@ -85,8 +85,8 @@
       "t": "**Sin acceso para archivos de Apple Notes.** La página de importación de Memos espera su propia copia ZIP y rechazó nuestros archivos Markdown de Apple Notes."
     },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes abrió una nota de unas 176.000 palabras en 0,14 segundos.** Memos tardó 0,79 segundos y AFFiNE 18,3. Pegar fue más rápido en Memos y más lento en AFFiNE, por minutos. Encontrar una palabra fue rápido en Apple Notes y Memos y más lento en AFFiNE. Las notas más cortas pueden sentirse mucho más cercanas."
+      "h": "0173b7be2816",
+      "t": "**Apple Notes abrió una nota de unas 176.000 palabras en 0,14 segundos.** Memos tardó 0,79 segundos y AFFiNE 18,3. Pegar y guardar fue lo más rápido en Memos y lo más lento en AFFiNE, con una diferencia de minutos. Buscar una palabra fue rápido en Apple Notes y en Memos, y más lento en AFFiNE. Con notas más cortas, la diferencia podría parecer mucho menor."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -365,12 +365,12 @@
       "t": "Aún no se puede probar"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "¿Funciona bien Memos en Windows, Linux y teléfonos?"
+      "h": "9c9c592614d2",
+      "t": "¿Puedo abrir las mismas notas en mi teléfono y en mi ordenador?"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**Sí, funciona en cualquier navegador de Windows, Linux, Mac o un teléfono, siempre que el dispositivo pueda conectarse a tu servidor.** Apple Notes no tiene app para Windows ni Linux y depende de iCloud.com en un navegador."
+      "h": "c6f4f593ba35",
+      "t": "**La edición de Agent-Native conserva tus notas en un Mac.** Si ejecutas tu propio servidor de Memos, puedes abrir tus notas en un navegador en cualquier teléfono u ordenador que pueda acceder a él."
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": " para acceder a las notas sin conexión en el teléfono, o se conectan al servidor mediante una VPN privada como Tailscale o WireGuard."
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**El inconveniente:** Memos no guarda automáticamente los cambios, así que si te olvidas de guardar puedes perderlos, y recorrer años de notas en un solo feed puede resultar lento. La versión de Agent-Native guarda todas las notas en un único archivo SQLite local en un solo Mac, sin servidor de red."
+      "h": "74fcc1b36800",
+      "t": "Memos no guarda los cambios automáticamente, así que puedes perderlos si olvidas guardar. Desplazarte por años de notas en un solo flujo también puede parecer lento."
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",
@@ -535,6 +535,26 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Una persona usuaria de Memos comentó que quienes tenían acceso a una lista compartida no podían marcar los elementos. Un enlace funciona mejor si su familia solo necesita leer la lista. Puede configurarlo para que caduque al cabo de un día, una semana o un mes."
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos muestra una lista de verificación ficticia llamada Weekend camping pack list, abre Share y Manage share links y luego selecciona 7 days en el menú de caducidad del enlace sin crear un enlace"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "El feed completo de la línea de tiempo de Memos con una barra lateral de etiquetas donde hacer clic en #garden filtra el feed hasta la única nota de lista de verificación Balcony garden, y luego hacer clic en #garden de nuevo restaura todas las notas"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "El feed de Memos muestra tres notas ficticias donde escribir notebook en la búsqueda filtra hasta las dos notas coincidentes con notebook resaltado, y luego quitar el filtro restaura las tres notas"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "Memos 26.11.3 en bucle local con una nota ficticia de lista de equipaje de camping de fin de semana donde abrir el detalle de la nota desde su marca de tiempo muestra las acciones Edit, Write a comment y Share en este servidor propio, y luego Home vuelve a la línea de tiempo"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "Memos 26.11.3 en bucle local con una nota ficticia de lista de equipaje de camping de fin de semana donde abrir su detalle desde la marca de tiempo y expandir Share muestra Copy Link, Share as image y Manage share links sin crear ningún enlace, y luego Home vuelve a la línea de tiempo"
     }
   }
 }

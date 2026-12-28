@@ -326,6 +326,22 @@ it("flags iPhone and iPad reviews at one fifth of the counted reports", async ()
   expect(note(7)).toBeUndefined();
 });
 
+it("says where later, launch-failure and dated reports come from", async () => {
+  const { currentReports, feedbackMarkdown, feedbackSummary, reportNotes } =
+    await import("./store-community-data");
+  for (const [name, note] of [
+    ["Gemini", "newerOnComputer"],
+    ["Google Slides", "newerOnComputer"],
+    ["Google Drive", "newerOnComputer"],
+    ["Compositor", "macLaunch"],
+    ["muCommander", "alternativeToSince2023"],
+  ] as const) {
+    const reports = currentReports({ name, love: "", miss: "", sources: [] });
+    expect(feedbackSummary(reports).note).toBe(note);
+    expect(feedbackMarkdown(reports)).toContain(reportNotes[note]);
+  }
+});
+
 it("names phone app reviews for what they are and grades every app by one rule", async () => {
   const { currentReports, feedbackSummary, benchmarkFeedback } =
     await import("./store-community-data");
@@ -374,14 +390,9 @@ it("names phone app reviews for what they are and grades every app by one rule",
   expect(feedbackSummary(enough).counts).toEqual([20, 5, 15]);
   // oracle-change: GenOffice Docs now has YouTube reports, so this uses NoteCraft.
   // oracle-change: One published NoteCraft review now counts alongside the excluded bug reports.
+  // oracle-change: NoteCraft's tracker reports are now counted, so it has a letter.
   const none = reports("NoteCraft");
-  expect(benchmarkFeedback(none.sources)).toEqual({
-    total: 1,
-    count: 1,
-    score: null,
-    // oracle-change: One rule for every app, so no reports means too few.
-    gap: "few",
-  });
+  expect(benchmarkFeedback(none.sources)).toMatchObject({ total: 9 });
   // oracle-change: Without counted reports we omit unscored totals as well.
   expect(feedbackCounts.NoteCraft.bugReports.GitHub).toBe(28);
   expect(feedbackSummary(none).unscored).toContain("28 bug reports on GitHub");

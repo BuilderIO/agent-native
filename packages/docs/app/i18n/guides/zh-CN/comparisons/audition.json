@@ -242,7 +242,7 @@
     },
     "alt:audition:app:soundcraft.slides[4].clip.alt": {
       "h": "bca578b26882",
-      "t": "放大显示一段完整的、虚构的 6 秒录音，这段录音是在 SoundCraft 中制作的。"
+      "t": "放大视图，显示 SoundCraft 中一段完整的虚构六秒音调录音。"
     },
     "alt:audition:app:soundcraft.rev.intro": {
       "h": "c686b025292e",
@@ -361,8 +361,8 @@
       "t": "20 个中有 20 个能在 Audition 中重新打开"
     },
     "alt:audition:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未测试"
+      "h": "1229dbd0e5c8",
+      "t": "未列出会话导入"
     },
     "alt:audition:compat.table.row[0].c[2]": {
       "h": "00cb26d6d465",
@@ -373,8 +373,8 @@
       "t": "20 个中有 20 个能在 Audition 中重新打开"
     },
     "alt:audition:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "未测试"
+      "h": "1229dbd0e5c8",
+      "t": "未列出会话导入"
     },
     "alt:audition:compat.table.row[1].c[2]": {
       "h": "a67a58621dab",

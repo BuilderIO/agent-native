@@ -1,4 +1,8 @@
-import { clipSlide, notecraftChecklist } from "../clips";
+import {
+  clipSlide,
+  notecraftChecklist,
+  notecraftSearchFivePages,
+} from "../clips";
 import { onenotePerformance } from "../onenote-performance";
 import type { AppGuide } from "../types";
 
@@ -85,7 +89,12 @@ export const notecraft: AppGuide = {
         {
           app: "Sending an editable notebook back",
           cells: [
-            { status: "unknown", text: "None found" },
+            {
+              status: "missing",
+              text: "No way back found",
+              source:
+                "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/how-to/move-your-notes.md",
+            },
             "We found **no way to send an editable notebook back to OneNote**. NoteCraft’s Mac desktop app keeps each page in a local folder.",
           ],
         },
@@ -144,7 +153,7 @@ export const notecraft: AppGuide = {
     {
       kind: "images",
       id: "searching-in-notecraft",
-      heading: "Can NoteCraft find my notes again?",
+      heading: "Can I search across pages without losing my place?",
       body: "**Search keeps your matches beside the open page.** You can move between results without starting over. Every page with our search word appeared in the list.\n\nWith extra setup, NoteCraft’s makers say you can also find printed words in Latin letters inside pictures. We haven’t tried that.",
       images: [
         {
@@ -153,6 +162,7 @@ export const notecraft: AppGuide = {
           alt: "NoteCraft with five search results for “mountain” beside a page",
         },
       ],
+      clip: notecraftSearchFivePages,
     },
   ],
   questions: [

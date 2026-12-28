@@ -81,8 +81,8 @@
       "t": "**직접 트리밍하는 작업은 번거로울 수 있습니다.** 동영상 전체를 편집한 한 사용자는 성능이 좋은 Linux 컴퓨터에서도 타임라인이 몹시 느렸다고 했습니다."
     },
     "rev:hyperframes:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급에서는 만점을 받습니다."
+      "h": "9312a55f2b27",
+      "t": "After Effects은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:hyperframes:method[1][0]": {
       "h": "6b3274f4ce67",
@@ -133,8 +133,8 @@
       "t": "HyperFrames는 비디오, 이미지, 오디오, 글꼴을 가져옵니다. After Effects에서 사용할 장면을 렌더링해 HyperFrames에 영상으로 넣거나, 애니메이션을 페이지로 다시 만드세요."
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "h": "1ad5a99adb92",
+      "t": "HeyGen 설명상 Lottie 지원"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",
@@ -177,16 +177,16 @@
       "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
-      "h": "f969d68c0c49",
-      "t": "새 숫자를 넣어 같은 동영상을 다시 만들 수 있나요?"
+      "h": "ecf3c2eeda58",
+      "t": "애니메이션 차트를 다시 만들지 않고 업데이트할 수 있나요?"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "90fb0088cb81",
-      "t": "**데이터에서 수치를 가져오는 템플릿으로 차트를 만들면 가능합니다.** 내년 수치를 입력하면 숫자와 막대, 연도가 바뀝니다."
+      "h": "4578848745b7",
+      "t": "**차트 템플릿은 새 데이터로 막대를 다시 그릴 수 있습니다.** 페리 보고서에서 2025년 수치를 2026년 수치로 교체하면 연도와 레이블, 막대 높이가 바뀝니다."
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "609137a6ef41",
-      "t": "레이아웃은 그대로 유지되므로 차트를 다시 만들 필요가 없습니다. 일반 영상은 이렇게 업데이트되지 않습니다."
+      "h": "1d02d342477d",
+      "t": "레이아웃은 그대로 유지됩니다. 이렇게 하려면 원본 템플릿이 필요한데, 내보낸 영상은 새 수치를 읽을 수 없기 때문입니다."
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "2026년 수치를 적용한 같은 막대 차트. 1월 520명에서 6월 870명으로 증가합니다"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "3f9dba1c7913",
-      "t": "**주간 영업 보고서**나 목록에 있는 사람마다 만드는 소개 영상에 적합합니다. 영상을 한 번만 만들 거라면 템플릿을 만드는 일이 추가 작업이 됩니다."
+      "h": "f6ea2615aaa2",
+      "t": "템플릿은 주간 매출 보고서나 목록에 있는 각 사람을 위한 맞춤 인트로에서 시간을 절약해 줍니다. 영상이 한 번만 필요하다면 템플릿을 만드는 일이 오히려 추가 작업이 됩니다."
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",
@@ -419,6 +419,10 @@
     "rev:hyperframes:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "측정 방식과 모든 실행 결과"
+    },
+    "rev:hyperframes:story:without-code.clip.alt": {
+      "h": "2917a143a5e2",
+      "t": "Autumn show 제목 카드의 HyperFrames Studio 미리보기에서 제목을 클릭하면 Inspector 설정이 열리고, 텍스트를 Winter show로, 크기를 58px에서 76px로 편집하면 미리보기가 실시간으로 업데이트되며, Autumn show를 58px로 복원하면 제목 선택이 해제됩니다"
     }
   }
 }

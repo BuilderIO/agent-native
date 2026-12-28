@@ -1,5 +1,10 @@
 import { afterEffectsPerformance } from "../after-effects-performance";
-import { clipSlide, effectcraftTilt3d, effectcraftTitle } from "../clips";
+import {
+  clipSlide,
+  effectcraftArctic,
+  effectcraftTilt3d,
+  effectcraftTitle,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -51,7 +56,7 @@ export const effectcraft: AppGuide = {
           app: "Published After Effects projects (.aep)",
           cells: [
             { status: "partial", text: "13 of 16 matched on opening" },
-            "All 16 opened. Three differed in nested composition settings, preview resolution or composition size and duration. These small files had no external footage.",
+            "All 16 projects opened, but none used external footage. Three had different settings for nested compositions, preview resolution or the size and duration of the composition.",
           ],
         },
         {
@@ -89,7 +94,7 @@ export const effectcraft: AppGuide = {
     "One person uses EffectCraft on a Mac too old for newer versions of After Effects. Another said each frame used more video memory when rendering on a graphics card.",
   method: [
     [
-      "After Effects is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "After Effects is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We graded opening only, using 16 small projects from Fortiche’s py-aep collection. We compared 40 compositions with their published data.",
@@ -126,7 +131,7 @@ export const effectcraft: AppGuide = {
       "We checked EffectCraft’s features against its documentation and source code. We tried the H.264 exports in the web edition (0.26.0) on M4 Mac minis, once by hand on macOS 26.6.2 and twice by script on 27.0.1.",
     ],
     [
-      "We exported a transparent ProRes 4444 title with its 0.27.0 Mac command-line tool and checked it over another clip with FFmpeg. Rendering a one-minute 1080p film on the CPU with that tool used about 8 GB of memory at its peak. We haven’t measured GPU rendering in the desktop app.",
+      "We exported a three-second ProRes 4444 title with the 0.27.0 Mac command-line tool. We checked one frame over a video in FFmpeg. The background showed through the half-transparent bar and stayed unchanged in clear areas. Rendering a one-minute 1080p film on the CPU with that tool used about 8 GB of memory at its peak. We haven’t measured GPU rendering in the desktop app.",
     ],
     [
       "We compared Arial titles in the web edition (0.26.0). The list of what an After Effects copy leaves out is pictured in 0.27.0, and the title over video in 0.26.0.",
@@ -176,11 +181,11 @@ export const effectcraft: AppGuide = {
     {
       kind: "story",
       id: "easing",
-      heading: "How much control do you get over movement?",
+      heading: "Can I control how a title speeds up and slows down?",
       blocks: [
         {
           text: [
-            "**You get much of what you’d reach for in After Effects.** You time each layer with keyframes, then shape its speed in a Graph Editor below the picture.",
+            "As in After Effects, keyframes set the timing for each layer. **The Graph Editor lets you shape the speed between keyframes.**",
           ],
         },
         {
@@ -190,7 +195,7 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "**If you don’t want to touch a graph, Easy Ease softens the start and end for you.** There’s also ",
+            "Easy Ease softens the start and end without making you edit the curve. There’s also ",
             {
               text: "motion blur and expressions such as wiggle",
               href: "https://github.com/storytold/effectcraft/blob/main/README.md",
@@ -252,18 +257,7 @@ export const effectcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes.** Put the title above your clip in the timeline, and it shows on top of the video.",
-          ],
-        },
-        {
-          images: [
-            {
-              label: "EffectCraft",
-              src: "/store-preview/guides/effectcraft-review/effectcraft-title.webp",
-              alt: "A white title over a drawn harbor at sunset in EffectCraft, with the title’s layer above harbor.mp4 in the timeline",
-              width: 2880,
-              height: 1800,
-            },
+            "**A title on a layer above your clip appears over the video.**",
           ],
         },
         {
@@ -273,10 +267,11 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "That worked when we exported from the command line. We haven’t tried it in the edition you install with Get.",
+            "The video underneath showed through a translucent bar in our title. We exported from the command line and combined the clips in FFmpeg. We haven’t tried this in the edition you install with Get.",
           ],
         },
       ],
+      clip: effectcraftArctic,
       credit: [
         "Source: ",
         {

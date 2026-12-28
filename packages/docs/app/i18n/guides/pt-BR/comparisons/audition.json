@@ -242,7 +242,7 @@
     },
     "alt:audition:app:soundcraft.slides[4].clip.alt": {
       "h": "bca578b26882",
-      "t": "Ampliando para mostrar uma gravação completa de um tom inventado de seis segundos no SoundCraft."
+      "t": "Aproximação para mostrar uma gravação completa de seis segundos com tons inventados no SoundCraft."
     },
     "alt:audition:app:soundcraft.rev.intro": {
       "h": "c686b025292e",
@@ -361,8 +361,8 @@
       "t": "20 de 20 reabriram no Audition"
     },
     "alt:audition:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "Não testado"
+      "h": "1229dbd0e5c8",
+      "t": "Nenhuma importação de sessão listada"
     },
     "alt:audition:compat.table.row[0].c[2]": {
       "h": "00cb26d6d465",
@@ -373,8 +373,8 @@
       "t": "20 de 20 reabriram no Audition"
     },
     "alt:audition:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "Não testado"
+      "h": "1229dbd0e5c8",
+      "t": "Nenhuma importação de sessão listada"
     },
     "alt:audition:compat.table.row[1].c[2]": {
       "h": "a67a58621dab",

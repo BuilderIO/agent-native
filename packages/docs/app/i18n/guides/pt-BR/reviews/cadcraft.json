@@ -145,8 +145,8 @@
       "t": "A maioria mostra uma única peça, e oito têm menos de 20 formas. Eles não mostram como um app lida com um conjunto completo de folhas de construção."
     },
     "rev:cadcraft:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "O AutoCAD é a referência para seu próprio formato, então não o testamos separadamente. Ele recebe nota máxima em Geral."
+      "h": "d9e977e6fe57",
+      "t": "O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:cadcraft:method[11][0]": {
       "h": "b05f22977fb7",
@@ -233,12 +233,12 @@
       "t": "Como verifico o tamanho de um furo sem indicação?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "e6f268ec7c28",
-      "t": "**Selecione o círculo para ler seu diâmetro.** Propriedades mostra o raio e o diâmetro."
+      "h": "dd74acb0f387",
+      "t": "Selecione o círculo e abra Properties para ver seu raio e diâmetro."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a6c2228c0abf",
-      "t": "Em uma placa separada com duas aberturas de ventilação, o furo esquerdo mediu 98 unidades de desenho. Isso significa 98 mm apenas se o desenho usar milímetros."
+      "h": "da2184807814",
+      "t": "O furo esquerdo da nossa placa de duas aberturas mediu 98 unidades de largura. **Isso só é 98 mm se o desenho usar milímetros.**"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -535,6 +535,14 @@
     "rev:cadcraft:story:draft-a-panel.credit[3]": {
       "h": "75d0c45c6c13",
       "t": "). Adicionamos a hachura."
+    },
+    "rev:cadcraft:story:check-a-hole.clip.alt": {
+      "h": "14ec6ba64a27",
+      "t": "O aplicativo web CADCraft mostra o desenho de uma placa com duas saídas de ventilação onde selecionar o círculo esquerdo abre Properties com Radius 49.0000 e Diameter 98.0000, e Escape limpa a seleção"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "O aplicativo web CADCraft com o DXF sintético Jubilee back panel onde a caixa de diálogo Hatch com ANSI31 pré-selecionado escolhe um ponto interno e preenche o painel com hachura deixando cada furo, rasgo e recorte livre, aproximando e afastando com a roda, e recolorear a hachura para ciano em Properties e desfazer duas vezes restaura o painel simples"
     }
   }
 }

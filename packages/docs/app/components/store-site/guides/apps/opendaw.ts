@@ -1,3 +1,4 @@
+import { opendawEditMelody, opendawSaving } from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -66,8 +67,8 @@ export const opendaw: AppGuide = {
         {
           app: "Project bundle (.odb)",
           cells: [
-            { status: "partial", text: "Can be saved" },
-            "You can save one from the website or the edition you install with Get. We haven’t checked whether it opens with its sounds on another Mac.",
+            { status: "verified", text: "Reopened on a second Mac" },
+            "On the website, all 16 audio tracks played on the second Mac. We didn’t test a transfer between editions.",
           ],
         },
       ],
@@ -82,7 +83,7 @@ export const opendaw: AppGuide = {
     "**Choose openDAW for beats and arrangements built around its own instruments**, especially if you’re starting out and don’t own plug-ins.\n\nMost people should use the openDAW website. The edition you install with Get needs developer tools and can’t record a microphone or MIDI keyboard.\n\n**Keep Ableton Live if you rely on VST plug-ins or assemble a vocal from several takes.**",
   method: [
     [
-      "Ableton Live is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Ableton Live is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
   ],
   credits: [
@@ -124,16 +125,16 @@ export const opendaw: AppGuide = {
     {
       kind: "story",
       id: "edit-a-melody",
-      heading: "How easy is it to edit a melody?",
+      heading: "Can I fix a wrong note without recording another take?",
       blocks: [
         {
           text: [
-            "**You can fix a wrong note without playing the whole part again.** Each note’s pitch, timing and loudness can change on its own.",
+            "**In the note editor, you can change one note’s pitch, timing or loudness.** The rest of the melody stays in place.",
           ],
         },
         {
           text: [
-            "That only works for parts made of notes. A recorded voice or guitar is audio, so you can trim or move it but not change its notes.",
+            "A recorded vocal or guitar part is a single piece of audio. You can trim it or move it, but you can’t edit individual notes this way.",
           ],
         },
         {
@@ -153,6 +154,7 @@ export const opendaw: AppGuide = {
           ],
         },
       ],
+      clip: opendawEditMelody,
       credit: ["openDAW Studio (AGPL-3.0-or-later)"],
     },
     {
@@ -167,15 +169,16 @@ export const opendaw: AppGuide = {
         },
         {
           text: [
-            "Without a bundle, the two editions keep separate copies, so a song you start in one won’t appear in the other.",
+            "On a second Mac, we opened the bundle in a fresh browser profile on the openDAW website. **All 16 audio tracks played, and the stereo WAV export matched the first Mac’s file byte for byte.**",
           ],
         },
         {
           text: [
-            "We haven’t checked whether a bundle opens with its sounds on another computer.",
+            "The website and the edition you install with Get keep separate libraries. We haven’t tried moving a bundle between them.",
           ],
         },
       ],
+      clip: opendawSaving,
     },
     {
       kind: "story",

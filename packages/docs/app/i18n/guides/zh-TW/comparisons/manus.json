@@ -604,14 +604,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:alternatives/manus:Manus:Performance.s": {
-      "h": "d278293de18f",
-      "t": "Manus 需要登入，因此我們無法將其納入本機指令測試。"
-    },
-    "gr:alternatives/manus:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前無法測試"
-    },
     "alt:manus:app:openclaw.rev.q[3].text": {
       "h": "8acc02fc683e",
       "t": "有時候在 openclaw 裡跟模型搏鬥很累。你選擇的主要模型是智慧和成本之間的平衡。大部分時候平衡得很好，直到有一天不平衡了。"
@@ -641,40 +633,64 @@
       "t": "OpenClaw 聊天畫面中有一張比較維多利亞和溫哥華費用的表格，後續還出現票價下降的提醒"
     },
     "orig:manus:perf.summary": {
-      "h": "9183e173fa67",
-      "t": "Hermes Agent 列出技能和開啟說明都更快。OpenClaw 則更快回到長對話中的最後一則訊息。我們測量的是本機指令，沒有向 AI 模型要求答案。"
+      "h": "890dd7b9a819",
+      "t": "Manus 在桌面訊息框中輸入文字的速度較快。OpenClaw 切換畫面的速度較快。我們沒有測量兩款助理回答的速度。"
     },
     "orig:manus:perf.scope": {
-      "h": "433120d6f232",
-      "t": "同一台 Mac 上，每項工作三輪的中位數 · 2026 年 12 月 27 日"
+      "h": "bec2f0036a3f",
+      "t": "在一台 Mac 上，每項工作的中間時間 · 輸入與刪除共五輪，畫面切換共三輪 · 2026年12月27日"
     },
     "orig:manus:perf.method": {
-      "h": "6592355cf3ef",
-      "t": "我們計時測量了 OpenClaw 2026.12.22 與 Hermes Agent 0.23.5。兩者都列出了一項本機測試技能，在啟動後顯示 /help 的結果，並重新開啟一段有 4,800 則訊息的已儲存對話。OpenClaw 使用本機閘道。Hermes 則指向本機位址，且未執行任何模型。我們在啟動指令時開始計時，並在清單完成、說明顯示，或最後一則訊息可見時停止計時。技能清單第一輪由 OpenClaw 先執行，後兩輪則由 Hermes 先執行。OpenClaw 在啟動與恢復對話的每一輪都先執行。兩項工作在第一輪時，Hermes 花的時間都是後面任一輪的兩倍以上。Hermes 啟動並顯示說明的範圍除以中位數為 132%，在 Hermes 中恢復對話則為 151%，在 OpenClaw 中恢復對話則為 32%。Hermes 的技能清單差異為 18%。"
+      "h": "d1e484a9a7c5",
+      "t": "我們在配備 M5 Pro 晶片且執行 macOS 27.2 的 MacBook Pro 上，使用 Manus 2.1.15 和 OpenClaw 2026.12.21 進行測試。我們以一段腳本在空的留言框中一次送出 2,000 次按鍵輸入，再以另一段送出刪除文字的按鍵。每段送出最多花費 0.17 秒。我們也合計了七次在留言框與空清單之間的切換，分別是 Manus 中的 Library 和 OpenClaw 中的 People。我們計時到每個字都可讀為止。測試後我們修正時間，排除 Manus 淡出效果的尾段。我們輪流讓不同應用程式先進行。輸入與刪除的時間差異最高達 22%，所以兩種操作各跑了五輪。"
     },
     "orig:manus:perf.limits": {
-      "h": "d705b95089c7",
-      "t": "我們測量的是本機指令。沒有 AI 模型產生答案，而且 Manus 需要登入。"
+      "h": "f71d9628ceed",
+      "t": "我們沒有送出任何訊息，而 OpenClaw 也沒有連接任何 AI 模型。Manus 得到 88.71 分，只差一點就達到 A 級。每次排除一輪後，Manus 的分數為 88.2 至 88.8，OpenClaw 為 84.5 至 87.1。兩者都維持 B 級。"
     },
     "orig:manus:perf.evidence": {
-      "h": "6e0238b889c7",
-      "t": "我們如何計時指令，以及每款應用程式的全部九次執行"
+      "h": "376ee62811ea",
+      "t": "我們如何為兩款應用程式和每一輪測試計時"
     },
     "cmp:manus:trial.scope": {
+      "h": "bec2f0036a3f",
+      "t": "在一台 Mac 上，每項工作的中間時間 · 輸入與刪除共五輪，畫面切換共三輪 · 2026年12月27日"
+    },
+    "cmp:manus:trial.summary": {
+      "h": "890dd7b9a819",
+      "t": "Manus 在桌面訊息框中輸入文字的速度較快。OpenClaw 切換畫面的速度較快。我們沒有測量兩款助理回答的速度。"
+    },
+    "cmp:manus:trial.method": {
+      "h": "b06aeabb0448",
+      "t": "我們在配備 M5 Pro 晶片且執行 macOS 27.2 的 MacBook Pro 上，使用 Manus 2.1.15 和 OpenClaw 2026.12.21 進行測試。我們以一段腳本在空的留言框中一次送出 2,000 次按鍵輸入，再以另一段送出刪除文字的按鍵。每段送出最多花費 0.17 秒。我們也合計了七次在留言框與空清單之間的切換，分別是 Manus 中的 Library 和 OpenClaw 中的 People。我們計時到每個字都可讀為止。測試後我們修正時間，排除 Manus 淡出效果的尾段。我們輪流讓不同應用程式先進行。輸入與刪除的時間差異最高達 22%，所以兩種操作各跑了五輪。我們沒有送出任何訊息，而 OpenClaw 也沒有連接任何 AI 模型。Manus 得到 88.71 分，只差一點就達到 A 級。每次排除一輪後，Manus 的分數為 88.2 至 88.8，OpenClaw 為 84.5 至 87.1。兩者都維持 B 級。"
+    },
+    "cmp:manus:trial.gn[Manus]": {
+      "h": "ed382dcb93b9",
+      "t": "我們比較了 Manus 的留言框和選單與 OpenClaw 的留言框和選單。我們沒有計時 AI 回覆。"
+    },
+    "cmp:manus:trial.gn[OpenClaw]": {
+      "h": "e22ec41ddf72",
+      "t": "OpenClaw 在與 Manus 的桌面控制比較中獲得 B 級，在與 Hermes Agent 的終端機命令比較中獲得 C 級。表格顯示的是桌面評級。"
+    },
+    "cmp:manus:trial.gn[Hermes Agent]": {
+      "h": "d5dc5b0b8ab8",
+      "t": "Hermes Agent 在與 OpenClaw 的終端機命令比較中獲得 B 級。我們沒有測量 Hermes Agent 與 Manus 的速度。"
+    },
+    "cmp:manus:add[0].method": {
+      "h": "182fb2d385d0",
+      "t": "我們測試了 OpenClaw 2026.12.22 和 Hermes Agent 0.23.5。兩者都列出一個本機測試技能，顯示在啟動後 /help 的結果，並重新開啟一段包含 4,800 則訊息的已儲存對話。OpenClaw 使用本機閘道。Hermes 指向一個沒有模型執行的本機位址。我們在啟動指令時開始計時，在清單完成、說明顯示，或最後一則訊息可見時停止計時。就技能清單而言，第一輪由 OpenClaw 先進行，第二輪和第三輪由 Hermes 先進行。每一輪的啟動和恢復對話都由 OpenClaw 先進行。Hermes 在第一輪執行這兩項工作所花的時間，是後面每一輪的兩倍以上。以範圍除以中位數來看，Hermes 啟動並顯示說明為 132%，Hermes 恢復對話為 151%，OpenClaw 恢復對話為 32%。Hermes 的技能清單差異為 18%。Manus 不屬於這次測試。"
+    },
+    "cmp:manus:add[0].gn[Manus]": {
+      "h": "f04fe9b8973c",
+      "t": "Manus 不屬於這次測試。"
+    },
+    "cmp:manus:add[0].scope": {
       "h": "433120d6f232",
       "t": "同一台 Mac 上，每項工作三輪的中位數 · 2026 年 12 月 27 日"
     },
-    "cmp:manus:trial.summary": {
+    "cmp:manus:add[0].summary": {
       "h": "9183e173fa67",
       "t": "Hermes Agent 列出技能和開啟說明都更快。OpenClaw 則更快回到長對話中的最後一則訊息。我們測量的是本機指令，沒有向 AI 模型要求答案。"
-    },
-    "cmp:manus:trial.method": {
-      "h": "6592355cf3ef",
-      "t": "我們計時測量了 OpenClaw 2026.12.22 與 Hermes Agent 0.23.5。兩者都列出了一項本機測試技能，在啟動後顯示 /help 的結果，並重新開啟一段有 4,800 則訊息的已儲存對話。OpenClaw 使用本機閘道。Hermes 則指向本機位址，且未執行任何模型。我們在啟動指令時開始計時，並在清單完成、說明顯示，或最後一則訊息可見時停止計時。技能清單第一輪由 OpenClaw 先執行，後兩輪則由 Hermes 先執行。OpenClaw 在啟動與恢復對話的每一輪都先執行。兩項工作在第一輪時，Hermes 花的時間都是後面任一輪的兩倍以上。Hermes 啟動並顯示說明的範圍除以中位數為 132%，在 Hermes 中恢復對話則為 151%，在 OpenClaw 中恢復對話則為 32%。Hermes 的技能清單差異為 18%。"
-    },
-    "cmp:manus:trial.gn[Manus]": {
-      "h": "4ff5deb98fb8",
-      "t": "Manus 需要登入。我們只計時測量了 OpenClaw 與 Hermes Agent 中的本機指令。"
     }
   }
 }

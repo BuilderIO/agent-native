@@ -509,8 +509,8 @@
       "t": "**Keine der drei überträgt eine komplette Lightroom-Bibliothek unverändert.** RAW-Dateien öffnen sich breit, aber Kataloge, Smart Collections und Farbwiedergabe unterscheiden sich."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "12287c6962b9",
-      "t": "Wir haben RAW-Dateien geöffnet, aber den Import von Katalogen oder XMP nicht getestet. LightCraft zeigt einige Dateien von Nikon, Olympus und OM System nur als Vorschau an."
+      "h": "0a9360aa4fa4",
+      "t": "LightCraft hat ein XMP-Preset auf einem Mac angewendet. Wir haben nicht versucht, einen Katalog zu importieren oder Bearbeitungen aus einer XMP-Datei neben einem RAW-Foto zu lesen. LightCraft öffnet manche Dateien von Nikon, Olympus und OM System nur als Vorschauen."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -549,8 +549,8 @@
       "t": "Smart Collections werden zu gewöhnlichen Alben. Einzelne RAW-Exporte funktionierten bis zu 42 MP, aber **Fotos mit 45 bis 60 MP und Stapel mit einem 42-MP-Foto ließen die Web-App ohne Warnung abstürzen**."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "fadeeb627d97",
-      "t": "Kein bestätigter Katalogimport"
+      "h": "60d8b1ef6970",
+      "t": "Kein Katalogimport aufgeführt"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
@@ -737,12 +737,12 @@
       "t": "Adobe Lightroom und LightCraft bieten beide Zuschnitt und Regler für schiefe Wände. LightCrafts automatische Begradigung kann bei echten Gebäuden danebenliegen, sodass Sie möglicherweise die Regler brauchen. darktable kann konvergierende vertikale und horizontale Linien selbst erkennen und begradigen. Alternativ zeichnen Sie die Linien und stellen die Regler von Hand ein. RawTherapee bietet Zuschnitt und Perspektivkorrektur mit Hilfslinien."
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "c98405d9ca3a",
-      "t": "Die Desktop-App von LightCraft importiert sie, kann aber Adobes eigene Farbprofil-Dateien nicht lesen, sodass Presets, die von einem solchen abhängen, anders aussehen oder keine sichtbare Wirkung haben können. darktable importiert Lightroom-Preset-Dateien nicht als Presets. Es kann einige Bearbeitungen lesen, etwa Belichtung und Zuschnitt, aus der kleinen Einstellungsdatei (XMP), die Lightroom neben einem Foto speichert, aber seine Entwickler warnen, dass das Ergebnis nicht exakt übereinstimmen wird. RawTherapee lädt seine eigenen PP3-Profile; wir fanden keine Möglichkeit, Lightroom-Presets zu laden."
+      "h": "a607b5058386",
+      "t": "Auf einem Mac hat LightCraft Belichtung und Kontrast aus einem XMP-Preset angewendet. Presets, die ein separates Adobe-Farbprofil benötigen, können anders aussehen oder keine sichtbare Wirkung haben. darktable importiert keine Lightroom-Preset-Dateien als Presets. Es kann manche Bearbeitungen, etwa Belichtung und Zuschnitt, aus der kleinen Einstellungsdatei (XMP) lesen, die Lightroom neben einem Foto speichert, auch wenn seine Entwickler warnen, dass das Ergebnis nicht genau übereinstimmen wird. RawTherapee lädt seine eigenen PP3-Profile; wir haben keine Möglichkeit gefunden, Lightroom-Presets zu laden."
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "bcfe4837f116",
-      "t": "In Lightroom und LightCraft können Sie ein bearbeitetes Foto als JPEG speichern und Größe und Qualität wählen. Die Web-App von LightCraft exportierte einzelne RAW-Fotos bis zu 42 Megapixeln in voller Größe, stürzte aber bei den getesteten Einzeldateien mit 45 bis 60 Megapixeln und wiederholt bei Stapeln mit einem 42-Megapixel-Foto ab. darktable und RawTherapee exportieren ebenfalls JPEGs in voller Größe mit Ihrer gewählten Größe und Qualität."
+      "h": "2c5f9a989c55",
+      "t": "Alle vier Apps lassen Sie JPEG-Größe und -Qualität wählen. Die Web-App von LightCraft in Version 0.23.0 exportierte einzelne RAW-Fotos bis zu 42 Megapixel in voller Größe. Sie stürzte wiederholt bei Stapelverarbeitungen mit einem 42-Megapixel-Foto ab und bei jedem einzelnen Export, den wir von 45 bis 60 Megapixel versuchten."
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",

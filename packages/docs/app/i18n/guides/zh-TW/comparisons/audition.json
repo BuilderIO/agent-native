@@ -242,7 +242,7 @@
     },
     "alt:audition:app:soundcraft.slides[4].clip.alt": {
       "h": "bca578b26882",
-      "t": "放大畫面，顯示一段完整、虛構的六秒 SoundCraft 音訊錄音。"
+      "t": "放大 SoundCraft 畫面，顯示一段自行創作的六秒完整音調錄音。"
     },
     "alt:audition:app:soundcraft.rev.intro": {
       "h": "c686b025292e",
@@ -361,8 +361,8 @@
       "t": "20 個中有 20 個可在 Audition 中重新開啟"
     },
     "alt:audition:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "尚未測試"
+      "h": "1229dbd0e5c8",
+      "t": "未列出工作階段匯入"
     },
     "alt:audition:compat.table.row[0].c[2]": {
       "h": "00cb26d6d465",
@@ -373,8 +373,8 @@
       "t": "20 個中有 20 個可在 Audition 中重新開啟"
     },
     "alt:audition:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "尚未測試"
+      "h": "1229dbd0e5c8",
+      "t": "未列出工作階段匯入"
     },
     "alt:audition:compat.table.row[1].c[2]": {
       "h": "a67a58621dab",

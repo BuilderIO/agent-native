@@ -93,8 +93,8 @@
       "t": "XLOOKUP 和 FILTER 都能運作，更改數量也會更新總計。報價顯示 30% 的訂金，銷售範例顯示總計 22,574，其中南方為 9,698。"
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel 是自家格式的參考標準，因此我們沒有另外測試。它在「整體」項目中獲得滿分。"
+      "h": "00cc0b0646ca",
+      "t": "Excel 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",
@@ -145,12 +145,12 @@
       "t": "Univer 將 **Excel 匯入和匯出列為商業功能**，每月 $99 起。我們尚未試用商業版。"
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "未檢查就貼上儲存格"
+      "h": "688a964d1bf3",
+      "t": "已貼到不同儲存格"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "我們尚未嘗試以這種方式移轉清單。"
+      "h": "e5652ab291dc",
+      "t": "我們貼上了一個虛構的小清單，每個值都進到各自的儲存格。"
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -161,8 +161,8 @@
       "t": "Univer Sheets 在開發人員加入儲存功能前，不會儲存任何內容。**請在客戶使用前決定變更的儲存位置。**"
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "我可以建立報價工具嗎？"
+      "h": "b91e1d95022a",
+      "t": "客戶能在我的網站上為訂單估價嗎？"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "。"
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Univer 適合用於銷售報表嗎？"
+      "h": "ab324347d7dd",
+      "t": "我能看出某個地區的銷售額由哪些訂單組成嗎？"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -555,6 +555,26 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "Univer Sheets 的功能評分從 D 升到 C，因為我們現在會為開發商在付費商業版中銷售的功能給半分。免費版沒有變更。"
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "Univer Sheets 顯示一張虛構的倉庫供應表，並開啟 Quick pivot 面板。切換到 Quick pivot 標籤頁後，會顯示各倉庫與項目的箱數總計，之後畫面回到 Sheet1。"
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "Univer Sheets 鳥類計數表中，在 Pine Ridge 空白的 Annual 儲存格輸入 =SUM(B2:E2)，按下 Enter 計算出 190，點選該儲存格會顯示公式而 190 仍保持顯示，然後刪除即可恢復空白儲存格"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Univer Sheets 虛構的 Regional sales 表格中，Region 篩選下拉選單清除選取並僅勾選 West，按下 Confirm 後只剩下三筆 West 訂單，然後 Select All 和 Confirm 恢復全部九筆訂單"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "本機 loopback 的虛構 Northwind Furniture 報價頁面中執行 Univer Sheets 0.6.6，把 Oak side chair 數量從 4 改為 5 會把表格旁的即時總價更新為 $3,360、定金更新為 $1,008，然後復原即恢復 $3,140"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "本機 loopback 中的 Univer Sheets 1.6.3 裡選取了一張虛構的 Regional sales 表，右擊 Quick pivot 項會開啟帶推斷出的 Region、Month 和 Sales 欄位免費外掛側邊欄，Update pivot 寫出總計為 Grand Total 3,767 的彙總表，然後復原即回到原表"
     }
   }
 }

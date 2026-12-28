@@ -101,16 +101,16 @@
       "t": "drawDB 中自製的植物園架構。在側邊欄展開 gardens 資料表並點選 Add column，資料表卡片會新增第五列，Problems 數字從 0 增至 2；接著復原並收合後，架構便會回到原本狀態。"
     },
     "rev:drawdb:slides[1].alt": {
-      "h": "58b8963e96c6",
-      "t": "drawDB 中虛構港口架構的匯出對話框。"
+      "h": "a531c3f8988c",
+      "t": "在 drawDB 中，「Export as」選單會開啟 DBML 選項，適用於航班資料庫。"
     },
     "rev:drawdb:slides[1].clip.alt": {
-      "h": "58b8963e96c6",
-      "t": "drawDB 中虛構港口架構的匯出對話框。"
+      "h": "a531c3f8988c",
+      "t": "在 drawDB 中，「Export as」選單會開啟 DBML 選項，適用於航班資料庫。"
     },
     "rev:drawdb:perf": {
-      "h": "f659e7eab512",
-      "t": "若是經常重開的大型圖表，**drawDB 在重新開啟或重新排列資料表之後，都能讓我們更快回到工作狀態。** ChartDB 僅在匯入 SQL 檔案後較快。\n\n在 drawDB 中，圖表會很快出現，接著頁面會凍結一段時間。我們的測時包含這段等待。\n\n較小的圖表表現可能不同。我們另外以 1,600 張資料表測試了 dbdiagram.io 與 drawDB 的比較。"
+      "h": "3cfb9a86eaeb",
+      "t": "**有 1,600 張表時，dbdiagram.io 在匯入後和排列後最先就緒。ChartDB 則在重新命名欄位或刪除資料表後最先就緒。**\n\ndrawDB 顯示圖表很快，但隨後頁面會凍結一陣子。我們的計時包含這段等待時間。\n\n較小的圖表表現可能不同。"
     },
     "rev:drawdb:method[0][0]": {
       "h": "7b8fafd1174b",
@@ -129,8 +129,8 @@
       "t": "我們無法確認 dbdiagram.io 是否能在您自己的伺服器上執行，因此這項未給分。無論如何，它的「功能」評分都是 C。"
     },
     "rev:drawdb:method[4][0]": {
-      "h": "d2b94b2babcd",
-      "t": "dbdiagram.io 自有格式的參考標準就是 dbdiagram.io，因此我們沒有另外測試。在「整體」評分中，此項視為滿分。"
+      "h": "26db9a1188f3",
+      "t": "dbdiagram.io 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:drawdb:method[5][0]": {
       "h": "a6fef926528c",
@@ -209,8 +209,8 @@
       "t": "drawDB 的 DBML 匯出程式碼會包含附加在資料表和欄位上的備註，但不會包含區域和便利貼。**請儲存 drawDB 專案檔案**，以保留這些內容。"
     },
     "rev:drawdb:story:type-or-click.heading": {
-      "h": "234429b09a68",
-      "t": "用滑鼠還是程式碼操作 drawDB 比較方便？"
+      "h": "314c485dc02a",
+      "t": "我能靠輸入表格定義來建立圖表嗎？"
     },
     "rev:drawdb:story:type-or-click.b[0].t[0]": {
       "h": "994e528009cb",
@@ -225,8 +225,8 @@
       "t": "drawDB 會保留我的資料庫結構嗎？"
     },
     "rev:drawdb:story:sql.b[0].t[0]": {
-      "h": "6b337008839d",
-      "t": "**SQL 匯入可能在沒有警告的情況下捨棄檢視。** 表格可能會帶入，但身為已儲存查詢的檢視卻缺失（我們的 PostgreSQL 檔案就是如此；一名 SQLite 使用者也回報了相同問題）。"
+      "h": "ecb5aa69fbee",
+      "t": "**SQL 匯入可能會無聲無息地捨棄檢視。**我們的 PostgreSQL 檔案帶入了表格，卻遺失了一個檢視，也就是使用這些表格的已儲存查詢。一位 SQLite 使用者回報了同樣的問題。"
     },
     "rev:drawdb:story:sql.b[1].t[0]": {
       "h": "dec27a92c91f",
@@ -249,12 +249,12 @@
       "t": "匯入的欄位預設值可以信任嗎？"
     },
     "rev:drawdb:story:empty-default.b[0].t[0]": {
-      "h": "5031f1fad721",
-      "t": "**即使能開啟的匯入，也可能遺失欄位的預設值。** 空字串預設值可能遺失，文字預設值卻能保留。"
+      "h": "fe599b1f72cb",
+      "t": "**drawDB 匯入時可能會捨棄空字串預設值。**在我們的範例書籍表格中，note 欄位的「預設值」欄位回來後是空白的。含有文字的預設值則保留了下來。"
     },
     "rev:drawdb:story:empty-default.b[1].t[0]": {
-      "h": "6233c7b4cb60",
-      "t": "請將原始 DBML 與匯入的圖表放在一起。產生 SQL 前，請比對預設值。"
+      "h": "ae0869feeabd",
+      "t": "空白欄位看起來無害，但這個區別很重要。即使您省略該欄位，空字串也會為新列填入值。"
     },
     "rev:drawdb:story:empty-default.b[2].img[0].alt": {
       "h": "df51fd741ffd",
@@ -285,8 +285,8 @@
       "t": "我可以私下分享 drawDB 圖表嗎？"
     },
     "rev:drawdb:story:share.b[0].t[0]": {
-      "h": "514cefc1b2f2",
-      "t": "**若要私下分享圖表，直接傳送檔案比較安全。**drawDB 的程式碼顯示，開啟 Share 時，可能會在您傳送連結前先將副本上傳到網路。dbdiagram.io 表示，新圖表預設為私人。"
+      "h": "bb7bfc8818a3",
+      "t": "**直接傳送檔案，才是私人圖表的較安全選擇。** 選擇「File → Export as → DBML」即可傳送資料表定義。drawDB 的程式碼顯示，打開「Share」可能會在你傳送連結之前，就先把副本放到網路上。dbdiagram.io 表示新圖表預設為私人圖表。"
     },
     "rev:drawdb:story:share.credit[0]": {
       "h": "6d490c2eb895",
@@ -365,8 +365,8 @@
       "t": "drawDB 畫資料庫圖表比 Lucidchart 好嗎？"
     },
     "rev:drawdb:qa[5][1]": {
-      "h": "aad7ec8dae40",
-      "t": "**如果您從 SQL 或 DBML 開始，請選 drawDB。**Lucidchart 也支援流程圖和組織架構圖。如果您要把 Lucidchart 的資料庫圖表移過來，請保留圖片以供參考。Lucid 的說明頁指出，匯出的 SQL 不包含資料表之間的連線。"
+      "h": "3580208c30b0",
+      "t": "**如果您從 SQL 或 DBML 開始，請選 drawDB。**Lucidchart 也支援流程圖和組織架構圖。如果您要把 Lucidchart 的資料庫圖表移過來，請保留圖片以供參考。Lucid 的說明頁指出，匯出的 SQL 不包含資料表之間的連線。我們的免費帳戶也沒有給出任何 drawDB 能用的 SQL 檔案。"
     },
     "rev:drawdb:qa[5][2]": {
       "h": "2f97d16b1e01",
@@ -437,20 +437,20 @@
       "t": "比較 dbdiagram.io 的替代方案"
     },
     "orig:dbdiagram-io:perf.summary": {
-      "h": "00eb61796ce8",
-      "t": "如果您經常重新開啟或調整大型圖表中的資料表，**drawDB 讓我們更快回到工作。**匯入 SQL 檔案後，ChartDB 的速度較快，約需 10 秒，drawDB 則需 32 秒。\n\n在 drawDB 中，圖表每次都會在兩秒內顯示，但接著頁面會停止回應一段時間。我們的計時包含了這段等待時間。\n\n較小的圖表可能會有不同表現。我們沒有測量 dbdiagram.io 的速度。"
+      "h": "3cfb9a86eaeb",
+      "t": "**有 1,600 張表時，dbdiagram.io 在匯入後和排列後最先就緒。ChartDB 則在重新命名欄位或刪除資料表後最先就緒。**\n\ndrawDB 顯示圖表很快，但隨後頁面會凍結一陣子。我們的計時包含這段等待時間。\n\n較小的圖表表現可能不同。"
     },
     "orig:dbdiagram-io:perf.scope": {
-      "h": "aecd04a902a6",
-      "t": "頁面恢復可操作前的中位時間，每項工作各測三次 · 2026 年 12 月 26 日"
+      "h": "5fb00ff78515",
+      "t": "頁面再次可用的中位時間，各進行四或五輪 · 2026 年 12 月 27 日"
     },
     "orig:dbdiagram-io:perf.method": {
-      "h": "36c907022e8d",
-      "t": "我們在本機從原始碼執行 drawDB 1.9.0 和 ChartDB 1.21.0 的公開版本。Get 安裝的 drawDB 版本略有不同。ChartDB 的網站在較長的工作階段中會要求您登入。我們將 Mac 中斷網路連線，並讓兩個應用程式使用相同的自製資料庫，其中有 2,000 個資料表、7,999 個欄位和 1,999 個連結。2026 年 12 月 26 日，我們在一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 27.0.1）上使用沒有顯示視窗的 Chrome 159。每項工作各測量三次，取中間值；每項工作允許 0.1 秒，再依此扣分。"
+      "h": "55d0964ba279",
+      "t": "我們給三者相同的虛構資料庫，包含 1,600 張表和 1,599 個關聯。我們使用未登入的 dbdiagram.io 網站，以及在本機以原始碼運行的公開版本 drawDB 1.9.0 和 ChartDB 1.21.0。透過「Get」安裝的 drawDB 版本略有不同。我們在一台 Mac mini（M4，10 核心，16 GB 記憶體，macOS 26.7.4）上使用無可見視窗的 Chrome 159 進行測試，日期為 2026 年 12 月 27 日。每項工作的計時採用中位時間，dbdiagram.io 進行五輪，其他兩者進行四輪，並且每項工作允許 0.1 秒的寬限，之後才扣分。"
     },
     "orig:dbdiagram-io:perf.limits": {
-      "h": "92c46bd0106d",
-      "t": "每次計時從按下 Import、重新載入頁面，或第一次按下排列按鈕開始，直到頁面再次可操作為止：完整圖表已顯示、頁面有回應，而且接下來兩秒內沒有開始超過一秒的凍結。如果發生凍結，計時會算到凍結結束。drawDB 顯示完整圖表的速度較快，匯入後需 1.5 秒，重新載入後需 1.7 秒，排列後需 1.3 秒。ChartDB 分別需 10.1、34.4 和 29.7 秒。這些時間不計入評分。drawDB 顯示圖表後，頁面會停止回應：匯入後先約 6 秒，再約 22 秒；重新載入後約 24 秒；排列後約 5 秒。ChartDB 在重新載入和排列時，圖表完成前，頁面也會停止回應超過 20 秒。重新載入後，ChartDB 約 12 秒會先顯示資料表方框，但欄位尚未顯示。兩個應用程式開始排列時的圖面不同。drawDB 從亂序的 2,000 個資料表開始；ChartDB 則從匯入 SQL 後生成的長條排列開始，因為它無法載入已儲存的版面。drawDB 只需按一下，ChartDB 則需按兩下。我們測量圖表區域和頁面的回應狀態，不計入選取外框、工具提示和狀態文字。離線時，drawDB 有幾個圖示和 ChartDB 的網頁字型未顯示，但資料表和連線都完整。不同的 AI 讀取器在不知道應用程式和計時結果的情況下，比較了圖表。"
+      "h": "8af72af0cfe4",
+      "t": "每次計時從第一次點擊或按鍵之前開始，到頁面再次可供使用為止：圖表已完成顯示，頁面能正常回應，且接下來的兩秒內不會出現超過一秒的凍結。如果出現凍結，則以凍結結束的時間為準。在 dbdiagram.io 中，重新命名和刪除都在文字中進行。我們用一次全部取代（Replace All）刪除了資料表及其關聯，另外兩款則有刪除按鈕。每款應用程式都從各自的初始版面排列資料表。由於 dbdiagram.io 需要帳號才能重新開啟已儲存的圖表，我們沒有對重新開啟已儲存圖表計時。在我們 12 月 26 日的測試中，重新開啟後 drawDB 比 ChartDB 更快就緒。第 3 輪之後，我們不再計入任何人看不見的顏色變化。這縮短了 ChartDB 的三個時間。無論如何，它都得到 D 級。"
     },
     "orig:dbdiagram-io:perf.evidence": {
       "h": "807d499e54d6",
@@ -579,6 +579,22 @@
     "rev:drawdb:note:no-account": {
       "h": "6a95c0482f3f",
       "t": "有一位 dbdiagram.io 使用者表示，匯出時需要登入。drawDB 不需帳戶就能儲存 PNG。"
+    },
+    "rev:drawdb:story:share.clip.alt": {
+      "h": "2c5073bba096",
+      "t": "本機 loopback 自架 drawDB 1.9.0 裡有一張由 airlines、airports 和 flights 組成的合成航班圖，File 和 Export as 開啟子選單並反白 DBML，然後按下 Escape 並單擊空白畫布關閉選單回到圖上且不觸發任何匯出"
+    },
+    "rev:drawdb:story:sql.clip.alt": {
+      "h": "56caf2e9145a",
+      "t": "drawDB 網頁編輯器匯入一個包含三張表和一個檢視的虛構 PostgreSQL 檔案，顯示 Tables (3)、Views (0) 和 Problems 0 且沒有任何警告，然後全部清除回到空白畫布"
+    },
+    "rev:drawdb:story:empty-default.clip.alt": {
+      "h": "836f5c302be4",
+      "t": "drawDB 編輯器中匯入了 PostgreSQL 的 books 表，單擊 note 欄位會顯示 Default: Not set 提示，這是空字串預設值匯入之後的結果，而 status 保留了 Default: draft"
+    },
+    "rev:drawdb:story:type-or-click.clip.alt": {
+      "h": "8c9fdff7cb34",
+      "t": "drawDB 編輯器裡 authors 和 books 的 DBML 在兩張表圖旁，輸入 loans 表塊會即時加入 loans 卡片及其指向 books 的外鍵，然後復原即恢復兩張表圖"
     }
   }
 }

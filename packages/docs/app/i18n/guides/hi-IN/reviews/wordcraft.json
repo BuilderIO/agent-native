@@ -137,8 +137,8 @@
       "t": "WordCraft का Features ग्रेड B से C हो गया, क्योंकि PDF एक्सपोर्ट और दो ड्राफ़्ट की तुलना को अब आंशिक रूप से उपलब्ध माना गया है। Mac ऐप में छोटे दस्तावेज़ का PDF एक्सपोर्ट काम कर गया, लेकिन वेब वर्शन से हमें कोई फ़ाइल नहीं मिली। दो ड्राफ़्ट की तुलना के लिए WordCraft का डेस्कटॉप ऐप चाहिए।"
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word अपने फ़ॉर्मैट के लिए मानक है, इसलिए हमने उसका अलग परीक्षण नहीं किया। Overall में इसे पूरे अंक मिलते हैं।"
+      "h": "240adf17ba04",
+      "t": "Word अपने फ़ॉर्मैट का मानक है, इसलिए उसकी संगतता में “मूल फ़ॉर्मैट” लिखा है। समग्र ग्रेड में इसे नहीं गिना जाता।"
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",
@@ -245,12 +245,12 @@
       "t": "टेक्स्ट को कवर करती टिप्पणियों की एक समीक्षक की रिपोर्ट"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "क्या पेज नंबरों पर भरोसा किया जा सकता है?"
+      "h": "f525fe36b336",
+      "t": "क्या पेज ब्रेक पर तालिका के शीर्षक एक साथ रहते हैं?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**अगर कोई सहकर्मी किसी पेज का ज़िक्र करे, तो टेबल का शीर्षक खोजें।** पेजों की कुल संख्या समान होने पर भी कोई टेबल अगले पेज पर जा सकती है।"
+      "h": "d2727fd42fc3",
+      "t": "**पेज ब्रेक पर तालिका के शीर्षक जांचें।** 13 पृष्ठों के एक शोधपत्र में Word ने कॉलम शीर्षकों को एक साथ रखा। WordCraft ने ‘Percentage’ को एक पृष्ठ के निचले हिस्से में और ‘(%)’ को अगले पृष्ठ के शीर्ष पर छोड़ दिया।"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,32 +265,28 @@
       "t": "आप सेल मर्ज कर सकते हैं, पंक्तियाँ क्रमबद्ध कर सकते हैं और शीर्षक दोहरा सकते हैं। उपयोगकर्ताओं ने **खिसकती कॉलम चौड़ाइयों और टेबल स्टाइल बदलने में परेशानी** बताई।\n\nएक चौड़ी तस्वीर टेक्स्ट के दो कॉलमों के ऊपर बैठ सकती है। WordCraft तस्वीरों के आसपास टेक्स्ट रैपिंग सूचीबद्ध करता है, लेकिन यह Word चार्ट केवल दिखा सकता है, संपादित नहीं कर सकता है।"
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "WordCraft में यात्रा की तारीखों की एक तालिका, जिसके ऊपर तालिका के टूल खुले हैं।"
+      "h": "2fe90dec664f",
+      "t": "WordCraft में रेल यात्रा कार्यक्रम में गंतव्य स्तंभ को चौड़ा करना"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
+      "h": "1dc1f8524447",
+      "t": "तालिका समस्याओं के बारे में खुली रिपोर्टों में शामिल है "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": "। तालिका की समस्याओं की रिपोर्टें खुली हैं: "
+      "h": "4950bfec9577",
+      "t": "टेबल स्टाइल"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[2]": {
-      "h": "4950bfec9577",
-      "t": "तालिका की शैलियाँ"
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "6201111b83a0",
       "t": " और "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "0e4b5f08a787",
       "t": "कॉलम की चौड़ाई"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "cdb4ee2aea69",
-      "t": "।"
+      "t": "."
     },
     "rev:wordcraft:story:long-documents.heading": {
       "h": "4208384d1537",
@@ -763,6 +759,14 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Linux ऐप स्टोर समीक्षाएँ, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "Review टैब पर WordCraft वेब एडिटर एक काल्पनिक स्टूडियो किराया समझौते में ट्रैक किए गए संपादन स्वीकार करता है जिससे शुल्क $850 प्रति माह पढ़ा जाता है, जबकि दूसरे समीक्षक के निशान और टिप्पणी बनी रहती है, फिर मूल ट्रैक किए गए परिवर्तनों पर वापस Undo किया जाता है"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "काल्पनिक Winter Light Archive Report के साथ WordCraft web 0.21.0 जहाँ References और Table of Contents दस्तावेज़ के शीर्ष पर शीर्षकों से Automatic Table 1 सामग्री सूची बनाता है, फिर Undo करने से वह शुरुआती दृश्य में वापस हट जाती है"
     }
   }
 }

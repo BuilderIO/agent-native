@@ -509,8 +509,8 @@
       "t": "**三款都無法完整原樣搬移 Lightroom 影庫。** RAW 檔案普遍可開啟，但目錄、Smart Collections 和色彩渲染不同。"
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "12287c6962b9",
-      "t": "我們開啟了 RAW 檔案，但沒有測試型錄或 XMP 匯入。LightCraft 只能以預覽方式開啟部分 Nikon、Olympus 和 OM System 檔案。"
+      "h": "0a9360aa4fa4",
+      "t": "LightCraft 在 Mac 上套用了 XMP 預設集。我們沒有試著匯入目錄，也沒有試著讀取 RAW 照片旁 XMP 檔案中的編輯。LightCraft 只能以預覽方式開啟部分 Nikon、Olympus 與 OM System 檔案。"
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -549,8 +549,8 @@
       "t": "智慧型相簿會變成普通相簿。單張 RAW 匯出在最高 42 MP 時可以正常運作，但**45 到 60 MP 的照片，以及含有一張 42 MP 照片的批次，都讓網頁應用程式無預警當機**。"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "fadeeb627d97",
-      "t": "沒有確認的目錄匯入功能"
+      "h": "60d8b1ef6970",
+      "t": "未列出目錄匯入"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
@@ -737,12 +737,12 @@
       "t": "Adobe Lightroom 和 LightCraft 都有裁切功能和校正牆面傾斜的滑桿。LightCraft 的自動拉直功能在實際建築照片上可能不準，因此您可能需要使用滑桿。darktable 能自行找出收斂的垂直線和水平線並拉直，也可以由您手動畫線並設定滑桿。RawTherapee 提供裁切控制項，以及搭配參考線的透視校正功能。"
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "c98405d9ca3a",
-      "t": "LightCraft 桌面版可匯入它們，但無法讀取 Adobe 自己的色彩描述檔，因此依賴色彩描述檔的預設集外觀可能不同，甚至看不出效果。darktable 不會把 Lightroom 預設檔當作預設集匯入。它可從 Lightroom 在照片旁儲存的小型設定檔（XMP）讀取部分編輯，例如曝光和裁切，但開發者警告結果不會完全一致。RawTherapee 載入自己的 PP3 設定檔；我們找不到載入 Lightroom 預設集的方法。"
+      "h": "a607b5058386",
+      "t": "在 Mac 上，LightCraft 套用了 XMP 預設集中的曝光與對比度。需要 Adobe 獨立色彩設定檔的預設集，效果可能不同，或看起來沒有任何變化。darktable 不會把 Lightroom 預設集檔案匯入為預設集。它可以讀取 Lightroom 儲存在照片旁的小型設定檔 (XMP) 中的部分編輯，例如曝光與裁切，不過開發者提醒，結果不會完全一致。RawTherapee 載入的是它自己的 PP3 設定檔；我們沒有找到載入 Lightroom 預設集的方法。"
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "bcfe4837f116",
-      "t": "在 Lightroom 和 LightCraft 中，你可把編輯後的照片存成 JPEG，並選擇大小與品質。LightCraft 網頁版可全尺寸匯出最高 42 百萬畫素的單張 RAW 照片，但在我們試過的 45 至 60 百萬畫素單張匯出上當機，含 42 百萬畫素照片的批次也頻繁當機。darktable 和 RawTherapee 同樣可依你選擇的大小與品質匯出全尺寸 JPEG。"
+      "h": "2c5f9a989c55",
+      "t": "四款應用程式都可以選擇 JPEG 的尺寸和品質。LightCraft 的 0.23.0 網頁應用程式可匯出最高 42 百萬畫素的單張 RAW 照片，維持原始尺寸。但只要批次中包含一張 42 百萬畫素照片，它就會反覆崩潰，我們嘗試從 45 到 60 百萬畫素匯出的每一次單張匯出也都崩潰。"
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",

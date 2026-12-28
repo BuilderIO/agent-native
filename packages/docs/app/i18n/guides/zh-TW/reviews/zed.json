@@ -89,8 +89,8 @@
       "t": "Zed 開啟排程專案，中央顯示 round-robin.ts 程式碼，右側顯示專案檔案"
     },
     "rev:zed:perf": {
-      "h": "9a4eb835f530",
-      "t": "**在大型檔案上，VS Code 全文取代文字最快。Zed 排序和同時編輯多處最快。** Agent-Native 內的 VS Code（OSS）在三項工作中都是最慢的。"
+      "h": "35a9bd4969f5",
+      "t": "**Zed 在三項大型檔案工作中的速度都明顯更快。**Cursor 排序的速度略快於 VS Code。VS Code 在將文字轉為大寫和移除重複行方面略快一些。"
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -173,12 +173,12 @@
       "t": "Cursor 左側列出代理程式，並顯示已完成工作的摘要，右側則列出已變更的檔案"
     },
     "rev:zed:story:agents.b[3].t[0]": {
-      "h": "817a2b793105",
-      "t": "先別取消任何服務。**代理程式在 Zed 中的表現，可能和在自己的應用程式中不同。**有位使用者在 Zed 中用 Codex，但比較喜歡在 Claude 自己的應用程式中使用它。"
+      "h": "317e50d62564",
+      "t": "**代理在 Zed 中的表現可能不同。**有人在 Zed 裡用 Codex，卻喜歡在 Claude 自己的應用程式中使用 Claude。"
     },
     "rev:zed:story:agents.b[4].t[0]": {
-      "h": "98eac967a745",
-      "t": "我們還沒有親自連線使用這些代理程式，建議你先試試平常會做的工作。"
+      "h": "d395d781d3ae",
+      "t": "我們自己還沒有連接這些代理。"
     },
     "rev:zed:story:agents.credit[0]": {
       "h": "949b2bad4e06",
@@ -217,8 +217,8 @@
       "t": "。"
     },
     "rev:zed:story:changes.heading": {
-      "h": "2a222a935d60",
-      "t": "Zed 適合檢視變更嗎？"
+      "h": "86fff1f19199",
+      "t": "跨多個檔案審查變更有多容易？"
     },
     "rev:zed:story:changes.b[0].t[0]": {
       "h": "8763bd1442ca",
@@ -237,8 +237,8 @@
       "t": "代理程式變更很多檔案時，只看那一頁可能會讓人疲累。一位開發者覺得過程不太順手；另一位雖然喜歡 Zed，檢查 AI 編輯內容時還是偏好 VS Code。"
     },
     "rev:zed:story:changes.b[3].t[0]": {
-      "h": "55180eaca210",
-      "t": "**如果你大部分時間都在做這類工作，切換前先用兩者試試大型變更。**"
+      "h": "5d46661e18a4",
+      "t": "**Zed 會把整次審查保持在一起。**VS Code 則讓您一次專注看一個檔案。"
     },
     "rev:zed:story:changes.credit[0]": {
       "h": "949b2bad4e06",
@@ -305,8 +305,8 @@
       "t": "CC BY 3.0 US"
     },
     "rev:zed:story:conflicts.heading": {
-      "h": "5822980c6c8b",
-      "t": "Zed 足以處理合併衝突嗎？"
+      "h": "4c43a47351c2",
+      "t": "我能合併衝突程式行中的兩個版本嗎？"
     },
     "rev:zed:story:conflicts.b[0].t[0]": {
       "h": "4dd1d2cc0641",
@@ -697,20 +697,20 @@
       "t": "適用於以相同開放核心打造的桌面應用程式"
     },
     "orig:vs-code:perf.summary": {
-      "h": "32cbd392755e",
-      "t": "**處理大型檔案時，VS Code 最先完成「全部取代」。**排序超過一百萬行時，Zed 快了好幾秒，同時編輯多處內容時也領先。Agent-Native 內的 VS Code (OSS) 三項測試都花了最久時間。"
+      "h": "35a9bd4969f5",
+      "t": "**Zed 在三項大型檔案工作中的速度都明顯更快。**Cursor 排序的速度略快於 VS Code。VS Code 在將文字轉為大寫和移除重複行方面略快一些。"
     },
     "orig:vs-code:perf.scope": {
-      "h": "fce4f140907e",
-      "t": "一台 Mac mini 上進行三項工作，每項工作測試五輪。"
+      "h": "e4190445263b",
+      "t": "每項工作三到五輪 · Mac · December 27, 2026"
     },
     "orig:vs-code:perf.method": {
-      "h": "94c50d7966e5",
-      "t": "2026 年 12 月 24 日 · VS Code (OSS) 在 Agent-Native 內執行，由 Store 安裝，並非獨立的桌面應用程式。我們使用了自製、大小約為 47 和 95 MB 的文字檔。結果不代表日常使用的小型檔案。我們沒有測量啟動應用程式、開啟檔案、打字、使用擴充功能或處理含有許多檔案的專案所需的時間。測試使用 Mac mini，配備 M4、16 GB，執行 macOS 26.6.2。VS Code 1.151.1、Zed 1.33.0，以及 VS Code (OSS)，也就是在 Agent-Native 0.2.2050 內執行的 code-server 4.150.0。所有應用程式皆已登出，使用全新設定檔，未新增擴充功能，並關閉 AI 和更新功能。共測試五輪，輪流先測不同應用程式。每次測試從第一次按鍵開始，直到完成的檔案寫入磁碟為止。按鍵由指令碼輸入。此測試取代我們 12 月 23 日對 VS Code 和 Zed 的先前評分。"
+      "h": "461b6db7311f",
+      "t": "December 27, 2026 · 我們在一台搭載 16 GB 記憶體、執行 macOS 26.6.2 的 M4 Mac mini 上，測試了 Microsoft VS Code 1.151.1、Cursor（現為 Grok Build）3.36.4 和 Zed 1.33.0。我們使用全新的設定檔、未登入，並建立了 27 MB 和 49 MB 的虛構文字檔案。我們將每個已存檔的檔案與預期結果逐一核對。我們沒有測量啟動、開啟檔案、打字、AI 或包含多個檔案的專案。小型檔案可能會得到不同的結果。\n\n在 VS Code 和 Cursor 中，我們用一個擴充功能計算每項指令的時間，直到應用程式回報檔案已儲存為止。Zed 無法執行該擴充功能，所以我們從按下鍵盤快捷鍵之前開始計時，直到磁碟上最後一次檔案變更完成為止。在排序和轉大寫這兩項工作中，VS Code 和 Cursor 輪流先行。由於 Cursor 轉大寫的時間差異超過 15%，我們針對這兩項工作，在原訂的三輪之外各多加了兩輪。Zed 在當天稍晚執行了那兩項工作。我們在每項工作前都重新啟動 Zed，其他編輯器則每輪重新啟動一次。在每項工作前都重新啟動再複測這兩項工作後，時間變化最大為 13.4%，出現在 VS Code 的轉大寫工作。我們無法在 Zed 的大型檔案中移除行尾空格，所以在計時該項工作之前，我們選擇了移除重複行。三款編輯器都輪流先行。December 24 的測試使用了不同的檔案和工作，所以其時間無法直接比較。"
     },
     "orig:vs-code:perf.limits": {
-      "h": "29591fd50d52",
-      "t": "VS Code (OSS) 透過小型本機伺服器開啟和儲存檔案，另外兩款編輯器則直接處理檔案。VS Code (OSS) 的時間包含這些操作和 Agent-Native 自身的處理時間。VS Code (OSS) 執行的是 code-server 4.150.0，版本與 VS Code 1.151.1 不同。應用程式視窗大小相同，但文字區域大小不同。在 Agent-Native 內，文字區域窄得多。我們沒有測量這是否影響時間。我們提高了兩款 VS Code 處理大型檔案的限制，並為三款編輯器設定相同的工作快捷鍵。每款應用程式開始測試前，我們先在文字區域中點一下。若沒有這個動作，切換應用程式後，VS Code (OSS) 不會重新接收鍵盤輸入。計分方式是在最佳時間上加 0.1 秒作為每項工作的容許差距，因此極小的差距不計入。如果改為每次按鍵都容許 0.1 秒，VS Code 會得到 50.0 (C)，VS Code (OSS) 會得到 19.2 (D)，Zed 則會得到 92.7 (A)。排名順序不變。"
+      "h": "f08301dd1ff0",
+      "t": "VS Code (OSS) 的速度評級來自我們 December 24 的測試。它沒有參加與 Cursor 一起進行的測試。"
     },
     "orig:vs-code:perf.evidence": {
       "h": "1bd4226a7b7c",
@@ -832,14 +832,6 @@
       "h": "f83d298e6751",
       "t": "未評分"
     },
-    "gr:reviews/zed:Cursor:Performance.s": {
-      "h": "2e9bdaaf987f",
-      "t": "在三項大型檔案作業上，Cursor 和 VS Code 花的時間差不多。由於 Zed 尚未完成同樣的測試，目前還沒有等級。"
-    },
-    "gr:reviews/zed:Cursor:Performance.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
-    },
     "rev:zed:note:open-source": {
       "h": "384c4e9dd500",
       "t": "Zed 完全開源。VS Code 的核心是開源的，但從 Microsoft 下載的應用程式還加入了專有部分。"
@@ -891,6 +883,10 @@
     "hl:zed[5].source": {
       "h": "dd17cd69c905",
       "t": "Hacker News, 2026"
+    },
+    "rev:zed:story:changes.clip.alt": {
+      "h": "085932ece36e",
+      "t": "Zed 編輯器裡有一張虛構的 schedule.ts 檔案，把 rounds 從 6 改成 8 並儲存會點亮 git 邊欄，開啟 git diff 並排顯示 Uncommitted Changes，然後復原並儲存即恢復 rounds 6"
     }
   }
 }

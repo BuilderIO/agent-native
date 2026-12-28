@@ -1,0 +1,119 @@
+diff --git a/packages/excalidraw/components/LibraryMenuHeaderContent.tsx b/packages/excalidraw/components/LibraryMenuHeaderContent.tsx
+index dbb2e12..3e980a5 100644
+--- a/packages/excalidraw/components/LibraryMenuHeaderContent.tsx
++++ b/packages/excalidraw/components/LibraryMenuHeaderContent.tsx
+@@ -15,6 +15,7 @@ import {
+   TrashIcon,
+ } from "./icons";
+ import { ToolButton } from "./ToolButton";
++import { InvalidLibraryError } from "../data/blob";
+ import { fileOpen } from "../data/filesystem";
+ import { muteFSAbortError } from "../utils";
+ import ConfirmDialog from "./ConfirmDialog";
+@@ -166,7 +167,12 @@ export const LibraryDropdownMenuButton: React.FC<{
+         console.warn(error);
+         return;
+       }
+-      setAppState({ errorMessage: t("errors.importLibraryError") });
++      setAppState({
++        errorMessage:
++          error instanceof InvalidLibraryError
++            ? t("errors.invalidLibraryFile")
++            : t("errors.importLibraryError"),
++      });
+     }
+   };
+ 
+diff --git a/packages/excalidraw/data/blob.ts b/packages/excalidraw/data/blob.ts
+index 2293f86..fa6876d 100644
+--- a/packages/excalidraw/data/blob.ts
++++ b/packages/excalidraw/data/blob.ts
+@@ -196,16 +196,24 @@ export const loadFromBlob = async (
+   return ret.data;
+ };
+ 
++export class InvalidLibraryError extends Error {}
++
+ export const parseLibraryJSON = (
+   json: string,
+   defaultStatus: LibraryItem["status"] = "unpublished",
+ ) => {
+-  const data: ImportedLibraryData | undefined = JSON.parse(json);
+-  if (!isValidLibrary(data)) {
+-    throw new Error("Invalid library");
++  try {
++    const data: ImportedLibraryData | undefined = JSON.parse(json);
++    if (isValidLibrary(data)) {
++      const libraryItems = data.libraryItems || data.library;
++      if (Array.isArray(libraryItems)) {
++        return restoreLibraryItems(libraryItems, defaultStatus);
++      }
++    }
++  } catch {
++    // Invalid JSON and malformed library entries both fail before the merge.
+   }
+-  const libraryItems = data.libraryItems || data.library;
+-  return restoreLibraryItems(libraryItems, defaultStatus);
++  throw new InvalidLibraryError("Invalid library");
+ };
+ 
+ export const loadLibraryFromBlob = async (
+diff --git a/packages/excalidraw/locales/en.json b/packages/excalidraw/locales/en.json
+index f14b797..a678d8a 100644
+--- a/packages/excalidraw/locales/en.json
++++ b/packages/excalidraw/locales/en.json
+@@ -254,6 +254,7 @@
+     "svgImageInsertError": "Couldn't insert SVG image. The SVG markup looks invalid.",
+     "failedToFetchImage": "Failed to fetch image.",
+     "cannotResolveCollabServer": "Couldn't connect to the collab server. Please reload the page and try again.",
++    "invalidLibraryFile": "This isn’t a valid Excalidraw library file. Choose an .excalidrawlib file.",
+     "importLibraryError": "Couldn't load library",
+     "saveLibraryError": "Couldn't save library to storage. Please save your library to a file locally to make sure you don't lose changes.",
+     "collabSaveFailed": "Couldn't save to the backend database. If problems persist, you should save your file locally to ensure you don't lose your work.",
+diff --git a/packages/excalidraw/tests/library.test.tsx b/packages/excalidraw/tests/library.test.tsx
+index 2b0faf7..6e78d99 100644
+--- a/packages/excalidraw/tests/library.test.tsx
++++ b/packages/excalidraw/tests/library.test.tsx
+@@ -202,6 +202,42 @@ describe("library", () => {
+ });
+ 
+ describe("library menu", () => {
++  it.each([
++    '{"settings":true}',
++    '{"type":"excalidrawlib","version":2,"libraryItems":[null]}',
++  ])(
++    "rejects invalid JSON library %s without changing existing items",
++    async (json) => {
++      const { container } = await render(<Excalidraw />);
++      const items = parseLibraryJSON(await libraryJSONPromise);
++      await act(async () => {
++        await h.app.library.setLibrary(items);
++      });
++      const before = await h.app.library.getLatestLibrary();
++      vi.mocked(fileOpen).mockResolvedValueOnce(
++        new File([json], "settings.json", {
++          type: "application/json",
++        }),
++      );
++      const libraryButton = container.querySelector(".sidebar-trigger");
++
++      fireEvent.click(libraryButton!);
++      fireEvent.click(
++        queryByTestId(
++          container.querySelector(".layer-ui__library")!,
++          "dropdown-menu-button",
++        )!,
++      );
++      fireEvent.click(queryByTestId(container, "lib-dropdown--load")!);
++      await waitFor(() => {
++        expect(h.state.errorMessage).toBe(
++          "This isn’t a valid Excalidraw library file. Choose an .excalidrawlib file.",
++        );
++      });
++      expect(await h.app.library.getLatestLibrary()).toEqual(before);
++    },
++  );
++
+   it("should load library from file picker", async () => {
+     const { container } = await render(<Excalidraw />);
+ 

@@ -101,12 +101,12 @@
       "t": "Compositor 中太阳已移到左侧、位于 Riviera 海岸线后方的画面"
     },
     "rev:compositor:perf": {
-      "h": "562314cf48bf",
-      "t": "**在同一台 Mac 上，Compositor 导出全尺寸 PNG 的用时约为 PhotoCraft 的一半**。Compositor 打开和保存分层 PSD 也更快，每项任务快不到半秒。"
+      "h": "30db4e5f5a13",
+      "t": "**Compositor 在同一台 Mac 上打开一个 604 MB PSD 并导出全尺寸 PNG 的耗时，约为 PhotoCraft 的一半**。它保存分层 PSD 的速度也更快，约快三分之一秒。"
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop 是其自身格式的参考标准，因此我们没有单独测试它。在“总体”评分中，它按满分计算。"
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",
@@ -201,16 +201,16 @@
       "t": "**Compositor 打不开 PXD 文件。** Pixelmator Pro 可以改导出 PNG 或 PSD。"
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "制作海报时哪些地方表现出色，哪些地方还有不足？"
+      "h": "3dfb237b5140",
+      "t": "我还能继续编辑分层海报吗？"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**Compositor 适合将分层 Mac 图形保存在自己的 .comp 格式中。** 重新打开项目时，标题、图层和蒙版仍可编辑；在我们的 Mac 计时测试中，它打开和导出大型分层文件的速度也比 PhotoCraft 快。"
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "在其错误追踪页面上，用户报告了一些日常使用中的问题：更改字号或字距会影响整个文字图层，而不只是选中的文字；非英文键盘上的快捷键无法使用；清除选区或切换当前图层时也会遇到麻烦。"
+      "h": "0fb133acc3d5",
+      "t": "缺陷追踪器上的用户说，有时只选中几个词，改字体大小或字距却会改动整个图层。还有人反映清除选区、切换图层，或者在非英文键盘上使用快捷键都有困难。"
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "要连接 ChatGPT 或 Claude 吗？"
+      "h": "8f4852c6f8a1",
+      "t": "ChatGPT 或 Claude 能编辑我项目里的图层吗？"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**只在希望助手处理打开的项目时才连接助手。** Compositor 的代码支持检查和编辑图层，但我们还没有用 ChatGPT 或 Claude 试过两者中的任何一个。"
+      "h": "350bb4a74ca6",
+      "t": "Compositor 的 Mac 应用里有代码，可以让助手通过 MCP 查看和编辑图层，不过我们还没有用 ChatGPT 或 Claude 试过。**Agent-Native 版本禁用了 MCP 自动化。**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "。"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "本次评测中的其他操作都可以在不连接这两款应用的情况下完成。Agent-Native Store 版本会关闭 MCP 自动化并使用独立的设置文件夹，不过 macOS 仍可能与其他 Compositor 副本共享最近使用的文件。"
+      "h": "c494bb2e1e11",
+      "t": "在这篇评测里，你不用连接这两者也能完成其他所有操作。Agent-Native 版本使用私有的设置文件夹，不过 macOS 仍可能把最近使用的文件共享给其他 Compositor 副本。"
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**12 个图层全都保留下来了，但颜色变了。** 我们的星云照片里，绿色阴影变成了芥末黄，导出文件里没有蓝色。\n\nCompositor 提前提醒过我们，调整效果可能看起来不同。"
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "文字会完整显示吗？"
+      "h": "656caf8e5e06",
+      "t": "海报上的字能放得下吗？"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 图片：此文件中的标题是图片，因此要修改文字就得替换这部分字样。"
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Mac 版 Compositor 1.9.5 里有一张合成图层海报，由海天与沙地渐变、太阳圆盘和 WORKSHOP 标题文本层组成，双击标题输入 ATELIER 会编辑画布上的词而图层名仍为 WORKSHOP，然后撤销恢复 WORKSHOP"
     }
   }
 }

@@ -93,8 +93,8 @@
       "t": "XLOOKUP und FILTER funktionierten, und das Ändern einer Menge aktualisierte die Summe. Das Angebot zeigt eine Anzahlung von 30% und das Verkaufsbeispiel zeigt insgesamt 22,574 und 9,698 im Süden."
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel ist der Maßstab für sein eigenes Format, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "00cc0b0646ca",
+      "t": "Excel ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",
@@ -145,12 +145,12 @@
       "t": "Univer führt **Excel-Import und -Export als kommerzielle Funktionen auf**, ab $99 pro Monat. Wir haben die kommerzielle Version nicht ausprobiert."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "Zellen einfügen, ohne sie zu prüfen"
+      "h": "688a964d1bf3",
+      "t": "In getrennte Zellen eingefügt"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "Wir haben das Verschieben einer Liste auf diesem Weg nicht ausprobiert."
+      "h": "e5652ab291dc",
+      "t": "Wir haben eine kleine erfundene Liste eingefügt, und jeder Wert landete in einer eigenen Zelle."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -161,8 +161,8 @@
       "t": "Univer Sheets speichert nichts, bis ein Entwickler die Speicherfunktion hinzufügt. **Entscheiden Sie, wo Änderungen gespeichert werden**, bevor Ihre Kunden die App nutzen."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "Kann ich ein Tool für Angebote erstellen?"
+      "h": "b91e1d95022a",
+      "t": "Können Kunden auf meiner Website den Preis einer Bestellung berechnen?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Eignet sich Univer für Verkaufsberichte?"
+      "h": "ab324347d7dd",
+      "t": "Kann ich sehen, welche Bestellungen die Verkäufe einer Region ausmachen?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -555,6 +555,26 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "Die Bewertung der Funktionen von Univer Sheets stieg von D auf C, weil wir jetzt für Funktionen, die der Anbieter in der kostenpflichtigen kommerziellen Version verkauft, einen halben Punkt vergeben. Die kostenlose Version hat sich nicht geändert."
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "Univer Sheets mit einer erfundenen Tabelle für Lagermaterial und geöffnetem Quick pivot-Bereich. Der Wechsel zur Registerkarte Quick pivot zeigt die Kistensummen nach Lager und Artikel, danach erscheint Sheet1 wieder."
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "Die Vogelzähltabelle in Univer Sheets, bei der die Eingabe von =SUM(B2:E2) in die leere Annual-Zelle für Pine Ridge beim Drücken von Enter 190 berechnet, ein Klick auf die Zelle die Formel zeigt, während 190 angezeigt bleibt, und das Löschen sie dann wieder leert"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Die fiktive Regional-sales-Tabelle in Univer Sheets, bei der das Dropdown-Menü des Region-Filters die Auswahl löscht und nur West auswählt, sodass Confirm nur die drei West-Bestellungen stehen lässt, und Select All mit Confirm dann alle neun Bestellungen wiederherstellt"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "Univer Sheets 0.6.6 auf Loopback in einer fiktiven Northwind-Furniture-Angebotsseite, bei der die Änderung der Oak-side-chair-Menge von 4 auf 5 die Live-Summe auf $3,360 und die Anzahlung auf $1,008 neben dem Blatt aktualisiert und Undo dann $3,140 wiederherstellt"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "Univer Sheets 1.6.3 auf Loopback mit ausgewählter fiktiver Regional-Sales-Tabelle, bei dem der Rechtsklick-Eintrag Quick pivot die Sidebar des kostenlosen Add-ons mit abgeleiteten Region-, Month- und Sales-Feldern öffnet, Update pivot das Summenblatt mit Grand Total 3,767 schreibt und Undo dann zum Originalblatt zurückkehrt"
     }
   }
 }

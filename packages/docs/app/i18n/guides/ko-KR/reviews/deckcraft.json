@@ -97,12 +97,12 @@
       "t": "새 순서로 꾸민 가상의 페리 슬라이드들을 정렬하는 DeckCraft 정렬기."
     },
     "rev:deckcraft:method[0][0]": {
-      "h": "25590f3466af",
-      "t": "발표자 창, 유인물 인쇄, PDF 옵션, 서체 대체에 관한 내용은 Mac 앱을 기준으로 합니다. 붙여넣기 경고와 영어 전용 메뉴는 DeckCraft 0.20에 관한 내용입니다."
+      "h": "88f44dd02390",
+      "t": "발표자 창, 핸드아웃 인쇄, PDF 옵션, 글꼴 교체에 관한 저희 메모는 Mac 앱을 기준으로 합니다. 웹상의 DeckCraft 0.20.0에서는 각 붙여넣기 동작을 한 번씩 시도했고, Mac의 헤드리스 Chromium에서 웹 페이지로 클립보드를 채웠습니다. Mac 앱에서의 붙여넣기는 테스트하지 않았습니다. 영어 전용 메뉴는 DeckCraft 0.20을 기준으로 합니다."
     },
     "rev:deckcraft:method[1][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점을 받았습니다."
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:deckcraft:method[2][0]": {
       "h": "89b8ea548bc2",
@@ -177,8 +177,8 @@
       "t": "실제 발표에 DeckCraft를 믿고 사용해도 될까요?"
     },
     "rev:deckcraft:story:presenting-with-deckcraft.body": {
-      "h": "a956153d9d23",
-      "t": "**효과는 DeckCraft에서 다르게 보일 수 있고, 발표자 노트는 청중 화면에 닿을 수 있습니다.** 두 앱 모두 슬라이드 간 효과를 Transitions 탭에 넣지만, 일부 효과는 DeckCraft에서 다르게 보입니다.\n\nDeckCraft는 발표자 노트를 별도 창에서 엽니다. 본인 화면에 두세요. 발표자 한 명은 노트가 청중 화면에도 나타나는 것을 봤습니다.\n\nDeckCraft는 애니메이션 효과 64개를 안내하고 WMV 비디오를 지원하지 않습니다. 사용자는 Touch Bar가 있는 MacBook Pro에서 충돌이 났고 Linux에서 비디오가 시작되지 않았다고 보고했습니다."
+      "h": "e28bdbc07153",
+      "t": "**발표자 한 명이 청중 디스플레이에서 발표자 노트를 봤습니다.** DeckCraft는 노트를 별도 창에서 열므로 화면을 공유할 때 그 위치가 중요합니다.\n\n슬라이드 전환은 PowerPoint와 같은 탭에 있지만, 일부는 DeckCraft에서 다르게 보입니다.\n\nDeckCraft는 애니메이션 효과 64개를 나열하고 WMV 비디오를 지원하지 않습니다. 사용자들은 Touch Bar가 있는 MacBook Pro에서 충돌이 나고 Linux에서는 비디오가 시작되지 않았다고 보고했습니다."
     },
     "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
       "h": "3b351f54d371",
@@ -233,12 +233,12 @@
       "t": "동영상 및 발표자 보기"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.heading": {
-      "h": "70886989e0a2",
-      "t": "PowerPoint 슬라이드가 DeckCraft에서도 똑같이 보일까요?"
+      "h": "7c18f7133c10",
+      "t": "내 PowerPoint 제목이 여전히 들어갈까요?"
     },
     "rev:deckcraft:story:fonts-in-deckcraft.body": {
-      "h": "ea908dbaf678",
-      "t": "**글꼴이 바뀌면 제목이 두 줄로 넘어갈 수 있습니다.** 슬라이드 정렬 보기로 제목이 빽빽한지 확인하고, 작은 레이블은 확대해서 살펴보세요.\n\nDeckCraft는 아랍어 또는 히브리어 글자가 네모로 표시될 수 있다고 안내합니다. Mac에서는 별도의 데스크톱 앱이 설치된 글꼴을 사용하지만, 사용자 한 명은 아랍어 서체에서 여전히 문제를 겪었습니다."
+      "h": "c0db9cc621f6",
+      "t": "**다른 글꼴을 사용하면 제목이 두 번째 줄로 밀릴 수 있습니다.** 슬라이드 정렬 보기에서는 제목이 너무 빽빽한 부분을 쉽게 찾을 수 있지만, 작은 레이블은 확대해서 확인하세요.\n\n선택 사항인 Flag overflow 모드는 상자 밖으로 넘친 텍스트를 찾아줍니다. 결과를 클릭하면 해당 슬라이드로 이동해 상자가 선택됩니다.\n\nDeckCraft는 아랍어나 히브리어 문자가 네모 상자로 표시될 수 있다고 경고합니다. Mac에서는 별도의 데스크톱 앱이 설치된 글꼴을 사용하지만, 한 사용자는 여전히 아랍어 글꼴에서 문제를 겪었습니다."
     },
     "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
       "h": "9c9ffee6b34b",
@@ -269,12 +269,12 @@
       "t": "DeckCraft의 웹 글꼴 및 언어 지원"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
-      "h": "2006ecaa3c84",
-      "t": "DeckCraft에서 슬라이드, 그림, 텍스트를 재사용할 수 있나요?"
+      "h": "37bd714e1f36",
+      "t": "기존 덱 중 얼마나 재사용할 수 있을까요?"
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
-      "h": "b15edb8486be",
-      "t": "**두 개의 DeckCraft 창 사이에서 슬라이드나 도형을 복사할 수 없습니다.** 붙여넣은 그림이 나타나지 않으면 Picture 버튼을 사용하세요. 여러 시스템에서 이 문제가 보고됐습니다.\n\n다른 앱의 텍스트를 붙여넣으려면 키보드 단축키를 사용해 보세요. 사용자에 따르면 Paste 버튼이나 마우스 오른쪽 버튼의 Paste를 사용하면 선택한 텍스트가 지워지고 대체 텍스트는 삽입되지 않을 수 있습니다.\n\n그렇게 되면 Undo를 누르세요. 다른 앱에서 붙여넣기는 직접 시도해 보지 않았습니다."
+      "h": "cf8d2ccb9235",
+      "t": "**웹 편집기에서는 일반 텍스트에 Command-V를 사용하세요.** 리본의 붙여넣기 버튼과 우클릭 붙여넣기는 모두 선택한 제목을 지웠을 뿐 아무것도 삽입하지 않았습니다. 실행 취소로 되돌릴 수 있었습니다.\n\nCommand-V는 웹 페이지의 글자는 유지했지만 굵게, 기울임꼴, 링크, 글머리표를 버렸습니다. 아무것도 선택하지 않은 상태에서는 텍스트가 제목 위에 새 상자로 들어갔습니다.\n\n붙여넣은 PNG는 나타나지 않으므로 이미지에는 그림 버튼을 사용하세요. DeckCraft 창 두 개 사이에서는 슬라이드나 도형을 복사할 수 없습니다."
     },
     "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
       "h": "12cb577f2986",
@@ -495,6 +495,26 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
       "h": "94fb858cbd92",
       "t": "DeckCraft 웹 편집기에서 NASA 덱의 7번 슬라이드로, 제목과 글머리가 다시 줄바꿈되었지만 여전히 읽을 수 있는 모습"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "DeckCraft에 내장된 Northern Lights 덱을 슬라이드 정렬 보기에서 본 모습입니다. Flag overflow는 1번 슬라이드에서 높이가 너무 큰 텍스트 상자 하나를 표시합니다. 이를 클릭하면 해당 부제목이 선택된 상태로 슬라이드가 열리고, 두 번째 줄은 상자 아래에 표시됩니다. 그러면 슬라이드 목록으로 돌아갑니다."
+    },
+    "rev:deckcraft:perf": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint는 슬라이드 465개짜리 프레젠테이션을 몇 초 만에 PDF로 저장하지만, DeckCraft 웹 에디션은 거의 4분이 걸립니다.** DeckCraft는 PowerPoint가 쓰는 시간의 약 5분의 1 만에 모든 슬라이드를 복제합니다. 프레젠테이션을 여는 것은 PowerPoint가 약 1초 빠릅니다."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "Northern Lights 제목 슬라이드가 한 줄에 표시되는 DeckCraft 웹 편집기에서 제목을 키우면 슬라이드와 축소판 모두에서 제목이 두 줄로 밀려나고, 실행 취소하면 한 줄 제목으로 복원됩니다"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "Northern Lights 덱의 DeckCraft 웹 편집기에서 Transitions 탭이 슬라이드 1에 Push 전환을 적용하고 Duration을 0.7s에서 1s로 바꾸며, 실행 취소하고 Home 탭을 열면 시작 화면으로 복원됩니다"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "슬라이드 1에서 Northern Lights 제목이 선택된 DeckCraft 웹 편집기에서 Command-V가 일치하는 스타일로 일반 텍스트 Aurora Season Guide를 붙여 넣고, 실행 취소하면 Northern Lights로 복원됩니다"
     }
   }
 }

@@ -242,7 +242,7 @@
     },
     "alt:audition:app:soundcraft.slides[4].clip.alt": {
       "h": "bca578b26882",
-      "t": "SoundCraft में छह सेकंड की एक पूरी, बनाई गई टोन रिकॉर्डिंग दिखाने के लिए ज़ूम करना।"
+      "t": "SoundCraft में बनाए हुए छह सेकंड की पूरी सुर रिकॉर्डिंग दिखाने के लिए ज़ूम इन करना।"
     },
     "alt:audition:app:soundcraft.rev.intro": {
       "h": "c686b025292e",
@@ -361,8 +361,8 @@
       "t": "20 में से 20 Audition में फिर खुलीं"
     },
     "alt:audition:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "आज़माया नहीं"
+      "h": "1229dbd0e5c8",
+      "t": "सेशन इम्पोर्ट सूचीबद्ध नहीं"
     },
     "alt:audition:compat.table.row[0].c[2]": {
       "h": "00cb26d6d465",
@@ -373,8 +373,8 @@
       "t": "20 में से 20 Audition में फिर खुलीं"
     },
     "alt:audition:compat.table.row[1].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "आज़माया नहीं"
+      "h": "1229dbd0e5c8",
+      "t": "सेशन इम्पोर्ट सूचीबद्ध नहीं"
     },
     "alt:audition:compat.table.row[1].c[2]": {
       "h": "a67a58621dab",

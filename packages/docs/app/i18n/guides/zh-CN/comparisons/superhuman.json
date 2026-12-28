@@ -460,14 +460,6 @@
       "h": "5f1009f86533",
       "t": "没有公开记录"
     },
-    "gr:alternatives/superhuman:Superhuman:Performance.s": {
-      "h": "6390bc643520",
-      "t": "我们没有测量这些应用的速度。Superhuman 需要付费套餐。"
-    },
-    "gr:alternatives/superhuman:Superhuman:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "alt:superhuman:orig.rev.bad[2]": {
       "h": "74ab3110e383",
       "t": "**没有跨账户的统一收件箱。** Superhuman 可以连接多个 Gmail 和 Microsoft 365 账户，但其社区负责人表示，目前没有计划将它们合并到一个收件箱中。"
@@ -545,8 +537,8 @@
       "t": "Superhuman 社区讨论帖"
     },
     "cmp:superhuman:speed[Thunderbird]": {
-      "h": "23adb68890fe",
-      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Superhuman 未参加那项测试。在 Linux 上的本地文件夹中计时，其中有100,000封虚构的邮件；Outlook 未计时。计时针对的是 MailCraft 的桌面应用，而不是浏览器版或 Mac 版。Thunderbird 的搜索用的是其“快速筛选”（Quick Filter）。即使只计算到首次结果出现，Thunderbird 的评级仍然是 D。"
+      "h": "fdde67ce4255",
+      "t": "Thunderbird 的速度评级来自我们与 MailCraft 的测试。Superhuman 没有参加该测试。Linux 对比使用了包含 100,000 封虚构邮件的本地文件夹。计时对象是 MailCraft 的桌面应用，而非浏览器版或 Mac 版。Thunderbird 的搜索使用的是其快速筛选。即使只计时到首次出现结果，Thunderbird 仍会得到 D。"
     },
     "alt:superhuman:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
@@ -556,9 +548,45 @@
       "h": "661dff04b06f",
       "t": "Thunderbird 片段：这是我们录制的一个虚构 Orders 文件夹，没有真实邮件。"
     },
-    "cmp:superhuman:speed[Agent-Native Mail]": {
-      "h": "8577b4ba11c3",
-      "t": "我们在 M4 Mac 上的 Chrome 中与 Gmail 对照，计时了收件箱、搜索和一个包含 44 封邮件的邮件串，这台 Mac 上约有 200 个会话。Superhuman 未参加此次测试。"
+    "orig:superhuman:perf.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman 阅读新邮件更快。收件箱和单封邮件的打开时间都在一秒以内。Agent-Native Mail 查找旧邮件更快，完成七次搜索所用的时间不到对方的三分之一。"
+    },
+    "orig:superhuman:perf.scope": {
+      "h": "67559622f850",
+      "t": "收件箱测试五轮，其他每项任务三轮 · Mac · 2026年12月27日"
+    },
+    "orig:superhuman:perf.method": {
+      "h": "c733822262d3",
+      "t": "我们在同一台 M4 Mac 上使用 Chrome 159 打开同一个邮箱，分别使用 Superhuman 的官方扩展程序和 Agent-Native Mail 的托管版本。我们轮流决定哪个应用先运行。从一个已登录的新标签页中的链接开始，我们等待直到能看清收件箱的十行内容，或看到一封邮件的主题和第一行。对于七次不同的主题搜索，我们统计了从按下回车键到看到匹配行之间的等待时间，不包括打字和停顿的时间。"
+    },
+    "orig:superhuman:perf.limits": {
+      "h": "8c909c28e4e9",
+      "t": "这些时间包括网络和服务器延迟。Chrome 可能复用了缓存数据。Mail 的收件箱时间波动达到 22%，因此我们为两个应用都额外增加了两轮测试。Mail 得分为 50.53，刚刚超过获得 C 所需的 50 分。每次去掉一轮，结果分别为 Mail 50.6 至 50.9、Superhuman 85.3 至 86.0。等级都没有变化。"
+    },
+    "orig:superhuman:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "我们如何为两款应用和每一轮测试计时"
+    },
+    "cmp:superhuman:trial.scope": {
+      "h": "67559622f850",
+      "t": "收件箱测试五轮，其他每项任务三轮 · Mac · 2026年12月27日"
+    },
+    "cmp:superhuman:trial.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman 阅读新邮件更快。收件箱和单封邮件的打开时间都在一秒以内。Agent-Native Mail 查找旧邮件更快，完成七次搜索所用的时间不到对方的三分之一。"
+    },
+    "cmp:superhuman:trial.method": {
+      "h": "f295aaed30b8",
+      "t": "我们在同一台 M4 Mac 上使用 Chrome 159 打开同一个邮箱，分别使用 Superhuman 的官方扩展程序和 Agent-Native Mail 的托管版本。我们轮流决定哪个应用先运行。从一个已登录的新标签页中的链接开始，我们等待直到能看清收件箱的十行内容，或看到一封邮件的主题和第一行。对于七次不同的主题搜索，我们统计了从按下回车键到看到匹配行之间的等待时间，不包括打字和停顿的时间。这些时间包括网络和服务器延迟。Chrome 可能复用了缓存数据。Mail 的收件箱时间波动达到 22%，因此我们为两个应用都额外增加了两轮测试。Mail 得分为 50.53，刚刚超过获得 C 所需的 50 分。每次去掉一轮，结果分别为 Mail 50.6 至 50.9、Superhuman 85.3 至 86.0。等级都没有变化。"
+    },
+    "cmp:superhuman:trial.gn[Superhuman]": {
+      "h": "0ccc21129731",
+      "t": "Superhuman 打开收件箱和一封邮件的速度都比 Agent-Native Mail 更快。"
+    },
+    "cmp:superhuman:trial.gn[Agent-Native Mail]": {
+      "h": "267f5b8057eb",
+      "t": "Mail 的优势在于搜索。它的 C 级接近 D 级，但去掉任何一轮仍会保持在 C 级。"
     }
   }
 }

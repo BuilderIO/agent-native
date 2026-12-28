@@ -105,8 +105,8 @@
       "t": "Usamos o DesignCraft 0.22.0 para a web, a versão disponível aqui. Conferimos importação .indd e PDF/X com a ferramenta de linha de comando separada 0.23.0. Todos os quatro arquivos .indd abriram ali, mas cada um perdeu texto: sem as fontes originais, o texto não coube mais em 24 lugares em um folheto, e mesmo com as fontes e imagens originais, três quadros cortaram texto em um livreto de 28 páginas."
     },
     "rev:designcraft:method[1][0]": {
-      "h": "9a54990ef9e8",
-      "t": "O InDesign é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "efc4a616a151",
+      "t": "O InDesign é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
@@ -157,12 +157,12 @@
       "t": "Selecionar a pasta de imagens restaurou as imagens ausentes, mas o DesignCraft as incorporou ao arquivo. As imagens EPS continuaram ausentes."
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "Como o DesignCraft lida com um artigo longo?"
+      "h": "3a30a1b7efc0",
+      "t": "O texto se ajusta quando eu movo uma imagem?"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**Você pode mover uma imagem mesmo depois de diagramar o artigo.** Veja as colunas se estreitarem de um lado da pintura e ocuparem o espaço que ela deixa livre."
+      "h": "4ef76f12a95b",
+      "t": "**As colunas se refluem quando você move a pintura.** As linhas encurtam do lado para o qual ela se move e preenchem o espaço que ela deixou para trás."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "Posso reutilizar um layout antigo do InDesign?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**Arquivos .indd importados perderam texto.** A ferramenta de importação separada do DesignCraft abriu os quatro que experimentamos, e todos perderam texto."
+      "h": "deb83454920a",
+      "t": "A ferramenta separada de importação do DesignCraft abriu os quatro arquivos .indd que testamos. **Todos os arquivos perderam texto.**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "O DesignCraft também descarta notas finais sem aviso, e não consegue salvar de volta para .indd."
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "É fácil mudar o estilo de um layout?"
+      "h": "aba0aba645bb",
+      "t": "Posso mudar todos os títulos de um boletim de uma só vez?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",
@@ -393,12 +393,12 @@
       "t": "Compare a alternativa gratuita ao InDesign"
     },
     "orig:indesign:win.alt": {
-      "h": "65fb5a69c25a",
-      "t": "A folha de trabalho Open-o-Meter feita no InDesign, com dez perguntas em vermelho e uma escala que vai de totalmente fechado a totalmente aberto"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027 com uma foto da Catedral de São Paulo na página esquerda e o quadro do título selecionado acima de duas colunas de texto à direita"
     },
     "orig:indesign:slides[0].alt": {
-      "h": "65fb5a69c25a",
-      "t": "A folha de trabalho Open-o-Meter feita no InDesign, com dez perguntas em vermelho e uma escala que vai de totalmente fechado a totalmente aberto"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027 com uma foto da Catedral de São Paulo na página esquerda e o quadro do título selecionado acima de duas colunas de texto à direita"
     },
     "orig:indesign:perf.summary": {
       "h": "4d4e7318c253",
@@ -503,6 +503,14 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "Se você usar o aplicativo desta página, peça também uma cópia IDML. Esse é o formato que verificamos por lá."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "Caixa de diálogo de exportação do app web DesignCraft com a predefinição Commercial Printing, onde PDF/X Standard começa em None e selecionar PDF/X-4 muda o rótulo Preset para Custom, depois Cancelar fecha a caixa sem exportar"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "Edição web do DesignCraft abrindo Window, Utilities e Data Merge mostrando No data source, onde clicar em Select Data Source não abre nenhum seletor de arquivos e mostra a mensagem Pass csv, rows, or bytes from the control channel, depois fechar o painel restaura o layout do convite"
     }
   }
 }

@@ -461,8 +461,8 @@
       "t": "**Você precisa de uma conexão.** O Agent-Native Mail não tem modo offline nem aplicativo para celular próprio."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "e9a55cb8c91f",
-      "t": "O Thunderbird recebeu sua letra de velocidade no nosso teste com o MailCraft. O Gmail não estava nesse teste. Cronometrado no Linux em uma pasta local de 100.000 mensagens inventadas; o Outlook não foi cronometrado. Foi cronometrado o app de desktop do MailCraft, não a edição do navegador ou do Mac. A busca do Thunderbird foi seu Filtro Rápido. O Thunderbird ainda receberia um D contando até os primeiros resultados."
+      "h": "b95d8f6c88cf",
+      "t": "O Thunderbird recebeu sua nota de velocidade no nosso teste com o MailCraft. O Gmail não participou desse teste. A comparação no Linux usou uma pasta local com 100,000 mensagens fictícias. Foi cronometrado o app de desktop do MailCraft, não a versão do navegador nem a edição para Mac. A busca do Thunderbird foi seu Quick Filter. O Thunderbird continuaria com nota D mesmo contando até os primeiros resultados."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
@@ -477,8 +477,8 @@
       "t": "Um rascunho não enviado no Gmail com uma pauta para um workshop de design"
     },
     "orig:gmail:perf.summary": {
-      "h": "bbb771f17ecd",
-      "t": "Depois que corrigimos o Agent-Native Mail e o testamos de novo em 27 de dezembro, as dez primeiras linhas da caixa de entrada apareceram em 1.52 segundos, abaixo dos 17.92 segundos anteriores. O Gmail levou 1.04 segundos. O Mail abriu a conversa de 44 mensagens em 2.00 segundos, e o Gmail em 2.15."
+      "h": "5de15cc49eb1",
+      "t": "O Gmail ainda mostrou a caixa de entrada primeiro, por cerca de meio segundo. A diferença costumava ser muito maior. Nossa correção de 27 de dezembro reduziu a espera pelas primeiras dez linhas no Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio. Ambos os apps abriram uma conversa de 44 mensagens em cerca de dois segundos."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
@@ -489,8 +489,8 @@
       "t": "Os tempos incluem a rede e os servidores. O navegador pode ter reutilizado dados em cache. A busca do Gmail variou de 2.33 a 5.97 segundos e a caixa de entrada do Mail de 1.46 a 2.30 segundos. Duas vezes, um atalho no Mail não conseguiu mostrar a mensagem em até 24 segundos. Nas cinco execuções cronometradas, usamos o link que o Mail criou quando abrimos a conversa. O Mail recebeu nota 90.84 (A). Retirar uma rodada de cada vez resultou em 86.99 a 90.77, com nota B em quatro dos cinco casos."
     },
     "cmp:gmail:trial.summary": {
-      "h": "bbb771f17ecd",
-      "t": "Depois que corrigimos o Agent-Native Mail e o testamos de novo em 27 de dezembro, as dez primeiras linhas da caixa de entrada apareceram em 1.52 segundos, abaixo dos 17.92 segundos anteriores. O Gmail levou 1.04 segundos. O Mail abriu a conversa de 44 mensagens em 2.00 segundos, e o Gmail em 2.15."
+      "h": "5de15cc49eb1",
+      "t": "O Gmail ainda mostrou a caixa de entrada primeiro, por cerca de meio segundo. A diferença costumava ser muito maior. Nossa correção de 27 de dezembro reduziu a espera pelas primeiras dez linhas no Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio. Ambos os apps abriram uma conversa de 44 mensagens em cerca de dois segundos."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -501,8 +501,8 @@
       "t": "O Gmail abriu a caixa de entrada primeiro. Os tempos de busca dele variaram 80.3%."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "4d7b4fa60d88",
-      "t": "Depois da correção, o Mail abriu a caixa de entrada em 1.52 segundos. Os tempos dele nessa tarefa variaram 55.5%. Retirar uma rodada de cada vez resultou em notas de B a A."
+      "h": "8ef1f694d3d4",
+      "t": "A caixa de entrada do Mail abriu muito mais rápido após a correção, mas a espera ainda variou 55.5%. Deixar de fora uma rodada por vez colocou o Mail em qualquer lado do ponto de corte entre A e B."
     },
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",

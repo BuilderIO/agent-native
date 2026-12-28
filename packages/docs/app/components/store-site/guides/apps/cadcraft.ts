@@ -1,5 +1,11 @@
 import { autocadPerformance } from "../autocad-performance";
-import { cadcraftMenu, cadcraftPlan, clipSlide } from "../clips";
+import {
+  cadcraftCheckHole,
+  cadcraftDraftPanel,
+  cadcraftMenu,
+  cadcraftPlan,
+  clipSlide,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -125,7 +131,7 @@ export const cadcraft: AppGuide = {
       "Most show a single part, and eight have fewer than 20 shapes. They don’t show how an app handles a full set of construction sheets.",
     ],
     [
-      "AutoCAD is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "AutoCAD is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Each feature counts equally, with half credit for partial support. Last updated December 2026.",
@@ -157,6 +163,7 @@ export const cadcraft: AppGuide = {
           ],
         },
       ],
+      clip: cadcraftDraftPanel,
       credit: [
         {
           text: "Jubilee back panel by Joshua Vasquez",
@@ -177,15 +184,16 @@ export const cadcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Select the circle to read its diameter.** Properties shows both the radius and the diameter.",
+            "Select the circle and open Properties to see its radius and diameter.",
           ],
         },
         {
           text: [
-            "On a separate two-vent plate, the left hole measured 98 drawing units. That means 98 mm only if the drawing uses millimeters.",
+            "The left hole on our two-vent plate measured 98 units across. **That’s 98 mm only if the drawing uses millimeters.**",
           ],
         },
       ],
+      clip: cadcraftCheckHole,
     },
     {
       kind: "story",

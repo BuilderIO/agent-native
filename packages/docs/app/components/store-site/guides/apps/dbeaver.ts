@@ -1,4 +1,4 @@
-import { clipSlide, dbeaverFerries } from "../clips";
+import { clipSlide, dbeaverErDiagram, dbeaverFerries } from "../clips";
 import { datagripPerformance } from "../datagrip-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -26,7 +26,7 @@ export const dbeaver: AppGuide = {
     bad: [
       "**The screen is busy.** Toolbars surround both the SQL editor and the results. If you like the space TablePlus leaves for your query, try hiding the buttons you rarely use.",
       "**Some familiar tools cost extra.** DBeaver lists charts of query results and MongoDB support in Lite, at $113 a year. Comparing the rows in two whole tables takes Enterprise, at $255 a year, or Ultimate.",
-      "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. We couldn’t find an equivalent in DBeaver, so check your saved SQL for the old name.",
+      "**Renaming a column takes more care.** JetBrains shows how DataGrip lists the queries a rename would affect. DBeaver 26.3.1 didn’t list ours in a SQLite test, so check your saved SQL for the old name.",
     ],
   },
   window: {
@@ -81,15 +81,20 @@ export const dbeaver: AppGuide = {
         {
           app: "TablePlus connections",
           cells: [
-            { status: "unknown", text: "Not on the import list" },
+            {
+              status: "missing",
+              text: "Not on the import list",
+              source:
+                "https://github.com/dbeaver/dbeaver/wiki/How-to-import-Connections-from-External-Tools",
+            },
             "Plan to set up those connections again in DBeaver.",
           ],
         },
         {
           app: "Saved SQL after a column rename",
           cells: [
-            { status: "unknown", text: "No affected-queries list found" },
-            "**Search your saved SQL for the old name** yourself.",
+            { status: "missing", text: "Didn’t list the affected queries" },
+            "**Search your saved SQL for the old name** yourself. We renamed a column in DBeaver Community 26.3.1 with SQLite and two saved scripts connected. The preview showed only the ALTER TABLE statement, neither script marked the old name, and the error appeared only when we ran each query.",
           ],
         },
       ],
@@ -121,8 +126,8 @@ export const dbeaver: AppGuide = {
   original: "datagrip",
   studies: {
     "everyday-query": {
-      heading: "Can DBeaver handle everyday queries?",
-      body: "**You can read the results without leaving the SQL editor.** DBeaver can suggest table and column names as you type.\n\n**Filter large results before loading them.** When we raised the row limit, DBeaver paused on both PostgreSQL and SQLite before recovering on its own.",
+      heading: "How does DBeaver handle large query results?",
+      body: "**You can read the results without leaving the SQL editor.** DBeaver can suggest table and column names as you type.\n\n**Larger results made the editor pause.** When we raised the row limit, DBeaver stalled on both PostgreSQL and SQLite, then recovered on its own. Filtering the query first reduces how much it has to load.",
       images: [
         {
           label: "DBeaver",
@@ -231,6 +236,7 @@ export const dbeaver: AppGuide = {
         },
       ],
       credit: [...creditParts([works.airlines])],
+      clip: dbeaverErDiagram,
     },
     "slow-query": {
       heading: "Can DBeaver tell me why a query is slow?",

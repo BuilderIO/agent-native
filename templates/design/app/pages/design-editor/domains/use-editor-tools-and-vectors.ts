@@ -211,6 +211,7 @@ export function useEditorToolsAndVectors({
   const {
     activeLeftPanel,
     setActiveLeftPanel,
+    setCommentsPanelOpen,
     commentsPanelOpen,
     designLeftPanel,
     minimalUi,
@@ -509,7 +510,7 @@ export function useEditorToolsAndVectors({
         setSelectedLayerIdsState(boardTarget ? [] : [nodeId ?? targetId]);
         setMode("edit");
       }
-      setActiveLeftPanel("threads");
+      setCommentsPanelOpen(false);
       issueReviewFocusRequest({
         anchor: thread.root.anchor,
         targetId,

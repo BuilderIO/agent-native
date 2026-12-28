@@ -5,7 +5,7 @@ import { Link } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
 import { firstPartyAppUrl } from "../deployment-links";
-import { benchmarkIndex } from "../store-site/benchmark-pages";
+import { benchmarkIndex } from "../store-site/benchmark-index";
 import {
   useStoreSite,
   useStorePath,

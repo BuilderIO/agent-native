@@ -29,8 +29,8 @@
       "t": "Für eine einfache Wand oder eine lackierte Oberfläche deckt MaterialCraft den gesamten Arbeitsablauf ab. Sie können das Muster erstellen, es auf einem Modell ansehen, mit Schiebereglern anpassen und die Bilder speichern, die ein Spiel oder eine 3D-App benötigt."
     },
     "rev:materialcraft:snag": {
-      "h": "fbbce48c1f08",
-      "t": "**Manche Bibliotheksblöcke versagen bei höheren Auflösungen.** 17 von 180 Bibliothekselementen ließen sich bei 1024 Pixeln nicht rendern."
+      "h": "8ea8e6d795de",
+      "t": "**Manche Bibliotheksblöcke schlagen bei höheren Auflösungen fehl.** Dirt 4 war eines der Muster, die bei 1024 Pixeln nicht renderten."
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**Wählen Sie Designer, wenn Sie ein Material in einer anderen App anpassen müssen.** Die SBSAR-Dateien enthalten Ihre Regler.\n\nMaterialCraft deckt die Grundlagen mit einer großen Bibliothek fertiger Bauteile ab. Designer bietet Ihnen mehr Freiheit bei Schriftarten."
     },
     "rev:materialcraft:takeaway": {
-      "h": "481a4ffc9244",
-      "t": "**Wähl MaterialCraft, wenn dein Spiel oder deine Szene fertige Bilder braucht.** Nur 4 von 12 Designer-Projekten kamen korrekt aussehend zurück, daher ist es kein sicherer Roundtrip-Editor für bestehende SBS-Bibliotheken.\n\n**Bleib bei Designer, wenn Kunden anpassbare SBSAR-Dateien brauchen.** Es ist auch bei knappen Fristen sicherer, da das Vereinfachen eines Musters oder das Verringern seiner Größe ein fehlgeschlagenes Rendering nicht immer behebt."
+      "h": "5010ad45f6a9",
+      "t": "**Wähle MaterialCraft, wenn dein Spiel oder deine Szene fertige Bilder braucht.** Behalte deine ursprünglichen SBS-Projekte in Designer, weil das Zurückbewegen die Oberfläche verändern oder Verbindungen zwischen Blöcken brechen kann.\n\n**Bleibe bei Designer, wenn Kunden einstellbare SBSAR-Dateien brauchen.** Es ist auch bei knapper Frist sicherer, da ein Vereinfachen eines Musters oder ein Verkleinern seiner Größe ein fehlgeschlagenes Rendering nicht immer behebt."
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -81,8 +81,8 @@
       "t": "Verbundene Blöcke und eine glasierte grüne Kachel auf einem abgerundeten Würfel in MaterialCraft auf dem Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**Material Maker fühlt sich beim Anpassen eines Materials Schritt für Schritt deutlich reaktionsschneller an.** Das Anpassen von Werten aktualisiert sich dort fast sofort, während MaterialCraft für nahezu neun Sekunden pausieren kann.\n\nMaterial Maker öffnet Projekte auch schneller und exportiert fertige Texturen schneller. Substance 3D Designer ist hier nicht enthalten, und die Ergebnisse können bei anderen Graphen abweichen."
+      "h": "a4449f3cffef",
+      "t": "**Designer hat alle drei Aufgaben schneller beendet.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -141,8 +141,8 @@
       "t": "Wir haben nicht bewertet, wie die übrigen sieben in MaterialCraft aussahen, da wir die beiden Apps nicht auf dieselbe Bildgröße und dieselbe 3D-Beleuchtung eingestellt hatten. Das war unser Fehler. Nachdem wir die Antworten der Leser gesehen hatten, entschieden wir uns, diesen Vergleich wegzulassen."
     },
     "rev:materialcraft:method[14][0]": {
-      "h": "5cfa4bba03c8",
-      "t": "SBS ist das eigene Format von Designer, daher bewerten wir die Kompatibilität mit 100. Wir haben die Kompatibilität nicht gesondert getestet."
+      "h": "d77ce0934037",
+      "t": "SBS ist das eigene Format von Designer, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:materialcraft:method[15][0]": {
       "h": "71ca5762e775",
@@ -197,8 +197,8 @@
       "t": "Muss ich jede Kachel von Hand zeichnen?"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "861e940c7a4a",
-      "t": "**Baue eine Kachel und lass das Muster sich wiederholen.** In diesem glasierten Muster ändert ein Block die Farbe jeder Kachel und ein anderer weicht die Kanten auf.\n\nDu kannst auch mit einem fertigen Bibliotheksmuster starten, wobei 17 von 180 bei 1024 Pixeln nicht gerendert wurden."
+      "h": "f8fa3560b3c8",
+      "t": "**Baue eine Kachel und lass das Muster sich wiederholen.** In diesem glasierten Muster verändert ein Block die Farbe jeder Kachel und ein anderer weicht die Kanten auf.\n\nDu kannst auch mit einem Bibliotheksmuster beginnen. Manche, darunter Dirt 4, konnten bei 1024 Pixeln nicht gerendert werden."
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -209,16 +209,16 @@
       "t": "Grüne Kacheln mit glasierter Oberfläche auf einer abgerundeten Fläche"
     },
     "rev:materialcraft:story:check-the-finish.heading": {
-      "h": "799569e01c2a",
-      "t": "Wie sieht die Oberfläche an einer Ecke aus?"
+      "h": "1eb999edae62",
+      "t": "Kann ich sehen, wie glänzend ein Material auf einem 3D-Objekt aussieht?"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3bacc7aaf39d",
-      "t": "**Die 3D-Vorschau macht es leicht, den Glanz entlang einer Kante zu beurteilen.** Während sich der Würfel dreht, wandern Highlights über die Ecken und zeigen, wie glänzend die Oberfläche ist."
+      "h": "c9477262ba6d",
+      "t": "**Drehe den Würfel, um zu sehen, wo er das Licht fängt.** Die Glanzlichter wandern über seine Ecken und machen den Glanz leichter zu beurteilen als in der flachen Ansicht."
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "c22e2bbeeb19",
-      "t": "Die flache Ansicht erleichtert es, Wiederholungen beim Kacheln zu erkennen, während die 3D-Vorschau ihr eigenes Licht verwendet statt des Lichts deiner finalen Szene."
+      "h": "07a7b0786156",
+      "t": "Die flache Ansicht ist besser, um zu erkennen, wo sich das Muster wiederholt. Die 3D-Vorschau hat ihre eigene Beleuchtung, sodass die Oberfläche in deiner Szene anders aussehen kann."
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",
@@ -337,8 +337,8 @@
       "t": "Die Regler von Designer funktionieren in Substance 3D Painter. Die Regler von MaterialCraft funktionieren in der Desktop-App von TextureCraft, wenn beide Apps installiert sind. Die Webversion zeigt sie nur an."
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "bd5d1a5ede35",
-      "t": "163 von 180 Bibliothekselementen wurden bei 1024 Pixeln sauber gerendert, und 17 versagten."
+      "h": "64cff94004ef",
+      "t": "Bei 1024 Pixeln renderten 163 Bibliothekselemente sauber und 17 schlugen fehl, darunter Dirt 4."
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",
@@ -374,7 +374,7 @@
     },
     "orig:substance-3d-designer:plans": {
       "h": "00dea5c5e94c",
-      "t": "Adobe verkauft Designer in der Substance 3D Collection für $59.99 pro Monat.\n\nAuf Steam kostet der Indie-Tarif mit Designer und Painter $24.99 pro Monat. Alternativ können Sie **die Version von 2026 für $199.99 direkt kaufen** und bis März 2027 Updates erhalten. Stand: Dezember 2026."
+      "t": "Adobe verkauft Designer in der Substance 3D Collection für $59.99 pro Monat.\n\nAuf Steam kostet der Indie-Tarif mit Designer und Painter $24.99 pro Monat. Alternativ können Sie **die Version 2026 für $199.99 dauerhaft kaufen**. Updates gibt es bis März 2027. Stand: Dezember 2026."
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
@@ -382,27 +382,27 @@
     },
     "orig:substance-3d-designer:slides[0].alt": {
       "h": "60277c905aa5",
-      "t": "Ein Steinmaterial in Substance 3D Designer, als verbundene Blöcke, auf einem Zylinder und als flaches Bild dargestellt"
+      "t": "Ein Steinmaterial in Substance 3D Designer: als verbundene Bausteine, auf einem Zylinder und als flaches Bild"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "7fcaee5a7976",
-      "t": "**Mit Material Maker lässt sich eine Textur einfacher Schritt für Schritt feinabstimmen.** Eine Levels-Anpassung dauerte in Material Maker einen Sekundenbruchteil und in MaterialCraft fast neun Sekunden.\n\nMaterial Maker öffnete das Projekt außerdem früher und exportierte die Texturen schneller. Wir haben ein Material gemessen und konnten Designer nicht einbeziehen, da dafür eine Adobe-Anmeldung erforderlich war."
+      "h": "a4449f3cffef",
+      "t": "**Designer hat alle drei Aufgaben schneller beendet.** Nachdem wir einen Wert geändert hatten, wurde die Farbkarte in Designer in etwa einer halben Sekunde aktualisiert und in MaterialCraft in anderthalb Sekunden."
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Medianzeiten für drei Materialaufgaben mit 4096 Pixeln unter Linux (NVIDIA L4), jeweils fünf Durchläufe · 26. Dezember 2026"
+      "h": "c6f60f9b9ed8",
+      "t": "Drei Runden auf einem Mac mit 4,096 × 4,096 Pixeln · 27. Dezember 2026"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "Wir haben am 26. Dezember 2026 Material Maker 1.8 (native Linux-Version mit Vulkan auf der NVIDIA L4) und MaterialCraft Web 0.5.0 (in Chrome for Testing 159.0.8154.112 mit hardwarebeschleunigtem OpenGL über --use-angle=gl auf derselben NVIDIA L4) auf demselben Ubuntu-24.04-Linux-Rechner getestet (16 virtuelle CPUs, 64 GB Arbeitsspeicher, NVIDIA-L4-GPU). Beide Apps verwendeten denselben selbst erstellten Graphen aus zwei 4096x4096 großen 8-Bit-PNG-Bitmaps über Levels/Tones und einen Multiply-Mischmodus, um BaseColour-, Height- und Roughness-Maps zu erzeugen. MaterialCraft berechnet intern mit 16 Bit pro Kanal auf einem CPU-Thread in WebAssembly und exportiert 8-Bit-Raw-PNGs in einer unkomprimierten ZIP-Datei. Material Maker rendert Node-Graphen standardmäßig auf der GPU mit 16-Bit-Gleitkommazahlen pro Kanal (rgba16f) und exportiert drei separate 8-Bit-PNG-Dateien. Jede App führte alle drei Aufgaben fünfmal in wechselnder Reihenfolge aus. Dabei war jeweils nur eine App in einem neuen Prozess geöffnet, und gewertet wurde die mittlere Zeit. Für jede Aufgabe erhält die App ohne Abzug eine Zehntelsekunde. Eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte. Die Zeit fürs Öffnen messen wir ab dem Bestätigen der Projektdatei, bis die 512-Pixel-Vorschau vollständig gezeichnet ist und sich zwei Sekunden lang nicht mehr verändert. Beim Ändern einer Levels-Begrenzung setzen wir das maximale Red-Ausgangssignal der Farbeingabe von 0.90 auf 0.00 und verwenden eine 2048-Pixel-Vorschau. Die Zeit endet, wenn sich die Vorschau mit dem neu eingefärbten Ergebnis zwei Sekunden lang nicht mehr verändert. Beim Export messen wir ab dem Klick auf Export/Open, bis sich die Ausgabedateien zwei Sekunden lang nicht mehr verändern, in einer neuen Sitzung ohne vorherigen Export."
+      "h": "8eb6f508c804",
+      "t": "Wir haben Substance 3D Designer 16.1.2 und MaterialCraft 0.5.0 am 27. Dezember 2026 auf einem M4 Mac mit 16 GB Arbeitsspeicher und macOS 26.6.2 ausgeführt. Beide arbeiteten mit 4,096 × 4,096 Pixeln. In drei Runden wechselten wir ab, welche App zuerst startete, und verwendeten für jede Aufgabe die mittlere Zeit. Wir haben die Bearbeitung von der Taste, die die Zahl übernahm, bis zur Aktualisierung der endgültigen Farbkarte vermessen. Das war Return in Designer und in MaterialCraft die Ziffer selbst."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "Wir haben unter Linux mit einer NVIDIA L4-Grafikkarte getestet, nicht unter macOS oder Windows. Substance 3D Designer erfordert eine Adobe-Anmeldung und war daher nicht Teil dieses Linux-Tests. Der Test umfasst einen bitmapbasierten Levels- und Multiply-Graphen. Bei prozeduralen Rauschmustern, FX-Maps und größeren Projekten mit mehreren Graphen können die Ergebnisse anders ausfallen."
+      "h": "9321c3cc2986",
+      "t": "MaterialCraft startet mit einer Vorschau von 512 Pixeln. Wir haben diese erhöht, damit sie zu Designer passt, sodass MaterialCraft in seiner Standardeinstellung schneller wirken könnte. Frühere Durchgänge mit anderen Auflösungen haben wir ausgelassen. Die Note von Material Maker stammt aus einem separaten Linux-Test gegen MaterialCraft."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "So haben wir gemessen: jeder Durchlauf"
+      "t": "So haben wir gemessen und alle Durchläufe"
     },
     "gr:reviews/materialcraft:MaterialCraft:Development.s": {
       "h": "6c968f0b846d",
@@ -420,17 +420,13 @@
       "h": "a1854e1350e4",
       "t": "Zu wenige Berichte"
     },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "Wir haben Substance 3D Designer nicht gemessen. Dafür ist eine Adobe-Anmeldung erforderlich, daher war es nicht Teil unseres Linux-Tests."
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "Steinmauer auf einem Zylinder und in einer flachen Vorschau neben dem Graphen, mit Stones across auf 11, Surface grain auf 0.55 und Gap width auf 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "Der Beispielgraph Atomic und die 3D-Vorschau des Rounded cube in MaterialCraft. Das Einstellen von Base Color auf Kupfer und das Anheben von Metalness auf 1 verwandelt den weißen Würfel in glänzendes metallisches Kupfer mit gepunktetem Relief, die 3D-Ansicht neigt sich, um Glanzlichter an den Kanten einzufangen, und danach kehren die Einstellungen zur weißen Oberfläche zurück."
     }
   }
 }

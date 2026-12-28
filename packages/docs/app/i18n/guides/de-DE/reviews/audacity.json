@@ -141,8 +141,8 @@
       "t": "**Schnitte und Effekte aus Audition bleiben in Audacity nicht bearbeitbar.** Um ein Projekt zu verschieben, musst du jede Spur als Audio exportieren, während bearbeitete WAV-Dateien in Audition unversehrt zurückkamen."
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "Getestet an kurzen Mono-WAV-Dateien. Wir prüften, wie die Wellenformen in Audition aussahen, nicht, wie sie klingen."
+      "h": "2f5f09137923",
+      "t": "Dieses Ergebnis deckt ab, wie kurze Mono-WAV-Dateien in Auditions Wellenformanzeige aussahen. Wir haben den Klang nicht verglichen."
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "Was Sie erwartet"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "Spuren als Audio exportieren"
+      "h": "1229dbd0e5c8",
+      "t": "Kein Sitzungsimport aufgeführt"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "Das Fenster für die Rauschreduzierung in Audacity mit einer Schaltfläche zum Erfassen des Rauschens und Reglern für die Stärke der Reduzierung"
+      "t": "Das Fenster Noise reduction in Audacity, mit einer Schaltfläche zum Erlernen des Rauschens und Schiebereglern dafür, wie viel entfernt werden soll"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "Kann ich in Audacity eine Stimme mit Musik mischen?"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**Ja, mit einer Spur für die Stimme und einer für jedes Musikstück.** In der Episode im Bild unter „How does Audacity feel next to Adobe Audition?“ haben Erzähler, Titelmusik, Hintergrund und Schlussmusik jeweils eine Farbe."
+      "h": "4fb50cf8d305",
+      "t": "Unser Podcast hat vier farbcodierte Spuren. Sprecher, Eröffnungsthema, Hintergrundmusik und Schlussmusik haben jeweils ihre eigenen Lautstärkeregler."
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**Sie können die Musik direkt im Clip unter der Stimme leiser stellen** und wieder lauter machen, wenn nicht gesprochen wird."
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**Es gibt kein Mixer-Fenster**, sodass Sie Lautstärke und Effekte Spur für Spur einstellen. Das ist für ein Interview in Ordnung. Für eine Show mit zwanzig Spuren lässt sich Audition leichter verwalten."
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "Es gibt kein Mixer-Fenster, sodass du Lautstärke und Effekte Spur für Spur einstellst. Für ein Interview ist das in Ordnung. Für eine Sendung mit zwanzig Spuren ist Audition leichter zu verwalten."
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "Kann man einen Piepton entfernen, ohne die Wörter davor und danach zu beeinträchtigen?"
+      "h": "006c1ef7bb7c",
+      "t": "Kannst du einen Piepton entfernen, der Sprache überlagert?"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -460,33 +460,17 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction läuft in Audacity 4.0.2 auf synthetischem Bench-Audio mit einer reinen Rauschprofil-Auswahl."
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "Synthetisches Bench-Audio. Pausen gekürzt; spielt schneller als Echtzeit ab."
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Noise Reduction läuft in Audacity 4.0.2 auf synthetischem Bench-Audio mit einer reinen Rauschprofil-Auswahl."
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "Synthetisches Bench-Audio. Pausen gekürzt; spielt schneller als Echtzeit ab."
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "Kann man in Audacity ein Wort auspiepsen?"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**Ja. Wählen Sie das Wort aus und wählen Sie dann Generate > Tone.** Der Ton füllt genau den von Ihnen ausgewählten Teil, sodass der Rest des Satzes dort bleibt, wo er war."
+      "h": "451a5079b4af",
+      "t": "Wähle das Wort aus und wähle Generate > Tone. **Der Piepton ersetzt das Wort, ohne den Rest des Satzes zu verschieben.**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Die Wellenform eines gesprochenen Satzes in Audacity 4, mit dem ausgewählten Wort Tuesday"
+      "h": "72d1c16e4be1",
+      "t": "Die Wellenform eines gesprochenen Satzes in Audacity 4, mit dem Wort audio ausgewählt"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",
@@ -519,6 +503,18 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Audacity 4.0.2 für Mac mit einer generierten Podcast-Intro-Spur aus stetigem 60-Hz-Brummen und fiktiver Ansprache, bei der die Auswahl des reinen Brumm-Einlaufs, das Erfassen seines Rauschprofils und die Anwendung von Noise Reduction das Brummband ausdünnt, während die Ansprache intakt bleibt, und Undo dann die dicke Brummwellenform wiederherstellt"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity-Sprecherwellenform über der grünen Volume-Envelope der Theme-Spur, die sich unter der Stimme senkt und danach wieder steigt, mit sichtbaren Track-Labels in den Clips"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "Volume-Envelope"
     }
   }
 }

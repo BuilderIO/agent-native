@@ -101,8 +101,8 @@
       "t": "Kdenlive em um Mac com um clipe do pôr do sol e um clipe de um farol em duas faixas de vídeo. O indicador de reprodução percorre a linha do tempo enquanto o feixe do farol gira na prévia, para e depois volta ao ponto inicial."
     },
     "rev:kdenlive:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "O Premiere Pro é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "64da1e50a5d2",
+      "t": "O Premiere Pro é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:kdenlive:method[1][0]": {
       "h": "9405a767481e",
@@ -225,8 +225,8 @@
       "t": "Os nossos não abriram. Mover uma edição exige uma linha do tempo exportada, e nenhuma das nossas 12 voltou intacta."
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "Importação não documentada"
+      "h": "d6dfb15a5464",
+      "t": "Nenhuma importação de biblioteca listada"
     },
     "rev:kdenlive:compat.table.row[1].c[1]": {
       "h": "c2c10c467367",
@@ -301,44 +301,44 @@
       "t": "CC BY 3.0"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
-      "h": "35e0bdbd1abf",
-      "t": "Você pode confiar um projeto importante ao Kdenlive?"
+      "h": "09ce4ac5e51f",
+      "t": "O que posso recuperar se uma edição der errado?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "4bbf3b27973b",
-      "t": "**Depende de quem você pergunta.** Um editor faz documentários no Kdenlive há sete anos, e outro relatou perder trabalho com menos frequência do que no Premiere Pro. Um terceiro relatou travamentos em versões anteriores."
+      "h": "eef5cc9bb56e",
+      "t": "**O Kdenlive faz um backup toda vez que você salva.** File > Open Backup File permite acessar versões anteriores da última hora, dia e semana."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**Você pode voltar para um salvamento anterior.** O Kdenlive faz um backup toda vez que você salva e mantém os mais antigos da última hora, dia e semana. Escolha Open Backup File no menu File para abrir um."
+      "h": "421f209ff600",
+      "t": "Um editor fez documentários no Kdenlive por sete anos, e outro relatou perder trabalho com menos frequência do que no Premiere Pro. Um terceiro relatou travamentos em versões anteriores."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "37e520525b62",
-      "t": "**Não testamos a recuperação após travamentos**, então não podemos dizer quanto de uma edição você recuperaria."
+      "h": "2025d389af2c",
+      "t": "Não testamos a recuperação após travamento, então não podemos dizer quanto trabalho você recuperaria depois do último salvamento."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
-      "h": "20cfaaf45ce3",
-      "t": "O Kdenlive permite fazer um trabalho profissional de cor?"
+      "h": "dab75bc0baf8",
+      "t": "Consigo graduar imagens de 10-bit sem perder profundidade de cor?"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
       "h": "7c1fc24982ce",
       "t": "O layout de cores do Kdenlive, com medidores de vermelho, verde e azul e um vetorscópio ao lado de uma cachoeira congelada, e três rodas de cor à direita"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "55844aa1427c",
-      "t": "**Sim, para a maioria dos vídeos, mas metragem em 10-bit pode perder sua profundidade extra.** Rodas separadas alteram sombras, meios-tons e realces, e os escopos mostram o que cada ajuste faz à imagem."
+      "h": "a9e2b8b5ec79",
+      "t": "**Você pode perder a profundidade de cor extra de imagens de 10-bit ao adicionar efeitos ou transições.** Rodas separadas ajustam sombras, meios-tons e realces, e os escopos mostram o que cada movimento faz na imagem."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "633ceedbdb38",
       "t": "Se as partes mais claras já chegaram ao limite, você sabe que clarear toda a cena pode deixar o céu pálido sem detalhes."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
-      "h": "c43f40d7a20f",
-      "t": "**Você pode comparar dois clipes usando os monitores de escopo, sem precisar adivinhar.** Também pode carregar um visual pronto, chamado LUT."
+      "h": "e0a7236201f4",
+      "t": "Os escopos também ajudam a igualar a cor de duas tomadas. Você também pode carregar um visual pronto, chamado de LUT."
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "a159adb09cb8",
-      "t": "**Filmar em 10-bit para ajustar a cor depois pode não valer a pena.** Um vídeo finalizado "
+      "h": "4e047e041711",
+      "t": "O guia de exportação do Kdenlive diz que um vídeo finalizado "
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
       "h": "b96dc6c96435",
@@ -635,6 +635,10 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "Os relatos de falhas vêm de publicações e avaliações públicas. Não reproduzimos essas falhas."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "O Kdenlive com três clipes de demonstração alinhados na trilha de vídeo V1 onde excluir o clipe do meio deixa uma lacuna aberta na linha do tempo, e pressionar Undo restaura o clipe e volta ao início da linha do tempo"
     }
   }
 }

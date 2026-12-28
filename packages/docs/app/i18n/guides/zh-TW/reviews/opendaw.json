@@ -81,8 +81,8 @@
       "t": "**歌曲一大就會出現停頓，請預期這一點。**在 openDAW 網站上一首非常密集的歌曲中，把每個音符移到新調性花了好幾秒，儲存音訊花了將近半分鐘。\n\n圖表將它與 Helio（一款免費的音符編輯器）並排比較，Helio 每項工作都在一秒內完成。較小的歌曲可能會感覺更快，但我們沒有計時。\n\n我們另外在配備 16 條音軌的 Mac 上，將網站版與 Ableton Live 分別計時。這裡的評級來自 Linux 上與 Helio 的測試。"
     },
     "rev:opendaw:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "Ableton Live 是其自有格式的參考標準，因此我們沒有另外測試。在「整體」項目中，將它視為滿分。"
+      "h": "ffc54f2df904",
+      "t": "Ableton Live 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:opendaw:cred[0].text": {
       "h": "693cd19b74b9",
@@ -133,12 +133,12 @@
       "t": "openDAW 改用 WebCLAP 外掛，這類外掛是為瀏覽器打造的。"
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
-      "h": "1816cb463e84",
-      "t": "可以儲存"
+      "h": "fa3b60f24ea3",
+      "t": "在第二台 Mac 上重新開啟"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "73dac3cb6a66",
-      "t": "您可以在網站版或透過 Get 安裝的版本中儲存。至於在另一台 Mac 上能否連同音色一起開啟，我們尚未確認。"
+      "h": "820a528f47c0",
+      "t": "在網站上，全部 16 個音軌都在第二台 Mac 上正常播放。我們沒有測試在不同版本之間傳輸。"
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "編輯旋律容易嗎？"
+      "h": "645d5448076a",
+      "t": "我能修正錯音，而不必重新錄一段嗎？"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**不用重彈整個聲部，也能修正彈錯的音符。** 每個音符的音高、時間和音量都能個別調整。"
+      "h": "c169d514bfd6",
+      "t": "**在音符編輯器中，你可以調整單一音符的音高、時機或音量。** 旋律的其餘部分保持不動。"
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "這只適用於由音符組成的聲部。錄製的人聲或吉他是音訊，您可以剪輯或移動它，但無法更改其中的音符。"
+      "h": "2132ec5834a6",
+      "t": "錄下的人聲或吉他通常是一整段音訊。你可以裁切或移動它，但無法用這種方式編輯個別音符。"
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",
@@ -193,12 +193,12 @@
       "t": "**請將它儲存為專案套件 (.odb)。**音符會保留可編輯狀態，您可以在網站版或透過 Get 安裝的版本中操作。"
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
-      "h": "46ae218c07f8",
-      "t": "若沒有套件，兩個版本會各自保存一份，因此您在其中一個版本開始製作的歌曲，不會出現在另一個版本中。"
+      "h": "23cf48daf4e8",
+      "t": "在第二台 Mac 上，我們在全新的瀏覽器設定檔中、於 openDAW 網站上開啟了該組合包。**全部 16 個音軌皆正常播放，立體聲 WAV 匯出檔案與第一台 Mac 的檔案逐位元組完全相同。**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "2cea0379926a",
-      "t": "我們尚未檢查封包在另一台電腦上開啟時是否會連同音效一起開啟。"
+      "h": "3baa23d3aad9",
+      "t": "網站與你透過 Get 安裝的版本各自維護獨立的資料庫。我們尚未嘗試在兩者之間移動組合包。"
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",
@@ -405,8 +405,8 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商標，本指南與該公司無關。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**即使歌曲非常密集，Helio 依然反應迅速。**開啟音符、將所有音符移到新調，以及儲存完成的音訊，每項都在一秒內完成。\n\nopenDAW 處理同一首歌曲時需要等待。移動所有音符花了好幾秒，儲存音訊則將近半分鐘，因此大型編曲時可能會遇到停頓。較小的歌曲可能會快一些，但我們沒有測量。\n\n我們測量的是 openDAW 網站版，不是 Get 安裝的版本，也沒有測量 Ableton Live。"
+      "h": "3206895d621f",
+      "t": "**Helio 即使處理非常密集的歌曲也依然快速。**開啟音符、將全部音符移到新調性以及儲存完成後的音訊，每項都在一秒內完成。\n\nopenDAW 處理同一首歌曲時讓我們等了許久。移動每個音符花了數秒，儲存音訊花了近半分鐘，所以在龐大的編曲中請預期會出現停頓。較小的歌曲感受起來可能更快，但我們並未為此計時。\n\n這些結果適用於 openDAW 的網站。「Get」安裝的是另一個版本。Ableton Live 在 Mac 上的結果涵蓋 16 條音訊軌道，因此無法顯示它如何處理這首 MIDI 歌曲。"
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
@@ -455,6 +455,14 @@
     "hl:opendaw[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "openDAW Studio 的音符編輯器顯示了一段五音符旋律，中間的 E3 音符被拖到 C3，而其他音符保持不動，隨後又被拖回 E3"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "openDAW Studio 網頁版應用中有個預置的鼓和貝斯專案，應用選單反白了用於可攜式 .odb 捆綁包的 Save Bundle File to Disk，然後按下 Escape 關閉選單回到專案"
     }
   }
 }

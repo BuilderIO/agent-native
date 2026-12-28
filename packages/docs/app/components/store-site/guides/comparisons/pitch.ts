@@ -1,10 +1,11 @@
-import { pitchTrial } from "../pitch-performance";
+import { pitchLongDeckTrial, pitchTrial } from "../pitch-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const pitch: GuideData = {
   slug: "pitch",
   trial: pitchTrial,
+  additionalTrials: [pitchLongDeckTrial],
   links: [
     {
       label: "Pitch: edit chart data",
@@ -278,7 +279,7 @@ export const pitch: GuideData = {
     ],
     [
       "Can I move my Pitch decks to a free option?",
-      "**Export a PowerPoint file for DeckCraft and keep your Pitch original.** Check that your plan includes the export, because Open Slide can’t import it and we haven’t tried a Pitch export in DeckCraft.",
+      "**Keep your Pitch original.** A paid plan lets you export a PowerPoint file, but we haven’t tried opening a Pitch export in DeckCraft. Open Slide can’t import it.",
       "Exporting from Pitch",
       "https://help.pitch.com/en/articles/6713988-export-a-presentation-to-power-point",
     ],

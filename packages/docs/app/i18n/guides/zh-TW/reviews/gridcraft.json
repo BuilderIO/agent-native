@@ -117,8 +117,8 @@
       "t": "大小回報提到一個 74 MB 的檔案因為其中一個工作表解壓後超過 512 MB 而遭拒，一個 100 MB 的檔案成功開啟，以及一個有 8.4 million 個已填入儲存格的工作表成功開啟。樞紐分析表圖片、日期欄位回報和篩選列回報都與 GridCraft 0.20.0 有關。圖片顯示的是網頁版編輯器。我們在 Mac App 中檢查了總計。"
     },
     "rev:gridcraft:method[3][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel 是其自有格式的參考標準，因此我們沒有另外測試。在整體評分中，Excel 會獲得滿分。"
+      "h": "00cc0b0646ca",
+      "t": "Excel 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:gridcraft:method[4][0]": {
       "h": "9e68834c0bef",
@@ -201,12 +201,12 @@
       "t": "GridCraft 表示，圖表、圖片和註解不會帶過來。"
     },
     "rev:gridcraft:story:formulas.heading": {
-      "h": "62eff5abe43b",
-      "t": "您的公式在 GridCraft 中能正常運作嗎？"
+      "h": "fbd5e27fbaaf",
+      "t": "我能在 GridCraft 中使用哪些 Excel 公式？"
     },
     "rev:gridcraft:story:formulas.b[0].t[0]": {
-      "h": "8814168e7976",
-      "t": "**XLOOKUP 在短小的價目表上，兩款應用程式找到相同的售價**。"
+      "h": "9c93b21abfe3",
+      "t": "GridCraft 列出 "
     },
     "rev:gridcraft:story:formulas.b[1].img[0].alt": {
       "h": "c5526e476491",
@@ -221,36 +221,12 @@
       "t": "Microsoft Excel 中的相同 XLOOKUP 公式，結果也相同"
     },
     "rev:gridcraft:story:formulas.b[2].t[0]": {
-      "h": "9c93b21abfe3",
-      "t": "GridCraft 列出 "
-    },
-    "rev:gridcraft:story:formulas.b[2].t[1]": {
-      "h": "8e62457b93b8",
-      "t": "Excel 523 個函數中的 505 個"
-    },
-    "rev:gridcraft:story:formulas.b[2].t[2]": {
-      "h": "17425e257739",
-      "t": "可正常使用，包括 SUM、IF、COUNTIF、FILTER、UNIQUE 和 LET。"
-    },
-    "rev:gridcraft:story:formulas.b[3].t[0]": {
-      "h": "e3ec406e823c",
-      "t": "GridCraft 也列出可自動填完欄位的 Flash Fill，以及可從結果反推的 Goal Seek。大多數缺少的函數都與外部資料有關，例如 STOCKHISTORY 和 WEBSERVICE。Excel 中的 Python 也無法執行這些函數。"
+      "h": "44bbbf93b424",
+      "t": "在網頁版中，將其中一個項目 ID 從 EQ-101 改為 EQ-102，價格就會從 129 更新為 179。打開價格儲存格，就能看到 XLOOKUP 用了哪些欄。"
     },
     "rev:gridcraft:story:formulas.b[4].t[0]": {
-      "h": "f59a0189a8f5",
-      "t": "**日期和小數逗號可能會被誤讀。** 一位使用者回報，GridCraft "
-    },
-    "rev:gridcraft:story:formulas.b[4].t[1]": {
-      "h": "5219da002398",
-      "t": "忽略了地區設定"
-    },
-    "rev:gridcraft:story:formulas.b[4].t[2]": {
-      "h": "7149fefb2520",
-      "t": "，而且沒有顯示警告。"
-    },
-    "rev:gridcraft:story:formulas.b[5].t[0]": {
-      "h": "5234c2877741",
-      "t": "該報告指出，GridCraft 將德文格式的 107,689 讀成大了一千倍的數字，並把 1/4 當成 1 月 4 日，而不是 4 月 1 日。公式名稱必須使用英文，因此即使您平常用 SUMME，也請輸入 SUM。"
+      "h": "e3ec406e823c",
+      "t": "GridCraft 也列出可自動填完欄位的 Flash Fill，以及可從結果反推的 Goal Seek。大多數缺少的函數都與外部資料有關，例如 STOCKHISTORY 和 WEBSERVICE。Excel 中的 Python 也無法執行這些函數。"
     },
     "rev:gridcraft:story:macros.heading": {
       "h": "1c29db2033e6",
@@ -285,16 +261,16 @@
       "t": "GridCraft 的命令列工具在六個可編輯的 .xlsm 檔案中保留了巨集程式碼。我們尚未驗證這些巨集在 Excel 中是否還能執行，或桌面應用程式是否會保留它們。"
     },
     "rev:gridcraft:story:pivottables.heading": {
-      "h": "759894ffa10d",
-      "t": "GridCraft 可以建立樞紐分析表嗎？"
+      "h": "8d883765936d",
+      "t": "我能在資料透視表中按月份分組銷售資料嗎？"
     },
     "rev:gridcraft:story:pivottables.b[0].t[0]": {
-      "h": "0d7ba3841548",
-      "t": "**可以，但日期可能會進入總計中。** GridCraft 最初將我們的日期當成金額相加，而不是依月份分組銷售資料。"
+      "h": "dad7ca0a8471",
+      "t": "**GridCraft 一開始把我們的日期加起來，就像銷售數字一樣。** 我們得把日期移入按月分組。"
     },
     "rev:gridcraft:story:pivottables.b[1].t[0]": {
-      "h": "6275b74c7a81",
-      "t": "Excel 會自動分組日期。在 GridCraft 中依月份分組後，我們在 Mac 上得到的總計相同。"
+      "h": "8cb8756e42ea",
+      "t": "Excel 自動把日期分了組。兩款 Mac 應用程式隨後都得出相同總計。"
     },
     "rev:gridcraft:story:pivottables.b[2].img[0].alt": {
       "h": "84fff51e4b12",
@@ -313,8 +289,8 @@
       "t": "無法拖曳日期欄位"
     },
     "rev:gridcraft:story:pivottables.b[3].t[2]": {
-      "h": "e41ecd45dcdb",
-      "t": "到指定位置。若有期限，請預留時間設定分組方式。"
+      "h": "e335dd95e026",
+      "t": "到正確的位置。"
     },
     "rev:gridcraft:story:pivottables.b[4].img[0].alt": {
       "h": "dac857c879f6",
@@ -365,8 +341,8 @@
       "t": "**每月都要重複匯入資料的話，請繼續使用 Excel。**GridCraft 沒有 Power Query。若是一次性的工作，可以選用 Agent-Native 模組來比較兩張工作表，或將每月欄轉成列，以建立樞紐分析表。"
     },
     "rev:gridcraft:story:charts.heading": {
-      "h": "b5ad34a9a347",
-      "t": "圖表可以直接提供給客戶嗎？"
+      "h": "3418d27bf91c",
+      "t": "我能讓兩張圖表使用相同的刻度嗎？"
     },
     "rev:gridcraft:story:charts.b[0].t[0]": {
       "h": "64101fdbc845",
@@ -811,6 +787,66 @@
     "hl:gridcraft[2].source": {
       "h": "2c40a23d08c2",
       "t": "MakeUseOf, 2026"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[2]": {
+      "h": "ede1fb72d7ed",
+      "t": " 可正常運作，包括 SUM、IF、COUNTIF、FILTER、UNIQUE 和 LET。**XLOOKUP 在兩款應用程式中都回傳了同樣的顯示器手臂價格。**"
+    },
+    "rev:gridcraft:story:formulas.b[0].t[1]": {
+      "h": "8e62457b93b8",
+      "t": "Excel 523 個函數中的 505 個"
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].detail": {
+      "h": "3fbbeba3459f",
+      "t": "在網頁版中變更項目 ID"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].alt": {
+      "h": "070af4902fea",
+      "t": "GridCraft 的 Sheet1 上有一張兩列的月表。透過 Data, Unpivot Columns，會在新工作表建立一張六列的展開表，之後按 Undo 就能移除新工作表，回到原本狀態。"
+    },
+    "rev:gridcraft:story:compare-and-reshape.b[1].img[0].detail": {
+      "h": "8a994c7817a0",
+      "t": "每列有三個月份的兩列資料，會在新工作表變成六列。"
+    },
+    "rev:gridcraft:story:formulas.b[3].img[0].alt": {
+      "h": "7c8972bc667f",
+      "t": "GridCraft 網頁版中的虛構設備清單。把 Item ID 從 EQ-101 改成 EQ-102，XLOOKUP 的價格從 129 更新到 179，價格儲存格打開顯示公式，然後再改回 EQ-101。"
+    },
+    "rev:gridcraft:story:formulas.b[5].t[0]": {
+      "h": "f59a0189a8f5",
+      "t": "**日期和小數逗號可能會被誤讀。** 一位使用者回報，GridCraft "
+    },
+    "rev:gridcraft:story:formulas.b[5].t[1]": {
+      "h": "5219da002398",
+      "t": "忽略了地區設定"
+    },
+    "rev:gridcraft:story:formulas.b[5].t[2]": {
+      "h": "7149fefb2520",
+      "t": "，而且沒有顯示警告。"
+    },
+    "rev:gridcraft:story:formulas.b[6].t[0]": {
+      "h": "5234c2877741",
+      "t": "該報告指出，GridCraft 將德文格式的 107,689 讀成大了一千倍的數字，並把 1/4 當成 1 月 4 日，而不是 4 月 1 日。公式名稱必須使用英文，因此即使您平常用 SUMME，也請輸入 SUM。"
+    },
+    "rev:gridcraft:story:charts.clip.alt": {
+      "h": "d81fbd160aca",
+      "t": "GridCraft 表格中選取了虛構的 Month 和 Sales 表，Insert 和 Clustered Column 會在資料旁建立 Sales 柱狀圖，然後復原並重新選取表格即恢復到初始選取範圍"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "GridCraft 網頁版中選取了一張寬表 Region、Jan、Feb 和 Mar，Data 和 Unpivot Columns 會把它在新的 Sheet1 (Unpivoted) 工作表上重塑為整齊的六列 Region、Month 和 Sales，然後復原即恢復寬表"
+    },
+    "rev:gridcraft:story:formulas.clip.alt": {
+      "h": "bf14ce957202",
+      "t": "本機 loopback 的 GridCraft 網頁版裡有一份虛構零件清單，在 Lookup Monitor arm 下輸入 =XLOOKUP(D2,A2:A6,B2:B6) 會即時算出 129，重新選取結果會在 129 旁顯示公式，然後復原即移除它回到空儲存格"
+    },
+    "rev:gridcraft:story:macros.clip.alt": {
+      "h": "f85974c9cc92",
+      "t": "本機 loopback 的 GridCraft 網頁版中有一張空白表，錄製名為 Answer42 的巨集會在 B2 輸入 42，停止並在 B5 執行會播放 42 並彈出 Ran macro Answer42 提示，然後三次復原即恢復空白表"
+    },
+    "rev:gridcraft:story:pivottables.clip.alt": {
+      "h": "3b0f18d5a0b4",
+      "t": "本機 loopback 的 GridCraft 網頁版中選取了一張虛構的 Region、Month 和 Sales 表，Insert PivotTable、勾選 Region、Month 和 Sales 並把 Month 移到 Column Labels 會按 Feb、Jan 和 Mar 顯示各區並合計 1803，然後把 Month 移回並復原即恢復選取的表"
     }
   }
 }

@@ -16,6 +16,7 @@ import {
   originalGuide,
   reviewFor,
 } from "../components/store-site/guides";
+import { guideClientLoader } from "../components/store-site/guides/load";
 import { searchTitles } from "../components/store-site/search-titles";
 import {
   StoreAlternatives,
@@ -49,6 +50,7 @@ import {
   pageOrders,
   localizedSpeed,
 } from "../lib/store-report.server";
+import { localizedTaskLabels } from "../lib/task-labels.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -213,10 +215,15 @@ export async function loader({
     ),
     featureNames: localized.featureNames,
     appendixNames: localized.appendixNames,
+    taskLabels: localizedTaskLabels(locale, [
+      localizedFieldwork?.trial,
+      ...(localizedFieldwork?.additionalTrials ?? []),
+    ]),
     separateTests: report?.fieldwork?.trial
       ? separateTests(
           report.fieldwork.trial,
           report.fieldwork.additionalTrials ?? [],
+          guide && (report.fieldwork.trial.timedAs?.[guide.name] ?? guide.name),
         )
       : null,
     timedVersions: report?.fieldwork?.trial?.timedVersions ?? [],
@@ -300,6 +307,8 @@ export const meta: MetaFunction<typeof loader> = ({
     },
   ]);
 };
+
+export const clientLoader = guideClientLoader;
 
 export default function Alternatives() {
   const page = useLoaderData<typeof loader>();

@@ -5,16 +5,16 @@
       "t": "MarkText 评测：这款免费应用能在 2027 年取代 Typora 吗？"
     },
     "rev:marktext:edition": {
-      "h": "999092a0be9d",
-      "t": "2026年12月在 Linux 上测试。未在 Mac 上打开"
+      "h": "d45af933e0ff",
+      "t": "2026年12月在 Linux 上测试，速度在 Mac 上计时"
     },
     "rev:marktext:intro": {
       "h": "c802f1f3b73d",
       "t": "MarkText 是一款免费 Markdown 编辑器，使用体验与 Typora 很相似，适合想要**那种简洁页面的写作体验，又不想付费**的人。经过四年的停更后，它又开始更新了。"
     },
     "rev:marktext:speed": {
-      "h": "ee97513ca36b",
-      "t": "在 Linux 上与 Zettlr 计时比较，每款应用各测试三轮。本次测试未包含 Typora。"
+      "h": "eba1d8d524ed",
+      "t": "在 Mac 上与 Typora 和 Zettlr 对比计时。"
     },
     "rev:marktext:choice": {
       "h": "039dcbc3fb1f",
@@ -45,12 +45,12 @@
       "t": "功能"
     },
     "rev:marktext:tradeoff": {
-      "h": "eddd05d701c4",
-      "t": "MarkText 免费，提供 Typora 式的写作体验，而且**可以在一个窗口中打开多个文件夹**，但 Mac 的检查拒绝了它的下载，却接受了 Typora。\n\nMarkText 有时还会更改编辑区域以外的文本或间距。"
+      "h": "aac119facfb1",
+      "t": "MarkText 免费提供 Typora 的写作方式，并且**可以在一个窗口中打开多个文件夹**。我们的 Mac 接受了 Typora，但阻止了未签名的 MarkText 下载。\n\nMarkText 有时还会改变你编辑部分之外的文字或间距。"
     },
     "rev:marktext:takeaway": {
-      "h": "9b871b5028e1",
-      "t": "**如果你想要免费的 Typora 式写法，可以试试 MarkText 来写简单笔记。** 如果你已经在 Mac 上用 Typora，我们建议继续用它。\n\nMac 的检查通过了 Typora，却拒绝了 MarkText 的下载，所以我们在 Linux 上测试了 MarkText。\n\n**宽表格在任一应用中保存时都可能丢文字。** 在 Mac 上，Typora 在我们编辑表格并保存时，也丢掉了比标题更宽的行中的额外单元格。\n\n编辑其下方段落时，单元格没有受影响。"
+      "h": "b62420080ab6",
+      "t": "**如果你想免费使用 Typora 的写作方式来写简单笔记，请试试 MarkText。** 如果你已在 Mac 上使用 Typora，我们会继续使用它。\n\n我们的 Mac 接受了 Typora，但阻止了未签名的 MarkText 下载。我们用 Linux 进行了编辑检查。\n\n**宽表格在任一应用中保存时都可能丢失文字。** 在 Mac 上，当我们编辑表格并保存时，Typora 还丢失了比标题更宽的行中的额外单元格。\n\n编辑其下方的一段文字没有影响这些单元格。"
     },
     "rev:marktext:desc": {
       "h": "f1130ff09f98",
@@ -93,12 +93,12 @@
       "t": "MarkText 显示了一个讲光能传播多远的章节中的两个方程式"
     },
     "rev:marktext:perf": {
-      "h": "ddb9c1c1f7bd",
-      "t": "**MarkText 将整本书导出为 HTML 用时不到半秒，导出为 PDF 约 1.8 秒；但剪切整本书并保存约用时 3.6 秒。**Zettlr 导出 HTML 约用时 4.6 秒，导出 PDF 约用时 5.7 秒，剪切并保存约用时 0.3 秒。我们在 Linux 上为这两款应用计时；本次测试未包含 Typora。"
+      "h": "33f9fc434899",
+      "t": "**在我们于 Mac 上计时的三款编辑器中，MarkText 将整本书保存为 PDF 最快，但打开它以及剪切大部分内容并保存最慢。** Typora 打开最快，Zettlr 剪切并保存最快。"
     },
     "rev:marktext:method[0][0]": {
-      "h": "35e6f662e7d5",
-      "t": "我们于2026年12月在 Linux 上使用了 MarkText 0.24.0。我们没有在 Mac 上打开它，因此它在那里看起来或表现可能稍有不同。"
+      "h": "583de51d70da",
+      "t": "我们于 2026 年 12 月在 Linux 上使用了 MarkText 0.24.0。我们在 MarkText 内的唯一 Mac 检查是从源码构建的副本进行的一次 PDF 导出。"
     },
     "rev:marktext:method[1][0]": {
       "h": "5cefc69e86e4",
@@ -117,8 +117,8 @@
       "t": "我们让 AI 模型评估了截图。第一轮结束后，我们确定了如何处理这些图片、设置和标记，然后让其他 AI 模型重新评估受影响文件在 MarkText 和 Typora 中的显示，且不提供此前的结果。对于 MarkText 保存后再用 Typora 打开的副本，我们只统计发生变化的内容。"
     },
     "rev:marktext:method[5][0]": {
-      "h": "587976810b19",
-      "t": "我们没有自己测试 Word 文档的结果。在一次单独的 MarkText 0.24.0 Linux 测试中，我们把一个表格行向上移动并拖回原位，但没有测试拖动列。对于 PDF，我们对从测试书籍创建 PDF 的时间进行了计时，并检查了生成的文件是否保留了每一个字母，但没有评判 PDF 的外观。拼写检查没有标记出我们两处拼写错误中的任何一处，我们也无法找出原因，所以在依赖它之前，请先在你自己的电脑上试用。"
+      "h": "3e729f4cca5b",
+      "t": "我们没有 Word 文档的自有测试结果。在一次单独的 MarkText 0.24.0 Linux 运行中, 我们把一行表格行上移后又拖回来, 但我们没有测试拖动列。我们检查了 Linux PDF 的文本。对于版式检查, 我们从源码构建了 MarkText 0.24.0, 因为官方 Mac 下载打开后没有窗口。我们检查了 592 页中的 12 页。这本书没有图片、表格或代码。拼写检查没有标出我们故意写错的两个词, 我们也无法找出原因, 所以在依赖它之前请在你自己的电脑上试用。"
     },
     "rev:marktext:method[6][0]": {
       "h": "bd7ed6060681",
@@ -157,16 +157,16 @@
       "t": "18 个文件中有 8 个在 Linux 上通过"
     },
     "rev:marktext:compat.table.row[0].c[1]": {
-      "h": "25c889341f72",
-      "t": "两个应用都会将普通 Markdown 文件保存到你自己的文件夹中，因此无需转换。MarkText 可能会更改文件中你没有编辑的部分。在 Linux 上，18 个公开文件中有 8 个通过了检查；Typora 本身正确处理了其中 7 个。"
+      "h": "23cb41491a55",
+      "t": "没有需要转换的内容，但 MarkText 可以改变你编辑部分之外的文字。MarkText 在 Linux 上正确处理了 18 个公开文件中的八个。Typora 在 Mac 上处理了七个。"
     },
     "rev:marktext:compat.table.row[1].c[0]": {
       "h": "b57afe773953",
       "t": "保存时多出的单元格丢失"
     },
     "rev:marktext:compat.table.row[1].c[1]": {
-      "h": "0d3d5b505b5c",
-      "t": "更改标题后保存，**标题宽度以外的行中多出的单元格就被永久删除了**；撤销也无法恢复。"
+      "h": "ca76f115a219",
+      "t": "更改标题后保存**擦除了最后一个列标题之外的单元格**。撤销未能将它们恢复。"
     },
     "rev:marktext:compat.table.row[2].c[0]": {
       "h": "d4affdb95e51",
@@ -177,8 +177,8 @@
       "t": "您的 Typora 主题不会带过来。请改选 MarkText 主题。"
     },
     "rev:marktext:story:tables-in-marktext.heading": {
-      "h": "6899ec95c730",
-      "t": "MarkText 可以不显示符号来编辑表格吗？"
+      "h": "436d7c29a170",
+      "t": "我能不输入 Markdown 就编辑表格吗？"
     },
     "rev:marktext:story:tables-in-marktext.body": {
       "h": "43af9f52d113",
@@ -213,8 +213,8 @@
       "t": "MarkText 能保存为 PDF 或 Word 文档吗？"
     },
     "rev:marktext:story:export-in-marktext.body": {
-      "h": "81e7c264f9e2",
-      "t": "**MarkText 列出了 PDF 导出功能。导出 Word 文件需要额外安装一个程序。**导出 PDF 或网页时，您可以选择三种样式，还能设置纸张大小、页边距、页眉和页脚。\n\nMarkText 和 Typora 都使用名为 Pandoc 的免费辅助程序导出 Word 文件，我们还没有测试这两款应用的导出效果。**如果您需要页码，请选择 Typora。**\n\nMarkText 的页码功能请求仍未解决。我们在 Linux 上保存网页时，有一张图片的链接仍指向自己的电脑，因此发布前请检查链接。"
+      "h": "4decc92f6e09",
+      "t": "**MarkText 可以将一本长书导出为 PDF，但会省略页码。** 在 Linux 上，导出的文字与原书逐字一致。在 Mac 上，我们使用的是从源码构建的副本。其 592 页 PDF 的前八页和后四页标题和段落都很干净，没有文字被截断。\n\n如果你需要页码，请选择 Typora。两个编辑器都需要一个免费的辅助工具 Pandoc 才能处理 Word 文件。我们尚未在任一编辑器中测试 Word 导出。"
     },
     "rev:marktext:story:export-in-marktext.credit[0]": {
       "h": "5acbbc1e691b",
@@ -229,8 +229,8 @@
       "t": "关于页码的功能请求"
     },
     "rev:marktext:story:files-in-marktext.heading": {
-      "h": "135712e382e9",
-      "t": "我的文件在 MarkText 中安全吗？"
+      "h": "a9fde1774948",
+      "t": "关闭 MarkText 时，我会丢掉没保存的编辑吗？"
     },
     "rev:marktext:story:files-in-marktext.body": {
       "h": "673f14d59a15",
@@ -281,8 +281,8 @@
       "t": "我可以在 Mac 上打开 MarkText 吗？"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "b5a171192f1e",
-      "t": "MarkText 提供 Mac 版本，但它的下载未签名，Mac 的检查拒绝了它。我们是在 Linux 上测试的。"
+      "h": "fb223d4d8dac",
+      "t": "我们的 Mac 拦截了未签名的下载。我们可以在 Linux 上使用 MarkText，并在一台 Mac 上用从源码构建的副本导出 PDF。"
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",
@@ -417,20 +417,20 @@
       "t": "适合整理双向链接笔记，前提是你不在意它是否开源"
     },
     "orig:typora:perf.summary": {
-      "h": "cec9c8690a37",
-      "t": "在 Mac 上，**Zettlr 在剪切近乎整本书以及保存为 PDF 方面更快，而 Typora 在保存为网页方面更快。**剪切操作在 Typora 中耗时约 1.86 秒，在 Zettlr 中为 0.24 秒。保存为 PDF 在 Typora 中约 6.2 秒，在 Zettlr 中为 3.7 秒；保存为网页（HTML）在 Typora 中约 1.9 秒，在 Zettlr 中为 2.8 秒。两次导出中，两款应用都完整保留了书中的每一个字母。"
+      "h": "5ab8e4f8a2d6",
+      "t": "在 Mac 上，**Zettlr 剪切几乎整本书并保存的速度远快于 MarkText 和 Typora。** MarkText 将书保存为 PDF 最快，Typora 和 Zettlr 打开书的速度远快于 MarkText。"
     },
     "orig:typora:perf.scope": {
-      "h": "741bb8d2cbe8",
-      "t": "在 Mac 上测试 Typora 和 Zettlr，各六轮。MarkText 未参与本次测试。"
+      "h": "62894fef3e9e",
+      "t": "Mac 上的 MarkText、Typora 和 Zettlr · 2026年12月27日"
     },
     "orig:typora:perf.method": {
-      "h": "15c2a61813ae",
-      "t": "2026 年 12 月 26 日，我们在同一台配备 Apple M4 芯片和 16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上测试了 Typora 1.14.18 和 Zettlr 4.11.1 的耗时。我们在两款应用中使用了同一本 Markdown 电子书（《Moby-Dick》正文加上两行新增内容，共 1,828,228 字节，剪切任务另带一行末尾的 End），各测试六轮，每款应用在其中三轮中先运行。每项任务取中间值作为成绩，每项任务均不扣除 0.1 秒，且仅当至少有一款应用在去掉任意一轮后仍耗时达到或超过 1 秒时才计入统计。剪切操作会选中除最后一行 End 之外的所有内容，然后执行剪切并保存，两款应用在剪切和保存按键之间均固定间隔 230 ms；该间隔计入两者的剪切时间，若扣除该间隔，Typora 的得分为 34.7，仍为 D。HTML 导出使用各自自带的 HTML 导出功能，PDF 导出则分别使用 Typora 的 PDF 导出和 Zettlr 的 Simple PDF 配置文件。每次导出从最后一次点击开始计时，并在生成的文件完整且无误时停止计时。我们逐字核对了每个导出文件的内容，包括 Zettlr 的 HTML 写成列表编号的章节数字，确保每个字母顺序无误。在前三轮中，macOS 的通知服务在后台处于活动状态；我们未看到应用上方弹出通知，但我们是在每项任务前后查看的，而非任务进行期间。我们还反复测试了相同的小任务，以观察这台 Mac 的稳定性。第一次检查中时间波动为 5.1%，略高于我们 5% 的上限；第二次检查为 4.5%。若其中一款应用的时间波动达到 5.1%，Zettlr 可能会变为 B。如果两款应用的时间朝相反方向波动这么多，Typora 可能会得到 C。"
+      "h": "7bcea81ae536",
+      "t": "我们于2026年12月27日在一台配备 Apple M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上进行了这项测试。版本为 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款应用使用同一本 Markdown 书（《白鲸》正文另加两行，1,828,228 字节）；用于剪切的副本末尾还有一行“End”。先测 MarkText 和 Typora，剪切和导出 PDF 各四轮，打开三轮。当晚稍后 Zettlr 进行了三轮，此前 Typora 复测结果与之前时间相差不超过3%。每项任务取中间时间。剪切时选中“End”行以外的全部内容，剪切并保存。计时从 Command-X 开始，约0.3秒后按 Command-S。每个剪切时间是“保存的文件只剩那一行所用时间”与“同一时间减去该间隔”的中点，因此是近似值：Zettlr 约0.2秒，介于0.04和0.37秒之间，取任一端等级字母都不变。PDF 使用各应用自带的导出（Zettlr 用 Simple PDF），不计停留在保存窗口的时间。三个 PDF 都是 A4，但版式不同：MarkText 592页，Typora 362页，Zettlr 453页。打开时间从打开文件的命令算起，到标题和第一段稳定显示为止，显示值可能比实际快最多0.1秒。约五秒后我们检查了书的末尾已载入。每项任务有0.1秒不扣分，只有至少一款应用用时1秒或以上的任务才计入。"
     },
     "orig:typora:perf.limits": {
-      "h": "9b2514c40996",
-      "t": "本次仅在 Mac 上测试了 Typora 和 Zettlr。MarkText 未参与本次测试，因此在此没有速度评分。本测试仅涵盖一台 Mac 上、这两个指定版本中的一本纯文本长篇 Markdown 电子书，以及 Zettlr 的 Simple PDF 配置文件（而非 LaTeX 构建）。包含大量图片的书籍或 LaTeX PDF 可能会有不同的结果。"
+      "h": "dc72a8f1717e",
+      "t": "本测试只涉及一台 Mac 上、上述三个版本处理的一本纯文字长篇 Markdown 书。图片很多的书或 LaTeX PDF 可能得出不同结果。"
     },
     "orig:typora:perf.evidence": {
       "h": "807d499e54d6",
@@ -452,29 +452,21 @@
       "h": "fe8e421e0918",
       "t": "如何在 Zettlr 中设置项目"
     },
-    "gr:reviews/marktext:Typora:Performance.s": {
-      "h": "4718e93e76c8",
-      "t": "Typora 未参与本次测试。我们在 Linux 上测试了 MarkText 和 Zettlr，各三轮，MarkText 导出 HTML 和 PDF 的速度快得多。"
-    },
-    "gr:reviews/marktext:Typora:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "rev:marktext:perfText.summary": {
-      "h": "a2fe9e31d281",
-      "t": "在 Linux 上，**Zettlr 剪切整本书并保存的速度最快，而 MarkText 导出 HTML 和 PDF 的速度最快。**Zettlr 剪切并保存耗时约 0.3 秒，MarkText 约为 3.6 秒。MarkText 导出 HTML 不到半秒，Zettlr 约为 4.6 秒；导出 PDF 约 1.8 秒，Zettlr 约为 5.7 秒。两次导出中，两款应用都完整保留了书中的每一个字母；剪切任务完成后，按预期仅保留了全书的最后一行。"
+      "h": "5ab8e4f8a2d6",
+      "t": "在 Mac 上，**Zettlr 剪切几乎整本书并保存的速度远快于 MarkText 和 Typora。** MarkText 将书保存为 PDF 最快，Typora 和 Zettlr 打开书的速度远快于 MarkText。"
     },
     "rev:marktext:perfText.scope": {
-      "h": "8d71b070db9f",
-      "t": "在 Linux 上测试 MarkText 和 Zettlr，各三轮。Typora 未参与本次测试。"
+      "h": "62894fef3e9e",
+      "t": "Mac 上的 MarkText、Typora 和 Zettlr · 2026年12月27日"
     },
     "rev:marktext:perfText.method": {
-      "h": "b955552db2b1",
-      "t": "2026 年 12 月 26 日，我们在同一台 Linux 电脑（Ubuntu 24.04，8 核虚拟 CPU，16 GB 内存）上测试了 MarkText 0.24.0 和 Zettlr 4.11.1 的耗时。两款应用均使用官方 Linux 构建版，无需账号或登录。Zettlr 使用自带的 Pandoc，MarkText 则额外需要一个系统库才能启动。两款应用均在关闭 Chromium 沙盒和图形加速的情况下运行，因此普通 Linux 桌面环境下的耗时可能会有所不同。我们在两款应用中使用了同一本 Markdown 电子书（《Moby-Dick》正文加上两行新增内容，共 1,828,228 字节），各测试三轮，每轮交替决定先启动的应用。每项任务取中间值作为成绩，每项任务均不扣除 0.1 秒，且仅当至少有一款应用耗时达到或超过 1 秒时才计入统计。剪切操作会选中除最后一行 End 之外的所有内容，然后执行剪切并保存，两款应用在剪切和保存按键之间均固定间隔 230 ms；扣除该间隔后，字母数量依然一致。HTML 导出使用各自自带的 HTML 导出功能，PDF 导出则分别使用 Zettlr 的 Simple PDF 配置文件和 MarkText 的 PDF 导出功能。每次导出从最后一次点击开始计时。计时器随后会再等待 1 秒以确认生成的文件不再变化，并从每次导出时间中扣除这 1 秒。我们的计时器在点击后 0.3 秒才开始首次检测文件，因此更短的导出也会至少显示 0.3 秒；MarkText 的实际 HTML 导出时间可能比显示的更短。我们逐字核对了每个导出文件的内容，包括 Pandoc 写成列表编号的章节数字，确保每个字母顺序无误。"
+      "h": "7bcea81ae536",
+      "t": "我们于2026年12月27日在一台配备 Apple M4 芯片、16 GB 内存、运行 macOS 26.6.2 的 Mac mini 上进行了这项测试。版本为 MarkText 0.24.0、Typora 1.14.18 和 Zettlr 4.11.1。三款应用使用同一本 Markdown 书（《白鲸》正文另加两行，1,828,228 字节）；用于剪切的副本末尾还有一行“End”。先测 MarkText 和 Typora，剪切和导出 PDF 各四轮，打开三轮。当晚稍后 Zettlr 进行了三轮，此前 Typora 复测结果与之前时间相差不超过3%。每项任务取中间时间。剪切时选中“End”行以外的全部内容，剪切并保存。计时从 Command-X 开始，约0.3秒后按 Command-S。每个剪切时间是“保存的文件只剩那一行所用时间”与“同一时间减去该间隔”的中点，因此是近似值：Zettlr 约0.2秒，介于0.04和0.37秒之间，取任一端等级字母都不变。PDF 使用各应用自带的导出（Zettlr 用 Simple PDF），不计停留在保存窗口的时间。三个 PDF 都是 A4，但版式不同：MarkText 592页，Typora 362页，Zettlr 453页。打开时间从打开文件的命令算起，到标题和第一段稳定显示为止，显示值可能比实际快最多0.1秒。约五秒后我们检查了书的末尾已载入。每项任务有0.1秒不扣分，只有至少一款应用用时1秒或以上的任务才计入。"
     },
     "rev:marktext:perfText.limits": {
-      "h": "eec15df004dc",
-      "t": "本次仅在 Linux 上测试了 MarkText 和 Zettlr。Typora 未参与本次测试，因此在此没有速度评分。"
+      "h": "dc72a8f1717e",
+      "t": "本测试只涉及一台 Mac 上、上述三个版本处理的一本纯文字长篇 Markdown 书。图片很多的书或 LaTeX PDF 可能得出不同结果。"
     },
     "rev:marktext:perfText.evidence": {
       "h": "807d499e54d6",
@@ -491,6 +483,10 @@
     "rev:marktext:story:folders-in-marktext.img[0].alt": {
       "h": "29263ef0b13e",
       "t": "MarkText 打开了文件夹搜索。它在侧边列出四个文件中包含单词 light 的匹配项，旁边是打开的页面 Beacon log"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "Linux 上的 MarkText 0.24.0 在一篇虚构的徒步笔记上打开 File、Export 和 Export as HTML，显示带有 Page、Style、Theme 和 Table of Contents 标签页的 Export Options 对话框，然后关闭回到编辑器"
     }
   }
 }

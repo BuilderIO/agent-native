@@ -93,8 +93,8 @@
       "t": "XLOOKUP과 FILTER가 작동했고, 수량을 바꾸면 합계가 업데이트됐습니다. 견적에는 계약금 30%가 표시되고, 매출 예시에는 전체 22,574와 남부 지역 9,698이 표시됩니다."
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel은 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합에서는 만점으로 계산합니다."
+      "h": "00cc0b0646ca",
+      "t": "Excel은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",
@@ -145,12 +145,12 @@
       "t": "Univer는 **Excel 가져오기와 내보내기를 상용 기능**으로 안내하며, 요금은 월 $99부터입니다. 상용 버전은 사용해 보지 않았습니다."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "셀을 확인하지 않고 붙여넣기"
+      "h": "688a964d1bf3",
+      "t": "셀별로 나뉘어 붙여넣어짐"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "이 방식으로 목록을 옮기는 것은 시도하지 않았습니다."
+      "h": "e5652ab291dc",
+      "t": "가상의 작은 목록을 붙여넣자 값이 각각의 셀에 들어갔습니다."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -161,8 +161,8 @@
       "t": "개발자가 저장 기능을 추가하기 전까지 Univer Sheets에는 아무것도 저장되지 않습니다. 고객이 사용하기 전에 **변경 사항을 저장할 위치를 정하세요**."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "견적 도구를 만들 수 있나요?"
+      "h": "b91e1d95022a",
+      "t": "고객이 제 웹사이트에서 주문 금액을 계산할 수 있나요?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Univer는 판매 보고서에 유용한가요?"
+      "h": "ab324347d7dd",
+      "t": "특정 지역의 매출을 구성하는 주문이 어떤 것인지 볼 수 있나요?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -555,6 +555,26 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "제작자가 유료 상용 버전에서 판매하는 기능에 이제 0.5점을 주기 때문에 Univer Sheets의 기능 등급이 D에서 C로 올랐습니다. 무료 버전은 바뀌지 않았습니다."
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "가상의 창고 보급 표와 Quick pivot 패널이 열린 Univer Sheets입니다. Quick pivot 탭으로 전환하면 창고별, 품목별 상자 합계가 표시되고, 이후 Sheet1으로 돌아갑니다."
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "Univer Sheets 조류 수 세기 표에서 Pine Ridge의 빈 Annual 셀에 =SUM(B2:E2)를 입력하고 Enter를 누르면 190이 계산되고, 셀을 클릭하면 190이 그대로 표시된 채 수식이 표시되며, 삭제하면 빈 셀로 돌아갑니다"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Univer Sheets의 가상의 Regional sales 표에서 Region 필터 드롭다운이 선택을 지우고 West만 체크하여 Confirm을 누르면 West 주문 세 건만 남고, 이후 Select All과 Confirm으로 아홉 건 모두 복원됩니다"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "루프백의 가상의 Northwind Furniture 견적 페이지에서 Univer Sheets 0.6.6을 보여주며 Oak side chair 수량을 4에서 5로 바꾸면 시트 옆에서 실시간 합계가 $3,360, 보증금이 $1,008로 업데이트되고, 실행 취소하면 $3,140으로 복원됩니다"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "루프백의 Univer Sheets 1.6.3에서 가상의 Regional sales 표가 선택되어 있고 마우스 오른쪽 버튼의 Quick pivot 항목이 추론된 Region, Month, Sales 필드가 있는 무료 애드온 사이드바를 열며, Update pivot이 Grand Total 3,767 합계 시트를 쓰고, 실행 취소하면 원래 시트로 돌아갑니다"
     }
   }
 }

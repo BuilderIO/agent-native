@@ -21,8 +21,8 @@
       "t": "用過 AutoCAD 之後，LibreCAD 用起來有多熟悉？"
     },
     "rev:librecad:body": {
-      "h": "974e29901491",
-      "t": "**圖層和捕捉功能感覺很熟悉，但快捷鍵不同了。** 你仍可用 @ 輸入相對於前一個點的位置。若要查看一個細節，Window Zoom 會框住 2,410 mm 的廚房中島，Auto Zoom 則會回到完整平面圖。"
+      "h": "9358543af2b6",
+      "t": "**圖層和捕捉點用起來很熟悉，但快捷鍵不同。** 你仍然可以用 @ 輸入相對於上一點的座標點。"
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -185,8 +185,8 @@
       "t": "另外兩個檔案初次顯示時只看到一個角落，因此我們無法判斷整體外觀。"
     },
     "rev:librecad:method[14][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD 是其自有格式的參考標準，因此我們沒有另外測試。整體評分中，AutoCAD 以滿分計算。"
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:librecad:method[15][0]": {
       "h": "de3f6ea5727b",
@@ -249,8 +249,8 @@
       "t": "我可以一次修改某個符號的所有副本嗎？"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**只要副本共用同一個圖塊，修改一次符號就會更新所有副本。**\n\n從 Library Browser 插入的每個項目都會建立獨立圖塊。之後請從 Block List 放置副本，讓它們保持連結。"
+      "h": "dff4548e7b5d",
+      "t": "**只有共用同一個區塊的副本會一起更新。**\n\n從 Library Browser 插入的每一份都是獨立區塊。後續副本請從 Block List 放置，以保持連動。"
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -281,8 +281,8 @@
       "t": "我可以按比例匯出平面圖嗎？"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**可以，限於單張圖紙。** 使用正確的圖面單位時，我們的 1:50 PDF 與預期長度的差距在最近一毫米之內。\n\n公尺和毫米搞混，在預覽中仍可能看起來合理。我們只量測了 PDF，沒有量測紙本列印。"
+      "h": "370e67b88d57",
+      "t": "單頁的話，可以。在圖面單位正確時，**我們的 1:50 PDF 與預期長度相差不到最接近的毫米。**\n\n公尺和毫米搞混，在預覽中看起來仍可能合理。我們只量測 PDF，沒有印出紙本。"
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -591,6 +591,18 @@
     "rev:librecad:method[17][0]": {
       "h": "c336dee94253",
       "t": "此處引用的留言來自 Hacker News。最後更新於 2026 年 12 月。"
+    },
+    "rev:librecad:story:zoom-to-detail.heading": {
+      "h": "4e8e5ef74529",
+      "t": "圖面很密集時，該如何檢查尺寸？"
+    },
+    "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
+      "h": "906205f9e377",
+      "t": "**Window Zoom 會直接放大你框選的細節。** 這裡它讓廚房中島 2,410 mm 的寬度清楚易讀。Auto Zoom 則把整個工作室重新帶回檢視範圍。"
+    },
+    "rev:librecad:story:zoom-to-detail.clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "LibreCAD 的虛構工作室平面圖。Window Zoom 框住廚房中島，顯示其 2410 標註，然後 Auto Zoom 回到完整平面圖。"
     }
   }
 }

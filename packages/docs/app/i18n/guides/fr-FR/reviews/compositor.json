@@ -101,12 +101,12 @@
       "t": "Compositor avec le soleil déplacé à gauche, derrière le littoral de la Riviera"
     },
     "rev:compositor:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor a exporté un PNG plein format en environ deux fois moins de temps** que PhotoCraft sur le même Mac. Compositor a aussi ouvert et enregistré un PSD en calques plus vite, de moins d’une demi-seconde par tâche."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor a ouvert un PSD de 604 MB et exporté un PNG pleine taille en environ la moitié du temps** que PhotoCraft a mis sur le même Mac. Il a aussi enregistré un PSD en couches plus rapidement, d’environ un tiers de seconde."
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop est la référence pour son propre format. Nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",
@@ -201,16 +201,16 @@
       "t": "**Compositor ne peut pas ouvrir les fichiers PXD.** Pixelmator Pro peut plutôt exporter un PNG ou un PSD."
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "Qu’est-ce qui fonctionne bien pour les affiches, et quels sont les points à améliorer ?"
+      "h": "3dfb237b5140",
+      "t": "Puis-je continuer à modifier une affiche en calques ?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**Compositor convient aux graphismes Mac avec calques que vous conservez dans son propre format .comp.** Les titres, les calques et les masques restent modifiables à la réouverture d’un projet. Lors de notre test de vitesse sur Mac, il a ouvert et exporté un grand fichier avec calques plus vite que PhotoCraft."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "Sur son outil de suivi des bugs, des utilisateurs signalent des problèmes du quotidien : la modification de la taille ou de l’approche de la police affectait tout un calque de texte au lieu des seuls mots sélectionnés, les raccourcis ne fonctionnaient pas sur les claviers non anglais, et effacer une sélection ou changer de calque actif posait problème."
+      "h": "0fb133acc3d5",
+      "t": "Les utilisateurs du suivi de bogues disent que le changement de la taille de police ou de l’interlettrage a parfois modifié tout le calque quand ils ne sélectionnaient que quelques mots. D’autres ont eu du mal à effacer une sélection, à changer de calque ou à utiliser les raccourcis avec des claviers non anglais."
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "Faut-il connecter ChatGPT ou Claude ?"
+      "h": "8f4852c6f8a1",
+      "t": "ChatGPT ou Claude peut-il modifier les calques de mon projet ?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**Connectez un assistant seulement si vous voulez qu'il travaille sur le projet ouvert.** Le code de Compositor prend en charge l'inspection et l'édition des calques, mais nous n'avons essayé ni l'un ni l'autre avec ChatGPT ou Claude."
+      "h": "350bb4a74ca6",
+      "t": "L’application Mac de Compositor contient du code qui permet à un assistant d’inspecter et de modifier les calques via MCP, même si nous ne l’avons pas essayé avec ChatGPT ou Claude. **La version Agent-Native désactive l’automatisation MCP.**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "Vous pouvez effectuer toutes les autres tâches de cet avis sans connecter l’une ou l’autre des applications. La version du Store Agent-Native désactive l’automatisation MCP et utilise un dossier de réglages privé, mais macOS peut toujours partager les fichiers récents avec d’autres copies de Compositor."
+      "h": "c494bb2e1e11",
+      "t": "Vous pouvez tout faire d’autre dans cet avis sans connecter l’un ni l’autre. La version Agent-Native utilise un dossier de réglages privé, même si macOS peut toujours partager les fichiers récents avec d’autres copies de Compositor."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**Les 12 calques ont survécu, mais les couleurs ont changé.** Dans notre photo de nébuleuse, les ombres vertes sont devenues jaune moutarde et l’exportation ne contenait aucun bleu.\n\nCompositor nous a avertis que les réglages pouvaient sembler différents."
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "Votre texte sera-t-il affiché en entier ?"
+      "h": "656caf8e5e06",
+      "t": "La typographie de mon affiche tiendra-t-elle dans l’espace prévu ?"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Image Photoshop : le titre est une image dans ce fichier. Pour en changer le texte, il faut donc remplacer le lettrage."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Compositor 1.9.5 pour Mac avec une affiche synthétique en calques de dégradé mer et sable, disque solaire et calques de texte de titre WORKSHOP où double-cliquer le titre et taper ATELIER modifie le mot du canevas pendant que le nom du calque reste WORKSHOP, puis annuler restaure WORKSHOP"
     }
   }
 }

@@ -509,8 +509,8 @@
       "t": "**Nenhum dos três traz uma biblioteca completa do Lightroom sem alterações.** Arquivos RAW abrem amplamente, mas catálogos, Smart Collections e renderização de cor diferem."
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "12287c6962b9",
-      "t": "Abrimos arquivos RAW, mas não testamos a importação de catálogos nem de XMP. O LightCraft abre alguns arquivos da Nikon, Olympus e OM System apenas como prévias."
+      "h": "0a9360aa4fa4",
+      "t": "O LightCraft aplicou um preset XMP em um Mac. Não tentamos importar um catálogo nem ler edições de um arquivo XMP ao lado de uma foto RAW. O LightCraft abre alguns arquivos Nikon, Olympus e OM System apenas como prévias."
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -549,8 +549,8 @@
       "t": "Coleções inteligentes viram álbuns comuns. Exportações individuais de RAW funcionaram até 42 MP, mas **fotos de 45 a 60 MP e lotes com uma foto de 42 MP travaram** o app web sem aviso."
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "fadeeb627d97",
-      "t": "Não confirmamos a importação de catálogos"
+      "h": "60d8b1ef6970",
+      "t": "Nenhuma importação de catálogo listada"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
@@ -737,12 +737,12 @@
       "t": "O Adobe Lightroom e o LightCraft têm ferramentas de corte e controles deslizantes para corrigir paredes inclinadas. O endireitamento automático do LightCraft pode falhar em prédios reais, então talvez você precise usar os controles deslizantes. O darktable consegue detectar sozinho linhas verticais e horizontais convergentes e endireitá-las, ou você pode desenhar as linhas e ajustar os controles manualmente. O RawTherapee tem controles de corte e correção de perspectiva com linhas-guia."
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "c98405d9ca3a",
-      "t": "O aplicativo de desktop do LightCraft os importa, mas não consegue ler os próprios arquivos de perfil de cor da Adobe, então presets que dependem de um deles podem parecer diferentes ou não ter efeito visível. O darktable não importa arquivos de presets do Lightroom como presets. Ele consegue ler algumas edições, como exposição e corte, do pequeno arquivo de configurações (XMP) que o Lightroom salva ao lado de uma foto, embora seus criadores alertem que o resultado não será idêntico. O RawTherapee carrega seus próprios perfis PP3; não encontramos nenhum jeito de carregar presets do Lightroom."
+      "h": "a607b5058386",
+      "t": "Em um Mac, o LightCraft aplicou a exposição e o contraste de um preset XMP. Presets que precisam de um perfil de cor separado da Adobe podem ficar diferentes ou não ter efeito visível. O darktable não importa arquivos de preset do Lightroom como presets. Ele consegue ler algumas edições, como exposição e corte, do pequeno arquivo de configurações (XMP) que o Lightroom salva ao lado de uma foto, embora seus criadores avisam que o resultado não vai corresponder exatamente. O RawTherapee carrega seus próprios perfis PP3; não encontramos nenhuma forma de carregar presets do Lightroom."
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "bcfe4837f116",
-      "t": "No Lightroom e no LightCraft, você pode salvar uma foto editada como JPEG e escolher seu tamanho e qualidade. O aplicativo web do LightCraft exportou fotos RAW únicas de até 42 megapixels em tamanho total, mas travou nas exportações únicas de 45 a 60 megapixels que tentamos e repetidamente em lotes com uma foto de 42 megapixels. darktable e RawTherapee também exportam JPEGs em tamanho total com o tamanho e a qualidade que você escolheu."
+      "h": "2c5f9a989c55",
+      "t": "Todos os quatro apps permitem escolher o tamanho e a qualidade do JPEG. O app web 0.23.0 do LightCraft exportou fotos RAW individuais de até 42 megapixels em tamanho real. Ele travou repetidamente em lotes que continham uma foto de 42 megapixels e em todas as exportações únicas que tentamos de 45 a 60 megapixels."
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",

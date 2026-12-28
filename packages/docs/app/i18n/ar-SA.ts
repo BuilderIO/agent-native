@@ -813,6 +813,141 @@ const arSA = {
       "musescore-check-page-turns": "فحص تقليب الصفحات",
       "audacity-detect-plosives": "كشف الأصوات الانفجارية",
       "audacity-tame-sibilance": "تخفيف الصفير",
+      "figcraft-classic-tools": "واجهة كلاسيكية",
+      "figcraft-original-tabs": "علامات التبويب الأصلية",
+      "figcraft-agent-mentions": "إشارات الوكلاء",
+      "figcraft-compare-gaps": "مقارنة المسافات",
+      "figcraft-export-presets": "مجموعات التصدير",
+      "figcraft-merge-shades": "دمج التدرجات اللونية",
+      "figcraft-simulate-colorblindness": "محاكاة عمى الألوان",
+      "figcraft-stress-test-text": "اختبار ضغط النصوص",
+      "figcraft-swatch-pinning": "عينات ألوان مثبتة",
+      "openpencil-simulate-colorblindness": "محاكاة عمى الألوان",
+      "openpencil-agent-mentions": "إشارات الوكلاء",
+      "openpencil-merge-shades": "دمج التدرجات اللونية",
+      "openpencil-remap-fonts": "إعادة تعيين الخطوط",
+      "openpencil-spacing-guides": "مقارنة المسافات",
+      "openpencil-stress-test-text": "اختبار ضغط النصوص",
+      "openpencil-copy-all-text": "نسخ كامل النص",
+      "openpencil-export-sets": "مجموعات التصدير",
+      "design-check-tap-zones": "فحص مناطق النقر",
+      "design-stress-text": "اختبار النصوص",
+      "photocraft-history-wipe": "مقارنة التعديلات بشريط تمرير",
+      "photocraft-darkroom": "تخطيط الغرفة المظلمة",
+      "photocraft-agent-mentions": "إشارات الوكلاء",
+      "photocraft-layer-names": "البحث عن أسماء الطبقات واستبدالها",
+      "photocraft-separate-texture": "فصل الملمس الخارجي",
+      "compositor-compare-edits": "مقارنة التعديلات",
+      "immich-library-shortcuts": "اختصارات المكتبة",
+      "immich-selection-focus": "تركيز التحديد",
+      "immich-thumbnail-privacy": "طمس الصور المصغرة",
+      "immich-compare-details": "مقارنة التفاصيل",
+      "immich-rank-sharpness": "ترتيب درجة الحدة",
+      "excalidraw-tidy-diagram": "ترتيب المخطط",
+      "excalidraw-code-window": "نافذة البرمجة",
+      "excalidraw-slides": "عرض الإطارات",
+      "excalidraw-dark": "وضع داكن مُصلَح",
+      "excalidraw-agent-mentions": "إشارات الوكلاء",
+      "excalidraw-export-grid": "تصدير الشبكة",
+      "excalidraw-highlight-words": "تمييز الكلمات",
+      "excalidraw-insert-equation": "إدراج معادلة",
+      "excalidraw-paste-table": "لصق جدول",
+      "excalidraw-select-branch": "تحديد الفرع",
+      "comfyui-compare-workflows": "مقارنة مسارات العمل",
+      "comfyui-trace-inputs": "تتبع المدخلات",
+      "squoosh-batch-compression": "ضغط صور متعددة",
+      "squoosh-choose-background": "اختيار الخلفية",
+      "squoosh-crop-freely": "قص حر",
+      "squoosh-limit-size": "تحديد الحجم",
+      "squoosh-presets": "وصفات الضغط",
+      "simple-sidebar": "شريط جانبي بسيط",
+      "browser-element-picker": "أداة انتقاء عناصر المتصفح",
+      inbox: "صندوق الوارد",
+      "last-project": "محادثة جديدة في آخر مشروع",
+      "code-server-ask-selection": "السؤال عن الكود المحدد",
+      "code-server-modern-workbench": "مساحة عمل حديثة",
+      "code-server-vertical-tabs": "علامات تبويب عمودية",
+      "code-server-route-comments": "توجيه التعليقات",
+      "zed-agent-tasks": "اسأل من Zed",
+      "zed-compare-syntax": "مقارنة بنية الكود",
+      "zed-open-workspace": "فتح مساحة العمل",
+      "zed-cursor-mode": "وضع Cursor",
+      "ghostty-assistant-handoff": "تسليم شاشة التمرير إلى المساعد",
+      "ghostty-fix-this-error": "إصلاح الأخطاء",
+      "ghostty-natural-language-terminal": "اقتراح أوامر",
+      "ghostty-toggle-tabs": "تبديل علامات التبويب",
+      "opencode-diff-bookmarks": "إشارات الفروقات المرجعية",
+      "opencode-review": "مراجعة التقدم",
+      "openclaw-prompt-preflight": "الفحص قبل الإرسال",
+      "openclaw-session-brief-export": "نسخ تقرير التسليم",
+      "opendaw-select-alternates": "تحديد النغمات بالتناوب",
+      "opendaw-strip-silence": "إزالة فترات الصمت",
+      "helio-arpeggio-patterns": "أنماط التتابعات النغمية",
+      "helio-custom-scale": "سلّم موسيقي مخصص",
+      "hyperframes-copy-chapters": "نسخ الفصول",
+      "hyperframes-linked-narration": "استبدال السرد الصوتي",
+      "appflowy-agent-mentions": "الإشارة إلى الوكلاء",
+      "appflowy-assistant": "سؤال المساعد عن النص المحدد",
+      "appflowy-export-markdown": "تصدير بصيغة Markdown",
+      "memos-carry-unfinished": "ترحيل المهام غير المكتملة",
+      "memos-split-headings": "تقسيم العناوين",
+      "gridcraft-compare-sheets": "مقارنة أوراق العمل",
+      "gridcraft-unpivot-columns": "إلغاء تجميع الأعمدة",
+      "univer-match-names": "مطابقة الأسماء",
+      "univer-agent-mentions": "إشارات الوكلاء",
+      "univer-compare-sheets": "مقارنة أوراق العمل",
+      "univer-formula-auditor": "تدقيق الصيغ",
+      "univer-split-rows": "تقسيم الصفوف",
+      "univer-unpivot-columns": "إلغاء تجميع الأعمدة",
+      "univer-highlight-duplicates": "تمييز التكرارات",
+      "univer-quick-pivot": "جدول محوري سريع",
+      "univer-keep-latest": "الاحتفاظ بالأحدث",
+      "openslide-agent-mentions": "إشارات الوكلاء",
+      "openslide-loop-slides": "تكرار الشرائح باستمرار",
+      "openslide-print-handouts": "طباعة النشرات الموزعة",
+      "openslide-skip-slides": "تخطي الشرائح",
+      "openslide-speaker-notes": "التدرب على توقيت الشرائح",
+      "pdfcraft-agent-mentions": "إشارات الوكلاء",
+      "pdfcraft-compare-ocr": "مقارنة النص الممسوح ضوئياً",
+      "pdfcraft-find-blanks": "البحث عن الصفحات الفارغة",
+      "pdfcraft-find-duplicates": "البحث عن الصفحات المكررة",
+      "dbeaver-assistant": "سؤال المساعد عن SQL",
+      "dbeaver-copy-mermaid": "نسخ مخطط Mermaid",
+      "dbeaver-query-studio": "استوديو الاستعلامات",
+      "posthog-pin-baseline": "تثبيت خط الأساس",
+      "zen-agent-split-view": "تقسيم العرض مع الوكيل",
+      "zen-ask-my-tabs": "اسأل عبر علامات التبويب",
+      "zen-link-scrolling": "ربط التمرير",
+      "zen-smart-history": "العثور على زيارة سابقة",
+      "zen-snooze-tabs": "تأجيل علامات التبويب",
+      "zen-tab-cleanup": "أرشفة علامات التبويب غير النشطة",
+      "zen-website-redesign": "أنماط قراءة المواقع",
+      "brave-ask-my-tabs": "مقارنة علامات التبويب المحددة",
+      "rustyfiles-compare-folders": "مقارنة المجلدات",
+      "syncthing-sync-help": "نسخ تقرير المزامنة",
+      "syncthing-test-ignores": "اختبار قواعد التجاهل",
+      "mail-priority-inbox": "البريد الهام",
+      "mail-split-pane": "تقسيم جزء القراءة",
+      "mail-compose-dock": "إنشاء رسالة مثبت",
+      "mail-unanswered-questions": "أسئلة بلا إجابة",
+      "clips-copy-chapters": "نسخ الفصول",
+      "clips-loop-selection": "تكرار التحديد باستمرار",
+      "calendar-conflict-preview": "معاينة التعارضات",
+      "calendar-focus-blocks": "فترات التركيز",
+      "calendar-meeting-briefs": "ملخصات ما قبل الاجتماع",
+      "super-productivity-freshstart": "إعادة جدولة المهام المتأخرة",
+      "super-productivity-focus3": "أهم 3 مهام لليوم",
+      "super-productivity-quick-capture": "التقاط سريع",
+      "lapce-review-changes": "مراجعة التغييرات",
+      "codeedit-review-changes": "مراجعة التغييرات",
+      "mailspring-split-inbox": "تقسيم البريد الوارد",
+      "chrome-devtools-quick-ports": "إعدادات خادم التطوير السريعة",
+      "chrome-devtools-responsive-bar": "شريط عرض الاستجابة",
+      "mailspring-check-recipients": "التحقق من المستلمين",
+      "mailspring-palette": "أوامر البريد",
+      "mailspring-smart-followups": "تذكيرات المتابعة",
+      "storybook-story-jump": "الانتقال السريع بين القصص",
+      "storybook-viewport-bar": "شريط عرض الاستجابة",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1213,6 +1348,14 @@ const arSA = {
         "استخدم سمات Cursor الفاتحة والداكنة مع اختصارات VS Code وCursor المألوفة.",
       "code-server-route-comments":
         "حوّل ملاحظة مراجعة ‎// @Claude‎ أو ‎// @ChatGPT‎ إلى تعديل محدّد يمكنك فحصه قبل تطبيقه.",
+      "immich-library-shortcuts":
+        "اضغط على Alt + Shift + 1, 2 أو 3 لفتح الصور، الألبومات أو المفضلة.",
+      "zen-smart-history":
+        "ابحث في سجلك عن موقع معين ضمن نطاق زمني، مباشرة من لوحة المفاتيح.",
+      "excalidraw-dark":
+        "اعمل على لوحة سوداء بالكامل في الوضع الداكن مع احتفاظ صورك بألوانها.",
+      "chrome-devtools-quick-ports":
+        "أدخل عنوان localhost لـ Vite أو Next.js أو Astro أو Storybook بنقرة واحدة، دون فحص المنافذ.",
     },
     modImages: {
       figcraft: {
@@ -1229,6 +1372,12 @@ const arSA = {
       },
     },
     freeAlternative: "بديل مجاني ومفتوح المصدر لـ {{product}}",
+    installCount_one: "{{formatted}} عملية تثبيت",
+    installCount_zero: "{{formatted}} عملية تثبيت",
+    installCount_two: "{{formatted}} عمليتا تثبيت",
+    installCount_few: "{{formatted}} عمليات تثبيت",
+    installCount_many: "{{formatted}} عملية تثبيت",
+    installCount_other: "{{formatted}} عملية تثبيت",
     terminalInstall: "التثبيت من الطرفية",
     getPaused: "التنزيل متوقف مؤقتًا إلى أن نصلح عطلًا يحدث مع صور RAW.",
     getPausedSaving:
@@ -1262,8 +1411,75 @@ const arSA = {
         "قارن النص المضمّن بالمسح الجديد في OCR Verify. احتفظ برقم الفاتورة وحدد المجموع المصحح ثم طبّق التغييرات.",
       hyperframes:
         "في «Narration»، حدّد نصًا توضيحيًا، وعدّل السطر، ثم اختر تسجيلًا. استمع إلى التسجيلين وتأكّد من أن التسجيل الجديد ينتهي قبل الإشارة التالية. طبّق التغيير لتحديث النص والصوت معًا.",
-      toolbarDiscussion: "لماذا طلب مستخدمو Figma وضع شريط الأدوات في الأعلى",
       host: "تعديل لتطبيق {{app}}",
+    },
+    community: {
+      all: "الكل",
+      official: "رسمي",
+      community: "المجتمع",
+      originLabel: "المصدر",
+      shelf: "تعديلات المجتمع",
+      appsShelf: "تطبيقات المجتمع",
+      byCreator: "بواسطة {{creator}}",
+      revision: "الإصدار {{revision}}",
+      basicPassedDetail: "اجتاز الفحوصات الأساسية",
+      basicFailed: "فشلت الفحوصات الأساسية",
+      basicPending: "الفحوصات الأساسية معلقة",
+      basicNotRun: "لم تُشغَّل الفحوصات الأساسية",
+      aiPassed: "لم يرصد الذكاء الاصطناعي أي مشاكل أمنية واضحة في الكود.",
+      aiFailed: "وجد فحص الذكاء الاصطناعي من Agent-Native مشاكل",
+      aiPending: "فحص الذكاء الاصطناعي من Agent-Native معلق",
+      securityChecks: "فحوصات الأمان",
+      loadingChanges: "جارٍ تحميل التغييرات…",
+      changesError: "تعذّر تحميل التغييرات.",
+      viewChanges: "عرض تغييرات الكود",
+      howChecksBody:
+        "قد لا تكشف الفحوصات بعض التعليمات البرمجية الضارة. يمكن للتعديل استخدام ملفات التطبيق وحساباته وأدواته. لا تؤدي إزالته إلى التراجع عن الإجراءات السابقة.",
+      t3Access:
+        "يمكن لهذا التعديل الوصول إلى محادثاتك وملفاتك وأدوات الوكيل في T3 Code.",
+      accessTitle: "ما الذي يمكن أن يفعله هذا الرمز؟",
+      accessDescription:
+        "يمكن لرمز المجتمع تغيير أي جزء من التطبيق. فقد يقرأ ملفاتك أو ينفّذ أوامر أو يرسل بيانات عبر الإنترنت.",
+      hostWarning:
+        "لا تثبّت هذا الرمز إلا إذا كنت تثق في {{creator}}. لم يخضع هذا الرمز لمراجعة مستقلة.",
+      hostWarningAccess: "يمكن لهذا التعديل استخدام {{access}} في {{app}}.",
+      loading: "جارٍ تحميل تعديلات المجتمع…",
+      appsLoading: "جارٍ تحميل تطبيقات المجتمع…",
+      loadError:
+        "لا يتم تحميل تعديلات المجتمع الآن. التعديلات الرسمية ما زالت تعمل.",
+      loadErrorTitle: "لا يتم تحميل تعديلات المجتمع",
+      empty: "لا توجد تعديلات مجتمع مدرجة الآن.",
+      appsLoadErrorTitle: "لا يتم تحميل تطبيقات المجتمع",
+      appsLoadError:
+        "لا يتم تحميل تطبيقات المجتمع الآن. التطبيقات الرسمية ما زالت تعمل.",
+      appsEmpty: "لا توجد تطبيقات مجتمع مدرجة الآن.",
+      retry: "حاول مرة أخرى",
+      share: "نسخ الرابط",
+      copied: "تم نسخ الرابط",
+      copyFailed: "انسخ الرابط من شريط العنوان.",
+      inspect: "فحص في الطرفية",
+      homepage: "صفحة المنشئ",
+      source: "عرض المصدر على GitHub",
+    },
+    report: {
+      button: "إبلاغ",
+      title: "الإبلاغ عن هذا التعديل",
+      appTitle: "الإبلاغ عن هذا التطبيق",
+      body: "أخبرنا بما حدث مع {{name}}.",
+      reasonLabel: "ما الخطأ؟",
+      reasonPlaceholder: "صِف المشكلة في هذا الإصدار.",
+      reasonHint: "لا تذكر كلمات مرور أو معلومات خاصة.",
+      send: "إرسال البلاغ",
+      sending: "جارٍ الإرسال…",
+      cancel: "إلغاء",
+      done: "تم",
+      sentTitle: "شكرًا على الإبلاغ",
+      sentBody:
+        "سنراجع هذا الإصدار. لا يغيّر الإبلاغ نسختك المثبتة؛ أزل التعديل في Agent-Native إذا لم تعد تريده.",
+      appSentBody:
+        "سنبحث في هذا البلاغ. ستبقى نسختك المثبتة على جهازك حتى تزيلها.",
+      error: "تعذر إرسال البلاغ. نصك ما زال هنا؛ حاول مرة أخرى بعد لحظة.",
+      limit: "بلاغات كثيرة الآن. نصك ما زال هنا؛ حاول لاحقًا.",
     },
     storeName: "التطبيقات والتعديلات",
     discover: "اكتشف",
@@ -1551,6 +1767,16 @@ const arSA = {
       "وجدنا تجربتين حديثتين فقط من مستخدمين فعليين، وهذا لا يكفي لمنح تقييم.",
     mobileReports:
       "من بين {{total}} تجربة، تتعلق {{mobile}} منها بتطبيق iPhone وiPad.",
+    newerOnComputer:
+      "تقارير iPhone وiPad هي الأقدم. أما الأحدث فمعظمها عن استخدامه على الحاسوب أو الويب.",
+    macLaunch:
+      "التقريران السلبيان كلاهما لشخصين لم يتمكن جهاز Mac لديهما من فتحه (macOS Sequoia).",
+    alternativeToSince2023: "تقاريره على AlternativeTo من عام 2023 فصاعدًا.",
+    ownVideo: "محسوبة من تعليقات على الفيديو الخاص بنا.",
+    trackerVerdicts:
+      "تأتي معظم هذه التقارير من متتبّع المشكلات الخاص بالمشروع على GitHub، حيث يذهب الناس غالباً بمشكلاتهم. لا تُحتسب تقارير الأعطال والأخطاء التي لا تتضمن حكماً عاماً.",
+    trackerEarly:
+      "تأتي معظم هذه التقارير من متتبّع المشكلات الخاص بالمشروع على GitHub، حيث يذهب الناس غالباً بمشكلاتهم. لا تُحتسب تقارير الأعطال والأخطاء التي لا تتضمن حكماً عاماً. وهي عن إصدارات مبكرة، معظمها من 0.1 إلى 0.4، من نوفمبر وديسمبر 2026.",
     noneFound: "لم نجد تجارب مباشرة يمكن الاستناد إليها في التقييم.",
     designSearch:
       "لم نجد تجارب حديثة يرويها مستخدمون من خارج فريق Agent-Native.",
@@ -4374,6 +4600,8 @@ const arSA = {
     sourcesAndGrading: "المصادر والتقييم",
     license: "الترخيص",
     credits: "حقوق الإسناد",
+    relatedGuides: "أدلة ذات صلة",
+    appReview: "مراجعة {{app}}",
     relatedLinks: "روابط ذات صلة",
   },
   desktopHome: {
@@ -4429,8 +4657,8 @@ const arSA = {
     sourceLink: "مجاني ومفتوح المصدر",
   },
   speed: {
-    pictureAppsTimed:
-      "تقارن درجات السرعة لتطبيقَي InvokeAI وComfyUI بين هذين التطبيقين فقط، باستخدام النموذج نفسه على جهاز Mac نفسه. ومع ذلك استغرقت كل صورة دقيقة واحدة على الأقل في كليهما. قِسنا سرعة ComfyUI من الشيفرة العامة التي نشرها مطوّره بتاريخ 16 ديسمبر 2026، وليس النسخة المعدّلة التي يثبّتها زر «احصل عليه» لدينا. لم يكن Midjourney ضمن هذا الاختبار.",
+    linkedTests:
+      "شارك {{shared}} في اختبارين، واستخدمناه لوضع {{extra}} على مقياس اختبار {{other}} نفسه. ويفترض هذا أن الفرق بين {{extra}} و{{shared}} سيبقى بالقدر نفسه في تلك المهام.",
     separateTests:
       "يظهر {{shared}} في مقارنتين. تأتي درجته من الاختبار مع {{other}}، بينما تأتي درجة {{extra}} من اختبار منفصل مقابل {{shared}}.",
     timedVersion:
@@ -4451,12 +4679,8 @@ const arSA = {
       "حصل draw.io على A بفارق ضئيل. من دون الجولة الأولى كان سيحصل على B. تراوحت النقاط بين 89.9 و93.0 عند استبعاد جولة واحدة في كل مرة. قيّمنا سرعة draw.io مقارنةً بـ Excalidraw على ثمانية مخططات جلوس تضم 3,240 مقعدًا لكل منها. شغّلنا المحررين محليًا دون اتصال بالإنترنت. لم يشمل هذا الاختبار Lucidchart. حصل Excalidraw على الدرجة A في اختبار منفصل مع tldraw.",
     syncAppsTimed:
       "قسنا وقت المزامنة في Syncthing وNextcloud بين مجلدين محليين على جهاز Linux واحد. تشمل الأوقات انتظار اكتشاف التغييرات. لم نقس سرعة الشبكة ولم نختبر Dropbox أو Google Drive.",
-    databaseAppsTimed:
-      "تقارن درجات السرعة لتطبيقَي drawDB وChartDB بين هذين التطبيقين فقط، باستخدام قاعدة بيانات واحدة وهمية تضم 2,000 جدول. عمل كلاهما في المتصفح من نسختين على جهاز Mac. لم يكن dbdiagram.io ضمن هذا الاختبار.",
     mailAppsTimed:
       "تقارن درجات السرعة التي نمنحها لـ MailCraft و Thunderbird هذين التطبيقين فقط، على Linux، مع 100,000 رسالة مختلَقة. وقسنا توقيت تطبيق سطح المكتب في MailCraft على Linux. ولم يُدرج Outlook في ذلك الاختبار.",
-    noteAppsTimed:
-      "تقارن درجات السرعة لتطبيقَي AppFlowy وAFFiNE بين هذين التطبيقين فقط، باستخدام مستندات طويلة وهمية على جهاز Mac نفسه. لم يكن Notion ضمن هذا الاختبار.",
   },
   grades: {
     app: "التطبيق",
@@ -4474,19 +4698,172 @@ const arSA = {
     scoreBreakdown: "كيف تُحتسب نتيجة {{app}} حتى الآن",
     gradeWeight: "{{n}}% من الدرجة",
     scoreWeight: "{{n}}% من النتيجة",
+    importChecks: "نجح {{passed}} من أصل {{total}} اختبار استيراد",
+    amplitudeImport:
+      "استورد PostHog الأحداث العشرة والمستخدمين الخمسة واجتاز 248 فحصًا للخصائص، لكن الأحداث العشرة عرضت إصدار نظام تشغيل أداة الاستيراد بدلًا من إصدار نظام الزائر.",
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
+    otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",
     notYetGraded: "لم يُقيَّم بعد",
     noLongerAvailable: "لم يعد متاحًا",
     doesNotApply: "لا ينطبق",
-    reference: "التطبيق المرجعي",
-    referenceNote:
-      "التطبيق الأصلي هو معيار التوافق، لذا يحصل على كامل نقاط التوافق في التقييم الإجمالي. لم نختبر توافقه على حدة، لذلك لا يدخل هذا البند في نسبة ما اختبرناه.",
+    native: "تنسيق أصلي",
+    nativeNote: "هذا تنسيق {{app}} الخاص، لذا لا يوجد ما نقيّمه.",
+    weightedOther: "{{app}}: الدرجة الإجمالية متوسط مرجّح للدرجات الأخرى.",
     borderline: "حدّي",
     borderlineNote:
       "{{column}} ({{app}}): هذه الدرجة حدّية. تتراوح النتيجة من {{low}} إلى {{high}} مع حذف جولة واحدة.",
     roundOmitted: "مع حذف جولة واحدة",
     rangeTo: "إلى",
+  },
+  reviewMods: {
+    modsTitle: "التعديلات",
+    seeAllMods: "عرض جميع التعديلات",
+    whatAreMods: "ما هي التعديلات؟",
+    modIntroTarget:
+      "في تطبيق Agent-Native لسطح المكتب، يمكنك أن تطلب من الذكاء الاصطناعي إجراء تغييرات على {{name}}. لاستخدام تعديل موجود، افتح واحدًا أدناه واحصل عليه من صفحته. يتطلب كلاهما حساب ذكاء اصطناعي متصلًا بالتطبيق.",
+    modIntroExisting:
+      "افتح أحد التعديلات أدناه واحصل عليه في تطبيق Agent-Native لسطح المكتب. ستحتاج إلى حساب ذكاء اصطناعي متصل بالتطبيق.",
+    modIntroPaused:
+      "تعمل التعديلات في تطبيق Agent-Native لسطح المكتب مع حساب ذكاء اصطناعي متصل.",
+    modIntroUnavailable:
+      "في تطبيق Agent-Native لسطح المكتب، يمكنك أن تطلب من الذكاء الاصطناعي إجراء تغييرات على {{name}}، مع حساب ذكاء اصطناعي متصل. التعديلات أدناه غير متاحة للتثبيت بعد.",
+  },
+  guideSections: {
+    appWithMod: "{{app}} مع تعديل {{mod}}",
+    moreHighlightsOne: "{{count}} مقتطف إضافي من تقارير المستخدمين",
+    moreHighlightsOther: "{{count}} مقتطفات إضافية من تقارير المستخدمين",
+    whatPeopleLike: "ما يعجب المستخدمين",
+    whatPeopleDislike: "ما لا يعجب المستخدمين",
+    faqs: "الأسئلة الشائعة",
+    sourcePrefix: "المصدر: ",
+    sourcesPrefix: "المصادر: ",
+    sourceLink: "المصدر",
+    performanceTitle: "الأداء",
+    longerBarsFaster: "الأشرطة الأطول تعني أداءً أسرع",
+    medianLongerBarsFaster: "الوسيط الزمني · الأشرطة الأطول تعني أداءً أسرع",
+    showAllTimings: "عرض جميع التوقيتات",
+    hideTimings: "إخفاء التوقيتات",
+    speedByTask: "السرعة حسب المهمة",
+    roundOne: "{{count}} جولة",
+    roundOther: "{{count}} جولات",
+    activeDevelopment: "التطوير النشط",
+    howWeGradeDevelopment: "كيف نقيّم مستوى التطوير",
+    devChartAllSameScale:
+      "التغييرات على الشيفرة البرمجية العامة لكل مشروع شهرياً، {{period}}، وجميعها بالمقياس نفسه.",
+    devChartOneLine: "التغييرات على الشيفرة البرمجية العامة شهرياً، {{period}}.",
+    devChartSingleMonth:
+      "التغييرات على الشيفرة البرمجية العامة، بما في ذلك التغييرات الآلية.",
+    devChartMixed: "التغييرات الشهرية على الشيفرة البرمجية العامة.",
+    devChartMixedSameScale:
+      "التغييرات الشهرية على الشيفرة البرمجية العامة. تستخدم جميع المخططات الخطية المقياس نفسه.",
+    devChartsFootnote:
+      "يحسب المخطط التغييرات على الفرع الرئيسي لكل مشروع، بما في ذلك التغييرات الآلية، ولا يؤثر ذلك على التقييم.",
+    dataAndMethod: "البيانات والمنهجية",
+    secondSource: "مصدر ثانٍ",
+    sinceMonth: "منذ {{month}}",
+    changeInPeriodOne: "تغيير خلال {{period}}",
+    changeInPeriodOther: "تغييرات خلال {{period}}",
+  },
+  gradePreview: {
+    can: "ما يمكن أن يفعله {{app}}",
+    releases: "كان لدى {{app}} {{summary}}",
+    noReleases: "لم نعثر على سجل إصدارات عام لـ {{app}}.",
+    tooFewMonths: "لم نتمكن من التحقق من كل شهر في سجل إصدارات {{app}}.",
+    noVersions: "لم نعثر على ملاحظات إصدار مؤرخة لـ {{app}}.",
+    noMonth: "ليس لدى {{app}} بعد شهر كامل من الإصدارات يمكن التحقق منه.",
+    fewUpdates:
+      "{{app}} جديد، ولم نؤكد بعد تحديثين يفصل بينهما أسبوعان على الأقل.",
+    changes:
+      "التغييرات في كوده العام كل شهر، {{period}}، بما في ذلك التغييرات الآلية. ",
+    scale: "تستخدم جميع الرسوم البيانية الخطية المقياس نفسه. ",
+    line: "لا يؤثر ذلك في الدرجة.",
+    oneLine: "لا يؤثر الخط في الدرجة.",
+    month: "يشمل هذا العدد التغييرات الآلية في الكود العام. ",
+    half: "الدعم الجزئي أو الـ mod يُحسب بمقدار النصف.",
+    share:
+      "تحتاج الدرجة إلى 3 تقارير مباشرة. أقل من 10 يُعد عينة صغيرة. وتُحسب التقارير المختلطة بمقدار النصف.",
+    noFeatures: "لم نتحقق من ميزات {{app}} بما يكفي لمنحها درجة.",
+    noFiles: "لا توجد درجة ملفات لـ {{app}}.",
+    untested:
+      "نقارن التطبيقات الأخرى بـ {{app}}. لم نختبر النسخ التي يحفظها، لذلك لا توجد له درجة خاصة به.",
+    tested: "اختبرناه باستخدام ملفات {{format}}.",
+    noTimes: "لا توجد درجة سرعة لـ {{app}}.",
+    separateTimes: "تأتي درجة سرعة {{app}} من اختبار منفصل.",
+    separateWith: "تم توقيت {{app}} في اختبار منفصل مع {{others}}.",
+    times: "مدة كل مهمة",
+    faster: "كلما قلّ الرقم كان أسرع.",
+    fewReports: "تحتاج الدرجة إلى 3 تقارير.",
+    reports: "ما يقوله الناس عن {{app}}",
+    gone: "{{app}} لم يعد متاحًا، لذلك لا توجد له درجة إجمالية.",
+    goFeatures: "عرض جدول الميزات",
+    goCompatibility: "عرض اختبارات الملفات",
+    goPerformance: "عرض اختبارات السرعة",
+    goDevelopment: "عرض نشاط التطوير",
+    goFeedback: "عرض ما يقوله الناس",
+    fileTestPhotoshop:
+      "بدا {{passed}} من أصل {{total}} من القوالب المنشورة سليمًا في التطبيق، ثم في Photoshop مرة أخرى بعد الحفظ.",
+    fileTestVsCode:
+      "كان {{passed}} من أصل {{total}} من الإضافات التي بحثنا عنها متاحًا.",
+    importChecksSentence: "{{passed}} من أصل {{total}} من فحوص الاستيراد.",
+    openingOnlySentence: "{{passed}} من أصل {{total}} من الملفات، للفتح فقط.",
+    fileSampleNote:
+      "تحتاج الدرجة إلى 10 ملفات بنتائج واضحة. العينات الصغيرة أقل يقينًا.",
+    reportPositive: "إيجابي",
+    reportMixed: "مختلط",
+    reportNegative: "سلبي",
+    feedbackShare: "{{total}} تقرير ({{pct}}% إيجابي)",
+    feedbackOneReport: "1 تقرير",
+    feedbackNoReports: "لا توجد تقارير عامة بعد",
+    commercialActive: "منتج تجاري راسخ، ما يزال يُحدّث بانتظام.",
+    borderlineRange:
+      "هذه الدرجة حدّية. تتراوح الدرجة من {{low}} إلى {{high}} مع استبعاد جولة واحدة.",
+    partlyTested:
+      "تم اختباره حتى الآن في {{done}} من أصل {{total}} من مجالات التقييم.",
+    commercialMacOS:
+      "منتج تجاري راسخ، ولا يزال يُحدَّث بانتظام. {{app}} جزء من macOS، وقد حدّثته Apple في {{date}}.",
+    commercialTinyPNG:
+      "منتج تجاري راسخ، ولا يزال يُحدَّث بانتظام. حدّث TinyPNG إضافة WordPress الخاصة به إلى الإصدار 3.9.1 في {{date}}.",
+    commercialAutoCAD:
+      "منتج تجاري راسخ، ولا يزال يُحدَّث بانتظام. أصدرت Autodesk برنامج AutoCAD 2027 في {{date}}، وأعلنت منذ ذلك الحين عن الإصدار 2027.1.",
+    commercialSkydive:
+      "Skydive هو وضع في ChatGPT على Mac. يشمل التقييم ChatGPT، الذي صدر تطبيقه الجديد لسطح المكتب في {{chatgptDate}}. أضافت OpenAI وضع Skydive في {{skydiveDate}}.",
+    gradeNoteArc:
+      "كان لدى Arc إصدار في كل شهر منذ {{period}}. وتوقف في {{date}}.",
+    gradeNoteSvgEdit:
+      "لا تُظهر قائمة إصدارات SVG-Edit أي إصدار بين {{period}}. وجاء الإصدار 7.5.0 بعد ذلك في {{date}}.",
+    partialOneUnknown:
+      "كان في {{released}} من آخر {{counted}} شهرًا على الأقل إصدار مؤرخ. ولم نتمكن من العثور على تواريخ إصدار لشهر واحد.",
+    partialOtherUnknown:
+      "كان في {{released}} من آخر {{counted}} شهرًا على الأقل إصدار مؤرخ. ولم نتمكن من العثور على تواريخ إصدار للأشهر {{unknown}} الأخرى.",
+    partialManyUnknown:
+      "كان في {{released}} من آخر {{counted}} شهرًا على الأقل إصدار مؤرخ. ولم نتمكن من العثور على تواريخ إصدار لـ {{unknown}} شهرًا.",
+    releasesEveryLast:
+      "كان لدى {{app}} إصدار عام في كل شهر من آخر {{counted}} شهرًا.",
+    releasesOfLast:
+      "كان لدى {{app}} إصدارات عامة في {{released}} من آخر {{counted}} شهرًا.",
+    releasesPhotoshopNote:
+      "تسمّي Adobe الإصدار 27.11 إصدار سبتمبر، لكنه صدر في {{date}}.",
+    releasesOfOneFull:
+      "كان لدى {{app}} إصدارات عامة في {{released}} من شهر كامل واحد، {{period}}.",
+    releasesOfShortFull:
+      "كان لدى {{app}} إصدارات عامة في {{released}} من {{counted}} شهرًا كاملًا، {{period}}.",
+    releasesAllFull:
+      "كان لدى {{app}} إصدار عام في جميع أشهره الكاملة وعددها {{counted}}، {{period}}.",
+    releasesOfItsFull:
+      "كان لدى {{app}} إصدارات عامة في {{released}} من أشهره الكاملة وعددها {{counted}}، {{period}}.",
+    newSinceOnlyMonth:
+      "صدر لأول مرة في {{date}}. وكان له تحديث عام في شهره الكامل الوحيد حتى الآن.",
+    newSinceBothMonths:
+      "صدر لأول مرة في {{date}}. وكان له تحديثات عامة في كلا شهرَيه الكاملين حتى الآن.",
+    newSinceAllMonths:
+      "صدر لأول مرة في {{date}}. وكان له تحديثات عامة في جميع أشهره الكاملة وعددها {{counted}} حتى الآن.",
+    newSinceSomeMonths:
+      "صدر لأول مرة في {{date}}. وكان له تحديثات عامة في {{released}} من أشهره الكاملة وعددها {{counted}} حتى الآن.",
+    periodRange: "من {{start}} إلى {{end}}",
+    periodBetween: "بين {{start}} و{{end}}",
+    theGood: "المزايا",
+    theBad: "العيوب",
   },
   col: {
     overall: "الإجمالي",
@@ -4502,6 +4879,7 @@ const arSA = {
     notCompared: "لم يُقارَن",
     cantTestYet: "لا يمكن اختباره بعد",
     tooFewReports: "تعليقات قليلة جدًا",
+    notEnoughReviews: "لا توجد مراجعات كافية بعد",
     new: "جديد",
     noDatedReleases: "لا إصدارات مؤرّخة",
     couldntCheck: "تعذّر التحقق",
@@ -4538,6 +4916,8 @@ const arSA = {
     once: "{{price}} لمرة واحدة",
   },
   features: {
+    gradedCount:
+      "يعتمد التقييم على {{core}} ميزة أساسية. ونعرض الميزات الأخرى وعددها {{extra}} للاطّلاع فقط.",
     showAllFeatures: "إظهار جميع الميزات ({{count}})",
     showAllTasks: "إظهار جميع المهام ({{count}})",
     heading: "مقارنة الميزات",
@@ -4559,6 +4939,104 @@ const arSA = {
     additionalHeading: "ميزات إضافية",
     showFirstFeatures: "إظهار أول {{limit}} من الميزات",
     showFirstTasks: "إظهار أول {{limit}} من المهام",
+  },
+  psdFidelity: {
+    seeAll: "عرض جميع {{summary}}",
+    resultFiles: "{{count}} ملفًا ونتيجة",
+    viewSourceFile: "عرض الملف المصدر",
+    sample: "اختر ملف عينة",
+    psdHeading: "توافق PSD",
+    exampleScope:
+      "قارن لون سحب الغبار في هذا المثال المنفصل، وهو صورة متعددة الطبقات لسديم أوميغا.",
+    omegaName: "سديم أوميغا",
+    omegaSourceLabel: "تنزيل مشروع Hubble",
+    omegaResultText:
+      "إخفاء التعديل على التعريض الأحمر حوّل سحب الغبار الدافئة إلى اللون الأزرق في كلا المحرّرين.",
+    omegaOriginal: "الأصل",
+    omegaPhotoCraftMac: "PhotoCraft لنظام Mac",
+    templateMethod:
+      "استخدمنا قوالب Photoshop مجانية من موقعَي تصميم مع إصدار الويب من PhotoCraft، الإصدار 0.24.6، وCompositor 1.9.5. قارنّا شكل كل قالب في التطبيق وفي Photoshop. ثم أجرينا تعديلًا واحدًا في التطبيق، وحفظنا ملف PSD، وقارنّاه في Photoshop بالتعديل نفسه الذي أُجري هناك. وتحقق سكربت من وجود كل تعديل. وقارن مراجعان يعتمدان على AI الصور دون معرفة التطبيق الذي أنشأها. وعندما اختلفا، حسم مراجع ثالث النتيجة. كنا نخطط لاختبار 20 قالبًا، لكن 19 منها فقط اجتازت فحوصنا. كان أحد التنزيلات أكبر من الحد المعتاد البالغ 100 MB. وبعد استبعاد قوالب أخرى، رفعنا الحد إلى 250 MB لتضمينه. أبرز المشكلات في القوالب التي فشلت في PhotoCraft: ملمس أو لمعان أو تظليل مفقود أو أقل عمقًا عند فتح الملف (3). وفي القوالب الثلاثة جميعها، بدت النسخة المحفوظة سليمة في Photoshop. أبرز المشكلات في القوالب التي فشلت في Compositor: ملمس أو إضاءة أو تظليل مفقود أو أقل عمقًا (7) وألوان مختلفة بوضوح (2).",
+    gradeLabel:
+      "اجتاز PhotoCraft 17 من أصل 22 ملفًا مؤهلًا للمقارنة. واجتاز Compositor تسعة ملفات. عادت خمسة من تلك الملفات التسعة أقل قابلية للتحرير: إذ أُسقط تعديل لوني، أو تحولت Smart Objects أو الأشكال أو طبقات التعبئة إلى بكسلات عادية. لا تُحتسب ملفات العينات الصغيرة هذه وعددها {{total}} ضمن التقييم.",
+    soloGrade:
+      "لا تُحتسب ملفات العينات الصغيرة هذه وعددها {{total}} ضمن التقييم. حوّل أحد تعديلات الدرجة/التشبع المناطق الوردية والخضراء إلى الرمادي، رغم أن معظم الملفات المصدّرة بدت متطابقة أو شبه متطابقة.",
+    soloHandoff:
+      "أُعيد فتح جميع ملفات PSD الـ 26 من PhotoCraft في Photoshop مع طبقاتها. كان التعديل الوحيد إضافة طبقة فارغة، لذا لا تغطي هذه النتائج التغييرات على الأقنعة أو النصوص أو المرشّحات.",
+    handoff: "كيف يقارن تطبيقا Mac",
+    existing:
+      "أُعيد فتح جميع الملفات الـ 26 المحفوظة في PhotoCraft داخل Photoshop. كان التعديل الوحيد طبقة فارغة. ومع ذلك قد تظل الأنماط وتعديلات الدرجة/التشبع تغيّر الألوان.",
+    breakdown: "إلى أي مدى طابق PhotoCraft برنامج Photoshop؟",
+    uncounted: "لا تغطي هذه النتائج صور 32-bit أو ألواح الرسم.",
+    identical: "متطابق",
+    accepted: "فروق طفيفة",
+    outside: "فروق أكبر",
+    psdGrade: "PhotoCraft · أقصى فرق",
+    compositorPsdGrade: "Compositor · أقصى فرق",
+    pass: "نجح",
+    fail: "فشل",
+    unscored: "لم يُقارَن",
+    rejected: "مرفوض",
+    exact: "مطابق تمامًا",
+    sizeDiffers: "الحجم مختلف",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "كيف فحصنا هذه الملفات",
+    compareCode: "كود مقارنة البكسلات",
+    comparison:
+      "قد يبدو ملف PSD سليمًا لكنه يكون أصعب في التحرير. وللاجتياز، كان يجب أن تبدو الصورة سليمة في كلا المحرّرين وأن تحتفظ بالطبقة المضافة عند عودتها إلى Photoshop.",
+    compositor:
+      "تعذّر على Compositor فتح ملفات 32-bit الثلاثة. وقد حذّر من معظم التغييرات، وتخطّى طبقات السطوع/التباين والتعريض والعكس والحدّ، ولم يُظهر أي تأثير مرئي للمنحنيات.",
+    posterScope:
+      "في أمثلة منفصلة، غيّر Compositor 2.1.1 ألوان السديم واقتطع اسم المدينة، بينما حوّل الإصدار 1.9.5 عنوان ملصق إلى بكسلات عند التصدير. استخدمنا تطبيق PhotoCraft لنظام Mac في مقارنات اسم المدينة والقناع والقصّ والفرشاة.",
+    sampleScope:
+      "تعزل كل عينة من العينات مفتوحة المصدر الـ 26 ميزة واحدة، لذا لا تخبرنا هذه النتائج بكيفية فتح المشاريع الكبيرة. كان تعديلنا الوحيد في PhotoCraft 0.24.6 أو Compositor 2.1.1 لنظام Mac هو إضافة طبقة فارغة، لذلك لم نختبر التغييرات على الأقنعة أو النصوص أو المرشّحات.",
+    exclusions:
+      "احتاجت ثلاثة ملفات 32-bit إلى مقارنة ألوان مختلفة، كما صُدّر أحد ألواح الرسم بأحجام مختلفة. استبعدنا تلك الملفات الأربعة.",
+    photoshopMisses:
+      "في PhotoCraft، تجاوز نحو بكسل واحد من كل عشرة الحد المسموح في الأنماط وتعديلات الدرجة/التشبع. أما الإخفاقات الثلاثة الأخرى فكانت متعلقة بالأقنعة والقصّ والدمج.",
+    omegaResult:
+      "مع إخفاء تعديل التعريض الأحمر، اختلف تصديرا سديم أوميغا من Photoshop وPhotoCraft على Mac بستة مستويات كحد أقصى لكل قناة لونية.",
+    thresholdKey:
+      "يُظهر الرقم أسفل نجح أو فشل أكبر فرق لوني، سواء داخل التطبيق أو عند العودة إلى Photoshop بعد الحفظ. هذه العينات منفصلة عن العمل الفني أعلاه.",
+    psdMethod:
+      "قارنّا قيم الأحمر والأخضر والأزرق لكل بكسل على مقياس من 0 إلى 255. وتُظهر النسب المئوية أدناه مقدار ما اختلف في تصدير PhotoCraft بأكثر من ثمانية مستويات في أي قناة.",
+    compositorCopies:
+      "فتح Compositor 2.1.1 23 من أصل الملفات الـ 26 نفسها، متخطّيًا طبقات السطوع/التباين والتعريض والعكس والحدّ، دون إظهار أي تأثير للمنحنيات. ولم نحفظ النسخ التي بدت غير سليمة بالفعل.",
+    psdFile: "ملف PSD المصدر",
+    threshold: "PhotoCraft · المساحة خارج الحد المسموح",
+    whatWeChecked: "ما الذي فحصناه",
+    switchHeading: "ما الذي يمكنني نقله معي من Photoshop إلى {{apps}}؟",
+    switchOr: "{{a}} أو {{b}}",
+    switchBring: "ما تنقله",
+    switchLead:
+      "**تفقد بعض تصاميم PSD الملمس أو اللمعان أو التظليل في محرّر آخر.** لا يطابق PhotoCraft ولا Compositor كل تأثيرات Photoshop.",
+    switchRowTemplates: "قوالب Photoshop",
+    switchLookedRight: "بدا {{passed}} من أصل {{total}} سليمًا",
+    switchRowLayer: "تحريك أو إخفاء طبقة واحدة فيها",
+    switchKeptEditable: "محفوظة ولا تزال قابلة للتحرير",
+    switchKeptLessEditable: "محفوظة، لكنها أقل قابلية للتحرير",
+    switchRow32Bit: "ملفات PSD بعمق 32-bit",
+    switchOpenedSmall: "فتح ملف الاختبار الصغير الخاص بنا",
+    switchDidntOpen: "لم يفتح",
+    switchNoteWebSamples:
+      "**في إصدار الويب من PhotoCraft (0.24.6)، طابقت 12 من أصل 22 عينة PSD صغيرة ألوان Photoshop بدقة تامة.** وكانت خمس عينات أخرى ضمن ثمانية مستويات لكل قناة لونية (17 من أصل 22 ضمن هذا النطاق)، باستثناء ثلاثة ملفات 32-bit وملف واحد بقصّ مختلف؛ هذه العينات منفصلة عن القوالب. ",
+    switchNoteResultsLink: "النتائج",
+    switchNoteBackInPs:
+      "**يمكن أن يبدو الملف مختلفًا في PhotoCraft ومع ذلك يبدو سليمًا عند العودة إلى Photoshop.** طابقت جميع العينات الـ 23 بعمق 8 بت الأصل بدقة تامة عند العودة إلى Photoshop. أضفنا طبقة فارغة فقط في إصدار الويب. وأُعيد فتح جميع الملفات الـ 26 مع تلك الطبقة، وبنفس الأبعاد وعمق الألوان وأنواع الطبقات. ",
+    switchNoteBackInPsLink: "الملفات بعد العودة إلى Photoshop",
+    photoshopVerdict:
+      "**اختر PhotoCraft للحصول على طبقات واختصارات مألوفة.** يمكنك إعادة إرسال ملف PSD متعدد الطبقات للمراجعة، لكن تحقّق منه في Photoshop أولًا.\n\nاختر Compositor للتعديلات السريعة على جهاز Mac إذا كنت تفضّل مساحة عمل أبسط وتسلّم عادةً صورة نهائية. واختر GIMP للمرشّحات والبرمجة النصية.\n\nاحتفظ بـ Photoshop عندما يحتاج العميل إلى بقاء كل جزء من ملف PSD قابلًا للتحرير أو عندما يعتمد فريقك على الإضافات أو الإجراءات أو نماذج Smart Object القابلة لإعادة الاستخدام.",
+    furtherReading: "قراءات إضافية",
+    viewSources: "عرض المصادر",
+    hideSources: "إخفاء المصادر",
+    voiceLabel: "نموذج بطاقة عمل في كلا المحررين",
+    voiceBody:
+      "في اختبار Polygonus، استطاع Photoshop CC 2015 الاستمرار في تحرير النصوص وكائنات Smart Objects بعد أن حفظ PhotoCraft الملف. أما تحرير النص داخل PhotoCraft 0.23.1 فأعاد ضبط تنسيقه.",
+    source0: "اختبارات توافق PSD في PhotoCraft",
+    source1: "ثغرات الإضافات والصيغ في PhotoCraft",
+    source2: "اختبار إعادة الفتح في Photoshop مع PhotoCraft 0.15.1",
+    source3: "دليل Adobe إلى Smart Objects",
+    source4: "المعالجة الدفعية في Photoshop",
+    source5: "خطط Adobe وأسعارها",
   },
 } satisfies PluralLocaleMessages;
 

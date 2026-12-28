@@ -1,3 +1,5 @@
+import { solidcraftCheckBedFit, workflowImage } from "../../workflow-clips";
+import { solidcraftInspectSection, solidcraftRevisePart } from "../clips";
 import { solidworksPerformance } from "../solidworks-performance";
 import type { AppGuide } from "../types";
 
@@ -63,8 +65,8 @@ export const solidcraft: AppGuide = {
         {
           app: "Part out for printing (STL/3MF)",
           cells: [
-            { status: "verified", text: "Documented export" },
-            "Documented in SolidCraft’s file guide, though we haven’t tested STL or 3MF exports in a slicer.",
+            { status: "verified", text: "STL checked, 3MF documented" },
+            "A two-hole plate kept its dimensions as an STL. We didn’t try a slicer or print the part.",
           ],
         },
         {
@@ -109,15 +111,16 @@ export const solidcraft: AppGuide = {
           ],
         },
       ],
+      clip: solidcraftRevisePart,
     },
     {
       kind: "story",
       id: "inspect-a-section",
-      heading: "Can I see inside a part before I print it?",
+      heading: "How can I tell whether a hole goes all the way through?",
       blocks: [
         {
           text: [
-            "**Yes, a section view lets you inspect a slice through the part.** The stripes on this bearing plate show where the cut passes through solid material.",
+            "**A section view slices through the part.** On this bearing plate, the stripes mark solid material. A hole that stops short leaves a strip of material at the bottom.",
           ],
         },
         {
@@ -133,10 +136,11 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "Use the cut to check how far a hole extends. To tell whether a bolt will fit, check the diameter too.",
+            "Depth is only half the question for a bolt. Its diameter has to fit the hole, too.",
           ],
         },
       ],
+      clip: solidcraftInspectSection,
     },
     {
       kind: "story",
@@ -186,7 +190,9 @@ export const solidcraft: AppGuide = {
           ],
         },
         {
-          text: ["We haven’t tried exporting STL or 3MF ourselves."],
+          text: [
+            "SolidCraft’s Mac command-line tool (0.75.0) exported a 60 × 40 × 8 mm plate with two holes. Both the standard and finest STL files were closed meshes, with the right dimensions and less than 0.01% error in volume. We didn’t test the desktop export window or 3MF.",
+          ],
         },
         {
           images: [
@@ -199,6 +205,19 @@ export const solidcraft: AppGuide = {
             },
           ],
         },
+        {
+          text: [
+            "Before you print, the optional Check bed fit mod shows which way the part will fit on your printer bed. You can set how much space to leave around it.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "SolidCraft with the Check bed fit mod",
+              ...workflowImage(solidcraftCheckBedFit),
+            },
+          ],
+        },
       ],
       credit: [
         "SolidCraft (MIT or Apache-2.0). We modified SolidCraft’s built-in “Plastic Enclosure” sample.",
@@ -206,7 +225,7 @@ export const solidcraft: AppGuide = {
     },
   ],
   takeaway:
-    "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings, though we haven’t tested mesh exports ourselves.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
+    "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
     "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets, desktop chat and mesh export, we relied on SolidCraft’s documentation.",
   method: [
@@ -218,7 +237,7 @@ export const solidcraft: AppGuide = {
       "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app.",
     ],
     [
-      "SOLIDWORKS gets full marks for its own format in the Overall grade. We didn’t test it separately.",
+      "SLDPRT is SOLIDWORKS’s own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count.",

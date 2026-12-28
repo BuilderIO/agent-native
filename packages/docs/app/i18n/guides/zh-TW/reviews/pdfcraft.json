@@ -229,8 +229,8 @@
       "t": "PdfCraft 的開發者提醒，**匯出成 Word 會失去原有版面**，所以請預期需要整理結果。"
     },
     "rev:pdfcraft:story:pages.heading": {
-      "h": "92a3b3c9533b",
-      "t": "PdfCraft 能合併、拆分和重新排列頁面嗎？"
+      "h": "b7d1d6e82bf8",
+      "t": "我能把幾份 PDF 的頁面按我想要的順序放在一起嗎？"
     },
     "rev:pdfcraft:story:pages.body": {
       "h": "6c15fcacd225",
@@ -277,12 +277,12 @@
       "t": "PdfCraft 列出的表單與簽名功能限制"
     },
     "rev:pdfcraft:story:edit-text.heading": {
-      "h": "0ffea60ca8d0",
-      "t": "PdfCraft 可以編輯 PDF 中的文字嗎？"
+      "h": "84f609931eab",
+      "t": "我能在不影響排版的情況下修正錯字嗎？"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "d59245e556ee",
-      "t": "**如果你有原始文件，請在那裡編輯並重新輸出 PDF。** 小小的文字編輯可能會擾動周圍的頁面：替換一個字就讓該頁的項目符號和縮排移位，即使字體保持相同。\n\n在 Mac 上，方框標示可編輯的文字。PdfCraft 只使用電腦上已安裝、且開放授權的字體，所以替換後的文字可能看起來不同。"
+      "h": "1ced940e4bf7",
+      "t": "**換掉一個字後，我們頁面上的項目符號和縮排跟著移位**，儘管字體維持不變。若你有原始文件，請在那裡編輯，再製作一份新的 PDF。\n\n在 Mac 上，會以方框標示可編輯的文字。PdfCraft 只使用電腦上已安裝的開放授權字體，因此換上的文字外觀可能不同。"
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -613,12 +613,28 @@
       "t": "我們試用了 Mac 版 PdfCraft 0.23.2 和 Mac 版 Acrobat Pro 26.003.22210。我們在 Mac 上用 PdfCraft 的命令列工具進行文字編輯、表單、簽名、留言和讀取掃描，這些是獨立檢查，不列入檔案計數。我們在兩款 Mac 應用程式和 PdfCraft 的命令列工具中測試了遮蔽處理。其他功能來自廠商文件。PdfCraft 公開議題清單上的問題不影響評級。"
     },
     "rev:pdfcraft:method[7][0]": {
-      "h": "24d4e56f60da",
-      "t": "在相容性方面，我們在 PdfCraft 網頁版中旋轉了第一頁，並刪除了第二頁。23 份都保留了兩項編輯。10 份頁面看起來正確，六份失敗，七份我們的 AI 讀者無法判斷頁面是否相符。那七份不列為通過。有明確結果的檔案有 16 份。先前的一個 A 被撤下，因為它針對的是 PdfCraft 的命令列工具，我們現在改測網頁版。我們把 886 頁中的 91 頁與原始檔比較。PdfCraft 在某些頁面邊緣顯示一道最寬兩像素的白線，Acrobat 則沒有。我們在計數之前就已決定，這道線本身不算頁面失敗。沒有檔案因為它而通過，但三份因此結為「無法判斷」而非失敗。我們選了每份文件第一、第三、中間和最後一頁，最短那份則選三頁。AI 讀者比較了 PdfCraft 和 Acrobat 中的原始檔，以及原始檔與變更後的副本。Adobe 建立了 PDF，所以我們把 Acrobat 的相容性計為 100。我們沒有單獨測試相容性。"
+      "h": "e2dcbac9fc21",
+      "t": "在相容性方面，我們在 PdfCraft 網頁版中旋轉了第一頁，並刪除了第二頁。23 份都保留了兩項編輯。10 份頁面看起來正確，六份失敗，七份我們的 AI 讀者無法判斷頁面是否相符。那七份不列為通過。有明確結果的檔案有 16 份。先前的一個 A 被撤下，因為它針對的是 PdfCraft 的命令列工具，我們現在改測網頁版。我們把 886 頁中的 91 頁與原始檔比較。PdfCraft 在某些頁面邊緣顯示一道最寬兩像素的白線，Acrobat 則沒有。我們在計數之前就已決定，這道線本身不算頁面失敗。沒有檔案因為它而通過，但三份因此結為「無法判斷」而非失敗。我們選了每份文件第一、第三、中間和最後一頁，最短那份則選三頁。AI 讀者比較了 PdfCraft 和 Acrobat 中的原始檔，以及原始檔與變更後的副本。PDF 由 Adobe 建立，因此 Acrobat 的相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "在掃描檢查方面，PdfCraft 的命令列工具在 Mac 上讀取了十頁轉為圖片的英文頁面。我們不計順序計算相符單字。我們沒有測試手寫字或掃描器。"
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "在 PdfCraft 網頁版中，把綠色頁面從第 2 頁拖到第 4 頁，黃色和紫色頁面就會往上移。"
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "本機 loopback 的 PdfCraft 網頁版 0.23.2 裡有一份只有一列字的合成 PDF，內容為 The quick invented fox visits the harbor，雙擊並拖過 invented 輸入 curious 會原地取代該詞，然後一次復原即恢復 invented"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "本機 loopback 的 PdfCraft 網頁版 0.23.2 裡有一份合成實地報告 PDF，在虛構的 Account code PINE-4082 上畫塗黑標記並套用塗黑會用一條實心黑條蓋住它，然後復原兩次即移除標記並恢復頁面"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 的填寫並簽署中，在虛構的 WorkshopPermit.pdf 許可表單的四個表單欄位中輸入虛構的姓名、地址、日期和打字簽名可填滿空白表單，復原則將每個欄位清空"
     }
   }
 }

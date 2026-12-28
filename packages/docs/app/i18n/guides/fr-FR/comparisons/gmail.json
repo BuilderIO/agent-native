@@ -461,8 +461,8 @@
       "t": "**Vous avez besoin d'une connexion.** Agent-Native Mail n'a pas de mode hors ligne ni d'application mobile qui lui soit propre."
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "e9a55cb8c91f",
-      "t": "Thunderbird a obtenu sa note de vitesse lors de notre test avec MailCraft. Gmail n'en faisait pas partie. Chronométré sous Linux dans un dossier local de 100,000 messages fictifs ; Outlook n'a pas été chronométré. L'application bureau de MailCraft a été chronométrée, pas l'édition navigateur ni Mac. La recherche de Thunderbird était son Quick Filter. Thunderbird obtiendrait toujours un D compté jusqu'aux premiers résultats."
+      "h": "b95d8f6c88cf",
+      "t": "Thunderbird a obtenu sa note de vitesse dans notre test avec MailCraft. Gmail ne figurait pas dans ce test. La comparaison Linux a utilisé un dossier local de 100,000 messages fictifs. C'est l'application de bureau de MailCraft qui a été chronométrée, et non l'édition navigateur ou Mac. La recherche de Thunderbird était son Quick Filter. Thunderbird obtiendrait toujours un D si l'on comptait jusqu'aux premiers résultats."
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
@@ -477,8 +477,8 @@
       "t": "Un brouillon Gmail non envoyé avec l'ordre du jour d'un atelier de design"
     },
     "orig:gmail:perf.summary": {
-      "h": "bbb771f17ecd",
-      "t": "Après que nous avons corrigé Agent-Native Mail et que nous l'avons retesté le 27 décembre, les dix premières lignes de la boîte de réception sont apparues en 1,52 seconde, contre 17,92 secondes auparavant. Gmail a pris 1,04 seconde. Mail a ouvert la conversation de 44 messages en 2,00 secondes et Gmail en 2,15."
+      "h": "5de15cc49eb1",
+      "t": "Gmail a encore affiché la boîte de réception en premier, d'environ une demi-seconde. L'écart était autrefois beaucoup plus large. Notre correctif du 27 décembre a réduit l'attente des dix premières lignes dans Agent-Native Mail de près de 18 secondes à environ une seconde et demie. Les deux applications ont ouvert une conversation de 44 messages en environ deux secondes."
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
@@ -489,8 +489,8 @@
       "t": "Les temps incluent le réseau et les serveurs. Le navigateur a pu réutiliser des données en cache. La recherche Gmail variait de 2,33 à 5,97 secondes et la boîte de réception de Mail de 1,46 à 2,30 secondes. À deux reprises, un raccourci dans Mail n'a pas réussi à afficher le message dans les 24 secondes. Pour les cinq passages chronométrés, nous avons utilisé le lien que Mail a créé lorsque nous avons ouvert la conversation. Mail a obtenu 90,84 (A). Retirer un passage à la fois donnait de 86,99 à 90,77, avec un B dans quatre des cinq cas."
     },
     "cmp:gmail:trial.summary": {
-      "h": "bbb771f17ecd",
-      "t": "Après que nous avons corrigé Agent-Native Mail et que nous l'avons retesté le 27 décembre, les dix premières lignes de la boîte de réception sont apparues en 1,52 seconde, contre 17,92 secondes auparavant. Gmail a pris 1,04 seconde. Mail a ouvert la conversation de 44 messages en 2,00 secondes et Gmail en 2,15."
+      "h": "5de15cc49eb1",
+      "t": "Gmail a encore affiché la boîte de réception en premier, d'environ une demi-seconde. L'écart était autrefois beaucoup plus large. Notre correctif du 27 décembre a réduit l'attente des dix premières lignes dans Agent-Native Mail de près de 18 secondes à environ une seconde et demie. Les deux applications ont ouvert une conversation de 44 messages en environ deux secondes."
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -501,8 +501,8 @@
       "t": "Gmail a ouvert la boîte de réception en premier. Ses temps de recherche variaient de 80,3 %."
     },
     "cmp:gmail:trial.gn[Agent-Native Mail]": {
-      "h": "4d7b4fa60d88",
-      "t": "Après la correction, Mail a ouvert la boîte de réception en 1,52 seconde. Ses temps pour cette tâche variaient de 55,5 %. Retirer un passage à la fois donnait des notes de B à A."
+      "h": "8ef1f694d3d4",
+      "t": "La boîte de réception de Mail s'est ouverte beaucoup plus vite après le correctif, mais l'attente variait encore de 55.5 %. Retirer un tour à la fois plaçait Mail d'un côté ou de l'autre du seuil entre A et B."
     },
     "orig:gmail:perf.scope": {
       "h": "93b186a58030",

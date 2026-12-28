@@ -45,8 +45,8 @@
       "t": "**少人数で計画を立てるなら Excalidraw を選びましょう。** ゲストはアカウントなしで、リンクから無料のセッションに参加できます。\n\n計画に合わせて、手順を移動できます。\n\n投票やタイマーを使うワークショップや、タスクや資料がたくさんあるボードにチームでまた戻る場合は、**Miro を使い続けましょう**。"
     },
     "rev:excalidraw:feedback": {
-      "h": "cc2e19c7e31c",
-      "t": "無料のExcalidrawウェブエディターを、サインインせずに使いました。共有セッションとオフライン作業については、Excalidrawのドキュメントとコードを確認しました。"
+      "h": "af0fe023cd7c",
+      "t": "私たちは、1台のMacでサインアウトした2つのChromeプロファイルを使って、同じ無料の図面に参加しました。ゲストはホストが接続を維持している間に、数秒以内にリンクを開き直しました。オフライン作業については、Excalidrawのドキュメントとコードを確認しました。"
     },
     "rev:excalidraw:desc": {
       "h": "a956f520950e",
@@ -89,20 +89,16 @@
       "t": "**Miro の元データは残しておく。** ボードを引き続き編集する必要がある場合は Miro に残し、次のスケッチを Excalidraw で始めましょう。"
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
-    },
-    "rev:excalidraw:slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
+      "h": "bf9e841e49f9",
+      "t": "フライトが遅れたときに、運航、乗務員、乗客がどのように対応するかを示す Excalidraw のフローチャート"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "e49c9b436257",
-      "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
+      "h": "c17b522a4a40",
+      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
+      "h": "c17b522a4a40",
+      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -141,8 +137,8 @@
       "t": "確認できたこと"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "d390f6c54e7c",
-      "t": "再度開けるかは未確認"
+      "h": "1902f99b875f",
+      "t": "シーンを埋め込めば再編集できます"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
       "h": "fe5307bff7de",
@@ -169,16 +165,16 @@
       "t": "チーム会議に無料版で十分ですか？"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**ゲストと手早くスケッチするなら、Excalidrawのほうが簡単です。** ゲストはアカウントなしでリンクから参加して描けます。"
+      "h": "981a4fd6258e",
+      "t": "**ゲストはリンクから参加し、アカウントなしで描けます。** Excalidraw は共有セッションをエンドツーエンドで暗号化していると述べています。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "ゲストが後から同じ図を編集できるかどうかは確認していません。MiroではStarter以上のプランでゲストの編集が可能と案内されています。また、有料のワークショップ機能を使えば、時間の管理や手作業での投票集計が不要になります。"
+      "h": "bbe46c4e0600",
+      "t": "ゲストが描いた図形がホストのキャンバスに表示されました。ゲストがタブを閉じてリンクを開き直しても、その図形は残っていました。ホストが接続を維持していたため、全員が離れた後にどうなるかは分かりません。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw によると、共有セッションはエンドツーエンドで暗号化されています。共有セッションは実際には試していません。"
+      "h": "f626bba9dd3f",
+      "t": "Miro では、訪問者による編集は Starter プラン以上で利用できます。有料プランのワークショップ用ツールを使えば、タイマーを実行したり投票を集めたりできます。"
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -189,16 +185,16 @@
       "t": "文章で書いた計画を編集可能な図にできますか？"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**はい。簡単な Mermaid フローチャートならできます。** このイベント計画では、矢印を描き直さずに、会場予約の手順を移動したり名前を変更したりできます。"
+      "h": "9a26943baec5",
+      "t": "**Excalidraw はシンプルな Mermaid フローチャートを、編集可能な図形に変換します。** 「Request access」ボックスを移動すると、「No」矢印が付いてきます。"
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "プレゼンテーション用なら、キャンバス上で図を仕上げられます。ドキュメント内で使う図なら、Mermaid テキストを原本として残しておきましょう。"
+      "h": "9f55d946fd0e",
+      "t": "プレゼンテーション用には、キャンバス上で図を仕上げられます。チームが図をドキュメントで管理している場合は、まずそこの Mermaid テキストを編集してください。"
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "プランを変更した場合は、そのテキストを更新して再変換してください。キャンバスでの編集は Mermaid ソースへ戻らないためです (Excalidraw の変換ライブラリでラベルを変更しても、元のテキストは変わりませんでした)。"
+      "h": "3121853408aa",
+      "t": "キャンバスでの編集は Mermaid ソースを更新しません。Excalidraw の変換ライブラリでラベルを変更しても、元のテキストはそのままでした。"
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -213,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid から作成したフローチャートで、Request access ボックスが下に移動し、それに追随して No の矢印も移動します。元に戻すと、ボックスは元の位置に戻ります。"
+      "h": "4153e8faa828",
+      "t": "空白の Excalidraw キャンバスで Mermaid to Excalidraw を開くと、4ステップの Brief、Draft、Review、Ship フローチャートがプレビュー表示され、編集可能な図形としてキャンバスに挿入され、元に戻すとキャンバスが空に戻ります"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -225,8 +221,8 @@
       "t": "**スケッチがあると、未完成のデザインにも意見を出しやすくなります。** Excalidrawの利用者の一人は、その見た目について「デザインがラフで、設計図ではないことが伝わる」と述べています。"
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "最終版を引き渡す前に、線をまっすぐにしたり、標準的なフォントを選んだりできます。ラベル内の単語だけを太字にはできないため、期限を目立たせたい場合は専用の枠に入れましょう。"
+      "h": "212b881e6b45",
+      "t": "ここでは、クライアントへの最初の確認事項は、障害に誰が対応すべきかです。最終の引き渡しに向けて、線をまっすぐにしたり、シンプルなフォントを選んだりできます。ラベル内の単語1つだけを太字にはできませんが、手順全体を強調することはできます。2つのボックスを選択して輪郭の色を変更すると、両方の輪郭とラベルに同時に色が付きます。"
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +237,12 @@
       "t": "."
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "フローチャートの並べ替えは簡単ですか？"
+      "h": "d1d0ead5cbb1",
+      "t": "ステップを移動しても、矢印はつながったままですか？"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**矢印をつなぎ直さずに、フローチャートのステップを移動できます。** チームで関連するタスクもボード上で管理するなら、Miroのほうが適しています。"
+      "h": "2ce3f5429059",
+      "t": "Triage ボックスを上に移動すると、**両方の矢印が付いてきます。** File report と Ship fix へのリンクはそのまま保たれます。チームがボード上で結果のタスクも追跡する必要がある場合は、Miro の方が向いています。"
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -496,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro ではボードがオンラインに保存されるため、計測時間には Miro のサーバーとお使いのネットワーク接続の影響も含まれます。"
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "評価は Mermaid フローチャートを開くことだけをカバーします。Miro からフローチャートを持ってくることはできますが、ボード全体はインポートできません。"
@@ -551,6 +539,42 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "Excalidraw で Triage ボックスを上にドラッグした後の3ステップのバグトリアージフローチャート。File report から Ship fix への矢印は依然として接続されている"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "サポートチケットは、障害中はオンコール担当エンジニアへ、それ以外のときはサポートキューへ送られます。どちらも最終的には顧客への返信で終わります。"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "障害中にサポートチケットに回答する人"
+    },
+    "rev:excalidraw:slides[2].alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
+    },
+    "rev:excalidraw:slides[2].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
+    },
+    "rev:excalidraw:story:customer-ready.clip.alt": {
+      "h": "bbc0fa579460",
+      "t": "On-call engineer と Support queue のラベル付きボックス2つを描き、両方を選択して赤い Stroke スウォッチをクリックすると両方の輪郭とラベルテキストが一度に赤く染まり、黒を復元して削除すると空白キャンバスに戻る Excalidraw ウェブアプリ"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "1つのライブルームで並んだサインアウト状態の Excalidraw ウィンドウが2つあり、ゲストが Guest idea ボックスを描くとホストのキャンバスにライブで表示され、Undo で両画面から消えます"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "Excalidraw は付箋 1,600 枚のボードを 4 分の 1 秒で開き直しました。Miro は 3 秒強かかりました。Excalidraw はボードをブラウザ内に保持していましたが、Miro はインターネット経由で読み込みました。"
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Draft、Review、Publish ボックスのある Excalidraw キャンバスで、Review ボックスを下にドラッグすると両方の結合矢印が伸びて接続したままとなり、Undo で Review と両矢印が元の位置に戻ります"
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "Draft、Review、Publish 図を表示する Excalidraw ウェブアプリで、Save to ダイアログが Save to disk、Shareable link、Excalidraw+ のオプションを表示して開き、Escape でダイアログが閉じて図に戻ります"
     }
   }
 }

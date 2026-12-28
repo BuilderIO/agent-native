@@ -229,8 +229,8 @@
       "t": "**Não se você ainda precisa continuar trabalhando nele.** O FilmCraft não abre um projeto do Premiere, e nenhuma das linhas do tempo que exportamos do Premiere abriu corretamente."
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "e383a0cdefd4",
-      "t": "Você recebe os cortes sem as imagens, e mostrar ao FilmCraft onde encontrar a filmagem não trouxe a nossa de volta. Neste caso, o clipe é reproduzido à esquerda, mas a edição não pode usá-lo."
+      "h": "7904b2d3b615",
+      "t": "Os cortes vieram sem as imagens. Religar o material não trouxe as imagens de volta à linha do tempo."
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",
@@ -301,8 +301,8 @@
       "t": "O FilmCraft consegue corrigir a cor de uma tomada sem plug-ins?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "b30fa71568b1",
-      "t": "**Para correções básicas, sim.** Os osciloscópios ficam ao lado do plano, como no Premiere, para você acompanhar os realces enquanto ajusta a imagem.\n\nHá rodas separadas para sombras, tons médios e realces, embora só tenhamos analisado os osciloscópios.\n\n**Um visual que dependa de um plug-in OpenFX precisa ser recriado**, porque o FilmCraft não consegue carregar esse tipo de plug-in."
+      "h": "c243faab39fa",
+      "t": "**Acompanhe os gráficos de monitoramento enquanto ajusta a cena.** No editor web do FilmCraft, mover o controle deslizante Temperature muda a cor das montanhas e desloca os gráficos vermelho e azul ao lado da imagem.\n\nAs capturas de tela no Mac mostram a mesma cachoeira nos dois editores. O FilmCraft também tem rodas separadas para sombras, meios-tons e brilhos. Não testamos essas rodas.\n\n**Um visual que depende de um plug-in OpenFX precisa ser refeito**, porque o FilmCraft não consegue carregar um."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -349,12 +349,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "rev:filmcraft:story:audio.heading": {
-      "h": "6c18a3bb4008",
-      "t": "O FilmCraft tem um mixer de áudio completo?"
+      "h": "75675e029b4b",
+      "t": "Consigo baixar a música quando alguém começa a falar?"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "837467ffa830",
-      "t": "**Sim, e vai parecer familiar para quem usa o Premiere.** Você pode baixar a música sob uma voz enquanto ela toca, e depois ajustar os movimentos do fader na linha do tempo. Não gravamos uma mixagem nós mesmos.\n\n**Plug-ins de áudio ficam de fora.** O FilmCraft não consegue carregar VST3 nem Audio Units, então uma mixagem que depende deles precisa ser reconstruída."
+      "h": "6750526c4ff5",
+      "t": "Como no Premiere, **você pode baixar a música durante a reprodução e editar os movimentos do fader na linha do tempo.** Não gravamos uma mixagem por conta própria.\n\n**Plug-ins de áudio ficam de fora.** O FilmCraft não consegue carregar VST3 nem Audio Units, então uma mixagem que depende deles precisa ser reconstruída."
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -621,8 +621,12 @@
       "t": "No Premiere Pro 27.0.1, testamos legendas, arquivos SRT, controles de cor, quadros-chave, uma máscara em um quadro e a importação para a linha do tempo. Conferimos os outros controles nos menus e na documentação."
     },
     "rev:filmcraft:method[19][0]": {
-      "h": "f362275f2191",
-      "t": "O Premiere Pro é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "64da1e50a5d2",
+      "t": "O Premiere Pro é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "Área de trabalho Color Grading do FilmCraft ajustando Basic Correction Temperature (-55.2) no clipe de paisagem montanhosa Dawn.mp4, ao lado dos medidores RGB Parade em tempo real."
     }
   }
 }

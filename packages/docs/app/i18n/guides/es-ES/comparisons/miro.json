@@ -5,8 +5,8 @@
       "t": "Reunir a todo el mundo en una pizarra es solo el comienzo de un taller. **¿Puede una alternativa gratuita a Miro acompañarte desde el primer boceto hasta una votación cronometrada?**"
     },
     "alt:miro:overview": {
-      "h": "0641bbb4b7d9",
-      "t": "Excalidraw indica que el editor gratuito permite la colaboración en directo. Un enlace de Mermaid Live Editor da a cada persona una copia independiente para modificar."
+      "h": "30c07e14be13",
+      "t": "En el editor gratuito de Excalidraw, todo el mundo dibuja en el mismo lienzo. Un enlace de Mermaid Live Editor da a cada persona una copia independiente para modificar."
     },
     "alt:miro:orig.intro": {
       "h": "2ab115a8549b",
@@ -153,8 +153,8 @@
       "t": "Excalidraw deja la mayor parte de la ventana al dibujo. **Mueve un paso y sus flechas se mueven con él**, así que un plan puede reordenarse en la reunión sin redibujar las conexiones."
     },
     "alt:miro:app:excalidraw.rev.good[0]": {
-      "h": "f6469503fb04",
-      "t": "**Puedes esbozar en equipo.** Excalidraw enumera la colaboración en vivo gratis. Un usuario describe esbozar con colegas en tiempo real."
+      "h": "cc8e57c47cac",
+      "t": "**Los invitados pueden volver a unirse a una reunión con el mismo enlace.** Un invitado añadió una forma, salió y volvió enseguida al dibujo actualizado mientras el anfitrión seguía allí."
     },
     "alt:miro:app:excalidraw.rev.good[1]": {
       "h": "40883f4bd7f4",
@@ -365,8 +365,8 @@
       "t": "**Ninguna de las alternativas importa un tablero entero de Miro.** Solo los diagramas de flujo de Mermaid (.mmd) llegan como diagramas editables."
     },
     "alt:miro:compat.table.caption": {
-      "h": "e180eaf4bf65",
-      "t": "Ambas notas cubren abrir los mismos 10 diagramas de flujo publicados en el formato .mmd que Miro exporta para diagramas Mermaid. No los exportamos desde Miro ni probamos la vuelta."
+      "h": "4addfa55ad75",
+      "t": "Abrimos los mismos 10 diagramas de flujo de Mermaid publicados en ambas aplicaciones. Usan el formato .mmd que exporta Miro. No los exportamos desde Miro ni probamos el viaje de vuelta."
     },
     "alt:miro:compat.table.col[0]": {
       "h": "f1a1dbe53946",
@@ -672,18 +672,6 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "gr:alternatives/miro:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro guarda sus tableros en línea, así que el tiempo también incluirá los servidores de Miro y su conexión."
-    },
-    "gr:alternatives/miro:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
-    "cmp:miro:speed[Excalidraw]": {
-      "h": "d6b324697c9f",
-      "t": "La calificación de velocidad de Excalidraw procede de nuestra prueba de gráfico de asientos con tldraw. Ambos editores funcionaron sin conexión en nuestras propias páginas de prueba con 3,240 asientos por gráfico. Miro no participó en esa prueba."
-    },
     "cmp:miro:qa[7][0]": {
       "h": "8fd6293c2746",
       "t": "¿Quién debería cambiarse, y quién debería quedarse en Miro?"
@@ -697,8 +685,48 @@
       "t": "Todo lo de los planes de Miro"
     },
     "cmp:miro:speed[Mermaid Live Editor]": {
-      "h": "031146cff2c6",
-      "t": "Cronometramos Graphviz Online frente a Mermaid Live Editor en Linux. Miro no formaba parte de esta prueba."
+      "h": "1e4a239a59aa",
+      "t": "Los resultados de Linux comparan Graphviz Online con Mermaid Live Editor. Miro no formaba parte de esta prueba."
+    },
+    "orig:miro:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Cómo cronometramos ambas aplicaciones y cada ronda"
+    },
+    "orig:miro:perf.summary": {
+      "h": "f00e3bf2159b",
+      "t": "**Excalidraw volvió a abrir un tablero de 1,600 notas adhesivas en un cuarto de segundo. Miro tardó poco más de tres segundos.** Duplicar todas las notas llevó aproximadamente un tercio de segundo en Excalidraw y segundo y medio en Miro. Añadir diez fotos llevó menos de dos segundos en Excalidraw y más de cuatro en Miro. Eliminar, exportar y hacer zoom llevaron bastante menos de un segundo en ambos casos. Con tableros más pequeños, la diferencia puede resultar mucho menor."
+    },
+    "orig:miro:perf.scope": {
+      "h": "42358f5072fb",
+      "t": "Tiempos medianos de tres tareas en un tablero con 1,600 notas adhesivas, tres rondas por aplicación · 27 de diciembre de 2026"
+    },
+    "orig:miro:perf.method": {
+      "h": "26d264ddbc88",
+      "t": "El 27 de diciembre de 2026, usamos ambas aplicaciones web en Chrome 159.0.8154.113 en un Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 27.2). Ambos tableros contenían las mismas 1,600 notas adhesivas, con el mismo texto, los mismos tamaños y las mismas posiciones. Tras practicar, realizamos tres rondas, alternando qué aplicación iba primero, y tomamos el tiempo intermedio. La primera décima de segundo de retraso respecto a la aplicación más rápida no resta puntos. Medimos desde que se pulsa la tecla, se hace clic o se suelta el elemento hasta el último cambio visible en el tablero. Una tarea solo cuenta para la nota si al menos una de las aplicaciones necesita un segundo o más."
+    },
+    "orig:miro:perf.limits": {
+      "h": "24d8d9b90f59",
+      "t": "Miro guarda los tableros en sus servidores, por lo que sus tiempos incluyen nuestra conexión a Internet. Usamos su plan gratuito. Excalidraw guardó el dibujo en el navegador. Ambas aplicaciones ya se habían abierto antes en este navegador, por lo que una primera visita puede tardar más. Para el tiempo de apertura de Miro, excluimos su asistente de IA, que mostró una sugerencia antigua durante unos segundos más. Si la incluyéramos, Miro tardaría casi seis segundos y aun así obtendría una D. Las fotos eran JPEG generados por ordenador de unos 1.5 MB cada uno. Medimos hasta que las diez estuvieron en el tablero y no comprobamos cuándo Miro terminó de subirlas. No medimos el dibujo a mano ni el trabajo colaborativo."
+    },
+    "cmp:miro:trial.scope": {
+      "h": "42358f5072fb",
+      "t": "Tiempos medianos de tres tareas en un tablero con 1,600 notas adhesivas, tres rondas por aplicación · 27 de diciembre de 2026"
+    },
+    "cmp:miro:trial.summary": {
+      "h": "f00e3bf2159b",
+      "t": "**Excalidraw volvió a abrir un tablero de 1,600 notas adhesivas en un cuarto de segundo. Miro tardó poco más de tres segundos.** Duplicar todas las notas llevó aproximadamente un tercio de segundo en Excalidraw y segundo y medio en Miro. Añadir diez fotos llevó menos de dos segundos en Excalidraw y más de cuatro en Miro. Eliminar, exportar y hacer zoom llevaron bastante menos de un segundo en ambos casos. Con tableros más pequeños, la diferencia puede resultar mucho menor."
+    },
+    "cmp:miro:trial.method": {
+      "h": "68b836a64b83",
+      "t": "El 27 de diciembre de 2026, usamos ambas aplicaciones web en Chrome 159.0.8154.113 en un Mac mini (M4, 10 núcleos, 16 GB de memoria, macOS 27.2). Ambos tableros contenían las mismas 1,600 notas adhesivas, con el mismo texto, los mismos tamaños y las mismas posiciones. Tras practicar, realizamos tres rondas, alternando qué aplicación iba primero, y tomamos el tiempo intermedio. La primera décima de segundo de retraso respecto a la aplicación más rápida no resta puntos. Medimos desde que se pulsa la tecla, se hace clic o se suelta el elemento hasta el último cambio visible en el tablero. Una tarea solo cuenta para la nota si al menos una de las aplicaciones necesita un segundo o más. Miro guarda los tableros en sus servidores, por lo que sus tiempos incluyen nuestra conexión a Internet. Usamos su plan gratuito. Excalidraw guardó el dibujo en el navegador. Ambas aplicaciones ya se habían abierto antes en este navegador, por lo que una primera visita puede tardar más. Para el tiempo de apertura de Miro, excluimos su asistente de IA, que mostró una sugerencia antigua durante unos segundos más. Si la incluyéramos, Miro tardaría casi seis segundos y aun así obtendría una D. Las fotos eran JPEG generados por ordenador de unos 1.5 MB cada uno. Medimos hasta que las diez estuvieron en el tablero y no comprobamos cuándo Miro terminó de subirlas. No medimos el dibujo a mano ni el trabajo colaborativo."
+    },
+    "cmp:miro:trial.gn[Miro]": {
+      "h": "cb7b174819e4",
+      "t": "Esta nota compara el plan gratuito de Miro con Excalidraw en un tablero con 1,600 notas."
+    },
+    "cmp:miro:trial.gn[Excalidraw]": {
+      "h": "56925c75be4d",
+      "t": "Esta nota compara Excalidraw solo con Miro en un tablero con 1,600 notas."
     }
   }
 }

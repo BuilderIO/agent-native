@@ -145,8 +145,8 @@
       "t": "Die meisten zeigen ein einzelnes Bauteil, und acht enthalten weniger als 20 Formen. Sie zeigen nicht, wie eine App mit einem vollständigen Satz Baupläne umgeht."
     },
     "rev:cadcraft:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD ist der Maßstab für das eigene Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:cadcraft:method[11][0]": {
       "h": "b05f22977fb7",
@@ -233,12 +233,12 @@
       "t": "Wie prüfe ich die Größe eines unbeschrifteten Lochs?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "e6f268ec7c28",
-      "t": "**Wählen Sie den Kreis aus, um seinen Durchmesser abzulesen.** Properties zeigt sowohl den Radius als auch den Durchmesser."
+      "h": "dd74acb0f387",
+      "t": "Wähle den Kreis aus und öffne Properties, um Radius und Durchmesser zu sehen."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a6c2228c0abf",
-      "t": "Auf einer separaten Platte mit zwei Lüftungsschlitzen maß das linke Loch 98 Zeichnungseinheiten. Das bedeutet 98 mm nur, wenn die Zeichnung Millimeter verwendet."
+      "h": "da2184807814",
+      "t": "Das linke Loch auf unserer Platte mit zwei Lüftungsschlitzen maß 98 Einheiten im Durchmesser. **Das sind nur dann 98 mm, wenn die Zeichnung Millimeter verwendet.**"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -535,6 +535,14 @@
     "rev:cadcraft:story:draft-a-panel.credit[3]": {
       "h": "75d0c45c6c13",
       "t": "). Wir haben die Schraffur hinzugefügt."
+    },
+    "rev:cadcraft:story:check-a-hole.clip.alt": {
+      "h": "14ec6ba64a27",
+      "t": "Die CADCraft-Web-App zeigt die Zeichnung einer Platte mit zwei Lüftungsschlitzen, bei der die Auswahl des linken Kreises Properties mit Radius 49.0000 und Diameter 98.0000 öffnet und Escape die Auswahl anschließend löscht"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "Die CADCraft-Webapp mit der synthetischen Jubilee-back-panel-DXF, bei der der Hatch-Dialog mit voreingestelltem ANSI31 einen Innenpunkt wählt und die Platte mit Schraffur füllt, wobei jedes Loch, jeder Schlitz und Ausschnitt frei bleibt, mit dem Rad hinein- und herauszoomt, dann die Schraffur über Properties cyan einfärbt und zweifaches Undo die schlichte Platte wiederherstellt"
     }
   }
 }

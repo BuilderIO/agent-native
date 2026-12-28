@@ -85,8 +85,8 @@
       "t": "**Apple Notes 归档无法导入。** Memos 的导入页面只接受其自己的 ZIP 备份，并拒绝了我们的 Apple Notes Markdown 文件。"
     },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes 打开一篇约176,000词的笔记用了0.14秒。** Memos 用了0.79秒，AFFiNE 用了18.3秒。粘贴在 Memos 里最快，在 AFFiNE 里最慢，相差数分钟。查找一个词在 Apple Notes 和 Memos 里很快，在 AFFiNE 里较慢。较短的笔记感觉可能接近得多。"
+      "h": "0173b7be2816",
+      "t": "**Apple Notes 打开一篇约 176,000 词的笔记用了 0.14 秒。** Memos 用了 0.79 秒，AFFiNE 用了 18.3 秒。粘贴并保存的速度在 Memos 中最快，在 AFFiNE 中最慢，两者相差数分钟。在 Apple Notes 和 Memos 中查找一个单词的速度很快，在 AFFiNE 中则较慢。篇幅更短的笔记之间的差距可能要小得多。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -365,12 +365,12 @@
       "t": "暂时无法测试"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Memos 在 Windows、Linux 和手机上都能顺畅使用吗？"
+      "h": "9c9c592614d2",
+      "t": "我能在手机和电脑上打开同一份笔记吗？"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**可以，只要设备能访问你的服务器，就能在 Windows、Linux、Mac 或手机上的任何浏览器中使用。** Apple Notes 没有 Windows 或 Linux 应用，只能通过浏览器访问 iCloud.com。"
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 版把你的笔记留在一台 Mac 上。**如果你运行自己的 Memos 服务器，就能在能访问它的任意手机或电脑浏览器里打开笔记。"
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": " 搭配使用，以便在手机上离线访问；也可以通过 Tailscale 或 WireGuard 等专用 VPN 访问服务器。"
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**需要注意：** Memos 不会自动保存编辑内容，忘记保存可能会丢失更改；在一个信息流中翻阅多年的笔记也可能感觉很慢。Agent-Native 版本会将所有笔记保存在一台 Mac 上的一个本地 SQLite 文件中，无需联网服务器。"
+      "h": "74fcc1b36800",
+      "t": "Memos 不会自动保存编辑，忘了保存就会丢改动。把多年笔记放在一条信息流里滚动查看，也可能感觉很慢。"
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",
@@ -535,6 +535,26 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "一位 Memos 用户表示，与他共享清单的人无法勾选已完成的项目。如果家人只需要查看清单，使用链接更合适。您可以将链接设置为一天、一周或一个月后失效。"
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos 显示一份虚构的 Weekend camping pack list 清单，打开 Share 和 Manage share links，然后在链接过期菜单中选择 7 days，而不会创建链接"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "带有 Tags 侧边栏的 Memos 完整时间线动态中，点击 #garden 会把动态过滤到只剩 Balcony garden 清单这一条笔记，然后再次点击 #garden 恢复全部笔记"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "Memos 动态显示三条虚构笔记，在 Search 中输入 notebook 会过滤到两条匹配笔记并高亮 notebook，然后移除过滤条件恢复全部三条笔记"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "本地回环中的 Memos 26.11.3 有一篇虚构的 Weekend camping pack list 备忘录，从其时间戳打开备忘录详情会在这台自己的服务器上显示 Edit、Write a comment 和 Share 操作，然后 Home 回到时间线"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "本地回环中的 Memos 26.11.3 有一篇虚构的 Weekend camping pack list 备忘录，从时间戳打开其详情并展开 Share 会显示 Copy Link、Share as image 和 Manage share links 且不创建链接，然后 Home 回到时间线"
     }
   }
 }

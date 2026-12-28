@@ -136,7 +136,7 @@ it("grades RustyFiles, muCommander and Finder on both pages", () => {
     expect(scores?.performanceRange).toBeUndefined();
   }
   const mu = comparison.rows.find((row) => row.id === "mucommander");
-  expect(mu?.performance).toBeCloseTo(31.77, 2);
+  expect(mu?.performance).toBeCloseTo(31.66, 2);
   expect(mu?.performanceRange).toBeUndefined();
   expect(page.trials[0]?.runs).toEqual(comparison.fieldwork?.trial?.runs);
   expect(
@@ -144,7 +144,7 @@ it("grades RustyFiles, muCommander and Finder on both pages", () => {
   ).toEqual([
     [5, 5, 5],
     [5, 5, 5],
-    [3, 3, 3],
+    [7, 7, 7],
   ]);
 });
 
@@ -227,8 +227,19 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   const recordings =
     storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
     [];
-  expect(recordings).toHaveLength(2);
-  const [recording, local] = recordings;
+  // oracle-change: Cap and Loom now have their own recording comparison.
+  expect(recordings).toHaveLength(3);
+  const [recording, cap, local] = recordings;
+  assert.isDefined(cap);
+  expect(cap.runs.map((run) => run.tasks.map((task) => task.actions))).toEqual([
+    [1, 2, 2],
+    [1, 2, 2],
+  ]);
+  expect(
+    speedScores(["Cap", "Loom"], cap).map((result) => result?.score.toFixed(2)),
+  ).toEqual(["100.00", "20.94"]);
+  assert.isDefined(recording);
+  assert.isDefined(local);
   const apps = ["Loom", "Agent-Native Clips"];
   const hosted = speedScores(apps, recording);
   expect(hosted[0]?.score).toBeCloseTo(97.54745, 4);
@@ -242,7 +253,12 @@ it("grades local video editing on the Mac and keeps Linux downloads separate", (
   expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
     100,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(25.48958, 4);
+  // oracle-change: The Loom page and the Clips review grade Clips from the test with Loom.
+  expect(reviewReport(review).score.performance).toBeCloseTo(75.96607, 4);
+  expect(
+    comparison.rows.find((row) => row.app === "Agent-Native Clips")
+      ?.performance,
+  ).toBeCloseTo(75.96607, 4);
   const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
   expect(linux?.platform).toBe("linux");
   expect(linux?.graded).toBeFalsy();
@@ -271,7 +287,17 @@ it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s sepa
 it("shows each separate spreadsheet pair with its own scores", () => {
   for (const [trial, expected] of [
     [
-      excel.additionalTrials?.find((t) => t.platform === "mac"),
+      excel.additionalTrials?.find((t) =>
+        t.runs.some((run) => run.app === "Microsoft Excel"),
+      ),
+      [87.9895, 35.8784],
+    ],
+    [
+      excel.additionalTrials?.find(
+        (t) =>
+          t.platform === "mac" &&
+          t.runs.some((run) => run.app === "GenOffice Sheets"),
+      ),
       [21.477, 84.328],
     ],
     [univerCalcLinuxTrial, [17.665, 100]],
@@ -286,7 +312,7 @@ it("shows each separate spreadsheet pair with its own scores", () => {
     expected.forEach((score, index) => {
       expect(scores[index]?.score).toBeCloseTo(score, 3);
       expect(rows[index]?.textContent).toContain(
-        score === 100 ? "100" : score.toFixed(1),
+        String(Number(score.toFixed(1))),
       );
     });
     view.unmount();
@@ -319,24 +345,31 @@ it("keeps composer scores separate from opening saved chats", () => {
   );
 });
 
-// oracle-change: All launch and resume rounds were repeated after the backup stopped.
+// oracle-change: Manus and OpenClaw now use the desktop trial. Hermes keeps its separate terminal trial.
 it("grades local commands separately from Manus and AI answers", () => {
   const data = storeFieldwork("en-US", "manus");
   assert(data?.trial);
-  const scores = speedScores(["Manus", "OpenClaw", "Hermes Agent"], data.trial);
-  expect(scores[0]?.score ?? null).toBeNull();
-  expect(scores[1]?.score).toBeCloseTo(67.483982, 3);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map((t) => t.actions)).toEqual([1, 1, 7]);
+  const names = ["Manus", "OpenClaw", "Hermes Agent"];
+  const scores = speedScores(names, data.trial, data.additionalTrials);
+  expect(scores[0]?.score).toBeCloseTo(88.7086, 4);
+  expect(scores[1]?.score).toBeCloseTo(85.5597, 4);
   expect(scores[2]?.score).toBeCloseTo(82.501517, 3);
   const guide = alternatives.find(({ slug }) => slug === "manus");
   const review = reviewFor("openclaw");
   assert(guide && review);
   const comparison = guideScores(guide);
-  expect(comparison.originalScores.performance).toBeNull();
+  expect(comparison.originalScores.performance).toBeCloseTo(88.7086, 4);
+  const terminal = speedScores(names, data.additionalTrials?.[0]);
+  expect(terminal[0]).toBeNull();
+  expect(terminal[1]?.score).toBeCloseTo(67.483982, 3);
+  expect(terminal[2]?.score).toBeCloseTo(82.501517, 3);
   expect(
     comparison.rows.find((row) => row.app === "OpenClaw")?.performance,
-  ).toBeCloseTo(67.483982, 3);
+  ).toBeCloseTo(85.5597, 4);
   expect(
     comparison.rows.find((row) => row.app === "Hermes Agent")?.performance,
   ).toBeCloseTo(82.501517, 3);
-  expect(reviewReport(review).score.performance).toBeCloseTo(67.483982, 3);
+  expect(reviewReport(review).score.performance).toBeCloseTo(85.5597, 4);
 });

@@ -137,8 +137,8 @@
       "t": "انخفض تقييم ميزات WordCraft من B إلى C لأن تصدير PDF ومقارنة مسودتين أصبحا يُحتسبان كميزتين متاحتين جزئيًا. نجح تصدير PDF لمستند قصير في تطبيق Mac، لكن إصدار الويب لم يوفّر لنا ملفًا. وتتطلب مقارنة مسودتين تطبيق WordCraft لسطح المكتب."
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "يُعد Word مرجعًا لتنسيقه الخاص، لذلك لم نختبره بشكل منفصل. ويُحتسب بتقييم كامل في الإجمالي."
+      "h": "240adf17ba04",
+      "t": "Word هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي."
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",
@@ -245,12 +245,12 @@
       "t": "تقرير مراجع عن تعليقات تغطي النص"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "هل يمكنني الوثوق بأرقام الصفحات؟"
+      "h": "f525fe36b336",
+      "t": "هل تبقى عناوين الجدول معًا عند فاصل الصفحات؟"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**ابحث عن جدول بعنوانه إذا أشار إليك زميل إلى صفحة.** حتى عندما يتطابق عدد الصفحات، قد ينتقل الجدول إلى الصفحة التالية."
+      "h": "d2727fd42fc3",
+      "t": "**تحقق من عناوين الجداول عند فواصل الصفحات.** في بحث من 13 صفحة، أبقى Word عناوين الأعمدة معًا. أما WordCraft فترك «Percentage» في أسفل إحدى الصفحات و«(%)» في أعلى الصفحة التالية."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,30 +265,26 @@
       "t": "يمكنك دمج الخلايا وفرز الصفوف وتكرار العناوين. أبلغ المستخدمون عن **تحوّل عروض الأعمدة وصعوبة في تغيير أنماط الجداول**.\n\nقد تجلس صورة واسعة فوق عمودي نص. يذكر WordCraft التفاف النص حول الصور، لكنه يستطيع عرض مخطط Word فقط، لا تحريره."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "جدول بمواعيد السفر في WordCraft، وأدوات الجدول مفتوحة فوقه."
+      "h": "2fe90dec664f",
+      "t": "توسيع عمود الوجهة في مسار سكة حديد في WordCraft"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "أرشيف كارول م. هايسميث، مكتبة الكونغرس"
+      "h": "1dc1f8524447",
+      "t": "تشمل التقارير المفتوحة حول مشكلات الجدول ما يلي "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": ". مشكلات الجداول هذه واردة في تقارير المستخدمين: "
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "أنماط الجداول"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "6201111b83a0",
       "t": " و"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "0e4b5f08a787",
-      "t": "عرض الأعمدة"
+      "t": "عروض الأعمدة"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
@@ -763,6 +759,14 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "مراجعات متجر تطبيقات Linux، 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "محرر WordCraft على الويب في تبويب المراجعة يقبل تعديلات متعقبة في عقد إيجار استوديو خيالي بحيث تقرأ الرسوم $850 شهريًا بينما تبقى علامات مراجع آخر وتعليقه، ثم يتراجع إلى التعديلات المتعقبة الأصلية"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "WordCraft على الويب 0.21.0 مع تقرير Winter Light Archive خيالي حيث يبني References ثم Table of Contents قائمة محتويات Automatic Table 1 من العناوين في أعلى المستند، ثم يزيل التراجع القائمة ويعيد العرض البدئي"
     }
   }
 }

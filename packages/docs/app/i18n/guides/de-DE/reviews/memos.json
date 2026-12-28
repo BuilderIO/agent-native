@@ -85,8 +85,8 @@
       "t": "**Kein Zugang für Apple Notes-Archive.** Die Importseite von Memos erwartet das eigene ZIP-Backup und lehnte unsere Apple Notes-Markdown-Dateien ab."
     },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes öffnete eine Notiz mit etwa 176,000 Wörtern in 0.14 Sekunden.** Memos brauchte 0.79 Sekunden und AFFiNE 18.3. Das Einfügen war in Memos am schnellsten und in AFFiNE am langsamsten, um Minuten. Ein Wort zu finden war in Apple Notes und Memos schnell und in AFFiNE langsamer. Kürzere Notizen können sich deutlich näher anfühlen."
+      "h": "0173b7be2816",
+      "t": "**Apple Notes hat eine Notiz mit rund 176.000 Wörtern in 0,14 Sekunden geöffnet.** Memos brauchte 0,79 Sekunden und AFFiNE 18,3. Einfügen und Speichern ging bei Memos am schnellsten und bei AFFiNE am langsamsten, um Minuten. Ein einzelnes Wort zu finden war bei Apple Notes und Memos schnell und bei AFFiNE langsamer. Bei kürzeren Notizen kann der Unterschied deutlich geringer ausfallen."
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -365,12 +365,12 @@
       "t": "Noch nicht testbar"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "Funktioniert Memos gut auf Windows, Linux und Smartphones?"
+      "h": "9c9c592614d2",
+      "t": "Kann ich dieselben Notizen auf meinem Telefon und Computer öffnen?"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**Ja, Memos läuft in jedem Browser auf Windows, Linux, Mac oder einem Smartphone, solange das Gerät deinen Server erreichen kann.** Apple Notes hat keine App für Windows oder Linux und ist dort auf iCloud.com im Browser angewiesen."
+      "h": "c6f4f593ba35",
+      "t": "**Die Agent-Native-Edition behält Ihre Notizen auf einem Mac.** Wenn Sie Ihren eigenen Memos-Server betreiben, können Sie Ihre Notizen in einem Browser auf jedem Telefon oder Computer öffnen, der ihn erreichen kann."
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": " für den Offline-Zugriff auf dem Smartphone oder greifen über ein privates VPN wie Tailscale oder WireGuard auf ihren Server zu."
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**Der Haken:** Memos speichert Änderungen nicht automatisch. Wenn du das Speichern vergisst, können Änderungen verloren gehen. Außerdem kann das Scrollen durch jahrelange Notizen in einem einzigen Feed langsam wirken. Die Agent-Native-Version speichert alle Notizen in einer lokalen SQLite-Datei auf einem einzelnen Mac, ohne Netzwerkserver."
+      "h": "74fcc1b36800",
+      "t": "Memos speichert Bearbeitungen nicht automatisch, sodass Sie Änderungen verlieren können, wenn Sie das Speichern vergessen. Das Durchscrollen von Jahren an Notizen in einem Feed kann sich ebenfalls langsam anfühlen."
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",
@@ -535,6 +535,26 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Ein Memos-Nutzer sagte, dass die Personen, mit denen er eine Checkliste geteilt hatte, die Punkte nicht abhaken konnten. Ein Link ist besser, wenn Ihre Familie die Liste nur lesen muss. Sie können festlegen, dass er nach einem Tag, einer Woche oder einem Monat abläuft."
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos zeigt eine fiktive Checkliste „Weekend camping pack list“. Es öffnet Share und Manage share links und wählt dann in der Auswahl zum Link-Ablauf 7 days, ohne einen Link zu erstellen."
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "Der vollständige Zeitlinien-Feed von Memos mit einer Tags-Seitenleiste, bei dem ein Klick auf #garden den Feed auf die einzelne Notiz Balcony garden checklist filtert und ein erneuter Klick auf #garden dann alle Notizen wiederherstellt"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "Der Memos-Feed zeigt drei fiktive Notizen, bei dem die Eingabe von notebook in der Suche auf die zwei übereinstimmenden Notizen mit hervorgehobenem notebook filtert und das Entfernen des Filters dann alle drei Notizen wiederherstellt"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "Memos 26.11.3 auf Loopback mit einer fiktiven Weekend-Camping-Packliste-Notiz, bei dem das Öffnen der Notizdetails über ihren Zeitstempel die Aktionen Edit, Write a comment und Share auf diesem eigenen Server zeigt und Home dann zur Zeitleiste zurückkehrt"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "Memos 26.11.3 auf Loopback mit einer fiktiven Weekend-Camping-Packliste-Notiz, bei dem das Öffnen ihrer Details über den Zeitstempel und das Ausklappen von Share die Optionen Copy Link, Share as image und Manage share links ohne erstellten Link zeigt und Home dann zur Zeitleiste zurückkehrt"
     }
   }
 }

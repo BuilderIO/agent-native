@@ -140,6 +140,7 @@ export function FeatureCard({
   dimensions,
   eager = false,
   hero = false,
+  compact = false,
   note,
   grade,
   action,
@@ -156,6 +157,7 @@ export function FeatureCard({
   dimensions?: { width: number; height: number };
   eager?: boolean;
   hero?: boolean;
+  compact?: boolean;
   /** A line about the picture, such as its credit. */
   note?: { text: string; href?: string } | undefined;
   /** Across from the name. */
@@ -188,7 +190,7 @@ export function FeatureCard({
         tile
         hero={eager}
         zoom={false}
-        sizes={hero ? heroSizes : cardSizes}
+        sizes={compact ? "160px" : hero ? heroSizes : cardSizes}
       />
     </div>
   );
@@ -196,7 +198,7 @@ export function FeatureCard({
     <StoreScreenshot
       hero={eager}
       fetchPriority={hero && eager ? "high" : undefined}
-      sizes={hero ? heroSizes : cardSizes}
+      sizes={compact ? "160px" : hero ? heroSizes : cardSizes}
       src={image}
       width={dimensions?.width}
       height={dimensions?.height}
@@ -222,6 +224,8 @@ export function FeatureCard({
           {note.href ? (
             <a
               href={note.href}
+              target="_blank"
+              rel="noreferrer"
               className="relative z-20 text-inherit underline underline-offset-4"
             >
               {note.text}
@@ -236,7 +240,26 @@ export function FeatureCard({
   // Every picture spans the card from its top edge. Tall ones lose their bottom
   // edge, and wide ones leave a little space below, so pictures, names and
   // text line up across a row. The hero's text is beside its picture, on one surface.
-  const content = (
+  const content = compact ? (
+    <div className="store-review-row flex items-center gap-4 py-5">
+      <div className="flex min-w-0 flex-1 items-center gap-4">
+        {icon}
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          {headingBlock}
+        </div>
+      </div>
+      {image && (
+        <div
+          className="relative hidden w-40 shrink-0 overflow-hidden rounded-lg sm:block"
+          style={{ aspectRatio: frameRatio }}
+        >
+          {clip}
+          {still}
+        </div>
+      )}
+      <CardAction>{action}</CardAction>
+    </div>
+  ) : (
     <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
       {image && (
         <div

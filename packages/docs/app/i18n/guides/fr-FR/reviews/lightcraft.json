@@ -121,8 +121,8 @@
       "t": "**Lightroom Classic est le plus rapide pour exporter une séance terminée, darktable juste derrière.** RawTherapee prend nettement plus longtemps, et LightCraft peut prendre plusieurs minutes même avec un correctif de plantage que la version propre de ses éditeurs n'a pas.\n\nPour ouvrir un nouveau dossier, darktable et RawTherapee semblent presque instantanés, et darktable éclaircit un lot le plus vite."
     },
     "rev:lightcraft:method[0][0]": {
-      "h": "7efc2aa46403",
-      "t": "Nous avons utilisé les applications web et Mac, versions 0.22.0 et 0.23.0. La note Fonctionnalités porte sur l’application de bureau, car nous n’avons vérifié que certaines fonctionnalités sur le web. La prise en charge des catalogues et des préréglages sur ordinateur est indiquée dans la documentation. La limite concernant le profil des préréglages s’applique à la version 0.23.0."
+      "h": "dab94760f424",
+      "t": "Nous avons utilisé les applications web et Mac, versions 0.22.0 et 0.23.0. La note Fonctionnalités concerne l’application de bureau, car nous n’avons vérifié que certaines fonctionnalités dans la version web. La prise en charge du catalogue sur le bureau repose sur la documentation. Sur un Mac, LightCraft 0.23.0 a appliqué un préréglage XMP synthétique à un PNG. L’exposition est passée à +0.50 et le contraste à +25. La réinitialisation a restauré les paramètres d’origine. Nous n’avons pas essayé les fichiers .lrtemplate. La limitation liée au profil du préréglage s’applique à la version 0.23.0."
     },
     "rev:lightcraft:method[1][0]": {
       "h": "0e307fce8693",
@@ -193,28 +193,28 @@
       "t": "Les petits lots RAW (jusqu’à 30 mégapixels) s’exportaient sans problème. **Les lots contenant une photo de 42 mégapixels ou plus plantaient à répétition et ne produisaient aucun fichier.**"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
-      "h": "a66e6bcca978",
-      "t": "Prise en charge sur ordinateur documentée, non testée"
+      "h": "27df9d5775f1",
+      "t": "Préréglage XMP appliqué sur Mac"
     },
     "rev:lightcraft:compat.table.row[2].c[1]": {
-      "h": "bb4f930c9cd7",
-      "t": "L’importation de préréglages est documentée pour l’application de bureau (nous ne l’avons pas testée là-bas), tandis que le sélecteur de préréglages ne s’ouvrait pas dans la version proposée ici. LightCraft ne peut pas lire les fichiers de profil de couleur séparés d’Adobe, si bien que les préréglages qui en dépendent peuvent sembler différents ou n’avoir aucun effet visible."
+      "h": "1bb58279868e",
+      "t": "L’application Mac a éclairci la photo et augmenté le contraste pour correspondre au préréglage. Le sélecteur de préréglages de l’application web ne s’est pas ouvert. LightCraft ne peut pas lire les fichiers de profils de couleur distincts d’Adobe, si bien que les préréglages qui en dépendent peuvent sembler différents ou n’avoir aucun effet visible."
     },
     "rev:lightcraft:story:compare-shots.heading": {
-      "h": "aa134ac7778a",
-      "t": "LightCraft est-il efficace pour choisir les meilleures photos ?"
+      "h": "70a720a71b30",
+      "t": "Puis-je comparer la netteté entre des photos similaires ?"
     },
     "rev:lightcraft:story:compare-shots.b[0].t[0]": {
-      "h": "97b9b01a5c9d",
-      "t": "**Oui, surtout pour comparer la mise au point.** Dans LightCraft pour Mac, deux photos zooment ensemble, comme dans Lightroom, ce qui facilite le repérage d’une image floue."
+      "h": "ce2607e0c16a",
+      "t": "**Deux photos zoomment ensemble dans LightCraft pour Mac**, comme dans Lightroom. Vous pouvez comparer le même détail côte à côte pour voir quelle prise est la plus nette."
     },
     "rev:lightcraft:story:compare-shots.b[1].t[0]": {
       "h": "11a978071d77",
       "t": "LightCraft regroupe les prises de vue similaires et repère le flou, mais il ne peut pas détecter les yeux fermés dans les portraits de groupe."
     },
     "rev:lightcraft:story:compare-shots.b[2].t[0]": {
-      "h": "74321863edf4",
-      "t": "Utilisez des étoiles si vous voulez qu'une note voyage avec un JPEG. Un drapeau Pick peut être supprimé à l'export (le nôtre l'a été, tandis que les étoiles sont restées)."
+      "h": "d60a14f3101f",
+      "t": "**Les étoiles voyagent mieux que les drapeaux.** Avec les Métadonnées réglées sur Tout, le JPEG exporté a conservé les cinq étoiles mais a perdu le drapeau Pick."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[0]": {
       "h": "4e5b46eb5a68",
@@ -241,8 +241,8 @@
       "t": "Peut-on retoucher une seule partie d’une photo dans LightCraft ?"
     },
     "rev:lightcraft:story:darken-the-sky.body": {
-      "h": "89c1f64ecd12",
-      "t": "**Vous pouvez assombrir le ciel sans assombrir le sol.** La superposition rouge montre où le dégradé s'estompe, et le clip ci-dessous montre un dégradé linéaire qui assombrit un ciel côtier.\n\nSky et Subject suivent des règles simples sans modèle d'IA, un masque de ciel peut donc déborder sur les collines ou les bâtiments voisins (le nôtre a pris une partie des montagnes).\n\nLightroom peut sélectionner les cheveux ou la peau d'une personne. Dans LightCraft, vous peindriez ces zones à la main, ce qui prend du temps sur une séance entière."
+      "h": "3a29d6beb192",
+      "t": "**Vous pouvez assombrir le ciel sans assombrir le sol.** La superposition rouge montre où le dégradé s’estompe, et le clip montre un dégradé linéaire qui assombrit un ciel côtier.\n\nCiel et Sujet suivent des règles simples sans modèle d’IA, donc un masque de ciel peut déborder sur les collines ou les bâtiments voisins (le nôtre a pris une partie des montagnes).\n\nLightroom peut sélectionner les cheveux ou la peau d’une personne. Dans LightCraft, vous brosseriez ces zones à la main, ce qui prend du temps sur toute une séance."
     },
     "rev:lightcraft:story:darken-the-sky.img[0].alt": {
       "h": "76a8fb44a96a",
@@ -361,8 +361,8 @@
       "t": "Quand ai-je besoin de LightCraft pour Mac ?"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "d34545dd4ed6",
-      "t": "**Utilisez l’application Mac pour récupérer un catalogue Lightroom.** L’application web n’a pas pu importer de catalogue ni sélectionner un fichier de préréglage, et les exportations RAW volumineuses ont fait planter l’application à plusieurs reprises.\n\nNos photos de la lande montrent l’application Mac."
+      "h": "ecbb3e7bbfdd",
+      "t": "**Utilisez l'app Mac pour importer un catalogue Lightroom.** L'app web ne pouvait pas importer un catalogue ni sélectionner un fichier de préréglage, et les gros exports RAW ont planté à plusieurs reprises.\n\nLa comparaison côte à côte du lever de soleil montre l'app Mac. Le message de sauvegarde de la bibliothèque provient de l'app web."
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -597,8 +597,8 @@
       "t": "Adobe Lightroom et LightCraft proposent tous deux le recadrage et des curseurs pour redresser les murs inclinés. Le redressement automatique de LightCraft peut se tromper sur de vrais bâtiments ; vous devrez peut-être utiliser les curseurs."
     },
     "rev:lightcraft:note:bring-lightroom-presets": {
-      "h": "48ba1790c4df",
-      "t": "L’application de bureau de LightCraft les importe, mais elle ne peut pas lire les fichiers de profil de couleur propres à Adobe, si bien que les préréglages qui en dépendent peuvent sembler différents ou n’avoir aucun effet visible."
+      "h": "3ab4c94a4e9a",
+      "t": "Sur un Mac, LightCraft a appliqué l’exposition et le contraste d’un préréglage XMP. Les préréglages qui nécessitent un profil de couleur Adobe distinct peuvent sembler différents ou n’avoir aucun effet visible."
     },
     "rev:lightcraft:note:export-photo": {
       "h": "7d77e010c5a8",
@@ -717,32 +717,12 @@
       "t": "LightCraft avec son paysage d’exemple intégré LC01347 ouvert. Faire glisser le curseur Exposure de 0.00 à +2.34 éclaircit l’image et décale l’histogramme vers la droite, puis un double-clic sur le curseur remet Exposure à 0.00."
     },
     "rev:lightcraft:story:develop-and-export.heading": {
-      "h": "63901cccd502",
-      "t": "Comment se présentent les retouches RAW et les exportations dans LightCraft ?"
+      "h": "3f8e15c259bf",
+      "t": "Mes photos RAW auront-elles le même rendu que dans Lightroom ?"
     },
     "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
-      "h": "742ddf27e575",
-      "t": "**Aligner les curseurs de Lightroom sur la même photo RAW peut tout de même donner un rendu différent.** Avec des réglages Exposure, Highlights, Shadows et Vibrance identiques sur une prise RAW Canon de la lande, LightCraft pour Mac a produit un lever de soleil plus froid et plus plat que Lightroom."
-    },
-    "rev:lightcraft:story:develop-and-export.b[1].t[0]": {
-      "h": "f7b0968eb698",
-      "t": "**Les grandes exportations RAW ont fait planter l'édition web.** Des photos uniques jusqu'à 42 mégapixels et des lots jusqu'à 30 mégapixels sont sortis en pleine résolution, mais les quatre fichiers de 45 à 60 mégapixels et six des huit lots contenant une photo de 42 mégapixels ont fait planter le programme."
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].alt": {
-      "h": "65235d029c93",
-      "t": "Une lande violette brumeuse au lever du soleil dans LightCraft pour Mac avec Exposure à 0,5, Highlights à -60, Shadows à 40 et Vibrance à 20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[0].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "RAW Canon, mêmes curseurs"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].alt": {
-      "h": "23b3f0cebed3",
-      "t": "La même lande violette brumeuse dans Adobe Lightroom avec Exposure à +0,50, Highlights à -60, Shadows à +40 et Vibrance à +20"
-    },
-    "rev:lightcraft:story:develop-and-export.b[2].img[1].detail": {
-      "h": "b30a39a0b4c1",
-      "t": "RAW Canon, mêmes curseurs"
+      "h": "13f81d2dbf93",
+      "t": "**LightCraft pour Mac a donné au lever de soleil des couleurs plus froides et moins de contraste que Lightroom.** Les deux applications sont parties de la même photo RAW Canon et des mêmes réglages pour l’Exposition, les Hautes lumières, les Ombres et la Vibrance."
     },
     "rev:lightcraft:story:compare-shots.b[3].t[2]": {
       "h": "3ea029f10eff",
@@ -831,6 +811,62 @@
     "rev:lightcraft:story:darken-the-sky.clip.alt": {
       "h": "bc8fb765869e",
       "t": "Un phare blanc, une maison en bois et un arbre battu par le vent au bord de la mer dans LightCraft. Un dégradé descend sur la photo et l'assombrit du ciel à la clôture, puis remonte."
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a0224a293e79",
+      "t": "Dans l'éditeur web, surveillez l'histogramme au-dessus des curseurs. Quand l'exposition augmente, les pics se déplacent vers la droite et le ciel pâle perd en détail. Un double-clic sur le curseur le réinitialise."
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "Une lande violette brumeuse au lever du soleil dans LightCraft pour Mac avec Exposure à 0,5, Highlights à -60, Shadows à 40 et Vibrance à 20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "RAW Canon, mêmes curseurs"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "La même lande violette brumeuse dans Adobe Lightroom avec Exposure à +0,50, Highlights à -60, Shadows à +40 et Vibrance à +20"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "RAW Canon, mêmes curseurs"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**Dans l’édition web, les gros fichiers RAW peuvent faire planter l’application pendant l’exportation.** Les cinq photos individuelles jusqu’à 42 mégapixels se sont toutes exportées en pleine résolution. Les quatre photos de 45 à 60 mégapixels ont fait planter l’application, mais les modifications étaient toujours là lorsque nous l’avons rouverte."
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "Les lots de photos jusqu’à 30 mégapixels ont fonctionné. Avec une photo de 42 mégapixels dans le lot, six exports sur huit ont fait planter l’application."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
+      "h": "cedbb1899378",
+      "t": "Exposition sur un paysage d'exemple"
+    },
+    "rev:lightcraft:story:compare-shots.clip.alt": {
+      "h": "6dece53a1348",
+      "t": "LightCraft affiche le Cervin côte à côte en noir et blanc et en couleur. Blink Compare alterne les deux vues en plein écran au même endroit, puis revient à l'affichage côte à côte."
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft avec son paysage exemple intégré LC01347 ouvert. Glisser le curseur Exposure de 0.00 à +2.34 illumine l'image et décale l'histogramme à droite, puis double-cliquer le curseur remet Exposure à 0.00."
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**La modification est restée même lorsque le JPEG n'est pas apparu.** Lors d'un test distinct avec un seul fichier RAW Canon dans LightCraft web 0.23.0, la fenêtre d'export est restée ouverte sans message d'erreur. Quand nous avons fermé et rouvert Chrome, l'exposition était toujours à +1."
+    },
+    "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
+      "h": "bd09e723f729",
+      "t": "Fichier → Sauvegarder la bibliothèque a enregistré un ZIP avec la photo originale et son réglage d'exposition. Conservez une copie en dehors du navigateur au cas où vous videriez son stockage."
+    },
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft confirme avoir sauvegardé une photo originale (27,7 Mo) et nous demande de conserver le fichier en lieu sûr"
+    },
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "Sauvegarde de la bibliothèque"
     }
   }
 }

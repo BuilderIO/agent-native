@@ -822,6 +822,141 @@ const koKR = {
       "musescore-check-page-turns": "페이지 넘김 확인",
       "audacity-detect-plosives": "파열음 찾기",
       "audacity-tame-sibilance": "치찰음 줄이기",
+      "figcraft-classic-tools": "클래식 UI",
+      "figcraft-original-tabs": "기존 탭",
+      "figcraft-agent-mentions": "에이전트 멘션",
+      "figcraft-compare-gaps": "간격 비교",
+      "figcraft-export-presets": "내보내기 세트",
+      "figcraft-merge-shades": "색조 병합",
+      "figcraft-simulate-colorblindness": "색각이상 시뮬레이션",
+      "figcraft-stress-test-text": "텍스트 스트레스 테스트",
+      "figcraft-swatch-pinning": "색상 견본 고정",
+      "openpencil-simulate-colorblindness": "색각이상 시뮬레이션",
+      "openpencil-agent-mentions": "에이전트 멘션",
+      "openpencil-merge-shades": "색조 병합",
+      "openpencil-remap-fonts": "글꼴 재매핑",
+      "openpencil-spacing-guides": "간격 비교",
+      "openpencil-stress-test-text": "텍스트 스트레스 테스트",
+      "openpencil-copy-all-text": "모든 텍스트 복사",
+      "openpencil-export-sets": "내보내기 세트",
+      "design-check-tap-zones": "터치 영역 확인",
+      "design-stress-text": "텍스트 스트레스 테스트",
+      "photocraft-history-wipe": "슬라이더로 편집 전후 비교",
+      "photocraft-darkroom": "암실 레이아웃",
+      "photocraft-agent-mentions": "에이전트 멘션",
+      "photocraft-layer-names": "레이어 이름 찾기 및 바꾸기",
+      "photocraft-separate-texture": "텍스처 분리",
+      "compositor-compare-edits": "편집 내용 비교",
+      "immich-library-shortcuts": "라이브러리 단축키",
+      "immich-selection-focus": "선택 항목 포커스",
+      "immich-thumbnail-privacy": "썸네일 흐리게 처리",
+      "immich-compare-details": "세부 정보 비교",
+      "immich-rank-sharpness": "선명도 순위",
+      "excalidraw-tidy-diagram": "다이어그램 정리",
+      "excalidraw-code-window": "코드 창",
+      "excalidraw-slides": "프레임 발표",
+      "excalidraw-dark": "개선된 다크 모드",
+      "excalidraw-agent-mentions": "에이전트 멘션",
+      "excalidraw-export-grid": "그리드 내보내기",
+      "excalidraw-highlight-words": "단어 강조",
+      "excalidraw-insert-equation": "수식 삽입",
+      "excalidraw-paste-table": "표 붙여넣기",
+      "excalidraw-select-branch": "브랜치 선택",
+      "comfyui-compare-workflows": "워크플로 비교",
+      "comfyui-trace-inputs": "입력 추적",
+      "squoosh-batch-compression": "여러 이미지 일괄 압축",
+      "squoosh-choose-background": "배경 선택",
+      "squoosh-crop-freely": "자유롭게 자르기",
+      "squoosh-limit-size": "크기 제한",
+      "squoosh-presets": "압축 프리셋",
+      "simple-sidebar": "심플 사이드바",
+      "browser-element-picker": "브라우저 요소 선택기",
+      inbox: "받은편지함",
+      "last-project": "최근 프로젝트에서 새 채팅",
+      "code-server-ask-selection": "선택한 코드에 대해 질문하기",
+      "code-server-modern-workbench": "모던 워크벤치",
+      "code-server-vertical-tabs": "세로 탭",
+      "code-server-route-comments": "댓글 라우팅",
+      "zed-agent-tasks": "Zed에서 질문하기",
+      "zed-compare-syntax": "구문 비교",
+      "zed-open-workspace": "워크스페이스 열기",
+      "zed-cursor-mode": "Cursor 모드",
+      "ghostty-assistant-handoff": "어시스턴트 스크롤백 및 화면 전달",
+      "ghostty-fix-this-error": "오류 수정",
+      "ghostty-natural-language-terminal": "명령어 추천",
+      "ghostty-toggle-tabs": "탭 전환",
+      "opencode-diff-bookmarks": "Diff 북마크",
+      "opencode-review": "진행 상황 검토",
+      "openclaw-prompt-preflight": "전송 전 확인",
+      "openclaw-session-brief-export": "인계 요약 복사",
+      "opendaw-select-alternates": "간격별 노트 선택",
+      "opendaw-strip-silence": "무음 구간 제거",
+      "helio-arpeggio-patterns": "아르페지오 패턴",
+      "helio-custom-scale": "사용자 지정 음계",
+      "hyperframes-copy-chapters": "챕터 복사",
+      "hyperframes-linked-narration": "내레이션 교체",
+      "appflowy-agent-mentions": "에이전트 멘션",
+      "appflowy-assistant": "선택한 텍스트에 대해 어시스턴트에게 질문하기",
+      "appflowy-export-markdown": "Markdown 내보내기",
+      "memos-carry-unfinished": "미완료 항목 이월",
+      "memos-split-headings": "제목별 분할",
+      "gridcraft-compare-sheets": "시트 비교",
+      "gridcraft-unpivot-columns": "열 피벗 해제",
+      "univer-match-names": "이름 매칭",
+      "univer-agent-mentions": "에이전트 멘션",
+      "univer-compare-sheets": "시트 비교",
+      "univer-formula-auditor": "수식 검사",
+      "univer-split-rows": "행 분할",
+      "univer-unpivot-columns": "열 피벗 해제",
+      "univer-highlight-duplicates": "중복 항목 강조",
+      "univer-quick-pivot": "빠른 피벗",
+      "univer-keep-latest": "최신 항목 유지",
+      "openslide-agent-mentions": "에이전트 멘션",
+      "openslide-loop-slides": "슬라이드 반복 재생",
+      "openslide-print-handouts": "유인물 인쇄",
+      "openslide-skip-slides": "슬라이드 건너뛰기",
+      "openslide-speaker-notes": "슬라이드 타이밍 연습",
+      "pdfcraft-agent-mentions": "에이전트 멘션",
+      "pdfcraft-compare-ocr": "스캔한 텍스트 비교",
+      "pdfcraft-find-blanks": "빈 페이지 찾기",
+      "pdfcraft-find-duplicates": "중복 페이지 찾기",
+      "dbeaver-assistant": "어시스턴트에게 SQL 질문하기",
+      "dbeaver-copy-mermaid": "Mermaid 복사",
+      "dbeaver-query-studio": "쿼리 스튜디오",
+      "posthog-pin-baseline": "기준선 고정",
+      "zen-agent-split-view": "에이전트 분할 보기",
+      "zen-ask-my-tabs": "열린 탭 전체에서 질문하기",
+      "zen-link-scrolling": "스크롤 연동",
+      "zen-smart-history": "과거 방문 기록 찾기",
+      "zen-snooze-tabs": "탭 다시 알림",
+      "zen-tab-cleanup": "비활성 탭 보관",
+      "zen-website-redesign": "사이트 읽기 스타일",
+      "brave-ask-my-tabs": "선택한 탭 비교",
+      "rustyfiles-compare-folders": "폴더 비교",
+      "syncthing-sync-help": "동기화 보고서 복사",
+      "syncthing-test-ignores": "무시 규칙 테스트",
+      "mail-priority-inbox": "중요 편지함",
+      "mail-split-pane": "분할 읽기 창",
+      "mail-compose-dock": "도킹된 메일 작성 창",
+      "mail-unanswered-questions": "답변되지 않은 질문",
+      "clips-copy-chapters": "챕터 복사",
+      "clips-loop-selection": "선택 구간 반복",
+      "calendar-conflict-preview": "일정 충돌 미리보기",
+      "calendar-focus-blocks": "집중 시간 블록",
+      "calendar-meeting-briefs": "회의 전 브리핑",
+      "super-productivity-freshstart": "기한 지난 작업 일정 재조정",
+      "super-productivity-focus3": "오늘의 핵심 작업 3개",
+      "super-productivity-quick-capture": "빠른 캡처",
+      "lapce-review-changes": "변경 사항 검토",
+      "codeedit-review-changes": "변경 사항 검토",
+      "mailspring-split-inbox": "분할 받은편지함",
+      "chrome-devtools-quick-ports": "빠른 개발 서버 프리셋",
+      "chrome-devtools-responsive-bar": "반응형 뷰포트 바",
+      "mailspring-check-recipients": "받는 사람 확인",
+      "mailspring-palette": "메일 명령",
+      "mailspring-smart-followups": "후속 알림",
+      "storybook-story-jump": "빠른 스토리 이동",
+      "storybook-viewport-bar": "반응형 뷰포트 바",
     },
     modSummaries: {
       "excalidraw-run-diagram":
@@ -1228,6 +1363,14 @@ const koKR = {
         "익숙한 VS Code 및 Cursor 단축키로 Cursor의 라이트 및 다크 테마를 사용하세요.",
       "code-server-route-comments":
         "// @Claude나 // @ChatGPT 검토 메모를 해당 부분만 고치는 수정안으로 바꾸고, 적용하기 전에 확인하세요.",
+      "immich-library-shortcuts":
+        "Alt + Shift + 1, 2 또는 3을 눌러 사진, 앨범 또는 즐겨찾기를 엽니다.",
+      "zen-smart-history":
+        "키보드로 날짜 범위를 지정하여 특정 사이트의 방문 기록을 검색합니다.",
+      "excalidraw-dark":
+        "사진의 색상을 유지하면서 다크 모드의 순수 검은색 캔버스에서 작업하세요.",
+      "chrome-devtools-quick-ports":
+        "한 번의 클릭으로 Vite, Next.js, Astro 또는 Storybook의 localhost 주소를 입력합니다. 포트를 스캔하지 않습니다.",
     },
     modImages: {
       figcraft: {
@@ -1244,6 +1387,8 @@ const koKR = {
       },
     },
     freeAlternative: "{{product}}의 무료 오픈 소스 대안",
+    installCount_one: "{{formatted}}회 설치",
+    installCount_other: "{{formatted}}회 설치",
     terminalInstall: "터미널에서 설치",
     getPaused:
       "RAW 사진에서 발생하는 충돌을 수정하는 동안 받기를 일시 중지했습니다.",
@@ -1280,8 +1425,78 @@ const koKR = {
         "OCR Verify에서 포함된 텍스트를 새 스캔 결과와 비교하세요. 청구서 번호는 유지하고 올바른 합계를 선택한 후 변경 사항을 적용하세요.",
       hyperframes:
         "Narration에서 자막을 선택하고 문구를 수정한 다음 녹음본을 선택하세요. 두 녹음본을 모두 들어 보고 새 녹음이 다음 큐 전에 끝나는지 확인하세요. 변경 사항을 적용하면 텍스트와 오디오가 함께 업데이트됩니다.",
-      toolbarDiscussion: "Figma 사용자가 상단 도구 모음을 요청한 이유",
       host: "{{app}}용 모드",
+    },
+    community: {
+      all: "전체",
+      official: "공식",
+      community: "커뮤니티",
+      originLabel: "출처",
+      shelf: "커뮤니티 모드",
+      appsShelf: "커뮤니티 앱",
+      byCreator: "{{creator}} 님",
+      revision: "리비전 {{revision}}",
+      basicPassedDetail: "기본 검사 통과",
+      basicFailed: "기본 검사 실패",
+      basicPending: "기본 검사 보류 중",
+      basicNotRun: "기본 검사가 실행되지 않음",
+      aiPassed: "AI가 코드에서 뚜렷한 보안 문제를 발견하지 못했습니다.",
+      aiFailed: "Agent-Native AI 스캔에서 문제가 발견됨",
+      aiPending: "Agent-Native AI 스캔 보류 중",
+      securityChecks: "보안 검사",
+      loadingChanges: "변경 사항을 불러오는 중…",
+      changesError: "변경 사항을 불러올 수 없습니다.",
+      viewChanges: "코드 변경 사항 보기",
+      howChecksBody:
+        "검사에서 유해한 코드를 놓칠 수 있습니다. 모드는 앱과 동일한 파일, 계정 및 도구를 사용할 수 있습니다. 삭제해도 이미 수행한 작업은 취소되지 않습니다.",
+      t3Access:
+        "이 모드는 T3 Code의 채팅, 파일 및 에이전트 도구에 접근할 수 있습니다.",
+      accessTitle: "이 코드가 무엇을 할 수 있나요?",
+      accessDescription:
+        "커뮤니티 코드는 앱의 모든 부분을 변경할 수 있습니다. 파일을 읽거나, 명령을 실행하거나, 인터넷으로 데이터를 보낼 수 있습니다.",
+      hostWarning:
+        "{{creator}} 님을 신뢰하는 경우에만 설치하세요. 이 코드는 독립적인 검토를 거치지 않았습니다.",
+      hostWarningAccess:
+        "이 모드는 {{app}}에서 {{access}}을(를) 사용할 수 있습니다.",
+      loading: "커뮤니티 모드를 불러오는 중…",
+      appsLoading: "커뮤니티 앱을 불러오는 중…",
+      loadError:
+        "지금은 커뮤니티 모드를 불러올 수 없습니다. 공식 모드는 계속 작동합니다.",
+      loadErrorTitle: "커뮤니티 모드를 불러올 수 없습니다",
+      empty: "지금은 등록된 커뮤니티 모드가 없습니다.",
+      appsLoadErrorTitle: "커뮤니티 앱을 불러올 수 없습니다",
+      appsLoadError:
+        "지금은 커뮤니티 앱을 불러올 수 없습니다. 공식 앱은 계속 작동합니다.",
+      appsEmpty: "지금은 등록된 커뮤니티 앱이 없습니다.",
+      retry: "다시 시도",
+      share: "링크 복사",
+      copied: "링크가 복사되었습니다",
+      copyFailed: "주소 표시줄에서 링크를 복사하세요.",
+      inspect: "터미널에서 확인",
+      homepage: "제작자 홈페이지",
+      source: "GitHub에서 소스 보기",
+    },
+    report: {
+      button: "신고",
+      title: "이 모드 신고",
+      appTitle: "이 앱 신고",
+      body: "{{name}}에서 어떤 일이 있었는지 알려 주세요.",
+      reasonLabel: "무엇이 잘못되었나요?",
+      reasonPlaceholder: "이 리비전의 문제를 설명해 주세요.",
+      reasonHint: "비밀번호나 개인정보는 적지 마세요.",
+      send: "신고 보내기",
+      sending: "보내는 중…",
+      cancel: "취소",
+      done: "완료",
+      sentTitle: "신고해 주셔서 감사합니다",
+      sentBody:
+        "이 리비전을 검토하겠습니다. 신고해도 설치된 사본은 바뀌지 않습니다. 더 이상 필요하지 않으면 Agent-Native에서 모드를 제거하세요.",
+      appSentBody:
+        "이 신고를 검토하겠습니다. 설치된 사본은 제거할 때까지 컴퓨터에 남아 있습니다.",
+      error:
+        "신고를 보내지 못했습니다. 입력한 내용은 그대로 있습니다. 잠시 후 다시 시도해 주세요.",
+      limit:
+        "지금은 신고가 많습니다. 입력한 내용은 그대로 있습니다. 나중에 다시 시도해 주세요.",
     },
     storeName: "앱 및 모드",
     discover: "둘러보기",
@@ -1559,6 +1774,16 @@ const koKR = {
       "최근 직접 사용한 후기가 두 건뿐이라 등급을 매기기에 부족했습니다.",
     mobileReports:
       "후기 {{total}}개 중 {{mobile}}개는 iPhone 및 iPad 앱에 관한 내용입니다.",
+    newerOnComputer:
+      "iPhone과 iPad에 관한 후기는 이전에 수집한 것입니다. 새로 추가한 후기는 대부분 컴퓨터나 웹에서 사용한 경험입니다.",
+    macLaunch:
+      "부정적인 후기 2건은 모두 Mac(macOS Sequoia)에서 앱을 열지 못한 사람들의 것입니다.",
+    alternativeToSince2023: "AlternativeTo 후기는 2023년 이후의 것입니다.",
+    ownVideo: "저희 동영상에 달린 댓글을 센 것입니다.",
+    trackerVerdicts:
+      "이 보고의 대부분은 프로젝트 자체 GitHub 트래커에서 가져온 것으로, 그곳에는 주로 문제가 있는 사람들이 찾아옵니다. 전체 평가가 없는 충돌 및 버그 보고는 세지 않습니다.",
+    trackerEarly:
+      "이 보고의 대부분은 프로젝트 자체 GitHub 트래커에서 가져온 것으로, 그곳에는 주로 문제가 있는 사람들이 찾아옵니다. 전체 평가가 없는 충돌 및 버그 보고는 세지 않습니다. 초기 버전(주로 0.1~0.4)에 대한 2026년 11월과 12월의 보고입니다.",
     noneFound: "등급을 매길 수 있는 실제 사용 후기를 찾지 못했습니다.",
     designSearch:
       "Agent-Native 팀 외부에서 직접 사용한 최근 후기는 찾지 못했습니다.",
@@ -4388,6 +4613,8 @@ const koKR = {
     sourcesAndGrading: "출처 및 등급 산정",
     license: "라이선스",
     credits: "크레딧",
+    relatedGuides: "관련 가이드",
+    appReview: "{{app}} 리뷰",
     relatedLinks: "관련 링크",
   },
   desktopHome: {
@@ -4444,8 +4671,8 @@ const koKR = {
     sourceLink: "무료 오픈 소스",
   },
   speed: {
-    pictureAppsTimed:
-      "InvokeAI와 ComfyUI의 속도 등급은 같은 Mac에서 같은 모델로 이 두 앱만 비교한 결과입니다. 그래도 두 앱 모두 이미지 한 장에 최소 1분이 걸렸습니다. 측정한 것은 개발사가 공개한 2026년 12월 16일 자 코드의 ComfyUI이며, 저희 ‘받기’ 버튼으로 설치되는 수정된 버전이 아닙니다. Midjourney는 이 테스트에 포함되지 않았습니다.",
+    linkedTests:
+      "{{shared}}은(는) 두 테스트에 모두 참여했고, 이를 기준으로 {{extra}}을(를) {{other}} 테스트와 같은 척도에 놓았습니다. 그 작업에서도 {{extra}}와(과) {{shared}}의 차이가 같다고 가정한 것입니다.",
     separateTests:
       "{{shared}} 앱은 두 가지 비교에 포함됩니다. 이 앱의 등급은 {{other}} 테스트에서 나온 것입니다. {{extra}}의 등급은 {{shared}} 대비 별도 테스트에서 나온 것입니다.",
     timedVersion:
@@ -4466,12 +4693,8 @@ const koKR = {
       "draw.io는 간신히 A를 받았습니다. 첫 회를 빼면 B입니다. 한 회씩 제외한 점수는 89.9점에서 93.0점 사이였습니다. 각각 3,240석인 좌석 배치도 8개로 draw.io를 Excalidraw와 비교해 평가했습니다. 두 편집기 모두 로컬에서 오프라인으로 실행했습니다. Lucidchart는 이번 테스트에 포함되지 않았습니다. Excalidraw의 A 등급은 tldraw와 비교한 별도 테스트에서 나온 결과입니다.",
     syncAppsTimed:
       "Linux 컴퓨터 한 대에서 로컬 폴더 두 개를 사용해 Syncthing과 Nextcloud의 동기화 시간을 측정했습니다. 변경 사항을 감지할 때까지 기다린 시간도 포함됩니다. 네트워크 속도는 측정하지 않았으며 Dropbox와 Google Drive는 테스트하지 않았습니다.",
-    databaseAppsTimed:
-      "drawDB와 ChartDB의 속도 등급은 테이블이 2,000개인 가상의 데이터베이스 하나로 이 두 앱만 비교한 결과입니다. 두 앱 모두 Mac에 둔 사본을 브라우저에서 실행했습니다. dbdiagram.io는 이 테스트에 포함되지 않았습니다.",
     mailAppsTimed:
       "MailCraft와 Thunderbird에 대한 속도 등급은 Linux에서 가상의 메시지 100,000개로 두 앱만 비교한 것입니다. MailCraft의 데스크톱 앱을 Linux에서 측정했습니다. Outlook은 해당 테스트에 포함되지 않았습니다.",
-    noteAppsTimed:
-      "AppFlowy와 AFFiNE의 속도 등급은 같은 Mac에서 가상의 긴 문서로 이 두 앱만 비교한 결과입니다. Notion은 이 테스트에 포함되지 않았습니다.",
   },
   grades: {
     app: "앱",
@@ -4489,19 +4712,173 @@ const koKR = {
     scoreBreakdown: "{{app}} 현재 점수 산출 방식",
     gradeWeight: "등급의 {{n}}%",
     scoreWeight: "점수의 {{n}}%",
+    importChecks: "가져오기 검사 {{total}}개 중 {{passed}}개 통과",
+    amplitudeImport:
+      "PostHog는 이벤트 10개와 사용자 5명을 모두 가져오고 속성 검사 248개를 통과했지만, 이벤트 10개 모두 방문자 대신 가져오기 도구의 운영체제 버전을 표시했습니다.",
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
+    otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
     notYetGraded: "아직 등급 없음",
     noLongerAvailable: "더 이상 사용할 수 없음",
     doesNotApply: "해당 없음",
-    reference: "기준 앱",
-    referenceNote:
-      "원본 앱이 호환성의 기준이므로 종합 등급을 계산할 때 호환성에 만점을 줍니다. 호환성을 따로 테스트하지 않았으므로 테스트한 비율에는 포함하지 않습니다.",
+    native: "네이티브 형식",
+    nativeNote: "{{app}}의 자체 형식이므로 평가할 대상이 없습니다.",
+    weightedOther: "{{app}}: 종합 등급은 다른 등급의 가중 평균입니다.",
     borderline: "경계선상",
     borderlineNote:
       "{{column}}({{app}}): 이 등급은 경계선상에 있습니다. 한 회차를 제외하면 점수는 {{low}}~{{high}}입니다.",
     roundOmitted: "한 회차를 제외함",
     rangeTo: "~",
+  },
+  reviewMods: {
+    modsTitle: "모드",
+    seeAllMods: "모든 모드 보기",
+    whatAreMods: "모드란 무엇인가요?",
+    modIntroTarget:
+      "Agent-Native 데스크톱 앱에서는 AI에게 {{name}} 변경을 요청할 수 있습니다. 기존 모드를 사용하려면 아래에서 하나를 열어 해당 페이지에서 가져오세요. 두 경우 모두 앱에 연결된 AI 계정이 필요합니다.",
+    modIntroExisting:
+      "아래에서 모드를 열어 Agent-Native 데스크톱 앱에서 가져오세요. 앱에 연결된 AI 계정이 필요합니다.",
+    modIntroPaused:
+      "모드는 앱에 연결된 AI 계정으로 Agent-Native 데스크톱 앱에서 실행됩니다.",
+    modIntroUnavailable:
+      "Agent-Native 데스크톱 앱에서는 앱에 연결된 AI 계정으로 AI에게 {{name}} 변경을 요청할 수 있습니다. 아래 모드는 아직 설치할 수 없습니다.",
+  },
+  guideSections: {
+    appWithMod: "{{mod}} 모드를 적용한 {{app}}",
+    moreHighlightsOne: "사용자 리포트 하이라이트 {{count}}개 더 보기",
+    moreHighlightsOther: "사용자 리포트 하이라이트 {{count}}개 더 보기",
+    whatPeopleLike: "사용자들이 만족하는 점",
+    whatPeopleDislike: "사용자들이 아쉬워하는 점",
+    faqs: "자주 묻는 질문",
+    sourcePrefix: "출처: ",
+    sourcesPrefix: "출처: ",
+    sourceLink: "출처",
+    performanceTitle: "성능",
+    longerBarsFaster: "막대가 길수록 더 빠릅니다",
+    medianLongerBarsFaster: "중앙값 소요 시간 · 막대가 길수록 더 빠릅니다",
+    showAllTimings: "전체 소요 시간 보기",
+    hideTimings: "소요 시간 숨기기",
+    speedByTask: "작업별 속도",
+    roundOne: "{{count}}회",
+    roundOther: "{{count}}회",
+    activeDevelopment: "개발 활성도",
+    howWeGradeDevelopment: "개발 활동 평가 방식",
+    devChartAllSameScale:
+      "{{period}} 동안 각 프로젝트의 공개 코드에 반영된 월별 변경 사항 (모두 동일한 기준 스케일 적용).",
+    devChartOneLine: "{{period}} 동안 공개 코드에 반영된 월별 변경 사항.",
+    devChartSingleMonth:
+      "공개 코드에 반영된 변경 사항 (자동 생성된 변경 사항 포함).",
+    devChartMixed: "공개 코드에 반영된 월별 변경 사항.",
+    devChartMixedSameScale:
+      "공개 코드에 반영된 월별 변경 사항입니다. 모든 선형 차트는 동일한 스케일을 사용합니다.",
+    devChartsFootnote:
+      "이 차트는 자동 생성된 변경 사항을 포함하여 각 프로젝트의 메인 브랜치에 반영된 변경 건수를 집계합니다. 등급 평가에는 영향을 미치지 않습니다.",
+    dataAndMethod: "데이터 및 산출 방식",
+    secondSource: "두 번째 출처",
+    sinceMonth: "{{month}} 이후",
+    changeInPeriodOne: "{{period}} 동안의 변경 사항",
+    changeInPeriodOther: "{{period}} 동안의 변경 사항",
+  },
+  gradePreview: {
+    can: "{{app}}가 할 수 있는 것",
+    releases: "{{app}}에는 {{summary}}가 있었습니다",
+    noReleases: "{{app}}의 공개 릴리스 기록을 찾지 못했습니다.",
+    tooFewMonths: "{{app}}의 릴리스 기록에서 모든 달을 확인하지 못했습니다.",
+    noVersions: "{{app}}의 날짜가 있는 릴리스 노트를 찾지 못했습니다.",
+    noMonth: "{{app}}에는 아직 확인할 수 있는 한 달 분량의 릴리스가 없습니다.",
+    fewUpdates:
+      "{{app}}는 새 앱이며, 최소 2주 간격으로 이뤄진 업데이트 2건을 확인하지 못했습니다.",
+    changes: "매월 공개 코드에 대한 변경 사항({{period}}, 자동 변경 포함). ",
+    scale: "모든 선 차트에 동일한 척도를 사용합니다. ",
+    line: "등급에는 영향을 주지 않습니다.",
+    oneLine: "이 선은 등급에 영향을 주지 않습니다.",
+    month: "이 수치에는 공개 코드에 대한 자동 변경이 포함됩니다. ",
+    half: "부분 지원 또는 모드는 절반으로 계산합니다.",
+    share:
+      "등급을 매기려면 직접 확인한 보고가 3건 필요합니다. 10건 미만은 표본이 작습니다. 의견이 엇갈리는 보고는 절반으로 계산합니다.",
+    noFeatures: "등급을 매길 만큼 {{app}}의 기능을 충분히 확인하지 못했습니다.",
+    noFiles: "{{app}}에는 파일 등급이 없습니다.",
+    untested:
+      "다른 앱들을 {{app}}와 비교합니다. 해당 앱이 저장하는 사본은 테스트하지 않았으므로 자체 등급은 없습니다.",
+    tested: "{{format}} 파일로 테스트했습니다.",
+    noTimes: "{{app}}에는 속도 등급이 없습니다.",
+    separateTimes: "{{app}}의 속도 등급은 별도의 테스트에서 가져왔습니다.",
+    separateWith:
+      "{{app}}는 {{others}}와 함께 별도 테스트에서 시간을 측정했습니다.",
+    times: "각 작업에 걸린 시간",
+    faster: "낮을수록 빠릅니다.",
+    fewReports: "등급을 매기려면 보고가 3건 필요합니다.",
+    reports: "사람들이 {{app}}에 대해 말하는 것",
+    gone: "{{app}}는 더 이상 사용할 수 없어 종합 점수가 없습니다.",
+    goFeatures: "기능 표 보기",
+    goCompatibility: "파일 테스트 보기",
+    goPerformance: "속도 테스트 보기",
+    goDevelopment: "활발한 개발 현황 보기",
+    goFeedback: "사용자 의견 보기",
+    fileTestPhotoshop:
+      "게시된 템플릿 {{total}}개 중 {{passed}}개가 앱에서 올바르게 보였고, 저장 후 Photoshop에서도 올바르게 보였습니다.",
+    fileTestVsCode:
+      "확인한 확장 {{total}}개 중 {{passed}}개를 사용할 수 있었습니다.",
+    importChecksSentence: "가져오기 검사 {{total}}개 중 {{passed}}개 통과.",
+    openingOnlySentence: "파일 {{total}}개 중 {{passed}}개 열기만 확인.",
+    fileSampleNote:
+      "등급을 매기려면 결과가 명확한 파일이 10개 필요합니다. 표본이 작으면 확실성이 떨어집니다.",
+    reportPositive: "긍정",
+    reportMixed: "혼합",
+    reportNegative: "부정",
+    feedbackShare: "보고 {{total}}건 ({{pct}}% 긍정)",
+    feedbackOneReport: "보고 1건",
+    feedbackNoReports: "아직 공개 보고 없음",
+    commercialActive:
+      "오래된 상용 제품으로, 여전히 정기적으로 업데이트되고 있습니다.",
+    borderlineRange:
+      "이 등급은 경계선상에 있습니다. 한 라운드를 제외하면 점수는 {{low}}에서 {{high}} 사이입니다.",
+    partlyTested:
+      "지금까지 등급이 매겨진 영역 {{total}}개 중 {{done}}개를 테스트했습니다.",
+    commercialMacOS:
+      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. {{app}}은 macOS의 일부이며, Apple이 {{date}}에 업데이트했습니다.",
+    commercialTinyPNG:
+      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. TinyPNG가 {{date}}에 WordPress 플러그인을 3.9.1로 업데이트했습니다.",
+    commercialAutoCAD:
+      "오랫동안 자리 잡은 상업용 제품이며 여전히 정기적으로 업데이트됩니다. Autodesk가 {{date}}에 AutoCAD 2027을 출시했고 이후 2027.1을 발표했습니다.",
+    commercialSkydive:
+      "Skydive는 Mac용 ChatGPT의 모드입니다. 이 등급은 새 데스크톱 앱이 {{chatgptDate}}에 출시된 ChatGPT를 기준으로 합니다. OpenAI는 {{skydiveDate}}에 Skydive를 추가했습니다.",
+    gradeNoteArc:
+      "Arc는 {{period}} 매달 릴리스를 내놓았습니다. {{date}}에 서비스를 종료했습니다.",
+    gradeNoteSvgEdit:
+      "SVG-Edit의 릴리스 목록에는 {{period}}에 릴리스가 없습니다. 이후 7.5.0 버전이 {{date}}에 출시되었습니다.",
+    partialOneUnknown:
+      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 1개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
+    partialOtherUnknown:
+      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. 나머지 {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
+    partialManyUnknown:
+      "최근 {{counted}}개월 중 최소 {{released}}개월은 날짜가 기록된 릴리스가 있었습니다. {{unknown}}개월에 대해서는 릴리스 날짜를 찾을 수 없었습니다.",
+    releasesEveryLast:
+      "{{app}}은 최근 {{counted}}개월 동안 매달 공개 릴리스가 있었습니다.",
+    releasesOfLast:
+      "{{app}}은 최근 {{counted}}개월 중 {{released}}개월에 공개 릴리스가 있었습니다.",
+    releasesPhotoshopNote:
+      "Adobe는 27.11을 9월 릴리스라고 부르지만, 실제로는 {{date}}에 출시되었습니다.",
+    releasesOfOneFull:
+      "{{app}}은 온전한 1개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
+    releasesOfShortFull:
+      "{{app}}은 온전한 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
+    releasesAllFull:
+      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 모두에 공개 릴리스가 있었습니다.",
+    releasesOfItsFull:
+      "{{app}}은 온전한 달 {{counted}}개월인 {{period}} 중 {{released}}개월에 공개 릴리스가 있었습니다.",
+    newSinceOnlyMonth:
+      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달은 1개월뿐이며 그 기간에 공개 업데이트가 있었습니다.",
+    newSinceBothMonths:
+      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 2개월 모두에 공개 업데이트가 있었습니다.",
+    newSinceAllMonths:
+      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 모두에 공개 업데이트가 있었습니다.",
+    newSinceSomeMonths:
+      "{{date}}에 처음 출시되었습니다. 지금까지 온전한 달 {{counted}}개월 중 {{released}}개월에 공개 업데이트가 있었습니다.",
+    periodRange: "{{start}}~{{end}}",
+    periodBetween: "{{start}}와 {{end}} 사이",
+    theGood: "좋은 점",
+    theBad: "아쉬운 점",
   },
   col: {
     overall: "종합",
@@ -4517,6 +4894,7 @@ const koKR = {
     notCompared: "비교하지 않음",
     cantTestYet: "아직 테스트할 수 없음",
     tooFewReports: "후기가 너무 적음",
+    notEnoughReviews: "아직 리뷰가 충분하지 않습니다",
     new: "신규",
     noDatedReleases: "날짜가 있는 릴리스 없음",
     couldntCheck: "확인할 수 없음",
@@ -4553,6 +4931,8 @@ const koKR = {
     once: "1회 결제 {{price}}",
   },
   features: {
+    gradedCount:
+      "핵심 기능 {{core}}개만 평가에 반영했습니다. 나머지 {{extra}}개는 참고용입니다.",
     showAllFeatures: "모든 기능 {{count}}개 표시",
     showAllTasks: "모든 작업 {{count}}개 표시",
     heading: "기능 비교",
@@ -4574,6 +4954,105 @@ const koKR = {
     additionalHeading: "추가 기능",
     showFirstFeatures: "처음 {{limit}}개 기능 표시",
     showFirstTasks: "처음 {{limit}}개 작업 표시",
+  },
+  psdFidelity: {
+    seeAll: "{{summary}} 모두 보기",
+    resultFiles: "파일 및 결과 {{count}}개",
+    viewSourceFile: "원본 파일 보기",
+    sample: "샘플 파일 선택",
+    psdHeading: "PSD 호환성",
+    exampleScope:
+      "오메가 성운의 레이어 사진인 이 별도 예시에서 먼지 구름의 색상을 비교해 보세요.",
+    omegaName: "오메가 성운",
+    omegaSourceLabel: "Hubble 프로젝트 다운로드",
+    omegaResultText:
+      "적색 노출의 보정 레이어를 숨기자 두 편집기 모두에서 따뜻한 색감의 먼지 구름이 파란색으로 변했습니다.",
+    omegaOriginal: "원본",
+    omegaPhotoCraftMac: "Mac용 PhotoCraft",
+    templateMethod:
+      "두 디자인 사이트의 무료 Photoshop 템플릿을 PhotoCraft 웹 버전(0.24.6)과 Compositor 1.9.5에서 사용했습니다. 각 템플릿이 해당 앱과 Photoshop에서 어떻게 보이는지 비교한 뒤, 앱에서 한 가지 편집을 하고 PSD로 저장하여 Photoshop에서 같은 편집을 한 결과와 비교했습니다. 스크립트로 각 편집 사항이 유지되었는지 확인했습니다. 두 명의 AI 검토자가 어느 앱에서 만든 이미지인지 모르는 상태로 결과를 비교했으며, 의견이 엇갈리면 세 번째 AI 검토자가 판정했습니다. 원래 20개의 템플릿을 계획했지만 19개만 검사를 통과했습니다. 그중 한 파일은 평소 기준인 100 MB 제한보다 컸지만, 다른 파일들이 제외된 뒤 이를 포함하기 위해 제한을 250 MB로 높였습니다. PhotoCraft에서 실패한 템플릿의 주요 문제는 파일을 열었을 때 질감, 광택 또는 음영이 빠지거나 평면적으로 보이는 경우(3개)였습니다. 세 파일 모두 저장한 사본은 Photoshop에서 정상적으로 보였습니다. Compositor에서 실패한 템플릿의 주요 문제는 질감, 빛 또는 음영이 빠지거나 평면적으로 보이는 경우(7개)와 색상이 뚜렷하게 달라진 경우(2개)였습니다.",
+    gradeLabel:
+      "PhotoCraft는 비교 가능한 22개 파일 중 17개를 통과했습니다. Compositor는 9개를 통과했습니다. 그 9개 중 5개는 색상 보정이 사라지거나 스마트 오브젝트, 모양, 칠 레이어가 일반 픽셀로 바뀌어 편집하기 어려워졌습니다. 이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다.",
+    soloGrade:
+      "이 {{total}}개의 작은 샘플 파일은 등급에 반영되지 않습니다. 대부분의 내보내기 결과가 동일하거나 거의 비슷했지만, 색조/채도 보정 하나에서 분홍색과 녹색 영역이 회색으로 변했습니다.",
+    soloHandoff:
+      "PhotoCraft의 PSD 26개 모두 레이어가 유지된 채 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했기 때문에 이 결과에는 마스크, 텍스트 또는 필터 변경 사항이 포함되지 않습니다.",
+    handoff: "두 Mac 앱 비교",
+    existing:
+      "PhotoCraft에서 저장한 26개 파일 모두 Photoshop에서 다시 열렸습니다. 빈 레이어 하나만 추가하는 편집을 했습니다. 패턴과 색조/채도 보정에서는 여전히 색상이 달라질 수 있었습니다.",
+    breakdown: "PhotoCraft는 Photoshop과 얼마나 일치했나요?",
+    uncounted:
+      "이 결과에는 32-bit 이미지나 대지(아트보드)가 포함되지 않습니다.",
+    identical: "동일",
+    accepted: "작은 차이",
+    outside: "큰 차이",
+    psdGrade: "PhotoCraft · 최대 차이",
+    compositorPsdGrade: "Compositor · 최대 차이",
+    pass: "통과",
+    fail: "실패",
+    unscored: "비교하지 않음",
+    rejected: "제외됨",
+    exact: "정확히 일치",
+    sizeDiffers: "크기 다름",
+    bitDepth: "{{depth}}-bit",
+    gradeMethod: "파일 확인 방식",
+    compareCode: "픽셀 비교 코드",
+    comparison:
+      "PSD가 정상적으로 보이더라도 편집하기 더 어려워질 수 있습니다. 통과하려면 두 편집기 모두에서 이미지가 올바르게 보여야 하고, Photoshop으로 돌아왔을 때 추가한 레이어가 그대로 유지되어야 했습니다.",
+    compositor:
+      "Compositor는 32-bit 파일 3개를 열지 못했습니다. 대부분의 변경 사항에 대해 경고를 표시했고, 명도/대비, 노출, 반전, 한계값 레이어를 건너뛰었으며, 곡선 레이어에서는 눈에 띄는 효과가 나타나지 않았습니다.",
+    posterScope:
+      "별도 예시에서 Compositor 2.1.1은 성운의 색상을 바꾸고 도시 이름을 잘라냈으며, 1.9.5는 내보내기 시 포스터 제목을 픽셀로 변환했습니다. 도시 이름, 마스크, 누끼 및 브러시 비교에는 Mac용 PhotoCraft 앱을 사용했습니다.",
+    sampleScope:
+      "26개의 오픈 소스 샘플은 각각 하나의 기능만 따로 테스트하므로, 이 결과로 대규모 프로젝트가 어떻게 열리는지는 알 수 없습니다. Mac용 PhotoCraft 0.24.6과 Compositor 2.1.1에서 수행한 편집은 빈 레이어 추가뿐이었으므로 마스크, 텍스트 또는 필터 변경 사항은 테스트하지 않았습니다.",
+    exclusions:
+      "32-bit 파일 3개는 다른 색상 비교 방식이 필요했고, 대지(아트보드) 파일 1개는 다른 크기로 내보내졌습니다. 이 4개 파일은 제외했습니다.",
+    photoshopMisses:
+      "PhotoCraft에서는 패턴과 색조/채도 항목에서 약 10픽셀 중 1픽셀이 허용 기준을 초과했습니다. 나머지 3건의 실패는 마스크, 클리핑 및 블렌딩과 관련이 있었습니다.",
+    omegaResult:
+      "적색 노출 보정을 숨긴 상태에서 Photoshop과 Mac용 PhotoCraft에서 내보낸 오메가 성운 이미지는 색상 채널당 최대 6단계 차이를 보였습니다.",
+    thresholdKey:
+      "통과 또는 실패 아래의 숫자는 앱 내부와 저장 후 Photoshop에서 다시 열었을 때 중 더 큰 색상 차이를 나타냅니다. 이 샘플들은 위의 아트워크와는 별개입니다.",
+    psdMethod:
+      "모든 픽셀의 빨강, 초록, 파랑 값을 0에서 255까지의 척도로 비교했습니다. 아래 백분율은 PhotoCraft 내보내기 결과에서 어느 채널이든 8단계 이상 차이를 보인 영역의 비율을 나타냅니다.",
+    compositorCopies:
+      "Compositor 2.1.1은 같은 26개 파일 중 23개를 열었으며, 명도/대비, 노출, 반전, 한계값 레이어를 건너뛰고 곡선 레이어에서는 효과를 표시하지 않았습니다. 이미 잘못 보이는 사본은 저장하지 않았습니다.",
+    psdFile: "원본 PSD",
+    threshold: "PhotoCraft · 허용 범위 초과 영역",
+    whatWeChecked: "확인한 항목",
+    switchHeading: "Photoshop에서 {{apps}}(으)로 무엇을 가져올 수 있나요?",
+    switchOr: "{{a}} 또는 {{b}}",
+    switchBring: "가져오는 항목",
+    switchLead:
+      "**일부 PSD 디자인은 다른 편집기에서 질감, 광택 또는 음영이 사라집니다.** PhotoCraft와 Compositor 모두 Photoshop의 모든 효과를 완벽히 일치시키지는 못합니다.",
+    switchRowTemplates: "Photoshop 템플릿",
+    switchLookedRight: "{{total}}개 중 {{passed}}개가 정상적으로 보임",
+    switchRowLayer: "템플릿에서 레이어 하나 이동 또는 숨기기",
+    switchKeptEditable: "유지됨, 계속 편집 가능",
+    switchKeptLessEditable: "유지되지만 편집 제약 있음",
+    switchRow32Bit: "32-bit PSD",
+    switchOpenedSmall: "작은 테스트 파일 열기 성공",
+    switchDidntOpen: "열리지 않음",
+    switchNoteWebSamples:
+      "**PhotoCraft 웹 버전(0.24.6)에서는 작은 PSD 샘플 22개 중 12개가 Photoshop 색상과 정확히 일치했습니다.** 32-bit 파일 3개와 자르기 영역이 다른 파일 1개를 제외하면, 5개 파일이 추가로 색상 채널당 8단계 이내에 들어왔습니다(22개 중 17개가 해당 범위 내). 이 샘플들은 템플릿과는 별개입니다. ",
+    switchNoteResultsLink: "결과",
+    switchNoteBackInPs:
+      "**PhotoCraft에서 다르게 보이는 파일도 Photoshop으로 돌아오면 정상적으로 보일 수 있습니다.** 8비트 샘플 23개 모두 Photoshop에서 다시 열었을 때 원본과 정확히 일치했습니다. 웹 버전에서는 빈 레이어 하나만 추가했습니다. 26개 파일 모두 해당 레이어와 동일한 크기, 색 심도, 레이어 유형을 유지한 채 다시 열렸습니다. ",
+    switchNoteBackInPsLink: "Photoshop에서 다시 연 파일",
+    photoshopVerdict:
+      "**익숙한 레이어와 단축키를 원한다면 PhotoCraft를 선택하세요.** 수정을 위해 레이어가 포함된 PSD를 다시 보낼 수 있지만, 먼저 Photoshop에서 확인하세요.\n\n더 단순한 작업 공간을 선호하고 주로 완성된 이미지를 전달한다면 Mac에서 빠른 편집용으로 Compositor를 선택하세요. 필터와 스크립팅에는 GIMP가 적합합니다.\n\n클라이언트가 PSD의 모든 요소를 편집 가능한 상태로 유지해야 하거나 팀이 플러그인, 액션, 재사용 가능한 스마트 오브젝트 목업에 의존한다면 Photoshop을 유지하세요.",
+    furtherReading: "참고 자료",
+    viewSources: "출처 보기",
+    hideSources: "출처 숨기기",
+    voiceLabel: "두 편집기에서 비교한 명함 목업",
+    voiceBody:
+      "Polygonus의 테스트에서 PhotoCraft가 파일을 저장한 뒤에도 Photoshop CC 2015는 텍스트와 스마트 오브젝트를 계속 편집할 수 있었습니다. 다만 PhotoCraft 0.23.1 내부에서 텍스트를 편집하면 스타일이 초기화되었습니다.",
+    source0: "PhotoCraft의 PSD 호환성 테스트",
+    source1: "PhotoCraft의 플러그인 및 형식 미지원 항목",
+    source2: "PhotoCraft 0.15.1을 사용한 Photoshop 다시 열기 테스트",
+    source3: "Adobe 스마트 오브젝트 안내서",
+    source4: "Photoshop 일괄 처리",
+    source5: "Adobe 플랜 및 가격",
   },
 } satisfies PluralLocaleMessages;
 

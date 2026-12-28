@@ -21,8 +21,8 @@
       "t": "Wie vertraut ist LibreCAD nach AutoCAD?"
     },
     "rev:librecad:body": {
-      "h": "974e29901491",
-      "t": "**Ebenen und Fangpunkte kommen Ihnen bekannt vor, aber die Tastenkürzel ändern sich.** Sie können weiterhin einen Punkt relativ zum letzten Punkt mit @ eingeben. Um ein Detail zu prüfen, rahmt Window Zoom die 2,410 mm lange Kücheninsel ein, und Auto Zoom kehrt zum vollständigen Plan zurück."
+      "h": "9358543af2b6",
+      "t": "**Ebenen und Fangfunktionen fühlen sich vertraut an, aber die Tastenkürzel ändern sich.** Sie können weiterhin einen Punkt relativ zum letzten Punkt mit @ eingeben."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -185,8 +185,8 @@
       "t": "Bei zwei weiteren Zeichnungen zeigte unsere erste Ansicht nur eine Ecke, daher konnten wir ihr Aussehen nicht beurteilen."
     },
     "rev:librecad:method[14][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD ist der Maßstab für das eigene Format, daher haben wir es nicht separat getestet. Bei „Gesamt“ erhält es die volle Punktzahl."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:librecad:method[15][0]": {
       "h": "de3f6ea5727b",
@@ -249,8 +249,8 @@
       "t": "Kann ich alle Kopien eines Symbols auf einmal ändern?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**Ändern Sie ein Symbol einmal, und jede Kopie wird aktualisiert**, sofern die Kopien denselben Block verwenden.\n\nJedes Einfügen über den Library Browser erstellt einen unabhängigen Block. Platzieren Sie weitere Kopien über die Block List, damit sie verknüpft bleiben."
+      "h": "dff4548e7b5d",
+      "t": "**Nur Kopien, die einen Block teilen, aktualisieren sich gemeinsam.**\n\nJedes Einfügen aus dem Library Browser erstellt einen unabhängigen Block. Platziere nachfolgende Kopien aus der Block List, um sie verknüpft zu halten."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -281,8 +281,8 @@
       "t": "Kann ich einen Grundriss maßstabsgetreu exportieren?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**Ja, für ein einzelnes Blatt.** Mit den richtigen Zeichnungseinheiten entsprach unsere 1:50-PDF der erwarteten Länge auf den nächsten Millimeter genau.\n\nEine Verwechslung zwischen Metern und Millimetern kann in der Vorschau trotzdem überzeugend aussehen. Wir haben nur die PDF gemessen, keinen Papierausdruck."
+      "h": "370e67b88d57",
+      "t": "Für ein einzelnes Blatt ist das möglich. Mit den richtigen Zeichnungseinheiten **entsprach unsere 1:50-PDF der erwarteten Länge bis auf den nächsten Millimeter.**\n\nEine Verwechslung von Metern und Millimetern kann in der Vorschau immer noch überzeugend aussehen. Wir haben nur die PDF gemessen, nicht einen Ausdruck auf Papier."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -591,6 +591,18 @@
     "rev:librecad:method[17][0]": {
       "h": "c336dee94253",
       "t": "Die hier zitierten Kommentare stammen von Hacker News. Zuletzt aktualisiert im Dezember 2026."
+    },
+    "rev:librecad:story:zoom-to-detail.heading": {
+      "h": "4e8e5ef74529",
+      "t": "Wie prüfe ich eine Bemaßung auf einem vollen Plan?"
+    },
+    "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
+      "h": "906205f9e377",
+      "t": "**Window Zoom bringt Sie direkt zu dem Ausschnitt, den Sie festlegen.** Hier macht es die Breite der Kücheninsel von 2,410 mm leicht lesbar. Auto Zoom bringt das gesamte Studio wieder in den Blick."
+    },
+    "rev:librecad:story:zoom-to-detail.clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "LibreCAD-Grundriss eines erfundenen Studios. Window Zoom rahmt die Kücheninsel ein und zeigt ihre 2410-Bemaßung, dann kehrt Auto Zoom zum vollständigen Plan zurück."
     }
   }
 }

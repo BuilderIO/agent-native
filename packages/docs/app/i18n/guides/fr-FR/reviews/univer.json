@@ -93,8 +93,8 @@
       "t": "XLOOKUP et FILTER fonctionnaient, et modifier une quantité mettait à jour le total. Le devis indique un acompte de 30% et l'exemple de ventes affiche 22,574 au total et 9,698 dans le Sud."
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel sert de référence pour son propre format ; nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "00cc0b0646ca",
+      "t": "Excel sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",
@@ -145,12 +145,12 @@
       "t": "Univer présente **l’import et l’export Excel comme des fonctionnalités commerciales**, à partir de $99 par mois. Nous n’avons pas essayé la version commerciale."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "Coller des cellules sans vérification"
+      "h": "688a964d1bf3",
+      "t": "Collé dans des cellules distinctes"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "Nous n'avons pas essayé de déplacer une liste de cette façon."
+      "h": "e5652ab291dc",
+      "t": "Nous avons collé une petite liste fictive, et chaque valeur est arrivée dans sa propre cellule."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -161,8 +161,8 @@
       "t": "Univer Sheets n’enregistre rien tant qu’un développeur n’a pas ajouté cette fonctionnalité. **Décidez où les modifications sont enregistrées** avant que les clients l’utilisent."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "Puis-je créer un outil de devis ?"
+      "h": "b91e1d95022a",
+      "t": "Les clients peuvent-ils chiffrer une commande sur mon site web ?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "Univer est-il utile pour les rapports de ventes ?"
+      "h": "ab324347d7dd",
+      "t": "Puis-je voir quelles commandes composent les ventes d’une région ?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -555,6 +555,26 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "La note des fonctionnalités d’Univer Sheets est passée de D à C, car nous attribuons désormais un demi-point aux fonctionnalités vendues par son éditeur dans la version commerciale payante. La version gratuite n’a pas changé."
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "Univer Sheets avec un tableau fictif de fournitures d'entrepôt et le panneau Quick pivot ouvert. Passer à l'onglet Quick pivot affiche les totaux par entrepôt et par article, puis Sheet1 réapparaît."
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "Le tableau de comptage d’oiseaux d’Univer Sheets où taper =SUM(B2:E2) dans la cellule Annual vide de Pine Ridge calcule 190 à l’appui sur Entrée, cliquer la cellule affiche la formule pendant que 190 reste affiché, puis la supprimer restaure la cellule vide"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "Le tableau fictif Regional sales d’Univer Sheets où le menu déroulant du filtre Region efface la sélection et coche West uniquement pour que Confirm ne laisse que les trois commandes West, puis Select All et Confirm restaurent les neuf commandes"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "Univer Sheets 0.6.6 en boucle locale dans une page de devis fictive Northwind Furniture où changer la quantité Oak side chair de 4 à 5 met à jour le total en direct à $3,360 et l’acompte à $1,008 à côté de la feuille, puis annuler restaure $3,140"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "Univer Sheets 1.6.3 en boucle locale avec un tableau de ventes régionales fictif sélectionné où l’entrée Quick pivot au clic droit ouvre la barre latérale de l’extension gratuite avec les champs Region, Month et Sales inférés, Update pivot écrit la feuille de totaux avec Grand Total 3,767, puis Annuler revient à la feuille d’origine"
     }
   }
 }

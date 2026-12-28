@@ -35,7 +35,7 @@ export const capcutAlternatives: AlternativesGuide = {
       good: [
         "**Start with a template on your phone.** Replace the photos and clips in an existing design with your own.",
         "**Add captions wherever you edit.** CapCut has automatic captions on phones, computers and the web. On desktop and web you can also import a subtitle file.",
-        "**Exports finish quickly.** A one-minute video took 4.8 seconds on a Mac, the fastest of the five editors we timed.",
+        "**Exports finish quickly.** CapCut exported a one-minute video in under five seconds on a Mac, faster than the other four editors.",
       ],
       bad: [
         "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. Some automatic caption options also require Pro.",
@@ -162,7 +162,7 @@ export const capcutAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Subtitles can run past the last shot.** If an imported subtitle file is longer than your edit, the export can keep playing over a black screen.",
-          "**There are no ready-made templates.** Concat’s template gallery starts empty, and while you can save a project as a template, we haven’t tried reusing one.",
+          "**There are no ready-made templates.** You can build your own in Concat. Swapping in new footage kept the titles, dissolve and fixed clip from the original edit.",
           "**There’s no current iPhone build.** Concat runs on Windows, Mac, Linux and Android, but iPhone builds stopped after 0.2.12.",
         ],
         quotes: [
@@ -410,7 +410,7 @@ export const capcutAlternatives: AlternativesGuide = {
         intro:
           "FilmCraft suits **short videos you’ll finish yourself**. Its makers still call it an alpha, and timelines from other editors haven’t carried over cleanly.",
         good: [
-          "**Drag along the timeline and the picture follows.** Of the five editors we timed, FilmCraft’s Mac app was by our clock the quickest to bring in footage and second only to Concat at opening a project. We haven’t timed the web edition Get installs.",
+          "**Drag along the timeline and the picture follows.** FilmCraft’s Mac app imported footage fastest among the five editors. Only Concat opened the project sooner. We haven’t timed the web edition Get installs.",
           "**Keep captions editable.** We corrected an imported subtitle and could still edit it after reopening the project. You can burn the words into the video or save a separate subtitle file.",
         ],
         bad: [
@@ -496,7 +496,11 @@ export const capcutAlternatives: AlternativesGuide = {
         {
           app: "Shotcut",
           cells: [
-            { status: "unknown", text: "No documented import" },
+            {
+              status: "missing",
+              text: "No CapCut import listed",
+              source: "https://www.shotcut.org/features/",
+            },
             { status: "verified", text: "SRT supported" },
             "No documented way to open CapCut projects directly; an unfinished edit has to be rebuilt from source footage.",
           ],

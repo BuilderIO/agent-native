@@ -81,20 +81,20 @@
       "t": "**Les détourages et les grandes suppressions demandent du travail manuel.** Une petite étoile a disparu proprement, mais la suppression d’un bus a laissé une zone irrégulière à réparer avec le tampon de duplication."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "e21eb41baf04",
-      "t": "**Les courbes tracées rapidement peuvent être anguleuses.** Un petit pinceau dur a laissé des coins là où Photoshop dessinait une ligne lisse, même si les grands pinceaux doux fonctionnaient bien."
+      "h": "136b0e846214",
+      "t": "**Les traits rapides peuvent paraître dentelés dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Une courbe rapide dans l’édition web paraissait lisse."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "La nébuleuse Bug dans PhotoCraft avec le réglage rouge masqué"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Une scène de port fictive ouverte dans PhotoCraft avec un calque de réglage Luminosité et contraste. Faire passer Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
+      "h": "c9601c587c8c",
+      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Une scène de port fictive ouverte dans PhotoCraft avec un calque de réglage Luminosité et contraste. Faire passer Luminosité de 0 à 64 éclaircit l’image, puis la ramener à 0 rétablit l’image de départ."
+      "h": "c9601c587c8c",
+      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -113,16 +113,16 @@
       "t": "Photoshop a supprimé l’arrière-plan autour du hibou en un seul clic"
     },
     "rev:photocraft:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor a exporté un PNG pleine taille en environ la moitié du temps** de PhotoCraft sur le même Mac. Compositor a aussi ouvert et enregistré un PSD en calques plus vite, de moins d’une demi-seconde par tâche."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor a ouvert un PSD de 604 MB et exporté un PNG pleine taille en environ la moitié du temps** que PhotoCraft a mis sur le même Mac. Il a aussi enregistré un PSD en couches plus rapidement, d’environ un tiers de seconde."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
       "t": "Avec une formule annuelle US, Photoshop coûte $22.99 par mois seul ou $19.99 par mois avec Lightroom."
     },
     "rev:photocraft:method[1][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop sert de référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:photocraft:method[2][0]": {
       "h": "930322083d34",
@@ -141,8 +141,8 @@
       "t": "Get installe l’édition web distribuée par Agent-Native. Nous avons ouvert les modèles Photoshop dans l’édition web, et les petits fichiers d’exemple et les affiches dans l’application Mac de PhotoCraft. Nous avons développé une photo RAW dans l’édition web et dix avec l’outil en ligne de commande de l’application Mac. Pour vérifier les couleurs, nous avons désactivé un calque Teinte/Saturation dans une photo Hubble avec calques, dans les deux applications Mac, puis comparé les images. Le tableau des fonctionnalités renvoie à nos tests et à la documentation des créateurs."
     },
     "rev:photocraft:method[5][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "Nous avons utilisé l’application Mac pour les coups de pinceau, les détourages, la suppression d’objets et le remplacement d’images dans les objets dynamiques. Nous avons conservé les réglages par défaut pour les détourages, les suppressions d’objets et les remplacements. "
+      "h": "985d4ff51243",
+      "t": "Nous avons comparé les traits de pinceau avec Photoshop en utilisant l’application Mac de PhotoCraft. Nous avons aussi tracé une courbe rapide dans l’édition web, où les réglages de taille et de dureté ne modifiaient pas le trait. Nous avons utilisé l’application Mac pour les détournages, la suppression d’objet et les échanges Smart Object. Nous avons conservé les réglages par défaut pour les détournages, la suppression d’objet et les échanges."
     },
     "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
@@ -193,8 +193,8 @@
       "t": "La note de compatibilité de PhotoCraft porte sur 19 modèles publiés."
     },
     "rev:photocraft:method[10][0]": {
-      "h": "14199c9f22e4",
-      "t": "Images : un pinceau dur a laissé des coins dans les boucles que nous avons dessinées rapidement ; avec un pinceau doux, le trait était lisse. Un clic a laissé une grande partie de l’arrière-plan autour de la chouette ; tracer un rectangle a aidé, mais nous avons quand même dû nettoyer les bords. Photoshop a gardé des boucles lisses, même lorsque nous avons dessiné rapidement avec un petit pinceau dur."
+      "h": "88228928ff72",
+      "t": "Dans PhotoCraft pour Mac, un clic a laissé une grande partie de l’arrière-plan autour du hibou. Tracer un cadre a aidé, mais nous avons quand même dû nettoyer les bords."
     },
     "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
@@ -217,16 +217,12 @@
       "t": "Voir les 26 résultats"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "Les traits de pinceau sont-ils lisses ?"
+      "h": "1f60b98faff2",
+      "t": "À quel point les courbes dessinées à la souris sont-elles fluides ?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**Les gros pinceaux doux donnaient des traits lisses, mais les courbes rapides avec un petit pinceau dur sortaient anguleuses.** Nous avons utilisé uniquement une souris."
-    },
-    "rev:photocraft:story:brush-strokes.credit[0]": {
-      "h": "4dabf5d903d5",
-      "t": "Une souris ou un stylet qui transmet plus de positions peut tracer des courbes plus fluides."
+      "h": "86a94df38b6a",
+      "t": "**Dans PhotoCraft pour Mac, un gros pinceau doux nous a donné des courbes lisses.** Avec un petit pinceau dur, les boucles serrées tracées rapidement à la souris sont sorties anguleuses. Photoshop a conservé des boucles lisses."
     },
     "rev:photocraft:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -261,8 +257,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "Peut-il supprimer un objet d’une photo ?"
+      "h": "99914add5936",
+      "t": "PhotoCraft comble-t-il bien le vide après la suppression d’un objet ?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,12 +729,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "Dans l'édition web de PhotoCraft, faire glisser Object Selection autour du même hibou a conservé l'œil et le bec, mais a manqué les deux touffes auriculaires et le corps ; l'ajout d'un masque de calque masque le reste."
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "Dans l'édition web de PhotoCraft, Object Selection a conservé l'œil et le bec du hibou, mais a manqué les deux touffes auriculaires et le corps. Un masque de calque masque le reste, puis Undo restaure la photo."
+      "h": "e896984049a5",
+      "t": "Dans l’édition web de PhotoCraft, la sélection d’objet a conservé l’œil et le bec du hibou, mais a manqué les deux touffes d’oreilles et le corps. L’application d’un masque de calque masque tout ce qui se trouve en dehors de cette sélection."
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
@@ -747,6 +739,22 @@
     "rev:photocraft:story:cutouts.b[3].img[0].detail": {
       "h": "498b3f19aa47",
       "t": "avec un rectangle"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].t[0]": {
+      "h": "2f360b4f0e3c",
+      "t": "Dans l’édition web que vous obtenez ici, un trait rapide à la souris paraissait lisse. Modifier les réglages du pinceau ne modifiait pas le trait, nous n’avons donc pas pu comparer les pinceaux durs et doux à cet endroit."
+    },
+    "rev:photocraft:story:brush-strokes.clip.alt": {
+      "h": "be818efaafa0",
+      "t": "L’éditeur web PhotoCraft sur un canevas blanc vierge avec l’outil Pinceau sélectionné où glisser sur le canevas peint une courbe en S noire lisse et met à jour l’histogramme, puis annuler vide le canevas jusqu’au blanc"
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "14b2225b4fec",
+      "t": "L’éditeur web PhotoCraft en boucle locale avec une forme de rectangle noir synthétique où glisser un cadre Object Selection et ajouter un masque de calque masque tout ce qui est hors du détourage sur transparence en damier, puis annuler restaure le rectangle sur blanc"
+    },
+    "rev:photocraft:story:removing-objects.clip.alt": {
+      "h": "f8c755c8441d",
+      "t": "Éditeur web PhotoCraft avec une photo de ciel synthétique où le Pinceau correcteur localisé supprime une petite tache de poussière sombre dans le ciel dégagé, puis Annuler restaure l’image d’origine avec la tache"
     }
   }
 }

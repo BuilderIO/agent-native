@@ -229,8 +229,8 @@
       "t": "**如果你还需要继续编辑，就别用它。** FilmCraft 无法打开 Premiere 项目，我们从 Premiere 导出的时间线也没有一条能正确打开。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
-      "h": "e383a0cdefd4",
-      "t": "你得到的是没有画面的剪切，告诉 FilmCraft 去哪里找素材也无法找回我们的画面。在这一例中，片段在左侧播放，但剪辑用不了它。"
+      "h": "7904b2d3b615",
+      "t": "剪辑传递过去了，但画面没有。重新链接素材也没能把画面带回时间轴。"
     },
     "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
       "h": "91628e684a9d",
@@ -301,8 +301,8 @@
       "t": "FilmCraft 不用插件也能调整镜头色彩吗？"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "b30fa71568b1",
-      "t": "**用于基本校正，可以。**示波器会像在 Premiere 中一样显示在镜头旁边，因此调整画面时可以观察高光。\n\n阴影、中间调和高光各有独立色轮，不过我们只查看了示波器。\n\n**如果某种视觉效果依赖 OpenFX 插件，就需要重新制作**，因为 FilmCraft 无法加载这类插件。"
+      "h": "c243faab39fa",
+      "t": "**调整镜头时请留意示波图。** 在 FilmCraft 网页编辑器中，移动 Temperature 滑块会改变山脉的颜色，并让画面旁边的红色和蓝色波形图随之偏移。\n\nMac 截图显示 2 个编辑器中的瀑布相同。FilmCraft 还为阴影、中间调和高光分别设有色轮。我们尚未试用这些色轮。\n\n**依赖 OpenFX 插件实现的效果需要重新构建**，因为 FilmCraft 无法加载这类插件。"
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -349,12 +349,12 @@
       "t": "CC BY-SA 3.0 IGO"
     },
     "rev:filmcraft:story:audio.heading": {
-      "h": "6c18a3bb4008",
-      "t": "FilmCraft 有专业的音频混音器吗？"
+      "h": "75675e029b4b",
+      "t": "有人开始说话时，我能调低音乐声吗？"
     },
     "rev:filmcraft:story:audio.body": {
-      "h": "837467ffa830",
-      "t": "**可以，而且操作会让你想起 Premiere。** 你可以在播放时降低人声下的音乐，再在时间线上修正推子移动。我们没有亲自录制过混音。\n\n**音频插件无法保留。** FilmCraft 无法加载 VST3 或 Audio Units，所以依赖这些插件的混音需要重做。"
+      "h": "6750526c4ff5",
+      "t": "与 Premiere 一样，**您可以在播放时调低音乐，并在时间线上编辑推子动作。**我们尚未自己录过一遍混音。\n\n**音频插件会被留置在外。**FilmCraft 无法加载 VST3 或 Audio Units，因此依赖这些插件的混音需要重建。"
     },
     "rev:filmcraft:story:audio.img[0].alt": {
       "h": "876f51a69c01",
@@ -621,8 +621,12 @@
       "t": "我们在 Premiere Pro 27.0.1 中试用了字幕、SRT 文件、颜色控制、关键帧、单帧蒙版和时间线导入。我们还通过菜单和文档检查了其他控件。"
     },
     "rev:filmcraft:method[19][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro 是其自身格式的参照标准，因此我们没有单独测试。总体评分按满分计算。"
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft 的 Color Grading 工作区正在调整山景片段 Dawn.mp4 的 Basic Correction Temperature（-55.2），旁边显示实时 RGB Parade 示波器。"
     }
   }
 }

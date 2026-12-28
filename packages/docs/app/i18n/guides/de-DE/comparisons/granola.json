@@ -458,8 +458,8 @@
       "t": "Meetily und Yogurt laden ein Modell herunter, das sie für Sie schreibt. Für Anarlog richten Sie ein separates Programm wie Ollama oder LM Studio ein oder nutzen Apple Intelligence auf einem unterstützten Mac. Granolas Zusammenfassungen werden online geschrieben."
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "f5d630d2e94f",
-      "t": "Halten Sie in Anarlog die Aufnahme an und wählen Sie den Bleistift über dem Transkript. Unsere Korrektur und Jons Name waren nach einem Neustart noch da. Wir fanden keinen Weg, dies in Yogurt oder Meetily zu tun, deren Nutzer seit March 2026 danach gefragt haben. Die Hilfe-Seite von Granola sagt, Sie können Teile eines Transkripts kopieren oder löschen, erwähnt aber nicht, ein Wort zu ändern."
+      "h": "6946361e504a",
+      "t": "Halten Sie in Anarlog die Aufnahme an und wählen Sie den Bleistift über dem Transkript. Unsere Korrektur und Jons Name waren nach einem Neustart noch da. Wir fanden keinen Weg, dies in Yogurt oder Meetily zu tun, deren Nutzer seit March 2026 danach gefragt haben. In Granola für Mac 7.971.5 blieb ein markiertes Wort beim Überschreiben unverändert, und wir fanden keine Funktion zum Bearbeiten des Transkripts."
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
@@ -692,6 +692,18 @@
     "alt:granola:app:meetily.slides[2].caption": {
       "h": "9b3621036814",
       "t": "Jede Zeile hat eine Zeit, aber keinen Namen."
+    },
+    "alt:granola:app:meetily.rev.bad[4]": {
+      "h": "dc13d852614a",
+      "t": "**Die automatische Zusammenfassung erschien nicht immer.** Wir nahmen mit Meetily 0.5.1 auf einem Mac mehrmals eine zehnminütige Testbesprechung auf. Laut Protokoll waren zwei Zusammenfassungen etwa 69 und 79 Sekunden nach dem Klick auf Stopp fertig. Zweimal stoppten wir über die Menüleiste und sahen auch nach 11 Minuten keine Zusammenfassung. Warum, wissen wir nicht. Für eine Geschwindigkeitsnote gab es zu wenige vergleichbare Durchläufe."
+    },
+    "alt:granola:app:meetily.slides[3].clip.alt": {
+      "h": "022c1ce00bd3",
+      "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, wobei der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "022c1ce00bd3",
+      "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, wobei der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
     }
   }
 }

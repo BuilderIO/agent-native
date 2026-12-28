@@ -97,6 +97,15 @@ export function reviewReport(review: AppGuide) {
       tested: indices.flatMap((i, index) =>
         row.tested?.includes(i) ? [index] : [],
       ),
+      // These point at columns too, so they move with them.
+      ...(row.reasons && {
+        reasons: indices.map((i) => row.reasons?.[i] ?? ""),
+      }),
+      ...(row.shown && {
+        shown: indices.flatMap((i, index) =>
+          row.shown?.includes(i) ? [index] : [],
+        ),
+      }),
     })),
   };
   const shared = fieldwork?.trial;

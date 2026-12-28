@@ -137,8 +137,8 @@
       "t": "**你的项目可以继续保留各自的空间。**Zen 表示可以导入 Arc 的空间、固定标签页、文件夹和标签页名称。Zen 表示，你可以为每个空间设置独立的登录信息，也可以在当前阅读页面上方打开链接。"
     },
     "alt:arc:app:zen.bad": {
-      "h": "76efd4044e10",
-      "t": "**你的 Chrome 扩展无法跟着迁移。**Zen 使用 Firefox 附加组件，也没有手机应用。Zen 表示，在我们评测的 Mac 和 Windows 版本中，Netflix 等受保护的视频无法播放。"
+      "h": "62a7bc83ef78",
+      "t": "**你的 Chrome 扩展无法保留。** Zen 使用 Firefox 附加组件，且没有手机应用。两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。"
     },
     "alt:arc:app:zen.slides[0].alt": {
       "h": "15ca3e86dae9",
@@ -169,8 +169,8 @@
       "t": "**你的 Chrome 扩展无法跟着迁移。**很多扩展都有 Firefox 版本，但并非全部。有位迁移后一直使用 Zen 的用户表示，有些扩展的体验会变差。"
     },
     "alt:arc:app:zen.rev.bad[1]": {
-      "h": "63524743a41f",
-      "t": "**Netflix 需要使用其他浏览器。** Netflix、Disney+、Prime Video 和 Spotify 的网页播放器在我们评测的 Mac 和 Windows 版本中无法使用，Zen 的说明指出修复版本位于预览版中。"
+      "h": "cc092ca14b0e",
+      "t": "**我们没有在 Zen 中试用 Netflix 本身。** 在 Mac 上的 1.28b 中，一个受保护的测试视频可以播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
     },
     "alt:arc:app:zen.rev.bad[2]": {
       "h": "3d515abb0cb3",
@@ -393,12 +393,12 @@
       "t": "预期情况"
     },
     "alt:arc:compat.table.row[0].c[0]": {
-      "h": "a40124bd38c9",
-      "t": "Zen 有此描述，未经测试"
+      "h": "47645f0e523f",
+      "t": "Zen 列出了此导入功能"
     },
     "alt:arc:compat.table.row[0].c[1]": {
-      "h": "7f7e83305f1b",
-      "t": "导入代码中有此功能，未经测试"
+      "h": "8f64302e6e24",
+      "t": "见于 Zen 的导入代码"
     },
     "alt:arc:compat.table.row[0].c[2]": {
       "h": "f7f7cf79cc65",
@@ -409,8 +409,8 @@
       "t": "工作区不会导入"
     },
     "alt:arc:compat.table.row[1].c[1]": {
-      "h": "bc1c29a467ae",
-      "t": "尚未确认"
+      "h": "142581f8e8ee",
+      "t": "代码中没有 Arc 导入"
     },
     "alt:arc:compat.table.row[1].c[2]": {
       "h": "169962a28a3f",
@@ -485,8 +485,8 @@
       "t": "**如果你使用 Arc 是因为它的空间、固定标签页和链接预览，就优先选择 Zen。**\n\n**如果你依赖 Chrome 扩展程序，或想在手机上使用同一款浏览器，就选择 Brave。**\n\n**如果你想从 Arc 导入密码和扩展程序，并且愿意继续使用同一家公司，就选择 Dia。**"
     },
     "cmp:arc:method": {
-      "h": "c62b52b8efb1",
-      "t": "最后更新于 2026年12月。功能表涵盖 Arc、Zen 和 Brave。其答案来自各厂商的网站、文档、发布说明和公开代码，以及关于 Arc 的公开报道。我们于 2026年12月23日亲自测试了 Brave 1.101.68 的旧标签页、链接预览和在指定工作区打开链接功能。我们于 2026年12月23日亲自在 Zen 1.27.1b 中试用了 Zen 的 Glance 功能：按住 Shift 点击在页面上打开了我们的测试链接。Zen 的工作区路由规则和受保护视频的修复来自其 1.28b 发布说明，该版本晚于我们评测的 1.27.1b 构建。关于 Arc 关闭的全部信息均来自其厂商网站，该网站是在 Arc 关闭当天查看的。由于 Arc 已经关闭，我们无法使用 Arc，也无法尝试将内容导入 Zen。我们将书签和跨电脑同步排除在功能表之外，因为我们无法在 Arc 中核查这些功能。Zen 可以导入什么内容来自其发布说明和源代码。该清单反映了部分 Arc 用户的需求，例如将 Arc 工作区迁移过来，因此这些评分与我们 Chrome 页面上的评分有所不同。Zen 的视频答案适用于 Mac 和 Windows。Brave 不支持 Arc 工作区的结论来自 1.101.67 版本中的 Mac 导入代码。有两行未给 Arc 任何分数。我们无法验证 Netflix 播放效果，且从 Arc 导入工作区仅适用于你切换到的浏览器。"
+      "h": "2f92fb2c15e8",
+      "t": "最后更新于 2026年12月。功能表涵盖 Arc、Zen 和 Brave。其答案来自各厂商的网站、文档、发布说明和公开代码，以及关于 Arc 的已发表报道。我们于 2026年12月23日亲自测试了 Brave 1.101.68 的旧标签页、链接预览和在所选空间中打开链接等功能。我们于 2026年12月23日亲自在 Zen 1.27.1b 中试用了 Zen 的 Glance 功能：Shift 点击可在页面上方打开我们的测试链接。Zen 的空间路由规则来自其 1.28b 发布说明。12月27日，我们还在 Mac 上用 Zen 1.28b（比我们评测的 1.27.1b 更新的版本）和 Brave 1.101.68 播放了公开的 Widevine 测试视频。关于 Arc 关闭的一切内容均来自其厂商的网站，阅读于其关闭当天。由于 Arc 已经关闭，我们无法使用 Arc 或尝试导入到 Zen 中。我们将书签和电脑间同步排除在功能表之外，因为我们无法在 Arc 中核查这些功能。Zen 导入什么内容来自其发布说明和源代码。该列表反映了部分 Arc 用户的期望，例如将 Arc 空间迁移过来，因此这些评分与我们 Chrome 页面上的评分不同。视频检查仅涵盖 Mac。Brave 对 Arc 空间的否定选项来自 1.101.67 版本中的 Mac 导入代码。我们还打开了 Zen 1.28b 和 Brave 1.101.68 的导入窗口。有两行未给 Arc 任何分数。我们无法核实 Netflix 的播放情况，而从 Arc 导入空间仅适用于你切换到的浏览器。"
     },
     "cmp:arc:row:a-space-for-each-project.note": {
       "h": "7954db48262c",
@@ -529,12 +529,12 @@
       "t": "Zen：这也叫 Boosts。Brave：需要使用扩展程序。"
     },
     "cmp:arc:row:netflix-and-other-protected-video.note": {
-      "h": "e776ca6b8d20",
-      "t": "Zen 说它的较新预览版能播放受保护视频，我们还没有测试。Brave 说它会在安装 Widevine 之前先询问，Widevine 是 Netflix 用于受保护视频的组件。Arc 是否播放了 Netflix 和其他受保护视频，我们能读到的页面上没有说明，而且 Arc 已经无法试用了。"
+      "h": "85b5d3b5660e",
+      "t": "一个受保护的测试视频在 Mac 上的 Zen 1.28b 和 Brave 1.101.68 中可以播放。Brave 需要先开启 Widevine。我们没有试用 Netflix 本身。Zen 曾表示 1.27.1b 无法播放受保护视频。Arc 无法测试：在 Mac 上全新安装 Arc 1.178.2 后只显示告别信息，没有任何登录方式。"
     },
     "cmp:arc:row:your-arc-spaces-imported.note": {
-      "h": "d3ef42d8b295",
-      "t": "Brave 的代码列出了 Mac 导入器会迁移哪些内容，其中没有 Arc 空间。Arc：这是关于离开 Arc 的内容，所以不适用。"
+      "h": "486d4bfa5dbb",
+      "t": "在 Mac 上，Zen 1.28b 将 Arc 列为导入来源，包含空间和固定标签页。Brave 1.101.68 只提供 Google Chrome 和书签文件。由于全新安装的 Arc 无法登录，我们无法迁移真实的空间。Arc：这是关于离开 Arc 的内容，所以不适用。"
     },
     "cmp:arc:fb[0].love": {
       "h": "bd22666ddc63",
@@ -807,6 +807,14 @@
     "alt:arc:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen 将一篇关于行道树的文章向下滚动到温度图表，然后再向上回到顶部附近。"
+    },
+    "cmp:arc:row:netflix-and-other-protected-video.reasons.why[0]": {
+      "h": "9c4839f2497c",
+      "t": "Arc 已停运"
+    },
+    "cmp:arc:row:your-arc-spaces-imported.reasons.why[0]": {
+      "h": "9c4839f2497c",
+      "t": "Arc 已停运"
     }
   }
 }

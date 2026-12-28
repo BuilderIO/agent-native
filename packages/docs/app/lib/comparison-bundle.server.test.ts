@@ -43,11 +43,11 @@ it("extracts the trials and speed explanations that each comparison uses", () =>
 });
 
 it("requires a current local explanation for a grade borrowed from another comparison", async () => {
-  const slug = "miro";
+  const slug = "lucidchart";
   const locale = "de-DE";
   const source = bundles.loadGuideI18n(locale, "comparison", slug);
   assert(source);
-  const key = "cmp:miro:speed[Excalidraw]";
+  const key = "cmp:lucidchart:speed[Excalidraw]";
   const note = comparisonBundleInput(slug).speedNotes.Excalidraw;
   assert(typeof note === "string" && note.length > 0);
   const translated = "Der Test verglich Excalidraw mit tldraw.";
@@ -60,7 +60,7 @@ it("requires a current local explanation for a grade borrowed from another compa
       const page = await loader({
         params: { slug, locale },
         request: new Request(
-          "https://www.agent-native.com/de-de/apps/alternatives/miro/",
+          "https://www.agent-native.com/de-de/apps/alternatives/lucidchart/",
         ),
       });
       assert("title" in page);
@@ -79,16 +79,17 @@ it("requires a current local explanation for a grade borrowed from another compa
   expect(hidden.notes).not.toContain("Excalidraw: " + translated);
 });
 
+// oracle-change: Notion’s grades carry no note now that it was timed itself, so Arc’s apps do the job here.
 it("shares one translated explanation between the apps it covers", async () => {
   const page = await loader({
-    params: { slug: "photoshop", locale: "de-DE" },
+    params: { slug: "arc", locale: "de-DE" },
     request: new Request(
-      "https://www.agent-native.com/de-de/apps/alternatives/photoshop/",
+      "https://www.agent-native.com/de-de/apps/alternatives/arc/",
     ),
   });
   assert("title" in page);
   const shared = page.scores?.filter(
-    (row) => row.id === "photocraft" || row.id === "compositor",
+    (row) => row.id === "zen" || row.id === "brave",
   );
   assert(shared?.length === 2);
   const notes = shared.map((row) =>
@@ -99,11 +100,11 @@ it("shares one translated explanation between the apps it covers", async () => {
   expect(notes[1]).toBe(note);
   const lines = page.translatedSpeedNotes.filter((line) => line.includes(note));
   expect(lines).toHaveLength(1);
-  expect(lines[0]).toContain("PhotoCraft");
-  expect(lines[0]).toContain("Compositor");
+  expect(lines[0]).toContain("Zen");
+  expect(lines[0]).toContain("Brave");
 });
 
-it("keeps every English speed grade on each translated review with current notes", async () => {
+it("resolves feature tables and keeps speed grades on translated reviews with current notes", async () => {
   for (const review of reviews) {
     const english = await loadLocalizedReview("en-us", review.id);
     assert(english);
@@ -111,6 +112,8 @@ it("keeps every English speed grade on each translated review with current notes
       if (locale === "en-US") continue;
       const result = await loadLocalizedReview(locale.toLowerCase(), review.id);
       assert(result);
+      const names = "featureNames" in result ? result.featureNames : undefined;
+      expect(names?.length ?? 0).toBeGreaterThan(0);
       const table = gradeCoverage([
         appValues(guideScore(result.score)),
         originalValues(result.originalScores),

@@ -93,8 +93,8 @@
       "t": "O Conductor recebe metade dos pontos por tarefas na nuvem, que exigem pelo menos um plano Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "edddb471fac2",
-      "t": "Comparamos o T3 Code 0.1.17 (Beta) com o Conductor 0.107.2 em dezembro de 2026. O que dizemos sobre os dois aplicativos vem da documentação dos desenvolvedores e de pessoas que os utilizam.\n\nNesta análise, abrimos o T3 Code apenas para capturar a imagem da caixa de mensagem. Um teste separado, feito com scripts, sobre como ele se recupera de uma edição malsucedida está na nossa página de metodologia e não conta aqui.\n\nNão usamos uma conta do Conductor."
+      "h": "fbb3e46596af",
+      "t": "Comparamos o T3 Code 0.1.17 (Beta) com o Conductor 0.107.2 em dezembro de 2026. O que dizemos sobre os dois aplicativos vem da documentação dos desenvolvedores e de pessoas que os utilizam.\n\nNesta análise, capturamos a imagem da caixa de mensagem do T3 Code e o cronometramos contra o Conductor. Um teste separado, feito com scripts, sobre como ele se recupera de uma edição malsucedida está na nossa página de metodologia e não conta aqui.\n\nUsamos uma conta gratuita do Conductor no teste de velocidade. Em 27 de dezembro, também testamos a importação de histórico do T3 Code em um perfil novo. O chat importado do Codex lembrou uma palavra-código anterior à troca. Não testamos chats do Claude Code vindos do Conductor."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -113,8 +113,8 @@
       "t": "É possível transferir seus projetos do Conductor para o T3 Code?"
     },
     "rev:t3:compat.body": {
-      "h": "ca8b811731cf",
-      "t": "**Conclua no Conductor as conversas importantes antes de trocar.** Se você importar um chat do Claude Code ou Codex do computador, envie os anexos novamente para o agente."
+      "h": "a9198d8602fd",
+      "t": "**Feche o Conductor antes de continuar um chat importado do Codex.** Enquanto o Conductor estava aberto, o Codex não aceitava nossa próxima mensagem. Se você importar um chat do Claude Code ou Codex do computador, envie os anexos novamente para o agente."
     },
     "rev:t3:compat.evidence": {
       "h": "20949017b7d1",
@@ -153,24 +153,24 @@
       "t": "**O T3 Code diz que pode importá-los do seu computador.**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "d16948e73a68",
-      "t": "Não verificado"
+      "h": "deb0147a950c",
+      "t": "Parcialmente"
     },
     "rev:t3:compat.table.row[2].c[1]": {
-      "h": "235bf1e7ee13",
-      "t": "Não conseguimos confirmar se o T3 Code encontra uma conversa iniciada no Conductor."
+      "h": "73950edccff2",
+      "t": "Importamos um chat inacabado do Codex. Depois de fechar o Conductor, conseguimos continuá-lo no T3 Code. O prompt, a resposta, o modelo, a pasta e a branch foram preservados. O comando em execução, o estado interrompido e a configuração de esforço High não foram. O T3 Code exibiu as instruções ocultas do Conductor como se fossem nossas próprias mensagens e as usou como título do chat."
     },
     "rev:t3:story:copies.heading": {
       "h": "a063779bf693",
       "t": "O T3 Code pode dar a cada tarefa uma cópia própria do projeto?"
     },
     "rev:t3:story:copies.b[0].t[0]": {
-      "h": "22988d4b343c",
-      "t": "**Sim, mas você precisa pedir.** O Conductor cria automaticamente uma cópia para cada tarefa."
+      "h": "9f859d440d0a",
+      "t": "**Escolha Nova worktree para dar a uma tarefa a própria cópia.** O Conductor faz isso automaticamente."
     },
     "rev:t3:story:copies.b[1].t[0]": {
-      "h": "a14b874a6dee",
-      "t": "**O T3 Code começa na cópia que você já tem**, então dois agentes podem acabar alterando os mesmos arquivos. Antes de enviar a segunda tarefa, escolha New worktree abaixo da caixa de mensagem ou defina essa opção como padrão do projeto."
+      "h": "22e858933566",
+      "t": "**O checkout atual compartilha os arquivos que você já está editando.** Esse é o padrão, então dois agentes podem alterar os mesmos arquivos. Troque a configuração abaixo da caixa de mensagem antes de começar a segunda tarefa, ou defina Nova worktree como padrão do projeto."
     },
     "rev:t3:story:copies.b[2].img[0].alt": {
       "h": "78e54a997079",
@@ -213,8 +213,8 @@
       "t": "É possível enviar uma solicitação para vários modelos?"
     },
     "rev:t3:story:several-models.b[0].t[0]": {
-      "h": "5f410d0f28cf",
-      "t": "**Sim. Em um projeto Git, escolha vários modelos com Shift-clique no seletor de modelos de uma nova conversa.** Cada modelo trabalha no mesmo comando em uma conversa própria e em uma cópia própria do projeto. Depois, você compara os resultados."
+      "h": "8dc809536d65",
+      "t": "**Cada modelo recebe o mesmo prompt e uma cópia separada do projeto.** Em um projeto Git, inicie uma thread e clique com Shift em vários modelos no seletor. As respostas deles chegam em threads separadas para você comparar."
     },
     "rev:t3:story:several-models.credit[0]": {
       "h": "949b2bad4e06",
@@ -440,14 +440,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/t3:Conductor:Performance.s": {
-      "h": "f87c0c9377d3",
-      "t": "Não conseguimos cronometrar o Conductor 0.107.2 porque a primeira tela só permitia continuar criando uma conta, então não foi possível abrir um projeto sem uma conta."
-    },
-    "gr:reviews/t3:Conductor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "rev:t3:note:several-agents": {
       "h": "cd5186cb4278",
       "t": "O Conductor inclui os agentes. O T3 Code pode instalar o Claude Code e o Codex para você. Você adiciona o OpenCode por conta própria."
@@ -525,28 +517,56 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "a616ff16229d",
-      "t": "O T3 Code imprimiu quatro milhões de linhas em 1.20 segundos e o Emdash levou 2.29 segundos. O T3 Code também reabriu o projeto mais cedo."
+      "h": "e8df90b67aa8",
+      "t": "O Conductor reabriu e clonou um projeto mais cedo. O T3 Code mostrou um arquivo muito grande no terminal bem mais cedo."
     },
     "rev:t3:perfText.summary": {
-      "h": "a616ff16229d",
-      "t": "O T3 Code imprimiu quatro milhões de linhas em 1.20 segundos e o Emdash levou 2.29 segundos. O T3 Code também reabriu o projeto mais cedo."
+      "h": "e8df90b67aa8",
+      "t": "O Conductor reabriu e clonou um projeto mais cedo. O T3 Code mostrou um arquivo muito grande no terminal bem mais cedo."
     },
     "rev:t3:perfText.scope": {
       "h": "d2a466439f03",
       "t": "Cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
     },
     "rev:t3:perfText.method": {
-      "h": "f71dbc963d25",
-      "t": "Usamos o T3 Code Beta 0.1.17 e o Emdash 1.2.24 com um projeto Git local de exemplo em um Mac M4 com 16 GB de memória e macOS 26.6.2. Deixamos a rede ligada, mas não fizemos chamadas a modelos nem pushes. Somamos 12 ciclos, do clique para abrir um terminal até o novo prompt receber o foco e do fechamento até o prompt original voltar a receber o foco, incluindo a confirmação do T3 Code. Cronometramos a impressão de um arquivo de 88 MB, do Enter até a última linha e um prompt novo. Depois de sair, cronometramos cada abertura até o nome do projeto aparecer e o controle do terminal ficar utilizável. O Emdash restaura o terminal automaticamente. No T3 Code, você clica para abri-lo. Verificamos o prompt depois de cronometrar. O T3 Code foi primeiro nas rodadas ímpares. Adicionamos as rodadas quatro e cinco porque um terminal levou 1.05 segundos para abrir na rodada dois, elevando o total dessa rodada a 2.15 segundos. Mantivemos as cinco rodadas, incluindo a variação de 91.7% nessa tarefa."
+      "h": "8eedb6aff191",
+      "t": "Usamos o T3 Code Beta 0.1.17 e o Conductor 0.107.2 em um Mac M4 com 16 GB de memória e macOS 27.0.1, alternando qual começava. Gravamos a tela a 60 quadros por segundo e cronometramos cada tarefa de uma tecla ou um clique até a última mudança na janela do app. Para o arquivo, digitamos um comando que mostra um arquivo de 22 MB com 1.000.000 de linhas e cronometramos desde o Return até aparecerem a última linha e um novo prompt. Para reabrir, encerramos os dois apps e cronometramos desde o clique no ícone do Dock até o chat vazio do projeto mais recente ser desenhado. Para clonar, copiamos um projeto de 21.501 arquivos de um servidor Git no mesmo Mac e cronometramos até o chat vazio do novo projeto ser desenhado. Cada rodada adicionou mais um projeto a cada app. No T3 Code, reabrir e clonar terminavam quando o nome do branch aparecia. O terminal do T3 Code é um painel largo na parte de baixo, e o do Conductor é um painel mais estreito na lateral. Adicionar uma pasta de projeto e abrir a lista de alterações levou menos de um segundo nos dois apps, então nenhum dos dois conta."
     },
     "rev:t3:perfText.limits": {
-      "h": "25154db89870",
-      "t": "Testamos o trabalho no terminal local contra o Emdash. O Conductor não entrou no teste e não cronometramos respostas de IA."
+      "h": "81d674f95f3a",
+      "t": "Cronometramos apenas o trabalho no Mac, não respostas de IA."
     },
     "rev:t3:perfText.evidence": {
-      "h": "b766b5aaa688",
-      "t": "Como cronometramos os terminais e cada execução"
+      "h": "79dae7b411bf",
+      "t": "Como cronometramos os dois apps e cada execução"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "e8df90b67aa8",
+      "t": "O Conductor reabriu e clonou um projeto mais cedo. O T3 Code mostrou um arquivo muito grande no terminal bem mais cedo."
+    },
+    "orig:conductor:perf.method": {
+      "h": "8eedb6aff191",
+      "t": "Usamos o T3 Code Beta 0.1.17 e o Conductor 0.107.2 em um Mac M4 com 16 GB de memória e macOS 27.0.1, alternando qual começava. Gravamos a tela a 60 quadros por segundo e cronometramos cada tarefa de uma tecla ou um clique até a última mudança na janela do app. Para o arquivo, digitamos um comando que mostra um arquivo de 22 MB com 1.000.000 de linhas e cronometramos desde o Return até aparecerem a última linha e um novo prompt. Para reabrir, encerramos os dois apps e cronometramos desde o clique no ícone do Dock até o chat vazio do projeto mais recente ser desenhado. Para clonar, copiamos um projeto de 21.501 arquivos de um servidor Git no mesmo Mac e cronometramos até o chat vazio do novo projeto ser desenhado. Cada rodada adicionou mais um projeto a cada app. No T3 Code, reabrir e clonar terminavam quando o nome do branch aparecia. O terminal do T3 Code é um painel largo na parte de baixo, e o do Conductor é um painel mais estreito na lateral. Adicionar uma pasta de projeto e abrir a lista de alterações levou menos de um segundo nos dois apps, então nenhum dos dois conta."
+    },
+    "orig:conductor:perf.limits": {
+      "h": "81d674f95f3a",
+      "t": "Cronometramos apenas o trabalho no Mac, não respostas de IA."
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "79dae7b411bf",
+      "t": "Como cronometramos os dois apps e cada execução"
+    },
+    "rev:t3:story:copies.clip.alt": {
+      "h": "d585a4b8417b",
+      "t": "O T3 Code 0.1.17 beta no Linux com um repositório fictício Fieldnotes onde abrir o seletor de checkout sob o editor destaca New worktree, e selecionar Current checkout restaura o rascunho inicial sem criar nenhum worktree"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "e404b3d50368",
+      "t": "T3 Code em um repositório Git Fieldnotes limpo com o seletor de modelos aberto mostrando Flint 1.1 Free e Muse Ember 1.1 Free ambos marcados, ambos listados no compositor vazio, e New worktree from main selecionado automaticamente, sem nenhum prompt enviado"
+    },
+    "rev:t3:story:several-models.b[1].img[0].detail": {
+      "h": "8ab35adb3477",
+      "t": "Seletor multimodelo"
     }
   }
 }

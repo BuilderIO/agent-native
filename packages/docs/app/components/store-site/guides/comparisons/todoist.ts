@@ -1,10 +1,11 @@
-import { todoistTrial } from "../todoist-performance";
+import { todoistTrial, localTasksTrial } from "../todoist-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const todoist: GuideData = {
   slug: "todoist",
   trial: todoistTrial,
+  additionalTrials: [localTasksTrial],
   grid: {
     apps: ["Todoist", "Super Productivity", "Vikunja"],
     rows: [
@@ -29,7 +30,7 @@ export const todoist: GuideData = {
           "https://super-productivity.com/docs/explanation/repeating-tasks/",
           "https://vikunja.io/help/dates-and-reminders/",
         ],
-        note: "Vikunja can repeat every two weeks or on the same day each month, but not on the third Friday. When we typed “every 2 weeks” in Vikunja, it set the repeat and also set today as the due date.",
+        note: "Vikunja can repeat every two weeks or on the same day each month, but not on the third Friday. In Vikunja, typing “every 2 weeks” made the first task due today and set it to repeat.",
         tested: [2],
       },
       {
@@ -347,7 +348,7 @@ export const todoist: GuideData = {
     ],
     [
       "Can I move my tasks out of Todoist?",
-      "**Yes, both apps offer Todoist importers.** Super Productivity needs a key from Todoist’s settings and can’t read CSV files, though you can still save each project as CSV for your records.",
+      "**Both apps offer Todoist importers**, though we haven’t moved a real account. Super Productivity needs a key from Todoist’s settings and can’t read CSV files.\n\nA CSV copy is still useful for your records. If you import it into Vikunja, check recurring tasks for missing dates.",
       "How to switch from Todoist to Super Productivity",
       "https://super-productivity.com/compare/todoist-vs-super-productivity/",
     ],

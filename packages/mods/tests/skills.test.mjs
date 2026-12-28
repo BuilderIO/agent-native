@@ -67,7 +67,7 @@ printf '%s\\n' "$@" >&2
   report[0].agents = ["Claude Code"];
   report[2].agents = ["Claude Code", "Codex"];
   report[3].agents = ["Codex", "Claude Code"];
-  report[4].agents.push("Claude Code");
+  for (const entry of report.slice(4)) entry.agents.push("Claude Code");
   const partial = install("--yes", "--json");
   assert.equal(partial.status, 1, partial.stdout);
   const receipt = JSON.parse(partial.stdout);

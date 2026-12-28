@@ -141,20 +141,20 @@
       "t": "Qué puedes esperar"
     },
     "rev:immich:compat.table.row[0].c[0]": {
-      "h": "ec7b429bab74",
-      "t": "Migración no probada"
+      "h": "22253ef820dc",
+      "t": "immich-go importa Takeout"
     },
     "rev:immich:compat.table.row[0].c[1]": {
       "h": "913198bb56a6",
       "t": "Guarda los archivos adicionales junto a tus fotos, porque Google Takeout puede colocar comentarios allí. El importador independiente immich-go lee esos archivos."
     },
     "rev:immich:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "8ad0ab937151",
+      "t": "immich-go indica ambos"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "6df1d6c43449",
-      "t": "No hemos comprobado si estos datos se transfieren. Los álbumes y nombres que creas en Immich se guardan en su base de datos, así que **haz una copia de seguridad de esa base de datos junto con las fotos**."
+      "h": "1afff0df43ab",
+      "t": "No lo hemos probado; la guía de immich-go indica ambos. Los álbumes y nombres que crees en Immich están en su base de datos, así que **haz copia de seguridad de ella junto con las fotos**."
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -185,16 +185,16 @@
       "t": "La aplicación para teléfono hace copia de seguridad de los álbumes elegidos cuando la abres y periódicamente en segundo plano, por Wi-Fi de forma predeterminada. Un iPhone decide cuándo pueden ejecutarse las aplicaciones en segundo plano, y algunos teléfonos Android las suspenden para ahorrar energía."
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "43a8e9055d8e",
-      "t": "¿Es fácil compartir álbumes?"
+      "h": "f743e750ab48",
+      "t": "¿Puedo compartir un álbum con familiares que no usan Immich?"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "c3068162edb5",
-      "t": "**Es fácil con las personas que tienen cuenta en tu servidor, pero más difícil con las demás.** Las personas con una cuenta pueden añadir sus propias fotos a un álbum. "
+      "h": "419ae7964031",
+      "t": "**Los invitados pueden usar un enlace si pueden acceder a tu servidor.** Las personas con una cuenta en el servidor pueden añadir sus propias fotos a un álbum. "
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
-      "h": "b94572d9d66c",
-      "t": "Para los demás, puede crear un enlace con contraseña, fecha de caducidad y opción para subir fotos. Los invitados siguen necesitando una forma segura de acceder a su servidor, así que Google Photos es más sencillo si suele enviar álbumes a sus familiares."
+      "h": "7d3f10a90cbf",
+      "t": "Para los invitados, puedes poner una contraseña y una fecha de caducidad al enlace y decidir si permites subidas. Los invitados aún necesitan una forma segura de acceder a tu servidor, así que Google Photos es más sencillo si sueles enviar álbumes a familiares."
     },
     "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",
@@ -505,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos subió las 24 fotos alrededor de 1.5 segundos antes. Immich descargó el álbum en 1.5 segundos, frente a los 8.8 segundos de Google Photos. Crear un álbum llevó unos tres segundos en ambos casos."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos subió 24 fotos aproximadamente un segundo y medio antes. Immich fue mucho más rápido descargando el álbum, terminando en menos de una quinta parte del tiempo. Crear un álbum tomó aproximadamente tres segundos en cualquiera de las dos aplicaciones."
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",
@@ -519,6 +519,10 @@
     "rev:immich:win.alt": {
       "h": "6824363fc8da",
       "t": "Un álbum de destacados de viajes en Immich con fotos de faros y desierto agrupadas por día"
+    },
+    "rev:immich:story:share-an-album.clip.alt": {
+      "h": "0e9823dae0f9",
+      "t": "Immich 4.0.1 autohospedado que muestra un álbum ficticio Coastal Lights donde abrir Compartir y Opciones y desplazarse por el formulario de creación de enlace muestra las opciones de contraseña, caducidad, metadatos, descarga y subida, y cancelar vuelve al álbum sin crear un enlace"
     }
   }
 }

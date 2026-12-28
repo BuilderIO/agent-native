@@ -1,10 +1,11 @@
-import { tableplusTrial } from "../tableplus-performance";
+import { tableplusTrial, tableplusDbgateTrial } from "../tableplus-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const tableplus: GuideData = {
   slug: "tableplus",
   trial: tableplusTrial,
+  additionalTrials: [tableplusDbgateTrial],
   grid: {
     apps: ["TablePlus", "DBeaver", "DbGate"],
     rows: [

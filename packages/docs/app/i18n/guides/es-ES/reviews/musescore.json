@@ -85,24 +85,24 @@
       "t": "Primera página de la Grosse Fuge de Beethoven para cuarteto de cuerda abierta en MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "4868c23f907c",
-      "t": "**MuseScore Studio sigue tu ritmo mientras editas.** Abrir y transportar una partitura larga se siente casi instantáneo en ambos casos.\n\nEn el gráfico de abajo, LilyPond (un grabador gratuito basado en texto) recalcula cada página tras cada cambio, lo que provoca una pausa perceptible en una partitura larga. Las piezas más cortas pueden sentirse más rápidas, aunque no cronometramos ninguna, y tampoco cronometramos Sibelius."
+      "h": "43fca9eba4e3",
+      "t": "MuseScore Studio transportó una partitura de 240 compases en 0,57 segundos en un Mac, frente a 0,40 en Sibelius First y 3,20 en LilyPond con Frescobaldi."
     },
     "rev:musescore:method[0][0]": {
-      "h": "cc9d49790e90",
-      "t": "Abrimos 12 partituras medievales exportadas desde Sibelius 7.5.1 como MusicXML en MuseScore Studio 4.7.8 para Linux. Volvimos a leer las partituras importadas como MusicXML y comparamos las partes, los compases, las alturas, los ritmos escritos y las letras. No contamos los redondeos que dejaron intacto el ritmo escrito."
+      "h": "5c3c0ca46012",
+      "t": "Estas 63 partituras excepcionalmente difíciles utilizan la notación mensural medieval para la polifonía de los siglos 13 y 14. Se exportaron desde Sibelius 7.5.1 como MusicXML. Las abrimos en MuseScore Studio 4.7.8 en Linux y comparamos el MusicXML exportado con cada original, parte por parte y compás por compás."
     },
     "rev:musescore:method[1][0]": {
-      "h": "bfbc7a9d9ba1",
-      "t": "Ocho de las 12 coincidieron. Una partitura perdió dos entradas de letra. El conversor de MuseScore se detuvo con las otras tres. Al indicarle que ignorara las advertencias de la partitura, cambió algunas duraciones de nota en las tres y eliminó 24 entradas de letra en una de ellas."
+      "h": "c7b80f153090",
+      "t": "De las 45 partituras que se abrieron sin tener que ignorar advertencias, 41 coincidieron y cuatro perdieron solo la letra. Las 18 que exigían ignorar advertencias perdieron los corchetes de los tresillos y tenían duraciones de notas alteradas. En ambos grupos, 15 perdieron letra cuando dos entradas en una nota compartían el número de estrofa."
     },
     "rev:musescore:method[2][0]": {
       "h": "cbebe3967d5b",
       "t": "No comprobamos el diseño, la reproducción ni el envío de cambios de vuelta a Sibelius."
     },
     "rev:musescore:method[3][0]": {
-      "h": "86d10a2b192c",
-      "t": "Sibelius es la referencia para su propio formato, así que no lo probamos por separado. Cuenta como puntuación máxima en General."
+      "h": "53a9224f4e8f",
+      "t": "Sibelius es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:musescore:cred[0].text": {
       "h": "bdb8d51d21c7",
@@ -153,12 +153,12 @@
       "t": "Exporte primero a MusicXML desde Sibelius Artist o Ultimate. La edición gratuita, Sibelius First, no permite exportar en ese formato."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
-      "h": "5868a93f841a",
-      "t": "Coincidieron 8 de 12 partituras"
+      "h": "70466fbc61e2",
+      "t": "41 de 63 partituras coincidieron"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "50b31b9f9d14",
-      "t": "Algunas partituras importadas pueden perder letras o **requerir ignorar avisos de la partitura**, lo que puede alterar la duración de las notas (en nuestras 12 partituras de Sibelius, una perdió dos letras y tres necesitaron ignorar avisos, con duraciones cambiadas y 24 letras eliminadas en una)."
+      "h": "92e972983a63",
+      "t": "**Compara la letra y los ritmos con el original.** MuseScore a veces descartaba la segunda estrofa de la letra en una nota. Las 18 partituras que exigían descartar advertencias tenían duraciones de notas alteradas."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -366,35 +366,35 @@
     },
     "orig:sibelius:plans": {
       "h": "917b9d8b7c60",
-      "t": "Sibelius First es gratis para partituras de hasta ocho pentagramas. Para editar partituras más grandes hace falta una edición de pago, y la página de Avid ofrece los precios actuales. Consultado en diciembre de 2026."
+      "t": "Sibelius First es gratis para partituras de hasta ocho pentagramas. Para editar partituras más grandes hace falta una edición de pago, y la página de Avid indica los precios actuales. Comprobado en diciembre de 2026."
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
-      "t": "Descubre la alternativa gratuita a Sibelius"
+      "t": "Descubra la alternativa gratuita a Sibelius"
     },
     "orig:sibelius:slides[0].alt": {
       "h": "188dcc5afcc9",
-      "t": "Sibelius Ultimate con una partitura para dos guitarras abierta, con notas y tablatura bajo las herramientas de notación"
+      "t": "Sibelius Ultimate con una partitura para dos guitarras abierta, que muestra notas y tablatura en las herramientas de Notaciones"
     },
     "orig:sibelius:slides[0].caption": {
       "h": "7d42e899bc6f",
       "t": "La edición de pago Ultimate. Sibelius es una marca comercial de Avid, que no tiene relación con esta guía."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio sigue el ritmo mientras editas.** Abrió una partitura larga en aproximadamente un segundo y cambió la tonalidad de toda la pieza en cerca de un tercio de segundo.\n\nLilyPond vuelve a calcular todas las páginas después de cada cambio. Con la misma partitura, la nueva tonalidad tardó más de diez segundos en aparecer, así que cuenta con una pausa cada vez que quieras comprobar una corrección.\n\nLas piezas más cortas pueden tardar menos, pero no cronometramos ninguna. Tampoco cronometramos Sibelius."
+      "h": "708b50646df6",
+      "t": "Sibelius First y MuseScore Studio fueron rápidos en las tres tareas con una partitura de 240 compases. MuseScore Studio fue el más rápido al abrirla y Sibelius First al transportarla. LilyPond con Frescobaldi tardó varios segundos en abrirla y transportarla."
     },
     "orig:sibelius:perf.scope": {
-      "h": "03bc245795bc",
-      "t": "Tiempos medianos de tres tareas, tres rondas cada una · 26 de diciembre de 2026"
+      "h": "b2708a5328cf",
+      "t": "Tiempos medianos de tres tareas, cinco rondas cada una · 27 de diciembre de 2026"
     },
     "orig:sibelius:perf.method": {
-      "h": "5e039434bd14",
-      "t": "Cronometramos MuseScore Studio 4.7.8 y LilyPond 2.24.3 con Frescobaldi 3.3.0 el 26 de diciembre de 2026 en el mismo equipo con Linux (8 núcleos). Cada app hizo tres rondas, alternando cuál empezaba, después de varias prácticas sin cronometrar; cuenta el tiempo intermedio. Cada app recibe una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una app tardó un segundo o más. Para la apertura, el cronómetro empieza con la acción de confirmación (Run en la importación MusicXML de Frescobaldi, Return en el diálogo de apertura de MuseScore Studio) y termina cuando las páginas completas aparecen por primera vez en la grabación de pantalla y permanecen sin cambios durante dos segundos; esos dos segundos no se cuentan. Para la transposición, empieza al pulsar OK en el diálogo de transposición de ambas apps y termina en el mismo punto de la pantalla; en Frescobaldi, el clic adicional en Engrave después de la reescritura forma parte del tiempo. Para la exportación como MIDI, empieza con el clic final y termina cuando el archivo exportado deja de cambiar. Comprobamos las páginas completas en cada ronda y que todos los archivos MIDI contuvieran las mismas 7,680 notas transpuestas."
+      "h": "604b636538cb",
+      "t": "El 27 de diciembre de 2026 probamos la versión gratuita Sibelius First 26.11, MuseScore Studio 4.7.8 y Frescobaldi 4.0.8 con LilyPond 2.26.0 en un Mac M4 con 16 GB de memoria y macOS 26.6.2. Los tres abrieron la misma partitura de 240 compases y 7.680 notas, la transportaron entera una tercera mayor hacia arriba y la exportaron como MIDI. Cada app hizo cinco rondas, el orden rotó en cada ronda y cuenta el tiempo central. Cada app siguió abierta, sin ninguna partitura cargada, entre rondas. Medimos abrir y transportar desde el clic o la tecla de confirmación hasta el último cambio visible en una grabación de pantalla, y la exportación MIDI hasta que se escribió el archivo. Todos los archivos MIDI tenían las 7.680 notas transportadas con la altura y el momento correctos. Cada app tiene una décima de segundo por tarea sin penalización, y una tarea solo cuenta si al menos una app necesitó un segundo o más. No medimos la edición completa de Sibelius."
     },
     "orig:sibelius:perf.limits": {
-      "h": "1604d52e925b",
-      "t": "Para transponer en Frescobaldi hace falta un clic más en Engrave antes de que aparezcan las páginas nuevas, y ese clic se incluye en el tiempo de la tarea. Grabamos la pantalla durante las dos primeras tareas en ambas apps, lo que hizo que el grabado en Frescobaldi fuera aproximadamente un 6 % más lento; sin ese efecto, su nota sería 6.1, todavía una D."
+      "h": "3da92ecaa238",
+      "t": "Transportar en Frescobaldi exige un paso más (Engrave), y ese paso está dentro de su tiempo. Frescobaldi crea un archivo MIDI cada vez que graba la partitura, así que exportar MIDI significa volver a grabarla. Activamos la salida MIDI con un pequeño cambio en el texto de la partitura antes de medir. En las grabaciones ignoramos los cambios de menos de 40 píxeles, igual en las tres apps. Fijamos ese límite después de las rondas, porque el ruido del vídeo había contado como cambio. Los tiempos de la partitura de 1.920 compases vienen de otra prueba en Mac y no cuentan para las notas."
     },
     "orig:sibelius:perf.evidence": {
       "h": "807d499e54d6",
@@ -402,11 +402,11 @@
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
       "h": "18655a7998ac",
-      "t": "¿Qué hay que comprobar antes de imprimir una parte?"
+      "t": "¿Qué hay que comprobar antes de imprimir una particella?"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**Amplía las palabras y los matices.** Las ligaduras y los matices se conservaron al importar un archivo MusicXML a MuseScore Studio, pero la palabra “sempre” quedó encima de “pp”. Esa partitura procedía de una versión anterior de MuseScore. No hemos probado una de Sibelius."
+      "h": "b0ccd1ed4bf3",
+      "t": "**Las palabras y las dinámicas importadas pueden solaparse.** En esta importación MusicXML a MuseScore Studio, las ligaduras y las dinámicas se trasladaron, pero “sempre” aterrizó sobre “pp” (el archivo procedía de una versión anterior de MuseScore; no hemos probado aquí una exportación de Sibelius)."
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
@@ -414,15 +414,7 @@
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
-      "t": "Indicaciones “sempre” y “pp” superpuestas en MuseScore Studio"
-    },
-    "gr:reviews/musescore:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "No pudimos cronometrar Sibelius porque la versión de prueba no se activó en nuestra configuración."
-    },
-    "gr:reviews/musescore:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "t": "Indicaciones sempre y pp superpuestas en MuseScore Studio"
     },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",
@@ -445,16 +437,20 @@
       "t": "La parte de violonchelo de la Grosse Fuge en MuseScore Studio, con una pestaña para cada uno de los cuatro intérpretes"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "¿Puede MuseScore Studio escribir, dividir las partes y exportar una partitura de conjunto?"
+      "h": "9d57d1b15a04",
+      "t": "¿Puedo dar a cada músico su parte desde la misma partitura?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**Sí, con las partes enlazadas y la exportación completa incluida gratis.** Los valores de las notas están en la barra de herramientas superior, junto a las paletas de dinámicas y articulaciones, y la reproducción sigue la partitura compás a compás en el clip inicial.\n\nCada intérprete tiene una pestaña de parte enlazada, y el diálogo Export permite elegir la partitura principal o las partes individuales como PDF, audio, MIDI o MusicXML."
+      "h": "c0bb5caaef14",
+      "t": "**La parte de cada músico permanece vinculada a la partitura completa.** Mientras escribes, la barra de herramientas fija la duración de las notas, las paletas añaden dinámicas y articulaciones, y la reproducción sigue la partitura compás a compás.\n\nAbre la pestaña de un músico para ver solo su música. Puedes exportar la partitura completa o partes individuales en PDF, audio, MIDI o MusicXML gratis."
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",
       "t": "El diálogo Export de MuseScore Studio para String Quartet in G, con casillas de verificación para la partitura principal y la parte de cada intérprete junto a un menú Format que enumera PDF, PNG, SVG, audio, MIDI y MusicXML"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "068622363608",
+      "t": "MuseScore Studio muestra una partitura de cuerda ficticia de cuatro partes donde abrir File y Export muestra el diálogo de exportación con casillas para Main score y las partes, y luego Cancel vuelve a la partitura en reposo"
     }
   }
 }

@@ -409,24 +409,24 @@
       "t": "Kein TablePlus-Import aufgeführt"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "Hier nicht geprüft"
+      "h": "59c11a68e9ea",
+      "t": "Kein Import von TablePlus-Abfragen aufgeführt"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "Richten Sie die Verbindungen erneut ein oder importieren Sie die Details aus einer CSV-Datei."
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "Hier nicht geprüft"
+      "h": "92b7cdebbaa1",
+      "t": "Kein TablePlus-Import aufgeführt"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "Hier nicht geprüft"
+      "h": "92b7cdebbaa1",
+      "t": "Kein TablePlus-Import aufgeführt"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "Wir haben nicht geprüft, ob DbGate beide übernehmen kann. **Planen Sie daher Zeit ein, um sie erneut einzurichten**."
+      "h": "38e6860a2de8",
+      "t": "DbGate führt keinen TablePlus-Import auf, also **planen Sie Zeit ein, beides neu einzurichten**."
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",
@@ -852,10 +852,6 @@
       "h": "2497bb486b07",
       "t": "24. Dezember 2026 · Wir haben vier Aufgaben auf derselben MySQL 8.4.9-Datenbank gemessen: einen Join ausführen, 50,000 Zeilen laden, 2,000,000 Zeilen nach CSV exportieren und 5,000 Tabellen auflisten. Wir haben das Starten der Apps, das Schreiben von Abfragen, das Bearbeiten von Daten oder andere Datenbanken nicht gemessen. TablePlus 27.6.0 in seiner kostenlosen Version und DBeaver 26.3.1 liefen auf einem MacBook Pro mit M2 Pro, 16 GB, macOS 26.5.2. Drei Runden, abwechselnd jeweils zuerst startend. Jede Zeit läuft von unserem Klick oder Tastendruck bis zum Ergebnis auf dem Bildschirm und beim Export bis die Datei vollständig ist. TablePlus lief in seiner kostenlosen Version, die zwei Tabs erlaubt. Wir haben seine automatischen Updates vor dem Test deaktiviert. TablePlus hatte kein Zeilenlimit und DBeaver war auf bis zu 50,000 Zeilen eingestellt. Beide Apps waren bereits mit der Datenbank verbunden, bevor die Aufgabe mit 5,000 Tabellen begann. Die Auswahl der Exportoptionen und das Eingeben des Dateinamens sind nicht in den Zeiten enthalten. Das ließ etwa 9 Sekunden pro Export in TablePlus und etwa 14 in DBeaver aus, einschließlich unserer eigenen Prüfungen. Der Export endet, wenn die Datei vollständig ist, nicht wenn die App ihre Meldung zeigt. Die beiden Dateien unterscheiden sich um etwa 2% in der Größe, weil DBeaver Datumswerte und Spaltennamen in Anführungszeichen setzt. Beide hatten die richtigen 2,000,000 Zeilen. In den Runden 2 und 3 verdeckte eine Abdeckung in unseren Prüfbildern einen kleinen Teil der DBeaver-Ergebnisse, und die erste Bildprüfung konnte sich bei zwei Bildern nicht entscheiden. Eine zweite Prüfung akzeptierte sie, wie unsere Regeln es erlauben. In der Probe lagen die Bilder rund um das Ende einer TablePlus-Aufgabe zu weit auseinander. Wir haben die Probe für diese Aufgabe wiederholt, nicht die gezählten Runden. Wir haben während eines Schritts nur einmal geprüft."
     },
-    "cmp:tableplus:trial.gn[DBeaver]": {
-      "h": "154d9fde0a87",
-      "t": "Die Geschwindigkeitsnote von DBeaver stammt von PostgreSQL, nicht von diesen MySQL-Zeiten."
-    },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",
       "t": "Ist TablePlus kostenlos?"
@@ -944,9 +940,13 @@
       "h": "92b9c0aebd29",
       "t": "Ein Abfrageplan in DBeaver, als Baum mit Kosten dargestellt."
     },
-    "cmp:tableplus:speed[DbGate]": {
-      "h": "7a35ec20d099",
-      "t": "Der Geschwindigkeitsbuchstabe von DbGate stammt aus seinem Test gegen DataGrip, nicht TablePlus."
+    "cmp:tableplus:add[0].summary": {
+      "h": "34eb202c2453",
+      "t": "**DbGate hat zwei Millionen Zeilen in unter acht Sekunden exportiert. TablePlus brauchte etwa 23 Sekunden.** Das Ausführen eines Joins und das Durchsuchen von 50.000 Zeilen dauerte in beiden Apps etwa gleich lang. Unsere Prüfungen auf dem Bildschirm lagen zu weit auseinander, um bei diesen beiden Aufgaben einen Gewinner zu bestimmen."
+    },
+    "cmp:tableplus:add[0].method": {
+      "h": "971a57a4846d",
+      "t": "Am 27. Dezember 2026 haben wir DbGate Community 7.4.0 und TablePlus 27.6.0 (build 868) mit derselben lokalen MySQL 8.4.9 Shop-Datenbank auf einem Mac mit macOS 26.6.2 verwendet. Wir haben die mittlere Zeit aus drei Läufen verwendet, bzw. fünf beim Join in TablePlus. Bei den Abfragen haben wir auf ein stabiles Ergebnis auf dem Bildschirm gewartet, was einige Sekunden hinzufügen kann. Im Grid sind wir außerdem zur letzten Zeile gesprungen und haben auf eine Zelle geklickt. Jeden Export haben wir vom Öffnen des Exportmenüs bis zum letzten Schreiben der vollständigen CSV-Datei gemessen. TablePlus behält seine Note aus dem separaten DBeaver-Test."
     }
   }
 }

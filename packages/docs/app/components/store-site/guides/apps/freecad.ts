@@ -112,8 +112,8 @@ export const freecad: AppGuide = {
     {
       kind: "images",
       id: "resize-a-part",
-      heading: "How easy is it to revise a part?",
-      body: "**FreeCAD works well for families of parts built from the same sketch.** Link a dimension to a spreadsheet and you can change sizes without redrawing the holes.\n\nChanging which spreadsheet cell controls a part’s thickness can resize the body while keeping recesses and through-holes aligned.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native parts we tried, and we haven’t verified that sketches or assembly mates transfer.",
+      heading: "Can I resize a part without redrawing the holes?",
+      body: "**One sketch can drive a whole family of parts.** Link its dimensions to spreadsheet cells and change the values there.\n\nChanging which spreadsheet cell controls a part’s thickness can resize the body while keeping recesses and through-holes aligned.\n\nIf the next revision depends on a SOLIDWORKS sketch, keep the original. We couldn’t open the native parts we tried, and we haven’t verified that sketches or assembly mates transfer.",
       images: [
         {
           label: "FreeCAD, constrained outline",
@@ -135,8 +135,9 @@ export const freecad: AppGuide = {
     {
       kind: "images",
       id: "moving-assembly",
+      clip: freecadExploded,
       heading: "Can I check how the parts fit together?",
-      body: "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view helps someone assemble the parts.\n\nFor a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion.",
+      body: "**You can check how parts move and where they overlap.** A joint can let a pin slide along its axis, and an exploded view shows where each part goes. Watch how the two screws lift out of the plate along their axes.\n\nFor a clearance check, select two parts at a particular position. We haven’t verified automatic collision detection throughout the motion.",
       images: [
         {
           label: "FreeCAD, sliding pins",
@@ -211,7 +212,7 @@ export const freecad: AppGuide = {
     ],
     ["Last updated December 2026."],
     [
-      "SOLIDWORKS is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "SOLIDWORKS is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
   ],
   credits: [{ text: "SOLIDWORKS picture: needs the Premium plan." }],

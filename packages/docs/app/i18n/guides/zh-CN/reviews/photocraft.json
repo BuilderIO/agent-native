@@ -81,20 +81,20 @@
       "t": "**抠图和大面积移除需要手动处理。**一个小星星可以干净地去掉，但移除一辆公交车后留下了粗糙的痕迹，需要用 Clone Stamp 修补。"
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "e21eb41baf04",
-      "t": "**快速绘制的曲线可能不够平滑。**小号硬笔刷画出的线条会留下拐角，而 Photoshop 画出的线条很平滑；大号软笔刷则没有问题。"
+      "h": "136b0e846214",
+      "t": "**快速描线在 Mac 应用里可能有锯齿。** 小号硬边画笔在紧密的圈形里留下了拐角。用鼠标在网页版里快速描个弧线则很顺滑。"
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "PhotoCraft 中隐藏了红色调整效果的 Bug Nebula"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 中打开的虚构港口场景，带有“亮度/对比度”调整图层。将亮度从 0 拖到 64 会让图像变亮，再拖回 0 即可恢复原样。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "PhotoCraft 中打开的虚构港口场景，带有“亮度/对比度”调整图层。将亮度从 0 拖到 64 会让图像变亮，再拖回 0 即可恢复原样。"
+      "h": "c9601c587c8c",
+      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -113,16 +113,16 @@
       "t": "单击一次，Photoshop 就去除了猫头鹰周围的背景"
     },
     "rev:photocraft:perf": {
-      "h": "562314cf48bf",
-      "t": "**在同一台 Mac 上，Compositor 导出全尺寸 PNG 的时间约为 PhotoCraft 的一半。** Compositor 打开和保存分层 PSD 也更快，每项任务快不到半秒。"
+      "h": "30db4e5f5a13",
+      "t": "**Compositor 在同一台 Mac 上打开一个 604 MB PSD 并导出全尺寸 PNG 的耗时，约为 PhotoCraft 的一半**。它保存分层 PSD 的速度也更快，约快三分之一秒。"
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
       "t": "美国年度套餐下，Photoshop 单独购买为每月 $22.99，与 Lightroom 组合为每月 $19.99。"
     },
     "rev:photocraft:method[1][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop 是其自有格式的参照标准，因此我们没有单独测试它。它在总体评分中计为满分。"
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:photocraft:method[2][0]": {
       "h": "930322083d34",
@@ -141,8 +141,8 @@
       "t": "选择 Get 会安装由 Agent-Native 打包的网页版。我们在网页版中打开 Photoshop 模板，在 PhotoCraft Mac 应用中打开小型示例文件和海报。我们用网页版处理了一张 RAW 照片，并用 Mac 应用的命令行工具处理了十张。检查颜色时，我们在两款 Mac 应用中分别关闭一张分层 Hubble 照片里的 Hue/Saturation 图层，并比较两张图片。功能表中的链接会指向我们的测试和开发者文档。"
     },
     "rev:photocraft:method[5][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "我们用 Mac 应用测试了笔刷笔触、抠图、移除对象和替换 Smart Object。抠图、移除对象和替换操作均使用默认设置。"
+      "h": "985d4ff51243",
+      "t": "我们用 PhotoCraft 的 Mac 应用把画笔描线与 Photoshop 做了对比。我们也在网页版里快速画了弧线，那里的大小和硬度控件并不会改变描线效果。我们用 Mac 应用处理抠图、移除对象和替换智能对象，并对抠图、移除对象和替换操作都保留了默认设置。"
     },
     "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
@@ -193,8 +193,8 @@
       "t": "PhotoCraft 的兼容性评分基于 19 个已发布模板。"
     },
     "rev:photocraft:method[10][0]": {
-      "h": "14199c9f22e4",
-      "t": "图片：我们快速画圈时，硬笔刷画出的线条有拐角；换用软笔刷后线条就平滑了。单击一次后，猫头鹰周围仍留有大片背景；画一个框有所帮助，但我们还得清理边缘。即使用小号硬笔刷快速画圈，Photoshop 也能让线条保持平滑。"
+      "h": "88228928ff72",
+      "t": "在 PhotoCraft for Mac 里，点一下后猫头鹰周围还留着不少背景。框选有帮助，但我们还是得修干净边缘。"
     },
     "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
@@ -217,16 +217,12 @@
       "t": "查看全部 26 项结果"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "笔刷笔画平滑吗？"
+      "h": "1f60b98faff2",
+      "t": "用鼠标画出的曲线有多平滑？"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**大号柔边笔刷画出的笔触很顺滑，但用小号硬笔刷快速画曲线时，转折会显得生硬。** 我们只用了鼠标。"
-    },
-    "rev:photocraft:story:brush-strokes.credit[0]": {
-      "h": "4dabf5d903d5",
-      "t": "能够发送更多位置数据的鼠标或手写笔，可能画出更平滑的曲线。"
+      "h": "86a94df38b6a",
+      "t": "**在 PhotoCraft for Mac 里，大号柔边画笔能画出顺滑的曲线。** 用小号硬边画笔快速用鼠标画紧密圈形时，线条有棱角。Photoshop 则让这些圈形保持顺滑。"
     },
     "rev:photocraft:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -261,8 +257,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "可以从照片中移除物体吗？"
+      "h": "99914add5936",
+      "t": "删除对象后，PhotoCraft 填充空白的效果有多好？"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,12 +729,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "在 PhotoCraft 的网页版中，围绕同一只猫头鹰拖动 Object Selection 后，保留了眼睛和喙，但漏掉了两簇耳羽和身体；添加图层蒙版可以隐藏其余部分。"
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "在 PhotoCraft 的网页版中，Object Selection 保留了猫头鹰的眼睛和喙，但漏掉了两簇耳羽和身体。图层蒙版可以隐藏其余部分，然后 Undo 可以恢复照片。"
+      "h": "e896984049a5",
+      "t": "在 PhotoCraft 网页版中，对象选择保留了猫头鹰的眼睛和喙，但漏掉了两簇耳羽和身体。加上图层蒙版后，选区之外的所有内容都会被隐藏。"
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
@@ -747,6 +739,22 @@
     "rev:photocraft:story:cutouts.b[3].img[0].detail": {
       "h": "498b3f19aa47",
       "t": "围框后"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].t[0]": {
+      "h": "2f360b4f0e3c",
+      "t": "你在这里得到的网页版里，快速鼠标描线很顺滑。改画笔设置并不会改变线条，所以我们在那里没法对比硬边和柔边画笔。"
+    },
+    "rev:photocraft:story:brush-strokes.clip.alt": {
+      "h": "be818efaafa0",
+      "t": "PhotoCraft 网页版编辑器在空白的白色画布上选中了画笔工具，拖过画布会画出一条平滑的黑色 S 形曲线并更新直方图，然后撤销把画布清空回空白"
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "14b2225b4fec",
+      "t": "本地回环中的 PhotoCraft 网页版编辑器有一个合成的黑色矩形，拖出 Object Selection 框并添加图层蒙版后，抠图外的一切都会在棋盘格透明背景上隐藏，然后撤销恢复白底矩形"
+    },
+    "rev:photocraft:story:removing-objects.clip.alt": {
+      "h": "f8c755c8441d",
+      "t": "PhotoCraft 网页编辑器中，污点修复画笔将合成天空照片开阔天空中的一小块深色尘斑去除，撤销后恢复带尘斑的原图"
     }
   }
 }

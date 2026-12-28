@@ -109,22 +109,14 @@
       "t": "RustyFiles에서 NASA 사진 폴더를 큰 그림으로 표시한 모습"
     },
     "rev:rustyfiles:slides[3].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles에서 압축을 풀지 않고 ZIP 파일 안을 보는 모습"
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3에서 압축을 풀지 않고 가상의 FieldKit.zip 아카이브를 살펴봅니다. 녹화 영상은 빠르게 재생됩니다."
     },
     "rev:rustyfiles:slides[4].alt": {
-      "h": "7a7fb652d280",
-      "t": "예시용 FieldKit.zip 파일을 압축 해제하지 않고 살펴보는 RustyFiles 1.3.3. 녹화 영상은 빠르게 재생됩니다."
-    },
-    "rev:rustyfiles:slides[4].clip.alt": {
-      "h": "7a7fb652d280",
-      "t": "예시용 FieldKit.zip 파일을 압축 해제하지 않고 살펴보는 RustyFiles 1.3.3. 녹화 영상은 빠르게 재생됩니다."
-    },
-    "rev:rustyfiles:slides[5].alt": {
       "h": "0b226081f238",
       "t": "RustyFiles에서 변경하기 전에 새 이름을 모두 확인하는 모습"
     },
-    "rev:rustyfiles:slides[6].alt": {
+    "rev:rustyfiles:slides[5].alt": {
       "h": "45391d986eab",
       "t": "RustyFiles에서 저장 공간을 가장 많이 차지하는 항목을 확인하는 모습"
     },
@@ -233,8 +225,8 @@
       "t": "나란히 표시된 두 폴더"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
-      "h": "bc01512ba884",
-      "t": "**네. Mac에 이 앱을 추가할 가장 좋은 이유입니다.** 두 번째 패널을 켜면 Finder 창 두 개를 나란히 놓지 않아도 파일을 옮기기 전에 어디로 갈지 확인할 수 있습니다. 파일을 반대편으로 드래그하거나 메뉴에서 보낼 수 있습니다."
+      "h": "4a11b0d53038",
+      "t": "**원본과 대상이 두 창에 나란히 표시됩니다.** Finder 창 두 개를 나란히 맞추지 않아도 파일이 어디로 가는지 볼 수 있습니다. 드래그해 옮기거나, 메뉴에서 반대쪽으로 보내세요."
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[2].t[0]": {
       "h": "a359e77d4989",
@@ -249,8 +241,8 @@
       "t": "압축을 풀지 않고 ZIP 안을 볼 수 있나요?"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles, 압축을 풀지 않고 ZIP 내부 보기"
+      "h": "7f710a36dd42",
+      "t": "RustyFiles에서 ZIP을 열고 파일을 압축 해제하지 않고 안의 폴더를 둘러보기"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
       "h": "4fb503593528",
@@ -301,12 +293,12 @@
       "t": "가장 많은 공간을 차지하는 항목"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
-      "h": "07ced353f5f4",
-      "t": "**큰 폴더 하나를 빠르게 찾는 데 유용합니다.** RustyFiles는 폴더 안의 내용을 사각형 블록으로 보여 주며, 가장 큰 블록이 공간을 가장 많이 차지합니다."
+      "h": "01a975cc4110",
+      "t": "RustyFiles는 폴더 내용을 블록으로 그립니다. 가장 큰 블록이 가장 많은 공간을 차지합니다."
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "038c29714fba",
-      "t": "**합계가 정확하다고 바로 믿지 마세요.** 열 수 없는 폴더는 합계에서 빠지므로, 삭제할 항목을 정하기 전에 건너뛴 폴더 수를 확인하세요."
+      "h": "68d76b8930f7",
+      "t": "**합계에서는 RustyFiles가 열 수 없는 폴더가 빠집니다.** 건너뛴 폴더 수가 해당 보기에서 누락된 폴더가 몇 개인지 알려줍니다."
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
@@ -457,12 +449,12 @@
       "t": "일반 파일이 든 큰 폴더를 자주 ZIP으로 압축한다면 RustyFiles가 확실한 선택입니다. Finder와 muCommander가 20초 넘게 걸린 작업을 약 3초 만에 끝냈습니다. **ZIP에서 연결된 파일이나 프로그램이 제대로 작동해야 한다면 다른 도구를 사용하세요.** 압축 해제는 Finder가 가장 빠르고, 복사는 RustyFiles보다 몇 초 정도만 더 걸립니다. 폴더 복사에는 muCommander가 약 24초 걸렸고 Finder는 13초 걸렸습니다. 압축 해제에는 약 두 배의 시간이 걸렸습니다. 파일 86,602개가 든 폴더로 시험했으므로 이런 차이는 파일이 많은 경우에 체감할 수 있습니다."
     },
     "orig:finder:perf.scope": {
-      "h": "ea8021da0b41",
-      "t": "Finder와 RustyFiles는 5회, muCommander는 3회 테스트 · 2026년 12월 24일 및 25일"
+      "h": "df8127dd4e88",
+      "t": "Finder와 RustyFiles는 5회, muCommander는 7회 테스트 · 2026년 12월 24일~27일"
     },
     "orig:finder:perf.method": {
-      "h": "6d3bfc96727d",
-      "t": "2026년 12월 24일과 25일 · 12월 24일에는 M4 Mac mini(10코어, 메모리 16 GB)에서 macOS 26.6.2의 Finder와 RustyFiles 1.3.0을 각각 5회씩, 12월 25일에는 같은 모델의 다른 Mac mini에서 muCommander 1.6.2를 3회 테스트했습니다. 모든 기기에서 macOS 26.6.2를 사용했습니다. 스크립트로 컨트롤을 클릭하고, 마우스에서 손을 뗀 시점부터 마지막 파일이 기록될 때까지 측정했습니다. 두 번째 같은 모델의 Mac에서 Finder 테스트를 반복했을 때 모든 작업에서 5~9% 더 빨랐습니다. Finder의 등급은 아슬아슬합니다. 2회차나 4회차를 제외하면 C가 아니라 D가 되고, 한 회차씩 제외했을 때 점수 범위는 49.1~54.5입니다. Finder의 시간이 20% 달라져도 나머지 두 앱의 등급은 그대로입니다. ZIP 파일은 Mac의 기본 zip 명령으로 압축을 풀 수 있게 만들었습니다. muCommander용으로는 내용은 같고 타임스탬프는 다른 파일을 다시 압축했습니다. 폴더는 Linux 6.12 소스 코드로, 파일 86,602개와 폴더 5,758개로 구성되어 있으며 크기는 1.48 GB입니다. 이 폴더에는 보통 한 번에 옮기는 파일보다 작은 파일이 훨씬 많습니다. 복사 테스트에서는 폴더를 비어 있는 두 번째 디스크 이미지로 드래그한 뒤 마우스에서 손을 뗀 시점부터 시간을 쟀습니다. 압축 테스트는 Finder의 Compress 명령, RustyFiles의 Compress to ZIP 또는 muCommander의 Pack 버튼을 누른 시점부터 측정했습니다. 압축 풀기 테스트는 Finder의 Open, RustyFiles의 Extract smartly 또는 muCommander의 Unpack 버튼을 누른 시점부터 측정했습니다. 마지막 파일이 기록되면 측정을 끝냈습니다. 준비, 메뉴 탐색, 완료된 파일 확인에 걸린 시간은 측정에 포함하지 않았습니다. 세 테스트 모두에서 창을 확인했지만, 확인에 걸린 시간은 기록하지 않았습니다. 다른 프로그램의 프로세서 사용량이 달라 Finder와 RustyFiles의 첫 압축 풀기 테스트를 반복했습니다. 1, 3, 5회차에는 Finder를 먼저 테스트했습니다. 1회차 Finder 테스트 중 다른 프로그램의 Mac 사용량은 17.2%였고, RustyFiles 테스트 중에는 4.0%였습니다. RustyFiles의 압축 시간 5회는 2.6~5.9초였습니다. 이유는 알 수 없습니다. 두 앱 모두 1, 2회차에는 이후 회차보다 압축을 푸는 데 더 오래 걸렸습니다. 첫 압축 풀기 테스트는 두 앱 모두 반복 측정값을 사용했습니다. 표시된 시간은 유효한 회차들의 중앙값입니다."
+      "h": "651a05a484aa",
+      "t": "2026년 12월 24일과 25일 · 12월 24일에는 M4 Mac mini(10코어, 메모리 16 GB)에서 macOS 26.6.2의 Finder와 RustyFiles 1.3.0을 각각 5회씩, 12월 25일에는 같은 모델의 다른 Mac mini에서 muCommander 1.6.2를 3회 테스트했습니다. 모든 기기에서 macOS 26.6.2를 사용했습니다. 스크립트로 컨트롤을 클릭하고, 마우스에서 손을 뗀 시점부터 마지막 파일이 기록될 때까지 측정했습니다. 두 번째 같은 모델의 Mac에서 Finder 테스트를 반복했을 때 모든 작업에서 5~9% 더 빨랐습니다. Finder의 등급은 아슬아슬합니다. 2회차나 4회차를 제외하면 C가 아니라 D가 되고, 한 회차씩 제외했을 때 점수 범위는 49.1~54.5입니다. Finder의 시간이 20% 달라져도 나머지 두 앱의 등급은 그대로입니다. ZIP 파일은 Mac의 기본 zip 명령으로 압축을 풀 수 있게 만들었습니다. muCommander용으로는 내용은 같고 타임스탬프는 다른 파일을 다시 압축했습니다. 폴더는 Linux 6.12 소스 코드로, 파일 86,602개와 폴더 5,758개로 구성되어 있으며 크기는 1.48 GB입니다. 이 폴더에는 보통 한 번에 옮기는 파일보다 작은 파일이 훨씬 많습니다. 복사 테스트에서는 폴더를 비어 있는 두 번째 디스크 이미지로 드래그한 뒤 마우스에서 손을 뗀 시점부터 시간을 쟀습니다. 압축 테스트는 Finder의 Compress 명령, RustyFiles의 Compress to ZIP 또는 muCommander의 Pack 버튼을 누른 시점부터 측정했습니다. 압축 풀기 테스트는 Finder의 Open, RustyFiles의 Extract smartly 또는 muCommander의 Unpack 버튼을 누른 시점부터 측정했습니다. 마지막 파일이 기록되면 측정을 끝냈습니다. 준비, 메뉴 탐색, 완료된 파일 확인에 걸린 시간은 측정에 포함하지 않았습니다. 세 테스트 모두에서 창을 확인했지만, 확인에 걸린 시간은 기록하지 않았습니다. 다른 프로그램의 프로세서 사용량이 달라 Finder와 RustyFiles의 첫 압축 풀기 테스트를 반복했습니다. 1, 3, 5회차에는 Finder를 먼저 테스트했습니다. 1회차 Finder 테스트 중 다른 프로그램의 Mac 사용량은 17.2%였고, RustyFiles 테스트 중에는 4.0%였습니다. RustyFiles의 압축 시간 5회는 2.6~5.9초였습니다. 이유는 알 수 없습니다. 두 앱 모두 1, 2회차에는 이후 회차보다 압축을 푸는 데 더 오래 걸렸습니다. 첫 압축 풀기 테스트는 두 앱 모두 반복 측정값을 사용했습니다. 표시된 시간은 유효한 회차들의 중앙값입니다. muCommander는 12월 27일에 같은 모델의 세 번째 Mac mini에서 같은 폴더와 절차로 4회를 더 측정했습니다. 표시된 시간은 7회 전체의 중앙값입니다."
     },
     "orig:finder:perf.limits": {
       "h": "9a25af558830",
@@ -559,6 +551,10 @@
     "rev:rustyfiles:method[7][6]": {
       "h": "97bc95966510",
       "t": "입니다. 버그 보고에는 이전 버전 내용도 포함돼 있습니다."
+    },
+    "rev:rustyfiles:slides[3].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3에서 압축을 풀지 않고 가상의 FieldKit.zip 아카이브를 살펴봅니다. 녹화 영상은 빠르게 재생됩니다."
     }
   }
 }

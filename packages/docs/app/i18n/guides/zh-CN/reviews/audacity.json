@@ -141,8 +141,8 @@
       "t": "**Audition 里的剪辑和效果在 Audacity 里无法继续编辑。** 迁移项目需要把每条轨道导出为音频，而编辑过的 WAV 文件在 Audition 里能完整还原。"
     },
     "rev:audacity:compat.table.caption": {
-      "h": "49a374fbc8c6",
-      "t": "在简短的单声道 WAV 文件上测试。我们查看了波形在 Audition 中的样子，而非声音如何。"
+      "h": "2f5f09137923",
+      "t": "此结果涵盖短单声道 WAV 文件在 Audition 波形显示中的样子。我们没有比较声音。"
     },
     "rev:audacity:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "预期情况"
     },
     "rev:audacity:compat.table.row[0].c[0]": {
-      "h": "795a3c694927",
-      "t": "将音轨导出为音频"
+      "h": "1229dbd0e5c8",
+      "t": "未列出会话导入"
     },
     "rev:audacity:compat.table.row[0].c[1]": {
       "h": "c1a19f335808",
@@ -190,7 +190,7 @@
     },
     "rev:audacity:story:steady-noise.b[2].img[0].alt": {
       "h": "7394e107a6a3",
-      "t": "Audacity 的“降噪”窗口，包含用于学习噪声的按钮，以及用于调节去除程度的滑块"
+      "t": "Audacity 中的降噪窗口，有一个学习噪声的按钮，以及控制去除程度的滑杆"
     },
     "rev:audacity:story:steady-noise.b[3].t[0]": {
       "h": "b259b02e4d25",
@@ -213,20 +213,20 @@
       "t": "可以在 Audacity 中把人声和音乐混在一起吗？"
     },
     "rev:audacity:story:voice-and-music.b[0].t[0]": {
-      "h": "fcea55285095",
-      "t": "**可以，为人声设一条轨道，音乐每段各设一条。** 在“与 Adobe Audition 相比，Audacity 用起来如何？”下的图片所示节目中，旁白、主题、背景和结尾音乐各有一种颜色。"
+      "h": "4fb50cf8d305",
+      "t": "我们的播客有四条用颜色区分的音轨。旁白、开场主题、背景音乐和结尾音乐各有自己的音量控制。"
     },
     "rev:audacity:story:voice-and-music.b[1].t[0]": {
       "h": "0cd1f8e9545e",
       "t": "**您可以直接在片段上调低人声下方的音乐音量**，等说话结束后再调高。"
     },
-    "rev:audacity:story:voice-and-music.b[2].t[0]": {
-      "h": "c28cbebe6481",
-      "t": "**没有调音台窗口**，因此你只能逐条轨道设置音量和效果。访谈这样做没问题。对于有二十条轨道的节目，Audition 更易管理。"
+    "rev:audacity:story:voice-and-music.b[3].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "没有混音器窗口，所以您要逐条音轨设置音量和效果。对于访谈节目这没有问题。对于有二十条音轨的节目，Audition 更容易管理。"
     },
     "rev:audacity:story:beep.heading": {
-      "h": "a9b88a627273",
-      "t": "能否去掉提示音，同时保留它周围的话语？"
+      "h": "006c1ef7bb7c",
+      "t": "叠在人声上的哔声我能去掉吗？"
     },
     "rev:audacity:story:beep.b[0].t[0]": {
       "h": "09823281cf50",
@@ -460,33 +460,17 @@
       "h": "ccb21f20e016",
       "t": "Kevin MacLeod"
     },
-    "rev:audacity:slides[1].alt": {
-      "h": "a83f4a770119",
-      "t": "Audacity 4.0.2 在合成测试音频上运行 Noise Reduction，选中的是仅含噪声的配置文件。"
-    },
-    "rev:audacity:slides[1].caption": {
-      "h": "85bbe9e64092",
-      "t": "合成测试音频。停顿已剪除；播放速度快于实时。"
-    },
-    "rev:audacity:slides[1].clip.alt": {
-      "h": "a83f4a770119",
-      "t": "Audacity 4.0.2 在合成测试音频上运行 Noise Reduction，选中的是仅含噪声的配置文件。"
-    },
-    "rev:audacity:slides[1].clip.caption": {
-      "h": "85bbe9e64092",
-      "t": "合成测试音频。停顿已剪除；播放速度快于实时。"
-    },
     "rev:audacity:story:bleep-word.heading": {
       "h": "1bbc2b968903",
       "t": "你能在 Audacity 中消音某个词吗？"
     },
     "rev:audacity:story:bleep-word.b[0].t[0]": {
-      "h": "868e38403740",
-      "t": "**可以。选定该词，然后选择 Generate > Tone。** 音调会精确填充你选定的部分，句子的其余部分保持原位。"
+      "h": "451a5079b4af",
+      "t": "选中要替换的单词，选择 Generate > Tone。**哔声会替换这个单词，而不会让句子的其余部分移位。**"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].alt": {
-      "h": "c85c0c86a36e",
-      "t": "Audacity 4 中一句话的波形，其中 Tuesday 一词被选定"
+      "h": "72d1c16e4be1",
+      "t": "Audacity 4 中一句口语句子的波形，其中单词 audio 已被选中"
     },
     "rev:audacity:story:bleep-word.b[1].img[0].detail": {
       "h": "cf21dbcf13fc",
@@ -519,6 +503,18 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum，2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Mac 版 Audacity 4.0.2 里有一条生成的播客片头音轨，含恒定 60 Hz 嗡嗡声和虚构旁白，选中只有嗡嗡声的开头、获取其噪声配置文件并应用 Noise Reduction 后，嗡嗡声带变细而旁白保持完整，然后撤销恢复粗嗡嗡波形"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].alt": {
+      "h": "6cf2d5fffbce",
+      "t": "Audacity 旁白波形下方是绿色 Theme 轨道的音量包络线，在人声处下沉随后回升，片段内可见轨道标签"
+    },
+    "rev:audacity:story:voice-and-music.b[2].img[0].detail": {
+      "h": "465045299b29",
+      "t": "音量包络"
     }
   }
 }

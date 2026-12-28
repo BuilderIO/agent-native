@@ -137,20 +137,20 @@
       "t": "這涵蓋英文重複待辦事項。我們尚未使用 Todoist 帳戶驗證。"
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "尚未測試"
+      "h": "80259beac1fb",
+      "t": "匯入指南中已列出"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
       "h": "866dda2052a8",
       "t": "我們沒有實際移轉帳戶。可匯入項目的清單來自 Super Productivity 的指南。"
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "它能阻止你安排太多工作嗎？"
+      "h": "400d67bba585",
+      "t": "我能看出自己把一天排得太滿了嗎？"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**可以，只要您先預估工作時間。**如果八小時的工作日排了九小時的任務，就該把某件事移到明天。"
+      "h": "44dcf287fb60",
+      "t": "**只有有時間估計的任務才計入您這一天的總量。**如果清單加起來是九小時而您只有八小時，您就能看出要把多少移到明天。"
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -161,16 +161,16 @@
       "t": "Todoist 用起來更省事。您可以列出到期事項，不必猜需要花多久；但要在 Todoist 為任務設定所需時間，則需要 Pro。"
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Super Productivity「今日」畫面中的三項虛構任務，預估工作時間約九小時。將「Order supplies」開啟並排到明天後，它會從清單中移除，剩下兩項任務，預估時間約七小時。"
+      "h": "0573cddd2d89",
+      "t": "Super Productivity 網頁版的 Today 檢視裡有三個虛構任務，預估合計約九小時，把 Order supplies 安排到明天會將其移除，留下約七小時的兩個任務，然後從 Inbox 安排回今天即恢復約九小時的三個任務"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
       "t": "按小時計費時，它好用嗎？"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**是的，這正是它勝過 Todoist 的地方。** 計時器是內建功能，因此任務和工時都集中在同一處。在網頁版應用程式中，我們的測試任務顯示已花 1m，預估為 30m，而 Working today 也顯示 1m。"
+      "h": "5839c15cd9cb",
+      "t": "**內建計時器會顯示您在每項任務上花了多少時間。**在網頁應用程式中，我們的測試任務顯示花費 1m、估計 30m，而「今日工作」也顯示 1m。"
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -300,21 +300,13 @@
       "h": "51e3a01219f2",
       "t": "未測試"
     },
-    "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "Todoist 每個專案限制最多 300 個未完成任務，因此我們無法用相同的 3,000 個任務進行測試。"
-    },
-    "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "它處理專注時段、快捷鍵和議題追蹤工具的表現如何？"
+      "h": "75113b9a3418",
+      "t": "我能圍繞來自 Jira 或 GitHub 的議題來規劃一天嗎？"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**Super Productivity 內建專注時段和議題追蹤工具連結，但快速輸入日期的彈性不如 Todoist。** 在設定中開啟 "
+      "h": "c97f5441741d",
+      "t": "**您可以把議題帶入任務清單，並在計時工作階段中逐一處理。**開啟"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -345,8 +337,8 @@
       "t": "中的議題。使用者表示，可以將記錄的工時直接回報到 Jira，同時把資料留在自己的電腦上。"
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**缺點：** 跨裝置同步需要透過 Dropbox、WebDAV 或本機伺服器手動設定；有位使用者表示，透過 Nextcloud 同步檔案後就無法再編輯任務。另一位使用者則回報，在專注模式中將應用程式最小化時會當機。"
+      "h": "7be3d8b9b020",
+      "t": "跨裝置同步需要透過 Dropbox、WebDAV 或本機伺服器手動設定。一位使用者透過 Nextcloud 同步檔案後，遺失了編輯任務的能力。另一位使用者回報，在專注模式下縮小應用程式時會當機。"
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",
@@ -441,20 +433,20 @@
       "t": "**Super Productivity 開啟和重新載入一個大型專案，明顯快於 Vikunja。** 專案開啟後，兩款搜尋感覺同樣快；Todoist 將專案上限設為 300 個開啟中的工作，因此不在這些計時中。"
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**Super Productivity 開啟專案花了 1.2 秒，Vikunja 則為 2.8 秒。** 重新載入在 Super Productivity 約花費 2 秒，Vikunja 為 2.8 秒。專案開啟後，八次搜尋在兩款應用程式中總計都大約花了 1.8 秒。Todoist 每個專案限制最多 300 個未完成任務，因此我們無法將其納入測試。"
+      "h": "c2120d57689d",
+      "t": "**Vikunja 在約 1 秒內匯入了 300 項任務。Todoist 花了約 8 秒。**Todoist 在開啟專案並捲動到末端，以及一次完成 250 項任務上更快。"
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "三輪測試之中位數 · 2026 年 12 月 26 日"
+      "h": "bc23906f083f",
+      "t": "每項工作五輪 · Mac 與網頁 · 2026 年 12 月 27 日"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "我們在同一台 Mac 的無頭 Chrome 中開啟並重新載入一個包含 3,000 個虛擬任務的專案，並搜尋其中八個任務，同時 Vikunja 的伺服器也運行於該台 Mac 上。我們使用的是 Super Productivity 20.3.2 與 Vikunja 2.9.1。我們進行了三輪測試，輪流讓其中一款應用程式先執行。每次搜尋皆從最後一次按鍵開始計時，直到正確的任務出現且頁面回應為止。我們將八次等待時間加總，並允許每次搜尋有十分之一秒的緩衝，超過才會扣分。"
+      "h": "e613e99e8769",
+      "t": "我們在 Mac 上使用 Chrome 159，並將相同的 300 項任務從 CSV 檔案匯入每個應用程式中的新專案。Todoist 在自己的伺服器上執行。我們在另一台 M4 Mac mini 上透過私人網際網路連線執行 Vikunja 2.9.1，每頁 300 項任務，而非平常的 50 項。我們把連線時間計入。一項小請求 Todoist 花約 0.19 秒，Vikunja 花 0.21 秒。更換伺服器或連線可能改變結果。兩個應用程式輪流先開始。每輪結束後，我們重新載入並檢查全部 300 項任務、其日期，以及哪 250 項已完成。"
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "Vikunja 一次顯示 50 個任務，Super Productivity 則繪製了全部 3,000 列。我們採用畫面首次穩定不變的時刻作為標準。若從標題可閱讀的時刻開始計算，Vikunja 會得到 59 分而非 70 分，但評級仍為 C。這些時間不包含啟動應用程式的時間，也無法反映遠端伺服器的回應速度。"
+      "h": "9b9d0d04233b",
+      "t": "我們多加了兩輪，因為有些時間差異超過 15%。只看前三輪，Todoist 得到 D，Vikunja 得到 B。計入全部五輪後，兩者都得到 C。每次排除一輪，Todoist 得到 49.28 至 50.38（D 至 C），Vikunja 得到 73.30 至 74.82（始終為 C）。Todoist 曾因先前請求傳送過多而拒絕一項請求，之後我們在 Todoist 各輪之間至少間隔 15 分鐘。\n\n在另一項三輪檢查中，我們在與 Chrome 相同的 Mac 上執行 Vikunja，匯入花 3.0 秒，開啟與捲動花 0.6 秒，完成 250 項任務花 1.2 秒。Vikunja 會立即檢查匯入是否完成，之後每三秒檢查一次。在同一台 Mac 上，第一次檢查似乎來得太早，因此匯入等到第二次檢查才完成。在遠端伺服器上，第一次檢查就已發現完成。這些本機時間不計入評級。"
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -503,6 +495,26 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "Super Productivity 20.4.0WB 網頁版應用程式，在 Linux 上測試，日期為 2026 年 12 月 27 日。這是 Today 畫面上方的原生裁切畫面。離線開啟 Settings 時，裁切畫面下方出現 NG0750 錯誤，因此未顯示 Focus mode 和 Schedule。"
+    },
+    "rev:super-productivity:story:track-time.clip.alt": {
+      "h": "a0a5a80212bb",
+      "t": "Super Productivity 的 Today 清單中，在 Sketch garden layout 上啟動即時計時器後，Working today 會漲到對照 30m 預估的 1m，然後暫停並把 Time Spent 重置為 0m 即恢復初始檢視"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "Super Productivity 網頁版 20.4.0WB 裡有兩個虛構的 Today 任務，Settings、Plugins 和 Integrations 列出了包括 GitHub Issues 在內的問題提供商外掛且均未連接，然後 Today 即回到初始清單"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "Super Productivity Android 手機應用的 Today 任務列表包含範例演示任務，底部導覽有 Today、Planner、新增、Panels 和 Menu，標題為 Plan it. Do it. Done."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "手機截圖"
+    },
+    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
+      "h": "8362c621f7d1",
+      "t": "手機截圖：Super Productivity (MIT)，github.com/super-productivity/super-productivity"
     }
   }
 }

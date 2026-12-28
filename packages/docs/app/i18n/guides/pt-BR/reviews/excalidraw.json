@@ -45,8 +45,8 @@
       "t": "**Escolha o Excalidraw para planejar com um grupo pequeno.** Os convidados podem participar de uma sessão gratuita pelo link, sem precisar de uma conta.\n\nVocê pode mover as etapas conforme o plano muda.\n\n**Continue usando o Miro em workshops com votações e cronômetro** ou quando a equipe precisar voltar a um quadro cheio de tarefas e documentos."
     },
     "rev:excalidraw:feedback": {
-      "h": "cc2e19c7e31c",
-      "t": "Usamos o editor web gratuito do Excalidraw sem fazer login. Para sessões compartilhadas e trabalho offline, consultamos a documentação e o código do Excalidraw."
+      "h": "af0fe023cd7c",
+      "t": "Entramos no mesmo desenho gratuito em dois perfis do Chrome sem sessão iniciada em um único Mac. O convidado reabriu o link em poucos segundos enquanto o anfitrião permaneceu conectado. Para o trabalho offline, consultamos a documentação e o código do Excalidraw."
     },
     "rev:excalidraw:desc": {
       "h": "a956f520950e",
@@ -89,20 +89,16 @@
       "t": "**Mantenha seus quadros originais no Miro.** Se ainda precisar alterar um quadro, deixe-o no Miro e faça seu próximo rascunho no Excalidraw."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
-    },
-    "rev:excalidraw:slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
+      "h": "bf9e841e49f9",
+      "t": "Um fluxograma do Excalidraw mostrando o que operações, tripulação e passageiros fazem quando um voo atrasa"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "e49c9b436257",
-      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
+      "h": "c17b522a4a40",
+      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
+      "h": "c17b522a4a40",
+      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -141,8 +137,8 @@
       "t": "O que esperar"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "d390f6c54e7c",
-      "t": "Não verificamos a reabertura"
+      "h": "1902f99b875f",
+      "t": "Reabre se a cena estiver incorporada"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
       "h": "fe5307bff7de",
@@ -169,16 +165,16 @@
       "t": "A versão gratuita dá conta de uma reunião de equipe?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**O Excalidraw é mais fácil para fazer um esboço rápido com convidados.** Eles podem entrar pelo link e desenhar sem uma conta."
+      "h": "981a4fd6258e",
+      "t": "**Convidados podem entrar por link e desenhar sem uma conta.** Segundo o Excalidraw, as sessões compartilhadas são criptografadas de ponta a ponta."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "Não verificamos se os convidados podem voltar mais tarde para editar o mesmo desenho. O Miro oferece edição por visitantes a partir do Starter, e as ferramentas pagas para workshops poupam você de controlar o tempo e contar votos manualmente."
+      "h": "bbe46c4e0600",
+      "t": "Uma forma que o convidado desenhou apareceu na tela do anfitrião. Quando o convidado fechou a aba e reabriu o link, a forma ainda estava lá. O anfitrião permaneceu conectado, então não podemos dizer o que acontece depois que todos saem."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "O Excalidraw informa que as sessões compartilhadas são criptografadas de ponta a ponta. Não testamos uma sessão compartilhada."
+      "h": "f626bba9dd3f",
+      "t": "O Miro oferece edição de visitantes a partir do Starter. Suas ferramentas pagas de workshop permitem executar um temporizador e coletar votos."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -189,16 +185,16 @@
       "t": "Dá para transformar um plano escrito em um diagrama editável?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**Sim, no caso de um fluxograma Mermaid simples.** Neste plano de evento, você pode mover e renomear a etapa de reservar o salão sem redesenhar as setas."
+      "h": "9a26943baec5",
+      "t": "**O Excalidraw transforma um fluxograma Mermaid simples em formas editáveis.** Quando movemos a caixa “Solicitar acesso”, a seta “Não” a acompanha."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "Para uma apresentação, você pode finalizar o diagrama na tela. Para um diagrama que fica em um documento, mantenha o texto Mermaid como cópia principal."
+      "h": "9f55d946fd0e",
+      "t": "Para uma apresentação, você pode terminar o diagrama na tela. Se a sua equipe mantém o diagrama em um documento, edite antes o texto Mermaid lá."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "Se você mudar o plano, atualize esse texto e converta-o novamente, porque edições no canvas não voltam para a fonte Mermaid (alterar um rótulo na biblioteca de conversão do Excalidraw deixou o nosso inalterado)."
+      "h": "3121853408aa",
+      "t": "Edições na tela não atualizam a fonte Mermaid. Quando mudamos um rótulo na biblioteca de conversão do Excalidraw, o texto original permaneceu o mesmo."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -213,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Em um fluxograma criado a partir de Mermaid, a caixa Request access se move para baixo e sua seta No a acompanha. Desfazer retorna a caixa à sua posição original."
+      "h": "4153e8faa828",
+      "t": "A tela em branco do Excalidraw onde abrir Mermaid to Excalidraw mostra a prévia de um fluxograma de quatro etapas Brief, Draft, Review, Ship e o insere como formas editáveis na tela, e desfazer limpa a tela de volta ao início"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -225,8 +221,8 @@
       "t": "**Um esboço convida a dar feedback sobre um design inacabado.** Uma pessoa que usa o Excalidraw diz que o visual “deixa claro que os designs são rascunhos, não plantas”."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "Para uma entrega final, você pode endireitar as linhas e escolher uma fonte simples. Não é possível colocar uma palavra em negrito dentro de um rótulo, então coloque o prazo em uma caixa própria se quiser destacá-lo."
+      "h": "212b881e6b45",
+      "t": "Aqui, a primeira pergunta para um cliente é quem deve cuidar de uma interrupção. Para a entrega final, você pode alinhar as linhas e escolher uma fonte simples. Não é possível deixar uma única palavra em negrito dentro de um rótulo, mas você pode destacar uma etapa inteira. Selecione duas caixas e mude a cor do traço para colorir os contornos e os rótulos de ambas ao mesmo tempo."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +237,12 @@
       "t": "."
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "É fácil reorganizar um fluxograma?"
+      "h": "d1d0ead5cbb1",
+      "t": "As setas continuam conectadas quando você move uma etapa?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**Mova uma etapa em um fluxograma sem reconectar as setas.** O Miro é mais adequado se a equipe também precisa acompanhar no quadro as tarefas que surgirem."
+      "h": "2ce3f5429059",
+      "t": "Mova a caixa Triage para cima e **as duas setas a acompanham.** Os links para File report e Ship fix permanecem intactos. O Miro é uma escolha melhor se a equipe também precisa acompanhar as tarefas resultantes no quadro."
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -496,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "O Miro mantém os quadros online, então o tempo incluiria os servidores do Miro e sua conexão."
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "A nota cobre apenas a abertura de fluxogramas Mermaid. Você pode trazer um fluxograma do Miro, mas não pode importar um quadro inteiro."
@@ -551,6 +539,42 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "Um fluxograma de triagem de bugs em três etapas no Excalidraw depois de arrastar a caixa Triage para cima, com as setas de File report e para Ship fix ainda conectadas"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "Um chamado de suporte vai para o engenheiro de plantão durante uma interrupção e para a fila de suporte nos demais casos. Os dois caminhos terminam com uma resposta ao cliente."
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "quem responde a um chamado de suporte durante uma interrupção"
+    },
+    "rev:excalidraw:slides[2].alt": {
+      "h": "e49c9b436257",
+      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
+    },
+    "rev:excalidraw:slides[2].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Duas caixas de componentes rotuladas (Share dialog e Access check) ligadas por uma seta no Excalidraw. Ao selecionar as duas e inserir uma cor azul suave em formato hex, os contornos e os rótulos de ambas ficam azuis; em seguida, desfazer restaura a cor cinza-carvão."
+    },
+    "rev:excalidraw:story:customer-ready.clip.alt": {
+      "h": "bbc0fa579460",
+      "t": "O aplicativo web Excalidraw onde desenhar duas caixas rotuladas On-call engineer e Support queue, selecionar ambas e clicar na amostra vermelha de Stroke tinge os dois contornos e textos de rótulo de vermelho de uma vez, e restaurar o preto e excluir volta à tela em branco"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "Duas janelas do Excalidraw sem login lado a lado em uma sala ao vivo onde um convidado desenha uma caixa Guest idea que aparece ao vivo na tela do anfitrião, e Undo a remove nas duas telas"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "O Excalidraw reabriu nosso quadro com 1.600 notas adesivas em um quarto de segundo. O Miro levou pouco mais de três segundos. O Excalidraw manteve o quadro no navegador, enquanto o Miro o carregou pela internet."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "A tela do Excalidraw com caixas Draft, Review e Publish onde arrastar a caixa Review para baixo estica ambas as setas vinculadas para que permaneçam presas a ela, e Undo devolve Review e as duas setas ao lugar inicial"
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "O aplicativo web Excalidraw com um diagrama Draft, Review e Publish onde a caixa Save to abre mostrando as opções Save to disk, Shareable link e Excalidraw+, e Escape fecha a caixa de volta para o diagrama"
     }
   }
 }

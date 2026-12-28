@@ -1,4 +1,4 @@
-import { useT } from "@agent-native/core/client/i18n";
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { Link } from "react-router";
 
 import type { reviewReport } from "../../lib/store-review.server";
@@ -68,7 +68,7 @@ const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
   compare: "Compare other ",
   alternatives: " alternatives",
-  verdict: "Should you switch?", // i18n-ignore: English review routes only.
+  verdict: "Should you switch?",
 };
 
 // Reviews don't link to the app page, which credits every clip. These show
@@ -103,14 +103,21 @@ export function StoreReview({
   related,
   original: localizedOriginal,
   questions: localizedQuestions,
+  taskLabels,
+  featureNames,
+  appendixNames,
 }: ReturnType<typeof reviewReport> & {
   translatedSpeedNotes?: string[];
+  featureNames?: readonly string[] | undefined;
+  appendixNames?: readonly string[] | undefined;
+  taskLabels?: Record<string, string> | undefined;
   original?: ReturnType<typeof reviewOriginal>;
   questions?: ReturnType<
     typeof import("./store-comparison-questions").questionsFor
   >;
 }) {
   const t = useT();
+  const locale = useOptionalLocale()?.locale ?? "en-US";
   const listed = storeApps.find((entry) => entry.id === review.id);
   // An app that isn't in the Store links to its own website instead.
   const outside = listed ? undefined : outsideApp(review.name);
@@ -156,9 +163,9 @@ export function StoreReview({
   const { windows } = pictures;
   const path = useStorePath();
   const modCopy = useModCopy();
-  const featured = modsForApp(app.id).find(
+  const guideMods = modsForApp(app.id).filter(isReleasedMod);
+  const featured = guideMods.find(
     (mod) =>
-      isReleasedMod(mod) &&
       modCardVideo(mod) &&
       !pictures.used.has(modPoster(mod)?.split("?")[0] ?? ""),
   );
@@ -245,10 +252,7 @@ export function StoreReview({
   }
   const products = [own, originalProduct];
   return (
-    <div
-      data-guide-motion=""
-      className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]"
-    >
+    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className="flex flex-col gap-12 px-[var(--b-hero-px)] py-[var(--spacing-12)] md:gap-16">
           <header className={heroGrid(hero.length)}>
@@ -289,6 +293,8 @@ export function StoreReview({
             {hero.length > 0 && <EditorWindows windows={hero} />}
           </header>
           <GradeTable
+            matrixLive={Boolean(featureNames)}
+            performanceLive={Boolean(timings)}
             products={products}
             notice={separateSpeedNotice}
             notes={translatedSpeedNotes}
@@ -302,7 +308,10 @@ export function StoreReview({
                   trials: panelTrials,
                   reports: feedbackFor({ feedback }, product.listed),
                   results: [score],
-                  taskLabels: original.performance?.shortLabels,
+                  taskLabels: {
+                    ...taskLabels,
+                    ...original.performance?.shortLabels,
+                  },
                 }))
             }
           />
@@ -316,7 +325,7 @@ export function StoreReview({
           <SectionNav
             sections={{
               interface: true,
-              matrix: true,
+              matrix: locale === "en-US" || Boolean(featureNames),
               "file-compatibility": true,
               performance: Boolean(timings),
               workflows: studies.length > 0,
@@ -324,7 +333,7 @@ export function StoreReview({
               reports: reports.length > 0,
               development: Boolean(development(review.name)),
               customization: true,
-              mods: modsForApp(app.id).length > 0,
+              mods: guideMods.length > 0,
             }}
           />
           <section id="interface" className={section}>
@@ -389,15 +398,20 @@ export function StoreReview({
             </section>
           )}
           <FeatureReport
+            resolvedNames={featureNames}
+            appendixNames={appendixNames}
             slug={review.original}
             intro={
               <div className="grid gap-3">
                 <ReviewParagraphs value={review.tradeoff} />
                 <Link
-                  to={`/apps/alternatives/${review.original}/`}
+                  data-an-prefetch="viewport"
+                  to={path(`/apps/alternatives/${review.original}/`)}
                   className={link}
                 >
-                  {words.compare + original.name + words.alternatives}
+                  {locale === "en-US"
+                    ? words.compare + original.name + words.alternatives
+                    : t("alternatives.linkTitle", { product: original.name })}
                 </Link>
               </div>
             }
@@ -423,6 +437,7 @@ export function StoreReview({
               extras={extras}
               slug={review.id}
               score={gradeFor("Performance")}
+              taskLabels={taskLabels}
             />
           )}
           <GuideStudies studies={studies} />
@@ -449,20 +464,35 @@ export function StoreReview({
             names={grid.apps}
             modLinks={
               new Map(
-                modsForApp(app.id).length
-                  ? [[review.name, { href: "#mods" }]]
-                  : [],
+                guideMods.length ? [[review.name, { href: "#mods" }]] : [],
               )
             }
           />
           <ReviewMods appId={app.id} name={review.name} used={used} />
-          <Recommendation heading={words.verdict} text={review.takeaway} />
+          <Recommendation
+            heading={
+              locale === "en-US" ? words.verdict : t("section.recommendation")
+            }
+            text={review.takeaway}
+          />
           <ComparisonQuestions slug={review.id} items={localizedQuestions} />
 
           <RelatedGuides
-            title={copy.related}
-            items={related.map(({ icon, ...item }) => ({
+            title={locale === "en-US" ? copy.related : t("nav.relatedGuides")}
+            items={related.map(({ icon, name, ...item }) => ({
               ...item,
+              name:
+                locale !== "en-US" &&
+                item.path.startsWith("/apps/reviews/") &&
+                name.endsWith(" review")
+                  ? t("nav.appReview", {
+                      app: name.slice(0, -" review".length),
+                    })
+                  : locale !== "en-US" &&
+                      item.path.startsWith("/apps/alternatives/") &&
+                      original.guideLink
+                    ? original.guideLink
+                    : name,
               icon: <EvenIcon src={icon} size={32} />,
             }))}
           />

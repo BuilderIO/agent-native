@@ -3,9 +3,11 @@ import {
   wordcraftAlign,
   wordcraftItalic,
   wordcraftList,
+  wordcraftLongDocuments,
   wordcraftLetter,
   wordcraftReportFull,
   wordcraftTable,
+  wordcraftTrackedChanges,
 } from "../clips";
 import type { AppGuide } from "../types";
 import { wordPerformance } from "../word-performance";
@@ -117,7 +119,7 @@ export const wordcraft: AppGuide = {
       "WordCraft’s Features grade went from a B to a C because PDF export and comparing two drafts now count as partly there. PDF export worked on a short document in the Mac app, but the web edition gave us no file. Comparing two drafts needs WordCraft’s desktop app.",
     ],
     [
-      "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Word is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Homebrew lists a new version of Word for Mac in each of the 12 months we checked.",
@@ -166,15 +168,16 @@ export const wordcraft: AppGuide = {
           href: "https://github.com/storytold/wordcraft/issues/11389",
         },
       ],
+      clip: wordcraftTrackedChanges,
     },
     {
       kind: "story",
       id: "word-files",
-      heading: "Can I trust the page numbers?",
+      heading: "Will table headings stay together at a page break?",
       blocks: [
         {
           text: [
-            "**Look up a table by its title if a colleague points you to a page.** Even when the page count matches, a table can move to the next page.",
+            "**Check table headings at page breaks.** In one 13-page paper, Word kept the column headings together. WordCraft left ‘Percentage’ at the bottom of one page and ‘(%)’ at the top of the next.",
           ],
         },
         {
@@ -192,15 +195,14 @@ export const wordcraft: AppGuide = {
       images: [
         {
           label: "WordCraft",
-          src: "/store-preview/guides/wordcraft/table-wordcraft.webp",
-          alt: "A table of travel dates in WordCraft, with the table tools open above it.",
+          ...clipSlide(wordcraftTable),
+          alt: "Widening the destination column in a rail itinerary in WordCraft",
+          width: wordcraftTable.width,
+          height: wordcraftTable.height,
         },
       ],
       credit: [
-        ...creditParts([
-          libraryOfCongress("https://www.loc.gov/item/2011634720/"),
-        ]),
-        ". The table problems are open reports: ",
+        "Open reports about the table problems include ",
         {
           text: "table styles",
           href: "https://github.com/storytold/wordcraft/issues/10933",
@@ -241,6 +243,7 @@ export const wordcraft: AppGuide = {
         },
         ".",
       ],
+      clip: wordcraftLongDocuments,
     },
   ],
   questions: [

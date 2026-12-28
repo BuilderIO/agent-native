@@ -3,7 +3,7 @@ export const copyWidths = [240, 640, 1200, 1920] as const;
 
 const folder = "/store-preview/small/";
 const pictures =
-  /^\/store-preview\/((?:apps|guides|interfaces|mods|workflows)\/[^?]+\.(?:webp|png))(\?.*)?$/;
+  /^\/store-preview\/((?:apps|guides|interfaces|mods|samples|workflows)\/[^?]+\.(?:webp|png))(\?.*)?$/;
 
 /** Where a picture's smaller copy is. scripts/build-picture-copies.ts makes them. */
 export function pictureCopy(src: string, width: number) {

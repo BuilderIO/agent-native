@@ -1,5 +1,5 @@
 import { browserPerformance } from "../browser-performance";
-import { braveScroll, clipSlide } from "../clips";
+import { braveScroll, braveVerticalTabs, clipSlide } from "../clips";
 import type { AppGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -43,7 +43,7 @@ export const brave: AppGuide = {
       "Brave supplies its own copy of the extension.",
     "built-in-ai-assistant": "Chrome has Gemini. Brave has Leo.",
     "netflix-and-other-protected-video":
-      "Prompts to install Widevine for protected video such as Netflix (documented; not tested with a Netflix account).",
+      "A protected test video played in Brave 1.101.68 on a Mac after we turned Widevine on. We didn’t try Netflix itself.",
     "sync-between-computers":
       "Chrome uses a Google Account. Brave uses a private sync code.",
     "vertical-tabs": "Both browsers offer a sidebar for tabs.",
@@ -63,21 +63,36 @@ export const brave: AppGuide = {
         {
           app: "Chrome bookmarks",
           cells: [
-            { status: "unknown", text: "Import documented" },
-            "**Brave says it imports Chrome bookmarks.** We didn’t test importing them.",
+            {
+              status: "verified",
+              text: "Brave’s code imports them",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
+            "**Brave imports Chrome bookmarks.** All three of our test bookmarks arrived with their folders.",
           ],
         },
         {
           app: "Chrome extensions",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            {
+              status: "partial",
+              text: "Web Store extensions only",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Brave says you can install extensions from the Chrome Web Store. It also offers its own copy of uBlock Origin.",
           ],
         },
         {
           app: "Saved passwords",
           cells: [
-            { status: "unknown", text: "Export from Chrome" },
+            {
+              status: "partial",
+              text: "By file, not direct import",
+              source:
+                "https://github.com/brave/brave-core/blob/v1.101.67/common/importer/chrome_importer_utils.cc#L134-L266",
+            },
             "Google explains how to export passwords from Chrome. **Anyone who opens the file can read them, so delete it when you’re done.**",
           ],
         },
@@ -108,7 +123,7 @@ export const brave: AppGuide = {
       "Last updated December 2026. We compared Brave 1.101.67 and Google Chrome 159.0.8154.113 for Mac using the browsers’ documentation and release notes.",
     ],
     [
-      "Our answers about importing bookmarks, syncing devices and blocking ads come from Brave. We didn’t verify playback with a Netflix account.",
+      "We tried importing bookmarks from made-up Chrome data. Our answers about syncing devices and blocking ads come from Brave. We played a protected test video in Brave 1.101.68 on a Mac, but didn’t try Netflix.",
     ],
     [
       "A Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.",
@@ -130,11 +145,11 @@ export const brave: AppGuide = {
     {
       kind: "story",
       id: "can-i-bring-everything-from-chrome",
-      heading: "Can I bring everything from Chrome?",
+      heading: "What carries over from Chrome?",
       blocks: [
         {
           text: [
-            "**You can move your bookmarks and extensions.** Brave says it imports Chrome bookmarks and lets you install extensions from the Chrome Web Store.",
+            "**Brave says it can import your Chrome bookmarks.** You can install extensions from the Chrome Web Store.",
           ],
         },
         {
@@ -144,7 +159,7 @@ export const brave: AppGuide = {
         },
         {
           text: [
-            "You can keep Chrome while you try it. Start with a few sites you use every day, and check that you can sign in and that your password manager works.",
+            "You can keep Chrome installed alongside Brave while you switch.",
           ],
         },
       ],
@@ -156,7 +171,7 @@ export const brave: AppGuide = {
       blocks: [
         {
           text: [
-            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. Click the lion in the address bar to see what it blocked on the page you’re reading.",
+            "**There’s nothing extra to install.** Brave says Shields blocks third-party ads and trackers by default. On our two sample pages, the lion in the address bar reported five items blocked on Harbor Ferries and none on Larkhollow Journal.",
           ],
         },
         {
@@ -274,6 +289,7 @@ export const brave: AppGuide = {
           ],
         },
       ],
+      clip: braveVerticalTabs,
     },
   ],
   questions: [
@@ -303,7 +319,7 @@ export const brave: AppGuide = {
     ],
     [
       "Does Netflix work?",
-      "**Brave asks you to install Widevine for protected video.** We didn’t test playback with a Netflix account.",
+      "**Turn on Widevine for protected video.** After we did, a protected test video played in Brave 1.101.68 on a Mac. We didn’t try Netflix itself.",
       "Brave on how it installs Widevine",
       "https://brave.com/blog/native-arm64-windows-support/",
     ],
@@ -366,7 +382,7 @@ export const brave: AppGuide = {
     good: [
       "**Ad blocking is on from the start.** Brave says Shields blocks third-party ads and trackers without any setup.",
       "**You can still use the full uBlock Origin.** Chrome no longer runs it, while Brave keeps its own copy in extension settings for finer control alongside the Chrome Web Store.",
-      "**You can bring your bookmarks.** Brave says it imports them from Chrome. Keep both browsers while you check the sites you depend on.",
+      "**You can bring your bookmarks.** Ours arrived from Chrome with their folders. Keep both browsers while you check the sites you depend on.",
       "**Your phone can keep up without an account.** Install Brave there and link your devices with a private code. Brave says that syncs bookmarks, passwords and open tabs.",
     ],
     bad: [

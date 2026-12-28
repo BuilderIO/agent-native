@@ -231,7 +231,7 @@ export const powerpointAlternatives: AlternativesGuide = {
         ],
         bad: [
           "**Your old decks stay behind.** We found no PowerPoint importer in Open Slide, so an existing talk has to be rebuilt or kept in PowerPoint.",
-          "**PowerPoint copies need tidying.** Two users report lost animations in its exports, and another says tables are hard to edit.",
+          "**You lose some editing tools in PowerPoint.** Text and shapes stayed editable on a Mac, but the table split into boxes and the chart became a picture. Two users also reported losing animations.",
           "**Nothing checks the layout for you.** In the terminal version, your agent needs a browser tool to see its slides. Without one, text can run past the edge and nobody notices until you present.",
         ],
         quotes: [
@@ -300,7 +300,7 @@ export const powerpointAlternatives: AlternativesGuide = {
     },
     "google-slides": {
       intro:
-        "**Google Slides lets a team edit one presentation in a browser.** It opened all 11 PowerPoint files we tried, though we haven’t checked layout or round-trip edits.",
+        "**Google Slides lets a team edit one presentation in a browser.** Check diagrams and line breaks before presenting a PowerPoint file.",
       review: {
         intro:
           "Choose Slides if you want to review a deck together instead of passing copies around.",
@@ -363,30 +363,38 @@ export const powerpointAlternatives: AlternativesGuide = {
           cells: [
             { status: "partial", text: "12 of 19 passed" },
             { status: "partial", text: "Opens, with losses" },
-            "In DeckCraft’s web editor, 12 of 19 decks looked right. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft.",
+            "Seven decks looked different in DeckCraft’s web editor. Back in PowerPoint, all 19 kept our edit and 18 looked right. Old .ppt files **lose animations, sound and video** in DeckCraft.",
           ],
         },
         {
           app: "Open Slide",
           cells: [
             { status: "missing", text: "No way found" },
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "missing",
+              text: "No PowerPoint import",
+              source: "https://github.com/1weiho/open-slide",
+            },
             "Start those talks again, or keep them in PowerPoint or DeckCraft.",
           ],
         },
         {
           app: "Google Slides",
           cells: [
-            { status: "verified", text: "11 of 11 opened" },
-            { status: "unknown", text: "Not tested" },
+            { status: "partial", text: "12 of 19 passed" },
+            {
+              status: "verified",
+              text: "Google lists .ppt",
+              source: "https://support.google.com/docs/answer/6055139",
+            },
             "Google says edits save back to the original Office file, **embedded charts and videos become pictures**, SmartArt becomes a Drawing, and macros do not work.",
           ],
         },
       ],
       caption:
-        "DeckCraft’s web edition cannot use your computer’s fonts. In a separate check of 26 decks, speaker notes matched in all 26 and words in 25.",
+        "DeckCraft’s web editor couldn’t use the installed fonts we tried. In a separate set of 26 decks saved with the command-line tool, all kept their speaker notes and 25 kept the same text.",
     },
-    body: "**DeckCraft opened all 19 PowerPoint files, though 7 of 19 looked different in its web editor** (18 of 19 looked right back in PowerPoint). Open Slide can’t import a PowerPoint deck at all.\n\n**Google Slides opened all 11 files in a separate set, but layout was not graded.** We checked only that we could reach the last slide, so the grade says nothing about how slides look or how edits come back in PowerPoint.",
+    body: "**Google Slides and DeckCraft each passed 12 of the same 19 presentations.** Eight passed in both apps, four only in Google Slides and four only in DeckCraft. Three failed in both.\n\nIn Google Slides, one hand-drawn diagram disappeared and oversized arrowheads covered text in another deck. In DeckCraft, some symbols turned into empty boxes. Open Slide can’t import a PowerPoint deck.",
     evidence: {
       label: "DeckCraft’s documentation",
       href: "https://github.com/storytold/deckcraft#readme",

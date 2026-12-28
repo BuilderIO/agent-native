@@ -109,22 +109,14 @@
       "t": "RustyFiles, un dossier de photos de la NASA affichées en grand"
     },
     "rev:rustyfiles:slides[3].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles, dans un ZIP sans le décompresser"
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 parcourant le contenu d’une archive FieldKit.zip fictive sans l’extraire. L’enregistrement est accéléré."
     },
     "rev:rustyfiles:slides[4].alt": {
-      "h": "7a7fb652d280",
-      "t": "Navigation dans l’archive fictive FieldKit.zip avec RustyFiles 1.3.3, sans extraction. L’enregistrement est accéléré."
-    },
-    "rev:rustyfiles:slides[4].clip.alt": {
-      "h": "7a7fb652d280",
-      "t": "Navigation dans l’archive fictive FieldKit.zip avec RustyFiles 1.3.3, sans extraction. L’enregistrement est accéléré."
-    },
-    "rev:rustyfiles:slides[5].alt": {
       "h": "0b226081f238",
       "t": "RustyFiles, chaque nouveau nom avant toute modification"
     },
-    "rev:rustyfiles:slides[6].alt": {
+    "rev:rustyfiles:slides[5].alt": {
       "h": "45391d986eab",
       "t": "RustyFiles, ce qui prend le plus de place"
     },
@@ -233,8 +225,8 @@
       "t": "deux dossiers côte à côte"
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[1].t[0]": {
-      "h": "bc01512ba884",
-      "t": "**Oui, et c’est la meilleure raison de l’ajouter à un Mac.** Activez le second volet pour voir où va un fichier avant de le déplacer, sans avoir à placer deux fenêtres Finder côte à côte. Faites-le glisser ou envoyez-le de l’autre côté depuis le menu."
+      "h": "4a11b0d53038",
+      "t": "**Deux volets affichent la source et la destination côte à côte.** Vous voyez où va un fichier sans aligner deux fenêtres Finder. Glissez-le de l’autre côté, ou envoyez-le dans l’autre volet depuis le menu."
     },
     "rev:rustyfiles:story:can-i-work-in-two-folders-at-once.b[2].t[0]": {
       "h": "a359e77d4989",
@@ -249,8 +241,8 @@
       "t": "Puis-je consulter le contenu d’un ZIP sans le décompresser ?"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].alt": {
-      "h": "0bc6cb1a9fe3",
-      "t": "RustyFiles, consulter le contenu d’un ZIP sans le décompresser"
+      "h": "7f710a36dd42",
+      "t": "Ouverture d’un ZIP dans RustyFiles et exploration des dossiers qu’il contient sans extraire les fichiers"
     },
     "rev:rustyfiles:story:can-i-look-inside-a-zip-without-unpacking-it.b[0].img[0].detail": {
       "h": "4fb503593528",
@@ -301,12 +293,12 @@
       "t": "les éléments qui prennent le plus de place"
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[1].t[0]": {
-      "h": "07ced353f5f4",
-      "t": "**Oui, pour repérer rapidement un gros dossier.** RustyFiles représente le contenu d’un dossier par des blocs. Le plus gros bloc correspond à l’élément qui occupe le plus d’espace."
+      "h": "01a975cc4110",
+      "t": "RustyFiles représente le contenu d’un dossier sous forme de blocs. Le plus gros bloc occupe le plus de place."
     },
     "rev:rustyfiles:story:can-it-show-whats-filling-my-disk.b[2].t[0]": {
-      "h": "038c29714fba",
-      "t": "**Ne vous fiez pas tout de suite au total.** Les dossiers qu’il ne peut pas ouvrir ne sont pas comptés. Vérifiez donc le nombre de dossiers ignorés avant de décider quoi supprimer."
+      "h": "68d76b8930f7",
+      "t": "**Le total exclut les dossiers que RustyFiles ne peut pas ouvrir.** Le nombre de dossiers ignorés vous indique combien de dossiers manquent dans cette vue."
     },
     "rev:rustyfiles:qa[0][0]": {
       "h": "a997689714e0",
@@ -457,12 +449,12 @@
       "t": "Si vous compressez souvent de gros dossiers contenant des fichiers ordinaires, RustyFiles est le meilleur choix : environ 3 secondes, contre plus de 20 pour Finder et muCommander. **Utilisez un autre outil si le ZIP doit conserver les fichiers liés ou permettre aux programmes de fonctionner.** Finder est le plus rapide pour décompresser et n’est qu’à quelques secondes derrière RustyFiles pour la copie. muCommander a mis environ 24 secondes à copier le dossier, contre 13 pour Finder. La décompression lui a pris environ deux fois plus de temps. Nous avons fait le test avec un dossier de 86,602 fichiers : c’est dans ce cas que vous le remarquerez."
     },
     "orig:finder:perf.scope": {
-      "h": "ea8021da0b41",
-      "t": "Cinq essais pour Finder et RustyFiles, trois pour muCommander · 24 et 25 décembre 2026"
+      "h": "df8127dd4e88",
+      "t": "Cinq essais pour Finder et RustyFiles, sept pour muCommander · du 24 au 27 décembre 2026"
     },
     "orig:finder:perf.method": {
-      "h": "6d3bfc96727d",
-      "t": "24 et 25 décembre 2026 · Nous avons chronométré Finder sur macOS 26.6.2 et RustyFiles 1.3.0 le 24 décembre, cinq essais chacun, puis muCommander 1.6.2 le 25 décembre, trois essais, sur des Mac mini M4 à 10 cœurs et 16 GB de mémoire. Un script a cliqué sur les commandes. Nous avons mesuré le temps entre le relâchement de la souris et l’écriture du dernier fichier. Nous avons testé Finder et RustyFiles sur un Mac mini, puis muCommander sur un autre modèle identique, deux jours de suite, tous deux sous macOS 26.6.2. Quand nous avons répété le test de Finder sur un deuxième Mac du même modèle, il était 5 à 9% plus rapide pour chaque tâche. La note de Finder est serrée : sans l’essai 2 ou l’essai 4, il aurait obtenu D au lieu de C, et les notes sans un seul essai vont de 49.1 à 54.5. Les deux autres notes resteraient identiques même si les temps de Finder variaient de 20%. Nous avons créé le ZIP à extraire avec la commande zip intégrée au Mac. Pour muCommander, nous l’avons recréé avec le même contenu et des dates différentes. Le dossier contient le code source de Linux 6.12 : 86,602 fichiers dans 5,758 dossiers, soit 1.48 GB. Il contient bien plus de petits fichiers que la plupart des dossiers que l’on transfère en une fois. Pour la copie, nous l’avons fait glisser vers une deuxième image disque vide et avons chronométré à partir du moment où nous avons relâché le dossier. Pour la compression, nous avons démarré le chronomètre avec la commande Compresser de Finder, Compresser en ZIP de RustyFiles ou le bouton Pack de muCommander. Pour l’extraction, nous l’avons démarré avec Ouvrir dans Finder, Extraire intelligemment dans RustyFiles ou le bouton Unpack de muCommander. Le chronomètre s’arrêtait à l’écriture du dernier fichier. La configuration, la navigation dans les menus et la vérification des fichiers obtenus ne sont pas comprises dans les temps. Nos vérifications de fenêtres ont eu lieu pendant les trois tests, mais nous n’avons pas mesuré le temps qu’elles ont pris. Nous avons répété la première extraction dans Finder et RustyFiles, car les autres programmes ont utilisé des quantités différentes de puissance de calcul. Finder a commencé aux essais 1, 3 et 5. Pendant son essai 1, les autres programmes utilisaient 17.2% de la puissance du Mac, contre 4.0% pendant l’essai de RustyFiles. Les cinq temps de compression de RustyFiles allaient de 2.6 à 5.9 secondes. Nous ne savons pas pourquoi. Lors des essais 1 et 2, les deux applications ont aussi mis plus de temps à extraire que lors des essais suivants. Pour la première extraction, nous avons utilisé l’essai répété pour les deux applications. Chaque temps indiqué correspond à la valeur médiane des essais retenus."
+      "h": "651a05a484aa",
+      "t": "24 et 25 décembre 2026 · Nous avons chronométré Finder sur macOS 26.6.2 et RustyFiles 1.3.0 le 24 décembre, cinq essais chacun, puis muCommander 1.6.2 le 25 décembre, trois essais, sur des Mac mini M4 à 10 cœurs et 16 GB de mémoire. Un script a cliqué sur les commandes. Nous avons mesuré le temps entre le relâchement de la souris et l’écriture du dernier fichier. Nous avons testé Finder et RustyFiles sur un Mac mini, puis muCommander sur un autre modèle identique, deux jours de suite, tous deux sous macOS 26.6.2. Quand nous avons répété le test de Finder sur un deuxième Mac du même modèle, il était 5 à 9% plus rapide pour chaque tâche. La note de Finder est serrée : sans l’essai 2 ou l’essai 4, il aurait obtenu D au lieu de C, et les notes sans un seul essai vont de 49.1 à 54.5. Les deux autres notes resteraient identiques même si les temps de Finder variaient de 20%. Nous avons créé le ZIP à extraire avec la commande zip intégrée au Mac. Pour muCommander, nous l’avons recréé avec le même contenu et des dates différentes. Le dossier contient le code source de Linux 6.12 : 86,602 fichiers dans 5,758 dossiers, soit 1.48 GB. Il contient bien plus de petits fichiers que la plupart des dossiers que l’on transfère en une fois. Pour la copie, nous l’avons fait glisser vers une deuxième image disque vide et avons chronométré à partir du moment où nous avons relâché le dossier. Pour la compression, nous avons démarré le chronomètre avec la commande Compresser de Finder, Compresser en ZIP de RustyFiles ou le bouton Pack de muCommander. Pour l’extraction, nous l’avons démarré avec Ouvrir dans Finder, Extraire intelligemment dans RustyFiles ou le bouton Unpack de muCommander. Le chronomètre s’arrêtait à l’écriture du dernier fichier. La configuration, la navigation dans les menus et la vérification des fichiers obtenus ne sont pas comprises dans les temps. Nos vérifications de fenêtres ont eu lieu pendant les trois tests, mais nous n’avons pas mesuré le temps qu’elles ont pris. Nous avons répété la première extraction dans Finder et RustyFiles, car les autres programmes ont utilisé des quantités différentes de puissance de calcul. Finder a commencé aux essais 1, 3 et 5. Pendant son essai 1, les autres programmes utilisaient 17.2% de la puissance du Mac, contre 4.0% pendant l’essai de RustyFiles. Les cinq temps de compression de RustyFiles allaient de 2.6 à 5.9 secondes. Nous ne savons pas pourquoi. Lors des essais 1 et 2, les deux applications ont aussi mis plus de temps à extraire que lors des essais suivants. Pour la première extraction, nous avons utilisé l’essai répété pour les deux applications. Chaque temps indiqué correspond à la valeur médiane des essais retenus. muCommander a fait quatre essais de plus le 27 décembre sur un troisième Mac mini du même modèle, avec le même dossier et les mêmes étapes. Ses temps sont les valeurs médianes des sept."
     },
     "orig:finder:perf.limits": {
       "h": "9a25af558830",
@@ -559,6 +551,10 @@
     "rev:rustyfiles:method[7][6]": {
       "h": "97bc95966510",
       "t": ". Les rapports concernent aussi les anciennes versions."
+    },
+    "rev:rustyfiles:slides[3].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "RustyFiles 1.3.3 parcourant le contenu d’une archive FieldKit.zip fictive sans l’extraire. L’enregistrement est accéléré."
     }
   }
 }

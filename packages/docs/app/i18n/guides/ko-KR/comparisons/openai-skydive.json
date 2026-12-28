@@ -6,8 +6,8 @@
       "t": "**주간 사용 시간이 다 소진되거나 요금제에 Skydive가 포함되어 있지 않아서 Skydive를 떠나려고 생각 중인가요?** Skydive는 Mac과 Windows의 ChatGPT 안에서 음성으로 작동합니다. 여기 있는 무료 옵션들은 대부분 본인의 모델을 가져오거나, 본인 컴퓨터에서 모델을 실행하도록 요구합니다."
     },
     "alt:openai-skydive:overview": {
-      "h": "a67ec2cc94e8",
-      "t": "Skydive는 ChatGPT 데스크톱 앱에서 OpenAI가 제공하는 음성과 화면 레이어입니다. 여러분이 말하거나 입력하면, 여러분이 지켜보는 동안 클릭하고, 입력하고, 앱 간에 이동하며, 화면 위에 그림과 메모를 겹쳐 표시합니다. **Dec 26, 2026에 렌탈한 Linux 머신에서 로컬 모델로 테스트한 결과, 아래의 무료 옵션 네 가지 중 어느 것도 가상의 스프레드시트에서 요청한 셀을 올바르게 변경하지 못했습니다.** DeskDive가 눈에 띄게 성공한 유일한 경우는 셀에 강조 표시를 한 것으로, 이는 편집이 아니라 안내입니다.\n\nOpenAI는 이 기능을 요금제와 주 단위로 제한합니다. Default 속도 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간이며, ChatGPT 및 Codex와 같은 한도 풀에서 차감됩니다. **그 풀이 문제라면 답은 더 긴 허용량이 아니라 각 무료 옵션이 본인의 모델 시간을 어떻게 쓰느냐에 있습니다.**"
+      "h": "f2f6028d9fc5",
+      "t": "Skydive는 ChatGPT 데스크톱 앱에서 음성과 화면을 담당하는 OpenAI의 레이어입니다. 직접 말하거나 입력하면, 사용자가 지켜보는 동안 딸깍 클릭하고, 입력하고, 앱 사이를 이동하며, 화면 위에 그림과 메모를 겹쳐 보여 줍니다. **Skydive는 2026년 12월 27일 베이커리 주문 양식 테스트에서 9회 시도 모두를 완료했습니다. Freefall은 9회 중 8회, Opensky는 6회, LocalDive는 3회, DeskDive는 0회를 마쳤습니다.** 각 앱에 주문 선택, 체크박스 선택, 배송 메모 저장을 각각 세 번씩 요청했습니다. 앱이 요청한 대로 정확히 수행했고 저장된 메모가 다시 불러온 뒤에도 그대로 남아 있을 때만 작업을 성공으로 셌습니다.\n\n**2026년 12월 26일 임대한 Linux 머신에서 로컬 모델로 테스트했을 때, 아래 무료 옵션 네 개 중 어느 것도 가상의 스프레드시트에서 요청한 셀을 제대로 변경하지 못했습니다.** DeskDive가 눈에 띄게 성공한 한 가지는 셀을 강조 표시한 것으로, 이는 편집이 아니라 안내에 가깝습니다.\n\nOpenAI는 이를 요금제와 주 단위로 제한합니다. 기본 속도를 기준으로 Pro 100은 주당 약 5시간, Pro 200은 10시간, Pro 500은 25시간을 제공하며, ChatGPT 및 Codex와 같은 풀을 공유합니다. **그 풀이 문제라면 답은 허용량을 늘리는 것이 아니라, 각 무료 옵션이 사용자의 모델 시간을 어떻게 쓰느냐에 있습니다.**"
     },
     "alt:openai-skydive:orig.intro": {
       "h": "75abf65d9ade",
@@ -226,8 +226,8 @@
       "t": "**업데이트 용량이 큽니다.** 제작자는 Opensky가 하루에 한 번 백그라운드에서 약 130 MB에서 190 MB 크기의 새 버전을 다운로드하고 종료할 때 설치한다고 합니다."
     },
     "alt:openai-skydive:app:opensky.rev.bad[3]": {
-      "h": "f5dc04638306",
-      "t": "**Linux에서는 첫 테스트에서 모델 기반 단계가 모두 실패했습니다.** 2026년 12월 26일 Opensky가 제안한 로컬 Qwen3-VL 2B 모델과 Whisper 음성으로 테스트했을 때, Opensky는 말한 내용을 듣고 Thinking을 표시했지만 모델 응답이 로컬 서버 호출을 깨뜨리거나 사용할 수 없이 돌아왔고, 스프레드시트 셀은 하나도 바뀌지 않았습니다. 위의 내장 레이블 명령은 작동했습니다. 두 번째 라운드에서는 제안 모델과 그래픽 카드를 사용해 금요일 수량을 음성으로 정확히 읽어 왔고 Escape로 실행을 멈출 수 있었지만(마우스를 움직여서는 멈추지 않음), 잘못된 셀을 클릭하고 대신 월요일 머핀에 입력했으며(1830이 그곳에 저장됨), 나중에 실행 취소를 요청받으면 저장된 시트에 없는 변경 두 개가 완료됐다고 거짓으로 주장했습니다. ChatGPT 로그인 경로와 API 키 경로는 테스트하지 않았고, Mac과 Windows도 테스트하지 않았습니다."
+      "h": "d2c1a336a49d",
+      "t": "**Linux에서는 첫 테스트에서 모델 기반 단계가 모두 실패했습니다.** 2026년 12월 26일 Opensky가 제안한 로컬 Qwen3-VL 2B 모델과 Whisper 음성을 사용했을 때, Opensky는 말한 내용을 알아듣고 Thinking 상태를 표시했지만, 모델 응답이 로컬 서버 호출을 망가뜨리거나 쓸 수 없는 형태로 돌아왔고, 스프레드시트 셀이 변경된 적은 한 번도 없었습니다. 위의 내장 레이블 명령은 작동했습니다. 그래픽 카드를 갖춘 장비에서 제안 모델로 두 번째 라운드를 테스트했을 때, Opensky는 금요일 수량을 음성으로 정확히 읽었고 Escape 키로 실행을 멈출 수 있었지만 (마우스를 움직여서는 멈출 수 없었고), 잘못된 셀을 클릭하고, 월요일 머핀 칸에 입력했습니다 (1830이 그곳에 저장되었습니다). 이후 되돌리기를 요청했을 때는 저장된 시트에 없는 변경 두 건이 완료됐다고 거짓으로 주장했습니다. Opensky는 Mac에서 호스팅 모델로 별도로 테스트했습니다. GPT-6.1 Terra로는 9회 시도 중 6회를 마쳤고, Claude Sonnet 5로는 9회 중 0회를 마쳤습니다."
     },
     "alt:openai-skydive:app:opensky.rev.q[0].text": {
       "h": "575e2cf56872",
@@ -534,28 +534,28 @@
       "t": "Freefall, Opensky, DeskDive, LocalDive는 이 페이지에서 등급 없이 다룹니다. 각 열은 저희 Linux 테스트와 제작자 문서가 뒷받침하는 것을 보여주며 순위가 아닙니다. **Dec 26, 2026에 렌탈한 Linux 머신에서 로컬 모델로 테스트한 결과, 네 가지 중 어느 것도 가상의 스프레드시트에서 요청한 셀을 올바르게 변경하지 못했습니다.** DeskDive의 강조 표시는 편집이 아니라 안내입니다."
     },
     "cmp:openai-skydive:takeaway": {
-      "h": "79f2c29b432d",
-      "t": "네 가지 무료 옵션 중 어느 것도 Linux에서 로컬 모델로 테스트 셀을 변경하지 못했고, 저희는 호스팅 모델이나 Mac, Windows 환경은 테스트하지 않았다. **저희는 Skydive 자체를 실행하지 않았으므로, 여기 있는 어떤 내용도 Skydive가 이 작업을 성공한다는 것을 증명하지 못한다.**"
+      "h": "59e97131879b",
+      "t": "**Skydive는 9회 시도 모두를 완료했습니다.** Freefall은 9회 중 8회, Opensky는 6회, LocalDive는 3회, DeskDive는 0회를 마쳤습니다. Freefall은 한 번의 시도에서 올바른 메모를 두 번 저장했기 때문에 9회 중 성공 8회로 셌습니다. Opensky는 GPT-6.1 Terra로 주문을 선택하고 체크박스를 선택했지만, 메모를 저장하지 않고 완료됐다고 말했습니다. LocalDive는 체크박스만 겨우 처리했습니다. DeskDive는 저희 환경에서는 해당 작업을 거부했습니다. 다른 제공업체에서는 작동할 수도 있습니다."
     },
     "cmp:openai-skydive:method": {
-      "h": "d639a0a04457",
-      "t": "2026년 12월 26일에 각 무료 옵션을 같은 가상의 Harbor Bakery 스프레드시트를 LibreOffice Calc에서 사용해 빌린 Linux 머신에서 테스트했습니다(일부 단계는 실패 후 재시도했고, 기록에 각 시도가 적혀 있음). 키가 필요 없는 로컬 경로를 사용했습니다. 로컬 비전 모델로 입력하는 Freefall, 제안 로컬 모델과 합성 음성 파일을 쓰는 Opensky, 로컬 Ollama 브레인과 입력 프롬프트를 쓰는 DeskDive, 가장 작은(tiny) 프로파일로 먼저 입력한 뒤 NVIDIA L4 카드에서 권장 균형 프로파일로 한 LocalDive를 사용했습니다(두 번 모두 6단계 중 0단계; 잘못된 단가 셀을 클릭했고, 재시도해도 저장된 시트는 바뀌지 않음). 모든 실행은 Linux x86_64 빌드를 사용했습니다. Freefall 0.3.2(Freefall-linux-x86_64.AppImage), Opensky 0.9.18(Opensky-0.9.18-linux-x64.AppImage, 제작자 공식 Linux AppImage), DeskDive 0.5.2(deskdive-x86_64-unknown-linux-gnu.tar.gz), LocalDive 0.3.0(localdive-0.3.0-py3-none-any.whl, tiny 후 균형 프로파일). 실행 단계는 인터넷을 끈 채로 진행됐고, 실패한 단계는 멈춰 기록됐으며, 계정, 유료 키, 실제 마이크는 사용하지 않았습니다. Skydive 자체는 실행하지 않았습니다. 유료 ChatGPT 요금제가 필요하므로 그 행은 2026년 12월 26일에 읽은 OpenAI 발표와 가격 페이지에서 가져왔습니다. 첫 라운드는 그래픽 카드 없이 작은 로컬 모델을 사용해 호스팅 모델이나 Mac, Windows에 대해 증명하는 것이 제한됩니다. LocalDive의 중단, 반환, 실행 취소 단계는 어느 라운드에서도 보여 줄 수 없었습니다. 두 번째 라운드는 NVIDIA L4 그래픽 카드와 각 앱의 제안 또는 권장 로컬 모델을 사용해 빌린 Linux 머신에서 접근성을 켜고 실행했습니다. Opensky의 합성 음성 읽어 오기는 정확했고 Escape로 멈출 수 있었지만(마우스는 아님), 잘못된 셀을 클릭하고 대신 월요일 머핀에 입력했으며(1830이 그곳에 저장됨), 나중에 실행 취소를 요청받으면 저장된 시트에 없는 변경 두 개가 완료됐다고 거짓으로 주장했습니다. DeskDive의 완료된 모델 호출은 답도 편집도 만들지 않았고 Escape로도 멈추지 않았습니다. Freefall의 모델은 Linux 백그라운드 모드에서 매번 첫 명령에서 거부되었는데, 이는 Mac에서의 Freefall에 대해 거의 말해주지 않습니다. LocalDive의 균형 프로파일도 여전히 단가 셀을 골랐고, 음성 요청을 잘못 알아들어 행동 대신 명확화 질문으로 답했습니다. 스프레드시트 하나, Linux 설정 하나, 로컬 모델만 사용했습니다. 유료 클라우드 모델, Mac, Windows는 테스트하지 않았으며 훨씬 더 잘할 수 있습니다."
+      "h": "3f88c278df16",
+      "t": "2026년 12월 27일, 시도할 때마다 같은 베이커리 양식을 초기화하고 세 가지 작업을 각각 세 번 시도했습니다. 페이지가 받은 작업을 확인하고 다시 불러와 저장이 유지됐는지 검증했습니다. Skydive는 M5 Mac에서 실행했고 나머지 앱은 M4 Mac에서 실행했습니다. 두 가지 설정을 시도한 경우에는 더 높은 성공 횟수를 표시했습니다. 다른 Mac에서 반복한 결과는 별도로 유지했습니다.\n\nFreefall은 Safari에서 Claude Sonnet 5를 사용했습니다. Opensky는 GPT-6.1 Terra로 9회 중 6회, Sonnet 5로는 0회를 기록했습니다. Sonnet 5는 세 번 모두 수요일 머핀이 아닌 화요일 Muffins를 선택했습니다. LocalDive는 Sonnet 5가 작업을 선택하고 Deixis-4B가 대상을 찾는 방식으로 9회 중 3회, Sonnet 5만으로는 0회를 기록했습니다. DeskDive 0.5.2는 OpenRouter를 통한 Sonnet 5로 9회 중 0회, GPT-5로 9회 중 0회를 기록했습니다. 매번 작업 배치를 세 번 연속으로 거부했다고 보고했습니다. 문서화된 OpenRouter 호환 설정으로 Sonnet 5를 추가로 확인했을 때도 같은 거부가 발생했습니다. 이유를 확정하지 못했고 다른 제공업체는 시도하지 않았습니다.\n\n2026년 12월 26일, 각 무료 옵션을 임대한 Linux 머신에서 테스트했습니다 (일부 단계는 실패 후 다시 시도했고, 기록에 시도 횟수가 남았습니다). 같은 가상의 Harbor Bakery 스프레드시트를 LibreOffice Calc에서 열었으며, 키가 필요 없는 로컬 경로를 사용했습니다. Freefall은 로컬 비전 모델로 입력했고, Opensky는 제안 로컬 모델과 합성 음성 파일로, DeskDive는 로컬 Ollama 브레인과 입력한 프롬프트로, LocalDive는 먼저 가장 작은(tiny) 프로필로, 그다음 권장 균형 프로필로 NVIDIA L4 카드에서 입력했습니다 (두 경우 모두 6단계 중 0단계 성공, 잘못된 단가 셀을 클릭했고 다시 시도해도 저장된 시트는 바뀌지 않았습니다). 모든 실행은 Linux x86_64 빌드를 사용했습니다. Freefall 0.3.2 (Freefall-linux-x86_64.AppImage), Opensky 0.9.18 (Opensky-0.9.18-linux-x64.AppImage, 제작자의 공식 Linux AppImage), DeskDive 0.5.2 (deskdive-x86_64-unknown-linux-gnu.tar.gz), LocalDive 0.3.0 (localdive-0.3.0-py3-none-any.whl, tiny 프로필 후 balanced 프로필). 실행 단계는 인터넷을 끈 상태에서 수행했고, 실패한 단계는 중단하고 기록했습니다. 계정, 유료 키, 실제 마이크는 사용하지 않았습니다. Linux 스프레드시트 테스트에서는 Skydive를 실행하지 않았습니다. 기능 설명은 2026년 12월 26일에 읽은 OpenAI 발표와 가격 페이지에서 가져왔습니다. 첫 라운드는 그래픽 카드가 없는 소규모 로컬 모델을 사용했기 때문에, 호스팅 모델이나 Mac 및 Windows에 대해 증명하는 범위는 제한됩니다. LocalDive의 중단, 제어권 반환, 되돌리기 단계는 어느 라운드에서도 시연할 수 없었습니다. 두 번째 라운드는 NVIDIA L4 그래픽 카드를 갖춘 임대로 Linux 머신에서 각 앱이 제안하거나 권장한 로컬 모델로, 접근성 기능을 켜고 실행했습니다. Opensky의 합성 음성 읽어 주기는 정확했고 Escape 키로 멈출 수 있었지만 (마우스는 멈출 수 없었고), 잘못된 셀을 클릭하고 월요일 머핀 칸에 입력했으며 (1830이 그곳에 저장되었습니다). 이후 되돌리기를 요청했을 때는 저장된 시트에 없는 변경 두 건이 완료됐다고 거짓으로 주장했습니다. DeskDive는 완료된 모델 호출이 답변도 편집도 만들어 내지 못했고, Escape 키로도 멈출 수 없었습니다. Freefall의 모델은 Linux 백그라운드 모드에서 매번 첫 명령에서 거부됐는데, 이는 Mac에서의 Freefall에 대해서는 거의 알려 주는 바가 없습니다. LocalDive의 균형 프로필도 여전히 단가 셀을 선택했고, 말로 한 요청은 잘못 알아들어 작업 대신 확인 질문으로 응답했습니다. Linux 결과는 하나의 스프레드시트와 로컬 모델을 대상으로 합니다. Mac 테스트는 다른 작업을 사용했습니다. Windows는 테스트하지 않았습니다."
     },
     "cmp:openai-skydive:row:voice-and-text-control.note": {
-      "h": "26226ea2c543",
-      "t": "OpenAI는 Mac과 Windows에서 음성 입력을 설명합니다. Skydive는 실행해 보지 않았습니다. DeskDive는 로컬에서 실행할 수 있는 별도의 음성 서비스가 필요합니다. DeskDive와 Freefall에서는 타이핑으로 입력했고, Freefall의 Linux 빌드에는 음성 입력이 없었습니다. Opensky는 그래픽 카드에서 금요일 수량을 정확히 다시 읽었습니다. LocalDive는 오프라인으로 실행됐지만 두 요청 모두 잘못 알아듣고 동작하는 대신 질문을 했습니다."
+      "h": "886326d42d05",
+      "t": "OpenAI는 Mac과 Windows에서 음성 입력을 설명합니다. Skydive에서는 입력한 요청을 사용했고 음성 입력은 테스트하지 않았습니다. DeskDive는 별도의 음성 서비스가 필요하며, 이는 로컬에서 실행할 수 있습니다. DeskDive와 Freefall에서는 입력했습니다. Freefall의 Linux 빌드에는 음성 입력이 없었습니다. Opensky는 그래픽 카드에서 금요일 수량을 정확하게 읽어 주었습니다. LocalDive는 오프라인으로 실행됐지만 두 요청 모두 잘못 알아들어 작업 대신 질문했습니다."
     },
     "cmp:openai-skydive:row:starts-while-talking.note": {
-      "h": "fcca89cc5824",
-      "t": "OpenAI는 Skydive가 말을 끝내기 전에 시작하는 경우가 많다고 말합니다. 실행해 보지 않았습니다. Freefall의 명령줄 도구는 부분 전사본으로 시작할 수 있습니다. DeskDive와 LocalDive는 최종 전사본이 준비될 때까지 기다렸다가 작업을 시작합니다. Opensky가 언제 시작하는지는 확인하지 못했습니다. Linux 테스트에서는 타이핑한 요청이나 미리 녹음한 문장을 사용했기 때문에 이 동작은 확인할 수 없었습니다."
+      "h": "5009ac815149",
+      "t": "OpenAI는 Skydive가 말을 마치기 전에 시작하는 경우가 많다고 말합니다. 그 타이밍은 테스트하지 않았습니다. Freefall의 명령줄 도구는 부분 전사본에서 시작할 수 있습니다. DeskDive와 LocalDive는 최종 전사본을 기다렸다가 작업을 시작합니다. Opensky 코드는 말하는 동안 단어를 보여 주지만, 요청은 말을 멈춘 뒤에야 보냅니다. Linux 테스트에서는 입력한 요청이나 미리 녹음한 문장을 사용했기 때문에 이 동작을 확인할 수 없었습니다."
     },
     "cmp:openai-skydive:row:spreadsheet-edit.note": {
       "h": "f503841ab558",
       "t": "Linux에서 로컬 모델을 쓰는 각 무료 앱에 가상의 스프레드시트에서 숫자 하나를 바꾸도록 요청했지만, 어느 것도 요청한 셀을 올바르게 바꾸지 않았습니다. Opensky는 잘못된 셀을 바꿨고 나중에는 저장된 시트에 없는 변경에 대해서도 성공했다고 주장했습니다. LocalDive는 tiny와 balanced 모델 모두에서 타이핑 단계 6개 중 0개를 완료했습니다. Freefall은 Linux 백그라운드 모드에서 편집하지 않았고, DeskDive는 셀을 편집한 적이 없으며, 눈에 보이는 성공은 셀을 강조 표시한 것뿐이었습니다."
     },
     "cmp:openai-skydive:row:stop-and-correct.note": {
-      "h": "3231d7f6a1b5",
-      "t": "OpenAI는 중단 버튼, Escape 키 두 번 누르기, 시작 단축키, 마우스 이동을 나열합니다. Skydive는 실행해 보지 않았습니다. DeskDive는 음성 중단 명령을 문서화했고 LocalDive는 Stop 버튼을 나열하지만, Linux에서는 어느 쪽에서도 중단을 시연하지 못했습니다. Escape 키로 Opensky는 멈췄습니다. 중지 신호로 Freefall이 한 번 멈췄습니다. 마우스 이동은 Opensky, Freefall, LocalDive를 멈추지 못했고, Escape 키는 Freefall이나 LocalDive를 멈추지 못했습니다."
+      "h": "d454ae5ac49a",
+      "t": "OpenAI는 중지 버튼, Escape 키 두 번 누르기, 시작 단축키 또는 마우스 이동을 제시합니다. Skydive에서는 그 중지 컨트롤을 테스트하지 않았습니다. DeskDive는 음성 중지 명령을 문서화했고 LocalDive는 중지 버튼을 제시하지만, 어느 쪽도 Linux에서 중지를 시연할 수 없었습니다. Escape 키는 Opensky를 멈췄습니다. 중지 신호는 Freefall을 한 번 멈췄습니다. 마우스 이동은 Opensky, Freefall, LocalDive 중 어느 것도 멈추지 못했고, Escape 키도 Freefall과 LocalDive를 멈추지 못했습니다."
     },
     "cmp:openai-skydive:row:offline-local.note": {
       "h": "dab31facc5e2",
@@ -646,12 +646,12 @@
       "t": "Skydive 자체를 테스트했나요?"
     },
     "cmp:openai-skydive:qa[1][1]": {
-      "h": "39eb621c596b",
-      "t": "**아니요.** 유료 ChatGPT 요금제가 필요하므로 실행하지 않았으며 여기 어느 행도 테스트 결과가 아닙니다. 무료 옵션 네 가지는 렌탈한 Linux 머신에서 로컬 모델로 테스트했습니다. 아래 방법과 표 메모에 각 실행에서 일어난 일이 나와 있습니다. 호스팅 모델 경로와 Mac 경로는 테스트하지 않았습니다."
+      "h": "e5fe41d14411",
+      "t": "**예. Skydive는 Mac에서 아홉 번의 시도 모두를 마쳤습니다.** GPT-6 모델 패밀리의 기본 속도(Default speed)를 사용했습니다. 전송부터 요청한 작업까지 중앙값 시간은 수요일 Muffins 선택에 0.85초, Gift wrap 선택에 0.77초, \"Ring the bell\"을 입력하고 저장하는 데 1.69초였습니다. 저장된 메모는 다시 불러온 뒤에도 모두 유지됐습니다. 나머지 앱은 다른 Mac을 사용했기 때문에 속도 등급을 매기지 않고 완료한 시도 횟수만 비교합니다."
     },
     "cmp:openai-skydive:qa[1][2]": {
-      "h": "5c05ff120307",
-      "t": "OpenAI, Skydive 소개"
+      "h": "f25a85790271",
+      "t": "모든 시도와 반복 확인"
     },
     "cmp:openai-skydive:qa[2][0]": {
       "h": "b7b7266bc075",
@@ -682,8 +682,8 @@
       "t": "어떤 컴퓨터에서 실행되나요?"
     },
     "cmp:openai-skydive:qa[4][1]": {
-      "h": "ba1f96737b21",
-      "t": "**네 가지 무료 옵션 모두 Mac, Windows, Linux 빌드를 제공한다**. 다만 저희 테스트는 Linux에서만 실행했다. Freefall의 Windows와 Linux 빌드는 프리뷰이고 LocalDive는 Linux에서 X11이 필요하다. OpenAI는 Skydive를 Mac과 Windows용으로만 열거하며 Linux 버전은 없다."
+      "h": "d7fed6eebd32",
+      "t": "**무료 옵션 네 개 모두 Mac, Windows, Linux 빌드를 제공합니다.** 저희는 Mac과 Linux에서 테스트했습니다 (Freefall의 Windows와 Linux 빌드는 미리 보기 단계이고, LocalDive는 Linux에서 X11이 필요합니다). OpenAI는 Skydive를 Mac과 Windows용으로 제시하며 Linux 버전은 없습니다."
     },
     "cmp:openai-skydive:qa[4][2]": {
       "h": "cb25f812ba2f",
@@ -720,6 +720,10 @@
     "alt:openai-skydive:app:freefall.slides[1].alt": {
       "h": "d948898cec2e",
       "t": "테스트에 사용된 Freefall 로컬 모델 구성을 보여주는 텍스트 창이 열린 LibreOffice Calc 시트, 로컬 Ollama 공급자를 표시하고 호스팅 서비스는 없음"
+    },
+    "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
+      "h": "0105bd477764",
+      "t": "Linux 버전 안내 없음"
     }
   }
 }

@@ -1,3 +1,4 @@
+import { texturecraftBudgetMaps, workflowImage } from "../../workflow-clips";
 import { texturecraftPaint } from "../clips";
 import { substance3dPainterPerformance } from "../substance-3d-painter-performance";
 import type { AppGuide } from "../types";
@@ -142,7 +143,7 @@ export const texturecraft: AppGuide = {
       kind: "images",
       id: "game-textures",
       heading: "Can I estimate how much memory my game textures need?",
-      body: "**The free Budget maps mod estimates the memory needed for the textures in your project.** Halving the width and height here cuts the estimate from 9.33 MB to 2.33 MB.\n\nTextureCraft lists export presets for Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter.\n\nBoth describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine.",
+      body: "**The free Budget maps mod estimates the memory needed for the textures in your project.** In the still picture, halving the width and height cuts the estimate from 9.33 MB to 2.33 MB.\n\nThere’s another way to cut memory use. For the vase and stand in the clip, choosing compressed formats and turning off mip levels lowers the estimate from 29.33 MB to 7 MB.\n\nTextureCraft lists export presets for Unreal, Unity, Godot and Roblox. Adobe lists Unreal, Unity and Roblox for Painter.\n\nBoth describe custom templates for studios that pack the maps differently. We haven’t tried the exports in a game engine.",
       images: [
         {
           label: "TextureCraft with the Budget maps mod",
@@ -152,6 +153,7 @@ export const texturecraft: AppGuide = {
           height: 600,
         },
       ],
+      clip: workflowImage(texturecraftBudgetMaps).clip,
       credit: [
         {
           text: "The Budget maps mod",
@@ -181,11 +183,11 @@ export const texturecraft: AppGuide = {
       "We count unknowns as missing and again with those rows omitted. We show the lower score only if the letter stays the same and no more than one in five rows is unknown.",
     ],
     [
-      "Painter is the reference for SPP files. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux.",
+      "SPP is Painter’s own format, so its Compatibility says Native. Overall leaves it out. We tested opening 12 published projects with TextureCraft’s 0.7.3 command-line tool on Linux.",
     ],
     ["It rejected all 12. We didn’t repeat this test in the web edition."],
     [
-      "We timed TextureCraft 0.7.4 against ArmorPaint 1.1 and Material Maker 1.8 on Linux with an NVIDIA L4 graphics card. Substance 3D Painter needs an Adobe sign-in, so it wasn’t in this Linux test.",
+      "We timed TextureCraft 0.7.4 against Substance 3D Painter 12.2.1 on a Mac. A separate Linux test with an NVIDIA L4 graphics card compared it with ArmorPaint 1.1 and Material Maker 1.8.",
     ],
     [
       "Bug reports illustrate problems and don’t count toward user feedback grades.",

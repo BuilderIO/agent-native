@@ -5,7 +5,11 @@ import { isImageRecording } from "@shared/recording-kind";
 import { useQuery } from "@tanstack/react-query";
 import { and, eq, isNull } from "drizzle-orm";
 import { useEffect, useMemo, useRef, useState } from "react";
-import type { LoaderFunctionArgs, MetaFunction } from "react-router";
+import type {
+  HeadersArgs,
+  LoaderFunctionArgs,
+  MetaFunction,
+} from "react-router";
 import { useParams, useSearchParams } from "react-router";
 
 import { AccessPasswordPrompt } from "@/components/player/access-password-prompt";
@@ -26,6 +30,7 @@ import { embedThumbnails } from "../../server/lib/player-thumbnail-url";
 import { isRecordingExpired } from "../../server/lib/recording-page-access";
 import { recordingEmbedProvider } from "../../shared/embed-provider";
 import { isLoomEmbedBackedRecording } from "../../shared/loom";
+import { publicShareLoaderData } from "../../shared/share-loader-response";
 import {
   buildClipsShareMeta,
   clipsSharePageTitle,
@@ -38,6 +43,10 @@ type EmbedMetaLoaderData = {
   basePath: string;
   shareUrl: string;
 };
+
+export function headers({ loaderHeaders }: HeadersArgs) {
+  return loaderHeaders;
+}
 
 export async function loader({ params, request }: LoaderFunctionArgs) {
   const url = new URL(request.url);
@@ -88,12 +97,12 @@ export async function loader({ params, request }: LoaderFunctionArgs) {
         }
       : null;
 
-  return {
+  return publicShareLoaderData({
     recording,
     origin: url.origin,
     basePath,
     shareUrl: `${url.origin}${url.pathname}`,
-  } satisfies EmbedMetaLoaderData;
+  } satisfies EmbedMetaLoaderData);
 }
 
 export const meta: MetaFunction<typeof loader> = ({ loaderData }) =>

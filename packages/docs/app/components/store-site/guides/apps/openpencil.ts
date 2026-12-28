@@ -1,4 +1,4 @@
-import { clipSlide, openpencilBadge } from "../clips";
+import { clipSlide, openpencilBadge, openpencilEditText } from "../clips";
 import { figmaPerformance } from "../figma-performance";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -34,7 +34,7 @@ export const openpencil: AppGuide = {
     ],
     bad: [
       "**Clients can’t click through a flow.** Switches and menus can respond in a preview and you can present slides, but use Figma or FigCraft to link whole screens.",
-      "**OpenPencil’s own view can look wrong even when the saved file is fine.** All 11 files we could judge looked different inside OpenPencil, while 19 of 20 returned copies matched back in Figma.",
+      "**OpenPencil’s preview can be misleading.** A logo disappeared in one design, yet almost every copy looked right when reopened in Figma.",
       "**Pictures can disappear or lose color.** Imported images can turn into gray boxes, lose embedded logos or flatten into black silhouettes.",
       "**Building a design system takes extra work.** You can’t replace text across a design, create new text and color styles or connect to Figma’s libraries.",
     ],
@@ -96,7 +96,7 @@ export const openpencil: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**19 of 20 returned copies matched in Figma**, though every design we could judge looked different inside OpenPencil itself.",
+        "**Check the finished design in Figma.** Every design we could judge looked different in OpenPencil, even though nearly all the saved copies matched in Figma.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -134,7 +134,7 @@ export const openpencil: AppGuide = {
     "One person uses OpenPencil in place of Figma. Another found it slow for sketching.",
   method: [
     [
-      "Figma is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Figma is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Get installs the web app. We tried 21 designs in OpenPencil 0.18.0’s desktop app and saved 20 copies on the Mac. One design timed out on Linux, and we didn’t count its repeat.",
@@ -200,6 +200,7 @@ export const openpencil: AppGuide = {
           ],
         },
       ],
+      clip: openpencilEditText,
       credit: walletCredit,
     },
     {
@@ -209,12 +210,12 @@ export const openpencil: AppGuide = {
       blocks: [
         {
           text: [
-            "**Files that look different inside OpenPencil often look right again back in Figma.** Figma opened all 20 of our saved copies with their headings still editable, and 19 matched the original apart from the edit.",
+            "**A design can look wrong in OpenPencil and still come back intact in Figma.** Figma reopened all 20 copies with editable headings. In 19, only our edit changed the design.",
           ],
         },
         {
           text: [
-            "OpenPencil’s own view is the weak spot. All 11 designs we could judge looked different on opening, with problems such as gray boxes, a missing logo and cyclists turned into black silhouettes.",
+            "All 11 designs we could check in OpenPencil looked different there. A logo disappeared from one, and five cyclists turned into black silhouettes in another.",
           ],
         },
         {
@@ -243,16 +244,16 @@ export const openpencil: AppGuide = {
     {
       kind: "story",
       id: "design-system",
-      heading: "Can you run a design system in OpenPencil?",
+      heading: "Can I reuse Figma components across a team?",
       blocks: [
         {
           text: [
-            "**Reusing a component is easier than running a team library.** The IT-Wallet header has options for Color, Navigation and User Status, but the same five font warnings still apply.",
+            "**You can reuse an imported component, but OpenPencil can’t connect to Figma’s team libraries.** The IT-Wallet header still offers Color, Navigation and User Status options, alongside warnings about five fonts.",
           ],
         },
         {
           text: [
-            "You can reuse styles but can’t create new text or color styles. Stay with Figma to publish a change across files because OpenPencil can’t connect to Figma’s shared libraries.",
+            "You can apply existing styles but can’t create new text or color styles. To share components across files, publish an OpenPencil library or keep the team’s existing library in Figma.",
           ],
         },
         {

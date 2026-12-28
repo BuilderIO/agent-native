@@ -92,13 +92,9 @@
       "h": "63db6670c378",
       "t": "فيلم سفر مفتوح في Shotcut، مع فلتر تباين على اليسار، ومضيق بحري ثلجي يحمل عنوان Arctic Norway في نافذة المعاينة، وعناوين ولقطات وموسيقى في المخطط الزمني"
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "تصدير عمودي مدته خمس عشرة ثانية في Shotcut لمقطع عبارة مختلق."
-    },
     "rev:shotcut:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "يُعد Premiere Pro المرجع لتنسيقه الخاص، لذا لم نختبره بصورة مستقلة. ويحصل على العلامة الكاملة في الإجمالي."
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي."
     },
     "rev:shotcut:method[1][0]": {
       "h": "4ca5efd418ee",
@@ -209,8 +205,8 @@
       "t": "لم يُفتح أي منها كتعديل عندما جرّبنا واحدًا من كل نوع. من المخطط استيراد EDL و OpenTimelineIO، لذا في الوقت الحالي **تنتقل اللقطات ومقاطع الفيديو المنتهية فقط**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "القيود التي يذكرها المطوّرون"
+      "h": "afc2e6af09e6",
+      "t": "القطع من مسار فيديو واحد"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",
@@ -261,8 +257,8 @@
       "t": "هل يمكن لـ Shotcut بناء فيديو عمودي لـ TikTok أو Reels؟"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**نعم. في مشروع عمودي، تكبّر كل لقطة عريضة حتى تملأ الإطار.** لن يعثر Shotcut على الموضوع نيابة عنك، لذا تضع كل لقطة بنفسك."
+      "h": "dcdc7e16a141",
+      "t": "في مشروع عمودي، تكبّر كل لقطة عريضة حتى تملأ الإطار. **لن يجد Shotcut الموضوع نيابة عنك**، لذا تضع كل لقطة بنفسك."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +297,8 @@
       "t": "هل يمكن لـ Shotcut تتبع موضوع متحرك؟"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**نعم. تتبّع Motion Tracker كوخا أحمر عبر مقطعنا بمجرد رسمنا صندوقا حوله.** "
+      "h": "3aaff895b887",
+      "t": "رسمنا مربعًا حول كوخ أحمر. **تتبع Motion Tracker الكوخ عبر المقطع.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +524,6 @@
       "h": "f83d298e6751",
       "t": "لم يُقيّم"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "تصدير عمودي مدته خمس عشرة ثانية في Shotcut لمقطع عبارة مختلق."
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut يتتبع نقطة على مقطع مسح عبارة مختلق عبر المعاينة."
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "Shotcut يتتبع نقطة على مقطع مسح عبارة مختلق عبر المعاينة."
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "لم يكن مستقراً تماماً فحسب، بل كان تجربة مونتاج ممتازة بدقة 1080p60fps."
@@ -585,12 +569,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "كيف يعمل التحرير متعدد المسارات في Shotcut؟"
+      "h": "e987b2d110c9",
+      "t": "هل يستطيع Shotcut التعامل مع فيلم متعدد المسارات من التحرير إلى التصدير؟"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**تتسع العناوين والتلاشيات واللون والموسيقى كلها على خط زمني واحد، لكن عمليات التصدير بطيئة.** استغرق فيلم من خمس دقائق نحو 4 أضعاف ما استغرقه في التصدير في Final Cut Pro على جهاز Mac نفسه."
+      "h": "c52e8f158226",
+      "t": "تتسع العناوين والتلاشيات واللون والموسيقى كلها على خط زمني واحد. **استغرق فيلمنا الذي يبلغ خمس دقائق نحو أربعة أضعاف وقت التصدير في Final Cut Pro** على جهاز Mac نفسه."
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -682,19 +666,59 @@
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
       "h": "adc9f8c7b5fb",
-      "t": "فيديو عمودي للشفق القطبي في Shotcut، مع عبارة This is what aurora looks like from above"
+      "t": "فيديو طويل لشفق قطبي في Shotcut، مع عبارة This is what aurora looks like from above"
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
-      "t": "مشروع عمودي، مع تكبير مقطع عريض لملء الإطار"
+      "t": "مشروع عمودي، مع مقطع عريض مكبّر ليملأه"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "Shotcut 26.11.15 على macOS يعرض بطاقة عنوان ساحلية مصححة الألوان على الخط الزمني وتصديرا مكتملا تم التحقق منه في لوحة Jobs"
+      "h": "74c42656f29b",
+      "t": "Shotcut 26.11.15 على نظام macOS يعرض بطاقة عنوان لخط ساحلي على الخط الزمني وتصديرا مكتملا تم التحقق منه في لوحة Jobs"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "تصدير مكتمل في لوحة Jobs"
+      "h": "e4e678b07706",
+      "t": "مثال تصدير منفصل"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "مشروع Shotcut عمودي بأبعاد 720 × 1280 يعرض لقطات الشفق القطبي من NASA مع عنوان NORTHERN LIGHTS. التمرير إلى الأمام يمر عبر دوامة الشفق الأخضر، ثم التمرير إلى الخلف يعود إلى البداية."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "مشروع Shotcut عمودي بأبعاد 720 × 1280 يعرض لقطات الشفق القطبي من NASA مع عنوان NORTHERN LIGHTS. التمرير إلى الأمام يمر عبر دوامة الشفق الأخضر، ثم التمرير إلى الخلف يعود إلى البداية."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 مع مربع Motion Tracker الأخضر وهو يتتبع راكب أمواج يركب موجة متجهًا إلى اليمين عبر المعاينة، ثم يعود خطوة إلى البداية."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 مع مربع Motion Tracker الأخضر وهو يتتبع راكب أمواج يركب موجة متجهًا إلى اليمين عبر المعاينة، ثم يعود خطوة إلى البداية."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut في مشروع عمودي 9:16 مع مقطع بالون عريض على الخط الزمني حيث يؤدي تغيير Position X في Size, Position & Rotate من -545 إلى -260 إلى توسيط البالون داخل الإطار العمودي، ثم تعيد استعادة -545 التأطير الأصلي"
     }
   }
 }

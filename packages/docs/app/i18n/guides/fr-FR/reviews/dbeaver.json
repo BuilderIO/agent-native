@@ -77,8 +77,8 @@
       "t": "**Certains outils courants sont payants.** DBeaver propose les graphiques des résultats de requête et la prise en charge de MongoDB dans Lite, à $113 par an. Pour comparer les lignes de deux tables entières, il faut Enterprise, à $255 par an, ou Ultimate."
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**Renommer une colonne demande plus de précautions.** JetBrains montre comment DataGrip répertorie les requêtes concernées par un renommage. Nous n’avons pas trouvé d’équivalent dans DBeaver. Vérifiez donc vos requêtes SQL enregistrées pour repérer l’ancien nom."
+      "h": "e1cfe3cb6af4",
+      "t": "**Renommer une colonne demande plus d’attention.** JetBrains montre comment DataGrip liste les requêtes concernées. DBeaver 26.3.1 n’a pas listé les nôtres lors d’un test avec SQLite : cherchez donc l’ancien nom dans votre SQL enregistré."
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -162,7 +162,7 @@
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
-      "t": "Absent de la liste d'importation"
+      "t": "Absent de la liste d’import"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
       "h": "ad7154e5d23e",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver convient-il aux requêtes du quotidien ?"
+      "h": "f8c2a984fc89",
+      "t": "Comment DBeaver gère-t-il les gros résultats de requêtes ?"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**Vous pouvez consulter les résultats sans quitter l’éditeur SQL.** DBeaver peut suggérer des noms de tables et de colonnes pendant que vous tapez.\n\n**Filtrez les résultats volumineux avant de les charger.** Lorsque nous avons augmenté la limite de lignes, DBeaver s’est interrompu sur PostgreSQL comme sur SQLite, puis a repris de lui-même."
+      "h": "3906a8dc4984",
+      "t": "**Vous pouvez lire les résultats sans quitter l’éditeur SQL.** DBeaver peut suggérer des noms de tables et de colonnes au fur et à mesure que vous tapez.\n\n**Des résultats plus gros ont fait hésiter l’éditeur.** Quand nous avons augmenté la limite de lignes, DBeaver a bloqué sur PostgreSQL comme sur SQLite, puis s’est repris tout seul. Filtrer d’abord la requête réduit ce qu’il doit charger."
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -877,12 +877,12 @@
       "t": "Chaque fonctionnalité disponible uniquement dans une édition payante de DBeaver rapporte un demi-point à DBeaver Community."
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "Aucune liste de requêtes concernées trouvée"
+      "h": "237ae23382a2",
+      "t": "N’a pas listé les requêtes concernées"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**Recherchez vous-même l'ancien nom dans vos requêtes SQL enregistrées**."
+      "h": "d24c4aa963f8",
+      "t": "**Cherchez vous-même l’ancien nom dans votre SQL enregistré.** Nous avons renommé une colonne dans DBeaver Community 26.3.1 avec SQLite et deux scripts enregistrés et connectés. L’aperçu n’affichait que l’instruction ALTER TABLE, aucun script ne signalait l’ancien nom et l’erreur n’est apparue qu’à l’exécution de chaque requête."
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community avec une base de données de bibliothèque à trois tables déployée à gauche où créer un nouveau diagramme ouvre un diagramme ER reliant chapters, books et authors avec leurs colonnes et lignes de clés étrangères, puis fermer l’onglet ramène à la vue de départ"
     }
   }
 }

@@ -81,20 +81,20 @@
       "t": "**Freisteller und größere Entfernungen erfordern Handarbeit.** Ein kleiner Stern ließ sich sauber entfernen. Beim Entfernen eines Busses blieb jedoch eine unsaubere Stelle zurück, die sich mit dem Kopierstempel ausbessern ließ."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "e21eb41baf04",
-      "t": "**Schnell gezeichnete Kurven können kantig aussehen.** Mit einem kleinen harten Pinsel entstanden Ecken, während Photoshop eine glatte Linie zeichnete. Große weiche Pinsel funktionierten dagegen gut."
+      "h": "136b0e846214",
+      "t": "**Schnelle Striche können in der Mac-App gezackt wirken.** Ein kleiner harter Pinsel hinterließ Ecken in engen Schleifen. Eine schnelle Kurve in der Web-Edition sah glatt aus."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "Die Bug-Nebel in PhotoCraft mit ausgeblendeter roter Anpassung"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Eine erfundene Hafenszene in PhotoCraft mit einer Einstellungsebene für Helligkeit und Kontrast. Wenn Sie den Wert für Helligkeit von 0 auf 64 ziehen, wird das Bild heller. Ziehen Sie ihn wieder auf 0, erscheint der Ausgangszustand."
+      "h": "c9601c587c8c",
+      "t": "Das Foto vom Heceta Head Leuchtturm in PhotoCraft. Der Helligkeits-Regler unter Farbe & Ton wird von 0% auf +69% gezogen und dann auf 0% zurückgebracht."
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Eine erfundene Hafenszene in PhotoCraft mit einer Einstellungsebene für Helligkeit und Kontrast. Wenn Sie den Wert für Helligkeit von 0 auf 64 ziehen, wird das Bild heller. Ziehen Sie ihn wieder auf 0, erscheint der Ausgangszustand."
+      "h": "c9601c587c8c",
+      "t": "Das Foto vom Heceta Head Leuchtturm in PhotoCraft. Der Helligkeits-Regler unter Farbe & Ton wird von 0% auf +69% gezogen und dann auf 0% zurückgebracht."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -113,16 +113,16 @@
       "t": "Photoshop entfernte den Hintergrund rund um die Eule mit einem Klick"
     },
     "rev:photocraft:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor exportierte ein PNG in voller Größe in etwa der Hälfte der Zeit**, die PhotoCraft auf demselben Mac brauchte. Compositor öffnete und speicherte außerdem eine geschichtete PSD schneller, um weniger als eine halbe Sekunde pro Aufgabe."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor öffnete eine 604 MB große PSD und exportierte eine PNG in voller Größe in etwa der halben Zeit**, die PhotoCraft auf demselben Mac benötigte. Auch das Speichern einer mehrlagigen PSD war schneller, um etwa eine Drittelsekunde."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
       "t": "Auf einem jährlichen US-Tarif kostet Photoshop $22.99 pro Monat allein oder $19.99 pro Monat mit Lightroom."
     },
     "rev:photocraft:method[1][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop ist der Maßstab für das eigene Dateiformat, deshalb haben wir es nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:photocraft:method[2][0]": {
       "h": "930322083d34",
@@ -141,8 +141,8 @@
       "t": "Über Get wird die von Agent-Native bereitgestellte Web-Version installiert. Die Photoshop-Vorlagen haben wir in der Web-Version geöffnet, die kleinen Beispieldateien und Poster in PhotoCrafts Mac-App. Ein RAW-Foto haben wir in der Web-Version entwickelt und zehn mit dem Befehlszeilenprogramm der Mac-App. Für den Farbtest haben wir in beiden Mac-Apps eine Ebene für Farbton/Sättigung in einem mehrschichtigen Hubble-Foto deaktiviert und die beiden Bilder verglichen. Die Funktionstabelle enthält Links zu unseren Tests und zur Dokumentation der Entwickler."
     },
     "rev:photocraft:method[5][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "Für Pinselstriche, Freisteller, das Entfernen von Objekten und den Austausch von Smart Objects haben wir die Mac-App verwendet. Für Freisteller, das Entfernen von Objekten und den Austausch haben wir die Standardeinstellungen beibehalten. "
+      "h": "985d4ff51243",
+      "t": "Wir verglichen Pinselstriche mit Photoshop mithilfe der Mac-App von PhotoCraft. Außerdem zeichneten wir eine schnelle Kurve in der Web-Edition, in der die Regler für Größe und Härte den Strich nicht veränderten. Wir nutzten die Mac-App für Freistellungen, Objektentfernung und den Austausch von Smart Objects. Für Freistellungen, Objektentfernung und Austausch behielten wir die Standardeinstellungen bei."
     },
     "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
@@ -193,8 +193,8 @@
       "t": "Die Bewertung der Kompatibilität von PhotoCraft basiert auf 19 veröffentlichten Vorlagen."
     },
     "rev:photocraft:method[10][0]": {
-      "h": "14199c9f22e4",
-      "t": "Bilder: Bei den schnell gezeichneten Schleifen entstanden mit einem harten Pinsel Ecken. Mit einem weichen Pinsel sah der Strich glatt aus. Ein Klick ließ viel Hintergrund um die Eule stehen. Mit einem Rahmen ließ sich das Ergebnis verbessern, doch die Kanten mussten wir weiterhin bereinigen. In Photoshop blieben die Schleifen glatt, selbst wenn wir schnell mit einem kleinen harten Pinsel zeichneten."
+      "h": "88228928ff72",
+      "t": "In PhotoCraft für Mac ließ ein einziger Klick viel Hintergrund um die Eule stehen. Das Zeichnen einer Box half, aber wir mussten die Kanten trotzdem noch bereinigen."
     },
     "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
@@ -217,16 +217,12 @@
       "t": "Alle 26 Ergebnisse ansehen"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "Sind die Pinselstriche glatt?"
+      "h": "1f60b98faff2",
+      "t": "Wie glatt sind Kurven, die mit einer Maus gezeichnet werden?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**Große weiche Pinsel lieferten glatte Striche, aber schnelle Kurven mit einem kleinen harten Pinsel wurden eckig.** Wir haben nur eine Maus verwendet."
-    },
-    "rev:photocraft:story:brush-strokes.credit[0]": {
-      "h": "4dabf5d903d5",
-      "t": "Eine Maus oder ein Stift, der mehr Positionen übermittelt, kann gleichmäßigere Kurven zeichnen."
+      "h": "86a94df38b6a",
+      "t": "**In PhotoCraft für Mac ergab ein großer weicher Pinsel glatte Kurven.** Mit einem kleinen harten Pinsel wurden schnell mit der Maus gezeichnete enge Schleifen kantig. In Photoshop blieben diese Schleifen glatt."
     },
     "rev:photocraft:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -261,8 +257,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "Kann das Programm ein Objekt aus einem Foto entfernen?"
+      "h": "99914add5936",
+      "t": "Wie gut füllt PhotoCraft die Lücke auf, nachdem ein Objekt entfernt wurde?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,12 +729,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "In der Webedition von PhotoCraft behielt Object Selection beim Ziehen um dieselbe Eule Auge und Schnabel bei, verpasste aber beide Ohrbüschel und den Körper; eine hinzugefügte Ebenenmaske verbirgt den Rest."
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "In der Webedition von PhotoCraft behielt Object Selection Auge und Schnabel der Eule bei, verpasste aber beide Ohrbüschel und den Körper. Eine Ebenenmaske verbirgt den Rest, dann stellt Undo das Foto wieder her."
+      "h": "e896984049a5",
+      "t": "In der Web-Edition von PhotoCraft behielt die Objektauswahl das Auge und den Schnabel der Eule bei, übersah aber beide Ohrbüschel und den Körper. Das Anwenden einer Ebenenmaske blendet alles außerhalb dieser Auswahl aus."
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
@@ -747,6 +739,22 @@
     "rev:photocraft:story:cutouts.b[3].img[0].detail": {
       "h": "498b3f19aa47",
       "t": "mit einem Rahmen"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].t[0]": {
+      "h": "2f360b4f0e3c",
+      "t": "In der hier verfügbaren Web-Edition sah ein schneller Strich mit der Maus glatt aus. Das Ändern der Pinsel-Einstellungen änderte die Linie nicht, sodass wir dort harte und weiche Pinsel nicht vergleichen konnten."
+    },
+    "rev:photocraft:story:brush-strokes.clip.alt": {
+      "h": "be818efaafa0",
+      "t": "Der PhotoCraft-Webeditor auf einer leeren weißen Zeichenfläche mit ausgewähltem Pinselwerkzeug, bei dem ein Ziehen über die Zeichenfläche eine glatte schwarze S-Kurve malt und das Histogramm aktualisiert, und Undo die Zeichenfläche dann wieder leert"
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "14b2225b4fec",
+      "t": "Der PhotoCraft-Webeditor auf Loopback mit einer synthetischen schwarzen Rechteckform, bei dem das Ziehen einer Object-Selection-Box und das Hinzufügen einer Layer-Maske alles außerhalb des Ausschnitts auf Schachbrett-Transparenz verbirgt und Undo dann das Rechteck auf Weiß wiederherstellt"
+    },
+    "rev:photocraft:story:removing-objects.clip.alt": {
+      "h": "f8c755c8441d",
+      "t": "PhotoCraft Web-Editor mit einem synthetischen Himmelsfoto, bei dem der Fleckreparaturpinsel einen kleinen dunklen Staubfleck aus dem offenen Himmel entfernt und ein Rückgängigmachen das Originalbild mit dem Fleck wiederherstellt"
     }
   }
 }

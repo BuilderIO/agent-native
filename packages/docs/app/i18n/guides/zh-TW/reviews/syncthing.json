@@ -89,12 +89,12 @@
       "t": "**處理衝突編輯很費工。**兩台裝置同步前都修改同一則筆記，你可能會得到兩份副本，需要手動整理。"
     },
     "rev:syncthing:slides[0].alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上的 Syncthing 2.2.0 中，畫面顯示一個名為 Harbor notes 的範例資料夾，接著開啟並顯示資料夾詳細資訊，最後從 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 資料夾卡片展開顯示詳細資訊，然後收合回去。"
     },
     "rev:syncthing:slides[0].clip.alt": {
-      "h": "eab88e577b33",
-      "t": "在 Mac 上的 Syncthing 2.2.0 中，畫面顯示一個名為 Harbor notes 的範例資料夾，接著開啟並顯示資料夾詳細資訊，最後從 Syncthing 中移除。"
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 資料夾卡片展開顯示詳細資訊，然後收合回去。"
     },
     "rev:syncthing:slides[1].alt": {
       "h": "8551677208a8",
@@ -241,8 +241,8 @@
       "t": "筆電進入睡眠時，還能保持同步嗎？"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
-      "h": "d96663e0f3c7",
-      "t": "**兩台電腦都必須同時開機並連線。**如果您在桌上型電腦上編輯照片時，筆電正處於睡眠狀態，請讓桌上型電腦保持開機，直到筆電收到照片為止。"
+      "h": "a9cfccb01743",
+      "t": "**直接傳輸需要兩台電腦同時在線。** 若你在桌上型電腦上編輯照片時筆電正在休眠，請讓桌上型電腦保持開機，直到筆電能取得那張照片。"
     },
     "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
       "h": "23cef250380d",
@@ -317,16 +317,16 @@
       "t": "可以阻止某份副本把變更傳回去嗎？"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
-      "h": "f884dd0e376e",
-      "t": "**可以。唯讀接收資料夾會避免本機編輯內容傳出去，同時仍能接收其他電腦的更新。**在一份副本上新增的草稿，十一秒後另一份仍然沒有。"
+      "h": "3fcd7c02434e",
+      "t": "唯接收資料夾會接受其他電腦的更新，但把你的編輯保留在本機。我們在同一台 Mac 上執行的兩份副本之一加入了一份草稿。11 秒後，另一份副本仍沒有這份草稿。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
       "h": "7c3dbcdda673",
       "t": "「Earth from Above」設為僅接收模式，本機新增一個項目，並列出 Studio Mac 為另一台裝置"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
-      "h": "d2ed59cade3a",
-      "t": "您仍可在該副本中新增檔案。Syncthing 會將它標示為本機新增項目，而不會傳送到其他裝置。"
+      "h": "05aa4d718b6f",
+      "t": "Syncthing 將這份草稿標示為本機新增項目。"
     },
     "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
       "h": "86695a0ef4fb",
@@ -579,6 +579,18 @@
     "hl:syncthing[4].source": {
       "h": "642d35380ece",
       "t": "Bluesky, 2026"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
+      "h": "4bee27557942",
+      "t": "Syncthing 主頁列出一個虛構的 Studio drafts 資料夾，開啟 Edit 和 File Versioning 標籤頁並選擇 Simple File Versioning 後，會顯示其 Keep Versions 選項，然後關閉即恢復主頁"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
+      "h": "115e5197ac66",
+      "t": "Workshop Notes 資料夾中的 Syncthing 最近變更同時列出了 Desk Mac 的 meeting-notes.md 和衝突副本 meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md（來自 Studio Laptop）"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
+      "h": "d053d72a81a0",
+      "t": "最近的變更"
     }
   }
 }

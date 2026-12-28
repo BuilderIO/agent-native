@@ -1,4 +1,13 @@
-import { clipSlide, drawdbEdit, drawdbSchema, drawdbExport } from "../clips";
+import {
+  clipSlide,
+  drawdbEdit,
+  drawdbEmptyDefault,
+  drawdbSchema,
+  drawdbExport,
+  drawdbSql,
+  drawdbTypeOrClick,
+  drawdbShare,
+} from "../clips";
 import { dbdiagramPerformance } from "../dbdiagram-performance";
 import type { AppGuide } from "../types";
 
@@ -112,7 +121,7 @@ export const drawdb: AppGuide = {
       "We couldn’t verify whether dbdiagram.io can run on your own server, so we gave no point for that. Its Features grade is a C either way.",
     ],
     [
-      "dbdiagram.io is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "dbdiagram.io is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We used a script to turn 20 database designs from our own apps into SQL. We imported each SQL file into dbdiagram.io and saved the DBML text from its editor, because its Export menu doesn’t offer DBML. We checked whether we could import the DBML into drawDB, rename a column, export the DBML and reopen it in both editors without losing anything else in the database structure. In one design, a key made of three columns came back written on each column instead of on one line. dbdiagram.io still showed the same three key columns. We report the count without a letter because these files came from our script.",
@@ -132,7 +141,7 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "type-or-click",
-      heading: "Is drawDB easier to use with a mouse or with code?",
+      heading: "Can I build a diagram by typing the table definitions?",
       blocks: [
         {
           text: [
@@ -151,6 +160,7 @@ export const drawdb: AppGuide = {
           ],
         },
       ],
+      clip: drawdbTypeOrClick,
     },
     {
       kind: "story",
@@ -159,7 +169,7 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**SQL imports can drop views with no warning.** The tables can come through while the view, a saved query, is missing (as happened with our PostgreSQL file; a SQLite user reported the same problem).",
+            "**SQL imports can drop views with no warning.** Our PostgreSQL file brought in the tables but lost a view, a saved query that uses them. A SQLite user reported the same problem.",
           ],
         },
         {
@@ -168,6 +178,7 @@ export const drawdb: AppGuide = {
           ],
         },
       ],
+      clip: drawdbSql,
       credit: [
         {
           text: "The SQLite report",
@@ -187,12 +198,12 @@ export const drawdb: AppGuide = {
       blocks: [
         {
           text: [
-            "**Even an import that opens can lose a column’s default value.** An empty-string default can be lost while a text default survives.",
+            "**drawDB can drop an empty-string default on import.** In our sample books table, the Default field for the note column came back blank. A default containing text survived.",
           ],
         },
         {
           text: [
-            "Keep the original DBML beside the imported diagram. Compare the defaults before generating SQL.",
+            "A blank field looks harmless, but the distinction matters. An empty string gives new rows a value for that column even when you omit it.",
           ],
         },
         {
@@ -207,6 +218,7 @@ export const drawdb: AppGuide = {
           ],
         },
       ],
+      clip: drawdbEmptyDefault,
     },
     {
       kind: "story",
@@ -235,11 +247,12 @@ export const drawdb: AppGuide = {
     {
       kind: "story",
       id: "share",
+      clip: drawdbShare,
       heading: "Can I share a drawDB diagram privately?",
       blocks: [
         {
           text: [
-            "**A file sent directly is the safer choice for a private diagram.** drawDB’s code shows that opening Share can put a copy online before you send the link. dbdiagram.io says new diagrams start out private.",
+            "**A file sent directly is the safer choice for a private diagram.** Choose File → Export as → DBML to send the table definitions. drawDB’s code shows that opening Share can put a copy online before you send the link. dbdiagram.io says new diagrams start out private.",
           ],
         },
       ],
@@ -344,7 +357,7 @@ export const drawdb: AppGuide = {
     ],
     [
       "Is drawDB better than Lucidchart for databases?",
-      "**Choose drawDB if you start with SQL or DBML.** Lucidchart also covers flowcharts and org charts. If you move a database diagram from Lucidchart, keep the picture for reference. Lucid’s help page says its SQL export leaves out the links between tables.",
+      "**Choose drawDB if you start with SQL or DBML.** Lucidchart also covers flowcharts and org charts. If you move a database diagram from Lucidchart, keep the picture for reference. Lucid’s help page says its SQL export leaves out the links between tables, and our free account gave no SQL file drawDB could use.",
       "What Lucidchart’s database export covers",
       "https://help.lucid.co/hc/en-us/articles/16471565238292-Create-an-Entity-Relationship-Diagram-in-Lucidchart",
     ],

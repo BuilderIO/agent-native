@@ -485,8 +485,8 @@
       "t": "**Behalten Sie Google Photos für automatische Familiensicherungen,** wenn Sie gern für Speicherplatz bezahlen und möchten, dass sich jemand anderes um den Betrieb kümmert.\n\n**Wählen Sie Ente Photos für verschlüsselte Sicherungen ohne eigenen Server.** Der gehostete Tarif beginnt mit 10 GB kostenlos. Später können Sie zu Ihrem eigenen Server wechseln.\n\n**Wählen Sie Immich, um eine große Bibliothek auf Ihren eigenen Laufwerken zu speichern.** Planen Sie von Anfang an eine zweite Kopie an einem anderen Ort ein.\n\nBeide vollständigen Apps bieten vertraute Zeitleisten, Alben und Gesichtsgruppen. Nutzen Sie Ihre Wahl einige Monate parallel zu Google Photos, bevor Sie sich entscheiden."
     },
     "cmp:google-photos:method": {
-      "h": "d6f027bd6f41",
-      "t": "Wir haben die Vollversion von Immich und Ente Photos anhand der Anleitungen der Anbieter, des öffentlichen Codes und der Tarifdetails mit Google Photos verglichen. Ente Photos wird in Agent-Native nicht angeboten. Deshalb berücksichtigen wir die vollständigen gehosteten und selbst gehosteten Versionen, sofern sie die jeweilige Aufgabe erfüllen. Bei Immich installiert Get eine kleinere Ausgabe, die wir bereitstellen. Eine Funktion, die es nur in der Vollversion gibt, zählt teilweise. Für die Smartphone-Sicherung und geteilte Alben gibt es jeweils halbe Punkte, weil der mitgelieferte Server nur Verbindungen vom selben Computer annimmt. Wir haben die Servereinstellungen geprüft, ohne Fotos von einem Smartphone hochzuladen oder jemanden einzuladen.\n\nDie Bilder von Google Photos stammen von Google selbst, von der Google-Photos-Seite. Wir haben das Hauptbild zugeschnitten. Beide Bilder von Ente Photos haben wir am 24. Dezember 2026 in der Web-App aufgenommen, die mit einer Kopie des Ente-Servers verbunden war, die wir selbst betrieben haben. Die darin gezeigten Fotos haben offene Lizenzen.\n\nFür die Entwicklung haben wir von Dezember 2025 bis November 2026 die Monate mit einem datierten Release gezählt. Immich hatte in 9 von 12 Monaten Releases. Desktop-Releases von Ente Photos erschienen in 11 von 12 Monaten.\n\nBei den Funktionen zählt ein vollständiges Ja einen Punkt, teilweise einen halben Punkt und Nein keinen Punkt. Google Photos erreicht 13.5 von 16 Punkten. Immich erreicht 9.5 von 16 Punkten. Ente Photos erreicht 12.5 von 16 Punkten.\n\nDie Quellen für das Nutzer-Feedback zu jeder App sind bei den jeweiligen Berichten aufgeführt. Eine Bewertung vergeben wir nur, wenn wir insgesamt mindestens 10 Quellen haben. Öffentliche Fehlerlisten fließen nicht in die Bewertungen ein, da Nutzer sie zum Melden von Problemen verwenden.\n\nEin Gemini-Modell hat dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Anbieter des Modells, stellt auch Google Photos her.\n\nGoogle Photos ist eine Marke von Google LLC. Dieser Leitfaden wird von Google weder unterstützt noch besteht eine Verbindung zu Google.\n\nFür die Funktionsliste auf dieser Seite haben wir 13 von 16 Funktionen bei Google Photos vollständig bestätigt, bei Immich fünf vollständig und neun teilweise sowie bei Ente Photos neun vollständig und sieben teilweise."
+      "h": "66522d019e92",
+      "t": "Wir haben die Vollversion von Immich und Ente Photos anhand der Anleitungen der Anbieter, des öffentlichen Codes und der Tarifdetails mit Google Photos verglichen. Ente Photos wird in Agent-Native nicht angeboten. Deshalb berücksichtigen wir die vollständigen gehosteten und selbst gehosteten Versionen, sofern sie die jeweilige Aufgabe erfüllen. Bei Immich installiert Get eine kleinere Ausgabe, die wir bereitstellen. Eine Funktion, die es nur in der Vollversion gibt, zählt teilweise. Für die Smartphone-Sicherung und geteilte Alben gibt es jeweils halbe Punkte, weil der mitgelieferte Server nur Verbindungen vom selben Computer annimmt. Wir haben die Servereinstellungen geprüft, ohne Fotos von einem Smartphone hochzuladen oder jemanden einzuladen.\n\nDie Bilder von Google Photos stammen von Google selbst, von der Google-Photos-Seite. Wir haben das Hauptbild zugeschnitten. Beide Bilder von Ente Photos haben wir am 24. Dezember 2026 in der Web-App aufgenommen, die mit einer Kopie des Ente-Servers verbunden war, die wir selbst betrieben haben. Die darin gezeigten Fotos haben offene Lizenzen.\n\nFür die Entwicklung haben wir von Dezember 2025 bis November 2026 die Monate mit einem datierten Release gezählt. Immich hatte in 9 von 12 Monaten Releases. Desktop-Releases von Ente Photos erschienen in 11 von 12 Monaten.\n\nBei den Funktionen zählt ein vollständiges Ja einen Punkt, teilweise einen halben Punkt und Nein keinen Punkt. Google Photos erreicht 13.5 von 16 Punkten. Immich erreicht 9.5 von 16 Punkten. Ente Photos erreicht 12.5 von 16 Punkten.\n\nDie Quellen für das Nutzer-Feedback zu jeder App sind bei den jeweiligen Berichten aufgeführt. Für eine Note braucht ein Produkt mindestens 3 Berichte. Öffentliche Fehlerlisten fließen nicht in die Bewertungen ein, da Nutzer sie zum Melden von Problemen verwenden.\n\nEin Gemini-Modell hat dabei geholfen, die Nutzerbewertungen auf dieser Seite zu sortieren. Google, der Anbieter des Modells, stellt auch Google Photos her.\n\nGoogle Photos ist eine Marke von Google LLC. Dieser Leitfaden wird von Google weder unterstützt noch besteht eine Verbindung zu Google.\n\nFür die Funktionsliste auf dieser Seite haben wir 13 von 16 Funktionen bei Google Photos vollständig bestätigt, bei Immich fünf vollständig und neun teilweise sowie bei Ente Photos neun vollständig und sieben teilweise."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
       "h": "b527b9429e96",
@@ -721,8 +721,8 @@
       "t": "So haben wir gemessen, alle Durchläufe"
     },
     "orig:google-photos:perf.summary": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos hat 24 Fotos etwa 1,5 Sekunden schneller hochgeladen. Immich hat das Album in 1,5 Sekunden heruntergeladen, verglichen mit 8,8 Sekunden bei Google Photos. Ein Album zu erstellen dauerte bei beiden etwa drei Sekunden."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos lud 24 Fotos etwa eineinhalb Sekunden eher hoch. Immich war beim Herunterladen des Albums deutlich schneller und fertig in weniger als einem Fünftel der Zeit. Das Erstellen eines Albums dauerte in beiden Apps etwa drei Sekunden."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -757,8 +757,8 @@
       "t": "Drei gepaarte Runden pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos hat 24 Fotos etwa 1,5 Sekunden schneller hochgeladen. Immich hat das Album in 1,5 Sekunden heruntergeladen, verglichen mit 8,8 Sekunden bei Google Photos. Ein Album zu erstellen dauerte bei beiden etwa drei Sekunden."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos lud 24 Fotos etwa eineinhalb Sekunden eher hoch. Immich war beim Herunterladen des Albums deutlich schneller und fertig in weniger als einem Fünftel der Zeit. Das Erstellen eines Albums dauerte in beiden Apps etwa drei Sekunden."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -773,8 +773,8 @@
       "t": "Das Landscapes-Album von Immich mit 13 Fotos in einem Raster. Das erste Foto, weiße Häuser über einer grünen Küste, öffnet sich im Vollbildmodus und geht dann zu einem düsteren Tal und einer nebligen Heide weiter, bevor es zum Raster zurückkehrt."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
-      "h": "eafbe08dfd18",
-      "t": "Wir haben drei Online-Aufgaben mit denselben Fotos gemessen. Die Zeiten enthalten Wartezeiten für Server und Netzwerk."
+      "h": "0447b4507ec0",
+      "t": "Das Hochladen von Fotos, das Erstellen eines Albums und das Herunterladen hängen von Ihrer Verbindung und davon ab, wie schnell jeder Server antwortet."
     },
     "cmp:google-photos:add[0].method": {
       "h": "58ebc615e2e3",
@@ -785,16 +785,16 @@
       "t": "Median aus drei Durchgängen auf einem Linux-Computer · 26.–27. Dezember 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "0cbd18b2c1ab",
-      "t": "Mit bereits 3,900 Fotos in der Bibliothek brauchte **Immich 25 Sekunden, um 300 weitere Fotos hinzuzufügen und jede Vorschau anzuzeigen**. Ente Photos brauchte 1 Minute und 53 Sekunden. Das Herunterladen desselben Albums dauerte in Immich 0.95 Sekunden und in Ente 13.75 Sekunden.\n\nDie erste Anmeldung in einem neuen Browser dauerte in Immich 0.55 Sekunden und in Ente 5.73 Sekunden. In der Praxis luden beide Apps eine geöffnete Bibliothek in unter einer Sekunde neu, daher haben wir diese alltägliche Aufgabe durch die erste Anmeldung ersetzt."
+      "h": "97623f707e80",
+      "t": "**Immich zeigte alle 300 neuen Vorschauen in unter einer halben Minute.** Ente Photos brauchte fast zwei Minuten. Beide Bibliotheken enthielten bereits 3,900 Fotos. Immich lud das Album ebenfalls in unter einer Sekunde herunter, während Ente fast 14 Sekunden brauchte.\n\nIn einem neuen Browser dauerte das Anmelden und das Anzeigen scharfer Vorschauen in Immich etwa ein Zehntel so lange wie in Ente. Das Neuladen einer geöffneten Bibliothek dauerte in beiden Apps unter einer Sekunde, sodass nur die erste Anmeldung für die Note zählt."
     },
     "cmp:google-photos:add[0].gn[Immich]": {
-      "h": "f668a8c46b35",
-      "t": "Wir haben selbst gehostete Web-Apps auf einem Linux-Computer zeitlich gemessen. Die erste Anmeldung in einem neuen Browser umfasst das Warten auf scharfe Vorschauen. Ente verschlüsselt und entschlüsselt Fotos außerdem im Browser."
+      "h": "1b377c703bc8",
+      "t": "Beide selbst gehosteten Apps liefen auf demselben Linux-Computer. Die erste Anmeldung umfasst die Wartezeit auf scharfe Vorschauen. Ente verschlüsselt und entschlüsselt Fotos außerdem im Browser."
     },
     "cmp:google-photos:add[0].gn[Ente Photos]": {
-      "h": "f668a8c46b35",
-      "t": "Wir haben selbst gehostete Web-Apps auf einem Linux-Computer zeitlich gemessen. Die erste Anmeldung in einem neuen Browser umfasst das Warten auf scharfe Vorschauen. Ente verschlüsselt und entschlüsselt Fotos außerdem im Browser."
+      "h": "1b377c703bc8",
+      "t": "Beide selbst gehosteten Apps liefen auf demselben Linux-Computer. Die erste Anmeldung umfasst die Wartezeit auf scharfe Vorschauen. Ente verschlüsselt und entschlüsselt Fotos außerdem im Browser."
     }
   }
 }

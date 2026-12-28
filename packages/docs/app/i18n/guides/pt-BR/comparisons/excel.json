@@ -513,8 +513,8 @@
       "t": "O que a versão paga do Univer adiciona"
     },
     "alt:excel:compat.table.caption": {
-      "h": "a0e13e8149a1",
-      "t": "Concluímos 20 pastas de trabalho em cada app."
+      "h": "de9b20262eed",
+      "t": "Cada número conta quantas das 20 pastas de trabalho passaram naquela verificação."
     },
     "alt:excel:compat.table.col[0]": {
       "h": "530928c6328b",
@@ -673,8 +673,8 @@
       "t": "**Para planilhas que você gerencia você mesmo, o LibreOffice Calc cobre a maioria dos recursos do Excel** da nossa lista. Escolha o GridCraft se controles familiares importarem mais.\n\n**Mantenha o Excel para pastas de trabalho compartilhadas, macros e Power Query.** Uma cópia que parece correta em outro editor ainda pode mudar quando um colega a abre no Excel."
     },
     "cmp:excel:method": {
-      "h": "d8aa61cf9079",
-      "t": "De 20 arquivos por app, sete no Calc, seis no GridCraft e oito no GenOffice Sheets mantiveram nossa edição e pareceram corretos nos dois apps. Nove pareceram corretos no próprio GenOffice Sheets. A imagem do Univer Sheets mostra nossa página de teste; a versão em Apps & Mods parece um pouco diferente. Verificamos o TEXTSPLIT na versão web gratuita 1.6.3 do Univer.\n\nA ferramenta de linha de comando do GridCraft manteve macros em todos os seis arquivos .xlsm editáveis e recusou um sétimo porque a planilha estava protegida. A imagem da Tabela Dinâmica mostra o GridCraft 0.20.0 no editor web. Para esses 20 arquivos, usamos a ferramenta de linha de comando do GenOffice Sheets para salvar cópias.\n\nO Excel é a referência para o próprio formato, então não o testamos separadamente. Ele conta com nota máxima no quesito Geral.\n\nO Homebrew lista uma nova versão do Excel para Mac em cada um dos 12 meses que verificamos.\n\nOs recursos vêm da documentação de cada projeto e do uso dos apps. Verificamos fórmulas, ordenação e filtragem no Univer Sheets 1.6.3 com um script em um navegador. Em 24 de dezembro de 2026, formatamos datas, moeda, cores e bordas no Excel 16.118 e no Univer Sheets 1.6.3. Também examinamos as opções de impressão no Excel e no GenOffice Sheets 0.15.259, sem imprimir. No Chrome, o GridCraft podia imprimir uma seleção, usar orientação paisagem e ajustar uma planilha em uma página. No Agent-Native, o PDF abriu no Preview, mas texto que se estendia para uma coluna vazia podia ser cortado. No GridCraft 0.20.0, no LibreOffice Calc 26.8.4, no GenOffice Sheets e no Univer Sheets, digitamos uma nova linha sob uma tabela. No GenOffice Sheets, tentamos consultas e totais com duas condições, e no Univer Sheets procuramos jeitos de abrir um arquivo CSV e dividir uma coluna. A pontuação é a parcela da lista que um app cobre, com suporte parcial contando como metade. A é 90 ou mais, B é 75 ou mais, C é 50 ou mais. A nota de recursos do Univer Sheets foi de D para C porque agora damos meio ponto por recursos que seu criador vende na versão comercial paga. A versão gratuita não mudou.\n\nSubstituímos duas das nossas 20 pastas de trabalho originais depois da primeira rodada. Alguém que não tinha visto nenhum resultado escolheu as novas, e cada app recebeu as mesmas duas. Duas das 20 são arquivos de amostra que uma biblioteca de software mantém para seus próprios testes. Dez vieram dos próprios sites dos seus editores. Oito são modelos da coleção pública de outra pessoa, e só conseguimos dizer quem os fez a partir dos próprios arquivos. GridCraft, LibreOffice Calc e GenOffice Sheets têm notas de arquivo de 20 pastas de trabalho publicadas por outras pessoas. A nota de Desenvolvimento do GridCraft cobre um mês completo e a do GenOffice Sheets cobre três.\n\nMontamos o Univer Sheets 1.6.3 a partir dos pacotes gratuitos do seu criador e abrimos cada menu. Nada lá abre ou salva um arquivo do Excel. Verificamos em duas execuções, porque a primeira perdeu quatro setas pequenas. Não tentamos atalhos de teclado, painéis laterais nem soltar um arquivo na planilha. A versão que você instala com o Get tem quatro partes gratuitas a mais. Não tentamos arquivos do Excel nela, mas buscamos no código que seu criador publica para a mesma versão e não encontramos jeito de abrir ou salvar arquivos do Excel ali.\n\nMudamos uma célula em cada pasta de trabalho e salvamos cópias na versão web do GridCraft, com um script no LibreOffice Calc e com a ferramenta de linha de comando do GenOffice Sheets. Abrimos cada cópia no Excel para Mac. Contamos cópias que abriram sem reparos e mantiveram a edição, cópias que também pareceram corretas no Excel, e cópias que pareceram corretas nos dois apps. Verificamos valores, formatos de número, cores, gráficos e imagens na primeira tela. Para cada pasta de trabalho aprovada, também olhamos cada planilha com um desenho, tanto no app quanto na cópia salva no Excel. Um desenho que tinha perdido uma parte contava como falha. Em uma pasta de trabalho aprovada no GridCraft e no LibreOffice Calc, a parte inferior e o lado direito de uma imagem estavam fora da janela do app. Ela estava completa nas cópias salvas. Permitimos pequenas mudanças de espaçamento, fontes diferentes e texto em negrito ausente. Pelo menos dois modelos de IA avaliaram cada imagem sem saber de qual app ela veio. Quando discordavam e isso poderia mudar o resultado, outro leitor olhava sem ver suas respostas, pelo menos uma vez usando o mesmo modelo de um leitor anterior. A resposta daquele leitor nem sempre decidia. Em alguns casos, tomamos a decisão final nós mesmos ou medimos a imagem. Se uma imagem parecia esticada, a medíamos contra a versão do Excel. Uma imagem falhava se sua forma fosse pelo menos 20% mais larga ou mais estreita em relação à sua altura do que no Excel, para os três apps. Em duas pastas de trabalho salvas pelo LibreOffice Calc, três de quatro leitores de IA aceitaram a cópia. Contamos ambas como falhas porque uma imagem estava claramente esticada. Definimos nossos limites exatos para esticamento depois daquelas leituras, quando já sabíamos que eles decidiriam o resultado de uma das duas pastas de trabalho. Em uma pasta de trabalho do GridCraft, três de cinco leitores de IA aceitaram a cópia. Contamos como falha porque uma seta azul tinha virado preta, e nossa regra era que toda cor deve permanecer a mesma. Depois que vimos uma contagem exibida como dólares, verificamos os formatos de número nas pastas de trabalho e contamos essa mudança como falha.\n\nPara macros, mudamos uma célula em pastas de trabalho públicas usando as ferramentas de linha de comando do GridCraft e do GenOffice Sheets, depois verificamos que o código de macro dentro era idêntico. O LibreOffice Calc salvou uma dessas pastas de trabalho. Ele manteve as macros, mas reescreveu a parte do arquivo que as contém. Não executamos as macros depois. Verificamos a Tabela Dinâmica e o XLOOKUP e medimos a velocidade no app para Mac do GridCraft.\n\nPara velocidade, cronometramos seis tarefas em uma pasta de trabalho com 120,000 linhas, nos apps para Mac do Excel, do GridCraft e do LibreOffice Calc. Cinco delas contam para a nota. Scripts deram cada comando, e retiramos o tempo que os comandos de cada app levam para chegar. Quatro rodadas de recálculo, filtragem, ordenação e salvamento rodaram na tarde de 22 de dezembro de 2026, e uma quinta à noite. O Mac estava ocupado com outro trabalho à tarde, mas dentro dos limites que definimos antes. Iniciar o app com a pasta de trabalho e atualizar a Tabela Dinâmica foram cronometrados naquela noite. Cada app foi fechado antes de ser cronometrado ao iniciar. A seção Desempenho diz onde cada tarefa termina e como a nota funciona. Cronometramos o GenOffice Sheets separadamente contra o Calc no Linux. Não cronometramos o Univer Sheets.\n\nContamos a parcela dos meses completos com um lançamento datado do app, até os últimos 12 meses. Precisamos de um registro completo. Um app com menos de seis meses completos também precisa de duas atualizações públicas depois do seu primeiro lançamento, com pelo menos duas semanas de distância. LibreOffice Calc e Univer Sheets são contados por meio dos projetos aos quais pertencem. Os gráficos mostram mudanças no código e não afetam a pontuação.\n\nAs fontes de feedback dos usuários de cada app estão listadas com seus relatos. A nota é a parcela que é positiva, com relatos mistos contando como metade. Não contamos avaliações do app do Excel para iPhone e iPad. As pessoas usam o GitHub para relatar problemas, então o que dizem lá pode aparecer entre as citações, mas nunca conta para uma nota."
+      "h": "ac89a3ab6a8b",
+      "t": "De 20 arquivos por app, sete no Calc, seis no GridCraft e oito no GenOffice Sheets mantiveram nossa edição e pareceram corretos nos dois apps. Nove pareceram corretos no próprio GenOffice Sheets. A imagem do Univer Sheets mostra nossa página de teste; a versão em Apps & Mods parece um pouco diferente. Verificamos o TEXTSPLIT na versão web gratuita 1.6.3 do Univer.\n\nA ferramenta de linha de comando do GridCraft manteve macros em todos os seis arquivos .xlsm editáveis e recusou um sétimo porque a planilha estava protegida. A imagem da Tabela Dinâmica mostra o GridCraft 0.20.0 no editor web. Para esses 20 arquivos, usamos a ferramenta de linha de comando do GenOffice Sheets para salvar cópias.\n\nO Excel é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera.\n\nO Homebrew lista uma nova versão do Excel para Mac em cada um dos 12 meses que verificamos.\n\nOs recursos vêm da documentação de cada projeto e do uso dos apps. Verificamos fórmulas, ordenação e filtragem no Univer Sheets 1.6.3 com um script em um navegador. Em 24 de dezembro de 2026, formatamos datas, moeda, cores e bordas no Excel 16.118 e no Univer Sheets 1.6.3. Também examinamos as opções de impressão no Excel e no GenOffice Sheets 0.15.259, sem imprimir. No Chrome, o GridCraft podia imprimir uma seleção, usar orientação paisagem e ajustar uma planilha em uma página. No Agent-Native, o PDF abriu no Preview, mas texto que se estendia para uma coluna vazia podia ser cortado. No GridCraft 0.20.0, no LibreOffice Calc 26.8.4, no GenOffice Sheets e no Univer Sheets, digitamos uma nova linha sob uma tabela. No GenOffice Sheets, tentamos consultas e totais com duas condições, e no Univer Sheets procuramos jeitos de abrir um arquivo CSV e dividir uma coluna. A pontuação é a parcela da lista que um app cobre, com suporte parcial contando como metade. A é 90 ou mais, B é 75 ou mais, C é 50 ou mais. A nota de recursos do Univer Sheets foi de D para C porque agora damos meio ponto por recursos que seu criador vende na versão comercial paga. A versão gratuita não mudou.\n\nSubstituímos duas das nossas 20 pastas de trabalho originais depois da primeira rodada. Alguém que não tinha visto nenhum resultado escolheu as novas, e cada app recebeu as mesmas duas. Duas das 20 são arquivos de amostra que uma biblioteca de software mantém para seus próprios testes. Dez vieram dos próprios sites dos seus editores. Oito são modelos da coleção pública de outra pessoa, e só conseguimos dizer quem os fez a partir dos próprios arquivos. GridCraft, LibreOffice Calc e GenOffice Sheets têm notas de arquivo de 20 pastas de trabalho publicadas por outras pessoas. A nota de Desenvolvimento do GridCraft cobre um mês completo e a do GenOffice Sheets cobre três.\n\nMontamos o Univer Sheets 1.6.3 a partir dos pacotes gratuitos do seu criador e abrimos cada menu. Nada lá abre ou salva um arquivo do Excel. Verificamos em duas execuções, porque a primeira perdeu quatro setas pequenas. Não tentamos atalhos de teclado, painéis laterais nem soltar um arquivo na planilha. A versão que você instala com o Get tem quatro partes gratuitas a mais. Não tentamos arquivos do Excel nela, mas buscamos no código que seu criador publica para a mesma versão e não encontramos jeito de abrir ou salvar arquivos do Excel ali.\n\nMudamos uma célula em cada pasta de trabalho e salvamos cópias na versão web do GridCraft, com um script no LibreOffice Calc e com a ferramenta de linha de comando do GenOffice Sheets. Abrimos cada cópia no Excel para Mac. Contamos cópias que abriram sem reparos e mantiveram a edição, cópias que também pareceram corretas no Excel, e cópias que pareceram corretas nos dois apps. Verificamos valores, formatos de número, cores, gráficos e imagens na primeira tela. Para cada pasta de trabalho aprovada, também olhamos cada planilha com um desenho, tanto no app quanto na cópia salva no Excel. Um desenho que tinha perdido uma parte contava como falha. Em uma pasta de trabalho aprovada no GridCraft e no LibreOffice Calc, a parte inferior e o lado direito de uma imagem estavam fora da janela do app. Ela estava completa nas cópias salvas. Permitimos pequenas mudanças de espaçamento, fontes diferentes e texto em negrito ausente. Pelo menos dois modelos de IA avaliaram cada imagem sem saber de qual app ela veio. Quando discordavam e isso poderia mudar o resultado, outro leitor olhava sem ver suas respostas, pelo menos uma vez usando o mesmo modelo de um leitor anterior. A resposta daquele leitor nem sempre decidia. Em alguns casos, tomamos a decisão final nós mesmos ou medimos a imagem. Se uma imagem parecia esticada, a medíamos contra a versão do Excel. Uma imagem falhava se sua forma fosse pelo menos 20% mais larga ou mais estreita em relação à sua altura do que no Excel, para os três apps. Em duas pastas de trabalho salvas pelo LibreOffice Calc, três de quatro leitores de IA aceitaram a cópia. Contamos ambas como falhas porque uma imagem estava claramente esticada. Definimos nossos limites exatos para esticamento depois daquelas leituras, quando já sabíamos que eles decidiriam o resultado de uma das duas pastas de trabalho. Em uma pasta de trabalho do GridCraft, três de cinco leitores de IA aceitaram a cópia. Contamos como falha porque uma seta azul tinha virado preta, e nossa regra era que toda cor deve permanecer a mesma. Depois que vimos uma contagem exibida como dólares, verificamos os formatos de número nas pastas de trabalho e contamos essa mudança como falha.\n\nPara macros, mudamos uma célula em pastas de trabalho públicas usando as ferramentas de linha de comando do GridCraft e do GenOffice Sheets, depois verificamos que o código de macro dentro era idêntico. O LibreOffice Calc salvou uma dessas pastas de trabalho. Ele manteve as macros, mas reescreveu a parte do arquivo que as contém. Não executamos as macros depois. Verificamos a Tabela Dinâmica e o XLOOKUP e medimos a velocidade no app para Mac do GridCraft.\n\nPara velocidade, cronometramos seis tarefas em uma pasta de trabalho com 120,000 linhas, nos apps para Mac do Excel, do GridCraft e do LibreOffice Calc. Cinco delas contam para a nota. Scripts deram cada comando, e retiramos o tempo que os comandos de cada app levam para chegar. Quatro rodadas de recálculo, filtragem, ordenação e salvamento rodaram na tarde de 22 de dezembro de 2026, e uma quinta à noite. O Mac estava ocupado com outro trabalho à tarde, mas dentro dos limites que definimos antes. Iniciar o app com a pasta de trabalho e atualizar a Tabela Dinâmica foram cronometrados naquela noite. Cada app foi fechado antes de ser cronometrado ao iniciar. A seção Desempenho diz onde cada tarefa termina e como a nota funciona. Cronometramos o GenOffice Sheets separadamente contra o Calc no Linux. Não cronometramos o Univer Sheets.\n\nContamos a parcela dos meses completos com um lançamento datado do app, até os últimos 12 meses. Precisamos de um registro completo. Um app com menos de seis meses completos também precisa de duas atualizações públicas depois do seu primeiro lançamento, com pelo menos duas semanas de distância. LibreOffice Calc e Univer Sheets são contados por meio dos projetos aos quais pertencem. Os gráficos mostram mudanças no código e não afetam a pontuação.\n\nAs fontes de feedback dos usuários de cada app estão listadas com seus relatos. A nota é a parcela que é positiva, com relatos mistos contando como metade. Não contamos avaliações do app do Excel para iPhone e iPad. As pessoas usam o GitHub para relatar problemas, então o que dizem lá pode aparecer entre as citações, mas nunca conta para uma nota."
     },
     "cmp:excel:row:cell-formulas.note": {
       "h": "10ae8a6f1789",
@@ -829,8 +829,8 @@
       "t": "Hacker News, 2024"
     },
     "cmp:excel:trial.scope": {
-      "h": "8b552bd78235",
-      "t": "Avaliamos o recálculo, a filtragem, a classificação, a atualização de uma Tabela Dinâmica e o salvamento de uma pasta de trabalho grande no Excel, LibreOffice Calc e GridCraft, todos no mesmo Mac."
+      "h": "f39647f3eff4",
+      "t": "Excel, LibreOffice Calc e GridCraft no mesmo Mac · Recálculo, filtragem, ordenação, atualização de PivotTable e salvamento"
     },
     "cmp:excel:trial.metric": {
       "h": "32b032c53ddb",
@@ -845,22 +845,22 @@
       "t": "22 de dezembro de 2026 · M4 Max, macOS 27.2 · Excel 16.118, GridCraft 0.20.0 e LibreOffice 26.8.3. A pasta de trabalho tem 120,000 linhas e cerca de 600,000 fórmulas. Scripts executaram todos os comandos nos aplicativos para Mac. Os tempos não incluem quanto cada comando demora para chegar ao aplicativo. Qualquer aplicativo que fique a até um décimo de segundo do mais rápido recebe pontuação máxima. Escolhemos essa regra para pequenas diferenças depois dessas rodadas. Sem ela, o Excel receberia D e o LibreOffice Calc, C. O GridCraft continuaria com D. Conferimos qual aplicativo estava em primeiro plano antes e depois de cada etapa, mas não durante a execução."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "5fc4ee17e9d7",
-      "t": "Cronometramos o GridCraft para Mac. O Get instala a versão web, que não cronometramos."
+      "h": "196507c0dbac",
+      "t": "Esta nota é do app do GridCraft para Mac. A edição web, que o Get instala, também recebeu um D em comparação com o Excel para Mac."
     },
-    "cmp:excel:add[0].scope": {
+    "cmp:excel:add[1].scope": {
       "h": "da91f3222bcc",
       "t": "Três rodadas em um Mac · 27 de dezembro de 2026"
     },
-    "cmp:excel:add[0].metric": {
+    "cmp:excel:add[1].metric": {
       "h": "757953630159",
       "t": "Abertura, colagem e salvamento em um Mac"
     },
-    "cmp:excel:add[0].summary": {
+    "cmp:excel:add[1].summary": {
       "h": "96dcf4a49d45",
       "t": "**O GenOffice Sheets abriu a pasta de trabalho do Excel mais rápido. O GridCraft abriu o CSV, colou 20,001 linhas e salvou uma cópia mais rápido.** Essas notas comparam apenas esses dois aplicativos para Mac. A nota do GridCraft na tabela principal vem do teste do Excel."
     },
-    "cmp:excel:add[0].method": {
+    "cmp:excel:add[1].method": {
       "h": "8a01036fb79d",
       "t": "Alternamos qual aplicativo ia primeiro, usando cópias novas no GenOffice Sheets 0.15.893 e no GridCraft 0.20.0. Cronometramos cada abertura até conseguirmos ler a última linha. Na colagem, verificamos a última célula dos dados colados. Usamos a caixa de diálogo Save As no GenOffice e o comando de salvar no GridCraft, depois verificamos as duas cópias e analisamos amostras de suas células. Mantivemos as três primeiras medições de uma rodada interrompida e repetimos apenas o salvamento que faltava naquele aplicativo. Usamos o tempo mediano para cada tarefa."
     },
@@ -897,8 +897,8 @@
       "t": "**Digitar um código de produto pode alterá-lo.** Os cinco aplicativos removeram os zeros à esquerda de 00123.\n\nO Excel para Mac interpretou MAR1 e 1-2 como datas, enquanto o Calc manteve ambos como texto. O GenOffice Sheets, o editor da web do GridCraft e o Univer converteram apenas 1-2, embora o Univer ainda o exibisse como 1-2.\n\nDigitar um apóstrofo antes manteve 1-2 e 00123 como foram inseridos no editor da web do GridCraft e no Univer."
     },
     "cmp:excel:qa[2][2]": {
-      "h": "b5c5a862d815",
-      "t": "Como testamos os arquivos"
+      "h": "fadbb8bb46c5",
+      "t": "Verificações e resultados de pastas de trabalho"
     },
     "cmp:excel:qa[3][0]": {
       "h": "0567b929395d",
@@ -921,8 +921,8 @@
       "t": "**Um arquivo salvo pode abrir no Excel com um layout diferente.** A tabela conta cópias que mantiveram nossa edição e pareceram certas nos dois aplicativos.\n\nAs cópias vieram da versão web do GridCraft, de um script no Calc e da ferramenta de linha de comando do GenOffice Sheets. Usamos a janela do GenOffice Sheets para salvar uma pasta de trabalho diferente no teste de velocidade no Linux.\n\nO Univer lista a exportação para Excel como recurso pago."
     },
     "cmp:excel:qa[4][2]": {
-      "h": "b5c5a862d815",
-      "t": "Como testamos os arquivos"
+      "h": "fadbb8bb46c5",
+      "t": "Verificações e resultados de pastas de trabalho"
     },
     "cmp:excel:qa[5][0]": {
       "h": "79c37c19ba03",
@@ -960,19 +960,19 @@
       "h": "a396f0d83273",
       "t": "Leia o guia do Google Sheets"
     },
-    "cmp:excel:add[1].scope": {
+    "cmp:excel:add[2].scope": {
       "h": "ac2dd7ee5b18",
       "t": "Três rodadas em um computador Linux, 26 de dezembro de 2026"
     },
-    "cmp:excel:add[1].metric": {
+    "cmp:excel:add[2].metric": {
       "h": "1ec9fb1b5a56",
       "t": "Abertura, busca e salvamento no Linux"
     },
-    "cmp:excel:add[1].summary": {
+    "cmp:excel:add[2].summary": {
       "h": "ad6dfbdfac1f",
       "t": "**No Linux, o Calc encontrou todas as ocorrências em menos da metade do tempo que o GenOffice Sheets levou.** O GenOffice salvou uma cópia um pouco mais rápido, e abrir a pasta de trabalho levou cerca do mesmo tempo nos dois.\n\nAs notas do Linux cobrem apenas aquelas três tarefas e não são comparáveis às notas de Mac. Na pasta de trabalho de teste do Excel, o GenOffice falhou ao recalcular, ordenar ou atualizar uma Tabela Dinâmica."
     },
-    "cmp:excel:add[1].method": {
+    "cmp:excel:add[2].method": {
       "h": "0cf24f9e2ade",
       "t": "Executamos os dois apps offline no mesmo computador Ubuntu. Cronometramos a abertura do arquivo em um app em execução e o salto para a última célula com Ctrl+End, encontrar todas as 120 correspondências e salvar um novo arquivo XLSX após alterar uma célula. Fizemos a edição antes de iniciar o cronômetro do salvamento. Ctrl+Down a partir do topo parou na linha 111 nas três verificações do GenOffice, embora o arquivo contivesse todas as 120,000 linhas. Ctrl+End alcançou a última linha nos dois apps. Verificamos cada célula salva e cada formato de número. Os tempos são a mediana de três execuções, alternando qual app começava primeiro."
     },
@@ -996,27 +996,27 @@
       "h": "705aa41cbe8e",
       "t": "Imagem do recálculo no LibreOffice Calc: nossa pasta de trabalho de teste no Calc, dezembro de 2026, recortada para a janela do Calc a partir de uma captura de tela maior."
     },
-    "cmp:excel:add[0].gn[GenOffice Sheets]": {
-      "h": "565411e74f82",
-      "t": "Em uma verificação separada na pasta de trabalho do Excel importada com 120,000 linhas, alterar B2 de 1 para 1.1 manteve H5 em 2,471.6 em vez de 2,718.76, mesmo após recalcular e salvar. O GenOffice também afirmou que esse arquivo era grande demais para ser ordenado. Uma fórmula simples em uma nova pasta de trabalho do GenOffice foi atualizada corretamente."
+    "cmp:excel:add[1].gn[GenOffice Sheets]": {
+      "h": "5d359eb01d6d",
+      "t": "O GenOffice Sheets manteve um total desatualizado na pasta de trabalho do Excel importada mesmo depois de recalcular e salvar. Alterar B2 de 1 para 1.1 deixou H5 em 2,471.6 em vez de 2,718.76.\n\nO GenOffice também disse que as 120,000 linhas eram demais para ordenar. Uma fórmula simples em uma nova pasta de trabalho do GenOffice foi atualizada corretamente."
     },
-    "cmp:excel:add[1].dn[GenOffice Sheets]": {
+    "cmp:excel:add[2].dn[GenOffice Sheets]": {
       "h": "3434eb1c4f3f",
       "t": "O GenOffice Sheets 0.15.893 ganhou um B e o LibreOffice Calc 24.2.7 do Ubuntu ganhou um A. Deixamos de fora fórmulas e Tabelas Dinâmicas porque em 22 de dezembro o GenOffice não recalculou a pasta de trabalho do Excel e se recusou a ordená-la ou atualizar sua Tabela Dinâmica."
     },
-    "cmp:excel:add[2].scope": {
-      "h": "27393e853a84",
-      "t": "Cronometramos iniciar cada app e abrir a pasta de trabalho, mas esses tempos não contam para a nota."
+    "cmp:excel:add[3].scope": {
+      "h": "7edd41387f2d",
+      "t": "Os tempos de inicialização e abertura não contam para a nota porque cada app abriu em um tamanho de janela diferente."
     },
-    "cmp:excel:add[2].metric": {
+    "cmp:excel:add[3].metric": {
       "h": "a5adaaed7521",
       "t": "Iniciar o app e abrir uma pasta de trabalho grande"
     },
-    "cmp:excel:add[2].summary": {
+    "cmp:excel:add[3].summary": {
       "h": "c998d82bae65",
       "t": "Ao iniciar com o aplicativo fechado, o Excel abriu a pasta de trabalho cerca de um segundo e meio antes do GridCraft."
     },
-    "cmp:excel:add[2].method": {
+    "cmp:excel:add[3].method": {
       "h": "251d558a2375",
       "t": "Também cronometramos iniciar cada app e abrir a pasta de trabalho, mas esses tempos não contam para a nota, porque cada app abriu em seu próprio tamanho de janela. Para os outros cinco trabalhos, todas as janelas tinham o mesmo tamanho. Até 23 de dezembro, os tempos de abertura contavam. Deixá-los de fora mudou a pontuação do Excel de 63.9 para 58.4, a do GridCraft de 34.3 para 29.0 e a do LibreOffice Calc de 75.7 para 77.0. Nenhuma letra mudou."
     },
@@ -1027,6 +1027,26 @@
     "cmp:excel:speed[Univer Sheets]": {
       "h": "35617653983e",
       "t": "Cronometramos colar, preencher e recalcular 25,000 linhas contra o GridCraft no Chrome no Linux. Não usamos arquivos do Excel. O cronômetro poderia parar até 0.35 segundos atrasado, o suficiente para mudar a nota."
+    },
+    "cmp:excel:add[0].scope": {
+      "h": "24ee31c9ded5",
+      "t": "Cinco rodadas para recalcular e colar, três para classificar · Mac · 27 de dezembro de 2026"
+    },
+    "cmp:excel:add[0].metric": {
+      "h": "27622f49753d",
+      "t": "Recalcular, colar e classificar no Excel para Mac e na edição web do GridCraft"
+    },
+    "cmp:excel:add[0].summary": {
+      "h": "b452cd9eb839",
+      "t": "**O Excel geralmente recalculava 120.000 linhas e colava 60.000 em menos de um segundo. A edição web do GridCraft precisou de cerca de três segundos para cada tarefa.** O GridCraft classificou toda a pasta de trabalho cerca de três segundos antes.\n\nEstas notas comparam apenas o Excel para Mac e a edição web que o Get instala."
+    },
+    "cmp:excel:add[0].method": {
+      "h": "68f282f9f176",
+      "t": "27 de dezembro de 2026 · Usamos o Excel para Mac 16.118 e a edição web 0.20.0 do GridCraft no Chrome 159, executada localmente, em um Mac com M4 Max. Os dois abriram cópias novas da mesma pasta de trabalho, com 120.000 linhas e cerca de 600.000 fórmulas, e alternamos qual app ia primeiro. Usamos o tempo mediano de cada tarefa.\n\nPara recalcular, mudamos uma taxa de câmbio e pressionamos Return. Para colar, copiamos 60.000 linhas, escolhemos uma célula em outra planilha e pressionamos Return. Com Command-V, o GridCraft colou apenas 13.053 das linhas nas duas vezes em que tentamos. Para classificar, configuramos as mesmas três colunas nos dois apps e clicamos em OK. Cada tarefa terminou na última grande mudança nas células. Depois de cada rodada, conferimos os totais, a última linha colada e a primeira e a última linha classificadas.\n\nFizemos cinco rodadas de recálculo e colagem porque os tempos variaram mais de 15%. A amplitude dividida pela mediana foi de 16,1% no recálculo do Excel, que levou entre 0,39 e 0,46 segundo, e de 80,1% na colagem. Colar no Excel levou 1,19 segundo na primeira rodada e 0,66 ou 0,67 nas outras quatro. Duas tentativas de colagem no Excel falharam por causa da nossa preparação e foram repetidas. Havia outros trabalhos em execução neste Mac.\n\nO GridCraft continuou trabalhando por até cerca de meio segundo depois que as linhas classificadas apareceram. Contar isso deixaria o Excel bem no limite entre B e A.\n\nO teste com o LibreOffice Calc cobre cinco tarefas e o app do GridCraft para Mac, por isso a nota do Excel lá é diferente."
+    },
+    "cmp:excel:add[0].gn[GridCraft]": {
+      "h": "c64e71bf4dce",
+      "t": "Na edição web do GridCraft, Command-V deixou de fora a maior parte de uma tabela de 60.000 linhas e nenhum erro apareceu. Se você copiou as células dentro do GridCraft, pressione Return. Assim, todas as linhas foram coladas."
     }
   }
 }

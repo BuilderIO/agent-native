@@ -169,8 +169,8 @@
       "t": "パスワードで保護されたセクションと、元のページの日付はどちらもインポート時に引き継がれません。"
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "見つかりませんでした"
+      "h": "3397774f9fef",
+      "t": "戻す方法は見当たりません"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "手のひらとペンのボタンに関する問題の報告"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "NoteCraft でメモを見つけられますか？"
+      "h": "43fed2711ea2",
+      "t": "場所を見失わずにページをまたいで検索できますか？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",
@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "未テスト"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "OneNoteにサインインしていないため、計測できるノートブックがありませんでした。"
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未テスト"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "公開レビューはまだ1件のみです。"
@@ -365,8 +357,8 @@
       "t": "Homebrew によれば、確認した 12 か月のそれぞれで Mac 用 OneNote の新バージョンが挙げられています。"
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft はノートを約 0.25 秒で開きました。AFFiNE は 17.5 秒かかりました。** 約 176,000 語の架空ノート 1 件です。より短いノートでは差ははるかに小さく感じられるでしょう。NoteCraft はノート全体を保存しましたが、そのプレーンテキストコピーでは表の単語 1,332 語すべてが除外されたため、代わりに HTML エクスポートを計測しました。"
+      "h": "29a97bb1ce11",
+      "t": "**NoteCraft は 176,000 ワードのノートを約 5 分の 1 秒で貼り付けました。** OneNote は 3 秒強必要でした。ノート全体を切り取って元に戻すのも、NoteCraft では 5 分の 1 秒以下でした。それぞれ OneNote では約 1.5 秒かかりました。\n\n**NoteCraft はノート全体をほぼ即座に開きました。AFFiNE では待ち時間が 18 秒に近かったです。** 日常的なノートでは、この 176,000 ワードの例よりも差は小さい可能性があります。NoteCraft ではテーブル内のテキストを保持するには HTML を選んでください。保存されたノートは完全でしたが、プレーンテキストエクスポートではテーブルの 1,332 ワードすべてが失われました。ここのエクスポート時間は HTML のものです。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -383,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "2026 年 12 月、自分のノートを用いて Mac 上で NoteCraft 0.0.42 を使いました。また、学生が公開共有した 5 件の講義ノートブックでインポートツールを実行し、その 1 件を NoteCraft で開きました。2026 年 12 月 24 日、Mac 上の Agent-Native Desktop 0.2.2099 で NoteCraft 0.0.34 を試しました。終了して再オープンし、File をクリックしてノートブックのエクスポートを試みました。"
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "架空の5ページノートブックを開いた NoteCraft Desktop 0.0.42 で、Search all pages に Aurora と入力するとページの横に結果ドロップダウンが開き、5件の一致の中から一致する closing-notes スニペットがハイライトされ、検索をクリアすると開いたページに戻ります"
     }
   }
 }

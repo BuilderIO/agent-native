@@ -169,8 +169,8 @@
       "t": "**个人项目可以保存在您的电脑上。**共享组件需要服务器，但 Get 安装的版本无法连接到该服务器。"
     },
     "alt:figma:app:figcraft.rev.good[0]": {
-      "h": "a2419833c167",
-      "t": "**将设计及其 CSS 交给开发者。**我们把屏幕关联成原型，还能在 FigCraft 中查看按钮的尺寸、颜色和 CSS。"
+      "h": "97a6b3151c4a",
+      "t": "**开发者可在 FigCraft 中查看按钮的尺寸、颜色和 CSS。** 还可以将界面关联成可点击的原型。"
     },
     "alt:figma:app:figcraft.rev.good[1]": {
       "h": "4632bc28ced9",
@@ -181,8 +181,8 @@
       "t": "**试试新布局，同时保留旧布局。**你可以在同一个文件中为早期版本命名并保留它们。"
     },
     "alt:figma:app:figcraft.rev.good[3]": {
-      "h": "f0e677813d52",
-      "t": "**在多个屏幕中重复使用同一个按钮。**我们更改主按钮的颜色后，四个关联副本也都随之变色。"
+      "h": "327d7fa3558d",
+      "t": "**在一处更改按钮颜色。** 四个关联副本全部更新了新颜色。"
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
       "h": "480668e975b8",
@@ -261,12 +261,12 @@
       "t": "OpenPencil 中选中了专辑封面，旁边是 Lumen 音乐播放器的资料库和设置界面"
     },
     "alt:figma:app:openpencil.slides[1].alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中的一张虚构 Weekend 渡轮卡片。选中橙色的 Boarding 徽标，然后点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。通过 Edit 菜单中的撤销可恢复橙色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "alt:figma:app:openpencil.slides[2].alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一张虚构的 Weekend ferry 卡片。橙色的 Boarding 徽章及其标签被拖到 Book seats 按钮右边，又被拖回原位。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标被拖到右侧，然后又拖回原来的位置。"
     },
     "alt:figma:app:openpencil.rev.intro": {
       "h": "d9df19131c4d",
@@ -477,8 +477,8 @@
       "t": "无法保存为 Figma 文件"
     },
     "alt:figma:compat.table.row[2].c[1]": {
-      "h": "7fe07e5c9efd",
-      "t": "页面跳转链接，未测试"
+      "h": "fced4aeeb424",
+      "t": "页面链接无法运行"
     },
     "alt:figma:compat.table.row[2].c[2]": {
       "h": "ad99e2d3039d",
@@ -541,8 +541,8 @@
       "t": "2026年12月26日，我们在 Chrome 159 中本地运行了 FigCraft 0.20.0 和 Agent-Native Design（a1d352b14d74），并把 OpenPencil 0.18.0 作为 Mac 应用运行。三款都在同一台 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上离线运行。我们单独加入了 Design 导出 PNG 所需的浏览器组件。计时不包括加载网页应用。\n\n这是一个设计，共有 9,704 个图层和 36 张图片。较小的设计感觉可能接近得多。每项工作取三次的中间值，每项允许一成秒。Figma 没有参加这次测试。\n\n打开是从交出文件到全部 70 个可见对象都能看清为止。我们包括了等 Design 的 Fit 适应的时间、在 FigCraft 里关闭导入报告的时间，以及在 OpenPencil 里隐藏面板的时间。图片在 FigCraft 打开过程中最晚相隔 0.84 秒才出现。按最早可能完成的时刻算，三款等级不变。\n\n复制方面，我们先移除了五个隐藏对象并解锁其余的。我们给 Cmd+D 计时，直到副本画好可用，然后检查了保存的文件。Design 移动了视图，有些副本落到屏幕外。把画板以 2% 缩放重新打开时，有些对象看起来是空白的，直到我们选中全部 140 个。之前两个本地测试中，Design 构建 7b3da0bac267 只保存了 70 个副本中的 58 个和 57 个。新构建每次都保存了全部 70 个。Design 画完副本时就已经保存了全部 70 个；之后手动保存，FigCraft 又花了 7.5 秒，OpenPencil 花了 14.2 秒，包括我们在保存窗口里的操作。\n\n导出方面，我们加上了等导出窗口的时间和等成品 PNG 的时间。OpenPencil 报告有五个缺失或替换的字重。FigCraft 近似处理了一些线型和滤镜，没有画出导出框架外的两个小光晕。"
     },
     "orig:figma:perf.limits": {
-      "h": "15537813d92d",
-      "t": "我们在一台 Mac 上测试了一个设计。FigCraft 和 Agent-Native Design 在 Chrome 中本地运行，OpenPencil 则作为 Mac 应用运行。Figma 的单独测试仅涵盖查看。"
+      "h": "092a25b74163",
+      "t": "结果涵盖 Mac 上的一份设计。FigCraft 和 Agent-Native Design 在 Chrome 中本地运行，OpenPencil 作为 Mac 应用运行。Figma 的评级仅涵盖查看。"
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",
@@ -557,8 +557,8 @@
       "t": "**如果你独自设计，可以试用 FigCraft 进行离线原型开发。** 如果要快速编辑本地 Figma 文件，可以使用 OpenPencil，但需知道复杂设计可能发生变化。\n\n**如果你想从文字描述开始，且不需要将 Figma 文件返回，可以选择 Agent-Native Design 创建交互式网页。**\n\n**如果你的团队需要协作编辑**，共享组件库，依赖插件，或者每天都要交换可编辑文件，请继续使用 Figma。"
     },
     "cmp:figma:method": {
-      "h": "ea6a3ab34ddf",
-      "t": "FigCraft 的“功能”得分中，桌面助手和连接自有 AI 账户各得半分。\n\n格式限制方面，我们使用了各厂商的文档。功能依据每个项目的文档，以及在我们说明之处的实测。在 FigCraft 0.20.0 网页版中，我们检查了 Share、资源库、Publish 和 Agent 控件。其他 FigCraft 功能来自其文档。OpenPencil 的功能评级依据其文档和 Agent-Native 版本的设置。Get 安装的是 FigCraft 网页版。仅桌面应用能实现的功能计为部分支持。Agent-Native Design 方面，我们阅读了文档和代码，包括可复用组件的测试。我们尚未试用其设计工具。“功能”得分是应用覆盖列表的比例，部分支持计为半分。\n\n我们用每款编辑器试用了相同的 21 份 Figma 设计。文件检查使用桌面版 OpenPencil 0.18.0 和浏览器中的 FigCraft 0.20.0。\n\nGet 安装的是 OpenPencil 网页应用。我们取回的 20 份副本来自其 Mac 应用。有一份设计在 Linux 桌面应用中超时，我们将这次重试排除在计数之外。FigCraft 返回了 19 份副本，导入两份设计时崩溃。Figma 无需修复即可打开全部 39 份返回副本。每一份中，我们修改的标题都与输入内容完全一致，位置正确且仍可编辑。\n\n除该处修改外，我们在 Figma 中检查的画面与原稿一致的情况，OpenPencil 副本为 20 份中的 19 份，FigCraft 副本为 19 份中的 5 份。我们只能判断 20 份 OpenPencil 副本中 11 份、19 份 FigCraft 副本中 6 份的设计在另一编辑器中的首次外观。这些首次画面中每一份都存在差异。有一份设计中，OpenPencil 将两张图片画成灰色方块，并遗漏了 Figma 标志。只要某份设计在任一步骤失败，我们就只计一次。由此 FigCraft 得到 18 个明确结果，OpenPencil 得到 12 个，包括两次崩溃和一次超时。我们排除了三份 FigCraft 副本和九份 OpenPencil 副本，它们在 Figma 中看起来正确，但我们无法核查其首次画面。这可能使评级看起来更差。Agent-Native Design 在 Linux 上打开了全部 21 份设计，标题文字完好，因此其单独评级仅涵盖打开文件。我们没有检查外观，也没有将副本送回 Figma。Figma 是其自身格式的参照标准，因此我们没有单独测试它。在“总体”中它计满分。\n\n我们用 Safari 并运行 Figma 字体助手，在 Figma 中检查了原稿和返回副本。我们使用 Safari 是因为在当前设置下无法完成桌面端登录。有两份设计中，我们用于编辑的 Mac 与用于检查的 Mac 上 Avenir 和 Avenir Next 的版本不同。\n\n开发活跃度是从首次发布以来有公开发布的完整自然月所占比例，最多统计最近 12 个月。发布历史不足六个完整月份的应用，还需要在首次发布之后至少有两次公开更新，且间隔至少两周。FigCraft 首次发布于 2026 年 10 月，因此其评级只涵盖一个完整月份。\n\n每款应用的用户反馈来源都列在其报告旁边。评级为正面报告所占比例，混合报告计为半张，一款应用需要 3 份报告才能获得评级。我们没有找到 Agent-Native Design 的公开评论。在 GitHub 上报告的问题永远不计入评级。"
+      "h": "6ab268f99679",
+      "t": "FigCraft 的“功能”得分中，桌面助手和连接自有 AI 账户各得半分。\n\n格式限制方面，我们使用了各厂商的文档。功能依据每个项目的文档，以及在我们说明之处的实测。在 FigCraft 0.20.0 网页版中，我们检查了 Share、资源库、Publish 和 Agent 控件。其他 FigCraft 功能来自其文档。OpenPencil 的功能评级依据其文档和 Agent-Native 版本的设置。Get 安装的是 FigCraft 网页版。仅桌面应用能实现的功能计为部分支持。Agent-Native Design 方面，我们阅读了文档和代码，包括可复用组件的测试。我们尚未试用其设计工具。“功能”得分是应用覆盖列表的比例，部分支持计为半分。\n\n我们用每款编辑器试用了相同的 21 份 Figma 设计。文件检查使用桌面版 OpenPencil 0.18.0 和浏览器中的 FigCraft 0.20.0。\n\nGet 安装的是 OpenPencil 网页应用。我们取回的 20 份副本来自其 Mac 应用。有一份设计在 Linux 桌面应用中超时，我们将这次重试排除在计数之外。FigCraft 返回了 19 份副本，导入两份设计时崩溃。Figma 无需修复即可打开全部 39 份返回副本。每一份中，我们修改的标题都与输入内容完全一致，位置正确且仍可编辑。\n\n除该处修改外，我们在 Figma 中检查的画面与原稿一致的情况，OpenPencil 副本为 20 份中的 19 份，FigCraft 副本为 19 份中的 5 份。我们只能判断 20 份 OpenPencil 副本中 11 份、19 份 FigCraft 副本中 6 份的设计在另一编辑器中的首次外观。这些首次画面中每一份都存在差异。有一份设计中，OpenPencil 将两张图片画成灰色方块，并遗漏了 Figma 标志。只要某份设计在任一步骤失败，我们就只计一次。由此 FigCraft 得到 18 个明确结果，OpenPencil 得到 12 个，包括两次崩溃和一次超时。我们排除了三份 FigCraft 副本和九份 OpenPencil 副本，它们在 Figma 中看起来正确，但我们无法核查其首次画面。这可能使评级看起来更差。Agent-Native Design 在 Linux 上打开了全部 21 份设计，标题文字完好，因此其单独评级仅涵盖打开文件。我们没有检查外观，也没有将副本送回 Figma。Figma 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n我们用 Safari 并运行 Figma 字体助手，在 Figma 中检查了原稿和返回副本。我们使用 Safari 是因为在当前设置下无法完成桌面端登录。有两份设计中，我们用于编辑的 Mac 与用于检查的 Mac 上 Avenir 和 Avenir Next 的版本不同。\n\n开发活跃度是从首次发布以来有公开发布的完整自然月所占比例，最多统计最近 12 个月。发布历史不足六个完整月份的应用，还需要在首次发布之后至少有两次公开更新，且间隔至少两周。FigCraft 首次发布于 2026 年 10 月，因此其评级只涵盖一个完整月份。\n\n每款应用的用户反馈来源都列在其报告旁边。评级为正面报告所占比例，混合报告计为半张，一款应用需要 3 份报告才能获得评级。我们没有找到 Agent-Native Design 的公开评论。在 GitHub 上报告的问题永远不计入评级。"
     },
     "cmp:figma:row:open-figma.note": {
       "h": "76623a4e97cd",
@@ -741,8 +741,8 @@
       "t": "客户能点击浏览我的原型吗？"
     },
     "cmp:figma:qa[3][1]": {
-      "h": "c5804088c7b8",
-      "t": "**在 Figma 中可以，在 FigCraft 中部分可以。**Figma 会提供一个能同步更新的链接。FigCraft 可以导出一个能离线打开的文件，但画面会立即变化，而且不包含滚动和覆盖层。Agent-Native Design 支持演示期间在画面之间跳转，这项功能我们尚未测试。OpenPencil 目前还不能连接画面。"
+      "h": "d00fb66eb897",
+      "t": "**Figma 给客户提供一个始终保持最新的链接。** FigCraft 导出的文件可供客户离线点阅，但屏幕变化即刻可见，且该文件不包含滚动和叠加层。Agent-Native Design 在演示期间支持屏幕之间的链接，我们尚未测试这一点。OpenPencil 还不能链接屏幕。"
     },
     "cmp:figma:qa[3][2]": {
       "h": "cbcb5707fecf",
@@ -793,8 +793,8 @@
       "t": "调整 FigCraft 中一张虚构渡轮卡片样稿的自动布局间距。"
     },
     "alt:figma:app:openpencil.slides[1].clip.alt": {
-      "h": "0bf34024dfb1",
-      "t": "OpenPencil 中的一张虚构 Weekend 渡轮卡片。选中橙色的 Boarding 徽标，然后点击 Fill 旁边的加号，会添加灰色填充并盖住橙色。通过 Edit 菜单中的撤销可恢复橙色。"
+      "h": "48e74ea314de",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标填充色在取色器中从珊瑚色拖到皇家蓝 #4AB7FF，然后又撤销回珊瑚色。"
     },
     "alt:figma:app:openpencil.slides[3].caption": {
       "h": "3d8669fd2d68",
@@ -805,8 +805,8 @@
       "t": "Designers Italia"
     },
     "alt:figma:app:openpencil.slides[2].clip.alt": {
-      "h": "621c5cce1b39",
-      "t": "OpenPencil 中一张虚构的 Weekend ferry 卡片。橙色的 Boarding 徽章及其标签被拖到 Book seats 按钮右边，又被拖回原位。"
+      "h": "212912dea7d4",
+      "t": "OpenPencil 中的 Summit Pass 卡片。珊瑚色的 EARLY ACCESS 徽标被拖到右侧，然后又拖回原来的位置。"
     },
     "alt:figma:app:openpencil.slides[4].alt": {
       "h": "6072f982b94c",
@@ -821,24 +821,28 @@
       "t": "Designers Italia"
     },
     "cmp:figma:add[0].scope": {
-      "h": "df4e1ff1bc75",
-      "t": "仅查看 · 在一台 Mac 上进行三轮测试 · 2026 年 12 月 27 日"
+      "h": "8df5ecb2de7d",
+      "t": "仅查看 · 在一台 Mac 上测了五轮 · 2026年12月27日"
     },
     "cmp:figma:add[0].summary": {
-      "h": "108ae2d22962",
-      "t": "FigCraft 打开同一份 59 页设计用了 1.92 秒，Figma 则用了 4.80 秒。Figma 以未登录状态运行其在线 Community 预览，因此打开时间包含网络等待。FigCraft 运行在测试用的 Mac 本身。我们的测试仅测量查看。"
+      "h": "043721b97b5e",
+      "t": "**FigCraft 打开本地设计所用时间不到 Figma 在线打开的一半。** Figma 未登录的 Community 预览必须等待网络。只有查看计入这些评级。\n\n使用 Figma 账户时，用键盘移动画框在 Figma 中更快。缩放感觉差不多。FigCraft 打开已保存设计更快，这得益于本地文件和已打开的编辑器。"
     },
     "cmp:figma:add[0].method": {
-      "h": "e0b79434f549",
-      "t": "我们在一台配有 16 GB 内存的 M4 Mac 上使用 Chrome 159。我们在关闭浏览器缓存的情况下打开了 USWDS Design Kit Beta。在 FigCraft 0.20.0 中，我们放入本地文件并关闭了导入报告。我们在四个匹配页面之间切换了 20 次，并在同一组颜色色板上放大和缩小了五次。我们将每次等待直到画布更新的时间计入。各应用适配页面的方式不同。FigCraft 的页面切换时间在各轮次之间相差 36%。我们保留了全部三轮结果。"
+      "h": "89e3739682de",
+      "t": "我们在一台配备 16 GB 内存的 M4 Mac 上使用 Chrome 159 进行测试。我们关闭浏览器缓存，打开了 USWDS Design Kit Beta。在 FigCraft 0.20.0 中，我们放入本地文件并关掉了导入报告。我们在四个匹配的页面之间切换了 20 次，并在同一组色块上放大和缩小了五次。我们对 20 次页面切换和 10 次缩放操作进行了计时，直到画布更新为止。Figma 得到了 74.22 分，刚好低于 B 级。每次去掉一轮，结果都在 72.61 到 74.60 之间，每次都是 C 级。两款应用适配页面的方式不同。FigCraft 页面切换的用时在各轮之间相差了 36%。我们保留了全部五轮。\n\n登录状态下的编辑操作，不计入评分：在一台配备 M2 Pro 的 Mac mini 上，Figma 用键盘移动画框七次更快（2.71 秒对 FigCraft 的 4.96 秒）。缩放七次时两者打平（2.36 秒和 2.43 秒）。FigCraft 打开已保存的设计用了 0.66 秒，而 Figma 用了 2.41 秒，部分原因是前者的文件就在这台 Mac 上，而且编辑器已经加载，而 Figma 是从云端加载的。"
     },
     "cmp:figma:add[0].gn[Figma]": {
-      "h": "c3d079113b73",
-      "t": "我们测量了在 Figma 未登录的在线预览和测试 Mac 上的 FigCraft 中查看同一份 59 页文件的时间。Figma 的打开时间包含网络等待。我们没有测量在 Figma 中编辑的时间。"
+      "h": "385103affb87",
+      "t": "Figma 的评级涵盖在其未登录在线预览中查看一份 59 页的设计。打开包括网络等待时间。FigCraft 在本地打开了同一文件。已登录编辑不计入评级。"
     },
     "cmp:figma:add[0].gn[FigCraft]": {
-      "h": "9d04688ddc8a",
-      "t": "FigCraft 保留其在单独编辑测试中获得的评级。"
+      "h": "1256d1b10d2d",
+      "t": "FigCraft 的评分针对查看与 Figma 相同的文件，不包括编辑。OpenPencil 和 Agent-Native Design 按编辑表现评分。"
+    },
+    "cmp:figma:speed[FigCraft]": {
+      "h": "1256d1b10d2d",
+      "t": "FigCraft 的评分针对查看与 Figma 相同的文件，不包括编辑。OpenPencil 和 Agent-Native Design 按编辑表现评分。"
     }
   }
 }

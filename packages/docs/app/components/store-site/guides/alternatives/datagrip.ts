@@ -148,7 +148,7 @@ export const datagripAlternatives: AlternativesGuide = {
         bad: [
           "**The window gets busy.** Toolbars surround the editor and the results. If you only want a list of tables, try Simple view, covered in the questions below.",
           "**Free comparisons stop at structure.** Community can list differences between schemas. Comparing the rows in two whole tables takes Enterprise or Ultimate.",
-          "**A rename leaves saved SQL behind.** DataGrip lists the queries that use a column before you rename it. We found no equivalent list in DBeaver.",
+          "**A rename leaves saved SQL behind.** DataGrip lists the queries that use a column before you rename it. DBeaver 26.3.1 showed no such list in our SQLite test.",
         ],
         quotes: [
           {
@@ -338,9 +338,13 @@ export const datagripAlternatives: AlternativesGuide = {
         {
           app: "DbGate",
           cells: [
-            { status: "unknown", text: "SQL files open; connections unknown" },
+            {
+              status: "partial",
+              text: "SQL files open; no connection import",
+              source: "https://github.com/dbgate/dbgate",
+            },
             { status: "missing", text: "Compare is Premium" },
-            "We haven’t checked whether DbGate can import DataGrip connections. Have your server addresses, user names and passwords handy.",
+            "DbGate lists no DataGrip import. Have your server addresses, user names and passwords handy.",
           ],
         },
       ],

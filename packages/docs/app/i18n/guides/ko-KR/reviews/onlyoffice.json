@@ -121,8 +121,8 @@
       "t": "별도로 저장한 문서들에서는 숨겨진 댓글 일부가 페이지와의 연결을 잃었습니다."
     },
     "rev:onlyoffice:method[5][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word는 자체 형식의 기준이므로 따로 테스트하지 않았습니다. 종합 점수에서는 만점으로 계산합니다."
+      "h": "240adf17ba04",
+      "t": "Word은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:onlyoffice:method[6][0]": {
       "h": "a17698e92bf3",
@@ -253,12 +253,12 @@
       "t": "에 나옵니다."
     },
     "rev:onlyoffice:story:writing-together.heading": {
-      "h": "32bb8d84b770",
-      "t": "팀이 함께 작성할 수 있나요?"
+      "h": "de581f67176e",
+      "t": "두 사람이 같은 초안을 한꺼번에 편집할 수 있나요?"
     },
     "rev:onlyoffice:story:writing-together.body": {
-      "h": "322852574aa8",
-      "t": "**네, 팀에 문서 공유 공간이 있다면 가능합니다.** ONLYOFFICE cloud, Nextcloud, Dropbox, 본인 서버를 통해 실시간으로 편집하거나 저장 시 변경 내용을 주고받을 수 있다고 설명합니다.\n\n한 사용자는 1년간 팀 편집을 칭찬했지만, 2023년 업데이트로 다른 팀의 파일 서버 연결이 끊겼습니다. 저희는 공동 집필을 직접 시도해 보지 않았습니다."
+      "h": "e380d3ed9fe6",
+      "t": "ONLYOFFICE에 따르면 **실시간으로 함께 편집하거나, 저장할 때마다 변경 사항을 공유할 수 있습니다.** 두 방식 모두 ONLYOFFICE 클라우드, Nextcloud, Dropbox 또는 자체 서버를 통한 공유 스토리지가 필요합니다.\n\n한 사용자는 1년 동안 팀 편집을 칭찬했지만, 2023년 업데이트로 다른 팀의 파일 서버 연결이 끊겼습니다. 저희가 직접 공동 편집을 시도한 것은 아닙니다."
     },
     "rev:onlyoffice:story:writing-together.credit[0]": {
       "h": "889a1f10d1e2",
@@ -285,8 +285,8 @@
       "t": "논문이나 긴 보고서도 다룰 수 있나요?"
     },
     "rev:onlyoffice:story:long-documents.body": {
-      "h": "ef7443a5c294",
-      "t": "**책 전체를 교체한 것과 새로 고친 목차 목록이 올바르게 나왔습니다.** 예산 PDF에서는 일부 텍스트가 페이지 안에서 이동했습니다.\n\nONLYOFFICE는 각주, 수식, Headings 패널, Zotero와 Mendeley용 플러그인을 안내합니다. 한 사람은 개별 단어를 스타일링하는 데 어려움을 겪었습니다.\n\n내장된 참고 문헌을 선호한다면 LibreOffice Writer에 포함돼 있습니다. 한 사람은 그것으로 박사 학위 논문을 썼습니다."
+      "h": "85a8bf1cc585",
+      "t": "**책 전체에서 텍스트를 교체하고 목차를 올바르게 업데이트할 수 있었습니다.** 예산 관련 PDF에서는 일부 텍스트가 페이지 안에서 이동했습니다.\n\nONLYOFFICE는 각주, 수식, 제목 패널과 Zotero 및 Mendeley용 플러그인을 안내합니다. 한 사람은 개별 단어의 서식을 지정하는 데 어려움을 겪었습니다.\n\n내장된 참고 문헌 기능이 선호된다면 LibreOffice Writer에 그 기능이 포함되어 있습니다. 한 사람은 이 도구로 논문을 작성했습니다."
     },
     "rev:onlyoffice:story:long-documents.img[0].alt": {
       "h": "94ccfba226d1",
@@ -699,6 +699,10 @@
     "rev:onlyoffice:method[9][0]": {
       "h": "910ce01d0df0",
       "t": "저희는 2026년 12월 23일 Word 16.118을 직접 테스트해 인용, AI 글쓰기 패널, 텍스트 열, 찾기 및 바꾸기를 확인했습니다. 12월 24일에는 인쇄하지 않고 Word, ONLYOFFICE 10.0.0, GenOffice Docs 0.15.259의 인쇄 창에서 페이지 선택 옵션을 찾았습니다. Chrome에서 WordCraft는 2페이지와 3페이지를 PDF로 인쇄했습니다. 서명된 Agent-Native 빌드는 WordCraft의 PDF를 Preview에서 열었지만, 거기서 선택한 페이지를 인쇄하는 것은 확인하지 않았습니다. Desktop Word는 Microsoft의 Linux 버전이 없으므로 Runs on Linux는 Word에 대해 0으로 셉니다. 그리고 Features 등급 문자는 바뀌지 않습니다."
+    },
+    "rev:onlyoffice:story:long-documents.clip.alt": {
+      "h": "c7d53ca47fa8",
+      "t": "ONLYOFFICE에서 사이드바의 제목을 클릭하면 조수 보고서의 목차에서 문서 끝 부분에 있는 차트로 이동합니다."
     }
   }
 }

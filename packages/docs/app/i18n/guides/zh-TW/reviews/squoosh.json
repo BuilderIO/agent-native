@@ -157,20 +157,20 @@
       "t": "**JPEG 無法保留透明背景。**開啟 Reduce palette 會減少顏色，並可能讓柔和邊緣出現色帶。"
     },
     "rev:squoosh:story:quality.heading": {
-      "h": "1e5ec8d296b9",
-      "t": "可以保留多少細節？"
+      "h": "ab6784cb875c",
+      "t": "JPEG 最小可以壓到什麼程度，還不會看起來塊狀感很重？"
     },
     "rev:squoosh:story:quality.b[0].t[0]": {
-      "h": "e7f9ae2a0302",
-      "t": "**細緻邊緣開始變模糊時就該停下來。**在燈塔照片中，將 JPEG 畫質從 75 降到 11，檔案從 374 kB 縮小到 48.8 kB，但圖片變得模糊粗糙。"
+      "h": "78e74bcb1411",
+      "t": "**在畫質 11 的情況下，燈塔照片小於 50 kB，邊緣也開始碎裂。**把 JPEG 滑桿從 75 拉到 11，檔案就從 374 kB 降到 48.8 kB。"
     },
     "rev:squoosh:story:quality.b[1].t[0]": {
       "h": "14d5e56ef0d3",
       "t": "TinyPNG 會自動選擇設定。Squoosh 會隨著您移動滑桿更新分割預覽，讓您判斷縮小檔案是否值得犧牲細節。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "在 Squoosh 中開啟 Heceta Head Lighthouse。將 MozJPEG Quality 滑桿從 75 拖到 11，右側就會變得模糊粗糙，檔案也會從 374 kB 縮小到 48.8 kB。再將滑桿拖回 75，就會還原圖片。"
+      "h": "def07be9c3bf",
+      "t": "本機 loopback 中的 Squoosh 裡有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑桿從 75 一步步降到 11 會把檔案從 374 kB 砍到 48.8 kB，天空變塊狀、邊緣破碎，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
@@ -193,8 +193,8 @@
       "t": "Agent-Native 的選用 Compress multiple images 模組可將多張 JPEG 一起存成 ZIP，或分別儲存，且不會動到原始檔。透明標誌請逐張匯出；若要在本機免費批次處理 WebP 和 PNG，也可以試試 MAZANOKE。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "5fc056b23685",
-      "t": "Squoosh 中的兩張山景照片搭配 Compress multiple images 模組，各自顯示新的檔案大小，並有一個可儲存所有 JPEG 的按鈕"
+      "h": "784f2a2678d5",
+      "t": "Squoosh 首頁，放進三張照片，批次處理表將它們從 2.06 MB 壓縮到 558 kB，並停留在結果畫面，然後返回首頁。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -213,32 +213,24 @@
       "t": " 模組展示。"
     },
     "rev:squoosh:story:many-images.credit[3]": {
-      "h": "1d1fae1f5af4",
-      "t": "James Wheeler"
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith 檔案館，美國國會圖書館"
     },
     "rev:squoosh:story:many-images.credit[4]": {
-      "h": "d03502c43d74",
-      "t": "、"
+      "h": "a137f17a19a0",
+      "t": " · "
     },
     "rev:squoosh:story:many-images.credit[5]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
     },
     "rev:squoosh:story:many-images.credit[6]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
     "rev:squoosh:story:many-images.credit[7]": {
-      "h": "1876294a05c0",
-      "t": "Eberhard Grossgasteiger"
-    },
-    "rev:squoosh:story:many-images.credit[8]": {
-      "h": "d03502c43d74",
-      "t": "、"
-    },
-    "rev:squoosh:story:many-images.credit[9]": {
-      "h": "ba220722b5d6",
-      "t": "Pexels"
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
     },
     "rev:squoosh:qa[0][0]": {
       "h": "2d2ffcbad42e",
@@ -429,20 +421,16 @@
       "t": "處理非常大的照片時，OxiPNG 可能會停住。在我們的測試中，改用 Browser PNG 約兩秒就完成，不過它會保留所有色彩，並產生大得多的檔案。"
     },
     "rev:squoosh:story:formats-and-limits.heading": {
-      "h": "240d49d460e9",
-      "t": "可以比較格式或指定精確的檔案大小嗎？"
+      "h": "49939036c9bf",
+      "t": "我能把照片控制在上傳上限內嗎？"
     },
     "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
-      "h": "80c99ff16459",
-      "t": "**在兩邊載入同一張照片，比較 MozJPEG、WebP、AVIF 或測試版 JPEG XL。**下載前，您可以並排查看節省的位元組和細節。"
-    },
-    "rev:squoosh:story:formats-and-limits.b[1].t[0]": {
-      "h": "b6855ce409e4",
-      "t": "處理非常大的照片時，請等 Squoosh 載入完成再切換到 WebP，否則可能不會產生檔案，也不會顯示警告。使用 JPEG XL 時請保留一份 JPEG；如果手機使用 AVIF 時出現記憶體錯誤，也請保留原始檔。"
+      "h": "c0ce31c5c16d",
+      "t": "**選用的 Limit size mod 會調整品質，讓檔案符合您設定的上限。**上限設為 200 KB 時，沙漠照片輸出的大小是 193 KB。這個 mod 可搭配 MozJPEG、有損 WebP 和 AVIF 使用。"
     },
     "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
-      "h": "d930f7b0cff5",
-      "t": "由於 Squoosh 每開啟一個檔案都會重設設定，Agent-Native 提供可選用的模組，方便重複匯出：Limit size 可將 MozJPEG、有損 WebP 或 AVIF 控制在指定 KB 上限內；Compression recipes 可從 Web hero 或 Social JPG 等預設開始；Crop freely 則可在比較編碼器前先裁切圖片。"
+      "h": "b5bf8a40700d",
+      "t": "如果不用這個 mod，請把同一張照片放在兩邊，手動調整品質。比較檔案大小，再放大檢查哪種格式保留較多細節。Squoosh 也有測試版的 JPEG XL。"
     },
     "rev:squoosh:qa[5][0]": {
       "h": "ca3a925689fc",
@@ -579,6 +567,42 @@
     "rev:squoosh:story:transparent.b[1].img[1].detail": {
       "h": "f6c024d29c48",
       "t": "無損 WebP，原生尺寸"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "在 Squoosh 中，沙漠裡一輛舊巴士的照片在 200 KB 上限下，品質降到 10，大小變成 193 kB，之後又恢復成先前的設定。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "搭配 Limit size mod"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "在大型照片上，如果它還沒載入完成就切換成 WebP，可能會什麼檔案都沒留下，也不會有任何警告。有些手機在編碼 AVIF 時會記憶體不足。"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "10e8e149bb84",
+      "t": "Squoosh 裡有一個透明六角形標誌，左邊是原圖，右邊 MozJPEG 把透明背景壓成黑色，然後切換到無損 WebP 恢復透明背景並減小檔案大小，再切回 MozJPEG 即回到起點"
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "11aa1d6f8a9a",
+      "t": "本機 loopback 中的 Squoosh 裡有一張 Matterhorn 照片，Quality 75、100 kB，設定 Limit size 200 kB 並點 Fit 會把 Quality 提升到 86、191 kB，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "本機 loopback 中的 Squoosh Batch 工作區裡有其內建的兩張示範 JPEG panda-photo.jpg 和 artwork-scan.jpg，批次清單從 5.71 MB 變為 1.25 MB，開啟 Compare 再返回會保留結果，然後單擊 Save all JPEGs 會下載它們，之後工作區即恢復"
     }
   }
 }

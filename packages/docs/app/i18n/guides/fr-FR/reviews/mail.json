@@ -45,8 +45,8 @@
       "t": "**Essayez Agent-Native Mail si vous jonglez avec plusieurs comptes Gmail sur un ordinateur** et que vous voulez une seule recherche sur tous, un tri au clavier et des divisions personnalisées de la boîte de réception sans quitter votre adresse Gmail.\n\n**Restez avec Gmail si vous dépendez de l'accès hors ligne dans Chrome ou d'une seule application sur téléphone et ordinateur.** Si vous voulez seulement moins d'encombrement dans une seule boîte de réception, désactivez d'abord les onglets Promotions et Social de Gmail."
     },
     "rev:mail:feedback": {
-      "h": "e9e467846fc2",
-      "t": "Builder.io crée Agent-Native Mail et exploite ce site. Nous notons nos propres applications selon les mêmes règles que les autres.\n\nLes descriptions d'Agent-Native Mail proviennent de sa fiche Apps & Mods, du code de son modèle open source et de nos captures publiées, toutes avec des e-mails synthétiques. Nous avons testé un seul compte Gmail. Nous n'avons pas essayé la recherche multi-comptes ni les mods illustrés (Priority Inbox, Docked Compose, Unanswered questions et Split Reading Pane). Les descriptions des fonctions de Gmail proviennent des pages d'aide de Google."
+      "h": "5b2d423181da",
+      "t": "Builder.io crée Agent-Native Mail et exploite ce site. Nous notons nos propres applications selon les mêmes règles que les autres.\n\nLes descriptions d'Agent-Native Mail viennent de sa fiche Apps & Mods, du code de son modèle open-source et de nos captures d'écran publiées, toutes avec du courrier synthétique. Nos résultats de recherche couvrent un seul compte Gmail. La recherche multi-comptes reste non vérifiée, tout comme les mods illustrés (Priority Inbox, Docked Compose, Unanswered questions et Split Reading Pane). Les descriptions des fonctionnalités de Gmail viennent des pages d'aide de Google."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,8 +89,8 @@
       "t": "Nous avons confirmé des mises à jour de Gmail sur le web dans cinq mois. Les annonces de Google ne nous disent pas quand chaque déploiement s'est terminé."
     },
     "rev:mail:method[1][0]": {
-      "h": "907d602441c3",
-      "t": "Nous avons utilisé sa fiche dans Apps & Mods, le code du modèle open source et nos captures publiées d'e-mails synthétiques. Nous avons testé un seul compte Gmail. Nous n'avons pas essayé la recherche multi-comptes ni les mods illustrés."
+      "h": "c113f2fcc80a",
+      "t": "Nous avons utilisé sa fiche dans Apps & Mods, le code du modèle open-source et nos captures d'écran publiées de courrier synthétique. Nos résultats de recherche couvrent un seul compte Gmail. La recherche multi-comptes reste non vérifiée, tout comme les mods illustrés."
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",
@@ -133,8 +133,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:mail:compat.table.row[0].c[0]": {
-      "h": "4e6c104d9eb4",
-      "t": "Indiqué, pas testé"
+      "h": "0f283902011f",
+      "t": "Connexion avec Google"
     },
     "rev:mail:compat.table.row[0].c[1]": {
       "h": "b48e6cc7cf40",
@@ -381,36 +381,36 @@
       "t": "Puis-je rechercher dans plusieurs comptes Gmail à la fois ?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Oui. La recherche multi-comptes est le principal flux de travail que l'application web de Gmail ne vous offre pas.** Connectez plus d'un compte Gmail et une seule boîte de réception affichera leurs conversations ensemble, au lieu de vous obliger à changer d'onglet.\n\nUne seule recherche couvre tous les comptes connectés avec les termes que vous connaissez de Gmail, tels que from: et is:unread. Le projet Mail le documente, et nous avons testé la recherche avec un seul compte."
+      "h": "a7b729e791a7",
+      "t": "**La documentation de Mail indique qu’une seule recherche couvre tous les comptes Gmail connectés.** Vous pouvez restreindre les résultats avec les filtres Gmail comme from: et is:unread.\n\nUne recherche par objet a trouvé la bonne conversation dans la seule boîte aux lettres que nous avons connectée. Nous n’avons pas encore testé une recherche sur deux comptes."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "Comment fonctionne la lecture, la réponse et le classement des fils ?"
+      "h": "fc40a42d19cd",
+      "t": "Puis-je vider ma boîte de réception sans utiliser la souris ?"
     },
     "rev:mail:story:keyboard-triage.body": {
-      "h": "579fd02ee538",
-      "t": "**Vous pouvez lire, répondre, reporter et archiver sans toucher la souris.** Votre réponse se trouve juste sous l'historique du message, E marque un fil comme terminé et H définit un rappel.\n\nLa liste de contrôle qui signale une question manquée dans ce fil inventé provient du mod optionnel Unanswered questions. Nous ne l'avons pas testé sur du courrier réel."
+      "h": "61d177212764",
+      "t": "**Appuyez sur E pour marquer un fil comme terminé ou sur H pour définir un rappel.** Vous pouvez lire, répondre, remettre à plus tard et archiver depuis le clavier, avec votre brouillon juste sous la conversation.\n\nLa liste de contrôle à côté du brouillon vient du mod facultatif Unanswered questions. Il signale une question restée sans réponse dans ce fil d’exemple."
     },
     "rev:mail:story:keyboard-triage.img[0].alt": {
       "h": "53c5a711be7d",
       "t": "Un fil synthétique ouvert dans Agent-Native Mail avec un brouillon de réponse, les commandes Send later et Remind me, des indications au clavier en bas, et le mod optionnel Unanswered questions qui signale une question manquée"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "Puis-je diviser ma boîte de réception, automatiser le classement ou lire à côté de la liste ?"
+      "h": "3a2a46e82433",
+      "t": "Comment trier les courriers entrants dans des onglets ?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "23a4fb4471a5",
-      "t": "**Vous pouvez créer vos propres onglets de boîte de réception et décrire des règles de classement en mots simples.** Add Split crée un onglet pour un sujet ou une personne, et les règles peuvent étiqueter, archiver, marquer d'une étoile ou supprimer les courriers entrants.\n\nGmail dispose déjà d'un volet de lecture dans ses réglages de boîte de réception. Agent-Native Mail en ajoute un via le mod optionnel Split Reading Pane illustré ici, que nous n'avons pas essayé."
+      "h": "ff8b08c7f5bf",
+      "t": "**Choisissez Ajouter un split pour donner à une personne ou à un sujet son propre onglet de boîte de réception.** Vous pouvez aussi décrire une règle en mots simples pour étiqueter, archiver, marquer d'une étoile ou mettre à la corbeille les messages entrants.\n\nLire un message à côté de votre boîte de réception est une fonctionnalité distincte. Le mod facultatif Split Reading Pane l'ajoute à Mail. Gmail inclut un volet de lecture dans ses paramètres de boîte de réception."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "Agent-Native Mail avec une liste de conversations synthétiques et un bouton Add Split à gauche et un fil ouvert à droite, avec le mod optionnel Split Reading Pane"
+      "h": "c5ab48c4299e",
+      "t": "Le formulaire New Split Inbox dans Agent-Native Mail, avec Studio reviews comme nom d'onglet et « Studio review » comme filtre d'objet"
     },
     "rev:mail:perf": {
-      "h": "bbb771f17ecd",
-      "t": "Après que nous avons corrigé Agent-Native Mail et que nous l'avons retesté le 27 décembre, les dix premières lignes de la boîte de réception sont apparues en 1,52 seconde, contre 17,92 secondes auparavant. Gmail a pris 1,04 seconde. Mail a ouvert la conversation de 44 messages en 2,00 secondes et Gmail en 2,15."
+      "h": "5de15cc49eb1",
+      "t": "Gmail a encore affiché la boîte de réception en premier, d'environ une demi-seconde. L'écart était autrefois beaucoup plus large. Notre correctif du 27 décembre a réduit l'attente des dix premières lignes dans Agent-Native Mail de près de 18 secondes à environ une seconde et demie. Les deux applications ont ouvert une conversation de 44 messages en environ deux secondes."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
@@ -419,6 +419,10 @@
     "rev:mail:slides[1].caption": {
       "h": "342da78b4b1e",
       "t": "Affiché avec notre mod Docked Compose."
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "Boîte de réception d’Agent-Native Mail sur un compte fictif où appuyer sur j descend dans la boîte au clavier, appuyer sur h ouvre le menu Remind me avec la semaine prochaine en surbrillance, puis appuyer sur Escape ferme le menu et revient à la boîte de réception"
     }
   }
 }

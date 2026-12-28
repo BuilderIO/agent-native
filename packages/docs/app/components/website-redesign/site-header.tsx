@@ -19,7 +19,7 @@ import {
 } from "../apps-domain-cutover";
 import { isDocsPath, sitePathForLocale } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
-import { benchmarkIndex } from "../store-site/benchmark-pages";
+import { benchmarkIndex } from "../store-site/benchmark-index";
 import {
   useStorePath,
   useDesktopDownloadPath,
@@ -184,11 +184,6 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
             href: storePath("/apps/mods"),
             analyticsEvent: "nav_mods_click",
           },
-          {
-            label: t("store.reviews"),
-            href: storePath("/apps/reviews/"),
-            analyticsEvent: "nav_reviews_click",
-          },
           ...(locale === "en-US"
             ? [
                 {
@@ -216,7 +211,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           <div className="flex items-center gap-[var(--spacing-8)]">
             <LogoContextMenu brandHref={localizedPath("/brand")}>
               <Link
-                data-an-prefetch="render"
+                data-an-prefetch="intent"
                 to={storePath("/")}
                 aria-label="Agent-Native"
                 className="flex text-[var(--b-text-primary)]"

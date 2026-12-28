@@ -177,8 +177,8 @@
       "t": "使用预期"
     },
     "rev:soundcraft:compat.table.row[0].c[0]": {
-      "h": "a1f51aa1164c",
-      "t": "迁移尚未测试"
+      "h": "1229dbd0e5c8",
+      "t": "未列出会话导入"
     },
     "rev:soundcraft:compat.table.row[0].c[1]": {
       "h": "fe26fdbd9ac5",
@@ -213,8 +213,8 @@
       "t": "SoundCraft 可以让音乐在人声下方渐弱吗？"
     },
     "rev:soundcraft:story:music-under-voice.body": {
-      "h": "e6e74ffbe69e",
-      "t": "**可以，而且您能同时看到整段节目中的所有淡入淡出。** 音乐音量会显示为一条线，拖动线上的点就能调整淡入淡出。\n\n**导出整段节目之前，请取消选中内容。** 如果仍选中某个片段，SoundCraft 只会导出该片段。"
+      "h": "d5a7e987e56e",
+      "t": "**在音乐音轨上画出淡化。**在人声进入处把音量线降下来，在最后一个词之后再升回去。移动圆点即可调整淡化。\n\n**导出整期节目之前，请先清除选中内容。**如果还有一个片段处于选中状态，SoundCraft 只会导出那一个片段。"
     },
     "rev:soundcraft:story:music-under-voice.img[0].alt": {
       "h": "2cbea8efae76",
@@ -237,8 +237,8 @@
       "t": "SoundCraft 能把播客调整到合适的响度吗？"
     },
     "rev:soundcraft:story:podcast-loudness.body": {
-      "h": "b199902997de",
-      "t": "**可以，不过响度只能在导出后才能看到。** 把 maximizer 放在主轨道上，降低它的阈值来提高电平。\n\n由于混音时没有实时的响度读数，要达到目标需要先导出一次，再视情况调整。"
+      "h": "e38ea0d8a544",
+      "t": "**我们把播客混音从 −21.5 调高到了 −16 LUFS。**降低主音轨上 maximizer 的阈值可以提升电平。\n\nSoundCraft 只在导出后显示响度读数，因此每次调整都需要再导出一次才能检查。"
     },
     "rev:soundcraft:story:podcast-loudness.img[0].alt": {
       "h": "1c60271b5cac",
@@ -257,12 +257,12 @@
       "t": "CC BY 4.0"
     },
     "rev:soundcraft:story:long-recording.heading": {
-      "h": "a137e2eae82f",
-      "t": "SoundCraft 能处理长录音吗？"
+      "h": "4223a29c5efe",
+      "t": "长录音的结尾为什么消失了？"
     },
     "rev:soundcraft:story:long-recording.body": {
-      "h": "3b50e85c973b",
-      "t": "**可以，但前提是会话采样率与录音匹配。** 采样率不匹配时，结尾可能无声无息消失：我们近 2 小时的录音在下面 48 kHz 会话里丢了最后 22 分钟。\n\n导入前把会话设为录音的 44.1 kHz，完整录音就能导入进来。"
+      "h": "7600af8c2346",
+      "t": "**采样率不匹配让我们丢了最后 22 分钟。**我们把一段近两小时、44.1 kHz 的录音导入 48 kHz 的会话时，SoundCraft 没有给出任何警告。\n\n在导入前把会话设为录音的 44.1 kHz 速率，就能把完整录音导入进来。"
     },
     "rev:soundcraft:story:long-recording.img[0].alt": {
       "h": "2a0093680422",

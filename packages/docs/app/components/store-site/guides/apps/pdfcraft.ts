@@ -1,10 +1,14 @@
 import { acrobatPerformance } from "../acrobat-performance";
 import {
+  acrobatOrganize,
   clipSlide,
+  pdfcraftEditText,
   pdfcraftOcr,
   pdfcraftPageJump,
   pdfcraftRotate,
+  pdfcraftRedaction,
   pdfcraftRedact,
+  pdfcraftForms,
 } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -137,7 +141,7 @@ export const pdfcraft: AppGuide = {
       "We tried PdfCraft 0.23.2 for Mac and Acrobat Pro 26.003.22210 for Mac. We used PdfCraft’s command-line tool on a Mac for text edits, forms, signatures, comments and reading scans, as separate checks that are not part of the file count. We tested redaction in both Mac apps and with PdfCraft’s command-line tool. Other features come from the makers’ documentation. Problems on PdfCraft’s public issue list don’t affect a grade.",
     ],
     [
-      "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. 16 files had clear results. An earlier A came off because it was for PdfCraft’s command-line tool, and we now test the web edition. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Adobe created PDF, so we count Acrobat’s Compatibility as 100. We didn’t test compatibility separately.",
+      "For compatibility we rotated the first page and deleted the second in PdfCraft’s web edition. All 23 kept both edits. In 10 the pages looked right, six failed, and for seven our AI readers couldn’t tell whether the pages matched. Those seven don’t count as passed. 16 files had clear results. An earlier A came off because it was for PdfCraft’s command-line tool, and we now test the web edition. We compared 91 of the 886 pages against the originals. PdfCraft showed a white line up to two pixels wide at the edge of some pages, and Acrobat didn’t. We had decided before counting that this line alone doesn’t fail a page. No file passed because of that, but three ended as “couldn’t tell” instead of failing. We chose the first, third, middle and last page of each document, and three pages of the shortest one. AI readers compared the originals in PdfCraft and Acrobat, and the originals with the changed copies. Adobe created PDF, so Acrobat’s Compatibility says Native. Overall leaves it out.",
     ],
     [
       "For the scan check, PdfCraft’s command-line tool on a Mac read ten English pages converted to pictures. We counted matching words regardless of order. We didn’t test handwriting or a scanner.",
@@ -155,8 +159,12 @@ export const pdfcraft: AppGuide = {
     {
       kind: "images",
       id: "pages",
-      heading: "Can PdfCraft combine, split and rearrange pages?",
+      heading: "Can I put pages from several PDFs in the order I want?",
       body: "**The thumbnail view makes it easy to spot a page that’s out of order.** Rotating and deleting pages kept both changes in all 23 files we tested, though some pages looked different.\n\nCombining files gives each its own bookmark, with its original bookmarks underneath. **Splitting can quietly change the text underneath:** the pages look the same, but in our split book a title disappeared from searchable text and a hyphen changed.",
+      clip: {
+        ...acrobatOrganize,
+        alt: "In PdfCraft’s web edition, dragging the green page from page two to page four moves the yellow and purple pages up.",
+      },
       images: [
         {
           label: "PdfCraft",
@@ -201,12 +209,13 @@ export const pdfcraft: AppGuide = {
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/docs/gaps.md",
         },
       ],
+      clip: pdfcraftForms,
     },
     {
       kind: "images",
       id: "edit-text",
-      heading: "Can PdfCraft edit the text in a PDF?",
-      body: "**If you have the original document, edit it there and make a fresh PDF.** A small text edit can disturb the page around it: replacing one word shifted bullets and indents on a page, even though the font stayed the same.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
+      heading: "Can I fix a typo without disturbing the layout?",
+      body: "**Replacing one word shifted the bullets and indents on our page**, even though the font stayed the same. If you have the original document, edit it there and make a fresh PDF.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
       images: [
         {
           label: "PdfCraft",
@@ -232,6 +241,7 @@ export const pdfcraft: AppGuide = {
         " · ",
         ...creditParts([works.earthAtNight]),
       ],
+      clip: pdfcraftEditText,
     },
     {
       kind: "images",
@@ -258,6 +268,7 @@ export const pdfcraft: AppGuide = {
         " · ",
         ...creditParts([works.earthAtNight]),
       ],
+      clip: pdfcraftRedaction,
     },
   ],
   studies: {},

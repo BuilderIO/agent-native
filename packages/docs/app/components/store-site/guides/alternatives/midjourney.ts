@@ -9,7 +9,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
     works.icebear,
     { text: "Midjourney pictures: made with an older version." },
     {
-      text: "ComfyUI pictures: a real photo resized and a saved picture reopened, no AI model used.",
+      text: "ComfyUI pictures: a real photo resized and a saved picture reopened with no AI model, plus a desert bus repainted locally with SD 1.5 inpainting.",
     },
   ],
   lead: "How do you **keep a series of illustrations looking consistent** if you leave Midjourney and generate the pictures on your own computer?",
@@ -298,7 +298,7 @@ export const midjourneyAlternatives: AlternativesGuide = {
           },
           {
             q: "Can ComfyUI make videos?",
-            a: "**Yes, though video models need heavy time and memory.** One user nearly ran out of memory animating a photo, and another spent over an hour making nine seconds of video on a MacBook Pro.",
+            a: "**Yes, but a short clip can take a lot of time and memory.** One MacBook Pro user spent over an hour making nine seconds of video. Another user nearly ran out of memory animating a photo.",
             sources: [
               [
                 "Making a clip from a photo",

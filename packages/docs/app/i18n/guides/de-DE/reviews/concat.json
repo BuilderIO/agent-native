@@ -61,8 +61,8 @@
       "t": "**Sie können Ihre Untertitel mitnehmen.** Korrigieren Sie Fehler in der Untertitelliste neben dem Video und exportieren Sie den korrigierten Text samt Zeitangaben als SRT-Datei, die Sie auch außerhalb von Concat verwenden können."
     },
     "rev:concat:v.good[1]": {
-      "h": "048476014545",
-      "t": "**Sie können ein Video fertigstellen, ohne zu bezahlen.** Sie brauchen kein Konto, und unser Standard-Export hatte kein Wasserzeichen (4K haben wir nicht geprüft), während einige Untertitel-Optionen von CapCut beim Export eine Pro-Aufforderung auslösen können."
+      "h": "0a9ce631161e",
+      "t": "**Du kannst ein Video fertigstellen, ohne zu zahlen.** Du brauchst kein Konto. Unser Standardexport und ein sechs Sekunden langer 4K-Clip kamen beide ohne sichtbares Wasserzeichen heraus. Einige Optionen für Untertitel in CapCut können beim Export eine Pro-Abfrage auslösen."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -77,8 +77,8 @@
       "t": "**Automatische Untertitel verstehen Wörter falsch.** Selbst mit einer klaren Computerstimme hat Concat zwei Wörter falsch verstanden („university“ statt „universe“ und „weights“ statt „waits“)."
     },
     "rev:concat:v.bad[2]": {
-      "h": "01821626291c",
-      "t": "**Es gibt keine fertigen Vorlagen und keine aktuelle iPhone-App.** Die Vorlagengalerie von Concat startet leer (du kannst deine eigenen Projekte als Vorlagen speichern, wobei wir das Wiederverwenden nicht getestet haben), und seine Handy-Versionen decken nur Android ab."
+      "h": "e08728fc2f47",
+      "t": "**Es gibt keine fertigen Vorlagen und keine aktuelle iPhone-App.** Du erstellst deine eigenen Vorlagen aus bestehenden Projekten. Auf Smartphones ist Concat nur für Android verfügbar."
     },
     "rev:concat:win.alt": {
       "h": "29ac68a539f3",
@@ -181,8 +181,8 @@
       "t": "Die Untertitel wurden separat bereitgestellt. Diese Übertragung sagt daher nichts über einen Untertitel-Export aus Concat aus. Bearbeitbare Projekte wurden in keine Richtung übertragen."
     },
     "rev:concat:method[12][0]": {
-      "h": "c4b20b740247",
-      "t": "Die Mac-App zeigte „No templates yet“ an und bot an, ein Projekt als Vorlage zu speichern. Wir haben die Standardeinstellungen für den Export verwendet und Anfang, Mitte und Ende auf ein Wasserzeichen geprüft."
+      "h": "75cc688f0f02",
+      "t": "Wir haben Anfang, Mitte und Ende des Standard-Exports auf dem Mac auf ein Wasserzeichen geprüft.\n\nIn Concat 0.2.14 beta auf einem Mac haben wir für zwei Prüfungen die Skripting-Schnittstelle der App verwendet. Nachdem wir das Originalprojekt verschoben hatten, haben wir einen Vorlagenplatz mit einem anderen Clip gefüllt. Die Änderungen am neuen Projekt blieben nach einem Neustart erhalten und ließen Vorlage und Original unberührt. Wir haben die Vorlage nicht zwischen Computern geteilt.\n\nDer 4K-Export war ein sechs Sekunden langer, stiller H.264-Clip ohne Titel oder Effekte. Alle 150 Frames wurden mit 3840 × 2160 decodiert. Wir haben Anfang, Mitte und Ende auf ein Wasserzeichen geprüft."
     },
     "rev:concat:method[13][0]": {
       "h": "8afd789c49ef",
@@ -293,8 +293,8 @@
       "t": "Wie viel Arbeit ist es, automatische Untertitel zu korrigieren?"
     },
     "rev:concat:story:correct-captions.body": {
-      "h": "2f7d61dc17ad",
-      "t": "**Nicht viel, wenn Concat dasselbe Wort überall falsch versteht.** Mit Replace all korrigieren Sie alle Vorkommen auf einmal.\n\nSie können die Untertitel auch vergrößern oder einen dunklen Streifen dahinterlegen. Gestalten Sie sie im Text-Bedienfeld. Ein neuer Stil im Bedienfeld zur Untertitelgenerierung ändert bereits vorhandene Untertitel nicht."
+      "h": "9dd2d9158167",
+      "t": "**Replace all korrigiert einen wiederholten Fehler in einem Durchgang.** Wenn Concat einen Namen im ganzen Video falsch schreibt, musst du ihn nur einmal korrigieren.\n\nDu kannst sie auch größer machen oder einen dunklen Streifen dahinter legen. Formatiere sie im Text-Panel, denn ein neuer Stil im Panel zur Untertitel-Erstellung ändert keine Untertitel, die du bereits hast."
     },
     "rev:concat:story:correct-captions.img[0].alt": {
       "h": "25ab5a0ec1f0",
@@ -313,8 +313,8 @@
       "t": "Was passiert mit Ihrem Schnitt, wenn Sie die Geschwindigkeit eines Clips ändern?"
     },
     "rev:concat:story:speed-curves.body": {
-      "h": "85805b9b6d5c",
-      "t": "**Untertitel können mit Geschwindigkeitsänderungen Schritt halten, obwohl wir das Timing nicht nach Gehör geprüft haben.** Das Ändern der Geschwindigkeit eines Voiceovers verschob seine Untertitel zusammen mit dem Audio in unserer Bearbeitung.\n\n**Erwarten Sie, Lücken selbst zu schließen.** Das Verkürzen eines Clips kann eine leere Lücke vor dem nächsten hinterlassen, sodass Sie ihn möglicherweise an seine Stelle ziehen müssen."
+      "h": "ba1d90d53939",
+      "t": "Als wir die Geschwindigkeit eines Voiceovers änderten, bewegten sich seine Untertitel mit dem Audio auf der Zeitleiste. Wir haben das Timing nach Gehör nicht geprüft.\n\n**Einen Clip zu beschleunigen kann eine Lücke vor dem nächsten hinterlassen.** Du musst den nächsten Clip vielleicht wieder an seinen Platz ziehen."
     },
     "rev:concat:story:speed-curves.img[0].alt": {
       "h": "e1fb65883fb8",
@@ -457,8 +457,8 @@
       "t": "Bei den automatischen Untertiteln von Concat mussten wir zwei Wörter einer synthetischen Stimme korrigieren. CapCut weist darauf hin, dass einige Untertiteloptionen Pro erfordern. Wir haben die automatischen Untertitel von CapCut mit dem kostenlosen Tarif nicht überprüft."
     },
     "rev:concat:note:templates": {
-      "h": "625bc0997088",
-      "t": "CapCut bietet auf Smartphones die vollständige Galerie und auf dem Desktop offizielle Vorlagen. Die Galerie von Concat ist anfangs leer. Sie können ein Projekt als Vorlage speichern, aber wir haben nicht getestet, ob sich diese wiederverwenden lässt."
+      "h": "5f0847f9187b",
+      "t": "CapCut liefert fertige Designs. In Concat kannst du dein eigenes Intro speichern und mit neuem Filmmaterial wiederverwenden. Wähle den Ersatz-Clip, wenn du das Projekt erstellst. Titel und Überblendung blieben bearbeitbar, und der feste Clip kam mit, selbst nachdem wir das Originalprojekt verschoben hatten."
     },
     "rev:concat:note:ramps": {
       "h": "760ba8c557cf",
@@ -497,8 +497,8 @@
       "t": "CapCut gibt es für iPhone und Android. Concat hat eine Android-Version, aber die Entwicklung der iPhone-Versionen wurde eingestellt."
     },
     "rev:concat:note:watermark": {
-      "h": "6945f63675cd",
-      "t": "CapCut sagt, ein kostenloser 4K-Webexport kann ein Wasserzeichen tragen. Unser Standard-Export von Concat hatte kein Wasserzeichen, obwohl wir 4K nicht geprüft haben."
+      "h": "a6aba39f6250",
+      "t": "CapCut sagt, ein kostenloser 4K-Web-Export kann ein Wasserzeichen tragen. Weder der Standard-Export von Concat noch ein sechs Sekunden langer 4K-Clip zeigte ein Wasserzeichen an Anfang, Mitte oder Ende."
     },
     "rev:concat:note:exchange": {
       "h": "29df4b4af11e",
@@ -587,6 +587,18 @@
     "gr:reviews/concat:Concat:Performance.st": {
       "h": "f83d298e6751",
       "t": "Nicht bewertet"
+    },
+    "rev:concat:story:join-clips.heading": {
+      "h": "c0b0d1957311",
+      "t": "Kannst du mehrere Clips auf der Timeline aneinanderreihen und in der Vorschau ansehen?"
+    },
+    "rev:concat:story:join-clips.b[0].t[0]": {
+      "h": "d0090a0c5733",
+      "t": "**Ja. Das Ziehen von Clips auf Spur V1 rastet sie in Reihenfolge aneinander ein.** Das Scrubben des Playheads über die Sequenz zeigt jeden Shot sofort in der Vorschau, und das Auswählen von Clips auf der Spur erlaubt es, sie zu löschen, wenn du von vorn beginnen willst."
+    },
+    "rev:concat:story:join-clips.clip.alt": {
+      "h": "5a33da67cb8e",
+      "t": "Desktop-Editor Concat 0.2.15 mit einem synthetischen Trail-Cut-Projekt, bei dem das Ziehen von drei Farbclips auf die Zeitleiste sie direkt aneinanderfügt, das Ziehen des Abspielkopfs in den dritten Clip dessen volle Vorschau zeigt und das Löschen der Clips die Zeitleiste wieder leert"
     }
   }
 }

@@ -1,10 +1,11 @@
-import { manusTrial } from "../manus-performance";
+import { hermesTrial, manusTrial } from "../manus-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 export const manus: GuideData = {
   slug: "manus",
   trial: manusTrial,
+  additionalTrials: [hermesTrial],
   grid: {
     apps: ["Manus", "OpenClaw", "Hermes Agent"],
     rows: [

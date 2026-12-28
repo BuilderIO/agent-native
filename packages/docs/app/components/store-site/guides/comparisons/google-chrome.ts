@@ -1,4 +1,8 @@
-import { browserTrial, firefoxLinuxTrial } from "../browser-performance";
+import {
+  browserTrial,
+  firefoxMacTrial,
+  firefoxLinuxTrial,
+} from "../browser-performance";
 import type { GuideData } from "./types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -8,7 +12,7 @@ export const googleChrome: GuideData = {
     { label: "Brave's feature list", href: "https://brave.com/features/" },
   ],
   trial: browserTrial,
-  additionalTrials: [firefoxLinuxTrial],
+  additionalTrials: [firefoxMacTrial, firefoxLinuxTrial],
   gridIntro:
     "Brave covers most of what Chrome does and adds the blocking Chrome leaves out. **What it can’t copy is the Google Account.**\n\nZen is a different kind of browser: strong on organizing tabs, but with no phone app. Firefox brings Mozilla’s add-ons and sync, with a different interface.",
   grid: {
@@ -113,9 +117,10 @@ export const googleChrome: GuideData = {
       },
       {
         id: "netflix-and-other-protected-video",
-        name: "Netflix and other protected video",
+        name: "Protected video (DRM test)",
         values: ["verified", "verified", "verified", "verified"],
-        note: "Google says Chrome supports Widevine, the component Netflix uses for protected video. Brave says it asks before installing Widevine. Zen says 1.28b plays protected video. Google lists Firefox Browser as supporting Widevine. We haven’t tested playback in any of them.",
+        note: "A protected test video played in Chrome, Brave 1.101.68 and Zen 1.28b on a Mac. Brave needed Widevine turned on first. We didn’t try Netflix. Google lists Firefox Browser as supporting Widevine; we didn’t play a video in it.",
+        tested: [0, 1, 2],
         sources: [
           "https://developers.google.com/widevine/drm/overview",
           "https://brave.com/blog/native-arm64-windows-support/",
@@ -284,7 +289,7 @@ export const googleChrome: GuideData = {
   questions: [
     [
       "Can I bring everything with me?",
-      "Brave’s makers say it imports bookmarks from Chrome. Zen’s release notes say it imports Chrome bookmarks and history.\n\nIf you choose Zen, look for a Firefox version of each extension before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you.\n\nYou can also save the passwords in your Google Account to a file. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Anyone who opens that file can read it, so delete it once you’re done.\n\nYour phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave’s makers say it syncs with phones. Zen has no phone app, but its makers say it syncs through a free Mozilla account, which Firefox on your phone can use too.",
+      "Brave’s makers say it imports bookmarks from Chrome. Zen brought our test bookmarks, history and saved password across.\n\nIf you choose Zen, look for a Firefox version of each extension before you decide. **Start with your password manager and any work sign-in tool**, since those are the ones that can stop you.\n\nYou can also save the passwords in your Google Account to a file. In Chrome, open Google Password Manager, then Settings, and choose Download file beside Export Passwords. Anyone who opens that file can read it, so delete it once you’re done.\n\nYour phone is the part people forget. **If you want bookmarks and tabs to match everywhere, use the same browser on both.** Brave’s makers say it syncs with phones. Zen has no phone app, but its makers say it syncs through a free Mozilla account, which Firefox on your phone can use too.",
       "Google’s steps for exporting passwords",
       "https://support.google.com/chrome/answer/95606",
     ],
@@ -326,7 +331,7 @@ export const googleChrome: GuideData = {
     ],
   ],
   takeaway:
-    "**Stay with Chrome** if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. Protected video and music wouldn’t play in the release we reviewed, though Zen says a later release fixes it.",
+    "**Stay with Chrome** if your passwords, phone and work all run through a Google Account, or if an employer manages your browser.\n\nSwitch to Brave if you mostly want the ads gone. **It installs extensions from the Chrome Web Store**, and you can keep Chrome installed while you check the sites you depend on.\n\nSwitch to Zen if your real problem is too many tabs and you work mainly at a computer. Two public videos with copy protection played on a Mac in Zen 1.28b. We haven’t tried subscription services in that version.",
   method:
     "Last updated December 2026. The feature table covers Google Chrome, Brave, Zen and Firefox. We used the makers’ websites, documentation, release notes and public code, along with independent guides. We checked Zen’s profiles ourselves in Zen 1.27.1b on a Mac. Where we couldn’t find an answer there, we say so.\n\nA Gemini model helped sort the user reviews on this page. Its maker, Google, also makes Google Chrome.\n\nGoogle Chrome is a trademark of Google LLC. This guide isn’t endorsed by or affiliated with Google in any way.",
 };

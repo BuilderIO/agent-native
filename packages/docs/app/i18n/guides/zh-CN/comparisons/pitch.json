@@ -337,8 +337,8 @@
       "t": "你的 Pitch 演示文稿能打开吗？"
     },
     "alt:pitch:compat.body": {
-      "h": "d5d592e5bc46",
-      "t": "**导出的 PowerPoint 副本未经测试。** 付费的 Pitch 套餐可以为 DeckCraft 导出 PowerPoint 文件，但我们没有测试这一转移。\n\n**动画和上传的视频在导出后无法保留。** 视频会变成静态图片，Open Slide 也无法导入导出的演示文稿。"
+      "h": "62212e2040a0",
+      "t": "**从 Pitch 导出的 PowerPoint 会丢失动画，并把上传的视频变成静态图片。** 导出需要付费计划。\n\nDeckCraft 能打开 PowerPoint 文件，但我们还没试过 Pitch 导出的文件。Open Slide 无法导入导出的演示文稿。"
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -369,12 +369,12 @@
       "t": "19 份通过了 12 份"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "没有试过"
+      "h": "938e12a6eafa",
+      "t": "需要 Pitch 付费套餐"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "19 个 PowerPoint 文件中，**12 个在 DeckCraft 里看起来正确，在 PowerPoint 中也看起来正确**，而且我们的编辑完好。我们还没试过从 Pitch 导出的演示文稿。"
+      "h": "360a38d759d6",
+      "t": "19 个 PowerPoint 文件中，**有 12 个在 DeckCraft 中以及返回 PowerPoint 后显示正常**，我们的修改也保留了。Pitch 仅在付费套餐中支持导出 PowerPoint（免费套餐导出带 Pitch 标识的 PDF），我们没有试过其导出文件。"
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -677,8 +677,8 @@
       "t": "我能把 Pitch 演示文稿搬到免费应用吗？"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "9cd85bf9f8fb",
-      "t": "**导出 PowerPoint 文件供 DeckCraft 使用，并保留 Pitch 中的原稿。** 请确认您的套餐包含导出功能，因为 Open Slide 无法导入该文件，而且我们没有测试过在 DeckCraft 中打开从 Pitch 导出的文件。"
+      "h": "0c433218d2b9",
+      "t": "**请保留你的 Pitch 原稿。** 付费计划可以导出 PowerPoint 文件，但我们还没试过在 DeckCraft 中打开 Pitch 导出文件。Open Slide 无法导入它。"
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",
@@ -743,6 +743,30 @@
     "cmp:pitch:fb[2].q[3].source": {
       "h": "8bdfbd742036",
       "t": "GitHub，2026"
+    },
+    "cmp:pitch:add[0].scope": {
+      "h": "fc6aea1e1a41",
+      "t": "四项任务各测三轮 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:pitch:add[0].metric": {
+      "h": "5587f9b17cbd",
+      "t": "编辑一份 465 张幻灯片的演示文稿"
+    },
+    "cmp:pitch:add[0].summary": {
+      "h": "02af0c6fac37",
+      "t": "**在有 465 张幻灯片时，DeckCraft 在每项任务上都比 Pitch 快，只有一项例外：打开演示文稿。** 复制全部幻灯片，DeckCraft 用了 0.4 秒，Pitch 用了 2.2 秒。撤销这个操作，DeckCraft 用了 0.3 秒，Pitch 用了 2.2 秒。"
+    },
+    "cmp:pitch:add[0].method": {
+      "h": "b0c9eefa0ea8",
+      "t": "2026 年 12 月 27 日 · 我们在两款应用里用了同一份 465 张幻灯片的 PowerPoint 文件。它把我们的 93 张幻灯片演示文稿重复了五次，大小是 51.5 MB。两款应用都运行在 Mac 上的 Chrome 159.0.8154.113 里，这台 Mac 装有 M4 芯片、16 GB 内存，运行的是 macOS 26.6.2。\n\n打开这一步，两款应用做的事情并不一样。Pitch 打开的是我们已经在线导入过的演示文稿，DeckCraft web 0.20.0 打开的是 Mac 上的文件，DeckCraft 本身也运行在这台 Mac 上。Pitch 的耗时包含它的服务器和我们的网络连接。\n\n计时开始前，我们先在两款应用里都选中了全部幻灯片。在 Pitch 里，我们用一个快捷键复制它们；在 DeckCraft 里，我们用的是复制和粘贴。每次计时都在幻灯片和幻灯片列表的最后一处变化完成后结束。复制和撤销之后，我们都核对了幻灯片数量。\n\n每项任务我们取三轮的中位耗时。因为我们的脚本里一次等待混进了 Pitch 前几轮的耗时，我们重新测了打开和跳转。Pitch 打开和撤销的耗时波动都超过了 15%，DeckCraft 跳转和复制的耗时波动也超过了 15%，所以我们又跑了第四轮来核对。把第四轮算进去，字母评级不变。我们没有跑第五轮，因为第五轮改不了结果。"
+    },
+    "cmp:pitch:add[0].gn[Pitch]": {
+      "h": "b372414ae0cb",
+      "t": "Pitch 打开演示文稿最快，不过它打开的是已经导入好的那份。另外三项任务，它用时都更久。"
+    },
+    "cmp:pitch:add[0].gn[DeckCraft]": {
+      "h": "aafdc33f0bbc",
+      "t": "DeckCraft 的网页版在这里得了 A，在 93 张幻灯片那份演示文稿上却得了 D。那个测试测的是不同的任务，包括替换图片和导出 PDF。表格里显示的是那个测试的评级。"
     }
   }
 }

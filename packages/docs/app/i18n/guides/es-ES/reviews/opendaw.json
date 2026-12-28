@@ -81,8 +81,8 @@
       "t": "**Espera pausas cuando una canción se hace grande.** En una canción muy densa en el sitio web de openDAW, trasladar todas las notas a una nueva tonalidad llevó varios segundos y guardar el audio casi medio minuto.\n\nEl gráfico lo muestra junto a Helio, un editor de notas gratuito que hizo cada una de esas tareas en menos de un segundo. Las canciones más pequeñas pueden parecer más rápidas, pero no cronometramos ninguna.\n\nCronometramos el sitio web frente a Ableton Live por separado en un Mac con 16 pistas de audio. La nota aquí procede de la prueba en Linux frente a Helio."
     },
     "rev:opendaw:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "Ableton Live es la referencia para su propio formato, así que no lo probamos por separado. En General, cuenta como la puntuación máxima."
+      "h": "ffc54f2df904",
+      "t": "Ableton Live es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:opendaw:cred[0].text": {
       "h": "693cd19b74b9",
@@ -133,12 +133,12 @@
       "t": "En su lugar, openDAW usa complementos WebCLAP, diseñados para navegadores."
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
-      "h": "1816cb463e84",
-      "t": "Se puede guardar"
+      "h": "fa3b60f24ea3",
+      "t": "Reabierto en un segundo Mac"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "73dac3cb6a66",
-      "t": "Puedes guardar uno desde el sitio web o desde la edición que instalas con Get. No hemos comprobado si se abre con sus sonidos en otro Mac."
+      "h": "820a528f47c0",
+      "t": "En el sitio web, las 16 pistas de audio se reprodujeron en el segundo Mac. No probamos una transferencia entre ediciones."
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "¿Es fácil editar una melodía?"
+      "h": "645d5448076a",
+      "t": "¿Puedo corregir una nota equivocada sin grabar otra toma?"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**Puedes corregir una nota equivocada sin volver a tocar toda la parte.** Puedes cambiar por separado la altura, el tiempo y el volumen de cada nota."
+      "h": "c169d514bfd6",
+      "t": "**En el editor de notas, puedes cambiar la altura, el momento o la intensidad de una nota.** El resto de la melodía se queda en su sitio."
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "Esto solo funciona con partes hechas de notas. Una voz o una guitarra grabadas son audio, así que puedes recortarlas o moverlas, pero no cambiar sus notas."
+      "h": "2132ec5834a6",
+      "t": "Una parte vocal o de guitarra grabada es una única pieza de audio. Puedes recortarla o moverla, pero no puedes editar notas concretas de esa manera."
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",
@@ -193,12 +193,12 @@
       "t": "**Guárdalo como un paquete de proyecto (.odb).** Las notas seguirán siendo editables y puedes hacerlo desde el sitio web o desde la edición que instalas con Get."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
-      "h": "46ae218c07f8",
-      "t": "Sin un paquete, las dos ediciones guardan copias separadas, así que una canción que empieces en una no aparecerá en la otra."
+      "h": "23cf48daf4e8",
+      "t": "En un segundo Mac, abrimos el paquete en un perfil de navegador nuevo en el sitio web de openDAW. **Las 16 pistas de audio se reprodujeron, y la exportación WAV estéreo coincidió byte a byte con el archivo del primer Mac.**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "2cea0379926a",
-      "t": "No hemos comprobado si un paquete se abre con sus sonidos en otro ordenador."
+      "h": "3baa23d3aad9",
+      "t": "El sitio web y la edición que instalas con Get mantienen bibliotecas separadas. No hemos probado mover un paquete entre ellas."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",
@@ -405,8 +405,8 @@
       "t": "Ableton y Live son marcas registradas de Ableton AG, que no tiene relación con esta guía."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio sigue respondiendo rápido incluso con una canción muy densa.** Abrir las notas, pasarlas todas a una tonalidad nueva y guardar el audio terminado llevó menos de un segundo en cada caso.\n\nopenDAW nos hizo esperar con la misma canción. Pasar todas las notas a otra tonalidad tardó varios segundos y guardar el audio llevó casi medio minuto, así que puedes esperar pausas con arreglos grandes. Las canciones más pequeñas podrían ir más rápido, pero no cronometramos ninguna.\n\nCronometramos el sitio web de openDAW, no la edición que se instala con Get. No cronometramos Ableton Live."
+      "h": "3206895d621f",
+      "t": "**Helio sigue siendo rápido incluso con una canción muy densa.** Abrir las notas, trasladarlas todas a una nueva tonalidad y guardar el audio terminado se hicieron cada uno en menos de un segundo.\n\nopenDAW nos hizo esperar con la misma canción. Mover cada nota tardó varios segundos y guardar el audio tardó casi medio minuto, así que espera pausas en un arreglo grande. Las canciones más pequeñas pueden parecer más rápidas, pero no cronometramos ninguna.\n\nEstos resultados se aplican al sitio web de openDAW. Get instala una edición diferente. Los resultados en Mac de Ableton Live cubren 16 pistas de audio, así que no muestran cómo gestiona esta canción MIDI."
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
@@ -455,6 +455,14 @@
     "hl:opendaw[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "El editor de notas de openDAW Studio muestra una melodía de cinco notas en la que la nota central E3 se arrastra hasta C3 mientras las demás notas permanecen en su sitio, y luego se devuelve a E3"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "La aplicación web openDAW Studio con un proyecto de batería y bajo preparado donde el menú de la aplicación resalta Save Bundle File to Disk para el paquete .odb portable, y luego Escape cierra el menú de vuelta al proyecto"
     }
   }
 }

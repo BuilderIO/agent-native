@@ -2,44 +2,80 @@ import type { Trial } from "../store-fieldwork";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
 const summary =
-  "For a large diagram you revisit often, **drawDB got us back to work sooner after reopening it or rearranging tables.** ChartDB was quicker only after importing the SQL file.\n\nIn drawDB the diagram shows up fast, then the page freezes for a while. Our times include that wait.\n\nSmaller diagrams may behave differently. We tested dbdiagram.io separately against drawDB with 1,600 tables.";
+  "**With 1,600 tables, dbdiagram.io was ready first after importing and after arranging. ChartDB was ready first after renaming a column or deleting a table.**\n\ndrawDB shows the diagram fast, then the page freezes for a while. Our times include that wait.\n\nSmaller diagrams may behave differently.";
 const method =
-  "We ran the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. ChartDB’s website asks you to sign in during longer sessions. We disconnected the Mac from the internet and gave both apps the same made-up database of 2,000 tables, 7,999 columns and 1,999 links. We used Chrome 159 without a visible window on one Mac mini (M4, 10 cores, 16 GB of memory, macOS 27.0.1) on December 26, 2026. We used the middle of three times for each job and allowed a tenth of a second per job before deducting points.";
+  "We gave all three the same made-up database with 1,600 tables and 1,599 links. We used the dbdiagram.io website without signing in, and the public versions of drawDB 1.9.0 and ChartDB 1.21.0 locally from source. Get installs a slightly different version of drawDB. We used Chrome 159 without a visible window on one Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.7.4) on December 27, 2026. We used the middle time for each job, from five rounds for dbdiagram.io and four for the others, and allowed a tenth of a second per job before deducting points.";
 const limits =
-  "Each time runs from the click on Import, from the reload or from the first click for arranging until the page is ready to use again: the finished diagram is there, the page reacts, and no freeze of more than one second starts within the next two seconds. If one starts, its end counts. The finished diagram appeared sooner in drawDB, after 1.5 seconds for the import, 1.7 for the reload and 1.3 for arranging. In ChartDB it appeared after 10.1, 34.4 and 29.7 seconds. Those times don’t count toward the grades. drawDB’s page stops reacting after the diagram is there: for about 6 and then 22 seconds after an import, about 24 after a reload, about 5 after arranging. ChartDB’s page also stops reacting for more than 20 seconds, on a reload and when arranging, before its diagram is finished. After a reload, ChartDB shows the table boxes after about 12 seconds, still without their columns. Arranging didn’t start from the same picture. drawDB started from the 2,000 tables in disorder, ChartDB from its own long strip after the SQL import, because it can’t load a saved layout. drawDB needs one click, ChartDB two. We measured the diagram area and whether the page reacts. Selection outlines, tooltips and status texts don’t count. Without internet, a few of drawDB’s icons and ChartDB’s web font were missing. Tables and links were complete. Separate AI readers compared the pictures without knowing apps or times.";
+  "Each time runs from just before the first click or key press until the page is ready to use again: the finished diagram is there, the page reacts, and no freeze of more than one second starts within the next two seconds. If one starts, its end counts. In dbdiagram.io you rename and delete in the text. We deleted the table and its links with one Replace All, while the other two have a delete button. Each app arranged the tables from its own starting layout. We didn’t time reopening a saved diagram, because dbdiagram.io needs an account for that. In our test of December 26, drawDB was ready sooner than ChartDB after reopening. After round 3 we stopped counting color changes nobody can see. That shortened three ChartDB times. It gets a D either way.";
 const scope =
-  "Median time until the page was ready to use again, three rounds each · December 26, 2026";
-const closeCall =
-  "Both speed grades are close calls, and we changed a rule after the test. At first we stopped the clock when the diagram was there and the page reacted for the first time. Then we saw that drawDB’s page stops reacting again after an import, for about 22 seconds. We checked that this also happens without our recording. Now the clock stops only when no long freeze follows within two seconds, for both apps and all three jobs. An AI model that knew neither the apps nor the times recommended that rule. By the first rule drawDB would get an A and ChartDB a D. If we waited only one second for another freeze, drawDB would get an A and ChartDB a C.";
+  "Middle time until the page was ready to use again, four or five rounds each · December 27, 2026";
 
 export const dbdiagramTrial: Trial = {
   fullGroup: true,
-  gradeNotes: { drawDB: closeCall, ChartDB: closeCall },
-  translatedNotes: ["speed.databaseAppsTimed"],
+  extendedTasks: [
+    "Turn an SQL file with 1,600 tables into a diagram",
+    "Rename a column",
+    "Delete a table",
+    "Arrange all tables automatically",
+  ],
+  gradeNotes: {
+    "dbdiagram.io":
+      "This C is a close call. dbdiagram.io got 74.4 points, and a B starts at 75. Leaving out any one round gives 74.2 to 74.8.",
+  },
   scope,
   summary,
   method: method + " " + limits,
   source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/drawdb-chartdb/README.md",
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/dbdiagram-drawdb-chartdb/README.md",
   images: [],
   runs: [
+    {
+      app: "dbdiagram.io",
+      tasks: [
+        {
+          task: "Turn an SQL file with 1,600 tables into a diagram",
+          ms: [5034, 5036, 5237.3, 4982.9, 4985.3],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Rename a column",
+          ms: [4373.2, 4171.4, 4436.9, 4324.1, 4289.7],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Delete a table",
+          ms: [8664.4, 8828.6, 9053.7, 8634, 9029.8],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        {
+          task: "Arrange all tables automatically",
+          ms: [885.3, 1151.9, 883.7, 852.9, 829.3],
+          rounds: [1, 2, 3, 4, 5],
+        },
+      ],
+    },
     {
       app: "drawDB",
       tasks: [
         {
-          task: "Turn an SQL file with 2,000 tables into a diagram",
-          ms: [31518.3, 32583, 32169.7],
-          rounds: [1, 2, 3],
+          task: "Turn an SQL file with 1,600 tables into a diagram",
+          ms: [18359.2, 18474.6, 18559.4, 18566.7],
+          rounds: [1, 2, 3, 4],
         },
         {
-          task: "Reload the page with the saved diagram",
-          ms: [24680.8, 25528.8, 25674.8],
-          rounds: [1, 2, 3],
+          task: "Rename a column",
+          ms: [12293.7, 12684.1, 12606.5, 12442.5],
+          rounds: [1, 2, 3, 4],
         },
         {
-          task: "Arrange all 2,000 tables automatically",
-          ms: [6865.1, 6862.3, 6857.2],
-          rounds: [1, 2, 3],
+          task: "Delete a table",
+          ms: [12383.1, 12730.2, 12735.1, 12533],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Arrange all tables automatically",
+          ms: [14470.5, 14717.3, 14675.8, 14588.3],
+          rounds: [1, 2, 3, 4],
         },
       ],
     },
@@ -47,84 +83,33 @@ export const dbdiagramTrial: Trial = {
       app: "ChartDB",
       tasks: [
         {
-          task: "Turn an SQL file with 2,000 tables into a diagram",
-          ms: [10175.2, 10146.4, 10077.8],
-          rounds: [1, 2, 3],
+          task: "Turn an SQL file with 1,600 tables into a diagram",
+          ms: [7127.9, 7157.2, 7039.2, 7037.7],
+          rounds: [1, 2, 3, 4],
         },
         {
-          task: "Reload the page with the saved diagram",
-          ms: [34291.8, 35346.8, 34440.8],
-          rounds: [1, 2, 3],
+          task: "Rename a column",
+          ms: [3423.1, 3447.4, 3433, 3398.9],
+          rounds: [1, 2, 3, 4],
         },
         {
-          task: "Arrange all 2,000 tables automatically",
-          ms: [32335.3, 30051.2, 27986.2],
-          rounds: [1, 2, 3],
+          task: "Delete a table",
+          ms: [3243.1, 3271.9, 3202.9, 3198.3],
+          rounds: [1, 2, 3, 4],
+        },
+        {
+          task: "Arrange all tables automatically",
+          ms: [32845, 34188.1, 32561.1, 33120.8],
+          rounds: [1, 2, 3, 4],
         },
       ],
     },
   ],
 };
-
 export const dbdiagramPerformance = {
   summary,
   method,
   limits,
   scope,
   evidence: "How we timed it, and every run",
-};
-
-export const savedDiagramTrial: Trial = {
-  apart: true,
-  graded: true,
-  fullGroup: true,
-  platform: "mac",
-  scope: "1,600 tables · Three rounds on one Mac · December 27, 2026",
-  summary:
-    "dbdiagram.io imported the SQL file in 1.5 seconds, compared with 4.7 seconds for drawDB. drawDB was quicker to delete a table and reopen the diagram.",
-  method:
-    "We alternated which app went first on an M4 Mac and took the middle of three times. We timed import until all 1,600 tables appeared and deletion until 1,599 remained. In dbdiagram.io we waited for the sidebar to update. To reopen the project, we started each editor in a fresh browser. We used dbdiagram.io online and signed out, so we pasted the saved diagram back in. The local copy of drawDB restored its saved diagram automatically. Renaming took well under a second in both apps, so it didn’t count.",
-  gradeNotes: {
-    "dbdiagram.io":
-      "We tested dbdiagram.io online and signed out. We pasted the saved diagram back in, while drawDB ran locally and restored it automatically.",
-    drawDB:
-      "The main table uses drawDB’s separate test against ChartDB with 2,000 tables.",
-  },
-  source:
-    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/drawdb-chartdb/saved-diagram.md",
-  images: [],
-  runs: [
-    {
-      app: "dbdiagram.io",
-      tasks: [
-        {
-          task: "Import 1,600 tables from SQL",
-          ms: [1499, 1504, 1533],
-          rounds: [1, 2, 3],
-        },
-        { task: "Delete one table", ms: [3660, 3791, 3777], rounds: [1, 2, 3] },
-        {
-          task: "Open a saved diagram",
-          ms: [2811, 2830, 3176],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-    {
-      app: "drawDB",
-      tasks: [
-        {
-          task: "Import 1,600 tables from SQL",
-          ms: [4592, 4652, 4655],
-          rounds: [1, 2, 3],
-        },
-        { task: "Delete one table", ms: [325, 317, 327], rounds: [1, 2, 3] },
-        {
-          task: "Open a saved diagram",
-          ms: [1535, 1529, 1537],
-          rounds: [1, 2, 3],
-        },
-      ],
-    },
-  ],
 };

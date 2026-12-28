@@ -85,24 +85,24 @@
       "t": "MuseScore Studio에서 열린 베토벤의 현악 4중주를 위한 Grosse Fuge 1페이지"
     },
     "rev:musescore:perf": {
-      "h": "4868c23f907c",
-      "t": "**MuseScore Studio는 편집하는 동안에도 속도를 유지합니다.** 긴 악보를 열고 조옮김하는 작업이 모두 거의 즉시 느껴집니다.\n\n아래 차트에서 LilyPond(무료 텍스트 기반 악보 제작 프로그램)는 변경할 때마다 모든 페이지를 다시 계산하므로 긴 악보에서는 눈에 띄게 멈춥니다. 짧은 곡은 더 빠르게 느껴질 수 있지만 저희는 측정하지 않았고, Sibelius도 측정하지 않았습니다."
+      "h": "43fca9eba4e3",
+      "t": "Mac에서 240마디 악보를 조옮김하는 데 MuseScore Studio는 0.57초, Sibelius First는 0.40초, LilyPond와 Frescobaldi는 3.20초가 걸렸습니다."
     },
     "rev:musescore:method[0][0]": {
-      "h": "cc9d49790e90",
-      "t": "Linux에서 MuseScore Studio 4.7.8로 Sibelius 7.5.1에서 MusicXML로 내보낸 중세 악보 12개를 열었어요. 가져온 악보를 다시 MusicXML로 내보내 파트, 마디, 음높이, 기보된 리듬, 가사를 비교했어요. 기보된 리듬이 유지된 반올림 차이는 무시했어요."
+      "h": "5c3c0ca46012",
+      "t": "유난히 어려운 악보 63개는 13세기와 14세기 다성 음악을 위한 중세 음률 표기법(mensural notation)을 사용합니다. Sibelius 7.5.1에서 MusicXML로 내보낸 것입니다. 저희는 Linux에서 MuseScore Studio 4.7.8으로 이 악보들을 열고 내보낸 MusicXML을 파트별, 마디별로 원본과 비교했습니다."
     },
     "rev:musescore:method[1][0]": {
-      "h": "bfbc7a9d9ba1",
-      "t": "12개 중 8개가 일치했어요. 악보 하나에서는 가사 항목 두 개가 사라졌어요. 나머지 세 개는 MuseScore 변환기가 처리를 멈췄어요. 악보 경고를 무시하도록 설정했을 때는 세 악보 모두 일부 음표 길이가 바뀌었고, 그중 하나에서는 가사 항목 24개가 사라졌어요."
+      "h": "c7b80f153090",
+      "t": "경고를 무시하지 않고도 열린 악보 45개 중 41개는 일치했고 4개는 가사만 누락했습니다. 경고를 무시해야 했던 18개는 모두 튜플릿 괄호가 사라지고 음표 길이가 달라져 있었습니다. 두 그룹을 합쳐 15개에서는 한 음표에 들어간 항목 2개가 같은 절 번호를 공유할 때 가사가 누락되었습니다."
     },
     "rev:musescore:method[2][0]": {
       "h": "cbebe3967d5b",
       "t": "레이아웃, 재생, Sibelius로 수정 사항을 다시 보내는 기능은 확인하지 않았어요."
     },
     "rev:musescore:method[3][0]": {
-      "h": "86d10a2b192c",
-      "t": "Sibelius는 자체 형식의 기준이므로 별도로 테스트하지 않았어요. 종합 점수에서는 만점으로 계산했어요."
+      "h": "53a9224f4e8f",
+      "t": "Sibelius은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:musescore:cred[0].text": {
       "h": "bdb8d51d21c7",
@@ -153,12 +153,12 @@
       "t": "먼저 Sibelius Artist 또는 Ultimate에서 MusicXML을 내보내세요. 무료 버전인 Sibelius First에서는 내보낼 수 없습니다."
     },
     "rev:musescore:compat.table.row[1].c[0]": {
-      "h": "5868a93f841a",
-      "t": "악보 12개 중 8개 일치"
+      "h": "70466fbc61e2",
+      "t": "63개 악보 중 41개 일치"
     },
     "rev:musescore:compat.table.row[1].c[1]": {
-      "h": "50b31b9f9d14",
-      "t": "가져온 일부 악보는 가사를 잃을 수 있고, **악보 경고를 무시해야 할 수도 있습니다**. 그러면 음표 길이가 달라질 수 있습니다(저희 Sibelius 악보 12개 중 1개에서 가사 2개가 사라졌고, 3개는 경고를 무시해야 했으며, 그중 1개에서는 음표 길이가 바뀌고 가사 24개가 사라졌습니다)."
+      "h": "92e972983a63",
+      "t": "**가사와 리듬을 원본과 비교해 확인하세요.** MuseScore는 한 음표의 두 번째 가사를 가끔 누락했습니다. 경고를 무시해야 했던 악보 18개는 모두 음표 길이가 달라져 있었습니다."
     },
     "rev:musescore:compat.table.row[2].c[0]": {
       "h": "5367d621b6d4",
@@ -366,63 +366,55 @@
     },
     "orig:sibelius:plans": {
       "h": "917b9d8b7c60",
-      "t": "Sibelius First는 오선보가 최대 8개인 악보라면 무료입니다. 더 큰 악보를 편집하려면 유료 버전이 필요하며, 현재 가격은 Avid 공식 페이지에서 확인할 수 있습니다. 2026년 12월 확인."
+      "t": "Sibelius First는 오선이 최대 8개인 악보까지 무료입니다. 더 큰 악보를 편집하려면 유료 에디션이 필요하며, 현재 가격은 Avid 공식 페이지에서 확인할 수 있습니다. 2026년 12월 확인."
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
-      "t": "Sibelius 무료 대안 보기"
+      "t": "무료 Sibelius 대안 알아보기"
     },
     "orig:sibelius:slides[0].alt": {
       "h": "188dcc5afcc9",
-      "t": "두 대의 기타 악보를 연 Sibelius Ultimate 화면. Notations 도구 아래에 음표와 타블라추어가 표시되어 있습니다"
+      "t": "기타 두 대를 위한 악보를 열어 둔 Sibelius Ultimate 화면. Notations 도구 아래에 음표와 타브 악보가 표시되어 있습니다"
     },
     "orig:sibelius:slides[0].caption": {
       "h": "7d42e899bc6f",
-      "t": "유료 Ultimate 버전입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
+      "t": "유료 Ultimate 에디션입니다. Sibelius는 Avid의 상표이며, Avid는 이 가이드와 관련이 없습니다."
     },
     "orig:sibelius:perf.summary": {
-      "h": "d5131903ea16",
-      "t": "**MuseScore Studio는 편집 작업을 빠르게 따라와요.** 긴 악보를 약 1초 만에 열었고, 곡 전체의 조를 약 3분의 1초 만에 바꿨어요.\n\nLilyPond는 변경할 때마다 모든 페이지를 다시 계산해요. 같은 악보에서 새 조가 표시되기까지 10초 넘게 걸렸기 때문에, 수정 사항을 확인할 때마다 잠시 기다려야 해요.\n\n짧은 곡은 더 빠를 수 있지만, 시간을 재지는 않았어요. Sibelius도 시간을 재지 않았어요."
+      "h": "708b50646df6",
+      "t": "Sibelius First와 MuseScore Studio는 240마디 악보의 세 가지 작업 모두에서 빨랐습니다. 여는 것은 MuseScore Studio가, 조옮김은 Sibelius First가 가장 빨랐습니다. LilyPond와 Frescobaldi는 악보를 열고 조옮김하는 데 몇 초가 걸렸습니다."
     },
     "orig:sibelius:perf.scope": {
-      "h": "03bc245795bc",
-      "t": "작업 3개의 중앙값, 각 3회 · 2026년 12월 26일"
+      "h": "b2708a5328cf",
+      "t": "세 가지 작업의 중앙값, 각 5회 · 2026년 12월 27일"
     },
     "orig:sibelius:perf.method": {
-      "h": "5e039434bd14",
-      "t": "2026년 12월 26일, 같은 Linux 컴퓨터(코어 8개)에서 MuseScore Studio 4.7.8과 Frescobaldi 3.3.0을 사용한 LilyPond 2.24.3의 시간을 쟀어요. 시간을 재지 않는 연습 실행을 마친 뒤, 각 앱을 3회씩 실행하고 먼저 실행하는 앱을 번갈아 바꿨으며 중앙값을 사용했어요. 앱마다 작업별로 0.1초를 기본 점수로 주고, 적어도 한 앱에서 1초 이상 걸린 작업만 포함했어요. 열기 작업은 확인 입력(MusicXML 가져오기의 Frescobaldi에서는 Run, MuseScore Studio의 열기 대화상자에서는 Return)을 한 시점부터 화면 녹화에서 완성된 페이지가 처음 나타나고 2초 동안 그대로 유지될 때까지 쟀어요. 이 2초는 시간에 포함하지 않았어요. 조 바꾸기는 두 앱 모두 조 바꾸기 대화상자에서 OK를 누른 시점부터 같은 화면 끝 지점까지 쟀어요. Frescobaldi에서는 다시 쓰기가 끝난 뒤 추가로 누르는 Engrave도 시간에 포함했어요. MIDI 내보내기는 마지막 클릭부터 내보낸 파일의 변경이 멈출 때까지 쟀어요. 모든 실행에서 완성된 페이지와 각 MIDI 파일에 동일한 7,680개의 조 변경 음표가 들어 있는지 확인했어요."
+      "h": "604b636538cb",
+      "t": "2026년 12월 27일, 메모리 16 GB와 macOS 26.6.2를 갖춘 M4 Mac에서 무료 버전 Sibelius First 26.11, MuseScore Studio 4.7.8, LilyPond 2.26.0을 사용하는 Frescobaldi 4.0.8을 테스트했습니다. 세 앱 모두 같은 240마디, 7,680개 음표의 악보를 열고 전체를 장3도 위로 조옮김한 뒤 MIDI로 내보냈습니다. 앱마다 다섯 번씩 실행했고 순서는 회차마다 바꾸었으며 가운데 시간을 사용합니다. 회차 사이에는 악보를 열지 않은 채 각 앱을 실행 상태로 두었습니다. 열기와 조옮김은 확정 클릭이나 키 입력부터 화면 녹화에서 마지막으로 변화가 보이는 순간까지, MIDI 내보내기는 파일이 기록될 때까지 측정했습니다. 모든 MIDI 파일에는 조옮김한 음표 7,680개가 올바른 음높이와 위치로 들어 있었습니다. 각 앱은 작업마다 0.1초까지 감점이 없고, 적어도 한 앱이 1초 이상 걸린 작업만 계산합니다. Sibelius 유료 버전은 측정하지 않았습니다."
     },
     "orig:sibelius:perf.limits": {
-      "h": "1604d52e925b",
-      "t": "Frescobaldi에서 조를 바꾸면 새 페이지가 표시되기 전에 Engrave를 한 번 더 눌러야 하며, 이 클릭은 측정 시간에 포함했어요. 두 앱 모두 처음 두 작업을 실행하는 동안 화면을 녹화했는데, 이로 인해 Frescobaldi의 사보 작업이 약 6% 느려졌어요. 이 영향을 제외해도 점수는 6.1로 D예요."
+      "h": "3da92ecaa238",
+      "t": "Frescobaldi에서 조옮김하려면 단계(Engrave)가 하나 더 필요하며 그 시간도 포함됩니다. Frescobaldi는 조판할 때마다 MIDI 파일을 만들기 때문에 MIDI 내보내기는 다시 조판하는 것입니다. 측정 전에 악보 텍스트를 조금 고쳐 MIDI 출력을 켰습니다. 녹화에서는 세 앱 모두 40픽셀보다 작은 변화를 무시했습니다. 영상 노이즈가 변화로 계산되었기 때문에 이 기준은 실행 후에 정했습니다. 1,920마디 악보의 시간은 별도의 Mac 테스트에서 나온 것이며 등급에는 반영되지 않습니다."
     },
     "orig:sibelius:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "시간 측정 방식과 전체 실행 기록"
+      "t": "측정 방법과 전체 실행 기록"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
       "h": "18655a7998ac",
       "t": "파트를 인쇄하기 전에 무엇을 확인해야 하나요?"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.body": {
-      "h": "0dc4330a06d8",
-      "t": "**가사와 셈여림표를 확대해서 확인하세요.** MuseScore Studio로 MusicXML을 가져왔을 때 슬러와 셈여림표는 유지됐지만, “sempre”가 “pp” 위에 겹쳐 표시됐습니다. 이 악보는 이전 버전의 MuseScore에서 만들어졌습니다. Sibelius에서 만든 악보는 시험해 보지 않았습니다."
+      "h": "b0ccd1ed4bf3",
+      "t": "**가져온 단어와 강약 기호가 겹칠 수 있습니다.** MuseScore Studio로 MusicXML을 가져오자 슬러와 강약 기호는 넘어왔지만 “sempre”가 “pp” 위에 놓였습니다(파일은 더 이른 MuseScore 버전에서 왔고, 여기서 Sibelius 내보내기는 시도하지 않았습니다)."
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
       "h": "f4e97a075eba",
-      "t": "MuseScore Studio에 표시된 Grosse Fuge 1페이지"
+      "t": "MuseScore Studio에서 본 Grosse Fuge 1페이지"
     },
     "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
       "h": "b09095de626c",
-      "t": "MuseScore Studio에서 서로 겹친 sempre와 pp 표시"
-    },
-    "gr:reviews/musescore:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "설정에서 체험판이 활성화되지 않아 Sibelius는 시간을 재지 못했어요."
-    },
-    "gr:reviews/musescore:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
+      "t": "MuseScore Studio에서 겹쳐 표시된 sempre와 pp 표기"
     },
     "hl:musescore[0].text": {
       "h": "435b7f99e9d3",
@@ -445,16 +437,20 @@
       "t": "연주자 네 명 각각 탭이 있는 MuseScore Studio의 Grosse Fuge 첼로 파트"
     },
     "rev:musescore:story:notation-and-parts.heading": {
-      "h": "ae6628884416",
-      "t": "MuseScore Studio로 앙상블 악보를 쓰고 파트를 나누어 내보낼 수 있습니까?"
+      "h": "9d57d1b15a04",
+      "t": "같은 악보에서 연주자마다 파트 사본을 줄 수 있나요?"
     },
     "rev:musescore:story:notation-and-parts.body": {
-      "h": "bab498728278",
-      "t": "**네, 연결된 파트와 전체 내보내기가 무료로 포함되어 있습니다.** 음표 길이는 상단 도구 모음에 셈여림과 아티큘레이션 팔레트 옆에 있으며, 오프닝 클립에서는 재생이 마디별로 악보를 따라갑니다.\n\n각 연주자는 연결된 파트 탭을 받고, Export 대화 상자에서는 메인 악보나 개별 파트를 PDF, 오디오, MIDI, MusicXML로 선택할 수 있습니다."
+      "h": "c0bb5caaef14",
+      "t": "**각 연주자의 파트는 전체 악보와 연결된 상태를 유지합니다.** 작성하면서 도구 모음이 음 길이를 설정하고, 팔레트가 다이내믹과 아티큘레이션을 더하고, 재생은 악보를 마디 단위로 따라갑니다.\n\n연주자 탭을 열면 그 연주자의 음악만 볼 수 있습니다. 전체 악보나 개별 파트를 PDF, 오디오, MIDI, MusicXML로 무료로 내보낼 수 있습니다."
     },
     "rev:musescore:story:notation-and-parts.img[1].alt": {
       "h": "0368166f672c",
       "t": "String Quartet in G를 위한 MuseScore Studio의 Export 대화 상자로, 메인 악보와 각 연주자의 파트에 대한 확인란이 옆에 있고 PDF, PNG, SVG, 오디오, MIDI, MusicXML을 나열한 Format 메뉴가 있는 모습"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "068622363608",
+      "t": "가상의 현악 4성 악보를 표시하는 MuseScore Studio에서 File과 Export를 열면 Main score와 파트 체크박스가 있는 Export 대화상자가 표시되고, Cancel을 누르면 정지 상태의 악보로 돌아갑니다"
     }
   }
 }

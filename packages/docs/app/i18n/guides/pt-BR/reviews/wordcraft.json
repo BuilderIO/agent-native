@@ -137,8 +137,8 @@
       "t": "A nota de Recursos do WordCraft caiu de B para C porque a exportação para PDF e a comparação entre duas versões agora contam como parcialmente disponíveis. A exportação para PDF funcionou com um documento curto no aplicativo para Mac, mas a versão web não gerou nenhum arquivo. Para comparar duas versões, é preciso usar o aplicativo do WordCraft para desktop."
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "O Word é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "240adf17ba04",
+      "t": "O Word é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",
@@ -245,12 +245,12 @@
       "t": "Relatório de um revisor com comentários cobrindo o texto"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "Posso confiar nos números das páginas?"
+      "h": "f525fe36b336",
+      "t": "Os cabeçalhos de tabela ficam juntos em uma quebra de página?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**Procure uma tabela pelo título se um colega indicar uma página.** Mesmo quando o total de páginas corresponde, uma tabela pode passar para a página seguinte."
+      "h": "d2727fd42fc3",
+      "t": "**Verifique os cabeçalhos de tabela nas quebras de página.** Em um artigo de 13 páginas, o Word manteve os cabeçalhos de coluna juntos. O WordCraft deixou “Percentage” no rodapé de uma página e “(%)” no topo da seguinte."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,30 +265,26 @@
       "t": "Você pode mesclar células, ordenar linhas e repetir títulos. Usuários relataram **larguras de coluna se deslocando e dificuldade para mudar estilos de tabela**.\n\nUma foto larga pode ficar acima de duas colunas de texto. O WordCraft lista quebra de texto ao redor de imagens, mas só consegue exibir um gráfico do Word, não editá-lo."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "Uma tabela de datas de viagem no WordCraft, com as ferramentas de tabela abertas acima dela."
+      "h": "2fe90dec664f",
+      "t": "Alargando a coluna de destino em um itinerário de trem no WordCraft"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Arquivo Carol M. Highsmith, Biblioteca do Congresso"
+      "h": "1dc1f8524447",
+      "t": "Relatos abertos sobre os problemas com tabelas incluem "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": ". Os problemas com tabelas estão em relatos abertos: "
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "estilos de tabela"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "6201111b83a0",
       "t": " e "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "0e4b5f08a787",
       "t": "largura das colunas"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
@@ -763,6 +759,14 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Avaliações da loja de apps Linux, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "O editor web do WordCraft na guia Review aceita edições com controle de alterações em um contrato de aluguel de estúdio fictício para que a taxa conste como $850 por mês enquanto as marcações e o comentário de outro revisor permanecem, e depois desfaz de volta às alterações registradas originais"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "O WordCraft web 0.21.0 com um relatório fictício Winter Light Archive onde References e Table of Contents constrói uma lista de conteúdos Automatic Table 1 a partir dos títulos no topo do documento, e desfazer a remove de volta à visualização inicial"
     }
   }
 }

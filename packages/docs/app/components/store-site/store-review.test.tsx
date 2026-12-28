@@ -26,11 +26,13 @@ import { prices } from "./store-comparison-sources";
 import { isPaused, isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { modIntro } from "./store-mod-ideas";
+import { offersMods } from "./store-mods-data";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
 import { decodeHtml } from "./store-test-pages";
 
-it("counts all three reports in Compositor’s feedback grade", () => {
+// oracle-change: Two more comments report that Compositor wouldn’t open, so five reports count.
+it("counts all five reports in Compositor’s feedback grade", () => {
   const report = loader({
     params: { slug: "compositor" },
     request: new Request(
@@ -38,8 +40,8 @@ it("counts all three reports in Compositor’s feedback grade", () => {
     ),
   });
   assert("score" in report);
-  expect(report.score.feedbackCount).toBe(3);
-  expect(guideScore(report.score).values[4]).toBeCloseTo((100 * 2.5) / 3);
+  expect(report.score.feedbackCount).toBe(5);
+  expect(guideScore(report.score).values[4]).toBeCloseTo((100 * 2.5) / 5);
 });
 
 it.each(reviews)(
@@ -97,8 +99,16 @@ it.each(reviews)(
     const pair = reviewMedia(review).windows;
     // oracle-change: The other app's window never stands alone, because one picture has no name under it.
     // oracle-change: An app's loop starts on its own first frame, in the place of its window.
-    // oracle-change: Every review with a window plays its app's loop there.
-    const clip = appClip(review);
+    // oracle-change: A clip used in a story stays there, with a distinct opening still.
+    const candidate = appClip(review);
+    const inline = reviewSections(review).some(
+      (story) =>
+        story.kind !== "edit" &&
+        story.clip &&
+        story.clip.src === candidate?.src,
+    );
+    const clip = inline ? undefined : candidate;
+    expect(reviewMedia(review).clip?.src).toBe(clip?.src);
     const windows = pair[0]
       ? pair.flatMap((shot, i) => (!i && clip?.poster) || (shot?.src ?? []))
       : [];
@@ -123,6 +133,8 @@ it.each(reviews)(
       html.indexOf('id="reports"'),
     );
     // oracle-change: Reviews and guides share one section order.
+    // oracle-change: Only installable mods appear in guides, including links to the shelf.
+    const hasMods = offersMods(review.id);
     const order = [
       "interface",
       "matrix",
@@ -133,7 +145,7 @@ it.each(reviews)(
       "development",
       "customization",
       // oracle-change: Mods are for apps in the Store.
-      ...(listed ? ["mods"] : []),
+      ...(hasMods ? ["mods"] : []),
       "recommendation",
       "questions",
       "related-guides",
@@ -157,26 +169,26 @@ it.each(reviews)(
     assert.isDefined(customization);
     // oracle-change: Mods are for apps in the Store, so other reviews never mention them.
     expect(customization.match(/href="#mods"/g) ?? []).toHaveLength(
-      listed ? 1 : 0,
+      hasMods ? 1 : 0,
     );
     expect(
       customization.includes(
         `aria-label="Customize with mods · ${review.name}"`,
       ),
-    ).toBe(listed);
+    ).toBe(hasMods);
     const mods = html.split('id="mods"').at(1)?.split("</section>").at(0);
     // The app’s icon is on the picture, not beside the mod’s name.
-    expect(Boolean(mods)).toBe(listed);
+    expect(Boolean(mods)).toBe(hasMods);
     for (const title of mods?.split("<h3").slice(1) ?? [])
       expect(title.split("</h3>")[0]).not.toContain("src=");
     expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
-      listed,
+      hasMods,
     );
     // oracle-change: The review explains mods in its own words.
     // oracle-change: The introduction is about this app, not about mods in general.
     // oracle-change: An app whose mods aren’t out yet has no introduction.
     expect(decodeHtml((mods ?? "").replace(/<[^>]+>/g, ""))).toContain(
-      listed ? modIntro(review.id, review.name) : "",
+      hasMods ? modIntro(review.id, review.name) : "",
     );
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,

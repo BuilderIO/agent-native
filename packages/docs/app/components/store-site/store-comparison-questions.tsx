@@ -1,3 +1,6 @@
+import { useOptionalLocale } from "@agent-native/core/client/i18n";
+
+import { localizeStoreHref } from "../docs-locale";
 import { reviewFor } from "./guides";
 import { guideData } from "./guides/comparisons";
 import { Highlights } from "./store-highlights";
@@ -455,12 +458,15 @@ export function questionsFor(slug: string) {
 export function ComparisonQuestions({
   slug,
   items: override,
+  filesLive = true,
   heading,
 }: {
   slug: string;
   items?: Question[] | undefined;
+  filesLive?: boolean;
   heading?: string | undefined;
 }) {
+  const locale = useOptionalLocale()?.locale;
   const items = override ?? questionsFor(slug);
   if (!items) return null;
   return (
@@ -481,12 +487,14 @@ export function ComparisonQuestions({
                   <Highlights text={paragraph} />
                 </p>
               ))}
-              <a
-                className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-                href={href}
-              >
-                {label}
-              </a>
+              {(href !== "#file-compatibility" || filesLive) && (
+                <a
+                  className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+                  href={localizeStoreHref(href, locale)}
+                >
+                  {label}
+                </a>
+              )}
             </div>
           </GuideQuestion>
         ))}

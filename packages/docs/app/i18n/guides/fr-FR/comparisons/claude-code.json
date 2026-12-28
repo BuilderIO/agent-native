@@ -277,8 +277,8 @@
       "t": "**Une partie des commandes familières est toujours disponible.** Codex lit les instructions de projet AGENTS.md, vous permet de choisir les paramètres d’approbation et de bac à sable, et affiche dans son terminal les skills, agents auxiliaires, outils connectés, hooks et plugins."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "e5154504d3b6",
-      "t": "**Les modifications de fichiers ne peuvent pas être annulées.** Appuyer deux fois sur Esc revient en arrière dans la conversation, mais ne restaure pas les fichiers. Lors de notre test avec un petit modèle local, les premières tentatives ont échoué et l’une d’elles a cassé le code avant que les tests ne réussissent. Gardez donc votre travail dans Git et relisez chaque modification avant de l’accepter."
+      "h": "4d4aae12f39d",
+      "t": "**Il n’y a pas d’annulation pour les modifications de fichiers.** Appuyer deux fois sur Échap permet de revenir en arrière dans la conversation, mais cela ne restaure pas les fichiers. Conservez votre travail dans Git et vérifiez chaque modification. Un petit modèle local a cassé le code lors d’une tentative, avant qu’une modification ultérieure ne passe les tests."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -745,8 +745,8 @@
       "t": "Non testé"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "Application bureau OpenCode avec un projet de ferry fictif ouvert. En tapant @src dans la zone de message, un sélecteur s’ouvre et affiche le dossier src et deux fichiers TypeScript fictifs."
+      "h": "424dd7fdf5a2",
+      "t": "Édition web d’OpenCode avec un projet fictif Summit Studio ouvert. La saisie de @src/ dans la zone de message ouvre le sélecteur de mention de fichiers et fait défiler des fichiers TypeScript et CSS, puis le ferme et vide le champ de saisie."
     }
   }
 }

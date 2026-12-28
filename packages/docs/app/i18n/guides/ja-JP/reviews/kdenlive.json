@@ -101,8 +101,8 @@
       "t": "Mac 版 Kdenlive で、夕焼けのクリップと灯台のクリップを2つのビデオトラックに配置。再生ヘッドがタイムライン上を進むと、プレビュー内で灯台の光が回転して止まり、最初の位置に戻ります。"
     },
     "rev:kdenlive:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro は自身の形式の基準となるため、個別のテストは行っていません。「総合」では満点として扱っています。"
+      "h": "64da1e50a5d2",
+      "t": "Premiere Proは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
     },
     "rev:kdenlive:method[1][0]": {
       "h": "9405a767481e",
@@ -225,8 +225,8 @@
       "t": "私たちのものは開けなかった。編集を移動するにはエクスポートしたタイムラインが必要だが、12本のうち無事に戻ったものはなかった。"
     },
     "rev:kdenlive:compat.table.row[1].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "読み込み方法の記載なし"
+      "h": "d6dfb15a5464",
+      "t": "ライブラリの読み込みは記載なし"
     },
     "rev:kdenlive:compat.table.row[1].c[1]": {
       "h": "c2c10c467367",
@@ -301,44 +301,44 @@
       "t": "CC BY 3.0"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
-      "h": "35e0bdbd1abf",
-      "t": "大切なプロジェクトを Kdenlive に任せられますか？"
+      "h": "09ce4ac5e51f",
+      "t": "編集がうまくいかなかった場合、何を復旧できますか？"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "4bbf3b27973b",
-      "t": "**誰に聞くかによる。** ある編集者は7年間 Kdenlive でドキュメンタリーを作っており、別の人は Premiere Pro より作業を失うことが少ないと報告した。3人目は以前のバージョンでのクラッシュを報告した。"
+      "h": "eef5cc9bb56e",
+      "t": "**Kdenlive は保存するたびにバックアップを作成します。** File > Open Backup File を使えば、過去1時間、1日、1週間のバージョンにアクセスできます。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
-      "h": "03042d27fcb6",
-      "t": "**以前の保存状態に戻せます。** Kdenliveは保存するたびにバックアップを作成し、過去1時間・1日・1週間の古いバックアップを保持します。FileメニューのOpen Backup Fileから開けます。"
+      "h": "421f209ff600",
+      "t": "7年間 Kdenlive でドキュメンタリーを作ってきた編集者もいれば、Premiere Pro より作業を失うことが少なかったと報告した編集者もいました。以前のバージョンでクラッシュしたと報告した人もいます。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
-      "h": "37e520525b62",
-      "t": "**クラッシュ復旧はテストしていない**ため、編集のどれだけが戻るかは言えない。"
+      "h": "2025d389af2c",
+      "t": "クラッシュリカバリーは試していないため、最後に保存した時点からどれくらい作業を取り戻せるかは言えません。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
-      "h": "20cfaaf45ce3",
-      "t": "Kdenliveで本格的なカラー調整はできますか？"
+      "h": "dab75bc0baf8",
+      "t": "色深度を損なわずに 10-bit フッテージをグレーディングできますか？"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
       "h": "7c1fc24982ce",
       "t": "Kdenliveの「Color」レイアウトです。凍った滝の静止画の横に赤、緑、青のスコープとベクトルスコープがあり、右側に3つのカラーホイールが表示されています"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
-      "h": "55844aa1427c",
-      "t": "**うん。ほとんどの動画では可能だが、10ビット素材は余分な階調を失うことがある。** 別々のホイールでシャドウ、中間調、ハイライトを変更でき、スコープは各調整が画像に与える影響を示す。"
+      "h": "a9e2b8b5ec79",
+      "t": "**エフェクトやトランジションを追加すると、10-bit フッテージの余分な色深度を失うことがあります。** シャドウ、中間調、ハイライトは別々のホイールで変更でき、スコープが各調整の映像への影響を示します。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
       "h": "633ceedbdb38",
       "t": "明るい部分がすでに上限に達していれば、ショット全体を明るくすると淡い空が白飛びする可能性があるとわかります。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
-      "h": "c43f40d7a20f",
-      "t": "**スコープを見ながら、勘に頼らず2つのショットの色を合わせられます。** あらかじめ用意されたルック、LUT も読み込めます。"
+      "h": "e0a7236201f4",
+      "t": "スコープは2つのカットの色を合わせるのにも役立ちます。あらかじめ用意されたルックである LUT を読み込むこともできます。"
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
-      "h": "a159adb09cb8",
-      "t": "**後で色を詰めるために10ビットで撮影しても、割に合わないことがある。** 完成した動画 "
+      "h": "4e047e041711",
+      "t": "Kdenlive のエクスポートガイドによれば、完成した動画は "
     },
     "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
       "h": "b96dc6c96435",
@@ -635,6 +635,10 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "クラッシュの報告は公開投稿やレビューから集めました。こちらでは再現していません。"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "ビデオトラック V1 に並んだデモクリップ3本の Kdenlive で、中央のクリップを削除するとタイムラインに空白が残り、Undo を押すとクリップが復元されタイムラインの先頭に戻ります"
     }
   }
 }

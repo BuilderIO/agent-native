@@ -31,25 +31,23 @@
  * asserted against the shipped runtime rather than mimed with a fake browser.
  */
 import assert from "node:assert/strict";
-import { spawn, type ChildProcessWithoutNullStreams } from "node:child_process";
+import { spawn, type ChildProcess } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
-import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 
-import type { Browser, BrowserContext, Frame, Page } from "playwright";
+import {
+  chromium,
+  type Browser,
+  type BrowserContext,
+  type Frame,
+  type Page,
+} from "@playwright/test";
 
 import { MISSING_BROWSER_HINT } from "./playwright-browser-hint";
 
 const repoRoot = path.resolve(import.meta.dirname, "..");
-const requireFromCore = createRequire(
-  path.join(repoRoot, "packages/core/package.json"),
-);
-const { chromium } = requireFromCore(
-  "playwright",
-) as typeof import("playwright");
-
 const templateDir = path.join(repoRoot, "templates", "chat");
 const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "an-sign-in-matrix-"));
 const appPort = Number(process.env.SIGN_IN_MATRIX_SMOKE_PORT || 9351);
@@ -65,7 +63,7 @@ interface RunningApp {
   origin: string;
   basePath: string;
   appUrl: string;
-  child: ChildProcessWithoutNullStreams;
+  child: ChildProcess;
   logs: string[];
   viteReload: ViteReloadTracker;
 }
@@ -237,10 +235,7 @@ async function portIsFree(): Promise<boolean> {
   }
 }
 
-function signalProcessTree(
-  child: ChildProcessWithoutNullStreams,
-  signal: NodeJS.Signals,
-): void {
+function signalProcessTree(child: ChildProcess, signal: NodeJS.Signals): void {
   if (process.platform === "win32") {
     child.kill(signal);
     return;
@@ -343,10 +338,9 @@ function isNavigationInterruption(error: unknown): boolean {
 async function navigateAndSettle(
   page: Page,
   url: string,
-  settleMs = 6_000,
-  viteReload?: ViteReloadTracker,
-  logs?: string[],
+  app: RunningApp,
 ): Promise<string[]> {
+  const { viteReload, logs } = app;
   const seen: string[] = [];
   const listener = (frame: Frame) => {
     if (frame === page.mainFrame()) seen.push(frame.url());
@@ -354,7 +348,7 @@ async function navigateAndSettle(
   page.on("framenavigated", listener);
   try {
     for (let attempt = 0; attempt < 4; attempt += 1) {
-      const reloadAtStart = viteReload?.lastReloadAt ?? 0;
+      const reloadAtStart = viteReload.lastReloadAt;
       let interrupted = false;
       try {
         await page.goto(url, { waitUntil: "commit", timeout: 60_000 });
@@ -363,11 +357,7 @@ async function navigateAndSettle(
           throw error;
         }
         interrupted = true;
-        if (viteReload && logs) {
-          await waitForViteDepsQuiet(viteReload, logs);
-        } else {
-          await page.waitForTimeout(500);
-        }
+        await waitForViteDepsQuiet(viteReload, logs);
         try {
           await page.waitForLoadState("domcontentloaded", { timeout: 10_000 });
         } catch {
@@ -375,20 +365,23 @@ async function navigateAndSettle(
           // will preserve the original navigation error if it never settles.
         }
       }
-      if (viteReload && logs) await waitForViteDepsQuiet(viteReload, logs);
-      if (
-        viteReload &&
-        viteReload.lastReloadAt > reloadAtStart &&
-        attempt < 3
-      ) {
+      await waitForViteDepsQuiet(viteReload, logs);
+      if (viteReload.lastReloadAt > reloadAtStart && attempt < 3) {
         seen.length = 0;
         continue;
       }
       if (interrupted && page.url() !== url) continue;
       break;
     }
-    if (viteReload && logs) await waitForViteDepsQuiet(viteReload, logs);
-    await page.waitForTimeout(settleMs);
+    // The initial commit can still be the sign-in document while Vite loads the destination.
+    await page.waitForURL(
+      (next) =>
+        next.origin === app.origin &&
+        !isAuthEntryPath(next.pathname, app.basePath),
+      { waitUntil: "commit", timeout: 30_000 },
+    );
+    // fixed-sleep-ok: watch for a delayed bounce back to the sign-in page after the redirect.
+    await page.waitForTimeout(6_000);
   } finally {
     page.off("framenavigated", listener);
   }
@@ -501,34 +494,48 @@ async function runDeploySuite(
     `[${label}] sign-in must resume the original route, not the app root`,
   );
 
-  for (const entry of [
-    "/login",
-    "/signup",
-    SIGN_IN_ENTRY_PATH,
-    SIGN_IN_LEGACY_ENTRY_PATH,
-  ]) {
-    const entryPath = `${app.basePath}${entry}`;
-    const visited = await navigateAndSettle(
-      page,
-      `${app.origin}${entryPath}`,
-      6_000,
-      app.viteReload,
-      app.logs,
-    );
-    const landed = pathnameOf(page.url());
-    assert.equal(
-      isAuthEntryPath(landed, app.basePath),
-      false,
-      `[${label}] a signed-in visitor must be moved off ${entryPath}, got ${landed}`,
-    );
-    const authEntryVisits = visited.filter((url) =>
-      isAuthEntryPath(pathnameOf(url), app.basePath),
-    );
-    assert.ok(
-      authEntryVisits.length <= 1,
-      `[${label}] ${entryPath} bounced through the auth entry more than once: ${authEntryVisits.join(" -> ")}`,
+  // Observe independent redirects in parallel without shortening the bounce detection window.
+  const pages = await Promise.all([
+    page,
+    context.newPage(),
+    context.newPage(),
+    context.newPage(),
+  ]);
+  async function checkCases<T>(
+    cases: T[],
+    check: (page: Page, item: T) => Promise<void>,
+  ) {
+    const pending = cases.values();
+    await Promise.all(
+      pages.map(async (tab) => {
+        for (const item of pending) await check(tab, item);
+      }),
     );
   }
+  await checkCases(
+    ["/login", "/signup", SIGN_IN_ENTRY_PATH, SIGN_IN_LEGACY_ENTRY_PATH],
+    async (page, entry) => {
+      const entryPath = `${app.basePath}${entry}`;
+      const visited = await navigateAndSettle(
+        page,
+        `${app.origin}${entryPath}`,
+        app,
+      );
+      const landed = pathnameOf(page.url());
+      assert.equal(
+        isAuthEntryPath(landed, app.basePath),
+        false,
+        `[${label}] a signed-in visitor must be moved off ${entryPath}, got ${landed}`,
+      );
+      const authEntryVisits = visited.filter((url) =>
+        isAuthEntryPath(pathnameOf(url), app.basePath),
+      );
+      assert.ok(
+        authEntryVisits.length <= 1,
+        `[${label}] ${entryPath} bounced through the auth entry more than once: ${authEntryVisits.join(" -> ")}`,
+      );
+    },
+  );
 
   const forged: Array<[string, string]> = [
     ["nested sign-in", encodeToken(`${app.basePath}${SIGN_IN_ENTRY_PATH}`)],
@@ -543,16 +550,10 @@ async function runDeploySuite(
     ["sibling app", encodeToken("/otherapp/admin")],
     ["not a token at all", "https://evil.example/pwned"],
   ];
-  for (const [name, badToken] of forged) {
-    if (name === "sibling app" && !app.basePath) continue;
+  await checkCases(forged, async (page, [name, badToken]) => {
+    if (name === "sibling app" && !app.basePath) return;
     const target = `${app.origin}${app.basePath}${SIGN_IN_ENTRY_PATH}?c=${encodeURIComponent(badToken)}`;
-    const visited = await navigateAndSettle(
-      page,
-      target,
-      6_000,
-      app.viteReload,
-      app.logs,
-    );
+    const visited = await navigateAndSettle(page, target, app);
     const landed = pathnameOf(page.url());
     const trail = visited.map((url) => fullPathOf(url)).join(" -> ");
     assert.equal(
@@ -569,9 +570,9 @@ async function runDeploySuite(
       app.origin,
       `[${label}] forged continuation (${name}) left the origin`,
     );
-  }
+  });
 
-  await page.close();
+  await Promise.all(pages.map((tab) => tab.close()));
 }
 
 /**

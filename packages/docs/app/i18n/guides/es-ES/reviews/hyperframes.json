@@ -81,8 +81,8 @@
       "t": "**Recortar a mano puede ser pesado.** Una persona que editó un vídeo completo encontró que la línea de tiempo iba desesperadamente lenta en un ordenador Linux potente."
     },
     "rev:hyperframes:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects es la referencia para su propio formato, así que no lo probamos por separado. En General, cuenta como la nota máxima."
+      "h": "9312a55f2b27",
+      "t": "After Effects es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:hyperframes:method[1][0]": {
       "h": "6b3274f4ce67",
@@ -133,8 +133,8 @@
       "t": "HyperFrames admite vídeo, imágenes, audio y fuentes. Exporte desde After Effects lo que quiera conservar y añádalo a HyperFrames como metraje, o vuelva a crear la animación como una página."
     },
     "rev:hyperframes:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "1ad5a99adb92",
+      "t": "Admite Lottie, según HeyGen"
     },
     "rev:hyperframes:compat.table.row[1].c[1]": {
       "h": "a790dcdc51c6",
@@ -177,16 +177,16 @@
       "t": "CC BY 3.0"
     },
     "rev:hyperframes:story:new-numbers.heading": {
-      "h": "f969d68c0c49",
-      "t": "¿Puedes volver a hacer el mismo vídeo con cifras nuevas?"
+      "h": "ecf3c2eeda58",
+      "t": "¿Puedo actualizar un gráfico animado sin reconstruirlo?"
     },
     "rev:hyperframes:story:new-numbers.b[0].t[0]": {
-      "h": "90fb0088cb81",
-      "t": "**Sí, si creas el gráfico como una plantilla que obtiene las cifras de los datos.** Introduce las cifras del año que viene y cambiarán los números, las barras y el año."
+      "h": "4578848745b7",
+      "t": "**Una plantilla de gráfico puede redibujar las barras con datos nuevos.** En el informe del ferry, reemplazar las cifras de 2025 por las de 2026 cambia el año, las etiquetas y la altura de las barras."
     },
     "rev:hyperframes:story:new-numbers.b[1].t[0]": {
-      "h": "609137a6ef41",
-      "t": "El diseño se mantiene, así que no tienes que volver a crear el gráfico. Un vídeo normal no se actualiza así."
+      "h": "1d02d342477d",
+      "t": "El diseño se mantiene en su sitio. Necesitas la plantilla original para hacerlo, ya que un video exportado no puede leer las cifras nuevas."
     },
     "rev:hyperframes:story:new-numbers.b[2].img[0].alt": {
       "h": "d2245d07ee33",
@@ -197,8 +197,8 @@
       "t": "El mismo gráfico de barras con las cifras de 2026, de 520 en enero a 870 en junio"
     },
     "rev:hyperframes:story:new-numbers.b[3].t[0]": {
-      "h": "3f9dba1c7913",
-      "t": "**Eso viene bien para un informe semanal de ventas**, o para una presentación que preparas para cada persona de una lista. Si solo necesitas el vídeo una vez, crear una plantilla supone trabajo extra."
+      "h": "f6ea2615aaa2",
+      "t": "Una plantilla ahorra tiempo en un informe semanal de ventas o en una introducción personalizada para cada persona de una lista. Si solo necesitas el video una vez, crear una plantilla es trabajo extra."
     },
     "rev:hyperframes:story:new-numbers.credit[0]": {
       "h": "c707ee4ecc24",
@@ -419,6 +419,10 @@
     "rev:hyperframes:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "Cómo lo medimos y cada prueba"
+    },
+    "rev:hyperframes:story:without-code.clip.alt": {
+      "h": "2917a143a5e2",
+      "t": "La vista previa de HyperFrames Studio de una tarjeta de título Autumn show donde al hacer clic en el título se abren sus ajustes del Inspector, editar el texto a Winter show y el tamaño de 58px a 76px actualiza la vista previa en vivo, y restaurar Autumn show a 58px deselecciona el título"
     }
   }
 }

@@ -124,7 +124,7 @@ export const filmcraft: AppGuide = {
         },
         {
           text: [
-            "You get the cuts without the pictures, and showing FilmCraft where to find the footage didn’t bring ours back. In this one, the clip plays on the left, but the edit can’t use it.",
+            "The cuts came across without the pictures. Relinking the footage didn’t bring the pictures back to the timeline.",
           ],
         },
         {
@@ -186,7 +186,7 @@ export const filmcraft: AppGuide = {
       kind: "images",
       id: "color",
       heading: "Can FilmCraft grade a shot without plug-ins?",
-      body: "**For basic correction, yes.** The scopes sit beside the shot, as they do in Premiere, so you can watch the highlights while you adjust the picture.\n\nThere are separate wheels for shadows, midtones and highlights, though we’ve only looked at the scopes.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
+      body: "**Watch the scopes as you adjust the shot.** In FilmCraft’s web editor, moving the Temperature slider changes the color of the mountains and shifts the red and blue graphs beside the picture.\n\nThe Mac screenshots show the same waterfall in both editors. FilmCraft also has separate wheels for shadows, midtones and highlights. We haven’t tried those wheels.\n\n**A look that depends on an OpenFX plug-in needs rebuilding**, because FilmCraft can’t load one.",
       images: [
         {
           label: "FilmCraft",
@@ -200,6 +200,7 @@ export const filmcraft: AppGuide = {
         },
       ],
       credit: [...creditParts([works.fjords])],
+      clip: filmcraftColorClip,
     },
     {
       kind: "images",
@@ -218,8 +219,8 @@ export const filmcraft: AppGuide = {
     {
       kind: "images",
       id: "audio",
-      heading: "Does FilmCraft have a proper sound mixer?",
-      body: "**Yes, and it will look familiar from Premiere.** You can lower the music under a voice as it plays, then fix the fader moves on the timeline. We haven’t recorded a mix ourselves.\n\n**Audio plug-ins stay behind.** FilmCraft can’t load VST3 or Audio Units, so a mix that depends on them needs rebuilding.",
+      heading: "Can I lower the music as someone starts speaking?",
+      body: "As in Premiere, **you can lower the music during playback and edit the fader moves on the timeline.** We haven’t recorded a mix ourselves.\n\n**Audio plug-ins stay behind.** FilmCraft can’t load VST3 or Audio Units, so a mix that depends on them needs rebuilding.",
       images: [
         {
           label: "FilmCraft",
@@ -318,7 +319,7 @@ export const filmcraft: AppGuide = {
       "In Premiere Pro 27.0.1 we tried captions, SRT files, color controls, keyframes, a mask on one frame and timeline import. We checked its other controls in menus and documentation.",
     ],
     [
-      "Premiere Pro is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Premiere Pro is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
   ],
   questions: [

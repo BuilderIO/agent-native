@@ -133,8 +133,8 @@
       "t": "Ghostty 搜尋 reftable 的框，有四個符合項中一個以橘色挑出，其餘是黃色"
     },
     "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty 列出 harbor 檔案與三項通過的檢查。視窗切成兩半，右邊是新提示符，然後右邊關閉。"
+      "h": "9d542298efef",
+      "t": "Ghostty 畫面顯示專案檔案清單及三項通過的檢查項目。視窗分成兩欄，右側執行 git status，分隔線拉寬後返回原位，接著右側窗格關閉。"
     },
     "alt:warp:app:ghostty.slides[2].alt": {
       "h": "655e7d347a56",
@@ -721,8 +721,8 @@
       "t": "Lobsters，2026"
     },
     "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "6bc431f42149",
-      "t": "Ghostty 列出 harbor 檔案與三項通過的檢查。視窗切成兩半，右邊是新提示符，然後右邊關閉。"
+      "h": "9d542298efef",
+      "t": "Ghostty 畫面顯示專案檔案清單及三項通過的檢查項目。視窗分成兩欄，右側執行 git status，分隔線拉寬後返回原位，接著右側窗格關閉。"
     }
   }
 }

@@ -1,4 +1,12 @@
-import { clipSlide, mermaidTickets, mermaidPicture } from "../clips";
+import {
+  clipSlide,
+  mermaidFlowchartEdit,
+  mermaidTickets,
+  mermaidPicture,
+  mermaidSequence,
+  mermaidDatabase,
+  mermaidPictureExport,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { works } from "../works";
 
@@ -67,7 +75,7 @@ export const mermaid: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "The grade covers only opening Mermaid files. We haven’t verified what survives a move from Lucidchart.",
+        "The grade covers only opening Mermaid files. We found no direct way to move a diagram here from Lucidchart.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -80,7 +88,12 @@ export const mermaid: AppGuide = {
         {
           app: "Mermaid text into Lucidchart",
           cells: [
-            { status: "unknown", text: "Documented, not tested here" },
+            {
+              status: "partial",
+              text: "Paid plans, per Lucid",
+              source:
+                "https://help.lucid.co/hc/en-us/articles/29549366940948-Diagram-as-code-with-Mermaid-in-Lucidchart",
+            },
             "Lucid says paid Lucidchart users can paste supported Mermaid text and edit it as code. “Disconnect from code” turns the diagram into shapes they can move. Swimlanes aren’t on Lucid’s supported list. We haven’t tested this.",
           ],
         },
@@ -88,7 +101,7 @@ export const mermaid: AppGuide = {
           app: "Lucidchart diagrams back to Mermaid",
           cells: [
             { status: "partial", text: "Via Lucid MCP, not tested" },
-            "Lucidchart’s export menu doesn’t list Mermaid. Lucid’s MCP server can export a diagram as Mermaid code to save as .mmd, but we didn’t try that route.",
+            "Lucidchart’s export menu doesn’t list Mermaid, and in our test there was no file this editor could open. Lucid’s MCP server can export a diagram as Mermaid code to save as .mmd, but we didn’t try that route.",
           ],
         },
         {
@@ -196,15 +209,16 @@ export const mermaid: AppGuide = {
           ],
         },
       ],
+      clip: mermaidSequence,
     },
     {
       kind: "story",
       id: "flowchart",
-      heading: "Can Mermaid draw a tidy flowchart?",
+      heading: "What happens when a team adds a step to a flowchart?",
       blocks: [
         {
           text: [
-            "**Separate lanes for each team make it clear who takes over at each decision.** Lucidchart gives you more control if you need to position each box yourself.",
+            "**Mermaid rearranges the boxes as you edit the text.** In this flight delay plan, separate lanes show what happens to operations, crew and passengers at each decision.",
           ],
         },
         {
@@ -219,9 +233,12 @@ export const mermaid: AppGuide = {
           ],
         },
         {
-          text: ["Add a step and Mermaid makes room for it."],
+          text: [
+            "Lucidchart gives you more control if you need to position each box yourself.",
+          ],
         },
       ],
+      clip: mermaidFlowchartEdit,
     },
     {
       kind: "story",
@@ -255,6 +272,7 @@ export const mermaid: AppGuide = {
           ],
         },
       ],
+      clip: mermaidDatabase,
       credit: [
         "Sources: ",
         {
@@ -308,6 +326,7 @@ export const mermaid: AppGuide = {
           ],
         },
       ],
+      clip: mermaidPictureExport,
       credit: [
         "Sources: ",
         {

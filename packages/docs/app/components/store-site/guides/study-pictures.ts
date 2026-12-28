@@ -105,6 +105,32 @@ export function withStudyPictures(
 
 const file = (src: string) => src.split("?")[0] ?? src;
 
+const sameAsset = (a: string | undefined, b: string | undefined) =>
+  Boolean(a && b && file(a) === file(b));
+
+/** Reuse an already-localized alt when the review carries the same clip asset. */
+function localizedClip(review: AppGuide, clip: StudyClip): StudyClip {
+  const matches = (candidate: StudyClip | undefined) =>
+    Boolean(
+      candidate &&
+      (sameAsset(candidate.src, clip.src) ||
+        sameAsset(candidate.poster, clip.poster)),
+    );
+  const slides = review.pairs ? [review.pairs.slides[0]] : review.slides;
+  for (const slide of slides) {
+    if (matches(slide.clip) && slide.clip) {
+      return { ...clip, alt: slide.clip.alt };
+    }
+    if (sameAsset(slide.src, clip.poster)) {
+      return { ...clip, alt: slide.alt };
+    }
+  }
+  if (review.window && sameAsset(review.window.src, clip.poster)) {
+    return { ...clip, alt: review.window.alt };
+  }
+  return clip;
+}
+
 export function reviewMedia(review: AppGuide) {
   const original = reviewOriginal(review);
   const used = new Set<string>();
@@ -123,10 +149,22 @@ export function reviewMedia(review: AppGuide) {
         : study.images;
     for (const image of images) remember(image.src);
     if (study.kind === "edit") remember(study.original.src);
-    else if (study.clip) remember(study.clip.poster);
+    else if (study.clip) {
+      remember(study.clip.poster);
+      remember(study.clip.src);
+    }
   }
-  if (review.clip) remember(review.clip.poster);
-  const clip = appClip(review);
+  if (review.clip) {
+    remember(review.clip.poster);
+    remember(review.clip.src);
+  }
+  const candidateClip = appClip(review);
+  const clip =
+    candidateClip &&
+    !used.has(file(candidateClip.poster)) &&
+    !used.has(file(candidateClip.src))
+      ? localizedClip(review, candidateClip)
+      : undefined;
   const app = (review.pairs ? [review.pairs.slides[0]] : review.slides).filter(
     available,
   );
@@ -143,9 +181,20 @@ export function reviewMedia(review: AppGuide) {
             Number(a.src === review.originalLead),
         )
   ).filter(available);
+  const reviewWindow =
+    review.window && !used.has(file(review.window.src))
+      ? review.window
+      : undefined;
+  const openingFromWindow = openingWindow({
+    id: review.id,
+    ...(reviewWindow && { window: reviewWindow }),
+    opensWithClip: !!clip,
+  });
   const first =
     review.pairs?.windows[0] ??
-    openingWindow({ ...review, opensWithClip: !!clip }) ??
+    (openingFromWindow && clip && sameAsset(openingFromWindow.src, clip.poster)
+      ? { ...openingFromWindow, alt: clip.alt }
+      : openingFromWindow) ??
     opening(app[0]);
   const second =
     review.pairs?.windows[1] ??

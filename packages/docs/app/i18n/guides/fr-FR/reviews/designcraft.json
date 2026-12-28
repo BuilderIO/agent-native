@@ -105,8 +105,8 @@
       "t": "Nous avons utilisé DesignCraft 0.22.0 pour le web, la version disponible ici. Nous avons vérifié l'import .indd et le PDF/X avec l'outil en ligne de commande séparé 0.23.0. Les quatre fichiers .indd s'y sont ouverts, mais chacun a perdu du texte : sans les polices originales, le texte ne tenait plus en 24 endroits dans un prospectus, et même avec les polices et images originales, trois cadres tronquaient du texte dans un livret de 28 pages."
     },
     "rev:designcraft:method[1][0]": {
-      "h": "9a54990ef9e8",
-      "t": "InDesign est la référence pour son propre format, nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans la catégorie Global."
+      "h": "efc4a616a151",
+      "t": "InDesign sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:designcraft:method[2][0]": {
       "h": "c77a78296f3b",
@@ -157,12 +157,12 @@
       "t": "Le choix du dossier d’images a restauré les images manquantes, mais DesignCraft les a intégrées au fichier. Les images EPS sont restées introuvables."
     },
     "rev:designcraft:story:missing-text.heading": {
-      "h": "aba7af3fdb4b",
-      "t": "DesignCraft gère-t-il bien les longs articles ?"
+      "h": "3a30a1b7efc0",
+      "t": "Le texte se réorganise-t-il au fur et à mesure que je déplace une image ?"
     },
     "rev:designcraft:story:missing-text.b[0].t[0]": {
-      "h": "4d2c90fefd4a",
-      "t": "**Vous pouvez déplacer une image même après la mise en page de l’article.** Regardez les colonnes se resserrer d’un côté du tableau et remplir l’espace laissé libre."
+      "h": "4ef76f12a95b",
+      "t": "**Les colonnes se réorganisent au fur et à mesure que vous déplacez la peinture.** Les lignes raccourcissent du côté vers lequel elle se déplace et remplissent l’espace qu’elle laisse derrière elle."
     },
     "rev:designcraft:story:missing-text.b[1].t[0]": {
       "h": "84f6295b13d9",
@@ -181,8 +181,8 @@
       "t": "Puis-je réutiliser une ancienne mise en page InDesign ?"
     },
     "rev:designcraft:story:open-indd.b[0].t[0]": {
-      "h": "e6396b78187c",
-      "t": "**Les fichiers .indd importés perdaient du texte.** L’outil d’importation séparé de DesignCraft a ouvert les quatre fichiers que nous avons essayés, et chacun a perdu du texte."
+      "h": "deb83454920a",
+      "t": "L’outil d’importation distinct de DesignCraft a ouvert les quatre fichiers .indd que nous avons essayés. **Chaque fichier a perdu du texte.**"
     },
     "rev:designcraft:story:open-indd.b[1].t[0]": {
       "h": "3674253b0053",
@@ -193,8 +193,8 @@
       "t": "DesignCraft supprime aussi les notes de fin sans avertissement, et il ne peut pas enregistrer à nouveau en .indd."
     },
     "rev:designcraft:story:styles.heading": {
-      "h": "b92c736705f9",
-      "t": "Est-il facile de modifier le style d’une mise en page ?"
+      "h": "aba0aba645bb",
+      "t": "Puis-je changer toutes les titres d’un bulletin d’une seule fois ?"
     },
     "rev:designcraft:story:styles.b[0].t[0]": {
       "h": "9d5b1fd76de7",
@@ -393,12 +393,12 @@
       "t": "Comparer l’alternative gratuite à InDesign"
     },
     "orig:indesign:win.alt": {
-      "h": "65fb5a69c25a",
-      "t": "La fiche de travail Open-o-Meter réalisée dans InDesign, avec dix questions en rouge et une échelle allant de totalement fermé à totalement ouvert"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027 avec une photo de la cathédrale de São Paulo sur la page de gauche et le cadre du titre sélectionné au-dessus de deux colonnes de texte sur la droite"
     },
     "orig:indesign:slides[0].alt": {
-      "h": "65fb5a69c25a",
-      "t": "La fiche de travail Open-o-Meter réalisée dans InDesign, avec dix questions en rouge et une échelle allant de totalement fermé à totalement ouvert"
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027 avec une photo de la cathédrale de São Paulo sur la page de gauche et le cadre du titre sélectionné au-dessus de deux colonnes de texte sur la droite"
     },
     "orig:indesign:perf.summary": {
       "h": "4d4e7318c253",
@@ -503,6 +503,14 @@
     "rev:designcraft:story:open-indd.b[4].t[0]": {
       "h": "0e238a86cb4d",
       "t": "Si vous utilisez l’application de cette page, demandez aussi une copie IDML. C’est le format que nous avons vérifié ici."
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "Boîte de dialogue d’export de l’application web DesignCraft avec le préréglage Commercial Printing où PDF/X Standard commence à None et la sélection de PDF/X-4 change l’étiquette Preset en Custom, puis Annuler ferme la boîte sans exporter"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "Édition web de DesignCraft ouvrant Window, Utilities et Data Merge affichant No data source, où cliquer Select Data Source n’ouvre aucun sélecteur de fichiers et affiche le message Pass csv, rows, or bytes from the control channel, puis fermer le panneau restaure la mise en page de l’invitation"
     }
   }
 }

@@ -105,8 +105,8 @@
       "t": "**Illustrator 和 VectorCraft 開啟詳細地圖的速度大致相同**，SVG-Edit 慢了大約一秒。若只是簡單標誌，你可能比較不容易注意到差異。\n\n**將檔案存為 SVG 時，三款應用程式都感覺很快**，VectorCraft 稍微領先一點。"
     },
     "rev:vectorcraft:method[0][0]": {
-      "h": "4b9fcecc5b6f",
-      "t": "Illustrator 是自家格式的參考標準，因此我們沒有另外測試。在整體評分中，它獲得滿分。"
+      "h": "7f3993414f0b",
+      "t": "Illustrator 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:vectorcraft:method[1][0]": {
       "h": "662ae0ae1f37",
@@ -125,8 +125,8 @@
       "t": "您的 Illustrator 檔案能在 VectorCraft 中開啟嗎？"
     },
     "rev:vectorcraft:compat.body": {
-      "h": "27e0beba83f9",
-      "t": "**圖層和即時效果存回 .ai 時可能改變**，而且匯出的 20 個 SVG 中有 8 個在 Illustrator 中恢復失敗（有一個情況不明）。"
+      "h": "b5838ee592ab",
+      "t": "**如果你需要圖層和即時效果，就保留原始的 .ai 檔案。** 存回 .ai 時，兩者都可能改變。"
     },
     "rev:vectorcraft:compat.evidence": {
       "h": "5475403f046b",
@@ -137,8 +137,8 @@
       "t": "您提供的檔案"
     },
     "rev:vectorcraft:compat.table.takeaway": {
-      "h": "3c0a4ef2a5d8",
-      "t": "**筆刷和效果可能被平面化成普通形狀**，而且匯出的 20 個 SVG 中只有 11 個在 Illustrator 中完整返回。"
+      "h": "6b5b9e4172b5",
+      "t": "**筆刷和效果可能會被壓平為普通圖形。** 即使是 SVG，在 Illustrator 中重新開啟時，文字後面也可能出現粉紅色小方塊。"
     },
     "rev:vectorcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -169,16 +169,16 @@
       "t": "20 個檔案中有 11 個通過"
     },
     "rev:vectorcraft:compat.table.row[2].c[1]": {
-      "h": "978d0d672b61",
-      "t": "**文字後面的粉紅色方塊**，以及地圖純色區域上的細線，是那八張失敗圖稿中最常見的兩個問題。"
+      "h": "abcb9876eaee",
+      "t": "八張圖稿失敗，一張很難判斷。最常見的問題是**文字後面的粉紅色方塊**，以及地圖實色區域上的細線。"
     },
     "rev:vectorcraft:story:logo.heading": {
       "h": "284ecc5414fa",
       "t": "能用簡單形狀做出標誌嗎？"
     },
     "rev:vectorcraft:story:logo.b[0].t[0]": {
-      "h": "4c72944add2e",
-      "t": "**您可以用簡單形狀製作標誌，之後仍能調整各個部分。**這些部分會保持分開，直到您使用 Pathfinder 將它們合併，或從一個形狀中剪去另一個形狀；SVG-Edit 無法做到這一步。"
+      "h": "a6013bbf5ef6",
+      "t": "**你可以用簡單形狀組出 Logo，同時還能調整各個元件。** 把太陽放在獨立圖層時，你可以把它移到山後，又不會動到山脊線。Pathfinder 可以把形狀接合起來，或從一個形狀中切去另一個，這一步 SVG-Edit 做不到。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].alt": {
       "h": "d964d337df39",
@@ -189,24 +189,24 @@
       "t": "如果客戶只需要檢視或列印標誌，請交付 PDF。如果客戶需要可編輯的 .ai 檔案，請使用 Illustrator 完成工作。"
     },
     "rev:vectorcraft:story:pen-tablet.heading": {
-      "h": "16240e9f2126",
-      "t": "您的繪圖筆能正常使用嗎？"
+      "h": "d63cdb6b2e3e",
+      "t": "VectorCraft 的壓感筆反應有多可靠？"
     },
     "rev:vectorcraft:story:pen-tablet.b[0].t[0]": {
-      "h": "69ec2f3b77bc",
-      "t": "**繪圖平板仍有未處理的錯誤回報。** VectorCraft 錯誤追蹤器上的人回報點擊漏接、線條忽略筆壓，不過一名 Linux 使用者表示，更新已修復他的問題。"
+      "h": "03eb9ca5801b",
+      "t": "**有些平板使用者反映，用力按壓對線條粗細沒有任何影響。**VectorCraft 的錯誤追蹤系統也有漏點選的回報。一位 Linux 使用者表示，更新修復了他的問題。"
     },
     "rev:vectorcraft:story:pen-tablet.b[1].t[0]": {
       "h": "61b67bb4bca0",
       "t": "我們自己尚未測試過平板。使用者也回報，在 Mac 上重新對應圖層堆疊快捷鍵，以及在信封變形後控制點卡住的問題。"
     },
     "rev:vectorcraft:story:trace-a-photo.heading": {
-      "h": "3012de4c1e01",
-      "t": "影像描摹的效果夠好嗎？"
+      "h": "1ad1cccb0056",
+      "t": "描摹後的圖像與原圖有多相近？"
     },
     "rev:vectorcraft:story:trace-a-photo.body": {
-      "h": "2bd6de1c8f2e",
-      "t": "**描摹對於風格化圖稿的效果，優於忠實複製。** 顏色可能會偏掉，細節可能會看起來斑駁，就像這隻蝴蝶，橙色變成了棕色。\n\n「擴展」可讓你重新為個別形狀上色，但在一張繁忙的照片上這會很慢。VectorCraft 建議從寬度不超過 1,500 像素的圖像開始。"
+      "h": "bda581d18317",
+      "t": "**描摹後，蝴蝶的橘色變成了棕色。**細節也可能看起來斑駁。這讓描摹更適合作為風格化插畫的起點，而非忠實複本。\n\n「展開」功能可以讓您為個別圖形換色，但在內容繁複的照片上會很慢。VectorCraft 建議從寬度不超過 1,500 像素的圖像開始。"
     },
     "rev:vectorcraft:story:trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -241,8 +241,8 @@
       "t": "我可以把 VectorCraft 檔案交給使用 Illustrator 的人嗎？"
     },
     "rev:vectorcraft:qa[2][1]": {
-      "h": "b2b3787d1aa5",
-      "t": "**PDF 可以用於檢視或列印**，而匯出的 20 個 SVG 中有 11 個在 Illustrator 中完整返回。VectorCraft 也能儲存 .ai 檔案，不過圖層和效果可能會遺失。"
+      "h": "123c1e597f7d",
+      "t": "**傳送 PDF 供觀看或列印。** 要編輯時，請留意 .ai 檔案中缺少的圖層和效果，以及 SVG 中的雜線或方塊。"
     },
     "rev:vectorcraft:qa[2][2]": {
       "h": "d5c8e608b514",
@@ -369,8 +369,8 @@
       "t": "描繪照片後，可以只編輯一種顏色嗎？"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.body": {
-      "h": "6ed41a43bf00",
-      "t": "**展開描圖後，就能編輯個別色塊。**我們在 VectorCraft 中將蝴蝶翅膀上的一個色塊改了顏色。16 色描圖把橘色改成棕色，也讓細節出現斑點。我們使用的照片寬 2,000 像素，超過應用程式建議的 1,500 像素。"
+      "h": "d2785154a93a",
+      "t": "**展開描摹後，每個獨立色塊都變得可編輯**，不過顏色可能偏移，細節也可能看起來斑駁。VectorCraft 把蝴蝶翅膀上的橙色色塊變成了棕色。我們的照片寬 2,000 像素，高於應用程式建議的 1,500 像素。"
     },
     "orig:illustrator:st:vectorcraft-trace-a-photo.img[0].alt": {
       "h": "d12dbbf84d84",
@@ -385,8 +385,8 @@
       "t": "在 Agent-Native 中，有兩個唯讀模組可協助您在匯出前修整圖示：「Compare gaps」會標示一排或一列形狀中不尋常的間距；「Flag fractional edges」會框出邊緣落在匯出比例下非整數像素位置的形狀。"
     },
     "rev:vectorcraft:story:print-and-type.heading": {
-      "h": "e8c0b2e5ca0b",
-      "t": "它處理字體排版、印刷檔案和自動化的表現如何？"
+      "h": "6441423ad246",
+      "t": "我能為印刷準備設計嗎？"
     },
     "rev:vectorcraft:story:print-and-type.b[0].t[0]": {
       "h": "1e75e3e6c465",
@@ -455,6 +455,26 @@
     "hl:vectorcraft[2].source": {
       "h": "0e606e5ba20f",
       "t": "Signs101, 2026"
+    },
+    "orig:illustrator:win.alt": {
+      "h": "e9645ce91f5f",
+      "t": "Adobe Illustrator，畫面顯示山湖海報上選取了一艘帆船，圖層面板已開啟"
+    },
+    "rev:vectorcraft:story:logo.clip.alt": {
+      "h": "43334330dc47",
+      "t": "VectorCraft 中的 Summit.svg，顯示層疊的山脊和對齊目標中點的太陽；圖層面板中保留了個別向量路徑。"
+    },
+    "rev:vectorcraft:story:print-and-type.clip.alt": {
+      "h": "14dc8d77b324",
+      "t": "VectorCraft 0.25.3 顯示開啟 Separations Preview 的多彩 CMYK 海報，關閉 Magenta、Yellow 和 Black 色板後僅 Cyan 保持活動，畫布呈現單色色板密度，再將四個色板全部開啟恢復全彩"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
+      "h": "60aa4ecd2aac",
+      "t": "VectorCraft Separations Preview 面板細節，僅 Cyan 眼睛處於活動狀態，旁邊是深色滿濃度的 Cyan 色板圓形部分"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
+      "h": "a40174995a7d",
+      "t": "Cyan 色板細節"
     }
   }
 }

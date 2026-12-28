@@ -409,24 +409,24 @@
       "t": "沒有列出 TablePlus 匯入"
     },
     "alt:tableplus:compat.table.row[0].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "此處未檢查"
+      "h": "59c11a68e9ea",
+      "t": "未列出 TablePlus 查詢匯入"
     },
     "alt:tableplus:compat.table.row[0].c[2]": {
       "h": "88936f44ef72",
       "t": "重新設定連線，或從 CSV 匯入詳細資料。"
     },
     "alt:tableplus:compat.table.row[1].c[0]": {
-      "h": "7cc295762a9c",
-      "t": "此處未檢查"
+      "h": "92b7cdebbaa1",
+      "t": "未列出 TablePlus 匯入"
     },
     "alt:tableplus:compat.table.row[1].c[1]": {
-      "h": "7cc295762a9c",
-      "t": "此處未檢查"
+      "h": "92b7cdebbaa1",
+      "t": "未列出 TablePlus 匯入"
     },
     "alt:tableplus:compat.table.row[1].c[2]": {
-      "h": "19baeeb0e36e",
-      "t": "我們沒有確認 DbGate 是否能匯入其中任何一項，因此**請預留時間重新設定**。"
+      "h": "38e6860a2de8",
+      "t": "DbGate 未列出 TablePlus 匯入，因此請**預留時間重新設定兩者**。"
     },
     "alt:tableplus:cred[0].text": {
       "h": "4cb990cdb5df",
@@ -852,10 +852,6 @@
       "h": "2497bb486b07",
       "t": "2026 年 12 月 24 日 · 我們在同一個 MySQL 8.4.9 資料庫上，為四項工作計時：執行聯結、載入 50,000 列、把 2,000,000 列匯出為 CSV，以及列出 5,000 張表。我們沒有計時啟動應用程式、輸入查詢、編輯資料或其他資料庫的時間。TablePlus 27.6.0（免費版）和 DBeaver 26.3.1 在一部搭載 M2 Pro、16 GB、macOS 26.5.2 的 MacBook Pro 上執行。三輪，輪流先開始。每次計時從我們的點擊或按鍵起算，直到結果出現在螢幕上；匯出則到檔案完成為止。TablePlus 在免費版中執行，允許兩個分頁。我們在測試前關閉了它的自動更新。TablePlus 沒有列數限制，DBeaver 設為最多載入 50,000 列。列出 5,000 張表這項工作之前，兩款應用程式都已連線到資料庫。選擇匯出選項與輸入檔名不在計時時間內。那讓 TablePlus 每次匯出少算約 9 秒，DBeaver 約 14 秒，包含我們自己的檢查。匯出以檔案完成為止，不以應用程式顯示訊息為準。兩個檔案大小相差約 2%，因為 DBeaver 會在日期和欄位名稱周圍加引號。兩者都有正確的 2,000,000 列。在第 2 輪與第 3 輪中，我們檢查圖片中的遮蓋物遮住了 DBeaver 結果的一小部分，第一位圖片讀者對兩張圖片無法決定。第二位讀者接受了它們，正如我們的規則允許。在實務上，TablePlus 一項工作結束附近的圖片間隔太遠。我們重跑了那項工作的練習，沒有重跑計數輪次。一步驟中我們只檢查一次。"
     },
-    "cmp:tableplus:trial.gn[DBeaver]": {
-      "h": "154d9fde0a87",
-      "t": "DBeaver 的速度評級來自 PostgreSQL，不是這些 MySQL 時間。"
-    },
     "cmp:tableplus:qa[0][0]": {
       "h": "6f39956c5b15",
       "t": "TablePlus 有免費版嗎？"
@@ -944,9 +940,13 @@
       "h": "92b9c0aebd29",
       "t": "DBeaver 中以樹狀結構顯示的查詢計畫，每個步驟都列有成本。"
     },
-    "cmp:tableplus:speed[DbGate]": {
-      "h": "7a35ec20d099",
-      "t": "DbGate 的速度評等來自它與 DataGrip 比較的測試，不是 TablePlus。"
+    "cmp:tableplus:add[0].summary": {
+      "h": "34eb202c2453",
+      "t": "**DbGate 在不到八秒內匯出了兩百萬列資料。TablePlus 花了約 23 秒。** 執行連接查詢和瀏覽 50,000 列資料的時間在兩個應用程式中大致相同。我們的畫面檢查間隔太久，無法判定這兩項作業的勝者。"
+    },
+    "cmp:tableplus:add[0].method": {
+      "h": "971a57a4846d",
+      "t": "2026 年 12 月 27 日，我們在執行 macOS 26.6.2 的同一台 Mac 上，使用同一個本機 MySQL 8.4.9 商店資料庫，操作 DbGate Community 7.4.0 和 TablePlus 27.6.0 (build 868)。我們採用三次執行的中間時間，TablePlus 連接查詢則採用五次的中間時間。查詢時，我們等待畫面上出現穩定結果，這可能多花幾秒。檢視表格時，我們還跳到最後一列並點按一個儲存格。匯出計時從開啟匯出選單開始，直到完整 CSV 檔案最後寫入完成為止。TablePlus 的評級沿用其在 DBeaver 獨立測試中的評級。"
     }
   }
 }

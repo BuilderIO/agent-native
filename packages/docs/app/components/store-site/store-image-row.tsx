@@ -1,3 +1,4 @@
+import { useT } from "@agent-native/core/client/i18n";
 import { IconChevronLeft, IconChevronRight, IconX } from "@tabler/icons-react";
 import { useRef, useState } from "react";
 
@@ -47,6 +48,13 @@ export function ImageRow({
   /** Two thirds of the page, beside its text, so two pictures fit in a row. */
   beside?: boolean | undefined;
 }) {
+  const t = useT();
+  function imageLabel(label: string) {
+    const [, app, mod] = /^(.+) with the (.+) mod$/.exec(label) ?? [];
+    return app && mod
+      ? t("guideSections.appWithMod", { app, mod, defaultValue: label })
+      : label;
+  }
   const [open, setOpen] = useState<number | null>(null);
   const opener = useRef<HTMLAnchorElement | null>(null);
   // Phones stack these, because half a phone is too small to read a screenshot.
@@ -69,7 +77,7 @@ export function ImageRow({
         {images.map(({ label, detail, src, alt, width, height, clip }, i) => (
           <figure key={src} className="m-0 grid min-w-0 content-end gap-2">
             <figcaption className="flex min-h-5 flex-wrap items-center gap-x-1.5 text-xs font-medium sm:text-sm">
-              <EditorLabel name={label} /> {detail}
+              <EditorLabel name={imageLabel(label)} /> {detail}
               <PictureCredit src={src} />
             </figcaption>
             {clip ? (
@@ -129,7 +137,7 @@ export function ImageRow({
           >
             <div className="flex items-center justify-between gap-4 text-white">
               <DialogTitle className="m-0 flex min-w-0 flex-wrap items-center gap-1.5 text-sm font-medium text-white! sm:text-base">
-                <EditorLabel name={shown.label} /> {shown.detail}
+                <EditorLabel name={imageLabel(shown.label)} /> {shown.detail}
               </DialogTitle>
               <div className="flex shrink-0 gap-2">
                 {images.length > 1 && (

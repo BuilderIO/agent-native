@@ -1,4 +1,11 @@
 import { chatPerformance } from "../chatgpt-chat";
+import {
+  openWebuiAnotherTry,
+  openWebuiBringChats,
+  openWebuiDocuments,
+  openWebuiExtraSetup,
+  openWebuiSwitchModel,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -75,12 +82,29 @@ export const openWebui: AppGuide = {
     {
       kind: "story",
       id: "models-and-tools",
-      heading:
-        "Can one Open WebUI setup serve several models, tools and people?",
+      heading: "Can I switch models in the middle of a chat?",
       blocks: [
         {
           text: [
-            "**Yes, you can switch models mid-chat, save reusable assistants and share one server across a household or team.** Type /model to change which model answers next without starting a new thread.",
+            "**Type /model to choose which model answers next.** You can keep the conversation in the same thread.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "The /model command",
+              src: "/store-preview/guides/open-webui/model-command.webp",
+              alt: "Typing /model in the chat shows the Model command",
+              width: 342,
+              height: 156,
+            },
+            {
+              label: "The model picker",
+              src: "/store-preview/guides/open-webui/model-picker.webp",
+              alt: "Open WebUI’s model picker with Qwen 2.5 7B selected",
+              width: 320,
+              height: 146,
+            },
           ],
         },
         {
@@ -100,12 +124,12 @@ export const openWebui: AppGuide = {
               text: "scheduled automations",
               href: "https://docs.openwebui.com/features/automations/",
             },
-            ". Users also report sharing a home server with family accounts and connecting MCP tools for a team.",
+            ". Some people share a server with family or connect MCP tools for their team.",
           ],
         },
         {
           text: [
-            "**The catch:** Self-hosting is heavier than a plain chat window. Users reported abandoning large Docker downloads and seeing nearly a gigabyte of memory use even with all models hosted elsewhere, and a shared server’s administrator may be able to read other users’ chats.",
+            "**A shared server’s administrator may be able to read other users’ chats.** Hosting it also takes resources. Users reported abandoning large Docker downloads and seeing nearly a gigabyte of memory use even with all models hosted elsewhere.",
           ],
         },
         {
@@ -114,6 +138,7 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
+      clip: openWebuiSwitchModel,
       credit: [
         "Sources: ",
         {
@@ -135,12 +160,42 @@ export const openWebui: AppGuide = {
     },
     {
       kind: "story",
-      id: "another-try",
-      heading: "Can Open WebUI give me a better answer?",
+      id: "bring-chats",
+      heading: "What comes across from ChatGPT?",
       blocks: [
         {
           text: [
-            "**Yes, you can compare a new reply with the first without losing it.** Regenerate any answer, then step between its versions with the arrows beside the count.",
+            "**All ten sample chats kept their titles, both messages and who said what.** The messages stayed in order. We made the examples in ChatGPT’s file format and imported them on Linux.",
+          ],
+        },
+        {
+          text: [
+            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. We didn’t test attachments or importing the ZIP directly.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Open WebUI",
+              detail: "a separate import of three chats",
+              src: "/store-preview/guides/open-webui/import-three.webp",
+              alt: "Open WebUI shows “Successfully imported 3 chats.” above the Import button",
+              width: 800,
+              height: 270,
+            },
+          ],
+        },
+      ],
+      clip: openWebuiBringChats,
+    },
+    {
+      kind: "story",
+      id: "another-try",
+      heading: "Can I try a different reply without losing the first one?",
+      blocks: [
+        {
+          text: [
+            "**Open WebUI keeps both replies.** Choose Try Again for a fresh answer or More Concise for a shorter one. The arrows beside the 2/2 counter take you back to the first version and forward to the rewrite.",
           ],
         },
         {
@@ -168,15 +223,16 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "**On the plus side:** You can try a different direction and come back to the exact earlier reply. One regular user says branching “has spoiled me from using most other interfaces”.",
+            "One regular user says branching “has spoiled me from using most other interfaces”.",
           ],
         },
         {
           text: [
-            "**The catch:** The same user notes the map’s jumps don’t always align cleanly. Retrying can repeat the same error, and two models agreeing still doesn’t verify the facts, so check important claims against a source.",
+            "The same user found that the map sometimes landed in the wrong spot. **A second reply can repeat the same error**, even when it comes from a different model.",
           ],
         },
       ],
+      clip: openWebuiAnotherTry,
       credit: [
         "Sources: ",
         {
@@ -198,25 +254,37 @@ export const openWebui: AppGuide = {
       blocks: [
         {
           text: [
-            "**Only the full version can search your files.** The Agent-Native version Get installs leaves out document search.",
+            "**The version you get through Agent-Native leaves out document search.** The full version supports it.",
           ],
         },
         {
           text: [
-            "In the full version you can attach a file and ask questions about it, or keep documents you use often together in a reusable collection and search across them. In our test, a telescope picture attached above the prompt received a gallery label and a table. Settings also lists Import Chats and a file manager for uploaded files.",
+            "In the full version, attach a file to ask about it once, or group documents you use often into a collection you can search across chats.",
           ],
         },
         {
           text: [
-            "**On the plus side:** Inline citations link back to the source passage so you can verify answers.",
+            "Opening a citation shows the source beside the answer. In our gallery brief, the answer and line 13 both put the bench two metres from the south wall. We haven’t measured how reliably it finds passages across documents.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "Full version of Open WebUI",
+              src: "/store-preview/guides/open-webui/gallery-citation.webp",
+              alt: "The answer places the bench two metres from the south wall. The highlighted gallery brief beside it gives the same distance on line 13.",
+              width: 1554,
+              height: 709,
+            },
           ],
         },
         {
           text: [
-            "**The catch:** Retrieval can miss passages in long files. Sending the entire document requires enabling Preload files, and the whole text still has to fit in the model’s memory.",
+            "**Search can miss passages in long files.** Sending the entire document requires enabling Preload files, and the whole text still has to fit in the model’s memory.",
           ],
         },
       ],
+      clip: openWebuiDocuments,
       credit: [
         "Sources: ",
         {
@@ -262,6 +330,7 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
+      clip: openWebuiExtraSetup,
       credit: [
         "Sources: ",
         {
@@ -307,7 +376,11 @@ export const openWebui: AppGuide = {
         {
           app: "Moving chats back to ChatGPT",
           cells: [
-            { status: "unknown", text: "No documented import" },
+            {
+              status: "missing",
+              text: "No ChatGPT import listed",
+              source: "https://help.openai.com/en/articles/7260999",
+            },
             "Open WebUI exports every message to a file, but ChatGPT has no documented way to import it.",
           ],
         },

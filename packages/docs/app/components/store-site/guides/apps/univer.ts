@@ -1,3 +1,10 @@
+import { univerQuickPivot, workflowImage } from "../../workflow-clips";
+import {
+  univerFilterRegion,
+  univerFormulas,
+  univerOwnPage,
+  univerWhatCostsExtra,
+} from "../clips";
 import type { AppGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -44,7 +51,7 @@ export const univer: AppGuide = {
     {
       kind: "story",
       id: "in-your-own-page",
-      heading: "Can I build a quoting tool?",
+      heading: "Can customers price an order on my website?",
       blocks: [
         {
           text: [
@@ -73,6 +80,7 @@ export const univer: AppGuide = {
           ],
         },
       ],
+      clip: univerOwnPage,
       credit: [
         "Source: ",
         {
@@ -102,7 +110,16 @@ export const univer: AppGuide = {
             "For a simple summary, the free Quick pivot mod makes a one-time copy of the totals. Run it again when the numbers change.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Univer Sheets with the Quick pivot mod",
+              ...workflowImage(univerQuickPivot),
+            },
+          ],
+        },
       ],
+      clip: univerWhatCostsExtra,
       credit: [
         "Sources: ",
         { text: "Univer’s prices", href: "https://univer.ai/pricing/" },
@@ -141,6 +158,7 @@ export const univer: AppGuide = {
           ],
         },
       ],
+      clip: univerFormulas,
       credit: [
         "Source: ",
         {
@@ -153,7 +171,7 @@ export const univer: AppGuide = {
     {
       kind: "story",
       id: "filters",
-      heading: "Is Univer useful for sales reports?",
+      heading: "Can I see which orders make up a region’s sales?",
       blocks: [
         {
           text: [
@@ -193,6 +211,7 @@ export const univer: AppGuide = {
           ],
         },
       ],
+      clip: univerFilterRegion,
     },
   ],
   compatibility: {
@@ -213,8 +232,8 @@ export const univer: AppGuide = {
         {
           app: "Small list, cells copied by hand",
           cells: [
-            { status: "unknown", text: "Pasting cells unchecked" },
-            "We haven’t tried moving a list this way.",
+            { status: "verified", text: "Pasted into separate cells" },
+            "We pasted a small made-up list, and each value landed in its own cell.",
           ],
         },
         {
@@ -243,7 +262,7 @@ export const univer: AppGuide = {
       "XLOOKUP and FILTER worked, and changing a quantity updated the total. The quote shows a 30% deposit and the sales example shows 22,574 overall and 9,698 in the South.",
     ],
     [
-      "Excel is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Excel is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "Homebrew lists a new version of Excel for Mac in each of the 12 months we checked.",

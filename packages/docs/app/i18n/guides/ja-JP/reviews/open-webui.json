@@ -161,20 +161,20 @@
       "t": "ChatGPT Business と Enterprise のアカウントでは、**自分のチャットをエクスポートできません**。"
     },
     "rev:open-webui:compat.table.row[2].c[0]": {
-      "h": "b7d31ce7540c",
-      "t": "インポート方法の記載なし"
+      "h": "127a99958175",
+      "t": "ChatGPT への読み込みは記載なし"
     },
     "rev:open-webui:compat.table.row[2].c[1]": {
       "h": "3e9a552b4ecd",
       "t": "Open WebUI はすべてのメッセージをファイルにエクスポートできますが、ChatGPT にそのファイルをインポートする方法はドキュメントに記載されていません。"
     },
     "rev:open-webui:story:another-try.heading": {
-      "h": "5d917b27bc56",
-      "t": "Open WebUI なら、もっと良い回答が得られる？"
+      "h": "c7f1cd26414a",
+      "t": "最初の返信を失わずに、別の返信を試せますか？"
     },
     "rev:open-webui:story:another-try.b[0].t[0]": {
-      "h": "13240700eeed",
-      "t": "**はい。最初の回答を残したまま、新しい回答と比べられます。** どの回答でも再生成でき、横にある矢印でバージョンを切り替えられます。"
+      "h": "acecd216d190",
+      "t": "**Open WebUI は両方の返信を保持します。** 「再試行」を選べば新しい回答、「より簡潔に」を選べば短い回答が得られます。2/2 カウンターの横にある矢印で、最初のバージョンに戻ったり、書き直し版に進んだりできます。"
     },
     "rev:open-webui:story:another-try.b[1].t[0]": {
       "h": "e95999223ca3",
@@ -197,12 +197,12 @@
       "t": "2/2カウンター付きの書き直された返信"
     },
     "rev:open-webui:story:another-try.b[3].t[0]": {
-      "h": "ecae76fc5fae",
-      "t": "**便利な点：** 別の方向を試してから、前の回答にそのまま戻れます。ある常連ユーザーは、分岐機能について「ほかのほとんどのインターフェースを使う気になれなくなった」と述べています。"
+      "h": "55414ea82710",
+      "t": "ある通常ユーザーは、分岐機能について「他のほとんどのインターフェースを使うのが物足りなくなった」と言っています。"
     },
     "rev:open-webui:story:another-try.b[4].t[0]": {
-      "h": "ab3fe13ca791",
-      "t": "**注意点：** 同じユーザーによると、マップ上の移動先がうまく合わないことがあります。再試行しても同じエラーが繰り返される場合があります。また、2つのモデルが同じ意見でも事実の裏付けにはならないため、大切な情報は情報源で確認してください。"
+      "h": "079094d2983f",
+      "t": "同じユーザーは、地図が時々間違った場所に表示されることも見つけました。**2 件目の返信でも同じエラーが繰り返されることがあります**。別のモデルから来た返信でも同様です。"
     },
     "rev:open-webui:story:another-try.credit[0]": {
       "h": "949b2bad4e06",
@@ -229,16 +229,12 @@
       "t": "Open WebUI で自分のドキュメントを読める？"
     },
     "rev:open-webui:story:documents.b[0].t[0]": {
-      "h": "d5e8066fd89f",
-      "t": "**ファイルを検索できるのはフルバージョンだけです。** GetからインストールできるAgent-Nativeバージョンには、ドキュメント検索がありません。"
+      "h": "34b0b055f29b",
+      "t": "**Agent-Native を通じて入手するバージョンでは、ドキュメント検索は省かれています。** フルバージョンではサポートされています。"
     },
     "rev:open-webui:story:documents.b[1].t[0]": {
-      "h": "0a4550e64bc4",
-      "t": "フルバージョンでは、ファイルを添付して質問したり、よく使うドキュメントを再利用できるコレクションにまとめて検索したりできます。テストでは、プロンプトの上に添付した望遠鏡の写真に、ギャラリーラベルと表が付きました。設定には Import Chats や、アップロードしたファイル用のファイルマネージャーも表示されます。"
-    },
-    "rev:open-webui:story:documents.b[3].t[0]": {
-      "h": "33b78a977ef8",
-      "t": "**注意点：** 長いファイルでは、検索で該当箇所を見つけられないことがあります。ドキュメント全体を送るにはPreload filesを有効にする必要があり、全文がモデルのメモリに収まる必要があります。"
+      "h": "f4064fa85ffd",
+      "t": "フルバージョンでは、ファイルを添付して一度だけ聞くか、よく使うドキュメントをグループ化して、チャットをまたいで検索できるコレクションにできます。"
     },
     "rev:open-webui:story:documents.credit[0]": {
       "h": "949b2bad4e06",
@@ -349,48 +345,20 @@
       "t": "まだテストできません"
     },
     "rev:open-webui:story:models-and-tools.heading": {
-      "h": "b75eb49e2ada",
-      "t": "Open WebUI ひとつで複数のモデル、ツール、ユーザーに対応できますか？"
+      "h": "eb1cd0d72366",
+      "t": "チャットの途中でモデルを切り替えられますか？"
     },
     "rev:open-webui:story:models-and-tools.b[0].t[0]": {
-      "h": "9d3e6cca2e61",
-      "t": "**チャットの途中でモデルを切り替えたり、再利用できるアシスタントを保存したり、家庭やチームでサーバーを共有したりできます。** /model と入力すると、新しいスレッドを始めずに次の回答を生成するモデルを変更できます。"
+      "h": "a691e28f81a6",
+      "t": "**次に回答するモデルを選ぶには /model と入力します。** 会話は同じスレッドで続けられます。"
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[0]": {
+    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
       "h": "bd5c4d03f407",
       "t": "できます "
     },
-    "rev:open-webui:story:models-and-tools.b[1].t[1]": {
-      "h": "e7a669cee7b3",
-      "t": "独自のプロンプト、ファイル、ツールを設定したモデルを保存"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[2]": {
-      "h": "e2001e110bb4",
-      "t": "したり、"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[3]": {
-      "h": "ab37d12b6a9e",
-      "t": "ブラウザーで Python を実行"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[4]": {
-      "h": "72896fa84ae8",
-      "t": "したり、"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[5]": {
-      "h": "a193def6141b",
-      "t": "スケジュール実行の自動化"
-    },
-    "rev:open-webui:story:models-and-tools.b[1].t[6]": {
-      "h": "e3fe38a0b43e",
-      "t": "を設定したりできます。自宅のサーバーを家族のアカウントで共有したり、チームで MCP ツールを接続したりしているという声もあります。"
-    },
-    "rev:open-webui:story:models-and-tools.b[2].t[0]": {
-      "h": "7d993993bb6a",
-      "t": "**注意点:** セルフホストは、シンプルなチャット画面を使うより手間がかかります。大容量の Docker ダウンロードを途中でやめた人や、モデルをすべて別の場所でホストしていてもメモリを約 1 GB 使用したという報告があります。また、共有サーバーの管理者は他のユーザーのチャットを読める場合があります。"
-    },
     "rev:open-webui:story:models-and-tools.b[3].t[0]": {
-      "h": "f1f0d1078920",
-      "t": "Agent-Native エディションはオフラインで起動し、アップデート確認とテレメトリーはオフになっています。そのため、設定で接続を追加するまでモデルプロバイダーに通信しません。"
+      "h": "d34d5b4d0dd2",
+      "t": "**共有サーバーの管理者は、他のユーザーのチャットを読める可能性があります。** ホストすること自体にもリソースがかかります。ユーザーは、大規模な Docker ダウンロードを途中で諦めたことや、モデルをすべて別の場所でホストしてもメモリ使用量がほぼ 1 GB に達したことを報告しています。"
     },
     "rev:open-webui:story:models-and-tools.credit[0]": {
       "h": "949b2bad4e06",
@@ -661,16 +629,100 @@
       "t": "Hacker News, 2025"
     },
     "rev:open-webui:story:documents.b[2].t[0]": {
-      "h": "3c03a36d2380",
-      "t": "**便利な点：** 引用リンクから元の文章を開き、回答を確認できます。"
+      "h": "788726ec0b8d",
+      "t": "引用を開くと、回答の横にソースが表示されます。ギャラリーのブリーフでは、回答も 13 行目も、ベンチは南壁から 2 メートルの位置にあると述べています。文書を横断して該当箇所をどれだけ確実に見つけられるかは、まだ測定していません。"
     },
     "rev:open-webui:win.alt": {
       "h": "f12fc7585d69",
       "t": "Open WebUI で、チャットに望遠鏡の画像が添付され、モデルが提案したギャラリーラベルが表示されている"
     },
     "rev:open-webui:perf": {
-      "h": "8e3ccacf37b7",
-      "t": "速度は、アプリをどれだけ早く使用できるかを示します。AIの回答がどれだけ速く届くかを示すものではありません。入力できるようアプリを開くまでの時間、保存された長いチャットを開く時間、別の長いチャットに切り替える時間を計測しました。同じ合成会話を1台のMacで使用し、3回の実行の中央の時間を取りました。Open WebUIのローカルサーバーは、Chromeを起動した時点で既に実行中でした。サーバーも起動すると、起動時間の中央値は5.51秒になりました。"
+      "h": "e98acd868e2d",
+      "t": "入力をどれだけ早く始められるか、長い会話の間をどれだけ早く切り替えられるか？速度グレードが対象とするのはそれです。AI が返信するのにどれくらいかかるかについては何も分かりません。Chrome を起動したとき Open WebUI のローカルサーバーはすでに実行されていました。最初から起動すると、通常の待ち時間は約 5.5 秒になりました。"
+    },
+    "rev:open-webui:story:bring-chats.heading": {
+      "h": "052ac4b4189f",
+      "t": "ChatGPT からは何を引き継げますか？"
+    },
+    "rev:open-webui:story:bring-chats.b[0].t[0]": {
+      "h": "609e7a39a5ce",
+      "t": "**サンプルのチャット 10 件すべてで、タイトル、2 件のメッセージ、誰が何を言ったかが保持されていました。** メッセージの順序もそのままでした。ChatGPT のファイル形式でサンプルを作成し、Linux でインポートしました。"
+    },
+    "rev:open-webui:story:bring-chats.b[1].t[0]": {
+      "h": "d1c2dcf4077c",
+      "t": "ChatGPT の書き出しを解凍し、「設定 → データコントロール → チャットをインポート」で conversations.json を選択してください。添付ファイルや ZIP の直接インポートはテストしませんでした。"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].alt": {
+      "h": "9d065c737d4d",
+      "t": "Open WebUI では、インポートボタンの上に「Successfully imported 3 chats.」と表示されます"
+    },
+    "rev:open-webui:story:bring-chats.b[2].img[0].detail": {
+      "h": "9c390b68ea2c",
+      "t": "3 件のチャットを別途インポートしたもの"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[0].alt": {
+      "h": "3f394ed4f161",
+      "t": "チャットで /model と入力すると、Model コマンドが表示されます"
+    },
+    "rev:open-webui:story:models-and-tools.b[1].img[1].alt": {
+      "h": "253790555873",
+      "t": "Qwen 2.5 7B が選択された Open WebUI のモデルピッカー"
+    },
+    "rev:open-webui:story:documents.b[3].img[0].alt": {
+      "h": "628221a3db43",
+      "t": "回答では、ベンチは南壁から 2 メートルの位置にあるとされています。横にハイライトされたギャラリーのブリーフでも、13 行目に同じ距離が示されています。"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[1]": {
+      "h": "e7a669cee7b3",
+      "t": "独自のプロンプト、ファイル、ツールを設定したモデルを保存"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[2]": {
+      "h": "e2001e110bb4",
+      "t": "したり、"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[3]": {
+      "h": "ab37d12b6a9e",
+      "t": "ブラウザーで Python を実行"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[4]": {
+      "h": "72896fa84ae8",
+      "t": "したり、"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[5]": {
+      "h": "a193def6141b",
+      "t": "スケジュール実行の自動化"
+    },
+    "rev:open-webui:story:models-and-tools.b[2].t[6]": {
+      "h": "469da76ba68c",
+      "t": ". 共有サーバーを家族と共有したり、チーム向けに MCP ツールを接続したりする人もいます。"
+    },
+    "rev:open-webui:story:models-and-tools.b[4].t[0]": {
+      "h": "f1f0d1078920",
+      "t": "Agent-Native エディションはオフラインで起動し、アップデート確認とテレメトリーはオフになっています。そのため、設定で接続を追加するまでモデルプロバイダーに通信しません。"
+    },
+    "rev:open-webui:story:documents.b[4].t[0]": {
+      "h": "b60c13011543",
+      "t": "**検索では長いファイルの箇所を見逃すことがあります。** ドキュメント全体を送るには「ファイルをプリロード」を有効にする必要があり、テキスト全体がモデルのメモリに収まる必要があります。"
+    },
+    "rev:open-webui:story:models-and-tools.clip.alt": {
+      "h": "0f83bd1a4204",
+      "t": "Open WebUI 0.14.3 のチャットホームに llama3.2:3b モデルセレクターが表示され、/model と入力するとモデルリストが開き、qwen2.5:7b を選択すると同じチャットでセレクターが更新され、llama3.2:3b を再選択すると元のモデルに戻ります"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "Settings、Data Controls、Import Chats の経路で合成 ChatGPT 会話3件をインポートし、Garden watering schedule を開き、インポートしたチャットを削除するとクリーンなホームに戻る Open WebUI ホーム"
+    },
+    "rev:open-webui:story:documents.clip.alt": {
+      "h": "1b42d9af5ef7",
+      "t": "合成ファイル garden-handbook.md を添付し When should I water the tomatoes? と入力するとコンポーザーの横にレンダリングされたドキュメントプレビューペインが開き、ファイルを削除して入力をクリアするとクリーンなホームに戻る Open WebUI ホーム"
+    },
+    "rev:open-webui:story:another-try.clip.alt": {
+      "h": "703199df5f40",
+      "t": "合成 Garden Guide モデルを表示する Open WebUI 0.14.3 ホームで、When should I water the tomatoes? と尋ねると最初の回答が得られ、Regenerate で Suggest a change が開き、Try Again で Previous と Next の矢印付き 2/2 の2つ目の回答が生成され、戻ると 1/2 が表示され、チャットを削除するとクリーンなホームに戻ります"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "隔離された Open WebUI 0.14.3 の Admin Settings Web Search ページで、Enable Web Search をオンにすると Web Search Confirmation トグル、閉じた Web Search Engine セレクター、Search Limits、Domain Filter List が表示され、オフに戻すと再び隠れ、API キーの入力、エンジンの選択、検索の実行はいずれもありません"
     }
   }
 }

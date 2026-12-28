@@ -1,3 +1,10 @@
+import {
+  stackeditKeepingNotesSafe,
+  stackeditLivePreview,
+  stackeditMath,
+  stackeditMermaidPreview,
+  stackeditSync,
+} from "../clips";
 import { stackeditPerformance } from "../stackedit-zettlr-performance";
 import type { AppGuide } from "../types";
 
@@ -39,7 +46,7 @@ export const stackedit: AppGuide = {
   originalLead: "/store-preview/guides/typora/official-typora.webp",
   hideOriginalGallery: true,
   headline: "How does StackEdit feel next to Typora?",
-  body: "Typora replaces Markdown symbols with formatting as you type on a single page. **StackEdit gives you two panes instead.**\n\n**StackEdit makes mistakes easier to spot, because what you typed stays visible beside the finished page.** The two scroll together.\n\nIf symbols distract you, Typora is calmer.",
+  body: "Typora turns Markdown into formatting as you type. In StackEdit, **your Markdown and the finished page scroll side by side.**\n\nThat makes it easier to spot a missing symbol. If you’d rather hide the symbols as you write, Typora feels calmer.",
   result: "StackEdit opens in a browser tab, ready to type.",
   snag: "If you import a Markdown file, pictures stored beside it don’t come with it.",
   comparison: "Features",
@@ -130,24 +137,20 @@ export const stackedit: AppGuide = {
             },
           ],
         },
-        {
-          text: [
-            "**Pictures stored beside a Markdown file don’t come along**, so check a page with pictures before you share it.",
-          ],
-        },
       ],
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional rooftop garden notes; no account linked.",
       ],
+      clip: stackeditLivePreview,
     },
     {
       kind: "story",
       id: "preview-in-stackedit",
-      heading: "Is StackEdit good for pages with pictures and diagrams?",
+      heading: "Will pictures and diagrams survive an import?",
       blocks: [
         {
           text: [
-            "**Not if they matter to the finished page.** StackEdit imports one Markdown file at a time, without the pictures stored beside it.",
+            "**Pictures stored beside your Markdown file stay behind.** StackEdit imports one file at a time.",
           ],
         },
         {
@@ -163,15 +166,16 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "In a simple example we typed in the hosted editor, a small Mermaid graph rendered as a branching diagram beside its source. That does not establish support for every diagram in an earlier imported file.",
+            "This Mermaid diagram appeared in the preview when we wrote its code directly in StackEdit.",
           ],
         },
         {
           text: [
-            "Mermaid diagrams can show up as code, as all four did in one of our files. If pictures next to your writing matter, Typora suits you better.",
+            "Importing an existing file gave a different result. All four Mermaid diagrams in it appeared as code.",
           ],
         },
       ],
+      clip: stackeditMermaidPreview,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],
@@ -183,7 +187,7 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, but check the result before sharing a page of math.** StackEdit’s math extension turns LaTeX commands into formulas beside your text.",
+            "**StackEdit previews LaTeX as you type**, both within a sentence and on a line of its own.",
           ],
         },
         {
@@ -199,15 +203,11 @@ export const stackedit: AppGuide = {
         },
         {
           text: [
-            "Our simple garden measurements rendered inline and display formulas beside the source.",
-          ],
-        },
-        {
-          text: [
             "A formula can be replaced by an error message. One user also reported that a shortcut defined in one equation didn’t work in the next.",
           ],
         },
       ],
+      clip: stackeditMath,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],
@@ -219,15 +219,16 @@ export const stackedit: AppGuide = {
       blocks: [
         {
           text: [
-            "**StackEdit lists Google Drive and Dropbox sync, but we didn’t connect an account or test a transfer.**",
+            "**The sync menu offers Google Drive and Dropbox**, along with GitHub and GitLab. We didn’t connect an account or test a transfer.",
           ],
         },
         {
           text: [
-            "The menu lists Google Drive, Dropbox, GitHub and GitLab. Some users reported Google blocking their Drive access.",
+            "Some users reported that Google blocked StackEdit’s access to their Drive.",
           ],
         },
       ],
+      clip: stackeditSync,
       credit: [
         "StackEdit hosted web editor on Linux, signed out, Dec 27, 2026. Our fictional notes; no account linked.",
       ],
@@ -235,11 +236,11 @@ export const stackedit: AppGuide = {
     {
       kind: "story",
       id: "keeping-notes-safe-in-stackedit",
-      heading: "Will my notes be safe in StackEdit?",
+      heading: "What should I save before switching computers?",
       blocks: [
         {
           text: [
-            "**A backup helps only if it contains the whole document.** StackEdit’s public code sets a limit of 250,000 characters, so check the last paragraph against the original before replacing it.",
+            "StackEdit’s public code sets **a limit of 250,000 characters per document.** For long drafts, compare the last paragraph with the original before replacing it.",
           ],
         },
         {
@@ -248,6 +249,7 @@ export const stackedit: AppGuide = {
           ],
         },
       ],
+      clip: stackeditKeepingNotesSafe,
     },
   ],
   questions: [

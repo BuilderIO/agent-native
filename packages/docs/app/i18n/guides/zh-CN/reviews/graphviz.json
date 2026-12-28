@@ -137,12 +137,12 @@
       "t": "在 Graphviz Online 中绘制成城市环形图的航空路线。"
     },
     "rev:graphviz:method[0][0]": {
-      "h": "9817af7c031d",
-      "t": "Graphviz Online 的用户反馈尚未评分。OmniGraffle 用户反馈的来源列在其报告中。"
+      "h": "45ad372ac0f9",
+      "t": "每款应用的用户反馈来源都与其报告一同列出。"
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "OmniGraffle 是其自身格式的参考应用，因此我们没有单独测试。它在总体评分中计为满分。"
+      "h": "c1c50eeefd0e",
+      "t": "OmniGraffle 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",
@@ -189,12 +189,12 @@
       "t": "输入或粘贴列表，然后从菜单中选择一种布局。"
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "我们的文件无法打开"
+      "h": "a1e073465097",
+      "t": "我们的 DOT 文件导入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "OmniGraffle 只支持 DOT 语言的一部分。我们试过的一个没有 Omni 账户的 DOT 文件打不开，而且我们说不清原因。"
+      "h": "8c44db4a2b06",
+      "t": "OmniGraffle 称仅支持 DOT 语言的一部分。OmniGraffle 7.26.1 导入了我们的 DOT 文件及其标签；此前在没有 Omni 账户的情况下尝试时，有一个文件无法打开。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Graphviz Online 左侧是航空路线列表，右侧是根据同一列表绘制的城市环形图"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "Graphviz Online 中的同一组城市布局成松散的网络，相连的城市彼此靠近"
+      "h": "06f42e70904f",
+      "t": "在 Graphviz Online 里平移查看航空路线网络，路线列表仍保持在视野内"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "你可以在 Engine 菜单中切换布局，而无需编辑 DOT 列表。"
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**如果您需要查看连接关系，请避开 Patchwork。**它显示了城市，却漏掉了所有路线。"
+      "h": "5882e73761d2",
+      "t": "**Patchwork 保留了全部 18 座城市，却丢掉了全部 51 条路线。**我们试的其他七种布局都显示了每条连线。"
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "。"
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "Graphviz Online 能画出清晰的流程图吗？"
+      "h": "b11317fa6a98",
+      "t": "如果流程图的箭头压到了标签怎么办？"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**线条可能穿过标题，或绕很长的远路。** 在手动编辑器里亲手摆放方框，团队之间交接流程图时能更清楚。"
+      "h": "9cd9450e4f4b",
+      "t": "**你没法把箭头拖开。**Graphviz Online 会替你布线，有时会穿过标题，或者在团队之间绕一大圈长路。"
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "适合制作线框图和应用设计的用户"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online 根据文本布局图表，而可视化编辑器通过摆放图形来制作图表，因此修改标签的操作有所不同。"
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "在 OmniGraffle 中，移动形状时连线会保持连接。在 Graphviz Online 中，您需要输入连接关系，而且无法拖动形状。"
@@ -565,8 +557,20 @@
       "t": "Graphviz Online 中用 fdp 引擎布局为网络的航线，左侧是 DOT 文本，右侧是图。拖动可平移框架内的整个网络，然后移回起始位置。"
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Graphviz Online 中一份虚构的渡轮路线列表。在 Engine 菜单中选择 circo，会以 Harbor 为中心、其他停靠点环绕四周重绘地图。地图被移动又放回，然后 dot 恢复了最初布局。"
+      "h": "bbbcbd78c577",
+      "t": "Graphviz Online 里一张虚构的环形路线图以 dot 布局显示，把 Engine 切到 neato 并输入 HillStation [pos=\"1,5!\"] 会把 HillStation 固定在顶部中央，其他地点在其周围落定，然后撤销并切回 dot 恢复布局"
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "Graphviz Online 显示一张虚构的航班延误流程图，输入 C -> D; 会在预览中实时把 Announce 连到 Board，然后恢复原文会再次断开 Board"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "Graphviz Online 里有一张虚构的环形路线图在其 DOT 编辑器旁，平移地图并隐藏编辑器后地图占满整个窗口，再次显示编辑器恢复分屏视图"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online 里一张虚构的三簇路线图以横向 LR 布局显示，双击 LR 输入 TB 会把各簇改画成竖排，然后撤销输入恢复确切的横向布局"
     }
   }
 }

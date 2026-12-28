@@ -7,6 +7,7 @@ import {
 import { useState, type ComponentProps, type ReactNode } from "react";
 import { Link } from "react-router";
 
+import { localizeStoreHref } from "../docs-locale";
 import { buttonClassName } from "../website-redesign/ds/button";
 import { GridInner, PageSection } from "../website-redesign/page-grid";
 import { benchmarkIndex } from "./benchmark-pages";
@@ -133,6 +134,7 @@ import {
   developmentReasons,
   gradeColumns,
   gradeCoverage,
+  originalValues,
   type OriginalScores,
 } from "./store-scoring";
 import { useStorePath } from "./store-site-flag";
@@ -149,8 +151,15 @@ type Page = ReturnType<typeof comparisonPage> & {
   originalScores?: OriginalScores | undefined;
   featureNames?: string[] | undefined;
   appendixNames?: string[] | undefined;
+  taskLabels?: Record<string, string> | undefined;
   separateTests?:
-    | { shared: string; other: string; extra: string; sentence: string }
+    | {
+        shared: string;
+        other: string;
+        extra: string;
+        sentence: string;
+        linked?: boolean;
+      }
     | null
     | undefined;
   timedVersions?: Trial["timedVersions"];
@@ -413,8 +422,16 @@ function ExampleCode({ text }: { text: string }) {
   );
 }
 
-function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
+function ReadingNotes({
+  choice,
+  locale,
+}: {
+  choice: Pick<NonNullable<Page["choice"]>, "voices" | "sources">;
+  locale?: string;
+}) {
+  const t = useT();
   const [expanded, setExpanded] = useState(false);
+  const localized = Boolean(locale && locale !== "en-US");
   return (
     <section
       id="references"
@@ -422,7 +439,7 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
     >
       <div className="flex flex-wrap items-center justify-between gap-4">
         <h2 className="m-0 text-2xl font-medium tracking-tight">
-          {sectionCopy.further}
+          {localized ? t("psdFidelity.furtherReading") : sectionCopy.further}
         </h2>
         <button
           type="button"
@@ -431,7 +448,13 @@ function ReadingNotes({ choice }: { choice: NonNullable<Page["choice"]> }) {
           className={link + " cursor-pointer"}
           onClick={() => setExpanded(!expanded)}
         >
-          {expanded ? "Hide sources" : "View sources"}
+          {expanded
+            ? localized
+              ? t("psdFidelity.hideSources")
+              : "Hide sources"
+            : localized
+              ? t("psdFidelity.viewSources")
+              : "View sources"}
           <IconChevronDown
             size={16}
             aria-hidden
@@ -1016,6 +1039,7 @@ function StickyMedia({ children }: { children: ReactNode }) {
 
 /** One section per product, the original last: people come for the alternatives. */
 function AppSections({
+  files,
   openings,
   guide,
   apps,
@@ -1029,6 +1053,7 @@ function AppSections({
   page: Page;
   openings: ComponentProps<typeof EditorWindows>["windows"];
   screens: ReturnType<typeof guideScreens>;
+  files: boolean;
   grades: GradedProduct[];
   grid: FeatureGrid | undefined;
 }) {
@@ -1133,8 +1158,11 @@ function AppSections({
         const notes = text
           ? ([
               [sectionCopy.unique + name, text.unique],
-              [sectionCopy.good, text.good],
-              [sectionCopy.bad, text.bad],
+              [
+                english ? sectionCopy.good : t("gradePreview.theGood"),
+                text.good,
+              ],
+              [english ? sectionCopy.bad : t("gradePreview.theBad"), text.bad],
             ] as const)
           : [];
         const label = (
@@ -1161,6 +1189,7 @@ function AppSections({
             <div className={actionLinks}>
               {found && (
                 <Link
+                  data-an-prefetch="viewport"
                   to={found.path}
                   className={buttonClassName({
                     variant: "secondary",
@@ -1206,7 +1235,10 @@ function AppSections({
                 </a>
               )}
               {text?.review?.link && (
-                <a href={text.review.link[1]} className={link}>
+                <a
+                  href={localizeStoreHref(text.review.link[1], page.locale)}
+                  className={link}
+                >
                   {text.review.link[0]}
                   <IconArrowUpRight size={16} aria-hidden />
                 </a>
@@ -1224,6 +1256,7 @@ function AppSections({
             <h3 className="m-0 text-2xl font-medium tracking-tight">
               {about ? (
                 <Link
+                  data-an-prefetch="viewport"
                   to={about}
                   className="inline-flex items-center gap-3 underline-offset-4 hover:underline"
                 >
@@ -1262,15 +1295,18 @@ function AppSections({
                 grades={
                   own && (
                     <PreviewGrades
+                      filesLive={files}
                       product={own}
                       products={grades}
                       grid={grid}
                       trials={trials}
                       reports={reports}
                       results={page.scores}
-                      taskLabels={
-                        pageOriginal(page, guide.slug)?.performance?.shortLabels
-                      }
+                      taskLabels={{
+                        ...page.taskLabels,
+                        ...pageOriginal(page, guide.slug)?.performance
+                          ?.shortLabels,
+                      }}
                     />
                   )
                 }
@@ -1394,15 +1430,22 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const extras = hasPrimary ? additional : additional.slice(1);
   if (apps.length > 0 && !primary)
     throw new Error("Missing comparison items for " + guide.slug);
+  const readingNotes = page.choice ?? page.readingNotes;
   const verdict =
     page.stage2?.verdict ??
     page.reading?.takeaway ??
-    (page.locale === "en-US" ? recommendationFor(guide.slug) : undefined);
+    (page.locale === "en-US"
+      ? recommendationFor(guide.slug)
+      : guide.slug === "photoshop"
+        ? t("psdFidelity.photoshopVerdict")
+        : undefined);
   const group = page.locale === "en-US" && groupReport(guide.slug);
   const desktopEditors = Boolean(group && guide.slug === "vs-code");
+  const performanceLive =
+    desktopEditors || hasPrimary || hasGuideTimings(extra);
   const english = isRich(page);
   const words = pageWords(page, guide.slug);
-  const psds = decision && guide.slug === "photoshop";
+  const psds = (Boolean(decision) || english) && guide.slug === "photoshop";
   const sharing = psds ? undefined : words?.compatibility;
   const files = Boolean(psds || sharing);
   const switching = english
@@ -1438,7 +1481,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const products = [graded, ...options];
   const titleFor = useGuideTitle();
   const [modHost, setModHost] = useState("");
-  const scoreGrid = page.fieldwork?.grid ?? featureReport(guide.slug);
+  const rawScoreGrid = page.fieldwork?.grid ?? featureReport(guide.slug);
+  const scoreGrid =
+    rawScoreGrid && page.featureNames
+      ? {
+          ...rawScoreGrid,
+          rows: rawScoreGrid.rows.map((row, i) => ({
+            ...row,
+            name: page.featureNames?.[i] ?? row.name,
+          })),
+        }
+      : rawScoreGrid;
   // An app outside the feature table can still have a price, releases and options.
   const named = [
     ...(scoreGrid?.apps ?? []),
@@ -1460,7 +1513,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
   const modApps = apps.filter((app) =>
     modTasks.some(({ mod }) => mod.app === app.id),
   );
-  const tabbed = page.locale === "en-US" && modApps.length > 1;
+  const tabbed = modApps.length > 1;
   const activeHost = modApps.find((app) => app.id === modHost) ?? modApps[0];
   const neighbors = reading[guide.slug];
   const related = alternatives
@@ -1509,15 +1562,21 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         <GradeTable
           products={products}
           {...(page.featureNames ? { matrixLive: true } : {})}
+          performanceLive={performanceLive}
           notice={
             page.separateTests
-              ? english
+              ? page.locale === "en-US"
                 ? page.separateTests.sentence
-                : t("speed.separateTests", {
-                    shared: page.separateTests.shared,
-                    other: page.separateTests.other,
-                    extra: page.separateTests.extra,
-                  })
+                : t(
+                    page.separateTests.linked
+                      ? "speed.linkedTests"
+                      : "speed.separateTests",
+                    {
+                      shared: page.separateTests.shared,
+                      other: page.separateTests.other,
+                      extra: page.separateTests.extra,
+                    },
+                  )
               : undefined
           }
           notes={[
@@ -1545,7 +1604,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                   matrix: page.locale === "en-US" || Boolean(page.featureNames),
                   recommendation: Boolean(verdict),
                   "file-compatibility": files,
-                  performance: desktopEditors || hasPrimary || Boolean(extra),
+                  performance: performanceLive,
                   prices: true,
                   development: Boolean(scoreGrid) && released.some(development),
                   customization: hasCustomization,
@@ -1568,6 +1627,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
         />
       )}
       <AppSections
+        files={files}
         openings={hero.windows}
         guide={guide}
         apps={apps}
@@ -1647,6 +1707,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           slug={original.slug}
           text={original.performance}
           summary={original.performance.summary}
+          taskLabels={page.taskLabels}
         />
       ) : (
         <>
@@ -1816,7 +1877,11 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             {tabbed && (
               <div
                 role="group"
-                aria-label={article.editorMods}
+                aria-label={
+                  page.locale === "en-US"
+                    ? article.editorMods
+                    : t("section.editorMods")
+                }
                 className="flex flex-wrap gap-2 border-b border-[var(--b-border-subtle)] pb-4"
               >
                 {modApps.map((app) => (
@@ -1921,12 +1986,17 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
       )}
       {verdict && (
         <Recommendation
-          heading={english ? article.verdict : t("section.recommendation")}
+          heading={
+            page.locale === "en-US"
+              ? article.verdict
+              : t("section.recommendation")
+          }
           text={verdict}
         />
       )}
       {english && (
         <ComparisonQuestions
+          filesLive={files}
           slug={guide.slug}
           items={page.stage2?.questions}
           heading={page.locale === "en-US" ? undefined : t("section.questions")}
@@ -1944,10 +2014,16 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
           </Link>
         </>
       )}
-      {page.choice && <ReadingNotes choice={page.choice} />}
+      {readingNotes && (
+        <ReadingNotes locale={page.locale} choice={readingNotes} />
+      )}
       {related.length > 0 && (
         <RelatedGuides
-          title={english ? reviewCopy.related : t("store.explore")}
+          title={
+            page.locale === "en-US"
+              ? reviewCopy.related
+              : t("nav.relatedGuides")
+          }
           items={related.map((entry) => ({
             name: titleFor(entry),
             path: entry.path,
@@ -1991,7 +2067,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             (
               page.stage2?.method ??
               guideData(guide.slug)?.method ??
-              page.originalScores?.standard
+              originalValues(page.originalScores).cells[1]?.native
             )
               ?.split("\n\n")
               .map((paragraph) => (
@@ -2015,10 +2091,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
 export function StoreAlternatives({ page }: { page: Page }) {
   const guide = alternatives.find((item) => item.path === page.path);
   return (
-    <div
-      data-guide-motion={guide ? "" : undefined}
-      className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]"
-    >
+    <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
         <GridInner className={panel}>
           {guide ? <Guide guide={guide} page={page} /> : <Hub page={page} />}

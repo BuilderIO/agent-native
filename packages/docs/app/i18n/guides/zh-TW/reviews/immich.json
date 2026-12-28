@@ -141,20 +141,20 @@
       "t": "預期情況"
     },
     "rev:immich:compat.table.row[0].c[0]": {
-      "h": "ec7b429bab74",
-      "t": "尚未測試搬移"
+      "h": "22253ef820dc",
+      "t": "immich-go 可匯入 Takeout"
     },
     "rev:immich:compat.table.row[0].c[1]": {
       "h": "913198bb56a6",
       "t": "請將額外檔案和照片放在一起，因為 Google Takeout 可能會把留言存進這些檔案。獨立的匯入工具 immich-go 會讀取這些檔案。"
     },
     "rev:immich:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "尚未測試"
+      "h": "8ad0ab937151",
+      "t": "immich-go 列明支援兩者"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "6df1d6c43449",
-      "t": "我們尚未確認這些內容是否會一併匯入。您在 Immich 建立的相簿和名稱都存在它的資料庫中，因此請**連同照片一起備份資料庫**。"
+      "h": "1afff0df43ab",
+      "t": "我們沒有試過；immich-go 的指南列明支援兩者。在 Immich 中建立的相簿和姓名儲存在其資料庫中，因此請**將資料庫與照片一起備份**。"
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -185,16 +185,16 @@
       "t": "你開啟手機應用程式時，它會備份選取的相簿，並且定期在背景備份，預設透過 Wi-Fi 進行。iPhone 會決定背景應用程式何時可以執行，有些 Android 手機會暫停它們以省電。"
     },
     "rev:immich:story:share-an-album.heading": {
-      "h": "43a8e9055d8e",
-      "t": "分享相簿有多簡單？"
+      "h": "f743e750ab48",
+      "t": "我能與沒有使用 Immich 的家人共用相簿嗎？"
     },
     "rev:immich:story:share-an-album.b[0].t[0]": {
-      "h": "c3068162edb5",
-      "t": "**伺服器上的使用者容易分享，其他人就比較麻煩。**有帳戶的人可以將自己的照片加入相簿。"
+      "h": "419ae7964031",
+      "t": "**只要客人連得到您的伺服器，就能使用連結進入。**在伺服器上有帳號的人，可以把自己的照片加入相簿。"
     },
     "rev:immich:story:share-an-album.b[1].t[0]": {
-      "h": "b94572d9d66c",
-      "t": "若要分享給其他人，您可以建立連結並設定密碼、到期日和是否允許上傳。訪客仍需要安全的方式連線到您的伺服器，所以如果您常把相簿傳給親友，Google Photos 會更簡單。"
+      "h": "7d3f10a90cbf",
+      "t": "對於訪客，您可以為連結設定密碼和到期日期，並決定是否允許上傳。訪客仍需要有安全的途徑連上您的伺服器，所以如果您常把相簿寄給親戚，Google Photos 會簡單得多。"
     },
     "rev:immich:story:share-an-album.b[2].img[0].alt": {
       "h": "0f4e12f4f790",
@@ -505,8 +505,8 @@
       "t": "Hacker News, 2025"
     },
     "rev:immich:perf": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos 上傳 24 張相片的速度比對方快約 1.5 秒。Immich 下載相簿用時 1.5 秒，相較之下 Google Photos 用了 8.8 秒。兩者建立相簿都約花三秒。"
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos 上傳 24 張照片快了大約一秒半。Immich 下載相簿快得多，只花了不到五分之一的時間。兩個應用程式建立相簿都花了大約三秒。"
     },
     "rev:immich:slides[3].alt": {
       "h": "eff54c48bc1d",
@@ -519,6 +519,10 @@
     "rev:immich:win.alt": {
       "h": "6824363fc8da",
       "t": "Immich 裡的「旅行亮點」相簿，燈塔與沙漠照片依日子分組"
+    },
+    "rev:immich:story:share-an-album.clip.alt": {
+      "h": "0e9823dae0f9",
+      "t": "自架 Immich 4.0.1 顯示虛構的 Coastal Lights 相簿，開啟分享與選項並捲動建立連結表單可查看密碼、到期、元資料、下載與上傳選項，取消後返回相簿且不建立連結"
     }
   }
 }

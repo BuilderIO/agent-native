@@ -157,12 +157,12 @@
       "t": "**重新连接账户并再次设置定时任务**；Agent-Native 版本会关闭定时任务和聊天应用。"
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "OpenClaw 能帮你研究问题吗？"
+      "h": "587f38c777dc",
+      "t": "OpenClaw 能比较旅行费用并跟踪票价吗？"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**它可以收集信息，但 Manus 更适合展示这些信息。**OpenClaw 的文档中有一个示例：比较去两个城市旅行的费用，然后跟踪票价。"
+      "h": "fe42f41bdb92",
+      "t": "**OpenClaw 比较完两趟行程后，还能继续盯着票价。**它的文档展示了 Victoria 与 Vancouver 的费用比较，紧接着是降价提醒。"
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "。"
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "可以教 OpenClaw 新东西吗？"
+      "h": "76910e9367d4",
+      "t": "我能在 OpenClaw 里复用 Manus 技能吗？"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",
@@ -443,14 +443,6 @@
     "gr:reviews/openclaw:Manus:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "尚未测试"
-    },
-    "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "d278293de18f",
-      "t": "Manus 需要登录，因此我们无法将其纳入本地命令测试。"
-    },
-    "gr:reviews/openclaw:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "目前无法测试"
     },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
@@ -681,8 +673,20 @@
       "t": "OpenClaw 权限菜单，其中有 Agent default、Read only、Ask me、Auto-review 和 Full access 选项"
     },
     "rev:openclaw:perf": {
-      "h": "9183e173fa67",
-      "t": "Hermes Agent 列出技能和打开帮助的速度更快。OpenClaw 返回长对话中最后一条消息的速度更快。我们测量的是本地命令，没有要求 AI 模型生成答案。"
+      "h": "890dd7b9a819",
+      "t": "Manus 在桌面消息框中输入文字的速度更快。OpenClaw 切换界面的速度更快。我们没有测量任一助手的回答速度。"
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "虚构演示工作区的 Linux 终端中，cat 显示 demo-notes SKILL.md 文件，openclaw skills info demo-notes 在本地识别该技能且不执行任何内容，然后 clear 回到干净的提示符"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "隔离本地配置文件中的 OpenClaw Settings Models 页面，显示包括 OpenAI、Anthropic、Google 和 Copilot 在内的 15 个未连接的托管提供商，位于用于 Ollama 和 llmman 的本地 Pull a Model 部分之上，未连接任何帐户也未发送任何提示"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "模型设置"
     }
   }
 }

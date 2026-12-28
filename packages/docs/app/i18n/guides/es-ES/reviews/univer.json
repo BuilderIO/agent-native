@@ -93,8 +93,8 @@
       "t": "XLOOKUP y FILTER funcionaron, y cambiar una cantidad actualizó el total. El presupuesto muestra un depósito del 30% y el ejemplo de ventas muestra 22,574 en total y 9,698 en el Sur."
     },
     "rev:univer:method[2][0]": {
-      "h": "aa002ef2757e",
-      "t": "Excel es la referencia de su propio formato, así que no lo probamos por separado. En General recibe la puntuación máxima."
+      "h": "00cc0b0646ca",
+      "t": "Excel es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:univer:method[3][0]": {
       "h": "9e68834c0bef",
@@ -145,12 +145,12 @@
       "t": "Univer indica que **la importación y exportación de Excel son funciones comerciales**, desde $99 al mes. No hemos probado la versión comercial."
     },
     "rev:univer:compat.table.row[1].c[0]": {
-      "h": "f04ed59050fb",
-      "t": "Pegar celdas sin comprobar"
+      "h": "688a964d1bf3",
+      "t": "Se pegó en celdas separadas"
     },
     "rev:univer:compat.table.row[1].c[1]": {
-      "h": "c089192987fa",
-      "t": "No hemos probado mover una lista de esta forma."
+      "h": "e5652ab291dc",
+      "t": "Pegamos una pequeña lista inventada y cada valor quedó en su propia celda."
     },
     "rev:univer:compat.table.row[2].c[0]": {
       "h": "91bfd82ecb8b",
@@ -161,8 +161,8 @@
       "t": "Univer Sheets no guarda nada hasta que un desarrollador añade esa función. **Decide dónde se guardan los cambios** antes de que tus clientes lo usen."
     },
     "rev:univer:story:in-your-own-page.heading": {
-      "h": "c0e0e8356268",
-      "t": "¿Puedo crear una herramienta para presupuestos?"
+      "h": "b91e1d95022a",
+      "t": "¿Pueden los clientes calcular el precio de un pedido en mi web?"
     },
     "rev:univer:story:in-your-own-page.b[0].t[0]": {
       "h": "159c65805c8f",
@@ -257,8 +257,8 @@
       "t": "."
     },
     "rev:univer:story:filters.heading": {
-      "h": "5feb30875e19",
-      "t": "¿Es útil Univer para los informes de ventas?"
+      "h": "ab324347d7dd",
+      "t": "¿Puedo ver qué pedidos componen las ventas de una región?"
     },
     "rev:univer:story:filters.b[0].t[0]": {
       "h": "989de3c53b9b",
@@ -555,6 +555,26 @@
     "rev:univer:method[5][0]": {
       "h": "d4654af9e80b",
       "t": "La nota de funciones de Univer Sheets pasó de una D a una C porque ahora damos medio punto a las funciones que su creador vende en la versión comercial de pago. La versión gratuita no ha cambiado."
+    },
+    "rev:univer:story:what-costs-extra.b[3].img[0].alt": {
+      "h": "42257525eaee",
+      "t": "Univer Sheets con una tabla inventada de suministros de almacén y el panel Quick pivot abierto. Al cambiar a la pestaña Quick pivot se muestran los totales de cajas por almacén y artículo, y después vuelve Sheet1."
+    },
+    "rev:univer:story:formulas.clip.alt": {
+      "h": "c7054c058f08",
+      "t": "La tabla de conteo de aves de Univer Sheets donde escribir =SUM(B2:E2) en la celda Annual vacía de Pine Ridge calcula 190 al pulsar Enter, al hacer clic en la celda se muestra la fórmula mientras 190 permanece visible, y al borrarla la celda vuelve a quedar vacía"
+    },
+    "rev:univer:story:filters.clip.alt": {
+      "h": "6505a284c0f2",
+      "t": "La tabla ficticia Regional sales de Univer Sheets donde el desplegable del filtro Region borra la selección y marca solo West para que Confirm deje solo los tres pedidos de West, y luego Select All y Confirm restauran los nueve pedidos"
+    },
+    "rev:univer:story:in-your-own-page.clip.alt": {
+      "h": "4893f4674c97",
+      "t": "Univer Sheets 0.6.6 en bucle local en una página de presupuesto ficticia de Northwind Furniture donde cambiar la cantidad de Oak side chair de 4 a 5 actualiza el total en vivo a $3,360 y el depósito a $1,008 junto a la hoja, y luego deshacer restaura $3,140"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "Univer Sheets 1.6.3 en bucle local con una tabla ficticia de ventas regionales seleccionada donde el elemento Quick pivot con clic derecho abre la barra lateral del complemento gratuito con los campos Region, Month y Sales inferidos, Update pivot escribe la hoja de totales con Grand Total 3,767, y luego Undo vuelve a la hoja original"
     }
   }
 }

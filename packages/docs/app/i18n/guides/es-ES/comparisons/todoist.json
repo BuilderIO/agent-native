@@ -317,16 +317,16 @@
       "t": "¿Puedo traer mis proyectos y tareas de Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "726027aa0bb1",
-      "t": "**Ninguna de las dos aplicaciones se probó con una cuenta real de Todoist.**\n\nEn nuestra comprobación CSV de dos filas, Vikunja eliminó tanto la fecha como la repetición de una tarea con vencimiento “every Friday” sin avisar."
+      "h": "11f642514762",
+      "t": "**Una tarea con vencimiento «todos los viernes» perdió tanto su fecha como su repetición en Vikunja.** La importación CSV de dos filas no dio ninguna advertencia. No hemos transferido una cuenta real de Todoist a ninguna de las aplicaciones."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
       "t": "Guía de importación y exportación de Vikunja"
     },
     "alt:todoist:compat.table.takeaway": {
-      "h": "dc0dde452321",
-      "t": "**Ningún importador se probó con una cuenta real de Todoist**, y una importación CSV de Vikunja puede eliminar fechas repetidas sin avisar."
+      "h": "0ed436f2a27f",
+      "t": "**Comprueba las fechas repetidas tras una importación CSV a Vikunja.** Pueden desaparecer sin avisar. Ningún importador ha sido verificado aquí con una cuenta real de Todoist."
     },
     "alt:todoist:compat.table.col[0]": {
       "h": "7bb0ccfb7d7b",
@@ -389,8 +389,8 @@
       "t": "Super Productivity entiende «every friday» o «next tuesday 10am» solo con una @ delante."
     },
     "cmp:todoist:row:repeating.note": {
-      "h": "1db1abfe22aa",
-      "t": "Vikunja puede repetirse cada dos semanas o el mismo día de cada mes, pero no el tercer viernes. Cuando escribimos «every 2 weeks» en Vikunja, puso la repetición y también puso hoy como fecha de vencimiento."
+      "h": "ed3af8946984",
+      "t": "Vikunja puede repetirse cada dos semanas o el mismo día de cada mes, pero no el tercer viernes. En Vikunja, escribir «cada 2 semanas» hizo que la primera tarea venciera hoy y la puso a repetirse."
     },
     "cmp:todoist:row:projects.note": {
       "h": "752f07359582",
@@ -545,8 +545,8 @@
       "t": "¿Puedo trasladar mis tareas fuera de Todoist?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "584ea12d486b",
-      "t": "**Sí, ambas aplicaciones permiten importar desde Todoist.** Super Productivity necesita una clave de la configuración de Todoist y no puede leer archivos CSV, aunque puede guardar cada proyecto como CSV para archivarlo."
+      "h": "6efad9baf780",
+      "t": "**Ambas aplicaciones ofrecen importadores de Todoist**, aunque no hemos movido una cuenta real. Super Productivity necesita una clave de los ajustes de Todoist y no puede leer archivos CSV.\n\nUna copia CSV sigue siendo útil para tus registros. Si la importas en Vikunja, comprueba las tareas recurrentes por si faltan fechas."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -581,14 +581,6 @@
       "t": "No hemos dado nota a esto. No probamos guardar y volver a abrir archivos en Todoist."
     },
     "gr:alternatives/todoist:Todoist:Compatibility.st": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
-    },
-    "gr:alternatives/todoist:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "Todoist limita cada proyecto a 300 tareas abiertas, así que no pudimos probarlo con las mismas 3.000 tareas."
-    },
-    "gr:alternatives/todoist:Todoist:Performance.st": {
       "h": "51e3a01219f2",
       "t": "No probado"
     },
@@ -637,20 +629,20 @@
       "t": "Tienda de aplicaciones de Linux, 2026"
     },
     "orig:todoist:perf.summary": {
-      "h": "5ee0cabc9493",
-      "t": "**Super Productivity abre y recarga un proyecto grande notablemente más rápido que Vikunja.** Una vez abierto el proyecto, buscar resulta igual de rápido en ambos; Todoist limita los proyectos a 300 tareas abiertas, así que no está en estos tiempos."
+      "h": "c2120d57689d",
+      "t": "**Vikunja importó 300 tareas en aproximadamente 1 segundo. Todoist tardó unos 8.** Todoist fue más rápido al abrir un proyecto y desplazarse hasta el final, y al completar 250 tareas a la vez."
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "Mediana de tres rondas · 26 de diciembre de 2026"
+      "h": "bc23906f083f",
+      "t": "Cinco rondas por trabajo · Mac y web · 27 de diciembre de 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac. Usamos Super Productivity 20.3.2 y Vikunja 2.9.1. Hicimos tres rondas, alternando qué aplicación iba primero. Cronometramos cada búsqueda desde la última pulsación de tecla hasta que apareció la tarea correcta y la página respondió. Sumamos las ocho esperas, permitiendo una décima de segundo por búsqueda antes de restar puntos."
+      "h": "e613e99e8769",
+      "t": "Utilizamos Chrome 159 en un Mac e importamos las mismas 300 tareas desde un archivo CSV en un proyecto nuevo en cada aplicación. Todoist se ejecutaba en sus propios servidores. Ejecutamos Vikunja 2.9.1 en un Mac mini M4 independiente a través de una conexión privada a Internet, con 300 tareas por página en lugar de las 50 habituales. Incluimos el tiempo de conexión. Una petición pequeña tardó aproximadamente 0.19 segundos en Todoist y 0.21 en Vikunja. Otro servidor o conexión podría cambiar los resultados. Las aplicaciones se turnaban para ir primero. Después de cada ronda recargamos y comprobamos las 300 tareas, sus fechas y cuáles 250 estaban completas."
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "Vikunja mostraba 50 tareas a la vez. Super Productivity dibujó las 3.000 filas. Usamos la primera imagen que permaneció sin cambios. Contar desde que los títulos eran legibles dio a Vikunja 59 puntos en lugar de 70, aún una C. Estos tiempos excluyen el arranque de las aplicaciones y no indican cuánto tardaría en responder un servidor remoto."
+      "h": "9b9d0d04233b",
+      "t": "Añadimos dos rondas porque algunos tiempos variaron en más de un 15 %. Las tres primeras por sí solas dieron a Todoist una D y a Vikunja una B. Con las cinco, ambas obtuvieron una C. Dejar fuera una ronda cada vez dio a Todoist entre 49.28 y 50.38 (de D a C) y a Vikunja entre 73.30 y 74.82 (siempre C). Dejamos al menos 15 minutos entre rondas de Todoist después de que rechazara una petición anterior por enviar demasiadas.\n\nEn una comprobación independiente de tres rondas con Vikunja en el mismo Mac que Chrome, importar tardó 3.0 segundos, abrir y desplazarse 0.6, y completar 250 tareas 1.2. Vikunja comprueba de inmediato si la importación ha terminado, y luego cada tres segundos. En el mismo Mac, esa primera comprobación parece haber llegado demasiado pronto, así que la importación esperó a la segunda. En el servidor remoto, la primera comprobación ya lo encontró terminado. Estos tiempos locales no cuentan para las notas."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -665,24 +657,24 @@
       "t": "Bluesky, febrero de 2026"
     },
     "cmp:todoist:trial.scope": {
-      "h": "d647cce2abdc",
-      "t": "Mediana de tres rondas · 26 de diciembre de 2026"
+      "h": "bc23906f083f",
+      "t": "Cinco rondas por trabajo · Mac y web · 27 de diciembre de 2026"
     },
     "cmp:todoist:trial.summary": {
-      "h": "5ee0cabc9493",
-      "t": "**Super Productivity abre y recarga un proyecto grande notablemente más rápido que Vikunja.** Una vez abierto el proyecto, buscar resulta igual de rápido en ambos; Todoist limita los proyectos a 300 tareas abiertas, así que no está en estos tiempos."
+      "h": "c2120d57689d",
+      "t": "**Vikunja importó 300 tareas en aproximadamente 1 segundo. Todoist tardó unos 8.** Todoist fue más rápido al abrir un proyecto y desplazarse hasta el final, y al completar 250 tareas a la vez."
     },
     "cmp:todoist:trial.method": {
-      "h": "3b5113428ef2",
-      "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac. Usamos Super Productivity 20.3.2 y Vikunja 2.9.1. Hicimos tres rondas, alternando qué aplicación iba primero. Cronometramos cada búsqueda desde la última pulsación de tecla hasta que apareció la tarea correcta y la página respondió. Sumamos las ocho esperas, permitiendo una décima de segundo por búsqueda antes de restar puntos. Vikunja mostraba 50 tareas a la vez. Super Productivity dibujó las 3.000 filas. Usamos la primera imagen que permaneció sin cambios. Contar desde que los títulos eran legibles dio a Vikunja 59 puntos en lugar de 70, aún una C. Estos tiempos excluyen el arranque de las aplicaciones y no indican cuánto tardaría en responder un servidor remoto."
+      "h": "5b5ec1da6990",
+      "t": "Utilizamos Chrome 159 en un Mac e importamos las mismas 300 tareas desde un archivo CSV en un proyecto nuevo en cada aplicación. Todoist se ejecutaba en sus propios servidores. Ejecutamos Vikunja 2.9.1 en un Mac mini M4 independiente a través de una conexión privada a Internet, con 300 tareas por página en lugar de las 50 habituales. Incluimos el tiempo de conexión. Una petición pequeña tardó aproximadamente 0.19 segundos en Todoist y 0.21 en Vikunja. Otro servidor o conexión podría cambiar los resultados. Las aplicaciones se turnaban para ir primero. Después de cada ronda recargamos y comprobamos las 300 tareas, sus fechas y cuáles 250 estaban completas.\n\nAñadimos dos rondas porque algunos tiempos variaron en más de un 15 %. Las tres primeras por sí solas dieron a Todoist una D y a Vikunja una B. Con las cinco, ambas obtuvieron una C. Dejar fuera una ronda cada vez dio a Todoist entre 49.28 y 50.38 (de D a C) y a Vikunja entre 73.30 y 74.82 (siempre C). Dejamos al menos 15 minutos entre rondas de Todoist después de que rechazara una petición anterior por enviar demasiadas.\n\nEn una comprobación independiente de tres rondas con Vikunja en el mismo Mac que Chrome, importar tardó 3.0 segundos, abrir y desplazarse 0.6, y completar 250 tareas 1.2. Vikunja comprueba de inmediato si la importación ha terminado, y luego cada tres segundos. En el mismo Mac, esa primera comprobación parece haber llegado demasiado pronto, así que la importación esperó a la segunda. En el servidor remoto, la primera comprobación ya lo encontró terminado. Estos tiempos locales no cuentan para las notas."
     },
     "cmp:todoist:trial.gn[Super Productivity]": {
-      "h": "786372f98d67",
-      "t": "Cronometrado en un proyecto de 3,000 tareas (apertura, recarga y búsqueda), con el servidor de Vikunja ejecutándose localmente."
+      "h": "ecd4240c24f5",
+      "t": "Super Productivity tiene su nota de velocidad de nuestra prueba del 26 de diciembre con 3,000 tareas. No estaba en la prueba con Todoist."
     },
     "cmp:todoist:trial.gn[Vikunja]": {
-      "h": "786372f98d67",
-      "t": "Cronometrado en un proyecto de 3,000 tareas (apertura, recarga y búsqueda), con el servidor de Vikunja ejecutándose localmente."
+      "h": "58fe5d4fa391",
+      "t": "Vikunja estuvo cerca de una B. Importó 300 tareas en aproximadamente una octava parte del tiempo que necesitó Todoist, pero tardó más del doble en abrir el proyecto y desplazarse hasta el final."
     },
     "alt:todoist:app:super-productivity.slides[2].clip.alt": {
       "h": "2efc2f6f80d4",
@@ -691,6 +683,38 @@
     "alt:todoist:app:super-productivity.slides[4].alt": {
       "h": "dd308e87b88b",
       "t": "Super Productivity estima 3 horas y 45 minutos para seis tareas para abrir una panadería, incluida la preparación de bollos de cardamomo y la instalación de la estación de café"
+    },
+    "cmp:todoist:trial.metric": {
+      "h": "310ca3ed1541",
+      "t": "Importar, abrir y completar tareas en línea"
+    },
+    "cmp:todoist:trial.gn[Todoist]": {
+      "h": "d65b504660d3",
+      "t": "Todoist fue más rápido al abrir el proyecto y marcar 250 tareas como completadas. Importar 300 tareas llevó aproximadamente ocho veces más que en Vikunja. Todoist consiguió por poco una C."
+    },
+    "cmp:todoist:add[0].metric": {
+      "h": "e2733f35ff00",
+      "t": "Abrir, recargar y buscar 3,000 tareas"
+    },
+    "cmp:todoist:add[0].scope": {
+      "h": "d647cce2abdc",
+      "t": "Mediana de tres rondas · 26 de diciembre de 2026"
+    },
+    "cmp:todoist:add[0].summary": {
+      "h": "5ee0cabc9493",
+      "t": "**Super Productivity abre y recarga un proyecto grande notablemente más rápido que Vikunja.** Una vez abierto el proyecto, buscar resulta igual de rápido en ambos; Todoist limita los proyectos a 300 tareas abiertas, así que no está en estos tiempos."
+    },
+    "cmp:todoist:add[0].method": {
+      "h": "3b5113428ef2",
+      "t": "Abrimos y volvimos a cargar un proyecto con 3.000 tareas ficticias y buscamos ocho de ellas en Chrome headless en el mismo Mac, con el servidor de Vikunja ejecutándose en ese Mac. Usamos Super Productivity 20.3.2 y Vikunja 2.9.1. Hicimos tres rondas, alternando qué aplicación iba primero. Cronometramos cada búsqueda desde la última pulsación de tecla hasta que apareció la tarea correcta y la página respondió. Sumamos las ocho esperas, permitiendo una décima de segundo por búsqueda antes de restar puntos. Vikunja mostraba 50 tareas a la vez. Super Productivity dibujó las 3.000 filas. Usamos la primera imagen que permaneció sin cambios. Contar desde que los títulos eran legibles dio a Vikunja 59 puntos en lugar de 70, aún una C. Estos tiempos excluyen el arranque de las aplicaciones y no indican cuánto tardaría en responder un servidor remoto."
+    },
+    "cmp:todoist:add[0].gn[Super Productivity]": {
+      "h": "c598082be917",
+      "t": "Esta nota cubre abrir, recargar y buscar en un proyecto con 3.000 tareas. El servidor de Vikunja se ejecutó localmente."
+    },
+    "cmp:todoist:add[0].gn[Vikunja]": {
+      "h": "c598082be917",
+      "t": "Esta nota cubre abrir, recargar y buscar en un proyecto con 3.000 tareas. El servidor de Vikunja se ejecutó localmente."
     }
   }
 }

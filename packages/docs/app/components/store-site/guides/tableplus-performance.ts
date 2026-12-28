@@ -14,10 +14,6 @@ const limits =
 export const tableplusTrial: Trial = {
   summary: times,
   method: "December 24, 2026 · " + tested + " " + method + " " + limits,
-  gradeNotes: {
-    DBeaver:
-      "DBeaver’s speed grade comes from PostgreSQL, not these MySQL times.",
-  },
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/tableplus-dbeaver/README.md",
   runs: [
@@ -87,4 +83,42 @@ export const tableplusPerformance = {
     "Export to CSV": "Export to CSV",
     "List 5,000 tables": "List 5,000 tables",
   },
+};
+
+const exportSummary =
+  "**DbGate exported two million rows in under eight seconds. TablePlus took about 23 seconds.** Running a join and browsing 50,000 rows took about as long in both apps. Our screen checks were too far apart to call a winner on those two jobs.";
+export const tableplusDbgateTrial: Trial = {
+  linkThrough: "TablePlus",
+  graded: true,
+  fullGroup: true,
+  platform: "mac",
+  summary: exportSummary,
+  method:
+    "On December 27, 2026, we used DbGate Community 7.4.0 and TablePlus 27.6.0 (build 868) with the same local MySQL 8.4.9 shop database on one Mac running macOS 26.6.2. We used the middle time of three runs, or five for the TablePlus join. For the queries we waited for a stable result on screen, which can add a few seconds. For the grid we also jumped to the last row and clicked a cell. We timed each export from opening the export menu to the last write of the complete CSV file. TablePlus keeps its grade from the separate DBeaver test.",
+  extendedTasks: ["Run a join"],
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/tableplus-dbgate/README.md",
+  images: [],
+  runs: [
+    {
+      app: "TablePlus",
+      tasks: [
+        {
+          task: "Run a join",
+          ms: [4799, 5096, 4981, 6347, 5014],
+          rounds: [1, 2, 3, 4, 5],
+        },
+        { task: "Load 50,000 rows", ms: [3804, 3875, 3832], rounds: [1, 2, 3] },
+        { task: "Export to CSV", ms: [23214, 23137, 23210], rounds: [1, 2, 3] },
+      ],
+    },
+    {
+      app: "DbGate",
+      tasks: [
+        { task: "Run a join", ms: [6017, 4917, 4826], rounds: [1, 2, 3] },
+        { task: "Load 50,000 rows", ms: [4268, 4266, 4319], rounds: [1, 2, 3] },
+        { task: "Export to CSV", ms: [7780, 7698, 7738], rounds: [1, 2, 3] },
+      ],
+    },
+  ],
 };

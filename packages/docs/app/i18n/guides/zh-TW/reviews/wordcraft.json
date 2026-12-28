@@ -137,8 +137,8 @@
       "t": "WordCraft 的功能評分從 B 降到 C，因為 PDF 匯出和比較兩份草稿現在都只算部分支援。在 Mac 應用程式中，PDF 匯出短文件時運作正常，但網頁版沒有提供檔案。比較兩份草稿需要使用 WordCraft 桌面應用程式。"
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word 是自家格式的評測基準，因此我們沒有另外測試。整體評分中，Word 以滿分計算。"
+      "h": "240adf17ba04",
+      "t": "Word 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",
@@ -245,12 +245,12 @@
       "t": "一位審閱者關於留言涵蓋文字的報告"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "頁碼準確嗎？"
+      "h": "f525fe36b336",
+      "t": "表格標題在分頁處會保持在一起嗎？"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**同事若告訴您頁碼，請改用表格標題查找。** 即使頁數相同，表格也可能移到下一頁。"
+      "h": "d2727fd42fc3",
+      "t": "**檢查分頁處的表格標題。** 在一篇 13 頁的論文中，Word 讓欄標題保持在一起。WordCraft 卻把「Percentage」留在前一頁底部，把「(%)」分到下一頁頂部。"
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,30 +265,26 @@
       "t": "你可以合併儲存格、排序列並重複標題。使用者回報**欄寬移位，以及難以變更表格樣式**。\n\n寬照片可以放在兩欄文字上方。WordCraft 列出了圖片周圍的文字繞排，但它只能顯示 Word 圖表，無法編輯。"
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "WordCraft 中的旅行日期表格，上方開著表格工具。"
+      "h": "2fe90dec664f",
+      "t": "在 WordCraft 的鐵路行程表中加寬目的地欄位"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
+      "h": "1dc1f8524447",
+      "t": "公開的表格問題報告包括 "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": "。表格問題的未結報告："
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "表格樣式"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "6201111b83a0",
       "t": "和"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "0e4b5f08a787",
       "t": "欄寬"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "。"
     },
@@ -763,6 +759,14 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Linux app store reviews, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "WordCraft 網頁版編輯器在 Review 標籤頁接受一份虛構工作室租賃合約中的修訂，使費用顯示為每月 $850，同時另一位審閱者的標記和留言保留，隨後復原回到最初的修訂"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "WordCraft 網頁版 0.21.0 中有一篇虛構的 Winter Light Archive Report，References 和 Table of Contents 會從文件頂端的標題產生 Automatic Table 1 目錄，然後復原即移除它回到初始檢視"
     }
   }
 }

@@ -2,6 +2,7 @@ import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconArrowDown } from "@tabler/icons-react";
 import type { ReactNode } from "react";
 
+import { localizeStoreHref } from "../docs-locale";
 import type { OutsideApp } from "./guides/types";
 import { benchmarkFeedback, feedbackFor } from "./store-community-data";
 import {
@@ -15,7 +16,7 @@ import { development } from "./store-development";
 import { appIcon, EvenIcon } from "./store-even-icon";
 import type { Fieldwork } from "./store-fieldwork";
 import { guideScore } from "./store-file-results";
-import { display, Grade, gradeColors } from "./store-grade";
+import { display, Grade, gradeColors, Native } from "./store-grade";
 import {
   columnTextKeys,
   gradeTextCopy,
@@ -40,16 +41,22 @@ import {
   type OriginalScores,
   type ProductGrades,
   type RankingRows,
+  onlyWaitsForReviews,
 } from "./store-scoring";
 
 const columnKeys = [...gradeColumns, "Price", "Customization"];
 
 /** Turns [text](address) into a link. */
 function Linked({ text }: { text: string }) {
+  const locale = useOptionalLocale()?.locale;
   return text.split(/(\[[^\]]+\]\([^)]+\))/).map((part) => {
     const [, label, href] = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(part) ?? [];
     return href ? (
-      <a key={part} className="underline underline-offset-4" href={href}>
+      <a
+        key={part}
+        className="underline underline-offset-4"
+        href={localizeStoreHref(href, locale)}
+      >
         {label}
       </a>
     ) : (
@@ -185,6 +192,7 @@ export function GradeTable({
   products,
   panels,
   matrixLive,
+  performanceLive = false,
   notice,
   notes = [],
 }: {
@@ -193,6 +201,7 @@ export function GradeTable({
   panels?: ((product: GradedProduct) => GradePanels) | undefined;
   /** The feature table renders on this translated page, so its links are live. */
   matrixLive?: boolean;
+  performanceLive?: boolean;
   notice?: string | undefined;
   /** More to know about these grades, in the reader’s language. */
   notes?: string[];
@@ -201,7 +210,7 @@ export function GradeTable({
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };
   const english = locale === "en-US";
   const textCopy = gradeTextCopy(t);
-  const { shown, files, details, note, reasons, reference } =
+  const { shown, files, details, note, reasons, native } =
     gradeCoverage(products);
   const lines = (notes: typeof reasons) =>
     notes.map(({ label, sentence }) => (
@@ -235,10 +244,19 @@ export function GradeTable({
         ),
       );
   const everyNote = [
-    ...(reference ? [t("grades.referenceNote")] : []),
+    // In English, the notes by grade already say it.
+    ...(english
+      ? []
+      : products.flatMap(({ name, cells }) =>
+          shown[2] && cells[1]?.native
+            ? [t("grades.nativeNote", { app: name })]
+            : [],
+        )),
     ...(notice ? [notice] : []),
     ...products.flatMap(({ name, cells }) =>
       cells.flatMap((item, i) => {
+        if (shown[i + 1] && item.value != null && item.fileResult?.importChecks)
+          return [t("grades.amplitudeImport")];
         if (
           !shown[i + 1] ||
           item.value == null ||
@@ -249,6 +267,13 @@ export function GradeTable({
         return sample ? [name + " · " + sample] : [];
       }),
     ),
+    ...(english
+      ? []
+      : products.flatMap(({ name, pending }) =>
+          shown[0] && onlyWaitsForReviews(name, pending?.waiting)
+            ? [t("grades.weightedOther", { app: name })]
+            : [],
+        )),
     ...ranges,
     ...notes,
   ];
@@ -306,7 +331,8 @@ export function GradeTable({
                 columnLabels={columnLabels}
                 unverified={t("features.unverified")}
                 matrixLive={matrixLive}
-                reference={reference}
+                performanceLive={performanceLive}
+                native={native}
               />
             ))}
           </tbody>
@@ -372,7 +398,8 @@ function Row({
   columnLabels,
   unverified,
   matrixLive,
-  reference,
+  performanceLive = false,
+  native,
 }: {
   product: GradedProduct;
   shown: boolean[];
@@ -384,9 +411,11 @@ function Row({
   columnLabels: string[];
   unverified: string;
   matrixLive?: boolean;
-  reference: boolean;
+  performanceLive?: boolean;
+  native: boolean;
 }) {
   const t = useT();
+  const locale = useOptionalLocale()?.locale;
   const { id, name, listed, icon, href, pending, cells } = product;
   const price = prices[listed];
   const custom = options[listed]?.level;
@@ -408,7 +437,10 @@ function Row({
     <tr id={id && "score-" + id} className="scroll-mt-32">
       <th scope="row" className={"text-start font-medium " + first + above}>
         {href ? (
-          <a href={href} className={label + " group/app no-underline!"}>
+          <a
+            href={localizeStoreHref(href, locale)}
+            className={label + " group/app no-underline!"}
+          >
             {icon}
             <span className="underline-offset-4 group-hover/app:underline">
               {name}
@@ -430,10 +462,14 @@ function Row({
         (item, i) => {
           if (!shown[i]) return [];
           const { value, href, soFar } = item;
-          const reason = english
-            ? (item.standard ??
-              (soFar && pending ? pendingText(pending, name) : undefined))
-            : undefined;
+          const nativeNote =
+            item.native &&
+            (english ? item.native : t("grades.nativeNote", { app: name }));
+          const reason =
+            nativeNote ??
+            (english && soFar && pending
+              ? pendingText(pending, name)
+              : undefined);
           // A borderline score’s range is under the table.
           const text = gradeText(
             { ...item, range: undefined },
@@ -444,7 +480,7 @@ function Row({
           const panel =
             panels?.find((entry) => entry.label === column) ??
             (reason && {
-              label: column,
+              label: columnLabels[i] ?? column,
               href: "#" + href,
               go: methodLabel,
               panel: (
@@ -456,13 +492,15 @@ function Row({
           const dash =
             product.ungraded &&
             i > 0 &&
-            !(reference && column === "Compatibility");
+            !(native && column === "Compatibility");
           const sample = gradeSampleLabel(item, english, t);
           const mark = dash ? (
             <span className={plain}>
               <span aria-hidden>—</span>
               <span className="sr-only">{text}</span>
             </span>
+          ) : nativeNote ? (
+            <Native label={textCopy.native} note={nativeNote} />
           ) : value == null ? (
             <span
               className={
@@ -472,11 +510,7 @@ function Row({
               {text}
             </span>
           ) : (
-            <Grade
-              value={value}
-              field={column}
-              reference={item.standard && textCopy.reference}
-            />
+            <Grade value={value} field={column} />
           );
           const period =
             item.gone &&
@@ -485,9 +519,7 @@ function Row({
           const caption =
             column === "User feedback" && item.count != null
               ? feedbackSample(item.count, t)
-              : period
-                ? `${period} · ${textCopy.discontinued}`
-                : undefined;
+              : period || undefined;
           const grade =
             caption && !dash ? (
               <span className="flex flex-col items-start gap-1">
@@ -516,15 +548,19 @@ function Row({
                 >
                   {grade}
                 </GradeLink>
-              ) : value == null ||
+              ) : (value == null && !nativeNote) ||
                 (!english &&
                   !item.performanceHref &&
                   deadOnTranslatedPages.has(href) &&
-                  !(href === "matrix" && matrixLive)) ? (
+                  !(href === "matrix" && matrixLive) &&
+                  !(href === "performance" && performanceLive)) ? (
                 <span className={unlinked}>{grade}</span>
               ) : (
                 <a
-                  href={item.performanceHref ?? "#" + href}
+                  href={localizeStoreHref(
+                    item.performanceHref ?? "#" + href,
+                    locale,
+                  )}
                   className={cell}
                   aria-label={[name, columnLabels[i], text].join(" · ")}
                 >

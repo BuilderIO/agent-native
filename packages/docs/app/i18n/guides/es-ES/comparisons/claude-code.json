@@ -277,8 +277,8 @@
       "t": "**Algunos controles le resultarán familiares.** Lee las instrucciones del proyecto en AGENTS.md, permite elegir los ajustes de aprobación y entorno aislado, y muestra las habilidades, los agentes auxiliares, las herramientas conectadas, los hooks y los plugins en la terminal."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "e5154504d3b6",
-      "t": "**No hay forma de deshacer las ediciones de archivos.** Al pulsar Esc dos veces retrocedes en el chat, pero no se restauran los archivos. En nuestra prueba con un modelo local pequeño, los primeros intentos fallaron y uno estropeó el código antes de que pasaran las pruebas, así que guarda tu trabajo en Git y revisa cada cambio antes de aceptarlo."
+      "h": "4d4aae12f39d",
+      "t": "**No hay forma de deshacer las ediciones de archivos.** Pulsar Esc dos veces retrocede en el chat, pero no restaura los archivos. Guarda tu trabajo en Git y revisa cada cambio. Un modelo local pequeño rompió el código en un intento antes de que una edición posterior superara las pruebas."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -745,8 +745,8 @@
       "t": "Sin probar"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "Aplicación de escritorio de OpenCode con un proyecto inventado de un ferry abierto. Escribir @src en el cuadro de mensaje abre un selector que muestra la carpeta src y dos archivos de TypeScript inventados."
+      "h": "424dd7fdf5a2",
+      "t": "Edición web de OpenCode con un proyecto ficticio de Summit Studio abierto. Al escribir @src/ en el cuadro de mensajes se abre el selector de mención de archivos y se desplaza por archivos TypeScript y CSS; luego se cierra y vacía el campo de redacción."
     }
   }
 }

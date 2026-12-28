@@ -61,7 +61,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
     "Split View fits up to four pages in one window, though two are easier to read on a laptop.",
     "Zen uses Firefox add-ons instead of Chrome extensions. Setup offers the full uBlock Origin, preselected when available.",
     "There’s no Zen phone app. Firefox on your phone can sync bookmarks, passwords and history through the same Mozilla account.",
-    "Zen says the release we reviewed couldn’t play protected video. We haven’t tried the fix in newer versions.",
+    "Two public videos with Widevine copy protection played in Zen 1.28b on a Mac. Netflix and other subscription services remain unverified.",
   ],
   dbeaver: [
     "You can **work with PostgreSQL, MySQL and SQLite in one window**. DBeaver shows the results below your SQL, so you can change a filter and see which rows still match.",

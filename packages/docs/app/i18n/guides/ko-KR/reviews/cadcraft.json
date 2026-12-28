@@ -145,8 +145,8 @@
       "t": "대부분 단일 부품을 보여 주고, 8개에는 도형이 20개도 안 돼요. 전체 건축 시트 세트를 앱이 어떻게 처리하는지는 확인할 수 없어요."
     },
     "rev:cadcraft:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD는 자체 형식의 기준이므로 별도로 테스트하지 않았어요. 종합 점수에서는 만점을 받는 것으로 계산했어요."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:cadcraft:method[11][0]": {
       "h": "b05f22977fb7",
@@ -233,12 +233,12 @@
       "t": "라벨이 없는 구멍의 크기는 어떻게 확인하나요?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "e6f268ec7c28",
-      "t": "**지름을 읽으려면 원을 선택하세요.** Properties에는 반지름과 지름이 모두 표시됩니다."
+      "h": "dd74acb0f387",
+      "t": "원을 선택하고 Properties를 열어 반지름과 지름을 확인하세요."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a6c2228c0abf",
-      "t": "별도의 통풍구 두 개짜리 플레이트에서는 왼쪽 구멍이 98 도면 단위로 측정되었습니다. 도면에서 밀리미터를 사용하는 경우에만 98 mm를 의미합니다."
+      "h": "da2184807814",
+      "t": "벤트 두 개짜리 플레이트의 왼쪽 구멍은 가로 98단위로 측정됐습니다. **도면에 밀리미터를 사용하는 경우에만 98 mm입니다.**"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -535,6 +535,14 @@
     "rev:cadcraft:story:draft-a-panel.credit[3]": {
       "h": "75d0c45c6c13",
       "t": "). 해칭은 저희가 추가했습니다."
+    },
+    "rev:cadcraft:story:check-a-hole.clip.alt": {
+      "h": "14ec6ba64a27",
+      "t": "CADCraft 웹 앱은 통풍구 두 개가 있는 플레이트 도면을 보여주며, 왼쪽 원을 선택하면 Radius 49.0000과 Diameter 98.0000이 표시된 Properties가 열리고 Escape를 누르면 선택이 해제됩니다"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "합성 Jubilee back panel DXF가 있는 CADCraft 웹 앱에서 ANSI31이 미리 선택된 Hatch 대화상자가 내부 점을 골라 모든 구멍, 슬롯, 절개를 비워 둔 채 패널을 해치로 채우고, 휠로 확대·축소한 뒤 Properties로 해치를 시안으로 다시 칠하고 두 번 실행 취소하면 일반 패널로 복원됩니다"
     }
   }
 }

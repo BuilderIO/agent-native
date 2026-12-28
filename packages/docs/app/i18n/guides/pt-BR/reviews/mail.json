@@ -45,8 +45,8 @@
       "t": "**Experimente o Agent-Native Mail se você lida com várias contas Gmail em um computador** e quer uma única pesquisa por todas elas, triagem pelo teclado e divisões personalizadas da caixa de entrada sem sair do seu endereço Gmail.\n\n**Continue com o Gmail se você depende de acesso offline no Chrome ou de um único app no celular e na área de trabalho.** Se você só quer menos bagunça em uma única caixa de entrada, desligue primeiro as abas Promoções e Social do Gmail."
     },
     "rev:mail:feedback": {
-      "h": "e9e467846fc2",
-      "t": "A Builder.io cria o Agent-Native Mail e mantém este site. Avaliamos nossos próprios apps pelas mesmas regras que os outros.\n\nAs descrições do Agent-Native Mail vêm da listagem dele em Apps & Mods, do código do modelo de código aberto e das nossas capturas de tela publicadas, todas com e-mail sintético. Testamos uma conta do Gmail. Não tentamos buscar em várias contas nem usar os mods mostrados nas imagens (Priority Inbox, Docked Compose, Unanswered questions e Split Reading Pane). As descrições de recursos do Gmail vêm das páginas de ajuda do Google."
+      "h": "5b2d423181da",
+      "t": "A Builder.io cria o Agent-Native Mail e executa este site. Avaliamos nossos próprios apps pelas mesmas regras aplicadas aos outros.\n\nAs descrições do Agent-Native Mail vêm de sua listagem em Apps & Mods, de seu código de modelo de código aberto e de nossas capturas de tela publicadas, todas usando e-mails sintéticos. Nossos resultados de busca cobrem uma única conta do Gmail. A busca entre contas continua não verificada, assim como os mods mostrados nas imagens (Priority Inbox, Docked Compose, Unanswered questions e Split Reading Pane). As descrições de recursos do Gmail vêm das páginas de ajuda do Google."
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,8 +89,8 @@
       "t": "Confirmamos atualizações do Gmail na web em cinco meses. Os anúncios do Google não informam quando cada implantação foi concluída."
     },
     "rev:mail:method[1][0]": {
-      "h": "907d602441c3",
-      "t": "Usamos a listagem dele em Apps & Mods, o código do modelo de código aberto e nossas capturas de tela publicadas de e-mail sintético. Testamos uma conta do Gmail. Não tentamos buscar em várias contas nem usar os mods mostrados nas imagens."
+      "h": "c113f2fcc80a",
+      "t": "Usamos sua listagem em Apps & Mods, o código do modelo de código aberto e nossas capturas de tela publicadas de e-mails sintéticos. Nossos resultados de busca cobrem uma única conta do Gmail. A busca entre contas continua não verificada, assim como os mods mostrados nas imagens."
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",
@@ -133,8 +133,8 @@
       "t": "O que esperar"
     },
     "rev:mail:compat.table.row[0].c[0]": {
-      "h": "4e6c104d9eb4",
-      "t": "Listagem consultada, não testado"
+      "h": "0f283902011f",
+      "t": "Entra com o Google"
     },
     "rev:mail:compat.table.row[0].c[1]": {
       "h": "b48e6cc7cf40",
@@ -381,36 +381,36 @@
       "t": "Posso pesquisar várias contas Gmail ao mesmo tempo?"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "7b41b1546712",
-      "t": "**Sim. A busca em várias contas é o principal fluxo de trabalho que o app web do Gmail não oferece para você.** Conecte mais de uma conta do Gmail e uma única caixa de entrada mostrará as conversas delas juntas, em vez de obrigar você a trocar de guias.\n\nUma única busca abrange todas as contas conectadas com os termos de busca conhecidos do Gmail, como from: e is:unread. O projeto Mail documenta isso, e testamos a busca com apenas uma conta."
+      "h": "a7b729e791a7",
+      "t": "**A documentação do Mail diz que uma única busca abrange todas as contas Gmail conectadas.** Você pode restringir os resultados com filtros do Gmail como from: e is:unread.\n\nUma busca por assunto encontrou a conversa certa na única caixa de entrada que conectamos. Ainda não testamos uma busca em duas contas."
     },
     "rev:mail:story:keyboard-triage.heading": {
-      "h": "302182cab6d9",
-      "t": "Como funcionam a leitura, a resposta e o encerramento de conversas?"
+      "h": "fc40a42d19cd",
+      "t": "Posso limpar minha caixa de entrada sem usar o mouse?"
     },
     "rev:mail:story:keyboard-triage.body": {
-      "h": "579fd02ee538",
-      "t": "**Você pode ler, responder, adiar e arquivar sem precisar alcançar o mouse.** Sua resposta fica logo abaixo do histórico de mensagens, E marca uma conversa como concluída e H define um lembrete.\n\nO sinalizador da lista de verificação que aponta uma pergunta sem resposta nesta conversa inventada vem do mod opcional Unanswered questions. Não testamos em correio real."
+      "h": "61d177212764",
+      "t": "**Aperte E para marcar uma conversa como concluída ou H para definir um lembrete.** Você pode ler, responder, adiar e arquivar pelo teclado, com o rascunho logo abaixo da conversa.\n\nA lista de verificação ao lado do rascunho vem do mod opcional Unanswered questions. Ele sinaliza uma pergunta sem resposta nesta conversa de exemplo."
     },
     "rev:mail:story:keyboard-triage.img[0].alt": {
       "h": "53c5a711be7d",
       "t": "Uma conversa sintética aberta no Agent-Native Mail com um rascunho de resposta, controles Send later e Remind me, dicas de teclado na parte inferior, e o mod opcional Unanswered questions sinalizando uma pergunta sem resposta"
     },
     "rev:mail:story:splits-and-rules.heading": {
-      "h": "84c61d355432",
-      "t": "Posso dividir minha caixa de entrada, automatizar a organização ou ler ao lado da lista?"
+      "h": "3a2a46e82433",
+      "t": "Como organizo os e-mails recebidos em abas?"
     },
     "rev:mail:story:splits-and-rules.body": {
-      "h": "23a4fb4471a5",
-      "t": "**Você pode criar suas próprias abas de caixa de entrada e descrever regras de organização em palavras simples.** O Add Split cria uma aba para um tópico ou pessoa, e as regras podem rotular, arquivar, destacar com estrela ou excluir o correio recebido.\n\nO Gmail já tem um painel de leitura nas configurações de Caixa de entrada dele. O Agent-Native Mail adiciona um por meio do mod opcional Split Reading Pane mostrado aqui, que não experimentamos."
+      "h": "ff8b08c7f5bf",
+      "t": "**Escolha Adicionar divisão para dar a uma pessoa ou tema sua própria aba de caixa de entrada.** Você também pode descrever uma regra em palavras simples para rotular, arquivar, marcar com estrela ou excluir mensagens recebidas.\n\nLer uma mensagem ao lado da sua caixa de entrada é um recurso separado. O mod opcional Split Reading Pane adiciona isso ao Mail. O Gmail inclui um painel de leitura nas configurações de Caixa de entrada."
     },
     "rev:mail:story:splits-and-rules.img[0].alt": {
-      "h": "2e090d63323f",
-      "t": "Agent-Native Mail com uma lista sintética de conversas e o botão Add Split à esquerda e uma conversa aberta à direita, usando o mod opcional Split Reading Pane"
+      "h": "c5ab48c4299e",
+      "t": "O formulário New Split Inbox no Agent-Native Mail, com Studio reviews como nome da aba e “Studio review” como filtro de assunto"
     },
     "rev:mail:perf": {
-      "h": "bbb771f17ecd",
-      "t": "Depois que corrigimos o Agent-Native Mail e o testamos de novo em 27 de dezembro, as dez primeiras linhas da caixa de entrada apareceram em 1.52 segundos, abaixo dos 17.92 segundos anteriores. O Gmail levou 1.04 segundos. O Mail abriu a conversa de 44 mensagens em 2.00 segundos, e o Gmail em 2.15."
+      "h": "5de15cc49eb1",
+      "t": "O Gmail ainda mostrou a caixa de entrada primeiro, por cerca de meio segundo. A diferença costumava ser muito maior. Nossa correção de 27 de dezembro reduziu a espera pelas primeiras dez linhas no Agent-Native Mail de quase 18 segundos para cerca de um segundo e meio. Ambos os apps abriram uma conversa de 44 mensagens em cerca de dois segundos."
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",
@@ -419,6 +419,10 @@
     "rev:mail:slides[1].caption": {
       "h": "342da78b4b1e",
       "t": "Mostrado com nosso mod Docked Compose."
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "Caixa de entrada do Agent-Native Mail em uma conta fictícia onde pressionar j desce pela caixa de entrada pelo teclado, pressionar h abre o menu Remind me com a próxima semana destacada e pressionar Escape fecha o menu de volta à caixa de entrada"
     }
   }
 }

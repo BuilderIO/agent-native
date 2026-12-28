@@ -269,8 +269,8 @@
       "t": "**Jedes Projekt bekommt seine eigenen Tabs.** Sie können bis zu vier Seiten in ein Fenster setzen oder einen Link ansehen, ohne Ihre Stelle zu verlieren."
     },
     "alt:google-chrome:app:zen.bad": {
-      "h": "4f6b46a15eab",
-      "t": "**Zen braucht Firefox-Add-ons statt Chrome-Erweiterungen und hat keine Handy-App.** Streaming hatte in der von uns geprüften Version Schwierigkeiten. Zen sagt, eine spätere Version behebe das Problem mit geschützten Videos."
+      "h": "4a7092a58bff",
+      "t": "**Zen braucht Firefox-Add-ons statt Chrome-Erweiterungen und hat keine Handy-App.** Ein geschütztes Testvideo lief in Zen 1.28b auf einem Mac. Netflix haben wir nicht ausprobiert."
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
       "h": "a5115b13e8f0",
@@ -301,8 +301,8 @@
       "t": "**Sie können einen Link prüfen, ohne Ihre Stelle zu verlieren.** Glance öffnet ihn über der aktuellen Seite. Schließen Sie ihn oder behalten Sie ihn als Tab. Bis zu vier Seiten können auch nebeneinander stehen."
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "ffc2afcea0cc",
-      "t": "**Geschützte Videos und Musik spielten in der von uns geprüften Version nicht ab.** Zen sagt, eine spätere Version behebe das, auch wenn wir die Behebung nicht getestet haben."
+      "h": "cc092ca14b0e",
+      "t": "**Netflix selbst haben wir in Zen nicht ausprobiert.** Ein geschütztes Testvideo lief in 1.28b auf einem Mac. Laut Zen lief geschütztes Video in 1.27.1b nicht."
     },
     "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
@@ -437,8 +437,8 @@
       "t": "Googles Schritte zum Exportieren von Passwörtern"
     },
     "alt:google-chrome:compat.table.takeaway": {
-      "h": "8452f4c8a55a",
-      "t": "**Brave, Zen und Firefox importieren Chrome-Lesezeichen.** Erweiterungen und Passwörter kommen dabei nicht mit."
+      "h": "ba98345ac5af",
+      "t": "**Brave, Zen und Firefox importieren Chrome-Lesezeichen.** Zen und Firefox übernahmen auch unser gespeichertes Testpasswort."
     },
     "alt:google-chrome:compat.table.caption": {
       "h": "08c088797943",
@@ -549,8 +549,8 @@
       "t": "Brave bietet fast alles, was Chrome kann, und ergänzt die Blockierfunktionen, die Chrome fehlen. **Was Brave nicht ersetzen kann, ist das Google-Konto.**\n\nZen ist eine andere Art von Browser: stark bei der Organisation von Tabs, aber ohne Smartphone-App. Firefox bietet die Add-ons und die Synchronisierung von Mozilla, mit einer anderen Oberfläche."
     },
     "cmp:google-chrome:takeaway": {
-      "h": "71d55a84afb1",
-      "t": "**Bleibe bei Chrome**, wenn deine Passwörter, dein Handy und deine Arbeit alle über ein Google-Konto laufen oder wenn ein Arbeitgeber deinen Browser verwaltet.\n\nWechsle zu Brave, wenn du vor allem die Werbung loswerden willst. **Es installiert Erweiterungen aus dem Chrome Web Store**, und du kannst Chrome installiert lassen, während du die Websites prüfst, auf die du angewiesen bist.\n\nWechsle zu Zen, wenn dein eigentliches Problem zu viele Tabs sind und du hauptsächlich an einem Computer arbeitest. Geschützte Videos und Musik spielten in der von uns geprüften Version nicht ab, auch wenn Zen sagt, eine spätere Version behebe das."
+      "h": "b29f9b0d9abb",
+      "t": "**Bleiben Sie bei Chrome**, wenn Ihre Passwörter, Ihr Telefon und Ihre Arbeit alle über ein Google-Konto laufen oder wenn ein Arbeitgeber Ihren Browser verwaltet.\n\nWechseln Sie zu Brave, wenn Sie vor allem die Werbung loswerden möchten. **Es installiert Erweiterungen aus dem Chrome Web Store**, und Sie können Chrome installiert lassen, während Sie die Seiten prüfen, von denen Sie abhängen.\n\nWechseln Sie zu Zen, wenn Ihr eigentliches Problem zu viele Tabs sind und Sie hauptsächlich an einem Computer arbeiten. Zwei öffentliche Videos mit Kopierschutz wurden auf einem Mac in Zen 1.28b abgespielt. Wir haben Abonnementdienste in dieser Version noch nicht ausprobiert."
     },
     "cmp:google-chrome:method": {
       "h": "bbb7fa4a7171",
@@ -589,8 +589,8 @@
       "t": "Google Chrome: Nur sehr aufdringliche Werbung. Firefox: Bekannte Tracker werden automatisch blockiert, für die Werbung selbst brauchen Sie jedoch eine Erweiterung. Zen wählt bei der Einrichtung uBlock Origin vor, eine kostenlose Erweiterung, sofern sie verfügbar ist. Sie können ablehnen."
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "1557569a8dd0",
-      "t": "Google zufolge unterstützt Chrome Widevine, die Komponente, die Netflix für geschützte Videos verwendet. Brave gibt an, vor der Installation von Widevine nachzufragen. Laut Zen spielt Version 1.28b geschützte Videos ab. Google führt Firefox Browser als Widevine-kompatibel auf. Wir haben die Wiedergabe in keinem der Browser getestet."
+      "h": "e92e8e3bf971",
+      "t": "Ein geschütztes Testvideo lief in Chrome, Brave 1.101.68 und Zen 1.28b auf einem Mac. In Brave musste zuerst Widevine eingeschaltet werden. Netflix haben wir nicht ausprobiert. Google führt Firefox Browser als Widevine-fähig auf; darin haben wir kein Video abgespielt."
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -713,24 +713,24 @@
       "t": "23. Dezember 2026 · Wir haben diese Tests auf einem Mac mini mit M4, 16 GB und macOS 26.6.2 durchgeführt. Chrome 159.0.8154.113, Brave 1.101.68 und Zen 1.27.1b öffneten unsere eigenen Testseiten, die auf diesem Mac gespeichert waren, in neuen Profilen ohne Anmeldung. Jeder Browser verwendete einen normalen Tab. Das Fenster von Zen war kleiner als die Fenster der beiden anderen Browser, aber der getestete Bereich war bei allen dreien gleich groß und vollständig sichtbar. Direkt vor und nach jedem Durchlauf prüften wir, ob etwas den Bereich des Fensters verdeckte, den wir gemessen haben. Zen aktiviert für auf dem Mac gespeicherte Seiten selbstständig einen Entwicklermodus. Für unsere Testseite haben wir ihn deaktiviert. Während des Tests war wahrscheinlich ein macOS-Hinweis auf dem Bildschirm. Er befand sich außerhalb aller drei Browserfenster. Wir wiederholten einen Durchlauf, weil ein Software-Updater lief. Bei allen drei Browsern prüften wir auf dieselbe Weise, ob Updater liefen. Bei Chrome und Brave prüften wir außerdem, ob sich das Protokoll des jeweiligen Updaters geändert hatte. Diese zweite Prüfung konnten wir bei Zen nicht durchführen. Wir haben die Browser zweimal zeitlich gemessen. Wir verwenden nur den zweiten Durchlauf, weil Zen die Seiten beim ersten Mal in kleinen Fenstern öffnete und ein Tipp einen Teil der Seite verdeckte."
     },
     "cmp:google-chrome:trial.gn[Firefox]": {
-      "h": "bc3674a5c4c8",
-      "t": "Die Note von Firefox stammt aus einem separaten Linux-Test mit Brave, Zen und Chromium. Brave und Zen behalten ihre Mac-Noten."
+      "h": "f02ebe0442a4",
+      "t": "Die Note von Firefox stammt aus dem zweiten Mac-Test mit Chrome und Zen. Chrome, Brave und Zen behalten ihre Noten aus dem ersten Test."
     },
     "cmp:google-chrome:add[0].summary": {
-      "h": "5a8a86ccb52d",
-      "t": "Unter Linux kam Firefox bei allen drei Aufgaben Zen nahe. Brave und Chromium brauchten bei jeder länger. Chrome, Brave und Zen behalten ihre Mac-Noten oben."
+      "h": "d24f5d9e6cbf",
+      "t": "Firefox und Zen waren ungefähr gleich schnell. Beide haben alle drei Aufgaben früher abgeschlossen als Chrome und eine Seite mit Miniaturansichten etwa viermal so schnell gezeichnet."
     },
     "cmp:google-chrome:add[0].method": {
-      "h": "d0d8aef890d4",
-      "t": "26. Dezember 2026 · Wir haben Firefox 162.0.2, Brave 1.101.68, Zen 1.28b und Debians Chromium 156.0.8078.159 auf einem Linux-Rechner getestet (Ubuntu 24.04.5, 16 virtuelle CPUs, 64 GB Arbeitsspeicher). Bei jedem der vier Durchläufe pro Aufgabe war einmal ein anderer Browser zuerst an der Reihe. Wir haben dieselben drei Aufgaben auf einer lokalen Seite in frischen Profilen gemessen. Die Browser stellten die Inhalte ohne Grafikkarte per Software dar. Das kann sich auf jeden Browser anders auswirken, deshalb lassen sich die Linux-Zeiten nicht mit den Mac-Zeiten vergleichen. Firefox zeigte die Vorschaubilder in 663 bis 814 Millisekunden an."
+      "h": "416c76bf3e2d",
+      "t": "27. Dezember 2026 · Wir haben Chrome 159.0.8154.113, Firefox 162.0.2 und Zen 1.28b auf einem Mac mini (M4, 10 Kerne, 16 GB Arbeitsspeicher) in neuen Profilen ohne Anmeldung ausgeführt. Jeder Browser war in drei Runden einmal der erste. Ein Skript hat unsere lokale Testseite in jedem Browser geöffnet und sie während der laufenden Zeitmessung sich selbst überlassen. Wir haben ein Bild von jedem Ergebnis geprüft. Die Zeiten umfassen nicht das Starten eines Browsers, das Laden von Websites oder den Wechsel zwischen Tabs."
     },
     "cmp:google-chrome:qa[0][0]": {
       "h": "72c3d3e5ab5c",
       "t": "Kann ich alles mitnehmen?"
     },
     "cmp:google-chrome:qa[0][1]": {
-      "h": "5e7820b2a0e5",
-      "t": "Die Anbieter von Brave geben an, dass sich Lesezeichen aus Chrome importieren lassen. Laut den Versionshinweisen von Zen lassen sich Lesezeichen und Verlauf aus Chrome importieren.\n\nWenn Sie Zen wählen, suchen Sie für jede Erweiterung nach einer Firefox-Version, bevor Sie sich entscheiden. **Beginnen Sie mit Ihrem Passwortmanager und allen Tools für die Arbeitsanmeldung**, denn diese könnten Sie sonst ausbremsen.\n\nSie können auch die in Ihrem Google-Konto gespeicherten Passwörter in einer Datei sichern. Öffnen Sie in Chrome den Google Passwortmanager, dann die Einstellungen, und wählen Sie neben „Passwörter exportieren“ die Option „Datei herunterladen“. Jeder, der die Datei öffnet, kann sie lesen. Löschen Sie sie daher, sobald Sie fertig sind.\n\nDas Smartphone wird leicht vergessen. **Wenn Ihre Lesezeichen und Tabs überall übereinstimmen sollen, verwenden Sie auf beiden Geräten denselben Browser.** Laut den Anbietern lässt sich Brave mit Smartphones synchronisieren. Zen hat keine Smartphone-App, aber laut seinen Anbietern klappt die Synchronisierung über ein kostenloses Mozilla-Konto, das auch Firefox auf Ihrem Smartphone nutzen kann."
+      "h": "2fd91b87cdad",
+      "t": "Die Anbieter von Brave geben an, dass sich Lesezeichen aus Chrome importieren lassen. Zen übernahm unsere Test-Lesezeichen, den Verlauf und das gespeicherte Passwort.\n\nWenn Sie Zen wählen, suchen Sie für jede Erweiterung nach einer Firefox-Version, bevor Sie sich entscheiden. **Beginnen Sie mit Ihrem Passwortmanager und allen Tools für die Arbeitsanmeldung**, denn diese könnten Sie sonst ausbremsen.\n\nSie können auch die in Ihrem Google-Konto gespeicherten Passwörter in einer Datei sichern. Öffnen Sie in Chrome den Google Passwortmanager, dann die Einstellungen, und wählen Sie neben „Passwörter exportieren“ die Option „Datei herunterladen“. Jeder, der die Datei öffnet, kann sie lesen. Löschen Sie sie daher, sobald Sie fertig sind.\n\nDas Smartphone wird leicht vergessen. **Wenn Ihre Lesezeichen und Tabs überall übereinstimmen sollen, verwenden Sie auf beiden Geräten denselben Browser.** Laut den Anbietern lässt sich Brave mit Smartphones synchronisieren. Zen hat keine Smartphone-App, aber laut seinen Anbietern klappt die Synchronisierung über ein kostenloses Mozilla-Konto, das auch Firefox auf Ihrem Smartphone nutzen kann."
     },
     "cmp:google-chrome:qa[0][2]": {
       "h": "a732a82b4c33",
@@ -871,6 +871,18 @@
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen scrollt in einem Artikel über Straßenbäume nach unten zu einem Temperaturdiagramm und dann zurück nach oben."
+    },
+    "cmp:google-chrome:add[1].summary": {
+      "h": "5a8a86ccb52d",
+      "t": "Unter Linux kam Firefox bei allen drei Aufgaben Zen nahe. Brave und Chromium brauchten bei jeder länger. Chrome, Brave und Zen behalten ihre Mac-Noten oben."
+    },
+    "cmp:google-chrome:add[1].method": {
+      "h": "d0d8aef890d4",
+      "t": "26. Dezember 2026 · Wir haben Firefox 162.0.2, Brave 1.101.68, Zen 1.28b und Debians Chromium 156.0.8078.159 auf einem Linux-Rechner getestet (Ubuntu 24.04.5, 16 virtuelle CPUs, 64 GB Arbeitsspeicher). Bei jedem der vier Durchläufe pro Aufgabe war einmal ein anderer Browser zuerst an der Reihe. Wir haben dieselben drei Aufgaben auf einer lokalen Seite in frischen Profilen gemessen. Die Browser stellten die Inhalte ohne Grafikkarte per Software dar. Das kann sich auf jeden Browser anders auswirken, deshalb lassen sich die Linux-Zeiten nicht mit den Mac-Zeiten vergleichen. Firefox zeigte die Vorschaubilder in 663 bis 814 Millisekunden an."
+    },
+    "cmp:google-chrome:trial.gn[Google Chrome]": {
+      "h": "55027f3a5202",
+      "t": "Eine knappe Entscheidung. Chrome erreichte im ersten Test 50,5 Punkte, was gerade für eine C reichte. In einem zweiten Test am 27. Dezember erreichte er 49,8 Punkte und lag damit knapp unter der Grenze."
     }
   }
 }

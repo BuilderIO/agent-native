@@ -406,14 +406,19 @@ export const lightroomAlternatives: AlternativesGuide = {
         {
           app: "RawTherapee",
           cells: [
-            { status: "unknown", text: "No confirmed catalog import" },
+            {
+              status: "missing",
+              text: "No catalog import listed",
+              source:
+                "https://rawpedia.rawtherapee.com/Sidecar_Files_-_Processing_Profiles",
+            },
             { status: "verified", text: "20 of 20 opened" },
             "RawTherapee opened 20 RAW photos from a folder and **exported all 20 as full-size JPEGs** after an exposure change. We haven’t tried transferring a catalog or edits.",
           ],
         },
       ],
       caption:
-        "We opened RAW files but didn’t test catalog or XMP import. LightCraft opens some Nikon, Olympus and OM System files only as previews.",
+        "LightCraft applied an XMP preset on a Mac. We didn’t try importing a catalog or reading edits from an XMP file beside a RAW photo. LightCraft opens some Nikon, Olympus and OM System files only as previews.",
     },
     body: "Even matching Lightroom preset values can produce different skin tones and skies in LightCraft, and large RAW exports crashed its web app.",
     evidence: {

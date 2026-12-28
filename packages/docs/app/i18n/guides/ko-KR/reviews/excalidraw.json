@@ -45,8 +45,8 @@
       "t": "**소규모 그룹과 계획을 세우려면 Excalidraw를 선택하세요.** 게스트는 계정 없이 링크로 무료 세션에 참여할 수 있습니다.\n\n계획이 바뀌면 단계의 위치를 옮길 수 있습니다.\n\n**투표와 타이머를 사용하는 워크숍에는 Miro를 계속 사용하세요.** 팀에서 작업과 문서가 가득한 보드로 다시 돌아가야 할 때도 Miro가 적합합니다."
     },
     "rev:excalidraw:feedback": {
-      "h": "cc2e19c7e31c",
-      "t": "로그인하지 않고 Excalidraw 무료 웹 편집기를 사용했습니다. 공동 세션과 오프라인 작업은 Excalidraw의 문서와 코드를 확인했습니다."
+      "h": "af0fe023cd7c",
+      "t": "한 대의 Mac에서 로그아웃된 Chrome 프로필 두 개로 같은 무료 그림에 참여했습니다. 게스트는 호스트가 연결된 상태를 유지하는 동안 몇 초 만에 링크를 다시 열었습니다. 오프라인 작업에 대해서는 Excalidraw 문서와 코드를 확인했습니다."
     },
     "rev:excalidraw:desc": {
       "h": "a956f520950e",
@@ -89,20 +89,16 @@
       "t": "**Miro 원본은 보관하세요.** 보드를 계속 수정해야 한다면 Miro에 보관하고, 다음 스케치는 Excalidraw에서 시작하세요."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
-    },
-    "rev:excalidraw:slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+      "h": "bf9e841e49f9",
+      "t": "항공편이 지연될 때 운항팀, 승무원, 승객이 어떻게 대응하는지 보여 주는 Excalidraw 순서도입니다."
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "e49c9b436257",
-      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
+      "h": "c17b522a4a40",
+      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
+      "h": "c17b522a4a40",
+      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -141,8 +137,8 @@
       "t": "예상되는 내용"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "d390f6c54e7c",
-      "t": "다시 열 수 있는지 확인하지 않음"
+      "h": "1902f99b875f",
+      "t": "장면을 포함하면 다시 열림"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
       "h": "fe5307bff7de",
@@ -169,16 +165,16 @@
       "t": "무료 버전으로 팀 회의를 진행할 수 있나요?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**게스트와 빠르게 스케치하기에는 Excalidraw가 더 편리합니다.** 계정 없이 링크로 참여해 그림을 그릴 수 있습니다."
+      "h": "981a4fd6258e",
+      "t": "**게스트는 링크로 참여해 계정 없이 그릴 수 있습니다.** Excalidraw는 공유 세션을 종단 간에 암호화한다고 말합니다."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "게스트가 나중에 돌아와 같은 그림을 편집할 수 있는지는 확인하지 못했습니다. Miro는 Starter 이상에서 방문자 편집을 제공하며, 유료 워크숍 도구를 사용하면 시간을 관리하고 투표수를 일일이 세지 않아도 됩니다."
+      "h": "bbe46c4e0600",
+      "t": "게스트가 그린 도형이 호스트의 캔버스에 나타났습니다. 게스트가 탭을 닫고 링크를 다시 열었을 때 도형은 여전히 있었습니다. 호스트가 연결된 상태를 유지했으므로, 모든 사람이 떠난 후에는 어떤 일이 일어나는지 알 수 없습니다."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw는 공유 세션이 종단 간 암호화된다고 안내합니다. 공유 세션을 직접 사용해 보지는 않았습니다."
+      "h": "f626bba9dd3f",
+      "t": "Miro는 Starter 요금제부터 방문자 편집을 제공합니다. 유료 워크숍 도구를 사용하면 타이머를 실행하고 투표를 수집할 수 있습니다."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -189,16 +185,16 @@
       "t": "작성한 계획을 편집 가능한 다이어그램으로 바꿀 수 있나요?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**네, 간단한 Mermaid 순서도라면 가능합니다.** 이 행사 계획에서는 화살표를 다시 그리지 않고도 장소 예약 단계를 옮기고 이름을 바꿀 수 있습니다."
+      "h": "9a26943baec5",
+      "t": "**Excalidraw는 간단한 Mermaid 순서도를 편집 가능한 도형으로 바꿉니다.** \"Request access\" 상자를 옮기면 \"No\" 화살표가 따라옵니다."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "발표용이라면 캔버스에서 다이어그램을 완성하세요. 문서에 넣을 다이어그램이라면 Mermaid 텍스트를 원본으로 보관하세요."
+      "h": "9f55d946fd0e",
+      "t": "발표용이라면 캔버스에서 다이어그램을 완성할 수 있습니다. 팀이 다이어그램을 문서에 보관한다면 먼저 거기서 Mermaid 텍스트를 편집하세요."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "계획을 바꾸면 해당 텍스트를 업데이트하고 다시 변환하세요. 캔버스 편집 내용이 Mermaid 소스로 되돌아가지 않기 때문입니다(Excalidraw 변환 라이브러리에서 레이블을 바꿔도 저희 소스는 그대로였습니다)."
+      "h": "3121853408aa",
+      "t": "캔버스에서 편집한 내용은 Mermaid 원본을 업데이트하지 않습니다. Excalidraw 변환 라이브러리에서 라벨을 바꿨을 때 원본 텍스트는 그대로였습니다."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -213,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+      "h": "4153e8faa828",
+      "t": "빈 Excalidraw 캔버스에서 Mermaid to Excalidraw를 열면 4단계 Brief, Draft, Review, Ship 순서도가 미리보기로 표시되고 편집 가능한 도형으로 캔버스에 삽입되며, 실행 취소하면 캔버스가 시작으로 비워집니다"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -225,8 +221,8 @@
       "t": "**스케치를 공유하면 미완성 디자인에도 의견을 받을 수 있습니다.** Excalidraw 사용자 한 명은 이 모양이 “디자인이 설계도가 아니라 아직 거친 초안임을 분명하게 보여준다”고 말합니다."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "최종 전달용으로 선을 곧게 정리하고 기본 글꼴을 선택할 수 있습니다. 레이블 안의 단어 하나만 굵게 표시할 수는 없으므로, 마감일을 강조해야 한다면 별도의 상자에 넣으세요."
+      "h": "212b881e6b45",
+      "t": "여기서 고객에게 먼저 물어볼 것은 장애 상황을 누가 담당할 것인지입니다. 최종 전달을 위해서는 선을 가지런히 정렬하고 단순한 글꼴을 선택할 수 있습니다. 레이블 안에서 특정 단어만 굵게 만들 수는 없지만 단계 전체를 강조할 수는 있습니다. 상자 두 개를 선택하고 선 색상을 변경하면 두 상자의 윤곽선과 레이블에 동시에 색을 입힐 수 있습니다."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +237,12 @@
       "t": "."
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "순서도를 얼마나 쉽게 재배치할 수 있나요?"
+      "h": "d1d0ead5cbb1",
+      "t": "단계를 옮기면 화살표가 연결된 상태로 유지되나요?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**화살표를 다시 연결하지 않고 흐름도의 단계를 옮기세요.** 팀에서 보드에 관련 작업도 함께 관리해야 한다면 Miro가 더 적합합니다."
+      "h": "2ce3f5429059",
+      "t": "Triage 상자를 위로 옮기면 **화살표 두 개가 따라옵니다.** File report와 Ship fix로 가는 링크는 그대로입니다. 팀이 결과 작업을 보드에서 추적해야 한다면 Miro가 더 잘 맞습니다."
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -496,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "테스트하지 않음"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro는 보드를 온라인에 저장하므로, 측정 시간에는 Miro 서버와 인터넷 연결에 걸리는 시간도 포함됩니다."
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "테스트하지 않음"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "등급은 Mermaid 순서도를 여는 것만 다룹니다. Miro에서 순서도를 가져올 수는 있지만 보드 전체를 가져올 수는 없습니다."
@@ -551,6 +539,42 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "Triage 상자를 위로 끌고 온 뒤의 Excalidraw 3단계 버그 분류 플로차트, File report에서 Ship fix로 향하는 화살표가 여전히 연결되어 있습니다"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "지원 티켓은 장애 중에는 온콜 엔지니어에게, 그렇지 않을 때는 지원 큐로 갑니다. 두 경로 모두 고객에게 보내는 답변으로 끝납니다."
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "장애 중 지원 티켓에 누가 답하는가"
+    },
+    "rev:excalidraw:slides[2].alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
+    },
+    "rev:excalidraw:slides[2].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidraw에서 화살표로 연결된 레이블이 붙은 컴포넌트 박스 두 개(Share dialog와 Access check). 둘 다 선택하고 은은한 파란색 hex 색상 코드를 입력하면 두 요소의 윤곽선과 레이블이 모두 파란색으로 바뀌고, 실행 취소하면 숯색으로 돌아갑니다."
+    },
+    "rev:excalidraw:story:customer-ready.clip.alt": {
+      "h": "bbc0fa579460",
+      "t": "On-call engineer와 Support queue용 라벨 상자 두 개를 그리고 둘 다 선택해 빨간 Stroke 스와치를 클릭하면 두 윤곽선과 라벨 텍스트가 한 번에 빨갛게 물들고, 검은색을 복원하고 삭제하면 빈 캔버스로 돌아가는 Excalidraw 웹 앱"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "하나의 라이브 룸에 나란히 놓인 로그아웃 상태의 Excalidraw 창 두 개에서 게스트가 Guest idea 상자를 그리면 호스트 캔버스에 실시간으로 나타나고, Undo를 누르면 양쪽 화면에서 사라집니다"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "Excalidraw는 스티키 노트 1,600개짜리 보드를 4분의 1초 만에 다시 열었습니다. Miro는 3초가 조금 넘게 걸렸습니다. Excalidraw는 보드를 브라우저에 보관했고, Miro는 인터넷을 통해 불러왔습니다."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Draft, Review, Publish 상자가 있는 Excalidraw 캔버스에서 Review 상자를 아래로 끌면 결합된 화살표 둘 다 늘어나면서 연결된 상태로 유지되고, Undo를 누르면 Review와 두 화살표가 시작 위치로 돌아갑니다"
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "Draft, Review, Publish 다이어그램이 있는 Excalidraw 웹 앱에서 Save to disk, Shareable link, Excalidraw+ 옵션을 표시하는 Save to 대화상자가 열리고, Escape를 누르면 대화상자가 닫혀 다이어그램으로 돌아갑니다"
     }
   }
 }

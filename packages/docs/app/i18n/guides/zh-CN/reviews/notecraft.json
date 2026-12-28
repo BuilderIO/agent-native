@@ -169,8 +169,8 @@
       "t": "导入时不会保留受密码保护的分区或原始页面日期。"
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "未找到"
+      "h": "3397774f9fef",
+      "t": "未找到导回方法"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "关于手掌和笔按钮问题的报告"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "NoteCraft 能帮我再次找到笔记吗？"
+      "h": "43fed2711ea2",
+      "t": "我能跨页面搜索，又不丢掉当前所在位置吗？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",
@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "未测试"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "我们没有登录 OneNote，因此里面没有可用于计时的笔记本。"
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "目前只有 1 份公开评论。"
@@ -365,8 +357,8 @@
       "t": "Homebrew 显示，在我们核查的 12 个月中，每个月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft 打开笔记用时约四分之一秒。AFFiNE 用了17.5秒。** 一篇约176,000词的虚构笔记；较短笔记感觉可能接近得多。NoteCraft 保存了整篇笔记，但它的纯文本副本漏掉了表格里的全部1,332个词，因此我们测的是 HTML 导出。"
+      "h": "29a97bb1ce11",
+      "t": "**NoteCraft 粘贴一篇 176,000 词的笔记用了大约五分之一秒。** OneNote 需要稍超过三秒。在 NoteCraft 中剪切整篇笔记并撤销剪切也用了五分之一秒或更短。在 OneNote 中，每项操作都需要大约一秒半。\n\n**NoteCraft 几乎立即打开了整篇笔记。在 AFFiNE 中等待接近 18 秒。** 对于日常笔记，差距可能比这个 176,000 词的示例要小。选择 HTML 以在 NoteCraft 中保留表格文字。保存的笔记是完整的，但纯文本导出丢失了表格中的全部 1,332 个词。此处的导出时间是针对 HTML 的。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -383,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "我们在 2026 年 12 月于 Mac 上使用了我们自己的笔记测试 NoteCraft 0.0.42。我们还对其导入工具运行了五本学生公开分享的课程笔记本，并在一本在 NoteCraft 中打开。2026 年 12 月 24 日，我们在 Mac 上的 Agent-Native Desktop 0.2.2099 中试用了 NoteCraft 0.0.34。我们退出并重新打开它，点击 File 并尝试导出一本笔记本。"
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "NoteCraft Desktop 0.0.42 里打开着一个虚构的五页笔记本，在 Search all pages 输入 Aurora 会在页面旁打开结果下拉框，并在五个匹配中高亮相符的 closing-notes 片段，然后清除搜索回到打开的页面"
     }
   }
 }

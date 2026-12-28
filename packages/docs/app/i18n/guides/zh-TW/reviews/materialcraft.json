@@ -29,8 +29,8 @@
       "t": "如果要製作簡單的牆面或彩繪表面，MaterialCraft 就能完成整個流程。您可以建立圖樣、在模型上查看、用滑桿調整，並儲存遊戲或 3D 應用程式所需的圖像。"
     },
     "rev:materialcraft:snag": {
-      "h": "fbbce48c1f08",
-      "t": "**某些材質庫方塊在較高解析度下無法運作。** 180 個材質庫項目中有 17 個在 1024 像素下無法渲染。"
+      "h": "8ea8e6d795de",
+      "t": "**有些材質庫區塊在較高解析度下會失敗。** Dirt 4 就是其中一個在 1024 像素下無法渲染的圖案。"
     },
     "rev:materialcraft:comparison": {
       "h": "5697d03daef4",
@@ -41,8 +41,8 @@
       "t": "**如果您需要在其他應用程式中調整材質，請選擇 Designer。**它的 SBSAR 檔案會保留滑桿設定。\n\nMaterialCraft 以大量現成素材涵蓋基本需求。Designer 則提供更多字型選擇。"
     },
     "rev:materialcraft:takeaway": {
-      "h": "481a4ffc9244",
-      "t": "**如果你的遊戲或場景需要完成的影像，可以選擇 MaterialCraft。** 12 個 Designer 專案中只有 4 個傳回時外觀正確，所以它不是處理現有 SBS 材質庫的安全往返編輯器。\n\n**如果客戶需要可調整的 SBSAR 檔案，請繼續使用 Designer。** 在趕工期時它也更安全，因為簡化圖案或縮小尺寸不一定能修復失敗的渲染。"
+      "h": "5010ad45f6a9",
+      "t": "**如果你的遊戲或場景需要完成圖，就選 MaterialCraft。** 把原始 SBS 專案保留在 Designer 中，因為把檔案移回去可能改變完成效果，或破壞區塊之間的連接。\n\n**如果客戶需要可調整的 SBSAR 檔案，就繼續使用 Designer。** 在緊迫時限下它也更安全，因為簡化圖案或縮小尺寸不一定能修好失敗的渲染。"
     },
     "rev:materialcraft:feedback": {
       "h": "5a622464285f",
@@ -81,8 +81,8 @@
       "t": "MaterialCraft Mac 版中的連接方塊，以及圓角立方體上的綠色釉面磁磚"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**逐項微調材質時，Material Maker 的反應明顯俐落得多**。調整階層值幾乎立即更新，而 MaterialCraft 可能停頓將近九秒。\n\nMaterial Maker 開啟專案和匯出完成紋理的速度也較快。這裡不包含 Substance 3D Designer，其他節點圖的結果可能不同。"
+      "h": "a4449f3cffef",
+      "t": "**Designer 在三項工作上都更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -141,8 +141,8 @@
       "t": "我們沒有評分其他 7 個專案在 MaterialCraft 中的外觀，因為兩個應用程式的圖片尺寸和 3D 燈光設定並不一致。這是我們的疏失；看到評讀者的答案後，我們決定不納入這項比較。"
     },
     "rev:materialcraft:method[14][0]": {
-      "h": "5cfa4bba03c8",
-      "t": "SBS 是 Designer 的專屬格式，因此相容性評分列為 100。我們沒有另外測試相容性。"
+      "h": "d77ce0934037",
+      "t": "SBS 是 Designer 自己的格式，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:materialcraft:method[15][0]": {
       "h": "71ca5762e775",
@@ -197,8 +197,8 @@
       "t": "我需要手動畫每一塊磁磚嗎？"
     },
     "rev:materialcraft:story:ready-made-parts.body": {
-      "h": "861e940c7a4a",
-      "t": "**先做一片磁磚，讓圖案自行重複。** 在這個釉面圖案中，一個方塊會改變每片磁磚的顏色，另一個方塊則讓邊緣變柔和。\n\n你也可以從現成的材質庫圖案開始，儘管 180 個中有 17 個在 1024 像素下無法渲染。"
+      "h": "f8fa3560b3c8",
+      "t": "**建構一塊磁磚，讓圖案自行重複。** 在這個釉面圖案中，一個區塊改變每一塊磁磚的顏色，另一個區塊柔化邊緣。\n\n你也可以從材質庫圖案開始。有些圖案，包括 Dirt 4，在 1024 像素下無法渲染。"
     },
     "rev:materialcraft:story:ready-made-parts.img[0].alt": {
       "h": "f46c83da3c61",
@@ -209,16 +209,16 @@
       "t": "圓角表面上的綠色釉面磁磚"
     },
     "rev:materialcraft:story:check-the-finish.heading": {
-      "h": "799569e01c2a",
-      "t": "轉角處的表面效果會是什麼樣子？"
+      "h": "1eb999edae62",
+      "t": "我能看出某種材質在 3D 物件上的光澤感嗎？"
     },
     "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
-      "h": "3bacc7aaf39d",
-      "t": "**3D 預覽讓你很容易判斷邊緣的光澤。**立方體旋轉時，高光會在角落之間移動，顯示表面有多光亮。"
+      "h": "c9477262ba6d",
+      "t": "**轉動立方體，查看光線落在哪裡。** 高光會掃過它的稜角，比平面檢視更容易判斷光澤。"
     },
     "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
-      "h": "c22e2bbeeb19",
-      "t": "平面檢視較容易看出平鋪重複，而 3D 預覽使用的是它自己的燈光，不是你最終場景的燈光。"
+      "h": "07a7b0786156",
+      "t": "平面檢視更適合找出圖案重複的位置。3D 預覽有自己的光線，因此在你的場景中，光澤感可能看起來不同。"
     },
     "rev:materialcraft:story:share-a-material.heading": {
       "h": "e93e100255f6",
@@ -337,8 +337,8 @@
       "t": "Designer 的滑桿可在 Substance 3D Painter 中使用。如果兩個應用程式都已安裝，MaterialCraft 的滑桿可在 TextureCraft 桌面應用程式中使用。網頁版只能顯示這些滑桿。"
     },
     "rev:materialcraft:note:ready-made-blocks": {
-      "h": "bd5d1a5ede35",
-      "t": "180 個材質庫項目中有 163 個在 1024 像素下渲染正常，17 個失敗。"
+      "h": "64cff94004ef",
+      "t": "在 1024 像素下，163 個材質庫項目渲染乾淨，17 個失敗，包括 Dirt 4。"
     },
     "rev:materialcraft:note:svg-artwork": {
       "h": "c3f4e52400d8",
@@ -374,7 +374,7 @@
     },
     "orig:substance-3d-designer:plans": {
       "h": "00dea5c5e94c",
-      "t": "Adobe 在 Substance 3D Collection 中以每月 $59.99 的價格銷售 Designer。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 方案每月 $24.99；您也可以**一次買斷 2026 版本，價格為 $199.99**，並獲得截至 2027 年 3 月的更新。資料查核於 2026 年 12 月。"
+      "t": "Adobe 在 Substance 3D Collection 中提供 Designer，每月 $59.99。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 方案每月 $24.99；您也可以**一次買斷 2026 版本，價格為 $199.99**，更新提供至 March 2027。於 December 2026 查詢。"
     },
     "orig:substance-3d-designer:guideLink": {
       "h": "2a1c9e1c98de",
@@ -382,23 +382,23 @@
     },
     "orig:substance-3d-designer:slides[0].alt": {
       "h": "60277c905aa5",
-      "t": "Substance 3D Designer 中的石材質，顯示為相連區塊、圓柱上的材質，以及平面影像"
+      "t": "Substance 3D Designer 中的石材質，呈現為相連區塊、圓柱體上的材質和扁平圖片"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "7fcaee5a7976",
-      "t": "**Material Maker 更方便逐步微調紋理**，一次調整一項設定。在 Material Maker 中，Levels 調整只花了不到一秒；在 MaterialCraft 中則花了將近九秒。\n\nMaterial Maker 開啟專案和匯出紋理也更快。我們只測量了一種材質，無法納入 Designer，因為它需要登入 Adobe 帳號。"
+      "h": "a4449f3cffef",
+      "t": "**Designer 在三項工作上都更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。"
     },
     "orig:substance-3d-designer:perf.scope": {
-      "h": "f30e6dc7a6d3",
-      "t": "Linux（NVIDIA L4）上三項 4096 像素材質工作所需時間的中位數，每項測試 5 輪 · 2026 年 12 月 26 日"
+      "h": "c6f60f9b9ed8",
+      "t": "在同一台 Mac 上以 4,096 × 4,096 像素進行三回合測試 · 2026 年 12 月 27 日"
     },
     "orig:substance-3d-designer:perf.method": {
-      "h": "743ebf1d62cc",
-      "t": "我們於 2026 年 12 月 26 日，在同一台 Ubuntu 24.04 Linux 電腦上，測試 Material Maker 1.8（使用 NVIDIA L4 上 Vulkan 的原生 Linux 版本）和 MaterialCraft 網頁版 0.5.0（透過 Chrome for Testing 159.0.8154.112，並在同一張 NVIDIA L4 上使用硬體 OpenGL，參數為 --use-angle=gl）。電腦配備 16 個虛擬 CPU、64 GB 記憶體和 NVIDIA L4 GPU。兩款應用程式都使用同一個自製節點圖，透過 Levels/Tones 和 Multiply 混合，將兩張 4096x4096 的 8 位元 PNG 點陣圖轉換成 BaseColour、Height 和 Roughness 貼圖。MaterialCraft 以 16 位元單通道精度在 WebAssembly 的單一 CPU 執行緒上進行內部運算，並將 8 位元 Raw PNG 匯出到單一未壓縮 ZIP 檔；Material Maker 預設在 GPU 上以每通道 16 位元浮點數（rgba16f）算繪節點圖，並分別匯出三個 8 位元 PNG 檔。每款應用程式都以交替順序執行三項工作各 5 次，每次只開啟一款應用程式，並在全新處理程序中執行；取中間值。每項工作允許使用 0.1 秒，不扣分；只有至少一款應用程式耗時 1 秒或以上，該工作才列入計算。開啟時間從確認專案檔開始計算，到 512 像素預覽完成繪製並停止變化 2 秒為止。更改一個 Levels 上限時，將色彩輸入的 Red 輸出最大值從 0.90 設為 0.00，預覽設為 2048 像素；到預覽穩定呈現重新著色的結果 2 秒為止。匯出時間從點擊 Export/Open 開始計算，到輸出檔案停止變化 2 秒為止，並在沒有先前匯出紀錄的新工作階段中執行。"
+      "h": "8eb6f508c804",
+      "t": "我們於 2026 年 12 月 27 日，在同一台配備 16 GB 記憶體、執行 macOS 26.6.2 的 M4 Mac 上執行 Substance 3D Designer 16.1.2 與 MaterialCraft 0.5.0。兩者都以 4,096 × 4,096 像素運作。我們共進行三回合，並輪流決定由哪個應用程式先執行，每項工作取中間值。編輯計時從套用數值的按鍵起算，直到最終色彩圖更新完成為止。在 Designer 中是 Return 完成，在 MaterialCraft 中則是輸入數字本身完成。"
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "5a687b45c0fb",
-      "t": "我們在 Linux 上使用 NVIDIA L4 顯示卡進行測試，沒有在 macOS 或 Windows 上測試。Substance 3D Designer 需要登入 Adobe 帳號，因此未納入這次 Linux 測試。本次測試涵蓋一個以點陣圖為基礎的 Levels 和 Multiply 節點圖；程序化雜訊、FX-Maps 和較大的多節點圖專案，結果可能不同。"
+      "h": "9321c3cc2986",
+      "t": "MaterialCraft 預設以 512 像素預覽。我們將解析度提高到與 Designer 相同，因此 MaterialCraft 在預設設定下可能感覺更快。我們未納入先前使用不同解析度的測試結果。Material Maker 的成績來自與 MaterialCraft 進行的一項獨立 Linux 測試。"
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -420,17 +420,13 @@
       "h": "a1854e1350e4",
       "t": "回報太少"
     },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "我們沒有測量 Substance 3D Designer 的速度。它需要登入 Adobe 帳號，因此未納入 Linux 測試。"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",
       "t": "石牆在圓柱上和旁邊圖表旁的平面預覽中，Stones across 設為 11、Surface grain 設為 0.55、Gap width 設為 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "MaterialCraft 中的 Atomic 範例節點圖與 Rounded cube 的 3D 預覽。將 Base Color 設為銅色並把 Metalness 調至 1 後，白色立方體會變成帶有圓點浮雕的光澤金屬銅，3D 檢視傾斜以呈現邊角高光，接著設定恢復為白色表面。"
     }
   }
 }

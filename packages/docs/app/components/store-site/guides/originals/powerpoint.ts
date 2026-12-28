@@ -1,3 +1,4 @@
+import { powerpointPerformance } from "../powerpoint-performance";
 import type { OriginalGuide } from "../types";
 
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -5,6 +6,7 @@ export const powerpoint: OriginalGuide = {
   slug: "powerpoint",
   name: "Microsoft PowerPoint",
   icon: "/store-preview/brands/powerpoint.png",
+  performance: powerpointPerformance,
   window: {
     src: "/store-preview/guides/powerpoint/galaxy-powerpoint.webp",
     width: 2000,

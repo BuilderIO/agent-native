@@ -1,3 +1,4 @@
+import { concatJoinClips } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -19,13 +20,13 @@ export const concat: AppGuide = {
       "Record a voiceover, and Concat turns it into captions on your own computer. CapCut gives you ready-made templates to put them in, so **could you manage without those?**",
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
-      "**You can finish a video without paying.** You don’t need an account and our standard export had no watermark (we haven’t checked 4K), while some CapCut caption options can trigger a Pro prompt at export.",
+      "**You can finish a video without paying.** You don’t need an account. Our standard export and a six-second 4K clip both came out without a visible watermark. Some CapCut caption options can trigger a Pro prompt at export.",
       "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them all. They stayed connected after we saved and reopened.",
     ],
     bad: [
       "**Subtitles can run past the last shot.** If an imported subtitle file is longer than your edit, the export keeps going over a black screen unless you delete the trailing lines.",
       "**Automatic captions mishear words.** Even with a clear computer voice, Concat got two words wrong (“university” for “universe” and “weights” for “waits”).",
-      "**There are no ready-made templates and no current iPhone app.** Concat’s template gallery starts empty (you can save your own projects as templates, though we didn’t test reusing one), and its phone builds cover Android only.",
+      "**There are no ready-made templates and no current iPhone app.** You build your own templates from existing projects. On phones, Concat is available only for Android.",
     ],
   },
   window: {
@@ -75,7 +76,7 @@ export const concat: AppGuide = {
       kind: "images",
       id: "correct-captions",
       heading: "How much work is it to fix automatic captions?",
-      body: "**Not much if Concat gets the same word wrong throughout.** Replace all fixes every one at once.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have.",
+      body: "**Replace all corrects a repeated mistake in one pass.** If Concat misspells a name throughout the video, you only need to fix it once.\n\nYou can also make them larger or put a dark strip behind them. Style them in the Text panel, because a new style in the caption-generation panel doesn’t change captions you already have.",
       images: [
         {
           label: "Concat, corrected words",
@@ -91,10 +92,23 @@ export const concat: AppGuide = {
       credit: [...creditParts([works.hubbleDeepField])],
     },
     {
+      kind: "story",
+      id: "join-clips",
+      heading: "Can you line up and preview several clips on the timeline?",
+      blocks: [
+        {
+          text: [
+            "**Yes. Dragging clips onto track V1 snaps them back-to-back in order.** Scrubbing the playhead across the sequence previews each shot immediately, and selecting clips on the track lets you clear them when you want to start over.",
+          ],
+        },
+      ],
+      clip: concatJoinClips,
+    },
+    {
       kind: "images",
       id: "speed-curves",
       heading: "What happens to your edit when you change a clip’s speed?",
-      body: "**Captions can keep up with speed changes, though we haven’t checked the timing by ear.** Changing a voiceover’s speed shifted its captions along with the audio in our edit.\n\n**Expect to close gaps yourself.** Shortening a clip can leave an empty gap before the next one, so you may have to drag it into place.",
+      body: "When we changed the speed of a voiceover, its captions moved with the audio on the timeline. We haven’t checked the timing by ear.\n\n**Speeding up a clip can leave a gap before the next one.** You may have to drag the next clip back into place.",
       images: [
         {
           label: "Concat, voiceover",
@@ -224,7 +238,7 @@ export const concat: AppGuide = {
       "The captions were supplied separately, so that trip shows nothing about a caption export from Concat, and no editable project went either way.",
     ],
     [
-      "The Mac app showed “No templates yet” and offered to save a project as one. We used the default export settings and checked the beginning, middle and end for a watermark.",
+      "We checked the beginning, middle and end of the default Mac export for a watermark.\n\nIn Concat 0.2.14 beta on a Mac, we used the app’s scripting interface for two checks. After moving the original project, we filled one template slot with a different clip. Changes to the new project survived a restart and left the template and original untouched. We didn’t share the template across computers.\n\nThe 4K export was a six-second silent H.264 clip without titles or effects. All 150 frames decoded at 3840 × 2160. We checked the start, middle and end for a watermark.",
     ],
     [
       "User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback.",
@@ -263,7 +277,7 @@ export const concat: AppGuide = {
     captions:
       "Concat’s automatic captions needed two word corrections on a synthetic voice. CapCut says some caption options require Pro; we haven’t verified CapCut’s automatic captions on a free plan.",
     templates:
-      "CapCut offers its full gallery on phones and official templates on desktop. Concat’s gallery starts empty; you can save a project as a template, though we didn’t test reusing one.",
+      "CapCut supplies ready-made designs. In Concat, you can save your own intro and reuse it with new footage. Choose the replacement clip when you create the project. The titles and dissolve stayed editable, and the fixed clip came along even after we moved the original project.",
     ramps:
       "Concat’s Hero speed curve shortened narration and shifted captions automatically. The Montage curve shortened a clip and left a gap before the next photo.",
     green:
@@ -282,7 +296,7 @@ export const concat: AppGuide = {
     phone:
       "CapCut offers iPhone and Android versions. Concat has an Android version, but its iPhone builds have stopped.",
     watermark:
-      "CapCut says a free 4K web export may carry a watermark. Our standard Concat export had no watermark, though we haven’t checked 4K.",
+      "CapCut says a free 4K web export may carry a watermark. Neither the standard Concat export nor a six-second 4K clip showed a watermark at the start, middle or end.",
     exchange:
       "Concat can open a simple CapCut cut with its clips in order, but we found no way to send an editable timeline back to CapCut.",
     srt: "CapCut documents SRT import on desktop and web. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",

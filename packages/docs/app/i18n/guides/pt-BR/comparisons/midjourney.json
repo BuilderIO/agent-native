@@ -381,8 +381,8 @@
       "t": "O ComfyUI pode fazer vídeos?"
     },
     "alt:midjourney:app:comfyui.rev.qa[2].a": {
-      "h": "1dec97c782b6",
-      "t": "**Sim, mas os modelos de vídeo exigem muito tempo e memória.** Uma pessoa quase ficou sem memória ao animar uma foto, e outra levou mais de uma hora para criar nove segundos de vídeo em um MacBook Pro."
+      "h": "78f974312144",
+      "t": "**Sim, mas um clipe curto pode levar muito tempo e memória.** Um usuário de MacBook Pro passou mais de uma hora fazendo nove segundos de vídeo. Outro usuário quase ficou sem memória ao animar uma foto."
     },
     "alt:midjourney:app:comfyui.rev.qa[2].sources[0]": {
       "h": "e866c9eddf22",
@@ -465,8 +465,8 @@
       "t": "Imagens do Midjourney: feitas com uma versão mais antiga."
     },
     "alt:midjourney:cred[3].text": {
-      "h": "059cc6464e5b",
-      "t": "Imagens do ComfyUI: uma foto real redimensionada e uma imagem salva reaberta, nenhum modelo de IA usado."
+      "h": "55d0a544d4c3",
+      "t": "Imagens do ComfyUI: uma foto real redimensionada e uma imagem salva reaberta sem nenhum modelo de IA, além de um ônibus no deserto repintado localmente com inpainting SD 1.5."
     },
     "orig:midjourney:plans": {
       "h": "668ed49c7626",
@@ -509,20 +509,20 @@
       "t": "Chikorita"
     },
     "orig:midjourney:perf.summary": {
-      "h": "b6f219792521",
-      "t": "**Reserve pelo menos um minuto por imagem em qualquer um dos apps em um Mac de 16 GB.** O InvokeAI é um pouco mais rápido na primeira imagem após a abertura, enquanto editar uma imagem existente leva cerca do mesmo tempo nos dois."
+      "h": "c8745d2b4c1c",
+      "t": "O Midjourney terminou as três tarefas de imagem muito antes do ComfyUI e do InvokeAI em um Mac de 16 GB."
     },
     "orig:midjourney:perf.scope": {
-      "h": "694dea681fb9",
-      "t": "Tempos medianos de três tarefas, com três rodadas cada · 25 de dezembro de 2026"
+      "h": "c7bbff7041ca",
+      "t": "Tempos medianos de três tarefas, com três rodadas cada · 27 de dezembro de 2026"
     },
     "orig:midjourney:perf.method": {
-      "h": "fe56da5b6f44",
-      "t": "Medimos o InvokeAI 7.0.1 e o ComfyUI em 25 de dezembro de 2026, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Medimos o ComfyUI usando o código público original de seu criador, de 16 de dezembro de 2026, que se identifica como versão 0.49.0, e não a cópia modificada instalada pelo nosso botão Get. Os dois usaram o mesmo arquivo de modelo (Juggernaut XL v9), o mesmo prompt, o tamanho de 1024 x 1024 e 20 etapas para cada imagem nova. Para alterar uma imagem, usamos 12 etapas nos dois. Enviamos as solicitações diretamente para cada aplicativo. O InvokeAI levou 95 segundos para a primeira imagem e, em seguida, cerca de 6½ minutos para mais quatro, enquanto o ComfyUI levou 6¾ minutos. Alterar uma imagem levou cerca de um minuto em cada um. Cada aplicativo fez cada tarefa três vezes, alternadamente, e consideramos o tempo intermediário. Nenhuma tarefa variou mais de 2% entre as rodadas. Cada aplicativo recebe um décimo de segundo por tarefa, sem desconto."
+      "h": "6d9cf454bac7",
+      "t": "Em 27 de dezembro de 2026, cronometramos o site do Midjourney no plano mensal Basic (V7, modo Fast, quadrado, Standard, personalização desligada) e o ComfyUI 0.50.0 com SDXL Base 1.0 em um Mac M4 com 16 GB de memória. O ComfyUI trabalhou nesse Mac, enquanto o Midjourney rodou nos próprios servidores, pela nossa conexão de internet. Cada tarefa foi um único pedido que gerava quatro imagens, e a executamos três vezes. Cronometramos do envio do pedido até as quatro imagens prontas aparecerem e a marca de progresso sumir, incluindo qualquer espera na fila. As imagens do ComfyUI tinham 1024 × 1024. Escrever os comandos, escolher Remix, pintar a máscara e carregar as etapas aconteceu antes de o relógio começar. Os dois apps alteram parte de uma imagem de formas diferentes. O Midjourney refez a imagem a partir de um novo comando com Remix Strong, enquanto o ComfyUI repintou uma área que tínhamos coberto. O relógio do Midjourney começou no primeiro sinal na tela de que ele tinha recebido o pedido, e o do ComfyUI quando clicamos em Run. Em uma edição no Midjourney, a última imagem apareceu na faixa lateral antes de conseguirmos ver as quatro em tamanho real, e usamos esse momento anterior."
     },
     "orig:midjourney:perf.limits": {
-      "h": "e8fc1fcb5a66",
-      "t": "Estes tempos medem a geração e a edição de imagens, não a rapidez com que os controles respondem. A primeira imagem vai do pedido até a imagem pronta estar em disco, incluindo o carregamento do modelo. Abrir o app não é cronometrado. Mais quatro imagens significa quatro imagens novas seguidas, até o último arquivo estar completo. Mudar uma imagem significa uma nova versão de uma imagem dada, até o arquivo estar completo. Mudar uma imagem usou a mesma imagem de entrada nos dois. As imagens dos dois apps não são idênticas, embora as configurações sejam. Não demos nota para quão boas elas parecem. O InvokeAI sempre desenha prévias pequenas enquanto trabalha, então ativamos o mesmo tipo de prévia no ComfyUI. Antes de cada início, lemos todo o arquivo do modelo uma vez, então nenhum app ganhou por o outro já tê-lo usado. Cada imagem recebeu uma semente nova, então nenhum app pôde reutilizar uma imagem anterior. O prompt foi o mesmo, e deixamos ligado o jeito próprio de cada app de reutilizar etapas anteriores. O log do ComfyUI mostra que ele reutilizou o prompt que já tinha lido. Os registros do InvokeAI não dizem se ele fez isso. A janela do InvokeAI estava aberta durante o teste, enquanto o ComfyUI rodou sem uma. Não medimos quanto isso importa. Todo o resto ficou no padrão próprio de cada app. O InvokeAI rodou em seu modo de usuário único, sem conta."
+      "h": "084c74bdb636",
+      "t": "Isto mede tempo, não a qualidade das imagens nem a resposta dos controles. Outros computadores darão outros tempos no ComfyUI. O InvokeAI 7.0.1 fez as mesmas três tarefas nesse Mac, com macOS 26.7 e o mesmo arquivo de modelo, prompts, seeds e configurações. Ele usou torch 2.7.1, e o ComfyUI usou torch 2.16.0. Os dois não se revezaram: o ComfyUI fez primeiro todas as suas rodadas. O cronômetro do InvokeAI começou quando pressionamos Invoke. Ele distribui as etapas de amostragem e repinta uma área do seu próprio jeito, por isso as imagens dos dois apps são diferentes."
     },
     "orig:midjourney:perf.evidence": {
       "h": "807d499e54d6",
@@ -537,8 +537,8 @@
       "t": "**Mantenha o Midjourney para ideias rápidas** como capa de livro ou ilustração de slide, onde você quer digitar uma frase e pular a configuração do modelo.\n\n**Escolha o InvokeAI para criar uma imagem a partir de um prompt e retocar uma parte de cada vez.** Seu painel Generate é um formulário, e o Model Manager instala um modelo inicial para você.\n\n**Escolha o ComfyUI para um catálogo de fotos de produtos que precisam do mesmo tratamento.** Você pode salvar as etapas, mudar um pedaço e executá-las de novo.\n\nAs duas ferramentas locais mantêm as imagens de clientes na sua máquina quando você fornece um modelo local e memória suficiente (pelo menos 16 GB recomendados em um Mac)."
     },
     "cmp:midjourney:method": {
-      "h": "1400b0d08d22",
-      "t": "Verificamos a documentação dos três apps e lemos relatos em primeira mão. Verificamos a comparação de hardware do ClickUp e o guia do Zapier para o app web do Midjourney em 26 de dezembro de 2026. Não testamos navegadores ou sistemas operacionais individuais. As linhas do InvokeAI vêm da documentação da sua versão 7.0.1. Fizemos imagens com o app, mas não testamos os recursos da tabela. Não compramos um plano do Midjourney nem testamos quão de perto qualquer app segue um prompt ou uma imagem de referência. Deixamos criar variações de uma imagem fora da tabela de recursos, porque não conseguimos verificá-lo no Midjourney. O Get instala uma cópia modificada do ComfyUI 0.49.0 que não testamos. Fizemos a imagem da chaleira do InvokeAI em 24 de dezembro de 2026, em um Mac com 16 GB de memória, com um modelo no mesmo Mac. As imagens concluídas do Midjourney são exemplos compartilhados por Dennis Sylvester Hurd e Chikorita.\n\nÚltima atualização em dezembro de 2026."
+      "h": "67ccc1378f8f",
+      "t": "Verificamos a documentação dos três apps e lemos relatos em primeira mão. Verificamos a comparação de hardware do ClickUp e o guia do Zapier para o app web do Midjourney em 26 de dezembro de 2026. Não testamos navegadores ou sistemas operacionais individuais. As linhas do InvokeAI vêm da documentação da sua versão 7.0.1. Fizemos imagens com o app, mas não testamos os recursos da tabela. Usamos um plano Basic do Midjourney apenas no teste de velocidade. Não testamos quão de perto qualquer app segue um prompt ou uma imagem de referência. Deixamos criar variações de uma imagem fora da tabela de recursos. O Get instala uma cópia modificada do ComfyUI 0.49.0 que não testamos. Fizemos a imagem da chaleira do InvokeAI em 24 de dezembro de 2026, em um Mac com 16 GB de memória, com um modelo no mesmo Mac. As imagens concluídas do Midjourney são exemplos compartilhados por Dennis Sylvester Hurd e Chikorita.\n\nÚltima atualização em dezembro de 2026."
     },
     "cmp:midjourney:row:pictures-from-a-description.note": {
       "h": "4d684e8dd2cf",
@@ -661,20 +661,12 @@
       "t": "Level1Techs, 2025"
     },
     "cmp:midjourney:trial.summary": {
-      "h": "b6f219792521",
-      "t": "**Reserve pelo menos um minuto por imagem em qualquer um dos apps em um Mac de 16 GB.** O InvokeAI é um pouco mais rápido na primeira imagem após a abertura, enquanto editar uma imagem existente leva cerca do mesmo tempo nos dois."
+      "h": "c8745d2b4c1c",
+      "t": "O Midjourney terminou as três tarefas de imagem muito antes do ComfyUI e do InvokeAI em um Mac de 16 GB."
     },
     "cmp:midjourney:trial.method": {
-      "h": "f814cad81680",
-      "t": "Cronometramos o InvokeAI 7.0.1 e o ComfyUI em 25 de dezembro de 2026, no mesmo Mac mini (M4, 10 núcleos, 16 GB de memória, macOS 26.6.2). Cronometramos o ComfyUI a partir do código público do próprio criador de 16 de dezembro de 2026, que se autodenomina versão 0.49.0, não a cópia modificada que nosso botão Get instala. Os dois usaram o mesmo arquivo de modelo (Juggernaut XL v9), o mesmo prompt, um tamanho de 1024 x 1024 e 20 etapas para cada imagem nova. Mudar uma imagem levou 12 etapas nos dois. Enviamos pedidos direto a cada app. O InvokeAI levou 95 segundos para a primeira imagem, depois cerca de 6 minutos e meio para mais quatro contra 6 minutos e três quartos no ComfyUI. Mudar uma imagem levou cerca de um minuto em cada um. Cada app fez cada tarefa três vezes, revezando-se, e conta o tempo do meio. Nenhuma tarefa variou mais de 2% entre rodadas. Cada app ganha um décimo de segundo por tarefa sem desconto. Estes tempos medem a geração e a edição de imagens, não a rapidez com que os controles respondem. A primeira imagem vai do pedido até a imagem pronta estar em disco, incluindo o carregamento do modelo. Abrir o app não é cronometrado. Mais quatro imagens significa quatro imagens novas seguidas, até o último arquivo estar completo. Mudar uma imagem significa uma nova versão de uma imagem dada, até o arquivo estar completo. Mudar uma imagem usou a mesma imagem de entrada nos dois. As imagens dos dois apps não são idênticas, embora as configurações sejam. Não demos nota para quão boas elas parecem. O InvokeAI sempre desenha prévias pequenas enquanto trabalha, então ativamos o mesmo tipo de prévia no ComfyUI. Antes de cada início, lemos todo o arquivo do modelo uma vez, então nenhum app ganhou por o outro já tê-lo usado. Cada imagem recebeu uma semente nova, então nenhum app pôde reutilizar uma imagem anterior. O prompt foi o mesmo, e deixamos ligado o jeito próprio de cada app de reutilizar etapas anteriores. O log do ComfyUI mostra que ele reutilizou o prompt que já tinha lido. Os registros do InvokeAI não dizem se ele fez isso. A janela do InvokeAI estava aberta durante o teste, enquanto o ComfyUI rodou sem uma. Não medimos quanto isso importa. Todo o resto ficou no padrão próprio de cada app. O InvokeAI rodou em seu modo de usuário único, sem conta."
-    },
-    "cmp:midjourney:trial.gn[Midjourney]": {
-      "h": "d98f58a608e6",
-      "t": "O Midjourney roda em seus próprios servidores, então apenas os apps locais recebem nota."
-    },
-    "cmp:midjourney:trial.gn[ComfyUI]": {
-      "h": "25d364bff331",
-      "t": "As notas medem apenas a geração e a edição de imagens, comparando o InvokeAI e o ComfyUI padrão (nem a cópia modificada que o Get instala, nem o Midjourney)."
+      "h": "8d1334921853",
+      "t": "Em 27 de dezembro de 2026, cronometramos o site do Midjourney no plano mensal Basic (V7, modo Fast, quadrado, Standard, personalização desligada) e o ComfyUI 0.50.0 com SDXL Base 1.0 em um Mac M4 com 16 GB de memória. O ComfyUI trabalhou nesse Mac, enquanto o Midjourney rodou nos próprios servidores, pela nossa conexão de internet. Cada tarefa foi um único pedido que gerava quatro imagens, e a executamos três vezes. Cronometramos do envio do pedido até as quatro imagens prontas aparecerem e a marca de progresso sumir, incluindo qualquer espera na fila. As imagens do ComfyUI tinham 1024 × 1024. Escrever os comandos, escolher Remix, pintar a máscara e carregar as etapas aconteceu antes de o relógio começar. Os dois apps alteram parte de uma imagem de formas diferentes. O Midjourney refez a imagem a partir de um novo comando com Remix Strong, enquanto o ComfyUI repintou uma área que tínhamos coberto. O relógio do Midjourney começou no primeiro sinal na tela de que ele tinha recebido o pedido, e o do ComfyUI quando clicamos em Run. Em uma edição no Midjourney, a última imagem apareceu na faixa lateral antes de conseguirmos ver as quatro em tamanho real, e usamos esse momento anterior. Isto mede tempo, não a qualidade das imagens nem a resposta dos controles. Outros computadores darão outros tempos no ComfyUI. O InvokeAI 7.0.1 fez as mesmas três tarefas nesse Mac, com macOS 26.7 e o mesmo arquivo de modelo, prompts, seeds e configurações. Ele usou torch 2.7.1, e o ComfyUI usou torch 2.16.0. Os dois não se revezaram: o ComfyUI fez primeiro todas as suas rodadas. O cronômetro do InvokeAI começou quando pressionamos Invoke. Ele distribui as etapas de amostragem e repinta uma área do seu próprio jeito, por isso as imagens dos dois apps são diferentes."
     },
     "cmp:midjourney:qa[0][0]": {
       "h": "303b751dadc9",
@@ -763,14 +755,6 @@
     "gr:alternatives/midjourney:Midjourney:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Não testado"
-    },
-    "gr:alternatives/midjourney:Midjourney:Performance.s": {
-      "h": "db9b34e49aca",
-      "t": "O Midjourney cria imagens em seus próprios servidores, enquanto o ComfyUI normalmente usa seu computador, então uma cronometragem principalmente compararia as máquinas."
-    },
-    "gr:alternatives/midjourney:Midjourney:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não testável"
     },
     "gr:alternatives/midjourney:InvokeAI:Compatibility.s": {
       "h": "c1134774bc54",

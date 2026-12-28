@@ -5,6 +5,10 @@ import {
   graphvizNetwork,
   graphvizLayout,
   graphvizCircle,
+  graphvizFlowchart,
+  graphvizShare,
+  graphvizExact,
+  graphvizArrange,
 } from "../clips";
 import type { AppGuide } from "../types";
 
@@ -84,8 +88,8 @@ export const graphviz: AppGuide = {
         {
           app: "DOT file into OmniGraffle",
           cells: [
-            { status: "unknown", text: "Our file didn’t open" },
-            "OmniGraffle lists support for only part of the DOT language. The one DOT file we tried without an Omni account wouldn’t open, and we couldn’t tell why.",
+            { status: "verified", text: "Our DOT file imported" },
+            "OmniGraffle lists support for only part of the DOT language. OmniGraffle 7.26.1 imported our DOT file with its labels; an earlier try without an Omni account wouldn’t open one.",
           ],
         },
         {
@@ -108,11 +112,9 @@ export const graphviz: AppGuide = {
   feedback:
     "We used Graphviz Online in a browser. An OmniGraffle trial required an account, so our comparison of its editing tools comes from the maker’s documentation and user reports.",
   method: [
+    ["Each app’s user feedback sources are listed with its reports."],
     [
-      "Graphviz Online’s user feedback isn’t graded yet. OmniGraffle’s user feedback sources are listed with its reports.",
-    ],
-    [
-      "OmniGraffle is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "OmniGraffle is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We ran Graphviz Online’s web editor (ecaf161a) locally in Chrome 159 on a Mac. Its code sends the text you enter to the DOT parser. We entered the full text of two public .graffle files. Both gave a syntax error on the first line. A DOT diagram worked before and after each try. In that same offline browser copy, reloading while a syntax error was showing erased unsaved edits with no warning; we didn’t test other browsers or the Agent-Native Mac edition.",
@@ -162,10 +164,10 @@ export const graphviz: AppGuide = {
             },
             {
               label: "Network",
-              src: "/store-preview/guides/graphviz-review/network-graphviz.webp",
-              alt: "The same cities in Graphviz Online as a loose network, with linked cities close together",
-              width: 2880,
-              height: 1800,
+              ...clipSlide(graphvizNetwork),
+              alt: "Panning across the network of airline routes in Graphviz Online while the list of routes stays in view",
+              width: graphvizNetwork.width,
+              height: graphvizNetwork.height,
             },
             {
               label: "Evenly spread",
@@ -183,10 +185,11 @@ export const graphviz: AppGuide = {
         },
         {
           text: [
-            "**Avoid Patchwork if you need to see connections.** It showed the cities but left out every route.",
+            "**Patchwork kept all 18 cities but dropped all 51 routes.** The other seven layouts we tried showed every connection.",
           ],
         },
       ],
+      clip: graphvizArrange,
       credit: [
         "Sources: ",
         {
@@ -199,11 +202,11 @@ export const graphviz: AppGuide = {
     {
       kind: "story",
       id: "flowchart",
-      heading: "Can Graphviz Online draw a good flowchart?",
+      heading: "What if a flowchart arrow crosses a label?",
       blocks: [
         {
           text: [
-            "**Lines can cross a heading or take a long detour.** Placing boxes by hand in a manual editor can make a flowchart handoff between teams clearer.",
+            "**You can’t drag an arrow out of the way.** Graphviz Online routes the lines for you, sometimes across a heading or on a long detour between teams.",
           ],
         },
         {
@@ -235,6 +238,7 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
+      clip: graphvizFlowchart,
     },
     {
       kind: "story",
@@ -247,7 +251,7 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
-      clip: graphvizLayout,
+      clip: graphvizExact,
       credit: [
         "Source: ",
         {
@@ -298,6 +302,7 @@ export const graphviz: AppGuide = {
           ],
         },
       ],
+      clip: graphvizShare,
       credit: [
         "Sources: ",
         {

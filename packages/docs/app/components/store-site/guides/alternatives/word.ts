@@ -129,15 +129,15 @@ export const wordAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "WordCraft feels familiar for revising a draft, from margin comments to the References tab. If you need PDF export, the desktop app worked for us and the version Get installs didn’t.",
+          "WordCraft feels familiar for revising a draft, from margin comments to the References tab. PDF export worked in the desktop app but failed in the version Get installs.",
         good: [
           "**The layout often stays close.** Of the four editors, WordCraft most often kept words near their original positions in exported PDFs.",
-          "**Each reviewer’s changes have their own color.** Comments sit beside the text, and saved files kept existing tracked changes (though we didn’t open those copies in Word).",
+          "**Each reviewer’s changes have their own color.** Comments sit beside the text. Saved copies kept existing tracked changes, but how they reopen in Word is unverified.",
           "**You can build a bibliography.** WordCraft lists citation styles including APA and MLA, plus Zotero library support.",
         ],
         bad: [
           "**WordCraft is still in alpha**, according to its makers.",
-          "**Long tables can change page breaks.** They added nine pages to a United Nations budget in WordCraft’s PDF.",
+          "**Long tables can change page breaks.** A United Nations budget ran nine pages longer in WordCraft’s PDF.",
           "**You can’t write in it together.** One person edits at a time, and there’s no version history to go back to.",
         ],
         quotes: [

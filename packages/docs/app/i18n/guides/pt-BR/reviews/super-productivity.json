@@ -137,20 +137,20 @@
       "t": "Isso se aplica às recorrências em inglês. Não verificamos isso com uma conta do Todoist."
     },
     "rev:super-productivity:compat.table.row[2].c[0]": {
-      "h": "3376bd93b5d9",
-      "t": "Não testado"
+      "h": "80259beac1fb",
+      "t": "Consta no guia de importação"
     },
     "rev:super-productivity:compat.table.row[2].c[1]": {
       "h": "866dda2052a8",
       "t": "Não importamos uma conta real. A lista do que é transferido vem do guia do Super Productivity."
     },
     "rev:super-productivity:story:plan-a-day.heading": {
-      "h": "c23b110939bd",
-      "t": "Ele ajuda a evitar planejar coisas demais?"
+      "h": "400d67bba585",
+      "t": "Posso perceber quando planejei demais para um dia?"
     },
     "rev:super-productivity:story:plan-a-day.b[0].t[0]": {
-      "h": "fc20de7f42e4",
-      "t": "**Pode, desde que você estime o trabalho.** Ter nove horas de tarefas em um dia de oito horas é um bom motivo para passar algo para amanhã."
+      "h": "44dcf287fb60",
+      "t": "**Só tarefas com estimativas de tempo contam para o total do seu dia.** Se a lista soma nove horas e você tem oito, dá para ver quanto mover para amanhã."
     },
     "rev:super-productivity:story:plan-a-day.b[1].t[0]": {
       "h": "3fc3fec062bd",
@@ -161,16 +161,16 @@
       "t": "O Todoist exige menos. Você pode listar o que vence sem estimar quanto tempo leva, mas para definir uma duração para as tarefas é preciso ter o Pro."
     },
     "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "17036628513b",
-      "t": "Três tarefas fictícias na visualização Today do Super Productivity, com cerca de nove horas de trabalho estimado. Abrir Order supplies e planejá-la para amanhã a remove da lista, que fica com duas tarefas e cerca de sete horas."
+      "h": "0573cddd2d89",
+      "t": "A visualização Hoje do aplicativo web Super Productivity com três tarefas fictícias totalizando cerca de nove horas estimadas onde planejar Order supplies para amanhã a remove deixando duas tarefas com cerca de sete horas, e planejar para hoje a partir da Caixa de entrada restaura três tarefas com cerca de nove horas"
     },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
       "t": "É útil para quem cobra por hora?"
     },
     "rev:super-productivity:story:track-time.b[0].t[0]": {
-      "h": "f61bab4e4d68",
-      "t": "**Sim, é aí que ele leva vantagem sobre o Todoist.** O cronômetro já vem integrado, então a tarefa e as horas ficam no mesmo lugar. No app web, nossa tarefa de teste mostrou 1m gasto diante de uma estimativa de 30m, enquanto Working today também marcava 1m."
+      "h": "5839c15cd9cb",
+      "t": "**O cronômetro embutido mostra quanto tempo você gastou em cada tarefa.** No app web, nossa tarefa de teste mostrou 1m gasto contra uma estimativa de 30m, enquanto Trabalhando hoje também marcava 1m."
     },
     "rev:super-productivity:story:use-on-a-phone.heading": {
       "h": "0513e6033d1a",
@@ -300,21 +300,13 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/super-productivity:Todoist:Performance.s": {
-      "h": "d2d50403fdc6",
-      "t": "O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos testá-lo com as mesmas 3.000 tarefas."
-    },
-    "gr:reviews/super-productivity:Todoist:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "rev:super-productivity:story:integrations-and-focus.heading": {
-      "h": "ca8b469df39f",
-      "t": "Como ele lida com sessões de foco, atalhos e rastreadores de problemas?"
+      "h": "75113b9a3418",
+      "t": "Posso planejar um dia em torno de issues do Jira ou do GitHub?"
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[0]": {
-      "h": "3c09b361a61e",
-      "t": "**O Super Productivity inclui sessões de foco e links para rastreadores de problemas, mas é mais exigente que o Todoist ao digitar datas rapidamente.** Ative "
+      "h": "c97f5441741d",
+      "t": "**Você pode trazer issues para sua lista de tarefas e trabalhá-los em sessões cronometradas.** Ative "
     },
     "rev:super-productivity:story:integrations-and-focus.b[0].t[1]": {
       "h": "047cfdebdd83",
@@ -345,8 +337,8 @@
       "t": " e, segundo relatos de usuários, registra o tempo trabalhado diretamente no Jira, mantendo os dados no próprio computador."
     },
     "rev:super-productivity:story:integrations-and-focus.b[2].t[0]": {
-      "h": "e9d25a96bf54",
-      "t": "**O porém:** sincronizar entre dispositivos exige configuração manual pelo Dropbox, WebDAV ou um servidor local, e um usuário perdeu a possibilidade de editar tarefas depois de sincronizar um arquivo pelo Nextcloud. Outro relatou falhas ao minimizar o app durante o modo de foco."
+      "h": "7be3d8b9b020",
+      "t": "Sincronizar entre dispositivos exige configuração manual pelo Dropbox, WebDAV ou um servidor local. Um usuário perdeu a capacidade de editar tarefas depois de sincronizar um arquivo pelo Nextcloud. Outro relatou travamentos ao minimizar o app no modo foco."
     },
     "rev:super-productivity:qa[5][0]": {
       "h": "75ae0d1d16cf",
@@ -441,20 +433,20 @@
       "t": "**O Super Productivity abre e recarrega um projeto grande visivelmente mais rápido que o Vikunja.** Depois que o projeto está aberto, buscar parece igualmente rápido nos dois; o Todoist limita projetos a 300 tarefas abertas, então não está nestes tempos."
     },
     "orig:todoist:perf.summary": {
-      "h": "d2a9df8ac372",
-      "t": "**O Super Productivity abriu o projeto em 1,2 segundo, em comparação com 2,8 no Vikunja.** Recarregar levou cerca de 2 segundos no Super Productivity e 2,8 no Vikunja. Depois que o projeto foi aberto, as oito buscas levaram cerca de 1,8 segundo no total em qualquer um dos aplicativos. O Todoist limita cada projeto a 300 tarefas abertas, então não pudemos incluí-lo."
+      "h": "c2120d57689d",
+      "t": "**O Vikunja importou 300 tarefas em cerca de 1 segundo. O Todoist levou cerca de 8.** O Todoist foi mais rápido ao abrir um projeto e rolar até o fim, e ao concluir 250 tarefas de uma vez."
     },
     "orig:todoist:perf.scope": {
-      "h": "d647cce2abdc",
-      "t": "Mediana de três rodadas · 26 de dezembro de 2026"
+      "h": "bc23906f083f",
+      "t": "Cinco rodadas por tarefa · Mac e web · 27 de dezembro de 2026"
     },
     "orig:todoist:perf.method": {
-      "h": "c7e990d49189",
-      "t": "Abrimos e recarregamos um projeto com 3.000 tarefas fictícias e buscamos oito delas no Chrome headless no mesmo Mac, com o servidor do Vikunja rodando nesse Mac. Usamos o Super Productivity 20.3.2 e o Vikunja 2.9.1. Executamos três rodadas, alternando qual aplicativo ia primeiro. Cronometramos cada busca a partir da última tecla pressionada até a tarefa correta aparecer e a página responder. Somamos as oito esperas, permitindo um décimo de segundo por busca antes de descontar pontos."
+      "h": "e613e99e8769",
+      "t": "Usamos o Chrome 159 em um Mac e importamos as mesmas 300 tarefas de um arquivo CSV para um projeto novo em cada app. O Todoist rodou em seus próprios servidores. Rodamos o Vikunja 2.9.1 em um Mac mini M4 separado, por uma conexão privada à internet, com 300 tarefas por página em vez das habituais 50. Incluímos o tempo de conexão. Uma solicitação pequena levou cerca de 0.19 segundos no Todoist e 0.21 no Vikunja. Outro servidor ou outra conexão pode mudar os resultados. Os apps se revezaram ao sair na frente. Depois de cada rodada, recarregamos e conferimos todas as 300 tarefas, suas datas e quais 250 estavam concluídas."
     },
     "orig:todoist:perf.limits": {
-      "h": "e18983bcc16b",
-      "t": "O Vikunja exibiu 50 tarefas por vez. O Super Productivity desenhou todas as 3.000 linhas. Usamos a primeira imagem que permaneceu inalterada. Contar a partir do momento em que os títulos ficaram legíveis deu ao Vikunja 59 pontos em vez de 70, ainda um C. Esses tempos excluem a inicialização dos aplicativos e não indicam quanto tempo um servidor remoto levaria para responder."
+      "h": "9b9d0d04233b",
+      "t": "Adicionamos duas rodadas porque alguns tempos variaram mais de 15%. Só as três primeiras deram um D ao Todoist e um B ao Vikunja. Com as cinco, os dois ganharam um C. Deixar uma rodada de fora por vez deu ao Todoist 49.28 a 50.38 (D a C) e ao Vikunja 73.30 a 74.82 (sempre C). Deixamos pelo menos 15 minutos entre as rodadas do Todoist depois que ele rejeitou uma solicitação anterior por excesso de envios.\n\nEm uma checagem separada de três rodadas com o Vikunja no mesmo Mac do Chrome, importar levou 3.0 segundos, abrir e rolar 0.6, e concluir 250 tarefas 1.2. O Vikunja verifica imediatamente se a importação terminou, depois a cada três segundos. No mesmo Mac, essa primeira verificação parece ter vindo cedo demais, então a importação esperou a segunda. No servidor remoto, a primeira verificação já a encontrou concluída. Esses tempos locais não contam para as notas."
     },
     "orig:todoist:perf.evidence": {
       "h": "dcae86c9ea2b",
@@ -503,6 +495,26 @@
     "rev:super-productivity:story:track-time.credit[0]": {
       "h": "702cd22f85b1",
       "t": "App web do Super Productivity 20.4.0WB no Linux, 27 de dezembro de 2026. Recorte nativo do topo da tela Today. Abrir Settings offline gerou um erro NG0750 abaixo do recorte, por isso Focus mode e Schedule não aparecem."
+    },
+    "rev:super-productivity:story:track-time.clip.alt": {
+      "h": "a0a5a80212bb",
+      "t": "A lista Hoje do Super Productivity onde iniciar o timer ao vivo em Sketch garden layout roda até Working today marcar 1m contra sua estimativa de 30m, e pausar e redefinir Time Spent para 0m restaura a visualização inicial"
+    },
+    "rev:super-productivity:story:integrations-and-focus.clip.alt": {
+      "h": "25ed5ba470b7",
+      "t": "O aplicativo web Super Productivity 20.4.0WB com duas tarefas fictícias de Hoje onde Settings, Plugins e Integrations lista os plugins de provedores de issues, incluindo GitHub Issues, sem nenhum conectado, e Hoje volta à lista inicial"
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].alt": {
+      "h": "1290ef9b85b9",
+      "t": "Lista de tarefas Hoje do app Android para telefone Super Productivity com tarefas de demonstração de exemplo, navegação inferior para Hoje, Planejador, adicionar, Painéis e Menu, e o título Plan it. Do it. Done."
+    },
+    "rev:super-productivity:story:use-on-a-phone.b[3].img[0].detail": {
+      "h": "35e2c7a24f86",
+      "t": "Captura de tela do telefone"
+    },
+    "rev:super-productivity:story:use-on-a-phone.credit[0]": {
+      "h": "8362c621f7d1",
+      "t": "Captura de tela do telefone: Super Productivity (MIT), github.com/super-productivity/super-productivity"
     }
   }
 }

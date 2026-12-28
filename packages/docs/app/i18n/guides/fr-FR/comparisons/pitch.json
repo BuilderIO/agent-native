@@ -337,8 +337,8 @@
       "t": "Vos jeux Pitch s’ouvriront-ils ?"
     },
     "alt:pitch:compat.body": {
-      "h": "d5d592e5bc46",
-      "t": "**Une copie PowerPoint exportée n’a pas été testée.** Un plan Pitch payant peut exporter un fichier PowerPoint pour DeckCraft, mais nous n’avons pas testé ce transfert.\n\n**Les animations et les vidéos téléversées ne survivent pas à l’exportation.** Les vidéos deviennent des images fixes, et Open Slide ne peut pas importer la présentation exportée."
+      "h": "62212e2040a0",
+      "t": "**Un export PowerPoint depuis Pitch perd les animations et transforme les vidéos téléversées en images fixes.** L’exportation nécessite un plan payant.\n\nDeckCraft ouvre les fichiers PowerPoint, mais nous n’en avons pas essayé un venant de Pitch. Open Slide ne peut pas importer le deck exporté."
     },
     "alt:pitch:compat.evidence": {
       "h": "474e44d79d78",
@@ -369,12 +369,12 @@
       "t": "12 sur 19 réussis"
     },
     "alt:pitch:compat.table.row[0].c[1]": {
-      "h": "3376bd93b5d9",
-      "t": "Pas essayé"
+      "h": "938e12a6eafa",
+      "t": "Nécessite une offre Pitch payante"
     },
     "alt:pitch:compat.table.row[0].c[2]": {
-      "h": "f935cc9fcaf5",
-      "t": "Sur 19 fichiers PowerPoint, **12 semblaient corrects dans DeckCraft et de retour dans PowerPoint** avec notre modification intacte. Nous n'avons pas essayé de deck exporté depuis Pitch."
+      "h": "360a38d759d6",
+      "t": "Sur 19 fichiers PowerPoint, **12 s’affichaient correctement dans DeckCraft puis dans PowerPoint**, avec notre modification intacte. Pitch n’exporte en PowerPoint qu’avec une offre payante (l’offre gratuite exporte un PDF à la marque Pitch), et nous n’en avons testé aucun."
     },
     "alt:pitch:compat.table.row[1].c[0]": {
       "h": "38f12553b332",
@@ -677,8 +677,8 @@
       "t": "Puis-je déplacer mes jeux Pitch vers une option gratuite ?"
     },
     "cmp:pitch:qa[2][1]": {
-      "h": "9cd85bf9f8fb",
-      "t": "**Exportez un fichier PowerPoint pour DeckCraft et gardez votre original dans Pitch.** Vérifiez que votre forfait inclut l’exportation, car Open Slide ne peut pas importer ce fichier et nous n’avons pas essayé d’exporter une présentation Pitch dans DeckCraft."
+      "h": "0c433218d2b9",
+      "t": "**Gardez votre original Pitch.** Un plan payant vous permet d’exporter un fichier PowerPoint, mais nous n’avons pas essayé d’ouvrir un export Pitch dans DeckCraft. Open Slide ne peut pas l’importer."
     },
     "cmp:pitch:qa[2][2]": {
       "h": "eda24d0c7020",
@@ -743,6 +743,30 @@
     "cmp:pitch:fb[2].q[3].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "cmp:pitch:add[0].scope": {
+      "h": "fc6aea1e1a41",
+      "t": "Trois séries de quatre tâches · Mac · 27 décembre 2026"
+    },
+    "cmp:pitch:add[0].metric": {
+      "h": "5587f9b17cbd",
+      "t": "Modifier une présentation de 465 diapositives"
+    },
+    "cmp:pitch:add[0].summary": {
+      "h": "02af0c6fac37",
+      "t": "**Avec 465 diapositives, DeckCraft a été plus rapide que Pitch dans tout, sauf pour ouvrir la présentation.** Dupliquer toutes les diapositives a pris 0.4 secondes à DeckCraft et 2.2 à Pitch. Annuler cette duplication a pris 0.3 secondes et 2.2."
+    },
+    "cmp:pitch:add[0].method": {
+      "h": "b0c9eefa0ea8",
+      "t": "27 décembre 2026 · Nous avons utilisé un même fichier PowerPoint de 465 diapositives dans les deux applications. Il répète cinq fois notre présentation de 93 diapositives et fait 51.5 MB. Les deux applications tournaient dans Chrome 159.0.8154.113 sur un Mac avec une puce M4, 16 GB de mémoire et macOS 26.6.2.\n\nL’ouverture n’était pas le même travail. Pitch a ouvert une présentation que nous avions déjà importée en ligne, et DeckCraft web 0.20.0 a ouvert le fichier depuis le Mac, où DeckCraft lui-même tournait aussi. Les temps de Pitch incluent ses serveurs et notre connexion.\n\nNous avons sélectionné toutes les diapositives avant de lancer le compteur. Nous les avons dupliquées avec un raccourci dans Pitch et avec copier-coller dans DeckCraft. Chaque temps s’arrête au dernier changement dans la diapositive et dans la liste des diapositives. Nous avons vérifié le nombre de diapositives après la duplication et après l’annulation.\n\nNous avons utilisé la valeur du milieu sur trois temps pour chaque tâche. Nous avons chronométré de nouveau l’ouverture et le saut parce qu’une attente dans notre script s’était glissée dans les premiers temps de Pitch. Les temps de Pitch pour l’ouverture et l’annulation ont varié de plus de 15 %, tout comme ceux de DeckCraft pour le saut et la duplication, alors nous avons lancé une quatrième série pour vérifier. En la comptant, les lettres restent les mêmes. Nous n’avons pas lancé de cinquième série, qui n’aurait pas pu les changer."
+    },
+    "cmp:pitch:add[0].gn[Pitch]": {
+      "h": "b372414ae0cb",
+      "t": "Pitch a ouvert la présentation le plus vite, et elle était déjà importée. Il a pris plus de temps aux trois autres tâches."
+    },
+    "cmp:pitch:add[0].gn[DeckCraft]": {
+      "h": "aafdc33f0bbc",
+      "t": "L’édition web de DeckCraft a obtenu un A ici et un D sur la présentation de 93 diapositives. Ce test chronométrait des tâches différentes, notamment le remplacement d’images et l’export d’un PDF. Le tableau montre la note de ce test."
     }
   }
 }

@@ -126,13 +126,7 @@ export const gradeReasons: Partial<
       },
     },
     "Open WebUI": {},
-    Gemini: {
-      Compatibility: {
-        sentence:
-          "We didn’t check whether past chats carry over. Gemini needs a Google account.",
-        status: "Not tested",
-      },
-    },
+    Gemini: {},
     Jan: {},
   },
   "alternatives/claude-code": {
@@ -159,11 +153,6 @@ export const gradeReasons: Partial<
           "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/cursor": {
@@ -177,11 +166,6 @@ export const gradeReasons: Partial<
         sentence:
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
-        status: "Not graded",
       },
     },
     "VS Code (OSS)": {
@@ -208,7 +192,6 @@ export const gradeReasons: Partial<
     DbGate: {},
   },
   "alternatives/dbdiagram-io": {
-    "dbdiagram.io": {},
     drawDB: {
       Compatibility: {
         sentence:
@@ -339,11 +322,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
@@ -355,19 +333,8 @@ export const gradeReasons: Partial<
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
-        status: "Not tested",
-      },
     },
-    Thunderbird: {
-      Performance: {
-        sentence:
-          "We only tried Thunderbird on Linux, so we couldn’t compare it fairly with Google Calendar on a Mac.",
-        status: "Not tested",
-      },
-    },
+    Thunderbird: {},
   },
   "alternatives/google-chrome": {
     Brave: {
@@ -400,11 +367,6 @@ export const gradeReasons: Partial<
           "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Docs works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
-      },
     },
     "LibreOffice Writer": {},
     "ONLYOFFICE Document Editor": {},
@@ -425,11 +387,6 @@ export const gradeReasons: Partial<
         sentence:
           "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t find a fair way to time these apps against each other. Google Sheets works with Google’s servers, so our times would partly measure the internet connection.",
-        status: "Can't test yet",
       },
     },
     "Univer Sheets": {},
@@ -552,12 +509,7 @@ export const gradeReasons: Partial<
   "alternatives/lucidchart": {
     Lucidchart: {
       Compatibility: {
-        sentence: "We haven’t tested this. It needs a Lucidchart account.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We timed draw.io and Excalidraw offline on local copies. Lucidchart runs online and needs an account, so it wasn’t in that test.",
+        sentence: "We haven’t tested this.",
         status: "Not tested",
       },
     },
@@ -570,11 +522,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Manus required sign-in, so we couldn’t include it in the local command test.",
-        status: "Can't test yet",
       },
     },
     OpenClaw: {},
@@ -594,11 +541,6 @@ export const gradeReasons: Partial<
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
-        status: "Can't test yet",
-      },
     },
     InvokeAI: {
       Compatibility: {
@@ -613,11 +555,6 @@ export const gradeReasons: Partial<
     Miro: {
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Miro account.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -640,24 +577,13 @@ export const gradeReasons: Partial<
   },
   "alternatives/omnigraffle": {
     "Graphviz Online": {},
-    OmniGraffle: {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
-    },
+    OmniGraffle: {},
   },
   "alternatives/onenote": {
     "Microsoft OneNote": {
       Compatibility: {
         sentence:
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We didn’t sign in to OneNote, so we had no notebook there to time.",
         status: "Not tested",
       },
     },
@@ -681,11 +607,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
-      },
-      Performance: {
-        sentence:
-          "We haven’t timed Outlook. Our mail test ran on Linux, and Microsoft makes its desktop Outlook app for Windows and Mac.",
-        status: "Not tested",
       },
     },
     Thunderbird: {},
@@ -715,44 +636,20 @@ export const gradeReasons: Partial<
     PhotoCraft: {},
   },
   "alternatives/powerpoint": {
-    DeckCraft: {
-      Compatibility: {
-        sentence: "19 files had clear results.",
-        status: "Not graded",
-      },
-    },
-    "Google Slides": {
-      Compatibility: {
-        sentence:
-          "We timed one presentation. We haven’t checked how well a set of PowerPoint files survives editing and saving in Google Slides.",
-        status: "Not tested",
-      },
-    },
+    DeckCraft: {},
+    "Google Slides": {},
     "Microsoft PowerPoint": {},
     "Open Slide": {},
   },
   "alternatives/premiere-pro": {},
   "alternatives/sibelius": {
-    Sibelius: {
-      Performance: {
-        sentence:
-          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
-        status: "Not tested",
-      },
-    },
+    Sibelius: {},
   },
   "alternatives/solidworks": {
     FreeCAD: {
       Compatibility: {
         sentence:
           "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
-        status: "Can't test yet",
-      },
-    },
-    SOLIDWORKS: {
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD and SolidCraft.",
         status: "Can't test yet",
       },
     },
@@ -774,13 +671,6 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
-      },
-    },
-    "Substance 3D Designer": {
-      Performance: {
-        sentence:
-          "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
-        status: "Not tested",
       },
     },
   },
@@ -837,10 +727,6 @@ export const gradeReasons: Partial<
           "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
         status: "No public record",
       },
-      Performance: {
-        sentence: "We haven’t timed these apps. Superhuman needs a paid plan.",
-        status: "Not tested",
-      },
     },
     Thunderbird: {},
   },
@@ -893,11 +779,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
-        status: "Not tested",
-      },
     },
     Vikunja: {
       Compatibility: {
@@ -916,11 +797,6 @@ export const gradeReasons: Partial<
         sentence:
           "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
         status: "No public record",
-      },
-      Performance: {
-        sentence:
-          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
-        status: "Not graded",
       },
     },
     "VS Code (OSS)": {
@@ -1025,11 +901,6 @@ export const gradeReasons: Partial<
           "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
         status: "Not graded",
       },
-      Performance: {
-        sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
-        status: "Not tested",
-      },
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
@@ -1040,11 +911,6 @@ export const gradeReasons: Partial<
         sentence:
           "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
         status: "Not graded",
-      },
-      Performance: {
-        sentence:
-          "We prepared a test with 5,000 made-up events for both apps, but it stopped in Google Calendar before we could time the first job. So we don’t have times to compare yet.",
-        status: "Not tested",
       },
     },
   },
@@ -1083,13 +949,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Cursor: {
-      Performance: {
-        sentence:
-          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
-        status: "Not graded",
-      },
-    },
+    Cursor: {},
   },
   "reviews/comfyui": {
     ComfyUI: {
@@ -1104,11 +964,6 @@ export const gradeReasons: Partial<
         sentence:
           "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Midjourney makes pictures on its own servers, while ComfyUI normally uses your computer, so a timing would mostly compare the machines.",
-        status: "Can't test yet",
       },
     },
   },
@@ -1166,7 +1021,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/drawdb": {
-    "dbdiagram.io": {},
     drawDB: {
       Compatibility: {
         sentence:
@@ -1183,11 +1037,6 @@ export const gradeReasons: Partial<
     Miro: {
       Compatibility: {
         sentence: "We haven’t tested this. It needs a Miro account.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Miro keeps its boards online, so a time would include Miro’s servers and your connection.",
         status: "Not tested",
       },
     },
@@ -1211,13 +1060,6 @@ export const gradeReasons: Partial<
         status: "Can't test yet",
       },
     },
-    SOLIDWORKS: {
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as FreeCAD.",
-        status: "Can't test yet",
-      },
-    },
   },
   "reviews/ghostty": {
     Ghostty: {
@@ -1237,13 +1079,7 @@ export const gradeReasons: Partial<
   },
   "reviews/graphviz": {
     "Graphviz Online": {},
-    OmniGraffle: {
-      Performance: {
-        sentence:
-          "Graphviz Online lays out diagrams from text while visual editors place shapes, so changing a label involves different work.",
-        status: "Can't test yet",
-      },
-    },
+    OmniGraffle: {},
   },
   "reviews/helio": {},
   "reviews/hyperframes": {
@@ -1339,22 +1175,9 @@ export const gradeReasons: Partial<
           "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
         status: "Can't test yet",
       },
-      Performance: {
-        sentence:
-          "We haven’t timed Outlook. Our mail test ran on Linux, and Microsoft makes its desktop Outlook app for Windows and Mac.",
-        status: "Not tested",
-      },
     },
   },
-  "reviews/marktext": {
-    Typora: {
-      Performance: {
-        sentence:
-          "Typora wasn’t in this test. We timed MarkText and Zettlr on Linux, three rounds each, and MarkText exported HTML and PDF much faster.",
-        status: "Not tested",
-      },
-    },
-  },
+  "reviews/marktext": { Typora: {} },
   "reviews/materialcraft": {
     MaterialCraft: {
       Development: {
@@ -1365,13 +1188,6 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
-      },
-    },
-    "Substance 3D Designer": {
-      Performance: {
-        sentence:
-          "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
-        status: "Not tested",
       },
     },
   },
@@ -1397,36 +1213,20 @@ export const gradeReasons: Partial<
   "reviews/mermaid": {
     Lucidchart: {
       Compatibility: {
-        sentence: "We haven’t tested this. It needs a Lucidchart account.",
+        sentence: "We haven’t tested this.",
         status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Adding a table can mean editing text or drawing shapes, so the apps wouldn’t be doing the same job.",
-        status: "Can't test yet",
       },
     },
     "Mermaid Live Editor": {},
   },
   "reviews/musescore": {
-    Sibelius: {
-      Performance: {
-        sentence:
-          "We couldn’t time Sibelius because the trial didn’t activate in our setup.",
-        status: "Not tested",
-      },
-    },
+    Sibelius: {},
   },
   "reviews/notecraft": {
     "Microsoft OneNote": {
       Compatibility: {
         sentence:
           "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We didn’t sign in to OneNote, so we had no notebook there to time.",
         status: "Not tested",
       },
     },
@@ -1464,11 +1264,6 @@ export const gradeReasons: Partial<
           "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Manus required sign-in, so we couldn’t include it in the local command test.",
-        status: "Can't test yet",
-      },
     },
     OpenClaw: {},
     "Hermes Agent": {},
@@ -1497,7 +1292,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Performance: {
         sentence:
-          "In our PowerPoint trial, two of the three jobs were too quick to time reliably.",
+          "We only timed moving between slides in PowerPoint and Open Slide, which was too quick to grade. PowerPoint’s speed grade is in our [PowerPoint comparison](/apps/alternatives/powerpoint/#performance).",
         status: "Not graded",
       },
     },
@@ -1550,13 +1345,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/solidcraft": {
-    SOLIDWORKS: {
-      Performance: {
-        sentence:
-          "SOLIDWORKS only runs on Windows, so we can’t time it on the same Mac as SolidCraft.",
-        status: "Can't test yet",
-      },
-    },
     SolidCraft: {
       Compatibility: {
         sentence:
@@ -1590,11 +1378,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
         status: "Not tested",
       },
     },
@@ -1631,11 +1414,6 @@ export const gradeReasons: Partial<
           "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
-        status: "Not tested",
-      },
     },
   },
   "reviews/texturecraft": {
@@ -1666,11 +1444,6 @@ export const gradeReasons: Partial<
           "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "Todoist limits each project to 300 open tasks, so we couldn’t test it with the same 3,000 tasks.",
-        status: "Not tested",
-      },
     },
     Vikunja: {
       Compatibility: {
@@ -1691,13 +1464,7 @@ export const gradeReasons: Partial<
         status: "Not graded",
       },
     },
-    Cursor: {
-      Performance: {
-        sentence:
-          "Cursor and VS Code took about the same time on three large-file jobs. There’s no letter yet because Zed hasn’t finished the same test.",
-        status: "Not graded",
-      },
-    },
+    Cursor: {},
   },
   "reviews/zen": {
     Arc: {

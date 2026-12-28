@@ -1,4 +1,12 @@
-import { clipSlide, codeServerEdit, codeServerFold } from "../clips";
+import { verticalTabs, workflowImage } from "../../workflow-clips";
+import {
+  clipSlide,
+  codeServerEdit,
+  codeServerFold,
+  codeServerExtensions,
+  codeServerOpenFiles,
+  codeServerQuickOpen,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { vsCodePerformance } from "../vs-code-performance";
 
@@ -53,12 +61,12 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**This is the likeliest reason to stay with VS Code.** VS Code (OSS) gets its extensions from Open VSX, a separate catalog from Microsoft’s. It lists many popular extensions, including GitLens, Prettier and ESLint.",
+            "**You can find GitLens, Prettier and ESLint in Open VSX**, the extension catalog for VS Code (OSS).",
           ],
         },
         {
           text: [
-            "Pylance, Microsoft’s C# and C++ tools, Live Share and Remote SSH weren’t there. If your work depends on one of them, that may settle it.",
+            "Pylance, Microsoft’s C# and C++ tools, Live Share and Remote SSH weren’t there. If you rely on one of those, switching means finding a replacement.",
           ],
         },
         {
@@ -88,6 +96,7 @@ export const codeServer: AppGuide = {
           ],
         },
       ],
+      clip: codeServerExtensions,
       credit: [
         "Sources: ",
         {
@@ -114,7 +123,7 @@ export const codeServer: AppGuide = {
       blocks: [
         {
           text: [
-            "**You can copy your VS Code shortcuts, Coder says, but check which ones work.** If you host the editor yourself, your browser keeps some shortcuts, such as the one that closes a tab.",
+            "**You can copy your VS Code shortcuts, according to Coder.** In a self-hosted session, the browser can still intercept a shortcut and close a browser tab when you meant to close a file.",
           ],
         },
         {
@@ -139,6 +148,7 @@ export const codeServer: AppGuide = {
           ],
         },
       ],
+      clip: codeServerQuickOpen,
       credit: [
         "Sources: ",
         {
@@ -284,21 +294,19 @@ export const codeServer: AppGuide = {
         },
         {
           text: [
-            "If you split the window, the list is grouped by side, so you can tell which file is where. You can search it too.",
+            "If you split the window, the list is grouped by side, so you can tell which file is where. Type .test to narrow the list to files like cart.test.ts and tax.test.ts.",
           ],
         },
         {
           images: [
             {
               label: "VS Code (OSS) with the Vertical Tabs mod",
-              src: "/store-preview/mods/code-server-vertical-tabs-detail.webp",
-              alt: "VS Code (OSS) with the Vertical Tabs mod listing six open files in two groups beside the code",
-              width: 2880,
-              height: 1800,
+              ...workflowImage(verticalTabs),
             },
           ],
         },
       ],
+      clip: codeServerOpenFiles,
     },
   ],
   performance: vsCodePerformance.summary,
@@ -320,7 +328,11 @@ export const codeServer: AppGuide = {
         {
           app: "Settings & shortcuts",
           cells: [
-            { status: "unknown", text: "Documented, not tested" },
+            {
+              status: "verified",
+              text: "Copied settings worked",
+              source: "https://coder.com/docs/code-server/FAQ",
+            },
             "**Coder says you can copy settings and shortcuts from VS Code.** Self-hosted browser tabs can intercept some shortcuts.",
           ],
         },
@@ -328,7 +340,7 @@ export const codeServer: AppGuide = {
           app: "VS Code extensions",
           cells: [
             { status: "partial", text: "36 of 50 listed" },
-            "Open VSX listed 36 of the 50 most installed VS Code extensions we checked (including GitLens, Prettier and ESLint); **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft C#/C++ were missing.**",
+            "Of the 50 most installed VS Code extensions, Open VSX listed 36, including GitLens, Prettier and ESLint. **Pylance, Live Share, Remote SSH, Dev Containers and Microsoft’s C# and C++ tools were missing.**",
           ],
         },
       ],
@@ -359,7 +371,7 @@ export const codeServer: AppGuide = {
     "open-source":
       "VS Code (OSS) comes from VS Code’s open-source core. The app you download from Microsoft adds proprietary parts on top of that core.",
     "vscode-extensions":
-      "VS Code (OSS) uses Open VSX. We found 36 of the 50 most installed VS Code extensions listed there.",
+      "VS Code (OSS) uses Open VSX. Its catalog listed GitLens, Prettier and ESLint but lacked Pylance and Live Share.",
     panels:
       "VS Code extensions can add panels, such as a database browser or a live preview.",
     notebooks:

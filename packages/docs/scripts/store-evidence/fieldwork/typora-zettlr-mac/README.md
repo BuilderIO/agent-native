@@ -1,5 +1,7 @@
 # Typora and Zettlr on a Mac
 
+The pages now grade speed from [the later test of all three editors](three-apps.md). This older two-app test stays here as a record.
+
 On December 26, 2026 we cut a 1,828,228-byte Markdown book down to its last line and saved it, and exported the same book as HTML and PDF, in Typora 1.14.18 and Zettlr 4.11.1. This test compares only those two apps on a Mac. MarkText was not in it, and these grades never mix with the Linux test of MarkText against Zettlr.
 
 ## What we checked

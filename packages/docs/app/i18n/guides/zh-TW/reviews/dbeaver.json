@@ -77,8 +77,8 @@
       "t": "**有些常用工具需要付費。**DBeaver 將查詢結果圖表和 MongoDB 支援列在 Lite 版中，年費為 $113。若要比較兩個完整資料表的資料列，則需要年費 $255 的 Enterprise 或 Ultimate。"
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**重新命名欄位需要多加留意。**JetBrains 展示了 DataGrip 如何列出重新命名可能影響的查詢。我們在 DBeaver 找不到相同功能，因此請檢查已儲存的 SQL，確認其中是否仍使用舊名稱。"
+      "h": "e1cfe3cb6af4",
+      "t": "**重新命名欄位需要更小心。** JetBrains 展示了 DataGrip 如何列出受影響的查詢。在一次 SQLite 測試中，DBeaver 26.3.1 沒有列出我們的查詢，請在儲存的 SQL 中尋找舊名稱。"
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -162,7 +162,7 @@
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
-      "t": "未列於匯入清單中"
+      "t": "不在匯入清單中"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
       "h": "ad7154e5d23e",
@@ -341,12 +341,12 @@
       "t": "Hacker News，2025"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver 能應付日常查詢嗎？"
+      "h": "f8c2a984fc89",
+      "t": "DBeaver 如何處理大型查詢結果？"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**您不必離開 SQL 編輯器，就能查看查詢結果。**DBeaver 可以在您輸入時建議資料表和欄位名稱。\n\n**載入前先篩選大量查詢結果。**我們調高資料列上限時，DBeaver 在 PostgreSQL 和 SQLite 上都暫停了一下，之後自行恢復。"
+      "h": "3906a8dc4984",
+      "t": "**您不必離開 SQL 編輯器就能讀取結果。**DBeaver 可以在您輸入時提示表格和欄位名稱。\n\n**結果越大，編輯器頓得越久。**我們調高列數上限後，DBeaver 在 PostgreSQL 和 SQLite 上都卡住了，之後才自行恢復。先過濾查詢可以減少它需要載入的資料量。"
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -877,12 +877,12 @@
       "t": "每項僅在 DBeaver 付費版中提供的功能，會為 DBeaver Community 計入半分。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "未提供受影響查詢的清單"
+      "h": "237ae23382a2",
+      "t": "未列出受影響的查詢"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "請自行**在已儲存的 SQL 中搜尋舊名稱**。"
+      "h": "d24c4aa963f8",
+      "t": "**請自行在儲存的 SQL 中搜尋舊名稱。** 我們在 DBeaver Community 26.3.1 中使用 SQLite 並連接兩個已儲存的指令碼，重新命名了一個欄位。預覽只顯示 ALTER TABLE 陳述式，兩個指令碼都沒有標出舊名稱，直到執行各個查詢時才出現錯誤。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "DBeaver Community 左側展開著一個三表圖書館資料庫，新建圖表會開啟一張 ER 圖，把 chapters、books 和 authors 連同其欄位與外鍵線連起來，然後關閉標籤頁即回到初始檢視"
     }
   }
 }

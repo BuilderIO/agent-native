@@ -85,8 +85,8 @@
       "t": "**Apple Notes のアーカイブを取り込む方法はない。** Memos のインポートページは独自の ZIP バックアップを想定しており、私たちの Apple Notes の Markdown ファイルを拒否した。"
     },
     "rev:memos:perf": {
-      "h": "7fbe86993c7d",
-      "t": "**Apple Notes は約 176,000 語のノートを 0.14 秒で開きました。** Memos は 0.79 秒、AFFiNE は 18.3 秒でした。貼り付けは Memos が最速で、AFFiNE が数分差で最遅でした。単語 1 つを探すのは Apple Notes と Memos で速く、AFFiNE で遅かったです。より短いノートでは差ははるかに小さく感じられるでしょう。"
+      "h": "0173b7be2816",
+      "t": "**Apple Notes は約176,000語のノートを0.14秒で開きました。** Memos は0.79秒、AFFiNE は18.3秒でした。貼り付けと保存は Memos が最速で、AFFiNE が数分遅れて最遅でした。1つの単語の検索は Apple Notes と Memos では速く、AFFiNE では遅めでした。短いノートでは差はもっと小さいと感じるかもしれません。"
     },
     "rev:memos:method[0][0]": {
       "h": "005524f72f14",
@@ -365,12 +365,12 @@
       "t": "まだテストできません"
     },
     "rev:memos:story:capture-and-platforms.heading": {
-      "h": "f95a3c545648",
-      "t": "MemosはWindows、Linux、スマートフォンで快適に使えますか？"
+      "h": "9c9c592614d2",
+      "t": "同じノートを携帯とコンピューターで開けますか？"
     },
     "rev:memos:story:capture-and-platforms.b[0].t[0]": {
-      "h": "93a6a5c43c84",
-      "t": "**サーバーに接続できる端末であれば、Windows、Linux、Mac、スマートフォンのどのブラウザでも使えます。** Apple NotesにはWindows版やLinux版のアプリがなく、ブラウザでiCloud.comを使う必要があります。"
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 版ではノートが 1 台の Mac に保持されます。** 自分の Memos サーバーを実行している場合は、そのサーバーにアクセスできる携帯やコンピューターのブラウザーでノートを開けます。"
     },
     "rev:memos:story:capture-and-platforms.b[1].t[0]": {
       "h": "40fb8e7902c5",
@@ -385,8 +385,8 @@
       "t": "を組み合わせてスマートフォンでオフライン利用するユーザーもいます。また、TailscaleやWireGuardなどのプライベートVPN経由でサーバーに接続することもできます。"
     },
     "rev:memos:story:capture-and-platforms.b[2].t[0]": {
-      "h": "1d006102654f",
-      "t": "**注意点：** Memosは編集内容を自動保存しないため、保存を忘れると変更が失われることがあります。また、ひとつのフィードで何年分ものノートをスクロールすると、動作が遅く感じられることがあります。Agent-Native版では、ネットワークサーバーを使わず、1台のMac上にあるローカルのSQLiteファイル1つにすべてのノートを保存します。"
+      "h": "74fcc1b36800",
+      "t": "Memos は編集を自動保存しないため、保存し忘れると変更を失うことがあります。1 つのフィードで何年分ものノートをスクロールするのも、遅く感じることがあります。"
     },
     "rev:memos:qa[5][0]": {
       "h": "19bcc82cb1ad",
@@ -535,6 +535,26 @@
     "rev:memos:story:share-a-list.b[2].t[0]": {
       "h": "ca8922e6de56",
       "t": "Memosのユーザーから、チェックリストを共有した相手が項目にチェックを付けられなかったという報告がありました。家族がリストを読むだけなら、リンクでの共有が便利です。有効期限は1日、1週間、1か月後に設定できます。"
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos は架空の Weekend camping pack list チェックリストを表示し、Share と Manage share links を開いてから、リンクを作成せずにリンクの有効期限メニューで 7 days を選択しています"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "Tags サイドバー付き Memos の完全なタイムライン フィードで、#garden をクリックするとフィードが Balcony garden チェックリストのノート1件だけに絞り込まれ、#garden を再クリックするとすべてのノートが戻ります"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "架空のノート3件を表示する Memos フィードで、Search に notebook と入力すると notebook がハイライトされた一致する2件に絞り込まれ、フィルターを取り除くと3件すべてが戻ります"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "ループバック上の Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプからメモ詳細を開くとこの自身のサーバーで Edit、Write a comment、Share のアクションが表示され、Home でタイムラインに戻ります"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "ループバック上の Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプから詳細を開いて Share を展開するとリンクを作成せず Copy Link、Share as image、Manage share links が表示され、Home でタイムラインに戻ります"
     }
   }
 }

@@ -36,7 +36,7 @@ export const finderAlternatives: AlternativesGuide = {
         "**Finder is still the best-connected file manager on a Mac**, but sorting between two folders means juggling windows.",
       good: [
         "**You can look without opening.** Select any file and press Space to preview it with Quick Look.",
-        "**You can keep your color tags.** The tags from Finder showed up in RustyFiles too, so you can use both apps on the same project.",
+        "**RustyFiles shows your Finder color tags.** You can switch between the two apps without tagging the same files twice.",
       ],
       bad: [
         "**Search can stray outside your folder.** One person looking for a file by name got matches from unrelated emails.",
@@ -99,7 +99,7 @@ export const finderAlternatives: AlternativesGuide = {
       intro:
         "RustyFiles is a free, open-source file manager with **two folders in one window, ZIP browsing and batch rename**.",
       good: "**Jobs that take two Finder windows take one here.** Both folders sit side by side, and you can browse a ZIP without unpacking it. Renaming a batch shows every new name before anything changes. It picks up the color tags you already use in Finder.",
-      bad: "**Its ZIPs leave out linked files, and we saw no message.** An open bug report says unpacking does the same, and lists other actions that skip a file in silence.",
+      bad: "**RustyFiles can leave linked files out of a ZIP without warning.** An open bug report says unpacking does the same, and lists other actions that skip a file in silence.",
       slides: [
         {
           src: "/store-preview/guides/finder/rustyfiles-dual.webp",
@@ -132,8 +132,8 @@ export const finderAlternatives: AlternativesGuide = {
           "**It shows where your space went.** The biggest folders come first, and you can keep opening them until you find the culprit.",
         ],
         bad: [
-          "**Its ZIPs leave out linked files, and we saw no message.** These links point to other files or folders. Without them, an app or a code project can stop working.",
-          "**Dragging between panes worked in our tests.** You can also copy files to the other pane from the menu.",
+          "**RustyFiles can leave linked files out of a ZIP without warning.** These links point to other files or folders. Without them, an app or a code project can stop working.",
+          "**One Windows 11 user reported that drags sometimes fail to start.** Dragging between panes worked for us. The menu also lets you copy files to the other pane.",
           "**Return does something different.** RustyFiles’ Mac keyboard shortcuts list Return for opening a file. In Finder it starts a rename.",
         ],
         quotes: [
@@ -220,9 +220,9 @@ export const finderAlternatives: AlternativesGuide = {
           "**You can browse a ZIP before unpacking it.** muCommander opens a ZIP as a folder, and it can also make a ZIP from the files you mark.",
         ],
         bad: [
-          "**File permissions changed in all 10 folders.** muCommander finished every copy from the read-only disk image and kept the file contents intact.",
+          "**Copying from a read-only disk image changed permissions in all 10 folders.** The file contents stayed intact.",
           "**The space bar marks the file instead of previewing it.** muCommander’s shortcut list gives Space to marking a file and F3 to its viewer.",
-          "**Tags and comments can disappear.** muCommander lost both in all 10 copies from the read-only disk image. It kept both when we copied the same folders from writable storage.",
+          "**Where you copy from matters.** All 10 folders lost their tags and comments when copied from the read-only disk image. The same folders kept both when copied from writable storage.",
           "**It has a folders tree, not Finder columns.** The tree shows your folder hierarchy beside the list instead.",
         ],
         questions: [

@@ -89,12 +89,12 @@
       "t": "A saída de um log do Git no Ghostty, com marcas verdes e vermelhas ao lado de cada arquivo alterado e o prompt na parte inferior"
     },
     "rev:ghostty:slides[0].alt": {
-      "h": "813dfe30f57d",
-      "t": "Terminal Ghostty com uma busca fictícia em um log de balsa."
+      "h": "bfd7aa7fccf9",
+      "t": "O Ghostty avança pelos resultados de busca na saída do terminal."
     },
     "rev:ghostty:slides[0].clip.alt": {
-      "h": "813dfe30f57d",
-      "t": "Terminal Ghostty com uma busca fictícia em um log de balsa."
+      "h": "bfd7aa7fccf9",
+      "t": "O Ghostty avança pelos resultados de busca na saída do terminal."
     },
     "rev:ghostty:slides[1].alt": {
       "h": "b0efaa928374",
@@ -149,16 +149,16 @@
       "t": "O que esperar"
     },
     "rev:ghostty:compat.table.row[0].c[0]": {
-      "h": "71992f5dca5d",
-      "t": "Não testado separadamente"
+      "h": "ce807032eba2",
+      "t": "Nossa configuração zsh funcionou"
     },
     "rev:ghostty:compat.table.row[0].c[1]": {
       "h": "67643b4d08f4",
       "t": "Continue usando o mesmo shell, e seus aliases, scripts e prompt de sempre devem parecer familiares."
     },
     "rev:ghostty:compat.table.row[1].c[0]": {
-      "h": "277263803927",
-      "t": "Transferência não testada"
+      "h": "abf5a7b26a02",
+      "t": "Copie à mão para scripts"
     },
     "rev:ghostty:compat.table.row[1].c[1]": {
       "h": "05df82f7d09d",
@@ -221,16 +221,16 @@
       "t": "."
     },
     "rev:ghostty:story:search.heading": {
-      "h": "08c0b9abf40c",
-      "t": "Você consegue encontrar algo na saída antiga?"
+      "h": "290b6a71ccc6",
+      "t": "Consigo encontrar um erro que rolou para fora da tela?"
     },
     "rev:ghostty:story:search.b[0].t[0]": {
-      "h": "8afe18b1378f",
-      "t": "**Sim, e isso basta para encontrar um erro que você já passou ao rolar.** Pressione Command-F no Mac ou Ctrl-Shift-F no Linux para buscar em todo o conteúdo do painel. Análises antigas que dizem que esse recurso não existe estão desatualizadas."
+      "h": "fb4eb70f2200",
+      "t": "**A busca cobre o painel inteiro.** Pressione Command-F em um Mac ou Ctrl-Shift-F no Linux para encontrar um erro no histórico rolado."
     },
     "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty com uma caixa de busca por reftable, uma das quatro ocorrências destacada em laranja e as demais em amarelo"
+      "h": "34ab7b454b17",
+      "t": "O Ghostty pula entre as linhas correspondentes no terminal e destaca a correspondência atual em laranja"
     },
     "rev:ghostty:story:search.b[2].t[0]": {
       "h": "24d320a9690f",
@@ -365,8 +365,8 @@
       "t": "**Uma alteração geralmente ocupa uma linha**, como definir um novo tamanho de fonte. A parte demorada é encontrar o nome da opção na primeira vez."
     },
     "rev:ghostty:story:settings.b[2].t[0]": {
-      "h": "03bf5e55a7f2",
-      "t": "O Ghostty pode mostrar uma explicação de cada opção."
+      "h": "77af8a277a99",
+      "t": "O Ghostty pode imprimir uma descrição de cada configuração. Aqui ele explica de qual borda da tela o terminal rápido pode deslizar para dentro."
     },
     "rev:ghostty:story:settings.b[3].img[0].alt": {
       "h": "94ed09a4a371",
@@ -377,8 +377,8 @@
       "t": "para Mac"
     },
     "rev:ghostty:story:settings.b[4].t[0]": {
-      "h": "bfbc19b6f6b0",
-      "t": "Talvez você não precise alterar nada. O Ghostty foi feito para funcionar sem nenhuma configuração, então use-o por alguns dias antes de começar a ajustá-lo."
+      "h": "4f66794528d3",
+      "t": "Se os padrões servirem para você, pode executar o Ghostty sem um arquivo de configurações."
     },
     "rev:ghostty:story:settings.credit[0]": {
       "h": "949b2bad4e06",

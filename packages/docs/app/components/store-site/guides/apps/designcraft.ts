@@ -1,4 +1,9 @@
-import { clipSlide, designcraftMagazine } from "../clips";
+import {
+  clipSlide,
+  designcraftMagazine,
+  designcraftPrintPdf,
+  designcraftDataMerge,
+} from "../clips";
 import { indesignPerformance } from "../indesign-performance";
 import type { AppGuide } from "../types";
 
@@ -92,7 +97,7 @@ export const designcraft: AppGuide = {
       "We used DesignCraft 0.22.0 for the web, the version available here. We checked .indd import and PDF/X with the separate 0.23.0 command-line tool. All four .indd files opened there, but each lost text: without the original fonts, text no longer fit in 24 places in one flyer, and even with the original fonts and pictures, three frames cut off text in a 28-page booklet.",
     ],
     [
-      "InDesign is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "InDesign is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We could compare 16 of 20 IDML layouts. Three lacked a fair comparison and we excluded one before testing.\n\nWe changed the text once in DesignCraft, saved the layout as IDML and reopened it in InDesign by script. We compared every exported page with InDesign’s own reopened copy, allowing only the planned edit.\n\nWe used an automated comparison and two AI models. A third reading settled disagreements, twice using a model from the first pair.\n\nFive layouts passed, four from the same project. None of the nine layouts with linked pictures passed, though the pictures weren’t always the cause.\n\nThree layouts changed color and lost their color profiles, but we couldn’t establish a cause. Two lost front pages and two broke lines differently.\n\nOther layouts lost italics or paragraph spacing, or shifted a frame or picture. One crashed InDesign on both attempts.",
@@ -106,11 +111,11 @@ export const designcraft: AppGuide = {
     {
       kind: "story",
       id: "missing-text",
-      heading: "How well does DesignCraft handle a long article?",
+      heading: "Does the text wrap as I move a picture?",
       blocks: [
         {
           text: [
-            "**You can move a picture even after the article is laid out.** Watch the columns narrow on one side of the painting and fill the space it leaves behind.",
+            "**The columns reflow as you move the painting.** Lines shorten on the side it moves into and fill the space it leaves behind.",
           ],
         },
         {
@@ -140,7 +145,7 @@ export const designcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**Imported .indd files lost text.** DesignCraft’s separate import tool opened all four we tried, and every one dropped text.",
+            "DesignCraft’s separate import tool opened all four .indd files we tried. **Every file lost text.**",
           ],
         },
         {
@@ -183,7 +188,7 @@ export const designcraft: AppGuide = {
     {
       kind: "story",
       id: "styles",
-      heading: "How easy is it to restyle a layout?",
+      heading: "Can I change every heading in a newsletter at once?",
       blocks: [
         {
           text: [
@@ -234,6 +239,7 @@ export const designcraft: AppGuide = {
           ],
         },
       ],
+      clip: designcraftDataMerge,
     },
     {
       kind: "story",
@@ -251,6 +257,7 @@ export const designcraft: AppGuide = {
           ],
         },
       ],
+      clip: designcraftPrintPdf,
     },
   ],
   notes: {

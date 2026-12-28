@@ -81,8 +81,8 @@
       "t": "**Rechnen Sie mit Pausen, sobald ein Song groß wird.** In einem sehr dichten Song auf der Website von openDAW dauerte es mehrere Sekunden, jede Note in eine neue Tonart zu verschieben, und das Speichern des Audios dauerte fast eine halbe Minute.\n\nDas Diagramm zeigt ihn neben Helio, einem kostenlosen Noten-Editor, der jede dieser Aufgaben in unter einer Sekunde erledigte. Kleinere Songs könnten schneller wirken, aber wir haben keinen solchen gemessen.\n\nWir haben die Website gemessen und Ableton Live separat auf einem Mac mit 16 Audiospuren getestet. Die Bewertung hier stammt aus dem Linux-Test gegen Helio."
     },
     "rev:opendaw:method[0][0]": {
-      "h": "8e84ecfc1894",
-      "t": "Ableton Live ist die Referenz für sein eigenes Format und wurde daher nicht separat getestet. Bei Gesamt erhält es die volle Punktzahl."
+      "h": "ffc54f2df904",
+      "t": "Ableton Live ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein."
     },
     "rev:opendaw:cred[0].text": {
       "h": "693cd19b74b9",
@@ -133,12 +133,12 @@
       "t": "openDAW verwendet stattdessen WebCLAP-Plug-ins, die für Browser entwickelt wurden."
     },
     "rev:opendaw:compat.table.row[2].c[0]": {
-      "h": "1816cb463e84",
-      "t": "Kann gespeichert werden"
+      "h": "fa3b60f24ea3",
+      "t": "Auf einem zweiten Mac erneut geöffnet"
     },
     "rev:opendaw:compat.table.row[2].c[1]": {
-      "h": "73dac3cb6a66",
-      "t": "Sie können ein Projekt auf der Website oder in der Edition speichern, die Sie mit Get installieren. Wir haben nicht geprüft, ob es sich auf einem anderen Mac mit seinen Sounds öffnen lässt."
+      "h": "820a528f47c0",
+      "t": "Auf der Website wurden alle 16 Audiospuren auf dem zweiten Mac abgespielt. Wir haben keinen Transfer zwischen den Editionen getestet."
     },
     "rev:opendaw:story:beats.heading": {
       "h": "113ab4a49d16",
@@ -161,16 +161,16 @@
       "t": "openDAW Studio (AGPL-3.0-or-later)"
     },
     "rev:opendaw:story:edit-a-melody.heading": {
-      "h": "00201b2383d7",
-      "t": "Wie einfach lässt sich eine Melodie bearbeiten?"
+      "h": "645d5448076a",
+      "t": "Kann ich eine falsche Note korrigieren, ohne eine weitere Aufnahme zu machen?"
     },
     "rev:opendaw:story:edit-a-melody.b[0].t[0]": {
-      "h": "b34638fd221f",
-      "t": "**Sie können eine falsche Note korrigieren, ohne den ganzen Part neu einzuspielen.** Tonhöhe, Timing und Lautstärke jeder Note lassen sich einzeln ändern."
+      "h": "c169d514bfd6",
+      "t": "**Im Noteneditor kannst du die Tonhöhe, das Timing oder die Lautstärke einer einzelnen Note ändern.** Der Rest der Melodie bleibt an seinem Platz."
     },
     "rev:opendaw:story:edit-a-melody.b[1].t[0]": {
-      "h": "3e3fcaf1b9db",
-      "t": "Das funktioniert nur bei Parts aus Noten. Eine aufgenommene Stimme oder Gitarre ist Audio. Sie können sie also kürzen oder verschieben, aber ihre Noten nicht ändern."
+      "h": "2132ec5834a6",
+      "t": "Ein aufgenommenes Gesangs- oder Gitarrenstück ist eine einzige Audiodatei. Du kannst es zuschneiden oder verschieben, aber einzelne Noten kannst du so nicht bearbeiten."
     },
     "rev:opendaw:story:edit-a-melody.b[2].t[0]": {
       "h": "727852851c28",
@@ -193,12 +193,12 @@
       "t": "**Speichern Sie es als Projektpaket (.odb).** Die Noten bleiben bearbeitbar. Das geht auf der Website oder in der Edition, die Sie mit Get installieren."
     },
     "rev:opendaw:story:saving.b[1].t[0]": {
-      "h": "46ae218c07f8",
-      "t": "Ohne Projektpaket führen die beiden Editionen getrennte Kopien. Ein Song, den Sie in der einen beginnen, erscheint daher nicht in der anderen."
+      "h": "23cf48daf4e8",
+      "t": "Auf einem zweiten Mac haben wir das Bündel in einem frischen Browser-Profil auf der openDAW Website geöffnet. **Alle 16 Audiospuren wurden abgespielt, und der Stereo-WAV-Export entsprach der Datei des ersten Macs Byte für Byte.**"
     },
     "rev:opendaw:story:saving.b[2].t[0]": {
-      "h": "2cea0379926a",
-      "t": "Wir haben nicht geprüft, ob ein Bundle auf einem anderen Computer mit seinen Sounds geöffnet wird."
+      "h": "3baa23d3aad9",
+      "t": "Die Website und die Edition, die Sie mit Get installieren, führen getrennte Bibliotheken. Wir haben noch nicht versucht, ein Bündel zwischen ihnen zu verschieben."
     },
     "rev:opendaw:story:vst-instruments.heading": {
       "h": "f4e97b8afc2d",
@@ -405,8 +405,8 @@
       "t": "Ableton und Live sind Marken der Ableton AG, die mit diesem Ratgeber nicht verbunden ist."
     },
     "orig:ableton-live:perf.summary": {
-      "h": "3a2456c3c3cc",
-      "t": "**Helio bleibt auch bei einem sehr dichten Song schnell.** Die Noten zu öffnen, alle in eine neue Tonart zu verschieben und das fertige Audio zu speichern, dauerte jeweils weniger als eine Sekunde.\n\nBei demselben Song mussten wir in openDAW warten. Alle Noten zu verschieben dauerte mehrere Sekunden, das Audio zu speichern fast eine halbe Minute. Rechnen Sie bei einem großen Arrangement also mit Pausen. Kleinere Songs könnten schneller sein, wir haben das aber nicht gemessen.\n\nWir haben die openDAW-Website gemessen, nicht die Edition Get. Ableton Live haben wir nicht gemessen."
+      "h": "3206895d621f",
+      "t": "**Helio bleibt selbst bei einem sehr dichten Song schnell.** Das Öffnen der Noten, das Transponieren aller Noten in eine neue Tonart und das Speichern der fertigen Audiodatei dauerten jeweils unter einer Sekunde.\n\nopenDAW ließ uns bei demselben Song warten. Das Verschieben jeder Note dauerte mehrere Sekunden und das Speichern des Audios dauerte fast eine halbe Minute, rechnen Sie also mit Pausen in einem großen Arrangement. Kleinere Songs können sich schneller anfühlen, aber wir haben keinen davon gemessen.\n\nDiese Ergebnisse gelten für die Website von openDAW. Get installiert eine andere Edition. Die Mac-Ergebnisse von Ableton Live decken 16 Audiospuren ab und zeigen daher nicht, wie es diesen MIDI-Song verarbeitet."
     },
     "orig:ableton-live:perf.scope": {
       "h": "5c83404ed437",
@@ -455,6 +455,14 @@
     "hl:opendaw[1].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News, 2025"
+    },
+    "rev:opendaw:story:edit-a-melody.clip.alt": {
+      "h": "a2813fb82cd3",
+      "t": "Der Noteneditor von openDAW Studio zeigt eine Melodie mit fünf Noten, bei der die mittlere E3-Note nach C3 gezogen wird, während die anderen Noten an Ort und Stelle bleiben, und dann wieder nach E3 zurückgezogen wird"
+    },
+    "rev:opendaw:story:saving.clip.alt": {
+      "h": "95be6411a97d",
+      "t": "Die openDAW-Studio-Webapp mit einem vorbereiteten Drum- und Bassprojekt, bei dem das App-Menü Save Bundle File to Disk für das portable .odb-Bundle hervorhebt und Escape das Menü dann zurück zum Projekt schließt"
     }
   }
 }

@@ -168,6 +168,18 @@ describe("SiteHeader search", () => {
     expect(await screen.findByTestId("search-modal")).toBeTruthy();
   });
 
+  it("waits for intent before loading guide-heavy routes from the docs header", () => {
+    renderHeader(1234, "/docs/");
+    fireEvent.click(
+      screen.getByRole("button", { name: "Toggle navigation menu" }),
+    );
+    for (const name of ["Agent-Native", "Apps", "Mods", "Benchmarks"]) {
+      for (const link of screen.getAllByRole("link", { name })) {
+        expect(link.getAttribute("data-an-prefetch")).toBe("intent");
+      }
+    }
+  });
+
   it("closes the mobile menu after choosing a navigation link", () => {
     renderHeader();
 
@@ -182,7 +194,6 @@ describe("SiteHeader search", () => {
       ["Apps", "/apps/"],
       // oracle-change: the Mods tab now has a dedicated URL.
       ["Mods", "/apps/mods/"],
-      ["Reviews", "/apps/reviews/"],
       ["Download", "/download/"],
       ["Benchmarks", "/oss-benchmarks/"],
       ["Framework", "/framework/"],

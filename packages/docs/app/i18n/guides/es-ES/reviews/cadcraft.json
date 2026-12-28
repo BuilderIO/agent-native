@@ -145,8 +145,8 @@
       "t": "La mayoría muestra una sola pieza y ocho tienen menos de 20 formas. No muestran cómo gestiona una aplicación un conjunto completo de planos de construcción."
     },
     "rev:cadcraft:method[10][0]": {
-      "h": "2897d3d2e509",
-      "t": "AutoCAD es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la máxima puntuación."
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:cadcraft:method[11][0]": {
       "h": "b05f22977fb7",
@@ -233,12 +233,12 @@
       "t": "¿Cómo compruebo el tamaño de un agujero sin etiqueta?"
     },
     "rev:cadcraft:story:check-a-hole.b[0].t[0]": {
-      "h": "e6f268ec7c28",
-      "t": "**Selecciona el círculo para leer su diámetro.** Properties muestra tanto el radio como el diámetro."
+      "h": "dd74acb0f387",
+      "t": "Selecciona el círculo y abre Properties para ver su radio y su diámetro."
     },
     "rev:cadcraft:story:check-a-hole.b[1].t[0]": {
-      "h": "a6c2228c0abf",
-      "t": "En una placa aparte con dos ventilaciones, el agujero izquierdo midió 98 unidades de dibujo. Eso significa 98 mm solo si el dibujo usa milímetros."
+      "h": "da2184807814",
+      "t": "El agujero izquierdo de nuestra placa de dos respiraderos medía 98 unidades de ancho. **Eso son 98 mm solo si el dibujo usa milímetros.**"
     },
     "rev:cadcraft:story:floor-plan.heading": {
       "h": "576e30476020",
@@ -535,6 +535,14 @@
     "rev:cadcraft:story:draft-a-panel.credit[3]": {
       "h": "75d0c45c6c13",
       "t": "). Añadimos el tramado."
+    },
+    "rev:cadcraft:story:check-a-hole.clip.alt": {
+      "h": "14ec6ba64a27",
+      "t": "La aplicación web de CADCraft muestra el dibujo de una placa con dos rejillas de ventilación donde seleccionar el círculo izquierdo abre Properties con Radius 49.0000 y Diameter 98.0000, y Escape borra la selección"
+    },
+    "rev:cadcraft:story:draft-a-panel.clip.alt": {
+      "h": "0d8051efb8d0",
+      "t": "La aplicación web CADCraft con el DXF sintético Jubilee back panel donde el diálogo Hatch con ANSI31 preseleccionado elige un punto interior y rellena el panel con sombreado dejando libre cada agujero, ranura y recorte, acercando y alejando con la rueda, y luego recolorear el sombreado a cian desde Properties y deshacer dos veces restaura el panel sencillo"
     }
   }
 }

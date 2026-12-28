@@ -85,8 +85,8 @@
       "t": "Una película sobre la Noruega ártica abierta en EffectCraft, con los ajustes de un efecto de resplandor a la izquierda, el título sobre un río nevado y las capas en la parte inferior"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects es la referencia para su propio formato, así que no lo probamos por separado. En General obtiene la nota máxima."
+      "h": "9312a55f2b27",
+      "t": "After Effects es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",
@@ -137,8 +137,8 @@
       "t": "Comprobamos las funciones de EffectCraft con su documentación y código fuente. Probamos las exportaciones H.264 en la edición web (0.26.0) en Mac mini M4: una vez a mano en macOS 26.6.2 y dos veces mediante un script en 27.0.1."
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "Exportamos un título ProRes 4444 transparente con la herramienta de línea de comandos para Mac, versión 0.27.0, y lo comprobamos sobre otro clip con FFmpeg. Al renderizar con esa herramienta una película de 1080p de un minuto usando la CPU, se utilizaron unos 8 GB de memoria en el pico. No hemos medido la renderización con GPU en la app de escritorio."
+      "h": "0ba78dbd829a",
+      "t": "Exportamos un título ProRes 4444 de tres segundos con la herramienta de línea de comandos para Mac 0.27.0. Comprobamos un fotograma sobre un vídeo en FFmpeg. El fondo se veía a través de la barra semitransparente y permanecía sin cambios en las zonas despejadas. Renderizar una película de un minuto en 1080p en la CPU con esa herramienta usó unos 8 GB de memoria en su punto máximo. No hemos medido el renderizado con GPU en la aplicación de escritorio."
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -181,8 +181,8 @@
       "t": "13 de 16 coincidieron al abrirse"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "Se abrieron los 16. Tres diferían en los ajustes de composición anidada, la resolución de vista previa o el tamaño y la duración de la composición. Estos archivos pequeños no contenían metraje externo."
+      "h": "f491cc06b8bf",
+      "t": "Los 16 proyectos se abrieron, pero ninguno usaba metraje externo. Tres tenían ajustes distintos para composiciones anidadas, resolución de vista previa o el tamaño y la duración de la composición."
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "¿Cuánto control tienes sobre el movimiento?"
+      "h": "e509622b9e6b",
+      "t": "¿Puedo controlar cómo un título acelera y frena?"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**Tienes muchas de las herramientas que usarías en After Effects.** Ajustas la duración de cada capa con fotogramas clave y luego controlas su velocidad en un editor de gráficos debajo de la imagen."
+      "h": "8aa2ac5476ff",
+      "t": "Como en After Effects, los fotogramas clave fijan el tiempo de cada capa. **El Graph Editor te permite dar forma a la velocidad entre fotogramas clave.**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "La línea muestra la velocidad del movimiento en cada momento. Un pico indica el punto de mayor velocidad, y los extremos planos, dónde empieza y termina el movimiento."
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**Si no quieres tocar un gráfico, Easy Ease suaviza el principio y el final por ti.** También hay "
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease suaviza el inicio y el final sin obligarte a editar la curva. También hay "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,20 +313,8 @@
       "t": "¿Se puede poner un título sobre tu propio vídeo?"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**Sí.** Coloca el título encima del clip en la línea de tiempo y aparecerá sobre el vídeo."
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "Un título blanco sobre un puerto dibujado al atardecer en EffectCraft, con la capa del título encima de harbor.mp4 en la línea de tiempo"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**Para añadir el título en otro editor de vídeo, guárdalo como ProRes 4444**, que mantiene transparente el fondo."
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "Funcionó al exportar desde la línea de comandos. No lo hemos probado en la edición que instalas con Get."
+      "h": "9b55abe55f38",
+      "t": "**Un título en una capa por encima de tu clip aparece sobre el video.**"
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Para añadir el título en otro editor de vídeo, guárdalo como ProRes 4444**, que mantiene transparente el fondo."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "El vídeo debajo se veía a través de una barra translúcida en nuestro título. Exportamos desde la línea de comandos y combinamos los clips en FFmpeg. No lo hemos probado en la edición que instalas con Obtener."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Una película sobre la Noruega ártica abierta en EffectCraft. Las palabras Arctic Norway aparecen letra a letra sobre un río nevado, una línea más pequeña se desvanece en la parte inferior y luego el cabezal de reproducción vuelve al inicio."
     }
   }
 }

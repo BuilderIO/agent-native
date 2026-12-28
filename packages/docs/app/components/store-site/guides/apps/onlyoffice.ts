@@ -118,7 +118,7 @@ export const onlyoffice: AppGuide = {
       "In a separate set of saved documents, some hidden comments lost their links to the page.",
     ],
     [
-      "Word is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Word is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We took 20 Word documents published on GOV.UK, the UK government’s website. An AI agent picked the web pages for 18 of them itself, and a fixed rule picked the other two. Of the 12 that count, the agent picked 11. Both lists of pages were fixed before any app saved a copy. We later replaced three documents that contained email addresses with others from the same page lists that passed our checks. Some apps had already saved copies of those three by then, but we hadn’t opened those three in Word. A script made one small edit in each document and saved it. We used ONLYOFFICE 10.0.0’s own window. We opened the saved copies in Microsoft Word and compared their pages with the originals. Only 12 of the documents count, because the other eight use fonts that weren’t on both of our test Macs.",
@@ -191,8 +191,8 @@ export const onlyoffice: AppGuide = {
     {
       kind: "images",
       id: "writing-together",
-      heading: "Can a team write together?",
-      body: "**Yes, if your team has a shared place for documents.** ONLYOFFICE describes editing live or exchanging changes on save through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection. We haven’t tried coauthoring ourselves.",
+      heading: "Can two people edit the same draft at once?",
+      body: "According to ONLYOFFICE, **you can edit together live or share changes each time you save.** Both options need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection. We haven’t tried coauthoring ourselves.",
       images: [],
       credit: [
         "The happy year is from ",
@@ -212,7 +212,11 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "long-documents",
       heading: "Can it handle a thesis or long report?",
-      body: "**A book-wide replacement and a refreshed contents list came out right.** In a budget PDF, some text moved within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
+      body: "**We could replace text across a book and update its table of contents correctly.** In a budget PDF, some text moved within pages.\n\nONLYOFFICE lists footnotes, equations, a Headings panel and plugins for Zotero and Mendeley. One person had trouble styling individual words.\n\nIf you prefer a built-in bibliography, LibreOffice Writer includes one. One person wrote a dissertation in it.",
+      clip: {
+        ...onlyofficeContents,
+        alt: "In ONLYOFFICE, clicking headings in the sidebar jumps from the contents of a tide report to a chart near the end.",
+      },
       images: [
         {
           label: "ONLYOFFICE: a paper",

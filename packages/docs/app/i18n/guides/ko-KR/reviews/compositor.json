@@ -101,12 +101,12 @@
       "t": "리비에라 해안선 뒤에서 해가 왼쪽으로 이동한 Compositor 화면"
     },
     "rev:compositor:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor는 같은 Mac에서 PhotoCraft가 걸린 시간의 약 절반 만에 전체 크기 PNG를 내보냈습니다.** Compositor는 layered PSD를 열고 저장하는 속도도 더 빨랐습니다. 작업당 차이로는 반 초 미만입니다."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor는 604 MB PSD를 열고 전체 크기 PNG를 내보내는 데 걸린 시간이 PhotoCraft가 같은 Mac에서 걸린 시간의 약 절반이었다.** 레이어가 있는 PSD를 저장하는 데도 약 3분의 1초 더 빨랐다."
     },
     "rev:compositor:method[0][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "Photoshop은 자체 파일 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 등급은 만점으로 계산했습니다."
+      "h": "3cbe3aa032c0",
+      "t": "Photoshop은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:compositor:method[1][0]": {
       "h": "642d5e7ac61a",
@@ -201,16 +201,16 @@
       "t": "**Compositor는 PXD 파일을 열 수 없습니다.** Pixelmator Pro는 대신 PNG나 PSD로 내보낼 수 있습니다."
     },
     "rev:compositor:story:daily-editing.heading": {
-      "h": "28dffc89b9c5",
-      "t": "포스터 작업은 어디까지 잘 되고, 어떤 점이 아쉬울까요?"
+      "h": "3dfb237b5140",
+      "t": "레이어가 포함된 포스터를 계속 편집할 수 있나요?"
     },
     "rev:compositor:story:daily-editing.b[0].t[0]": {
       "h": "3805c4fa8f4f",
       "t": "**Compositor는 자체 .comp 형식으로 보관하는 레이어 기반 Mac 그래픽 작업에 적합합니다.** 프로젝트를 다시 열어도 제목, 레이어, 마스크를 편집할 수 있으며, Mac 속도 측정에서는 레이어가 있는 대용량 파일을 PhotoCraft보다 빠르게 열고 내보냈습니다."
     },
     "rev:compositor:story:daily-editing.b[1].t[0]": {
-      "h": "06bcceb9ddcc",
-      "t": "버그 트래커에서 사용자들은 일상적인 불편을 보고했습니다. 글자 크기나 자간을 바꾸면 선택한 단어만이 아니라 텍스트 레이어 전체에 적용되고, 영어가 아닌 키보드에서는 단축키가 작동하지 않으며, 선택 영역을 해제하거나 활성 레이어를 바꾸는 데 어려움이 있었다고 합니다."
+      "h": "0fb133acc3d5",
+      "t": "버그 트래커의 사용자들은 글꼴 크기나 자간을 바꾸면 단어 몇 개만 선택했을 때도 레이어 전체가 바뀌는 경우가 있다고 말합니다. 다른 사용자들은 선택을 해제하거나, 레이어를 전환하거나, 영어 외 키보드에서 단축키를 사용하는 데 어려움을 겪었습니다."
     },
     "rev:compositor:story:daily-editing.b[2].t[0]": {
       "h": "875abf46660e",
@@ -257,12 +257,12 @@
       "t": "CC BY 2.0"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.heading": {
-      "h": "b94aaf88ff32",
-      "t": "ChatGPT나 Claude를 연결해야 하나요?"
+      "h": "8f4852c6f8a1",
+      "t": "ChatGPT나 Claude가 내 프로젝트의 레이어를 편집할 수 있나요?"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[0].t[0]": {
-      "h": "a933b2de6d28",
-      "t": "**열린 프로젝트에서 작업하길 원할 때만 어시스턴트를 연결하세요.** Compositor 코드는 레이어 검사와 편집을 지원하지만, 저희는 ChatGPT나 Claude로는 어느 것도 시도하지 않았습니다."
+      "h": "350bb4a74ca6",
+      "t": "Compositor Mac 앱에는 어시스턴트가 MCP를 통해 레이어를 검사하고 편집할 수 있는 코드가 있지만, ChatGPT나 Claude로 시도해 보지는 않았습니다. **Agent-Native 버전에서는 MCP 자동화가 꺼져 있습니다.**"
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[1].t[0]": {
       "h": "ff64d8023341",
@@ -285,8 +285,8 @@
       "t": "에 사용합니다."
     },
     "rev:compositor:story:connecting-chatgpt-or-claude.b[2].t[0]": {
-      "h": "fe2fda284dbe",
-      "t": "둘 다 연결하지 않고도 이 리뷰의 나머지 모든 작업을 할 수 있습니다. Agent-Native Store 버전은 MCP 자동화를 끄고 별도의 설정 폴더를 사용하지만, macOS가 Compositor의 다른 사본과 최근 파일을 공유할 수는 있습니다."
+      "h": "c494bb2e1e11",
+      "t": "두 도구 중 어느 것도 연결하지 않아도 이 리뷰의 나머지 내용은 모두 할 수 있습니다. Agent-Native 버전은 전용 설정 폴더를 사용하지만, macOS가 최근 파일을 Compositor의 다른 사본과 공유할 수는 있습니다."
     },
     "rev:compositor:story:removing-objects.heading": {
       "h": "b83528ebdc88",
@@ -441,8 +441,8 @@
       "t": "**12개 레이어는 모두 남아 있었지만 색상이 바뀌었습니다.** 성운 사진에서는 녹색 그림자가 겨자색으로 바뀌었고 내보낸 결과물에는 파란색이 들어 있지 않았습니다.\n\nCompositor는 조정이 다르게 보일 수 있다고 경고했습니다."
     },
     "rev:compositor:st:template-test.heading": {
-      "h": "a8665f6b4955",
-      "t": "글자가 제대로 표시될까요?"
+      "h": "656caf8e5e06",
+      "t": "내 포스터의 글자가 들어갈까요?"
     },
     "rev:compositor:st:template-test.result": {
       "h": "bfedb0dcad0f",
@@ -691,6 +691,10 @@
     "rev:compositor:method[7][0]": {
       "h": "959e3228a011",
       "t": "Photoshop 이미지: 이 파일에서 제목은 이미지이므로 문구를 바꾸려면 글자를 교체해야 합니다."
+    },
+    "rev:compositor:story:daily-editing.clip.alt": {
+      "h": "131851b927e3",
+      "t": "Mac용 Compositor 1.9.5에서 바다와 모래 그라데이션, 태양 원반, WORKSHOP 제목 텍스트 레이어로 만든 합성 레이어 포스터를 보여주며 제목을 더블 클릭하고 ATELIER를 입력하면 레이어 이름은 WORKSHOP으로 유지된 채 캔버스 단어가 편집되고, 실행 취소하면 WORKSHOP으로 복원됩니다"
     }
   }
 }

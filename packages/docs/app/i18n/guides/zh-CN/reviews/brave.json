@@ -69,8 +69,8 @@
       "t": "**您仍然可以使用完整的 uBlock Origin。**Chrome 已无法运行它，而 Brave 在扩展程序设置中保留了自己的版本，可与 Chrome Web Store 中的扩展搭配使用，提供更精细的控制。"
     },
     "rev:brave:v.good[2]": {
-      "h": "c805999c46a0",
-      "t": "**您可以导入书签。**Brave 表示可以从 Chrome 导入书签。检查您常用的网站时，可以同时保留这两个浏览器。"
+      "h": "9ee943956e14",
+      "t": "**书签可以带过来。** 我们的书签连同文件夹从 Chrome 导入了。检查常用网站期间请保留两个浏览器。"
     },
     "rev:brave:v.good[3]": {
       "h": "1a8ddc064137",
@@ -109,8 +109,8 @@
       "t": "最后更新于 2026 年 12 月。我们参考浏览器文档和发行说明，对比了 Mac 版 Brave 1.101.67 和 Google Chrome 159.0.8154.113。"
     },
     "rev:brave:method[1][0]": {
-      "h": "15e4a92ca173",
-      "t": "关于导入书签、同步设备和拦截广告的说明均来自 Brave。我们没有使用 Netflix 账号验证播放情况。"
+      "h": "20276a40de93",
+      "t": "我们用虚构的 Chrome 数据试过导入书签。关于设备同步和广告拦截的回答来自 Brave。我们在 Mac 上的 Brave 1.101.68 中播放了一个受保护的测试视频，但没有试用 Netflix。"
     },
     "rev:brave:method[2][0]": {
       "h": "36e091155fba",
@@ -165,24 +165,24 @@
       "t": "预期情况"
     },
     "rev:brave:compat.table.row[0].c[0]": {
-      "h": "8c53bee43430",
-      "t": "文档说明支持导入"
+      "h": "d32779564a3f",
+      "t": "Brave 代码支持导入"
     },
     "rev:brave:compat.table.row[0].c[1]": {
-      "h": "9dd9086ef9c6",
-      "t": "**Brave 表示可以导入 Chrome 书签。**我们没有测试书签导入功能。"
+      "h": "96767188e3ba",
+      "t": "**Brave 可以导入 Chrome 书签。** 我们的三个测试书签都连同文件夹导入了。"
     },
     "rev:brave:compat.table.row[1].c[0]": {
-      "h": "d168ccf21c47",
-      "t": "文档有说明，未测试"
+      "h": "4e27a1114fe0",
+      "t": "仅限应用商店扩展"
     },
     "rev:brave:compat.table.row[1].c[1]": {
       "h": "360acbc2d208",
       "t": "Brave 表示，您可以从 Chrome Web Store 安装扩展程序。它还提供自己的 uBlock Origin 版本。"
     },
     "rev:brave:compat.table.row[2].c[0]": {
-      "h": "ff52fa105c22",
-      "t": "从 Chrome 导出"
+      "h": "ce2731d5b486",
+      "t": "通过文件，不能直接导入"
     },
     "rev:brave:compat.table.row[2].c[1]": {
       "h": "a38a0a81d4cf",
@@ -197,28 +197,28 @@
       "t": "Brave 使用自己的私人同步代码，而非 Google；要共享标签页和密码，请在手机上安装 Brave。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
-      "h": "e0ad109b6952",
-      "t": "我可以把 Chrome 中的所有内容都带过来吗？"
+      "h": "2598e25371a5",
+      "t": "从 Chrome 可以带过去哪些内容？"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
-      "h": "787fbc608b80",
-      "t": "**您可以迁移书签和扩展程序。**Brave 表示可以导入 Chrome 书签，也可以从 Chrome 网上应用店安装扩展程序。"
+      "h": "d149657d8875",
+      "t": "**Brave 表示，它可以导入您的 Chrome 书签。**您可以从 Chrome 网上应用店安装扩展程序。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
       "h": "749371180074",
       "t": "**您的 Google 账号无法让这两个浏览器保持同步。**若要与手机共享标签页和密码，请在手机上安装 Brave，并使用专属同步代码关联设备。"
     },
     "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
-      "h": "68785a721717",
-      "t": "试用时可以继续保留 Chrome。先从几个日常使用的网站开始，确认能正常登录，密码管理器也能正常使用。"
+      "h": "d1510f73f375",
+      "t": "切换期间，您可以继续保留已安装的 Chrome，与 Brave 并存。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
       "h": "f7aab2348dd4",
       "t": "它能否无需设置就拦截广告？"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
-      "h": "40fbd7dfebe8",
-      "t": "**无需额外安装任何内容。** Brave 表示，Shields 默认会拦截第三方广告和跟踪器。点击地址栏中的狮子图标，即可查看它在当前页面拦截了哪些内容。"
+      "h": "bbb4a5d0b4ef",
+      "t": "**无需额外安装任何东西。**Brave 表示，Shields 默认会拦截第三方广告和跟踪器。在我们测试的两个示例页面上，地址栏中的狮子图标显示：Harbor Ferries 页面拦截了 5 项内容，Larkhollow Journal 页面拦截了 0 项。"
     },
     "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
       "h": "18a990319449",
@@ -365,8 +365,8 @@
       "t": "Netflix 能用吗？"
     },
     "rev:brave:qa[4][1]": {
-      "h": "eaf0ef88b43f",
-      "t": "**Brave 会提示您安装 Widevine，以播放受保护的视频。**我们没有使用 Netflix 账号测试播放效果。"
+      "h": "b283f0e04a0c",
+      "t": "**播放受保护视频请开启 Widevine。** 开启后，一个受保护的测试视频在 Mac 上的 Brave 1.101.68 中可以播放。我们没有试用 Netflix 本身。"
     },
     "rev:brave:qa[4][2]": {
       "h": "49309385a3e5",
@@ -477,8 +477,8 @@
       "t": "Chrome 有 Gemini。Brave 有 Leo。"
     },
     "rev:brave:note:netflix-and-other-protected-video": {
-      "h": "7e1040821a9f",
-      "t": "会提示安装 Widevine，以播放 Netflix 等受保护视频（有相关说明；未使用 Netflix 账号测试）。"
+      "h": "ea14a55d0a8d",
+      "t": "开启 Widevine 后，一个受保护的测试视频在 Mac 上的 Brave 1.101.68 中可以播放。我们没有试用 Netflix 本身。"
     },
     "rev:brave:note:sync-between-computers": {
       "h": "65b6ed1294a4",
@@ -583,6 +583,10 @@
     "hl:brave[3].source": {
       "h": "c129f189b2ed",
       "t": "Hacker News，2025"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
+      "h": "abad0ef979fa",
+      "t": "Brave 1.101.68 在本地 Harbor picnic notes 页面上以横向标签页显示，开启 Vertical Tabs 后侧边栏会显示 Studio schedule 和 Reading list 标签，再关闭即恢复横向标签页"
     }
   }
 }

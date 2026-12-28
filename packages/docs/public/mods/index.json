@@ -220,6 +220,26 @@
         {
           "file": "002-variables.patch",
           "digest": "e96179af29e8d03bdf8dca924d78480bf48ea4f4c2131acfd1fc442ae7428974"
+        },
+        {
+          "file": "003-selection.patch",
+          "digest": "de240ed8b2edf744fd3fdcc459c967b50a19a325f309040a9561217c813727f5"
+        },
+        {
+          "file": "004-frame-actions.patch",
+          "digest": "13ec97957b53ce89a6afbabed2f785fb9c322eeb0edaf7026936a9d65c3d24ae"
+        },
+        {
+          "file": "005-store-actions.patch",
+          "digest": "b75a59efa7e39dd21cfd9fb5f9e00482fd370b91f06dc2ab1fbf3a88515086c0"
+        },
+        {
+          "file": "006-store-commands.patch",
+          "digest": "b6b2de090e7498a5a9b33b96e0e085b325e95d1f3ed5823bd892cee6677472f4"
+        },
+        {
+          "file": "007-export-limits.patch",
+          "digest": "960c63e145100426162351c2186d007e7a715f9e14cc2a4f6c0a6fc78fbe9127"
         }
       ]
     },
@@ -279,6 +299,10 @@
         {
           "file": "002-toast-contrast.patch",
           "digest": "3ce393007b774a7018993b2ef16471c01a2070dda50213aac2b9e652e8a23d76"
+        },
+        {
+          "file": "003-export-downloads.patch",
+          "digest": "fe9ce229ffbf0c2fefeefe1d80e825af56df3af35cc904b49398a87545017785"
         }
       ]
     },
@@ -287,7 +311,12 @@
       "name": "PdfCraft",
       "repo": "storytold/pdfcraft",
       "base": "1955e5635f37405e001a086eb00f06762d3296a7",
-      "recipe": []
+      "recipe": [
+        {
+          "file": "001-web-save-and-export.patch",
+          "digest": "830440e8f737d462b6e909daf3e77b7bd5a35abb958b219e92803d21d6c43957"
+        }
+      ]
     },
     {
       "id": "effectcraft",
@@ -329,6 +358,10 @@
         {
           "file": "003-desktop-save-receipt.patch",
           "digest": "22a3a4c60d01d1ba67708acd86119b9960bfdf1625128a306ac1fc14923a5a3d"
+        },
+        {
+          "file": "004-web-paste.patch",
+          "digest": "6605e78c62925874aefe692a13208e4862897a212fc8bd4d22eaca6fee472ca2"
         }
       ]
     },
@@ -352,6 +385,10 @@
         {
           "file": "002-confirm-desktop-presentation-saves.patch",
           "digest": "473adba9b6a0e542c59c056a8b926b0af098b2ced5a6c17db6b723b428b4412a"
+        },
+        {
+          "file": "003-vector-pdf-export.patch",
+          "digest": "1cc12318b734348dd062c2d460f5560cb00508e7a05944ab4cf4fd2acd4c1960"
         }
       ]
     },
@@ -387,6 +424,10 @@
         {
           "file": "005-report-unsaved-macro-drafts.patch",
           "digest": "26f4038bf817dbdf12847e6823893c200bb815f12af8e8c5dc5856a73cfa8195"
+        },
+        {
+          "file": "006-paste-every-row.patch",
+          "digest": "188ca5c8ac5993f88e2f949c525a2db866a84c4b95653801910d62f965fd1c94"
         }
       ]
     },

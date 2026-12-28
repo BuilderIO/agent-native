@@ -281,28 +281,28 @@
       "t": "**First 无法导出 MusicXML**；Artist 和 Ultimate 可以。Avid 自己的页面对于免费版是否能编辑分谱，说法不一。"
     },
     "alt:sibelius:compat.table.row[1].c[0]": {
-      "h": "5868a93f841a",
-      "t": "12 份乐谱中有 8 份匹配"
+      "h": "70466fbc61e2",
+      "t": "63 份乐谱中有 41 份匹配"
     },
     "alt:sibelius:compat.table.row[1].c[1]": {
       "h": "2356dc3f35d3",
       "t": "标签页里关联的分谱"
     },
     "alt:sibelius:compat.table.row[1].c[2]": {
-      "h": "344fb19c87c8",
-      "t": "导入的 12 份 Sibelius 乐谱中，8 份保留了声部、音符和歌词；一份丢失了两句歌词，**三份只有在忽略警告时才能打开**，并改变了某些音符的长度。"
+      "h": "5f40232ed50a",
+      "t": "**排练前先检查节奏。** 有 4 份乐谱只是丢失了歌词。其余 18 份不匹配的乐谱需要忽略警告，并且音符时值发生了变化。"
     },
     "alt:sibelius:compat.table.row[2].c[0]": {
-      "h": "1c0def104f41",
-      "t": "大多需要修补"
+      "h": "6513a78bf19b",
+      "t": "63 份乐谱中有 2 份匹配"
     },
     "alt:sibelius:compat.table.row[2].c[1]": {
       "h": "e1fc7b9b8fc0",
       "t": "一份文件供所有分谱"
     },
     "alt:sibelius:compat.table.row[2].c[2]": {
-      "h": "39a31b1a0cc6",
-      "t": "20 份 MusicXML 乐谱中，1 份导出正确，**15 份有错误，4 份无法显示页面**。"
+      "h": "9fbbf681fb43",
+      "t": "**即使生成了 PDF，节奏也可能出错。** LilyPond 生成了 55 个 PDF，但只有 2 个与源乐谱匹配。有 8 份乐谱在分页时失败。"
     },
     "alt:sibelius:cred[0].text": {
       "h": "a2cb0c4b69b5",
@@ -329,20 +329,20 @@
       "t": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio 在编辑时始终跟得上你的手。** 打开和移调一首长乐谱都感觉几乎是瞬间完成。\n\nLilyPond 每次修改后都会重新计算每一页，所以在长乐谱上检查每次修改都要等一个明显的停顿。较短的作品感觉可能会更快，不过我们没有计时，Sibelius 也没有计时。"
+      "h": "708b50646df6",
+      "t": "在一份 240 小节的乐谱上，Sibelius First 和 MuseScore Studio 的三项任务都很快。MuseScore Studio 打开最快，Sibelius First 移调最快。LilyPond 配合 Frescobaldi 打开和移调都用了几秒钟。"
     },
     "orig:sibelius:perf.scope": {
-      "h": "03bc245795bc",
-      "t": "三项任务各进行三轮的中位时间 · 2026 年 12 月 26 日"
+      "h": "b2708a5328cf",
+      "t": "三项任务的中位时间，每项五轮 · 2026 年 12 月 27 日"
     },
     "orig:sibelius:perf.method": {
-      "h": "5e039434bd14",
-      "t": "2026 年 12 月 26 日，我们在同一台 Linux 电脑（8 核）上测试了 MuseScore Studio 4.7.8 和 LilyPond 2.24.3（搭配 Frescobaldi 3.3.0）。每款应用各运行三轮，交替决定哪款先运行；先进行不计时的练习轮次，然后取中间值。每款应用每项任务可获 0.1 秒的宽限，不扣分；只有至少一款应用耗时达到一秒的任务才计入。打开任务从确认输入开始计时（在 Frescobaldi 的 MusicXML 导入中点 Run，在 MuseScore Studio 的打开对话框中按 Return），到屏幕录制中首次显示完整页面且之后两秒保持不变为止；这两秒不计入时间。转调任务从两款应用转调对话框中的 OK 开始计时，到相同的屏幕终点为止；在 Frescobaldi 中，重写后额外点击的 Engrave 也计入时间。导出为 MIDI 的任务从最后一次点击开始计时，直到导出的文件不再变化。我们检查了每轮完成后的页面，也确认每个 MIDI 文件都包含相同的 7,680 个转调后音符。"
+      "h": "604b636538cb",
+      "t": "2026 年 12 月 27 日，我们在一台配有 16 GB 内存、运行 macOS 26.6.2 的 M4 Mac 上测试了免费版 Sibelius First 26.11、MuseScore Studio 4.7.8，以及搭配 LilyPond 2.26.0 的 Frescobaldi 4.0.8。三者打开同一份 240 小节、7,680 个音符的乐谱，将全部内容向上移调大三度，再导出为 MIDI。每个应用运行五轮，顺序逐轮轮换，取中间时间。两轮之间，各应用保持运行，但不打开任何乐谱。打开和移调从确认点击或按键开始，计到屏幕录像中最后一次可见变化；MIDI 导出计到文件写入完成。每个 MIDI 文件都包含移调后的全部 7,680 个音符，音高和位置正确。每项任务中，应用有十分之一秒的宽限不扣分；只有至少一个应用用时达到一秒或更长的任务才计分。我们没有测试 Sibelius 的完整付费版。"
     },
     "orig:sibelius:perf.limits": {
-      "h": "1604d52e925b",
-      "t": "在 Frescobaldi 中转调时，必须再点击一次 Engrave 才会显示新页面，这次点击计入计时任务。两款应用的前两项任务都进行了屏幕录制，这让 Frescobaldi 的制谱速度慢了约 6%；如果没有这项影响，它的评分会是 6.1，仍为 D。"
+      "h": "3da92ecaa238",
+      "t": "在 Frescobaldi 中移调还需要多一步（Engrave），这一步计入用时。Frescobaldi 每次排版都会生成 MIDI 文件，因此导出 MIDI 就是再排版一次。计时前，我们对乐谱文本做了一处小改动以启用 MIDI 输出。在录像中，三个应用一律忽略小于 40 像素的变化。这个阈值是在各轮结束后确定的，因为视频噪点曾被计为变化。1,920 小节乐谱的时间来自另一项 Mac 测试，不计入评级。"
     },
     "orig:sibelius:perf.evidence": {
       "h": "807d499e54d6",
@@ -369,8 +369,8 @@
       "t": "**如果您是教师、为学校或社区团体编曲，或者需要编写超过八行谱表的作品并且不想付费，可以选择 MuseScore Studio。**从头开始创作新作品是最简单的入门方式。\n\n**如果您愿意将音乐作为文本输入，而且最看重印刷乐谱效果，可以搭配 Frescobaldi 使用 LilyPond。**它更适合创作新乐谱，而不是处理旧乐谱，因为我们导入的大多数乐谱都需要修复。\n\n**如果出版商、抄谱员或乐团需要 Sibelius 文件，或者您的分谱已经进入排练，请继续使用 Sibelius。**两款免费应用都无法打开 Sibelius 文件。\n\n在仍有付费版本时，请继续保留 Sibelius，并及时将旧乐谱导出为 MusicXML。如果您的版本支持，也请保存 PDF。"
     },
     "cmp:sibelius:method": {
-      "h": "3550a3e872b9",
-      "t": "Sibelius 是它自己格式的参照，所以我们没有单独测试它。它在“总体”一项中算满分。\n\nSibelius、MuseScore Studio 和 LilyPond 是按照各自能做什么、人们怎么评价、价格如何，以及两个免费选项的开发活跃度来比较的。LilyPond 和 Frescobaldi 共用一行，所以只要其中一个有发布，那个月就算数。\n\n功能分数来自使用 MuseScore Studio、它的源码和两个制作方的帮助页面。除下面所述的 MusicXML 测试外，LilyPond 和 Frescobaldi 的分数是从它们的手册、指南和源码里读出来的。\n\n配图方面，我们在 Linux 的 Frescobaldi 里打开了一首巴赫众赞歌和一首肖邦前奏曲。其他行我们还没有亲自试过，所以没有给它们标为已测试。我们在 Frescobaldi 的功能列表，以及我们查过的 LilyPond 和 Frescobaldi 手册和代码里，没有找到对位检查。\n\n我们不计 Sibelius 的 iPhone 和 iPad 应用在 App Store 上的评论。只针对 musescore.com 这个独立网站的投诉，不算到 MuseScore Studio 头上。\n\n在命令行检查中，MuseScore Studio 重新打开它自己的短小 MusicXML 乐谱时，保留了移调后的音符。\n\n我们把 20 份 MusicXML 乐谱送进了 Linux 上 Debian 的 LilyPond 2.24.4 软件包，不是最新版，还有它的转换器 musicxml2ly。这些乐谱是公布的 OpenScore Lieder 文件（GitHub 上 CC0），是用 MuseScore 写的；由 MuseScore Studio 4.7.8 导出为 MusicXML，不是 Sibelius 导出的。\n\nFrescobaldi 用同一个 musicxml2ly 工具导入 MusicXML。我们用脚本把小节、声部、音符、调号、拍号、文字和力度与每个 MusicXML 文件做了比较，然后看了每份给出页面的乐谱的至多八页。\n\n一份完全正确。十五份有错误，四份没有给出任何页面，因为转换器停住了，或者写出了 LilyPond 读不了的文本。\n\n三份乐谱里，“cresc.”或“ritard.”一类的词后面跟着的虚线被印成了装饰音。这测的是把乐谱导进来，不是 LilyPond 里写出的乐谱。\n\n我们用另一批乐谱单独测试了 MuseScore Studio。在 Linux 的 MuseScore Studio 4.7.8 里，Sibelius 7.5.1 以 MusicXML 导出的 12 份中世纪乐谱中，有 8 份保留了声部、小节、音符和歌词。一份乐谱丢了两条歌词。\n\nMuseScore 的转换器在另外三份乐谱上停住了。当我们让它忽略乐谱警告时，它在三份里都改变了一些音符的时值，其中一份还丢了 24 条歌词。\n\n我们没有检查排版、播放，也没有检查把修改发回 Sibelius（我们的环境里 Sibelius 试用版没有激活）。Measuring Polyphony，由 Karen Desmond 编辑和编码，CC BY 3.0 US。\n\n我们把导入的乐谱重新读取为 MusicXML 来比较。只要写出的节奏不变，小的取整差异算作一致。"
+      "h": "72163c0e6886",
+      "t": "Sibelius 是其自身格式的参照标准，因此其兼容性标注为原生。总评中不计入 Sibelius。\n\n我们从功能、用户评价、价格以及两款免费软件的开发活跃度等方面，对 Sibelius、MuseScore Studio 和 LilyPond 进行了比较。LilyPond 和 Frescobaldi 共用一行，因此只要其中任意一款在某个月发布了新版本，该月就算有发布。\n\n功能标记来源于 MuseScore Studio 的实际使用、其源代码，以及两个厂商的帮助页面。除下文所述 MusicXML 测试外，LilyPond 和 Frescobaldi 的标记来源于其手册、指南和源代码。\n\n在配图中，我们在 Linux 上的 Frescobaldi 中打开了一首巴赫众赞歌和一首肖邦前奏曲。我们没有亲自测试其他行，因此这些行均未标记为已测试。我们在 Frescobaldi 的功能列表，以及所检索的 LilyPond 和 Frescobaldi 手册与代码中，没有找到并行谱表检查的相关信息。\n\n我们未计入 Sibelius iPhone 和 iPad 应用的 App Store 评论。仅针对独立网站 musescore.com 的投诉，不计入 MuseScore Studio 的评价。\n\n在一次命令行检查中，MuseScore Studio 在重新打开其自身的简短 MusicXML 乐谱时，保留了移调后的音符。\n\n这 63 份难度极高的乐谱采用中世纪有量记谱法，表现 13 世纪和 14 世纪的复调音乐。它们由 Sibelius 7.5.1 以 MusicXML 格式导出。这些乐谱来自 Karen Desmond 编辑和编码的 Measuring Polyphony (CC BY 3.0 US)。\n\n在 Linux 上，我们读回了 MuseScore Studio 4.7.8 的 MusicXML，并使用默认设置下的 LilyPond 2.26.0。Frescobaldi 使用相同的转换器 musicxml2ly 导入 MusicXML。没有生成 PDF 的乐谱判定为未通过 LilyPond 检查。\n\n我们逐部件、逐小节检查了丢失、新增或改变的音符、休止符、音符时值、连音组、歌词、指示记号、力度、调号和拍号。我们没有评判版式、颜色、连音线、滑音标记、演奏法标记、小节线、谱号、音频，也没有评判将修改发回 Sibelius 的效果。\n\nLilyPond 的转换器将 4,857 个没有标注音符类型的长音符处理为全音符。当一个音符上的两条歌词条目具有相同的段落编号时，MuseScore 有时会丢弃第二条歌词。"
     },
     "cmp:sibelius:row:midi-entry.note": {
       "h": "9dd4c72900dc",
@@ -465,16 +465,12 @@
       "t": "**他们怀念更顺手的输音方式。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "ad6a59f307b5",
-      "t": "**MuseScore Studio 在编辑时始终跟得上你的手。** 打开和移调一首长乐谱都感觉几乎是瞬间完成。\n\nLilyPond 每次修改后都会重新计算每一页，所以在长乐谱上检查每次修改都要等一个明显的停顿。较短的作品感觉可能会更快，不过我们没有计时，Sibelius 也没有计时。"
+      "h": "708b50646df6",
+      "t": "在一份 240 小节的乐谱上，Sibelius First 和 MuseScore Studio 的三项任务都很快。MuseScore Studio 打开最快，Sibelius First 移调最快。LilyPond 配合 Frescobaldi 打开和移调都用了几秒钟。"
     },
     "cmp:sibelius:trial.method": {
-      "h": "ea528d36eca6",
-      "t": "我们于 2026 年 12 月 26 日在同一台 Linux 电脑（8 核）上，对 MuseScore Studio 4.7.8 和 LilyPond 2.24.3 搭配 Frescobaldi 3.3.0 进行了计时。每款应用各运行三轮，在不计时的练习轮次后交替安排先后顺序，取中间值作为成绩。每款应用每项任务有十分之一秒的宽限时间，不扣分；只有至少一款应用耗时达到一秒或以上的任务才计入。打开任务从确认输入开始计时（Frescobaldi 的 MusicXML 导入中点击 Run，MuseScore Studio 的打开对话框中按 Return），到录屏中首次出现完成页面并保持两秒不变为止；这两秒不计入时间。移调任务从两个应用的移调对话框中点击 OK 开始，计时到相同的屏幕终点；在 Frescobaldi 中，重写完成后额外点击 Engrave 也计入时间。导出 MIDI 从最后一次点击开始计时，直到导出的文件不再变化。我们检查了每一轮完成后的页面，并确认每个 MIDI 文件都包含相同的 7,680 个移调后音符。使用 Frescobaldi 移调后，还需要再点击一次 Engrave 才会显示新页面，这次点击计入计时任务。两款应用的前两项任务都进行了屏幕录制，导致 Frescobaldi 的排版速度约慢了 6%；如果没有这一影响，它的得分会是 6.1，仍为 D。"
-    },
-    "cmp:sibelius:trial.dn[LilyPond and Frescobaldi]": {
-      "h": "ffb9620ccf73",
-      "t": "我们的速度测试使用了 LilyPond 2.24.3。本页的 MusicXML 文件检查使用了 LilyPond 2.24.4。"
+      "h": "06d7d07b0ab1",
+      "t": "2026 年 12 月 27 日，我们在一台配有 16 GB 内存、运行 macOS 26.6.2 的 M4 Mac 上测试了免费版 Sibelius First 26.11、MuseScore Studio 4.7.8，以及搭配 LilyPond 2.26.0 的 Frescobaldi 4.0.8。三者打开同一份 240 小节、7,680 个音符的乐谱，将全部内容向上移调大三度，再导出为 MIDI。每个应用运行五轮，顺序逐轮轮换，取中间时间。两轮之间，各应用保持运行，但不打开任何乐谱。打开和移调从确认点击或按键开始，计到屏幕录像中最后一次可见变化；MIDI 导出计到文件写入完成。每个 MIDI 文件都包含移调后的全部 7,680 个音符，音高和位置正确。每项任务中，应用有十分之一秒的宽限不扣分；只有至少一个应用用时达到一秒或更长的任务才计分。我们没有测试 Sibelius 的完整付费版。在 Frescobaldi 中移调还需要多一步（Engrave），这一步计入用时。Frescobaldi 每次排版都会生成 MIDI 文件，因此导出 MIDI 就是再排版一次。计时前，我们对乐谱文本做了一处小改动以启用 MIDI 输出。在录像中，三个应用一律忽略小于 40 像素的变化。这个阈值是在各轮结束后确定的，因为视频噪点曾被计为变化。1,920 小节乐谱的时间来自另一项 Mac 测试，不计入评级。"
     },
     "cmp:sibelius:qa[0][0]": {
       "h": "853f7590866f",
@@ -565,8 +561,8 @@
       "t": "搬家后我的 Sibelius 谱子还能用吗？"
     },
     "cmp:sibelius:qa[7][1]": {
-      "h": "a4f9d1917434",
-      "t": "**大多数音符都能保留下来，但间距和某些歌词或节奏可能会移位。** 在我们 12 份 Sibelius MusicXML 乐谱中，8 份在 MuseScore Studio 中匹配，一份丢失了两句歌词，三份在忽略警告后改变了音符长度。\n\n不同的字体还可能把翻页移离休止符，一位在 Sibelius 和 MuseScore 之间往返转换的音乐家几乎没有成功。"
+      "h": "8cf4a381acd2",
+      "t": "**把声部发给演奏者之前，先检查歌词和节奏。** 在 63 份来自 Sibelius 的难度极高的中世纪乐谱中，41 份在 MuseScore Studio 中匹配，2 份在 LilyPond 中匹配。\n\n不同的字体也会让翻页点偏离休止符的位置，一位尝试在 Sibelius 和 MuseScore 之间来回转换的音乐家几乎没有成功。"
     },
     "cmp:sibelius:qa[7][2]": {
       "h": "80cb2865f5d8",
@@ -587,14 +583,6 @@
     "cmp:sibelius:link[3]": {
       "h": "1a721b262acd",
       "t": "Sibelius：连音线指南"
-    },
-    "gr:alternatives/sibelius:Sibelius:Performance.s": {
-      "h": "b0114d0f7eee",
-      "t": "我们的试用环境无法激活 Sibelius，因此没能为它计时。"
-    },
-    "gr:alternatives/sibelius:Sibelius:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未测试"
     },
     "cmp:sibelius:gridIntro": {
       "h": "1a41b1d10985",
@@ -633,8 +621,24 @@
       "t": "Hacker News, 2022"
     },
     "alt:sibelius:app:musescore.rev.clip.alt": {
-      "h": "4b482646aba2",
-      "t": "MuseScore Studio 中一首名为 Harbor Prelude Study 的钢琴乐谱。在播放时，蓝线穿过前几个小节，然后播放回到开头。"
+      "h": "f5674e63a97a",
+      "t": "MuseScore Studio 中的 G 大调四乐章弦乐四重奏谱面。蓝色播放头扫过小节，然后回到开头。"
+    },
+    "cmp:sibelius:add[0].scope": {
+      "h": "2d40577dd474",
+      "t": "2026 年 12 月 27 日 · Mac"
+    },
+    "cmp:sibelius:add[0].metric": {
+      "h": "7782b1eb3386",
+      "t": "在 Mac 上编辑一份 1,920 小节的乐谱"
+    },
+    "cmp:sibelius:add[0].summary": {
+      "h": "32d36bef2879",
+      "t": "MuseScore Studio 打开这份长乐谱和粘贴全部音符很快，但移调和添加断奏较慢。Sibelius First 移调和添加断奏很快，但打开乐谱和粘贴较慢。"
+    },
+    "cmp:sibelius:add[0].method": {
+      "h": "52de488fa5e6",
+      "t": "我们在同一台 M4 Mac 上测试了免费的 Sibelius First 26.11 和 MuseScore Studio 4.7.8。每项任务都计时到屏幕最后一次可见变化，并在屏幕上检查结果。我们的四行谱 MusicXML 乐谱有 1,920 小节、61,440 个音符，远长于大多数乐谱。较短的曲子差距通常会更小。我们没有测试 Sibelius 完整版。测试粘贴时，我们先将乐谱移调，再把原来的 1,920 小节粘贴回去覆盖。每一轮两款应用轮流先测。"
     }
   }
 }

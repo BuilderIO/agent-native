@@ -47,10 +47,11 @@
     "separate": {
       "GIMP": {
         "method": "open",
+        "otherFiles": true,
         "passed": 6,
         "total": 12,
         "label": "PSDs with matching canvas size and average color",
-        "detail": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color."
+        "detail": "6 of 12 published PSDs from psd-tools matched our canvas size and average color checks in GIMP 2.10.36 on Ubuntu 24.04. Two wouldn’t open, two were cropped and two differed in color. Separately, GIMP 3.2.8 on a Mac opened all 12 PSD files we tried. Eight also kept a small edit after PSD export and reopening in GIMP. Our script couldn’t finish the edit on the other four, so we have no result for them. This doesn’t change the grade, and we haven’t tried the copies in Photoshop."
       }
     }
   },
@@ -114,6 +115,7 @@
     "separate": {
       "ChartDB": {
         "method": "open",
+        "otherFiles": true,
         "passed": 4,
         "total": 10,
         "label": "DBML designs that opened with every table",
@@ -295,25 +297,18 @@
     "total": 1,
     "passed": {
       "Open Slide": 0,
-      "DeckCraft": 12
+      "DeckCraft": 12,
+      "Google Slides": 12
     },
     "instead": {
       "Open Slide": "No way to open PowerPoint files"
     },
     "totals": {
-      "DeckCraft": 19
+      "DeckCraft": 19,
+      "Google Slides": 19
     },
     "notes": {
       "DeckCraft": "12 of 19 published PowerPoint decks passed in DeckCraft’s web edition (11 of the 19 aren’t shown publicly because picture rights are unclear)."
-    },
-    "separate": {
-      "Google Slides": {
-        "method": "open",
-        "passed": 11,
-        "total": 11,
-        "label": "Decks that opened through the last slide",
-        "detail": "We reached the last slide in all 11 published PowerPoint decks. We used a different sample from DeckCraft and didn’t check layout or reopen edits in PowerPoint."
-      }
     }
   },
   "pitch": {
@@ -370,7 +365,7 @@
         "passed": 10,
         "total": 10,
         "label": "Flowcharts opened as editable shapes",
-        "detail": "All 10 published Mermaid files opened as editable boxes and arrows. This is the same sample shown on the Miro page. None of these files came from Lucidchart."
+        "detail": "All 10 published Mermaid files opened as editable boxes and arrows. This is the same sample shown on the Miro page. None of these files came from Lucidchart. Our own Lucidchart exports opened only as pictures, or not at all."
       },
       "Mermaid Live Editor": {
         "method": "open",
@@ -378,7 +373,7 @@
         "passed": 10,
         "total": 10,
         "label": "Flowcharts rendered",
-        "detail": "All 10 published Mermaid files rendered. This is the same sample shown on the Miro page. None of these files came from Lucidchart."
+        "detail": "All 10 published Mermaid files rendered. This is the same sample shown on the Miro page. None of these files came from Lucidchart. Our free Lucidchart account offered no Mermaid export."
       },
       "drawDB": {
         "method": "open",
@@ -386,11 +381,11 @@
         "passed": 5,
         "total": 10,
         "label": "Sample database files opened",
-        "detail": "We selected the matching SQL dialect for each published sample database. Five files opened and five stopped with a syntax error. We didn’t check that every table came across. None of these files came from Lucidchart."
+        "detail": "We selected the matching SQL dialect for each published sample database. Five files opened and five stopped with a syntax error. We didn’t check that every table came across. None of these files came from Lucidchart. drawDB couldn’t use exports from our own Lucidchart diagram."
       }
     },
     "notes": {
-      "draw.io": "We opened 10 published Lucidchart VSDX diagrams in the draw.io 33.0.9 web editor on a Mac. All 14 pages opened with editable objects. We checked page counts, labels ignoring spacing, and the number of attached connectors where the source recorded connections. Eight files passed. In two, draw.io changed straight apostrophes to prime marks. We didn’t check visual layout or send files back to Lucidchart. Separately, 0 of 10 older VDX files opened. Those files don’t count toward the grade."
+      "draw.io": "We opened 10 published Lucidchart VSDX diagrams in the draw.io 33.0.9 web editor on a Mac. All 14 pages opened with editable objects. We checked page counts, labels ignoring spacing, and the number of attached connectors where the source recorded connections. Eight files passed. In two, draw.io changed straight apostrophes to prime marks. We didn’t check visual layout or send files back to Lucidchart. Separately, 0 of 10 older VDX files opened. Those files don’t count toward the grade. Our own two small Lucidchart diagrams, exported as VSDX, also opened as editable shapes."
     }
   },
   "ableton-live": {
@@ -514,6 +509,7 @@
     "separate": {
       "Inkscape": {
         "method": "open",
+        "otherFiles": true,
         "passed": 11,
         "total": 12,
         "label": "Illustrator files that opened",
@@ -664,25 +660,17 @@
     }
   },
   "sibelius": {
-    "label": "MusicXML scores that opened correctly, opening only",
-    "total": 20,
+    "label": "MusicXML scores that matched on import",
+    "total": 63,
     "openingOnly": true,
-    "note": "Graded on 20 published MusicXML scores (OpenScore Lieder, CC0, exported from MuseScore). Opening only: LilyPond had to open each file and produce the same score. Sending an edited score back to Sibelius wasn’t tested.",
+    "note": "We tried the same 63 unusually difficult medieval scores exported from Sibelius 7.5.1 in both apps. The scores are from Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US. We checked the music and words in each part and bar. We didn’t test sending edits back to Sibelius.",
     "passed": {
-      "LilyPond and Frescobaldi": 1
+      "MuseScore Studio": 41,
+      "LilyPond and Frescobaldi": 2
     },
     "notes": {
-      "LilyPond and Frescobaldi": "1 of 20 files, opening only (Frescobaldi uses the same LilyPond importer). One score came out right, 15 opened with mistakes (missing ties and hairpins, words under wrong notes), and 4 gave no page. No audio was checked."
-    },
-    "separate": {
-      "MuseScore Studio": {
-        "method": "open",
-        "format": "MusicXML",
-        "passed": 8,
-        "total": 12,
-        "label": "Sibelius MusicXML scores with matching parts, measures, notes and lyrics",
-        "detail": "8 of 12 medieval scores exported from Sibelius as MusicXML kept their parts, measures, notes and lyrics. One lost two lyrics, and three opened only after ignoring warnings, with some note lengths changed and 24 lyrics dropped in one. We didn’t check layout, playback or sending edits back to Sibelius. Measuring Polyphony, edited and encoded by Karen Desmond, CC BY 3.0 US."
-      }
+      "MuseScore Studio": "MuseScore Studio 4.7.8 preserved the music and words in 41 scores. Four more lost only lyrics. The other 18 opened only after we ignored warnings, and all 18 changed note lengths and lost tuplet brackets.",
+      "LilyPond and Frescobaldi": "LilyPond 2.26.0 produced 55 PDFs, but only two scores matched. Its MusicXML converter treated long notes with no written note type as whole notes. Eight scores failed during page breaking. Frescobaldi uses the same converter."
     }
   },
   "manus": {
@@ -713,6 +701,14 @@
     "total": 10,
     "passed": {},
     "separate": {
+      "Gemini": {
+        "method": "open",
+        "sampleLabel": "Markdown files, text only",
+        "passed": 10,
+        "total": 10,
+        "label": "Markdown files read back in full",
+        "detail": "On December 27, 2026, we attached the same 10 public Markdown files from Anthropic’s Theme Factory that we used for Jan, all in one prompt on Gemini’s website. Gemini returned the complete text of all 10 in order. We ignored spacing and Markdown symbols. Our Google Workspace account had no chat import option. We didn’t test a personal account."
+      },
       "Jan": {
         "method": "open",
         "sampleLabel": "Markdown files, indexing only",
@@ -763,7 +759,7 @@
         "passed": 10,
         "total": 10,
         "label": "Projects that kept the exact edit",
-        "detail": "On Ubuntu 24.04, version 1.19.6 saved the exact edit in 10 of 10 projects. We checked all 74 files and found no other changes. Visual Studio Code couldn’t start to reopen the projects, so we haven’t graded the round trip."
+        "detail": "OpenCode 1.19.6 added exactly one blank line to package.json in all 10 projects. We checked all 74 files and found no other changes. OpenCode ran offline with scripted replies. We couldn’t reopen the projects because Visual Studio Code wouldn’t start."
       },
       "Codex CLI": {
         "method": "save",
@@ -771,7 +767,7 @@
         "passed": 10,
         "total": 10,
         "label": "Projects that kept one extra blank line in package.json",
-        "detail": "Codex CLI 0.180.0 saved exactly one extra blank line in all 10 projects. We checked all 76 files and found no other changes. We ran nine projects on Ubuntu 24.04 with the sandbox off and one on macOS 26.6.2 with the workspace-write sandbox. We used chownr in place of agent-base because our check expected the wrong line ending in agent-base. This grade covers only that edit. We didn’t check reopening in another editor."
+        "detail": "Codex CLI 0.180.0 added exactly one blank line to package.json in the same 10 projects as OpenCode, including agent-base. We checked all 74 files and found no other changes. We used scripted replies offline on Linux with the sandbox off. We didn’t check reopening in another editor."
       }
     }
   },
@@ -871,22 +867,22 @@
     "total": 10,
     "openingOnly": true,
     "passed": {
-      "Umami": 0
+      "Umami": 0,
+      "PostHog": 263
     },
-    "separate": {
-      "PostHog": {
-        "method": "open",
-        "sampleLabel": "events, parser only",
-        "passed": 10,
-        "total": 10,
-        "label": "Amplitude events converted by PostHog’s parser",
-        "detail": "We made 10 events in Amplitude’s Export API format. PostHog’s parser converted all 10 on Linux, keeping their names, times and properties, with page views renamed to $pageview. We didn’t run a PostHog server or check whether it stored the events."
-      }
+    "totals": {
+      "PostHog": 273
+    },
+    "importChecks": {
+      "PostHog": true
+    },
+    "notes": {
+      "PostHog": "PostHog imported all 10 events and 5 users and passed 248 property checks, but all 10 events showed the importer’s OS version instead of the visitor’s. We used our own storage and added the worker by hand. We didn’t test the direct API, PostHog Cloud, groups or repeat imports."
     },
     "instead": {
       "Umami": "Umami has no way to import Amplitude events"
     },
-    "note": "Tested on Linux on December 26, 2026, opening only. We fixed a set of 10 events in Amplitude's Export API format before running anything: page views, sign-ups, purchases and other actions with properties. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away."
+    "note": "Tested in December 2026 on a made-up Amplitude export. PostHog: self-hosted revision 91bf421c3992, built December 9, through Managed migrations > S3 > Amplitude Events; every event showed the importer's own system version (12.0.0) as the visitor's OS version. Umami's makers say it does not import historical Amplitude events, and imports run through their Umami Cloud team; in our own self-hosted Umami 3.5.1 there was no import page or route, and an Amplitude-format event sent to its tracking address was turned away on December 26, 2026."
   },
   "arc": {
     "label": "Bookmarks that kept their link and edited title",

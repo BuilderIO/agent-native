@@ -21,8 +21,8 @@
       "t": "O LibreCAD é parecido com o AutoCAD?"
     },
     "rev:librecad:body": {
-      "h": "974e29901491",
-      "t": "**Camadas e encaixes parecem familiares, mas os atalhos mudam.** Você ainda pode inserir um ponto relativo ao último com @. Para inspecionar um detalhe, Window Zoom enquadra a ilha da cozinha de 2,410 mm, e Auto Zoom retorna à planta completa."
+      "h": "9358543af2b6",
+      "t": "**Camadas e ajustes parecem familiares, mas os atalhos mudam.** Você ainda pode inserir um ponto relativo ao anterior com @."
     },
     "rev:librecad:result": {
       "h": "c8f093dcec19",
@@ -185,8 +185,8 @@
       "t": "Na primeira visualização de outros dois arquivos, aparecia apenas um canto, então não conseguimos avaliar a aparência."
     },
     "rev:librecad:method[14][0]": {
-      "h": "2897d3d2e509",
-      "t": "O AutoCAD é a referência para seu próprio formato, então não o testamos separadamente. Ele recebe nota máxima em Geral."
+      "h": "d9e977e6fe57",
+      "t": "O AutoCAD é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:librecad:method[15][0]": {
       "h": "de3f6ea5727b",
@@ -249,8 +249,8 @@
       "t": "Posso alterar todas as cópias de um símbolo de uma vez?"
     },
     "rev:librecad:story:repeated-symbols.body": {
-      "h": "57bd3bc49b20",
-      "t": "**Altere um símbolo uma vez e todas as cópias serão atualizadas**, desde que compartilhem um bloco.\n\nCada inserção pelo Library Browser cria um bloco independente. Insira as cópias seguintes pela Block List para mantê-las vinculadas."
+      "h": "dff4548e7b5d",
+      "t": "**Só as cópias que compartilham um bloco se atualizam juntas.**\n\nCada inserção pelo Library Browser cria um bloco independente. Coloque cópias seguintes a partir do Block List para mantê-las vinculadas."
     },
     "rev:librecad:story:repeated-symbols.img[0].alt": {
       "h": "c798c622822f",
@@ -281,8 +281,8 @@
       "t": "Posso exportar uma planta em escala?"
     },
     "rev:librecad:story:print-a-plan.body": {
-      "h": "87a44735e33c",
-      "t": "**Sim, para uma única folha.** Com as unidades de desenho corretas, nosso PDF 1:50 correspondeu ao comprimento esperado com precisão de milímetro.\n\nUma confusão entre metros e milímetros ainda pode parecer convincente na prévia. Medimos apenas o PDF, não uma impressão em papel."
+      "h": "370e67b88d57",
+      "t": "Para uma folha única, sim. Com as unidades de desenho certas, **nosso PDF em 1:50 coincidiu com o comprimento esperado ao milímetro mais próximo.**\n\nUma confusão entre metros e milímetros ainda pode parecer convincente na pré-visualização. Medimos apenas o PDF, não uma impressão em papel."
     },
     "rev:librecad:story:print-a-plan.img[0].alt": {
       "h": "b990baea857f",
@@ -591,6 +591,18 @@
     "rev:librecad:method[17][0]": {
       "h": "c336dee94253",
       "t": "Os comentários citados aqui vêm do Hacker News. Atualizado pela última vez em dezembro de 2026."
+    },
+    "rev:librecad:story:zoom-to-detail.heading": {
+      "h": "4e8e5ef74529",
+      "t": "Como verifico uma medida em uma planta movimentada?"
+    },
+    "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
+      "h": "906205f9e377",
+      "t": "**O Window Zoom leva você direto ao detalhe que você enquadra.** Aqui, ele facilita a leitura da largura de 2,410 mm da ilha da cozinha. O Auto Zoom traz todo o estúdio de volta à vista."
+    },
+    "rev:librecad:story:zoom-to-detail.clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "Planta baixa do LibreCAD de um estúdio inventado. Window Zoom enquadra a ilha da cozinha, mostrando sua dimensão 2410, e então Auto Zoom retorna à planta completa."
     }
   }
 }

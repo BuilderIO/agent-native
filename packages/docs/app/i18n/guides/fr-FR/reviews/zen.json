@@ -41,20 +41,20 @@
       "t": "Fonctionnalités"
     },
     "rev:zen:tradeoff": {
-      "h": "4ef886819f78",
-      "t": "Zen couvre les espaces, les dossiers, la vue partagée et les aperçus de liens. **Vous aurez besoin d'extensions Firefox à la place des extensions Chrome.** La vidéo protégée ne se lisait pas dans la version que nous avons testée, même si Zen affirme qu'une version ultérieure la corrige. Nous n'avons pas testé ce correctif."
+      "h": "eec65e588259",
+      "t": "Zen couvre les espaces, les dossiers, la vue partagée et les aperçus de liens. **Vous aurez besoin des modules complémentaires Firefox à la place des extensions Chrome.** Deux vidéos de test publiques Widevine ont fonctionné dans Zen 1.28b sur un Mac. Nous n'avons pas essayé Netflix."
     },
     "rev:zen:takeaway": {
-      "h": "354aeb0e47d1",
-      "t": "**Essayez Zen si vous voulez retrouver la barre latérale d'Arc.**\n\nLa vidéo protégée ne fonctionnait pas sur Mac ni sur Windows dans la version que nous avons examinée ; Zen indique qu'une version ultérieure corrige le problème, sans que nous ayons testé ce correctif. Gardez un deuxième navigateur si vous avez besoin d'une extension Chrome sans équivalent Firefox.\n\nSi vous voulez le même navigateur sur votre téléphone et votre ordinateur, essayez plutôt Brave."
+      "h": "413395308031",
+      "t": "**Essayez Zen si vous voulez retrouver votre barre latérale Arc.**\n\nDeux vidéos de test publiques Widevine ont fonctionné dans Zen 1.28b sur un Mac. Nous n'avons pas essayé Netflix. Gardez un second navigateur si vous avez besoin d'une extension Chrome sans équivalent Firefox.\n\nSi vous voulez le même navigateur sur votre téléphone et votre ordinateur, essayez plutôt Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
       "t": "La note de Zen sur les fonctionnalités le compare à Arc. Le guide sur Chrome utilise une autre liste de critères."
     },
     "rev:zen:desc": {
-      "h": "9491b69dd003",
-      "t": "Zen regroupe les onglets dans des espaces, comme Arc. Zen indique que son outil d’importation ignore les onglets non épinglés et que les vidéos protégées ne sont pas lisibles dans la version Mac et Windows que nous avons testée."
+      "h": "c7415964250b",
+      "t": "Zen regroupe les onglets en espaces, comme Arc. Zen indique que son outil d’import ignore les onglets non épinglés."
     },
     "rev:zen:v.intro": {
       "h": "1f69c413e961",
@@ -77,8 +77,8 @@
       "t": "**Vous pouvez commencer avec un bloqueur de publicités.** Zen propose d’installer la version complète d’uBlock Origin pendant la configuration. L’option est présélectionnée lorsqu’elle est disponible, et vous pouvez la refuser."
     },
     "rev:zen:v.bad[0]": {
-      "h": "c499812f97bc",
-      "t": "**La vidéo protégée ne fonctionnait pas dans la version que nous avons examinée.** Netflix, Disney+, Prime Video et le lecteur web de Spotify ont échoué sur Mac et Windows. Zen indique qu'une version ultérieure corrige la vidéo protégée, sans que nous ayons testé ce correctif."
+      "h": "5ac940fb4124",
+      "t": "**Nous n’avons pas essayé Netflix.** Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -125,8 +125,8 @@
       "t": "Dernière mise à jour : décembre 2026. Cet avis porte sur Zen 1.27.1b pour Mac."
     },
     "rev:zen:method[2][0]": {
-      "h": "749694d2db7e",
-      "t": "Nous avons consulté la documentation et les notes de version de Zen au sujet des connexions et du streaming. Nous avons lu son code pour vérifier ce qu’il importe depuis Arc et comment il propose uBlock Origin lors de la configuration."
+      "h": "51b512f47b70",
+      "t": "Nous avons utilisé la documentation de Zen pour les connexions et la lecture en continu dans la 1.27.1b. Le 27 décembre, nous avons lu des vidéos publiques Widevine de Shaka Player et Bitmovin dans Zen 1.28b sur un Mac. Nous ne nous sommes connectés à aucun service de streaming. Nous avons lu son code pour vérifier ce qu'il importe depuis Arc et comment il propose uBlock Origin pendant l'installation."
     },
     "rev:zen:cred[0].text": {
       "h": "c04a274cf294",
@@ -161,8 +161,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "D’après la documentation, non testé ici"
+      "h": "ccb81b2fd66c",
+      "t": "Le code de Zen les importe"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -177,16 +177,16 @@
       "t": "Enregistrez aussi la liste des liens depuis l’écran de déconnexion d’Arc et vérifiez que vous pouvez vous connecter aux sites dont vous avez besoin."
     },
     "rev:zen:compat.table.row[2].c[0]": {
-      "h": "6b2779a9c75a",
-      "t": "D’après la documentation, non testé ici"
+      "h": "f9ceeda4756f",
+      "t": "Récupéré lors de notre test"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "26b8889c4913",
-      "t": "Zen indique qu’il importe les favoris et l’historique depuis Chrome. Les extensions Chrome ne sont pas transférées : recherchez leurs versions Firefox."
+      "h": "6385f3cf9dd3",
+      "t": "Nos favoris, l’historique et le mot de passe enregistré de test ont été repris. Les extensions Chrome ne fonctionnent pas dans Zen, mais un clic de plus a ajouté Dark Reader, que nous avions dans Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
-      "h": "7088b6df6c07",
-      "t": "Peut-il séparer le travail et la maison ?"
+      "h": "d64623df827e",
+      "t": "Puis-je rester connecté à deux comptes sur le même site ?"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[0].t[0]": {
       "h": "409cde3e4dd2",
@@ -253,20 +253,20 @@
       "t": "Est-ce qu’il peut lire Netflix ?"
     },
     "rev:zen:story:can-it-play-netflix.b[0].t[0]": {
-      "h": "189561de4351",
-      "t": "**Netflix ne se lisait pas sur Mac ni sur Windows dans la version que nous avons testée.** Zen affirme qu'une version ultérieure corrige la vidéo protégée, et nous n'avons pas testé ce correctif."
+      "h": "5e444a0d535e",
+      "t": "**Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac.** Nous n’avons pas essayé Netflix."
     },
     "rev:zen:story:can-it-play-netflix.b[1].t[0]": {
-      "h": "808574d30b4a",
-      "t": "Le correctif n'a pas été testé, donc la vidéo protégée peut encore échouer."
+      "h": "59f11ced9bf9",
+      "t": "Deux vidéos publiques utilisant Widevine, la protection anticopie de Netflix, ont fonctionné dans la 1.28b sur un Mac. Dans l’une, nous avons pu avancer de cinq minutes ; l’autre s’est lue en 1080p. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
       "t": "Les liens peuvent-ils s’ouvrir dans le bon espace ?"
     },
     "rev:zen:story:links-in-the-right-space.b[0].t[0]": {
-      "h": "84365b04bab5",
-      "t": "**Les liens professionnels peuvent s’ouvrir avec vos onglets professionnels.** Zen décrit l’envoi d’une adresse Web choisie vers un espace choisi, un peu comme Air Traffic Control dans Arc."
+      "h": "4d3623191d61",
+      "t": "**Zen peut envoyer les liens correspondants vers un espace choisi.** Par exemple, un lien vers le site de votre entreprise peut s’ouvrir aux côtés de vos onglets de travail, un peu comme Air Traffic Control dans Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
       "h": "e69f20ec70fe",
@@ -277,8 +277,8 @@
       "t": "1.28b"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
-      "h": "b06dad3d38d0",
-      "t": "Vous choisissez une partie d’une adresse Web et l’espace où les liens correspondants doivent s’ouvrir. L’exemple montre Zen 1.28b."
+      "h": "c97310078cc2",
+      "t": "Vous choisissez une partie d’une adresse web et l’espace où les liens correspondants doivent s’ouvrir."
     },
     "rev:zen:story:links-in-the-right-space.b[3].t[0]": {
       "h": "7786a5e5d8e9",
@@ -333,8 +333,8 @@
       "t": "Vous venez de Chrome ?"
     },
     "rev:zen:qa[1][1]": {
-      "h": "fc91c257eb4f",
-      "t": "**Zen indique qu’il importe les favoris et l’historique de Chrome.** Si vous comptez sur Google pour synchroniser les onglets ouverts, vérifiez comment les partager avec votre téléphone avant de changer de navigateur."
+      "h": "655c7c3ed09b",
+      "t": "**Zen a repris de Chrome nos favoris, l’historique et le mot de passe de test.** Si vous comptez sur Google pour synchroniser les onglets ouverts, vérifiez comment les partager avec votre téléphone avant de changer."
     },
     "rev:zen:qa[1][2]": {
       "h": "0d57c3ca823d",
@@ -357,8 +357,8 @@
       "t": "Puis-je utiliser mes extensions Chrome ?"
     },
     "rev:zen:qa[3][1]": {
-      "h": "0f5a8b10e3c5",
-      "t": "**Non, Zen utilise les extensions Firefox.** Les extensions Chrome ne sont pas reprises, y compris les gestionnaires de mots de passe."
+      "h": "885c4c8976d0",
+      "t": "**Pas telles quelles, car Zen utilise les modules Firefox.** Son import depuis Chrome peut en proposer une à nouveau : Dark Reader s’est installé en un clic. Vérifiez que votre gestionnaire de mots de passe a un module Firefox."
     },
     "rev:zen:qa[3][2]": {
       "h": "f93ac185fd14",
@@ -473,8 +473,8 @@
       "t": "Zen appelle aussi cela Boosts."
     },
     "rev:zen:note:netflix-and-other-protected-video": {
-      "h": "4a80ad81206f",
-      "t": "La vidéo protégée ne se lisait pas dans la version que nous avons testée. Zen affirme qu'une version ultérieure la corrige ; nous ne l'avons pas testé. Rien sur les pages que nous avons pu lire n'indique si Arc lisait la vidéo protégée, et Arc n'est plus disponible à l'essai."
+      "h": "621b4bb10576",
+      "t": "Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac. Nous n’avons pas essayé Netflix. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
       "h": "9cb493f10909",
@@ -631,6 +631,10 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "b1180a643652",
       "t": "Zen défile vers le bas dans un article sur les arbres de rue jusqu’à un graphique de température, puis revient vers le haut."
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.clip.alt": {
+      "h": "202d26596fd1",
+      "t": "Zen Browser 1.27.1b pour Mac avec des pages d’exemple locales fictives Studio schedule et Session notes servies en boucle locale où un clic droit sur l’onglet notes et Add Split View affiche Session notes à gauche et Studio schedule à droite en vue partagée native Zen, puis fermer le volet notes et rouvrir l’onglet notes restaure la page unique"
     }
   }
 }

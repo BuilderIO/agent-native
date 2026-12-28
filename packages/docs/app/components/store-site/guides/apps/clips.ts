@@ -1,3 +1,4 @@
+import { clipsTimedComment } from "../clips";
 import { videoPerformance } from "../loom-video";
 import type { AppGuide } from "../types";
 // i18n-raw-literal-disable-file: Guide copy is published in English only.
@@ -54,7 +55,12 @@ export const clips: AppGuide = {
         {
           app: "Public Loom video (MP4 available)",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Copies the public MP4",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Pasting a public Loom URL copies a downloadable MP4 into your connected storage.",
           ],
         },
@@ -68,7 +74,12 @@ export const clips: AppGuide = {
         {
           app: "Public Loom transcript",
           cells: [
-            { status: "unknown", text: "Not tested" },
+            {
+              status: "verified",
+              text: "Imports public transcripts",
+              source:
+                "https://github.com/BuilderIO/agent-native/blob/main/templates/clips/actions/import-loom-recording.ts",
+            },
             "Imports a public transcript alongside the video.",
           ],
         },
@@ -142,7 +153,7 @@ export const clips: AppGuide = {
     record:
       "Clips can show your webcam picture over the screen you’re recording.",
     comments:
-      "In both apps you can leave a comment at a particular moment in the video. We didn’t try commenting.",
+      "In both apps you can leave a comment at a particular moment in the video. Clicking a comment’s timestamp in Clips jumps straight to that frame.",
     viewers: "Clips counts views by AI apps separately from views by people.",
     linux:
       "Loom has a Chrome extension but no Linux app. On Linux, Clips records your microphone but can’t capture the computer’s own sound.",
@@ -155,12 +166,12 @@ export const clips: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, and unlike in Loom, trimming is free.** The parts you cut stay on the timeline in gray, so you can bring them back.",
+            "Trimming is free in Clips, unlike in Loom. The parts you cut stay on the timeline in gray, so you can bring them back.",
           ],
         },
         {
           text: [
-            "**A trim only changes what plays.** The cut parts are still in the original file, so if they show something private, export the edited video, check it and share a new upload of that.",
+            "**Trimming leaves the original footage in the file.** If you cut something private, export the edited video, check it and share only the new upload.",
           ],
         },
         {
@@ -235,19 +246,20 @@ export const clips: AppGuide = {
     {
       kind: "story",
       id: "comments",
-      heading: "Can people comment on one moment in your video?",
+      heading: "Can a reviewer point to a moment in the recording?",
       blocks: [
         {
           text: [
-            "**Yes. Each comment keeps its place in the recording**, so nobody has to describe which moment they mean.",
+            "**Each comment is tied to a point on the timeline.** A reviewer can flag a mistake without writing down the time.",
           ],
         },
         {
           text: [
-            "Markers on the timeline show where the comments are, and you can mark each one as resolved. We haven’t tried adding comments ourselves.",
+            "Markers on the timeline show where the comments are, and you can mark each one as resolved.",
           ],
         },
       ],
+      clip: clipsTimedComment,
     },
   ],
   studies: {},

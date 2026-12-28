@@ -49,7 +49,7 @@ function steady({ first, updates = [] }: Releases) {
   );
 }
 
-function currentCommercialRelease(record?: Releases) {
+export function currentCommercialRelease(record?: Releases) {
   const date = record?.commercialRelease;
   return Boolean(
     date &&
@@ -86,19 +86,57 @@ export function releaseScore(record: Releases) {
 }
 
 const monthLabel = (month: string, style: "long" | "short" = "long") =>
-  new Date(month + "-01T00:00:00Z").toLocaleDateString("en-US", {
+  formatDevelopmentMonth(month, "en-US", style);
+
+export function formatDevelopmentMonth(
+  month: string,
+  locale: string,
+  style: "long" | "short" = "long",
+) {
+  return new Date(month + "-01T00:00:00Z").toLocaleDateString(locale, {
     month: style,
     timeZone: "UTC",
   });
+}
+
+export function formatDevelopmentDate(
+  iso: string,
+  locale: string,
+  includeYear = true,
+) {
+  return new Date(iso + "T00:00:00Z").toLocaleDateString(
+    locale,
+    includeYear
+      ? { dateStyle: "long", timeZone: "UTC" }
+      : { month: "long", day: "numeric", timeZone: "UTC" },
+  );
+}
+
 const [firstMonth = "", lastMonth = ""] = [months.at(0), months.at(-1)];
+
+export function developmentStartMonth(counted: number) {
+  const from = new Date(lastMonth + "-01T00:00:00Z");
+  from.setUTCMonth(from.getUTCMonth() - counted + 1);
+  return from.toISOString().slice(0, 7);
+}
+
+export function formatDevelopmentPeriod(
+  first: string,
+  locale: string,
+  formatRange: (start: string, end: string) => string,
+) {
+  const endMonth = `${formatDevelopmentMonth(lastMonth, locale)} ${lastMonth.slice(0, 4)}`;
+  if (!first || first === lastMonth) return endMonth;
+  const startMonth =
+    formatDevelopmentMonth(first, locale) +
+    (first.slice(0, 4) === lastMonth.slice(0, 4)
+      ? ""
+      : " " + first.slice(0, 4));
+  return formatRange(startMonth, endMonth);
+}
+
 const periodFrom = (first: string) =>
-  (first === lastMonth
-    ? ""
-    : monthLabel(first) +
-      (first.slice(0, 4) === lastMonth.slice(0, 4)
-        ? ""
-        : " " + first.slice(0, 4)) +
-      " to ") + `${monthLabel(lastMonth)} ${lastMonth.slice(0, 4)}`;
+  formatDevelopmentPeriod(first, "en-US", (start, end) => `${start} to ${end}`);
 export const activityPeriod = periodFrom(firstMonth);
 
 function activity(name: string) {
@@ -304,9 +342,11 @@ export function developmentMarkdown(
         item.releases?.secondSource
           ? `[Second source](${item.releases.secondSource})`
           : undefined,
-        item.score === null
-          ? undefined
-          : `${letterGrade(item.score)} (${display(item.score)})`,
+        item.releases?.discontinued
+          ? gradeStatusLabel("No longer available")
+          : item.score === null
+            ? undefined
+            : `${letterGrade(item.score)} (${display(item.score)})`,
         releaseSummary(item, reasons),
         item.score === null && reasons?.has(item.name)
           ? undefined

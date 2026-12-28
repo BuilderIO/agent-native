@@ -77,8 +77,8 @@
       "t": "**使い慣れた機能の一部は有料です。** クエリ結果のグラフ表示と MongoDB のサポートは Lite に含まれ、年額は $113 です。2つのテーブル全体の行を比較するには、年額 $255 の Enterprise または Ultimate が必要です。"
     },
     "rev:dbeaver:v.bad[2]": {
-      "h": "e75aff11cf34",
-      "t": "**列名の変更には注意が必要です。** JetBrains の説明では、DataGrip は列名の変更が影響するクエリを一覧表示します。DBeaver では同等の機能を見つけられなかったため、保存済みの SQL を検索して古い列名が残っていないか確認してください。"
+      "h": "e1cfe3cb6af4",
+      "t": "**列名の変更には注意が必要です。** JetBrains は、DataGrip が影響を受けるクエリを一覧表示する方法を示しています。SQLite での確認では DBeaver 26.3.1 は一覧を出さなかったため、保存した SQL で古い名前を確認してください。"
     },
     "rev:dbeaver:win.alt": {
       "h": "9c2f70b2998c",
@@ -162,7 +162,7 @@
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
-      "t": "インポート対象リストに未掲載"
+      "t": "読み込み対象の一覧にありません"
     },
     "rev:dbeaver:compat.table.row[2].c[1]": {
       "h": "ad7154e5d23e",
@@ -341,12 +341,12 @@
       "t": "Hacker News、2025年"
     },
     "rev:dbeaver:st:everyday-query.heading": {
-      "h": "12aaa773da4a",
-      "t": "DBeaver で日常的なクエリを処理できますか？"
+      "h": "f8c2a984fc89",
+      "t": "DBeaver は大量のクエリ結果をどう処理しますか？"
     },
     "rev:dbeaver:st:everyday-query.body": {
-      "h": "6b02bd873363",
-      "t": "**SQL エディターを離れずに結果を確認できます。** 入力中に、テーブル名やカラム名の候補が表示されます。\n\n**大量の結果は、読み込む前に絞り込みましょう。** 行数の上限を引き上げたところ、DBeaver は PostgreSQL と SQLite の両方で一時停止しましたが、その後自動的に復旧しました。"
+      "h": "3906a8dc4984",
+      "t": "**SQL エディターを離れずに結果を読めます。** DBeaver は入力中にテーブル名やカラム名を提案できます。\n\n**結果が大きくなると、エディターが固まるようになりました。** 行の上限を上げたところ、PostgreSQL と SQLite の両方で DBeaver が止まり、その後勝手に回復しました。先にクエリを絞り込むと、読み込む量を減らせます。"
     },
     "rev:dbeaver:st:everyday-query.img[0].alt": {
       "h": "ea0e567894db",
@@ -877,12 +877,12 @@
       "t": "DBeaverの有償エディションでのみ利用できる機能は、DBeaver Communityに対して0.5点として計算しています。"
     },
     "rev:dbeaver:compat.table.row[3].c[0]": {
-      "h": "3c906fe83e60",
-      "t": "影響を受けるクエリの一覧が見つかりません"
+      "h": "237ae23382a2",
+      "t": "影響するクエリは一覧表示されません"
     },
     "rev:dbeaver:compat.table.row[3].c[1]": {
-      "h": "14ad532811cc",
-      "t": "**保存済みのSQLから古い名前を自分で検索してください**。"
+      "h": "d24c4aa963f8",
+      "t": "**保存した SQL の古い名前は自分で検索してください。** SQLite で、保存済みのスクリプト2つを接続した DBeaver Community 26.3.1 の列名を変更しました。プレビューには ALTER TABLE 文だけが表示され、どちらのスクリプトでも古い名前は指摘されず、エラーは各クエリを実行して初めて出ました。"
     },
     "hl:dbeaver[0].text": {
       "h": "9bcf86b83e30",
@@ -923,6 +923,10 @@
     "hl:dbeaver[4].source": {
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
+    },
+    "rev:dbeaver:st:database-diagram.clip.alt": {
+      "h": "cdb50637fefe",
+      "t": "左に展開された3テーブルのライブラリデータベースを表示する DBeaver Community で、新しいダイアグラムを作成すると chapters、books、authors を列と外部キー線でつなぐ ER ダイアグラムが開き、タブを閉じると元の表示に戻ります"
     }
   }
 }

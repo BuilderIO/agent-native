@@ -277,8 +277,8 @@
       "t": "**Vertraute Steuerelemente sind teilweise verfügbar.** Codex liest Projektanweisungen aus AGENTS.md, lässt Sie Einstellungen für Genehmigungen und Sandbox auswählen und listet Skills, Helferagenten, verbundene Tools, Hooks und Plugins im Terminal auf."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "e5154504d3b6",
-      "t": "**Für Dateiänderungen gibt es keine Rückgängig-Funktion.** Wenn Sie zweimal Esc drücken, gehen Sie im Chat zurück, aber die Dateien werden nicht wiederhergestellt. In unserem Test schlugen frühere Versuche mit einem kleinen lokalen Modell fehl, und ein Versuch beschädigte den Code, bevor die Tests bestanden wurden. Speichern Sie Ihre Arbeit daher in Git und lesen Sie jede Änderung, bevor Sie sie übernehmen."
+      "h": "4d4aae12f39d",
+      "t": "**Es gibt kein Rückgängig für Dateiänderungen.** Zweimaliges Drücken von Esc geht im Chat zurück, stellt die Dateien aber nicht wieder her. Bewahre deine Arbeit in Git auf und prüfe jede Änderung. Ein kleines lokales Modell zerbrach den Code bei einem Versuch, bevor eine spätere Bearbeitung die Tests bestand."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -745,8 +745,8 @@
       "t": "Nicht getestet"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "472092ce1934",
-      "t": "OpenCode-Desktop-App mit einem erfundenen Fährprojekt. Wenn Sie @src in das Nachrichtenfeld eingeben, öffnet sich eine Auswahl, die den src-Ordner und zwei erfundene TypeScript-Dateien auflistet."
+      "h": "424dd7fdf5a2",
+      "t": "OpenCode-Webversion mit einem geöffneten fiktiven Summit-Studio-Projekt. Durch die Eingabe von @src/ im Nachrichtenfeld öffnet sich die Dateierwähnungs-Auswahl und scrollt durch TypeScript- und CSS-Dateien; anschließend wird sie geschlossen und das Eingabefeld geleert."
     }
   }
 }

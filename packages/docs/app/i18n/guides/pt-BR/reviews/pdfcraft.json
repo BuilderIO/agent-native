@@ -229,8 +229,8 @@
       "t": "Os criadores do PdfCraft alertam que **a exportação para Word perde o layout**, então espere ter que ajustar o resultado."
     },
     "rev:pdfcraft:story:pages.heading": {
-      "h": "92a3b3c9533b",
-      "t": "O PdfCraft consegue combinar, dividir e reorganizar páginas?"
+      "h": "b7d1d6e82bf8",
+      "t": "Posso colocar páginas de vários PDFs na ordem que eu quiser?"
     },
     "rev:pdfcraft:story:pages.body": {
       "h": "6c15fcacd225",
@@ -277,12 +277,12 @@
       "t": "Lista de limitações do PdfCraft para formulários e assinaturas"
     },
     "rev:pdfcraft:story:edit-text.heading": {
-      "h": "0ffea60ca8d0",
-      "t": "O PdfCraft pode editar o texto de um PDF?"
+      "h": "84f609931eab",
+      "t": "Posso corrigir um erro de digitação sem mexer no layout?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "d59245e556ee",
-      "t": "**Se você tiver o documento original, edite nele e crie um PDF novo.** Uma pequena edição de texto pode bagunçar a página ao redor: substituir uma palavra deslocou marcadores e recuos em uma página, mesmo com a mesma fonte.\n\nNo Mac, as caixas marcam o texto que você pode editar. O PdfCraft usa apenas fontes com licença aberta instaladas no seu computador, então o texto substituído pode ficar diferente."
+      "h": "1ced940e4bf7",
+      "t": "**Substituir uma palavra deslocou os marcadores e recuos da nossa página**, mesmo com a mesma fonte. Se você tem o documento original, edite-o nele e gere um novo PDF.\n\nNo Mac, as caixas marcam o texto que você pode editar. O PdfCraft usa apenas fontes com licença aberta instaladas no seu computador, então o texto substituído pode ficar diferente."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -613,12 +613,28 @@
       "t": "Experimentamos o PdfCraft 0.23.2 para Mac e o Acrobat Pro 26.003.22210 para Mac. Usamos a ferramenta de linha de comando do PdfCraft em um Mac para edições de texto, formulários, assinaturas, comentários e leitura de digitalizações, como verificações separadas que não fazem parte da contagem de arquivos. Testamos a redação nos dois apps para Mac e com a ferramenta de linha de comando do PdfCraft. Outros recursos vêm da documentação dos criadores. Problemas na lista pública de problemas do PdfCraft não afetam uma nota."
     },
     "rev:pdfcraft:method[7][0]": {
-      "h": "24d4e56f60da",
-      "t": "Para compatibilidade, giramos a primeira página e excluímos a segunda na edição web do PdfCraft. Todos os 23 mantiveram as duas edições. Em 10 as páginas pareceram corretas, seis falharam, e em sete nossos leitores de IA não conseguiram dizer se as páginas correspondiam. Esses sete não contam como aprovados. 16 arquivos tiveram resultados claros. Um A anterior foi removido porque era para a ferramenta de linha de comando do PdfCraft, e agora testamos a edição web. Comparamos 91 das 886 páginas com os originais. O PdfCraft mostrou uma linha branca de até dois pixels de largura na borda de algumas páginas, e o Acrobat não. Tínhamos decidido antes da contagem que essa linha sozinha não reprova uma página. Nenhum arquivo foi aprovado por causa disso, mas três terminaram como “não foi possível dizer” em vez de reprovar. Escolhemos a primeira, terceira, do meio e a última página de cada documento, e três páginas do documento mais curto. Leitores de IA compararam os originais no PdfCraft e no Acrobat, e os originais com as cópias alteradas. A Adobe criou o PDF, então contamos a Compatibilidade do Acrobat como 100. Não testamos a compatibilidade separadamente."
+      "h": "e2dcbac9fc21",
+      "t": "Para compatibilidade, giramos a primeira página e excluímos a segunda na edição web do PdfCraft. Todos os 23 mantiveram as duas edições. Em 10 as páginas pareceram corretas, seis falharam, e em sete nossos leitores de IA não conseguiram dizer se as páginas correspondiam. Esses sete não contam como aprovados. 16 arquivos tiveram resultados claros. Um A anterior foi removido porque era para a ferramenta de linha de comando do PdfCraft, e agora testamos a edição web. Comparamos 91 das 886 páginas com os originais. O PdfCraft mostrou uma linha branca de até dois pixels de largura na borda de algumas páginas, e o Acrobat não. Tínhamos decidido antes da contagem que essa linha sozinha não reprova uma página. Nenhum arquivo foi aprovado por causa disso, mas três terminaram como “não foi possível dizer” em vez de reprovar. Escolhemos a primeira, terceira, do meio e a última página de cada documento, e três páginas do documento mais curto. Leitores de IA compararam os originais no PdfCraft e no Acrobat, e os originais com as cópias alteradas. A Adobe criou o PDF, por isso a compatibilidade do Acrobat aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:pdfcraft:method[8][0]": {
       "h": "7cc5f653725f",
       "t": "Para a verificação de digitalizações, a ferramenta de linha de comando do PdfCraft em um Mac leu dez páginas em inglês convertidas em imagens. Contamos as palavras correspondentes independentemente da ordem. Não testamos escrita à mão nem um scanner."
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "Na edição web do PdfCraft, arrastar a página verde da página dois para a página quatro move as páginas amarela e roxa para cima."
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "O PdfCraft web 0.23.2 em loopback com um PDF sintético de uma linha que diz The quick invented fox visits the harbor onde dar dois cliques e arrastar sobre invented e digitar curious substitui a palavra no lugar, e um desfazer restaura invented"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "O PdfCraft web 0.23.2 em loopback com um PDF sintético de relatório de campo onde desenhar uma marca de tarjamento sobre o código de conta fictício PINE-4082 e aplicar os tarjamentos o cobre com uma barra preta sólida, e desfazer duas vezes remove a marca e restaura a página"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Preencher e assinar em um formulário fictício WorkshopPermit.pdf onde digitar um nome, endereço, data e assinatura digitada inventados nos quatro campos do formulário preenche o formulário em branco e desfazer limpa cada campo de volta"
     }
   }
 }

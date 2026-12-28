@@ -509,8 +509,8 @@
       "t": "**三款应用没有一款能原封不动地迁入完整的 Lightroom 资料库。** RAW 文件能广泛打开，但目录、Smart Collections 和色彩渲染都会有所不同。"
     },
     "alt:lightroom:compat.table.caption": {
-      "h": "12287c6962b9",
-      "t": "我们打开过 RAW 文件，但没有测试目录或 XMP 导入。LightCraft 只能将部分 Nikon、Olympus 和 OM System 文件作为预览打开。"
+      "h": "0a9360aa4fa4",
+      "t": "LightCraft 在 Mac 上应用了一个 XMP 预设。我们没有尝试导入目录，也没有尝试从 RAW 照片旁的 XMP 文件中读取编辑内容。LightCraft 只能将部分 Nikon、Olympus 和 OM System 文件打开为预览。"
     },
     "alt:lightroom:compat.table.col[0]": {
       "h": "40e61e1c37af",
@@ -549,8 +549,8 @@
       "t": "智能相册会变成普通相册。单张 RAW 导出在 42 MP 以下都能成功，但**45 到 60 MP 的照片以及包含 42 MP 照片的批次会让网页应用无警告地崩溃**。"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
-      "h": "fadeeb627d97",
-      "t": "没有确认支持导入目录"
+      "h": "60d8b1ef6970",
+      "t": "未列出目录导入"
     },
     "alt:lightroom:compat.table.row[2].c[1]": {
       "h": "b7cb3c9f789d",
@@ -737,12 +737,12 @@
       "t": "Adobe Lightroom 和 LightCraft 都有裁剪工具和用于校正倾斜墙面的滑块。LightCraft 的自动校正功能在真实建筑照片上可能不准确，因此您可能需要使用滑块。darktable 可以自动识别并校正汇聚的垂直线和水平线，也可以由您手动绘制参考线并调整滑块。RawTherapee 提供裁剪控件和带参考线的透视校正功能。"
     },
     "cmp:lightroom:row:bring-lightroom-presets.note": {
-      "h": "c98405d9ca3a",
-      "t": "LightCraft 桌面应用可以导入它们，但无法读取 Adobe 自己的色彩配置文件，所以依赖此类文件的预设看起来可能不同，甚至完全不起作用。darktable 不会把 Lightroom 预设文件按预设导入。它可以从 Lightroom 在照片旁保存的小型设置文件（XMP）中读取某些编辑，如曝光和裁剪，不过其开发者警告说，结果不会完全一致。RawTherapee 加载自己的 PP3 配置文件；我们没有找到加载 Lightroom 预设的方法。"
+      "h": "a607b5058386",
+      "t": "在 Mac 上，LightCraft 应用了 XMP 预设中的曝光和对比度。需要单独的 Adobe 色彩配置文件的预设可能看起来不同，或者没有可见效果。darktable 不会将 Lightroom 预设文件导入为预设。它可以读取部分编辑内容，例如曝光和裁剪，这些内容来自 Lightroom 保存在照片旁的小型设置文件（XMP），不过其开发者提醒，结果不会完全一致。RawTherapee 加载自己的 PP3 配置文件；我们没有找到加载 Lightroom 预设的方法。"
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "bcfe4837f116",
-      "t": "在 Lightroom 和 LightCraft 中，你都可以把修好的照片保存为 JPEG，并选择尺寸和质量。LightCraft 网页版以全尺寸导出了最高 42 兆像素的单张 RAW 照片，但我们试过的 45 到 60 兆像素单张导出都崩溃了，包含 42 兆像素照片的批量任务也反复崩溃。darktable 和 RawTherapee 也能按你选择的尺寸和质量导出全尺寸 JPEG。"
+      "h": "2c5f9a989c55",
+      "t": "四款应用都可以选择 JPEG 大小和质量。LightCraft 0.23.0 网页应用以全尺寸导出了最高 42 兆像素的单个 RAW 照片。它在包含 42 兆像素照片的批次上反复崩溃，在我们尝试的 45 到 60 兆像素的每个单张导出中也都会崩溃。"
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",

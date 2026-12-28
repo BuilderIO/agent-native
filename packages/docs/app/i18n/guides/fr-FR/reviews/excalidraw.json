@@ -45,8 +45,8 @@
       "t": "**Choisissez Excalidraw pour élaborer un plan en petit groupe.** Les invités peuvent rejoindre une session gratuite via un lien, sans compte.\n\nVous pouvez déplacer les étapes au fur et à mesure que le plan évolue.\n\n**Gardez Miro pour les ateliers avec votes et minuteur**, ou lorsque l’équipe doit pouvoir revenir à un tableau rempli de tâches et de documents."
     },
     "rev:excalidraw:feedback": {
-      "h": "cc2e19c7e31c",
-      "t": "Nous avons utilisé l’éditeur web gratuit d’Excalidraw sans nous connecter. Pour les sessions partagées et le travail hors ligne, nous avons consulté la documentation et le code d’Excalidraw."
+      "h": "af0fe023cd7c",
+      "t": "Nous avons rejoint le même dessin gratuit dans deux profils Chrome déconnectés sur un seul Mac. L'invité a rouvert le lien en quelques secondes pendant que l'hôte restait connecté. Pour le travail hors ligne, nous avons consulté la documentation et le code d'Excalidraw."
     },
     "rev:excalidraw:desc": {
       "h": "a956f520950e",
@@ -89,20 +89,16 @@
       "t": "**Gardez vos originaux Miro.** Si vous devez encore modifier un tableau, conservez-le dans Miro et commencez votre prochain croquis dans Excalidraw."
     },
     "rev:excalidraw:slides[0].alt": {
-      "h": "c17b522a4a40",
-      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
-    },
-    "rev:excalidraw:slides[0].clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
+      "h": "bf9e841e49f9",
+      "t": "Un organigramme Excalidraw montrant ce que font les opérations, l'équipage et les passagers quand un vol a du retard"
     },
     "rev:excalidraw:slides[1].alt": {
-      "h": "e49c9b436257",
-      "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
+      "h": "c17b522a4a40",
+      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
     },
     "rev:excalidraw:slides[1].clip.alt": {
-      "h": "e49c9b436257",
-      "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
+      "h": "c17b522a4a40",
+      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
     },
     "rev:excalidraw:method[0][0]": {
       "h": "06d76198e07f",
@@ -141,8 +137,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:excalidraw:compat.table.row[0].c[0]": {
-      "h": "d390f6c54e7c",
-      "t": "Réouverture non vérifiée"
+      "h": "1902f99b875f",
+      "t": "Se rouvre si la scène est intégrée"
     },
     "rev:excalidraw:compat.table.row[0].c[1]": {
       "h": "fe5307bff7de",
@@ -169,16 +165,16 @@
       "t": "La version gratuite suffit-elle pour une réunion d’équipe ?"
     },
     "rev:excalidraw:story:join-without-signing-up.b[0].t[0]": {
-      "h": "83b9128f09bd",
-      "t": "**Excalidraw est plus pratique pour faire rapidement un croquis avec des invités.** Ils peuvent rejoindre la session par lien et dessiner sans compte."
+      "h": "981a4fd6258e",
+      "t": "**Les invités peuvent rejoindre par lien et dessiner sans compte.** Excalidraw affirme chiffrer les sessions partagées de bout en bout."
     },
     "rev:excalidraw:story:join-without-signing-up.b[1].t[0]": {
-      "h": "04731179376e",
-      "t": "Nous n’avons pas vérifié si les invités peuvent revenir plus tard pour modifier le même dessin. Miro propose la modification par les visiteurs à partir de l’offre Starter, et ses outils d’atelier payants vous évitent de chronométrer les sessions et de compter les votes à la main."
+      "h": "bbe46c4e0600",
+      "t": "Une forme dessinée par l'invité est apparue sur le canevas de l'hôte. Quand l'invité a fermé l'onglet et rouvert le lien, la forme était toujours là. L'hôte est resté connecté, nous ne pouvons donc pas dire ce qui se passe après le départ de tout le monde."
     },
     "rev:excalidraw:story:join-without-signing-up.b[2].t[0]": {
-      "h": "c18b1a3c581f",
-      "t": "Excalidraw indique que les sessions partagées sont chiffrées de bout en bout. Nous n’avons pas essayé de session partagée nous-mêmes."
+      "h": "f626bba9dd3f",
+      "t": "Miro propose l’édition par les visiteurs à partir de Starter. Ses outils d’atelier payants vous permettent de lancer un minuteur et de recueillir des votes."
     },
     "rev:excalidraw:story:join-without-signing-up.b[3].t[0]": {
       "h": "e276c44e1888",
@@ -189,16 +185,16 @@
       "t": "Peut-on transformer un plan écrit en diagramme modifiable ?"
     },
     "rev:excalidraw:story:typed-flowchart.b[0].t[0]": {
-      "h": "8cbdb6319cd6",
-      "t": "**Oui, pour un organigramme Mermaid simple.** Dans ce plan d’événement, vous pouvez déplacer et renommer l’étape de réservation de la salle sans redessiner les flèches."
+      "h": "9a26943baec5",
+      "t": "**Excalidraw transforme une simple flowchart Mermaid en formes modifiables.** Quand nous déplaçons la boîte « Request access », la flèche « No » la suit."
     },
     "rev:excalidraw:story:typed-flowchart.b[1].t[0]": {
-      "h": "483941231a8e",
-      "t": "Pour une présentation, vous pouvez terminer le diagramme sur le canevas. Pour un diagramme intégré à un document, gardez le texte Mermaid comme version de référence."
+      "h": "9f55d946fd0e",
+      "t": "Pour une présentation, vous pouvez terminer le diagramme sur le canevas. Si votre équipe conserve le diagramme dans un document, modifiez d’abord le texte Mermaid là-bas."
     },
     "rev:excalidraw:story:typed-flowchart.b[2].t[0]": {
-      "h": "a5328cdc6c9a",
-      "t": "Si vous changez le plan, mettez ce texte à jour et convertissez-le à nouveau, car les modifications sur le canevas ne remontent pas vers la source Mermaid (changer une étiquette dans la bibliothèque de conversion d’Excalidraw laissait la nôtre inchangée)."
+      "h": "3121853408aa",
+      "t": "Les modifications sur le canevas ne mettent pas à jour la source Mermaid. Quand nous avons changé une étiquette dans la bibliothèque de conversion d’Excalidraw, le texte original est resté inchangé."
     },
     "rev:excalidraw:story:typed-flowchart.credit[0]": {
       "h": "949b2bad4e06",
@@ -213,8 +209,8 @@
       "t": "."
     },
     "rev:excalidraw:story:typed-flowchart.clip.alt": {
-      "h": "c17b522a4a40",
-      "t": "Dans un diagramme de flux créé à partir de Mermaid, la boîte Request access descend et sa flèche No la suit. Annuler ramène la boîte à sa position d'origine."
+      "h": "4153e8faa828",
+      "t": "Le canevas vierge d’Excalidraw où ouvrir Mermaid to Excalidraw prévisualise un organigramme en quatre étapes Brief, Draft, Review, Ship et l’insère sous forme de formes modifiables sur le canevas, puis annuler vide le canevas jusqu’au départ"
     },
     "rev:excalidraw:story:customer-ready.heading": {
       "h": "06ee05065cb8",
@@ -225,8 +221,8 @@
       "t": "**Un croquis invite à donner son avis sur un design inachevé.** Un utilisateur d’Excalidraw explique que l’apparence « indique clairement que les designs sont encore à l’état d’ébauche, pas des plans définitifs »."
     },
     "rev:excalidraw:story:customer-ready.b[1].t[0]": {
-      "h": "610cc4a49669",
-      "t": "Pour une remise finale, vous pouvez redresser les lignes et choisir une police simple. Vous ne pouvez pas mettre un seul mot en gras dans un libellé ; si une échéance doit ressortir, placez-la dans sa propre case."
+      "h": "212b881e6b45",
+      "t": "Ici, la première question pour un client est de savoir qui doit gérer une panne. Pour une livraison finale, vous pouvez redresser les lignes et choisir une police sobre. Vous ne pouvez pas mettre un mot en gras à l'intérieur d'une étiquette, mais vous pouvez mettre en évidence une étape entière. Sélectionnez deux cases et changez la couleur du trait pour teinter leurs contours et leurs étiquettes en même temps."
     },
     "rev:excalidraw:story:customer-ready.credit[0]": {
       "h": "949b2bad4e06",
@@ -241,12 +237,12 @@
       "t": "."
     },
     "rev:excalidraw:story:arrows-stay-attached.heading": {
-      "h": "f9ed45c5650c",
-      "t": "Est-il facile de réorganiser un organigramme ?"
+      "h": "d1d0ead5cbb1",
+      "t": "Les flèches restent-elles connectées quand vous déplacez une étape ?"
     },
     "rev:excalidraw:story:arrows-stay-attached.b[0].t[0]": {
-      "h": "aa62c1d75920",
-      "t": "**Déplacez une étape dans un organigramme sans reconnecter les flèches.** Miro convient mieux si l’équipe doit aussi suivre les tâches qui en découlent sur le tableau."
+      "h": "2ce3f5429059",
+      "t": "Déplacez la boîte Triage vers le haut et **les deux flèches la suivent.** Les liens vers File report et Ship fix restent intacts. Miro convient mieux si l’équipe doit aussi suivre les tâches qui en résultent sur le tableau."
     },
     "rev:excalidraw:story:many-drawings.heading": {
       "h": "4dcf7f646e24",
@@ -496,14 +492,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/excalidraw:Miro:Performance.s": {
-      "h": "6b2c0a7ce7e1",
-      "t": "Miro conserve ses tableaux en ligne. Le temps mesuré inclurait donc ses serveurs et votre connexion."
-    },
-    "gr:reviews/excalidraw:Miro:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "rev:excalidraw:compat.table.takeaway": {
       "h": "fb2f8212d43b",
       "t": "La note ne couvre que l’ouverture des organigrammes Mermaid. Vous pouvez importer un organigramme depuis Miro, mais vous ne pouvez pas importer un tableau entier."
@@ -551,6 +539,42 @@
     "rev:excalidraw:story:arrows-stay-attached.b[1].img[0].alt": {
       "h": "b3c6bdc555c6",
       "t": "Organigramme de triage de bogues en trois étapes dans Excalidraw après avoir fait glisser la boîte Triage vers le haut, avec les flèches depuis File report et vers Ship fix toujours attachées"
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].alt": {
+      "h": "f20b63e625cc",
+      "t": "Un ticket de support va à l’ingénieur d’astreinte pendant une panne et à la file de support sinon. Les deux chemins se terminent par une réponse au client."
+    },
+    "rev:excalidraw:story:customer-ready.b[2].img[0].detail": {
+      "h": "16d0ce21dc24",
+      "t": "qui répond à un ticket de support pendant une panne"
+    },
+    "rev:excalidraw:slides[2].alt": {
+      "h": "e49c9b436257",
+      "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
+    },
+    "rev:excalidraw:slides[2].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Deux boîtes de composants étiquetées (Share dialog et Access check) reliées par une flèche dans Excalidraw. En sélectionnant les deux et en saisissant une couleur hex bleue atténuée, leurs contours et leurs étiquettes passent tous deux au bleu, puis l'annulation rétablit le gris anthracite."
+    },
+    "rev:excalidraw:story:customer-ready.clip.alt": {
+      "h": "bbc0fa579460",
+      "t": "L’application web Excalidraw où dessiner deux boîtes étiquetées On-call engineer et Support queue, les sélectionner toutes les deux et cliquer l’échantillon rouge Stroke teinte leurs contours et étiquettes en rouge d’un coup, puis restaurer le noir et supprimer ramène au canevas vide"
+    },
+    "rev:excalidraw:story:join-without-signing-up.clip.alt": {
+      "h": "03813314f2d5",
+      "t": "Deux fenêtres Excalidraw sans compte côte à côte dans un salon en direct où un invité dessine un encadré Guest idea qui apparaît en direct sur le canevas de l’hôte, puis Undo le supprime sur les deux écrans"
+    },
+    "rev:excalidraw:perf": {
+      "h": "cf36ad66f438",
+      "t": "Excalidraw a rouvert notre tableau de 1,600 notes autocollantes en un quart de seconde. Miro a mis un peu plus de trois secondes. Excalidraw conservait le tableau dans le navigateur, tandis que Miro l'a chargé via internet."
+    },
+    "rev:excalidraw:story:arrows-stay-attached.clip.alt": {
+      "h": "7b1af0df49ff",
+      "t": "Le canevas Excalidraw avec les encadrés Draft, Review et Publish où glisser l’encadré Review vers le bas étire les deux flèches liées pour qu’elles restent attachées, puis Undo ramène Review et les deux flèches à leur place de départ"
+    },
+    "rev:excalidraw:story:many-drawings.clip.alt": {
+      "h": "ef890eae25c7",
+      "t": "L’application web Excalidraw avec un diagramme Draft, Review et Publish où la boîte Save to s’ouvre en affichant les options Save to disk, Shareable link et Excalidraw+, puis Escape ferme la boîte et revient au diagramme"
     }
   }
 }

@@ -81,20 +81,20 @@
       "t": "**Recortes e remoções grandes exigem trabalho manual.** Uma estrela pequena desapareceu sem deixar marcas, mas remover um ônibus deixou uma área irregular que precisou de retoques com o Carimbo de Clonagem."
     },
     "rev:photocraft:v.bad[2]": {
-      "h": "e21eb41baf04",
-      "t": "**Curvas feitas rapidamente podem ficar serrilhadas.** Um pincel pequeno e duro deixou cantos onde o Photoshop desenhou uma linha suave, embora pincéis grandes e macios tenham funcionado bem."
+      "h": "136b0e846214",
+      "t": "**Traços rápidos podem parecer serrilhados no app para Mac.** Um pincel pequeno e duro deixou cantos em loops apertados. Uma curva rápida na edição web ficou suave."
     },
     "rev:photocraft:win.alt": {
       "h": "df83bf45bd30",
       "t": "A Nebulosa Bug no PhotoCraft com o ajuste vermelho oculto"
     },
     "rev:photocraft:slides[0].alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Uma cena inventada de porto aberta no PhotoCraft com uma camada de ajuste de Brilho e Contraste. Arrastar Brilho de 0 para 64 clareia a imagem; depois, arrastá-lo de volta para 0 restaura o estado inicial."
+      "h": "c9601c587c8c",
+      "t": "A foto do farol Heceta Head no PhotoCraft. O controle deslizante Brilho em Cor e Tom é arrastado de 0% para +69% e depois de volta para 0%."
     },
     "rev:photocraft:slides[0].clip.alt": {
-      "h": "0d9b4467aa8f",
-      "t": "Uma cena inventada de porto aberta no PhotoCraft com uma camada de ajuste de Brilho e Contraste. Arrastar Brilho de 0 para 64 clareia a imagem; depois, arrastá-lo de volta para 0 restaura o estado inicial."
+      "h": "c9601c587c8c",
+      "t": "A foto do farol Heceta Head no PhotoCraft. O controle deslizante Brilho em Cor e Tom é arrastado de 0% para +69% e depois de volta para 0%."
     },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
@@ -113,16 +113,16 @@
       "t": "O Photoshop removeu o fundo ao redor da coruja com um clique"
     },
     "rev:photocraft:perf": {
-      "h": "562314cf48bf",
-      "t": "**O Compositor exportou um PNG em tamanho completo em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. O Compositor também abriu e salvou um PSD em camadas mais rápido, por menos de meio segundo por tarefa."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor abriu um PSD de 604 MB e exportou um PNG em tamanho real em cerca de metade do tempo** que o PhotoCraft levou no mesmo Mac. Também salvou um PSD em camadas mais rápido, por cerca de um terço de segundo."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
       "t": "Em um plano anual nos EUA, o Photoshop custa $22.99 por mês sozinho ou $19.99 por mês com o Lightroom."
     },
     "rev:photocraft:method[1][0]": {
-      "h": "1c48a9b2eb7d",
-      "t": "O Photoshop é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a nota máxima em Geral."
+      "h": "3cbe3aa032c0",
+      "t": "O Photoshop é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:photocraft:method[2][0]": {
       "h": "930322083d34",
@@ -141,8 +141,8 @@
       "t": "Get instala a edição web distribuída pelo Agent-Native. Abrimos os modelos do Photoshop na edição web e os arquivos de amostra pequenos e pôsteres no app para Mac do PhotoCraft. Revelamos uma foto RAW na edição web e dez com a ferramenta de linha de comando do app para Mac. Para conferir as cores, desativamos uma camada de Matiz/Saturação em uma foto do Hubble em camadas nos dois apps para Mac e comparamos as imagens. A tabela de recursos tem links para nossos testes e para a documentação dos criadores."
     },
     "rev:photocraft:method[5][0]": {
-      "h": "ebe6f4c9cad8",
-      "t": "Usamos o app para Mac nos traços de pincel, recortes, remoção de objetos e trocas de Objetos Inteligentes. Mantivemos as configurações padrão para recortes, remoção de objetos e trocas. "
+      "h": "985d4ff51243",
+      "t": "Comparamos traços de pincel com o Photoshop usando o app para Mac do PhotoCraft. Também desenhamos uma curva rápida na edição web, onde os controles de tamanho e dureza não mudaram o traço. Usamos o app para Mac para recortes, remoção de objetos e trocas de Smart Object. Mantivemos as configurações padrão para recortes, remoção de objetos e trocas."
     },
     "rev:photocraft:method[5][1]": {
       "h": "4aa70c3663f9",
@@ -193,8 +193,8 @@
       "t": "A nota de Compatibilidade do PhotoCraft abrange 19 modelos publicados."
     },
     "rev:photocraft:method[10][0]": {
-      "h": "14199c9f22e4",
-      "t": "Imagens: um pincel duro deixou cantos nos laços que desenhamos rapidamente; com um pincel macio, o traço ficou suave. Com um clique, boa parte do fundo ao redor da coruja permaneceu; desenhar uma caixa ajudou, mas ainda tivemos que limpar as bordas. O Photoshop manteve os laços suaves mesmo quando desenhamos rapidamente com um pincel pequeno e duro."
+      "h": "88228928ff72",
+      "t": "No PhotoCraft para Mac, um clique deixou grande parte do fundo ao redor da coruja. Desenhar uma caixa ajudou, mas ainda tivemos que limpar as bordas."
     },
     "rev:photocraft:method[11][0]": {
       "h": "959e3228a011",
@@ -217,16 +217,12 @@
       "t": "Veja os 26 resultados"
     },
     "rev:photocraft:story:brush-strokes.heading": {
-      "h": "ba9aacabe0b5",
-      "t": "Os traços de pincel ficam suaves?"
+      "h": "1f60b98faff2",
+      "t": "Quão suaves são as curvas desenhadas com o mouse?"
     },
     "rev:photocraft:story:brush-strokes.b[0].t[0]": {
-      "h": "9f86671ec5e0",
-      "t": "**Pincéis grandes e macios produziram traços suaves, mas curvas rápidas com um pincel pequeno e duro saíram angulosas.** Usamos apenas um mouse."
-    },
-    "rev:photocraft:story:brush-strokes.credit[0]": {
-      "h": "4dabf5d903d5",
-      "t": "Um mouse ou uma caneta que envia mais posições pode desenhar curvas mais suaves."
+      "h": "86a94df38b6a",
+      "t": "**No PhotoCraft para Mac, um pincel grande e macio nos deu curvas suaves.** Com um pincel pequeno e duro, loops apertados desenhados rapidamente com o mouse ficaram angulares. O Photoshop manteve esses loops suaves."
     },
     "rev:photocraft:story:cutouts.heading": {
       "h": "fd2eff02ddbb",
@@ -261,8 +257,8 @@
       "t": "CC BY 2.0"
     },
     "rev:photocraft:story:removing-objects.heading": {
-      "h": "b83528ebdc88",
-      "t": "Ele consegue remover um objeto de uma foto?"
+      "h": "99914add5936",
+      "t": "Quão bem o PhotoCraft preenche o espaço depois que você remove um objeto?"
     },
     "rev:photocraft:story:removing-objects.b[0].t[0]": {
       "h": "81108904207a",
@@ -733,12 +729,8 @@
       "t": "indygnome"
     },
     "rev:photocraft:story:cutouts.b[2].t[0]": {
-      "h": "779495a60e61",
-      "t": "Na edição web do PhotoCraft, arrastar o Object Selection ao redor da mesma coruja manteve o olho e o bico, mas deixou de fora os dois tufos de orelha e o corpo; adicionar uma máscara de camada oculta o restante."
-    },
-    "rev:photocraft:story:cutouts.clip.alt": {
-      "h": "c01e4c62f430",
-      "t": "Na edição web do PhotoCraft, o Object Selection manteve o olho e o bico da coruja, mas deixou de fora os dois tufos de orelha e o corpo. Uma máscara de camada oculta o restante e, depois, o Undo restaura a foto."
+      "h": "e896984049a5",
+      "t": "Na edição web do PhotoCraft, a Seleção de Objeto manteve o olho e o bico da coruja, mas perdeu as duas tufas das orelhas e o corpo. Aplicar uma máscara de camada esconde tudo o que está fora dessa seleção."
     },
     "rev:photocraft:story:cutouts.b[3].img[0].alt": {
       "h": "69afae2c877d",
@@ -747,6 +739,22 @@
     "rev:photocraft:story:cutouts.b[3].img[0].detail": {
       "h": "498b3f19aa47",
       "t": "com uma caixa"
+    },
+    "rev:photocraft:story:brush-strokes.b[1].t[0]": {
+      "h": "2f360b4f0e3c",
+      "t": "Na edição web que você acessa aqui, um traço rápido com o mouse ficou suave. Alterar as configurações do pincel não mudou a linha, então não pudemos comparar pincéis duros e macios ali."
+    },
+    "rev:photocraft:story:brush-strokes.clip.alt": {
+      "h": "be818efaafa0",
+      "t": "O editor web do PhotoCraft em uma tela branca em branco com a ferramenta Pincel selecionada onde arrastar pela tela pinta uma curva em S preta suave e atualiza o histograma, e desfazer limpa a tela de volta ao branco"
+    },
+    "rev:photocraft:story:cutouts.clip.alt": {
+      "h": "14b2225b4fec",
+      "t": "O editor web do PhotoCraft em loopback com uma forma de retângulo preto sintética onde arrastar uma caixa de Object Selection e adicionar uma máscara de camada oculta tudo fora do recorte em transparência xadrez, e desfazer restaura o retângulo sobre branco"
+    },
+    "rev:photocraft:story:removing-objects.clip.alt": {
+      "h": "f8c755c8441d",
+      "t": "Editor web PhotoCraft com uma foto sintética do céu onde o Pincel de correção pontual remove uma pequena mancha de poeira escura do céu aberto e desfazer restaura a imagem original com a mancha"
     }
   }
 }

@@ -137,12 +137,12 @@
       "t": "Rotas aéreas desenhadas como um círculo de cidades no Graphviz Online."
     },
     "rev:graphviz:method[0][0]": {
-      "h": "9817af7c031d",
-      "t": "O feedback dos usuários do Graphviz Online ainda não foi avaliado. As fontes de feedback dos usuários do OmniGraffle estão listadas junto com os relatos."
+      "h": "45ad372ac0f9",
+      "t": "As fontes de feedback dos usuários de cada app estão listadas nos respectivos relatórios."
     },
     "rev:graphviz:method[1][0]": {
-      "h": "846af92c55e6",
-      "t": "O OmniGraffle é a referência para o próprio formato, então não o testamos separadamente. Ele recebe a pontuação máxima em Geral."
+      "h": "c1c50eeefd0e",
+      "t": "O OmniGraffle é a referência para o próprio formato, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera."
     },
     "rev:graphviz:method[2][0]": {
       "h": "ca04be4e0439",
@@ -189,12 +189,12 @@
       "t": "Digite ou cole a lista e escolha um layout no menu."
     },
     "rev:graphviz:compat.table.row[1].c[0]": {
-      "h": "6d1404a06ac6",
-      "t": "Nosso arquivo não abriu"
+      "h": "a1e073465097",
+      "t": "Nosso arquivo DOT foi importado"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "6919558da9d8",
-      "t": "O OmniGraffle lista suporte a apenas parte da linguagem DOT. O único arquivo DOT que experimentamos sem uma conta Omni não abriu, e não conseguimos saber o porquê."
+      "h": "8c44db4a2b06",
+      "t": "O OmniGraffle informa suporte a apenas parte da linguagem DOT. O OmniGraffle 7.26.1 importou nosso arquivo DOT com os rótulos; numa tentativa anterior sem conta Omni, um arquivo não abriu."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -217,8 +217,8 @@
       "t": "Uma lista de rotas aéreas à esquerda e as mesmas rotas desenhadas como um círculo de cidades à direita no Graphviz Online"
     },
     "rev:graphviz:story:arrange.b[1].img[1].alt": {
-      "h": "770ec8842e6c",
-      "t": "As mesmas cidades no Graphviz Online como uma rede mais solta, com as cidades conectadas próximas umas das outras"
+      "h": "06f42e70904f",
+      "t": "Percorrendo a rede de rotas aéreas no Graphviz Online enquanto a lista de rotas permanece à vista"
     },
     "rev:graphviz:story:arrange.b[1].img[2].alt": {
       "h": "df8afd79ba96",
@@ -229,8 +229,8 @@
       "t": "Você pode alternar entre layouts no menu Engine sem editar a lista DOT."
     },
     "rev:graphviz:story:arrange.b[3].t[0]": {
-      "h": "08d1a4661784",
-      "t": "**Evite o Patchwork se precisar ver as conexões.** Ele mostrou as cidades, mas deixou de fora todas as rotas."
+      "h": "5882e73761d2",
+      "t": "**O Patchwork manteve todas as 18 cidades, mas descartou todas as 51 rotas.** Os outros sete layouts que testamos mostraram todas as conexões."
     },
     "rev:graphviz:story:arrange.credit[0]": {
       "h": "949b2bad4e06",
@@ -245,12 +245,12 @@
       "t": "."
     },
     "rev:graphviz:story:flowchart.heading": {
-      "h": "abdce4b34a16",
-      "t": "O Graphviz Online consegue criar um bom fluxograma?"
+      "h": "b11317fa6a98",
+      "t": "E se uma seta de fluxograma cruzar um rótulo?"
     },
     "rev:graphviz:story:flowchart.b[0].t[0]": {
-      "h": "74c6a23e861c",
-      "t": "**Linhas podem cruzar um título ou fazer um desvio longo.** Posicionar caixas à mão em um editor manual pode deixar a entrega de um fluxograma entre equipes mais clara."
+      "h": "9cd9450e4f4b",
+      "t": "**Não é possível arrastar uma seta para fora do caminho.** O Graphviz Online roteia as linhas para você, às vezes cruzando um título ou fazendo um longo desvio entre equipes."
     },
     "rev:graphviz:story:flowchart.b[1].img[0].alt": {
       "h": "50cb75c3d48a",
@@ -544,14 +544,6 @@
       "h": "6f24b2e49e8a",
       "t": "para wireframes e designs de apps"
     },
-    "gr:reviews/graphviz:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "O Graphviz Online organiza diagramas a partir de texto, enquanto os editores visuais posicionam formas, então mudar um rótulo exige um trabalho diferente."
-    },
-    "gr:reviews/graphviz:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Ainda não é possível testar"
-    },
     "rev:graphviz:note:connectors": {
       "h": "533623bf3985",
       "t": "No OmniGraffle, a linha continua conectada quando você move uma forma. No Graphviz Online, você digita as conexões e não pode arrastar as formas."
@@ -565,8 +557,20 @@
       "t": "Rotas aéreas dispostas como uma rede com o mecanismo fdp no Graphviz Online, com o texto DOT à esquerda e o gráfico à direita. Arrastar desloca toda a rede dentro do quadro, depois de volta ao ponto inicial."
     },
     "rev:graphviz:story:exact.clip.alt": {
-      "h": "3d344c28721d",
-      "t": "Uma lista inventada de rotas de balsa no Graphviz Online. Escolher circo no menu Engine redesenha o mapa com Harbor no meio e as outras paradas ao redor. O mapa é movido e recolocado, depois o dot traz de volta o primeiro layout."
+      "h": "bbbcbd78c577",
+      "t": "O Graphviz Online com um grafo de rotas circular fictício em layout dot onde alternar Engine para neato e digitar HillStation [pos=\"1,5!\"] fixa HillStation no topo central enquanto os outros lugares se acomodam ao redor, e desfazer e voltar para dot restaura o layout"
+    },
+    "rev:graphviz:story:flowchart.clip.alt": {
+      "h": "05d89f29c88f",
+      "t": "O Graphviz Online com um fluxograma fictício de atraso de voo onde digitar C -> D; conecta Announce a Board ao vivo na prévia, e restaurar o texto original desconecta Board de novo"
+    },
+    "rev:graphviz:story:share.clip.alt": {
+      "h": "87d36aa625fe",
+      "t": "O Graphviz Online com um mapa de rotas circular fictício ao lado de seu editor DOT onde arrastar o mapa e ocultar o editor dá a janela inteira ao mapa, e mostrar o editor de novo restaura a vista dividida"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "O Graphviz Online com um diagrama de rotas fictício de três clusters em layout horizontal LR onde dar dois cliques em LR e digitar TB redesenha os clusters na vertical, e desfazer a digitação restaura o layout horizontal exato"
     }
   }
 }

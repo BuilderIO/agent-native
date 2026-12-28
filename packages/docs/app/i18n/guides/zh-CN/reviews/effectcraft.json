@@ -85,8 +85,8 @@
       "t": "在 EffectCraft 中打开的一部关于北极圈挪威的影片，左侧是发光效果的设置，雪地河流上方是标题，底部是图层"
     },
     "rev:effectcraft:method[0][0]": {
-      "h": "b9f27fe36549",
-      "t": "After Effects 是其自身格式的参考软件，因此我们没有单独测试。它在总体评分中获得满分。"
+      "h": "9312a55f2b27",
+      "t": "After Effects 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:effectcraft:method[1][0]": {
       "h": "cb37f0c55a31",
@@ -137,8 +137,8 @@
       "t": "我们根据 EffectCraft 的文档和源代码核对了它的功能。在 M4 Mac mini 上，我们测试了网页版 (0.26.0) 的 H.264 导出：在 macOS 26.6.2 上手动测试一次，在 27.0.1 上通过脚本测试两次。"
     },
     "rev:effectcraft:method[13][0]": {
-      "h": "ddc3a51fcbd8",
-      "t": "我们用它的 Mac 命令行工具 (0.27.0) 导出了一段透明背景的 ProRes 4444 标题，并用 FFmpeg 检查了它叠加在另一段视频上的效果。用该工具在 CPU 上渲染一段一分钟的 1080p 影片时，峰值约占用 8 GB 内存。我们尚未测量桌面应用的 GPU 渲染情况。"
+      "h": "0ba78dbd829a",
+      "t": "我们用 0.27.0 的 Mac 命令行工具导出了一段三秒的 ProRes 4444 标题。我们在 FFmpeg 中把一帧叠加在一段视频上检查。半透明的条下方能透出背景, 清晰区域保持不变。用这个工具在 CPU 上渲染一部一分钟的 1080p 影片, 内存峰值用量约为 8 GB。我们还没有测量桌面应用中的 GPU 渲染。"
     },
     "rev:effectcraft:method[14][0]": {
       "h": "8ae849f7b3ac",
@@ -181,8 +181,8 @@
       "t": "打开时有 13 个与原项目匹配（共 16 个）"
     },
     "rev:effectcraft:compat.table.row[0].c[1]": {
-      "h": "d878daea1d04",
-      "t": "16 个项目都能打开。3 个项目在嵌套合成设置、预览分辨率或合成尺寸与时长方面存在差异。这些小型文件都不含外部视频素材。"
+      "h": "f491cc06b8bf",
+      "t": "全部 16 个项目都能打开，但没有一个使用外部素材。其中三个项目的嵌套合成、预览分辨率，或合成的大小和时长设置不同。"
     },
     "rev:effectcraft:compat.table.row[1].c[0]": {
       "h": "4093d35c32c3",
@@ -241,20 +241,20 @@
       "t": "CC BY 3.0"
     },
     "rev:effectcraft:story:easing.heading": {
-      "h": "96d41d4ed3a7",
-      "t": "您可以多大程度地控制运动？"
+      "h": "e509622b9e6b",
+      "t": "我能控制标题加速和减速的方式吗？"
     },
     "rev:effectcraft:story:easing.b[0].t[0]": {
-      "h": "c9340593d814",
-      "t": "**你在 After Effects 中常用的许多功能这里都有。** 你可以用关键帧安排每个图层的时间，再在画面下方的图形编辑器中调整它的速度变化。"
+      "h": "8aa2ac5476ff",
+      "t": "与 After Effects 一样，每个图层的时机由关键帧决定。**Graph Editor 让您可以塑造关键帧之间的速度。**"
     },
     "rev:effectcraft:story:easing.b[1].t[0]": {
       "h": "b0422403cf0c",
       "t": "曲线显示物体在每个时刻的移动速度。峰值表示速度最快，平坦的两端表示物体开始和停止移动。"
     },
     "rev:effectcraft:story:easing.b[2].t[0]": {
-      "h": "0430c4e24051",
-      "t": "**如果你不想操作曲线，Easy Ease 可以帮你柔化动画的起始和结束。** 此外还有"
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease 无需编辑曲线即可柔化开头和结尾。这里还有 "
     },
     "rev:effectcraft:story:easing.b[2].t[1]": {
       "h": "dded7da95de0",
@@ -313,20 +313,8 @@
       "t": "可以在自己的视频上叠加标题吗？"
     },
     "rev:effectcraft:story:title-over-video.b[0].t[0]": {
-      "h": "dc61d210b76f",
-      "t": "**可以。** 把标题放在时间轴中视频片段上方，标题就会显示在视频上。"
-    },
-    "rev:effectcraft:story:title-over-video.b[1].img[0].alt": {
-      "h": "9c31b50df739",
-      "t": "EffectCraft 中夕阳下的海港绘图上叠加了白色标题，时间轴中的标题图层位于 harbor.mp4 上方"
-    },
-    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
-      "h": "b14f790e3c67",
-      "t": "**要在其他视频编辑器中添加标题，请将其保存为 ProRes 4444**，这样背景会保持透明。"
-    },
-    "rev:effectcraft:story:title-over-video.b[3].t[0]": {
-      "h": "ed5c18af1608",
-      "t": "我们从命令行导出时成功了。还没有在通过 Get 安装的版本中试过。"
+      "h": "9b55abe55f38",
+      "t": "**位于片段上方图层上的标题会显示在视频上层。**"
     },
     "rev:effectcraft:story:title-over-video.credit[0]": {
       "h": "c707ee4ecc24",
@@ -519,6 +507,18 @@
     "hl:effectcraft[1].source": {
       "h": "8bdfbd742036",
       "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**要在其他视频编辑器中添加标题，请将其保存为 ProRes 4444**，这样背景会保持透明。"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "在我们的标题中, 下方的视频透过一条半透明的条显示出来。我们从命令行导出, 并在 FFmpeg 中合并了片段。我们还没有在通过 Get 安装的版本中尝试这项功能。"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
     }
   }
 }

@@ -458,8 +458,8 @@
       "t": "Meetily et Yogurt téléchargent un modèle qui l'écrit pour vous. Pour Anarlog, vous configurez un programme séparé comme Ollama ou LM Studio, ou utilisez Apple Intelligence sur un Mac pris en charge. Les résumés de Granola sont écrits en ligne."
     },
     "cmp:granola:row:fix-transcript.note": {
-      "h": "f5d630d2e94f",
-      "t": "Dans Anarlog, arrêtez l'enregistrement et choisissez le crayon au-dessus de la transcription. Notre correction et le nom de Jon étaient encore là après un redémarrage. Nous n'avons trouvé aucun moyen de faire ceci dans Yogurt ou Meetily, dont les utilisateurs le demandent depuis March 2026. La page d'aide de Granola indique que vous pouvez copier ou supprimer des parties d'une transcription, mais ne mentionne pas la modification d'un mot."
+      "h": "6946361e504a",
+      "t": "Dans Anarlog, arrêtez l'enregistrement et choisissez le crayon au-dessus de la transcription. Notre correction et le nom de Jon étaient encore là après un redémarrage. Nous n'avons trouvé aucun moyen de faire ceci dans Yogurt ou Meetily, dont les utilisateurs le demandent depuis March 2026. Dans Granola pour Mac 7.971.5, taper sur un mot sélectionné ne l’a pas modifié, et nous n’avons trouvé aucune commande pour modifier la transcription."
     },
     "cmp:granola:row:edit-summary.note": {
       "h": "2e070d07d584",
@@ -692,6 +692,18 @@
     "alt:granola:app:meetily.slides[2].caption": {
       "h": "9b3621036814",
       "t": "Chaque ligne a une heure, mais pas de nom."
+    },
+    "alt:granola:app:meetily.rev.bad[4]": {
+      "h": "dc13d852614a",
+      "t": "**Le résumé automatique n’est pas toujours apparu.** Nous avons enregistré plusieurs fois une réunion fictive de 10 minutes avec Meetily 0.5.1 sur Mac. D’après le journal, deux résumés étaient prêts environ 69 et 79 secondes après le clic sur Arrêter. À deux reprises, nous avons arrêté l’enregistrement depuis la barre des menus et aucun résumé n’est apparu en 11 minutes. Nous ignorons pourquoi. Nous avons eu trop peu d’essais comparables pour noter la vitesse."
+    },
+    "alt:granola:app:meetily.slides[3].clip.alt": {
+      "h": "022c1ce00bd3",
+      "t": "Application bureau Meetily 0.5.1 important localement un enregistrement audio synthétique où la boîte de dialogue d’import affiche une transcription horodatée commençant par The Cedar Workshop budget review, puis revient à l’écran d’accueil Meetily"
+    },
+    "alt:granola:app:meetily.slides[3].alt": {
+      "h": "022c1ce00bd3",
+      "t": "Application bureau Meetily 0.5.1 important localement un enregistrement audio synthétique où la boîte de dialogue d’import affiche une transcription horodatée commençant par The Cedar Workshop budget review, puis revient à l’écran d’accueil Meetily"
     }
   }
 }

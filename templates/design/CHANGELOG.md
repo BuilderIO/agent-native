@@ -3,6 +3,12 @@
 All notable user-facing changes to Design are documented here. Open it any time
 from the command menu (Cmd+K → "What's new") or from Settings.
 
+## 2026-12-26
+
+### Fixed
+
+- Shapes with a different fill in each region, such as a red ring around a white center, now keep every color when you import a .fig file.
+
 ## 2026-12-24
 
 ### Improved
@@ -2195,33 +2201,5 @@ from the command menu (Cmd+K → "What's new") or from Settings.
 - Screens no longer creep taller each time a selection handle reaches the bottom
   edge of a frame — the editor's own overlays are no longer measured as page
   content.
-
-## 2026-09-10
-
-### Added
-
-- Design editor version history: browse and restore saved checkpoints from the top-left menu or Cmd+K.
-
-### Improved
-
-- The Layers panel is denser with smaller text, icons, and row height.
-- Opening or closing the left sidebar (or toggling minimal mode) no longer shifts designs on the canvas.
-- Breakpoint add control keeps a clear gap from the screen edge and shows immediate feedback while adding.
-
-### Fixed
-
-- Clicking a button or other painted text element on the canvas selects that
-  element, not the wrapper the editor puts around its text — so its corner
-  radius, fill and component props are editable again.
-- Exported SVGs no longer break on designs that use Alpine list or conditional blocks.
-- PNG and PDF exports now render text with the design's own webfonts, so highlights, gradients and underlines stay aligned with the text.
-
-### Changed
-
-- Design canvas chrome now overlays instead of resizing the board, so opening or closing the left panel and minimal mode no longer shifts screens on the canvas.
-
-### Removed
-
-- Removed the always-visible design system picker above the design editor chat.
 
 For the full list of updates, see the [changelog folder](./changelog/).

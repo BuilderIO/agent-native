@@ -157,12 +157,12 @@
       "t": "**أعِد ربط الحسابات واضبط الجداول الزمنية من جديد**؛ إذ يعطّل إصدار Agent-Native الجداول الزمنية وتطبيقات الدردشة."
     },
     "rev:openclaw:story:research.heading": {
-      "h": "6ff2876045f4",
-      "t": "هل يمكن لـ OpenClaw إجراء بحث لك؟"
+      "h": "587f38c777dc",
+      "t": "هل يستطيع OpenClaw مقارنة تكاليف السفر وتتبع الأسعار؟"
     },
     "rev:openclaw:story:research.b[0].t[0]": {
-      "h": "7e50f3d6be22",
-      "t": "**يمكنه جمع المعلومات، لكن Manus أفضل في عرضها.** يقارن أحد الأمثلة في وثائق OpenClaw تكلفة زيارة مدينتين، ثم يتابع أسعار التذاكر."
+      "h": "fe42f41bdb92",
+      "t": "**يستطيع OpenClaw مواصلة مراقبة الأسعار بعد مقارنة رحلتين.** تُظهر وثائقه مقارنة تكاليف بين Victoria وVancouver يليها تنبيه عند انخفاض الأسعار."
     },
     "rev:openclaw:story:research.b[1].t[0]": {
       "h": "56a8fd8ab9f3",
@@ -293,8 +293,8 @@
       "t": "."
     },
     "rev:openclaw:story:skills.heading": {
-      "h": "1c3e36c16894",
-      "t": "هل يمكنك تعليم OpenClaw شيئًا جديدًا؟"
+      "h": "76910e9367d4",
+      "t": "هل أستطيع إعادة استخدام مهارة Manus في OpenClaw؟"
     },
     "rev:openclaw:story:skills.b[0].t[0]": {
       "h": "3963bc248715",
@@ -443,14 +443,6 @@
     "gr:reviews/openclaw:Manus:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "لم يُختبر"
-    },
-    "gr:reviews/openclaw:Manus:Performance.s": {
-      "h": "d278293de18f",
-      "t": "طلب Manus تسجيل الدخول، لذا لم نتمكن من تضمينه في اختبار الأوامر المحلية."
-    },
-    "gr:reviews/openclaw:Manus:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "لا يمكن الاختبار بعد"
     },
     "rev:openclaw:story:browser-and-models.heading": {
       "h": "f4b023e651ba",
@@ -681,8 +673,20 @@
       "t": "قائمة أذونات OpenClaw مع خيارات «Agent default» و«Read only» و«Ask me» و«Auto-review» و«Full access»"
     },
     "rev:openclaw:perf": {
-      "h": "9183e173fa67",
-      "t": "سرد Hermes Agent المهارات وفتح /help أسرع. وعاد OpenClaw إلى الرسالة الأخيرة في محادثة طويلة أسرع. قسنا الأوامر المحلية دون أن نطلب من نموذج ذكاء اصطناعي إجابة."
+      "h": "890dd7b9a819",
+      "t": "كان Manus أسرع في إدخال النص في مربع رسائل سطح المكتب. وكان OpenClaw أسرع في تبديل الشاشات. ولم نقس سرعة إجابة أي من المساعدين."
+    },
+    "rev:openclaw:story:skills.clip.alt": {
+      "h": "42cbd0053570",
+      "t": "طرفية Linux في مساحة عمل تجريبية خيالية حيث يُظهر cat ملف demo-notes SKILL.md ويتعرف openclaw skills info demo-notes على المهارة محليًا دون تنفيذ شيء، ثم يعيد clear الموجه النظيف"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].alt": {
+      "h": "e04bb99c27b0",
+      "t": "صفحة Models في Settings في OpenClaw في ملف تعريف محلي معزول تعرض 15 مزودًا مستضافًا غير متصل بما في ذلك OpenAI وAnthropic وGoogle وCopilot فوق قسم Pull a Model المحلي الخاص بـ Ollama وllmman، دون اتصال أي حساب أو إرسال أي موجه"
+    },
+    "rev:openclaw:story:browser-and-models.b[3].img[0].detail": {
+      "h": "f873c1e1b69c",
+      "t": "إعدادات النماذج"
     }
   }
 }

@@ -41,12 +41,12 @@
       "t": "**先准备好团队需要编辑的文件。**开发者可以用编程智能体修改 Open Slide 的源文件。如果同事要打开现有的 PowerPoint 演示文稿，则需要一款能够打开它的应用。\n\nOpen Slide 提供转场效果和演讲者视图。在终端版中，评论可以用来向智能体下达指令，而不是与同事展开讨论。"
     },
     "rev:openslide:takeaway": {
-      "h": "c9a4f93dcbf5",
-      "t": "**选择 Agent-Native 版本**，从示例演示文稿开始并自行修改。**选择终端版本**，让 Claude Code 或 Codex 撰写初稿。\n\n如果您的大部分工作都是从 PPTX 文件开始，请继续使用 PowerPoint。Open Slide 可以导出可编辑文本，但用户反馈称动画会丢失，表格也很难编辑。"
+      "h": "4dd18e569217",
+      "t": "**选择 Agent-Native 版本**，从一份示例演示文稿开始，自己动手修改。**选择终端版本**，让 Claude Code 或 Codex 先帮你写一份初稿。\n\n如果你的工作大多从 PPTX 文件开始，那就保留 PowerPoint。如果客户需要更新图表中的数字，请在 PowerPoint 中构建。我们导出的图表是一张图片。"
     },
     "rev:openslide:feedback": {
-      "h": "16c5757702c5",
-      "t": "Open Slide 的评分涵盖功能、兼容性和开发情况。功能评分会对有使用限制或需要模组的任务给予部分分数。跳过幻灯片和打印讲义的模组可在 Agent-Native 版中使用。我们在 Open Slide 2.6.0 的源代码中没有找到 PowerPoint 导入器。我们尝试在 Agent-Native 版中导入一个 PowerPoint 文件。我们还在 Agent-Native 版的本地构建中，给自己的示例幻灯片固定了一条批注。关于该版本的其他细节来自其源代码。我们根据开发者文档和 Open Slide 的代码核对了其他功能。我们没有让智能体撰写幻灯片，因此关于这方面的描述来自 Open Slide 的文档和用户反馈。开发评分统计最近 12 个完整月份中有发布日期的月份数量；对于较新的应用，则从发布后的第一个完整月份开始计算。引用内容来自 Open Slide 的公开问题列表，用户会在遇到故障时到这里反馈，且这些内容不会影响评分。"
+      "h": "dc19383ff66c",
+      "t": "OpenSlide 的评级涵盖功能、兼容性和开发。功能评级对有局限或需要 mod 的任务给予部分分数。用于跳过幻灯片和打印讲义的 mod 在 Agent-Native 版本中可用。我们在 OpenSlide 2.6.0 的源代码中没有找到 PowerPoint 导入器。我们在 Agent-Native 版本中尝试导入了一个 PowerPoint 文件。我们还把一条评论固定到 Agent-Native 版本本地构建中的自有示例幻灯片上。关于该版本的其余细节来自其源代码。我们根据制作者的文档和 OpenSlide 的代码检查了其他功能。Claude Code 遵循了 OpenSlide 2.6.0 随 CLI 2.0.1 安装的幻灯片编写指南。我们单独检查了导出的 PowerPoint 文件, 与三张幻灯片的测试分开进行。我们没有使用内置的智能体面板。对于开发评级, 我们统计最近 12 个完整月份中有发布记录的月份数, 对于较新的应用, 从上线后的第一个完整月份开始算起。引文来自 OpenSlide 的公开问题列表, 那是出了问题时人们去的地方, 不影响评级。"
     },
     "rev:openslide:desc": {
       "h": "6b440dc88cfa",
@@ -77,24 +77,24 @@
       "t": "**在终端版中，智能体可以添加新幻灯片、文本框和形状。**您也可以手动复制和编辑现有幻灯片。"
     },
     "rev:openslide:v.bad[2]": {
-      "h": "22051881ea01",
-      "t": "**动画和表格在 PowerPoint 中可能损坏。** 两位用户反馈导出时丢了动画，另一位觉得表格很难编辑。"
+      "h": "abbb16a7f1f2",
+      "t": "**在 PowerPoint 中更新表格可能会很麻烦。** 我们的表格被拆成了独立的文本框，图表则变成了一张图片。还有两名用户反映动画丢失了。"
     },
     "rev:openslide:v.bad[3]": {
       "h": "749208a8f112",
       "t": "**使用智能体时，需要保持终端开启。**这种设置需要 Node.js。Agent-Native 支持在本地编辑，无需打开智能体面板。"
     },
     "rev:openslide:method[0][0]": {
-      "h": "1f178504ca86",
-      "t": "PowerPoint 是其自身格式的参照标准，因此我们没有单独测试它。总体评分计为满分。"
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
     },
     "rev:openslide:method[1][0]": {
       "h": "89b8ea548bc2",
       "t": "2026 年 12 月 23 日，我们在 PowerPoint for Mac 16.118 中尝试了宏、更改字体和打印讲义。12 月 24 日，我们又在其中添加了图片和图表。Google 关于与 PowerPoint 对比的说明确认，用户可以在 SharePoint 或 OneDrive 上共同编辑演示文稿。我们没有亲自尝试这一点。"
     },
     "rev:openslide:method[2][0]": {
-      "h": "21beabc8319f",
-      "t": "我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此兼容性评分为零，总评为 D。在另一个方向上，我们在 Chrome 中从 Open Slide 2.6.0 的 Agent-Native 版导出三张文字幻灯片，并在 PowerPoint for Mac 16.118 中检查文字顺序和换行。我们没有测试仅含图片的导出。"
+      "h": "1bb809cb436c",
+      "t": "我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此兼容性一项得分为零，总体评级为 C。反向测试中，我们在 Chrome 中用 Open Slide 2.6.0 的 Agent-Native 版本导出了三张文字幻灯片，并在 PowerPoint for Mac 16.118 中核查了文字顺序和换行情况。我们没有测试纯图片的导出。另外，一份由 Open Slide 核心版 2.6.0 和 CLI 2.0.1 生成的六页演示文稿，在 PowerPoint for Mac 16.118 中打开时没有出现修复提示。我们没有检查 Windows、动画或视频。"
     },
     "rev:openslide:method[3][0]": {
       "h": "d122444353f7",
@@ -141,20 +141,20 @@
       "t": "**Open Slide 无法导入 PowerPoint 演示文稿。**把文件拖进去只会下载一份副本，并不会添加任何幻灯片，所以请做好重建现有幻灯片的准备。"
     },
     "rev:openslide:compat.table.row[1].c[0]": {
-      "h": "4bcb4c0bc1a4",
-      "t": "仅检查文字"
+      "h": "530d8345da7d",
+      "t": "表格会拆成多个框"
     },
     "rev:openslide:compat.table.row[1].c[1]": {
-      "h": "6fe02545807c",
-      "t": "**简单的文本框保持可编辑，但复杂幻灯片未测试。** 三张幻灯片上的 9 个文本框在 PowerPoint 中都保持可编辑，这对复杂版式、表格或动画说明不了太多。"
+      "h": "d654d5b27967",
+      "t": "**文字和形状仍可编辑，但表格和图表不行。** 我们的六页幻灯片在 PowerPoint for Mac 16.118 中打开，没有修复提示，演讲者备注也在。表格变成了分开的框和线，图表变成图片，Mac 上没有的标题字体显示为普通字体。我们没有测试动画。"
     },
     "rev:openslide:story:agent.heading": {
       "h": "30bb2b0d3bce",
       "t": "有多少设计工作可以交给 AI？"
     },
     "rev:openslide:story:agent.body": {
-      "h": "8ef7a276de4a",
-      "t": "**智能体可以根据通俗描述起草幻灯片并修改设计。** 通过终端登录 Claude Code 或 Codex 后，你可以要求换一个更暖的封面，如图。\n\n我们还没有试过这样生成幻灯片。不能打开浏览器的智能体无法检查版式是否贴合。"
+      "h": "239c182c28a8",
+      "t": "**Claude Code 写了六张幻灯片，全部都能在 Open Slide 中打开。** 第一版初稿把项目符号和列表编号隐藏了，所以我们修改了一次样式才把它们找回来。\n\n这六张幻灯片的演讲者备注在 PowerPoint for Mac 中都保留了下来。标题的外观有所不同，因为缺少 Fraunces 字体，PowerPoint 用其他字体替代了它。\n\n我们在终端里使用了 Open Slide 的写作指南。图片展示的是较早版本内置的智能体面板，我们没有测试该版本。"
     },
     "rev:openslide:story:agent.img[0].alt": {
       "h": "92b2ce864315",
@@ -173,16 +173,16 @@
       "t": "智能体如何检查幻灯片"
     },
     "rev:openslide:story:speaker-notes.heading": {
-      "h": "4d5f3afd5ace",
-      "t": "用于演示时效果如何？"
+      "h": "0a84b1c43d1e",
+      "t": "您能把演讲要点留在幻灯片之外吗？"
     },
     "rev:openslide:story:speaker-notes.b[0].t[0]": {
-      "h": "80da4d823559",
-      "t": "**演讲者备注能让您讲解幻灯片，同时避免页面过于拥挤。**如果之后要分享演示文稿，请把日期等关键信息放在幻灯片上，方便读者在没有您讲解时查看。"
+      "h": "6c2fef0cdd41",
+      "t": "**演讲者视图让您可以查看演讲者备注，而不用把备注放在幻灯片上。**如果之后您打算分享这份演示文稿，请把日期等要点保留在幻灯片上，这样读者不用听您讲解也能找到它们。"
     },
     "rev:openslide:story:speaker-notes.b[1].t[0]": {
-      "h": "a709fcc298b7",
-      "t": "视频通话前先排练。一位演讲者反映，退出全屏会结束演讲，并建议在窗口中使用演讲者模式。"
+      "h": "df7de34b7461",
+      "t": "一位演讲者反映，退出全屏后演讲就结束了。该演讲者建议在视频通话时在窗口中打开演讲者模式。"
     },
     "rev:openslide:story:speaker-notes.credit[0]": {
       "h": "9dcdafe8fa18",
@@ -209,24 +209,24 @@
       "t": "Carol M. Highsmith 档案，美国国会图书馆"
     },
     "rev:openslide:story:share-the-deck.heading": {
-      "h": "76e6e0579cc3",
-      "t": "我可以发给客户什么？"
+      "h": "ad0d45fdb6ed",
+      "t": "导出后，客户可以查看或编辑哪些内容？"
     },
     "rev:openslide:story:share-the-deck.b[0].t[0]": {
       "h": "9590f466e7f8",
       "t": "**用于查看时，可以发送网页或 PDF。**Open Slide 的指南建议使用 Chrome 生成 PDF，因为 Safari 无法生成。"
     },
     "rev:openslide:story:share-the-deck.b[1].t[0]": {
-      "h": "3d77cf52fdb3",
-      "t": "**简单的文字幻灯片导出给 PowerPoint 时文字保持可编辑，但表格和动画没有检查。**"
+      "h": "ec29c23c4833",
+      "t": "**你的客户可以在 PowerPoint for Mac 中编辑文字和形状。** 我们对这两者的修改，在保存并重新打开这份六页演示文稿后仍然保留。"
     },
     "rev:openslide:qa[0][0]": {
       "h": "f3e9b810e3f7",
       "t": "可以导出可编辑的 PowerPoint 幻灯片吗？"
     },
     "rev:openslide:qa[0][1]": {
-      "h": "d70a1e434c88",
-      "t": "**文字方面是的。** 我们导出的文本框在 PowerPoint 中保持可编辑。表格和动画没有在 PowerPoint 中检查；已有用户反馈动画丢失、表格难以编辑。"
+      "h": "9b637c5b12e4",
+      "t": "**可以，但仅限于文字和形状。** 在 PowerPoint for Mac 中，表格被拆成了可编辑的文本框，图表变成了一张图片。两名用户反映导出时动画丢失了。我们自己没有检查动画。"
     },
     "rev:openslide:qa[0][2]": {
       "h": "b4533821b7d8",
@@ -409,8 +409,8 @@
       "t": "适合在 Mac、iPhone 或 iPad 上制作精美演讲"
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
-      "h": "c4ac2c64c60a",
-      "t": "在我们的 PowerPoint 试用中，三项任务里有两项太快，无法可靠计时。"
+      "h": "686c96351453",
+      "t": "我们只测试了在 PowerPoint 和 Open Slide 之间切换幻灯片的速度，这项操作太快，无法评分。PowerPoint 的速度评级见我们的 [PowerPoint 对比页面](/apps/alternatives/powerpoint/#performance)。"
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
@@ -433,8 +433,8 @@
       "t": "PowerPoint 可以插入可编辑的表格。Open Slide 没有添加表格的按钮，但您或编程代理可以在幻灯片代码中编写表格。"
     },
     "rev:openslide:story:share-the-deck.b[3].t[0]": {
-      "h": "57ca394b6d31",
-      "t": "两位用户反馈动画丢失，另一位用户遇到了表格编辑问题。如果客户需要在 PPTX 中保留这些元素，请用 PowerPoint 制作演示文稿。"
+      "h": "fa2dc0047e21",
+      "t": "**表格被拆成了独立的文本框。** 你可以逐个编辑每个文本框。图表是一张图片，所以无法在 PowerPoint 中更改其中的数字。"
     },
     "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
       "h": "1b6b90bba488",

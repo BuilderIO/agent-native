@@ -13,8 +13,8 @@
       "t": "Eine kostenlose Alternative zu Microsoft Outlook für E-Mails und Kalender"
     },
     "rev:mailcraft:reason": {
-      "h": "801154d6b329",
-      "t": "MailCraft verbindet das dreiteilige Layout des klassischen Outlook mit schneller lokaler Suche, Posteingangsregeln, Kalenderansichten und dem Import von .pst-Archiven. **Die offene Frage ist dein Arbeitskonto**, denn wir haben Anmeldung, Senden und Meeting-Einladungen in einem echten Konto nicht getestet."
+      "h": "d46f4c3b8989",
+      "t": "MailCraft verbindet das dreispaltige Layout des klassischen Outlook mit schneller lokaler Suche, Posteingangsregeln, Kalenderansichten und .pst-Import über die Befehlszeile. **Ihr Arbeitgeber kann die Anmeldung sperren.** Anmeldung, Senden und Besprechungseinladungen sind mit einem echten Arbeitskonto noch nicht geprüft."
     },
     "rev:mailcraft:headline": {
       "h": "509f56ca98fc",
@@ -37,8 +37,8 @@
       "t": "Funktionen"
     },
     "rev:mailcraft:tradeoff": {
-      "h": "5c488357a692",
-      "t": "**Die Desktop-App von MailCraft wirkt am stärksten, wenn es darum geht, mehrere Posteingänge mit klassischen Outlook-Ordnern, Regeln und .pst-Archivimporten zu verwalten.** Die Entwickler beschreiben eine Ansicht namens All Inboxes und serverseitige Regeln für Microsoft-Konten.\n\nFür ein Arbeitskonto zählen zwei Grenzen: MailCraft kann Anhänge aus verschlüsselten Nachrichten nicht öffnen oder speichern, und die App kann keinen Besprechungsraum buchen."
+      "h": "02fa83df3f49",
+      "t": "**Die Desktop-App von MailCraft wirkt am stärksten, wenn es darum geht, mehrere Posteingänge mit klassischen Outlook-Ordnern und Regeln zu verwalten.** Die Entwickler beschreiben eine Ansicht namens All Inboxes und serverseitige Regeln für Microsoft-Konten.\n\nFür ein Arbeitskonto zählen zwei Grenzen: MailCraft kann Anhänge aus verschlüsselten Nachrichten nicht öffnen oder speichern, und die App kann keinen Besprechungsraum buchen."
     },
     "rev:mailcraft:takeaway": {
       "h": "c439731aa260",
@@ -49,8 +49,8 @@
       "t": "Wir haben die Dokumentation, die Versionshinweise und die Liste bekannter Lücken von MailCraft verwendet, zusammen mit Berichten von Nutzern der App. In der Browser-Edition 0.17.1 haben wir den Befehl zum Importieren von .pst gewählt. MailCraft sagte, der Browser könne die Datei nicht importieren. Wir haben keine Datei ausgewählt und kein Konto verbunden.\n\nAbgesehen von der Geschwindigkeit, die wir unter Linux mit MailCraft 0.19.0 und 100.000 synthetischen Nachrichten gemessen haben, stammen unsere Informationen über die Desktop-App von MailCraft aus der Dokumentation der App. Die Beschreibungen des Builds der Mac-Edition und der Kopie des Browser-Postfachs (einschließlich gespeicherter Entwürfe und des Behaltens des vorhandenen Browser-Postfachs) stammen aus dem Quellcode von Agent-Native Desktop (öffentliche Desktop 0.2.2286), nicht aus Tests mit Live-Konten, und alle Screenshots und Clips von MailCraft zeigen synthetische Beispiel-Mail. Für Outlook haben wir Microsoft-Seiten verwendet, die bis zum 21. Dezember 2026 aufgezeichnet wurden. Für Outlook for Mac 16.118 haben wir die englischen Menübefehle und Kontoooptionen in den Dateien der App geprüft. Wir haben kein Postfach verbunden, keine Nachrichten gesendet und keine Räume gebucht. Berichte im Problemtracker von MailCraft selbst fließen nicht in eine Bewertung ein, weil Menschen dorthin gehen, wenn etwas kaputtgeht. Die Entwickler von MailCraft sind unabhängig von uns, aber wir haben die beiden Mods dafür erstellt. Die hier gezeigten Zitate aus GitHub-Issues sind in der Zählung der Nutzerberichte nicht enthalten."
     },
     "rev:mailcraft:desc": {
-      "h": "31a30dadea91",
-      "t": "MailCraft ist eine kostenlose Mail- und Kalender-App im Stil des klassischen Outlook, mit schneller lokaler Suche und .pst-Import. Sieh dir an, wo die App mit Outlook übereinstimmt und wo sie aufhört."
+      "h": "9d5652d5aba0",
+      "t": "MailCraft ist eine kostenlose E-Mail- und Kalender-App im klassischen Outlook-Stil mit schneller lokaler Suche. Sehen Sie, wo sie Outlook entspricht und wo sie aufhört."
     },
     "rev:mailcraft:v.intro": {
       "h": "bce2ce0831c8",
@@ -61,16 +61,16 @@
       "t": "**Vertrauter Arbeitsbereich des klassischen Outlook.** Ordner, Nachrichtenliste und Lesebereich sitzen nebeneinander, du kannst die Multifunktionsleiste auf eine Zeile verkleinern, und Calendar, Contacts und Tasks leben im selben Fenster."
     },
     "rev:mailcraft:v.good[1]": {
-      "h": "0bb4bc3f48cb",
-      "t": "**Schnelle lokale Suche und .pst-Archivimport.** Die Desktop-App von MailCraft hat 100.000 erfundene Nachrichten unter Linux in weniger als einer Sekunde sortiert und durchsucht, und die Entwickler sagen, dass die App Mail, Kontakte, Kalendereinträge, Aufgaben und Notizen aus Outlook-.pst-Dateien importiert (Notizen haben allerdings noch keinen Viewer, und die App kann keine .pst-Datei zurück speichern)."
+      "h": "e3c2845f0d35",
+      "t": "**Schnelle lokale Suche.** Die Desktop-App von MailCraft hat unter Linux 100.000 erfundene Nachrichten in unter einer Sekunde sortiert und durchsucht, und ihr Befehlszeilenwerkzeug hat E-Mails aus einer Outlook-.pst-Testdatei importiert (zurück als .pst speichern kann sie nicht)."
     },
     "rev:mailcraft:v.good[2]": {
       "h": "3d023cdf4ca2",
       "t": "**Meeting-Planung für Microsoft 365-Arbeitskonten.** Die Desktop-App prüft die freien Zeiten von Kollegen, sendet Einladungen mit Teams-Links, verfolgt Antworten und schlägt eine andere Zeit vor, obwohl du keinen Raum buchen kannst."
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "a325be77fdb3",
-      "t": "**Live-Konten sind in unserer Mac-Edition nicht getestet, und andere Systeme bekommen die Browser-Edition.** Auf einem Mac erstellt Get die native Edition aus dem Quellcode, während ein vorhandenes Browser-Postfach unverändert bleibt; andernorts öffnet Get die Browser-Edition, die Beispiel-Mail und lokale .eml- oder .mbox-Dateien liest, ohne sich mit einem Live-Posteingang zu verbinden."
+      "h": "b3d378f3e0de",
+      "t": "**Außerhalb des Mac öffnet Get ein Browser-Postfach, das sich nicht mit Live-Mail verbinden kann.** Es liest Beispielnachrichten und lokale .eml- oder .mbox-Dateien. Auf einem Mac baut Get die native App aus dem Quellcode und lässt dein Browser-Postfach unangetastet. Live-Konten bleiben in dieser Edition nicht verifiziert."
     },
     "rev:mailcraft:v.bad[1]": {
       "h": "169567419b96",
@@ -97,16 +97,16 @@
       "t": "Eine Woche erfundener Besprechungen im Kalender von MailCraft"
     },
     "rev:mailcraft:perf": {
-      "h": "14c460a61ef6",
-      "t": "**Die Desktop-App von MailCraft war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Das Sortieren und Finden von Nachrichten dauerte dort unter einer Sekunde, gegenüber mehreren Sekunden in Thunderbird.\n\nDie Liste von Thunderbird kann sich noch über eine Sekunde lang verändern, nachdem die Ergebnisse erstmals erscheinen. Der Abstand kann in einem gewöhnlichen Postfach kleiner sein. Wir haben Outlook nicht gestoppt."
+      "h": "e1f036f85e93",
+      "t": "**Die Desktop-App von MailCraft war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Sortieren und Finden von E-Mails dauerte dort unter einer Sekunde, gegenüber mehreren Sekunden in Thunderbird.\n\nDie Liste in Thunderbird kann sich noch über eine Sekunde lang verändern, nachdem Ergebnisse erstmals erscheinen. Der Abstand kann in einem gewöhnlichen Postfach kleiner sein. Outlook war an diesem Linux-Vergleich nicht beteiligt."
     },
     "rev:mailcraft:compat.heading": {
       "h": "23b3b2248a3c",
       "t": "Funktioniert MailCraft mit Gmail, Outlook.com und lokalen Postfächern?"
     },
     "rev:mailcraft:compat.body": {
-      "h": "1f8cfaf99d39",
-      "t": "**Nur Microsoft 365-Konten bekommen die vollständige Meeting-Planung, und wir haben sie nicht getestet.** iCloud-, Fastmail- und Nextcloud-Kalender können angezeigt, aber nicht geändert werden.\n\nDie Deinstallation von MailCraft für Mac löscht lokal von der Mac-Edition gespeicherte Mail, einschließlich importierter Kopien, während dein Browser-Postfach, Server-Mail und gespeicherte Keychain-Passwörter bleiben."
+      "h": "3cdf5ae49cc4",
+      "t": "**MailCraft listet die vollständige Besprechungsplanung nur für Microsoft 365-Arbeitskonten.** Die Live-Planung bleibt nicht verifiziert. iCloud-, Fastmail- und Nextcloud-Kalender können angezeigt, aber nicht geändert werden.\n\nDas Deinstallieren von MailCraft für Mac löscht lokal von der Mac-Edition gespeicherte Mail, einschließlich importierter Kopien, während dein Browser-Postfach, Server-Mail und gespeicherte Schlüsselbund-Passwörter erhalten bleiben."
     },
     "rev:mailcraft:compat.evidence": {
       "h": "49af6c2c05ef",
@@ -145,48 +145,44 @@
       "t": "Bestehende Browser-Nutzer behalten ihr Browser-Postfach und seine Mods unverändert. Nachdem du offene Entwürfe gespeichert und die Mac-Edition beendet hast, kopiert **Bring my mail** dein gespeichertes Browser-Postfach (einschließlich gespeicherter Entwürfe) in die Mac-Edition, bis zu 32 MB pro Postfach; frühere native Kopien bleiben umschaltbar."
     },
     "rev:mailcraft:compat.table.row[2].c[0]": {
-      "h": "050c33dcf070",
-      "t": "Import laut Entwicklerangaben"
+      "h": "f461cdc448dd",
+      "t": "In unserem Test nur per Befehlszeile"
     },
     "rev:mailcraft:compat.table.row[2].c[1]": {
-      "h": "199a7e5a01cf",
-      "t": "Laut MailCraft importiert die Desktop-App E-Mails, Kontakte, Kalendereinträge und Aufgaben aus einer Outlook-.pst-Datei und speichert sie auf deinem Computer. Notizen und Journaleinträge bleiben erhalten, aber es gibt noch keine Ansicht, in der du sie lesen kannst. Eine .pst-Datei kann MailCraft nicht wieder exportieren."
+      "h": "460e7d197e2a",
+      "t": "In Version 0.19.0 auf einem Mac brachte die Auswahl einer .pst im Importfenster nichts ein. Das Befehlszeilenwerkzeug von MailCraft hat aus derselben Datei 7 Nachrichten hinzugefügt. MailCraft kann nicht wieder als .pst speichern."
     },
     "rev:mailcraft:compat.table.row[3].c[0]": {
-      "h": "4a90aa5a8831",
-      "t": "Laut Entwicklerangaben"
+      "h": "7b6532014ad5",
+      "t": "Laut Herstellern"
     },
     "rev:mailcraft:compat.table.row[3].c[1]": {
       "h": "7b0306e2f263",
       "t": "Du bekommst Mail, einen Kalender und Einladungen, mit Frei-/Belegt-Prüfungen, Teams-Links und Antwortverfolgung. Dein Arbeitgeber muss möglicherweise zuerst externe Apps erlauben."
     },
     "rev:mailcraft:story:old-mail.heading": {
-      "h": "08728ce34acc",
-      "t": "Kann ich alte Outlook-Archive oder ein Browser-Postfach übernehmen?"
+      "h": "89a79287683f",
+      "t": "Kann ich ein altes Outlook-Archiv in MailCraft öffnen?"
     },
     "rev:mailcraft:story:old-mail.body": {
-      "h": "96a947de480d",
-      "t": "**In der Desktop-App wird ein Outlook-.pst-Archiv als separate lokale Kopie importiert.** MailCraft kann .ost-Dateien nicht öffnen und keine neue .pst-Datei speichern, und wir haben den Import nicht getestet, also behalte das Originalarchiv.\n\n**Auf einem Mac bleibt dein Browser-Postfach samt seinen Mods unverändert, wenn du von der Browser-Edition umsteigst.** Speichere offene Entwürfe und beende die Mac-Edition, dann wähle **Bring my mail**, um bis zu 32 MB pro Postfach zu kopieren."
+      "h": "eca5f05110bb",
+      "t": "**Importieren Sie ein Outlook-.pst-Archiv über die Befehlszeile.** Die Browser-Version stoppte uns, bevor wir überhaupt eine Datei wählen konnten.\n\nAuf einem Mac übernahm das Importfenster von 0.19.0 nichts aus einer .pst, das Befehlszeilenwerkzeug importierte aber deren E-Mails. Laut MailCraft kann die App keine .ost-Dateien öffnen und keine neue .pst speichern."
     },
     "rev:mailcraft:story:old-mail.img[0].alt": {
       "h": "7e23141b292b",
       "t": "Das Importfenster von MailCraft auf synthetischen Daten, mit Auswahlmöglichkeiten, wohin Mail und Kalender aus einer alten Outlook-.pst-Datei gehen sollen"
     },
-    "rev:mailcraft:story:old-mail.credit[0]": {
-      "h": "e9aa90f48fef",
-      "t": "Importiere deine eigenen Daten mit der Desktop-App."
-    },
     "rev:mailcraft:story:meetings.heading": {
-      "h": "c7c3a416ccfd",
-      "t": "Kann ich meine Besprechungen darüber verwalten?"
+      "h": "999f21557c00",
+      "t": "Welche Konten können Besprechungseinladungen senden?"
     },
     "rev:mailcraft:story:meetings.b[0].t[0]": {
-      "h": "dbd4297d0e65",
-      "t": "**Es hängt davon ab, von welcher Adresse Sie Einladungen versenden.** Mit einem Microsoft 365-Arbeitskonto prüft die Desktop-App, wann Kolleginnen und Kollegen Zeit haben, lädt sie ein, fügt einen Teams-Link hinzu und verfolgt Antworten."
+      "h": "671f2678bed5",
+      "t": "**Verwende ein Microsoft 365-Arbeitskonto für Einladungen und Teams-Links.** Laut MailCraft kann seine Desktop-App prüfen, wann Kollegen frei sind, und ihre Antworten verfolgen."
     },
     "rev:mailcraft:story:meetings.b[1].t[0]": {
-      "h": "a133d3556227",
-      "t": "Die App fragt vor dem Senden von Aktualisierungen oder Absagen. Wir haben dies nicht ausprobiert."
+      "h": "3ab64d87151d",
+      "t": "Wir konnten die Besprechungsdetails ausfüllen und Teilnehmende hinzufügen, ohne uns anzumelden. Wir haben den Entwurf geschlossen, ohne ihn zu senden. MailCraft gibt an, dass vor dem Senden von Aktualisierungen oder Absagen um Bestätigung gebeten wird."
     },
     "rev:mailcraft:story:meetings.b[3].t[0]": {
       "h": "2b04bf7c8179",
@@ -209,8 +205,8 @@
       "t": "Kann ich MailCraft und Outlook gleichzeitig verwenden?"
     },
     "rev:mailcraft:qa[1][1]": {
-      "h": "810e841e9dcc",
-      "t": "**Ja, mit der Desktop-App von MailCraft.** Wenn Ihre E-Mails auf einem Server liegen (Microsoft 365, Gmail), zeigen beide Apps dasselbe Postfach an. Eine importierte .pst-Datei ist eine separate Kopie, und spätere Änderungen werden nicht übernommen."
+      "h": "a68f4797e6ee",
+      "t": "**Ja, mit der Desktop-App von MailCraft.** Liegen Ihre E-Mails auf einem Server (Microsoft 365, Gmail), zeigen beide Apps dasselbe Postfach; eine importierte .pst-Datei ist eine separate Kopie, spätere Änderungen kommen nicht mit. In unserem Mac-Test von 0.19.0 hat nur das Befehlszeilenwerkzeug eine importiert."
     },
     "rev:mailcraft:qa[1][2]": {
       "h": "b9c83815329b",
@@ -317,20 +313,20 @@
       "t": "für den Umzug der E-Mails eines kleinen Unternehmens weg von Microsoft"
     },
     "orig:outlook:perf.summary": {
-      "h": "37bb48823a12",
-      "t": "**MailCrafts Desktop-App war bei allen drei Aufgaben in einem Ordner mit 100,000 Nachrichten schneller.** Das Sortieren nach Absender dauerte eine halbe Sekunde, Thunderbird brauchte etwa 2.6 Sekunden. Das Suchen nach E-Mails eines Absenders dauerte 0.3 Sekunden, Thunderbird brauchte etwa 2.7.\n\nThunderbird zeigte seine ersten Ergebnisse nach etwas mehr als einer Sekunde an, aber die Liste änderte sich weiter. Unsere Zeitmessung lief, bis sie sich nicht mehr änderte.\n\nIn einem normalen Postfach könnte der Unterschied kleiner sein. Outlook haben wir nicht gemessen."
+      "h": "91c11f47c8db",
+      "t": "Outlook zeigte den Posteingang nach dem Start früher an. Thunderbird fand Nachrichten schneller und öffnete sieben heruntergeladene Nachrichten in etwa einem Viertel der Zeit, die Outlook brauchte."
     },
     "orig:outlook:perf.scope": {
-      "h": "6c442352092a",
-      "t": "Medianzeit, bis sich die Nachrichtenliste nicht mehr ändert, je drei Durchläufe · 26. Dezember 2026"
+      "h": "d65fa2873ae4",
+      "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 27. Dezember 2026"
     },
     "orig:outlook:perf.method": {
-      "h": "6e45700557e9",
-      "t": "Am 26. Dezember 2026 haben wir MailCraft 0.19.0 und Thunderbird 162.0 auf demselben virtuellen Linux-Computer ausgeführt (8 Prozessorkerne, Ubuntu 24.04, kein physischer Bildschirm). Beide hatten dieselben 100,000 erfundenen Nachrichten, ohne Konto oder Mailserver. Gemessen haben wir MailCrafts Desktop-App, nicht die Webversion, die Get installiert. Jede App führte jede Aufgabe dreimal abwechselnd aus; gewertet wurde der mittlere Messwert. Für jede Aufgabe erhält eine App ein Zehntel einer Sekunde Zeit, ohne Punkte zu verlieren."
+      "h": "3c349ab9ca09",
+      "t": "Beide Apps verwendeten erfundene E-Mails auf unserem eigenen lokalen Server. Wir starteten jede App nach dem Beenden und stoppten, wenn die Zeilen im Posteingang lesbar waren. Im Archiv suchten wir nach sieben bekannten Nachrichten und öffneten sieben Nachrichten. Wir addierten die Wartezeiten für jede Aufgabe und ließen Pausen zwischen Aktionen aus. Der Schnellfilter von Thunderbird sucht, sobald Text eingeht, also starteten wir seine Stoppuhr, als wir die Suche einfügten. In Outlook drückten wir Return, um jede Suche zu starten."
     },
     "orig:outlook:perf.limits": {
-      "h": "05f6cf6861a4",
-      "t": "MailCraft hat die Nachrichten selbst importiert. Für Thunderbird haben wir die Maildatei in einen lokalen Ordner eines leeren Feed-Eintrags gelegt. Die vollständige Suche erfasst solche Ordner nicht, deshalb haben wir den „Quick Filter“ verwendet, der den geöffneten Ordner durchsucht. Jeder Durchlauf wurde ab dem letzten Klick oder Einfügen gemessen, bis sich die Nachrichtenliste nicht mehr änderte. Diese Regel haben wir ergänzt, nachdem wir bereits einen Messwert für Thunderbird gesehen hatten. Wenn man nur bis zum ersten Erscheinen des Ergebnisses misst, bleiben die Buchstaben gleich. Gemessen haben wir anhand von Bildern im Abstand von 0.05 Sekunden. MailCrafts 0.05 Sekunden zum Öffnen des Ordners bedeuten daher nur, dass die App beim nächsten Bild bereit war. Wir haben keine der beiden Apps auf einem Mac oder Windows-Computer, mit einem echten Konto oder während des Herunterladens von E-Mails getestet."
+      "h": "5d7e0305acb2",
+      "t": "Für Start und Suche verwendeten wir das erste lesbare Bild. Für jede Nachricht maßen wir vom Klick, bis sich der Lesebereich nicht mehr veränderte. Beide Apps hatten den Ordner bereits heruntergeladen. Sie sortierten Nachrichten unterschiedlich, sodass die Nachrichten gleiches Format und gleiche Größe, aber unterschiedlichen Inhalt hatten. Ein entfernter Server könnte die Zeiten verändern. Outlook erreichte 74.78, knapp unter den 75, die für ein B nötig sind. Das Weglassen jeweils einer Runde ergab 74.65 bis 75.59, ein C oder ein B."
     },
     "orig:outlook:perf.evidence": {
       "h": "807d499e54d6",
@@ -352,17 +348,9 @@
       "h": "6cd49c0652e4",
       "t": "Noch nicht testbar"
     },
-    "gr:reviews/mailcraft:Microsoft Outlook:Performance.s": {
-      "h": "a2a1a628d6db",
-      "t": "Wir haben Outlook nicht zeitlich getestet. Unser E-Mail-Test lief unter Linux, und Microsoft bietet seine Outlook-Desktop-App für Windows und Mac an."
-    },
-    "gr:reviews/mailcraft:Microsoft Outlook:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Nicht getestet"
-    },
     "rev:mailcraft:story:meetings.b[2].img[0].alt": {
-      "h": "574a3d03d394",
-      "t": "Eine Woche mit erfundenen Besprechungen im Kalender von MailCraft"
+      "h": "fd16b6a5104e",
+      "t": "Das Fenster „Neue Besprechung“ von MailCraft mit zwei erforderlichen Teilnehmenden und einer halbstündigen Posterbesprechung in Studio B"
     },
     "rev:mailcraft:note:all-inboxes": {
       "h": "5c43be41027f",
@@ -409,8 +397,8 @@
       "t": "Outlook für Mac unterstützt S/MIME mit einem Zertifikat. Die Desktop-App von MailCraft kann E-Mails signieren und verschlüsseln. Dateien, die an eine verschlüsselte Nachricht angehängt sind, können Sie derzeit jedoch noch nicht öffnen oder speichern."
     },
     "rev:mailcraft:note:pst": {
-      "h": "8c32a0e6e498",
-      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Die Desktop-App von MailCraft importiert die Datei, kann aber keine speichern. Die Browser-Edition kann sie nicht importieren."
+      "h": "dd82e3ea5f95",
+      "t": "Outlook für Mac bietet einen Importbefehl für Windows-.pst-Archive. Das Befehlszeilenwerkzeug von MailCraft importiert die E-Mails, aber das Mac-Importfenster übernahm in unserem Test von 0.19.0 nichts. Eine .pst speichern kann die App nicht. Die Browser-Version kann sie nicht importieren."
     },
     "rev:mailcraft:note:m365": {
       "h": "3ced2d55aa3e",
@@ -441,20 +429,20 @@
       "t": "Der eingebaute Demo-Posteingang, kein echtes Postfach."
     },
     "rev:mailcraft:story:daily-triage.heading": {
-      "h": "a6dfb8bfd4f0",
-      "t": "Wie funktioniert die alltägliche Sichtung im Vergleich zu Outlook?"
+      "h": "13afc82c03df",
+      "t": "Wie viel von meinem Outlook-Posteingang wird sich vertraut anfühlen?"
     },
     "rev:mailcraft:story:daily-triage.body": {
-      "h": "43fcc7b5feeb",
-      "t": "**Die klassische dreiteilige Sichtung wird sauber übernommen, mit einer einzeiligen Multifunktionsleiste, wenn du mehr Platz willst.** Du kannst Nachrichten anheften, markieren oder farblich kennzeichnen und Konten unter All Inboxes zusammenführen.\n\n**Die automatische Sortierung braucht mehr manuelle Einrichtung als in Outlook.** Gmail-Konten behalten die Gruppen Promotions und Social von Gmail, während du für andere Konten Regeln erstellst, indem du mit der rechten Maustaste auf einen Absender klickst."
+      "h": "46640f3440e4",
+      "t": "MailCraft behält das dreiteilige Layout von Outlook und bietet eine einzeilige Multifunktionsleiste, um mehr Platz für Mails zu schaffen. Du kannst Nachrichten anheften, kennzeichnen oder farblich codieren und Konten unter All Inboxes zusammenführen.\n\n**Gmail behält seine Gruppen Promotions und Social.** Für andere Konten kannst du mit einem Rechtsklick auf einen Absender eigene Sortierregeln erstellen."
     },
     "rev:mailcraft:story:daily-triage.img[0].alt": {
-      "h": "525e898521b1",
-      "t": "Der Posteingang von MailCraft mit der auf eine Zeile reduzierten Multifunktionsleiste, der ein geöffnetes synthetisches Meeting-Update mit hoher Wichtigkeit im Lesebereich zeigt"
+      "h": "7812bd866088",
+      "t": "Das Durchscrollen der Beispielnachrichten in MailCraft hält die geöffnete E-Mail auf der rechten Seite im Blick."
     },
     "rev:mailcraft:story:daily-triage.img[0].detail": {
-      "h": "99cdd31b403c",
-      "t": "Reduzierte Multifunktionsleiste"
+      "h": "92dc6202312b",
+      "t": "Demo-Postfach (0.17.1)"
     },
     "rev:mailcraft:compat.table.row[4].c[0]": {
       "h": "9712d240a3df",
@@ -463,6 +451,18 @@
     "rev:mailcraft:compat.table.row[4].c[1]": {
       "h": "b89df61c4ee6",
       "t": "Outlook.com ruft E-Mails und Kalender ab, aber viele neuere Konten können keine E-Mails senden und Einladungen kommen möglicherweise nie an. Gmail ruft E-Mails ab, aber keine Kontakte, und kann Einladungen nicht per E-Mail versenden. Den Kalender können Sie über einen Weblink ansehen, aber nicht ändern. Entwürfe bleiben auf diesem Computer."
+    },
+    "rev:mailcraft:story:meetings.b[2].img[0].detail": {
+      "h": "0b20c69fc7ee",
+      "t": "Lokaler Kalender"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].alt": {
+      "h": "525e898521b1",
+      "t": "Der Posteingang von MailCraft mit der auf eine Zeile reduzierten Multifunktionsleiste, der ein geöffnetes synthetisches Meeting-Update mit hoher Wichtigkeit im Lesebereich zeigt"
+    },
+    "rev:mailcraft:story:daily-triage.img[1].detail": {
+      "h": "99cdd31b403c",
+      "t": "Reduzierte Multifunktionsleiste"
     }
   }
 }

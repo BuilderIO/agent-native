@@ -5,6 +5,7 @@ import { HydratedRouter } from "react-router/dom";
 
 import { preloadDocBlocksContent } from "./components/doc-block-renderer";
 import { installAppLinkAttribution } from "./components/marketing-attribution";
+import { loadGuides } from "./components/store-site/guides/load";
 
 installRouteChunkRecovery();
 // Before hydration, so an app link followed while the page loads still
@@ -20,6 +21,15 @@ async function hydrate() {
     } catch (error) {
       console.error("Docs visual block renderer failed to preload", error);
     }
+  }
+
+  try {
+    // The server's HTML stays up until the page's own guides arrive.
+    await loadGuides(window.location.pathname);
+  } catch (error) {
+    // Hydrating without them would replace a readable page with an error.
+    console.error("This page's guide failed to load", error);
+    return;
   }
 
   hydrateRoot(document, <HydratedRouter />);

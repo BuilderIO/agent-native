@@ -40,8 +40,9 @@ function loadApp(slug: string) {
   });
 }
 
-it("navigates to a Store app with local data only", () => {
-  const result = clientLoader({
+// oracle-change: a client navigation now loads the page's guides first.
+it("navigates to a Store app with local data only", async () => {
+  const result = await clientLoader({
     params: { slug: "figcraft" },
     request: new Request("https://www.agent-native.com/apps/store/figcraft/"),
   });

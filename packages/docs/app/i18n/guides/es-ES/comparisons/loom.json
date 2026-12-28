@@ -257,8 +257,8 @@
       "t": "Qué puedes esperar"
     },
     "alt:loom:compat.table.row[0].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "02a7fbc9742c",
+      "t": "Importador en Cap Pro"
     },
     "alt:loom:compat.table.row[0].c[1]": {
       "h": "599dc5ec71ca",
@@ -269,8 +269,8 @@
       "t": "Cap incluye un importador de Loom en Cap Pro para vídeos individuales y migraciones grandes, y recomienda conservar Loom hasta comprobar que se ha completado cada importación. **El plan gratuito es solo para uso personal.**"
     },
     "alt:loom:compat.table.row[1].c[0]": {
-      "h": "51e3a01219f2",
-      "t": "No probado"
+      "h": "1a3a3e687e3c",
+      "t": "Videos públicos con MP4"
     },
     "alt:loom:compat.table.row[1].c[1]": {
       "h": "d281daf6999a",
@@ -525,8 +525,8 @@
       "t": "Visibilidad predeterminada de las grabaciones en Clips"
     },
     "orig:loom:perf.summary": {
-      "h": "a8e1051996d9",
-      "t": "Cap exportó un vídeo de 20 segundos en 1.55 segundos y Clips tardó 12.93 segundos. Ambas crearon un vídeo nuevo. Clips generó el archivo más pequeño, 6.3 MB frente a 18.5 MB. Importar un vídeo de dos minutos llevó algo menos de diez segundos en ambas aplicaciones."
+      "h": "d4c09a7cd638",
+      "t": "La herramienta de línea de comandos de Cap exportó un video de 20 segundos aproximadamente ocho veces más rápido que Clips. Clips creó un archivo más pequeño, 6.3 MB frente a 18.5 MB. Ambas aplicaciones tardaron poco menos de diez segundos en importar un video de dos minutos."
     },
     "orig:loom:perf.scope": {
       "h": "81174657f166",
@@ -545,16 +545,16 @@
       "t": "Mediana de cuatro exportaciones y tres ejecuciones por cada tarea restante · Mac · 27 de diciembre de 2026"
     },
     "cmp:loom:trial.summary": {
-      "h": "a8e1051996d9",
-      "t": "Cap exportó un vídeo de 20 segundos en 1.55 segundos y Clips tardó 12.93 segundos. Ambas crearon un vídeo nuevo. Clips generó el archivo más pequeño, 6.3 MB frente a 18.5 MB. Importar un vídeo de dos minutos llevó algo menos de diez segundos en ambas aplicaciones."
+      "h": "d4c09a7cd638",
+      "t": "La herramienta de línea de comandos de Cap exportó un video de 20 segundos aproximadamente ocho veces más rápido que Clips. Clips creó un archivo más pequeño, 6.3 MB frente a 18.5 MB. Ambas aplicaciones tardaron poco menos de diez segundos en importar un video de dos minutos."
     },
     "cmp:loom:trial.method": {
       "h": "5b1a2c0fe43d",
       "t": "Utilizamos vídeos sintéticos en 720p a 30 fotogramas por segundo en un Mac M4 con 16 GB de memoria y macOS 26.3.1. Clips se ejecutó en Chrome 159 con su servidor y su almacenamiento en el mismo Mac. Para la exportación básica utilizamos la línea de comandos integrada de Cap 0.7.1 en Maximum y Export MP4 en Clips. Medimos ambos hasta que el archivo nuevo estuvo completo. Medimos la importación hasta que apareció el primer fotograma. Para la tercera tarea recortamos los cinco primeros segundos y exportamos los 15 restantes. Usamos una pista de audio silenciosa en ambas aplicaciones porque Clips no pudo recortar un vídeo sin pista de audio. Informamos de ese error. La exportación cuenta en dos de las tres tareas. Incluso con la puntuación completa en una tercera tarea diferente, Clips obtendría como máximo 49.8, seguiría siendo una D. Alternamos el orden tras la práctica y utilizamos el tiempo intermedio. La primera exportación de Cap fue lenta. Conservamos las cuatro exportaciones de cada aplicación, incluida la variación del 74% en los tiempos de Cap, y las tres ejecuciones de cada tarea restante."
     },
     "cmp:loom:trial.gn[Loom]": {
-      "h": "f3f1e9405663",
-      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. Su nota principal viene de la edición frente a Cap."
+      "h": "039d88dd4483",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. La nota de Cap cubre la grabación en comparación con Loom."
     },
     "cmp:loom:trial.gn[Cap]": {
       "h": "e08b3e35c279",
@@ -565,8 +565,8 @@
       "t": "Clips generó un archivo más pequeño. La exportación cuenta doble, pero Clips seguiría obteniendo una D incluso con la puntuación completa en una tercera tarea diferente."
     },
     "cmp:loom:add[0].summary": {
-      "h": "d30ba8019979",
-      "t": "En Linux, Cap importó la grabación en 37.2 segundos y Clips tardó 94.8. Ocho saltos llevaron 4.7 segundos en Cap y 5.9 en Clips. Los tiempos de salto variaron un 20% y un 21%, respectivamente."
+      "h": "330c5d117adb",
+      "t": "En Linux, Cap importó la grabación en mucho menos de la mitad del tiempo que necesitó Clips. Saltar por el video fue una decisión más ajustada. Cap terminó ocho saltos aproximadamente un segundo antes, pero los tiempos variaron un 20% en Cap y un 21% en Clips."
     },
     "cmp:loom:add[0].method": {
       "h": "cc889737c295",
@@ -593,40 +593,60 @@
       "t": "Grabación en línea · Cinco rondas en un Mac · 27 de diciembre de 2026"
     },
     "cmp:loom:add[1].summary": {
-      "h": "608417b39c03",
-      "t": "Clips empezó a grabar un poco antes, en 4.5 segundos frente a los 4.9 de Loom. Loom reprodujo la grabación antes después de que paráramos (5.7 segundos frente a 6.9) y la volvió a abrir en la mitad de tiempo (1.8 segundos frente a 3.6)."
+      "h": "8617c9bf7bcb",
+      "t": "En línea, Clips empezó a grabar un poco antes. Loom fue más rápido a la hora de compartir. La grabación estuvo lista para reproducir aproximadamente un segundo antes, y volver a abrirla llevó la mitad de tiempo."
     },
     "cmp:loom:add[1].method": {
       "h": "8c9f80e7a629",
       "t": "Utilizamos ambos servicios en línea en Chrome 159 en un Mac M4 de 16 GB con macOS 27.3 y 650 Mbps de subida. Grabamos la misma pestaña sin audio ni cámara. Loom nos dio una prueba automática y solo utilizamos funciones del plan gratuito. Cronometramos Share desde la cuenta atrás hasta el inicio de la grabación, Stop desde la subida y el procesamiento hasta el primer fotograma en movimiento, y la reapertura en una pestaña nueva hasta la reproducción. Alternamos qué aplicación iba primero. Tras tres rondas, Loom obtuvo 97.5 (A) y Clips 72.1 (C). Añadimos dos rondas porque los tiempos variaban. Los tiempos de parada de Loom variaron un 22.7%. En Clips, la variación fue del 33.5% al empezar, del 17.0% al parar y del 72.0% al reabrir (de 3.1 a 5.6 segundos). Al dejar fuera una ronda cada vez, Clips queda entre 73.6 y 77.1, cruzando el límite entre C y B. Utilizamos el tiempo central de las cinco rondas para cada tarea."
     },
     "cmp:loom:add[1].gn[Loom]": {
-      "h": "f3f1e9405663",
-      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. Su nota principal viene de la edición frente a Cap."
+      "h": "039d88dd4483",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. La nota de Cap cubre la grabación en comparación con Loom."
     },
     "cmp:loom:add[1].gn[Agent-Native Clips]": {
-      "h": "3e548686dd9d",
-      "t": "La tabla principal utiliza la prueba independiente de edición de vídeo frente a Cap."
+      "h": "039d88dd4483",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. La nota de Cap cubre la grabación en comparación con Loom."
     },
     "cmp:loom:add[2].scope": {
+      "h": "da91f3222bcc",
+      "t": "Tres rondas en un Mac · 27 de diciembre de 2026"
+    },
+    "cmp:loom:add[2].summary": {
+      "h": "a668038df694",
+      "t": "**Cap empezó a grabar antes y reprodujo el vídeo antes en ambas ocasiones.** Cap guarda en el Mac. Loom sube la grabación, y su tiempo de inicio incluye una cuenta atrás. La calificación de Loom en la tabla procede de su comparación independiente con Clips."
+    },
+    "cmp:loom:add[2].method": {
+      "h": "e7109f62b867",
+      "t": "Grabamos el mismo informe animado sin sonido ni cámara en un Mac M4 con macOS 27.3. Cap Studio 0.7.1 se ejecutó localmente. Loom se ejecutó en Chrome 159 con una prueba usando solo funciones gratuitas. Cronometramos Start o Share hasta que empezara la grabación, Stop y luego Play hasta que la imagen se moviera, y abrir el archivo o enlace guardado y luego pulsar Play hasta que la imagen se moviera. Dejamos fuera la grabación en sí. Comprobamos la reproducción de Cap aproximadamente cada 150 milisegundos, lo que solo puede hacer que parezca más lenta. Los tiempos de reapertura de Loom oscilaron entre 1.74 y 2.62 segundos, una diferencia del 50% respecto a la mediana. Mantuvimos las tres rondas. Incluso sin su cuenta atrás de tres segundos, Loom seguiría obteniendo una D."
+    },
+    "cmp:loom:add[2].metric": {
+      "h": "dd89ddec49f8",
+      "t": "Grabación local con Cap y en línea con Loom"
+    },
+    "cmp:loom:add[3].scope": {
       "h": "1b6639cec41b",
       "t": "Clips local frente a Loom en línea · Tres rondas en un Mac · 27 de diciembre de 2026"
     },
-    "cmp:loom:add[2].gn[Loom]": {
-      "h": "9acf7954450f",
-      "t": "Clips es nuestro. Su servidor se ejecutaba en el Mac de prueba, así que no tuvo que esperar a internet. Loom utilizó su servicio en línea, y su tiempo de inicio incluye la cuenta atrás."
+    "cmp:loom:add[3].summary": {
+      "h": "14b175223e11",
+      "t": "Con Clips ejecutándose localmente, la grabación empezó aproximadamente un segundo y medio antes que en Loom en línea. Después de pulsar Detener, la espera para ver la grabación fue de menos de la mitad en Clips."
     },
-    "cmp:loom:add[2].summary": {
-      "h": "43128df847fb",
-      "t": "Clips empezó a grabar en 3.4 segundos y Loom en 5.0. Después de parar, la grabación se reprodujo en 2.1 segundos en Clips y en 5.4 segundos en Loom."
-    },
-    "cmp:loom:add[2].method": {
+    "cmp:loom:add[3].method": {
       "h": "a6d480f7b663",
       "t": "Grabamos el mismo informe de muestra animado en Chrome 159 en un Mac M4 de 16 GB con macOS 26.6.2, sin cámara ni micrófono. Cronometramos desde Share hasta que empezó la grabación, desde Stop hasta el primer fotograma en movimiento y desde la reapertura en una pestaña nueva hasta la reproducción. Alternamos qué aplicación iba primero. Cuenta el valor intermedio de las tres ejecuciones. Los tiempos variaron menos de un 13%. Utilizamos solo funciones del plan gratuito durante la prueba automática de Loom."
     },
-    "cmp:loom:add[2].gn[Agent-Native Clips]": {
-      "h": "3e548686dd9d",
-      "t": "La tabla principal utiliza la prueba independiente de edición de vídeo frente a Cap."
+    "cmp:loom:add[3].gn[Loom]": {
+      "h": "9acf7954450f",
+      "t": "Clips es nuestro. Su servidor se ejecutaba en el Mac de prueba, así que no tuvo que esperar a internet. Loom utilizó su servicio en línea, y su tiempo de inicio incluye la cuenta atrás."
+    },
+    "cmp:loom:add[3].gn[Agent-Native Clips]": {
+      "h": "0cee2afab961",
+      "t": "La tabla principal muestra la nota de grabación frente a Loom."
+    },
+    "cmp:loom:speed[Agent-Native Clips]": {
+      "h": "039d88dd4483",
+      "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. La nota de Cap cubre la grabación en comparación con Loom."
     }
   }
 }

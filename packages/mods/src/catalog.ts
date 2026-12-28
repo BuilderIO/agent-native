@@ -30,7 +30,7 @@ export interface Proof {
   payload: string;
   recipe: "desktop" | "upstream";
 }
-interface Source {
+export interface Source {
   proof?: Proof;
   id: string;
   base: string;
@@ -134,7 +134,7 @@ export function catalogData(input: unknown) {
 // Limit the silence, not the total time. A slow connection can finish a large
 // patch, and a dead one still fails quickly. Race each read, because Node's
 // fetch can ignore an abort once the body is streaming.
-async function download(url: string) {
+export async function download(url: string) {
   const stop = new AbortController();
   async function arrive<T>(work: Promise<T>) {
     let timer;

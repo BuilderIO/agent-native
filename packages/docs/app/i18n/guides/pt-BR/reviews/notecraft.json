@@ -169,8 +169,8 @@
       "t": "Nem as seções protegidas por senha nem as datas originais das páginas são mantidas na importação."
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "Nenhuma encontrada"
+      "h": "3397774f9fef",
+      "t": "Nenhum caminho de volta encontrado"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "O relato sobre problemas com a palma da mão e o botão da caneta"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "O NoteCraft consegue encontrar minhas anotações de novo?"
+      "h": "43fed2711ea2",
+      "t": "Posso pesquisar entre páginas sem perder meu lugar?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",
@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "Não testado"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "Não fizemos login no OneNote, portanto não tínhamos nenhum caderno lá para cronometrar."
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Não testado"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "Apenas 1 avaliação pública até agora."
@@ -365,8 +357,8 @@
       "t": "O Homebrew lista uma nova versão do OneNote para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**O NoteCraft abriu a nota em cerca de um quarto de segundo. O AFFiNE levou 17,5 segundos.** Uma nota inventada de cerca de 176.000 palavras; notas mais curtas podem parecer bem mais próximas. O NoteCraft salvou a nota inteira, mas sua cópia em texto simples deixou de fora todas as 1.332 palavras das tabelas, então cronometramos a exportação HTML."
+      "h": "29a97bb1ce11",
+      "t": "**O NoteCraft colou uma nota de 176,000 palavras em cerca de um quinto de segundo.** O OneNote precisou de pouco mais de três segundos. Cortar a nota inteira e desfazer o corte também levou um quinto de segundo ou menos no NoteCraft. Cada um levou cerca de um segundo e meio no OneNote.\n\n**O NoteCraft abriu a nota inteira quase imediatamente. No AFFiNE, a espera foi de quase 18 segundos.** A diferença pode ser menor com notas do dia a dia do que com este exemplo de 176,000 palavras. Escolha HTML para manter o texto de tabelas no NoteCraft. A nota salva estava completa, mas a exportação em texto simples perdeu todas as 1,332 palavras de suas tabelas. O tempo de exportação aqui é para HTML."
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -383,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "Usamos o NoteCraft 0.0.42 em um Mac em dezembro de 2026 com notas nossas. Também executamos sua ferramenta de importação em cinco blocos de cursos que alunos compartilharam publicamente e abrimos um deles no NoteCraft. Em 24 de dezembro de 2026, experimentamos o NoteCraft 0.0.34 no Agent-Native Desktop 0.2.2099 em um Mac. Encerramos e reabrimos, clicamos em File e tentamos exportar um bloco de notas."
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "O NoteCraft Desktop 0.0.42 com um caderno fictício de cinco páginas aberto onde digitar Aurora em Search all pages abre a lista suspensa de resultados ao lado da página destacando o trecho closing-notes correspondente entre cinco correspondências, e limpar a pesquisa volta à página aberta"
     }
   }
 }

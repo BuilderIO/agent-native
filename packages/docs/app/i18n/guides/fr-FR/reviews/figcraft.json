@@ -121,8 +121,8 @@
       "t": "**FigCraft semblait nettement plus rapide sur un grand design**, surtout à l'ouverture d'un fichier lourd ou à la duplication de dizaines d'objets à la fois. OpenPencil mettait plus longtemps à s'ouvrir, et Agent-Native Design (que nous créons) marquait la plus longue pause pendant la duplication.\n\n**Exporter un grand PNG semblait rapide dans les trois**, avec peu de différence entre eux. Agent-Native Design enregistre les changements au fur et à mesure du dessin, tandis que FigCraft et OpenPencil enregistrent quand vous le faites."
     },
     "rev:figcraft:method[0][0]": {
-      "h": "30bef1721906",
-      "t": "Figma sert de référence pour son propre format. Nous ne l’avons donc pas testé séparément. Il obtient la note maximale dans Global."
+      "h": "b075618d4baa",
+      "t": "Figma sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
     },
     "rev:figcraft:method[1][0]": {
       "h": "39a5b61baa64",
@@ -269,12 +269,12 @@
       "t": "Pouvez-vous modifier un bouton partout où il apparaît ?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "656ca2019b4e",
-      "t": "**Modifiez un bouton et ses copies liées se mettent à jour dans tout le fichier.** Passer le bouton principal ci-dessous du blanc à l'orange met à jour les quatre cartes produit en une fois."
+      "h": "f35ef054653c",
+      "t": "Nous avons fait passer le bouton principal du blanc à l’orange. **Les quatre cartes produits ont toutes pris le changement en une fois.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
-      "h": "661f6548211e",
-      "t": "**Pour un bouton utilisé dans plusieurs fichiers, choisissez les bibliothèques d’équipe de Figma.** Ici, les copies liées se mettent à jour dans un même design, mais vous ne pouvez pas publier la modification dans d’autres fichiers."
+      "h": "7d92cff03ded",
+      "t": "FigCraft ne maintient la synchronisation de ces copies qu’au sein d’un même fichier. Les bibliothèques d’équipe de Figma vous permettent de publier le changement dans d’autres fichiers."
     },
     "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
       "h": "e6c6596ce800",
@@ -533,8 +533,8 @@
       "t": "Nous avons chronométré OpenPencil 0.18.0 (son application Mac) et FigCraft 0.20.0 (dans Chrome 159) le 25 déc. 2026, sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2), sans connexion Internet. Le test portait sur une création de 9,704 calques et 36 images : les petits fichiers peuvent donc donner des résultats plus proches. FigCraft a été lancé depuis une copie locale ; les temps n’incluent donc pas le chargement de l’application web. Chaque application a effectué chaque tâche trois fois. Les temps d’ouverture d’OpenPencil étaient très éloignés, alors les deux applications ont ouvert la création deux fois de plus. Le temps médian est retenu. Chaque application reçoit un dixième de seconde par tâche, sans déduction."
     },
     "orig:figma:perf.limits": {
-      "h": "3a7538203c91",
-      "t": "Le temps d’ouverture commence au moment où nous transmettons le fichier (19.6 MB, 36 images) et se termine quand la page est entièrement dessinée. Le temps de duplication va de Cmd+D jusqu’à ce que les deux copies soient dessinées et que plus rien ne change dans la fenêtre. L’exportation additionne deux temps d’attente : de la commande Export jusqu’à l’affichage de la fenêtre d’exportation, puis du clic sur Enregistrer jusqu’à l’écriture du fichier. La première ouverture par OpenPencil a pris 15.8 secondes, les quatre suivantes 12.4 à 12.7. OpenPencil a remplacé cinq polices absentes du Mac. FigCraft a approximé certains styles de lignes vectorielles et filtres d’image. Cinq des 75 objets de la maquette sont masqués. OpenPencil les duplique aussi, FigCraft les omet. FigCraft aurait également ignoré 23 objets verrouillés, alors nous les avons déverrouillés avant le chronométrage. Une personne a comparé les images de la page entière et de cinq cadres dans les deux applications, sans connaître les temps. D’après les images, rien ne manquait. Nous mesurons à partir des images de la fenêtre. Les images de FigCraft sont apparues avec jusqu’à 0.9 seconde d’écart pendant l’ouverture du fichier ; il est donc possible que l’application ait terminé un peu plus tôt que ne l’indique son temps. En retenant le moment le plus précoce possible, les deux notes restent les mêmes. Quel que soit le tour unique que nous retirons, FigCraft est plus rapide pour les trois tâches et les deux notes restent les mêmes. Nous avons vérifié que l’application était au premier plan avant nos actions, mais nous n’avons pas enregistré l’écran en continu ; une brève interruption aurait donc pu passer inaperçue."
+      "h": "092a25b74163",
+      "t": "Les résultats couvrent un design sur un Mac. FigCraft et Agent-Native Design tournaient localement dans Chrome, et OpenPencil tournait comme application Mac. La note de Figma ne couvre que l’affichage."
     },
     "orig:figma:perf.evidence": {
       "h": "807d499e54d6",

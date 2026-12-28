@@ -92,13 +92,9 @@
       "h": "63db6670c378",
       "t": "Shotcut에서 여행 영상을 열어 둔 화면. 왼쪽에는 대비 필터가 있고, 미리보기에는 눈 덮인 피오르와 Arctic Norway라는 제목이 보이며, 타임라인에는 제목, 영상, 음악이 놓여 있습니다."
     },
-    "rev:shotcut:slides[2].alt": {
-      "h": "e263fb3247cb",
-      "t": "가상의 페리 클립을 15초 세로 영상으로 내보낸 Shotcut 화면."
-    },
     "rev:shotcut:method[0][0]": {
-      "h": "f362275f2191",
-      "t": "Premiere Pro는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점을 받습니다."
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:shotcut:method[1][0]": {
       "h": "4ca5efd418ee",
@@ -209,8 +205,8 @@
       "t": "각 형식별로 하나씩 시도했을 때 저희 파일 중 편집으로 열린 것은 없었습니다. EDL과 OpenTimelineIO 가져오기는 예정되어 있으므로, 현재로서는 **푸티지와 완성된 동영상만 넘어갑니다**."
     },
     "rev:shotcut:compat.table.row[2].c[0]": {
-      "h": "9f47a18ae11e",
-      "t": "제작사가 안내한 제한 사항"
+      "h": "afc2e6af09e6",
+      "t": "비디오 트랙 하나의 컷"
     },
     "rev:shotcut:compat.table.row[2].c[1]": {
       "h": "dc7132f6f40c",
@@ -261,8 +257,8 @@
       "t": "Shotcut으로 TikTok이나 Reels용 세로 영상을 만들 수 있습니까?"
     },
     "rev:shotcut:story:vertical.b[0].t[0]": {
-      "h": "2b33b087c958",
-      "t": "**네. 세로 프로젝트에서는 각 와이드 샷을 확대해 프레임을 채웁니다.** Shotcut이 피사체를 대신 찾아 주지는 않으므로 샷마다 직접 배치해야 합니다."
+      "h": "dcdc7e16a141",
+      "t": "세로 프로젝트에서는 와이드 샷을 각각 확대해 프레임을 채웁니다. **Shotcut이 피사체를 대신 찾아주지는 않으므로**, 모든 샷을 직접 배치해야 합니다."
     },
     "rev:shotcut:story:vertical.b[1].t[0]": {
       "h": "ea6253596a99",
@@ -301,8 +297,8 @@
       "t": "Shotcut이 움직이는 피사체를 추적할 수 있습니까?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "846b935b158c",
-      "t": "**네. 상자를 그어 주자 Motion Tracker가 저희 클립 전반에서 빨간 오두막을 따라갔습니다.** "
+      "h": "3aaff895b887",
+      "t": "빨간 오두막 주변에 상자를 그렸습니다. **Motion Tracker가 클립을 가로질러 그 오두막을 따라갔습니다.** "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
@@ -528,18 +524,6 @@
       "h": "f83d298e6751",
       "t": "평가하지 않음"
     },
-    "rev:shotcut:slides[2].clip.alt": {
-      "h": "e263fb3247cb",
-      "t": "가상의 페리 클립을 15초 세로 영상으로 내보낸 Shotcut 화면."
-    },
-    "rev:shotcut:slides[3].alt": {
-      "h": "13a1e61f106b",
-      "t": "미리보기 화면에서 가상의 페리 설문 클립 위 한 지점을 추적하는 Shotcut 화면."
-    },
-    "rev:shotcut:slides[3].clip.alt": {
-      "h": "13a1e61f106b",
-      "t": "미리보기 화면에서 가상의 페리 설문 클립 위 한 지점을 추적하는 Shotcut 화면."
-    },
     "hl:shotcut[0].text": {
       "h": "977b5d63b7e2",
       "t": "완벽하게 안정적이었을 뿐만 아니라 1080p60fps에서도 편집 경험이 훌륭했습니다."
@@ -585,12 +569,12 @@
       "t": "Kevin MacLeod"
     },
     "rev:shotcut:story:timeline-and-filters.heading": {
-      "h": "b3294bf28e9b",
-      "t": "Shotcut에서 다중 트랙 편집은 어떻게 동작합니까?"
+      "h": "e987b2d110c9",
+      "t": "Shotcut이 편집부터 내보내기까지 멀티트랙 영화를 처리할 수 있나요?"
     },
     "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
-      "h": "8d9ab6e9814b",
-      "t": "**제목, 디졸브, 색상, 음악 모두 타임라인 하나에 맞지만 내보내기는 느립니다.** 5분짜리 영화는 같은 Mac의 Final Cut Pro보다 내보내는 데 약 네 배 오래 걸렸습니다."
+      "h": "c52e8f158226",
+      "t": "제목, 디졸브, 색상, 음악이 모두 한 타임라인에 들어갑니다. **저희의 5분짜리 영화는 같은 Mac에서 Final Cut Pro보다 내보내는 데 약 네 배 오래 걸렸습니다.**"
     },
     "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
       "h": "c2a9603cd6d0",
@@ -662,7 +646,7 @@
     },
     "rev:shotcut:story:tracking.b[1].img[0].detail": {
       "h": "814eec7ed5f4",
-      "t": "초록색 상자가 오두막을 따라갑니다"
+      "t": "초록색 상자가 오두막을 따라가고 있습니다"
     },
     "rev:shotcut:story:sound.b[2].img[0].alt": {
       "h": "9f6597e076d9",
@@ -682,19 +666,59 @@
     },
     "rev:shotcut:story:vertical.b[2].img[0].alt": {
       "h": "adc9f8c7b5fb",
-      "t": "Shotcut에서 오로라를 세로로 촬영한 영상과 This is what aurora looks like from above라는 문구"
+      "t": "Shotcut에서 오로라를 담은 세로 동영상입니다. 화면에는 This is what aurora looks like from above라는 문구가 보입니다."
     },
     "rev:shotcut:story:vertical.b[2].img[0].detail": {
       "h": "0d676b1c21f4",
-      "t": "세로 프로젝트에 화면을 채우도록 확대된 가로 클립"
+      "t": "넓은 클립을 확대해 채운 세로 프로젝트"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
-      "h": "d09c46d31616",
-      "t": "macOS에서 Shotcut 26.11.15가 타임라인에 등급이 조정된 해안선 타이틀 카드를 표시하고 있으며, Jobs 패널에서는 완료된 내보내기를 확인하고 있다."
+      "h": "74c42656f29b",
+      "t": "macOS에서 실행 중인 Shotcut 26.11.15로, 타임라인에 해안선 타이틀 카드가 보이고 Jobs 패널에서 완료된 내보내기가 확인된 모습"
     },
     "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
-      "h": "62ea870beeee",
-      "t": "Jobs 패널에 표시된 완료된 내보내기"
+      "h": "e4e678b07706",
+      "t": "별도의 내보내기 예시"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "세로 720 x 1280 Shotcut 프로젝트에서 NASA 오로라 영상을 NORTHERN LIGHTS 제목과 함께 보여줍니다. 앞으로 스크러빙하면 녹색 오로라 소용돌이를 지나 이동하고, 뒤로 스크러빙하면 시작으로 돌아갑니다."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "세로 720 x 1280 Shotcut 프로젝트에서 NASA 오로라 영상을 NORTHERN LIGHTS 제목과 함께 보여줍니다. 앞으로 스크러빙하면 녹색 오로라 소용돌이를 지나 이동하고, 뒤로 스크러빙하면 시작으로 돌아갑니다."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15에서 녹색 Motion Tracker 상자가 미리보기에서 오른쪽으로 파도를 타는 서퍼를 따라 이동한 뒤, 시작점으로 되돌아갑니다."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15에서 녹색 Motion Tracker 상자가 미리보기에서 오른쪽으로 파도를 타는 서퍼를 따라 이동한 뒤, 시작점으로 되돌아갑니다."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "9:16 세로 프로젝트의 Shotcut에서 타임라인에 와이드 풍선 클립이 있고, Size, Position & Rotate의 Position X를 -545에서 -260으로 바꾸면 풍선이 세로 프레임 중앙에 오며, -545로 복원하면 시작 프레이밍으로 돌아갑니다"
     }
   }
 }

@@ -169,8 +169,8 @@
       "t": "匯入時不會帶入受密碼保護的章節，也不會保留原始頁面日期。"
     },
     "rev:notecraft:compat.table.row[2].c[0]": {
-      "h": "66d2c65a4ede",
-      "t": "沒有找到"
+      "h": "3397774f9fef",
+      "t": "找不到匯回方法"
     },
     "rev:notecraft:compat.table.row[2].c[1]": {
       "h": "d408b98b1a86",
@@ -213,8 +213,8 @@
       "t": "關於手掌和筆按鈕問題的回報"
     },
     "rev:notecraft:story:searching-in-notecraft.heading": {
-      "h": "cb2d07518861",
-      "t": "NoteCraft 能再次找到我的筆記嗎？"
+      "h": "43fed2711ea2",
+      "t": "我能跨頁面搜尋，同時不遺失目前位置嗎？"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
       "h": "ea046034c364",
@@ -332,14 +332,6 @@
       "h": "51e3a01219f2",
       "t": "尚未測試"
     },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.s": {
-      "h": "0521e4c9d91f",
-      "t": "我們沒有登入 OneNote，因此沒有可計時的筆記本。"
-    },
-    "gr:reviews/notecraft:Microsoft OneNote:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "未測試"
-    },
     "gr:reviews/notecraft:NoteCraft:User feedback.s": {
       "h": "7cca063dcf92",
       "t": "目前僅有 1 則公開評論。"
@@ -365,8 +357,8 @@
       "t": "Homebrew 顯示，在我們檢查的 12 個月中，每個月都有 OneNote for Mac 的新版本。"
     },
     "rev:notecraft:perf": {
-      "h": "a165076dc42c",
-      "t": "**NoteCraft 在約四分之一秒內開啟了該筆記。AFFiNE 花了 17.5 秒。** 一篇約 176,000 字的虛構筆記；較短的筆記感覺可能接近得多。NoteCraft 儲存了整篇筆記，但它的純文字副本略過了表格中的全部 1,332 個字，因此我們改為計時 HTML 匯出。"
+      "h": "29a97bb1ce11",
+      "t": "**NoteCraft 貼上 176,000 字的筆記只花了大約五分之一秒。** OneNote 需要略超過三秒。剪下整篇筆記並復原剪下，在 NoteCraft 中也花了五分之一秒或更短。每項在 OneNote 中都花了大約一秒半。\n\n**NoteCraft 幾乎立刻就開啟了整篇筆記。在 AFFiNE 中，等待時間接近 18 秒。** 日常筆記的差距可能小於這個 176,000 字範例。選擇 HTML 可以在 NoteCraft 中保留表格文字。存檔的筆記是完整的，但純文字匯出遺失了表格中的全部 1,332 字。這裡的匯出時間指的是 HTML。"
     },
     "rev:notecraft:method[7][0]": {
       "h": "ae8e694cd403",
@@ -383,6 +375,10 @@
     "rev:notecraft:method[8][0]": {
       "h": "1fab4e12c2bd",
       "t": "我們在 2026 年 12 月於一台 Mac 上使用 NoteCraft 0.0.42 和我們自己的筆記。我們也對其匯入工具執行了五本學生公開分享的課程筆記本，並在 NoteCraft 中開啟其中一本。2026 年 12 月 24 日，我們在一台 Mac 的 Agent-Native Desktop 0.2.2099 上試用 NoteCraft 0.0.34。我們結束它又重新開啟，按下 File 並試圖匯出一本筆記本。"
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "NoteCraft Desktop 0.0.42 裡開啟著一個虛構的五頁筆記本，在 Search all pages 輸入 Aurora 會在頁面旁開啟結果下拉框，並在五個相符中反白相符的 closing-notes 片段，然後清除搜尋即回到開啟的頁面"
     }
   }
 }

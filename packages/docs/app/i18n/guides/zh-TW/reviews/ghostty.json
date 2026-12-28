@@ -89,12 +89,12 @@
       "t": "Ghostty 中的 Git 記錄輸出，每個變更檔案旁以綠色和紅色標記，提示字元位於底部"
     },
     "rev:ghostty:slides[0].alt": {
-      "h": "813dfe30f57d",
-      "t": "Ghostty 終端機正在搜尋虛構的渡輪記錄。"
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty 在終端機輸出中逐一瀏覽搜尋結果。"
     },
     "rev:ghostty:slides[0].clip.alt": {
-      "h": "813dfe30f57d",
-      "t": "Ghostty 終端機正在搜尋虛構的渡輪記錄。"
+      "h": "bfd7aa7fccf9",
+      "t": "Ghostty 在終端機輸出中逐一瀏覽搜尋結果。"
     },
     "rev:ghostty:slides[1].alt": {
       "h": "b0efaa928374",
@@ -149,16 +149,16 @@
       "t": "使用時的預期狀況"
     },
     "rev:ghostty:compat.table.row[0].c[0]": {
-      "h": "71992f5dca5d",
-      "t": "未個別測試"
+      "h": "ce807032eba2",
+      "t": "我們的 zsh 設定可執行"
     },
     "rev:ghostty:compat.table.row[0].c[1]": {
       "h": "67643b4d08f4",
       "t": "繼續使用相同的 shell，您平常用的別名、指令碼和提示字元應該都會很熟悉。"
     },
     "rev:ghostty:compat.table.row[1].c[0]": {
-      "h": "277263803927",
-      "t": "未測試轉移方式"
+      "h": "abf5a7b26a02",
+      "t": "需手動複製到指令稿"
     },
     "rev:ghostty:compat.table.row[1].c[1]": {
       "h": "05df82f7d09d",
@@ -221,16 +221,16 @@
       "t": "。"
     },
     "rev:ghostty:story:search.heading": {
-      "h": "08c0b9abf40c",
-      "t": "可以在舊的輸出內容中找到資訊嗎？"
+      "h": "290b6a71ccc6",
+      "t": "我能找到已經捲出畫面的錯誤嗎？"
     },
     "rev:ghostty:story:search.b[0].t[0]": {
-      "h": "8afe18b1378f",
-      "t": "**可以，而且足以找出你捲動略過的錯誤。**在 Mac 上按 Command-F，或在 Linux 上按 Ctrl-Shift-F，即可搜尋窗格中的所有內容。過去指出這項功能尚未提供的評論已經過時。"
+      "h": "fb4eb70f2200",
+      "t": "**搜尋涵蓋整個窗格。**在 Mac 上按 Command-F，或在 Linux 上按 Ctrl-Shift-F，就能在捲動紀錄中找到錯誤。"
     },
     "rev:ghostty:story:search.b[1].img[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty 的搜尋框正在搜尋 reftable，四個符合項目中的一個以橘色標出，其餘以黃色標示"
+      "h": "34ab7b454b17",
+      "t": "Ghostty 在終端機中跳轉各個相符程式行，並以橘色標示目前符合項目"
     },
     "rev:ghostty:story:search.b[2].t[0]": {
       "h": "24d320a9690f",
@@ -365,8 +365,8 @@
       "t": "**更改設定通常只要改一行**，例如調整字型大小。第一次使用時，較費時的是找到選項名稱。"
     },
     "rev:ghostty:story:settings.b[2].t[0]": {
-      "h": "03bf5e55a7f2",
-      "t": "Ghostty 可以顯示每個設定選項的說明。"
+      "h": "77af8a277a99",
+      "t": "Ghostty 可以印出每個設定的說明。這裡說明的是快速終端機可以從畫面的哪一側邊滑入。"
     },
     "rev:ghostty:story:settings.b[3].img[0].alt": {
       "h": "94ed09a4a371",
@@ -377,8 +377,8 @@
       "t": "適用於 Mac"
     },
     "rev:ghostty:story:settings.b[4].t[0]": {
-      "h": "bfbc19b6f6b0",
-      "t": "你可能不需要更改任何設定。Ghostty 的設計是不調整設定也能使用，所以先用幾天，再開始修改設定。"
+      "h": "4f66794528d3",
+      "t": "如果預設值合您心意，您可以不用設定檔案就執行 Ghostty。"
     },
     "rev:ghostty:story:settings.credit[0]": {
       "h": "949b2bad4e06",

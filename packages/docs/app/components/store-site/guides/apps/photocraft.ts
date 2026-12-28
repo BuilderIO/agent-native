@@ -1,4 +1,10 @@
-import { clipSlide, photocraftBrightness } from "../clips";
+import {
+  clipSlide,
+  photocraftBrightness,
+  photocraftBrushStrokes,
+  photocraftCutouts,
+  photocraftRemovingObjects,
+} from "../clips";
 import { photocraftCompositorPerformance } from "../photocraft-compositor-performance";
 import { posterWindows } from "../photocraft-poster";
 import { photoshopReports } from "../review-quotes";
@@ -25,7 +31,7 @@ export const photocraft: AppGuide = {
     bad: [
       "**Users report crashes while editing**, including when merging layers. Some also report slow menus and adjustments.",
       "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
-      "**Quick curves can look jagged.** A small hard brush left corners where Photoshop drew a smooth line, though big soft brushes were fine.",
+      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth.",
     ],
   },
   edition: "Reviewed December 2026 · Early alpha",
@@ -84,7 +90,7 @@ export const photocraft: AppGuide = {
       "On a yearly US plan, Photoshop costs $22.99 a month on its own or $19.99 a month with Lightroom.",
     ],
     [
-      "Photoshop is the reference for its own format, so we didn’t test it separately. It counts as full marks in Overall.",
+      "Photoshop is the reference for its own format, so its Compatibility says Native. Overall leaves it out.",
     ],
     [
       "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We planned to use 20 templates, but only 19 qualified for the test. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop.",
@@ -100,7 +106,7 @@ export const photocraft: AppGuide = {
       "Get installs the web edition packaged by Agent-Native. We opened the Photoshop templates in the web edition, and the small sample files and posters in PhotoCraft’s Mac app. We developed one RAW photo in the web edition and ten with the Mac app’s command-line tool. For the color check, we switched off one Hue/Saturation layer in a layered Hubble photo in both Mac apps and compared the two pictures. The feature table links to our tests and to the makers’ documentation.",
     ],
     [
-      "We used the Mac app for the brush strokes, cutouts, object removal and Smart Object swaps. We kept the default settings for cutouts, object removal and swaps. ",
+      "We compared brush strokes with Photoshop using PhotoCraft’s Mac app. We also drew a quick curve in the web edition, where the size and hardness controls didn’t change the stroke. We used the Mac app for cutouts, object removal and Smart Object swaps. We kept the default settings for cutouts, object removal and swaps. ",
       {
         text: "Steps and results",
         href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/cutouts-and-removal.md",
@@ -136,7 +142,7 @@ export const photocraft: AppGuide = {
     ],
     ["PhotoCraft’s Compatibility grade covers 19 published templates."],
     [
-      "Pictures: A hard brush left corners in the loops we drew quickly; with a soft brush the stroke looked smooth. One click left much of the background around the owl; drawing a box helped, but we still had to clean up the edges. Photoshop kept the loops smooth even when we drew quickly with a small hard brush.",
+      "In PhotoCraft for Mac, one click left much of the background around the owl. Drawing a box helped, but we still had to clean up the edges.",
     ],
     [
       "Photoshop picture: The title is an image in this file, so changing the wording means replacing the lettering.",
@@ -153,17 +159,20 @@ export const photocraft: AppGuide = {
     {
       kind: "story",
       id: "brush-strokes",
-      heading: "Are the brush strokes smooth?",
+      heading: "How smooth are curves drawn with a mouse?",
       blocks: [
         {
           text: [
-            "**Big soft brushes gave us smooth strokes, but quick curves with a small hard brush came out angular.** We used a mouse only.",
+            "**In PhotoCraft for Mac, a big soft brush gave us smooth curves.** With a small hard brush, tight loops drawn quickly with a mouse came out angular. Photoshop kept those loops smooth.",
+          ],
+        },
+        {
+          text: [
+            "In the web edition you get here, a fast mouse stroke looked smooth. Changing the brush settings didn’t change the line, so we couldn’t compare hard and soft brushes there.",
           ],
         },
       ],
-      credit: [
-        "A mouse or pen that sends more positions may draw smoother curves.",
-      ],
+      clip: photocraftBrushStrokes,
     },
     {
       kind: "story",
@@ -187,7 +196,7 @@ export const photocraft: AppGuide = {
         },
         {
           text: [
-            "In PhotoCraft’s web edition, dragging Object Selection around the same owl kept the eye and beak but missed both ear tufts and the body; adding a layer mask hides the rest.",
+            "In PhotoCraft’s web edition, Object Selection kept the owl’s eye and beak but missed both ear tufts and the body. Applying a layer mask hides everything outside that selection.",
           ],
         },
         {
@@ -203,20 +212,14 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
-      clip: {
-        src: "/store-preview/guides/photocraft/photocraft-owl-bg-remove.mp4?v=30d409de38",
-        poster:
-          "/store-preview/guides/photocraft/photocraft-owl-bg-remove.webp?v=8e0cae2746",
-        width: 1280,
-        height: 800,
-        alt: "In PhotoCraft’s web edition, Object Selection kept the owl’s eye and beak but missed both ear tufts and the body. A layer mask hides the rest, then Undo restores the photo.",
-      },
+      clip: photocraftCutouts,
       credit: [...creditParts([works.owl])],
     },
     {
       kind: "story",
       id: "removing-objects",
-      heading: "Can it remove an object from a photo?",
+      heading:
+        "How well does PhotoCraft fill the gap after removing an object?",
       blocks: [
         {
           text: [
@@ -299,6 +302,7 @@ export const photocraft: AppGuide = {
           ],
         },
       ],
+      clip: photocraftRemovingObjects,
       credit: [...creditParts([works.desertBus, works.omegaNebula])],
     },
   ],

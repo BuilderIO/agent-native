@@ -137,8 +137,8 @@
       "t": "WordCraft의 기능 등급은 B에서 C로 내려갔습니다. PDF 내보내기와 초안 비교 기능을 이제 부분 지원으로 보기 때문입니다. Mac 앱에서는 짧은 문서를 PDF로 내보낼 수 있었지만 웹 버전에서는 파일을 받을 수 없었습니다. 초안 두 개를 비교하려면 WordCraft 데스크톱 앱이 필요합니다."
     },
     "rev:wordcraft:method[1][0]": {
-      "h": "c7ab263b670f",
-      "t": "Word는 자체 형식의 기준이므로 별도로 테스트하지 않았습니다. 종합 점수에서는 만점을 받습니다."
+      "h": "240adf17ba04",
+      "t": "Word은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
     },
     "rev:wordcraft:method[2][0]": {
       "h": "3a4b3f76cbc0",
@@ -245,12 +245,12 @@
       "t": "텍스트를 덮은 주석에 관한 리뷰어의 보고서"
     },
     "rev:wordcraft:story:word-files.heading": {
-      "h": "c7d01bf7aa3d",
-      "t": "페이지 번호를 믿어도 되나요?"
+      "h": "f525fe36b336",
+      "t": "페이지 나누기에서 표 머리글이 함께 유지되나요?"
     },
     "rev:wordcraft:story:word-files.b[0].t[0]": {
-      "h": "1ce3158721fd",
-      "t": "**동료가 페이지를 알려 줬다면 표 제목으로 찾아보세요.** 페이지 수가 같아도 표가 다음 페이지로 넘어갈 수 있어요."
+      "h": "d2727fd42fc3",
+      "t": "**페이지 나누기에서 표 머리글을 확인하세요.** 13쪽짜리 논문 하나에서 Word는 열 머리글을 함께 유지했습니다. WordCraft는 ‘Percentage’를 한 페이지 맨 아래에 두고 ‘(%)’를 다음 페이지 맨 위로 넘겼습니다."
     },
     "rev:wordcraft:story:word-files.b[1].t[0]": {
       "h": "af90dcdd77aa",
@@ -265,30 +265,26 @@
       "t": "셀을 합치고, 행을 정렬하고, 제목을 반복할 수 있습니다. 사용자는 **열 너비 이동과 테이블 스타일 변경 어려움을** 보고했습니다.\n\n넓은 사진이 텍스트 두 열 위에 자리할 수 있습니다. WordCraft는 이미지 주변 텍스트 줄바꿈을 안내하지만, Word 차트는 표시만 할 수 있고 편집할 수는 없습니다."
     },
     "rev:wordcraft:story:pictures-and-tables.img[0].alt": {
-      "h": "d429b1d7cb0b",
-      "t": "표 도구가 위에 열린 WordCraft의 여행 날짜 표."
+      "h": "2fe90dec664f",
+      "t": "WordCraft에서 철도 일정표의 도착 열 너비 넓히기"
     },
     "rev:wordcraft:story:pictures-and-tables.credit[0]": {
-      "h": "3d804dca5c21",
-      "t": "Carol M. Highsmith Archive, Library of Congress"
+      "h": "1dc1f8524447",
+      "t": "표 문제에 관한 공개 보고서는 다음을 포함합니다 "
     },
     "rev:wordcraft:story:pictures-and-tables.credit[1]": {
-      "h": "652c9d686fdf",
-      "t": ". 표 관련 문제는 공개된 보고서에 나와 있습니다: "
-    },
-    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "4950bfec9577",
       "t": "표 스타일"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[2]": {
       "h": "6201111b83a0",
       "t": " 및 "
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[3]": {
       "h": "0e4b5f08a787",
       "t": "열 너비"
     },
-    "rev:wordcraft:story:pictures-and-tables.credit[5]": {
+    "rev:wordcraft:story:pictures-and-tables.credit[4]": {
       "h": "cdb4ee2aea69",
       "t": "."
     },
@@ -763,6 +759,14 @@
     "hl:wordcraft[2].source": {
       "h": "3b4cf2f27654",
       "t": "Linux app store reviews, 2026"
+    },
+    "rev:wordcraft:story:reviewing.clip.alt": {
+      "h": "c59ef350ee6b",
+      "t": "WordCraft 웹 편집기의 Review 탭에서 가상의 스튜디오 임대 계약서에 대한 변경 내용 추적 편집을 수락하여 요금이 월 $850로 표시되며 다른 검토자의 표시와 댓글이 그대로 남아 있다가, 원래의 변경 내용 추적 상태로 되돌립니다"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "가상의 Winter Light Archive Report가 있는 WordCraft 웹 0.21.0에서 References와 Table of Contents가 문서 상단 제목들로 Automatic Table 1 목차를 만들고, 실행 취소하면 사라져 시작 화면으로 돌아갑니다"
     }
   }
 }

@@ -1,0 +1,58 @@
+diff --git a/crates/ui-egui/src/menus.rs b/crates/ui-egui/src/menus.rs
+index ec56d26..4ea60b9 100644
+--- a/crates/ui-egui/src/menus.rs
++++ b/crates/ui-egui/src/menus.rs
+@@ -77,6 +77,16 @@ pub(crate) fn copy_link(app: &mut FigApp, id: figcraft_doc::NodeId) {
+     app.toast(tr("Link copied"));
+ }
+
++fn needs_layers(id: &str) -> bool {
++    matches!(id,
++        "edit.delete" | "edit.duplicate" | "edit.duplicateAsInstances" | "edit.cut" | "edit.copyProperties"
++        | "object.group" | "object.ungroup" | "object.frameSelection" | "object.wrapInSection" | "object.mask"
++        | "object.toggleVisible" | "object.toggleLock" | "object.flipH" | "object.flipV"
++        | "object.rotate180" | "object.rotateLeft" | "object.rotateRight" | "object.rasterize"
++        | "vector.flatten" | "vector.outlineStroke"
++    ) || id.starts_with("align.") || id.starts_with("distribute.") || id.starts_with("arrange.")
++}
++
+ /// Run a menu, shortcut or palette action by id: actions that need the UI (dialogs, panels, the
+ /// clipboard) are handled here, the rest go to the engine.
+ pub fn invoke(app: &mut FigApp, id: &str) {
+@@ -94,6 +104,10 @@ pub fn invoke(app: &mut FigApp, id: &str) {
+                 crate::layers::delete_page(app, page);
+             }
+         }
++        _ if needs_layers(id) && app.session.selection().is_empty() => {
++            if id == "edit.delete" { app.ui.pages_focus = None; }
++            if app.control_synthetic { app.ui.last_error = Some(format!("{id} needs a selection")); }
++        }
+         // Otherwise the list gives up the keyboard: once Delete has taken layers selected since the
+         // click (Select all, say), a second Delete must not take the page.
+         "edit.delete" if app.ui.pages_focus.is_some() => {
+@@ -741,3 +755,25 @@ mod plugin_gate_tests {
+         assert!(available("plugin.import"));
+     }
+ }
++
++#[cfg(test)]
++mod selection_commands {
++    use super::*;
++    #[test]
++    fn empty_selection_is_quiet_but_selected_layers_are_edited() {
++        let mut app = FigApp::new(figcraft_engine::Session::new(), Box::new(crate::NoServices));
++        for id in ["edit.delete", "edit.duplicate", "object.group", "align.left", "arrange.front", "edit.cut"] {
++            invoke(&mut app, id);
++            assert!(app.ui.toast.is_none(), "{id}: {:?}", app.ui.toast.as_ref().map(|t| &t.0));
++        }
++        app.run("shape.rectangle", json!({"width": 32, "height": 32})).unwrap();
++        let original = app.session.selection();
++        assert_eq!(original.len(), 1);
++        invoke(&mut app, "edit.duplicate");
++        let copy = app.session.selection()[0];
++        assert_ne!(copy, original[0]);
++        invoke(&mut app, "edit.delete");
++        assert!(!app.session.doc().unwrap().contains(copy));
++        assert!(app.session.doc().unwrap().contains(original[0]));
++    }
++}

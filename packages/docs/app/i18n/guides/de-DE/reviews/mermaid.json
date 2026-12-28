@@ -93,12 +93,12 @@
       "t": "Mermaid Live Editor mit eingegebenen Zeilen links und einem Diagramm rechts, das zeigt, wer wen über einen verspäteten Flug informiert"
     },
     "rev:mermaid:slides[0].alt": {
-      "h": "c2afe396fe86",
-      "t": "Mermaid-Bildexport eines erfundenen Fährstrecken-Diagramms."
+      "h": "7b5c4fb71700",
+      "t": "Ein Mermaid-Diagramm, das „Datum auswählen“ mit „Saal buchen“ verbindet, zoomt hinein und wieder heraus."
     },
     "rev:mermaid:slides[0].clip.alt": {
-      "h": "c2afe396fe86",
-      "t": "Mermaid-Bildexport eines erfundenen Fährstrecken-Diagramms."
+      "h": "7b5c4fb71700",
+      "t": "Ein Mermaid-Diagramm, das „Datum auswählen“ mit „Saal buchen“ verbindet, zoomt hinein und wieder heraus."
     },
     "rev:mermaid:slides[1].alt": {
       "h": "fbbab9831c96",
@@ -169,8 +169,8 @@
       "t": "Was Sie mitbringen"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "df1a50e1675f",
-      "t": "Die Bewertung betrifft nur das Öffnen von Mermaid-Dateien. Wir haben nicht verifiziert, was bei einem Umzug aus Lucidchart überlebt."
+      "h": "a561470ad070",
+      "t": "Die Bewertung betrifft nur das Öffnen von Mermaid-Dateien. Wir haben keinen direkten Weg gefunden, ein Diagramm aus Lucidchart hierher zu übernehmen."
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -189,8 +189,8 @@
       "t": "Alle zehn veröffentlichten Flussdiagramme wurden im Mermaid Live Editor dargestellt. Keines stammte aus Lucidchart."
     },
     "rev:mermaid:compat.table.row[1].c[0]": {
-      "h": "31eb0c2ec6ce",
-      "t": "Dokumentiert, hier nicht getestet"
+      "h": "4ed3122b9e3a",
+      "t": "Nur Bezahltarife, laut Lucid"
     },
     "rev:mermaid:compat.table.row[1].c[1]": {
       "h": "ea9c1d37d93e",
@@ -201,8 +201,8 @@
       "t": "Über Lucid MCP, nicht getestet"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "aa72c7aece8e",
-      "t": "Das Exportmenü von Lucidchart führt Mermaid nicht auf. Der MCP-Server von Lucid kann ein Diagramm als Mermaid-Code exportieren, um es als .mmd zu speichern, aber wir haben diesen Weg nicht ausprobiert."
+      "h": "f08c755a8abc",
+      "t": "Das Exportmenü von Lucidchart führt Mermaid nicht auf, und in unserem Test gab es keine Datei, die dieser Editor öffnen konnte. Der MCP-Server von Lucid kann ein Diagramm als Mermaid-Code exportieren, um es als .mmd zu speichern, aber wir haben diesen Weg nicht ausprobiert."
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",
@@ -221,20 +221,20 @@
       "t": "Fügen Sie einen Schritt hinzu, ohne die späteren Nachrichten von Hand verschieben zu müssen. Sie können die Schritte nummerieren, Notizen hinzufügen oder zwei mögliche Ergebnisse jeweils mit einer kurzen Textzeile anzeigen."
     },
     "rev:mermaid:story:flowchart.heading": {
-      "h": "5b96d4a313bc",
-      "t": "Kann Mermaid ein übersichtliches Flussdiagramm erstellen?"
+      "h": "4299d7fd8b1b",
+      "t": "Was passiert, wenn ein Team einen Schritt zu einem Flussdiagramm hinzufügt?"
     },
     "rev:mermaid:story:flowchart.b[0].t[0]": {
-      "h": "a318bd25fa10",
-      "t": "**Separate Bahnen für jedes Team zeigen klar, wer bei jeder Entscheidung übernimmt.** Lucidchart gibt Ihnen mehr Kontrolle, wenn Sie jedes Kästchen selbst positionieren möchten."
+      "h": "ebf8fe7c65ff",
+      "t": "**Mermaid ordnet die Felder beim Bearbeiten des Textes neu an.** In diesem Plan für Flugverspätungen zeigen getrennte Spuren, was bei jeder Entscheidung mit Betrieb, Besatzung und Passagieren geschieht."
     },
     "rev:mermaid:story:flowchart.b[1].img[0].alt": {
       "h": "004050f73a27",
       "t": "Der Plan für den verspäteten Flug in Mermaid Live Editor, mit dem Text links und je einer Spur für Betrieb, Crew und Passagiere rechts"
     },
     "rev:mermaid:story:flowchart.b[2].t[0]": {
-      "h": "56efaa70bcb9",
-      "t": "Fügen Sie einen Schritt hinzu, und Mermaid schafft Platz dafür."
+      "h": "d41a706dd1fc",
+      "t": "Lucidchart gibt Ihnen mehr Kontrolle, wenn Sie jedes Feld selbst positionieren müssen."
     },
     "rev:mermaid:story:database.heading": {
       "h": "c93773057184",
@@ -541,12 +541,12 @@
       "t": "Median der Gesamtzeit für acht Sitzpläne über drei Runden · 26. Dezember 2026"
     },
     "orig:lucidchart:perf.method": {
-      "h": "0614264b7f17",
-      "t": "Am 26. Dezember 2026 haben wir unsere lokalen Kopien des vollständigen draw.io-Webeditors 33.0.9 und von Excalidraw 0.18.1 offline in unseren Testseiten ausgeführt. Wir haben headless Chrome 159.0.8154.113 auf einem M4 Mac mini mit 10 CPU-Kernen, 16 GB Arbeitsspeicher und macOS 26.6.2 verwendet. Wir haben abwechselnd den jeweils anderen Editor zuerst getestet. Jede angegebene Zeit ist der mittlere Gesamtwert aus drei Runden mit jeweils acht Diagrammen. Unterschiede von bis zu 100 ms pro Diagramm haben wir als gleich gewertet. Daher hat nur die Zeit zum Rückgängigmachen draw.io Punkte gekostet."
+      "h": "22ec5c9d1e93",
+      "t": "Wir haben dasselbe erfundene Diagramm mit 80 Formen und 79 Verbindungslinien in Chrome auf einem M4 Mac verwendet. Beide Apps liefen online, und die Zeiten umfassen auch die Verbindung. Wir haben nicht aufgezeichnet, wie ausgelastet der Mac während dieses Tests durch andere Programme war. Der Import einer .drawio-Datei begünstigt draw.io, weil dies das eigene Format der App ist. Wir haben den standardmäßigen Dateieingang mit deaktivierter neuerer Auswahlfunktion des Browsers verwendet. Für Lucidchart haben wir die Wartezeit für den Import zu der Wartezeit vom Klick auf „Dokument öffnen“ hinzugefügt, bis das Diagramm erschien, ohne die Lücke vor diesem Klick. Der kostenlose Plan hat unser ursprüngliches Diagramm nur lesbar gemacht, nachdem wir mehr als drei Dokumente hatten."
     },
     "orig:lucidchart:perf.limits": {
-      "h": "3671d4a8d5a1",
-      "t": "Bei einem Sitzplan mit 3,240 Plätzen öffnete Excalidraw den Plan etwa 31 ms schneller und verschob alle Plätze etwa 49 ms schneller. Zwei Rückgängig-Schritte in Excalidraw dauerten in Runde eins jeweils etwa 0,4 Sekunden. Wir haben beide beibehalten. Wir haben jede Aktion so lange gemessen, bis der fertige Sitzplan erschien und die Seite wieder reagierte. Vor der Messung des Ziehens haben wir die Plätze ausgewählt. Beim Öffnen ist die Chrome-Frage enthalten, ob eine bearbeitete draw.io-Datei verlassen werden soll. Wir haben automatisch bestätigt. Das dauerte in einer separaten Prüfung pro Nachfrage etwa 11 ms und änderte die Bewertung nicht. Lucidchart war nicht Teil dieses Tests. Die Ergebnisse gelten nicht für gehostete Dienste, die draw.io-Desktop-App oder Diagramme mit Text und Verbindern."
+      "h": "a3a040f81e0d",
+      "t": "Wir haben die draw.io-Importe erneut zeitlich gestoppt, nachdem die ursprüngliche Zeitmessung gestoppt hatte, bevor sich die Zeichnung stabilisiert hatte. Wir haben einen verpassten Klick im PDF-Menü wiederholt. Das Limit des kostenlosen Plans hat zwei weitere Lucidchart-PDF-Läufe verhindert, daher hat es fünf. Wir haben alle sieben draw.io-PDF-Runden behalten, die jeweils entweder 3 bis 4 Sekunden oder 9 bis 11 Sekunden dauerten. Wir konnten nicht feststellen, warum. Mit 74.86 lag draw.io 0.14 Punkte unter einem B. Das Weglassen einer Runde nach der anderen ergab 71.9 bis 83.3 für draw.io und 20.0 bis 22.6 für Lucidchart, stets ein D."
     },
     "orig:lucidchart:perf.evidence": {
       "h": "807d499e54d6",
@@ -565,20 +565,12 @@
       "t": "Verschiebungen rückgängig machen"
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.s": {
-      "h": "715958059c56",
-      "t": "Wir haben das nicht getestet. Dafür ist ein Lucidchart-Konto erforderlich."
+      "h": "ea659ef067bd",
+      "t": "Wir haben dies nicht getestet."
     },
     "gr:reviews/mermaid:Lucidchart:Compatibility.st": {
       "h": "51e3a01219f2",
       "t": "Nicht getestet"
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.s": {
-      "h": "9922ce507d89",
-      "t": "Eine Tabelle hinzuzufügen kann bedeuten, Text zu bearbeiten oder Formen zu zeichnen. Daher würden die Apps nicht dieselbe Aufgabe erfüllen."
-    },
-    "gr:reviews/mermaid:Lucidchart:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "Noch nicht testbar"
     },
     "rev:mermaid:compat.table.row[3].c[0]": {
       "h": "c72ec2682ba5",
@@ -587,6 +579,22 @@
     "rev:mermaid:compat.table.row[3].c[1]": {
       "h": "d68512ff1642",
       "t": "Die Freigabehinweise des Editors sagen, **ein Link hält das Diagramm so fest, wie es war, als Sie es freigaben**."
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "Mermaid Live Editor mit einem fiktiven Flussdiagramm zu Flugverspätungen in drei Spuren, bei dem die Eingabe von D --> E einen spurübergreifenden Pfeil von Notify gate agent zu Post boarding time hinzufügt und das Layout neu anordnet, und das Löschen der Zeile dann das ursprüngliche Diagramm wiederherstellt"
+    },
+    "rev:mermaid:story:sequence.clip.alt": {
+      "h": "789704f7e9b1",
+      "t": "Mermaid Live Editor mit einem fiktiven Sequenzdiagramm zu Flugverspätungen, bei dem die Eingabe von Gate->>Passengers: Boarding time einen neuen Übergabepfeil hinzufügt und die spätere Nachricht Gate change nach unten verschiebt, und das Löschen der Zeile dann das ursprüngliche Diagramm wiederherstellt"
+    },
+    "rev:mermaid:story:database.clip.alt": {
+      "h": "0dd9848768c7",
+      "t": "Mermaid Live Editor mit einem fiktiven Flughafen-Datenbankdiagramm, bei dem die Eingabe von BOOKING ||--|{ TICKET : \"issues\" eine verknüpfte TICKET-Tabelle unter BOOKING hinzufügt und das Löschen der Zeile dann das Drei-Tabellen-Diagramm wiederherstellt"
+    },
+    "rev:mermaid:story:picture.clip.alt": {
+      "h": "de45d73d615c",
+      "t": "Mermaid Live Editor mit einem fiktiven Flugplan-Flussdiagramm mit fünf Knoten, bei dem das Öffnen des Export-Menüs Download PNG neben SVG hervorhebt und Escape das Menü dann schließt und den Editor wiederherstellt"
     }
   }
 }

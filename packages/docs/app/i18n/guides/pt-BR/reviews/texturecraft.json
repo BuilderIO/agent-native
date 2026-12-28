@@ -105,8 +105,8 @@
       "t": "A câmera em cinza no modo de baking do TextureCraft, com uma lista de mapas para gerar à esquerda"
     },
     "rev:texturecraft:perf": {
-      "h": "dcc713ed1754",
-      "t": "**O ArmorPaint parece o mais rápido no geral**, especialmente ao abrir um modelo detalhado e assar um mapa 4K. O TextureCraft exporta texturas prontas de jogo em 4K um pouco mais rápido, enquanto o Material Maker fica muito atrás no assamento.\n\nO Substance 3D Painter não é cronometrado aqui, e a velocidade pode diferir em projetos maiores com várias telhas."
+      "h": "5e9fccb99d23",
+      "t": "**O TextureCraft criou um projeto e fez o bake dos mapas mais rápido que o Substance 3D Painter.** O Painter exportou as texturas em cerca de metade do tempo."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -133,16 +133,16 @@
       "t": "Contamos os itens desconhecidos como ausentes e também recalculamos a pontuação sem essas linhas. Só mostramos a pontuação mais baixa se a nota em letra continuar igual e no máximo uma em cada cinco linhas for desconhecida."
     },
     "rev:texturecraft:method[6][0]": {
-      "h": "e72f22d66856",
-      "t": "O Painter é a referência para arquivos SPP. Testamos a abertura de 12 projetos publicados com a ferramenta de linha de comando do TextureCraft 0.7.3 no Linux."
+      "h": "c0806870e001",
+      "t": "SPP é o formato próprio do Painter, por isso a compatibilidade aparece como “Formato nativo”. A nota geral não a considera. Testamos a abertura de 12 projetos publicados com a ferramenta de linha de comando do TextureCraft 0.7.3 no Linux."
     },
     "rev:texturecraft:method[7][0]": {
       "h": "a8350b2e33b7",
       "t": "Ele rejeitou os 12. Não repetimos esse teste na edição web."
     },
     "rev:texturecraft:method[8][0]": {
-      "h": "dd15fbbd1041",
-      "t": "Cronometramos o TextureCraft 0.7.4, o ArmorPaint 1.1 e o Material Maker 1.8 no Linux, com uma placa de vídeo NVIDIA L4. O Substance 3D Painter exige login da Adobe, então não entrou neste teste no Linux."
+      "h": "5ed7b232e02d",
+      "t": "Medimos o TextureCraft 0.7.4 contra o Substance 3D Painter 12.2.1 em um Mac. Um teste separado no Linux com uma placa de vídeo NVIDIA L4 o comparou com ArmorPaint 1.1 e Material Maker 1.8."
     },
     "rev:texturecraft:method[9][0]": {
       "h": "c14723ffe982",
@@ -257,20 +257,16 @@
       "t": "Posso pintar à mão diretamente no modelo?"
     },
     "rev:texturecraft:story:painting-by-hand.body": {
-      "h": "5ae344f504d9",
-      "t": "**Bom para colocar marcas na textura plana, embora não tenhamos testado uma mesa digitalizadora.** Você pode pintar na textura plana e ver onde o traço cai no modelo.\n\nUma marca que pintamos na textura plana foi transferida para os mapas de cor e rugosidade exportados. O TextureCraft também descreve pintar diretamente no modelo através das seams sem marcar o verso.\n\n**O suporte a caneta é mais novo que o do Painter.** As notas de versão do TextureCraft descrevem suporte a pressão no Mac e Linux, mas seu guia o exclui em navegadores de desktop.\n\nUma pessoa afirma que é difícil mudar o tamanho do pincel com uma caneta sem também mudar a dureza. A Adobe documenta pressão para tamanho e fluxo no Painter.\n\nNão testamos uma mesa digitalizadora em nenhum dos apps."
-    },
-    "rev:texturecraft:story:painting-by-hand.img[0].alt": {
-      "h": "cf92c8009750",
-      "t": "Uma flor de giz de cera vermelha e verde pintada na lateral de uma TV no TextureCraft"
+      "h": "8d4f7e8152d0",
+      "t": "**Bom para colocar marcas na textura plana, embora não tenhamos testado uma mesa digitalizadora.** Você pode pintar na textura plana e ver onde o traço cai no modelo. Também funciona ao contrário. Este traço em uma esfera aparece na sua textura plana.\n\nUma marca que pintamos na textura plana foi transferida para os mapas de cor e rugosidade exportados. O TextureCraft também descreve pintar diretamente no modelo através das seams sem marcar o verso.\n\n**O suporte a caneta é mais novo que o do Painter.** As notas de versão do TextureCraft descrevem suporte a pressão no Mac e Linux, mas seu guia o exclui em navegadores de desktop.\n\nUma pessoa afirma que é difícil mudar o tamanho do pincel com uma caneta sem também mudar a dureza. A Adobe documenta pressão para tamanho e fluxo no Painter.\n\nNão testamos uma mesa digitalizadora em nenhum dos apps."
     },
     "rev:texturecraft:story:game-textures.heading": {
       "h": "41bedfd6f5cf",
       "t": "Posso estimar quanta memória as texturas do meu jogo vão precisar?"
     },
     "rev:texturecraft:story:game-textures.body": {
-      "h": "08ae41dad600",
-      "t": "**O mod gratuito Budget maps estima a memória necessária para as texturas do seu projeto.** Reduzir pela metade a largura e a altura aqui diminui a estimativa de 9.33 MB para 2.33 MB.\n\nO TextureCraft lista predefinições de exportação para Unreal, Unity, Godot e Roblox. A Adobe lista Unreal, Unity e Roblox para o Painter.\n\nAmbos descrevem modelos personalizados para estúdios que organizam os mapas de outra forma. Não testamos as exportações em um mecanismo de jogo."
+      "h": "17b11911e080",
+      "t": "**O mod gratuito Budget maps estima a memória necessária para as texturas do seu projeto.** Na imagem fixa, reduzir a largura e a altura pela metade corta a estimativa de 9.33 MB para 2.33 MB.\n\nHá outra forma de reduzir o uso de memória. Para o vaso e o suporte no clipe, escolher formatos compactados e desligar os níveis mip reduz a estimativa de 29.33 MB para 7 MB.\n\nO TextureCraft lista predefinições de exportação para Unreal, Unity, Godot e Roblox. A Adobe lista Unreal, Unity e Roblox para o Painter.\n\nAmbos descrevem modelos personalizados para estúdios que compactam os mapas de forma diferente. Não testamos as exportações em um motor de jogo."
     },
     "rev:texturecraft:story:game-textures.img[0].alt": {
       "h": "10cdc99166a1",
@@ -445,20 +441,20 @@
       "t": "Uma máquina de pintura verde com potes de tinta no Substance 3D Painter, materiais à esquerda e camadas à direita"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "be6f7b96f4ea",
-      "t": "O ArmorPaint **terminou mais rápido no geral**: abriu o modelo esculpido em 1.7 segundos e gerou o mapa de sombreamento 4K em 2.6 segundos. O TextureCraft foi o mais rápido para exportar as três texturas de jogo 4K (2.1 segundos, contra 2.6 no ArmorPaint e 6.4 no Material Maker), enquanto a geração levou 5.7 segundos no TextureCraft e 25 no Material Maker.\n\nO TextureCraft recebeu A antes da inclusão do ArmorPaint, porque a pontuação compara cada app com o mais rápido em cada tarefa. Não cronometramos o Substance 3D Painter porque ele exige login da Adobe."
+      "h": "5e9fccb99d23",
+      "t": "**O TextureCraft criou um projeto e fez o bake dos mapas mais rápido que o Substance 3D Painter.** O Painter exportou as texturas em cerca de metade do tempo."
     },
     "orig:substance-3d-painter:perf.scope": {
-      "h": "8b2c72547a14",
-      "t": "Tempos medianos para três tarefas: malha 3D, geração de mapa GPU 4K e exportação PBR 4K no Linux (NVIDIA L4), cinco rodadas para TextureCraft e Material Maker e três para ArmorPaint · 26 de dezembro de 2026"
+      "h": "9da785302ae0",
+      "t": "Tempos medianos de três tarefas em um Mac com chip M4 · 27 de dezembro de 2026"
     },
     "orig:substance-3d-painter:perf.method": {
-      "h": "03d4ab3b56e6",
-      "t": "Cronometramos o TextureCraft 0.7.4 e o Material Maker 1.8 (cinco rodadas alternadas cada um) e o ArmorPaint 1.1 (três rodadas, cronometradas separadamente em uma segunda máquina Linux do mesmo tipo, após conferir o Material Maker nessa máquina em relação às medianas anteriores: 8.46 vs 8.51 s, 25.05 vs 24.94 s e 6.40 vs 6.40 s, todas dentro de 0.7%), tudo em 26 de dezembro de 2026. Os três rodaram nativamente no Ubuntu 24.04 Linux com Vulkan em uma GPU NVIDIA L4 (16 CPUs virtuais, 62 GB de memória, 23 GB de VRAM, driver 595.112.07, tela Xorg de 1920x1080, sem navegador), com um app aberto por vez em um processo novo e caches de shaders Vulkan aquecidos. Trabalharam na mesma esfera esculpida, feita por nós, com 65,536 triângulos, sulcos profundos, cavidades e UVs completos em um único tile. O ArmorPaint 1.1 era nossa própria compilação Release a partir do código-fonte público na tag 26.11, com raytracing Vulkan ativado e sem alterações no código. Consideramos o tempo intermediário de cada app, com uma margem de um décimo de segundo por tarefa sem desconto; uma tarefa só conta se pelo menos um app levar um segundo ou mais. A abertura da malha é cronometrada até a área de pintura de 2048 pixels mostrar o modelo esculpido e estabilizar: ArmorPaint e TextureCraft abrem o OBJ diretamente ao iniciar (incluindo a inicialização), enquanto o Material Maker inclui as duas esperas da janela New paint project em 2048x2048. A abertura termina quando o modelo aparece, fica imóvel e permite pintar. No TextureCraft, também esperamos a mensagem de shader desaparecer. Em três verificações extras de abertura, ela já havia sumido nesse momento. A geração usa 64 raios de GPU Vulkan por texel em 4096x4096, sem redução de ruído nem antialiasing, e termina quando um PNG 8-bit 4096x4096 verificado aparece no disco (distância dos raios de 3.555 unidades de mundo no TextureCraft e no Material Maker, e 3.6 no ArmorPaint, usando Radius 0.36 porque o controle deslizante aceita duas casas decimais). No plug-in Bake Mesh Maps do ArmorPaint, escolhemos a pasta de saída antes de clicar em Bake em todas as rodadas e esperamos o PNG 4K aparecer no disco e a janela voltar ao estado inativo; o tempo de geração do TextureCraft inclui o processamento na visualização 3D e a exportação do PNG 8-bit. A exportação grava três PNGs PBR de 4096x4096, 8-bit e sRGB para Unreal Engine (Base Color ou Albedo, Normal e um mapa ORM com a oclusão de ambiente 4K gerada em Red, rugosidade em Green e Metallic zero em Blue), até que os arquivos parem de mudar no disco."
+      "h": "800792e1d407",
+      "t": "Em 27 de dezembro de 2026, rodamos os apps para Mac Substance 3D Painter 12.2.1 e TextureCraft 0.7.4 em um Mac mini com chip Apple M4, 16 GB de memória e macOS 26.6.2. Criamos uma esfera de teste com três conjuntos de texturas. O modelo de baixa resolução tem 12,288 faces e o de alta, 589,824. As tarefas foram criar um projeto em 4,096 pixels a partir do modelo de baixa resolução, fazer o bake dos mapas de normais, oclusão de ambiente e curvatura dos três conjuntos em 4,096 pixels sem suavização e exportar 18 arquivos PNG em 4,096 pixels e 8 bits. Fechamos e reabrimos cada app antes de cada tarefa. Cada cronômetro começa no comando que inicia a tarefa e para na última mudança na tela ou, na exportação, quando o último arquivo foi gravado e o app mostra que terminou, o que vier por último. Alternamos qual app começava e usamos o tempo do meio de cada tarefa. O bake teve três rodadas. As outras duas tarefas tiveram cinco, porque os tempos do Painter variaram mais de 15 %. Cada app tem um décimo de segundo por tarefa sem desconto."
     },
     "orig:substance-3d-painter:perf.limits": {
-      "h": "5bc59371e43e",
-      "t": "Testamos no Linux com uma placa de vídeo NVIDIA L4, não no macOS nem no Windows. O Substance 3D Painter exige login da Adobe, então não entrou neste teste no Linux. O ArmorPaint 1.1 era nossa compilação Linux feita a partir do código-fonte público na tag 26.11, sem alterações no código, cronometrada separadamente em uma segunda máquina do mesmo tipo (três rodadas, contra cinco para os outros dois apps). No plug-in Bake Mesh Maps do ArmorPaint, é preciso escolher a pasta de saída antes de clicar em Bake para gerar mapas na GPU, e o controle deslizante Radius aceita duas casas decimais (3.6 unidades de mundo em vez de 3.555). A área de pintura do Material Maker 1.8 é limitada a 2048 pixels por padrão (um projeto de pintura de 4096 pixels exibiu uma silhueta preta), então os três apps abriram a malha para pintura de 2048 pixels. A exportação de projetos de pintura do Material Maker 1.8 sempre grava PNGs de 128x128, independentemente da resolução do projeto (um bug no script de exportação de pintura). Por isso, o Material Maker exportou os mesmos três mapas PBR 8-bit 4096x4096 para Unreal Engine 5 a partir do editor de materiais, conectado ao PNG de oclusão de ambiente 4K gerado. Nas cinco rodadas, nosso conjunto de testes iniciou uma segunda exportação no Material Maker logo após a que cronometramos. Contamos apenas a primeira, e o Material Maker continua com nota D mesmo se a segunda exportação levou o dobro do tempo. Os mapas de oclusão de ambiente diferem um pouco no brilho porque os apps os calculam e salvam de maneiras diferentes (média do ArmorPaint 202.8, TextureCraft 208.2, Material Maker 230.0), e os apps preenchem as bordas dos mapas e deslocam os raios da superfície de maneiras diferentes. Este teste cobre uma malha de 65,536 triângulos em um único tile e uma geração de mapa de oclusão de ambiente; objetos com vários UDIMs, mapas de curvatura ou espessura e pilhas de camadas pesadas podem apresentar resultados diferentes."
+      "h": "11dacb1b5d72",
+      "t": "O Painter fez o bake no processador, porque não oferece bake no chip gráfico deste Mac. O TextureCraft fez o bake no chip gráfico. O primeiro projeto do TextureCraft levou cerca de 3 segundos, enquanto preparava uma única vez seus shaders gráficos. Os tempos aqui são de projetos posteriores, e não medimos o primeiro uso do Painter. Os 18 arquivos do TextureCraft ficaram no total 26 % maiores, porque ele também preenche as partes vazias de alguns mapas. ArmorPaint e Material Maker foram medidos no Linux; Painter e TextureCraft, em um Mac."
     },
     "orig:substance-3d-painter:perf.evidence": {
       "h": "807d499e54d6",
@@ -495,6 +491,14 @@
     "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "Poucos relatos"
+    },
+    "rev:texturecraft:story:painting-by-hand.clip.alt": {
+      "h": "2089e8acb3db",
+      "t": "TextureCraft com uma esfera branca lisa à esquerda e sua textura plana em branco à direita. O ponteiro pinta um traço largo vermelho-escuro sobre a esfera, que também aparece na textura plana, e em seguida o traço é desfeito."
+    },
+    "rev:texturecraft:story:game-textures.clip.alt": {
+      "h": "5ed29f06f67e",
+      "t": "No TextureCraft, o Budget maps lista quanta memória os mapas de textura de um vaso de tijolos e seu suporte precisam. Escolher formatos compactados sem níveis mip reduz o total de 29.33 MB para 7 MB. Depois a janela fecha."
     }
   }
 }

@@ -8,14 +8,14 @@ import { Highlights } from "./store-highlights";
 import { listingCopy, listingText } from "./store-listing-copy";
 import { modDetail } from "./store-mod-details";
 import { hostApp, needsTerminal } from "./store-mod-hosts";
-import { listingModIntro, modIntro } from "./store-mod-ideas";
+import { listingModIntro, modIntro, modTarget } from "./store-mod-ideas";
 import { AppBadge, AppModList, leadMods, ModCards } from "./store-mod-rows";
-import { type Mod, modPoster, modsForApp, offersMods } from "./store-mods-data";
+import { isReleasedMod, modsForApp, offersMods } from "./store-mods-data";
 import { MakeModAction } from "./store-open";
 import { modsHub } from "./store-pages";
 import { useStorePath } from "./store-site-flag";
 
-export function ModHost({ mod }: { mod: Mod }) {
+export function ModHost({ mod }: { mod: { app: string; id: string } }) {
   const t = useT();
   const path = useStorePath();
   const host = apps.find((item) => item.id === mod.app);
@@ -78,13 +78,19 @@ export function ReviewMods({
   name: string;
   used?: ReadonlySet<string>;
 }) {
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   const path = useStorePath();
-  const list = modsForApp(appId);
-  const repeated = list.filter((mod) =>
-    used?.has(modPoster(mod)?.split("?")[0] ?? ""),
-  );
+  const list = modsForApp(appId).filter(isReleasedMod);
   if (!list.length) return null;
   const link = "underline! underline-offset-4";
+  const intro = english
+    ? modIntro(appId, name)
+    : !offersMods(appId)
+      ? ""
+      : modTarget(appId)
+        ? t("reviewMods.modIntroTarget", { name })
+        : t("reviewMods.modIntroExisting");
   return (
     <section
       id="mods"
@@ -92,24 +98,24 @@ export function ReviewMods({
     >
       <div className="flex items-center justify-between gap-5">
         <h2 className="m-0 text-2xl font-medium tracking-tight">
-          {reviewMods.title}
+          {english ? reviewMods.title : t("reviewMods.modsTitle")}
         </h2>
         <Link
           to={path(modsHub.path, "?app=" + appId)}
           className="inline-flex items-center gap-1.5 text-[15px] whitespace-nowrap text-[var(--b-text-primary)] no-underline hover:underline"
         >
-          {reviewMods.all}
+          {english ? reviewMods.all : t("reviewMods.seeAllMods")}
           <IconArrowRight size={15} aria-hidden />
         </Link>
       </div>
       <p className="mt-4 mb-0 max-w-[68ch] leading-relaxed text-[var(--b-text-secondary)]">
-        <Highlights text={modIntro(appId, name)} />{" "}
+        <Highlights text={intro} />{" "}
         <Link className={link} to={path(modsHub.path)}>
-          {reviewMods.what}
+          {english ? reviewMods.what : t("reviewMods.whatAreMods")}
         </Link>
       </p>
       <div className="mt-6">
-        <AppModList list={list} compact={repeated} />
+        <AppModList list={list} used={used} />
       </div>
       {offersMods(appId) && (
         <div className="mt-6">
@@ -125,7 +131,7 @@ export function StoreMods({
   current,
 }: {
   appId: string;
-  current?: Mod;
+  current?: { app: string; id: string };
 }) {
   const t = useT();
   const { locale } = useOptionalLocale() ?? { locale: "en-US" as const };

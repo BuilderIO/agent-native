@@ -461,8 +461,8 @@
       "t": "**需要快速绘制流程图或粗略线框图，或者同事不全在 Mac 上时，切换到 Excalidraw。**\n\n**如果你主要绘制连接关系**，例如系统、路线或家谱，并且不介意输入文字，就切换到 Graphviz Online。\n\n**如果你按比例绘图**或需要在不同图层上精确摆放内容，就继续使用 OmniGraffle。这个页面上的其他应用都无法与它相比。"
     },
     "cmp:omnigraffle:method": {
-      "h": "781421ab9662",
-      "t": "OmniGraffle 是其自有格式的参考标准，因此我们没有单独测试它。在总体评分中按满分计算。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还试用了两个 OmniGraffle 文件，以及一个由其他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 无法打开这两个文件，而 SVG 则以一张扁平图片的形式导入。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器 (ecaf161a)。它的代码会将你输入的文本发送给 DOT 解析器；我们也检查了其代码，确认点击 Share 后，图表文本会通过两个外部链接缩短服务处理。我们输入了两个公开 .graffle 文件的完整文本。两个文件都在第一行报了语法错误。每次尝试前后，DOT 图表都能正常工作。关于 Excalidraw 未测试的功能（包括形状素材库），信息来自其文档和源代码。关于 OmniGraffle 的其他信息来自其官网页面和用户。我们尝试在没有账号的情况下用它打开一个 DOT 文件，但无法打开。图片由 Omni Group 提供，展示了该公司制作的图表。OmniGraffle 是 Omni Group 的商标。路线图来自 Postgres Professional 的 Airlines 演示数据库。引文链接至原帖。"
+      "h": "a898deed3a7b",
+      "t": "OmniGraffle 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\n在 Excalidraw 中，我们将 Mermaid 文本转换成了三个方框和两支箭头。我们还试用了两个 OmniGraffle 文件，以及一个由其他人用 OmniGraffle 制作并公开分享的 SVG。Excalidraw 无法打开这两个文件，而 SVG 则以一张扁平图片的形式导入。我们在 Mac 上的 Chrome 159 中本地运行了 Graphviz Online 网页编辑器 (ecaf161a)。它的代码会将你输入的文本发送给 DOT 解析器；我们也检查了其代码，确认点击 Share 后，图表文本会通过两个外部链接缩短服务处理。我们输入了两个公开 .graffle 文件的完整文本。两个文件都在第一行报了语法错误。每次尝试前后，DOT 图表都能正常工作。关于 Excalidraw 未测试的功能（包括形状素材库），信息来自其文档和源代码。关于 OmniGraffle 的其他信息来自其官网页面和用户。我们尝试在没有账号的情况下用它打开一个 DOT 文件，但无法打开。图片由 Omni Group 提供，展示了该公司制作的图表。OmniGraffle 是 Omni Group 的商标。路线图来自 Postgres Professional 的 Airlines 演示数据库。引文链接至原帖。"
     },
     "cmp:omnigraffle:row:place-shapes.note": {
       "h": "8c6e177d6f0c",
@@ -709,8 +709,8 @@
       "t": "有没有更像 OmniGraffle 的免费应用？"
     },
     "cmp:omnigraffle:qa[5][1]": {
-      "h": "70e848724521",
-      "t": "**draw.io 的风格更接近，而且免费。**它提供规范的形状，并且可以在任何电脑上使用。我们还没有评测过它。"
+      "h": "243c88ff8073",
+      "t": "**正式图表可以试试 draw.io。** 其免费浏览器编辑器在 Mac 和 Windows 上都有现成图形和模板。"
     },
     "cmp:omnigraffle:qa[5][2]": {
       "h": "0468da0ddde9",
@@ -721,20 +721,12 @@
       "t": "哪些人适合切换，哪些人适合继续使用 OmniGraffle？"
     },
     "cmp:omnigraffle:qa[6][1]": {
-      "h": "bebd548161af",
-      "t": "**跨平台团队和快速草图更适合免费工具；需要精确度和处理大型图表时，OmniGraffle 更合适。**如果您在 Windows 和 Mac 上都需要规范的形状，也可以看看 draw.io；它的风格比这里介绍的两款浏览器工具都更接近 OmniGraffle。"
+      "h": "e92cb514f83c",
+      "t": "**精确按比例作图请保留 OmniGraffle。** 免费工具能让你更容易与不同电脑上的人一起草图。如果你需要在 Windows 和 Mac 上都有正式图形，也看看 draw.io，它比这里的任何一款浏览器工具在风格上都更接近。"
     },
     "cmp:omnigraffle:qa[6][2]": {
       "h": "00ce8159e51f",
       "t": "OmniGraffle Standard 和 Pro 的全部内容"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.s": {
-      "h": "f2a817bed0cf",
-      "t": "Graphviz Online 根据文本生成图表布局，而可视化编辑器通过放置图形来创建图表，因此修改标签的操作也有所不同。"
-    },
-    "gr:alternatives/omnigraffle:OmniGraffle:Performance.st": {
-      "h": "6cd49c0652e4",
-      "t": "暂时无法测试"
     },
     "cmp:omnigraffle:fb[1].q[4].text": {
       "h": "80c2dff53313",
@@ -753,24 +745,44 @@
       "t": "四项任务在 Graphviz Online 和 Mermaid Live Editor 中各运行三轮的中位时间 · Linux · 2026 年 12 月 27 日"
     },
     "cmp:omnigraffle:trial.summary": {
-      "h": "b20b43994996",
-      "t": "Mermaid Live Editor 在打开、编辑和替换大型流程图时更快。打开 300 个节点的图表在 Mermaid Live Editor 中约需 0.68 秒，在 Graphviz Online 中约需 1.93 秒。更改一个标签约需 0.47 秒，而对方为 3.21 秒。替换全部文本约需 0.18 秒，而对方为 4.47 秒。导出一张宽 1,216 像素的 PNG 在两款应用中都约需 0.31 秒。"
+      "h": "8580074bf5a5",
+      "t": "**标签更改或粘贴替换整个图表后，Mermaid Live Editor 几乎立即重绘了一张大型流程图。** Graphviz Online 显示任一更改都要几秒。\n\nMermaid 打开图表也更快。两款应用保存 PNG 都约需三分之一秒。"
     },
     "cmp:omnigraffle:trial.method": {
       "h": "12ef4df101c5",
       "t": "2026 年 12 月 27 日，我们在一台 Linux 电脑（8 核、30 GB 内存）上离线对本地副本的 Graphviz Online 和 Mermaid Live Editor 进行计时，浏览器为 Chromium 156，未登录，且每款应用每轮都使用全新的空配置。我们制作了一张包含 300 个节点和 450 条连接的流程图，并分别用 DOT 文本和 Mermaid 文本写出。打开计时从导航开始，直到整张图出现在屏幕上为止。更改标签的计时从用键盘编辑一个节点名称开始，直到新的图出现为止。替换计时从粘贴第二张同等大小的图开始，直到它绘制完成为止。导出计时从点击下载开始，直到 PNG 文件完整生成为止，两款编辑器都导出宽 1,216 像素的图片。每项任务完成后，我们都检查了全部 300 个节点、450 条连接和标签。每款应用每项任务有十分之一秒的宽限时间，不扣分；只有至少一款应用耗时达到一秒或更久时，该任务才计入评分。导出在两款应用中都不到一秒，因此不计入评分。我们在三轮测试中轮流让两款编辑器先运行。两款编辑器呈现的布局不同。Graphviz Online 将这张图绘制成一列高大的竖列，因此很难一眼看清全貌。这些评分只比较 Linux 上的这两款编辑器。它们不涵盖托管页面、Excalidraw、draw.io 或 tldraw，也不会与那些测试合并计算。"
     },
     "cmp:omnigraffle:trial.gn[Graphviz Online]": {
-      "h": "5017ddac59b2",
-      "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
+      "h": "c269fd84207c",
+      "t": "这项独立的 Linux 测试只比较 Graphviz Online 和 Mermaid Live Editor。评级不包括 draw.io、Excalidraw 或 tldraw。"
     },
     "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
-      "h": "5017ddac59b2",
-      "t": "这一评分来自一项单独的 Linux 测试，只与另一款编辑器对比。它不会与 draw.io、Excalidraw 或 tldraw 的测试合并计算。"
+      "h": "c269fd84207c",
+      "t": "这项独立的 Linux 测试只比较 Graphviz Online 和 Mermaid Live Editor。评级不包括 draw.io、Excalidraw 或 tldraw。"
     },
     "cmp:omnigraffle:speed[Graphviz Online]": {
-      "h": "b26494ebe49e",
-      "t": "我们在 Linux 上对 Graphviz Online 和 Mermaid Live Editor 进行了计时对比。本次测试不包括 OmniGraffle。"
+      "h": "4c8bde0c9645",
+      "t": "Linux 结果将 Graphviz Online 与 Mermaid Live Editor 进行比较。OmniGraffle 未包含在此次测试中。"
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "每项任务三轮 · 2026年12月27日"
+    },
+    "cmp:omnigraffle:add[0].metric": {
+      "h": "9e7f6efbec66",
+      "t": "在 Mac 上对比 OmniGraffle 和 Excalidraw"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "99d2803fbad7",
+      "t": "Excalidraw 打开一张有 2,400 个图形的图纸不到一秒。OmniGraffle 仅显示窗口就需要近十秒。在 OmniGraffle 中复制 10,000 个图形并删除它们各需十多秒，而在 Excalidraw 中各需不到一秒。"
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "1a68b0283caa",
+      "t": "2026年12月27日 · 我们在一台运行 macOS 26.6.2 的 Mac 上，测试了 OmniGraffle 7.26.1 和 Chrome 159 中的 Excalidraw。我们在离线前先加载了 Excalidraw。我们用各应用自己的格式制作了相同的绘图。两个应用当时都已在运行。由于无法录制 OmniGraffle 的屏幕，打开计时在它的窗口出现时结束。对于 Excalidraw，我们等到绘图出现为止。这样就给了 OmniGraffle 一个先跑的优势。由于之前的一次测试包含了启动 OmniGraffle，我们重新测了打开时间。\n\n在开始计时前，我们选中了全部 10,000 个形状。计时从按下按键开始，直到出现 20,000 个形状或画布为空为止。我们检查了 OmniGraffle 的选中状态和 Excalidraw 的画布。计时工具当时已经在运行，所以计时不包含脚本启动和等待时间。在第一轮之前，我们把“移动”改成了“删除”，因为在 OmniGraffle 的练习中，用一次按键移动选中的形状会超时。我们取消了 PNG 导出，因为两个应用在保存对话框的不同阶段就开始写入。我们轮流决定哪个应用先测，并保留了全部三轮的结果。Excalidraw 的删除时间在 144 到 191 ms 之间，波动范围占中位数的 32.4%。47 ms 的差值在我们 100 ms 的允许范围内。"
+    },
+    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
+      "h": "0431420570cf",
+      "t": "与 Excalidraw 的 Mac 对比中，OmniGraffle 的窗口一出现就开始计分。Graphviz Online 的结果来自另一项 Linux 对比。"
     }
   }
 }

@@ -485,8 +485,8 @@
       "t": "**Gardez Google Photos pour les sauvegardes familiales automatiques** si le coût du stockage vous convient et que vous souhaitez confier la maintenance à quelqu’un d’autre.\n\n**Choisissez Ente Photos pour des sauvegardes chiffrées sans gérer de serveur.** Son offre hébergée comprend 10 GB gratuits, et vous pourrez passer à votre propre serveur plus tard.\n\n**Choisissez Immich pour stocker une grande bibliothèque sur vos propres disques.** Prévoyez dès le départ une deuxième copie dans un autre endroit.\n\nLes deux applications complètes proposent des frises chronologiques, des albums et des groupes de visages familiers. Utilisez votre choix en parallèle de Google Photos pendant quelques mois avant de vous décider."
     },
     "cmp:google-photos:method": {
-      "h": "d6f027bd6f41",
-      "t": "Nous avons comparé la version complète d’Immich et Ente Photos à Google Photos à partir des guides des éditeurs, du code public et des détails des offres. Ente Photos n’est pas proposé dans Agent-Native. Nous avons donc pris en compte ses versions complètes, hébergées et auto-hébergées, lorsqu’elles permettent d’effectuer la tâche. Pour Immich, Get installe une édition allégée que nous avons créée. Une fonctionnalité disponible uniquement dans la version complète est comptée comme partiellement disponible. La sauvegarde mobile et les albums partagés valent chacun la moitié des points, car le serveur fourni n’accepte que les connexions provenant du même ordinateur. Nous avons vérifié les paramètres du serveur sans transférer de photos depuis un téléphone ni inviter qui que ce soit.\n\nLes images de Google Photos sont celles de Google, tirées de sa page Google Photos. Nous avons recadré l’image principale. Nous avons pris les deux images d’Ente Photos le 24 décembre 2026 dans son application web, connectée à une copie du serveur d’Ente que nous avons exécutée nous-mêmes. Les photos qu’elles contiennent sont sous licences libres.\n\nPour le Développement, nous avons compté les mois avec une version publiée et datée, de décembre 2025 à novembre 2026. Immich a publié des versions pendant 9 de ces 12 mois. Des versions de bureau d’Ente Photos sont sorties pendant 11 de ces 12 mois.\n\nPour les fonctionnalités, une réponse entièrement positive vaut un point, une réponse partielle un demi-point et une réponse négative zéro. Google Photos obtient 13.5 points sur 16. Immich obtient 9.5 points sur 16. Ente Photos obtient 12.5 points sur 16.\n\nLes sources d’avis des utilisateurs pour chaque application sont indiquées dans les avis correspondants. Un produit n’obtient une note que si nous en avons au moins 10 au total. Nous ne transformons pas les listes publiques de bugs en notes, car les utilisateurs s’en servent pour signaler des problèmes.\n\nUn modèle Gemini nous a aidés à trier les avis des utilisateurs sur cette page. Son éditeur, Google, crée aussi Google Photos.\n\nGoogle Photos est une marque déposée de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit.\n\nPour la liste des fonctionnalités de cette page, nous avons confirmé que Google Photos en propose 13 sur 16 dans leur intégralité, qu’Immich en propose cinq dans leur intégralité et neuf partiellement, et qu’Ente Photos en propose neuf dans leur intégralité et sept partiellement."
+      "h": "66522d019e92",
+      "t": "Nous avons comparé la version complète d’Immich et Ente Photos à Google Photos à partir des guides des éditeurs, du code public et des détails des offres. Ente Photos n’est pas proposé dans Agent-Native. Nous avons donc pris en compte ses versions complètes, hébergées et auto-hébergées, lorsqu’elles permettent d’effectuer la tâche. Pour Immich, Get installe une édition allégée que nous avons créée. Une fonctionnalité disponible uniquement dans la version complète est comptée comme partiellement disponible. La sauvegarde mobile et les albums partagés valent chacun la moitié des points, car le serveur fourni n’accepte que les connexions provenant du même ordinateur. Nous avons vérifié les paramètres du serveur sans transférer de photos depuis un téléphone ni inviter qui que ce soit.\n\nLes images de Google Photos sont celles de Google, tirées de sa page Google Photos. Nous avons recadré l’image principale. Nous avons pris les deux images d’Ente Photos le 24 décembre 2026 dans son application web, connectée à une copie du serveur d’Ente que nous avons exécutée nous-mêmes. Les photos qu’elles contiennent sont sous licences libres.\n\nPour le Développement, nous avons compté les mois avec une version publiée et datée, de décembre 2025 à novembre 2026. Immich a publié des versions pendant 9 de ces 12 mois. Des versions de bureau d’Ente Photos sont sorties pendant 11 de ces 12 mois.\n\nPour les fonctionnalités, une réponse entièrement positive vaut un point, une réponse partielle un demi-point et une réponse négative zéro. Google Photos obtient 13.5 points sur 16. Immich obtient 9.5 points sur 16. Ente Photos obtient 12.5 points sur 16.\n\nLes sources d’avis des utilisateurs pour chaque application sont indiquées dans les avis correspondants. Il faut au moins 3 avis pour qu’un produit obtienne une note. Nous ne transformons pas les listes publiques de bugs en notes, car les utilisateurs s’en servent pour signaler des problèmes.\n\nUn modèle Gemini nous a aidés à trier les avis des utilisateurs sur cette page. Son éditeur, Google, crée aussi Google Photos.\n\nGoogle Photos est une marque déposée de Google LLC. Ce guide n’est ni approuvé par Google ni affilié à Google de quelque manière que ce soit.\n\nPour la liste des fonctionnalités de cette page, nous avons confirmé que Google Photos en propose 13 sur 16 dans leur intégralité, qu’Immich en propose cinq dans leur intégralité et neuf partiellement, et qu’Ente Photos en propose neuf dans leur intégralité et sept partiellement."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
       "h": "b527b9429e96",
@@ -721,8 +721,8 @@
       "t": "Notre méthode de chronométrage et chaque essai"
     },
     "orig:google-photos:perf.summary": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos a envoyé 24 photos environ 1.5 secondes plus tôt. Immich a téléchargé l’album en 1.5 secondes, contre 8.8 secondes pour Google Photos. La création d’un album a pris environ trois secondes dans les deux cas."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos a envoyé 24 photos environ une seconde et demie plus tôt. Immich a été bien plus rapide pour télécharger l’album, en terminant en moins d’un cinquième du temps. La création d’un album a pris environ trois secondes dans les deux applications."
     },
     "orig:google-photos:perf.scope": {
       "h": "b8109cb57dbc",
@@ -757,8 +757,8 @@
       "t": "Trois manches appariées par tâche · Mac · 27 décembre 2026"
     },
     "cmp:google-photos:trial.summary": {
-      "h": "d5e337c6c39b",
-      "t": "Google Photos a envoyé 24 photos environ 1.5 secondes plus tôt. Immich a téléchargé l’album en 1.5 secondes, contre 8.8 secondes pour Google Photos. La création d’un album a pris environ trois secondes dans les deux cas."
+      "h": "1ea5a00cc6c4",
+      "t": "Google Photos a envoyé 24 photos environ une seconde et demie plus tôt. Immich a été bien plus rapide pour télécharger l’album, en terminant en moins d’un cinquième du temps. La création d’un album a pris environ trois secondes dans les deux applications."
     },
     "cmp:google-photos:trial.method": {
       "h": "bea4385ebfcf",
@@ -773,8 +773,8 @@
       "t": "L’album Landscapes d’Immich avec 13 photos en grille. La première photo, des maisons blanches au-dessus d’une côte verte, s’ouvre en plein écran, puis passe à une vallée au crépuscule et à une lande brumeuse avant de revenir à la grille."
     },
     "cmp:google-photos:trial.gn[Google Photos]": {
-      "h": "eafbe08dfd18",
-      "t": "Nous avons chronométré trois tâches en ligne avec les mêmes photos. Les temps incluent les attentes du serveur et du réseau."
+      "h": "0447b4507ec0",
+      "t": "Le téléversement de photos, la création d'un album et son téléchargement dépendent tous de votre connexion et de la rapidité de réponse de chaque serveur."
     },
     "cmp:google-photos:add[0].method": {
       "h": "58ebc615e2e3",
@@ -785,16 +785,16 @@
       "t": "Médiane de trois séries sur un même ordinateur Linux · 26-27 décembre 2026"
     },
     "cmp:google-photos:add[0].summary": {
-      "h": "0cbd18b2c1ab",
-      "t": "Avec 3,900 photos déjà dans la bibliothèque, **Immich a pris 25 secondes pour ajouter 300 photos supplémentaires et afficher chaque aperçu**. Ente Photos a pris 1 minute et 53 secondes. Le téléchargement du même album a pris 0.95 seconde dans Immich et 13.75 secondes dans Ente.\n\nLa première connexion dans un nouveau navigateur a pris 0.55 seconde dans Immich et 5.73 secondes dans Ente. Dans la pratique, les deux applications rechargeaient une bibliothèque déjà ouverte en moins d'une seconde, nous avons donc remplacé cette tâche quotidienne par la première connexion."
+      "h": "97623f707e80",
+      "t": "**Immich a affiché les 300 nouveaux aperçus en moins d’une demi-minute.** Ente Photos a eu besoin de près de deux minutes. Les deux bibliothèques contenaient déjà 3 900 photos. Immich a aussi téléchargé l’album en moins d’une seconde, alors qu’Ente a eu besoin de presque 14 secondes.\n\nDans un nouveau navigateur, se connecter et voir des aperçus nets a pris environ dix fois moins de temps dans Immich que dans Ente. Recharger une bibliothèque ouverte a pris moins d’une seconde dans les deux applications, donc seule la première connexion compte pour la note."
     },
     "cmp:google-photos:add[0].gn[Immich]": {
-      "h": "f668a8c46b35",
-      "t": "Nous avons chronométré des applications web auto-hébergées sur un ordinateur Linux. La première connexion dans un nouveau navigateur inclut l'attente des aperçus nets. Ente chiffre et déchiffre aussi les photos dans le navigateur."
+      "h": "1b377c703bc8",
+      "t": "Les deux applications auto-hébergées tournaient sur le même ordinateur Linux. La première connexion inclut l’attente des aperçus nets. Ente chiffre et déchiffre aussi les photos dans le navigateur."
     },
     "cmp:google-photos:add[0].gn[Ente Photos]": {
-      "h": "f668a8c46b35",
-      "t": "Nous avons chronométré des applications web auto-hébergées sur un ordinateur Linux. La première connexion dans un nouveau navigateur inclut l'attente des aperçus nets. Ente chiffre et déchiffre aussi les photos dans le navigateur."
+      "h": "1b377c703bc8",
+      "t": "Les deux applications auto-hébergées tournaient sur le même ordinateur Linux. La première connexion inclut l’attente des aperçus nets. Ente chiffre et déchiffre aussi les photos dans le navigateur."
     }
   }
 }
