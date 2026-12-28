@@ -192,7 +192,7 @@ export const ghostty: AppGuide = {
         },
         {
           text: [
-            "For a colleague, paste it into an email or a document. The colors come with the copied text.",
+            "To keep the colors, paste the output into an email or document that accepts rich text.",
           ],
         },
         {
