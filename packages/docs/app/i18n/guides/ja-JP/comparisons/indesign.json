@@ -501,8 +501,8 @@
       "t": "IDML は2つの間でレイアウトを移動するための交換形式です。DesignCraft の開発者は往復が実際のファイルで証明されていないと述べ、DesignCraft は IDML ファイルを開くと脚注を落とします。Scribus は IDML をインポートします。IDML を戻して保存はできません。"
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "08fc44c3722a",
-      "t": "DesignCraft は章を1冊の本にまとめ、1つの目次を作れます。本全体を貫く索引は作れません。Scribus は目次を作りますが、安定版データシートに索引は挙がっていません。そのデータシートに複数ファイルの本の同期は見つかりませんでした。"
+      "h": "1c79bb1ff228",
+      "t": "Agent-Native 内の DesignCraft 0.22.0 では、ドキュメントをまとめて1冊の本にできませんでした。New Book を選ぶとファイルシステムが必要と表示され、Open ではファイルピッカーが表示されませんでした。Scribus は目次を作りますが、安定版データシートに索引は挙がっていません。そのデータシートに複数ファイルの本の同期は見つかりませんでした。"
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",

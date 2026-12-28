@@ -485,12 +485,12 @@
       "t": "CapCut a demandé Pro pour exporter une vidéo stabilisée sur Mac. Nous n’avons pas essayé la stabilisation de Concat sur des séquences filmées à main levée."
     },
     "rev:concat:note:tracking": {
-      "h": "854e537594cb",
-      "t": "Dans Concat, le réglage Tracking ne fait que modifier l’espacement des lettres. Nous n’avons trouvé aucun suivi automatique des mouvements pour les autocollants, les titres ou les masques. Utilisez plutôt des images clés de position."
+      "h": "389b8b944e50",
+      "t": "CapCut exigeait Pro pour exporter une vidéo avec un autocollant suivant un objet en mouvement. Dans Concat, le réglage Tracking ne fait que modifier l’espacement des lettres. Nous n’avons trouvé aucun suivi automatique des mouvements pour les autocollants, les titres ou les masques. Utilisez plutôt des images clés de position."
     },
     "rev:concat:note:tts": {
-      "h": "862958584899",
-      "t": "Les deux proposent la synthèse vocale. Nous ne l’avons essayée dans aucune des deux applications."
+      "h": "8028caab58af",
+      "t": "CapCut pour Mac a exporté gratuitement la voix générée. Nous n’avons pas évalué la qualité de la voix ni essayé la synthèse vocale dans Concat."
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",

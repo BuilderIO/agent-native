@@ -765,16 +765,16 @@
       "t": "El panel Adjust de Concat tiene ruedas Lift, Gamma y Gain, pero no ámbitos. CapCut documenta ruedas, sin ámbitos confirmados allí tampoco. Kdenlive tiene ambas herramientas. Shotcut y FilmCraft tienen ámbitos, con ruedas en la documentación de cada creador."
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "Tracking en Concat cambia el espacio entre letras; no encontramos ninguna forma de hacer que un sticker, un título o una máscara siga a un sujeto en movimiento, así que usa fotogramas clave de posición. FilmCraft puede seguir una máscara, pero no pudimos confirmar que un título pueda seguir la misma trayectoria."
+      "h": "306ef9ec6fb7",
+      "t": "En CapCut para Mac, un sticker siguió a un objeto en movimiento, pero exportar el vídeo requirió Pro. Tracking en Concat cambia el espacio entre letras; no encontramos ninguna forma de hacer que un sticker, un título o una máscara siga a un sujeto en movimiento, así que usa fotogramas clave de posición. FilmCraft puede seguir una máscara, pero no pudimos confirmar que un título pueda seguir la misma trayectoria."
     },
     "cmp:capcut:row:green.note": {
       "h": "c95b1763d4c8",
       "t": "CapCut eliminó un fondo verde en una exportación gratuita en Mac. La guía de Concat explica cómo usar pantallas verdes; su clave de color dejó franjas alrededor de las torres sobre un cielo azul irregular, y no hemos probado una pantalla verde como tal. Ultra Key de FilmCraft eliminó un fondo verde uniforme de una forma dibujada en la vista previa y en la exportación MOV. El borde nítido se mantuvo intacto y el borde suave se estrechó con un ligero matiz. No se ha probado con pelo ni con iluminación irregular."
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "Kdenlive convierte el habla en texto, pero no encontramos ninguna herramienta para hacer lo contrario en su manual ni en el código fuente."
+      "h": "681320c4604e",
+      "t": "CapCut para Mac exportó la voz generada gratis. No evaluamos la calidad de la voz. Kdenlive convierte el habla en texto, pero no encontramos ninguna herramienta para hacer lo contrario en su manual ni en el código fuente."
     },
     "cmp:capcut:row:srt.note": {
       "h": "503d97324285",

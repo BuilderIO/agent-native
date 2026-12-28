@@ -473,8 +473,8 @@
       "t": "Ambas apps exportan EPUB. En DesignCraft, ambos capítulos aparecieron en el índice cuando marcamos los encabezados como h1, activamos Split Document y dividimos por etiquetas de exportación. En DesignCraft, las páginas fijas se exportan como imágenes en lugar de texto vivo."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "DesignCraft puede unir capítulos en un libro y crear un único índice. No puede crear un solo índice alfabético para todo el libro."
+      "h": "7d9b27fa8770",
+      "t": "En DesignCraft 0.22.0 en Agent-Native, no pudimos combinar documentos en un libro. New Book indicó que necesitaba un sistema de archivos y Open no mostró ningún selector de archivos."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

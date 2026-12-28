@@ -417,8 +417,8 @@
       "t": "两个应用都能导出 EPUB。在 DesignCraft 中，我们把标题标为 h1、启用 Split Document 并按导出标签拆分后，两章都出现在了目录中。在 DesignCraft 里，固定页面会导出为图片，而不是活文本。"
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "DesignCraft 可以将章节合并成一本书，并生成一个目录，但无法为整本书建立统一索引。"
+      "h": "7d9b27fa8770",
+      "t": "在 Agent-Native 中的 DesignCraft 0.22.0 中，我们无法将文档合并成一本书。New Book 提示需要文件系统，而 Open 没有显示文件选择器。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

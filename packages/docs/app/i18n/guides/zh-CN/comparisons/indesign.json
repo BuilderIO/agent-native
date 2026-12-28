@@ -501,8 +501,8 @@
       "t": "IDML 是在这两款应用之间迁移版式时使用的交换格式。DesignCraft 的开发者表示，真实文件的往返转换效果尚未得到验证，而且 DesignCraft 打开 IDML 文件时会删除尾注。Scribus 可以导入 IDML，但无法再保存为 IDML。"
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "08fc44c3722a",
-      "t": "DesignCraft 可以将章节合并成一本书，并生成一个目录，但无法为整本书创建一个索引。Scribus 可以生成目录，但其稳定版数据表中没有列出索引功能。我们在其数据表中也没有找到多文件书籍同步功能。"
+      "h": "1c79bb1ff228",
+      "t": "在 Agent-Native 中的 DesignCraft 0.22.0 中，我们无法将文档合并成一本书。New Book 提示需要文件系统，而 Open 没有显示文件选择器。Scribus 可以生成目录，但其稳定版数据表中没有列出索引功能。我们在其数据表中也没有找到多文件书籍同步功能。"
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",

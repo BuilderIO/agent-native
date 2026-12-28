@@ -473,8 +473,8 @@
       "t": "Beide Apps exportieren EPUB. In DesignCraft erschienen beide Kapitel im Inhaltsverzeichnis, sobald wir Überschriften als h1 markierten, Split Document aktivierten und nach Export-Tags aufteilten. In DesignCraft werden feste Seiten als Bilder exportiert, nicht als lebender Text."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "DesignCraft kann Kapitel zu einem Buch zusammenfügen und ein gemeinsames Inhaltsverzeichnis erstellen. Einen gemeinsamen Index für das ganze Buch kann es nicht erstellen."
+      "h": "7d9b27fa8770",
+      "t": "In DesignCraft 0.22.0 in Agent-Native konnten wir Dokumente nicht zu einem Buch zusammenfügen. „New Book“ meldete, dass ein Dateisystem erforderlich sei, und „Open“ zeigte keine Dateiauswahl an."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

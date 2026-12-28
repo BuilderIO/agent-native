@@ -9,8 +9,8 @@
       "t": "**Outlook** encaja cuando reuniones y Quick Steps mandan tu día. **Thunderbird** es gratis entre cuentas, con el correo ordenado por ti. **MailCraft** encaja con el Outlook clásico, cuando TI lo permita y enviar pase la prueba."
     },
     "alt:outlook:overview": {
-      "h": "82661b992182",
-      "t": "Thunderbird y MailCraft reúnen el correo y el calendario sin una cuota mensual, pero parten de enfoques opuestos. Thunderbird puede mostrar en una sola lista el correo de Gmail, Outlook.com y cuentas de trabajo de Microsoft 365, además de los calendarios de Google.\n\nMailCraft recrea el diseño del Outlook clásico. Su versión de la Store rechazó nuestro archivo .pst de prueba."
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird y MailCraft reúnen el correo y el calendario sin una cuota mensual, pero parten de enfoques opuestos. Thunderbird puede mostrar en una sola lista el correo de Gmail, Outlook.com y cuentas de trabajo de Microsoft 365, además de los calendarios de Google.\n\nMailCraft recrea el diseño del Outlook clásico. La versión en Agent-Native rechazó nuestro archivo .pst de prueba."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -329,12 +329,16 @@
       "t": "La herramienta de línea de comandos independiente importa una copia. **Los cambios posteriores no se reflejarán en ella.** No hay una función equivalente a Pasos rápidos."
     },
     "alt:outlook:cred[0].text": {
+      "h": "fcaa0e750873",
+      "t": "Imagen de Outlook: eliminamos las direcciones de correo electrónico y los avatares de la bandeja de entrada de ejemplo."
+    },
+    "alt:outlook:cred[1].text": {
       "h": "0f2cf04c5929",
       "t": "Imagen de MailCraft: la ventana de importación rechazó nuestro .pst de prueba."
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "Outlook para Mac con la bandeja de entrada a la izquierda y el calendario a la derecha"
+      "h": "22cbbb62a7c9",
+      "t": "Outlook para Mac muestra la bandeja de entrada de Northpier Ferry con un mensaje sobre las salidas de primavera abierto a la derecha."
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",

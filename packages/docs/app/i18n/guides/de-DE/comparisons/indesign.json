@@ -501,8 +501,8 @@
       "t": "IDML ist das Austauschformat zum Verschieben eines Layouts zwischen den beiden. DesignCrafts Hersteller sagen, die Rückreise sei an echten Dateien nicht bewiesen, und DesignCraft lässt Endnoten fallen, wenn es eine IDML-Datei öffnet. Scribus importiert IDML. Es kann IDML nicht zurückspeichern."
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "08fc44c3722a",
-      "t": "DesignCraft kann Kapitel zu einem Buch verbinden und ein Inhaltsverzeichnis erstellen. Es kann keinen Index über das ganze Buch bauen. Scribus baut ein Inhaltsverzeichnis, aber sein stabiles Datenblatt führt keinen Index auf. Wir haben im Datenblatt keine Mehrdatei-Buchsynchronisierung gefunden."
+      "h": "1c79bb1ff228",
+      "t": "In DesignCraft 0.22.0 in Agent-Native konnten wir Dokumente nicht zu einem Buch zusammenfügen. „New Book“ meldete, dass ein Dateisystem erforderlich sei, und „Open“ zeigte keine Dateiauswahl an. Scribus baut ein Inhaltsverzeichnis, aber sein stabiles Datenblatt führt keinen Index auf. Wir haben im Datenblatt keine Mehrdatei-Buchsynchronisierung gefunden."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",

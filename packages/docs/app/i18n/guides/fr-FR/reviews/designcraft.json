@@ -473,8 +473,8 @@
       "t": "Les deux applications exportent en EPUB. Dans DesignCraft, les deux chapitres sont apparus dans la table des matières une fois que nous avons marqué les titres comme h1, activé Split Document et divisé selon les balises d’exportation. Dans DesignCraft, les pages fixes s’exportent sous forme d’images plutôt que de texte actif."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "DesignCraft permet de réunir des chapitres dans un livre et de créer un sommaire unique. Il ne peut pas générer un index unique pour tout le livre."
+      "h": "7d9b27fa8770",
+      "t": "Dans DesignCraft 0.22.0 dans Agent-Native, nous n’avons pas pu combiner des documents en un livre. New Book a indiqué qu’il avait besoin d’un système de fichiers, et Open n’a affiché aucun sélecteur de fichiers."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

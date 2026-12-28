@@ -765,16 +765,16 @@
       "t": "Le panneau Ajuster de Concat a des roues Lift, Gamma et Gain, mais pas de scopes. CapCut documente les roues, avec des portées qui n'y sont pas non plus confirmées. Kdenlive dispose des deux outils. Shotcut et FilmCraft ont des lunettes, avec des roues dans la documentation de chaque fabricant."
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "Dans Concat, Tracking modifie l’espacement entre les lettres. Nous n’avons trouvé aucun moyen de faire suivre un sujet en mouvement par un autocollant, un titre ou un masque : utilisez donc des images clés de position. FilmCraft peut suivre un masque, mais nous n’avons pas pu confirmer qu’un titre peut suivre le même tracé."
+      "h": "306ef9ec6fb7",
+      "t": "Dans CapCut pour Mac, un autocollant a suivi un objet en mouvement, mais l’exportation de la vidéo exigeait Pro. Dans Concat, Tracking modifie l’espacement entre les lettres. Nous n’avons trouvé aucun moyen de faire suivre un sujet en mouvement par un autocollant, un titre ou un masque : utilisez donc des images clés de position. FilmCraft peut suivre un masque, mais nous n’avons pas pu confirmer qu’un titre peut suivre le même tracé."
     },
     "cmp:capcut:row:green.note": {
       "h": "c95b1763d4c8",
       "t": "CapCut a supprimé un fond vert lors d’un export gratuit sur Mac. Le guide de Concat explique comment utiliser un écran vert. Sur un ciel bleu irrégulier, sa clé chromatique a laissé des traînées autour des tours ; nous n’avons pas essayé un écran vert dans ce logiciel. L’Ultra Key de FilmCraft a supprimé l’arrière-plan vert uni d’une forme dessinée dans l’aperçu et l’export MOV. Le bord net est resté intact, tandis que le bord doux s’est rétréci avec une légère teinte. Les cheveux et l’éclairage irrégulier n’ont pas été testés."
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "Kdenlive transforme la parole en texte, mais nous n’avons trouvé aucun outil permettant de faire l’inverse dans son manuel ou son code source."
+      "h": "681320c4604e",
+      "t": "CapCut pour Mac a exporté gratuitement la voix générée. Nous n’avons pas évalué la qualité de la voix. Kdenlive transforme la parole en texte, mais nous n’avons trouvé aucun outil permettant de faire l’inverse dans son manuel ou son code source."
     },
     "cmp:capcut:row:srt.note": {
       "h": "503d97324285",

@@ -473,8 +473,8 @@
       "t": "両アプリとも EPUB を書き出せます。DesignCraft では、見出しを h1 とマークし、Split Document を有効にして書き出しタグで分割すると、両章が目次に表示されました。DesignCraft では、固定ページはライブテキストではなく画像として書き出されます。"
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "DesignCraft では章をまとめて1冊の本にし、目次を作成できます。本全体を通した1つの索引は作成できません。"
+      "h": "7d9b27fa8770",
+      "t": "Agent-Native 内の DesignCraft 0.22.0 では、ドキュメントをまとめて1冊の本にできませんでした。New Book を選ぶとファイルシステムが必要と表示され、Open ではファイルピッカーが表示されませんでした。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

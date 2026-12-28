@@ -409,8 +409,8 @@
       "t": "Zed hat einen eigenen Katalog, und Erweiterungen können keine benutzerdefinierten Panels hinzufügen. Daher **lassen sich manche VS-Code-Erweiterungen überhaupt nicht für Zed nachbilden**."
     },
     "orig:cursor:win.alt": {
-      "h": "c3ff6df73305",
-      "t": "Cursor zeigt JavaScript für einen Warenkorb neben den Projektdateien"
+      "h": "cd7f3fdbe4fc",
+      "t": "Cursor zeigt Git-Änderungen an cart.js und index.js sowie einen bestandenen Test im Terminal."
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",

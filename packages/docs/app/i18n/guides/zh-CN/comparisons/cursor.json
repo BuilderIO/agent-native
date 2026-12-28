@@ -409,8 +409,8 @@
       "t": "Zed 有自己的扩展目录，而且扩展无法添加自定义面板，因此**有些 VS Code 扩展完全无法在 Zed 中实现**。"
     },
     "orig:cursor:win.alt": {
-      "h": "c3ff6df73305",
-      "t": "Cursor 在项目文件旁显示购物车的 JavaScript 代码"
+      "h": "cd7f3fdbe4fc",
+      "t": "Cursor 显示 cart.js 和 index.js 的 Git 更改，并在终端中显示通过的测试。"
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",

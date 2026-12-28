@@ -485,12 +485,12 @@
       "t": "CapCut pidió Pro para exportar vídeo estabilizado en Mac. No hemos probado la estabilización de Concat con vídeos grabados a pulso."
     },
     "rev:concat:note:tracking": {
-      "h": "854e537594cb",
-      "t": "El ajuste Tracking de Concat solo cambia el espaciado entre letras. No encontramos seguimiento automático del movimiento para pegatinas, títulos o máscaras, así que use fotogramas clave de posición."
+      "h": "389b8b944e50",
+      "t": "CapCut requirió Pro para exportar un vídeo con una pegatina siguiendo a un objeto en movimiento. El ajuste Tracking de Concat solo cambia el espaciado entre letras. No encontramos seguimiento automático del movimiento para pegatinas, títulos o máscaras, así que use fotogramas clave de posición."
     },
     "rev:concat:note:tts": {
-      "h": "862958584899",
-      "t": "Ambas apps convierten texto en voz. No lo hemos probado en ninguna de las dos."
+      "h": "8028caab58af",
+      "t": "CapCut para Mac exportó la voz generada gratis. No evaluamos la calidad de la voz ni probamos la conversión de texto a voz en Concat."
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",

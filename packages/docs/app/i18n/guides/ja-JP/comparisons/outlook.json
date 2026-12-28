@@ -9,8 +9,8 @@
       "t": "**Outlook** は会議と Quick Steps が1日を回す場合に合います。**Thunderbird** はアカウント横断で無料で、メールは自分で仕分けます。**MailCraft** は旧 Outlook 向けで、IT 許可と送信テスト合格後です。"
     },
     "alt:outlook:overview": {
-      "h": "82661b992182",
-      "t": "Thunderbird と MailCraft はどちらも、月額料金なしでメールとカレンダーをまとめて使えますが、出発点は正反対です。Thunderbird では Gmail、Outlook.com、Microsoft 365 の仕事用アカウントのメールをひとつの一覧にまとめられ、Google カレンダーも表示できます。\n\nMailCraft は昔ながらの Outlook のレイアウトを再現しています。ストア版ではテスト用の .pst アーカイブが拒否されました。"
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird と MailCraft はどちらも、月額料金なしでメールとカレンダーをまとめて使えますが、出発点は正反対です。Thunderbird では Gmail、Outlook.com、Microsoft 365 の仕事用アカウントのメールをひとつの一覧にまとめられ、Google カレンダーも表示できます。\n\nMailCraft は昔ながらの Outlook のレイアウトを再現しています。Agent-Native 内のバージョンではテスト用の .pst アーカイブが拒否されました。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -329,12 +329,16 @@
       "t": "別のコマンドラインツールはコピーをインポートします。**その後の変更は反映されません。** クイック操作に相当する機能もありません。"
     },
     "alt:outlook:cred[0].text": {
+      "h": "fcaa0e750873",
+      "t": "Outlook の画像: サンプルの受信トレイからメールアドレスとアバターを削除しています。"
+    },
+    "alt:outlook:cred[1].text": {
       "h": "0f2cf04c5929",
       "t": "MailCraft の画像: 読み込みウィンドウでテスト用 .pst が拒否されました。"
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "Mac 版 Outlook の左側に受信トレイ、右側にカレンダー"
+      "h": "22cbbb62a7c9",
+      "t": "Mac 版 Outlook で Northpier Ferry の受信トレイを表示し、右側に春の運航に関するメッセージを開いている画面。"
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",

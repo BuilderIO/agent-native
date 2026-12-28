@@ -765,16 +765,16 @@
       "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 色轮，但没有波形图。CapCut 文档记载了色轮，波形图在那里也未获确认。Kdenlive 两者都有。Shotcut 和 FilmCraft 有波形图，各自开发方的文档记载了色轮。"
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "Concat 的 Tracking 会调整字母间距；我们没有找到让贴纸、标题或遮罩跟随移动主体的方法，因此请使用位置关键帧。FilmCraft 可以跟踪遮罩，但我们无法确认标题能否沿同一路径移动。"
+      "h": "306ef9ec6fb7",
+      "t": "在 Mac 版 CapCut 中，贴纸可以跟随移动对象，但导出视频需要 Pro。Concat 的 Tracking 会调整字母间距；我们没有找到让贴纸、标题或遮罩跟随移动主体的方法，因此请使用位置关键帧。FilmCraft 可以跟踪遮罩，但我们无法确认标题能否沿同一路径移动。"
     },
     "cmp:capcut:row:green.note": {
       "h": "c95b1763d4c8",
       "t": "CapCut 在免费 Mac 导出中移除了绿色背景。Concat 的指南介绍了绿幕功能；它的色键处理不均匀的蓝天时，塔楼周围留下了残影，在 Concat 中尚未测试绿幕本身。FilmCraft 的 Ultra Key 在预览和 MOV 导出中都移除了绘制形状上的纯色绿色背景，硬边保持清晰，软边则略微收窄并带有轻微色偏。尚未测试头发和不均匀的光线。"
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "Kdenlive 可以将语音转换为文字，但我们在其手册或源代码中没有找到反向转换的工具。"
+      "h": "681320c4604e",
+      "t": "Mac 版 CapCut 可免费导出生成的语音。我们没有评估语音质量。Kdenlive 可以将语音转换为文字，但我们在其手册或源代码中没有找到反向转换的工具。"
     },
     "cmp:capcut:row:srt.note": {
       "h": "503d97324285",
