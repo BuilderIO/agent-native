@@ -169,8 +169,8 @@
       "t": "TinyPNG wählt die Einstellungen automatisch. In Squoosh wird die geteilte Vorschau beim Verschieben des Reglers aktualisiert. So können Sie entscheiden, ob sich die kleinere Datei trotz Detailverlust lohnt."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Heceta Head Lighthouse ist in Squoosh geöffnet. Wenn Sie den MozJPEG-Regler für Quality von 75 auf 11 ziehen, wird die rechte Seite blockig und die Datei schrumpft von 374 kB auf 48.8 kB. Wenn Sie den Regler wieder auf 75 ziehen, wird das Bild wiederhergestellt."
+      "h": "def07be9c3bf",
+      "t": "Squoosh auf Loopback mit dem Heceta-Head-Lighthouse-Foto von Carol M. Highsmith, bei dem das schrittweise Absenken des MozJPEG-Quality-Reglers von 75 auf 11 die Datei mit blockigem Himmel und gebrochenen Kanten von 374 kB auf 48.8 kB kürzt, das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",

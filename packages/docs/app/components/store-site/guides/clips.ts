@@ -431,12 +431,11 @@ export const wordcraftList: StudyClip = {
 };
 
 export const squooshQuality: StudyClip = {
-  src: "/store-preview/guides/squoosh/squoosh-quality-clip.mp4?v=cd3612a30a",
-  poster:
-    "/store-preview/guides/squoosh/squoosh-quality-clip.webp?v=2c21240ed7",
+  src: "/store-preview/guides/squoosh/squoosh-quality.mp4?v=cbaddbbbdf",
+  poster: "/store-preview/guides/squoosh/squoosh-quality.webp?v=a5358f61e1",
   width: 1280,
   height: 800,
-  alt: "Heceta Head Lighthouse open in Squoosh. Dragging the MozJPEG Quality slider from 75 down to 11 makes the right side blocky and cuts the file from 374 kB to 48.8 kB. Dragging it back to 75 restores the picture.",
+  alt: "Squoosh on loopback with the Heceta Head Lighthouse photograph by Carol M. Highsmith where stepping the MozJPEG Quality slider down from 75 to 11 cuts the file from 374 kB to 48.8 kB with blocky sky and broken edges, dragging the compare handle reveals the compressed side, then restoring Quality 75 returns to the start",
 };
 
 export const openslideDeck: StudyClip = {

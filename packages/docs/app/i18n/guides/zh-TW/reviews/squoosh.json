@@ -169,8 +169,8 @@
       "t": "TinyPNG 會自動選擇設定。Squoosh 會隨著您移動滑桿更新分割預覽，讓您判斷縮小檔案是否值得犧牲細節。"
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "在 Squoosh 中開啟 Heceta Head Lighthouse。將 MozJPEG Quality 滑桿從 75 拖到 11，右側就會變得模糊粗糙，檔案也會從 374 kB 縮小到 48.8 kB。再將滑桿拖回 75，就會還原圖片。"
+      "h": "def07be9c3bf",
+      "t": "本機 loopback 中的 Squoosh 裡有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑桿從 75 一步步降到 11 會把檔案從 374 kB 砍到 48.8 kB，天空變塊狀、邊緣破碎，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",

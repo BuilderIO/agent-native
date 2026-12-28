@@ -169,8 +169,8 @@
       "t": "TinyPNG는 설정을 자동으로 선택합니다. Squoosh는 슬라이더를 움직일 때마다 분할 미리보기를 업데이트하므로, 세부 표현이 줄어들더라도 파일 크기를 줄일 가치가 있는지 직접 판단할 수 있습니다."
     },
     "rev:squoosh:story:quality.clip.alt": {
-      "h": "5d4cc3d66cf1",
-      "t": "Squoosh에서 Heceta Head Lighthouse를 연 화면입니다. MozJPEG Quality 슬라이더를 75에서 11로 낮추면 오른쪽 이미지가 뭉개지고 파일 크기가 374 kB에서 48.8 kB로 줄어듭니다. 슬라이더를 다시 75로 올리면 사진이 원래대로 돌아옵니다."
+      "h": "def07be9c3bf",
+      "t": "루프백의 Squoosh에서 Carol M. Highsmith의 Heceta Head Lighthouse 사진을 보여주며 MozJPEG Quality 슬라이더를 75에서 11로 단계적으로 내리면 파일이 374 kB에서 48.8 kB로 줄어들고 하늘이 블록처럼 되고 가장자리가 깨지며, 비교 핸들을 끌면 압축된 쪽이 드러나고, Quality 75를 복원하면 시작으로 돌아갑니다"
     },
     "rev:squoosh:story:transparent.heading": {
       "h": "ab6ceea70df9",
