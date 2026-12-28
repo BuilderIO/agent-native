@@ -149,11 +149,12 @@ export const vectorcraft: AppGuide = {
     {
       kind: "story",
       id: "logo",
+      clip: vectorcraftLogoClip,
       heading: "Can you build a logo out of simple shapes?",
       blocks: [
         {
           text: [
-            "**You can build a logo from simple shapes and still adjust the pieces.** The pieces stay separate until you use Pathfinder to join them or cut one from another, a step SVG-Edit can’t do.",
+            "**You can build a logo from simple shapes and still adjust the pieces.** With the sun on its own layer, you can move it behind the mountains without touching the ridges. Pathfinder lets you join shapes or cut one from another, a step SVG-Edit can’t do.",
           ],
         },
         {
