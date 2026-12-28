@@ -190,7 +190,6 @@ export const audacity: AppGuide = {
               alt: "Audacity narrator waveform above the green Theme track volume envelope dipping down under the voice and rising again afterward, with track labels visible inside the clips",
               width: 440,
               height: 355,
-              credit: works.macleod,
             },
           ],
         },

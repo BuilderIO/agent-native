@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
 import { loader as loadGuide } from "../../routes/apps.alternatives.$slug";
 import { loader as loadReview } from "../../routes/apps.reviews.$slug";
@@ -107,6 +107,36 @@ it.each(storeApps)("shows up to four large mods on $id's page", (app) => {
   if (mostMods(app.id))
     expectSameOrder(container, list, `/apps/store/${app.id}/`, "Mods");
 });
+
+it.each(["lapce", "codeedit", "mailspring", "chrome-devtools", "storybook"])(
+  "shows German mod names on the %s Store page",
+  async (id) => {
+    const app = storeApps.find((entry) => entry.id === id);
+    assert(app);
+    const messages = await loadDocsMessages("de-DE");
+    assert(messages);
+    const { container } = render(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="de-DE"
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={["/de-de/apps/store/" + id + "/"]}>
+          <AppDetail app={app} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const mods = modsForApp(id);
+    expect(mods.length).toBeGreaterThan(0);
+    for (const mod of mods) {
+      const label = messages.store.modNames[mod.id];
+      expect(label).not.toEqual(modName(mod.id));
+      expect(container.querySelector("#mod-" + mod.id)?.textContent).toContain(
+        label,
+      );
+    }
+  },
+);
 
 it.each(reviews)("shows up to four large mods in the $id review", (review) => {
   const report = loadReview({
