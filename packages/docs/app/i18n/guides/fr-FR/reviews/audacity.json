@@ -503,6 +503,10 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Audacity 4.0.2 pour Mac avec une piste d’introduction de podcast générée au bourdonnement constant de 60 Hz et narration fictive où sélectionner l’introduction au seul bourdonnement, obtenir son profil de bruit et appliquer Noise Reduction amincit la bande de bourdonnement pendant que la narration reste intacte, puis annuler restaure l’épaisse forme d’onde de bourdonnement"
     }
   }
 }

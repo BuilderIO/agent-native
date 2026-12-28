@@ -503,6 +503,10 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Mac 版 Audacity 4.0.2 裡有一條生成的播客片頭音軌，含恆定 60 Hz 嗡嗡聲和虛構旁白，選取只有嗡嗡聲的開頭、取得其噪聲設定檔並套用 Noise Reduction 後，嗡嗡聲帶變細而旁白保持完整，然後復原即恢復粗嗡嗡波形"
     }
   }
 }

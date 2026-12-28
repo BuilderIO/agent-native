@@ -960,6 +960,8 @@ note(
   "/store-preview/guides/super-productivity/super-productivity-integrations-and-focus.webp",
   "/store-preview/guides/zen/zen-split-view.mp4",
   "/store-preview/guides/zen/zen-split-view.webp",
+  "/store-preview/guides/audacity/audacity-steady-noise.mp4",
+  "/store-preview/guides/audacity/audacity-steady-noise.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

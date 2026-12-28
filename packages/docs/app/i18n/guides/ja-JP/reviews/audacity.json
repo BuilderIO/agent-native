@@ -503,6 +503,10 @@
     "hl:audacity[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum, 2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Mac 用 Audacity 4.0.2 で生成したポッドキャストイントロトラックに定常60Hzハムと架空ナレーションを表示し、ハムのみの導入部を選択してノイズプロファイルを取得し Noise Reduction を適用するとナレーションを保ったままハム帯が細くなり、元に戻すと太いハム波形に戻ります"
     }
   }
 }

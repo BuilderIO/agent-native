@@ -3650,3 +3650,7 @@ guides/super-productivity/super-productivity-integrations-and-focus.webp
 guides/zen/zen-split-view.mp4
 guides/zen/zen-split-view.webp
   Zen Browser 1.27.1b for Mac with fictional local Studio schedule and Session notes sample pages in native Zen chrome; Add Split View shows both pages at once. Captured frame by frame and sped up.
+
+guides/audacity/audacity-steady-noise.mp4
+guides/audacity/audacity-steady-noise.webp
+  Audacity 4.0.2 for Mac with generated hum and fictional narration audio authored for this clip; Noise Reduction is applied then undone.

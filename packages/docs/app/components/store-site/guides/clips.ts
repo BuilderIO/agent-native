@@ -1454,6 +1454,15 @@ export const audacityNoiseReduction: StudyClip = {
     "Synthetic bench audio. Pauses trimmed; plays faster than real time.",
 };
 
+export const audacitySteadyNoise: StudyClip = {
+  src: "/store-preview/guides/audacity/audacity-steady-noise.mp4?v=9f3b904fca",
+  poster:
+    "/store-preview/guides/audacity/audacity-steady-noise.webp?v=e793cdb67b",
+  width: 1280,
+  height: 800,
+  alt: "Audacity 4.0.2 for Mac with a generated podcast intro track of steady 60 Hz hum and fictional narration where selecting the hum-only lead-in, getting its noise profile and applying Noise Reduction thins the hum band while narration stays intact, then undoing restores the thick hum waveform",
+};
+
 export const rustyfilesZip: StudyClip = {
   src: "/store-preview/guides/finder/rustyfiles-zip-clip.mp4?v=520c596721",
   poster: "/store-preview/guides/finder/rustyfiles-zip-clip.webp?v=502d7b628b",
