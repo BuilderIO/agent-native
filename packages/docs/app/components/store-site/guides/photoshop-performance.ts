@@ -98,7 +98,7 @@ export const photoshopCompositorTrial: Trial = {
     "Three rounds for opening and exporting and five for resizing · Mac · December 27 and 28, 2026",
   summary: compositorSummary,
   method:
-    "December 27 and 28, 2026 · Photoshop 2027 (28.1.0) and Compositor 1.9.5 (build 91) ran on one Mac with an M4 chip and macOS 26.6.2. Both apps opened fresh copies of the same files. Opening used a 604 MB PSD of 8,192 × 6,144 pixels. Exporting a PNG and resizing to half size used a 708 MB PSD of 10,240 × 7,680 pixels, because both apps finished those jobs on the smaller file in under a second. Opening and resizing ran from the press to the finished picture in a screen recording, which is accurate to about a thirtieth of a second. Exporting ran from pressing Return in the save window to the last write of the file. We used the middle time of three rounds for opening and exporting, and of five for resizing, because Photoshop’s resize times varied by more than 15%. The apps didn’t take turns going first: Photoshop went first in every round but the fourth resize round. We repeated Photoshop’s first opening after its test file had been overwritten, and recorded Compositor’s second opening again after losing the recording. Compositor shows a small “Working...” sign, which stayed up to a tenth of a second after its PNG was written. In this test Photoshop scored 69, a C, and Compositor 100. Photoshop’s grade in the table comes from its test with GIMP and PhotoCraft, which used a smaller file and ran Photoshop’s jobs by script.",
+    "December 27 and 28, 2026 · Photoshop 2027 (28.1.0) and Compositor 1.9.5 (build 91) ran on one Mac with an M4 chip and macOS 26.6.2. Both apps opened fresh copies of the same files. Opening used a 604 MB PSD of 8,192 × 6,144 pixels. Exporting a PNG and resizing to half size used a 708 MB PSD of 10,240 × 7,680 pixels, because both apps finished those jobs on the smaller file in under a second. Opening and resizing ran from the press to the finished picture in a screen recording, which is accurate to about a thirtieth of a second. Exporting ran from pressing Return in the save window to the last write of the file. We used the middle time of three rounds for opening and exporting, and of five for resizing, because Photoshop’s resize times varied by more than 15%. The apps didn’t take turns going first: Photoshop went first in every round but the fourth resize round. We repeated Photoshop’s first opening after its test file had been overwritten, and recorded Compositor’s second opening again after losing the recording. Compositor shows a small “Working...” sign, which stayed up to a tenth of a second after its PNG was written. Photoshop’s and Compositor’s grades in the table come from this test. GIMP’s and PhotoCraft’s come from their test with Photoshop on a smaller file, where a script ran Photoshop’s jobs.",
   source:
     "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/photoshop-compositor/README.md",
   timedVersions: [{ app: "Compositor", timed: "1.9.5", checked: "2.1.1" }],
@@ -152,7 +152,7 @@ export const photoshopCompositorTrial: Trial = {
 };
 
 const overview =
-  "**Photoshop was fastest on all three jobs** in a Mac test against GIMP and PhotoCraft. Against Compositor on larger files, Compositor opened a PSD and saved a PNG sooner.";
+  "**Compositor opened a large PSD and saved a PNG sooner than Photoshop** on a Mac. In another Mac test on a smaller file, Photoshop was fastest of it, GIMP and PhotoCraft.";
 
 export const photoshopPerformance = {
   ...photocraftCompositorPerformance,
@@ -160,5 +160,5 @@ export const photoshopPerformance = {
   scope:
     "Three Mac tests and one Linux test, with three jobs each · December 26 to 28, 2026",
   limits:
-    "A script ran Photoshop’s jobs, so its times leave out menus and dialogs. The files had only simple image layers.",
+    "In the test with GIMP and PhotoCraft, a script ran Photoshop’s jobs, so its times leave out menus and dialogs. The files had only simple image layers.",
 };

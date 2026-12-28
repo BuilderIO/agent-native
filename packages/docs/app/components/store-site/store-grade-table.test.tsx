@@ -2101,7 +2101,7 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     // oracle-change: Photoshop now has a speed grade from its own Mac test with GIMP and PhotoCraft.
     // oracle-change: Compositor was timed against Photoshop on December 27 and 28.
     photoshop:
-      "Photoshop, GIMP and PhotoCraft’s speed grades compare the three on the same Mac. Compositor’s grade compares it with Photoshop on other files, so don’t set it beside GIMP’s or PhotoCraft’s.",
+      "Photoshop’s and Compositor’s speed grades compare the two on larger files. GIMP’s and PhotoCraft’s grades compare them with Photoshop on a smaller file, so don’t set them beside Compositor’s.",
   };
   // oracle-change: Emdash and Nextcloud are no longer linked, so their pages name two separate tests.
   expectedBySlug.conductor =

@@ -1750,7 +1750,9 @@ it("grades Photoshop, GIMP and PhotoCraft from their Mac test", () => {
   const guide = alternatives.find((page) => page.slug === "photoshop");
   assert(guide);
   const { originalScores, rows, fieldwork } = guideScores(guide);
-  const trial = fieldwork?.additionalTrials?.find((t) => t.apart);
+  const trial = fieldwork?.additionalTrials?.find((t) =>
+    ["Photoshop", "GIMP"].every((name) => t.runs.some((r) => r.app === name)),
+  );
   assert(trial);
   const apps = ["Photoshop", "GIMP", "PhotoCraft"];
   expect(trial.runs.map(({ app }) => app)).toEqual(apps);
@@ -1758,11 +1760,15 @@ it("grades Photoshop, GIMP and PhotoCraft from their Mac test", () => {
   expect(scores[0]).toBe(100);
   expect(scores[1]).toBeCloseTo(55.22, 2);
   expect(scores[2]).toBeCloseTo(54.88, 2);
-  expect(originalScores.performance).toBe(100);
+  // oracle-change: Photoshop's grade now comes from its head-to-head test with Compositor on larger files.
+  expect(originalScores.performance).toBeCloseTo(69.36, 2);
   for (const id of ["compositor", "photocraft"]) {
     const review = reviews.find((item) => item.id === id);
     assert(review);
-    expect(reviewReport(review).originalScores.performance).toBe(100);
+    expect(reviewReport(review).originalScores.performance).toBeCloseTo(
+      69.36,
+      2,
+    );
   }
   const speed = (app: string) =>
     rows.find((row) => row.app === app)?.performance;
