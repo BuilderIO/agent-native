@@ -579,6 +579,10 @@
     "rev:mermaid:compat.table.row[3].c[1]": {
       "h": "d68512ff1642",
       "t": "エディタの共有メモには **リンクは共有した時点の図を保持する** とあります。"
+    },
+    "rev:mermaid:story:flowchart.clip.alt": {
+      "h": "c4e813907c36",
+      "t": "架空の3レーンのフライト遅延フローチャートを表示する Mermaid Live Editor で、D --> E と入力すると Notify gate agent から Post boarding time へレーンをまたぐ矢印が追加され、レイアウトが再配置されます。その行を削除すると元の図に戻ります"
     }
   }
 }

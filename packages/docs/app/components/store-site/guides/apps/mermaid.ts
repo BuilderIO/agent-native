@@ -1,4 +1,9 @@
-import { clipSlide, mermaidTickets, mermaidPicture } from "../clips";
+import {
+  clipSlide,
+  mermaidFlowchartEdit,
+  mermaidTickets,
+  mermaidPicture,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { works } from "../works";
 
@@ -229,6 +234,7 @@ export const mermaid: AppGuide = {
           ],
         },
       ],
+      clip: mermaidFlowchartEdit,
     },
     {
       kind: "story",

@@ -818,6 +818,8 @@ note(
   "/store-preview/guides/cadcraft/cadcraft-check-a-hole.webp",
   "/store-preview/guides/vikunja/vikunja-timeline-views.mp4",
   "/store-preview/guides/vikunja/vikunja-timeline-views.webp",
+  "/store-preview/guides/mermaid-review/mermaid-flowchart-edit.mp4",
+  "/store-preview/guides/mermaid-review/mermaid-flowchart-edit.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",
