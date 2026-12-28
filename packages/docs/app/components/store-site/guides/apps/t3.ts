@@ -6,8 +6,8 @@ import type { AppGuide } from "../types";
 export const t3: AppGuide = {
   id: "t3",
   performance:
-    "**OpenCode delivered its first script sooner than T3 Code in a separate local server test.** Their pairing pages appeared almost equally quickly. Neither test measured when you could start coding.\n\n" +
-    conductorPerformance.summary,
+    conductorPerformance.summary +
+    "\n\n**OpenCode’s local server started responding sooner than T3 Code’s.** In this separate test, their pairing pages appeared almost equally quickly. We didn’t measure when you could start coding.",
   performanceText: {
     ...conductorPerformance,
     method:
@@ -181,7 +181,7 @@ export const t3: AppGuide = {
       blocks: [
         {
           text: [
-            "**Open the project folder in T3 Code.** Try a small request like “Show Hello, guest! when the name is empty. Leave the rest of the file alone.” Open the diff to compare the old and new lines. If it changed too much, comment on the extra lines and ask it to undo just those changes.",
+            "**Open the same Git folder in T3 Code, choose an agent and send a small task.** For example, “Show Hello, guest! when the name is empty. Leave the rest of the file alone.” Open the diff to compare the old and new lines. If it changed too much, comment on the extra lines and ask it to undo just those changes.",
           ],
           images: [
             {
@@ -195,6 +195,11 @@ export const t3: AppGuide = {
         },
         {
           text: [
+            "**For local Claude Code and Codex chats, open Settings → Projects → Import projects and their threads.** T3 Code looks for sessions active in the last 30 days. It keeps the first prompt and recent messages, up to 200 in all. Resend attachments and rerun any tool whose output you need.",
+          ],
+        },
+        {
+          text: [
             "**If you stay in ChatGPT, save the change in your editor.** We asked for a greeting that used “guest” when the name was blank. ChatGPT asked us to upload the file. When we asked for code to paste instead, it gave us a working change. After a restart the file still worked, but the signed-out chat link opened an empty conversation.",
           ],
         },
@@ -203,23 +208,8 @@ export const t3: AppGuide = {
             "**Keep a copy of any instructions you’ll need.** If a decision lives in a ChatGPT conversation, paste the relevant part into the new thread. We haven’t verified a way to import ChatGPT history.",
           ],
         },
-        {
-          text: [
-            "**For local Claude Code and Codex chats, open Settings → Projects → Import projects and their threads.** T3 Code looks for sessions active in the last 30 days. It keeps the first prompt and recent messages, up to 200 in all. Resend attachments and rerun any tool whose output you need.",
-          ],
-        },
       ],
       credit: [
-        {
-          text: "OpenCode and T3 Code startup times",
-          href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/README.md",
-        },
-        ", ",
-        {
-          text: "CSV recovery checks",
-          href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/controls/README.md",
-        },
-        ", ",
         {
           text: "Which conversations T3 Code imports",
           href: "https://github.com/pingdotgg/t3code/blob/v0.1.17/docs/user/welcome-page.md",
@@ -476,7 +466,17 @@ export const t3: AppGuide = {
       "Conductor gets half credit for cloud jobs, which require at least a Pro plan.",
     ],
     [
-      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. We used the makers’ documentation and user reports alongside the checks below.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. In a separate test, OpenCode 2.6.6 alone and through T3 Code 0.1.17 both fixed a CSV export without changing the existing filename or a note outside version control. A script supplied the retry and the fix. This didn’t count toward the grades.\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace.\n\nFor the undo test, we used the packaged T3 Code 0.1.16 server and its interface in Chromium with GPT-6.3 Astra Medium. We put “Free delivery by Friday” in the worktree before the first checkpoint. After the agent restyled the card, restoring files matched all five original files byte for byte, including that uncommitted change. In the ChatGPT app’s Codex workspace, the Edit message dialog described replacing the reply and removing later messages. We didn’t verify a file restore there.\n\nIn a separate task, T3 Code and the ChatGPT app’s Codex workspace both installed the same package and passed all three tests without asking us to approve a step. T3 used Full access. Codex retried a network error. Both produced identical package files and lockfiles. These checks didn’t count toward the speed grade.\n\nFor the tool check, we used T3 Code 0.1.16’s local server, Claude Code 2.1.358 and Codex CLI 0.180.0. Scripted replies asked both clients to call a real read-only MCP tool. Both returned $37.52. In separate OpenCode 1.19.6 sessions, two live models used one OpenCode registration. We didn’t switch agents within a running chat.\n\nFor the saved edits, we used T3 Code 0.1.18 in Chromium on Ubuntu and checked all 74 files across ten npm projects. We edited package.json by hand without an AI agent.\n\nFor the separate ChatGPT example, we used a signed-out browser and a sample Git project. We pasted the answer into greeting.js and checked the diff. Only that file changed. Both the named and empty greetings worked before and after restarting. We didn’t run this edit in T3 Code, Claude Code or Codex. The instructions for those tools come from the linked guides.",
+      "We compared T3 Code 0.1.17 (Beta) with Conductor 0.107.2 in December 2026. We used the makers’ documentation and user reports alongside the checks below.\n\nFor this review we took a picture of T3 Code’s message box and timed it against Conductor. In a separate test, OpenCode 2.6.6 alone and through T3 Code 0.1.17 both fixed a CSV export without changing the existing filename or a note outside version control. A script supplied the retry and the fix. This didn’t count toward the grades.",
+      {
+        text: "OpenCode and T3 Code startup times",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/README.md",
+      },
+      ", ",
+      {
+        text: "CSV recovery checks",
+        href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/coding-tools/controls/README.md",
+      },
+      "\n\nWe used a free Conductor account for the speed test. On December 27, we also tried T3 Code’s history import in a fresh profile. The imported Codex chat remembered a code word from before the switch. We didn’t test Claude Code chats from Conductor or the transfer of a whole workspace.\n\nFor the undo test, we used the packaged T3 Code 0.1.16 server and its interface in Chromium with GPT-6.3 Astra Medium. We put “Free delivery by Friday” in the worktree before the first checkpoint. After the agent restyled the card, restoring files matched all five original files byte for byte, including that uncommitted change. In the ChatGPT app’s Codex workspace, the Edit message dialog described replacing the reply and removing later messages. We didn’t verify a file restore there.\n\nIn a separate task, T3 Code and the ChatGPT app’s Codex workspace both installed the same package and passed all three tests without asking us to approve a step. T3 used Full access. Codex retried a network error. Both produced identical package files and lockfiles. These checks didn’t count toward the speed grade.\n\nFor the tool check, we used T3 Code 0.1.16’s local server, Claude Code 2.1.358 and Codex CLI 0.180.0. Scripted replies asked both clients to call a real read-only MCP tool. Both returned $37.52. In separate OpenCode 1.19.6 sessions, two live models used one OpenCode registration. We didn’t switch agents within a running chat.\n\nFor the saved edits, we used T3 Code 0.1.18 in Chromium on Ubuntu and checked all 74 files across ten npm projects. We edited package.json by hand without an AI agent.\n\nFor the separate ChatGPT example, we used a signed-out browser and a sample Git project. We pasted the answer into greeting.js and checked the diff. Only that file changed. Both the named and empty greetings worked before and after restarting. We didn’t run this edit in T3 Code, Claude Code or Codex. The instructions for those tools come from the linked guides.",
     ],
     [
       "We compared the apps that manage the work. We didn’t grade the code written by the agents you connect.",

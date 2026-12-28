@@ -183,7 +183,7 @@ export function FeatureCard({
   const tall = ratio < frameRatio;
   const clip = video && image && (
     <div
-      className="mx-auto w-full self-center rounded-[inherit]"
+      className="mx-auto w-full self-center rounded-[inherit] max-sm:max-w-full!"
       style={tall ? { maxWidth: `${(ratio / frameRatio) * 100}%` } : undefined}
     >
       <StoreVideo
@@ -266,7 +266,7 @@ export function FeatureCard({
     <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
       {image && (
         <div
-          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none" : ""}`}
+          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none max-sm:aspect-auto!" : ""}`}
           style={{
             aspectRatio: hero ? Math.max(ratio, frameRatio) : frameRatio,
           }}
