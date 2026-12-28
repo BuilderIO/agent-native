@@ -657,8 +657,8 @@
       "t": "OpenCode 評測"
     },
     "orig:conductor:perf.summary": {
-      "h": "1e74482e8ad9",
-      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**在另一項單獨測試中，OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 只有這項終端機任務能對齊條件，因此未計入評分。"
+      "h": "61db0b495e2e",
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 在那項單獨比較中，只有這項終端機任務能對齊條件，因此未計入評分。"
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -681,8 +681,8 @@
       "t": "每項工作進行三輪的中間時間 · Mac · 2026 年 12 月 28 日"
     },
     "cmp:conductor:trial.summary": {
-      "h": "1e74482e8ad9",
-      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**在另一項單獨測試中，OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 只有這項終端機任務能對齊條件，因此未計入評分。"
+      "h": "61db0b495e2e",
+      "t": "**T3 Code 在終端機中顯示超大檔案的速度遠快於 Conductor。** 在三款應用程式測試中，Conductor 重新開啟專案的速度最快。Conductor 與 T3 Code 複製專案的速度都快於 Emdash。\n\n**OpenCode Desktop 顯示該檔案的速度也遠快於 Conductor。** 在那項單獨比較中，只有這項終端機任務能對齊條件，因此未計入評分。"
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",

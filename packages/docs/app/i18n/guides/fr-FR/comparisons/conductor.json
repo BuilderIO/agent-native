@@ -657,8 +657,8 @@
       "t": "Test d’OpenCode"
     },
     "orig:conductor:perf.summary": {
-      "h": "1e74482e8ad9",
-      "t": "**T3 Code a affiché un très gros fichier dans son terminal bien plus vite que Conductor.** Conductor a rouvert le projet le plus rapidement dans le test des trois applications. Conductor et T3 Code l’ont tous deux cloné plus vite qu’Emdash.\n\n**OpenCode Desktop a aussi affiché le fichier bien plus vite que Conductor dans un test séparé.** Seule cette tâche de terminal correspondait, donc elle n’a pas compté dans les notes."
+      "h": "61db0b495e2e",
+      "t": "**T3 Code a affiché un très gros fichier dans son terminal bien plus vite que Conductor.** Conductor a rouvert le projet le plus rapidement dans le test des trois applications. Conductor et T3 Code l’ont tous deux cloné plus vite qu’Emdash.\n\n**OpenCode Desktop a aussi affiché le fichier bien plus vite que Conductor.** Dans cette comparaison distincte, seule cette tâche de terminal correspondait, donc elle n’a pas compté dans les notes."
     },
     "orig:conductor:perf.scope": {
       "h": "18bbff5f9773",
@@ -681,8 +681,8 @@
       "t": "Temps médian de trois séries par tâche · Mac · 28 décembre 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "1e74482e8ad9",
-      "t": "**T3 Code a affiché un très gros fichier dans son terminal bien plus vite que Conductor.** Conductor a rouvert le projet le plus rapidement dans le test des trois applications. Conductor et T3 Code l’ont tous deux cloné plus vite qu’Emdash.\n\n**OpenCode Desktop a aussi affiché le fichier bien plus vite que Conductor dans un test séparé.** Seule cette tâche de terminal correspondait, donc elle n’a pas compté dans les notes."
+      "h": "61db0b495e2e",
+      "t": "**T3 Code a affiché un très gros fichier dans son terminal bien plus vite que Conductor.** Conductor a rouvert le projet le plus rapidement dans le test des trois applications. Conductor et T3 Code l’ont tous deux cloné plus vite qu’Emdash.\n\n**OpenCode Desktop a aussi affiché le fichier bien plus vite que Conductor.** Dans cette comparaison distincte, seule cette tâche de terminal correspondait, donc elle n’a pas compté dans les notes."
     },
     "cmp:conductor:trial.method": {
       "h": "203da092744b",

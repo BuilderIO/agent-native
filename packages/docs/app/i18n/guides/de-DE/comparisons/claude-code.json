@@ -405,16 +405,16 @@
       "t": "um Claude Code zu behalten und dessen Änderungen neben Codex und OpenCode zu prüfen"
     },
     "orig:claude-code:perf.summary": {
-      "h": "d04d0e92fcee",
-      "t": "Claude Code und Codex CLI fühlten sich beim Lesen und Bearbeiten vieler Dateien gleich an und waren dort beide schneller als OpenCode. Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus."
+      "h": "c02c0a43d8b9",
+      "t": "Claude Code und Codex CLI fühlten sich beim Lesen und Bearbeiten vieler Dateien gleich an und waren dort beide schneller als OpenCode. Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus.\n\nMit skriptgesteuerten Antworten brauchte Claude Code in T3 Code etwa halb so lange wie im Terminal, um Dateigruppen zu lesen oder zu bearbeiten. Beim Suchen lagen beide nah beieinander, mit einem leichten Vorsprung für das Terminal."
     },
     "orig:claude-code:perf.scope": {
       "h": "5894715ae997",
       "t": "Die reine Laufzeit der Apps bei drei skriptgesteuerten Terminalaufgaben, jeweils in drei Durchläufen. Es lief kein KI-Modell."
     },
     "orig:claude-code:perf.method": {
-      "h": "b2ccb821d580",
-      "t": "Am 25. Dezember 2026 haben wir Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 nacheinander im Terminal auf demselben Mac mini mit M4-Chip, 10 Kernen und 16 GB getestet. Darauf lief macOS 26.6.2. Jede App durchlief drei Runden, keine wurde ausgeschlossen. Jede App las 40 TypeScript-Dateien aus VS Code vollständig ein, fügte in jeder eine „and contributors“-Angabe zur Copyright-Zeile hinzu und führte git diff --stat aus, um die Änderungen zusammenzufassen. Bei zwei weiteren Aufgaben las jede App 200 andere VS-Code-Dateien vollständig und einzeln ein und suchte den Quellcode von Git in fünf Paketen mit je 20 Begriffen nach denselben 100 Begriffen. Wir prüften die Suchergebnisse anhand von 1,066 erwarteten Treffern. Diese Pakete sind größer als die meisten einzelnen Programmieraufträge. Für jeden Durchlauf verwendeten wir ein neues Profil und eine frische Projektkopie. Die Zeitmessung begann mit dem Drücken der Eingabetaste und endete mit der letzten Antwort. Ein Server auf demselben Mac schickte skriptgesteuerte Antworten. Die Wartezeit jeder App auf diese Antworten zogen wir ab. Wir deaktivierten den automatischen Download der Plugin-Liste von Claude Code, da jeder Durchlauf mit einem neuen Profil begann. Aufgaben, die bei allen Apps weniger als eine Sekunde dauern, lassen wir aus. Jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste ist, erhält die volle Punktzahl. Dabei zählt nur die zusätzliche Wartezeit darüber hinaus."
+      "h": "e04bcbef4344",
+      "t": "Am 25. Dezember 2026 haben wir Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 nacheinander im Terminal auf demselben Mac mini mit M4-Chip, 10 Kernen und 16 GB getestet. Darauf lief macOS 26.6.2. Jede App durchlief drei Runden, keine wurde ausgeschlossen. Jede App las 40 TypeScript-Dateien aus VS Code vollständig ein, fügte in jeder eine „and contributors“-Angabe zur Copyright-Zeile hinzu und führte git diff --stat aus, um die Änderungen zusammenzufassen. Bei zwei weiteren Aufgaben las jede App 200 andere VS-Code-Dateien vollständig und einzeln ein und suchte den Quellcode von Git in fünf Paketen mit je 20 Begriffen nach denselben 100 Begriffen. Wir prüften die Suchergebnisse anhand von 1,066 erwarteten Treffern. Diese Pakete sind größer als die meisten einzelnen Programmieraufträge. Für jeden Durchlauf verwendeten wir ein neues Profil und eine frische Projektkopie. Die Zeitmessung begann mit dem Drücken der Eingabetaste und endete mit der letzten Antwort. Ein Server auf demselben Mac schickte skriptgesteuerte Antworten. Die Wartezeit jeder App auf diese Antworten zogen wir ab. Wir deaktivierten den automatischen Download der Plugin-Liste von Claude Code, da jeder Durchlauf mit einem neuen Profil begann. Aufgaben, die bei allen Apps weniger als eine Sekunde dauern, lassen wir aus. Jede App, die höchstens eine Zehntelsekunde langsamer als die schnellste ist, erhält die volle Punktzahl. Dabei zählt nur die zusätzliche Wartezeit darüber hinaus.\n\nAm 28. Dezember haben wir Claude Code 2.1.355 in T3 Code Beta 0.1.17 und direkt im Terminal gemessen. Das Bearbeiten von 40 Dateien dauerte 3,10 gegenüber 6,06 Sekunden, das Lesen von 200 Dateien 7,40 gegenüber 15,52 Sekunden und die Suche nach 100 Ausdrücken 4,17 gegenüber 3,95 Sekunden. Dies sind die Medianwerte aus drei Durchläufen pro Aufgabe auf demselben Mac, abzüglich der Wartezeit auf skriptgesteuerte Antworten. Dieser separate Test misst den Client-Aufwand und beeinflusst die Noten nicht."
     },
     "orig:claude-code:perf.limits": {
       "h": "ad81603d335f",
@@ -621,12 +621,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:claude-code:trial.summary": {
-      "h": "a81873676f01",
-      "t": "**Claude Code und Codex CLI fühlten sich beim Lesen und Bearbeiten vieler Dateien gleich an und waren dort beide schneller als OpenCode.** Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus."
+      "h": "dd34aa124748",
+      "t": "**Claude Code und Codex CLI fühlten sich beim Lesen und Bearbeiten vieler Dateien gleich an und waren dort beide schneller als OpenCode.** Suchen lagen bei allen drei nahe beieinander. Skriptierte Antworten lassen die Denkzeit eines echten Modells aus.\n\nMit skriptgesteuerten Antworten brauchte Claude Code in T3 Code etwa halb so lange wie im Terminal, um Dateigruppen zu lesen oder zu bearbeiten. Beim Suchen lagen beide nah beieinander, mit einem leichten Vorsprung für das Terminal."
     },
     "cmp:claude-code:trial.method": {
-      "h": "2f46078e5005",
-      "t": "25. Dezember 2026 · Wir haben auf einem Mac mini mit M4-Chip, 10 Kernen und 16 GB unter macOS 26.6.2 getestet. Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 liefen nacheinander im Terminal auf demselben Mac mini. Pro App gab es drei Durchläufe, keiner wurde ausgeschlossen. Jede App las 40 TypeScript-Dateien aus VS Code vollständig ein, ergänzte in jeder eine Copyright-Zeile um „and contributors“ und führte git diff --stat aus, um die Änderungen zusammenzufassen. Bei zwei weiteren Aufgaben las jede App nacheinander 200 andere VS Code-Dateien vollständig ein und durchsuchte den Quellcode von Git in fünf Paketen mit jeweils 20 Begriffen nach denselben 100 Ausdrücken. Wir verglichen die Suchergebnisse mit 1,066 erwarteten Treffern. Diese Pakete sind größer als die meisten einzelnen Programmieraufträge. Für jeden Durchlauf verwendeten wir ein frisches Profil und eine frische Projektkopie. Die Zeitmessung begann mit dem Drücken der Eingabetaste und endete mit der letzten Antwort. Ein Server auf demselben Mac lieferte Skriptantworten. Die Wartezeit jeder App auf diese Antworten zogen wir ab. Das Starten der Apps und das Eingeben der Eingabeaufforderung haben wir nicht gemessen. Bei einem echten KI-Modell warten Sie zusätzlich auf dessen Antworten. Wir haben nicht gemessen, wie viel Zeit Sie bei einem echten Programmierauftrag sparen würden. Dieser Test sagt nichts darüber aus, wie schnell oder gut die Antworten eines Modells sind. Wir haben den automatischen Download der Plugin-Liste von Claude Code deaktiviert, weil jeder Durchlauf mit einem frischen Profil begann. Codex CLI haben wir nach den beiden anderen Apps gemessen und alle drei Bewertungen erneut berechnet. Dadurch sank die Bewertung von Claude Code von 100 auf 99."
+      "h": "d2793d2a8ac4",
+      "t": "25. Dezember 2026 · Wir haben auf einem Mac mini mit M4-Chip, 10 Kernen und 16 GB unter macOS 26.6.2 getestet. Codex CLI 0.180.0, Claude Code 2.1.355 und OpenCode 2.6.7 liefen nacheinander im Terminal auf demselben Mac mini. Pro App gab es drei Durchläufe, keiner wurde ausgeschlossen. Jede App las 40 TypeScript-Dateien aus VS Code vollständig ein, ergänzte in jeder eine Copyright-Zeile um „and contributors“ und führte git diff --stat aus, um die Änderungen zusammenzufassen. Bei zwei weiteren Aufgaben las jede App nacheinander 200 andere VS Code-Dateien vollständig ein und durchsuchte den Quellcode von Git in fünf Paketen mit jeweils 20 Begriffen nach denselben 100 Ausdrücken. Wir verglichen die Suchergebnisse mit 1,066 erwarteten Treffern. Diese Pakete sind größer als die meisten einzelnen Programmieraufträge. Für jeden Durchlauf verwendeten wir ein frisches Profil und eine frische Projektkopie. Die Zeitmessung begann mit dem Drücken der Eingabetaste und endete mit der letzten Antwort. Ein Server auf demselben Mac lieferte Skriptantworten. Die Wartezeit jeder App auf diese Antworten zogen wir ab. Das Starten der Apps und das Eingeben der Eingabeaufforderung haben wir nicht gemessen. Bei einem echten KI-Modell warten Sie zusätzlich auf dessen Antworten. Wir haben nicht gemessen, wie viel Zeit Sie bei einem echten Programmierauftrag sparen würden. Dieser Test sagt nichts darüber aus, wie schnell oder gut die Antworten eines Modells sind. Wir haben den automatischen Download der Plugin-Liste von Claude Code deaktiviert, weil jeder Durchlauf mit einem frischen Profil begann. Codex CLI haben wir nach den beiden anderen Apps gemessen und alle drei Bewertungen erneut berechnet. Dadurch sank die Bewertung von Claude Code von 100 auf 99.\n\nAm 28. Dezember haben wir Claude Code 2.1.355 in T3 Code Beta 0.1.17 und direkt im Terminal gemessen. Das Bearbeiten von 40 Dateien dauerte 3,10 gegenüber 6,06 Sekunden, das Lesen von 200 Dateien 7,40 gegenüber 15,52 Sekunden und die Suche nach 100 Ausdrücken 4,17 gegenüber 3,95 Sekunden. Dies sind die Medianwerte aus drei Durchläufen pro Aufgabe auf demselben Mac, abzüglich der Wartezeit auf skriptgesteuerte Antworten. Dieser separate Test misst den Client-Aufwand und beeinflusst die Noten nicht."
     },
     "cmp:claude-code:qa[0][0]": {
       "h": "1423f72a6b16",
@@ -725,16 +725,16 @@
       "t": "Berechtigungen in OpenCode"
     },
     "cmp:claude-code:link[0]": {
+      "h": "fb531efec6ef",
+      "t": "Claude Code in T3 Code und im Terminal"
+    },
+    "cmp:claude-code:link[1]": {
       "h": "c0aca1aa4cae",
       "t": "T3 Code im Test"
     },
-    "cmp:claude-code:link[1]": {
+    "cmp:claude-code:link[2]": {
       "h": "09ffc8a855e8",
       "t": "Codex CLI: Anmeldung und Abrechnung"
-    },
-    "cmp:claude-code:link[2]": {
-      "h": "ffe0ceda3bac",
-      "t": "MCP-Einstellungen von T3 Code"
     },
     "gr:alternatives/claude-code:Claude Code:Compatibility.s": {
       "h": "2a89f3794867",
@@ -765,16 +765,16 @@
       "t": "für einen kostenlosen Open-Source-Terminalhelfer, der jede Änderung in Git committet, mit einem Modell deiner Wahl"
     },
     "cmp:claude-code:link[5]": {
-      "h": "9ac1a92890bd",
-      "t": "ChatGPT-Desktop-App für Windows"
-    },
-    "cmp:claude-code:link[4]": {
       "h": "ddbfd197b92c",
       "t": "Codex CLI"
     },
-    "cmp:claude-code:link[3]": {
+    "cmp:claude-code:link[4]": {
       "h": "a28c62554f55",
       "t": "Claude-Code-Einrichtung"
+    },
+    "cmp:claude-code:link[3]": {
+      "h": "ffe0ceda3bac",
+      "t": "MCP-Einstellungen von T3 Code"
     },
     "orig:claude-code:ch[3].fit": {
       "h": "6a1059012a0e",
@@ -791,6 +791,10 @@
     "alt:claude-code:compat.table.row[2].c[2]": {
       "h": "08f50ae407ee",
       "t": "Codex CLI liest AGENTS.md. Sie können in den Einstellungen CLAUDE.md als alternativen Dateinamen hinzufügen. Dann wird die Datei gelesen, wenn AGENTS.md fehlt. Wenn Sie zweimal Esc drücken, gehen Sie nur im Chat einen Schritt zurück. Bei Dateiänderungen hilft Git."
+    },
+    "cmp:claude-code:link[6]": {
+      "h": "9ac1a92890bd",
+      "t": "ChatGPT-Desktop-App für Windows"
     }
   }
 }
