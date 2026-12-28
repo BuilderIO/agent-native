@@ -73,6 +73,13 @@ export const substance3dDesignerPerformance = {
   evidence: "How we timed it, and every run",
 };
 export const substance3dDesignerTrial: Trial = {
+  separateGradeSources: {
+    shared: "MaterialCraft",
+    other: "Substance 3D Designer",
+    extra: "Material Maker",
+    sentence:
+      "Designer and MaterialCraft’s speed grades compare the two on a Mac. Material Maker’s grade compares it with MaterialCraft on Linux, so you can’t compare its grade directly with Designer’s.",
+  },
   graded: true,
   fullGroup: true,
   platform: "mac",
