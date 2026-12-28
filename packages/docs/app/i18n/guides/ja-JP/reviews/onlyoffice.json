@@ -703,6 +703,14 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "ONLYOFFICE では、サイドバーの見出しをクリックすると、潮汐レポートの目次から末尾近くの図表へジャンプします。"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "Linux 上の ONLYOFFICE Docs ウェブエディターで、サンプル文書が 2 セッションでライブ編集されており、Look for the blue flag. の後に紫色の John Smith カーソル、Bags provided. の後にローカルカーソルがあり、ブラウザ版のみです"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "ライブ共同編集"
     }
   }
 }

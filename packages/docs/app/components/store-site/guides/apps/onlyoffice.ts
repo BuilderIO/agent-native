@@ -193,7 +193,16 @@ export const onlyoffice: AppGuide = {
       id: "writing-together",
       heading: "Can two people edit the same draft at once?",
       body: "**Yes, in the browser.** Two editors opened the same Word document on our own ONLYOFFICE Docs server. Each saw the other’s changes without refreshing. After both closed the document, we reopened it and found both edits.\n\nONLYOFFICE says you can also share changes only when you save. Both modes need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection.",
-      images: [],
+      images: [
+        {
+          label: "ONLYOFFICE Docs (browser)",
+          detail: "Live co-editing",
+          src: "/store-preview/guides/onlyoffice/onlyoffice-writing-together.webp?v=39e326983b",
+          alt: "ONLYOFFICE Docs web editor on Linux showing a sample document edited live by two sessions, with a purple John Smith cursor after Look for the blue flag. and the local cursor after Bags provided., browser edition only",
+          width: 1176,
+          height: 506,
+        },
+      ],
       credit: [
         "The happy year is from ",
         {

@@ -974,6 +974,7 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
+  "/store-preview/guides/onlyoffice/onlyoffice-writing-together.webp",
   "/store-preview/guides/kdenlive/kdenlive-color-wheels.mp4",
   "/store-preview/guides/kdenlive/kdenlive-color-wheels.webp",
   "/store-preview/guides/google-chrome/brave-import-chrome.webp",

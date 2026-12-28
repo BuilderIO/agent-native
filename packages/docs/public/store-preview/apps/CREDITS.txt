@@ -3772,3 +3772,6 @@ guides/google-chrome/brave-import-chrome.webp
 guides/kdenlive/kdenlive-color-wheels.mp4
 guides/kdenlive/kdenlive-color-wheels.webp
   Kdenlive with a synthetic preview clip; sped up slightly from stepped captures.
+
+guides/onlyoffice/onlyoffice-writing-together.webp
+  ONLYOFFICE Docs Community 10.0.0-169 browser edition on Linux with a sample document; captured Dec 2026.

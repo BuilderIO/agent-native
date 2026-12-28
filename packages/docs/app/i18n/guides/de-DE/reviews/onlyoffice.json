@@ -703,6 +703,14 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "In ONLYOFFICE springt ein Klick auf Überschriften in der Seitenleiste vom Inhaltsverzeichnis eines Gezeitenberichts zu einem Diagramm nahe dem Ende."
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "ONLYOFFICE Docs Web-Editor auf Linux mit einem Beispieldokument, live von zwei Sitzungen bearbeitet, mit einem violetten John-Smith-Cursor nach Look for the blue flag. und dem lokalen Cursor nach Bags provided., nur Browser-Edition"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "Live-Zusammenarbeit"
     }
   }
 }

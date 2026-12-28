@@ -703,6 +703,14 @@
     "rev:onlyoffice:story:long-documents.clip.alt": {
       "h": "c7d53ca47fa8",
       "t": "ONLYOFFICE में, साइडबार में शीर्षकों पर क्लिक करने से आप ज्वार-रिपोर्ट की विषय-सूची से अंत के पास बने चार्ट पर सीधे पहुँच जाते हैं।"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].alt": {
+      "h": "932619f773d1",
+      "t": "Linux पर ONLYOFFICE Docs वेब एडिटर में एक नमूना दस्तावेज़ दो sessions द्वारा लाइव संपादित दिखता है, जिसमें Look for the blue flag. के बाद बैंगनी John Smith cursor और Bags provided. के बाद local cursor है, केवल browser edition"
+    },
+    "rev:onlyoffice:story:writing-together.img[0].detail": {
+      "h": "9cb6dbef67ba",
+      "t": "लाइव सह-संपादन"
     }
   }
 }
