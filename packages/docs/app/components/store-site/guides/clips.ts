@@ -934,7 +934,7 @@ export const calendarWeekPlanning: StudyClip = {
     "/store-preview/guides/calendar/calendar-week-planning.webp?v=223b48e80b",
   width: 1280,
   height: 800,
-  alt: "Agent-Native Calendar web Week view with a synthetic Orchid and Seed events week where D opens Day view for December 28 and W returns to Week, then Command-K searching Orchid 30 shows the event search over the week grid before Escape restores the week",
+  alt: "In Agent-Native Calendar, a search for “Orchid 30” opens over the week grid. Closing the search shows the same week again.",
 };
 
 export const compositorDailyEditing: StudyClip = {
