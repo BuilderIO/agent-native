@@ -431,11 +431,10 @@ it("shows speed, feedback and report counts on narrow screens, with the reason f
   const line = below("Zed")?.querySelector("summary")?.textContent;
   expect(line).toContain("Performance " + letterGrade(zed?.performance ?? 0));
   expect(line).toContain(zed?.reports + " reports");
-  const few = rows.find(
-    ({ feedback, reports }) => feedback === null && reports > 1,
-  );
   // oracle-change: With NoteCraft and MaterialCraft graded, a guide may have no such app.
-  if (few) {
+  for (const few of rows.filter(
+    ({ feedback, reports }) => feedback === null && reports > 1,
+  )) {
     const details = below(few.app)?.textContent;
     expect(details).toContain("Too few reports");
     expect(details).toContain(countedReports(few.reports));
@@ -784,11 +783,10 @@ it("ranks every open source app once, with unfinished scores marked", () => {
       link.getAttribute("aria-controls") ?? "",
     );
     // oracle-change: Our own apps waiting only for reviews say how Overall works instead.
-    if (onlyWaitsForReviews(app, waiting)) {
-      expect(panel?.textContent).toContain("weighted average");
-      continue;
-    }
-    for (const name of waiting)
+    const expected = onlyWaitsForReviews(app, waiting)
+      ? ["weighted average"]
+      : waiting;
+    for (const name of expected)
       expect(panel?.textContent.toLowerCase()).toContain(name.toLowerCase());
   }
   const compared = result.ranked.filter((row) => row.compares);
