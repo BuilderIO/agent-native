@@ -2,6 +2,7 @@ import { acrobatPerformance } from "../acrobat-performance";
 import {
   acrobatOrganize,
   clipSlide,
+  pdfcraftEditText,
   pdfcraftOcr,
   pdfcraftPageJump,
   pdfcraftRotate,
@@ -237,6 +238,7 @@ export const pdfcraft: AppGuide = {
         " · ",
         ...creditParts([works.earthAtNight]),
       ],
+      clip: pdfcraftEditText,
     },
     {
       kind: "images",

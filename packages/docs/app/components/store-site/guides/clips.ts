@@ -1498,6 +1498,15 @@ export const pdfcraftRedact: StudyClip = {
   alt: "Redacting part of a PDF page in PdfCraft.",
 };
 
+export const pdfcraftEditText: StudyClip = {
+  src: "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.mp4?v=8bf643d100",
+  poster:
+    "/store-preview/guides/pdfcraft-review/pdfcraft-edit-text.webp?v=feb10d1e67",
+  width: 1280,
+  height: 800,
+  alt: "PdfCraft web 0.23.2 on loopback with a synthetic one-line PDF reading The quick invented fox visits the harbor where double-clicking and dragging over invented and typing curious replaces the word in place, then one undo restores invented",
+};
+
 export const wordcraftContract: StudyClip = {
   src: "/store-preview/guides/word/contract-wordcraft-clip.mp4?v=8eee400e4d",
   poster:
