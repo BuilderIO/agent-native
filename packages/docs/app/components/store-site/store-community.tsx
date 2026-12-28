@@ -233,7 +233,7 @@ export function UserFeedback({
         "grid min-w-0 scroll-mt-32 gap-x-9 gap-y-6 border-[var(--b-border-subtle)] max-sm:[div+&]:border-t max-sm:[div+&]:pt-6 sm:rounded-xl sm:border sm:p-6 " +
         (english && quoteColumn
           ? "lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)_minmax(0,1fr)]"
-          : english
+          : english || highlights.length
             ? "md:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)]"
             : "")
       }
@@ -277,7 +277,7 @@ export function UserFeedback({
           </ul>
         </div>
       )}
-      {english && highlights.length > 0 && (
+      {highlights.length > 0 && (
         <>
           <div className={quoteClass}>
             <LeadQuote

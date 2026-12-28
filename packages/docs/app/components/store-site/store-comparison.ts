@@ -17,9 +17,9 @@ import { appScreenshots } from "./store-content";
 import { designComparison } from "./store-design-comparisons";
 import { notPlainlyOpenSource } from "./store-license";
 import { listingCopy, listingText, screenshotAlt } from "./store-listing-copy";
-import { isModIndexable, modDetail } from "./store-mod-details";
+import { modDetail } from "./store-mod-details";
 import { modSummary } from "./store-mods-copy";
-import { featuredMods, modsForApp } from "./store-mods-data";
+import { featuredMods, isReleasedMod, modsForApp } from "./store-mods-data";
 import { modsHub, modsIntroId } from "./store-pages";
 
 // Shared copy for the English comparison guides and their Markdown editions.
@@ -128,17 +128,24 @@ export function comparisonPage(
       ? trial + " " + store.univerLimit
       : (lead ?? choice?.lead ?? reading?.lead ?? trial);
   const guideCopy: Partial<Record<string, { task: string }>> = store.modGuides;
+  const names: Partial<Record<string, string>> = store.modNames;
   const summaries: Partial<Record<string, string>> = store.modSummaries;
   const apps = guide ? listed : [];
   const tasks = apps.flatMap((app) => {
     const available = modsForApp(app.id).flatMap((mod) => {
+      if (!isReleasedMod(mod)) return [];
+      if (locale !== "en-US" && !names[mod.id]?.trim()) return [];
       const summary =
         locale === "en-US"
           ? modSummary(mod.id)
-          : (guideCopy[mod.id]?.task ?? summaries[mod.id]);
-      return summary && (locale === "en-US" || isModIndexable(mod))
-        ? [{ mod, summary, host: app.name }]
-        : [];
+          : (guideCopy[mod.id]?.task ??
+            summaries[mod.id] ??
+            (mod.id === "simple-sidebar"
+              ? store.sidebarMod
+              : mod.id === "browser-element-picker"
+                ? store.pickerMod
+                : undefined));
+      return summary?.trim() ? [{ mod, summary, host: app.name }] : [];
     });
     if (locale !== "en-US") return available;
     // Lead with a verified example or a Store pick. Keep the rest in catalog order.

@@ -26,6 +26,7 @@ import { prices } from "./store-comparison-sources";
 import { isPaused, isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
 import { modIntro } from "./store-mod-ideas";
+import { offersMods } from "./store-mods-data";
 import { listingGuides } from "./store-pages";
 import { StoreReview } from "./store-review";
 import { decodeHtml } from "./store-test-pages";
@@ -132,6 +133,8 @@ it.each(reviews)(
       html.indexOf('id="reports"'),
     );
     // oracle-change: Reviews and guides share one section order.
+    // oracle-change: Only installable mods appear in guides, including links to the shelf.
+    const hasMods = offersMods(review.id);
     const order = [
       "interface",
       "matrix",
@@ -142,7 +145,7 @@ it.each(reviews)(
       "development",
       "customization",
       // oracle-change: Mods are for apps in the Store.
-      ...(listed ? ["mods"] : []),
+      ...(hasMods ? ["mods"] : []),
       "recommendation",
       "questions",
       "related-guides",
@@ -166,26 +169,26 @@ it.each(reviews)(
     assert.isDefined(customization);
     // oracle-change: Mods are for apps in the Store, so other reviews never mention them.
     expect(customization.match(/href="#mods"/g) ?? []).toHaveLength(
-      listed ? 1 : 0,
+      hasMods ? 1 : 0,
     );
     expect(
       customization.includes(
         `aria-label="Customize with mods · ${review.name}"`,
       ),
-    ).toBe(listed);
+    ).toBe(hasMods);
     const mods = html.split('id="mods"').at(1)?.split("</section>").at(0);
     // The app’s icon is on the picture, not beside the mod’s name.
-    expect(Boolean(mods)).toBe(listed);
+    expect(Boolean(mods)).toBe(hasMods);
     for (const title of mods?.split("<h3").slice(1) ?? [])
       expect(title.split("</h3>")[0]).not.toContain("src=");
     expect(mods?.includes(`href="/apps/mods/?app=${review.id}"`) ?? false).toBe(
-      listed,
+      hasMods,
     );
     // oracle-change: The review explains mods in its own words.
     // oracle-change: The introduction is about this app, not about mods in general.
     // oracle-change: An app whose mods aren’t out yet has no introduction.
     expect(decodeHtml((mods ?? "").replace(/<[^>]+>/g, ""))).toContain(
-      listed ? modIntro(review.id, review.name) : "",
+      hasMods ? modIntro(review.id, review.name) : "",
     );
     const md = buildReviewPages(guideScore, siteUrl).find(
       (r) => r.path === review.path,

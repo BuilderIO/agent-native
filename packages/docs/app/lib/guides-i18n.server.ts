@@ -174,7 +174,13 @@ export function applyReviewBundle<
   };
   const rev = walkAppGuide(input.rev, visit);
   const orig = input.orig ? walkOriginalGuide(input.orig, visit) : undefined;
-  const hl = input.hl?.length ? walkHighlights(id, input.hl, visit) : input.hl;
+  // A translated quote must have both its own text and its source. Never fall
+  // back to an English quote when a translation is missing or stale.
+  const beforeHighlights = missing;
+  const translated = input.hl?.length
+    ? walkHighlights(id, input.hl, visit)
+    : input.hl;
+  const hl = missing === beforeHighlights ? translated : undefined;
   const gr = input.gr
     ? walkGradeReasons("reviews/" + id, input.gr, visit)
     : undefined;
