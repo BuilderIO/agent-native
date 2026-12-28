@@ -105,8 +105,8 @@
       "t": "TextureCraftのベイクモードでグレー表示されたカメラ。左にベイクするマップの一覧があります"
     },
     "rev:texturecraft:perf": {
-      "h": "04d2c335b036",
-      "t": "**Mac では、TextureCraft がプロジェクトを作成し、マップをベイクする速さが Substance 3D Painter より早かったです。** Painter はプロセッサーでベイクします。Painter はテクスチャの書き出しの方がはるかに早かったです。\n\nこの速度評価は TextureCraft の Mac アプリ 0.7.4 に対するものです。Get はウェブ版 0.7.3 を開きますが、これにはまだ速度評価がありません。"
+      "h": "40e07e95b080",
+      "t": "この評価は、Get でインストールされる TextureCraft のウェブ版に対するものです。同じ Mac 上で比較したところ、開発元の Mac アプリよりもはるかに低速でした。負荷の高い作業には開発元の Mac アプリを使用してください。Substance Painter と速度を比較したのはその Mac アプリです。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -441,8 +441,8 @@
       "t": "Substance 3D Painter の画面。色の瓶が並ぶ緑色のペイント機械の左にマテリアル、右にレイヤーが表示されています"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "04d2c335b036",
-      "t": "**Mac では、TextureCraft がプロジェクトを作成し、マップをベイクする速さが Substance 3D Painter より早かったです。** Painter はプロセッサーでベイクします。Painter はテクスチャの書き出しの方がはるかに早かったです。\n\nこの速度評価は TextureCraft の Mac アプリ 0.7.4 に対するものです。Get はウェブ版 0.7.3 を開きますが、これにはまだ速度評価がありません。"
+      "h": "a4c8104e21fc",
+      "t": "**Mac では、TextureCraft がプロジェクトを作成し、マップをベイクする速さが Substance 3D Painter より早かったです。** Painter はプロセッサーでベイクします。Painter はテクスチャの書き出しの方がはるかに早かったです。\n\nPainter の横にある B は TextureCraft の Mac アプリに対する評価です。Get でインストールされるのはより遅いウェブ版で、Mac アプリとの比較で D 評価でした。"
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",

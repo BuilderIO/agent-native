@@ -329,8 +329,8 @@
       "t": "Substance 3D Designer 中的石材材质，以连接模块的形式展示，并呈现在圆柱体上及平面图像中"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "982939e7cf1b",
-      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\n速度等级针对的是 MaterialCraft 0.5.0 的 Mac 应用。Get 打开的是网页版，其在相同任务中更慢。"
+      "h": "e475e3e16be5",
+      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "982939e7cf1b",
-      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\n速度等级针对的是 MaterialCraft 0.5.0 的 Mac 应用。Get 打开的是网页版，其在相同任务中更慢。"
+      "h": "e475e3e16be5",
+      "t": "**在 Mac 上，Material Maker 打开节点图并显示更改的速度最快。** Designer 保存三张贴图最快，领先于 MaterialCraft，而 Material Maker 远远落后。\n\nDesigner 旁的 D 对应 MaterialCraft 的 Mac 应用。Get 安装的是更慢的网页版，它在与 Material Maker 的对比中同样获得了 D。"
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",
@@ -593,8 +593,8 @@
       "t": "在一台 Mac 上以 4,096 × 4,096 像素进行三轮测试 · 2026年12月28日"
     },
     "cmp:substance-3d-designer:add[0].method": {
-      "h": "6959fad706ae",
-      "t": "我们在 2026 年 12 月 26 日于同一台 Ubuntu 24.04 Linux 机器（16 个虚拟 CPU、64 GB 内存、NVIDIA L4 GPU）上，对 Material Maker 1.8（使用 Vulkan 的原生 Linux 构建，运行于 NVIDIA L4）和 MaterialCraft web 0.5.0（在 Chrome for Testing 159.0.8154.112 中通过 --use-angle=gl 使用硬件 OpenGL，运行于同一块 NVIDIA L4）进行了计时。两个应用都运行了同一个自制的图形，由两张 4096x4096 8 位 PNG 位图经 Levels/Tones 和一次 Multiply 混合，生成 BaseColour、Height 和 Roughness 贴图。MaterialCraft 在 WebAssembly 中使用单个 CPU 线程以每通道 16 位内部计算，并将 8 位 Raw PNG 导出到一个未压缩的 ZIP 文件中；Material Maker 默认在 GPU 上以每通道 16 位浮点（rgba16f）渲染节点图，并导出三个独立的 8 位 PNG 文件。每个应用以交替顺序在新进程中一次只打开一个应用，三项任务各运行五次，最终取中间用时。每项任务每个应用有 0.1 秒免扣时间，且只有当至少一个应用用时达到 1 秒或以上时，该任务才计入成绩。打开的计时从确认项目文件开始，直到 512 像素预览完成绘制并停止变化 2 秒为止。更改一个 Levels 界限会将颜色输入的 Red 输出最大值在 2048 像素预览下从 0.90 设为 0.00，直到预览稳定在重新着色的结果上 2 秒为止。导出的计时从点击 Export/Open 开始，直到输出文件停止变化 2 秒为止，测试在全新会话中进行且此前没有导出过。我们是在配备 NVIDIA L4 显卡的 Linux 上测试的，而不是在 macOS 或 Windows 上。这次单独的 Linux 测试比较了 Material Maker 与 MaterialCraft。本测试只覆盖一个基于位图的 Levels 和 Multiply 图形；程序化噪声、FX-Map 和更大的多图形项目可能会得到不同结果。"
+      "h": "fc5c17e5c071",
+      "t": "我们在 2026 年 12 月 26 日于同一台 Ubuntu 24.04 Linux 机器（16 个虚拟 CPU、64 GB 内存、NVIDIA L4 GPU）上，对 Material Maker 1.8（使用 Vulkan 的原生 Linux 构建，运行于 NVIDIA L4）和 MaterialCraft web 0.5.0（在 Chrome for Testing 159.0.8154.112 中通过 --use-angle=gl 使用硬件 OpenGL，运行于同一块 NVIDIA L4）进行了计时。两个应用都运行了同一个自制的图形，由两张 4096x4096 8 位 PNG 位图经 Levels/Tones 和一次 Multiply 混合，生成 BaseColour、Height 和 Roughness 贴图。MaterialCraft 在 WebAssembly 中使用单个 CPU 线程以每通道 16 位内部计算，并将 8 位 Raw PNG 导出到一个未压缩的 ZIP 文件中；Material Maker 默认在 GPU 上以每通道 16 位浮点（rgba16f）渲染节点图，并导出三个独立的 8 位 PNG 文件。每个应用以交替顺序在新进程中一次只打开一个应用，三项任务各运行五次，最终取中间用时。每项任务每个应用有 0.1 秒免扣时间，且只有当至少一个应用用时达到 1 秒或以上时，该任务才计入成绩。打开的计时从确认项目文件开始，直到 512 像素预览完成绘制并停止变化 2 秒为止。更改一个 Levels 界限会将颜色输入的 Red 输出最大值在 2048 像素预览下从 0.90 设为 0.00，直到预览稳定在重新着色的结果上 2 秒为止。导出的计时从点击 Export/Open 开始，直到输出文件停止变化 2 秒为止，测试在全新会话中进行且此前没有导出过。我们是在配备 NVIDIA L4 显卡的 Linux 上测试的，而不是在 macOS 或 Windows 上。这次 Linux 测试比较了 Material Maker 与 Get 安装的 MaterialCraft 网页版。在一台 Mac 上，我们还使用同一个项目交替进行了三轮测试，对比了 MaterialCraft 0.5.0 的两个版本。打开在网页版耗时 7.7 秒，在 Mac 应用中为 4.0 秒；编辑分别为 6.2 秒和 1.5 秒；导出分别为 17.6 秒和 2.2 秒。本测试只覆盖一个基于位图的 Levels 和 Multiply 图形；程序化噪声、FX-Map 和更大的多图形项目可能会得到不同结果。"
     }
   }
 }
