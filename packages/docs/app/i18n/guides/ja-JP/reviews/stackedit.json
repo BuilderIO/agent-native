@@ -432,6 +432,14 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…新しく書いた文章がいつもおかしな場所に挿入されます。原因は何でしょうか？ Google Drive と同期しています。"
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub、2025年（集計対象外）"
+    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
       "h": "2a24303e42b9",
       "t": "既存のファイルをインポートすると異なる結果が得られました。その中の Mermaid 図 4 件すべてがコードとして現れました。"

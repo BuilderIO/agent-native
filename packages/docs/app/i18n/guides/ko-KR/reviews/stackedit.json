@@ -432,6 +432,14 @@
       "h": "449545b8d69d",
       "t": "Hacker News, 2017"
     },
+    "hl:stackedit[5].text": {
+      "h": "533426f83d56",
+      "t": "…새로 쓰는 글이 늘 엉뚱한 곳에 끼어듭니다. 원인이 뭘까요? Google Drive와 동기화하고 있습니다."
+    },
+    "hl:stackedit[5].source": {
+      "h": "4d20be2494c7",
+      "t": "GitHub, 2025년(집계 제외)"
+    },
     "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
       "h": "2a24303e42b9",
       "t": "기존 파일을 가져오면 결과가 달랐습니다. 그 파일의 Mermaid 다이어그램 4개가 모두 코드로 나타났습니다."

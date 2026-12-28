@@ -356,6 +356,14 @@
       "h": "1a76160646cb",
       "t": "Hacker News，2024"
     },
+    "rev:univer:rep:fb[0].q[1].text": {
+      "h": "586c52181a65",
+      "t": "公式能正常使用，许可也没有问题。"
+    },
+    "rev:univer:rep:fb[0].q[1].source": {
+      "h": "52e0fd04d233",
+      "t": "DroidKernel，2026 年（Univer OSS，已禁用 React StrictMode）"
+    },
     "rev:univer:note:excel-macros": {
       "h": "637c6df8bc7b",
       "t": "Univer Sheets 无法运行 Excel 宏。开发者可以用自己的代码实现自动化。"

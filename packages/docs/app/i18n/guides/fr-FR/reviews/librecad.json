@@ -408,6 +408,14 @@
       "h": "e8a31ec03d5c",
       "t": "Hacker News, 2021"
     },
+    "rev:librecad:rep:fb[1].q[4].text": {
+      "h": "c1d25345e77b",
+      "t": "Intéressant, j’utilise LibreCAD (dérivé de QCad) uniquement pour prévisualiser les fichiers DXF (convertis depuis le format DWG avec oda-file-converter), car il démarre très vite, plus vite que tout ce que j’ai trouvé, littéralement en moins d’une seconde. En revanche, j’ai trouvé très difficile de vraiment dessiner avec."
+    },
+    "rev:librecad:rep:fb[1].q[4].source": {
+      "h": "88be652576c5",
+      "t": "OSArch Community, 2023"
+    },
     "rev:librecad:note:dwg-files": {
       "h": "44f2872441a7",
       "t": "L'importateur DWG de base de LibreCAD n'a ouvert aucun de nos cinq fichiers DWG."
@@ -557,8 +565,8 @@
       "t": "La note Fonctionnalités compare LibreCAD aux outils professionnels d’AutoCAD et accorde le même poids à chaque ligne. Elle n’évalue pas la capacité de LibreCAD à gérer un dessin 2D simple."
     },
     "rev:librecad:method[17][0]": {
-      "h": "c336dee94253",
-      "t": "Les commentaires cités ici proviennent de Hacker News. Dernière mise à jour : décembre 2026."
+      "h": "6efa9a2f828b",
+      "t": "Les commentaires cités ici proviennent de Hacker News et OSArch Community. Dernière mise à jour : décembre 2026."
     },
     "rev:librecad:story:zoom-to-detail.heading": {
       "h": "4e8e5ef74529",

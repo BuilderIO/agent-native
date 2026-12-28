@@ -356,6 +356,14 @@
       "h": "1a76160646cb",
       "t": "Hacker News، 2024"
     },
+    "rev:univer:rep:fb[0].q[1].text": {
+      "h": "586c52181a65",
+      "t": "تعمل الصيغ ولا توجد مشكلة في الترخيص."
+    },
+    "rev:univer:rep:fb[0].q[1].source": {
+      "h": "52e0fd04d233",
+      "t": "DroidKernel، 2026 (Univer OSS مع تعطيل React StrictMode)"
+    },
     "rev:univer:note:excel-macros": {
       "h": "637c6df8bc7b",
       "t": "لا يمكن لـ Univer Sheets تشغيل وحدات ماكرو Excel. ويمكن للمطورين أتمتة المهام فيه باستخدام شفرتهم الخاصة."

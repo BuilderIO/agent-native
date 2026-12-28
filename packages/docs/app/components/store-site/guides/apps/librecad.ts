@@ -236,7 +236,7 @@ export const librecad: AppGuide = {
       "The Features grade compares LibreCAD with AutoCAD’s professional tools and gives every row equal weight. It doesn’t rate how well LibreCAD handles a simple 2D drawing.",
     ],
     [
-      "The comments quoted here come from Hacker News. Last updated December 2026.",
+      "The comments quoted here come from Hacker News and the OSArch Community. Last updated December 2026.",
     ],
   ],
   original: "autocad",
@@ -362,6 +362,12 @@ export const librecad: AppGuide = {
           text: "LibreCAD still lacks powerful grouping and block functions, and text could be better when compared to AutoCAD's DTEXT/MTEXT.",
           source: "Hacker News, 2021",
           href: "https://news.ycombinator.com/item?id=26280309",
+        },
+        {
+          text: "Interesting, I use LibreCAD (fork of QCad) just for previewing dxf files (oda-file-converter to get them from .dwg), because it starts up blazingly fast (faster than anything else I could find) - literally less than a second. I found it very hard to use it for any real drawing though.",
+          emphasis: "just for previewing dxf files",
+          source: "OSArch Community, 2023",
+          href: "https://community.osarch.org/thread/1748/p1#21182",
         },
       ],
     },
