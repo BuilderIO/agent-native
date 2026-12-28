@@ -58,7 +58,7 @@ export const pdfcraft: AppGuide = {
       "If you black out a client’s name in a PDF, **can someone still find it in the file**?",
     good: [
       "**Find a page by its thumbnail.** You can spot an upside-down scan or a duplicate in a long document without opening each page.",
-      "**Fill in ordinary forms.** We typed a name, address, date and signature into a permit in the web app.",
+      "**Fill in ordinary forms.** In the web app you can enter your name and address, then type a signature and date.",
       "**Work offline without an account.** The desktop app runs on Mac, Windows and Linux, and its makers say it collects no usage data.",
       "**The web editor saves a copy.** Look in Downloads for the edited PDF. Your original stays where you left it.",
     ],
