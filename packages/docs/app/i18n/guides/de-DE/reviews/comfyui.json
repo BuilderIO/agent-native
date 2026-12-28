@@ -45,8 +45,8 @@
       "t": "**In ComfyUI wählen Sie das Modell** passend zur Aufgabe, egal ob Sie einen Comic zeichnen, ein Foto vergrößern oder ein Video erstellen. In Midjourney können Sie mit wenigen Worten loslegen und den Stil durch das Bewerten von Bildern steuern."
     },
     "rev:comfyui:takeaway": {
-      "h": "6f20fcc29a38",
-      "t": "**Wähle ComfyUI, wenn du dieselben Bearbeitungen über einen Katalog hinweg wiederholst** oder Kundenbilder auf deinem Computer behalten musst. Gespeicherte Workflows lassen dich dieselben Schritte für jede Aufnahme wiederverwenden.\n\n**Behalte Midjourney, wenn du lieber Ideen aus einem Prompt erkundest, als Modelle zu wählen.** Lokale Erstellung braucht Apple Silicon und genug Speicher (16 GB auf einem Mac empfohlen) statt Midjourneys Basic-Plan für $10 monatlich.\n\nWenn du lokale Erstellung mit einem einfacheren Formular und einem geführten Startmodell willst, ist InvokeAI eine weitere kostenlose Option."
+      "h": "74e4cccfb421",
+      "t": "**Wähle ComfyUI, wenn du dieselben Bearbeitungen über einen Katalog hinweg wiederholst** oder Kundenbilder auf deinem Computer behalten musst. Gespeicherte Workflows lassen dich dieselben Schritte für jede Aufnahme wiederverwenden.\n\n**Behalte Midjourney, wenn du lieber Ideen aus einem Prompt erkundest, als Modelle zu wählen.** Lokale Erstellung braucht eine aktuelle Grafikkarte oder einen Mac mit Apple Silicon und 16 GB Arbeitsspeicher statt Midjourneys Basic-Plan für $10 monatlich.\n\nWenn du lokale Erstellung mit einem einfacheren Formular und einem geführten Startmodell willst, ist InvokeAI eine weitere kostenlose Option."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",

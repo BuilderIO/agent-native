@@ -37,32 +37,32 @@
       "t": "功能"
     },
     "rev:mail:tradeoff": {
-      "h": "66cc84487fe6",
-      "t": "**Agent-Native Mail 把多個 Gmail 帳號匯入電腦上的一個收件匣，並能一次查詢搜尋全部帳號。** 在電腦版 Gmail 裡，你要一個帳號一個帳號切換，而 Gmail 的手機應用程式本身就有「All inboxes」檢視。\n\n**你會失去 Chrome 和 Gmail 手機應用程式的離線模式。** 兩個應用程式開啟的是同一個 Gmail 信箱，所以你不用搬家換信箱地址，也能試用 Agent-Native Mail。"
+      "h": "95dbe8a89cf4",
+      "t": "**Agent-Native Mail 把多個 Gmail 帳號匯入電腦上的一個收件匣。** 在電腦版 Gmail 裡，你要一個帳號一個帳號切換，而 Gmail 的手機應用程式本身就有「All inboxes」檢視。\n\n**你會失去 Chrome 和 Gmail 手機應用程式的離線模式。** 兩個應用程式開啟的是同一個 Gmail 信箱，所以你不用搬家換信箱地址，也能試用 Agent-Native Mail。"
     },
     "rev:mail:takeaway": {
-      "h": "05b06e55c195",
-      "t": "**如果你在電腦上同時應付多個 Gmail 帳號，可以試試 Agent-Native Mail**，一次搜尋全部帳號，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
+      "h": "b0ec1a8a5cc5",
+      "t": "**如果你在電腦上同時應付多個 Gmail 帳號，可以試試 Agent-Native Mail**，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
     },
     "rev:mail:feedback": {
-      "h": "5b2d423181da",
-      "t": "Builder.io 製作了 Agent-Native Mail 並營運這個網站。我們用同一套規則評分我們自己的應用程式。\n\nAgent-Native Mail 的描述來自其 Apps & Mods 清單、開源範本程式碼和我們發布的截圖，全部使用合成郵件。我們的搜尋結果涵蓋單一 Gmail 帳戶。跨帳戶搜尋仍未經證實，圖中展示的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）亦然。Gmail 功能的說明來自 Google 的說明頁面。"
+      "h": "1720b37a0859",
+      "t": "Builder.io 製作了 Agent-Native Mail 並營運這個網站。我們用同一套規則評分我們自己的應用程式。\n\n在 Linux 上，Agent-Native Mail 將兩個模擬 Gmail 帳戶整合到同一個收件匣中。一次搜尋就傳回了兩個測試帳戶的符合結果。我們尚未確認 Mail 如何為真實 Gmail 帳戶之間的結果排序。相容性評分涵蓋開啟已儲存的 .eml 與 .mbox 檔案。我們未測試 Gmail 規則、簽名或設定是否會沿用。我們未測試圖中展示的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 功能的說明來自 Google 的說明頁面。"
     },
     "rev:mail:desc": {
-      "h": "6c6045fda8c9",
-      "t": "Agent-Native Mail 把多個 Gmail 帳號匯入一個鍵盤優先的收件匣，一次查詢就能搜尋全部帳號。看看它與 Gmail 並排時能處理什麼。"
+      "h": "a3f43285b355",
+      "t": "Agent-Native Mail 把多個 Gmail 帳號匯入一個鍵盤優先的收件匣。看看它與 Gmail 並排時能處理什麼。"
     },
     "rev:mail:v.intro": {
       "h": "923274ca1ed6",
       "t": "**Agent-Native Mail** 在你的電腦上把 Gmail 帳號放在一起。手機提醒仍然需要 Gmail。"
     },
     "rev:mail:v.good[0]": {
-      "h": "d01a08b8a55b",
-      "t": "**一次搜尋多個 Gmail 帳號。** 一個收件匣把已連線的 Gmail 帳號匯在一起，一次查詢就能涵蓋全部，不必像電腦版 Gmail 那樣切換分頁。"
-    },
-    "rev:mail:v.good[1]": {
       "h": "eaa71d40f8fc",
       "t": "**用鍵盤處理郵件。** 用 j 和 k 或方向鍵逐段瀏覽對話，按一下就標示完成或延後，並直接在對話旁邊回覆。"
+    },
+    "rev:mail:v.good[1]": {
+      "h": "5bd685717423",
+      "t": "**建立你自己的收件匣分區和規則。** 保留你的 Gmail 標籤，用 Add Split 新增自訂分頁，並用淺白的語言寫規則，讓新進郵件自動加上標籤、封存、加星號或丟到垃圾桶。"
     },
     "rev:mail:v.bad[0]": {
       "h": "e78c140d0cc4",
@@ -89,12 +89,12 @@
       "t": "我們確認 Gmail 網頁版在五個月有更新。Google 的公告沒有告訴我們每次推送何時完成。"
     },
     "rev:mail:method[1][0]": {
-      "h": "c113f2fcc80a",
-      "t": "我們使用了其在 Apps & Mods 中的清單、開源範本程式碼和我們發布的合成郵件截圖。我們的搜尋結果涵蓋單一 Gmail 帳戶。跨帳戶搜尋仍未經證實，圖中展示的模組亦然。"
+      "h": "bc450fcd2257",
+      "t": "我們檢查了產品清單、範本程式碼和截圖。在 Linux 上，Agent-Native Mail 將兩個模擬 Gmail 帳戶整合到同一個收件匣中。一次搜尋就傳回了兩個測試帳戶的符合結果。我們尚未確認 Mail 如何為真實 Gmail 帳戶之間的結果排序。我們未測試圖中展示的模組。"
     },
     "rev:mail:method[2][0]": {
-      "h": "a24f4c84bbc4",
-      "t": "兩款應用程式都會開啟同一個信箱。我們尚未測試規則、簽名和設定能否順利轉移，因此沒有相容性評分。"
+      "h": "ab74ace2eaf3",
+      "t": "相容性評分涵蓋開啟已儲存的 .eml 與 .mbox 檔案。我們未測試 Gmail 規則、簽名或設定是否會沿用。"
     },
     "rev:mail:method[3][0]": {
       "h": "78960f8bb682",
@@ -105,8 +105,8 @@
       "t": "Gmail 是 Google LLC 的商標。本評測未經 Google 背書，也與 Google 沒有任何關聯。"
     },
     "rev:mail:compat.heading": {
-      "h": "3f6d8008a5d6",
-      "t": "Agent-Native Mail 能搭配 Outlook 或多個帳戶使用嗎？"
+      "h": "5f012a6cc619",
+      "t": "您可以帶入哪些郵件與帳戶？"
     },
     "rev:mail:compat.body": {
       "h": "ec96cc250fae",
@@ -149,12 +149,12 @@
       "t": "只能連接 Gmail，不能連接 Outlook、iCloud 或 Yahoo。"
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "f6751cc436bd",
-      "t": "有文件記錄"
+      "h": "53fb71a5127c",
+      "t": "兩個模擬帳戶"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "3c8683ae4264",
-      "t": "**同時查看並搜尋來自多個 Gmail 帳號的郵件。** 這一點記錄在 Mail 專案和範本程式碼中；我們測試搜尋時只用了一個帳號。"
+      "h": "e560484ef1fd",
+      "t": "**在同一個清單中閱讀多個帳號的郵件。** 在 Linux 上，Agent-Native Mail 將兩個模擬 Gmail 帳號整合到同一個收件匣中。一次搜尋就傳回了兩個測試帳號的符合結果。我們尚未確認 Mail 如何為真實 Gmail 帳號之間的結果排序。"
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -373,16 +373,16 @@
       "t": "我們的 Mail 頁面說明您可以繼續使用原有的 Gmail 帳號。"
     },
     "rev:mail:v.good[2]": {
-      "h": "5bd685717423",
-      "t": "**建立你自己的收件匣分區和規則。** 保留你的 Gmail 標籤，用 Add Split 新增自訂分頁，並用淺白的語言寫規則，讓新進郵件自動加上標籤、封存、加星號或丟到垃圾桶。"
+      "h": "eea49f399ec1",
+      "t": "**一次搜尋就能涵蓋所有已連結的收件匣。**我們在本機測試伺服器上看到了來自兩個帳戶的結果。"
     },
     "rev:mail:story:multi-account-search.heading": {
       "h": "087204d8109b",
       "t": "我能一次搜尋多個 Gmail 帳號嗎？"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "a7b729e791a7",
-      "t": "**Mail 的說明文件寫明，一次搜尋就能涵蓋所有已連接的 Gmail 帳號。** 您可以使用 from: 和 is:unread 等 Gmail 篩選條件來縮小結果範圍。\n\n在我們連接的那一個信箱中，以主旨搜尋找到了正確的對話。我們尚未測試跨兩個帳號搜尋。"
+      "h": "bcaf13a1d7ce",
+      "t": "**Mail 的說明文件寫明，一次搜尋就能涵蓋所有已連接的 Gmail 帳號。** 您可以使用 from: 和 is:unread 等 Gmail 篩選條件來縮小結果範圍。\n\n在我們連接的那一個信箱中，以主旨搜尋找到了正確的對話。我們也在本機伺服器上，透過一次搜尋找到了兩個模擬帳號的符合項目。"
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail 中的 New Split Inbox 表單，分頁名稱為 Studio reviews，主旨篩選條件為 “Studio review”"
     },
     "rev:mail:perf": {
-      "h": "674f1ac1d06d",
-      "t": "**Gmail 顯示收件匣的速度大約快了半秒。** 兩款應用程式從直接連結開啟一封長會話都用了約兩秒。12 月 27 日的修復把 Agent-Native Mail 收件匣首批郵件的等待時間從近 18 秒縮短到約一秒半。"
+      "h": "04f8ff3d62ea",
+      "t": "**Gmail 顯示收件匣的速度大約快了半秒。** 兩款應用程式從直接連結開啟一封長會話都用了約兩秒。"
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

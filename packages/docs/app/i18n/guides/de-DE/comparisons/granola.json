@@ -442,8 +442,8 @@
       "t": "**Beginne mit Meetily, wenn du vor allem wissen musst, wer was bis wann erledigt.** Die erste Zusammenfassung hatte bei jedem Mal jede Aufgabe und Frist richtig, und es braucht kein Konto und kein zweites Programm. Es hat auch Details hinzugefügt, die niemand gesagt hat.\n\n**Wähle Yogurt, wenn du sehen willst, wer was gesagt hat**, alte Aufnahmen hochladen oder deine Granola-Historie mitbringen möchtest. Seine Gesamtnote deckt allein Funktionen ab. Die Noten zählen nicht, wie gut jede App unserem Call gefolgt ist, und zwei seiner drei Live-Zusammenfassungen hatten eine Person oder ein Datum falsch.\n\n**Wähle Anarlog, wenn du bereits deine eigene KI betreibst** und das Transkript selbst korrigieren willst.\n\n**Bleib bei Granola, wenn du Notizen auf deinem Handy machst** oder sie mit einem Team teilst. Keine dieser drei hat eine Handy-App, die sich so einfach installieren lässt."
     },
     "cmp:granola:method": {
-      "h": "0e05909621b6",
-      "t": "Wir haben einen kurzen Projektanruf zwischen zwei Personen, Maya und Jon, erfunden und ihn mit Computerstimmen abgespielt. Jon verschiebt eine Frist und Maya übergibt eine Aufgabe an Sam, sodass eine App zwei Änderungen verfolgen muss. Alle drei Apps haben Jon zuerst als „John“ gehört. Wir haben beide Schreibweisen akzeptiert.\n\nUnter Linux haben Meetily 0.5.1, Anarlog 2.0.22 und Yogurt 0.3.126 den Anruf jeweils dreimal live aufgezeichnet, wobei das Internet ausgeschaltet war. Wir haben das offizielle Linux-AppImage von Yogurt des Herstellers ausgeführt. Meetily schrieb seine Zusammenfassungen mit Qwen 3.5 4B und Yogurt mit GPT-OSS 20B. Für Anarlog haben wir Whisper Small für das Transkript verwendet und zwei Modelle in Ollama für die Zusammenfassung getestet, Llama 3.2 und Qwen 3.5 4B. Qwen benötigte ein höheres Textlimit und wir hatten eines seiner drei Transkripte vor diesem Versuch korrigiert.\n\nAuf einem Mac haben Meetily und Yogurt jeweils eine hochgeladene Aufnahme desselben Anrufs mit anderen Stimmen in Notizen umgewandelt. Yogurt fasste seine Datei dreimal mit Gemma 4 E4B zusammen und Meetily fasste seine Datei einmal mit Qwen 3.5 4B zusammen. Das waren Uploads und keine Live-Anrufe, lesen Sie die Ergebnisse daher nicht als Rangfolge und vergleichen Sie sie nicht mit Linux. Wir haben keine Anarlog-Notizen aus einer Aufnahme auf einem Mac. Der Audioimport über die Befehlszeile lief in unserer separaten Testumgebung nicht, was der Grund sein kann, und wir haben den Audioimport aus dem App-Fenster nicht versucht.\n\nFür den Umzug von Granola haben wir CSV-Dateien im Layout erstellt, das Yogurt liest, und sie in Yogurt 0.3.126 und Anarlog 2.0.22 auf einem Apple-Silicon-Mac importiert. Jede App erhielt in jeder der drei Runden zehn erfundene Besprechungen und wir haben sie alle nach dem erneuten Öffnen der App überprüft.\n\nYogurt behielt Titel, Datum, Notiz, Zusammenfassung und Transkript mit Sprechern für alle 30. Anarlog behielt die Notizen, Zusammenfassungen und Transkripte aller 30 Besprechungen. Die Namen der Sprechenden blieben in der Datenbank, doch die Mac-App zeigte nur „Speaker 1“. Jede Besprechung trug den Dateinamen als Titel und hatte keine Startzeit.\n\nDer Markdown-Export von Anarlog über die Befehlszeile behielt den Text aller 30, aber nicht die ursprünglichen Titel, Daten oder Sprechernamen. Diese Zählungen verändern keine Bewertung.\n\nDas Linux-Paket von Meetily kollidierte mit einem anderen Programm auf unserem Rechner, daher haben wir es von Hand entpackt.\n\nWir haben die Dokumentation, den öffentlichen Code und die Preise der Hersteller am 26. Dezember 2026 gelesen. Wir haben kein Granola-Konto verwendet oder diesen Anruf dort abgespielt, daher stammen alle Informationen zu Granola von dessen eigenen Seiten.\n\nDie Zitate stammen aus Support-Anfragen auf GitHub, wo Menschen meist über Probleme schreiben. Wir zählen sie nicht als Bewertungen."
+      "h": "e3edab0e27c3",
+      "t": "Wir haben einen kurzen Projektanruf zwischen zwei Personen, Maya und Jon, erfunden und ihn mit Computerstimmen abgespielt. Jon verschiebt eine Frist und Maya übergibt eine Aufgabe an Sam, sodass eine App zwei Änderungen verfolgen muss. Alle drei Apps haben Jon zuerst als „John“ gehört. Wir haben beide Schreibweisen akzeptiert.\n\nUnter Linux haben Meetily 0.5.1, Anarlog 2.0.22 und Yogurt 0.3.126 den Anruf jeweils dreimal live aufgezeichnet, wobei das Internet ausgeschaltet war. Wir haben das offizielle Linux-AppImage von Yogurt des Herstellers ausgeführt. Meetily schrieb seine Zusammenfassungen mit Qwen 3.5 4B und Yogurt mit GPT-OSS 20B. Für Anarlog haben wir Whisper Small für das Transkript verwendet und zwei Modelle in Ollama für die Zusammenfassung getestet, Llama 3.2 und Qwen 3.5 4B. Qwen benötigte ein höheres Textlimit und wir hatten eines seiner drei Transkripte vor diesem Versuch korrigiert.\n\nAuf einem Mac haben Meetily und Yogurt jeweils eine hochgeladene Aufnahme desselben Anrufs mit anderen Stimmen in Notizen umgewandelt. Yogurt fasste seine Datei dreimal mit Gemma 4 E4B zusammen und Meetily fasste seine Datei einmal mit Qwen 3.5 4B zusammen. Das waren Uploads und keine Live-Anrufe, lesen Sie die Ergebnisse daher nicht als Rangfolge und vergleichen Sie sie nicht mit Linux. In einem separaten Mac-Test transkribierte Anarlog eine WAV-Datei über das Menü „Upload audio“. Eine Zusammenfassung für diese Datei haben wir nicht getestet.\n\nFür den Umzug von Granola haben wir CSV-Dateien im Layout erstellt, das Yogurt liest, und sie in Yogurt 0.3.126 und Anarlog 2.0.22 auf einem Apple-Silicon-Mac importiert. Jede App erhielt in jeder der drei Runden zehn erfundene Besprechungen und wir haben sie alle nach dem erneuten Öffnen der App überprüft.\n\nYogurt behielt Titel, Datum, Notiz, Zusammenfassung und Transkript mit Sprechern für alle 30. Anarlog behielt die Notizen, Zusammenfassungen und Transkripte aller 30 Besprechungen. Die Namen der Sprechenden blieben in der Datenbank, doch die Mac-App zeigte nur „Speaker 1“. Jede Besprechung trug den Dateinamen als Titel und hatte keine Startzeit.\n\nDer Markdown-Export von Anarlog über die Befehlszeile behielt den Text aller 30, aber nicht die ursprünglichen Titel, Daten oder Sprechernamen. Diese Zählungen verändern keine Bewertung.\n\nDas Linux-Paket von Meetily kollidierte mit einem anderen Programm auf unserem Rechner, daher haben wir es von Hand entpackt.\n\nWir haben die Dokumentation, den öffentlichen Code und die Preise der Hersteller am 26. Dezember 2026 gelesen. Unsere Granola-Ergebnisse stammen aus dessen Dokumentation.\n\nDie Zitate stammen aus Support-Anfragen auf GitHub, wo Menschen meist über Probleme schreiben. Wir zählen sie nicht als Bewertungen."
     },
     "cmp:granola:row:no-bot.note": {
       "h": "a270646782dc",
@@ -478,12 +478,12 @@
       "t": "Anarlog speichert PDF-, Text-, Markdown- und Org-Dateien. Yogurt speichert Markdown. Wir speicherten von jeder eine Markdown-Datei, mit Notizen, Zusammenfassung und Transkript. Granola sendet Ihnen per E-Mail eine CSV mit Ihrem gesamten Verlauf. In kostenlosem Meetily kopieren Sie den Text; seine Datei-Exporte sind Teil von Pro."
     },
     "cmp:granola:row:keep-audio.note": {
-      "h": "3f84244a8901",
-      "t": "Granola speichert den Ton nie. Alle drei kostenlosen Apps behalten ihn zunächst auf Ihrem Computer. Sie können das in Yogurt ausschalten oder wählen, wie lange Anarlog ihn behält."
+      "h": "07e83fd48809",
+      "t": "Granola speichert den Ton nie. Meetily für Mac speicherte audio.wav, aber wir haben keinen Player in der App gefunden. Öffnen Sie die Datei in einem Audioplayer, um sie erneut anzuhören. Sie können das in Yogurt ausschalten oder wählen, wie lange Anarlog ihn behält."
     },
     "cmp:granola:row:import-audio.note": {
-      "h": "34fcdeda2ed9",
-      "t": "Yogurt akzeptiert MP3-, M4A- und WAV-Dateien. Anarlog akzeptiert außerdem einige andere Formate und fertige Transkripte. Der Import von Meetily befindet sich in der Beta-Phase. Auf einem Mac haben Meetily und Yogurt jeweils eine kurze WAV-Datei ohne Mikrofonzugriff in ein Transkript umgewandelt. Wir haben kein Ergebnis für den Audioimport von Anarlog."
+      "h": "96d68ae41bcd",
+      "t": "Yogurt akzeptiert MP3-, M4A- und WAV-Dateien. Anarlog akzeptiert außerdem einige andere Formate und fertige Transkripte. Der Import von Meetily befindet sich in der Beta-Phase. Auf einem Mac haben Meetily und Yogurt jeweils eine kurze WAV-Datei ohne Mikrofonzugriff in ein Transkript umgewandelt. In Anarlog auf einem Mac wählten wir More → Upload audio und die App transkribierte eine WAV-Datei auf dem Gerät."
     },
     "cmp:granola:row:import-granola.note": {
       "h": "0470763dd160",
@@ -708,6 +708,30 @@
     "alt:granola:app:meetily.slides[3].alt": {
       "h": "022c1ce00bd3",
       "t": "Meetily 0.5.1 Desktop-App importiert lokal eine synthetische Audioaufnahme, wobei der Importdialog ein Zeitstempel-Transkript zeigt, das mit The Cedar Workshop budget review beginnt, und dann zum Meetily-Startbildschirm zurückkehrt"
+    },
+    "orig:granola:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:granola:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:granola:ch[0].fit": {
+      "h": "7cc0560a8979",
+      "t": "für einen gehosteten Notizassistenten mit unbegrenzten Aufnahmen im kostenlosen Tarif; er ist nicht Open Source"
+    },
+    "orig:granola:ch[0].src": {
+      "h": "f74e1f0eaae3",
+      "t": "Fathom-Preise"
+    },
+    "orig:granola:ch[1].fit": {
+      "h": "6ec418626962",
+      "t": "für Live-Transkripte auf Ihrem Computer oder Smartphone mit 300 kostenlosen Minuten pro Monat; es ist nicht Open Source"
+    },
+    "orig:granola:ch[1].src": {
+      "h": "8d39cfb040bd",
+      "t": "Otter-Preise"
     }
   }
 }

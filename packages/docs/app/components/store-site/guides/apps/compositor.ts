@@ -121,7 +121,7 @@ export const compositor: AppGuide = {
     curves:
       "Compositor’s code reads Curves adjustments, but in our sample file they made no visible difference. It also leaves adjustment layers out of exported PSDs.",
     "smart-filters":
-      "Photoshop keeps Smart Objects and filters editable. Compositor turns imported Smart Objects into plain pixel layers.",
+      "A Gaussian Blur filter layer stayed editable after we saved, quit and reopened the file in Compositor 2.2.1 for Mac. We tried only that filter. Imported Photoshop Smart Objects become pixel layers.",
     history:
       "Photoshop lets you revisit snapshots in its History panel. Compositor keeps undo history for the current session.",
     divider:

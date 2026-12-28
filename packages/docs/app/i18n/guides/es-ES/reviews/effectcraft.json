@@ -69,8 +69,8 @@
       "t": "**Un título puede conservar su fondo transparente.** Las exportaciones ProRes 4444 desde la línea de comandos pueden mantenerse transparentes sobre otro clip, aunque no lo hemos probado en la versión que instalas aquí."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "c8a63ee32250",
-      "t": "**La exportación a MP4 falló.** La exportación H.264 falló cada vez que lo probamos en la versión que instalas aquí; ProRes funcionó, aunque crea archivos mucho más grandes."
+      "h": "2082479d0222",
+      "t": "**Prueba primero con una exportación corta.** EffectCraft 0.26.0 exportó un MP4 de 12 segundos en 1080p en Chrome en un Mac. Tres intentos anteriores fallaron."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -89,12 +89,12 @@
       "t": "After Effects es la referencia de su propio formato, así que en Compatibilidad aparece «Formato nativo». La nota general no la tiene en cuenta."
     },
     "rev:effectcraft:method[1][0]": {
-      "h": "cb37f0c55a31",
-      "t": "Solo puntuamos la apertura, con 16 proyectos pequeños de la colección py-aep de Fortiche. Comparamos 40 composiciones con los datos publicados correspondientes."
+      "h": "8c398fb769f8",
+      "t": "La nota de archivos sale de 20 proyectos que creamos en After Effects a partir de clips de vídeo públicos. No son proyectos descargados de otras personas."
     },
     "rev:effectcraft:method[2][0]": {
-      "h": "c0f9da4242a8",
-      "t": "Por separado, creamos 20 proyectos distintos en After Effects a partir de clips de vídeo públicos. No son proyectos descargados de otras personas."
+      "h": "ba94fb74133d",
+      "t": "Por separado, comprobamos solo la apertura con 16 proyectos pequeños de la colección py-aep de Fortiche. Comparamos 40 composiciones con los datos publicados correspondientes."
     },
     "rev:effectcraft:method[3][0]": {
       "h": "26d91618b749",
@@ -133,8 +133,8 @@
       "t": "El recuento corresponde a la primera prueba, en la que volvimos a seleccionar los clips que faltaban. Tras ver el resultado, repetimos la prueba y dejamos los clips ausentes sin seleccionar."
     },
     "rev:effectcraft:method[12][0]": {
-      "h": "a48e0b3c19d8",
-      "t": "Comprobamos las funciones de EffectCraft con su documentación y código fuente. Probamos las exportaciones H.264 en la edición web (0.26.0) en Mac mini M4: una vez a mano en macOS 26.6.2 y dos veces mediante un script en 27.0.1."
+      "h": "ec3602396bbf",
+      "t": "Comprobamos las funciones de EffectCraft con su documentación y código fuente. Probamos las exportaciones H.264 en la edición web (0.26.0) en Mac mini M4: una vez a mano en macOS 26.6.2 y dos veces mediante un script en 27.0.1. Esos tres intentos fallaron. En una prueba posterior en Chrome con la caché de fotogramas inactivos desactivada, la cola de renderizado generó un vídeo H.264 de 12 segundos a 15 Mbps. Se decodificaron los 300 fotogramas."
     },
     "rev:effectcraft:method[13][0]": {
       "h": "0ba78dbd829a",
@@ -345,8 +345,8 @@
       "t": "¿Funciona EffectCraft en un navegador?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "0d27e0187421",
-      "t": "**Sí. La edición de navegador es la que instalas aquí.** La exportación a MP4 en H.264 falló cada vez que lo probamos allí, mientras que ProRes funcionó."
+      "h": "afd1530495c6",
+      "t": "**Sí.** EffectCraft 0.26.0 exportó un MP4 de 12 segundos en 1080p en Chrome en un Mac. Tres intentos anteriores fallaron. ProRes también funcionó."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft incluye una herramienta para eliminar fondos verdes."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "b99497eaf9b1",
-      "t": "La exportación a MP4 en H.264 falló cada vez que lo intentamos en la versión que instalas aquí."
+      "h": "a1d8cc3f2571",
+      "t": "EffectCraft 0.26.0 exportó un MP4 de 12 segundos en 1080p en Chrome en un Mac. Tres intentos anteriores fallaron."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -521,8 +521,8 @@
       "t": "Una película sobre la Noruega ártica abierta en EffectCraft. Las palabras Arctic Norway aparecen letra a letra sobre un río nevado, una línea más pequeña se desvanece en la parte inferior y luego el cabezal de reproducción vuelve al inicio."
     },
     "rev:effectcraft:quickTake": {
-      "h": "846bca7f3c77",
-      "t": "Para títulos animados en la edición web de **EffectCraft**, reserva espacio para archivos ProRes grandes. La exportación a MP4 puede fallar."
+      "h": "a565e6e3a9de",
+      "t": "**EffectCraft** exportó un MP4 corto en un Mac, pero volver a vincular el metraje puede dejarte con barras de color de vuelta en After Effects."
     }
   }
 }

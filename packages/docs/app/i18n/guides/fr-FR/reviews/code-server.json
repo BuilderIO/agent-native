@@ -65,8 +65,8 @@
       "t": "**Vous pouvez partager une même configuration entre vos appareils.** Si vous hébergez vous-même code-server, vous pouvez accéder à vos outils depuis un autre ordinateur portable ou un iPad avec un clavier."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**Vous pouvez modifier l’éditeur lui-même.** Coder publie le code source de code-server, que vous pouvez adapter et héberger vous-même."
+      "h": "dff21d1d6f00",
+      "t": "**Vous pouvez modifier l’éditeur lui-même.** Coder, qui crée code-server, publie son code source, vous pouvez donc l’adapter et héberger votre propre copie."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -101,8 +101,8 @@
       "t": "Un fichier TypeScript ouvert dans VS Code (OSS). Le curseur est placé sur la fonction plan à la ligne 6, puis le repli masque le corps de la fonction à la ligne 7. Le dépliage réaffiche la ligne 7, puis le curseur revient à la ligne 1."
     },
     "rev:code-server:perf": {
-      "h": "496a02263bba",
-      "t": "**Zed a été beaucoup plus rapide sur les trois tâches avec de gros fichiers.** VS Code arrive deuxième, suivi de Cursor. VS Code (OSS) a été le plus lent des quatre."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -621,8 +621,8 @@
       "t": "Les deux éditeurs déboguent avec des points d’arrêt. Dans VS Code (OSS), les débogueurs de langage arrivent sous forme d’extensions depuis Open VSX."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "La version de VS Code de Microsoft inclut Copilot. Nous n’avons pas pu confirmer si la version Agent-Native de VS Code (OSS) l’inclut."
+      "h": "3df609c34a19",
+      "t": "La version de VS Code de Microsoft inclut Copilot. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons ouvert le chat et accédé à la connexion GitHub. Nous ne l’avons pas testé une fois connecté."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,8 +701,8 @@
       "t": "pour une application de bureau construite à partir du même cœur ouvert"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed a été beaucoup plus rapide sur les trois tâches avec de gros fichiers.** VS Code arrive deuxième, suivi de Cursor. VS Code (OSS) a été le plus lent des quatre."
+      "h": "3ced30af05fc",
+      "t": "**Zed a terminé les trois modifications sur de gros fichiers en premier**, suivi de VS Code de Microsoft, de Cursor et de VS Code (OSS). Ces modifications fonctionnent sans se connecter. La note ne dit rien sur la rapidité avec laquelle Tab suggère du code ou un agent termine une tâche."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

@@ -65,8 +65,8 @@
       "t": "**여러 기기에서 하나의 설정을 공유할 수 있습니다.** code-server를 직접 호스팅하면 다른 노트북이나 키보드가 있는 iPad에서도 도구를 사용할 수 있습니다."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**편집기 자체를 바꿀 수 있습니다.** Coder는 code-server 소스 코드를 공개하므로, 이를 수정하고 직접 호스팅할 수 있습니다."
+      "h": "dff21d1d6f00",
+      "t": "**편집기 자체를 바꿀 수 있습니다.** code-server를 만든 Coder가 소스 코드를 공개하므로, 이를 수정해 자체 사본을 호스팅할 수 있습니다."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -101,8 +101,8 @@
       "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. 6번째 줄의 plan 함수로 이동해 접으면 7번째 줄의 함수 본문이 숨겨집니다. 펼치면 7번째 줄이 다시 표시되고, 커서는 1번째 줄로 돌아갑니다."
     },
     "rev:code-server:perf": {
-      "h": "496a02263bba",
-      "t": "**세 가지 대용량 파일 작업 모두에서 Zed가 훨씬 빨랐습니다.** VS Code가 2위, 그다음이 Cursor였고, VS Code (OSS)는 넷 중 가장 느렸습니다."
+      "h": "3ced30af05fc",
+      "t": "**Zed가 세 가지 대용량 파일 편집을 모두 가장 먼저 마쳤으며**, 그 뒤를 Microsoft의 VS Code, Cursor, VS Code (OSS)가 이었습니다. 이러한 편집은 로그인 없이도 작동합니다. 이 등급은 Tab이 코드를 얼마나 빠르게 제안하는지, 또는 에이전트가 작업을 얼마나 빨리 끝내는지는 보여주지 않습니다."
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -621,8 +621,8 @@
       "t": "두 에디터 모두 중단점으로 디버깅합니다. VS Code (OSS)에서는 언어 디버거가 Open VSX 확장으로 제공됩니다."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsoft의 VS Code에는 Copilot이 포함되어 있습니다. Agent-Native 버전의 VS Code (OSS)에 Copilot이 포함되는지는 확인하지 못했습니다."
+      "h": "3df609c34a19",
+      "t": "Microsoft의 VS Code에는 Copilot이 포함되어 있습니다. Agent-Native의 VS Code (OSS)에는 GitHub Copilot이 포함되어 있습니다. 채팅을 열어 GitHub 로그인 화면까지 도달했습니다. 로그인한 상태에서는 테스트하지 않았습니다."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,8 +701,8 @@
       "t": "같은 오픈 코어로 만든 데스크톱 앱 기준"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**세 가지 대용량 파일 작업 모두에서 Zed가 훨씬 빨랐습니다.** VS Code가 2위, 그다음이 Cursor였고, VS Code (OSS)는 넷 중 가장 느렸습니다."
+      "h": "3ced30af05fc",
+      "t": "**Zed가 세 가지 대용량 파일 편집을 모두 가장 먼저 마쳤으며**, 그 뒤를 Microsoft의 VS Code, Cursor, VS Code (OSS)가 이었습니다. 이러한 편집은 로그인 없이도 작동합니다. 이 등급은 Tab이 코드를 얼마나 빠르게 제안하는지, 또는 에이전트가 작업을 얼마나 빨리 끝내는지는 보여주지 않습니다."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

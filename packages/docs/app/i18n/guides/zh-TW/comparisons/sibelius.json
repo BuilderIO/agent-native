@@ -205,8 +205,8 @@
       "t": "**您需要輸入音樂，不能用點選的方式加入。**Frescobaldi 是用來編輯 LilyPond 檔案的文字編輯器；點選音符時，游標會跳到對應的文字。如果您習慣用滑鼠即興試奏，每天都會感受到這個差異。"
     },
     "alt:sibelius:app:lilypond.rev.bad[1]": {
-      "h": "058d2f4e03d9",
-      "t": "**轉入的樂譜通常需要修正。**我們試過的大多數樂譜都有錯誤，例如連結線遺失，或歌詞放在錯誤的音符下方；有些甚至完全沒有產生頁面。將樂譜匯出成 MusicXML 仍屬實驗性功能。"
+      "h": "9de783a0c5ce",
+      "t": "**轉入的樂譜通常需要修正。**我們試過的大多數樂譜都有錯誤，例如歌詞放在錯誤的音符下方；有些甚至完全沒有產生頁面。將樂譜匯出成 MusicXML 仍屬實驗性功能。"
     },
     "alt:sibelius:app:lilypond.rev.bad[2]": {
       "h": "ac50e4bf2522",
@@ -321,8 +321,8 @@
       "t": "Sibelius First 中的兩頁人聲、長笛和大提琴總譜"
     },
     "orig:sibelius:plans": {
-      "h": "917b9d8b7c60",
-      "t": "Sibelius First 免費版可用於最多八個譜表的樂譜。編輯更大型的樂譜需要付費版本，Avid 官網列有最新價格。確認日期：2026 年 12 月。"
+      "h": "2916cf237e65",
+      "t": "Sibelius First 免費版可用於最多八個譜表的樂譜。Sibelius Artist 每年 $99，Ultimate 每年 $199。確認日期：2026 年 12 月。"
     },
     "orig:sibelius:guideLink": {
       "h": "dd0235db5035",
@@ -337,8 +337,8 @@
       "t": "付費版 Ultimate。Sibelius 是 Avid 的商標，Avid 與本指南沒有關聯。"
     },
     "orig:sibelius:perf.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio 開啟長樂譜最快，Sibelius First 改變調性最快。**在 Mac 上，兩者都在一秒內完成移調，並幾乎立即匯出 MIDI。用 LilyPond 加 Frescobaldi 開啟和移調該樂譜則需要數秒。"
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio 開啟樂譜最快，Sibelius First 改變調性最快。**在 Mac 上，兩者都在一秒內完成移調，並幾乎立即匯出 MIDI。用 LilyPond 加 Frescobaldi 開啟和移調該樂譜則需要數秒。\n\n在長得多的樂譜上，Sibelius 移調快得多，而 MuseScore 開啟和貼上快得多。"
     },
     "orig:sibelius:perf.scope": {
       "h": "b2708a5328cf",
@@ -473,8 +473,8 @@
       "t": "**他們懷念更順暢的音符輸入。**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "abb26c6a64aa",
-      "t": "**MuseScore Studio 開啟長樂譜最快，Sibelius First 改變調性最快。**在 Mac 上，兩者都在一秒內完成移調，並幾乎立即匯出 MIDI。用 LilyPond 加 Frescobaldi 開啟和移調該樂譜則需要數秒。"
+      "h": "979fb5394231",
+      "t": "**MuseScore Studio 開啟樂譜最快，Sibelius First 改變調性最快。**在 Mac 上，兩者都在一秒內完成移調，並幾乎立即匯出 MIDI。用 LilyPond 加 Frescobaldi 開啟和移調該樂譜則需要數秒。\n\n在長得多的樂譜上，Sibelius 移調快得多，而 MuseScore 開啟和貼上快得多。"
     },
     "cmp:sibelius:trial.method": {
       "h": "06d7d07b0ab1",
@@ -647,6 +647,10 @@
     "cmp:sibelius:add[0].method": {
       "h": "52de488fa5e6",
       "t": "我們在同一台 M4 Mac 上測試了免費的 Sibelius First 26.11 和 MuseScore Studio 4.7.8。每項工作都計時到畫面最後一次可見變化，並在螢幕上檢查結果。我們的四行譜 MusicXML 樂譜有 1,920 小節、61,440 個音符，遠長於大多數樂譜。較短的曲子差距通常會較小。我們沒有測試 Sibelius 完整版。測試貼上時，我們先將樂譜移調，再把原來的 1,920 小節貼回去覆蓋。每一輪兩款 App 輪流先測。"
+    },
+    "orig:sibelius:ch[0].fit": {
+      "h": "202f79ce1fcf",
+      "t": "適合最多八人編制的樂譜，免費但非開放原始碼"
     }
   }
 }

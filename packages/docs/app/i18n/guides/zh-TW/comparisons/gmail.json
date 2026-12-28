@@ -81,8 +81,8 @@
       "t": "Google 說明頁面"
     },
     "alt:gmail:app:thunderbird.intro": {
-      "h": "b23212dfb72f",
-      "t": "Thunderbird 是 Mozilla 推出的免費桌面郵件應用程式，可連接你現有的帳戶，並在電腦上保留郵件副本。在片段中，Quick Filter 中已套用 Order，並選取了 24 封虛構郵件，而 Tag 1 Important 會手動將選取的列標示為紅色。接著，Remove All Tags 會清除選取範圍上的所有標籤，這只是整理上的協助，不是自動規則。"
+      "h": "f25437258642",
+      "t": "Thunderbird 是 Mozilla 推出的免費桌面郵件應用程式，可連接你現有的帳戶，並在電腦上保留郵件副本。它能將所有帳戶的郵件顯示在同一個清單中。"
     },
     "alt:gmail:app:thunderbird.slides[0].alt": {
       "h": "1e0045b3a19c",
@@ -353,64 +353,64 @@
       "t": "Hacker News，2025 年 4 月"
     },
     "cmp:gmail:qa[0][0]": {
+      "h": "498637ae45fb",
+      "t": "如何在電腦上的 Gmail 持續接收新郵件？"
+    },
+    "cmp:gmail:qa[0][1]": {
+      "h": "512ab4907b3a",
+      "t": "如果你的另一個郵件服務商提供轉寄功能，請在該處設定轉寄。在 Gmail 手機應用程式中新增該帳戶，可讓你在那裡收發郵件，但不會將這些郵件放進網頁版 Gmail 收件匣中。"
+    },
+    "cmp:gmail:qa[0][2]": {
+      "h": "8eef8af50958",
+      "t": "Google 說明頁面"
+    },
+    "cmp:gmail:qa[1][0]": {
       "h": "7a5f4bca719d",
       "t": "我需要新電子郵件地址嗎？"
     },
-    "cmp:gmail:qa[0][1]": {
+    "cmp:gmail:qa[1][1]": {
       "h": "16e46496a820",
       "t": "**不用。** Agent-Native Mail 是為你已有的 Gmail 帳戶做的，Thunderbird 也連到它。有你許可時，Agent-Native Mail 能讀你的訊息與附件、傳你寫的郵件，並改標籤與設定。你能在 Google 帳戶拿走那個存取權。"
     },
-    "cmp:gmail:qa[0][2]": {
+    "cmp:gmail:qa[1][2]": {
       "h": "3b497187f026",
       "t": "Agent-Native 如何處理 Google 資料"
     },
-    "cmp:gmail:qa[1][0]": {
+    "cmp:gmail:qa[2][0]": {
       "h": "242dec3ccd0c",
       "t": "我的 Gmail 篩選器還能運作嗎？"
     },
-    "cmp:gmail:qa[1][1]": {
+    "cmp:gmail:qa[2][1]": {
       "h": "40b02f09192b",
       "t": "**應該能，因為它們在你的 Gmail 帳戶裡執行。** 我們的隱私權政策表示 Agent-Native Mail 能改 Gmail 設定，包括篩選器。我們沒有配合它測試篩選器，連線後請檢查你的。"
     },
-    "cmp:gmail:qa[1][2]": {
+    "cmp:gmail:qa[2][2]": {
       "h": "f9e5431e0f7c",
       "t": "Gmail 如何執行篩選器"
     },
-    "cmp:gmail:qa[2][0]": {
+    "cmp:gmail:qa[3][0]": {
       "h": "ab8a3fe9e61c",
       "t": "我能關掉 Gmail 的 AI 嗎？"
     },
-    "cmp:gmail:qa[2][1]": {
+    "cmp:gmail:qa[3][1]": {
       "h": "7aa6601b180f",
       "t": "**大部分可以，不用切換應用程式就能做到。** 關掉 Google Workspace 智慧功能能停止 Gemini 的摘要與草稿。想停止寫作時的建議文字，在 Gmail 自己的設定關掉智慧撰寫。想留促銷與社群分頁時，Gmail、Chat 與 Meet 的較廣智慧功能設定就留著開啟。"
     },
-    "cmp:gmail:qa[2][2]": {
+    "cmp:gmail:qa[3][2]": {
       "h": "4980f01326d9",
       "t": "Gmail 的智慧功能設定"
     },
-    "cmp:gmail:qa[3][0]": {
+    "cmp:gmail:qa[4][0]": {
       "h": "291a2fe62e4a",
       "t": "我能存我舊 Gmail 訊息的副本嗎？"
     },
-    "cmp:gmail:qa[3][1]": {
+    "cmp:gmail:qa[4][1]": {
       "h": "5d2cce4288cd",
       "t": "**可以，用 Google Takeout。** 它會給你一份郵件下載，原檔留在 Gmail。永遠關閉 Google 帳戶前，先做一份。"
     },
-    "cmp:gmail:qa[3][2]": {
+    "cmp:gmail:qa[4][2]": {
       "h": "cd09d1e1e9f0",
       "t": "如何下載你的 Google 資料"
-    },
-    "cmp:gmail:qa[4][0]": {
-      "h": "000d1bb745fe",
-      "t": "我能用 Agent-Native Mail 配 Outlook 或 iCloud 郵件嗎？"
-    },
-    "cmp:gmail:qa[4][1]": {
-      "h": "5f25be990bc2",
-      "t": "**不能。** 2026 年 12 月 23 日上線的版本只連 Gmail。Gmail 手機應用程式能加 Outlook、iCloud 與 Yahoo 帳戶。"
-    },
-    "cmp:gmail:qa[4][2]": {
-      "h": "0b8c5f127f7e",
-      "t": "在 Gmail 應用程式加另一個帳戶"
     },
     "gr:alternatives/gmail:Agent-Native Mail:Compatibility.s": {
       "h": "c5858f312fc8",
@@ -465,8 +465,8 @@
       "t": "**你需要連線。** Agent-Native Mail 沒有自己的離線模式或手機應用程式。"
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "b95d8f6c88cf",
-      "t": "Thunderbird 的速度等級來自我們與 MailCraft 的測試。Gmail 不在該測試中。Linux 比較使用了包含 100,000 封虛構郵件的本機資料夾。計時的是 MailCraft 的桌面應用程式，不是瀏覽器版或 Mac 版。Thunderbird 的搜尋使用其快速篩選功能。即使只計時到首次出現結果，Thunderbird 仍會得到 D 級。"
+      "h": "103af87de00a",
+      "t": "Thunderbird 的速度評級來自我們在 Mac 上與 Outlook 和 MailCraft 的測試，收件匣約有 6,000 封郵件。Gmail 不在該測試中。"
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",
@@ -481,8 +481,8 @@
       "t": "一封未寄出的 Gmail 草稿，內容是設計工作坊的議程"
     },
     "orig:gmail:perf.summary": {
-      "h": "674f1ac1d06d",
-      "t": "**Gmail 顯示收件匣的速度大約快了半秒。** 兩款應用程式從直接連結開啟一封長會話都用了約兩秒。12 月 27 日的修復把 Agent-Native Mail 收件匣首批郵件的等待時間從近 18 秒縮短到約一秒半。"
+      "h": "04f8ff3d62ea",
+      "t": "**Gmail 顯示收件匣的速度大約快了半秒。** 兩款應用程式從直接連結開啟一封長會話都用了約兩秒。"
     },
     "orig:gmail:perf.method": {
       "h": "c7aa8e43fcc7",
@@ -493,8 +493,8 @@
       "t": "計時包括網路和伺服器。瀏覽器可能重用了快取資料。Gmail 搜尋的時間為 2.33 秒到 5.97 秒，Mail 收件匣則為 1.46 秒到 2.30 秒。有兩次，Mail 中的捷徑在 24 秒內沒有顯示出訊息。五次計時測試都使用 Mail 在我們開啟對話時建立的連結。Mail 得到 90.84 分（A）。每次排除一輪後，分數落在 86.99 到 90.77 之間，五次中有四次是 B。"
     },
     "cmp:gmail:trial.summary": {
-      "h": "674f1ac1d06d",
-      "t": "**Gmail 顯示收件匣的速度大約快了半秒。** 兩款應用程式從直接連結開啟一封長會話都用了約兩秒。12 月 27 日的修復把 Agent-Native Mail 收件匣首批郵件的等待時間從近 18 秒縮短到約一秒半。"
+      "h": "04f8ff3d62ea",
+      "t": "**Gmail 顯示收件匣的速度大約快了半秒。** 兩款應用程式從直接連結開啟一封長會話都用了約兩秒。"
     },
     "cmp:gmail:trial.method": {
       "h": "f06ff4209288",
@@ -519,6 +519,18 @@
     "cmp:gmail:trial.scope": {
       "h": "93b186a58030",
       "t": "每項任務五輪的中位數 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:gmail:qa[5][0]": {
+      "h": "000d1bb745fe",
+      "t": "我能用 Agent-Native Mail 配 Outlook 或 iCloud 郵件嗎？"
+    },
+    "cmp:gmail:qa[5][1]": {
+      "h": "5f25be990bc2",
+      "t": "**不能。** 2026 年 12 月 23 日上線的版本只連 Gmail。Gmail 手機應用程式能加 Outlook、iCloud 與 Yahoo 帳戶。"
+    },
+    "cmp:gmail:qa[5][2]": {
+      "h": "0b8c5f127f7e",
+      "t": "在 Gmail 應用程式加另一個帳戶"
     }
   }
 }

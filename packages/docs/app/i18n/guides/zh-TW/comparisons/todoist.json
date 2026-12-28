@@ -9,8 +9,8 @@
       "t": "按小時收費或圍著估時排一天選 **Super Productivity**。在自己伺服器共享專案用 **Vikunja**。已共享的手機清單留給 **Todoist**。"
     },
     "alt:todoist:overview": {
-      "h": "2698b613d1bc",
-      "t": "Super Productivity 為每天加入計時器和計畫，並把你的任務留在自己裝置上。Vikunja 支援與他人共享專案。\n\nSuper Productivity 的官方 Mac 應用程式保留了我們的到期日。Todoist 匯入工具在我們的商店版本中無法開啟。當我們使用 CSV 檔案時，Vikunja 遺失了六個日期中的四個。"
+      "h": "685a3450b06d",
+      "t": "Super Productivity 為每天加入計時器和計畫，並把你的任務留在自己裝置上。Vikunja 支援與他人共享專案。\n\nSuper Productivity 的官方 Mac 應用程式保留了我們的到期日。Todoist 匯入工具在我們的商店版本中無法開啟。當我們使用 CSV 檔案時，六個到期日沒有一個正確匯入 Vikunja。"
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -277,8 +277,8 @@
       "t": "Vikunja 可以匯入我的 Todoist 帳戶嗎？"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "bf21e449fa65",
-      "t": "在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。我們改試了 CSV。即使在我們對應欄位之後，某些到期日依然消失了，且優先順序也顛倒了。"
+      "h": "faac644a9280",
+      "t": "在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。我們改試了 CSV。即使在我們對應欄位之後，仍沒有任何到期日正確匯入，且優先順序也顛倒了。部分損失源自 Todoist 的匯出。"
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -325,8 +325,8 @@
       "t": "我能帶走我的 Todoist 專案和任務嗎？"
     },
     "alt:todoist:compat.body": {
-      "h": "c7108360560e",
-      "t": "**七個任務在 Vikunja 中變成了十一列。** 六個到期日中只有兩個保留下來，且優先順序被顛倒了。我們沒有測試 Vikunja 的直接 Todoist 匯入器。"
+      "h": "870fd3c9585a",
+      "t": "**七個任務在 Vikunja 中變成了十一列。** 六個到期日沒有一個正確匯入，且優先順序被顛倒了。我們沒有測試 Vikunja 的直接 Todoist 匯入器。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +365,8 @@
       "t": "需要設定"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "d41f2804a855",
-      "t": "部分日期遺失"
+      "h": "91dea5418caf",
+      "t": "到期日遺失或錯誤"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "800ebbe02ba6",
@@ -557,8 +557,8 @@
       "t": "我可以把任務從 Todoist 移出來嗎？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "2de71340c55a",
-      "t": "**從開發者網站下載 Super Productivity 以從 Todoist 匯入。** 匯入工具在我們的商店版本中無法開啟。它需要 Todoist 設定中的金鑰，且無法讀取 CSV 檔案。我們的任務、日期和子任務都有成功匯入。\n\n在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。我們的 CSV 匯入遺失了六個到期日中的四個。"
+      "h": "19db2e85b706",
+      "t": "**從開發者網站下載 Super Productivity 以從 Todoist 匯入。** 匯入工具在我們的商店版本中無法開啟。它需要 Todoist 設定中的金鑰，且無法讀取 CSV 檔案。我們的任務、日期和子任務都有成功匯入。\n\n在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。我們的 CSV 匯入中，六個到期日沒有一個正確匯入。"
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -727,6 +727,14 @@
     "cmp:todoist:add[0].gn[Vikunja]": {
       "h": "c598082be917",
       "t": "此評級涵蓋開啟、重新載入和搜尋一個包含 3,000 項任務的專案。Vikunja 的伺服器在本機運行。"
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "適合免費的簡易清單與提醒；非開放原始碼"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "適合工作與行事曆檢視，免費版最多 9 個清單、每個清單 99 項工作；非開放原始碼"
     }
   }
 }

@@ -285,8 +285,8 @@
       "t": "Kann HyperFrames einen transparenten Titel exportieren?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**Ja, als MOV oder WebM.** Lassen Sie den Hintergrund leer und wählen Sie MOV, wenn die Datei in Premiere Pro, Final Cut Pro oder DaVinci Resolve verwendet werden soll.\n\nBei MP4 wird der Hintergrund ausgefüllt. Wir selbst haben bisher nur MP4s exportiert."
+      "h": "14b46dc1eacd",
+      "t": "**Ja, als MOV oder WebM.** Lassen Sie den Hintergrund leer und wählen Sie MOV, wenn die Datei in Premiere Pro, Final Cut Pro oder DaVinci Resolve verwendet werden soll.\n\nBei MP4 wird der Hintergrund ausgefüllt."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",

@@ -749,11 +749,15 @@ it("distinguishes the tested button handoff from full design system support", as
     expect(row.values).toEqual(values);
     expect(row.sources.every((url) => url.startsWith("https://"))).toBe(true);
   }
-  // Neither Agent-Native version includes the team features, so the rows have to say so.
-  for (const id of ["libraries", "live-editing"])
-    expect(rows.find((item) => item.id === id)?.note).toContain(
-      "The Agent-Native versions",
-    );
+  // oracle-change: The library note now describes each installed edition separately.
+  const libraries = rows.find((item) => item.id === "libraries")?.note;
+  expect(libraries).toContain(
+    "In Agent-Native, FigCraft can’t connect to that server",
+  );
+  expect(libraries).toContain("OpenPencil keeps libraries on your computer");
+  expect(rows.find((item) => item.id === "live-editing")?.note).toContain(
+    "The Agent-Native versions",
+  );
   // oracle-change: The checked VS Code guide compares VS Code (OSS) and Zed, and no longer Lapce or CodeEdit.
   const editors = guideData("vs-code")?.grid;
   ok(editors);
@@ -807,10 +811,14 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
     const row = rows.find((item) => item.id === id);
     ok(row);
     expect(row.values[0]).toBe("verified");
-    expect(row.tested).toEqual([3]);
+    // oracle-change: Only Gaussian Blur was reopened in Compositor 2.2.1.
+    expect(row.tested).toEqual(id === "smart-filters" ? [2, 3] : [3]);
     expect(row.values[3]).toBe("verified");
     expect(row.sources[0]).toMatch(source);
   }
+  const filters = rows.find((item) => item.id === "smart-filters");
+  expect(filters?.values[2]).toBe("verified");
+  expect(filters?.note).toContain("Gaussian Blur");
   // oracle-change: The city name was changed in the Mac app and edited again in Photoshop.
   const handoff = rows.find((item) => item.id === "psd-handoff");
   ok(handoff);

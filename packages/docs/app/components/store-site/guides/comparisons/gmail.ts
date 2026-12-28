@@ -193,6 +193,12 @@ export const gmail: GuideData = {
   ],
   questions: [
     [
+      "How do I keep new mail coming to Gmail on my computer?",
+      "Set up forwarding with your other provider if it offers it. Adding the account in the Gmail phone app lets you read and send mail there, but it won’t put those messages in your Gmail inbox on the web.",
+      "Google’s help page",
+      "https://support.google.com/mail/answer/16604719",
+    ],
+    [
       "Do I need a new email address?",
       "**No.** Agent-Native Mail is made for the Gmail account you already have, and Thunderbird connects to it too. With your permission Agent-Native Mail can read your messages and attachments, send mail you write, and change labels and settings. You can take that access away in your Google Account.",
       "How Agent-Native handles Google data",

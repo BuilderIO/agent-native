@@ -21,8 +21,8 @@
       "t": "Qu’est-ce qui vous semblera familier dans Premiere Pro ?"
     },
     "rev:filmcraft:body": {
-      "h": "871e4711a257",
-      "t": "**Vos habitudes de montage de base se retrouvent ici.** Le clip source et votre montage côte à côte au-dessus de la timeline, comme dans Premiere, et les touches pour rogner, comme Q et W, sont les mêmes. Les réglages d'effets d'un clip s'ouvrent dans un onglet à côté de sa source, comme illustré ici.\n\n**Vous n'attendrez pas longtemps pour trouver un plan.** Dans l'application Mac, vous attendez à peine l'image en naviguant dans un montage HD. Nous n'avons pas chronométré la version que vous installez ici."
+      "h": "fae4c1c77a83",
+      "t": "**Vos habitudes de montage de base se retrouvent ici.** Le clip source et votre montage côte à côte au-dessus de la timeline, comme dans Premiere, et les touches pour rogner, comme Q et W, sont les mêmes. Les réglages d'effets d'un clip s'ouvrent dans un onglet à côté de sa source, comme illustré ici.\n\n**Vous n'attendrez pas longtemps pour trouver un plan.** Dans l'application Mac, vous attendez à peine l'image en naviguant dans un montage HD, mais l'exportation en ProRes a été très lente. Nous n'avons pas chronométré la version que vous installez ici."
     },
     "rev:filmcraft:result": {
       "h": "5a2dac7514df",
@@ -631,6 +631,10 @@
     "rev:filmcraft:quickTake": {
       "h": "46930753380c",
       "t": "Commencez un nouveau montage dans **FilmCraft** si vous avez besoin de sous-titres modifiables. Get installe l’édition web présentée séparément de l’app Mac."
+    },
+    "rev:filmcraft:v.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**Il peut s’arrêter en travaillant en 4K.** FilmCraft s’est arrêté deux fois avec des séquences 4K, dont une à la fin d’une exportation."
     }
   }
 }

@@ -69,16 +69,16 @@
       "t": "**Examinez les modifications une par une.** Chaque personne qui révise a une couleur, et les options Accept et Reject se trouvent au-dessus de la page."
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**Des milliers de remplacements sont très lents.** Il a ouvert un document de 836 000 mots plus tôt que Word, mais remplacer 5 168 occurrences a pris plus de cinq minutes contre quatre secondes dans Word."
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**L’édition en direct nécessite un service partagé.** ONLYOFFICE propose son propre cloud avec 2 Go gratuits, ou vous pouvez connecter Nextcloud ou votre propre serveur. Nous avons modifié ensemble un document Word dans deux sessions de navigateur sur notre propre serveur ONLYOFFICE Docs. Nous n’avons pas testé la coédition dans Desktop Editors."
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**Gardez Word pour le publipostage local et les macros VBA.** ONLYOFFICE indique que le publipostage est disponible uniquement pour les documents en ligne, et ses macros utilisent JavaScript."
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "Une personne avait **des difficultés à mettre en forme des mots et des expressions individuels**."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -715,6 +715,10 @@
     "rev:onlyoffice:quickTake": {
       "h": "f4dede00ccaa",
       "t": "Utilisez **ONLYOFFICE Document Editor** hors ligne par vous-même. L’édition à plusieurs demande un service ou un serveur connecté."
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "Une personne avait **des difficultés à mettre en forme des mots et des expressions individuels**."
     }
   }
 }

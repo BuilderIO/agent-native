@@ -771,6 +771,10 @@
     "cmp:pitch:add[0].gn[DeckCraft]": {
       "h": "aafdc33f0bbc",
       "t": "La edición web de DeckCraft obtuvo aquí una A y una D en la presentación de 93 diapositivas. Esa prueba cronometró trabajos distintos, como sustituir imágenes y exportar un PDF. La tabla muestra la nota de aquella prueba."
+    },
+    "orig:pitch:ch[3].fit": {
+      "h": "12ea36e4d1c7",
+      "t": "para diseños listos para usar con un plan gratuito; no es de código abierto"
     }
   }
 }

@@ -31,7 +31,7 @@ export const codeServer: AppGuide = {
     good: [
       "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
-      "**You can change the editor itself.** Coder publishes the source for code-server, so you can adapt it and host your own copy.",
+      "**You can change the editor itself.** Coder, which makes code-server, publishes its source, so you can adapt it and host your own copy.",
     ],
     bad: [
       "**Open VSX is missing some of Microsoft’s most popular VS Code extensions.** Pylance, Live Share and Microsoft’s C# and C++ tools are not listed there.",
@@ -405,7 +405,7 @@ export const codeServer: AppGuide = {
       "VS Code can rename a symbol throughout a project or turn a block of code into a function. The options depend on the language.",
     debugging:
       "Both editors debug with breakpoints. In VS Code (OSS), language debuggers come as extensions from Open VSX.",
-    ai: "Microsoft’s VS Code includes Copilot. We couldn’t confirm whether the Agent-Native version of VS Code (OSS) includes it.",
+    ai: "Microsoft’s VS Code includes Copilot. VS Code (OSS) in Agent-Native includes GitHub Copilot. We opened chat and reached GitHub sign-in. We didn’t test it signed in.",
     predictions: "In Microsoft’s VS Code, Copilot suggests your next edit.",
     "review-ai":
       "In VS Code, you can keep one change from an agent and discard the rest.",

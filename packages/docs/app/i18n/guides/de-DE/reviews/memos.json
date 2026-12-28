@@ -73,16 +73,16 @@
       "t": "**Sie können die Dateien auch außerhalb von Memos lesen.** Beim Export werden Notizen als Markdown-Dateien und Anhänge separat gespeichert."
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**Lange Notizen erfordern eine Einstellungsänderung.** Standardmäßig endet ein Memo bei 8 KiB. Ein Administrator kann das Limit anheben."
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**Lassen Sie die Familienliste in Apple Notes.** Eine Person, die Memos nutzt, berichtete, dass andere eine geteilte Checkliste nicht abhaken konnten."
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**Wählen Sie einen Server, dem Sie vertrauen.** Sein Betreiber kann auch als privat markierte Notizen lesen. Wenn Sie den Server selbst betreiben, müssen Sie Updates und Backups verwalten."
-    },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Kein Zugang für Apple Notes-Archive.** Die Importseite von Memos erwartet das eigene ZIP-Backup und lehnte unsere Apple Notes-Markdown-Dateien ab."
     },
     "rev:memos:perf": {
       "h": "b1ae652c95e6",
@@ -559,6 +559,10 @@
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",
       "t": "Nutze **Memos** für schnelle persönliche Notizen. Behalte gemeinsame Checklisten anderswo, wenn alle Punkte abhaken müssen."
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Kein Zugang für Apple Notes-Archive.** Die Importseite von Memos erwartet das eigene ZIP-Backup und lehnte unsere Apple Notes-Markdown-Dateien ab."
     }
   }
 }

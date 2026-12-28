@@ -65,8 +65,8 @@
       "t": "**您可以在不同裝置上共用同一套設定。**如果自行架設 code-server，就能用另一台筆電或搭配鍵盤的 iPad 存取工具。"
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**您可以修改編輯器本身。**Coder 公開了 code-server 的原始碼，因此您可以自行調整並架設自己的版本。"
+      "h": "dff21d1d6f00",
+      "t": "**您可以修改編輯器本身。**開發 code-server 的 Coder 公開了其原始碼，因此您可以自行調整並架設自己的版本。"
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",
@@ -101,8 +101,8 @@
       "t": "VS Code (OSS) 中開啟了一個 TypeScript 檔案。移至第 6 行的 plan 函式並摺疊後，第 7 行的函式內容會收起來。展開後第 7 行重新顯示，接著游標返回第 1 行。"
     },
     "rev:code-server:perf": {
-      "h": "496a02263bba",
-      "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。這些編輯無需登入即可運作。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -621,8 +621,8 @@
       "t": "兩款編輯器都使用斷點進行除錯。在 VS Code (OSS) 中，語言除錯器會以擴充功能的形式來自 Open VSX。"
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsoft 的 VS Code 內含 Copilot。我們無法確認 Agent-Native 版的 VS Code (OSS) 是否也內含 Copilot。"
+      "h": "3df609c34a19",
+      "t": "Microsoft 的 VS Code 內含 Copilot。Agent-Native 中的 VS Code (OSS) 包含 GitHub Copilot。我們開啟了聊天並進入 GitHub 登入畫面。我們沒有測試登入後的功能。"
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",
@@ -701,8 +701,8 @@
       "t": "適用於以相同開放核心打造的桌面應用程式"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。這些編輯無需登入即可運作。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

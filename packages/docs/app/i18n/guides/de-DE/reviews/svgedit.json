@@ -109,8 +109,8 @@
       "t": "Wir haben SVG-Edit 7.5.0 verwendet. Illustrator hat 21 veröffentlichte Zeichnungen als SVG exportiert. Wir haben jede SVG-Datei in SVG-Edit geöffnet, geprüft, ob sie richtig aussah, einen Teil geändert, sie gespeichert und geprüft, ob sie sich in Illustrator ohne Reparaturhinweis erneut öffnen ließ, die Änderung enthielt und richtig aussah. Eine Zeichnung war bereits zuvor fehlgeschlagen, deshalb haben wir sie nicht in Illustrator geöffnet. Unterschiede, die auch in Illustrators eigener Version der SVG-Datei zu sehen sind, haben wir nicht gezählt. Das traf auf zwei Zeichnungen zu. Zwei verschiedene KI-Modelle haben die Bilder verglichen. Bei unterschiedlichen Ergebnissen entschied eine weitere Person mit demselben Modell wie eines der ersten beiden. Eine Zeichnung haben wir ausgelassen, weil sie auch Teil einer anderen Zeichnung im Set ist. So blieben 20 übrig."
     },
     "rev:svgedit:compat.heading": {
-      "h": "22587656045c",
-      "t": "Kann SVG-Edit eine Illustrator-Datei öffnen?"
+      "h": "7874849bdb71",
+      "t": "Bleiben Illustrator-Zeichnungen als SVG erhalten?"
     },
     "rev:svgedit:compat.body": {
       "h": "8472478d89f8",

@@ -7,7 +7,7 @@ export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
   lead: "**A gradual slowdown can disappear in FilmCraft.** Check the speed ramp in the export before sending a cut.",
   quickTake:
-    "**Concat** makes captioned shorts on your device. **Kdenlive** fits interviews needing colour matched across shots. **CapCut** is for iPhone editing and phone templates.",
+    "**Concat** makes captioned shorts on your device. **Kdenlive** fits interviews needing colour matched across shots. For phone editing and templates, stay with **CapCut**.",
   overview:
     "Pick Concat for captioned shorts, Kdenlive for interviews that need color and careful subtitles, Shotcut for simple edits on an older laptop, or FilmCraft if you already know Premiere Pro. **Stay with CapCut if you edit on an iPhone or start from its templates.**",
   original: {
@@ -40,7 +40,7 @@ export const capcutAlternatives: AlternativesGuide = {
         "**Exports finish quickly.** CapCut exported a one-minute video in under five seconds on a Mac, faster than the other four editors.",
       ],
       bad: [
-        "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. On a Mac while signed out, CapCut generated captions for free but asked for Pro to export the video with them.",
+        "**A single Pro effect can hold up an export.** You can try paid tools while editing, but you must remove or replace them, or upgrade, before exporting. On Mac, CapCut can generate captions for free, but exporting a video with them may require Pro.",
         "**The desktop gallery is smaller.** It has CapCut’s official templates, while community templates stay on the phone app.",
       ],
       quotes: [
@@ -69,7 +69,7 @@ export const capcutAlternatives: AlternativesGuide = {
       questions: [
         {
           q: "Will a free 4K export have a watermark?",
-          a: "**It may, on the web.** CapCut says a free 4K web export can carry a watermark or a lower bit rate, and its desktop instructions don’t say which plan covers 4K. While signed out, we exported a plain clip at 1080p and 4K on Mac without a watermark or end card.",
+          a: "**On the web, a free 4K export can have a watermark** or a lower bit rate. On Mac, our plain 4K clip exported for free without a watermark or end card.",
           sources: [
             [
               "CapCut on web exports",
@@ -83,7 +83,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
         {
           q: "How do I save just my captions?",
-          a: "**On desktop, open Export and look for Captions or Caption export.** When we chose SRT in CapCut 10.0.0 on Mac while signed out, it asked us to join Pro to export.\n\nThe options depend on your version and the kind of caption track you have.",
+          a: "On desktop, open **Export** and choose **Captions** or **Caption export**. Select **SRT** to save your captions as a separate file.\n\nOn Mac, CapCut may ask you to upgrade to Pro before saving.",
           sources: [
             [
               "CapCut’s subtitle guide",
@@ -93,7 +93,7 @@ export const capcutAlternatives: AlternativesGuide = {
         },
         {
           q: "How much does CapCut Pro cost?",
-          a: "**It varies.** Across visits on December 22, 2026, CapCut listed Pro at $17.99 or $19.99 a month ($149.99 or $179.99 a year).",
+          a: "**Check the price before you subscribe.** On December 22, CapCut showed two monthly prices ($17.99 and $19.99) and two yearly prices ($149.99 and $179.99).",
           sources: [
             ["CapCut pricing", "https://www.capcut.com/pricing"],
             [
@@ -476,7 +476,7 @@ export const capcutAlternatives: AlternativesGuide = {
     heading: "Can you bring your CapCut projects with you?",
     table: {
       takeaway:
-        "Only Concat opened our CapCut projects. Seven of ten kept everything we checked.",
+        "Only **Concat** opened our CapCut projects. Simple cuts survived, but some effects and transitions went missing.",
       columns: ["CapCut project", "Caption file (SRT)", "What to expect"],
       rows: [
         {
@@ -522,7 +522,7 @@ export const capcutAlternatives: AlternativesGuide = {
       caption:
         "We couldn’t find 10 published CapCut projects with their original media and permission to reuse them. We made 10 in CapCut 10.0.0 with our own synthetic footage, sound and music. We fixed the files and checks before opening them in Concat 0.2.14. All 10 opened and kept our edit after we deleted the middle clip, saved and reopened. Seven passed every check. Two editable titles became smaller and heavier, and a hard cut replaced the Right Flick transition. We didn’t test sending projects back to CapCut.",
     },
-    body: "**Check that you can export an SRT before you switch.** CapCut asked for Pro on Mac. Text overlays and some imported captions can be left out. Kdenlive kept the timing and line breaks in a separate, hand-written SRT file.\n\n**CapCut’s music license restricts reuse outside CapCut and TikTok.** Standard Sounds are limited to personal, noncommercial use, and Commercial Sounds need separate permission for other platforms, including YouTube.",
+    body: "**Check that you can export an SRT before you switch.** On Mac, CapCut may require Pro to save the file. Check it for missing text overlays and imported captions before you move to another editor.\n\n**CapCut’s music license restricts reuse outside CapCut and TikTok.** Standard Sounds are limited to personal, noncommercial use, and Commercial Sounds need separate permission for other platforms, including YouTube.",
     evidence: {
       label: "How to save captions from CapCut",
       href: "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",

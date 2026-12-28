@@ -41,6 +41,16 @@ export const finalCutPro: OriginalGuide = {
     "Apple lists Final Cut Pro for Mac at $299.99 in the U.S. Apple Creator Studio includes it for $12.99 a month or $129 a year after a 30-day free trial. Checked December 2026.",
   choices: [
     {
+      name: "DaVinci Resolve",
+      href: "https://www.blackmagicdesign.com/products/davinciresolve",
+      fit: "for editing, color and sound in one free app; it isn’t open source",
+    },
+    {
+      name: "iMovie",
+      href: "https://apps.apple.com/us/app/imovie/id408981434?mt=12",
+      fit: "for simple cuts on a Mac, free but not open source",
+    },
+    {
       name: "Concat",
       href: "https://github.com/jub0t/Concat",
       fit: "for a magnetic timeline you can switch on, according to Concat’s makers",

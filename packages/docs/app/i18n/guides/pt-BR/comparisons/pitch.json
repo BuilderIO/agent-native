@@ -771,6 +771,10 @@
     "cmp:pitch:add[0].gn[DeckCraft]": {
       "h": "aafdc33f0bbc",
       "t": "A edição web do DeckCraft ganhou um A aqui e um D na apresentação de 93 slides. Esse teste cronometrou tarefas diferentes, incluindo substituir imagens e exportar um PDF. A tabela mostra a nota daquele teste."
+    },
+    "orig:pitch:ch[3].fit": {
+      "h": "12ea36e4d1c7",
+      "t": "para designs prontos em um plano gratuito; não é de código aberto"
     }
   }
 }

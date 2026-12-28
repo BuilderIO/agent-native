@@ -281,8 +281,8 @@
       "t": "**Une partie des commandes familières est toujours disponible.** Codex lit les instructions de projet AGENTS.md, vous permet de choisir les paramètres d’approbation et de bac à sable, et affiche dans son terminal les skills, agents auxiliaires, outils connectés, hooks et plugins."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "4d4aae12f39d",
-      "t": "**Il n’y a pas d’annulation pour les modifications de fichiers.** Appuyer deux fois sur Échap permet de revenir en arrière dans la conversation, mais cela ne restaure pas les fichiers. Conservez votre travail dans Git et vérifiez chaque modification. Un petit modèle local a cassé le code lors d’une tentative, avant qu’une modification ultérieure ne passe les tests."
+      "h": "709fe48c24bb",
+      "t": "**Il n’y a pas d’annulation pour les modifications de fichiers.** Appuyer deux fois sur Échap permet de revenir en arrière dans la conversation, mais cela ne restaure pas les fichiers. Conservez votre travail dans Git et vérifiez chaque modification."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -755,6 +755,14 @@
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "424dd7fdf5a2",
       "t": "Édition web d’OpenCode avec un projet fictif Summit Studio ouvert. La saisie de @src/ dans la zone de message ouvre le sélecteur de mention de fichiers et fait défiler des fichiers TypeScript et CSS, puis le ferme et vide le champ de saisie."
+    },
+    "orig:claude-code:ch[1].fit": {
+      "h": "20cd4534d173",
+      "t": "pour un assistant de terminal gratuit et open source qui valide chaque modification dans Git, avec le modèle de votre choix"
+    },
+    "orig:claude-code:ch[2].fit": {
+      "h": "6a1059012a0e",
+      "t": "pour un agent gratuit et open source qui fonctionne avec le modèle de votre choix"
     }
   }
 }

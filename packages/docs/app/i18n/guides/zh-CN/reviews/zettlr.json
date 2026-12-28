@@ -201,8 +201,8 @@
       "t": "我能在 Zettlr 中关联和搜索笔记吗？"
     },
     "rev:zettlr:story:notes-in-zettlr.body": {
-      "h": "7c5372820d25",
-      "t": "**可以，而且很适合相互引用的笔记。** 一次搜索就能覆盖整个文件夹，并显示每个匹配处周围的文字。\n\nTypora 也能搜索文件夹。Zettlr 还增加了标签、相关笔记列表和写成 [[note name]] 的链接，并附带笔记如何连接的地图，你也可以打开 Obsidian 文件夹。\n\n**导出默认会移除已链接的笔记名称。** 句子里使用笔记名称的地方可能会留下空白。\n\n若要保留名称，请前往 Preferences → Import and Export → Internal links 并选择“Unlink internal links”。这样我们的 Word 和 HTML 导出文件就会以纯文本保留 Workshop Plan，不带方括号，也不是可点击链接。默认设置会从两份文件中删掉该名称。\n\n**请先关闭文件，再在其他地方修改它。** 在另一个程序中修改文件时，如果它还开在 Zettlr（Linux）里，屏幕上会一直显示旧文本，直到重新打开；一位用户说，这种情况下 Zettlr 会“总是崩溃”。"
+      "h": "3eff8468918d",
+      "t": "**可以，而且很适合相互引用的笔记。** 一次搜索就能覆盖整个文件夹，并显示每个匹配处周围的文字。\n\nTypora 也能搜索文件夹。Zettlr 还增加了标签、相关笔记列表和写成 [[note name]] 的链接，你也可以打开 Obsidian 文件夹。\n\n**导出默认会移除已链接的笔记名称。** 句子里使用笔记名称的地方可能会留下空白。\n\n若要保留名称，请前往 Preferences → Import and Export → Internal links 并选择“Unlink internal links”。这样我们的 Word 和 HTML 导出文件就会以纯文本保留 Workshop Plan，不带方括号，也不是可点击链接。默认设置会从两份文件中删掉该名称。\n\n**请先关闭文件，再在其他地方修改它。** 在另一个程序中修改文件时，如果它还开在 Zettlr（Linux）里，屏幕上会一直显示旧文本，直到重新打开；一位用户说，这种情况下 Zettlr 会“总是崩溃”。"
     },
     "rev:zettlr:story:notes-in-zettlr.img[0].alt": {
       "h": "82f38e67c792",

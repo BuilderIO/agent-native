@@ -153,8 +153,8 @@
       "t": "**L’export d’un fichier Word demande une configuration supplémentaire.** MarkText nécessite un outil gratuit distinct appelé Pandoc, dont il faut activer le menu dans les paramètres."
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "ba8bf97b8b00",
-      "t": "**Votre Mac peut bloquer MarkText au premier lancement.** Le téléchargement pour Mac n’est pas signé, donc macOS peut refuser de l’ouvrir tant que vous ne l’autorisez pas."
+      "h": "03f141af9790",
+      "t": "**Notre Mac a bloqué le téléchargement de MarkText.** Il n’est pas signé, vous devrez donc peut-être l’autoriser avant qu’il ne s’ouvre."
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",

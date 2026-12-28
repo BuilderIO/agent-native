@@ -477,8 +477,8 @@
       "t": "**VectorCraft sirve para logotipos, iconos, carteles y mapas**, e incluye malla de degradado, calco de imágenes y varias mesas de trabajo en un mismo archivo. No tiene enlaces de revisión para clientes y no puede crear dibujos a partir de una descripción escrita.\n\nSVG-Edit permite trabajar con formas, curvas, texto, capas y degradados. No puede recortar una forma con otra, calcar una imagen ni trabajar con varias mesas de trabajo.\n\nInkscape es adecuado para SVG editables y dibujos de varias páginas. Lo probamos en Linux."
     },
     "cmp:illustrator:takeaway": {
-      "h": "44f61d158a0a",
-      "t": "**Elige VectorCraft para logotipos, iconos, carteles y mapas** si entregas PDF o SVG. Puede abrir muchos archivos .ai antiguos, aunque Illustrator sigue siendo necesario cuando los clientes necesitan de vuelta archivos .ai editables o para el trabajo diario con tableta.\n\nElige Inkscape para SVG editables y dibujos de varias páginas. Usa SVG-Edit para la reparación ocasional de un color, una curva o una palabra en un icono.\n\nEl responsable de SVG-Edit anunció que busca un sucesor, por lo que el mantenimiento a largo plazo es incierto."
+      "h": "aa590cbe3b28",
+      "t": "**Elige VectorCraft para logotipos, iconos, carteles y mapas** si entregas PDF o SVG. Sus creadores dicen que abre muchos archivos .ai, aunque Illustrator sigue siendo necesario cuando los clientes necesitan de vuelta archivos .ai editables o para el trabajo diario con tableta.\n\nElige Inkscape para SVG editables y dibujos de varias páginas. Usa SVG-Edit para la reparación ocasional de un color, una curva o una palabra en un icono.\n\nEl responsable de SVG-Edit anunció que busca un sucesor, por lo que el mantenimiento a largo plazo es incierto."
     },
     "cmp:illustrator:method": {
       "h": "4b9ef7cda625",
@@ -699,6 +699,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator con un velero seleccionado en un póster de un lago de montaña y el panel de capas abierto"
+    },
+    "orig:illustrator:ch[0].fit": {
+      "h": "abfa6d279424",
+      "t": "para trabajo vectorial gratuito que importa archivos de Illustrator, si no te importa que sea de código cerrado. Necesita una cuenta gratuita de Canva"
     }
   }
 }

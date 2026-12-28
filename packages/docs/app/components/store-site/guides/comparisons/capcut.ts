@@ -25,7 +25,7 @@ export const capcut: GuideData = {
         id: "vertical",
         name: "Vertical video",
         values: ["verified", "verified", "verified", "verified", "verified"],
-        tested: [1, 2, 3, 4],
+        tested: [0, 1, 2, 3, 4],
         sources: [
           "https://www.capcut.com/resource/pc-professional-video-editor",
           "#scoring",
@@ -33,7 +33,7 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md",
         ],
-        note: "Vertical projects open in each alternative. Concat also switches a project between portrait, square and landscape, and exports vertical video.",
+        note: "CapCut exported a 1080 × 1920 video for free without a watermark. Vertical projects open in each alternative. Concat also switches a project between portrait, square and landscape, and exports vertical video.",
       },
       {
         id: "steady",
@@ -80,8 +80,8 @@ export const capcut: GuideData = {
       {
         id: "dissolves",
         name: "Crossfades",
+        tested: [0, 1, 2, 3, 4],
         values: ["verified", "verified", "verified", "verified", "verified"],
-        tested: [1, 2, 3, 4],
         sources: [
           "https://www.capcut.com/resource/dissolve-transition-in-video",
           "#scoring",
@@ -89,7 +89,7 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md",
         ],
-        note: "Crossfades open and export in each alternative, with shots blending in the export. CapCut describes the effect as a dissolve.",
+        note: "CapCut exported a Dissolve for free at 1080p. Both clips appeared together halfway through. Each alternative also exported a crossfade.",
       },
       {
         id: "watermark",
@@ -109,7 +109,7 @@ export const capcut: GuideData = {
         id: "templates",
         name: "Templates for repeat edits",
         values: ["verified", "partial", "partial", "partial", "partial"],
-        note: "CapCut offers its full gallery on phones and official templates on desktop. Concat starts with an empty gallery. You can reuse your own edit with new footage and still change the titles and dissolve. Kdenlive offers reusable titles, Shotcut has animated text and transitions, and FilmCraft has graphics templates.",
+        note: "In CapCut for Mac, we chose Save preset and reused the clips in a new project under Media > Yours > My presets. Export was free. We didn’t try the ready-made templates. Concat starts with an empty gallery. You can reuse your own edit with new footage and still change the titles and dissolve. Kdenlive offers reusable titles, Shotcut has animated text and transitions, and FilmCraft has graphics templates.",
         sources: [
           "https://www.capcut.com/help/use-and-export-templates-in-capcut",
           "#scoring",
@@ -117,7 +117,7 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/blog/new-release-26.8.1/",
           "https://github.com/storytold/filmcraft/blob/v0.21.1/README.md",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "phone",
@@ -163,9 +163,9 @@ export const capcut: GuideData = {
       {
         id: "color",
         name: "Color wheels and scopes",
+        tested: [0, 1, 2],
         values: ["partial", "partial", "verified", "verified", "verified"],
-        tested: [1, 2],
-        note: "Concat’s Adjust panel has Lift, Gamma and Gain wheels, but no scopes. CapCut documents wheels, with scopes not confirmed there either. Kdenlive has both tools. Shotcut and FilmCraft have scopes, with wheels in each maker’s documentation.",
+        note: "Concat’s Adjust panel has Lift, Gamma and Gain wheels, but no scopes. CapCut’s scopes are free. Exporting with the color wheels needs Pro. Kdenlive has both tools. Shotcut and FilmCraft have scopes, with wheels in each maker’s documentation.",
         sources: [
           "https://www.capcut.com/tools/desktop-video-editor",
           "/store-preview/guides/capcut/color-concat.webp",
@@ -177,8 +177,8 @@ export const capcut: GuideData = {
       {
         id: "tracking",
         name: "Following a moving object",
-        values: ["verified", "missing", "verified", "verified", "partial"],
-        note: "Concat’s Tracking changes the space between letters; we found no way to make a sticker, title or mask follow a moving subject, so use position keyframes. FilmCraft can track a mask, but we couldn’t confirm that a title can follow the same path.",
+        values: ["partial", "missing", "verified", "verified", "partial"],
+        note: "In CapCut for Mac, a sticker followed a moving object, but exporting the video required Pro. Concat’s Tracking changes the space between letters; we found no way to make a sticker, title or mask follow a moving subject, so use position keyframes. FilmCraft can track a mask, but we couldn’t confirm that a title can follow the same path.",
         sources: [
           "https://www.capcut.com/resource/pc-professional-video-editor",
           "#scoring",
@@ -186,7 +186,7 @@ export const capcut: GuideData = {
           "https://www.shotcut.org/features/",
           "https://github.com/storytold/filmcraft/blob/b2853f13f27f3bafdaf96666f9c5f121bf98f7df/crates/ui-egui/src/panels/masks.rs#L936-L970",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "green",
@@ -206,7 +206,8 @@ export const capcut: GuideData = {
         id: "tts",
         name: "Text to speech",
         values: ["verified", "verified", "missing", "verified", "verified"],
-        note: "Kdenlive turns speech into text, but we found no tool for the reverse in its manual or source code.",
+        tested: [0],
+        note: "CapCut for Mac exported the generated speech for free. We didn’t judge the voice quality. Kdenlive turns speech into text, but we found no tool for the reverse in its manual or source code.",
         sources: [
           "https://www.capcut.com/tools/text-to-speech",
           "https://concatapp.com/guides/text-to-speech",

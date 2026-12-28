@@ -110,7 +110,7 @@ export const conductorAlternatives: AlternativesGuide = {
   apps: {
     t3: {
       intro:
-        "T3 Code is an open-source app that puts your coding agents in one window and **lets you carry on from your phone**.",
+        "T3 Code is an open-source app that puts your coding agents in one window and **lets you carry on from your phone**. Agent-Native Desktop, which we make, is built on it.",
       slides: [
         {
           src: "/store-preview/guides/conductor/t3-thread.webp",
@@ -291,7 +291,7 @@ export const conductorAlternatives: AlternativesGuide = {
           cells: [
             { status: "verified", text: "Same Git repository" },
             { status: "partial", text: "Needs a computer that stays on" },
-            "**Setup scripts are skipped when an agent makes the copy**, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported, though we haven’t tried that with chats started in Conductor.",
+            "**Setup scripts are skipped when an agent makes the copy**, unless that agent has Full access. Recent Claude Code and Codex conversations can be imported. An unfinished Codex chat from Conductor carried over once we quit Conductor.",
           ],
         },
         {

@@ -81,16 +81,16 @@
       "t": "**Cambiar una palabra puede mover una lista entera.** Las viñetas y las sangrías se desplazaron en una página tras editar una palabra. PdfCraft también advierte de que la exportación a Word pierde el diseño."
     },
     "rev:pdfcraft:v.bad[2]": {
+      "h": "4fd090295922",
+      "t": "**Guardar muchas páginas puede fallar sin avisar.** En la versión web de PdfCraft, guardar las páginas 100-300 de un PDF de 600 páginas no generó ningún archivo ni mostró ningún error."
+    },
+    "rev:pdfcraft:v.bad[3]": {
       "h": "b13e80e2f59d",
       "t": "**La impresión requiere un paso extra en Agent-Native.** Imprimir abre un PDF en el visor de PDF de tu ordenador. Elige Imprimir ahí, o usa el diálogo de impresión de Chrome si estás trabajando en el navegador."
     },
-    "rev:pdfcraft:v.bad[3]": {
+    "rev:pdfcraft:v.bad[4]": {
       "h": "e13702d686f7",
       "t": "**El tamaño de papel y el color pueden salir mal.** Los usuarios han informado de A3 en lugar de A4 y de páginas en color con escala de grises seleccionada."
-    },
-    "rev:pdfcraft:v.bad[4]": {
-      "h": "b0fa578969d2",
-      "t": "**La herramienta de línea de comandos sobrescribe tu original de forma predeterminada.** Pasa un nombre de archivo nuevo si quieres dejar el PDF fuente intacto."
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
@@ -285,8 +285,8 @@
       "t": "¿Puedo corregir una errata sin alterar el diseño?"
     },
     "rev:pdfcraft:story:edit-text.body": {
-      "h": "1ced940e4bf7",
-      "t": "**Reemplazar una palabra desplazó las viñetas y las sangrías de nuestra página**, aunque la fuente se mantuvo igual. Si tienes el documento original, edítalo allí y genera un PDF nuevo.\n\nEn Mac, las cajas marcan el texto que puedes editar. PdfCraft solo usa fuentes con licencia abierta instaladas en tu ordenador, así que el texto reemplazado puede verse distinto."
+      "h": "4e1fe805e6e6",
+      "t": "En un Mac, PdfCraft en Agent-Native guardó las letras que añadimos dentro de una palabra. **Reemplazar una palabra con la herramienta de línea de comandos desplazó las viñetas y las sangrías de nuestra página**, aunque la fuente se mantuvo igual. Si tienes el documento original, edítalo allí y genera un PDF nuevo.\n\nEn Mac, las cajas marcan el texto que puedes editar. PdfCraft solo usa fuentes con licencia abierta instaladas en tu ordenador, así que el texto reemplazado puede verse distinto."
     },
     "rev:pdfcraft:story:edit-text.img[0].alt": {
       "h": "ca8eb72e99b9",
@@ -549,8 +549,8 @@
       "t": "Encontramos texto en los campos que comprobamos en tres formularios guardados. No verificamos cada carácter. Solo admite parcialmente un tipo de formulario antiguo que usan algunos gobiernos. En Acrobat Pro, el texto, la casilla de verificación y la selección de la lista de un formulario siguieron siendo editables tras guardar y volver a abrir."
     },
     "rev:pdfcraft:note:edit-text": {
-      "h": "0cd757ca5e24",
-      "t": "Al sustituir una palabra se desplazaron las viñetas y las sangrías de una página, y un archivo firmado no se pudo editar en absoluto. Sus creadores advierten de que la edición de texto es limitada. En Acrobat Pro, un cambio de una palabra conservó los mismos saltos de línea al volver a abrirlo. No se probaron columnas, tablas ni escaneos."
+      "h": "c68fc4987e44",
+      "t": "En un Mac, PdfCraft en Agent-Native guardó las letras que añadimos dentro de una palabra. Con la herramienta de línea de comandos, al sustituir una palabra se desplazaron las viñetas y las sangrías de una página, y un archivo firmado no se pudo editar en absoluto. Sus creadores advierten de que la edición de texto es limitada. En Acrobat Pro, un cambio de una palabra conservó los mismos saltos de línea al volver a abrirlo. No se probaron columnas, tablas ni escaneos."
     },
     "rev:pdfcraft:note:review-comments": {
       "h": "f47430769771",
@@ -643,6 +643,10 @@
     "rev:pdfcraft:quickTake": {
       "h": "f85201d4a444",
       "t": "Usa **PdfCraft** para ordenar páginas y rellenar formularios. Elige otra herramienta para tachar información sensible."
+    },
+    "rev:pdfcraft:v.bad[5]": {
+      "h": "b0fa578969d2",
+      "t": "**La herramienta de línea de comandos sobrescribe tu original de forma predeterminada.** Pasa un nombre de archivo nuevo si quieres dejar el PDF fuente intacto."
     }
   }
 }

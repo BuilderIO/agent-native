@@ -237,6 +237,7 @@ export const lightroomAlternatives: AlternativesGuide = {
           "**RAW color can look flatter than Lightroom’s.** PHLEARN and Manuel Rossi both found older releases produced a flatter result from the same files.",
           "**Automatic masks can spill into the background.** Sky included part of the mountains in our lake photo, so a hand-drawn gradient gives tighter control.",
           "**It’s still alpha software with no cloud backup.** Everything stays on one computer, with no online copy to fall back on.",
+          "**Use the regular Noise Reduction slider.** AI Denoise made no difference to our RAW export in LightCraft from Agent-Native.",
         ],
         clip: {
           src: "/store-preview/guides/lightroom/lightcraft-temp-clip.mp4?v=22227f614c",

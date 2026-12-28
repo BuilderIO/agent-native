@@ -397,8 +397,8 @@
       "t": "Google Calendar sendet diese Erinnerungen in einigen Tarifen, etwa Google One Premium und Workspace Business Standard. Agent-Native Calendar sendet Erinnerungen per E-Mail an Personen, die einen Termin buchen."
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Auch auf den Buchungsseiten von Agent-Native Calendar können Sie eigene Fragen stellen. In Google Calendar können Sie Fragen zu Ihrer Buchungsseite hinzufügen. In Workspace Frontline und Essentials ist keine Buchungsseite enthalten."
+      "h": "d8f445658d77",
+      "t": "Der Code von Agent-Native Calendar unterstützt eigene Buchungsfragen. Wir haben sie noch nicht live ausprobiert. In Google Calendar können Sie Fragen zu Ihrer Buchungsseite hinzufügen. In Workspace Frontline und Essentials ist keine Buchungsseite enthalten."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "Die Wochenansicht von Agent-Native Calendar mit zwei Zeitzonen neben drei Terminen, Studio planning, Review new concepts und Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar importierte einen vollständigen Kalender in Sekunden. Thunderbird brauchte fast drei Minuten.** Auf demselben Mac wechselte Agent-Native Calendar auch schneller zwischen Monaten, während Thunderbird beim Finden von Terminen etwas schneller war."
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar fand fünf bekannte Termine in etwa einem Drittel der Zeit, die Google Calendar brauchte.**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

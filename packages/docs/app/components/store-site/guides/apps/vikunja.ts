@@ -63,7 +63,7 @@ export const vikunja: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Check dates and priorities before relying on a CSV import.** Only two of our six due dates survived, and priorities were reversed.",
+        "**Don’t rely on a CSV import for due dates.** No date typed into Todoist arrived right, and priorities were reversed. Part of the loss comes from Todoist’s export, which leaves out the next date of a repeating task. “Every Friday” lost both the date and the repeat. Task titles did come through in all 10 templates we opened, which had no dates.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -80,8 +80,8 @@ export const vikunja: AppGuide = {
         {
           app: "CSV in Todoist’s layout",
           cells: [
-            { status: "partial", text: "Some dates lost" },
-            "In a separate two-row sample, choosing the title and due-date columns and leaving priority blank preserved both task names and the ordinary date. @Rooms stayed in the title, and **“every Friday” lost both the date and the repeat**.",
+            { status: "partial", text: "Due dates lost or wrong" },
+            "In a separate two-row sample, choosing the title and due-date columns and leaving priority blank preserved both task names. @Rooms stayed in the title, and **“every Friday” lost both the date and the repeat**.",
           ],
         },
       ],
@@ -289,6 +289,6 @@ export const vikunja: AppGuide = {
     subtasks: "In Vikunja, a subtask is a separate task linked to its parent.",
     "saved-filters": "Todoist’s free plan saves three.",
     import:
-      "Todoist accepts CSV files and Microsoft To Do lists. On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. Vikunja imported our Todoist CSV but lost four due dates and reversed priorities.",
+      "Todoist accepts CSV files and Microsoft To Do lists. On a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. Vikunja imported our Todoist CSV but got no due date right and reversed priorities.",
   },
 };

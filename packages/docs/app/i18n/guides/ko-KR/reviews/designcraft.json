@@ -473,8 +473,8 @@
       "t": "두 앱 모두 EPUB으로 내보낼 수 있습니다. DesignCraft에서는 제목을 h1로 표시하고 Split Document를 켠 뒤 export tags 기준으로 나누자 두 챕터 모두 목차에 나타났습니다. DesignCraft에서는 고정 페이지는 실시간 텍스트가 아닌 이미지로 내보내집니다."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "DesignCraft에서는 장을 묶어 책을 만들고 목차 하나를 생성할 수 있습니다. 책 전체를 아우르는 색인은 만들 수 없습니다."
+      "h": "7d9b27fa8770",
+      "t": "Agent-Native의 DesignCraft 0.22.0에서는 문서를 하나의 책으로 합칠 수 없었습니다. New Book에서는 파일 시스템이 필요하다고 표시되었고, Open에서는 파일 선택기가 나타나지 않았습니다."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

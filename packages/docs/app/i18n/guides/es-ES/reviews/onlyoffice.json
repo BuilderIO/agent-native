@@ -69,16 +69,16 @@
       "t": "**Revise los cambios uno por uno.** Cada persona que revisa tiene un color, con Aceptar y Rechazar encima de la página."
     },
     "rev:onlyoffice:v.bad[0]": {
+      "h": "42ec13dd00d7",
+      "t": "**Miles de reemplazos son muy lentos.** Abrió un documento de 836.000 palabras antes que Word, pero reemplazar 5.168 coincidencias llevó más de cinco minutos frente a los cuatro segundos de Word."
+    },
+    "rev:onlyoffice:v.bad[1]": {
       "h": "871ed1eb5eee",
       "t": "**La edición en directo necesita un servicio compartido.** ONLYOFFICE ofrece su propia nube con 2 GB gratuitos, o puedes conectar Nextcloud o tu propio servidor. Editamos un documento de Word juntos en dos sesiones de navegador en nuestro propio servidor de ONLYOFFICE Docs. No hemos probado la coautoría en Desktop Editors."
     },
-    "rev:onlyoffice:v.bad[1]": {
+    "rev:onlyoffice:v.bad[2]": {
       "h": "866668be691b",
       "t": "**Use Word para combinar correspondencia y macros VBA en local.** ONLYOFFICE indica que la combinación de correspondencia solo está disponible para documentos en línea y que sus macros usan JavaScript."
-    },
-    "rev:onlyoffice:v.bad[2]": {
-      "h": "9656bc3fde6c",
-      "t": "Una persona tuvo **problemas para dar estilo a palabras y frases individuales**."
     },
     "rev:onlyoffice:win.alt": {
       "h": "b3aa44bb9092",
@@ -715,6 +715,10 @@
     "rev:onlyoffice:quickTake": {
       "h": "f4dede00ccaa",
       "t": "Usa **ONLYOFFICE Document Editor** sin conexión por tu cuenta. Editar juntos requiere un servicio o servidor conectado."
+    },
+    "rev:onlyoffice:v.bad[3]": {
+      "h": "9656bc3fde6c",
+      "t": "Una persona tuvo **problemas para dar estilo a palabras y frases individuales**."
     }
   }
 }

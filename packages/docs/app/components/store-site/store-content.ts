@@ -67,6 +67,16 @@ export const apps: App[] = [
     icon: "hex.svg",
   },
   {
+    id: "handy",
+    name: "Handy",
+    category: "Audio",
+    aliases: ["dictation", "speech to text"],
+    source: "https://github.com/cjpais/Handy",
+    url: "",
+    version: "0.10.3",
+    icon: "handy.png",
+  },
+  {
     id: "meetily",
     name: meetilyName,
     category: "Audio",
@@ -1041,6 +1051,18 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
       height: 1472,
     },
   ],
+  handy: [
+    {
+      src: "/store-preview/apps/handy-mac-history.png",
+      width: 720,
+      height: 632,
+    },
+    {
+      src: "/store-preview/apps/handy-mac-settings.png",
+      width: 720,
+      height: 632,
+    },
+  ],
   meetily: [
     {
       src: "/store-preview/guides/granola/meetily-summary.webp",
@@ -1236,6 +1258,7 @@ export const appGroups = [
       "opendaw",
       "musescore",
       "hex",
+      "handy",
       "meetily",
       "openwhispr",
       "helio",

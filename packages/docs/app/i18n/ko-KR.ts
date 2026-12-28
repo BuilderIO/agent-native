@@ -7,7 +7,7 @@ const koKR = {
     intro:
       "지금 쓰는 앱을 어떤 앱으로 바꿀 수 있을까요? 기능과 지원 파일 형식을 비교하고 작업 방식이 어떻게 달라지는지 살펴보세요.",
     linkTitle: "{{product}} 대안",
-    hub: "오픈 소스 대안",
+    hub: "무료 대안",
     title: "{{product}} 대체 오픈 소스 앱",
     compareApps: "앱 비교",
     guideTitle: "2027년 {{product}} 무료 대체 앱 추천",
@@ -685,6 +685,15 @@ const koKR = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "단축키를 누르고 말하면 Handy가 입력 중인 위치에 말한 내용을 붙여넣습니다. 음성 모델은 컴퓨터에서 실행됩니다.\n\nGet을 누르면 Apple silicon Mac에 Handy가 설치됩니다. Handy는 마이크와 손쉬운 사용 권한을 요청하고, 첫 받아쓰기 전에 선택한 음성 모델을 내려받습니다.\n\n음성 스니펫과 말로 하는 서식은 Handy 기록에서 붙여넣은 텍스트의 사본에서 작동합니다. 스니펫은 저장한 문구를 펼칩니다. 서식은 “new line”과 “new paragraph”를 줄 바꿈으로 바꿉니다. 둘 다 받아쓰는 동안 Handy가 입력하는 내용은 바꾸지 않습니다.",
+        features: {
+          "0": "입력 중인 앱에 받아쓰기",
+          "1": "로컬 음성 모델 선택",
+          "2": "기록에서 최근 전사문 복사",
+        },
+      },
       openwhispr: {
         overview:
           "글을 쓰는 앱에 바로 음성으로 입력하거나 녹음을 텍스트로 바꿀 수 있습니다. 오디오를 컴퓨터 밖으로 보내지 않으려면 로컬 음성 인식 모델을 선택하세요. 클라우드 서비스에 연결할 수도 있습니다.\n\nApple Silicon이 탑재된 Mac에서 ‘Get’을 누르면 OpenWhispr가 설치됩니다. 동영상은 Linux 버전의 화면입니다.\n\nRibbon으로 10.7초짜리 녹음을 텍스트로 변환해 보니 내보낸 SRT 자막은 처음 3초에만 표시됐습니다.",
@@ -1571,6 +1580,7 @@ const koKR = {
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     craftTagline: "{{product}}의 오픈 소스 대안",
     summaries: {
+      handy: "컴퓨터의 음성 인식으로 어떤 앱에든 받아쓰세요.",
       openwhispr: "컴퓨터에서 음성으로 입력하거나 녹음을 텍스트로 변환하세요.",
       meetily: "회의 녹음을 텍스트와 요약으로 변환합니다.",
       hex: "Hex를 사용해 음성을 오프라인 텍스트로 변환하세요.",
@@ -4723,6 +4733,8 @@ const koKR = {
     levelFullSource: "전체 소스",
     levelExtensions: "확장 프로그램",
     levelSettings: "설정",
+    oneNoteImportUnavailable:
+      "Agent-Native의 NoteCraft에서 OneNote 파일을 가져올 수 없었습니다.",
     noImport: "열기만 테스트 · 가져오기는 하지 않음",
     overallBreakdown: "{{app}} 종합 등급 산출 방식",
     scoreBreakdown: "{{app}} 현재 점수 산출 방식",
@@ -4734,6 +4746,9 @@ const koKR = {
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
+    dueDateCount: "작업 {{total}}개 중 {{passed}}개의 마감일이 정확하게 유지됨",
+    folderCopyCount:
+      "폴더 복사본 {{total}}개 중 {{passed}}개가 Finder의 복사본과 일치",
     saveProjectCount:
       "{{total}}개 중 {{passed}}개 프로젝트, 저장 충실도만 확인",
     openFormatCount:

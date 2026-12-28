@@ -637,20 +637,20 @@
       "t": "Kevin MacLeod"
     },
     "orig:final-cut-pro:ch[0].fit": {
+      "h": "69c06f9593bf",
+      "t": "適合在單一免費應用程式中完成剪輯、調色與音訊處理；它並非開源"
+    },
+    "orig:final-cut-pro:ch[1].fit": {
+      "h": "3f0a18996336",
+      "t": "適合在 Mac 上進行簡單剪輯，免費但非開源"
+    },
+    "orig:final-cut-pro:ch[2].fit": {
       "h": "2b8471cbe88a",
       "t": "據 Concat 開發者表示，可開啟磁性時間軸"
     },
-    "orig:final-cut-pro:ch[1].fit": {
-      "h": "fb2893e3e94f",
-      "t": "適用於 Linux 的完整剪輯軟體"
-    },
-    "orig:final-cut-pro:ch[2].fit": {
-      "h": "b1698dd99176",
-      "t": "不重新編碼影片即可修剪錄影"
-    },
     "orig:final-cut-pro:perf.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro 的輸出速度遠快於免費編輯器。** 一分鐘的影片它花了約 6 秒，Kdenlive 花了 17 秒，Shotcut 32 秒，FilmCraft 74 秒。\n\n開啟十分鐘的專案並在其中跳轉，FilmCraft 最快。"
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro 的輸出速度遠快於免費編輯器。** 將一分鐘的影片輸出為 ProRes，它花了約 6 秒，Kdenlive 花了 17 秒，Shotcut 32 秒，FilmCraft 74 秒。\n\n開啟十分鐘的專案並在其中跳轉，FilmCraft 最快。"
     },
     "orig:final-cut-pro:perf.scope": {
       "h": "687ff6d246bd",
@@ -853,8 +853,8 @@
       "t": "Linux 應用程式商店，2026 年 5 月"
     },
     "cmp:final-cut-pro:trial.summary": {
-      "h": "c1f47f90b201",
-      "t": "**Final Cut Pro 的輸出速度遠快於免費編輯器。** 一分鐘的影片它花了約 6 秒，Kdenlive 花了 17 秒，Shotcut 32 秒，FilmCraft 74 秒。\n\n開啟十分鐘的專案並在其中跳轉，FilmCraft 最快。"
+      "h": "e6c5d9d89e5c",
+      "t": "**Final Cut Pro 的輸出速度遠快於免費編輯器。** 將一分鐘的影片輸出為 ProRes，它花了約 6 秒，Kdenlive 花了 17 秒，Shotcut 32 秒，FilmCraft 74 秒。\n\n開啟十分鐘的專案並在其中跳轉，FilmCraft 最快。"
     },
     "cmp:final-cut-pro:trial.method": {
       "h": "bc658f622c70",
@@ -967,6 +967,26 @@
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",
       "t": "Shotcut 的速度評級來自我們與 CapCut 的測試。Final Cut Pro 未包含在該測試中。此評級涵蓋多項工作，而本頁的匯出時間是另一項獨立測量。Shotcut 的開啟時間包含其 “Opening” 訊息，該訊息在專案出現後還會停留數秒。若沒有那個訊息，Shotcut 的分數會是 45.1，而不是 23.9，仍然是 D。"
+    },
+    "orig:final-cut-pro:ch[3].fit": {
+      "h": "fb2893e3e94f",
+      "t": "適用於 Linux 的完整剪輯軟體"
+    },
+    "orig:final-cut-pro:ch[4].fit": {
+      "h": "b1698dd99176",
+      "t": "不重新編碼影片即可修剪錄影"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[3]": {
+      "h": "923c27f2a199",
+      "t": "**匯出速度在這裡是最慢的。** 一分鐘的 ProRes 影片花了約 74 秒，相比之下 Final Cut Pro 僅需約 6 秒。"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[4]": {
+      "h": "ec8351968a80",
+      "t": "**處理 4K 專案時可能會停止運作。** FilmCraft 在處理 4K 片段時中斷了兩次，其中一次發生在匯出結束時。"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[3]": {
+      "h": "034ced982e8f",
+      "t": "**結束程式前請先關閉專案。** 每次我們沒這麼做時，Shotcut 都會當機。"
     }
   }
 }

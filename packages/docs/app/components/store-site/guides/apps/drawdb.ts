@@ -106,7 +106,7 @@ export const drawdb: AppGuide = {
     },
   },
   takeaway:
-    "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. One Personal Pro subscription includes guest editors, while two people editing together in drawDB need two Team Pro seats.\n\nBefore moving a shared design, check the links and notes in a copy.",
+    "**Switch to drawDB if you design databases on your own** and prefer to work without an account. Many dbdiagram.io files didn’t open in it, so try yours first. Save a project file as you go.\n\n**Stay with dbdiagram.io if you edit with colleagues** or use its VS Code extension. One Personal Pro subscription includes guest editors, while two people editing together in drawDB need two Team Pro seats.\n\nBefore moving a shared design, check the links and notes in a copy.",
   feedback:
     "We used drawDB’s web editor without signing in. We tried a made-up database, a separate DBML file with notes and a PostgreSQL file with a view.",
   method: [

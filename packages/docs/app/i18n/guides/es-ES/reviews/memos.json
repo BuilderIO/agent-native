@@ -73,16 +73,16 @@
       "t": "**Puedes leer los archivos fuera de Memos.** El formato de exportación guarda las notas como archivos Markdown y los archivos adjuntos por separado."
     },
     "rev:memos:v.bad[0]": {
+      "h": "5ab98dfe40d0",
+      "t": "**Las notas largas requieren cambiar un ajuste.** Por defecto, una nota tiene un límite de 8 KiB. Un administrador puede subir ese límite."
+    },
+    "rev:memos:v.bad[1]": {
       "h": "b0bc4fe76650",
       "t": "**Deja la lista familiar en Apple Notes.** Un usuario de Memos comentó que las personas con quienes compartió una lista de tareas no podían marcar los elementos."
     },
-    "rev:memos:v.bad[1]": {
+    "rev:memos:v.bad[2]": {
       "h": "6be491507c0b",
       "t": "**Elija un servidor de confianza.** Quien lo gestione puede leer incluso las notas marcadas como privadas, y si lo administra usted tendrá que encargarse de las actualizaciones y las copias de seguridad."
-    },
-    "rev:memos:v.bad[2]": {
-      "h": "e2ba5e96b6cc",
-      "t": "**Sin acceso para archivos de Apple Notes.** La página de importación de Memos espera su propia copia ZIP y rechazó nuestros archivos Markdown de Apple Notes."
     },
     "rev:memos:perf": {
       "h": "b1ae652c95e6",
@@ -559,6 +559,10 @@
     "rev:memos:quickTake": {
       "h": "4ff22562c05d",
       "t": "Usa **Memos** para notas personales rápidas. Mantén las listas compartidas en otro lugar si todos deben marcar elementos."
+    },
+    "rev:memos:v.bad[3]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Sin acceso para archivos de Apple Notes.** La página de importación de Memos espera su propia copia ZIP y rechazó nuestros archivos Markdown de Apple Notes."
     }
   }
 }

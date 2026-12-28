@@ -45,8 +45,8 @@
       "t": "**No ComfyUI, você escolhe o modelo** para cada tarefa, seja para desenhar uma história em quadrinhos, ampliar uma foto ou criar um vídeo. No Midjourney, você pode começar com poucas palavras e orientar o estilo classificando imagens."
     },
     "rev:comfyui:takeaway": {
-      "h": "6f20fcc29a38",
-      "t": "**Escolha o ComfyUI se você repete as mesmas edições em um catálogo** ou precisa que imagens de clientes fiquem no seu computador. Fluxos de trabalho salvos permitem reutilizar as mesmas etapas em cada foto.\n\n**Mantenha o Midjourney se você prefere explorar ideias a partir de um prompt a escolher modelos.** A geração local precisa de Apple silicon e memória suficiente (16 GB recomendados em um Mac) em vez do plano Basic mensal de $10 do Midjourney.\n\nSe você quer geração local com um formulário mais simples e um modelo inicial guiado, o InvokeAI é outra opção gratuita."
+      "h": "74e4cccfb421",
+      "t": "**Escolha o ComfyUI se você repete as mesmas edições em um catálogo** ou precisa que imagens de clientes fiquem no seu computador. Fluxos de trabalho salvos permitem reutilizar as mesmas etapas em cada foto.\n\n**Mantenha o Midjourney se você prefere explorar ideias a partir de um prompt a escolher modelos.** A geração local precisa de uma placa de vídeo recente, ou de um Mac com Apple silicon e 16 GB de memória, em vez do plano Basic mensal de $10 do Midjourney.\n\nSe você quer geração local com um formulário mais simples e um modelo inicial guiado, o InvokeAI é outra opção gratuita."
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",

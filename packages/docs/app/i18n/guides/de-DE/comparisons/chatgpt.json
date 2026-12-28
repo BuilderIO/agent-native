@@ -5,8 +5,8 @@
       "t": "**Beim Wechsel von ChatGPT kannst du deinen Chatverlauf mitnehmen.** Soll das nächste Gespräch auf deinem Laptop laufen oder bei einem Anbieter?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** für eigenen Server, Gedächtnis und planmäßige Prompts. **Jan** für ein lokales Modell ohne Server. **ChatGPT** für Bilder, Live-Video und Handy-App."
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** für Ihren eigenen Server, Gedächtnis und planmäßige Prompts. **Jan** für ein lokales Modell ohne Server. **Gemini** für schnelle Textfragen ohne Anmeldung. **ChatGPT** für Bilder, Live-Video und eine Handy-App."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "Diese Note bezieht sich auf das Bearbeiten eines Entwurfs im Vergleich mit ChatGPT. Der Test mit gespeicherten Chats gegen Jan nutzte einen anderen Mac und andere Aufgaben."
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "zum Erstellen von Dateien oder Ausführen von Code in einem kostenlosen gehosteten Chat. Es ist nicht Open Source"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Claude-Preise"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "für kostenlosen Chat mit einem Microsoft-Konto, innerhalb von Limits; er ist nicht Open Source"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "zum Ausführen von Modellen auf Ihrem eigenen Computer, kostenlos zu Hause und bei der Arbeit; die App ist nicht Open Source"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "Hinweis von LM Studio zur kostenlosen Nutzung"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "für eine kostenlose Open-Source-Desktop-App, die ohne Konto auf Ihrem Gerät läuft"
     }
   }
 }

@@ -7,7 +7,7 @@ const ptBR = {
     intro:
       "Qual app pode substituir o que você usa hoje? Compare recursos e formatos de arquivo e veja o que mudaria no seu trabalho.",
     linkTitle: "Alternativas ao {{product}}",
-    hub: "Alternativas de código aberto",
+    hub: "Alternativas gratuitas",
     title: "Alternativas de código aberto ao {{product}}",
     compareApps: "Comparar os apps",
     guideTitle: "Melhores alternativas gratuitas ao {{product}} em 2027",
@@ -697,6 +697,15 @@ const ptBR = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "Pressione um atalho, fale, e o Handy cola suas palavras onde você está digitando. O modelo de fala roda no seu computador.\n\nGet instala o Handy em Macs com Apple silicon. O Handy pede acesso ao microfone e à acessibilidade e baixa o modelo de fala escolhido antes do primeiro ditado.\n\nOs trechos de voz e a formatação falada trabalham em uma cópia do texto que você cola do histórico do Handy. Os trechos substituem uma frase salva. A formatação transforma “new line” e “new paragraph” em quebras. Nenhum deles muda o que o Handy digita enquanto você dita.",
+        features: {
+          "0": "Dite no app em que você está digitando",
+          "1": "Escolha um modelo de fala local",
+          "2": "Copie uma transcrição recente do histórico",
+        },
+      },
       openwhispr: {
         overview:
           "Dite diretamente no aplicativo em que você escreve ou converta uma gravação em texto. Escolha um modelo de reconhecimento de fala local para manter o áudio no computador ou conecte um serviço de nuvem.\n\nO botão “Get” instala o OpenWhispr em Macs com chip da Apple. O vídeo mostra o aplicativo para Linux.\n\nQuando transcrevemos uma gravação de 10,7 segundos com o Ribbon, a legenda exportada em SRT cobriu apenas os três primeiros segundos.",
@@ -1593,6 +1602,8 @@ const ptBR = {
     scrollMod: "Agarre as barras de rolagem com mais facilidade.",
     craftTagline: "Alternativa de código aberto ao {{product}}",
     summaries: {
+      handy:
+        "Dite em qualquer app com reconhecimento de fala no seu computador.",
       openwhispr: "Dite um texto ou transcreva uma gravação no seu computador.",
       meetily: "Transforme uma gravação de reunião em transcrição e resumo.",
       hex: "Transforme fala em texto offline com o Hex.",
@@ -4804,6 +4815,8 @@ const ptBR = {
     levelFullSource: "Código-fonte completo",
     levelExtensions: "Extensões",
     levelSettings: "Configurações",
+    oneNoteImportUnavailable:
+      "No Agent-Native, o NoteCraft não conseguiu importar arquivos do OneNote.",
     noImport: "Apenas abertura · sem importação",
     overallBreakdown: "Como a nota geral do {{app}} é composta",
     scoreBreakdown: "Como a pontuação do {{app}} é composta por enquanto",
@@ -4816,6 +4829,10 @@ const ptBR = {
     otherFilesCount:
       "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
+    dueDateCount:
+      "{{passed}} de {{total}} tarefas mantiveram a data de vencimento correta",
+    folderCopyCount:
+      "{{passed}} de {{total}} cópias de pastas coincidiram com as do Finder",
     saveProjectCount:
       "{{passed}} de {{total}} projetos, apenas fidelidade ao salvar",
     openFormatCount:

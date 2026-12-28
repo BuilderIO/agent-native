@@ -365,8 +365,8 @@
       "t": "**Lightroom カタログを取り込むには Mac アプリを使いましょう。** Web アプリではカタログをインポートできず、プリセット ファイルの選択もできませんでした。また、RAW ファイルの大きなエクスポートでは繰り返しクラッシュが発生しました。\n\n並べて比較した日の出の画像は Mac アプリのものです。ライブラリ バックアップのメッセージは Web アプリから表示されています。"
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Agent-Native版との違い"
+      "h": "ad5ba8b6faee",
+      "t": "LightCraft のデスクトップアプリをダウンロード"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",
@@ -577,8 +577,8 @@
       "t": "LightCraft は Canon、Nikon、Sony、Fujifilm、Panasonic のファイルのほとんどに対応しています。圧縮 Olympus および OM System ファイル、Nikon High Efficiency ファイル、一部の非圧縮 Nikon ファイルは、埋め込み JPEG プレビューとしてのみ開きます。Web アプリでは、最大42メガピクセルの単一 RAW 書き出しは成功しましたが、試した45メガピクセルから60メガピクセルの単一ファイルや、42メガピクセルの写真を含むバッチは繰り返しクラッシュしました (編集は再起動後も残りました)。"
     },
     "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "どちらのアプリも、フォルダやカードから写真を読み込めます。LightCraft ではファイルを移動せずにカタログ化することもできますが、ここで利用できるバージョンでは確認していません。"
+      "h": "7f90a3031304",
+      "t": "Lightroom では、フォルダやカードから読み込めます。Agent-Native の LightCraft では、「Import Photos」を選んでファイルを選択します。試した Mac 環境では「Import from Folder」が利用できませんでした。メモリーカードは試していません。"
     },
     "rev:lightcraft:note:light-and-color": {
       "h": "a813f4e38453",
@@ -621,12 +621,12 @@
       "t": "Adobe Lightroom と LightCraft では、評価やカメラなどの条件を使って、アルバムに写真を自動で追加できます。"
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "Lightroom では、日付、キーワード、カメラの機種で絞り込めます。LightCraft のデスクトップ版には「Keywords」と「By Date」の表示がありますが、Web アプリでは確認していません。"
+      "h": "d73fbd52acda",
+      "t": "LightCraft では写真が日付ごとにグループ化されました。キーワードを追加して絞り込んだところ、27 枚の中から一致する 1 枚を見つけられました。Lightroom ではカメラの機種でも絞り込めます。"
     },
     "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "LightCraft のデスクトップアプリには、ほとんどのカメラの RAW ファイルをワンクリックでノイズ除去する機能があります。ただし、Fujifilm X-Trans ファイルと JPEG には対応していません。モデルを追加しない限り、AI モデルは使いません。Lightroom と LightCraft には、自分で調整するノイズ除去スライダーもあります。"
+      "h": "15533cb37ec6",
+      "t": "LightCraft では「Noise Reduction」スライダーを使います。書き出し画像では粒状ノイズが軽減されました。JPEG では「AI Denoise」がグレーアウトしていました。RAW 写真では、値を 100 に設定してもオフのままにした場合とまったく同じファイルになりました。"
     },
     "rev:lightcraft:note:remove-objects": {
       "h": "f2ad300692c8",
@@ -649,16 +649,16 @@
       "t": "Adobe Lightroom と LightCraft は、似た写真をまとめたり、ピンぼけを見つけたりできます。LightCraft は、目を閉じている人を判別できません。"
     },
     "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "LightCraft のデスクトップアプリで顔を検出して名前を提案するには、追加のダウンロードが必要です。"
+      "h": "5df81aaa4fb4",
+      "t": "Agent-Native の LightCraft では、「Detect Faces」でポートレート写真から誰も検出できませんでした。別のデスクトップアプリで名前を提案するには、追加のダウンロードが必要です。"
     },
     "rev:lightcraft:note:move-a-classic-catalog": {
       "h": "affd8b942756",
       "t": "Lightroom では、スマートコレクション、フォルダ構成、編集履歴が引き継がれます。LightCraft のデスクトップアプリでは、スマートコレクションは通常のアルバムに変換され、編集済み写真の見た目が変わることがあります。ここで利用できるバージョンでは、Lightroom のカタログを読み込めません。"
     },
     "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "Adobe から購入すると付属する Lightroom Classic では、直接印刷できます。LightCraft のデスクトップアプリではページをレイアウトして PDF に保存し、印刷できます。"
+      "h": "6b5202bfcf75",
+      "t": "Lightroom Classic では、直接印刷できます。Mac で LightCraft の印刷プレビューを開きましたが、ページの印刷やコンタクトシートの作成は行っていません。"
     },
     "rev:lightcraft:note:enlarge-with-ai": {
       "h": "499cb6d39184",

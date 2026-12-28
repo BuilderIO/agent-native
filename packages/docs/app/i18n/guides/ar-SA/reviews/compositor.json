@@ -625,8 +625,8 @@
       "t": "تقرأ شيفرة Compositor تعديلات Curves، لكنها لم تُحدث فرقًا مرئيًا في ملفنا التجريبي. كما أنه لا يضمّن طبقات الضبط في ملفات PSD المصدّرة."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "يحافظ Photoshop على Smart Objects والمرشحات قابلة للتحرير. يحوّل Compositor Smart Objects المستوردة إلى طبقات بكسل عادية."
+      "h": "cbbdae994797",
+      "t": "بقيت طبقة مرشح Gaussian Blur قابلة للتحرير بعد أن حفظنا الملف وأغلقنا التطبيق وأعدنا فتحه في Compositor 2.2.1 لـ Mac. لم نجرّب إلا هذا المرشح. تتحوّل Smart Objects المستوردة من Photoshop إلى طبقات بكسل."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

@@ -77,8 +77,8 @@
       "t": "**Faça uma cópia antes de editar uma tabela com um | dentro de uma célula.** Salvar um arquivo perdeu cerca de 8.000 palavras em 212 linhas. Mudar para a visualização de código-fonte (Ctrl+E) antes de editar manteve o texto."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "01e297bcdee4",
-      "t": "**Seu Mac pode bloquear na primeira vez.** O download para Mac não é assinado, então o macOS pode recusar abri-lo até você permitir."
+      "h": "c3f4f7621293",
+      "t": "**Nosso Mac bloqueou o download.** Ele não é assinado, então você pode precisar permitir antes que ele abra."
     },
     "rev:marktext:v.bad[2]": {
       "h": "d3a4e210dac0",
@@ -293,8 +293,8 @@
       "t": "O MarkText dá conta de documentos longos?"
     },
     "rev:marktext:qa[3][1]": {
-      "h": "1f6742f25376",
-      "t": "Não medimos o desempenho em documentos longos. Os desenvolvedores dizem que lançamentos recentes aceleram arquivos grandes, mas um usuário ainda relata travamentos ao rolar a página."
+      "h": "1543c6563a72",
+      "t": "Com um romance inteiro em um Mac, o MarkText foi o mais lento dos três editores para abri-lo e o mais rápido para salvá-lo como PDF. Um usuário relata travamentos ao rolar a página."
     },
     "rev:marktext:qa[3][2]": {
       "h": "870b1906fc54",
@@ -489,8 +489,8 @@
       "t": "O MarkText 0.24.0 no Linux abre File, Export e Export as HTML em uma nota de trilha fictícia para exibir a caixa de diálogo Export Options com as guias Page, Style, Theme e Table of Contents, e depois fecha de volta ao editor"
     },
     "rev:marktext:quickTake": {
-      "h": "ddc33d94babc",
-      "t": "Escolha o **MarkText** para notas que mostram a formatação enquanto você digita. O macOS pode bloquear o download não assinado."
+      "h": "16a5261c26f9",
+      "t": "Escolha o **MarkText** para notas que mostram a formatação enquanto você digita. Nosso Mac bloqueou o download não assinado."
     }
   }
 }

@@ -101,8 +101,8 @@
       "t": "Uma página fictícia de anotações sobre um piquenique em Harbor, aberta no Brave. A página rola para baixo pelas caixas coloridas, faz uma pausa e depois volta ao topo."
     },
     "rev:brave:perf": {
-      "h": "a56643c261a0",
-      "t": "**O Zen desenhou uma página de miniaturas muito mais rápido que o Chrome ou o Brave**, e também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "80b89a621d60",
+      "t": "**O Zen terminou todas as três tarefas à frente do Chrome e do Brave.** A maior diferença foi ao desenhar miniaturas."
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",

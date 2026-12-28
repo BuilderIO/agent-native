@@ -305,7 +305,7 @@ export const omnigraffleAlternatives: AlternativesGuide = {
           cells: [
             { status: "missing", text: "Cannot open OmniGraffle files" },
             { status: "partial", text: "Takes DOT text only" },
-            "You can’t drag boxes in Graphviz Online, so edit the DOT text or switch layouts. OmniGraffle lists partial DOT import, **but the file we tried didn’t open**.",
+            "You can’t drag boxes in Graphviz Online, so edit the DOT text or switch layouts. OmniGraffle 7.26.1 imported our DOT file with its labels, though it reads only part of the language.",
           ],
         },
       ],

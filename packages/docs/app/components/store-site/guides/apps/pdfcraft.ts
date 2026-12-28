@@ -67,6 +67,7 @@ export const pdfcraft: AppGuide = {
     bad: [
       "**Don’t rely on PdfCraft for sensitive redactions.** A blacked-out name can remain in a picture description that a screen reader reads aloud, and redacting a word can erase the photo behind it (ours did on Mac).",
       "**Changing one word can move a whole list.** Bullets and indents shifted on one page after a one-word edit. PdfCraft also warns that Word export loses the layout.",
+      "**A large page save can fail without a word.** In PdfCraft’s web version, saving pages 100–300 of a 600-page PDF gave no file and no error.",
       "**Printing takes an extra step in Agent-Native.** Print opens a PDF in your computer’s PDF viewer. Choose Print there, or use Chrome’s print dialog if you’re working in the browser.",
       "**Paper size and color can come out wrong.** Users have reported A3 instead of A4 and color pages with grayscale selected.",
       "**The command-line tool overwrites your original by default.** Pass a new filename if you want to leave the source PDF untouched.",
@@ -217,7 +218,7 @@ export const pdfcraft: AppGuide = {
       kind: "images",
       id: "edit-text",
       heading: "Can I fix a typo without disturbing the layout?",
-      body: "**Replacing one word shifted the bullets and indents on our page**, even though the font stayed the same. If you have the original document, edit it there and make a fresh PDF.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
+      body: "PdfCraft in Agent-Native saved the letters we added inside a word on a Mac. **Replacing one word with the command-line tool shifted the bullets and indents on our page**, even though the font stayed the same. If you have the original document, edit it there and make a fresh PDF.\n\nOn Mac, boxes mark the text you can edit. PdfCraft uses only openly licensed fonts installed on your computer, so the replacement can look different.",
       images: [
         {
           label: "PdfCraft",
@@ -310,7 +311,7 @@ export const pdfcraft: AppGuide = {
     "fill-forms":
       "We found text in the fields we checked on three saved forms. We didn’t verify every character. It only partly supports an older form type some governments use. In Acrobat Pro, the text, checkbox and list selection in one form stayed editable after saving and reopening.",
     "edit-text":
-      "Replacing a word shifted bullets and indents on one page, and a signed file could not be edited at all. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
+      "PdfCraft in Agent-Native saved the letters we added inside a word on a Mac. With the command-line tool, replacing a word shifted bullets and indents on one page, and a signed file could not be edited at all. Its makers warn that text editing is limited. In Acrobat Pro, a one-word change kept the same line breaks after reopening. Columns, tables and scans were not tried.",
     "review-comments":
       "A note and a highlight added with PdfCraft’s command-line tool appeared in another PDF reader.",
     "organize-pages":

@@ -457,16 +457,16 @@
       "t": "Photoshop 中图层相同的 Riviera 海报"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "适合编辑 PSD 并交付成品图像。我们将海报导出回 PSD 时，其中唯一的可编辑文字变成了像素。Affinity 对个人免费，属闭源软件，且需要 Canva 账号。生成式 AI 需要付费方案"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "适合无需安装、直接在浏览器中编辑"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "适合绘画和数字绘画"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**在 Mac 上，Compositor 比 Photoshop 更早打开大型 PSD 并存好 PNG。** 在另一项使用较小文件的 Mac 测试中，Photoshop 在它与 GIMP、PhotoCraft 之间最快。"
+      "h": "4fcb925bd71a",
+      "t": "在 Mac 上，**Compositor 比 Photoshop 更早打开大型 PSD 并保存好 PNG**。在另一项使用较小文件的 Mac 测试中，Photoshop 胜过了 GIMP 和 PhotoCraft。"
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "本比较涵盖在同一台 Mac 上用 Compositor 和 Photoshop 打开大型 PSD、保存 PNG 并调整其大小。"
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "适合绘画和数字绘画"
     }
   }
 }

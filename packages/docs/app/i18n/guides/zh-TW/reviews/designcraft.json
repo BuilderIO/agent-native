@@ -417,8 +417,8 @@
       "t": "兩個應用程式都能匯出 EPUB。在 DesignCraft 中，我們將標題標記為 h1、啟用 Split Document，並依匯出標籤分割後，兩個章節都出現在目錄中。在 DesignCraft 中，固定頁面匯出的是圖片，而不是可編輯的即時文字。"
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "DesignCraft 可以將章節合併成一本書，並建立一份目錄，但無法建立涵蓋全書的索引。"
+      "h": "7d9b27fa8770",
+      "t": "在 Agent-Native 中的 DesignCraft 0.22.0 裡，我們無法將文件合併成一本書。New Book 提示需要檔案系統，而 Open 沒有顯示檔案選擇器。"
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

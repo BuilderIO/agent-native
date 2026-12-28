@@ -365,8 +365,8 @@
       "t": "**Use o app para Mac para importar um catálogo do Lightroom.** O app web não conseguiu importar um catálogo nem selecionar um arquivo de preset, e exportações grandes de RAW travaram repetidamente.\n\nA comparação lado a lado do nascer do sol mostra o app para Mac. A mensagem de backup da biblioteca vem do app web."
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Qual é a diferença na versão do Agent-Native"
+      "h": "ad5ba8b6faee",
+      "t": "Baixe o app para desktop do LightCraft"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",
@@ -577,8 +577,8 @@
       "t": "O LightCraft suporta a maioria dos arquivos Canon, Nikon, Sony, Fujifilm e Panasonic. Arquivos Olympus e OM System comprimidos, arquivos Nikon High Efficiency e alguns arquivos Nikon não comprimidos abrem apenas como a prévia JPEG incorporada. No app web, exportações RAW individuais de até 42 megapixels funcionaram, enquanto os arquivos individuais de 45 a 60 megapixels que experimentamos e lotes com uma foto de 42 megapixels travaram repetidamente (as edições sobreviveram à reabertura)."
     },
     "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "Os dois apps permitem importar uma sessão de fotos de uma pasta ou cartão. O LightCraft também pode catalogar arquivos no local, mas não verificamos esse recurso na versão disponível aqui."
+      "h": "7f90a3031304",
+      "t": "O Lightroom pode importar uma pasta ou um cartão. No LightCraft do Agent-Native, escolha Import Photos e selecione os arquivos. Import from Folder não estava disponível na configuração do Mac que testamos. Não testamos um cartão de memória."
     },
     "rev:lightcraft:note:light-and-color": {
       "h": "a813f4e38453",
@@ -621,12 +621,12 @@
       "t": "O Adobe Lightroom e o LightCraft podem preencher um álbum para você com base em critérios como avaliação ou câmera."
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "O Lightroom filtra por data, palavra-chave ou modelo da câmera. No desktop, o LightCraft tem as visualizações Keywords e By Date, mas não as verificamos no app web."
+      "h": "d73fbd52acda",
+      "t": "O LightCraft agrupou as fotos por data. Adicionamos uma palavra-chave e filtramos por ela para encontrar a única foto correspondente entre 27. O Lightroom também filtra por modelo da câmera."
     },
     "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "O app para desktop do LightCraft tem uma limpeza de ruído com um botão para arquivos RAW da maioria das câmeras, mas não para arquivos Fujifilm X-Trans ou JPEGs. Ele não usa um modelo de IA, a menos que você adicione um. O Lightroom e o LightCraft também têm controles deslizantes de redução de ruído que você ajusta manualmente."
+      "h": "15533cb37ec6",
+      "t": "Use o controle deslizante Noise Reduction no LightCraft. Ele reduziu a granulação na nossa exportação. O AI Denoise estava esmaecido para um JPEG. Em uma foto RAW, defini-lo em 100 gerou exatamente o mesmo arquivo que deixá-lo desativado."
     },
     "rev:lightcraft:note:remove-objects": {
       "h": "f2ad300692c8",
@@ -649,16 +649,16 @@
       "t": "O Adobe Lightroom e o LightCraft podem agrupar fotos parecidas e identificar as que estão desfocadas. O LightCraft não consegue identificar quando alguém está com os olhos fechados."
     },
     "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "O app para desktop do LightCraft precisa de downloads adicionais para encontrar rostos e sugerir nomes."
+      "h": "5df81aaa4fb4",
+      "t": "No LightCraft do Agent-Native, o Detect Faces não encontrou ninguém nos nossos retratos. O app para desktop separado precisa de downloads adicionais para sugerir nomes."
     },
     "rev:lightcraft:note:move-a-classic-catalog": {
       "h": "affd8b942756",
       "t": "O Lightroom mantém coleções inteligentes, a estrutura de pastas e o histórico de edições. O app para desktop do LightCraft transforma coleções inteligentes em álbuns comuns e pode alterar a aparência das fotos editadas. A versão disponível aqui não consegue importar um catálogo do Lightroom."
     },
     "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "O Lightroom Classic, incluído na compra feita com a Adobe, imprime diretamente. O app para desktop do LightCraft organiza a página e salva um PDF para você imprimir."
+      "h": "6b5202bfcf75",
+      "t": "O Lightroom Classic imprime diretamente. Abrimos a visualização de impressão do LightCraft em um Mac, mas não imprimimos uma página nem fizemos uma folha de contato."
     },
     "rev:lightcraft:note:enlarge-with-ai": {
       "h": "499cb6d39184",

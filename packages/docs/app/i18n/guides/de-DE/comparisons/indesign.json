@@ -441,8 +441,8 @@
       "t": "**InDesign liegt bei langen Büchern, großen Tabellen und Teamüberprüfungen vorn.** Alle drei decken alltägliche Layoutarbeit ab.\n\nSowohl die Linux-App als auch das Befehlszeilentool von DesignCraft öffneten .indd-Dateien. Unsere PDF/X-Ergebnisse gelten nur für das Befehlszeilentool. In der Webversion, die Get installiert, haben wir beides nicht getestet."
     },
     "cmp:indesign:takeaway": {
-      "h": "379800b596d2",
-      "t": "**Behalten Sie InDesign, wenn ein Kunde eine bearbeitbare .indd-Datei zurückbraucht.** Seine Werkzeuge für lange Bücher, Kataloge und Team-Reviews machen es auch für die tägliche Produktion zur sichereren Wahl.\n\nWählen Sie Scribus für neue Druckarbeiten. Es unterstützt drei gängige PDF/X-Standards für Druckereien.\n\nProbieren Sie DesignCraft für eine vertraute Art, Artikel zu layouten, ein einfaches E-Book zu erstellen oder eine alte .indd-Datei zu retten, auch wenn es noch Pre-Alpha ist und importierter Text verschwinden kann."
+      "h": "13c4ed159197",
+      "t": "**Behalten Sie InDesign, wenn ein Kunde eine bearbeitbare .indd-Datei zurückbraucht.** Seine Werkzeuge für lange Bücher, Kataloge und Team-Reviews machen es auch für die tägliche Produktion zur sichereren Wahl.\n\nWählen Sie Scribus für neue Druckarbeiten. Es unterstützt drei gängige PDF/X-Standards für Druckereien. Seine niedrige Bewertung liegt teilweise daran, dass es InDesign-Dateien schlecht öffnet, was bei einem neuen Auftrag weniger ins Gewicht fällt.\n\nProbieren Sie DesignCraft für eine vertraute Art, Artikel zu layouten, ein einfaches E-Book zu erstellen oder eine alte .indd-Datei zu retten, auch wenn es noch Pre-Alpha ist und importierter Text verschwinden kann."
     },
     "cmp:indesign:method": {
       "h": "b84bd846c746",
@@ -501,8 +501,8 @@
       "t": "IDML ist das Austauschformat zum Verschieben eines Layouts zwischen den beiden. DesignCrafts Hersteller sagen, die Rückreise sei an echten Dateien nicht bewiesen, und DesignCraft lässt Endnoten fallen, wenn es eine IDML-Datei öffnet. Scribus importiert IDML. Es kann IDML nicht zurückspeichern."
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "08fc44c3722a",
-      "t": "DesignCraft kann Kapitel zu einem Buch verbinden und ein Inhaltsverzeichnis erstellen. Es kann keinen Index über das ganze Buch bauen. Scribus baut ein Inhaltsverzeichnis, aber sein stabiles Datenblatt führt keinen Index auf. Wir haben im Datenblatt keine Mehrdatei-Buchsynchronisierung gefunden."
+      "h": "1c79bb1ff228",
+      "t": "In DesignCraft 0.22.0 in Agent-Native konnten wir Dokumente nicht zu einem Buch zusammenfügen. „New Book“ meldete, dass ein Dateisystem erforderlich sei, und „Open“ zeigte keine Dateiauswahl an. Scribus baut ein Inhaltsverzeichnis, aber sein stabiles Datenblatt führt keinen Index auf. Wir haben im Datenblatt keine Mehrdatei-Buchsynchronisierung gefunden."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",
@@ -613,8 +613,8 @@
       "t": "Was ist mit Affinity?"
     },
     "cmp:indesign:qa[4][1]": {
-      "h": "1269e7bb9992",
-      "t": "Es ist eine polierte Design-App und kostenlos zum Herunterladen, aber sein Code ist nicht öffentlich. Dieser Leitfaden behandelt Open-Source-Apps."
+      "h": "feca5a80826b",
+      "t": "Es ist kostenlos und importiert IDML-Dateien, aber sein Code ist nicht öffentlich, weshalb es hier nicht bewertet wird."
     },
     "cmp:indesign:qa[4][2]": {
       "h": "5a2e54bbcb99",
@@ -631,6 +631,10 @@
     "cmp:indesign:add[0].scope": {
       "h": "d65fa2873ae4",
       "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "orig:indesign:ch[0].fit": {
+      "h": "c78f3ea4e761",
+      "t": "für kostenloses Seitenlayout, das IDML-Dateien aus InDesign importiert, wenn Closed Source in Ordnung ist. Erfordert ein kostenloses Canva-Konto"
     }
   }
 }

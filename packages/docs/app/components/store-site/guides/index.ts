@@ -96,8 +96,11 @@ export function reviewOriginal(review: AppGuide): OriginalGuide {
 }
 
 /** Image comparisons, this review's own stories, then the edited file. */
-export function reviewSections(review: AppGuide): (Study | StoryStudy)[] {
-  const studies = reviewStudies(review);
+export function reviewSections(
+  review: AppGuide,
+  original = reviewOriginal(review),
+): (Study | StoryStudy)[] {
+  const studies = reviewStudies(review, original);
   return [
     ...studies.filter(({ kind }) => kind === "images"),
     ...(review.stories ?? []),
@@ -106,8 +109,10 @@ export function reviewSections(review: AppGuide): (Study | StoryStudy)[] {
 }
 
 /** The original's studies with the review's own text and two products' images. */
-export function reviewStudies(review: AppGuide): Study[] {
-  const original = reviewOriginal(review);
+export function reviewStudies(
+  review: AppGuide,
+  original = reviewOriginal(review),
+): Study[] {
   const names = [original.name, review.name];
   return original.studies
     .filter((study) => study.id in review.studies)

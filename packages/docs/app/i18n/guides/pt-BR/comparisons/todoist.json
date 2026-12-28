@@ -9,8 +9,8 @@
       "t": "Escolha o **Super Productivity** para cobrar por hora e planejar em torno de estimativas. Use o **Vikunja** para projetos compartilhados no seu servidor. Mantenha o **Todoist** para listas já compartilhadas pelo telefone."
     },
     "alt:todoist:overview": {
-      "h": "2698b613d1bc",
-      "t": "O Super Productivity adiciona um cronômetro e um plano para cada dia e mantém suas tarefas nos seus próprios dispositivos. O Vikunja suporta projetos compartilhados com outras pessoas.\n\nO app oficial para Mac do Super Productivity manteve nossas datas de vencimento. O importador do Todoist não abriu na nossa versão da Store. O Vikunja perdeu quatro de seis datas quando usamos um arquivo CSV."
+      "h": "685a3450b06d",
+      "t": "O Super Productivity adiciona um cronômetro e um plano para cada dia e mantém suas tarefas nos seus próprios dispositivos. O Vikunja suporta projetos compartilhados com outras pessoas.\n\nO app oficial para Mac do Super Productivity manteve nossas datas de vencimento. O importador do Todoist não abriu na nossa versão da Store. Com um arquivo CSV, nenhuma das seis datas de vencimento chegou certa ao Vikunja."
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -277,8 +277,8 @@
       "t": "O Vikunja pode importar minha conta do Todoist?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "bf21e449fa65",
-      "t": "Em um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Em vez disso, tentamos CSV. Mesmo depois de mapearmos as colunas, algumas datas de vencimento desapareceram e as prioridades foram invertidas."
+      "h": "faac644a9280",
+      "t": "Em um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Em vez disso, tentamos CSV. Mesmo depois de mapearmos as colunas, nenhuma data de vencimento chegou certa e as prioridades foram invertidas. Parte dessa perda vem da exportação do Todoist."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -325,8 +325,8 @@
       "t": "Posso trazer meus projetos e tarefas do Todoist?"
     },
     "alt:todoist:compat.body": {
-      "h": "c7108360560e",
-      "t": "**Sete tarefas viraram onze linhas no Vikunja.** Apenas duas de seis datas de vencimento sobreviveram, e as prioridades foram invertidas. Não testamos o importador direto do Todoist do Vikunja."
+      "h": "870fd3c9585a",
+      "t": "**Sete tarefas viraram onze linhas no Vikunja.** Nenhuma das seis datas de vencimento chegou certa, e as prioridades foram invertidas. Não testamos o importador direto do Todoist do Vikunja."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +365,8 @@
       "t": "Configuração necessária"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "d41f2804a855",
-      "t": "Algumas datas se perderam"
+      "h": "91dea5418caf",
+      "t": "Datas perdidas ou erradas"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "800ebbe02ba6",
@@ -557,8 +557,8 @@
       "t": "Posso tirar minhas tarefas do Todoist?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "2de71340c55a",
-      "t": "**Baixe o Super Productivity de seu criador para importar do Todoist.** O importador não abriu na nossa versão da Store. Ele precisa de uma chave das configurações do Todoist e não consegue ler arquivos CSV. Nossas tarefas, datas e subtarefa foram transferidas.\n\nEm um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Nossa importação CSV perdeu quatro de seis datas de vencimento."
+      "h": "19db2e85b706",
+      "t": "**Baixe o Super Productivity de seu criador para importar do Todoist.** O importador não abriu na nossa versão da Store. Ele precisa de uma chave das configurações do Todoist e não consegue ler arquivos CSV. Nossas tarefas, datas e subtarefa foram transferidas.\n\nEm um servidor auto-hospedado, o importador do Todoist do Vikunja fica desativado por padrão. O administrador do servidor precisa registrá-lo no Todoist e ativá-lo. Na nossa importação CSV, nenhuma das seis datas de vencimento chegou certa."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -727,6 +727,14 @@
     "cmp:todoist:add[0].gn[Vikunja]": {
       "h": "c598082be917",
       "t": "Esta nota cobre abrir, recarregar e pesquisar um projeto com 3,000 tarefas. O servidor do Vikunja rodou localmente."
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "para listas e lembretes simples e gratuitos; não é de código aberto"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "para visualizações de tarefas e calendário, gratuito até 9 listas com 99 tarefas cada; não é de código aberto"
     }
   }
 }

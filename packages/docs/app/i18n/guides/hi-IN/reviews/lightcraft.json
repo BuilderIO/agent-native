@@ -365,8 +365,8 @@
       "t": "**Lightroom catalog लाने के लिए Mac app का उपयोग करें।** Web app catalog import नहीं कर सका और न ही कोई preset file चुन सका, और बड़े RAW exports बार-बार crash हुए।\n\nसाइड-बाय-साइड सूर्योदय तुलना में Mac app दिखाई देता है। Library backup वाला संदेश web app से आया है।"
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Agent-Native संस्करण में क्या अंतर है"
+      "h": "ad5ba8b6faee",
+      "t": "LightCraft का डेस्कटॉप ऐप डाउनलोड करें"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",
@@ -577,8 +577,8 @@
       "t": "LightCraft ज़्यादातर Canon, Nikon, Sony, Fujifilm और Panasonic फ़ाइलों का समर्थन करता है। संपीड़ित Olympus और OM System फ़ाइलें, Nikon High Efficiency फ़ाइलें और कुछ असंपीड़ित Nikon फ़ाइलें केवल एम्बेडेड JPEG पूर्वावलोकन के रूप में खुलती हैं। वेब ऐप में, 42 megapixels तक के एकल RAW निर्यात काम किए, जबकि हमने आज़माई गई 45-to-60-megapixel एकल फ़ाइलें और 42-megapixel तस्वीर वाले बैच बार बार क्रैश हुए (संपादन फिर से खोलने पर बच गए)।"
     },
     "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "दोनों ऐप्स किसी फ़ोल्डर या कार्ड से शूट इम्पोर्ट कर सकते हैं। LightCraft फ़ाइलों को उनकी मौजूदा जगह पर कैटलॉग भी कर सकता है, लेकिन यहाँ उपलब्ध वर्शन में हमने यह नहीं जाँचा है।"
+      "h": "7f90a3031304",
+      "t": "Lightroom किसी फ़ोल्डर या कार्ड को इम्पोर्ट कर सकता है। Agent-Native के LightCraft में, Import Photos चुनें और फ़ाइलें चुनें। हमने जिस Mac सेटअप पर कोशिश की, उसमें Import from Folder उपलब्ध नहीं था। हमने मेमोरी कार्ड आज़माकर नहीं देखा।"
     },
     "rev:lightcraft:note:light-and-color": {
       "h": "a813f4e38453",
@@ -621,12 +621,12 @@
       "t": "Adobe Lightroom और LightCraft, दोनों नियमों के आधार पर आपके लिए एल्बम भर सकते हैं, जैसे रेटिंग या कैमरा।"
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "Lightroom में तारीख, कीवर्ड या कैमरा मॉडल से फ़िल्टर कर सकते हैं। LightCraft के डेस्कटॉप ऐप में Keywords और By Date व्यू हैं, लेकिन हमने इन्हें उसके वेब ऐप में नहीं जाँचा है।"
+      "h": "d73fbd52acda",
+      "t": "LightCraft ने फ़ोटो को तारीख के हिसाब से समूह में बाँटा। हमने एक कीवर्ड जोड़ा और उससे फ़िल्टर करके 27 में से एक मेल खाने वाली फ़ोटो ढूँढ़ी। Lightroom कैमरा मॉडल से भी फ़िल्टर करता है।"
     },
     "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "LightCraft के डेस्कटॉप ऐप में ज़्यादातर कैमरों की RAW फ़ाइलों के लिए एक स्विच से नॉइज़ हटाने की सुविधा है, लेकिन Fujifilm X-Trans फ़ाइलों या JPEG के लिए नहीं। जब तक आप कोई AI मॉडल न जोड़ें, यह उसका इस्तेमाल नहीं करता। Lightroom और LightCraft, दोनों में नॉइज़ स्लाइडर भी हैं, जिन्हें आप खुद सेट करते हैं।"
+      "h": "15533cb37ec6",
+      "t": "LightCraft में Noise Reduction स्लाइडर का इस्तेमाल करें। इसने हमारे एक्सपोर्ट में ग्रेन कम किया। JPEG के लिए AI Denoise ग्रे-आउट था। RAW फ़ोटो पर, इसे 100 पर सेट करने से हमें ठीक वही फ़ाइल मिली जो इसे बंद रखने पर मिली थी।"
     },
     "rev:lightcraft:note:remove-objects": {
       "h": "f2ad300692c8",
@@ -649,16 +649,16 @@
       "t": "Adobe Lightroom और LightCraft, दोनों मिलती-जुलती फ़ोटो को एक समूह में रख सकते हैं और धुंधली फ़ोटो पहचान सकते हैं। LightCraft यह नहीं पहचान सकता कि किसी की आँखें बंद हैं।"
     },
     "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "चेहरे पहचानने और नाम सुझाने के लिए LightCraft के डेस्कटॉप ऐप में अतिरिक्त डाउनलोड करने पड़ते हैं।"
+      "h": "5df81aaa4fb4",
+      "t": "Agent-Native के LightCraft में, Detect Faces को हमारे पोर्ट्रेट में कोई नहीं मिला। नाम सुझाने के लिए अलग डेस्कटॉप ऐप में अतिरिक्त डाउनलोड करने पड़ते हैं।"
     },
     "rev:lightcraft:note:move-a-classic-catalog": {
       "h": "affd8b942756",
       "t": "Lightroom स्मार्ट कलेक्शन, फ़ोल्डर की बनावट और बदलावों का इतिहास बनाए रखता है। LightCraft का डेस्कटॉप ऐप स्मार्ट कलेक्शन को साधारण एल्बम में बदल देता है और बदली हुई फ़ोटो का रूप बदल सकता है। यहाँ उपलब्ध वर्शन Lightroom कैटलॉग इम्पोर्ट नहीं कर सकता।"
     },
     "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "Adobe से खरीदने पर मिलने वाला Lightroom Classic सीधे प्रिंट करता है। LightCraft का डेस्कटॉप ऐप पेज का लेआउट बनाकर प्रिंट करने के लिए PDF सेव करता है।"
+      "h": "6b5202bfcf75",
+      "t": "Lightroom Classic सीधे प्रिंट करता है। हमने Mac पर LightCraft का प्रिंट प्रिव्यू खोला, लेकिन कोई पेज प्रिंट नहीं किया और न ही कॉन्टैक्ट शीट बनाई।"
     },
     "rev:lightcraft:note:enlarge-with-ai": {
       "h": "499cb6d39184",

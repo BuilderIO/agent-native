@@ -11,7 +11,6 @@ import {
 } from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { nativeFor } from "../components/store-site/guides/formats";
-import { mailcraftTrial } from "../components/store-site/guides/outlook-performance";
 import { seatingChartTrial } from "../components/store-site/guides/seating-chart-trial";
 import type { AppGuide } from "../components/store-site/guides/types";
 import { additionalFeatures } from "../components/store-site/store-additional-features-data";
@@ -348,9 +347,8 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
   if ((slug === "gmail" || slug === "superhuman") && name === "Thunderbird")
     return {
       source: "outlook",
-      // The Outlook page now shows a Mac test, so link to the Linux one itself.
-      href: mailcraftTrial.source,
-      note: `Thunderbird got its speed letter in our test with MailCraft. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
+      replacesSourceNote: true,
+      note: `Thunderbird got its speed letter in our Mac test with Outlook and MailCraft, using an inbox of about 6,000 messages. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
     };
   if (slug === "google-sheets" && name === "GridCraft")
     return {
@@ -390,14 +388,6 @@ function speedParticipants(fieldwork: Parameters<typeof trialNames>[0]) {
 
 function sourceSpeed(slug: string, name: string) {
   if (!speedGraded.has(slug)) return;
-  // Gmail and Superhuman cite the Linux mailbox comparison, not the Mac trial.
-  if (slug === "outlook" && name === "Thunderbird") {
-    const apps = mailcraftTrial.runs.map((run) => run.app);
-    return {
-      result: speedScores(apps, mailcraftTrial)[apps.indexOf(name)],
-      note: mailcraftTrial.gradeNotes?.[name],
-    };
-  }
   const source = storeFieldwork("en-US", slug);
   const names = speedParticipants(source);
   const result = speedScores(names, source?.trial, source?.additionalTrials)[

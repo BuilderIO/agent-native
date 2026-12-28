@@ -477,8 +477,8 @@
       "t": "**VectorCraft convient aux logos, icônes, affiches et cartes**, avec un maillage de dégradé, la vectorisation d’images et plusieurs plans de travail dans un même fichier. Il ne propose pas de liens de révision pour les clients et ne peut pas créer de dessin à partir d’une description écrite.\n\nSVG-Edit gère les formes, les courbes, le texte, les calques et les dégradés. Il ne peut pas découper une forme dans une autre, vectoriser une image ni travailler sur plusieurs plans de travail.\n\nInkscape convient aux SVG modifiables et aux dessins de plusieurs pages. Nous l’avons testé sous Linux."
     },
     "cmp:illustrator:takeaway": {
-      "h": "44f61d158a0a",
-      "t": "**Choisissez VectorCraft pour les logos, les icônes, les affiches et les cartes** si vous livrez des PDF ou des SVG. Il peut ouvrir de nombreux anciens fichiers .ai, mais Illustrator reste nécessaire lorsque les clients exigent des fichiers .ai modifiables en retour ou pour un travail quotidien sur tablette.\n\nChoisissez Inkscape pour des SVG modifiables et des dessins multipages. Utilisez SVG-Edit pour corriger ponctuellement une couleur, une courbe ou un mot dans une icône.\n\nLe responsable de SVG-Edit a annoncé qu'il cherchait un successeur, de sorte que la maintenance à long terme est incertaine."
+      "h": "aa590cbe3b28",
+      "t": "**Choisissez VectorCraft pour les logos, les icônes, les affiches et les cartes** si vous livrez des PDF ou des SVG. Ses créateurs indiquent qu'il ouvre de nombreux fichiers .ai, mais Illustrator reste nécessaire lorsque les clients exigent des fichiers .ai modifiables en retour ou pour un travail quotidien sur tablette.\n\nChoisissez Inkscape pour des SVG modifiables et des dessins multipages. Utilisez SVG-Edit pour corriger ponctuellement une couleur, une courbe ou un mot dans une icône.\n\nLe responsable de SVG-Edit a annoncé qu'il cherchait un successeur, de sorte que la maintenance à long terme est incertaine."
     },
     "cmp:illustrator:method": {
       "h": "4b9ef7cda625",
@@ -699,6 +699,10 @@
     "orig:illustrator:win.alt": {
       "h": "e9645ce91f5f",
       "t": "Adobe Illustrator avec un voilier sélectionné sur une affiche d’un lac de montagne et le panneau Calques ouvert"
+    },
+    "orig:illustrator:ch[0].fit": {
+      "h": "abfa6d279424",
+      "t": "pour du travail vectoriel gratuit qui importe les fichiers Illustrator, si un logiciel propriétaire vous convient. Un compte Canva gratuit est nécessaire"
     }
   }
 }

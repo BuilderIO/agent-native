@@ -409,8 +409,8 @@
       "t": "Compositor 的程式碼可以讀取曲線調整，但在我們的範例檔案中，沒有看出任何差異。匯出 PSD 時，它也不會包含調整圖層。"
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "Photoshop 會保留智慧型物件和濾鏡的可編輯性。Compositor 會將匯入的智慧型物件轉成一般像素圖層。"
+      "h": "cbbdae994797",
+      "t": "在 Mac 版 Compositor 2.2.1 中儲存、結束並重新開啟檔案後，高斯模糊濾鏡圖層仍保持可編輯。我們只測試了該濾鏡。匯入的 Photoshop 智慧型物件會轉成像素圖層。"
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

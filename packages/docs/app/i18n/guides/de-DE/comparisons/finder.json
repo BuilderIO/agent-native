@@ -345,8 +345,8 @@
       "t": "für einen kostenpflichtigen Mac-Dateimanager mit zwei Bereichen"
     },
     "orig:finder:perf.summary": {
-      "h": "bc52b0469833",
-      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Verwenden Sie ein anderes Tool, wenn das ZIP verknüpfte Dateien oder Programme funktionsfähig halten muss. muCommander ist langsamer beim Kopieren und Entpacken. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
+      "h": "b11049167cf2",
+      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Wir haben verknüpfte Dateien und Ausführbarkeitsmarkierungen aus dem Testordner entfernt, weil RustyFiles sie in einer ZIP-Datei verliert. muCommander ist langsamer beim Kopieren und Entpacken. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
     },
     "orig:finder:perf.scope": {
       "h": "df8127dd4e88",
@@ -497,8 +497,8 @@
       "t": "GitHub, 2026, zu Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "bc52b0469833",
-      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Verwenden Sie ein anderes Tool, wenn das ZIP verknüpfte Dateien oder Programme funktionsfähig halten muss. muCommander ist langsamer beim Kopieren und Entpacken. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
+      "h": "b11049167cf2",
+      "t": "**Beim Zippen eines großen Ordners setzt sich RustyFiles ab, und Finder ist beim Entpacken am schnellsten.** Wir haben verknüpfte Dateien und Ausführbarkeitsmarkierungen aus dem Testordner entfernt, weil RustyFiles sie in einer ZIP-Datei verliert. muCommander ist langsamer beim Kopieren und Entpacken. Diese Zeiten gelten für einen sehr großen Ordner, kleinere werden sich näher anfühlen."
     },
     "cmp:finder:trial.method": {
       "h": "5ca6c1ab9c6d",

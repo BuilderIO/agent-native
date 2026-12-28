@@ -5,8 +5,8 @@
       "t": "**Renomeie uma coluna no drawDB e um índice pode continuar apontando para o nome antigo**, mesmo depois de salvar."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "ecb7c718a933",
-      "t": "**dbdiagram.io** para equipes pequenas, VS Code e publicação. **drawDB** para digitar sozinho com SQL gratuito. **ChartDB** para fluxos SQL de entrada e saída."
+      "h": "f90698e643b0",
+      "t": "**dbdiagram.io** para equipes pequenas, VS Code e publicação. **drawDB** para novos designs que você digita em DBML e exporta para SQL gratuitamente. **ChartDB** para fluxos SQL de entrada e saída."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -421,7 +421,7 @@
       "t": "**Uma string vazia e a falta de um padrão são configurações diferentes.** No nosso arquivo de exemplo DBML, a edição drawDB instalada pelo Agent-Native descartou um valor padrão vazio em uma coluna de texto. Ela manteve um valor não vazio em uma segunda cópia."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "e55dc00f55a3",
+      "h": "df51fd741ffd",
       "t": "Nossa pequena tabela fictícia de livros na versão do drawDB que você instala aqui, com as configurações da coluna de observação abertas e o campo Default vazio"
     },
     "cmp:dbdiagram-io:gridIntro": {
@@ -429,8 +429,8 @@
       "t": "**Os dois editores gratuitos permitem agrupar tabelas.** No dbdiagram.io, os grupos fazem parte de um plano pago, mas ele pode sair mais barato para uma equipe pequena que edita em conjunto."
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "a19a2eaa4c5a",
-      "t": "Mude para o drawDB se você projeta bancos de dados sozinho digitando DBML, quer SQL sem se cadastrar, ou gosta de misturar digitação com cliques. Ele redesenha enquanto você digita. **A maioria dos nossos diagramas perdeu algo depois de uma renomeação, então mantenha seu DBML original ao lado da cópia.**\n\nMude para o ChartDB se você começa de arquivos SQL ou de um banco de dados ativo e quer SQL de volta no final. Ele importa arquivos SQL, DBML e o resultado de uma consulta no seu banco de dados, e escreve SQL de volta sem uma conta. Alguns dos nossos desenhos DBML nem abriram. Você pode adicionar tabelas, áreas e notas com o mouse.\n\nFique com o dbdiagram.io se você trabalha em diagramas com alguns colegas, mantém arquivos DBML no VS Code ou publica documentação a partir do mesmo texto. Para um grupo pequeno, uma conta paga lá pode custar menos do que um assento do drawDB para todos.\n\nNão sabe qual escolher? Traga um diagrama real para o drawDB ou o ChartDB. Você não precisa de uma conta em nenhum deles para descobrir."
+      "h": "f51a7b16349d",
+      "t": "Mude para o drawDB se você projeta bancos de dados sozinho digitando DBML, quer SQL sem se cadastrar, ou gosta de misturar digitação com cliques. Ele redesenha enquanto você digita. Muitos arquivos do dbdiagram.io não abriram nele, então teste o seu primeiro. **A maioria dos nossos diagramas perdeu algo depois de uma renomeação, então mantenha seu DBML original ao lado da cópia.**\n\nMude para o ChartDB se você começa de arquivos SQL ou de um banco de dados ativo e quer SQL de volta no final. Ele importa arquivos SQL, DBML e o resultado de uma consulta no seu banco de dados, e escreve SQL de volta sem uma conta. Alguns dos nossos desenhos DBML nem abriram. Você pode adicionar tabelas, áreas e notas com o mouse.\n\nFique com o dbdiagram.io se você trabalha em diagramas com alguns colegas, mantém arquivos DBML no VS Code ou publica documentação a partir do mesmo texto. Para um grupo pequeno, uma conta paga lá pode custar menos do que um assento do drawDB para todos.\n\nNão sabe qual escolher? Traga um diagrama real para o drawDB ou o ChartDB. Você não precisa de uma conta em nenhum deles para descobrir."
     },
     "cmp:dbdiagram-io:method": {
       "h": "aa1c4c296221",

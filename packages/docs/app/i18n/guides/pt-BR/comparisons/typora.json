@@ -153,8 +153,8 @@
       "t": "**Um arquivo do Word exige configuração extra.** O MarkText precisa de uma ferramenta gratuita separada chamada Pandoc, com o menu dela ativado nas configurações."
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "ba8bf97b8b00",
-      "t": "**Seu Mac pode bloquear o MarkText no início.** O download para Mac não é assinado, então o macOS pode recusar abri-lo até você permitir."
+      "h": "03f141af9790",
+      "t": "**Nosso Mac bloqueou o download do MarkText.** Ele não é assinado, então você pode precisar permitir antes que ele abra."
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",

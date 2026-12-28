@@ -85,8 +85,8 @@
       "t": "MuseScore Studio 中打开的贝多芬《大赋格》弦乐四重奏第一页"
     },
     "rev:musescore:perf": {
-      "h": "8db54711d5e0",
-      "t": "在 Mac 上，MuseScore Studio 打开长乐谱最快。Sibelius First 改变调性的速度稍快一些，但两者都不到一秒。用 LilyPond 加 Frescobaldi 则需要数秒。"
+      "h": "6f746a7cc5de",
+      "t": "在 Mac 上，MuseScore Studio 打开乐谱最快。Sibelius First 改变调性的速度稍快一些，但两者都不到一秒。用 LilyPond 加 Frescobaldi 则需要数秒。"
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

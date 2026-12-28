@@ -5,8 +5,8 @@
       "t": "**Uma desaceleração gradual pode desaparecer no FilmCraft.** Confira a rampa de velocidade na exportação antes de enviar um corte."
     },
     "alt:capcut:quickTake": {
-      "h": "d70daabeca0b",
-      "t": "**Concat** cria curtos legendados no seu aparelho. **Kdenlive** serve para entrevistas com cor combinada entre takes. **CapCut** fica para editar no iPhone e modelos de celular."
+      "h": "d24bd0bcdc7e",
+      "t": "**Concat** cria vídeos curtos legendados no seu aparelho. **Kdenlive** serve para entrevistas com cor combinada entre takes. Para editar no celular e usar modelos, fique com o **CapCut**."
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -37,8 +37,8 @@
       "t": "**Adicione legendas onde quer que você edite.** O CapCut tem legendas automáticas no celular, no computador e na web. No desktop e na web, você também pode importar um arquivo de legenda."
     },
     "alt:capcut:orig.rev.bad[0]": {
-      "h": "93bc9ab00622",
-      "t": "**Um único efeito Pro pode atrasar a exportação.** Você pode experimentar ferramentas pagas durante a edição, mas precisa removê-las ou substituí-las, ou fazer upgrade, antes de exportar. Em um Mac sem fazer login, o CapCut gerou legendas gratuitamente, mas pediu o Pro para exportar o vídeo com elas."
+      "h": "b03813309e4e",
+      "t": "**Um único efeito Pro pode atrasar a exportação.** Você pode experimentar ferramentas pagas durante a edição, mas precisa removê-las ou substituí-las, ou fazer upgrade, antes de exportar. No Mac, o CapCut pode gerar legendas gratuitamente, mas exportar um vídeo com elas pode exigir o Pro."
     },
     "alt:capcut:orig.rev.bad[1]": {
       "h": "bbd3152b63a8",
@@ -77,8 +77,8 @@
       "t": "Uma exportação gratuita em 4K terá marca d'água?"
     },
     "alt:capcut:orig.rev.qa[0].a": {
-      "h": "e2321569d1ed",
-      "t": "**Pode, na web.** O CapCut diz que uma exportação gratuita em 4K na web pode trazer marca d'água ou taxa de bits menor, e suas instruções para desktop não dizem qual plano cobre 4K. Sem fazer login, exportamos um clipe simples em 1080p e 4K no Mac sem marca d'água nem cartão final."
+      "h": "7ac6f38a6e79",
+      "t": "**Na web, uma exportação gratuita em 4K pode ter marca d'água** ou uma taxa de bits menor. No Mac, nosso clipe simples em 4K foi exportado de graça sem marca d'água nem cartão final."
     },
     "alt:capcut:orig.rev.qa[0].sources[0]": {
       "h": "bea54fec8697",
@@ -93,8 +93,8 @@
       "t": "Como salvo apenas as minhas legendas?"
     },
     "alt:capcut:orig.rev.qa[1].a": {
-      "h": "c523597f743b",
-      "t": "**No desktop, abra Export e procure Captions ou Caption export.** Quando escolhemos SRT no CapCut 10.0.0 no Mac sem fazer login, ele pediu para assinar o Pro para exportar.\n\nAs opções dependem da sua versão e do tipo de faixa de legendas que você tem."
+      "h": "4b0c46d7d089",
+      "t": "No desktop, abra **Export** e escolha **Captions** ou **Caption export**. Selecione **SRT** para salvar suas legendas como um arquivo separado.\n\nNo Mac, o CapCut pode pedir para você fazer upgrade para o Pro antes de salvar."
     },
     "alt:capcut:orig.rev.qa[1].sources[0]": {
       "h": "a379d03d5f12",
@@ -105,8 +105,8 @@
       "t": "Quanto custa o CapCut Pro?"
     },
     "alt:capcut:orig.rev.qa[2].a": {
-      "h": "1f3ca1e146b7",
-      "t": "**Varia.** Em visitas em 22 de dezembro de 2026, o CapCut listava o Pro a $17.99 ou $19.99 por mês ($149.99 ou $179.99 por ano)."
+      "h": "ed94c2730801",
+      "t": "**Confira o preço antes de assinar.** Em 22 de dezembro, o CapCut mostrou dois preços mensais ($17.99 e $19.99) e dois preços anuais ($149.99 e $179.99)."
     },
     "alt:capcut:orig.rev.qa[2].sources[0]": {
       "h": "d42554296249",
@@ -561,16 +561,16 @@
       "t": "Você pode levar seus projetos do CapCut com você?"
     },
     "alt:capcut:compat.body": {
-      "h": "52c5c57641e7",
-      "t": "**Verifique se você consegue exportar um SRT antes de mudar.** O CapCut pediu o Pro no Mac. Sobreposições de texto e algumas legendas importadas podem ficar de fora. O Kdenlive manteve o tempo e as quebras de linha em um arquivo SRT separado escrito à mão.\n\n**A licença musical do CapCut restringe a reutilização fora do CapCut e do TikTok.** Sons Padrão são limitados ao uso pessoal e não comercial, e Sons Comerciais precisam de permissão separada para outras plataformas, inclusive o YouTube."
+      "h": "c06fd75ded0c",
+      "t": "**Verifique se você consegue exportar um SRT antes de mudar.** No Mac, o CapCut pode exigir o Pro para salvar o arquivo. Verifique se há sobreposições de texto ausentes e legendas importadas antes de mudar para outro editor.\n\n**A licença musical do CapCut restringe a reutilização fora do CapCut e do TikTok.** Standard Sounds são limitados ao uso pessoal e não comercial, e Commercial Sounds precisam de permissão separada para outras plataformas, incluindo o YouTube."
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",
       "t": "Como salvar legendas do CapCut"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "7d7ce03cffe2",
-      "t": "Só o Concat abriu nossos projetos do CapCut. Sete dos dez mantiveram tudo o que verificamos."
+      "h": "0f064f39b646",
+      "t": "Só o **Concat** abriu nossos projetos do CapCut. Cortes simples sobreviveram, mas alguns efeitos e transições sumiram."
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -721,8 +721,8 @@
       "t": "Em um Mac sem fazer login, o CapCut gerou legendas gratuitamente, mas pediu o Pro para exportar o vídeo com elas. O Concat transcreve no seu dispositivo e permite corrigir as palavras. O Shotcut oferece um modelo de fala para baixar. O Kdenlive também exige Python. O reconhecimento de fala do FilmCraft está desativado."
     },
     "cmp:capcut:row:vertical.note": {
-      "h": "623341f0f064",
-      "t": "Projetos verticais abrem em cada alternativa. O Concat também alterna um projeto entre retrato, quadrado e paisagem, e exporta vídeo vertical."
+      "h": "349bcb16503f",
+      "t": "O CapCut exportou um vídeo de 1080 × 1920 gratuitamente e sem marca d’água. Projetos verticais abrem em cada alternativa. O Concat também alterna um projeto entre retrato, quadrado e paisagem, e exporta vídeo vertical."
     },
     "cmp:capcut:row:steady.note": {
       "h": "7006b0b4983e",
@@ -737,16 +737,16 @@
       "t": "No Mac, o CapCut removeu o fundo na pré-visualização, mas pediu o Pro na exportação. Usamos uma imagem estática na timeline, então não podemos dizer como ele lida com movimento. O Kdenlive precisa do Python e de um download separado. Não encontramos recorte automático no Shotcut, onde esse recurso está planejado, e o FilmCraft não oferece essa função."
     },
     "cmp:capcut:row:dissolves.note": {
-      "h": "103e2f3a1acd",
-      "t": "Crossfades abrem e exportam em cada alternativa, com tomadas se misturando na exportação. O CapCut descreve o efeito como dissolve."
+      "h": "544a2e7f74bd",
+      "t": "O CapCut exportou um Dissolve gratuitamente em 1080p. Os dois clipes apareceram juntos na metade da transição. Cada alternativa também exportou um crossfade."
     },
     "cmp:capcut:row:watermark.note": {
       "h": "67c498aa00cf",
       "t": "Sem fazer login, exportamos um clipe simples em 1080p e 4K no Mac sem marca d'água nem cartão final. O CapCut diz que exportações gratuitas em 4K do seu site podem ter marca d'água. Não testamos a versão web. Não vimos nenhuma na exportação padrão do Concat nem em um clipe 4K de seis segundos, nas exportações desktop do Kdenlive e do Shotcut, nem em uma exportação gratuita em 720p do FilmCraft."
     },
     "cmp:capcut:row:templates.note": {
-      "h": "bceb87bc5e78",
-      "t": "O CapCut oferece sua galeria completa em celulares e templates oficiais no desktop. O Concat começa com uma galeria vazia. Você pode reutilizar sua própria edição com imagens novas e ainda alterar os títulos e a dissolução. O Kdenlive oferece títulos reutilizáveis, o Shotcut tem texto animado e transições, e o FilmCraft tem templates gráficos."
+      "h": "bbaab7711bb8",
+      "t": "No CapCut para Mac, escolhemos Save preset e reutilizamos os clipes em um novo projeto em Media > Yours > My presets. A exportação foi gratuita. Não testamos os modelos prontos. O Concat começa com uma galeria vazia. Você pode reutilizar sua própria edição com imagens novas e ainda alterar os títulos e a dissolução. O Kdenlive oferece títulos reutilizáveis, o Shotcut tem texto animado e transições, e o FilmCraft tem templates gráficos."
     },
     "cmp:capcut:row:phone.note": {
       "h": "57bd40ce9a31",
@@ -761,20 +761,20 @@
       "t": "O CapCut permitiu aplicar sua curva de velocidade Montage no Mac, mas pediu o Pro na exportação. A curva de velocidade Hero do Concat encurta a narração e move as legendas com ela, enquanto a curva Montage encurta um clipe e pode deixar um espaço antes do próximo. Quando definimos um clipe para desacelerar gradualmente no FilmCraft, ele tocou em velocidade normal."
     },
     "cmp:capcut:row:color.note": {
-      "h": "8dfaf41fe184",
-      "t": "O painel Adjust do Concat tem rodas Lift, Gamma e Gain, mas sem escopos. O CapCut documenta rodas, sem escopos confirmados lá também. O Kdenlive tem as duas ferramentas. Shotcut e FilmCraft têm escopos, com rodas na documentação de cada criador."
+      "h": "ff60de982a13",
+      "t": "O painel Adjust do Concat tem rodas Lift, Gamma e Gain, mas sem escopos. Os escopos do CapCut são gratuitos. Exportar com as rodas de cor exige o Pro. O Kdenlive tem as duas ferramentas. Shotcut e FilmCraft têm escopos, com rodas na documentação de cada criador."
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "O Tracking do Concat altera o espaço entre as letras. Não encontramos uma forma de fazer um adesivo, título ou máscara acompanhar um assunto em movimento, então use quadros-chave de posição. O FilmCraft consegue rastrear uma máscara, mas não confirmamos se um título pode seguir o mesmo caminho."
+      "h": "306ef9ec6fb7",
+      "t": "No CapCut para Mac, um adesivo acompanhou um objeto em movimento, mas exportar o vídeo exigiu o Pro. O Tracking do Concat altera o espaço entre as letras. Não encontramos uma forma de fazer um adesivo, título ou máscara acompanhar um assunto em movimento, então use quadros-chave de posição. O FilmCraft consegue rastrear uma máscara, mas não confirmamos se um título pode seguir o mesmo caminho."
     },
     "cmp:capcut:row:green.note": {
       "h": "c95b1763d4c8",
       "t": "O CapCut removeu um fundo verde em uma exportação gratuita no Mac. O guia do Concat explica como usar telas verdes; o color key deixou rastros ao redor das torres em um céu azul irregular, e ainda não testamos uma tela verde de verdade. O Ultra Key do FilmCraft removeu um fundo verde uniforme de uma forma desenhada na prévia e na exportação MOV, manteve a borda nítida e estreitou a borda suave com uma leve tonalidade. Ainda não testamos cabelo nem iluminação irregular."
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "O Kdenlive transforma fala em texto, mas não encontramos no manual nem no código-fonte uma ferramenta para fazer o contrário."
+      "h": "681320c4604e",
+      "t": "O CapCut para Mac exportou a fala gerada gratuitamente. Não avaliamos a qualidade da voz. O Kdenlive transforma fala em texto, mas não encontramos no manual nem no código-fonte uma ferramenta para fazer o contrário."
     },
     "cmp:capcut:row:srt.note": {
       "h": "503d97324285",

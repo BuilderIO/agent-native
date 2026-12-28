@@ -365,8 +365,8 @@
       "t": "**使用 Mac 應用程式匯入 Lightroom 目錄。** 網頁版無法匯入目錄或選取預設檔案，而且大型 RAW 檔案的匯出屢次導致程式當機。\n\n並排的日出比較畫面顯示的是 Mac 應用程式，圖庫備份訊息則來自網頁版。"
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Agent-Native 版本有何不同"
+      "h": "ad5ba8b6faee",
+      "t": "下載 LightCraft 桌面版應用程式"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",
@@ -577,8 +577,8 @@
       "t": "LightCraft 支援大多數 Canon、Nikon、Sony、Fujifilm 和 Panasonic 檔案。壓縮的 Olympus 和 OM System 檔案、Nikon High Efficiency 檔案，以及某些未壓縮的 Nikon 檔案，只能以內嵌的 JPEG 預覽開啟。在網頁應用程式中，最高 42 百萬像素的單張 RAW 匯出可以運作，而我們試過的 45 至 60 百萬像素單一檔案，以及含有 42 百萬像素照片的批次，都會反覆當機（重新開啟後編輯仍保留）。"
     },
     "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "兩款應用程式都能從檔案夾或記憶卡匯入一場拍攝的照片。LightCraft 也能直接整理原位置的檔案，但我們尚未測試這裡提供的版本。"
+      "h": "7f90a3031304",
+      "t": "Lightroom 可以從檔案夾或記憶卡匯入。在 Agent-Native 的 LightCraft 中，請選擇 Import Photos 並選取檔案。在我們測試的 Mac 環境中，Import from Folder 無法使用。我們沒有測試記憶卡。"
     },
     "rev:lightcraft:note:light-and-color": {
       "h": "a813f4e38453",
@@ -621,12 +621,12 @@
       "t": "Adobe Lightroom 和 LightCraft 都能依照評分或相機等條件，自動挑選照片建立相簿。"
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "Lightroom 可以依日期、關鍵字或相機型號篩選。LightCraft 桌面版有「Keywords」和「By Date」檢視，但我們尚未測試網頁版的這些功能。"
+      "h": "d73fbd52acda",
+      "t": "LightCraft 會依日期將照片分組。我們新增了一個關鍵字並以此篩選，從 27 張照片中找到了唯一符合的照片。Lightroom 也可以依相機型號篩選。"
     },
     "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "LightCraft 桌面版有一鍵降噪功能，可處理大多數相機的 RAW 檔案，但不支援 Fujifilm X-Trans 檔案或 JPEG。除非您自行加入 AI 模型，否則它不會使用 AI 模型。Lightroom 和 LightCraft 也都有可手動調整的降噪滑桿。"
+      "h": "15533cb37ec6",
+      "t": "請使用 LightCraft 中的 Noise Reduction 滑桿。它在我們的匯出結果中減少了顆粒感。對於 JPEG，AI Denoise 呈灰色無法點選。在 RAW 照片上，將它設為 100 得到的檔案與關閉時完全相同。"
     },
     "rev:lightcraft:note:remove-objects": {
       "h": "f2ad300692c8",
@@ -649,16 +649,16 @@
       "t": "Adobe Lightroom 和 LightCraft 都能將相似照片分組，並找出模糊照片。LightCraft 無法辨識有人閉著眼睛。"
     },
     "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "LightCraft 桌面版需要額外下載檔案，才能尋找人臉並建議姓名。"
+      "h": "5df81aaa4fb4",
+      "t": "在 Agent-Native 的 LightCraft 中，Detect Faces 在我們的人像照片中沒有找到任何人。獨立桌面版需要額外下載檔案，才能建議姓名。"
     },
     "rev:lightcraft:note:move-a-classic-catalog": {
       "h": "affd8b942756",
       "t": "Lightroom 會保留智慧型集合、檔案夾結構和編輯記錄。LightCraft 桌面版會將智慧型集合轉成一般相簿，也可能改變已編輯照片的外觀。這裡提供的版本無法匯入 Lightroom 目錄。"
     },
     "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "向 Adobe 購買後包含的 Lightroom Classic 可以直接列印。LightCraft 桌面版可以編排頁面並儲存 PDF，供您列印。"
+      "h": "6b5202bfcf75",
+      "t": "Lightroom Classic 可以直接列印。我們在 Mac 上開啟了 LightCraft 的列印預覽，但沒有實際列印頁面，也沒有製作聯絡表。"
     },
     "rev:lightcraft:note:enlarge-with-ai": {
       "h": "499cb6d39184",

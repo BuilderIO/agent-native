@@ -31,9 +31,9 @@ export const photocraft: AppGuide = {
       "**PhotoCraft is free and open source, with no account required.** You can work offline on Mac, Windows and Linux.",
     ],
     bad: [
+      "**Brush size and hardness did nothing in the version you install here.** A quick curve still looked smooth. In the Mac app, a small hard brush left corners in tight loops.",
       "**Users report crashes while editing**, including when merging layers. Some also report slow menus and adjustments.",
       "**Cutouts and big removals take handwork.** A small star disappeared cleanly, but removing a bus left a rough patch to repair with the Clone Stamp.",
-      "**Fast strokes can look jagged in the Mac app.** A small hard brush left corners in tight loops. A quick curve in the web edition looked smooth. In the version you install here, the brush size and hardness controls didn’t change the stroke.",
     ],
   },
   edition: "Reviewed December 2026 · Early alpha",

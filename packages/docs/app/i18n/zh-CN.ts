@@ -7,7 +7,7 @@ const zhCN = {
     intro:
       "哪款应用能替代你现在用的应用？比较功能和支持的文件格式，看看哪些操作需要调整。",
     linkTitle: "{{product}} 的替代方案",
-    hub: "开源替代方案",
+    hub: "免费替代方案",
     title: "{{product}} 的开源替代方案",
     compareApps: "比较应用",
     guideTitle: "2027 年最好用的免费 {{product}} 替代方案",
@@ -644,6 +644,15 @@ const zhCN = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "按下快捷键开口说话，Handy 会把文字粘贴到你正在输入的位置。语音模型在你的电脑上运行。\n\n点按“Get”即可在搭载 Apple 芯片的 Mac 上安装 Handy。Handy 会请求麦克风和辅助功能权限，并在第一次听写前下载你选择的语音模型。\n\n语音片段和口述格式处理的是你从 Handy 历史记录粘贴的文本副本。片段会展开保存的短语。格式功能把“new line”和“new paragraph”变成换行。两者都不会改变听写时 Handy 输入的内容。",
+        features: {
+          "0": "直接在正在输入的应用中听写",
+          "1": "选择本地语音模型",
+          "2": "从历史记录复制最近的转写",
+        },
+      },
       openwhispr: {
         overview:
           "在写作时直接向当前应用听写，也可以把录音转成文字。选择本地语音识别模型，音频就不会离开电脑。你也可以连接云服务。\n\n在搭载 Apple 芯片的 Mac 上，点击“Get”即可安装 OpenWhispr。视频展示的是 Linux 版。\n\n我们用 Ribbon 转写了一段 10.7 秒的录音，导出的 SRT 字幕只覆盖了前 3 秒。",
@@ -1444,6 +1453,7 @@ const zhCN = {
     scrollMod: "让滚动条更容易拖动。",
     craftTagline: "{{product}} 的开源替代品",
     summaries: {
+      handy: "用电脑上的语音识别向任何应用听写。",
       openwhispr: "在本机听写或将录音转成文字。",
       meetily: "将会议录音转换为文字记录和摘要。",
       hex: "使用 Hex 将语音离线转换为文本。",
@@ -4517,6 +4527,8 @@ const zhCN = {
     levelFullSource: "完整源代码",
     levelExtensions: "扩展",
     levelSettings: "设置",
+    oneNoteImportUnavailable:
+      "Agent-Native 中的 NoteCraft 无法导入 OneNote 文件。",
     noImport: "仅测试打开 · 未导入",
     overallBreakdown: "{{app}} 综合评级的计算方式",
     scoreBreakdown: "{{app}} 目前得分的计算方式",
@@ -4529,6 +4541,8 @@ const zhCN = {
     otherFilesCount:
       "另一组 {{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
+    dueDateCount: "{{total}} 个任务中有 {{passed}} 个保留了正确的截止日期",
+    folderCopyCount: "{{total}} 个文件夹副本中有 {{passed}} 个与访达的副本一致",
     saveProjectCount: "{{passed}}/{{total}} 个项目，仅测保存保真度",
     openFormatCount: "{{passed}}/{{total}} · 仅测打开 {{format}} 文件",
     otherFormatCount: "{{passed}}/{{total}} 个不同的 {{format}} 文件，仅测打开",

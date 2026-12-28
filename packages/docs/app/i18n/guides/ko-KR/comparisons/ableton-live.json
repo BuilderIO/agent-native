@@ -5,8 +5,8 @@
       "t": "**루프에 맞춰 노래하시나요?** openDAW 웹사이트에서는 목소리를 녹음할 수 있지만 Get으로 설치하는 버전에는 그 기능이 빠져 있습니다."
     },
     "alt:ableton-live:quickTake": {
-      "h": "751c58031a70",
-      "t": "**openDAW**는 브라우저 루프 스케치와 수업에. **Helio**는 휴대폰에서 멜로디를 시작합니다. **Ableton Live**는 보컬 컴핑과 VST를 위해 남습니다."
+      "h": "7a8db4883418",
+      "t": "기본 내장 악기를 써 보려면 **openDAW**를 사용해 보세요. 보컬을 녹음하려면 웹사이트를 이용하세요. VST 파트는 오디오로 변환해 가져오세요."
     },
     "alt:ableton-live:overview": {
       "h": "b7d362996d65",
@@ -357,8 +357,8 @@
       "t": "**두 무료 앱 모두 Live Sets(.als)를 열지 못한다.** 완성된 사운드는 오디오로, 다시 쓰고 싶은 파트는 MIDI로 내보내라."
     },
     "alt:ableton-live:compat.table.caption": {
-      "h": "d9ea629efe59",
-      "t": "Helio에서는 빈 Live Set을 선택할 수는 있었지만 열지는 못했습니다. Live에서 내보낸 MIDI는 테스트하지 않았습니다."
+      "h": "b59dd3d8eeef",
+      "t": "Helio에서는 빈 Live Set을 선택할 수는 있었지만 열지는 못했습니다. Live에서 내보낸 짧은 MIDI 멜로디는 8개 음표가 모두 그대로 Helio에 불러와졌습니다."
     },
     "alt:ableton-live:compat.table.col[0]": {
       "h": "ef0fe3b2c1c6",
@@ -667,6 +667,18 @@
     "cmp:ableton-live:gridIntro": {
       "h": "8618928886f2",
       "t": "**Ableton Live만이 오디오 녹음, 테이크 컴핑, VST 플러그인을 하나의 스튜디오에서 제공합니다.** 세 앱 모두 음을 편집하고, 자동화를 그려 넣고, 완성된 믹스를 내보낼 수 있습니다.\n\nopenDAW는 브라우저에서 루프 실행과 오디오 워핑을 지원하지만, 녹음은 웹사이트에서만 가능하고 VST를 불러올 수 없습니다. Helio는 휴대전화에서 실행되고 컴퓨터에서는 VST를 호스팅하지만, 오디오 녹음이 아닌 MIDI 음을 다룹니다."
+    },
+    "orig:ableton-live:ch[0].fit": {
+      "h": "493756abe326",
+      "t": "Mac에서 곡을 만들 때, 무료이지만 오픈 소스는 아님"
+    },
+    "orig:ableton-live:ch[1].fit": {
+      "h": "c9f8231d8efe",
+      "t": "Windows, Mac, Linux에서 비트와 MIDI 작업용, 무료 오픈 소스"
+    },
+    "orig:ableton-live:ch[2].fit": {
+      "h": "ea7ef870748a",
+      "t": "VST 플러그인을 지원하는 풀 스튜디오용, 무료이지만 오픈 소스는 아님"
     }
   }
 }

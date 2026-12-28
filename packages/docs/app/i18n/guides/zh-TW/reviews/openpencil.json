@@ -249,8 +249,8 @@
       "t": "**你可以重用匯入的元件，但 OpenPencil 無法連接到 Figma 的團隊程式庫。** IT-Wallet 頁首仍提供 Color、Navigation 和 User Status 選項，並對五種字體發出警告。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "f5f1f0c4b737",
-      "t": "你可以套用現有的樣式，但無法建立新的文字或色彩樣式。若要在多個檔案間共用元件，請發佈 OpenPencil 程式庫，或繼續在 Figma 中使用團隊既有的程式庫。"
+      "h": "2cbed4bff895",
+      "t": "你可以套用現有的樣式，但無法建立新的文字或色彩樣式。請發佈 OpenPencil 程式庫，以便在這部電腦上重複使用元件。團隊共用的程式庫請保留在 Figma 中。"
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -317,8 +317,8 @@
       "t": "可以把我們的設計系統移到 OpenPencil 嗎？"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "6a59eafc9b91",
-      "t": "**您可以重用現有樣式，也可以為顏色和尺寸設定變數，但無法建立或編輯樣式。**Figma 的團隊程式庫無法連接，因此您需要發布 OpenPencil 程式庫，才能在不同檔案間分享部分內容。"
+      "h": "3d0cd643f1d1",
+      "t": "**您可以重用現有樣式，也可以為顏色和尺寸設定變數，但無法建立或編輯樣式。**Figma 的團隊程式庫無法連接。在此發布 OpenPencil 程式庫，即可在同一部電腦上的不同檔案間重用元件。"
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",
@@ -413,8 +413,8 @@
       "t": "OpenPencil 可以透過連結開啟即時協作空間，且不需要帳戶。我們尚未測試過，Agent-Native 版本也不支援此功能。"
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil 只有雲端服務中的檔案才有版本記錄功能，目前仍處於預覽階段。"
+      "h": "d2165fe7b8a8",
+      "t": "我們在 Agent-Native 安裝的 OpenPencil 中，沒有找到本機檔案的版本記錄功能。其雲端服務提供版本記錄的預覽功能。"
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",

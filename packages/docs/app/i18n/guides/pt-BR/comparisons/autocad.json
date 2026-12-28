@@ -5,8 +5,8 @@
       "t": "**Você pode manter o desenho e ainda perder partes das pranchas que precisa imprimir.** O que seu cliente vai receber quando trocar o AutoCAD?"
     },
     "alt:autocad:quickTake": {
-      "h": "fb6188fd7565",
-      "t": "**AutoCAD** para DWG editáveis e conjuntos de pranchas entre arquivos. **CADCraft** para plantas DXF solo. **LibreCAD** para uma folha gratuita que reutiliza símbolos."
+      "h": "bf02403a0f24",
+      "t": "Use o **CADCraft** para plantas em DXF entregues como PDF. Ele ainda está em pré-alfa. Mantenha o **AutoCAD** se um cliente precisar de um desenho editável de volta."
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",
@@ -21,8 +21,8 @@
       "t": "**Mantenha o desenho em DWG.** Quando um cliente quer um arquivo editável do AutoCAD de volta, você pode trabalhar no formato original. A ferramenta eTransmit da Autodesk empacota o desenho com seus arquivos vinculados."
     },
     "alt:autocad:orig.bad": {
-      "h": "a1e112a3a8ab",
-      "t": "**A assinatura acumula.** A Autodesk lista um assento nos EUA a $2,095 por ano ou $260 pago mensalmente. A Autodesk também oferece um teste de 15 dias."
+      "h": "4f8976bb24bb",
+      "t": "**A assinatura acumula.** Uma licença nos EUA custa $2,095 por ano. O AutoCAD LT, apenas em 2D, custa $540, e estudantes e professores elegíveis podem usar o AutoCAD gratuitamente."
     },
     "alt:autocad:orig.slides[0].alt": {
       "h": "9e414883459a",
@@ -45,8 +45,8 @@
       "t": "**Gerencie folhas entre desenhos.** O Sheet Set Manager da Autodesk agrupa as folhas de um projeto inteiro, mesmo quando vivem em arquivos separados."
     },
     "alt:autocad:orig.rev.bad[0]": {
-      "h": "a1e112a3a8ab",
-      "t": "**A assinatura acumula.** A Autodesk lista um assento nos EUA a $2,095 por ano ou $260 pago mensalmente. A Autodesk também oferece um teste de 15 dias."
+      "h": "4f8976bb24bb",
+      "t": "**A assinatura acumula.** Uma licença nos EUA custa $2,095 por ano. O AutoCAD LT, apenas em 2D, custa $540, e estudantes e professores elegíveis podem usar o AutoCAD gratuitamente."
     },
     "alt:autocad:orig.rev.bad[1]": {
       "h": "f5f426a6f921",
@@ -121,8 +121,8 @@
       "t": "**Mostre uma planta em escala.** O guia do CADCraft mostra como colocar uma vista em escala de um desenho em uma folha."
     },
     "alt:autocad:app:cadcraft.bad": {
-      "h": "d91eb9341d58",
-      "t": "**A versão que você recebe aqui precisa de DXF para desenhos do AutoCAD.** Ela não consegue abrir DWGs e não tem salvamento automático, então fechar a guia pode perder trabalho não salvo."
+      "h": "59c179a0cf89",
+      "t": "**Ainda está em pré-alfa, lançado pela primeira vez em outubro de 2026.** Os criadores desaconselham usá-lo em trabalhos para clientes."
     },
     "alt:autocad:app:cadcraft.slides[0].alt": {
       "h": "3bd69a56820d",
@@ -153,20 +153,20 @@
       "t": "**Preencha um painel sem cobrir os furos.** O padrão no nosso painel imprimiu em preto e continuou editável no DXF salvo."
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
+      "h": "59c179a0cf89",
+      "t": "**Ainda está em pré-alfa, lançado pela primeira vez em outubro de 2026.** Os criadores desaconselham usá-lo em trabalhos para clientes."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[1]": {
       "h": "d91eb9341d58",
       "t": "**A versão que você recebe aqui precisa de DXF para desenhos do AutoCAD.** Ela não consegue abrir DWGs e não tem salvamento automático, então fechar a guia pode perder trabalho não salvo."
     },
-    "alt:autocad:app:cadcraft.rev.bad[1]": {
+    "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
       "t": "**Desenhos vinculados precisam do aplicativo para desktop.** O aplicativo web rejeitou um anexo DWG e abriu um DXF vinculado em uma guia separada em vez de mostrá-lo na planta."
     },
-    "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "5a8bdf22aa2e",
-      "t": "**Estilos de plotagem do AutoCAD não são transferidos.** O CADCraft não consegue ler arquivos binários CTB ou STB, que controlam a aparência das linhas no papel."
-    },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
-      "h": "01a433e00a87",
-      "t": "Ele virou agora meu app diário para meus próprios projetos"
+      "h": "3a0a4972d5a8",
+      "t": "Menos recursos, com certeza, mas faz tudo de que preciso, exceto suporte para gravar .dwg. Ele virou agora meu app diário para meus próprios projetos, e espero que este seja o último ano em que pago minha licença do AutoCAD para trabalho comercial."
     },
     "alt:autocad:app:cadcraft.rev.q[0].source": {
       "h": "dd17cd69c905",
@@ -461,8 +461,8 @@
       "t": "Devo escolher QCAD Community ou LibreCAD para arquivos DWG?"
     },
     "alt:autocad:app:qcad.rev.qa[2].a": {
-      "h": "18b9d1b4811d",
-      "t": "**Nem o LibreCAD nem o QCAD Community abriram nossos DWGs.** Devolver um DWG exige outro aplicativo, como o AutoCAD."
+      "h": "a3942447af32",
+      "t": "**Nenhum dos dois abriu nossos DWGs.** O FAQ do LibreCAD indica o ODA File Converter gratuito. Converta o desenho para DXF, edite, converta de volta e confira o resultado no AutoCAD, se puder."
     },
     "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
       "h": "efd84f76d98e",
@@ -633,8 +633,8 @@
       "t": "Edite um bloco em qualquer destes apps e suas cópias atualizam. Isso se sustentou no LibreCAD e no QCAD Community no Linux. Só o AutoCAD pode criar blocos dinâmicos, embora o CADCraft consiga ajustar os existentes. O QCAD reserva atributos de bloco para o Professional."
     },
     "cmp:autocad:row:dimension-styles.note": {
-      "h": "af8ec5e25915",
-      "t": "O AutoCAD e o CADCraft salvam estilos de dimensão nomeados. O QCAD lista estilos de dimensão como recurso Professional. O LibreCAD define tamanho, unidades e precisão de dimensão para o desenho inteiro, sem estilos nomeados para alternar."
+      "h": "143809849a78",
+      "t": "O AutoCAD e o CADCraft salvam estilos de dimensão nomeados. No LibreCAD e no QCAD Community em um Mac, alterar a altura do texto atualizou as dimensões em todo o desenho. Nenhum dos dois permite alternar entre estilos nomeados."
     },
     "cmp:autocad:row:hatches.note": {
       "h": "b0ee7bc9cccf",
@@ -729,8 +729,8 @@
       "t": "Um usuário conseguiu abrir um DWG salvo pelo CADCraft no AutoCAD, mas só conseguiu alternar layouts uma vez. Outro relatou problemas para ler rótulos com o zoom afastado no CADCraft."
     },
     "cmp:autocad:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "Ele virou agora meu app diário para meus próprios projetos"
+      "h": "3a0a4972d5a8",
+      "t": "Menos recursos, com certeza, mas faz tudo de que preciso, exceto suporte para gravar .dwg. Ele virou agora meu app diário para meus próprios projetos, e espero que este seja o último ano em que pago minha licença do AutoCAD para trabalho comercial."
     },
     "cmp:autocad:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -827,6 +827,10 @@
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",
       "t": "Roteiro do CADCraft"
+    },
+    "alt:autocad:app:cadcraft.rev.bad[3]": {
+      "h": "5a8bdf22aa2e",
+      "t": "**Estilos de plotagem do AutoCAD não são transferidos.** O CADCraft não consegue ler arquivos binários CTB ou STB, que controlam a aparência das linhas no papel."
     }
   }
 }

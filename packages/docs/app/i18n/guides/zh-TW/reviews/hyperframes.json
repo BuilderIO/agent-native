@@ -285,8 +285,8 @@
       "t": "HyperFrames 能匯出透明背景的標題嗎？"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**可以匯出為 MOV 或 WebM。**將背景留空；如果要放進 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，請選擇 MOV。\n\nMP4 會填滿背景。我們自己只匯出過 MP4。"
+      "h": "14b46dc1eacd",
+      "t": "**可以，格式為 MOV 或 WebM。**將背景留空；如果要放進 Premiere Pro、Final Cut Pro 或 DaVinci Resolve，請選擇 MOV。\n\nMP4 會填滿背景。"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",

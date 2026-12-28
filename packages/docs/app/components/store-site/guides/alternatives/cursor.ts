@@ -149,7 +149,7 @@ export const cursorAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "What AI help do you get in VS Code (OSS)?",
-            a: "**Less than in Cursor, and you put it together yourself.** We couldn’t confirm whether the version Get installs includes Copilot, so check before switching if you rely on it. The free Twinny extension takes a Mistral, DeepSeek or OpenRouter key for suggestions as you type, though those providers may charge for use.",
+            a: "**GitHub Copilot is built in.** In the version based on code-server 4.150.0, we opened Copilot 0.78.0 and reached GitHub sign-in. We didn’t test suggestions or agent mode after sign-in. The free Twinny extension takes a Mistral, DeepSeek or OpenRouter key for suggestions as you type, though those providers may charge for use.",
             sources: [
               [
                 "The Agent-Native version",
@@ -299,7 +299,7 @@ export const cursorAlternatives: AlternativesGuide = {
       caption:
         "These editors work directly on your source files, so there’s no editor project to convert.",
     },
-    body: "**Cursor Tab and cloud agents stay in Cursor.** Neither moves to the other editors.",
+    body: "**Moving to Microsoft’s VS Code?** Export your Cursor profile to a local file. In VS Code, open Profiles, choose Import Profile and switch to the new profile. The theme, settings and both custom shortcuts came across, but Cursor’s Remote Containers extension didn’t. Install Microsoft’s Dev Containers separately if you need it.\n\nThe VS Code (OSS) edition in Agent-Native uses Open VSX. Check that catalog for the extensions you need. Cursor Tab and cloud agents stay in Cursor.",
     evidence: {
       label: "Zed on shortcuts",
       href: "https://zed.dev/docs/key-bindings",

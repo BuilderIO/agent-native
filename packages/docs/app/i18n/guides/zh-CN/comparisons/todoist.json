@@ -9,8 +9,8 @@
       "t": "按小时收费或围着估时排一天选 **Super Productivity**。在自己服务器共享项目用 **Vikunja**。已共享的手机清单留给 **Todoist**。"
     },
     "alt:todoist:overview": {
-      "h": "2698b613d1bc",
-      "t": "Super Productivity 为每一天加了计时器和计划，而且把你的任务保存在你自己的设备上。Vikunja 支持与其他人共享项目。\n\nSuper Productivity 的官方 Mac 应用保留了我们的截止日期。在我们的 Store 版本中无法打开 Todoist 导入工具。当我们使用 CSV 文件时，Vikunja 丢失了六个日期中的四个。"
+      "h": "685a3450b06d",
+      "t": "Super Productivity 为每一天加了计时器和计划，而且把你的任务保存在你自己的设备上。Vikunja 支持与其他人共享项目。\n\nSuper Productivity 的官方 Mac 应用保留了我们的截止日期。在我们的 Store 版本中无法打开 Todoist 导入工具。当我们使用 CSV 文件时，六个截止日期没有一个正确导入 Vikunja。"
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -277,8 +277,8 @@
       "t": "Vikunja 能导入我的 Todoist 账户吗？"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "bf21e449fa65",
-      "t": "在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们改试了 CSV。即使在我们匹配了各列之后，部分截止日期依然消失了，且优先级被颠倒了。"
+      "h": "faac644a9280",
+      "t": "在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们改试了 CSV。即使在我们匹配了各列之后，仍没有一个截止日期正确导入，且优先级被颠倒了。部分损失源于 Todoist 的导出。"
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -325,8 +325,8 @@
       "t": "能带走 Todoist 项目和任务吗？"
     },
     "alt:todoist:compat.body": {
-      "h": "c7108360560e",
-      "t": "**在 Vikunja 中，七个任务变成了十一行。** 六个截止日期中只有两个得以保留，且优先级被颠倒了。我们没有测试 Vikunja 的直接 Todoist 导入器。"
+      "h": "870fd3c9585a",
+      "t": "**在 Vikunja 中，七个任务变成了十一行。** 六个截止日期没有一个正确导入，且优先级被颠倒了。我们没有测试 Vikunja 的直接 Todoist 导入器。"
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +365,8 @@
       "t": "需要设置"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "d41f2804a855",
-      "t": "部分日期丢失"
+      "h": "91dea5418caf",
+      "t": "截止日期丢失或错误"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "800ebbe02ba6",
@@ -557,8 +557,8 @@
       "t": "我可以把任务从 Todoist 迁出吗？"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "2de71340c55a",
-      "t": "**从官方渠道下载 Super Productivity 以从 Todoist 导入。** 导入工具在我们的 Store 版本中无法打开。它需要 Todoist 设置中的密钥，且无法读取 CSV 文件。我们的任务、日期和子任务都成功导入了。\n\n在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们的 CSV 导入丢失了六个截止日期中的四个。"
+      "h": "19db2e85b706",
+      "t": "**从官方渠道下载 Super Productivity 以从 Todoist 导入。** 导入工具在我们的 Store 版本中无法打开。它需要 Todoist 设置中的密钥，且无法读取 CSV 文件。我们的任务、日期和子任务都成功导入了。\n\n在自建服务器上，Vikunja 的 Todoist 导入器默认处于关闭状态。服务器管理员需要向 Todoist 注册并将其启用。我们的 CSV 导入中，六个截止日期没有一个正确导入。"
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -727,6 +727,14 @@
     "cmp:todoist:add[0].gn[Vikunja]": {
       "h": "c598082be917",
       "t": "此评级涵盖打开、重新加载和搜索一个有 3,000 个任务的项目。Vikunja 的服务器在本地运行。"
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "适合免费的简单清单和提醒；它不是开源软件"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "适合任务和日历视图，免费支持最多 9 个清单、每个清单 99 项任务；它不是开源软件"
     }
   }
 }

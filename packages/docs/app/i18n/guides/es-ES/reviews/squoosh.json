@@ -93,8 +93,8 @@
       "t": "Una imagen ficticia llamada harbor-photo.png abierta en Squoosh. Al activar Resize y cambiar Width de 640 a 320, Height pasa a 240 y el archivo resultante baja de 3.83 kB a 1.91 kB. Al desactivar Resize, se restaura el tamaño inicial."
     },
     "rev:squoosh:perf": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE terminó los tres trabajos más rápido pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos. Comprimió el JPEG en 1.1 segundos, frente a los 3.2 segundos de Squoosh y los 25.1 segundos de TinyPNG. TinyPNG superó a Squoosh con el PNG, 5.3 segundos frente a 6.8. La prueba anterior cubría solo la conversión, dejaba fuera a TinyPNG y dio a MAZANOKE una nota más baja por lo lenta que era su exportación a PNG."
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh comprimió el JPEG mucho antes que TinyPNG**, mientras que TinyPNG fue un poco más rápido con el PNG. MAZANOKE fue el más rápido en los tres trabajos, pero generó los JPEG más grandes. TinyPNG generó los más pequeños. Los ajustes de calidad fueron distintos."
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

@@ -405,8 +405,8 @@
       "t": "Une machine à peindre verte avec des pots de couleur dans Substance 3D Painter, les matériaux à gauche et les calques à droite"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter.** Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
+      "h": "5af73ca64382",
+      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter** sur un Mac, où Painter effectue le précalcul sur le processeur. Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "b03eaf939d88",
@@ -521,8 +521,8 @@
       "t": "**Des défauts de jeunesse.** Un utilisateur a eu du mal à trouver des commandes importantes du pinceau, et un autre a rencontré des plantages au démarrage sous Windows avant qu’une mise à jour ultérieure ne supprime une vérification de mémoire suspectée."
     },
     "cmp:substance-3d-painter:trial.summary": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter.** Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
+      "h": "5af73ca64382",
+      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter** sur un Mac, où Painter effectue le précalcul sur le processeur. Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
     },
     "cmp:substance-3d-painter:trial.method": {
       "h": "4447209bf69a",

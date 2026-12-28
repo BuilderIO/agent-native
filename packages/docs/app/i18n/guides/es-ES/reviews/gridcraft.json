@@ -81,16 +81,16 @@
       "t": "**Es gratis y funciona en Windows, Mac y Linux.** También hay una versión para navegador y puedes añadir mods, como uno que resalta los cambios entre dos hojas."
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**Actualiza antes de pegar tablas grandes.** En Agent-Native Desktop anterior a la versión 0.2.2395, Command-V puede omitir la mayoría de las filas sin mostrar ningún error."
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**Eliminar filas filtradas puede destruir datos.** Los creadores de GridCraft dicen que también se eliminan las filas ocultas. No elimines filas mientras haya un filtro activo."
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**La mayoría de los libros cambiaron de aspecto** aunque la edición se conservó. Un usuario tampoco pudo guardar un archivo CSV, ni siquiera con Guardar como."
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**Mantén los libros de equipo en Excel.** GridCraft no puede ejecutar macros de Excel, actualizar Power Query ni permitir que dos personas escriban en un mismo archivo."
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -121,8 +121,8 @@
       "t": "Homebrew incluye una nueva versión de Excel para Mac en cada uno de los 12 meses que comprobamos."
     },
     "rev:gridcraft:method[5][0]": {
-      "h": "bc88cb54302e",
-      "t": "Sustituimos dos de nuestros 20 libros originales después de la primera ronda. Una persona que no había visto ningún resultado eligió los nuevos, y todas las aplicaciones recibieron los mismos dos. Dos de los 20 son archivos de ejemplo que una biblioteca de software conserva para sus propias pruebas. Diez proceden de los sitios web de sus propios editores. Ocho son plantillas de una colección pública de otra persona, y solo podemos saber quién las creó por los propios archivos. Probamos la versión web de GridCraft, la que instalas aquí. Cambiamos una celda, guardamos una copia y la comprobamos en Excel para Mac. La nota de compatibilidad de archivos cuenta las copias que conservaron el cambio y se veían bien en ambas aplicaciones. La nota de Desarrollo de GridCraft abarca solo su primer mes completo, noviembre de 2026. En una prueba aparte, otra persona ejecutó "
+      "h": "d2ef1f778971",
+      "t": "Sustituimos dos de nuestros 20 libros originales después de la primera ronda. Una persona que no había visto ningún resultado eligió los nuevos, y todas las aplicaciones recibieron los mismos dos. Dos de los 20 son archivos de ejemplo que una biblioteca de software conserva para sus propias pruebas. Diez proceden de los sitios web de sus propios editores. Ocho son plantillas de una colección pública de otra persona, y solo podemos saber quién las creó por los propios archivos. Cambiamos una celda en la versión web de GridCraft, guardamos una copia y la comprobamos en Excel para Mac. El 28 de diciembre repetimos los cambios tanto en la versión web de los creadores de GridCraft como en la edición que instala Get. Las pantallas y las copias guardadas coincidieron en los 20 libros. La nota de compatibilidad de archivos cuenta las copias que conservaron el cambio y se veían bien en ambas aplicaciones. La nota de Desarrollo de GridCraft abarca solo su primer mes completo, noviembre de 2026. En una prueba aparte, otra persona ejecutó "
     },
     "rev:gridcraft:method[5][1]": {
       "h": "e0e77e8005c4",
@@ -855,6 +855,10 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "Pegar"
+    },
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**Mantén los libros de equipo en Excel.** GridCraft no puede ejecutar macros de Excel, actualizar Power Query ni permitir que dos personas escriban en un mismo archivo."
     }
   }
 }

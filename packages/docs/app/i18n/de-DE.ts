@@ -7,7 +7,7 @@ const deDE = {
     intro:
       "Welche App könnte deine bisherige ersetzen? Vergleiche Funktionen und Dateiformate und sieh nach, was sich für dich ändern würde.",
     linkTitle: "Alternativen zu {{product}}",
-    hub: "Open-Source-Alternativen",
+    hub: "Kostenlose Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",
     compareApps: "Apps vergleichen",
     guideTitle: "Die besten kostenlosen Alternativen zu {{product}} 2027",
@@ -698,6 +698,15 @@ const deDE = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "Drücken Sie ein Tastenkürzel, sprechen Sie, und Handy fügt Ihre Worte dort ein, wo Sie gerade schreiben. Das Sprachmodell läuft auf Ihrem Computer.\n\nÜber „Get“ installieren Sie Handy auf Macs mit Apple Chip. Handy fragt nach Zugriff auf Mikrofon und Bedienungshilfen und lädt vor dem ersten Diktat das gewählte Sprachmodell herunter.\n\nSprachbausteine und gesprochene Formatierung arbeiten mit einer Kopie von Text, den Sie aus dem Verlauf von Handy einfügen. Sprachbausteine ersetzen eine gespeicherte Wendung. Die Formatierung macht aus „new line“ und „new paragraph“ Umbrüche. Beides ändert nicht, was Handy während des Diktierens schreibt.",
+        features: {
+          "0": "Direkt in die App diktieren, in der Sie schreiben",
+          "1": "Ein lokales Sprachmodell wählen",
+          "2": "Ein aktuelles Transkript aus dem Verlauf kopieren",
+        },
+      },
       openwhispr: {
         overview:
           "Diktieren Sie direkt in der App, in der Sie schreiben, oder wandeln Sie eine Aufnahme in Text um. Mit einem lokalen Sprachmodell bleibt die Aufnahme auf Ihrem Computer. Alternativ können Sie einen Cloud-Dienst verbinden.\n\nÜber „Get“ installieren Sie OpenWhispr auf Macs mit Apple Chip. Das Video zeigt die Linux-App.\n\nAls wir eine 10,7 Sekunden lange Aufnahme mit Ribbon transkribierten, deckte der exportierte SRT-Untertitel nur die ersten drei Sekunden ab.",
@@ -1598,6 +1607,7 @@ const deDE = {
     scrollMod: "Scrollleisten leichter greifen.",
     craftTagline: "Open-Source-Alternative zu {{product}}",
     summaries: {
+      handy: "Mit Spracherkennung auf Ihrem Computer in jede App diktieren.",
       openwhispr: "Text diktieren oder eine Aufnahme lokal transkribieren.",
       meetily:
         "Verwandeln Sie eine Besprechungsaufnahme in ein Transkript und eine Zusammenfassung.",
@@ -4836,6 +4846,8 @@ const deDE = {
     levelFullSource: "Voller Quellcode",
     levelExtensions: "Erweiterungen",
     levelSettings: "Einstellungen",
+    oneNoteImportUnavailable:
+      "NoteCraft in Agent-Native konnte keine OneNote-Dateien importieren.",
     noImport: "Nur geöffnet · kein Import",
     overallBreakdown: "So setzt sich die Gesamtnote von {{app}} zusammen",
     scoreBreakdown:
@@ -4848,6 +4860,10 @@ const deDE = {
     openingCount: "{{passed}} von {{total}} Dateien · Nur Öffnen",
     otherFilesCount: "{{passed}} von {{total}} anderen Dateien · Nur Öffnen",
     fileCount: "{{passed}} von {{total}} Dateien",
+    dueDateCount:
+      "{{passed}} von {{total}} Aufgaben behielten das richtige Fälligkeitsdatum",
+    folderCopyCount:
+      "{{passed}} von {{total}} Ordnerkopien stimmten mit denen von Finder überein",
     saveProjectCount: "{{passed}} von {{total}} Projekten, nur Speichertreue",
     openFormatCount:
       "{{passed}} von {{total}} · nur Öffnen von {{format}}-Dateien",

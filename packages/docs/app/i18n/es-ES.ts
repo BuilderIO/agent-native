@@ -7,7 +7,7 @@ const esES = {
     intro:
       "¿Qué app podría sustituir a la que usas? Compara funciones y formatos de archivo y descubre qué tendrías que hacer de otra manera.",
     linkTitle: "Alternativas a {{product}}",
-    hub: "Alternativas de código abierto",
+    hub: "Alternativas gratuitas",
     title: "Alternativas de código abierto a {{product}}",
     compareApps: "Comparar las apps",
     guideTitle: "Las mejores alternativas gratis a {{product}} en 2027",
@@ -699,6 +699,15 @@ const esES = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "Pulsa un atajo, habla y Handy pega tus palabras donde estés escribiendo. El modelo de voz se ejecuta en tu ordenador.\n\nGet instala Handy en Macs con Apple silicon. Handy pide acceso al micrófono y a accesibilidad, y descarga el modelo de voz que elijas antes del primer dictado.\n\nLos fragmentos de voz y el formato hablado trabajan sobre una copia del texto que pegas desde el historial de Handy. Los fragmentos sustituyen una frase guardada. El formato convierte “new line” y “new paragraph” en saltos. Ninguno cambia lo que Handy escribe mientras dictas.",
+        features: {
+          "0": "Dicta en la app en la que estás escribiendo",
+          "1": "Elige un modelo de voz local",
+          "2": "Copia una transcripción reciente del historial",
+        },
+      },
       openwhispr: {
         overview:
           "Dicta directamente en la aplicación en la que escribes o convierte una grabación en texto. Elige un modelo de reconocimiento de voz local para que el audio se quede en tu ordenador o conecta un servicio en la nube.\n\n«Get» instala OpenWhispr en los Mac con chip de Apple. El vídeo muestra la aplicación para Linux.\n\nCuando transcribimos una grabación de 10,7 segundos con Ribbon, el subtítulo exportado en formato SRT solo cubría los tres primeros segundos.",
@@ -1597,6 +1606,8 @@ const esES = {
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     craftTagline: "Alternativa de código abierto a {{product}}",
     summaries: {
+      handy:
+        "Dicta en cualquier app con reconocimiento de voz en tu ordenador.",
       openwhispr: "Dicta texto o transcribe una grabación en tu equipo.",
       meetily:
         "Convierte una grabación de reunión en una transcripción y un resumen.",
@@ -4822,6 +4833,8 @@ const esES = {
     levelFullSource: "Código fuente completo",
     levelExtensions: "Extensiones",
     levelSettings: "Ajustes",
+    oneNoteImportUnavailable:
+      "NoteCraft en Agent-Native no pudo importar archivos de OneNote.",
     noImport: "Solo apertura · sin importación",
     overallBreakdown: "Cómo se calcula la nota general de {{app}}",
     scoreBreakdown: "Cómo se calcula por ahora la puntuación de {{app}}",
@@ -4834,6 +4847,10 @@ const esES = {
     otherFilesCount:
       "{{passed}} de {{total}} archivos distintos · Solo apertura",
     fileCount: "{{passed}} de {{total}} archivos",
+    dueDateCount:
+      "{{passed}} de {{total}} tareas conservaron la fecha de vencimiento correcta",
+    folderCopyCount:
+      "{{passed}} de {{total}} copias de carpetas coincidieron con las de Finder",
     saveProjectCount:
       "{{passed}} de {{total}} proyectos, solo fidelidad de guardado",
     openFormatCount:

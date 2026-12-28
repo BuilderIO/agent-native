@@ -21,8 +21,8 @@
       "t": "¿Qué le resultará familiar de Premiere Pro?"
     },
     "rev:filmcraft:body": {
-      "h": "871e4711a257",
-      "t": "**Tus hábitos básicos de montaje se trasladan.** El clip fuente y tu edición aparecen uno junto al otro encima de la línea de tiempo, como en Premiere, y las teclas que usas para recortar, como Q y W, son las mismas. Los ajustes de efectos de un clip se abren en una pestaña junto a su origen, como se muestra aquí.\n\n**No esperarás mucho para encontrar una toma.** En la app para Mac apenas esperas la imagen mientras saltas por una edición HD. No hemos cronometrado la versión que instalas aquí."
+      "h": "fae4c1c77a83",
+      "t": "**Tus hábitos básicos de montaje se trasladan.** El clip fuente y tu edición aparecen uno junto al otro encima de la línea de tiempo, como en Premiere, y las teclas que usas para recortar, como Q y W, son las mismas. Los ajustes de efectos de un clip se abren en una pestaña junto a su origen, como se muestra aquí.\n\n**No esperarás mucho para encontrar una toma.** En la app para Mac apenas esperas la imagen mientras saltas por una edición HD, pero exportar a ProRes fue muy lento. No hemos cronometrado la versión que instalas aquí."
     },
     "rev:filmcraft:result": {
       "h": "5a2dac7514df",
@@ -631,6 +631,10 @@
     "rev:filmcraft:quickTake": {
       "h": "46930753380c",
       "t": "Empieza un corte nuevo en **FilmCraft** si necesitas subtítulos editables. Get instala la edición web mostrada por separado de la app para Mac."
+    },
+    "rev:filmcraft:v.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**Puede detenerse durante trabajos en 4K.** FilmCraft se detuvo dos veces con clips en 4K, una de ellas al final de una exportación."
     }
   }
 }

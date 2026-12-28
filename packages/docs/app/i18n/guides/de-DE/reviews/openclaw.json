@@ -41,8 +41,8 @@
       "t": "**Die Version, die Sie hier installieren, schaltet Zeitpläne und Chat-Apps aus; der eigene Download von OpenClaw enthält beides.** Manus beschreibt, wie Sie Folien und Websites in der App bearbeiten. In der Anleitung zu OpenClaw ist kein vergleichbarer Editor zu finden."
     },
     "rev:openclaw:takeaway": {
-      "h": "b2c948461aa5",
-      "t": "**Wählen Sie die vollständige Version von OpenClaw, wenn Sie wiederkehrende Aufgaben selbst verwalten möchten.** Die Kosten für gehostete Modelle variieren stark je nach Modell, von etwa 25¢ pro Woche bei einem kostengünstigen Modell bis zu etwa $500 am ersten Tag eines Nutzers mit einem teuren Modell.\n\n**Bleiben Sie bei Manus, wenn Ihre Arbeit weiterlaufen muss, während Ihr Laptop schläft**, und Sie keinen anderen eingeschalteten Computer haben. Manus führt sie in der Cloud aus."
+      "h": "ef68ba2bdb75",
+      "t": "**Wählen Sie den eigenen Download von OpenClaw für wiederkehrende Aufgaben.** Die Agent-Native-Edition deaktiviert Zeitpläne. Die Kosten für gehostete Modelle variieren stark je nach Modell, von etwa 25¢ pro Woche bei einem kostengünstigen Modell bis zu etwa $500 am ersten Tag eines Nutzers mit einem teuren Modell.\n\n**Bleiben Sie bei Manus, wenn Ihre Arbeit weiterlaufen muss, während Ihr Laptop schläft**, und Sie keinen anderen eingeschalteten Computer haben. Manus führt sie in der Cloud aus."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",
@@ -341,8 +341,8 @@
       "t": "Ist OpenClaw sicher?"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "66f3b810f349",
-      "t": "**Nutzen Sie einen separaten Computer oder ein separates Benutzerkonto und geben Sie nur die benötigten Dateien frei.** „Read only“ blockiert laut Dokumentation Dateiänderungen und Befehle in diesem Chat, während geplante Aufgaben separate Berechtigungen verwenden."
+      "h": "cb6a1888f797",
+      "t": "**Nutzen Sie einen separaten Computer oder ein separates Benutzerkonto und geben Sie nur die benötigten Dateien frei.** Lesen Sie jeden Drittanbieter-Skill, bevor Sie ihn aktivieren. Er kann Skripte enthalten. „Read only“ blockiert laut Dokumentation Dateiänderungen und Befehle in diesem Chat, während geplante Aufgaben separate Berechtigungen verwenden."
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",

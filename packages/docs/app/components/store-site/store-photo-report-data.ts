@@ -316,6 +316,7 @@ export function featureReport(
                 (slug === "figma" && ["shapes", "pdf"].includes(id))
               ? [0]
               : [];
+      if (slug === "photoshop" && id === "smart-filters") tested.push(2);
       if (
         gimp &&
         [

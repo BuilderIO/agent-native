@@ -9,8 +9,8 @@
       "t": "檢查日期：2026 年 12 月 · T3 Code 0.1.17 (Beta) · Mac、Windows 和 Linux"
     },
     "rev:t3:intro": {
-      "h": "1241838f7065",
-      "t": "T3 Code 是 coding agent 的免費收件匣，也有手機 App，讓您不在電腦旁時也能查看進度。**合上筆電後，工作要怎麼繼續？**"
+      "h": "cc64a89e0283",
+      "t": "T3 Code 是 coding agent 的免費收件匣，也有手機 App，讓您不在電腦旁時也能查看進度。我們製作的 Agent-Native Desktop 是以 T3 Code 為基礎打造。**合上筆電後，工作要怎麼繼續？**"
     },
     "rev:t3:choice": {
       "h": "1bacb52c602f",
@@ -45,8 +45,8 @@
       "t": "兩款 App 都能讓你並行執行代理、檢查修改內容並合併提取請求。**你會少了 Conductor Cloud。** 如果你想在工作執行期間闔上筆電，就得在另一台保持開機的電腦或伺服器上執行 T3 Code。"
     },
     "rev:t3:takeaway": {
-      "h": "c511634880e0",
-      "t": "**如果您使用 Windows 或 Linux、使用 Android 手機，或想要一款可以自行修改的開源 App，請改用 T3 Code。**\n\n**如果您想讓代理程式在雲端執行，不必照看電腦，或喜歡有人幫您整理合併前的最後步驟，請繼續使用 Conductor。**\n\n兩款 App 在自己的電腦上都免費，您可以先試用 T3 Code 一週再決定。\n\n我們製作的 Agent-Native Desktop 是以 T3 Code 為基礎打造。"
+      "h": "f5dd9d0d9863",
+      "t": "**如果您使用 Windows 或 Linux**、使用 Android 手機，或想要一款可以自行修改的開源 App，請改用 T3 Code。\n\n**如果您想讓代理程式在雲端執行**，不必照看電腦，或喜歡有人幫您整理合併前的最後步驟，請繼續使用 Conductor。\n\n兩款 App 在自己的電腦上都免費，您可以先試用 T3 Code 一週再決定。"
     },
     "rev:t3:activity": {
       "h": "f49a95f4f536",

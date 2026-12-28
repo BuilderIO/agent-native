@@ -3,7 +3,7 @@ const enUS = {
     intro:
       "Which app could replace the one you use now? Compare features, file support and what you’d have to do differently.",
     linkTitle: "{{product}} alternatives",
-    hub: "Open-source alternatives",
+    hub: "Free alternatives",
     title: "Open-source alternatives to {{product}}",
     compareApps: "Compare the apps",
     guideTitle: "Best free {{product}} alternatives in 2027",
@@ -704,6 +704,15 @@ const enUS = {
           "0": "Paste dictated text at the cursor",
           "1": "Remove filler words",
           "2": "Add names to your vocabulary",
+        },
+      },
+      handy: {
+        overview:
+          "Press a shortcut, speak, and Handy pastes your words where you’re typing. The speech model runs on your computer.\n\nGet installs Handy on Macs with Apple silicon. Handy asks for microphone and accessibility access, and downloads the speech model you choose before your first dictation.\n\nVoice snippets and Spoken formatting work on a copy of text you paste from Handy’s History. Snippets expand a saved phrase. Formatting turns “new line” and “new paragraph” into breaks. Neither one changes what Handy types while you dictate.",
+        features: {
+          "0": "Dictate into the app you’re typing in",
+          "1": "Choose a local speech model",
+          "2": "Copy a recent transcript from History",
         },
       },
       openwhispr: {
@@ -1578,6 +1587,7 @@ const enUS = {
     summaries: {
       hex: "Turn speech into text offline with Hex.",
       meetily: "Turn a meeting recording into a transcript and summary.",
+      handy: "Dictate into any app with speech recognition on your computer.",
       openwhispr: "Dictate text or transcribe a recording locally.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
@@ -4742,6 +4752,8 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    dueDateCount: "{{passed}} of {{total}} tasks kept the right due date",
+    folderCopyCount: "{{passed}} of {{total}} folder copies matched Finder",
     saveProjectCount: "{{passed}} of {{total}} projects, save fidelity only",
     openFormatCount: "{{passed}} of {{total}} · opening {{format}} files only",
     otherFormatCount:
@@ -4757,6 +4769,8 @@ const enUS = {
       "This separate test doesn’t count toward Overall or the rankings.",
     quickTake: "Quick take",
     bookmarkCount: "{{passed}} of {{total}} bookmarks",
+    oneNoteImportUnavailable:
+      "NoteCraft in Agent-Native couldn’t import OneNote files.",
     noImport: "Opening only · no import",
     overallBreakdown: "How {{app}}’s overall grade adds up",
     scoreBreakdown: "How {{app}}’s score adds up for now",

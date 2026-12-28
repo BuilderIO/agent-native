@@ -105,8 +105,8 @@
       "t": "Appareil photo en gris dans le mode de cuisson de TextureCraft, avec une liste de cartes à cuire à gauche"
     },
     "rev:texturecraft:perf": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter.** Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
+      "h": "5af73ca64382",
+      "t": "**TextureCraft a créé un projet et précalculé ses maps plus vite que Substance 3D Painter** sur un Mac, où Painter effectue le précalcul sur le processeur. Painter a exporté les textures en environ deux fois moins de temps.\n\nLa note de vitesse concerne l’application Mac de TextureCraft, version 0.7.4. Get ouvre la version web, 0.7.3, qui n’a pas encore de note de vitesse."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",

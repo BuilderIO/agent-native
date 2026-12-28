@@ -9,8 +9,8 @@
       "t": "Wähle **Super Productivity** für Stundenabrechnung und Planung nach Schätzungen. Nutze **Vikunja** für geteilte Projekte auf deinem eigenen Server. Behalte **Todoist** für bereits geteilte Handy-Listen."
     },
     "alt:todoist:overview": {
-      "h": "2698b613d1bc",
-      "t": "Super Productivity fügt einen Timer und einen Plan für jeden Tag hinzu und behält Ihre Aufgaben auf Ihren eigenen Geräten. Vikunja unterstützt gemeinsam genutzte Projekte mit anderen Personen.\n\nDie offizielle Mac-App von Super Productivity behielt unsere Fälligkeitstermine bei. Der Todoist-Importer öffnete sich in unserer Store-Version nicht. Vikunja verlor vier von sechs Terminen, als wir eine CSV-Datei verwendeten."
+      "h": "685a3450b06d",
+      "t": "Super Productivity fügt einen Timer und einen Plan für jeden Tag hinzu und behält Ihre Aufgaben auf Ihren eigenen Geräten. Vikunja unterstützt gemeinsam genutzte Projekte mit anderen Personen.\n\nDie offizielle Mac-App von Super Productivity behielt unsere Fälligkeitstermine bei. Der Todoist-Importer öffnete sich in unserer Store-Version nicht. Mit einer CSV-Datei kam in Vikunja keiner von sechs Fälligkeitsterminen richtig an."
     },
     "alt:todoist:orig.intro": {
       "h": "4f0866e2d21c",
@@ -277,8 +277,8 @@
       "t": "Kann Vikunja mein Todoist-Konto importieren?"
     },
     "alt:todoist:app:vikunja.rev.qa[0].a": {
-      "h": "bf21e449fa65",
-      "t": "Auf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Wir haben stattdessen CSV ausprobiert. Selbst nachdem wir die Spalten zugeordnet hatten, verschwanden einige Fälligkeitstermine und Prioritäten wurden umgekehrt."
+      "h": "faac644a9280",
+      "t": "Auf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Wir haben stattdessen CSV ausprobiert. Selbst nachdem wir die Spalten zugeordnet hatten, kam kein Fälligkeitstermin richtig an und die Prioritäten wurden umgekehrt. Ein Teil des Verlusts liegt am Export von Todoist."
     },
     "alt:todoist:app:vikunja.rev.qa[0].sources[0]": {
       "h": "77254703d0be",
@@ -325,8 +325,8 @@
       "t": "Kann ich meine Todoist-Projekte und Aufgaben mitbringen?"
     },
     "alt:todoist:compat.body": {
-      "h": "c7108360560e",
-      "t": "**Aus sieben Aufgaben wurden elf Zeilen in Vikunja.** Nur zwei von sechs Fälligkeitsterminen blieben erhalten, und die Prioritäten wurden umgekehrt. Wir haben Vikunjas direkten Todoist-Importer nicht getestet."
+      "h": "870fd3c9585a",
+      "t": "**Aus sieben Aufgaben wurden elf Zeilen in Vikunja.** Keiner von sechs Fälligkeitsterminen kam richtig an, und die Prioritäten wurden umgekehrt. Wir haben Vikunjas direkten Todoist-Importer nicht getestet."
     },
     "alt:todoist:compat.evidence": {
       "h": "9b0137d3a04b",
@@ -365,8 +365,8 @@
       "t": "Einrichtung erforderlich"
     },
     "alt:todoist:compat.table.row[1].c[1]": {
-      "h": "d41f2804a855",
-      "t": "Einige Termine gingen verloren"
+      "h": "91dea5418caf",
+      "t": "Termine verloren oder falsch"
     },
     "alt:todoist:compat.table.row[1].c[2]": {
       "h": "800ebbe02ba6",
@@ -557,8 +557,8 @@
       "t": "Kann ich meine Aufgaben aus Todoist übertragen?"
     },
     "cmp:todoist:qa[2][1]": {
-      "h": "2de71340c55a",
-      "t": "**Laden Sie Super Productivity vom Entwickler herunter, um aus Todoist zu importieren.** Der Importer öffnete sich in unserer Store-Version nicht. Er benötigt einen Schlüssel aus den Einstellungen von Todoist und kann keine CSV-Dateien lesen. Unsere Aufgaben, Termine und die Teilaufgabe wurden übernommen.\n\nAuf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Unser CSV-Import verlor vier von sechs Fälligkeitsterminen."
+      "h": "19db2e85b706",
+      "t": "**Laden Sie Super Productivity vom Entwickler herunter, um aus Todoist zu importieren.** Der Importer öffnete sich in unserer Store-Version nicht. Er benötigt einen Schlüssel aus den Einstellungen von Todoist und kann keine CSV-Dateien lesen. Unsere Aufgaben, Termine und die Teilaufgabe wurden übernommen.\n\nAuf einem selbst gehosteten Server ist der Todoist-Importer von Vikunja standardmäßig deaktiviert. Der Serveradministrator muss ihn bei Todoist registrieren und aktivieren. Bei unserem CSV-Import kam keiner von sechs Fälligkeitsterminen richtig an."
     },
     "cmp:todoist:qa[2][2]": {
       "h": "f34268e42a88",
@@ -727,6 +727,14 @@
     "cmp:todoist:add[0].gn[Vikunja]": {
       "h": "c598082be917",
       "t": "Diese Note betrifft das Öffnen, Neuladen und Durchsuchen eines Projekts mit 3,000 Aufgaben. Der Server von Vikunja lief lokal."
+    },
+    "orig:todoist:ch[0].fit": {
+      "h": "00a6325c05d9",
+      "t": "für kostenlose, einfache Listen und Erinnerungen; nicht Open Source"
+    },
+    "orig:todoist:ch[1].fit": {
+      "h": "fc0de212854a",
+      "t": "für Aufgaben und Kalenderansichten, kostenlos bis zu 9 Listen mit je 99 Aufgaben; nicht Open Source"
     }
   }
 }

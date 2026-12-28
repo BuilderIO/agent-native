@@ -349,7 +349,7 @@ export const todoist: GuideData = {
     ],
     [
       "Can I move my tasks out of Todoist?",
-      "**Download Super Productivity from its maker to import from Todoist.** The importer didn’t open in our Store version. It needs a key from Todoist’s settings and can’t read CSV files. Our tasks, dates and subtask came across.\n\nOn a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. Our CSV import lost four of six due dates.",
+      "**Download Super Productivity from its maker to import from Todoist.** The importer didn’t open in our Store version. It needs a key from Todoist’s settings and can’t read CSV files. Our tasks, dates and subtask came across.\n\nOn a self-hosted server, Vikunja’s Todoist importer is off by default. The server administrator needs to register it with Todoist and enable it. Our CSV import got none of six due dates right.",
       "How to switch from Todoist to Super Productivity",
       "https://super-productivity.com/compare/todoist-vs-super-productivity/",
     ],

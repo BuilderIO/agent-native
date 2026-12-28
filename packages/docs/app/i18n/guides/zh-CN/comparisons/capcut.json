@@ -5,8 +5,8 @@
       "t": "**渐进减速可能在 FilmCraft 中消失。** 发送剪辑前，请在导出中检查速度变化。"
     },
     "alt:capcut:quickTake": {
-      "h": "d70daabeca0b",
-      "t": "**Concat** 在你的设备上制作带字幕短片。**Kdenlive** 适合需要镜头间色彩一致的访谈。**CapCut** 留给 iPhone 剪辑和手机模板。"
+      "h": "d24bd0bcdc7e",
+      "t": "**Concat** 在你的设备上制作带字幕短片。**Kdenlive** 适合需要镜头间色彩一致的访谈。如需手机剪辑和模板，请继续使用 **CapCut**。"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -37,8 +37,8 @@
       "t": "**无论在哪里编辑，都可以添加字幕。** CapCut 在手机、电脑和网页端都支持自动字幕。在桌面端和网页端，你还可以导入字幕文件。"
     },
     "alt:capcut:orig.rev.bad[0]": {
-      "h": "93bc9ab00622",
-      "t": "**一个 Pro 特效就可能拖慢导出流程。** 编辑时可以试用付费工具，但导出前必须移除或替换这些工具，或者升级方案。在 Mac 上未登录状态下，CapCut 免费生成了字幕，但导出带字幕的视频需要 Pro。"
+      "h": "b03813309e4e",
+      "t": "**一个 Pro 特效就可能拖慢导出流程。** 编辑时可以试用付费工具，但导出前必须移除或替换这些工具，或者升级方案。在 Mac 上，CapCut 可以免费生成字幕，但导出带字幕的视频可能需要 Pro。"
     },
     "alt:capcut:orig.rev.bad[1]": {
       "h": "bbd3152b63a8",
@@ -77,8 +77,8 @@
       "t": "免费导出的 4K 视频会带水印吗？"
     },
     "alt:capcut:orig.rev.qa[0].a": {
-      "h": "e2321569d1ed",
-      "t": "**网页版或许可以。** CapCut 表示，免费的 4K 网页导出可能带水印或较低码率，其桌面说明没有讲清哪个套餐涵盖 4K。在未登录状态下，我们在 Mac 上导出了 1080p 和 4K 的普通片段，没有水印或片尾卡片。"
+      "h": "7ac6f38a6e79",
+      "t": "**在网页版上，免费的 4K 导出可能带有水印**或较低的码率。在 Mac 上，我们的普通 4K 片段免费导出，没有水印或片尾卡片。"
     },
     "alt:capcut:orig.rev.qa[0].sources[0]": {
       "h": "bea54fec8697",
@@ -93,8 +93,8 @@
       "t": "怎样只保存我的字幕？"
     },
     "alt:capcut:orig.rev.qa[1].a": {
-      "h": "c523597f743b",
-      "t": "**在桌面版中，打开 Export，查找 Captions 或 Caption export。** 当我们在未登录状态下在 Mac 上的 CapCut 10.0.0 中选择 SRT 时，它提示我们需要加入 Pro 才能导出。\n\n可用选项取决于您的版本和字幕轨道类型。"
+      "h": "4b0c46d7d089",
+      "t": "在桌面版中，打开 **Export** 并选择 **Captions** 或 **Caption export**。选择 **SRT** 将字幕另存为单独的文件。\n\n在 Mac 上，CapCut 可能会要求你在保存前升级到 Pro。"
     },
     "alt:capcut:orig.rev.qa[1].sources[0]": {
       "h": "a379d03d5f12",
@@ -105,8 +105,8 @@
       "t": "CapCut Pro 多少钱？"
     },
     "alt:capcut:orig.rev.qa[2].a": {
-      "h": "1f3ca1e146b7",
-      "t": "**因情况而异。** 2026年12月22日多次访问时，CapCut 标示的 Pro 价格为每月 $17.99 或 $19.99（每年 $149.99 或 $179.99）。"
+      "h": "ed94c2730801",
+      "t": "**订阅前请先确认价格。** 12月22日，CapCut 显示了两种月付价格（$17.99 和 $19.99）和两种年付价格（$149.99 和 $179.99）。"
     },
     "alt:capcut:orig.rev.qa[2].sources[0]": {
       "h": "d42554296249",
@@ -561,16 +561,16 @@
       "t": "你能把 CapCut 项目一起带走吗？"
     },
     "alt:capcut:compat.body": {
-      "h": "52c5c57641e7",
-      "t": "**在切换前请确认你能否导出 SRT。** CapCut 在 Mac 上要求 Pro 会员。文字叠加层和部分导入的标题可能会被遗漏。Kdenlive 在单独的手写 SRT 文件中保留了时间轴和换行。\n\n**CapCut 的音乐许可限制在 CapCut 和 TikTok 之外复用。** Standard Sounds 仅限个人非商业用途，Commercial Sounds 用于其他平台（包括 YouTube）需要单独许可。"
+      "h": "c06fd75ded0c",
+      "t": "**在切换前请确认你能否导出 SRT。** 在 Mac 上，CapCut 可能需要 Pro 才能保存该文件。在换用其他编辑器之前，请检查它是否遗漏了文字叠加层和导入的字幕。\n\n**CapCut 的音乐许可限制在 CapCut 和 TikTok 之外复用。** Standard Sounds 仅限个人非商业用途，Commercial Sounds 用于其他平台（包括 YouTube）需要单独许可。"
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",
       "t": "如何从 CapCut 保存字幕"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "7d7ce03cffe2",
-      "t": "只有 Concat 打开了我们的 CapCut 项目。10 个中有 7 个保留了我们检查的全部内容。"
+      "h": "0f064f39b646",
+      "t": "只有 **Concat** 打开了我们的 CapCut 项目。简单剪辑得以保留，但部分特效和转场丢失了。"
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -721,8 +721,8 @@
       "t": "在 Mac 上未登录状态下，CapCut 免费生成了字幕，但导出带字幕的视频需要 Pro。Concat 会在您的设备上转录，生成可校正的文字。Shotcut 提供可下载的语音模型。Kdenlive 也需要 Python。FilmCraft 的语音识别功能已关闭。"
     },
     "cmp:capcut:row:vertical.note": {
-      "h": "623341f0f064",
-      "t": "竖屏项目在每个替代品中都能打开。Concat 还能把项目在竖屏、方形和横屏之间切换，并导出竖屏视频。"
+      "h": "349bcb16503f",
+      "t": "CapCut 免费导出了无水印的 1080 × 1920 视频。竖屏项目在每个替代品中都能打开。Concat 还能把项目在竖屏、方形和横屏之间切换，并导出竖屏视频。"
     },
     "cmp:capcut:row:steady.note": {
       "h": "7006b0b4983e",
@@ -737,16 +737,16 @@
       "t": "在 Mac 上，CapCut 在预览中移除了背景，但在导出时要求 Pro。我们在时间线上使用的是静态图片，因此无法说明它如何处理动态画面。Kdenlive 需要 Python 和单独下载的软件。我们没有在 Shotcut 中找到自动抠像功能，该功能仍在计划中；FilmCraft 也没有。"
     },
     "cmp:capcut:row:dissolves.note": {
-      "h": "103e2f3a1acd",
-      "t": "交叉淡化在每个替代品中都能打开并导出，镜头在导出中融合。CapCut 把这个效果称作溶解。"
+      "h": "544a2e7f74bd",
+      "t": "CapCut 在 1080p 下免费导出了 Dissolve 效果，过渡到一半时两段素材会同时出现。每个替代品也都能导出交叉淡化。"
     },
     "cmp:capcut:row:watermark.note": {
       "h": "67c498aa00cf",
       "t": "在未登录状态下，我们在 Mac 上导出了 1080p 和 4K 的普通片段，没有水印或片尾卡片。CapCut 表示其网站上的免费 4K 导出可能带有水印。我们没有测试网页版。我们在 Concat 的标准导出和一段六秒的 4K 片段中都没有看到水印，在 Kdenlive 和 Shotcut 的桌面导出中也没有看到，在 FilmCraft 的免费 720p 导出中同样没有。"
     },
     "cmp:capcut:row:templates.note": {
-      "h": "bceb87bc5e78",
-      "t": "CapCut 在手机上提供完整的模板库，在桌面端提供官方模板。Concat 一开始的素材库是空的。你可以用新素材复用自己剪好的项目，而且仍然可以修改标题和叠化。Kdenlive 提供可复用的标题，Shotcut 有动态文字和转场，FilmCraft 有图形模板。"
+      "h": "bbaab7711bb8",
+      "t": "在 Mac 版 CapCut 中，我们选择了 Save preset，并在新项目中通过 Media > Yours > My presets 复用了这些片段，导出免费。我们没有试用现成模板。Concat 一开始的素材库是空的。你可以用新素材复用自己剪好的项目，而且仍然可以修改标题和叠化。Kdenlive 提供可复用的标题，Shotcut 有动态文字和转场，FilmCraft 有图形模板。"
     },
     "cmp:capcut:row:phone.note": {
       "h": "57bd40ce9a31",
@@ -761,20 +761,20 @@
       "t": "CapCut 允许我们在 Mac 上应用其 Montage 变速曲线，但在导出时提示需要 Pro。Concat 的 Hero 变速曲线会缩短旁白并让字幕随之移动，而 Montage 曲线会缩短片段，并可能在下一个片段前留下空隙。当我们在 FilmCraft 中把一个片段设为逐渐减速时，它仍以正常速度播放。"
     },
     "cmp:capcut:row:color.note": {
-      "h": "8dfaf41fe184",
-      "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 色轮，但没有波形图。CapCut 文档记载了色轮，波形图在那里也未获确认。Kdenlive 两者都有。Shotcut 和 FilmCraft 有波形图，各自开发方的文档记载了色轮。"
+      "h": "ff60de982a13",
+      "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 色轮，但没有波形图。CapCut 的波形图免费，使用色轮导出则需要 Pro。Kdenlive 两者都有。Shotcut 和 FilmCraft 有波形图，各自开发方的文档记载了色轮。"
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "Concat 的 Tracking 会调整字母间距；我们没有找到让贴纸、标题或遮罩跟随移动主体的方法，因此请使用位置关键帧。FilmCraft 可以跟踪遮罩，但我们无法确认标题能否沿同一路径移动。"
+      "h": "306ef9ec6fb7",
+      "t": "在 Mac 版 CapCut 中，贴纸可以跟随移动对象，但导出视频需要 Pro。Concat 的 Tracking 会调整字母间距；我们没有找到让贴纸、标题或遮罩跟随移动主体的方法，因此请使用位置关键帧。FilmCraft 可以跟踪遮罩，但我们无法确认标题能否沿同一路径移动。"
     },
     "cmp:capcut:row:green.note": {
       "h": "c95b1763d4c8",
       "t": "CapCut 在免费 Mac 导出中移除了绿色背景。Concat 的指南介绍了绿幕功能；它的色键处理不均匀的蓝天时，塔楼周围留下了残影，在 Concat 中尚未测试绿幕本身。FilmCraft 的 Ultra Key 在预览和 MOV 导出中都移除了绘制形状上的纯色绿色背景，硬边保持清晰，软边则略微收窄并带有轻微色偏。尚未测试头发和不均匀的光线。"
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "Kdenlive 可以将语音转换为文字，但我们在其手册或源代码中没有找到反向转换的工具。"
+      "h": "681320c4604e",
+      "t": "Mac 版 CapCut 可免费导出生成的语音。我们没有评估语音质量。Kdenlive 可以将语音转换为文字，但我们在其手册或源代码中没有找到反向转换的工具。"
     },
     "cmp:capcut:row:srt.note": {
       "h": "503d97324285",

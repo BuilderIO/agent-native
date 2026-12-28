@@ -32,7 +32,7 @@ export const stackedit: AppGuide = {
     bad: [
       "**Long files can lose their endings.** Documents are limited to 250,000 characters, so check the last paragraph before you replace the original, and a saved copy won’t bring the missing text back.",
       "**Diagrams, formulas and some links can come out wrong.** Compare each file with the original before you rely on the copy.",
-      "**Don’t count on a quick fix.** StackEdit published no releases from December 2025 through November 2026, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
+      "**Don’t count on a quick fix.** StackEdit hasn’t had a release since May 2023, and users reported lost notes in 2025 and doubled letters with missing spaces in 2026.",
       "**Google has blocked some people’s Drive access.** Syncing your notes depends on that access staying open.",
     ],
   },
@@ -263,7 +263,7 @@ export const stackedit: AppGuide = {
     ],
     [
       "Has StackEdit had a recent release?",
-      "StackEdit’s public release history shows no releases from December 2025 through November 2026. If a bug gets in your way, check that you can work around it before moving your notes.",
+      "StackEdit hasn’t had a release since May 2023. If a bug gets in your way, check that you can work around it before moving your notes.",
       "StackEdit’s releases",
       "https://github.com/benweet/stackedit/releases",
     ],

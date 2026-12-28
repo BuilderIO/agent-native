@@ -413,8 +413,8 @@
       "t": "**텍스트, 크기, 위치가 모두 필터입니다.** 한 리뷰어는 이것들을 익히는 데 시간이 걸린다며 얼굴 모자이크 같은 작업은 YouTube에서 빠르게 검색해 보라고 권합니다."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "e0bdf42616f8",
-      "t": "**편집 목록이 너무 간단해 다른 편집자에게 넘기기 어렵습니다.** Shotcut의 편집 결정 목록(EDL)은 비디오 트랙 하나만 담고, 일반적으로 타이틀, 효과, 색상 조정은 포함하지 않습니다."
+      "h": "034ced982e8f",
+      "t": "**종료하기 전에 프로젝트를 닫으세요.** 그렇지 않을 때마다 Shotcut이 강제 종료됐습니다."
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -609,12 +609,12 @@
       "t": "Kevin MacLeod"
     },
     "orig:premiere-pro:ch[0].fit": {
-      "h": "fb2893e3e94f",
-      "t": "Linux에서 전체 편집기를 찾는 경우"
+      "h": "69c06f9593bf",
+      "t": "편집, 색보정, 사운드를 하나의 무료 앱에서 처리할 때, 오픈 소스는 아님"
     },
     "orig:premiere-pro:ch[1].fit": {
-      "h": "766c3c92273a",
-      "t": "품질 저하 없이 긴 녹화 영상을 자르려는 경우"
+      "h": "fb2893e3e94f",
+      "t": "Linux에서 전체 편집기를 찾는 경우"
     },
     "orig:premiere-pro:st:filmcraft-vertical.heading": {
       "h": "228118e75f65",
@@ -941,8 +941,8 @@
       "t": "Kdenlive의 열기 시간과 가져오기 시간에는 모두 불러온 뒤 사라지는 Kdenlive 자체의 작은 메시지가 포함됩니다. 이를 빼면 Kdenlive의 등급은 D(30.1)입니다."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "6edfcfd71ff1",
-      "t": "2026년 12월 27일에 같은 Mac에서 같은 클립으로 네 편집기의 시간을 쟀습니다. 시간을 보지 않은 AI 모델이 각 단계가 어디서 끝났는지 확인했습니다. Premiere Pro의 네 번째 라운드는 시간을 재는 마지막 단계가 끝난 뒤 멈췄고, 그 시간은 그대로 사용했습니다. Premiere Pro는 다섯 라운드, 나머지 세 편집기는 각각 세 라운드를 진행했습니다. 등급에는 중간 시간을 씁니다. Premiere Pro가 프로젝트를 여는 데 두 라운드에서는 약 1.5초, 나머지 세 라운드에서는 약 6초가 걸렸습니다. 처음 세 라운드만 계산하면 C(62.0)를 받습니다. Premiere Pro의 ‘Progress Dashboard’ 아이콘은 프로젝트가 열리고 약 5초 뒤에 한 번 더 바뀝니다. 이 두 번째 변화는 시간에 넣지 않았습니다. 넣으면 Premiere Pro의 등급은 D(38.1)입니다. Kdenlive의 열기 시간과 가져오기 시간에는 모두 불러온 뒤 사라지는 Kdenlive 자체의 작은 메시지가 포함됩니다. 이를 빼면 Kdenlive의 등급은 D(30.1)입니다. 여기서는 Premiere Pro를 포함한 편집기 4개를 테스트한 결과로 평가했습니다. FilmCraft, Kdenlive, Shotcut 리뷰에는 비교 대상이 다른 이전 CapCut 테스트 결과를 사용했습니다."
+      "h": "9fc4ca0e7c69",
+      "t": "**FilmCraft는 프로젝트를 0.5초 미만 만에 가장 빠르게 열었으며, Premiere Pro는 약 6초가 걸렸습니다.** 네 앱 모두 1분 길이의 H.264 비디오를 10초 이내에 내보냈습니다. 이 등급은 Premiere Pro가 포함된 테스트 결과입니다. FilmCraft, Kdenlive, Shotcut 리뷰에서는 다른 테스트를 사용합니다."
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "ad9a71298879",
@@ -987,6 +987,18 @@
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "2c7bfd805ca5",
       "t": "FilmCraft는 CapCut과의 테스트에서 속도 등급 문자를 받았습니다. Premiere Pro는 그 테스트에 포함되지 않았습니다. FilmCraft의 속도 등급은 Mac 앱에 적용됩니다. Get은 웹 에디션을 설치하므로 느낌이 다를 수 있습니다. CapCut은 홈 화면에서 시작해 편집기를 구축해야 합니다. FilmCraft, Shotcut, Kdenlive는 이미 빈 편집기가 열린 상태로 시작합니다."
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[2]": {
+      "h": "e0bdf42616f8",
+      "t": "**편집 목록이 너무 간단해 다른 편집자에게 넘기기 어렵습니다.** Shotcut의 편집 결정 목록(EDL)은 비디오 트랙 하나만 담고, 일반적으로 타이틀, 효과, 색상 조정은 포함하지 않습니다."
+    },
+    "orig:premiere-pro:ch[2].fit": {
+      "h": "766c3c92273a",
+      "t": "품질 저하 없이 긴 녹화 영상을 자르려는 경우"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**4K 작업 중 멈출 수 있습니다.** FilmCraft는 4K 클립을 다루는 동안 두 번 멈췄고, 그중 한 번은 내보내기 끝부분에서 발생했습니다."
     }
   }
 }

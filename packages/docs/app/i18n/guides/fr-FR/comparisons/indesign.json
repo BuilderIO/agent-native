@@ -441,8 +441,8 @@
       "t": "**InDesign prend l’avantage sur les longs livres, les gros tableaux et les relectures en équipe.** Les trois couvrent le travail de mise en page quotidien.\n\nL’application Linux et l’outil en ligne de commande de DesignCraft ont tous deux ouvert des fichiers .indd. Nos résultats PDF/X ne couvrent que l’outil en ligne de commande. Nous n’avons essayé aucun des deux dans la version web qu’installe Get."
     },
     "cmp:indesign:takeaway": {
-      "h": "379800b596d2",
-      "t": "**Gardez InDesign si un client a besoin d'un fichier .indd modifiable en retour.** Ses outils pour les livres longs, les catalogues et les relectures en équipe en font aussi le choix le plus sûr pour la production quotidienne.\n\nChoisissez Scribus pour un nouveau travail d'impression. Il prend en charge trois normes PDF/X courantes pour les imprimeurs.\n\nEssayez DesignCraft pour une façon familière de mettre en page des articles, de créer un ebook simple ou de récupérer un ancien fichier .indd, même s'il est encore en pré-alpha et que le texte importé peut disparaître."
+      "h": "13c4ed159197",
+      "t": "**Gardez InDesign si un client a besoin d'un fichier .indd modifiable en retour.** Ses outils pour les livres longs, les catalogues et les relectures en équipe en font aussi le choix le plus sûr pour la production quotidienne.\n\nChoisissez Scribus pour un nouveau travail d'impression. Il prend en charge trois normes PDF/X courantes pour les imprimeurs. Sa faible note vient en partie de sa mauvaise ouverture des fichiers InDesign, ce qui compte moins pour un nouveau projet.\n\nEssayez DesignCraft pour une façon familière de mettre en page des articles, de créer un ebook simple ou de récupérer un ancien fichier .indd, même s'il est encore en pré-alpha et que le texte importé peut disparaître."
     },
     "cmp:indesign:method": {
       "h": "b84bd846c746",
@@ -501,8 +501,8 @@
       "t": "IDML est le format d'échange pour déplacer une mise en page entre les deux. Les créateurs de DesignCraft disent que le voyage retour n'est pas prouvé sur de vrais fichiers, et DesignCraft supprime les notes de fin quand il ouvre un fichier IDML. Scribus importe IDML. Il ne peut pas réenregistrer IDML."
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "08fc44c3722a",
-      "t": "DesignCraft peut joindre des chapitres en un livre et créer une table des matières. Il ne peut pas construire un seul index dans tout le livre. Scribus construit une table des matières, mais sa fiche technique stable ne liste aucun index. Nous n'avons trouvé aucune synchronisation de livre multi-fichiers dans sa fiche technique."
+      "h": "1c79bb1ff228",
+      "t": "Dans DesignCraft 0.22.0 dans Agent-Native, nous n’avons pas pu combiner des documents en un livre. New Book a indiqué qu’il avait besoin d’un système de fichiers, et Open n’a affiché aucun sélecteur de fichiers. Scribus construit une table des matières, mais sa fiche technique stable ne liste aucun index. Nous n'avons trouvé aucune synchronisation de livre multi-fichiers dans sa fiche technique."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",
@@ -613,8 +613,8 @@
       "t": "Et Affinity ?"
     },
     "cmp:indesign:qa[4][1]": {
-      "h": "1269e7bb9992",
-      "t": "C'est une application de design soignée et gratuite à télécharger, mais son code n'est pas public. Ce guide couvre les applications open source."
+      "h": "feca5a80826b",
+      "t": "Elle est gratuite et importe les fichiers IDML, mais son code n'est pas public, elle n'est donc pas notée ici."
     },
     "cmp:indesign:qa[4][2]": {
       "h": "5a2e54bbcb99",
@@ -631,6 +631,10 @@
     "cmp:indesign:add[0].scope": {
       "h": "d65fa2873ae4",
       "t": "Temps du milieu sur trois séries par tâche · Mac · 27 décembre 2026"
+    },
+    "orig:indesign:ch[0].fit": {
+      "h": "c78f3ea4e761",
+      "t": "pour de la mise en page gratuite qui importe les fichiers IDML d’InDesign, si un logiciel propriétaire vous convient. Un compte Canva gratuit est nécessaire"
     }
   }
 }

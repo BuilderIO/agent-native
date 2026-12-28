@@ -73,8 +73,8 @@
       "t": "**Ele pode aparecer sobre seus outros apps.** Defina um atalho e o Ghostty aparece para um comando rápido, depois se oculta novamente. Isso funciona no Mac e em alguns ambientes de desktop Linux, mas não no GNOME nem no X11.\n\nO Warp também faz isso."
     },
     "rev:ghostty:v.bad[0]": {
-      "h": "95653cd459fe",
-      "t": "**Você fica por conta própria com os comandos.** Alguns shells, como o fish, sugerem o restante enquanto você digita, mas não confirmamos se o Ghostty faz isso sozinho. Ele não consegue escrever um comando a partir de uma descrição sem um mod para Mac que dá algum trabalho para instalar.\n\nO Warp faz as duas coisas e permite editar um comando longo como um parágrafo."
+      "h": "73c07cd3c2a0",
+      "t": "**Você fica por conta própria com os comandos.** O Ghostty não sugere comandos enquanto você digita; um shell como o fish consegue fazer isso. Ele não consegue escrever um comando a partir de uma descrição sem um mod para Mac que dá algum trabalho para instalar.\n\nO Warp faz as duas coisas e permite editar um comando longo como um parágrafo."
     },
     "rev:ghostty:v.bad[1]": {
       "h": "0288e9431fd2",

@@ -61,8 +61,8 @@
       "t": "**字幕可以帶著走。** 您可以在影片旁的字幕清單中修正錯字，並將修正後的文字和時間匯出為 SRT 檔案，在 Concat 以外的地方重複使用。"
     },
     "rev:concat:v.good[1]": {
-      "h": "fe613c4aade7",
-      "t": "**你可以不用付費就完成影片。** 你不需要帳號。我們的標準匯出和一個六秒 4K 片段都沒有可見的浮水印。在 Mac 上未登入時，CapCut 免費產生了字幕，但要求 Pro 才能連同字幕匯出影片。"
+      "h": "ace770184e21",
+      "t": "**你可以不用付費就完成影片。** 你不需要帳號。我們的標準匯出和一個六秒 4K 片段都沒有可見的浮水印。在 Mac 上，CapCut 可以免費產生字幕，但連同字幕匯出影片可能需要 Pro。"
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -185,8 +185,8 @@
       "t": "我們檢查了 Mac 預設匯出檔案的開頭、中間和結尾是否有浮水印。\n\n在 Mac 上的 Concat 0.2.14 beta 中，我們使用 app 的腳本介面進行了兩項檢查。移動原始專案後，我們用不同的片段填入一個範本欄位。新專案的變更在重新啟動後仍然保留，且沒有更動範本和原始專案。我們沒有在不同電腦之間共用範本。\n\n4K 匯出是一個六秒、無聲的 H.264 片段，沒有標題或特效。全部 150 個影格都以 3840 × 2160 解碼。我們檢查了開頭、中間和結尾是否有浮水印。"
     },
     "rev:concat:method[13][0]": {
-      "h": "8afd789c49ef",
-      "t": "使用者回饋尚未評分。GitHub 問題和討論不計入使用者回饋。"
+      "h": "42224031d599",
+      "t": "我們為 In Transit 撰寫並匯入字幕行。影片使用了經裁切和調色的素材，來源是 "
     },
     "rev:concat:method[14][0]": {
       "h": "42224031d599",
@@ -285,8 +285,8 @@
       "t": "成功一次"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "301b0180bd53",
-      "t": "渲染完成的 MP4 可以在 Concat 和 CapCut 之間來回傳遞。請將字幕儲存為獨立的 SRT 檔案。我們在未登入狀態下於 Mac 上嘗試匯出時，CapCut 要求升級 Pro。"
+      "h": "baa86b7a8d57",
+      "t": "渲染完成的 MP4 可以在 Concat 和 CapCut 之間來回傳遞。請將字幕儲存為獨立的 SRT 檔案。在 Mac 上，CapCut 可能需要 Pro 才能儲存 SRT 檔案。"
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -369,8 +369,8 @@
       "t": "可以把 CapCut 字幕匯入 Concat 嗎？"
     },
     "rev:concat:qa[0][1]": {
-      "h": "ac61d3dd8ac8",
-      "t": "**將 CapCut 字幕匯出為 SRT 檔案**（桌面板本有提供時），再將該 SRT 匯入 Concat 的「Captions」面板。CapCut 匯出時可能會漏掉文字覆蓋和部分匯入的字幕軌。"
+      "h": "625ae4901120",
+      "t": "**將你的 SRT 檔案匯入 Concat 的 Captions 面板。**如果你仍需要該檔案，請在 CapCut 桌面版的 Export 視窗中選擇 Captions 或 Caption export 並選取 SRT。在 Mac 上，儲存它可能需要 Pro。CapCut 匯出時可能會漏掉文字疊加和部分匯入的字幕軌。"
     },
     "rev:concat:qa[0][2]": {
       "h": "e4b69b94dc6b",
@@ -453,12 +453,12 @@
       "t": "GitHub，2026 年 12 月"
     },
     "rev:concat:note:captions": {
-      "h": "29e1846461f4",
-      "t": "Concat 的自動字幕在合成語音中有兩個詞需要修正。在 Mac 上未登入時，CapCut 免費產生了字幕，但要求 Pro 才能連同字幕匯出影片。"
+      "h": "06323ebbbe92",
+      "t": "Concat 的自動字幕在合成語音中有兩個詞需要修正。在 Mac 上，CapCut 可以免費產生字幕，但連同字幕匯出影片可能需要 Pro。"
     },
     "rev:concat:note:templates": {
-      "h": "5f0847f9187b",
-      "t": "CapCut 提供現成的設計。在 Concat 中，你可以儲存自己的片頭，並用新片段重複使用。建立專案時選擇要替換的片段即可。標題和溶解轉場仍然可以編輯，即使我們移動了原始專案，固定片段也會一起帶過來。"
+      "h": "541934a69f62",
+      "t": "CapCut 可免費匯出我們自訂的可重複使用預設範本。我們沒有試用其現成設計。在 Concat 中，你可以儲存自己的片頭，並用新片段重複使用。建立專案時選擇要替換的片段即可。標題和溶解轉場仍然可以編輯，即使我們移動了原始專案，固定片段也會一起帶過來。"
     },
     "rev:concat:note:ramps": {
       "h": "3e173203db77",
@@ -473,8 +473,8 @@
       "t": "CapCut 在預覽中移除了靜態圖片的背景，但在匯出時要求 Pro。我們尚未在人像上測試 Concat 的自動去背功能。"
     },
     "rev:concat:note:color": {
-      "h": "9a3cb7eb785c",
-      "t": "兩款應用程式都有色輪；在 Concat 中，Lift、Gamma 和 Gain 位於 Adjust 下方。我們無法確認任一款應用程式是否有示波器。"
+      "h": "bb96495f795c",
+      "t": "Concat 在 Adjust 下方提供 Lift、Gamma 和 Gain 色輪，我們在該處沒有找到示波器。CapCut 的示波器免費，但使用色輪後匯出需要 Pro 方案。"
     },
     "rev:concat:note:noise": {
       "h": "120fd16225df",
@@ -485,12 +485,12 @@
       "t": "CapCut 在 Mac 上匯出防手震影片時要求升級 Pro。我們尚未在手持拍攝的影片上測試 Concat 的防手震功能。"
     },
     "rev:concat:note:tracking": {
-      "h": "854e537594cb",
-      "t": "Concat 的 Tracking 設定只會調整字母間距。我們找不到可自動追蹤貼圖、標題或遮罩的功能，因此請改用位置關鍵影格。"
+      "h": "389b8b944e50",
+      "t": "CapCut 需要 Pro 方案才能匯出帶有貼圖追蹤移動物體的影片。Concat 的 Tracking 設定只會調整字母間距。我們找不到可自動追蹤貼圖、標題或遮罩的功能，因此請改用位置關鍵影格。"
     },
     "rev:concat:note:tts": {
-      "h": "862958584899",
-      "t": "兩款應用程式都有文字轉語音功能。我們尚未在任何一款應用程式中測試。"
+      "h": "8028caab58af",
+      "t": "Mac 版 CapCut 可免費匯出生成的語音。我們沒有評斷語音品質，也未在 Concat 中測試文字轉語音。"
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",
@@ -509,12 +509,12 @@
       "t": "CapCut 在 Mac 上匯入了 SRT，但要求升級 Pro 才能匯出。Concat 可以匯入和匯出已編輯的 SRT 檔案；請移除最後一個鏡頭之後的字幕行，否則匯出影片會在黑畫面上繼續播放。"
     },
     "rev:concat:note:vertical": {
-      "h": "15168b34bcd4",
-      "t": "Concat 可在直式、方形和橫式配置之間切換，並能匯出直式影片，不過橫式片段需要放大，或以關鍵影格搖移才能填滿直式畫框。"
+      "h": "2b8b576b2406",
+      "t": "CapCut 可免費匯出無浮水印的直式影片。Concat 可在直式、方形和橫式配置之間切換，並能匯出直式影片，不過橫式片段需要放大，或以關鍵影格搖移才能填滿直式畫框。"
     },
     "rev:concat:note:dissolves": {
-      "h": "87c2899f18ec",
-      "t": "兩款應用程式都支援溶解轉場。我們只測試了 Concat 的功能。"
+      "h": "5f070764bc4e",
+      "t": "兩款應用程式都能匯出溶解轉場。CapCut 免費的 1080p 匯出成功融合了兩個鏡頭。"
     },
     "rev:concat:note:keyframes": {
       "h": "3814bee3b6ae",
@@ -603,6 +603,46 @@
     "rev:concat:quickTake": {
       "h": "2852e7f95701",
       "t": "試試 **Concat** 的測試版來剪輯自己拍攝的短片，尤其是當您會重複使用同一種字幕樣式時。"
+    },
+    "rev:concat:method[13][1]": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:method[13][2]": {
+      "h": "32ebb1abcc1c",
+      "t": "（"
+    },
+    "rev:concat:method[13][3]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:concat:method[13][4]": {
+      "h": "d734478fe7a5",
+      "t": "）。senorstudy 錄製的直升機聲和 cognito perceptu 錄製的雨聲，來自 "
+    },
+    "rev:concat:method[13][5]": {
+      "h": "e0d92170fd62",
+      "t": "Karol J. Piczak 的 ESC-10 collection"
+    },
+    "rev:concat:method[13][6]": {
+      "h": "32ebb1abcc1c",
+      "t": "（"
+    },
+    "rev:concat:method[13][7]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:concat:method[13][8]": {
+      "h": "a024fc155a92",
+      "t": "）。在第一個編輯專案中，我們分割了這兩段聲音。Arctic Norway 使用了 anotherview 編輯的影片素材（CC BY 3.0）以及 "
+    },
+    "rev:concat:method[13][9]": {
+      "h": "235fec2440bf",
+      "t": "Kevin MacLeod 的 Frost Waltz"
+    },
+    "rev:concat:method[13][10]": {
+      "h": "042c1f12d0d8",
+      "t": "（CC BY 4.0）。"
     }
   }
 }

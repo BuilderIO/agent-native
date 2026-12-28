@@ -181,8 +181,8 @@
       "t": "7 sur 12 ont conservé les modifications, 4 semblaient corrects"
     },
     "rev:materialcraft:compat.table.row[0].c[1]": {
-      "h": "e6911fc0f6d9",
-      "t": "Les 12 projets se sont ouverts, mais **cinq ont perdu des modifications et des connexions de blocs au retour vers Designer**. Sept sont revenus intacts, et quatre correspondaient à l'apparence d'origine."
+      "h": "b62bdc518f2e",
+      "t": "Les 12 projets se sont ouverts, mais **cinq ont perdu des modifications et des connexions de blocs au retour vers Designer**. Sept ont conservé notre modification, et quatre d'entre eux avaient aussi l'apparence attendue."
     },
     "rev:materialcraft:compat.table.row[1].c[0]": {
       "h": "8a160fdb8a84",

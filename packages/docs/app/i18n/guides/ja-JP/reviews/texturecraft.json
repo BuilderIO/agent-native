@@ -105,8 +105,8 @@
       "t": "TextureCraftのベイクモードでグレー表示されたカメラ。左にベイクするマップの一覧があります"
     },
     "rev:texturecraft:perf": {
-      "h": "1ab58ca4dede",
-      "t": "**TextureCraftは、プロジェクトの作成とマップのベイクがSubstance 3D Painterより速い結果でした。** テクスチャの書き出しは、Painterが約半分の時間で終えました。\n\nこの速度評価はTextureCraftのMacアプリ（バージョン0.7.4）に対するものです。GetではWeb版の0.7.3が開きますが、そちらの速度評価はまだありません。"
+      "h": "5af73ca64382",
+      "t": "Painterがプロセッサでベイクを行うMac環境では、**TextureCraftのほうがSubstance 3D Painterより速くプロジェクトを作成し、マップをベイクしました**。テクスチャの書き出しは、Painterが約半分の時間で終えました。\n\nこの速度評価はTextureCraftのMacアプリ（バージョン0.7.4）に対するものです。GetではWeb版の0.7.3が開きますが、そちらの速度評価はまだありません。"
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",

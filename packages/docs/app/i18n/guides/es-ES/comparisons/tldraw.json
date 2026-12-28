@@ -33,16 +33,16 @@
       "t": "**Hay una opción sin conexión.** tldraw dice que su app de escritorio gratuita funciona con archivos de tu ordenador sin una cuenta."
     },
     "alt:tldraw:orig.rev.bad[0]": {
+      "h": "48e4683682d7",
+      "t": "**Los productos en producción necesitan una clave de licencia**, incluso los proyectos personales. La licencia MIT de Excalidraw no tiene esa norma."
+    },
+    "alt:tldraw:orig.rev.bad[1]": {
       "h": "3b79214ff58e",
       "t": "**Los dibujos guardados en el navegador pueden desaparecer al registrarte.** Un usuario reportó perder los archivos del almacenamiento del navegador cuando se unió al servicio en la nube de tldraw."
     },
-    "alt:tldraw:orig.rev.bad[1]": {
+    "alt:tldraw:orig.rev.bad[2]": {
       "h": "e1fdcdef8923",
       "t": "**Marca como favorito los tableros que quieras volver a ver.** Un usuario tuvo que buscar en el historial del navegador un proyecto que olvidó marcar como favorito."
-    },
-    "alt:tldraw:orig.rev.bad[2]": {
-      "h": "7cc62d31d043",
-      "t": "**Eliges de una paleta fija.** Si un diagrama necesita los colores exactos de tu empresa, Excalidraw te permite introducir un código de color."
     },
     "alt:tldraw:orig.rev.q[0].text": {
       "h": "f0eec77a2590",
@@ -731,6 +731,10 @@
     "alt:tldraw:app:affine.slides[1].alt": {
       "h": "abc038f33861",
       "t": "Una página llamada Spring catalogue plan en AFFiNE, con una lista de verificación, una pequeña tabla de precios y una foto de un autobús viejo"
+    },
+    "alt:tldraw:orig.rev.bad[3]": {
+      "h": "7cc62d31d043",
+      "t": "**Eliges de una paleta fija.** Si un diagrama necesita los colores exactos de tu empresa, Excalidraw te permite introducir un código de color."
     }
   }
 }

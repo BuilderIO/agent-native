@@ -285,8 +285,8 @@
       "t": "क्या HyperFrames पारदर्शी शीर्षक एक्सपोर्ट कर सकता है?"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**हाँ, MOV या WebM के रूप में।** बैकग्राउंड खाली रखें और अगर इसे Premiere Pro, Final Cut Pro या DaVinci Resolve में इस्तेमाल करना है, तो MOV चुनें।\n\nMP4 में बैकग्राउंड भर जाता है। हमने खुद सिर्फ़ MP4 एक्सपोर्ट किए हैं।"
+      "h": "14b46dc1eacd",
+      "t": "**हाँ, MOV या WebM के रूप में।** बैकग्राउंड खाली रखें और अगर इसे Premiere Pro, Final Cut Pro या DaVinci Resolve में इस्तेमाल करना है, तो MOV चुनें।\n\nMP4 में बैकग्राउंड भर जाता है।"
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",

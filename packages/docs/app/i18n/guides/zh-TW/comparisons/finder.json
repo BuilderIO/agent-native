@@ -345,8 +345,8 @@
       "t": "適合想找付費 Mac 雙窗格檔案管理工具的人"
     },
     "orig:finder:perf.summary": {
-      "h": "bc52b0469833",
-      "t": "**壓縮大型資料夾是 RustyFiles 拉開差距的地方，Finder 解壓縮最快。** 如果 ZIP 需要保持連結檔案或程式可運作，請換其他工具。muCommander 複製與解壓縮較慢。這些時間針對一個非常大的資料夾，較小的會感覺接近得多。"
+      "h": "b11049167cf2",
+      "t": "**壓縮大型資料夾是 RustyFiles 拉開差距的地方，Finder 解壓縮最快。** 我們將連結檔案和可執行標記移出了測試資料夾，因為 RustyFiles 在 ZIP 中會遺失它們。muCommander 複製與解壓縮較慢。這些時間針對一個非常大的資料夾，較小的會感覺接近得多。"
     },
     "orig:finder:perf.scope": {
       "h": "df8127dd4e88",
@@ -497,8 +497,8 @@
       "t": "GitHub，2026，Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "bc52b0469833",
-      "t": "**壓縮大型資料夾是 RustyFiles 拉開差距的地方，Finder 解壓縮最快。** 如果 ZIP 需要保持連結檔案或程式可運作，請換其他工具。muCommander 複製與解壓縮較慢。這些時間針對一個非常大的資料夾，較小的會感覺接近得多。"
+      "h": "b11049167cf2",
+      "t": "**壓縮大型資料夾是 RustyFiles 拉開差距的地方，Finder 解壓縮最快。** 我們將連結檔案和可執行標記移出了測試資料夾，因為 RustyFiles 在 ZIP 中會遺失它們。muCommander 複製與解壓縮較慢。這些時間針對一個非常大的資料夾，較小的會感覺接近得多。"
     },
     "cmp:finder:trial.method": {
       "h": "5ca6c1ab9c6d",

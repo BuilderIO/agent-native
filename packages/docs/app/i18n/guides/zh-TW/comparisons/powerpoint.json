@@ -5,8 +5,8 @@
       "t": "**在 DeckCraft 印講義要繞點路。** 你要在 PDF 檢視器裡排每頁的幻燈片。"
     },
     "alt:powerpoint:quickTake": {
-      "h": "c4d1ae48e0b7",
-      "t": "影片和複雜動畫留住 **Microsoft PowerPoint**。離線編輯已有簡報用 **DeckCraft**。共享草稿一起寫用 **Google Slides**。"
+      "h": "09049e5cdc5a",
+      "t": "基本編輯可用免費的 **PowerPoint 網頁版**。影片和複雜動畫留住桌面應用程式。離線編輯用 **DeckCraft**，協作編輯用 **Google Slides**。"
     },
     "alt:powerpoint:overview": {
       "h": "94adb8b896df",
@@ -773,28 +773,28 @@
       "t": "每項工作三輪或五輪 · Mac · 2026年12月27日和28日"
     },
     "cmp:powerpoint:add[2].summary": {
-      "h": "4e1d772077af",
-      "t": "**PowerPoint 幾秒鐘就能將一份很長的簡報儲存為 PDF，而 DeckCraft 網頁版幾乎需要四分鐘。** DeckCraft 複製每一頁投影片的時間大約只有 PowerPoint 的五分之一。開啟簡報時，PowerPoint 快大約一秒。"
+      "h": "c3c54803c115",
+      "t": "**PowerPoint 幾秒鐘就能將一份很長的簡報儲存為 PDF，而 DeckCraft 網頁版幾乎需要四分鐘。** DeckCraft 複製每一頁投影片的時間大約只有 PowerPoint 的五分之一。開啟簡報時，PowerPoint 快大約一秒。此後 DeckCraft 的 PDF 匯出速度已提升為大約兩倍快。"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "e1a4f2ab86b2",
-      "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。"
+      "h": "4b5740128a43",
+      "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。此後 DeckCraft 的 PDF 匯出速度已提升為大約兩倍快。"
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
       "t": "開啟和匯出一份 465 張投影片的簡報"
     },
     "cmp:powerpoint:add[0].scope": {
-      "h": "f3a525350424",
-      "t": "開啟三輪，每項匯出五輪 · Mac · 2026 年 12 月 27 日"
+      "h": "6eca7df8aacc",
+      "t": "開啟三輪，每項匯出五輪 · Mac · 2026 年 12 月 27 日與 28 日"
     },
     "cmp:powerpoint:add[0].summary": {
-      "h": "f983c451735e",
-      "t": "**Google Slides 幾秒鐘就把一份很長的簡報儲存成 PDF，而 DeckCraft 花了三分鐘以上。** 換成 PowerPoint 檔案時，優勢完全反轉：DeckCraft 幾乎瞬間完成儲存，而 Google Slides 花了大約六秒。"
+      "h": "2ab664384aa4",
+      "t": "**Google Slides 約 20 秒就把一份很長的簡報儲存成 PDF，而 DeckCraft 花了不到兩分鐘。** 換成 PowerPoint 檔案時，優勢完全反轉：DeckCraft 幾乎瞬間完成儲存，而 Google Slides 花了大約六秒。"
     },
     "cmp:powerpoint:add[0].method": {
-      "h": "f4e7b6fa4283",
-      "t": "我們在一台 Mac 的 Chrome 159 中開啟了同一份 465 張投影片的 PowerPoint 簡報的全新副本。Google Slides 在線上執行，DeckCraft web 0.20.0 則在本機執行。Google 在計時前轉換了檔案，並遺失了 310 個投影片編號。DeckCraft 則以替代字型取代。我們在最後一張投影片及其標誌出現，且其縮圖已選取時停止計時。匯出方面，我們計時到下載完成為止。第一輪中，我們重新嘗試了 Google 產生的一份佔位 PDF。全部 20 次已完成的匯出都有 465 頁或 465 張投影片，且文字與每款應用程式匯入的內容一致。我們交替安排先使用哪款應用程式，從 Google 開始。我們進行了三輪測試，並因時間變化超過 15%，為兩項匯出各增加了兩輪。Google 的 PowerPoint 下載包含等待網路的時間，介於 5.1 到 9.1 秒之間。該下載的範圍除以中位數為 65.4%，Google 的 PDF 為 23.3%，DeckCraft 的 PowerPoint 檔案則為 15.2%。"
+      "h": "e484ecb53467",
+      "t": "我們在 Chrome 159 中開啟了同一份 465 張投影片的 PowerPoint 簡報的全新副本。Google Slides 在線上執行，DeckCraft web 0.20.0 則在本機執行。Google Slides 的時間測於 2026 年 12 月 27 日，DeckCraft 測於 12 月 28 日，分別在兩台同型號的 Mac mini 上進行，兩台皆配備 M4 晶片與 16 GB 記憶體。\n\n兩款應用程式在 12 月 27 日都有執行，但當時 DeckCraft 使用的是開發者發布的版本。Get 安裝的是 Agent-Native 自行建置的版本，產生 PDF 只需約一半時間，因此我們改測該版本。為了比較兩台 Mac，我們先在第二台 Mac 上執行了一次開發者版本。它產生 PDF 花了 195.9 秒，第一台 Mac 為 196.7 秒，其餘兩項工作也相當接近。\n\nGoogle 在計時前轉換了檔案，並遺失了 310 個投影片編號。DeckCraft 則以替代字型取代。在我們比較的頁面中，兩份 DeckCraft PDF 的圖片在 200% 縮放下看起來相同。Get 建置的版本使用較粗的字型，因此部分標籤會多換一行。我們在最後一張投影片及其標誌出現，且其縮圖已選取時停止計時。匯出方面，我們計時到下載完成為止，且每份計入的檔案都有 465 頁或 465 張投影片。第一輪中，我們重新嘗試了 Google 產生的一份佔位 PDF。我們進行了三輪測試，並因 Google 的時間變化超過 15%，為兩項匯出各增加了兩輪。Google 的 PowerPoint 下載包含等待網路的時間，介於 5.1 到 9.1 秒之間。該下載的範圍除以中位數為 65.4%，Google 的 PDF 為 23.3%。DeckCraft 方面，PowerPoint 檔案為 12.2%，PDF 則低於 1%。"
     },
     "cmp:powerpoint:add[1].summary": {
       "h": "1769609c7c2f",
@@ -813,8 +813,8 @@
       "t": "在 DeckCraft 的 Mac 應用程式中開啟、複製和儲存一份 31 張投影片的簡報"
     },
     "orig:powerpoint:perf.summary": {
-      "h": "e1a4f2ab86b2",
-      "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。"
+      "h": "4b5740128a43",
+      "t": "**最早把 465 張投影片的簡報做成 PDF 的是 PowerPoint。** PowerPoint 花了幾秒，Open Slide 約九秒，DeckCraft 網頁版將近四分鐘。DeckCraft 儲存 PowerPoint 檔案比 PowerPoint 稍早，而 PowerPoint 最先開啟簡報。此後 DeckCraft 的 PDF 匯出速度已提升為大約兩倍快。"
     },
     "orig:powerpoint:perf.scope": {
       "h": "89bc25f3d5f9",
@@ -833,8 +833,8 @@
       "t": "這是一份篇幅長、圖片多的簡報。共有 31 張投影片時，PowerPoint 與 DeckCraft 的 Mac 應用程式開啟時間大致相同。我們沒有比較播放投影片的速度。"
     },
     "cmp:powerpoint:add[2].method": {
-      "h": "a7ff47a8dd3e",
-      "t": "2026年12月27日 · 我們在一台配備 M4 Max 的 Mac 上以本機模式執行，測試 PowerPoint for Mac 16.118 與在 Chrome 中執行的 DeckCraft 網頁版 0.20.0。兩者開啟的是同一份 465 張投影片簡報的新副本，並輪流交替哪個應用程式先執行。每項工作的成績採用中間值時間。\n\n開啟時間由兩個計時步驟相加而成：先開啟檔案，再按 End 鍵直到第 465 張投影片繪製完成。複製投影片在 PowerPoint 中以 Command-D 開始，在 DeckCraft 中則點擊「Duplicate Selected Slides」，兩者皆在畫面停止變化時結束。匯出 PDF 則在完整檔案儲存完成時結束。每個 PDF 都有 465 頁。\n\nPowerPoint 提供兩種 PDF 格式。我們計時的是「Best for printing」，這是在 Mac 上產生的格式。在先前的五輪測試中，我們的點擊錯過了該選項，改由 Microsoft 的線上服務產生檔案，耗時 20 至 58 秒。我們不計入這些時間，即使計入，兩者的評級結果也會相同。\n\n這台 Mac 上同時有其他工作在執行，因此我們僅在處理器至少有一半閒置時才開始計時。我們共進行五輪測試，因為時間差異超過 15%。以範圍除以中位數來看，PowerPoint 的複製投影片為 43.2%，DeckCraft 為 20.6%，PowerPoint 的 PDF 為 15.5%。在兩個應用程式中，儲存與復原都不到一秒，快到無法評級。"
+      "h": "ceacdab1ac91",
+      "t": "2026年12月27日 · 我們在一台配備 M4 Max 的 Mac 上以本機模式執行，測試 PowerPoint for Mac 16.118 與在 Chrome 中執行的 DeckCraft 網頁版 0.20.0。兩者開啟的是同一份 465 張投影片簡報的新副本，並輪流交替哪個應用程式先執行。每項工作的成績採用中間值時間。\n\n開啟時間由兩個計時步驟相加而成：先開啟檔案，再按 End 鍵直到第 465 張投影片繪製完成。複製投影片在 PowerPoint 中以 Command-D 開始，在 DeckCraft 中則點擊「Duplicate Selected Slides」，兩者皆在畫面停止變化時結束。匯出 PDF 則在完整檔案儲存完成時結束。每個 PDF 都有 465 頁。\n\nPowerPoint 提供兩種 PDF 格式。我們計時的是「Best for printing」，這是在 Mac 上產生的格式。在先前的五輪測試中，我們的點擊錯過了該選項，改由 Microsoft 的線上服務產生檔案，耗時 20 至 58 秒。我們不計入這些時間，即使計入，兩者的評級結果也會相同。\n\n這台 Mac 上同時有其他工作在執行，因此我們僅在處理器至少有一半閒置時才開始計時。我們共進行五輪測試，因為時間差異超過 15%。以範圍除以中位數來看，PowerPoint 的複製投影片為 43.2%，DeckCraft 為 20.6%，PowerPoint 的 PDF 為 15.5%。在兩個應用程式中，儲存與復原都不到一秒，快到無法評級。\n\n在這次測試之後，DeckCraft 換上了新的 PDF 匯出功能。我們於 12 月 28 日在另一台較慢的 Mac 上試用，同樣 465 張投影片花了約 104 秒。該時間未計入評級。"
     },
     "cmp:powerpoint:trial.method": {
       "h": "e6d4d12ad81c",

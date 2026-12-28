@@ -11,9 +11,9 @@ export const arcAlternatives: AlternativesGuide = {
       text: "On our two sample pages, Brave’s Shields panel shows 5 items blocked on Harbor Ferries and 0 on Larkhollow Journal.",
     },
   ],
-  lead: "**Zen brings over your pinned Arc tabs but leaves the rest behind.** Arc’s list of links can help you rebuild them.",
+  lead: "**Zen says it can import pinned Arc tabs.** Save Arc’s list of links so you can reopen unpinned tabs yourself.",
   quickTake:
-    "**Zen** to keep Arc spaces, pinned tabs and link peeks. **Brave** for Chrome extensions and a phone app, groups rebuilt by hand. Keep **Arc** installed until sign-ins check out.",
+    "**Zen** for spaces, pinned tabs and link previews. We couldn’t verify the transfer from Arc. **Brave** for Chrome extensions and a phone app, groups rebuilt by hand. Keep **Arc** installed until sign-ins check out.",
   overview:
     "Zen says it can import your spaces, folders and pinned tabs. Brave lets you use Chrome extensions, but **spaces come back as tab groups you rebuild yourself**. **Arc’s own list of links is the fallback for both**, covering the tabs neither importer takes.",
   original: {
@@ -100,7 +100,7 @@ export const arcAlternatives: AlternativesGuide = {
       keepsWindow: true,
       intro:
         "An open-source browser built on Firefox with **a sidebar, spaces and link previews** that Arc users will recognize.",
-      good: "**Your projects can keep their spaces.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
+      good: "**Zen offers an Arc importer.** Zen says it imports Arc’s spaces, pinned tabs, folders and tab names. Zen says you can give each space its own sign-ins and open a link over the page you’re reading.",
       bad: "**Your Chrome extensions stay behind.** Zen uses Firefox add-ons and has no phone app. Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
       slides: [
         {
@@ -115,7 +115,7 @@ export const arcAlternatives: AlternativesGuide = {
         intro:
           "**Zen is the closest thing to Arc you can still install**, as long as you can live without your Chrome extensions.",
         good: [
-          "**Your pinned tabs can come with you.** Zen says it imports Arc spaces, pinned tabs, folders and tab names, though that import hasn’t been tried.",
+          "**Check your pinned tabs before removing Arc.** Zen for Mac offered to import them. We couldn’t test the transfer with real Arc spaces.",
           "**Links still go where they belong.** In Zen 1.28b on a Mac, clicking a matching link on a page switched us to the space we chose. Opening the same link from another app put it there in the background.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
           "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",
@@ -327,7 +327,7 @@ export const arcAlternatives: AlternativesGuide = {
         },
       ],
     },
-    body: "**Keep Arc installed until you’ve checked your new browser.** Zen imports from an installed copy of Arc.",
+    body: "**Keep Arc installed until you’ve checked your new browser.** Zen says its importer needs an installed copy of Arc.",
     evidence: {
       label: "Zen’s migration code",
       href: "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/migration/ZenProfileMigrators.sys.mjs",

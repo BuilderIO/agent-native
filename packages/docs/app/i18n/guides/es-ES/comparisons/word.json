@@ -597,8 +597,8 @@
       "t": "12 documentos de GOV.UK editados y vueltos a abrir en Word, más una comprobación independiente de PDF con 22 archivos (GenOffice terminó 21). Consulta Cómo calificamos para ver la edición o herramienta usada por app."
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "Volvió correctamente en Word"
+      "h": "ce8c9bff91dd",
+      "t": "Se vio bien en ambas apps"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -609,8 +609,8 @@
       "t": "Qué puede esperar"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 de 12"
+      "h": "00bc00b667ab",
+      "t": "4 de 12"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -621,8 +621,8 @@
       "t": "En un documento, una tabla perdió el sombreado negro y los encabezados blancos quedaron en negro sobre blanco."
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "3 de 12"
+      "h": "4b51f2c50447",
+      "t": "2 de 12"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -633,8 +633,8 @@
       "t": "La mayoría de los documentos se veían diferentes en Word. En uno, las **notas al pie empezaban por el 8 en vez de por el 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 de 12"
+      "h": "00bc00b667ab",
+      "t": "4 de 12"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -645,8 +645,8 @@
       "t": "En algunos otros archivos guardados desde su ventana de escritorio, **los comentarios ocultos perdieron los enlaces a la página** y las palabras aparecían juntas en los pies de foto."
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "11 de 12"
+      "h": "fe07d64b91d0",
+      "t": "6 de 12"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
@@ -1145,8 +1145,8 @@
       "t": "Edición de un documento de Word de 2,400 páginas"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer tardó 2.74 segundos en abrir el documento y editar la última línea. GenOffice Docs tardó 34.92 segundos.** El texto apareció antes en GenOffice, pero necesitábamos la última página. Unos 33 segundos se fueron en esperar a que cargaran las 2,400 páginas. Los documentos más cortos pueden parecer distintos.\n\nLos tres tiempos de apertura de GenOffice oscilaron entre 32.26 y 46.86 segundos, una diferencia del 42% respecto a la mediana. Paramos después de tres rondas porque la variación no podía cambiar ninguna de las dos notas. Incluso si restamos la espera de carga de cada ejecución en ambas aplicaciones, GenOffice sigue obteniendo una D (20.6 puntos).\n\nGenOffice Docs obtuvo una D y LibreOffice Writer una A. Usamos archivos y tareas distintos en la prueba de Word ilustrada, así que las notas no son comparables entre pruebas."
+      "h": "13be2ba058dc",
+      "t": "**LibreOffice Writer tardó 2.74 segundos en abrir el documento y editar la última línea. GenOffice Docs tardó 34.92 segundos.** El texto apareció antes en GenOffice, pero necesitábamos la última página. Unos 33 segundos se fueron en esperar a que cargaran las 2,400 páginas. Los documentos más cortos pueden parecer distintos.\n\nGenOffice Docs obtuvo una D y LibreOffice Writer una A. Usamos archivos y tareas distintos en la prueba de Word ilustrada, así que las notas no son comparables entre pruebas."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1155,6 +1155,10 @@
     "cmp:word:trial.gn[GenOffice Docs]": {
       "h": "dac4aeaccd5b",
       "t": "En un Mac, comparamos GenOffice Docs con LibreOffice Writer al abrir, editar, guardar y reemplazar texto en un documento de 2,400 páginas."
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "para edición en directo gratuita en el navegador; no es de código abierto"
     }
   }
 }

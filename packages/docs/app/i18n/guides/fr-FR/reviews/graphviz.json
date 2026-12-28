@@ -73,20 +73,20 @@
       "t": "**La mise en page automatique est gratuite.** OmniGraffle utilise aussi Graphviz pour la mise en page et propose des outils pour peaufiner un dessin à la main."
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**Il est rarement mis à jour.**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**Impossible de déplacer une étiquette pour la dégager.** La documentation de Graphviz décrit une méthode pour fixer les formes dans certaines mises en page, mais vous devez saisir leurs coordonnées."
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**Les organigrammes peuvent être difficiles à suivre.** Les lignes peuvent traverser un titre ou faire un long détour, et vous ne pouvez pas les déplacer."
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**Enregistrez un PNG ou un SVG avant de passer hors ligne**, car l’éditeur ne se rechargeait pas sans connexion. Il n’y a pas d’option PDF, et vous aurez besoin du texte DOT pour effectuer des modifications ultérieurement."
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**Les très grandes cartes peuvent échouer dans le navigateur.** Une personne a signalé en 2022 qu’un grand diagramme avait échoué dans l’éditeur web."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "Puis-je déplacer des diagrammes entre Graphviz Online et OmniGraffle ?"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle ne liste pas DOT comme format d’exportation. Dans l’autre sens, **OmniGraffle indique une prise en charge partielle de DOT**, et le seul fichier DOT que nous avons essayé sans compte Omni ne s’ouvrait pas."
+      "h": "677128cba6b8",
+      "t": "OmniGraffle ne liste pas DOT comme format d’exportation. Dans l’autre sens, **OmniGraffle indique une prise en charge partielle de DOT**."
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "Notre fichier DOT a été importé"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "8c44db4a2b06",
-      "t": "OmniGraffle n’annonce qu’une prise en charge partielle du langage DOT. OmniGraffle 7.26.1 a importé notre fichier DOT avec ses libellés ; lors d’un essai précédent sans compte Omni, un fichier ne s’ouvrait pas."
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle n’annonce qu’une prise en charge partielle du langage DOT. OmniGraffle 7.26.1 a importé notre fichier DOT avec ses libellés."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -599,6 +599,10 @@
     "rev:graphviz:quickTake": {
       "h": "44f46f902761",
       "t": "Choisissez **Graphviz Online** quand votre schéma commence par une liste de connexions. Gardez les schémas sensibles hors des liens partagés."
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**Les très grandes cartes peuvent échouer dans le navigateur.** Une personne a signalé en 2022 qu’un grand diagramme avait échoué dans l’éditeur web."
     }
   }
 }

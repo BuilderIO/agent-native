@@ -101,8 +101,8 @@
       "t": "O Homebrew lista uma nova versão do Excel para Mac em cada um dos 12 meses que verificamos."
     },
     "rev:univer:method[4][0]": {
-      "h": "d4bc4cc0e539",
-      "t": "Consultamos a lista de recursos, os preços e a documentação do Univer, tanto da edição de código aberto quanto das ferramentas pagas. Os detalhes do Quick pivot vêm das notas do mod, o problema no celular vem de um relatório público de erro e o funcionamento do salvamento na versão Agent-Native vem da página do produto. Um script usou a versão gratuita do Univer Sheets, 1.6.3, em um navegador. Em uma lista fictícia de 24 vendas, inseriu nove fórmulas, classificou a lista e excluiu linhas filtradas. Abriu um comentário e digitou um rascunho, mas não o publicou. Também alterou um número em uma cotação de exemplo em uma página da web que criamos. Não testamos a versão paga nem planilhas grandes. Na versão Agent-Native, testamos formatos de data e moeda, uma cor de preenchimento e uma borda em 24 de dezembro. Montamos o Univer Sheets 1.6.3 com os pacotes gratuitos do fabricante e abrimos todos os menus. Nada ali abre ou salva um arquivo do Excel. Conferimos os menus duas vezes, incluindo as quatro setas que deixamos passar na primeira vez. Não testamos atalhos de teclado, painéis laterais nem arrastar um arquivo para a planilha. A versão que você instala aqui tem mais quatro partes gratuitas. Não testamos arquivos do Excel nessa versão, mas pesquisamos o código publicado pelo fabricante para a mesma versão e não encontramos uma forma de abrir ou salvar arquivos do Excel."
+      "h": "2e30dbdea51a",
+      "t": "Consultamos a lista de recursos, os preços e a documentação do Univer, tanto da edição de código aberto quanto das ferramentas pagas. Os detalhes do Quick pivot vêm das notas do mod, o problema no celular vem de um relatório público de erro e o funcionamento do salvamento na versão Agent-Native vem da página do produto. Um script usou a versão gratuita do Univer Sheets, 1.6.3, em um navegador. Em uma lista fictícia de 24 vendas, inseriu nove fórmulas, classificou a lista e excluiu linhas filtradas. Abriu um comentário e digitou um rascunho, mas não o publicou. Também alterou um número em uma cotação de exemplo em uma página da web que criamos. Não testamos a versão paga. Na versão Agent-Native, testamos formatos de data e moeda, uma cor de preenchimento e uma borda em 24 de dezembro. Montamos o Univer Sheets 1.6.3 com os pacotes gratuitos do fabricante e abrimos todos os menus. Nada ali abre ou salva um arquivo do Excel. Conferimos os menus duas vezes, incluindo as quatro setas que deixamos passar na primeira vez. Não testamos atalhos de teclado, painéis laterais nem arrastar um arquivo para a planilha. A versão que você instala aqui tem mais quatro partes gratuitas. Não testamos arquivos do Excel nessa versão, mas pesquisamos o código publicado pelo fabricante para a mesma versão e não encontramos uma forma de abrir ou salvar arquivos do Excel."
     },
     "rev:univer:cred[0].text": {
       "h": "ca0584aff9a2",
@@ -281,64 +281,64 @@
       "t": "SUMIF permite calcular gratuitamente um total por região. Se você precisa de uma Tabela Dinâmica ou de um gráfico para uma reunião mensal, o Univer cobra pelos dois."
     },
     "rev:univer:qa[0][0]": {
+      "h": "4057730e3f53",
+      "t": "O que mais os desenvolvedores podem incorporar?"
+    },
+    "rev:univer:qa[0][1]": {
+      "h": "25ec2993f6a8",
+      "t": "**Jspreadsheet CE e FortuneSheet são bibliotecas gratuitas de planilhas sob a licença MIT.** Não testamos nenhuma das duas."
+    },
+    "rev:univer:qa[0][2]": {
+      "h": "cb7d2cc86ba7",
+      "t": "Jspreadsheet CE"
+    },
+    "rev:univer:qa[1][0]": {
       "h": "05097b899d38",
       "t": "O Univer Sheets é mesmo gratuito?"
     },
-    "rev:univer:qa[0][1]": {
+    "rev:univer:qa[1][1]": {
       "h": "b71085b306e2",
       "t": "**O núcleo é gratuito, até mesmo em um produto que você vende.** Ele é de código aberto, sob a licença Apache 2.0. Arquivos do Excel, gráficos, Tabelas Dinâmicas, impressão e edição ao vivo exigem a versão comercial, a partir de $99 por mês."
     },
-    "rev:univer:qa[0][2]": {
+    "rev:univer:qa[1][2]": {
       "h": "72ec454057a4",
       "t": "preços do Univer"
     },
-    "rev:univer:qa[1][0]": {
+    "rev:univer:qa[2][0]": {
       "h": "e1794132175a",
       "t": "Posso usar o Univer Sheets sem escrever código?"
     },
-    "rev:univer:qa[1][1]": {
+    "rev:univer:qa[2][1]": {
       "h": "464146d7b3a7",
       "t": "**Sim, para algo simples.** A versão do Agent-Native abre como uma planilha comum e salva no seu computador. O Univer lista arquivos do Excel e gráficos como recursos pagos."
     },
-    "rev:univer:qa[1][2]": {
+    "rev:univer:qa[2][2]": {
       "h": "c17c11ee8f82",
       "t": "Baixe o Univer Sheets"
     },
-    "rev:univer:qa[2][0]": {
+    "rev:univer:qa[3][0]": {
       "h": "5286ede38a0b",
       "t": "Várias pessoas podem editar a mesma planilha no Univer?"
     },
-    "rev:univer:qa[2][1]": {
+    "rev:univer:qa[3][1]": {
       "h": "fef0e9cfd710",
       "t": "**Somente na versão comercial.** Ela precisa do servidor do Univer, que você mesmo executa. Se quiser edição ao vivo gratuita, o Google Sheets é uma opção mais simples."
     },
-    "rev:univer:qa[2][2]": {
+    "rev:univer:qa[3][2]": {
       "h": "72ec454057a4",
       "t": "preços do Univer"
     },
-    "rev:univer:qa[3][0]": {
+    "rev:univer:qa[4][0]": {
       "h": "bae0aaeac364",
       "t": "O Univer Sheets funciona no celular?"
     },
-    "rev:univer:qa[3][1]": {
+    "rev:univer:qa[4][1]": {
       "h": "dab6022186fb",
       "t": "**O menu de edição pode desaparecer em uma tela pequena.** Um usuário relatou a ausência do menu Copiar, Recortar e Colar em um navegador no tamanho de celular, o que não testamos nós mesmos."
     },
-    "rev:univer:qa[3][2]": {
+    "rev:univer:qa[4][2]": {
       "h": "23d5d98d4bac",
       "t": "O relato sobre celulares"
-    },
-    "rev:univer:qa[4][0]": {
-      "h": "ce60f3904045",
-      "t": "Posso adicionar recursos ao Univer Sheets?"
-    },
-    "rev:univer:qa[4][1]": {
-      "h": "a4f41a99809b",
-      "t": "**Sim.** Você pode alterar o código-fonte, escrever seu próprio plugin ou começar com um mod gratuito de Apps & Mods, como um que compara duas planilhas."
-    },
-    "rev:univer:qa[4][2]": {
-      "h": "0a0253568185",
-      "t": "Veja os mods para Univer Sheets"
     },
     "rev:univer:rep:fb[0].love": {
       "h": "885598f6cf7b",
@@ -591,6 +591,18 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "Colar"
+    },
+    "rev:univer:qa[5][0]": {
+      "h": "ce60f3904045",
+      "t": "Posso adicionar recursos ao Univer Sheets?"
+    },
+    "rev:univer:qa[5][1]": {
+      "h": "a4f41a99809b",
+      "t": "**Sim.** Você pode alterar o código-fonte, escrever seu próprio plugin ou começar com um mod gratuito de Apps & Mods, como um que compara duas planilhas."
+    },
+    "rev:univer:qa[5][2]": {
+      "h": "0a0253568185",
+      "t": "Veja os mods para Univer Sheets"
     }
   }
 }

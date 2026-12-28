@@ -44,6 +44,11 @@ export const acrobat: OriginalGuide = {
       href: "https://github.com/Stirling-Tools/Stirling-PDF",
       fit: "for running PDF tools on your own server",
     },
+    {
+      name: "PDF24 Creator",
+      href: "https://tools.pdf24.org/en/creator",
+      fit: "for a free set of PDF tools on Windows; it isn’t open source",
+    },
   ],
   guideLink: "Compare Acrobat alternatives",
   performance: acrobatPerformance,

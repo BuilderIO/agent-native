@@ -109,8 +109,8 @@
       "t": "匯入內容"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9bbd4aa84447",
-      "t": "**在依賴 CSV 匯入之前，請檢查日期和優先順序。** 我們的六個到期日中只有兩個保留下來，且優先順序被顛倒了。"
+      "h": "e8a15714489e",
+      "t": "**到期日不要依賴 CSV 匯入。** 我們在 Todoist 中輸入的 16 個日期沒有一個正確匯入，且優先順序被顛倒了。部分損失源自 Todoist 的匯出：它不包含重複任務的下一個日期。「每週五」這項任務的日期和重複設定都遺失了。在我們開啟的 10 個不含日期的範本中，任務標題都正確匯入了。"
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -129,12 +129,12 @@
       "t": "在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。我們沒有嘗試此途徑。"
     },
     "rev:vikunja:compat.table.row[1].c[0]": {
-      "h": "d41f2804a855",
-      "t": "部分日期遺失"
+      "h": "91dea5418caf",
+      "t": "到期日遺失或錯誤"
     },
     "rev:vikunja:compat.table.row[1].c[1]": {
-      "h": "53f679f840d9",
-      "t": "在另一個兩列的範例中，選擇標題和截止日期欄，並讓優先順序留空，保留了兩個任務名稱和一般日期。@Rooms 留在標題中，而且**「every Friday」同時遺失了日期和重複設定**。"
+      "h": "5aaec6e5e2be",
+      "t": "在另一個兩列的範例中，選擇標題和截止日期欄，並讓優先順序留空，保留了兩個任務名稱。@Rooms 留在標題中，而且**「every Friday」同時遺失了日期和重複設定**。"
     },
     "rev:vikunja:story:sharing-in-vikunja.heading": {
       "h": "8ca830222fe8",
@@ -361,8 +361,8 @@
       "t": "Todoist 免費方案可儲存 3 個。"
     },
     "rev:vikunja:note:import": {
-      "h": "84d0b92365c9",
-      "t": "Todoist 接受 CSV 檔案和 Microsoft To Do 清單。在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。Vikunja 匯入了我們的 Todoist CSV，但遺失了四個到期日且優先順序顛倒。"
+      "h": "1dfc96a5aa0c",
+      "t": "Todoist 接受 CSV 檔案和 Microsoft To Do 清單。在自架伺服器上，Vikunja 的 Todoist 匯入器預設為關閉。伺服器管理者需要向 Todoist 註冊並將其啟用。Vikunja 匯入了我們的 Todoist CSV，但沒有任何到期日正確匯入，且優先順序顛倒。"
     },
     "orig:todoist:plans": {
       "h": "a02571f881b4",

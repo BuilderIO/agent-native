@@ -41,11 +41,11 @@ export const zen: AppGuide = {
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
   result:
-    "**Zen’s import keeps pinned tabs.** We read its code and release notes but didn’t try it ourselves, so save your unpinned links from Arc’s signed-out screen too.",
+    "**Save your unpinned links before leaving Arc.** Zen for Mac offered to import spaces and pinned tabs. We couldn’t check what actually transferred.",
   snag: "There’s no row of tabs along the top, and no setting to bring it back.",
   notes: {
     "your-arc-spaces-imported":
-      "Zen documents the import. We didn’t try it. Arc: this is about leaving Arc, so it doesn’t apply to Arc itself.",
+      "Zen for Mac offered an Arc import. We couldn’t test it with real Arc spaces.",
     "a-space-for-each-project":
       "Each Zen space has its own tabs, pins and folders.",
     "different-sign-ins-side-by-side":
@@ -58,17 +58,18 @@ export const zen: AppGuide = {
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
       "A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b.",
-    "pinned-tabs-that-stay-put": "Zen’s import includes pinned tabs.",
+    "pinned-tabs-that-stay-put":
+      "Zen says its importer includes pinned tabs. We didn’t verify the transfer.",
   },
   comparison: "Features",
   tradeoff:
-    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.** Two public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix.",
+    "Zen covers spaces, folders, split view and link previews. **You’ll need Firefox add-ons in place of Chrome extensions.**",
   compatibility: {
     heading: "Bringing your things from Arc or Chrome",
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Save your unpinned links separately.** Zen’s import covers pinned tabs.",
+        "**Save your unpinned links separately.** Zen says its importer skips them.",
       columns: ["Result", "What to expect"],
       rows: [
         {
@@ -76,7 +77,7 @@ export const zen: AppGuide = {
           cells: [
             {
               status: "verified",
-              text: "Zen’s code imports them",
+              text: "Import offered, transfer untested",
               source:
                 "https://github.com/zen-browser/desktop/blob/1.27.1b/src/zen/migration/ZenMigrationUtils.sys.mjs",
             },
@@ -98,7 +99,7 @@ export const zen: AppGuide = {
               text: "Came across in our test",
               source: "https://zen-browser.app/release-notes/",
             },
-            "Our test bookmarks, history and saved password came across. Chrome extensions don’t run in Zen, but one more click added Dark Reader, which we had in Chrome.",
+            "Our Chrome test bookmarks, history and saved password came across. Chrome extensions don’t run in Zen, but one more click added Dark Reader, which we had in Chrome.",
           ],
         },
       ],
@@ -110,7 +111,7 @@ export const zen: AppGuide = {
     },
   },
   takeaway:
-    "**Try Zen if you want your Arc sidebar back.**\n\nTwo public Widevine test videos played in Zen 1.28b on a Mac. We didn’t try Netflix. Keep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
+    "**Try Zen if you want your Arc sidebar back.**\n\nKeep a second browser if you need a Chrome extension with no Firefox equivalent.\n\nIf you want the same browser on your phone and computer, try Brave instead.",
   feedback:
     "Zen’s feature grade compares it with Arc. The Chrome guide uses a different checklist.",
   credits: [
@@ -391,7 +392,7 @@ export const zen: AppGuide = {
       "**You can start with an ad blocker.** Zen offers to install the full uBlock Origin during setup. It’s preselected when available, and you can say no.",
     ],
     bad: [
-      "**We haven’t tried Netflix itself.** A protected test video played in Zen 1.28b on a Mac. Zen said protected video didn’t work in 1.27.1b.",
+      "**It’s still a beta.** Zen’s own download page says so.",
       "**Chrome extensions don’t work.** Look for a Firefox version of each one you rely on before you move. Many have one, but not all.",
       "**There’s no Zen phone app.** Zen says Firefox on your phone can share bookmarks, passwords and history with Zen through a Mozilla account.",
       "**Memory and site glitches put some people off.** One user reports high memory use. Another went back to Arc because interactive sites looked wrong.",

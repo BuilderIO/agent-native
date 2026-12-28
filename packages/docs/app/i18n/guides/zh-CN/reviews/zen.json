@@ -29,8 +29,8 @@
       "t": "**每个项目都可以有自己的空间。** Zen 将标签页排列在侧边，并用文件夹整理您固定的页面。您可以把工作项目与周末计划分开，无需打开另一个窗口。"
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**Zen 导入时会保留固定标签页。**我们查看了它的代码和发行说明，但没有亲自试用，因此也请在 Arc 的未登录界面中保存未固定的链接。"
+      "h": "9f1f7b04c8b1",
+      "t": "**离开 Arc 前请保存未固定的链接。**Mac 版 Zen 提供了导入空间和固定标签页的选项。我们未能检查实际迁移了哪些内容。"
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "功能"
     },
     "rev:zen:tradeoff": {
-      "h": "eec65e588259",
-      "t": "Zen 涵盖空间、文件夹、分屏视图和链接预览。**你需要用 Firefox 附加组件代替 Chrome 扩展。** 两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。"
+      "h": "a58ea5688ff4",
+      "t": "Zen 涵盖空间、文件夹、分屏视图和链接预览。**你需要用 Firefox 附加组件代替 Chrome 扩展。**"
     },
     "rev:zen:takeaway": {
-      "h": "413395308031",
-      "t": "**如果你想找回 Arc 的侧边栏，可以试试 Zen。**\n\n两个公开的 Widevine 测试视频在 Mac 上的 Zen 1.28b 中播放成功。我们没有测试 Netflix。如果你需要一个没有 Firefox 等效版本的 Chrome 扩展，请保留第二个浏览器。\n\n如果你想在手机和电脑上使用同一款浏览器，可以改试 Brave。"
+      "h": "b021a544b7fe",
+      "t": "**如果你想找回 Arc 的侧边栏，可以试试 Zen。**\n\n如果你需要一个没有 Firefox 等效版本的 Chrome 扩展，请保留第二个浏览器。\n\n如果你想在手机和电脑上使用同一款浏览器，可以改试 Brave。"
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**您可以从广告拦截器开始使用。** Zen 会在设置过程中询问是否安装完整的 uBlock Origin。若可用，它会默认选中；您也可以选择不安装。"
     },
     "rev:zen:v.bad[0]": {
-      "h": "5ac940fb4124",
-      "t": "**我们没有试用 Netflix 本身。** 一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。Zen 曾表示 1.27.1b 无法播放受保护视频。"
+      "h": "83402190aa21",
+      "t": "**它仍处于测试版阶段。** Zen 自己的下载页面也这么写着。"
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -97,8 +97,8 @@
       "t": "Zen 里两页并排，一页是整个地球的照片，一页是地月上方的地球，标签页在左侧栏"
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen 绘制一页缩略图的速度比 Chrome 或 Brave 快得多**，长手册和大表格也是它最先完成。Chrome 和 Brave 在三项任务上都相差无几。"
+      "h": "80b89a621d60",
+      "t": "**Zen 在全部三项任务中都领先于 Chrome 和 Brave。** 差距最大的是绘制缩略图。"
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -149,8 +149,8 @@
       "t": "迁移内容"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**请单独保存未固定的链接。**Zen 的导入功能会包含固定标签页。"
+      "h": "f91ac8ebe761",
+      "t": "**请单独保存未固定的链接。**Zen 表示其导入器会跳过这些链接。"
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "预期情况"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "Zen 代码支持导入"
+      "h": "3531e4a26024",
+      "t": "提供导入，未测试迁移"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "测试中已导入"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "我们的测试书签、历史记录和已保存的密码都导入了。Chrome 扩展无法在 Zen 中运行，但再点一次就添加了我们在 Chrome 里使用的 Dark Reader。"
+      "h": "5b9478a7b98d",
+      "t": "我们的 Chrome 测试书签、历史记录和已保存的密码都导入了。Chrome 扩展无法在 Zen 中运行，但再点一次就添加了我们在 Chrome 里使用的 Dark Reader。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -441,8 +441,8 @@
       "t": "Hacker News，2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen 记录了导入方法。我们没有尝试。Arc：这是关于离开 Arc，因此不适用于 Arc 本身。"
+      "h": "e16e10a9bced",
+      "t": "Mac 版 Zen 提供了 Arc 导入选项。我们未能使用真实的 Arc 空间进行测试。"
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "一个受保护的测试视频在 Mac 上的 Zen 1.28b 中可以播放。我们没有试用 Netflix 本身。Zen 曾表示 1.27.1b 无法播放受保护视频。"
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "Zen 的导入功能包含固定标签页。"
+      "h": "bdddf723d1f4",
+      "t": "Zen 表示其导入器包含固定标签页。我们未验证迁移效果。"
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",
