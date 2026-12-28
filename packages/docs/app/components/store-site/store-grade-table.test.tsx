@@ -730,8 +730,11 @@ it("gives the same page data the same Overall in the ranking and on the page", (
     const video =
       row.slug === "premiere-pro" &&
       ["filmcraft", "kdenlive", "shotcut"].includes(row.id);
+    // oracle-change: The ranking and reviews use the Get edition. Adobe comparisons time the Mac apps.
+    const macComparison =
+      row.id === "texturecraft" || row.id === "materialcraft";
     const pages = [
-      video && fromGuide
+      (video || macComparison) && fromGuide
         ? {
             ...fromGuide,
             performance: review
@@ -2145,6 +2148,11 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     }
   }
   expect(actualReviews).toEqual({
+    // oracle-change: Both Substance comparisons use Mac apps, while Get installs the web editions.
+    texturecraft:
+      "TextureCraft and Substance 3D Painter were timed in separate tests, so their speed grades can’t be compared directly.",
+    materialcraft:
+      "MaterialCraft and Substance 3D Designer were timed in separate tests, so their speed grades can’t be compared directly.",
     // oracle-change: Google Calendar now takes its grade from the Thunderbird comparison.
     calendar:
       "Agent-Native Calendar and Google Calendar were timed in separate tests, so their speed grades can’t be compared directly.",
