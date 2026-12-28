@@ -8,6 +8,7 @@ import { questionsFor } from "../components/store-site/store-comparison-question
 import type { Trial } from "../components/store-site/store-fieldwork";
 import {
   comparisonBundleInput,
+  gradingTrialIndex,
   missingPairedNotes,
 } from "./comparison-bundle.server";
 import {
@@ -63,8 +64,11 @@ export async function loadLocalizedReview(
       (id) => speedNotes[id] === row.performanceNote,
     );
     // The note belongs to whichever of the page's tests graded the app.
-    const index = [trial, ...(additionalTrials ?? [])].findIndex(
-      (test) => test?.gradeNotes?.[name] === row.performanceNote,
+    const index = gradingTrialIndex(
+      trial,
+      additionalTrials,
+      name,
+      row.performanceNote,
     );
     const note = key
       ? local.speedNotes[key]

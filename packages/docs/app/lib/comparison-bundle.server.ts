@@ -5,6 +5,19 @@ import { questionsFor } from "../components/store-site/store-comparison-question
 import type { Trial } from "../components/store-site/store-fieldwork";
 import { guideScores } from "./store-report.server";
 
+// Notes on the same app can differ between trials. Match the source before
+// looking up the translation at the corresponding position in the bundle.
+export function gradingTrialIndex(
+  trial: Trial | undefined,
+  extras: readonly Trial[] | undefined,
+  name: string,
+  note: string,
+) {
+  return [trial, ...(extras ?? [])].findIndex(
+    (test) => test?.gradeNotes?.[name] === note,
+  );
+}
+
 export function comparisonBundleInput(
   slug: string,
   report?: ReturnType<typeof guideScores>,
@@ -22,9 +35,8 @@ export function comparisonBundleInput(
       const app = "app" in row ? row.app : row.name;
       const name = trial?.timedAs?.[app] ?? app;
       if (
-        [trial, ...(additionalTrials ?? [])].some(
-          (test) => test?.gradeNotes?.[name] === row.performanceNote,
-        ) ||
+        gradingTrialIndex(trial, additionalTrials, name, row.performanceNote) >=
+          0 ||
         row.performanceNote === speedNotes[app]
       )
         continue;

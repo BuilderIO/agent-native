@@ -33,6 +33,7 @@ import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
 import {
   comparisonBundleInput,
+  gradingTrialIndex,
   missingPairedNotes,
 } from "../lib/comparison-bundle.server";
 import { localizedFeatureRows } from "../lib/feature-rows.server";
@@ -176,14 +177,19 @@ export async function loader({
       addNote(app, sharedNote);
       return localizedSpeed(row, false, sharedNote);
     }
-    const source = trial?.gradeNotes?.[name];
-    const note = localizedFieldwork?.trial?.gradeNotes?.[name];
-    if (!hidePairedSpeed && source && row.performanceNote === source) {
-      if (note && note !== source) {
-        if (!trial.pairedGradeNotice) addNote(name, note);
+    if (!hidePairedSpeed && row.performanceNote) {
+      const extras = report?.fieldwork?.additionalTrials;
+      const index = gradingTrialIndex(trial, extras, name, row.performanceNote);
+      const gradingTrial = [trial, ...(extras ?? [])][index];
+      const note = [
+        localTrial,
+        ...(localizedFieldwork?.additionalTrials ?? []),
+      ][index]?.gradeNotes?.[name];
+      if (note && note !== row.performanceNote) {
+        if (!gradingTrial?.pairedGradeNotice) addNote(name, note);
         return localizedSpeed(row, false, note);
       }
-      if (trial.translatedNotes?.length) {
+      if (gradingTrial?.translatedNotes?.length) {
         const { performanceNote: _note, ...score } = row;
         return score;
       }

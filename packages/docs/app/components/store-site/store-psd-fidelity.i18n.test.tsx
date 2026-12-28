@@ -50,6 +50,11 @@ it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
       </AgentNativeI18nProvider>,
     );
 
+    // Compositor's speed note comes from the larger-file test, not the first trial.
+    expect(
+      container.querySelector('#score-compositor a[href="#performance"]')
+        ?.textContent,
+    ).toContain("100");
     const section = container.querySelector("#file-compatibility");
     assert(section, `#file-compatibility missing in ${locale}`);
     expect(section.querySelectorAll("details tbody tr")).toHaveLength(26);
