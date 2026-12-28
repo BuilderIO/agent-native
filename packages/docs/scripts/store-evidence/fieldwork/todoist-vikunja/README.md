@@ -16,14 +16,14 @@ We used the first frame that stayed stable for half a second, excluding that hal
 
 ## Time in milliseconds
 
-| App and job | 1 | 2 | 3 | 4 | 5 | Median |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Todoist import | 6700.6 | 8983.3 | 7109.5 | 10424.4 | 8474 | 8474 |
-| Vikunja import | 2957.1 | 3480.4 | 5903.8 | 2970.9 | 3012.9 | 3012.9 |
-| Todoist launch and open | 1721.766 | 2151.968 | 1553.08 | 1498.386 | 1433.643 | 1553.08 |
-| Vikunja launch and open | 4868.21 | 5104.866 | 4842.302 | 4548.055 | 4814.267 | 4842.302 |
-| Todoist complete | 1697.3 | 1626.1 | 1995.5 | 1740.2 | 1764.6 | 1740.2 |
-| Vikunja complete | 1543.3 | 1574.8 | 1743.5 | 1618 | 1576.6 | 1576.6 |
+| App and job             |        1 |        2 |        3 |        4 |        5 |   Median |
+| ----------------------- | -------: | -------: | -------: | -------: | -------: | -------: |
+| Todoist import          |   6700.6 |   8983.3 |   7109.5 |  10424.4 |     8474 |     8474 |
+| Vikunja import          |   2957.1 |   3480.4 |   5903.8 |   2970.9 |   3012.9 |   3012.9 |
+| Todoist launch and open | 1721.766 | 2151.968 |  1553.08 | 1498.386 | 1433.643 |  1553.08 |
+| Vikunja launch and open |  4868.21 | 5104.866 | 4842.302 | 4548.055 | 4814.267 | 4842.302 |
+| Todoist complete        |   1697.3 |   1626.1 |   1995.5 |   1740.2 |   1764.6 |   1740.2 |
+| Vikunja complete        |   1543.3 |   1574.8 |   1743.5 |     1618 |   1576.6 |   1576.6 |
 
 All five rounds give Todoist 70.74 (C) and Vikunja 69.89 (C). Leaving out each round in turn gives Todoist 70.16 to 74.64 and Vikunja 69.57 to 71.00.
 
