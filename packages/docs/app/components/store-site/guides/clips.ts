@@ -330,6 +330,14 @@ export const memosShareList: StudyClip = {
   alt: "Memos showing a fictional Weekend camping pack list checklist, opening Share and Manage share links, then selecting 7 days in the link expiry menu without creating a link",
 };
 
+export const memosOrganizeByTag: StudyClip = {
+  src: "/store-preview/guides/memos/memos-organize-by-tag.mp4?v=b618cec163",
+  poster: "/store-preview/guides/memos/memos-organize-by-tag.webp?v=ee371c7a30",
+  width: 1280,
+  height: 800,
+  alt: "Memos full timeline feed with a Tags sidebar where clicking #garden filters the feed to the single Balcony garden checklist note, then clicking #garden again restores all notes",
+};
+
 export const openpencilCard: StudyClip = {
   src: "/store-preview/apps/openpencil-clip.mp4?v=29d776d982",
   poster: "/store-preview/apps/openpencil-clip.webp?v=e4c50bba71",

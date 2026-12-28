@@ -3410,3 +3410,7 @@ guides/code-server/code-server-quick-open.webp
 guides/mermaid-review/mermaid-sequence.mp4
 guides/mermaid-review/mermaid-sequence.webp
   Mermaid Live Editor with a fictional flight-delay sequence diagram; transitions disabled before capture and sped up slightly from stepped captures.
+
+guides/memos/memos-organize-by-tag.mp4
+guides/memos/memos-organize-by-tag.webp
+  Memos 26.11.3 on loopback with fictional seeded notes; filtering by the garden tag leaves the Balcony garden checklist.

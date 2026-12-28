@@ -539,6 +539,10 @@
     "rev:memos:story:share-a-list.clip.alt": {
       "h": "cc6d879e5ae2",
       "t": "Memos는 가상의 Weekend camping pack list 체크리스트를 보여 주며 Share와 Manage share links를 열고 링크를 만들지 않은 채 링크 만료 메뉴에서 7 days를 선택합니다"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "Tags 사이드바가 있는 Memos의 전체 타임라인 피드에서 #garden을 클릭하면 피드가 Balcony garden 체크리스트 노트 하나로 필터링되고, #garden을 다시 클릭하면 모든 노트가 복원됩니다"
     }
   }
 }
