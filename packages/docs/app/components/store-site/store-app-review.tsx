@@ -1,3 +1,4 @@
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
 import { IconChevronDown } from "@tabler/icons-react";
 import { Fragment, useState, type ReactNode } from "react";
 
@@ -72,10 +73,20 @@ export function GoodAndBad({
   className?: string;
   level?: "h2" | "h4";
 }) {
+  const t = useT();
+  const english = (useOptionalLocale()?.locale ?? "en-US") === "en-US";
   return (
     <div className={className}>
-      <Points label={copy.good} points={verdict.good} level={level} />
-      <Points label={copy.bad} points={verdict.bad} level={level} />
+      <Points
+        label={english ? copy.good : t("gradePreview.theGood")}
+        points={verdict.good}
+        level={level}
+      />
+      <Points
+        label={english ? copy.bad : t("gradePreview.theBad")}
+        points={verdict.bad}
+        level={level}
+      />
     </div>
   );
 }

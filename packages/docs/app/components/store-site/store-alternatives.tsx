@@ -1135,8 +1135,11 @@ function AppSections({
         const notes = text
           ? ([
               [sectionCopy.unique + name, text.unique],
-              [sectionCopy.good, text.good],
-              [sectionCopy.bad, text.bad],
+              [
+                english ? sectionCopy.good : t("gradePreview.theGood"),
+                text.good,
+              ],
+              [english ? sectionCopy.bad : t("gradePreview.theBad"), text.bad],
             ] as const)
           : [];
         const label = (

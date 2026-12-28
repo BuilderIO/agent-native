@@ -60,10 +60,12 @@ export function ChangesLine({
   item,
   peak,
   alone = false,
+  ariaLabel,
 }: {
   item: Charted;
   peak: number;
   alone?: boolean;
+  ariaLabel?: string;
 }) {
   const { commits, start, period } = item.changes;
   const [only = 0] = commits;
@@ -91,7 +93,10 @@ export function ChangesLine({
     <div className="min-w-0">
       <div
         role="img"
-        aria-label={`Changes to ${item.name}’s public code per month, ${period}: ${changesText(item)}`}
+        aria-label={
+          ariaLabel ??
+          `Changes to ${item.name}’s public code per month, ${period}: ${changesText(item)}`
+        }
         className="h-12 border-b border-[var(--b-border-subtle)] text-[var(--b-text-link)]"
       >
         <svg

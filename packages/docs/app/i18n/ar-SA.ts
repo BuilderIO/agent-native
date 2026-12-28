@@ -4628,6 +4628,50 @@ const arSA = {
       "هذه الدرجة حدّية. تتراوح الدرجة من {{low}} إلى {{high}} مع استبعاد جولة واحدة.",
     partlyTested:
       "تم اختباره حتى الآن في {{done}} من أصل {{total}} من مجالات التقييم.",
+    commercialMacOS:
+      "منتج تجاري راسخ، ولا يزال يُحدَّث بانتظام. {{app}} جزء من macOS، وقد حدّثته Apple في {{date}}.",
+    commercialTinyPNG:
+      "منتج تجاري راسخ، ولا يزال يُحدَّث بانتظام. حدّث TinyPNG إضافة WordPress الخاصة به إلى الإصدار 3.9.1 في {{date}}.",
+    commercialAutoCAD:
+      "منتج تجاري راسخ، ولا يزال يُحدَّث بانتظام. أصدرت Autodesk برنامج AutoCAD 2027 في {{date}}، وأعلنت منذ ذلك الحين عن الإصدار 2027.1.",
+    commercialSkydive:
+      "Skydive هو وضع في ChatGPT على Mac. يشمل التقييم ChatGPT، الذي صدر تطبيقه الجديد لسطح المكتب في {{chatgptDate}}. أضافت OpenAI وضع Skydive في {{skydiveDate}}.",
+    gradeNoteArc:
+      "كان لدى Arc إصدار في كل شهر منذ {{period}}. وتوقف في {{date}}.",
+    gradeNoteSvgEdit:
+      "لا تُظهر قائمة إصدارات SVG-Edit أي إصدار بين {{period}}. وجاء الإصدار 7.5.0 بعد ذلك في {{date}}.",
+    partialOneUnknown:
+      "كان في {{released}} من آخر {{counted}} شهرًا على الأقل إصدار مؤرخ. ولم نتمكن من العثور على تواريخ إصدار لشهر واحد.",
+    partialOtherUnknown:
+      "كان في {{released}} من آخر {{counted}} شهرًا على الأقل إصدار مؤرخ. ولم نتمكن من العثور على تواريخ إصدار للأشهر {{unknown}} الأخرى.",
+    partialManyUnknown:
+      "كان في {{released}} من آخر {{counted}} شهرًا على الأقل إصدار مؤرخ. ولم نتمكن من العثور على تواريخ إصدار لـ {{unknown}} شهرًا.",
+    releasesEveryLast:
+      "كان لدى {{app}} إصدار عام في كل شهر من آخر {{counted}} شهرًا.",
+    releasesOfLast:
+      "كان لدى {{app}} إصدارات عامة في {{released}} من آخر {{counted}} شهرًا.",
+    releasesPhotoshopNote:
+      "تسمّي Adobe الإصدار 27.11 إصدار سبتمبر، لكنه صدر في {{date}}.",
+    releasesOfOneFull:
+      "كان لدى {{app}} إصدارات عامة في {{released}} من شهر كامل واحد، {{period}}.",
+    releasesOfShortFull:
+      "كان لدى {{app}} إصدارات عامة في {{released}} من {{counted}} شهرًا كاملًا، {{period}}.",
+    releasesAllFull:
+      "كان لدى {{app}} إصدار عام في جميع أشهره الكاملة وعددها {{counted}}، {{period}}.",
+    releasesOfItsFull:
+      "كان لدى {{app}} إصدارات عامة في {{released}} من أشهره الكاملة وعددها {{counted}}، {{period}}.",
+    newSinceOnlyMonth:
+      "صدر لأول مرة في {{date}}. وكان له تحديث عام في شهره الكامل الوحيد حتى الآن.",
+    newSinceBothMonths:
+      "صدر لأول مرة في {{date}}. وكان له تحديثات عامة في كلا شهرَيه الكاملين حتى الآن.",
+    newSinceAllMonths:
+      "صدر لأول مرة في {{date}}. وكان له تحديثات عامة في جميع أشهره الكاملة وعددها {{counted}} حتى الآن.",
+    newSinceSomeMonths:
+      "صدر لأول مرة في {{date}}. وكان له تحديثات عامة في {{released}} من أشهره الكاملة وعددها {{counted}} حتى الآن.",
+    periodRange: "من {{start}} إلى {{end}}",
+    periodBetween: "بين {{start}} و{{end}}",
+    theGood: "المزايا",
+    theBad: "العيوب",
   },
   col: {
     overall: "الإجمالي",

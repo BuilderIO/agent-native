@@ -4680,6 +4680,50 @@ const jaJP = {
       "この評価はボーダーラインです。1回分を除くと、スコアは{{low}}から{{high}}の範囲になります。",
     partlyTested:
       "{{done}}件 / {{total}}件の評価項目をこれまでにテストしました。",
+    commercialMacOS:
+      "定評のある商用製品で、定期的に更新されています。{{app}} は macOS の一部で、Apple は {{date}} に macOS を更新しました。",
+    commercialTinyPNG:
+      "定評のある商用製品で、定期的に更新されています。TinyPNG は {{date}} に WordPress プラグインを 3.9.1 に更新しました。",
+    commercialAutoCAD:
+      "定評のある商用製品で、定期的に更新されています。Autodesk は {{date}} に AutoCAD 2027 をリリースし、その後 2027.1 を発表しました。",
+    commercialSkydive:
+      "Skydive は Mac 向け ChatGPT のモードです。この評価は ChatGPT を対象としており、新しいデスクトップアプリは {{chatgptDate}} に公開されました。OpenAI は {{skydiveDate}} に Skydive を追加しました。",
+    gradeNoteArc:
+      "Arc は {{period}} 以降、毎月リリースがありました。{{date}} にサービスを終了しました。",
+    gradeNoteSvgEdit:
+      "SVG-Edit のリリース一覧には {{period}} の間にリリースがありません。その後、バージョン 7.5.0 が {{date}} に公開されました。",
+    partialOneUnknown:
+      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。1 か月分のリリース日が見つかりませんでした。",
+    partialOtherUnknown:
+      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。残りの {{unknown}} か月についてはリリース日が見つかりませんでした。",
+    partialManyUnknown:
+      "過去 {{counted}} か月のうち、少なくとも {{released}} か月には日付のあるリリースがありました。{{unknown}} か月分のリリース日が見つかりませんでした。",
+    releasesEveryLast:
+      "{{app}} は過去 {{counted}} か月のすべてで公開リリースがありました。",
+    releasesOfLast:
+      "{{app}} は過去 {{counted}} か月のうち {{released}} か月で公開リリースがありました。",
+    releasesPhotoshopNote:
+      "Adobe は 27.11 を 9 月リリースとしていますが、公開されたのは {{date}} でした。",
+    releasesOfOneFull:
+      "{{app}} はまる 1 か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
+    releasesOfShortFull:
+      "{{app}} はまる {{counted}} か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
+    releasesAllFull:
+      "{{app}} はまる {{counted}} か月分（{{period}}）のすべてで公開リリースがありました。",
+    releasesOfItsFull:
+      "{{app}} はまる {{counted}} か月分（{{period}}）のうち {{released}} か月で公開リリースがありました。",
+    newSinceOnlyMonth:
+      "初回リリースは {{date}} でした。これまでの唯一のまる 1 か月分で公開アップデートがありました。",
+    newSinceBothMonths:
+      "初回リリースは {{date}} でした。これまでのまる 2 か月分の両方で公開アップデートがありました。",
+    newSinceAllMonths:
+      "初回リリースは {{date}} でした。これまでのまる {{counted}} か月分すべてで公開アップデートがありました。",
+    newSinceSomeMonths:
+      "初回リリースは {{date}} でした。これまでのまる {{counted}} か月分のうち {{released}} か月で公開アップデートがありました。",
+    periodRange: "{{start}} から {{end}}",
+    periodBetween: "{{start}} と {{end}}",
+    theGood: "良い点",
+    theBad: "気になる点",
   },
   col: {
     overall: "総合",
