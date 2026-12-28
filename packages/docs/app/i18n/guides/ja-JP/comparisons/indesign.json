@@ -313,8 +313,8 @@
       "t": "Linux で古い InDesign ファイルを開けますか？"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "add9ef4cd57b",
-      "t": "**Linux 版の DesignCraft で開ける InDesign ファイルもあります。フォントの置換とレイアウトの修正が必要になる場合があります。** Linux 上の DesignCraft で .indd チラシを 1 件試しました。見出しを編集して DesignCraft コピーを保存できましたが、4 つのフォントが不足しており、一部のテキストがフレームから溢れました。"
+      "h": "1ef9e96484cd",
+      "t": "**Linux 版の DesignCraft で開ける InDesign ファイルもあります。フォントの置換とレイアウトの修正が必要になる場合があります。** 試した 1 件の .indd チラシでは、4 つのフォントが不足しており、一部のテキストがフレームから溢れました。それでも見出しを編集して DesignCraft コピーを保存できました。"
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",
