@@ -332,7 +332,7 @@ export const zen: AppGuide = {
     {
       name: "Zen",
       love: "**The way it organizes a day.**",
-      miss: "**Speed, and memory to spare.** One person says Zen sometimes eats up all their memory. Another found it too slow and went back to their old browser.",
+      miss: "**High memory use and slowdowns.** One person said Zen sometimes used all their memory. Another switched back because Zen felt slow.",
       quotes: [
         {
           text: "it was almost feature complete for what I needed and haven't looked back.",
