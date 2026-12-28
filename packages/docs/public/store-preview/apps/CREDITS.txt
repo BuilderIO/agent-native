@@ -3762,3 +3762,6 @@ guides/super-productivity/super-productivity-phone.webp
 
 guides/audacity/audacity-voice-music-envelope.webp
   Audacity detail cropped from main-audacity.webp; see works.macleod credit in the guide.
+
+guides/vectorcraft/vectorcraft-cyan-detail.webp
+  VectorCraft web 0.25.3 cyan plate detail cropped from the separations preview clip peak frame.

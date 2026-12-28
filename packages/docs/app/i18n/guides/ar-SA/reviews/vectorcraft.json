@@ -467,6 +467,14 @@
     "rev:vectorcraft:story:print-and-type.clip.alt": {
       "h": "14dc8d77b324",
       "t": "VectorCraft 0.25.3 يعرض ملصق CMYK متعدد الألوان مع فتح معاينة الفصل حيث يؤدي إيقاف لوحات Magenta وYellow وBlack إلى ترك Cyan نشطًا وحده مع عرض كثافة لوحة أحادية اللون على اللوحة ثم يؤدي إعادة تشغيل اللوحات الأربع إلى استعادة اللون الكامل"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
+      "h": "60aa4ecd2aac",
+      "t": "تفصيل لوحة Separations Preview في VectorCraft مع عين Cyan النشطة فقط بجانب مقطع الدائرة الداكن كامل الكثافة للوحة Cyan"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
+      "h": "a40174995a7d",
+      "t": "تفصيل لوحة Cyan"
     }
   }
 }

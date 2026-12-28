@@ -467,6 +467,14 @@
     "rev:vectorcraft:story:print-and-type.clip.alt": {
       "h": "14dc8d77b324",
       "t": "VectorCraft 0.25.3 で Separations Preview を開いた多色 CMYK ポスターを表示し、Magenta、Yellow、Black プレートをオフにして Cyan のみを有効にするとキャンバスにモノクロのプレート濃度が描画され、4 プレートをすべて戻すとフルカラーに戻ります"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
+      "h": "60aa4ecd2aac",
+      "t": "Cyan の目だけが有効な VectorCraft Separations Preview パネルの詳細と、その隣の濃いフル濃度シアンプレート円形セグメント"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
+      "h": "a40174995a7d",
+      "t": "シアンプレート詳細"
     }
   }
 }

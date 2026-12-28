@@ -467,6 +467,14 @@
     "rev:vectorcraft:story:print-and-type.clip.alt": {
       "h": "14dc8d77b324",
       "t": "VectorCraft 0.25.3에서 Separations Preview가 열린 다색 CMYK 포스터를 표시하고 Magenta, Yellow, Black 플레이트를 끄면 Cyan만 활성이 되어 캔버스에 단색 플레이트 농도가 렌더링되며 네 플레이트를 모두 다시 켜면 전체 색상이 복원됩니다"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
+      "h": "60aa4ecd2aac",
+      "t": "Cyan 눈만 활성화된 VectorCraft Separations Preview 패널 상세와 그 옆의 진한 전체 농도 Cyan 플레이트 원형 부분"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
+      "h": "a40174995a7d",
+      "t": "Cyan 플레이트 상세"
     }
   }
 }

@@ -467,6 +467,14 @@
     "rev:vectorcraft:story:print-and-type.clip.alt": {
       "h": "14dc8d77b324",
       "t": "VectorCraft 0.25.3 में Separations Preview खुला एक बहुरंगी CMYK पोस्टर दिखता है जहां Magenta, Yellow और Black plates बंद करने से केवल Cyan सक्रिय रहता है और canvas पर मोनोक्रोम प्लेट घनत्व दिखता है, फिर चारों plates वापस चालू करने से पूरा रंग लौट आता है"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].alt": {
+      "h": "60aa4ecd2aac",
+      "t": "VectorCraft Separations Preview panel का विवरण जिसमें केवल Cyan eye सक्रिय है और बगल में dark full-density cyan plate circle segment है"
+    },
+    "rev:vectorcraft:story:print-and-type.b[3].img[0].detail": {
+      "h": "a40174995a7d",
+      "t": "Cyan प्लेट विवरण"
     }
   }
 }
