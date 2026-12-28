@@ -141,9 +141,10 @@ it.each(reviews)(
     // oracle-change: Only installable mods appear in guides, including links to the shelf.
     const hasMods = offersMods(review.id);
     const order = [
-      "interface",
-      "matrix",
-      "file-compatibility",
+      // oracle-change: T3 leads with switching workflows before the interface and feature matrix.
+      ...(review.id === "t3"
+        ? ["file-compatibility", "interface", "matrix"]
+        : ["interface", "matrix", "file-compatibility"]),
       ...(timed ? ["performance"] : []),
       "prices",
       "reports",
