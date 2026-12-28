@@ -109,7 +109,7 @@ export const onenote: GuideData = {
           "https://github.com/AlienTechSoftware/notecraft/blob/main/docs/gaps.md",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/gfx/brush/src/adapter/plain-text/index.ts#L3-L10",
         ],
-        note: "OneNote’s desktop app can turn pen strokes into typed text. On our Mac, choosing Ink to Text crashed NoteCraft 0.0.42 in Agent-Native both times. Our saved pen strokes survived, but they didn’t turn into text. AFFiNE’s whiteboard brush toolbar only changes stroke width and color, and converting strokes to plain text outputs “Brush Stroke” without reading handwriting.",
+        note: "OneNote’s desktop app can turn pen strokes into typed text. Choosing Ink to Text crashed NoteCraft 0.0.42 in Agent-Native on a Mac both times. Our saved pen strokes survived, but they didn’t turn into text. AFFiNE’s whiteboard brush toolbar only changes stroke width and color, and converting strokes to plain text outputs “Brush Stroke” without reading handwriting.",
       },
       {
         id: "history",

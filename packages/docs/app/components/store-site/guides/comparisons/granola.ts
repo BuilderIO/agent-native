@@ -124,7 +124,7 @@ export const granola: GuideData = {
         name: "Listen to the meeting again",
         values: ["missing", "partial", "verified", "verified"],
         tested: [1, 2, 3],
-        note: "Granola never saves the sound. Meetily saved audio.wav on our Mac, but we found no player in the app. Open the file in an audio player to listen again. You can turn that off in Yogurt, or choose how long Anarlog keeps it.",
+        note: "Granola never saves the sound. Meetily for Mac saved audio.wav, but we found no player in the app. Open the file in an audio player to listen again. You can turn that off in Yogurt, or choose how long Anarlog keeps it.",
         sources: [
           `${granolaDocs}/taking-notes/transcription`,
           meetily,

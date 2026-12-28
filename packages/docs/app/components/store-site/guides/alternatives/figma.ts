@@ -344,13 +344,13 @@ export const figmaAlternatives: AlternativesGuide = {
     heading: "Can you send an editable file back to Figma?",
     table: {
       takeaway:
-        "**Use OpenPencil if a file has to go back to Figma.** Its copies matched far more often than FigCraft’s.",
+        "**Pick OpenPencil if a teammate will keep editing in Figma.** The design looked right on return far more often than it did with FigCraft.",
       columns: ["Saved back to Figma", "Clickable prototype", "What to expect"],
       rows: [
         {
           app: "FigCraft",
           cells: [
-            { status: "partial", text: "5 of 19 matched apart from the edit" },
+            { status: "partial", text: "5 of 19 looked right after editing" },
             { status: "partial", text: "Playable, simpler" },
             "The .fig file also **loses comments, measurements and developer notes**. In the separate web export, navigation and Back worked, but overlays and scrolling inside a screen didn’t. A whole tall screen scrolled in 0.21.0 but not in 0.20.0.",
           ],
@@ -358,7 +358,7 @@ export const figmaAlternatives: AlternativesGuide = {
         {
           app: "OpenPencil",
           cells: [
-            { status: "partial", text: "19 of 20 matched apart from the edit" },
+            { status: "partial", text: "19 of 20 looked right after editing" },
             { status: "missing", text: "Screens can’t be linked yet" },
             "**Colors, text and parts of components** can change in complex designs even when Figma reopens the file.",
           ],

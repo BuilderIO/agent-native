@@ -157,7 +157,7 @@ export const notecraft: AppGuide = {
       kind: "images",
       id: "searching-in-notecraft",
       heading: "Can I search across pages without losing my place?",
-      body: "**Search results stay beside the open page.** You can move between matches without starting over.\n\nNoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing.\n\nIn a separate test with the text reader set up, NoteCraft 0.0.44 found the right note from a word that appeared only in a picture. It misread three earlier versions of the picture, so a missing result doesn’t rule out a match.",
+      body: "**Search results stay beside the open page.** You can move between matches without starting over.\n\nNoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing.\n\nWith the text reader set up separately, NoteCraft 0.0.44 found the right note from a word that appeared only in a picture. It misread three earlier versions of the picture, so a missing result doesn’t rule out a match.",
       images: [
         {
           label: "NoteCraft, five matches for “mountain”",
@@ -214,7 +214,7 @@ export const notecraft: AppGuide = {
     "take-out":
       "OneNote’s web export requires a personal OneDrive notebook. NoteCraft’s own desktop app keeps pages in folders, but Send Page failed to export a notebook in Agent-Native.",
     "ink-to-text":
-      "On our Mac, choosing Ink to Text crashed NoteCraft 0.0.42 in Agent-Native both times. Our saved pen strokes survived, but they didn’t turn into text.",
+      "Choosing Ink to Text crashed NoteCraft 0.0.42 in Agent-Native on a Mac both times. Our saved pen strokes survived, but they didn’t turn into text.",
     "search-pictures":
       "NoteCraft 0.0.42 in Agent-Native couldn’t read text in our picture because the files its text reader needs were missing.",
     password:

@@ -400,9 +400,9 @@ it("shows Wispr Flow alongside the three earlier dictation results", async () =>
   expect(html).toContain("57.3");
   expect(html).not.toContain("couldn’t sign in to Wispr Flow");
   expect(html).toContain("openwhispr.com/use-cases/iphone");
-  expect(html.replace(/<[^>]*>/g, "")).toContain(
-    "The error rates quoted here come from a competitor. One person read 525 synthetic prompts.",
-  );
+  // oracle-change: Exclude the competitor’s single-speaker benchmark from our timing evidence.
+  expect(html).not.toContain("Word Error Rate rose from 9.0%");
+  expect(html).not.toContain("48548002");
   expect(html).toContain("OpenWhispr offers an iPhone and iPad app");
   expect(html).not.toContain("There are no phone apps");
   expect(html).not.toContain('id="score-wispr-flow"');

@@ -193,8 +193,8 @@ export const gmail: GuideData = {
   ],
   questions: [
     [
-      "Is Gmail changing how it collects other mail?",
-      "**Yes.** Gmail says people who already fetch another account’s mail on the web with POP can do so until January 2027. You can still add those accounts in the Gmail app, or use Thunderbird on a computer.",
+      "How do I keep new mail coming to Gmail on my computer?",
+      "Set up forwarding with your other provider if it offers it. Adding the account in the Gmail phone app lets you read and send mail there, but it won’t put those messages in your Gmail inbox on the web.",
       "Google’s help page",
       "https://support.google.com/mail/answer/16604719",
     ],

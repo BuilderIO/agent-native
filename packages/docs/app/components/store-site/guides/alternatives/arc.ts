@@ -115,7 +115,7 @@ export const arcAlternatives: AlternativesGuide = {
         intro:
           "**Zen is the closest thing to Arc you can still install**, as long as you can live without your Chrome extensions.",
         good: [
-          "**Check your pinned tabs before removing Arc.** Zen offered to import them on our Mac. We couldn’t test the transfer with real Arc spaces.",
+          "**Check your pinned tabs before removing Arc.** Zen for Mac offered to import them. We couldn’t test the transfer with real Arc spaces.",
           "**Links still go where they belong.** In Zen 1.28b on a Mac, clicking a matching link on a page switched us to the space we chose. Opening the same link from another app put it there in the background.",
           "**You can still peek at a link.** In a pinned tab, a link to another site opens over the page. Close the panel to return to what you were reading.",
           "**You can start with an ad blocker.** The full uBlock Origin can be installed during setup, preselected when available.",

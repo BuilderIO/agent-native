@@ -41,11 +41,11 @@ export const zen: AppGuide = {
   headline: "Can I organize tabs the way I did in Arc?",
   body: "**Each project can have its own space.** Zen puts tabs down the side, with folders for the pages you pin. You can keep a work project separate from your weekend plans without opening another window.",
   result:
-    "**Save your unpinned links before leaving Arc.** Zen offered to import spaces and pinned tabs on our Mac. We couldn’t check what actually transferred.",
+    "**Save your unpinned links before leaving Arc.** Zen for Mac offered to import spaces and pinned tabs. We couldn’t check what actually transferred.",
   snag: "There’s no row of tabs along the top, and no setting to bring it back.",
   notes: {
     "your-arc-spaces-imported":
-      "Zen offered an Arc import on our Mac. We couldn’t test it with real Arc spaces.",
+      "Zen for Mac offered an Arc import. We couldn’t test it with real Arc spaces.",
     "a-space-for-each-project":
       "Each Zen space has its own tabs, pins and folders.",
     "different-sign-ins-side-by-side":

@@ -142,7 +142,7 @@ export const figma: GuideData = {
         id: "save-figma",
         name: "Save Figma files",
         values: ["verified", "partial", "partial", "missing"],
-        note: "FigCraft’s Figma export leaves out comments, developer notes, measurements and pattern fills. Complex designs can change in OpenPencil. Agent-Native Design can export editable shapes to Figma via SVG, but it can’t save a .fig file.",
+        note: "FigCraft’s experimental .fig export lost every component and instance and all three images in a large UI kit. A small file came through intact. Saving in .figcraft kept the kit’s components and images. Complex designs can change in OpenPencil. Agent-Native Design can export editable shapes to Figma via SVG, but it can’t save a .fig file.",
         sources: [
           help + "8403626871063-Save-a-local-copy-of-files",
           figcraft + "docs/file-format-parity.md",
@@ -282,7 +282,7 @@ export const figma: GuideData = {
     ],
     [
       "Will my Figma components still work?",
-      "**Parts of components can change in complex files.** OpenPencil copies came back to Figma intact far more often than FigCraft’s, which also leave out comments and pattern fills. Agent-Native Design opened all 21 Figma designs we tried with heading text intact, though we didn’t check how they looked.",
+      "**OpenPencil kept the design looking right more often than FigCraft when we reopened it in Figma.** Parts of components could still change. FigCraft also dropped comments and pattern fills. Agent-Native Design opened all 21 Figma designs we tried with heading text intact, though we didn’t check how they looked.",
       "OpenPencil’s note on Figma files",
       "https://openpencil.dev/reference/file-format",
     ],

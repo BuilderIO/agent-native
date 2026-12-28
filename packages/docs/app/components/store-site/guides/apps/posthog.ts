@@ -88,7 +88,7 @@ export const posthog: AppGuide = {
     },
   },
   takeaway:
-    "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag.\n\nBefore switching, estimate the bill using the share of events tied to identified people. Self-hosted PostHog passed 263 of 273 import checks, but all 10 events showed the importer’s OS version instead of the visitor’s.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts.",
+    "**Choose PostHog if engineers investigate problems in your signup flow.** They can check recordings, assign errors and try a fix with a feature flag.\n\nBefore switching, estimate the bill using the share of events tied to identified people. In self-hosted PostHog, every imported event showed the importer’s OS version instead of the visitor’s.\n\n**Stay with Amplitude if the team already relies on its dashboards** and the free plan covers your needs. You can record more visits for free, and you won’t have to rebuild those charts.",
   feedback:
     "We used the makers’ documentation for PostHog Cloud and Amplitude features, prices and migration limits. The Amplitude import result comes from a copy of PostHog we host ourselves. The replay and funnel pictures are captures from our own server running PostHog's demo project with sample data.\n\nUser feedback excludes bug trackers. Last updated December 2026.",
   original: "amplitude",

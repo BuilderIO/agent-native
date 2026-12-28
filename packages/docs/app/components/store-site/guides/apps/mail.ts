@@ -90,7 +90,7 @@ export const mail: AppGuide = {
         {
           app: "Several accounts in one list",
           cells: [
-            { status: "verified", text: "Tested with simulated accounts" },
+            { status: "verified", text: "Two simulated accounts" },
             "**Read several accounts in one list.** On Linux, Agent-Native Mail combined two simulated Gmail accounts in one inbox. One search returned matches from both test accounts. We haven’t checked how Mail ranks results across live Gmail accounts.",
           ],
         },

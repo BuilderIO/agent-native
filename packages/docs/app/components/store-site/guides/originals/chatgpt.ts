@@ -34,7 +34,7 @@ export const chatgpt: OriginalGuide = {
     {
       name: "Claude",
       href: "https://claude.ai/",
-      fit: "for another hosted chat with a free plan; it isn’t open source",
+      fit: "for creating files or running code in a free hosted chat. It isn’t open source",
       source: ["Claude pricing", "https://claude.com/pricing"],
       checked: "December 2026",
     },
