@@ -426,7 +426,7 @@
     },
     "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
       "h": "ace95ae12c53",
-      "t": "Vikunja 2.9.1 passe d’une liste de tâches fictive sur l’exposition d’automne à la timeline Gantt après avoir avancé de deux jours les dates de Track lighting pour que sa barre se décale vers la droite, puis restaure les dates d’origine et la vue en liste"
+      "t": "Vikunja 2.9.1 passe d’une liste de tâches fictive sur l’exposition d’automne à la timeline Gantt après avoir décalé de deux jours plus tard les dates de Track lighting pour que sa barre se décale vers la droite, puis restaure les dates d’origine et la vue en liste"
     }
   }
 }
