@@ -57,8 +57,8 @@
       "t": "T3 Code rassemble vos agents de codage dans une seule boîte de réception. Vous pouvez suivre leur travail depuis votre téléphone, mais votre ordinateur doit rester allumé."
     },
     "rev:t3:v.intro": {
-      "h": "aa89a22c4336",
-      "t": "Des tâches de code séparées dans **T3 Code** peuvent modifier les mêmes fichiers. Choisissez un nouveau worktree pour garder les modifications à l'écart."
+      "h": "077ffb41e2bc",
+      "t": "Confiez à Claude Code un bug à corriger et à Codex une fonctionnalité à créer. **T3 Code conserve les deux tâches dans une seule barre latérale.** Ouvrez l’un ou l’autre fil pour examiner ses modifications."
     },
     "rev:t3:v.good[0]": {
       "h": "724062b9a155",
@@ -93,8 +93,8 @@
       "t": "Conductor obtient la moitié des points pour les tâches dans le cloud, qui nécessitent au minimum un abonnement Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "dde0ee281a6c",
-      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nous avons utilisé la documentation des éditeurs et les retours d’utilisateurs en complément des vérifications ci-dessous.\n\nPour cet avis, nous avons pris une capture de la zone de message de T3 Code et chronométré l’application face à Conductor. Un test distinct, réalisé par script, sur sa capacité à récupérer après une modification qui échoue est présenté sur notre page de méthode et n’est pas pris en compte ici.\n\nNous avons utilisé un compte Conductor gratuit pour le test de vitesse. Le 27 décembre, nous avons aussi essayé l’importation d’historique de T3 Code dans un profil neuf. La conversation Codex importée s’est souvenue d’un mot de code donné avant le changement. Nous n’avons pas testé les conversations Claude Code issues de Conductor ni le transfert d’un espace de travail complet."
+      "h": "46b219c4beba",
+      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nous avons utilisé la documentation des éditeurs et les retours d’utilisateurs en complément des vérifications ci-dessous.\n\nPour cet avis, nous avons pris une capture de la zone de message de T3 Code et chronométré l’application face à Conductor. Un test distinct, réalisé par script, sur sa capacité à récupérer après une modification qui échoue est présenté sur notre page de méthode et n’est pas pris en compte ici.\n\nNous avons utilisé un compte Conductor gratuit pour le test de vitesse. Le 27 décembre, nous avons aussi essayé l’importation d’historique de T3 Code dans un profil neuf. La conversation Codex importée s’est souvenue d’un mot de code donné avant le changement. Nous n’avons pas testé les conversations Claude Code issues de Conductor ni le transfert d’un espace de travail complet.\n\nPour l’exemple distinct avec ChatGPT, nous avons utilisé un navigateur non connecté et un projet Git d’exemple. Nous avons collé la réponse dans greeting.js et vérifié le diff. Seul ce fichier a été modifié. Les salutations avec nom et vide ont toutes deux fonctionné avant et après le redémarrage. Nous n’avons pas exécuté cette modification dans T3 Code, Claude Code ou Codex. Les instructions pour ces outils proviennent des guides mis en lien."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -573,10 +573,14 @@
       "t": "**Ouvrez le dossier du projet dans T3 Code.** Essayez une petite demande comme « Affichez Hello, guest! lorsque le nom est vide. Ne modifiez pas le reste du fichier. » Ouvrez le diff pour comparer les anciennes et les nouvelles lignes. S’il a fait trop de modifications, commentez les lignes superflues et demandez-lui d’annuler uniquement ces changements."
     },
     "rev:t3:story:switching.b[1].t[0]": {
-      "h": "9ac6fbb82f06",
-      "t": "**Ouvrir votre projet ne transfère pas vos conversations.** Si une décision se trouve dans une conversation ChatGPT, collez la partie pertinente dans le nouveau fil. Nous n’avons pas vérifié de méthode pour importer l’historique de ChatGPT."
+      "h": "d37a34041cb6",
+      "t": "**Si vous restez dans ChatGPT, enregistrez la modification dans votre éditeur.** Nous avons demandé un message d’accueil utilisant « guest » lorsque le nom était vide. ChatGPT nous a demandé de téléverser le fichier. Lorsque nous avons demandé du code à coller à la place, il nous a fourni une modification fonctionnelle. Après un redémarrage, le fichier fonctionnait toujours, mais le lien de la conversation sans connexion a ouvert une conversation vide."
     },
     "rev:t3:story:switching.b[2].t[0]": {
+      "h": "73dffbd570e5",
+      "t": "**Conservez une copie de toutes les instructions dont vous aurez besoin.** Si une décision se trouve dans une conversation ChatGPT, collez la partie pertinente dans le nouveau fil. Nous n’avons pas vérifié de méthode pour importer l’historique de ChatGPT."
+    },
+    "rev:t3:story:switching.b[3].t[0]": {
       "h": "5defbc10ff5a",
       "t": "Pour les conversations locales récentes de Claude Code ou Codex, T3 Code propose une option d’importation. Renvoyez les pièces jointes éventuelles. L’exemple Conductor ci-dessous montre ce qui a été conservé d’une conversation Codex."
     }

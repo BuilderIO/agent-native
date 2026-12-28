@@ -677,8 +677,8 @@
       "t": "**기존 라이브러리를 수정해야 하거나** 연결 클립이 장면과 함께 움직이는 방식에 의존한다면 Final Cut Pro를 계속 사용하세요. 테스트에서 무료 편집기 중 어느 것도 Final Cut Pro XML 파일을 온전히 열지 못했습니다.\n\n**Windows나 Linux에서 여러 대의 카메라로 촬영한다면 Kdenlive를 살펴보세요.** 재생 중에 각도를 클릭하면 그 각도로 컷이 들어갑니다. Mac에서 넣은 두 컷 모두 내보낸 MP4에 그대로 반영되었습니다.\n\n**자막이 있는 단일 카메라 편집이라면 Shotcut을 선택하세요.** SRT 파일을 가져오기 전에 재생 헤드를 처음으로 옮기세요. 그렇게 하면 자막 시간이 그대로 유지되었습니다. 재생 헤드가 10초에 있을 때는 모든 자막이 10초 뒤로 밀렸습니다.\n\n**Premiere Pro 레이아웃에 익숙하다면 짧은 새 편집에 FilmCraft를 사용해 보세요.** 제작사는 이를 알파라고 부르며, Final Cut Pro에서 그 파일을 열어 보지는 않았습니다."
     },
     "cmp:final-cut-pro:method": {
-      "h": "ec3fa42f7c3f",
-      "t": "FilmCraft 0.21.1 웹 버전에서 8초 동안 속도가 100%에서 25%로 느려지도록 설정한 클립은 미리보기와 내보낸 MOV 모두에서 정상 속도로 재생됐습니다. 같은 버전에서 자막 두 개를 가져와 새 SRT 파일에 모두 저장했습니다. FCPXML 파일 11개도 읽었습니다.\n\nFilmCraft 클립과 이미지는 Mac 앱을 보여 줍니다.\n\n같은 스크립트로 만든 프로젝트를 Mac에서 Kdenlive, 독립 실행형 FilmCraft Mac 앱, Shotcut으로 열었습니다. 자막은 영상에서 가져왔습니다.\n\nKdenlive의 컬러 휠과 스코프를 함께 확인했습니다. FilmCraft 웹 편집기와 Mac용 Shotcut에서 컬러 휠과 스코프를 사용했습니다.\n\n빠진 기능이 있는지 세 편집기의 메뉴와 도구도 살펴봤습니다. Get을 선택하면 FilmCraft 0.21.1 웹 버전이 설치됩니다.\n\nmacOS 26.6.2에서 Chrome 159.0.8154.113으로 데스크톱 앱 외부에서 실행했습니다. FilmCraft는 SRT 자막을 가져와 별도의 SRT 파일로 저장할 수 있습니다.\n\n웹 버전에서 내보낸 MP4와 MOV에는 자막과 소리가 모두 유지됐습니다. 나머지 기능 확인은 제작진의 문서와 공개 소스 코드를 참고했습니다.\n\nFilmCraft의 명령줄 도구로 FilmCraft 편집본 하나를 FCPXML로 내보낸 뒤 FilmCraft에서 다시 열었습니다. Final Cut Pro 13.0.1은 속도 테스트와 같은 편집본의 이미지 캡처에만 사용했으며, Final Cut Pro 프로젝트를 FilmCraft에서 열어 보지는 않았습니다.\n\nShotcut과 Kdenlive 모두 음성으로 자막을 만들었습니다. Kdenlive에서는 설치된 패키지를 변경한 뒤 정지 이미지에서 Object Mask가 작동했습니다. 움직이는 피사체는 확인하지 않았습니다. Final Cut Pro은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다.\n\n종합 등급에는 반영하지 않습니다. 공개 FCPXML 샘플 파일 하나를 Linux의 Shotcut 26.11.15에서 열어 보았지만 열리지 않았습니다.\n\nKdenlive 26.12.0에서 자체 FCPXML 1.13 테스트 프로젝트를 Open, OpenTimelineIO 가져오기, Add Clip, 드래그 앤 드롭 방식으로 열어 보았지만 모두 실패했습니다. Kdenlive 매뉴얼에는 .kdenlive 프로젝트를 여는 Open과 별도의 선택 항목인 OpenTimelineIO 가져오기가 나와 있습니다.\n\nFinal Cut Pro의 기능 정보는 Apple에서, 사용자 의견은 링크된 보고서에서 가져왔습니다. GitHub에서 확인한 공개 사본은 미러이므로 Kdenlive에는 코드 변경 내역 차트가 없습니다.\n\n위의 12월 22일 내보내기 시간은 따로 마친 테스트의 결과이며 여전히 유효합니다. 2026년 12월."
+      "h": "dc553e8a87de",
+      "t": "2026년 12월 22일 · M5 Pro MacBook Pro에서 Final Cut Pro 13.0.1, Kdenlive 26.12.0, Shotcut 26.11.15로 각각 3회씩 진행했습니다."
     },
     "cmp:final-cut-pro:row:magnetic.note": {
       "h": "ec1e9e337b08",
@@ -697,8 +697,8 @@
       "t": "Apple은 미국 영어로 설정된 Apple silicon Mac에서 Visual Search를 사용할 수 있다고 안내합니다. Kdenlive, FilmCraft, Shotcut에서는 사진 속 내용을 검색하는 유사 기능을 찾지 못했습니다."
     },
     "cmp:final-cut-pro:row:tracking.note": {
-      "h": "b71d1ae5b5ef",
-      "t": "Kdenlive의 트래킹 상자는 내보내기에서 대상을 잘 따라갔습니다. 스크립트 기반 확인에서 FilmCraft는 소프트웨어 디코딩 시 45개 프레임 전체에서 마스크를 추적했습니다. WebCodecs를 사용했을 때는 17번째 프레임에서 멈췄습니다. 두 편집기 모두에서 제목을 연결하지는 않았습니다."
+      "h": "6789805a7aa4",
+      "t": "Shotcut은 움직이는 피사체 위에 라벨을 유지했습니다. Kdenlive에서는 트래킹 키프레임을 로고의 Transform 효과로 복사하세요. FilmCraft의 마스크는 4초짜리 클립에서 피사체를 놓쳤습니다."
     },
     "cmp:final-cut-pro:row:cutout.note": {
       "h": "5d217f400c24",

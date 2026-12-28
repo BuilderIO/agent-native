@@ -121,8 +121,8 @@
       "t": "開發路線圖"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "656220974677",
-      "t": "。我們在文件中查閱了 Audio Mixing Assistant 與 Reframe。在 Mac 上，Shotcut 能將語音轉成字幕並匯出 SRT 檔案。將閃避閾值設為 −30 dB 時，測得有人聲時的音樂音量降低約 8 到 10 dB。我們也試用了穩定功能並匯出 EDL。我們在一個片段上執行了 Motion Tracker，但沒有附加任何文字。在 Mac 版 Shotcut 26.11.15 中，我們在 30 fps 專案裡將播放頭停在 10 秒處匯入了一份 UTF-8 格式的 SRT 檔案。匯出的字幕保留了重音符號、標點、換行與持續時間。每條字幕的開始與結束時間都向後平移了 10 秒。結束 Shotcut 並重新開啟專案後，字幕依然存在。在使用相同影片與 SRT 檔案的新專案中，我們在匯入前將播放頭歸零。匯出時三條字幕都精確保留了文字、開始時間與結束時間。"
+      "h": "c7ac34f2f502",
+      "t": "。我們在文件中查閱了 Audio Mixing Assistant 與 Reframe。在 Mac 上，Shotcut 能將語音轉成字幕並匯出 SRT 檔案。將閃避閾值設為 −30 dB 時，測得有人聲時的音樂音量降低約 8 到 10 dB。我們也試用了穩定功能並匯出 EDL。在 Mac 版 Shotcut 26.11.15 中，我們將追蹤器的關鍵影格載入到 Text: Simple 中。在匯出的 MP4 中，標籤在第 1、4 和 7 秒跟隨了有紋理的區域。追蹤在平坦的正方形上發生了漂移。我們沒有測試貼圖、遮罩或模糊效果。在 Mac 版 Shotcut 26.11.15 中，我們在 30 fps 專案裡將播放頭停在 10 秒處匯入了一份 UTF-8 格式的 SRT 檔案。匯出的字幕保留了重音符號、標點、換行與持續時間。每條字幕的開始與結束時間都向後平移了 10 秒。結束 Shotcut 並重新開啟專案後，字幕依然存在。在使用相同影片與 SRT 檔案的新專案中，我們在匯入前將播放頭歸零。匯出時三條字幕都精確保留了文字、開始時間與結束時間。"
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -297,16 +297,16 @@
       "t": "Shotcut 能追蹤移動的主體嗎？"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "2d29a262ea06",
-      "t": "**Motion Tracker 可以在整段影片中追蹤主體。** "
+      "h": "c035b27e03a3",
+      "t": "**Shotcut 將標籤保留在移動的主體上。**請選擇帶有紋理的位置。追蹤器在平坦的正方形上發生了漂移。 "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "Shotcut 的 Motion Tracker 指南"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " 示範文字、遮罩或圖片如何跟隨同樣的移動。我們尚未試過把文字接上去。"
+      "h": "e5687ce272d5",
+      "t": " 說明了如何追蹤主體。在 Motion Tracker 中選擇 Analyze，接著在 Text: Simple 濾鏡中選擇 Load Keyframes from Motion Tracker。"
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",

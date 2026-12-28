@@ -85,8 +85,8 @@
       "t": "**SolidCraft fue el más rápido al abrir un modelo grande, mover una pieza y exportar el modelo en Windows.** SOLIDWORKS abrió el modelo y movió una pieza más rápido que FreeCAD, pero FreeCAD lo exportó mucho más rápido. El modelo usaba muchas piezas idénticas, así que otros diseños pueden dar resultados distintos.\n\nEl desplazamiento de FreeCAD solo fue lento la primera vez, y en una prueba anterior en un Mac abrió el mismo archivo en unos 8 segundos."
     },
     "rev:solidcraft:method[0][0]": {
-      "h": "4dc9aa749c1c",
-      "t": "En un Mac en SolidCraft 0.62.0, la edición web instalada por Agent-Native, hicimos doble clic en una cota del croquis y la cambiamos a 80 mm. Colocamos vistas frontales y proyectadas con el puntero. En una comprobación aparte, un cambio de 80 a 60 mm tras la extrusión no persistió al volver a abrir la pieza. Usamos los comandos de SolidCraft para las uniones de ensamblaje, la comprobación de interferencias, los tamaños de pieza, patrones, simetría, transiciones, barridos, desarrollo de chapa, engrosamiento de superficies y exportaciones OBJ, 3MF e IGES. Abrimos los resultados en la aplicación."
+      "h": "3f871abb0a6f",
+      "t": "En un Mac en SolidCraft 0.62.0, la edición web instalada por Agent-Native, hicimos doble clic en una cota del croquis y la cambiamos a 80 mm. Colocamos vistas frontales y proyectadas con el puntero. Tras la extrusión, cambiamos de 80 a 60 mm en Parámetros, guardamos la pieza y la volvimos a abrir. La cota seguía indicando 60 mm. Usamos los comandos de SolidCraft para las uniones de ensamblaje, la comprobación de interferencias, los tamaños de pieza, patrones, simetría, transiciones, barridos, desarrollo de chapa, engrosamiento de superficies y exportaciones OBJ, 3MF e IGES. Abrimos los resultados en la aplicación."
     },
     "rev:solidcraft:method[1][0]": {
       "h": "df3c66419458",
@@ -173,8 +173,8 @@
       "t": "¿Puedo modificar una pieza sin volver a dibujarla?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "2cba2629a86c",
-      "t": "**Haz doble clic en una cota del boceto e introduce el nuevo tamaño.** Vuelve a comprobarlo tras volver a abrir. Cambiamos un boceto a 80 mm, pero en una prueba aparte, un cambio posterior a 60 mm tras la extrusión no se conservó."
+      "h": "761594620edb",
+      "t": "**Haz doble clic en una cota del boceto e introduce el nuevo tamaño.** Para una pieza extruida, abre Parámetros y cambia la cota allí. Nuestro nuevo tamaño se mantuvo tras guardar y volver a abrir."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -425,8 +425,8 @@
       "t": "Ambos permiten plegar chapa y guardar la forma desplegada como DXF."
     },
     "rev:solidcraft:note:constrained-sketches": {
-      "h": "43a5b0eabd23",
-      "t": "Cambiamos una cota del boceto en SolidCraft. Comprueba el tamaño al volver a abrir si la editas tras la extrusión."
+      "h": "4f8f5016f014",
+      "t": "Un cambio en el cuadro de diálogo Parámetros de SolidCraft se conservó tras guardar y volver a abrir la pieza."
     },
     "rev:solidcraft:note:assembly-motion": {
       "h": "db2d55abfb66",

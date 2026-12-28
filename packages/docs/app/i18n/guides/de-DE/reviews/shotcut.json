@@ -121,8 +121,8 @@
       "t": "Roadmap"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "656220974677",
-      "t": ". Den Audio Mixing Assistant und Reframe haben wir in der Dokumentation geprüft. Auf dem Mac erstellte Shotcut Untertitel aus Sprache und exportierte eine SRT-Datei. Mit einem Ducking-Schwellenwert von −30 dB war die Musik bei Sprache etwa 8 bis 10 dB leiser. Wir haben auch die Stabilisierung ausprobiert und eine EDL exportiert. Wir haben Motion Tracker auf einem Clip ausgeführt, aber keinen Text daran angehängt. In Shotcut 26.11.15 für Mac importierten wir eine UTF-8-SRT-Datei, während der Abspielkopf in einem 30-fps-Projekt bei 10 Sekunden stand. Die exportierten Untertitel behielten Akzente, Zeichensetzung, Zeilenumbrüche und Dauern bei. Jede Start- und Endzeit verschob sich um 10 Sekunden nach vorn. Nach dem Beenden von Shotcut und erneutem Öffnen des Projekts waren die Untertitel noch da. In einem neuen Projekt mit demselben Video und derselben SRT-Datei bewegten wir den Abspielkopf vor dem Import auf null. Alle drei Untertitel behielten beim Export exakt Text, Startzeiten und Endzeiten bei."
+      "h": "c7ac34f2f502",
+      "t": ". Den Audio Mixing Assistant und Reframe haben wir in der Dokumentation geprüft. Auf dem Mac erstellte Shotcut Untertitel aus Sprache und exportierte eine SRT-Datei. Mit einem Ducking-Schwellenwert von −30 dB war die Musik bei Sprache etwa 8 bis 10 dB leiser. Wir haben auch die Stabilisierung ausprobiert und eine EDL exportiert. In Shotcut 26.11.15 für Mac luden wir die Keyframes des Trackers in Text: Simple. Im exportierten MP4 folgte die Beschriftung bei 1, 4 und 7 Sekunden einer strukturierten Stelle. Das Tracking driftete auf einem einfachen Quadrat ab. Sticker, Masken oder Unschärfe haben wir nicht getestet. In Shotcut 26.11.15 für Mac importierten wir eine UTF-8-SRT-Datei, während der Abspielkopf in einem 30-fps-Projekt bei 10 Sekunden stand. Die exportierten Untertitel behielten Akzente, Zeichensetzung, Zeilenumbrüche und Dauern bei. Jede Start- und Endzeit verschob sich um 10 Sekunden nach vorn. Nach dem Beenden von Shotcut und erneutem Öffnen des Projekts waren die Untertitel noch da. In einem neuen Projekt mit demselben Video und derselben SRT-Datei bewegten wir den Abspielkopf vor dem Import auf null. Alle drei Untertitel behielten beim Export exakt Text, Startzeiten und Endzeiten bei."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -297,16 +297,16 @@
       "t": "Kann Shotcut ein sich bewegendes Motiv verfolgen?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "2d29a262ea06",
-      "t": "**Motion Tracker kann einem Motiv durch den Clip folgen.** "
+      "h": "c035b27e03a3",
+      "t": "**Shotcut behielt eine Beschriftung auf einem sich bewegenden Motiv bei.** Wählen Sie eine Stelle mit etwas Struktur. Der Tracker driftete auf einem einfachen Quadrat ab. "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "Shotcuts Anleitung zum Motion Tracker"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " zeigt, wie Text, eine Maske oder ein Bild derselben Bewegung folgen kann. Wir haben das Anhängen von Text nicht ausprobiert."
+      "h": "e5687ce272d5",
+      "t": " erklärt, wie Sie ein Motiv verfolgen. Wählen Sie Analyze in Motion Tracker und dann Load Keyframes from Motion Tracker im Filter Text: Simple."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",

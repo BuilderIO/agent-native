@@ -85,8 +85,8 @@
       "t": "**SolidCraft war am schnellsten beim Öffnen eines großen Modells, beim Verschieben eines Teils und beim Exportieren des Modells unter Windows.** SOLIDWORKS öffnete das Modell und verschob ein Teil schneller als FreeCAD, aber FreeCAD exportierte es viel schneller. Das Modell verwendete viele identische Teile, sodass andere Designs andere Ergebnisse liefern können.\n\nDas Verschieben in FreeCAD war nur beim ersten Mal langsam, und in einem früheren Test auf einem Mac öffnete es dieselbe Datei in etwa 8 Sekunden."
     },
     "rev:solidcraft:method[0][0]": {
-      "h": "4dc9aa749c1c",
-      "t": "Auf einem Mac in SolidCraft 0.62.0, der von Agent-Native installierten Web-Edition, haben wir doppelt auf ein Skizzenmaß geklickt und es auf 80 mm geändert. Wir haben Vorder- und Projektionsansichten mit dem Zeiger platziert. In einer separaten Prüfung blieb eine Änderung von 80 auf 60 mm nach der Extrusion beim erneuten Öffnen des Teils nicht erhalten. Wir haben die Befehle von SolidCraft für Baugruppengelenke, Überlappungsprüfung, Bauteilgrößen, Muster, Spiegeln, Ausformung, Sweep, Abwicklung, Flächenverdickung sowie OBJ-, 3MF- und IGES-Exporte verwendet. Wir haben die Ergebnisse in der App geöffnet."
+      "h": "3f871abb0a6f",
+      "t": "Auf einem Mac in SolidCraft 0.62.0, der von Agent-Native installierten Web-Edition, haben wir doppelt auf ein Skizzenmaß geklickt und es auf 80 mm geändert. Wir haben Vorder- und Projektionsansichten mit dem Zeiger platziert. Nach der Extrusion haben wir unter Parameters 80 auf 60 mm geändert, das Teil gespeichert und erneut geöffnet. Das Maß zeigte weiterhin 60 mm an. Wir haben die Befehle von SolidCraft für Baugruppengelenke, Überlappungsprüfung, Bauteilgrößen, Muster, Spiegeln, Ausformung, Sweep, Abwicklung, Flächenverdickung sowie OBJ-, 3MF- und IGES-Exporte verwendet. Wir haben die Ergebnisse in der App geöffnet."
     },
     "rev:solidcraft:method[1][0]": {
       "h": "df3c66419458",
@@ -173,8 +173,8 @@
       "t": "Kann ich ein Bauteil ändern, ohne es neu zu zeichnen?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "2cba2629a86c",
-      "t": "**Doppelklicken Sie auf ein Maß in der Skizze und geben Sie die neue Größe ein.** Prüfen Sie es nach dem erneuten Öffnen noch einmal. Wir haben eine Skizze auf 80 mm geändert, aber in einem separaten Test blieb eine spätere Änderung auf 60 mm nach der Extrusion nicht erhalten."
+      "h": "761594620edb",
+      "t": "**Doppelklicken Sie auf ein Maß in der Skizze und geben Sie die neue Größe ein.** Öffnen Sie bei einem extrudierten Teil Parameters und ändern Sie das Maß dort. Unsere neue Größe blieb nach dem Speichern und erneuten Öffnen erhalten."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -425,8 +425,8 @@
       "t": "Beide können Blech abwickeln und die abgewickelte Form als DXF speichern."
     },
     "rev:solidcraft:note:constrained-sketches": {
-      "h": "43a5b0eabd23",
-      "t": "Wir haben in SolidCraft ein Skizzenmaß geändert. Prüfen Sie nach dem erneuten Öffnen die Größe, wenn Sie sie nach der Extrusion bearbeiten."
+      "h": "4f8f5016f014",
+      "t": "Eine Änderung im Parameters-Dialog von SolidCraft überstand das Speichern und erneute Öffnen des Teils."
     },
     "rev:solidcraft:note:assembly-motion": {
       "h": "db2d55abfb66",

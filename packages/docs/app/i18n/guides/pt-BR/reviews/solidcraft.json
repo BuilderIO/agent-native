@@ -85,8 +85,8 @@
       "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD o exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes.\n\nA movimentação no FreeCAD foi lenta apenas na primeira vez e, em um teste anterior em um Mac, ele abriu o mesmo arquivo em cerca de 8 segundos."
     },
     "rev:solidcraft:method[0][0]": {
-      "h": "4dc9aa749c1c",
-      "t": "Em um Mac no SolidCraft 0.62.0, a edição web instalada pelo Agent-Native, demos um clique duplo em uma dimensão do esboço e a alteramos para 80 mm. Posicionamos as vistas frontal e projetada com o cursor. Em uma verificação separada, uma alteração de 80 para 60 mm após a extrusão não persistiu quando reabrimos a peça. Usamos os comandos do SolidCraft para juntas de montagem, verificação de sobreposição, tamanhos de peças, padrões, espelhamento, loft, varredura, padrão plano, espessamento de superfície e exportações em OBJ, 3MF e IGES. Abrimos os resultados no app."
+      "h": "3f871abb0a6f",
+      "t": "Em um Mac no SolidCraft 0.62.0, a edição web instalada pelo Agent-Native, demos um clique duplo em uma dimensão do esboço e a alteramos para 80 mm. Posicionamos as vistas frontal e projetada com o cursor. Após a extrusão, alteramos de 80 para 60 mm em Parameters, salvamos a peça e a reabrimos. A dimensão ainda indicava 60 mm. Usamos os comandos do SolidCraft para juntas de montagem, verificação de sobreposição, tamanhos de peças, padrões, espelhamento, loft, varredura, padrão plano, espessamento de superfície e exportações em OBJ, 3MF e IGES. Abrimos os resultados no app."
     },
     "rev:solidcraft:method[1][0]": {
       "h": "df3c66419458",
@@ -173,8 +173,8 @@
       "t": "Posso revisar uma peça sem redesenhá-la?"
     },
     "rev:solidcraft:story:revise-a-part.b[0].t[0]": {
-      "h": "2cba2629a86c",
-      "t": "**Dê um clique duplo em uma dimensão no esboço e insira o novo tamanho.** Verifique novamente após reabrir. Alteramos um esboço para 80 mm, mas, em um teste separado, uma alteração posterior para 60 mm após a extrusão não se manteve."
+      "h": "761594620edb",
+      "t": "**Dê um clique duplo em uma dimensão no esboço e insira o novo tamanho.** Para uma peça extrudada, abra Parameters e altere a dimensão por lá. Nosso novo tamanho se manteve após salvar e reabrir."
     },
     "rev:solidcraft:story:revise-a-part.b[1].t[0]": {
       "h": "bd5c4d03f407",
@@ -425,8 +425,8 @@
       "t": "Ambos dobram chapas metálicas e salvam a forma planificada como DXF."
     },
     "rev:solidcraft:note:constrained-sketches": {
-      "h": "43a5b0eabd23",
-      "t": "Alteramos uma dimensão do esboço no SolidCraft. Verifique o tamanho após reabrir se você editá-lo após a extrusão."
+      "h": "4f8f5016f014",
+      "t": "Uma alteração na caixa de diálogo Parameters do SolidCraft se manteve após salvar e reabrir a peça."
     },
     "rev:solidcraft:note:assembly-motion": {
       "h": "db2d55abfb66",

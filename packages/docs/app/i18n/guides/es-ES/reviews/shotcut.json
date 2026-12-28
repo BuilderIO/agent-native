@@ -121,8 +121,8 @@
       "t": "hoja de ruta"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "656220974677",
-      "t": ". Consultamos Audio Mixing Assistant y Reframe en la documentación. En Mac, Shotcut creó subtítulos a partir del habla y exportó un archivo SRT. Con el umbral de atenuación ajustado a −30 dB, la música se midió entre 8 y 10 dB más baja durante la voz. También probamos la estabilización y exportamos un EDL. Ejecutamos Motion Tracker en un clip, pero no le adjuntamos ningún texto. En Shotcut 26.11.15 para Mac, importamos un archivo SRT en UTF-8 con el cabezal de reproducción en 10 segundos dentro de un proyecto a 30 fps. Los subtítulos exportados conservaron sus acentos, puntuación, saltos de línea y duraciones. Cada hora de inicio y fin se desplazó 10 segundos hacia adelante. Los subtítulos seguían ahí tras cerrar Shotcut y volver a abrir el proyecto. En un proyecto nuevo con el mismo vídeo y archivo SRT, movimos el cabezal de reproducción a cero antes de importar. Los tres subtítulos conservaron exactamente su texto, horas de inicio y horas de fin al exportar."
+      "h": "c7ac34f2f502",
+      "t": ". Consultamos Audio Mixing Assistant y Reframe en la documentación. En Mac, Shotcut creó subtítulos a partir del habla y exportó un archivo SRT. Con el umbral de atenuación ajustado a −30 dB, la música se midió entre 8 y 10 dB más baja durante la voz. También probamos la estabilización y exportamos un EDL. En Shotcut 26.11.15 para Mac, cargamos los fotogramas clave del seguidor en Text: Simple. En el MP4 exportado, la etiqueta siguió a una zona con textura a los 1, 4 y 7 segundos. El seguimiento se desvió en un cuadrado liso. No probamos stickers, máscaras ni desenfoque. En Shotcut 26.11.15 para Mac, importamos un archivo SRT en UTF-8 con el cabezal de reproducción en 10 segundos dentro de un proyecto a 30 fps. Los subtítulos exportados conservaron sus acentos, puntuación, saltos de línea y duraciones. Cada hora de inicio y fin se desplazó 10 segundos hacia adelante. Los subtítulos seguían ahí tras cerrar Shotcut y volver a abrir el proyecto. En un proyecto nuevo con el mismo vídeo y archivo SRT, movimos el cabezal de reproducción a cero antes de importar. Los tres subtítulos conservaron exactamente su texto, horas de inicio y horas de fin al exportar."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -297,16 +297,16 @@
       "t": "¿Puede Shotcut seguir a un sujeto en movimiento?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "2d29a262ea06",
-      "t": "**Motion Tracker puede seguir a un sujeto a lo largo del clip.** "
+      "h": "c035b27e03a3",
+      "t": "**Shotcut mantuvo una etiqueta sobre un sujeto en movimiento.** Elige una zona con algo de textura. El seguidor se desvió en un cuadrado liso. "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "Guía de Motion Tracker de Shotcut"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " muestra cómo un texto, una máscara o una imagen pueden seguir el mismo movimiento. No hemos probado a adjuntar texto."
+      "h": "e5687ce272d5",
+      "t": " explica cómo seguir a un sujeto. Elige Analyze en Motion Tracker y, a continuación, selecciona Load Keyframes from Motion Tracker en el filtro Text: Simple."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",

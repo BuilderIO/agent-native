@@ -121,8 +121,8 @@
       "t": "feuille de route"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "656220974677",
-      "t": ". Nous avons vérifié Audio Mixing Assistant et Reframe dans la documentation. Sur Mac, Shotcut a créé des sous-titres à partir de la parole et exporté un fichier SRT. Avec le seuil de ducking réglé sur −30 dB, la musique a été mesurée environ 8 à 10 dB plus basse sous la voix. Nous avons aussi essayé la stabilisation et exporté une EDL. Nous avons exécuté Motion Tracker sur un plan, sans y attacher de texte. Dans Shotcut 26.11.15 pour Mac, nous avons importé un fichier SRT UTF-8 avec la tête de lecture à 10 secondes dans un projet à 30 fps. Les sous-titres exportés ont conservé leurs accents, leur ponctuation, leurs retours à la ligne et leurs durées. Chaque heure de début et de fin s’est décalée de 10 secondes vers l’avant. Les sous-titres étaient toujours là après avoir quitté Shotcut et rouvert le projet. Dans un nouveau projet avec la même vidéo et le même fichier SRT, nous avons placé la tête de lecture à zéro avant d’importer. Les trois sous-titres ont conservé exactement leur texte ainsi que leurs heures de début et de fin à l’export."
+      "h": "c7ac34f2f502",
+      "t": ". Nous avons vérifié Audio Mixing Assistant et Reframe dans la documentation. Sur Mac, Shotcut a créé des sous-titres à partir de la parole et exporté un fichier SRT. Avec le seuil de ducking réglé sur −30 dB, la musique a été mesurée environ 8 à 10 dB plus basse sous la voix. Nous avons aussi essayé la stabilisation et exporté une EDL. Dans Shotcut 26.11.15 pour Mac, nous avons chargé les images-clés du suivi dans Texte : Simple. Dans le MP4 exporté, l'étiquette a suivi une zone texturée à 1, 4 et 7 secondes. Le suivi a dérivé sur un carré plat. Nous n'avons pas testé les autocollants, les masques ni le flou. Dans Shotcut 26.11.15 pour Mac, nous avons importé un fichier SRT UTF-8 avec la tête de lecture à 10 secondes dans un projet à 30 fps. Les sous-titres exportés ont conservé leurs accents, leur ponctuation, leurs sauts de ligne et leurs durées. Chaque heure de début et de fin s'est décalée de 10 secondes vers l'avant. Les sous-titres étaient toujours là après avoir quitté Shotcut et rouvert le projet. Dans un nouveau projet avec la même vidéo et le même fichier SRT, nous avons placé la tête de lecture à zéro avant d'importer. Les trois sous-titres ont conservé exactement leur texte, ainsi que leurs heures de début et de fin à l'export."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -297,16 +297,16 @@
       "t": "Shotcut peut-il suivre un sujet en mouvement ?"
     },
     "rev:shotcut:story:tracking.b[0].t[0]": {
-      "h": "2d29a262ea06",
-      "t": "**Motion Tracker peut suivre un sujet tout au long du plan.** "
+      "h": "c035b27e03a3",
+      "t": "**Shotcut a maintenu une étiquette sur un sujet en mouvement.** Choisissez un endroit avec un peu de texture. Le suivi a dérivé sur un carré uni. "
     },
     "rev:shotcut:story:tracking.b[0].t[1]": {
       "h": "a03a7b49345b",
       "t": "guide Motion Tracker de Shotcut"
     },
     "rev:shotcut:story:tracking.b[0].t[2]": {
-      "h": "a58e32c020bf",
-      "t": " montre comment un texte, un masque ou une image peut suivre le même mouvement. Nous n'avons pas essayé d'attacher un texte."
+      "h": "e5687ce272d5",
+      "t": " explique comment suivre un sujet. Choisissez Analyze dans Motion Tracker, puis choisissez Load Keyframes from Motion Tracker dans le filtre Text: Simple."
     },
     "rev:shotcut:story:tracking.credit[0]": {
       "h": "4af16dbcf78f",

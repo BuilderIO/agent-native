@@ -213,8 +213,8 @@
       "t": "Automatisation OpenClaw pour les actualités hebdomadaires sur les télescopes, programmée le lundi matin vers un chat et sans activité pour le moment"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Une personne utilise OpenClaw pour connaître le prix de l’argent chaque matin."
+      "h": "e38792ed824f",
+      "t": "Une personne utilise OpenClaw pour connaître le prix de l'argent chaque matin. Nous n'avons pas exécuté nous-mêmes de tâche planifiée pendant une semaine entière."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",

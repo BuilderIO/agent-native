@@ -213,8 +213,8 @@
       "t": "OpenClaw 每周望远镜新闻自动化，已设置为每周一早上发送到某个聊天，目前尚无活动"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "有用户每天早上用 OpenClaw 查询白银价格。"
+      "h": "e38792ed824f",
+      "t": "有用户每天早上用 OpenClaw 获取白银价格。我们自己没有连续一整周运行定时任务。"
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",

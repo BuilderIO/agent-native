@@ -213,8 +213,8 @@
       "t": "Automatización de OpenClaw para noticias semanales sobre telescopios, activa con una programación los lunes por la mañana para enviarlas a un chat, sin actividad todavía"
     },
     "rev:openclaw:story:schedules.b[2].t[0]": {
-      "h": "2badb642bff2",
-      "t": "Una persona usa OpenClaw para consultar el precio de la plata cada mañana."
+      "h": "e38792ed824f",
+      "t": "Una persona usa OpenClaw para consultar el precio de la plata cada mañana. Nosotros mismos no ejecutamos una tarea programada durante una semana completa."
     },
     "rev:openclaw:story:schedules.b[3].t[0]": {
       "h": "bc3317f81b22",
