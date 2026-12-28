@@ -133,8 +133,8 @@
       "t": "Um filme de cinco minutos levou 186 segundos para exportar no Shotcut em um Mac e 43 no Final Cut Pro."
     },
     "rev:shotcut:method[4][0]": {
-      "h": "021207e96ebb",
-      "t": "Vimos os escopos e controles de volume das faixas no Shotcut em um Mac. Conferimos as rodas de cores na documentação."
+      "h": "69ef3853d926",
+      "t": "No Shotcut 26.11.15 para Mac, usamos File > Open MLT XML As Clip para adicionar um projeto salvo a outra linha do tempo. O novo projeto ficou vinculado ao arquivo .mlt original. Depois de encerrar e reabrir o Shotcut, verificamos que ambas as cenas foram reproduzidas em ordem e apareceram no MP4 exportado. Não testamos se edições posteriores no original são refletidas.\n\nVimos os escopos e controles de volume das faixas no Shotcut em um Mac. Conferimos as rodas de cores na documentação."
     },
     "rev:shotcut:method[5][0]": {
       "h": "4c2bb922327b",

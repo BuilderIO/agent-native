@@ -669,8 +669,8 @@
       "t": "O Kdenlive tem um mixer de faixas. O Shotcut tem controles de volume por faixa e permite definir alterações de volume ponto a ponto. Não encontramos uma maneira de gravar os movimentos dos faders em nenhum dos dois."
     },
     "cmp:premiere-pro:row:nest.note": {
-      "h": "1fff25e41c46",
-      "t": "O Shotcut permite mover um grupo junto ou carregar um projeto salvo como clipe. Não encontramos uma maneira de transformar clipes selecionados em uma sequência no próprio lugar."
+      "h": "9b0c866203b3",
+      "t": "No Shotcut, adicionamos um projeto salvo a outra linha do tempo como um único clipe. Ambas as cenas sobreviveram à reabertura e apareceram no MP4 exportado. Não encontramos nenhuma maneira de transformar clipes selecionados em uma sequência no mesmo lugar."
     },
     "cmp:premiere-pro:row:srt.note": {
       "h": "853a7c70c58e",

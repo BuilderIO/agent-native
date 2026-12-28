@@ -133,8 +133,8 @@
       "t": "一支五分鐘的影片在 Mac 上用 Shotcut 匯出花了 186 秒，用 Final Cut Pro 則花了 43 秒。"
     },
     "rev:shotcut:method[4][0]": {
-      "h": "021207e96ebb",
-      "t": "我們在 Mac 上查看了 Shotcut 的示波器和軌道音量控制；色輪則參照文件確認。"
+      "h": "69ef3853d926",
+      "t": "在 Mac 版 Shotcut 26.11.15 中，我們使用 File > Open MLT XML As Clip 將一個已儲存的專案加入到另一條時間軸中。新專案連結到了原始 .mlt 檔案。結束並重新開啟 Shotcut 後，我們確認兩個場景能依序播放，並出現在匯出的 MP4 中。我們沒有測試之後對原專案的編輯是否會同步過來。\n\n我們在 Mac 上查看了 Shotcut 的示波器和軌道音量控制；色輪則參照文件確認。"
     },
     "rev:shotcut:method[5][0]": {
       "h": "4c2bb922327b",
