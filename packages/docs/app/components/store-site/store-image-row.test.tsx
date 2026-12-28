@@ -49,6 +49,6 @@ it.each(DOCS_LOCALES)(
     const text = view.container.textContent;
     expect(text).toContain("Agent-Native Calendar");
     expect(text).toContain("Conflict Preview");
-    expect(text?.includes(label)).toBe(locale === "en-US");
+    expect(text.includes(label)).toBe(locale === "en-US");
   },
 );

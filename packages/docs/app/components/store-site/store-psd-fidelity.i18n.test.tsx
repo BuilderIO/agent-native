@@ -4,9 +4,10 @@ import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, assert, expect, it } from "vitest";
 
-import { docsI18nCatalog, loadDocsMessages, type DocsLocale } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { loadLocalizedReview } from "../../lib/localized-review.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
+import type { DocsLocale } from "../docs-locale";
 import { StoreAlternatives } from "./store-alternatives";
 import { StoreReview } from "./store-review";
 
@@ -57,7 +58,7 @@ it.each<DocsLocale>(["ja-JP", "de-DE", "hi-IN", "ar-SA", "zh-CN"])(
       section.querySelector('img[src*="m17-embedded.webp"]'),
     ).not.toBeNull();
 
-    const text = section.textContent ?? "";
+    const text = section.textContent;
     for (const leak of ENGLISH_LEAKS) {
       expect(text).not.toContain(leak);
     }
@@ -132,7 +133,7 @@ it.each<DocsLocale>(["ja-JP", "de-DE"])(
     const section = container.querySelector("#file-compatibility");
     assert(section);
     expect(section.querySelectorAll("details tbody tr")).toHaveLength(26);
-    const text = section.textContent ?? "";
+    const text = section.textContent;
     for (const leak of ENGLISH_LEAKS) {
       expect(text).not.toContain(leak);
     }
