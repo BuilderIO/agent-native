@@ -4085,6 +4085,15 @@ const frFR = {
     setupIntro:
       "Ajoutez des fonctionnalités et adaptez {{app}} à votre façon de travailler.",
     getVia: "Obtenir via Agent-Native",
+    customizeApp:
+      "Personnalisez {{app}} et ajoutez des fonctionnalités en décrivant ce que vous voulez.",
+    appOnly: "Application uniquement",
+    appOnlyNote:
+      "Téléchargez {{app}} sans les outils de personnalisation d’Agent-Native.",
+    viaTitle: "Obtenir {{app}} via Agent-Native",
+    viaSetup:
+      "Installez d’abord Agent-Native. Ajoutez ensuite {{app}} et indiquez à l’IA ce que vous souhaitez modifier.",
+    finishSetup: "Terminez la configuration de {{app}}",
     standard: "Vous préférez la version standard ?",
     downloadFrom: "Télécharger depuis {{host}}",
     openListing: "Voir la fiche de {{app}}",
@@ -4101,6 +4110,7 @@ const frFR = {
     downloading: "Téléchargement d’Agent-Native",
     mobileTitle: "Continuez sur votre ordinateur",
     shareDesktop: "Partager le lien de téléchargement",
+    mailApp: "Envoyer le lien avec votre application de messagerie",
     emailTitle: "Télécharger Agent-Native pour ordinateur",
     emailHint:
       "Saisissez votre adresse e-mail pour recevoir un lien de téléchargement pour votre ordinateur.",

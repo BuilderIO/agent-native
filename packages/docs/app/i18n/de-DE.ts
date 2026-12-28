@@ -4066,6 +4066,15 @@ const deDE = {
     setupIntro:
       "Füge neue Funktionen hinzu und passe {{app}} an deine Arbeitsweise an.",
     getVia: "Über Agent-Native laden",
+    customizeApp:
+      "Passe {{app}} an und füge Funktionen hinzu, indem du beschreibst, was du willst.",
+    appOnly: "Nur App",
+    appOnlyNote:
+      "Lade {{app}} ohne die Anpassungstools von Agent-Native herunter.",
+    viaTitle: "{{app}} über Agent-Native laden",
+    viaSetup:
+      "Installiere zuerst Agent-Native. Füge dann {{app}} hinzu und sag der KI, was du ändern möchtest.",
+    finishSetup: "Schließe die Einrichtung von {{app}} ab",
     standard: "Lieber die Standardversion?",
     downloadFrom: "Von {{host}} herunterladen",
     openListing: "Seite von {{app}} ansehen",
@@ -4082,6 +4091,7 @@ const deDE = {
     downloading: "Agent-Native wird heruntergeladen",
     mobileTitle: "Am Computer fortfahren",
     shareDesktop: "Downloadlink teilen",
+    mailApp: "Link mit deiner E-Mail-App senden",
     emailTitle: "Agent-Native für den Desktop herunterladen",
     emailHint:
       "Gib deine E-Mail-Adresse ein, um einen Download-Link für deinen Computer zu erhalten.",
