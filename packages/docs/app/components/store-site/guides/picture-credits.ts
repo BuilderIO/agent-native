@@ -972,6 +972,8 @@ note(
   "/store-preview/guides/graphviz-review/graphviz-arrange.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
+  "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
   "/store-preview/guides/compositor/compositor-daily-editing.mp4",
   "/store-preview/guides/compositor/compositor-daily-editing.webp",
   "/store-preview/guides/cadcraft/cadcraft-draft-a-panel.mp4",

@@ -631,6 +631,10 @@
     "rev:pdfcraft:story:redaction.clip.alt": {
       "h": "bdc1a389c1be",
       "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen Feldbericht-PDF, bei dem das Zeichnen einer Schwärzungsmarkierung über den fiktiven Account-Code PINE-4082 und das Anwenden der Schwärzungen ihn mit einem durchgehenden schwarzen Balken abdeckt und zweifaches Undo dann die Markierung entfernt und die Seite wiederherstellt"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft Web 0.23.2 Ausfüllen und Signieren bei einem fiktiven WorkshopPermit.pdf-Formular, bei dem die Eingabe eines fiktiven Namens, einer Adresse, eines Datums und einer getippten Unterschrift in die vier Formularfelder das leere Formular ausfüllt und ein Rückgängigmachen jedes Feld wieder leert"
     }
   }
 }
