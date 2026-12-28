@@ -3686,3 +3686,7 @@ guides/cadcraft/cadcraft-draft-a-panel.webp
 guides/open-webui/open-webui-another-try.mp4
 guides/open-webui/open-webui-another-try.webp
   Open WebUI v0.14.3 on loopback with a synthetic Garden Guide model; Try Again adds a second reply at 2/2 and Previous returns to 1/2 before the chat is deleted.
+
+guides/squoosh/squoosh-many-images.mp4
+guides/squoosh/squoosh-many-images.webp
+  Squoosh Batch mod on loopback with Squoosh built-in demo JPEGs panda-photo.jpg and artwork-scan.jpg; 5.71 MB compresses to 1.25 MB and Save all JPEGs downloads the zip.

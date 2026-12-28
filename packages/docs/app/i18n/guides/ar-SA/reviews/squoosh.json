@@ -599,6 +599,10 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "11aa1d6f8a9a",
       "t": "Squoosh على loopback مع صورة Matterhorn بجودة 75 و100 kB حيث يؤدي ضبط Limit size على 200 kB و Fit إلى رفع الجودة إلى 86 عند 191 kB ويكشف سحب مقبض المقارنة الجانب المضغوط، ثم تعيد استعادة الجودة 75 البداية"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "مساحة عمل Squoosh Batch على loopback مع صورتي JPEG التجريبيتين المدمجتين panda-photo.jpg و artwork-scan.jpg حيث تتحول قائمة الدفعة من 5.71 MB إلى 1.25 MB، ويحتفظ فتح Compare والعودة بالنتائج، ثم يؤدي النقر على Save all JPEGs إلى تنزيلهما قبل استعادة مساحة العمل"
     }
   }
 }

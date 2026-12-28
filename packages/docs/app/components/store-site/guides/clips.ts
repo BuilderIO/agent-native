@@ -870,6 +870,14 @@ export const squooshFormatsLimits: StudyClip = {
   alt: "Squoosh on loopback with a Matterhorn photo at Quality 75 and 100 kB where setting Limit size 200 kB and Fit raises Quality to 86 at 191 kB and dragging the compare handle reveals the compressed side, then restoring Quality 75 returns to the start",
 };
 
+export const squooshManyImages: StudyClip = {
+  src: "/store-preview/guides/squoosh/squoosh-many-images.mp4?v=08592d1dfb",
+  poster: "/store-preview/guides/squoosh/squoosh-many-images.webp?v=51bfd2e468",
+  width: 1280,
+  height: 800,
+  alt: "Squoosh Batch workspace on loopback with its two built-in demo JPEGs panda-photo.jpg and artwork-scan.jpg where the batch list goes from 5.71 MB to 1.25 MB, opening Compare and returning keeps the results, then clicking Save all JPEGs downloads them before the workspace restores",
+};
+
 export const ghosttySplit: StudyClip = {
   src: "/store-preview/apps/ghostty-clip.mp4?v=1ce8b9fc19",
   poster: "/store-preview/apps/ghostty-clip.webp?v=de564eb0fb",

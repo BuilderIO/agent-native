@@ -599,6 +599,10 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "11aa1d6f8a9a",
       "t": "ループバック上の Squoosh で Matterhorn 写真を Quality 75、100 kB で表示し、Limit size 200 kB を設定して Fit を押すと Quality が 86、191 kB に上がり、比較ハンドルをドラッグすると圧縮側が表示され、Quality 75 を復元すると開始に戻ります"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "ループバック上の Squoosh Batch ワークスペースで内蔵デモ JPEG 2点 panda-photo.jpg と artwork-scan.jpg を表示し、バッチリストが 5.71 MB から 1.25 MB になり、Compare を開いて戻っても結果は保たれ、Save all JPEGs をクリックするとダウンロードされ、ワークスペースが復元されます"
     }
   }
 }

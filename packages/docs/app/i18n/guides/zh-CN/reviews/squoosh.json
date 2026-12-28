@@ -599,6 +599,10 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "11aa1d6f8a9a",
       "t": "本地回环中的 Squoosh 里有一张 Matterhorn 照片，Quality 75、100 kB，设置 Limit size 200 kB 并点 Fit 会把 Quality 提升到 86、191 kB，拖动对比把手显示压缩侧，然后恢复 Quality 75 回到起点"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "本地回环中的 Squoosh Batch 工作区里有其内置的两张演示 JPEG panda-photo.jpg 和 artwork-scan.jpg，批处理列表从 5.71 MB 变为 1.25 MB，打开 Compare 再返回会保留结果，然后单击 Save all JPEGs 会下载它们，之后工作区恢复"
     }
   }
 }

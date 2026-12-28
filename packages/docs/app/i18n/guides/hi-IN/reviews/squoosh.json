@@ -599,6 +599,10 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "11aa1d6f8a9a",
       "t": "लूपबैक पर Squoosh के साथ Matterhorn फ़ोटो Quality 75 और 100 kB पर, जहाँ Limit size 200 kB सेट करके Fit दबाने से Quality 191 kB पर 86 हो जाती है और तुलना हैंडल खींचने से संकुचित पक्ष दिखता है, फिर Quality 75 बहाल करने से शुरुआत वापस आ जाती है"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "लूपबैक पर Squoosh Batch कार्यक्षेत्र के साथ उसके दो अंतर्निहित डेमो JPEG panda-photo.jpg और artwork-scan.jpg जहाँ बैच सूची 5.71 MB से 1.25 MB हो जाती है, Compare खोलकर लौटने पर परिणाम बने रहते हैं, फिर Save all JPEGs क्लिक करने से वे डाउनलोड होते हैं, इससे पहले कि कार्यक्षेत्र वापस आए"
     }
   }
 }

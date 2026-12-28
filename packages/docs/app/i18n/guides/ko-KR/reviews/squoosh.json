@@ -599,6 +599,10 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "11aa1d6f8a9a",
       "t": "루프백의 Squoosh에서 Quality 75, 100 kB의 Matterhorn 사진을 보여주며 Limit size 200 kB를 설정하고 Fit을 누르면 Quality가 86, 191 kB로 올라가고 비교 핸들을 끌면 압축된 쪽이 드러나며, Quality 75를 복원하면 시작으로 돌아갑니다"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "루프백의 Squoosh Batch 워크스페이스에서 내장 데모 JPEG 두 개 panda-photo.jpg와 artwork-scan.jpg를 보여주며 배치 목록이 5.71 MB에서 1.25 MB가 되고, Compare를 열고 돌아와도 결과가 유지되며, Save all JPEGs를 클릭하면 다운로드된 뒤 워크스페이스가 복원됩니다"
     }
   }
 }
