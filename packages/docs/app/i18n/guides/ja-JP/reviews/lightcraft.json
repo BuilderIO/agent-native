@@ -45,20 +45,20 @@
       "t": "**スマートフォンでの編集、クラウド同期、共有ウェブアルバムが必要ならLightroomを選びましょう。** LightCraftでは1台のパソコンで撮影データを管理するため、共有には別の方法が必要です。"
     },
     "rev:lightcraft:takeaway": {
-      "h": "509ed3d0c625",
-      "t": "**alpha の制限や RAW の色の違いを受け入れられるなら、単一コンピューターでの編集にはスタンドアロンアプリが合います。**大きな RAW ファイルを書き出すと、Web 版がクラッシュしました。\n\n携帯電話で編集したり、Web アルバムを共有したり、過去の仕上げ編集を何年も同じ見た目に保つ必要がある場合は、Lightroom をお使いください。"
+      "h": "4a1bcf00eac1",
+      "t": "**alpha の制限や RAW の色の違いを受け入れられるなら、単一コンピューターでの編集にはLightCraftが合います。**\n\n携帯電話で編集したり、Web アルバムを共有したり、過去の仕上げ編集を何年も同じ見た目に保つ必要がある場合は、Lightroom をお使いください。"
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
       "t": "LightCraft のレイアウトは Lightroom にとてもよく似ているという人がいました。写真をきれいに仕上げられなかった人もいれば、マスキングに不満を感じた人もいました。"
     },
     "rev:lightcraft:desc": {
-      "h": "ef126541d355",
-      "t": "LightCraft のレイアウトは Lightroom によく似ています。大きな RAW ファイルの書き出しには LightCraft の単体版を使ってください。"
+      "h": "ea040b7f1215",
+      "t": "LightCraft のレイアウトは Lightroom によく似ています。Lightroomと同じ設定でも色が異なる場合があります。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "4d6cb8f1ab19",
-      "t": "**LightCraft** は、RAW 写真を編集するための使い慣れた Lightroom の操作性を提供します。大きな RAW ファイルの書き出しには LightCraft の単体版を使ってください。"
+      "h": "3061773df65a",
+      "t": "**LightCraft** は、RAW 写真を編集するための使い慣れた Lightroom の操作性を提供します。Lightroomと同じ設定でも色が異なる場合があります。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**オリジナル写真はそのまま残ります。** デスクトップアプリは編集内容をパソコンに別ファイルとして保存します。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "845bb6dfcc95",
-      "t": "**大きな RAW ファイルを書き出すと、Web 版がクラッシュしました。**編集内容は残り、枚数を減らすと書き出せました。"
+      "h": "2dfdf4584f30",
+      "t": "**Lightroom Classicのカタログを読み込むにはMac版を使ってください。**"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -117,8 +117,8 @@
       "t": "LightCraft の写真グリッドに、キンギョソウ、マッターホルン、海岸の灯台が表示されています。マッターホルンを開くと、下に小さな写真が並び、写真が大きく表示されます。その後、グリッドに戻ります。"
     },
     "rev:lightcraft:perf": {
-      "h": "d63f4a62e217",
-      "t": "私たちのテストでは、**Lightroom Classic は RAW 写真の書き出しが darktable よりはるかに早かったです。** RawTherapee は明らかに時間がかかり、LightCraft はさらに長く、制作元の正式版にはないクラッシュ修正版でも同様でした。\n\n新しいフォルダーを開く操作では darktable と RawTherapee がほぼ瞬時に感じられ、バッチの明るさ調整は darktable が最も速かったです。"
+      "h": "db6e2c4a72bd",
+      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。**RawTherapeeはさらに時間がかかり、LightCraftは約6分半かかりました。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -129,8 +129,8 @@
       "t": "LightCraft 0.23.0では、開発元がAdobeのリストにある1,446機種のうち557機種のファイルを検証済みです。"
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "51d7f8fb1e13",
-      "t": "カタログインポートと RAW エクスポートは 0.23.0 Web 版で確認しました。最大 42 メガピクセルの単体 RAW 写真 5 件すべてがフルサイズでエクスポートされましたが、45 から 60 メガピクセルの 4 件すべて（Nikon D850、Canon EOS R5、Fujifilm GFX 50R、Sony a7R IV から）がメッセージなしにクラッシュしました。最大 30 メガピクセルの写真 12 件と 20 件のバッチはエクスポートでき、より小さな写真 14 件のバッチは両回とも動作しました。42 メガピクセル写真を含むバッチは 8 試行中 6 回クラッシュしました。20 件の大きな RAW 写真による別バッチテストでは、試行 5 回でファイルが生成されませんでした（1 回は macOS 27.2 の M4 Mac mini で表示ウィンドウで実行し、4 回は非表示で実行）。"
+      "h": "7f613c04e2b1",
+      "t": "Agent-Native 0.2.2490 · メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。JPEGを開き直すと9504 × 6336ピクセルでした。種類の異なる写真を一括で書き出したZIPから、7枚すべてを原寸で開けました。\n\n以前のWeb版のテスト · カタログインポートと RAW エクスポートは 0.23.0 Web 版で確認しました。最大 42 メガピクセルの単体 RAW 写真 5 件すべてがフルサイズでエクスポートされましたが、45 から 60 メガピクセルの 4 件すべて（Nikon D850、Canon EOS R5、Fujifilm GFX 50R、Sony a7R IV から）がメッセージなしにクラッシュしました。最大 30 メガピクセルの写真 12 件と 20 件のバッチはエクスポートでき、より小さな写真 14 件のバッチは両回とも動作しました。42 メガピクセル写真を含むバッチは 8 試行中 6 回クラッシュしました。20 件の大きな RAW 写真による別バッチテストでは、試行 5 回でファイルが生成されませんでした（1 回は macOS 27.2 の M4 Mac mini で表示ウィンドウで実行し、4 回は非表示で実行）。\n\n**JPEG が表示されなくても、編集内容は保持されました。** LightCraft web 0.23.0 で Canon の RAW ファイル 1 件だけを使った別の確認では、エクスポート ウィンドウが開いたままになり、エラー メッセージは表示されませんでした。Chrome を終了して再度開き直しても、露出は +1 のまま保持されていました。"
     },
     "rev:lightcraft:method[3][0]": {
       "h": "ee21f6f4bf0b",
@@ -165,8 +165,8 @@
       "t": "用意するもの"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "78c307cc3a3a",
-      "t": "以下の書き出し結果は、ここで提供されている Web 版に適用されます。そこでは **45メガピクセルから60メガピクセルのファイルや42メガピクセルのバッチがクラッシュしました**。"
+      "h": "0d23a51b2cf0",
+      "t": "Agent-Native 0.2.2490·**メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。**"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,20 +177,20 @@
       "t": "確認できたこと"
     },
     "rev:lightcraft:compat.table.row[0].c[0]": {
-      "h": "b4e0d6264cd6",
-      "t": "最大42 MPならフルサイズ"
+      "h": "725fcc79c4f0",
+      "t": "61 MP · 原寸"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "787f34ef27d0",
-      "t": "最大 42 メガピクセルの単体 RAW 写真はフルサイズでエクスポートされました。**45 から 60 メガピクセルの写真は警告なしにアプリをクラッシュさせ**、エクスポートファイルは残りませんでした。"
+      "h": "55efcceaa0ed",
+      "t": "JPEGを開き直すと9504 × 6336ピクセルでした。"
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
-      "h": "ee28f82fe6a1",
-      "t": "42 MP の写真を含むバッチは8件中6件でクラッシュ"
+      "h": "73dc739235b1",
+      "t": "7/7 · 原寸"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "5c01d286fc9a",
-      "t": "小さな RAW バッチ (最大30メガピクセル) は正常に書き出せました。**42メガピクセル以上の写真を含むバッチは繰り返しクラッシュし、何も生成されませんでした。**"
+      "h": "021f017f18d7",
+      "t": "種類の異なる写真を一括で書き出したZIPから、7枚すべてを原寸で開けました。"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "3e1bfa679d7c",
@@ -361,8 +361,8 @@
       "t": "LightCraftのMac版が必要なのはどんなときですか？"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "ecbb3e7bbfdd",
-      "t": "**Lightroom カタログを取り込むには Mac アプリを使いましょう。** Web アプリではカタログをインポートできず、プリセット ファイルの選択もできませんでした。また、RAW ファイルの大きなエクスポートでは繰り返しクラッシュが発生しました。\n\n並べて比較した日の出の画像は Mac アプリのものです。ライブラリ バックアップのメッセージは Web アプリから表示されています。"
+      "h": "aefb9d4c9f5f",
+      "t": "**Lightroom Classicのカタログを読み込むにはMac版を使ってください。**\n\n並べて比較した日の出の画像は Mac アプリのものです。ライブラリ バックアップのメッセージは Web アプリから表示されています。"
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "ad5ba8b6faee",
@@ -481,8 +481,8 @@
       "t": "大量の写真コレクションを整理する用途"
     },
     "orig:lightroom:perf.summary": {
-      "h": "d63f4a62e217",
-      "t": "私たちのテストでは、**Lightroom Classic は RAW 写真の書き出しが darktable よりはるかに早かったです。** RawTherapee は明らかに時間がかかり、LightCraft はさらに長く、制作元の正式版にはないクラッシュ修正版でも同様でした。\n\n新しいフォルダーを開く操作では darktable と RawTherapee がほぼ瞬時に感じられ、バッチの明るさ調整は darktable が最も速かったです。"
+      "h": "db6e2c4a72bd",
+      "t": "私たちのテストでは、**Lightroom Classic は darktable の約2倍の速さで RAW 写真を書き出せました。**RawTherapeeはさらに時間がかかり、LightCraftは約6分半かかりました。\n\n新しいフォルダを開く処理はdarktableとRawTherapeeがほぼ瞬時に感じられ、バッチの明るさ調整が最も速いのはdarktableです。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -573,8 +573,8 @@
       "t": "未テスト"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "02cd9cd55400",
-      "t": "LightCraft は Canon、Nikon、Sony、Fujifilm、Panasonic のファイルのほとんどに対応しています。圧縮 Olympus および OM System ファイル、Nikon High Efficiency ファイル、一部の非圧縮 Nikon ファイルは、埋め込み JPEG プレビューとしてのみ開きます。Web アプリでは、最大42メガピクセルの単一 RAW 書き出しは成功しましたが、試した45メガピクセルから60メガピクセルの単一ファイルや、42メガピクセルの写真を含むバッチは繰り返しクラッシュしました (編集は再起動後も残りました)。"
+      "h": "7405a6cf770c",
+      "t": "LightCraft は Canon、Nikon、Sony、Fujifilm、Panasonic のファイルのほとんどに対応しています。圧縮 Olympus および OM System ファイル、Nikon High Efficiency ファイル、一部の非圧縮 Nikon ファイルは、埋め込み JPEG プレビューとしてのみ開きます。"
     },
     "rev:lightcraft:note:import-photos": {
       "h": "7f90a3031304",
@@ -601,8 +601,8 @@
       "t": "Mac では、LightCraft は私たちが作成した XMP と .lrtemplate の両プリセットから露光量とコントラストの設定を適用しました。別個の Adobe カラープロファイルを必要とするプリセットは見た目が異なるか、変化が見えない場合があります。"
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "7d77e010c5a8",
-      "t": "両アプリとも JPEG のサイズ変更や品質調整ができます。LightCraft の Web アプリは、最大42メガピクセルの単一 RAW 写真をフルサイズで書き出しましたが、試した45メガピクセルから60メガピクセルの単一書き出しではクラッシュし、42メガピクセルの写真を含むバッチでも繰り返しクラッシュしました。"
+      "h": "ebdc61180caa",
+      "t": "両アプリとも JPEG のサイズ変更や品質調整ができます。メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。種類の異なる写真を一括で書き出したZIPから、7枚すべてを原寸で開けました。"
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -833,12 +833,12 @@
       "t": "Canon RAW、同じスライダー"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**Web版では、大きな RAWファイルが書き出し中にアプリをクラッシュさせることがあります。**42メガピクセルまでの写真5枚はすべてフルサイズで書き出せました。45メガピクセルから60メガピクセルの写真4枚はすべてアプリをクラッシュさせましたが、再び開くと編集内容はそのまま残っていました。"
+      "h": "7cd73cc0c1b1",
+      "t": "**メモリ16 GBのMac 1台で、LightCraftはソニーの61 MPのRAW写真を原寸で書き出せました。**JPEGを開き直すと9504 × 6336ピクセルでした。"
     },
     "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "30メガピクセルまでの写真のバッチは問題ありませんでした。バッチに42メガピクセルの写真が含まれている場合、8回の書き出しのうち6回でクラッシュしました。"
+      "h": "021f017f18d7",
+      "t": "種類の異なる写真を一括で書き出したZIPから、7枚すべてを原寸で開けました。"
     },
     "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
       "h": "cedbb1899378",
@@ -853,8 +853,8 @@
       "t": "組み込みのサンプル風景 LC01347 を開いた LightCraft。Exposure スライダーを 0.00 から +2.34 にドラッグすると画像が明るくなり、ヒストグラムが右へ移動します。その後スライダーをダブルクリックすると Exposure が 0.00 に戻ります。"
     },
     "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
-      "h": "94403a23cc6e",
-      "t": "**JPEG が表示されなくても、編集内容は保持されました。** LightCraft web 0.23.0 で Canon の RAW ファイル 1 件だけを使った別の確認では、エクスポート ウィンドウが開いたままになり、エラー メッセージは表示されませんでした。Chrome を終了して再度開き直しても、露出は +1 のまま保持されていました。"
+      "h": "7099d11609f7",
+      "t": "共有する前に、書き出した JPEG を開いて画像のサイズと色を確認してください。"
     },
     "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",

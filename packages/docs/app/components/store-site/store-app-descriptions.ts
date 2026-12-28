@@ -145,7 +145,7 @@ export const appDescriptions: Partial<Record<string, readonly string[]>> = {
   lightcraft: [
     "Sort a photo shoot on your own computer and **adjust light and color without changing the originals**.",
     "On a Mac, you can zoom in on two shots together to compare focus. Rate your picks and save them as a PDF contact sheet with filenames.",
-    "Use standalone LightCraft for large RAW exports or a Lightroom Classic catalog. The web app crashed when we exported large RAW files.",
+    "Use the Mac app to import a Lightroom Classic catalog.",
     "The standalone app is still in alpha. Imported Smart Collections become ordinary albums that no longer update automatically.",
   ],
   squoosh: [

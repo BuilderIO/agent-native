@@ -1365,8 +1365,8 @@
       "t": "Crea ilustraciones que se mantengan nítidas a cualquier tamaño"
     },
     "app:lightcraft:overview": {
-      "h": "0ea21aa3c7d7",
-      "t": "LightCraft es una alternativa gratuita y de código abierto a Lightroom para organizar una sesión y editar fotos sin cambiar los originales. Amplía dos fotogramas a la vez o alterna entre ellos con el mod opcional Blink Compare para ver cuál es más nítido. Puedes guardar tus selecciones en una hoja de contactos PDF con los nombres de archivo, lista para imprimir.\n\nPara archivos RAW o un catálogo de Lightroom Classic, usa la versión independiente de LightCraft. Las Colecciones inteligentes se convierten en álbumes normales que dejan de actualizarse automáticamente. La aplicación web se cerró al exportar archivos RAW grandes."
+      "h": "96002c93b7e4",
+      "t": "LightCraft es una alternativa gratuita y de código abierto a Lightroom para organizar una sesión y editar fotos sin cambiar los originales. Amplía dos fotogramas a la vez o alterna entre ellos con el mod opcional Blink Compare para ver cuál es más nítido. Puedes guardar tus selecciones en una hoja de contactos PDF con los nombres de archivo, lista para imprimir.\n\nUsa la aplicación para Mac para importar un catálogo de Lightroom Classic. Las colecciones inteligentes se convierten en álbumes normales."
     },
     "app:lightcraft:features.0": {
       "h": "a59f7aee5d11",

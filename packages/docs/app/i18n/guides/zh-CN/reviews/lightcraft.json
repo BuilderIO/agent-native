@@ -45,20 +45,20 @@
       "t": "**如果您需要在手机上编辑照片、同步云端或创建共享网页相册，请选择 Lightroom。**LightCraft 会将一次拍摄的照片保存在一台电脑上，因此您需要自行寻找分享方式。"
     },
     "rev:lightcraft:takeaway": {
-      "h": "509ed3d0c625",
-      "t": "**如果你能接受 alpha 阶段的限制和不同的 RAW 颜色，这款独立应用适合单台电脑编辑。**我们导出大型 RAW 文件时，网页版崩溃了。\n\n如果你在手机上编辑、分享网页相册，或需要多年前的成品编辑保持原样，就保留 Lightroom。"
+      "h": "4a1bcf00eac1",
+      "t": "**如果你能接受 alpha 阶段的限制和不同的 RAW 颜色，LightCraft适合单台电脑编辑。**\n\n如果你在手机上编辑、分享网页相册，或需要多年前的成品编辑保持原样，就保留 Lightroom。"
     },
     "rev:lightcraft:feedback": {
       "h": "463db13fb849",
       "t": "一位用户觉得 LightCraft 的布局和 Lightroom 非常接近。另一位没能把照片调出满意的效果，还有一位对蒙版功能感到失望。"
     },
     "rev:lightcraft:desc": {
-      "h": "ef126541d355",
-      "t": "LightCraft 的布局让人感觉很熟悉，和 Lightroom 类似。导出大型 RAW 文件时，请使用 LightCraft 独立版。"
+      "h": "ea040b7f1215",
+      "t": "LightCraft 的布局让人感觉很熟悉，和 Lightroom 类似。即使 Lightroom 设置相同，颜色也可能不同。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "4d6cb8f1ab19",
-      "t": "**LightCraft** 提供了你熟悉的 Lightroom 控制项来编辑 RAW 照片。导出大型 RAW 文件时，请使用 LightCraft 独立版。"
+      "h": "3061773df65a",
+      "t": "**LightCraft** 提供了你熟悉的 Lightroom 控制项来编辑 RAW 照片。即使 Lightroom 设置相同，颜色也可能不同。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",
@@ -73,8 +73,8 @@
       "t": "**原始照片会保留在原处。**桌面应用会在您的电脑上单独保存编辑内容。"
     },
     "rev:lightcraft:v.bad[0]": {
-      "h": "845bb6dfcc95",
-      "t": "**我们导出大型 RAW 文件时，网页版崩溃了。**编辑内容仍然保留，较小的批次也能顺利导出。"
+      "h": "2dfdf4584f30",
+      "t": "**请用 Mac 版导入 Lightroom Classic 目录。**"
     },
     "rev:lightcraft:v.bad[1]": {
       "h": "f92bfc77cfd8",
@@ -117,8 +117,8 @@
       "t": "LightCraft 的照片网格中有金鱼草、马特洪峰和海岸灯塔。马特洪峰照片放大显示在下方一排小图上方，随后返回网格视图。"
     },
     "rev:lightcraft:perf": {
-      "h": "d63f4a62e217",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度远快于 darktable。** RawTherapee 明显更慢，LightCraft 则慢得多，即使使用了制作方正式版中缺少的崩溃修复也是如此。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，而 darktable 批量提亮最快。"
+      "h": "db6e2c4a72bd",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 用了约六分半钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
     },
     "rev:lightcraft:method[0][0]": {
       "h": "c013dbbc61ce",
@@ -129,8 +129,8 @@
       "t": "对于 LightCraft 0.23.0，开发者确认其支持 Adobe 列表中 1,446 款相机型号里的 557 款。"
     },
     "rev:lightcraft:method[2][0]": {
-      "h": "51d7f8fb1e13",
-      "t": "我们检查了0.23.0网页版里的目录导入和 RAW 导出。五张最高42兆像素的单独 RAW 照片都以全尺寸导出，而四张45到60兆像素的照片（来自 Nikon D850、Canon EOS R5、Fujifilm GFX 50R 和 Sony a7R IV）全部无提示崩溃。最高30兆像素的12张和20张照片组成的批次导出了，一批14张小照片两次都成功。带42兆像素照片的批次在8次中有6次崩溃。在20张大 RAW 照片的另一批测试中，五次尝试都没有生成文件（一次在 macOS 27.2 的 M4 Mac mini 可见窗口里跑，四次隐藏运行）。"
+      "h": "7f613c04e2b1",
+      "t": "Agent-Native 0.2.2490 · 在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。重新打开 JPEG 后，尺寸为 9504 × 6336 像素。混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。\n\n早期网页版测试 · 我们检查了0.23.0网页版里的目录导入和 RAW 导出。五张最高42兆像素的单独 RAW 照片都以全尺寸导出，而四张45到60兆像素的照片（来自 Nikon D850、Canon EOS R5、Fujifilm GFX 50R 和 Sony a7R IV）全部无提示崩溃。最高30兆像素的12张和20张照片组成的批次导出了，一批14张小照片两次都成功。带42兆像素照片的批次在8次中有6次崩溃。在20张大 RAW 照片的另一批测试中，五次尝试都没有生成文件（一次在 macOS 27.2 的 M4 Mac mini 可见窗口里跑，四次隐藏运行）。\n\n**即使没有生成 JPEG，编辑结果也保留了下来。** 在另一项单独检查中，我们用 LightCraft 网页版 0.23.0 导入了一张 Canon RAW 文件，导出窗口一直开着，也没有显示任何错误信息。退出并重新打开 Chrome 后，曝光仍保持在 +1。"
     },
     "rev:lightcraft:method[3][0]": {
       "h": "ee21f6f4bf0b",
@@ -165,8 +165,8 @@
       "t": "你提供的内容"
     },
     "rev:lightcraft:compat.table.takeaway": {
-      "h": "78c307cc3a3a",
-      "t": "下面的导出结果适用于这里提供的网页版，其中 **45 到 60 兆像素文件和 42 兆像素批次都崩溃了**。"
+      "h": "0d23a51b2cf0",
+      "t": "Agent-Native 0.2.2490·**在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。**"
     },
     "rev:lightcraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -177,20 +177,20 @@
       "t": "预期效果"
     },
     "rev:lightcraft:compat.table.row[0].c[0]": {
-      "h": "b4e0d6264cd6",
-      "t": "最大支持 42 MP 全尺寸导出"
+      "h": "725fcc79c4f0",
+      "t": "61 MP · 原尺寸"
     },
     "rev:lightcraft:compat.table.row[0].c[1]": {
-      "h": "787f34ef27d0",
-      "t": "最高42兆像素的单张 RAW 照片以全尺寸导出。**45到60兆像素的照片会无警告让应用崩溃**，不留下任何导出文件。"
+      "h": "55efcceaa0ed",
+      "t": "重新打开 JPEG 后，尺寸为 9504 × 6336 像素。"
     },
     "rev:lightcraft:compat.table.row[1].c[0]": {
-      "h": "ee28f82fe6a1",
-      "t": "包含 42 MP 照片的批次中，8 批有 6 批崩溃"
+      "h": "73dc739235b1",
+      "t": "7/7 · 原尺寸"
     },
     "rev:lightcraft:compat.table.row[1].c[1]": {
-      "h": "5c01d286fc9a",
-      "t": "较小的 RAW 批次（最高 30 兆像素）导出正常。**包含 42 兆像素或更大照片的批次会反复崩溃，一个文件都生不出来。**"
+      "h": "021f017f18d7",
+      "t": "混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。"
     },
     "rev:lightcraft:compat.table.row[2].c[0]": {
       "h": "3e1bfa679d7c",
@@ -361,8 +361,8 @@
       "t": "什么时候需要使用 Mac 版 LightCraft？"
     },
     "rev:lightcraft:qa[5][1]": {
-      "h": "ecbb3e7bbfdd",
-      "t": "**请使用 Mac 应用导入 Lightroom 目录。** 网页版应用无法导入目录，也无法选择预设文件，而且大型 RAW 文件导出时多次崩溃。\n\n并排日出对比图展示的是 Mac 应用。图库备份提示消息来自网页版应用。"
+      "h": "aefb9d4c9f5f",
+      "t": "**请用 Mac 版导入 Lightroom Classic 目录。**\n\n并排日出对比图展示的是 Mac 应用。图库备份提示消息来自网页版应用。"
     },
     "rev:lightcraft:qa[5][2]": {
       "h": "ad5ba8b6faee",
@@ -481,8 +481,8 @@
       "t": "适合整理大型照片收藏"
     },
     "orig:lightroom:perf.summary": {
-      "h": "d63f4a62e217",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度远快于 darktable。** RawTherapee 明显更慢，LightCraft 则慢得多，即使使用了制作方正式版中缺少的崩溃修复也是如此。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，而 darktable 批量提亮最快。"
+      "h": "db6e2c4a72bd",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 用了约六分半钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -573,8 +573,8 @@
       "t": "未测试"
     },
     "rev:lightcraft:note:open-raw-photos": {
-      "h": "02cd9cd55400",
-      "t": "LightCraft 支持大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 文件。压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及部分未压缩的 Nikon 文件，只能以内嵌 JPEG 预览打开。在网页应用中，最高 42 兆像素的单张 RAW 导出正常，而我们试过的 45 到 60 兆像素单文件、以及包含 42 兆像素照片的批次，都反复崩溃（重新打开后编辑还在）。"
+      "h": "7405a6cf770c",
+      "t": "LightCraft 支持大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 文件。压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及部分未压缩的 Nikon 文件，只能以内嵌 JPEG 预览打开。"
     },
     "rev:lightcraft:note:import-photos": {
       "h": "7f90a3031304",
@@ -601,8 +601,8 @@
       "t": "在 Mac 上，LightCraft 应用了我们制作的两份预设（一份 XMP、一份 .lrtemplate）中的曝光和对比度设置。需要单独 Adobe 颜色配置文件的预设可能呈现不同效果或看不出变化。"
     },
     "rev:lightcraft:note:export-photo": {
-      "h": "7d77e010c5a8",
-      "t": "两个应用都能调整 JPEG 大小和质量。LightCraft 网页版能以全尺寸导出最高 42 兆像素的单张 RAW 照片，但我们试过的 45 到 60 兆像素单张导出会崩溃，包含 42 兆像素照片的批次也会反复崩溃。"
+      "h": "ebdc61180caa",
+      "t": "两个应用都能调整 JPEG 大小和质量。在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。"
     },
     "rev:lightcraft:note:ratings-and-flags": {
       "h": "79a58c93c374",
@@ -833,12 +833,12 @@
       "t": "Canon RAW，相同滑杆"
     },
     "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
-      "h": "a61f77f18c09",
-      "t": "**在网页版中，导出大型 RAW 文件时应用可能会崩溃。** 我们单独导出的 5 张高达 42 megapixels 的照片都以全尺寸成功导出。4 张 45 到 60 megapixels 的照片全部导致应用崩溃，但重新打开后，编辑内容都还在。"
+      "h": "7cd73cc0c1b1",
+      "t": "**在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。**重新打开 JPEG 后，尺寸为 9504 × 6336 像素。"
     },
     "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
-      "h": "9d234e6dc7d5",
-      "t": "高达 30 megapixels 的照片批量处理没有问题。但只要批次里有一张 42 megapixels 的照片，8 次导出里就有 6 次崩溃。"
+      "h": "021f017f18d7",
+      "t": "混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。"
     },
     "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
       "h": "cedbb1899378",
@@ -853,8 +853,8 @@
       "t": "LightCraft 打开内置的 LC01347 风景示例。将 Exposure 滑块从 0.00 拖到 +2.34，图像变亮，直方图向右移动；双击滑块后，Exposure 重置为 0.00。"
     },
     "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
-      "h": "94403a23cc6e",
-      "t": "**即使没有生成 JPEG，编辑结果也保留了下来。** 在另一项单独检查中，我们用 LightCraft 网页版 0.23.0 导入了一张 Canon RAW 文件，导出窗口一直开着，也没有显示任何错误信息。退出并重新打开 Chrome 后，曝光仍保持在 +1。"
+      "h": "7099d11609f7",
+      "t": "分享前，打开导出的 JPEG，检查图片尺寸和颜色。"
     },
     "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
       "h": "bd09e723f729",

@@ -277,8 +277,8 @@
       "t": "darktable 关于使用多台电脑的手册"
     },
     "alt:lightroom:app:lightcraft.intro": {
-      "h": "920cbbf03de2",
-      "t": "LightCraft 把胶片条和编辑滑块放在了 Lightroom 用户熟悉的位置。**导出大型 RAW 文件时，请使用 LightCraft 独立版。**我们导出大型 RAW 文件时，网页版崩溃了。"
+      "h": "f932b2fb0e08",
+      "t": "LightCraft 把胶片条和编辑滑块放在了 Lightroom 用户熟悉的位置。即使 Lightroom 设置相同，颜色也可能不同。"
     },
     "alt:lightroom:app:lightcraft.slides[0].alt": {
       "h": "939bdff5231e",
@@ -369,8 +369,8 @@
       "t": "LightCraft 支持我的相机吗？"
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].a": {
-      "h": "06090a2a9dc4",
-      "t": "**大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 的 RAW 文件都受支持，不过网页版大批量导出时崩溃了。** Mac 应用打开了我们的 Canon 文件，而网页版在导出 45 到 60 兆像素的文件以及大多数 42 兆像素的批量任务时崩溃了。\n\nLightCraft 仅列出对 Nikon High Efficiency 文件、某些 Nikon 机型的未压缩文件，以及压缩的 Olympus 和 OM System 文件提供预览支持。"
+      "h": "cb2c11fc2832",
+      "t": "**支持佳能、尼康、索尼、富士和松下的大多数 RAW 文件。**\n\nLightCraft 仅列出对 Nikon High Efficiency 文件、某些 Nikon 机型的未压缩文件，以及压缩的 Olympus 和 OM System 文件提供预览支持。"
     },
     "alt:lightroom:app:lightcraft.rev.qa[0].sources[0]": {
       "h": "5b00265a51e3",
@@ -505,8 +505,8 @@
       "t": "你的 Lightroom 图库能打开吗？"
     },
     "alt:lightroom:compat.body": {
-      "h": "3e1a7760cb73",
-      "t": "即使采用与 Lightroom 相同的预设值，在 LightCraft 中，肤色和天空也可能不同，而且大批量 RAW 导出会让它的网页版崩溃。"
+      "h": "a491f43c9e49",
+      "t": "即使 Lightroom 设置相同，颜色也可能不同。"
     },
     "alt:lightroom:compat.evidence": {
       "h": "0c2a1dda8e8d",
@@ -549,12 +549,12 @@
       "t": "桌面版可导入 Classic 目录"
     },
     "alt:lightroom:compat.table.row[1].c[1]": {
-      "h": "ff2a53a068aa",
-      "t": "在网页应用中导出大型 RAW 文件时发生了崩溃"
+      "h": "725fcc79c4f0",
+      "t": "61 MP · 原尺寸"
     },
     "alt:lightroom:compat.table.row[1].c[2]": {
-      "h": "0a45a1bdd17f",
-      "t": "智能相册会变成普通相册。单张 RAW 导出在 42 MP 以下都能成功，但**45 到 60 MP 的照片以及包含 42 MP 照片的批次会让网页应用无警告地崩溃**。"
+      "h": "5f2da37c7b12",
+      "t": "智能收藏集会变成普通相册。**在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。**"
     },
     "alt:lightroom:compat.table.row[2].c[0]": {
       "h": "60d8b1ef6970",
@@ -633,8 +633,8 @@
       "t": "适合免费开源的编辑器，称可在 Mac、Windows、Linux 或 Android 上导入 Lightroom Classic 目录"
     },
     "orig:lightroom:perf.summary": {
-      "h": "d63f4a62e217",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度远快于 darktable。** RawTherapee 明显更慢，LightCraft 则慢得多，即使使用了制作方正式版中缺少的崩溃修复也是如此。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，而 darktable 批量提亮最快。"
+      "h": "db6e2c4a72bd",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 用了约六分半钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
     },
     "orig:lightroom:perf.scope": {
       "h": "fc6d92ee8954",
@@ -713,16 +713,16 @@
       "t": "**用手机编辑、在线分享相册，或想选中人物的头发或皮肤时，Lightroom 更胜一筹。** Lightroom、LightCraft 和 darktable 都能为照片评分、整理相册、比较照片、绘制蒙版，并将编辑应用到整组照片。\n\nLightCraft 和 darktable 都能在 Linux 上运行，无需账户，不过 darktable 学起来更费劲。RawTherapee 可以直接处理文件夹中的照片。"
     },
     "cmp:lightroom:takeaway": {
-      "h": "182ab2d3a1d2",
-      "t": "**想在一台电脑上整理和编辑整个拍摄系列，可试试 darktable，或者直接从文件夹中显影照片可用 RawTherapee。** LightCraft 用起来最接近 Lightroom，但仍处于 alpha 阶段。\n\n即使滑杆设置相同，生成的色彩也可能与 Lightroom 不同。\n\nLightCraft 网页版在包含 42 兆像素 RAW 照片的批量任务中，以及我们导出的每张 45 兆像素或更大的单张 RAW 照片上，都反复崩溃。\n\n需要手机修图、在线托管相册，或一键选中人像时，就继续用 Lightroom。如果你多年来积累的成品修图需要保持一致，也应保留它。"
+      "h": "501711b0bc33",
+      "t": "**想在一台电脑上整理和编辑整个拍摄系列，可试试 darktable，或者直接从文件夹中显影照片可用 RawTherapee。** LightCraft 用起来最接近 Lightroom，但仍处于 alpha 阶段。\n\n即使滑杆设置相同，生成的色彩也可能与 Lightroom 不同。\n\n需要手机修图、在线托管相册，或一键选中人像时，就继续用 Lightroom。如果你多年来积累的成品修图需要保持一致，也应保留它。"
     },
     "cmp:lightroom:method": {
-      "h": "d7ba258a490d",
-      "t": "您在此处安装的 LightCraft 版本无法导入 Lightroom Classic 目录。在运行 Agent-Native 0.2.2439 的 Mac 上，我们检查了 LightCraft 0.23.0 的导入选项、日期分组、关键词、降噪、人脸检测和打印预览。AI Denoise 对我们的 Ricoh DNG 提示没有图库文件夹。我们逐字节比较了导出的文件。我们没有测试 Lightroom 保存的姓名。\n\n功能列表大多来自各厂商公布的信息：LightCraft 自己的文档，以及 Adobe 关于 Lightroom 的帮助页面、产品页面和 Mac App Store 上架信息。我们查看了 RawTherapee 5.13 的源代码和控件，并使用其 Mac 应用打开、提亮并导出 20 张 RAW 照片。我们尚未测试其余大多数项目。我们在 Lightroom 和 LightCraft 中亲自试了四项：调整光线和色彩；用渐变调整某一区域；星级评定和标记；以及并排比较两张照片。关于白平衡和导出，Lightroom 的结论来自我们自己截取的设置界面截图，拍摄于 2026 年 12 月 22 日。得分是应用覆盖列表的比例，部分支持计为半分。A 为 90 分以上，B 为 75 分以上，C 为 50 分以上，其余为 D。\n\n我们于 2026 年 12 月在 Mac 上使用了 Lightroom 10.1 和 LightCraft 0.23.0。两款应用中，我们打开相同的佳能 RAW 照片、并排比较两张照片、设置相同的光线和色彩滑块，并用渐变压暗天空。本页图片为我们自行拍摄。另外两张 Lightroom 图片来自 Adobe。我们单独检查了评级和标记，使用的是 Mac 版 LightCraft 0.22.0。两个渐变覆盖的区域略有不同，因此不要用它们来判断色彩。我们还试用了网页版 LightCraft。我们用 0.22.0 配合它的两张演示照片进行了测试。在一张湖泊照片上，我们用直线渐变提亮了天空，并使用了 Sky 和 Subject 按钮。在一张极光照片上，我们拖动了噪点滑块。2026 年 12 月 24 日，我们还在 Chrome 中用 RAW 照片运行了九次：五次每次 20 张、一次 12 张、三次各 1 张。由脚本加载文件。应用每次都崩溃，或崩溃在导入阶段，或崩溃在我们调整曝光时。另一次运行中，我们导入、提亮并导出了五张 JPEG。我们还在 Agent-Native Desktop 0.2.2068 内部每次用一张 RAW 照片进行了测试：一张尼康照片测了两次，一张索尼和一张佳能照片各测一次。LightCraft 四次都在我们拖动 Exposure 滑块时立即崩溃。当天稍晚，我们在 Agent-Native Desktop 0.2.2099 内部试用了 0.23.0 网页版，每次用一张来自九台不同相机的 RAW 照片。我们将曝光提高了 1 档，并以全尺寸导出。24 至 42 兆像素的五张照片成功导出。45 至 60 兆像素的四张照片在导出时导致 LightCraft 崩溃。在我们的测试中，LightCraft 0.23.0 成功导出了每批 12 张和 20 张、最高 30 兆像素的 RAW 照片。包含一张 42 兆像素照片的批次在 8 次尝试中有 6 次崩溃，单张 45 兆像素及以上的照片每次都崩溃。\n\n我们提到的色彩测试来自两位摄影师 PHLEARN 和 Manuel Rossi。他们使用的是 LightCraft 的早期版本，我们尚未复现这些测试。\n\n关于 darktable 功能的说明来自其厂商手册，阅读于 2026 年 12 月 24 日。我们在 Linux 上打开了 5.8.0 版本并用相同照片拍摄截图。我们还在该版本中测试了 20 张 RAW 照片，佳能、尼康、索尼和富士各五张。我们将曝光设为 +0.5，导出全尺寸 JPEG，并在重启后确认设置仍然保留。我们手动处理了四张，其余用脚本处理。20 张照片全部成功打开、保留设置并导出。我们将 JPEG 与相机保存在文件中的预览图进行了比较。20 例中有 19 例成片更暗（其中一例明显更暗），两张看起来更冷；部分原因是我们选择了 +0.5 曝光，而 darktable 的起始值是 +0.7。20 张全部是风光照片，因此我们没有检查人像照片。我们尚未测试它的其他功能。我们还检查了其 Mac 下载版本 5.8.0，检查日期为 2026 年 12 月 24 日，未发现开发者签名。\n\n每款应用的用户反馈来源都列在其报告旁边。评级为正面报告所占比例，混合报告计为半张，一款应用至少需要 3 份报告才能获得评级。我们不计 Lightroom 的 iPhone 和 iPad 应用评论、缺陷跟踪器，以及 LightCraft 官方社区的评论。"
+      "h": "71e732fddf3f",
+      "t": "Agent-Native 0.2.2490 · 在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。重新打开 JPEG 后，尺寸为 9504 × 6336 像素。混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。\n\n您在此处安装的 LightCraft 版本无法导入 Lightroom Classic 目录。在运行 Agent-Native 0.2.2439 的 Mac 上，我们检查了 LightCraft 0.23.0 的导入选项、日期分组、关键词、降噪、人脸检测和打印预览。AI Denoise 对我们的 Ricoh DNG 提示没有图库文件夹。我们逐字节比较了导出的文件。我们没有测试 Lightroom 保存的姓名。\n\n功能列表大多来自各厂商公布的信息：LightCraft 自己的文档，以及 Adobe 关于 Lightroom 的帮助页面、产品页面和 Mac App Store 上架信息。我们查看了 RawTherapee 5.13 的源代码和控件，并使用其 Mac 应用打开、提亮并导出 20 张 RAW 照片。我们尚未测试其余大多数项目。我们在 Lightroom 和 LightCraft 中亲自试了四项：调整光线和色彩；用渐变调整某一区域；星级评定和标记；以及并排比较两张照片。关于白平衡和导出，Lightroom 的结论来自我们自己截取的设置界面截图，拍摄于 2026 年 12 月 22 日。得分是应用覆盖列表的比例，部分支持计为半分。A 为 90 分以上，B 为 75 分以上，C 为 50 分以上，其余为 D。\n\n我们于 2026 年 12 月在 Mac 上使用了 Lightroom 10.1 和 LightCraft 0.23.0。两款应用中，我们打开相同的佳能 RAW 照片、并排比较两张照片、设置相同的光线和色彩滑块，并用渐变压暗天空。本页图片为我们自行拍摄。另外两张 Lightroom 图片来自 Adobe。我们单独检查了评级和标记，使用的是 Mac 版 LightCraft 0.22.0。两个渐变覆盖的区域略有不同，因此不要用它们来判断色彩。我们还试用了网页版 LightCraft。我们用 0.22.0 配合它的两张演示照片进行了测试。在一张湖泊照片上，我们用直线渐变提亮了天空，并使用了 Sky 和 Subject 按钮。在一张极光照片上，我们拖动了噪点滑块。2026 年 12 月 24 日，我们还在 Chrome 中用 RAW 照片运行了九次：五次每次 20 张、一次 12 张、三次各 1 张。由脚本加载文件。应用每次都崩溃，或崩溃在导入阶段，或崩溃在我们调整曝光时。另一次运行中，我们导入、提亮并导出了五张 JPEG。我们还在 Agent-Native Desktop 0.2.2068 内部每次用一张 RAW 照片进行了测试：一张尼康照片测了两次，一张索尼和一张佳能照片各测一次。LightCraft 四次都在我们拖动 Exposure 滑块时立即崩溃。当天稍晚，我们在 Agent-Native Desktop 0.2.2099 内部试用了 0.23.0 网页版，每次用一张来自九台不同相机的 RAW 照片。我们将曝光提高了 1 档，并以全尺寸导出。24 至 42 兆像素的五张照片成功导出。45 至 60 兆像素的四张照片在导出时导致 LightCraft 崩溃。在我们的测试中，LightCraft 0.23.0 成功导出了每批 12 张和 20 张、最高 30 兆像素的 RAW 照片。包含一张 42 兆像素照片的批次在 8 次尝试中有 6 次崩溃，单张 45 兆像素及以上的照片每次都崩溃。\n\n我们提到的色彩测试来自两位摄影师 PHLEARN 和 Manuel Rossi。他们使用的是 LightCraft 的早期版本，我们尚未复现这些测试。\n\n关于 darktable 功能的说明来自其厂商手册，阅读于 2026 年 12 月 24 日。我们在 Linux 上打开了 5.8.0 版本并用相同照片拍摄截图。我们还在该版本中测试了 20 张 RAW 照片，佳能、尼康、索尼和富士各五张。我们将曝光设为 +0.5，导出全尺寸 JPEG，并在重启后确认设置仍然保留。我们手动处理了四张，其余用脚本处理。20 张照片全部成功打开、保留设置并导出。我们将 JPEG 与相机保存在文件中的预览图进行了比较。20 例中有 19 例成片更暗（其中一例明显更暗），两张看起来更冷；部分原因是我们选择了 +0.5 曝光，而 darktable 的起始值是 +0.7。20 张全部是风光照片，因此我们没有检查人像照片。我们尚未测试它的其他功能。我们还检查了其 Mac 下载版本 5.8.0，检查日期为 2026 年 12 月 24 日，未发现开发者签名。\n\n每款应用的用户反馈来源都列在其报告旁边。评级为正面报告所占比例，混合报告计为半张，一款应用至少需要 3 份报告才能获得评级。我们不计 Lightroom 的 iPhone 和 iPad 应用评论、缺陷跟踪器，以及 LightCraft 官方社区的评论。"
     },
     "cmp:lightroom:row:open-raw-photos.note": {
-      "h": "96f48998207a",
-      "t": "LightCraft 可以处理大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 的 RAW 文件，不过压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及某些未压缩的 Nikon 文件只能以嵌入的 JPEG 预览形式打开。在其网页版中，最高 42 兆像素的单张 RAW 导出可以正常工作，而我们试过的 45 到 60 兆像素单张文件，以及包含 42 兆像素照片的批量任务都崩溃了（重新打开后编辑内容还在）。darktable 和 RawTherapee 都成功打开了我们试过的全部 20 张 RAW 照片（来自 Canon、Nikon、Sony 和 Fujifilm 相机）。"
+      "h": "fb02e972f3e8",
+      "t": "LightCraft 可以处理大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 的 RAW 文件，不过压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及某些未压缩的 Nikon 文件只能以嵌入的 JPEG 预览形式打开。darktable 和 RawTherapee 都成功打开了我们试过的全部 20 张 RAW 照片（来自 Canon、Nikon、Sony 和 Fujifilm 相机）。"
     },
     "cmp:lightroom:row:import-photos.note": {
       "h": "82c4861016f0",
@@ -749,8 +749,8 @@
       "t": "在 Mac 上，LightCraft 应用了我们制作的两份预设（一份 XMP、一份 .lrtemplate）中的曝光和对比度设置。需要单独 Adobe 颜色配置文件的预设可能呈现不同效果或看不出变化。darktable 不会将 Lightroom 预设文件作为预设导入；它可以从 Lightroom 保存在照片旁的小型设置文件（XMP）中读取曝光和裁剪等部分编辑，但开发者提醒结果不会完全一致。RawTherapee 加载自己的 PP3 配置文件；我们未找到加载 Lightroom 预设的方法。"
     },
     "cmp:lightroom:row:export-photo.note": {
-      "h": "2c5f9a989c55",
-      "t": "四款应用都可以选择 JPEG 大小和质量。LightCraft 0.23.0 网页应用以全尺寸导出了最高 42 兆像素的单个 RAW 照片。它在包含 42 兆像素照片的批次上反复崩溃，在我们尝试的 45 到 60 兆像素的每个单张导出中也都会崩溃。"
+      "h": "3d6d249ed8f7",
+      "t": "四款应用都可以选择 JPEG 大小和质量。在一台配备 16 GB 内存的 Mac 上，LightCraft 以原尺寸导出了一张 6100 万像素的索尼 RAW 照片。混合批次中的七张照片都能从 ZIP 文件中以原尺寸打开。"
     },
     "cmp:lightroom:row:ratings-and-flags.note": {
       "h": "db9e923e187e",
@@ -889,8 +889,8 @@
       "t": "Cameraderie，2026"
     },
     "cmp:lightroom:trial.summary": {
-      "h": "d63f4a62e217",
-      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度远快于 darktable。** RawTherapee 明显更慢，LightCraft 则慢得多，即使使用了制作方正式版中缺少的崩溃修复也是如此。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，而 darktable 批量提亮最快。"
+      "h": "db6e2c4a72bd",
+      "t": "在我们的测试中，**Lightroom Classic 导出 RAW 照片的速度接近 darktable 的两倍。**RawTherapee 用时更长，LightCraft 用了约六分半钟。\n\n打开新文件夹时，darktable 和 RawTherapee 几乎是瞬间完成，darktable 提亮一批照片最快。"
     },
     "cmp:lightroom:trial.method": {
       "h": "5caab2632375",
@@ -905,8 +905,8 @@
       "t": "darktable 得到 C，Lightroom Classic、RawTherapee 和 LightCraft 得到 D。这些结果针对 Lightroom Classic，也就是同一个 Adobe 计划里包含的桌面应用。"
     },
     "cmp:lightroom:trial.gn[LightCraft]": {
-      "h": "18bbe80542b2",
-      "t": "LightCraft 的等级来自一个修复了大 RAW 导出崩溃的补丁构建。"
+      "h": "fafefff6a76c",
+      "t": "Agent-Native 0.2.2233 · Chrome 159 · LightCraft 0.23.0"
     },
     "cmp:lightroom:qa[0][0]": {
       "h": "a6a781d50690",
@@ -949,8 +949,8 @@
       "t": "我能用 LightCraft 处理客户项目吗？"
     },
     "cmp:lightroom:qa[3][1]": {
-      "h": "272fc8a14f9e",
-      "t": "**其许可证允许这样做，不过开发者仍称它是 alpha 软件。** 大批量 RAW 导出会让它的网页版崩溃，而且它不会为你的资料库保留云副本。"
+      "h": "0747921071ab",
+      "t": "**其许可证允许这样做，不过开发者仍称它是 alpha 软件。**请保留备份。LightCraft 不会在云端保存照片库副本。"
     },
     "cmp:lightroom:qa[3][2]": {
       "h": "13fc5ad5f9fd",
@@ -1009,8 +1009,8 @@
       "t": "darktable 调整 20 张 RAW 照片的亮度最快，但导出照片所用时间约为 Lightroom Classic 的两倍。"
     },
     "cmp:lightroom:trial.dn[LightCraft]": {
-      "h": "a2b8cdc6f632",
-      "t": "即使有我们的崩溃修复，在 Chrome 中导出 20 张全尺寸 JPEG 也花了大约六分半钟。"
+      "h": "9dc83f75eebf",
+      "t": "20 JPEG · Chrome 159 · ≈ 6 min 30 s"
     },
     "orig:lightroom:ch[1].fit": {
       "h": "e6437b3ed5f9",
