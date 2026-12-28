@@ -113,7 +113,7 @@ export const brave: AppGuide = {
     },
   },
   takeaway:
-    "**Try Brave if you like Chrome’s layout and want fewer ads.** Passwords don’t move from Chrome to Brave, so keep Chrome for sign-ins at first.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
+    "**Try Brave if you like Chrome’s layout and want fewer ads.** Brave’s Chrome importer didn’t offer passwords in our test. Keep Chrome handy for sign-ins or move passwords separately by CSV. Delete the readable file right after importing it.\n\nStay with Chrome if your employer manages it or if you want your phone and computer to keep sharing tabs through Google.\n\nTry Zen if you want a separate space for each project and can use Firefox add-ons.",
   feedback:
     "This review compares Brave with Google Chrome. The Arc guide uses a different checklist.",
   original: "google-chrome",

@@ -159,7 +159,7 @@ export const googleChromeAlternatives: AlternativesGuide = {
         bad: [
           "**You may still see ads in the browser itself.** One person left Brave over ads on the start page.",
           "**Some sites ask for extra checks.** One person says sites they used to visit without trouble started asking them to prove they were human.",
-          "**Saved passwords don’t move from Chrome to Brave.** Keep Chrome available until you can sign in to the sites you need from Brave.",
+          "**Brave didn’t offer passwords in our Chrome import.** You can move them separately by CSV. Delete the file right after importing it because anyone who opens it can read the passwords.",
         ],
         quotes: [
           {

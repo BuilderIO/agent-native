@@ -262,7 +262,7 @@ export const effectcraft: AppGuide = {
         },
         {
           text: [
-            "**To add the title in another video editor, save it as ProRes 4444**, which keeps the background see-through.",
+            "**For a transparent title, use the Mac command-line tool.** Its ProRes 4444 export kept the background transparent in the frame we checked. We haven’t verified transparency in the web editor.",
           ],
         },
         {
