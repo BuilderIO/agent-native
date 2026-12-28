@@ -113,8 +113,8 @@
       "t": "Photoshop eliminó el fondo alrededor del búho con un solo clic"
     },
     "rev:photocraft:perf": {
-      "h": "562314cf48bf",
-      "t": "**Compositor exportó un PNG a tamaño completo en aproximadamente la mitad del tiempo** que tardó PhotoCraft en el mismo Mac. Compositor también abrió y guardó un PSD por capas más rápido, en menos de medio segundo por tarea."
+      "h": "30db4e5f5a13",
+      "t": "**Compositor abrió un PSD de 604 MB y exportó un PNG a tamaño completo en cerca de la mitad del tiempo** que tardó PhotoCraft en el mismo Mac. También guardó un PSD por capas más rápido, en aproximadamente un tercio de segundo menos."
     },
     "rev:photocraft:method[0][0]": {
       "h": "8eb67fccb978",
