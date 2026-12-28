@@ -156,7 +156,6 @@ export const manusAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/manus/openclaw-schedule.webp",
           alt: "OpenClaw automation for weekly telescope news, active on a Monday morning schedule to a chat, with no activity yet",
-          source: "https://openclaw.ai/",
           width: 2880,
           height: 860,
         },

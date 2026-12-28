@@ -125,6 +125,8 @@ it.each([
       ),
     );
     expect(owned).toHaveLength(21);
+    const openclaw = alternativesGuide("manus")?.apps.openclaw?.slides ?? [];
+    expect(openclaw[0]?.src).toContain("openclaw-schedule.webp");
     const publisher = {
       src: "/publisher-example.webp",
       alt: "Publisher example",
@@ -137,7 +139,7 @@ it.each([
         initialMessages={messages}
         persistPreference={false}
       >
-        {owned.map((slide) => (
+        {[...owned, ...openclaw].map((slide) => (
           <InterfaceGallery key={slide.src} slides={[slide]} />
         ))}
         <InterfaceGallery slides={[publisher]} />
@@ -150,6 +152,11 @@ it.each([
       view.container.textContent.match(/Image from the publisher/g)?.length ??
         0,
     ).toBe(locale === "en-US" ? 1 : 0);
+    expect(
+      view.container.querySelectorAll(
+        'figcaption a[href="https://openclaw.ai/"]',
+      ),
+    ).toHaveLength(2);
     expect(view.container.textContent).toContain("No AI model ran.");
   },
 );
