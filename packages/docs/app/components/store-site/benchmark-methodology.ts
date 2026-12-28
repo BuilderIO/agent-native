@@ -362,7 +362,7 @@ export const methodSections: MethodSection[] = [
       {
         topic: "Choose a task",
         explanation:
-          "We look for switching problems in product documentation, project checklists and firsthand accounts. We use public files or create examples with known answers, then record the versions, commands and checks. AI agents help run the tests and classify feedback.",
+          "We choose tasks from product docs, project checklists and firsthand accounts of switching apps. We use public files or examples with known answers and record versions, commands and checks. AI agents help run tests and classify feedback. Human editors review the findings and refine the writing and recommendations.",
         sources: [
           ["Test directory", evidence + "README.md"],
           ["Workflow notes", evidence + "fieldwork/README.md"],
