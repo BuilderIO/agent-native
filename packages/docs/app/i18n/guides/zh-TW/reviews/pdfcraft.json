@@ -623,6 +623,10 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "在 PdfCraft 網頁版中，把綠色頁面從第 2 頁拖到第 4 頁，黃色和紫色頁面就會往上移。"
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "本機 loopback 的 PdfCraft 網頁版 0.23.2 裡有一份只有一列字的合成 PDF，內容為 The quick invented fox visits the harbor，雙擊並拖過 invented 輸入 curious 會原地取代該詞，然後一次復原即恢復 invented"
     }
   }
 }

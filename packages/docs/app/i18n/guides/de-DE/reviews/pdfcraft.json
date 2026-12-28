@@ -623,6 +623,10 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "In der Web-Edition von PdfCraft verschiebt das Ziehen der grünen Seite von Seite zwei zu Seite vier die gelbe und die violette Seite nach oben."
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "PdfCraft Web 0.23.2 auf Loopback mit einem synthetischen einzeiligen PDF mit dem Text The quick invented fox visits the harbor, bei dem Doppelklick und Ziehen über invented und Tippen von curious das Wort an Ort und Stelle ersetzt und ein Undo dann invented wiederherstellt"
     }
   }
 }

@@ -623,6 +623,10 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "Na edição web do PdfCraft, arrastar a página verde da página dois para a página quatro move as páginas amarela e roxa para cima."
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "O PdfCraft web 0.23.2 em loopback com um PDF sintético de uma linha que diz The quick invented fox visits the harbor onde dar dois cliques e arrastar sobre invented e digitar curious substitui a palavra no lugar, e um desfazer restaura invented"
     }
   }
 }

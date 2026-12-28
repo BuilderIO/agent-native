@@ -623,6 +623,10 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "Dans l'édition web de PdfCraft, faire glisser la page verte de la deuxième à la quatrième page remonte les pages jaune et violette."
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "PdfCraft web 0.23.2 en boucle locale avec un PDF synthétique d’une ligne disant The quick invented fox visits the harbor où double-cliquer et glisser sur invented puis taper curious remplace le mot en place, puis une annulation restaure invented"
     }
   }
 }

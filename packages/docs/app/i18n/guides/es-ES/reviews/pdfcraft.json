@@ -623,6 +623,10 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "En la edición web de PdfCraft, al arrastrar la página verde de la página dos a la página cuatro, las páginas amarilla y morada suben."
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "PdfCraft web 0.23.2 en bucle local con un PDF sintético de una línea que dice The quick invented fox visits the harbor donde hacer doble clic y arrastrar sobre invented y escribir curious reemplaza la palabra en su lugar, y luego un deshacer restaura invented"
     }
   }
 }

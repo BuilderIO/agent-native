@@ -3654,3 +3654,7 @@ guides/zen/zen-split-view.webp
 guides/audacity/audacity-steady-noise.mp4
 guides/audacity/audacity-steady-noise.webp
   Audacity 4.0.2 for Mac with generated hum and fictional narration audio authored for this clip; Noise Reduction is applied then undone.
+
+guides/pdfcraft-review/pdfcraft-edit-text.mp4
+guides/pdfcraft-review/pdfcraft-edit-text.webp
+  PdfCraft web 0.23.2 on loopback with a synthetic one-line PDF; invented is replaced with curious and undone. Captured frame by frame and sped up.

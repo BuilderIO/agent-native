@@ -623,6 +623,10 @@
     "rev:pdfcraft:story:pages.clip.alt": {
       "h": "beac13d842b9",
       "t": "PdfCraft के वेब संस्करण में, हरे पेज को पेज दो से पेज चार पर खींचने से पीले और बैंगनी पेज ऊपर खिसक जाते हैं।"
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "लूपबैक पर PdfCraft web 0.23.2 के साथ सिंथेटिक एक-पंक्ति PDF जिसमें The quick invented fox visits the harbor लिखा है, जहाँ डबल-क्लिक करके invented पर खींचकर curious टाइप करने से शब्द जगह पर बदल जाता है, फिर एक Undo invented वापस लाता है"
     }
   }
 }
