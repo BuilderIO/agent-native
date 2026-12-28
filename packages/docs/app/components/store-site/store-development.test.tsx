@@ -86,6 +86,12 @@ it("says a newer app is counted from its start and draws a bar for each week", (
   expect(view.getByText(/on the same scale/)).toBeTruthy();
 });
 
+it("doesn’t call an app new when only its record ends early", () => {
+  const summary = activitySummary(required("PostHog"));
+  expect(summary).toContain("out of 23.");
+  expect(summary).not.toContain("newer than 26 weeks");
+});
+
 it("counts what a closed source maker announced", () => {
   expect(activitySummary(required("Ableton Live"))).toBe(
     "Improvements announced from December 2025 to November 2026: 5. Months with one: 2. Months with only fixes: 8.",
