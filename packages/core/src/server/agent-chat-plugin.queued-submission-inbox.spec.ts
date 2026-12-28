@@ -2,8 +2,11 @@ import { AsyncResource } from "node:async_hooks";
 import { randomUUID } from "node:crypto";
 import { EventEmitter } from "node:events";
 
+import { PGlite } from "@electric-sql/pglite";
 import { createApp, mockEvent } from "h3";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+import { useMigratedPglite } from "../db/migrated-pglite.harness.js";
 
 const sweepHarness = vi.hoisted(() => ({
   initPromises: [] as Promise<void>[],
@@ -547,12 +550,21 @@ async function mountAgentChatRoutes(options: AgentChatPluginOptions = {}) {
   return h3App;
 }
 
+const migratedSchema = useMigratedPglite();
+
 describe("queued submission inbox recurring sweep", () => {
   beforeEach(() => {
     vi.stubEnv("NODE_ENV", "test");
     vi.stubEnv("AGENT_MODE", "production");
     vi.stubEnv("AUTH_DISABLED", undefined);
     vi.stubEnv("DATABASE_URL", "pglite:memory://");
+    // The plugin opens its own connection. Keep the real client and its per-test close.
+    const create = PGlite.create.bind(PGlite);
+    vi.spyOn(PGlite, "create").mockImplementation((dir, options) =>
+      dir === "memory://" && !options?.loadDataDir
+        ? create(dir, { ...options, loadDataDir: migratedSchema() })
+        : create(dir, options),
+    );
     vi.stubEnv("CRON_SECRET", "sweep-test-secret");
     sweepHarness.initPromises.length = 0;
     sweepHarness.settingsEmitter = new EventEmitter();
