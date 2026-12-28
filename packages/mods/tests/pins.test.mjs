@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { spawnSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import {
+  existsSync,
   mkdirSync,
   mkdtempSync,
   readdirSync,
@@ -71,6 +72,26 @@ await test("Desktop finds Smooth brush by the patch it ships", () => {
     mod.previousPatchIds.includes(previousDigest),
     "photocraft-smooth-brush must retain its v1 patchId for upgrade and removal",
   );
+});
+
+test("every earlier mod version that ships is registered for updates", () => {
+  const root = resolve("../../mods");
+  for (const [id, mod] of Object.entries(sourcePackages)) {
+    const dir = join(root, mod.manifest.app, id, "previous");
+    const shipped = existsSync(dir) ? readdirSync(dir) : [];
+    assert.deepEqual(
+      shipped.toSorted(),
+      (mod.previousPatchIds ?? []).map((one) => one + ".patch").toSorted(),
+      id,
+    );
+    for (const file of shipped)
+      assert.equal(
+        createHash("sha256")
+          .update(readFileSync(join(dir, file)))
+          .digest("hex") + ".patch",
+        file,
+      );
+  }
 });
 
 test("every base editor patch starts with diff --git so Desktop accepts it", () => {

@@ -1,0 +1,261 @@
+diff --git a/packages/gui-plugins/src/review/i18n/en.ts b/packages/gui-plugins/src/review/i18n/en.ts
+index e1c0ac89..7d40c9d5 100644
+--- a/packages/gui-plugins/src/review/i18n/en.ts
++++ b/packages/gui-plugins/src/review/i18n/en.ts
+@@ -25,4 +25,7 @@ export default {
+   "comment.send": "Send comment",
+   "comment.steer": "Steer comment",
+   "comment.queue": "Queue comment",
++  "reviewed.mark": "Mark reviewed",
++  "reviewed.done": "Reviewed",
++  "reviewed.progress": "{{reviewed}} of {{total}} reviewed",
+ }
+diff --git a/packages/gui-plugins/src/review/index.ts b/packages/gui-plugins/src/review/index.ts
+index aa2e1149..e58ce443 100644
+--- a/packages/gui-plugins/src/review/index.ts
++++ b/packages/gui-plugins/src/review/index.ts
+@@ -14,6 +14,8 @@ const SessionState = Schema.Struct({
+   mode: Schema.optional(Schema.Literals(["git", "branch", "turn"])),
+   file: Schema.optional(Schema.String),
+   open: Schema.Array(Schema.String),
++  // The changed files the reviewer marked, each with what they saw.
++  reviewed: Schema.optional(Schema.Record(Schema.String, Schema.String)),
+ })
+ 
+ export default Plugin.define({
+diff --git a/packages/gui-plugins/src/review/model.ts b/packages/gui-plugins/src/review/model.ts
+index 854e9219..9420468c 100644
+--- a/packages/gui-plugins/src/review/model.ts
++++ b/packages/gui-plugins/src/review/model.ts
+@@ -79,6 +79,7 @@ import {
+   type ReviewDiffView,
+ } from "./machine"
+ import type { ReviewDetailStage, ReviewDetailTarget } from "./detail-machine"
++import { toggleReviewed, type ReviewedMarks } from "./reviewed"
+ 
+ export type ChangeMode = "git" | "branch" | "turn"
+ 
+@@ -1051,6 +1052,11 @@ export function createReviewModel(input: {
+     filter,
+     setFilter: (value: string) => void setFilter(value),
+     open: () => stored()?.open ?? [],
++    reviewed: (): ReviewedMarks => stored()?.reviewed ?? {},
++    toggleReviewed: (file: string) =>
++      update((draft) => {
++        draft.reviewed = toggleReviewed(draft.reviewed ?? {}, renderable(), file)
++      }),
+     setOpen: (next: string[]) =>
+       update((draft) => {
+         const unique = Array.from(new Set(next))
+diff --git a/packages/gui-plugins/src/review/panel.tsx b/packages/gui-plugins/src/review/panel.tsx
+index 01bea0e0..130f9e19 100644
+--- a/packages/gui-plugins/src/review/panel.tsx
++++ b/packages/gui-plugins/src/review/panel.tsx
+@@ -52,7 +52,8 @@ import {
+ } from "./detail-machine"
+ import { REVIEW_DIFF_TIMEOUT_MS, type ReviewDiffView } from "./machine"
+ import type { ReviewModel } from "./model"
+-import { ReviewFailure, ReviewPanelEmpty, ReviewTitle } from "./parts"
++import { ReviewFailure, ReviewPanelEmpty, ReviewTitle, ReviewedToggle } from "./parts"
++import { nextUnreviewed, reviewedFiles, type ReviewedMarks } from "./reviewed"
+ 
+ /** A full patch request: its backoff, then its deadline, and its abort controller once it runs. */
+ type DetailRequest = { controller?: AbortController; timer?: ReturnType<typeof setTimeout> }
+@@ -83,6 +84,8 @@ type ReviewPanelProps = {
+   readFile: ReviewModel["readFile"]
+   activeFile?: string
+   onSelectFile: (path: string) => void
++  reviewed: ReviewedMarks
++  onToggleReviewed: (path: string) => void
+   diffStyle: SessionReviewDiffStyle
+   onDiffStyleChange?: (style: SessionReviewDiffStyle) => void
+   state: ReviewPanelState
+@@ -122,6 +125,8 @@ export default function ReviewPanelContent(props: {
+       readFile={props.review.readFile}
+       activeFile={props.review.activeFile()}
+       onSelectFile={props.review.focusFile}
++      reviewed={props.review.reviewed()}
++      onToggleReviewed={props.review.toggleReviewed}
+       diffStyle={props.diffStyle}
+       onDiffStyleChange={props.onDiffStyleChange}
+       state={{
+@@ -174,6 +179,21 @@ function ReviewPanel(props: ReviewPanelProps) {
+     )
+   })
+ 
++  const reviewed = createMemo(() => reviewedFiles(props.reviewed, diffs()))
++
++  const toggleReviewed = (file: string) => {
++    const wasReviewed = reviewed().has(file)
++
++    props.onToggleReviewed(file)
++
++    if (wasReviewed) return
++    // Marking a file moves on, so the next unreviewed file is one click away.
++    const marked = new Set(reviewed()).add(file)
++    const next = nextUnreviewed(navigationFiles(), file, marked)
++
++    if (next) props.onSelectFile(next)
++  }
++
+   const navigationFiles = createMemo(() =>
+     searching() ? filteredFiles() : sortReviewPaths(filteredFiles().filter((file) => !isReviewFolder(file))),
+   )
+@@ -324,7 +344,21 @@ function ReviewPanel(props: ReviewPanelProps) {
+       sidebarToggle={
+         <SessionReviewV2SidebarToggle opened={props.state.sidebar.opened()} onToggle={props.state.sidebar.toggle} />
+       }
+-      toolbarAction={openInButton()}
++      toolbarAction={
++        <>
++          <Show when={activeDiff()} keyed>
++            {(file) => (
++              <ReviewedToggle
++                done={reviewed().has(file)}
++                reviewed={reviewed().size}
++                total={navigationFiles().length}
++                onToggle={() => toggleReviewed(file)}
++              />
++            )}
++          </Show>
++          {openInButton()}
++        </>
++      }
+       sidebar={
+         // Always mounted: the sidebar header hosts the changes-mode dropdown,
+         // which must stay reachable when the current mode has zero diffs.
+diff --git a/packages/gui-plugins/src/review/parts.tsx b/packages/gui-plugins/src/review/parts.tsx
+index 94b7e04a..fe48167a 100644
+--- a/packages/gui-plugins/src/review/parts.tsx
++++ b/packages/gui-plugins/src/review/parts.tsx
+@@ -102,6 +102,23 @@ export function ReviewPanelEmpty(props: { review: ReviewModel }) {
+   )
+ }
+ 
++/** Marks the previewed file reviewed, and shows how many of the changed files are. */
++export function ReviewedToggle(props: { done: boolean; reviewed: number; total: number; onToggle: () => void }) {
++  const ctx = usePlugin<typeof Review>()
++
++  return (
++    <Button
++      size="small"
++      variant={props.done ? "ghost" : "outline"}
++      aria-pressed={props.done}
++      title={ctx.t("reviewed.progress", { reviewed: props.reviewed, total: props.total })}
++      onClick={() => props.onToggle()}
++    >
++      {props.done ? ctx.t("reviewed.done") : ctx.t("reviewed.mark")} · {props.reviewed}/{props.total}
++    </Button>
++  )
++}
++
+ /** Why the changes cannot show: the server is unreachable, or their request failed and can be retried. */
+ function ReviewUnavailable(props: { review: ReviewModel }) {
+   const failure = () => {
+diff --git a/packages/gui-plugins/src/review/reviewed.test.ts b/packages/gui-plugins/src/review/reviewed.test.ts
+new file mode 100644
+index 00000000..90d14b63
+--- /dev/null
++++ b/packages/gui-plugins/src/review/reviewed.test.ts
+@@ -0,0 +1,53 @@
++import { describe, expect, test } from "bun:test"
++import { nextUnreviewed, reviewedFiles, reviewFingerprint, toggleReviewed } from "./reviewed"
++
++const diff = (file: string, patch = "+a", status: "added" | "deleted" | "modified" = "modified") => ({
++  file,
++  patch,
++  additions: 1,
++  deletions: 0,
++  status,
++})
++
++describe("review progress", () => {
++  const diffs = [diff("a.ts"), diff("b.ts"), diff("c.ts")]
++
++  test("marking a file counts it and marking it again takes it back", () => {
++    const marked = toggleReviewed({}, diffs, "b.ts")
++
++    expect([...reviewedFiles(marked, diffs)]).toEqual(["b.ts"])
++    expect([...reviewedFiles(toggleReviewed(marked, diffs, "b.ts"), diffs)]).toEqual([])
++  })
++
++  test("another change from the agent clears the mark for that file only", () => {
++    const marked = toggleReviewed(toggleReviewed({}, diffs, "a.ts"), diffs, "b.ts")
++    const again = [diff("a.ts"), diff("b.ts", "+b"), diff("c.ts")]
++
++    expect([...reviewedFiles(marked, again)]).toEqual(["a.ts"])
++    // A file back in its reviewed state is reviewed again, because the mark records what the reviewer saw.
++    expect([...reviewedFiles(marked, diffs)].toSorted()).toEqual(["a.ts", "b.ts"])
++  })
++
++  test("a file the agent no longer changes loses its mark and an unknown file cannot be marked", () => {
++    const marked = toggleReviewed({}, diffs, "c.ts")
++    const next = toggleReviewed(marked, [diff("a.ts"), diff("b.ts")], "a.ts")
++
++    expect(Object.keys(next)).toEqual(["a.ts"])
++    expect(toggleReviewed(marked, diffs, "z.ts")).toBe(marked)
++  })
++
++  test("the fingerprint tells an added file from a modified one with the same patch", () => {
++    expect(reviewFingerprint(diff("a.ts", "+a", "added"))).not.toBe(reviewFingerprint(diff("a.ts", "+a")))
++  })
++
++  test("the next unreviewed file follows the current one and wraps around", () => {
++    const files = ["a.ts", "b.ts", "c.ts"]
++
++    expect(nextUnreviewed(files, "a.ts", new Set(["a.ts"]))).toBe("b.ts")
++    expect(nextUnreviewed(files, "c.ts", new Set(["c.ts", "b.ts"]))).toBe("a.ts")
++    expect(nextUnreviewed(files, undefined, new Set())).toBe("a.ts")
++    expect(nextUnreviewed(files, "gone.ts", new Set(["a.ts"]))).toBe("b.ts")
++    expect(nextUnreviewed(files, "a.ts", new Set(files))).toBeUndefined()
++    expect(nextUnreviewed([], "a.ts", new Set())).toBeUndefined()
++  })
++})
+diff --git a/packages/gui-plugins/src/review/reviewed.ts b/packages/gui-plugins/src/review/reviewed.ts
+new file mode 100644
+index 00000000..dce0f0e1
+--- /dev/null
++++ b/packages/gui-plugins/src/review/reviewed.ts
+@@ -0,0 +1,42 @@
++import type { FileDiffInfo } from "@opencode/client/promise"
++import { checksum } from "@opencode/util/encode"
++
++/** The fingerprint of each file the reviewer marked, as it looked when marked. */
++export type ReviewedMarks = Readonly<Record<string, string>>
++
++type ReviewedDiff = Pick<FileDiffInfo, "file" | "patch" | "additions" | "deletions" | "status">
++
++/** What the reviewer saw. Another edit to the file changes it, which clears the mark. */
++export const reviewFingerprint = (diff: ReviewedDiff) =>
++  `${diff.status}:${diff.additions}:${diff.deletions}:${checksum(diff.patch) ?? ""}`
++
++/** The changed files whose mark still matches what the agent produced. */
++export function reviewedFiles(marks: ReviewedMarks, diffs: readonly ReviewedDiff[]): ReadonlySet<string> {
++  return new Set(diffs.flatMap((diff) => (marks[diff.file] === reviewFingerprint(diff) ? [diff.file] : [])))
++}
++
++/** The marks after `file` is marked, or unmarked when it already was. Marks of files no longer changed are dropped. */
++export function toggleReviewed(marks: ReviewedMarks, diffs: readonly ReviewedDiff[], file: string): ReviewedMarks {
++  const target = diffs.find((diff) => diff.file === file)
++
++  if (!target) return marks
++
++  const reviewed = reviewedFiles(marks, diffs)
++
++  const kept = diffs.flatMap((diff) =>
++    diff.file !== file && reviewed.has(diff.file) ? [[diff.file, reviewFingerprint(diff)] as const] : [],
++  )
++
++  return Object.fromEntries(reviewed.has(file) ? kept : [...kept, [file, reviewFingerprint(target)]])
++}
++
++/** The next file after `from` that is not reviewed, wrapping around; undefined once every file is reviewed. */
++export function nextUnreviewed(files: readonly string[], from: string | undefined, reviewed: ReadonlySet<string>) {
++  const start = from === undefined ? -1 : files.indexOf(from)
++
++  for (let step = 1; step <= files.length; step++) {
++    const file = files[(start + step) % files.length]
++
++    if (file !== undefined && !reviewed.has(file)) return file
++  }
++}
