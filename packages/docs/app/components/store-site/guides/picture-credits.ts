@@ -900,6 +900,8 @@ note(
   "/store-preview/guides/gridcraft/gridcraft-compare-and-reshape.webp",
   "/store-preview/guides/illustrator/svgedit-limits-and-print.mp4",
   "/store-preview/guides/illustrator/svgedit-limits-and-print.webp",
+  "/store-preview/guides/vikunja/vikunja-sharing-in-vikunja.mp4",
+  "/store-preview/guides/vikunja/vikunja-sharing-in-vikunja.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

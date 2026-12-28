@@ -427,6 +427,10 @@
     "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
       "h": "ace95ae12c53",
       "t": "Vikunja 2.9.1 एक काल्पनिक Autumn exhibition कार्य सूची से Gantt टाइमलाइन पर जाता है, जब Track lighting की तिथियाँ दो दिन आगे बढ़ाई जाती हैं जिससे उसकी बार दाईं ओर खिसक जाती है, फिर मूल तिथियाँ और सूची दृश्य बहाल हो जाता है"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
+      "h": "c521e68475d6",
+      "t": "Autumn Launch प्रोजेक्ट सूची के साथ स्व-होस्टेड Vikunja 2.9.1 जहाँ Share this project Read only अनुमति पर सेट लिंक-शेयर डायलॉग खोलता है, फिर Cancel डायलॉग बंद करके प्रोजेक्ट सूची पर वापस आता है"
     }
   }
 }

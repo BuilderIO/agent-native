@@ -1,4 +1,4 @@
-import { vikunjaTimelineViews } from "../clips";
+import { vikunjaSharing, vikunjaTimelineViews } from "../clips";
 import { todoistPerformance } from "../todoist-performance";
 import type { AppGuide } from "../types";
 
@@ -122,6 +122,7 @@ export const vikunja: AppGuide = {
           href: "https://vikunja.io/pricing/",
         },
       ],
+      clip: vikunjaSharing,
     },
     {
       kind: "images",
