@@ -707,6 +707,10 @@
     "rev:open-webui:story:models-and-tools.clip.alt": {
       "h": "0f83bd1a4204",
       "t": "Open WebUI 0.14.3 채팅 홈에 llama3.2:3b 모델 선택기가 표시되며, /model을 입력하면 모델 목록이 열리고, qwen2.5:7b를 선택하면 같은 채팅에서 선택기가 업데이트되며, llama3.2:3b를 다시 선택하면 원래 모델로 복원됩니다"
+    },
+    "rev:open-webui:story:bring-chats.clip.alt": {
+      "h": "0dca92dfbfa4",
+      "t": "Settings, Data Controls, Import Chats 경로로 합성 ChatGPT 대화 세 개를 가져오고 Garden watering schedule을 열었다가 가져온 채팅을 삭제하면 깨끗한 홈으로 돌아가는 Open WebUI 홈"
     }
   }
 }
