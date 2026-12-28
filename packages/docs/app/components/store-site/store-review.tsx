@@ -68,7 +68,7 @@ const link = "w-fit text-sm font-medium underline! underline-offset-4";
 const words = {
   compare: "Compare other ",
   alternatives: " alternatives",
-  verdict: "Should you switch?", // i18n-ignore: English review routes only.
+  verdict: "Should you switch?",
 };
 
 // Reviews don't link to the app page, which credits every clip. These show
@@ -293,6 +293,7 @@ export function StoreReview({
             {hero.length > 0 && <EditorWindows windows={hero} />}
           </header>
           <GradeTable
+            matrixLive={Boolean(featureNames)}
             products={products}
             notice={separateSpeedNotice}
             notes={translatedSpeedNotes}
@@ -407,7 +408,9 @@ export function StoreReview({
                   to={path(`/apps/alternatives/${review.original}/`)}
                   className={link}
                 >
-                  {words.compare + original.name + words.alternatives}
+                  {locale === "en-US"
+                    ? words.compare + original.name + words.alternatives
+                    : t("alternatives.linkTitle", { product: original.name })}
                 </Link>
               </div>
             }
@@ -466,7 +469,12 @@ export function StoreReview({
             }
           />
           <ReviewMods appId={app.id} name={review.name} used={used} />
-          <Recommendation heading={words.verdict} text={review.takeaway} />
+          <Recommendation
+            heading={
+              locale === "en-US" ? words.verdict : t("section.recommendation")
+            }
+            text={review.takeaway}
+          />
           <ComparisonQuestions slug={review.id} items={localizedQuestions} />
 
           <RelatedGuides
