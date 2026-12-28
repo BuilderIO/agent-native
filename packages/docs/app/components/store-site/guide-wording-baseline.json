@@ -36,7 +36,6 @@
   "/apps/alternatives/midjourney/ ComfyUI 0.50.0 on Ubuntu 24.04 Linux opened each picture on its canvas (Load Image) and saved it again; every saved copy matched the original’s size and colours (mean difference under 0.2 per channel).",
   "/apps/alternatives/midjourney/ InvokeAI 7.0.1 on Ubuntu 24.04 Linux took each picture into its gallery and handed the full picture back pixel for pixel, at the original size.",
   "/apps/alternatives/midjourney/ Making a clip from a photo · Making video on a MacBook Pro",
-  "/apps/alternatives/notion/ Compatibility grades come from a separate check of opening ten published Markdown files in each app.",
   "/apps/alternatives/openai-skydive/ All four free options list Mac, Windows and Linux builds, and we tested on Mac and Linux (and Freefall’s Windows and Linux builds are previews, while LocalDive needs X11 on Linux).",
   "/apps/alternatives/openai-skydive/ Freefall finished 8 of 9, Opensky 6, LocalDive 3 and DeskDive 0.",
   "/apps/alternatives/openai-skydive/ From Send to the requested action, the median was 0.85 seconds to select Wednesday Muffins, 0.77 to tick Gift wrap and 1.69 to type  and save it.",

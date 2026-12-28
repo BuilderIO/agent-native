@@ -357,8 +357,8 @@
       "t": "Können Sie Ihre Einrichtung und Erweiterungen mitnehmen?"
     },
     "alt:cursor:compat.body": {
-      "h": "76afd7bc4e2c",
-      "t": "**Cursor Tab und Cloud-Agenten bleiben in Cursor.** Keines davon wechselt in die anderen Editoren."
+      "h": "653da81afe2c",
+      "t": "**Wechsel zu Microsofts VS Code?** Exportieren Sie Ihr Cursor-Profil in eine lokale Datei. Öffnen Sie in VS Code Profiles, wählen Sie „Import Profile“ und wechseln Sie zum neuen Profil. Das Theme, die Einstellungen und beide benutzerdefinierten Tastenkürzel wurden übertragen, aber Cursors Remote Containers-Erweiterung nicht. Installieren Sie Microsofts Dev Containers separat, falls Sie sie benötigen.\n\nDie VS Code (OSS)-Edition in Agent-Native nutzt Open VSX. Prüfen Sie diesen Katalog auf die Erweiterungen, die Sie benötigen. Cursor Tab und Cloud-Agenten bleiben in Cursor."
     },
     "alt:cursor:compat.evidence": {
       "h": "a41d989e383b",
@@ -509,8 +509,8 @@
       "t": "Wenn Cursors Rechnung weiter wächst oder Sie ohnehin meist Claude Code oder Codex nutzen, **probieren Sie zuerst Zed**. Sie behalten die Agenten und bekommen einen kostenlosen Open-Source-Editor darum herum. Für ein vertrautes Layout **probieren Sie VS Code (OSS)** und prüfen Sie Ihre Erweiterungen vor dem Wechsel. Wenn Sie Tab alle paar Minuten vermissen würden, **bleiben Sie bei Cursor**.\n\n**Wünschen Sie sich hauptsächlich den Agenten?** Sie brauchen vielleicht keinen anderen Editor. OpenCode ist ein kostenloser Open-Source-Coding-Agent, der als Desktop-App oder in Ihrem Terminal läuft und mit Modellen vieler Unternehmen arbeitet.\n\nSie müssen sich nicht am ersten Tag entscheiden. Alle können dasselbe Projekt öffnen. **Probieren Sie also eines eine Woche lang**, bevor Sie etwas kündigen."
     },
     "cmp:cursor:method": {
-      "h": "2b32190b7c13",
-      "t": "Für VS Code (OSS) haben wir die Agent-Native-Version verglichen, die code-server 4.150.0 ausführt. Wir haben in Cursor 3.36.4 auf einem Mac zweimal zwei Dateien mit dem integrierten Befehl verglichen. Cursors Cloud-Agenten zählen einen halben Punkt, weil sie einen teureren Plan erfordern.\n\nFunktionen stammen aus der Dokumentation, dem Quellcode und den Erweiterungsseiten der einzelnen Produkte. Alle drei werden gegen dieselben 36 Funktionen geprüft, einschließlich solcher, nach denen Menschen in ihren Kommentaren fragen. Ein Editor erhält einen vollen Punkt für jede Funktion, die er hat, selbst wenn eine kostenlose Erweiterung sie hinzufügt, und einen halben Punkt für teilweisen Support.\n\nCursors Bilder stammen von seiner Website. Das Bild der parallelen Agenten in Zed stammt von Zeds Website. Die übrigen Zed-Bilder haben wir aufgenommen. Das Bild von VS Code (OSS) stammt aus dem Eintrag der Vertical Tabs-Mod. Wir haben Open VSX-Einträge für VS Code (OSS) geprüft.\n\nEntwicklung verfolgt Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026. Wir haben Cursors Changelog und die öffentlichen Veröffentlichungen von VS Code (OSS) und Zed geprüft. Die Diagramme zeigen Änderungen am Code, die nicht bewertet werden.\n\nNutzerfeedback stammt von Menschen, die ihre eigene Nutzung in öffentlichen Beiträgen und Kommentaren beschreiben. Positive zählen voll und gemischte als Hälfte. Ein Editor braucht insgesamt mindestens 3 Berichte, um eine Bewertung zu erhalten.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn bearbeitet, und Gemini und Muse haben geholfen, die Nutzerberichte zu sortieren. Ihre Hersteller, Anthropic, OpenAI, Google und Meta, stellen alle Coding-Agenten her, die mit Cursor konkurrieren."
+      "h": "7016c705db1e",
+      "t": "Wir haben drei Bearbeitungen großer Dateien im abgemeldeten Zustand gemessen. Davon getrennt haben wir im angemeldeten Zustand eine Programmieraufgabe im kostenlosen Plan von Cursor getestet. Das Ergebnis hat alle vier Tests bestanden. Wir haben nicht dieselbe Aufgabe in jedem Editor ausgeführt, daher zählt sie nicht für die Geschwindigkeit. Auf einem Mac haben wir außerdem ein Testprofil von Cursor 3.36.4 in Microsofts VS Code 1.151.1 übertragen, während wir bei beiden abgemeldet waren. Für VS Code (OSS) haben wir die Agent-Native-Version verglichen, die code-server 4.150.0 ausführt. Wir haben in Cursor 3.36.4 auf einem Mac zweimal zwei Dateien mit dem integrierten Befehl verglichen. Cursors Cloud-Agenten zählen einen halben Punkt, weil sie einen teureren Plan erfordern.\n\nFunktionen stammen aus der Dokumentation, dem Quellcode und den Erweiterungsseiten der einzelnen Produkte. Alle drei werden gegen dieselben 36 Funktionen geprüft, einschließlich solcher, nach denen Menschen in ihren Kommentaren fragen. Ein Editor erhält einen vollen Punkt für jede Funktion, die er hat, selbst wenn eine kostenlose Erweiterung sie hinzufügt, und einen halben Punkt für teilweisen Support.\n\nCursors Bilder stammen von seiner Website. Das Bild der parallelen Agenten in Zed stammt von Zeds Website. Die übrigen Zed-Bilder haben wir aufgenommen. Das Bild von VS Code (OSS) stammt aus dem Eintrag der Vertical Tabs-Mod. Wir haben Open VSX-Einträge für VS Code (OSS) geprüft.\n\nEntwicklung verfolgt Monate mit einer datierten öffentlichen Veröffentlichung von Dezember 2025 bis November 2026. Wir haben Cursors Changelog und die öffentlichen Veröffentlichungen von VS Code (OSS) und Zed geprüft. Die Diagramme zeigen Änderungen am Code, die nicht bewertet werden.\n\nNutzerfeedback stammt von Menschen, die ihre eigene Nutzung in öffentlichen Beiträgen und Kommentaren beschreiben. Positive zählen voll und gemischte als Hälfte. Ein Editor braucht insgesamt mindestens 3 Berichte, um eine Bewertung zu erhalten.\n\nClaude hat diesen Leitfaden entworfen, GPT hat ihn bearbeitet, und Gemini und Muse haben geholfen, die Nutzerberichte zu sortieren. Ihre Hersteller, Anthropic, OpenAI, Google und Meta, stellen alle Coding-Agenten her, die mit Cursor konkurrieren."
     },
     "cmp:cursor:row:ai.note": {
       "h": "d3428be6c193",
@@ -821,8 +821,8 @@
       "t": "Kann ich meine Cursor-Einstellungen mitnehmen?"
     },
     "cmp:cursor:qa[5][1]": {
-      "h": "b284059feb8d",
-      "t": "**Größtenteils, wenn Sie zu VS Code (OSS) wechseln.** Dort gibt es Erweiterungen aus demselben Open-VSX-Katalog, aber die eigenen Tastenkürzel von Cursor und die Ersatz-Erweiterungen für einige Microsoft-Erweiterungen bleiben zurück. In Zed laufen Ihre Erweiterungen nicht, aber Sie können Ihre Cursor-Tastenkürzel übernehmen."
+      "h": "68a896562f63",
+      "t": "**Microsofts VS Code hat unsere Einstellungen und beide benutzerdefinierten Tastenkürzel importiert**, aber Cursors Remote Containers-Erweiterung übersprungen. VS Code (OSS) nutzt den Open-VSX-Katalog. Zed hat eine Cursor-Tastenbelegung, kann aber keine VS Code-Erweiterungen ausführen."
     },
     "cmp:cursor:qa[5][2]": {
       "h": "510aff26ef80",
@@ -865,8 +865,8 @@
       "t": "Drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:cursor:trial.summary": {
-      "h": "496a02263bba",
-      "t": "**Zed war bei allen drei Aufgaben mit großen Dateien deutlich schneller.** VS Code kam auf Platz zwei, danach Cursor. VS Code (OSS) war der langsamste der vier."
+      "h": "3ced30af05fc",
+      "t": "**Zed hat alle drei Bearbeitungen großer Dateien als Erster abgeschlossen**, gefolgt von Microsofts VS Code, Cursor und VS Code (OSS). Diese Bearbeitungen funktionieren ohne Anmeldung. Die Bewertung sagt nichts darüber aus, wie schnell Tab Code vorschlägt oder ein Agent eine Aufgabe abschließt."
     },
     "cmp:cursor:trial.method": {
       "h": "20fe9bcc4dd1",

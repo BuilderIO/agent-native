@@ -22,7 +22,7 @@ export const concat: AppGuide = {
       "Speed up the narration in **Concat** and the captions follow. The next clip can stay put, leaving a gap.",
     good: [
       "**You can take your captions with you.** Fix mistakes in the caption list beside the video and export the corrected words and timings as an SRT file you can reuse outside Concat.",
-      "**You can finish a video without paying.** You don’t need an account. Our standard export and a six-second 4K clip both came out without a visible watermark. On a Mac while signed out, CapCut generated captions for free but asked for Pro to export the video with them.",
+      "**You can finish a video without paying.** You don’t need an account. Our standard export and a six-second 4K clip both came out without a visible watermark. On Mac, CapCut can generate captions for free, but exporting a video with them may require Pro.",
       "**Moving a file doesn’t mean rebuilding the edit.** Concat flags the clips that use a video you’ve moved, and locating it once reconnects them all. They stayed connected after we saved and reopened.",
     ],
     bad: [
@@ -185,7 +185,7 @@ export const concat: AppGuide = {
           app: "Finished MP4",
           cells: [
             { status: "verified", text: "Worked once" },
-            "Rendered MP4s can pass back and forth between Concat and CapCut. Save captions as a separate SRT file. CapCut asked for Pro when we tried to export one on Mac while signed out.",
+            "Rendered MP4s can pass back and forth between Concat and CapCut. Save captions as a separate SRT file. On Mac, CapCut may require Pro to save the SRT file.",
           ],
         },
       ],
@@ -274,7 +274,7 @@ export const concat: AppGuide = {
   original: "capcut",
   notes: {
     captions:
-      "Concat’s automatic captions needed two word corrections on a synthetic voice. On a Mac while signed out, CapCut generated captions for free but asked for Pro to export the video with them.",
+      "Concat’s automatic captions needed two word corrections on a synthetic voice. On Mac, CapCut can generate captions for free, but exporting a video with them may require Pro.",
     templates:
       "CapCut exported our own reusable preset for free. We didn’t try its ready-made designs. In Concat, you can save your own intro and reuse it with new footage. Choose the replacement clip when you create the project. The titles and dissolve stayed editable, and the fixed clip came along even after we moved the original project.",
     ramps:
@@ -343,7 +343,7 @@ export const concat: AppGuide = {
   questions: [
     [
       "Can I bring my CapCut captions into Concat?",
-      "**Export your CapCut captions as an SRT file** (where available on desktop) and import that SRT into Concat’s Captions panel. CapCut can leave out text overlays and some imported caption tracks when exporting.",
+      "**Import your SRT file into Concat’s Captions panel.** If you still need the file, choose Captions or Caption export in CapCut’s desktop Export window and select SRT. On Mac, saving it may require Pro. CapCut can leave out text overlays and some imported caption tracks when exporting.",
       "CapCut’s guide to saving subtitles",
       "https://www.capcut.com/resource/how-to-edit-subtitles-in-capcut",
     ],

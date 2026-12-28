@@ -4754,6 +4754,7 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    dueDateCount: "{{passed}} of {{total}} tasks kept the right due date",
     folderCopyCount: "{{passed}} of {{total}} folder copies matched Finder",
     folderZipCount:
       "{{passed}} of {{total}} folder copies and ZIP jobs matched Finder",

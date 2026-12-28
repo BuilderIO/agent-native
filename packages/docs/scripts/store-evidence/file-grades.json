@@ -856,6 +856,7 @@
     }
   },
   "todoist": {
+    "sampleLabel": "tasks kept the right due date",
     "label": "Dated Todoist tasks that arrived in Vikunja with the right due date",
     "total": 16,
     "passed": {

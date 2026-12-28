@@ -4561,6 +4561,7 @@ const messages = {
     otherFilesCount:
       "另一組 {{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",
     fileCount: "{{total}} 個檔案中有 {{passed}} 個通過",
+    dueDateCount: "{{total}} 個工作中有 {{passed}} 個保留了正確的到期日",
     folderCopyCount:
       "{{total}} 個檔案夾副本中有 {{passed}} 個與 Finder 的副本一致",
     folderZipCount:

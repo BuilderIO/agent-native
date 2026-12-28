@@ -61,8 +61,8 @@
       "t": "**Puede llevarse los subtítulos.** Corrija errores en la lista de subtítulos junto al vídeo y exporte el texto y los tiempos corregidos como un archivo SRT que podrá reutilizar fuera de Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "fe613c4aade7",
-      "t": "**Puedes terminar un vídeo sin pagar.** No necesitas una cuenta. Nuestra exportación estándar y un clip 4K de seis segundos salieron ambos sin una marca de agua visible. En un Mac sin haber iniciado sesión, CapCut generó subtítulos de forma gratuita, pero pidió Pro para exportar el vídeo con ellos."
+      "h": "ace770184e21",
+      "t": "**Puedes terminar un vídeo sin pagar.** No necesitas una cuenta. Nuestra exportación estándar y un clip 4K de seis segundos salieron ambos sin una marca de agua visible. En Mac, CapCut puede generar subtítulos de forma gratuita, pero exportar un vídeo con ellos puede requerir Pro."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -285,8 +285,8 @@
       "t": "Funcionó una vez"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "301b0180bd53",
-      "t": "Los MP4 renderizados pueden ir y venir entre Concat y CapCut. Guarda los subtítulos como un archivo SRT independiente. CapCut pidió Pro cuando intentamos exportar uno en Mac sin haber iniciado sesión."
+      "h": "baa86b7a8d57",
+      "t": "Los MP4 renderizados pueden ir y venir entre Concat y CapCut. Guarda los subtítulos como un archivo SRT independiente. En Mac, CapCut puede requerir Pro para guardar el archivo SRT."
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -369,8 +369,8 @@
       "t": "¿Puedo importar mis subtítulos de CapCut a Concat?"
     },
     "rev:concat:qa[0][1]": {
-      "h": "ac61d3dd8ac8",
-      "t": "**Exporta tus subtítulos de CapCut como un archivo SRT** (donde esté disponible en escritorio) e importa ese SRT en el panel Captions de Concat. CapCut puede omitir superposiciones de texto y algunas pistas de subtítulos importadas al exportar."
+      "h": "625ae4901120",
+      "t": "**Importa tu archivo SRT en el panel Captions de Concat.** Si todavía necesitas el archivo, elige Captions o Caption export en la ventana Export de CapCut para escritorio y selecciona SRT. En Mac, guardarlo puede requerir Pro. CapCut puede omitir superposiciones de texto y algunas pistas de subtítulos importadas al exportar."
     },
     "rev:concat:qa[0][2]": {
       "h": "e4b69b94dc6b",
@@ -453,8 +453,8 @@
       "t": "GitHub, diciembre de 2026"
     },
     "rev:concat:note:captions": {
-      "h": "29e1846461f4",
-      "t": "Los subtítulos automáticos de Concat necesitaron corregir dos palabras en una voz sintética. En un Mac sin haber iniciado sesión, CapCut generó subtítulos de forma gratuita, pero pidió Pro para exportar el vídeo con ellos."
+      "h": "06323ebbbe92",
+      "t": "Los subtítulos automáticos de Concat necesitaron corregir dos palabras en una voz sintética. En Mac, CapCut puede generar subtítulos de forma gratuita, pero exportar un vídeo con ellos puede requerir Pro."
     },
     "rev:concat:note:templates": {
       "h": "541934a69f62",

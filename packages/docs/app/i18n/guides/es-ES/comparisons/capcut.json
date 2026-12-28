@@ -37,8 +37,8 @@
       "t": "**Añade subtítulos donde edites.** CapCut ofrece subtítulos automáticos en móviles, ordenadores y la web. En el ordenador y la web también puedes importar un archivo de subtítulos."
     },
     "alt:capcut:orig.rev.bad[0]": {
-      "h": "93bc9ab00622",
-      "t": "**Un solo efecto Pro puede retrasar una exportación.** Puedes probar herramientas de pago mientras editas, pero debes quitarlas o sustituirlas, o actualizar el plan, antes de exportar. En un Mac sin haber iniciado sesión, CapCut generó subtítulos de forma gratuita, pero pidió Pro para exportar el vídeo con ellos."
+      "h": "b03813309e4e",
+      "t": "**Un solo efecto Pro puede retrasar una exportación.** Puedes probar herramientas de pago mientras editas, pero debes quitarlas o sustituirlas, o actualizar el plan, antes de exportar. En Mac, CapCut puede generar subtítulos de forma gratuita, pero exportar un vídeo con ellos puede requerir Pro."
     },
     "alt:capcut:orig.rev.bad[1]": {
       "h": "bbd3152b63a8",
@@ -77,8 +77,8 @@
       "t": "¿Una exportación gratuita en 4K tendrá marca de agua?"
     },
     "alt:capcut:orig.rev.qa[0].a": {
-      "h": "e2321569d1ed",
-      "t": "**Puede que sí, en la web.** CapCut dice que una exportación web gratuita en 4K puede llevar una marca de agua o una tasa de bits menor, y sus instrucciones para escritorio no dicen qué plan abarca los 4K. Sin haber iniciado sesión, exportamos un clip simple en 1080p y 4K en Mac sin marca de agua ni tarjeta final."
+      "h": "7ac6f38a6e79",
+      "t": "**En la web, una exportación gratuita en 4K puede tener marca de agua** o una tasa de bits menor. En Mac, nuestro clip simple en 4K se exportó gratis sin marca de agua ni tarjeta final."
     },
     "alt:capcut:orig.rev.qa[0].sources[0]": {
       "h": "bea54fec8697",
@@ -93,8 +93,8 @@
       "t": "¿Cómo guardo solo mis subtítulos?"
     },
     "alt:capcut:orig.rev.qa[1].a": {
-      "h": "c523597f743b",
-      "t": "**En el ordenador, abre Export y busca Captions o Caption export.** Cuando elegimos SRT en CapCut 10.0.0 en Mac sin haber iniciado sesión, nos pidió pasarnos a Pro para exportar.\n\nLas opciones dependen de tu versión y del tipo de pista de subtítulos que tengas."
+      "h": "4b0c46d7d089",
+      "t": "En el ordenador, abre **Export** y elige **Captions** o **Caption export**. Selecciona **SRT** para guardar tus subtítulos como un archivo independiente.\n\nEn Mac, CapCut puede pedirte que te pases a Pro antes de guardar."
     },
     "alt:capcut:orig.rev.qa[1].sources[0]": {
       "h": "a379d03d5f12",
@@ -105,8 +105,8 @@
       "t": "¿Cuánto cuesta CapCut Pro?"
     },
     "alt:capcut:orig.rev.qa[2].a": {
-      "h": "1f3ca1e146b7",
-      "t": "**Varía.** En visitas del 22 de diciembre de 2026, CapCut ofrecía Pro a $17.99 o $19.99 al mes ($149.99 o $179.99 al año)."
+      "h": "ed94c2730801",
+      "t": "**Comprueba el precio antes de suscribirte.** El 22 de diciembre, CapCut mostró dos precios mensuales ($17.99 y $19.99) y dos precios anuales ($149.99 y $179.99)."
     },
     "alt:capcut:orig.rev.qa[2].sources[0]": {
       "h": "d42554296249",
@@ -561,8 +561,8 @@
       "t": "¿Puedes llevarte tus proyectos de CapCut contigo?"
     },
     "alt:capcut:compat.body": {
-      "h": "52c5c57641e7",
-      "t": "**Comprueba que puedes exportar un SRT antes de cambiar.** CapCut pidió Pro en Mac. Las superposiciones de texto y algunos subtítulos importados pueden quedar fuera. Kdenlive mantuvo los tiempos y saltos de línea en un archivo SRT independiente escrito a mano.\n\n**La licencia musical de CapCut restringe la reutilización fuera de CapCut y TikTok.** Los Standard Sounds se limitan al uso personal no comercial y los Commercial Sounds necesitan un permiso separado para otras plataformas, incluida YouTube."
+      "h": "c06fd75ded0c",
+      "t": "**Comprueba que puedes exportar un SRT antes de cambiar.** En Mac, CapCut puede requerir Pro para guardar el archivo. Comprueba si faltan superposiciones de texto y subtítulos importados antes de pasar a otro editor.\n\n**La licencia musical de CapCut restringe la reutilización fuera de CapCut y TikTok.** Los Standard Sounds se limitan al uso personal no comercial y los Commercial Sounds necesitan un permiso separado para otras plataformas, incluida YouTube."
     },
     "alt:capcut:compat.evidence": {
       "h": "7f18f1a104d0",

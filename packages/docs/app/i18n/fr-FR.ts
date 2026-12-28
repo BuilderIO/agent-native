@@ -4886,6 +4886,8 @@ const frFR = {
     otherFilesCount:
       "{{passed}} fichiers différents sur {{total}} · Ouverture uniquement",
     fileCount: "{{passed}} fichiers sur {{total}}",
+    dueDateCount:
+      "{{passed}} tâches sur {{total}} ont gardé la bonne date d’échéance",
     folderCopyCount:
       "{{passed}} copies de dossiers sur {{total}} étaient identiques à celles du Finder",
     folderZipCount:

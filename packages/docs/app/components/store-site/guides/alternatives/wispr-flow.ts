@@ -137,7 +137,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           "**Offline held, and re-paste works.** With the network cut, the same passage came out word for word the same on Linux. Ctrl+Alt+V pasted the last dictation again, one copy per press.",
         ],
         bad: [
-          '**It got the name wrong every time.** Our synthetic voice says Priya as pree-ya, and Hex wrote variants of "Prior" in every try. Adding Priya Nair to the vocabulary list didn’t help. On our Mac, Hex wrote Rudolfo for Rodolfo three times, even with a sounds-like spelling.',
+          '**Check names even after adding them to the vocabulary.** Hex still heard Priya as “Prior” on Linux and wrote Rodolfo as Rudolfo on Mac.',
           "**Hex typed “new paragraph” in our test.** To turn those words into a paragraph break, enable Spoken formatting in Labs.",
           "**On our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it.**",
           '**There is no phone app, and Linux calls itself beta.** Hex is for Mac, Windows and Linux desktop, and its command line calls the Linux version "Linux beta".',
@@ -207,7 +207,7 @@ export const wisprFlowAlternatives: AlternativesGuide = {
         ],
         good: [
           "**It pasted at your cursor offline.** In our Linux test Handy delivered text in a blank document and an unsent draft, and worked the same with the network cut. Its maker describes simple, privacy-focused transcription on your own computer, on Windows, Mac and Linux.",
-          "**The speech model mattered.** On three readings through a virtual microphone on our Mac, Handy made 6 errors in 528 words with Parakeet Unified English and 37 with Whisper Base. Hex made 11 with the same Parakeet model. We didn’t try Wispr Flow on these recordings.",
+          "**For English, try Parakeet Unified English first.** Handy made fewer mistakes with it than with Whisper Base on the same three readings. Wispr Flow wasn’t part of this comparison.",
         ],
         bad: [
           "**On Linux, punctuation varied and Handy misheard Priya.** The same recording got different punctuation between tries, final full stops were missing every time, and adding Priya Nair to its custom words did not correct the name.",

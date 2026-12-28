@@ -577,8 +577,8 @@
       "t": "适用于基于相同开源核心构建的桌面应用"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**在三项大文件任务中，Zed 都快得多。** VS Code 第二，Cursor 其次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
@@ -929,8 +929,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:vs-code:trial.summary": {
-      "h": "496a02263bba",
-      "t": "**在三项大文件任务中，Zed 都快得多。** VS Code 第二，Cursor 其次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "cmp:vs-code:trial.method": {
       "h": "20fe9bcc4dd1",

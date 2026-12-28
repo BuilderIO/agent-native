@@ -101,8 +101,8 @@
       "t": "VS Code (OSS)에서 연 TypeScript 파일입니다. 6번째 줄의 plan 함수로 이동해 접으면 7번째 줄의 함수 본문이 숨겨집니다. 펼치면 7번째 줄이 다시 표시되고, 커서는 1번째 줄로 돌아갑니다."
     },
     "rev:code-server:perf": {
-      "h": "496a02263bba",
-      "t": "**세 가지 대용량 파일 작업 모두에서 Zed가 훨씬 빨랐습니다.** VS Code가 2위, 그다음이 Cursor였고, VS Code (OSS)는 넷 중 가장 느렸습니다."
+      "h": "3ced30af05fc",
+      "t": "**Zed가 세 가지 대용량 파일 편집을 모두 가장 먼저 마쳤으며**, 그 뒤를 Microsoft의 VS Code, Cursor, VS Code (OSS)가 이었습니다. 이러한 편집은 로그인 없이도 작동합니다. 이 등급은 Tab이 코드를 얼마나 빠르게 제안하는지, 또는 에이전트가 작업을 얼마나 빨리 끝내는지는 보여주지 않습니다."
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -701,8 +701,8 @@
       "t": "같은 오픈 코어로 만든 데스크톱 앱 기준"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**세 가지 대용량 파일 작업 모두에서 Zed가 훨씬 빨랐습니다.** VS Code가 2위, 그다음이 Cursor였고, VS Code (OSS)는 넷 중 가장 느렸습니다."
+      "h": "3ced30af05fc",
+      "t": "**Zed가 세 가지 대용량 파일 편집을 모두 가장 먼저 마쳤으며**, 그 뒤를 Microsoft의 VS Code, Cursor, VS Code (OSS)가 이었습니다. 이러한 편집은 로그인 없이도 작동합니다. 이 등급은 Tab이 코드를 얼마나 빠르게 제안하는지, 또는 에이전트가 작업을 얼마나 빨리 끝내는지는 보여주지 않습니다."
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

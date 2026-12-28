@@ -65,6 +65,7 @@ export function feedbackSample(count: number, t: Translator) {
 }
 // These sample descriptions come from the checks in file-grades.json.
 const sampleKeys: Partial<Record<string, string>> = {
+  "tasks kept the right due date": "grades.dueDateCount",
   "folder copies matched Finder": "grades.folderCopyCount",
   "folder copies and ZIP jobs matched Finder": "grades.folderZipCount",
   "themes, saved colors only": "grades.themeColorCount",

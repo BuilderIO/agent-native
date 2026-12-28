@@ -101,8 +101,8 @@
       "t": "VS Code (OSS) 中打开着一个 TypeScript 文件。定位到第 6 行的 plan 函数并将其折叠后，第 7 行的函数体会收起。展开后第 7 行重新显示，随后光标回到第 1 行。"
     },
     "rev:code-server:perf": {
-      "h": "496a02263bba",
-      "t": "**在三项大文件任务中，Zed 都快得多。** VS Code 第二，Cursor 其次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "rev:code-server:method[0][0]": {
       "h": "40c589c021fe",
@@ -701,8 +701,8 @@
       "t": "用于同一开放核心打造的桌面应用"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**在三项大文件任务中，Zed 都快得多。** VS Code 第二，Cursor 其次，VS Code (OSS) 是四者中最慢的。"
+      "h": "3ced30af05fc",
+      "t": "**Zed 最先完成全部三项大文件编辑**，其次是 Microsoft 的 VS Code、Cursor 和 VS Code (OSS)。这些编辑无需登录即可完成。该评级不反映 Tab 提供代码建议或智能体完成任务的速度。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",

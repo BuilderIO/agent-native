@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 export const cursorTrial = {
   summary:
-    "**Zed finished all three large-file edits first**, followed by Microsoft’s VS Code, Cursor and VS Code (OSS). We timed sorting, changing case and removing duplicate lines while signed out. The grade tells you nothing about how quickly Tab suggests code or an agent finishes a task.",
+    "**Zed finished all three large-file edits first**, followed by Microsoft’s VS Code, Cursor and VS Code (OSS). These edits work without signing in. The grade tells you nothing about how quickly Tab suggests code or an agent finishes a task.",
   fullGroup: true,
   platform: "mac",
   scope: "Three rounds per job · Mac · December 28, 2026",
