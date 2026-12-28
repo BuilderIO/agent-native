@@ -89,8 +89,8 @@
       "t": "Zed 開啟排程專案，中央顯示 round-robin.ts 程式碼，右側顯示專案檔案"
     },
     "rev:zed:perf": {
-      "h": "496a02263bba",
-      "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
+      "h": "ce00a18641d1",
+      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。我們在登出狀態下計時了排序、變更大小寫與移除重複行。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "rev:zed:method[0][0]": {
       "h": "a92319ca80eb",
@@ -697,8 +697,8 @@
       "t": "適用於以相同開放核心打造的桌面應用程式"
     },
     "orig:vs-code:perf.summary": {
-      "h": "496a02263bba",
-      "t": "**在三項大檔案任務中，Zed 都快得多。** VS Code 第二，Cursor 居次，VS Code (OSS) 是四者中最慢的。"
+      "h": "ce00a18641d1",
+      "t": "**Zed 最先完成三項大檔案編輯**，其次是 Microsoft 的 VS Code、Cursor 與 VS Code (OSS)。我們在登出狀態下計時了排序、變更大小寫與移除重複行。這項評級並不會告訴你 Tab 建議程式碼有多快，或代理完成任務有多快。"
     },
     "orig:vs-code:perf.scope": {
       "h": "cd6454198007",
