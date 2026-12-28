@@ -1854,7 +1854,7 @@ function precedingFlowExtent(
   const gap = flexMainAxis(parent) === null ? 0 : flexMainAxisGap(parent, axis);
   const extents = (flow.extentBefore[axis] ??= [0]);
   let measured = Math.min(index, extents.length - 1);
-  let extent = extents[measured];
+  let extent = extents[measured] ?? 0;
   for (const sibling of flow.children.slice(measured, index)) {
     extent +=
       elementOuterSize(sibling, axis, cache, visiting) +
