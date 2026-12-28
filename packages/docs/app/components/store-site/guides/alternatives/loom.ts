@@ -44,22 +44,12 @@ export const loomAlternatives: AlternativesGuide = {
         {
           q: "How much does Loom cost?",
           a: "**Starter is free for up to 25 videos of five minutes each.** With monthly billing, Business costs $18 per person and Business + AI costs $24 per person.",
-          sources: [
-            [
-              "Loom plans and pricing",
-              "https://www.loom.com/pricing",
-            ],
-          ],
+          sources: [["Loom plans and pricing", "https://www.loom.com/pricing"]],
         },
         {
           q: "Which Loom plan has automatic chapters?",
           a: "**Business + AI**, at $24 per person a month. That plan also adds summaries and removes filler words.",
-          sources: [
-            [
-              "Loom plans and pricing",
-              "https://www.loom.com/pricing",
-            ],
-          ],
+          sources: [["Loom plans and pricing", "https://www.loom.com/pricing"]],
         },
       ],
     },

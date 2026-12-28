@@ -56,7 +56,6 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Leave out notes that don’t help a reader decide, such as which build a picture came from. Keep warnings, sources, dates and required credits. If a picture shows something a mod adds, name the mod where you describe that feature.
 - Fix a missing icon in the shared data and an uneven layout in the shared component. Check the layout with full, partial and missing data, such as when only one app has user quotes.
 
-
 ## Choosing what to show
 
 - On the Store, keep category filters with their results. Open a listing with its icon, name, purpose, available action and gallery. Give the reader a concrete reason to try it before listing features and related mods. Show the host and the actual change on a mod page. Keep Get off retired items.

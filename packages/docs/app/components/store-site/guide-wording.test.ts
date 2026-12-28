@@ -4,18 +4,18 @@ import {
   buildAlternativesPages,
   guideScore,
 } from "../../lib/alternatives-pages.server";
-import { buildReviewPages } from "../../lib/store-review.server";
 import {
   walkAlternativesGuide,
   walkAppGuide,
   walkGuideData,
   walkOriginalGuide,
 } from "../../lib/guides-i18n-walk";
-import { groups } from "./guides/groups";
+import { buildReviewPages } from "../../lib/store-review.server";
 import { SITE_URL } from "../../seo";
 import baseline from "./guide-wording-baseline.json";
 import { reviews } from "./guides";
 import { guideData } from "./guides/comparisons";
+import { groups } from "./guides/groups";
 
 // A finding can start with "we found" or "in our tests". Look for the
 // procedure and lab details, not the author's point of view.
