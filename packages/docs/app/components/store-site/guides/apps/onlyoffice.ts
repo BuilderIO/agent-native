@@ -192,7 +192,7 @@ export const onlyoffice: AppGuide = {
       kind: "images",
       id: "writing-together",
       heading: "Can two people edit the same draft at once?",
-      body: "**Yes, in the browser.** Two editors opened the same Word document on our own ONLYOFFICE Docs server. Each saw the other’s changes without refreshing. After both closed the document, we reopened it and found both edits.\\n\\nONLYOFFICE says you can also share changes only when you save. Both modes need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection.",
+      body: "**Yes, in the browser.** Two editors opened the same Word document on our own ONLYOFFICE Docs server. Each saw the other’s changes without refreshing. After both closed the document, we reopened it and found both edits.\n\nONLYOFFICE says you can also share changes only when you save. Both modes need shared storage through its cloud, Nextcloud, Dropbox or your own server.\n\nOne user praised a year of team editing, while a 2023 update broke another team’s file-server connection.",
       images: [],
       credit: [
         "The happy year is from ",
