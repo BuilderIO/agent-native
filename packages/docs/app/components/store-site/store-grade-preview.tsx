@@ -412,7 +412,9 @@ function DevelopmentPanel({
     if (english) return about(releaseLine(item), product);
     if (item.score !== null) {
       const summary = releaseSummary(item);
-      if (summary === "Established commercial product, still updated regularly.")
+      if (
+        summary === "Established commercial product, still updated regularly."
+      )
         return t("gradePreview.commercialActive");
       return t("gradePreview.releases", { app: product.name, summary });
     }
@@ -671,7 +673,8 @@ function FeedbackPanel({
   if (!reports || !summary?.counts)
     return (
       <p className={line}>
-        {explanation ?? (english ? (summary?.text ?? fewReportsText) : fewReportsText)}
+        {explanation ??
+          (english ? (summary?.text ?? fewReportsText) : fewReportsText)}
       </p>
     );
   const { counts, text } = summary;
@@ -701,7 +704,12 @@ function FeedbackPanel({
       <div className="grid gap-1.5">
         <p className={line}>
           {headingText}
-          {": " + list(counts.map((n, i) => n + " " + kinds[i]), locale)}.
+          {": " +
+            list(
+              counts.map((n, i) => n + " " + kinds[i]),
+              locale,
+            )}
+          .
         </p>
         {graded ? (
           <p className={line}>
@@ -879,9 +887,7 @@ function CompatibilityPanel({
   if (files?.native) {
     return (
       <p className={line}>
-        {english
-          ? files.native
-          : t("grades.nativeNote", { app: product.name })}
+        {english ? files.native : t("grades.nativeNote", { app: product.name })}
       </p>
     );
   }
@@ -896,6 +902,7 @@ function CompatibilityPanel({
       passed: String(compatibility.passed),
       total: String(compatibility.total),
     };
+    const fileTestKey = fileTestKeys[slug ?? ""];
     const countLine = english
       ? (
           (compatibility.importChecks
@@ -911,8 +918,8 @@ function CompatibilityPanel({
         ? t("gradePreview.importChecksSentence", vars)
         : compatibility.openingOnly
           ? t("gradePreview.openingOnlySentence", vars)
-          : fileTestKeys[slug ?? ""]
-            ? t(fileTestKeys[slug ?? ""]!, vars)
+          : fileTestKey
+            ? t(fileTestKey, vars)
             : t("grades.fileCount", vars) + ".";
     const formatLine =
       tested &&
@@ -926,7 +933,12 @@ function CompatibilityPanel({
         : t("gradePreview.fileSampleNote"));
     return (
       <p className={line}>
-        {[countLine, formatLine, english ? compatibility.detail : undefined, sampleLine]
+        {[
+          countLine,
+          formatLine,
+          english ? compatibility.detail : undefined,
+          sampleLine,
+        ]
           .filter(Boolean)
           .join(" ")}
       </p>
@@ -945,11 +957,7 @@ function CompatibilityPanel({
   );
 }
 
-function BorderlineLine({
-  range,
-}: {
-  range: readonly [number, number];
-}) {
+function BorderlineLine({ range }: { range: readonly [number, number] }) {
   const { t, english } = usePreviewLocale();
   return (
     <p className={line + " mt-1.5"}>

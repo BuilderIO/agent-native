@@ -1,7 +1,9 @@
-import taskLabelsData from "../components/store-site/store-task-labels.json";
 import type { Trial } from "../components/store-site/store-fieldwork";
+import taskLabelsData from "../components/store-site/store-task-labels.json";
 
-const registry = taskLabelsData as Record<string, Record<string, string>>;
+const registry = taskLabelsData as Partial<
+  Record<string, Record<string, string>>
+>;
 
 /**
  * Server-only lookup of translated speed-trial task labels for one page.
