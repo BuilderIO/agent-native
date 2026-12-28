@@ -571,6 +571,10 @@
     "rev:univer:story:in-your-own-page.clip.alt": {
       "h": "4893f4674c97",
       "t": "O Univer Sheets 0.6.6 em loopback em uma página de orçamento fictícia Northwind Furniture onde mudar a quantidade de Oak side chair de 4 para 5 atualiza o total ao vivo para $3,360 e o depósito para $1,008 ao lado da planilha, e desfazer restaura $3,140"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "O Univer Sheets 1.6.3 em loopback com uma tabela fictícia de vendas regionais selecionada onde o item Quick pivot com botão direito abre a barra lateral do complemento gratuito com os campos Region, Month e Sales inferidos, Update pivot escreve a planilha de totais com Grand Total 3,767, e desfazer volta à planilha original"
     }
   }
 }

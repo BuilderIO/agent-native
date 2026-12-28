@@ -571,6 +571,10 @@
     "rev:univer:story:in-your-own-page.clip.alt": {
       "h": "4893f4674c97",
       "t": "लूपबैक पर काल्पनिक Northwind Furniture कोट पृष्ठ में Univer Sheets 0.6.6 जहाँ Oak side chair मात्रा 4 से 5 बदलने पर शीट के बगल में लाइव कुल $3,360 और जमा $1,008 अद्यतन होता है, फिर Undo करने से $3,140 वापस आ जाता है"
+    },
+    "rev:univer:story:what-costs-extra.clip.alt": {
+      "h": "a808ac6ffc46",
+      "t": "लूपबैक पर Univer Sheets 1.6.3 के साथ काल्पनिक चुनी हुई Regional sales टेबल जहाँ राइट-क्लिक Quick pivot आइटम अनुमानित Region, Month और Sales फ़ील्ड के साथ मुफ़्त ऐड-ऑन साइडबार खोलता है, Update pivot Grand Total 3,767 वाली कुल शीट लिखता है, फिर Undo मूल शीट पर वापस आता है"
     }
   }
 }
