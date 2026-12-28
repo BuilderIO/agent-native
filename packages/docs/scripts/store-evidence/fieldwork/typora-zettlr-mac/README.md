@@ -6,7 +6,7 @@ On December 26, 2026 we cut a 1,828,228-byte Markdown book down to its last line
 
 ## What we checked
 
-Both apps got the same file: public-domain text of the book Moby-Dick (1,828,228 bytes, SHA-256 `73b0f9b202456429c5534d02f57983e657bf49515735f179588a52e605c85692`) with two added lines at the top, the same file used in our Linux test of MarkText and Zettlr. For the cut job, the same file also had a final line, "End".
+Both apps got the same file: public-domain text of two novels by Herman Melville, Moby-Dick and Typee, in one Markdown file (1,828,228 bytes, SHA-256 `73b0f9b202456429c5534d02f57983e657bf49515735f179588a52e605c85692`) with a title and two sentences of our own added, the same file used in our Linux test of MarkText and Zettlr. For the cut job, the same file also had a final line, "End".
 
 For the cut job we checked the saved file holds only that last line, "End". For each export we compared the file's contents with the book, not only its size: every letter in order, with the same correction the test kit uses for chapter numerals that become list numbering in HTML. In Zettlr's HTML the numeral "II." appears as an ordered list starting at 2 with Roman numbering, so a plain letter scan looks short by two letters; the letters are there, spelled by the numbering, and nothing is dropped. PDFs were checked by extracting their text and applying the same comparison.
 
