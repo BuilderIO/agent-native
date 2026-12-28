@@ -1695,6 +1695,22 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "मुख्य पोज़ के बीच गति अपने आप बनाएँ"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Apple सिलिकॉन Mac पर मल्टीट्रैक टाइमलाइन पर वीडियो एडिट करें।"
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "कई ट्रैक पर वीडियो काटें"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "संवाद और संगीत मिलाएँ"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "सबटाइटल जोड़ें"
     }
   }
 }

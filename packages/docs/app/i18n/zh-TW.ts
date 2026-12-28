@@ -789,6 +789,8 @@ const messages = {
       "pireel-correct-all": "查找和替換",
       "musescore-find-parallels": "查找平行五八度",
       "musescore-check-page-turns": "檢查翻頁位置",
+      "kdenlive-cut-pauses": "剪除停頓",
+      "kdenlive-vertical-copy": "建立直式副本",
       "audacity-detect-plosives": "檢測爆破音",
       "audacity-tame-sibilance": "抑制齒音",
       "figcraft-classic-tools": "經典介面",
@@ -1062,6 +1064,8 @@ const messages = {
       "musescore-find-parallels":
         "在兩個聲部同時起音且各奏單音的位置，查找平行五度和平行八度。",
       "musescore-check-page-turns": "找出演奏者翻頁時間不足的位置。",
+      "kdenlive-cut-pauses": "移除靜音空檔，建立更緊湊的時間軸副本。",
+      "kdenlive-vertical-copy": "將橫式專案轉為 9:16 副本，仍可逐段微調。",
       "audacity-detect-plosives":
         "為語音錄音中的爆破音和砰聲添加標記，方便逐個修復。",
       "audacity-tame-sibilance": "柔化語音錄音中刺耳的 S 和 SH 聲。",
@@ -1469,6 +1473,7 @@ const messages = {
       pireel: "修剪片段、加上字幕並匯出 MP4。",
       presenton: "手動草擬投影片，或使用你選擇的 AI 模型。",
 
+      kdenlive: "在配備 Apple 晶片的 Mac 上以多軌時間軸剪輯影片。",
       audacity: "清理並剪輯 Podcast、訪談和旁白。",
       "chrome-devtools": "在 Chromium 中檢查本機網頁。",
       codeedit: "使用 Swift 原生編輯器編輯專案。",

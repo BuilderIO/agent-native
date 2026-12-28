@@ -1695,6 +1695,22 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "キーポーズの間の動きを自動で作成します"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Apple シリコン搭載 Mac のマルチトラックタイムラインで動画を編集します。"
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "複数トラックで動画をカット"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "会話と音楽をミックス"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "字幕を追加"
     }
   }
 }
