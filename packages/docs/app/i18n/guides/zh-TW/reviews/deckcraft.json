@@ -499,6 +499,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
       "h": "d52e5ba5752f",
       "t": "DeckCraft 內建的 Northern Lights 簡報在 Slide Sorter 中的畫面。Flag overflow 列出第 1 張投影片中一個過高的文字框，點擊後會開啟那張投影片並選取其中的副標題，第二行文字落在文字框下方。接著畫面回到投影片列表。"
+    },
+    "rev:deckcraft:perf": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint 只需幾秒就能把 465 張投影片存成 PDF，DeckCraft 網頁版則需要將近四分鐘。** DeckCraft 複製所有投影片所需的時間約為 PowerPoint 的五分之一。PowerPoint 開啟簡報大約快一秒。"
     }
   }
 }

@@ -499,6 +499,10 @@
     "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
       "h": "d52e5ba5752f",
       "t": "DeckCraft 内置的 Northern Lights 演示文稿显示在 Slide Sorter 中。Flag overflow 列出了第 1 张幻灯片上 1 个过高的文本框。点击它会打开该幻灯片并选中副标题，其中第 2 行位于文本框下方。随后又回到幻灯片列表视图。"
+    },
+    "rev:deckcraft:perf": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint 只需几秒就能把 465 张幻灯片存为 PDF，而 DeckCraft 网页版需要将近四分钟。** DeckCraft 复制全部幻灯片的用时约为 PowerPoint 的五分之一。PowerPoint 打开演示文稿大约快一秒。"
     }
   }
 }

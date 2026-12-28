@@ -772,37 +772,29 @@
       "h": "51e3a01219f2",
       "t": "No probado"
     },
-    "cmp:powerpoint:speed[DeckCraft]": {
-      "h": "1b265848939d",
-      "t": "Esta nota de velocidad corresponde a la edición web de DeckCraft, la que instala Agent-Native, frente a Pitch y Open Slide. En nuestra prueba separada frente a PowerPoint, la app para Mac de DeckCraft obtuvo una B. La D de DeckCraft está cerca de una C. Si nuestro cronómetro se hubiera detenido 57 ms demasiado pronto al abrir y en cada cambio de imagen en Open Slide, pero no en DeckCraft, DeckCraft habría obtenido una C."
-    },
     "cmp:powerpoint:speed[Open Slide]": {
       "h": "ee0be74a2a30",
       "t": "Esta nota de velocidad procede de cronometrar Open Slide frente a Pitch y DeckCraft, no PowerPoint. Cerca de una C con un recuento más estricto."
     },
     "cmp:powerpoint:trial.scope": {
-      "h": "e19b1e3b3fb1",
-      "t": "Tres rondas para guardar y cinco para abrir y duplicar · Mac · 27 de diciembre de 2026"
+      "h": "15bf56ebb1cc",
+      "t": "Cinco rondas para cada tarea · Mac · 27 de diciembre de 2026"
     },
     "cmp:powerpoint:trial.summary": {
-      "h": "1769609c7c2f",
-      "t": "**DeckCraft duplicó 31 diapositivas en aproximadamente un tercio del tiempo que necesitó PowerPoint.** PowerPoint guardó el archivo en la mitad del tiempo. Ambas lo abrieron en unos tres segundos."
-    },
-    "cmp:powerpoint:trial.method": {
-      "h": "f38f6bb75cf7",
-      "t": "27 de diciembre de 2026 · Usamos PowerPoint para Mac 16.118 y la app para Mac de DeckCraft 0.20.0 en un mismo Mac con un M4 Max. Ambos abrieron copias nuevas de la misma presentación de 66 MB con 31 diapositivas, y alternamos qué app iba primero. Usamos el tiempo intermedio para cada tarea.\n\nAbrir terminaba cuando la primera diapositiva y la lista de diapositivas se habían dibujado por completo. Lo leímos en las grabaciones de pantalla guardadas, porque el aviso de actualización de DeckCraft y un consejo de bienvenida de PowerPoint a veces cambiaban la pantalla después. En la ronda 11 el aviso llegó junto con la diapositiva terminada, así que el tiempo de DeckCraft lo incluye. Duplicar empezaba con Command-D en PowerPoint y un clic en Duplicate Selected Slides en DeckCraft, y terminaba cuando la lista de diapositivas dejaba de cambiar. Para guardar, cambiamos una palabra en toda la presentación, pulsamos Command-S y esperamos a que el archivo estuviera terminado.\n\nHabía otro trabajo en ejecución en este Mac. Planeábamos contar una ronda solo si, antes de cada tarea, el procesador estaba libre al menos la mitad del tiempo. Descartamos las rondas 8 y 9 por ese motivo, y la ronda 6 quedó incompleta. Hicimos cinco rondas para abrir y duplicar porque sus tiempos variaron más de un 15 %. Mantuvimos la ronda 13 para duplicar aunque el Mac estaba más ocupado que nuestro límite antes del turno de DeckCraft. Sin ella, ambas notas siguen siendo las mismas. También probamos a reemplazar una palabra en toda la presentación, pero ambas apps terminaron en menos de 0.4 segundos, demasiado rápido para calificar."
+      "h": "490015143c5a",
+      "t": "**PowerPoint guarda una presentación de 465 diapositivas como PDF en unos segundos, mientras que la edición web de DeckCraft necesita casi cuatro minutos.** DeckCraft duplica todas las diapositivas en aproximadamente una quinta parte del tiempo que necesita PowerPoint. PowerPoint abre la presentación alrededor de un segundo antes."
     },
     "cmp:powerpoint:trial.gn[Google Slides]": {
       "h": "3356ddb6a9a1",
       "t": "Esta comparación cubre abrir y exportar una presentación de 465 diapositivas en un Mac. Google Slides se ejecutó en línea y DeckCraft localmente. PowerPoint quedó fuera de esta comparación."
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "5b52271252b5",
-      "t": "La comparación en Mac cubre abrir, duplicar y guardar una presentación de 31 diapositivas en PowerPoint y DeckCraft."
+      "h": "2ea9f39f6595",
+      "t": "Esta comparación cubre abrir, duplicar y crear un PDF de una presentación de 465 diapositivas en PowerPoint para Mac y en la edición web de DeckCraft."
     },
     "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "5be663a79a4d",
-      "t": "La nota de DeckCraft se aplica a la app para Mac junto a PowerPoint for Mac. Agent-Native instala la edición web."
+      "h": "d581baa4a39d",
+      "t": "La nota de DeckCraft se aplica a su edición web, la que instala Agent-Native, frente a PowerPoint para Mac."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",
@@ -819,6 +811,22 @@
     "cmp:powerpoint:add[0].method": {
       "h": "f4e7b6fa4283",
       "t": "Abrimos copias nuevas de la misma presentación de PowerPoint de 465 diapositivas en Chrome 159 en un solo Mac. Google Slides se ejecutó en línea y DeckCraft web 0.20.0 se ejecutó en local. Google convirtió el archivo antes de cronometrar y perdió 310 números de diapositiva. DeckCraft sustituyó las fuentes. Nos detuvimos cuando aparecieron la última diapositiva y su logotipo, con su miniatura seleccionada. Para las exportaciones cronometramos hasta que la descarga se completaba. Reintentamos un PDF provisional de Google en la primera ronda. Las 20 exportaciones completadas tenían 465 páginas o diapositivas y coincidían con el texto que cada app había importado. Alternamos qué app iba primero, empezando por Google. Hicimos tres rondas y añadimos dos para ambas exportaciones porque los tiempos variaron más de un 15%. La descarga de PowerPoint de Google incluyó la espera de red y osciló entre 5.1 y 9.1 segundos. El rango dividido por la mediana fue del 65.4% para esa descarga, del 23.3% para el PDF de Google y del 15.2% para el archivo de PowerPoint de DeckCraft."
+    },
+    "cmp:powerpoint:add[1].summary": {
+      "h": "1769609c7c2f",
+      "t": "**DeckCraft duplicó 31 diapositivas en aproximadamente un tercio del tiempo que necesitó PowerPoint.** PowerPoint guardó el archivo en la mitad del tiempo. Ambas lo abrieron en unos tres segundos."
+    },
+    "cmp:powerpoint:add[1].scope": {
+      "h": "e19b1e3b3fb1",
+      "t": "Tres rondas para guardar y cinco para abrir y duplicar · Mac · 27 de diciembre de 2026"
+    },
+    "cmp:powerpoint:add[1].method": {
+      "h": "f38f6bb75cf7",
+      "t": "27 de diciembre de 2026 · Usamos PowerPoint para Mac 16.118 y la app para Mac de DeckCraft 0.20.0 en un mismo Mac con un M4 Max. Ambos abrieron copias nuevas de la misma presentación de 66 MB con 31 diapositivas, y alternamos qué app iba primero. Usamos el tiempo intermedio para cada tarea.\n\nAbrir terminaba cuando la primera diapositiva y la lista de diapositivas se habían dibujado por completo. Lo leímos en las grabaciones de pantalla guardadas, porque el aviso de actualización de DeckCraft y un consejo de bienvenida de PowerPoint a veces cambiaban la pantalla después. En la ronda 11 el aviso llegó junto con la diapositiva terminada, así que el tiempo de DeckCraft lo incluye. Duplicar empezaba con Command-D en PowerPoint y un clic en Duplicate Selected Slides en DeckCraft, y terminaba cuando la lista de diapositivas dejaba de cambiar. Para guardar, cambiamos una palabra en toda la presentación, pulsamos Command-S y esperamos a que el archivo estuviera terminado.\n\nHabía otro trabajo en ejecución en este Mac. Planeábamos contar una ronda solo si, antes de cada tarea, el procesador estaba libre al menos la mitad del tiempo. Descartamos las rondas 8 y 9 por ese motivo, y la ronda 6 quedó incompleta. Hicimos cinco rondas para abrir y duplicar porque sus tiempos variaron más de un 15 %. Mantuvimos la ronda 13 para duplicar aunque el Mac estaba más ocupado que nuestro límite antes del turno de DeckCraft. Sin ella, ambas notas siguen siendo las mismas. También probamos a reemplazar una palabra en toda la presentación, pero ambas apps terminaron en menos de 0.4 segundos, demasiado rápido para calificar."
+    },
+    "cmp:powerpoint:add[1].metric": {
+      "h": "d1cbf09da438",
+      "t": "Abrir, duplicar y guardar una presentación de 31 diapositivas en la app de DeckCraft para Mac"
     }
   }
 }
