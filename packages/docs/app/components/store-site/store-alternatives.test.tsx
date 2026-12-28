@@ -887,7 +887,7 @@ it("keeps the CapCut and Shotcut speed grades together with the explanation in H
       "Shotcut would score 45.1 instead of 23.9, still a D.",
     );
     expect(text).toContain(
-      "We timed FilmCraft’s Mac app, not the web edition that Get installs.",
+      "FilmCraft’s speed grade applies to the Mac app. Get installs the web edition, so it may feel different.",
     );
   }
   for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
@@ -1473,6 +1473,20 @@ it.each([
           </MemoryRouter>
         </AgentNativeI18nProvider>,
       );
+      if (slug === "photoshop") {
+        const review = sitePathForLocale("/apps/reviews/photocraft/", locale);
+        for (const section of ["matrix", "prices"]) {
+          const content = html
+            .split('id="' + section + '"')
+            .at(1)
+            ?.split("</section>")
+            .at(0);
+          assert(
+            content?.includes('href="' + review + '"'),
+            path + section + " missing " + review,
+          );
+        }
+      }
       for (const id of ids) {
         const row = page.scores?.find((item) => item.id === id);
         assert(row, path + id);

@@ -973,8 +973,8 @@
       "t": "**영상을 보면서 믹스를 녹음하세요.** 믹서는 재생 중 페이더 조작을 녹음할 수 있고, 이후 타임라인에서 조정할 수 있어요. 믹스 녹음은 테스트하지 않았어요."
     },
     "cmp:final-cut-pro:speed[FilmCraft]": {
-      "h": "2d4f13a445b5",
-      "t": "FilmCraft는 CapCut과의 테스트에서 속도 등급을 받았습니다. 그 테스트에는 Final Cut Pro가 포함되지 않았습니다. 저희는 Get이 설치하는 웹 에디션이 아닌 FilmCraft의 Mac 앱의 시간을 측정했습니다. 해당 웹 에디션은 다른 테스트를 준비하는 동안 4K 파일에서 두 차례 작동을 멈췄습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 이미 열린 빈 편집기로 시작합니다."
+      "h": "141cc433d328",
+      "t": "FilmCraft는 CapCut과의 테스트에서 속도 등급 문자를 받았습니다. Final Cut Pro는 그 테스트에 포함되지 않았습니다. FilmCraft의 속도 등급은 Mac 앱에 적용됩니다. Get은 웹 에디션을 설치하므로 느낌이 다를 수 있습니다. 그 웹 에디션은 다른 테스트를 준비하는 동안 4K 파일로 두 번 작동을 멈췄습니다. CapCut은 홈 화면에서 시작해 편집기를 구축해야 합니다. FilmCraft, Shotcut, Kdenlive는 이미 빈 편집기가 열린 상태로 시작합니다."
     },
     "cmp:final-cut-pro:speed[Shotcut]": {
       "h": "513c992f88fc",

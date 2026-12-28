@@ -187,6 +187,7 @@ export const WORKSPACE_CONNECTION_PROVIDERS = [
         "meeting:read:list_meetings",
         "meeting:read:meeting",
         "meeting:update:meeting",
+        "meeting:write:meeting",
         "cloud_recording:read:list_user_recordings",
         "cloud_recording:read:list_recording_files",
         "cloud_recording:read:meeting_transcript",

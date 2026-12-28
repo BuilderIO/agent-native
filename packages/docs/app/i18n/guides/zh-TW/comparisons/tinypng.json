@@ -541,8 +541,8 @@
       "t": "TinyPNG 的時間包含上傳圖片和下載結果。"
     },
     "cmp:tinypng:trial.gn[Squoosh]": {
-      "h": "625ebde55480",
-      "t": "我們在 Squoosh 中開啟檔案後選擇了 OxiPNG 和 WebP。我們測試的是 squoosh.app。Get 安裝的是修改過的版本。"
+      "h": "824f72f05f41",
+      "t": "squoosh.app 的時間包括在開啟檔案後選擇 OxiPNG 和 WebP。「Get」安裝的是修改過的版本。"
     },
     "cmp:tinypng:trial.gn[MAZANOKE]": {
       "h": "9a8398a111a7",

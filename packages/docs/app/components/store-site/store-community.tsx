@@ -11,6 +11,7 @@ import {
   feedbackSummary,
   reportsNeeded,
   type Reports,
+  isOwnApp,
 } from "./store-community-data";
 import { Grade } from "./store-grade";
 import { feedbackSample } from "./store-grade-labels";
@@ -39,9 +40,11 @@ export function FeedbackBar({
       <p className={note + " text-sm"}>
         {finding
           ? t(`feedback.${finding}`)
-          : reports.searched
-            ? t("feedback.noReports")
-            : t("feedback.fewReports", { reportsNeeded })}
+          : isOwnApp(reports.name)
+            ? t("status.notEnoughReviews")
+            : reports.searched
+              ? t("feedback.noReports")
+              : t("feedback.fewReports", { reportsNeeded })}
       </p>
     );
   const kinds = [

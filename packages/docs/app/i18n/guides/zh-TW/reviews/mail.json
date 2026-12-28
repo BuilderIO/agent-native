@@ -45,8 +45,8 @@
       "t": "**如果你在電腦上同時應付多個 Gmail 帳號，可以試試 Agent-Native Mail**，一次搜尋全部帳號，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
     },
     "rev:mail:feedback": {
-      "h": "e9e467846fc2",
-      "t": "Builder.io 製作 Agent-Native Mail 並營運這個網站。我們評分自家應用程式時採用與其他應用程式相同的規則。\n\nAgent-Native Mail 的說明來自它的 Apps & Mods 清單、開源範本程式碼，以及我們發布的合成郵件截圖。我們測試了一個 Gmail 帳號。我們還沒有試過跨帳號搜尋，或是使用圖片中的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 的功能說明來自 Google 的說明頁面。"
+      "h": "5b2d423181da",
+      "t": "Builder.io 製作了 Agent-Native Mail 並營運這個網站。我們用同一套規則評分我們自己的應用程式。\n\nAgent-Native Mail 的描述來自其 Apps & Mods 清單、開源範本程式碼和我們發布的截圖，全部使用合成郵件。我們的搜尋結果涵蓋單一 Gmail 帳戶。跨帳戶搜尋仍未經證實，圖中展示的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）亦然。Gmail 功能的說明來自 Google 的說明頁面。"
     },
     "rev:mail:desc": {
       "h": "6c6045fda8c9",
@@ -89,8 +89,8 @@
       "t": "我們確認 Gmail 網頁版在五個月有更新。Google 的公告沒有告訴我們每次推送何時完成。"
     },
     "rev:mail:method[1][0]": {
-      "h": "907d602441c3",
-      "t": "我們使用了它在 Apps & Mods 中的清單、開源範本程式碼，以及我們發布的合成郵件截圖。我們測試了一個 Gmail 帳號。我們還沒有試過跨帳號搜尋，或是使用圖片中的模組。"
+      "h": "c113f2fcc80a",
+      "t": "我們使用了其在 Apps & Mods 中的清單、開源範本程式碼和我們發布的合成郵件截圖。我們的搜尋結果涵蓋單一 Gmail 帳戶。跨帳戶搜尋仍未經證實，圖中展示的模組亦然。"
     },
     "rev:mail:method[2][0]": {
       "h": "a24f4c84bbc4",

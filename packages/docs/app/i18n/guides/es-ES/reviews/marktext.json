@@ -281,8 +281,8 @@
       "t": "¿Puedo abrir MarkText en un Mac?"
     },
     "rev:marktext:qa[2][1]": {
-      "h": "b5a171192f1e",
-      "t": "MarkText tiene una versión para Mac, pero su descarga no está firmada y la comprobación de un Mac la rechazó. Lo probamos en Linux."
+      "h": "fb223d4d8dac",
+      "t": "Nuestro Mac bloqueó la descarga sin firma. Pudimos usar MarkText en Linux y exportar un PDF en un Mac con una copia compilada desde el código fuente."
     },
     "rev:marktext:qa[2][2]": {
       "h": "5e5e2f6e0e2d",

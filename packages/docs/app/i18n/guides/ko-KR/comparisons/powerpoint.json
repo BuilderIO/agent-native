@@ -797,12 +797,12 @@
       "t": "한 Mac에서 DeckCraft를 상대로 465장짜리 덱을 열고 내보내는 시간을 측정했습니다. Google Slides는 온라인으로 실행했고 DeckCraft는 로컬에서 실행했습니다. PowerPoint는 이 테스트에 포함되지 않았습니다."
     },
     "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
-      "h": "4718d879e4be",
-      "t": "저희는 슬라이드 31개 프레젠테이션을 열고, 복제하고, 저장하는 과정에서 Mac용 PowerPoint와 Mac용 DeckCraft의 시간을 측정했습니다."
+      "h": "5b52271252b5",
+      "t": "Mac 비교에서는 PowerPoint와 DeckCraft에서 슬라이드 31개짜리 프레젠테이션을 열고 복제하고 저장하는 과정을 다룹니다."
     },
     "cmp:powerpoint:trial.gn[DeckCraft]": {
-      "h": "ec81eab1dd48",
-      "t": "저희는 Mac용 PowerPoint와 대조하여 DeckCraft Mac 앱의 시간을 측정했습니다. Agent-Native는 웹 에디션을 설치합니다."
+      "h": "5be663a79a4d",
+      "t": "DeckCraft의 등급은 PowerPoint for Mac과 함께 사용하는 Mac 앱에 적용됩니다. Agent-Native는 웹 에디션을 설치합니다."
     },
     "cmp:powerpoint:add[0].metric": {
       "h": "db9cc2ae2182",

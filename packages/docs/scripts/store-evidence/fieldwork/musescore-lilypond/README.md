@@ -42,5 +42,5 @@ The first two jobs end at the first frame of a screen recording (30 frames a sec
 - The letters stay the same without any one round, and without the fixed 0.4 seconds of pauses inside Frescobaldi’s transposing job (5.9 either way, rounded).
 - Round-to-round spread was at most 2.7% in every job and app, so no extra rounds were needed.
 - We timed this again because our first script had measured its own fixed pauses between clicks, which made up most of the slower app’s times. The first set of rounds was thrown out and re-run this way.
-- Versions: MuseScore Studio 4.7.8, LilyPond 2.24.3, Frescobaldi 3.3.0. The MusicXML file check elsewhere on the Sibelius page used LilyPond 2.24.4, a different version.
+- Versions: MuseScore Studio 4.7.8, LilyPond 2.24.3, Frescobaldi 3.3.0. The MusicXML file check elsewhere on the Sibelius page used LilyPond 2.26.0, a different version.
 - Sibelius itself was not timed, as noted above.

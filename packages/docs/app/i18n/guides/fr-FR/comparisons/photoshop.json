@@ -669,8 +669,8 @@
       "t": "Le 26 décembre 2026, nous avons exécuté GIMP 3.2.2 et PhotoCraft 0.24.6 pour le web dans Chromium 156.0.8078.159 sur un ordinateur Linux avec une NVIDIA L4. Chaque pixel correspondait dans le PNG, l'aperçu du PSD et les trois calques raster. Après deux essais d'entraînement pour chacun, nous avons alterné l'ordre des applications en trois manches et pris le temps médian pour chaque tâche. Nous avons mesuré l'ouverture du bouton Ouvrir jusqu'au dernier redessin, y compris l'invite mémoire de PhotoCraft. Nous avons mesuré chaque exportation de la commande à la dernière modification du fichier, y compris les boîtes de dialogue. GIMP a signalé que son chargeur d'images Glycin fonctionnait sans son propre sandbox pendant l'exportation. Cela a pu faire gagner du temps à GIMP. Les deux applications fonctionnaient hors ligne."
     },
     "cmp:photoshop:add[0].gn[GIMP]": {
-      "h": "dabc93224daa",
-      "t": "Nous avons mesuré le temps de GIMP et de la version web de PhotoCraft sous Linux. Photoshop ne faisait pas partie de ce test."
+      "h": "42243116a031",
+      "t": "Les résultats Linux de GIMP le comparent à l'édition web de PhotoCraft. Photoshop ne faisait pas partie de ce test."
     },
     "cmp:photoshop:qa[0][0]": {
       "h": "3000c23fa363",

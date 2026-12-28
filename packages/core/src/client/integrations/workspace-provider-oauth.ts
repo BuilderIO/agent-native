@@ -24,6 +24,7 @@ export interface WorkspaceProviderOAuthOptions {
    */
   suite?: readonly string[];
   targetAccountEmail?: string;
+  targetConnectionId?: string;
   /** Let the invoking surface explain how to retry when popups are blocked. */
   onPopupBlocked?: () => void;
 }
@@ -49,6 +50,8 @@ export function workspaceProviderOAuthUrl(
     params.set("optionalScopes", options.optionalScopes.join(" "));
   }
   if (options.suite?.length) params.set("suite", options.suite.join(","));
+  if (options.targetConnectionId)
+    params.set("targetConnectionId", options.targetConnectionId);
   if (options.targetAccountEmail) {
     params.set("targetAccountEmail", options.targetAccountEmail);
   }

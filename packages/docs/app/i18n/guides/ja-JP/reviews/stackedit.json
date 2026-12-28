@@ -365,8 +365,8 @@
       "t": "Zettlr でプロジェクトを設定する方法"
     },
     "rev:stackedit:speed": {
-      "h": "1919390e6960",
-      "t": "Mac 上で StackEdit と Zettlr の速度を計測しました。Typora はこのテストに含まれていません。"
+      "h": "431cf2d0bd13",
+      "t": "StackEditの速度グレードはMacでZettlrと比較したものです。このテストにTyporaは含まれていませんでした。"
     },
     "rev:stackedit:perf": {
       "h": "7a5aadbd63d0",
@@ -377,8 +377,8 @@
       "t": "**Zettlr は3つの編集作業すべてを先に完了しました。** ドキュメントの貼り付けは StackEdit が 1.53 秒、Zettlr が 0.23 秒でした。5,881 か所の単語置換は StackEdit が 2.95 秒、Zettlr が 0.41 秒、その変更の取り消しはそれぞれ 2.07 秒と 0.36 秒でした。StackEdit の時間には、本文横の整形済みプレビューの更新時間も含まれています。"
     },
     "rev:stackedit:perfText.scope": {
-      "h": "1919390e6960",
-      "t": "Mac 上で StackEdit と Zettlr の速度を計測しました。Typora はこのテストに含まれていません。"
+      "h": "431cf2d0bd13",
+      "t": "StackEditの速度グレードはMacでZettlrと比較したものです。このテストにTyporaは含まれていませんでした。"
     },
     "rev:stackedit:perfText.method": {
       "h": "31e2169a89e2",

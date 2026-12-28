@@ -641,20 +641,20 @@
       "t": "Typora und Zettlr auf einem Mac"
     },
     "cmp:typora:trial.gn[Typora]": {
-      "h": "1af320193972",
-      "t": "Knapp entschieden: In einem stabileren Lauf könnte Typora ein C erhalten. Wir maßen es gegen Zettlr auf einem Mac, je sechs Runden."
+      "h": "cb0d3a1038e2",
+      "t": "Typora lag auf dem Mac gegen Zettlr nahe an einem C. Gleichmäßigere Zeiten könnten den Buchstaben ändern."
     },
     "cmp:typora:trial.gn[Zettlr]": {
-      "h": "a6d9ae4a36b7",
-      "t": "Knapp entschieden: In einem stabileren Lauf könnte Zettlr ein B erhalten. Wir maßen es gegen Typora auf einem Mac, je sechs Runden."
+      "h": "0ed45a40187c",
+      "t": "Zettlr lag auf dem Mac gegen Typora nahe an einem B. Gleichmäßigere Zeiten könnten den Buchstaben ändern."
     },
     "cmp:typora:speed[stackedit:StackEdit]": {
-      "h": "1919390e6960",
-      "t": "Wir haben StackEdit gegen Zettlr auf einem Mac gemessen. Typora war in diesem Test nicht dabei."
+      "h": "431cf2d0bd13",
+      "t": "Die Geschwindigkeitsnote von StackEdit vergleicht es mit Zettlr auf einem Mac. Typora war nicht in diesem Test."
     },
     "cmp:typora:speed[marktext:MarkText]": {
-      "h": "e614adea2cf2",
-      "t": "Wir haben MarkText gegen Zettlr unter Linux gestoppt, jeweils drei Runden. Typora war in diesem Test nicht enthalten."
+      "h": "1f2c2dc04e31",
+      "t": "Die Geschwindigkeitsnote von MarkText vergleicht es mit Zettlr unter Linux. Typora war nicht in diesem Test."
     },
     "alt:typora:app:zettlr.rev.clip.alt": {
       "h": "82f38e67c792",

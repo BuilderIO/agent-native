@@ -845,8 +845,8 @@
       "t": "2026 年 12 月 22 日 · M4 Max，macOS 27.2 · Excel 16.118、GridCraft 0.20.0 和 LibreOffice 26.8.3。工作簿有 120,000 行和约 600,000 个公式。脚本在 Mac 应用中执行每条命令。计时不包括命令传送到各应用所需的时间。与最快应用相差不超过 0.1 秒的应用均得满分。我们在这些测试之后才决定采用这条小幅差异规则。若不采用，Excel 会得 D，LibreOffice Calc 会得 C。GridCraft 仍会得 D。我们在每个步骤前后检查了前台应用，中途没有检查。"
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "c9865b807970",
-      "t": "我们对 GridCraft 的 Mac 版进行了计时。通过 Get 安装的是网页版，我们另外把它与 Google Sheets 进行了计时对比。"
+      "h": "dd4bae1b4af0",
+      "t": "Excel 比较涵盖 Mac 版 GridCraft。Get 安装的是 Google Sheets 比较中涵盖的网页版。"
     },
     "cmp:excel:add[0].scope": {
       "h": "da91f3222bcc",
