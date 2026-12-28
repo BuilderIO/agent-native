@@ -903,6 +903,10 @@
     "rev:code-server:story:feel.clip.alt": {
       "h": "f8964a7595e2",
       "t": "O editor VS Code em slots.ts onde o Cmd+P Quick Open filtra até SlotPicker.tsx, clicar nele muda o editor para esse arquivo e rola dentro dele, e fechar a guia volta para slots.ts"
+    },
+    "rev:code-server:story:open-files.clip.alt": {
+      "h": "d82df10e716b",
+      "t": "O code-server 4.151.0 em loopback com seis abas abertas do aplicativo de loja onde Command-P Quick Open lista cada arquivo aberto e digitar .test o reduz para cart.test.ts e tax.test.ts, e Escape e clicar em cart.ts restaura as abas iniciais"
     }
   }
 }

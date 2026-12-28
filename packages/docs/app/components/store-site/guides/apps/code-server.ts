@@ -3,6 +3,7 @@ import {
   clipSlide,
   codeServerEdit,
   codeServerFold,
+  codeServerOpenFiles,
   codeServerQuickOpen,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -303,6 +304,7 @@ export const codeServer: AppGuide = {
           ],
         },
       ],
+      clip: codeServerOpenFiles,
     },
   ],
   performance: vsCodePerformance.summary,

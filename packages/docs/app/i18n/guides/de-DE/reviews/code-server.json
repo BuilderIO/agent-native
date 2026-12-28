@@ -903,6 +903,10 @@
     "rev:code-server:story:feel.clip.alt": {
       "h": "f8964a7595e2",
       "t": "Der VS-Code-Editor auf slots.ts, bei dem Cmd+P Quick Open nach SlotPicker.tsx filtert, ein Klick darauf den Editor zu dieser Datei wechselt und darin scrollt, und das Schließen des Tabs dann zu slots.ts zurückkehrt"
+    },
+    "rev:code-server:story:open-files.clip.alt": {
+      "h": "d82df10e716b",
+      "t": "code-server 4.151.0 auf Loopback mit sechs offenen Shop-App-Tabs, bei dem Command-P Quick Open jede offene Datei auflistet und die Eingabe von .test sie auf cart.test.ts und tax.test.ts verengt, und Escape und ein Klick auf cart.ts dann die Ausgangs-Tabs wiederherstellen"
     }
   }
 }
