@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "id": "genoffice-sheets-undo",
+  "app": "genoffice",
+  "title": "Keep rows on Undo",
+  "description": "Undo a paste in a large spreadsheet without blanking the rows below or losing their formulas.",
+  "summary": "Undo a paste in a large spreadsheet without blanking the rows below or losing their formulas.",
+  "base": "2fe04a9e3ec7568f3bf1e4a31a35702b47e47e02",
+  "version": 1,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": ["assets/preview-1.webp"],
+  "author": "Steve Sewell",
+  "kind": "source",
+  "metadata": {
+    "intent": "In Sheets, paste over rows of a large workbook, press Undo and save. Rows that were not loaded keep their values and formulas."
+  }
+}

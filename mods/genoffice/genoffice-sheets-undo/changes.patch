@@ -1,0 +1,320 @@
+diff --git a/apps/sheets/src/renderer/App.tsx b/apps/sheets/src/renderer/App.tsx
+index 5093b03..0c0afcb 100644
+--- a/apps/sheets/src/renderer/App.tsx
++++ b/apps/sheets/src/renderer/App.tsx
+@@ -460,6 +460,7 @@ import {
+ import { installClipboardAnchorTile } from './clipboard-anchor-tile'
+ import { installSelectionWrapGuard } from './selection-wrap-fix'
+ import { sharedFormulaResolverFor } from './shared-formula-journal'
++import { installUndoJournal, rememberJournalBefore, restoreJournalBefore } from './undo-journal'
+ import { installCellClipAnchorFix } from './cell-clip-anchor-fix'
+ import { installBorderOverflowExclusionFix } from './border-overflow-exclusion'
+ import { installCfEmptySheetFastPath } from './cf-empty-fast-path'
+@@ -2799,6 +2800,7 @@ export function App({
+     // Formula bar shows harvested formula text on streamed workbooks whose
+     // closure gave up; display-only, the engine never sees it.
+     const formulaTextDisposable = installFormulaTextInterceptor(runtime, lazyWorkbookRef)
++    const undoJournalDisposable = installUndoJournal(lazyWorkbookRef)
+     // The fx bar grows to fit a wrapped formula instead of clipping it.
+     const formulaBarAutosizeDisposable = installFormulaBarAutosize(runtime)
+     const formulaBarSurfaceDisposable = installFormulaBarSurface(runtime)
+@@ -3940,6 +3942,10 @@ export function App({
+             ? new Map(state.editJournal.cells.get(params.subUnitId))
+             : null
+         linesBack = null
++        const undoing = params.trigger === UndoCommand.id
++        if (event.id === SET_RANGE_VALUES_MUTATION && !undoing) {
++          rememberJournalBefore(state, event.params as object)
++        }
+         const recorded =
+           event.id === SET_NUMFMT_MUTATION
+             ? recordSetNumfmt(state.editJournal, params.subUnitId, params)
+@@ -3951,6 +3957,9 @@ export function App({
+                   params.cellValue,
+                   sharedFormulaResolverFor(runtime, params.subUnitId),
+                 )
++        if (event.id === SET_RANGE_VALUES_MUTATION && undoing) {
++          restoreJournalBefore(state, event.params as object)
++        }
+         if (cellsBack) state.editJournal.cells.set(params.subUnitId, cellsBack)
+         if (recorded.length === 0) return
+         setPendingEdits(journalSize(state.editJournal))
+@@ -4628,6 +4637,7 @@ export function App({
+       tsvClipboardDisposable.dispose()
+       formulaViewDisposable.dispose()
+       formulaTextDisposable.dispose()
++      undoJournalDisposable.dispose()
+       numberSeparatorsDisposable.dispose()
+       stopDisplayRepaint()
+       dayFirstDateDisposable.dispose()
+diff --git a/apps/sheets/src/renderer/undo-carry.ts b/apps/sheets/src/renderer/undo-carry.ts
+index a6cd8df..5f2ea2b 100644
+--- a/apps/sheets/src/renderer/undo-carry.ts
++++ b/apps/sheets/src/renderer/undo-carry.ts
+@@ -62,8 +62,8 @@ export interface UndoCarry {
+   redoItems: readonly unknown[]
+ }
+ 
+-/// Entries at or below the newest visual-edit step are not replayable after
+-/// the session swap (closure-based); keep only the newer, pure suffix.
++/// Entries at or below the newest visual-edit step or partial-grid cell write
++/// are not replayable after the session swap; keep only the newer suffix.
+ /// Applies to both stacks: they pop from the end, so entries below a visual
+ /// step are unreachable without replaying it first.
+ export function carriableSuffix<T extends CarriedUndoItem>(items: readonly T[]): T[] {
+@@ -72,7 +72,10 @@ export function carriableSuffix<T extends CarriedUndoItem>(items: readonly T[]):
+     const item = items[index]!
+     const visual = [...item.undoMutations, ...item.redoMutations].some(
+       (mutation) =>
+-        mutation.id === VISUAL_UNDO_COMMAND_ID || mutation.id === CELL_IMAGE_CLEAR_MUTATION,
++        mutation.id === VISUAL_UNDO_COMMAND_ID ||
++        mutation.id === CELL_IMAGE_CLEAR_MUTATION ||
++        // its values came from a partly loaded grid (undo-journal.ts)
++        (mutation.params as { uncarriable?: boolean } | undefined)?.uncarriable,
+     )
+     if (visual) cut = index + 1
+   }
+diff --git a/apps/sheets/src/renderer/undo-journal.ts b/apps/sheets/src/renderer/undo-journal.ts
+new file mode 100644
+index 0000000..3cf796f
+--- /dev/null
++++ b/apps/sheets/src/renderer/undo-journal.ts
+@@ -0,0 +1,140 @@
++/**
++ * A streamed workbook's grid holds only the cells around the viewport, and
++ * formula cells there as their results. The values Univer keeps for undo are
++ * therefore blank for unloaded rows and lack formulas, and journaling them
++ * would save that loss. The undo of a cell write instead puts the edit journal
++ * back to what it was before the write.
++ *
++ * A save starts a new session whose file holds the written cells, so that
++ * journal state no longer applies: undo steps that need it are not carried
++ * over the save (carriableSuffix).
++ */
++import { LocalUndoRedoService } from '@univerjs/core'
++import { SetRangeValuesMutation } from '@univerjs/sheets'
++import type { JournalEntry } from './edit-journal'
++import type { LazyWorkbookState } from './univer-state'
++
++interface JournalBefore {
++  readonly sessionId: string
++  readonly cells: Record<string, JournalEntry | null>
++}
++
++interface WriteParams {
++  subUnitId?: string
++  cellValue?: Record<string, Record<string, unknown>>
++  journalBefore?: JournalBefore
++  uncarriable?: boolean
++}
++
++/** Shifting rows, columns or sheets moves the journal's keys under us. */
++const MOVES_CELLS = /\.mutation\.(insert|remove|move|reorder)-(row|col|range|sheet)/
++
++/** Keyed by the params object of the write, until its undo step is pushed. */
++const written = new WeakMap<object, JournalBefore>()
++
++function keysOf(cellValue: WriteParams['cellValue']): string[] {
++  return Object.entries(cellValue ?? {}).flatMap(([row, cells]) =>
++    Object.keys(cells ?? {}).map((column) => `${row}:${column}`),
++  )
++}
++
++/** Call before the write is journaled. */
++export function rememberJournalBefore(state: LazyWorkbookState, params: object): void {
++  const { subUnitId, cellValue } = params as WriteParams
++  if (state.formulaMode || !subUnitId) return
++  const journaled = state.editJournal.cells.get(subUnitId)
++  const cells: Record<string, JournalEntry | null> = {}
++  for (const key of keysOf(cellValue)) cells[key] = journaled?.get(key) ?? null
++  written.set(params, { sessionId: state.file.sessionId, cells })
++}
++
++/** Call after the undo of a write is journaled. */
++export function restoreJournalBefore(state: LazyWorkbookState, params: object): void {
++  const { subUnitId, cellValue, journalBefore } = params as WriteParams
++  if (!subUnitId || journalBefore?.sessionId !== state.file.sessionId) return
++  const journaled = state.editJournal.cells.get(subUnitId) ?? new Map<string, JournalEntry>()
++  for (const key of keysOf(cellValue)) {
++    const before = journalBefore.cells[key]
++    if (before) journaled.set(key, before)
++    else if (before === null) journaled.delete(key)
++  }
++  if (journaled.size) state.editJournal.cells.set(subUnitId, journaled)
++  else state.editJournal.cells.delete(subUnitId)
++}
++
++/** Whether the grid lacked something of this cell that the file has. */
++function gridIsPartial(state: LazyWorkbookState, sheetId: string, key: string): boolean {
++  const [row, column] = key.split(':').map(Number) as [number, number]
++  const loaded = state.loadedRanges.get(sheetId)
++  return (
++    !loaded ||
++    row < loaded.startRow ||
++    row > loaded.endRow ||
++    column < loaded.startColumn ||
++    column > loaded.endColumn ||
++    state.formulaText.get(sheetId)?.has(key) === true ||
++    state.sharedFormulaGroups.get(sheetId)?.textAt(row, column) !== undefined
++  )
++}
++
++interface UndoItem {
++  undoMutations: { id: string; params?: unknown }[]
++  redoMutations: { id: string; params?: unknown }[]
++}
++
++/** Moves what each write remembered onto the mutation that undoes it. */
++export function attachJournalBefore(state: LazyWorkbookState, item: UndoItem): void {
++  const before = new Map<string, Record<string, JournalEntry | null>>()
++  let sessionId: string | undefined
++  for (const { params } of item.redoMutations) {
++    const entry = params ? written.get(params) : undefined
++    if (!entry) continue
++    sessionId = entry.sessionId
++    const sheetId = (params as WriteParams).subUnitId!
++    // the first write of a cell saw the state to go back to
++    before.set(sheetId, { ...entry.cells, ...before.get(sheetId) })
++  }
++  if (!sessionId || item.redoMutations.some(({ id }) => MOVES_CELLS.test(id))) return
++  for (const { id, params } of item.undoMutations) {
++    if (id !== SetRangeValuesMutation.id || !params) continue
++    const write = params as WriteParams
++    const sheet = write.subUnitId ? before.get(write.subUnitId) : undefined
++    if (!sheet) continue
++    const keys = keysOf(write.cellValue).filter((key) => key in sheet)
++    write.journalBefore = {
++      sessionId,
++      cells: Object.fromEntries(keys.map((key) => [key, sheet[key]!])),
++    }
++    write.uncarriable = keys.some((key) => gridIsPartial(state, write.subUnitId!, key))
++  }
++}
++
++let activeWorkbook: { readonly current: LazyWorkbookState | null } | null = null
++let installed = false
++
++export function installUndoJournal(lazyWorkbookRef: {
++  readonly current: LazyWorkbookState | null
++}): {
++  dispose(): void
++} {
++  activeWorkbook = lazyWorkbookRef
++  if (!installed) {
++    installed = true
++    // Patch the prototype: the injector hands out a lazy proxy, and Univer's
++    // own commands call the real instance behind it (univer-state.ts).
++    const proto = LocalUndoRedoService.prototype as unknown as {
++      pushUndoRedo(item: UndoItem): void
++    }
++    const push = proto.pushUndoRedo
++    proto.pushUndoRedo = function (this: unknown, item: UndoItem) {
++      const state = activeWorkbook?.current
++      if (state) attachJournalBefore(state, item)
++      push.call(this, item)
++    }
++  }
++  return {
++    dispose() {
++      if (activeWorkbook === lazyWorkbookRef) activeWorkbook = null
++    },
++  }
++}
+diff --git a/apps/sheets/tests/undo-journal.test.ts b/apps/sheets/tests/undo-journal.test.ts
+new file mode 100644
+index 0000000..e7e06d8
+--- /dev/null
++++ b/apps/sheets/tests/undo-journal.test.ts
+@@ -0,0 +1,92 @@
++import { describe, expect, it } from 'vitest'
++import { createEditJournal, recordSetRangeValues } from '../src/renderer/edit-journal'
++import { carriableSuffix } from '../src/renderer/undo-carry'
++import {
++  attachJournalBefore,
++  rememberJournalBefore,
++  restoreJournalBefore,
++} from '../src/renderer/undo-journal'
++import type { LazyWorkbookState } from '../src/renderer/univer-state'
++
++const SHEET = 'sheet-1'
++const SET = 'sheet.mutation.set-range-values'
++
++function workbook(overrides: Partial<Record<string, unknown>> = {}) {
++  return {
++    formulaMode: false,
++    file: { sessionId: 'session-1' },
++    editJournal: createEditJournal(),
++    loadedRanges: new Map([[SHEET, { startRow: 0, endRow: 9, startColumn: 0, endColumn: 9 }]]),
++    formulaText: new Map(),
++    sharedFormulaGroups: new Map(),
++    ...overrides,
++  } as unknown as LazyWorkbookState
++}
++
++/** A write and its undo, as the grid sees them; `old` is what the grid held. */
++function write(state: LazyWorkbookState, row: number, value: string, old: unknown = null) {
++  const redo = { subUnitId: SHEET, cellValue: { [row]: { 0: { v: value } } } }
++  const undo = { subUnitId: SHEET, cellValue: { [row]: { 0: old } } }
++  rememberJournalBefore(state, redo)
++  recordSetRangeValues(state.editJournal, SHEET, redo.cellValue)
++  const item = {
++    redoMutations: [{ id: SET, params: redo }],
++    undoMutations: [{ id: SET, params: undo }],
++  }
++  attachJournalBefore(state, item)
++  return { item, undo }
++}
++
++function undoWrite(state: LazyWorkbookState, undo: ReturnType<typeof write>['undo']) {
++  recordSetRangeValues(state.editJournal, SHEET, undo.cellValue)
++  restoreJournalBefore(state, undo)
++}
++
++const journaled = (state: LazyWorkbookState, key: string) =>
++  state.editJournal.cells.get(SHEET)?.get(key)
++
++describe('undo of a cell write on a streamed workbook', () => {
++  it('leaves nothing to save for a row the grid never held', () => {
++    const state = workbook()
++    const { undo } = write(state, 500, 'pasted')
++    undoWrite(state, undo)
++    expect(state.editJournal.cells.has(SHEET)).toBe(false)
++  })
++
++  it('goes back one write at a time', () => {
++    const state = workbook()
++    const first = write(state, 500, 'first')
++    const second = write(state, 500, 'second')
++    undoWrite(state, second.undo)
++    expect(journaled(state, '500:0')?.value).toBe('first')
++    undoWrite(state, first.undo)
++    expect(journaled(state, '500:0')).toBeUndefined()
++  })
++
++  it('does not apply the old journal to the session a save opened', () => {
++    const state = workbook()
++    const { undo } = write(state, 2, 'pasted', { v: 'old' })
++    const saved = workbook({ file: { sessionId: 'session-2' } })
++    undoWrite(saved, undo)
++    expect(journaled(saved, '2:0')?.value).toBe('old')
++  })
++
++  it('carries a step over a save only when the grid held all of it', () => {
++    const state = workbook({
++      formulaText: new Map([[SHEET, new Map([['3:0', 'A1*2']])]]),
++    })
++    const carried = (row: number) => {
++      const { item } = write(state, row, 'pasted', { v: 'old' })
++      return carriableSuffix([{ unitID: 'unit', ...item }]).length
++    }
++    expect(carried(2)).toBe(1) // loaded value
++    expect(carried(3)).toBe(0) // formula the grid holds only as its result
++    expect(carried(500)).toBe(0) // unloaded row
++  })
++
++  it('leaves a fully loaded workbook alone', () => {
++    const state = workbook({ formulaMode: true })
++    const { undo } = write(state, 500, 'pasted', { v: 'old' })
++    expect(undo).not.toHaveProperty('journalBefore')
++  })
++})
