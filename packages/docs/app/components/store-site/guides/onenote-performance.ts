@@ -4,8 +4,7 @@ const note =
   "The gap may be smaller with everyday notes than with this 176,000-word example. Choose HTML to keep table text in NoteCraft. The saved note was complete, but the plain-text export lost all 1,332 words in its tables. The export time here is for HTML.";
 
 const summary =
-  "**NoteCraft opened the whole note far sooner than AFFiNE.** " +
-  note;
+  "**NoteCraft opened the whole note far sooner than AFFiNE.** " + note;
 
 export const onenoteTrial: Trial = {
   fullGroup: true,
