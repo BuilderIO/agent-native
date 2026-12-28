@@ -567,6 +567,10 @@
     "rev:graphviz:story:share.clip.alt": {
       "h": "87d36aa625fe",
       "t": "DOT 편집기 옆에 가상의 원형 경로 지도가 있는 Graphviz Online에서 지도를 팬하고 편집기를 숨기면 지도가 전체 창을 차지하고, 편집기를 다시 표시하면 분할 보기로 복원됩니다"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "가로 LR 레이아웃의 가상 세 클러스터 경로 다이어그램이 있는 Graphviz Online에서 LR을 더블 클릭하고 TB를 입력하면 클러스터가 세로로 다시 그려지고, 입력을 실행 취소하면 정확한 가로 레이아웃으로 복원됩니다"
     }
   }
 }

@@ -567,6 +567,10 @@
     "rev:graphviz:story:share.clip.alt": {
       "h": "87d36aa625fe",
       "t": "Graphviz Online avec une carte d’itinéraires circulaire fictive à côté de son éditeur DOT où déplacer la carte et masquer l’éditeur donne toute la fenêtre à la carte, puis réafficher l’éditeur restaure la vue partagée"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online avec un diagramme d’itinéraires fictif à trois groupes en mise en page horizontale LR où double-cliquer LR et taper TB redessine les groupes à la verticale, puis annuler la saisie restaure la mise en page horizontale exacte"
     }
   }
 }

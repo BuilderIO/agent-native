@@ -3666,3 +3666,7 @@ guides/code-server/code-server-extensions.webp
 guides/gridcraft/gridcraft-pivottables.mp4
 guides/gridcraft/gridcraft-pivottables.webp
   GridCraft web edition on loopback with a synthetic Region, Month and Sales table; Month moves to Column Labels totaling 1803, then back. Captured frame by frame and sped up.
+
+guides/graphviz-review/graphviz-arrange.mp4
+guides/graphviz-review/graphviz-arrange.webp
+  Graphviz Online with a fictional three-cluster routes graph; typing TB in place of LR redraws it vertically, then undoing restores LR.

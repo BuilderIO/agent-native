@@ -567,6 +567,10 @@
     "rev:graphviz:story:share.clip.alt": {
       "h": "87d36aa625fe",
       "t": "Graphviz Online mit einer fiktiven kreisförmigen Routenkarte neben seinem DOT-Editor, bei dem das Verschieben der Karte und das Ausblenden des Editors der Karte das ganze Fenster gibt und das erneute Einblenden des Editors dann die geteilte Ansicht wiederherstellt"
+    },
+    "rev:graphviz:story:arrange.clip.alt": {
+      "h": "c9546fc67fc1",
+      "t": "Graphviz Online mit einem fiktiven Drei-Cluster-Routendiagramm in horizontalem LR-Layout, bei dem ein Doppelklick auf LR und das Tippen von TB die Cluster vertikal neu zeichnet und Undo der Eingabe dann das genaue horizontale Layout wiederherstellt"
     }
   }
 }
