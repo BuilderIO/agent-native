@@ -56,6 +56,13 @@ export const FRAMEWORK_STORES: ReadonlyArray<
       ),
   ],
   [
+    "an_vault_app_tokens",
+    () =>
+      import("../an-vault/tokens-store.js").then(
+        (m) => m.anVaultAppTokensStore,
+      ),
+  ],
+  [
     "app_resource_changes",
     () =>
       import("../resource-changes/store.js").then(
