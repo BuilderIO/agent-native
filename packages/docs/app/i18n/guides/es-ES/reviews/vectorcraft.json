@@ -463,6 +463,10 @@
     "rev:vectorcraft:story:logo.clip.alt": {
       "h": "43334330dc47",
       "t": "Summit.svg en VectorCraft muestra crestas montañosas superpuestas y un sol alineado con el punto medio de destino, con cada trazado vectorial conservado en el panel Layers."
+    },
+    "rev:vectorcraft:story:print-and-type.clip.alt": {
+      "h": "14dc8d77b324",
+      "t": "VectorCraft 0.25.3 muestra un póster CMYK multicolor con Separations Preview abierta, donde apagar las placas Magenta, Yellow y Black deja solo Cyan activa y representa la densidad monocromática de la placa en el lienzo, y volver a encender las cuatro placas restaura el color completo"
     }
   }
 }

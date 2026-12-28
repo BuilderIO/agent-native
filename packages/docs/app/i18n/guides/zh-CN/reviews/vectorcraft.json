@@ -463,6 +463,10 @@
     "rev:vectorcraft:story:logo.clip.alt": {
       "h": "43334330dc47",
       "t": "VectorCraft 中的 Summit.svg，显示分层的山脊和一轮太阳，其中心对齐到目标中点；各个矢量路径保留在“图层”面板中。"
+    },
+    "rev:vectorcraft:story:print-and-type.clip.alt": {
+      "h": "14dc8d77b324",
+      "t": "VectorCraft 0.25.3 显示打开 Separations Preview 的多色 CMYK 海报，关闭 Magenta、Yellow 和 Black 色板后仅 Cyan 保持活动，画布呈现单色色板密度，再将四个色板全部开启恢复全彩"
     }
   }
 }

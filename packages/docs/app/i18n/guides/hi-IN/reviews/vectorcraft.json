@@ -463,6 +463,10 @@
     "rev:vectorcraft:story:logo.clip.alt": {
       "h": "43334330dc47",
       "t": "VectorCraft में Summit.svg, जिसमें पहाड़ों की परतदार चोटियाँ और अपने लक्ष्य के मध्यबिंदु पर संरेखित सूरज दिखता है। अलग-अलग वेक्टर पाथ Layers पैनल में सुरक्षित रखे गए हैं।"
+    },
+    "rev:vectorcraft:story:print-and-type.clip.alt": {
+      "h": "14dc8d77b324",
+      "t": "VectorCraft 0.25.3 में Separations Preview खुला एक बहुरंगी CMYK पोस्टर दिखता है जहां Magenta, Yellow और Black plates बंद करने से केवल Cyan सक्रिय रहता है और canvas पर मोनोक्रोम प्लेट घनत्व दिखता है, फिर चारों plates वापस चालू करने से पूरा रंग लौट आता है"
     }
   }
 }

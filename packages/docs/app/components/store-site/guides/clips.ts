@@ -1817,6 +1817,15 @@ export const designcraftDataMerge: StudyClip = {
   alt: "DesignCraft web edition opening Window, Utilities and Data Merge showing No data source, where clicking Select Data Source opens no file chooser and shows the message Pass csv, rows, or bytes from the control channel, then closing the panel restores the invitation layout",
 };
 
+export const vectorcraftPrintAndType: StudyClip = {
+  src: "/store-preview/guides/vectorcraft/vectorcraft-print-and-type.mp4?v=774116de4b",
+  poster:
+    "/store-preview/guides/vectorcraft/vectorcraft-print-and-type.webp?v=f8adf0bc7b",
+  width: 1280,
+  height: 800,
+  alt: "VectorCraft 0.25.3 showing a multicolor CMYK poster with Separations Preview open, turning off Magenta, Yellow and Black plates to leave Cyan active alone rendering monochrome plate density on the canvas, then turning all four plates back on to restore full color",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",

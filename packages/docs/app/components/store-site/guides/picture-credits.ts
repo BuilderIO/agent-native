@@ -974,6 +974,8 @@ note(
   "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.webp",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4",
   "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp",
+  "/store-preview/guides/vectorcraft/vectorcraft-print-and-type.mp4",
+  "/store-preview/guides/vectorcraft/vectorcraft-print-and-type.webp",
   "/store-preview/guides/dropbox/syncthing-sync-conflict.webp",
   "/store-preview/guides/designcraft/designcraft-data-merge.mp4",
   "/store-preview/guides/designcraft/designcraft-data-merge.webp",
