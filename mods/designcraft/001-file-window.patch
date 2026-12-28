@@ -16,7 +16,7 @@ index c478d88..086a98b 100644
  mod web;
  
 diff --git a/apps/designcraft-web/src/web.rs b/apps/designcraft-web/src/web.rs
-index f1eedc1..93b5efe 100644
+index f1eedc1..fb76e8b 100644
 --- a/apps/designcraft-web/src/web.rs
 +++ b/apps/designcraft-web/src/web.rs
 @@ -367,6 +367,11 @@ struct WebShell {
@@ -31,19 +31,36 @@ index f1eedc1..93b5efe 100644
          let graphics = self.graphics.clone();
          let errors = std::mem::take(&mut *self.read_errors.lock().unwrap_or_else(|e| e.into_inner()));
          if let Some(error) = errors.into_iter().last() {
-@@ -445,6 +450,7 @@ impl eframe::App for WebShell {
+@@ -445,6 +450,17 @@ impl eframe::App for WebShell {
  
      fn ui(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
          let _ = self.graphics.run_if_healthy(|| self.app.ui(ui));
++        if let Some((uid, options)) = self.app.services.pending_import.take() {
++            if self.app.session.active().map(|doc| doc.uid) != Some(uid) {
++                self.app.status("Return to the original document and choose the file again.".to_owned());
++            } else if self.app.ui.dialog.is_some() {
++                self.app.services.pending_import = Some((uid, options));
++            } else {
++                self.app.ui.dialog = Some(options);
++                ui.ctx().request_repaint();
++            }
++        }
 +        crate::browser_picker::show(&mut self.app.services.file_window, ui.ctx());
      }
  
      fn as_any_mut(&mut self) -> Option<&mut dyn std::any::Any> {
 diff --git a/crates/engine/src/cmd/book.rs b/crates/engine/src/cmd/book.rs
-index c24aeae..c2e6e44 100644
+index c24aeae..f5512bc 100644
 --- a/crates/engine/src/cmd/book.rs
 +++ b/crates/engine/src/cmd/book.rs
-@@ -17,6 +17,11 @@ pub struct Book {
+@@ -14,9 +14,18 @@ use crate::{EngineError, Result, Session};
+ pub struct Book {
+     #[serde(skip)]
+     pub path: String,
++    // Two different browser selections can have the very same file name.
++    #[cfg(target_arch = "wasm32")]
++    #[serde(skip)]
++    pub instance: std::sync::Arc<()>,
      pub documents: Vec<String>,
      /// Index of the style source document.
      pub style_source: usize,
@@ -55,7 +72,7 @@ index c24aeae..c2e6e44 100644
  }
  
  fn has_book(s: &Session) -> std::result::Result<(), String> {
-@@ -34,8 +39,37 @@ fn save(b: &Book) -> Result<()> {
+@@ -34,8 +43,37 @@ fn save(b: &Book) -> Result<()> {
  }
  
  #[cfg(target_arch = "wasm32")]
@@ -95,7 +112,7 @@ index c24aeae..c2e6e44 100644
  }
  
  /// A chapter's file, resolved against the book's file. A chapter on another computer (other than
-@@ -246,13 +280,26 @@ fn sync_styles(s: &Session) -> Result<Value> {
+@@ -246,13 +284,26 @@ fn sync_styles(s: &Session) -> Result<Value> {
  }
  
  #[cfg(target_arch = "wasm32")]
@@ -125,7 +142,7 @@ index c24aeae..c2e6e44 100644
  }
  
  #[cfg(all(test, not(target_arch = "wasm32")))]
-@@ -260,7 +307,6 @@ fn sync_styles(_: &Session) -> Result<Value> {
+@@ -260,7 +311,6 @@ fn sync_styles(_: &Session) -> Result<Value> {
  mod safety_tests;
  
  /// Make page numbering of `d` start at `n` (the first section).
@@ -133,7 +150,7 @@ index c24aeae..c2e6e44 100644
  fn start_at(d: &mut designcraft_doc::Document, n: u32) {
      if !d.sections.iter().any(|x| x.start == 0) {
          d.sections.insert(
-@@ -295,9 +341,11 @@ pub fn specs() -> Vec<CommandSpec> {
+@@ -295,9 +345,11 @@ pub fn specs() -> Vec<CommandSpec> {
              #[cfg(not(target_arch = "wasm32"))]
              let text = crate::io::read_to_string(&path).map_err(EngineError::Other)?;
              #[cfg(target_arch = "wasm32")]
@@ -146,7 +163,7 @@ index c24aeae..c2e6e44 100644
              let n = b.documents.len();
              s.book = Some(b);
              Ok(json!({"documents": n}))
-@@ -308,12 +356,26 @@ pub fn specs() -> Vec<CommandSpec> {
+@@ -308,12 +360,26 @@ pub fn specs() -> Vec<CommandSpec> {
          }),
          cmd!(noundo "book.add", "Add Document", [], None, "{path, at?: index}", has_book, |s, p| {
              let path = str_param(p, "path").ok_or_else(|| bad("book.add", "`path` required"))?.to_string();
@@ -173,7 +190,7 @@ index c24aeae..c2e6e44 100644
              if shift_source {
                  b.style_source += 1;
              }
-@@ -328,6 +390,8 @@ pub fn specs() -> Vec<CommandSpec> {
+@@ -328,6 +394,8 @@ pub fn specs() -> Vec<CommandSpec> {
                  return Err(bad("book.remove", format!("no document {i}")));
              }
              b.documents.remove(i);
@@ -182,7 +199,7 @@ index c24aeae..c2e6e44 100644
              if i < b.style_source {
                  b.style_source -= 1;
              }
-@@ -354,6 +418,9 @@ pub fn specs() -> Vec<CommandSpec> {
+@@ -354,6 +422,9 @@ pub fn specs() -> Vec<CommandSpec> {
              let mut first = 1usize;
              let mut docs = Vec::new();
              for p in &b.documents {
@@ -192,7 +209,7 @@ index c24aeae..c2e6e44 100644
                  let pages = chapter(b, p).and_then(|p| load(&p)).map(|d| d.page_count()).unwrap_or(0);
                  docs.push(json!({"path": p, "pages": pages, "firstPage": first}));
                  first = first.saturating_add(pages);
-@@ -369,15 +436,29 @@ pub fn specs() -> Vec<CommandSpec> {
+@@ -369,15 +440,29 @@ pub fn specs() -> Vec<CommandSpec> {
          cmd!(noundo "book.exportPdf", "Export Book to PDF…", [], None, "{path?} — every document in order as one PDF → {path, bytes, pages} (no path: {base64, …})", has_book, |s, p| {
              let b = s.book.clone().ok_or_else(no_book)?;
              let mut parts = Vec::new();
@@ -266,7 +283,7 @@ index 8828f00..5de8d15 100644
      if let Some(c) = &cover
          && !(c.starts_with(b"\x89PNG") || c.starts_with(&[0xFF, 0xD8, 0xFF]))
 diff --git a/crates/ui-egui/src/app/file_dialogs.rs b/crates/ui-egui/src/app/file_dialogs.rs
-index 9d4db1b..bb4970f 100644
+index 9d4db1b..fdb6c02 100644
 --- a/crates/ui-egui/src/app/file_dialogs.rs
 +++ b/crates/ui-egui/src/app/file_dialogs.rs
 @@ -99,6 +99,23 @@ pub(crate) fn new_dialogs(ctx: std::sync::Arc<std::sync::OnceLock<egui::Context>
@@ -293,7 +310,7 @@ index 9d4db1b..bb4970f 100644
      /// Ask for a file to open for `purpose` (`open`, `place`, `relink`…: it sets the file types).
      /// `then` runs with its path on a later frame; Cancel runs nothing.
      #[track_caller]
-@@ -119,8 +136,58 @@ impl DesignApp {
+@@ -119,8 +136,64 @@ impl DesignApp {
          }
          #[cfg(target_arch = "wasm32")]
          {
@@ -321,9 +338,15 @@ index 9d4db1b..bb4970f 100644
 +                    let text = String::from_utf8(bytes).map_err(|_| "Choose a DesignCraft book.")?;
 +                    app.run("book.open", json!({"path": name, "text": text}))
 +                }),
-+                "chapter" => self.pick_bytes("chapter", bound, |app, name, bytes| {
-+                    app.run("book.add", json!({"path": name, "base64": designcraft_engine::cmd::base64_encode(&bytes)}))
-+                }),
++                "chapter" => {
++                    let book = self.session.book.as_ref().ok_or("Open a book first.")?.instance.clone();
++                    self.pick_bytes("chapter", bound, move |app, name, bytes| {
++                        if !app.session.book.as_ref().is_some_and(|b| std::sync::Arc::ptr_eq(&book, &b.instance)) {
++                            return Err("Return to the original book and choose the chapter again.".into());
++                        }
++                        app.run("book.add", json!({"path": name, "base64": designcraft_engine::cmd::base64_encode(&bytes)}))
++                    })
++                }
 +                "coverImage" => self.pick_bytes(purpose, bound, |app, name, bytes| {
 +                    if designcraft_render::image_size(&bytes).is_none() {
 +                        return Err("Choose a PNG or JPEG image.".into());
@@ -354,7 +377,7 @@ index 9d4db1b..bb4970f 100644
          }
      }
  
-@@ -386,18 +453,17 @@ fn folder_of(path: &str) -> Option<std::path::PathBuf> {
+@@ -386,18 +459,17 @@ fn folder_of(path: &str) -> Option<std::path::PathBuf> {
  }
  
  /// One file-type row in an open dialog.
@@ -375,7 +398,7 @@ index 9d4db1b..bb4970f 100644
          "swatches" => &[OpenFilter { name: "Swatch Exchange (ASE)", extensions: &["ase"] }],
          "script" => &[OpenFilter { name: "Script", extensions: &["dcscript", "txt", "json"] }],
          "shortcuts" => &[OpenFilter { name: "Shortcut set (JSON, InDesign text)", extensions: &["json", "txt"] }],
-@@ -460,7 +526,6 @@ fn open_filters(purpose: &str) -> &'static [OpenFilter] {
+@@ -460,7 +532,6 @@ fn open_filters(purpose: &str) -> &'static [OpenFilter] {
  
  /// The "All files" pattern. The macOS panel merges every filter into one list of allowed types,
  /// which takes type identifiers as well as extensions: `public.data` admits any file.
@@ -435,16 +458,22 @@ index b1dfc70..fda603d 100644
  pub mod canvas;
  pub mod channel;
 diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
-index cce87f5..609d4a2 100644
+index cce87f5..46442a0 100644
 --- a/crates/ui-egui/src/menus/run.rs
 +++ b/crates/ui-egui/src/menus/run.rs
-@@ -40,7 +40,29 @@ fn toggle_tabs_panel(app: &mut DesignApp) {
+@@ -40,7 +40,43 @@ fn toggle_tabs_panel(app: &mut DesignApp) {
  /// chosen file under `key`.
  #[track_caller]
  fn rerun_with_path(app: &mut DesignApp, purpose: &str, id: &str, p: &Value, key: &'static str) -> Result<Value, String> {
 +    #[cfg(target_arch = "wasm32")]
 +    {
++        if app.services.file_window.busy() {
++            return Ok(Value::Null);
++        }
 +        let cell = id == "app.graphicCell";
++        if !cell && app.services.pending_import.is_some() {
++            return Err("Finish the pending import before placing another file.".into());
++        }
 +        return app.pick_bytes(if cell { "relink" } else { purpose }, Bound::Document, move |app, name, bytes| {
 +            let source = json!({"name": name, "base64": designcraft_engine::cmd::base64_encode(&bytes)});
 +            if cell {
@@ -454,11 +483,19 @@ index cce87f5..609d4a2 100644
 +                return app.place_file(source);
 +            }
 +            let info = app.run("place.styles", source.clone())?;
-+            app.ui.dialog = Some(crate::dialogs::Dialog::new(
++            let options = crate::dialogs::Dialog::new(
 +                "importOptions",
 +                json!({"source": source, "path": name, "styles": info["paragraph"], "charStyles": info["character"],
 +                    "conflicts": info["conflicts"], "styleConflicts": "useExisting", "removeStyles": false, "map": {}}),
-+            ));
++            );
++            // Defer only a parsed options dialog. The file window is already
++            // free for the active dialog's own controls (cover, profile, …).
++            if app.ui.dialog.is_some() {
++                let uid = app.session.active().ok_or("Open a document first.")?.uid;
++                app.services.pending_import = Some((uid, options));
++            } else {
++                app.ui.dialog = Some(options);
++            }
 +            Ok(Value::Null)
 +        });
 +    }
@@ -563,15 +600,17 @@ index 2b19770..8c32fbc 100644
              }
              crate::rtl::label(ui, egui::RichText::new(format!("{first}–{}", first + pages.saturating_sub(1))).size(10.5).color(t.text_dim));
 diff --git a/crates/ui-egui/src/services.rs b/crates/ui-egui/src/services.rs
-index 8fe521a..265d79f 100644
+index 8fe521a..bf7f494 100644
 --- a/crates/ui-egui/src/services.rs
 +++ b/crates/ui-egui/src/services.rs
-@@ -57,6 +57,8 @@ pub type Inbox = std::sync::Arc<std::sync::Mutex<Vec<ImportedFile>>>;
+@@ -57,6 +57,10 @@ pub type Inbox = std::sync::Arc<std::sync::Mutex<Vec<ImportedFile>>>;
  /// app asks for them itself and the host shows them (`DesignApp::show_file_dialogs`).
  #[derive(Default)]
  pub struct Services {
 +    #[cfg(target_arch = "wasm32")]
 +    pub file_window: crate::file_window::FileWindow<crate::DesignApp>,
++    #[cfg(target_arch = "wasm32")]
++    pub pending_import: Option<(u64, crate::dialogs::Dialog)>,
      pub read: Option<ReadFn>,
      pub write: Option<WriteFn>,
      /// Asynchronous open dialog for a purpose (`open`, `place`); the chosen file arrives later
