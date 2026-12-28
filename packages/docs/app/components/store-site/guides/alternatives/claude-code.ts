@@ -218,14 +218,16 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         {
           src: "/store-preview/guides/claude-code/codex-session.webp?v=caafcaf736",
           alt: "Codex CLI reports that all four tests passed after adding a test for two hikes.",
-          caption: "“Test summary() with two hikes.” Codex added the test and ran all four.",
+          caption:
+            "“Test summary() with two hikes.” Codex added the test and ran all four.",
           width: 1280,
           height: 800,
         },
         {
           src: "/store-preview/guides/claude-code/codex-change.webp?v=60fda07a4f",
           alt: "Codex CLI shows the proposed change to display miles next to kilometers and waits for approval.",
-          caption: "“Add miles to formatDistance().” You can check the lines before you approve the edit.",
+          caption:
+            "“Add miles to formatDistance().” You can check the lines before you approve the edit.",
           width: 1280,
           height: 800,
         },
