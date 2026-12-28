@@ -138,12 +138,12 @@
       "t": "**Lo sin conexión aguantó, y volver a pegar funciona.** Con la red cortada, el mismo pasaje salió palabra por palabra igual en Linux. Ctrl+Alt+V pegó de nuevo el último dictado, una copia por pulsación."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "abf539864bd0",
-      "t": "**Se equivocó en el nombre cada vez.** Nuestra voz sintética dice Priya como pree-ya, y Hex escribió variantes de \"Prior\" en cada intento. Añadir Priya Nair a su lista de vocabulario no cambió la repetición. Algunas palabras también recibieron mayúsculas extrañas."
+      "h": "26804420d4b7",
+      "t": "**Se equivocó en el nombre cada vez.** Nuestra voz sintética dice Priya como pree-ya, y Hex escribió variantes de \"Prior\" en cada intento. Añadir Priya Nair a la lista de vocabulario no ayudó. Hex 3.9.1 también tiene un ajuste opcional Sound-alike vocabulary que no probamos."
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
-      "h": "b9ca752bfcb3",
-      "t": "**Un nuevo párrafo hablado se queda en palabras.** \"New paragraph\" se escribió en lugar de empezar un nuevo párrafo."
+      "h": "b11a0f9c4450",
+      "t": "**Hex escribió “new paragraph” en nuestra prueba.** Para convertir esas palabras en un salto de párrafo, activa Spoken formatting en Labs."
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
       "h": "a7c8e4f0db64",
@@ -442,12 +442,12 @@
       "t": "Wispr Flow siempre transcribe en la nube. Hex descarga su modelo en la primera ejecución y luego transcribe en tu máquina. Handy funciona totalmente sin conexión. Los modelos locales de OpenWhispr mantienen el audio en tu dispositivo, y su modo en la nube es opcional. En nuestra prueba en Linux cada app gratuita sacó el mismo pasaje sin conexión igual que en línea."
     },
     "cmp:wispr-flow:row:cleanup.note": {
-      "h": "41da16f04864",
-      "t": "Wispr Flow formatea con la app y el cuadro de texto que rodean tus palabras. Hex eliminó \"um\" y \"you know\" al dictar en Linux y convirtió \"one thousand two hundred forty dollars\" en $1,240, pero una instrucción hablada de nuevo párrafo se quedó como palabras; en una prueba de archivo en Mac esas mismas muletillas se quedaron. Handy eliminó \"um\" pero conservó \"you know\" en nuestra prueba en Linux; su puntuación varió entre intentos de la misma grabación y faltaban los puntos finales. La limpieza de OpenWhispr está desactivada por defecto, así que \"um\" y \"you know\" se quedaron en nuestra prueba en Linux; su puntuación estaba presente pero una frase se dividió en el sitio equivocado."
+      "h": "059eb6bc1316",
+      "t": "Wispr Flow formatea con la app y el cuadro de texto que rodean tus palabras. Hex eliminó \"um\" y \"you know\" al dictar en Linux y convirtió \"one thousand two hundred forty dollars\" en $1,240, pero escribió las palabras “new paragraph”. Hex 3.9.1 tiene un interruptor de Spoken formatting en Labs, desactivado por defecto. En una prueba de archivo en Mac esas mismas muletillas se quedaron. Handy eliminó \"um\" pero conservó \"you know\" en nuestra prueba en Linux; su puntuación varió entre intentos de la misma grabación y faltaban los puntos finales. La limpieza de OpenWhispr está desactivada por defecto, así que \"um\" y \"you know\" se quedaron en nuestra prueba en Linux; su puntuación estaba presente pero una frase se dividió en el sitio equivocado."
     },
     "cmp:wispr-flow:row:vocabulary.note": {
-      "h": "87e792b6fce4",
-      "t": "Wispr Flow puede añadir automáticamente a su diccionario las palabras que corriges. Hex tiene una lista de vocabulario; añadir Priya Nair no cambió nuestra repetición en Linux, donde la pronunciación de la voz sintética siguió saliendo mal. Handy tiene una lista de palabras personalizadas; añadir Priya Nair tampoco corrigió el nombre en nuestra repetición en Linux. OpenWhispr tiene un diccionario, pero sus fabricantes dicen que el modelo predeterminado Ribbon 1 no puede usarlo para dictar, así que las palabras añadidas no cambiaron nuestro resultado."
+      "h": "9d9a0b2d4e2b",
+      "t": "Wispr Flow puede añadir automáticamente a su diccionario las palabras que corriges. Añadir Priya Nair a la lista de vocabulario de Hex no arregló el nombre en Linux. Su ajuste opcional Sound-alike vocabulary está desactivado por defecto y no lo hemos probado. Handy tiene una lista de palabras personalizadas; añadir Priya Nair tampoco corrigió el nombre en nuestra repetición en Linux. OpenWhispr tiene un diccionario, pero sus fabricantes dicen que el modelo predeterminado Ribbon 1 no puede usarlo para dictar, así que las palabras añadidas no cambiaron nuestro resultado."
     },
     "cmp:wispr-flow:row:translate.note": {
       "h": "e113eafb39a5",
@@ -482,8 +482,8 @@
       "t": "**Pegó en el cursor y eliminó nuestras muletillas.** En nuestra prueba en Linux Hex entregó texto en un documento en blanco y un borrador sin enviar, quitó \"um\" y \"you know\", y siguió funcionando igual sin conexión."
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "c77743198fda",
-      "t": "**Escribió mal el nombre cada vez en Linux.** Nuestra voz sintética dice Priya como pree-ya, añadir el nombre a su vocabulario no cambió nada, y un nuevo párrafo hablado permaneció como palabras."
+      "h": "0a08d18cf72b",
+      "t": "**Hex entendió mal Priya en Linux**, incluso con el nombre en su vocabulario. No hemos comprobado si su coincidencia opcional por sonido similar ayuda."
     },
     "cmp:wispr-flow:fb[1].take": {
       "h": "d5cb569f5a9d",

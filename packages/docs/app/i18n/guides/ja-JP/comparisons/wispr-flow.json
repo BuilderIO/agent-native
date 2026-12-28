@@ -138,12 +138,12 @@
       "t": "**オフラインでも維持され、再貼り付けも動作します。** ネットワークを切断しても、Linux では同じ文章が単語ごとに同じ内容で出力されました。Ctrl+Alt+V は直前の音声入力を再び貼り付け、1回の押しで1コピーでした。"
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "abf539864bd0",
-      "t": "**名前を毎回間違えました。** 合成音声は Priya を pree-ya と発音し、Hex は毎回の試行で「Prior」のバリアントと書きました。語彙リストに Priya Nair を追加しても再テストは変わりませんでした。一部の単語は妙な大文字にもなりました。"
+      "h": "26804420d4b7",
+      "t": "**名前を毎回間違えました。** 合成音声は Priya を pree-ya と発音し、Hex は毎回の試行で「Prior」のバリアントと書きました。語彙リストに Priya Nair を追加しても効果はありませんでした。Hex 3.9.1 にはテストしていないオプションの Sound-alike vocabulary 設定もあります。"
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
-      "h": "b9ca752bfcb3",
-      "t": "**「new paragraph」と話しても言葉のままになります。** 「New paragraph」は新しい段落を開始せずにテキストとして入力されました。"
+      "h": "b11a0f9c4450",
+      "t": "**テストで Hex は「new paragraph」と入力しました。** これらの言葉を段落の区切りにするには、Labs で Spoken formatting を有効にします。"
     },
     "alt:wispr-flow:app:hex.rev.bad[2]": {
       "h": "a7c8e4f0db64",
@@ -442,12 +442,12 @@
       "t": "Wispr Flow は常にクラウドで文字起こしを行います。Hex は初回実行時にモデルをダウンロードし、その後はあなたのマシンで文字起こしを行います。Handy は完全にオフラインで動作します。OpenWhispr のローカルモデルは音声をデバイスに留め、そのクラウドモードは任意です。私たちの Linux テストでは、無料アプリのそれぞれがオンラインと同じ文章をオフラインでも出力しました。"
     },
     "cmp:wispr-flow:row:cleanup.note": {
-      "h": "41da16f04864",
-      "t": "Wispr Flow はあなたの言葉周囲のアプリとテキストボックスに合わせて整形します。Hex は Linux で音声入力したときに「um」と「you know」を取り除き、「one thousand two hundred forty dollars」を $1,240 にしましたが、話された新しい段落の指示は言葉として残りました。Mac ファイルテストでは同じフィラーは残りました。Handy は私たちの Linux テストで「um」を取り除きましたが「you know」を残し、句読点は同じ録音の試行ごとにばらつき、文末の句点は欠けていました。OpenWhispr のクリーンアップはデフォルトでオフのため、私たちの Linux テストでは「um」と「you know」が残りました。句読点はありましたが、1文が誤った場所で分割されました。"
+      "h": "059eb6bc1316",
+      "t": "Wispr Flow はあなたの言葉周囲のアプリとテキストボックスに合わせて整形します。Hex は Linux で音声入力したときに「um」と「you know」を取り除き、「one thousand two hundred forty dollars」を $1,240 にしましたが、「new paragraph」という言葉を入力しました。Hex 3.9.1 には Labs に Spoken formatting スイッチがあり、デフォルトでオフになっています。Mac ファイルテストでは同じフィラーは残りました。Handy は私たちの Linux テストで「um」を取り除きましたが「you know」を残し、句読点は同じ録音の試行ごとにばらつき、文末の句点は欠けていました。OpenWhispr のクリーンアップはデフォルトでオフのため、私たちの Linux テストでは「um」と「you know」が残りました。句読点はありましたが、1文が誤った場所で分割されました。"
     },
     "cmp:wispr-flow:row:vocabulary.note": {
-      "h": "87e792b6fce4",
-      "t": "Wispr Flow は修正した単語を自動的に辞書に追加できます。Hex には語彙リストがあります。私たちの Linux 再テストでは Priya Nair を追加しても変わらず、合成音声の発音は依然として誤りました。Handy にはカスタムワードリストがあります。私たちの Linux 再テストでも Priya Nair を追加しても名前は修正されませんでした。OpenWhispr には辞書がありますが、開発者によればデフォルトの Ribbon 1 モデルは音声入力にそれを使えないため、追加した単語は結果を変えませんでした。"
+      "h": "9d9a0b2d4e2b",
+      "t": "Wispr Flow は修正した単語を自動的に辞書に追加できます。Hex の語彙リストに Priya Nair を追加しても Linux で名前は修正されませんでした。オプションの Sound-alike vocabulary 設定はデフォルトでオフになっており、テストしていません。Handy にはカスタムワードリストがあります。私たちの Linux 再テストでも Priya Nair を追加しても名前は修正されませんでした。OpenWhispr には辞書がありますが、開発者によればデフォルトの Ribbon 1 モデルは音声入力にそれを使えないため、追加した単語は結果を変えませんでした。"
     },
     "cmp:wispr-flow:row:translate.note": {
       "h": "e113eafb39a5",
@@ -482,8 +482,8 @@
       "t": "**カーソル位置に貼り付け、フィラー言葉を取り除きました。** 私たちの Linux テストでは Hex が空白のドキュメントと未送信の下書きにテキストを届け、「um」と「you know」を取り除き、オフラインでも同じように動作し続けました。"
     },
     "cmp:wispr-flow:fb[1].miss": {
-      "h": "c77743198fda",
-      "t": "**Linux では毎回名前を間違えました。** 合成音声は Priya を pree-ya と言い、名前をその語彙に追加しても何も変わらず、音声で話した新しい段落は単語のまま残りました。"
+      "h": "0a08d18cf72b",
+      "t": "**Linux では Hex は Priya を聞き間違えました。** 語彙にその名前が含まれていても同様でした。オプションの sound-alike マッチングが役立つかどうかは確認していません。"
     },
     "cmp:wispr-flow:fb[1].take": {
       "h": "d5cb569f5a9d",

@@ -723,6 +723,18 @@
     "rev:shotcut:quickTake": {
       "h": "69af6acb4271",
       "t": "Wähle **Shotcut** für Videos, die du selbst fertigstellst. Behalte Premiere zum Umschalten zwischen Kameraeinstellungen in einem Multicam-Schnitt."
+    },
+    "rev:shotcut:qa[6][0]": {
+      "h": "e64637cac87d",
+      "t": "Kann ein Skript oder ein KI-Assistent meine Shotcut-Timeline bearbeiten?"
+    },
+    "rev:shotcut:qa[6][1]": {
+      "h": "855a7fe2ea5f",
+      "t": "**Nur in der frühen Vorschau von Shotcut 27.1.** Das Coproducer-Panel kann Skripte ausführen, und Sie können einen KI-Assistenten das geöffnete Projekt bearbeiten lassen. Sie können diese Bearbeitungen rückgängig machen. Wir haben 26.11.15 getestet und die Vorschau nicht ausprobiert."
+    },
+    "rev:shotcut:qa[6][2]": {
+      "h": "8d643d6c1704",
+      "t": "Shotcuts Ankündigung der 27.1-Vorschau"
     }
   }
 }

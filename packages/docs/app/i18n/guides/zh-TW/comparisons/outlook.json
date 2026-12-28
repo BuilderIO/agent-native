@@ -61,12 +61,8 @@
       "t": "離開 Outlook 你會失去什麼？"
     },
     "alt:outlook:orig.rev.qa[0].a": {
-      "h": "36ee908fa74d",
-      "t": "**主要是能省下點擊的捷徑。**MailCraft 沒有快速步驟，所以一鍵就能跑完的工作會變成好幾步，我們在 Thunderbird 也沒有找到一鍵等效功能。MailCraft 沒有自動的專注收件匣，Thunderbird 則靠你自己設定的篩選器。切換前，請先手動試做這些工作幾天。"
-    },
-    "alt:outlook:orig.rev.qa[0].sources[0]": {
-      "h": "33c0973e5020",
-      "t": "MailCraft 缺失功能清單"
+      "h": "48cb2f5e4c3f",
+      "t": "**主要是能省下點擊的捷徑。**MailCraft 沒有 Quick Steps。在 Thunderbird 中，Quick Steps 附加元件讓您可以一鍵組合多個動作（例如複製和封存郵件）。我們尚未試用該附加元件。MailCraft 沒有自動的專注收件匣，Thunderbird 則靠你自己設定的篩選器。切換前，請先手動試做這些工作幾天。"
     },
     "alt:outlook:orig.rev.qa[1].q": {
       "h": "220ada3e8f8a",
@@ -607,6 +603,14 @@
     "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
       "h": "6cd49c0652e4",
       "t": "目前無法測試"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[1]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft 缺失功能清單"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "fc263971e9d7",
+      "t": "適用於 Thunderbird 的 Quick Steps"
     }
   }
 }

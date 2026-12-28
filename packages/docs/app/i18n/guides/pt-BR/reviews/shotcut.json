@@ -723,6 +723,18 @@
     "rev:shotcut:quickTake": {
       "h": "69af6acb4271",
       "t": "Escolha o **Shotcut** para vídeos que você termina sozinho. Mantenha o Premiere para alternar entre ângulos de câmera em uma edição multicâmera."
+    },
+    "rev:shotcut:qa[6][0]": {
+      "h": "e64637cac87d",
+      "t": "Um script ou um assistente de IA pode editar minha linha do tempo do Shotcut?"
+    },
+    "rev:shotcut:qa[6][1]": {
+      "h": "855a7fe2ea5f",
+      "t": "**Apenas na prévia inicial do Shotcut 27.1.** Seu painel Coproducer pode executar scripts, e você pode permitir que um assistente de IA edite o projeto aberto. Você pode desfazer essas edições. Nós avaliamos a versão 26.11.15 e não testamos a prévia."
+    },
+    "rev:shotcut:qa[6][2]": {
+      "h": "8d643d6c1704",
+      "t": "Anúncio do Shotcut sobre a prévia do 27.1"
     }
   }
 }
