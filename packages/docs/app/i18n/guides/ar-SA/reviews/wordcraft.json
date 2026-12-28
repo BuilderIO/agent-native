@@ -763,6 +763,10 @@
     "rev:wordcraft:story:reviewing.clip.alt": {
       "h": "c59ef350ee6b",
       "t": "محرر WordCraft على الويب في تبويب المراجعة يقبل تعديلات متعقبة في عقد إيجار استوديو خيالي بحيث تقرأ الرسوم $850 شهريًا بينما تبقى علامات مراجع آخر وتعليقه، ثم يتراجع إلى التعديلات المتعقبة الأصلية"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "WordCraft على الويب 0.21.0 مع تقرير Winter Light Archive خيالي حيث يبني References ثم Table of Contents قائمة محتويات Automatic Table 1 من العناوين في أعلى المستند، ثم يزيل التراجع القائمة ويعيد العرض البدئي"
     }
   }
 }

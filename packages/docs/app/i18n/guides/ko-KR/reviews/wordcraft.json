@@ -763,6 +763,10 @@
     "rev:wordcraft:story:reviewing.clip.alt": {
       "h": "c59ef350ee6b",
       "t": "WordCraft 웹 편집기의 Review 탭에서 가상의 스튜디오 임대 계약서에 대한 변경 내용 추적 편집을 수락하여 요금이 월 $850로 표시되며 다른 검토자의 표시와 댓글이 그대로 남아 있다가, 원래의 변경 내용 추적 상태로 되돌립니다"
+    },
+    "rev:wordcraft:story:long-documents.clip.alt": {
+      "h": "40d9ecb51e45",
+      "t": "가상의 Winter Light Archive Report가 있는 WordCraft 웹 0.21.0에서 References와 Table of Contents가 문서 상단 제목들로 Automatic Table 1 목차를 만들고, 실행 취소하면 사라져 시작 화면으로 돌아갑니다"
     }
   }
 }

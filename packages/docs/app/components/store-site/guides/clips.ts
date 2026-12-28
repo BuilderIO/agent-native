@@ -362,6 +362,15 @@ export const codeServerOpenFiles: StudyClip = {
   alt: "code-server 4.151.0 loopback with six open shop-app tabs where Command-P Quick Open lists every open file and typing .test narrows it to cart.test.ts and tax.test.ts, then Escape and clicking cart.ts restores the starting tabs",
 };
 
+export const wordcraftLongDocuments: StudyClip = {
+  src: "/store-preview/guides/wordcraft/wordcraft-long-documents.mp4?v=0ebc57c9ec",
+  poster:
+    "/store-preview/guides/wordcraft/wordcraft-long-documents.webp?v=2be8dab791",
+  width: 1280,
+  height: 800,
+  alt: "WordCraft web 0.21.0 with a fictional Winter Light Archive Report where References and Table of Contents builds an Automatic Table 1 contents list from the headings at the top of the document, then undoing removes it back to the starting view",
+};
+
 export const wordcraftItalic: StudyClip = {
   src: "/store-preview/guides/word/wordcraft-italic-clip.mp4?v=e7ce7f8907",
   poster: "/store-preview/guides/word/wordcraft-italic-clip.webp?v=293d13e80b",
