@@ -93,8 +93,8 @@
       "t": "Für Cloud-Aufgaben erhält Conductor die halbe Punktzahl. Dafür ist mindestens ein Pro-Tarif erforderlich."
     },
     "rev:t3:method[1][0]": {
-      "h": "a390f38003ce",
-      "t": "Wir haben T3 Code 0.1.17 (Beta) und Conductor 0.107.2 im Dezember 2026 verglichen. Unsere Angaben zu beiden Apps stammen aus der Dokumentation ihrer Entwickler und von Menschen, die sie nutzen.\n\nFür diesen Test haben wir ein Bild des Nachrichtenfelds von T3 Code aufgenommen und die App gegen Conductor gemessen. Ein separater, skriptgesteuerter Test dazu, wie die App einen fehlgeschlagenen Bearbeitungsschritt behebt, steht auf unserer Methodenseite und zählt hier nicht dazu.\n\nEin kostenloses Conductor-Konto haben wir nur für den Geschwindigkeitstest verwendet."
+      "h": "fbb3e46596af",
+      "t": "Wir haben T3 Code 0.1.17 (Beta) und Conductor 0.107.2 im Dezember 2026 verglichen. Unsere Angaben zu beiden Apps stammen aus der Dokumentation ihrer Entwickler und von Menschen, die sie nutzen.\n\nFür diesen Test haben wir ein Bild des Nachrichtenfelds von T3 Code aufgenommen und die App gegen Conductor gemessen. Ein separater, skriptgesteuerter Test dazu, wie die App einen fehlgeschlagenen Bearbeitungsschritt behebt, steht auf unserer Methodenseite und zählt hier nicht dazu.\n\nFür den Geschwindigkeitstest haben wir ein kostenloses Conductor-Konto verwendet. Am 27. Dezember haben wir in einem neuen Profil auch den Verlaufsimport von T3 Code ausprobiert. Der importierte Codex-Chat erinnerte sich an ein Codewort aus der Zeit vor dem Wechsel. Claude-Code-Chats aus Conductor haben wir nicht getestet."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -113,8 +113,8 @@
       "t": "Können Sie Ihre Conductor-Projekte zu T3 Code übernehmen?"
     },
     "rev:t3:compat.body": {
-      "h": "ca8b811731cf",
-      "t": "**Schließen Sie wichtige Unterhaltungen in Conductor ab, bevor Sie wechseln.** Wenn Sie einen Claude-Code- oder Codex-Chat von Ihrem Computer importieren, senden Sie dem Agenten alle Anhänge erneut."
+      "h": "a9198d8602fd",
+      "t": "**Beenden Sie Conductor, bevor Sie einen importierten Codex-Chat fortsetzen.** Solange Conductor geöffnet war, nahm Codex unsere nächste Nachricht nicht an. Wenn Sie einen Claude-Code- oder Codex-Chat von Ihrem Computer importieren, senden Sie dem Agenten alle Anhänge erneut."
     },
     "rev:t3:compat.evidence": {
       "h": "20949017b7d1",
@@ -153,12 +153,12 @@
       "t": "**T3 Code kann sie laut eigener Aussage von Ihrem Computer importieren.**"
     },
     "rev:t3:compat.table.row[2].c[0]": {
-      "h": "b717b8284ec0",
-      "t": "Test nur mit Conductor-Anmeldung"
+      "h": "deb0147a950c",
+      "t": "Teilweise"
     },
     "rev:t3:compat.table.row[2].c[1]": {
-      "h": "235bf1e7ee13",
-      "t": "Wir konnten nicht bestätigen, ob T3 Code eine in Conductor gestartete Unterhaltung finden kann."
+      "h": "73950edccff2",
+      "t": "Wir haben einen unvollendeten Codex-Chat importiert. Nachdem wir Conductor beendet hatten, konnten wir ihn in T3 Code fortsetzen. Prompt, Antwort, Modell, Ordner und Branch wurden übernommen. Der laufende Befehl, der abgebrochene Status und die Einstellung „High“ für den Aufwand wurden nicht übernommen. T3 Code zeigte Conductors versteckte Anweisungen als unsere eigenen Nachrichten an und verwendete sie als Chat-Titel."
     },
     "rev:t3:story:copies.heading": {
       "h": "a063779bf693",
