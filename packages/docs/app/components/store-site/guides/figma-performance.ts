@@ -99,11 +99,11 @@ export const figmaViewingTrial: Trial = {
   apart: true,
   fullGroup: true,
   platform: "mac",
-  scope: "Viewing only · Three rounds on one Mac · December 27, 2026",
+  scope: "Viewing only · Five rounds on one Mac · December 27, 2026",
   summary:
     "**FigCraft opened a local design in less than half the time Figma took online.** Figma’s signed-out Community preview had to wait for the network. Only viewing counts toward these grades.\n\nWith a Figma account, moving a frame with the keyboard was faster in Figma. Zooming felt about the same. FigCraft opened the saved design faster, helped by a local file and an editor that was already open.",
   method:
-    "We used Chrome 159 on an M4 Mac with 16 GB of memory. We opened the USWDS Design Kit Beta with the browser cache off. In FigCraft 0.20.0 we dropped in the local file and dismissed the import report. We switched between four matching pages 20 times and zoomed in and out five times on the same color swatches. We timed 20 page changes and 10 zoom actions until the canvas updated. Figma scored 74.89, just below a B. Leaving out one round at a time gave 74.28 to 75.31, a C or a B. The apps fit the pages differently. FigCraft’s page switching varied by 36% between rounds. We kept all three.\n\nSigned-in editing, not graded: on a Mac mini with M2 Pro, Figma was faster at moving a frame seven times with the keyboard (2.71 seconds against FigCraft’s 4.96). Zooming seven times was level (2.36 and 2.43 seconds). FigCraft opened a saved design in 0.66 seconds against Figma’s 2.41, partly because its file was on the Mac and its editor was already loaded, while Figma loaded from the cloud.",
+    "We used Chrome 159 on an M4 Mac with 16 GB of memory. We opened the USWDS Design Kit Beta with the browser cache off. In FigCraft 0.20.0 we dropped in the local file and dismissed the import report. We switched between four matching pages 20 times and zoomed in and out five times on the same color swatches. We timed 20 page changes and 10 zoom actions until the canvas updated. Figma scored 74.22, just below a B. Leaving out one round at a time gave 72.61 to 74.60, a C every time. The apps fit the pages differently. FigCraft’s page switching varied by 36% between rounds. We kept all five.\n\nSigned-in editing, not graded: on a Mac mini with M2 Pro, Figma was faster at moving a frame seven times with the keyboard (2.71 seconds against FigCraft’s 4.96). Zooming seven times was level (2.36 and 2.43 seconds). FigCraft opened a saved design in 0.66 seconds against Figma’s 2.41, partly because its file was on the Mac and its editor was already loaded, while Figma loaded from the cloud.",
   gradeNotes: {
     Figma:
       "Figma’s grade covers viewing a 59-page design in its signed-out online preview. Opening includes the network wait. FigCraft opened the same file locally. Signed-in editing doesn’t count toward the grade.",
@@ -119,20 +119,29 @@ export const figmaViewingTrial: Trial = {
       tasks: [
         {
           task: "Open the 59-page design",
-          ms: [4950.627685546875, 4680.677734375, 4799.15869140625],
-          rounds: [1, 2, 3],
+          ms: [
+            4950.627685546875, 4680.677734375, 4799.15869140625, 5600.653,
+            6045.976,
+          ],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Switch pages 20 times",
           actions: 20,
-          ms: [2217.786376953125, 2245.747314453125, 2185.59423828125],
-          rounds: [1, 2, 3],
+          ms: [
+            2217.786376953125, 2245.747314453125, 2185.59423828125, 1834.646,
+            1846.374,
+          ],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Zoom in and out five times",
           actions: 10,
-          ms: [1383.677978515625, 1363.997314453125, 1329.275634765625],
-          rounds: [1, 2, 3],
+          ms: [
+            1383.677978515625, 1363.997314453125, 1329.275634765625, 1407.656,
+            1350.963,
+          ],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },
@@ -141,20 +150,29 @@ export const figmaViewingTrial: Trial = {
       tasks: [
         {
           task: "Open the 59-page design",
-          ms: [1880.720458984375, 1933.2578125, 1915.771240234375],
-          rounds: [1, 2, 3],
+          ms: [
+            1880.720458984375, 1933.2578125, 1915.771240234375, 1924.094,
+            1932.564,
+          ],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Switch pages 20 times",
           actions: 20,
-          ms: [905.29541015625, 597.639404296875, 927.474365234375],
-          rounds: [1, 2, 3],
+          ms: [
+            905.29541015625, 597.639404296875, 927.474365234375, 915.606,
+            889.739,
+          ],
+          rounds: [1, 2, 3, 4, 5],
         },
         {
           task: "Zoom in and out five times",
           actions: 10,
-          ms: [1774.9296875, 1704.302001953125, 1748.181396484375],
-          rounds: [1, 2, 3],
+          ms: [
+            1774.9296875, 1704.302001953125, 1748.181396484375, 1768.455,
+            1701.774,
+          ],
+          rounds: [1, 2, 3, 4, 5],
         },
       ],
     },

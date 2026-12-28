@@ -5,8 +5,10 @@ export const browserTrial: Trial = {
   platform: "mac",
   timesOnly: ["Chromium"],
   gradeNotes: {
+    "Google Chrome":
+      "A close call. Chrome scored 50.5 in our first test, just enough for a C. In a second test on December 27 it scored 49.8, just under the line.",
     Firefox:
-      "Firefox’s grade comes from a separate Linux test with Brave, Zen and Chromium. Brave and Zen keep their Mac grades.",
+      "Firefox’s grade covers the second Mac test with Chrome and Zen. Chrome, Brave and Zen keep their grades from the first one.",
   },
   summary:
     "**Zen drew a page of thumbnails much faster than Chrome or Brave**, and finished the long manual and large table first too. Chrome and Brave were close on all three jobs.",
@@ -94,10 +96,84 @@ export const browserPerformance = {
   },
 };
 
+export const firefoxMacTrial: Trial = {
+  platform: "mac",
+  fullGroup: true,
+  graded: true,
+  timesOnly: ["Google Chrome", "Zen"],
+  summary:
+    "Firefox and Zen were about equally fast. Both finished all three jobs sooner than Chrome, and drew a page of thumbnails about four times as fast.",
+  method:
+    "December 27, 2026 · We ran Chrome 159.0.8154.113, Firefox 162.0.2 and Zen 1.28b on one Mac mini (M4, 10 cores, 16 GB of memory), in new signed-out profiles. Each browser went first once in three rounds. A script opened our local test page in each browser and left it alone while the clock ran. We checked a picture of every result. The times don’t cover starting a browser, loading websites or switching tabs.",
+  source:
+    "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/browsers-1227/README.md",
+  images: [],
+  runs: [
+    {
+      app: "Google Chrome",
+      tasks: [
+        {
+          task: "Open a manual with 36,000 entries and jump to the end",
+          ms: [1269.3, 1274.1, 1272.4],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Search and sort 2.4 million stock records into a table",
+          ms: [1615.1, 1622, 1625.8],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Draw 3,072 pictures as one sheet of thumbnails",
+          ms: [2192.8, 2162.4, 2158.6],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Firefox",
+      tasks: [
+        {
+          task: "Open a manual with 36,000 entries and jump to the end",
+          ms: [731, 724, 740],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Search and sort 2.4 million stock records into a table",
+          ms: [948, 942, 950],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Draw 3,072 pictures as one sheet of thumbnails",
+          ms: [534, 541, 537],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+    {
+      app: "Zen",
+      tasks: [
+        {
+          task: "Open a manual with 36,000 entries and jump to the end",
+          ms: [723, 735, 726],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Search and sort 2.4 million stock records into a table",
+          ms: [952, 958, 964],
+          rounds: [1, 2, 3],
+        },
+        {
+          task: "Draw 3,072 pictures as one sheet of thumbnails",
+          ms: [544, 535, 543],
+          rounds: [1, 2, 3],
+        },
+      ],
+    },
+  ],
+};
 export const firefoxLinuxTrial: Trial = {
   platform: "linux",
   fullGroup: true,
-  graded: true,
   timesOnly: ["Brave", "Zen", "Chromium"],
   summary:
     "On Linux, Firefox matched Zen closely on all three jobs. Brave and Chromium took longer on each one. Chrome, Brave and Zen keep their Mac grades above.",

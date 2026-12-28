@@ -197,13 +197,6 @@ export const gradeReasons: Partial<
     DbGate: {},
   },
   "alternatives/dbdiagram-io": {
-    "dbdiagram.io": {
-      Performance: {
-        sentence:
-          "We’re timing dbdiagram.io again. Our first test stopped the clock before the page was ready to use.",
-        status: "Not graded",
-      },
-    },
     drawDB: {
       Compatibility: {
         sentence:
@@ -1073,13 +1066,6 @@ export const gradeReasons: Partial<
     },
   },
   "reviews/drawdb": {
-    "dbdiagram.io": {
-      Performance: {
-        sentence:
-          "We’re timing dbdiagram.io again. Our first test stopped the clock before the page was ready to use.",
-        status: "Not graded",
-      },
-    },
     drawDB: {
       Compatibility: {
         sentence:
