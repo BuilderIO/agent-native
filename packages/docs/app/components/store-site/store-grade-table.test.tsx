@@ -2067,6 +2067,9 @@ it("pins every generated separate-tests note across comparisons and reviews and 
     powerpoint:
       "PowerPoint’s grade compares it with DeckCraft’s Mac app. Google Slides’ grade compares it with DeckCraft’s web edition on a 465-slide deck. You can’t compare the two grades directly.",
     warp: "Speed grades here come from two separate tests, so they can’t all be compared with each other. Warp appears in both tests; its grade comes from the one with Ghostty.",
+    // oracle-change: The three-app test is separate from the main pair grades.
+    pixelmator:
+      "The table compares Pixelmator Pro with Compositor on one file and PhotoCraft with Compositor on another. The M5 test below uses the same file for all three and doesn’t affect Overall.",
     "google-chrome":
       "Speed grades here come from two separate tests, so they can’t all be compared with each other. Google Chrome appears in both tests; its grade comes from the one with Brave.",
     datagrip:

@@ -1356,7 +1356,7 @@ export const gradeReasons: Partial<
     "Microsoft PowerPoint": {
       Performance: {
         sentence:
-          "In our PowerPoint trial, two of the three jobs were too quick to time reliably.",
+          "We only timed moving between slides in PowerPoint and Open Slide, which was too quick to grade. PowerPoint’s speed grade is in our [PowerPoint comparison](/apps/alternatives/powerpoint/#performance).",
         status: "Not graded",
       },
     },
