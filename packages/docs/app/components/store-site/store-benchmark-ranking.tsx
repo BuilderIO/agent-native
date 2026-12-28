@@ -62,7 +62,7 @@ const text = {
   noScore: "No score",
   compared: "Compared with ",
   months:
-    "Development is the share of recent months with a release. Each app’s page shows its months.",
+    "Development is the share of recent months with a release. An open source app with a stable release in the past year gets at least a B. Each app’s page shows its months.",
   overall: "{{n}} overall",
   testedMeans:
     "Apps enter the rankings once we've tested at least " +
