@@ -85,9 +85,11 @@ export const substance3dPainterLinuxTrial: Trial = {
   ],
 };
 
+const macSummary =
+  "**TextureCraft created a project and baked its maps sooner than Substance 3D Painter.** Painter exported the textures in about half the time.";
+
 export const substance3dPainterPerformance = {
-  summary:
-    "**TextureCraft created a project and baked its maps sooner than Substance 3D Painter.** Painter exported the textures in about half the time.",
+  summary: macSummary,
   method:
     "We ran the Mac apps of Substance 3D Painter 12.2.1 and TextureCraft 0.7.4 on one Mac mini with an Apple M4 chip, 16 GB of memory and macOS 26.6.2, on December 27, 2026. We made a test sphere with three texture sets. The low-detail model has 12,288 faces and the high-detail one 589,824. The jobs were creating a project at 4,096 pixels from the low-detail model, baking the normal, ambient occlusion and curvature maps of all three sets at 4,096 pixels without anti-aliasing, and exporting 18 PNG files at 4,096 pixels and 8 bits. We closed and reopened each app before every job. Each clock starts at the press that starts the job and stops at the last change on screen, or, for the export, when the last file is written and the app shows it has finished, whichever is later. We alternated which app went first and used the middle time for each job. Baking ran three rounds. The other two jobs ran five, because Painter’s times varied by more than 15%. Each app gets a tenth of a second per job without a deduction.",
   limits:
