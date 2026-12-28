@@ -535,6 +535,10 @@
     "rev:comfyui:story:one-area.b[3].t[0]": {
       "h": "6b67c10d7bb6",
       "t": "El flujo de trabajo anterior usa el inpainting con SD 1.5 en tu propio ordenador. Para tener más control sobre la forma de un reemplazo, un modelo de control puede seguir un contorno o una pose. No hemos probado ese paso adicional."
+    },
+    "rev:comfyui:story:recipe-in-picture.clip.alt": {
+      "h": "6e692895487e",
+      "t": "El lienzo en blanco de ComfyUI donde soltar una PNG de flujo de trabajo guardada restaura cuatro nodos conectados (Load Image, Upscale Image, Sharpen Image y Preview Image) con sus ajustes y una vista previa vacía, y luego borrar el flujo de trabajo devuelve el lienzo en blanco"
     }
   }
 }

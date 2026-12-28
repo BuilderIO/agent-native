@@ -535,6 +535,10 @@
     "rev:comfyui:story:one-area.b[3].t[0]": {
       "h": "6b67c10d7bb6",
       "t": "Le workflow ci-dessus utilise l'inpainting SD 1.5 sur votre propre ordinateur. Pour plus de contrôle sur la forme d'un remplacement, un modèle de contrôle peut suivre un contour ou une pose. Nous n'avons pas essayé cette étape supplémentaire."
+    },
+    "rev:comfyui:story:recipe-in-picture.clip.alt": {
+      "h": "6e692895487e",
+      "t": "Le canevas vierge de ComfyUI où déposer une PNG de flux de travail enregistrée restaure quatre nœuds connectés (Load Image, Upscale Image, Sharpen Image et Preview Image) avec leurs réglages et un aperçu vide, puis effacer le flux de travail ramène au canevas vierge"
     }
   }
 }

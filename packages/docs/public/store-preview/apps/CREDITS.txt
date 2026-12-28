@@ -3398,3 +3398,7 @@ guides/univer/univer-filter-region.webp
 guides/hyperframes-review/hyperframes-without-code.mp4
 guides/hyperframes-review/hyperframes-without-code.webp
   HyperFrames Studio CLI v0.10.79 local loopback preview of an invented Autumn show title card; the Inspector title edit updates the preview live.
+
+guides/comfyui/comfyui-reopen-workflow.mp4
+guides/comfyui/comfyui-reopen-workflow.webp
+  ComfyUI 1.62.4 CPU on loopback with a synthetic botanical-512.png workflow PNG; dropping it on the canvas restores the connected nodes with their settings.
