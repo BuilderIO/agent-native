@@ -298,6 +298,66 @@ describe("workspace OAuth consent", () => {
     expect(mocks.upsertWorkspaceConnectionGrant).not.toHaveBeenCalled();
   });
 
+  it("upgrades a read-only Zoom connection and its app grant on reconnect", async () => {
+    const provider = getWorkspaceConnectionProvider("zoom");
+    if (!provider) throw new Error("Missing Zoom provider");
+    const requestedScopes = ["user:read:user", "meeting:write:meeting"];
+    const consent = new URL(
+      buildWorkspaceProviderAuthorizationUrl({
+        clientId: "fixture",
+        redirectUri: "https://example.test/callback",
+        state: "fixture",
+        challenge: "fixture",
+        provider,
+        requestedScopes,
+      }),
+    );
+    expect(consent.searchParams.get("scope")).toBe(requestedScopes.join(" "));
+    const accountId = scopedOAuthAccountId(
+      "zoom",
+      email,
+      JSON.stringify([orgId, "zoom-fixture-user"]),
+    );
+    const connectionId = "fixture-connection";
+    const scopes = ["user:read:user"];
+    mocks.listWorkspaceConnections.mockResolvedValue([
+      {
+        id: connectionId,
+        accountId,
+        allowedApps: [],
+        allowedUsers: [email],
+        scopes,
+      },
+    ]);
+    mocks.getWorkspaceConnectionGrant.mockResolvedValue({
+      id: "fixture-grant",
+      appId,
+      connectionId,
+      config: {},
+      credentialRefs: [],
+      scopes,
+    });
+    fetchMock
+      .mockResolvedValueOnce(
+        Response.json({ ...fixture, scope: requestedScopes.join(" ") }),
+      )
+      .mockResolvedValueOnce(Response.json({ id: "zoom-fixture-user" }));
+    await handleWorkspaceProviderOAuthCallback(
+      callbackEvent("zoom", { requestedScopes }),
+      "zoom",
+    );
+    expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith(
+      expect.objectContaining({
+        id: connectionId,
+        accountId,
+        scopes: requestedScopes,
+      }),
+    );
+    expect(mocks.upsertWorkspaceConnectionGrant).toHaveBeenCalledWith(
+      expect.objectContaining({ connectionId, appId, scopes: requestedScopes }),
+    );
+  });
+
   it("exchanges Zoom consent and saves the hosted-recording grant", async () => {
     fetchMock
       .mockResolvedValueOnce(

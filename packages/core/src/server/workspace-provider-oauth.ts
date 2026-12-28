@@ -2282,6 +2282,9 @@ function isPersonalProviderOAuth(
 function defaultAuthorizationScopes(provider: WorkspaceConnectionProvider) {
   if (provider.id === "slack") return SLACK_PUBLIC_HISTORY_OAUTH_SCOPES;
   const scopes = provider.oauth?.scopes ?? [];
+  // Recording integrations must not request meeting creation by default.
+  if (provider.id === "zoom")
+    return scopes.filter((scope) => scope !== "meeting:write:meeting");
   return provider.id === "bigquery"
     ? (provider.oauth?.requiredScopes ?? scopes)
     : scopes;
