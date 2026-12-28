@@ -621,8 +621,8 @@
       "t": "Les deux éditeurs déboguent avec des points d’arrêt. Dans VS Code (OSS), les débogueurs de langage arrivent sous forme d’extensions depuis Open VSX."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "La version de VS Code de Microsoft inclut Copilot. Nous n’avons pas pu confirmer si la version Agent-Native de VS Code (OSS) l’inclut."
+      "h": "3df609c34a19",
+      "t": "La version de VS Code de Microsoft inclut Copilot. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons ouvert le chat et accédé à la connexion GitHub. Nous ne l’avons pas testé une fois connecté."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",

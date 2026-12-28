@@ -621,8 +621,8 @@
       "t": "Beide Editoren debuggen mit Haltepunkten. In VS Code (OSS) kommen Sprach-Debugger als Erweiterungen von Open VSX."
     },
     "rev:code-server:note:ai": {
-      "h": "636e1dcdebf3",
-      "t": "Microsofts VS Code enthält Copilot. Wir konnten nicht bestätigen, ob die Agent-Native-Version von VS Code (OSS) Copilot enthält."
+      "h": "3df609c34a19",
+      "t": "Microsofts VS Code enthält Copilot. VS Code (OSS) in Agent-Native enthält GitHub Copilot. Wir haben den Chat geöffnet und die GitHub-Anmeldung erreicht. Im angemeldeten Zustand haben wir es nicht getestet."
     },
     "rev:code-server:note:predictions": {
       "h": "325340cbf945",

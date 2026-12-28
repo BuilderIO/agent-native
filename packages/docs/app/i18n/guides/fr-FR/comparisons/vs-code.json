@@ -733,8 +733,8 @@
       "t": "VS Code (OSS) les exécute, mais les récupère depuis un catalogue ouvert appelé Open VSX, au lieu de celui de Microsoft. La plupart des extensions populaires s’y trouvent. Zed ne peut pas les exécuter. Cursor utilise aussi Open VSX et remplace certaines extensions Microsoft par les siennes."
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "fca0bc088688",
-      "t": "VS Code inclut Copilot. Zed et Cursor ont leurs propres agents. Nous n’avons pas pu confirmer que Copilot fonctionne dans la version de VS Code (OSS) installée par Get."
+      "h": "63ad92cb9742",
+      "t": "VS Code inclut Copilot. Zed et Cursor ont leurs propres agents. VS Code (OSS) dans Agent-Native inclut GitHub Copilot. Nous avons ouvert le chat et accédé à la connexion GitHub. Nous ne l’avons pas testé une fois connecté."
     },
     "cmp:vs-code:row:predictions.note": {
       "h": "99c9c20102a4",
@@ -773,8 +773,8 @@
       "t": "Vous pouvez modifier les raccourcis dans VS Code, VS Code (OSS), Zed et Cursor. Si vous hébergez vous-même code-server, votre navigateur peut intercepter certains raccourcis. L’installer comme application web dans Chrome vous permet de les récupérer."
     },
     "cmp:vs-code:row:models.note": {
-      "h": "36b976cb053f",
-      "t": "VS Code et Zed vous permettent de changer de modèle. Pour les suggestions dans VS Code (OSS), l’extension gratuite Twinny prend en charge Mistral, DeepSeek et OpenRouter. Cursor permet aussi de changer de modèle, mais l’utilisation des modèles d’autres entreprises dans son agent nécessite un forfait mensuel de $30 ou plus pour les nouveaux forfaits individuels, ainsi que des frais d’utilisation. Les fournisseurs peuvent facturer l’utilisation."
+      "h": "4f319bd2cc09",
+      "t": "VS Code et Zed vous permettent de changer de modèle. Pour les suggestions dans VS Code (OSS), l’extension gratuite Twinny prend en charge Mistral, DeepSeek et OpenRouter. Cursor 3.36.4 nous a demandé de passer à un forfait payant pour obtenir plus de modèles. L’utilisation des modèles d’autres entreprises dans son agent nécessite un forfait mensuel de $30 ou plus pour les nouveaux forfaits individuels, ainsi que des frais d’utilisation. Les fournisseurs peuvent facturer l’utilisation."
     },
     "cmp:vs-code:row:agents.note": {
       "h": "dc1e270c8089",
