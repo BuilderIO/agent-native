@@ -381,8 +381,8 @@
       "t": "Kann Kdenlive eine Person ohne Greenscreen freistellen?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "d98a74e06761",
-      "t": "**Ja, mit einem Tool namens Object Mask.** Klicken Sie die Person an oder ziehen Sie einen Rahmen um sie, um den zu maskierenden Bereich auszuwählen. Eine fertige Freistellung auf dem Mac haben wir nicht überprüft."
+      "h": "754a9251fcdd",
+      "t": "**Ja, mit einem Tool namens Object Mask.** Klicken Sie die Person an oder ziehen Sie einen Rahmen um sie, um den zu maskierenden Bereich auszuwählen. Auf unserem Mac stoppte das Installationsprogramm von Kdenlive 26.12.0 bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab, sodass wir die Freistellung nicht testen konnten."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",

@@ -381,8 +381,8 @@
       "t": "그린 스크린 없이 Kdenlive에서 사람을 배경과 분리할 수 있나요?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "d98a74e06761",
-      "t": "**네, Object Mask라는 도구를 사용하면 됩니다.** 사람을 클릭하거나 주변에 상자를 그려 마스크를 적용할 영역을 선택하세요. Mac에서 완성된 오려내기 결과는 확인하지 않았습니다."
+      "h": "754a9251fcdd",
+      "t": "**네, Object Mask라는 도구를 사용하면 됩니다.** 사람을 클릭하거나 주변에 상자를 그려 마스크를 적용할 영역을 선택하세요. 저희 Mac에서는 Kdenlive 26.12.0 설치 프로그램이 “opencv-python required”에서 멈췄습니다. 다시 시도해도 설정이 끝나지 않아 오려내기를 테스트할 수 없었습니다."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",

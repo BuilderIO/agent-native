@@ -381,8 +381,8 @@
       "t": "Kdenlive 不用绿幕也能抠出人物吗？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "d98a74e06761",
-      "t": "**可以，使用名为 Object Mask 的工具。**点击人物或在人物周围画框，即可选中需要生成遮罩的区域。我们未在 Mac 上验证成品抠像效果。"
+      "h": "754a9251fcdd",
+      "t": "**可以，使用名为 Object Mask 的工具。**点击人物或在人物周围画框，即可选中需要生成遮罩的区域。在我们的 Mac 上，Kdenlive 26.12.0 的安装程序停在了“opencv-python required”。重试后仍未完成配置，因此我们无法测试抠像。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",

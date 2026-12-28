@@ -381,8 +381,8 @@
       "t": "Kdenlive 不用綠幕也能去除人物背景嗎？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "d98a74e06761",
-      "t": "**是的，可以用一個叫 Object Mask 的工具。**點選人物或在人物周圍畫框，即可選取要建立遮罩的區域。我們未在 Mac 上驗證完成的去背結果。"
+      "h": "754a9251fcdd",
+      "t": "**是的，可以用一個叫 Object Mask 的工具。**點選人物或在人物周圍畫框，即可選取要建立遮罩的區域。在我們的 Mac 上，Kdenlive 26.12.0 的安裝程式停在「opencv-python required」。重試後仍未完成設定，因此我們無法測試去背。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",

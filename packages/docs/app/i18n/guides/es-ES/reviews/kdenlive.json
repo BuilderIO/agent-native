@@ -381,8 +381,8 @@
       "t": "¿Puede Kdenlive recortar a una persona sin pantalla verde?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "d98a74e06761",
-      "t": "**Sí, con una herramienta llamada Object Mask.** Haz clic en la persona o dibuja un cuadro alrededor para seleccionar la zona que quieres enmascarar. No verificamos un recorte terminado en Mac."
+      "h": "754a9251fcdd",
+      "t": "**Sí, con una herramienta llamada Object Mask.** Haz clic en la persona o dibuja un cuadro alrededor para seleccionar la zona que quieres enmascarar. En nuestro Mac, el instalador de Kdenlive 26.12.0 se detuvo en «opencv-python required». Reintentarlo no completó la configuración, así que no pudimos probar el recorte."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",
