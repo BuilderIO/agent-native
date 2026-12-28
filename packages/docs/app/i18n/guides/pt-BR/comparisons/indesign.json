@@ -313,8 +313,8 @@
       "t": "Posso abrir meus arquivos antigos do InDesign no Linux?"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "1d574821b296",
-      "t": "**Talvez você precise substituir fontes e reparar o layout.** Testamos um folheto .indd no DesignCraft no Linux. Conseguimos editar o título e salvar uma cópia do DesignCraft, mas faltavam quatro fontes e parte do texto transbordou dos quadros."
+      "h": "add9ef4cd57b",
+      "t": "**O DesignCraft abre alguns arquivos do InDesign no Linux. Talvez você precise substituir fontes e reparar o layout.** Testamos um folheto .indd no DesignCraft no Linux. Conseguimos editar o título e salvar uma cópia do DesignCraft, mas faltavam quatro fontes e parte do texto transbordou dos quadros."
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",

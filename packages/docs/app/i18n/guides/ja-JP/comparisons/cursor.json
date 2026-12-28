@@ -193,8 +193,8 @@
       "t": "VS Code (OSS) ではどんな AI の助けが得られますか？"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "860cf7acbff5",
-      "t": "**GitHub Copilot が組み込まれており、GitHub へのサインインが必要です。** サインイン画面まで到達しましたが、サインイン後の提案やエージェントモードはテストしていません。無料の Twinny 拡張機能も、Mistral、DeepSeek、OpenRouter のキーで提案を提供します。それらのプロバイダーは使用に料金を請求する場合があります。"
+      "h": "381efa891034",
+      "t": "**GitHub Copilot が組み込まれており、GitHub へのサインインが必要です。** GitHub サインイン画面まで到達しましたが、提案やエージェントモードは確認できませんでした。無料の Twinny 拡張機能も、Mistral、DeepSeek、OpenRouter のキーで提案を提供します。それらのプロバイダーは使用に料金を請求する場合があります。"
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",

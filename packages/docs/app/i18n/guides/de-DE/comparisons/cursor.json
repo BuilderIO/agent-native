@@ -193,8 +193,8 @@
       "t": "Welche KI-Hilfe erhalten Sie in VS Code (OSS)?"
     },
     "alt:cursor:app:code-server.rev.qa[0].a": {
-      "h": "860cf7acbff5",
-      "t": "**GitHub Copilot ist integriert und erfordert eine GitHub-Anmeldung.** Wir haben den Anmeldebildschirm erreicht, aber Vorschläge oder den Agentenmodus nach der Anmeldung nicht getestet. Die kostenlose Twinny-Erweiterung bietet ebenfalls Vorschläge mit einem Mistral-, DeepSeek- oder OpenRouter-Schlüssel. Diese Anbieter können die Nutzung berechnen."
+      "h": "381efa891034",
+      "t": "**GitHub Copilot ist integriert und erfordert eine GitHub-Anmeldung.** Wir haben die GitHub-Anmeldung erreicht, konnten aber Vorschläge oder den Agentenmodus nicht verifizieren. Die kostenlose Twinny-Erweiterung bietet ebenfalls Vorschläge mit einem Mistral-, DeepSeek- oder OpenRouter-Schlüssel. Diese Anbieter können die Nutzung berechnen."
     },
     "alt:cursor:app:code-server.rev.qa[0].sources[0]": {
       "h": "8dffc492e80f",

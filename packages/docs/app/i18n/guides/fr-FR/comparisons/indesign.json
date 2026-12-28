@@ -313,8 +313,8 @@
       "t": "Puis-je ouvrir mes anciens fichiers InDesign sous Linux ?"
     },
     "alt:indesign:app:designcraft.rev.qa[2].a": {
-      "h": "1d574821b296",
-      "t": "**Vous devrez peut-être remplacer des polices et corriger la mise en page.** Nous avons essayé un prospectus .indd dans DesignCraft sous Linux. Nous avons pu modifier le titre et enregistrer une copie DesignCraft, mais quatre polices manquaient et du texte débordait de ses cadres."
+      "h": "add9ef4cd57b",
+      "t": "**DesignCraft peut ouvrir certains fichiers InDesign sous Linux. Vous devrez peut-être remplacer des polices et corriger la mise en page.** Nous avons essayé un prospectus .indd dans DesignCraft sous Linux. Nous avons pu modifier le titre et enregistrer une copie DesignCraft, mais quatre polices manquaient et du texte débordait de ses cadres."
     },
     "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
       "h": "938c2f89ebe5",
