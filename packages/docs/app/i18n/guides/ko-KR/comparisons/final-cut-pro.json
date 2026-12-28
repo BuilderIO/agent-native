@@ -1003,6 +1003,14 @@
     "cmp:final-cut-pro:add[1].method": {
       "h": "2a4e098c5e40",
       "t": "2026년 12월 28일 · Mac용 DaVinci Resolve 21.2.2 무료 버전, Shotcut 26.11.15, Kdenlive 26.12.0, Concat 0.2.14와 Desktop 0.2.2425의 Get 빌드에서 받은 FilmCraft 웹 버전(Chrome 159.0.8154.113)을 테스트했습니다. 모두 M2 칩, 16GB 메모리, macOS 26.6.2를 갖춘 Mac 한 대에서 실행했습니다. 가져오기는 다섯 번, 나머지 작업은 세 번 실행했으며 가운데 시간을 사용합니다. Concat의 파일 창에 문제가 생겨 다섯 앱 모두에서 가져오기 2회차를 다시 실행했습니다. 첫 시도를 사용하면 FilmCraft의 가져오기 가운데 시간은 2.27초가 아니라 2.02초입니다. 작업은 44.1kHz 오디오를 요구했지만 Resolve, Concat, FilmCraft는 48kHz로 내보냈고, 내보내기 시간은 그대로 두었습니다. Resolve의 구간 이동은 목표에서 다섯 프레임 이내였습니다. 다른 앱에서는 확인하지 않았습니다. Premiere Pro, Final Cut Pro, CapCut은 이 테스트에 포함되지 않았으며, 이 시간은 어떤 등급도 정하지 않습니다."
+    },
+    "cmp:final-cut-pro:add[1].img[0].alt": {
+      "h": "f7824d7ffc76",
+      "t": "북극 노르웨이 타임라인과 폭포 위의 두 줄 제목을 보여 주는 DaVinci Resolve 화면."
+    },
+    "cmp:final-cut-pro:add[1].img[0].cap": {
+      "h": "80a4617a2194",
+      "t": "같은 편집을 적용한 DaVinci Resolve 21.2.2입니다. 다만 디졸브 대신 컷 전환을 사용했고 오프닝 및 엔딩 제목 없이 폭포 위의 두 줄 제목만 넣었으며, 색상은 대략적으로만 맞췄습니다."
     }
   }
 }

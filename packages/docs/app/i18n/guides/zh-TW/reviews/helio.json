@@ -85,8 +85,8 @@
       "t": "Helio 音符編輯器中的四個不同顏色聲部，上方標示 A Dorian 和 A Ionian"
     },
     "rev:helio:perf": {
-      "h": "ac18dc5b229c",
-      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。較小的歌曲可能感覺較快，但我們沒有計時。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
+      "h": "93cec7dae87e",
+      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。在較小的歌曲中，移動貝斯聲部花了約半秒，但在預設音量下匯出時音訊出現了削波失真。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
     },
     "rev:helio:method[0][0]": {
       "h": "ffc54f2df904",
@@ -377,8 +377,8 @@
       "t": "Ableton 和 Live 是 Ableton AG 的商標；Ableton AG 與本指南無關。"
     },
     "orig:ableton-live:perf.summary": {
-      "h": "ac18dc5b229c",
-      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。較小的歌曲可能感覺較快，但我們沒有計時。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
+      "h": "93cec7dae87e",
+      "t": "**即使是音符非常密集的歌曲，Helio 和 Ableton Live 仍然很快。** openDAW 在移動每個音符與儲存音訊時讓我們等待。在較小的歌曲中，移動貝斯聲部花了約半秒，但在預設音量下匯出時音訊出現了削波失真。\n\n這些結果適用於 openDAW 的網站。Get 安裝的是另一個版本。"
     },
     "orig:ableton-live:perf.scope": {
       "h": "02b6503b64f9",
