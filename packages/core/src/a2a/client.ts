@@ -321,6 +321,8 @@ export async function signA2AOrgMemberDelegationToken(
   }
 
   const appUrl = getAppConfig().app.url ?? "http://localhost:3000";
+  // jose reads the clock per setter, so a relative "5m" can land 301s after iat.
+  const issuedAt = Math.floor(Date.now() / 1000);
   return new jose.SignJWT({
     typ: A2A_ORG_MEMBER_DELEGATION_TYPE,
     sub: normalizedEmail,
@@ -328,9 +330,9 @@ export async function signA2AOrgMemberDelegationToken(
   })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuer(appUrl)
-    .setIssuedAt()
+    .setIssuedAt(issuedAt)
     .setJti(randomUUID())
-    .setExpirationTime("5m")
+    .setExpirationTime(issuedAt + 5 * 60)
     .setAudience(audience)
     .sign(new TextEncoder().encode(secret));
 }
