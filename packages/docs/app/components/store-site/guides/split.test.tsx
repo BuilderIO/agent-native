@@ -15,7 +15,7 @@ type Entry = Record<string, unknown>;
 type Route = {
   default: ComponentType;
   meta?: (args: never) => unknown;
-  loader: (args: never) => unknown;
+  loader?: (args: never) => unknown;
 };
 
 const routes = {
