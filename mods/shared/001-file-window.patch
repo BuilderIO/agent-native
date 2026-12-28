@@ -1,9 +1,9 @@
 diff --git a/crates/ui-egui/src/browser_picker.rs b/crates/ui-egui/src/browser_picker.rs
 new file mode 100644
-index 0000000..6236222
+index 0000000..23e01ae
 --- /dev/null
 +++ b/crates/ui-egui/src/browser_picker.rs
-@@ -0,0 +1,60 @@
+@@ -0,0 +1,67 @@
 +use crate::picker_ui::file_window::{FileWindow, Request};
 +use wasm_bindgen::{JsCast, closure::Closure};
 +use wasm_bindgen_futures::{JsFuture, spawn_local};
@@ -29,7 +29,7 @@ index 0000000..6236222
 +    let failure = send.clone();
 +    let repaint = ctx.clone();
 +    let ctx = ctx.clone();
-+    let done = Closure::once_into_js(move |event: web_sys::Event| {
++    let done = Closure::once(move |event: web_sys::Event| {
 +        let file = event
 +            .target()
 +            .and_then(|t| t.dyn_into::<HtmlInputElement>().ok())
@@ -44,16 +44,23 @@ index 0000000..6236222
 +            ctx.request_repaint();
 +        });
 +    });
-+    input.set_onchange(Some(done.unchecked_ref()));
++    input.set_onchange(Some(done.as_ref().unchecked_ref()));
 +    if input
-+        .add_event_listener_with_callback("cancel", done.unchecked_ref())
++        .add_event_listener_with_callback("cancel", done.as_ref().unchecked_ref())
 +        .is_err()
 +    {
 +        let _ = failure.send(Err("Could not open the file window.".into()));
 +        repaint.request_repaint();
 +        return;
 +    }
-+    input.click();
++    // click() can silently do nothing once transient activation expires.
++    // showPicker reports that refusal, so the next click can try again.
++    if input.show_picker().is_err() {
++        let _ = failure.send(Err("Click the command again to choose a file.".into()));
++        repaint.request_repaint();
++        return;
++    }
++    let _ = done.into_js_value();
 +}
 +
 +async fn read(request: Request, file: web_sys::File) -> Result<Option<(String, Vec<u8>)>, String> {
