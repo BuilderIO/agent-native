@@ -160,6 +160,14 @@ const enUS = {
     comfyResizeAlt: "ComfyUI’s resize step beside the smaller butterfly photo",
     comfyResizeCaption:
       "ComfyUI resizes a butterfly photo and shows the result. No model is used.",
+    photocraftPromoAlt:
+      "Adjusting Curves in PhotoCraft brightens the whole mountain photo, then restores the original brightness.",
+    figcraftPromoAlt:
+      "In FigCraft, the lighthouse photo expands across the Pacific Light layout, then its corners are rounded.",
+    hyperframesPromoAlt:
+      "Scrubbing through the “My first video” starter project in HyperFrames with the timeline visible.",
+    opencodePromoAlt:
+      "OpenCode with a small invented project, trail-log, open. Typing @src in the message box lists the src folder and its TypeScript and CSS files, the list scrolls, then the box is cleared.",
     clipsChaptersAlt:
       "The Copy chapters mod in Clips shows five chapter titles and their start times.",
     clipsLoopAlt:

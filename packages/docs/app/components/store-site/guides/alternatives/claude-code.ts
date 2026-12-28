@@ -216,18 +216,18 @@ export const claudeCodeAlternatives: AlternativesGuide = {
         "Codex CLI is OpenAI’s open-source terminal coding agent, set apart by a local-model mode that needs no account and cloud sessions that run while your computer is off.",
       slides: [
         {
-          src: "/store-preview/guides/claude-code/codex-session.webp",
-          alt: "Codex CLI in a terminal with a request to test a currency function, eight passing tests and a short answer",
-          caption: "Codex CLI ran eight passing tests on a currency function.",
-          width: 1920,
-          height: 948,
+          src: "/store-preview/guides/claude-code/codex-session.webp?v=caafcaf736",
+          alt: "Codex CLI reports that all four tests passed after adding a test for two hikes.",
+          caption: "“Test summary() with two hikes.” Codex added the test and ran all four.",
+          width: 1280,
+          height: 800,
         },
         {
-          src: "/store-preview/guides/claude-code/codex-change.webp",
-          alt: "Codex CLI in a terminal with one removed and one added line in a price function, and a question with three answers about making the edit",
-          caption: "The change isn’t applied yet.",
-          width: 1617,
-          height: 797,
+          src: "/store-preview/guides/claude-code/codex-change.webp?v=60fda07a4f",
+          alt: "Codex CLI shows the proposed change to display miles next to kilometers and waits for approval.",
+          caption: "“Add miles to formatDistance().” You can check the lines before you approve the edit.",
+          width: 1280,
+          height: 800,
         },
       ],
       review: {
