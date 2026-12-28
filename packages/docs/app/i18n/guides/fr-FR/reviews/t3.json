@@ -555,6 +555,10 @@
     "orig:conductor:perf.evidence": {
       "h": "79dae7b411bf",
       "t": "Comment nous avons chronométré les deux applications et chaque exécution"
+    },
+    "rev:t3:story:copies.clip.alt": {
+      "h": "d585a4b8417b",
+      "t": "T3 Code 0.1.17 bêta sous Linux avec un dépôt fictif Fieldnotes où ouvrir le sélecteur de copie sous le composeur met New worktree en surbrillance, puis sélectionner Current checkout restaure le brouillon de départ sans créer de worktree"
     }
   }
 }

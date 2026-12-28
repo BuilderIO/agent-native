@@ -555,6 +555,10 @@
     "orig:conductor:perf.evidence": {
       "h": "79dae7b411bf",
       "t": "Como cronometramos os dois apps e cada execução"
+    },
+    "rev:t3:story:copies.clip.alt": {
+      "h": "d585a4b8417b",
+      "t": "O T3 Code 0.1.17 beta no Linux com um repositório fictício Fieldnotes onde abrir o seletor de checkout sob o editor destaca New worktree, e selecionar Current checkout restaura o rascunho inicial sem criar nenhum worktree"
     }
   }
 }

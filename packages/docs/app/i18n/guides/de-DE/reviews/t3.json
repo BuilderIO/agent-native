@@ -555,6 +555,10 @@
     "orig:conductor:perf.evidence": {
       "h": "79dae7b411bf",
       "t": "Wie wir die beiden Apps und jeden Durchlauf gemessen haben"
+    },
+    "rev:t3:story:copies.clip.alt": {
+      "h": "d585a4b8417b",
+      "t": "T3 Code 0.1.17 Beta auf Linux mit einem fiktiven Fieldnotes-Repository, bei dem das Öffnen der Checkout-Auswahl unter dem Composer New worktree hervorhebt und die Auswahl von Current checkout dann den Ausgangsentwurf ohne erstelltes Worktree wiederherstellt"
     }
   }
 }
