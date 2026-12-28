@@ -9,6 +9,7 @@ const hiIN = {
     linkTitle: "{{product}} के विकल्प",
     hub: "ओपन सोर्स विकल्प",
     title: "{{product}} के ओपन सोर्स विकल्प",
+    guideTitle: "2027 में {{product}} के सबसे अच्छे मुफ़्त विकल्प",
     workflow: "आप क्या कर सकते हैं",
     compare: "तुलना करें",
     diagram: {

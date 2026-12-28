@@ -9,6 +9,7 @@ const ptBR = {
     linkTitle: "Alternativas ao {{product}}",
     hub: "Alternativas de código aberto",
     title: "Alternativas de código aberto ao {{product}}",
+    guideTitle: "Melhores alternativas gratuitas ao {{product}} em 2027",
     workflow: "O que você pode fazer",
     compare: "Comparar",
     diagram: {
