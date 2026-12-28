@@ -452,7 +452,19 @@ export async function saveFileStorage(
       field !== "region" &&
       (field !== "publicBaseUrl" || publicUrlRequired),
   );
-  if (missing.length > 0) {
+  const {
+    endpoint,
+    bucket: candidateBucket,
+    accessKeyId,
+    secretAccessKey,
+  } = next;
+  if (
+    !endpoint ||
+    !candidateBucket ||
+    !accessKeyId ||
+    !secretAccessKey ||
+    missing.length > 0
+  ) {
     fail(`Enter ${missing.map((field) => FIELD_LABELS[field]).join(", ")}.`, {
       errorCode: "invalid_file_storage",
       details: { missing },
@@ -472,11 +484,11 @@ export async function saveFileStorage(
   }
 
   await verifyWorkspaceBucket({
-    endpoint: next.endpoint!,
-    bucket: next.bucket!,
+    endpoint,
+    bucket: candidateBucket,
     region: next.region || "auto",
-    accessKeyId: next.accessKeyId!,
-    secretAccessKey: next.secretAccessKey!,
+    accessKeyId,
+    secretAccessKey,
   });
 
   for (const [field, value] of writes) {
