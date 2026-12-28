@@ -202,7 +202,7 @@ test("runs each Core file once and keeps the unsharded mail suite on its own lan
   );
 });
 
-test("catalog consumers do not depend on the docs site or mod CLIs", () => {
+void test("catalog consumers do not depend on the docs site or mod CLIs", () => {
   const root = fileURLToPath(new URL("../", import.meta.url));
   const readManifest = (file: string) =>
     JSON.parse(readFileSync(join(root, file), "utf8"));
@@ -236,7 +236,7 @@ test("catalog consumers do not depend on the docs site or mod CLIs", () => {
   }
 });
 
-test("runs the catalog contract specs for workspace changes that can reach a template", (t) => {
+void test("runs the catalog contract specs for workspace changes that can reach a template", (t) => {
   const root = mkdtempSync(join(tmpdir(), "standalone-e2e-catalog-"));
   t.after(() => rmSync(root, { recursive: true, force: true }));
   const runners = [
