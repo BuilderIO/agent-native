@@ -220,6 +220,10 @@
         {
           "file": "002-variables.patch",
           "digest": "e96179af29e8d03bdf8dca924d78480bf48ea4f4c2131acfd1fc442ae7428974"
+        },
+        {
+          "file": "004-frame-actions.patch",
+          "digest": "13ec97957b53ce89a6afbabed2f785fb9c322eeb0edaf7026936a9d65c3d24ae"
         }
       ]
     },
