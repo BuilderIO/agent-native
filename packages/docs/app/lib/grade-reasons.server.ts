@@ -701,13 +701,6 @@ export const gradeReasons: Partial<
         status: "Too few reports",
       },
     },
-    "Substance 3D Designer": {
-      Performance: {
-        sentence:
-          "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
-        status: "Not tested",
-      },
-    },
   },
   "alternatives/substance-3d-painter": {
     "Substance 3D Painter": {
@@ -1235,13 +1228,6 @@ export const gradeReasons: Partial<
       "User feedback": {
         sentence: enUS.feedback.noPublic + ".",
         status: "Too few reports",
-      },
-    },
-    "Substance 3D Designer": {
-      Performance: {
-        sentence:
-          "We haven’t timed Substance 3D Designer. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
-        status: "Not tested",
       },
     },
   },
