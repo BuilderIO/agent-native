@@ -33,6 +33,7 @@ import {
   rankedFrom,
   rankingNote,
   testedText,
+  onlyWaitsForReviews,
 } from "./store-scoring";
 
 /** Whether the page is as wide as a tablet, where the chart shows fewer bars. */
@@ -430,13 +431,14 @@ it("shows speed, feedback and report counts on narrow screens, with the reason f
   const line = below("Zed")?.querySelector("summary")?.textContent;
   expect(line).toContain("Performance " + letterGrade(zed?.performance ?? 0));
   expect(line).toContain(zed?.reports + " reports");
-  const few = rows.find(
+  // oracle-change: With NoteCraft and MaterialCraft graded, a guide may have no such app.
+  for (const few of rows.filter(
     ({ feedback, reports }) => feedback === null && reports > 1,
-  );
-  if (!few) throw new Error("Every counted app has a feedback grade");
-  const details = below(few.app)?.textContent;
-  expect(details).toContain("Too few reports");
-  expect(details).toContain(countedReports(few.reports));
+  )) {
+    const details = below(few.app)?.textContent;
+    expect(details).toContain("Too few reports");
+    expect(details).toContain(countedReports(few.reports));
+  }
 
   // A written reason shows for every other missing grade too.
   let explained = 0;
@@ -780,7 +782,11 @@ it("ranks every open source app once, with unfinished scores marked", () => {
     const panel = document.getElementById(
       link.getAttribute("aria-controls") ?? "",
     );
-    for (const name of waiting)
+    // oracle-change: Our own apps waiting only for reviews say how Overall works instead.
+    const expected = onlyWaitsForReviews(app, waiting)
+      ? ["weighted average"]
+      : waiting;
+    for (const name of expected)
       expect(panel?.textContent.toLowerCase()).toContain(name.toLowerCase());
   }
   const compared = result.ranked.filter((row) => row.compares);

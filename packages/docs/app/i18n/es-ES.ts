@@ -1685,6 +1685,10 @@ const esES = {
     alternativeToSince2023:
       "Sus informes de AlternativeTo son de 2023 en adelante.",
     ownVideo: "Contado a partir de comentarios en nuestro propio video.",
+    trackerVerdicts:
+      "La mayoría de estos informes vienen del propio gestor de incidencias del proyecto en GitHub, al que la gente acude sobre todo con problemas. No se cuentan los informes de fallos y errores sin un juicio general.",
+    trackerEarly:
+      "La mayoría de estos informes vienen del propio gestor de incidencias del proyecto en GitHub, al que la gente acude sobre todo con problemas. No se cuentan los informes de fallos y errores sin un juicio general. Tratan de versiones tempranas, casi todas de la 0.1 a la 0.4, de noviembre y diciembre de 2026.",
     noneFound: "No encontramos testimonios de primera mano para dar una nota.",
     designSearch:
       "No encontramos testimonios recientes de primera mano de personas ajenas al equipo de Agent-Native.",
@@ -4673,6 +4677,8 @@ const esES = {
     native: "Formato nativo",
     nativeNote:
       "Es el formato propio de {{app}}, así que no hay nada que evaluar.",
+    weightedOther:
+      "{{app}}: la nota global es una media ponderada de las demás notas.",
     borderline: "en el límite",
     borderlineNote:
       "{{column}} ({{app}}): Esta nota está en el límite. La puntuación va de {{low}} a {{high}} con una ronda omitida.",
@@ -4693,6 +4699,7 @@ const esES = {
     notCompared: "Sin comparar",
     cantTestYet: "Aún no se puede probar",
     tooFewReports: "Muy pocas publicaciones",
+    notEnoughReviews: "Aún no hay suficientes reseñas",
     new: "Nuevo",
     noDatedReleases: "Sin lanzamientos con fecha",
     couldntCheck: "No se pudo comprobar",
