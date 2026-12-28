@@ -419,6 +419,10 @@
     "rev:hyperframes:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "計時方式與每次測試結果"
+    },
+    "rev:hyperframes:story:without-code.clip.alt": {
+      "h": "2917a143a5e2",
+      "t": "HyperFrames Studio 中 Autumn show 標題卡的預覽，點選標題會開啟其 Inspector 設定，把文字編輯為 Winter show、字型大小從 58px 改為 76px 會即時更新預覽，然後把 Autumn show 恢復為 58px 並取消選取標題"
     }
   }
 }

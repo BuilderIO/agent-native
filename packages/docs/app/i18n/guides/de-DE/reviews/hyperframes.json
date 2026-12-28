@@ -419,6 +419,10 @@
     "rev:hyperframes:perfText.evidence": {
       "h": "807d499e54d6",
       "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "rev:hyperframes:story:without-code.clip.alt": {
+      "h": "2917a143a5e2",
+      "t": "Die HyperFrames-Studio-Vorschau einer Titelkarte Autumn show, bei der ein Klick auf den Titel seine Inspector-Einstellungen öffnet, die Bearbeitung des Textes zu Winter show und der Größe von 58px auf 76px die Vorschau live aktualisiert und die Wiederherstellung von Autumn show mit 58px die Auswahl des Titels dann aufhebt"
     }
   }
 }

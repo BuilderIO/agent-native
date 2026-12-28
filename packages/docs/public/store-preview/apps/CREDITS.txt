@@ -3394,3 +3394,7 @@ guides/univer/univer-formulas.webp
 guides/univer/univer-filter-region.mp4
 guides/univer/univer-filter-region.webp
   Univer Sheets 1.7.0 local loopback bundle with a fictional Regional sales table; filtering Region to West leaves the three West orders.
+
+guides/hyperframes-review/hyperframes-without-code.mp4
+guides/hyperframes-review/hyperframes-without-code.webp
+  HyperFrames Studio CLI v0.10.79 local loopback preview of an invented Autumn show title card; the Inspector title edit updates the preview live.
