@@ -771,6 +771,10 @@
     "cmp:pitch:add[0].gn[DeckCraft]": {
       "h": "aafdc33f0bbc",
       "t": "Die Web-Version von DeckCraft erhielt hier ein A und ein D bei dem Deck mit 93 Folien. Dieser Test maß andere Aufgaben, darunter das Ersetzen von Bildern und den Export eines PDFs. Die Tabelle zeigt die Note aus diesem Test."
+    },
+    "orig:pitch:ch[3].fit": {
+      "h": "12ea36e4d1c7",
+      "t": "für fertige Designs in einem kostenlosen Tarif; nicht Open Source"
     }
   }
 }

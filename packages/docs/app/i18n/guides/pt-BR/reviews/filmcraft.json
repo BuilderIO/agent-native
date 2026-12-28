@@ -21,8 +21,8 @@
       "t": "O que vai parecer familiar no Premiere Pro?"
     },
     "rev:filmcraft:body": {
-      "h": "871e4711a257",
-      "t": "**Seus hábitos básicos de corte continuam valendo.** O clipe de origem e sua edição ficam lado a lado acima da linha do tempo, como no Premiere, e as teclas que você usa para aparar, como Q e W, são as mesmas. As configurações de efeito de um clipe abrem em uma aba ao lado de sua origem, como na imagem aqui.\n\n**Você não vai esperar muito para encontrar uma tomada.** No app para Mac, você mal espera pela imagem enquanto pula em uma edição HD. Não cronometramos a versão que você instala aqui."
+      "h": "fae4c1c77a83",
+      "t": "**Seus hábitos básicos de corte continuam valendo.** O clipe de origem e sua edição ficam lado a lado acima da linha do tempo, como no Premiere, e as teclas que você usa para aparar, como Q e W, são as mesmas. As configurações de efeito de um clipe abrem em uma aba ao lado de sua origem, como na imagem aqui.\n\n**Você não vai esperar muito para encontrar uma tomada.** No app para Mac, você mal espera pela imagem enquanto pula em uma edição HD, mas exportar para ProRes foi muito lento. Não cronometramos a versão que você instala aqui."
     },
     "rev:filmcraft:result": {
       "h": "5a2dac7514df",
@@ -631,6 +631,10 @@
     "rev:filmcraft:quickTake": {
       "h": "46930753380c",
       "t": "Comece um corte novo no **FilmCraft** se você precisa de legendas editáveis. O Get instala a edição web mostrada separadamente do app para Mac."
+    },
+    "rev:filmcraft:v.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**Pode travar durante trabalhos em 4K.** O FilmCraft parou duas vezes com clipes em 4K, uma delas no final de uma exportação."
     }
   }
 }

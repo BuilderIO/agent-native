@@ -3,7 +3,7 @@ const enUS = {
     intro:
       "Which app could replace the one you use now? Compare features, file support and what you’d have to do differently.",
     linkTitle: "{{product}} alternatives",
-    hub: "Open-source alternatives",
+    hub: "Free alternatives",
     title: "Open-source alternatives to {{product}}",
     compareApps: "Compare the apps",
     guideTitle: "Best free {{product}} alternatives in 2027",
@@ -4752,6 +4752,7 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    folderCopyCount: "{{passed}} of {{total}} folder copies matched Finder",
     saveProjectCount: "{{passed}} of {{total}} projects, save fidelity only",
     openFormatCount: "{{passed}} of {{total}} · opening {{format}} files only",
     otherFormatCount:
@@ -4767,6 +4768,8 @@ const enUS = {
       "This separate test doesn’t count toward Overall or the rankings.",
     quickTake: "Quick take",
     bookmarkCount: "{{passed}} of {{total}} bookmarks",
+    oneNoteImportUnavailable:
+      "NoteCraft in Agent-Native couldn’t import OneNote files.",
     noImport: "Opening only · no import",
     overallBreakdown: "How {{app}}’s overall grade adds up",
     scoreBreakdown: "How {{app}}’s score adds up for now",

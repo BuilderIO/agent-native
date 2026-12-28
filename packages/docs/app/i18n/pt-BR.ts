@@ -7,7 +7,7 @@ const ptBR = {
     intro:
       "Qual app pode substituir o que você usa hoje? Compare recursos e formatos de arquivo e veja o que mudaria no seu trabalho.",
     linkTitle: "Alternativas ao {{product}}",
-    hub: "Alternativas de código aberto",
+    hub: "Alternativas gratuitas",
     title: "Alternativas de código aberto ao {{product}}",
     compareApps: "Comparar os apps",
     guideTitle: "Melhores alternativas gratuitas ao {{product}} em 2027",
@@ -4815,6 +4815,8 @@ const ptBR = {
     levelFullSource: "Código-fonte completo",
     levelExtensions: "Extensões",
     levelSettings: "Configurações",
+    oneNoteImportUnavailable:
+      "No Agent-Native, o NoteCraft não conseguiu importar arquivos do OneNote.",
     noImport: "Apenas abertura · sem importação",
     overallBreakdown: "Como a nota geral do {{app}} é composta",
     scoreBreakdown: "Como a pontuação do {{app}} é composta por enquanto",
@@ -4827,6 +4829,8 @@ const ptBR = {
     otherFilesCount:
       "{{passed}} de {{total}} arquivos diferentes · Apenas abertura",
     fileCount: "{{passed}} de {{total}} arquivos",
+    folderCopyCount:
+      "{{passed}} de {{total}} cópias de pastas coincidiram com as do Finder",
     saveProjectCount:
       "{{passed}} de {{total}} projetos, apenas fidelidade ao salvar",
     openFormatCount:

@@ -69,8 +69,8 @@
       "t": "**Um título pode manter seu fundo transparente.** Exportações ProRes 4444 pela linha de comando podem permanecer transparentes sobre outro clipe, embora não tenhamos testado isso na versão que você instala aqui."
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "c8a63ee32250",
-      "t": "**A exportação para MP4 falhou.** A exportação em H.264 falhou todas as vezes que tentamos na versão que você instala aqui; ProRes funcionou, embora crie arquivos muito maiores."
+      "h": "2082479d0222",
+      "t": "**Teste primeiro uma exportação curta.** O EffectCraft 0.26.0 exportou um MP4 1080p de 12 segundos no Chrome em um Mac. Três tentativas anteriores falharam."
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -133,8 +133,8 @@
       "t": "A contagem vem da primeira execução, em que selecionamos novamente os clipes ausentes. Depois de ver o resultado, executamos os projetos outra vez sem mexer nos clipes ausentes."
     },
     "rev:effectcraft:method[12][0]": {
-      "h": "a48e0b3c19d8",
-      "t": "Conferimos os recursos do EffectCraft na documentação e no código-fonte. Testamos as exportações em H.264 na versão web (0.26.0) em Mac minis M4, uma vez manualmente no macOS 26.6.2 e duas vezes por script no 27.0.1."
+      "h": "ec3602396bbf",
+      "t": "Conferimos os recursos do EffectCraft na documentação e no código-fonte. Testamos as exportações em H.264 na versão web (0.26.0) em Mac minis M4, uma vez manualmente no macOS 26.6.2 e duas vezes por script no 27.0.1. Essas três tentativas falharam. Em um teste posterior no Chrome com o cache de quadros ociosos desativado, a fila de renderização produziu um vídeo H.264 de 12 segundos a 15 Mbps. Todos os 300 quadros foram decodificados."
     },
     "rev:effectcraft:method[13][0]": {
       "h": "0ba78dbd829a",
@@ -345,8 +345,8 @@
       "t": "O EffectCraft funciona no navegador?"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "0d27e0187421",
-      "t": "**Sim. A edição do navegador é a que você instala aqui.** A exportação para MP4 em H.264 falhou todas as vezes que tentamos lá, enquanto ProRes funcionou."
+      "h": "afd1530495c6",
+      "t": "**Sim.** O EffectCraft 0.26.0 exportou um MP4 1080p de 12 segundos no Chrome em um Mac. Três tentativas anteriores falharam. O ProRes também funcionou."
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "O EffectCraft inclui um removedor de fundo verde."
     },
     "rev:effectcraft:note:mp4": {
-      "h": "b99497eaf9b1",
-      "t": "A exportação MP4 em H.264 falhou todas as vezes que tentamos na versão que você instala aqui."
+      "h": "a1d8cc3f2571",
+      "t": "O EffectCraft 0.26.0 exportou um MP4 1080p de 12 segundos no Chrome em um Mac. Três tentativas anteriores falharam."
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -521,8 +521,8 @@
       "t": "Um filme sobre a Noruega Ártica aberto no EffectCraft. As palavras Noruega Ártica surgem letra por letra sobre um rio coberto de neve, uma linha menor aparece abaixo com fade e, em seguida, a linha de reprodução volta ao início."
     },
     "rev:effectcraft:quickTake": {
-      "h": "846bca7f3c77",
-      "t": "Para títulos animados na edição web do **EffectCraft**, reserve espaço para arquivos ProRes grandes. A exportação MP4 pode falhar."
+      "h": "a565e6e3a9de",
+      "t": "O **EffectCraft** exportou um MP4 curto em um Mac, mas revincular filmagens pode deixar você com barras de cor de volta no After Effects."
     }
   }
 }

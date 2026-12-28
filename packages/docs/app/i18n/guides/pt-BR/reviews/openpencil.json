@@ -249,8 +249,8 @@
       "t": "**Você pode reutilizar um componente importado, mas o OpenPencil não consegue se conectar às bibliotecas de equipe do Figma.** O cabeçalho IT-Wallet ainda oferece as opções Color, Navigation e User Status, junto com avisos sobre cinco fontes."
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "f5f1f0c4b737",
-      "t": "Você pode aplicar estilos existentes, mas não criar estilos de texto ou cor novos. Para compartilhar componentes entre arquivos, publique uma biblioteca do OpenPencil ou mantenha a biblioteca atual da equipe no Figma."
+      "h": "2cbed4bff895",
+      "t": "Você pode aplicar estilos existentes, mas não criar estilos de texto ou cor novos. Publique uma biblioteca do OpenPencil para reutilizar componentes neste computador. Mantenha a biblioteca compartilhada da equipe no Figma."
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -317,8 +317,8 @@
       "t": "Posso migrar nosso sistema de design para o OpenPencil?"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "6a59eafc9b91",
-      "t": "**Você pode reutilizar estilos existentes e definir variáveis para cores e tamanhos, mas não pode criar nem editar estilos.** As bibliotecas de equipe do Figma não se conectam, então você teria que publicar uma biblioteca do OpenPencil para compartilhar partes entre arquivos."
+      "h": "3d0cd643f1d1",
+      "t": "**Você pode reutilizar estilos existentes e definir variáveis para cores e tamanhos, mas não pode criar nem editar estilos.** As bibliotecas de equipe do Figma não se conectam. Publicar uma biblioteca do OpenPencil aqui permite reutilizar partes entre arquivos no mesmo computador."
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",
@@ -413,8 +413,8 @@
       "t": "O OpenPencil abre uma sala ao vivo por meio de um link, sem exigir conta. Não testamos esse recurso, e a versão Agent-Native não o inclui."
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "O OpenPencil oferece histórico de versões apenas para arquivos no serviço na nuvem, onde o recurso ainda está em prévia."
+      "h": "d2165fe7b8a8",
+      "t": "Não encontramos histórico de versões para arquivos locais no OpenPencil que o Agent-Native instala. Seu serviço na nuvem oferece uma prévia do histórico de versões."
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",

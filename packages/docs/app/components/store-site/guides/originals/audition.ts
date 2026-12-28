@@ -43,5 +43,26 @@ export const audition: OriginalGuide = {
       credit: [...creditParts([works.macleod])],
     },
   ],
-  choices: [],
+  choices: [
+    {
+      name: "REAPER",
+      href: "https://www.reaper.fm/purchase.php",
+      fit: "for a full multitrack studio, $60 for personal and small-business use; it isn’t open source",
+    },
+    {
+      name: "DaVinci Resolve",
+      href: "https://www.blackmagicdesign.com/products/davinciresolve",
+      fit: "for the free Fairlight audio tools inside a video editor; it isn’t open source",
+    },
+    {
+      name: "ocenaudio",
+      href: "https://www.ocenaudio.com/",
+      fit: "for quick edits to a single file, free but not open source",
+    },
+    {
+      name: "GarageBand",
+      href: "https://apps.apple.com/us/app/garageband/id682658836?mt=12",
+      fit: "for recording and mixing on a Mac, free but not open source",
+    },
+  ],
 };

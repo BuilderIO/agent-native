@@ -23,5 +23,26 @@ export const afterEffects: OriginalGuide = {
       alt: "A chart of daylight hours in After Effects with the Graph Editor open below it",
     },
   ],
-  choices: [],
+  choices: [
+    {
+      name: "Cavalry",
+      href: "https://cavalry.studio/",
+      fit: "for motion graphics on Mac and Windows, free for individuals but not open source",
+    },
+    {
+      name: "Blender",
+      href: "https://www.blender.org/",
+      fit: "for 3D titles and compositing, free and open source",
+    },
+    {
+      name: "Natron",
+      href: "https://natrongithub.github.io/",
+      fit: "for node-based compositing, free and open source",
+    },
+    {
+      name: "Autograph",
+      href: "https://www.maxon.net/en/autograph",
+      fit: "for motion graphics and compositing, free but not open source",
+    },
+  ],
 };

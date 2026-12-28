@@ -5,8 +5,8 @@
       "t": "**Nextcloud braucht einen Server für Freigabelinks im Dropbox-Stil.** Syncthing bewahrt Kopien auf Ihren Computern ohne zentralen Server."
     },
     "alt:dropbox:quickTake": {
-      "h": "e340312492e8",
-      "t": "**Dropbox**, wenn Kunden Ihre Links täglich öffnen. **Nextcloud** für diese Links plus Onlinekopie auf Ihrem Server. **Syncthing** für privaten Abgleich zwischen Ihren Rechnern."
+      "h": "d0a0fef6ca17",
+      "t": "**Google Drive** für einen Link, den jeder öffnen kann. **Nextcloud** zum Teilen über Ihren eigenen Server. **Syncthing** für privaten Abgleich zwischen Ihren Rechnern."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -497,8 +497,8 @@
       "t": "Gestreamte Dateien zählen zu Ihrem Google-Speicher, wenn sie Ihnen gehören. Gelöschte Dateien bleiben 30 Tage im Papierkorb und werden danach endgültig gelöscht. Stellen Sie sie vorher aus dem Papierkorb wieder her. **Alle 17 Dateien in einem heruntergeladenen ZIP behielten ihre Namen, Speicherorte und Inhalte.**"
     },
     "orig:dropbox:win.alt": {
-      "h": "09adb6282a4f",
-      "t": "Dropbox zeigt Packing list.csv in den Suchergebnissen"
+      "h": "19362bbb2618",
+      "t": "Dropbox zeigt zehn Dateien im Ordner Garden Club in der Listenansicht."
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

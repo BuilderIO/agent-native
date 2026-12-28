@@ -345,8 +345,8 @@
       "t": "para un gestor de archivos de pago para Mac con dos paneles"
     },
     "orig:finder:perf.summary": {
-      "h": "bc52b0469833",
-      "t": "**Comprimir una carpeta grande en ZIP es donde RustyFiles se despega, y Finder es el más rápido al descomprimir.** Usa otra herramienta si el ZIP tiene que mantener funcionando archivos o programas vinculados. muCommander es más lento al copiar y descomprimir. Estos tiempos son para una carpeta muy grande, así que las más pequeñas parecerán más cercanas."
+      "h": "b11049167cf2",
+      "t": "**Comprimir una carpeta grande en ZIP es donde RustyFiles se despega, y Finder es el más rápido al descomprimir.** Quitamos los archivos vinculados y las marcas ejecutables de la carpeta de prueba, porque RustyFiles los pierde en un ZIP. muCommander es más lento al copiar y descomprimir. Estos tiempos son para una carpeta muy grande, así que las más pequeñas parecerán más cercanas."
     },
     "orig:finder:perf.scope": {
       "h": "df8127dd4e88",
@@ -497,8 +497,8 @@
       "t": "GitHub, 2026, en Windows 11"
     },
     "cmp:finder:trial.summary": {
-      "h": "bc52b0469833",
-      "t": "**Comprimir una carpeta grande en ZIP es donde RustyFiles se despega, y Finder es el más rápido al descomprimir.** Usa otra herramienta si el ZIP tiene que mantener funcionando archivos o programas vinculados. muCommander es más lento al copiar y descomprimir. Estos tiempos son para una carpeta muy grande, así que las más pequeñas parecerán más cercanas."
+      "h": "b11049167cf2",
+      "t": "**Comprimir una carpeta grande en ZIP es donde RustyFiles se despega, y Finder es el más rápido al descomprimir.** Quitamos los archivos vinculados y las marcas ejecutables de la carpeta de prueba, porque RustyFiles los pierde en un ZIP. muCommander es más lento al copiar y descomprimir. Estos tiempos son para una carpeta muy grande, así que las más pequeñas parecerán más cercanas."
     },
     "cmp:finder:trial.method": {
       "h": "5ca6c1ab9c6d",

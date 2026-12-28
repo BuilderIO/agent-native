@@ -63,8 +63,9 @@ export function feedbackSample(count: number, t: Translator) {
   const reports = t("feedback.reportsCount", { total: count });
   return count < 10 ? reports + " · " + t("feedback.smallSample") : reports;
 }
-// These sample descriptions come from the separate checks in file-grades.json.
+// These sample descriptions come from the checks in file-grades.json.
 const sampleKeys: Partial<Record<string, string>> = {
+  "folder copies matched Finder": "grades.folderCopyCount",
   "themes, saved colors only": "grades.themeColorCount",
   "chats, JSON import only": "grades.chatJsonCount",
   "projects, exact blank-line saves only": "grades.blankLineCount",
@@ -82,7 +83,7 @@ export function localizedFileSample(result: FileResult, t: Translator) {
     return format
       ? t("grades.otherFormatCount", { ...counts, format })
       : t("grades.otherFilesCount", counts);
-  if (result.separate && sampleLabel) {
+  if (sampleLabel) {
     const key = sampleKeys[sampleLabel];
     if (!key)
       throw new Error("Missing grade sample translation for " + sampleLabel);

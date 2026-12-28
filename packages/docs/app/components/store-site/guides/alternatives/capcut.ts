@@ -7,7 +7,7 @@ export const capcutAlternatives: AlternativesGuide = {
   slug: "capcut",
   lead: "**A gradual slowdown can disappear in FilmCraft.** Check the speed ramp in the export before sending a cut.",
   quickTake:
-    "**Concat** makes captioned shorts on your device. **Kdenlive** fits interviews needing colour matched across shots. **CapCut** is for iPhone editing and phone templates.",
+    "**Concat** makes captioned shorts on your device. **Kdenlive** fits interviews needing colour matched across shots. For phone editing and templates, stay with **CapCut**.",
   overview:
     "Pick Concat for captioned shorts, Kdenlive for interviews that need color and careful subtitles, Shotcut for simple edits on an older laptop, or FilmCraft if you already know Premiere Pro. **Stay with CapCut if you edit on an iPhone or start from its templates.**",
   original: {
@@ -476,7 +476,7 @@ export const capcutAlternatives: AlternativesGuide = {
     heading: "Can you bring your CapCut projects with you?",
     table: {
       takeaway:
-        "Only Concat opened our CapCut projects. Seven of ten kept everything we checked.",
+        "Only **Concat** opened our CapCut projects. Simple cuts survived, but some effects and transitions went missing.",
       columns: ["CapCut project", "Caption file (SRT)", "What to expect"],
       rows: [
         {

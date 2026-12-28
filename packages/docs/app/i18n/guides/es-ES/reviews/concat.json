@@ -185,8 +185,8 @@
       "t": "Comprobamos el inicio, el centro y el final de la exportación predeterminada en Mac en busca de una marca de agua.\n\nEn Concat 0.2.14 beta en un Mac, usamos la interfaz de scripts de la aplicación para dos comprobaciones. Después de mover el proyecto original, rellenamos un hueco de plantilla con un clip distinto. Los cambios en el proyecto nuevo sobrevivieron a un reinicio y dejaron intactos la plantilla y el original. No compartimos la plantilla entre ordenadores.\n\nLa exportación en 4K fue un clip H.264 silencioso de seis segundos sin títulos ni efectos. Los 150 fotogramas se decodificaron a 3840 × 2160. Comprobamos el inicio, el centro y el final en busca de una marca de agua."
     },
     "rev:concat:method[13][0]": {
-      "h": "8afd789c49ef",
-      "t": "Las opiniones de los usuarios aún no tienen nota. Las incidencias y los debates de GitHub no cuentan para Opiniones de los usuarios."
+      "h": "42224031d599",
+      "t": "Escribimos e importamos las líneas de subtítulos para In Transit. El vídeo usa imágenes recortadas y con ajustes de color de "
     },
     "rev:concat:method[14][0]": {
       "h": "42224031d599",
@@ -457,8 +457,8 @@
       "t": "Los subtítulos automáticos de Concat necesitaron corregir dos palabras en una voz sintética. En un Mac sin haber iniciado sesión, CapCut generó subtítulos de forma gratuita, pero pidió Pro para exportar el vídeo con ellos."
     },
     "rev:concat:note:templates": {
-      "h": "5f0847f9187b",
-      "t": "CapCut ofrece diseños listos para usar. En Concat puedes guardar tu propia introducción y reutilizarla con metraje nuevo. Elige el clip de sustitución al crear el proyecto. Los títulos y la disolvencia seguían siendo editables, y el clip fijo venía incluido incluso después de mover el proyecto original."
+      "h": "541934a69f62",
+      "t": "CapCut exportó gratis nuestro propio ajuste preestablecido reutilizable. No probamos sus diseños listos para usar. En Concat puedes guardar tu propia introducción y reutilizarla con metraje nuevo. Elige el clip de sustitución al crear el proyecto. Los títulos y la disolvencia seguían siendo editables, y el clip fijo venía incluido incluso después de mover el proyecto original."
     },
     "rev:concat:note:ramps": {
       "h": "3e173203db77",
@@ -473,8 +473,8 @@
       "t": "CapCut quitó el fondo de una imagen fija en la vista previa, pero pidió Pro para exportarla. No hemos probado el recorte automático de Concat con personas."
     },
     "rev:concat:note:color": {
-      "h": "9a3cb7eb785c",
-      "t": "Ambas apps tienen ruedas de color. En Concat, Lift, Gamma y Gain están dentro de Adjust. No pudimos confirmar si ninguna de las dos apps tiene scopes."
+      "h": "bb96495f795c",
+      "t": "Concat tiene ruedas Lift, Gamma y Gain dentro de Adjust. No encontramos scopes ahí. Los scopes de CapCut son gratuitos, pero exportar con las ruedas de color requiere Pro."
     },
     "rev:concat:note:noise": {
       "h": "120fd16225df",
@@ -485,12 +485,12 @@
       "t": "CapCut pidió Pro para exportar vídeo estabilizado en Mac. No hemos probado la estabilización de Concat con vídeos grabados a pulso."
     },
     "rev:concat:note:tracking": {
-      "h": "854e537594cb",
-      "t": "El ajuste Tracking de Concat solo cambia el espaciado entre letras. No encontramos seguimiento automático del movimiento para pegatinas, títulos o máscaras, así que use fotogramas clave de posición."
+      "h": "389b8b944e50",
+      "t": "CapCut requirió Pro para exportar un vídeo con una pegatina siguiendo a un objeto en movimiento. El ajuste Tracking de Concat solo cambia el espaciado entre letras. No encontramos seguimiento automático del movimiento para pegatinas, títulos o máscaras, así que use fotogramas clave de posición."
     },
     "rev:concat:note:tts": {
-      "h": "862958584899",
-      "t": "Ambas apps convierten texto en voz. No lo hemos probado en ninguna de las dos."
+      "h": "8028caab58af",
+      "t": "CapCut para Mac exportó la voz generada gratis. No evaluamos la calidad de la voz ni probamos la conversión de texto a voz en Concat."
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",
@@ -509,12 +509,12 @@
       "t": "CapCut importó un SRT en Mac, pero pidió Pro para exportarlo. Concat importa y exporta archivos SRT editados; quite las líneas posteriores al último plano o la exportación continuará sobre una pantalla negra."
     },
     "rev:concat:note:vertical": {
-      "h": "15168b34bcd4",
-      "t": "Concat cambia entre diseños vertical, cuadrado y ancho y exporta video vertical, aunque los clips anchos necesitan ampliarse o aplicar panorámica con fotogramas clave para llenar un marco vertical."
+      "h": "2b8b576b2406",
+      "t": "CapCut exportó gratis un vídeo vertical sin marca de agua. Concat cambia entre diseños vertical, cuadrado y ancho y exporta vídeo vertical, aunque los clips anchos necesitan ampliarse o aplicar panorámica con fotogramas clave para llenar un marco vertical."
     },
     "rev:concat:note:dissolves": {
-      "h": "87c2899f18ec",
-      "t": "Ambas apps permiten hacer fundidos. Solo hemos probado los de Concat."
+      "h": "5f070764bc4e",
+      "t": "Ambas exportaron un fundido. La exportación gratuita en 1080p de CapCut mezcló ambas tomas."
     },
     "rev:concat:note:keyframes": {
       "h": "3814bee3b6ae",
@@ -603,6 +603,46 @@
     "rev:concat:quickTake": {
       "h": "2852e7f95701",
       "t": "Prueba la beta de **Concat** para vídeos cortos que grabes tú mismo, sobre todo si reutilizas un estilo de subtítulos."
+    },
+    "rev:concat:method[13][1]": {
+      "h": "a89cfb4e586d",
+      "t": "Intel IoT DevKit"
+    },
+    "rev:concat:method[13][2]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[13][3]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:concat:method[13][4]": {
+      "h": "d734478fe7a5",
+      "t": " ). La grabación del helicóptero de senorstudy y la lluvia de cognito perceptu proceden de "
+    },
+    "rev:concat:method[13][5]": {
+      "h": "e0d92170fd62",
+      "t": "la colección ESC-10 de Karol J. Piczak"
+    },
+    "rev:concat:method[13][6]": {
+      "h": "32ebb1abcc1c",
+      "t": " ("
+    },
+    "rev:concat:method[13][7]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:concat:method[13][8]": {
+      "h": "a024fc155a92",
+      "t": " ). En la primera edición dividimos ambos sonidos. Arctic Norway usa imágenes editadas de anotherview (CC BY 3.0) y "
+    },
+    "rev:concat:method[13][9]": {
+      "h": "235fec2440bf",
+      "t": "Frost Waltz de Kevin MacLeod"
+    },
+    "rev:concat:method[13][10]": {
+      "h": "042c1f12d0d8",
+      "t": " (CC BY 4.0)."
     }
   }
 }

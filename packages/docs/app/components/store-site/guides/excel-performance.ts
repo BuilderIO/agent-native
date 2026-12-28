@@ -21,7 +21,7 @@ export const excelTrial: Trial = {
     "GenOffice Sheets":
       "GenOffice Sheets left a total unchanged after we edited a value in an imported Excel workbook. Even recalculating and saving didn’t fix it. It also refused to sort the large table. A simple formula in a new workbook updated correctly.",
     GridCraft:
-      "This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.",
+      "This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.",
   },
   images: [],
   runs: [

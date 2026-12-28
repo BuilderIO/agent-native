@@ -409,8 +409,8 @@
       "t": "El código de Compositor lee los ajustes de Curvas, pero en nuestro archivo de muestra no produjeron ningún cambio visible. Además, al exportar archivos PSD, omite las capas de ajuste."
     },
     "rev:compositor:note:smart-filters": {
-      "h": "9055b0177b27",
-      "t": "Photoshop mantiene editables los objetos inteligentes y sus filtros. Compositor convierte los objetos inteligentes importados en capas de píxeles normales."
+      "h": "cbbdae994797",
+      "t": "Una capa de filtro de Desenfoque gaussiano siguió siendo editable después de guardar, cerrar y volver a abrir el archivo en Compositor 2.2.1 para Mac. Solo probamos ese filtro. Los objetos inteligentes de Photoshop importados se convierten en capas de píxeles."
     },
     "rev:compositor:note:history": {
       "h": "ef4a7290d06a",

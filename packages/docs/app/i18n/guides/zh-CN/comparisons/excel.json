@@ -241,16 +241,16 @@
       "t": "20 份工作簿都保留了我们的编辑，但**只有六份在两款应用中看起来都正确**。一位用户看到含图片的工作簿弹出了修复提示。"
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
+      "h": "f84c599ed4ee",
+      "t": "**粘贴大型表格前请先更新。** 在 0.2.2395 之前的 Agent-Native Desktop 版本中，使用 Command-V 粘贴可能会静默丢失大部分行。"
+    },
+    "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "616b88f02b0c",
       "t": "**删除行之前请清除筛选条件。**否则隐藏的行也可能被删除。有位用户还遇到过 GridCraft 关闭时未提示保存，导致工作内容丢失。"
     },
-    "alt:excel:app:gridcraft.rev.bad[2]": {
+    "alt:excel:app:gridcraft.rev.bad[3]": {
       "h": "e25b3c24c21d",
       "t": "**保存可能不太顺手。** 在 GridCraft 自家的 Mac 应用里，“另存为”可能会漏掉 XLSX，或者直接关掉应用。"
-    },
-    "alt:excel:app:gridcraft.rev.bad[3]": {
-      "h": "b2c5529921f1",
-      "t": "**没有 Excel 宏、Power Query，也不能实时协作编辑。** 如果你的团队要在一个文件里一起工作，这款应用不合适。"
     },
     "alt:excel:app:gridcraft.rev.q[0].text": {
       "h": "783e323325be",
@@ -365,20 +365,20 @@
       "t": "**它对待 CSV 文件里的代码很谨慎。** 1-2 保持原样，00123 也保留了开头的零。但手动输入不一样：1-2 会变成日期，00123 会丢掉开头的零。"
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
+      "h": "e0734b46b874",
+      "t": "**合计值可能不会更新。** 在导入的工作簿中，我们修改了一个数字后，即使执行了重新计算，GenOffice Sheets 仍保留旧的合计值。"
+    },
+    "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "aa4377966b0b",
       "t": "**在覆盖粘贴数据前先保存一份副本。** 在 Mac 上的 GenOffice Sheets 0.15.893 中，我们粘贴了 10,000 行并按了一次 Command-Z。保存后的副本中第 122 行到第 10,000 行变为空白。原文件保持完好。在保存的副本中，第 5 到 121 行原有的公式变成了数值。"
     },
-    "alt:excel:app:genoffice.rev.bad[1]": {
+    "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",
       "t": "大多数保存的副本回到 Excel 中看起来正确，但**在 GenOffice Sheets 自身中看起来正确的不到一半**。"
     },
-    "alt:excel:app:genoffice.rev.bad[2]": {
+    "alt:excel:app:genoffice.rev.bad[3]": {
       "h": "84e51c22b020",
       "t": "**设计过的工作簿在屏幕上可能很难读。** 在某些模板中，黑色区域遮住了 GenOffice Sheets 中的文字，不过颜色在保存副本中保留下来了。"
-    },
-    "alt:excel:app:genoffice.rev.bad[3]": {
-      "h": "8295a47a0e13",
-      "t": "**它无法运行宏、刷新 Power Query，也不能让多人同时编辑。** 2026 年 12 月，它的团队说实时协作编辑不在其路线图上。"
     },
     "alt:excel:app:genoffice.rev.q[0].text": {
       "h": "74fccb90f676",
@@ -849,8 +849,8 @@
       "t": "2026 年 12 月 28 日，我们在 Chrome 159 中对 Excel 16.118、LibreOffice Calc 26.8.4.1、GenOffice Sheets 0.15.893 以及 GridCraft 网页版 0.20.0进行了计时。四款应用均在同一台配备 M4 Max、48 GB 内存并运行 macOS 27.2 的 MacBook Pro 上运行。工作簿包含 120,000 行和约 600,000 个公式。\n\n我们选择这三项任务是因为所有四款应用都能完成它们。早前的一项测试还涵盖了重新计算、筛选、排序和 PivotTable，但 GenOffice Sheets 没有重新计算此工作簿，且拒绝进行排序或刷新其 PivotTable。将 B2 从 1 改为 1.1 后，即使在重新计算并保存之后，H5 仍保持为 2,471.6 而非 2,718.76。GenOffice Sheets 提示 120,000 行过多无法排序。\n\n我们采用了真实点击和按键操作。打开操作从点击“打开”开始，到单元格发生最后一次大幅变化结束。我们从应用外部以纯文本形式复制了这些行，粘贴操作从按 Command-V 开始。保存操作涵盖等待保存窗口出现以及等待最终文件完成的时间。Calc 在粘贴时还会显示导入窗口，在保存时会询问文件格式。等待这些窗口的时间计入用时，但在窗口中进行操作的时间不计入。\n\n我们在每轮测试中改变应用的测试顺序，并采用每项任务的中位时间。Excel、GridCraft 和 Calc 的粘贴时间差异超过 15%，Excel、Calc 和 GenOffice Sheets 的保存时间也是如此。我们粘贴 10,000 行是因为 GridCraft 网页版 0.20.0 使用 Command-V 粘贴更大内容时可能会截断。Agent-Native Desktop 0.2.2395 及更高版本修复了此问题。我们计时测试的是其开发者发布的网页版。Get 安装的是同一版本的 Agent-Native 自有构建。在另一台 Mac 上，这两个构建在三项任务中的用时差距均在 4% 以内。\n\n在我们计时的任务期间，其他程序占用了 Mac 19% 至 38% 的处理器资源。Excel 打开文件时使用的窗口比其他应用更大。在单独的检查中，较小的窗口并未使其更快。我们检查了保存副本中的每个公式计数和每个粘贴的单元格。"
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "1fa20de40ddc",
-      "t": "此评级涵盖 GridCraft 网页版中的打开、粘贴和保存。它不包括重新计算、筛选、排序和 PivotTable。在 GridCraft 中粘贴大型表格之前，请将 Agent-Native Desktop 更新到 0.2.2395 或更高版本。在旧版本中，使用 Command-V 粘贴可能会缺失大部分行，而且不会显示任何错误。"
+      "h": "b23971b1334a",
+      "t": "此评级涵盖 GridCraft 网页版中的打开、粘贴和保存。它不包括重新计算、筛选、排序和 PivotTable。"
     },
     "cmp:excel:add[1].scope": {
       "h": "24ee31c9ded5",
@@ -1039,6 +1039,26 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "粘贴"
+    },
+    "alt:excel:app:gridcraft.rev.bad[4]": {
+      "h": "b2c5529921f1",
+      "t": "**没有 Excel 宏、Power Query，也不能实时协作编辑。** 如果你的团队要在一个文件里一起工作，这款应用不合适。"
+    },
+    "alt:excel:app:genoffice.rev.bad[4]": {
+      "h": "8295a47a0e13",
+      "t": "**它无法运行宏、刷新 Power Query，也不能让多人同时编辑。** 2026 年 12 月，它的团队说实时协作编辑不在其路线图上。"
+    },
+    "orig:excel:ch[0].fit": {
+      "h": "683c30b0b010",
+      "t": "适合在线免费协作编辑电子表格，非开源"
+    },
+    "orig:excel:ch[1].fit": {
+      "h": "5b931dbb0b23",
+      "t": "适合可打开 Excel 文件的免费开源电子表格软件"
+    },
+    "orig:excel:ch[2].fit": {
+      "h": "788907bc57ba",
+      "t": "适合使用 Microsoft 官方的免费浏览器版本，非开源"
     }
   }
 }

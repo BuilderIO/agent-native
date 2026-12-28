@@ -413,8 +413,8 @@
       "t": "**テキスト、サイズ、位置はすべてフィルタです。** あるレビュアーはこれらを覚えるのに少し時間がかかると述べており、顔にぼかしを入れるような作業についてはYouTubeでさっと検索することを勧めています。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "e0bdf42616f8",
-      "t": "**編集リストの情報が少なく、引き継ぎには不十分です。** Shotcut の編集決定リスト（EDL）には動画トラックが1つだけ含まれ、タイトル、エフェクト、色調整は通常含まれません。"
+      "h": "034ced982e8f",
+      "t": "**終了する前にプロジェクトを閉じてください。** 閉じずに終了したときは毎回 Shotcut がクラッシュしました。"
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -609,12 +609,12 @@
       "t": "Kevin MacLeod"
     },
     "orig:premiere-pro:ch[0].fit": {
-      "h": "fb2893e3e94f",
-      "t": "Linux で使える本格的な編集アプリを探している方に"
+      "h": "69c06f9593bf",
+      "t": "編集・カラー・音声を1つの無料アプリにまとめたい人向け（オープンソースではない）"
     },
     "orig:premiere-pro:ch[1].fit": {
-      "h": "766c3c92273a",
-      "t": "画質を落とさず長時間の録画をトリミングしたい方に"
+      "h": "fb2893e3e94f",
+      "t": "Linux で使える本格的な編集アプリを探している方に"
     },
     "orig:premiere-pro:st:filmcraft-vertical.heading": {
       "h": "228118e75f65",
@@ -941,8 +941,8 @@
       "t": "Kdenlive の開く時間と読み込み時間には、すべての読み込みが終わると消える Kdenlive 自身の小さな表示が含まれます。それを除くと、Kdenlive は D（30.1）になります。"
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "6edfcfd71ff1",
-      "t": "2026年12月27日に、4つのエディターを同じ Mac と同じクリップで計測しました。時間を見ていない AI モデルが、各ステップの終わりの位置を確認しました。Premiere Pro の4ラウンド目は最後の計測ステップの後に止まりましたが、その時間は採用しています。Premiere Pro は5ラウンド、ほかの3つのエディターは各3ラウンドです。評価には中央値の時間を使います。Premiere Pro がプロジェクトを開く時間は、2ラウンドは約1.5秒、残りの3ラウンドは約6秒でした。最初の3ラウンドだけで計算すると、評価はC（62.0）になります。Premiere Pro の「Progress Dashboard」アイコンは、プロジェクトが開いてから約5秒後にもう一度変化します。この2回目の変化は計測に含めていません。含めた場合、Premiere Pro は D（38.1）になります。Kdenlive の開く時間と読み込み時間には、すべての読み込みが終わると消える Kdenlive 自身の小さな表示が含まれます。それを除くと、Kdenlive は D（30.1）になります。 ここでの評価は Premiere Pro を含む4つの編集ソフトのテストに基づきます。FilmCraft、Kdenlive、Shotcut のレビューでは、比較対象が異なる以前の CapCut テストの結果を使っています。"
+      "h": "9fc4ca0e7c69",
+      "t": "**プロジェクトを開くのが最も速かったのは FilmCraft で、Premiere Pro の約 6 秒に対して 0.5 秒未満でした。** 4 つとも 1 分間の H.264 ビデオを 10 秒未満で書き出しました。ここでの評価は Premiere Pro を含むテストに基づきます。FilmCraft、Kdenlive、Shotcut のレビューでは別のテストを使っています。"
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "ad9a71298879",
@@ -987,6 +987,18 @@
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "2c7bfd805ca5",
       "t": "FilmCraftはCapCutとのテストで速度の文字評価を得ました。そのテストにPremiere Proは含まれていませんでした。FilmCraftの速度グレードはMacアプリに適用されます。Getでインストールされるのはウェブ版であるため、体感は異なる場合があります。CapCutはホーム画面で始まり、エディターを構築する必要があります。FilmCraft、Shotcut、Kdenliveは空のエディターがすでに開かれた状態で始まります。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[2]": {
+      "h": "e0bdf42616f8",
+      "t": "**編集リストの情報が少なく、引き継ぎには不十分です。** Shotcut の編集決定リスト（EDL）には動画トラックが1つだけ含まれ、タイトル、エフェクト、色調整は通常含まれません。"
+    },
+    "orig:premiere-pro:ch[2].fit": {
+      "h": "766c3c92273a",
+      "t": "画質を落とさず長時間の録画をトリミングしたい方に"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**4K 作業中に停止することがあります。** FilmCraft は 4K クリップで2回停止し、そのうち1回は書き出しの最後でした。"
     }
   }
 }

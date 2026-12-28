@@ -5,8 +5,8 @@
       "t": "**你应该保留文件的哪个版本？** 合并时，VS Code 将冲突的双方放在结果上方。"
     },
     "alt:vs-code:quickTake": {
-      "h": "4580a0a2b877",
-      "t": "**VS Code** 适合目录规模、Copilot、Live Share 和笔记本。**VS Code (OSS)** 适合没有内置 Copilot 的 Open VSX 代理。**Zed** 适合速度、Vim 和实时协作。"
+      "h": "6600b1a6bd85",
+      "t": "**VS Code** 适合目录规模、Copilot、Live Share 和笔记本。**VS Code (OSS)** 适合 Open VSX 代理。**Zed** 适合速度、Vim 和实时协作。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -225,8 +225,8 @@
       "t": "这和 VSCodium 有什么区别？"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "0e487ca45e27",
-      "t": "**“应用和模组”中的 VS Code (OSS) 版本会在 Agent-Native 内打开；VSCodium 则会在自己的窗口中打开。** 两者都基于 VS Code 的开源核心构建。"
+      "h": "3c39192aaaa0",
+      "t": "**“应用和模组”中的版本是 Coder 的 code-server，会在 Agent-Native 内打开；VSCodium 则会在自己的窗口中打开。** 两者都基于 VS Code 的开源核心构建。"
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -733,12 +733,12 @@
       "t": "VS Code (OSS) 可以运行这些扩展，但它从名为 Open VSX 的开放目录获取扩展，而不是 Microsoft 的市场。大多数热门扩展都在其中。Zed 无法运行这些扩展。Cursor 也使用 Open VSX，并用自家的扩展替代了 Microsoft 的部分扩展。"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "3d60bd33d491",
-      "t": "VS Code 内置 Copilot。Zed 和 Cursor 有自己的智能体。VS Code (OSS) 不包含 Copilot。Microsoft 没有开源 Copilot 的后端服务，OSS 版本也不支持通过 Microsoft 账号登录使用这些服务。"
+      "h": "fca0bc088688",
+      "t": "VS Code 内置 Copilot。Zed 和 Cursor 有自己的智能体。我们无法确认 Copilot 在点击 Get 安装的 VS Code (OSS) 版本中是否可用。"
     },
     "cmp:vs-code:row:predictions.note": {
-      "h": "47b725dcec29",
-      "t": "在 VS Code 中，Copilot 会建议你下一步的编辑内容。Zed 允许你选择服务商。Cursor Tab 也能做到这一点，还能跨文件提供建议。VS Code (OSS) 没有 Copilot，因此本身不会预测编辑内容。"
+      "h": "99c9c20102a4",
+      "t": "在 VS Code 中，Copilot 会建议你下一步的编辑内容。Zed 允许你选择服务商。Cursor Tab 也能做到这一点，还能跨文件提供建议。我们无法确认 VS Code (OSS) 是否提供此功能。"
     },
     "cmp:vs-code:row:tests.note": {
       "h": "84914aacfa3c",
@@ -821,8 +821,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都可以通过 Ollama 等工具使用你自己机器上运行的模型。对于 VS Code (OSS)，这指的是运行它的那台电脑，并由名为 Cline 的免费扩展完成连接。Cline 在 Cursor 中也能使用。"
     },
     "cmp:vs-code:row:ai-off.note": {
-      "h": "1c532545612f",
-      "t": "VS Code 和 Zed 都各有一项设置，可隐藏内置 AI 工具。VS Code (OSS) 不包含 Copilot，因此没有内置 AI 需要隐藏；你可以在设置中关闭聊天视图。在 Cursor 中，你可以关闭 Tab 建议。"
+      "h": "efb836a2ce05",
+      "t": "VS Code 和 Zed 都各有一项设置，可隐藏内置 AI 工具。在 VS Code (OSS) 中，你可以在设置中关闭聊天视图。在 Cursor 中，你可以关闭 Tab 建议。"
     },
     "cmp:vs-code:row:browser.note": {
       "h": "9bdc16054579",

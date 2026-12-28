@@ -57,12 +57,12 @@
       "t": "L’application de bureau NoteCraft enregistre les notes dans des dossiers ordinaires. Nous avons essayé d’importer cinq blocs-notes OneNote et vérifié ce qu’il advenait des images, de l’écriture manuscrite et des dates des pages."
     },
     "rev:notecraft:v.intro": {
-      "h": "714162796d63",
-      "t": "Des surbrillances sur la mauvaise ligne peuvent changer le sens d’une note. Vérifiez les traits du stylet après l’import dans **NoteCraft**."
+      "h": "bbf3ac08ef80",
+      "t": "Des surbrillances sur la mauvaise ligne peuvent changer le sens d’une note. Vérifiez les traits du stylet après avoir utilisé **l’importateur séparé de NoteCraft**."
     },
     "rev:notecraft:v.good[0]": {
-      "h": "113f639b5453",
-      "t": "**Vous pouvez importer des blocs-notes OneNote.** L’outil d’importation a converti tous les blocs-notes que nous avons essayés, mais a signalé des images ou des fichiers manquants dans certains. Gardez donc les originaux."
+      "h": "140d3c723461",
+      "t": "**Utilisez l’outil d’importation distinct de NoteCraft pour les blocs-notes OneNote.** Il a converti tous les blocs-notes que nous avons essayés, mais a signalé des images ou des fichiers manquants dans certains. Gardez donc les originaux."
     },
     "rev:notecraft:v.good[1]": {
       "h": "8654a0469452",
@@ -77,20 +77,20 @@
       "t": "**Vous pouvez lire vos notes sans NoteCraft.** L’application de bureau NoteCraft enregistre chaque page dans un dossier avec son texte et ses images. Pour utiliser un deuxième ordinateur, gardez le bloc-notes dans un dossier synchronisé avec Dropbox ou iCloud."
     },
     "rev:notecraft:v.bad[0]": {
+      "h": "c84556cad96f",
+      "t": "**L’exportation a échoué dans Agent-Native.** Le menu File s’est figé, et la suppression d’une page ou d’une section a affiché une erreur de corbeille."
+    },
+    "rev:notecraft:v.bad[1]": {
       "h": "4a635c475a00",
       "t": "**Un soulignement peut pointer vers la mauvaise phrase.** Les soulignements et surlignages peuvent se trouver environ deux lignes au-dessus des mots marqués."
     },
-    "rev:notecraft:v.bad[1]": {
+    "rev:notecraft:v.bad[2]": {
       "h": "d25d35f1768a",
       "t": "**Les créateurs de NoteCraft parlent d’une version précoce.** Votre ordinateur peut vous avertir au sujet du téléchargement, car il n’est pas signé avec un certificat de confiance."
     },
-    "rev:notecraft:v.bad[2]": {
+    "rev:notecraft:v.bad[3]": {
       "h": "576f4d50992a",
       "t": "**Le partage et l’accès en déplacement sont compliqués.** Dans l’application de bureau NoteCraft, deux personnes peuvent utiliser le même dossier, mais elles doivent travailler à tour de rôle. Il n’existe pas d’application pour iPhone ou iPad, et celle pour Android est une version de test."
-    },
-    "rev:notecraft:v.bad[3]": {
-      "h": "f09f3f42d245",
-      "t": "**Renvoyer un bloc-notes pose problème.** Nous avons trouvé un moyen d’importer des sections OneNote, mais aucun moyen de renvoyer un bloc-notes modifiable."
     },
     "rev:notecraft:win.alt": {
       "h": "1abf500756b4",
@@ -105,16 +105,16 @@
       "t": "Liste de contrôle NoteCraft avec des tâches fictives de lancement de ferry."
     },
     "rev:notecraft:method[0][0]": {
-      "h": "8be1b7dfed6b",
-      "t": "Pour la note sur les fichiers, nous avons vérifié le texte que l'importateur en ligne de commande de NoteCraft 0.0.44 a extrait sous Linux à partir de neuf sections .one et d'un paquet de bloc-notes .onepkg issus de collections de test publiées. Les dix ont réussi. Nous n'avons pas renvoyé de copies vers OneNote."
+      "h": "f5f5a66093b7",
+      "t": "Dans un test distinct, nous avons vérifié le texte que l'importateur en ligne de commande de NoteCraft 0.0.44 a extrait sous Linux à partir de neuf sections .one et d'un paquet de bloc-notes .onepkg issus de collections de test publiées. Les dix ont réussi. Nous n'avons pas renvoyé de copies vers OneNote."
     },
     "rev:notecraft:method[1][0]": {
       "h": "7b83a35117ec",
       "t": "Lors d'une vérification distincte sur Mac, deux des cinq blocs-notes de cours contenaient chacun plus de 1 000 images. Nous avons vérifié le placement du stylet sur deux pages d'un bloc-notes."
     },
     "rev:notecraft:method[2][0]": {
-      "h": "6424c51b4531",
-      "t": "Le menu File s'est figé dans NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099, et Send Page a donné une erreur d'export ; il a fonctionné dans la version web 0.0.42."
+      "h": "7d879367e397",
+      "t": "NoteCraft 0.0.42 dans Agent-Native n'a pas pu importer de fichiers sur nos Mac. Le sélecteur de fichiers ne s'est jamais ouvert. Le menu File s'est figé dans NoteCraft 0.0.34 dans Agent-Native Desktop 0.2.2099, et Send Page a donné une erreur d'export ; il a fonctionné dans la version web 0.0.42."
     },
     "rev:notecraft:method[3][0]": {
       "h": "b8e757bb181c",
@@ -129,8 +129,8 @@
       "t": "NoteCraft peut-il ouvrir mes blocs-notes OneNote ?"
     },
     "rev:notecraft:compat.body": {
-      "h": "09f8e51a60e5",
-      "t": "**Les sections protégées par mot de passe et les dates de page ne sont pas transférées lors de l’import.**"
+      "h": "febc1d8f49b7",
+      "t": "**L’importateur séparé de NoteCraft ignore les sections protégées par mot de passe et les dates d’origine des pages.**"
     },
     "rev:notecraft:compat.evidence": {
       "h": "9c7185926fd1",
@@ -141,8 +141,8 @@
       "t": "Éléments importés"
     },
     "rev:notecraft:compat.table.takeaway": {
-      "h": "621f542abfd8",
-      "t": "**Le A ne concerne que le texte importé.** Les dix fichiers ont réussi ce contrôle ; les images et l’écriture manuscrite ne font pas partie de cette note."
+      "h": "45ef9d13678f",
+      "t": "**L’importation de fichiers n’a pas fonctionné dans NoteCraft dans Agent-Native.** Les résultats ci-dessous concernent l’outil d’importation distinct."
     },
     "rev:notecraft:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -217,8 +217,8 @@
       "t": "Puis-je chercher à travers les pages sans perdre ma place ?"
     },
     "rev:notecraft:story:searching-in-notecraft.body": {
-      "h": "3614c4902475",
-      "t": "**Les résultats de recherche restent à côté de la page ouverte.** Vous pouvez passer d’un résultat à l’autre sans recommencer.\n\nUne fois son lecteur de texte configuré, NoteCraft 0.0.44 a retrouvé la bonne note à partir d’un mot qui n’apparaissait que dans une image. Il a mal lu trois versions antérieures de l’image, donc l’absence d’un résultat n’exclut pas une correspondance."
+      "h": "c5bef7f7d638",
+      "t": "**Les résultats de recherche restent à côté de la page ouverte.** Vous pouvez passer d’un résultat à l’autre sans recommencer.\n\nNoteCraft 0.0.42 dans Agent-Native n’a pas pu lire le texte dans notre image, car les fichiers nécessaires à son lecteur de texte manquaient.\n\nAvec le lecteur de texte configuré séparément, NoteCraft 0.0.44 a retrouvé la bonne note à partir d’un mot qui n’apparaissait que dans une image. Il a mal lu trois versions antérieures de l’image, donc l’absence d’un résultat n’exclut pas une correspondance."
     },
     "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
       "h": "131bdfcd44c9",
@@ -285,20 +285,20 @@
       "t": "NoteCraft dans Apps & Mods"
     },
     "rev:notecraft:note:open-onenote": {
-      "h": "7043c60032f3",
-      "t": "L'outil d'import Mac de NoteCraft a converti les cinq carnets, mais a signalé des images ou fichiers manquants dans deux. Les marques au stylo peuvent se trouver environ deux lignes trop haut."
+      "h": "2777e8814981",
+      "t": "NoteCraft 0.0.42 dans Agent-Native n'a pas pu importer de fichiers sur nos Mac. Le sélecteur de fichiers ne s'est jamais ouvert. L'outil d'import Mac distinct de NoteCraft a converti les cinq carnets, mais a signalé des images ou fichiers manquants dans deux. Les marques au stylo peuvent se trouver environ deux lignes trop haut."
     },
     "rev:notecraft:note:take-out": {
       "h": "858e34721f50",
       "t": "L’exportation web de OneNote nécessite un bloc-notes personnel OneDrive. L’application de bureau de NoteCraft enregistre les pages dans des dossiers, mais Send Page n’a pas réussi à exporter un bloc-notes dans Agent-Native."
     },
     "rev:notecraft:note:ink-to-text": {
-      "h": "6eb92eccf87b",
-      "t": "Le lecteur de texte de NoteCraft nécessite une configuration et est conçu pour l’impression. Nous ne l’avons pas essayé sur de l’écriture manuscrite."
+      "h": "a8ab3934e71a",
+      "t": "Le choix de Ink to Text a fait planter NoteCraft 0.0.42 dans Agent-Native sur un Mac les deux fois. Nos traits de stylet enregistrés ont survécu, mais ils ne se sont pas transformés en texte."
     },
     "rev:notecraft:note:search-pictures": {
-      "h": "65593cf661d8",
-      "t": "Le lecteur de texte de NoteCraft nécessite une configuration. Il a trouvé un mot imprimé en lettres latines dans une image, mais a mal lu trois versions précédentes."
+      "h": "9392d298ef7a",
+      "t": "NoteCraft 0.0.42 dans Agent-Native n’a pas pu lire le texte dans notre image parce que les fichiers nécessaires à son lecteur de texte étaient manquants."
     },
     "rev:notecraft:note:password": {
       "h": "f142642f7060",
@@ -391,6 +391,14 @@
     "rev:notecraft:quickTake": {
       "h": "bf5e2c16bdff",
       "t": "Choisissez **NoteCraft** pour des notes personnelles dans des dossiers de bureau. Gardez un cahier partagé ailleurs."
+    },
+    "rev:notecraft:v.bad[4]": {
+      "h": "056e50b9d2f0",
+      "t": "**Gardez le bloc-notes d’origine.** L’importateur séparé de NoteCraft convertit les sections OneNote, mais nous n’avons trouvé aucun moyen de renvoyer un bloc-notes modifiable."
+    },
+    "rev:notecraft:note:history": {
+      "h": "a71b92c3a1a8",
+      "t": "Dans NoteCraft 0.0.42 dans Agent-Native, nos modifications ont survécu à un redémarrage, mais Page Versions n’affichait que la page actuelle. Nous n’avons pas pu restaurer une copie antérieure."
     }
   }
 }

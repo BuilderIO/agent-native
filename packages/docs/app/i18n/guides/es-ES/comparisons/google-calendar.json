@@ -5,8 +5,8 @@
       "t": "**Thunderbird puede editar tus eventos de Google.** Tu página pública de reservas y tus pagos quedan fuera de la app."
     },
     "alt:google-calendar:quickTake": {
-      "h": "9667196964ab",
-      "t": "**Google Calendar** encaja si te reservan clientes o cobras tu tiempo. **Thunderbird** muestra los mismos eventos gratis en el escritorio. **Agent-Native Calendar** gestiona la elección de hora de invitados; el cobro no está confirmado."
+      "h": "821937283989",
+      "t": "**Quédate con Google Calendar** para reservas de pago en un plan compatible. **Thunderbird** te permite editar eventos de Google en el escritorio. **Agent-Native Calendar** deja que los invitados elijan hora."
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -197,8 +197,8 @@
       "t": "**Los invitados pueden elegir una hora.** Pueden elegir entre las horas disponibles en Agent-Native Calendar."
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "32ac46b937d4",
-      "t": "**El cobro de pagos y las preguntas personalizadas no están confirmados.** No pudimos confirmar si Agent-Native Calendar te permite cobrar pagos o hacer a los invitados tus propias preguntas."
+      "h": "b00d82490b23",
+      "t": "**Los invitados pueden ver horarios que no pueden reservar.** Dos huecos parecían libres en nuestra copia local pero se devolvieron como ocupados. No hemos comprobado la sincronización en directo con Google ni las reservas alojadas."
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -325,8 +325,8 @@
       "t": "Google envía estos correos en algunos planes, como Google One Premium y Workspace Business Standard. Agent-Native Calendar envía recordatorios por correo a las personas que reservan. El calendario de escritorio de Thunderbird no tiene página de reservas. Appointment envía un correo a los invitados cuando reservan y cuando cambia una reserva. No encontramos en Appointment ningún correo de recordatorio antes de la reunión."
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "f90eba39ed98",
-      "t": "Las páginas de reservas de Agent-Native Calendar también permiten hacer preguntas personalizadas. En Google Calendar, puede añadir preguntas a su página de reservas. Workspace Frontline y Essentials no incluyen una. El calendario de escritorio de Thunderbird no tiene página de reservas. Appointment solo pregunta a quienes reservan su nombre, correo electrónico, zona horaria e idioma, sin ninguna opción para añadir sus propias preguntas."
+      "h": "a1290fd01aca",
+      "t": "El código de Agent-Native Calendar admite preguntas personalizadas de reserva. No las hemos probado en vivo. En Google Calendar, puede añadir preguntas a su página de reservas. Workspace Frontline y Essentials no incluyen una. El calendario de escritorio de Thunderbird no tiene página de reservas. Appointment solo pregunta a quienes reservan su nombre, correo electrónico, zona horaria e idioma, sin ninguna opción para añadir sus propias preguntas."
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",
@@ -583,6 +583,14 @@
     "cmp:google-calendar:add[1].gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "Cronometramos el calendario de Thunderbird frente a Agent-Native Calendar. Sus resultados de correo proceden de una prueba diferente."
+    },
+    "alt:google-calendar:app:calendar.rev.bad[1]": {
+      "h": "3abc55b7e469",
+      "t": "**Sin pagos, lista de tareas ni app móvil.** Quédate con Google Calendar para eso."
+    },
+    "alt:google-calendar:app:calendar.rev.bad[2]": {
+      "h": "d7ad789d8f94",
+      "t": "**Los eventos repetitivos no se importan desde archivos.** Rechazó los cuatro que probamos."
     }
   }
 }

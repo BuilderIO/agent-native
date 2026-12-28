@@ -365,8 +365,8 @@
       "t": "**Nutze die Mac-App, um einen Lightroom-Katalog zu übernehmen.** Die Web-App konnte keinen Katalog importieren und keine Preset-Datei auswählen, und große RAW-Exporte stürzten wiederholt ab.\n\nDer Vergleich der Sonnenaufgänge nebeneinander zeigt die Mac-App. Die Meldung zur Bibliothekssicherung stammt aus der Web-App."
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Unterschiede zur Agent-Native-Version"
+      "h": "ad5ba8b6faee",
+      "t": "Desktop-App von LightCraft herunterladen"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",

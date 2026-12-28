@@ -7,7 +7,7 @@ const arSA = {
     intro:
       "أي تطبيق يمكن أن يحل محل تطبيقك الحالي؟ قارن الميزات وصيغ الملفات المدعومة لتعرف ما سيتغير في طريقة عملك.",
     linkTitle: "بدائل {{product}}",
-    hub: "بدائل مفتوحة المصدر",
+    hub: "بدائل مجانية",
     title: "بدائل مفتوحة المصدر لتطبيق {{product}}",
     compareApps: "قارن بين التطبيقات",
     guideTitle: "أفضل بدائل {{product}} المجانية في 2027",
@@ -4718,6 +4718,8 @@ const arSA = {
     levelFullSource: "المصدر الكامل",
     levelExtensions: "الإضافات",
     levelSettings: "الإعدادات",
+    oneNoteImportUnavailable:
+      "تعذّر على NoteCraft في Agent-Native استيراد ملفات OneNote.",
     noImport: "فتح فقط · بلا استيراد",
     overallBreakdown: "كيف تُحتسب الدرجة الإجمالية لتطبيق {{app}}",
     scoreBreakdown: "كيف تُحتسب نتيجة {{app}} حتى الآن",
@@ -4729,6 +4731,8 @@ const arSA = {
     openingCount: "{{passed}} من {{total}} ملفًا · الفتح فقط",
     otherFilesCount: "{{passed}} من {{total}} ملفًا مختلفًا · الفتح فقط",
     fileCount: "{{passed}} من {{total}} ملفًا",
+    folderCopyCount:
+      "تطابقت {{passed}} من {{total}} نسخ للمجلدات مع نسخ Finder",
     saveProjectCount: "{{passed}} من {{total}} مشاريع، دقة الحفظ فقط",
     openFormatCount: "{{passed}} من {{total}} · فتح ملفات {{format}} فقط",
     otherFormatCount:

@@ -67,12 +67,12 @@ it("counts each alternative separately and locates the original on either side o
     )?.values,
     // oracle-change: The checked After Effects guide lists EffectCraft before HyperFrames.
   ).toEqual(["verified", "partial", "missing"]);
-  // oracle-change: EffectCraft’s command-line export is unavailable in the installed version.
+  // oracle-change: EffectCraft exported the full 12-second MP4 in its web editor on a Mac.
   expect(
     storeFieldwork("en-US", "after-effects")?.grid?.rows.find(
       (row) => row.id === "mp4",
     )?.values,
-  ).toEqual(["verified", "missing", "partial"]);
+  ).toEqual(["verified", "verified", "partial"]);
   // Miro is in the first column. Excalidraw's layout mod is partial.
   expect(countsFor("miro")).toMatchObject([
     { app: "Excalidraw" },
@@ -436,8 +436,9 @@ it("grades MarkText, Typora and Zettlr from one Mac test on every page", () => {
     78.6,
     1,
   );
+  // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
   expect(performance(guideScores(gmailGuide).rows, "Thunderbird")).toBeCloseTo(
-    12.87,
+    57.04,
     1,
   );
 });

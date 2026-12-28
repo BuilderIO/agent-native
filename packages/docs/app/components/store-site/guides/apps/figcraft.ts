@@ -73,7 +73,7 @@ export const figcraft: AppGuide = {
     plugins:
       "Figma’s plugins don’t run in FigCraft, which has a small plugin system of its own.",
     libraries:
-      "FigCraft supports libraries through a team server. The version you install here blocks that connection, and we couldn’t attach a local library file.",
+      "FigCraft supports libraries through a team server. The version you install here blocks that connection, and we couldn’t verify reuse in a second file.",
     "live-editing":
       "You can’t host a live session here or connect to an outside team server.",
     "version-history":
@@ -151,7 +151,7 @@ export const figcraft: AppGuide = {
       "We compared the originals and returned copies in Figma in Safari with Figma’s font helper running because desktop sign-in failed. For two designs, the editing and checking Macs had different versions of Avenir and Avenir Next.",
     ],
     [
-      "We didn’t try a live session or a team server. The browser let us publish a component inside one file but refused to attach a local library.",
+      "In FigCraft’s public web app, two browsers could edit together with a non-expiring code. We couldn’t confirm reuse of a published library in another file. The Agent-Native edition blocks that server.",
     ],
     [
       "For MCP we checked ",

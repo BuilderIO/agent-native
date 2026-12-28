@@ -445,8 +445,8 @@
       "t": "**No.** El plan gratuito Starter de Loom no incluye descargas, así que compruébalo antes de planear el traslado."
     },
     "cmp:loom:qa[3][2]": {
-      "h": "ff4a24fdec0c",
-      "t": "Reseña de Loom de ScreenOtter, 10 de diciembre de 2026. ScreenOtter ofrece una grabadora rival"
+      "h": "676652a6fbce",
+      "t": "Página de precios de Loom"
     },
     "cmp:loom:qa[4][0]": {
       "h": "7867c68be30b",
@@ -655,6 +655,14 @@
     "cmp:loom:speed[Agent-Native Clips]": {
       "h": "039d88dd4483",
       "t": "Clips es nuestro. Comparamos los dos servicios en línea. El tiempo de inicio de Loom incluye su cuenta atrás. Clips obtuvo 76.0 en grabación, cerca del límite entre B y C. La nota de Cap cubre la grabación en comparación con Loom."
+    },
+    "alt:loom:app:clips.rev.bad[2]": {
+      "h": "c7938ecd1859",
+      "t": "**El editor es todavía una vista previa.** Primero hay que activarlo, y el recorte falló en un vídeo sin sonido."
+    },
+    "alt:loom:app:clips.rev.bad[3]": {
+      "h": "1a8f47faf66d",
+      "t": "**Las ediciones largas pueden no exportarse.** Tu navegador crea el MP4 y puede quedarse sin memoria pasados diez minutos."
     }
   }
 }

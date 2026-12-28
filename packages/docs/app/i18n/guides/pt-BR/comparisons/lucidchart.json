@@ -969,8 +969,8 @@
       "t": "Quem deve trocar e quem deve continuar usando o Lucidchart?"
     },
     "cmp:lucidchart:qa[6][1]": {
-      "h": "7a3cd306c360",
-      "t": "**Saia do Lucidchart se você só precisa de um tipo de diagrama e não troca arquivos do Visio.** Escolha o Excalidraw para esboços ao vivo, o Mermaid para diagramas baseados em texto em documentos ou código, ou o drawDB para tabelas de banco de dados. **Continue com o Lucidchart** quando uma equipe inteira precisa de uma ferramenta para diagramas prontos para clientes, ícones empresariais e troca de arquivos do Visio."
+      "h": "ab6d37bb5258",
+      "t": "**Saia do Lucidchart se você só precisa de um tipo de diagrama e não troca arquivos do Visio.** Escolha o draw.io para diagramas formais, o Excalidraw para esboços ao vivo, o Mermaid para diagramas baseados em texto em documentos ou código, ou o drawDB para tabelas de banco de dados. **Continue com o Lucidchart** quando uma equipe inteira precisa de uma ferramenta para diagramas prontos para clientes, ícones empresariais e troca de arquivos do Visio."
     },
     "cmp:lucidchart:qa[6][2]": {
       "h": "fa69c8d48d13",

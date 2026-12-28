@@ -41,8 +41,8 @@
       "t": "**Überlegen Sie, welchen Personen Sie folgen möchten.** Im kostenlosen Tarif von PostHog können Sie Gruppen speichern, die auf dem Verhalten von Personen basieren, etwa wenn jemand die Registrierungsseite besucht, die Anmeldung aber nicht abschließt. Bei Amplitude können gespeicherte Gruppen im Plus-Tarif angelegt werden.\n\nDer kostenlose Tarif von PostHog bietet einfache Pfade. Erweiterte Pfadfunktionen, etwa das Gruppieren ähnlicher Seiten, erfordern einen kostenpflichtigen Tarif. Prüfen Sie daher, ob die einfache Ansicht die gewünschte Nutzerreise zeigt."
     },
     "rev:posthog:takeaway": {
-      "h": "bb1966e9644c",
-      "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie können mehr Besuche kostenlos aufzeichnen und müssen diese Diagramme nicht neu erstellen."
+      "h": "f7a0171141fc",
+      "t": "**Wählen Sie PostHog, wenn Entwickler Probleme im Registrierungsablauf untersuchen.** Sie können Aufzeichnungen prüfen, Fehler zuweisen und eine Lösung mit einem Feature-Flag ausprobieren.\n\nSchätzen Sie vor dem Wechsel die Kosten anhand des Anteils der Ereignisse, die identifizierten Personen zugeordnet sind. Im selbst gehosteten PostHog zeigte jedes importierte Ereignis die Betriebssystemversion des Importprogramms anstelle der des Besuchers.\n\n**Bleiben Sie bei Amplitude, wenn das Team bereits auf dessen Dashboards angewiesen ist** und der kostenlose Tarif Ihren Bedarf deckt. Sie können mehr Besuche kostenlos aufzeichnen und müssen diese Diagramme nicht neu erstellen."
     },
     "rev:posthog:feedback": {
       "h": "7005c5c2166b",

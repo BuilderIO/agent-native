@@ -22,7 +22,13 @@ export const indesign: OriginalGuide = {
   ],
   plans:
     "**InDesign costs $22.99 a month** on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
-  choices: [],
+  choices: [
+    {
+      name: "Affinity",
+      href: "https://www.affinity.studio/",
+      fit: "for free page layout that imports InDesign’s IDML files, if closed source is fine. It needs a free Canva account",
+    },
+  ],
   guideLink: "Compare the free InDesign alternative",
   performance: indesignPerformance,
   studies: [],

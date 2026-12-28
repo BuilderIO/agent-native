@@ -29,8 +29,8 @@
       "t": "**Cada projeto pode ter seu próprio espaço.** O Zen organiza as abas na lateral, com pastas para as páginas que você fixa. Você pode manter um projeto de trabalho separado dos planos para o fim de semana sem abrir outra janela."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**A importação do Zen mantém as abas fixadas.** Lemos o código e as notas de versão, mas não testamos por conta própria. Por isso, salve também os links não fixados na tela do Arc quando você estiver desconectado."
+      "h": "9f1f7b04c8b1",
+      "t": "**Salve seus links não fixados antes de sair do Arc.** O Zen para Mac se ofereceu para importar espaços e abas fixadas. Não conseguimos verificar o que realmente foi transferido."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "Recursos"
     },
     "rev:zen:tradeoff": {
-      "h": "eec65e588259",
-      "t": "O Zen cobre espaços, pastas, visualização dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.** Dois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix."
+      "h": "a58ea5688ff4",
+      "t": "O Zen cobre espaços, pastas, visualização dividida e pré-visualizações de links. **Você vai precisar de complementos do Firefox no lugar de extensões do Chrome.**"
     },
     "rev:zen:takeaway": {
-      "h": "413395308031",
-      "t": "**Teste o Zen se você quer sua barra lateral do Arc de volta.**\n\nDois vídeos de teste públicos do Widevine foram reproduzidos no Zen 1.28b em um Mac. Não testamos a Netflix. Mantenha um segundo navegador se você precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe você quer o mesmo navegador no celular e no computador, teste o Brave em vez disso."
+      "h": "b021a544b7fe",
+      "t": "**Teste o Zen se você quer sua barra lateral do Arc de volta.**\n\nMantenha um segundo navegador se você precisar de uma extensão do Chrome sem equivalente no Firefox.\n\nSe você quer o mesmo navegador no celular e no computador, teste o Brave em vez disso."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Você pode começar com um bloqueador de anúncios.** Durante a configuração, o Zen oferece instalar o uBlock Origin completo. Ele vem pré-selecionado quando disponível, mas você pode recusar."
     },
     "rev:zen:v.bad[0]": {
-      "h": "5ac940fb4124",
-      "t": "**Não testamos a Netflix.** Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
+      "h": "83402190aa21",
+      "t": "**Ainda é um beta.** A própria página de download do Zen diz isso."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -97,8 +97,8 @@
       "t": "Duas páginas lado a lado no Zen, uma com a foto de toda a Terra e outra com a Terra acima da Lua, e as abas em uma barra lateral à esquerda"
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**O Zen desenhou uma página de miniaturas muito mais rápido que o Chrome ou o Brave**, e também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nas três tarefas."
+      "h": "80b89a621d60",
+      "t": "**O Zen terminou todas as três tarefas à frente do Chrome e do Brave.** A maior diferença foi ao desenhar miniaturas."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -149,8 +149,8 @@
       "t": "O que você traz"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**Salve seus links não fixados separadamente.** A importação do Zen inclui as abas fixadas."
+      "h": "f91ac8ebe761",
+      "t": "**Salve seus links não fixados separadamente.** O Zen diz que seu importador os ignora."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "O que esperar"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "O código do Zen os importa"
+      "h": "3531e4a26024",
+      "t": "Importação oferecida, transferência não testada"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "Veio no nosso teste"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "Nossos favoritos, o histórico e a senha salva de teste vieram. As extensões do Chrome não funcionam no Zen, mas mais um clique adicionou o Dark Reader, que tínhamos no Chrome."
+      "h": "5b9478a7b98d",
+      "t": "Nossos favoritos, o histórico e a senha salva de teste do Chrome vieram. As extensões do Chrome não funcionam no Zen, mas mais um clique adicionou o Dark Reader, que tínhamos no Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "O Zen documenta a importação. Não experimentamos. Arc: isto é sobre sair do Arc, então não se aplica ao próprio Arc."
+      "h": "e16e10a9bced",
+      "t": "O Zen para Mac ofereceu uma importação do Arc. Não conseguimos testá-la com espaços reais do Arc."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "Um vídeo de teste protegido foi reproduzido no Zen 1.28b em um Mac. Não testamos a Netflix. O Zen disse que vídeo protegido não funcionava no 1.27.1b."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "A importação do Zen inclui abas fixadas."
+      "h": "bdddf723d1f4",
+      "t": "O Zen diz que seu importador inclui abas fixadas. Não verificamos a transferência."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

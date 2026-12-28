@@ -109,7 +109,7 @@ export const solidworksAlternatives: AlternativesGuide = {
       ],
       review: {
         intro:
-          "SolidCraft suits parts you design from scratch for 3D printing. You can revisit earlier edits in a browser, but the built-in AI chat needs the desktop app.",
+          "SolidCraft suits parts you design from scratch for 3D printing. You can revisit earlier edits in a browser, but Agent-Native’s chat couldn’t build a part in our test.",
         good: [
           "**Resize a part from its sketch.** SolidCraft describes how changing one dimension updates the features that depend on it.",
           "**Use your own slicer.** In PrusaSlicer, both STL files from SolidCraft’s Mac command-line tool kept the plate’s dimensions and both holes stayed open through all 40 layers. The single hole in a different plate exported as 3MF from the web app stayed open on all 20 layers. We didn’t print either part.",

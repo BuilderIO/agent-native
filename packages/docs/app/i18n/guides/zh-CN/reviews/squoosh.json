@@ -93,8 +93,8 @@
       "t": "在 Squoosh 中打开一张虚构的 harbor-photo.png 图片。启用 Resize 并将 Width 从 640 改为 320 后，Height 会更新为 240，输出文件也会从 3.83 kB 缩小到 1.91 kB；随后关闭 Resize，恢复原始设置。"
     },
     "rev:squoosh:perf": {
-      "h": "3310bc431133",
-      "t": "MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。它把 JPEG 压缩用时 1.1 秒，相比之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。在 PNG 任务上，TinyPNG 以 5.3 秒胜过 Squoosh 的 6.8 秒。较早的测试只测了转换，没有包含 TinyPNG，并因 MAZANOKE 的 PNG 导出较慢而给它较低的分级。"
+      "h": "dc54f3a4a082",
+      "t": "**Squoosh 压缩 JPEG 的速度远快于 TinyPNG**，而 TinyPNG 处理 PNG 稍快一些。MAZANOKE 完成全部三项任务的速度最快，但生成的 JPEG 体积最大。TinyPNG 生成的体积最小。质量设置有所不同。"
     },
     "rev:squoosh:method[0][0]": {
       "h": "40542c7c911c",

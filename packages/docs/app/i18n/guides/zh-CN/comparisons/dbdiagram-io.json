@@ -5,8 +5,8 @@
       "t": "**在 drawDB 中重命名一列后，索引仍可能指向旧名称**，保存后也是如此。"
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "ecb7c718a933",
-      "t": "小团队、VS Code 与发布用 **dbdiagram.io**。免费 SQL 单人输入用 **drawDB**。SQL 进、SQL 出的工作流用 **ChartDB**。"
+      "h": "f90698e643b0",
+      "t": "小团队、VS Code 与发布用 **dbdiagram.io**。用 DBML 编写新设计并免费导出为 SQL 用 **drawDB**。SQL 进、SQL 出的工作流用 **ChartDB**。"
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -421,16 +421,16 @@
       "t": "**空字符串和没有默认值是两个不同的设置。** 在我们的示例 DBML 文件中，Agent-Native 安装的 drawDB 版本丢弃了文本列的空默认值，却保留了第二个副本中的非空值。"
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "e55dc00f55a3",
-      "t": "在此处安装的 drawDB 版本中，我们制作的简单书籍表格，已打开 note 列的设置，Default 字段为空"
+      "h": "df51fd741ffd",
+      "t": "在通过 Get 安装的 drawDB 版本中，我们虚构的简单书籍表格，已打开 note 列的设置，Default 字段为空"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",
       "t": "**两款免费编辑器都支持对表格分组。** dbdiagram.io 将分组功能放在付费方案中，但对于一起编辑的小团队来说，费用可能更低。"
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "a19a2eaa4c5a",
-      "t": "如果你自己动手输入 DBML 来设计数据库，想不注册就能得到 SQL，或者喜欢输入和点击结合使用，可以改用 drawDB。它会随你输入实时重绘。**我们的大多数图形在重命名后都丢失了某些内容，所以请把原始 DBML 放在副本旁边。**\n\n如果你从 SQL 文件或实时数据库开始，并希望最后得到 SQL，可以改用 ChartDB。它可以导入 SQL 文件、DBML 以及你数据库中一次查询的结果，无需账户就能写回 SQL。我们有些 DBML 设计根本打不开。你可以用鼠标添加表格、区域和注释。\n\n如果你与几位同事共同编辑图形，在 VS Code 中保留 DBML 文件，或者用同一份文本发布文档，就继续用 dbdiagram.io。对小团队来说，那里一个付费账户可能比每人都买一个 drawDB 席位更便宜。\n\n不确定？把一份真实图形导入 drawDB 或 ChartDB 试试。两者都不需要账户就能让你试出来。"
+      "h": "f51a7b16349d",
+      "t": "如果你自己动手输入 DBML 来设计数据库，想不注册就能得到 SQL，或者喜欢输入和点击结合使用，可以改用 drawDB。它会随你输入实时重绘。很多 dbdiagram.io 文件在里面打不开，所以请先试试你自己的文件。**我们的大多数图形在重命名后都丢失了某些内容，所以请把原始 DBML 放在副本旁边。**\n\n如果你从 SQL 文件或实时数据库开始，并希望最后得到 SQL，可以改用 ChartDB。它可以导入 SQL 文件、DBML 以及你数据库中一次查询的结果，无需账户就能写回 SQL。我们有些 DBML 设计根本打不开。你可以用鼠标添加表格、区域和注释。\n\n如果你与几位同事共同编辑图形，在 VS Code 中保留 DBML 文件，或者用同一份文本发布文档，就继续用 dbdiagram.io。对小团队来说，那里一个付费账户可能比每人都买一个 drawDB 席位更便宜。\n\n不确定？把一份真实图形导入 drawDB 或 ChartDB 试试。两者都不需要账户就能让你试出来。"
     },
     "cmp:dbdiagram-io:method": {
       "h": "aa1c4c296221",

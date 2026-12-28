@@ -7,7 +7,7 @@ const zhCN = {
     intro:
       "哪款应用能替代你现在用的应用？比较功能和支持的文件格式，看看哪些操作需要调整。",
     linkTitle: "{{product}} 的替代方案",
-    hub: "开源替代方案",
+    hub: "免费替代方案",
     title: "{{product}} 的开源替代方案",
     compareApps: "比较应用",
     guideTitle: "2027 年最好用的免费 {{product}} 替代方案",
@@ -4527,6 +4527,8 @@ const zhCN = {
     levelFullSource: "完整源代码",
     levelExtensions: "扩展",
     levelSettings: "设置",
+    oneNoteImportUnavailable:
+      "Agent-Native 中的 NoteCraft 无法导入 OneNote 文件。",
     noImport: "仅测试打开 · 未导入",
     overallBreakdown: "{{app}} 综合评级的计算方式",
     scoreBreakdown: "{{app}} 目前得分的计算方式",
@@ -4539,6 +4541,7 @@ const zhCN = {
     otherFilesCount:
       "另一组 {{total}} 个文件中有 {{passed}} 个通过 · 仅测试打开",
     fileCount: "{{total}} 个文件中有 {{passed}} 个通过",
+    folderCopyCount: "{{total}} 个文件夹副本中有 {{passed}} 个与访达的副本一致",
     saveProjectCount: "{{passed}}/{{total}} 个项目，仅测保存保真度",
     openFormatCount: "{{passed}}/{{total}} · 仅测打开 {{format}} 文件",
     otherFormatCount: "{{passed}}/{{total}} 个不同的 {{format}} 文件，仅测打开",

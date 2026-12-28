@@ -30,6 +30,16 @@ export const notion: OriginalGuide = {
       href: "https://obsidian.md/",
       fit: "for linked notes in Markdown files, if open source doesn’t matter to you",
     },
+    {
+      name: "Anytype",
+      href: "https://anytype.io/",
+      fit: "for notes and databases you can back up on your own server; free plan, source available but not under an open-source license",
+    },
+    {
+      name: "Logseq",
+      href: "https://logseq.com/",
+      fit: "for free, open-source outline notes",
+    },
   ],
   guideLink: "See Notion alternatives",
   performance: notionPerformance,

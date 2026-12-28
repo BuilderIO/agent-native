@@ -9,8 +9,8 @@
       "t": "**Outlook** serve quando reuniões e Quick Steps comandam seu dia. **Thunderbird** é grátis entre contas, com o e-mail organizado por você. **MailCraft** serve ao Outlook clássico, quando o TI permitir e o envio passar no teste."
     },
     "alt:outlook:overview": {
-      "h": "2087a004f490",
-      "t": "O Thunderbird e o MailCraft reúnem e-mail e calendário sem cobrança mensal, mas partem de propostas opostas. O Thunderbird pode mostrar e-mails do Gmail, Outlook.com e contas de trabalho do Microsoft 365 em uma única lista, além de exibir calendários do Google.\n\nO MailCraft recria o layout clássico do Outlook e consegue importar arquivos .pst antigos pela linha de comando."
+      "h": "14a1bc71fb17",
+      "t": "O Thunderbird e o MailCraft reúnem e-mail e calendário sem cobrança mensal, mas partem de propostas opostas. O Thunderbird pode mostrar e-mails do Gmail, Outlook.com e contas de trabalho do Microsoft 365 em uma única lista, além de exibir calendários do Google.\n\nO MailCraft recria o layout clássico do Outlook. A versão no Agent-Native rejeitou nosso arquivo .pst de teste."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -157,8 +157,8 @@
       "t": "Janela de importação do MailCraft com opções sobre para onde vai o conteúdo de um arquivo antigo do Outlook"
     },
     "alt:outlook:app:mailcraft.slides[1].caption": {
-      "h": "36741f4190dd",
-      "t": "Para importar seu próprio arquivo .pst, use a ferramenta de linha de comando do app de desktop."
+      "h": "776d60c2a241",
+      "t": "A janela de importação rejeitou nosso arquivo .pst sintético."
     },
     "alt:outlook:app:mailcraft.slides[2].alt": {
       "h": "574a3d03d394",
@@ -185,28 +185,28 @@
       "t": "**O MailCraft é para quem sente falta do Outlook clássico**, e o verdadeiro teste é saber se seu local de trabalho permite entrar na conta."
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "14e719f90b41",
-      "t": "**Ele consegue trazer um arquivo antigo do Outlook.** A ferramenta de linha de comando importou os e-mails de um arquivo .pst de teste. A janela de importação no Mac não trouxe nada."
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**Você pode planejar reuniões no aplicativo para desktop.** Com uma conta de trabalho do Microsoft 365, o MailCraft diz que você pode enviar e responder a convites e ver quando os colegas estão disponíveis, com um link do Teams."
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**É uma fuga do novo Outlook.** Ele mantém o layout clássico, não custa nada e roda em Windows, Mac e Linux."
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**É uma fuga do novo Outlook.** Ele mantém o layout clássico, não custa nada e roda em Windows, Mac e Linux."
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**Sua empresa pode não deixá-lo entrar.** A conta de trabalho de uma pessoa o recusou porque o empregador dela não permite apps externos. Pergunte primeiro à sua equipe de TI."
+      "h": "c8847e4ad9b6",
+      "t": "**É novo.** O MailCraft foi lançado pela primeira vez em outubro de 2026."
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**Algumas contas do Outlook.com deixam os e-mails enviados presos na Caixa de saída.** Os criadores do MailCraft alertam sobre isso."
+      "h": "44fcf9429045",
+      "t": "**Mantenha seu arquivo original do Outlook.** O MailCraft 0.19.0 no Agent-Native rejeitou nosso .pst de teste em um Mac. A ferramenta separada de linha de comando importou e-mails em um teste anterior."
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**Algumas ferramentas do dia a dia faltam.** Não há botão Snooze, Quick Steps nem Focused Inbox, e ele não consegue salvar seu e-mail de volta como .pst."
+      "h": "d99ad76daa3e",
+      "t": "**Sua empresa pode não deixá-lo entrar.** A conta de trabalho de uma pessoa o recusou porque o empregador dela não permite apps externos. Pergunte primeiro à sua equipe de TI."
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -245,8 +245,8 @@
       "t": "O MailCraft é uma boa casa para arquivos antigos do Outlook?"
     },
     "alt:outlook:app:mailcraft.rev.qa[0].a": {
-      "h": "0af5c6114783",
-      "t": "**É possível, mas encare como uma mudança sem volta.** A ferramenta de linha de comando importa os e-mails do .pst como uma cópia separada (a janela de importação no Mac não trouxe nada no nosso teste da 0.19.0): mudanças posteriores no Outlook não passam e o MailCraft não consegue salvar de volta como .pst, então guarde o arquivo original."
+      "h": "e9b2e7269027",
+      "t": "**Não conte com a versão que o Agent-Native instala para arquivos antigos.** O MailCraft 0.19.0 instalado pelo Agent-Native rejeitou nosso .pst sintético em um Mac. A ferramenta de linha de comando separada importou os e-mails em um teste anterior. O MailCraft não consegue salvar de volta um .pst."
     },
     "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
       "h": "d6d8def42958",
@@ -285,12 +285,12 @@
       "t": "Documentação do MailCraft"
     },
     "alt:outlook:compat.table.takeaway": {
-      "h": "a0d211dc77de",
-      "t": "**Um arquivo .pst antigo precisa do próprio Outlook no Windows para ser movido.**"
+      "h": "0680c838b946",
+      "t": "**O Thunderbird precisa do Outlook no Windows. O MailCraft instalado pelo Agent-Native rejeitou nosso .pst.**"
     },
     "alt:outlook:compat.table.caption": {
-      "h": "538a287fec54",
-      "t": "A ferramenta de linha de comando do MailCraft 0.19.0 importou um .pst de teste em um Mac; a janela de importação não trouxe nada. A edição no navegador abre uma caixa de entrada de exemplo."
+      "h": "0705d829823d",
+      "t": "O MailCraft 0.19.0 instalado pelo Agent-Native rejeitou nosso .pst sintético em um Mac. A ferramenta de linha de comando separada importou os e-mails em um teste anterior."
     },
     "alt:outlook:compat.table.col[0]": {
       "h": "8afea86dc948",
@@ -317,24 +317,28 @@
       "t": "Talvez sua empresa ainda precise permitir outro app de e-mail, e **uma conta de trabalho precisa conseguir enviar mensagens, não apenas recebê-las**."
     },
     "alt:outlook:compat.table.row[1].c[0]": {
-      "h": "1a8478716764",
-      "t": "App para computador, segundo os criadores"
+      "h": "9968951a5537",
+      "t": "Nosso arquivo de teste foi rejeitado"
     },
     "alt:outlook:compat.table.row[1].c[1]": {
       "h": "bfcc14cf4248",
       "t": "O app de desktop pode mostrar o mesmo e-mail do servidor (documentação)"
     },
     "alt:outlook:compat.table.row[1].c[2]": {
-      "h": "5b14ef28e912",
-      "t": "Um arquivo .pst importado é uma cópia separada, então **as alterações feitas depois não serão transferidas**. Não há equivalente aos Quick Steps."
+      "h": "5df33e569475",
+      "t": "A ferramenta de linha de comando separada importa uma cópia. **As alterações feitas depois não serão transferidas.** Não há equivalente aos Quick Steps."
     },
     "alt:outlook:cred[0].text": {
-      "h": "4b34b9f76eec",
-      "t": "Imagem do MailCraft: para importar arquivos .pst, é preciso usar o aplicativo para desktop."
+      "h": "fcaa0e750873",
+      "t": "Imagem do Outlook: removemos os endereços de e-mail e avatares da caixa de entrada de exemplo."
+    },
+    "alt:outlook:cred[1].text": {
+      "h": "0f2cf04c5929",
+      "t": "Imagem do MailCraft: a janela de importação rejeitou nosso .pst de teste."
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "Outlook para Mac com a caixa de entrada à esquerda e o calendário à direita"
+      "h": "22cbbb62a7c9",
+      "t": "Outlook para Mac mostrando a caixa de entrada da Northpier Ferry com uma mensagem sobre as viagens da primavera aberta à direita."
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",
@@ -377,12 +381,12 @@
       "t": "Como cronometramos os três aplicativos e cada rodada"
     },
     "cmp:outlook:takeaway": {
-      "h": "eeff121fd906",
-      "t": "**Experimente primeiro o Thunderbird** se quiser um aplicativo gratuito de e-mail e calendário para várias contas.\n\n**Experimente o aplicativo para desktop do MailCraft** se sentir falta do Outlook clássico, e mantenha o Outlook enquanto isso. Para um arquivo .pst antigo, conte com a ferramenta de linha de comando.\n\nContinue usando o Outlook se seu empregador não aprovar outro aplicativo de e-mail."
+      "h": "645f35b77bd7",
+      "t": "**Experimente primeiro o Thunderbird** se quiser um aplicativo gratuito de e-mail e calendário para várias contas.\n\n**Experimente o aplicativo para desktop do MailCraft** se sentir falta do Outlook clássico, e mantenha o Outlook enquanto isso. Mantenha seus arquivos .pst originais. A versão que o Agent-Native instala não conseguiu importar o nosso.\n\nContinue usando o Outlook se seu empregador não aprovar outro aplicativo de e-mail."
     },
     "cmp:outlook:method": {
-      "h": "7d3f43c3d212",
-      "t": "Comparamos as páginas de ajuda da Microsoft com a documentação, as notas de versão e a lista de lacunas conhecidas do MailCraft. Para o Outlook for Mac 16.118, verificamos os comandos de menu em inglês e as opções de conta nos arquivos do aplicativo. Não conectamos uma caixa de correio, não enviamos mensagens nem reservamos salas. Na edição do navegador, 0.17.1, escolhemos o comando de importação de .pst. O MailCraft disse que o navegador não conseguia importar o arquivo. Não selecionamos um arquivo nem conectamos uma conta. Contamos com a documentação e os relatórios de usuários para login, envio de e-mail e organização de reuniões. As respostas do Thunderbird vêm do código de seus criadores na versão estável atual. Para as imagens, abrimos o Thunderbird 153.9, sua versão de longo prazo, no Linux com e-mails e eventos inventados. Não conectamos uma conta nem testamos seus recursos lá. A comparação de recursos não abrange a busca de e-mails nem o anexo de arquivos."
+      "h": "cb2715056a7d",
+      "t": "Comparamos as páginas de ajuda da Microsoft com a documentação, as notas de versão e a lista de lacunas conhecidas do MailCraft. Para o Outlook for Mac 16.118, verificamos os comandos de menu em inglês e as opções de conta nos arquivos do aplicativo. Não conectamos uma caixa de correio, não enviamos mensagens nem reservamos salas. Na edição do navegador, 0.17.1, escolhemos o comando de importação de .pst. O MailCraft disse que o navegador não conseguia importar o arquivo. Não selecionamos um arquivo nem conectamos uma conta. Em um Mac, também tentamos importar um .pst sintético com duas mensagens no MailCraft 0.19.0 instalado pelo Agent-Native. Não testamos um arquivo criado pelo Outlook. Contamos com a documentação e os relatórios de usuários para login, envio de e-mail e organização de reuniões. As respostas do Thunderbird vêm do código de seus criadores na versão estável atual. Para as imagens, abrimos o Thunderbird 153.9, sua versão de longo prazo, no Linux com e-mails e eventos inventados. Não conectamos uma conta nem testamos seus recursos lá. A comparação de recursos não abrange a busca de e-mails nem o anexo de arquivos."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -429,8 +433,8 @@
       "t": "O Outlook para Mac é compatível com S/MIME usando um certificado. O aplicativo para desktop do MailCraft pode assinar e criptografar e-mails, mas ainda não é possível abrir nem salvar os arquivos anexados a uma mensagem criptografada. O Thunderbird pode assinar e criptografar e-mails. Primeiro, você precisa configurar sua própria chave ou certificado."
     },
     "cmp:outlook:row:pst.note": {
-      "h": "177d6e9597c2",
-      "t": "O Outlook para Mac oferece um comando de importação para arquivos .pst do Windows. No nosso teste, a janela de importação do MailCraft 0.19.0 no Mac não trouxe nada. A ferramenta de linha de comando importou os e-mails. O MailCraft não consegue salvar um .pst. A edição para navegador aqui não consegue importá-lo. O Thunderbird importa pelo próprio Outlook, no mesmo computador Windows. Um arquivo .pst sozinho não é suficiente."
+      "h": "ba2e8252570d",
+      "t": "O Outlook para Mac pode importar um arquivo .pst do Windows. O MailCraft 0.19.0 instalado pelo Agent-Native rejeitou nosso .pst sintético em um Mac. A ferramenta de linha de comando separada importou os e-mails em um teste anterior. O Thunderbird precisa do Outlook no mesmo PC com Windows."
     },
     "cmp:outlook:row:m365.note": {
       "h": "0a52dcf350be",
@@ -533,8 +537,8 @@
       "t": "Posso trazer meus e-mails antigos do Outlook para o MailCraft?"
     },
     "cmp:outlook:qa[1][1]": {
-      "h": "b94c2ec060cb",
-      "t": "**Só pela linha de comando no nosso teste.** A janela de importação do MailCraft 0.19.0 no Mac não trouxe nada. A ferramenta de linha de comando importou os e-mails."
+      "h": "6a88bd8af12c",
+      "t": "**Mantenha o Outlook para seus arquivos.** O MailCraft 0.19.0 instalado pelo Agent-Native rejeitou nosso .pst sintético em um Mac. A ferramenta de linha de comando separada importou os e-mails em um teste anterior."
     },
     "cmp:outlook:qa[1][2]": {
       "h": "050e37712135",
@@ -611,6 +615,14 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "Quick Steps para o Thunderbird"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**Algumas contas do Outlook.com deixam os e-mails enviados presos na Caixa de saída.** Os criadores do MailCraft alertam sobre isso."
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**Algumas ferramentas do dia a dia faltam.** Não há botão Snooze, Quick Steps nem Focused Inbox, e ele não consegue salvar seu e-mail de volta como .pst."
     }
   }
 }

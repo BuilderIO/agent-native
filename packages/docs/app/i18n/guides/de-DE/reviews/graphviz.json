@@ -73,20 +73,20 @@
       "t": "**Das automatische Layout ist kostenlos.** OmniGraffle nutzt für Layouts ebenfalls Graphviz und bietet zusätzliche Werkzeuge, um eine Zeichnung von Hand fertigzustellen."
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**Es wird selten aktualisiert.**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**Sie können eine Beschriftung nicht aus dem Weg ziehen.** Graphviz beschreibt eine Möglichkeit, Formen in einigen Layouts zu fixieren. Dafür müssen Sie ihre Koordinaten eingeben."
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**Flussdiagramme können schwer zu verfolgen sein.** Linien können eine Überschrift kreuzen oder einen langen Umweg nehmen, und Sie können sie nicht wegziehen."
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**Speichern Sie vor dem Offlinegehen eine PNG- oder SVG-Datei**, denn ohne Verbindung ließ sich der Editor nicht erneut laden. Eine PDF-Option gibt es nicht, und für spätere Änderungen benötigen Sie den DOT-Text."
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**Sehr große Karten können im Browser fehlschlagen.** Eine Person berichtete 2022, ein großes Diagramm sei im Web-Editor fehlgeschlagen."
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "Kann ich Diagramme zwischen Graphviz Online und OmniGraffle verschieben?"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle führt DOT nicht als Exportformat auf. Andersherum **führt OmniGraffle teilweisen DOT-Support auf**, und die eine DOT-Datei, die wir ohne ein Omni-Konto probierten, ließ sich nicht öffnen."
+      "h": "677128cba6b8",
+      "t": "OmniGraffle führt DOT nicht als Exportformat auf. Andersherum **führt OmniGraffle teilweisen DOT-Support auf**."
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "Unsere DOT-Datei wurde importiert"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "8c44db4a2b06",
-      "t": "OmniGraffle führt nur teilweise Unterstützung für die DOT-Sprache auf. OmniGraffle 7.26.1 importierte unsere DOT-Datei samt Beschriftungen; bei einem früheren Versuch ohne Omni-Konto ließ sich eine nicht öffnen."
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle führt nur teilweise Unterstützung für die DOT-Sprache auf. OmniGraffle 7.26.1 importierte unsere DOT-Datei samt Beschriftungen."
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -599,6 +599,10 @@
     "rev:graphviz:quickTake": {
       "h": "44f46f902761",
       "t": "Wähle **Graphviz Online**, wenn dein Diagramm als Verbindungsliste beginnt. Halte sensible Diagramme von geteilten Links fern."
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**Sehr große Karten können im Browser fehlschlagen.** Eine Person berichtete 2022, ein großes Diagramm sei im Web-Editor fehlgeschlagen."
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "Einen Film in **Kdenlive** fertigzustellen ist einfacher, als einem Kunden ein Projekt zu übergeben, das er in Premiere wieder öffnen kann."
     },
     "rev:kdenlive:v.good[0]": {
-      "h": "900e4354a47f",
-      "t": "**Es deckt den gesamten Schnitt ab.** In einer kostenlosen App können Sie schneiden, zwischen Kameras wechseln, Farben abstimmen, Untertitel hinzufügen und Ton mischen. Nichts bleibt einer kostenpflichtigen Version vorbehalten."
+      "h": "5e64e2cf4985",
+      "t": "**Es deckt den gesamten Schnitt ab.** In einer kostenlosen App können Sie schneiden, zwischen Kameras wechseln, Farben abstimmen und Ton mischen. Nichts bleibt einer kostenpflichtigen Version vorbehalten."
     },
     "rev:kdenlive:v.good[1]": {
       "h": "96915c3b2bd4",
@@ -381,8 +381,8 @@
       "t": "Kann Kdenlive eine Person ohne Greenscreen freistellen?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2870e5f181b2",
-      "t": "**Ja, mit einem Tool namens Object Mask.** Klicken Sie die Person an oder ziehen Sie einen Rahmen um sie, um den zu maskierenden Bereich auszuwählen."
+      "h": "4ff448e68dc6",
+      "t": "**Theoretisch mit einem Tool namens Object Mask.** Wir konnten die Einrichtung auf einem Mac nicht abschließen. Es ist dafür gedacht, eine Person anzuklicken oder einen Rahmen um sie zu ziehen."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",

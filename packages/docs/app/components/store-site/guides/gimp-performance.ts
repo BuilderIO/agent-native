@@ -1,7 +1,7 @@
 import type { Trial } from "../store-fieldwork";
 
 const gimpSummary =
-  "**GIMP was faster on all three jobs on Linux.** The biggest saving came when writing a layered PSD, which took about half as long as in PhotoCraft.\n\nBoth preserved the picture in PNG and PSD. The layers were simple images, so we can’t tell whether text or effects would stay editable.";
+  "**GIMP was faster than PhotoCraft on all three jobs on Linux.** The biggest saving came when writing a layered PSD, which took about half as long as in PhotoCraft.\n\nBoth preserved the picture in PNG and PSD. The layers were simple images, so we can’t tell whether text or effects would stay editable.";
 
 export const gimpTrial: Trial = {
   platform: "linux",

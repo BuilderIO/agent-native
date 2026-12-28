@@ -565,8 +565,8 @@
       "t": "El lector integrado de PdfCraft no detecta bien las tildes, así que compruebe nombres como José. Instalar Tesseract, un lector de texto gratuito, añade más idiomas. ONLYOFFICE no lee documentos escaneados en un PDF. Su lector de documentos escaneados solo copia el texto de una imagen a un documento."
     },
     "cmp:acrobat:row:permanent-redaction.note": {
-      "h": "8a06ae5c1cae",
-      "t": "En nuestra prueba, PdfCraft eliminó la palabra de las páginas. Su aplicación para Mac también eliminó una foto que estaba detrás de la palabra, y en una copia creada con su herramienta de línea de comandos la palabra seguía en las descripciones ocultas de las imágenes. Evítelo con documentos escaneados, fotos y cualquier contenido realmente confidencial. Acrobat conservó la foto. Con la limpieza normal activada, también eliminó la palabra oculta, pero convirtió la mayoría de las páginas en imágenes sin texto seleccionable. Con la limpieza desactivada, la palabra oculta permaneció. ONLYOFFICE tiene una pestaña Redact que oculta con una franja negra texto y páginas, encuentra todas las coincidencias de una palabra y elimina datos ocultos, como los metadatos, al guardar."
+      "h": "48a35c3039bc",
+      "t": "En nuestra prueba, PdfCraft eliminó la palabra de las páginas. Su aplicación para Mac también eliminó una foto que estaba detrás de la palabra, y en una copia creada con su herramienta de línea de comandos la palabra seguía en las descripciones ocultas de las imágenes. Evítelo con documentos escaneados, fotos y cualquier contenido realmente confidencial. Acrobat conservó la foto. Con la limpieza normal activada, también eliminó la palabra oculta, pero convirtió la mayoría de las páginas en imágenes sin texto seleccionable. Con la limpieza desactivada, la palabra oculta permaneció. ONLYOFFICE dice que su pestaña Redact oculta con una franja negra texto y páginas, encuentra todas las coincidencias de una palabra y elimina datos ocultos, como los metadatos, al guardar. No lo hemos probado, así que compruebe una copia guardada antes de confiarle nada privado."
     },
     "cmp:acrobat:row:trusted-timestamps.note": {
       "h": "786619a5e7ee",
@@ -763,6 +763,14 @@
     "cmp:acrobat:trial.gn[ONLYOFFICE Document Editor]": {
       "h": "e41dfc859647",
       "t": "En un Mac, comparamos ONLYOFFICE con PdfCraft al abrir un PDF de 600 páginas, saltar entre páginas y guardar después de eliminar una página."
+    },
+    "alt:acrobat:app:pdfcraft.rev.bad[3]": {
+      "h": "4fd090295922",
+      "t": "**Guardar muchas páginas puede fallar sin avisar.** En la versión web de PdfCraft, guardar las páginas 100-300 de un PDF de 600 páginas no generó ningún archivo ni mostró ningún error."
+    },
+    "orig:acrobat:ch[2].fit": {
+      "h": "d2ceabf4a34a",
+      "t": "para un conjunto gratuito de herramientas PDF en Windows; no es de código abierto"
     }
   }
 }

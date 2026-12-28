@@ -42,7 +42,13 @@ export const googleDocs: OriginalGuide = {
   ],
   plans:
     "**Google Docs is free with a Google Account.** Some features, including Gemini, need a paid plan, which covers Google’s other work apps too. Checked in December 2026.",
-  choices: [],
+  choices: [
+    {
+      name: "CryptPad",
+      href: "https://cryptpad.org/",
+      fit: "for open-source, end-to-end encrypted documents that people edit together; free public servers are available",
+    },
+  ],
   guideLink: "Compare free Google Docs alternatives",
   studies: [
     {

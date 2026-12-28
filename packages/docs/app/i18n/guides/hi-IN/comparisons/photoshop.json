@@ -457,16 +457,16 @@
       "t": "Photoshop में वही लेयर वाला Riviera पोस्टर"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "PSD संपादित करने और तैयार छवि देने के लिए। जब हमने अपने पोस्टर को वापस PSD में निर्यात किया, तो उसमें मौजूद एकमात्र संपादन योग्य टेक्स्ट पिक्सल में बदल गया। Affinity व्यक्तिगत उपयोग के लिए मुफ़्त है, क्लोज़्ड सोर्स है और इसके लिए Canva अकाउंट की आवश्यकता होती है। जनरेटिव AI के लिए प्रीमियम प्लान चाहिए"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "बिना कुछ इंस्टॉल किए ब्राउज़र में संपादन करने के लिए"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "ड्रॉइंग और डिजिटल पेंटिंग के लिए"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Mac पर Compositor ने Photoshop से पहले बड़ी PSD खोली और PNG सहेजी।** छोटी फ़ाइल वाले एक दूसरे Mac टेस्ट में Photoshop, GIMP और PhotoCraft में सबसे तेज़ Photoshop रहा।"
+      "h": "4fcb925bd71a",
+      "t": "Mac पर **Compositor ने Photoshop से पहले बड़ी PSD खोली और PNG सहेजी**। छोटी फ़ाइल वाले एक दूसरे Mac टेस्ट में Photoshop ने GIMP और PhotoCraft को पछाड़ दिया।"
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "यह तुलना एक ही Mac पर Compositor और Photoshop में बड़ी PSD खोलने, PNG सहेजने और उसका आकार बदलने की है।"
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "ड्रॉइंग और डिजिटल पेंटिंग के लिए"
     }
   }
 }

@@ -409,8 +409,8 @@
       "t": "Zed a son propre catalogue et les extensions ne peuvent pas ajouter de panneaux personnalisés. **Certaines extensions VS Code ne peuvent donc pas du tout être recréées dans Zed**."
     },
     "orig:cursor:win.alt": {
-      "h": "c3ff6df73305",
-      "t": "Cursor affiche le code JavaScript d’un panier à côté des fichiers du projet"
+      "h": "cd7f3fdbe4fc",
+      "t": "Cursor affiche les modifications Git de cart.js et index.js ainsi qu’un test réussi dans le terminal."
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",
@@ -433,8 +433,8 @@
       "t": "Vérification des modifications d’un agent dans Cursor."
     },
     "orig:cursor:ch[0].fit": {
-      "h": "57478d024f27",
-      "t": "si vous voulez surtout l’agent, dans une application de bureau ou votre terminal"
+      "h": "fe64cef649a7",
+      "t": "si vous voulez l’éditeur dont Cursor est issu, gratuit avec une formule Copilot gratuite limitée"
     },
     "orig:cursor:st:agents.heading": {
       "h": "279b44d2ab4b",
@@ -513,12 +513,12 @@
       "t": "Pour VS Code (OSS), nous avons comparé la version Agent-Native, qui exécute code-server 4.150.0. Nous avons comparé deux fichiers à deux reprises dans Cursor 3.36.4 sur un Mac à l’aide de la commande intégrée. Les agents cloud de Cursor comptent pour un demi-point parce qu’ils requièrent un plan plus cher.\n\nLes fonctionnalités viennent de la documentation, du code source et des pages d’extensions de chaque produit. Toutes les trois sont vérifiées sur les mêmes 36 fonctionnalités, y compris celles que les gens demandent dans leurs commentaires. Un éditeur obtient un point complet pour chacune d’elles qu’il possède, même si une extension gratuite l’ajoute, et un demi-point pour une prise en charge partielle.\n\nLes captures de Cursor viennent de son site web. La capture des agents parallèles dans Zed vient du site web de Zed. Nous avons pris les autres captures de Zed. La capture de VS Code (OSS) vient de la fiche du mod Vertical Tabs. Nous avons vérifié les fiches Open VSX pour VS Code (OSS).\n\nLe développement suit les mois avec une sortie publique datée de décembre 2025 à novembre 2026. Nous avons vérifié le journal des modifications de Cursor et les sorties publiques de VS Code (OSS) et de Zed. Les graphiques montrent des changements dans le code, qui ne sont pas notés.\n\nLes avis utilisateurs viennent de personnes décrivant leur propre usage dans des publications et commentaires publics. Les avis positifs comptent en entier et les avis mitigés pour moitié. Un éditeur a besoin d’au moins 3 rapports au total pour obtenir une note.\n\nClaude a rédigé ce guide, GPT l’a modifié, et Gemini et Muse ont aidé à trier les rapports utilisateurs. Leurs éditeurs, Anthropic, OpenAI, Google et Meta, produisent tous des agents de codage qui concurrencent Cursor."
     },
     "cmp:cursor:row:ai.note": {
-      "h": "2fdce071550e",
-      "t": "Cursor et Zed ont des agents qui peuvent lire votre projet et modifier plusieurs fichiers. VS Code (OSS) n’inclut pas Copilot. Microsoft ne publie pas en open source les services backend de Copilot, et la version OSS ne permet pas de s’y connecter avec un compte Microsoft."
+      "h": "45b6db9ad85b",
+      "t": "Cursor et Zed ont des agents qui peuvent lire votre projet et modifier plusieurs fichiers. Nous n’avons pas pu confirmer que Copilot fonctionne dans la version de VS Code (OSS) installée par Get."
     },
     "cmp:cursor:row:predictions.note": {
-      "h": "eb7057f91049",
-      "t": "Cursor Tab devine votre prochaine modification, même dans un autre fichier. Zed vous laisse choisir le fournisseur. VS Code (OSS) n’inclut pas Copilot et n’a donc pas ses propres suggestions de modification."
+      "h": "82f56d6df168",
+      "t": "Cursor Tab devine votre prochaine modification, même dans un autre fichier. Zed vous laisse choisir le fournisseur. Nous n’avons pas pu confirmer que VS Code (OSS) les propose."
     },
     "cmp:cursor:row:review-ai.note": {
       "h": "57ae7d1df9cf",
@@ -649,12 +649,12 @@
       "t": "Zed le fait lui-même, via un outil tel qu'Ollama. Dans Cursor et VS Code (OSS), une extension gratuite appelée Cline le fait. Pour VS Code (OSS), cela signifie l’ordinateur qui l’héberge. Le propre agent du Cursor ne le peut pas."
     },
     "cmp:cursor:row:ai-off.note": {
-      "h": "61da5ea5f17d",
-      "t": "Zed propose un réglage pour masquer ses outils d’IA. Cursor vous permet de désactiver les suggestions Tab, mais n’a pas d’interrupteur unique pour tout désactiver. VS Code (OSS) n’intègre pas Copilot : il n’y a donc pas d’IA intégrée à masquer, et vous pouvez désactiver la vue de discussion dans les paramètres."
+      "h": "f94c27f04560",
+      "t": "Zed propose un réglage pour masquer ses outils d’IA. Cursor vous permet de désactiver les suggestions Tab, mais n’a pas d’interrupteur unique pour tout désactiver. Dans VS Code (OSS), vous pouvez désactiver la vue de discussion dans les paramètres."
     },
     "cmp:cursor:row:browser.note": {
-      "h": "995dfae8cfa0",
-      "t": "Vous pouvez héberger vous-même code-server pour utiliser VS Code (OSS) dans un navigateur. Le site Web de Cursor vous permet de démarrer des agents et de vérifier leur travail depuis n'importe quel appareil, mais l'éditeur lui-même est une application de bureau. Zed aussi."
+      "h": "a437f0016d0f",
+      "t": "Vous pouvez héberger vous-même code-server pour utiliser VS Code (OSS) dans un navigateur. Le site web de Cursor nous a demandé de passer à une offre supérieure pour utiliser les agents cloud sur un compte gratuit. Les éditeurs Cursor et Zed sont des applications de bureau."
     },
     "cmp:cursor:row:open-source.note": {
       "h": "ce42faca9cc6",
@@ -883,6 +883,18 @@
     "cmp:cursor:trial.gn[VS Code (OSS)]": {
       "h": "122546e6cdcb",
       "t": "VS Code (OSS) a mis environ un tiers de temps en plus que VS Code pour trier et enregistrer 800 000 lignes."
+    },
+    "orig:cursor:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "Décembre 2026"
+    },
+    "orig:cursor:ch[1].fit": {
+      "h": "57478d024f27",
+      "t": "si vous voulez surtout l’agent, dans une application de bureau ou votre terminal"
+    },
+    "orig:cursor:ch[0].src": {
+      "h": "739196b7a8dd",
+      "t": "Formules Copilot"
     }
   }
 }

@@ -405,7 +405,7 @@ export const datagrip: GuideData = {
     ],
   ],
   takeaway:
-    "Switch to DBeaver if you use many kinds of database at work and want one free app.\n\nDbGate Community is also free for work and includes MongoDB.\n\nStay with DataGrip if you write complex SQL for most of the day. **Its completion, safe renaming and comparisons are the parts the free apps don’t match together.**\n\nDataGrip shows which queries a rename affects and writes a script to bring two schemas into line. You need a subscription for paid work, but personal projects are free.",
+    "Switch to DBeaver if you use many kinds of database at work and want one free app. DbGate scores a little higher overall, but DBeaver does more of what DataGrip does.\n\nDbGate Community is also free for work and includes MongoDB.\n\nStay with DataGrip if you write complex SQL for most of the day. **Its completion, safe renaming and comparisons are the parts the free apps don’t match together.**\n\nDataGrip shows which queries a rename affects and writes a script to bring two schemas into line. You need a subscription for paid work, but personal projects are free.",
   method:
     "Features that require a separate paid edition earn no points. DBeaver Community gets half credit for comparing data because the Compare results mod checks only the rows loaded in two open results.",
 };

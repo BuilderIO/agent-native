@@ -243,9 +243,6 @@ export const concat: AppGuide = {
       "We checked the beginning, middle and end of the default Mac export for a watermark.\n\nIn Concat 0.2.14 beta on a Mac, we used the app’s scripting interface for two checks. After moving the original project, we filled one template slot with a different clip. Changes to the new project survived a restart and left the template and original untouched. We didn’t share the template across computers.\n\nThe 4K export was a six-second silent H.264 clip without titles or effects. All 150 frames decoded at 3840 × 2160. We checked the start, middle and end for a watermark.",
     ],
     [
-      "User feedback is still ungraded. GitHub issues and discussions don’t count toward User feedback.",
-    ],
-    [
       "We wrote and imported the caption lines for In Transit. It uses trimmed and color-adjusted footage from ",
       {
         text: "Intel IoT DevKit",
@@ -279,7 +276,7 @@ export const concat: AppGuide = {
     captions:
       "Concat’s automatic captions needed two word corrections on a synthetic voice. On a Mac while signed out, CapCut generated captions for free but asked for Pro to export the video with them.",
     templates:
-      "CapCut supplies ready-made designs. In Concat, you can save your own intro and reuse it with new footage. Choose the replacement clip when you create the project. The titles and dissolve stayed editable, and the fixed clip came along even after we moved the original project.",
+      "CapCut exported our own reusable preset for free. We didn’t try its ready-made designs. In Concat, you can save your own intro and reuse it with new footage. Choose the replacement clip when you create the project. The titles and dissolve stayed editable, and the fixed clip came along even after we moved the original project.",
     ramps:
       "CapCut asked for Pro when we tried to export with the Montage speed curve on Mac. Concat’s Hero speed curve shortened narration and shifted captions automatically. The Montage curve shortened a clip and left a gap before the next photo.",
     green:
@@ -287,14 +284,14 @@ export const concat: AppGuide = {
     cutout:
       "CapCut removed the background from a still picture in the preview but asked for Pro to export it. We haven’t tried Concat’s automatic cutout on people.",
     color:
-      "Both have color wheels, with Lift, Gamma and Gain under Adjust in Concat. We couldn’t confirm scopes in either app.",
+      "Concat has Lift, Gamma and Gain wheels under Adjust. We found no scopes there. CapCut’s scopes are free, but exporting with the color wheels needs Pro.",
     noise:
       "CapCut asked for Pro to export with Reduce noise. We turned on noise removal in Concat but haven’t listened to the result.",
     steady:
       "CapCut asked for Pro to export stabilized video on Mac. We haven’t tried Concat’s stabilization on handheld footage.",
     tracking:
-      "Concat’s Tracking setting only changes letter spacing. We found no automatic motion tracking for stickers, titles or masks, so use position keyframes instead.",
-    tts: "Both have text-to-speech. We haven’t tried it in either app.",
+      "CapCut required Pro to export a video with a sticker tracking a moving object. Concat’s Tracking setting only changes letter spacing. We found no automatic motion tracking for stickers, titles or masks, so use position keyframes instead.",
+    tts: "CapCut for Mac exported generated speech for free. We didn’t judge the voice quality or try text to speech in Concat.",
     phone:
       "CapCut offers iPhone and Android versions. Concat has an Android version, but its iPhone builds have stopped.",
     watermark:
@@ -303,8 +300,9 @@ export const concat: AppGuide = {
       "Concat can open a simple CapCut cut with its clips in order, but we found no way to send an editable timeline back to CapCut.",
     srt: "CapCut imported an SRT on Mac but asked for Pro to export it. Concat imports and exports edited SRT files; remove lines past the last shot or export continues over black.",
     vertical:
-      "Concat switches between vertical, square and wide layouts and exports vertical video, though wide clips need enlarging or keyframed panning to fill a vertical frame.",
-    dissolves: "Both support dissolves. We’ve only tried Concat’s.",
+      "CapCut exported a vertical video for free without a watermark. Concat switches between vertical, square and wide layouts and exports vertical video, though wide clips need enlarging or keyframed panning to fill a vertical frame.",
+    dissolves:
+      "Both exported a dissolve. CapCut’s free 1080p export blended the two shots.",
     keyframes:
       "Both let you zoom and pan across shots with keyframes. CapCut exported our zoom for free on Mac.",
   },

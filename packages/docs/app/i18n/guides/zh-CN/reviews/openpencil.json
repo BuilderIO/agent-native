@@ -249,8 +249,8 @@
       "t": "**您可以复用导入的组件，但 OpenPencil 无法连接 Figma 的团队库。**IT-Wallet 标题栏仍然提供 Color、Navigation 和 User Status 选项，同时还提示了五个字体问题。"
     },
     "rev:openpencil:story:design-system.b[1].t[0]": {
-      "h": "f5f1f0c4b737",
-      "t": "您可以应用现有样式，但无法新建文字或颜色样式。要跨文件共享组件，请发布一个 OpenPencil 库，或者把团队现有的库保留在 Figma 中。"
+      "h": "2cbed4bff895",
+      "t": "您可以应用现有样式，但无法新建文字或颜色样式。发布一个 OpenPencil 库即可在这台电脑上复用组件。把团队共享的库保留在 Figma 中。"
     },
     "rev:openpencil:story:design-system.b[2].img[0].alt": {
       "h": "24131582a67f",
@@ -317,8 +317,8 @@
       "t": "可以把我们的设计系统迁移到 OpenPencil 吗？"
     },
     "rev:openpencil:qa[1][1]": {
-      "h": "6a59eafc9b91",
-      "t": "**您可以复用现有样式，也可以为颜色和尺寸设置变量，但无法创建或编辑样式。**Figma 的团队库无法连接，因此您需要发布 OpenPencil 库，才能在不同文件之间共享部分内容。"
+      "h": "3d0cd643f1d1",
+      "t": "**您可以复用现有样式，也可以为颜色和尺寸设置变量，但无法创建或编辑样式。**Figma 的团队库无法连接。在此处发布 OpenPencil 库，即可在同一台电脑的不同文件之间复用部分内容。"
     },
     "rev:openpencil:qa[1][2]": {
       "h": "2c8235daaf19",
@@ -413,8 +413,8 @@
       "t": "OpenPencil 可以通过链接打开实时协作房间，无需账户。我们尚未试用，Agent-Native 版本也不包含此功能。"
     },
     "rev:openpencil:note:version-history": {
-      "h": "728c3f121424",
-      "t": "OpenPencil 仅为云服务上的文件提供版本历史记录，目前该功能仍处于预览阶段。"
+      "h": "d2165fe7b8a8",
+      "t": "我们在 Agent-Native 安装的 OpenPencil 中没有找到本地文件的版本历史记录。它的云服务提供版本历史记录的预览功能。"
     },
     "rev:openpencil:note:handoff": {
       "h": "e299be37b930",

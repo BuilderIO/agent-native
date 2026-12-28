@@ -7,7 +7,7 @@ const esES = {
     intro:
       "¿Qué app podría sustituir a la que usas? Compara funciones y formatos de archivo y descubre qué tendrías que hacer de otra manera.",
     linkTitle: "Alternativas a {{product}}",
-    hub: "Alternativas de código abierto",
+    hub: "Alternativas gratuitas",
     title: "Alternativas de código abierto a {{product}}",
     compareApps: "Comparar las apps",
     guideTitle: "Las mejores alternativas gratis a {{product}} en 2027",
@@ -4833,6 +4833,8 @@ const esES = {
     levelFullSource: "Código fuente completo",
     levelExtensions: "Extensiones",
     levelSettings: "Ajustes",
+    oneNoteImportUnavailable:
+      "NoteCraft en Agent-Native no pudo importar archivos de OneNote.",
     noImport: "Solo apertura · sin importación",
     overallBreakdown: "Cómo se calcula la nota general de {{app}}",
     scoreBreakdown: "Cómo se calcula por ahora la puntuación de {{app}}",
@@ -4845,6 +4847,8 @@ const esES = {
     otherFilesCount:
       "{{passed}} de {{total}} archivos distintos · Solo apertura",
     fileCount: "{{passed}} de {{total}} archivos",
+    folderCopyCount:
+      "{{passed}} de {{total}} copias de carpetas coincidieron con las de Finder",
     saveProjectCount:
       "{{passed}} de {{total}} proyectos, solo fidelidad de guardado",
     openFormatCount:

@@ -625,8 +625,8 @@
       "t": "Dasselbe Foto einer Muschel in Lightroom auf einem Desktop-Computer, einem Tablet und einem Smartphone geöffnet"
     },
     "orig:lightroom:ch[0].fit": {
-      "h": "e6437b3ed5f9",
-      "t": "für die Organisation einer großen Fotosammlung"
+      "h": "52575985a835",
+      "t": "für einen kostenlosen Open-Source-Editor für Mac, Windows, Linux oder Android, der laut eigenen Angaben Lightroom-Classic-Kataloge importiert"
     },
     "orig:lightroom:perf.summary": {
       "h": "d925cef13833",
@@ -913,8 +913,8 @@
       "t": "**Ja, wenn es ein Lightroom Classic-Katalog ist.** Nutzen Sie die Desktop-App von LightCraft von seinen Entwicklern, deren Anleitung den Umzug erklärt. Die Webversion hat keinen Katalogimport, und ihre Preset-Auswahl öffnete sich nicht. Ihre Originaldateien bleiben an Ort und Stelle. LightCraft kann keine Bibliothek aus Adobes Cloud hereinbringen, Alben werden also nicht übertragen und bearbeitete Looks können sich unterscheiden."
     },
     "cmp:lightroom:qa[0][2]": {
-      "h": "2de86659fad2",
-      "t": "Was LightCraft aus Lightroom Classic importiert"
+      "h": "ad5ba8b6faee",
+      "t": "Desktop-App von LightCraft herunterladen"
     },
     "cmp:lightroom:qa[1][0]": {
       "h": "7aa356f9ece2",
@@ -1007,6 +1007,10 @@
     "cmp:lightroom:trial.dn[LightCraft]": {
       "h": "a2b8cdc6f632",
       "t": "Selbst mit unserem Absturzfix dauerte der Export von 20 JPEGs in voller Größe in Chrome etwa sechseinhalb Minuten."
+    },
+    "orig:lightroom:ch[1].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "für die Organisation einer großen Fotosammlung"
     }
   }
 }

@@ -85,8 +85,8 @@
       "t": "Die erste Seite von Beethovens Großer Fuge für Streichquartett in MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "8db54711d5e0",
-      "t": "Auf einem Mac öffnete MuseScore Studio eine lange Partitur am schnellsten. Sibelius First wechselte ihre Tonart etwas schneller, aber beide brauchten weniger als eine Sekunde. LilyPond mit Frescobaldi brauchte mehrere Sekunden."
+      "h": "6f746a7cc5de",
+      "t": "Auf einem Mac öffnete MuseScore Studio die Partitur am schnellsten. Sibelius First wechselte ihre Tonart etwas schneller, aber beide brauchten weniger als eine Sekunde. LilyPond mit Frescobaldi brauchte mehrere Sekunden."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

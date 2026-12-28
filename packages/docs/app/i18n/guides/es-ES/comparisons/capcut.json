@@ -5,8 +5,8 @@
       "t": "**Una desaceleración gradual puede desaparecer en FilmCraft.** Revisa la rampa de velocidad en la exportación antes de enviar un corte."
     },
     "alt:capcut:quickTake": {
-      "h": "d70daabeca0b",
-      "t": "**Concat** crea cortos subtitulados en tu dispositivo. **Kdenlive** encaja en entrevistas con color igualado entre tomas. **CapCut** queda para editar en iPhone y plantillas móviles."
+      "h": "d24bd0bcdc7e",
+      "t": "**Concat** crea cortos subtitulados en tu dispositivo. **Kdenlive** encaja en entrevistas con color igualado entre tomas. Para editar en el móvil y usar plantillas, quédate con **CapCut**."
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -569,8 +569,8 @@
       "t": "Cómo guardar subtítulos de CapCut"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "7d7ce03cffe2",
-      "t": "Solo Concat abrió nuestros proyectos de CapCut. Siete de diez conservaron todo lo que comprobamos."
+      "h": "0f064f39b646",
+      "t": "Solo **Concat** abrió nuestros proyectos de CapCut. Los cortes sencillos se conservaron, pero algunos efectos y transiciones desaparecieron."
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -721,8 +721,8 @@
       "t": "En un Mac sin haber iniciado sesión, CapCut generó subtítulos de forma gratuita, pero pidió Pro para exportar el vídeo con ellos. Concat transcribe en tu dispositivo y permite corregir las palabras. Shotcut ofrece un modelo de voz que se puede descargar. Kdenlive también requiere Python. El reconocimiento de voz de FilmCraft está desactivado."
     },
     "cmp:capcut:row:vertical.note": {
-      "h": "623341f0f064",
-      "t": "Los proyectos verticales se abren en cada alternativa. Concat también cambia un proyecto entre vertical, cuadrado y horizontal, y exporta vídeo vertical."
+      "h": "349bcb16503f",
+      "t": "CapCut exportó un vídeo de 1080 × 1920 gratis y sin marca de agua. Los proyectos verticales se abren en cada alternativa. Concat también cambia un proyecto entre vertical, cuadrado y horizontal, y exporta vídeo vertical."
     },
     "cmp:capcut:row:steady.note": {
       "h": "7006b0b4983e",
@@ -737,16 +737,16 @@
       "t": "En Mac, CapCut quitó el fondo en la vista previa, pero pidió Pro al exportar. Usamos una imagen fija en la línea de tiempo, así que no podemos decir cómo maneja el movimiento. Kdenlive necesita Python y una descarga aparte. No encontramos ninguna función de recorte automático en Shotcut; está prevista, y FilmCraft no la tiene."
     },
     "cmp:capcut:row:dissolves.note": {
-      "h": "103e2f3a1acd",
-      "t": "Los fundidos cruzados se abren y exportan en cada alternativa, con las tomas fundiéndose en la exportación. CapCut describe el efecto como un fundido."
+      "h": "544a2e7f74bd",
+      "t": "CapCut exportó un fundido (Dissolve) gratis en 1080p. Ambos clips aparecieron juntos a mitad de la transición. Cada alternativa también exportó un fundido cruzado."
     },
     "cmp:capcut:row:watermark.note": {
       "h": "67c498aa00cf",
       "t": "Sin haber iniciado sesión, exportamos un clip simple en 1080p y 4K en Mac sin marca de agua ni tarjeta final. CapCut afirma que las exportaciones gratuitas en 4K desde su sitio web pueden llevar una marca de agua. No probamos la versión web. No vimos ninguna en la exportación estándar de Concat ni en un clip 4K de seis segundos, en exportaciones de escritorio de Kdenlive y Shotcut ni en una exportación gratuita en 720p de FilmCraft."
     },
     "cmp:capcut:row:templates.note": {
-      "h": "bceb87bc5e78",
-      "t": "CapCut ofrece su galería completa en teléfonos y plantillas oficiales en el escritorio. Concat empieza con una galería vacía. Puedes reutilizar tu propia edición con metraje nuevo y seguir cambiando los títulos y la disolvencia. Kdenlive ofrece títulos reutilizables, Shotcut tiene texto animado y transiciones, y FilmCraft tiene plantillas gráficas."
+      "h": "bbaab7711bb8",
+      "t": "En CapCut para Mac, elegimos Save preset y reutilizamos los clips en un nuevo proyecto en Media > Yours > My presets. La exportación fue gratuita. No probamos las plantillas prediseñadas. Concat empieza con una galería vacía. Puedes reutilizar tu propia edición con metraje nuevo y seguir cambiando los títulos y la disolvencia. Kdenlive ofrece títulos reutilizables, Shotcut tiene texto animado y transiciones, y FilmCraft tiene plantillas gráficas."
     },
     "cmp:capcut:row:phone.note": {
       "h": "57bd40ce9a31",
@@ -761,20 +761,20 @@
       "t": "CapCut nos permitió aplicar su curva de velocidad Montage en Mac, pero pidió Pro al exportar. La curva de velocidad Hero de Concat acorta la narración y mueve los subtítulos con ella, mientras que la curva Montage acorta un clip y puede dejar un hueco antes del siguiente. Cuando pusimos un clip para que se ralentizara gradualmente en FilmCraft, se reprodujo a velocidad normal."
     },
     "cmp:capcut:row:color.note": {
-      "h": "8dfaf41fe184",
-      "t": "El panel Adjust de Concat tiene ruedas Lift, Gamma y Gain, pero no ámbitos. CapCut documenta ruedas, sin ámbitos confirmados allí tampoco. Kdenlive tiene ambas herramientas. Shotcut y FilmCraft tienen ámbitos, con ruedas en la documentación de cada creador."
+      "h": "ff60de982a13",
+      "t": "El panel Adjust de Concat tiene ruedas Lift, Gamma y Gain, pero no ámbitos. Los ámbitos de CapCut son gratuitos. Exportar con las ruedas de color requiere Pro. Kdenlive tiene ambas herramientas. Shotcut y FilmCraft tienen ámbitos, con ruedas en la documentación de cada creador."
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "Tracking en Concat cambia el espacio entre letras; no encontramos ninguna forma de hacer que un sticker, un título o una máscara siga a un sujeto en movimiento, así que usa fotogramas clave de posición. FilmCraft puede seguir una máscara, pero no pudimos confirmar que un título pueda seguir la misma trayectoria."
+      "h": "306ef9ec6fb7",
+      "t": "En CapCut para Mac, un sticker siguió a un objeto en movimiento, pero exportar el vídeo requirió Pro. Tracking en Concat cambia el espacio entre letras; no encontramos ninguna forma de hacer que un sticker, un título o una máscara siga a un sujeto en movimiento, así que usa fotogramas clave de posición. FilmCraft puede seguir una máscara, pero no pudimos confirmar que un título pueda seguir la misma trayectoria."
     },
     "cmp:capcut:row:green.note": {
       "h": "c95b1763d4c8",
       "t": "CapCut eliminó un fondo verde en una exportación gratuita en Mac. La guía de Concat explica cómo usar pantallas verdes; su clave de color dejó franjas alrededor de las torres sobre un cielo azul irregular, y no hemos probado una pantalla verde como tal. Ultra Key de FilmCraft eliminó un fondo verde uniforme de una forma dibujada en la vista previa y en la exportación MOV. El borde nítido se mantuvo intacto y el borde suave se estrechó con un ligero matiz. No se ha probado con pelo ni con iluminación irregular."
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "Kdenlive convierte el habla en texto, pero no encontramos ninguna herramienta para hacer lo contrario en su manual ni en el código fuente."
+      "h": "681320c4604e",
+      "t": "CapCut para Mac exportó la voz generada gratis. No evaluamos la calidad de la voz. Kdenlive convierte el habla en texto, pero no encontramos ninguna herramienta para hacer lo contrario en su manual ni en el código fuente."
     },
     "cmp:capcut:row:srt.note": {
       "h": "503d97324285",

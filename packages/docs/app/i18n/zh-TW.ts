@@ -5,7 +5,7 @@ const messages = {
     intro:
       "哪款應用程式能取代你目前用的工具？比較功能和支援的檔案格式，看看哪些操作需要調整。",
     linkTitle: "{{product}} 的替代方案",
-    hub: "開放原始碼替代方案",
+    hub: "免費替代方案",
     title: "{{product}} 的開放原始碼替代方案",
     compareApps: "比較應用程式",
     guideTitle: "2027 年最好用的免費 {{product}} 替代方案",
@@ -4545,6 +4545,8 @@ const messages = {
     levelFullSource: "完整原始碼",
     levelExtensions: "擴充功能",
     levelSettings: "設定",
+    oneNoteImportUnavailable:
+      "Agent-Native 中的 NoteCraft 無法匯入 OneNote 檔案。",
     noImport: "僅測試開啟 · 未匯入",
     overallBreakdown: "{{app}} 綜合評級的計算方式",
     scoreBreakdown: "{{app}} 目前得分的計算方式",
@@ -4557,6 +4559,8 @@ const messages = {
     otherFilesCount:
       "另一組 {{total}} 個檔案中有 {{passed}} 個通過 · 僅測試開啟",
     fileCount: "{{total}} 個檔案中有 {{passed}} 個通過",
+    folderCopyCount:
+      "{{total}} 個檔案夾副本中有 {{passed}} 個與 Finder 的副本一致",
     saveProjectCount: "{{passed}}/{{total}} 個專案，僅測儲存保真度",
     openFormatCount: "{{passed}}/{{total}} · 僅測開啟 {{format}} 檔案",
     otherFormatCount: "{{passed}}/{{total}} 個不同的 {{format}} 檔案，僅測開啟",

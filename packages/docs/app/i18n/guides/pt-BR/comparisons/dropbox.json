@@ -5,8 +5,8 @@
       "t": "**O Nextcloud precisa de um servidor para links de compartilhamento no estilo Dropbox.** O Syncthing guarda cópias nos seus computadores sem um servidor central."
     },
     "alt:dropbox:quickTake": {
-      "h": "e340312492e8",
-      "t": "**Dropbox** quando clientes abrem seus links todo dia. **Nextcloud** para esses links mais uma cópia online no seu servidor. **Syncthing** para sincronização privada entre suas máquinas."
+      "h": "d0a0fef6ca17",
+      "t": "**Google Drive** para um link que qualquer pessoa pode abrir. **Nextcloud** para compartilhar a partir do seu próprio servidor. **Syncthing** para sincronização privada entre seus computadores."
     },
     "alt:dropbox:overview": {
       "h": "b6464aff823a",
@@ -497,8 +497,8 @@
       "t": "Os arquivos transmitidos ainda contam no seu armazenamento do Google se forem seus. Os arquivos excluídos ficam na Lixeira por 30 dias e depois são excluídos para sempre. Restaure-os da Lixeira antes disso. **Todos os 17 arquivos em um ZIP baixado mantiveram seus nomes, locais e conteúdos.**"
     },
     "orig:dropbox:win.alt": {
-      "h": "09adb6282a4f",
-      "t": "Dropbox mostra Packing list.csv nos resultados de busca"
+      "h": "19362bbb2618",
+      "t": "Dropbox mostrando dez arquivos na pasta Garden Club na visualização em lista."
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

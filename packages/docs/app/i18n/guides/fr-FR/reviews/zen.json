@@ -29,8 +29,8 @@
       "t": "**Chaque projet peut avoir son propre espace.** Zen place les onglets sur le côté, avec des dossiers pour les pages que vous épinglez. Vous pouvez séparer un projet professionnel de vos projets du week-end sans ouvrir une autre fenêtre."
     },
     "rev:zen:result": {
-      "h": "69c4e974e11a",
-      "t": "**L’importation de Zen conserve les onglets épinglés.** Nous avons consulté son code et ses notes de version, mais nous ne l’avons pas testée nous-mêmes. Enregistrez aussi vos liens non épinglés depuis l’écran d’Arc où vous n’êtes pas connecté."
+      "h": "9f1f7b04c8b1",
+      "t": "**Enregistrez vos liens non épinglés avant de quitter Arc.** Zen pour Mac a proposé d’importer les espaces et les onglets épinglés. Nous n’avons pas pu vérifier ce qui a réellement été transféré."
     },
     "rev:zen:snag": {
       "h": "2a52955c2dfe",
@@ -41,12 +41,12 @@
       "t": "Fonctionnalités"
     },
     "rev:zen:tradeoff": {
-      "h": "eec65e588259",
-      "t": "Zen couvre les espaces, les dossiers, la vue partagée et les aperçus de liens. **Vous aurez besoin des modules complémentaires Firefox à la place des extensions Chrome.** Deux vidéos de test publiques Widevine ont fonctionné dans Zen 1.28b sur un Mac. Nous n'avons pas essayé Netflix."
+      "h": "a58ea5688ff4",
+      "t": "Zen couvre les espaces, les dossiers, la vue partagée et les aperçus de liens. **Vous aurez besoin des modules complémentaires Firefox à la place des extensions Chrome.**"
     },
     "rev:zen:takeaway": {
-      "h": "413395308031",
-      "t": "**Essayez Zen si vous voulez retrouver votre barre latérale Arc.**\n\nDeux vidéos de test publiques Widevine ont fonctionné dans Zen 1.28b sur un Mac. Nous n'avons pas essayé Netflix. Gardez un second navigateur si vous avez besoin d'une extension Chrome sans équivalent Firefox.\n\nSi vous voulez le même navigateur sur votre téléphone et votre ordinateur, essayez plutôt Brave."
+      "h": "b021a544b7fe",
+      "t": "**Essayez Zen si vous voulez retrouver votre barre latérale Arc.**\n\nGardez un second navigateur si vous avez besoin d'une extension Chrome sans équivalent Firefox.\n\nSi vous voulez le même navigateur sur votre téléphone et votre ordinateur, essayez plutôt Brave."
     },
     "rev:zen:feedback": {
       "h": "a34696b769fd",
@@ -77,8 +77,8 @@
       "t": "**Vous pouvez commencer avec un bloqueur de publicités.** Zen propose d’installer la version complète d’uBlock Origin pendant la configuration. L’option est présélectionnée lorsqu’elle est disponible, et vous pouvez la refuser."
     },
     "rev:zen:v.bad[0]": {
-      "h": "5ac940fb4124",
-      "t": "**Nous n’avons pas essayé Netflix.** Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
+      "h": "83402190aa21",
+      "t": "**C’est encore une bêta.** La propre page de téléchargement de Zen l’indique."
     },
     "rev:zen:v.bad[1]": {
       "h": "5be408a9d911",
@@ -97,8 +97,8 @@
       "t": "Deux pages côte à côte en Zen, une avec une photo de la Terre entière et une avec la Terre au-dessus de la Lune, et les onglets dans une barre latérale à gauche"
     },
     "rev:zen:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen a dessiné une page de vignettes beaucoup plus vite que Chrome ou Brave**, et il a aussi terminé en premier le long manuel et le grand tableau. Chrome et Brave étaient proches sur les trois tâches."
+      "h": "80b89a621d60",
+      "t": "**Zen a terminé les trois tâches devant Chrome et Brave.** L’écart le plus marqué concernait l’affichage des miniatures."
     },
     "rev:zen:method[0][0]": {
       "h": "da6c92f1be96",
@@ -149,8 +149,8 @@
       "t": "Éléments transférés"
     },
     "rev:zen:compat.table.takeaway": {
-      "h": "7e8763a66536",
-      "t": "**Enregistrez vos liens non épinglés séparément.** L’importation de Zen inclut les onglets épinglés."
+      "h": "f91ac8ebe761",
+      "t": "**Enregistrez vos liens non épinglés séparément.** Zen indique que son importateur les ignore."
     },
     "rev:zen:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -161,8 +161,8 @@
       "t": "À quoi s’attendre"
     },
     "rev:zen:compat.table.row[0].c[0]": {
-      "h": "ccb81b2fd66c",
-      "t": "Le code de Zen les importe"
+      "h": "3531e4a26024",
+      "t": "Importation proposée, transfert non testé"
     },
     "rev:zen:compat.table.row[0].c[1]": {
       "h": "15ebbdf7650c",
@@ -181,8 +181,8 @@
       "t": "Récupéré lors de notre test"
     },
     "rev:zen:compat.table.row[2].c[1]": {
-      "h": "6385f3cf9dd3",
-      "t": "Nos favoris, l’historique et le mot de passe enregistré de test ont été repris. Les extensions Chrome ne fonctionnent pas dans Zen, mais un clic de plus a ajouté Dark Reader, que nous avions dans Chrome."
+      "h": "5b9478a7b98d",
+      "t": "Nos favoris, l’historique et le mot de passe enregistré de test de Chrome ont été repris. Les extensions Chrome ne fonctionnent pas dans Zen, mais un clic de plus a ajouté Dark Reader, que nous avions dans Chrome."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.heading": {
       "h": "d64623df827e",
@@ -441,8 +441,8 @@
       "t": "Hacker News, 2023"
     },
     "rev:zen:note:your-arc-spaces-imported": {
-      "h": "7dba15ca39bf",
-      "t": "Zen documente l’import. Nous ne l’avons pas essayé. Arc : il s’agit de quitter Arc, donc cela ne s’applique pas à Arc lui-même."
+      "h": "e16e10a9bced",
+      "t": "Zen pour Mac a proposé une importation Arc. Nous n’avons pas pu la tester avec de vrais espaces Arc."
     },
     "rev:zen:note:a-space-for-each-project": {
       "h": "58ad0f324c31",
@@ -477,8 +477,8 @@
       "t": "Une vidéo de test protégée a fonctionné dans Zen 1.28b sur un Mac. Nous n’avons pas essayé Netflix. Zen indiquait que la vidéo protégée ne fonctionnait pas dans la 1.27.1b."
     },
     "rev:zen:note:pinned-tabs-that-stay-put": {
-      "h": "9cb493f10909",
-      "t": "L’importation de Zen inclut les onglets épinglés."
+      "h": "bdddf723d1f4",
+      "t": "Zen indique que son importateur inclut les onglets épinglés. Nous n’avons pas vérifié le transfert."
     },
     "orig:arc:plans": {
       "h": "6e8f8ca7b2cd",

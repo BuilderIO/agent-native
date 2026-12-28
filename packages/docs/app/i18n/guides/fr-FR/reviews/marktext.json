@@ -77,8 +77,8 @@
       "t": "**Faites une copie avant de modifier un tableau contenant un | dans une cellule.** L’enregistrement d’un fichier a fait perdre environ 8 000 mots sur 212 lignes. Le passage en vue source (Ctrl+E) avant la modification a permis de conserver le texte."
     },
     "rev:marktext:v.bad[1]": {
-      "h": "01e297bcdee4",
-      "t": "**Votre Mac peut le bloquer au départ.** Le téléchargement Mac n'est pas signé, macOS peut donc refuser de l'ouvrir avant votre autorisation."
+      "h": "c3f4f7621293",
+      "t": "**Notre Mac a bloqué le téléchargement.** Il n'est pas signé, vous devrez donc peut-être l'autoriser avant qu'il ne s'ouvre."
     },
     "rev:marktext:v.bad[2]": {
       "h": "d3a4e210dac0",
@@ -293,8 +293,8 @@
       "t": "MarkText peut-il gérer de longs documents ?"
     },
     "rev:marktext:qa[3][1]": {
-      "h": "1f6742f25376",
-      "t": "Nous n’avons pas mesuré ses performances sur de longs documents. Ses développeurs indiquent que les versions récentes accélèrent le traitement des gros fichiers, mais un utilisateur signale encore des blocages pendant le défilement."
+      "h": "1543c6563a72",
+      "t": "Avec un roman entier sur un Mac, MarkText a été le plus lent des trois éditeurs à l’ouvrir et le plus rapide à l’enregistrer en PDF. Un utilisateur signale des blocages pendant le défilement."
     },
     "rev:marktext:qa[3][2]": {
       "h": "870b1906fc54",
@@ -489,8 +489,8 @@
       "t": "MarkText 0.24.0 sous Linux ouvre File, Export et Export as HTML sur une note de randonnée fictive pour afficher la boîte de dialogue Export Options avec ses onglets Page, Style, Theme et Table of Contents, puis se referme sur l’éditeur"
     },
     "rev:marktext:quickTake": {
-      "h": "ddc33d94babc",
-      "t": "Choisissez **MarkText** pour des notes qui affichent la mise en forme pendant la saisie. macOS peut bloquer le téléchargement non signé."
+      "h": "16a5261c26f9",
+      "t": "Choisissez **MarkText** pour des notes qui affichent la mise en forme pendant la saisie. Notre Mac a bloqué le téléchargement non signé."
     }
   }
 }

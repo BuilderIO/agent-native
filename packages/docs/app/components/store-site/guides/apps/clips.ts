@@ -104,7 +104,7 @@ export const clips: AppGuide = {
       "This review covers the beta, based on its public documentation and code. We make Agent-Native Clips.",
     ],
     [
-      "What we say about Loom’s features and plans comes from ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder, and its author tried Loom on a trial. We timed Loom on a trial account. We didn’t check its price list ourselves.",
+      "We checked Loom’s prices and recording limits on its pricing page on December 28, 2026, and timed Loom on a trial account. Other notes on Loom’s features come from ScreenOtter, which makes a rival recorder.",
     ],
     [
       "Clips’ release notes describe recording camera video in the Agent-Native mobile app, but we found no Clips phone app for screen recording.",

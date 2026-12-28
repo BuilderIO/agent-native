@@ -7,7 +7,7 @@ const jaJP = {
     intro:
       "今のアプリから乗り換えるなら、どれが合うでしょうか？ 機能や対応ファイル形式を比べ、作業の進め方がどう変わるかを確認できます。",
     linkTitle: "{{product}} の代替アプリ",
-    hub: "オープンソースの代替アプリ",
+    hub: "無料の代替アプリ",
     title: "{{product}} に代わるオープンソースアプリ",
     compareApps: "アプリを比較",
     guideTitle: "2027年版 {{product}} のおすすめ無料代替アプリ",
@@ -4773,6 +4773,8 @@ const jaJP = {
     levelFullSource: "ソースコード全体",
     levelExtensions: "拡張機能",
     levelSettings: "設定",
+    oneNoteImportUnavailable:
+      "Agent-Native の NoteCraft では OneNote ファイルを読み込めませんでした。",
     noImport: "開く操作のみ · インポートなし",
     overallBreakdown: "{{app}} の総合評価の内訳",
     scoreBreakdown: "{{app}} の現時点のスコアの内訳",
@@ -4784,6 +4786,8 @@ const jaJP = {
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
+    folderCopyCount:
+      "フォルダのコピー {{total}} 件中 {{passed}} 件が Finder のコピーと一致",
     saveProjectCount:
       "{{total}}件中{{passed}}件のプロジェクト（保存の再現性のみ）",
     openFormatCount:

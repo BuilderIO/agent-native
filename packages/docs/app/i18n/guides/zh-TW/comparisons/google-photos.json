@@ -5,8 +5,8 @@
       "t": "**在按人臉找照片？** Immich 在你自己的伺服器上支援，但 Agent-Native 版本裡沒有。"
     },
     "alt:google-photos:quickTake": {
-      "h": "e1e4d95d7e32",
-      "t": "**Google Photos** 不用自己伺服器的自動家庭備份。**Ente Photos** 加密託管備份。**Immich** 如果您在自己的硬體上執行完整伺服器的大庫。"
+      "h": "a6c16c9387d8",
+      "t": "**Google Photos** 不用自己伺服器的自動家庭備份。**Ente Photos** 加密託管備份。若要在自己的硬體上管理大型相片庫，請從 **immich.app** 執行完整伺服器。"
     },
     "alt:google-photos:overview": {
       "h": "ea445216d57e",
@@ -489,8 +489,8 @@
       "t": "**如果您願意支付儲存空間費用，也希望由服務商負責維護，可以繼續使用 Google Photos 自動備份家人的照片。**\n\n**若想使用加密備份，又不想管理伺服器，請選 Ente Photos。** 託管方案提供 10 GB 免費空間，之後也能改用自己的伺服器。\n\n**若想將大型相片庫存放在自己的硬碟，請選 Immich。** 從一開始就規劃好在其他地方保留第二份備份。\n\n兩款完整應用程式都提供熟悉的時間軸、相簿和臉部分組。先和 Google Photos 一起使用幾個月，再決定是否轉換。"
     },
     "cmp:google-photos:method": {
-      "h": "b0362b86a4e4",
-      "t": "我們根據開發者提供的指南、公開程式碼和方案詳情，比較了完整版本的 Immich 和 Ente Photos 與 Google Photos。Agent-Native 沒有提供 Ente Photos，因此只要能完成相關工作，我們就完整計入 Ente Photos 的託管版和自架版。您在此安裝的 Immich 版本只接受同一部電腦的連線。手機備份和共享相簿未得分。我們查看了伺服器設定，沒有從手機上傳照片，也沒有邀請任何人。\n\nGoogle Photos 的圖片來自 Google 自己的 Google Photos 頁面。我們裁切了主要圖片。Ente Photos 的兩張圖片都是在 2026 年 12 月 24 日，於其網頁應用程式中拍攝，並連線至我們自行執行的 Ente 伺服器副本。圖片中的照片採用開放授權。\n\n在「開發」項目中，我們計算了 2025 年 12 月至 2026 年 11 月期間，各月是否有附日期的版本發布。Immich 在這 12 個月中有 9 個月發布版本。Ente Photos 桌面版在這 12 個月中有 11 個月發布版本。\n\n在功能評分中，完整支援計 1 分，部分支援計半分，不支援不計分。Google Photos 得分為 16 分中的 13.5 分。Immich 得分為 16 分中的 9.5 分。Ente Photos 得分為 16 分中的 12.5 分。\n\n各應用程式的使用者回饋來源都列在其使用者回饋報告中。產品至少要有 3 筆回饋才會獲得評級。我們不會把公開的錯誤清單換算成分數，因為使用者通常會在那裡回報問題。\n\n本頁的使用者評論由 Gemini 模型協助分類。Gemini 的開發者 Google 也開發了 Google Photos。\n\nGoogle Photos 是 Google LLC 的商標。本指南未經 Google 認可，也與 Google 沒有任何關聯。\n\n針對本頁的功能清單，我們確認 Google Photos 有 16 項功能中的 13 項完整支援；Immich 有 5 項完整支援、9 項部分支援；Ente Photos 有 9 項完整支援、7 項部分支援。"
+      "h": "7752e47acc6f",
+      "t": "我們根據開發者提供的指南、公開程式碼和方案詳情，比較了Immich 和 Ente Photos 與 Google Photos。Agent-Native 沒有提供 Ente Photos，因此只要能完成相關工作，我們就完整計入 Ente Photos 的託管版和自架版。您在此安裝的 Immich 版本只接受同一部電腦的連線。手機備份和共享相簿未得分。我們查看了伺服器設定，沒有從手機上傳照片，也沒有邀請任何人。Immich 依您在此安裝的版本評級。\n\nGoogle Photos 的圖片來自 Google 自己的 Google Photos 頁面。我們裁切了主要圖片。Ente Photos 的兩張圖片都是在 2026 年 12 月 24 日，於其網頁應用程式中拍攝，並連線至我們自行執行的 Ente 伺服器副本。圖片中的照片採用開放授權。\n\n在「開發」項目中，我們計算了 2025 年 12 月至 2026 年 11 月期間，各月是否有附日期的版本發布。Immich 在這 12 個月中有 9 個月發布版本。Ente Photos 桌面版在這 12 個月中有 11 個月發布版本。\n\n在功能評分中，完整支援計 1 分，部分支援計半分，不支援不計分。Google Photos 得分為 16 分中的 13.5 分。Immich 得分為 16 分中的 9.5 分。Ente Photos 得分為 16 分中的 12.5 分。\n\n各應用程式的使用者回饋來源都列在其使用者回饋報告中。產品至少要有 3 筆回饋才會獲得評級。我們不會把公開的錯誤清單換算成分數，因為使用者通常會在那裡回報問題。\n\n本頁的使用者評論由 Gemini 模型協助分類。Gemini 的開發者 Google 也開發了 Google Photos。\n\nGoogle Photos 是 Google LLC 的商標。本指南未經 Google 認可，也與 Google 沒有任何關聯。\n\n針對本頁的功能清單，我們確認 Google Photos 有 16 項功能中的 13 項完整支援；Immich 有 5 項完整支援、4 項部分支援；Ente Photos 有 9 項完整支援、7 項部分支援。"
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
       "h": "b527b9429e96",

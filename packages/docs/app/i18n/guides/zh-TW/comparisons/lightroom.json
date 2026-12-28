@@ -625,8 +625,8 @@
       "t": "同一張貝殼照片在桌上型電腦、平板和手機上的 Lightroom 中開啟"
     },
     "orig:lightroom:ch[0].fit": {
-      "h": "e6437b3ed5f9",
-      "t": "適合整理大量照片"
+      "h": "52575985a835",
+      "t": "適合標榜可匯入 Lightroom Classic 目錄的免費開源編輯器，支援 Mac、Windows、Linux 或 Android"
     },
     "orig:lightroom:perf.summary": {
       "h": "d925cef13833",
@@ -913,8 +913,8 @@
       "t": "**可以，若是 Lightroom Classic 目錄。** 請使用開發者提供的 LightCraft 桌面版，其指南涵蓋搬移方式。網頁版沒有目錄匯入功能，預設集選取器也打不開。你的原始檔案仍留在原處。LightCraft 無法搬入 Adobe 雲端影庫，因此相簿無法轉移，編輯後的外觀也可能不同。"
     },
     "cmp:lightroom:qa[0][2]": {
-      "h": "2de86659fad2",
-      "t": "LightCraft 從 Lightroom Classic 匯入什麼"
+      "h": "ad5ba8b6faee",
+      "t": "下載 LightCraft 桌面版應用程式"
     },
     "cmp:lightroom:qa[1][0]": {
       "h": "7aa356f9ece2",
@@ -1007,6 +1007,10 @@
     "cmp:lightroom:trial.dn[LightCraft]": {
       "h": "a2b8cdc6f632",
       "t": "即使套用我們的當機修正，在 Chrome 中匯出 20 張全尺寸 JPEG 約花了六分半鐘。"
+    },
+    "orig:lightroom:ch[1].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "適合整理大量照片"
     }
   }
 }

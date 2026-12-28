@@ -69,8 +69,8 @@
       "t": "**按比例导出图纸。**我们的 1:50 PDF 把测量跨度保持在最近的毫米精度内。"
     },
     "rev:librecad:v.bad[0]": {
-      "h": "e01d8837a937",
-      "t": "**我们的 DWG 一个也打不开。** 就连在 AutoCAD 里看起来正常的 DXF 回来时也变了样。"
+      "h": "a18a62a64947",
+      "t": "**我们的 DWG 一个也打不开。** LibreCAD 的常见问题建议使用免费的 ODA File Converter 将其转换为 DXF。请检查转换后的结果，因为我们的 DXF 变了样。"
     },
     "rev:librecad:v.bad[1]": {
       "h": "8a0643c4b74c",

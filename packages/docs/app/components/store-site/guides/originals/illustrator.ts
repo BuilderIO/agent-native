@@ -15,7 +15,13 @@ export const illustrator: OriginalGuide = {
   slides: [],
   plans:
     "Illustrator costs $22.99 a month on a yearly plan in the US, with a 7-day free trial. Checked December 2026.",
-  choices: [],
+  choices: [
+    {
+      name: "Affinity",
+      href: "https://www.affinity.studio/",
+      fit: "for free vector work that imports Illustrator files, if closed source is fine. It needs a free Canva account",
+    },
+  ],
   guideLink: "Compare all the free Illustrator alternatives",
   performance: illustratorPerformance,
   studies: [

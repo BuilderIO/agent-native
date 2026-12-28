@@ -597,8 +597,8 @@
       "t": "12 GOV.UK-Dokumente bearbeitet und in Word erneut geöffnet, plus eine gesonderte PDF-Prüfung von 22 Dateien (GenOffice schloss 21 ab). Siehe „Wie wir benoten“ für die Edition oder das Tool, das pro App verwendet wurde."
     },
     "alt:word:compat.table.col[0]": {
-      "h": "523eccd52744",
-      "t": "In Word korrekt zurückgekommen"
+      "h": "ce8c9bff91dd",
+      "t": "Sah in beiden Apps richtig aus"
     },
     "alt:word:compat.table.col[1]": {
       "h": "86941b7832f4",
@@ -609,8 +609,8 @@
       "t": "Was Sie erwarten können"
     },
     "alt:word:compat.table.row[0].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 von 12"
+      "h": "00bc00b667ab",
+      "t": "4 von 12"
     },
     "alt:word:compat.table.row[0].c[1]": {
       "h": "4373c0a057ee",
@@ -621,8 +621,8 @@
       "t": "In einem Dokument verlor eine Tabelle ihre schwarze Schattierung. Dadurch erschienen weiße Überschriften schwarz auf weiß."
     },
     "alt:word:compat.table.row[1].c[0]": {
-      "h": "e6fbbbc070d6",
-      "t": "3 von 12"
+      "h": "4b51f2c50447",
+      "t": "2 von 12"
     },
     "alt:word:compat.table.row[1].c[1]": {
       "h": "fa9eded4271d",
@@ -633,8 +633,8 @@
       "t": "Die meisten Dokumente sahen in Word anders aus. In einem begannen die **Fußnoten bei 8 statt bei 1**."
     },
     "alt:word:compat.table.row[2].c[0]": {
-      "h": "1b2b26bb5426",
-      "t": "9 von 12"
+      "h": "00bc00b667ab",
+      "t": "4 von 12"
     },
     "alt:word:compat.table.row[2].c[1]": {
       "h": "4373c0a057ee",
@@ -645,8 +645,8 @@
       "t": "In einigen anderen Dateien, die im Desktop-Fenster gespeichert wurden, verloren **ausgeblendete Kommentare ihre Verknüpfung mit der Seite** und Wörter liefen in Bildunterschriften zusammen."
     },
     "alt:word:compat.table.row[3].c[0]": {
-      "h": "884529cd532b",
-      "t": "11 von 12"
+      "h": "fe07d64b91d0",
+      "t": "6 von 12"
     },
     "alt:word:compat.table.row[3].c[1]": {
       "h": "614f4f4597ec",
@@ -1145,8 +1145,8 @@
       "t": "Bearbeiten eines 2,400-seitigen Word-Dokuments"
     },
     "cmp:word:add[0].summary": {
-      "h": "b8f59e0e0c40",
-      "t": "**LibreOffice Writer brauchte 2.74 Sekunden, um das Dokument zu öffnen und die letzte Zeile zu bearbeiten. GenOffice Docs brauchte 34.92 Sekunden.** In GenOffice erschien der Text früher, aber wir brauchten die letzte Seite. Etwa 33 Sekunden entfielen auf das Warten, bis alle 2,400 Seiten geladen waren. Kürzere Dokumente können sich anders anfühlen.\n\nDie drei Öffnungszeiten von GenOffice lagen zwischen 32.26 und 46.86 Sekunden, eine Spanne von 42% des Medians. Wir haben nach drei Durchgängen aufgehört, weil die Schwankung keiner der beiden Noten etwas ändern konnte. Selbst wenn wir die Ladewartezeit von jedem Durchlauf in beiden Apps abziehen, erhält GenOffice weiterhin ein D (20.6 Punkte).\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Im dargestellten Word-Test haben wir unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten nicht zwischen den Tests vergleichbar."
+      "h": "13be2ba058dc",
+      "t": "**LibreOffice Writer brauchte 2.74 Sekunden, um das Dokument zu öffnen und die letzte Zeile zu bearbeiten. GenOffice Docs brauchte 34.92 Sekunden.** In GenOffice erschien der Text früher, aber wir brauchten die letzte Seite. Etwa 33 Sekunden entfielen auf das Warten, bis alle 2,400 Seiten geladen waren. Kürzere Dokumente können sich anders anfühlen.\n\nGenOffice Docs erhielt ein D und LibreOffice Writer ein A. Im dargestellten Word-Test haben wir unterschiedliche Dateien und Aufgaben verwendet, daher sind die Noten nicht zwischen den Tests vergleichbar."
     },
     "cmp:word:add[0].method": {
       "h": "2dc4e3c5370b",
@@ -1155,6 +1155,10 @@
     "cmp:word:trial.gn[GenOffice Docs]": {
       "h": "dac4aeaccd5b",
       "t": "Auf einem Mac haben wir GenOffice Docs mit LibreOffice Writer beim Öffnen, Bearbeiten, Speichern und Ersetzen von Text in einem 2,400-seitigen Dokument verglichen."
+    },
+    "orig:word:ch[0].fit": {
+      "h": "00d40f964434",
+      "t": "für kostenlose Live-Bearbeitung im Browser; nicht Open Source"
     }
   }
 }

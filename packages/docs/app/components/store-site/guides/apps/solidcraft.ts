@@ -151,12 +151,12 @@ export const solidcraft: AppGuide = {
       blocks: [
         {
           text: [
-            "**SolidCraft’s built-in chat was disabled in the version we installed with Get.** One user gave Codex a photo of a pencil sketch and a paragraph and got a 3D model back.",
+            "**Agent-Native’s chat couldn’t build a part for us.** It could see the design but had no tools to change it. SolidCraft’s built-in assistant was disabled.",
           ],
         },
         {
           text: [
-            "In the desktop app, ",
+            "In SolidCraft’s own desktop app, ",
             {
               text: "chat with Claude Code, Codex or a local model",
               href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
@@ -166,7 +166,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "We haven’t tested building a part in Agent-Native’s own chat or checked the dimensions of an AI-generated part.",
+            "One user reported turning a pencil sketch and a paragraph into a 3D model with Codex. We haven’t checked the dimensions of that part.",
           ],
         },
       ],
@@ -229,7 +229,7 @@ export const solidcraft: AppGuide = {
   takeaway:
     "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
-    "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets and desktop chat, we relied on SolidCraft’s documentation.",
+    "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. On a Mac, we tried building a part with Codex in Agent-Native 0.2.2439 and SolidCraft 0.62.0. The chat could see the design but had no tools to change it. For shortcuts, drawing sheets and desktop chat, we relied on SolidCraft’s documentation.",
   method: [
     ["We reopened a .sc design from the web version on a Mac."],
     [
@@ -251,7 +251,7 @@ export const solidcraft: AppGuide = {
     "solidworks-files":
       "Ask for a STEP copy of an SLDPRT part or SLDASM assembly.",
     "ai-assistant":
-      "SolidCraft’s built-in chat requires its separate desktop app. We haven’t tried building a part with Agent-Native’s own chat. SOLIDWORKS shows its assistant adding holes from a prompt and making STEP and IGES parts editable, but we couldn’t confirm it builds a whole part from a description.",
+      "Agent-Native’s chat could see our design but couldn’t build a part. SolidCraft’s own assistant requires its separate desktop app. SOLIDWORKS shows its assistant adding holes from a prompt and making STEP and IGES parts editable, but we couldn’t confirm it builds a whole part from a description.",
     machining:
       "SOLIDWORKS includes basic milling with a subscription and sells more advanced machining separately. SolidCraft lists machining as planned.",
     "product-renders":
@@ -338,7 +338,7 @@ export const solidcraft: AppGuide = {
     {
       name: "SolidCraft",
       love: "One user got a **3D model from a pencil sketch** and a short description. Another used SolidCraft to make parts to print at home.",
-      miss: "One user preferred FreeCAD after running into **bugs and slowdowns** in SolidCraft.",
+      miss: "One user preferred FreeCAD after running into **bugs and slowdowns** in SolidCraft, though it was the fastest of the three with one large file.",
       quotes: [
         {
           text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",

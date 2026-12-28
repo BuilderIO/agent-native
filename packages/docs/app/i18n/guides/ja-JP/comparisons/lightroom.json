@@ -625,8 +625,8 @@
       "t": "同じ貝殻の写真を Lightroom でデスクトップ、タブレット、スマートフォンに表示"
     },
     "orig:lightroom:ch[0].fit": {
-      "h": "e6437b3ed5f9",
-      "t": "大量の写真コレクションを整理するなら"
+      "h": "52575985a835",
+      "t": "Mac、Windows、Linux、Android で Lightroom Classic のカタログをインポートできるとする無料のオープンソースエディターを使いたいなら"
     },
     "orig:lightroom:perf.summary": {
       "h": "d925cef13833",
@@ -913,8 +913,8 @@
       "t": "**はい、Lightroom Classicカタログであれば可能です。** 開発元のガイドに移行手順が記載されているLightCraftのデスクトップアプリを使ってください。ウェブ版にはカタログインポートがなく、プリセットピッカーも開きませんでした。元のファイルはそのまま残ります。LightCraftはAdobeのクラウドのライブラリを取り込めないため、アルバムは移行せず、編集後の見た目も異なることがあります。"
     },
     "cmp:lightroom:qa[0][2]": {
-      "h": "2de86659fad2",
-      "t": "LightCraft が Lightroom Classic からインポートするもの"
+      "h": "ad5ba8b6faee",
+      "t": "LightCraft のデスクトップアプリをダウンロード"
     },
     "cmp:lightroom:qa[1][0]": {
       "h": "7aa356f9ece2",
@@ -1007,6 +1007,10 @@
     "cmp:lightroom:trial.dn[LightCraft]": {
       "h": "a2b8cdc6f632",
       "t": "クラッシュ修正を入れても、Chromeで20枚のフルサイズJPEGを書き出すのに約6分半かかりました。"
+    },
+    "orig:lightroom:ch[1].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "大量の写真コレクションを整理するなら"
     }
   }
 }

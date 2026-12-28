@@ -457,16 +457,16 @@
       "t": "Photoshopで同じレイヤーを使ったRivieraのポスター"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "PSDを編集して完成画像を納品したい方向け。ポスター内で唯一編集可能だったテキストは、PSDに書き戻すとピクセル化しました。Affinityは個人利用が無料で、クローズドソースであり、Canvaアカウントが必要です。生成AIにはプレミアムプランが必要です"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "インストールせずにブラウザーで編集したい方に"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "描画やデジタルペイントをしたい方に"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**Mac では、Compositor が Photoshop より早く大きな PSD を開き、PNG を保存しました。** より小さいファイルを使った別の Mac テストでは、Photoshop、GIMP、PhotoCraft の中で Photoshop が最速でした。"
+      "h": "4fcb925bd71a",
+      "t": "Mac では **Compositor が Photoshop より早く大きな PSD を開き、PNG を保存しました**。より小さいファイルを使った別の Mac テストでは、Photoshop が GIMP と PhotoCraft を上回りました。"
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "この比較は、1台の Mac 上の Compositor と Photoshop で、大きな PSD を開き、PNG を保存し、サイズを変える作業を対象にしています。"
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "描画やデジタルペイントをしたい方に"
     }
   }
 }

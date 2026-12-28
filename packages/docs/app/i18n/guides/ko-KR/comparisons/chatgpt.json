@@ -5,8 +5,8 @@
       "t": "**ChatGPT를 떠난다고 빈 채팅 기록으로 시작하는 건 아닙니다.** 다음 대화를 노트북에서 직접 돌리고 싶나요, 아니면 다른 사람이 호스팅하게 할까요?"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI**는 내 서버, 기억, 예약 프롬프트용. **Jan**은 서버 없는 로컬 모델용. **ChatGPT**는 이미지, 라이브 비디오, 휴대폰 앱용."
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI**는 내 서버, 기억, 예약 프롬프트용. **Jan**은 서버 없는 로컬 모델용. **Gemini**는 로그인 없이 빠른 텍스트 질문용. **ChatGPT**는 이미지, 라이브 비디오, 휴대폰 앱용."
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "이 등급은 ChatGPT와 비교한 초안 편집을 대상으로 합니다. Jan과의 저장된 채팅 테스트는 다른 Mac과 다른 작업을 사용했습니다."
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "2026년 12월"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "2026년 12월"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "무료 호스팅 채팅에서 파일을 만들거나 코드를 실행하려는 경우. 오픈 소스는 아닙니다"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Claude 요금제"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "Microsoft 계정으로 한도 내에서 무료 채팅용, 오픈 소스는 아님"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "내 컴퓨터에서 모델을 실행할 때, 가정과 직장 모두 무료이지만 앱은 오픈 소스가 아님"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "LM Studio 무료 사용 안내"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "계정 없이 기기에서 실행되는 무료 오픈 소스 데스크톱 앱용"
     }
   }
 }

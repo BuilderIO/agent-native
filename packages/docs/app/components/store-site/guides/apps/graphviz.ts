@@ -39,6 +39,7 @@ export const graphviz: AppGuide = {
       "**Automatic layout is free.** OmniGraffle also uses Graphviz for layout and adds tools for finishing a drawing by hand.",
     ],
     bad: [
+      "**It’s rarely updated.**",
       "**You can’t drag a label out of the way.** Graphviz documents a way to pin shapes in some layouts, but you have to type their coordinates.",
       "**Flowcharts can be hard to follow.** Lines can cross a heading or take a long detour, and you can’t drag them clear.",
       "**Save a PNG or SVG before you go offline**, because the editor wouldn’t reload without a connection. There’s no PDF option, and you’ll need the DOT text for later edits.",
@@ -93,7 +94,7 @@ export const graphviz: AppGuide = {
           app: "DOT file into OmniGraffle",
           cells: [
             { status: "verified", text: "Our DOT file imported" },
-            "OmniGraffle lists support for only part of the DOT language. OmniGraffle 7.26.1 imported our DOT file with its labels; an earlier try without an Omni account wouldn’t open one.",
+            "OmniGraffle lists support for only part of the DOT language. OmniGraffle 7.26.1 imported our DOT file with its labels.",
           ],
         },
         {
@@ -105,7 +106,7 @@ export const graphviz: AppGuide = {
         },
       ],
     },
-    body: "OmniGraffle doesn’t list DOT as an export format. Going the other way, **OmniGraffle lists partial DOT support**, and the one DOT file we tried without an Omni account wouldn’t open.",
+    body: "OmniGraffle doesn’t list DOT as an export format. Going the other way, **OmniGraffle lists partial DOT support**.",
     evidence: {
       label: "Which parts of DOT OmniGraffle understands",
       href: "https://support.omnigroup.com/documentation/omnigraffle/mac/7.19/en/opening-and-importing-files-in-omnigraffle/",

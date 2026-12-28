@@ -144,6 +144,8 @@ export const loomAlternatives: AlternativesGuide = {
         bad: [
           "**Storage can cost extra as your library grows.** You can connect Builder.io, which has a free tier, or use your own S3-compatible storage.",
           "**New recordings are public by default.** Anyone with the link can watch unless you or an admin change the setting.",
+          "**The editor is still a preview.** You switch it on first, and trimming failed on a video with no sound.",
+          "**Long edits may not export.** Your browser makes the MP4 and may run out of memory past ten minutes.",
         ],
         quotes: [
           {

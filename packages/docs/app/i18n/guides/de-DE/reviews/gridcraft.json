@@ -81,16 +81,16 @@
       "t": "**Es ist kostenlos und läuft unter Windows, Mac und Linux.** Es gibt auch eine Browserversion, und Sie können Mods hinzufügen, zum Beispiel einen, der Änderungen zwischen zwei Tabellenblättern hervorhebt."
     },
     "rev:gridcraft:v.bad[0]": {
+      "h": "f84c599ed4ee",
+      "t": "**Aktualisieren Sie vor dem Einfügen großer Tabellen.** In Agent-Native Desktop vor Version 0.2.2395 kann Command-V die meisten Zeilen ohne Fehlermeldung auslassen."
+    },
+    "rev:gridcraft:v.bad[1]": {
       "h": "c758de5c365d",
       "t": "**Das Löschen gefilterter Zeilen kann Daten zerstören.** Laut den Entwicklern von GridCraft werden dabei auch die ausgeblendeten Zeilen gelöscht. Löschen Sie keine Zeilen, solange ein Filter aktiv ist."
     },
-    "rev:gridcraft:v.bad[1]": {
+    "rev:gridcraft:v.bad[2]": {
       "h": "523105374ee9",
       "t": "**Die meisten Arbeitsmappen veränderten ihr Aussehen**, obwohl die Bearbeitung erhalten blieb. Ein Nutzer konnte außerdem keine CSV-Datei speichern, auch nicht mit Save As."
-    },
-    "rev:gridcraft:v.bad[2]": {
-      "h": "0e12f21870e3",
-      "t": "**Lassen Sie Team-Arbeitsmappen in Excel.** GridCraft kann keine Excel-Makros ausführen, Power Query nicht aktualisieren und ermöglicht es nicht, dass zwei Personen gleichzeitig in einer Datei tippen."
     },
     "rev:gridcraft:slides[0].alt": {
       "h": "d3fd1ebdf58a",
@@ -855,6 +855,10 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "Einfügen"
+    },
+    "rev:gridcraft:v.bad[3]": {
+      "h": "0e12f21870e3",
+      "t": "**Lassen Sie Team-Arbeitsmappen in Excel.** GridCraft kann keine Excel-Makros ausführen, Power Query nicht aktualisieren und ermöglicht es nicht, dass zwei Personen gleichzeitig in einer Datei tippen."
     }
   }
 }

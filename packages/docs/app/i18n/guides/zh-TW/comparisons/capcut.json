@@ -5,8 +5,8 @@
       "t": "**漸進減速可能在 FilmCraft 中消失。** 傳送剪輯前，請在匯出中檢查速度變化。"
     },
     "alt:capcut:quickTake": {
-      "h": "d70daabeca0b",
-      "t": "**Concat** 在你的裝置上製作帶字幕短片。**Kdenlive** 適合需要鏡頭間色彩一致的訪談。**CapCut** 留給 iPhone 剪輯和手機範本。"
+      "h": "d24bd0bcdc7e",
+      "t": "**Concat** 在你的裝置上製作帶字幕短片。**Kdenlive** 適合需要鏡頭間色彩一致的訪談。若需要手機剪輯和範本，請繼續使用 **CapCut**。"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -569,8 +569,8 @@
       "t": "如何從 CapCut 存下字幕"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "7d7ce03cffe2",
-      "t": "只有 Concat 開啟了我們的 CapCut 專案。十個中有七個保留了我們檢查過的全部內容。"
+      "h": "0f064f39b646",
+      "t": "只有 **Concat** 開啟了我們的 CapCut 專案。基本的剪輯片段有保留下來，但部分特效和轉場遺失了。"
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -721,8 +721,8 @@
       "t": "在 Mac 上未登入時，CapCut 免費產生了字幕，但要求 Pro 才能連同字幕匯出影片。Concat 會在您的裝置上轉錄，文字也可以校正。Shotcut 提供可下載的語音模型。Kdenlive 也需要 Python。FilmCraft 已關閉語音辨識功能。"
     },
     "cmp:capcut:row:vertical.note": {
-      "h": "623341f0f064",
-      "t": "每個替代方案都能開啟垂直專案。Concat 也能在直向、方形和橫向之間切換專案，並匯出垂直影片。"
+      "h": "349bcb16503f",
+      "t": "CapCut 免費匯出了 1080 × 1920 影片且無浮水印。每個替代方案都能開啟垂直專案。Concat 也能在直向、方形和橫向之間切換專案，並匯出垂直影片。"
     },
     "cmp:capcut:row:steady.note": {
       "h": "7006b0b4983e",
@@ -737,16 +737,16 @@
       "t": "在 Mac 上，CapCut 在預覽中移除了背景，但在匯出時要求 Pro。我們在時間軸上使用的是靜態圖片，因此無法說明它如何處理動態畫面。Kdenlive 需要 Python，還要另外下載。我們在 Shotcut 中沒有找到自動去背功能，該功能仍在規劃中；FilmCraft 也沒有。"
     },
     "cmp:capcut:row:dissolves.note": {
-      "h": "103e2f3a1acd",
-      "t": "每個替代方案都能開啟並匯出交叉淡化，匯出時鏡頭會混合。CapCut 把此特效描述為溶解。"
+      "h": "544a2e7f74bd",
+      "t": "CapCut 在 1080p 下免費匯出了 Dissolve 轉場，中段時兩段影片會同時疊現。每個替代方案也能匯出交叉淡化。"
     },
     "cmp:capcut:row:watermark.note": {
       "h": "67c498aa00cf",
       "t": "在未登入狀態下，我們在 Mac 上匯出了一個 1080p 和 4K 的純片段，沒有浮水印或片尾卡。CapCut 表示從其網站進行免費 4K 匯出可能會帶有浮水印。我們沒有測試網頁版。我們在 Concat 的標準匯出和一個六秒 4K 片段中沒有看到浮水印，在 Kdenlive 和 Shotcut 的桌面匯出中也沒有看到，在 FilmCraft 的免費 720p 匯出中同樣沒有看到。"
     },
     "cmp:capcut:row:templates.note": {
-      "h": "bceb87bc5e78",
-      "t": "CapCut 在手機上提供完整的圖庫，在桌面版提供官方範本。Concat 從空圖庫開始。你可以用新片段重複使用自己的剪輯，同時仍可變更標題和溶解轉場。Kdenlive 提供可重複使用的標題，Shotcut 有動畫文字和轉場，FilmCraft 有圖形範本。"
+      "h": "bbaab7711bb8",
+      "t": "在 Mac 版 CapCut 中，我們選擇 Save preset，並在新專案的 Media > Yours > My presets 下重複使用這些片段，匯出為免費。我們沒有測試現成範本。Concat 從空圖庫開始。你可以用新片段重複使用自己的剪輯，同時仍可變更標題和溶解轉場。Kdenlive 提供可重複使用的標題，Shotcut 有動畫文字和轉場，FilmCraft 有圖形範本。"
     },
     "cmp:capcut:row:phone.note": {
       "h": "57bd40ce9a31",
@@ -761,20 +761,20 @@
       "t": "CapCut 讓我們在 Mac 上套用其 Montage 速度曲線，但在匯出時要求 Pro。Concat 的 Hero 速度曲線會縮短旁白並讓字幕隨之移動，Montage 曲線則會縮短片段，並可能在下一片段前留下空檔。當我們在 FilmCraft 中將片段設定為逐漸放慢時，它卻以正常速度播放。"
     },
     "cmp:capcut:row:color.note": {
-      "h": "8dfaf41fe184",
-      "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 轉盤，但沒有示波器。CapCut 已記錄轉盤，示波器在那裡也未確認。Kdenlive 兩種工具都有。Shotcut 和 FilmCraft 都有示波器，各製作者的文件中也有轉盤。"
+      "h": "ff60de982a13",
+      "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 轉盤，但沒有示波器。CapCut 的示波器是免費的，但使用色輪後匯出需要 Pro。Kdenlive 兩種工具都有。Shotcut 和 FilmCraft 都有示波器，各開發商的文件中也有提到色輪。"
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "Concat 的 Tracking 會調整字母間距；我們找不到讓貼圖、標題或遮罩跟隨移動主體的方法，因此請使用位置關鍵影格。FilmCraft 可以追蹤遮罩，但我們無法確認標題能否沿著相同路徑移動。"
+      "h": "306ef9ec6fb7",
+      "t": "在 Mac 版 CapCut 中，貼圖可以跟隨移動物體，但匯出影片需要 Pro 方案。Concat 的 Tracking 會調整字母間距；我們找不到讓貼圖、標題或遮罩跟隨移動主體的方法，因此請使用位置關鍵影格。FilmCraft 可以追蹤遮罩，但我們無法確認標題能否沿著相同路徑移動。"
     },
     "cmp:capcut:row:green.note": {
       "h": "c95b1763d4c8",
       "t": "CapCut 在 Mac 免費匯出中移除了綠色背景。Concat 的指南介紹了綠幕功能；在不均勻的藍天下使用色彩鍵時，塔樓周圍出現殘影，而且尚未測試綠幕本身。FilmCraft 的 Ultra Key 在預覽和 MOV 匯出中，都能移除繪製圖形的純綠色背景，清晰邊緣保持不變，柔和邊緣則稍微縮小並帶有些微色偏。尚未測試頭髮和不均勻光線。"
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "Kdenlive 可以將語音轉成文字，但我們在它的使用手冊或原始碼中，找不到反向轉換的工具。"
+      "h": "681320c4604e",
+      "t": "Mac 版 CapCut 可免費匯出生成的語音。我們沒有評斷語音品質。Kdenlive 可以將語音轉成文字，但我們在它的使用手冊或原始碼中，找不到反向轉換的工具。"
     },
     "cmp:capcut:row:srt.note": {
       "h": "503d97324285",

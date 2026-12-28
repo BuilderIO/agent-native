@@ -469,7 +469,7 @@ export const wordAlternatives: AlternativesGuide = {
       takeaway:
         "**Page breaks, footnotes and first pages can change** when you switch editors.",
       columns: [
-        "Came back right in Word",
+        "Looked right in both apps",
         "Kept the page count in a PDF",
         "What to expect",
       ],
@@ -477,7 +477,7 @@ export const wordAlternatives: AlternativesGuide = {
         {
           app: "WordCraft",
           cells: [
-            { status: "partial", text: "9 of 12" },
+            { status: "partial", text: "4 of 12" },
             { status: "partial", text: "18 of 22" },
             "In one document, a table lost its black shading, so white headings came back black on white.",
           ],
@@ -485,7 +485,7 @@ export const wordAlternatives: AlternativesGuide = {
         {
           app: "LibreOffice Writer",
           cells: [
-            { status: "partial", text: "3 of 12" },
+            { status: "partial", text: "2 of 12" },
             { status: "partial", text: "15 of 22" },
             "Most documents looked different in Word. In one, the **footnotes started at 8 instead of 1**.",
           ],
@@ -493,7 +493,7 @@ export const wordAlternatives: AlternativesGuide = {
         {
           app: "ONLYOFFICE",
           cells: [
-            { status: "partial", text: "9 of 12" },
+            { status: "partial", text: "4 of 12" },
             { status: "partial", text: "18 of 22" },
             "In some other files saved from its desktop window, **hidden comments lost their links to the page** and words ran together in picture captions.",
           ],
@@ -501,7 +501,7 @@ export const wordAlternatives: AlternativesGuide = {
         {
           app: "GenOffice Docs",
           cells: [
-            { status: "partial", text: "11 of 12" },
+            { status: "partial", text: "6 of 12" },
             { status: "partial", text: "18 of 21" },
             "**Our insertion and deletion still showed as pending changes after reopening.** A scripted edit appeared as ordinary text. Several United Nations PDFs lost their letterhead.",
           ],

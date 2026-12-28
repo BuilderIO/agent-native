@@ -161,7 +161,7 @@ export const googleCalendar: GuideData = {
         id: "questions",
         name: "Ask guests your own questions",
         values: ["verified", "verified", "missing"],
-        note: "Agent-Native Calendar booking pages ask custom questions too. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. Thunderbird’s desktop calendar has no booking page. Appointment asks bookers only for their name, email, time zone and language, with no setting for your own questions.",
+        note: "Agent-Native Calendar’s code supports custom booking questions. We haven’t tried them live. In Google Calendar, you add questions to your booking page. Workspace Frontline and Essentials don’t include one. Thunderbird’s desktop calendar has no booking page. Appointment asks bookers only for their name, email, time zone and language, with no setting for your own questions.",
         sources: [
           "https://support.google.com/calendar/answer/10729749?hl=en",
           "https://github.com/BuilderIO/agent-native/blob/main/templates/calendar/README.md",

@@ -101,8 +101,8 @@
       "t": "Brave 中一個虛構的 Harbor 野餐筆記頁面。畫面向下捲過幾張彩色卡片，停一下，再捲回頂端。"
     },
     "rev:brave:perf": {
-      "h": "a56643c261a0",
-      "t": "**Zen 繪製一頁縮圖的速度比 Chrome 或 Brave 快得多**，而且長手冊和大型表格的工作也最先完成。Chrome 和 Brave 在三項工作中都很接近。"
+      "h": "80b89a621d60",
+      "t": "**Zen 在三項工作中都比 Chrome 和 Brave 先完成。** 最大的差距在於繪製縮圖。"
     },
     "rev:brave:method[0][0]": {
       "h": "cf1ef947663f",

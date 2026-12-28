@@ -473,8 +473,8 @@
       "t": "يصدّر كلا التطبيقين EPUB. في DesignCraft، ظهر الفصلان في المحتويات بمجرد تعليمنا العناوين على أنها h1، وتمكين Split Document والتقسيم حسب وسوم التصدير. في DesignCraft، تُصدّر الصفحات الثابتة كصور وليست نصًا حيًا."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "يمكن لـ DesignCraft جمع الفصول في كتاب وإنشاء جدول محتويات واحد. لكنه لا يستطيع إنشاء فهرس واحد للكتاب كله."
+      "h": "7d9b27fa8770",
+      "t": "في DesignCraft 0.22.0 داخل Agent-Native، لم نتمكن من دمج المستندات في كتاب. أظهر خيار New Book رسالة تفيد بأنه يحتاج إلى نظام ملفات، ولم يُظهر خيار Open منتقي ملفات."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

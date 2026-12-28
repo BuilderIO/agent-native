@@ -73,20 +73,20 @@
       "t": "**自動配置免費使用。**OmniGraffle 也使用 Graphviz 來配置圖表，並提供手動修整圖面的工具。"
     },
     "rev:graphviz:v.bad[0]": {
+      "h": "508a57b5f2c9",
+      "t": "**它很少更新。**"
+    },
+    "rev:graphviz:v.bad[1]": {
       "h": "735f4fd9c2cc",
       "t": "**你沒辦法把標籤拖到別處。**Graphviz 文件說明了如何在某些排版中固定圖形位置，但你必須輸入座標。"
     },
-    "rev:graphviz:v.bad[1]": {
+    "rev:graphviz:v.bad[2]": {
       "h": "6f67001de6f2",
       "t": "**流程圖可能不容易看懂。**線條可能穿過標題或繞很遠，你沒辦法把線拖開。"
     },
-    "rev:graphviz:v.bad[2]": {
+    "rev:graphviz:v.bad[3]": {
       "h": "bf4a829bede6",
       "t": "**請在離線前儲存 PNG 或 SVG**，因為沒有網路連線時，編輯器無法重新載入。它沒有 PDF 選項，日後編輯時也需要 DOT 文字。"
-    },
-    "rev:graphviz:v.bad[3]": {
-      "h": "7e39f6df81ed",
-      "t": "**非常大的地圖可能在瀏覽器中失敗。**一個人在 2022 年回報，大型圖表在網頁編輯器中無法開啟。"
     },
     "rev:graphviz:win.alt": {
       "h": "f0205664809a",
@@ -157,8 +157,8 @@
       "t": "我可以在 Graphviz Online 和 OmniGraffle 之間移動圖表嗎？"
     },
     "rev:graphviz:compat.body": {
-      "h": "4359ee24dd95",
-      "t": "OmniGraffle 沒有把 DOT 列為匯出格式。反過來說，**OmniGraffle 表示部分支援 DOT**，而我們在沒有 Omni 帳戶的情況下試用的那一個 DOT 檔案無法開啟。"
+      "h": "677128cba6b8",
+      "t": "OmniGraffle 沒有把 DOT 列為匯出格式。反過來說，**OmniGraffle 表示部分支援 DOT**。"
     },
     "rev:graphviz:compat.evidence": {
       "h": "dd0d3b016a74",
@@ -193,8 +193,8 @@
       "t": "我們的 DOT 檔案匯入成功"
     },
     "rev:graphviz:compat.table.row[1].c[1]": {
-      "h": "8c44db4a2b06",
-      "t": "OmniGraffle 表示僅支援 DOT 語言的一部分。OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤；先前在沒有 Omni 帳號的情況下嘗試時，有一個檔案無法開啟。"
+      "h": "9f6282664aa9",
+      "t": "OmniGraffle 表示僅支援 DOT 語言的一部分。OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤。"
     },
     "rev:graphviz:compat.table.row[2].c[0]": {
       "h": "4285c3b25dc4",
@@ -599,6 +599,10 @@
     "rev:graphviz:quickTake": {
       "h": "44f46f902761",
       "t": "如果你的圖從連線清單開始，就選 **Graphviz Online**。敏感圖不要放進共享連結。"
+    },
+    "rev:graphviz:v.bad[4]": {
+      "h": "7e39f6df81ed",
+      "t": "**非常大的地圖可能在瀏覽器中失敗。**一個人在 2022 年回報，大型圖表在網頁編輯器中無法開啟。"
     }
   }
 }

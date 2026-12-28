@@ -81,8 +81,8 @@
       "t": "**钣金需要额外设置。**你需要 SheetMetal 附加组件和一个 Python 依赖，而当 FreeCAD 内置目录无法加载时只能手动安装。"
     },
     "rev:freecad:v.bad[3]": {
-      "h": "5668eb6df57e",
-      "t": "**FreeCAD 在缩放大型模型时崩溃过。** 它在我们 4 次计时运行里崩溃了一次，之前的一次尝试里也崩过，不过重试后成功了。"
+      "h": "b0efa0df763b",
+      "t": "**FreeCAD 在调整超大模型的尺寸时可能会崩溃。** 在我们 Mac 和 Windows 的测试中都发生过这种情况。"
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "FreeCAD 中带有两个孔的灰色支架。视图从斜角转为正上方，然后再转回来。"
     },
     "rev:freecad:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。"
+      "h": "6e5d10d8cab3",
+      "t": "**SolidCraft 在 Windows 上打开大型模型、移动零件和导出模型的速度最快。** SOLIDWORKS 打开模型和移动零件都比 FreeCAD 快，但 FreeCAD 导出要快得多。该模型使用了许多相同的零件，因此其他设计的结果可能不同。\n\nFreeCAD 仅在第一次移动时较慢，而且在之前于 Mac 上进行的测试中，它打开同一文件用了约 8 秒。"
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",

@@ -13,7 +13,7 @@ export const sibelius: OriginalGuide = {
     alt: "Sibelius First with two pages of a score for voice, flute and cello",
   },
   plans:
-    "Sibelius First is free for scores with up to eight staves. Editing larger scores takes a paid edition, and Avid’s own page has the current prices. Checked December 2026.",
+    "Sibelius First is free for scores with up to eight staves. Sibelius Artist is $99 a year and Ultimate is $199. Checked December 2026.",
   guideLink: "See the free Sibelius alternative",
   performance: sibeliusPerformance,
   slides: [
@@ -26,7 +26,13 @@ export const sibelius: OriginalGuide = {
         "https://resources.avid.com/SupportFiles/Sibelius/2025.10/Whats_New_in_Sibelius.pdf",
     },
   ],
-  choices: [],
+  choices: [
+    {
+      name: "Dorico SE",
+      href: "https://www.steinberg.net/dorico/se/",
+      fit: "for scores with up to eight players, free but not open source",
+    },
+  ],
   studies: [
     {
       kind: "images",

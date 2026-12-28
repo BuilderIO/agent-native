@@ -625,8 +625,8 @@
       "t": "데스크톱, 태블릿, 휴대폰에서 Lightroom으로 열어 둔 같은 조개 사진"
     },
     "orig:lightroom:ch[0].fit": {
-      "h": "e6437b3ed5f9",
-      "t": "대규모 사진 모음 정리용"
+      "h": "52575985a835",
+      "t": "Mac, Windows, Linux 또는 Android에서 Lightroom Classic 카탈로그를 가져온다고 안내하는 무료 오픈 소스 편집기용"
     },
     "orig:lightroom:perf.summary": {
       "h": "d925cef13833",
@@ -913,8 +913,8 @@
       "t": "**Lightroom Classic 카탈로그라면 가능합니다.** 제작자가 제공하는 LightCraft 데스크톱 앱을 사용하세요. 이동 방법을 안내하는 가이드가 있습니다. 웹 에디션에는 카탈로그 가져오기가 없고 프리셋 선택기도 열리지 않았습니다. 원본 파일은 그대로 남아 있습니다. LightCraft는 Adobe 클라우드에서 라이브러리를 가져올 수 없으므로 앨범은 이전되지 않고 편집한 모습도 달라질 수 있습니다."
     },
     "cmp:lightroom:qa[0][2]": {
-      "h": "2de86659fad2",
-      "t": "LightCraft가 Lightroom Classic에서 가져오는 항목"
+      "h": "ad5ba8b6faee",
+      "t": "LightCraft 데스크톱 앱 다운로드"
     },
     "cmp:lightroom:qa[1][0]": {
       "h": "7aa356f9ece2",
@@ -1007,6 +1007,10 @@
     "cmp:lightroom:trial.dn[LightCraft]": {
       "h": "a2b8cdc6f632",
       "t": "저희 중단 수정을 적용해도 Chrome에서 전체 크기 JPEG 20장을 내보내는 데 약 6분 반이 걸렸습니다."
+    },
+    "orig:lightroom:ch[1].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "대규모 사진 모음 정리용"
     }
   }
 }

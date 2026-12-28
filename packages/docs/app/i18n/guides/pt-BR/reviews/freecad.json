@@ -81,8 +81,8 @@
       "t": "**Chapa metálica exige configuração extra.** Você precisa do complemento SheetMetal e de uma dependência em Python, que teve de ser instalada à mão quando o catálogo integrado do FreeCAD não carregou."
     },
     "rev:freecad:v.bad[3]": {
-      "h": "5668eb6df57e",
-      "t": "**O FreeCAD travou ao escalonar um modelo grande.** Ele travou uma vez nas nossas quatro execuções cronometradas e de novo em uma tentativa anterior, embora tentar de novo tenha funcionado."
+      "h": "b0efa0df763b",
+      "t": "**O FreeCAD pode travar ao redimensionar um modelo muito grande.** Isso aconteceu nos nossos testes tanto no Mac quanto no Windows."
     },
     "rev:freecad:win.alt": {
       "h": "363fb836fc74",
@@ -121,8 +121,8 @@
       "t": "Suporte cinza com dois furos no FreeCAD. A vista gira de um ângulo para uma posição diretamente acima e depois volta."
     },
     "rev:freecad:perf": {
-      "h": "c3f52fcdce09",
-      "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD o exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes."
+      "h": "6e5d10d8cab3",
+      "t": "**O SolidCraft foi o mais rápido para abrir um modelo grande, mover uma peça e exportar o modelo no Windows.** O SOLIDWORKS abriu o modelo e moveu uma peça mais rápido que o FreeCAD, mas o FreeCAD o exportou muito mais rápido. O modelo usava muitas peças idênticas, então outros projetos podem dar resultados diferentes.\n\nA movimentação no FreeCAD foi lenta apenas na primeira vez e, em um teste anterior em um Mac, ele abriu o mesmo arquivo em cerca de 8 segundos."
     },
     "rev:freecad:method[0][0]": {
       "h": "3dc60a2d4a71",

@@ -45,6 +45,7 @@ export type FileResult = {
   note?: string | undefined;
   /** Shown in place of the count, when there was nothing to count. */
   instead?: string | undefined;
+  insteadKey?: string | undefined;
 };
 type Reasons = Partial<Record<string, string | undefined>>;
 export type RankedApp = RankingRows[number] & {
@@ -770,7 +771,7 @@ export const fileSample = ({
   if (importChecks) return `${passed} of ${total} import checks`;
   if (otherFiles)
     return `${passed} of ${total} different ${format ? `${format} ` : ""}files, opening only`;
-  if (separate && sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
+  if (sampleLabel) return `${passed} of ${total} ${sampleLabel}`;
   return instead
     ? openingOnly
       ? "Opening only · no import"

@@ -65,8 +65,8 @@
       "t": "**您可以在不同裝置上共用同一套設定。**如果自行架設 code-server，就能用另一台筆電或搭配鍵盤的 iPad 存取工具。"
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**您可以修改編輯器本身。**Coder 公開了 code-server 的原始碼，因此您可以自行調整並架設自己的版本。"
+      "h": "dff21d1d6f00",
+      "t": "**您可以修改編輯器本身。**開發 code-server 的 Coder 公開了其原始碼，因此您可以自行調整並架設自己的版本。"
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",

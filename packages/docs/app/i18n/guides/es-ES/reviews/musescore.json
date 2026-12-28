@@ -85,8 +85,8 @@
       "t": "Primera página de la Grosse Fuge de Beethoven para cuarteto de cuerda abierta en MuseScore Studio"
     },
     "rev:musescore:perf": {
-      "h": "8db54711d5e0",
-      "t": "En un Mac, MuseScore Studio abrió una partitura larga más rápido que nadie. Sibelius First cambió su tonalidad un poco más rápido, pero ambos tardaron menos de un segundo. LilyPond con Frescobaldi tardó varios segundos."
+      "h": "6f746a7cc5de",
+      "t": "En un Mac, MuseScore Studio abrió la partitura más rápido que nadie. Sibelius First cambió su tonalidad un poco más rápido, pero ambos tardaron menos de un segundo. LilyPond con Frescobaldi tardó varios segundos."
     },
     "rev:musescore:method[0][0]": {
       "h": "5c3c0ca46012",

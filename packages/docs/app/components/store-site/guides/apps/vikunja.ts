@@ -63,7 +63,7 @@ export const vikunja: AppGuide = {
     table: {
       rowLabel: "What you bring",
       takeaway:
-        "**Check dates and priorities before relying on a CSV import.** Only two of our six due dates survived, and priorities were reversed.",
+        "**Check dates and priorities before relying on a CSV import.** Only two of our six due dates survived, and priorities were reversed. The grade covers task titles only. The 10 templates had no due dates. In a separate CSV, “every Friday” lost both the date and the repeat.",
       columns: ["Result", "What to expect"],
       rows: [
         {

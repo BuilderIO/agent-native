@@ -281,8 +281,8 @@
       "t": "**Vertraute Steuerelemente sind teilweise verfügbar.** Codex liest Projektanweisungen aus AGENTS.md, lässt Sie Einstellungen für Genehmigungen und Sandbox auswählen und listet Skills, Helferagenten, verbundene Tools, Hooks und Plugins im Terminal auf."
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "4d4aae12f39d",
-      "t": "**Es gibt kein Rückgängig für Dateiänderungen.** Zweimaliges Drücken von Esc geht im Chat zurück, stellt die Dateien aber nicht wieder her. Bewahre deine Arbeit in Git auf und prüfe jede Änderung. Ein kleines lokales Modell zerbrach den Code bei einem Versuch, bevor eine spätere Bearbeitung die Tests bestand."
+      "h": "709fe48c24bb",
+      "t": "**Es gibt kein Rückgängig für Dateiänderungen.** Zweimaliges Drücken von Esc geht im Chat zurück, stellt die Dateien aber nicht wieder her. Bewahre deine Arbeit in Git auf und prüfe jede Änderung."
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -755,6 +755,14 @@
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "424dd7fdf5a2",
       "t": "OpenCode-Webversion mit einem geöffneten fiktiven Summit-Studio-Projekt. Durch die Eingabe von @src/ im Nachrichtenfeld öffnet sich die Dateierwähnungs-Auswahl und scrollt durch TypeScript- und CSS-Dateien; anschließend wird sie geschlossen und das Eingabefeld geleert."
+    },
+    "orig:claude-code:ch[1].fit": {
+      "h": "20cd4534d173",
+      "t": "für einen kostenlosen Open-Source-Terminalhelfer, der jede Änderung in Git committet, mit einem Modell deiner Wahl"
+    },
+    "orig:claude-code:ch[2].fit": {
+      "h": "6a1059012a0e",
+      "t": "für einen kostenlosen Open-Source-Agenten, der mit dem Modell deiner Wahl arbeitet"
     }
   }
 }

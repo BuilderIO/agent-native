@@ -241,16 +241,16 @@
       "t": "Les 20 classeurs ont conservé notre modification, mais **seuls six semblaient corrects dans les deux applications**. Un utilisateur a vu une demande de réparation pour un classeur contenant des images."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
+      "h": "f84c599ed4ee",
+      "t": "**Mettez à jour avant de coller de grands tableaux.** Dans les versions d’Agent-Native Desktop antérieures à la 0.2.2395, Command-V peut omettre la plupart des lignes sans afficher d’erreur."
+    },
+    "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "616b88f02b0c",
       "t": "**Effacez le filtre avant de supprimer des lignes.** Sinon, vous risquez aussi de perdre les lignes masquées. Un utilisateur a également perdu son travail lorsque GridCraft s’est fermé sans demander d’enregistrement."
     },
-    "alt:excel:app:gridcraft.rev.bad[2]": {
+    "alt:excel:app:gridcraft.rev.bad[3]": {
       "h": "e25b3c24c21d",
       "t": "**L’enregistrement peut être pénible.** Dans l’application Mac propre à GridCraft, Save As peut omettre XLSX ou fermer l’application."
-    },
-    "alt:excel:app:gridcraft.rev.bad[3]": {
-      "h": "b2c5529921f1",
-      "t": "**Il n’y a ni macros Excel, ni Power Query, ni co-édition en direct.** Si votre équipe travaille ensemble dans un même fichier, ce n’est pas l’application pour cela."
     },
     "alt:excel:app:gridcraft.rev.q[0].text": {
       "h": "783e323325be",
@@ -365,20 +365,20 @@
       "t": "**Il traite soigneusement les codes dans un fichier CSV.** 1-2 est resté tel quel, et 00123 a conservé ses zéros. La saisie directe est différente : 1-2 devient une date et 00123 perd ses zéros."
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
+      "h": "e0734b46b874",
+      "t": "**Un total peut rester obsolète.** Dans un classeur importé, nous avons modifié un nombre et GenOffice Sheets a conservé l’ancien total, même après recalcul."
+    },
+    "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "aa4377966b0b",
       "t": "**Enregistrez une copie avant de coller par-dessus des données.** Dans GenOffice Sheets 0.15.893 sur Mac, nous avons collé 10 000 lignes et appuyé une fois sur Command-Z. Les lignes 122 à 10 000 étaient vides dans la copie enregistrée. Dans la copie enregistrée, les formules des lignes 5 à 121 avaient été remplacées par des nombres. Le fichier d’origine est resté intact."
     },
-    "alt:excel:app:genoffice.rev.bad[1]": {
+    "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",
       "t": "La plupart des copies enregistrées semblaient correctes de retour dans Excel, mais **moins de la moitié semblaient correctes dans GenOffice Sheets** lui-même."
     },
-    "alt:excel:app:genoffice.rev.bad[2]": {
+    "alt:excel:app:genoffice.rev.bad[3]": {
       "h": "84e51c22b020",
       "t": "**Un classeur conçu peut être difficile à lire à l’écran.** Dans certains modèles, des zones noires cachaient le texte dans GenOffice Sheets, même si les couleurs sont restées dans les copies enregistrées."
-    },
-    "alt:excel:app:genoffice.rev.bad[3]": {
-      "h": "8295a47a0e13",
-      "t": "**Il ne peut ni exécuter les macros, ni actualiser Power Query, ni laisser plusieurs personnes modifier en même temps.** En décembre 2026, son équipe a déclaré que l’édition en direct ensemble ne figurait pas sur la feuille de route."
     },
     "alt:excel:app:genoffice.rev.q[0].text": {
       "h": "74fccb90f676",
@@ -849,8 +849,8 @@
       "t": "Le 28 décembre 2026, nous avons chronométré Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893 et l’édition web 0.20.0 de GridCraft dans Chrome 159. Les quatre ont tourné sur le même MacBook Pro équipé d’une puce M4 Max, de 48 Go de mémoire et de macOS 27.2. Le classeur compte 120 000 lignes et environ 600 000 formules.\n\nNous avons choisi ces trois tâches car les quatre applications peuvent les accomplir. Un test antérieur couvrait également le recalcul, le filtrage, le tri et les PivotTable, mais GenOffice Sheets n’a pas recalculé ce classeur et a refusé de le trier ou d’actualiser son PivotTable. Changer B2 de 1 à 1,1 a laissé H5 à 2 471,6 au lieu de 2 718,76, même après recalcul et enregistrement. GenOffice Sheets a indiqué que les 120 000 lignes étaient trop nombreuses pour être triées.\n\nNous avons utilisé de vrais clics et de vraies touches. L’ouverture commence par le clic sur Ouvrir et se termine au dernier grand changement dans les cellules. Nous avons copié les lignes sous forme de texte brut depuis l’extérieur des applications, et le collage commence avec Command-V. L’enregistrement couvre l’attente de la fenêtre d’enregistrement puis du fichier final. Calc affiche également une fenêtre d’importation lors du collage et demande le format de fichier lors de l’enregistrement. L’attente de ces fenêtres compte, mais le temps passé à y répondre ne compte pas.\n\nNous avons modifié l’ordre des applications à chaque série et retenu le temps médian pour chaque tâche. Les temps de collage variaient de plus de 15 % dans Excel, GridCraft et Calc, tout comme les temps d’enregistrement dans Excel, Calc et GenOffice Sheets. Nous avons collé 10 000 lignes car l’édition web 0.20.0 de GridCraft peut tronquer les collages plus volumineux effectués avec Command-V. Agent-Native Desktop 0.2.2395 et les versions ultérieures corrigent cela. Nous avons chronométré l’édition web publiée par ses créateurs. Get installe la propre compilation d’Agent-Native de cette même version. Sur un autre Mac, les deux compilations affichaient un écart inférieur à 4 % sur les trois tâches.\n\nD’autres programmes utilisaient de 19 % à 38 % du processeur du Mac pendant les tâches mesurées. Excel a ouvert le fichier dans une fenêtre plus grande que les autres applications. Lors d’une vérification distincte, une fenêtre plus petite ne l’a pas rendu plus rapide. Nous avons vérifié chaque décompte de formules et chaque cellule collée dans les copies enregistrées."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "1fa20de40ddc",
-      "t": "Cette note couvre l’ouverture, le collage et l’enregistrement dans l’édition web de GridCraft. Elle ne tient pas compte du recalcul, du filtrage, du tri et des PivotTable. Mettez à jour Agent-Native Desktop vers la version 0.2.2395 ou ultérieure avant de coller de grands tableaux. Dans les versions antérieures, Command-V peut omettre la plupart des lignes sans afficher d’erreur."
+      "h": "b23971b1334a",
+      "t": "Cette note couvre l’ouverture, le collage et l’enregistrement dans l’édition web de GridCraft. Elle ne tient pas compte du recalcul, du filtrage, du tri et des PivotTables."
     },
     "cmp:excel:add[1].scope": {
       "h": "24ee31c9ded5",
@@ -1039,6 +1039,26 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "Coller"
+    },
+    "alt:excel:app:gridcraft.rev.bad[4]": {
+      "h": "b2c5529921f1",
+      "t": "**Il n’y a ni macros Excel, ni Power Query, ni co-édition en direct.** Si votre équipe travaille ensemble dans un même fichier, ce n’est pas l’application pour cela."
+    },
+    "alt:excel:app:genoffice.rev.bad[4]": {
+      "h": "8295a47a0e13",
+      "t": "**Il ne peut ni exécuter les macros, ni actualiser Power Query, ni laisser plusieurs personnes modifier en même temps.** En décembre 2026, son équipe a déclaré que l’édition en direct ensemble ne figurait pas sur la feuille de route."
+    },
+    "orig:excel:ch[0].fit": {
+      "h": "683c30b0b010",
+      "t": "pour des feuilles de calcul partagées gratuites en ligne ; ce n’est pas open source"
+    },
+    "orig:excel:ch[1].fit": {
+      "h": "5b931dbb0b23",
+      "t": "pour un tableur gratuit et open source qui ouvre les fichiers Excel"
+    },
+    "orig:excel:ch[2].fit": {
+      "h": "788907bc57ba",
+      "t": "pour la version navigateur gratuite de Microsoft ; ce n’est pas open source"
     }
   }
 }

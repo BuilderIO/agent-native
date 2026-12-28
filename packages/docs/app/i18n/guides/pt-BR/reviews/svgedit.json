@@ -109,8 +109,8 @@
       "t": "Usamos o SVG-Edit 7.5.0. O Illustrator exportou 21 desenhos publicados como SVG. Abrimos cada SVG no SVG-Edit, conferimos se estava correto, alteramos uma parte, salvamos e verificamos se o arquivo abria novamente no Illustrator sem aviso de reparo, com a alteração aplicada e com a aparência correta. Um desenho já tinha apresentado falha, então não o abrimos no Illustrator. Não contamos diferenças que também aparecem na versão do próprio SVG feita pelo Illustrator. Isso definiu o resultado de dois desenhos. Dois modelos de IA diferentes compararam as imagens. Quando discordaram, uma terceira pessoa decidiu, usando o mesmo modelo de um dos dois primeiros. Deixamos um desenho de fora porque ele também faz parte de outro desenho do conjunto, restando 20."
     },
     "rev:svgedit:compat.heading": {
-      "h": "22587656045c",
-      "t": "O SVG-Edit abre arquivos do Illustrator?"
+      "h": "7874849bdb71",
+      "t": "Os desenhos do Illustrator sobrevivem como SVG?"
     },
     "rev:svgedit:compat.body": {
       "h": "8472478d89f8",

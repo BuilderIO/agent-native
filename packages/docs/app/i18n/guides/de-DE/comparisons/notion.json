@@ -619,6 +619,14 @@
     "cmp:notion:row:relations.note": {
       "h": "41a1f1ecb79c",
       "t": "In AppFlowy aktivierten wir Two-way relation und verknüpften eine Bestellung mit einem Produkt. Das Umbenennen des Produkts aktualisierte die Bestellung sofort. Beide Verknüpfungen überstanden einen Neustart."
+    },
+    "orig:notion:ch[1].fit": {
+      "h": "c07ad4db3a6c",
+      "t": "für Notizen und Datenbanken, die Sie auf Ihrem eigenen Server sichern können; kostenloser Tarif, Quellcode verfügbar, aber nicht unter einer Open-Source-Lizenz"
+    },
+    "orig:notion:ch[2].fit": {
+      "h": "6caea1fe99ab",
+      "t": "für kostenlose Open-Source-Gliederungsnotizen"
     }
   }
 }

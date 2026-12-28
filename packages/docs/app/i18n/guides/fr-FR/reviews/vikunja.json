@@ -109,8 +109,8 @@
       "t": "Ce que vous importez"
     },
     "rev:vikunja:compat.table.takeaway": {
-      "h": "9bbd4aa84447",
-      "t": "**Vérifiez les dates et les priorités avant de vous fier à une importation CSV.** Seules deux de nos six dates d'échéance ont survécu, et les priorités ont été inversées."
+      "h": "692a71d9fe56",
+      "t": "**Vérifiez les dates et les priorités avant de vous fier à une importation CSV.** Seules deux de nos six dates d'échéance ont survécu, et les priorités ont été inversées. La note porte uniquement sur les titres des tâches. Les 10 modèles ne contenaient aucune échéance. Dans un autre fichier CSV, la tâche prévue « chaque vendredi » a perdu sa date et sa récurrence."
     },
     "rev:vikunja:compat.table.col[0]": {
       "h": "6e7d50e84f47",

@@ -241,16 +241,16 @@
       "t": "통합 문서 20개 모두 편집 내용은 유지했지만, **두 앱 모두에서 제대로 보인 것은 여섯 개뿐이었습니다.** 한 사용자는 사진이 있는 통합 문서에서 복구 프롬프트를 봤습니다."
     },
     "alt:excel:app:gridcraft.rev.bad[1]": {
+      "h": "f84c599ed4ee",
+      "t": "**큰 표를 붙여넣기 전에 업데이트하세요.** 0.2.2395 이전의 Agent-Native Desktop에서는 Command-V를 누르면 오류 없이 대부분의 행이 빠질 수 있습니다."
+    },
+    "alt:excel:app:gridcraft.rev.bad[2]": {
       "h": "616b88f02b0c",
       "t": "**행을 삭제하기 전에 필터를 해제하세요.** 그렇지 않으면 숨겨진 행도 함께 잃을 수 있어요. 한 사용자는 GridCraft가 저장 여부를 묻지 않고 닫혀 작업 내용이 사라졌다고 해요."
     },
-    "alt:excel:app:gridcraft.rev.bad[2]": {
+    "alt:excel:app:gridcraft.rev.bad[3]": {
       "h": "e25b3c24c21d",
       "t": "**저장이 번거로울 수 있어요.** GridCraft 자체 Mac 앱에서는 Save As가 XLSX를 빼놓거나 앱을 닫을 수 있어요."
-    },
-    "alt:excel:app:gridcraft.rev.bad[3]": {
-      "h": "b2c5529921f1",
-      "t": "**Excel 매크로, Power Query, 실시간 공동 편집이 없어요.** 팀이 한 파일에서 함께 작업한다면 이 앱은 맞지 않아요."
     },
     "alt:excel:app:gridcraft.rev.q[0].text": {
       "h": "783e323325be",
@@ -365,20 +365,20 @@
       "t": "**CSV 파일의 코드를 조심해서 다뤄요.** 1-2는 그대로 남아 있었고 00123도 0을 유지했어요. 직접 입력하는 건 달라요. 1-2는 날짜가 되고 00123은 0을 잃어요."
     },
     "alt:excel:app:genoffice.rev.bad[0]": {
+      "h": "e0734b46b874",
+      "t": "**합계가 이전 값으로 남아 있을 수 있습니다.** 가져온 통합 문서에서 숫자를 바꿨는데, 다시 계산한 뒤에도 GenOffice Sheets에 예전 합계가 그대로 남았습니다."
+    },
+    "alt:excel:app:genoffice.rev.bad[1]": {
       "h": "aa4377966b0b",
       "t": "**데이터 위에 붙여넣기 전에 복사본을 저장하세요.** Mac의 GenOffice Sheets 0.15.893에서 10,000행을 붙여넣고 Command-Z를 한 번 눌렀더니, 저장한 복사본에서 122행부터 10,000행까지 비어 있었습니다. 저장한 복사본의 5행부터 121행까지는 수식이 있던 자리에 숫자만 남았습니다. 원본 파일은 그대로였습니다."
     },
-    "alt:excel:app:genoffice.rev.bad[1]": {
+    "alt:excel:app:genoffice.rev.bad[2]": {
       "h": "1342fd87ad41",
       "t": "저장한 사본 대부분은 Excel로 돌아가면 제대로 보였지만, **절반 미만만 GenOffice Sheets 자체에서는 제대로 보였습니다.**"
     },
-    "alt:excel:app:genoffice.rev.bad[2]": {
+    "alt:excel:app:genoffice.rev.bad[3]": {
       "h": "84e51c22b020",
       "t": "**디자인된 통합 문서는 화면에서 읽기 어려울 수 있습니다.** 일부 템플릿에서는 검은 영역이 GenOffice Sheets에서 텍스트를 가렸지만, 저장된 사본에는 색상이 남아 있었습니다."
-    },
-    "alt:excel:app:genoffice.rev.bad[3]": {
-      "h": "8295a47a0e13",
-      "t": "**매크로 실행, Power Query 새로 고침, 여러 사람 동시 편집은 못 해요.** 2026년 12월 팀은 실시간 공동 편집이 로드맵에 없다고 말했어요."
     },
     "alt:excel:app:genoffice.rev.q[0].text": {
       "h": "74fccb90f676",
@@ -849,8 +849,8 @@
       "t": "2026년 12월 28일, Excel 16.118, LibreOffice Calc 26.8.4.1, GenOffice Sheets 0.15.893, 그리고 Chrome 159에서 GridCraft 웹 에디션 0.20.0의 시간을 측정했습니다. 네 앱 모두 M4 Max, 48GB 메모리, macOS 27.2를 탑재한 동일한 MacBook Pro에서 실행했습니다. 통합 문서에는 120,000개의 행과 약 600,000개의 수식이 있습니다.\n\n네 앱 모두 완료할 수 있어 이 세 가지 작업을 선택했습니다. 이전 테스트에서는 재계산, 필터링, 정렬 및 PivotTable도 다루었지만, GenOffice Sheets는 이 통합 문서를 재계산하지 않았고 정렬이나 PivotTable 새로 고침을 거부했습니다. B2를 1에서 1.1로 변경했을 때 재계산하고 저장한 후에도 H5는 2,718.76이 아닌 2,471.6으로 남아 있었습니다. GenOffice Sheets는 120,000행이 정렬하기에 너무 많다고 표시했습니다.\n\n실제 클릭과 키 입력을 사용했습니다. 열기는 열기 클릭으로 시작하여 셀의 마지막 큰 변화로 끝납니다. 행은 앱 외부에서 일반 텍스트로 복사했으며, 붙여넣기는 Command-V로 시작합니다. 저장은 저장 창이 나타나기를 기다린 후 완료된 파일이 생성될 때까지를 포함합니다. Calc는 붙여넣을 때 가져오기 창을 표시하고, 저장할 때는 파일 형식을 묻습니다. 이러한 창을 기다리는 시간은 측정에 포함되지만, 창에 응답하는 데 걸린 시간은 포함되지 않습니다.\n\n매회 앱 실행 순서를 바꿨으며 각 작업마다 중앙값을 사용했습니다. 붙여넣기 시간은 Excel, GridCraft, Calc에서 15% 넘게 차이가 났고, 저장 시간은 Excel, Calc, GenOffice Sheets에서 15% 넘게 차이가 났습니다. GridCraft 웹 에디션 0.20.0은 Command-V로 더 큰 크기를 붙여넣을 때 내용이 잘릴 수 있어 10,000행을 붙여넣었습니다. Agent-Native Desktop 0.2.2395 이상에서는 이 문제가 해결되었습니다. 측정한 것은 제작사가 배포하는 웹 에디션입니다. Get은 같은 버전의 Agent-Native 자체 빌드를 설치합니다. 다른 Mac에서 두 빌드의 시간 차이는 세 작업 모두 4% 이내였습니다.\n\n측정한 작업 동안 Mac 프로세서의 19%~38%를 다른 프로그램이 사용했습니다. Excel은 다른 앱보다 더 큰 창에서 파일을 열었습니다. 별도로 확인한 결과, 창을 작게 해도 속도가 빨라지지는 않았습니다. 저장된 사본에서 모든 수식 개수와 붙여넣은 모든 셀을 확인했습니다."
     },
     "cmp:excel:trial.gn[GridCraft]": {
-      "h": "1fa20de40ddc",
-      "t": "이 등급은 GridCraft 웹 에디션의 열기, 붙여넣기 및 저장을 다룹니다. 재계산, 필터링, 정렬 및 PivotTable은 제외됩니다. GridCraft에 큰 표를 붙여넣기 전에 Agent-Native Desktop을 0.2.2395 이상으로 업데이트하세요. 이전 버전에서는 Command-V를 쓰면 오류 표시 없이 대부분의 행이 빠질 수 있습니다."
+      "h": "b23971b1334a",
+      "t": "이 등급은 GridCraft 웹 에디션의 열기, 붙여넣기 및 저장을 다룹니다. 재계산, 필터링, 정렬 및 PivotTable은 제외됩니다."
     },
     "cmp:excel:add[1].scope": {
       "h": "24ee31c9ded5",
@@ -1039,6 +1039,26 @@
     "orig:excel:perf.short[aa369bfccc60]": {
       "h": "f3380f7b44bd",
       "t": "붙여넣기"
+    },
+    "alt:excel:app:gridcraft.rev.bad[4]": {
+      "h": "b2c5529921f1",
+      "t": "**Excel 매크로, Power Query, 실시간 공동 편집이 없어요.** 팀이 한 파일에서 함께 작업한다면 이 앱은 맞지 않아요."
+    },
+    "alt:excel:app:genoffice.rev.bad[4]": {
+      "h": "8295a47a0e13",
+      "t": "**매크로 실행, Power Query 새로 고침, 여러 사람 동시 편집은 못 해요.** 2026년 12월 팀은 실시간 공동 편집이 로드맵에 없다고 말했어요."
+    },
+    "orig:excel:ch[0].fit": {
+      "h": "683c30b0b010",
+      "t": "온라인에서 무료로 공유하는 스프레드시트용, 오픈 소스는 아님"
+    },
+    "orig:excel:ch[1].fit": {
+      "h": "5b931dbb0b23",
+      "t": "Excel 파일을 여는 무료 오픈 소스 스프레드시트용"
+    },
+    "orig:excel:ch[2].fit": {
+      "h": "788907bc57ba",
+      "t": "Microsoft의 무료 브라우저 버전용, 오픈 소스는 아님"
     }
   }
 }

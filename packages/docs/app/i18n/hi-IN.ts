@@ -7,7 +7,7 @@ const hiIN = {
     intro:
       "आप अभी जिस ऐप का इस्तेमाल करते हैं, उसकी जगह कौन सा ऐप ले सकता है? सुविधाओं और फ़ाइल फ़ॉर्मैट की तुलना करें और देखें कि काम करने का तरीका कैसे बदलेगा।",
     linkTitle: "{{product}} के विकल्प",
-    hub: "ओपन सोर्स विकल्प",
+    hub: "मुफ़्त विकल्प",
     title: "{{product}} के ओपन सोर्स विकल्प",
     compareApps: "ऐप्स की तुलना करें",
     guideTitle: "2027 में {{product}} के सबसे अच्छे मुफ़्त विकल्प",
@@ -4692,6 +4692,8 @@ const hiIN = {
     levelFullSource: "पूरा सोर्स",
     levelExtensions: "एक्सटेंशन",
     levelSettings: "सेटिंग्स",
+    oneNoteImportUnavailable:
+      "Agent-Native में NoteCraft, OneNote फ़ाइलें इंपोर्ट नहीं कर पाया।",
     noImport: "सिर्फ़ खोला · इंपोर्ट नहीं किया",
     overallBreakdown: "{{app}} का समग्र ग्रेड कैसे बनता है",
     scoreBreakdown: "अभी तक {{app}} का स्कोर कैसे बनता है",
@@ -4703,6 +4705,8 @@ const hiIN = {
     openingCount: "{{total}} में से {{passed}} फ़ाइलें · सिर्फ़ खोलना",
     otherFilesCount: "{{total}} अलग फ़ाइलों में से {{passed}} · सिर्फ़ खोलना",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
+    folderCopyCount:
+      "फ़ोल्डर की {{total}} में से {{passed}} कॉपियाँ Finder की कॉपियों से मेल खाईं",
     saveProjectCount: "{{total}} में से {{passed}} प्रोजेक्ट, केवल सेव सटीकता",
     openFormatCount: "{{total}} में से {{passed}} · केवल {{format}} फ़ाइलें खोलना",
     otherFormatCount:

@@ -397,8 +397,8 @@
       "t": "Google Calendar는 Google One Premium 및 Workspace Business Standard 같은 일부 요금제에서 알림을 보냅니다. Agent-Native Calendar는 예약한 사람에게 알림 이메일을 보냅니다."
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Agent-Native Calendar 예약 페이지에서도 맞춤 질문을 할 수 있습니다. Google Calendar에서는 예약 페이지에 질문을 추가할 수 있습니다. Workspace Frontline 및 Essentials에는 예약 페이지가 포함되지 않습니다."
+      "h": "d8f445658d77",
+      "t": "Agent-Native Calendar의 코드는 맞춤 예약 질문을 지원합니다. 실제로 사용해 보지는 않았습니다. Google Calendar에서는 예약 페이지에 질문을 추가할 수 있습니다. Workspace Frontline 및 Essentials에는 예약 페이지가 포함되지 않습니다."
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "시간대 두 개가 나란히 있고 Studio planning, Review new concepts, Design workshop 일정 세 개가 있는 Agent-Native Calendar의 주간 보기"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar는 캘린더 전체를 몇 초 만에 가져왔습니다. Thunderbird는 거의 3분이 걸렸습니다.** 같은 Mac에서 Agent-Native Calendar는 월 전환도 더 빨랐고, Thunderbird는 일정 찾기는 약간 더 빨랐습니다."
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar는 알고 있는 일정 다섯 개를 Google Calendar보다 약 3분의 1의 시간 만에 찾았습니다.**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

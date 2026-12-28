@@ -41,8 +41,8 @@
       "t": "**La version que vous installez ici désactive les tâches planifiées et les applications de chat ; le téléchargement d’OpenClaw inclut les deux.** Manus explique comment modifier des présentations et des sites web dans l’application, mais le guide d’OpenClaw ne présente pas d’éditeur comparable."
     },
     "rev:openclaw:takeaway": {
-      "h": "b2c948461aa5",
-      "t": "**Choisissez la version complète d’OpenClaw si vous voulez gérer vous-même les tâches récurrentes.** Les coûts des modèles hébergés varient fortement selon le modèle, d’environ 25¢ par semaine avec un modèle économique à environ $500 le premier jour pour un utilisateur avec un modèle coûteux.\n\n**Restez avec Manus si votre travail doit continuer pendant que votre ordinateur portable dort** et que vous n’avez aucun autre ordinateur à laisser allumé. Manus les exécute dans le cloud."
+      "h": "ef68ba2bdb75",
+      "t": "**Choisissez le téléchargement propre à OpenClaw pour les tâches récurrentes.** L’édition Agent-Native désactive la planification. Les coûts des modèles hébergés varient fortement selon le modèle, d’environ 25¢ par semaine avec un modèle économique à environ $500 le premier jour pour un utilisateur avec un modèle coûteux.\n\n**Restez avec Manus si votre travail doit continuer pendant que votre ordinateur portable dort** et que vous n’avez aucun autre ordinateur à laisser allumé. Manus les exécute dans le cloud."
     },
     "rev:openclaw:feedback": {
       "h": "39d7f9a65e2e",
@@ -341,8 +341,8 @@
       "t": "OpenClaw est-il sûr ?"
     },
     "rev:openclaw:qa[0][1]": {
-      "h": "66f3b810f349",
-      "t": "**Utilisez un ordinateur ou un compte utilisateur distinct et n’exposez que les fichiers dont il a besoin.** « Read only » est documenté comme bloquant les modifications de fichiers et les commandes dans cette discussion, tandis que les tâches planifiées utilisent des autorisations distinctes."
+      "h": "cb6a1888f797",
+      "t": "**Utilisez un ordinateur ou un compte utilisateur distinct et n’exposez que les fichiers dont il a besoin.** Lisez toute compétence tierce avant de l’activer. Elle peut contenir des scripts. « Read only » est documenté comme bloquant les modifications de fichiers et les commandes dans cette discussion, tandis que les tâches planifiées utilisent des autorisations distinctes."
     },
     "rev:openclaw:qa[0][2]": {
       "h": "6acd1f1ad09b",

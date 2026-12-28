@@ -417,8 +417,8 @@
       "t": "僅接受 DOT 文字"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "你無法在 Graphviz Online 中拖曳方框，因此要編輯 DOT 文字或切換版面配置。OmniGraffle 列有部分 DOT 匯入功能，**但我們試用的檔案無法開啟**。"
+      "h": "e2b3aa70d4fd",
+      "t": "你無法在 Graphviz Online 中拖曳方框，因此要編輯 DOT 文字或切換版面配置。OmniGraffle 7.26.1 匯入了我們的 DOT 檔案及其標籤，不過它只讀取該語言的一部分。"
     },
     "orig:omnigraffle:win.alt": {
       "h": "49189b596706",

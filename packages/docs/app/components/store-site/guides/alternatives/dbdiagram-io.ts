@@ -6,7 +6,7 @@ export const dbdiagramIoAlternatives: AlternativesGuide = {
   slug: "dbdiagram-io",
   lead: "**Rename a column in drawDB and an index can still point to the old name**, even after you save.",
   quickTake:
-    "**dbdiagram.io** for small teams, VS Code, and publishing. **drawDB** for solo typing with free SQL. **ChartDB** for SQL in, SQL out workflows.",
+    "**dbdiagram.io** for small teams, VS Code, and publishing. **drawDB** for new designs you type in DBML and export to SQL for free. **ChartDB** for SQL in, SQL out workflows.",
   overview:
     "ChartDB can start from SQL or a live database and write SQL without an account. For teams editing the same diagram, a dbdiagram.io Personal Pro subscriber can invite up to four free editors.",
   compatibility: {

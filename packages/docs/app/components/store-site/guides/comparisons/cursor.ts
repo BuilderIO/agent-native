@@ -12,7 +12,7 @@ export const cursor: GuideData = {
         id: "ai",
         name: "AI assistant",
         values: ["verified", "missing", "verified"],
-        note: "Cursor and Zed have agents that can read your project and edit several files. VS Code (OSS) includes no Copilot. Microsoft does not open-source the Copilot backend services, and the OSS build has no Microsoft sign-in for them.",
+        note: "Cursor and Zed have agents that can read your project and edit several files. We couldn’t confirm that Copilot works in the VS Code (OSS) version Get installs.",
         sources: [
           "https://docs.grok.com/build/agents-window/agent/overview",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -23,7 +23,7 @@ export const cursor: GuideData = {
         id: "predictions",
         name: "Edit predictions",
         values: ["verified", "missing", "verified"],
-        note: "Cursor Tab guesses your next edit, even in another file. Zed lets you choose the provider. VS Code (OSS) has no Copilot, so it has no edit predictions of its own.",
+        note: "Cursor Tab guesses your next edit, even in another file. Zed lets you choose the provider. We couldn’t confirm that VS Code (OSS) offers them.",
         sources: [
           "https://docs.grok.com/build/agents-window/help/ai-features/tab",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -386,7 +386,7 @@ export const cursor: GuideData = {
         id: "ai-off",
         name: "Turn off all AI",
         values: ["partial", "partial", "verified"],
-        note: "Zed has one setting to hide its AI tools. Cursor lets you turn off Tab suggestions, but has no single switch for everything. VS Code (OSS) bundles no Copilot, so there is no built-in AI to hide, and its chat view can be turned off in settings.",
+        note: "Zed has one setting to hide its AI tools. Cursor lets you turn off Tab suggestions, but has no single switch for everything. In VS Code (OSS), you can turn off the chat view in settings.",
         sources: [
           "https://docs.grok.com/build/agents-window/help/ai-features/tab",
           "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",
@@ -396,8 +396,9 @@ export const cursor: GuideData = {
       {
         id: "browser",
         name: "Works in a browser",
+        tested: [0],
         values: ["partial", "verified", "missing"],
-        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Cursor’s website lets you start agents and check their work from any device, but the editor itself is a desktop app. So is Zed.",
+        note: "You can host code-server yourself to use VS Code (OSS) in a browser. Cursor’s website asked us to upgrade to use cloud agents on a free account. The Cursor and Zed editors are desktop apps.",
         sources: [
           "https://docs.grok.com/build/agents-window/cloud-agent",
           "https://github.com/coder/code-server",

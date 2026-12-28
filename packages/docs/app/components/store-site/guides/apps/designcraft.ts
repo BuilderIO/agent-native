@@ -285,7 +285,7 @@ export const designcraft: AppGuide = {
     "epub-books":
       "Both apps export EPUB. In DesignCraft, both chapters appeared in the contents once we marked headings as h1, enabled Split Document and split by export tags. In DesignCraft, fixed pages export as pictures rather than live text.",
     "contents-indexes-and-multi-file-books":
-      "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book.",
+      "In DesignCraft 0.22.0 in Agent-Native, we couldn’t combine documents into a book. New Book said it needed a file system, and Open showed no file picker.",
     "personalized-copies-from-a-spreadsheet":
       "For personalized letters, use InDesign. In the version of DesignCraft you install here, Data Merge opened but we couldn’t choose an address list.",
     "indesign-plug-ins-and-scripts":

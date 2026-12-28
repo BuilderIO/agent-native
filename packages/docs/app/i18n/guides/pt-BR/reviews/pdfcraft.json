@@ -81,16 +81,16 @@
       "t": "**Alterar uma palavra pode mover uma lista inteira.** Marcadores e recuos se deslocaram em uma página após uma edição de uma palavra. O PdfCraft também avisa que a exportação para Word perde o layout."
     },
     "rev:pdfcraft:v.bad[2]": {
+      "h": "4fd090295922",
+      "t": "**Salvar muitas páginas pode falhar sem aviso.** Na versão web do PdfCraft, salvar as páginas 100 a 300 de um PDF de 600 páginas não gerou arquivo nem erro."
+    },
+    "rev:pdfcraft:v.bad[3]": {
       "h": "b13e80e2f59d",
       "t": "**Imprimir exige uma etapa extra no Agent-Native.** Print abre um PDF no visualizador de PDF do seu computador. Escolha Print lá, ou use a caixa de diálogo de impressão do Chrome se estiver trabalhando no navegador."
     },
-    "rev:pdfcraft:v.bad[3]": {
+    "rev:pdfcraft:v.bad[4]": {
       "h": "e13702d686f7",
       "t": "**Tamanho de papel e cor podem sair errados.** Usuários relataram A3 em vez de A4 e páginas coloridas com escala de cinza selecionada."
-    },
-    "rev:pdfcraft:v.bad[4]": {
-      "h": "b0fa578969d2",
-      "t": "**A ferramenta de linha de comando sobrescreve seu original por padrão.** Informe um novo nome de arquivo se quiser deixar o PDF-fonte intacto."
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
@@ -643,6 +643,10 @@
     "rev:pdfcraft:quickTake": {
       "h": "f85201d4a444",
       "t": "Use o **PdfCraft** para organizar páginas e preencher formulários. Escolha outra ferramenta para tarjar informações sensíveis."
+    },
+    "rev:pdfcraft:v.bad[5]": {
+      "h": "b0fa578969d2",
+      "t": "**A ferramenta de linha de comando sobrescreve seu original por padrão.** Informe um novo nome de arquivo se quiser deixar o PDF-fonte intacto."
     }
   }
 }

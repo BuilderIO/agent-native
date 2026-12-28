@@ -1828,7 +1828,7 @@ it.each([
     "excel",
     "D",
     // oracle-change: The Excel test now times GridCraft’s web edition.
-    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.",
+    "GridCraft’s speed grade comes from our test against Excel. Its web edition also ran in our separate test against Google Sheets. This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.",
   ],
 ] as const)(
   "links the %s speed grade to its original test",
@@ -2345,6 +2345,61 @@ it("names Firefox in the Chrome Quick take and counts bookmark imports", () => {
     }
   }
 });
+
+it.each(DOCS_LOCALES)(
+  "keeps the folder copy scope in the compatibility cell, preview and panel in %s",
+  async (locale) => {
+    const guide = alternatives.find((g) => g.slug === "finder");
+    assert(guide);
+    const scores = guideScores(guide);
+    for (const [id, passed] of [
+      ["rustyfiles", "10"],
+      ["mucommander", "0"],
+    ] as const) {
+      const app = [
+        ...guide.apps,
+        ...(alternativesGuide("finder")?.outside ?? []),
+      ].find((a) => a.id === id);
+      assert(app, id);
+      const row = scores.rows.find((r) => r.id === app.id);
+      assert(row, id);
+      const product = appGrades(
+        app,
+        app.name,
+        row,
+        scores.fieldwork,
+        "reports-" + app.id,
+      );
+      const products = [product];
+      const messages = await loadDocsMessages(locale);
+      assert(messages);
+      const expected = messages.grades.folderCopyCount
+        .replace("{{passed}}", passed)
+        .replace("{{total}}", "10");
+      const panel = gradePanels({ product, products }).find(
+        (p) => p.label === "Compatibility",
+      )?.panel;
+      const view = testingRender(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <GradeTable products={products} />
+          <PreviewGrades product={product} products={products} />
+          <section>{panel}</section>
+        </AgentNativeI18nProvider>,
+      );
+      expect(
+        view.getAllByText(expected).filter((el) => el.closest(".sr-only")),
+      ).toHaveLength(2);
+      expect(view.container.querySelector("section")?.textContent).toContain(
+        expected,
+      );
+      view.unmount();
+    }
+  },
+);
 
 it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
   "keeps the localized save scope in the compatibility cell, preview and panel in %s",

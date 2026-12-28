@@ -69,8 +69,8 @@
       "t": "**標題可以保留透明背景。** 從命令列匯出的 ProRes 4444 能在其他片段上方保持透明，不過我們還沒有在 您在此安裝的版本中試過。"
     },
     "rev:effectcraft:v.bad[0]": {
-      "h": "c8a63ee32250",
-      "t": "**MP4 匯出失敗。** 在 您在此安裝的版本中，每次嘗試 H.264 匯出都失敗；ProRes 可以運作，不過檔案大得多。"
+      "h": "2082479d0222",
+      "t": "**先測試一段短片匯出。** EffectCraft 0.26.0 在 Mac 的 Chrome 中匯出了一段 12 秒的 1080p MP4。先前三次嘗試都失敗了。"
     },
     "rev:effectcraft:v.bad[1]": {
       "h": "a0649cde7dc2",
@@ -133,8 +133,8 @@
       "t": "這個數字來自第一次測試，當時我們重新選取了不見的片段。看到結果後，我們又測試了一次，這次沒有重新選取不見的片段。"
     },
     "rev:effectcraft:method[12][0]": {
-      "h": "a48e0b3c19d8",
-      "t": "我們根據 EffectCraft 的說明文件和原始碼檢查其功能。在 M4 Mac mini 上，我們使用網頁版（0.26.0）測試 H.264 輸出：在 macOS 26.6.2 上手動測試一次，在 27.0.1 上用指令碼測試兩次。"
+      "h": "ec3602396bbf",
+      "t": "我們根據 EffectCraft 的說明文件和原始碼檢查其功能。在 M4 Mac mini 上，我們使用網頁版（0.26.0）測試 H.264 輸出：在 macOS 26.6.2 上手動測試一次，在 27.0.1 上用指令碼測試兩次。這三次嘗試都失敗了。在稍後的 Chrome 測試中，我們關閉了閒置影格快取，渲染佇列成功產出一段 12 秒、15 Mbps 的 H.264 影片。全部 300 個影格都成功解碼。"
     },
     "rev:effectcraft:method[13][0]": {
       "h": "0ba78dbd829a",
@@ -345,8 +345,8 @@
       "t": "EffectCraft 能在瀏覽器中使用嗎？"
     },
     "rev:effectcraft:qa[1][1]": {
-      "h": "0d27e0187421",
-      "t": "**可以。您在此安裝的就是瀏覽器版本。** 我們在那裡每次嘗試 H.264 MP4 匯出都失敗，而 ProRes 可以運作。"
+      "h": "afd1530495c6",
+      "t": "**可以。** EffectCraft 0.26.0 在 Mac 的 Chrome 中匯出了一段 12 秒的 1080p MP4。先前三次嘗試都失敗了。ProRes 也可以運作。"
     },
     "rev:effectcraft:qa[1][2]": {
       "h": "0b40b9281ccb",
@@ -405,8 +405,8 @@
       "t": "EffectCraft 內建綠幕去背工具。"
     },
     "rev:effectcraft:note:mp4": {
-      "h": "b99497eaf9b1",
-      "t": "在 您在此安裝的版本中，我們每次嘗試匯出 H.264 MP4 都失敗。"
+      "h": "a1d8cc3f2571",
+      "t": "EffectCraft 0.26.0 在 Mac 的 Chrome 中匯出了一段 12 秒的 1080p MP4。先前三次嘗試都失敗了。"
     },
     "rev:effectcraft:note:mattes": {
       "h": "6509470e55db",
@@ -521,8 +521,8 @@
       "t": "一部關於 Arctic Norway 的影片在 EffectCraft 中開啟。文字 Arctic Norway 在覆蓋著白雪的河面上逐字浮現，下方較小的文字行隨之淡入，隨後播放頭回到起點。"
     },
     "rev:effectcraft:quickTake": {
-      "h": "846bca7f3c77",
-      "t": "在 **EffectCraft** 網頁版中製作動畫標題時，請為大型 ProRes 檔案預留空間。MP4 匯出可能會失敗。"
+      "h": "a565e6e3a9de",
+      "t": "**EffectCraft** 在 Mac 上匯出了一段短 MP4，但重新連結素材後，回到 After Effects 可能會出現色條。"
     }
   }
 }

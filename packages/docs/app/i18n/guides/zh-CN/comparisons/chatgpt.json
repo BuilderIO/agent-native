@@ -5,8 +5,8 @@
       "t": "**离开 ChatGPT 不等于从空白聊天记录开始。** 你更愿意在自己的笔记本上运行下一场对话，还是让别人托管？"
     },
     "alt:chatgpt:quickTake": {
-      "h": "4c2f21bd045e",
-      "t": "**Open WebUI** 用自己的服务器、记忆和定时提示。**Jan** 用无需服务器的本地模型。**ChatGPT** 用图像、实时视频和手机应用。"
+      "h": "f2f1222e2494",
+      "t": "**Open WebUI** 适合自有服务器、记忆和定时提示。**Jan** 适合无需服务器的本地模型。**Gemini** 适合免登录快速文字提问。**ChatGPT** 适合图像、实时视频和手机应用。"
     },
     "alt:chatgpt:overview": {
       "h": "e7de0c28406c",
@@ -739,6 +739,38 @@
     "cmp:chatgpt:speed[Open WebUI]": {
       "h": "5ec5824b87f1",
       "t": "该评分针对与 ChatGPT 比较的草稿编辑。与 Jan 的已保存聊天测试使用了不同的 Mac 和不同的任务。"
+    },
+    "orig:chatgpt:ch[1].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:chatgpt:ch[3].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:chatgpt:ch[1].fit": {
+      "h": "f8056a0c6fb5",
+      "t": "适合在免费托管聊天中创建文件或运行代码。它不是开源软件"
+    },
+    "orig:chatgpt:ch[1].src": {
+      "h": "cc78c77260ce",
+      "t": "Claude 定价"
+    },
+    "orig:chatgpt:ch[2].fit": {
+      "h": "924664657f7e",
+      "t": "使用 Microsoft 账户即可在一定限额内免费聊天，非开源"
+    },
+    "orig:chatgpt:ch[3].fit": {
+      "h": "2e8354e46825",
+      "t": "适合在自己的电脑上运行模型，家用和工作均免费，应用本身非开源"
+    },
+    "orig:chatgpt:ch[3].src": {
+      "h": "15ac130efe5c",
+      "t": "LM Studio 免费使用说明"
+    },
+    "orig:chatgpt:ch[4].fit": {
+      "h": "6ab59ef1b36b",
+      "t": "适合无需账户即可在本地设备上运行的免费开源桌面应用"
     }
   }
 }

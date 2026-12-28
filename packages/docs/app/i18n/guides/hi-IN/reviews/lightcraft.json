@@ -365,8 +365,8 @@
       "t": "**Lightroom catalog लाने के लिए Mac app का उपयोग करें।** Web app catalog import नहीं कर सका और न ही कोई preset file चुन सका, और बड़े RAW exports बार-बार crash हुए।\n\nसाइड-बाय-साइड सूर्योदय तुलना में Mac app दिखाई देता है। Library backup वाला संदेश web app से आया है।"
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Agent-Native संस्करण में क्या अंतर है"
+      "h": "ad5ba8b6faee",
+      "t": "LightCraft का डेस्कटॉप ऐप डाउनलोड करें"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",

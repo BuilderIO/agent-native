@@ -32,7 +32,13 @@ export const word: OriginalGuide = {
   ],
   plans:
     "Microsoft 365 Personal includes desktop Word and costs $9.99 a month or $99.99 a year for one person in the US. **Word for the web is free with a Microsoft account.**",
-  choices: [],
+  choices: [
+    {
+      name: "Google Docs",
+      href: "https://workspace.google.com/products/docs/",
+      fit: "for free live editing in a browser; it isn’t open source",
+    },
+  ],
   guideLink: "Compare free Microsoft Word alternatives",
   performance: wordPerformance,
   studies: [

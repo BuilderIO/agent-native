@@ -120,17 +120,17 @@ it("uses each Excel file result on the guide and the reviews", () => {
   );
 });
 
-it("keeps the Excel round trip separate from opening files on the Google Sheets guide", () => {
-  // oracle-change: GridCraft opened eight of ten workbooks correctly. Its Excel round trip used twenty.
+it("grades GridCraft’s files from the Excel round trip on the Google Sheets guide", () => {
+  // oracle-change: GridCraft now has one file grade on both pages, from the twenty-workbook Excel test.
   const row = rowsFor("google-sheets").find((item) => item.id === "gridcraft");
   assert(row);
   const { compatibility, values } = guideScore(row);
   expect(compatibility).toMatchObject({
-    passed: 8,
-    total: 10,
-    detail: expect.stringContaining("opening only"),
+    passed: 6,
+    total: 20,
+    detail: expect.stringContaining("Excel workbooks"),
   });
-  expect(values[1]).toBe(80);
+  expect(values[1]).toBe(30);
 });
 
 const siteUrl = "https://www.agent-native.com";
@@ -152,7 +152,7 @@ async function guideHtml(slug: string) {
 it("says beside GridCraft’s speed grade which edition we timed", async () => {
   // oracle-change: The Excel test now times GridCraft’s web edition.
   const note =
-    "This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables. Update Agent-Native Desktop to 0.2.2395 or later before pasting large tables. In older versions, Command-V can leave out most of the rows without showing an error.";
+    "This grade covers opening, pasting and saving in GridCraft’s web edition. It leaves out recalculating, filtering, sorting and PivotTables.";
   const review = reviewFor("gridcraft");
   assert.isDefined(review);
   const guide = await guideHtml("excel");

@@ -65,8 +65,8 @@
       "t": "**Du kannst dieselbe Einrichtung auf mehreren Geräten nutzen.** Wenn du code-server selbst hostest, kannst du von einem anderen Laptop oder einem iPad mit Tastatur auf deine Tools zugreifen."
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**Du kannst den Editor selbst anpassen.** Coder veröffentlicht den Quellcode von code-server. So kannst du ihn ändern und deine eigene Version hosten."
+      "h": "dff21d1d6f00",
+      "t": "**Du kannst den Editor selbst anpassen.** Coder, der Hersteller von code-server, veröffentlicht den Quellcode, sodass du ihn anpassen und deine eigene Kopie hosten kannst."
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",

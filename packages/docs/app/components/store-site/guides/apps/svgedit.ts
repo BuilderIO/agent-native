@@ -93,7 +93,7 @@ export const svgedit: AppGuide = {
     "**SVG-Edit handles small repairs** to shapes, curves, text, layers and gradients. Use VectorCraft or Illustrator if you need to cut one shape out of another, trace a picture or work on several artboards.",
   performance: illustratorPerformance.summary,
   compatibility: {
-    heading: "Can SVG-Edit open an Illustrator file?",
+    heading: "Do Illustrator drawings survive as SVG?",
     table: {
       rowLabel: "What you bring",
       takeaway:

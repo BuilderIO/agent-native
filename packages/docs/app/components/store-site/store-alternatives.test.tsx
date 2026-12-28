@@ -1267,7 +1267,8 @@ it.each(["tinypng", "lucidchart", "miro", "outlook"])(
     ).toBe(slug === "miro");
     expect(
       screenshots.some((shot) =>
-        shot.includes("outlook-16.118-inbox-2026-12-28.jpg"),
+        // oracle-change: The new Outlook capture shows a full inbox and an open message.
+        shot.includes("northpier-inbox.png"),
       ),
     ).toBe(slug === "outlook");
     // oracle-change: Excalidraw opens both guides with the first picture of its clip.
@@ -1665,9 +1666,8 @@ for (const { slug, names, sources } of [
     names: ["Hex", "Handy", "OpenWhispr"],
     sources: [
       "/issues/4027",
-      ...[44899087, 48548002, 50898156, 47225335, 50052237].map(
-        (id) => "item?id=" + id,
-      ),
+      // oracle-change: The single-speaker error rate from a competitor was removed.
+      ...[44899087, 50898156, 47225335, 50052237].map((id) => "item?id=" + id),
     ],
   },
 ]) {

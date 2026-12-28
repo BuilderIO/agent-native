@@ -285,8 +285,8 @@
       "t": "هل يستطيع HyperFrames تصدير عنوان بخلفية شفافة؟"
     },
     "rev:hyperframes:qa[3][1]": {
-      "h": "06644c8444ec",
-      "t": "**نعم، بصيغة MOV أو WebM.** اترك الخلفية فارغة، واختر MOV إذا كنت ستستخدمه في Premiere Pro أو Final Cut Pro أو DaVinci Resolve.\n\nيملأ MP4 الخلفية. لم نجرّب التصدير بأنفسنا إلا بصيغة MP4."
+      "h": "14b46dc1eacd",
+      "t": "**نعم، بصيغة MOV أو WebM.** اترك الخلفية فارغة، واختر MOV إذا كنت ستستخدمه في Premiere Pro أو Final Cut Pro أو DaVinci Resolve.\n\nيملأ MP4 الخلفية."
     },
     "rev:hyperframes:qa[3][2]": {
       "h": "33d427a3b2a4",

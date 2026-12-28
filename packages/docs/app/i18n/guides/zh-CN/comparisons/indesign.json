@@ -441,8 +441,8 @@
       "t": "**长书、大表格和团队审阅方面，InDesign 占优。** 三款都能应付日常排版工作。\n\nDesignCraft 的 Linux 应用和命令行工具都能打开 .indd 文件。我们的 PDF/X 结果仅涵盖命令行工具。我们没有在 Get 安装的网页版中测试这两项。"
     },
     "cmp:indesign:takeaway": {
-      "h": "379800b596d2",
-      "t": "**如果客户需要把可编辑的 .indd 文件传回，就保留 InDesign。** 它处理长篇书籍、目录和团队审阅的工具也让它成为日常制作的更稳妥选择。\n\n做新的印刷作品可选用 Scribus。它支持印厂常用的三种 PDF/X 标准。\n\n想用熟悉的方式排版文章、制作简单电子书或恢复旧 .indd 文件，可以试试 DesignCraft，不过它仍是 pre-alpha 版本，导入的文字可能会丢失。"
+      "h": "13c4ed159197",
+      "t": "**如果客户需要把可编辑的 .indd 文件传回，就保留 InDesign。** 它处理长篇书籍、目录和团队审阅的工具也让它成为日常制作的更稳妥选择。\n\n做新的印刷作品可选用 Scribus。它支持印厂常用的三种 PDF/X 标准。它得分偏低部分是因为打开 InDesign 文件的效果不佳，但这对新建任务来说影响不大。\n\n想用熟悉的方式排版文章、制作简单电子书或恢复旧 .indd 文件，可以试试 DesignCraft，不过它仍是 pre-alpha 版本，导入的文字可能会丢失。"
     },
     "cmp:indesign:method": {
       "h": "b84bd846c746",
@@ -501,8 +501,8 @@
       "t": "IDML 是在这两款应用之间迁移版式时使用的交换格式。DesignCraft 的开发者表示，真实文件的往返转换效果尚未得到验证，而且 DesignCraft 打开 IDML 文件时会删除尾注。Scribus 可以导入 IDML，但无法再保存为 IDML。"
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "08fc44c3722a",
-      "t": "DesignCraft 可以将章节合并成一本书，并生成一个目录，但无法为整本书创建一个索引。Scribus 可以生成目录，但其稳定版数据表中没有列出索引功能。我们在其数据表中也没有找到多文件书籍同步功能。"
+      "h": "1c79bb1ff228",
+      "t": "在 Agent-Native 中的 DesignCraft 0.22.0 中，我们无法将文档合并成一本书。New Book 提示需要文件系统，而 Open 没有显示文件选择器。Scribus 可以生成目录，但其稳定版数据表中没有列出索引功能。我们在其数据表中也没有找到多文件书籍同步功能。"
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",
@@ -613,8 +613,8 @@
       "t": "Affinity 怎么样？"
     },
     "cmp:indesign:qa[4][1]": {
-      "h": "1269e7bb9992",
-      "t": "它是一款打磨成熟的设计应用，可免费下载，但它的代码并未公开。本指南介绍的是开源应用。"
+      "h": "feca5a80826b",
+      "t": "它免费且可导入 IDML 文件，但代码并未公开，因此这里未对其评分。"
     },
     "cmp:indesign:qa[4][2]": {
       "h": "5a2e54bbcb99",
@@ -631,6 +631,10 @@
     "cmp:indesign:add[0].scope": {
       "h": "d65fa2873ae4",
       "t": "每项任务三轮的中间时间 · Mac · 2026年12月27日"
+    },
+    "orig:indesign:ch[0].fit": {
+      "h": "c78f3ea4e761",
+      "t": "适合免费进行页面排版并导入 InDesign 的 IDML 文件（如果你不介意闭源）。需要免费的 Canva 账户"
     }
   }
 }

@@ -57,8 +57,8 @@
       "t": "在 **Kdenlive** 里完成一部影片，比把一个客户能在 Premiere 里重新打开的项目交给他更容易。"
     },
     "rev:kdenlive:v.good[0]": {
-      "h": "900e4354a47f",
-      "t": "**它涵盖整个剪辑流程。** 你可以在一款免费的应用中修剪素材、切换摄像机、平衡色彩、添加字幕和混音。没有任何功能需要付费版本才能使用。"
+      "h": "5e64e2cf4985",
+      "t": "**它涵盖整个剪辑流程。** 你可以在一款免费的应用中修剪素材、切换摄像机、平衡色彩和混音。没有任何功能需要付费版本才能使用。"
     },
     "rev:kdenlive:v.good[1]": {
       "h": "96915c3b2bd4",
@@ -381,8 +381,8 @@
       "t": "Kdenlive 不用绿幕也能抠出人物吗？"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2870e5f181b2",
-      "t": "**可以，使用名为 Object Mask 的工具。**点击人物或在人物周围画框，即可选中需要生成遮罩的区域。"
+      "h": "4ff448e68dc6",
+      "t": "**理论上可以，使用名为 Object Mask 的工具。** 我们在 Mac 上未能完成其配置。该工具原本设计用于点击人物或在人物周围画框。"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",

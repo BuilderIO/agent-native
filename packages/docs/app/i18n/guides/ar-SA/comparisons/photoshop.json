@@ -457,16 +457,16 @@
       "t": "ملصق Riviera مع الطبقات نفسها في Photoshop"
     },
     "orig:photoshop:ch[0].fit": {
+      "h": "ac90e3857fc0",
+      "t": "لتعديل ملف PSD وتسليم صورة نهائية. تحوّل النص الوحيد القابل للتحرير في ملصقنا إلى بكسلات عندما أعدنا تصديره إلى PSD. يتوفر Affinity مجانًا للأفراد، وهو مغلق المصدر ويتطلب حساب Canva. ويحتاج الذكاء الاصطناعي التوليدي إلى خطة مدفوعة"
+    },
+    "orig:photoshop:ch[1].fit": {
       "h": "3ef03d63a654",
       "t": "للتعديل في المتصفح دون تثبيت أي شيء"
     },
-    "orig:photoshop:ch[1].fit": {
-      "h": "71358098e51e",
-      "t": "للرسم والتلوين الرقمي"
-    },
     "orig:photoshop:perf.summary": {
-      "h": "6067ec3fa046",
-      "t": "**فتح Compositor ملف PSD كبيرًا وحفظ صورة PNG قبل Photoshop** على جهاز Mac. وفي اختبار آخر على Mac بملف أصغر، كان Photoshop الأسرع بينه وبين GIMP وPhotoCraft."
+      "h": "4fcb925bd71a",
+      "t": "**فتح Compositor ملف PSD كبيرًا وحفظ صورة PNG قبل Photoshop** على جهاز Mac. وفي اختبار آخر على Mac بملف أصغر، تفوّق Photoshop على GIMP وPhotoCraft."
     },
     "orig:photoshop:perf.scope": {
       "h": "b5b2bf470a5c",
@@ -787,6 +787,10 @@
     "cmp:photoshop:add[1].gn[Compositor]": {
       "h": "3125940ea1ef",
       "t": "تشمل هذه المقارنة فتح ملف PSD كبير وحفظ PNG وتغيير حجمه في Compositor وPhotoshop على جهاز Mac واحد."
+    },
+    "orig:photoshop:ch[2].fit": {
+      "h": "71358098e51e",
+      "t": "للرسم والتلوين الرقمي"
     }
   }
 }

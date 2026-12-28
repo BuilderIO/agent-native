@@ -81,16 +81,16 @@
       "t": "**Das Ändern eines Wortes kann eine ganze Liste verschieben.** Aufzählungszeichen und Einzüge verschoben sich auf einer Seite nach einer Bearbeitung mit einem Wort. PdfCraft warnt außerdem, dass der Word-Export das Layout verliert."
     },
     "rev:pdfcraft:v.bad[2]": {
+      "h": "4fd090295922",
+      "t": "**Das Speichern vieler Seiten kann stillschweigend fehlschlagen.** In der Webversion von PdfCraft lieferte das Speichern der Seiten 100–300 einer 600-seitigen PDF weder eine Datei noch eine Fehlermeldung."
+    },
+    "rev:pdfcraft:v.bad[3]": {
       "h": "b13e80e2f59d",
       "t": "**Das Drucken erfordert in Agent-Native einen zusätzlichen Schritt.** Print öffnet eine PDF in Ihrem PDF-Viewer. Wählen Sie dort Print, oder verwenden Sie den Druckdialog von Chrome, wenn Sie im Browser arbeiten."
     },
-    "rev:pdfcraft:v.bad[3]": {
+    "rev:pdfcraft:v.bad[4]": {
       "h": "e13702d686f7",
       "t": "**Papiergröße und Farbe können falsch herauskommen.** Nutzer haben A3 statt A4 und Farbseiten mit gewählter Graustufenoption gemeldet."
-    },
-    "rev:pdfcraft:v.bad[4]": {
-      "h": "b0fa578969d2",
-      "t": "**Das Kommandozeilenwerkzeug überschreibt standardmäßig dein Original.** Übergib einen neuen Dateinamen, wenn du die Quell-PDF unberührt lassen willst."
     },
     "rev:pdfcraft:win.alt": {
       "h": "9d671fbf382f",
@@ -643,6 +643,10 @@
     "rev:pdfcraft:quickTake": {
       "h": "f85201d4a444",
       "t": "Nutze **PdfCraft** zum Sortieren von Seiten und Ausfüllen von Formularen. Wähle zum Schwärzen sensibler Informationen ein anderes Werkzeug."
+    },
+    "rev:pdfcraft:v.bad[5]": {
+      "h": "b0fa578969d2",
+      "t": "**Das Kommandozeilenwerkzeug überschreibt standardmäßig dein Original.** Übergib einen neuen Dateinamen, wenn du die Quell-PDF unberührt lassen willst."
     }
   }
 }

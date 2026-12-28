@@ -5,8 +5,8 @@
       "t": "**Renommez une colonne dans drawDB et un index peut toujours pointer vers l’ancien nom**, même après l’enregistrement."
     },
     "alt:dbdiagram-io:quickTake": {
-      "h": "ecb7c718a933",
-      "t": "**dbdiagram.io** pour petites équipes, VS Code et publication. **drawDB** pour taper seul avec SQL gratuit. **ChartDB** pour des flux SQL en entrée et sortie."
+      "h": "f90698e643b0",
+      "t": "**dbdiagram.io** pour petites équipes, VS Code et publication. **drawDB** pour de nouveaux schémas que vous saisissez en DBML et exportez en SQL gratuitement. **ChartDB** pour des flux SQL en entrée et sortie."
     },
     "alt:dbdiagram-io:overview": {
       "h": "6e973454ad56",
@@ -421,16 +421,16 @@
       "t": "**Une chaîne vide et l’absence de valeur par défaut sont des réglages différents.** Dans notre fichier DBML d’exemple, l’édition drawDB installée par Agent-Native a supprimé une valeur par défaut vide sur une colonne de texte. Elle a conservé une valeur non vide dans une seconde copie."
     },
     "orig:dbdiagram-io:st:drawdb-empty-default.img[0].alt": {
-      "h": "e55dc00f55a3",
-      "t": "Notre petite table de livres fictive dans la version de drawDB que vous installez ici, avec les paramètres de la colonne note ouverts et le champ Default vide"
+      "h": "df51fd741ffd",
+      "t": "Notre petite table de livres fictive dans l’édition de drawDB installée par Get, avec les paramètres de la colonne note ouverts et le champ Default vide"
     },
     "cmp:dbdiagram-io:gridIntro": {
       "h": "434699b192af",
       "t": "**Les deux éditeurs gratuits vous permettent de regrouper les tables.** dbdiagram.io réserve les groupes à une formule payante, mais celle-ci peut coûter moins cher pour une petite équipe qui travaille ensemble."
     },
     "cmp:dbdiagram-io:takeaway": {
-      "h": "a19a2eaa4c5a",
-      "t": "Passez à drawDB si vous concevez des bases de données seul en tapant du DBML, si vous voulez du SQL sans vous inscrire, ou si vous aimez mélanger saisie et clics. Il redessine au fur et à mesure de votre saisie. **La plupart de nos diagrammes ont perdu quelque chose après un renommage, donc gardez votre DBML d'origine à côté de la copie.**\n\nPassez à ChartDB si vous partez de fichiers SQL ou d'une base de données en ligne et voulez du SQL en sortie. Il importe des fichiers SQL, du DBML et le résultat d'une requête dans votre base de données, et il réécrit du SQL sans compte. Certains de nos modèles DBML ne se sont pas ouverts du tout. Vous pouvez ajouter des tables, des zones et des notes à la souris.\n\nRestez avec dbdiagram.io si vous travaillez sur des diagrammes avec quelques collègues, si vous gardez des fichiers DBML dans VS Code, ou si vous publiez de la documentation à partir du même texte. Pour un petit groupe, un compte payant là-bas peut coûter moins qu'un siège drawDB pour tout le monde.\n\nVous hésitez ? Importez un vrai diagramme dans drawDB ou ChartDB. Aucun des deux ne requiert de compte pour le découvrir."
+      "h": "f51a7b16349d",
+      "t": "Passez à drawDB si vous concevez des bases de données seul en tapant du DBML, si vous voulez du SQL sans vous inscrire, ou si vous aimez mélanger saisie et clics. Il redessine au fur et à mesure de votre saisie. Beaucoup de fichiers dbdiagram.io ne s'y sont pas ouverts, alors essayez d'abord le vôtre. **La plupart de nos diagrammes ont perdu quelque chose après un renommage, donc gardez votre DBML d'origine à côté de la copie.**\n\nPassez à ChartDB si vous partez de fichiers SQL ou d'une base de données en ligne et voulez du SQL en sortie. Il importe des fichiers SQL, du DBML et le résultat d'une requête dans votre base de données, et il réécrit du SQL sans compte. Certains de nos modèles DBML ne se sont pas ouverts du tout. Vous pouvez ajouter des tables, des zones et des notes à la souris.\n\nRestez avec dbdiagram.io si vous travaillez sur des diagrammes avec quelques collègues, si vous gardez des fichiers DBML dans VS Code, ou si vous publiez de la documentation à partir du même texte. Pour un petit groupe, un compte payant là-bas peut coûter moins qu'un siège drawDB pour tout le monde.\n\nVous hésitez ? Importez un vrai diagramme dans drawDB ou ChartDB. Aucun des deux ne requiert de compte pour le découvrir."
     },
     "cmp:dbdiagram-io:method": {
       "h": "aa1c4c296221",

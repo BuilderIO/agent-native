@@ -5,8 +5,8 @@
       "t": "**ファイルのどちらのバージョンを残すべきでしょうか？** VS Code はマージ時に競合の両側を結果の上に表示します。"
     },
     "alt:vs-code:quickTake": {
-      "h": "4580a0a2b877",
-      "t": "**VS Code** はカタログの大きさ、Copilot、Live Share、ノートブック向け。**VS Code (OSS)** は組み込み Copilot なしの Open VSX エージェント向け。**Zed** は速度、Vim、ライブコラボレーション向け。"
+      "h": "6600b1a6bd85",
+      "t": "**VS Code** はカタログの大きさ、Copilot、Live Share、ノートブック向け。**VS Code (OSS)** は Open VSX エージェント向け。**Zed** は速度、Vim、ライブコラボレーション向け。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -225,8 +225,8 @@
       "t": "VSCodium とはどう違いますか？"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "0e487ca45e27",
-      "t": "**Apps & Mods にある VS Code (OSS) は Agent-Native 内で開き、VSCodium は独立したウィンドウで開きます。** どちらも VS Code のオープンなコアをもとに作られています。"
+      "h": "3c39192aaaa0",
+      "t": "**Apps & Mods にあるバージョンは Coder の code-server で、Agent-Native 内で開きます。VSCodium は独立したウィンドウで開きます。** どちらも VS Code のオープンなコアをもとに作られています。"
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -733,12 +733,12 @@
       "t": "VS Code (OSS) でも実行できますが、Microsoft のマーケットプレイスではなく、Open VSX というオープンなカタログから入手します。人気の拡張機能の大半がそろっています。Zed では実行できません。Cursor も Open VSX を利用し、一部の Microsoft 製拡張機能を独自のものに置き換えています。"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "3d60bd33d491",
-      "t": "VS Code には Copilot が含まれています。Zed と Cursor にはそれぞれ独自のエージェントがあります。VS Code (OSS) には Copilot が含まれていません。Microsoft は Copilot のバックエンドサービスをオープンソースにしておらず、OSS 版にはそれらを使うための Microsoft サインイン機能もありません。"
+      "h": "fca0bc088688",
+      "t": "VS Code には Copilot が含まれています。Zed と Cursor にはそれぞれ独自のエージェントがあります。Get でインストールされる VS Code (OSS) 版で Copilot が動作するかどうかは確認できませんでした。"
     },
     "cmp:vs-code:row:predictions.note": {
-      "h": "47b725dcec29",
-      "t": "VS Code では Copilot が次の編集内容を提案します。Zed ではプロバイダーを選べます。Cursor Tab でも同じことができ、ファイルをまたいだ提案にも対応しています。VS Code (OSS) には Copilot がないため、独自の編集候補機能もありません。"
+      "h": "99c9c20102a4",
+      "t": "VS Code では Copilot が次の編集内容を提案します。Zed ではプロバイダーを選べます。Cursor Tab でも同じことができ、ファイルをまたいだ提案にも対応しています。VS Code (OSS) でこれらが提供されているかどうかは確認できませんでした。"
     },
     "cmp:vs-code:row:tests.note": {
       "h": "84914aacfa3c",
@@ -821,8 +821,8 @@
       "t": "VS Code、VS Code (OSS)、Zed では、Ollama などのツールを使って自分のマシンで実行しているモデルを利用できます。VS Code (OSS) の場合、モデルが実行されるのはエディターをホストしているコンピューターです。無料の Cline 拡張機能を使って接続します。Cline は Cursor でも使えます。"
     },
     "cmp:vs-code:row:ai-off.note": {
-      "h": "1c532545612f",
-      "t": "VS Code と Zed には、組み込みの AI ツールを非表示にする設定があります。VS Code (OSS) には Copilot が含まれていないため、非表示にする組み込み AI はありません。設定でチャット表示をオフにできます。Cursor では Tab の候補表示をオフにできます。"
+      "h": "efb836a2ce05",
+      "t": "VS Code と Zed には、それぞれ組み込みの AI ツールを非表示にする設定が 1 つあります。VS Code (OSS) では設定でチャット表示をオフにできます。Cursor では Tab の候補表示をオフにできます。"
     },
     "cmp:vs-code:row:browser.note": {
       "h": "9bdc16054579",

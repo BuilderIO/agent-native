@@ -33,16 +33,16 @@
       "t": "**有离线选项。** tldraw 说其免费桌面应用不需账户就能用你电脑上的文件。"
     },
     "alt:tldraw:orig.rev.bad[0]": {
+      "h": "48e4683682d7",
+      "t": "**上线产品需要许可证密钥**，即使是业余项目也不例外。Excalidraw 的 MIT 许可证没有这项规定。"
+    },
+    "alt:tldraw:orig.rev.bad[1]": {
       "h": "3b79214ff58e",
       "t": "**浏览器保存的图形可能会在注册时消失。** 一位用户报告，加入 tldraw 云服务时，浏览器存储中的文件丢失了。"
     },
-    "alt:tldraw:orig.rev.bad[1]": {
+    "alt:tldraw:orig.rev.bad[2]": {
       "h": "e1fdcdef8923",
       "t": "**想重访的白板请加书签。** 一位用户忘给项目加书签，不得不搜浏览器历史。"
-    },
-    "alt:tldraw:orig.rev.bad[2]": {
-      "h": "7cc62d31d043",
-      "t": "**调色板是固定的。** 如果图需要公司确切颜色，Excalidraw 让你输入颜色代码。"
     },
     "alt:tldraw:orig.rev.q[0].text": {
       "h": "f0eec77a2590",
@@ -731,6 +731,10 @@
     "alt:tldraw:app:affine.slides[1].alt": {
       "h": "abc038f33861",
       "t": "AFFiNE 里一页叫“春季画册计划”，有清单、一张小价格表和一张老巴士照片"
+    },
+    "alt:tldraw:orig.rev.bad[3]": {
+      "h": "7cc62d31d043",
+      "t": "**调色板是固定的。** 如果图需要公司确切颜色，Excalidraw 让你输入颜色代码。"
     }
   }
 }

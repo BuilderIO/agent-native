@@ -7,7 +7,7 @@ const koKR = {
     intro:
       "지금 쓰는 앱을 어떤 앱으로 바꿀 수 있을까요? 기능과 지원 파일 형식을 비교하고 작업 방식이 어떻게 달라지는지 살펴보세요.",
     linkTitle: "{{product}} 대안",
-    hub: "오픈 소스 대안",
+    hub: "무료 대안",
     title: "{{product}} 대체 오픈 소스 앱",
     compareApps: "앱 비교",
     guideTitle: "2027년 {{product}} 무료 대체 앱 추천",
@@ -4733,6 +4733,8 @@ const koKR = {
     levelFullSource: "전체 소스",
     levelExtensions: "확장 프로그램",
     levelSettings: "설정",
+    oneNoteImportUnavailable:
+      "Agent-Native의 NoteCraft에서 OneNote 파일을 가져올 수 없었습니다.",
     noImport: "열기만 테스트 · 가져오기는 하지 않음",
     overallBreakdown: "{{app}} 종합 등급 산출 방식",
     scoreBreakdown: "{{app}} 현재 점수 산출 방식",
@@ -4744,6 +4746,8 @@ const koKR = {
     openingCount: "파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     otherFilesCount: "다른 파일 {{total}}개 중 {{passed}}개 · 열기만 테스트",
     fileCount: "파일 {{total}}개 중 {{passed}}개",
+    folderCopyCount:
+      "폴더 복사본 {{total}}개 중 {{passed}}개가 Finder의 복사본과 일치",
     saveProjectCount:
       "{{total}}개 중 {{passed}}개 프로젝트, 저장 충실도만 확인",
     openFormatCount:

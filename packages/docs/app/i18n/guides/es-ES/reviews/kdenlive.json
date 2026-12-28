@@ -57,8 +57,8 @@
       "t": "Terminar una película en **Kdenlive** es más fácil que entregar a un cliente un proyecto que pueda reabrir en Premiere."
     },
     "rev:kdenlive:v.good[0]": {
-      "h": "900e4354a47f",
-      "t": "**Cubre todo el proceso de edición.** Puedes recortar, cambiar entre cámaras, ajustar el color, añadir subtítulos y mezclar el sonido en una sola app gratuita. No hay nada reservado para una versión de pago."
+      "h": "5e64e2cf4985",
+      "t": "**Cubre todo el proceso de edición.** Puedes recortar, cambiar entre cámaras, ajustar el color y mezclar el sonido en una sola app gratuita. No hay nada reservado para una versión de pago."
     },
     "rev:kdenlive:v.good[1]": {
       "h": "96915c3b2bd4",
@@ -381,8 +381,8 @@
       "t": "¿Puede Kdenlive recortar a una persona sin pantalla verde?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "2870e5f181b2",
-      "t": "**Sí, con una herramienta llamada Object Mask.** Haz clic en la persona o dibuja un cuadro alrededor para seleccionar la zona que quieres enmascarar."
+      "h": "4ff448e68dc6",
+      "t": "**En teoría, con una herramienta llamada Object Mask.** No pudimos terminar de configurarla en un Mac. Está pensada para que puedas hacer clic en una persona o dibujar un cuadro alrededor."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
       "h": "370694f2b441",

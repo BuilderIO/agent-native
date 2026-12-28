@@ -77,8 +77,8 @@
       "t": "**Diagramme, Formeln und manche Links können falsch dargestellt werden.** Vergleichen Sie jede Datei mit dem Original, bevor Sie sich auf die Kopie verlassen."
     },
     "rev:stackedit:v.bad[2]": {
-      "h": "5b57120b5dca",
-      "t": "**Verlassen Sie sich nicht auf eine schnelle Behebung.** StackEdit veröffentlichte von Dezember 2025 bis November 2026 keine Releases. Nutzer meldeten 2025 verlorene Notizen und 2026 doppelte Buchstaben sowie fehlende Leerzeichen."
+      "h": "9f2a3afa147c",
+      "t": "**Verlassen Sie sich nicht auf eine schnelle Behebung.** StackEdit hat seit Mai 2023 kein Release mehr gehabt, und Nutzer meldeten 2025 verlorene Notizen sowie 2026 doppelte Buchstaben mit fehlenden Leerzeichen."
     },
     "rev:stackedit:v.bad[3]": {
       "h": "9f429f15a3c5",
@@ -217,8 +217,8 @@
       "t": "Gab es kürzlich eine neue StackEdit-Version?"
     },
     "rev:stackedit:qa[1][1]": {
-      "h": "88854d3cc132",
-      "t": "Der öffentliche Versionsverlauf von StackEdit zeigt keine Veröffentlichungen von Dezember 2025 bis November 2026. Wenn Sie ein Fehler stört, prüfen Sie, ob Sie ihn umgehen können, bevor Sie Ihre Notizen verschieben."
+      "h": "0accace91616",
+      "t": "StackEdit hat seit Mai 2023 kein Release mehr gehabt. Wenn Sie ein Fehler stört, prüfen Sie, ob Sie ihn umgehen können, bevor Sie Ihre Notizen verschieben."
     },
     "rev:stackedit:qa[1][2]": {
       "h": "cb48ac38eb5f",

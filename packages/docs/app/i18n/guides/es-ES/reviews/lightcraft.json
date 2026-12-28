@@ -365,8 +365,8 @@
       "t": "**Usa la app para Mac para traer un catálogo de Lightroom.** La app web no pudo importar un catálogo ni seleccionar un archivo de ajuste predefinido, y las exportaciones grandes en RAW se cerraban repetidamente.\n\nLa comparación lado a lado del amanecer muestra la app para Mac. El mensaje de copia de seguridad de la biblioteca procede de la app web."
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "En qué se diferencia la versión de Agent-Native"
+      "h": "ad5ba8b6faee",
+      "t": "Descarga la aplicación de escritorio de LightCraft"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",

@@ -619,6 +619,14 @@
     "cmp:notion:row:relations.note": {
       "h": "41a1f1ecb79c",
       "t": "En AppFlowy, activamos Two-way relation y enlazamos un pedido a un producto. Renombrar el producto actualizó el pedido al instante. Ambos enlaces sobrevivieron a un reinicio."
+    },
+    "orig:notion:ch[1].fit": {
+      "h": "c07ad4db3a6c",
+      "t": "para notas y bases de datos que puedes respaldar en tu propio servidor; plan gratuito, código fuente disponible pero no bajo una licencia de código abierto"
+    },
+    "orig:notion:ch[2].fit": {
+      "h": "6caea1fe99ab",
+      "t": "para notas en esquema gratuitas y de código abierto"
     }
   }
 }
