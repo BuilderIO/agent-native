@@ -1412,7 +1412,8 @@ it("keeps additional tasks outside a matched comparison and withholds invalid me
   // oracle-change: Both matched tasks show two bars, with six submillisecond-precision samples per series.
   // oracle-change: App icons set their own width now, so count only the bars.
   expect(matched.querySelectorAll(":not(img)[style*=width]")).toHaveLength(4);
-  const details = view.getByText("Methodology").closest("details");
+  // oracle-change: The section is now named for what it holds.
+  const details = view.getByText("How we timed it").closest("details");
   const milliseconds = new Intl.NumberFormat("en-US", {
     maximumFractionDigits: 2,
   });

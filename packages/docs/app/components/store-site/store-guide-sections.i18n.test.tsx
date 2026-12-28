@@ -72,8 +72,8 @@ describe("Guide shared sections i18n", () => {
       </MemoryRouter>,
     );
     expect(enHtml).toContain("How we grade development");
-    expect(enHtml).toContain("Longer bars are faster");
-    expect(enHtml).toContain("Median time · Longer bars are faster");
+    expect(enHtml).toContain("Shorter bars are faster");
+    expect(enHtml).toContain("Median time · Shorter bars are faster");
     expect(enHtml).toContain("Speed by task");
     expect(enHtml).toContain("Show all timings");
     expect(enHtml).toContain("2 more user report highlights");
@@ -128,8 +128,8 @@ describe("Guide shared sections i18n", () => {
       expect(html, `${locale} leaked English chart aria`).not.toContain(
         "public code per month",
       );
-      expect(html, `${locale} leaked Longer bars are faster`).not.toContain(
-        "Longer bars are faster",
+      expect(html, `${locale} leaked Shorter bars are faster`).not.toContain(
+        "Shorter bars are faster",
       );
       expect(html, `${locale} leaked Speed by task`).not.toContain(
         "Speed by task",

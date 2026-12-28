@@ -4953,9 +4953,10 @@ const esES = {
     sourcesPrefix: "Fuentes: ",
     sourceLink: "fuente",
     performanceTitle: "Rendimiento",
-    longerBarsFaster: "Las barras más largas indican mayor rapidez",
-    medianLongerBarsFaster:
-      "Tiempo mediano · Las barras más largas indican mayor rapidez",
+    shorterBarsFaster: "Las barras más cortas son más rápidas",
+    medianShorterBarsFaster:
+      "Tiempo mediano · Las barras más cortas son más rápidas",
+    howWeTimed: "Cómo medimos los tiempos",
     showAllTimings: "Mostrar todos los tiempos",
     hideTimings: "Ocultar tiempos",
     speedByTask: "Velocidad por tarea",

@@ -1,3 +1,4 @@
+import { TimeBar } from "./store-editor-timing";
 import { desktopEditors, editorLaunchNote } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
 
@@ -5,11 +6,13 @@ const copy = {
   title: "Time to readable text", // i18n-ignore: English-only benchmark article.
   result:
     "In all eight rounds, Lapce, Zed and CodeEdit each showed the first lines before VS Code did. Even the closest gap was over half a second. Lapce and Zed were too close to call.",
-  scale: "Median time to readable text · Lower is faster",
+  scale: "Median time to readable text · Shorter bars are faster",
   method:
     "After one warm-up, we opened the same 1.8 MiB YAML file eight times per app on an M2 Pro. Each range runs from the last check with no window or a blank document to the first screenshot showing both YAML keys.",
   source: "See all 32 launches and first runs",
 };
+
+export const editorOpenMethod = copy.method + " " + editorLaunchNote;
 
 const rows = desktopEditors
   .map(({ name, low, high }) => ({
@@ -39,23 +42,24 @@ export function EditorOpen() {
             className="grid grid-cols-[5rem_1fr_7rem] items-center gap-2 border-t border-[var(--b-border-subtle)] py-3 text-sm"
           >
             <span>{name}</span>
-            <span aria-hidden className="relative h-2 rounded-sm bg-white/10">
-              <span
-                className="absolute h-full rounded-sm bg-sky-300"
-                style={{
-                  left: (low / end) * 100 + "%",
-                  width: ((high - low) / end) * 100 + "%",
-                }}
-              />
-            </span>
+            <TimeBar task={copy.title} app={name} time={`${low}–${high} ms`}>
+              {/* Solid to the earliest the text could have shown, faint to the latest. */}
+              <span className="flex h-2 overflow-hidden rounded-sm bg-white/10">
+                <span
+                  className="h-full bg-sky-300"
+                  style={{ width: (low / end) * 100 + "%" }}
+                />
+                <span
+                  className="h-full bg-sky-300/40"
+                  style={{ width: ((high - low) / end) * 100 + "%" }}
+                />
+              </span>
+            </TimeBar>
             <span className="text-end tabular-nums">
               {low}–{high} ms
             </span>
           </div>
         ))}
-        <p className="mt-3 text-sm leading-relaxed text-[var(--b-text-secondary)]">
-          {copy.method} {editorLaunchNote}
-        </p>
         <a
           className="text-sm underline underline-offset-4"
           href={evidenceUrl.replace(
