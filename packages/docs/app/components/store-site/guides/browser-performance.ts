@@ -101,7 +101,7 @@ export const browserMacTrial: Trial = {
   fullGroup: true,
   timesOnly: ["Chromium"],
   summary:
-    "**Firefox and Zen drew thumbnails much faster than Chrome and Brave.** That was the biggest gap on three demanding pages stored on our Mac. Firefox and Zen also opened a long manual and sorted a large table faster. Chrome and Brave were close throughout.",
+    "**Firefox and Zen drew thumbnails about four times as fast as Chrome and Brave.** That was the biggest gap on three demanding pages stored on our Mac. Firefox and Zen also opened a long manual and sorted a large table faster. Chrome and Brave were close throughout.",
   method:
     "December 28, 2026 · We ran Chrome 159.0.8154.113, Brave 1.101.68, Firefox 162.0.2 and Zen 1.28b on one Mac mini (M4, 16 GB of memory, macOS 26.6.2). Each opened our own test pages, stored on that Mac, in a new signed-out profile with one tab. After one practice, each browser did three rounds, taking turns to go first, and the middle time counts. The clock stops after the job, a check of the result and two more drawn frames. Zen’s sidebar left its page narrower than the others, but the part we tested was the same size in all four. Other browsers stayed open in the background. Other programs used at most 12% of the processor. We checked the results inside the page and took no pictures.",
   source:

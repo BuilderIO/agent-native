@@ -449,12 +449,12 @@
       "t": "del creador de Arc, para importar espacios y contraseñas"
     },
     "orig:arc:perf.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen terminó las tres tareas por delante de Chrome y Brave.** La mayor diferencia estuvo al dibujar miniaturas."
+      "h": "98975f99f10d",
+      "t": "**Zen dibujó miniaturas más rápido que Chrome y Brave.** Esa fue la mayor diferencia en tres páginas exigentes guardadas en nuestro Mac. Zen también abrió un manual largo y ordenó una tabla grande más rápido."
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Tres tareas, tres rondas cada una en un Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Tres páginas exigentes guardadas en un Mac mini, tres rondas cada una. Estas calificaciones no miden la rapidez con la que se cargan los sitios web."
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -577,8 +577,8 @@
       "t": "**Se parece a Arc.**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "b9e7e0fb0d2b",
-      "t": "**Rapidez y sitios que se ven bien.** Zen usa el motor de Firefox, con el que algunos sitios funcionan peor."
+      "h": "b64e8dc6fb74",
+      "t": "**Alto uso de memoria y ralentizaciones.** A una persona le pareció que Zen iba lento en un M1 Max. Otra dijo que funcionaba bien en un ordenador más antiguo."
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen terminó las tres tareas por delante de Chrome y Brave.** La mayor diferencia estuvo al dibujar miniaturas."
+      "h": "98975f99f10d",
+      "t": "**Zen dibujó miniaturas más rápido que Chrome y Brave.** Esa fue la mayor diferencia en tres páginas exigentes guardadas en nuestro Mac. Zen también abrió un manual largo y ordenó una tabla grande más rápido."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",

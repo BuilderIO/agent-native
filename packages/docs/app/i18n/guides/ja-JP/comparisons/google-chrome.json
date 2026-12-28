@@ -525,12 +525,12 @@
       "t": "上部に5つのタブが並ぶ Google Chrome。うち3つは青い「冬の旅行」タブグループにまとまり、海辺の灯台の写真を載せた架空の Larkhollow Journal の記事が表示されています"
     },
     "orig:google-chrome:perf.summary": {
-      "h": "a1947ce5c235",
-      "t": "**Firefox と Zen は 3 つの作業すべてを Chrome と Brave より早く終え、サムネイルのページの描画もはるかに早かったです。** Chrome と Brave は 3 つの作業すべてで僅差でした。"
+      "h": "27129c298264",
+      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これは私たちの Mac に保存された負荷の高い3つのページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
     },
     "orig:google-chrome:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "1台の Mac mini で3種類の作業をそれぞれ3回実施しました。"
+      "h": "566b0b4dc2e0",
+      "t": "1台の Mac mini に保存された負荷の高い3つのページで、それぞれ3回ずつ実施しました。これらの評価はウェブサイトの読み込み速度を測定するものではありません。"
     },
     "orig:google-chrome:perf.method": {
       "h": "8ad0495ce7a8",
@@ -697,8 +697,8 @@
       "t": "**保持するタブとそうでないタブを分ける方法です。**"
     },
     "cmp:google-chrome:fb[2].miss": {
-      "h": "b842f5672d50",
-      "t": "**人々はより多くの速度とメモリの余裕を求めています。** サイトが遅かったり反応しなかったりする人もいます。Zen が RAM を多く使うと言います。"
+      "h": "e496d224637d",
+      "t": "**メモリの大量消費と動作の低下。** サイトが遅い、または反応しないと感じる人もいます。Zen が大量の RAM を消費するという意見もあります。"
     },
     "cmp:google-chrome:fb[2].q[0].text": {
       "h": "f7374a2c7852",
@@ -717,8 +717,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-chrome:trial.summary": {
-      "h": "a1947ce5c235",
-      "t": "**Firefox と Zen は 3 つの作業すべてを Chrome と Brave より早く終え、サムネイルのページの描画もはるかに早かったです。** Chrome と Brave は 3 つの作業すべてで僅差でした。"
+      "h": "27129c298264",
+      "t": "**Firefox と Zen は Chrome や Brave の約4倍の速さでサムネイルを描画しました。** これは私たちの Mac に保存された負荷の高い3つのページで最も大きな差でした。Firefox と Zen は長いマニュアルを開く処理や大きな表の並べ替えもより速く行いました。Chrome と Brave は終始僅差でした。"
     },
     "cmp:google-chrome:trial.method": {
       "h": "8ad0495ce7a8",

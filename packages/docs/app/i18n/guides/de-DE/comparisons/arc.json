@@ -449,12 +449,12 @@
       "t": "vom Hersteller von Arc, zum Importieren von Spaces und Passwörtern"
     },
     "orig:arc:perf.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen erledigte alle drei Aufgaben schneller als Chrome und Brave.** Der größte Abstand zeigte sich beim Zeichnen von Miniaturen."
+      "h": "98975f99f10d",
+      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen Seiten, die auf unserem Mac gespeichert waren. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
     },
     "orig:arc:perf.scope": {
-      "h": "57778abae4c2",
-      "t": "Drei Aufgaben, je drei Durchläufe auf einem Mac mini."
+      "h": "566b0b4dc2e0",
+      "t": "Drei anspruchsvolle Seiten, gespeichert auf einem Mac mini, jeweils drei Durchläufe. Diese Noten messen nicht, wie schnell Websites laden."
     },
     "orig:arc:perf.method": {
       "h": "1bd078dc1e7d",
@@ -577,8 +577,8 @@
       "t": "**Es fühlt sich wie Arc an.**"
     },
     "cmp:arc:fb[1].miss": {
-      "h": "b9e7e0fb0d2b",
-      "t": "**Geschwindigkeit und Websites, die richtig aussehen.** Zen nutzt die Firefox-Engine, mit der manche Websites weniger gut zurechtkommen."
+      "h": "b64e8dc6fb74",
+      "t": "**Hohe Speichernutzung und Verlangsamungen.** Eine Person fand Zen auf einem M1 Max langsam. Eine andere sagte, es lief auf einem älteren Computer gut."
     },
     "cmp:arc:fb[1].q[0].text": {
       "h": "ee82122657af",
@@ -629,8 +629,8 @@
       "t": "Hacker News, 2025"
     },
     "cmp:arc:trial.summary": {
-      "h": "80b89a621d60",
-      "t": "**Zen erledigte alle drei Aufgaben schneller als Chrome und Brave.** Der größte Abstand zeigte sich beim Zeichnen von Miniaturen."
+      "h": "98975f99f10d",
+      "t": "**Zen zeichnete Miniaturen schneller als Chrome und Brave.** Das war der größte Unterschied bei drei anspruchsvollen Seiten, die auf unserem Mac gespeichert waren. Zen öffnete außerdem ein langes Handbuch und sortierte eine große Tabelle schneller."
     },
     "cmp:arc:trial.method": {
       "h": "1bd078dc1e7d",
