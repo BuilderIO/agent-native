@@ -2,11 +2,11 @@ import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
-import { DOCS_LOCALES } from "../docs-locale";
 import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { localizeFeatureGrid } from "../../lib/feature-rows.server";
 import { guideScores } from "../../lib/store-report.server";
 import { localizedTaskLabels } from "../../lib/task-labels.server";
+import { DOCS_LOCALES } from "../docs-locale";
 import { alternatives } from "./store-alternatives-data";
 import { PreviewGrades } from "./store-grade-preview";
 import { appGrades, originalGrades } from "./store-grade-table";
@@ -110,25 +110,26 @@ describe("store-grade-preview i18n", () => {
         expect(html, `${locale}/${slug} leaked What ... can do`).not.toContain(
           " can do</p>",
         );
-        expect(html, `${locale}/${slug} leaked How long each task took`).not.toContain(
-          "How long each task took",
-        );
+        expect(
+          html,
+          `${locale}/${slug} leaked How long each task took`,
+        ).not.toContain("How long each task took");
         expect(html, `${locale}/${slug} leaked Lower is faster`).not.toContain(
           "Lower is faster.",
         );
-        expect(html, `${locale}/${slug} leaked See the features table`).not.toContain(
-          "See the features table",
-        );
+        expect(
+          html,
+          `${locale}/${slug} leaked See the features table`,
+        ).not.toContain("See the features table");
         const taskCount = trials.reduce(
-          (acc, tr) => acc + tr.runs.reduce((rAcc, run) => rAcc + run.tasks.length, 0),
+          (acc, tr) =>
+            acc + tr.runs.reduce((rAcc, run) => rAcc + run.tasks.length, 0),
           0,
         );
-        if (taskCount > 0) {
-          expect(
-            Object.keys(taskLabels ?? {}).length,
-            `${locale}/${slug} missing taskLabels`,
-          ).toBeGreaterThan(0);
-        }
+        expect(
+          Object.keys(taskLabels ?? {}).length,
+          `${locale}/${slug} missing taskLabels`,
+        ).toBeGreaterThanOrEqual(Math.min(taskCount, 1));
       }
     }
   });
