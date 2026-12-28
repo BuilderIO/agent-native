@@ -88,9 +88,7 @@ export function liveSnippetProblem(
     if (keys.has(key)) return "duplicate";
     keys.add(key);
     if (!value.trim() || value.length > MAX_SNIPPET_LENGTH) return "value";
-    // eslint-disable-next-line no-control-regex
-    if (/[\u0000-\u001f\u007f-\u009f\u2028\u2029]/.test(value))
-      return "multiline";
+    if (/[\p{Cc}\p{Zl}\p{Zp}]/u.test(value)) return "multiline";
   }
   return null;
 }
