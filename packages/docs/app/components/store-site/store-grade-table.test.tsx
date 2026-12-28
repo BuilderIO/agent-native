@@ -652,6 +652,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     const result = fileGrade("sibelius", app);
     expect(result).toMatchObject({ passed, total: 63, openingOnly: true });
     expect(result?.separate).toBeFalsy();
+    expect(result?.note).toContain("Karen Desmond, CC BY 3.0 US");
   }
   for (const [slug, app, passed, total] of [
     ["photoshop", "GIMP", 6, 12],
@@ -665,7 +666,6 @@ it("shows separate file grades without changing Overall or file-only rankings", 
       `${passed} of ${total} different files, opening only`,
     );
   }
-  expect(scores.note).toContain("Karen Desmond, CC BY 3.0 US");
   const themes = fileGrade("warp", "iTerm2");
   assert(themes);
   expect(fileSample(themes)).toBe("20 of 20 themes, saved colors only");
