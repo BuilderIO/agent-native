@@ -9,6 +9,7 @@ const deDE = {
     linkTitle: "Alternativen zu {{product}}",
     hub: "Open-Source-Alternativen",
     title: "Open-Source-Alternativen zu {{product}}",
+    guideTitle: "Die besten kostenlosen Alternativen zu {{product}} 2027",
     workflow: "Funktionen",
     compare: "Vergleichen",
     diagram: {

@@ -9,6 +9,7 @@ const koKR = {
     linkTitle: "{{product}} 대안",
     hub: "오픈 소스 대안",
     title: "{{product}} 대체 오픈 소스 앱",
+    guideTitle: "2027년 {{product}} 무료 대체 앱 추천",
     workflow: "주요 기능",
     compare: "비교하기",
     diagram: {

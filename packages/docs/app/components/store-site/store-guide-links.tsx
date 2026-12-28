@@ -15,9 +15,7 @@ export function useGuideTitle() {
     guideTitle(
       guide,
       locale,
-      guide.slug === "tldraw"
-        ? t("alternatives.diagram.title")
-        : t("alternatives.linkTitle", { product: guide.name }),
+      t("alternatives.guideTitle", { product: guide.name }),
     );
 }
 

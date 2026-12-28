@@ -7,6 +7,7 @@ const messages = {
     linkTitle: "{{product}} 的替代方案",
     hub: "開放原始碼替代方案",
     title: "{{product}} 的開放原始碼替代方案",
+    guideTitle: "2027 年最好用的免費 {{product}} 替代方案",
     workflow: "主要功能",
     compare: "比較",
     diagram: {
