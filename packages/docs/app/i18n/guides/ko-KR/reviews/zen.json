@@ -253,8 +253,8 @@
       "t": "**Zen은 일치하는 링크를 선택한 공간으로 보낼 수 있습니다.** 예를 들어 회사 사이트 링크는 Arc의 Air Traffic Control처럼 작업 탭 옆에서 열릴 수 있습니다."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen의 라우팅 패널. 선택한 주소가 포함된 링크를 Studio라는 스페이스에서 열어요"
+      "h": "c87ebf36c82c",
+      "t": "Zen의 New route 양식에서 wikivoyage.org 링크를 Outdoors라는 공간에서 열도록 설정한 모습."
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -605,12 +605,12 @@
       "t": "옐로스톤 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser에서 National Park Service의 옐로스톤 가이드를 스크롤하는 모습."
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser에서 National Park Service의 옐로스톤 가이드를 스크롤하는 모습."
+      "h": "0b287a7056cd",
+      "t": "Zen에서 Yosemite 가이드 위에 Glance 패널로 링크를 열었다가 닫는 모습."
     },
     "rev:zen:slides[2].alt": {
       "h": "991f1f6da16e",

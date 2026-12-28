@@ -145,8 +145,8 @@
       "t": "**لدى Brave مزامنة خاصة به.** إذا أردت تبويباتك على هاتفك، ستحتاج إلى Brave هناك أيضًا. يبلغ أحد الأشخاص أيضًا عن رؤية المزيد من الفحوصات التي تثبت أنهم بشر."
     },
     "alt:google-chrome:app:brave.slides[0].alt": {
-      "h": "14a8395c5b4c",
-      "t": "Brave Shields فوق صورة Cosmic Cliffs من تلسكوب Webb على صفحة NASA، ويُظهر حظر أربعة متتبعات وإعلانات وعناصر أخرى."
+      "h": "9681019f0f6a",
+      "t": "Brave Shields مفعّل على مقال التمثيل الضوئي في Wikipedia ويُظهر صفر عناصر محظورة."
     },
     "alt:google-chrome:app:brave.slides[1].alt": {
       "h": "8fd3b09a2b2a",
@@ -857,12 +857,12 @@
       "t": "فيلم Spring يُعرض في نافذة عائمة من Firefox فوق وصفة أوكونومياكي."
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "فتح رابط في لوحة Glance فوق دليل Yosemite في Zen، ثم إغلاقها."
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "التمرير في دليل منتزه يلوستون من National Park Service داخل Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "فتح رابط في لوحة Glance فوق دليل Yosemite في Zen، ثم إغلاقها."
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

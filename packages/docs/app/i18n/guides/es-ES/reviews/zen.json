@@ -253,8 +253,8 @@
       "t": "**Zen puede enviar enlaces coincidentes a un espacio elegido.** Por ejemplo, un enlace a la web de tu empresa podría abrirse junto a tus pestañas de trabajo, de forma muy parecida a Air Traffic Control en Arc."
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Panel de enrutamiento de Zen, donde un enlace que contiene una dirección elegida se abre en un espacio llamado Studio"
+      "h": "c87ebf36c82c",
+      "t": "El formulario New route de Zen abre los enlaces de wikivoyage.org en un espacio llamado Outdoors."
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -605,12 +605,12 @@
       "t": "Parque Nacional de Yellowstone · Colaboradores de Wikivoyage"
     },
     "rev:zen:slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Desplazándose por la guía de Yellowstone del National Park Service en Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Abriendo un enlace en un panel Glance sobre una guía de Yosemite en Zen y cerrándolo después."
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Desplazándose por la guía de Yellowstone del National Park Service en Zen Browser."
+      "h": "0b287a7056cd",
+      "t": "Abriendo un enlace en un panel Glance sobre una guía de Yosemite en Zen y cerrándolo después."
     },
     "rev:zen:slides[2].alt": {
       "h": "991f1f6da16e",

@@ -261,8 +261,8 @@
       "t": "Brave 左側欄有五個分頁，畫面顯示虛構的雜誌 Larkhollow Journal，包含湖泊、山峰和海岸燈塔的照片"
     },
     "alt:arc:app:brave.slides[1].alt": {
-      "h": "14a8395c5b4c",
-      "t": "NASA 頁面上韋伯望遠鏡 Cosmic Cliffs 影像上方開啟的 Brave Shields，顯示已封鎖 4 個追蹤器、廣告及其他項目。"
+      "h": "9681019f0f6a",
+      "t": "Wikipedia 光合作用條目上已開啟 Brave Shields，顯示已封鎖項目為 0。"
     },
     "alt:arc:app:brave.slides[2].alt": {
       "h": "46833aaba8a3",
@@ -797,12 +797,12 @@
       "t": "Mastodon，2026"
     },
     "alt:arc:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中捲動瀏覽 National Park Service 的黃石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
     },
     "alt:arc:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中捲動瀏覽 National Park Service 的黃石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
     },
     "cmp:arc:row:netflix-and-other-protected-video.why[0]": {
       "h": "9c4839f2497c",

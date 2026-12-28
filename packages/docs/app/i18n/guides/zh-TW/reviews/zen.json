@@ -253,8 +253,8 @@
       "t": "**Zen 可以把相符的連結傳送到指定的空間。** 例如，連到公司網站的連結可以和你的工作分頁一起開啟，很像 Arc 的 Air Traffic Control。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen 的路由面板：包含指定網址的連結會在名為 Studio 的空間中開啟"
+      "h": "c87ebf36c82c",
+      "t": "Zen 的 New route 表單會將 wikivoyage.org 連結開啟至名為 Outdoors 的空間。"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -605,12 +605,12 @@
       "t": "黃石國家公園 · Wikivoyage 貢獻者"
     },
     "rev:zen:slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中捲動瀏覽 National Park Service 的黃石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "在 Zen Browser 中捲動瀏覽 National Park Service 的黃石指南。"
+      "h": "0b287a7056cd",
+      "t": "在 Zen 的優勝美地指南上方透過 Glance 面板開啟連結，然後將其關閉。"
     },
     "rev:zen:slides[2].alt": {
       "h": "991f1f6da16e",

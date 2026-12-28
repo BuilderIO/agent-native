@@ -253,8 +253,8 @@
       "t": "**Zen は一致するリンクを任意のスペースに送れます。** たとえば会社のサイトへのリンクは、Arc の Air Traffic Control のように、仕事用のタブと一緒に開くことができます。"
     },
     "rev:zen:story:links-in-the-right-space.b[1].img[0].alt": {
-      "h": "e69f20ec70fe",
-      "t": "Zen の振り分けパネル。指定したアドレスを含むリンクを、Studio というスペースで開きます"
+      "h": "c87ebf36c82c",
+      "t": "Zen の New route フォームで、wikivoyage.org のリンクを Outdoors というスペースで開く設定。"
     },
     "rev:zen:story:links-in-the-right-space.b[2].t[0]": {
       "h": "c97310078cc2",
@@ -605,12 +605,12 @@
       "t": "イエローストーン国立公園 · Wikivoyage の投稿者"
     },
     "rev:zen:slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser で National Park Service のイエローストーンガイドをスクロールしています。"
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
     },
     "rev:zen:slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser で National Park Service のイエローストーンガイドをスクロールしています。"
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
     },
     "rev:zen:slides[2].alt": {
       "h": "991f1f6da16e",
