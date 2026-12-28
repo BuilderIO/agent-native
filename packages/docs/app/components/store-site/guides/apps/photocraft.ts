@@ -107,7 +107,7 @@ export const photocraft: AppGuide = {
       },
     ],
     [
-      "Get installs the web edition packaged by Agent-Native. We opened the Photoshop templates in the web edition, and the small sample files and posters in PhotoCraft’s Mac app. We developed one RAW photo in the web edition and ten with the Mac app’s command-line tool. For the color check, we switched off one Hue/Saturation layer in a layered Hubble photo in both Mac apps and compared the two pictures. The feature table links to our tests and to the makers’ documentation.",
+      "Get installs the web edition packaged by Agent-Native. We opened the Photoshop templates in the web edition, and the small sample files and posters in PhotoCraft’s Mac app. We developed one RAW photo in the web edition and ten with the Mac app’s command-line tool. We opened huesaturation_rgb.psd in PhotoCraft 0.24.6 installed through Get in Agent-Native Desktop 0.2.2425 and exported it without changing layer visibility. We compared the same area with the composite Photoshop saved in the PSD. The feature table links to our tests and to the makers’ documentation.",
     ],
     [
       "We compared brush strokes with Photoshop using PhotoCraft’s Mac app. We also drew a quick curve in the web edition, where the size and hardness controls didn’t change the stroke. We used the Mac app for cutouts, object removal and Smart Object swaps. We kept the default settings for cutouts, object removal and swaps. ",
@@ -302,36 +302,33 @@ export const photocraft: AppGuide = {
   studies: {
     "color-adjustments": {
       heading: "Will a color adjustment look the same in Photoshop?",
-      body: "**Adjustment layers can change color on import.** In the Mac apps, one Hue/Saturation adjustment looked nearly identical, but another file showed a visible color difference.",
+      body: "**Look just right of center.** In this PSD with a Hue/Saturation adjustment, a bright green area in Photoshop looks almost gray in PhotoCraft’s export.",
       images: [
         {
-          label: "Original",
-          src: "/store-preview/guides/photocraft/photocraft-color-on.webp",
-          alt: "The Bug Nebula with gold clouds in PhotoCraft, before switching off the Hue/Saturation layer",
-          width: 2000,
-          height: 1250,
-        },
-        {
           label: "Photoshop",
-          src: "/store-preview/guides/photocraft/photoshop-color-off.webp",
-          alt: "The Bug Nebula in turquoise in Photoshop, with one Hue/Saturation layer switched off",
-          width: 2000,
-          height: 1250,
+          detail: "(matches the original)",
+          src: "/store-preview/guides/photocraft/hue-band-photoshop.png",
+          alt: "Bright green band in the image Photoshop saved in the PSD",
+          width: 360,
+          height: 336,
         },
         {
           label: "PhotoCraft",
-          src: "/store-preview/guides/photocraft/photocraft-color-off.webp",
-          alt: "The same turquoise nebula in PhotoCraft, with the same layer switched off",
-          width: 2000,
-          height: 1250,
+          src: "/store-preview/guides/photocraft/hue-band-photocraft.png",
+          alt: "Most of the band is gray in the PhotoCraft export, with a narrow green strip on the right",
+          width: 360,
+          height: 336,
         },
       ],
       credit: [
-        ...creditParts([works.bugNebulaFiles]),
-        " · ",
         {
-          text: "See both color tests",
-          href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/template-edits.md#color-adjustments",
+          text: "psd-tools © 2019 Kota Yamaguchi",
+          href: "https://github.com/psd-tools/psd-tools/blob/b42318a729167e87fb24e5d0007fb2954bd0fe76/tests/psd_files/adjustments/huesaturation_rgb.psd",
+        },
+        ", ",
+        {
+          text: "MIT",
+          href: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/psd-import/fixture-license.txt",
         },
       ],
       clip: {

@@ -129,8 +129,8 @@
       "t": "सभी 26 नतीजे"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "Get से Agent-Native द्वारा पैक किया गया वेब वर्शन इंस्टॉल होता है। हमने Photoshop टेम्पलेट वेब वर्शन में और छोटी नमूना फ़ाइलें व पोस्टर PhotoCraft के Mac ऐप में खोले। एक RAW फ़ोटो वेब वर्शन में और दस Mac ऐप के कमांड-लाइन टूल से विकसित कीं। रंग जाँचने के लिए दोनों Mac ऐप में लेयर्ड Hubble फ़ोटो की एक Hue/Saturation लेयर बंद की और दोनों तस्वीरों की तुलना की। सुविधाओं की तालिका में हमारे परीक्षणों और निर्माताओं के दस्तावेज़ों के लिंक हैं।"
+      "h": "5cf01a41ae37",
+      "t": "Get से Agent-Native द्वारा पैक किया गया वेब वर्शन इंस्टॉल होता है। हमने Photoshop टेम्पलेट वेब वर्शन में और छोटी नमूना फ़ाइलें व पोस्टर PhotoCraft के Mac ऐप में खोले। एक RAW फ़ोटो वेब वर्शन में और दस Mac ऐप के कमांड-लाइन टूल से विकसित कीं। हमने Agent-Native Desktop 0.2.2425 में Get से PhotoCraft 0.24.6 इंस्टॉल किया और उसमें huesaturation_rgb.psd खोली। हमने किसी भी लेयर को छिपाए या दिखाए बिना फ़ाइल एक्सपोर्ट की और उसी हिस्से की तुलना Photoshop की ओर से PSD में सहेजी गई संयुक्त तस्वीर से की। सुविधाओं की तालिका में हमारे परीक्षणों और निर्माताओं के दस्तावेज़ों के लिंक हैं।"
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -425,40 +425,32 @@
       "t": "क्या रंग का एडजस्टमेंट Photoshop में भी वैसा ही दिखेगा?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**Adjustment layers आयात पर रंग बदल सकती हैं।** Mac ऐप्स में, एक Hue/Saturation समायोजन लगभग बिल्कुल वैसा ही दिखा, लेकिन एक अन्य फ़ाइल में साफ़ रंग अंतर दिखाई दिया।"
+      "h": "0e956c044248",
+      "t": "**बीच से थोड़ा दाईं ओर देखें।** Hue/Saturation समायोजन वाली इस PSD में जो हिस्सा Photoshop में चमकीला हरा है, वह PhotoCraft से एक्सपोर्ट की गई तस्वीर में लगभग धूसर दिखता है।"
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "(मूल जैसा)"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "PhotoCraft में सुनहरे बादलों वाली Bug Nebula, Hue/Saturation लेयर बंद करने से पहले"
+      "h": "04796c713944",
+      "t": "Photoshop की ओर से PSD में सहेजी गई तस्वीर में चमकीली हरी पट्टी"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "Photoshop में फ़िरोज़ी Bug Nebula, Hue/Saturation की एक लेयर बंद है"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "PhotoCraft में वही फ़िरोज़ी नीहारिका, वही लेयर बंद है"
+      "h": "d617d87fbaf0",
+      "t": "PhotoCraft से एक्सपोर्ट की गई तस्वीर में ज़्यादातर पट्टी धूसर है और दाईं ओर एक पतली हरी पट्टी है"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA & Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
       "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "दोनों रंग परीक्षण देखें"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",

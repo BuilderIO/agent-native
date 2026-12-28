@@ -129,8 +129,8 @@
       "t": "Los 26 resultados"
     },
     "rev:photocraft:method[4][0]": {
-      "h": "be1ef7a44426",
-      "t": "Get instala la versión web distribuida por Agent-Native. Abrimos las plantillas de Photoshop en la versión web, y los archivos de muestra pequeños y los pósteres en la aplicación para Mac de PhotoCraft. Revelamos una foto RAW en la versión web y diez con la herramienta de línea de comandos de la aplicación para Mac. Para comprobar el color, desactivamos una capa de Tono/saturación en una foto de Hubble con capas en las dos aplicaciones para Mac y comparamos las imágenes. La tabla de funciones enlaza nuestras pruebas y la documentación de los creadores."
+      "h": "5cf01a41ae37",
+      "t": "Get instala la versión web distribuida por Agent-Native. Abrimos las plantillas de Photoshop en la versión web, y los archivos de muestra pequeños y los pósteres en la aplicación para Mac de PhotoCraft. Revelamos una foto RAW en la versión web y diez con la herramienta de línea de comandos de la aplicación para Mac. Abrimos huesaturation_rgb.psd en PhotoCraft 0.24.6, instalado con Get en Agent-Native Desktop 0.2.2425, y lo exportamos sin cambiar la visibilidad de las capas. Comparamos la misma zona con la imagen compuesta que Photoshop guardó en el PSD. La tabla de funciones enlaza nuestras pruebas y la documentación de los creadores."
     },
     "rev:photocraft:method[5][0]": {
       "h": "985d4ff51243",
@@ -425,40 +425,32 @@
       "t": "¿Se verá igual un ajuste de color en Photoshop?"
     },
     "rev:photocraft:st:color-adjustments.body": {
-      "h": "0f8bc585bfda",
-      "t": "**Las capas de ajuste pueden cambiar el color al importar.** En las apps para Mac, un ajuste Hue/Saturation se veía casi idéntico, pero otro archivo mostró una diferencia de color visible."
+      "h": "0e956c044248",
+      "t": "**Mira un poco a la derecha del centro.** En este PSD con un ajuste de tono y saturación, una zona de color verde intenso en Photoshop se ve casi gris en la imagen exportada por PhotoCraft."
+    },
+    "rev:photocraft:st:color-adjustments.img[0].detail": {
+      "h": "e9118208e303",
+      "t": "(coincide con el original)"
     },
     "rev:photocraft:st:color-adjustments.img[0].alt": {
-      "h": "d849865cbf24",
-      "t": "La nebulosa del Insecto con nubes doradas en PhotoCraft, antes de desactivar la capa de tono y saturación"
+      "h": "04796c713944",
+      "t": "Franja de color verde intenso en la imagen que Photoshop guardó en el PSD"
     },
     "rev:photocraft:st:color-adjustments.img[1].alt": {
-      "h": "ecc1b77ea21a",
-      "t": "La nebulosa del Insecto en tonos turquesa en Photoshop, con una capa de tono y saturación desactivada"
-    },
-    "rev:photocraft:st:color-adjustments.img[2].alt": {
-      "h": "32e25d784682",
-      "t": "La misma nebulosa turquesa en PhotoCraft, con la misma capa desactivada"
+      "h": "d617d87fbaf0",
+      "t": "En la imagen exportada por PhotoCraft, casi toda la franja es gris excepto una estrecha banda verde a la derecha"
     },
     "rev:photocraft:st:color-adjustments.credit[0]": {
-      "h": "8addad66a108",
-      "t": "ESA/NASA y Albert Zijlstra"
+      "h": "98bff13d64bb",
+      "t": "psd-tools © 2019 Kota Yamaguchi"
     },
     "rev:photocraft:st:color-adjustments.credit[1]": {
       "h": "d03502c43d74",
       "t": ", "
     },
     "rev:photocraft:st:color-adjustments.credit[2]": {
-      "h": "c46701fbec13",
-      "t": "CC BY 4.0"
-    },
-    "rev:photocraft:st:color-adjustments.credit[3]": {
-      "h": "a137f17a19a0",
-      "t": " · "
-    },
-    "rev:photocraft:st:color-adjustments.credit[4]": {
-      "h": "cbabd1039ec1",
-      "t": "Ver las dos pruebas de color"
+      "h": "e5dcffe836b6",
+      "t": "MIT"
     },
     "rev:photocraft:st:color-adjustments.clip.alt": {
       "h": "ab75d9df8d83",
