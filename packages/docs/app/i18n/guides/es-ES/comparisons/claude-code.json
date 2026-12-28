@@ -753,8 +753,8 @@
       "t": "Sin probar"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "424dd7fdf5a2",
-      "t": "Edición web de OpenCode con un proyecto ficticio de Summit Studio abierto. Al escribir @src/ en el cuadro de mensajes se abre el selector de mención de archivos y se desplaza por archivos TypeScript y CSS; luego se cierra y vacía el campo de redacción."
+      "h": "c3fe2fcc788a",
+      "t": "OpenCode con un pequeño proyecto ficticio llamado trail-log abierto. Al escribir @src en el cuadro de mensaje se muestran la carpeta src y sus archivos TypeScript y CSS, la lista se desplaza y luego se borra el cuadro."
     },
     "orig:claude-code:ch[1].fit": {
       "h": "9d248eeb598a",

@@ -753,8 +753,8 @@
       "t": "Non testé"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "424dd7fdf5a2",
-      "t": "Édition web d’OpenCode avec un projet fictif Summit Studio ouvert. La saisie de @src/ dans la zone de message ouvre le sélecteur de mention de fichiers et fait défiler des fichiers TypeScript et CSS, puis le ferme et vide le champ de saisie."
+      "h": "c3fe2fcc788a",
+      "t": "OpenCode avec un petit projet fictif, trail-log, ouvert. La saisie de @src dans la zone de message affiche le dossier src et ses fichiers TypeScript et CSS, la liste défile, puis la zone est vidée."
     },
     "orig:claude-code:ch[1].fit": {
       "h": "9d248eeb598a",

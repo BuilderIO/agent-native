@@ -753,8 +753,8 @@
       "t": "未テスト"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "424dd7fdf5a2",
-      "t": "架空の Summit Studio プロジェクトを開いた OpenCode Web 版。メッセージ欄に @src/ と入力するとファイルメンションピッカーが開き、TypeScript ファイルと CSS ファイルをスクロールした後、ピッカーを閉じて入力欄をクリアします。"
+      "h": "c3fe2fcc788a",
+      "t": "架空の小さなプロジェクト trail-log を開いた OpenCode。メッセージ欄に @src と入力すると src フォルダとその TypeScript および CSS ファイルが一覧表示され、リストがスクロールした後に欄がクリアされます。"
     },
     "orig:claude-code:ch[1].fit": {
       "h": "9d248eeb598a",

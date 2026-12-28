@@ -753,8 +753,8 @@
       "t": "لم يُختبر"
     },
     "alt:claude-code:app:opencode.rev.clip.alt": {
-      "h": "424dd7fdf5a2",
-      "t": "إصدار الويب من OpenCode مع مشروع Summit Studio تجريبي مفتوح. عند كتابة @src/ في مربع الرسالة تفتح قائمة الإشارة إلى الملفات وتتمرر عبر ملفات TypeScript وCSS، ثم تُغلق ويُمسح مربع الكتابة."
+      "h": "c3fe2fcc788a",
+      "t": "OpenCode مع مشروع تجريبي صغير مفتوح باسم trail-log. كتابة @src في مربع الرسائل تعرض مجلد src وملفات TypeScript وCSS الخاصة به، ثم يتم تمرير القائمة ومسح المربع."
     },
     "orig:claude-code:ch[1].fit": {
       "h": "9d248eeb598a",
