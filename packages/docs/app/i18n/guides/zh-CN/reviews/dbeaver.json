@@ -105,8 +105,8 @@
       "t": "**浏览方面 DataGrip 更快，导出方面 DBeaver 更快。** DataGrip 更早显示了大型 PostgreSQL 结果。DBeaver 更早完成了大型 CSV 导出。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "我们在 Linux 上的 DBeaver Community 26.3.1 中打开了 10 个公开的 SQL 文件，并检查了编辑器标签页和文件打开日志。"
+      "h": "91ca8c1be0cc",
+      "t": "我们在 Linux 上的 DBeaver Community 26.3.1 中打开了 10 个公开的 SQL 文件，并检查了编辑器标签页和文件打开日志。\n\n在 Mac 上，DBeaver 26.3.1 从我们手动编写的 DataGrip 项目文件中导入了两个连接。"
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -157,8 +157,8 @@
       "t": "已导入连接信息"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "fcc09cd49860",
-      "t": "我们手动编写的项目文件中有两个连接，DBeaver 26.3.1 保留了两者的主机和用户名。**请重新输入密码并重新配置 SSH 隧道。**"
+      "h": "75f01a1b2d03",
+      "t": "**你需要重新输入密码并重新配置 SSH 隧道。** DBeaver 保留了示例项目文件中的主机和用户名。"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",

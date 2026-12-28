@@ -105,8 +105,8 @@
       "t": "**DataGrip war beim Durchsuchen schneller, DBeaver bei Exporten.** DataGrip zeigte ein großes PostgreSQL-Ergebnis früher. DBeaver beendete den großen CSV-Export früher."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "Wir haben 10 veröffentlichte SQL-Dateien in DBeaver Community 26.3.1 unter Linux geöffnet und die Editor-Tabs sowie das Datei-Öffnen-Log geprüft."
+      "h": "91ca8c1be0cc",
+      "t": "Wir haben 10 veröffentlichte SQL-Dateien in DBeaver Community 26.3.1 unter Linux geöffnet und die Editor-Tabs sowie das Datei-Öffnen-Log geprüft.\n\nAuf einem Mac importierte DBeaver 26.3.1 zwei Verbindungen aus DataGrip-Projektdateien, die wir von Hand erstellt hatten."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -157,8 +157,8 @@
       "t": "Verbindungsdaten importiert"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "fcc09cd49860",
-      "t": "DBeaver 26.3.1 übernahm bei beiden Verbindungen aus unseren von Hand erstellten Projektdateien Host und Benutzernamen. **Gib die Passwörter erneut ein und richte die SSH-Tunnel neu ein.**"
+      "h": "75f01a1b2d03",
+      "t": "**Gib die Passwörter erneut ein und richte die SSH-Tunnel neu ein.** DBeaver übernahm Host und Benutzernamen aus unseren Beispieldateien."
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",

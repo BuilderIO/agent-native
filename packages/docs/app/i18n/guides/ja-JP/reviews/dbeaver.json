@@ -105,8 +105,8 @@
       "t": "**参照では DataGrip が速く、エクスポートでは DBeaver が速かったです。** DataGrip は大きな PostgreSQL 結果をより早く表示しました。DBeaver は大きな CSV エクスポートをより早く終えました。"
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "Linux上のDBeaver Community 26.3.1で公開されている10個のSQLファイルを開き、エディタタブとファイルオープンログを確認しました。"
+      "h": "91ca8c1be0cc",
+      "t": "Linux上のDBeaver Community 26.3.1で公開されている10個のSQLファイルを開き、エディタタブとファイルオープンログを確認しました。\n\nMac で DBeaver 26.3.1 に手作業で作成した DataGrip プロジェクトファイルから接続設定を 2 件インポートしました。"
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -157,8 +157,8 @@
       "t": "接続情報をインポート"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "fcc09cd49860",
-      "t": "手作業で作成したプロジェクトファイルの接続 2 件とも、DBeaver 26.3.1 でホストとユーザー名が引き継がれました。**パスワードの再入力と SSH トンネルの再設定が必要です。**"
+      "h": "75f01a1b2d03",
+      "t": "**パスワードの再入力と SSH トンネルの再設定が必要です。** DBeaver ではサンプルプロジェクトのホストとユーザー名が引き継がれました。"
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",

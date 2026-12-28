@@ -105,8 +105,8 @@
       "t": "**DataGrip은 탐색에서 더 빠르고, DBeaver는 내보내기에서 더 빨랐습니다.** DataGrip이 큰 PostgreSQL 결과를 더 빨리 표시했습니다. DBeaver가 큰 CSV 내보내기를 더 빨리 마쳤습니다."
     },
     "rev:dbeaver:method[0][0]": {
-      "h": "2260fb37924a",
-      "t": "Linux 환경의 DBeaver Community 26.3.1에서 공개된 SQL 파일 10개를 열고 편집기 탭과 파일 열기 로그를 확인했습니다."
+      "h": "91ca8c1be0cc",
+      "t": "Linux 환경의 DBeaver Community 26.3.1에서 공개된 SQL 파일 10개를 열고 편집기 탭과 파일 열기 로그를 확인했습니다.\n\nMac에서 DBeaver 26.3.1로 직접 작성한 DataGrip 프로젝트 파일의 연결 두 개를 가져왔습니다."
     },
     "rev:dbeaver:method[1][0]": {
       "h": "569d8151eb0f",
@@ -157,8 +157,8 @@
       "t": "연결 정보 가져오기 성공"
     },
     "rev:dbeaver:compat.table.row[1].c[1]": {
-      "h": "fcc09cd49860",
-      "t": "직접 작성한 프로젝트 파일의 두 연결 모두 DBeaver 26.3.1에서 호스트와 사용자 이름이 유지됐습니다. **비밀번호를 다시 입력하고 SSH 터널을 다시 설정하세요.**"
+      "h": "75f01a1b2d03",
+      "t": "**비밀번호를 다시 입력하고 SSH 터널을 다시 설정해야 합니다.** DBeaver는 샘플 프로젝트 파일의 호스트와 사용자 이름을 유지했습니다."
     },
     "rev:dbeaver:compat.table.row[2].c[0]": {
       "h": "7623b3d1fa6b",
