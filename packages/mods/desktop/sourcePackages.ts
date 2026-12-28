@@ -135,9 +135,10 @@ export const sourcePackages = {
   },
   "ghostty-tag-agent": {
     manifest: ghosttyTagAgent,
-    patchId: "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
+    patchId: "9ee64a89cb1616385c3e70a2829a7361811ab3a9386e2b8b61cbed68bfde62a5",
     previousPatchIds: [
       "baf53ede01434592c859e251c59b18e065313e3cff10930097e3c565f5388baf",
+      "02fe1c60311f05f884c095baa951e14d8665a189263e62a3959f86a51009198d",
     ],
   },
   "vscode-agent-workbench": {
