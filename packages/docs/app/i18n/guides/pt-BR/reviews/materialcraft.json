@@ -397,8 +397,8 @@
       "t": "Executamos o Substance 3D Designer 16.1.2, o app para Mac do MaterialCraft (0.5.0) e o Material Maker 1.8 em um Mac mini com chip M4, 16 GB de memória e macOS 26.6.2 em 28 de dezembro de 2026. Os três montaram o mesmo grafo e exportaram os mapas de cor, altura e rugosidade a 4,096 × 4,096 pixels como arquivos PNG de 8 bits. Em três rodadas, alternamos qual app começava e usamos o tempo do meio em cada tarefa. O mesmo gravador de tela cronometrou os três. A abertura foi do clique em Open até a última mudança na tela. A edição foi da aplicação do novo valor até o mapa de cor pronto: o dígito no MaterialCraft, Return no Designer e o primeiro movimento do arraste no Material Maker. A exportação foi do clique em Export até os arquivos serem gravados e o app informar que havia terminado."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "b9f97ab31fd8",
-      "t": "Antes dos cliques cronometrados, um script leu os controles dos dois apps gratuitos, o que pode tê-los deixado mais lentos, principalmente o MaterialCraft. O MaterialCraft e o Designer usaram uma cópia do grafo com três nós em 8 bits. O Material Maker usou um grafo equivalente com sua própria precisão, e a visualização 2D dele desenha no tamanho do painel. É um único grafo de bitmap, então outros podem dar resultados diferentes."
+      "h": "029d12a3f483",
+      "t": "Antes dos cliques cronometrados, um script leu os controles dos dois apps gratuitos, o que pode tê-los deixado mais lentos, principalmente o MaterialCraft. O MaterialCraft e o Designer usaram uma cópia do grafo com três nós em 8 bits. O Material Maker usou um grafo equivalente com sua própria precisão, e a visualização 2D dele desenha no tamanho do painel. Ao abrir o grafo, o Material Maker mostra apenas a prévia 3D. O Designer e o MaterialCraft também desenham a imagem completa de 4096 pixels, então o tempo de abertura do Material Maker cobre menos trabalho. É um único grafo de bitmap, então outros podem dar resultados diferentes."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

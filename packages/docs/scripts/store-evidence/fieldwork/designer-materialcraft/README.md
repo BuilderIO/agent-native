@@ -30,6 +30,7 @@ Designer scores 90.8 (A), Material Maker 40.5 (D) and MaterialCraft 34.7 (D). Ro
 
 - Scripts read each free app's controls through accessibility before timed presses. It could have slowed them, MaterialCraft most. We didn't measure it.
 - Material Maker's 2D view draws at the size of its panel, not 4096.
+- When it opens the graph, Material Maker shows only its 3D preview. Designer and MaterialCraft also draw the full 4096-pixel picture, so Material Maker's opening time covers less work.
 - Designer's watched area is slightly taller than the others'.
 - A Creative Cloud window was open at the end of the session; we don't know since when.
 - No counted run was repeated or invalid. The largest spread was 14.5% (MaterialCraft opening), so there were no rounds 4 and 5.
