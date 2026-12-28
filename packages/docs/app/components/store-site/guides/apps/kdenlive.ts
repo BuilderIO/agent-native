@@ -335,7 +335,7 @@ export const kdenlive: AppGuide = {
       blocks: [
         {
           text: [
-            "**Yes, with a tool called Object Mask.** Click the person or draw a box around them to select the area to mask. We didn’t verify a finished cutout on Mac.",
+            "**Yes, with a tool called Object Mask.** Click the person or draw a box around them to select the area to mask. On our Mac, Kdenlive 26.12.0’s installer stopped at “opencv-python required”. Retrying didn’t finish setup, so we couldn’t test the cutout.",
           ],
         },
         {
