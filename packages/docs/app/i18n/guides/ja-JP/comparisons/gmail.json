@@ -465,8 +465,8 @@
       "t": "**接続が必要です。** Agent-Native Mail にはオフライン モードも専用のスマートフォンアプリもない。"
     },
     "cmp:gmail:speed[Thunderbird]": {
-      "h": "dc422b068e26",
-      "t": "Thunderbirdの速度評価は、OutlookとMailCraftと一緒に行ったテストによるものです。Gmailはそのテストに含まれていません。"
+      "h": "103af87de00a",
+      "t": "Thunderbirdの速度評価は、受信トレイに約6,000通のメールがある状態でOutlookとMailCraftと行ったMacでのテストによるものです。Gmailはそのテストに含まれていません。"
     },
     "alt:gmail:app:thunderbird.rev.clip.alt": {
       "h": "95b97ee8b730",

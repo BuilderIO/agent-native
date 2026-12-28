@@ -628,7 +628,7 @@ it("shows separate file grades without changing Overall or file-only rankings", 
     ["claude-code", "Codex CLI", 10, 10, false],
     ["chatgpt", "Open WebUI", 10, 10, true],
     ["chatgpt", "Gemini", 10, 10, true],
-    ["warp", "iTerm2", 20, 20, false],
+    // oracle-change: iTerm2’s themes now count toward Overall, as Ghostty’s do.
     ["conductor", "T3 Code", 10, 10, false],
     // oracle-change: Emdash saved the same ten edits without a return test.
     ["conductor", "Emdash", 10, 10, false],
@@ -685,7 +685,8 @@ it("shows separate file grades without changing Overall or file-only rankings", 
   }
   const themes = fileGrade("warp", "iTerm2");
   assert(themes);
-  expect(fileSample(themes)).toBe("20 of 20 themes, saved colors only");
+  // oracle-change: iTerm2’s count reads like Ghostty’s now that both count.
+  expect(fileSample(themes)).toBe("20 of 20 files");
   const chats = fileGrade("chatgpt", "Open WebUI");
   assert(chats);
   expect(fileSample(chats)).toBe("10 of 10 chats, JSON import only");
@@ -2398,7 +2399,6 @@ it.each(DOCS_LOCALES.filter((locale) => locale !== "en-US"))(
 
 it("selects the translation for each specific file test", () => {
   for (const [slug, app, key] of [
-    ["warp", "iTerm2", "themeColorCount"],
     ["chatgpt", "Open WebUI", "chatJsonCount"],
     ["chatgpt", "Gemini", "markdownTextCount"],
     ["chatgpt", "Jan", "markdownIndexCount"],

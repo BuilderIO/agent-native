@@ -348,7 +348,7 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
     return {
       source: "outlook",
       replacesSourceNote: true,
-      note: `Thunderbird got its speed letter in our test with Outlook and MailCraft. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
+      note: `Thunderbird got its speed letter in our Mac test with Outlook and MailCraft, using an inbox of about 6,000 messages. ${slug === "gmail" ? "Gmail" : "Superhuman"} wasn’t in that test.`,
     };
   if (slug === "google-sheets" && name === "GridCraft")
     return {

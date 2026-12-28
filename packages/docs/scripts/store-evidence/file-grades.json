@@ -13,24 +13,16 @@
     }
   },
   "warp": {
-    "label": "Color themes that kept a change",
+    "label": "Color themes that kept their colors",
     "total": 20,
     "passed": {
-      "Ghostty": 20
+      "Ghostty": 20,
+      "iTerm2": 20
     },
     "note": "Graded on 20 small, published color themes. We checked the color settings, not how they looked on screen.",
     "notes": {
-      "Ghostty": "All 20 themes we tried kept their text color and all 16 terminal colors in Ghostty’s saved settings after changing the background color and reloading. We didn’t test importing Warp settings."
-    },
-    "separate": {
-      "iTerm2": {
-        "method": "save",
-        "sampleLabel": "themes, saved colors only",
-        "passed": 20,
-        "total": 20,
-        "label": "Themes that kept all 18 colors",
-        "detail": "All 20 theme pairs we imported into iTerm2 kept their background, text and 16 terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
-      }
+      "Ghostty": "All 20 themes we tried kept their text color and all 16 terminal colors in Ghostty’s saved settings after changing the background color and reloading. We didn’t test importing Warp settings.",
+      "iTerm2": "All 20 theme pairs we imported into iTerm2 kept their background, text and 16 terminal colors in the saved settings. We didn’t test how they looked on screen or transfer from Warp."
     }
   },
   "photoshop": {
@@ -81,24 +73,24 @@
     }
   },
   "after-effects": {
-    "label": "After Effects projects that matched the composition checks",
+    "label": "After Effects projects that survived the round trip",
     "total": 16,
     "passed": {
       "HyperFrames": 0,
-      "EffectCraft": 13
+      "EffectCraft": 0
     },
     "totals": {
-      "HyperFrames": 1
+      "HyperFrames": 1,
+      "EffectCraft": 20
     },
     "instead": {
       "HyperFrames": "HyperFrames 0.10.42 can’t open After Effects projects (.aep)"
     },
     "notes": {
       "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
-      "EffectCraft": "All 16 opened, with frame-numbering warnings on every import. Three differed: one lost nested composition settings, one switched to automatic resolution and one opened at 1920 × 1080 instead of 100 × 100."
+      "EffectCraft": "Reconnecting missing clips and saving dropped video layers or left color bars in all 20 of our projects back in After Effects. Changing only a title and leaving missing clips alone kept the videos in all 20. All 16 published projects opened, three with differences."
     },
-    "openingOnly": true,
-    "note": "The grade covers opening 16 small After Effects projects with no external footage. It doesn’t cover rendered frames or saving changes back to After Effects."
+    "note": "The grade covers projects opened, saved and reopened in After Effects, with their footage still showing. It doesn’t cover every effect or a full render."
   },
   "dbdiagram-io": {
     "label": "Published designs that came back complete",
@@ -216,7 +208,9 @@
   "capcut": {
     "label": "Projects from other editors",
     "total": 2,
-    "totals": { "Concat": 10 },
+    "totals": {
+      "Concat": 10
+    },
     "notes": {
       "Concat": "We made 10 projects in CapCut 10.0.0. Concat 0.2.14 opened all 10 and kept our edits after reopening. Two titles changed size and weight, and one transition disappeared. We tested import and editing in Concat only."
     },
@@ -518,16 +512,18 @@
     }
   },
   "notion": {
-    "label": "Pages that opened in the app, opening only",
-    "total": 10,
+    "label": "Pages that looked right in the app and back in Notion",
+    "total": 12,
     "passed": {
-      "AFFiNE": 10,
-      "AppFlowy": 10
+      "AFFiNE": 0,
+      "AppFlowy": 0
     },
-    "openingOnly": true,
     "notes": {
-      "AFFiNE": "10 of 10 published Markdown pages opened in a ZIP with their titles and text previews intact. Opening only: files weren’t exported from Notion or sent back.",
-      "AppFlowy": "10 of 10 Markdown pages from one public Notion export opened with expected titles and text (file IDs appeared in the titles). Opening only: we didn’t test a ZIP or a whole workspace."
+      "AFFiNE": "0 of 22 pages looked right back in Notion. All 22 kept our edit. AFFiNE also opened all 10 published Markdown pages with their titles and text previews.",
+      "AppFlowy": "0 of 12 pages looked right back in Notion. All 12 kept our edit. AppFlowy also opened all 10 published Markdown pages with the expected titles and text."
+    },
+    "totals": {
+      "AFFiNE": 22
     }
   },
   "apple-notes": {
@@ -833,16 +829,16 @@
     "total": 15,
     "openingOnly": true,
     "passed": {
-      "Agent-Native Calendar": 12,
+      "Agent-Native Calendar": 14,
       "Thunderbird": 15
     },
     "note": "We checked opening only on Linux. The two apps used different sets of published files.",
     "notes": {
-      "Agent-Native Calendar": "12 distinct ICS files imported through the Import reader; all 21 events kept their titles. Saving events to an account wasn’t tested.",
+      "Agent-Native Calendar": "12 published ICS files and two of our own without repeating events imported. Four of our files with repeating events didn’t; the app said to import them in Google Calendar. Saving events to an account wasn’t tested.",
       "Thunderbird": "Thunderbird 153.9.0esr showed the expected titles and dates for 13 event entries in four ICS files in its import preview. It also showed the event and status in 11 invitation emails, including cancellations and changes to recurring events. All 15 files came from Mozilla’s published tests. We didn’t add events or reply."
     },
     "totals": {
-      "Agent-Native Calendar": 12
+      "Agent-Native Calendar": 18
     }
   },
   "todoist": {
@@ -859,7 +855,7 @@
       "Super Productivity": "Super Productivity 20.4.0 reads its own JSON backups. On Linux, Import from File rejected the first Todoist CSV as invalid JSON, so we stopped there. We didn’t try connecting a Todoist account."
     },
     "instead": {
-      "Super Productivity": "Super Productivity can’t import Todoist CSV files"
+      "Super Productivity": "The Store version can’t import Todoist CSV files or open the Todoist importer. The maker’s Mac app imported our tasks and kept their dates"
     }
   },
   "amplitude": {
