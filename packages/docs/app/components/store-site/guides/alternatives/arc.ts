@@ -1,4 +1,4 @@
-import { clipSlide, zenScroll } from "../clips";
+import { clipSlide, zenGlance } from "../clips";
 import type { AlternativesGuide } from "../types";
 import { libraryOfCongress } from "../works";
 
@@ -109,7 +109,7 @@ export const arcAlternatives: AlternativesGuide = {
           width: 1280,
           height: 800,
         },
-        clipSlide(zenScroll),
+        clipSlide(zenGlance),
       ],
       review: {
         intro:
@@ -177,7 +177,9 @@ export const arcAlternatives: AlternativesGuide = {
           {
             q: "How does Zen fit with your phone?",
             a: "**Only through Firefox.** Zen has no phone app, but its FAQ says you can share bookmarks, passwords and history with Firefox on your phone by using the same Mozilla account in both.",
-            sources: [["Zen’s FAQ on syncing", "https://docs.zen-browser.app/faq"]],
+            sources: [
+              ["Zen’s FAQ on syncing", "https://docs.zen-browser.app/faq"],
+            ],
           },
         ],
       },
@@ -195,8 +197,8 @@ export const arcAlternatives: AlternativesGuide = {
           height: 900,
         },
         {
-          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=c12fa66997",
-          alt: "Brave Shields over Webb’s Cosmic Cliffs on a NASA page, showing four trackers, ads and other items blocked.",
+          src: "/store-preview/guides/google-chrome/brave-shields.webp?v=9713ec673f",
+          alt: "Brave Shields is on for Wikipedia’s photosynthesis article and shows zero items blocked.",
           width: 1280,
           height: 800,
         },
@@ -267,7 +269,10 @@ export const arcAlternatives: AlternativesGuide = {
             sources: [
               ["Brave Rewards", "https://brave.com/brave-rewards/"],
               ["Brave Wallet", "https://brave.com/wallet/"],
-              ["A longtime user", "https://news.ycombinator.com/item?id=44302663"],
+              [
+                "A longtime user",
+                "https://news.ycombinator.com/item?id=44302663",
+              ],
             ],
           },
         ],
@@ -279,7 +284,11 @@ export const arcAlternatives: AlternativesGuide = {
     table: {
       takeaway:
         "Save Arc’s list of links before switching, and **check sign-ins before removing Arc**.",
-      columns: ["Spaces and pinned tabs", "Passwords and saved links", "What to expect"],
+      columns: [
+        "Spaces and pinned tabs",
+        "Passwords and saved links",
+        "What to expect",
+      ],
       rows: [
         {
           app: "Zen",

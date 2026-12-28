@@ -240,10 +240,10 @@ const pictures: Record<string, AppPicture[]> = {
   ],
   brave: [
     {
-      src: "/store-preview/apps/brave.webp?v=e6e3a86e8993",
-      width: 1600,
-      height: 1045,
-      alt: "Reading about Hallstatt in Brave, with its best-known view on screen.",
+      src: "/store-preview/apps/brave.webp?v=bf563f894285",
+      width: 1280,
+      height: 800,
+      alt: "Brave displaying Wikipedia’s article on photosynthesis.",
     },
     {
       lead: true,
@@ -446,9 +446,9 @@ const pictures: Record<string, AppPicture[]> = {
     },
     {
       src: "/store-preview/apps/jspaint-2.webp",
-      width: 888,
-      height: 555,
-      alt: "JS Paint showing a graffiti style yellow JS logo next to a cup holding brushes and a pencil",
+      width: 1280,
+      height: 800,
+      alt: "A house and sun drawn with simple shapes in JS Paint.",
     },
   ],
   presenton: [

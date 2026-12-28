@@ -45,7 +45,7 @@ import {
   helioScale,
   wordcraftReport,
   zedEdit,
-  zenScroll,
+  zenGlance,
 } from "./guides/clips";
 import type { AppGuide, GuideWindow } from "./guides/types";
 import type { App } from "./store-content";
@@ -220,7 +220,7 @@ const clips: Record<string, AppClip> = {
   helio: helioScale,
   wordcraft: wordcraftReport,
   zed: zedEdit,
-  zen: zenScroll,
+  zen: zenGlance,
   materialcraft: materialcraftAtomic,
   mermaid: mermaidTickets,
   storybook: storybookThemes,

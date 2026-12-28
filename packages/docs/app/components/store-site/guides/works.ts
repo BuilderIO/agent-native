@@ -157,7 +157,9 @@ export const works = {
   neonDrive: {
     text: "VectorCraft contributors",
     href: "https://github.com/storytold/vectorcraft",
-    license: mit("https://github.com/storytold/vectorcraft/blob/v0.25.3/LICENSE-MIT"),
+    license: mit(
+      "https://github.com/storytold/vectorcraft/blob/v0.25.3/LICENSE-MIT",
+    ),
   },
   omegaNebula: {
     text: "European Space Agency, NASA, and J. Hester (Arizona State University)",
@@ -211,6 +213,11 @@ export const works = {
     text: "Microsoft",
     href: "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
     license: by30Us,
+  },
+  photosynthesis: {
+    text: "Photosynthesis · Wikipedia contributors",
+    href: "https://en.wikipedia.org/wiki/Photosynthesis",
+    license: bySa40,
   },
   zionPark: {
     text: "Zion National Park · Wikivoyage contributors",
