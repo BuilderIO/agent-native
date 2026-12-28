@@ -256,6 +256,10 @@
         {
           "file": "002-ai-fill.patch",
           "digest": "ef342a92281ab6856afc91f5d174fabb7f0686f8b6342e9906462771826724b9"
+        },
+        {
+          "file": "003-large-psd.patch",
+          "digest": "cd1ce308cc8348ae6a5f0014bdc25bd9b9451b1cbb20d7eb039dcf7c1edca16d"
         }
       ]
     },
