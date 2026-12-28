@@ -1298,7 +1298,7 @@ it("grades the embedded editor in the same four-app trial on both pages", () => 
     const { fieldwork, rows } = guideScores(guide);
     const trial = fieldwork?.trial;
     assert(trial);
-    expect(fieldwork?.additionalTrials ?? []).toEqual([]);
+    expect(fieldwork.additionalTrials ?? []).toEqual([]);
     expect(
       trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
     ).toEqual(Array.from({ length: 4 }, () => [3, 3, 3]));

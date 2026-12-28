@@ -449,9 +449,7 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
   expect(code).not.toContain('aria-label="VS Code (OSS) · Performance · A ·');
   // oracle-change: Cursor now has a speed grade from the same jobs as Zed and VS Code.
   expect(code).toContain('aria-label="Cursor · Performance · D · 13.7/100"');
-  expect(code).toContain(
-    "Cursor took between 9% and 30% longer than VS Code",
-  );
+  expect(code).toContain("Cursor took between 9% and 30% longer than VS Code");
   expect(code).toContain('aria-label="Cursor · Compatibility · A · 100/100"');
   expect(code).toContain("10 of 10 projects, save fidelity only");
   // oracle-change: The OpenCode study is gone, so related guides link to the Conductor guide itself.

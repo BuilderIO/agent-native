@@ -87,12 +87,13 @@ it.each(DOCS_LOCALES)(
     }
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];
-    if (locale !== "en-US") {
-      const labels = evidence[locale];
-      expect(sheetsHtml).toContain('id="customization"');
-      expect(sheetsHtml).toContain(labels.Customization);
-      expect(sheetsHtml).not.toContain(">Customize with mods");
-    }
+    const customHeading =
+      locale === "en-US" ? "Customization" : evidence[locale].Customization;
+    expect(sheetsHtml).toContain('id="customization"');
+    expect(sheetsHtml).toContain(customHeading);
+    expect(
+      locale === "en-US" || !sheetsHtml.includes(">Customize with mods"),
+    ).toBe(true);
     expect(row("gridcraft")).toContain(" · D · 29/100");
     expect(row("gridcraft")).toContain(
       'href="' + prefix + '/apps/alternatives/excel/#performance"',
