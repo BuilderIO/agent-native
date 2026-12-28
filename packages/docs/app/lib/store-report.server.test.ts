@@ -280,7 +280,7 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
         ({ path }) => path === sitePathForLocale(guide.path, locale),
       );
       const heading = "## " + storeMessages[locale].grades.quickTake + "\n\n";
-      const parts = edition?.markdown.split(heading);
+      const parts = edition?.markdown?.split(heading);
       expect(parts, guide.slug + " " + locale).toHaveLength(2);
       expect(parts?.[1]?.split("\n")[0]).toBeTruthy();
       expect(parts?.[1]?.startsWith(page.quickTake)).toBe(locale === "en-US");

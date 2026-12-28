@@ -18,6 +18,9 @@ it.each(DOCS_LOCALES)(
   async (locale) => {
     const seg = locale === "en-US" ? undefined : locale.toLowerCase();
     const messages = await loadDocsMessages(locale);
+    if (!messages) throw new Error(locale);
+    const quickTakeLabel = messages.grades.quickTake;
+    const quoteCounts: Record<string, number> = {};
     const missing: string[] = [];
     const openingErrors: string[] = [];
     let photoshopFilesLinked = false;
@@ -45,7 +48,9 @@ it.each(DOCS_LOCALES)(
           ? reviews.find((review) => review.id === slug)
           : alternativesGuide(slug)
         )?.quickTake;
-      const label = ">" + messages.grades.quickTake + "</strong>";
+      if (slug && path.includes("/reviews/"))
+        quoteCounts[slug] = html.match(/<blockquote\b/g)?.length ?? 0;
+      const label = ">" + quickTakeLabel + "</strong>";
       const table = html.indexOf('id="score-');
       if (
         advice &&
@@ -103,6 +108,11 @@ it.each(DOCS_LOCALES)(
         />,
       );
     }
+    expect(quoteCounts).toMatchObject({
+      stackedit: 8,
+      photocraft: 4,
+      figcraft: 4,
+    });
     expect(openingErrors).toEqual([]);
     const row = (id: string) =>
       sheetsHtml.split('<tr id="score-' + id + '"')[1]?.split("</tr>")[0];

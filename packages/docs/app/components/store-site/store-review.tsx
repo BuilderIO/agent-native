@@ -469,6 +469,12 @@ function ReviewContent({
                   key={product.id}
                   {...product}
                   reports={item}
+                  translatedQuotes={
+                    product.highlights.length
+                      ? undefined
+                      : feedback.find((entry) => entry.name === product.name)
+                          ?.quotes
+                  }
                   quoteColumn={quoteColumn}
                 />
               ))}
