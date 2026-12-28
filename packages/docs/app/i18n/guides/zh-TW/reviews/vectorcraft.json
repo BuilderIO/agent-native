@@ -109,8 +109,8 @@
       "t": "Illustrator 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
     },
     "rev:vectorcraft:method[1][0]": {
-      "h": "11d27514025e",
-      "t": "我們在網頁版 VectorCraft 0.25.3 中對一張寬 2,000 像素的蝴蝶圖片測試了 16 色 Image Trace 與 Expand。在 SVG 中，我們使用 Direct Selection 移動一個錨點，相鄰曲線也跟著移動。在 Separations Preview 中，我們能只以灰階檢視青色油墨。我們沒有列印這張圖。關於 .ai 支援的資訊來自開發團隊文件，我們閱讀了 MCP 伺服器原始碼但未執行。在無頭 Chromium 的另一項測試中，我們在不同畫板上儲存了一個圓形與一個矩形，並在全新工作階段中重新開啟檔案，將每塊畫板各自匯出為 PNG 與 SVG。在這份 CMYK 文件中，部分色票在選色器中呈現藍色，但在儲存的檔案與匯出結果中卻變成其他顏色。我們尚未測試漸層網格。"
+      "h": "aa08bc46c4a9",
+      "t": "我們在網頁版 VectorCraft 0.25.3 中對一張寬 2,000 像素的蝴蝶圖片測試了 16 色 Image Trace 與 Expand。在 SVG 中，我們使用 Direct Selection 移動一個錨點，相鄰曲線也跟著移動。在 Separations Preview 中，我們能只以灰階檢視青色油墨。我們沒有列印這張圖。關於 .ai 支援的資訊來自開發團隊文件，我們閱讀了 MCP 伺服器原始碼但未執行。在無頭 Chromium 的另一項測試中，我們在不同畫板上儲存了一個圓形與一個矩形，並在全新工作階段中重新開啟檔案，將每塊畫板各自匯出為 PNG 與 SVG。在這份 CMYK 文件中，部分色票在選色器中呈現藍色，但在儲存的檔案與匯出結果中卻變成其他顏色。在無頭 Chrome 中，我們對一個矩形使用了 Object > Create Gradient Mesh，設定三列三欄，更改了三個點的顏色並移動了中心點。我們在全新工作階段中重新開啟專案並檢查網格與其顏色。匯出的 SVG 包含 113 個多邊形，沒有漸層網格。"
     },
     "rev:vectorcraft:method[2][0]": {
       "h": "014aaba12576",
@@ -417,8 +417,8 @@
       "t": "兩者都能在列印前預覽個別油墨。在 VectorCraft 的「Separations Preview」中，青色會以灰階呈現；我們尚未用它列印。"
     },
     "rev:vectorcraft:note:gradient-mesh": {
-      "h": "2085c4a12dd5",
-      "t": "兩者都支援漸層網格，可在表面上柔和地混合色彩。我們尚未親自測試 VectorCraft 的漸層網格。"
+      "h": "1ef52d7782c2",
+      "t": "兩者都支援漸層網格。如果想保留網格，請保留 VectorCraft 檔案；重新開啟時它保留了各點的顏色與位置，而匯出的 SVG 改用了 113 個彩色多邊形。"
     },
     "rev:vectorcraft:story:logo.b[1].img[0].detail": {
       "h": "6dfbd9bfc6aa",
