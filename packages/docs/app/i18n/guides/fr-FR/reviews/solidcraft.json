@@ -45,8 +45,8 @@
       "t": "**SolidCraft convient aux nouvelles pièces que vous prévoyez d'imprimer.** Les esquisses restent modifiables et il exporte en STL, 3MF et en dessins multivues.\n\nPour les projets de passionnés, SOLIDWORKS propose aussi une édition Makers annuelle à $48. SOLIDWORKS Commercial ne peut pas ouvrir les fichiers Makers natifs.\n\n**Gardez SOLIDWORKS si vos clients doivent réviser vos esquisses ou vos assemblages.** Une copie STEP laisse l'historique de conception derrière elle.\n\nSi vous devez planifier des découpes pour une fraiseuse, SOLIDWORKS inclut un fraisage de base avec un abonnement. FreeCAD est une option gratuite pour ce travail."
     },
     "rev:solidcraft:feedback": {
-      "h": "9008acde0202",
-      "t": "Nous avons comparé SolidCraft 0.69.1 à SOLIDWORKS Design Standard. Pour les raccourcis, les feuilles de dessin, la discussion sur ordinateur et l’export de maillages, nous nous sommes appuyés sur la documentation de SolidCraft."
+      "h": "2d92fafb702d",
+      "t": "Nous avons comparé SolidCraft 0.69.1 à SOLIDWORKS Design Standard. Pour les raccourcis, les feuilles de dessin, la discussion sur ordinateur et l’export 3MF, nous nous sommes appuyés sur la documentation de SolidCraft."
     },
     "rev:solidcraft:desc": {
       "h": "a94af6c76380",
@@ -93,8 +93,8 @@
       "t": "Sans plugins, SolidCraft 0.73.0 sous Linux a ouvert notre fichier de contrôle STEP, mais aucune des 10 pièces .sldprt vérifiées. Nous avons uniquement testé l’ouverture."
     },
     "rev:solidcraft:method[2][0]": {
-      "h": "c849887e3564",
-      "t": "Nous avons enregistré la vue en coupe dans SolidCraft 0.62.0. L’image de l’export de maillage montre les options de la version 0.69.1. Les deux images proviennent de l’application web."
+      "h": "a62f017175b1",
+      "t": "Nous avons enregistré la vue en coupe dans SolidCraft 0.62.0. L’image de l’export de maillage montre les options de la version 0.69.1. Les deux images proviennent de l’application web. Nous avons exporté la plaque séparément avec l’outil en ligne de commande Mac de SolidCraft 0.75.0. Les deux maillages STL étaient fermés, avec moins de 0,01 % d’erreur de volume. Nous avons ouvert chaque fichier dans PrusaSlicer 2.7.2 et l’avons tranché à 0,2 mm par couche. Nous avons vérifié les trajectoires d’outil des 40 couches ainsi que les aperçus des couches 1, 20 et 40. Nous n’avons testé ni la fenêtre d’export de bureau ni la connexion directe à un trancheur."
     },
     "rev:solidcraft:method[3][0]": {
       "h": "9576d3bcdc23",
@@ -157,8 +157,8 @@
       "t": "STL vérifié, 3MF documenté"
     },
     "rev:solidcraft:compat.table.row[2].c[1]": {
-      "h": "f27cfe9ed2c3",
-      "t": "Une plaque à deux trous a conservé ses dimensions en STL. Nous n'avons ni essayé de trancheur ni imprimé la pièce."
+      "h": "460e97e3e64e",
+      "t": "Les deux fichiers STL ont conservé les dimensions de la plaque dans PrusaSlicer. Les deux trous sont restés ouverts sur chaque couche. Nous n’avons pas imprimé la pièce."
     },
     "rev:solidcraft:compat.table.row[3].c[0]": {
       "h": "a18be42bfcd3",
@@ -253,8 +253,8 @@
       "t": ". EasyPrint envoie la pièce vers un trancheur en ligne et nécessite de se connecter à Printables."
     },
     "rev:solidcraft:story:3d-printing.b[2].t[0]": {
-      "h": "53c08ba51e6b",
-      "t": "L'outil en ligne de commande Mac de SolidCraft (0.75.0) a exporté une plaque de 60 × 40 × 8 mm avec deux trous. Les fichiers STL standard et le plus fin étaient tous deux des maillages fermés, avec les bonnes dimensions et moins de 0.01% d'erreur de volume. Nous n'avons testé ni la fenêtre d'export de bureau, ni le 3MF."
+      "h": "d9c352d467d9",
+      "t": "Les fichiers STL standard et le plus fin issus de l’outil en ligne de commande Mac de SolidCraft mesuraient tous deux 60 × 40 × 8 mm dans PrusaSlicer. Les deux trous sont restés ouverts à travers les 40 couches dans chaque fichier. Nous n’avons ni imprimé la pièce ni testé le 3MF."
     },
     "rev:solidcraft:story:3d-printing.b[3].img[0].alt": {
       "h": "18cc7316a736",

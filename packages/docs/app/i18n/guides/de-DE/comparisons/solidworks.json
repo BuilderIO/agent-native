@@ -125,8 +125,8 @@
       "t": "**Ändern Sie ein Teil anhand seiner Skizze.** SolidCraft erklärt, wie eine Änderung der Maße die davon abhängigen Funktionen aktualisiert."
     },
     "alt:solidworks:app:solidcraft.rev.good[1]": {
-      "h": "eeba4f555365",
-      "t": "**Nutzen Sie Ihren eigenen Slicer.** Das Mac-Befehlszeilentool von SolidCraft exportierte eine Platte mit zwei Löchern als STL mit den richtigen Maßen. SolidCraft führt auch den 3MF-Export auf. 3MF haben wir nicht ausprobiert und das Teil nicht gedruckt."
+      "h": "9074fd8796ce",
+      "t": "**Nutzen Sie Ihren eigenen Slicer.** In PrusaSlicer behielten beide STL-Dateien aus dem Mac-Befehlszeilentool von SolidCraft die Maße der Platte bei, und beide Löcher blieben über alle 40 Schichten hinweg offen. 3MF haben wir nicht ausprobiert und das Teil nicht gedruckt."
     },
     "alt:solidworks:app:solidcraft.rev.good[2]": {
       "h": "e959a73bed36",
@@ -489,8 +489,8 @@
       "t": "**SolidCraft deckt die Grundlagen ab, um ein Teil für den 3D-Druck zu entwerfen.** Mit FreeCAD können Sie außerdem Fräsarbeiten planen.\n\nBewahren Sie die ursprünglichen SOLIDWORKS-Dateien auf, wenn Sie Skizzen oder Verknüpfungen in Baugruppen bearbeiten müssen. Bei einer STEP-Kopie gehen beides verloren."
     },
     "cmp:solidworks:takeaway": {
-      "h": "8206f02247d9",
-      "t": "**Bleibe bei SOLIDWORKS, wenn Kunden eine bearbeitbare Baugruppe zurückbrauchen.** Du kannst außerdem eine Skizze ändern und diese Änderung durch deine bestehenden Designs tragen.\n\n**Probiere SolidCraft für neue Teile, die du in 3D drucken wirst.** Es exportiert STL und 3MF für deinen Slicer, auch wenn wir keinen der beiden Exporte getestet haben.\n\n**Probiere FreeCAD, wenn du ein Teil modellieren und die Bearbeitung in einer kostenlosen Desktop-App planen willst.** Blech braucht das gesonderte Add-on SheetMetal und eine Python-Abhängigkeit."
+      "h": "1e2049bc3eba",
+      "t": "**Bleibe bei SOLIDWORKS, wenn Kunden eine bearbeitbare Baugruppe zurückbrauchen.** Du kannst außerdem eine Skizze ändern und diese Änderung durch deine bestehenden Designs tragen.\n\n**Probiere SolidCraft für neue Teile, die du in 3D drucken wirst.** Unsere STL-Dateien hielten beide Löcher in PrusaSlicer offen. SolidCraft führt auch den 3MF-Export auf. 3MF haben wir nicht getestet und das Teil nicht gedruckt.\n\n**Probiere FreeCAD, wenn du ein Teil modellieren und die Bearbeitung in einer kostenlosen Desktop-App planen willst.** Blech braucht das gesonderte Add-on SheetMetal und eine Python-Abhängigkeit."
     },
     "cmp:solidworks:method": {
       "h": "3c3cabe15f12",
