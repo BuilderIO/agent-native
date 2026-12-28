@@ -924,6 +924,8 @@ note(
   "/store-preview/guides/opendaw/opendaw-saving.webp",
   "/store-preview/guides/wordcraft/wordcraft-long-documents.mp4",
   "/store-preview/guides/wordcraft/wordcraft-long-documents.webp",
+  "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.mp4",
+  "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

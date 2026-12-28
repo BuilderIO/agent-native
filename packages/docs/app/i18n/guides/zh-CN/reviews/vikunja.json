@@ -431,6 +431,10 @@
     "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
       "h": "c521e68475d6",
       "t": "自托管 Vikunja 2.9.1 的 Autumn Launch 项目列表中，Share this project 会打开一个设为只读权限的链接共享对话框，然后 Cancel 关闭对话框回到项目列表"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "c69cfa268cd4",
+      "t": "自托管 Vikunja 2.9.1 里有一份虚构的 Studio upkeep 列表，输入 Water studio ferns every 2 weeks 会创建时间在 2 小时后的任务，打开其详情显示 Repeat Every 2 weeks，然后删除后恢复列表"
     }
   }
 }

@@ -1528,6 +1528,15 @@ export const vikunjaSharing: StudyClip = {
   alt: "Self-hosted Vikunja 2.9.1 with the Autumn Launch project list where Share this project opens a link-share dialog set to Read only permission, then Cancel closes the dialog back to the project list",
 };
 
+export const vikunjaRepeating: StudyClip = {
+  src: "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.mp4?v=48903f9109",
+  poster:
+    "/store-preview/guides/vikunja/vikunja-repeating-in-vikunja.webp?v=299c833e24",
+  width: 1280,
+  height: 800,
+  alt: "Self-hosted Vikunja 2.9.1 with a fictional Studio upkeep list where typing Water studio ferns every 2 weeks creates a task due in 2 hours, opening its detail shows Repeat Every 2 weeks, then deleting it restores the list",
+};
+
 export const notecraftPage: StudyClip = {
   src: "/store-preview/guides/onenote/page-notecraft-clip.mp4?v=e2f17d16b2",
   poster: "/store-preview/guides/onenote/page-notecraft-clip.webp?v=2414b1994c",

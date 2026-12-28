@@ -431,6 +431,10 @@
     "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
       "h": "c521e68475d6",
       "t": "Vikunja 2.9.1 autohospedado con la lista de proyectos Autumn Launch donde Share this project abre un diálogo de enlace compartido con permiso de solo lectura, y luego Cancel cierra el diálogo de vuelta a la lista de proyectos"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "c69cfa268cd4",
+      "t": "Vikunja 2.9.1 autohospedado con una lista ficticia de mantenimiento del estudio donde escribir Water studio ferns every 2 weeks crea una tarea con vencimiento en 2 horas, abrir su detalle muestra Repeat Every 2 weeks, y luego borrarla restaura la lista"
     }
   }
 }

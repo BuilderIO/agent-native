@@ -431,6 +431,10 @@
     "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
       "h": "c521e68475d6",
       "t": "Vikunja 2.9.1 ذاتية الاستضافة مع قائمة مشروع Autumn Launch حيث يفتح Share this project حوار مشاركة رابط مضبوطًا على إذن Read only، ثم يغلق Cancel الحوار ويعيد قائمة المشروع"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "c69cfa268cd4",
+      "t": "Vikunja 2.9.1 ذاتية الاستضافة مع قائمة صيانة Studio خيالية حيث تؤدي كتابة Water studio ferns every 2 weeks إلى إنشاء مهمة تستحق خلال ساعتين، ويُظهر فتح تفاصيلها Repeat Every 2 weeks، ثم تعيد إزالتها القائمة"
     }
   }
 }
