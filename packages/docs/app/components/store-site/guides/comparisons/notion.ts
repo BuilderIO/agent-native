@@ -29,7 +29,7 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/data-view/src/property-presets/index.ts#L13-L22",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "boards",
@@ -40,7 +40,7 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/blocksuite/affine/blocks/database/src/configs/slash-menu.ts#L80-L110",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "calendar",
@@ -52,7 +52,7 @@ export const notion: GuideData = {
           "https://github.com/toeverything/AFFiNE/releases/tag/v0.27.0",
         ],
         note: "AFFiNE’s calendar arrived in July 2026.",
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "comments",
@@ -64,6 +64,7 @@ export const notion: GuideData = {
           "https://github.com/toeverything/AFFiNE/releases/tag/v0.23.0",
         ],
         note: "In AFFiNE, turn on sync first.",
+        tested: [0],
       },
       {
         id: "page-access",
@@ -86,6 +87,7 @@ export const notion: GuideData = {
           "https://affine.pro/pricing",
         ],
         note: "All three keep seven days in their free cloud plans.",
+        tested: [0],
       },
       {
         id: "publish",
@@ -97,6 +99,7 @@ export const notion: GuideData = {
           "https://github.com/toeverything/AFFiNE/blob/canary/packages/frontend/i18n/src/resources/en.json",
         ],
         note: "In AppFlowy’s cloud, publishing needs Pro. Its free server includes it. In AFFiNE, turn on sync first.",
+        tested: [0],
       },
       {
         id: "invite-free",
@@ -130,6 +133,7 @@ export const notion: GuideData = {
           "https://github.com/toeverything/AFFiNE/tree/canary/blocksuite/affine/data-view/src/property-presets",
         ],
         note: "AppFlowy’s formulas arrived in September 2026.",
+        tested: [0],
       },
       {
         id: "timeline",
@@ -141,6 +145,7 @@ export const notion: GuideData = {
           "https://docs.affine.pro/core-concepts/elements-of-affine/blocks-with-databases",
         ],
         note: "In AppFlowy’s cloud, the timeline comes with Pro. It was switched off when we worked without an account.",
+        tested: [0],
       },
       {
         id: "whiteboard",
@@ -175,7 +180,7 @@ export const notion: GuideData = {
           "https://github.com/AppFlowy-IO/AppFlowy",
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/components/page-list/operation-menu-items/export.tsx#L107-L113",
         ],
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "export-pdf",
@@ -187,7 +192,7 @@ export const notion: GuideData = {
           "https://github.com/toeverything/AFFiNE/blob/v0.27.4/packages/frontend/core/src/components/page-list/operation-menu-items/export.tsx#L62-L76",
         ],
         note: "In AFFiNE you print the page to a PDF.",
-        tested: [1],
+        tested: [0, 1],
       },
       {
         id: "offline",
@@ -199,6 +204,7 @@ export const notion: GuideData = {
           "https://affine.pro/download",
         ],
         note: "Notion works offline in its desktop and phone apps, not in a browser. On the free plan you choose each page before you leave.",
+        tested: [0],
       },
       {
         id: "phone",
