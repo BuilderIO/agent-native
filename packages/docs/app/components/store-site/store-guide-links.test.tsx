@@ -94,6 +94,9 @@ it.each(DOCS_LOCALES)(
     expect(row("libreoffice")).toContain('href="#performance-3"');
     for (const phrase of [
       "its own tests.",
+      "with the right contents.",
+      "Established commercial products still sold",
+      "We use the maker’s dated release notes",
       "in the app’s menus.",
       "More tasks",
       "Performance comparison",

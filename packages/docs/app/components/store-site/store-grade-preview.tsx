@@ -1148,21 +1148,22 @@ function BorderlineLine({ range }: { range: readonly [number, number] }) {
   );
 }
 
+function GradeNote({ note }: { note: string }) {
+  const { t, english } = usePreviewLocale();
+  let text = note;
+  if (!english) {
+    if (note === fileGrade("excel", "LibreOffice Calc")?.note)
+      text = t("guideSections.excelSample");
+    if (note === fileGrade("google-sheets", "GridCraft")?.note)
+      text = t("guideSections.sheetsSample");
+  }
+  return <p className={line + " mt-1.5"}>{text}</p>;
+}
+
 /**
  * Every grade that applies to one product, in page order, each with its panel.
  * One we don't have yet stays, and its panel says what's missing.
  */
-function GradeNote({ note }: { note: string }) {
-  const { t, english } = usePreviewLocale();
-  return (
-    <p className={line + " mt-1.5"}>
-      {!english && note === fileGrade("excel", "LibreOffice Calc")?.note
-        ? t("guideSections.excelSample")
-        : note}
-    </p>
-  );
-}
-
 export function gradePanels({
   product,
   products: everyProduct,
