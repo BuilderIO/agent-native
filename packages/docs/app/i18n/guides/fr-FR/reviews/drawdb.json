@@ -365,8 +365,8 @@
       "t": "drawDB est-il meilleur que Lucidchart pour les bases de données ?"
     },
     "rev:drawdb:qa[5][1]": {
-      "h": "aad7ec8dae40",
-      "t": "**Choisissez drawDB si vous partez du SQL ou du DBML.** Lucidchart permet aussi de créer des organigrammes et des structures organisationnelles. Si vous transférez un diagramme de base de données depuis Lucidchart, conservez l’image comme référence. La page d’aide de Lucid indique que son export SQL n’inclut pas les liens entre les tables."
+      "h": "3580208c30b0",
+      "t": "**Choisissez drawDB si vous partez du SQL ou du DBML.** Lucidchart permet aussi de créer des organigrammes et des structures organisationnelles. Si vous transférez un diagramme de base de données depuis Lucidchart, conservez l’image comme référence. La page d’aide de Lucid indique que son export SQL n’inclut pas les liens entre les tables. De plus, notre compte gratuit ne nous a fourni aucun fichier SQL utilisable par drawDB."
     },
     "rev:drawdb:qa[5][2]": {
       "h": "2f97d16b1e01",

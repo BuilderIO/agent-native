@@ -169,8 +169,8 @@
       "t": "您提供的內容"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "df1a50e1675f",
-      "t": "評級僅涵蓋開啟 Mermaid 檔案。我們尚未驗證從 Lucidchart 搬過去之後什麼能保留下來。"
+      "h": "a561470ad070",
+      "t": "評級僅涵蓋開啟 Mermaid 檔案。我們沒有找到把 Lucidchart 圖表直接搬到這裡的辦法。"
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -201,8 +201,8 @@
       "t": "透過 Lucid MCP，未測試"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "aa72c7aece8e",
-      "t": "Lucidchart 的匯出選單沒有列出 Mermaid。Lucid 的 MCP 伺服器可以把圖表匯出為 Mermaid 程式碼並存為 .mmd，但我們沒有試那條路。"
+      "h": "f08c755a8abc",
+      "t": "Lucidchart 的匯出選單沒有 Mermaid，在我們的測試中也沒有這個編輯器能開啟的檔案。Lucid 的 MCP 伺服器可以把圖表匯出為 Mermaid 程式碼並存為 .mmd，但我們沒有試那條路。"
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",

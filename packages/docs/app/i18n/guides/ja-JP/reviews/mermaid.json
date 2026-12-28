@@ -169,8 +169,8 @@
       "t": "用意するもの"
     },
     "rev:mermaid:compat.table.takeaway": {
-      "h": "df1a50e1675f",
-      "t": "評価は Mermaid ファイルを開くことだけをカバーします。Lucidchart から移動したときに何が残るかは確認していません。"
+      "h": "a561470ad070",
+      "t": "評価は Mermaid ファイルを開くことだけをカバーします。Lucidchart の図を直接ここに移す方法は見つかりませんでした。"
     },
     "rev:mermaid:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -201,8 +201,8 @@
       "t": "Lucid MCP 経由、テストしていません"
     },
     "rev:mermaid:compat.table.row[2].c[1]": {
-      "h": "aa72c7aece8e",
-      "t": "Lucidchart のエクスポートメニューに Mermaid はありません。Lucid の MCP サーバーは図を Mermaid コードとしてエクスポートして .mmd として保存できますが、その経路は試していません。"
+      "h": "f08c755a8abc",
+      "t": "Lucidchart の書き出しメニューに Mermaid はなく、当社のテストではこのエディターで開けるファイルがありませんでした。Lucid の MCP サーバーは図を Mermaid コードとしてエクスポートして .mmd として保存できますが、その経路は試していません。"
     },
     "rev:mermaid:story:sequence.heading": {
       "h": "437f166c930c",

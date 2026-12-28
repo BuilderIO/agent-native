@@ -445,8 +445,8 @@
       "t": "我可以將 Lucidchart 的資料庫圖表帶到 drawDB 嗎？"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].a": {
-      "h": "31c27e6fff46",
-      "t": "**請保留你的圖表以重新連接資料表。** Lucid 表示其 SQL 匯出不包含關聯。\n\ndrawDB 開啟了我們嘗試的十個公開 SQL 範例中的一半。其餘都出現語法錯誤，且沒有一個來自 Lucidchart。"
+      "h": "2c955e03cc79",
+      "t": "在我們的測試中不能。我們的 Lucidchart 免費帳戶沒有給出任何 drawDB 能用的 SQL 檔案，drawDB 也拒絕了 JSON 匯出。Lucid 表示其 SQL 匯出不含關聯，所以請保留一份圖表以便重新連接各資料表。\n\ndrawDB 開啟了我們嘗試的十個公開 SQL 範例中的一半。其餘都出現語法錯誤，且沒有一個來自 Lucidchart。"
     },
     "alt:lucidchart:app:drawdb.rev.qa[2].sources[0]": {
       "h": "d25c56f5460d",
@@ -549,8 +549,8 @@
       "t": "draw.io 的開發商建議使用鍵盤快捷鍵複製並貼上圖表。"
     },
     "alt:lucidchart:compat.table.caption": {
-      "h": "21cea17b5c3a",
-      "t": "我們對 Lucidchart 功能的說明來自 Lucid 的文件。開啟評級對 Excalidraw 和 Mermaid Live Editor 使用已發布的 Mermaid 檔案，對 drawDB 使用範例 SQL 檔案。這些都不是來自 Lucidchart。只有十個已發布的 Lucidchart VSDX 匯出會計入 draw.io 的評級。較舊的 VDX 檔案另行計算。我們沒有使用 Lucid 的 MCP 轉換。"
+      "h": "42545f057e48",
+      "t": "我們對 Lucidchart 功能的說明來自 Lucid 的文件。開啟評級對 Excalidraw 和 Mermaid Live Editor 使用已發布的 Mermaid 檔案，對 drawDB 使用範例 SQL 檔案。這些都不是來自 Lucidchart。還試了自己兩張小圖的匯出檔。我們只有十個已發布的 Lucidchart VSDX 匯出會計入 draw.io 的評級。較舊的 VDX 檔案另行計算。我們沒有使用 Lucid 的 MCP 轉換。"
     },
     "alt:lucidchart:compat.table.col[0]": {
       "h": "826fe93f12fe",
@@ -565,40 +565,40 @@
       "t": "預期狀況"
     },
     "alt:lucidchart:compat.table.row[0].c[0]": {
-      "h": "34e371ba3581",
-      "t": "可開啟 Mermaid 文字，未測試 Lucid 轉換流程"
+      "h": "54dd328a63af",
+      "t": "Lucidchart 檔案：僅作圖片開啟"
     },
     "alt:lucidchart:compat.table.row[0].c[1]": {
       "h": "6584f6fe9571",
       "t": "無法撰寫 SQL"
     },
     "alt:lucidchart:compat.table.row[0].c[2]": {
-      "h": "19630a29d7dc",
-      "t": "Excalidraw 將全部十個公開 Mermaid 流程圖都轉換為**可編輯的形狀**。Lucid 的 MCP 伺服器可以將圖表轉換為 Mermaid 文字，但我們的檔案沒有一個是透過該途徑取得的。"
+      "h": "d4bc113fdf3d",
+      "t": "我們試了自己用 Lucidchart 畫的小圖的匯出檔。**SVG 和 PNG 只能當圖片開啟**，沒有任何內容可編輯，Excalidraw 拒絕了 VSDX 和 JSON 檔案。另外，10 個公開的 .mmd 流程圖（均非來自 Lucidchart）能以可編輯圖形開啟。我們沒有嘗試 Lucid 的 MCP 轉 Mermaid 途徑。"
     },
     "alt:lucidchart:compat.table.row[1].c[0]": {
-      "h": "34e371ba3581",
-      "t": "可開啟 Mermaid 文字，未測試 Lucid 轉換流程"
+      "h": "599ad38183ea",
+      "t": "沒有可開啟的 Lucidchart 檔案"
     },
     "alt:lucidchart:compat.table.row[1].c[1]": {
       "h": "bf6ce4e3bdf8",
       "t": "可繪製資料表，無法撰寫 SQL"
     },
     "alt:lucidchart:compat.table.row[1].c[2]": {
-      "h": "8ccd42fcd48e",
-      "t": "在這裡使用 Open MMD file 也能開啟相同的 Mermaid 文字。我們試用的 10 個公開 .mmd 流程圖都能呈現。您需要編輯文字來修改圖表，無法拖曳圖形。我們沒有使用 Lucid 的 MCP 流程，因此沒有測試 Lucidchart 製作的檔案。"
+      "h": "b1356deed1bc",
+      "t": "我們的 Lucidchart 免費帳戶**沒有提供 Mermaid 或其他圖表文字匯出**，所以這裡沒有可開啟的內容。另外，我們試過的 10 個公開 .mmd 流程圖全部能顯示，均非來自 Lucidchart。你透過編輯文字修改圖表，無法拖曳圖形。我們沒有嘗試 Lucid 的 MCP 途徑。"
     },
     "alt:lucidchart:compat.table.row[2].c[0]": {
-      "h": "2c9804abf58c",
-      "t": "可部分開啟 SQL，未測試 Lucid 轉換流程"
+      "h": "5ae1112cc14c",
+      "t": "沒有可用的 Lucidchart 檔案"
     },
     "alt:lucidchart:compat.table.row[2].c[1]": {
       "h": "bab5637b388c",
       "t": "可讀取 SQL 檔案"
     },
     "alt:lucidchart:compat.table.row[2].c[2]": {
-      "h": "9bb1fcd09fc6",
-      "t": "Lucid 表示其 **SQL 匯出省略了關聯**，因此你需要重新連接資料表。十個公開 SQL 範例中只有一半能在 drawDB 中開啟。其餘出現語法錯誤，通常不只在 CREATE TABLE 之外。一個 PostgreSQL 檢視遺失了。這些檔案都不是來自 Lucidchart，我們也只檢查了開啟功能。"
+      "h": "b052628e1c64",
+      "t": "我們的 Lucidchart 免費帳戶**沒有給出任何 drawDB 能用的 SQL 檔案**。我們的資料表是用一般矩形畫的。drawDB 也拒絕了 Lucidchart 的 JSON 匯出。十個公開 SQL 範例中只有一半能在 drawDB 中開啟。其餘出現語法錯誤，通常不只在 CREATE TABLE 之外。一個 PostgreSQL 檢視遺失了。這些檔案都不是來自 Lucidchart，我們也只檢查了開啟功能。"
     },
     "alt:lucidchart:compat.table.row[3].c[0]": {
       "h": "b92c45a7f145",
@@ -609,8 +609,8 @@
       "t": "網頁編輯器可以匯入 SQL，但無法匯出"
     },
     "alt:lucidchart:compat.table.row[3].c[2]": {
-      "h": "69ac27b8f3ec",
-      "t": "全部 10 個 VSDX 檔案都開啟了，但 draw.io 在其中兩個檔案中把直式單引號改成了 prime 標記。**全部十個較舊的 VDX 檔案都被拒絕。** 我們沒有嘗試複製貼上、匯入 JSON，或將 SQL 從 Lucidchart 移到 draw.io。"
+      "h": "7e8b761b5b43",
+      "t": "全部 10 個 VSDX 檔案都開啟了，但 draw.io 在其中兩個檔案中把直式單引號改成了 prime 標記。**全部十個較舊的 VDX 檔案都被拒絕。**我們自己的兩個小圖表匯出為 VSDX 後，也**以可編輯圖形開啟**，移動圖形時連接線保持相連。 我們沒有嘗試複製貼上、匯入 JSON，或將 SQL 從 Lucidchart 移到 draw.io。"
     },
     "orig:lucidchart:plans": {
       "h": "6983b5378e41",
@@ -913,8 +913,8 @@
       "t": "可以用免費應用程式開啟 Lucidchart 檔案嗎？"
     },
     "cmp:lucidchart:qa[2][1]": {
-      "h": "6b64e05a4eb9",
-      "t": "**draw.io 可以匯入 Lucidchart JSON，但取得該檔案可能很困難。** 其開發商建議使用鍵盤快捷鍵複製並貼上圖表。Lucid 表示，連接 Lucidchart 的 AI 助手可以將圖表轉成 Mermaid 文字，再貼到 Mermaid Live Editor 或 Excalidraw 中。我們尚未測試複製到 draw.io 或將圖表轉換為 Mermaid。否則，請將完成的圖表存成 PDF 或 SVG，並重新繪製你仍會修改的圖表。Lucidchart 匯出的 SQL 不含關聯，而 drawDB 可以讀取 SQL，但我們尚未驗證這次轉移。"
+      "h": "5ca603ebbe35",
+      "t": "**draw.io 可以匯入 Lucidchart JSON，但取得該檔案可能很困難。** 其開發商建議使用鍵盤快捷鍵複製並貼上圖表。Lucid 表示，連接 Lucidchart 的 AI 助手可以將圖表轉成 Mermaid 文字，再貼到 Mermaid Live Editor 或 Excalidraw 中。我們的兩個小圖表匯出為 VSDX 後，在 draw.io 中以可編輯圖形開啟。我們尚未測試複製到 draw.io 或將圖表轉換為 Mermaid。否則，請將完成的圖表存成 PDF 或 SVG，並重新繪製你仍會修改的圖表。Lucid 表示其 SQL 匯出不含關聯，而我們的免費帳戶沒有給出任何 drawDB 能用的 SQL 檔案。"
     },
     "cmp:lucidchart:qa[2][2]": {
       "h": "22a19c726843",
