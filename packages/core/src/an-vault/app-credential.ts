@@ -1,9 +1,9 @@
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
-import os from "node:os";
 import path from "node:path";
 
 import { writeTextFileAtomically } from "../cli/atomic-json-file.js";
+import { findWorkspaceRoot } from "../mcp/workspace-resolve.js";
 import {
   AnVaultError,
   AppClient,
@@ -116,9 +116,10 @@ export interface AnVaultClientDeps {
   sleep?: (ms: number) => Promise<void>;
   /**
    * Where a branch container keeps its app keys. Default:
-   * `~/.agent-native/an-vault`, the same for every process in the container
-   * whatever its working directory: a process that found no key would re-key
-   * the app and stop everyone else's tokens.
+   * `.agent-native/an-vault` at the workspace root (the working directory
+   * outside a workspace): with the project, so it survives restarts, and the
+   * same for every process whatever its working directory, since a process
+   * that found no key would re-key the app and stop everyone else's tokens.
    */
   keyDir?: string;
   log?: (message: string) => void;
@@ -161,7 +162,13 @@ export function createAnVaultClient(
     fetchImpl: deps.fetchImpl ?? fetch,
     now: deps.now ?? (() => new Date()),
     sleep: deps.sleep ?? ((ms) => new Promise((done) => setTimeout(done, ms))),
-    keyDir: deps.keyDir ?? path.join(os.homedir(), ".agent-native", "an-vault"),
+    keyDir:
+      deps.keyDir ??
+      path.join(
+        findWorkspaceRoot(process.cwd()) ?? process.cwd(),
+        ".agent-native",
+        "an-vault",
+      ),
     log: deps.log ?? ((message) => console.warn(`[an-vault] ${message}`)),
   });
 }
