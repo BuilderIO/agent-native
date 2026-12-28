@@ -4755,6 +4755,7 @@ const jaJP = {
     openingCount: "{{total}} ファイル中 {{passed}} 件 · 開く操作のみ",
     otherFilesCount: "別のファイル {{total}} 件中 {{passed}} 件 · 開く操作のみ",
     fileCount: "{{total}} ファイル中 {{passed}} 件",
+    bookmarkCount: "{{total}} ブックマーク中 {{passed}} 件",
     notYetGraded: "まだ評価されていません",
     noLongerAvailable: "提供終了",
     doesNotApply: "該当なし",

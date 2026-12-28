@@ -4724,6 +4724,7 @@ const enUS = {
     levelExtensions: "Extensions",
     levelSettings: "Settings",
     fileCount: "{{passed}} of {{total}} files",
+    bookmarkCount: "{{passed}} of {{total}} bookmarks",
     noImport: "Opening only · no import",
     overallBreakdown: "How {{app}}’s overall grade adds up",
     scoreBreakdown: "How {{app}}’s score adds up for now",

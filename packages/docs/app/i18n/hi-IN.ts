@@ -4676,6 +4676,7 @@ const hiIN = {
     openingCount: "{{total}} में से {{passed}} फ़ाइलें · सिर्फ़ खोलना",
     otherFilesCount: "{{total}} अलग फ़ाइलों में से {{passed}} · सिर्फ़ खोलना",
     fileCount: "{{total}} में से {{passed}} फ़ाइलें",
+    bookmarkCount: "{{total}} में से {{passed}} बुकमार्क",
     notYetGraded: "अभी ग्रेड नहीं दिया गया",
     noLongerAvailable: "अब उपलब्ध नहीं",
     doesNotApply: "लागू नहीं होता",
