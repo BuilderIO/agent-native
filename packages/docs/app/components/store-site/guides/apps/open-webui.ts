@@ -170,7 +170,7 @@ export const openWebui: AppGuide = {
         },
         {
           text: [
-            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. We didn’t test attachments or importing the ZIP directly.",
+            "Unzip the ChatGPT export and choose conversations.json under Settings → Data Controls → Import Chats. On Linux, the file picker showed the JSON file and hid the ZIP. Both chats in our separate two-chat test opened again after we reloaded the page. We didn’t test attachments.",
           ],
         },
         {
@@ -403,7 +403,7 @@ export const openWebui: AppGuide = {
         text: "default setup screen",
         href: "https://github.com/open-webui/open-webui/blob/8f8ff29b4c6e869049ccc915b2d73ab5ff3f03d4/src/routes/auth/%2Bpage.svelte#L439-L444",
       },
-      " asks the first person to create an administrator account. We created one on an offline Linux server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. We didn’t test direct ZIP import, attachments or moving chats back to ChatGPT.",
+      " asks the first person to create an administrator account. We created one on an offline Linux server. We made 10 two-message chats from recipe data in the OpenAI Cookbook and saved them in ChatGPT’s conversations.json format. Open WebUI 0.14.3 imported all 10 on Linux. We checked the saved titles, both messages in each chat, who said what and the order. In a separate test in Chromium on Linux, the file picker hid a ZIP containing two made-up chats. We extracted conversations.json, imported it and opened both chats after reloading. We didn’t test attachments or moving chats back to ChatGPT.",
     ],
     [
       "The features and limits here come from Open WebUI’s and OpenAI’s documentation, plus the Agent-Native edition’s public launch configuration. The examples of how people use the apps come from Hacker News and Bluesky.",
