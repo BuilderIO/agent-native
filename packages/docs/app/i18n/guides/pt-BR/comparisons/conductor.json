@@ -657,60 +657,36 @@
       "t": "Fluxo de trabalho do Conductor"
     },
     "orig:conductor:perf.summary": {
-      "h": "e8df90b67aa8",
-      "t": "O Conductor reabriu e clonou um projeto mais cedo. O T3 Code mostrou um arquivo muito grande no terminal bem mais cedo."
+      "h": "9c32db92a2ad",
+      "t": "**O T3 Code mostrou um arquivo muito grande no terminal mais de dez vezes mais rápido que o Conductor.** O Conductor reabriu um projeto primeiro. O Conductor e o T3 Code clonaram um em menos da metade do tempo do Emdash."
     },
     "orig:conductor:perf.scope": {
-      "h": "d2a466439f03",
-      "t": "Cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "18bbff5f9773",
+      "t": "Tempo do meio de três rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "orig:conductor:perf.method": {
-      "h": "8eedb6aff191",
-      "t": "Usamos o T3 Code Beta 0.1.17 e o Conductor 0.107.2 em um Mac M4 com 16 GB de memória e macOS 27.0.1, alternando qual começava. Gravamos a tela a 60 quadros por segundo e cronometramos cada tarefa de uma tecla ou um clique até a última mudança na janela do app. Para o arquivo, digitamos um comando que mostra um arquivo de 22 MB com 1.000.000 de linhas e cronometramos desde o Return até aparecerem a última linha e um novo prompt. Para reabrir, encerramos os dois apps e cronometramos desde o clique no ícone do Dock até o chat vazio do projeto mais recente ser desenhado. Para clonar, copiamos um projeto de 21.501 arquivos de um servidor Git no mesmo Mac e cronometramos até o chat vazio do novo projeto ser desenhado. Cada rodada adicionou mais um projeto a cada app. No T3 Code, reabrir e clonar terminavam quando o nome do branch aparecia. O terminal do T3 Code é um painel largo na parte de baixo, e o do Conductor é um painel mais estreito na lateral. Adicionar uma pasta de projeto e abrir a lista de alterações levou menos de um segundo nos dois apps, então nenhum dos dois conta."
+      "h": "203da092744b",
+      "t": "28 de dezembro de 2026 · Usamos o Conductor 0.107.2, o T3 Code Beta e o Emdash em um Mac com M4, 16 GB de memória e macOS 27.0.1. A clonagem usou o T3 Code 0.1.18 e o Emdash 1.2.29. A reabertura e o terminal usaram o T3 Code 0.1.17 e o Emdash 1.2.24. Nada foi enviado a um modelo de IA. O Conductor estava conectado, o T3 Code não tinha nenhum provedor de IA configurado e o Emdash usava o OpenCode 2.6.7.\n\nGravamos a tela a 60 quadros por segundo. Cada tarefa terminava na última mudança grande na janela, seguida de cinco segundos de calma que não contam. Os apps se revezaram para começar, e usamos o tempo do meio de três rodadas.\n\nPara clonar, copiamos um projeto com 21.501 arquivos e somamos quanto cada app levava para responder a cada clique e a cada Return, até o chat do novo projeto ficar pronto para digitação. A digitação e nossas pausas não contam. O Conductor precisou de quatro ações e os outros de cinco. Na primeira rodada, nosso primeiro clique no Conductor não fez nada, então deixamos essa rodada de fora para os três apps e fizemos uma quarta. Na quarta rodada do Conductor, um redesenho tardio acrescentou cerca de seis segundos. Mantivemos o valor.\n\nPara reabrir, encerramos todos os apps e cronometramos desde um clique no Dock até o chat do projeto clonado ficar pronto para digitação. O Emdash levou 8,2 segundos na primeira rodada e cerca de 3,4 segundos depois.\n\nNo terminal, pressionamos Return em um comando que mostra um arquivo de 110 MB com 5 milhões de linhas e cronometramos até a última linha aparecer. Cada app manteve seu tamanho de terminal habitual. Uma execução do Emdash levou 7,1 segundos e as outras cerca de 3."
     },
     "orig:conductor:perf.limits": {
       "h": "81d674f95f3a",
       "t": "Cronometramos apenas o trabalho no Mac, não respostas de IA."
     },
     "orig:conductor:perf.evidence": {
-      "h": "79dae7b411bf",
-      "t": "Como cronometramos os dois apps e cada execução"
+      "h": "813be9c9fcc5",
+      "t": "Como cronometramos os apps e cada execução"
     },
     "cmp:conductor:trial.scope": {
-      "h": "d2a466439f03",
-      "t": "Cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
+      "h": "18bbff5f9773",
+      "t": "Tempo do meio de três rodadas por tarefa · Mac · 28 de dezembro de 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "e8df90b67aa8",
-      "t": "O Conductor reabriu e clonou um projeto mais cedo. O T3 Code mostrou um arquivo muito grande no terminal bem mais cedo."
+      "h": "9c32db92a2ad",
+      "t": "**O T3 Code mostrou um arquivo muito grande no terminal mais de dez vezes mais rápido que o Conductor.** O Conductor reabriu um projeto primeiro. O Conductor e o T3 Code clonaram um em menos da metade do tempo do Emdash."
     },
     "cmp:conductor:trial.method": {
-      "h": "8eedb6aff191",
-      "t": "Usamos o T3 Code Beta 0.1.17 e o Conductor 0.107.2 em um Mac M4 com 16 GB de memória e macOS 27.0.1, alternando qual começava. Gravamos a tela a 60 quadros por segundo e cronometramos cada tarefa de uma tecla ou um clique até a última mudança na janela do app. Para o arquivo, digitamos um comando que mostra um arquivo de 22 MB com 1.000.000 de linhas e cronometramos desde o Return até aparecerem a última linha e um novo prompt. Para reabrir, encerramos os dois apps e cronometramos desde o clique no ícone do Dock até o chat vazio do projeto mais recente ser desenhado. Para clonar, copiamos um projeto de 21.501 arquivos de um servidor Git no mesmo Mac e cronometramos até o chat vazio do novo projeto ser desenhado. Cada rodada adicionou mais um projeto a cada app. No T3 Code, reabrir e clonar terminavam quando o nome do branch aparecia. O terminal do T3 Code é um painel largo na parte de baixo, e o do Conductor é um painel mais estreito na lateral. Adicionar uma pasta de projeto e abrir a lista de alterações levou menos de um segundo nos dois apps, então nenhum dos dois conta."
-    },
-    "cmp:conductor:trial.gn[Emdash]": {
-      "h": "3d7daa783cf5",
-      "t": "Comparamos o T3 Code e o Emdash em um único Mac M4, usando comandos de terminal locais e a reinicialização de um projeto. O Conductor ficou fora deste teste."
-    },
-    "cmp:conductor:add[0].scope": {
-      "h": "d2a466439f03",
-      "t": "Cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
-    },
-    "cmp:conductor:add[0].summary": {
-      "h": "a616ff16229d",
-      "t": "O T3 Code imprimiu quatro milhões de linhas em 1.20 segundos e o Emdash levou 2.29 segundos. O T3 Code também reabriu o projeto mais cedo."
-    },
-    "cmp:conductor:add[0].method": {
-      "h": "0ed30ee3af76",
-      "t": "Usamos o T3 Code Beta 0.1.17 e o Emdash 1.2.24 com um projeto Git local de exemplo em um Mac M4 com 16 GB de memória e macOS 26.6.2. Deixamos a rede ligada, mas não fizemos chamadas a modelos nem pushes. Somamos 12 ciclos, do clique para abrir um terminal até o novo prompt receber o foco e do fechamento até o prompt original voltar a receber o foco, incluindo a confirmação do T3 Code. Cronometramos a impressão de um arquivo de 88 MB, do Enter até a última linha e um prompt novo. Depois de sair, cronometramos cada abertura até o nome do projeto aparecer e o controle do terminal ficar utilizável. O Emdash restaura o terminal automaticamente. No T3 Code, você clica para abri-lo. Verificamos o prompt depois de cronometrar. O T3 Code foi primeiro nas rodadas ímpares. Adicionamos as rodadas quatro e cinco porque um terminal levou 1.05 segundos para abrir na rodada dois, elevando o total dessa rodada a 2.15 segundos. Mantivemos as cinco rodadas, incluindo a variação de 91.7% nessa tarefa. Cronometramos o Emdash contra o T3 Code, não diretamente contra o Conductor. Para a nota de velocidade, pegamos o resultado do Emdash em relação ao T3 Code e o aplicamos ao resultado do T3 Code contra o Conductor. Isso supõe que a diferença entre os dois seria a mesma nas tarefas do Conductor, o que não medimos."
-    },
-    "cmp:conductor:add[0].gn[T3 Code]": {
-      "h": "3d7daa783cf5",
-      "t": "Comparamos o T3 Code e o Emdash em um único Mac M4, usando comandos de terminal locais e a reinicialização de um projeto. O Conductor ficou fora deste teste."
-    },
-    "cmp:conductor:add[0].gn[Emdash]": {
-      "h": "3d7daa783cf5",
-      "t": "Comparamos o T3 Code e o Emdash em um único Mac M4, usando comandos de terminal locais e a reinicialização de um projeto. O Conductor ficou fora deste teste."
+      "h": "203da092744b",
+      "t": "28 de dezembro de 2026 · Usamos o Conductor 0.107.2, o T3 Code Beta e o Emdash em um Mac com M4, 16 GB de memória e macOS 27.0.1. A clonagem usou o T3 Code 0.1.18 e o Emdash 1.2.29. A reabertura e o terminal usaram o T3 Code 0.1.17 e o Emdash 1.2.24. Nada foi enviado a um modelo de IA. O Conductor estava conectado, o T3 Code não tinha nenhum provedor de IA configurado e o Emdash usava o OpenCode 2.6.7.\n\nGravamos a tela a 60 quadros por segundo. Cada tarefa terminava na última mudança grande na janela, seguida de cinco segundos de calma que não contam. Os apps se revezaram para começar, e usamos o tempo do meio de três rodadas.\n\nPara clonar, copiamos um projeto com 21.501 arquivos e somamos quanto cada app levava para responder a cada clique e a cada Return, até o chat do novo projeto ficar pronto para digitação. A digitação e nossas pausas não contam. O Conductor precisou de quatro ações e os outros de cinco. Na primeira rodada, nosso primeiro clique no Conductor não fez nada, então deixamos essa rodada de fora para os três apps e fizemos uma quarta. Na quarta rodada do Conductor, um redesenho tardio acrescentou cerca de seis segundos. Mantivemos o valor.\n\nPara reabrir, encerramos todos os apps e cronometramos desde um clique no Dock até o chat do projeto clonado ficar pronto para digitação. O Emdash levou 8,2 segundos na primeira rodada e cerca de 3,4 segundos depois.\n\nNo terminal, pressionamos Return em um comando que mostra um arquivo de 110 MB com 5 milhões de linhas e cronometramos até a última linha aparecer. Cada app manteve seu tamanho de terminal habitual. Uma execução do Emdash levou 7,1 segundos e as outras cerca de 3."
     }
   }
 }

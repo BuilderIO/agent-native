@@ -1235,23 +1235,22 @@ it("grades PowerPoint and Google Slides in separate tests", () => {
   );
 });
 
-// oracle-change: Conductor and T3 Code now take their grades from the test of the two, and Emdash keeps its terminal test.
-it("grades Conductor and T3 Code from their own test in the guide and T3 Code review", () => {
+// oracle-change: All three coding apps were timed together on December 28, so the page has one test.
+it("grades Conductor, T3 Code and Emdash from one test in the guide and T3 Code review", () => {
   const guide = alternatives.find((page) => page.slug === "conductor");
   const review = reviews.find((r) => r.name === "T3 Code");
   assert(guide && review);
   const { rows, originalScores } = guideScores(guide);
-  expect(originalScores.performance).toBeCloseTo(51.15, 2);
+  expect(originalScores.performance).toBeCloseTo(45.18, 2);
   expect(rows.find((row) => row.app === "T3 Code")?.performance).toBeCloseTo(
-    82.71,
+    82.39,
     2,
   );
-  // oracle-change: The two tests ran different jobs, so Emdash keeps its own test’s grade.
   expect(rows.find((row) => row.app === "Emdash")?.performance).toBeCloseTo(
-    70.93,
+    46.99,
     2,
   );
-  expect(reviewReport(review).score.performance).toBeCloseTo(82.71, 2);
+  expect(reviewReport(review).score.performance).toBeCloseTo(82.39, 2);
 });
 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
@@ -2011,7 +2010,6 @@ it("keeps unlinked speed tests out of a speed column", () => {
     // oracle-change: Inkscape, Scribus, Emdash, DbGate, Nextcloud and Univer lost links that don’t meet the job-by-job rule.
     illustrator: ["Inkscape"],
     indesign: ["Scribus"],
-    conductor: ["Emdash"],
     tableplus: ["DbGate"],
     dropbox: ["Nextcloud"],
     // oracle-change: AutoCAD’s page now grades all four apps from one session.

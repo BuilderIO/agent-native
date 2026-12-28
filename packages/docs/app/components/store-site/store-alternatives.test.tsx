@@ -1746,7 +1746,8 @@ async function germanSpeedPage(slug: string) {
   return { page, html, checkLinks, renderPage };
 }
 
-it.each(["conductor", "tableplus"])(
+// oracle-change: Conductor’s page now has one test for all three apps, so it has no two-test notice.
+it.each(["tableplus"])(
   "links German %s grades to timings and translates the two-test notice",
   async (slug) => {
     const { page, html } = await germanSpeedPage(slug);
