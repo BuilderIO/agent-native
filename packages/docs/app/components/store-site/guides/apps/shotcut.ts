@@ -148,7 +148,7 @@ export const shotcut: AppGuide = {
         text: "road map",
         href: "https://github.com/mltframework/shotcut_web/blob/d6d4f478fa59abfd8ca727f6bd737f58280228c4/roadmap.md",
       },
-      ". We checked the Audio Mixing Assistant and Reframe in the documentation. On Mac, Shotcut made captions from speech and exported an SRT file. With the ducking threshold set to −30 dB, the music measured about 8 to 10 dB quieter under speech. We also tried stabilization and exported an EDL. We ran Motion Tracker on one clip, but didn’t attach any text to it. In Shotcut 26.11.15 for Mac, we imported a UTF-8 SRT file with the playhead at 10 seconds in a 30 fps project. The exported captions kept their accents, punctuation, line breaks and durations. Every start and end time shifted forward by 10 seconds. The captions were still there after we quit Shotcut and reopened the project. In a fresh project with the same video and SRT file, we moved the playhead to zero before importing. All three captions kept their exact text, start times and end times on export.",
+      ". We checked the Audio Mixing Assistant and Reframe in the documentation. On Mac, Shotcut made captions from speech and exported an SRT file. With the ducking threshold set to −30 dB, the music measured about 8 to 10 dB quieter under speech. We also tried stabilization and exported an EDL. In Shotcut 26.11.15 for Mac, we loaded the tracker’s keyframes into Text: Simple. In the exported MP4, the label followed a textured patch at 1, 4 and 7 seconds. Tracking drifted on a flat square. We didn’t test stickers, masks or blur. In Shotcut 26.11.15 for Mac, we imported a UTF-8 SRT file with the playhead at 10 seconds in a 30 fps project. The exported captions kept their accents, punctuation, line breaks and durations. Every start and end time shifted forward by 10 seconds. The captions were still there after we quit Shotcut and reopened the project. In a fresh project with the same video and SRT file, we moved the playhead to zero before importing. All three captions kept their exact text, start times and end times on export.",
     ],
     [
       "On two Macs, Shotcut 26.11.15 crashed all 14 times we quit with a project open, and never in 11 tries when we closed the project first.",
@@ -242,12 +242,12 @@ export const shotcut: AppGuide = {
       blocks: [
         {
           text: [
-            "**Motion Tracker can follow a subject across a clip.** ",
+            "**Shotcut kept a label on a moving subject.** Choose a spot with some texture. The tracker drifted on a plain square. ",
             {
               text: "Shotcut’s Motion Tracker guide",
               href: "https://forum.shotcut.org/t/motion-tracker-video-filter/40784",
             },
-            " shows how text, a mask or a picture can follow the same movement. We haven’t tried attaching text.",
+            " explains how to track a subject. Choose Analyze in Motion Tracker, then choose Load Keyframes from Motion Tracker in the Text: Simple filter.",
           ],
         },
         {
