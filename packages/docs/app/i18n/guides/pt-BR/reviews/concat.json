@@ -61,8 +61,8 @@
       "t": "**Você pode levar suas legendas com você.** Corrija erros na lista de legendas ao lado do vídeo e exporte o texto corrigido com os tempos em um arquivo SRT que pode ser usado fora do Concat."
     },
     "rev:concat:v.good[1]": {
-      "h": "fe613c4aade7",
-      "t": "**Você pode terminar um vídeo sem pagar.** Não precisa de uma conta. Nossa exportação padrão e um clipe 4K de seis segundos saíram sem marca d'água visível. Em um Mac sem fazer login, o CapCut gerou legendas gratuitamente, mas pediu o Pro para exportar o vídeo com elas."
+      "h": "ace770184e21",
+      "t": "**Você pode terminar um vídeo sem pagar.** Não precisa de uma conta. Nossa exportação padrão e um clipe 4K de seis segundos saíram sem marca d'água visível. No Mac, o CapCut pode gerar legendas gratuitamente, mas exportar um vídeo com elas pode exigir o Pro."
     },
     "rev:concat:v.good[2]": {
       "h": "4c3ef6532c0e",
@@ -285,8 +285,8 @@
       "t": "Funcionou uma vez"
     },
     "rev:concat:compat.table.row[2].c[1]": {
-      "h": "301b0180bd53",
-      "t": "MP4s renderizados podem ir e voltar entre Concat e CapCut. Salve as legendas como um arquivo SRT separado. O CapCut pediu o Pro quando tentamos exportar um no Mac sem fazer login."
+      "h": "baa86b7a8d57",
+      "t": "MP4s renderizados podem ir e voltar entre Concat e CapCut. Salve as legendas como um arquivo SRT separado. No Mac, o CapCut pode exigir o Pro para salvar o arquivo SRT."
     },
     "rev:concat:story:correct-captions.heading": {
       "h": "df5f3fdc3f4f",
@@ -369,8 +369,8 @@
       "t": "Posso importar minhas legendas do CapCut para o Concat?"
     },
     "rev:concat:qa[0][1]": {
-      "h": "ac61d3dd8ac8",
-      "t": "**Exporte suas legendas do CapCut como um arquivo SRT** (quando disponível no desktop) e importe esse SRT no painel Captions do Concat. O CapCut pode omitir sobreposições de texto e algumas trilhas de legendas importadas ao exportar."
+      "h": "625ae4901120",
+      "t": "**Importe seu arquivo SRT no painel Captions do Concat.** Se você ainda precisa do arquivo, escolha Captions ou Caption export na janela Export do CapCut no desktop e selecione SRT. No Mac, salvá-lo pode exigir o Pro. O CapCut pode omitir sobreposições de texto e algumas trilhas de legendas importadas ao exportar."
     },
     "rev:concat:qa[0][2]": {
       "h": "e4b69b94dc6b",
@@ -453,8 +453,8 @@
       "t": "GitHub, dezembro de 2026"
     },
     "rev:concat:note:captions": {
-      "h": "29e1846461f4",
-      "t": "As legendas automáticas do Concat precisaram de duas correções de palavras em uma voz sintética. Em um Mac sem fazer login, o CapCut gerou legendas gratuitamente, mas pediu o Pro para exportar o vídeo com elas."
+      "h": "06323ebbbe92",
+      "t": "As legendas automáticas do Concat precisaram de duas correções de palavras em uma voz sintética. No Mac, o CapCut pode gerar legendas gratuitamente, mas exportar um vídeo com elas pode exigir o Pro."
     },
     "rev:concat:note:templates": {
       "h": "541934a69f62",

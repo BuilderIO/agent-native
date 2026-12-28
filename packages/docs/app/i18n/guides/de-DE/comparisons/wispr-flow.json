@@ -138,8 +138,8 @@
       "t": "**Offline hielt, und erneutes Einfügen funktioniert.** Mit getrenntem Netzwerk kam dieselbe Passage unter Linux Wort für Wort gleich heraus. Ctrl+Alt+V fügte das letzte Diktat erneut ein, eine Kopie pro Druck."
     },
     "alt:wispr-flow:app:hex.rev.bad[0]": {
-      "h": "26804420d4b7",
-      "t": "**Es verstand den Namen jedes Mal falsch.** Unsere synthetische Stimme sagt Priya als pree-ya, und Hex schrieb Varianten von „Prior“ in jedem Versuch. Das Hinzufügen von Priya Nair zur Vokabelliste half nicht. Hex 3.9.1 hat außerdem eine optionale Sound-alike vocabulary-Einstellung, die wir nicht getestet haben."
+      "h": "e592833146d7",
+      "t": "**Es verstand den Namen jedes Mal falsch.** Unsere synthetische Stimme sagt Priya als pree-ya, und Hex schrieb Varianten von \"Prior\" in jedem Versuch. Das Hinzufügen von Priya Nair zur Vokabelliste half nicht. Auf unserem Mac schrieb Hex dreimal Rudolfo statt Rodolfo, selbst mit einer Sounds-like-Schreibweise."
     },
     "alt:wispr-flow:app:hex.rev.bad[1]": {
       "h": "b11a0f9c4450",
@@ -490,12 +490,12 @@
       "t": "Wähle Hex, wenn du lokales Diktat mit Bereinigungsschritten willst, die du kontrollierst. Es hat den Namen in unserem Linux-Test jedes Mal falsch wiedergegeben, und es gibt keine Handy-App."
     },
     "cmp:wispr-flow:fb[2].love": {
-      "h": "17920125207d",
-      "t": "**Es fügte am Cursor ein und arbeitete vollständig offline.** In unserem Linux-Test lieferte Handy Text in einem leeren Dokument und einem nicht gesendeten Entwurf, entfernte „um“ und arbeitete offline genauso weiter."
+      "h": "34fabddcc6a5",
+      "t": "**Handy erkannte die Namen auf unserem Mac alle acht Male richtig.** Wir verwendeten Parakeet Unified English für drei kurze Lesungen. In unserem Linux-Test lieferte Handy Text in einem leeren Dokument und einem nicht gesendeten Entwurf, entfernte \"um\" und arbeitete offline genauso weiter."
     },
     "cmp:wispr-flow:fb[2].miss": {
-      "h": "40f227974380",
-      "t": "**Seine Zeichensetzung schwankte und Namen kamen falsch heraus.** Dieselbe Aufnahme bekam zwischen Versuchen unterschiedliche Zeichensetzung, Punkte am Satzende fehlten, „you know“ blieb, und das Hinzufügen von Priya Nair zu seinen benutzerdefinierten Wörtern änderte nichts."
+      "h": "87d05aad1da0",
+      "t": "**Unter Linux schwankte seine Zeichensetzung und es verfehlte einen Namen.** Dieselbe Aufnahme bekam zwischen Versuchen unterschiedliche Zeichensetzung, Punkte am Satzende fehlten, \"you know\" blieb, und das Hinzufügen von Priya Nair zu seinen benutzerdefinierten Wörtern änderte nichts."
     },
     "cmp:wispr-flow:fb[2].take": {
       "h": "e67cf1d304f4",
