@@ -831,6 +831,10 @@
     "rev:gridcraft:story:charts.clip.alt": {
       "h": "d81fbd160aca",
       "t": "Ein GridCraft-Blatt mit ausgewählter fiktiver Month- und Sales-Tabelle, bei dem Insert und Clustered Column ein Sales-Säulendiagramm neben den Daten erstellt und Undo und erneutes Auswählen der Tabelle dann die genaue Ausgangsauswahl wiederherstellen"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "Die GridCraft-Webedition mit ausgewählter breiter Region-, Jan-, Feb- und Mar-Tabelle, bei der Data und Unpivot Columns sie in sechs geordnete Region-, Month- und Sales-Zeilen auf einem neuen Blatt Sheet1 (Unpivoted) umformt und Undo dann die breite Tabelle wiederherstellt"
     }
   }
 }

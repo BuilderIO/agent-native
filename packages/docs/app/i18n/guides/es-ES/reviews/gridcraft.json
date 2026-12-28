@@ -831,6 +831,10 @@
     "rev:gridcraft:story:charts.clip.alt": {
       "h": "d81fbd160aca",
       "t": "Una hoja de GridCraft con una tabla ficticia Month y Sales seleccionada donde Insert y Clustered Column crea un gráfico de columnas Sales junto a los datos, y luego deshacer y volver a seleccionar la tabla restaura la selección inicial exacta"
+    },
+    "rev:gridcraft:story:compare-and-reshape.clip.alt": {
+      "h": "bf5657093060",
+      "t": "La edición web de GridCraft con una tabla ancha Region, Jan, Feb y Mar seleccionada donde Data y Unpivot Columns la reorganiza en seis filas ordenadas Region, Month y Sales en una nueva hoja Sheet1 (Unpivoted), y luego deshacer restaura la tabla ancha"
     }
   }
 }
