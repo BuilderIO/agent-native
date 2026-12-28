@@ -91,7 +91,7 @@
       "HyperFrames": "Scope: the command-line version and the Studio editor it opens, version 0.10.42, tested on Ubuntu 24.04.5 (x86_64). None of the 762 installed files has a .aep importer, FFmpeg has no .aep reader, and Studio’s Assets import accepts only video, image, audio and fonts. HyperFrames can play Lottie animations exported from After Effects, which is a separate file.",
       "EffectCraft": "Reconnecting missing clips and saving dropped video layers or left color bars in all 20 of our projects back in After Effects. Changing only a title and leaving missing clips alone kept the videos in all 20. All 16 published projects opened, three with differences."
     },
-    "note": "The grade covers projects opened, saved and reopened in After Effects, with their footage still showing. It doesn’t cover every effect or a full render."
+    "note": "The grade counts projects with video clips that looked right in EffectCraft and again in After Effects. EffectCraft shows the clips only after you choose them again."
   },
   "dbdiagram-io": {
     "label": "Published designs that came back complete",
@@ -858,7 +858,7 @@
     },
     "note": "Graded on 10 published Todoist CSV templates by other people, opening only: does the app open the file with its task titles right?",
     "notes": {
-      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. In a separate test with dates, only 2 of 6 due dates survived and priorities were reversed. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test.",
+      "Vikunja": "10 of 10 Todoist CSV files opened in Vikunja 2.9.1 on Linux (opening only). We set CONTENT as the title column, as the importer lets you choose. Every task title landed. Section rows became tasks, and labels written with @ stayed as text in the titles. The templates had no due dates to check. Due dates didn’t survive the CSV import, and priorities were reversed. The files are 10 published Todoist Playbook templates in Todoist's CSV format (CC BY-SA 4.0), chosen before the test.",
       "Super Productivity": "Super Productivity 20.4.0 reads its own JSON backups. On Linux, Import from File rejected the first Todoist CSV as invalid JSON, so we stopped there. We didn’t try connecting a Todoist account."
     },
     "instead": {

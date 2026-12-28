@@ -385,8 +385,8 @@
       "t": "**Probieren Sie zuerst Thunderbird aus**, wenn Sie eine kostenlose E-Mail- und Kalender-App für mehrere Konten suchen.\n\n**Probieren Sie die Desktop-App von MailCraft aus**, wenn Sie das klassische Outlook vermissen, und verwenden Sie Outlook währenddessen weiter. Behalten Sie Ihre ursprünglichen .pst-Dateien. Die Version, die Agent-Native installiert, konnte unsere nicht importieren.\n\nBleiben Sie bei Outlook, wenn Ihr Arbeitgeber keine andere E-Mail-App genehmigt."
     },
     "cmp:outlook:method": {
-      "h": "cb2715056a7d",
-      "t": "Wir verglichen die Hilfeseiten von Microsoft mit der Dokumentation, den Versionshinweisen und der Liste bekannter Lücken von MailCraft. Für Outlook for Mac 16.118 prüften wir die englischen Menübefehle und Kontooptionen in den Dateien der App. Wir verbanden kein Postfach, sendeten keine Nachrichten und buchten keine Räume. In der Browser-Edition, 0.17.1, wählten wir den Befehl zum Importieren von .pst. MailCraft sagte, der Browser könne die Datei nicht importieren. Wir wählten keine Datei aus und verbanden kein Konto. Auf einem Mac versuchten wir außerdem, eine synthetische .pst mit zwei Nachrichten in das über Agent-Native installierte MailCraft 0.19.0 zu importieren. Ein von Outlook erstelltes Archiv probierten wir nicht aus. Für Anmeldung, Senden von E-Mails und Anordnen von Besprechungen verließen wir uns auf Dokumentation und Nutzerberichte. Die Antworten von Thunderbird stammen aus dem Code seiner Entwickler in der aktuellen stabilen Version. Für die Bilder öffneten wir Thunderbird 153.9, seine Version mit langfristiger Unterstützung, auf Linux mit erfundenen E-Mails und Terminen. Wir verbanden dort kein Konto und testeten seine Funktionen dort nicht. Der Funktionsvergleich umfasst keine Suche in E-Mails und kein Anhängen von Dateien."
+      "h": "e59a80d476f9",
+      "t": "Wir verglichen die Hilfeseiten von Microsoft mit der Dokumentation, den Versionshinweisen und der Liste bekannter Lücken von MailCraft. Für Outlook for Mac 16.118 prüften wir die englischen Menübefehle und Kontooptionen in den Dateien der App. Wir verbanden kein Postfach, sendeten keine Nachrichten und buchten keine Räume. In der Browser-Edition, 0.17.1, wählten wir den Befehl zum Importieren von .pst. MailCraft sagte, der Browser könne die Datei nicht importieren. Wir wählten keine Datei aus und verbanden kein Konto. Auf einem Mac versuchten wir außerdem, eine synthetische .pst mit zwei Nachrichten in das über Agent-Native installierte MailCraft 0.19.0 zu importieren. Ein von Outlook erstelltes Archiv probierten wir nicht aus. Für Anmeldung, Senden von E-Mails und Anordnen von Besprechungen verließen wir uns auf Dokumentation und Nutzerberichte. Die Antworten von Thunderbird stammen aus dem Code seiner Entwickler in der aktuellen stabilen Version. Für die Bilder öffneten wir Thunderbird 153.9, seine Version mit langfristiger Unterstützung, auf Linux mit erfundenen E-Mails und Terminen. Wir verbanden dort kein Konto und testeten seine Funktionen dort nicht. Der Funktionsvergleich umfasst keine Suche in E-Mails und kein Anhängen von Dateien. In einem separaten Test unter Linux mit 100.000 erfundenen Nachrichten öffnete die Desktop-App von MailCraft den Ordner, sortierte und fand E-Mails jeweils in höchstens einer halben Sekunde, während Thunderbird jeweils rund zweieinhalb Sekunden brauchte. Outlook war nicht Teil davon."
     },
     "cmp:outlook:row:all-inboxes.note": {
       "h": "4d8516cdd836",
@@ -623,6 +623,10 @@
     "alt:outlook:app:mailcraft.rev.bad[4]": {
       "h": "5c948ee38f15",
       "t": "**Einige alltägliche Werkzeuge fehlen.** Es gibt keine Snooze-Schaltfläche, keine Quick Steps und keinen Focused Inbox, und Ihre E-Mails lassen sich nicht als .pst zurückspeichern."
+    },
+    "cmp:outlook:link[0]": {
+      "h": "e66b7cb7c071",
+      "t": "MailCraft und Thunderbird mit 100.000 Nachrichten"
     }
   }
 }
