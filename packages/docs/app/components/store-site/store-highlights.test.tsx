@@ -154,7 +154,7 @@ describe("store Highlights and plain-text stripping", () => {
   it("keeps solo text-only stories stacked in the left column at the same width as illustrated stories", () => {
     // oracle-change: Exercise the solo layout independently of the revision clip.
     const first = reviewSections(solidcraft)[0];
-    assert(first?.kind === "story");
+    assert(first.kind === "story");
     const studies = [{ ...first, clip: undefined }];
     const html = renderToStaticMarkup(
       <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">

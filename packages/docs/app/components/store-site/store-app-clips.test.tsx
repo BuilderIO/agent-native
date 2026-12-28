@@ -11,7 +11,6 @@ import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, onTestFinished, vi } from "vitest";
 
 import { pictureCredit } from "./guides/picture-credits";
-import type { AppClip } from "./store-app-clips";
 import { AppDetail } from "./store-apps";
 import { apps, appScreenshots, featuredApps } from "./store-content";
 import { EditorWindows } from "./store-editor-windows";
@@ -19,7 +18,7 @@ import { PromoTile } from "./store-tiles";
 import { StoreVideo } from "./store-video";
 
 const { appClip, page } = vi.hoisted(() => ({
-  appClip: vi.fn<() => AppClip | undefined>(),
+  appClip: vi.fn<typeof import("./store-app-clips").appClip>(),
   page: { locale: "en-US" },
 }));
 vi.mock("./store-app-clips", async (original) => ({

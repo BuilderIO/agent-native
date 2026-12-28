@@ -291,7 +291,7 @@ it("keeps download selections routable and rejects retired offers", () => {
 it("keeps listed apps and their released mods installable", () => {
   // oracle-change: LightCraft and its mods remain available during export fixes.
   for (const app of storeApps.filter((entry) => isListed(entry.id))) {
-    expect(isReleased(app.id), app.id).toBe(true);
+    expect({ [app.id]: isReleased(app.id) }).toEqual({ [app.id]: true });
   }
   expect(readStoreDestination("#store=app/lightcraft")?.app.id).toBe(
     "lightcraft",
