@@ -715,6 +715,10 @@
     "rev:shotcut:story:timeline-and-filters.credit[9]": {
       "h": "d03502c43d74",
       "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "9:16 세로 프로젝트의 Shotcut에서 타임라인에 와이드 풍선 클립이 있고, Size, Position & Rotate의 Position X를 -545에서 -260으로 바꾸면 풍선이 세로 프레임 중앙에 오며, -545로 복원하면 시작 프레이밍으로 돌아갑니다"
     }
   }
 }

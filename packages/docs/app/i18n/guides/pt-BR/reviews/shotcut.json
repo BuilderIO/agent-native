@@ -715,6 +715,10 @@
     "rev:shotcut:story:timeline-and-filters.credit[9]": {
       "h": "d03502c43d74",
       "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "O Shotcut em um projeto vertical 9:16 com um clipe largo de balão na linha do tempo onde mudar o Position X de Size, Position & Rotate de -545 para -260 centra o balão dentro do quadro vertical, e restaurar -545 volta ao enquadramento inicial"
     }
   }
 }

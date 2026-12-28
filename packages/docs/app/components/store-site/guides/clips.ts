@@ -888,6 +888,15 @@ export const shotcutVertical: StudyClip = {
   alt: "A vertical 720 by 1280 Shotcut project showing NASA aurora footage with a NORTHERN LIGHTS title. Scrubbing forward moves through the green aurora swirl, then scrubbing back returns to the start.",
 };
 
+export const shotcutVerticalReframe: StudyClip = {
+  src: "/store-preview/guides/shotcut/shotcut-vertical-reframe.mp4?v=d9d582f44d",
+  poster:
+    "/store-preview/guides/shotcut/shotcut-vertical-reframe.webp?v=ceac9f22dc",
+  width: 1280,
+  height: 800,
+  alt: "Shotcut in a 9:16 vertical project with a wide balloon clip on the timeline where changing Size, Position & Rotate Position X from -545 to -260 centers the balloon inside the vertical frame, then restoring -545 returns to the starting framing",
+};
+
 export const qcadMove: StudyClip = {
   src: "/store-preview/guides/qcad-review/qcad-move-clip.mp4?v=7295403dd0",
   poster: "/store-preview/guides/qcad-review/qcad-move-clip.webp?v=aa1fe798b3",
