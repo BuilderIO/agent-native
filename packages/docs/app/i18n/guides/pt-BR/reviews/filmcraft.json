@@ -201,8 +201,8 @@
       "t": "Não compatível"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "O FilmCraft não consegue abri-los. Uma versão de teste posterior tem suporte parcial, que ainda não testamos."
+      "h": "88451c3c6525",
+      "t": "O FilmCraft não consegue abri-los."
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -301,8 +301,8 @@
       "t": "O FilmCraft consegue corrigir a cor de uma tomada sem plug-ins?"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**Acompanhe os gráficos de monitoramento enquanto ajusta a cena.** No editor web do FilmCraft, mover o controle deslizante Temperature muda a cor das montanhas e desloca os gráficos vermelho e azul ao lado da imagem.\n\nAs capturas de tela no Mac mostram a mesma cachoeira nos dois editores. O FilmCraft também tem rodas separadas para sombras, meios-tons e brilhos. Não testamos essas rodas.\n\n**Um visual que depende de um plug-in OpenFX precisa ser refeito**, porque o FilmCraft não consegue carregar um."
+      "h": "d0c2e8846a18",
+      "t": "**Acompanhe os gráficos de monitoramento enquanto ajusta a cena.** No editor web do FilmCraft, mover o controle deslizante Temperature muda a cor das montanhas e desloca os gráficos vermelho e azul ao lado da imagem.\n\nAs capturas de tela no Mac mostram a mesma cachoeira nos dois editores. O FilmCraft também tem rodas separadas para sombras, meios-tons e brilhos.\n\n**Um visual que depende de um plug-in OpenFX precisa ser refeito**, porque o FilmCraft não consegue carregar um."
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +453,8 @@
       "t": "Formatos de linha do tempo do FilmCraft"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "O FilmCraft não abre arquivos de projeto do Premiere. Uma versão de teste posterior tem importação parcial, que ainda não testamos."
+      "h": "437ca1cc25af",
+      "t": "O FilmCraft não abre arquivos de projeto do Premiere."
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -497,8 +497,8 @@
       "t": "O Premiere e o FilmCraft podem importar e salvar legendas SRT. O FilmCraft também incorporou o texto às exportações MP4 e MOV com som."
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "Os dois têm rodas e osciloscópios. Ainda não corrigimos as cores de um plano com as rodas do FilmCraft."
+      "h": "6ca21e67fc3e",
+      "t": "Ambos os editores têm rodas de cores e escopos. O editor web do FilmCraft manteve a alteração de cor no vídeo exportado."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",

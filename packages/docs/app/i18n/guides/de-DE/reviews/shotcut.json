@@ -61,12 +61,12 @@
       "t": "**Sie können einen Clip öffnen und direkt schneiden.** Es ist kein Import nötig, und Sie können verschiedene Größen und Bildraten in einer Timeline mischen."
     },
     "rev:shotcut:v.good[1]": {
-      "h": "0943825772d4",
-      "t": "**Untertitel sind enthalten.** Shotcut kann Ihr Video abhören und die Untertitel auf Ihrem eigenen Computer erstellen, sobald Sie eine Sprachdatei heruntergeladen haben. Diesen Teil haben wir nicht ausprobiert."
+      "h": "bb8369a48e46",
+      "t": "**Untertitel sind enthalten.** Laden Sie ein Sprachmodell in Shotcut herunter, um Untertitel auf Ihrem Computer zu erstellen."
     },
     "rev:shotcut:v.good[2]": {
-      "h": "4b09ac536225",
-      "t": "**Die Musik lässt sich unter einer Stimme leiser stellen.** Ein weiteres Tool schlägt für jede Spur einen Pegel vor. Wir haben keines der beiden ausprobiert."
+      "h": "7505bc607459",
+      "t": "**Die Musik lässt sich unter einer Stimme leiser stellen.** Nutzen Sie automatisches Ducking auf der Musikspur."
     },
     "rev:shotcut:v.bad[0]": {
       "h": "7570191ac221",
@@ -121,8 +121,8 @@
       "t": "Roadmap"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "aee8c82534ab",
-      "t": ". Dazu gehören automatische Transkription, automatisches Ducking, der Audio Mixing Assistant, Reframe und die Schnittliste, von denen wir nichts selbst ausgeführt haben. Wir haben Motion Tracker auf einem Clip ausgeführt, aber keinen Text daran angehängt. In Shotcut 26.11.15 für Mac importierten wir eine UTF-8-SRT-Datei, während der Abspielkopf in einem 30-fps-Projekt bei 10 Sekunden stand. Die exportierten Untertitel behielten Akzente, Zeichensetzung, Zeilenumbrüche und Dauern bei. Jede Start- und Endzeit verschob sich um 10 Sekunden nach vorn. Nach dem Beenden von Shotcut und erneutem Öffnen des Projekts waren die Untertitel noch da. In einem neuen Projekt mit demselben Video und derselben SRT-Datei bewegten wir den Abspielkopf vor dem Import auf null. Alle drei Untertitel behielten beim Export exakt Text, Startzeiten und Endzeiten bei."
+      "h": "656220974677",
+      "t": ". Den Audio Mixing Assistant und Reframe haben wir in der Dokumentation geprüft. Auf dem Mac erstellte Shotcut Untertitel aus Sprache und exportierte eine SRT-Datei. Mit einem Ducking-Schwellenwert von −30 dB war die Musik bei Sprache etwa 8 bis 10 dB leiser. Wir haben auch die Stabilisierung ausprobiert und eine EDL exportiert. Wir haben Motion Tracker auf einem Clip ausgeführt, aber keinen Text daran angehängt. In Shotcut 26.11.15 für Mac importierten wir eine UTF-8-SRT-Datei, während der Abspielkopf in einem 30-fps-Projekt bei 10 Sekunden stand. Die exportierten Untertitel behielten Akzente, Zeichensetzung, Zeilenumbrüche und Dauern bei. Jede Start- und Endzeit verschob sich um 10 Sekunden nach vorn. Nach dem Beenden von Shotcut und erneutem Öffnen des Projekts waren die Untertitel noch da. In einem neuen Projekt mit demselben Video und derselben SRT-Datei bewegten wir den Abspielkopf vor dem Import auf null. Alle drei Untertitel behielten beim Export exakt Text, Startzeiten und Endzeiten bei."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -133,8 +133,8 @@
       "t": "Der Export eines fünfminütigen Films dauerte auf einem Mac mit Shotcut 186 Sekunden und mit Final Cut Pro 43 Sekunden."
     },
     "rev:shotcut:method[4][0]": {
-      "h": "69ef3853d926",
-      "t": "In Shotcut 26.11.15 für Mac nutzten wir File > Open MLT XML As Clip, um ein gespeichertes Projekt zu einer anderen Timeline hinzuzufügen. Das neue Projekt verknüpfte sich mit der ursprünglichen .mlt-Datei. Nach dem Beenden und erneuten Öffnen von Shotcut prüften wir, dass beide Szenen der Reihe nach abgespielt wurden und in der exportierten MP4-Datei erschienen. Ob spätere Änderungen am Original übernommen werden, haben wir nicht getestet.\n\nWir haben die Scopes und Lautstärkeregler der Spuren in Shotcut auf einem Mac gesehen. Die Farbräder haben wir in der Dokumentation überprüft."
+      "h": "81ac9958921f",
+      "t": "In Shotcut 26.11.15 für Mac nutzten wir File > Open MLT XML As Clip, um ein gespeichertes Projekt zu einer anderen Timeline hinzuzufügen. Das neue Projekt verknüpfte sich mit der ursprünglichen .mlt-Datei. Nach dem Beenden und erneuten Öffnen von Shotcut prüften wir, dass beide Szenen der Reihe nach abgespielt wurden und in der exportierten MP4-Datei erschienen. Ob spätere Änderungen am Original übernommen werden, haben wir nicht getestet.\n\nWir haben die Scopes und Lautstärkeregler der Spuren in Shotcut auf einem Mac gesehen. Eine mit den Farbrädern vorgenommene Farbanpassung wurde in den Export übernommen."
     },
     "rev:shotcut:method[5][0]": {
       "h": "4c2bb922327b",
@@ -221,8 +221,8 @@
       "t": "**Jede Spur hat einen Lautstärkeregler, und du kannst Lautstärkeänderungen Punkt für Punkt setzen.** Wir fanden keine Möglichkeit, Faderbewegungen während der Wiedergabe aufzuzeichnen, was Premiere Pro kann."
     },
     "rev:shotcut:story:sound.b[1].t[0]": {
-      "h": "aa5fbf3005b0",
-      "t": "Automatisches Ducking kann die Musik senken, immer wenn eine Spur darüber laut wird, und ein Audio Mixing Assistant schlägt Pegel vor. Wir haben beides nicht ausprobiert, und für detaillierte Reparaturen verweisen die Entwickler von Shotcut auf Audacity, einen kostenlosen Soundeditor."
+      "h": "494558b186d5",
+      "t": "**Legen Sie die Sprachspur über die Musik.** Aktivieren Sie automatisches Ducking, um die Musik bei Sprache leiser zu stellen. Für detaillierte Audio-Reparaturen empfehlen die Entwickler von Shotcut Audacity."
     },
     "rev:shotcut:story:sound.credit[0]": {
       "h": "4af16dbcf78f",
@@ -341,8 +341,8 @@
       "t": "Kann Shotcut Untertitel automatisch erstellen?"
     },
     "rev:shotcut:qa[0][1]": {
-      "h": "6f27aee8beec",
-      "t": "**Ja.** Öffnen Sie Subtitles auf der Timeline und wählen Sie Speech to Text, wo Sie auch das benötigte Sprachmodell erhalten können. Wir haben es nicht getestet.\n\nSie können auch eine Untertiteldatei einbringen, die Sie bereits haben."
+      "h": "4d61f31db2e1",
+      "t": "**Ja.** Öffnen Sie Subtitles auf der Timeline und wählen Sie Speech to Text, und laden Sie dann bei entsprechender Aufforderung ein Sprachmodell herunter.\n\nSie können auch eine Untertiteldatei einbringen, die Sie bereits haben."
     },
     "rev:shotcut:qa[0][2]": {
       "h": "c119e77abbfc",
@@ -417,12 +417,12 @@
       "t": "Shotcut kann eine einfache Schnittliste als EDL exportieren. Die EDL-Datei, OpenTimelineIO-Datei und zwei XML-Dateien, die wir unter Linux ausprobiert haben, ließen sich nicht als Schnitt öffnen."
     },
     "rev:shotcut:note:captions": {
-      "h": "b885decef711",
-      "t": "Premiere Pro hat Sprache transkribiert, allerdings waren einige Korrekturen nötig. Shotcut kann das ebenfalls, nachdem Sie in der App ein Sprachmodell heruntergeladen haben. Das haben wir nicht ausprobiert."
+      "h": "2c0fe7899f5c",
+      "t": "Premiere Pro hat Sprache transkribiert, allerdings waren einige Korrekturen nötig. Shotcut erstellt Untertitel, nachdem Sie ein Sprachmodell in der App heruntergeladen haben."
     },
     "rev:shotcut:note:steady": {
-      "h": "93e18ff0c5af",
-      "t": "Shotcut hat einen Stabilisierungsfilter. Wir haben ihn nicht mit verwackeltem Material getestet."
+      "h": "7d1a37222367",
+      "t": "Der Stabilize-Filter von Shotcut hat einen verwackelten Clip stabilisiert."
     },
     "rev:shotcut:note:cutout": {
       "h": "fa3b3f963914",

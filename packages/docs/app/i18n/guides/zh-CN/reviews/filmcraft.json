@@ -201,8 +201,8 @@
       "t": "不支持"
     },
     "rev:filmcraft:compat.table.row[0].c[1]": {
-      "h": "3b6eb88e3e08",
-      "t": "FilmCraft 无法打开这些文件。之后的测试版本有部分支持，但我们还没有试过。"
+      "h": "88451c3c6525",
+      "t": "FilmCraft 无法打开这些文件。"
     },
     "rev:filmcraft:compat.table.row[1].c[0]": {
       "h": "13c94cdae329",
@@ -301,8 +301,8 @@
       "t": "FilmCraft 不用插件也能调整镜头色彩吗？"
     },
     "rev:filmcraft:story:color.body": {
-      "h": "c243faab39fa",
-      "t": "**调整镜头时请留意示波图。** 在 FilmCraft 网页编辑器中，移动 Temperature 滑块会改变山脉的颜色，并让画面旁边的红色和蓝色波形图随之偏移。\n\nMac 截图显示 2 个编辑器中的瀑布相同。FilmCraft 还为阴影、中间调和高光分别设有色轮。我们尚未试用这些色轮。\n\n**依赖 OpenFX 插件实现的效果需要重新构建**，因为 FilmCraft 无法加载这类插件。"
+      "h": "d0c2e8846a18",
+      "t": "**调整镜头时请留意示波图。** 在 FilmCraft 网页编辑器中，移动 Temperature 滑块会改变山脉的颜色，并让画面旁边的红色和蓝色波形图随之偏移。\n\nMac 截图显示 2 个编辑器中的瀑布相同。FilmCraft 还为阴影、中间调和高光分别设有色轮。\n\n**依赖 OpenFX 插件实现的效果需要重新构建**，因为 FilmCraft 无法加载这类插件。"
     },
     "rev:filmcraft:story:color.img[0].alt": {
       "h": "573734d267fc",
@@ -453,8 +453,8 @@
       "t": "FilmCraft 的时间线格式"
     },
     "rev:filmcraft:note:prproj": {
-      "h": "2fcc231896ad",
-      "t": "FilmCraft 无法打开 Premiere 项目文件。之后的测试版本支持部分导入，但我们还没有试过。"
+      "h": "437ca1cc25af",
+      "t": "FilmCraft 无法打开 Premiere 项目文件。"
     },
     "rev:filmcraft:note:multicam": {
       "h": "a7fc8b54cf85",
@@ -497,8 +497,8 @@
       "t": "Premiere 和 FilmCraft 都可以导入和保存 SRT 字幕。FilmCraft 也能将字幕文字嵌入带声音的 MP4 和 MOV 导出文件中。"
     },
     "rev:filmcraft:note:color": {
-      "h": "5b38bb0e117d",
-      "t": "两款应用都有色轮和示波器。我们还没有用 FilmCraft 的色轮给镜头调色。"
+      "h": "6ca21e67fc3e",
+      "t": "两款编辑器都有色轮和示波器。FilmCraft 网页编辑器在导出的视频中保留了颜色更改。"
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
