@@ -3570,3 +3570,7 @@ guides/zed/zed-changes.webp
 guides/openclaw/openclaw-skills.mp4
 guides/openclaw/openclaw-skills.webp
   OpenClaw upstream Linux CLI signed out in a fictional demo workspace; skills info recognizes demo-notes locally and nothing is executed.
+
+guides/helio/helio-scales.mp4
+guides/helio/helio-scales.webp
+  Helio 3.18 for Mac with its built-in demo tune; cycling A Dorian to A Phrygian changes the highlighted rows. Captured frame by frame and sped up.

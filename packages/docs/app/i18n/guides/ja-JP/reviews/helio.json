@@ -451,6 +451,10 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "Ubuntu 24.04 上の Helio 3.18 の画面をそのまま録画したもので、架空の3トラックMIDIプロジェクト Morning Tune が含まれています。"
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "8178f9032b6c",
+      "t": "Mac 用 Helio 3.18 の内蔵デモ曲で A Dorian と A Ionian セクションを表示し、A Dorian の調号を A Phrygian に循環させると音符を動かさずハイライト行が変わり、戻すと A Dorian に復元されます"
     }
   }
 }

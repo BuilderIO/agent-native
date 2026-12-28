@@ -451,6 +451,10 @@
     "rev:helio:cred[1].text": {
       "h": "0022098b395c",
       "t": "在 Ubuntu 24.04 上錄製的 Helio 3.18 原始螢幕錄影，包含一個虛構的三軌 MIDI 專案 Morning Tune。"
+    },
+    "rev:helio:story:scales.clip.alt": {
+      "h": "8178f9032b6c",
+      "t": "Mac 版 Helio 3.18 的內建範例曲顯示 A Dorian 和 A Ionian 段落，把 A Dorian 調號循環到 A Phrygian 會改變反白列而音符不動，再循環回去即恢復 A Dorian"
     }
   }
 }
