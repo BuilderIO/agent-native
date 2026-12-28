@@ -4,11 +4,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { resetAppConfigForTests } from "../app-config/index.js";
 import { generateAppKey } from "./client.js";
-import {
-  AnVaultConfigError,
-  anVaultEnvSuffix,
-  readAnVaultConfig,
-} from "./config.js";
+import { AnVaultConfigError, readAnVaultConfig } from "./config.js";
+import { anVaultEnvSuffix } from "./env.js";
 
 const KEY = generateAppKey().privateKeyB64;
 const TOKEN = "anv_et_placeholder";

@@ -4,6 +4,8 @@ export const AN_VAULT_ENV = {
   appId: "AGENT_NATIVE_VAULT_APP_ID",
   appKey: "AGENT_NATIVE_VAULT_APP_KEY",
   enrollmentCode: "AGENT_NATIVE_VAULT_ENROLLMENT_CODE",
+  enrollToken: "AGENT_NATIVE_VAULT_ENROLL_TOKEN",
+  branch: "AGENT_NATIVE_VAULT_BRANCH",
 } as const;
 
 /** `dispatch` → `__DISPATCH`, `my-app` → `__MY_APP`: the suffix of one app's credential vars. */

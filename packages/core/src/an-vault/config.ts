@@ -2,10 +2,10 @@ import { getAppConfig } from "../app-config/index.js";
 import { readDeployCredentialEnv } from "../server/credential-provider.js";
 import {
   AN_VAULT_DEFAULT_URL,
-  AN_VAULT_ENV,
   AN_VAULT_ID_PATTERN,
   importAppKey,
 } from "./client.js";
+import { AN_VAULT_ENV, anVaultStaticEnvNames } from "./env.js";
 
 /** One part of a branch app id: no `--`, which separates the parts. */
 const ID_PART_PATTERN = /^[A-Za-z0-9](?:[A-Za-z0-9._]|-(?!-))*$/;
@@ -47,22 +47,6 @@ export class AnVaultConfigError extends Error {
     super(message);
     this.name = "AnVaultConfigError";
   }
-}
-
-/** `dispatch` → `__DISPATCH`, `my-app` → `__MY_APP`: the suffix of this app's static credential vars. */
-export function anVaultEnvSuffix(frameworkAppId: string): string {
-  return `__${frameworkAppId.toUpperCase().replace(/[^A-Z0-9]/g, "_")}`;
-}
-
-/** The env var names of one app's static credential. */
-export function anVaultStaticEnvNames(frameworkAppId: string) {
-  const suffix = anVaultEnvSuffix(frameworkAppId);
-  return {
-    workspaceId: `${AN_VAULT_ENV.workspaceId}${suffix}`,
-    appId: `${AN_VAULT_ENV.appId}${suffix}`,
-    appKey: `${AN_VAULT_ENV.appKey}${suffix}`,
-    enrollmentCode: `${AN_VAULT_ENV.enrollmentCode}${suffix}`,
-  };
 }
 
 /**

@@ -14,21 +14,6 @@ export const AN_VAULT_DEFAULT_URL = "https://vault.agent-native.com";
 /** Ids the vault accepts for apps, orgs and item keys. */
 export const AN_VAULT_ID_PATTERN = /^[A-Za-z0-9][A-Za-z0-9._-]{0,127}$/;
 
-/**
- * Names the CLI writes to an app's env file. The runtime reads the per-app
- * ones with a `__<APP>` suffix (see `an-vault/config.ts`), so one env can hold
- * every app of a workspace.
- */
-export const AN_VAULT_ENV = {
-  url: "AGENT_NATIVE_VAULT_URL",
-  workspaceId: "AGENT_NATIVE_VAULT_WORKSPACE_ID",
-  appId: "AGENT_NATIVE_VAULT_APP_ID",
-  appKey: "AGENT_NATIVE_VAULT_APP_KEY",
-  enrollmentCode: "AGENT_NATIVE_VAULT_ENROLLMENT_CODE",
-  enrollToken: "AGENT_NATIVE_VAULT_ENROLL_TOKEN",
-  branch: "AGENT_NATIVE_VAULT_BRANCH",
-} as const;
-
 export interface AppKey {
   /** Raw 32-byte Ed25519 public key, standard base64: the only half the vault sees. */
   publicKeyB64: string;

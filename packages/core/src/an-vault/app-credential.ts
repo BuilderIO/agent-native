@@ -16,12 +16,12 @@ import {
 } from "./client.js";
 import {
   AnVaultConfigError,
-  anVaultStaticEnvNames,
   readAnVaultConfig,
   type AnVaultBranchFlow,
   type AnVaultConfig,
   type AnVaultStaticFlow,
 } from "./config.js";
+import { anVaultStaticEnvNames } from "./env.js";
 import {
   anVaultAppTokensStore,
   claimLease,
