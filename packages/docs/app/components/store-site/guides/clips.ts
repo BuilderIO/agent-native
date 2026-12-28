@@ -239,6 +239,15 @@ export const superProductivityTasks: StudyClip = {
   alt: "Today’s list in Super Productivity with three made-up tasks. The pointer checks off the first task so it moves into Completed Tasks, then unchecks it so it returns to Today.",
 };
 
+export const comfyuiReopenWorkflow: StudyClip = {
+  src: "/store-preview/guides/comfyui/comfyui-reopen-workflow.mp4?v=4f026785eb",
+  poster:
+    "/store-preview/guides/comfyui/comfyui-reopen-workflow.webp?v=1f4c374027",
+  width: 1280,
+  height: 800,
+  alt: "ComfyUI blank canvas where dropping a saved workflow PNG restores four connected nodes (Load Image, Upscale Image, Sharpen Image and Preview Image) with their settings and an empty preview, then clearing the workflow returns to the blank canvas",
+};
+
 export const codeServerEdit: StudyClip = {
   src: "/store-preview/apps/code-server-clip.mp4?v=44297f24a9",
   poster: "/store-preview/apps/code-server-clip.webp?v=fdba94f67b",

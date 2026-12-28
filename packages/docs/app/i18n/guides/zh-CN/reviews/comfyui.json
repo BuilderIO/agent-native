@@ -535,6 +535,10 @@
     "rev:comfyui:story:one-area.b[3].t[0]": {
       "h": "6b67c10d7bb6",
       "t": "上面的工作流程使用 SD 1.5 inpainting，在你自己的电脑上运行。如果想要更控制替换形状，控制模型可以遵循轮廓或姿势。我们还没有尝试这一步。"
+    },
+    "rev:comfyui:story:recipe-in-picture.clip.alt": {
+      "h": "6e692895487e",
+      "t": "ComfyUI 空白画布上，放下一个已保存的工作流 PNG 会恢复四个已连接的节点（Load Image、Upscale Image、Sharpen Image 和 Preview Image）及其设置，预览为空，然后清除工作流回到空白画布"
     }
   }
 }

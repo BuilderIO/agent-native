@@ -535,6 +535,10 @@
     "rev:comfyui:story:one-area.b[3].t[0]": {
       "h": "6b67c10d7bb6",
       "t": "ऊपर का workflow आपके अपने कंप्यूटर पर SD 1.5 inpainting का इस्तेमाल करता है। किसी replacement के आकार पर अधिक नियंत्रण के लिए, control model रूपरेखा या pose का पालन कर सकता है। हमने उस अतिरिक्त चरण को नहीं आज़माया है।"
+    },
+    "rev:comfyui:story:recipe-in-picture.clip.alt": {
+      "h": "6e692895487e",
+      "t": "ComfyUI का खाली कैनवास जहाँ सहेजा गया वर्कफ़्लो PNG डालने से चार जुड़े नोड (Load Image, Upscale Image, Sharpen Image और Preview Image) उनकी सेटिंग्स के साथ और खाली पूर्वावलोकन के साथ बहाल हो जाते हैं, फिर वर्कफ़्लो साफ़ करने से कैनवास खाली हो जाता है"
     }
   }
 }
