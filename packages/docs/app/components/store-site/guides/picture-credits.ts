@@ -892,6 +892,8 @@ note(
   "/store-preview/guides/gridcraft/gridcraft-charts.webp",
   "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.mp4",
   "/store-preview/guides/stackedit/stackedit-keeping-notes-safe.webp",
+  "/store-preview/guides/appflowy/appflowy-views.mp4",
+  "/store-preview/guides/appflowy/appflowy-views.webp",
   "/store-preview/mods/squoosh-presets.mp4",
   "/store-preview/mods/squoosh-presets-result.webp",
   "/store-preview/guides/excalidraw/excalidraw-mermaid-clip.mp4",

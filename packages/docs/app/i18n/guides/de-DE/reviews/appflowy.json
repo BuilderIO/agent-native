@@ -463,6 +463,10 @@
     "hl:appflowy[1].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux app store, 2026"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
+      "h": "3fa4f5268054",
+      "t": "AppFlowy 0.16.0 für Mac mit der New-Workshop-tasks-Datenbank in der Grid-Tabellenansicht, bei der der Wechsel zur Board-Ansicht die Spalten Review, Build und Host zeigt und die Rückkehr zu Grid dann die Tabelle wiederherstellt"
     }
   }
 }

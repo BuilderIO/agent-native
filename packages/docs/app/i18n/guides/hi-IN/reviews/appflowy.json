@@ -463,6 +463,10 @@
     "hl:appflowy[1].source": {
       "h": "f8d8d3ab1734",
       "t": "Linux ऐप स्टोर, 2026"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
+      "h": "3fa4f5268054",
+      "t": "Mac के लिए AppFlowy 0.16.0 के साथ Grid टेबल दृश्य में New Workshop tasks डेटाबेस जहाँ Board दृश्य पर जाने से Review, Build और Host कॉलम दिखते हैं, फिर Grid पर लौटने से टेबल वापस आ जाती है"
     }
   }
 }

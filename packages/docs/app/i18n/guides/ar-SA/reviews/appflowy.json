@@ -463,6 +463,10 @@
     "hl:appflowy[1].source": {
       "h": "f8d8d3ab1734",
       "t": "متجر تطبيقات Linux، 2026"
+    },
+    "rev:appflowy:story:tables-boards-and-calendars-in-appflowy.clip.alt": {
+      "h": "3fa4f5268054",
+      "t": "AppFlowy 0.16.0 على Mac مع قاعدة بيانات New Workshop tasks في عرض جدول Grid حيث يُظهر التبديل إلى عرض Board أعمدة Review و Build و Host، ثم تعيد العودة إلى Grid الجدول"
     }
   }
 }
