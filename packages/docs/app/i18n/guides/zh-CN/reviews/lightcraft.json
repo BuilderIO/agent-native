@@ -577,8 +577,8 @@
       "t": "LightCraft 支持大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 文件。压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及部分未压缩的 Nikon 文件，只能以内嵌 JPEG 预览打开。在网页应用中，最高 42 兆像素的单张 RAW 导出正常，而我们试过的 45 到 60 兆像素单文件、以及包含 42 兆像素照片的批次，都反复崩溃（重新打开后编辑还在）。"
     },
     "rev:lightcraft:note:import-photos": {
-      "h": "6ea6b512e215",
-      "t": "两款应用都可以从文件夹或存储卡导入一次拍摄的照片。LightCraft 还可以直接为原位置的文件建立目录，但我们尚未检查这里提供的版本是否支持此功能。"
+      "h": "7f90a3031304",
+      "t": "Lightroom 可以导入文件夹或存储卡。在 Agent-Native 提供的 LightCraft 中，选择 Import Photos 并选取文件。在我们测试的 Mac 环境中，Import from Folder 不可用。我们没有尝试存储卡。"
     },
     "rev:lightcraft:note:light-and-color": {
       "h": "a813f4e38453",
@@ -621,12 +621,12 @@
       "t": "Adobe Lightroom 和 LightCraft 都可以根据评分或相机等规则，自动为您整理相册。"
     },
     "rev:lightcraft:note:find-by-date-or-keyword": {
-      "h": "4cfee1bc1658",
-      "t": "Lightroom 可以按日期、关键词或相机型号筛选。LightCraft 桌面版有 Keywords 和 By Date 视图，但我们尚未检查其网页版是否支持这些视图。"
+      "h": "d73fbd52acda",
+      "t": "LightCraft 按日期对照片进行了分组。我们添加了一个关键词并按其筛选，从 27 张照片中找到了唯一匹配的那一张。Lightroom 还可以按相机型号筛选。"
     },
     "rev:lightcraft:note:clean-up-noise": {
-      "h": "fd2f3701f826",
-      "t": "LightCraft 桌面应用有一个开关，可清理大多数相机拍摄的 RAW 文件，但不支持 Fujifilm X-Trans 文件或 JPEG。除非您添加 AI 模型，否则它不会使用 AI 模型。Lightroom 和 LightCraft 也都有可手动调整的降噪滑块。"
+      "h": "15533cb37ec6",
+      "t": "使用 LightCraft 中的 Noise Reduction 滑块。它在我们的导出结果中减少了颗粒感。对于 JPEG，AI Denoise 显示为灰色不可用。在 RAW 照片上，将其设为 100 导出的文件与保持关闭时完全相同。"
     },
     "rev:lightcraft:note:remove-objects": {
       "h": "f2ad300692c8",
@@ -649,16 +649,16 @@
       "t": "Adobe Lightroom 和 LightCraft 都可以将相似照片分组，并识别模糊照片。LightCraft 无法判断某人是否闭着眼睛。"
     },
     "rev:lightcraft:note:find-people": {
-      "h": "a2a542aac1ec",
-      "t": "LightCraft 桌面应用需要额外下载内容，才能识别人脸并建议姓名。"
+      "h": "5df81aaa4fb4",
+      "t": "在 Agent-Native 提供的 LightCraft 中，Detect Faces 在我们的人像照片中没有识别出任何人。独立的桌面应用需要额外下载内容才能建议姓名。"
     },
     "rev:lightcraft:note:move-a-classic-catalog": {
       "h": "affd8b942756",
       "t": "Lightroom 会保留智能收藏集、文件夹结构和编辑历史。LightCraft 桌面应用会将智能收藏集转换为普通相册，还可能改变已编辑照片的外观。这里提供的版本无法导入 Lightroom 目录。"
     },
     "rev:lightcraft:note:print-photos": {
-      "h": "6e04841ecbec",
-      "t": "通过 Adobe 购买后附带的 Lightroom Classic 可以直接打印。LightCraft 桌面应用可以排版并为您保存 PDF，供您打印。"
+      "h": "6b5202bfcf75",
+      "t": "Lightroom Classic 可以直接打印。我们在 Mac 上打开了 LightCraft 的打印预览，但没有实际打印页面，也没有制作联系表。"
     },
     "rev:lightcraft:note:enlarge-with-ai": {
       "h": "499cb6d39184",
