@@ -381,8 +381,8 @@
       "t": "GitHub, 2026, sobre reduzir o zoom"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "Nenhum dos dois arquivos DWG abriu aqui. O aplicativo para desktop oferece suporte a DWG, mas o salvamento pode remover objetos."
+      "h": "432fa337cf37",
+      "t": "O aplicativo web do CADCraft precisa de DXF. O aplicativo de desktop separado abriu os dois arquivos DWG, mas avisou que havia ignorado uma tabela de dados. Salvar em DWG também pode causar perda de objetos."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",

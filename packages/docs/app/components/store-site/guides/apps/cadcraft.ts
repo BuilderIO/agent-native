@@ -229,7 +229,7 @@ export const cadcraft: AppGuide = {
   studies: {},
   notes: {
     "dwg-files":
-      "Neither DWG opened here. The desktop app supports DWG, but saving can drop objects.",
+      "CADCraft’s web app needs DXF. Its separate desktop app opened both DWGs but warned that it had skipped a data table. Saving as DWG can also drop objects.",
     hatches:
       "Our ANSI31 hatch left interior holes clear. CADCraft lists 23 patterns but shows no preview in the hatch dialog.",
     "formatted-notes":

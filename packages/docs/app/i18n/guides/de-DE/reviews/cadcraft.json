@@ -381,8 +381,8 @@
       "t": "GitHub, 2026, zum Herauszoomen"
     },
     "rev:cadcraft:note:dwg-files": {
-      "h": "89654484b4f9",
-      "t": "Keine der beiden DWGs ließ sich hier öffnen. Die Desktop-App unterstützt DWG, beim Speichern können jedoch Objekte verloren gehen."
+      "h": "432fa337cf37",
+      "t": "Die Web-App von CADCraft braucht DXF. Die separate Desktop-App öffnete beide DWG-Dateien, warnte aber, dass sie eine Datentabelle übersprungen hatte. Auch beim Speichern als DWG können Objekte verloren gehen."
     },
     "rev:cadcraft:note:hatches": {
       "h": "65ed9998c4a9",
