@@ -86,6 +86,32 @@ export function parseXml(source) {
   return top.elements[0];
 }
 
+// The chat agent hands over paths and options in a file, so none of the user's
+// text is ever typed into a shell command.
+export function requestArgs(argv, keys) {
+  if (argv[0] !== "--request") return argv;
+  if (argv.length !== 2) throw new Unsupported("Use --request with one file.");
+  const request = JSON.parse(readFileSync(argv[1], "utf8"));
+  const args = [];
+  for (const [key, value] of Object.entries(request)) {
+    const kind = keys[key];
+    const text = (item) => typeof item === "string" && item.length > 0;
+    if (key === "project" && text(value) && value.startsWith("/")) continue;
+    if (kind === "number" && Number.isFinite(value)) args.push("--" + flag(key) + "=" + value);
+    else if (kind === "boolean" && typeof value === "boolean") {
+      if (value) args.push("--" + flag(key));
+    } else if (kind === "tracks" && Array.isArray(value) && value.every((v) => text(v) && /^A[1-9][0-9]?$/.test(v)))
+      args.push(...value.map((v) => "--voice-track=" + v));
+    else if (kind === "clips" && value && typeof value === "object" && Object.entries(value).every(([clip, at]) => /^[1-9][0-9]*$/.test(clip) && Number.isFinite(at)))
+      args.push(...Object.entries(value).map(([clip, at]) => "--clip-focus=" + clip + "=" + at));
+    else throw new Unsupported("request.json has a setting this tool cannot use: " + key.slice(0, 40));
+  }
+  if (typeof request.project !== "string" || !request.project.startsWith("/"))
+    throw new Unsupported("request.json needs the project's full path.");
+  return [...args, "--", request.project];
+}
+const flag = (key) => key.replace(/[A-Z]/g, (c) => "-" + c.toLowerCase());
+
 export const toXml = (root) => "<?xml version='1.0' encoding='utf-8'?>\n" + root.toString() + "\n";
 
 export const propElement = (element, name) => element.all("property").find((p) => p.get("name") === name);
@@ -383,14 +409,15 @@ import { basename, dirname, extname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
-import { Project, Unsupported, merge, subtract, toXml } from "./kdenlive_project.mjs";
+import { Project, Unsupported, merge, requestArgs, subtract, toXml } from "./kdenlive_project.mjs";
 
 // The tool inside the Store's own Kdenlive, two folders above this script's folder.
 function bundled(name) {
   let root = dirname(fileURLToPath(import.meta.url));
   for (let i = 0; i < 3; i++) root = dirname(root);
   const path = join(root, "kdenlive.app", "Contents", "MacOS", name);
-  return existsSync(path) ? path : name;
+  if (!existsSync(path)) throw new Unsupported("This Kdenlive is missing its " + name + " tool. Reinstall it from the Store.");
+  return path;
 }
 
 function run(command, args) {
@@ -436,11 +463,13 @@ function detect(project, voice, folder, options) {
   }));
 }
 
-function main(argv) {
+function main(input) {
+  const argv = requestArgs(input, { minPause: "number", threshold: "number", padding: "number", dryRun: "boolean", voiceTracks: "tracks" });
   // "--threshold -30" would otherwise read -30 as another option.
   const joined = [];
   for (let i = 0; i < argv.length; i++)
-    joined.push(argv[i] === "--threshold" ? "--threshold=" + argv[++i] : argv[i]);
+    if (argv[i] === "--") { joined.push(...argv.slice(i)); break; }
+    else joined.push(argv[i] === "--threshold" ? "--threshold=" + argv[++i] : argv[i]);
   const { values, positionals } = parseArgs({
     args: joined,
     allowPositionals: true,
@@ -450,8 +479,8 @@ function main(argv) {
       "min-pause": { type: "string", default: "0.7" },
       padding: { type: "string", default: "0.15" },
       "voice-track": { type: "string", multiple: true, default: [] },
-      melt: { type: "string", default: bundled("melt") },
-      ffmpeg: { type: "string", default: bundled("ffmpeg") },
+      melt: { type: "string" },
+      ffmpeg: { type: "string" },
       "dry-run": { type: "boolean", default: false },
     },
   });
@@ -459,9 +488,10 @@ function main(argv) {
     threshold: Number(values.threshold),
     minPause: Number(values["min-pause"]),
     padding: Number(values.padding),
-    melt: values.melt,
-    ffmpeg: values.ffmpeg,
+    melt: values.melt ?? bundled("melt"),
+    ffmpeg: values.ffmpeg ?? bundled("ffmpeg"),
   };
+  if (!values["voice-track"].every((name) => /^a[1-9][0-9]?$/i.test(name))) throw new Unsupported("Name voice tracks as A1, A2 and so on.");
   if (positionals.length !== 1) throw new Unsupported("Name one .kdenlive project.");
   if (![options.threshold, options.minPause, options.padding].every(Number.isFinite) || options.minPause <= 0 || options.padding < 0)
     throw new Unsupported("Those pause settings are not numbers this tool can use.");
@@ -512,7 +542,7 @@ import { existsSync, lstatSync, writeFileSync } from "node:fs";
 import { basename, dirname, extname, resolve } from "node:path";
 import { parseArgs } from "node:util";
 
-import { Element, Project, Unsupported, prop, toXml } from "./kdenlive_project.mjs";
+import { Element, Project, Unsupported, prop, requestArgs, toXml } from "./kdenlive_project.mjs";
 
 const WIDTH = 1080;
 const HEIGHT = 1920;
@@ -588,7 +618,8 @@ function turn(project) {
     if (element.tag === "property" && element.get("name") === "kdenlive:docproperties.profile") element.text = "vertical_hd_" + fps;
 }
 
-function main(argv) {
+function main(input) {
+  const argv = requestArgs(input, { focus: "number", clipFocus: "clips", dryRun: "boolean" });
   const { values, positionals } = parseArgs({
     args: argv,
     allowPositionals: true,

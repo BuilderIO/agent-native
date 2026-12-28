@@ -159,26 +159,66 @@ test("project text survives the reader unchanged", async () => {
   assert.throws(() => parseXml("<mlt><a></mlt>"));
 });
 
-test("the prompt's command keeps odd paths literal in a shell", () => {
+test("the prompt's command keeps odd app paths literal in a shell", () => {
   const root = mkdtempSync(join(tmpdir(), "kdenlive-quote-"));
   const odd = join(root, 'A B $HOME `id` "q" it\'s');
   mkdirSync(odd);
   const runtime = join(odd, "runtime");
   writeFileSync(
     runtime,
-    '#!/bin/sh\nprintf "%s\\n" "$ELECTRON_RUN_AS_NODE" "$@"\n',
+    '#!/bin/sh\npwd\nprintf "%s\\n" "$ELECTRON_RUN_AS_NODE" "$@"\n',
   );
   chmodSync(runtime, 0o700);
   const prompt = kdenliveEditPrompt(odd, runtime);
-  const command = /^Vertical copy: (.*PROJECT),/m.exec(prompt)?.[1] ?? "";
+  const command = /^Run: (.*)$/m.exec(prompt)?.[1] ?? "";
   const out = execFileSync("/bin/sh", ["-c", command], {
     encoding: "utf8",
     env: { PATH: "/usr/bin:/bin" },
   });
-  assert.deepEqual(out.trimEnd().split("\n"), [
+  assert.deepEqual(out.trimEnd().split("\n").slice(1), [
     "1",
-    `${odd}/vertical-copy/vertical_copy.mjs`,
-    "PROJECT",
+    "SCRIPT",
+    "--request",
+    "request.json",
   ]);
-  assert.doesNotMatch(prompt, /python3|xcode-select/);
+  assert.match(out.split("\n")[0]!, /it's$/);
+});
+
+test("the whole prompt fits Desktop's limit with the safety rules first", () => {
+  const home = "/Users/averyveryverylongusername/Library/Application Support";
+  const prompt = kdenliveEditPrompt(
+    `${home}/Agent Native/native-apps/kdenlive/profile/AgentNative`,
+    "/Applications/Agent Native.app/Contents/MacOS/Agent Native",
+  );
+  assert.ok(prompt.length < 1600, String(prompt.length));
+  assert.ok(prompt.indexOf("never edit") < 120);
+  assert.match(prompt, /never close, quit or relaunch Kdenlive/);
+});
+
+test("request.json passes odd paths without a shell and refuses other values", async () => {
+  const { profile } = await install([CUT, TALL]);
+  const work = mkdtempSync(join(tmpdir(), "kdenlive-request-"));
+  const source = join(work, `it's $(touch nope) \`x\`.kdenlive`);
+  writeFileSync(source, project());
+  const file = join(work, "request.json");
+  const cut = join(profile, "AgentNative", CUT, "cut_pauses.mjs");
+  const tall = join(profile, "AgentNative", TALL, "vertical_copy.mjs");
+  const ask = (path: string, request: object, extra: string[] = []) => {
+    writeFileSync(file, JSON.stringify(request));
+    return script(path, ["--request", file, ...extra]);
+  };
+  assert.equal(
+    ask(tall, { project: source, clipFocus: { "1": 0.2 } }).framed.length,
+    1,
+  );
+  for (const bad of [
+    { project: source, voiceTracks: ["$(id)"] },
+    { project: source, melt: "/bin/sh" },
+    { project: "relative.kdenlive" },
+    {},
+  ]) {
+    assert.throws(() => ask(cut, bad));
+  }
+  // Without the Store's own app two folders up, it stops instead of using PATH.
+  assert.throws(() => ask(cut, { project: source, dryRun: true }));
 });
