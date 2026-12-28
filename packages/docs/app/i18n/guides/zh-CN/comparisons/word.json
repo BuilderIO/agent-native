@@ -521,8 +521,8 @@
       "t": "**自动导出 PDF 可能会丢失首页版式。** 几份联合国文档丢失了页眉或自定义首页。"
     },
     "alt:word:app:genoffice-docs.rev.bad[1]": {
-      "h": "fffb0ead4e8d",
-      "t": "**Tracking 漏掉了一次脚本编辑。** 即使打开了跟踪，GenOffice Docs 还是把它保存成普通文字，我们还没有检查窗口内输入的情况。"
+      "h": "036c0c60e369",
+      "t": "**GenOffice Docs 跟踪了我们的键盘编辑，但漏掉了一次脚本编辑。** 开启修订跟踪后，命令行工具仍将其修改保存为普通文本。"
     },
     "alt:word:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -649,8 +649,8 @@
       "t": "18 / 21"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "f925c1213a73",
-      "t": "当脚本在开启跟踪时编辑了一个文档，**它被保存为普通文本**（我们还没有检查在窗口中键入的情况）。几份联合国 PDF 丢失了信头。"
+      "h": "87ac5b91d4ff",
+      "t": "**重新打开后，我们的插入和删除仍显示为待处理修订。** 一次脚本编辑则显示为普通文本。多份联合国 PDF 丢失了信头。"
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",
@@ -805,8 +805,8 @@
       "t": "**长报告从 LibreOffice Writer 开始**，或者试试 WordCraft 或 ONLYOFFICE 以获得熟悉的 Word 布局。\n\n**ONLYOFFICE 通过已连接的服务处理共享草稿**，而 GenOffice Docs 把 AI 助手放在页面旁边。\n\n**如果你每天都有别人编辑你的文档**、你运行 Word 宏，或者合同依赖精确的分页，就继续用 Word。"
     },
     "cmp:word:method": {
-      "h": "9bc8b3de00c7",
-      "t": "在 22 个 PDF 中，WordCraft 有 13 个做到至少 95% 的文字与 Word 中位置相差约 2 mm 以内。ONLYOFFICE 做到了 7 个，竞品工具制作方单独做的比较覆盖了 1,000 个文件。\n\n我们把在 WordCraft 网页编辑器里编辑过的副本在 Word 里打开，并用它的命令行工具做 PDF 比较。联合国预算从 44 页增至 53 页。\n\nWord 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\nWordCraft 的“功能”等级从 B 降到了 C，因为 PDF 导出和比较两份草稿现在算部分支持。Mac 应用里短文档的 PDF 导出成功了，但网页版没有给我们文件。比较两份草稿需要 WordCraft 的桌面应用。\n\nHomebrew 在我们核查的 12 个月里，每个月都列出了 Word for Mac 的新版本。\n\n2026年12月23日，我们亲自测试了 Word 16.118 的引文、AI 写作面板、文本分栏和查找替换。12月24日，我们在不出纸的情况下，看了 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 的打印窗口里选页的选项。在 Chrome 中，WordCraft 把第 2 页和第 3 页打印成了 PDF。一个已签名的 Agent-Native 构建在 Preview 中打开了 WordCraft 的 PDF，但我们还没有检查从那里打印选定页面的情况。桌面版 Word 没有 Microsoft 的 Linux 版本，所以“能在 Linux 运行”对 Word 算零分，不改变它的“功能”字母等级。\n\n为比较行和页断，我们用四个替代品各自的命令行工具试了 22 个公布的 Word 文件。WordCraft 用的是 Mac 上 0.21.0 版的命令行工具。GenOffice Docs 完成了 21 个，其余都完成了全部 22 个。我们把页面与作者在 Word 里生成的 PDF 做了比较。WordCraft 和 ONLYOFFICE 在 22 个文件中有 18 个保留了页数，GenOffice Docs 在它完成的 21 个中有 18 个保留，LibreOffice Writer 在 22 个中有 15 个保留。我们排除了一份阿拉伯语文件和一份中文文件，因为无法匹配它们的字体。Agent-Native 安装的是 WordCraft 网页版，我们没有让它做那 22 文件的检查。我们单独测试了它的“导出”菜单。我们还在 WordCraft Mac 应用 0.21.0 版里把一份短文档导出了 PDF。一个单独的基准测试把 ONLYOFFICE 服务器版排在第一，老版 WordCraft 0.19.1 排在这四个的第二位。\n\n我们采用了 20 份公布在 GOV.UK（英国政府网站）上的 Word 文档。一个 AI 智能体自己为其中 18 份挑好了网页，两个的网页由固定规则挑定。在算数的 12 份中，智能体挑了 11 份。两个页面清单在任何应用保存副本之前就定好了。我们后来把包含电子邮件地址的三份文档，换成同一页面清单中其他通过我们检查的文档。那时有些应用已经保存了这三份的副本，但我们还没有在 Word 里打开过这三份。脚本在每份文档中做一处小修改并保存。我们用了 Agent-Native 安装的 WordCraft 0.21.0 网页版、ONLYOFFICE 10.0.0 自己的窗口，以及没有窗口的 LibreOffice Writer 26.8.4。对于 GenOffice Docs 0.15.259，我们用的是它的命令行工具，不是你实际工作的窗口。我们在 Mac 的 Microsoft Word 16.118 中打开了保存的副本，并把它们的页面与原件比较。只有 12 份文档算数，因为其余八份用的字体没有同时装在我们的两台测试 Mac 上。\n\n四个应用都要求原件在编辑器里看起来正确，编辑后的副本回到 Word 里也要看起来正确。我们请 AI 模型在不知道是哪个应用保存的情况下比较返回的页面。第一次计数之后，我们增加了一次检查。在那 12 份文档中的八份里，修改本身可能动了别的东西，所以我们在 Word 里做了同样的修改又比较了一次。Word 也会做的变化不算应用的错。我们在看到新结果之前就定了这条规则。一个 AI 模型 Claude Opus 5.6 做了这第二次比较。它改变了五个结果。一份文档从四个应用回来都正确了，另一份从 WordCraft 回来时不合格。\n\n在 WordCraft 本身里，12 份原件中有 5 份看起来与在 Word 里一样。这五份中四份回来也正确。这次检查我们用了 WordCraft 加载 Mac 自有字体的命令。你得自己把它加到工具栏上。Mac 上有七份原件在 GenOffice Docs 里看起来正确。其中六份回来正确，命令行工具在第七份里丢掉了文本框编辑。Writer 回来正确的三份文档中，两份在配有原字体的 Mac 的 Writer 窗口中也看起来正确。第三份里，两个清单项从第 10 页挪到了第 9 页。Linux 上的单独打开测试用的是替代字体。Mac 上装齐五个字体的 ONLYOFFICE 10.0.0 中有四份原件看起来正确。这四份都在回到 Word 后正确的九份编辑副本之中。\n\n在更早的编辑保存检查（包括修订跟踪）中，我们用了 ONLYOFFICE 自己的窗口、一个不打开窗口运行 LibreOffice Writer 的脚本，以及 WordCraft 和 GenOffice Docs 的命令行工具。WordCraft 的命令行副本保留了已有的修订跟踪，不过我们没有在 Word 里打开那些副本。即使开了修订跟踪，GenOffice Docs 的命令行工具也把一处新编辑保存成了普通文本。ONLYOFFICE 有时会丢掉图片图注里的空格，或者丢掉隐藏批注与页面的关联。我们使用自建的 ONLYOFFICE Docs Community 10.0.0-169 服务器，在同一台电脑的两个浏览器会话中测试了实时编辑。我们没有测试 Desktop Editors 中的共同创作，也没有测试 GenOffice Docs 的 AI 助手。WordCraft 的引文样式和 Zotero 支持来自它的文档，Word 未测试的功能来自 Microsoft 的文档。\n\n只有明确讨论某个编辑器本身，或者评估它独有功能的报告，我们才算给那个编辑器计。一般提到办公套件的评论不算。我们找到 17 份关于 GenOffice Docs 的第一手报告。"
+      "h": "517817743638",
+      "t": "在 22 个 PDF 中，WordCraft 有 13 个做到至少 95% 的文字与 Word 中位置相差约 2 mm 以内。ONLYOFFICE 做到了 7 个，竞品工具制作方单独做的比较覆盖了 1,000 个文件。\n\n我们把在 WordCraft 网页编辑器里编辑过的副本在 Word 里打开，并用它的命令行工具做 PDF 比较。联合国预算从 44 页增至 53 页。\n\nWord 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。\n\nWordCraft 的“功能”等级从 B 降到了 C，因为 PDF 导出和比较两份草稿现在算部分支持。Mac 应用里短文档的 PDF 导出成功了，但网页版没有给我们文件。比较两份草稿需要 WordCraft 的桌面应用。\n\nHomebrew 在我们核查的 12 个月里，每个月都列出了 Word for Mac 的新版本。\n\n2026年12月23日，我们亲自测试了 Word 16.118 的引文、AI 写作面板、文本分栏和查找替换。12月24日，我们在不出纸的情况下，看了 Word、ONLYOFFICE 10.0.0 和 GenOffice Docs 0.15.259 的打印窗口里选页的选项。在 Chrome 中，WordCraft 把第 2 页和第 3 页打印成了 PDF。一个已签名的 Agent-Native 构建在 Preview 中打开了 WordCraft 的 PDF，但我们还没有检查从那里打印选定页面的情况。桌面版 Word 没有 Microsoft 的 Linux 版本，所以“能在 Linux 运行”对 Word 算零分，不改变它的“功能”字母等级。\n\n为比较行和页断，我们用四个替代品各自的命令行工具试了 22 个公布的 Word 文件。WordCraft 用的是 Mac 上 0.21.0 版的命令行工具。GenOffice Docs 完成了 21 个，其余都完成了全部 22 个。我们把页面与作者在 Word 里生成的 PDF 做了比较。WordCraft 和 ONLYOFFICE 在 22 个文件中有 18 个保留了页数，GenOffice Docs 在它完成的 21 个中有 18 个保留，LibreOffice Writer 在 22 个中有 15 个保留。我们排除了一份阿拉伯语文件和一份中文文件，因为无法匹配它们的字体。Agent-Native 安装的是 WordCraft 网页版，我们没有让它做那 22 文件的检查。我们单独测试了它的“导出”菜单。我们还在 WordCraft Mac 应用 0.21.0 版里把一份短文档导出了 PDF。一个单独的基准测试把 ONLYOFFICE 服务器版排在第一，老版 WordCraft 0.19.1 排在这四个的第二位。\n\n我们采用了 20 份公布在 GOV.UK（英国政府网站）上的 Word 文档。一个 AI 智能体自己为其中 18 份挑好了网页，两个的网页由固定规则挑定。在算数的 12 份中，智能体挑了 11 份。两个页面清单在任何应用保存副本之前就定好了。我们后来把包含电子邮件地址的三份文档，换成同一页面清单中其他通过我们检查的文档。那时有些应用已经保存了这三份的副本，但我们还没有在 Word 里打开过这三份。脚本在每份文档中做一处小修改并保存。我们用了 Agent-Native 安装的 WordCraft 0.21.0 网页版、ONLYOFFICE 10.0.0 自己的窗口，以及没有窗口的 LibreOffice Writer 26.8.4。对于 GenOffice Docs 0.15.259，我们用的是它的命令行工具，不是你实际工作的窗口。我们在 Mac 的 Microsoft Word 16.118 中打开了保存的副本，并把它们的页面与原件比较。只有 12 份文档算数，因为其余八份用的字体没有同时装在我们的两台测试 Mac 上。\n\n四个应用都要求原件在编辑器里看起来正确，编辑后的副本回到 Word 里也要看起来正确。我们请 AI 模型在不知道是哪个应用保存的情况下比较返回的页面。第一次计数之后，我们增加了一次检查。在那 12 份文档中的八份里，修改本身可能动了别的东西，所以我们在 Word 里做了同样的修改又比较了一次。Word 也会做的变化不算应用的错。我们在看到新结果之前就定了这条规则。一个 AI 模型 Claude Opus 5.6 做了这第二次比较。它改变了五个结果。一份文档从四个应用回来都正确了，另一份从 WordCraft 回来时不合格。\n\n在 WordCraft 本身里，12 份原件中有 5 份看起来与在 Word 里一样。这五份中四份回来也正确。这次检查我们用了 WordCraft 加载 Mac 自有字体的命令。你得自己把它加到工具栏上。Mac 上有七份原件在 GenOffice Docs 里看起来正确。其中六份回来正确，命令行工具在第七份里丢掉了文本框编辑。Writer 回来正确的三份文档中，两份在配有原字体的 Mac 的 Writer 窗口中也看起来正确。第三份里，两个清单项从第 10 页挪到了第 9 页。Linux 上的单独打开测试用的是替代字体。Mac 上装齐五个字体的 ONLYOFFICE 10.0.0 中有四份原件看起来正确。这四份都在回到 Word 后正确的九份编辑副本之中。\n\n在更早的编辑保存检查（包括修订跟踪）中，我们用了 ONLYOFFICE 自己的窗口、一个不打开窗口运行 LibreOffice Writer 的脚本，以及 WordCraft 和 GenOffice Docs 的命令行工具。WordCraft 的命令行副本保留了已有的修订跟踪，不过我们没有在 Word 里打开那些副本。即使开了修订跟踪，GenOffice Docs 的命令行工具也把一处新编辑保存成了普通文本。ONLYOFFICE 有时会丢掉图片图注里的空格，或者丢掉隐藏批注与页面的关联。在 Mac 版 GenOffice Docs 0.15.893 中，我们在两份相同的 Word 文件里输入了“early”并删除了“blue”，一次开启 Track Changes，一次关闭。只有第一份文件保存了这两处修订，并在重新打开后显示两条待处理更改。我们没有试用 Accept 或 Reject。我们使用自建的 ONLYOFFICE Docs Community 10.0.0-169 服务器，在同一台电脑的两个浏览器会话中测试了实时编辑。我们没有测试 Desktop Editors 中的共同创作，也没有测试 GenOffice Docs 的 AI 助手。WordCraft 的引文样式和 Zotero 支持来自它的文档，Word 未测试的功能来自 Microsoft 的文档。\n\n只有明确讨论某个编辑器本身，或者评估它独有功能的报告，我们才算给那个编辑器计。一般提到办公套件的评论不算。我们找到 17 份关于 GenOffice Docs 的第一手报告。"
     },
     "cmp:word:row:word-files.note": {
       "h": "28b8d47c0b24",
@@ -1077,8 +1077,8 @@
       "t": "我保存的修订会保留吗？"
     },
     "cmp:word:qa[1][1]": {
-      "h": "03f67e25c1c9",
-      "t": "**四款应用都保留了我们检查的文件中已有的修订痕迹。** WordCraft、LibreOffice Writer 和 ONLYOFFICE 都记录了我们的新编辑。\n\n在 GenOffice Docs 中，即使开启了修订记录，脚本编辑也会以普通文本形式返回。我们尚未检查在 GenOffice Docs 中直接输入的编辑，也尚未检查修订痕迹在 Word 中的显示效果。"
+      "h": "61ec3f401a44",
+      "t": "**四款应用都保留了我们检查的文件中已有的修订痕迹。** WordCraft、LibreOffice Writer 和 ONLYOFFICE 都记录了我们的新编辑。\n\n重新打开文件后，GenOffice Docs 保留了我们用键盘所做的两处修改。即使开启修订跟踪，脚本编辑仍作为普通文本返回。我们尚未检查这些修订在 Word 中的显示效果。"
     },
     "cmp:word:qa[1][2]": {
       "h": "ec437d91e0e4",

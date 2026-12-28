@@ -521,8 +521,8 @@
       "t": "**自動 PDF 匯出可能遺失第一頁版面。** 多份聯合國文件遺失了信紙抬頭或自訂第一頁。"
     },
     "alt:word:app:genoffice-docs.rev.bad[1]": {
-      "h": "fffb0ead4e8d",
-      "t": "**修訂追蹤漏掉一次程式化編輯。** 即使開啟追蹤，GenOffice Docs 仍把它存成一般文字，我們尚未檢查在視窗中輸入的情形。"
+      "h": "036c0c60e369",
+      "t": "**GenOffice Docs 追蹤了我們的鍵盤編輯，但漏掉了一次指令碼編輯。** 開啟追蹤後，命令列工具仍將其修改儲存為普通文字。"
     },
     "alt:word:app:genoffice-docs.rev.bad[2]": {
       "h": "a0fcdbd50712",
@@ -649,8 +649,8 @@
       "t": "21 份中有 18 份"
     },
     "alt:word:compat.table.row[3].c[2]": {
-      "h": "f925c1213a73",
-      "t": "用指令碼在追蹤開啟時編輯文件，**它被存成普通文字**（我們還沒有檢查在視窗中打字）。幾份聯合國 PDF 遺失了信頭。"
+      "h": "87ac5b91d4ff",
+      "t": "**重新開啟後，我們的插入與刪除仍顯示為待處理變更。** 一次指令碼編輯則顯示為普通文字。幾份聯合國 PDF 遺失了信頭。"
     },
     "orig:word:plans": {
       "h": "5a5d338cf0bc",
@@ -805,8 +805,8 @@
       "t": "**長篇報告從 LibreOffice Writer 開始**，或試試 WordCraft 或 ONLYOFFICE，體驗熟悉的 Word 版面。\n\n**ONLYOFFICE 透過連接的服務處理共用草稿**，GenOffice Docs 則在頁面旁放一個 AI 助理。\n\n**如果別人每天都編輯你的文件**，就繼續用 Word；如果你運行 Word 巨集，或者合約倚賴精確分頁，也繼續用 Word。"
     },
     "cmp:word:method": {
-      "h": "9bc8b3de00c7",
-      "t": "WordCraft 在 22 份 PDF 中有 13 份，至少 95% 的詞在 Word 中的位置約 2 mm 內。ONLYOFFICE 在七份中做到，競爭工具製作團隊的另一項比較涵蓋 1,000 份檔案。\n\n我們在 Word 中開啟 WordCraft 網頁編輯器編輯的副本，並使用其命令列工具做 PDF 比較。聯合國預算從 44 頁增加到 53 頁。\n\nWord 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\nWordCraft 功能評級從 B 降至 C，因為 PDF 匯出與比較兩份草稿現在算部分具備。PDF 匯出在 Mac 應用程式的短文件上可運作，但網頁版沒有給我們檔案。比較兩份草稿需要 WordCraft 桌面應用程式。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出 Mac 版 Word 的新版本。\n\n我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用、AI 寫作面板、文字欄與搜尋並取代。12 月 24 日，我們在不列印的情況下，查看了 Word、ONLYOFFICE 10.0.0 與 GenOffice Docs 0.15.259 列印視窗中的頁面選擇。在 Chrome 中，WordCraft 將第 2 與第 3 頁列印為 PDF。Agent-Native 的簽章版本在「預覽程式」中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取頁面。桌面版 Word 沒有 Microsoft 官方 Linux 版本，所以 Word 在「可在 Linux 執行」算零分，且其功能評等不變。\n\n為了比較換行與換頁，我們用四款替代軟體各自的命令列工具試了 22 份已發布 Word 檔案。WordCraft 使用的是 Mac 上的 0.21.0 版命令列工具。GenOffice Docs 完成了 21 份，其他都完成了全部 22 份。我們將頁面與作者在 Word 中製作的 PDF 比較。WordCraft 與 ONLYOFFICE 在 22 份檔案中有 18 份保留頁數，GenOffice Docs 在它完成的 21 份中有 18 份，LibreOffice Writer 在 22 份中有 15 份。我們排除了一份阿拉伯文與一份中文檔案，因為無法對應其字型。Agent-Native 安裝 WordCraft 網頁版，我們尚未讓它通過那 22 份檔案檢查。我們另外測試了它的「匯出」選單。我們也在 WordCraft Mac 應用程式 0.21.0 版將一份短文件匯出為 PDF。一項獨立基準將 ONLYOFFICE 伺服器版排第一，舊版 WordCraft 0.19.1 排這四款中的第二。\n\n我們取了 GOV.UK（英國政府網站）發布的 20 份 Word 文件。AI 代理為其中 18 份自行選了網頁，另兩份由固定規則選取。12 份計數的文件中，代理選了 11 份。兩份頁面清單都在任何應用程式儲存副本前就固定。之後我們將三份含電子郵件地址的文件，換成相同頁面清單中通過檢查的其他文件。當時部分應用程式已儲存了那三份的副本，但我們尚未在 Word 中開啟那三份。指令碼在每份文件做了一個小編輯並儲存。我們使用 Agent-Native 安裝的 WordCraft 0.21.0 網頁版、ONLYOFFICE 10.0.0 自己的視窗，以及不開啟視窗的 LibreOffice Writer 26.8.4。GenOffice Docs 0.15.259 使用其命令列工具，不是你會工作的視窗。我們在 Mac 的 Microsoft Word 16.118 中開啟儲存的副本，並將其頁面與原始文件比較。只有 12 份文件計數，因為其餘八份使用的字型並非兩台測試 Mac 都有。\n\n四款應用程式中，原始文件必須在編輯器中看起來正確，編輯副本回到 Word 後也必須看起來正確。AI 模型在不知道是哪款應用程式儲存的情況下比較回來的頁面。第一次計數後，我們加了一項檢查。那 12 份文件中的八份，編輯本身可能移位了東西，所以我們在 Word 中做相同編輯再比較一次。Word 也會做的變更不扣應用程式分。我們在看到新結果前就定了這條規則。一個 AI 模型 Claude Opus 5.6 做了這第二次比較。它改變了五項結果。一份文件從四款應用程式回來都正確，另一份從 WordCraft 回來時失敗。\n\n在 WordCraft 本身，12 份原始文件中有 5 份看起來與 Word 中相同。那五份中有四份也正確回來。這項檢查我們使用載入 Mac 自家字型的 WordCraft 指令。你必須自己將它加到工具列。七份原始文件在 Mac 的 GenOffice Docs 中看起來正確。六份正確回來，第七份的文字框編輯在命令列工具中遺失。從 Writer 回來正確的三份文件中，兩份在 Mac 上使用原始字型的 Writer 視窗中也看起來正確。第三份中有兩個清單項目從第 10 頁移到第 9 頁。Linux 上獨立的開啟測試使用替代字型。四份原始文件在裝好全部五款字型的 Mac 的 ONLYOFFICE 10.0.0 中看起來正確。四份都在 Word 中正確回來的九份編輯副本之列。\n\n在較早的編輯與儲存檢查（包括追蹤變更）中，我們用了 ONLYOFFICE 自己的視窗、不開啟視窗執行 LibreOffice Writer 的指令碼，以及 WordCraft 與 GenOffice Docs 的命令列工具。WordCraft 命令列副本保留了既有追蹤變更，不過我們沒有在 Word 中開啟那些副本。GenOffice Docs 命令列工具即使開啟追蹤，也將新編輯儲存為普通文字。ONLYOFFICE 有時會去掉圖片圖說中的空格，或遺失隱藏註解與頁面的連結。我們使用自架的 ONLYOFFICE Docs Community 10.0.0-169 伺服器，在同一台電腦的兩個瀏覽器工作階段測試了即時編輯。我們尚未測試 Desktop Editors 的共同編輯，也沒有測試 GenOffice Docs 的 AI 助理。WordCraft 的引用樣式與 Zotero 支援來自其文件，Word 未測試的功能來自 Microsoft 的文件。\n\n報告只有在明確討論該編輯器，或評估其獨有功能時，才算該編輯器的報告。一般辦公套件意見不算。我們找到 17 份關於 GenOffice Docs 的第一手報告。"
+      "h": "517817743638",
+      "t": "WordCraft 在 22 份 PDF 中有 13 份，至少 95% 的詞在 Word 中的位置約 2 mm 內。ONLYOFFICE 在七份中做到，競爭工具製作團隊的另一項比較涵蓋 1,000 份檔案。\n\n我們在 Word 中開啟 WordCraft 網頁編輯器編輯的副本，並使用其命令列工具做 PDF 比較。聯合國預算從 44 頁增加到 53 頁。\n\nWord 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。\n\nWordCraft 功能評級從 B 降至 C，因為 PDF 匯出與比較兩份草稿現在算部分具備。PDF 匯出在 Mac 應用程式的短文件上可運作，但網頁版沒有給我們檔案。比較兩份草稿需要 WordCraft 桌面應用程式。\n\nHomebrew 在我們檢查的 12 個月中，每個月都列出 Mac 版 Word 的新版本。\n\n我們在 2026 年 12 月 23 日親自測試 Word 16.118 的引用、AI 寫作面板、文字欄與搜尋並取代。12 月 24 日，我們在不列印的情況下，查看了 Word、ONLYOFFICE 10.0.0 與 GenOffice Docs 0.15.259 列印視窗中的頁面選擇。在 Chrome 中，WordCraft 將第 2 與第 3 頁列印為 PDF。Agent-Native 的簽章版本在「預覽程式」中開啟了 WordCraft 的 PDF，但我們尚未檢查從那裡列印選取頁面。桌面版 Word 沒有 Microsoft 官方 Linux 版本，所以 Word 在「可在 Linux 執行」算零分，且其功能評等不變。\n\n為了比較換行與換頁，我們用四款替代軟體各自的命令列工具試了 22 份已發布 Word 檔案。WordCraft 使用的是 Mac 上的 0.21.0 版命令列工具。GenOffice Docs 完成了 21 份，其他都完成了全部 22 份。我們將頁面與作者在 Word 中製作的 PDF 比較。WordCraft 與 ONLYOFFICE 在 22 份檔案中有 18 份保留頁數，GenOffice Docs 在它完成的 21 份中有 18 份，LibreOffice Writer 在 22 份中有 15 份。我們排除了一份阿拉伯文與一份中文檔案，因為無法對應其字型。Agent-Native 安裝 WordCraft 網頁版，我們尚未讓它通過那 22 份檔案檢查。我們另外測試了它的「匯出」選單。我們也在 WordCraft Mac 應用程式 0.21.0 版將一份短文件匯出為 PDF。一項獨立基準將 ONLYOFFICE 伺服器版排第一，舊版 WordCraft 0.19.1 排這四款中的第二。\n\n我們取了 GOV.UK（英國政府網站）發布的 20 份 Word 文件。AI 代理為其中 18 份自行選了網頁，另兩份由固定規則選取。12 份計數的文件中，代理選了 11 份。兩份頁面清單都在任何應用程式儲存副本前就固定。之後我們將三份含電子郵件地址的文件，換成相同頁面清單中通過檢查的其他文件。當時部分應用程式已儲存了那三份的副本，但我們尚未在 Word 中開啟那三份。指令碼在每份文件做了一個小編輯並儲存。我們使用 Agent-Native 安裝的 WordCraft 0.21.0 網頁版、ONLYOFFICE 10.0.0 自己的視窗，以及不開啟視窗的 LibreOffice Writer 26.8.4。GenOffice Docs 0.15.259 使用其命令列工具，不是你會工作的視窗。我們在 Mac 的 Microsoft Word 16.118 中開啟儲存的副本，並將其頁面與原始文件比較。只有 12 份文件計數，因為其餘八份使用的字型並非兩台測試 Mac 都有。\n\n四款應用程式中，原始文件必須在編輯器中看起來正確，編輯副本回到 Word 後也必須看起來正確。AI 模型在不知道是哪款應用程式儲存的情況下比較回來的頁面。第一次計數後，我們加了一項檢查。那 12 份文件中的八份，編輯本身可能移位了東西，所以我們在 Word 中做相同編輯再比較一次。Word 也會做的變更不扣應用程式分。我們在看到新結果前就定了這條規則。一個 AI 模型 Claude Opus 5.6 做了這第二次比較。它改變了五項結果。一份文件從四款應用程式回來都正確，另一份從 WordCraft 回來時失敗。\n\n在 WordCraft 本身，12 份原始文件中有 5 份看起來與 Word 中相同。那五份中有四份也正確回來。這項檢查我們使用載入 Mac 自家字型的 WordCraft 指令。你必須自己將它加到工具列。七份原始文件在 Mac 的 GenOffice Docs 中看起來正確。六份正確回來，第七份的文字框編輯在命令列工具中遺失。從 Writer 回來正確的三份文件中，兩份在 Mac 上使用原始字型的 Writer 視窗中也看起來正確。第三份中有兩個清單項目從第 10 頁移到第 9 頁。Linux 上獨立的開啟測試使用替代字型。四份原始文件在裝好全部五款字型的 Mac 的 ONLYOFFICE 10.0.0 中看起來正確。四份都在 Word 中正確回來的九份編輯副本之列。\n\n在較早的編輯與儲存檢查（包括追蹤變更）中，我們用了 ONLYOFFICE 自己的視窗、不開啟視窗執行 LibreOffice Writer 的指令碼，以及 WordCraft 與 GenOffice Docs 的命令列工具。WordCraft 命令列副本保留了既有追蹤變更，不過我們沒有在 Word 中開啟那些副本。GenOffice Docs 命令列工具即使開啟追蹤，也將新編輯儲存為普通文字。ONLYOFFICE 有時會去掉圖片圖說中的空格，或遺失隱藏註解與頁面的連結。在 Mac 版 GenOffice Docs 0.15.893 中，我們在兩份相同的 Word 檔案中輸入「early」並刪除「blue」，一次開啟 Track Changes，一次關閉。只有第一份檔案儲存了兩筆修訂，並在重新開啟後顯示兩項待處理變更。我們沒有試用 Accept 或 Reject。我們使用自架的 ONLYOFFICE Docs Community 10.0.0-169 伺服器，在同一台電腦的兩個瀏覽器工作階段測試了即時編輯。我們尚未測試 Desktop Editors 的共同編輯，也沒有測試 GenOffice Docs 的 AI 助理。WordCraft 的引用樣式與 Zotero 支援來自其文件，Word 未測試的功能來自 Microsoft 的文件。\n\n報告只有在明確討論該編輯器，或評估其獨有功能時，才算該編輯器的報告。一般辦公套件意見不算。我們找到 17 份關於 GenOffice Docs 的第一手報告。"
     },
     "cmp:word:row:word-files.note": {
       "h": "28b8d47c0b24",
@@ -1077,8 +1077,8 @@
       "t": "追蹤修訂會保留下來嗎？"
     },
     "cmp:word:qa[1][1]": {
-      "h": "03f67e25c1c9",
-      "t": "**四款在我們檢查的檔案中都保留了既有的追蹤修訂。** WordCraft、LibreOffice Writer 和 ONLYOFFICE 都追蹤了我們的新編輯。\n\n在 GenOffice Docs 中，即使開啟追蹤修訂，用指令碼所做的編輯存回後卻成了一般文字。我們尚未檢查直接在 GenOffice Docs 中輸入的編輯，也沒有檢查追蹤修訂在 Word 中的呈現方式。"
+      "h": "61ec3f401a44",
+      "t": "**四款在我們檢查的檔案中都保留了既有的追蹤修訂。** WordCraft、LibreOffice Writer 和 ONLYOFFICE 都追蹤了我們的新編輯。\n\n重新開啟檔案後，GenOffice Docs 保留了我們以鍵盤所做的兩處變更。即使開啟追蹤，指令碼編輯仍以普通文字回來。我們尚未檢查這些變更在 Word 中的顯示方式。"
     },
     "cmp:word:qa[1][2]": {
       "h": "ec437d91e0e4",
