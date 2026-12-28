@@ -1799,6 +1799,15 @@ export const designcraftPrintPdf: StudyClip = {
   alt: "DesignCraft web app export dialog with the Commercial Printing preset where PDF/X Standard starts set to None, and selecting PDF/X-4 changes the Preset label to Custom, then Cancel closes the dialog without exporting",
 };
 
+export const openWebuiExtraSetup: StudyClip = {
+  src: "/store-preview/guides/open-webui/open-webui-extra-setup.mp4?v=aa0238d95f",
+  poster:
+    "/store-preview/guides/open-webui/open-webui-extra-setup.webp?v=675487cd9c",
+  width: 1280,
+  height: 800,
+  alt: "Open WebUI 0.14.3 Admin Settings Web Search page in an isolated instance where turning Enable Web Search on reveals the Web Search Confirmation toggle, the closed Web Search Engine selector, Search Limits and Domain Filter List, then turning it back off hides them again with no API keys entered, no engine chosen and no search run",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",

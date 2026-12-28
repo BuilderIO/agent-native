@@ -719,6 +719,10 @@
     "rev:open-webui:story:another-try.clip.alt": {
       "h": "703199df5f40",
       "t": "सिंथेटिक Garden Guide मॉडल के साथ Open WebUI 0.14.3 होम जहाँ When should I water the tomatoes? पूछने पर पहला उत्तर मिलता है, Regenerate से Suggest a change खुलता है और Try Again Previous व Next तीरों के साथ 2/2 पर दूसरा उत्तर बनाता है, वापस जाने पर 1/2 दिखता है, फिर चैट हटाने से साफ़ होम वापस आ जाता है"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "एक isolated Open WebUI 0.14.3 Admin Settings Web Search पृष्ठ जहां Enable Web Search चालू करने से Web Search Confirmation टॉगल, बंद Web Search Engine selector, Search Limits और Domain Filter List दिखाई देते हैं, फिर बंद करने से वे फिर छिप जाते हैं, बिना कोई API key डाले, कोई engine चुने या कोई search चलाए"
     }
   }
 }

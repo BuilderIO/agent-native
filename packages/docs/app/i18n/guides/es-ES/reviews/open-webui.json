@@ -719,6 +719,10 @@
     "rev:open-webui:story:another-try.clip.alt": {
       "h": "703199df5f40",
       "t": "La pantalla principal de Open WebUI 0.14.3 con el modelo sintético Garden Guide donde preguntar When should I water the tomatoes? obtiene una primera respuesta, Regenerate abre Suggest a change y Try Again produce una segunda respuesta en 2/2 con flechas Previous y Next, volver muestra 1/2, y luego borrar el chat restaura la pantalla principal limpia"
+    },
+    "rev:open-webui:story:extra-setup.clip.alt": {
+      "h": "436d70387991",
+      "t": "Página Web Search de Admin Settings de Open WebUI 0.14.3 en una instancia aislada donde activar Enable Web Search muestra el interruptor Web Search Confirmation, el selector cerrado Web Search Engine, Search Limits y Domain Filter List, y desactivarlo los oculta de nuevo sin introducir claves API, sin elegir motor y sin ejecutar ninguna búsqueda"
     }
   }
 }

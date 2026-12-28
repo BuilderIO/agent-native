@@ -3,6 +3,7 @@ import {
   openWebuiAnotherTry,
   openWebuiBringChats,
   openWebuiDocuments,
+  openWebuiExtraSetup,
   openWebuiSwitchModel,
 } from "../clips";
 import type { AppGuide } from "../types";
@@ -329,6 +330,7 @@ export const openWebui: AppGuide = {
           ],
         },
       ],
+      clip: openWebuiExtraSetup,
       credit: [
         "Sources: ",
         {
