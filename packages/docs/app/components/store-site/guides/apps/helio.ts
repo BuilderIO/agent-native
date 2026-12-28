@@ -176,7 +176,8 @@ export const helio: AppGuide = {
     notes:
       "Helio highlights the notes in your scale behind the parts on the grid.",
     automation: "Draw the curve by hand in Helio.",
-    "mix-export": "We exported one note as WAV, FLAC and OGG in Helio for Mac. All three files contained the note.",
+    "mix-export":
+      "We exported one note as WAV, FLAC and OGG in Helio for Mac. All three files contained the note.",
     vst: "Helio can host VST plug-ins on a computer. One musician reported a crash with the Vital synth.",
     linux:
       "Helio has a Linux edition. Ableton offers Live for Mac and Windows.",
