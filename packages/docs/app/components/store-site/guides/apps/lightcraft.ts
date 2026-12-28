@@ -402,6 +402,8 @@ export const lightcraft: AppGuide = {
     [
       "Can LightCraft add a location from a GPS track?",
       "In LightCraft, choose Photo → Metadata → Auto-Tag from Tracklog and open a GPX file. Set the time zone to match your camera and choose Add Locations. With UTC selected, LightCraft reported that it tagged our one photo from one track.",
+      "How we checked location tagging",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/visual/README.md#adding-a-location-in-lightcraft",
     ],
   ],
   reports: [
