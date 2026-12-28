@@ -122,9 +122,12 @@ const zhCN = {
     comfyResizeAlt: "ComfyUI 中的尺寸调整步骤和旁边缩小后的蝴蝶照片",
     comfyResizeCaption:
       "ComfyUI 调整一张蝴蝶照片的尺寸并显示结果。这个过程没有使用模型。",
-    photocraftPromoAlt: "在 PhotoCraft 中调整 Curves 提亮整张山景照片，然后恢复原始亮度。",
-    figcraftPromoAlt: "在 FigCraft 中，灯塔照片扩展到整个 Pacific Light 布局，随后其边角被设为圆角。",
-    hyperframesPromoAlt: "在时间线可见的情况下，拖动浏览 HyperFrames 中的“My first video”入门项目。",
+    photocraftPromoAlt:
+      "在 PhotoCraft 中调整 Curves 提亮整张山景照片，然后恢复原始亮度。",
+    figcraftPromoAlt:
+      "在 FigCraft 中，灯塔照片扩展到整个 Pacific Light 布局，随后其边角被设为圆角。",
+    hyperframesPromoAlt:
+      "在时间线可见的情况下，拖动浏览 HyperFrames 中的“My first video”入门项目。",
     opencodePromoAlt:
       "打开了一个虚构小项目 trail-log 的 OpenCode。在消息框中输入 @src 会列出 src 文件夹及其 TypeScript 和 CSS 文件，列表滚动后输入框被清空。",
     clipsChaptersAlt:

@@ -252,7 +252,7 @@ export const audition: GuideData = {
     ],
     [
       "Can I use Audacity and SoundCraft together?",
-      "**Yes, and it’s a good pairing.** Clean each voice in Audacity, export it as WAV, then mix in SoundCraft.",
+      "**Yes, and it’s a good pairing.** Clean each voice in Audacity, export it as WAV, then mix in SoundCraft. Check the voice level before adding music. Our SoundCraft WAV was already 3 dB quieter per channel than the mono recording, and FilmCraft kept that level.",
       "What SoundCraft can open",
       "https://github.com/storytold/soundcraft/blob/main/docs/file-format-parity.md",
     ],

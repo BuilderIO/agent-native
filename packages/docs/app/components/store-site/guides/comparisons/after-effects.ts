@@ -249,7 +249,7 @@ export const afterEffects: GuideData = {
     ],
     [
       "Which one can export a title with a transparent background?",
-      "**All three can.** In EffectCraft, hide the background layers and export ProRes 4444; that worked from the command line on a Mac, though we haven’t tried it in the edition Get installs.\n\nIn HyperFrames, leave the background empty and export a MOV for a video editor or a WebM for a web page.\n\nUse those formats instead of the standard H.264 MP4 if you need transparency.",
+      "**All three can.** In EffectCraft, hide the background layers and export ProRes 4444; that worked from the command line on a Mac, though we haven’t tried it in the edition Get installs.\n\nIn HyperFrames, leave the background empty and export a MOV for a video editor or a WebM for a web page.\n\nThe video showed through the transparent parts of our HyperFrames title in Kdenlive and Shotcut, and through our EffectCraft title in FilmCraft’s web edition. Use those formats instead of the standard H.264 MP4 if you need transparency.",
       "HyperFrames export formats",
       "https://hyperframes.heygen.com/guides/rendering",
     ],

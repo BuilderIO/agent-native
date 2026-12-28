@@ -139,9 +139,13 @@ it("credits PhotoCraft’ clip only while it is selected", async () => {
     .map(({ name }) => name)
     .filter((name) => name !== "PhotoCraft");
   expect(others.length).toBeGreaterThan(0);
-  expect(creditFor("PhotoCraft")).toBe("Foggy Mountains by Mr. Waleed Ahmed Khan, edited in PhotoCraft, CC BY-SA 3.0");
+  expect(creditFor("PhotoCraft")).toBe(
+    "Foggy Mountains by Mr. Waleed Ahmed Khan, edited in PhotoCraft, CC BY-SA 3.0",
+  );
   expect(others.map(creditFor).join()).not.toContain("Waleed Ahmed Khan");
-  expect(creditFor("PhotoCraft")).toBe("Foggy Mountains by Mr. Waleed Ahmed Khan, edited in PhotoCraft, CC BY-SA 3.0");
+  expect(creditFor("PhotoCraft")).toBe(
+    "Foggy Mountains by Mr. Waleed Ahmed Khan, edited in PhotoCraft, CC BY-SA 3.0",
+  );
 });
 
 it("shows Clips itself on the Loom guide, not one of our mods", async () => {

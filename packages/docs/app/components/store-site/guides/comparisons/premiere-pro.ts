@@ -345,5 +345,11 @@ export const premierePro: GuideData = {
       "Shotcut’s speech recognition settings",
       "https://www.shotcut.org/blog/new-release-250726/",
     ],
+    [
+      "Can I combine narration, a transparent title and a poster from other apps?",
+      "**Yes. Set Kdenlive’s project to 30 fps first.** It stayed at 25 fps after import until we changed it. Kdenlive, Shotcut, FilmCraft’s web edition and DaVinci Resolve each combined a video, a WAV, a transparent title and a PNG poster into a playable 15-second 1080p video. The title stayed transparent and the narration stayed in sync. Kdenlive added one frame.\\n\\n**Check the voice level.** Mono narration can end up 3 dB quieter. Kdenlive and Shotcut lowered it when we added it to a stereo project. In our Craft test, SoundCraft’s export was already lower. FilmCraft and Resolve kept the levels of the stereo files they received.\\n\\nWe measured the files. Nobody listened to the sound. There was no music. Shotcut opened a prepared project, so we didn’t check individual import warnings. FilmCraft ran in Chrome. We used Resolve’s script console and Deliver page.",
+      "Files, levels and export settings",
+      "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/video-handoffs.md",
+    ],
   ],
 };
