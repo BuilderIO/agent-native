@@ -5026,6 +5026,8 @@ const frFR = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "draw.io publie chaque version en un seul changement de code : nous comptons donc les améliorations de son journal des modifications.",
       shipsVsCode:
         "Cette application distribue l’éditeur open source VS Code de Microsoft : nous comptons donc le travail fait sur celui-ci.",
       fromNotes:

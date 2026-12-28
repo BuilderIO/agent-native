@@ -4915,6 +4915,8 @@ const jaJP = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "draw.ioは各リリースを1つのコード変更として公開するため、変更履歴にある改善を数えています。",
       shipsVsCode:
         "このアプリはMicrosoftのオープンソースエディターVS Codeをそのまま提供しているため、VS Codeでの作業を数えています。",
       fromNotes:

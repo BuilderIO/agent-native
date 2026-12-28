@@ -25,6 +25,8 @@ export type ActivityRecord = {
   partOfRepo?: boolean;
   /** ONLYOFFICE’s grade comes from release notes, because its code comes out in batches. */
   fromNotes?: boolean;
+  /** draw.io publishes one commit a release, so its change log is counted. */
+  fromChangeLog?: boolean;
   /** Ships VS Code’s editor, so that project’s work is counted. */
   shipsVsCode?: boolean;
   /** Closed source: December 2025 to November 2026. */
@@ -133,6 +135,7 @@ export function activityFacts({ record, score }: ProductDevelopment): {
   if (record.monthsFixOnly)
     facts.push(one("fixMonths", { months: record.monthsFixOnly }));
   if (record.fromNotes) facts.push(one("fromNotes"));
+  if (record.fromChangeLog) facts.push(one("fromChangeLog"));
   return facts;
 }
 
@@ -142,6 +145,7 @@ type ActivityKey =
   | "newApp"
   | "shipsVsCode"
   | "fromNotes"
+  | "fromChangeLog"
   | "closed"
   | "closedAtLeast"
   | "fixMonths"
@@ -165,6 +169,8 @@ function englishFact({
       return "This app is newer than 26 weeks, so we count every full week since it started.";
     case "shipsVsCode":
       return "This app ships Microsoft’s open-source VS Code editor, so we count the work done there.";
+    case "fromChangeLog":
+      return "draw.io publishes each release as one code change, so we count the improvements in its change log.";
     case "fromNotes":
       return "ONLYOFFICE publishes its code in batches, so we count the improvements in its release notes.";
     case "closed":

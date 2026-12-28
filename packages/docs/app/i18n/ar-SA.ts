@@ -4853,6 +4853,8 @@ const arSA = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "تنشر draw.io كل إصدار في تغيير برمجي واحد، لذا نحتسب التحسينات الواردة في سجل تغييراتها.",
       shipsVsCode:
         "يوزّع هذا التطبيق محرر VS Code مفتوح المصدر من Microsoft، لذا نحتسب العمل المنجز هناك.",
       fromNotes:

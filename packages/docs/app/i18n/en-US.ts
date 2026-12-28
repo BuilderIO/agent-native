@@ -4884,6 +4884,8 @@ const enUS = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "draw.io publishes each release as one code change, so we count the improvements in its change log.",
       shipsVsCode:
         "This app ships Microsoft’s open-source VS Code editor, so we count the work done there.",
       fromNotes:

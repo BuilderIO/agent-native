@@ -4991,6 +4991,8 @@ const deDE = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "draw.io veröffentlicht jede Version als eine einzige Codeänderung, deshalb zählen wir die Verbesserungen in seinem Änderungsprotokoll.",
       shipsVsCode:
         "Diese App liefert Microsofts Open-Source-Editor VS Code aus, deshalb zählen wir die Arbeit dort.",
       fromNotes:

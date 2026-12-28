@@ -4873,6 +4873,8 @@ const koKR = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "draw.io는 각 릴리스를 코드 변경 한 건으로 공개하므로 변경 기록의 개선 사항을 셉니다.",
       shipsVsCode:
         "이 앱은 Microsoft의 오픈 소스 편집기 VS Code를 제공하므로 그 프로젝트의 작업을 셉니다.",
       fromNotes:

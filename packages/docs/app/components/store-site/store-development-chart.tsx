@@ -1,4 +1,5 @@
 import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
+import { IconChevronDown } from "@tabler/icons-react";
 
 import {
   activityFacts,
@@ -239,9 +240,16 @@ export function Development({
           <Lines items={inOpen} reasons={reasons} graded />
         </div>
       )}
-      <details className={"mt-5 max-w-[68ch] text-sm leading-relaxed " + muted}>
-        <summary className="w-fit cursor-pointer">
+      <details
+        className={"group mt-5 max-w-[68ch] text-sm leading-relaxed " + muted}
+      >
+        <summary className="flex w-fit cursor-pointer list-none items-center gap-1.5 [&::-webkit-details-marker]:hidden">
           {english ? text.method : t("guideSections.howWeGradeDevelopment")}
+          <IconChevronDown
+            size={16}
+            aria-hidden
+            className="shrink-0 group-open:rotate-180"
+          />
         </summary>
         <p className="mt-3 mb-0">
           {english ? developmentRule : t("guideSections.developmentRule")}{" "}

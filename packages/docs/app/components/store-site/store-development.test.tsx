@@ -44,8 +44,8 @@ it("never gives an F to a count that isn’t finished", () => {
     expect(["complete", "ended"], name).toContain(record.status);
     expect(record.score, name).toBeGreaterThanOrEqual(0);
   }
-  // AutoCAD and PhotoCraft are still being counted.
-  for (const name of ["AutoCAD", "PhotoCraft"]) {
+  // AutoCAD and SolidCraft are still being counted.
+  for (const name of ["AutoCAD", "SolidCraft"]) {
     expect(letterGrade(required(name).score ?? 0)).toBe("A");
     expect(activitySummary(required(name))).toContain("earlier grade");
   }
@@ -104,15 +104,13 @@ it("renders nothing for an app with no record", () => {
   );
 });
 
-it("gives the reason for a missing grade in place of the status, on the page and in Markdown", () => {
-  const name = "Yogurt";
-  const reason = "Yogurt has no public history to count yet.";
-  const reasons = new Map([[name, reason]]);
-  expect(development(name)?.score).toBeNull();
-  const view = render(<Development names={[name]} reasons={reasons} />);
-  const line = view.getByText(new RegExp(reason));
-  expect(line.closest("details")).toBeNull();
-  expect(developmentMarkdown([name], reasons).join("\n")).toContain(reason);
+// oracle-change: Every app on the site has a Development grade now, so this uses a made-up one.
+it("gives the reason for a missing grade in place of the status", () => {
+  const missing = { ...required("SolidCraft"), name: "Unlisted", score: null };
+  const reason = "Unlisted has no public history to count yet.";
+  expect(activitySummary(missing, new Map([["Unlisted", reason]]))).toBe(
+    reason,
+  );
 });
 
 it("puts the grades and the source in Markdown", () => {

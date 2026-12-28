@@ -596,6 +596,20 @@
     "prsMerged": 2122,
     "repo": "storytold/designcraft"
   },
+  "draw.io": {
+    "kind": "closed",
+    "status": "complete",
+    "score": 100,
+    "from": "2025-12-01",
+    "to": "2026-11-30",
+    "improvements": 16,
+    "monthsWithOne": 12,
+    "monthsFixOnly": 0,
+    "atLeast": true,
+    "fixOnly": false,
+    "source": "https://github.com/jgraph/drawio/blob/dev/ChangeLog",
+    "fromChangeLog": true
+  },
   "drawDB": {
     "kind": "open",
     "status": "complete",

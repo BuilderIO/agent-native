@@ -4823,6 +4823,8 @@ const hiIN = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "draw.io हर रिलीज़ को एक ही कोड बदलाव के रूप में प्रकाशित करता है, इसलिए हम इसके चेंज लॉग के सुधार गिनते हैं।",
       shipsVsCode:
         "यह ऐप Microsoft का ओपन सोर्स VS Code एडिटर ही देता है, इसलिए हम वहाँ हुआ काम गिनते हैं।",
       fromNotes:

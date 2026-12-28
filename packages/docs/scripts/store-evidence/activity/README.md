@@ -22,7 +22,11 @@ With N weeks in the window and p points in a week:
 
 Syncthing has 33.5 points over 26 weeks, with 16 full weeks, 6 half weeks and 4 empty ones: 25.5 + 29.2, a C.
 
-Pull requests opened and merged cover the same weeks and don't set the grade.
+Pull requests opened and merged cover the same weeks and don't set the grade. We leave them off where they cover more than the app.
+
+All of an app's main repositories count together. LilyPond and Frescobaldi share one guide entry, so their weekly points are added. An app that ships another project's program nearly unchanged is graded on that project.
+
+Where the public code isn't where the work shows, we count the release notes with the closed-source rule: ONLYOFFICE publishes its code in batches, and draw.io publishes each release as one commit.
 
 ## Closed source
 

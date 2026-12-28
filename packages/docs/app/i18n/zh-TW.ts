@@ -4674,6 +4674,8 @@ const messages = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "draw.io 把每個版本作為一次程式碼變更發布，因此我們統計其更新日誌中的改進。",
       shipsVsCode:
         "這個應用程式發布的是微軟開源的 VS Code 編輯器，因此我們統計那裡完成的工作。",
       fromNotes: "ONLYOFFICE 分批發布程式碼，因此我們統計其版本資訊中的改進。",

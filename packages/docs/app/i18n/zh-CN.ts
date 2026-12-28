@@ -4654,6 +4654,8 @@ const zhCN = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "draw.io 把每个版本作为一次代码改动发布，因此我们统计其更新日志中的改进。",
       shipsVsCode:
         "该应用发布的是微软开源的 VS Code 编辑器，因此我们统计那里完成的工作。",
       fromNotes: "ONLYOFFICE 分批发布代码，因此我们统计其发行说明中的改进。",

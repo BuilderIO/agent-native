@@ -440,11 +440,14 @@ it("counts the twelve verified Office release months on guides and their reviews
     ]) {
       const { originalScores } = guideScores(guide, review);
       const product = originalValues(originalScores);
-      // oracle-change: Excel, Word, PowerPoint and Outlook announced enough for an A. OneNote’s count isn’t finished.
-      expect(originalScores.development).toBeGreaterThanOrEqual(90);
+      // oracle-change: Excel, Word, PowerPoint and Outlook announced enough for an A, and OneNote enough for a B.
+      expect(originalScores.development).toBeGreaterThanOrEqual(75);
       expect(product.cells.at(-1)?.reason).toBeUndefined();
       expect(gradeText(product.cells.at(-1) ?? { value: null })).toBe(
-        "A · " + originalScores.development + "/100",
+        (originalScores.development! >= 90 ? "A" : "B") +
+          " · " +
+          originalScores.development +
+          "/100",
       );
       // Overall still requires a Features grade.
       const withheld = originalScores.features === null;
@@ -1182,8 +1185,8 @@ it("ranks every app with a Features grade, on the grades it has", () => {
       { ...entry("a", 80, 80), performance: 80, feedback: null },
       { ...entry("b", 80, 80), performance: 80, feedback: 80 },
       { ...entry("testing", 100, null), performance: 100, feedback: null },
-    // oracle-change: MaterialCraft has a Development grade now. Yogurt still has none.
-    ].map((item) => ({ ...item, app: "Yogurt" })),
+      // oracle-change: Every listed app has a Development grade now, so these rows use a made-up one.
+    ].map((item) => ({ ...item, app: "Unlisted" })),
   );
   expect(even.ranked.map(({ id, rank }) => [id, rank])).toEqual([
     ["b", 1],

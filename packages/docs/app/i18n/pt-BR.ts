@@ -4958,6 +4958,8 @@ const ptBR = {
   },
   gradePreview: {
     activity: {
+      fromChangeLog:
+        "O draw.io publica cada versão como uma única mudança de código, então contamos as melhorias do registro de alterações.",
       shipsVsCode:
         "Este app distribui o editor de código aberto VS Code, da Microsoft, então contamos o trabalho feito nele.",
       fromNotes:
