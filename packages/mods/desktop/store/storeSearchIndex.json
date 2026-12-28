@@ -163,7 +163,7 @@
   "kdenlive": "final cut pro | davinci resolve | imovie | multitrack video | edit videos",
   "kdenlive:Cut the pauses": "remove silence | jump cuts | cut silent gaps | trim dead air | auto cut pauses",
   "kdenlive:Make a vertical copy": "vertical video | 9 16 | reframe for shorts | reels | tiktok format",
-  "shotcut": "imovie | premiere pro | free video editor | trim video | edit videos",
+  "shotcut": "imovie | free video editor | trim video | edit videos",
   "shotcut:Cut the pauses": "remove silence | jump cuts | cut silent gaps | trim dead air | auto cut pauses",
   "shotcut:Make a vertical copy": "vertical video | 9 16 | reframe for shorts | reels | tiktok format",
   "audacity": "adobe audition | waveform | audio editor | podcast editor | multitrack audio | edit sound tracks",
