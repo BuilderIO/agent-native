@@ -4822,8 +4822,8 @@ const koKR = {
       "{{name}}에 **추가하고 싶은 기능**을 Agent-Native에 설명하세요. 아래 모드는 아직 설치할 수 없습니다.",
   },
   guideSections: {
-    devChartsWeekly:
-      "주별로 센 변경 수를 같은 눈금으로 표시합니다. 각 차트는 앱에서 처음 센 주부터 시작합니다.",
+    chartScale:
+      "차트마다 눈금이 다르므로 막대 높이가 아니라 숫자를 비교하세요. ‘보통’은 건수가 있었던 주 또는 달의 중간값입니다.",
     downloadMeasurements: "측정값 {{count}}개 다운로드(CSV)",
     publisherImage: "제작사 제공 이미지",
     appWithMod: "{{mod}} 모드를 적용한 {{app}}",
@@ -4867,6 +4867,38 @@ const koKR = {
       "오픈 소스 앱에서는 코드 100줄 이상을 바꾼 변경을 1, 10~99줄을 바꾼 변경을 0.5로 셉니다. 한 주는 최대 20까지 셉니다. 비공개 소스 앱은 1년에 한 번의 업데이트뿐이면 C를 넘을 수 없습니다. 서비스가 끝났거나 아무것도 출시하지 않은 앱은 F입니다. 아직 다 세지 못한 앱은 이전 등급을 유지합니다.",
   },
   gradePreview: {
+    takeaway: {
+      weekAll:
+        "{{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
+      weekNew:
+        "시작한 뒤 {{total}}주 모두 변경이 있었고, 보통 한 주에 약 {{usual}}건이었습니다.",
+      weekSome:
+        "{{total}}주 중 {{busy}}주에 변경이 있었고, 그런 주에는 보통 약 {{usual}}건이었습니다.",
+      weekFew: "{{total}}주 중 {{busy}}주에만 변경이 있었습니다.",
+      weekNone: "이 {{total}}주 동안 집계된 변경이 없었습니다.",
+      monthAll: "매달 개선이 있었고, 보통 한 달에 약 {{usual}}건이었습니다.",
+      monthAllLeast:
+        "매달 개선이 있었고, 보통 한 달에 {{usual}}건 이상이었습니다.",
+      monthEvery: "매달 개선이 있었습니다.",
+      monthSome:
+        "{{total}}개월 중 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 약 {{usual}}건이었습니다.",
+      monthSomeLeast:
+        "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었고, 그런 달에는 보통 {{usual}}건 이상이었습니다.",
+      monthFew: "{{total}}개월 중 {{busy}}개월에만 개선이 있었습니다.",
+      monthLeast: "{{total}}개월 중 적어도 {{busy}}개월에 개선이 있었습니다.",
+      monthFixes: "수정만 나왔고 개선은 없었습니다.",
+      monthNone: "이 {{total}}개월 동안 발표된 개선이 없었습니다.",
+      monthUnread: "확인할 수 있었던 달에는 개선을 찾지 못했습니다.",
+    },
+    week: "주별로 센 변경 수",
+    month: "월별로 발표된 개선 수",
+    weekScale: "가장 높은 막대: 한 주 {{count}}건",
+    monthScale: "가장 높은 막대: 한 달 {{count}}건",
+    changes: "집계된 변경",
+    improvements: "개선",
+    notRead: "이 달은 확인할 수 없었습니다",
+    notReadKey: "확인할 수 없었던 달",
+    unread: "{{date}}: 이 달은 확인할 수 없었습니다",
     activity: {
       fromChangeLog:
         "draw.io는 각 릴리스를 코드 변경 한 건으로 공개하므로 변경 기록의 개선 사항을 셉니다.",
@@ -4890,10 +4922,8 @@ const koKR = {
       kept: "최근 작업 집계를 마치지 못해 이전 등급을 유지합니다.",
       uncounted: "아직 {{app}}의 최근 작업을 집계하지 않았습니다.",
     },
-    monthlyChanges: "월별 발표된 개선 수, {{from}}~{{to}}.",
     weekOf: "{{date}} 주: 변경 {{count}}건",
     inMonth: "{{date}}: 개선 {{count}}건",
-    unread: "{{date}}: 확인하지 않음",
     weeklyChanges: "주별로 센 변경 수, {{from}}~{{to}}.",
     can: "{{app}}가 할 수 있는 것",
     half: "부분 지원 또는 모드는 절반으로 계산합니다.",

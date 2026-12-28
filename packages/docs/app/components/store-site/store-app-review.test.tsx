@@ -22,7 +22,7 @@ import type { AppReviewText, ReviewQuote } from "./guides/types";
 import { StoreAlternatives } from "./store-alternatives";
 import { alternatives } from "./store-alternatives-data";
 import { AppReview } from "./store-app-review";
-import { activitySummary, development } from "./store-development";
+import { development } from "./store-development";
 import { GradeLink } from "./store-grade-preview";
 import { QuestionColumns } from "./store-question-columns";
 import { StoreReview } from "./store-review";
@@ -267,12 +267,12 @@ it("serves every grade panel, highlight and answer in the page", async () => {
     "Not yet graded",
   );
   expect(panels).toHaveLength(names.length);
-  // oracle-change: The panel says what the Development grade counted.
+  // oracle-change: The panel says what the Development chart shows. The totals are under How we grade development.
   const counted = development("PhotoCraft");
   assert.isDefined(counted);
-  expect(
-    panels[names.indexOf("PhotoCraft Development")]?.textContent,
-  ).toContain(activitySummary(counted));
+  expect(panels[names.indexOf("PhotoCraft Development")]?.textContent).toMatch(
+    /^Changes landed in all \d+ weeks since it started/,
+  );
   expect(
     [...(section?.querySelectorAll("a") ?? [])].find((link) =>
       // oracle-change: Every link to a review now reads “Read our … review”.
