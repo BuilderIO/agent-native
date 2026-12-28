@@ -112,15 +112,6 @@ export const univerWhatCostsExtra: StudyClip = {
   alt: "Univer Sheets 1.6.3 on loopback with a fictional Regional sales table selected where the right-click Quick pivot item opens the free add-on sidebar with inferred Region, Month and Sales fields, Update pivot writes the totals sheet with Grand Total 3,767, then Undo returns to the original sheet",
 };
 
-export const openWebuiBringChats: StudyClip = {
-  src: "/store-preview/guides/open-webui/open-webui-bring-chats.mp4?v=ba0eb9a919",
-  poster:
-    "/store-preview/guides/open-webui/open-webui-bring-chats.webp?v=f83a01c98b",
-  width: 1280,
-  height: 800,
-  alt: "Open WebUI home where the Settings Data Controls Import Chats path imports three synthetic ChatGPT conversations, opening Garden watering schedule, then deleting the imported chats returns to the clean home",
-};
-
 export const openWebuiDocuments: StudyClip = {
   src: "/store-preview/guides/open-webui/open-webui-documents.mp4?v=86c23bc8b2",
   poster:
