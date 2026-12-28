@@ -93,8 +93,8 @@
       "t": "**記憶體和網站故障讓一些使用者卻步。** 一位使用者表示記憶體用量很高。另一位使用者回到 Arc，因為互動式網站看起來不正確。"
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中兩個頁面並排，一個有整個地球的照片，另一個有月球上方的地球，分頁在左側邊欄"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 並排顯示錫安與黃石國家公園指南。"
     },
     "rev:zen:perf": {
       "h": "84afbc615f21",
@@ -197,8 +197,8 @@
       "t": "Zen 表示，容器仍會共用瀏覽記錄和擴充功能。如果工作資料必須完全分開，請為工作使用另一個瀏覽器。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen 的管理空間畫面，顯示 Personal 和 Work 兩個空間，各自開啟了不同的分頁"
+      "h": "805319185363",
+      "t": "Zen Spaces 並排顯示 Personal 與 Work，各自擁有獨立分頁。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,36 +213,36 @@
       "t": "**分割檢視最適合用來比較兩個頁面。** 將兩份草稿並排顯示時，兩個頁面的分頁會共用側邊欄中的同一列。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen 中兩個並排的頁面：一個顯示整個地球的照片，另一個顯示月球上方的地球，左側有分頁側邊欄"
+      "h": "c773bac31abb",
+      "t": "Zen Split View 並排顯示錫安與黃石國家公園指南。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "同一個視窗最多可開啟四個頁面。在筆記型電腦上，每個頁面可用的空間會很小。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "錫安國家公園 · Wikivoyage 貢獻者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · 來源："
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen 的分割檢視指南"
+      "h": "7af0ef53ae3a",
+      "t": "黃石國家公園 · Wikivoyage 貢獻者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -289,8 +289,8 @@
       "t": "在一般分頁中，您必須按住 Shift 再點擊連結。從固定分頁開啟時，前往其他網站的連結會自動以這種方式開啟。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "Zen 的 Glance 面板顯示在步道指南文章上方，其中有一張手繪的 Cedar Ridge 環狀步道地圖，文章仍顯示在面板後方"
+      "h": "604463223288",
+      "t": "Zen Glance 在優勝美地指南上方開啟 Half Dome 文章。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -597,12 +597,12 @@
       "t": "Zen 中兩個頁面並排，一個有整個地球的照片，另一個有月球上方的地球，分頁在左側邊欄"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "錫安國家公園 · Wikivoyage 貢獻者"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "黃石國家公園 · Wikivoyage 貢獻者"
     },
     "rev:zen:slides[1].alt": {
       "h": "075fedb677a3",
@@ -611,6 +611,30 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "075fedb677a3",
       "t": "在 Zen Browser 中捲動瀏覽 National Park Service 的黃石指南。"
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen 側邊欄在開啟的分頁上方分組顯示 Essentials、釘選分頁以及 Outdoors 與 Trail reading 資料夾。"
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "優勝美地國家公園 · Wikivoyage 貢獻者"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 來源："
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen 的分割檢視指南"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

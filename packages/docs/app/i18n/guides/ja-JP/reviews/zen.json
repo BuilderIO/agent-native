@@ -93,8 +93,8 @@
       "t": "**メモリの問題やサイトの不具合で避ける人もいます。** あるユーザーはメモリ使用量が多いと報告しています。別のユーザーはインタラクティブなサイトの見え方がおかしく、Arc に戻りました。"
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen で2ページが並び、1つは地球全体の写真、もう1つは月の上の地球で、左にサイドバーのタブがあります"
+      "h": "c773bac31abb",
+      "t": "Zen Split View は Zion と Yellowstone 国立公園のガイドを並べて表示します。"
     },
     "rev:zen:perf": {
       "h": "84afbc615f21",
@@ -197,8 +197,8 @@
       "t": "Zen によると、コンテナ間で履歴と拡張機能は共有されます。仕事用の環境を完全に分ける必要がある場合は、別のブラウザーを使いましょう。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen の「Manage Spaces」画面。Personal スペースと Work スペースが表示され、それぞれに異なるタブが開いています"
+      "h": "805319185363",
+      "t": "Zen Spaces は Personal と Work を並べて表示し、それぞれ独自のタブを持ちます。"
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,36 +213,36 @@
       "t": "**分割表示は、2つのページを見比べるときに便利です。** 原稿を2つ並べると、両方のタブがサイドバーの同じ列に表示されます。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen で2つのページを横に並べた画面。一方には地球全体の写真、もう一方には月の上に見える地球が表示され、左側にはサイドバーにタブが並んでいます。"
+      "h": "c773bac31abb",
+      "t": "Zen Split View は Zion と Yellowstone 国立公園のガイドを並べて表示します。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "1 つのウィンドウに最大 4 ページを表示できます。ノートパソコンでは、各ページの表示スペースが狭くなります。"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 crew"
+      "h": "5a09f629c258",
+      "t": "ザイオン国立公園 · Wikivoyage の投稿者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · 出典："
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen の分割表示ガイド"
+      "h": "7af0ef53ae3a",
+      "t": "イエローストーン国立公園 · Wikivoyage の投稿者"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "。"
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -289,8 +289,8 @@
       "t": "通常のタブでは、クリックするときに Shift を押し続ける必要があります。ピン留めしたタブからは、別のサイトへのリンクが自動でこの方法で開きます。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "トレイルガイドの記事の上に表示された Zen の Glance パネル。記事を背後に表示したまま、手描きの Cedar Ridge 周回マップを表示しています"
+      "h": "604463223288",
+      "t": "Zen Glance は Yosemite ガイドの上に Half Dome の記事を重ねて開きます。"
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -597,12 +597,12 @@
       "t": "Zen で2ページが並び、1つは地球全体の写真、もう1つは月の上の地球で、左にサイドバーのタブがあります"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA／アポロ17号乗組員"
+      "h": "5a09f629c258",
+      "t": "ザイオン国立公園 · Wikivoyage の投稿者"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA／ビル・アンダース"
+      "h": "7af0ef53ae3a",
+      "t": "イエローストーン国立公園 · Wikivoyage の投稿者"
     },
     "rev:zen:slides[1].alt": {
       "h": "075fedb677a3",
@@ -611,6 +611,30 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "075fedb677a3",
       "t": "Zen Browser で National Park Service のイエローストーンガイドをスクロールしています。"
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen のサイドバーは、開いているタブの上に Essentials、固定タブ、Outdoors および Trail reading フォルダをまとめて表示します。"
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "ヨセミテ国立公園 · Wikivoyage の投稿者"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 出典："
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen の分割表示ガイド"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
     }
   }
 }

@@ -93,8 +93,8 @@
       "t": "**메모리 문제와 사이트 글리치가 일부 사용자를 불편하게 합니다.** 사용자 한 명은 메모리 사용량이 높다고 보고합니다. 또 다른 사용자는 인터랙티브 사이트가 잘못 표시되어 Arc로 돌아갔습니다."
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
+      "h": "c773bac31abb",
+      "t": "Zen Split View가 자이언(Zion)과 옐로스톤(Yellowstone) 국립공원 가이드를 나란히 표시합니다."
     },
     "rev:zen:perf": {
       "h": "84afbc615f21",
@@ -197,8 +197,8 @@
       "t": "Zen에 따르면 컨테이너끼리 방문 기록과 확장 프로그램은 공유합니다. 업무를 완전히 분리해야 한다면 업무용으로 다른 브라우저를 사용하세요."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Zen의 스페이스 관리 화면. Personal 스페이스와 Work 스페이스가 보이며, 각 스페이스에 서로 다른 탭이 열려 있습니다."
+      "h": "805319185363",
+      "t": "Zen Spaces가 Personal과 Work를 나란히 표시하며 각 공간에 고유한 탭이 열려 있습니다."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,36 +213,36 @@
       "t": "**분할 보기는 페이지 두 개를 비교할 때 가장 유용합니다.** 초안 두 개를 나란히 배치하면 두 페이지의 탭이 사이드바에서 한 줄을 공유합니다."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen에서 지구 전체 사진이 있는 페이지와 달 위의 지구 사진이 있는 페이지를 나란히 표시한 모습입니다. 왼쪽 사이드바에 탭이 보입니다."
+      "h": "c773bac31abb",
+      "t": "Zen Split View가 자이언(Zion)과 옐로스톤(Yellowstone) 국립공원 가이드를 나란히 표시합니다."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "한 창에 페이지를 최대 네 개까지 열 수 있어요. 노트북에서는 각 페이지를 볼 공간이 좁아져요."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 승무원"
+      "h": "5a09f629c258",
+      "t": "자이언 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · 출처: "
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Zen 분할 보기 가이드"
+      "h": "7af0ef53ae3a",
+      "t": "옐로스톤 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -289,8 +289,8 @@
       "t": "일반 탭에서는 Shift를 누른 채 클릭해야 해요. 고정 탭에서는 다른 사이트로 연결되는 링크가 자동으로 이렇게 열려요."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "트레일 안내 기사 위에 열린 Zen Glance 패널. 기사 뒤쪽은 계속 보이고, 패널에는 손으로 그린 Cedar Ridge 순환 코스 지도가 표시되어 있습니다."
+      "h": "604463223288",
+      "t": "Zen Glance가 요세미티(Yosemite) 가이드 위에 Half Dome 문서를 띄워 엽니다."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -597,12 +597,12 @@
       "t": "지구 전체 사진 페이지 하나와 달 위 지구 페이지 하나가 나란히 있고 왼쪽 사이드바에 탭이 있는 Zen의 두 페이지 화면"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA/Apollo 17 승무원"
+      "h": "5a09f629c258",
+      "t": "자이언 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "옐로스톤 국립공원 · Wikivoyage 기여자"
     },
     "rev:zen:slides[1].alt": {
       "h": "075fedb677a3",
@@ -611,6 +611,30 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "075fedb677a3",
       "t": "Zen Browser에서 National Park Service의 옐로스톤 가이드를 스크롤하는 모습."
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "Zen 사이드바가 열려 있는 탭 위에 Essentials, 고정 탭, Outdoors 및 Trail reading 폴더를 묶어 표시합니다."
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "요세미티 국립공원 · Wikivoyage 기여자"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · 출처: "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Zen 분할 보기 가이드"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }

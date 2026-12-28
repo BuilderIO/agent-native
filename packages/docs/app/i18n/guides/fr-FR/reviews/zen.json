@@ -93,8 +93,8 @@
       "t": "**La mémoire et les anomalies de sites en dissuadent certains.** Un utilisateur signale une consommation de mémoire élevée. Un autre est revenu à Arc parce que les sites interactifs semblaient incorrects."
     },
     "rev:zen:slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Deux pages côte à côte en Zen, une avec une photo de la Terre entière et une avec la Terre au-dessus de la Lune, et les onglets dans une barre latérale à gauche"
+      "h": "c773bac31abb",
+      "t": "Zen Split View affiche côte à côte les guides des parcs nationaux de Zion et de Yellowstone."
     },
     "rev:zen:perf": {
       "h": "84afbc615f21",
@@ -197,8 +197,8 @@
       "t": "Zen indique que les conteneurs partagent quand même votre historique et vos extensions. Si votre activité professionnelle doit rester complètement séparée, utilisez un autre navigateur pour cela."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].alt": {
-      "h": "15ca3e86dae9",
-      "t": "Écran Manage Spaces de Zen, avec un espace Personal et un espace Work, chacun affichant des onglets différents"
+      "h": "805319185363",
+      "t": "Zen Spaces affiche Personal et Work côte à côte, chacun avec ses propres onglets."
     },
     "rev:zen:story:can-it-keep-work-and-home-apart.b[2].img[0].detail": {
       "h": "077a293d1263",
@@ -213,36 +213,36 @@
       "t": "**La vue fractionnée est surtout utile pour comparer deux pages.** Placez deux brouillons côte à côte et leurs onglets partageront une rangée dans la barre latérale."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[1].img[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Deux pages côte à côte dans Zen : l’une montre une photo de la Terre entière, l’autre la Terre au-dessus de la Lune. Les onglets se trouvent dans une barre latérale à gauche."
+      "h": "c773bac31abb",
+      "t": "Zen Split View affiche côte à côte les guides des parcs nationaux de Zion et de Yellowstone."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.b[2].t[0]": {
       "h": "bb9424a16944",
       "t": "Vous pouvez afficher jusqu’à quatre pages dans une seule fenêtre. Sur un ordinateur portable, il reste peu de place pour chacune."
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Équipage d’Apollo 17, NASA"
+      "h": "5a09f629c258",
+      "t": "Parc national de Zion · Contributeurs de Wikivoyage"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
       "h": "a137f17a19a0",
       "t": " · "
     },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[2]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
-    },
-    "rev:zen:story:can-i-see-two-pages-at-once.credit[3]": {
-      "h": "8a02cbb790af",
-      "t": " · Source : "
-    },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[4]": {
-      "h": "619c53b816ea",
-      "t": "Guide de Zen sur la vue fractionnée"
+      "h": "7af0ef53ae3a",
+      "t": "Parc national de Yellowstone · Contributeurs de Wikivoyage"
     },
     "rev:zen:story:can-i-see-two-pages-at-once.credit[5]": {
-      "h": "cdb4ee2aea69",
-      "t": "."
+      "h": "d03502c43d74",
+      "t": ", "
     },
     "rev:zen:story:links-in-the-right-space.heading": {
       "h": "73d308c17a03",
@@ -289,8 +289,8 @@
       "t": "Dans un onglet classique, vous devez maintenir Shift en cliquant. Depuis un onglet épinglé, les liens vers d’autres sites s’ouvrent automatiquement de cette façon."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].alt": {
-      "h": "c731d4c9262c",
-      "t": "Panneau Glance de Zen par-dessus un article de guide de randonnée, avec une carte dessinée à la main de la boucle Cedar Ridge, tandis que l’article reste visible en arrière-plan"
+      "h": "604463223288",
+      "t": "Zen Glance ouvre l’article sur Half Dome par-dessus le guide de Yosemite."
     },
     "rev:zen:story:can-i-peek-at-a-link-without-leaving-the-page.b[2].img[0].detail": {
       "h": "2327684d934b",
@@ -597,12 +597,12 @@
       "t": "Deux pages côte à côte en Zen, une avec une photo de la Terre entière et une avec la Terre au-dessus de la Lune, et les onglets dans une barre latérale à gauche"
     },
     "rev:zen:slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "Équipage de NASA/Apollo 17"
+      "h": "5a09f629c258",
+      "t": "Parc national de Zion · Contributeurs de Wikivoyage"
     },
     "rev:zen:slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA/Bill Anders"
+      "h": "7af0ef53ae3a",
+      "t": "Parc national de Yellowstone · Contributeurs de Wikivoyage"
     },
     "rev:zen:slides[1].alt": {
       "h": "075fedb677a3",
@@ -611,6 +611,30 @@
     "rev:zen:slides[1].clip.alt": {
       "h": "075fedb677a3",
       "t": "Défilement du guide de Yellowstone du National Park Service dans Zen Browser."
+    },
+    "rev:zen:slides[2].alt": {
+      "h": "991f1f6da16e",
+      "t": "La barre latérale de Zen regroupe Essentials, les onglets épinglés et les dossiers Outdoors et Trail reading au-dessus d’un onglet ouvert."
+    },
+    "rev:zen:slides[2].credit.text": {
+      "h": "b7477c77788d",
+      "t": "Parc national de Yosemite · Contributeurs de Wikivoyage"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[6]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[7]": {
+      "h": "8a02cbb790af",
+      "t": " · Source : "
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[8]": {
+      "h": "619c53b816ea",
+      "t": "Guide de Zen sur la vue fractionnée"
+    },
+    "rev:zen:story:can-i-see-two-pages-at-once.credit[9]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
     }
   }
 }
