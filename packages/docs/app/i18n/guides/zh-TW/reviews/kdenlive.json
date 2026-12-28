@@ -635,6 +635,10 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "當機回報來自公開貼文和評論。我們沒有重現這些問題。"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "Kdenlive 的視訊軌道 V1 上排著三個演示片段，刪除中間的片段會在時間軸上留下空缺，然後按下 Undo 即恢復該片段並回到時間軸開頭"
     }
   }
 }

@@ -3462,3 +3462,7 @@ guides/stackedit/stackedit-mermaid-preview.webp
 guides/dbeaver/dbeaver-er-diagram.mp4
 guides/dbeaver/dbeaver-er-diagram.webp
   DBeaver Community 26.3.1 on Linux with a fictional three-table library SQLite database; the ER diagram links chapters, books and authors.
+
+guides/kdenlive/kdenlive-timeline-edit.mp4
+guides/kdenlive/kdenlive-timeline-edit.webp
+  Kdenlive 26.12.0 on Linux with three fictional color demo clips on V1; deleting the middle clip leaves a gap and Undo restores it.

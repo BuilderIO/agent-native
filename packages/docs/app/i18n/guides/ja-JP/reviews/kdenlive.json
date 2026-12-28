@@ -635,6 +635,10 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "クラッシュの報告は公開投稿やレビューから集めました。こちらでは再現していません。"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "ビデオトラック V1 に並んだデモクリップ3本の Kdenlive で、中央のクリップを削除するとタイムラインに空白が残り、Undo を押すとクリップが復元されタイムラインの先頭に戻ります"
     }
   }
 }

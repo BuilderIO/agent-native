@@ -635,6 +635,10 @@
     "rev:kdenlive:method[20][0]": {
       "h": "385c0fcd048d",
       "t": "Die Absturzberichte stammen aus öffentlichen Beiträgen und Rezensionen. Wir konnten sie nicht selbst reproduzieren."
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "Kdenlive mit drei Demo-Clips auf der Videospur V1, bei dem das Löschen des mittleren Clips eine offene Lücke auf der Timeline hinterlässt und Undo den Clip dann wiederherstellt und an den Anfang der Timeline zurückkehrt"
     }
   }
 }
