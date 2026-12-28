@@ -517,7 +517,7 @@
       "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** 在三款应用测试中，Conductor 重新打开项目的速度最快。Conductor 和 T3 Code 克隆项目的速度都快于 Emdash。\n\n**在另一项单独测试中，OpenCode Desktop 显示该文件的速度也远快于 Conductor。** 只有这一项终端任务能够匹配，因此未计入评分。\n\n在一项使用脚本回复的单独测试中，Claude Code 在 T3 Code 中读取或编辑批量文件所花的时间大约是在终端中的一半。搜索耗时接近，终端略微领先。\n\n**OpenCode 的本地服务器比 T3 Code 更早开始响应。** 在这项单独测试中，两者的配对页面几乎同样快地出现。我们没有测量何时可以开始编写代码。"
     },
     "rev:t3:perfText.summary": {
-      "h": "1e74482e8ad9",
+      "h": "61db0b495e2e",
       "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** 在三款应用测试中，Conductor 重新打开项目的速度最快。Conductor 和 T3 Code 克隆项目的速度都快于 Emdash。\n\n**在另一项单独测试中，OpenCode Desktop 显示该文件的速度也远快于 Conductor。** 只有这一项终端任务能够匹配，因此未计入评分。"
     },
     "rev:t3:perfText.scope": {
@@ -537,7 +537,7 @@
       "t": "我们如何为这些应用计时，以及每次结果"
     },
     "orig:conductor:perf.summary": {
-      "h": "1e74482e8ad9",
+      "h": "61db0b495e2e",
       "t": "**T3 Code 在终端中显示超大文件的速度远快于 Conductor。** 在三款应用测试中，Conductor 重新打开项目的速度最快。Conductor 和 T3 Code 克隆项目的速度都快于 Emdash。\n\n**在另一项单独测试中，OpenCode Desktop 显示该文件的速度也远快于 Conductor。** 只有这一项终端任务能够匹配，因此未计入评分。"
     },
     "orig:conductor:perf.method": {
@@ -713,7 +713,7 @@
       "t": "T3 Code 与终端中的 Claude Code"
     },
     "rev:t3:method[1][2]": {
-      "h": "0a07f6594619",
+      "h": "d03502c43d74",
       "t": "、"
     },
     "rev:t3:method[1][3]": {

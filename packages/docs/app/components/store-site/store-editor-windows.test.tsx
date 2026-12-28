@@ -124,8 +124,8 @@ it("shows a credit only with its own picture on every guide", async () => {
   expect(credited).toEqual(due);
 });
 
-// oracle-change: Only EffectCraft still shows Arctic footage. HyperFrames uses its starter.
-it("credits EffectCraft’s clip only while it is selected", async () => {
+// oracle-change: HyperFrames uses its starter. EffectCraft discloses a sped-up recording.
+it("shows EffectCraft’s speed note only while it is selected", async () => {
   const props = await guideWindows("after-effects");
   assert(props);
   const { container } = render(inSite(<EditorWindows {...props} />));
@@ -139,9 +139,9 @@ it("credits EffectCraft’s clip only while it is selected", async () => {
     .map(({ name }) => name)
     .filter((name) => name !== "EffectCraft");
   expect(others.length).toBeGreaterThan(0);
-  expect(creditFor("EffectCraft")).toBe("anotherview, CC BY 3.0");
-  expect(others.map(creditFor).join()).not.toContain("anotherview");
-  expect(creditFor("EffectCraft")).toBe("anotherview, CC BY 3.0");
+  expect(creditFor("EffectCraft").trim()).toBe("Recording sped up.");
+  expect(others.map(creditFor).join()).not.toContain("Recording sped up.");
+  expect(creditFor("EffectCraft").trim()).toBe("Recording sped up.");
 });
 
 it("shows Clips itself on the Loom guide, not one of our mods", async () => {

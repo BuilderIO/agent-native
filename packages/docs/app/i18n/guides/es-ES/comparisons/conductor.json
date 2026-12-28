@@ -657,7 +657,7 @@
       "t": "Análisis de OpenCode"
     },
     "orig:conductor:perf.summary": {
-      "h": "1e74482e8ad9",
+      "h": "61db0b495e2e",
       "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor en una prueba separada.** Solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
     },
     "orig:conductor:perf.scope": {
@@ -681,7 +681,7 @@
       "t": "Tiempo intermedio de tres rondas por tarea · Mac · 28 de diciembre de 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "1e74482e8ad9",
+      "h": "61db0b495e2e",
       "t": "**T3 Code mostró un archivo muy grande en su terminal mucho antes que Conductor.** Conductor volvió a abrir el proyecto más rápido en la prueba de tres aplicaciones. Tanto Conductor como T3 Code lo clonaron más rápido que Emdash.\n\n**OpenCode Desktop también mostró el archivo mucho más rápido que Conductor en una prueba separada.** Solo coincidió esta única tarea de terminal, por lo que no contó para las notas."
     },
     "cmp:conductor:trial.method": {

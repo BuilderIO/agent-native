@@ -657,7 +657,7 @@
       "t": "OpenCode-Test"
     },
     "orig:conductor:perf.summary": {
-      "h": "1e74482e8ad9",
+      "h": "61db0b495e2e",
       "t": "**T3 Code zeigte eine sehr große Datei in seinem Terminal deutlich schneller als Conductor.** Conductor öffnete das Projekt im Drei-App-Test am schnellsten erneut. Sowohl Conductor als auch T3 Code klonten es schneller als Emdash.\n\n**Auch OpenCode Desktop zeigte die Datei in einem separaten Test deutlich schneller an als Conductor.** Nur diese eine Terminalaufgabe ließ sich vergleichen, daher zählte sie nicht zu den Noten."
     },
     "orig:conductor:perf.scope": {
@@ -681,7 +681,7 @@
       "t": "Mittlere Zeit aus drei Runden pro Aufgabe · Mac · 28. Dezember 2026"
     },
     "cmp:conductor:trial.summary": {
-      "h": "1e74482e8ad9",
+      "h": "61db0b495e2e",
       "t": "**T3 Code zeigte eine sehr große Datei in seinem Terminal deutlich schneller als Conductor.** Conductor öffnete das Projekt im Drei-App-Test am schnellsten erneut. Sowohl Conductor als auch T3 Code klonten es schneller als Emdash.\n\n**Auch OpenCode Desktop zeigte die Datei in einem separaten Test deutlich schneller an als Conductor.** Nur diese eine Terminalaufgabe ließ sich vergleichen, daher zählte sie nicht zu den Noten."
     },
     "cmp:conductor:trial.method": {
