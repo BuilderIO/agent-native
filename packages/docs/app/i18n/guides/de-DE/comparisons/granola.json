@@ -2,8 +2,12 @@
   "locale": "de-DE",
   "units": {
     "alt:granola:lead": {
-      "h": "0b02f96b8926",
-      "t": "Mitten in einem Anruf verschiebt Jon seine Deadline, und Maya übergibt eine Arbeit an Sam. **Welche kostenlose App behält dennoch die To-Do-Liste aller richtig im Blick?**"
+      "h": "3377cb5bbeb3",
+      "t": "Wenn du Granola ersetzt, welche Notizen kannst du direkt ans Team schicken? **Meetily hat in unserem Testgespräch alle Fristen richtig erfasst**, aber verwechselt, wer eine Aufgabe abgegeben hat."
+    },
+    "alt:granola:quickTake": {
+      "h": "0071c71fbb37",
+      "t": "Probier **Meetily** für die Aufgabenliste, **Yogurt** zum Import deiner Granola-Notizen oder **Anarlog**, wenn du das Transkript selbst korrigieren möchtest."
     },
     "alt:granola:overview": {
       "h": "1d95bfaf2084",

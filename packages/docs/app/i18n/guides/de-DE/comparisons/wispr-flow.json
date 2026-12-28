@@ -2,8 +2,12 @@
   "locale": "de-DE",
   "units": {
     "alt:wispr-flow:lead": {
-      "h": "d141de57b6a9",
-      "t": "Denken Sie darüber nach, Wispr Flow zu verlassen: Bleiben Sie lieber bei Cloud-Diktat und zahlen monatlich, oder **laufen Diktat kostenlos auf Ihrem eigenen Computer**? Hex, Handy und OpenWhispr gehen diesen Kompromiss auf drei verschiedene Arten ein."
+      "h": "72aa0ddb7c97",
+      "t": "Kostenloses Diktieren spart dir das Abo. Aber wie lange sitzt du an der Korrektur? **Hex strich die Füllwörter** aus unserer Aufnahme, schrieb den Namen Priya aber jedes Mal falsch."
+    },
+    "alt:wispr-flow:quickTake": {
+      "h": "17793e11efc8",
+      "t": "Nimm **Handy** zum einfachen Offline-Diktieren, **Hex** zum Glätten des Textes beim Diktieren oder **OpenWhispr** fürs iPhone."
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",

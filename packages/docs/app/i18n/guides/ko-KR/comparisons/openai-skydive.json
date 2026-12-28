@@ -2,8 +2,12 @@
   "locale": "ko-KR",
   "units": {
     "alt:openai-skydive:lead": {
-      "h": "c0c7a0537b45",
-      "t": "**주간 사용 시간이 다 소진되거나 요금제에 Skydive가 포함되어 있지 않아서 Skydive를 떠나려고 생각 중인가요?** Skydive는 Mac과 Windows의 ChatGPT 안에서 음성으로 작동합니다. 여기 있는 무료 옵션들은 대부분 본인의 모델을 가져오거나, 본인 컴퓨터에서 모델을 실행하도록 요구합니다."
+      "h": "05987e7ddd8d",
+      "t": "앱에 양식 작성을 맡길 때는 **클릭 한 번을 놓치는 것보다 한 번 더 누르는 게 더 큰 문제가 될 수 있습니다**. Freefall은 배송 요청 사항을 정확히 적었지만 두 번 저장했습니다."
+    },
+    "alt:openai-skydive:quickTake": {
+      "h": "d3bcf76cbf57",
+      "t": "Mac에서는 **Freefall**이 **Skydive**에 가장 근접했습니다. Linux에서 오프라인으로 스프레드시트를 편집하는 일은 아직 네 앱 중 어디에도 맡기기 어렵습니다."
     },
     "alt:openai-skydive:overview": {
       "h": "f2f6028d9fc5",

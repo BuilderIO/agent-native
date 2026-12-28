@@ -2,8 +2,12 @@
   "locale": "zh-TW",
   "units": {
     "alt:wispr-flow:lead": {
-      "h": "d141de57b6a9",
-      "t": "想離開 Wispr Flow：你會想繼續用雲端口述並按月付費，還是**免費在自己的電腦上執行口述**？Hex、Handy 和 OpenWhispr 用三種不同方式做這個取捨。"
+      "h": "72aa0ddb7c97",
+      "t": "免費語音輸入省了訂閱費，但校稿又要花多少時間？**Hex 去除了錄音裡的贅詞**，卻每次都把 Priya 的名字拼錯。"
+    },
+    "alt:wispr-flow:quickTake": {
+      "h": "17793e11efc8",
+      "t": "只想離線聽寫就用 **Handy**，想自動去除贅詞就選 **Hex**，在 iPhone 上聽寫則可用 **OpenWhispr**。"
     },
     "alt:wispr-flow:overview": {
       "h": "0a70646269ad",
