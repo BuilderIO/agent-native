@@ -1812,6 +1812,8 @@ const jaJP = {
       "否定的な報告は2件とも、Mac（macOS Sequoia）で起動できなかった人によるものです。",
     alternativeToSince2023: "AlternativeToの報告は2023年以降のものです。",
     ownVideo: "当社の動画に寄せられたコメントを数えたものです。",
+    unknownPlatform:
+      "これらの報告の大半は、どのOSでの経験かが分かりません。Macでの確認できた報告は見つかりませんでした。",
     trackerVerdicts:
       "これらの報告の多くはプロジェクト自身の GitHub トラッカーから取ったもので、そこには主に問題を抱えた人が訪れます。全体の評価がないクラッシュ報告やバグ報告は数えていません。",
     trackerEarly:
@@ -4788,6 +4790,8 @@ const jaJP = {
     fileCount: "{{total}} ファイル中 {{passed}} 件",
     folderCopyCount:
       "フォルダのコピー {{total}} 件中 {{passed}} 件が Finder のコピーと一致",
+    folderZipCount:
+      "フォルダコピーとZIP操作の{{total}}件中{{passed}}件がFinderと一致",
     saveProjectCount:
       "{{total}}件中{{passed}}件のプロジェクト（保存の再現性のみ）",
     openFormatCount:

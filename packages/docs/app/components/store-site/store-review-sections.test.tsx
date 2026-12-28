@@ -53,7 +53,14 @@ it.each(reviews)(
   "shows the table’s grades beside the $name review’s headings",
   (review) => {
     const { table, headings } = grades(review);
-    expect(headings).toEqual(table);
+    // oracle-change: OpenCode's grade counts saved files, so it doesn't answer what carries over from Claude Code.
+    const unlettered = review.id === "opencode" ? "Compatibility" : "";
+    expect(headings).toEqual(
+      table.map(([column, grade]) => [
+        column,
+        column === unlettered ? undefined : grade,
+      ]),
+    );
   },
 );
 

@@ -1850,6 +1850,8 @@ const esES = {
     alternativeToSince2023:
       "Sus informes de AlternativeTo son de 2023 en adelante.",
     ownVideo: "Contado a partir de comentarios en nuestro propio video.",
+    unknownPlatform:
+      "No sabemos de qué sistema viene la mayoría de estas opiniones y no encontramos ninguna verificada de Mac.",
     trackerVerdicts:
       "La mayoría de estos informes vienen del propio gestor de incidencias del proyecto en GitHub, al que la gente acude sobre todo con problemas. No se cuentan los informes de fallos y errores sin un juicio general.",
     trackerEarly:
@@ -4849,6 +4851,8 @@ const esES = {
     fileCount: "{{passed}} de {{total}} archivos",
     folderCopyCount:
       "{{passed}} de {{total}} copias de carpetas coincidieron con las de Finder",
+    folderZipCount:
+      "{{passed}} de {{total}} copias de carpetas y tareas ZIP iguales a las del Finder",
     saveProjectCount:
       "{{passed}} de {{total}} proyectos, solo fidelidad de guardado",
     openFormatCount:

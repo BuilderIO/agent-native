@@ -1680,6 +1680,8 @@ const messages = {
     macLaunch: "兩則負面回饋都來自在 Mac 上打不開它的使用者（macOS Sequoia）。",
     alternativeToSince2023: "它在 AlternativeTo 上的回饋來自 2023 年及之後。",
     ownVideo: "根據我們自己影片下的留言統計。",
+    unknownPlatform:
+      "這些回報大多無法判斷來自哪個系統，我們也沒有找到經查證的 Mac 回報。",
     trackerVerdicts:
       "這些回饋大多來自專案自己的 GitHub 問題追蹤器，人們去那裡通常是因為遇到了問題。沒有整體評價的當機和錯誤回報不計入。",
     trackerEarly:
@@ -4561,6 +4563,8 @@ const messages = {
     fileCount: "{{total}} 個檔案中有 {{passed}} 個通過",
     folderCopyCount:
       "{{total}} 個檔案夾副本中有 {{passed}} 個與 Finder 的副本一致",
+    folderZipCount:
+      "{{total}} 項檔案夾拷貝和 ZIP 操作中有 {{passed}} 項與 Finder 一致",
     saveProjectCount: "{{passed}}/{{total}} 個專案，僅測儲存保真度",
     openFormatCount: "{{passed}}/{{total}} · 僅測開啟 {{format}} 檔案",
     otherFormatCount: "{{passed}}/{{total}} 個不同的 {{format}} 檔案，僅測開啟",

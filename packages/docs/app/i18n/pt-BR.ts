@@ -1843,6 +1843,8 @@ const ptBR = {
     alternativeToSince2023:
       "Os relatos do AlternativeTo são de 2023 em diante.",
     ownVideo: "Contado a partir de comentários no nosso próprio vídeo.",
+    unknownPlatform:
+      "Não sabemos de qual sistema veio a maioria destes relatos e não encontramos nenhum relato verificado de Mac.",
     trackerVerdicts:
       "A maioria destes relatos vem do próprio rastreador do projeto no GitHub, aonde as pessoas vão principalmente com problemas. Relatos de travamentos e bugs sem uma opinião geral não são contados.",
     trackerEarly:
@@ -4831,6 +4833,8 @@ const ptBR = {
     fileCount: "{{passed}} de {{total}} arquivos",
     folderCopyCount:
       "{{passed}} de {{total}} cópias de pastas coincidiram com as do Finder",
+    folderZipCount:
+      "{{passed}} de {{total}} cópias de pastas e tarefas ZIP iguais às do Finder",
     saveProjectCount:
       "{{passed}} de {{total}} projetos, apenas fidelidade ao salvar",
     openFormatCount:

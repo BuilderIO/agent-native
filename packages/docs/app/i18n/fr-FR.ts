@@ -1872,6 +1872,8 @@ const frFR = {
     alternativeToSince2023:
       "Ses avis sur AlternativeTo datent de 2023 ou après.",
     ownVideo: "Compté à partir de commentaires sous notre propre vidéo.",
+    unknownPlatform:
+      "Nous ne savons pas sur quel système la plupart de ces avis ont été rédigés, et nous n’avons trouvé aucun avis vérifié sur Mac.",
     trackerVerdicts:
       "La plupart de ces témoignages viennent du suivi GitHub du projet, où l’on vient surtout signaler des problèmes. Les signalements de plantages et de bugs sans avis d’ensemble ne sont pas comptés.",
     trackerEarly:
@@ -4886,6 +4888,8 @@ const frFR = {
     fileCount: "{{passed}} fichiers sur {{total}}",
     folderCopyCount:
       "{{passed}} copies de dossiers sur {{total}} étaient identiques à celles du Finder",
+    folderZipCount:
+      "{{passed}} copies de dossiers et opérations ZIP sur {{total}} identiques au Finder",
     saveProjectCount:
       "{{passed}} projets sur {{total}}, fidélité d’enregistrement uniquement",
     openFormatCount:

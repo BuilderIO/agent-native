@@ -1792,6 +1792,8 @@ const arSA = {
       "التقريران السلبيان كلاهما لشخصين لم يتمكن جهاز Mac لديهما من فتحه (macOS Sequoia).",
     alternativeToSince2023: "تقاريره على AlternativeTo من عام 2023 فصاعدًا.",
     ownVideo: "محسوبة من تعليقات على الفيديو الخاص بنا.",
+    unknownPlatform:
+      "لا يمكننا معرفة النظام الذي جاءت منه معظم هذه التقارير، ولم نجد أي تقارير مؤكدة من مستخدمي Mac.",
     trackerVerdicts:
       "تأتي معظم هذه التقارير من متتبّع المشكلات الخاص بالمشروع على GitHub، حيث يذهب الناس غالباً بمشكلاتهم. لا تُحتسب تقارير الأعطال والأخطاء التي لا تتضمن حكماً عاماً.",
     trackerEarly:
@@ -4733,6 +4735,8 @@ const arSA = {
     fileCount: "{{passed}} من {{total}} ملفًا",
     folderCopyCount:
       "تطابقت {{passed}} من {{total}} نسخ للمجلدات مع نسخ Finder",
+    folderZipCount:
+      "{{passed}} من {{total}} من نسخ المجلدات ومهام ZIP طابقت Finder",
     saveProjectCount: "{{passed}} من {{total}} مشاريع، دقة الحفظ فقط",
     openFormatCount: "{{passed}} من {{total}} · فتح ملفات {{format}} فقط",
     otherFormatCount:
