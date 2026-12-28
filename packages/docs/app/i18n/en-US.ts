@@ -4566,8 +4566,6 @@ const enUS = {
       "draw.io barely earned an A. Without round one it would get a B. Leaving out one round at a time gave scores from 89.9 to 93.0. We graded draw.io against Excalidraw on eight seating charts with 3,240 seats each. Both editors ran locally and offline. Lucidchart wasn’t in this test. Excalidraw’s A comes from the separate test with tldraw.",
     syncAppsTimed:
       "We timed Syncthing and Nextcloud between two local folders on one Linux machine. The times include waiting for each app to notice changes. We didn’t measure network speed or test Dropbox or Google Drive.",
-    databaseAppsTimed:
-      "Our speed grades for drawDB and ChartDB compare those two apps only, with one made-up database of 2,000 tables. Both ran in the browser from copies on a Mac. dbdiagram.io wasn’t in that test.",
     mailAppsTimed:
       "Our speed grades for MailCraft and Thunderbird compare those two apps only, on Linux, with 100,000 made-up messages. We timed MailCraft’s desktop app on Linux. Outlook wasn’t in that test.",
     noteAppsTimed:
