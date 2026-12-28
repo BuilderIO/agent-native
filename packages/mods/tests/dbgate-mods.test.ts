@@ -47,6 +47,15 @@ test("asks before whole-table writes, DROP and TRUNCATE", () => {
     ["DO $$ BEGIN DELETE FROM users; END $$", pg],
     ["EXPLAIN ANALYZE DELETE FROM users", pg],
     ["DELETE FROM users", undefined],
+    ["BEGIN TRAN\nCOMMIT\nDROP TABLE users", mssql],
+    ["SELECT 1\nEXEC('DROP TABLE users')", mssql],
+    ["SET STATEMENT max_statement_time=10 FOR DELETE FROM users", maria],
+    ["SET STATEMENT max_statement_time=10 FOR UPDATE users SET a = 1", maria],
+    ["UPDATE users AS ['a] SET note = ' WHERE ' || note", sqlite],
+    ["SELECT [;DELETE FROM t;]", sqlite],
+    ["UPDATE t SET a = $é$ ' WHERE $é$ || '", pg],
+    ["UPDATE t SET a = q'[' WHERE ]'", "oracle@x"],
+    ["SELECT `;DROP TABLE t; `", pg],
   ] as const)
     assert.ok(unfilteredWrites(sql, engine) >= 1, sql);
 });
@@ -72,6 +81,9 @@ test("counts each write and leaves filtered and read-only statements alone", () 
     ["SELECT TRUNCATE(price, 2) FROM t", mysql],
     ["SELECT 'DELETE FROM t'", pg],
     ["EXPLAIN DELETE FROM t", pg],
+    ["CREATE TEMP TABLE x (id int) ON COMMIT DROP", pg],
+    ["SELECT * FROM t FOR UPDATE SKIP LOCKED", pg],
+    ["SELECT * FROM t WHERE a = 'q' AND b = 'update'", "oracle@x"],
   ] as const)
     assert.equal(unfilteredWrites(sql, engine), 0, sql);
 });
@@ -95,6 +107,46 @@ test("refuses to explain anything but one statement starting with SELECT or WITH
     for (const engine of [pg, mysql, maria, sqlite])
       assert.equal(explainQuery(sql, engine).query, undefined, sql);
   assert.equal(explainQuery("SELECT 1", mssql).query, undefined);
+});
+
+test("drops comments ahead of the statement and says why a semicolon is refused", () => {
+  for (const [sql, engine] of [
+    ["-- orders; all of them\nSELECT 1;", sqlite],
+    ["/* a; b */\n-- c\nSELECT 1", pg],
+    ["# note\nSELECT 1", maria],
+  ] as const)
+    assert.match(
+      explainQuery(sql, engine).query ?? "",
+      /^EXPLAIN[^;#]*SELECT 1$/,
+    );
+  for (const sql of [
+    "/*! DROP TABLE t */ SELECT 1",
+    "-- SELECT 1\nDROP TABLE t",
+  ])
+    assert.equal(explainQuery(sql, maria).query, undefined, sql);
+  assert.match(explainQuery("SELECT ';'", pg).error ?? "", /because DbGate/);
+});
+
+test("keeps the first error and still resets when leaving fails", async () => {
+  const { api, calls } = fakeApi();
+  const inner = api.call;
+  api.call = async (route, body) => {
+    const sql: unknown = Reflect.get(body, "sql");
+    if (route === "sessions/kill") throw new Error("kill failed");
+    if (sql === "EXPLAIN SELECT 1") throw new Error("the real error");
+    if (sql === "ROLLBACK") throw new Error("rollback failed");
+    return inner(route, body);
+  };
+  await assert.rejects(
+    planInSession(api, {
+      conid: "c",
+      database: "d",
+      engine: maria,
+      query: "EXPLAIN SELECT 1",
+    }),
+    /the real error/,
+  );
+  assert.equal(calls.at(-1), "SET SESSION TRANSACTION READ WRITE");
 });
 
 function fakeApi(fail?: string) {

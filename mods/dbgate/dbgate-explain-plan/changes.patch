@@ -99,14 +99,14 @@ index 0000000..0c0867f
 +</style>
 diff --git a/packages/web/src/query/explainPlan.ts b/packages/web/src/query/explainPlan.ts
 new file mode 100644
-index 0000000..6f7a380
+index 0000000..525d3e8
 --- /dev/null
 +++ b/packages/web/src/query/explainPlan.ts
-@@ -0,0 +1,277 @@
+@@ -0,0 +1,283 @@
 +/**
 + * The plain EXPLAIN for one SELECT, or the reason there is none. It does not try to understand
-+ * quoting: any semicolon or any other first word is refused, so a second statement or ANALYZE can
-+ * never be sent. DbGate splits the text again and also honors DELIMITER, so that word is refused
++ * quoting: any semicolon in the statement or any other first word is refused, so a second statement
++ * or ANALYZE can never be sent. DbGate splits the text again and also honors DELIMITER, so that word is refused
 + * wherever it appears. The database runs it in a read-only session. Never ANALYZE.
 + */
 +export function explainQuery(
@@ -128,11 +128,19 @@ index 0000000..6f7a380
 +    return {
 +      error: "Explain plan cannot run text that contains the word DELIMITER.",
 +    };
-+  const statement = sql.trim().replace(/;$/, "").trim();
-+  if (!/^(SELECT|WITH)\b/i.test(statement) || statement.includes(";"))
++  // Comments ahead of the statement are dropped, never sent. MySQL's /*! ... */ is not a comment.
++  const comments = /^(mysql|mariadb)@/.test(engine)
++    ? /^(\s+|(--|#)[^\n]*|\/\*(?!M?!)[\s\S]*?\*\/)+/
++    : /^(\s+|--[^\n]*|\/\*[\s\S]*?\*\/)+/;
++  const statement = sql.replace(comments, "").trim().replace(/;$/, "").trim();
++  if (!/^(SELECT|WITH)\b/i.test(statement))
++    return {
++      error: "Select one statement that starts with SELECT or WITH.",
++    };
++  if (statement.includes(";"))
 +    return {
 +      error:
-+        "Select one statement that starts with SELECT or WITH and has no semicolon inside it.",
++        "Explain plan cannot run a semicolon inside a statement, even in quotes or a comment, because DbGate could cut it into a second statement.",
 +    };
 +  return { query: prefix + statement };
 +}
@@ -250,12 +258,10 @@ index 0000000..6f7a380
 +      ? { rows }
 +      : { error: "The database returned no plan." };
 +  } finally {
-+    try {
-+      for (const sql of leave) await run(sql);
-+    } finally {
-+      // Closing the connection also rolls back anything still open.
-+      await api.call("sessions/kill", { sesid });
-+    }
++    // Each step runs even when one before it failed, and none of them hides the first error.
++    for (const sql of leave) await run(sql).catch(() => undefined);
++    // Closing the connection also rolls back anything still open.
++    await api.call("sessions/kill", { sesid }).catch(() => undefined);
 +  }
 +}
 +

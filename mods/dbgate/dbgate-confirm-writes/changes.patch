@@ -75,10 +75,10 @@ index 0000000..14ff301
 +</style>
 diff --git a/packages/web/src/query/unfilteredWrites.ts b/packages/web/src/query/unfilteredWrites.ts
 new file mode 100644
-index 0000000..446509b
+index 0000000..f1bc16c
 --- /dev/null
 +++ b/packages/web/src/query/unfilteredWrites.ts
-@@ -0,0 +1,237 @@
+@@ -0,0 +1,267 @@
 +/**
 + * How many statements in one run can delete or overwrite whole tables: DROP, TRUNCATE, and UPDATE
 + * or DELETE without a WHERE clause of their own. Quoting rules differ between engines and server
@@ -99,6 +99,7 @@ index 0000000..446509b
 +    mysql: boolean;
 +    nested: boolean;
 +    dollar: boolean;
++    brackets: boolean;
 +  };
 +  const risky = /\b(delete|update|drop|truncate)\b/i;
 +  const known = engine !== undefined && engine !== "";
@@ -110,6 +111,12 @@ index 0000000..446509b
 +  // comment or a later clause into its own statement, so those texts are never read as safe.
 +  const recut =
 +    /delimiter/i.test(sql) || /\bset\s+(term\b|sqlt(erminator)?\b)/i.test(sql);
++  // Quoting the reader below does not know: dollar tags with other letters, Oracle's q'[...]', and
++  // backticks where DbGate cuts inside them.
++  const foreign =
++    /\$[^$\s]*[^\x20-\x7e\s$][^$\s]*\$/.test(sql) ||
++    (oracle && /(^|[^\w$'])n?q'/i.test(sql)) ||
++    ((isPostgres || oracle) && sql.includes("`"));
 +
 +  function lex(rules: Rules): Token[] | null {
 +    const tokens: Token[] = [];
@@ -175,7 +182,12 @@ index 0000000..446509b
 +          } else i++;
 +        }
 +        if (level > 0) return null;
-+      } else if (c === "'" || c === '"' || c === "`" || (c === "[" && mssql)) {
++      } else if (
++        c === "'" ||
++        c === '"' ||
++        c === "`" ||
++        (c === "[" && rules.brackets)
++      ) {
 +        const close = c === "[" ? "]" : c;
 +        const from = ++i;
 +        let closed = false;
@@ -259,8 +271,10 @@ index 0000000..446509b
 +      if (!first || first === "GRANT" || first === "REVOKE") continue;
 +      const has = (word: string) =>
 +        statement.some((token) => token.word === word);
++      // SQL Server needs no semicolon, so EXEC can follow another statement.
++      const dynamic = ["EXEC", "EXECUTE", "PREPARE", "SP_EXECUTESQL"];
 +      if (
-+        ["DO", "EXEC", "EXECUTE", "PREPARE"].includes(first) &&
++        (first === "DO" || dynamic.some(has)) &&
 +        statement.some((token) => risky.test(token.body))
 +      )
 +        found++;
@@ -276,7 +290,9 @@ index 0000000..446509b
 +        if (trigger && ["AFTER", "BEFORE", "OF", "OR"].includes(previous))
 +          return;
 +        if (verb === "DROP") {
-+          if (previous !== "COMMIT") found++;
++          // Only ON COMMIT DROP is a table option. COMMIT followed by DROP is two statements.
++          if (previous !== "COMMIT" || statement[index - 2]?.word !== "ON")
++            found++;
 +          return;
 +        }
 +        if (verb === "TRUNCATE") {
@@ -285,7 +301,15 @@ index 0000000..446509b
 +          return;
 +        }
 +        const before = statement[index - 2]?.word ?? "";
-+        if (previous === "FOR") return;
++        // SELECT ... FOR UPDATE and a policy's FOR clause write nothing. MariaDB's SET STATEMENT
++        // ... FOR DELETE does.
++        if (
++          previous === "FOR" &&
++          (first === "CREATE" ||
++            first === "ALTER" ||
++            (verb === "UPDATE" && first !== "SET" && has("SELECT")))
++        )
++          return;
 +        if (previous === "KEY" && (before === "NO" || before === "DUPLICATE"))
 +          return;
 +        if (previous === "ON" && (first === "CREATE" || first === "ALTER"))
@@ -305,11 +329,17 @@ index 0000000..446509b
 +    for (const mysql of known && !isMysql ? [false] : either)
 +      for (const nested of known ? [isPostgres || mssql] : either)
 +        for (const dollar of known ? [isPostgres] : either) {
-+          const tokens = lex({ escapes, mysql, nested, dollar });
-+          if (tokens) highest = Math.max(highest, count(tokens));
-+          else unclear = true;
++          // SQLite takes [name] as a quoted name, and DbGate may cut inside it, so read both ways.
++          for (const brackets of !known || /^sqlite@/.test(engine)
++            ? either
++            : [mssql]) {
++            const tokens = lex({ escapes, mysql, nested, dollar, brackets });
++            if (tokens) highest = Math.max(highest, count(tokens));
++            else unclear = true;
++          }
 +        }
-+  return (unclear || recut) && risky.test(sql) ? Math.max(highest, 1) : highest;
++  const doubt = unclear || recut || foreign;
++  return doubt && risky.test(sql) ? Math.max(highest, 1) : highest;
 +}
 +
 +export function findUnfilteredWrites(sql: string, driver: any, engine: string): string[] {

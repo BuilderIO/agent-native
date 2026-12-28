@@ -22,6 +22,7 @@ export function unfilteredWrites(
     mysql: boolean;
     nested: boolean;
     dollar: boolean;
+    brackets: boolean;
   };
   const risky = /\b(delete|update|drop|truncate)\b/i;
   const known = engine !== undefined && engine !== "";
@@ -33,6 +34,12 @@ export function unfilteredWrites(
   // comment or a later clause into its own statement, so those texts are never read as safe.
   const recut =
     /delimiter/i.test(sql) || /\bset\s+(term\b|sqlt(erminator)?\b)/i.test(sql);
+  // Quoting the reader below does not know: dollar tags with other letters, Oracle's q'[...]', and
+  // backticks where DbGate cuts inside them.
+  const foreign =
+    /\$[^$\s]*[^\x20-\x7e\s$][^$\s]*\$/.test(sql) ||
+    (oracle && /(^|[^\w$'])n?q'/i.test(sql)) ||
+    ((isPostgres || oracle) && sql.includes("`"));
 
   function lex(rules: Rules): Token[] | null {
     const tokens: Token[] = [];
@@ -98,7 +105,12 @@ export function unfilteredWrites(
           } else i++;
         }
         if (level > 0) return null;
-      } else if (c === "'" || c === '"' || c === "`" || (c === "[" && mssql)) {
+      } else if (
+        c === "'" ||
+        c === '"' ||
+        c === "`" ||
+        (c === "[" && rules.brackets)
+      ) {
         const close = c === "[" ? "]" : c;
         const from = ++i;
         let closed = false;
@@ -182,8 +194,10 @@ export function unfilteredWrites(
       if (!first || first === "GRANT" || first === "REVOKE") continue;
       const has = (word: string) =>
         statement.some((token) => token.word === word);
+      // SQL Server needs no semicolon, so EXEC can follow another statement.
+      const dynamic = ["EXEC", "EXECUTE", "PREPARE", "SP_EXECUTESQL"];
       if (
-        ["DO", "EXEC", "EXECUTE", "PREPARE"].includes(first) &&
+        (first === "DO" || dynamic.some(has)) &&
         statement.some((token) => risky.test(token.body))
       )
         found++;
@@ -199,7 +213,9 @@ export function unfilteredWrites(
         if (trigger && ["AFTER", "BEFORE", "OF", "OR"].includes(previous))
           return;
         if (verb === "DROP") {
-          if (previous !== "COMMIT") found++;
+          // Only ON COMMIT DROP is a table option. COMMIT followed by DROP is two statements.
+          if (previous !== "COMMIT" || statement[index - 2]?.word !== "ON")
+            found++;
           return;
         }
         if (verb === "TRUNCATE") {
@@ -208,7 +224,15 @@ export function unfilteredWrites(
           return;
         }
         const before = statement[index - 2]?.word ?? "";
-        if (previous === "FOR") return;
+        // SELECT ... FOR UPDATE and a policy's FOR clause write nothing. MariaDB's SET STATEMENT
+        // ... FOR DELETE does.
+        if (
+          previous === "FOR" &&
+          (first === "CREATE" ||
+            first === "ALTER" ||
+            (verb === "UPDATE" && first !== "SET" && has("SELECT")))
+        )
+          return;
         if (previous === "KEY" && (before === "NO" || before === "DUPLICATE"))
           return;
         if (previous === "ON" && (first === "CREATE" || first === "ALTER"))
@@ -228,17 +252,23 @@ export function unfilteredWrites(
     for (const mysql of known && !isMysql ? [false] : either)
       for (const nested of known ? [isPostgres || mssql] : either)
         for (const dollar of known ? [isPostgres] : either) {
-          const tokens = lex({ escapes, mysql, nested, dollar });
-          if (tokens) highest = Math.max(highest, count(tokens));
-          else unclear = true;
+          // SQLite takes [name] as a quoted name, and DbGate may cut inside it, so read both ways.
+          for (const brackets of !known || /^sqlite@/.test(engine)
+            ? either
+            : [mssql]) {
+            const tokens = lex({ escapes, mysql, nested, dollar, brackets });
+            if (tokens) highest = Math.max(highest, count(tokens));
+            else unclear = true;
+          }
         }
-  return (unclear || recut) && risky.test(sql) ? Math.max(highest, 1) : highest;
+  const doubt = unclear || recut || foreign;
+  return doubt && risky.test(sql) ? Math.max(highest, 1) : highest;
 }
 
 /**
  * The plain EXPLAIN for one SELECT, or the reason there is none. It does not try to understand
- * quoting: any semicolon or any other first word is refused, so a second statement or ANALYZE can
- * never be sent. DbGate splits the text again and also honors DELIMITER, so that word is refused
+ * quoting: any semicolon in the statement or any other first word is refused, so a second statement
+ * or ANALYZE can never be sent. DbGate splits the text again and also honors DELIMITER, so that word is refused
  * wherever it appears. The database runs it in a read-only session. Never ANALYZE.
  */
 export function explainQuery(
@@ -260,11 +290,19 @@ export function explainQuery(
     return {
       error: "Explain plan cannot run text that contains the word DELIMITER.",
     };
-  const statement = sql.trim().replace(/;$/, "").trim();
-  if (!/^(SELECT|WITH)\b/i.test(statement) || statement.includes(";"))
+  // Comments ahead of the statement are dropped, never sent. MySQL's /*! ... */ is not a comment.
+  const comments = /^(mysql|mariadb)@/.test(engine)
+    ? /^(\s+|(--|#)[^\n]*|\/\*(?!M?!)[\s\S]*?\*\/)+/
+    : /^(\s+|--[^\n]*|\/\*[\s\S]*?\*\/)+/;
+  const statement = sql.replace(comments, "").trim().replace(/;$/, "").trim();
+  if (!/^(SELECT|WITH)\b/i.test(statement))
+    return {
+      error: "Select one statement that starts with SELECT or WITH.",
+    };
+  if (statement.includes(";"))
     return {
       error:
-        "Select one statement that starts with SELECT or WITH and has no semicolon inside it.",
+        "Explain plan cannot run a semicolon inside a statement, even in quotes or a comment, because DbGate could cut it into a second statement.",
     };
   return { query: prefix + statement };
 }
@@ -382,12 +420,10 @@ export async function planInSession(
       ? { rows }
       : { error: "The database returned no plan." };
   } finally {
-    try {
-      for (const sql of leave) await run(sql);
-    } finally {
-      // Closing the connection also rolls back anything still open.
-      await api.call("sessions/kill", { sesid });
-    }
+    // Each step runs even when one before it failed, and none of them hides the first error.
+    for (const sql of leave) await run(sql).catch(() => undefined);
+    // Closing the connection also rolls back anything still open.
+    await api.call("sessions/kill", { sesid }).catch(() => undefined);
   }
 }
 
