@@ -56,7 +56,7 @@ describe("BookingConfirmation", () => {
       });
       expect(container.textContent).toContain("bookingLinks.bookingConfirmed");
       expect(
-        container.textContent?.includes("bookingLinks.confirmationSent"),
+        container.textContent.includes("bookingLinks.confirmationSent"),
       ).toBe(confirmationEmailSent === true);
     },
   );
