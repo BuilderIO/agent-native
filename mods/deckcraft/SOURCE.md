@@ -53,6 +53,7 @@ editor under the MIT License while retaining upstream `LICENSE-MIT`,
   A save window can stay open without a time limit. Closing the presentation
   drops its pending requests. Exports, ordinary browser downloads and saves to
   a hosting page keep their existing behavior.
+
 ## What `003-vector-pdf-export.patch` changes
 
 - Draws PDF slide pages natively as vector paths, gradients, strokes, tables, charts, ink, and real embedded-font text (`crates/render/src/canvas.rs`, `crates/pdf/src/vector.rs`) instead of rasterizing two 200-DPI full-slide RGBA bitmaps and DEFLATE-compressing them on every page.
