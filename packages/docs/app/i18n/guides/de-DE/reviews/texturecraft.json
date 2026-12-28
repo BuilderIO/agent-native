@@ -105,8 +105,8 @@
       "t": "Die Kamera in TextureCrafts Baking-Modus in Grau, links eine Liste der zu backenden Maps"
     },
     "rev:texturecraft:perf": {
-      "h": "5e9fccb99d23",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit."
+      "h": "3f35c6417dbc",
+      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit.\n\nWir haben die Mac-App TextureCraft 0.7.4 gemessen. Get öffnet die Web-Version 0.7.3, die wir noch nicht gemessen haben."
     },
     "rev:texturecraft:method[0][0]": {
       "h": "243ac3c9dad7",
@@ -441,8 +441,8 @@
       "t": "Eine grüne Malmaschine mit Farbtöpfen in Substance 3D Painter, Materialien links und Ebenen rechts"
     },
     "orig:substance-3d-painter:perf.summary": {
-      "h": "5e9fccb99d23",
-      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit."
+      "h": "3f35c6417dbc",
+      "t": "**TextureCraft hat ein Projekt schneller angelegt und dessen Maps schneller gebacken als Substance 3D Painter.** Painter exportierte die Texturen in etwa der halben Zeit.\n\nWir haben die Mac-App TextureCraft 0.7.4 gemessen. Get öffnet die Web-Version 0.7.3, die wir noch nicht gemessen haben."
     },
     "orig:substance-3d-painter:perf.scope": {
       "h": "9da785302ae0",

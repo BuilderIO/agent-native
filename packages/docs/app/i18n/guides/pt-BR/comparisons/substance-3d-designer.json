@@ -329,8 +329,8 @@
       "t": "Um material de pedra no Substance 3D Designer, mostrado como blocos conectados, em um cilindro e como imagem plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "0c0012a9614c",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze."
+      "h": "89fdb46196e6",
+      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nCronometramos o aplicativo para Mac do MaterialCraft 0.5.0. O Get abre a versão web, também 0.5.0, que não cronometramos neste Mac."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
@@ -457,8 +457,8 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "0c0012a9614c",
-      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze."
+      "h": "89fdb46196e6",
+      "t": "**No Mac, o Material Maker foi o que abriu o grafo e mostrou uma mudança mais rápido.** O Designer salvou os três mapas em menos de um segundo, enquanto o MaterialCraft levou cerca de dois e o Material Maker cerca de onze.\n\nCronometramos o aplicativo para Mac do MaterialCraft 0.5.0. O Get abre a versão web, também 0.5.0, que não cronometramos neste Mac."
     },
     "cmp:substance-3d-designer:trial.method": {
       "h": "af0fcd11525d",

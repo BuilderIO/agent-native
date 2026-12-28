@@ -81,8 +81,8 @@
       "t": "Verbundene Blöcke und eine glasierte grüne Kachel auf einem abgerundeten Würfel in MaterialCraft auf dem Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "0c0012a9614c",
-      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf."
+      "h": "89fdb46196e6",
+      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nWir haben die Mac-App MaterialCraft 0.5.0 gemessen. Get öffnet die Web-Version, ebenfalls 0.5.0, die wir auf diesem Mac nicht gemessen haben."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "Ein Steinmaterial in Substance 3D Designer: als verbundene Bausteine, auf einem Zylinder und als flaches Bild"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "0c0012a9614c",
-      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf."
+      "h": "89fdb46196e6",
+      "t": "**Material Maker hat auf einem Mac den Graphen am schnellsten geöffnet und eine Änderung gezeigt.** Designer hat die drei Maps in weniger als einer Sekunde gespeichert, MaterialCraft brauchte etwa zwei und Material Maker etwa elf.\n\nWir haben die Mac-App MaterialCraft 0.5.0 gemessen. Get öffnet die Web-Version, ebenfalls 0.5.0, die wir auf diesem Mac nicht gemessen haben."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "954b97b45b2a",
