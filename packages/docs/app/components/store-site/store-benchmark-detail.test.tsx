@@ -351,13 +351,10 @@ it("resolves every ranking to a unique score and the evidence in the shared guid
         delete (expected as Record<string, unknown>).performanceHref;
         delete (expected as Record<string, unknown>).performanceNote;
       }
-      if (
-        slug === "premiere-pro" &&
-        ["filmcraft", "kdenlive", "shotcut"].includes(row.id)
-      ) {
+      if (slug === "premiere-pro" && ["kdenlive", "shotcut"].includes(row.id)) {
         ok(guideEntry);
-        const speed =
-          row.id === "filmcraft" ? 100 : row.id === "shotcut" ? 32 : 21.7;
+        // oracle-change: Premiere Pro’s page now shows FilmCraft’s web edition grade, the same one the ranking uses.
+        const speed = row.id === "shotcut" ? 32 : 21.7;
         ok(Math.abs((guideEntry.performance ?? -1) - speed) < 0.051);
         Object.assign(expected, { performance: guideEntry.performance });
         for (const key of [

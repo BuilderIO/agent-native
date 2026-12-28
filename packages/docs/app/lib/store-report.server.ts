@@ -5,10 +5,7 @@ import {
   type PageOrders,
   reviews,
 } from "../components/store-site/guides";
-import {
-  filmcraftNote,
-  startScreens,
-} from "../components/store-site/guides/capcut-performance";
+import { startScreens } from "../components/store-site/guides/capcut-performance";
 import { sharedEntry } from "../components/store-site/guides/comparisons";
 import { nativeFor } from "../components/store-site/guides/formats";
 import { seatingChartTrial } from "../components/store-site/guides/seating-chart-trial";
@@ -324,10 +321,10 @@ function sharedSpeed(slug: string, name: string, reviewId?: string) {
       source: "capcut",
       note: `${name} got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test.`,
     };
-  if (slug === "premiere-pro" && reviewId && name === "FilmCraft")
+  if (slug === "premiere-pro" && name === "FilmCraft")
     return {
       source: "capcut",
-      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${filmcraftNote} ${startScreens}`,
+      note: `FilmCraft got its speed letter in our test with CapCut. Premiere Pro wasn’t in that test. ${startScreens}`,
       replacesSourceNote: true,
     };
   if (
@@ -450,7 +447,9 @@ export function guideScores(guide: Comparison, review?: AppGuide) {
       result &&
       (shared?.note
         ? [shared.note, sourceNote].filter(Boolean).join(" ")
-        : index === original && review && !participants.includes(review.name)
+        : index === original &&
+            review &&
+            !participants.includes(trial?.timedAs?.[review.name] ?? review.name)
           ? (trial?.untimedReviewNote ?? trial?.gradeNotes?.[timed])
           : index === original && review && trial?.originalReviewNote
             ? [

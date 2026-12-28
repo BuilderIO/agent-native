@@ -941,12 +941,8 @@
       "t": "تتضمن أوقات الفتح والاستيراد في Kdenlive رسائل صغيرة خاصة به تختفي بعد اكتمال تحميل كل شيء. ومن دونها، كان Kdenlive سيحصل على D (30.1)."
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "1dd5f0c60850",
-      "t": "**فتح FilmCraft المشروع أسرع بكثير من Premiere Pro.** صدّرت التطبيقات الأربعة مقطع فيديو قصيرًا بتنسيق H.264 بسرعة. تأتي هذه الدرجات من الاختبار الذي شمل Premiere Pro. أما مراجعات FilmCraft وKdenlive وShotcut فتستخدم اختبارًا مختلفًا."
-    },
-    "cmp:premiere-pro:trial.gn[FilmCraft]": {
-      "h": "ad9a71298879",
-      "t": "تنطبق درجة سرعة FilmCraft على تطبيق Mac. يثبت Get إصدار الويب، لذا قد يبدو مختلفًا."
+      "h": "206e9209e106",
+      "t": "**فتح FilmCraft لـ Mac المشروع قبل Premiere Pro بفارق كبير، وصدّر دقيقة فيديو في أقل من 10 ثوانٍ.** يثبّت «Get» نسخة الويب من FilmCraft. وقد قسناها على حدة على جهاز Mac آخر: فتحت المشروع في 1.11 ثانية، واستوردت المادة في 1.73، ونفذت القفزات الثماني في 1.12، واستغرقت 121.6 ثانية في التصدير لأنها لا تستخدم عتاد الفيديو في Mac. تأتي تقديرات Premiere Pro وKdenlive وShotcut من الاختبار الذي شمل Premiere Pro."
     },
     "orig:premiere-pro:perf.summary": {
       "h": "af5cc4a454eb",
@@ -977,16 +973,12 @@
       "t": "حصل Kdenlive على درجة السرعة في اختبارنا مع CapCut. ولم يكن Premiere Pro في ذلك الاختبار."
     },
     "cmp:premiere-pro:speed[Shotcut]": {
-      "h": "50b9061410ab",
-      "t": "حصل Shotcut على درجة السرعة في اختبارنا مع CapCut. ولم يكن Premiere Pro في ذلك الاختبار. ويشمل وقت فتح Shotcut رسالة “Opening” الخاصة به، والتي تبقى ظاهرة لعدة ثوانٍ بعد ظهور المشروع. وبدون تلك الرسالة، كان Shotcut سيحصل على 45.1 بدلا من 23.9، وما يزال D."
-    },
-    "cmp:premiere-pro:speed[filmcraft:Premiere Pro]": {
-      "h": "6cb86d5e0bc7",
-      "t": "تأتي درجة سرعة Premiere Pro من اختبار منفصل مع FilmCraft وKdenlive وShotcut. وفي ذلك الاختبار، حصل FilmCraft على A. ويتغير أيقونة Progress Dashboard في Premiere Pro مرة ثانية بعد نحو خمس ثوانٍ من فتح المشروع. واستبعدنا ذلك التغيير الثاني. ولو احتسبناه، لحصل Premiere Pro على D (38.1)."
+      "h": "4f698df3141d",
+      "t": "حصل Shotcut على تقدير سرعته في اختبارنا مع CapCut. ولم يكن Premiere Pro ضمن ذلك الاختبار."
     },
     "cmp:premiere-pro:speed[FilmCraft]": {
-      "h": "2c7bfd805ca5",
-      "t": "حصل FilmCraft على حرف سرعته في اختبارنا مع CapCut. لم يكن Premiere Pro في ذلك الاختبار. تنطبق درجة سرعة FilmCraft على تطبيق Mac. يثبت Get إصدار الويب، لذا قد يبدو مختلفًا. يبدأ CapCut على شاشته الرئيسية وعليه بناء محرره. يبدأ FilmCraft و Shotcut و Kdenlive بمحرر فارغ مفتوح بالفعل."
+      "h": "90f2f9f5b897",
+      "t": "حصل FilmCraft على تقدير سرعته في اختبارنا مع CapCut. ولم يكن Premiere Pro ضمن ذلك الاختبار. يبدأ CapCut من شاشته الرئيسية وعليه أن يبني محرره. ويبدأ FilmCraft وShotcut وKdenlive بمحرر فارغ مفتوح مسبقًا."
     },
     "alt:premiere-pro:app:shotcut.rev.bad[2]": {
       "h": "e0bdf42616f8",
