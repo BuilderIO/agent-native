@@ -4032,7 +4032,8 @@ const jaJP = {
       "希望を伝えるだけで、{{app}} をカスタマイズして**機能を追加**できます。",
     appOnly: "アプリのみ",
     standardWeb: "標準版の {{app}} を開く",
-    standardWebNote: "Agent-Native のカスタマイズツールを使わずに、ブラウザーで {{app}} を使用します。",
+    standardWebNote:
+      "Agent-Native のカスタマイズツールを使わずに、ブラウザーで {{app}} を使用します。",
     visitApp: "{{app}} のサイトへ",
     visitAppNote: "プロジェクトのサイトで {{app}} の詳細を確認できます。",
     sourceNote: "GitHub で {{app}} のソースコードを確認できます。",

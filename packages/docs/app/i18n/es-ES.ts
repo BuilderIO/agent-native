@@ -4094,7 +4094,8 @@ const esES = {
       "Personaliza {{app}} y **añade funciones** describiendo lo que quieres.",
     appOnly: "Solo la app",
     standardWeb: "Abrir la versión estándar de {{app}}",
-    standardWebNote: "Usa {{app}} en tu navegador sin las herramientas de personalización de Agent-Native.",
+    standardWebNote:
+      "Usa {{app}} en tu navegador sin las herramientas de personalización de Agent-Native.",
     visitApp: "Visitar {{app}}",
     visitAppNote: "Conoce {{app}} en el sitio web del proyecto.",
     sourceNote: "Consulta el código fuente de {{app}} en GitHub.",

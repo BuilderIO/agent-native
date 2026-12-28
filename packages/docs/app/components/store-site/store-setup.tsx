@@ -117,11 +117,25 @@ export function publisherUrl(app: App) {
 
 function publisherCopy(app: App, t: ReturnType<typeof useT>) {
   const name = { app: app.name };
-  if (app.publisherDownload) return { title: t("downloadPage.appOnly"), note: t("downloadPage.appOnlyNote", name) };
+  if (app.publisherDownload)
+    return {
+      title: t("downloadPage.appOnly"),
+      note: t("downloadPage.appOnlyNote", name),
+    };
   if (!app.url.startsWith("https://") || app.url === app.source)
-    return { title: t("store.source"), note: t("downloadPage.sourceNote", name) };
-  if (app.browserApp) return { title: t("downloadPage.standardWeb", name), note: t("downloadPage.standardWebNote", name) };
-  return { title: t("downloadPage.visitApp", name), note: t("downloadPage.visitAppNote", name) };
+    return {
+      title: t("store.source"),
+      note: t("downloadPage.sourceNote", name),
+    };
+  if (app.browserApp)
+    return {
+      title: t("downloadPage.standardWeb", name),
+      note: t("downloadPage.standardWebNote", name),
+    };
+  return {
+    title: t("downloadPage.visitApp", name),
+    note: t("downloadPage.visitAppNote", name),
+  };
 }
 
 function PublisherLink({ app }: { app: App }) {
@@ -618,9 +632,7 @@ export function StoreSetup(props: SetupProps) {
                 <strong className="text-lg font-semibold">
                   {choice.title}
                 </strong>
-                <span className={choiceNote}>
-                  {choice.note}
-                </span>
+                <span className={choiceNote}>{choice.note}</span>
               </span>
             </a>
           </PopoverContent>

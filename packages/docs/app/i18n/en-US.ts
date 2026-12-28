@@ -4019,7 +4019,8 @@ const enUS = {
       "Customize {{app}} and **add features** by describing what you want.",
     appOnly: "App only",
     standardWeb: "Open standard {{app}}",
-    standardWebNote: "Use {{app}} in your browser without Agent-Native’s customization tools.",
+    standardWebNote:
+      "Use {{app}} in your browser without Agent-Native’s customization tools.",
     visitApp: "Visit {{app}}",
     visitAppNote: "Learn about {{app}} on the project’s website.",
     sourceNote: "Browse the source code for {{app}} on GitHub.",

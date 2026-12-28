@@ -4107,7 +4107,8 @@ const deDE = {
       "Passe {{app}} an und **füge Funktionen hinzu**, indem du beschreibst, was du willst.",
     appOnly: "Nur App",
     standardWeb: "Standardversion von {{app}} öffnen",
-    standardWebNote: "Nutze {{app}} im Browser ohne die Anpassungswerkzeuge von Agent-Native.",
+    standardWebNote:
+      "Nutze {{app}} im Browser ohne die Anpassungswerkzeuge von Agent-Native.",
     visitApp: "{{app}} besuchen",
     visitAppNote: "Erfahre auf der Projektwebsite mehr über {{app}}.",
     sourceNote: "Sieh dir den Quellcode von {{app}} auf GitHub an.",

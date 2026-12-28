@@ -510,21 +510,51 @@ it("puts the terminal icon before a right-aligned Get and after a left-aligned o
 });
 
 it.each([
-  ["squoosh", "Open standard Squoosh", "Use Squoosh in your browser without Agent-Native’s customization tools.", "https://squoosh.app/"],
-  ["actual-budget", "Visit Actual Budget", "Learn about Actual Budget on the project’s website.", "https://actualbudget.org/"],
-  ["lapce", "Visit Lapce", "Learn about Lapce on the project’s website.", "https://lap.dev/lapce/"],
-  ["handy", "View source", "Browse the source code for Handy on GitHub.", "https://github.com/cjpais/Handy"],
-  ["dbeaver", "App only", "Download DBeaver without Agent-Native’s customization tools.", "https://dbeaver.io/download/"],
-] as const)("describes the publisher destination for %s", async (id, title, note, href) => {
-  renderStore("iPhone", <StoreActions type="app" id={id} guide />);
-  fireEvent.click(screen.getByRole("link", { name: /^Get / }));
-  const menu = within(await screen.findByRole("dialog"));
-  expect(menu.getByRole("button", { name: /Get via Agent-Native Recommended/ })).toBeTruthy();
-  const link = menu.getByRole("link");
-  expect(link.getAttribute("href")).toBe(href);
-  expect(within(link).getByText(title)).toBeTruthy();
-  expect(within(link).getByText(note)).toBeTruthy();
-});
+  [
+    "squoosh",
+    "Open standard Squoosh",
+    "Use Squoosh in your browser without Agent-Native’s customization tools.",
+    "https://squoosh.app/",
+  ],
+  [
+    "actual-budget",
+    "Visit Actual Budget",
+    "Learn about Actual Budget on the project’s website.",
+    "https://actualbudget.org/",
+  ],
+  [
+    "lapce",
+    "Visit Lapce",
+    "Learn about Lapce on the project’s website.",
+    "https://lap.dev/lapce/",
+  ],
+  [
+    "handy",
+    "View source",
+    "Browse the source code for Handy on GitHub.",
+    "https://github.com/cjpais/Handy",
+  ],
+  [
+    "dbeaver",
+    "App only",
+    "Download DBeaver without Agent-Native’s customization tools.",
+    "https://dbeaver.io/download/",
+  ],
+] as const)(
+  "describes the publisher destination for %s",
+  async (id, title, note, href) => {
+    renderStore("iPhone", <StoreActions type="app" id={id} guide />);
+    fireEvent.click(screen.getByRole("link", { name: /^Get / }));
+    const menu = within(await screen.findByRole("dialog"));
+    expect(
+      menu.getByRole("button", { name: /Get via Agent-Native Recommended/ }),
+    ).toBeTruthy();
+    const link = menu.getByRole("link");
+    expect(link.getAttribute("href")).toBe(href);
+    expect(within(link).getByText(title)).toBeTruthy();
+    expect(within(link).getByText(note)).toBeTruthy();
+  },
+);
 
 it.each([false, true])(
   "offers the publisher before guide setup (price row %s)",

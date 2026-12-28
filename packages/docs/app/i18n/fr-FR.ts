@@ -4127,7 +4127,8 @@ const frFR = {
       "Personnalisez {{app}} et **ajoutez des fonctionnalités** en décrivant ce que vous voulez.",
     appOnly: "Application uniquement",
     standardWeb: "Ouvrir la version standard de {{app}}",
-    standardWebNote: "Utilisez {{app}} dans votre navigateur sans les outils de personnalisation d’Agent-Native.",
+    standardWebNote:
+      "Utilisez {{app}} dans votre navigateur sans les outils de personnalisation d’Agent-Native.",
     visitApp: "Visiter le site de {{app}}",
     visitAppNote: "Découvrez {{app}} sur le site du projet.",
     sourceNote: "Consultez le code source de {{app}} sur GitHub.",
