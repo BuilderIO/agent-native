@@ -286,6 +286,7 @@ describe("workspace provider OAuth", () => {
       vi.stubEnv("AGENT_NATIVE_WORKSPACE", "true");
       vi.stubEnv("APP_BASE_PATH", "/brain-2");
       resolveSecretMock.mockResolvedValue("test-only-oauth-client-value");
+      callbackMocks.listWorkspaceConnections.mockResolvedValue([]);
       callbackMocks.getSession.mockResolvedValue({ email });
       callbackMocks.getOrgContext.mockResolvedValue({
         orgId: "org-1",

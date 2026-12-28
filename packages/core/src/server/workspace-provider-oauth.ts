@@ -608,6 +608,32 @@ export async function handleWorkspaceProviderOAuthStart(
           maxAge: FLOW_TTL_SECONDS,
         },
       );
+      // A personal token is shared across apps. Keep existing permissions in
+      // the consent request, never in the requesting app's flow or grant.
+      let consentOptions = optionalScopes;
+      if (isPersonalProviderOAuth(providerId)) {
+        const accounts = await listWorkspaceConnections({
+          provider: providerId,
+        });
+        const held = accounts
+          .filter(
+            (account) =>
+              account.config.personalProviderOAuth === true &&
+              account.config.workspaceConnectionScope === "user" &&
+              account.ownerEmail.toLowerCase() ===
+                session.email.toLowerCase() &&
+              account.allowedUsers.some(
+                (user) => user.toLowerCase() === session.email.toLowerCase(),
+              ),
+          )
+          .flatMap((account) => account.scopes)
+          .filter((scope) => provider.oauth.scopes.includes(scope));
+        if (held.length)
+          consentOptions = mergeWorkspaceOAuthValues(
+            optionalScopes ?? [],
+            held,
+          );
+      }
       const authorizationUrl = buildWorkspaceProviderAuthorizationUrl({
         provider,
         clientId: providerId === "sigma" ? flow.sigmaOAuthClientId! : clientId!,
@@ -622,11 +648,11 @@ export async function handleWorkspaceProviderOAuthStart(
         ...(suiteProviders
           ? { suiteScopes: googleSuiteScopes(suiteProviders) }
           : {}),
-        ...(requestedScopes || optionalScopes
+        ...(requestedScopes || consentOptions
           ? {
               requestedScopes:
                 requestedScopes ?? defaultAuthorizationScopes(provider),
-              optionalScopes,
+              optionalScopes: consentOptions,
             }
           : {}),
         ...(providerId === "sigma"
@@ -964,6 +990,19 @@ export async function handleWorkspaceProviderOAuthCallback(
               }
             : {}),
         };
+        // Only retain permissions that the new token still holds for this
+        // exact account. Other apps' grants must not widen this app's grant.
+        const accountScopes =
+          personalGrant && existing
+            ? mergeWorkspaceOAuthValues(
+                scopes,
+                personalGrant.held.filter(
+                  (scope) =>
+                    existing.scopes.includes(scope) &&
+                    provider.oauth.scopes.includes(scope),
+                ),
+              )
+            : scopes;
         const connection = await upsertWorkspaceConnection({
           ...(existing ? { id: existing.id } : {}),
           provider: providerId,
@@ -971,7 +1010,7 @@ export async function handleWorkspaceProviderOAuthCallback(
           accountId,
           accountLabel: identity.label,
           status: googleGrant?.missingRequired ? "needs_reauth" : "connected",
-          scopes,
+          scopes: accountScopes,
           allowedApps:
             providerId === "sigma"
               ? preserveSigmaWorkspaceOAuthAppAccess(
@@ -2305,6 +2344,7 @@ function resolvePersonalGrant(
     flow.optionalScopes ?? [],
   );
   return {
+    held,
     scopes: held.filter((scope) => allowed.includes(scope)),
     missingRequired: required.some((scope) => !held.includes(scope)),
   };

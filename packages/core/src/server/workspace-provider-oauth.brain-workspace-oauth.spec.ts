@@ -226,6 +226,7 @@ describe("workspace OAuth consent", () => {
           accountId,
           allowedApps,
           allowedUsers: [email],
+          scopes: slackScopes,
         },
       ]);
       if (explicitGrant) {
@@ -357,6 +358,116 @@ describe("workspace OAuth consent", () => {
       expect.objectContaining({ connectionId, appId, scopes: requestedScopes }),
     );
   });
+
+  it.each([
+    {
+      provider: "zoom",
+      prior: zoomScopes,
+      requested: ["user:read:user", "meeting:write:meeting"],
+      declined: false,
+    },
+    {
+      provider: "zoom",
+      prior: ["user:read:user", "meeting:write:meeting"],
+      requested: zoomScopes,
+      declined: false,
+    },
+    {
+      provider: "zoom",
+      prior: ["user:read:user", "meeting:write:meeting"],
+      requested: zoomScopes,
+      declined: true,
+    },
+    {
+      provider: "slack",
+      prior: [...slackScopes, "search:read.public"],
+      requested: slackScopes,
+      declined: false,
+    },
+  ] as const)(
+    "keeps shared $provider consent separate from the requesting app (%#)",
+    async ({ provider, prior, requested, declined }) => {
+      const identity =
+        provider === "zoom"
+          ? "zoom-fixture-user"
+          : JSON.stringify(["T_FIXTURE", "U_FIXTURE"]);
+      const accountId = scopedOAuthAccountId(
+        provider,
+        email,
+        JSON.stringify([orgId, identity]),
+      );
+      const connectionId = "fixture-connection";
+      mocks.listWorkspaceConnections.mockResolvedValue([
+        {
+          id: connectionId,
+          accountId,
+          allowedApps: [],
+          allowedUsers: [email],
+          ownerEmail: email,
+          config: {
+            personalProviderOAuth: true,
+            workspaceConnectionScope: "user",
+          },
+          scopes: [...prior, "obsolete:permission"],
+        },
+        {
+          id: "other",
+          ownerEmail: otherEmail,
+          allowedUsers: [otherEmail],
+          config: {
+            personalProviderOAuth: true,
+            workspaceConnectionScope: "user",
+          },
+          scopes: ["meeting:write:meeting"],
+        },
+      ]);
+      const start = new URL(
+        `https://example.test${workspaceProviderOAuthPath(provider, "start")}`,
+      );
+      start.searchParams.set("appId", appId);
+      start.searchParams.set("scope", "user");
+      start.searchParams.set("requestedScopes", requested.join(" "));
+      const response = await handleWorkspaceProviderOAuthStart(
+        mockEvent(new Request(start)),
+        provider,
+      );
+      if (!(response instanceof Response))
+        throw new Error("Missing consent redirect");
+      const url = new URL(response.headers.get("location") ?? "");
+      const combined = [...new Set([...requested, ...prior])];
+      const consent =
+        provider === "zoom"
+          ? [
+              url.searchParams.get("scope"),
+              url.searchParams.get("optional_scope"),
+            ]
+              .filter(Boolean)
+              .join(" ")
+              .split(" ")
+          : url.searchParams.get("user_scope")?.split(",");
+      expect(consent).toEqual(combined);
+      const granted = declined ? [...requested] : combined;
+      if (provider === "zoom") {
+        fetchMock
+          .mockResolvedValueOnce(
+            Response.json({ ...fixture, scope: granted.join(" ") }),
+          )
+          .mockResolvedValueOnce(Response.json({ id: identity }));
+      } else {
+        fetchMock.mockResolvedValueOnce(Response.json(slackGrant(granted)));
+      }
+      await handleWorkspaceProviderOAuthCallback(
+        callbackEvent(provider, { requestedScopes: [...requested] }),
+        provider,
+      );
+      expect(mocks.upsertWorkspaceConnection).toHaveBeenCalledWith(
+        expect.objectContaining({ id: connectionId, scopes: granted }),
+      );
+      expect(mocks.upsertWorkspaceConnectionGrant).toHaveBeenCalledWith(
+        expect.objectContaining({ connectionId, appId, scopes: requested }),
+      );
+    },
+  );
 
   it("exchanges Zoom consent and saves the hosted-recording grant", async () => {
     fetchMock
