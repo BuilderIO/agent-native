@@ -565,6 +565,17 @@ it("grades Google Docs and WordCraft from the test of the two", () => {
   expect(originalScores.performance).toBe(scores[0]?.score);
   // oracle-change: The Google Docs page now takes WordCraft’s grade from its test against Google Docs.
   expect(rows.find((row) => row.app === "WordCraft")?.performance).toBe(100);
+  // The desktop test shares Google Docs with the WordCraft test.
+  for (const [app, score] of [
+    ["LibreOffice Writer", 73.7],
+    ["GenOffice Docs", 34.4],
+    ["ONLYOFFICE Document Editor", 14.2],
+  ] as const) {
+    expect(rows.find((row) => row.app === app)?.performance).toBeCloseTo(
+      score,
+      1,
+    );
+  }
 });
 
 // oracle-change: The long document has separate grades and leaves all four illustrated Word scores intact.
