@@ -12,9 +12,9 @@ import { works } from "../works";
 export const auditionAlternatives: AlternativesGuide = {
   slug: "audition",
   credits: [works.macleod],
-  lead: "**Check the levels before you send the mix.** SoundCraft turned our mono recording into a quieter stereo file.",
+  lead: "**For a podcast, you may only need to clean up a voice.** A full mix needs control over how several tracks sound together.",
   quickTake:
-    "**Audacity** for voice cleanup in podcasts and narration. **SoundCraft** for mixing already clean tracks. **Adobe Audition** for hard rescue work and OMF handoffs.",
+    "Use **Audacity** to remove steady noise from narration, **SoundCraft** to mix clean tracks and **Adobe Audition** for difficult repairs or OMF handoffs.",
   overview:
     "Audacity is the straightforward choice for recording, trimming and removing steady background noise. SoundCraft adds a Pro Tools-style mixer for clean tracks, though its makers still call it pre-alpha. **Keep Audition for hard audio repairs or teams trading Adobe projects.**",
   original: {
