@@ -265,8 +265,8 @@
       "t": "¿Una pieza conserva su forma al estirarla?"
     },
     "rev:librecad:story:stretch-dimensions.body": {
-      "h": "fd1fb6270c19",
-      "t": "**Estirar deformó nuestra pieza aunque la cota se actualizó.** Con los puntos de cota incluidos, la medida cambió de 37 a 47, pero los hombros rectos se convirtieron en pendientes.\n\nEn una prueba aparte, estiramos dos copias de un rectángulo de 100 mm hasta 120 mm. La etiqueta se quedó en 100 mm cuando dejamos su punto de referencia derecho fuera de la selección. Cuando incluimos ese punto, la etiqueta cambió a 120 mm. Ambas etiquetas se mantuvieron así después de volver a abrir los archivos."
+      "h": "4aee7aba5d13",
+      "t": "**Estirar deformó nuestra pieza aunque la cota se actualizó.** Con los puntos de cota incluidos, la medida cambió de 37 a 47, pero los hombros rectos se convirtieron en pendientes.\n\nIncluye el punto de referencia de la cota al estirar un dibujo. Estiramos dos rectángulos idénticos de 100 mm a 120 mm. La etiqueta se quedó en 100 mm en la copia donde dejamos el punto de referencia derecho fuera de la selección. En la otra copia lo incluimos y la etiqueta cambió a 120 mm. Ambas etiquetas se mantuvieron así después de volver a abrir los archivos."
     },
     "rev:librecad:story:stretch-dimensions.img[0].alt": {
       "h": "ff59c1498ae5",
