@@ -94,6 +94,15 @@ export const univerFilterRegion: StudyClip = {
   alt: "Univer Sheets fictional Regional sales table where the Region filter dropdown clears the selection and checks West only so Confirm leaves just the three West orders, then Select All and Confirm restore all nine orders",
 };
 
+export const univerOwnPage: StudyClip = {
+  src: "/store-preview/guides/univer/univer-in-your-own-page.mp4?v=de1cc0ba84",
+  poster:
+    "/store-preview/guides/univer/univer-in-your-own-page.webp?v=fc677f8a64",
+  width: 1280,
+  height: 800,
+  alt: "Univer Sheets 0.6.6 on loopback in a fictional Northwind Furniture quote page where changing Oak side chair quantity from 4 to 5 updates the live total to $3,360 and deposit to $1,008 beside the sheet, then undoing restores $3,140",
+};
+
 export const openWebuiBringChats: StudyClip = {
   src: "/store-preview/guides/open-webui/open-webui-bring-chats.mp4?v=ba0eb9a919",
   poster:
