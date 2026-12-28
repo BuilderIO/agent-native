@@ -848,11 +848,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2040, 1275],
     [2040, 1275],
   ],
-  figcraft: [
-    [1440, 900],
-    [1440, 900],
-    [1440, 900],
-  ],
   filmcraft: [
     [2400, 1285],
     [2200, 849],
@@ -1043,6 +1038,13 @@ export type Screenshot = { src: string; width: number; height: number };
 // /store-preview/apps. A version sets apart one whose credit is filed for the
 // Store, because our guides credit the same file themselves.
 const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
+  figcraft: [
+    {
+      src: "/store-preview/guides/figcraft/figcraft-cards-clip.webp",
+      width: 1280,
+      height: 800,
+    },
+  ],
   hex: [
     {
       src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",

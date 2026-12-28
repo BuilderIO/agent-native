@@ -26,6 +26,18 @@ function note(text: PictureNote, ...files: string[]) {
 
 credit(
   {
+    text: "Fog Mountains by Matt Bango",
+    href: "https://stocksnap.io/photo/fog-mountains-VPT6IXPXNV",
+    license: {
+      name: "CC0 1.0",
+      href: "https://creativecommons.org/publicdomain/zero/1.0/",
+    },
+  },
+  "/store-preview/apps/photocraft-clip.mp4",
+  "/store-preview/apps/photocraft-clip.webp",
+);
+credit(
+  {
     text: "Cathedral photograph by Wilfredo Rodríguez",
     href: "https://commons.wikimedia.org/wiki/File:Catedral_da_S%C3%A9_em_S%C3%A3o_Paulo.jpg",
     license: {

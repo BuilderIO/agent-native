@@ -151,11 +151,11 @@ const clips: Record<string, AppClip> = {
     alt: "PdfCraft's Organize pages view with six photo pages. The Point Montara page is dragged from second to third place, then back to second.",
   },
   photocraft: {
-    src: "/store-preview/apps/photocraft-clip.mp4?v=5fc14d4f3d",
-    poster: "/store-preview/apps/photocraft-clip.webp?v=9bf1ee51f7",
-    width: 1280,
-    height: 800,
-    alt: "Hokusai's great wave print in PhotoCraft. Dragging a point on the curve makes the print lighter, then darker, then it returns to the start.",
+    src: "/store-preview/apps/photocraft-clip.mp4?v=3313311a9d",
+    poster: "/store-preview/apps/photocraft-clip.webp?v=2b11d5d20a",
+    width: 680,
+    height: 648,
+    alt: "Two drags on the curve change the contrast of a mountain photo in PhotoCraft.",
   },
   pireel: {
     src: "/store-preview/apps/pireel-clip.mp4?v=0d124ddb5a",
