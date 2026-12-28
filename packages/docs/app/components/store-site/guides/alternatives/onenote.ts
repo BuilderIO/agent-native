@@ -129,7 +129,6 @@ export const onenoteAlternatives: AlternativesGuide = {
           "**You choose where to keep the folder.** Keep it on one computer or sync through Dropbox or iCloud without a NoteCraft account.",
         ],
         bad: [
-          "**Copying or cutting leaves tables behind.** When you paste a NoteCraft page somewhere else, its text arrives without the tables.",
           "**Handwriting can land in the wrong place.** Underlines and highlights can sit about two lines above their words.",
           "**Notebook export failed in Agent-Native.** The File menu froze and we couldn’t export a notebook when we tried.",
           "**NoteCraft’s makers call it an early version.** Two people sharing a notebook have to take turns editing, because NoteCraft can’t merge changes.",
