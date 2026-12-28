@@ -93,7 +93,7 @@ export const illustratorAlternatives: AlternativesGuide = {
           "**Your habits come with you**, down to many of the shortcuts. VectorCraft is only months old, so save as you go.",
         good: [
           "Try **opening the original .ai file** before asking for an SVG copy.",
-          "**The drawing tools cover more than outlines.** We traced a photo into editable shapes. In a separate test in VectorCraft 0.25.3 for the web, we reopened two artboards in one file and exported each separately as PNG and SVG.",
+          "**The drawing tools cover more than outlines.** We traced a photo into editable shapes. In VectorCraft 0.25.3 for the web, we also reopened two artboards in one file and exported each separately as PNG and SVG.",
         ],
         bad: [
           "**Going back to Illustrator is the weak spot.** VectorCraft can save .ai, but its makers don’t call that reliable yet.",
