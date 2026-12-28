@@ -37,7 +37,7 @@ export const premierePro: GuideData = {
         name: "Automatic captions",
         values: ["verified", "partial", "missing", "verified"],
         tested: [0],
-        note: "Premiere transcribed speech, but some words needed fixing. Kdenlive needs Python and a speech model, with no Python instructions for Mac. Shotcut offers a model download inside the app. FilmCraft needs the words from you, though later test builds add automatic captions.",
+        note: "Premiere transcribed speech, but some words needed fixing. Kdenlive needs Python 3 and a speech model. Shotcut offers a model download inside the app. FilmCraft needs the words from you, though later test builds add automatic captions.",
         sources: [
           "https://blog.frame.io/2021/09/20/adobe-premiere-pro-speech-to-text/",
           "https://docs.kdenlive.org/en/getting_started/configure_kdenlive/configuration_plugins.html",
@@ -50,7 +50,7 @@ export const premierePro: GuideData = {
         name: "Automatically isolating a person without a green screen",
         values: ["verified", "partial", "missing", "missing"],
         tested: [0],
-        note: "Premiere’s Object Mask outlined a person on one frame. We didn’t test tracking through the shot. Kdenlive’s needs Python and a separate download. FilmCraft has no such tool. We found no automatic cutout filter in Shotcut.",
+        note: "Premiere’s Object Mask outlined a person on one frame. We didn’t test tracking through the shot. Kdenlive needs Python 3 and an object detection model. FilmCraft has no such tool. We found no automatic cutout filter in Shotcut.",
         sources: [
           "https://helpx.adobe.com/premiere/desktop/add-video-effects/work-with-masks/object-masking.html",
           "https://docs.kdenlive.org/en/effects_and_filters/video_effects/alpha_mask_keying/object_mask.html",
