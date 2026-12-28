@@ -697,40 +697,40 @@
       "t": "Noch nicht testbar"
     },
     "orig:chatgpt:perf.summary": {
-      "h": "e98acd868e2d",
-      "t": "Wie schnell können Sie mit dem Tippen beginnen oder zwischen langen Unterhaltungen wechseln? Das deckt die Geschwindigkeitsnote ab. Sie sagt nichts darüber aus, wie lange die KI zum Antworten braucht. Der lokale Server von Open WebUI lief bereits, als wir Chrome starteten. Ihn von Grund auf zu starten, brachte die typische Wartezeit auf etwa fünfeinhalb Sekunden."
+      "h": "c156c9d7ca94",
+      "t": "Wie schnell können Sie mit dem Tippen beginnen, zwischen langen Unterhaltungen wechseln oder einen langen Bericht einfügen? Das deckt die Geschwindigkeitsnote ab. Sie sagt nichts darüber aus, wie lange die KI zum Antworten braucht. Der lokale Server von Open WebUI lief bereits, als wir Chrome starteten. Ihn von Grund auf zu starten, brachte die typische Wartezeit auf etwa fünfeinhalb Sekunden."
     },
     "orig:chatgpt:perf.scope": {
-      "h": "d63962c323e7",
-      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+      "h": "6364826f3d75",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. und 28. Dezember 2026"
     },
     "orig:chatgpt:perf.method": {
-      "h": "64d74b50cdbf",
-      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abwechselnd getestet, beginnend mit Open WebUI. Wir haben die Zeit vom Start gemessen, bis der Composer ein Zeichen akzeptierte. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, als die letzte Zeile erschien. Wir haben dieselben synthetischen Unterhaltungen auf einem Mac verwendet und die mittlere Zeit aus drei Läufen genommen."
+      "h": "5e37fef19fed",
+      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abwechselnd getestet, beginnend mit Open WebUI. Wir haben die Zeit vom Start gemessen, bis der Composer ein Zeichen akzeptierte. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, als die letzte Zeile erschien. Wir haben dieselben synthetischen Unterhaltungen auf einem Mac verwendet und die mittlere Zeit aus drei Läufen genommen. Am 28. Dezember maßen wir drei weitere Aufgaben auf einem M4-Mac mit 16 GB Arbeitsspeicher und macOS 26.7, abwechselnd mit Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8. Bei 2.000 gespeicherten Chats maßen wir den Start, bis ein getippter Buchstabe und die Chatliste zu sehen waren. Dann fügten wir einen Bericht mit 30.000 Zeilen in das Nachrichtenfeld ein und ersetzten diesen Entwurf durch einen anderen Bericht mit 30.000 Zeilen. Jeden Entwurf prüften wir vollständig. Open WebUI war schneller beim Öffnen eines langen Chats, beim Wechseln zwischen Chats und beim Öffnen mit sichtbarer Chatliste. Jan war schneller beim Starten und Tippen, beim Einfügen und beim Ersetzen."
     },
     "orig:chatgpt:perf.limits": {
-      "h": "c39a3f81cd87",
-      "t": "Der separate Start von Open WebUI mit gestopptem Server dauerte 5,4 bis 6,6 Sekunden. Er zählt nicht für die Note. Dieser Test mit gespeicherten Chats schloss ChatGPT und Gemini aus."
+      "h": "5758fe8b7bfd",
+      "t": "Der separate Start von Open WebUI mit gestopptem Server dauerte 5,4 bis 6,6 Sekunden. Er zählt nicht für die Note. Der Test mit Jan schloss ChatGPT und Gemini aus."
     },
     "cmp:chatgpt:trial.scope": {
-      "h": "d63962c323e7",
-      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. Dezember 2026"
+      "h": "6364826f3d75",
+      "t": "Median von drei Durchgängen pro Aufgabe · Mac · 27. und 28. Dezember 2026"
     },
     "cmp:chatgpt:trial.summary": {
-      "h": "e98acd868e2d",
-      "t": "Wie schnell können Sie mit dem Tippen beginnen oder zwischen langen Unterhaltungen wechseln? Das deckt die Geschwindigkeitsnote ab. Sie sagt nichts darüber aus, wie lange die KI zum Antworten braucht. Der lokale Server von Open WebUI lief bereits, als wir Chrome starteten. Ihn von Grund auf zu starten, brachte die typische Wartezeit auf etwa fünfeinhalb Sekunden."
+      "h": "c156c9d7ca94",
+      "t": "Wie schnell können Sie mit dem Tippen beginnen, zwischen langen Unterhaltungen wechseln oder einen langen Bericht einfügen? Das deckt die Geschwindigkeitsnote ab. Sie sagt nichts darüber aus, wie lange die KI zum Antworten braucht. Der lokale Server von Open WebUI lief bereits, als wir Chrome starteten. Ihn von Grund auf zu starten, brachte die typische Wartezeit auf etwa fünfeinhalb Sekunden."
     },
     "cmp:chatgpt:trial.method": {
-      "h": "ae19b67cb4e7",
-      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abwechselnd getestet, beginnend mit Open WebUI. Wir haben die Zeit vom Start gemessen, bis der Composer ein Zeichen akzeptierte. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, als die letzte Zeile erschien. Wir haben dieselben synthetischen Unterhaltungen auf einem Mac verwendet und die mittlere Zeit aus drei Läufen genommen. Der separate Start von Open WebUI mit gestopptem Server dauerte 5,4 bis 6,6 Sekunden. Er zählt nicht zur Note. Dieser Test mit gespeicherten Chats schloss ChatGPT und Gemini aus."
+      "h": "20e5b2becff0",
+      "t": "Auf einem M4 Mac mit macOS 27.2.1 haben wir Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8 auf dem Desktop abwechselnd getestet, beginnend mit Open WebUI. Wir haben die Zeit vom Start gemessen, bis der Composer ein Zeichen akzeptierte. Aus einer Bibliothek mit 2.000 Chats haben wir einen Chat mit 600 Nachrichten und 300 Tabellen geöffnet und dann zu einem anderen mit 300 Codeblöcken und einer Tabelle mit 512 Zeilen gewechselt. Bei jedem Chat haben wir gestoppt, als die letzte Zeile erschien. Wir haben dieselben synthetischen Unterhaltungen auf einem Mac verwendet und die mittlere Zeit aus drei Läufen genommen. Am 28. Dezember maßen wir drei weitere Aufgaben auf einem M4-Mac mit 16 GB Arbeitsspeicher und macOS 26.7, abwechselnd mit Open WebUI 0.14.3 in Chrome 161 und Jan 0.8.8. Bei 2.000 gespeicherten Chats maßen wir den Start, bis ein getippter Buchstabe und die Chatliste zu sehen waren. Dann fügten wir einen Bericht mit 30.000 Zeilen in das Nachrichtenfeld ein und ersetzten diesen Entwurf durch einen anderen Bericht mit 30.000 Zeilen. Jeden Entwurf prüften wir vollständig. Open WebUI war schneller beim Öffnen eines langen Chats, beim Wechseln zwischen Chats und beim Öffnen mit sichtbarer Chatliste. Jan war schneller beim Starten und Tippen, beim Einfügen und beim Ersetzen. Der separate Start von Open WebUI mit gestopptem Server dauerte 5,4 bis 6,6 Sekunden. Er zählt nicht zur Note. Der Test mit Jan schloss ChatGPT und Gemini aus."
     },
     "cmp:chatgpt:trial.gn[Open WebUI]": {
       "h": "63589b14e41c",
       "t": "Der lokale Server lief bereits. Diese Zeiten messen die Oberfläche, nicht KI-Antworten."
     },
     "cmp:chatgpt:trial.gn[Jan]": {
-      "h": "46a8bc8c0c5c",
-      "t": "Die Note von Jan deckt den Start und das Öffnen gespeicherter Chats ab. Sie schließt die Wartezeit auf eine KI-Antwort aus."
+      "h": "90b3c2f04569",
+      "t": "Die Note von Jan deckt den Start, das Öffnen gespeicherter Chats und das Bearbeiten langer Entwürfe ab. Sie schließt die Wartezeit auf eine KI-Antwort aus."
     },
     "orig:chatgpt:perf.evidence": {
       "h": "807d499e54d6",

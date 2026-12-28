@@ -697,40 +697,40 @@
       "t": "Todavía no se puede probar"
     },
     "orig:chatgpt:perf.summary": {
-      "h": "e98acd868e2d",
-      "t": "¿En cuánto tiempo puedes empezar a escribir o cambiar entre conversaciones largas? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciarlo desde cero llevó la espera típica a aproximadamente cinco segundos y medio."
+      "h": "c156c9d7ca94",
+      "t": "¿En cuánto tiempo puedes empezar a escribir, cambiar entre conversaciones largas o pegar un informe largo? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciarlo desde cero llevó la espera típica a aproximadamente cinco segundos y medio."
     },
     "orig:chatgpt:perf.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
+      "h": "6364826f3d75",
+      "t": "Mediana de tres rondas por tarea · Mac · 27 y 28 de diciembre de 2026"
     },
     "orig:chatgpt:perf.method": {
-      "h": "64d74b50cdbf",
-      "t": "En un Mac M4 con macOS 27.2.1 alternamos Open WebUI 0.14.3 en Chrome 161 y Jan 0.8.8 en el escritorio, empezando por Open WebUI. Cronometramos la apertura hasta que el cuadro de composición aceptó un carácter. De una biblioteca de 2,000 chats abrimos un chat de 600 mensajes con 300 tablas, y luego cambiamos a otro con 300 bloques de código y una tabla de 512 filas. Para cada chat paramos cuando apareció su última línea. Usamos las mismas conversaciones sintéticas en un Mac y tomamos el tiempo intermedio de tres ejecuciones."
+      "h": "5e37fef19fed",
+      "t": "En un Mac M4 con macOS 27.2.1 alternamos Open WebUI 0.14.3 en Chrome 161 y Jan 0.8.8 en el escritorio, empezando por Open WebUI. Cronometramos la apertura hasta que el cuadro de composición aceptó un carácter. De una biblioteca de 2,000 chats abrimos un chat de 600 mensajes con 300 tablas, y luego cambiamos a otro con 300 bloques de código y una tabla de 512 filas. Para cada chat paramos cuando apareció su última línea. Usamos las mismas conversaciones sintéticas en un Mac y tomamos el tiempo intermedio de tres ejecuciones. El 28 de diciembre cronometramos tres tareas más en un Mac M4 con 16 GB de memoria y macOS 26.7, alternando Open WebUI 0.14.3 en Chrome 161 y Jan 0.8.8. Con 2.000 chats guardados, medimos desde el arranque hasta que se veían una letra escrita y la lista de chats. Después pegamos un informe de 30.000 filas en el cuadro de mensaje y sustituimos ese borrador por otro informe de 30.000 filas. Comprobamos cada borrador completo. Open WebUI fue más rápido al abrir un chat largo, al cambiar de chat y al abrir con la lista de chats visible. Jan fue más rápido al arrancar y escribir, al pegar y al sustituir."
     },
     "orig:chatgpt:perf.limits": {
-      "h": "c39a3f81cd87",
-      "t": "El inicio independiente de Open WebUI, con el servidor detenido, tardó de 5.4 a 6.6 segundos. No cuenta para la nota. Esta prueba de chats guardados excluyó a ChatGPT y Gemini."
+      "h": "5758fe8b7bfd",
+      "t": "El inicio independiente de Open WebUI, con el servidor detenido, tardó de 5.4 a 6.6 segundos. No cuenta para la nota. La prueba con Jan excluyó a ChatGPT y Gemini."
     },
     "cmp:chatgpt:trial.scope": {
-      "h": "d63962c323e7",
-      "t": "Mediana de tres rondas por tarea · Mac · 27 de diciembre de 2026"
+      "h": "6364826f3d75",
+      "t": "Mediana de tres rondas por tarea · Mac · 27 y 28 de diciembre de 2026"
     },
     "cmp:chatgpt:trial.summary": {
-      "h": "e98acd868e2d",
-      "t": "¿En cuánto tiempo puedes empezar a escribir o cambiar entre conversaciones largas? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciarlo desde cero llevó la espera típica a aproximadamente cinco segundos y medio."
+      "h": "c156c9d7ca94",
+      "t": "¿En cuánto tiempo puedes empezar a escribir, cambiar entre conversaciones largas o pegar un informe largo? Eso es lo que cubre la nota de velocidad. No dice nada sobre cuánto tarda la IA en responder. El servidor local de Open WebUI ya estaba en funcionamiento cuando abrimos Chrome. Iniciarlo desde cero llevó la espera típica a aproximadamente cinco segundos y medio."
     },
     "cmp:chatgpt:trial.method": {
-      "h": "ae19b67cb4e7",
-      "t": "En un Mac M4 con macOS 27.2.1 alternamos Open WebUI 0.14.3 en Chrome 161 y Jan 0.8.8 en el escritorio, empezando por Open WebUI. Cronometramos la apertura hasta que el cuadro de composición aceptó un carácter. De una biblioteca de 2,000 chats abrimos un chat de 600 mensajes con 300 tablas, y luego cambiamos a otro con 300 bloques de código y una tabla de 512 filas. Para cada chat paramos cuando apareció su última línea. Usamos las mismas conversaciones sintéticas en un Mac y tomamos el tiempo intermedio de tres ejecuciones. La apertura separada de Open WebUI con el servidor detenido tardó de 5.4 a 6.6 segundos. No cuenta para la nota. Esta prueba con chats guardados excluyó a ChatGPT y Gemini."
+      "h": "20e5b2becff0",
+      "t": "En un Mac M4 con macOS 27.2.1 alternamos Open WebUI 0.14.3 en Chrome 161 y Jan 0.8.8 en el escritorio, empezando por Open WebUI. Cronometramos la apertura hasta que el cuadro de composición aceptó un carácter. De una biblioteca de 2,000 chats abrimos un chat de 600 mensajes con 300 tablas, y luego cambiamos a otro con 300 bloques de código y una tabla de 512 filas. Para cada chat paramos cuando apareció su última línea. Usamos las mismas conversaciones sintéticas en un Mac y tomamos el tiempo intermedio de tres ejecuciones. El 28 de diciembre cronometramos tres tareas más en un Mac M4 con 16 GB de memoria y macOS 26.7, alternando Open WebUI 0.14.3 en Chrome 161 y Jan 0.8.8. Con 2.000 chats guardados, medimos desde el arranque hasta que se veían una letra escrita y la lista de chats. Después pegamos un informe de 30.000 filas en el cuadro de mensaje y sustituimos ese borrador por otro informe de 30.000 filas. Comprobamos cada borrador completo. Open WebUI fue más rápido al abrir un chat largo, al cambiar de chat y al abrir con la lista de chats visible. Jan fue más rápido al arrancar y escribir, al pegar y al sustituir. La apertura separada de Open WebUI con el servidor detenido tardó de 5.4 a 6.6 segundos. No cuenta para la nota. La prueba con Jan excluyó a ChatGPT y Gemini."
     },
     "cmp:chatgpt:trial.gn[Open WebUI]": {
       "h": "63589b14e41c",
       "t": "El servidor local ya estaba en funcionamiento. Estos tiempos miden la interfaz, no las respuestas de la IA."
     },
     "cmp:chatgpt:trial.gn[Jan]": {
-      "h": "46a8bc8c0c5c",
-      "t": "La nota de Jan cubre el arranque y la apertura de chats guardados. Excluye la espera de una respuesta de la IA."
+      "h": "90b3c2f04569",
+      "t": "La nota de Jan cubre el arranque, la apertura de chats guardados y la edición de borradores largos. Excluye la espera de una respuesta de la IA."
     },
     "orig:chatgpt:perf.evidence": {
       "h": "807d499e54d6",
