@@ -503,6 +503,10 @@
     "rev:deckcraft:perf": {
       "h": "490015143c5a",
       "t": "**PowerPoint 只需几秒就能把 465 张幻灯片存为 PDF，而 DeckCraft 网页版需要将近四分钟。** DeckCraft 复制全部幻灯片的用时约为 PowerPoint 的五分之一。PowerPoint 打开演示文稿大约快一秒。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "DeckCraft 网页版编辑器里 Northern Lights 标题页显示为一行，放大标题会把标题挤到幻灯片和缩略图中都变成两行，然后撤销恢复单行标题"
     }
   }
 }

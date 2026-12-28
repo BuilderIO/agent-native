@@ -503,6 +503,10 @@
     "rev:deckcraft:perf": {
       "h": "490015143c5a",
       "t": "**O PowerPoint salva uma apresentação de 465 slides como PDF em poucos segundos, enquanto a edição web do DeckCraft precisa de quase quatro minutos.** O DeckCraft duplica todos os slides em cerca de um quinto do tempo de que o PowerPoint precisa. O PowerPoint abre a apresentação cerca de um segundo antes."
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "O editor web do DeckCraft mostrando o slide de título Northern Lights em uma linha onde ampliar o título empurra o cabeçalho para duas linhas na lâmina e na miniatura, e desfazer restaura o cabeçalho em uma linha"
     }
   }
 }
