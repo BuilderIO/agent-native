@@ -462,8 +462,8 @@
       "t": "Imagen de Freefall: nuestra prueba en Linux con datos inventados, diciembre de 2026."
     },
     "alt:openai-skydive:cred[1].text": {
-      "h": "6df42f49c522",
-      "t": "Imagen de Opensky: nuestra prueba en Linux con datos inventados, diciembre de 2026."
+      "h": "7f0e78e368ee",
+      "t": "Imágenes de Opensky: nuestra prueba en Linux y una demo separada en Mac con comandos integrados, ambas con datos inventados, Dec 2026."
     },
     "alt:openai-skydive:cred[2].text": {
       "h": "8be14a331fb4",
@@ -724,6 +724,14 @@
     "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
       "h": "0105bd477764",
       "t": "Sin versión para Linux"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].alt": {
+      "h": "134819433a28",
+      "t": "En una demo separada en Mac en un formulario ficticio Maple Bakery, los comandos integrados de Opensky muestran Done mientras la nota de entrega dice Ring the bell y los eventos de página registran save #1, sin ningún modelo de IA conectado"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].caption": {
+      "h": "2e0d4b932bc4",
+      "t": "En una demo separada en Mac, los comandos integrados de Opensky escribieron ‘Ring the bell’ y pulsaron Enter. La nota sobrevivió a una recarga. No se ejecutó ningún modelo de IA."
     }
   }
 }

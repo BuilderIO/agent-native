@@ -462,8 +462,8 @@
       "t": "Freefall の画像。Dec 2026 の、作ったデータを使った私たちの Linux テストです。"
     },
     "alt:openai-skydive:cred[1].text": {
-      "h": "6df42f49c522",
-      "t": "Opensky の画像。Dec 2026 の、作ったデータを使った私たちの Linux テストです。"
+      "h": "7f0e78e368ee",
+      "t": "Opensky の画像：Linux テストと組み込みコマンドの別途 Mac デモ、いずれも架空データ、2026 年 12 月。"
     },
     "alt:openai-skydive:cred[2].text": {
       "h": "8be14a331fb4",
@@ -724,6 +724,14 @@
     "cmp:openai-skydive:row:spreadsheet-edit.reasons.why[0]": {
       "h": "0105bd477764",
       "t": "Linux 版の記載なし"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].alt": {
+      "h": "134819433a28",
+      "t": "架空の Maple Bakery フォームでの別途 Mac デモで、Opensky の組み込みコマンドが Done を表示し、配送メモには Ring the bell とあり、ページイベントには save #1 が記録されており、AI モデルは接続されていません"
+    },
+    "alt:openai-skydive:app:opensky.slides[1].caption": {
+      "h": "2e0d4b932bc4",
+      "t": "別途 Mac デモで、Opensky の組み込みコマンドが ‘Ring the bell’ と入力して Enter を押しました。メモは再読み込み後も残りました。AI モデルは実行されませんでした。"
     }
   }
 }
