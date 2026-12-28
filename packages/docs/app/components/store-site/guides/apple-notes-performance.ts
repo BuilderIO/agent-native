@@ -1,19 +1,19 @@
 import type { Trial } from "../store-fieldwork";
 
 const summary =
-  "**Apple Notes opened a note of about 176,000 words in 0.14 seconds.** Memos took 0.79 seconds and AFFiNE took 18.3. Pasting was quickest in Memos and slowest in AFFiNE, by minutes. Finding one word was fast in Apple Notes and Memos and slower in AFFiNE. Shorter notes may feel much closer.";
+  "**Apple Notes opened a note of about 176,000 words in 0.14 seconds.** Memos took 0.79 seconds and AFFiNE took 18.3. Pasting and saving was quickest in Memos and slowest in AFFiNE, by minutes. Finding one word was fast in Apple Notes and Memos and slower in AFFiNE. Shorter notes may feel much closer.";
 const method =
-  "We timed Apple Notes 4.13, AFFiNE 0.27.4 and Memos 26.11.3 on December 26, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Each app got the same made-up Markdown guide of about 176,000 words. We ran each job three times, rotated which app went first and used the middle time. The first tenth of a second behind the fastest app costs no points. We took pictures back to back. The median gap was 19 milliseconds for Apple Notes, 22 for AFFiNE and 28 for Memos.";
+  "We timed Apple Notes 4.13, AFFiNE 0.27.4 and Memos 26.11.3 on December 26, 2026, on the same Mac mini (M4, 10 cores, 16 GB of memory, macOS 26.6.2). Each app got the same made-up Markdown guide of about 176,000 words. We ran each job three times, rotated which app went first and used the middle time. The first tenth of a second behind the fastest app costs no points. We took pictures back to back. The median gap was 19 milliseconds for Apple Notes, 22 for AFFiNE and 28 for Memos. We timed pasting again for Apple Notes and Memos on December 27 on another Mac mini (M4, 16 GB of memory, macOS 26.7.4), alternating which app went first. This time we counted saving. AFFiNE’s paste time is from December 26.";
 const limits =
-  "We pasted into a blank note and waited for the last line to appear. Apple Notes kept the Markdown symbols as text. AFFiNE turned the text into formatted blocks. Memos showed lists and checkboxes in its editor before we clicked Save. Saving was outside the clock. To open the saved note we clicked it in the list and waited for the first screen of text. For search we entered a word that appeared just once, in the last line. After early untimed tries we settled on waiting for both the line and a confirmed match. We stopped at the first correct picture that stayed still for 0.2 seconds, excluding that wait. Apple Notes stored its notes on the Mac. Memos ran on the same Mac in Chrome 159.0.8154.113. An administrator raised its limit per memo from 8 to 1,024 KiB to fit our 933 KiB guide. Memos has no search inside a note, so we used Chrome’s. AFFiNE ran offline behind a proxy that refused connections. It crashed every time we quit it offline, after timing ended. We reopened each saved guide and saw its first and last lines. We found no lost work.";
+  "We pasted into a blank note and waited for the last line to appear. Apple Notes kept the Markdown symbols as text. AFFiNE turned the text into formatted blocks. Memos showed lists and checkboxes in its editor before we clicked Save. Apple Notes and AFFiNE save on their own, so their time ends when the last line appears. For Memos we added the time from the click on Save until the saved memo was on screen and stored in full. Our script needed about 0.4 seconds between the paste and that click. Memos was idle then, so we left that out. If we counted it, Memos would take 1.10 seconds and Apple Notes would score 99.7, an A. To open the saved note we clicked it in the list and waited for the first screen of text. For search we entered a word that appeared just once, in the last line. After early untimed tries we settled on waiting for both the line and a confirmed match. We stopped at the first correct picture that stayed still for 0.2 seconds, excluding that wait. Apple Notes stored its notes on the Mac. Memos ran on the same Mac in Chrome 159.0.8154.113. An administrator raised its limit per memo from 8 to 1,024 KiB to fit our 933 KiB guide. Memos has no search inside a note, so we used Chrome’s. AFFiNE ran offline behind a proxy that refused connections. It crashed every time we quit it offline, after timing ended. We reopened each saved guide and saw its first and last lines. We found no lost work.";
 
 export const appleNotesTrial: Trial = {
   fullGroup: true,
   gradeNotes: {
     "Apple Notes":
-      "Close call: Apple Notes scored 75.6, just above the 75 needed for a B, so a few hundredths of a second either way could make it a C.",
+      "Close call: Apple Notes scored 88.7, and an A needs 90. Leaving out one paste round at a time gives 88.3 to 90.1.",
     Memos:
-      "Memos has no search inside a note, so its find time used Chrome’s search. Its paste time stops before Save.",
+      "Memos has no search inside a note, so its find time used Chrome’s search. Its paste time includes saving.",
     AFFiNE:
       "AFFiNE turns the pasted text into formatted blocks. It crashed every time we quit it offline, but no work was lost on reopening.",
   },
@@ -27,8 +27,8 @@ export const appleNotesTrial: Trial = {
       app: "Apple Notes",
       tasks: [
         {
-          task: "Paste about 176,000 words",
-          ms: [1116.4, 1167.9, 1178.8],
+          task: "Paste about 176,000 words and save",
+          ms: [1174.6, 1213.7, 1205.4],
           rounds: [1, 2, 3],
         },
         {
@@ -47,7 +47,7 @@ export const appleNotesTrial: Trial = {
       app: "AFFiNE",
       tasks: [
         {
-          task: "Paste about 176,000 words",
+          task: "Paste about 176,000 words and save",
           ms: [291226.5, 289329.4, 290780.9],
           rounds: [1, 2, 3],
         },
@@ -67,8 +67,8 @@ export const appleNotesTrial: Trial = {
       app: "Memos",
       tasks: [
         {
-          task: "Paste about 176,000 words",
-          ms: [413.4, 401.8, 404.5],
+          task: "Paste about 176,000 words and save",
+          ms: [802.7, 741.9, 724.8],
           rounds: [1, 2, 3],
         },
         {
@@ -91,6 +91,6 @@ export const appleNotesPerformance = {
   method,
   limits,
   scope:
-    "Median times for one note of about 176,000 words, three rounds per app · December 26, 2026",
+    "Median times for one note of about 176,000 words, three rounds per app · December 26 and 27, 2026",
   evidence: "How we timed it, and every run",
 };
