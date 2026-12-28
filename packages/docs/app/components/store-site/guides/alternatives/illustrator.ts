@@ -340,7 +340,7 @@ export const illustratorAlternatives: AlternativesGuide = {
         },
       ],
       caption:
-        "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. VectorCraft’s .ai support comes from its documentation.",
+        "The VectorCraft and SVG-Edit counts cover 20 published drawings exported from Illustrator as SVG. Each drawing had to look right in the editor and back in Illustrator, with our change intact. We tested one .ai file separately in VectorCraft. We didn’t try saving it back to .ai.",
     },
     body: "Once an effect flattens into a plain shape on import, its original settings can’t be edited again.\n\nIn VectorCraft, pink boxes behind text and fine lines across solid map areas were the most common SVG failures.\n\nIn SVG-Edit, missing fonts change how text looks; outlining logo lettering in Illustrator preserves the shapes, though outlined text can no longer be retyped.",
     evidence: {
