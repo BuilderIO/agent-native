@@ -160,10 +160,6 @@
       "h": "004ea8d7199a",
       "t": "Todoist 用起来更省事。你可以直接列出待办事项，不必猜测每项任务要花多久；但要为任务设置时长，需要 Pro。"
     },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "Super Productivity 网页版的 Today 视图里有三个虚构任务，预估合计约九小时，把 Order supplies 安排到明天会将其移除，留下约七小时的两个任务，然后从 Inbox 安排回今天恢复约九小时的三个任务"
-    },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
       "t": "按小时计费的话，它有用吗？"
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Super Productivity 20.4.0WB 网页应用，运行于 Linux，2026 年 12 月 27 日。Today 界面顶部的原始裁图。在离线状态下打开 Settings 时，裁图下方出现了 NG0750 错误，因此未显示 Focus mode 和 Schedule。"
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Super Productivity 的 Today 列表中，在 Sketch garden layout 上启动实时计时器后，Working today 会涨到对照 30m 预估的 1m，然后暂停并把 Time Spent 重置为 0m 恢复初始视图"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "Super Productivity 网页版 20.4.0WB 里有两个虚构的 Today 任务，Settings、Plugins 和 Integrations 列出了包括 GitHub Issues 在内的问题提供商插件且均未连接，然后 Today 回到初始列表"
@@ -515,6 +507,10 @@
     "rev:super-productivity:quickTake": {
       "h": "c961dd2715f8",
       "t": "需要手机同步，请从开发者处获取 **Super Productivity**。Agent-Native 版本只把任务留在一台电脑上。"
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity 显示今天还有三项任务，预计还需约九小时。"
     }
   }
 }

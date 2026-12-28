@@ -160,10 +160,6 @@
       "h": "004ea8d7199a",
       "t": "يتطلب Todoist جهدًا أقل. يمكنك تدوين المواعيد المستحقة من دون تخمين المدة اللازمة، لكن تحديد مدة للمهام فيه يتطلب اشتراك Pro."
     },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "عرض اليوم في تطبيق Super Productivity على الويب مع ثلاث مهام خيالية مجموع تقديرها نحو تسع ساعات حيث تؤدي جدولة Order supplies للغد إلى إزالتها تاركة مهمتين بنحو سبع ساعات، ثم تعيد جدولتها لليوم من Inbox ثلاث مهام بنحو تسع ساعات"
-    },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
       "t": "هل يفيدك إذا كنت تحاسب بالساعة؟"
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "تطبيق ويب Super Productivity 20.4.0WB على Linux، 27 ديسمبر 2026. قص أصلي لأعلى شاشة Today. أدى فتح Settings دون اتصال إلى خطأ NG0750 أسفل القص، لذا لا يظهر Focus mode وSchedule."
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "قائمة Super Productivity اليوم حيث يؤدي بدء المؤقت المباشر على Sketch garden layout إلى التشغيل حتى يصل Working today إلى 1m مقابل تقديره 30m، ثم تعيد الإيقاف المؤقت وإعادة ضبط Time Spent إلى 0m العرض البدئي"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "تطبيق Super Productivity على الويب 20.4.0WB مع مهمتين خياليتين لليوم حيث تُدرج Settings ثم Plugins ثم Integrations إضافات موفر المشكلات بما فيها GitHub Issues دون توصيل أي منها، ثم يعيد Today قائمة البداية"
@@ -515,6 +507,10 @@
     "rev:super-productivity:quickTake": {
       "h": "c961dd2715f8",
       "t": "للمزامنة مع الهاتف، احصل على **Super Productivity** من صانعها. تحتفظ نسخة Agent-Native بالمهام على حاسوب واحد."
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "يعرض Super Productivity ثلاث مهام يتبقى لإنجازها اليوم نحو تسع ساعات من العمل."
     }
   }
 }

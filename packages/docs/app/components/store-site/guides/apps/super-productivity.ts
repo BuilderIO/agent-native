@@ -1,8 +1,6 @@
 import {
   clipSlide,
-  superProductivityPlanDay,
   superProductivityPriority,
-  superProductivityTrackTime,
   superProductivityIntegrationsFocus,
 } from "../clips";
 import { localTasksPerformance } from "../todoist-performance";
@@ -115,8 +113,18 @@ export const superProductivity: AppGuide = {
             "Todoist asks for less. You can list what’s due without guessing how long it takes, but giving tasks a length there needs Pro.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Super Productivity",
+              src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day.webp?v=99e11de807",
+              alt: "Super Productivity shows three tasks with about nine hours of work remaining today.",
+              width: 1280,
+              height: 800,
+            },
+          ],
+        },
       ],
-      clip: superProductivityPlanDay,
     },
     {
       kind: "story",
@@ -145,7 +153,6 @@ export const superProductivity: AppGuide = {
           ],
         },
       ],
-      clip: superProductivityTrackTime,
       credit: [
         "Super Productivity 20.4.0WB web app on Linux, December 27, 2026. Native crop of the top of the Today screen. Opening Settings offline raised an NG0750 error below the crop, so Focus mode and Schedule are not shown.",
       ],

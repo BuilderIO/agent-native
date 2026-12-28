@@ -193,8 +193,8 @@
       "t": "Agent-Native का वैकल्पिक Compress multiple images मॉड कई JPEG को एक ZIP में या अलग-अलग सेव करता है और मूल फ़ाइलों को नहीं बदलता। पारदर्शी लोगो एक-एक करके एक्सपोर्ट करें, या WebP और PNG फ़ाइलों के मुफ़्त लोकल बैच के लिए MAZANOKE आज़माएँ।"
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Squoosh का लैंडिंग पेज, तीन फ़ोटो डाले गए, बैच शीट उन्हें 2.06 MB से 558 kB तक कंप्रेस कर रही है और परिणामों पर रुकी हुई है, फिर वापस लैंडिंग पेज पर बंद हो रही है।"
+      "h": "1a3fdbff7293",
+      "t": "Squoosh ने तीन फ़ोटो का कुल आकार 2.06 MB से घटाकर 558 kB कर दिया।"
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ffc31b392290",
       "t": "Squoosh के साथ Matterhorn फ़ोटो Quality 75 और 100 kB पर, जहाँ Limit size 200 kB सेट करके Fit दबाने से Quality 191 kB पर 86 हो जाती है और तुलना हैंडल खींचने से संकुचित पक्ष दिखता है, फिर Quality 75 बहाल करने से शुरुआत वापस आ जाती है"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "30399e9c21c0",
-      "t": "Squoosh Batch कार्यक्षेत्र के साथ उसके दो अंतर्निहित डेमो JPEG panda-photo.jpg और artwork-scan.jpg जहाँ बैच सूची 5.71 MB से 1.25 MB हो जाती है, Compare खोलकर लौटने पर परिणाम बने रहते हैं, फिर Save all JPEGs क्लिक करने से वे डाउनलोड होते हैं, इससे पहले कि कार्यक्षेत्र वापस आए"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

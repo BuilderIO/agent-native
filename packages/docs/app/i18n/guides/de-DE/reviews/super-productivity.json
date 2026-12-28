@@ -160,10 +160,6 @@
       "h": "004ea8d7199a",
       "t": "Todoist verlangt weniger Aufwand. Sie können Fälliges auflisten, ohne zu schätzen, wie lange es dauert. Aufgaben dort mit einer Dauer zu versehen, erfordert jedoch Pro."
     },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "Die Heute-Ansicht der Super-Productivity-Webapp mit drei fiktiven Aufgaben von zusammen etwa neun Stunden Schätzung, bei der das Planen von Order supplies für morgen es entfernt und zwei Aufgaben mit etwa sieben Stunden lässt und das Planen für heute aus dem Posteingang dann drei Aufgaben mit etwa neun Stunden wiederherstellt"
-    },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
       "t": "Ist die App nützlich, wenn du nach Stunden abrechnest?"
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Web-App von Super Productivity 20.4.0WB unter Linux, 27. Dezember 2026. Nativer Ausschnitt vom oberen Teil des Today-Bildschirms. Das Öffnen der Settings im Offline-Modus löste unterhalb des Ausschnitts einen NG0750-Fehler aus, sodass Focus mode und Schedule nicht angezeigt werden."
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Die Heute-Liste von Super Productivity, bei der der Start des Live-Timers auf Sketch garden layout läuft, bis Working today gegen seine 30m-Schätzung auf 1m zählt, und Pausieren und Zurücksetzen von Time Spent auf 0m dann die Ausgangsansicht wiederherstellen"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "Die Super-Productivity-Webapp 20.4.0WB mit zwei fiktiven Heute-Aufgaben, bei der Settings, Plugins und Integrations Issue-Provider-Erweiterungen einschließlich GitHub Issues ohne verbundene auflistet und Heute dann zur Ausgangsliste zurückkehrt"
@@ -515,6 +507,10 @@
     "rev:super-productivity:quickTake": {
       "h": "c961dd2715f8",
       "t": "Für Handy-Sync hole **Super Productivity** von ihrem Hersteller. Die Agent-Native-Edition behält Aufgaben auf einem Computer."
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity zeigt für heute drei Aufgaben mit etwa neun Stunden Restaufwand."
     }
   }
 }

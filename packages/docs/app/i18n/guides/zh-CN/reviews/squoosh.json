@@ -193,8 +193,8 @@
       "t": "Agent-Native 的可选 Compress multiple images 模组可将一组 JPEG 一起保存为一个 ZIP，也可以分别保存，且不会改动原文件。透明徽标请逐个导出；如果要免费在本地批量处理 WebP 和 PNG 文件，也可以试试 MAZANOKE。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Squoosh 主页，放入三张照片，批量表格正在将它们从 2.06 MB 压缩到 558 kB 并停留在结果页，然后关闭返回主页。"
+      "h": "1a3fdbff7293",
+      "t": "Squoosh 将三张照片的总大小从 2.06 MB 压缩到 558 kB。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ffc31b392290",
       "t": "Squoosh 里有一张 Matterhorn 照片，Quality 75、100 kB，设置 Limit size 200 kB 并点 Fit 会把 Quality 提升到 86、191 kB，拖动对比把手显示压缩侧，然后恢复 Quality 75 回到起点"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "30399e9c21c0",
-      "t": "Squoosh Batch 工作区里有其内置的两张演示 JPEG panda-photo.jpg 和 artwork-scan.jpg，批处理列表从 5.71 MB 变为 1.25 MB，打开 Compare 再返回会保留结果，然后单击 Save all JPEGs 会下载它们，之后工作区恢复"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

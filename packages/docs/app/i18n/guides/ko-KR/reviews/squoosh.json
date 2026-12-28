@@ -193,8 +193,8 @@
       "t": "Agent-Native의 선택 기능인 Compress multiple images 모드는 원본을 건드리지 않고 JPEG 묶음을 하나의 ZIP 파일로 저장하거나 개별 파일로 저장합니다. 투명한 로고는 한 번에 하나씩 내보내세요. WebP와 PNG 파일을 무료로 로컬에서 일괄 처리하려면 MAZANOKE를 사용해 보세요."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Squoosh 랜딩 페이지에 사진 세 장을 넣으면, 일괄 처리 시트가 2.06 MB에서 558 kB로 압축한 뒤 결과를 보여 주고, 다시 랜딩 페이지로 돌아갑니다."
+      "h": "1a3fdbff7293",
+      "t": "Squoosh가 사진 3장의 용량을 2.06MB에서 558kB로 줄였습니다."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ffc31b392290",
       "t": "Squoosh에서 Quality 75, 100 kB의 Matterhorn 사진을 보여주며 Limit size 200 kB를 설정하고 Fit을 누르면 Quality가 86, 191 kB로 올라가고 비교 핸들을 끌면 압축된 쪽이 드러나며, Quality 75를 복원하면 시작으로 돌아갑니다"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "30399e9c21c0",
-      "t": "Squoosh Batch 워크스페이스에서 내장 데모 JPEG 두 개 panda-photo.jpg와 artwork-scan.jpg를 보여주며 배치 목록이 5.71 MB에서 1.25 MB가 되고, Compare를 열고 돌아와도 결과가 유지되며, Save all JPEGs를 클릭하면 다운로드된 뒤 워크스페이스가 복원됩니다"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

@@ -193,8 +193,8 @@
       "t": "تحفظ إضافة Compress multiple images الاختيارية في Agent-Native مجموعة من ملفات JPEG معًا في ملف ZIP واحد أو كل ملف على حدة، من دون المساس بالملفات الأصلية. صدّر الشعارات الشفافة واحدًا تلو الآخر، أو جرّب MAZANOKE لمعالجة دفعات WebP وPNG مجانًا على جهازك."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "صفحة Squoosh الرئيسية، ثلاث صور مُسقَطة، وورقة دفعات تضغطها من 2.06 MB إلى 558 kB وتبقى على النتائج، ثم تغلق وتعود إلى الصفحة الرئيسية."
+      "h": "1a3fdbff7293",
+      "t": "قلّص Squoosh حجم ثلاث صور من 2.06 ميغابايت إلى 558 كيلوبايت."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ffc31b392290",
       "t": "Squoosh مع صورة Matterhorn بجودة 75 و100 kB حيث يؤدي ضبط Limit size على 200 kB و Fit إلى رفع الجودة إلى 86 عند 191 kB ويكشف سحب مقبض المقارنة الجانب المضغوط، ثم تعيد استعادة الجودة 75 البداية"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "30399e9c21c0",
-      "t": "مساحة عمل Squoosh Batch مع صورتي JPEG التجريبيتين المدمجتين panda-photo.jpg و artwork-scan.jpg حيث تتحول قائمة الدفعة من 5.71 MB إلى 1.25 MB، ويحتفظ فتح Compare والعودة بالنتائج، ثم يؤدي النقر على Save all JPEGs إلى تنزيلهما قبل استعادة مساحة العمل"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

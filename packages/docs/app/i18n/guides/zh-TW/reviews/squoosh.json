@@ -193,8 +193,8 @@
       "t": "Agent-Native 的選用 Compress multiple images 模組可將多張 JPEG 一起存成 ZIP，或分別儲存，且不會動到原始檔。透明標誌請逐張匯出；若要在本機免費批次處理 WebP 和 PNG，也可以試試 MAZANOKE。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Squoosh 首頁，放進三張照片，批次處理表將它們從 2.06 MB 壓縮到 558 kB，並停留在結果畫面，然後返回首頁。"
+      "h": "1a3fdbff7293",
+      "t": "Squoosh 將三張相片的總大小從 2.06 MB 壓縮至 558 kB。"
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ffc31b392290",
       "t": "Squoosh 裡有一張 Matterhorn 照片，Quality 75、100 kB，設定 Limit size 200 kB 並點 Fit 會把 Quality 提升到 86、191 kB，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "30399e9c21c0",
-      "t": "Squoosh Batch 工作區裡有其內建的兩張示範 JPEG panda-photo.jpg 和 artwork-scan.jpg，批次清單從 5.71 MB 變為 1.25 MB，開啟 Compare 再返回會保留結果，然後單擊 Save all JPEGs 會下載它們，之後工作區即恢復"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

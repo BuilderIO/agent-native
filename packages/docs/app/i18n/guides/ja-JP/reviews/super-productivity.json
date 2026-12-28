@@ -160,10 +160,6 @@
       "h": "004ea8d7199a",
       "t": "Todoist のほうが手軽です。所要時間を見積もらずに締め切りを登録できます。ただし、タスクに所要時間を設定するには Pro が必要です。"
     },
-    "rev:super-productivity:story:plan-a-day.clip.alt": {
-      "h": "0573cddd2d89",
-      "t": "見積もり合計約9時間の架空タスク3件を表示する Super Productivity ウェブアプリの Today ビューで、Order supplies を明日に予定すると消えて約7時間の2件が残り、Inbox から今日に予定し直すと約9時間の3件に戻ります"
-    },
     "rev:super-productivity:story:track-time.heading": {
       "h": "b0674261b1cf",
       "t": "時間単位で請求する人にも便利ですか？"
@@ -496,10 +492,6 @@
       "h": "702cd22f85b1",
       "t": "Linux 上の Super Productivity 20.4.0WB ウェブアプリ、2026年12月27日。今日の画面の上部をそのまま切り取っています。オフラインで Settings を開くと切り取りの下に NG0750 エラーが表示されたため、Focus mode と Schedule は表示されません。"
     },
-    "rev:super-productivity:story:track-time.clip.alt": {
-      "h": "a0a5a80212bb",
-      "t": "Super Productivity の Today リストで、Sketch garden layout のライブタイマーを開始すると Working today が 30m の見積もりに対して 1m まで進み、一時停止して Time Spent を 0m にリセットすると元の表示に戻ります"
-    },
     "rev:super-productivity:story:integrations-and-focus.clip.alt": {
       "h": "25ed5ba470b7",
       "t": "架空の Today タスク2件を表示する Super Productivity ウェブアプリ 20.4.0WB で、Settings、Plugins、Integrations が GitHub Issues を含むイシュープロバイダープラグインを一覧表示し（接続なし）、Today で元のリストに戻ります"
@@ -515,6 +507,10 @@
     "rev:super-productivity:quickTake": {
       "h": "c961dd2715f8",
       "t": "スマホとの同期には開発元から**Super Productivity**を入手してください。Agent-Native版はタスクを一台のコンピュータに留めます。"
+    },
+    "rev:super-productivity:story:plan-a-day.b[3].img[0].alt": {
+      "h": "54a1fe6d1211",
+      "t": "Super Productivity に今日のタスクが 3 件、残りの作業時間が約 9 時間と表示されています。"
     }
   }
 }

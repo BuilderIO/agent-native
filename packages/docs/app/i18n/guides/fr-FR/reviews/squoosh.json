@@ -193,8 +193,8 @@
       "t": "Le mod facultatif Compress multiple images d’Agent-Native enregistre plusieurs JPEG ensemble dans un seul ZIP ou séparément, sans toucher aux originaux. Exportez les logos transparents un par un, ou essayez MAZANOKE pour traiter gratuitement des lots de fichiers WebP et PNG en local."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Page d’accueil de Squoosh, trois photos déposées, feuille de traitement par lots en train de les compresser de 2,06 Mo à 558 Ko, puis affichage des résultats, avant le retour à la page d’accueil."
+      "h": "1a3fdbff7293",
+      "t": "Squoosh a réduit le poids de trois photos de 2,06 Mo à 558 ko."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ffc31b392290",
       "t": "Squoosh avec une photo du Matterhorn à Quality 75 et 100 kB où régler Limit size 200 kB et Fit élève Quality à 86 à 191 kB et faire glisser la poignée de comparaison révèle le côté compressé, puis restaurer Quality 75 revient au départ"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "30399e9c21c0",
-      "t": "L’espace de travail Batch de Squoosh avec ses deux JPEG de démonstration intégrés panda-photo.jpg et artwork-scan.jpg où la liste par lots passe de 5.71 MB à 1.25 MB, ouvrir Compare et revenir conserve les résultats, puis cliquer Save all JPEGs les télécharge avant que l’espace de travail se restaure"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",

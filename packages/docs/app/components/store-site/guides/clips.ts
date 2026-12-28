@@ -653,24 +653,6 @@ export const superProductivityPriority: StudyClip = {
   alt: "Three made-up tasks in Super Productivity’s Today view. Opening the detail panel for Draft field report sets its priority to High, then sets it back to None and closes the panel.",
 };
 
-export const superProductivityPlanDay: StudyClip = {
-  src: "/store-preview/guides/super-productivity/super-productivity-plan-a-day.mp4?v=ca9f4db18f",
-  poster:
-    "/store-preview/guides/super-productivity/super-productivity-plan-a-day.webp?v=99e11de807",
-  width: 1280,
-  height: 800,
-  alt: "Super Productivity web app Today view with three fictional tasks totaling about nine hours estimated where planning Order supplies for tomorrow removes it leaving two tasks at about seven hours, then planning it for today from Inbox restores three tasks at about nine hours",
-};
-
-export const superProductivityTrackTime: StudyClip = {
-  src: "/store-preview/guides/super-productivity/super-productivity-track-time.mp4?v=02626f827e",
-  poster:
-    "/store-preview/guides/super-productivity/super-productivity-track-time.webp?v=885cfb8fcc",
-  width: 1280,
-  height: 800,
-  alt: "Super Productivity Today list where starting the live timer on Sketch garden layout runs until Working today ticks to 1m against its 30m estimate, then pausing and resetting Time Spent to 0m restores the starting view",
-};
-
 export const superProductivityIntegrationsFocus: StudyClip = {
   src: "/store-preview/guides/super-productivity/super-productivity-integrations-and-focus.mp4?v=c5490d981a",
   poster:
@@ -806,14 +788,6 @@ export const squooshFormatsLimits: StudyClip = {
   width: 1280,
   height: 800,
   alt: "Squoosh fits a photo under a 200 kB limit at 191 kB.",
-};
-
-export const squooshManyImages: StudyClip = {
-  src: "/store-preview/guides/squoosh/squoosh-many-images.mp4?v=08592d1dfb",
-  poster: "/store-preview/guides/squoosh/squoosh-many-images.webp?v=51bfd2e468",
-  width: 1280,
-  height: 800,
-  alt: "Squoosh compresses two JPEGs from 5.71 MB to 1.25 MB in total.",
 };
 
 export const ghosttySplit: StudyClip = {

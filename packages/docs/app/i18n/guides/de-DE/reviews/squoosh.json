@@ -193,8 +193,8 @@
       "t": "Mit dem optionalen Mod Compress multiple images in Agent-Native speichern Sie mehrere JPEGs zusammen in einer ZIP-Datei oder einzeln, ohne die Originale anzutasten. Exportieren Sie transparente Logos einzeln oder probieren Sie MAZANOKE für kostenlose lokale Stapelverarbeitung von WebP- und PNG-Dateien aus."
     },
     "rev:squoosh:story:many-images.b[2].img[0].alt": {
-      "h": "784f2a2678d5",
-      "t": "Startseite von Squoosh, drei hineingezogene Fotos, ein Stapelblatt, das sie von 2.06 MB auf 558 kB komprimiert und auf den Ergebnissen verharrt, dann zurück zur Startseite schließt."
+      "h": "1a3fdbff7293",
+      "t": "Squoosh hat drei Fotos von 2,06 MB auf 558 kB komprimiert."
     },
     "rev:squoosh:story:many-images.b[2].img[0].detail": {
       "h": "6529f2f49317",
@@ -599,10 +599,6 @@
     "rev:squoosh:story:formats-and-limits.clip.alt": {
       "h": "ffc31b392290",
       "t": "Squoosh mit einem Matterhorn-Foto bei Quality 75 und 100 kB, bei dem Limit size 200 kB und Fit die Quality auf 86 bei 191 kB anheben und das Ziehen des Vergleichsgriffs die komprimierte Seite zeigt, und die Wiederherstellung von Quality 75 dann zum Anfang zurückkehrt"
-    },
-    "rev:squoosh:story:many-images.clip.alt": {
-      "h": "30399e9c21c0",
-      "t": "Der Squoosh-Batch-Arbeitsbereich mit seinen beiden eingebauten Demo-JPEGs panda-photo.jpg und artwork-scan.jpg, bei dem die Batchliste von 5.71 MB auf 1.25 MB geht, das Öffnen von Compare und Zurückkehren die Ergebnisse behält und ein Klick auf Save all JPEGs sie dann herunterlädt, bevor sich der Arbeitsbereich wiederherstellt"
     },
     "rev:squoosh:quickTake": {
       "h": "60506a41c3f6",
