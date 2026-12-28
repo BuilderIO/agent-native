@@ -24,14 +24,6 @@ export const wisprFlowAlternatives: AlternativesGuide = {
           source: "Hacker News, August 2025",
           url: "https://news.ycombinator.com/item?id=44899087",
         },
-        {
-          kind: "bad",
-          text: "there's a clear regression: Word Error Rate rose from 9.0% to 11.2% (lower is better)",
-          emphasis: "Word Error Rate rose from 9.0% to 11.2%",
-          source:
-            "A competitor’s test of one speaker reading synthetic prompts, Hacker News, June 2026",
-          url: "https://news.ycombinator.com/item?id=48548002",
-        },
       ],
       good: [
         "**It dictates in any app.** Wispr Flow lists dictation in any app on its pricing page, with formatting that takes the app name and the surrounding textbox into account.",
@@ -40,7 +32,6 @@ export const wisprFlowAlternatives: AlternativesGuide = {
       bad: [
         "**Transcription always happens in the cloud.** Wispr's own data controls page says so, so there is no offline dictation in Wispr Flow.",
         "**Model training is on by default on Free and Pro.** Wispr's help center says the choice is on unless you switch it off in Settings > Data and Privacy, or choose Don't use my data for training while signing up.",
-        "**The error rates quoted here come from a competitor.** One person read 525 synthetic prompts. Your results may differ.",
         "**The free plan runs out.** Free includes a weekly dictation allowance. Pro costs $15 a month, or $12 a month billed yearly.",
       ],
       questions: [

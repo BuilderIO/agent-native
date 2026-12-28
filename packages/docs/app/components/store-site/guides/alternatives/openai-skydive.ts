@@ -116,6 +116,7 @@ export const openaiSkydiveAlternatives: AlternativesGuide = {
           },
         ],
         good: [
+          "**It nearly matched Skydive on a Mac.** Using Claude Sonnet 5, it missed only one of nine tries on our order form.",
           "**Freefall works with many models.** The maker lists OpenAI, Anthropic, Gemini, OpenRouter and local servers including Ollama, LM Studio and vLLM, plus a ChatGPT-plan route with no API key.",
           "**You can try it with no key and no network.** The maker’s Demo mode is scripted, runs offline and never clicks; it runs in dry-run and Guide modes only.",
           "**Private mode narrows the capture.** The maker says only the app you pick is captured and read, anything outside its windows is masked, and password field values are never read in either mode. There is no telemetry.",

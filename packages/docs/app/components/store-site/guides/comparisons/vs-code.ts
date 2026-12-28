@@ -59,7 +59,7 @@ export const vsCode: GuideData = {
         id: "ai",
         name: "AI assistant",
         values: ["verified", "missing", "verified", "verified"],
-        note: "VS Code includes Copilot. Zed and Cursor have their own agents. VS Code (OSS) includes no Copilot. Microsoft does not open-source the Copilot backend services, and the OSS build has no Microsoft sign-in for them.",
+        note: "VS Code includes Copilot. Zed and Cursor have their own agents. We couldn’t confirm that Copilot works in the VS Code (OSS) version Get installs.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -71,7 +71,7 @@ export const vsCode: GuideData = {
         id: "predictions",
         name: "Edit predictions",
         values: ["verified", "missing", "verified", "verified"],
-        note: "In VS Code, Copilot suggests your next edit. Zed lets you choose the provider. Cursor Tab does this too, even across files. VS Code (OSS) has no Copilot, so it has no edit predictions of its own.",
+        note: "In VS Code, Copilot suggests your next edit. Zed lets you choose the provider. Cursor Tab does this too, even across files. We couldn’t confirm that VS Code (OSS) offers them.",
         sources: [
           "https://code.visualstudio.com/docs/editing/ai-powered-suggestions",
           "https://code.visualstudio.com/docs/supporting/faq",
@@ -324,7 +324,7 @@ export const vsCode: GuideData = {
         id: "ai-off",
         name: "Turn off all AI",
         values: ["verified", "partial", "verified", "partial"],
-        note: "VS Code and Zed each have one setting to hide the built-in AI tools. VS Code (OSS) bundles no Copilot, so there is no built-in AI to hide, and its chat view can be turned off in settings. In Cursor, you can turn off Tab suggestions.",
+        note: "VS Code and Zed each have one setting to hide the built-in AI tools. In VS Code (OSS), you can turn off the chat view in settings. In Cursor, you can turn off Tab suggestions.",
         sources: [
           "https://code.visualstudio.com/docs/setup/copilot",
           "https://github.com/microsoft/vscode/wiki/Differences-between-the-repository-and-Visual-Studio-Code",

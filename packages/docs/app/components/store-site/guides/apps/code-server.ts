@@ -31,7 +31,7 @@ export const codeServer: AppGuide = {
     good: [
       "**Our custom shortcut survived a restart.** In self-hosted code-server, our copied VS Code settings also kept the light theme, relative line numbers and word wrap.",
       "**You can share one setup across devices.** If you host code-server yourself, you can reach your tools from another laptop or an iPad with a keyboard.",
-      "**You can change the editor itself.** Coder publishes the source for code-server, so you can adapt it and host your own copy.",
+      "**You can change the editor itself.** Coder, which makes code-server, publishes its source, so you can adapt it and host your own copy.",
     ],
     bad: [
       "**Open VSX is missing some of Microsoft’s most popular VS Code extensions.** Pylance, Live Share and Microsoft’s C# and C++ tools are not listed there.",
