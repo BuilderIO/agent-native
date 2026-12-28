@@ -93,8 +93,8 @@
       "t": "Conductor obtient la moitié des points pour les tâches dans le cloud, qui nécessitent au minimum un abonnement Pro."
     },
     "rev:t3:method[1][0]": {
-      "h": "edddb471fac2",
-      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nos informations sur les deux applications proviennent de la documentation de leurs éditeurs et de personnes qui les utilisent.\n\nPour cet avis, nous avons ouvert T3 Code uniquement pour prendre une capture de sa zone de message. Un test distinct, réalisé par script, sur sa capacité à récupérer après une modification qui échoue est présenté sur notre page de méthode et n’est pas pris en compte ici.\n\nNous n’avons pas utilisé de compte Conductor."
+      "h": "a390f38003ce",
+      "t": "Nous avons comparé T3 Code 0.1.17 (Beta) à Conductor 0.107.2 en décembre 2026. Nos informations sur les deux applications proviennent de la documentation de leurs éditeurs et de personnes qui les utilisent.\n\nPour cet avis, nous avons pris une capture de la zone de message de T3 Code et chronométré l’application face à Conductor. Un test distinct, réalisé par script, sur sa capacité à récupérer après une modification qui échoue est présenté sur notre page de méthode et n’est pas pris en compte ici.\n\nNous avons utilisé un compte Conductor gratuit uniquement pour le test de vitesse."
     },
     "rev:t3:method[2][0]": {
       "h": "96369fcfc48f",
@@ -440,14 +440,6 @@
       "h": "51e3a01219f2",
       "t": "Non testé"
     },
-    "gr:reviews/t3:Conductor:Performance.s": {
-      "h": "f87c0c9377d3",
-      "t": "Nous n’avons pas pu chronométrer Conductor 0.107.2, car le premier écran ne nous proposait que de continuer en créant un compte. Nous n’avons donc pas pu ouvrir un projet sans compte."
-    },
-    "gr:reviews/t3:Conductor:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "Non testé"
-    },
     "rev:t3:note:several-agents": {
       "h": "cd5186cb4278",
       "t": "Conductor inclut les agents. T3 Code peut installer Claude Code et Codex pour vous. Vous devez ajouter OpenCode vous-même."
@@ -525,28 +517,44 @@
       "t": "Bluesky, 2026"
     },
     "rev:t3:perf": {
-      "h": "a616ff16229d",
-      "t": "T3 Code a affiché quatre millions de lignes en 1.20 secondes et Emdash a pris 2.29 secondes. T3 Code a aussi rouvert le projet plus tôt."
+      "h": "e8df90b67aa8",
+      "t": "Conductor s’est rouvert et a cloné un projet plus vite. T3 Code a affiché un très gros fichier dans son terminal bien plus vite."
     },
     "rev:t3:perfText.summary": {
-      "h": "a616ff16229d",
-      "t": "T3 Code a affiché quatre millions de lignes en 1.20 secondes et Emdash a pris 2.29 secondes. T3 Code a aussi rouvert le projet plus tôt."
+      "h": "e8df90b67aa8",
+      "t": "Conductor s’est rouvert et a cloné un projet plus vite. T3 Code a affiché un très gros fichier dans son terminal bien plus vite."
     },
     "rev:t3:perfText.scope": {
       "h": "d2a466439f03",
       "t": "Cinq manches par tâche · Mac · 27 décembre 2026"
     },
     "rev:t3:perfText.method": {
-      "h": "f71dbc963d25",
-      "t": "Nous avons utilisé T3 Code Beta 0.1.17 et Emdash 1.2.24 avec un projet Git local d’exemple sur un Mac M4 doté de 16 GB de mémoire et de macOS 26.6.2. Nous avons laissé le réseau activé, mais nous n’avons fait aucun appel à un modèle ni aucun push. Nous avons additionné 12 cycles, du clic pour ouvrir un terminal jusqu’à ce que la nouvelle invite ait le focus, et de la fermeture jusqu’à ce que l’invite d’origine retrouve le focus, y compris la confirmation de T3 Code. Nous avons chronométré l’affichage d’un fichier de 88 MB, du moment où nous appuyions sur Entrée jusqu’à la dernière ligne et à une nouvelle invite. Après avoir fermé l’application, nous avons chronométré chaque lancement jusqu’à ce que le nom du projet apparaisse et que le contrôle du terminal soit utilisable. Emdash restaure le terminal automatiquement. Dans T3 Code, vous cliquez pour l’ouvrir. Nous avons vérifié l’invite après le chronométrage. T3 Code passait en premier lors des manches impaires. Nous avons ajouté les manches quatre et cinq parce qu’un terminal avait pris 1.05 secondes à s’ouvrir lors de la manche deux, ce qui portait le total de cette manche à 2.15 secondes. Nous avons conservé les cinq manches, y compris l’écart de 91.7 % pour cette tâche."
+      "h": "8eedb6aff191",
+      "t": "Nous avons utilisé T3 Code Beta 0.1.17 et Conductor 0.107.2 sur un Mac M4 doté de 16 GB de mémoire sous macOS 27.0.1, en faisant passer chacun en premier à tour de rôle. Nous avons enregistré l’écran à 60 images par seconde et chronométré chaque tâche d’une seule touche ou d’un seul clic jusqu’au dernier changement dans la fenêtre de l’application. Pour le fichier, nous avons saisi une commande qui affiche un fichier de 22 MB et 1 000 000 de lignes, puis chronométré depuis l’appui sur Retour jusqu’à l’apparition de la dernière ligne et d’une nouvelle invite. Pour la réouverture, nous avons quitté les deux applications et chronométré depuis le clic sur l’icône du Dock jusqu’à l’affichage de la conversation vide du projet le plus récent. Pour le clonage, nous avons copié un projet de 21 501 fichiers depuis un serveur Git sur le même Mac et chronométré jusqu’à l’affichage de la conversation vide du nouveau projet. Chaque manche ajoutait un projet à chaque application. Dans T3 Code, la réouverture et le clonage se terminaient à l’apparition du nom de la branche. Le terminal de T3 Code est un large panneau en bas, celui de Conductor un panneau plus étroit sur le côté. Ajouter un dossier de projet et ouvrir la liste des modifications prenaient moins d’une seconde dans les deux applications, donc aucun des deux ne compte."
     },
     "rev:t3:perfText.limits": {
-      "h": "25154db89870",
-      "t": "Nous avons testé le travail dans le terminal local face à Emdash. Conductor ne faisait pas partie du test et nous n’avons pas chronométré les réponses de l’IA."
+      "h": "81d674f95f3a",
+      "t": "Nous avons chronométré uniquement le travail sur le Mac, pas les réponses de l’IA."
     },
     "rev:t3:perfText.evidence": {
-      "h": "b766b5aaa688",
-      "t": "Comment nous avons chronométré les terminaux et chaque exécution"
+      "h": "79dae7b411bf",
+      "t": "Comment nous avons chronométré les deux applications et chaque exécution"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "e8df90b67aa8",
+      "t": "Conductor s’est rouvert et a cloné un projet plus vite. T3 Code a affiché un très gros fichier dans son terminal bien plus vite."
+    },
+    "orig:conductor:perf.method": {
+      "h": "8eedb6aff191",
+      "t": "Nous avons utilisé T3 Code Beta 0.1.17 et Conductor 0.107.2 sur un Mac M4 doté de 16 GB de mémoire sous macOS 27.0.1, en faisant passer chacun en premier à tour de rôle. Nous avons enregistré l’écran à 60 images par seconde et chronométré chaque tâche d’une seule touche ou d’un seul clic jusqu’au dernier changement dans la fenêtre de l’application. Pour le fichier, nous avons saisi une commande qui affiche un fichier de 22 MB et 1 000 000 de lignes, puis chronométré depuis l’appui sur Retour jusqu’à l’apparition de la dernière ligne et d’une nouvelle invite. Pour la réouverture, nous avons quitté les deux applications et chronométré depuis le clic sur l’icône du Dock jusqu’à l’affichage de la conversation vide du projet le plus récent. Pour le clonage, nous avons copié un projet de 21 501 fichiers depuis un serveur Git sur le même Mac et chronométré jusqu’à l’affichage de la conversation vide du nouveau projet. Chaque manche ajoutait un projet à chaque application. Dans T3 Code, la réouverture et le clonage se terminaient à l’apparition du nom de la branche. Le terminal de T3 Code est un large panneau en bas, celui de Conductor un panneau plus étroit sur le côté. Ajouter un dossier de projet et ouvrir la liste des modifications prenaient moins d’une seconde dans les deux applications, donc aucun des deux ne compte."
+    },
+    "orig:conductor:perf.limits": {
+      "h": "81d674f95f3a",
+      "t": "Nous avons chronométré uniquement le travail sur le Mac, pas les réponses de l’IA."
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "79dae7b411bf",
+      "t": "Comment nous avons chronométré les deux applications et chaque exécution"
     }
   }
 }

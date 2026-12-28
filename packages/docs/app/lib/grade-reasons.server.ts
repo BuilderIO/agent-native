@@ -153,11 +153,6 @@ export const gradeReasons: Partial<
           "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
         status: "Not tested",
       },
-      Performance: {
-        sentence:
-          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
-        status: "Not tested",
-      },
     },
   },
   "alternatives/cursor": {
@@ -1473,11 +1468,6 @@ export const gradeReasons: Partial<
       Compatibility: {
         sentence:
           "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
-        status: "Not tested",
-      },
-      Performance: {
-        sentence:
-          "We couldn’t time Conductor 0.107.2 because its first screen only let us continue by signing up, so we couldn’t open a project without an account.",
         status: "Not tested",
       },
     },
