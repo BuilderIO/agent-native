@@ -53,8 +53,8 @@
       "t": "Open Slideでは、Agent-Nativeで手作業するか、ターミナルでClaude CodeやCodexを使って、新しいワイド画面向けスライドを作成できます。既存のPowerPoint（.pptx）ファイルは読み込めません。"
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "**Open Slide** で作成したデッキは発表準備ができていても、PowerPointでの更新は難しく、特にグラフがそうです。"
+      "h": "c76623f801e5",
+      "t": "**Open Slide** を使えば、手作業またはコーディングエージェントを使って新しいプレゼンテーションを作成できます。既存の PowerPoint スライドを開くことはできません。"
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

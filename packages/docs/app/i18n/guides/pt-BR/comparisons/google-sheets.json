@@ -121,12 +121,12 @@
       "t": "O GridCraft é um editor gratuito para planilhas pessoais. Ao salvar, você baixa um arquivo do Excel, então **suas alterações não atualizam a planilha original do Google**."
     },
     "alt:google-sheets:app:gridcraft.slides[0].alt": {
-      "h": "ba253aa2f50e",
-      "t": "Edição web do GridCraft com uma tabela fictícia de visitas e vendas mensais. A célula B2 muda de 120 para 165 e depois volta para 120."
+      "h": "6e206928f3ee",
+      "t": "Alterando um valor em uma planilha do GridCraft."
     },
     "alt:google-sheets:app:gridcraft.slides[0].clip.alt": {
-      "h": "ba253aa2f50e",
-      "t": "Edição web do GridCraft com uma tabela fictícia de visitas e vendas mensais. A célula B2 muda de 120 para 165 e depois volta para 120."
+      "h": "6e206928f3ee",
+      "t": "Alterando um valor em uma planilha do GridCraft."
     },
     "alt:google-sheets:app:gridcraft.slides[1].alt": {
       "h": "a1c2fdb507c4",

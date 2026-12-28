@@ -9,8 +9,8 @@
       "t": "Avaliado em dezembro de 2026 · Alfa inicial"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**Você pode entregar um PSD a um cliente** com o texto, os recortes e os efeitos prontos para outra revisão?"
+      "h": "66d4558f4982",
+      "t": "O PhotoCraft permite editar arquivos do Photoshop em camadas de graça, com ferramentas e atalhos conhecidos. Ele ainda está em versão alfa, então trabalhe em uma cópia."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "O PhotoCraft traz o layout, os atalhos e o fluxo de trabalho com PSD do Photoshop para um editor gratuito em alfa inicial, sem plug-ins do Photoshop, Preenchimento Generativo ou recortes limpos com um clique."
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "Um título pode continuar editável no Photoshop e mesmo assim sair do lugar no retorno do **PhotoCraft**."
+      "h": "4190e8de6d61",
+      "t": "O **PhotoCraft** é uma boa opção para edições pessoais de fotos. Mantenha o Photoshop se você depende de seus plug-ins ou precisa que o PSD de um cliente fique exatamente correto."
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",

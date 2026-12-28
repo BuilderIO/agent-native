@@ -57,8 +57,8 @@
       "t": "O LightCraft tem uma interface parecida com a do Lightroom. As exportações de arquivos RAW grandes travaram na versão web que testamos, então pausamos o Get por enquanto."
     },
     "rev:lightcraft:v.intro": {
-      "h": "a1eff1c18d05",
-      "t": "Uma predefinição do Lightroom pode produzir cores diferentes no **LightCraft** se depender de um perfil da Adobe."
+      "h": "b52737e12e47",
+      "t": "O **LightCraft** oferece controles conhecidos do Lightroom para editar fotos em RAW. Pausamos os downloads aqui porque exportações grandes podem travar o aplicativo."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",

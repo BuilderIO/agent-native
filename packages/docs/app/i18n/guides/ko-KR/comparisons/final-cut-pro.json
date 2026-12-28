@@ -185,8 +185,8 @@
       "t": "**장면을 옮기기 전에 클립을 그룹으로 묶으세요.** 샷을 제목과 음악이 포함된 그룹에 넣으면 장면을 옮겨도 위치가 그대로 맞아요. 그룹으로 묶지 않으면 제목과 음악은 제자리에 남아요."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "0fef17b75c98",
-      "t": "**자막과 인물 분리에는 추가 설정이 필요하다.** Kdenlive는 음성을 자막으로 바꾸거나 사람을 분리하려면 Python과 추가 다운로드가 필요하다."
+      "h": "b590291c0dd5",
+      "t": "**인물 분리에는 기본 설정 이상의 작업이 필요했습니다.** Mac에서 Object Mask는 Terminal에서 이전 패키지를 설치하기 전까지 충돌을 일으켰습니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -245,8 +245,8 @@
       "t": "Mac에서 자동 자막을 설정할 수 있나요?"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "62b92a2c1be3",
-      "t": "**Mac에서의 설정 방법은 확인하지 못했습니다.** Kdenlive는 Windows와 Linux용 Python 설치 안내만 제공합니다.\n\n이미 자막이 있다면 자막 편집기에서 SRT 파일을 열 수 있습니다."
+      "h": "82539cbd86dc",
+      "t": "**네.** Speech to Text 플러그인을 설치하고 VOSK 모델을 추가하세요. 저희는 ZIP 파일에서 모델을 추가해야 했습니다. Sequence > Subtitles > Speech Recognition을 선택하세요.\n\n이미 자막이 있다면 자막 편집기에서 SRT 파일을 열 수 있습니다."
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -689,20 +689,20 @@
       "t": "Shotcut에서는 멀티캠 도구를 찾지 못했습니다."
     },
     "cmp:final-cut-pro:row:captions.note": {
-      "h": "d474f6e54bd8",
-      "t": "Kdenlive는 Python과 음성 모델이 필요하며, Mac용 Python 설치 안내는 없습니다. Shotcut에는 앱 내 모델 다운로드 기능이 있습니다. FilmCraft에서는 음성 인식이 꺼져 있습니다."
+      "h": "6e16f5b13d09",
+      "t": "Kdenlive는 Speech to Text 플러그인을 설치하고 ZIP에서 VOSK 모델을 추가한 후 Mac에서 자막을 내보냈습니다. Shotcut에는 앱 내 모델 다운로드 기능이 있습니다. FilmCraft에서는 음성 인식이 꺼져 있습니다."
     },
     "cmp:final-cut-pro:row:find.note": {
       "h": "0d65657f22ad",
       "t": "Apple은 미국 영어로 설정된 Apple silicon Mac에서 Visual Search를 사용할 수 있다고 안내합니다. Kdenlive, FilmCraft, Shotcut에서는 사진 속 내용을 검색하는 유사 기능을 찾지 못했습니다."
     },
     "cmp:final-cut-pro:row:tracking.note": {
-      "h": "7a0e944b79d9",
-      "t": "FilmCraft의 컨트롤 목록에는 마스크 추적이 있습니다. 움직이는 물체에 타이틀이나 사진을 연결하는 방법은 확인하지 못했습니다."
+      "h": "b71d1ae5b5ef",
+      "t": "Kdenlive의 트래킹 상자는 내보내기에서 대상을 잘 따라갔습니다. 스크립트 기반 확인에서 FilmCraft는 소프트웨어 디코딩 시 45개 프레임 전체에서 마스크를 추적했습니다. WebCodecs를 사용했을 때는 17번째 프레임에서 멈췄습니다. 두 편집기 모두에서 제목을 연결하지는 않았습니다."
     },
     "cmp:final-cut-pro:row:cutout.note": {
-      "h": "b7ab811ca92d",
-      "t": "Kdenlive는 Python과 별도의 모델이 필요합니다. Shotcut에서는 자동 피사체 분리 기능을 찾지 못했고 FilmCraft에는 오브젝트 마스킹 기능이 없습니다."
+      "h": "5d217f400c24",
+      "t": "Kdenlive의 Object Mask는 Terminal에서 이전 패키지를 설치하기 전까지 Mac에서 충돌을 일으켰습니다. 움직이는 인물은 테스트하지 않았습니다. Shotcut이나 FilmCraft에서는 자동 피사체 분리 기능을 찾지 못했습니다."
     },
     "cmp:final-cut-pro:row:srt.note": {
       "h": "5d698944889f",
@@ -717,8 +717,8 @@
       "t": "Final Cut Pro에서는 이를 auditions라고 부릅니다. Kdenlive, FilmCraft, Shotcut에서는 이에 해당하는 도구를 찾지 못했습니다."
     },
     "cmp:final-cut-pro:row:ramps.note": {
-      "h": "104c070158d9",
-      "t": "점차 느려지도록 설정한 클립이 FilmCraft의 미리보기와 내보낸 MOV 파일 모두에서 정상 속도로 재생됐습니다."
+      "h": "3a8e0e9decdd",
+      "t": "Kdenlive의 Time Remap은 Smooth를 선택했을 때 속도를 점진적으로 변경했습니다. Linear는 급격한 도약을 보였습니다. 점차 느려지도록 설정한 클립이 FilmCraft의 미리보기와 내보낸 MOV 파일 모두에서 정상 속도로 재생됐습니다."
     },
     "cmp:final-cut-pro:row:autoframe.note": {
       "h": "1337b7f0a5e1",

@@ -121,12 +121,12 @@
       "t": "GridCraft는 개인용 스프레드시트를 위한 무료 편집기입니다. 저장하면 Excel 파일이 다운로드되므로 **변경 사항이 원래 Google Sheet에 반영되지 않습니다**."
     },
     "alt:google-sheets:app:gridcraft.slides[0].alt": {
-      "h": "ba253aa2f50e",
-      "t": "월별 방문 및 판매 표를 임의로 만든 GridCraft 웹 버전입니다. B2 셀 값이 120에서 165로 바뀐 다음 다시 120으로 돌아옵니다."
+      "h": "6e206928f3ee",
+      "t": "GridCraft 스프레드시트에서 값을 변경하는 모습."
     },
     "alt:google-sheets:app:gridcraft.slides[0].clip.alt": {
-      "h": "ba253aa2f50e",
-      "t": "월별 방문 및 판매 표를 임의로 만든 GridCraft 웹 버전입니다. B2 셀 값이 120에서 165로 바뀐 다음 다시 120으로 돌아옵니다."
+      "h": "6e206928f3ee",
+      "t": "GridCraft 스프레드시트에서 값을 변경하는 모습."
     },
     "alt:google-sheets:app:gridcraft.slides[1].alt": {
       "h": "a1c2fdb507c4",

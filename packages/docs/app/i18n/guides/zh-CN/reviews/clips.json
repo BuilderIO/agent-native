@@ -53,8 +53,8 @@
       "t": "Agent-Native Clips 可以免费剪辑屏幕录制。了解什么时候值得设置自己的存储空间，什么时候继续使用 Loom 更合适。"
     },
     "rev:clips:v.intro": {
-      "h": "94ad24eead01",
-      "t": "你可以在 **Agent-Native Clips** 里撤销一次剪辑。录制前先决定谁可以看，会更稳妥。"
+      "h": "cffebf1bc35f",
+      "t": "**Agent-Native Clips** 让你能免费录制和裁剪屏幕视频。在发送链接前请检查共享权限。默认情况下，拥有链接的任何人都可以观看。"
     },
     "rev:clips:v.good[0]": {
       "h": "010ff3e107ae",

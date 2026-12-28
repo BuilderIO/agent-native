@@ -57,8 +57,8 @@
       "t": "Compositor 適合使用較新款 Mac、想要簡單照片編輯器，而且主要分享完成圖片的人。如果您需要交換分層 PSD，請繼續使用 Photoshop。"
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "在 **Compositor** 裡仍可編輯的標題，在把海報傳給 Photoshop 時可能變成像素。"
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** 非常適合在 Apple 晶片的 Mac 上快速編輯相片。如果客戶需要編輯你 PSD 中的文字，請繼續使用 Photoshop。"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",

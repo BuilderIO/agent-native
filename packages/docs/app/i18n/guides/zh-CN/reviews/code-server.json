@@ -53,8 +53,8 @@
       "t": "VS Code (OSS) 可以在 Agent-Native 中打开你现有的项目，但它的扩展目录缺少一些 Microsoft 最受欢迎的工具。"
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "你的快捷键能跟着你进入 **VS Code (OSS)**。你的一些 Microsoft 扩展可能只能留在原地。"
+      "h": "fef3dd38c186",
+      "t": "**VS Code (OSS)** 可以在 Agent-Native 中打开你的现有项目。切换前请先检查 Open VSX，因为缺少部分 Microsoft 扩展。"
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",

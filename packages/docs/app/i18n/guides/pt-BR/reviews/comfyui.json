@@ -57,8 +57,8 @@
       "t": "O ComfyUI permite salvar as etapas usadas para criar uma imagem e reutilizá-las de graça. Vale a pena ter esse trabalho extra de configuração quando você pode começar com uma frase no Midjourney?"
     },
     "rev:comfyui:v.intro": {
-      "h": "e8e88d0e6b98",
-      "t": "Precisa de outra foto no mesmo estilo? **ComfyUI** pode salvar o fluxo de trabalho dentro do PNG original."
+      "h": "4df958442483",
+      "t": "O **ComfyUI** permite salvar uma sequência de edições de imagem e reutilizá-la com novas fotos. O Midjourney exige menos configuração se você só quiser testar uma ideia."
     },
     "rev:comfyui:v.good[0]": {
       "h": "4b194688b196",

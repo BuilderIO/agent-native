@@ -57,8 +57,8 @@
       "t": "新しいMacを使っていて、シンプルな写真編集アプリを探している方や、完成した画像を主に共有する方にはCompositorが向いています。レイヤー付きPSDをやり取りするなら、Photoshopを使い続けましょう。"
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "**Compositor** でまだ編集できる見出しも、ポスターをPhotoshopへ送るとピクセルになることがあります。"
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** は、Apple silicon Mac での素早い写真編集に適しています。クライアントが PSD 内のテキストを編集する必要がある場合は、Photoshop を使い続けましょう。"
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",

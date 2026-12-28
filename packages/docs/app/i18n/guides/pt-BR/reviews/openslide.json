@@ -53,8 +53,8 @@
       "t": "O Open Slide cria novas apresentações widescreen, manualmente no Agent-Native ou com Claude Code e Codex em um terminal, sem importar arquivos existentes do PowerPoint (.pptx)."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "Uma apresentação criada no **Open Slide** pode estar pronta para apresentar e ainda assim ser difícil de atualizar no PowerPoint, especialmente os gráficos."
+      "h": "c76623f801e5",
+      "t": "O **Open Slide** permite criar uma nova apresentação manualmente ou com um agente de código. Ele não consegue abrir uma apresentação existente do PowerPoint."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

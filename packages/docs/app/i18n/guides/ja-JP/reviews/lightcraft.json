@@ -57,8 +57,8 @@
       "t": "LightCraft のレイアウトは Lightroom によく似ています。テストした Web 版では大きな RAW ファイルの書き出し時にクラッシュしたため、現在 Get を一時停止しています。"
     },
     "rev:lightcraft:v.intro": {
-      "h": "a1eff1c18d05",
-      "t": "LightroomプリセットはAdobeプロファイルに頼っている場合、**LightCraft** で異なる色を作ることがあります。"
+      "h": "b52737e12e47",
+      "t": "**LightCraft** は、RAW 写真を編集するための使い慣れた Lightroom の操作性を提供します。大容量のエクスポート時にアプリがクラッシュすることがあるため、現在ここでのダウンロードを一時停止しています。"
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",

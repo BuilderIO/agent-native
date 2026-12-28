@@ -185,8 +185,8 @@
       "t": "**移動場景之前，請先將片段分組。**把鏡頭和它的標題、音樂放在同一組，移動時就會保持對齊。若忘了分組，它們就會留在原地。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "0fef17b75c98",
-      "t": "**字幕與摳圖需要額外設定。** Kdenlive 需要 Python 與額外下載，才能將語音轉成字幕或將人物摳出。"
+      "h": "b590291c0dd5",
+      "t": "**人物去背需要的設定超出內建功能。**在 Mac 上，Object Mask 一直當機，直到我們在終端機中安裝了較舊的套件。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -245,8 +245,8 @@
       "t": "可以在 Mac 上設定自動字幕嗎？"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "62b92a2c1be3",
-      "t": "**我們無法確認 Mac 上的設定方式。**Kdenlive 只提供 Windows 和 Linux 的 Python 安裝步驟。\n\n如果你已有字幕，它的字幕編輯器可以讀取 SRT 檔案。"
+      "h": "82539cbd86dc",
+      "t": "**可以。**安裝 Speech to Text 外掛程式並新增 VOSK 模型。我們必須從 ZIP 檔案新增該模型。選擇 Sequence > Subtitles > Speech Recognition。\n\n如果你已有字幕，它的字幕編輯器可以讀取 SRT 檔案。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -689,20 +689,20 @@
       "t": "我們在 Shotcut 中找不到多機位工具。"
     },
     "cmp:final-cut-pro:row:captions.note": {
-      "h": "d474f6e54bd8",
-      "t": "Kdenlive 需要 Python 和語音模型，但沒有 Mac 版 Python 安裝步驟。Shotcut 在應用程式內提供模型下載器。FilmCraft 則關閉了語音辨識功能。"
+      "h": "6e16f5b13d09",
+      "t": "在我們安裝了 Speech to Text 外掛程式並從 ZIP 檔案新增 VOSK 模型後，Kdenlive 在 Mac 上成功匯出字幕。Shotcut 在應用程式內提供模型下載器。FilmCraft 則關閉了語音辨識功能。"
     },
     "cmp:final-cut-pro:row:find.note": {
       "h": "0d65657f22ad",
       "t": "Apple 列出 Visual Search 可在美式英文環境下用於搭載 Apple 晶片的 Mac。我們在 Kdenlive、FilmCraft 或 Shotcut 中，找不到可依圖片內容搜尋的相應功能。"
     },
     "cmp:final-cut-pro:row:tracking.note": {
-      "h": "7a0e944b79d9",
-      "t": "FilmCraft 的控制項列有遮罩追蹤功能。我們無法確認能否將標題或圖片附加到移動中的物件。"
+      "h": "b71d1ae5b5ef",
+      "t": "Kdenlive 的追蹤框在匯出中跟隨了該物件。在腳本檢查中，FilmCraft 在軟體解碼下於全部 45 幀中追蹤了遮罩；使用 WebCodecs 時則停在第 17 幀。我們在兩款編輯器中都沒有附加標題。"
     },
     "cmp:final-cut-pro:row:cutout.note": {
-      "h": "b7ab811ca92d",
-      "t": "Kdenlive 需要 Python 和獨立模型。我們在 Shotcut 中找不到自動移除主體的功能，FilmCraft 也沒有物件遮罩功能。"
+      "h": "5d217f400c24",
+      "t": "Kdenlive 的 Object Mask 在 Mac 上當機，直到我們在終端機中安裝了較舊的套件。我們沒有測試移動中的人物。我們在 Shotcut 或 FilmCraft 中都沒有找到自動主體去背功能。"
     },
     "cmp:final-cut-pro:row:srt.note": {
       "h": "5d698944889f",
@@ -717,8 +717,8 @@
       "t": "Final Cut Pro 稱這些功能為 auditions。我們在 Kdenlive、FilmCraft 或 Shotcut 中找不到相應工具。"
     },
     "cmp:final-cut-pro:row:ramps.note": {
-      "h": "104c070158d9",
-      "t": "FilmCraft 中逐漸減速的片段，不論在預覽或匯出的 MOV 中，都以正常速度播放。"
+      "h": "3a8e0e9decdd",
+      "t": "在選取 Smooth 的情況下，Kdenlive 的 Time Remap 會漸進改變速度；Linear 則會產生突變。在 FilmCraft 中，設定為逐漸放慢的片段無論在預覽或匯出的 MOV 中，都以正常速度播放。"
     },
     "cmp:final-cut-pro:row:autoframe.note": {
       "h": "1337b7f0a5e1",

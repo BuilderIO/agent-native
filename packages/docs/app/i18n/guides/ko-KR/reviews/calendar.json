@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar는 Google Calendar 위에 다중 계정 계획, 시간 슬롯 찾기, 예약 링크를 추가합니다. 무엇을 추가하는지, Google Calendar가 어디에서 이기는지 확인하세요."
     },
     "rev:calendar:v.intro": {
-      "h": "9b97c60ed3f6",
-      "t": "시간대를 넘나들며 일정을 잡고 있나요? **Agent-Native Calendar**는 두 도시의 시계를 나란히 보여주고 이벤트를 Google Calendar에 둡니다."
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar**는 데스크톱에서 여러 Google 캘린더를 확인하며 일정을 잡는 데 유용합니다. 알림을 받으려면 휴대전화에 Google Calendar를 유지하세요."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",

@@ -57,8 +57,8 @@
       "t": "OpenClaw 会在你管理的电脑上运行 AI 助手。你选择的版本决定了它能否按计划执行任务。"
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "夜间报告需要一台保持唤醒的电脑。**OpenClaw** 的 Agent-Native 版本会完全停用定时功能。"
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** 让你能在自己的电脑上运行 AI 助手，并通过普通文件编辑其记忆。如需定时任务，请从官方获取 OpenClaw。"
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",

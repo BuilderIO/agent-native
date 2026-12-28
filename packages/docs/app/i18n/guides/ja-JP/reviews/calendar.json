@@ -53,8 +53,8 @@
       "t": "Agent-Native CalendarはGoogle Calendarの上に、複数アカウントの計画、空き枠の検索、予約リンクを追加します。何を追加し、どこでGoogle Calendarが勝るかをご覧ください。"
     },
     "rev:calendar:v.intro": {
-      "h": "9b97c60ed3f6",
-      "t": "タイムゾーンをまたいで予定を立てていますか？**Agent-Native Calendar** は両都市の時計を並べて表示し、予定をGoogle Calendarに残します。"
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar** は、デスクで複数の Google カレンダーを横断して空き時間を見つけるのに役立ちます。通知用にはスマートフォンに Google カレンダーを残しておきましょう。"
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",

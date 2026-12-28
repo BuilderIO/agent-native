@@ -185,8 +185,8 @@
       "t": "**シーンを動かす前にクリップをグループ化してください。** ショットをタイトルや音楽と一緒にグループ化すると、移動しても位置がそろったままです。グループ化しないと、タイトルや音楽は元の位置に残ります。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "0fef17b75c98",
-      "t": "**キャプションとカットアウトには追加の設定が必要です。** Kdenlive では、音声をキャプションに変換したり、人を切り抜いたりするのに Python と追加ダウンロードが必要です。"
+      "h": "b590291c0dd5",
+      "t": "**人物の切り抜きには標準のセットアップ以上の手順が必要でした。** Object Mask は、Terminal で古いパッケージをインストールするまで Mac でクラッシュしました。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -245,8 +245,8 @@
       "t": "Mac で自動字幕を設定できますか？"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "62b92a2c1be3",
-      "t": "**Mac のセットアップ方法は確認できませんでした。** Kdenlive が案内している Python のインストール手順は Windows と Linux 向けのみです。\n\nキャプションがすでにある場合は、字幕エディタで SRT ファイルを読み込めます。"
+      "h": "82539cbd86dc",
+      "t": "**はい。** Speech to Text プラグインをインストールし、VOSK モデルを追加してください。モデルは ZIP から追加する必要がありました。Sequence > Subtitles > Speech Recognition を選択してください。\n\nキャプションがすでにある場合は、字幕エディターで SRT ファイルを読み込めます。"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -689,20 +689,20 @@
       "t": "Shotcut にマルチカムツールは見つかりませんでした。"
     },
     "cmp:final-cut-pro:row:captions.note": {
-      "h": "d474f6e54bd8",
-      "t": "Kdenlive では Python と音声モデルが必要ですが、Mac 向けの Python インストール手順はありません。Shotcut にはアプリ内のモデルダウンローダーがあります。FilmCraft では音声認識がオフになっています。"
+      "h": "6e16f5b13d09",
+      "t": "Kdenlive は Speech to Text プラグインをインストールし、ZIP から VOSK モデルを追加した後、Mac でキャプションをエクスポートしました。Shotcut にはアプリ内にモデルダウンローダーがあります。FilmCraft では音声認識がオフになっています。"
     },
     "cmp:final-cut-pro:row:find.note": {
       "h": "0d65657f22ad",
       "t": "Apple によると、Visual Search は米国英語に設定した Apple シリコン搭載 Mac で利用できます。Kdenlive、FilmCraft、Shotcut には、画像の内容で検索する同等の機能は見つかりませんでした。"
     },
     "cmp:final-cut-pro:row:tracking.note": {
-      "h": "7a0e944b79d9",
-      "t": "FilmCraft のコントロール一覧にはマスクのトラッキングがあります。動くオブジェクトにタイトルや画像を追従させる方法は確認できませんでした。"
+      "h": "b71d1ae5b5ef",
+      "t": "Kdenlive のトラッキングボックスはエクスポートで対象に追従しました。スクリプトによる確認では、FilmCraft はソフトウェアデコードにより全 45 フレームでマスクを追跡しました。WebCodecs ではフレーム 17 で停止しました。どちらのエディターでもタイトルは追従させていません。"
     },
     "cmp:final-cut-pro:row:cutout.note": {
-      "h": "b7ab811ca92d",
-      "t": "Kdenlive では Python と別途モデルが必要です。Shotcut には人物を自動で切り抜く機能が見つからず、FilmCraft にはオブジェクトマスキング機能がありません。"
+      "h": "5d217f400c24",
+      "t": "Kdenlive の Object Mask は、Terminal で古いパッケージをインストールするまで Mac でクラッシュしました。動く人物のテストはしていません。Shotcut または FilmCraft には被写体の自動切り抜き機能は見つかりませんでした。"
     },
     "cmp:final-cut-pro:row:srt.note": {
       "h": "5d698944889f",
@@ -717,8 +717,8 @@
       "t": "Final Cut Pro ではこれらをオーディションと呼びます。Kdenlive、FilmCraft、Shotcut には同等のツールは見つかりませんでした。"
     },
     "cmp:final-cut-pro:row:ramps.note": {
-      "h": "104c070158d9",
-      "t": "徐々に遅くなるよう設定したクリップは、FilmCraft ではプレビューでも書き出した MOV でも通常速度で再生されました。"
+      "h": "3a8e0e9decdd",
+      "t": "Kdenlive の Time Remap は Smooth を選択すると速度を段階的に変更しました。Linear では急激なジャンプが発生しました。徐々に遅くなるよう設定したクリップは、FilmCraft ではプレビューでもエクスポートした MOV でも通常速度で再生されました。"
     },
     "cmp:final-cut-pro:row:autoframe.note": {
       "h": "1337b7f0a5e1",

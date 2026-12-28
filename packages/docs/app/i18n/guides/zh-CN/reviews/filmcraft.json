@@ -481,8 +481,8 @@
       "t": "Premiere 的 Object Mask 在单帧中勾勒出了一个人的轮廓。我们没有检查跟踪功能。FilmCraft 没有这个工具。它的 Ultra Key 去除了绘制图形上的纯绿色背景，但柔和边缘变窄了，还带上了一点色调。"
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "FilmCraft 的防抖只能进行二维校正。我们没有在手持拍摄的素材上试过。"
+      "h": "a1d0780a9666",
+      "t": "Kdenlive 通过裁剪和放大减少了模拟相机抖动。FilmCraft 的 Warp Stabilizer 在我们导出的测试片段中依然保留了抖动。"
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

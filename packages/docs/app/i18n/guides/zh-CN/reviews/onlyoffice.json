@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE 可以免费离线编辑 Word 文件。我们检查了为 Word 用户另存副本时，分页、批注和修订会如何变化。"
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "即使批注在 **ONLYOFFICE Document Editor** 保存的文档中失去位置，页数也可能保持不变。"
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** 让你能离线免费处理 Word 文件。如需协同编辑，你需要连接相关服务或服务器。"
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",

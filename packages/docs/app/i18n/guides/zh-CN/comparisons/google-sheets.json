@@ -121,12 +121,12 @@
       "t": "GridCraft 是一款用于个人电子表格的免费编辑器。保存时会下载一个 Excel 文件，因此**你的更改不会同步到原始 Google Sheet**。"
     },
     "alt:google-sheets:app:gridcraft.slides[0].alt": {
-      "h": "ba253aa2f50e",
-      "t": "GridCraft 网页版，显示一张虚构的月度访问量和销售额表格。单元格 B2 从 120 改为 165，随后又改回 120。"
+      "h": "6e206928f3ee",
+      "t": "在 GridCraft 电子表格中更改数值。"
     },
     "alt:google-sheets:app:gridcraft.slides[0].clip.alt": {
-      "h": "ba253aa2f50e",
-      "t": "GridCraft 网页版，显示一张虚构的月度访问量和销售额表格。单元格 B2 从 120 改为 165，随后又改回 120。"
+      "h": "6e206928f3ee",
+      "t": "在 GridCraft 电子表格中更改数值。"
     },
     "alt:google-sheets:app:gridcraft.slides[1].alt": {
       "h": "a1c2fdb507c4",

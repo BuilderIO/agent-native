@@ -481,8 +481,8 @@
       "t": "Premiere の Object Mask は1つのフレームで人物の輪郭を捉えました。追跡機能は確認していません。FilmCraft にはこのツールがありません。Ultra Key では、描いた図形の単色の緑の背景を取り除けましたが、境界が狭まり、わずかに色が付きました。"
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "FilmCraft のスタビライザーは2次元でのみ補正する。手持ち素材で試していない。"
+      "h": "a1d0780a9666",
+      "t": "Kdenlive はクロップとズームインによりシミュレートしたカメラの手ぶれを低減しました。FilmCraft の Warp Stabilizer はエクスポートしたテストクリップに手ぶれを残しました。"
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",

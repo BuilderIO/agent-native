@@ -53,8 +53,8 @@
       "t": "WordCraft 是一款免费的文字处理软件，提供 Word 的选项卡、样式和审阅工具，适合您独立撰写和编辑文档。它无法运行 Word 宏，也不能与同事实时协作编辑。"
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "发送报告前请检查分页。长表格可能会让用 **WordCraft** 命令行工具生成的 PDF 多出页面。"
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** 为独立写作者免费提供熟悉的 Word 工具。如果需要使用宏或与队友实时协同编辑文档，请继续使用 Word。"
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",

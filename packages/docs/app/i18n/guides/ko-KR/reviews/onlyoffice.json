@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE를 사용하면 Word 파일을 무료로 오프라인에서 편집할 수 있습니다. Word를 사용하는 사람에게 보낼 사본을 저장했을 때 페이지 나누기, 댓글, 변경 내용 추적이 어떻게 되는지 확인했습니다."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "**ONLYOFFICE Document Editor**가 저장한 문서에서는 댓글이 위치를 잃어도 페이지 수는 그대로일 수 있습니다."
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor**를 사용하면 오프라인에서 Word 파일을 무료로 작업할 수 있습니다. 함께 편집하려면 연결된 서비스나 서버가 필요합니다."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",

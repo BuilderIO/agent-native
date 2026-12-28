@@ -481,8 +481,8 @@
       "t": "Premiere의 Object Mask는 한 프레임에서 사람의 윤곽을 표시했습니다. 추적 기능은 확인하지 않았습니다. FilmCraft에는 이 도구가 없습니다. FilmCraft의 Ultra Key는 그림으로 만든 도형에서 단색 녹색 배경을 제거했지만, 가장자리가 흐려지고 약간의 색조가 남았습니다."
     },
     "rev:filmcraft:note:steady": {
-      "h": "2002347433a4",
-      "t": "FilmCraft 스태빌라이저는 두 차원에서만 보정합니다. 손떨림 푸티지로는 테스트하지 않았습니다."
+      "h": "a1d0780a9666",
+      "t": "Kdenlive는 크롭 및 줌인으로 모의 카메라 흔들림을 줄였습니다. FilmCraft의 Warp Stabilizer는 내보낸 테스트 클립에 흔들림이 그대로 남았습니다."
     },
     "rev:filmcraft:note:linux": {
       "h": "896ca3d2e2d1",
