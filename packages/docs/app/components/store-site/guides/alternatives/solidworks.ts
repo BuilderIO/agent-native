@@ -110,7 +110,7 @@ export const solidworksAlternatives: AlternativesGuide = {
           "SolidCraft suits parts you design from scratch for 3D printing. You can revisit earlier edits in a browser, but the built-in AI chat needs the desktop app.",
         good: [
           "**Resize a part from its sketch.** SolidCraft describes how changing one dimension updates the features that depend on it.",
-          "**Use your own slicer.** SolidCraft’s Mac command-line tool exported a two-hole plate as an STL with the right dimensions. SolidCraft also lists 3MF export. We didn’t try 3MF or print the part.",
+          "**Use your own slicer.** In PrusaSlicer, both STL files from SolidCraft’s Mac command-line tool kept the plate’s dimensions and both holes stayed open through all 40 layers. We didn’t try 3MF or print the part.",
           "**Browser designs download as local .sc files.** Reopening our downloaded file kept the solid body intact.",
           "**You can connect an AI assistant.** The built-in chat panel needs the desktop app, and one user modeled a part from a pencil sketch using Codex through MCP.",
         ],

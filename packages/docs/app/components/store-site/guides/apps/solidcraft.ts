@@ -66,7 +66,7 @@ export const solidcraft: AppGuide = {
           app: "Part out for printing (STL/3MF)",
           cells: [
             { status: "verified", text: "STL checked, 3MF documented" },
-            "A two-hole plate kept its dimensions as an STL. We didn’t try a slicer or print the part.",
+            "Both STL files kept the plate’s dimensions in PrusaSlicer. Both holes stayed open through every layer. We didn’t print the part.",
           ],
         },
         {
@@ -191,7 +191,7 @@ export const solidcraft: AppGuide = {
         },
         {
           text: [
-            "SolidCraft’s Mac command-line tool (0.75.0) exported a 60 × 40 × 8 mm plate with two holes. Both the standard and finest STL files were closed meshes, with the right dimensions and less than 0.01% error in volume. We didn’t test the desktop export window or 3MF.",
+            "Both the standard and finest STL files from SolidCraft’s Mac command-line tool measured 60 × 40 × 8 mm in PrusaSlicer. Both holes stayed open through all 40 layers in each file. We didn’t print the part or test 3MF.",
           ],
         },
         {
@@ -227,14 +227,14 @@ export const solidcraft: AppGuide = {
   takeaway:
     "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
   feedback:
-    "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets, desktop chat and mesh export, we relied on SolidCraft’s documentation.",
+    "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets, desktop chat and 3MF export, we relied on SolidCraft’s documentation.",
   method: [
     ["We reopened a .sc design from the web version on a Mac."],
     [
       "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts. We checked opening only.",
     ],
     [
-      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app.",
+      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app. We exported the plate separately with SolidCraft 0.75.0’s Mac command-line tool. Both STL meshes were closed, with less than 0.01% error in volume. We opened each file in PrusaSlicer 2.7.2 and sliced it at 0.2 mm per layer. We checked the toolpaths for all 40 layers and the previews for layers 1, 20 and 40. We didn’t test the desktop export window or the direct connection to a slicer.",
     ],
     [
       "SLDPRT is SOLIDWORKS’s own format, so its Compatibility says Native. Overall leaves it out.",
