@@ -26,7 +26,7 @@ Agent-Native を既存の製品に埋め込む: SaaS アプリを維持し、耐
   </div>
   <div class="diagram-panel center" data-rough>
     <strong>Agent-Native sidecar</strong
-    ><small class="diagram-muted">永続チャット · アプリ状態 · 拡張機能</small>
+    ><small class="diagram-muted">永続チャット · アプリ状態 · アクション</small>
   </div>
   <div class="diagram-arrow diagram-muted" aria-hidden="true">&rarr;</div>
   <div class="diagram-box" data-rough>
@@ -66,14 +66,14 @@ Agent-Native を既存の製品に埋め込む: SaaS アプリを維持し、耐
 ほとんどの SaaS ホストでは、**完全な組み込みランタイム** (サーバー プラグイン) を使用します
 `createAgentNativeEmbeddedPlugin` と `<AgentNativeEmbedded>` クライアント
 コンポーネント。これは推奨されるデフォルトです。フレームワーク全体を再利用します
-(actions、SQL-backed アプリの状態、拡張機能、ブラウザー セッション ツール) および
+(actions、SQL-backed アプリの状態、ブラウザー セッション ツール) および
 エージェントは、ユーザーがすでに使用しているページを表示して操作することができます。
 
 ホストは Agent-Native サーバー ルートを既存のアプリにマウントし、その
 ユーザーが Agent-Native にログインし、製品 UI に React サイドバーを表示します。
 Agent-Native は、ホスト展開、ホスト セッション、および構成済みのを使用します
 `DATABASE_URL` は独自のフレームワーク テーブルを管理します: チャット スレッド、設定
-アプリケーションの状態、拡張機能、拡張機能データ、シークレット、ブラウザ セッション、および
+アプリケーションの状態、シークレット、ブラウザ セッション、および
 行動ルート。
 
 ```bash
@@ -163,7 +163,7 @@ export function BuilderAppShell({ children, content, editor }) {
 }
 ```
 
-このモードは完全なフレームワークを再利用するため、推奨されるデフォルトです。バックエンド actions は `/_agent-native/actions` の下にマウントされ、エージェントは UI と同じ actions を呼び出すことができ、ユーザー作成の拡張機能は SQL に保存され、`extensionData` は永続的でユーザー/組織スコープであり、ブラウザ セッション ツールによりバックエンド エージェントは現在開いているタブを検査または操作できます。
+このモードは完全なフレームワークを再利用するため、推奨されるデフォルトです。バックエンド actions は `/_agent-native/actions` の下にマウントされ、エージェントは UI と同じ actions を呼び出すことができ、ブラウザ セッション ツールによりバックエンド エージェントは現在開いているタブを検査または操作できます。
 
 ホスト認証はサーバー側です。ブラウザからの ID を信頼できる情報源として渡さないでください。ホストのリクエスト/セッション オブジェクト、または有効期間が短いサーバー検証済みトークンを使用します。ホストが電子メールを公開しない場合は、安定した `userId` を返すと、Agent-Native はそれを所有者キーとして使用します。
 
@@ -188,11 +188,10 @@ export default createAgentNativeEmbeddedPlugin({
 上記の電池付きプラグインは、幸せな道です。これらのいずれかに手を伸ばしてください
 それがあなたの状況により適している場合のみ:
 
-| モード                              | 次の場合に使用します                                                                                                             | パッケージ                               |
-| ----------------------------------- | -------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------- |
-| **埋め込みアプリ ピッカー**         | 完全な Agent-Native アプリを集中 iframe (アセット ピッカー、フォーム ビルダー、承認パネル) として起動します。                    | `@agent-native/embedding`                |
-| **`<AgentNative>` ホスト ブリッジ** | ページ コンテキストとクライアント actions を手動で接続するスタンドアロン サイドカー アプリまたはクロスオリジン iframe。          | `@agent-native/core/client`              |
-| **ポータブル拡張機能**              | SaaS がすでに拡張機能のストレージ/承認を所有している場合に、ホスト ユーザーがサンドボックス ミニアプリを構築できるようにします。 | `@agent-native/core/client` 拡張スロット |
+| モード                              | 次の場合に使用します                                                                                                    | パッケージ                  |
+| ----------------------------------- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| **埋め込みアプリ ピッカー**         | 完全な Agent-Native アプリを集中 iframe (アセット ピッカー、フォーム ビルダー、承認パネル) として起動します。           | `@agent-native/embedding`   |
+| **`<AgentNative>` ホスト ブリッジ** | ページ コンテキストとクライアント actions を手動で接続するスタンドアロン サイドカー アプリまたはクロスオリジン iframe。 | `@agent-native/core/client` |
 
 下位レベルの `@agent-native/embedding` パッケージは以下を公開します:
 
@@ -501,127 +500,6 @@ export function SidecarRuntime() {
 バックエンド actions は、更新、閉じたブラウザ、再試行、または統合によってトリガーされた実行後に存続する必要があるもののデフォルトである必要があります。これらはサイドカー アプリの通常の Agent-Native アクション/ツール レイヤーに属しており、エージェントはチャット、自動化、Slack/テレグラム/電子メール統合、およびバックグラウンド ジョブからそれらを呼び出すことができます。
 
 クライアント actions は、1 つのブラウザ タブへのライブ ブリッジです。ホストは `source: "client"` および `availability: "browser-session"` を使用してそれらをアドバタイズし、サイドカーはそのマニフェストを一時的なものとして扱う必要があります。ルートまたは選択が変更されると actions を再リストし、タブが消えるとバックエンド actions にフォールバックします。
-
-### ポータブル拡張機能
-
-> Agent-Native で管理したい場合は、電池付属のプラグインをお勧めします
-> 拡張機能の定義、承認、ストレージ、エージェント作成の拡張機能。使用
-> 以下のポータブル スロットは、SaaS がすでにそれらの懸念事項を所有している場合にのみ使用されます。
-
-SDK は、ユーザー定義の拡張機能もサポートしています。ホスト SaaS が名前付きスロットでレンダリングできるサンドボックス化された Alpine.js ミニアプリです。これは、顧客がエージェントが使用するのと同じアクション/コンテキスト サーフェスに対して独自の小さなパネル、電卓、ダッシュボード、またはワークフロー ヘルパーを構築したい場合に使用します。
-
-```tsx
-import {
-  AgentNativeExtensionSlot,
-  createHttpAgentNativeExtensionStorage,
-  defineClientAction,
-} from "@agent-native/core/client/host";
-const storage = createHttpAgentNativeExtensionStorage({
-  endpoint: "/api/agent-native/extensions/storage",
-  headers: () => ({ Authorization: `Bearer ${sessionToken()}` }),
-});
-
-const actions = [
-  defineClientAction({
-    name: "list-at-risk-customers",
-    description: "List customers currently at risk",
-    schema: { type: "object", properties: {} },
-    run: () => crmApi.customers.list({ status: "at-risk" }),
-  }),
-];
-
-const customerHealthExtension = {
-  id: "customer-health",
-  name: "Customer health",
-  description: "Shows at-risk customers and quick notes.",
-  manifest: {
-    slots: ["crm.customer.sidebar"],
-    requestedActions: ["list-at-risk-customers"],
-    requestedCommands: ["openResource", "refreshData"],
-    storageScopes: ["user", "org"],
-  },
-  content: `
-    <div x-data="{
-      customers: [],
-      note: '',
-      async init() {
-        this.customers = await appAction('list-at-risk-customers', {})
-        const row = await extensionData.get('notes', slotContext.customerId, { scope: 'user' })
-        this.note = row?.data?.text || ''
-      },
-      async save() {
-        await extensionData.set('notes', slotContext.customerId, { text: this.note }, { scope: 'user' })
-        await agentNative.refresh({ customerId: slotContext.customerId })
-      }
-    }" x-init="init()" class="space-y-3">
-      <textarea class="w-full rounded-md border bg-background p-2" x-model="note"></textarea>
-      <button class="rounded-md bg-primary px-3 py-2 text-primary-foreground" @click="save()">Save</button>
-    </div>
-  `,
-};
-
-export function CustomerSidebar({ customer, userExtensions }) {
-  return (
-    <AgentNativeExtensionSlot
-      id="crm.customer.sidebar"
-      extensions={[customerHealthExtension, ...userExtensions]}
-      context={{ customerId: customer.id, plan: customer.plan }}
-      actions={actions}
-      storage={storage}
-      storageContext={{
-        userId: currentUser().id,
-        organizationId: currentOrganization().id,
-      }}
-      getContext={() => ({
-        resource: { type: "customer", id: customer.id, name: customer.name },
-      })}
-      commands={{
-        refreshData: async () => queryClient.invalidateQueries(),
-      }}
-    />
-  );
-}
-```
-
-マニフェストはインストール コントラクトです。 `requestedActions`、`requestedCommands`、または `storageScopes` が存在する場合、SDK は、iframe リクエストがアクション ブリッジまたはストレージ アダプターに到達する前に、ホスト内でそれらを強制します。 `slots` が存在する場合、`AgentNativeExtensionSlot` は一致するスロットでのみ拡張機能をレンダリングします。ホストは、`allowedActions`、`allowedCommands`、`allowedStorageScopes` を使用してスロットごとのポリシーをオーバーライドできます。
-
-拡張子はプレーン HTML です。 iframe ランタイムは、同じ安全なブリッジ プリミティブをミニアプリに提供します。
-
-```html
-<div
-  x-data="{ customers: [], async init() { this.customers = await appAction('list-at-risk-customers', {}) } }"
-  x-init="init()"
->
-  <template x-for="customer in customers" :key="customer.id">
-    <button
-      class="block w-full rounded-md px-3 py-2 text-left hover:bg-muted"
-      x-text="customer.name"
-      @click="agentNative.command('openResource', { type: 'customer', id: customer.id })"
-    ></button>
-  </template>
-</div>
-```
-
-iframe 内で使用可能なグローバル:
-
-| ヘルパー                       | 目的                                                                           |
-| ------------------------------ | ------------------------------------------------------------------------------ |
-| `appAction(name, args)`        | ホストが宣言したアクションを実行します。                                       |
-| `agentNative.context()`        | 現在のホスト ページ、リソース、スロット、およびユーザー データを読み取ります。 |
-| `agentNative.command(name, p)` | ホストに移動、更新、再マウント、または開くように依頼します。                   |
-| `agentNative.refresh(payload)` | `refreshData` のショートカット。                                               |
-| `extensionData.*`              | ホスト アダプタを通じて拡張ローカル データを保持します。                       |
-
-デフォルトでは、`extensionData` はブラウザ `localStorage` を使用します。これはプロトタイプやローカル ウィジェットに便利です。実稼働 SaaS ホストは、ユーザーおよび組織を対象とした拡張データが耐久性があり、監査可能で、アプリの権限によって管理されるように、バックエンドでサポートされる `storage` アダプターを渡す必要があります。汎用 HTTP アダプターは、`{ operation, extensionId, slotId, collection, id, data, options, context }` のような POST ボディを送信し、`{ result }` または結果の JSON を直接期待します。
-
-このポータブルな SDK レイヤーは、フレームワークの組み込み SQL をサポートする拡張機能ストアとは別のものです。 Agent-Native アプリでは、既存の `ExtensionSlot`/`EmbeddedExtension` コンポーネントと `create-extension` アクションを使用します。ホスト型 SaaS 埋め込みシナリオで、拡張機能の定義、承認、ストレージ、エージェントが作成した拡張機能をすぐに使用できるように Agent-Native で管理する場合は、`createAgentNativeEmbeddedPlugin()` と `AgentNativeEmbedded` を推奨します。 `AgentNativeExtensionSlot` は、SaaS が拡張機能の定義、承認、マーケットプレイス、ストレージ、請求をすでに所有している場合にのみ使用してください。
-
-セキュリティ モデル:
-
-- 拡張 iframe は `allow-same-origin` なしでサンドボックス化されます。ミニアプリは親 DOM、Cookie、またはアプリ ランタイムを直接読み取ることはできません。
-- 拡張機能は、actions と、ホストと拡張機能のマニフェストによって許可されたコマンドのみを呼び出すことができます。
-- リスクのある actions は、ホストが承認フローを表示できるように、`destructive` または `requiresApproval` を設定する必要があります。
-- ユーザーが作成した拡張機能 HTML を信頼できないものとして扱います。マーケットプレイスのインストールを確認し、アクションの使用状況をログに記録し、バックエンド ストレージをユーザー/組織ごとに調査します。
 
 ### セッションとタブ
 

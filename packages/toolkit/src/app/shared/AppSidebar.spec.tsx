@@ -8,7 +8,12 @@ import {
 } from "@agent-native/toolkit/ui/tooltip";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { MemoryRouter, useLocation } from "react-router";
+import {
+  createMemoryRouter,
+  MemoryRouter,
+  RouterProvider,
+  useLocation,
+} from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { AppSidebar, RouterSidebarLink } from "./AppSidebar.js";
@@ -131,5 +136,66 @@ describe("AppSidebar (router links)", () => {
     expect(
       container.querySelector('[data-testid="current-path"]')?.textContent,
     ).toBe("/settings");
+  });
+
+  describe("in an app mounted at /team-pulse", () => {
+    function renderMounted(brandHref: string, extraRoutes: string[] = []) {
+      const page = (
+        <AppSidebar
+          showBadge={false}
+          brandName="Team Pulse"
+          brandHref={brandHref}
+        />
+      );
+      const router = createMemoryRouter(
+        [
+          { index: true, element: page },
+          ...["standup", "home", ...extraRoutes].map((path) => ({
+            path,
+            element: page,
+          })),
+          { path: "*", element: page },
+        ],
+        { basename: "/team-pulse", initialEntries: ["/team-pulse/standup"] },
+      );
+      act(() => root.render(<RouterProvider router={router} />));
+      const brand = container.querySelector<HTMLAnchorElement>(
+        'a[aria-label="Team Pulse"]',
+      );
+      if (!brand) throw new Error("Missing brand link");
+      const href = brand.getAttribute("href");
+      act(() => brand.click());
+      return { href, url: router.state.location.pathname };
+    }
+
+    it.each([
+      ["/", "/team-pulse"],
+      ["/standup", "/team-pulse/standup"],
+      ["/team-pulse", "/team-pulse"],
+      ["/team-pulse/", "/team-pulse"],
+      ["/team-pulse/standup", "/team-pulse/standup"],
+      ["/team-pulse/home?tab=today", "/team-pulse/home?tab=today"],
+    ])("brand link %s points into the mount once", (brandHref, expected) => {
+      const { href, url } = renderMounted(brandHref);
+      expect(href).toBe(expected);
+      expect(url).toBe(expected.split("?")[0]);
+    });
+
+    it.each([[":memberId"], [":view/:threadId"]])(
+      "strips the mount when only a dynamic %s route matches it",
+      (dynamicRoute) => {
+        const brandHref =
+          dynamicRoute === ":memberId" ? "/team-pulse" : "/team-pulse/home";
+        const { href, url } = renderMounted(brandHref, [dynamicRoute]);
+        expect(href).toBe(brandHref);
+        expect(url).toBe(brandHref);
+      },
+    );
+
+    it("keeps a real route that repeats the mount name", () => {
+      const { href, url } = renderMounted("/team-pulse", ["team-pulse"]);
+      expect(href).toBe("/team-pulse/team-pulse");
+      expect(url).toBe("/team-pulse/team-pulse");
+    });
   });
 });

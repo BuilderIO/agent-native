@@ -47,6 +47,36 @@ describe("requestNetlifyApi", () => {
     }
   });
 
+  for (const method of ["PUT", "PATCH", "POST"]) {
+    it(`retries a rate-limited ${method} with the same request body`, async () => {
+      const originalFetch = globalThis.fetch;
+      const body = JSON.stringify({ key: "DATABASE_URL", values: [] });
+      let calls = 0;
+      globalThis.fetch = async (_url, options) => {
+        calls += 1;
+        assert.equal(options?.method, method);
+        assert.equal(options?.body, body);
+        return calls === 1
+          ? new Response(null, {
+              status: 429,
+              headers: { "retry-after": "0" },
+            })
+          : new Response("ok", { status: 200 });
+      };
+
+      try {
+        const response = await requestNetlifyApi("https://example.test", {
+          method,
+          body,
+        });
+        assert.equal(response.status, 200);
+        assert.equal(calls, 2);
+      } finally {
+        globalThis.fetch = originalFetch;
+      }
+    });
+  }
+
   it("retries transient server errors for idempotent deletes", async () => {
     const originalFetch = globalThis.fetch;
     let calls = 0;

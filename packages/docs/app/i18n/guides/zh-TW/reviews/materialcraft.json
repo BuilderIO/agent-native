@@ -1,0 +1,432 @@
+{
+  "units": {
+    "rev:materialcraft:title": {
+      "h": "ec66648da2dc",
+      "t": "MaterialCraft 評測：免費 3D 材質製作應用程式，與 Substance 3D Designer 比較"
+    },
+    "rev:materialcraft:edition": {
+      "h": "5b8f82afd649",
+      "t": "測試於 2026 年 12 月"
+    },
+    "rev:materialcraft:choice": {
+      "h": "207860f8b712",
+      "t": "免費的開源 Substance 3D Designer 替代品"
+    },
+    "rev:materialcraft:reason": {
+      "h": "9380e77eb1ab",
+      "t": "**只要建立一次材質表面，就能用滑桿調整。** 分享專案的任何人都能在瀏覽器中開啟，不需要帳戶。"
+    },
+    "rev:materialcraft:headline": {
+      "h": "5ff3b2d1aa32",
+      "t": "用過 Designer 之後，MaterialCraft 會不會讓您覺得熟悉？"
+    },
+    "rev:materialcraft:body": {
+      "h": "4b32f2b65d96",
+      "t": "**您仍然是透過連接區塊來建立材質，並在模型上查看效果。**您可以把設定轉成滑桿，但無法將這些控制項以 SBSAR 檔案傳送到 Painter。"
+    },
+    "rev:materialcraft:result": {
+      "h": "e04179f2a42c",
+      "t": "如果要製作簡單的牆面或彩繪表面，MaterialCraft 就能完成整個流程。您可以建立圖樣、在模型上查看、用滑桿調整，並儲存遊戲或 3D 應用程式所需的圖像。"
+    },
+    "rev:materialcraft:snag": {
+      "h": "8ea8e6d795de",
+      "t": "**有些材質庫區塊在較高解析度下會失敗。** Dirt 4 就是其中一個在 1024 像素下無法渲染的圖案。"
+    },
+    "rev:materialcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:materialcraft:tradeoff": {
+      "h": "c47391888c15",
+      "t": "**如果您需要在其他應用程式中調整材質，請選擇 Designer。**它的 SBSAR 檔案會保留滑桿設定。\n\nMaterialCraft 以大量現成素材涵蓋基本需求。Designer 則提供更多字型選擇。"
+    },
+    "rev:materialcraft:takeaway": {
+      "h": "5010ad45f6a9",
+      "t": "**如果你的遊戲或場景需要完成圖，就選 MaterialCraft。** 把原始 SBS 專案保留在 Designer 中，因為把檔案移回去可能改變完成效果，或破壞區塊之間的連接。\n\n**如果客戶需要可調整的 SBSAR 檔案，就繼續使用 Designer。** 在緊迫時限下它也更安全，因為簡化圖案或縮小尺寸不一定能修好失敗的渲染。"
+    },
+    "rev:materialcraft:feedback": {
+      "h": "5a622464285f",
+      "t": "分享材質後，Designer 能讓您更靈活地控制後續處理方式。比較以下 18 項工具，包括在其他應用程式中仍可使用的滑桿。"
+    },
+    "rev:materialcraft:desc": {
+      "h": "c009a38cdeaf",
+      "t": "MaterialCraft 會用方塊建立可重複拼接的 3D 材質，您可以用滑桿調整，並輸出完成的圖像。看看它無法交給其他應用程式處理的部分。"
+    },
+    "rev:materialcraft:v.intro": {
+      "h": "403f68a71d47",
+      "t": "您的隊友喜歡石牆效果，但希望間距窄一點。**他們能自行調整間距嗎**，還是您得再傳一組材質給他們？"
+    },
+    "rev:materialcraft:v.good[0]": {
+      "h": "cdd0e17d9cd3",
+      "t": "**您不必親手製作每個部分。** MaterialCraft 附有大量現成元件，可供連接和調整。"
+    },
+    "rev:materialcraft:v.good[1]": {
+      "h": "58b3dcc933f8",
+      "t": "**一個滑桿就能改變整面牆。** 把石塊調小，模型上的圖樣就會更新。"
+    },
+    "rev:materialcraft:v.good[2]": {
+      "h": "31c968b6ed04",
+      "t": "**您不必付費購買應用程式，也能分享材質。**團隊成員不必註冊帳號，就能在瀏覽器中開啟專案。"
+    },
+    "rev:materialcraft:v.bad[0]": {
+      "h": "9c7581695919",
+      "t": "**細節繁複的材質可能會因錯誤而中止。** 有些方塊遇到太精細的圖樣就會失敗，還有一位檢查過程式碼的人找不到提高限制的設定。"
+    },
+    "rev:materialcraft:v.bad[1]": {
+      "h": "9888d12aba72",
+      "t": "**Designer 往返並不可靠。** 12 個專案中有 5 個傳回時遺失了編輯和方塊連接，另外 3 個即使編輯保留下來，外觀也不同了。"
+    },
+    "rev:materialcraft:win.alt": {
+      "h": "2217bb9b3095",
+      "t": "MaterialCraft Mac 版中的連接方塊，以及圓角立方體上的綠色釉面磁磚"
+    },
+    "rev:materialcraft:perf": {
+      "h": "a4449f3cffef",
+      "t": "**Designer 在三項工作上都更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。"
+    },
+    "rev:materialcraft:method[0][0]": {
+      "h": "1692883ed0a6",
+      "t": "針對我們試用的功能，Designer 專案使用網頁版，其餘部分則使用 Mac 應用程式和命令列工具。我們也參考了開發者提供的說明文件和原始程式碼。"
+    },
+    "rev:materialcraft:method[1][0]": {
+      "h": "65e845ed1e97",
+      "t": "我們使用 MaterialCraft 的 Mac 命令列工具 (0.5.0) 建立並算出釉面磁磚，接著在 Mac 應用程式中開啟。同一工具以 1024 像素算出素材庫中的 180 個項目裡的 163 個，另外 17 個失敗，其中包括 Dirt 4。"
+    },
+    "rev:materialcraft:method[2][0]": {
+      "h": "b777f48f0e70",
+      "t": "石牆和旋轉預覽展示的是瀏覽器中的 MaterialCraft。MaterialCraft 也適用於 Windows、Mac 和 Linux。"
+    },
+    "rev:materialcraft:method[3][0]": {
+      "h": "93fd5bd676c5",
+      "t": "Designer 的每一列資訊都來自 Adobe 說明文件。"
+    },
+    "rev:materialcraft:method[4][0]": {
+      "h": "648fdc05115e",
+      "t": "我們在 Mac 上用 MaterialCraft 網頁版 (0.5.0) 和 Designer 16.1.2 試用了 12 個 Designer 專案。"
+    },
+    "rev:materialcraft:method[5][0]": {
+      "h": "4be885fe516e",
+      "t": "這 12 個專案都是由其他人製作並發布的。其中 5 個是金屬材質，使用相同的 6 個區塊，但設定值不同。"
+    },
+    "rev:materialcraft:method[6][0]": {
+      "h": "34b8dcc34bae",
+      "t": "我們在 15 分鐘內逐一用 MaterialCraft 開啟，變更一個設定值，儲存為 SBS，然後在 Designer 中開啟副本，並排對照套用相同變更的原始檔。測試到一半時，我們將變更後的重新計算時間限制為 30 分鐘。"
+    },
+    "rev:materialcraft:method[7][0]": {
+      "h": "4476d96811ff",
+      "t": "有兩個專案重試了一次，因為第一次結束時沒有結果，而且只計算第 2 次的結果。12 個專案都能在 MaterialCraft 中開啟，12 個已儲存的副本中有 7 個能在 Designer 中開啟，且保留我們的修改，無須修復；這 7 個之中有 4 個在我們的兩個 AI 讀取器看來都正確。"
+    },
+    "rev:materialcraft:method[8][0]": {
+      "h": "1d5b98af0e2a",
+      "t": "7 個中的 2 個，一個石材和一個鏽蝕效果，比原始版本呈現更細緻的細節。"
+    },
+    "rev:materialcraft:method[9][0]": {
+      "h": "65e7ac6af255",
+      "t": "MaterialCraft 會在副本中將圖片尺寸設為 1024 px。原始檔沒有設定尺寸，因此 Designer 會以 256 px 繪製。"
+    },
+    "rev:materialcraft:method[10][0]": {
+      "h": "d9774975625d",
+      "t": "對最後一個專案，也就是一組木板，兩位評讀者的看法不一致。"
+    },
+    "rev:materialcraft:method[11][0]": {
+      "h": "1300de2b1ead",
+      "t": "另外 5 個副本都是金屬材質。它們在 Designer 中開啟時，區塊之間的連線都不見了，我們的變更也沒有套用。"
+    },
+    "rev:materialcraft:method[12][0]": {
+      "h": "99828b566de0",
+      "t": "在 MaterialCraft 中，這些材質的高光和光澤圖片都是黑色，但原始檔在 Designer 中會顯示顏色。"
+    },
+    "rev:materialcraft:method[13][0]": {
+      "h": "8b373096080f",
+      "t": "我們沒有評分其他 7 個專案在 MaterialCraft 中的外觀，因為兩個應用程式的圖片尺寸和 3D 燈光設定並不一致。這是我們的疏失；看到評讀者的答案後，我們決定不納入這項比較。"
+    },
+    "rev:materialcraft:method[14][0]": {
+      "h": "d77ce0934037",
+      "t": "SBS 是 Designer 自己的格式，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
+    },
+    "rev:materialcraft:method[15][0]": {
+      "h": "71ca5762e775",
+      "t": "錯誤回報說明的是特定問題，不計入使用者回饋評分。"
+    },
+    "rev:materialcraft:compat.heading": {
+      "h": "40b7de4932a7",
+      "t": "可以開啟我的 Designer 專案嗎？"
+    },
+    "rev:materialcraft:compat.body": {
+      "h": "e4f9006f668b",
+      "t": "**MaterialCraft 儲存時可能改變專案的解析度。** 製作者沒有保證每項編輯都能傳回，我們有兩個副本傳回時細節更豐富，因為 MaterialCraft 儲存了 1024 像素，而原始檔案沒有設定解析度。"
+    },
+    "rev:materialcraft:compat.evidence": {
+      "h": "f34447b469e4",
+      "t": "MaterialCraft 的檔案格式"
+    },
+    "rev:materialcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "匯入的檔案"
+    },
+    "rev:materialcraft:compat.table.takeaway": {
+      "h": "e0741c9ec256",
+      "t": "**12 個 Designer 專案都能開啟，但只有 4 個傳回時外觀正確。** 有 5 個遺失了編輯和方塊連接，而 .sbs 檔案仍需要它獨立的資源資料夾。"
+    },
+    "rev:materialcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:materialcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "rev:materialcraft:compat.table.row[0].c[0]": {
+      "h": "ee47f39c9b20",
+      "t": "12 份中有 7 份保留編輯，4 份外觀正確"
+    },
+    "rev:materialcraft:compat.table.row[0].c[1]": {
+      "h": "e6911fc0f6d9",
+      "t": "12 個專案全部開啟，但**五個在回到 Designer 的過程中遺失了編輯和區塊連結**。七個完整無缺地回來，四個與原始外觀吻合。"
+    },
+    "rev:materialcraft:compat.table.row[1].c[0]": {
+      "h": "8a160fdb8a84",
+      "t": "無法開啟"
+    },
+    "rev:materialcraft:compat.table.row[1].c[1]": {
+      "h": "42c47c0c8e02",
+      "t": "MaterialCraft 無法開啟 SBSAR，也無法為 Painter 或遊戲引擎的 Substance 外掛製作 SBSAR。如果您手上只有已發布的 SBSAR，**請索取 SBS 專案**，才能編輯其中的積木。"
+    },
+    "rev:materialcraft:story:ready-made-parts.heading": {
+      "h": "27338a62a6c7",
+      "t": "我需要手動畫每一塊磁磚嗎？"
+    },
+    "rev:materialcraft:story:ready-made-parts.body": {
+      "h": "f8fa3560b3c8",
+      "t": "**建構一塊磁磚，讓圖案自行重複。** 在這個釉面圖案中，一個區塊改變每一塊磁磚的顏色，另一個區塊柔化邊緣。\n\n你也可以從材質庫圖案開始。有些圖案，包括 Dirt 4，在 1024 像素下無法渲染。"
+    },
+    "rev:materialcraft:story:ready-made-parts.img[0].alt": {
+      "h": "f46c83da3c61",
+      "t": "MaterialCraft Mac 版中，圓角立方體上的綠色釉面磁磚，以及上方的連接方塊"
+    },
+    "rev:materialcraft:story:ready-made-parts.img[1].alt": {
+      "h": "2b23198f4728",
+      "t": "圓角表面上的綠色釉面磁磚"
+    },
+    "rev:materialcraft:story:check-the-finish.heading": {
+      "h": "1eb999edae62",
+      "t": "我能看出某種材質在 3D 物件上的光澤感嗎？"
+    },
+    "rev:materialcraft:story:check-the-finish.b[0].t[0]": {
+      "h": "c9477262ba6d",
+      "t": "**轉動立方體，查看光線落在哪裡。** 高光會掃過它的稜角，比平面檢視更容易判斷光澤。"
+    },
+    "rev:materialcraft:story:check-the-finish.b[1].t[0]": {
+      "h": "07a7b0786156",
+      "t": "平面檢視更適合找出圖案重複的位置。3D 預覽有自己的光線，因此在你的場景中，光澤感可能看起來不同。"
+    },
+    "rev:materialcraft:story:share-a-material.heading": {
+      "h": "e93e100255f6",
+      "t": "之後還能讓別人調整您的材質嗎？"
+    },
+    "rev:materialcraft:story:share-a-material.b[0].t[0]": {
+      "h": "29058b5fc9b8",
+      "t": "**分享 MaterialCraft 專案，團隊成員就能不必註冊帳號，在瀏覽器中調整內容。**若要在 TextureCraft 中使用滑桿，他們需要安裝這兩款桌面應用程式。"
+    },
+    "rev:materialcraft:story:share-a-material.b[1].t[0]": {
+      "h": "d2fc98073e7d",
+      "t": "隊友可以讓牆面看起來更粗糙，或調整間距，不必重新製作圖樣。其中三個滑桿可控制牆面上石塊的數量、表面紋理，以及石塊之間的間隙。"
+    },
+    "rev:materialcraft:story:share-a-material.b[2].img[0].alt": {
+      "h": "748949bf1687",
+      "t": "圖表旁顯示圓柱上的石牆和扁平預覽，Stones across 設為 11、Surface grain 設為 0.55、Gap width 設為 2.50"
+    },
+    "rev:materialcraft:story:share-a-material.b[3].t[0]": {
+      "h": "24e807714acd",
+      "t": "MaterialCraft 無法匯出 SBSAR 檔案，因此您無法將這些滑桿交給使用 Substance 3D Painter 或遊戲引擎外掛程式的人。您可以改傳完成的材質圖像。"
+    },
+    "rev:materialcraft:qa[0][0]": {
+      "h": "2a5b60a42237",
+      "t": "MaterialCraft 真的免費嗎？"
+    },
+    "rev:materialcraft:qa[0][1]": {
+      "h": "00652b6857dc",
+      "t": "**是，而且不需要帳戶。** 它採用 MIT 或 Apache 2.0 授權，並以開源方式提供。Designer 隨 Adobe 的 Substance 3D Collection 提供，每月 $59.99。Steam 也有販售，Indie 方案每月 $24.99，2026 版本則是一次付清 $199.99。"
+    },
+    "rev:materialcraft:qa[0][2]": {
+      "h": "77ad4c539476",
+      "t": "Adobe 的 Substance 3D 價格"
+    },
+    "rev:materialcraft:qa[1][0]": {
+      "h": "3fed46142496",
+      "t": "我可以在 Blender 或遊戲引擎中使用 MaterialCraft 材質嗎？"
+    },
+    "rev:materialcraft:qa[1][1]": {
+      "h": "acd621e32caa",
+      "t": "**可以，使用圖像即可。** 匯出基礎色彩、法線、粗糙度、金屬度和高度貼圖，再將它們連接到您的 3D 應用程式中。MaterialCraft 也能匯出 MaterialX，供支援此格式的應用程式使用。"
+    },
+    "rev:materialcraft:qa[1][2]": {
+      "h": "da3bc1b6358c",
+      "t": "MaterialCraft 可匯出的格式"
+    },
+    "rev:materialcraft:qa[2][0]": {
+      "h": "7bfee6dba687",
+      "t": "MaterialCraft 可以開啟 SBSAR 嗎？"
+    },
+    "rev:materialcraft:qa[2][1]": {
+      "h": "71432b4ac87e",
+      "t": "**不行。請改索取 SBS 專案。** SBSAR 包含完成的材質和作者選定的滑桿，不包含背後的方塊。"
+    },
+    "rev:materialcraft:qa[2][2]": {
+      "h": "681317bd2c7b",
+      "t": "Adobe 關於 SBSAR 檔案的說明"
+    },
+    "rev:materialcraft:qa[3][0]": {
+      "h": "86b626dc4c32",
+      "t": "我該把哪種 MaterialCraft 檔案傳給別人？"
+    },
+    "rev:materialcraft:qa[3][1]": {
+      "h": "7393f6126015",
+      "t": "**如果對方使用 MaterialCraft，請傳送 MCRAFT 檔案。** 它會將專案和圖像放在一起。SBS 專案會將圖像存放在獨立資料夾，因此請將 SBS 檔案和該資料夾一起壓縮。"
+    },
+    "rev:materialcraft:qa[3][2]": {
+      "h": "dd2966c06874",
+      "t": "MaterialCraft 如何儲存專案"
+    },
+    "rev:materialcraft:qa[4][0]": {
+      "h": "1d6f3f6128ff",
+      "t": "我可以為 MaterialCraft 加入功能嗎？"
+    },
+    "rev:materialcraft:qa[4][1]": {
+      "h": "16fd6a5d46c0",
+      "t": "**可以，透過模組，也就是從「應用程式與模組」取得的小型附加元件。** 「Find dead ends」會指出沒有連到其他地方的方塊，「Trace impact」則會顯示修改會影響哪些部分。這兩個模組都不會編輯您的材質。"
+    },
+    "rev:materialcraft:qa[4][2]": {
+      "h": "06b335fd52c4",
+      "t": "瀏覽模組"
+    },
+    "rev:materialcraft:rep:fb[0].miss": {
+      "h": "f08b71928f0b",
+      "t": "有位使用者回報，**部分雜訊圖樣在較大尺寸下會失效**。"
+    },
+    "rev:materialcraft:rep:fb[0].q[0].text": {
+      "h": "b2b0894225b4",
+      "t": "部分程式庫中的雜訊在較高縮放比例下會失效"
+    },
+    "rev:materialcraft:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:materialcraft:rep:fb[1].q[0].text": {
+      "h": "ee8558797768",
+      "t": "我以前用 Substance Designer 做過一些紋理，很喜歡它的做法，只是最近比較少做這類 3D 工作。"
+    },
+    "rev:materialcraft:rep:fb[1].q[0].source": {
+      "h": "8c16cb60d904",
+      "t": "Hacker News，2021 年 7 月 4 日"
+    },
+    "rev:materialcraft:note:publish-sbsar": {
+      "h": "c2f12ac8de71",
+      "t": "MaterialCraft 會改用自己的 MCMAT 檔案格式儲存。開發者將 TextureCraft 列為可讀取此格式的應用程式。"
+    },
+    "rev:materialcraft:note:outside-fonts": {
+      "h": "3feff16122e0",
+      "t": "MaterialCraft 會使用隨專案儲存的字型，但沒有新增字型的指令。若找不到字型，通常會在未提醒的情況下改用 Liberation Mono。"
+    },
+    "rev:materialcraft:note:sbs-projects": {
+      "h": "9877ebca1a56",
+      "t": "12 個專案都能開啟，7 個帶著完整編輯傳回 Designer，4 個與原始外觀相符（有 5 個遺失了編輯和方塊連接）。"
+    },
+    "rev:materialcraft:note:adjust-in-painter": {
+      "h": "673d0ac308d7",
+      "t": "Designer 的滑桿可在 Substance 3D Painter 中使用。如果兩個應用程式都已安裝，MaterialCraft 的滑桿可在 TextureCraft 桌面應用程式中使用。網頁版只能顯示這些滑桿。"
+    },
+    "rev:materialcraft:note:ready-made-blocks": {
+      "h": "64cff94004ef",
+      "t": "在 1024 像素下，163 個材質庫項目渲染乾淨，17 個失敗，包括 Dirt 4。"
+    },
+    "rev:materialcraft:note:svg-artwork": {
+      "h": "c3f4e52400d8",
+      "t": "Designer 和 MaterialCraft 都不會保留 SVG 中的文字，除非您先將文字轉成形狀。Designer 也不支援漸層，而 MaterialCraft 不會保留連結圖片。"
+    },
+    "rev:materialcraft:note:image-export": {
+      "h": "ef7b5c724323",
+      "t": "Designer 和 MaterialCraft 可儲存 PNG、TGA、EXR 等格式。在 Mac 應用程式中，我們將高度貼圖匯出為 16 位元 PNG。"
+    },
+    "rev:materialcraft:note:connected-blocks": {
+      "h": "118031331b5b",
+      "t": "兩款應用程式都能透過連接區塊來建立材質。"
+    },
+    "rev:materialcraft:note:3d-preview": {
+      "h": "0886aead9de7",
+      "t": "兩款應用程式都會在您作業時，將材質顯示在模型上。"
+    },
+    "rev:materialcraft:note:value-functions": {
+      "h": "f5eaef58783f",
+      "t": "計算單一數值，並在任何地方使用。"
+    },
+    "rev:materialcraft:note:fx-maps": {
+      "h": "630b990a3716",
+      "t": "依照規則散佈並重複排列形狀。"
+    },
+    "rev:materialcraft:note:frames-and-comments": {
+      "h": "f4e31956c276",
+      "t": "使用影格和留言為大型專案的各個部分加上標籤。"
+    },
+    "rev:materialcraft:note:navigation-pins": {
+      "h": "6b1eff67c9e4",
+      "t": "在標記的位置之間快速切換。"
+    },
+    "orig:substance-3d-designer:plans": {
+      "h": "00dea5c5e94c",
+      "t": "Adobe 在 Substance 3D Collection 中提供 Designer，每月 $59.99。\n\n在 Steam 上，包含 Designer 和 Painter 的 Indie 方案每月 $24.99；您也可以**一次買斷 2026 版本，價格為 $199.99**，更新提供至 March 2027。於 December 2026 查詢。"
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "t": "查看所有 Substance 3D Designer 替代方案"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "Substance 3D Designer 中的石材質，呈現為相連區塊、圓柱體上的材質和扁平圖片"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "a4449f3cffef",
+      "t": "**Designer 在三項工作上都更快完成。** 更改一個數值後，色彩圖在 Designer 中約半秒更新，在 MaterialCraft 中則花了約一秒半。"
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "c6f60f9b9ed8",
+      "t": "在同一台 Mac 上以 4,096 × 4,096 像素進行三回合測試 · 2026 年 12 月 27 日"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "8eb6f508c804",
+      "t": "我們於 2026 年 12 月 27 日，在同一台配備 16 GB 記憶體、執行 macOS 26.6.2 的 M4 Mac 上執行 Substance 3D Designer 16.1.2 與 MaterialCraft 0.5.0。兩者都以 4,096 × 4,096 像素運作。我們共進行三回合，並輪流決定由哪個應用程式先執行，每項工作取中間值。編輯計時從套用數值的按鍵起算，直到最終色彩圖更新完成為止。在 Designer 中是 Return 完成，在 MaterialCraft 中則是輸入數字本身完成。"
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "9321c3cc2986",
+      "t": "MaterialCraft 預設以 512 像素預覽。我們將解析度提高到與 Designer 相同，因此 MaterialCraft 在預設設定下可能感覺更快。我們未納入先前使用不同解析度的測試結果。Material Maker 的成績來自與 MaterialCraft 進行的一項獨立 Linux 測試。"
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:Development.s": {
+      "h": "6c968f0b846d",
+      "t": "MaterialCraft 在 2026 年 11 月首次推出，因此目前還沒有完整一個月的版本更新紀錄可供檢視。"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "新"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "尚無公開評論。"
+    },
+    "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報太少"
+    },
+    "rev:materialcraft:slides[0].alt": {
+      "h": "748949bf1687",
+      "t": "石牆在圓柱上和旁邊圖表旁的平面預覽中，Stones across 設為 11、Surface grain 設為 0.55、Gap width 設為 2.50"
+    },
+    "rev:materialcraft:story:check-the-finish.clip.alt": {
+      "h": "6362c5e6a3e8",
+      "t": "MaterialCraft 中的 Atomic 範例節點圖與 Rounded cube 的 3D 預覽。將 Base Color 設為銅色並把 Metalness 調至 1 後，白色立方體會變成帶有圓點浮雕的光澤金屬銅，3D 檢視傾斜以呈現邊角高光，接著設定恢復為白色表面。"
+    }
+  }
+}

@@ -22,7 +22,7 @@ jobs:
       REPORT_DIR: .tmp/keep-warm-report/${{ github.run_id }}-${{ github.run_attempt }}
       SLACK_CHANNEL: C0C4U4XRT6X
     steps:
-      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
@@ -33,7 +33,8 @@ jobs:
         shell: bash
         run: |
           set -o pipefail
-          node scripts/keep-warm.mjs --strict 2>&1 | tee /tmp/keep-warm.log
+          mkdir -p "$REPORT_DIR"
+          HEALTH_SAMPLES="$REPORT_DIR/sites.json" node scripts/keep-warm.mjs --strict 2>&1 | tee /tmp/keep-warm.log
 
       - name: Capture the complete health report
         if: always()
@@ -54,7 +55,7 @@ jobs:
             fi
           } > "$REPORT_DIR/full-report.txt"
 
-      - name: Read previous scheduled health result
+      - name: Read previous health run
         id: previous-run
         if: always()
         shell: bash
@@ -63,20 +64,11 @@ jobs:
         run: |
           set -euo pipefail
           history_read=unavailable
-          previous_conclusion=unknown
-          previous_updated_at=
-          latest_failure_updated_at=
           previous_run_id=
-          if schedule_history="$(gh api \
-            "repos/${GITHUB_REPOSITORY}/actions/workflows/keep-neon-warm.yml/runs?event=schedule&per_page=100")" && \
-            run_history="$(gh api \
-              "repos/${GITHUB_REPOSITORY}/actions/workflows/keep-neon-warm.yml/runs?per_page=100")"; then
-            if jq -e '.workflow_runs | type == "array"' <<<"$schedule_history" >/dev/null && \
-              jq -e '.workflow_runs | type == "array"' <<<"$run_history" >/dev/null; then
+          if run_history="$(gh api \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/keep-neon-warm.yml/runs?per_page=100")"; then
+            if jq -e '.workflow_runs | type == "array"' <<<"$run_history" >/dev/null; then
               history_read=ok
-              previous_conclusion="$(jq -r '[.workflow_runs[] | select(.status == "completed")] | sort_by(.updated_at) | last // {} | .conclusion // "unknown"' <<<"$schedule_history")"
-              previous_updated_at="$(jq -r '[.workflow_runs[] | select(.status == "completed")] | sort_by(.updated_at) | last // {} | .updated_at // empty' <<<"$schedule_history")"
-              latest_failure_updated_at="$(jq -r '[.workflow_runs[] | select(.status == "completed" and .conclusion == "failure")] | sort_by(.updated_at) | last // {} | .updated_at // empty' <<<"$run_history")"
               previous_run_id="$(jq -r --arg current_id "$GITHUB_RUN_ID" '[.workflow_runs[] | select(.id != ($current_id | tonumber) and .status == "completed")] | sort_by(.updated_at) | last // {} | .id // empty' <<<"$run_history")"
             fi
           fi
@@ -85,9 +77,6 @@ jobs:
           fi
           {
             echo "history_read=$history_read"
-            echo "conclusion=$previous_conclusion"
-            echo "updated_at=$previous_updated_at"
-            echo "latest_failure_updated_at=$latest_failure_updated_at"
             echo "previous_run_id=$previous_run_id"
           } >>"$GITHUB_OUTPUT"
 
@@ -299,84 +288,25 @@ jobs:
             --observed-at "$(date -u +%Y-%m-%dT%H:%M:%SZ)" \
             --failing-log /tmp/keep-warm.log
 
-      - name: Trigger PagerDuty for a confirmed health failure
-        id: pagerduty-trigger
-        if: ${{ always() && steps.health.outcome == 'failure' }}
-        continue-on-error: true
-        shell: bash
+      - name: Page and resolve independently for each site
+        if: always()
         env:
+          HEALTH_OUTCOME: ${{ steps.health.outcome }}
           PAGERDUTY_ROUTING_KEY: ${{ secrets.PAGERDUTY_ROUTING_KEY }}
-          HISTORY_READ: ${{ steps.previous-run.outputs.history_read }}
-          PREVIOUS_CONCLUSION: ${{ steps.previous-run.outputs.conclusion }}
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
-            if [[ "$HISTORY_READ" == "unavailable" ]]; then
-              echo "Run history is unavailable; paging this failure to avoid hiding an ongoing outage."
-            elif [[ "$PREVIOUS_CONCLUSION" != "failure" ]]; then
-              echo "No preceding completed scheduled failure; waiting for confirmation before paging."
-              exit 0
-            fi
-          fi
-          if [[ -z "${PAGERDUTY_ROUTING_KEY:-}" ]]; then
-            echo "::warning::PAGERDUTY_ROUTING_KEY is not configured; no page was sent."
-            exit 0
-          fi
-          failing="$(grep -E '^\s*(✗|!) ' /tmp/keep-warm.log 2>/dev/null || true)"
-          if [[ -z "$failing" ]]; then failing="(the health audit failed before per-app details were available)"; fi
-          signature="$(printf '%s' "$failing" | tr -d '0-9' | shasum | cut -c1-12)"
-          jq -n \
-            --arg routing_key "$PAGERDUTY_ROUTING_KEY" \
-            --arg dedup_key "agent-native-production-health" \
-            --arg summary "Agent-Native production health audit is failing" \
-            --arg source "$GITHUB_REPOSITORY" \
-            --arg run_url "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" \
-            --arg failing "$failing" \
-            --arg signature "$signature" \
-            '{routing_key: $routing_key, event_action: "trigger", dedup_key: $dedup_key, payload: {summary: $summary, source: $source, severity: "critical", custom_details: {run_url: $run_url, failing_apps: $failing, health_signature: $signature}}}' \
-            | curl --fail-with-body --connect-timeout 10 --max-time 20 --silent --show-error \
-                --header 'Content-Type: application/json' \
-                --data-binary @- \
-                https://events.pagerduty.com/v2/enqueue
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: node scripts/keep-warm-pagerduty.mjs
 
-      - name: Resolve PagerDuty after verified recovery
-        id: pagerduty-resolve
-        if: ${{ always() && steps.health.outcome == 'success' }}
+      - name: Ensure the reporter belongs to the public QA channel
+        if: >-
+          ${{ always() && ((steps.report-plan.outcome == 'success' && steps.report-plan.outputs.notification_id != '') || steps.previous-state.outputs.state_mode == 'unknown' || steps.previous-state.outputs.state_mode == 'unknown-pending' || steps.previous-state.outcome != 'success') && steps.health-report-artifact.outcome == 'success' && steps.health-report-artifact.outputs.artifact-url != '' }}
         continue-on-error: true
-        shell: bash
-        env:
-          PAGERDUTY_ROUTING_KEY: ${{ secrets.PAGERDUTY_ROUTING_KEY }}
-          HISTORY_READ: ${{ steps.previous-run.outputs.history_read }}
-          PREVIOUS_CONCLUSION: ${{ steps.previous-run.outputs.conclusion }}
-          PREVIOUS_UPDATED_AT: ${{ steps.previous-run.outputs.updated_at }}
-          LATEST_FAILURE_UPDATED_AT: ${{ steps.previous-run.outputs.latest_failure_updated_at }}
-        run: |
-          set -euo pipefail
-          post_failure_sample=0
-          if [[ -n "$PREVIOUS_UPDATED_AT" && -n "$LATEST_FAILURE_UPDATED_AT" && \
-            "$PREVIOUS_UPDATED_AT" > "$LATEST_FAILURE_UPDATED_AT" ]]; then
-            post_failure_sample=1
-          fi
-          if [[ "$GITHUB_EVENT_NAME" == "schedule" ]]; then
-            if [[ "$HISTORY_READ" != "ok" || "$PREVIOUS_CONCLUSION" != "success" || \
-              "$post_failure_sample" != "1" ]]; then
-              echo "Recovery needs two clean scheduled audits after the latest failed workflow run; previous result was ${PREVIOUS_CONCLUSION:-unknown}."
-              exit 0
-            fi
-          fi
-          if [[ -z "${PAGERDUTY_ROUTING_KEY:-}" ]]; then
-            echo "::warning::PAGERDUTY_ROUTING_KEY is not configured; PagerDuty resolve was skipped."
-            exit 0
-          fi
-          jq -n \
-            --arg routing_key "$PAGERDUTY_ROUTING_KEY" \
-            --arg dedup_key "agent-native-production-health" \
-            --arg source "$GITHUB_REPOSITORY" \
-            '{routing_key: $routing_key, event_action: "resolve", dedup_key: $dedup_key, payload: {summary: "Agent-Native production health audit recovered", source: $source, severity: "critical"}}' \
-            | curl --fail-with-body --connect-timeout 10 --max-time 20 --silent --show-error \
-                --header 'Content-Type: application/json' \
-                --data-binary @- \
-                https://events.pagerduty.com/v2/enqueue
+        uses: slackapi/slack-github-action@0bc3581177d9a0f8d555e07689384b376528e8fa # v4.1.0
+        with:
+          method: conversations.join
+          token: ${{ secrets.QA_SLACK_BOT_TOKEN }}
+          errors: false
+          payload: |
+            channel: ${{ env.SLACK_CHANNEL }}
 
       - name: Post the incident transition or recovery to #qa-agent-native
         id: slack
@@ -426,8 +356,6 @@ jobs:
           SLACK_OUTCOME: ${{ steps.slack.outcome }}
           SLACK_OK: ${{ steps.slack.outputs.ok }}
           SLACK_RESPONSE: ${{ steps.slack.outputs.response }}
-          PAGERDUTY_TRIGGER_OUTCOME: ${{ steps.pagerduty-trigger.outcome }}
-          PAGERDUTY_RESOLVE_OUTCOME: ${{ steps.pagerduty-resolve.outcome }}
           UNKNOWN_SAMPLE_OUTCOME: ${{ steps.record_unknown_sample.outcome }}
         run: |
           set -euo pipefail
@@ -446,14 +374,6 @@ jobs:
               echo "$message" >> "$GITHUB_STEP_SUMMARY"
               failed=1
             fi
-          fi
-          if [[ "$PAGERDUTY_TRIGGER_OUTCOME" == "failure" ]]; then
-            echo "::error::PagerDuty trigger failed; the health audit remains failed." >&2
-            failed=1
-          fi
-          if [[ "$PAGERDUTY_RESOLVE_OUTCOME" == "failure" ]]; then
-            echo "::error::PagerDuty resolve failed after the health audit recovered." >&2
-            failed=1
           fi
           if [[ "$STATE_MODE" == "unknown-pending" && "$UNKNOWN_SAMPLE_OUTCOME" != "success" ]]; then
             echo "::error::The current health sample could not be recorded while retrying the unknown-state warning." >&2
@@ -476,7 +396,9 @@ jobs:
         uses: actions/upload-artifact@043fb46d1a93c77aae656e7c1c64a875d1fc6a0a # v7.0.1
         with:
           name: production-health-reporter-state
-          path: ${{ env.REPORT_DIR }}/state.json
+          path: |
+            ${{ env.REPORT_DIR }}/state.json
+            ${{ env.REPORT_DIR }}/pagerduty.json
           if-no-files-found: error
           retention-days: 90
           overwrite: true

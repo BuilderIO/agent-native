@@ -12,6 +12,7 @@ import { canUpdateAutomationResource } from "../automations/service.js";
 import { isUniqueViolation } from "../db/client.js";
 import { uploadFile } from "../file-upload/index.js";
 import { nameTaken, nextFreeName } from "../free-name/server.js";
+import { describeCron } from "../jobs/cron.js";
 import { parseJobResource } from "../jobs/frontmatter.js";
 import { getOrgContext } from "../org/context.js";
 import { canManageDeploymentWithoutOrg } from "../org/orgless-access.js";
@@ -396,17 +397,6 @@ async function enrichTreeNodes(
   nodes: TreeNode[],
   orgId: string | null,
 ): Promise<void> {
-  let parseFn: typeof import("../jobs/scheduler.js").parseJobFrontmatter;
-  let describeFn: typeof import("../jobs/cron.js").describeCron;
-  try {
-    const scheduler = await import("../jobs/scheduler.js");
-    const cron = await import("../jobs/cron.js");
-    parseFn = scheduler.parseJobFrontmatter;
-    describeFn = cron.describeCron;
-  } catch {
-    return;
-  }
-
   for (const node of nodes) {
     if (node.type === "folder" && node.children) {
       await enrichTreeNodes(node.children, orgId);
@@ -420,11 +410,11 @@ async function enrichTreeNodes(
           node.resource.path.startsWith("jobs/") &&
           node.resource.path.endsWith(".md")
         ) {
-          const { meta } = parseFn(full.content);
+          const { meta } = parseJobResource(full.content);
           node.jobMeta = {
             schedule: meta.schedule,
             scheduleDescription: meta.schedule
-              ? describeFn(meta.schedule)
+              ? describeCron(meta.schedule)
               : undefined,
             enabled: meta.enabled,
             lastStatus: meta.lastStatus,

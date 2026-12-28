@@ -1,4 +1,5 @@
 import fs from "node:fs";
+import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
 
@@ -17,6 +18,7 @@ import {
   isActionContractError,
   isActionDefinitionError,
 } from "../action.js";
+import { wireChatStarterContract } from "../cli/app-quality-scaffold.js";
 import {
   filterFrameworkToolGroups,
   resolveFrameworkTools,
@@ -29,6 +31,7 @@ import {
   loadActionsFromStaticRegistry,
   mergeCoreSharingActions,
 } from "./action-discovery.js";
+import * as runtimeSource from "./runtime-source-module.js";
 
 const CORE_ACTION_DISCOVERY_TIMEOUT_MS = 15_000;
 const tmpDirs: string[] = [];
@@ -57,6 +60,57 @@ describe("action discovery in subfolders", () => {
     fs.mkdirSync(path.join(actionsDir, "_shared"), { recursive: true });
     return { dir, actionsDir };
   };
+
+  it("discovers the chat starter screen actions alongside other actions and reports broken imports", async () => {
+    const { dir, actionsDir } = makeDir();
+    fs.mkdirSync(path.join(dir, "app"));
+    fs.copyFileSync(
+      path.join(workspaceRoot, "templates/chat/app/root.tsx"),
+      path.join(dir, "app/root.tsx"),
+    );
+    wireChatStarterContract(dir, "inbox", "Inbox");
+    fs.writeFileSync(
+      path.join(dir, "package.json"),
+      JSON.stringify({ type: "module" }),
+    );
+    const modules = path.join(dir, "node_modules");
+    fs.mkdirSync(path.join(modules, "@agent-native"), { recursive: true });
+    const core = path.resolve(import.meta.dirname, "../..");
+    fs.symlinkSync(core, path.join(modules, "@agent-native/core"), "junction");
+    fs.symlinkSync(
+      path.join(core, "node_modules/zod"),
+      path.join(modules, "zod"),
+      "junction",
+    );
+    fs.writeFileSync(path.join(actionsDir, "ping.ts"), plainAction("pong"));
+    fs.writeFileSync(
+      path.join(actionsDir, "broken.ts"),
+      'import "./missing.js";',
+    );
+    const nodeLoader: typeof runtimeSource = createRequire(import.meta.url)(
+      "./runtime-source-module.ts",
+    );
+    const loader = vi
+      .spyOn(runtimeSource, "importRuntimeSourceModule")
+      .mockImplementation(nodeLoader.importRuntimeSourceModule);
+    const warn = vi.spyOn(console, "warn");
+    try {
+      const registry = await autoDiscoverActions(actionsDir);
+      expect(registry.navigate).toHaveProperty("run", expect.any(Function));
+      expect(registry["view-screen"]).toHaveProperty(
+        "run",
+        expect.any(Function),
+      );
+      expect(registry).not.toHaveProperty("broken");
+      await expect(registry.ping.run({})).resolves.toEqual({ message: "pong" });
+      expect(warn).toHaveBeenCalledWith(
+        expect.stringMatching(/broken\.ts[\s\S]*missing\.js/),
+      );
+    } finally {
+      loader.mockRestore();
+      warn.mockRestore();
+    }
+  });
 
   it("registers subfolder actions under a hyphen-joined name", async () => {
     const { dir, actionsDir } = makeDir();

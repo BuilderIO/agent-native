@@ -26,6 +26,7 @@ import {
 } from "../org/signup-admission.js";
 import {
   isWorkspaceAppAccessUnavailable,
+  workspaceAppAccessFailure,
   workspaceAppAccessUnavailableBody,
 } from "../org/workspace-app-access-outcome.js";
 import { checkWorkspaceAppAccessForRequest } from "../org/workspace-app-access-request.js";
@@ -136,6 +137,7 @@ function toWebRequest(event: H3Event): Request {
 type H3App = H3AppShim;
 import { getDbExec, describeDbError, type DbExec } from "../db/client.js";
 import { ensureColumnExists, ensureTableExists } from "../db/ddl-guard.js";
+import { releaseOwnedSchemaRuntime } from "../db/migration-policy.js";
 import { defineStore } from "../db/store-registry.js";
 import { widenIntColumnsToBigInt } from "../db/widen-columns.js";
 import { resolveLocaleFromRequest } from "../localization/server.js";
@@ -1746,10 +1748,12 @@ async function resolveActiveBetterAuthSessionToken(
 ): Promise<{ email: string; rolled: boolean } | null> {
   try {
     const client = getDbExec();
-    const { rows } = await client.execute({
-      sql: 'SELECT u.email, s.expires_at, s.created_at, s.updated_at FROM "session" s JOIN "user" u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > NOW() LIMIT 1',
-      args: [token],
-    });
+    const { rows } = await retrySessionRead(() =>
+      client.execute({
+        sql: 'SELECT u.email, s.expires_at, s.created_at, s.updated_at FROM "session" s JOIN "user" u ON u.id = s.user_id WHERE s.token = ? AND s.expires_at > NOW() LIMIT 1',
+        args: [token],
+      }),
+    );
     const email = normalizeAuthEmail(rows[0]?.email ?? rows[0]?.[0]);
     if (!email) return null;
     const expiresMs = parseTimestampMs(rows[0]?.expires_at ?? rows[0]?.[1]);
@@ -2575,13 +2579,21 @@ export async function logout(
 async function resolveLegacySessionEmail(
   token: string,
 ): Promise<{ email: string; rolled: boolean } | null> {
-  await ensureSessionTable();
+  // Only a release-owned server runtime reads the migration ledger here and
+  // issues no DDL; retrying anywhere else would wrap request-time migrations.
+  if (releaseOwnedSchemaRuntime() === "server") {
+    await retrySessionRead(ensureSessionTable);
+  } else {
+    await ensureSessionTable();
+  }
   const client = getDbExec();
   const { rows } = await retryIfSessionsMissing(() =>
-    client.execute({
-      sql: `SELECT email, created_at FROM sessions WHERE token = ?`,
-      args: [token],
-    }),
+    retrySessionRead(() =>
+      client.execute({
+        sql: `SELECT email, created_at FROM sessions WHERE token = ?`,
+        args: [token],
+      }),
+    ),
   );
   if (rows.length === 0) return null;
   const rawCreatedAt = rows[0].created_at;
@@ -2810,13 +2822,10 @@ export function sessionReadRetryDelayMs(error: unknown): number | null {
   return null;
 }
 
-/** Read the Better Auth session, retrying once when the database was briefly unreachable. */
-async function readBetterAuthSession(
-  ba: Pick<BetterAuthInstance, "api">,
-  headers: Headers,
-): ReturnType<BetterAuthInstance["api"]["getSession"]> {
+/** Run a session read, retrying once when the database was briefly unreachable. */
+async function retrySessionRead<T>(read: () => Promise<T>): Promise<T> {
   try {
-    return await ba.api.getSession({ headers });
+    return await read();
   } catch (error) {
     const delay = sessionReadRetryDelayMs(error);
     if (delay === null) throw error;
@@ -2825,8 +2834,15 @@ async function readBetterAuthSession(
       error instanceof Error ? error.name : "unknown",
     );
     await new Promise((resolve) => setTimeout(resolve, delay));
-    return await ba.api.getSession({ headers });
+    return await read();
   }
+}
+
+function readBetterAuthSession(
+  ba: Pick<BetterAuthInstance, "api">,
+  headers: Headers,
+): ReturnType<BetterAuthInstance["api"]["getSession"]> {
+  return retrySessionRead(() => ba.api.getSession({ headers }));
 }
 
 async function getLegacyCookieSessionSafely(
@@ -4990,7 +5006,10 @@ function createAuthGuardFn(
           }
         }
         if (isWorkspaceAppAccessUnavailable(workspaceAppAccess)) {
-          setResponseStatus(event, 503);
+          setResponseStatus(
+            event,
+            workspaceAppAccessFailure(workspaceAppAccess.reason).statusCode,
+          );
           return workspaceAppAccessUnavailableBody(workspaceAppAccess);
         }
         if (
@@ -8239,7 +8258,16 @@ async function mountBetterAuthRoutes(
           captureAuthError(e, { route: "magic-link", email });
         }
         const authError = publicAuthError(e, AUTH_MAGIC_LINK_FALLBACK);
-        setResponseStatus(event, authError.statusCode ?? 400);
+        const upstreamStatus = e?.statusCode;
+        setResponseStatus(
+          event,
+          authError.statusCode ??
+            (Number.isInteger(upstreamStatus) &&
+            upstreamStatus >= 400 &&
+            upstreamStatus <= 599
+              ? upstreamStatus
+              : 500),
+        );
         return {
           error: authError.message,
           ...(authError.code ? { code: authError.code } : {}),

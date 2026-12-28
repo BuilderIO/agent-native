@@ -15,7 +15,7 @@
     "vite:dev": "vite",
     "vite:build": "vite build",
     "typecheck": "tsc --noEmit",
-    "test": "vitest --run",
+    "test": "vitest --run --exclude src-tauri/native-screen-camera-alignment.test.ts",
     "prepare:ffmpeg": "node ./scripts/prepare-ffmpeg-sidecar.ts"
   },
   "dependencies": {

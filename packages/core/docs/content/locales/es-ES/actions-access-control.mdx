@@ -5,7 +5,7 @@ description: "Quién puede llamar a una acción: las opciones de exposición (ag
 
 # Acceso y autorización
 
-Siete opciones deciden quién puede llamar a una acción: el agente, el frontend, una extensión, un invocador de API externo, o nadie sin la aprobación previa de un humano. La mayoría de las acciones nunca necesitan tocar ninguna de ellas, ya que los valores por defecto ya se ajustan al uso normal de UI y agente.
+Siete opciones deciden quién puede llamar a una acción: el agente, el frontend, la interfaz generada, un invocador de API externo, o nadie sin la aprobación previa de un humano. En la mayoría de los casos, los valores predeterminados ya sirven para el uso habitual desde la interfaz y el agente.
 
 ### Opciones de exposición {#exposure-flags}
 
@@ -15,13 +15,13 @@ Las siete tienen por defecto el valor más permisivo — `mcpTool` heredando `ag
 | --------------- | --------------------- | -------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------- |
 | `agentTool`     | `true`                | `false` → solo UI, HTTP y CLI (oculta para el modelo, MCP y A2A)                                         | Acciones solo de UI o programáticas que no deberían ocupar una plaza de herramienta     |
 | `mcpTool`       | `agentTool`           | `false` → solo el agente de tu propia app (oculta para MCP y A2A)                                        | Acciones que necesitan una pantalla o una sesión de la app al otro lado                 |
-| `toolCallable`  | `true`                | `false` → todo **excepto** el puente del iframe aislado de extensiones (403)                             | Cambios sensibles de cuenta u organización (eliminar cuenta, cambiar membresía)         |
+| `toolCallable`  | `true`                | `false` → todo **excepto** la [interfaz generada](/docs/generative-ui) en un entorno aislado (403)       | Cambios sensibles de cuenta u organización (eliminar cuenta, cambiar membresía)         |
 | `publicAgent`   | desactivado (privado) | `{ expose: true }` → añade la acción a las superficies **públicas** de MCP/A2A/OpenAPI                   | Herramientas seguras de lectura o ingesta que no requieren autenticación                |
 | `needsApproval` | `false`               | `true` → el agente **se pausa**, y un humano debe aprobar la llamada específica                          | Efectos secundarios de consecuencia (enviar un correo, cobrar una tarjeta, eliminar)    |
 | `access`        | ninguno               | una política declarada → solo los invocadores que tienen el rol que nombra, en **todas** las superficies | Acciones que leen o cambian un único recurso compartido (editar un formulario)          |
 | `authorize`     | ninguno               | una función de guarda → solo los invocadores que acepta, en **todas** las superficies                    | Operaciones restringidas a un rol (RBAC por app, operaciones solo para administradores) |
 
-Estas opciones son independientes, con una excepción: un `mcpTool` sin declarar hereda `agentTool`. `agentTool` controla qué ve el modelo, consulta [Ocultar del modelo](#agent-tool) más abajo. `mcpTool` restringe eso solo a los agentes externos, consulta [Ocultar de los agentes externos](#mcp-tool) más abajo. `toolCallable` controla solo el iframe de extensiones, consulta [Bloquear iframes de extensión](#tool-callable) más abajo. `publicAgent` añade una superficie pública opcional, y una ruta web pública nunca implica exposición pública de la herramienta, consulta [Exponer a agentes públicos](#public-agent) más abajo. `needsApproval` controla la ejecución después de que la llamada ya se ha hecho, consulta [Requerir aprobación humana](#needs-approval) más abajo. `access` declara el rol que el invocador debe tener sobre un recurso, y se comprueba en cada ruta de despacho antes de entrar en `run()`, consulta [Requerir acceso a un recurso](#access) más abajo. `authorize` decide si este invocador puede ejecutar la acción, en cada ruta de despacho, antes de entrar en `run()`, consulta [Restringir invocadores por rol](#authorize) más abajo.
+Estas opciones son independientes, con una excepción: un `mcpTool` sin declarar hereda `agentTool`. `agentTool` controla qué ve el modelo, consulta [Ocultar del modelo](#agent-tool) más abajo. `mcpTool` restringe eso solo a los agentes externos, consulta [Ocultar de los agentes externos](#mcp-tool) más abajo. `toolCallable` solo controla las llamadas desde la interfaz generada. Consulta [Bloquear la interfaz generada](#tool-callable) más abajo. `publicAgent` añade una superficie pública opcional, y una ruta web pública nunca implica exposición pública de la herramienta, consulta [Exponer a agentes públicos](#public-agent) más abajo. `needsApproval` controla la ejecución después de que la llamada ya se ha hecho, consulta [Requerir aprobación humana](#needs-approval) más abajo. `access` declara el rol que el invocador debe tener sobre un recurso, y se comprueba en cada ruta de despacho antes de entrar en `run()`, consulta [Requerir acceso a un recurso](#access) más abajo. `authorize` decide si este invocador puede ejecutar la acción, en cada ruta de despacho, antes de entrar en `run()`, consulta [Restringir invocadores por rol](#authorize) más abajo.
 
 ## Ocultar del modelo {#agent-tool}
 
@@ -79,14 +79,14 @@ Combinar las dos opciones al revés — `agentTool: false` con `mcpTool: true` �
 
 Pertenecer al catálogo no es permiso. Un invocador externo todavía tiene que pasar la comprobación de scope de OAuth, la política `externalAgents` y, para la ruta A2A directa sin modelo, la aceptación explícita de `publicAgent` de más abajo.
 
-## Bloquear iframes de extensión {#tool-callable}
+## Bloquear la interfaz generada {#tool-callable}
 
-Las extensiones ([mini-apps de Alpine.js en iframes aislados](/docs/extensions)) llaman a las acciones mediante `appAction(name, params)`, ejecutándose con los permisos, secretos y alcance SQL propios del visor. Para operaciones sensibles, eso es demasiada confianza por defecto. Configura `toolCallable: false` para que el puente de la extensión devuelva un 403, mientras la acción sigue siendo invocable desde la UI, el agente, la CLI, MCP y A2A:
+La [interfaz generada](/docs/generative-ui) se ejecuta en un iframe aislado y llama a las acciones mediante `appAction(name, params)` con los permisos, secretos y ámbito SQL de quien la ve. Para operaciones sensibles, ese nivel de confianza es excesivo. Con `toolCallable: false`, el iframe recibe un error 403 y la interfaz, el agente, la CLI, MCP y A2A siguen pudiendo llamar a la acción:
 
 ```ts
 export default defineAction({
   description: "Delete the current user's account.",
-  toolCallable: false, // never callable from an extension iframe
+  toolCallable: false, // never callable from generated UI
   schema: z.object({ confirm: z.literal("yes") }),
   run: async () => {
     /* ... */
@@ -448,5 +448,5 @@ Algunas otras opciones. `audit: { onRead: true }` audita una lectura sensible, c
 - [**Contexto de ejecución**](/docs/actions-run-context) — el argumento `ctx` que leen estas comprobaciones
 - [**Template de Mail**](/docs/template-mail) — `send-email` es el ejemplo de referencia para `needsApproval`
 - [**Registro de auditoría**](/docs/audit-log) — el rastro automático de quién cambió qué
-- [**Seguridad**](/docs/security) — `accessFilter`/`assertAccess` y el límite de confianza del iframe de extensiones
+- [**Seguridad**](/docs/security) - `accessFilter`/`assertAccess` y el alcance del acceso a los datos
 - [**Compartir**](/docs/sharing) — el sistema de compartir del framework que respaldan estos ayudantes

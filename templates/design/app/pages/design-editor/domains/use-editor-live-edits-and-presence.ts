@@ -46,6 +46,7 @@ import {
   isStandaloneHttpUrl,
   previewContentReplaceNeedsRenderFallback,
   removeUndoRedoOrderKind,
+  serverMovedPastPendingEdit,
   type PreviewContentReplaceResult,
 } from "../editor-state";
 import { runAdoptDbFileContent } from "../effects/adopt-db-file-content";
@@ -82,6 +83,7 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving,
   editorActiveScreenAndGeometry,
   editorCanvasAndScreens,
+  setFileOutOfDate,
 }: {
   editorCore: EditorCore;
   editorHistory: EditorHistory;
@@ -89,6 +91,7 @@ export function useEditorLiveEditsAndPresence({
   editorFilesAndSaving: EditorFilesAndSaving;
   editorActiveScreenAndGeometry: EditorActiveScreenAndGeometry;
   editorCanvasAndScreens: EditorCanvasAndScreens;
+  setFileOutOfDate: (fileId: string, outOfDate: boolean) => void;
 }) {
   const {
     t,
@@ -257,6 +260,7 @@ export function useEditorLiveEditsAndPresence({
       setCollabContent,
       setCollabContentFileId,
       setContentRenderRevision,
+      setFileOutOfDate,
       ydoc,
     });
   }, [
@@ -300,6 +304,7 @@ export function useEditorLiveEditsAndPresence({
         replacePreviewContent,
         setCollabContent,
         setCollabContentFileId,
+        setFileOutOfDate,
         setContentRenderRevision,
         setHoveredElement,
         setSelectedElement,
@@ -415,6 +420,8 @@ export function useEditorLiveEditsAndPresence({
       setCollabContent,
       setCollabContentFileId,
       setContentRenderRevision,
+      setFileOutOfDate,
+      pendingLocalFileContentsRef,
       staleAgentCollabRecoveryTimerRef,
     });
   }, [
@@ -428,6 +435,22 @@ export function useEditorLiveEditsAndPresence({
     isSynced,
     recordExternalContentHistoryCheckpoint,
   ]);
+
+  // Adoption only sees the pending edit laid over this file, never the server's.
+  const activeServerFile = rawServerFilesByIdRef.current.get(
+    activeFile?.id ?? "",
+  );
+  useEffect(() => {
+    if (
+      activeServerFile &&
+      serverMovedPastPendingEdit(
+        pendingLocalFileContentsRef.current.get(activeServerFile.id),
+        activeServerFile,
+      )
+    ) {
+      setFileOutOfDate(activeServerFile.id, true);
+    }
+  }, [activeServerFile]);
 
   useEffect(() => {
     if (awareness && activeFileId) {

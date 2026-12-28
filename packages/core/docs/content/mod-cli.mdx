@@ -1,61 +1,42 @@
 ---
-title: "Mod apps with your agent"
-description: "Install the an-mod skill to download an open-source app, apply a mod and run your own copy. Use the CLI directly for scripts and custom checkouts."
+title: "CLI quickstart"
+description: "Add a mod to an open-source app from your terminal with one command."
 ---
 
-# Mod apps with your agent
+# CLI quickstart
 
-## Install the skill {#skills}
+Add a mod to an open-source app from your terminal. Using a coding agent? The [skills](/docs/skills/) run this for you.
 
-Run this once in your project and choose your coding agent.
+You need [Node.js](https://nodejs.org/) 22.18 or later and [Git](https://git-scm.com/) with your name and email set.
 
-```bash
-npx skills add BuilderIO/agent-native@an-mod
-```
+<!-- i18n-copy-ignore: removed a stray anchor; the locales never had it. -->
 
-In your agent, ask for a personal copy of T3 Code with pinned chats that stay in place.
-
-```text
-/an-mod t3-code simple-sidebar
-```
-
-For OpenCode, try `/an-mod opencode opencode-diff-bookmarks` to pin files and hunks in the review panel. If your agent uses natural language, ask it to use the `an-mod` skill with the same two IDs.
-
-Your agent checks the source and tools, downloads a pinned checkout, applies the mod on a separate Git branch and launches the result. It can help resolve conflicts and check the feature. The first run installs dependencies and runs upstream code. Choose apps you trust.
-
-## Run the CLI directly {#setup}
-
-Use Node.js 22.18 or later and Git with your author name and email configured. Each app has its own requirements. This T3 Code revision uses Node.js 26.14.0 and pnpm 12.26.0. OpenCode uses Bun 1.4.4.
+## Add a mod and open the app {#paste-table}
 
 ```bash
-npx an-mod@latest t3-code simple-sidebar
+npx an-mod@latest excalidraw excalidraw-paste-table
 ```
 
-Add `--plan` to inspect the repository, base revision and files before installing. The default parent is `~/.agent-native/apps`. Use `--dir <parent>` for a separate copy. Repeating the command opens the same modded branch. Use `npx an-mod rollback --repo t3` to undo the last change.
+Press **Enter** to install a new copy. Your browser opens Excalidraw with the mod. To stop it with **Ctrl+C**, add `--foreground`.
 
-## Apply a mod step by step {#paste-table}
+![A pasted table on an Excalidraw board about an Oregon coast trip.](/store-preview/mods/excalidraw-paste-table-result.webp)
 
-To try [Paste table](/apps/mods/excalidraw-paste-table/) in Excalidraw, review the [upstream source](https://github.com/excalidraw/excalidraw) and run the following commands.
+## Find another mod {#find}
 
 ```bash
-npx an-mod install excalidraw
-npx an-mod find "paste table"
-npx an-mod add excalidraw-paste-table --plan
-npx an-mod add excalidraw-paste-table
-npx an-mod open excalidraw
+npx an-mod@latest find "dark mode"
 ```
 
-Copy two rows of cells, paste them onto the canvas and choose **Table**. Edit a cell to check that the table works.
+## Remove it {#remove}
 
-## Other skills
+```bash
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
+```
 
-Run `npx an-mod skills install` to install the complete set.
+To do more, see [Manage apps and mods](/docs/mod-cli-manage/) or the [CLI reference](/docs/mod-cli-reference/).
 
-| Try in chat                                                        | What the agent does                                                                                       |
-| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Sets up an editable copy of Excalidraw and reports its path.                                              |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Finds Paste table and checks whether it includes a source patch.                                          |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applies the patch on a separate branch and shows you the diff.                                            |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Packages your changes as `my-mod` and previews the destination. A push requires your explicit permission. |
+## If something goes wrong
 
-The [CLI reference](/docs/mod-cli-reference/) lists the commands, flags and exit codes for scripts.
+- `an-mod requires Node.js 22.18.0 or newer.` Update Node.js, then run the command again.
+- Some apps need more tools. Ghostty needs Xcode and Zig, and PhotoCraft needs Rust.
+- On Windows, Excalidraw also needs Node.js 22 and Yarn 1.22.22.

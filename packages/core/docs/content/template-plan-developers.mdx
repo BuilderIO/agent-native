@@ -691,7 +691,7 @@ After adding a block, run focused Plan tests:
 pnpm --filter plan test -- plan-mdx plan-block-registry
 ```
 
-## Route map and the Extensions system {#route-map}
+## Route map {#route-map}
 
 <FileTree
   id="doc-block-plan7"
@@ -709,26 +709,14 @@ pnpm --filter plan test -- plan-mdx plan-block-registry
       note: "local-files mode preview",
     },
     {
-      path: "app/routes/extensions.$id.tsx",
-      note: "the shared framework Extensions viewer",
-    },
-    {
       path: "app/routes/agent.tsx",
       note: "the standard /agent context/files/connections/jobs/access surface",
     },
   ]}
 />
 
-`app/routes/extensions.tsx` and `app/routes/team.tsx` are thin redirects to
-`/settings/extensions` and `/settings/organization` — Plan installs the same
-framework-wide [Extensions](/docs/extensions) mini-app system and
-organization management every other template gets, rather than a
-Plan-specific system. Extensions are sandboxed Alpine.js mini-apps a user
-installs at runtime from Settings; they're unrelated to the custom MDX
-blocks above, which are TypeScript block types compiled into the Plan
-renderer itself. Use an extension when you want a small widget inside Plan
-without a code change; use a custom MDX block when the plan content itself
-needs a new structured shape.
+`app/routes/team.tsx` redirects to `/settings/organization`. Plan uses the same
+organization management as every other template.
 
 ## Local mode (advanced, offline) {#local-mode}
 
@@ -770,5 +758,4 @@ schema, migrate, wire the UI, and write the action.
 - [**Reviewing and Commenting on Plans**](/docs/template-plan-review-workflow) — the comment and sharing model these tables back
 - [**Local-Files Mode and Desktop Sync**](/docs/template-plan-local-and-desktop) — the MDX source-sync actions in practice
 - [**Events and Automations**](/docs/template-plan-automations) — the event bus these actions write to
-- [**Extensions**](/docs/extensions) — the shared mini-app system Plan installs
 - [**Templates**](/docs/cloneable-saas) — the Cloneable SaaS model

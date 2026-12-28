@@ -1,6 +1,6 @@
 diff --git a/crates/ui-egui/src/focus_peaking.rs b/crates/ui-egui/src/focus_peaking.rs
 new file mode 100644
-index 000000000..0c834fd77
+index 0000000000000000000000000000000000000000..0c834fd7795578df57f79da78178ef0891717340
 --- /dev/null
 +++ b/crates/ui-egui/src/focus_peaking.rs
 @@ -0,0 +1,315 @@
@@ -320,10 +320,10 @@ index 000000000..0c834fd77
 +    }
 +}
 diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
-index 3a17c5174..a005d1ace 100644
+index 61a7b64c9b185874b6faaf2ea86d8c4ab4bfbac3..2f88cac15100cbec6fe1f512dfdbc4cfe1ec06b1 100644
 --- a/crates/ui-egui/src/lib.rs
 +++ b/crates/ui-egui/src/lib.rs
-@@ -26,6 +26,7 @@ pub mod docking;
+@@ -28,6 +28,7 @@ pub mod docking;
  mod drop_overlay;
  pub mod export_task;
  mod find_similar;
@@ -332,10 +332,10 @@ index 3a17c5174..a005d1ace 100644
  mod frame_rate;
  pub mod headless;
 diff --git a/crates/ui-egui/src/menus/menubar.rs b/crates/ui-egui/src/menus/menubar.rs
-index 7ea62910b..4b3d9e9b5 100644
+index 50f5a837afcf33655439eb8d11b6e9878b8a8f18..bdfb7f022db34bc681424e291449b503b531fb44 100644
 --- a/crates/ui-egui/src/menus/menubar.rs
 +++ b/crates/ui-egui/src/menus/menubar.rs
-@@ -346,7 +346,11 @@ const LAYOUT: &[(&str, &[&str])] = &[
+@@ -355,7 +355,11 @@ const LAYOUT: &[(&str, &[&str])] = &[
  /// items [`expanded`] builds. A submenu without a row here lists those first, then its entries.
  const SUBMENUS: &[(&str, &str, &[&str])] = &[
      ("View", "Sort", &["*", "---", "library.refresh", "library.holdView"]),
@@ -348,7 +348,7 @@ index 7ea62910b..4b3d9e9b5 100644
      (
          "View",
          "Before/After",
-@@ -473,6 +477,7 @@ pub fn checked(app: &LightcraftApp, id: &str) -> Option<bool> {
+@@ -548,6 +552,7 @@ pub fn checked(app: &LightcraftApp, id: &str) -> Option<bool> {
          "view.allPanels" => Some(u.all_panels_hidden()),
          "view.faceBoxes" => Some(u.face_boxes),
          "view.focusPoint" => Some(u.settings.focus_point),
@@ -357,10 +357,10 @@ index 7ea62910b..4b3d9e9b5 100644
          "view.filmstrip" => Some(u.filmstrip),
          "view.frameRate" => Some(u.frame_rate),
 diff --git a/crates/ui-egui/src/menus/run.rs b/crates/ui-egui/src/menus/run.rs
-index f0a19797e..f8d46a03d 100644
+index 14e15591d460718dd7094cd3585407ca2ecb58af..e8c1197e5caf329498df4e8e30117116a63c0fb7 100644
 --- a/crates/ui-egui/src/menus/run.rs
 +++ b/crates/ui-egui/src/menus/run.rs
-@@ -442,6 +442,7 @@ fn ui_commands_2(app: &mut LightcraftApp, ctx: &egui::Context, id: &str, p: &Val
+@@ -582,6 +582,7 @@ fn ui_commands_2(app: &mut LightcraftApp, ctx: &egui::Context, id: &str, p: &Val
              app.ui.settings.focus_point = p.get("on").and_then(Value::as_bool).unwrap_or(!app.ui.settings.focus_point);
              Ok(json!({"on": app.ui.settings.focus_point}))
          }
@@ -368,7 +368,7 @@ index f0a19797e..f8d46a03d 100644
          "view.zoomToFocus" => {
              // {on?}; no params toggles. Toggle Zoom (Z) centres on the focus point when there is one.
              app.ui.settings.zoom_to_focus = p.get("on").and_then(Value::as_bool).unwrap_or(!app.ui.settings.zoom_to_focus);
-@@ -1692,6 +1693,8 @@ fn view_back_command(app: &mut LightcraftApp, ctx: &egui::Context) -> Result<Val
+@@ -2016,6 +2017,8 @@ fn view_back_command(app: &mut LightcraftApp, ctx: &egui::Context) -> Result<Val
          app.ui.lights_out = crate::state::LightsOut::On;
      } else if app.ui.keyword_painter.is_some() {
          app.ui.keyword_painter = None;
@@ -378,10 +378,10 @@ index f0a19797e..f8d46a03d 100644
          // Through `slideshow::end`: it also releases the held slide textures. Clearing the
          // two fields directly left every rendered slide in the renderer.
 diff --git a/crates/ui-egui/src/menus/ui_commands.rs b/crates/ui-egui/src/menus/ui_commands.rs
-index cf2b75bb3..e5807c39b 100644
+index 905df6edf0c789fec2ac14656c308b177c53f8b9..9acd27e2e7323598000dfb891c2a2ce9f6e27831 100644
 --- a/crates/ui-egui/src/menus/ui_commands.rs
 +++ b/crates/ui-egui/src/menus/ui_commands.rs
-@@ -74,6 +74,7 @@ pub const UI_COMMANDS: &[UiCommand] = &[
+@@ -99,6 +99,7 @@ pub const UI_COMMANDS: &[UiCommand] = &[
      ("view.person", "Show Person", None, ""),
      ("view.faceBoxes", "Face Boxes", None, "View>Loupe Overlay"),
      ("view.focusPoint", "Focus Point", Some("Alt+F"), "View>Loupe Overlay"),
@@ -390,10 +390,10 @@ index cf2b75bb3..e5807c39b 100644
      ("view.reduceMotion", "Reduce Motion", None, ""),
      ("view.reference", "Reference View", Some("Shift+R"), "View"),
 diff --git a/crates/ui-egui/src/panels/detail.rs b/crates/ui-egui/src/panels/detail.rs
-index a86078bc9..52bb74894 100644
+index 71197ae4f5522aeb9631a26a123f07fad9d10e9f..7c3604d83478f25116a8fa2e4954ab51f220d235 100644
 --- a/crates/ui-egui/src/panels/detail.rs
 +++ b/crates/ui-egui/src/panels/detail.rs
-@@ -1106,6 +1106,9 @@ fn photo_overlays(app: &mut LightcraftApp, ui: &mut egui::Ui, p: &egui::Painter,
+@@ -1333,6 +1333,9 @@ fn photo_overlays(app: &mut LightcraftApp, ui: &mut egui::Ui, p: &egui::Painter,
          draw_focus_point(&p.with_clip_rect(img_rect.intersect(canvas)), img_rect, o.photo, "canvas:focusPoint");
      }
      transform_grid(app, p, img_rect);
@@ -404,10 +404,10 @@ index a86078bc9..52bb74894 100644
  
  fn request_stand_in(app: &mut LightcraftApp, id: PhotoId, edge: usize, with_crop: bool) {
 diff --git a/crates/ui-egui/src/render.rs b/crates/ui-egui/src/render.rs
-index 6b09bc89d..fd0f6077a 100644
+index 30868b688b73092fd333e27de2ea7b764c145511..2321e210b8efd64087f5e0b116d6d49a91bb8854 100644
 --- a/crates/ui-egui/src/render.rs
 +++ b/crates/ui-egui/src/render.rs
-@@ -309,6 +309,8 @@ pub struct Renderer {
+@@ -487,6 +487,8 @@ pub struct Renderer {
      /// Keep a CPU copy of every texture so the UI can be rasterized headlessly (set when the app
      /// is driven by the control channel).
      pub keep_pixels: bool,
@@ -416,28 +416,28 @@ index 6b09bc89d..fd0f6077a 100644
      /// Per-view intermediate results (loupe and "before"), so slider drags redo only what changed.
      stages: HashMap<Slot, Arc<StageCache>>,
      /// Slot → key of the last quick job requested for it (each is tried once).
-@@ -428,6 +430,7 @@ impl Renderer {
+@@ -658,6 +660,7 @@ impl Renderer {
              thumbs_made: 0,
              thumbs_counted: Default::default(),
              keep_pixels: false,
 +            peak_pixels: false,
              stages: HashMap::new(),
              quick_tried: HashMap::new(),
-             quick_edge: HashMap::new(),
-@@ -1478,7 +1481,7 @@ impl Renderer {
+             online_only_retried_at: 0,
+@@ -2074,7 +2077,7 @@ impl Renderer {
              }
              let img = &rendered.image;
              let color = color.unwrap_or_else(|| Arc::new(color_image(img)));
 -            let pixels = self.keep_pixels.then(|| color.clone());
 +            let pixels = (self.keep_pixels || (self.peak_pixels && slot == Slot::Main)).then(|| color.clone());
              let name = format!("{slot:?}");
-             // pixels again: the slot's GPU-resident texture is let go
-             self.free_native(slot);
+             let options = self.texture_options(slot, full_res);
+             let first_pixel = color.pixels.first().copied();
 diff --git a/crates/ui-egui/src/state.rs b/crates/ui-egui/src/state.rs
-index a72d39c8c..4be1d62a0 100644
+index c6c4fceedf60a3f1e61939a5a5a6a065c1d0f275..0b448e9ce52b38b31df8f4a155c179a939e7474c 100644
 --- a/crates/ui-egui/src/state.rs
 +++ b/crates/ui-egui/src/state.rs
-@@ -155,6 +155,9 @@ pub struct UiState {
+@@ -439,6 +439,9 @@ pub struct UiState {
      pub show_counts: bool,
      /// Face / pet boxes (read from XMP) over the photo in the loupe.
      pub face_boxes: bool,
@@ -447,7 +447,7 @@ index a72d39c8c..4be1d62a0 100644
      /// The left sidebar's sections: their order, which are hidden and which are folded shut.
      pub sidebar: crate::sidebar::SidebarLayout,
      /// What settings files said before [`UiState::sidebar`]: the ids of the folded sections. Read
-@@ -597,6 +600,7 @@ impl Default for UiState {
+@@ -911,6 +914,7 @@ impl Default for UiState {
              grid_info: "filename".into(),
              show_counts: true,
              face_boxes: true,

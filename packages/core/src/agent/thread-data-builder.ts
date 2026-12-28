@@ -90,6 +90,7 @@ interface ContentPart {
   activity?: boolean;
   approval?: {
     approvalKey: string;
+    label?: string;
     dismissed?: boolean;
     askId?: string;
     allowPersistentApproval?: false;
@@ -491,6 +492,9 @@ export function buildAssistantMessage(
         if (historyKey) {
           part.approval = {
             approvalKey: historyKey,
+            ...(event.omitFromPersistedHistory !== true && event.label
+              ? { label: event.label }
+              : {}),
             ...(event.askId ? { askId: event.askId } : {}),
             ...(event.allowPersistentApproval === false
               ? { allowPersistentApproval: false }
@@ -925,6 +929,17 @@ function messageCreatedAtMs(message: any): number | null {
     return Number.isFinite(time) ? time : null;
   }
   return null;
+}
+
+/** The run that ended each assistant reply saved in a thread. */
+export function savedReplyRunIds(repo: object): string[] {
+  const entries: unknown[] =
+    "messages" in repo && Array.isArray(repo.messages) ? repo.messages : [];
+  return entries.flatMap((entry) => {
+    const message = getStoredMessage(entry);
+    const runId = message?.role === "assistant" && message.metadata?.runId;
+    return typeof runId === "string" && runId ? [runId] : [];
+  });
 }
 
 function getMessageRunId(message: any): string | undefined {
@@ -5084,16 +5099,22 @@ function buildStoredAttachments(
           content: [
             {
               type: "text",
-              text: inlineDataUrl
-                ? "Attachment not retained: inline data URLs cannot be stored in thread history. Attach the file using durable storage to keep it available throughout this thread."
-                : uploadFailed
-                  ? "Attachment not retained: the configured object-storage upload failed. Retry the upload to keep files available throughout this thread."
-                  : "Attachment not retained: connect object storage to keep files available throughout this thread.",
+              text:
+                att.storageReconnectRequired === true
+                  ? "Attachment not retained: the Builder.io connection for file storage needs to be reconnected. Reconnect Builder in Settings → Integrations → Builder, then attach the file again."
+                  : inlineDataUrl
+                    ? "Attachment not retained: inline data URLs cannot be stored in thread history. Attach the file using durable storage to keep it available throughout this thread."
+                    : uploadFailed
+                      ? "Attachment not retained: the configured object-storage upload failed. Retry the upload to keep files available throughout this thread."
+                      : "Attachment not retained: connect object storage to keep files available throughout this thread.",
             },
           ],
           metadata: {
             storageRequired: true,
             ...(uploadFailed ? { storageUploadFailed: true } : {}),
+            ...(att.storageReconnectRequired === true
+              ? { storageReconnectRequired: true }
+              : {}),
           },
         };
       }

@@ -1,0 +1,456 @@
+{
+  "units": {
+    "rev:musescore:title": {
+      "h": "037b948b8bf4",
+      "t": "MuseScore Studio 评测：2027 年它能取代 Sibelius 吗？"
+    },
+    "rev:musescore:edition": {
+      "h": "93125a42bb32",
+      "t": "测试于 2026 年 12 月 · 在搭载 Apple 芯片的 Mac 上运行 MuseScore Studio 4.7.8"
+    },
+    "rev:musescore:choice": {
+      "h": "af0aba454246",
+      "t": "适用于任何规模乐团的免费开源 Sibelius 替代品"
+    },
+    "rev:musescore:reason": {
+      "h": "6010feec13a7",
+      "t": "MuseScore Studio 无需付费版本，就能在 Mac、Windows 和 Linux 上提供完整总谱、关联分谱和所需的导出格式。"
+    },
+    "rev:musescore:headline": {
+      "h": "dca7a2f2ee73",
+      "t": "如果您熟悉 Sibelius，MuseScore Studio 用起来怎么样？"
+    },
+    "rev:musescore:body": {
+      "h": "ee7e0969ff68",
+      "t": "**快捷键需要重新学习。** 按 4 得到四分音符，就像在 Sibelius 中一样，而 MuseScore Studio 给你的是八分音符。四分音符在 5 键上。如果你快被逼疯了，可以重新分配按键。"
+    },
+    "rev:musescore:result": {
+      "h": "7fd8a197639b",
+      "t": "**每位演奏者都有自己独立标签页里的分谱**，并与完整总谱关联。总谱里翻页顺畅，不保证单个分谱也翻得干净。"
+    },
+    "rev:musescore:snag": {
+      "h": "123b804c4ea8",
+      "t": "**导入的文字和力度记号可能会相互重叠。** 看整页时很容易漏掉重叠的标记。"
+    },
+    "rev:musescore:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:musescore:tradeoff": {
+      "h": "8ec80ec6a91e",
+      "t": "**你可以为完整管弦乐队写作，并免费导出演奏者分谱。** 免费版 Sibelius 最多只能到八行谱表。\n\n**Sibelius Ultimate 能在打印时省去你的工作。** 它可以将分页放在休止符处，而在 MuseScore Studio 中你需要自己移动分页。"
+    },
+    "rev:musescore:takeaway": {
+      "h": "d3c7aa3022ff",
+      "t": "**如果您是教师、为学校、教会或社区团体编曲，或正要开始一个新项目，请选择 MuseScore Studio。** 无论规模大小，关联声部和打印都不收费。\n\n要导入 Sibelius 乐谱，您需要从付费版 Sibelius 导出 MusicXML 文件。\n\n**如果出版商或抄谱员需要 Sibelius 文件，** 如果您依赖它的自动页面布局，或演出临近且声部谱已经摆上谱架，请继续使用 Sibelius。如果您有一批旧乐谱，可以暂时同时保留两款软件，在下次需要时逐首迁移。"
+    },
+    "rev:musescore:desc": {
+      "h": "c90c000afb17",
+      "t": "MuseScore Studio 可以免费编写带关联分谱的完整总谱，可按管弦乐尺寸打印和导出。看看从 Sibelius 迁移后什么能保留下来、布局会在哪里变化。"
+    },
+    "rev:musescore:v.intro": {
+      "h": "7246e88e8739",
+      "t": "使用 MuseScore Studio，您可以输入旋律、试听效果，并为每位演奏者打印分谱。在从 Sibelius 转用它之前，请先了解**旧乐谱和演奏者依赖的翻页位置会如何处理**。"
+    },
+    "rev:musescore:v.good[0]": {
+      "h": "537daeb7d7a4",
+      "t": "**付费版本不会额外解锁任何功能。** 管弦乐队规模的乐谱、关联分谱、PDF、音频和 MusicXML 都包含在这款免费应用中。Sibelius 免费版最多支持八个谱表，也不能导出 PDF。"
+    },
+    "rev:musescore:v.good[1]": {
+      "h": "40e4993e0d79",
+      "t": "**您可以边写边听乐谱。** 有位音乐家特别喜欢输入音符时能听到声音。这有助于在排练前发现音高错误。"
+    },
+    "rev:musescore:v.good[2]": {
+      "h": "5b83bbce182b",
+      "t": "**它不仅能在 Windows 和 Mac 上运行，也支持 Linux。** 学校或合唱团可以在每台电脑上安装同一款应用。Sibelius 不支持 Linux。"
+    },
+    "rev:musescore:v.bad[0]": {
+      "h": "6f70315f5db7",
+      "t": "**不能直接打开 .sib 文件。** 迁移乐谱需要在你还有权限时，从 Sibelius Artist 或 Ultimate 导出 MusicXML，因为 Sibelius First 不能导出。"
+    },
+    "rev:musescore:v.bad[1]": {
+      "h": "a88aee258818",
+      "t": "**分页位置需要您自己调整。** Sibelius Ultimate 可以自动在休止处分页。MuseScore Studio 需要借助模组提示不理想的翻页位置，之后由您手动调整。"
+    },
+    "rev:musescore:v.bad[2]": {
+      "h": "beb1cb900467",
+      "t": "**随手记下灵感可能不太顺手。** 有位音乐家觉得，要在每小节保持正确拍数的同时记下想法并不容易。"
+    },
+    "rev:musescore:win.alt": {
+      "h": "1d912aa7ae51",
+      "t": "MuseScore Studio 中打开的贝多芬《大赋格》弦乐四重奏第一页，页面上方显示音符时值，左侧显示调色板"
+    },
+    "rev:musescore:slides[0].alt": {
+      "h": "503bb56c872c",
+      "t": "MuseScore Studio 中打开的贝多芬《大赋格》弦乐四重奏第一页"
+    },
+    "rev:musescore:perf": {
+      "h": "43fca9eba4e3",
+      "t": "在 Mac 上移调一份 240 小节的乐谱，MuseScore Studio 用时 0.57 秒，Sibelius First 为 0.40 秒，LilyPond 配合 Frescobaldi 为 3.20 秒。"
+    },
+    "rev:musescore:method[0][0]": {
+      "h": "5c3c0ca46012",
+      "t": "这 63 份难度极高的乐谱采用中世纪有量记谱法，表现 13 世纪和 14 世纪的复调音乐。它们由 Sibelius 7.5.1 以 MusicXML 格式导出。我们在 Linux 上的 MuseScore Studio 4.7.8 中打开这些乐谱，并逐部件、逐小节将导出的 MusicXML 与每份原乐谱进行比较。"
+    },
+    "rev:musescore:method[1][0]": {
+      "h": "c7b80f153090",
+      "t": "在 45 份无需覆盖警告即可打开的乐谱中，41 份匹配，4 份只是丢失了歌词。全部 18 份需要忽略警告的乐谱都丢失了连音组括号，并改变了音符时值。两组乐谱中共有 15 份在同一音符上的两条歌词条目共用一个段落编号时丢失了歌词。"
+    },
+    "rev:musescore:method[2][0]": {
+      "h": "cbebe3967d5b",
+      "t": "我们没有检查版面、播放效果，也没有测试将修改结果发回 Sibelius。"
+    },
+    "rev:musescore:method[3][0]": {
+      "h": "53a9224f4e8f",
+      "t": "Sibelius 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:musescore:cred[0].text": {
+      "h": "bdb8d51d21c7",
+      "t": "中世纪乐谱选自 Measuring Polyphony，由 Karen Desmond 编辑并编码。"
+    },
+    "rev:musescore:cred[1].text": {
+      "h": "a2cb0c4b69b5",
+      "t": "Sibelius 截图：付费的 Ultimate 版本。"
+    },
+    "rev:musescore:cred[2].text": {
+      "h": "fe6cd8d8370b",
+      "t": "Sibelius 是 Avid 的商标；Avid 与本指南无关。"
+    },
+    "rev:musescore:compat.heading": {
+      "h": "8c3e3b7603e9",
+      "t": "我可以把 Sibelius 乐谱迁移过来吗？"
+    },
+    "rev:musescore:compat.body": {
+      "h": "478e27bf3735",
+      "t": "**MusicXML 携带的是音符和声部，不是保证不变的页面布局。** 导入的字体和间距可能改变翻页位置，让表情记号堆叠，所以原始 .sib 文件和打印分谱仍是布局的参照。"
+    },
+    "rev:musescore:compat.evidence": {
+      "h": "e992bc0478d4",
+      "t": "MuseScore Studio 从 MusicXML 文件中保留的内容"
+    },
+    "rev:musescore:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您需要准备的内容"
+    },
+    "rev:musescore:compat.table.takeaway": {
+      "h": "61765869f315",
+      "t": "趁还能使用 Sibelius Artist 或 Ultimate 时导出 MusicXML。"
+    },
+    "rev:musescore:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:musescore:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:musescore:compat.table.row[0].c[0]": {
+      "h": "12a9f99d6545",
+      "t": "无法直接打开"
+    },
+    "rev:musescore:compat.table.row[0].c[1]": {
+      "h": "5af2f014dc82",
+      "t": "请先从 Sibelius Artist 或 Ultimate 导出 MusicXML。免费版 Sibelius First 无法导出。"
+    },
+    "rev:musescore:compat.table.row[1].c[0]": {
+      "h": "70466fbc61e2",
+      "t": "63 份乐谱中有 41 份匹配"
+    },
+    "rev:musescore:compat.table.row[1].c[1]": {
+      "h": "92e972983a63",
+      "t": "**对照原乐谱检查歌词和节奏。** MuseScore 有时会丢弃音符上的第二条歌词。全部 18 份需要忽略警告的乐谱都出现了音符时值改变。"
+    },
+    "rev:musescore:compat.table.row[2].c[0]": {
+      "h": "5367d621b6d4",
+      "t": "包含分谱、PDF 和 MusicXML"
+    },
+    "rev:musescore:compat.table.row[2].c[1]": {
+      "h": "4ae28b396acc",
+      "t": "完整总谱会为每位演奏者生成关联分谱；免费应用还支持导出 PDF、音频和 MusicXML。"
+    },
+    "rev:musescore:story:opening-an-imported-score.heading": {
+      "h": "701358c6cac4",
+      "t": "MuseScore Studio 可以打开其他应用中的乐谱吗？"
+    },
+    "rev:musescore:story:opening-an-imported-score.body": {
+      "h": "be9be8bf17f1",
+      "t": "**可以通过 MusicXML 导入，但标记可能会重叠。** 在下文的贝多芬四重奏中，连线和力度都保留了下来，但 “sempre” 落到了 “pp” 上面。\n\n那份总谱来自较早版本的 MuseScore，所以 Sibelius 导出的文件表现可能不同。"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "MuseScore Studio 中《大赋格》的第一页"
+    },
+    "rev:musescore:story:opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "MuseScore Studio 中重叠的 sempre 和 pp 标记"
+    },
+    "rev:musescore:story:page-turns.heading": {
+      "h": "49913c5a2415",
+      "t": "MuseScore Studio 能修正不理想的翻页位置吗？"
+    },
+    "rev:musescore:story:page-turns.body": {
+      "h": "4ba7d59d4c8d",
+      "t": "**模组可以帮您找出翻页位置，但需要您来调整分页。**请分别在每位演奏者自己的分谱中运行 Check page turns，不要只检查总谱。\n\n跳转到标记出的问题翻页位置，并将分页调整到更长的休止处。Sibelius Ultimate 可以查找休止并自动设置分页。"
+    },
+    "rev:musescore:story:page-turns.img[0].alt": {
+      "h": "467a86addeb2",
+      "t": "MuseScore Studio 中的 Check page turns，设置为四拍休止，列出完整总谱中第一小提琴的翻页位置"
+    },
+    "rev:musescore:story:parallel-octaves.heading": {
+      "h": "21835d2b9fc5",
+      "t": "MuseScore Studio 能检查平行五度和平行八度吗？"
+    },
+    "rev:musescore:story:parallel-octaves.body": {
+      "h": "32e2e2edd552",
+      "t": "**可以，用 Find parallels mod。** 选择两个每次只演奏一个音符的声部。\n\n该 mod 会逐一检查相匹配的音程，并高亮这些音符，不会在总谱上做标记。更改前请先试听该段落，因为平行八度可能是有意为之的选择。"
+    },
+    "rev:musescore:story:parallel-octaves.img[0].alt": {
+      "h": "6a3b03fe319e",
+      "t": "MuseScore Studio 中的 Find parallels，列出第一和第二小提琴之间的平行八度"
+    },
+    "rev:musescore:story:parallel-octaves.img[1].alt": {
+      "h": "75d9a5614aaf",
+      "t": "MuseScore Studio 中两份小提琴声部里的第一组平行八度以蓝色高亮显示"
+    },
+    "rev:musescore:qa[0][0]": {
+      "h": "88c8273f43ab",
+      "t": "使用 MuseScore Studio 需要订阅 musescore.com 吗？"
+    },
+    "rev:musescore:qa[0][1]": {
+      "h": "8d5a068ed94c",
+      "t": "**不需要。**MuseScore Studio 是一款免费应用。\n\n订阅针对的是 musescore.com，这是一个查找和分享乐谱的网站。您仍可能在应用内看到 Muse Hub 付费音色的推广，可以直接关闭。"
+    },
+    "rev:musescore:qa[0][2]": {
+      "h": "5e9b912ed106",
+      "t": "MuseScore Studio 的源代码和许可证"
+    },
+    "rev:musescore:qa[1][0]": {
+      "h": "dae4699d4ab7",
+      "t": "为什么 MuseScore Studio 提示我的文件已损坏？"
+    },
+    "rev:musescore:qa[1][1]": {
+      "h": "b64f50560acd",
+      "t": "**可能原因之一是小节的拍数太多或太少。** 当 MuseScore Studio 标记某个小节和谱表时，忽略警告可能会改变该段落的音符时值。"
+    },
+    "rev:musescore:qa[1][2]": {
+      "h": "3f9da244642b",
+      "t": "MuseScore Studio 打开乐谱时会检查什么"
+    },
+    "rev:musescore:qa[2][0]": {
+      "h": "dfe8d9d31ead",
+      "t": "我能像在 Sibelius 中那样用键盘输入音符吗？"
+    },
+    "rev:musescore:qa[2][1]": {
+      "h": "6bf1e4c91b83",
+      "t": "**基本相同。**两款应用都可以先选择时值，再选择音高。\n\n数字键的设置不同；如果您需要让 4 对应四分音符，可以在 MuseScore Studio 的快捷键设置中更改。"
+    },
+    "rev:musescore:qa[2][2]": {
+      "h": "70974f2e7d77",
+      "t": "MuseScore Studio 的键盘快捷键"
+    },
+    "rev:musescore:qa[3][0]": {
+      "h": "646fe2b73ae2",
+      "t": "两支长笛可以共用一行谱表，同时各自拥有独立分谱吗？"
+    },
+    "rev:musescore:qa[3][1]": {
+      "h": "95f1cd7aa659",
+      "t": "**可以。**让每支长笛在共用谱表上使用自己的声部。\n\n在 MuseScore Studio 中复制该分谱，然后选择每个副本显示哪个声部。"
+    },
+    "rev:musescore:qa[3][2]": {
+      "h": "59666c06589e",
+      "t": "MuseScore Studio 中的分谱"
+    },
+    "rev:musescore:qa[4][0]": {
+      "h": "735223aead58",
+      "t": "怎样才能让 MuseScore Studio 的音色更好听？"
+    },
+    "rev:musescore:qa[4][1]": {
+      "h": "a6837864bbd9",
+      "t": "**安装 Muse Sounds。**这些是免费的音色下载，MuseScore Studio 会自动分配给相应乐器。\n\n在 Mac 和 Windows 上，它们通过另一款名为 Muse Hub 的应用提供；Muse Hub 也销售其他音色。"
+    },
+    "rev:musescore:qa[4][2]": {
+      "h": "2884bcc8a86e",
+      "t": "如何安装 Muse Sounds"
+    },
+    "rev:musescore:rep:fb[0].love": {
+      "h": "f037aed5b27d",
+      "t": "**一位音乐人发现，Sibelius 更容易上手**，此前他已使用 Finale 多年。"
+    },
+    "rev:musescore:rep:fb[0].miss": {
+      "h": "e0fcea4e6131",
+      "t": "**迁移乐谱可能很麻烦。**一位音乐人表示，在 Sibelius 和 MuseScore 之间双向交换 MusicXML 文件时遇到了问题。"
+    },
+    "rev:musescore:rep:fb[0].q[0].text": {
+      "h": "ea5fb2afb8f1",
+      "t": "Sibelius 很适合作曲，但我一直不喜欢用它来排版乐谱。"
+    },
+    "rev:musescore:rep:fb[0].q[0].source": {
+      "h": "f010c2d07f5a",
+      "t": "Hacker News，2022 年 2 月 26 日"
+    },
+    "rev:musescore:rep:fb[1].love": {
+      "h": "23dfe22cfbf0",
+      "t": "**它完全可以满足您对付费软件的需求。**有人试用过商业软件后，又回到了 MuseScore。"
+    },
+    "rev:musescore:rep:fb[1].miss": {
+      "h": "e75917739d85",
+      "t": "**计算拍数可能会打断创作。**一位音乐人发现，想随意尝试的同时还要确保每小节长度正确，很不容易。"
+    },
+    "rev:musescore:rep:fb[1].q[0].text": {
+      "h": "82bf0b0f0525",
+      "t": "在确保每小节的音符数量和时值完全正确这件事上，固执得令人难以置信"
+    },
+    "rev:musescore:rep:fb[1].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "rev:musescore:note:midi-entry": {
+      "h": "a1a7637082d4",
+      "t": "MuseScore Studio 可以逐个输入音高，也可以边演奏边录入。Sibelius 将边演奏边录入称为 Flexi-time。"
+    },
+    "rev:musescore:note:chords-and-lyrics": {
+      "h": "e27795c8882d",
+      "t": "两款软件都可以将和弦符号和歌词附加到您选中的音符上，并让它们随音符保留。"
+    },
+    "rev:musescore:note:playing-marks": {
+      "h": "83af127cb28e",
+      "t": "两款软件都可以为音符添加力度记号、连线和奏法记号。在 Sibelius 中，您可以选中音符，然后使用文本样式、快捷键或数字键盘。"
+    },
+    "rev:musescore:note:breaks": {
+      "h": "8517959e7d09",
+      "t": "在休止符后添加分页符，避免在难演奏的乐段中途翻页。"
+    },
+    "rev:musescore:note:repeats": {
+      "h": "3bbb0c5b3e6d",
+      "t": "两款软件都可以添加反复小节线、第一和第二结尾，以及排练记号。"
+    },
+    "rev:musescore:note:transpose": {
+      "h": "3f958178e677",
+      "t": "Sibelius 可以按调号或音程移调选中部分或整份乐谱。MuseScore Studio 可以移调选中部分；如果没有选中内容，则移调整份乐谱。"
+    },
+    "rev:musescore:note:musicxml": {
+      "h": "4e906c864eff",
+      "t": "Sibelius First 可以打开 MusicXML，Artist 和 Ultimate 还可以导出。导入时音符、间距和翻页位置都可能变化。"
+    },
+    "rev:musescore:note:parts": {
+      "h": "3d49f7462f5d",
+      "t": "MuseScore Studio 会自动为每件乐器创建分谱。Sibelius Ultimate 提供了最完整的分谱拆分和管理控制功能。"
+    },
+    "rev:musescore:note:pdf-parts": {
+      "h": "3b3062cd5bef",
+      "t": "MuseScore Studio 一次就能把每个分谱导出为单独的 PDF。Sibelius First 不能导出 PDF，Avid 自己的页面对 Artist 是否能导出也说法不一。"
+    },
+    "rev:musescore:note:midi-export": {
+      "h": "805aa46b3c8a",
+      "t": "Sibelius 的付费版本支持此功能。"
+    },
+    "rev:musescore:note:audio-export": {
+      "h": "805aa46b3c8a",
+      "t": "Sibelius 的付费版本支持此功能。"
+    },
+    "rev:musescore:note:sib-files": {
+      "h": "8b805d099c9d",
+      "t": "从 Sibelius Artist 或 Ultimate 导出 MusicXML，然后在 MuseScore Studio 中打开。"
+    },
+    "rev:musescore:note:free-staves": {
+      "h": "22f3c1acb6d7",
+      "t": "Sibelius First 可编辑最多包含八行谱表的乐谱。MuseScore Studio 免费支持为更多乐器编写乐谱。"
+    },
+    "rev:musescore:note:page-turns": {
+      "h": "be21f4b56ace",
+      "t": "Sibelius Ultimate 还可以自动在休止符处换页。MuseScore Studio 的 Check page turns 模组可以找到不合适的换页位置，但需要您自行修正。"
+    },
+    "rev:musescore:note:parallels": {
+      "h": "2d867642d8b9",
+      "t": "Sibelius Ultimate 会将检查结果写入乐谱。MuseScore Studio 的 Find parallels 模组可以在两个单音声部之间逐项查看这些结果。"
+    },
+    "orig:sibelius:plans": {
+      "h": "917b9d8b7c60",
+      "t": "Sibelius First 可免费用于最多八个谱表的乐谱。编辑更大的乐谱需要付费版本，当前价格请查看 Avid 官方页面。价格核查于 2026 年 12 月。"
+    },
+    "orig:sibelius:guideLink": {
+      "h": "dd0235db5035",
+      "t": "查看免费的 Sibelius 替代方案"
+    },
+    "orig:sibelius:slides[0].alt": {
+      "h": "188dcc5afcc9",
+      "t": "打开了双吉他乐谱的 Sibelius Ultimate，显示音符和六线谱，并列出 Notations 工具"
+    },
+    "orig:sibelius:slides[0].caption": {
+      "h": "7d42e899bc6f",
+      "t": "付费版 Ultimate。Sibelius 是 Avid 的商标，Avid 与本指南没有关联。"
+    },
+    "orig:sibelius:perf.summary": {
+      "h": "708b50646df6",
+      "t": "在一份 240 小节的乐谱上，Sibelius First 和 MuseScore Studio 的三项任务都很快。MuseScore Studio 打开最快，Sibelius First 移调最快。LilyPond 配合 Frescobaldi 打开和移调都用了几秒钟。"
+    },
+    "orig:sibelius:perf.scope": {
+      "h": "b2708a5328cf",
+      "t": "三项任务的中位时间，每项五轮 · 2026 年 12 月 27 日"
+    },
+    "orig:sibelius:perf.method": {
+      "h": "604b636538cb",
+      "t": "2026 年 12 月 27 日，我们在一台配有 16 GB 内存、运行 macOS 26.6.2 的 M4 Mac 上测试了免费版 Sibelius First 26.11、MuseScore Studio 4.7.8，以及搭配 LilyPond 2.26.0 的 Frescobaldi 4.0.8。三者打开同一份 240 小节、7,680 个音符的乐谱，将全部内容向上移调大三度，再导出为 MIDI。每个应用运行五轮，顺序逐轮轮换，取中间时间。两轮之间，各应用保持运行，但不打开任何乐谱。打开和移调从确认点击或按键开始，计到屏幕录像中最后一次可见变化；MIDI 导出计到文件写入完成。每个 MIDI 文件都包含移调后的全部 7,680 个音符，音高和位置正确。每项任务中，应用有十分之一秒的宽限不扣分；只有至少一个应用用时达到一秒或更长的任务才计分。我们没有测试 Sibelius 的完整付费版。"
+    },
+    "orig:sibelius:perf.limits": {
+      "h": "3da92ecaa238",
+      "t": "在 Frescobaldi 中移调还需要多一步（Engrave），这一步计入用时。Frescobaldi 每次排版都会生成 MIDI 文件，因此导出 MIDI 就是再排版一次。计时前，我们对乐谱文本做了一处小改动以启用 MIDI 输出。在录像中，三个应用一律忽略小于 40 像素的变化。这个阈值是在各轮结束后确定的，因为视频噪点曾被计为变化。1,920 小节乐谱的时间来自另一项 Mac 测试，不计入评级。"
+    },
+    "orig:sibelius:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每轮结果"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.heading": {
+      "h": "18655a7998ac",
+      "t": "打印分谱前需要检查什么？"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.body": {
+      "h": "b0ccd1ed4bf3",
+      "t": "**导入的文字和力度标记可能会重叠。** 在这个把 MusicXML 导入 MuseScore Studio 的例子中，连音线和力度标记都保留了下来，但“sempre”压在了“pp”上面（文件来自较早的 MuseScore 版本；我们在这里还没有试过 Sibelius 导出）。"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[0].alt": {
+      "h": "f4e97a075eba",
+      "t": "MuseScore Studio 中的《大赋格》第一页"
+    },
+    "orig:sibelius:st:musescore-opening-an-imported-score.img[1].alt": {
+      "h": "b09095de626c",
+      "t": "MuseScore Studio 中重叠的 sempre 和 pp 记号"
+    },
+    "hl:musescore[0].text": {
+      "h": "435b7f99e9d3",
+      "t": "我先试了它，然后说，好吧，让我试试商业产品，它们肯定更好，对吧？但对我的需求来说，我实际上更喜欢 MuseScore，又回到了它。"
+    },
+    "hl:musescore[0].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon，2026"
+    },
+    "hl:musescore[1].text": {
+      "h": "daa4698185e5",
+      "t": "……muse score 在确保每小节音符数量和时值完全精确这一方面非常固执。"
+    },
+    "hl:musescore[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "rev:musescore:story:notation-and-parts.img[0].alt": {
+      "h": "c2c9d8d327e7",
+      "t": "MuseScore Studio 里的《Grosse Fuge》大提琴分谱，四位演奏者各有一个标签页"
+    },
+    "rev:musescore:story:notation-and-parts.heading": {
+      "h": "9d57d1b15a04",
+      "t": "我能从同一份总谱给每位演奏者分发乐谱吗？"
+    },
+    "rev:musescore:story:notation-and-parts.body": {
+      "h": "c0bb5caaef14",
+      "t": "**每位演奏者的乐谱都与完整总谱保持关联。**您写作时，工具栏设定音符时值，面板添加力度记号和演奏法标记，播放会逐小节跟随总谱。\n\n打开某位演奏者的标签页，即可只看其乐谱。您可以免费导出完整总谱或单独乐谱为 PDF、音频、MIDI 或 MusicXML。"
+    },
+    "rev:musescore:story:notation-and-parts.img[1].alt": {
+      "h": "0368166f672c",
+      "t": "MuseScore Studio 中针对《String Quartet in G》的 Export 对话框，旁边有总谱和每位演奏者分谱的复选框，以及一个列出 PDF、PNG、SVG、音频、MIDI 和 MusicXML 的 Format 菜单"
+    },
+    "rev:musescore:story:notation-and-parts.clip.alt": {
+      "h": "068622363608",
+      "t": "MuseScore Studio 显示一份虚构的四声部弦乐乐谱，打开 File 和 Export 会显示带有 Main score 和各声部复选框的导出对话框，然后 Cancel 回到静止的乐谱"
+    }
+  }
+}

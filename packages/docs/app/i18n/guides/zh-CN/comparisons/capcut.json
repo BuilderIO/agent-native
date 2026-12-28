@@ -1,0 +1,1032 @@
+{
+  "units": {
+    "alt:capcut:lead": {
+      "h": "93bb4690f7b8",
+      "t": "CapCut 用起来很快，直到某个 Pro 效果卡住了导出。电脑上有四款免费剪辑器可以替代它，但**你的字幕、模板和未完成的剪辑有多少需要重新制作？**"
+    },
+    "alt:capcut:overview": {
+      "h": "ea05809a63bd",
+      "t": "制作带字幕的短视频，选 Concat；剪辑需要调色和仔细校对字幕的访谈，选 Kdenlive；在旧笔记本上做简单剪辑，选 Shotcut；如果您已经熟悉 Premiere Pro，选 FilmCraft。**如果您在 iPhone 上剪辑或从 CapCut 模板开始，请继续使用 CapCut。**"
+    },
+    "alt:capcut:orig.intro": {
+      "h": "379124848c56",
+      "t": "CapCut 把手机模板库、自动字幕和桌面及网页编辑器结合在一起。"
+    },
+    "alt:capcut:orig.slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "CapCut 桌面编辑器，预览区是滑板画面，左侧是素材，右侧是设置，下方是时间线"
+    },
+    "alt:capcut:orig.slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "CapCut 画面中一位女子在说话，画面上有字幕，右侧放大显示了字幕列表"
+    },
+    "alt:capcut:orig.rev.intro": {
+      "h": "1bfab9f6b6ce",
+      "t": "**CapCut 最适合在手机上从模板开始制作视频。**电脑版的模板库较小，而且有些工具需要 Pro 套餐才能导出。"
+    },
+    "alt:capcut:orig.rev.good[0]": {
+      "h": "37bfcb0342ad",
+      "t": "**在手机上从模板开始。** 用您自己的照片和片段替换现有设计中的内容。"
+    },
+    "alt:capcut:orig.rev.good[1]": {
+      "h": "4f4b42cf2ac9",
+      "t": "**无论在哪里编辑，都可以添加字幕。** CapCut 在手机、电脑和网页端都支持自动字幕。在桌面端和网页端，你还可以导入字幕文件。"
+    },
+    "alt:capcut:orig.rev.bad[0]": {
+      "h": "156b391e12ae",
+      "t": "**一个 Pro 特效就可能拖慢导出流程。** 编辑时可以试用付费工具，但导出前必须移除或替换这些工具，或者升级方案。某些自动字幕选项也需要 Pro。"
+    },
+    "alt:capcut:orig.rev.bad[1]": {
+      "h": "bbd3152b63a8",
+      "t": "**桌面端的模板库更小。** 这里有 CapCut 官方模板，社区模板则仅在手机应用中提供。"
+    },
+    "alt:capcut:orig.rev.q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "在我用过的视频剪辑软件里，它的界面是最好的"
+    },
+    "alt:capcut:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.q[1].text": {
+      "h": "db5dbe4f8aa4",
+      "t": "到目前为止，CAPCUT 免费版已经能满足我的所有需求。"
+    },
+    "alt:capcut:orig.rev.q[1].source": {
+      "h": "6eaf113ba730",
+      "t": "Family Woodworking，2024"
+    },
+    "alt:capcut:orig.rev.q[2].text": {
+      "h": "9dfb75f581eb",
+      "t": "CapCut 的网站烂透了，桌面应用还缺了好多手机应用里有的功能"
+    },
+    "alt:capcut:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.link": {
+      "h": "3d1c83df4a45",
+      "t": "访问 CapCut"
+    },
+    "alt:capcut:orig.rev.qa[0].q": {
+      "h": "66f4e09ba7e9",
+      "t": "免费导出的 4K 视频会带水印吗？"
+    },
+    "alt:capcut:orig.rev.qa[0].a": {
+      "h": "bd37155c6cf1",
+      "t": "**网页版或许可以。** CapCut 表示，免费的 4K 网页导出可能带水印或较低码率，其桌面说明没有讲清哪个套餐涵盖 4K。"
+    },
+    "alt:capcut:orig.rev.qa[0].sources[0]": {
+      "h": "bea54fec8697",
+      "t": "CapCut 网页导出说明"
+    },
+    "alt:capcut:orig.rev.qa[0].sources[1]": {
+      "h": "ec8001ac3a14",
+      "t": "CapCut 4K 供应情况"
+    },
+    "alt:capcut:orig.rev.qa[1].q": {
+      "h": "aebb1c121e03",
+      "t": "怎样只保存我的字幕？"
+    },
+    "alt:capcut:orig.rev.qa[1].a": {
+      "h": "02d2ef59c29c",
+      "t": "**在桌面版中，打开 Export，查找 Captions 或 Caption export。** 如果有 SRT 选项，就选择它。\n\n可用选项取决于您的版本和字幕轨道类型。"
+    },
+    "alt:capcut:orig.rev.qa[1].sources[0]": {
+      "h": "a379d03d5f12",
+      "t": "CapCut 字幕指南"
+    },
+    "alt:capcut:orig.rev.qa[2].q": {
+      "h": "9053926cb74d",
+      "t": "CapCut Pro 多少钱？"
+    },
+    "alt:capcut:orig.rev.qa[2].a": {
+      "h": "1f3ca1e146b7",
+      "t": "**因情况而异。** 2026年12月22日多次访问时，CapCut 标示的 Pro 价格为每月 $17.99 或 $19.99（每年 $149.99 或 $179.99）。"
+    },
+    "alt:capcut:orig.rev.qa[2].sources[0]": {
+      "h": "d42554296249",
+      "t": "CapCut 定价"
+    },
+    "alt:capcut:orig.rev.qa[2].sources[1]": {
+      "h": "d573097402f0",
+      "t": "CapCut 要求 Pro 功能的情形"
+    },
+    "alt:capcut:app:concat.intro": {
+      "h": "4e2ab4c4abae",
+      "t": "Concat 是一款适用于 Windows、Mac、Linux 和 Android 的免费编辑器，支持**在设备上自动生成字幕**。"
+    },
+    "alt:capcut:app:concat.slides[0].alt": {
+      "h": "307e849c3f2f",
+      "t": "Concat 打开北极挪威旅行影片的画面"
+    },
+    "alt:capcut:app:concat.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:concat.slides[1].alt": {
+      "h": "d1a70a6de224",
+      "t": "Concat 的调色工具旁边是一个结冰的瀑布"
+    },
+    "alt:capcut:app:concat.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:concat.slides[2].alt": {
+      "h": "4251e9982543",
+      "t": "Concat 中《钢铁之泪》场景上的字幕"
+    },
+    "alt:capcut:app:concat.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:app:concat.slides[3].alt": {
+      "h": "2fb2e9af97da",
+      "t": "Concat 中从轨道拍摄地球的竖屏影片"
+    },
+    "alt:capcut:app:concat.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:app:concat.rev.intro": {
+      "h": "4b25c169941e",
+      "t": "Concat 适合**在电脑上制作带字幕的短视频**。你可以在画面旁边修改字幕文字，并将其另存为独立字幕文件。"
+    },
+    "alt:capcut:app:concat.rev.good[0]": {
+      "h": "00b4f6f0e36f",
+      "t": "**加速语音，无需重新为每条字幕调时间。** 在 Concat 中加速旁白时，其字幕可以跟着一起走。"
+    },
+    "alt:capcut:app:concat.rev.good[1]": {
+      "h": "d0fa6f2f38b9",
+      "t": "**让整个镜头都保持在竖屏画面内。** 您可以模糊宽幅片段后方的空白区域。如果主体在中间，也可以填满画面并裁掉边缘。"
+    },
+    "alt:capcut:app:concat.rev.bad[0]": {
+      "h": "479582df1ff3",
+      "t": "**字幕可能超出最后一个镜头。** 如果导入的字幕文件比你的剪辑更长，导出时画面会继续切到黑屏播放。"
+    },
+    "alt:capcut:app:concat.rev.bad[1]": {
+      "h": "fd175d750a09",
+      "t": "**没有现成的模板。** 你可以在 Concat 中自己构建模板。替换为新素材后，原剪辑中的标题、叠化和固定片段都保留了下来。"
+    },
+    "alt:capcut:app:concat.rev.bad[2]": {
+      "h": "42871e80d523",
+      "t": "**目前没有 iPhone 版本。** Concat 可在 Windows、Mac、Linux 和 Android 上运行，但 iPhone 版本停在了 0.2.12 之后。"
+    },
+    "alt:capcut:app:concat.rev.q[0].text": {
+      "h": "eca8f1422328",
+      "t": "超快、轻量，在老旧硬件上也跑得很流畅"
+    },
+    "alt:capcut:app:concat.rev.q[0].source": {
+      "h": "f911e414cf6b",
+      "t": "GitHub"
+    },
+    "alt:capcut:app:concat.rev.qa[0].q": {
+      "h": "8ab472354165",
+      "t": "我可以离线制作字幕吗？"
+    },
+    "alt:capcut:app:concat.rev.qa[0].a": {
+      "h": "2f4efe8bc10d",
+      "t": "**可以。** 请先下载语音模型。\n\n之后，Concat 会在您的设备上处理音频并转录内容。"
+    },
+    "alt:capcut:app:concat.rev.qa[0].sources[0]": {
+      "h": "6363faf0ff85",
+      "t": "Concat 字幕指南"
+    },
+    "alt:capcut:app:concat.rev.qa[0].sources[1]": {
+      "h": "8b3b1eda1ec2",
+      "t": "模型下载"
+    },
+    "alt:capcut:app:concat.rev.qa[1].q": {
+      "h": "cb0695b89ac3",
+      "t": "我可以给从 CapCut 保存的字幕换样式吗？"
+    },
+    "alt:capcut:app:concat.rev.qa[1].a": {
+      "h": "0ac807440024",
+      "t": "**可以，前提是您将字幕保存为 SRT 文件。** 将其导入 Concat 并选择新样式。每一行都会按照文件中记录的时间显示为标题。"
+    },
+    "alt:capcut:app:concat.rev.qa[1].sources[0]": {
+      "h": "b07a3b00a88d",
+      "t": "导入和导出 SRT"
+    },
+    "alt:capcut:app:concat.rev.qa[2].q": {
+      "h": "9578c2fcb123",
+      "t": "标签能跟着人物横穿画面吗？"
+    },
+    "alt:capcut:app:concat.rev.qa[2].a": {
+      "h": "5cd1f62fb477",
+      "t": "**Concat 本身不支持。** 您可以用关键帧在片段的多个位置设置标签位置。\n\nTracking 设置只会拉开标题中字母之间的间距。"
+    },
+    "alt:capcut:app:concat.rev.qa[2].sources[0]": {
+      "h": "43b6ab1e58a9",
+      "t": "Concat 关键帧指南"
+    },
+    "alt:capcut:app:concat.rev.qa[2].sources[1]": {
+      "h": "813a907e7074",
+      "t": "Concat 如何调整字母间距"
+    },
+    "alt:capcut:app:kdenlive.intro": {
+      "h": "4ebf70b08f16",
+      "t": "Kdenlive 是 KDE 推出的一款桌面编辑器，提供**专用字幕轨道和调色工作区**。"
+    },
+    "alt:capcut:app:kdenlive.slides[0].alt": {
+      "h": "c66df5e9f252",
+      "t": "Kdenlive 打开北极挪威旅行影片的画面"
+    },
+    "alt:capcut:app:kdenlive.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:kdenlive.slides[1].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive 的调色工具旁边是一个结冰的瀑布"
+    },
+    "alt:capcut:app:kdenlive.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:kdenlive.slides[2].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive 中《钢铁之泪》场景上的字幕"
+    },
+    "alt:capcut:app:kdenlive.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:app:kdenlive.slides[3].alt": {
+      "h": "7340080e8b15",
+      "t": "Kdenlive 中从轨道拍摄地球的竖屏影片"
+    },
+    "alt:capcut:app:kdenlive.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:app:kdenlive.rev.intro": {
+      "h": "cebaf860c058",
+      "t": "Kdenlive 适合**需要统一镜头效果并仔细处理字幕的访谈**。一位 Linux 应用商店的评论者表示，自己用它制作纪录片已有七年。"
+    },
+    "alt:capcut:app:kdenlive.rev.good[0]": {
+      "h": "b3a8c24ecca2",
+      "t": "**统一不同镜头的色彩。** 色轮就在示波器旁边，方便你对比两个镜头的亮度和色彩。"
+    },
+    "alt:capcut:app:kdenlive.rev.good[1]": {
+      "h": "fe3d612ad76c",
+      "t": "**让字幕与画面分开。** 字幕在时间线上有自己的轨道，因此你可以对照音频检查每行字幕的起止位置。"
+    },
+    "alt:capcut:app:kdenlive.rev.bad[0]": {
+      "h": "ca079046c38c",
+      "t": "**界面需要花时间学习。** 一些 Linux 应用商店评论者起初觉得 Kdenlive 难以上手，不过一位评论者说看几个教程就容易了。"
+    },
+    "alt:capcut:app:kdenlive.rev.bad[1]": {
+      "h": "b58b9956e906",
+      "t": "**自动字幕需要额外设置。** Kdenlive 需要 Python 和语音模型。其 Python 说明只涵盖 Windows 和 Linux。"
+    },
+    "alt:capcut:app:kdenlive.rev.q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "它比 iMovie 这样的基础编辑器强得多，但学习起来没有那么吓人"
+    },
+    "alt:capcut:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:kdenlive.rev.q[1].text": {
+      "h": "78e1d259aba5",
+      "t": "哪怕只加最简单的特效，在预览窗口里拖动进度和正常播放时都会变成幻灯片放映。"
+    },
+    "alt:capcut:app:kdenlive.rev.q[1].source": {
+      "h": "1f1566a75043",
+      "t": "Hacker News, 2026, Linux 用户"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].q": {
+      "h": "49755a588cd4",
+      "t": "如果我已经有字幕，还需要 Python 吗？"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].a": {
+      "h": "1edcc922f296",
+      "t": "**不需要。** 如果文字和时间信息已经在 SRT 文件中，直接导入即可，无需转录。"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "6bdfc10c4b8c",
+      "t": "Kdenlive 字幕指南"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].sources[1]": {
+      "h": "e467b323d035",
+      "t": "语音识别设置"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].q": {
+      "h": "33f865516596",
+      "t": "我可以把粗剪交给使用 FilmCraft 的人吗？"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].a": {
+      "h": "7cb6d5cc5378",
+      "t": "**可以迁移粗剪版，但标题和颜色不行。** 在我们试用的短 Kdenlive 时间线中，切点和媒体链接都迁移过来了。\n\n转场变成了交叉淡化，标题变为空，颜色调整丢失了。"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "43644d7c9469",
+      "t": "Kdenlive 时间线格式"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "acde47d10de8",
+      "t": "FilmCraft 交换格式"
+    },
+    "alt:capcut:app:shotcut.intro": {
+      "h": "8e26ed2be56b",
+      "t": "Shotcut 是一款桌面编辑器，**让您无需单独导入即可开始剪辑**。"
+    },
+    "alt:capcut:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "Shotcut 打开北极挪威旅行影片的画面"
+    },
+    "alt:capcut:app:shotcut.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut 的调色工具旁边是一个结冰的瀑布"
+    },
+    "alt:capcut:app:shotcut.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Shotcut 中《钢铁之泪》场景上的字幕"
+    },
+    "alt:capcut:app:shotcut.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:app:shotcut.slides[3].alt": {
+      "h": "54503abec172",
+      "t": "Shotcut 中从轨道拍摄地球的竖屏影片"
+    },
+    "alt:capcut:app:shotcut.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:app:shotcut.rev.intro": {
+      "h": "13dc8854c551",
+      "t": "Shotcut 适合在**较旧的电脑上进行基础剪辑**。一位剪辑师表示，它在 2014 年的 MacBook Pro 上运行效果不错。"
+    },
+    "alt:capcut:app:shotcut.rev.good[0]": {
+      "h": "1b3b69037967",
+      "t": "**根据录音创建字幕。** 您可以在 Speech to Text 窗口中下载语音模型。我们还没有试过。"
+    },
+    "alt:capcut:app:shotcut.rev.good[1]": {
+      "h": "5d697b05cb9d",
+      "t": "**重复使用你喜欢的设置。** 你可以保存布局和滤镜预设。Elements 面板包含动画文字、转场和图形。"
+    },
+    "alt:capcut:app:shotcut.rev.bad[0]": {
+      "h": "f755877b031f",
+      "t": "**文字、大小和位置都藏在滤镜里。** 一位 Linux 应用商店评论者说，滤镜需要一些学习成本。"
+    },
+    "alt:capcut:app:shotcut.rev.bad[1]": {
+      "h": "a81fad1ff94a",
+      "t": "**播放可能卡顿，部分用户遇到崩溃。** 一位评论者添加文本后看到卡顿，其他人报告了冻结或崩溃。"
+    },
+    "alt:capcut:app:shotcut.rev.q[0].text": {
+      "h": "b8489dee69fb",
+      "t": "在我的 2014 年 Macbook Pro 上运行得很好"
+    },
+    "alt:capcut:app:shotcut.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:capcut:app:shotcut.rev.q[1].text": {
+      "h": "2db9ffb04aa8",
+      "t": "频繁冻结和崩溃！"
+    },
+    "alt:capcut:app:shotcut.rev.q[1].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 应用商店, 2026 年 5 月"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].q": {
+      "h": "60bf492a1b56",
+      "t": "我能在旧笔记本上剪 4K 片段吗？"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].a": {
+      "h": "54a18a74ea3a",
+      "t": "**可以，使用代理（片段的较小副本）。** Shotcut 支持代理编辑，一位剪辑师因直接编辑 4K 素材太慢而使用了这一功能。"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "559875dfc3dc",
+      "t": "Shotcut 代理剪辑工具"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].sources[1]": {
+      "h": "904e327def33",
+      "t": "一位剪辑师的 4K 经验"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].q": {
+      "h": "959c033a5cb8",
+      "t": "我能带过去哪些字幕文件？"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].a": {
+      "h": "7da358168c8d",
+      "t": "**SRT、VTT、ASS 和 SSA。** 如果 CapCut 为您的字幕提供 SRT 导出选项，请保留为这种格式。"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "53e5ff34911d",
+      "t": "Shotcut 字幕格式"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].sources[1]": {
+      "h": "6d7fd91dca19",
+      "t": "CapCut 字幕导出"
+    },
+    "alt:capcut:app:filmcraft.intro": {
+      "h": "5411dc167fdf",
+      "t": "FilmCraft 是一款免费编辑器，面板布局与 Premiere Pro 很相似。请导入字幕文件或手动输入文字，因为**它不会转录语音**。"
+    },
+    "alt:capcut:app:filmcraft.slides[0].alt": {
+      "h": "56b74a853c7b",
+      "t": "FilmCraft 时间线中打开着它的内置 Demo Project。平滑擦除显示选中了 Neon_Loop 镜头，右侧打开着其属性，并且从右边边缘裁短，横跨视频轨道 V1 和音频轨道 A1。"
+    },
+    "alt:capcut:app:filmcraft.slides[0].clip.alt": {
+      "h": "56b74a853c7b",
+      "t": "FilmCraft 时间线中打开着它的内置 Demo Project。平滑擦除显示选中了 Neon_Loop 镜头，右侧打开着其属性，并且从右边边缘裁短，横跨视频轨道 V1 和音频轨道 A1。"
+    },
+    "alt:capcut:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft 的调色工具旁边是一个结冰的瀑布"
+    },
+    "alt:capcut:app:filmcraft.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft 中《钢铁之泪》场景上的字幕"
+    },
+    "alt:capcut:app:filmcraft.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:app:filmcraft.slides[3].alt": {
+      "h": "057e02de769e",
+      "t": "FilmCraft 中从轨道拍摄地球的竖屏影片"
+    },
+    "alt:capcut:app:filmcraft.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:app:filmcraft.rev.intro": {
+      "h": "a74e6c379e1c",
+      "t": "FilmCraft 适合**由你自己完成的短视频**。开发方仍称其为 alpha 版本，其他编辑器的时间线无法干净迁移。"
+    },
+    "alt:capcut:app:filmcraft.rev.good[0]": {
+      "h": "a168fb261309",
+      "t": "**沿时间线拖动，画面随之移动。** FilmCraft 的 Mac 应用在五款编辑器中导入素材最快。只有 Concat 打开项目更快。我们尚未为 Get 安装的网页版计时。"
+    },
+    "alt:capcut:app:filmcraft.rev.bad[0]": {
+      "h": "0fc07982f6e3",
+      "t": "**其他编辑器的时间线会丢失片段或细节。** FilmCraft 在我们从 Premiere 导出的 12 条时间线中找不到任何素材，而一条 Kdenlive 时间线打开后标题为空、颜色调整丢失、转场变成了交叉淡化。"
+    },
+    "alt:capcut:app:filmcraft.rev.bad[1]": {
+      "h": "ae004949f293",
+      "t": "**导入字幕文件或输入文字。** FilmCraft 中的自动转录功能已关闭。"
+    },
+    "alt:capcut:app:filmcraft.rev.bad[2]": {
+      "h": "34ca77209eed",
+      "t": "**XML 和 AAF 导出可能丢弃标题。** 当我们以任一格式保存 FilmCraft 的剪辑并在那里重新打开时，标题消失了。"
+    },
+    "alt:capcut:app:filmcraft.rev.q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "我一直用 FilmCraft 剪视频，没出过问题。"
+    },
+    "alt:capcut:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:filmcraft.rev.q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "我还在用 Davinci Resolve Studio，因为 FilmCraft 还赶不上 Photocraft"
+    },
+    "alt:capcut:app:filmcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:filmcraft.rev.q[2].text": {
+      "h": "f9af7c0eca67",
+      "t": "但我试了很多次，都没法让 FilmCraft 重新链接媒体，尽管那个重新链接对话框看起来很眼熟。"
+    },
+    "alt:capcut:app:filmcraft.rev.q[2].source": {
+      "h": "256e33c60395",
+      "t": "ProVideo Coalition"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].q": {
+      "h": "4f0b88764812",
+      "t": "我可以把字幕烧录进视频吗？"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].a": {
+      "h": "a5cf107bdce0",
+      "t": "**可以。** 我们在 MP4 和 MOV 导出文件中看到了修正后的字幕。\n\n请先选择格式。切换格式可能会将 Captions 重置为 None，即使预览中仍显示文字。"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "af55c1df4285",
+      "t": "FilmCraft 字幕导出结果"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].q": {
+      "h": "87eb82aee8e3",
+      "t": "我可以直接打开 Premiere Pro 项目吗？"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].a": {
+      "h": "efd5a8daf776",
+      "t": "**不能。** FilmCraft 列出的导入格式为 XML、AAF 和 OpenTimelineIO，不过我们只测试过 FilmCraft 自己导出的 XML（重新打开时标题会丢失）。"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "c3fca236fe17",
+      "t": "FilmCraft 0.21.1 项目支持"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].sources[1]": {
+      "h": "acde47d10de8",
+      "t": "FilmCraft 交换格式"
+    },
+    "alt:capcut:out:concat.action": {
+      "h": "6ccb3a6371c3",
+      "t": "访问 Concat"
+    },
+    "alt:capcut:out:kdenlive.action": {
+      "h": "6c92b940bba1",
+      "t": "访问 Kdenlive"
+    },
+    "alt:capcut:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "访问 Shotcut"
+    },
+    "alt:capcut:compat.heading": {
+      "h": "3dbb3ee8d4fa",
+      "t": "你能把 CapCut 项目一起带走吗？"
+    },
+    "alt:capcut:compat.body": {
+      "h": "447197bfceb8",
+      "t": "**CapCut 桌面版导出 SRT 时可能漏掉文字叠加层和部分导入的标题。** 在提供自动字幕的地方，导出时请选择 SRT。\n\n**CapCut 的音乐许可限制在 CapCut 和 TikTok 之外复用。** Standard Sounds 仅限个人非商业用途，Commercial Sounds 用于其他平台（包括 YouTube）需要单独许可。"
+    },
+    "alt:capcut:compat.evidence": {
+      "h": "7f18f1a104d0",
+      "t": "如何从 CapCut 保存字幕"
+    },
+    "alt:capcut:compat.table.takeaway": {
+      "h": "7d7ce03cffe2",
+      "t": "只有 Concat 打开了我们的 CapCut 项目。10 个中有 7 个保留了我们检查的全部内容。"
+    },
+    "alt:capcut:compat.table.caption": {
+      "h": "e5cecd7ddea4",
+      "t": "我们找不到 10 个附带原始媒体、且允许我们复用的已发布 CapCut 项目。我们用自己合成的素材、声音和音乐在 CapCut 10.0.0 中制作了 10 个项目。在 Concat 0.2.14 中打开之前，我们固定了文件和检查项。删除中间片段、保存并重新打开后，10 个项目全部打开且保留了我们的编辑。其中 7 个通过了全部检查。两个可编辑标题变小且变粗了，一个硬切取代了 Right Flick 转场。我们没有测试把项目发回 CapCut。"
+    },
+    "alt:capcut:compat.table.col[0]": {
+      "h": "51c727f293eb",
+      "t": "CapCut 项目"
+    },
+    "alt:capcut:compat.table.col[1]": {
+      "h": "f4cd6c706e1c",
+      "t": "字幕文件 (SRT)"
+    },
+    "alt:capcut:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期效果"
+    },
+    "alt:capcut:compat.table.row[0].c[0]": {
+      "h": "6ca5b8742a3f",
+      "t": "10 项中有 7 项通过"
+    },
+    "alt:capcut:compat.table.row[0].c[1]": {
+      "h": "178a301c5690",
+      "t": "可导入并调整时间"
+    },
+    "alt:capcut:compat.table.row[0].c[2]": {
+      "h": "74dbb68ab807",
+      "t": "请选择“打开项目”（Open project）并选择项目文件夹本身。简单剪辑能按顺序连同片段一起打开。**效果、滤镜、转场、贴纸、关键帧和遮罩会被舍弃**，我们也没有找到把可编辑时间线传回 CapCut 的办法。"
+    },
+    "alt:capcut:compat.table.row[1].c[0]": {
+      "h": "fd163ded0805",
+      "t": "无法打开项目"
+    },
+    "alt:capcut:compat.table.row[1].c[1]": {
+      "h": "6d9153095205",
+      "t": "有文档记载的 SRT 导入"
+    },
+    "alt:capcut:compat.table.row[1].c[2]": {
+      "h": "e0d8b8ac3ba7",
+      "t": "Kdenlive 无法将 CapCut 项目作为时间线导入；未完成的剪辑必须用源片段重新搭建。"
+    },
+    "alt:capcut:compat.table.row[2].c[0]": {
+      "h": "492f6c0d727a",
+      "t": "未列出 CapCut 导入"
+    },
+    "alt:capcut:compat.table.row[2].c[1]": {
+      "h": "b2f63c7d230f",
+      "t": "支持 SRT"
+    },
+    "alt:capcut:compat.table.row[2].c[2]": {
+      "h": "9e2e03badabf",
+      "t": "没有公开的直接打开 CapCut 项目的方法；未完成的剪辑必须用源素材重新搭建。"
+    },
+    "alt:capcut:compat.table.row[3].c[0]": {
+      "h": "4d2ada936312",
+      "t": "网页版无法打开"
+    },
+    "alt:capcut:compat.table.row[3].c[1]": {
+      "h": "ba107eee7c30",
+      "t": "可导入并保存 SRT"
+    },
+    "alt:capcut:compat.table.row[3].c[2]": {
+      "h": "d0ee23b9a7c8",
+      "t": "FilmCraft 打不开 CapCut 项目文件，不过你仍可将字幕以 SRT 形式带过来。"
+    },
+    "alt:capcut:cred[0].text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:cred[1].text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:cred[2].text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:cred[3].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:capcut:plans": {
+      "h": "cdde73486e94",
+      "t": "CapCut 有免费套餐，Pro 价格可能变化（2026年12月22日多次访问时为每月 $17.99 或 $19.99，或每年 $149.99 或 $179.99）。"
+    },
+    "orig:capcut:guideLink": {
+      "h": "672d3b79a336",
+      "t": "2027 年最佳免费 CapCut 替代品"
+    },
+    "orig:capcut:slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "CapCut 桌面编辑器界面，预览区显示一名滑板者，左侧是片段，右侧是设置，下方是时间线"
+    },
+    "orig:capcut:slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "CapCut 界面，字幕叠加在一位说话的女性画面上，右侧放大显示字幕列表"
+    },
+    "orig:capcut:ch[0].fit": {
+      "h": "766c3c92273a",
+      "t": "适合剪辑长录音且不损失音质"
+    },
+    "orig:capcut:ch[1].fit": {
+      "h": "6cc83702008b",
+      "t": "如果您愿意使用测试版，适合在桌面浏览器中剪辑"
+    },
+    "orig:capcut:ch[2].fit": {
+      "h": "fb2893e3e94f",
+      "t": "适合在 Linux 上使用完整剪辑器"
+    },
+    "orig:capcut:ch[3].fit": {
+      "h": "8766844a389f",
+      "t": "如果您想关注一款浏览器剪辑器的重写进展。它之前的可用版本已归档"
+    },
+    "orig:capcut:ch[4].fit": {
+      "h": "e9fb167cfa5b",
+      "t": "适用于 Windows、Linux 或 Intel Mac。项目说明称，Apple 芯片版本仍需完善"
+    },
+    "orig:capcut:st:concat-correct-captions.heading": {
+      "h": "b065e0584a4c",
+      "t": "字幕修改后重新打开还会保留吗？"
+    },
+    "orig:capcut:st:concat-correct-captions.body": {
+      "h": "033ea6b9b12f",
+      "t": "Concat 把两个词听错了，使用 Replace all 后都修正了。我们放大了一行字幕，并在后面加上半透明背景。**重新打开项目时，这两处修改都还在。**单独导出的 SRT 文件也包含修正后的文字和时间。"
+    },
+    "orig:capcut:st:concat-correct-captions.img[0].alt": {
+      "h": "01b75c0dab6b",
+      "t": "火箭上方深色半透明条中的修正词语“universe”，字体更大"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "cmp:capcut:gridIntro": {
+      "h": "0f834f313683",
+      "t": "**Concat 可以在设备上将语音转成字幕，并允许您校正。**FilmCraft 需要您自行提供文字，例如 SRT 文件。如果您从模板开始制作，CapCut 的完整模板库在手机上。"
+    },
+    "cmp:capcut:takeaway": {
+      "h": "b8b6b30459e0",
+      "t": "**如果你在 iPhone 上剪辑，或围绕其手机模板制作视频，请继续使用 CapCut。** 付费 Pro 工具可以在剪辑时添加，但会阻止导出，直到将其移除或升级。\n\n**制作带字幕的短视频可以换用 Concat。** 它在你的设备上把语音变成带样式的标题，不过它仍是测试版，发布历史较短。\n\n**采访类视频、需要镜头间颜色一致时，可以选择 Kdenlive。** 评论者提到它起初有学习门槛，自动字幕需要 Python 和语音模型。\n\n**在较旧的笔记本上做基础剪辑，可以选择 Shotcut。** 一些评论者报告添加文本后卡顿，偶有冻结或崩溃。\n\n**如果你熟悉 Premiere Pro 布局并制作短视频，可以选择 FilmCraft。** 目前不要指望它处理其他编辑器的时间线，因为片段和标题可能丢失。"
+    },
+    "cmp:capcut:method": {
+      "h": "d23dab184c93",
+      "t": "本次对比参考了 CapCut 的官方文档和用户报告。文中 CapCut 的图片来自其 Mac App Store 页面，是 CapCut 官方提供的图片。\n\n我们裁掉了图片中的标题，未将其与当前版本进行核对。在同一台 Mac 上，我们在 Concat 0.2.14、Kdenlive 26.12、Shotcut 26.11.15 和独立版 FilmCraft 0.21.1 Mac 应用中打开了相同的三个项目。\n\n这些项目由脚本构建，使用了 Concat 的助手连接和 FilmCraft 的命令行工具。我们在窗口中检查了竖屏构图和交叉淡化。\n\nConcat、Kdenlive、Shotcut 和 FilmCraft 中显示的字幕来自《Tears of Steel》。我们没有对比语音识别的准确率。\n\n在 Mac 上，Concat 的素材库显示“暂无模板”，并提示可以将项目另存为模板。我们在 Concat 的“调整”面板中看到了色轮和曲线，但没有找到示波器。\n\n在 Kdenlive 中，我们看到了色轮和示波器，还有降噪和防抖工具。我们还检查了 FilmCraft 的模板，并在其 Mac 应用中编辑了一个 SRT 字幕。\n\n在另一项单独检查中，我们在 Linux（Debian 13.7）上使用 Concat 0.2.14 的窗口为合成的旁白转录文字，导入和导出字幕，为裁剪添加动画，添加叠化，并导出竖屏视频。我们将 Hero 变速曲线应用于旁白，将 Montage 应用于视频。\n\n我们尝试了蓝天上的颜色抠像，并开启了降噪，但无法收听音频。Concat 在 Linux 上确认了模板保存成功。\n\n在 Mac 上的 Concat 0.2.14 beta 中，我们使用该应用的脚本接口进行了两项检查。移动原始项目后，我们用另一段不同的片段填充了一个模板槽位。对新项目的修改在重启后仍然保留，而且没有影响模板和原始项目。我们没有在不同电脑之间共享该模板。\n\n4K 导出是一段六秒的无声 H.264 片段，不带标题和特效。全部 150 帧均以 3840 × 2160 解码。我们检查了开头、中间和结尾，确认是否有水印。\n\n在 Linux 上，我们在移动的辣椒上叠加了一个圆环。辣椒移动时，圆环保持静止。\n\n我们检查了标题、贴纸和蒙版控件以及已发布的源代码。跟踪功能改变了字距。\n\n我们找到了手动位置关键帧，但没有自动主体跟踪。\n\n兼容性评分仅基于我们在 12 月 27 日在 CapCut 中制作的十个项目。我们之前的演示流程附后。\n\n一个使用 pycapcut 的脚本生成了一个未加密的 CapCut 格式项目。我们从未在 CapCut 中打开过它。\n\n在 Linux 上的 Concat 中，我们打开了项目文件夹，修改了标题大小，保存后重新打开了剪辑。我们没有找到将可编辑时间线导出回 CapCut 的方法。\n\n我们试了一个带有单独字幕文件的 MP4。我们没有尝试加密项目，也没有将结果与 CapCut 中的原片进行对比。\n\n我们在 Mac 上用 Concat 0.2.14 打开了一个 CapCut 10.0.0 项目文件夹。三个片段按顺序出现，切点位于 6 秒和 12 秒处。\n\n我们删除了中间片段并保存。这在 18 秒的时间线上留下了一个六秒的空缺。\n\n我们没有在编辑后重新打开它，也没有测试将其发送回 CapCut。\n\n我们还在 Mac 上的 CapCut 10.0.0 中制作了三个六秒项目。在全部三个项目中，Concat 0.2.14 都保持了片段顺序，切点位于 1 秒和 3 秒处。删除中间片段并保存后，每次都会留下一个两秒的空缺。Concat 对每个项目都报告了音频解码错误。这些片段没有音轨。\n\n在同一台运行 macOS 26.6.2 的 M4 Mac 上，我们在 Kdenlive 26.12.0 和 FilmCraft 网页版 0.21.1 中试了那个三片段项目。我们检查了两个应用的导入器，均未发现对 CapCut 项目的支持。\n\n文件夹、项目文件和 ZIP 副本都无法以时间线形式打开：Kdenlive 将项目文件作为一段没有时长的片段放进了媒体池，FilmCraft 则以未知格式拒绝了它。两个应用都可以单独打开视频片段本身。\n\n在 Mac 上，我们在 Shotcut 26.11.15 中尝试了两个 CapCut 项目，一个保存在 Mac 上，一个保存在 Windows 上。它们都无法通过“打开文件”窗口打开，也无法拖放到时间线上。\n\n“获取”安装的是 FilmCraft 0.21.1 的网页版。我们在 macOS 26.6.2 上的 Chrome 159.0.8154.113 中，在桌面应用之外运行了它。\n\n我们还用脚本构建了 20 条 Premiere 时间线，从 Premiere Pro 导出了前 12 条，并在 FilmCraft 网页版和 Kdenlive 中测试了它们。在 FilmCraft 中，没有一条能正确打开：时间线打开了，但其中的片段仍然丢失，即使我们使用了 FilmCraft 的“定位”命令来查找它们。\n\n对于 Kdenlive，我们在每条时间线打开时就立即与 Premiere 的画面进行了对比。其中九条当时看起来已经出错，因此判定失败，我们没有再在 Premiere 中打开它们。\n\n在其余时间线中，我们在 Mac 上 Kdenlive 的窗口中移动了一个切点，导出了时间线，再次在 Premiere 中打开。如果在 Premiere 中能看到其他任何变化，判定失败。\n\n仅在文件内部才能发现的差异不计入评分。AI 模型对画面进行了对比。\n\n我们将 Kdenlive 的三个文件带回 Premiere 检查。Kdenlive 文件中的片段位置无法生效，甚至在制作这些文件的同一台 Mac 上也不行，因此我们不得不在 Premiere 中重新指向这些片段。\n\n我们没有将这一点计为失败。这是 Kdenlive 26.12.0 中使用我们的 12 条时间线进行的 OpenTimelineIO 导入和导出。\n\n从 Premiere 导出的 12 条时间线，在 Kdenlive 中稍作编辑后，没有一条能正确返回。其中九条在 Kdenlive 打开时就已经看起来出错了，另外三条仅在返回 Premiere 时才失败，那里的镜头变小了。\n\n我们给 FilmCraft 在时间线交换方面打了半分。在 Mac 上的脚本检查中，我们导入了一个由我们自己制作的八秒 OpenTimelineIO 文件。\n\nFilmCraft 保留了 4 秒处的切点，但无法关联两个片段，即使我们先加载了它们。这项检查中我们没有测试与 Premiere 的往返交换。\n\nFilmCraft 可以导入 SRT 字幕，并将其另存为单独的 SRT 文件。在网页版中，导出的 MP4 和 MOV 同时保留了字幕和声音。\n\n在 Concat、Kdenlive 和 Shotcut 中，我们检查了这部 34.8 秒旅行影片开头、中间和结尾的水印。我们还使用 FilmCraft 的命令行工具打开了来自 Kdenlive 的一个 OpenTimelineIO 文件，并将我们的剪辑另存为 XML 和 AAF 格式后重新打开。Kdenlive 文件打开时标题为空，三个转场变成了交叉淡化，且没有颜色调整；重新打开 XML 和 AAF 文件后标题丢失；我们尚未尝试反向操作。\n\nFilmCraft 片段和图片展示的是 Mac 应用，我们还在其中将字幕烧录进无声的 MP4 和 MOV 导出文件中。降噪、绿屏、变速、字幕文件和免费 720p 导出检查使用的是网页版 0.21.1。在那里，一段设置为在八秒内从 100% 慢速到 25% 的片段，在预览和导出的 MOV 中都以正常速度播放。\n\n我们将 CapCut、Shotcut、Kdenlive 和 FilmCraft 的计时与这些功能检查分开进行。除非某一行描述的是单独检查，否则其他功能说法都来自所链接的文档。\n\n在“开发”方面，我们统计了从 2025 年 12 月到 2026 年 11 月期间有带日期的公开发布的月份。Concat 有三个完整的月份记录，FilmCraft 有一个月。\n\n我们无法核实 CapCut 的桌面发布日期。Kdenlive 没有代码变更图表，因为我们在 GitHub 上阅读的公开副本是一个镜像。"
+    },
+    "cmp:capcut:row:captions.note": {
+      "h": "d6629a92457a",
+      "t": "CapCut 文档介绍了自动字幕，但有些选项需要 Pro，而且我们尚未核实免费套餐是否支持自动字幕。Concat 会在您的设备上转录，生成可校正的文字。Shotcut 提供可下载的语音模型。Kdenlive 也需要 Python。FilmCraft 的语音识别功能已关闭。"
+    },
+    "cmp:capcut:row:vertical.note": {
+      "h": "623341f0f064",
+      "t": "竖屏项目在每个替代品中都能打开。Concat 还能把项目在竖屏、方形和横屏之间切换，并导出竖屏视频。"
+    },
+    "cmp:capcut:row:steady.note": {
+      "h": "48376cd79206",
+      "t": "FilmCraft 的稳定器只能校正二维画面。我们在 Kdenlive 中看到了稳定工具，但没有测量它能消除多少抖动。"
+    },
+    "cmp:capcut:row:noise.note": {
+      "h": "00b1488fad2d",
+      "t": "Concat 文档介绍了使用 Reduce noise 清理语音；我们无法试听效果。Kdenlive 有降噪特效。对于合成音效，FilmCraft 的 DeNoise 减少了停顿处的嘶声；尚未用真实语音测试。"
+    },
+    "cmp:capcut:row:cutout.note": {
+      "h": "10685e47af35",
+      "t": "Kdenlive 需要 Python 和单独下载的软件。我们没有在 Shotcut 中找到自动抠像功能，该功能仍在计划中；FilmCraft 也没有。"
+    },
+    "cmp:capcut:row:dissolves.note": {
+      "h": "103e2f3a1acd",
+      "t": "交叉淡化在每个替代品中都能打开并导出，镜头在导出中融合。CapCut 把这个效果称作溶解。"
+    },
+    "cmp:capcut:row:watermark.note": {
+      "h": "1b5966b6c70f",
+      "t": "CapCut 说，免费的 4K 网页导出可能带有水印。我们在 Concat 的标准导出和一段六秒的 4K 片段中都没有看到水印，在 Kdenlive 和 Shotcut 的桌面导出中也没有看到，在 FilmCraft 的免费 720p 导出中同样没有。"
+    },
+    "cmp:capcut:row:templates.note": {
+      "h": "bceb87bc5e78",
+      "t": "CapCut 在手机上提供完整的模板库，在桌面端提供官方模板。Concat 一开始的素材库是空的。你可以用新素材复用自己剪好的项目，而且仍然可以修改标题和叠化。Kdenlive 提供可复用的标题，Shotcut 有动态文字和转场，FilmCraft 有图形模板。"
+    },
+    "cmp:capcut:row:phone.note": {
+      "h": "57bd40ce9a31",
+      "t": "Concat 的系统要求中列出了 Android，并说明 iPhone 版本在 0.2.12 之后停止更新。我们只找到了 Kdenlive、Shotcut 和 FilmCraft 的桌面版下载。"
+    },
+    "cmp:capcut:row:keyframes.note": {
+      "h": "844f0c7989c1",
+      "t": "Concat 会对缩放和水平位置做动画，让播放时照片裁剪发生变化。"
+    },
+    "cmp:capcut:row:ramps.note": {
+      "h": "e8b5d4b673a2",
+      "t": "Concat 的 Hero 变速曲线会缩短旁白并让字幕随之移动，而 Montage 曲线会缩短片段，并可能在下一个片段前留下空隙。当我们在 FilmCraft 中把一个片段设为逐渐减速时，它仍以正常速度播放。"
+    },
+    "cmp:capcut:row:color.note": {
+      "h": "8dfaf41fe184",
+      "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 色轮，但没有波形图。CapCut 文档记载了色轮，波形图在那里也未获确认。Kdenlive 两者都有。Shotcut 和 FilmCraft 有波形图，各自开发方的文档记载了色轮。"
+    },
+    "cmp:capcut:row:tracking.note": {
+      "h": "e6e0e76ad4c3",
+      "t": "Concat 的 Tracking 会调整字母间距；我们没有找到让贴纸、标题或遮罩跟随移动主体的方法，因此请使用位置关键帧。FilmCraft 可以跟踪遮罩，但我们无法确认标题能否沿同一路径移动。"
+    },
+    "cmp:capcut:row:green.note": {
+      "h": "d1a7a4d7e549",
+      "t": "Concat 的指南介绍了绿幕功能；它的色键处理不均匀的蓝天时，塔楼周围留下了残影，在 Concat 中尚未测试绿幕本身。FilmCraft 的 Ultra Key 在预览和 MOV 导出中都移除了绘制形状上的纯色绿色背景，硬边保持清晰，软边则略微收窄并带有轻微色偏。尚未测试头发和不均匀的光线。"
+    },
+    "cmp:capcut:row:tts.note": {
+      "h": "b60c41e04d46",
+      "t": "Kdenlive 可以将语音转换为文字，但我们在其手册或源代码中没有找到反向转换的工具。"
+    },
+    "cmp:capcut:row:srt.note": {
+      "h": "b6dcfb8a3ce6",
+      "t": "CapCut 只在桌面版和网页版导入 SRT 文件，FilmCraft 则导入字幕并另存为新的 SRT 文件。Concat 可以导入、重新定时和导出 SRT 文件，不过超出最后一个镜头的行在导出时会切到黑屏播放。"
+    },
+    "cmp:capcut:row:exchange.note": {
+      "h": "8940106a78d7",
+      "t": "两款视频工具的开发者表示，CapCut 无法打开其他编辑器的时间线，也无法导出自己的时间线。Concat 打开了我们全部 10 个 CapCut 项目，但两个标题发生了变化，一个转场消失了。Shotcut 可以导出剪辑列表，Kdenlive 可以打开和保存 OpenTimelineIO。我们导出的 12 条 Premiere 时间线，没有一条能通过 Kdenlive 或 FilmCraft 完整保留。"
+    },
+    "cmp:capcut:fb[0].love": {
+      "h": "08c0783fff5e",
+      "t": "**外观和免费得到的东西。** 有人说，他们用过的视频编辑器里没有界面更好的。"
+    },
+    "cmp:capcut:fb[0].miss": {
+      "h": "24b453b9877e",
+      "t": "**手机应用的工具放在电脑上。** 有人说桌面应用缺了好多。"
+    },
+    "cmp:capcut:fb[0].q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "在我用过的视频剪辑软件里，它的界面是最好的"
+    },
+    "cmp:capcut:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[0].q[1].text": {
+      "h": "db5dbe4f8aa4",
+      "t": "到目前为止，CAPCUT 的免费版已能满足我的所有需求。"
+    },
+    "cmp:capcut:fb[0].q[1].source": {
+      "h": "6eaf113ba730",
+      "t": "Family Woodworking，2024"
+    },
+    "cmp:capcut:fb[0].q[2].text": {
+      "h": "9dfb75f581eb",
+      "t": "CapCut 的网站烂透了，桌面应用还缺了好多手机应用里有的功能"
+    },
+    "cmp:capcut:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[1].love": {
+      "h": "a0453c070f3f",
+      "t": "一位剪辑师称赞 **Concat 在老旧硬件上很轻快**。"
+    },
+    "cmp:capcut:fb[1].miss": {
+      "h": "533921031fb8",
+      "t": "同一位剪辑师希望社交视频有 **更多动画和转场**。"
+    },
+    "cmp:capcut:fb[1].q[0].text": {
+      "h": "eca8f1422328",
+      "t": "超快、轻量，在老旧硬件上也跑得很流畅"
+    },
+    "cmp:capcut:fb[1].q[0].source": {
+      "h": "f911e414cf6b",
+      "t": "GitHub"
+    },
+    "cmp:capcut:fb[2].love": {
+      "h": "a18772e726d5",
+      "t": "人们喜欢 Kdenlive 给他们 **成长空间**。有人用它做了七年、一年几部纪录片。"
+    },
+    "cmp:capcut:fb[2].miss": {
+      "h": "c2b6917d37e0",
+      "t": "一些剪辑师报告，加特效后 **会崩溃、播放卡顿**。有人说自己好久没崩溃过了。"
+    },
+    "cmp:capcut:fb[2].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "它比 iMovie 这样的基础编辑器强得多，但学习起来没有那么吓人"
+    },
+    "cmp:capcut:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[2].q[1].text": {
+      "h": "78e1d259aba5",
+      "t": "哪怕只加最简单的特效，在预览窗口里拖动进度和正常播放时都会变成幻灯片放映。"
+    },
+    "cmp:capcut:fb[2].q[1].source": {
+      "h": "1f1566a75043",
+      "t": "Hacker News, 2026, Linux 用户"
+    },
+    "cmp:capcut:fb[3].love": {
+      "h": "082c65c60cea",
+      "t": "一些剪辑师报告 **Shotcut 在旧笔记本上运行良好**。有人用的是 2014 年的 MacBook Pro。"
+    },
+    "cmp:capcut:fb[3].miss": {
+      "h": "0520ba070785",
+      "t": "人们想要 **更温和的上手方式和更少的崩溃**。一位评论者觉得没有教程时 Shotcut 有点复杂，另一位报告频繁冻结。"
+    },
+    "cmp:capcut:fb[3].q[0].text": {
+      "h": "b8489dee69fb",
+      "t": "在我的 2014 年 Macbook Pro 上运行得很好"
+    },
+    "cmp:capcut:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:capcut:fb[3].q[1].text": {
+      "h": "2db9ffb04aa8",
+      "t": "频繁冻结和崩溃！"
+    },
+    "cmp:capcut:fb[3].q[1].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux 应用商店, 2026 年 5 月"
+    },
+    "cmp:capcut:fb[4].love": {
+      "h": "d9d86a00a138",
+      "t": "一位剪辑师说，用它剪视频 **没有任何问题**。"
+    },
+    "cmp:capcut:fb[4].q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "我一直用 FilmCraft 剪视频，没出过问题。"
+    },
+    "cmp:capcut:fb[4].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[4].q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "我还在用 Davinci Resolve Studio，因为 FilmCraft 还赶不上 Photocraft"
+    },
+    "cmp:capcut:fb[4].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[4].q[2].text": {
+      "h": "f9af7c0eca67",
+      "t": "但我试了很多次，都没法让 FilmCraft 重新链接媒体，尽管那个重新链接对话框看起来很眼熟。"
+    },
+    "cmp:capcut:fb[4].q[2].source": {
+      "h": "256e33c60395",
+      "t": "ProVideo Coalition"
+    },
+    "cmp:capcut:trial.scope": {
+      "h": "074ed7b78c36",
+      "t": "四项任务的中间时间，CapCut、Shotcut、Kdenlive 和 FilmCraft 各三轮，Concat 五轮 · 2026 年 12 月 24 日至 26 日"
+    },
+    "cmp:capcut:trial.summary": {
+      "h": "0a02d0a228d4",
+      "t": "**CapCut 在五款编辑器中，在镜头之间跳转和导出成品视频方面是最快的。** 每次跳转用时远不到十分之一秒。在 Kdenlive 中，一次跳转要超过半秒，当你四处寻找镜头时足以察觉。\n\nConcat 打开项目最快，FilmCraft 导入素材最快。CapCut 从主屏幕启动，需要构建其编辑器。FilmCraft、Shotcut 和 Kdenlive 启动时已经打开了一个空编辑器。Concat 从主屏幕启动，项目打开时才构建其编辑器。\n\nKdenlive 导入素材最慢，因此在项目开始时要预留停顿时间。"
+    },
+    "cmp:capcut:trial.method": {
+      "h": "af53889407d8",
+      "t": "2026 年 12 月 24 日 · 我们在macOS 26.6.2 的一台 M4、16 GB 的 Mac mini 上测试了 CapCut 10.0.0 和 Shotcut 26.11.15。AI 智能体设置并运行了测试。我们没有检查任何编辑器何时接受下一次点击。我们使用了十个生成的一分钟 1080p 片段，每秒 25 帧，每个有自己的颜色、白色块和音调，外加一条十分钟的 WAV soundtrack：共 11 个文件，661.68 MB。在每款应用中我们都用手工构建了同样的编辑，片段首尾相接、配乐和一个标题。我们导出它的第一分钟。三轮。第 1 和第 3 轮 CapCut 先行，第 2 轮 Shotcut 先行。每项任务前我们都恢复项目和设置，并重新启动应用。启动本身不计入时间。每次加入的是应用自己的等待，不含我们点击间的暂停。打开时，时钟从点击最近项目那一下开始。跳转时，我们把八次等待加总，每次从点击时间线开始，直到预览停止变化。时钟运行到我们观察区域不再有任何变化为止。导出时，时钟运行到成品文件的最后变化为止。两款预览大小相同，628 × 353 点，均为全质量，没有较小的替身文件。我们在未登录 CapCut 的情况下使用它。硬件编码和解码在两款应用中都是开的。CapCut 默认开着。Shotcut 默认两者都关，我们打开了它们。两种导出都是每秒 25 帧、设为 20 Mb/s、音效 44.1 kHz 的 1080p H.264。不含音频，三次 CapCut 导出的视频平均为 17.357 到 17.360 Mb/s，Shotcut 每次导出都是 19.001 Mb/s。我们检查了每个文件的时长、画面和声音，但没有比较画质。Shotcut 双击打开项目时，两次点击之间包含 60 ms。我们事先选好导出设置，这可能通过提前打开导出面板而帮到了 Shotcut。在 CapCut 中，时钟从导出窗口快捷键开始，在 Shotcut 中从点击 Export 标签页开始。标题在 Shotcut 中更小且位置更低，因为我们保留了每款应用的默认样式。Shotcut 的项目在它的“Opening”消息淡出前就出现了。这条消息在三次试验中增加了 4.53 到 5.03 秒。在 CapCut 中，导入缩略图上的加号在又留存了 55 到 67 毫秒。我们把两处变化都计入。去掉悬停加号后，CapCut 仍是 C 级。导入时，我们把文件窗口计时到全部 11 个文件列表静止为止，把点击第一个文件的计时到它被选中为止。选中全部 11 个文件没有在任一款应用中计时。两个导入检查只观察 11 个文件行。在 CapCut 中，窗口的一个角有时会在第一次选中后稍晚变化，所以漏掉它可能会偏袒 CapCut。那个窗口中的两个按钮，CapCut 的“Import”和 Shotcut 的“New Folder”，在列表出现后稍晚才变为可点击。我们没有计入这一点，因为下一步不需要它们。Shotcut 在我们设置期间 13 次用打开着视频项目的状态退出它时都崩溃了，所以在两款应用中我们都在退出前关闭了项目，这部分在计时之外。我们没有在计入的轮次中检测到崩溃。我们无法像在 Shotcut 中那样可靠地区分 CapCut 中关闭时崩溃和正常退出，所以我们在那里可能漏掉了一些。导入后，Shotcut 的项目必须手工保存。这不计入时间。导出后，CapCut 会自己继续处理一个竖版版本。它从我们的文件完成之后开始，不计入时间。导出期间，CapCut 在第 1、2、3 轮中在我们的步骤之间做了 2.62、2.61 和 2.60 秒后台工作。这段时间不计入得分。我们在其他任务或 Shotcut 中没有测到这种后台工作。我们于 2026 年 12 月 25 日在前一天运行过 CapCut 10.0.0 和 Shotcut 26.11.15 的那台 Mac mini 上，用同样的项目、片段和导出设置给 Kdenlive 26.12.0 计时。它每项任务做了三次，以中间时间计。与其他应用一样，每项任务 0.1 秒免费，跳转每跳 0.1 秒免费。导入时，时钟运行到 Kdenlive 的加载提示消失为止。片段至少提前 4.6 秒就出现在列表中了。去掉那个提示和两个仍在移动的窗口，导入用 4.0 秒，导出用 8.6 秒，Kdenlive 仍然得到 D 级。再加上声波时间，它仍然得到 D 级。在 Kdenlive 中，我们点击 OK 导入文件，那次点击计入。选中全部 11 个文件没有在任何一款应用中计时。Kdenlive 在计入的轮次中没有崩溃。我们没有记录是否有什么短暂遮住窗口。我们于 2026 年 12 月 26 日在同一台 Mac 上，用同样的项目、片段和导出设置，在三轮中给 FilmCraft 0.21.1 独立 Mac 应用计时。Get 安装的是它的网页版，我们没有给它计时。我们把 FilmCraft 设为以空项目启动而不是演示项目，我们没有对默认设置计时。FilmCraft 窗口固定大小为 1600 × 960，其视频画面为 628 × 353 像素。对 CapCut 和 Shotcut 我们观察的区域是 1918 × 959，画面为 628 × 353。对 Kdenlive 区域为 1920 × 960，画面为 630 × 353。Concat 的窗口是 1400 × 900，画面为 667 × 374。那是这些区域里最小的，我们还没有测量更小的窗口是否会让应用更快。FilmCraft 时间线上的缩略图在我们计时打开的 0.27 到 0.29 秒内逐个填满。FilmCraft 项目打开时没有声波，CapCut 和 Shotcut 有，Kdenlive 稍后画出。我们没有等它。如果打开项目要数到 Kdenlive 声波画完为止，最长 8.4 秒，Kdenlive 仍然得到 D 级。我们于 2026 年 12 月 26 日用同样的项目和片段，在五轮中给 Concat 0.2.14 计时。它多做了两轮，因为前三轮变化太大。我们排除了 Concat 的第一轮 Open 轮次、第二轮和第五轮 Import 轮次。那里计时器看到的最后变化在窗口按钮或桌面小部件中，所以那些时间不能显示 Concat 何时完成。排除它们不改变任何评级。只按导入、跳转和导出打分，FilmCraft 得 90.6 分，是接近 90 分 cutoff 的 A 级，CapCut 85.7 分 (B)，Shotcut 42.8 分 (D)，Kdenlive 21.9 分 (D)，Concat 46.3 分 (D)。"
+    },
+    "cmp:capcut:trial.pgn": {
+      "h": "766e661f29de",
+      "t": "CapCut 从主屏幕打开项目，并在那段时间构建其编辑器。FilmCraft、Shotcut 和 Kdenlive 已经打开了一个空编辑器。Concat 同样从主屏幕启动，项目打开时构建其编辑器。如果不计打开工作，CapCut 将得到 B 级。FilmCraft 和 Concat 加入之前，CapCut 是 A 级，因为得分将每个应用与每项工作中最快的应用进行比较。Shotcut 的打开时间包括其“Opening”消息，该消息在项目出现后仍会停留数秒。如果没有这条消息，Shotcut 得分为 45.1 而非 23.9，仍为 D 级。导入决定了 Concat 的评级。其“Imported 11 files”提示在片段出现后停留了大约 5 秒，如果没有这段等待，Concat 将得到 A 级而非 C 级。当“Scrub copies”保持开启时（这是默认设置），导入可能需要更久。FilmCraft 从 A 级降至 B 级，仅仅是因为 Concat 打开项目更快，快了不到五分之一秒。Concat 的窗口比我们在其他编辑器中观察的区域要小。我们不知道这有多大帮助。FilmCraft 的速度评级适用于 Mac 应用。Get 安装的是网页版，因此体验可能不同。"
+    },
+    "cmp:capcut:trial.gn[CapCut]": {
+      "h": "8b8a41534929",
+      "t": "CapCut 从主屏幕打开项目，并在那段时间构建编辑器。FilmCraft、Shotcut 和 Kdenlive 已经有打开的空编辑器了。Concat 也从主屏幕启动，项目打开时构建编辑器。去掉打开任务后，CapCut 会得到 B 级。FilmCraft 和 Concat 加入之前 CapCut 有 A 级，因为得分是把每款应用与每项任务中最快的应用比较。"
+    },
+    "cmp:capcut:trial.gn[Shotcut]": {
+      "h": "523b18a73d2a",
+      "t": "Shotcut 打开的时间包括它的“Opening”消息，项目出现后那条消息还会停留几秒。去掉那条消息后，Shotcut 会得 45.1 分，而不是 23.9 分，仍然是 D 级。"
+    },
+    "cmp:capcut:trial.gn[FilmCraft]": {
+      "h": "f69831a95f7e",
+      "t": "FilmCraft 的速度评级适用于 Mac 应用。Get 安装的是网页版，因此体验可能不同。FilmCraft 从 A 级降至 B 级，仅仅是因为 Concat 打开项目更快，快了不到五分之一秒。Concat 的窗口比我们在其他编辑器中观察的区域要小。我们不知道这有多大帮助。"
+    },
+    "cmp:capcut:qa[0][0]": {
+      "h": "4fcf0d417f3d",
+      "t": "CapCut 真的是免费的吗？"
+    },
+    "cmp:capcut:qa[0][1]": {
+      "h": "e5898efb8822",
+      "t": "**有免费套餐，但有使用限制。** 编辑时可以试用 Pro 效果，但导出时必须移除这些效果或升级套餐。网页端免费导出的 4K 视频可能带有水印。"
+    },
+    "cmp:capcut:qa[0][2]": {
+      "h": "9870b2565a66",
+      "t": "CapCut 中的 Pro 提示"
+    },
+    "cmp:capcut:qa[1][0]": {
+      "h": "86169a3ecebd",
+      "t": "哪款替代应用能自动生成字幕？"
+    },
+    "cmp:capcut:qa[1][1]": {
+      "h": "159cd6432f5d",
+      "t": "**Concat 和 Shotcut 可以，**但需要先下载语音模型。我们只在 Concat 中试过。Kdenlive 也需要 Python。\n\nConcat 可以先选择字幕样式，再将文字放到时间线上。FilmCraft 需要字幕文件或手动输入字幕。"
+    },
+    "cmp:capcut:qa[1][2]": {
+      "h": "d9aa5f00e4d7",
+      "t": "Concat 的自动字幕指南"
+    },
+    "cmp:capcut:qa[2][0]": {
+      "h": "da23933a8ddc",
+      "t": "我可以在其他编辑器中打开 CapCut 项目吗？"
+    },
+    "cmp:capcut:qa[2][1]": {
+      "h": "748c001bf254",
+      "t": "**只有 Concat 可以。** 我们 10 个项目中有 7 个通过了全部检查。请选择“打开项目”（Open project），并选择项目文件夹本身。\n\n效果、滤镜、转场、贴纸、关键帧和蒙版都会被省略，我们也没有找到把可编辑时间线传回去的方法。"
+    },
+    "cmp:capcut:qa[2][2]": {
+      "h": "ca3f34db12d3",
+      "t": "Concat 导入时会遗漏什么"
+    },
+    "cmp:capcut:qa[3][0]": {
+      "h": "e9e76d0ed49e",
+      "t": "有适用于 iPhone 的开源 CapCut 吗？"
+    },
+    "cmp:capcut:qa[3][1]": {
+      "h": "4fabaf0ed265",
+      "t": "**这四款应用都不行。** 我们没有找到它们中任何一款目前可供下载的 iPhone 版本，不过 Concat 仍提供 Android 版本。\n\nOpenReel 列出了一款 iPhone 应用，但我们无法确认手机应用的代码是否公开。我们还没有试过。"
+    },
+    "cmp:capcut:qa[3][2]": {
+      "h": "4b5379839953",
+      "t": "适用于 iPhone 的 OpenReel"
+    },
+    "cmp:capcut:qa[4][0]": {
+      "h": "6b6cffccbf8d",
+      "t": "我可以在其他平台的视频中使用 CapCut 的音乐吗？"
+    },
+    "cmp:capcut:qa[4][1]": {
+      "h": "a1718799df4f",
+      "t": "**TikTok 之外的商业视频不能自由使用。** CapCut 的美国条款把 Standard Sounds 限定为个人非商业用途。\n\nCommercial Sounds 许可涵盖 CapCut、TikTok 和 TikTok for Business；其他平台（包括 YouTube）需要单独许可。"
+    },
+    "cmp:capcut:qa[4][2]": {
+      "h": "cd45bdd17c1f",
+      "t": "CapCut 对音乐和其他素材的许可规定"
+    },
+    "gr:alternatives/capcut:CapCut:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "我们还没有核实，当导出视频和字幕放回 CapCut 时，对它们的修改能否保留。"
+    },
+    "gr:alternatives/capcut:CapCut:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "alt:capcut:orig.rev.good[2]": {
+      "h": "300120a24b03",
+      "t": "**导出完成得很快。** CapCut 在 Mac 上导出一段一分钟视频用时不到五秒，比其他四款编辑器都快。"
+    },
+    "alt:capcut:app:filmcraft.rev.good[1]": {
+      "h": "28c1451b9a06",
+      "t": "**保留字幕的可编辑性。** 我们修改了一条导入的字幕，重新打开项目后仍然可以编辑。你可以把字幕直接烧录到视频中，也可以另存为独立字幕文件。"
+    },
+    "cmp:capcut:fb[4].miss": {
+      "h": "a05ef1eaf7cc",
+      "t": "一位 ProVideo Coalition 评论者**无法重新连接缺失的素材**。"
+    },
+    "cmp:capcut:trial.gn[Concat]": {
+      "h": "3f34f777681d",
+      "t": "导入决定了 Concat 的评级。其“Imported 11 files”提示在片段出现后停留了大约 5 秒，如果没有这段等待，Concat 将得到 A 级而非 C 级。当“Scrub copies”保持开启时（这是默认设置），导入可能需要更久。FilmCraft 从 A 级降至 B 级，仅仅是因为 Concat 打开项目更快，快了不到五分之一秒。Concat 的窗口比我们在其他编辑器中观察的区域要小。我们不知道这有多大帮助。"
+    },
+    "cmp:capcut:speed[concat:CapCut]": {
+      "h": "f4769f50eb5e",
+      "t": "这个评级来自我们的 CapCut 对比。CapCut 从主屏幕打开项目，并在该时间内构建其编辑器。FilmCraft、Shotcut 和 Kdenlive 已经打开了一个空编辑器。Concat 也从主屏幕启动，并在打开项目时构建其编辑器。如果没有打开这一项任务，CapCut 将得到 B。在 FilmCraft 和 Concat 加入之前，CapCut 得到的是 A，因为分数是将每个应用与每项任务中最快的应用进行比较得出的。"
+    },
+    "cmp:capcut:speed[concat:Concat]": {
+      "h": "5c4e45d54d5e",
+      "t": "这个字母来自我们的 CapCut 对比。导入决定了 Concat 的评级。其“Imported 11 files”提示在片段出现后停留了大约 5 秒，如果没有这段等待，Concat 将得到 A 级而非 C 级。当“Scrub copies”保持开启时（这是默认设置），导入可能需要更久。FilmCraft 从 A 级降至 B 级，仅仅是因为 Concat 打开项目更快，快了不到五分之一秒。Concat 的窗口比我们在其他编辑器中观察的区域要小。我们不知道这有多大帮助。"
+    },
+    "cmp:capcut:trial.dn[Concat]": {
+      "h": "50a4a39b10b4",
+      "t": "我们对用其厂商源代码自行构建的 Concat 0.2.14 计时。11个片段都在0.75秒内列出，在“已导入11个文件”（Imported 11 files）提示消失之前（我们也计入了 Shotcut 的“正在打开”（Opening）提示和 Kdenlive 的加载说明）。我们关闭了擦洗副本，它默认是开启的。Concat 以半画质打开预览；打开、导入和导出时我们保持半画质，跳转时切换到全画质（即便半画质，它绘制的像素也比预览区显示的多）。我们把导出码率设为35 Mbit/s，因为20 Mbit/s 生成的文件低于为所有应用设定的范围。Concat 以48 kHz 导出声音，且没有修改它的设置。"
+    }
+  }
+}

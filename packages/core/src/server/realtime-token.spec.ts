@@ -198,4 +198,13 @@ describe("realtime-token mint endpoint", () => {
       vi.useRealTimers();
     }
   });
+
+  it("refuses gateway subscriptions when a custom delivery policy is registered", async () => {
+    const { registerChangeDeliveryAccess } = await import("./poll.js");
+    registerChangeDeliveryAccess("token-custom-ticket", async () => true);
+    const { e, body } = await invoke({ method: "GET" });
+    expect(e.status).toBe(404);
+    expect(body).not.toHaveProperty("token");
+    expect(mockResolveProjectId).not.toHaveBeenCalled();
+  });
 });

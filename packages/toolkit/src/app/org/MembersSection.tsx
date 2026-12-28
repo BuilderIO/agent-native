@@ -69,6 +69,7 @@ import {
 } from "@tabler/icons-react";
 import { useEffect, useMemo, useState } from "react";
 
+import { personInitials } from "../shared/person-initials.js";
 import { BulkInviteForm } from "./BulkInviteForm.js";
 import {
   WorkspaceGroupEditor,
@@ -654,24 +655,13 @@ function RoleBadge({ role }: { role: string }) {
   );
 }
 
-function memberInitials(email: string): string {
-  const localPart = email.split("@", 1)[0] ?? email;
-  const initials = localPart
-    .split(/[._-]+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join("");
-  return initials || "?";
-}
-
 function PendingInviteRow({ invite }: { invite: PendingInviteListItem }) {
   const t = useT();
   return (
     <div className="flex flex-col gap-3 px-5 py-3.5 opacity-70 sm:flex-row sm:items-center">
       <div className="flex min-w-0 flex-1 items-center gap-3">
         <div className="flex size-8 shrink-0 items-center justify-center rounded-full border border-border bg-background text-xs font-medium text-muted-foreground">
-          {memberInitials(invite.email)}
+          {personInitials(invite.email)}
         </div>
         <span className="min-w-0 truncate text-sm">{invite.email}</span>
       </div>
@@ -755,7 +745,7 @@ export function MemberRow({
         <Avatar className="size-8 shrink-0">
           {avatarUrl ? <AvatarImage src={avatarUrl} alt={displayName} /> : null}
           <AvatarFallback className="border border-border bg-background text-xs font-medium text-muted-foreground">
-            {memberInitials(displayName)}
+            {personInitials(displayName)}
           </AvatarFallback>
         </Avatar>
         <div className="min-w-0">
@@ -783,6 +773,7 @@ export function MemberRow({
               appRoles={appRoles}
               assignedRoles={appRole ?? []}
               canManage={Boolean(canManageAppRoles)}
+              orgRole={role}
             />
           </div>
         ) : null}

@@ -46,16 +46,17 @@ import { IMAGE_ATTACHMENT_ACCEPT } from "./attachment-accept.js";
 import {
   CHAT_DOCUMENT_ATTACHMENT_ACCEPT,
   PROMPT_DOCUMENT_ATTACHMENT_ACCEPT,
+  rasterImageContentType,
   TextAttachmentAdapter,
 } from "./attachment-accept.js";
 import { ComposerNotice } from "./composer-notice.js";
 import type { ComposerContextMenuItem } from "./ComposerContextMenu.js";
 import type { ComposerTerminalModeControl } from "./ComposerPlusMenu.js";
 import type { ComposerContextSnapshot } from "./context-items.js";
-import { isPastedTextAttachmentName } from "./pasted-text.js";
+import { isPastedTextFile } from "./pasted-text.js";
 import { PastedTextChip } from "./PastedTextChip.js";
 import {
-  escapePromptAttachmentAttribute,
+  formatUploadedTextFile,
   getUnshrinkableImageError,
   probeAgentPromptAttachment,
   type AgentPromptAttachmentReadError,
@@ -95,6 +96,7 @@ import type {
   SlashCommand,
 } from "./types.js";
 
+const ATTACHMENT_ONLY_MESSAGE = "Use the attached context.";
 const MAX_INLINE_TEXT_FILE_CHARS = 60_000;
 
 /**
@@ -198,6 +200,11 @@ export interface PromptComposerProps {
    * whether this composer shows its own setup card.
    */
   setupCardVisible?: boolean;
+  /**
+   * The host already labels an unreadable provider status elsewhere, so this
+   * composer skips its own unavailable notice. Affects nothing else.
+   */
+  hideProviderStatusNotice?: boolean;
   /**
    * Reports whether the loaded model list offers only connect paths, so a
    * host that owns the setup card can show it before readiness answers.
@@ -479,18 +486,13 @@ function isInlineableTextFile(file: File): boolean {
 }
 
 function formatInlineTextFile(name: string, text: string): string {
-  const truncated = text.length > MAX_INLINE_TEXT_FILE_CHARS;
-  const body = truncated ? text.slice(0, MAX_INLINE_TEXT_FILE_CHARS) : text;
-  return [
-    `<uploaded-text-file name="${escapePromptAttachmentAttribute(name)}">`,
-    body,
-    truncated
-      ? `[Truncated after ${MAX_INLINE_TEXT_FILE_CHARS} characters.]`
-      : "",
-    "</uploaded-text-file>",
-  ]
-    .filter(Boolean)
-    .join("\n");
+  if (text.length <= MAX_INLINE_TEXT_FILE_CHARS) {
+    return formatUploadedTextFile(name, text);
+  }
+  return formatUploadedTextFile(
+    name,
+    `${text.slice(0, MAX_INLINE_TEXT_FILE_CHARS)}\n[Truncated after ${MAX_INLINE_TEXT_FILE_CHARS} characters.]`,
+  );
 }
 
 /** Only a confirmed missing provider disables the composer. */
@@ -539,7 +541,7 @@ export async function buildPromptComposerSubmission(options: {
     const a = att as Attachment;
     if ("file" in a && a.file instanceof File) {
       const file = a.file;
-      if (isPastedTextAttachmentName(file.name)) {
+      if (isPastedTextFile(file)) {
         try {
           pastedTextBlocks.push(await file.text());
         } catch {
@@ -568,10 +570,18 @@ export async function buildPromptComposerSubmission(options: {
     }
   }
 
+  const attachmentOnlyText =
+    options.inlineTextAttachments === false &&
+    !rawText.trim() &&
+    !pastedTextBlocks.some((block) => block.trim()) &&
+    files.some((file) => rasterImageContentType(file) === null);
+
   return {
-    text: pastedTextBlocks.length
-      ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
-      : rawText,
+    text: attachmentOnlyText
+      ? ATTACHMENT_ONLY_MESSAGE
+      : pastedTextBlocks.length
+        ? [rawText.trim(), ...pastedTextBlocks].filter(Boolean).join("\n\n")
+        : rawText,
     files,
   };
 }
@@ -739,7 +749,7 @@ export function AttachmentChip({
     );
   }
 
-  if (isPastedTextAttachmentName(attachment.name)) {
+  if (isPastedTextFile(attachment.file)) {
     return <PastedTextChip attachment={attachment} onRemove={onRemove} />;
   }
 
@@ -873,6 +883,7 @@ function PromptComposerInner({
   submissionScopeKey,
   showMissingApiKeySetup = true,
   setupCardVisible: hostSetupCardVisible,
+  hideProviderStatusNotice = false,
   onModelConnectionRequiredChange,
   sendButtonDisabled,
   submitting,
@@ -1002,7 +1013,7 @@ function PromptComposerInner({
   const attachmentFiles = useMemo(
     () =>
       attachments.flatMap((attachment) =>
-        attachment.file && !isPastedTextAttachmentName(attachment.name)
+        attachment.file && !isPastedTextFile(attachment.file)
           ? [attachment.file]
           : [],
       ),
@@ -1072,6 +1083,10 @@ function PromptComposerInner({
   const engineState = engineStatusChecksEnabled
     ? agentEngineConfigured.state
     : "configured";
+  const setupHint =
+    engineStatusChecksEnabled && agentEngineConfigured.setupHint === true;
+  const statusUnavailable =
+    engineStatusChecksEnabled && engineState === "unavailable";
   const [modelListNeedsConnection, setModelListNeedsConnection] =
     useState(false);
   const handleModelConnectionRequiredChange = useCallback(
@@ -1086,6 +1101,7 @@ function PromptComposerInner({
   const missingApiKey =
     engineStatusChecksEnabled &&
     (engineState === "missing" ||
+      setupHint ||
       (engineState !== "configured" && modelListNeedsConnection));
   const [setupBouncePulse, setSetupBouncePulse] = useState(0);
   const [providerCheckPending, setProviderCheckPending] = useState(false);
@@ -1231,7 +1247,22 @@ function PromptComposerInner({
       setEngineNoticeDismissed(false);
     }
   }, [composerModelListUnavailable, engineState]);
-  const modelListNotice = composerModelListUnavailable && !sendCheckFailed;
+  const modelListNotice =
+    composerModelListUnavailable &&
+    !sendCheckFailed &&
+    (!setupCardVisible ||
+      (hideProviderStatusNotice && engineState === "unavailable"));
+  const showEngineNotice =
+    modelListNotice ||
+    (!setupCardVisible &&
+      engineState === "unavailable" &&
+      !hideProviderStatusNotice) ||
+    (sendCheckFailed &&
+      !(
+        hideProviderStatusNotice &&
+        engineState === "unavailable" &&
+        !modelListNotice
+      ));
   const retryEngineStatus = useCallback(() => {
     setSendCheckFailed(false);
     if (typeof window !== "undefined") {
@@ -1253,12 +1284,6 @@ function PromptComposerInner({
       attachments?: ReadonlyArray<unknown>,
       submitOptions?: TiptapComposerSubmitOptions,
     ) => {
-      // PromptComposer hosts (NewWorkspaceAppFlow, create-extension, create-deck,
-      // …) submit a single string prompt — they don't run the assistant-ui
-      // attachment send pipeline. TiptapComposer auto-converts large pastes
-      // into a "Pasted text" chip, which would otherwise disappear into an
-      // unprocessed File. Inline the chip body back into the prompt text so
-      // newlines and full content survive the round-trip.
       const { text: finalText, files } = await buildPromptComposerSubmission({
         text,
         attachments,
@@ -1301,6 +1326,8 @@ function PromptComposerInner({
       {ownSetupCardVisible && BuilderSetupCard ? (
         <BuilderSetupCard
           onConnected={handleBuilderConnected}
+          onRetry={statusUnavailable ? handleBuilderConnected : undefined}
+          statusUnavailable={statusUnavailable}
           bouncePulse={setupBouncePulse}
           attached
           fullWidth
@@ -1357,10 +1384,7 @@ function PromptComposerInner({
             {t("agentChat.setup.connectToChat")}
           </ComposerNotice>
         ) : null}
-        {(sendCheckFailed ||
-          ((composerModelListUnavailable || engineState === "unavailable") &&
-            !setupCardVisible)) &&
-        !engineNoticeDismissed ? (
+        {showEngineNotice && !engineNoticeDismissed ? (
           <ComposerNotice
             role={sendCheckFailed ? "alert" : undefined}
             noticeId={
@@ -1369,14 +1393,17 @@ function PromptComposerInner({
                 : "provider-status-unavailable"
             }
             actions={
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={retryEngineStatus}
-              >
-                {t("agentChat.common.retry")}
-              </Button>
+              <>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="sm"
+                  onClick={retryEngineStatus}
+                >
+                  {t("agentChat.common.retry")}
+                </Button>
+                {ProviderSettingsLink ? <ProviderSettingsLink /> : null}
+              </>
             }
             onDismiss={() => setEngineNoticeDismissed(true)}
             dismissLabel={t("agentChat.common.dismiss")}

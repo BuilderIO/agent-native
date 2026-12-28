@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 
-import { useShellSettled } from "../../shell-ready";
 import { at } from "./films/kit/data";
 import { appGroups, type App } from "./store-content";
 
@@ -47,9 +46,8 @@ export function selectHomeFilmOpeners(
 }
 
 export function useHomeFilmSelection(opener: number, inView: boolean) {
-  const settled = useShellSettled();
   const [selected, select] = useState<number | null>(null);
-  const index = selected ?? (settled ? opener : 0);
+  const index = selected ?? opener;
 
   // A restored scroll position or an early tab click can beat hydration.
   useEffect(() => {

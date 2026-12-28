@@ -5,7 +5,7 @@ description: "Dispatch es el plano de control del espacio de trabajo: bandeja de
 
 # Dispatch
 
-Dispatch es la aplicación que ejecuta junto con sus otras aplicaciones nativas del agente para mantener coordinado un espacio de trabajo con varias aplicaciones: una bandeja de entrada para cada canal, una bóveda de secretos y un agente que enruta cada solicitud a la aplicación especializada correcta en lugar de intentar hacerlo todo él mismo. Es para quien administra el espacio de trabajo, no para quien construye una única aplicación independiente.
+Dispatch es la aplicación que ejecuta junto con sus otras aplicaciones Agent-Native para mantener coordinado un espacio de trabajo con varias aplicaciones: una bandeja de entrada para cada canal, una bóveda de secretos y un agente que enruta cada solicitud a la aplicación especializada correcta en lugar de intentar hacerlo todo él mismo. Es para quien administra el espacio de trabajo, no para quien construye una única aplicación independiente.
 
 <Callout tone="info">
 
@@ -114,7 +114,7 @@ Una sola aprobación puede pasar por varias aplicaciones y equipos antes de comp
 
 Use Dispatch cuando:
 
-- Tiene **dos o más** aplicaciones nativas del agente en un espacio de trabajo y quiere un solo lugar para coordinarlas.
+- Tiene **dos o más** aplicaciones Agent-Native en un espacio de trabajo y quiere un solo lugar para coordinarlas.
 - Necesita **secretos centralizados** con concesiones por aplicación y un registro de auditoría.
 - Quiere un **centro de mensajería** que enrute Slack, Teams, Discord, Telegram, WhatsApp o el correo electrónico hacia el agente de dominio correcto.
 - Quiere **trabajos programados** que obtengan datos de varias aplicaciones.

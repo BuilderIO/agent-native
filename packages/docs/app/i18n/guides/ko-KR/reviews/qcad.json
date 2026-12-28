@@ -1,0 +1,592 @@
+{
+  "units": {
+    "rev:qcad:title": {
+      "h": "287113129276",
+      "t": "QCAD Community 리뷰: AutoCAD를 대체할 수 있을까요?"
+    },
+    "rev:qcad:edition": {
+      "h": "5b8f82afd649",
+      "t": "2026년 12월 테스트"
+    },
+    "rev:qcad:choice": {
+      "h": "4ef850e4b64c",
+      "t": "DXF 2D 도면용 무료 오픈 소스 AutoCAD 대안"
+    },
+    "rev:qcad:reason": {
+      "h": "a4b73de8d06f",
+      "t": "QCAD Community는 DXF 도면이나 축척이 적용된 PDF로 전달할 수 있는 2D 작업에 적합합니다. 고객이 편집 가능한 DWG나 서로 연결된 시트 세트를 필요로 한다면 해당 작업에는 AutoCAD를 계속 사용하세요."
+    },
+    "rev:qcad:headline": {
+      "h": "3f1e6e17e8d2",
+      "t": "AutoCAD 작업 방식 중 얼마나 그대로 쓸 수 있나요?"
+    },
+    "rev:qcad:body": {
+      "h": "4ec5fee24a00",
+      "t": "**레이어는 익숙하게 느껴지지만, 일부 AutoCAD 단축키는 다른 작업을 수행합니다.** 레이어를 숨겨 화면을 깔끔하게 정리하거나 잠가서 완성된 작업을 보호할 수 있습니다."
+    },
+    "rev:qcad:result": {
+      "h": "bd358dfb1136",
+      "t": "TR은 선을 자르는 대신 사각형 선택을 시작합니다. 자를 때는 Trim 도구를 사용하고, 원은 C2, 평행선은 LP를 사용하세요."
+    },
+    "rev:qcad:snag": {
+      "h": "7c309b879015",
+      "t": "커서가 command box에 있을 때 Ctrl+Z는 저희의 마지막 도면 변경을 되돌리지 못했습니다."
+    },
+    "rev:qcad:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:qcad:tradeoff": {
+      "h": "bc39be66dd83",
+      "t": "**QCAD Community는 독립적인 도면에 가장 잘 맞습니다.** 가장자리를 다듬고, 링을 해칭하고, 사본을 중심을 기준으로 회전할 수 있습니다.\n\n다른 도면을 연결하거나, 이름 붙인 치수 스타일을 저장하거나, 시트에 뷰포트를 추가하려면 Professional이 필요합니다.\n\n빠진 행 중 상당수는 3D 작업, 연결된 테이블, 시트가 많은 프로젝트를 위한 AutoCAD 도구입니다."
+    },
+    "rev:qcad:takeaway": {
+      "h": "6ae9b304e50f",
+      "t": "**독립적인 DXF 도면과 단일 시트 PDF에는 QCAD Community를 사용하세요.** 좌표를 입력하고, 디테일을 반복하고, 축척을 직접 설정할 수 있습니다.\n\nProfessional 체험판이 끝나면 DWG 지원과 다른 도면으로의 링크가 사라집니다.\n\nFeatures 등급은 AutoCAD와의 비교를 반영하며, 3D 모델링과 시트 세트도 포함됩니다. 간단한 2D 도면에서는 그런 것 없이도 작업할 수 있습니다.\n\n**DWG로 돌아와야 하는 작업에는 AutoCAD를 계속 사용하세요.** 저희가 저장한 DXF는 기호와 그 값 사이의 링크를 잃었고, 시트는 도면 이미지를 잃었습니다."
+    },
+    "rev:qcad:feedback": {
+      "h": "0a4451d54522",
+      "t": "Linux (Debian 13.7)에서 소스 코드로 QCAD Community 27.1.0.0을 빌드하고 Qt 설정에 맞게 약간 수정했습니다. 스크립트로 작업 시작용 도면을 준비한 다음 QCAD 창에서 편집했습니다."
+    },
+    "rev:qcad:desc": {
+      "h": "601036b7a2da",
+      "t": "QCAD Community는 DXF 도면과 축척이 적용된 PDF를 만들 수 있는 무료 2D 제도 앱입니다. 고객이 DWG 파일이나 편집 가능한 시트 레이아웃을 필요로 한다면 AutoCAD를 계속 사용하세요."
+    },
+    "rev:qcad:v.intro": {
+      "h": "5ec6a65c1e88",
+      "t": "QCAD Professional 체험판이 끝났지만 도면은 아직 절반밖에 완성하지 못했어요. **무료로 계속 사용할 수 있는 도구는 무엇인가요?**"
+    },
+    "rev:qcad:v.good[0]": {
+      "h": "a5fb853fda42",
+      "t": "**치수로 제도하세요.** 모서리를 하나씩 눈대중으로 맞추는 대신 길이와 각도를 직접 입력하세요."
+    },
+    "rev:qcad:v.good[1]": {
+      "h": "39261f9c189e",
+      "t": "**반복되는 세부 요소를 일관되게 유지하세요.** 블록을 한 번 수정하면 해당 블록의 모든 복사본에 변경 사항이 적용됩니다."
+    },
+    "rev:qcad:v.good[2]": {
+      "h": "7ac52987f4d0",
+      "t": "**일정한 축척으로 도면을 공유하세요.** 도면을 축소해 맞추는 대신 PDF 한 장의 축척을 설정할 수 있습니다."
+    },
+    "rev:qcad:v.bad[0]": {
+      "h": "715baa3885f4",
+      "t": "**Professional 체험판이 끝나면 DWG 가져오기가 사라집니다.** Community에는 포함되어 있지 않습니다."
+    },
+    "rev:qcad:v.bad[1]": {
+      "h": "fe69bfa7dc07",
+      "t": "**기호 값은 블록과의 연결을 잃을 수 있습니다.** 저희 DXF에서는 값 5개가 모두 남았지만, 어느 하나도 연결된 상태로 남지 않았습니다."
+    },
+    "rev:qcad:v.bad[2]": {
+      "h": "8c0c57ef8f7d",
+      "t": "DXF를 저장했다가 다시 열었을 때 **두 시트 모두 도면 이미지를 잃었습니다**."
+    },
+    "rev:qcad:win.alt": {
+      "h": "f0f7287d8f08",
+      "t": "레이어 목록에서 유리창 레이어를 선택한 상태로 QCAD Community에서 연 Garden House 평면도"
+    },
+    "rev:qcad:slides[0].alt": {
+      "h": "ceee1c461c78",
+      "t": "스위치 개구부 위에 주황색 가장자리가 있는 QCAD Community의 키보드 플레이트"
+    },
+    "rev:qcad:slides[1].alt": {
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community에서 열린 Garden House 평면도. 레이어 목록에서 유리 레이어가 선택돼 있어요."
+    },
+    "rev:qcad:perf": {
+      "h": "136165ff7771",
+      "t": "CADCraft가 저희의 큰 계획을 가장 빨리 열고 화면에 맞췄습니다. **LibreCAD가 도면 전체를 가장 빠르게 옮겼고**, QCAD Community는 저희를 거의 2분 동안 기다리게 했습니다."
+    },
+    "rev:qcad:perfText.summary": {
+      "h": "136165ff7771",
+      "t": "CADCraft가 저희의 큰 계획을 가장 빨리 열고 화면에 맞췄습니다. **LibreCAD가 도면 전체를 가장 빠르게 옮겼고**, QCAD Community는 저희를 거의 2분 동안 기다리게 했습니다."
+    },
+    "rev:qcad:perfText.scope": {
+      "h": "5fb123218d91",
+      "t": "객체 300,000개가 있는 도면에서 세 가지 작업을 각각 세 번 실행한 중앙값 · 2026년 12월 26일"
+    },
+    "rev:qcad:perfText.method": {
+      "h": "b8d3eaaeda2e",
+      "t": "2026년 12월 26일, 가상 CPU 16개와 NVIDIA L4가 있는 Ubuntu 24.04 클라우드 컴퓨터 한 대에서 각 작업을 세 번 실행했습니다. 제작사의 공개 코드로 LibreCAD 2.2.1.7과 QCAD Community 3.33.1을 빌드했습니다. 두 앱 모두 Qt 5.15.13을 사용했습니다. 레이어 6개와 객체 300,000개가 포함된 동일한 28.8 MB DXF를 사용했습니다. 도면이 모두 표시될 때까지 시간을 쟀으며 LibreCAD에서 추가로 실행한 Zoom Auto 명령도 포함했습니다. 확대된 상태에서 도면을 화면에 맞추는 작업은 네 번의 대기 시간을 합산했습니다. 이동 작업은 모두 선택하고 Move를 선택한 다음 시작점과 끝점을 입력하고 확인할 때까지의 대기 시간을 합산했습니다. LibreCAD 메뉴를 여는 시간도 포함했습니다. 모든 객체를 오른쪽으로 420, 위로 297 이동했습니다. 각 명령 실행 후 마지막 변경 사항이 화면에 표시될 때까지 시간을 쟀습니다. 같은 Linux 컴퓨터에서 Chrome for Testing 159.0.8154.112로 CADCraft 0.21.0을 실행했습니다. QCAD와 CADCraft는 실행할 때 전체 도면을 표시했습니다."
+    },
+    "rev:qcad:perfText.limits": {
+      "h": "26700de2da76",
+      "t": "세 번의 실행 결과를 모두 포함했습니다. 이 측정은 대형 도면 한 개를 대상으로 합니다."
+    },
+    "rev:qcad:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 결과"
+    },
+    "rev:qcad:perfText.short[cf892898046e]": {
+      "h": "2ae0db4c2931",
+      "t": "도면 열기"
+    },
+    "rev:qcad:perfText.short[213e31f31244]": {
+      "h": "1bd1afb26bd3",
+      "t": "화면 맞춤 네 번"
+    },
+    "rev:qcad:perfText.short[05c15222c29f]": {
+      "h": "1ce303a3b27f",
+      "t": "전체 이동"
+    },
+    "rev:qcad:method[0][0]": {
+      "h": "4ad508650dcd",
+      "t": "DWG 기능 점검에서는 R14 파일 3개 각각을 최소 두 번씩 시험했습니다. QCAD Community에서는 어느 것도 열리지 않았습니다."
+    },
+    "rev:qcad:method[1][0]": {
+      "h": "266248aa5f89",
+      "t": "자동 저장을 1분으로 설정한 뒤 QCAD를 강제 종료하고도 저장하지 않은 삽입물을 복구해 새 사본으로 저장했습니다."
+    },
+    "rev:qcad:method[2][0]": {
+      "h": "c43d58d5599a",
+      "t": "빌드 플레이트의 속성 5개는 모두 저장된 DXF에 남았지만 블록과의 연결은 끊겼습니다."
+    },
+    "rev:qcad:method[3][0]": {
+      "h": "c3fe1a415ca2",
+      "t": "저희 평면도 그림에서는 유리가 벽과 구별되도록 cyan으로 표시했습니다. 레이어, 블록, 스냅, 해치, 원형 사본, paper space, 파일 교환을 시도했습니다.\n\n@120,0을 입력하니 선택한 요소 14개가 오른쪽으로 120단위 이동했습니다. 툴바의 Undo가 이를 시작 위치로 되돌렸습니다."
+    },
+    "rev:qcad:method[4][0]": {
+      "h": "116831437162",
+      "t": "1:50 축척의 A3 PDF 한 장에서 13.6 m 구간은 272 mm가 예상되는 곳에서 272.1 mm로 측정됐습니다. 종이에 인쇄하지는 않았습니다."
+    },
+    "rev:qcad:method[5][0]": {
+      "h": "d92684813dc8",
+      "t": "그 밖의 기능은 QCAD의 기능 목록과 공개 소스 코드, Autodesk 문서를 참고했습니다."
+    },
+    "rev:qcad:method[6][0]": {
+      "h": "64a1f5be22f2",
+      "t": "도면 20개로 첫 테스트를 진행하면서 DXF 18개의 색상이나 레이어를 바꾸고, R15 사본을 QCAD에서 다시 열었습니다. 모두 수정 사항이 유지됐습니다."
+    },
+    "rev:qcad:method[7][0]": {
+      "h": "3f296123c972",
+      "t": "화면을 비교하고 스크립트로 도면 데이터를 확인했습니다."
+    },
+    "rev:qcad:method[8][0]": {
+      "h": "f9a1ecc8b05f",
+      "t": "파일 하나에서 블록 속성 연결이 끊겼습니다. 두 DWG는 모두 두 번씩 열기에 실패했습니다."
+    },
+    "rev:qcad:method[9][0]": {
+      "h": "b5bb09735c2f",
+      "t": "호환성은 QCAD에서 도면이 올바르게 보이고, 수정 사항만 적용한 상태로 AutoCAD에서도 올바르게 보여야 통과로 판정했습니다. 빈 레이어나 사용하지 않는 여분의 선 종류처럼 앱이 추가하거나 삭제하는 항목도 변경으로 간주합니다."
+    },
+    "rev:qcad:method[10][0]": {
+      "h": "bd093708c9ec",
+      "t": "QCAD Community는 공개 도면 20개 중 18개를 열었지만 DWG 두 개는 열지 못했고, 20개 모두 통과하지 못했습니다. AutoCAD는 QCAD에서 저장한 사본 중 하나를 열지 못했습니다."
+    },
+    "rev:qcad:method[11][0]": {
+      "h": "291f9a0c0b19",
+      "t": "QCAD Community는 저장한 사본 18개 중 14개에 빈 페이지 탭을 추가했고, 17개에는 사용하지 않는 선 유형을 추가했습니다. 두 앱 모두에서 제대로 보인 도면 12개 모두에 두 변경이 있었습니다."
+    },
+    "rev:qcad:method[12][0]": {
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다."
+    },
+    "rev:qcad:method[13][0]": {
+      "h": "d39937f04d71",
+      "t": "기능 등급은 QCAD Community를 AutoCAD의 전문가용 도구와 비교하며 각 항목에 동일한 비중을 둡니다. QCAD가 Professional에서 판매하는 다섯 기능에는 각각 0.5점을 부여합니다. 해당 기능은 DWG 파일, 경로를 따라 복사, 치수 스타일, 시트 뷰포트, 연결된 도면입니다."
+    },
+    "rev:qcad:compat.heading": {
+      "h": "badbf9f61a15",
+      "t": "편집한 도면을 AutoCAD로 다시 보낼 수 있나요?"
+    },
+    "rev:qcad:compat.body": {
+      "h": "332c0a55066b",
+      "t": "**도면은 남을 수 있지만 시트 레이아웃은 바뀔 수 있습니다.** 저희가 저장한 DXF의 두 시트는 모두 도면 이미지를 잃었습니다."
+    },
+    "rev:qcad:compat.evidence": {
+      "h": "b45e4afd314f",
+      "t": "QCAD 두 에디션의 파일 형식 비교"
+    },
+    "rev:qcad:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "t": "AutoCAD 왕복 호환성 (DXF 18개, DWG 2개)"
+    },
+    "rev:qcad:compat.table.takeaway": {
+      "h": "61d7c4886994",
+      "t": "**저장할 수 있는 유일한 형식은 DXF 2000이었습니다**. 더 새로운 도면에서도 마찬가지였습니다."
+    },
+    "rev:qcad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:qcad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "rev:qcad:compat.table.row[0].c[0]": {
+      "h": "55193326e080",
+      "t": "무료 에디션에는 가져오기 도구가 없습니다"
+    },
+    "rev:qcad:compat.table.row[0].c[1]": {
+      "h": "e73e9fd4b5ba",
+      "t": "**저희 R14 DWG 3개 중 어느 하나도 Community에서 열리지 않았습니다.** QCAD는 DWG 지원을 Professional에만 둡니다."
+    },
+    "rev:qcad:compat.table.row[1].c[0]": {
+      "h": "f53197346051",
+      "t": "일부 파일 열림"
+    },
+    "rev:qcad:compat.table.row[1].c[1]": {
+      "h": "7152b68c2ee9",
+      "t": "저희 무료 빌드는 DXF 2018로 저장된 일부 도면을 열었습니다. **Save As에서는 DXF 2000 (R15)만 제공했습니다**."
+    },
+    "rev:qcad:compat.table.row[2].c[0]": {
+      "h": "734233f14d7d",
+      "t": "완전히 일치하는 사본 0개/20개"
+    },
+    "rev:qcad:compat.table.row[2].c[1]": {
+      "h": "e1cee30c9d05",
+      "t": "**AutoCAD는 사본 1개를 열지 못했습니다.** 두 앱 모두에서 제대로 보이던 도면 12개는 모두 빈 페이지 탭과 사용하지 않는 선 타입을 얻었습니다."
+    },
+    "rev:qcad:story:keyboard-drafting.heading": {
+      "h": "ed2a327819aa",
+      "t": "키보드로 정밀하게 그릴 수 있나요?"
+    },
+    "rev:qcad:story:keyboard-drafting.body": {
+      "h": "7be05124ab3d",
+      "t": "**좌표, 길이, 각도를 입력해 모서리 위치를 정할 수 있습니다.** 교차 표시가 나타나기 전에 클릭하면 치수가 잘못된 점을 집을 수 있습니다."
+    },
+    "rev:qcad:story:keyboard-drafting.img[0].alt": {
+      "h": "037f87deb4d7",
+      "t": "QCAD에서 짧은 모서리에 빨간색과 파란색 핸들이 표시되고, 플레이트 아래에 명령 기록이 보입니다"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:keyboard-drafting.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:repeated-holes.heading": {
+      "h": "4190ace9c974",
+      "t": "볼트 구멍 여덟 개를 한 번의 편집으로 크기 조절할 수 있나요?"
+    },
+    "rev:qcad:story:repeated-holes.body": {
+      "h": "3cedaa1b4530",
+      "t": "**구멍들이 하나의 블록 복사본이라면, 지름을 바꾸면 여덟 개 모두 업데이트됩니다.** 위치는 그대로 유지됩니다. 간격을 바꾸려면 원형 패턴을 다시 배치해야 합니다."
+    },
+    "rev:qcad:story:repeated-holes.img[0].alt": {
+      "h": "15e753a95607",
+      "t": "QCAD에서 구멍 8개가 중심 구멍을 둘러싸고 있습니다. 오른쪽 위 구멍이 선택되어 있고 Property Editor에 315° 회전이 표시됩니다"
+    },
+    "rev:qcad:story:repeated-holes.img[1].alt": {
+      "h": "b7a43c22fef1",
+      "t": "QCAD의 뒷판에 배치된 라이브러리 인서트 두 개. 하나는 노란색으로 선택되어 있습니다"
+    },
+    "rev:qcad:story:repeated-holes.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:repeated-holes.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:repeated-holes.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:scaled-sheets.heading": {
+      "h": "c0ef1a7ee537",
+      "t": "축척 도면에 PDF를 믿고 사용할 수 있나요?"
+    },
+    "rev:qcad:story:scaled-sheets.body": {
+      "h": "acb766c25e15",
+      "t": "**한 장짜리 A3 PDF는 예상 크기와 0.1 mm 이내였습니다.** 1:50에서는 13.6 m 구간이 파일에서 272 mm가 아닌 272.1 mm로 측정됐습니다. 종이에 출력해 보지는 않았습니다. 고정 배율에서는 더 큰 도면이 인쇄 가능 여백을 넘어설 수 있습니다."
+    },
+    "rev:qcad:story:scaled-sheets.img[0].alt": {
+      "h": "7650d8ca33c2",
+      "t": "QCAD에서 A3 용지에 1:50으로 표시된 Garden House 도면을 검은색으로 보여 줍니다"
+    },
+    "rev:qcad:story:scaled-sheets.img[1].alt": {
+      "h": "6b721dde41d5",
+      "t": "도면을 저장하기 전에 QCAD의 용지 공간에 배치한 Garden House PNG"
+    },
+    "rev:qcad:story:scaled-sheets.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:scaled-sheets.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:scaled-sheets.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:qa[0][0]": {
+      "h": "350ee0ff09bc",
+      "t": "QCAD Community에 사용 기간 제한이 있나요?"
+    },
+    "rev:qcad:qa[0][1]": {
+      "h": "bc70853f3875",
+      "t": "**Community에는 시간 제한이 없습니다.** 일반적인 다운로드에는 기간 제한이 있는 Professional 체험판이 포함되어 있으므로, DWG 가져오기 같은 기능은 체험판이 끝나면 사라집니다."
+    },
+    "rev:qcad:qa[0][2]": {
+      "h": "354222fc98bc",
+      "t": "QCAD 다운로드 및 체험판 약관"
+    },
+    "rev:qcad:qa[1][0]": {
+      "h": "2a22feea8b43",
+      "t": "고객에게 어떤 DXF 버전을 요청해야 하나요?"
+    },
+    "rev:qcad:qa[1][1]": {
+      "h": "da98f765660c",
+      "t": "**DXF 2000 (R15)은 양방향으로 작동합니다.** 일부 더 새로운 DXF를 읽을 수 있었지만, 저장할 수 있는 유일한 형식은 R15였습니다."
+    },
+    "rev:qcad:qa[1][2]": {
+      "h": "081d2009ca0c",
+      "t": "QCAD의 파일 형식 목록"
+    },
+    "rev:qcad:qa[2][0]": {
+      "h": "5cf11ad3398a",
+      "t": "부품을 늘리면 치수도 따라 바뀌나요?"
+    },
+    "rev:qcad:qa[2][1]": {
+      "h": "f008e4df9001",
+      "t": "**치수 점을 선택한 채로 부품을 늘렸을 때 두 측정값 모두 업데이트되었습니다.** 편집을 저절로 따라가는지는 확인하지 않았습니다."
+    },
+    "rev:qcad:qa[2][2]": {
+      "h": "2deb46f0973a",
+      "t": "QCAD의 그리기 도구"
+    },
+    "rev:qcad:qa[3][0]": {
+      "h": "2539eb7c535f",
+      "t": "내 기호를 사용할 수 있나요?"
+    },
+    "rev:qcad:qa[3][1]": {
+      "h": "907e71090586",
+      "t": "**DXF를 블록으로 가져오세요.** 각 복사본의 중심 좌표를 입력해 배치할 수 있습니다."
+    },
+    "rev:qcad:qa[3][2]": {
+      "h": "ffd9d6322466",
+      "t": "QCAD의 블록 도구"
+    },
+    "rev:qcad:qa[4][0]": {
+      "h": "4fc3d0aa25c2",
+      "t": "충돌 후 도면을 복구할 수 있나요?"
+    },
+    "rev:qcad:qa[4][1]": {
+      "h": "5a0c8e9160e7",
+      "t": "**원본 도면을 다시 열고 복구 프롬프트를 찾으세요.** 복구한 도면을 새 사본으로 저장하면 원본을 유지할 수 있습니다."
+    },
+    "rev:qcad:qa[4][2]": {
+      "h": "34f4533103af",
+      "t": "QCAD 프로젝트 사이트"
+    },
+    "rev:qcad:rep:fb[0].love": {
+      "h": "3813888f4ad1",
+      "t": "한 AutoCAD 사용자는 특히 **키보드로 도면을 그리는 방식**을 좋아합니다."
+    },
+    "rev:qcad:rep:fb[0].miss": {
+      "h": "31cdc1e6854b",
+      "t": "다른 사용자는 튜토리얼을 이틀 동안 본 뒤에도 벅차다고 느꼈습니다."
+    },
+    "rev:qcad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "AutoCAD의 키보드/명령줄 연동이 정말 마음에 들어요. 효율적이고 손에 익는 작업 흐름을 만들어 줍니다"
+    },
+    "rev:qcad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:qcad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "AutoCAD의 기본 기능을 배워 보려고 했지만, 튜토리얼을 2일 동안 따라 해도 여전히 막막했어요."
+    },
+    "rev:qcad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:qcad:rep:fb[1].love": {
+      "h": "772b1e89842b",
+      "t": "한 QCAD 사용자는 **입력만으로 할 수 있는 작업이 많다는 점**을 좋아합니다. 다른 사용자는 사용하기 쉽다고 했습니다. 두 사람 모두 에디션은 밝히지 않았습니다."
+    },
+    "rev:qcad:rep:fb[1].miss": {
+      "h": "9bfedababb00",
+      "t": "가격이 마음에 든다고 한 사용자도 **3D 모델링**이 아쉽다고 했어요. 다른 CAD 소프트웨어를 사용하다 넘어온 건축가는 **작업 흐름이 익숙하지 않다**고 느꼈어요."
+    },
+    "rev:qcad:rep:fb[1].q[0].text": {
+      "h": "eb76f137959c",
+      "t": "qcad에서 마음에 드는 점은 키보드로 대부분 조작할 수 있다는 거예요."
+    },
+    "rev:qcad:rep:fb[1].q[0].source": {
+      "h": "49e6fb17d556",
+      "t": "Hacker News, 2024, 에디션 미상"
+    },
+    "rev:qcad:rep:fb[1].q[1].text": {
+      "h": "bbd14624b531",
+      "t": "하지만 qcad는 사용하기 매우 쉽고, Linux에서 실행되며, 가격도 저렴해요. 아쉽게도 3D는 지원하지 않아요"
+    },
+    "rev:qcad:rep:fb[1].q[1].source": {
+      "h": "c4779eb3fce1",
+      "t": "Hacker News, 2026, 에디션 미상"
+    },
+    "rev:qcad:rep:fb[1].q[2].text": {
+      "h": "27045a0c6440",
+      "t": "하지만 AutoCAD 같은 일반적인 상용 CAD 제도 소프트웨어와 비교했을 때 작업 흐름에 차이가 많다는 점을 알게 되었어요. 예를 들어, 입력하려면 명령줄을 클릭해야 해요"
+    },
+    "rev:qcad:rep:fb[1].q[2].source": {
+      "h": "7ad2e3cdadd9",
+      "t": "QCAD 포럼, 2026년, 에디션 미상"
+    },
+    "rev:qcad:note:dwg-files": {
+      "h": "eae084f1addc",
+      "t": "저희 R14 DWG 3개 중 어느 하나도 Community에서 열리지 않았습니다. QCAD는 DWG 지원을 Professional에만 둡니다."
+    },
+    "rev:qcad:note:hatches": {
+      "h": "601c8478576c",
+      "t": "구멍을 채우지 않고 고리 모양으로 해칭하려면 원 두 개를 모두 선택하세요. 복잡한 경계를 자동으로 채우려면 Professional이 필요합니다."
+    },
+    "rev:qcad:note:formatted-notes": {
+      "h": "bd97b188ffed",
+      "t": "서체, 높이, 줄 간격은 바꿀 수 있지만 텍스트 편집기에는 탭, 들여쓰기, 열 기능이 없습니다."
+    },
+    "rev:qcad:note:linked-tables": {
+      "h": "c7f08c51246d",
+      "t": "QCAD Community에서는 CSV 파일을 바탕으로 그릴 수 있지만, 파일과 연결된 표를 유지하지는 않습니다."
+    },
+    "rev:qcad:note:plot-styles": {
+      "h": "e217feefd8a1",
+      "t": "흑백 PDF로 내보낼 수 있지만 QCAD Community에서는 AutoCAD의 CTB 또는 STB 플롯 스타일을 불러올 수 없습니다."
+    },
+    "rev:qcad:note:path-arrays": {
+      "h": "1c54189eb99c",
+      "t": "QCAD Community에서는 블록을 행과 열로 반복할 수 있습니다. 경로를 따라 복사본을 배치하려면 QCAD Professional이 필요합니다."
+    },
+    "rev:qcad:note:reusable-blocks": {
+      "h": "a5def6ce99a6",
+      "t": "공유 블록을 편집하자 원형 패턴의 구멍 8개가 모두 업데이트되었습니다. 도면을 다시 열어도 변경 사항이 유지되었습니다. QCAD는 블록 속성을 Professional 기능으로 제공합니다."
+    },
+    "rev:qcad:note:object-snaps": {
+      "h": "dd0d68c65a6e",
+      "t": "2D에서 교차점에 스냅할 수 있습니다. QCAD에는 끝점, 중간점, 중심점 스냅도 안내되어 있습니다."
+    },
+    "rev:qcad:note:sheet-set-manager": {
+      "h": "79737f73f3dc",
+      "t": "QCAD Community에는 여러 도면의 시트를 정리하는 도구가 없습니다."
+    },
+    "rev:qcad:note:trace-overlays": {
+      "h": "1921b661bd4e",
+      "t": "QCAD Community에는 검토 표시를 위한 별도 오버레이가 없습니다."
+    },
+    "rev:qcad:note:drawing-packages": {
+      "h": "eff560f26f60",
+      "t": "QCAD Community에는 도면과 연결된 파일을 하나의 패키지로 모으는 명령이 없습니다."
+    },
+    "rev:qcad:note:3d-modeling": {
+      "h": "7e20836fb564",
+      "t": "QCAD Community는 2D 제도 앱입니다."
+    },
+    "rev:qcad:note:layer-controls": {
+      "h": "9255228add3e",
+      "t": "레이어를 숨겨 화면을 간소화하거나 잠가 실수로 변경되지 않게 할 수 있습니다. QCAD에는 활성 레이어만 표시하는 옵션도 있습니다."
+    },
+    "rev:qcad:note:dimension-styles": {
+      "h": "a237614173bf",
+      "t": "QCAD는 이름이 지정된 치수 스타일을 Professional 기능으로 안내합니다."
+    },
+    "rev:qcad:note:geometric-constraints": {
+      "h": "df6092960e9d",
+      "t": "QCAD Community에서는 평행선을 그릴 수 있지만, 한 선을 회전해도 두 선이 평행하게 유지되지는 않습니다."
+    },
+    "rev:qcad:note:sheet-layouts": {
+      "h": "799c37efadd8",
+      "t": "QCAD는 시트 뷰포트를 Professional용으로 예약합니다. 저장한 DXF의 시트 두 개 모두 계획 이미지를 잃었습니다."
+    },
+    "rev:qcad:note:linked-drawings": {
+      "h": "07aa5c9aac14",
+      "t": "QCAD는 외부 도면 참조를 Professional 기능으로 안내합니다."
+    },
+    "rev:qcad:note:dxf-files": {
+      "h": "c1f40d8325ac",
+      "t": "무료 빌드에서는 DXF 2018을 포함한 일부 최신 DXF를 열 수 있었습니다. 다른 이름으로 저장에서 제공된 형식은 DXF 2000 (R15)뿐이었습니다."
+    },
+    "rev:qcad:note:grid-and-circle-copies": {
+      "h": "c04692fa9427",
+      "t": "QCAD Community에서는 두 종류 모두 만들 수 있지만, 원형 패턴의 개수와 간격은 나중에 바꿀 수 없습니다. 복사본이 각각 별도 객체이기 때문입니다. 격자로 반복한 블록은 행, 열, 간격을 변경할 수 있습니다."
+    },
+    "rev:qcad:note:drawing-comparison": {
+      "h": "9fc8aa0d9bfe",
+      "t": "QCAD Community에서는 명령줄로 도면을 병합할 수 있지만 차이점을 강조 표시하는 도구는 없습니다."
+    },
+    "orig:autocad:plans": {
+      "h": "c61dafb50eab",
+      "t": "AutoCAD는 미국 라이선스 1개 기준으로 **연간 $2,095 또는 월간 $260**이며 15일 평가판을 제공합니다. 2026년 12월 확인."
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "무료 AutoCAD 대안 보기"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "AutoCAD for Mac의 사무실 평면도. 책상이 여러 줄로 배치되어 있고 초록색 의자가 선택되어 있으며 반복 도형 팔레트가 보입니다"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "b3f0aa9540ea",
+      "t": "**전체 도면을 이동할 때 CADCraft가 가장 많은 시간을 절약해 줬습니다.** 테스트한 것과 같은 큰 도면에서는 AutoCAD에서 약 11초 기다릴 일을 약 2초 만에 끝낼 수 있었습니다.\n\nCADCraft는 축소와 PDF 저장도 더 빨랐습니다. 파일도 약간 더 빨리 열었지만 두 앱 모두 충분히 빨라 차이를 거의 느끼기 어려웠습니다."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "300,000개 객체가 있는 하나의 도면에서 네 가지 작업을 각각 세 차례 수행한 중앙값 · 2026년 12월 25일"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "2026년 12월 25일, 같은 MacBook Pro (M5 Pro, 메모리 48 GB, macOS 27.2)에서 AutoCAD 2027 (26.0.119.246, 체험판)과 빈 프로필의 테스트 버전 Chrome에서 CADCraft 0.21.0을 측정했습니다. 도면은 자체 스크립트로 만든 28.8 MB DXF 파일로, 여섯 개 레이어에 선, 원, 호, 닫힌 프레임이 300,000개 있습니다. 각 앱에서 작업을 세 번씩 수행하고 가운데 시간을 기록했습니다. 화면의 변화가 멈추거나 파일 작성이 완료되면 시간을 멈췄습니다. 각 앱에는 작업당 0.1초의 무감점 시간이 주어지며, 어느 한 앱에서든 1초 이상 걸린 작업만 집계합니다. 별도의 검토자가 시간을 보지 않고 화면을 확인해 타이머가 멈춘 시점이 적절한지 확인했습니다. 열기 시간은 파일 창에서 Open을 누른 시점부터 도면 전체가 표시될 때까지입니다. 축소 시간은 화면에 전체 표시 명령을 한 번 클릭한 시점부터 화면 변화가 끝날 때까지입니다. 이동 시간은 각 입력 후 대기 시간을 합산합니다. 모두 선택하고, Move를 선택하고, 시작점을 클릭한 뒤 대상 지점을 클릭합니다. PDF에는 이동한 도면이 표시되며, 마지막 클릭 또는 Return부터 파일 작성이 완전히 끝날 때까지 측정합니다. 이동한 도면을 DXF로도 저장했습니다. 두 앱 모두 1초보다 훨씬 짧게 걸려 집계하지 않았습니다."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "AutoCAD에서 이동 작업을 할 때 오래 기다리는 구간은 시작점을 클릭한 뒤입니다. 전체 11초 중 약 9초가 걸립니다. 모두 선택하는 데 AutoCAD는 약 0.5초, CADCraft는 1초가 걸렸습니다. 시작점을 클릭한 뒤 오래 걸리는 이유는 알 수 없습니다. 첫 연습 때 AutoCAD 도구 모음 버튼이 도면 위에 도움말 상자를 띄워서 메뉴에서 Move를 선택했습니다. 메뉴를 여는 데는 0.001초도 걸리지 않았으며, 이 시간을 빼도 AutoCAD 등급은 같습니다. 화면을 축소할 때 AutoCAD는 새 화면으로 부드럽게 이동하는데, 이 과정이 1.2초 중 대부분을 차지합니다. CADCraft는 한 번에 새 화면으로 전환합니다. 설정은 처음 상태 그대로 두었습니다. 부드러운 이동 시간을 집계에서 빼더라도 AutoCAD 등급은 D입니다. CADCraft는 파일을 연 직후 도면 전체를 보여 주지 않았습니다. 화면에 맞추려면 한 번 더 클릭해야 했고, 그 클릭도 시간에 포함했습니다. AutoCAD는 도면 전체를 한 번에 보여 줬습니다. 2회차에서 CADCraft는 이동 단계 사이에 1.9초 동안 계속 작업했습니다. 이 1.9초를 2회차에 포함해도 중앙값과 두 앱의 등급은 달라지지 않습니다. 다른 프로그램이 CADCraft 2회차 시작 30초 전까지 이 Mac에서 파일을 제거하고 있었습니다. 다른 프로그램의 로드는 제한 시간 안에 머물렀으므로 해당 회차를 집계했습니다. 두 앱 모두 열기 시간 중 일부 동안 자체 점검이 실행됐습니다. AutoCAD에서는 약 8%, CADCraft에서는 약 5%였습니다. 이 시간을 빼도 등급은 같습니다. 제외한 회차는 없었고, 집계에 포함된 회차에서 두 앱 모두 충돌하지 않았습니다. 등급은 이 두 앱만 비교합니다. AutoCAD 세 회차 모두에서 축소 테스트는 계획한 부분보다 바로 위쪽에 있는 도면 부분을 확대해 둔 상태로 시작했습니다. 이것이 시간에 영향을 주는지는 측정하지 않았습니다. 창 목록은 각 회차의 테스트 시작 시점에만 기록했으며, 테스트 내내 기록하지는 않았습니다."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 각 실행 결과"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "객체 300,000개가 있는 도면 열기"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "새 측정값으로도 부품이 여전히 맞는지 확인할 수 있나요?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**윤곽선과 숫자를 모두 확인하세요.** LibreCAD에서 처음 늘렸을 때는 이전 측정값이 그대로였습니다. 다음에는 37이 47로 바뀌었지만, 이제 수직 모서리가 기울어졌습니다. 늘릴 대상을 선택할 때 치수를 정의하는 점도 포함하세요."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCAD 오른쪽 부분에는 수직 단차와 37 치수가 있습니다"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "LibreCAD의 해당 부분 치수가 이제 47로 표시되며, 단차가 있던 곳의 어깨 부분이 직각이 아닌 기울어진 모양입니다"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "QCAD에서 브라켓 부품 14개가 @120,0으로 오른쪽으로 120 단위 이동합니다. Undo를 실행하면 시작 위치로 돌아갑니다."
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:method[14][0]": {
+      "h": "86e538899a2d",
+      "t": "Community에는 해당 기능이 포함되어 있지 않습니다. 이 등급은 QCAD Community가 간단한 2D 도면을 얼마나 잘 처리하는지 평가하지 않습니다."
+    },
+    "rev:qcad:method[15][0]": {
+      "h": "87882379c172",
+      "t": "QCAD에 관해 인용된 사용자들이 어떤 에디션을 사용했는지는 밝히지 않았어요. 마지막 업데이트: 2026년 12월."
+    }
+  }
+}

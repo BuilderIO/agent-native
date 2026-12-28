@@ -229,7 +229,7 @@ export function ResponsesPage() {
   if (isLoading) {
     return (
       <div className="flex flex-col h-full">
-        <div className="flex items-center justify-between border-b border-border pl-12 pr-2 sm:px-4 md:pl-4 h-14 shrink-0 gap-2 min-w-0">
+        <div className="forms-page-header h-14 min-w-0 justify-between gap-2 pe-2 sm:pe-4">
           <div className="flex items-center gap-3 min-w-0 flex-1">
             <Skeleton className="h-8 w-24 rounded-md" />
             <Skeleton className="h-4 w-40 hidden sm:block" />
@@ -282,7 +282,7 @@ export function ResponsesPage() {
   return (
     <div className="flex flex-col h-full">
       {/* Header */}
-      <div className="flex items-center justify-between border-b border-border pl-14 pr-2 sm:px-4 md:pl-4 h-14 shrink-0 gap-2 min-w-0">
+      <div className="forms-page-header h-14 min-w-0 justify-between gap-2 pe-2 sm:pe-4">
         <div className="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
           <Button
             variant="ghost"

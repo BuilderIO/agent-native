@@ -84,7 +84,7 @@ const agentEdited: Document = {
   contentHash: "sha256:agent",
 };
 
-describe("a save that sends no body", () => {
+describe("the cached page after a save", () => {
   let queryClient: QueryClient;
   let container: HTMLDivElement;
   let root: Root;
@@ -175,6 +175,95 @@ describe("a save that sends no body", () => {
     } finally {
       unsubscribe();
     }
+  });
+
+  it("reads again when a read from before the saved body is still out", async () => {
+    const saved: Document = {
+      ...opened,
+      content: "Words this tab saved",
+      updatedAt: "2026-10-17T00:00:03.000Z",
+      revision: "body:2:sha256:saved",
+      bodyRevision: 2,
+      contentHash: "sha256:saved",
+    };
+    const answer = deferred<unknown>();
+    const olderRead = deferred<Document>();
+    const laterRead = deferred<Document>();
+    server.respond = (name) =>
+      name === "update-document" ? answer.promise : olderRead.promise;
+
+    let saving!: Promise<unknown>;
+    await act(async () => {
+      saving = save({ id: "doc-1", content: saved.content });
+    });
+    await vi.waitFor(() => expect(server.calls).toContain("update-document"));
+    await act(async () => {
+      void queryClient.invalidateQueries({
+        queryKey: documentQueryKey("doc-1"),
+      });
+    });
+    expect(reads()).toHaveLength(2);
+
+    server.respond = () => laterRead.promise;
+    await act(async () => {
+      answer.resolve({
+        ...saved,
+        urlPath: "/page/doc-1",
+        softDeletedDatabaseIds: [],
+      });
+      await saving;
+    });
+    await act(async () => olderRead.resolve(opened));
+
+    expect(cached()).toMatchObject({
+      content: saved.content,
+      revision: saved.revision,
+    });
+    expect(reads()).toHaveLength(3);
+
+    await act(async () => laterRead.resolve(saved));
+    await vi.waitFor(() => expect(cached()).toEqual(saved));
+  });
+
+  it("drops a read from before the saved body that nothing on screen watches", async () => {
+    const saved: Document = {
+      ...opened,
+      content: "Words this tab saved",
+      revision: "body:2:sha256:saved",
+      bodyRevision: 2,
+      contentHash: "sha256:saved",
+    };
+    const inCollection = documentQueryKey("doc-1", { databaseId: "db-1" });
+    const answer = deferred<unknown>();
+    const olderRead = deferred<Document>();
+    queryClient.setQueryData(inCollection, opened);
+    server.respond = (name) =>
+      name === "update-document" ? answer.promise : Promise.resolve(saved);
+
+    let saving!: Promise<unknown>;
+    await act(async () => {
+      saving = save({ id: "doc-1", content: saved.content });
+    });
+    await vi.waitFor(() => expect(server.calls).toContain("update-document"));
+    void queryClient.prefetchQuery({
+      queryKey: inCollection,
+      queryFn: () => olderRead.promise,
+    });
+    await act(async () => {
+      answer.resolve({
+        ...saved,
+        urlPath: "/page/doc-1",
+        softDeletedDatabaseIds: [],
+      });
+      await saving;
+    });
+    await act(async () => olderRead.resolve(opened));
+
+    expect(queryClient.getQueryData(inCollection)).toMatchObject({
+      content: saved.content,
+      revision: saved.revision,
+    });
+    expect(queryClient.getQueryState(inCollection)?.isInvalidated).toBe(true);
   });
 
   it("takes the answer's timestamp without reading again when the body did not move", async () => {

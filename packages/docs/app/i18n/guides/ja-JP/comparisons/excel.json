@@ -1,0 +1,1052 @@
+{
+  "units": {
+    "alt:excel:lead": {
+      "h": "85d4f5088b5c",
+      "t": "毎月の売上レポートは Excel のマクロで動いています。無料の表計算ソフトに切り替えた場合、**マクロはそのまま動きますか**、それとも作り直す必要がありますか？"
+    },
+    "alt:excel:overview": {
+      "h": "904586be472f",
+      "t": "**LibreOffice Calc は、リストにある Excel の機能を最も多くカバーしています。** GridCraft は見た目も動作も Excel に最も近いです。GenOffice Sheets は表計算ソフトの横に AI エージェントを配置します。Univer Sheets はアプリに表計算を組み込む開発者向けです。"
+    },
+    "alt:excel:orig.intro": {
+      "h": "382d72c2d4c9",
+      "t": "Excel なら、数式やグラフ、自動レポートを**複数人で一緒に編集できるブック**にまとめられます。"
+    },
+    "alt:excel:orig.slides[0].alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Microsoft Excel で開いた、3つのグラフとデータバー付きの売上ダッシュボード"
+    },
+    "alt:excel:orig.rev.intro": {
+      "h": "83fd8554954c",
+      "t": "チームがすでに Excel で作業しているなら、**学び直す必要も、誰かを説得する必要もありません**。"
+    },
+    "alt:excel:orig.rev.good[0]": {
+      "h": "d920e44c7a64",
+      "t": "**マクロ、Power Query、リアルタイム編集をすべて備えた唯一のアプリです。** Power Query はデータを取り込んで整形し、マクロはボタンを実行し、複数の人が1つのワークブックに同時に文字を入力できます。"
+    },
+    "alt:excel:orig.rev.good[1]": {
+      "h": "348a295d9c96",
+      "t": "**大きな複雑なワークブックのために使い続ける人がいます。** 他の表計算アプリでは自分のファイルが遅くなったりクラッシュしたりしたと語る人もいます。"
+    },
+    "alt:excel:orig.rev.good[2]": {
+      "h": "a67beda07324",
+      "t": "**あなたが行くところならどこへでもついて行きます。** Windows、Mac、ウェブ、スマートフォン向けの Excel があります。"
+    },
+    "alt:excel:orig.rev.bad[0]": {
+      "h": "5625b292e327",
+      "t": "**Excel はコードを書き換えてしまうことがあります。** Excel for Mac は製品コードを日付に変えたり、先行ゼロを消したりします。私たちのシートでは、MAR1 が March 1 になり、00123 が 123 になりました。"
+    },
+    "alt:excel:orig.rev.bad[1]": {
+      "h": "64cc930cf198",
+      "t": "**デスクトップアプリは有料です。** Microsoft 365 Personal は月額 $9.99 です。ウェブ版の Excel は無料で使えます。"
+    },
+    "alt:excel:orig.rev.bad[2]": {
+      "h": "1d5aadfa54e3",
+      "t": "**Mac ではマクロが静かに失敗することがあります。** ある Excel ユーザーは、Windows では動いたワークブックが Mac ではマクロを実行せず、エラーも表示せずに開いたと述べています。"
+    },
+    "alt:excel:orig.rev.q[0].text": {
+      "h": "0d2c445c4069",
+      "t": "私自身は、個人の予算管理や、表形式データに対する仮説を検証するための素早い分析など、影響の小さい作業に使っています。"
+    },
+    "alt:excel:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "alt:excel:orig.rev.q[1].text": {
+      "h": "e070c082bad4",
+      "t": "Windows で完璧に動くワークブックが Mac で開くと、エラーも出ずに何も起きません。"
+    },
+    "alt:excel:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:excel:orig.rev.link": {
+      "h": "8f3d6cf47575",
+      "t": "Microsoft Excel にアクセス"
+    },
+    "alt:excel:orig.rev.qa[0].q": {
+      "h": "5b6e1bad5506",
+      "t": "Excel を無料で使えますか？"
+    },
+    "alt:excel:orig.rev.qa[0].a": {
+      "h": "f6351b354670",
+      "t": "はい。Excel はブラウザで無料で使えます。Microsoft 365 Personal には月額 $9.99 でデスクトップアプリが含まれます。"
+    },
+    "alt:excel:orig.rev.qa[0].sources[0]": {
+      "h": "af026a5b102f",
+      "t": "Microsoft のプランと料金"
+    },
+    "alt:excel:app:libreoffice.intro": {
+      "h": "2989334290ea",
+      "t": "無料のオフィススイート LibreOffice の表計算ソフトで、**Excel のマクロを実行しようとするこの中の唯一の無料アプリ**です。"
+    },
+    "alt:excel:app:libreoffice.slides[0].alt": {
+      "h": "64d67ebb7a01",
+      "t": "LibreOffice Calc で開いた同じ Project Planner ファイル"
+    },
+    "alt:excel:app:libreoffice.rev.intro": {
+      "h": "84c3ab31a755",
+      "t": "**必要な機能の多くはありますが、Excel で手が伸ぶ場所にはありません。** リボンになじめなかった方には、それが合うかもしれません。"
+    },
+    "alt:excel:app:libreoffice.rev.good[0]": {
+      "h": "01e1eed9c122",
+      "t": "**オフィススイート一式を無料で使えます。** 表計算ソフトの横にワープロとスライドがあります。"
+    },
+    "alt:excel:app:libreoffice.rev.good[1]": {
+      "h": "813cabb1a0e5",
+      "t": "**Excel のマクロを実行できるこの中の唯一の無料アプリです。** ただし、すべてではありません。"
+    },
+    "alt:excel:app:libreoffice.rev.good[2]": {
+      "h": "81f3b8975383",
+      "t": "**日付に変換しにくい傾向があります。** 私たちのテストでは、部品番号 1-2 は Calc では文字列のままでした。Excel for Mac と GenOffice Sheets は日付として扱いました。"
+    },
+    "alt:excel:app:libreoffice.rev.bad[0]": {
+      "h": "6e66719c94e0",
+      "t": "**20 件のワークブックのうち 7 件だけ**が私たちの編集を保持し、Calc と Excel の両方で正しく見えました。"
+    },
+    "alt:excel:app:libreoffice.rev.bad[1]": {
+      "h": "e3c19b2ce735",
+      "t": "**大きなシートでは遅くなることがあります。** 行数の多い Calc が遅く、クラッシュしやすいと感じた人もいます。"
+    },
+    "alt:excel:app:libreoffice.rev.bad[2]": {
+      "h": "227cd1dd4c6c",
+      "t": "**新しい種類のグラフが一部使えません。** 私たちのテストではパレート図が空白のままだったり、ファンネル図が斜めに表示されたりしました。"
+    },
+    "alt:excel:app:libreoffice.rev.q[0].text": {
+      "h": "998091e9d976",
+      "t": "私の場合、主に科学系の作業ですが、とてもうまく動きます。リボンにどうしてもなじめず、速度もずっと速いので、Calc の方がよいと感じています。"
+    },
+    "alt:excel:app:libreoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:excel:app:libreoffice.rev.q[1].text": {
+      "h": "9b58861202fe",
+      "t": "Calc は Excel の廉価版のようなものです。行数が多いと遅く、クラッシュしやすいと感じています。（Office は驚くほど堅牢です。）"
+    },
+    "alt:excel:app:libreoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:excel:app:libreoffice.rev.qa[0].q": {
+      "h": "9bfd2968d80c",
+      "t": "LibreOffice Calc に Excel のようなリボンを付けられますか？"
+    },
+    "alt:excel:app:libreoffice.rev.qa[0].a": {
+      "h": "1dd4a2420ac3",
+      "t": "かなり近づけられます。［表示］、続いて［ユーザーインターフェイス］を選び、［タブ付き］を選択します。ツールがタブに移動し、Microsoft Office とよく似た形になります。私たちの写真は標準ツールバーで撮影しています。"
+    },
+    "alt:excel:app:libreoffice.rev.qa[0].sources[0]": {
+      "h": "a56bffc9f126",
+      "t": "LibreOffice のレイアウトガイド"
+    },
+    "alt:excel:app:libreoffice.rev.qa[1].q": {
+      "h": "d78bb7a2ba15",
+      "t": "Excel のマクロは LibreOffice Calc で本当に動きますか？"
+    },
+    "alt:excel:app:libreoffice.rev.qa[1].a": {
+      "h": "a24300dd90d1",
+      "t": "**一部はできます。** LibreOffice は Excel のマクロ言語の一部をサポートすると述べており、何を実行できるかはセキュリティ設定によります。\n\nスクリプトが LibreOffice で変更して保存したワークブック 1 件では、マクロは残っていましたが、LibreOffice がファイルのその部分を書き換えていました。それらが Excel で依然として動くかどうかは確認していません。"
+    },
+    "alt:excel:app:libreoffice.rev.qa[1].sources[0]": {
+      "h": "b7a72b8b24d8",
+      "t": "Microsoft Office ファイルに関する LibreOffice"
+    },
+    "alt:excel:app:libreoffice.rev.qa[1].sources[1]": {
+      "h": "795519144991",
+      "t": "マクロのセキュリティに関する LibreOffice"
+    },
+    "alt:excel:app:libreoffice.rev.qa[2].q": {
+      "h": "5334debcdc0d",
+      "t": "LibreOffice Calc は Power Query の代わりになりますか？"
+    },
+    "alt:excel:app:libreoffice.rev.qa[2].a": {
+      "h": "b8f49e326ecb",
+      "t": "単純な作業であれば可能です。Data Provider はウェブページ、CSV ファイル、XML ファイルを取り込み、取り込んだ内容を分割、結合、並べ替えできます。Excel ワークブックにすでに含まれるクエリは実行できません。"
+    },
+    "alt:excel:app:libreoffice.rev.qa[2].sources[0]": {
+      "h": "5d8b40a3bb7c",
+      "t": "LibreOffice の Data Provider"
+    },
+    "alt:excel:app:libreoffice.rev.qa[3].q": {
+      "h": "3ab01fefb85e",
+      "t": "複数の人が1つの LibreOffice Calc ファイルを編集できますか？"
+    },
+    "alt:excel:app:libreoffice.rev.qa[3].a": {
+      "h": "913b922063bf",
+      "t": "はい。ただしリアルタイムではありません。全員がアクセスできるフォルダにファイルを置き、［ドキュメントの共有］をオンにすると、みんなが同じファイルを開きます。他の人の変更は保存したときにだけ表示され、2人が同じセルを変更した場合はどちらを残すか選択します。"
+    },
+    "alt:excel:app:libreoffice.rev.qa[3].sources[0]": {
+      "h": "fcb79649d10d",
+      "t": "表計算の共有に関する LibreOffice"
+    },
+    "alt:excel:app:gridcraft.intro": {
+      "h": "17a07d1a7a3c",
+      "t": "GridCraft は、Excel に似たレイアウトの無料オープンソース表計算ソフトです。**マクロを使う場合は Excel を使い続けてください。**"
+    },
+    "alt:excel:app:gridcraft.slides[0].alt": {
+      "h": "ba253aa2f50e",
+      "t": "架空の月別訪問数と売上の表を表示した GridCraft ウェブ版。セル B2 が 120 から 165 に変わり、その後 120 に戻ります。"
+    },
+    "alt:excel:app:gridcraft.slides[0].clip.alt": {
+      "h": "ba253aa2f50e",
+      "t": "架空の月別訪問数と売上の表を表示した GridCraft ウェブ版。セル B2 が 120 から 165 に変わり、その後 120 に戻ります。"
+    },
+    "alt:excel:app:gridcraft.slides[1].alt": {
+      "h": "a1c2fdb507c4",
+      "t": "架空の Month と Trips の表を表示した GridCraft のウェブ版。セル A1 と B1 が選択され、［塗りつぶしの色］で黄色を選ぶと見出し行が強調されます。その後［塗りつぶしなし］を選ぶと消えます。"
+    },
+    "alt:excel:app:gridcraft.slides[1].clip.alt": {
+      "h": "a1c2fdb507c4",
+      "t": "架空の Month と Trips の表を表示した GridCraft のウェブ版。セル A1 と B1 が選択され、［塗りつぶしの色］で黄色を選ぶと見出し行が強調されます。その後［塗りつぶしなし］を選ぶと消えます。"
+    },
+    "alt:excel:app:gridcraft.slides[2].alt": {
+      "h": "84fff51e4b12",
+      "t": "4つの地域の架空の売上を表示した GridCraft ウェブ版のピボットテーブル。Month を行から列に移動すると長いリストが月ごとの列を持つ小さな表に変わり、その後 Month は元に戻ります。"
+    },
+    "alt:excel:app:gridcraft.slides[2].clip.alt": {
+      "h": "84fff51e4b12",
+      "t": "4つの地域の架空の売上を表示した GridCraft ウェブ版のピボットテーブル。Month を行から列に移動すると長いリストが月ごとの列を持つ小さな表に変わり、その後 Month は元に戻ります。"
+    },
+    "alt:excel:app:gridcraft.slides[3].alt": {
+      "h": "7c8972bc667f",
+      "t": "GridCraft ウェブ版の架空の設備リスト。Item ID を EQ-101 から EQ-102 に変えると XLOOKUP の価格が 129 から 179 に更新され、価格セルを開くと数式が表示され、その後 EQ-101 に戻ります。"
+    },
+    "alt:excel:app:gridcraft.slides[3].clip.alt": {
+      "h": "7c8972bc667f",
+      "t": "GridCraft ウェブ版の架空の設備リスト。Item ID を EQ-101 から EQ-102 に変えると XLOOKUP の価格が 129 から 179 に更新され、価格セルを開くと数式が表示され、その後 EQ-101 に戻ります。"
+    },
+    "alt:excel:app:gridcraft.slides[4].alt": {
+      "h": "df5936c929c4",
+      "t": "8つの場所の鳥の観測数をまとめた表を表示した GridCraft。各行の末尾にその場所の合計があります。"
+    },
+    "alt:excel:app:gridcraft.rev.intro": {
+      "h": "eef3321d7b09",
+      "t": "**Excel を使っている方なら、リボン、数式バー、シートタブに見覚えがあるでしょう。** Get からインストールするバージョンはローカルで動作し、保存時にコピーをダウンロードします。"
+    },
+    "alt:excel:app:gridcraft.rev.good[0]": {
+      "h": "3e145777bacd",
+      "t": "**地域別や月別に売上を集計できます。** GridCraft for Mac の PivotTable は Excel と同じ合計を表示しました。GridCraft には Flash Fill と Forecast Sheet もあります。"
+    },
+    "alt:excel:app:gridcraft.rev.good[1]": {
+      "h": "191954397f3d",
+      "t": "**足りない機能を追加できます。** できあいの Mod を選ぶか、変更内容を説明してエージェントに作らせます。"
+    },
+    "alt:excel:app:gridcraft.rev.bad[0]": {
+      "h": "6d29e59d51da",
+      "t": "20 件すべてのワークブックが私たちの編集を保持しましたが、**両アプリで正しく見えたのは 6 件だけでした**。あるユーザーは、写真入りのワークブックで修復プロンプトを見たと述べています。"
+    },
+    "alt:excel:app:gridcraft.rev.bad[1]": {
+      "h": "616b88f02b0c",
+      "t": "**行を削除する前にフィルターを解除してください。** そうしないと、非表示の行も失うことがあります。あるユーザーは、GridCraft が保存確認なしで終了し、作業内容を失ったとも報告しています。"
+    },
+    "alt:excel:app:gridcraft.rev.bad[2]": {
+      "h": "e25b3c24c21d",
+      "t": "**保存が扱いにくい場合があります。** GridCraft 自身の Mac アプリでは、［名前を付けて保存］で XLSX を省いたり、アプリを閉じたりすることがあります。"
+    },
+    "alt:excel:app:gridcraft.rev.bad[3]": {
+      "h": "b2c5529921f1",
+      "t": "**Excel のマクロ、Power Query、リアルタイム共同編集はありません。** チームで1つのファイルを共同作業する場合は、このアプリ向きではありません。"
+    },
+    "alt:excel:app:gridcraft.rev.q[0].text": {
+      "h": "783e323325be",
+      "t": "とても速いアプリです。LibreOfficeよりずっと優れています"
+    },
+    "alt:excel:app:gridcraft.rev.q[0].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linuxアプリストアのレビュー、2026年"
+    },
+    "alt:excel:app:gridcraft.rev.q[1].text": {
+      "h": "085a1b87fbdc",
+      "t": "ファイルを保存できません。名前を付けて保存してデスクトップに保存しようとしても、まったく動きません。"
+    },
+    "alt:excel:app:gridcraft.rev.q[1].source": {
+      "h": "b614fb25ce7a",
+      "t": "GitHub、2026年、CSV ファイルについて"
+    },
+    "alt:excel:app:gridcraft.rev.q[2].text": {
+      "h": "c603babde309",
+      "t": "Ubuntu 26.04。アプリを開くと画面が真っ黒になり、そのまま何も起きません。"
+    },
+    "alt:excel:app:gridcraft.rev.q[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linuxアプリストアのレビュー、2026年"
+    },
+    "alt:excel:app:gridcraft.rev.q[3].text": {
+      "h": "c33d8bf821f3",
+      "t": "私は常にイタリア語でスプレッドシートを使うのですが、残念ながらここでは好きになれません。英語の数式の知識が0だからです …"
+    },
+    "alt:excel:app:gridcraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].q": {
+      "h": "35075892de25",
+      "t": "自分のフォントは GridCraft に表示されますか？"
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].a": {
+      "h": "804f079841e1",
+      "t": "まだかもしれません。Windows と Linux の人々は、インストールしたフォントの数が何であっても、フォント一覧には一般的なフォントの短いセットしか表示されないと述べています。"
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].sources[0]": {
+      "h": "43c4e94b4507",
+      "t": "Windows での報告"
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].sources[1]": {
+      "h": "30e4d1db191e",
+      "t": "Linux での報告"
+    },
+    "alt:excel:app:gridcraft.rev.qa[0].sources[2]": {
+      "h": "ab5557fdc08b",
+      "t": "GridCraft の既知の問題"
+    },
+    "alt:excel:app:gridcraft.rev.qa[1].q": {
+      "h": "a6dda7b11c3e",
+      "t": "GridCraft はファイル内のマクロを保持しますか？"
+    },
+    "alt:excel:app:gridcraft.rev.qa[1].a": {
+      "h": "ba89a22ceb7d",
+      "t": "Web エディターは私たちの計算ツールを .xlsx ファイルとして保存しましたが、**マクロは含まれていませんでした**。\n\nコマンドラインツールは編集できたファイルではマクロを保持しましたが、保護されたシートを拒否しました。デスクトップウィンドウは確認しておらず、保存したマクロを Excel で実行してもいません。"
+    },
+    "alt:excel:app:gridcraft.rev.qa[1].sources[0]": {
+      "h": "fd6ca4e3ae53",
+      "t": "GridCraft のファイル形式に関する注記"
+    },
+    "alt:excel:app:gridcraft.rev.qa[2].q": {
+      "h": "dc46c9c5ba0f",
+      "t": "GridCraft で保存すると Excel のどの機能が失われますか？"
+    },
+    "alt:excel:app:gridcraft.rev.qa[2].a": {
+      "h": "c2a4f4dc7ea8",
+      "t": "**GridCraft は保存時にスライサーとタイムラインを落とします。** 一部のカラースケール、アイコンセット、データバー設定、チャート設定も落とすことがあります。\n\nPower Pivot データを保持するファイルもありますが、GridCraft では編集も更新もできません。"
+    },
+    "alt:excel:app:gridcraft.rev.qa[2].sources[0]": {
+      "h": "021f8f355112",
+      "t": "GridCraft の不足機能一覧"
+    },
+    "alt:excel:app:gridcraft.rev.qa[2].sources[1]": {
+      "h": "dea28485e46c",
+      "t": "ファイル形式に関する注記"
+    },
+    "alt:excel:app:gridcraft.rev.qa[3].q": {
+      "h": "687231ca857f",
+      "t": "GridCraft は古い XLS ファイルやパスワード付きファイルを開けますか？"
+    },
+    "alt:excel:app:gridcraft.rev.qa[3].a": {
+      "h": "c4b5e36505f8",
+      "t": "**保存したコピーからはパスワードが削除されます。**パスワードで保護された XLSX ファイルは開けますが、コピーを再度保護する必要があります。\n\n古い XLS ファイルは、グラフ、画像、コメントなしで開き、XLSX として保存されます。"
+    },
+    "alt:excel:app:gridcraft.rev.qa[3].sources[0]": {
+      "h": "fd6ca4e3ae53",
+      "t": "GridCraft のファイル形式に関する注記"
+    },
+    "alt:excel:app:genoffice.intro": {
+      "h": "58f4536969ea",
+      "t": "Genspark の無料オフィススイート GenOffice の表計算ソフトで、**すべてのドキュメントの横に AI エージェントを備えています**。"
+    },
+    "alt:excel:app:genoffice.slides[0].alt": {
+      "h": "7fe6ea88ae77",
+      "t": "GenOffice Sheets で開いた、グラフとデータバー付きの売上ダッシュボード"
+    },
+    "alt:excel:app:genoffice.rev.intro": {
+      "h": "0c3b56e8f2e0",
+      "t": "GenOffice Sheets は、見慣れた Excel レイアウトと AI アシスタントを組み合わせています。発売から数か月しか経っていません。"
+    },
+    "alt:excel:app:genoffice.rev.good[0]": {
+      "h": "fd9db1234f11",
+      "t": "**保存してもマクロはそのまま残ります**。GenOffice Sheets では実行できませんが。"
+    },
+    "alt:excel:app:genoffice.rev.good[1]": {
+      "h": "4ea8b853e217",
+      "t": "**CSV ファイル内のコードには慎重です。** 1-2 はそのままで、00123 はゼロを保持しました。入力する場合は異なります。1-2 は日付になり、00123 はゼロを失います。"
+    },
+    "alt:excel:app:genoffice.rev.bad[0]": {
+      "h": "1342fd87ad41",
+      "t": "保存したコピーの大半は Excel に戻すと正しく見えましたが、**GenOffice Sheets 自身で正しく見えたのは半分未満でした**。"
+    },
+    "alt:excel:app:genoffice.rev.bad[1]": {
+      "h": "84e51c22b020",
+      "t": "**デザインされたワークブックは画面で読みにくい場合があります。** 一部のテンプレートでは黒い領域が GenOffice Sheets でテキストを隠しましたが、色は保存コピーに残っていました。"
+    },
+    "alt:excel:app:genoffice.rev.bad[2]": {
+      "h": "8295a47a0e13",
+      "t": "**マクロの実行、Power Query の更新、複数人の同時編集はできません。** 2026年12月、そのチームはリアルタイム共同編集はロードマップにないと述べました。"
+    },
+    "alt:excel:app:genoffice.rev.q[0].text": {
+      "h": "74fccb90f676",
+      "t": "Excel はタブ区切りや UTF-8 の CSV ファイルを一度に開けませんが、GenOffice は形式を自動で判別し、初回で綺麗に開きます。私にとって大きなプラスです。"
+    },
+    "alt:excel:app:genoffice.rev.q[0].source": {
+      "h": "3ef195db51d5",
+      "t": "note.com、2026年、日本語から翻訳"
+    },
+    "alt:excel:app:genoffice.rev.q[1].text": {
+      "h": "9dc9ac5f9d9f",
+      "t": "正直に言うと、棒グラフが間違って出てきました。枠は引き継がれましたが、私のファイルではグラフが小さなサイズにつぶれてしまいました。"
+    },
+    "alt:excel:app:genoffice.rev.q[1].source": {
+      "h": "3ef195db51d5",
+      "t": "note.com、2026年、日本語から翻訳"
+    },
+    "alt:excel:app:genoffice.rev.qa[0].q": {
+      "h": "7af1665d4c96",
+      "t": "GenOffice Sheets の AI エージェントは有料ですか？"
+    },
+    "alt:excel:app:genoffice.rev.qa[0].a": {
+      "h": "ea54ddbcfaa6",
+      "t": "アプリは無料ですが、AI は有料の場合があります。Genspark でサインインするとそのクレジットを使い、OpenAI や Google のような企業の有料アカウントを API キーというコードで接続することもできます。自分のコンピュータで動くモデルを接続することもできます。いずれがなくても表計算ソフトは機能します。"
+    },
+    "alt:excel:app:genoffice.rev.qa[0].sources[0]": {
+      "h": "561085927273",
+      "t": "GitHub 上の GenOffice"
+    },
+    "alt:excel:app:genoffice.rev.qa[1].q": {
+      "h": "03020cbaa373",
+      "t": "GenOffice Sheets のグラフは Excel のものにどれほど近いですか？"
+    },
+    "alt:excel:app:genoffice.rev.qa[1].a": {
+      "h": "178db0b342b3",
+      "t": "**通常のグラフは Excel で編集できます。** GenOffice Sheets では表示が変わることがあり、第2軸、近似曲線、3D 効果が表示されない場合があります。テストでは Pareto chart が空白で表示されました。"
+    },
+    "alt:excel:app:genoffice.rev.qa[1].sources[0]": {
+      "h": "6f03617dcb22",
+      "t": "GenOffice Sheets がサポートするもの"
+    },
+    "alt:excel:app:genoffice.rev.qa[2].q": {
+      "h": "08eb2ac5f43f",
+      "t": "GenOffice Sheets を使うとワークブックはコンピュータの外に出ますか？"
+    },
+    "alt:excel:app:genoffice.rev.qa[2].a": {
+      "h": "7c47ec313af2",
+      "t": "開く、編集する、保存するだけでは出ません。すべてあなたのコンピュータ上で行われます。AI を使うと、リクエストと必要なセルが選んだ AI サービスに送られます。AI にセルを隠したり、自分のコンピュータで動くモデルを接続したりできます。アプリは［設定］でオフにしない限り、利用統計も送ります。GenOffice によれば、それにファイル名や内容が含まれることは決してありません。"
+    },
+    "alt:excel:app:genoffice.rev.qa[2].sources[0]": {
+      "h": "cbc14dfd87f7",
+      "t": "GenOffice のプライバシーページ"
+    },
+    "alt:excel:app:genoffice.rev.qa[2].sources[1]": {
+      "h": "561085927273",
+      "t": "GitHub 上の GenOffice"
+    },
+    "alt:excel:app:univer.intro": {
+      "h": "e8ff728e91f3",
+      "t": "開発者は Univer Sheets を Web アプリに無料で組み込めます。**Excel ファイルの開閉には追加料金がかかります。**"
+    },
+    "alt:excel:app:univer.slides[0].alt": {
+      "h": "351d46e28291",
+      "t": "8つの場所の鳥の観測表と、各行を合計する数式を表示した Univer Sheets"
+    },
+    "alt:excel:app:univer.slides[0].caption": {
+      "h": "69e01ea5424c",
+      "t": "Apps & Mods 版は少し異なる見た目です。"
+    },
+    "alt:excel:app:univer.rev.intro": {
+      "h": "f2af53cecc6e",
+      "t": "Univer Sheets は**主に開発者向けの部品**です。開発者はそのコードを自分の製品に組み込めます。Agent-Native のバージョンは独立したアプリとして動きます。"
+    },
+    "alt:excel:app:univer.rev.good[0]": {
+      "h": "36db4dc9c3ba",
+      "t": "**自分の製品に合わせて形を変えられます。** プラグインを書く、Mod を追加する、ソースを変更する、といった方法があります。"
+    },
+    "alt:excel:app:univer.rev.good[1]": {
+      "h": "ffb53ddd8bba",
+      "t": "**日常のツールが組み込まれています。** Univer は無料版に数式、並べ替え、フィルターを挙げています。無料の Mod により、グループごとの一回限りの集計を追加できます。"
+    },
+    "alt:excel:app:univer.rev.bad[0]": {
+      "h": "1580b8996a70",
+      "t": "**Excel ファイルとグラフは追加料金がかかります。** Univer は Excel ファイルの開閉とグラフ作成を、完成品における有料機能として挙げています。"
+    },
+    "alt:excel:app:univer.rev.bad[1]": {
+      "h": "b32a94276b60",
+      "t": "**セットアップに忍耐が必要なことがあります。** 使いづらいと感じ、よりよいドキュメントを求めた開発者もいました。"
+    },
+    "alt:excel:app:univer.rev.q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "私の経験では、非常に強力ですが、ボイラープレートの多さ、ドキュメントの不足、中国市場向けに主に開発されているようだという点のために、かなり使いづらかったです。"
+    },
+    "alt:excel:app:univer.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:excel:app:univer.rev.qa[0].q": {
+      "h": "c176a570fd11",
+      "t": "コードを書かずに Univer Sheets を使えますか？"
+    },
+    "alt:excel:app:univer.rev.qa[0].a": {
+      "h": "a8ea7b1c111a",
+      "t": "はい。Agent-Native バージョンは通常のアプリとして開き、各編集を Mac に保存します。ゼロから始めるシートに向いています。"
+    },
+    "alt:excel:app:univer.rev.qa[0].sources[0]": {
+      "h": "c3b9c15d1592",
+      "t": "［アプリと Mod］の Univer Sheets"
+    },
+    "alt:excel:app:univer.rev.qa[1].q": {
+      "h": "88f63d22468f",
+      "t": "Univer の有料版で何が追加されますか？"
+    },
+    "alt:excel:app:univer.rev.qa[1].a": {
+      "h": "b6db763efa2d",
+      "t": "Excel ファイル、グラフ、印刷、他の人とのリアルタイム編集です。月額 $99 から始まります。構築中はすべて無料で試せます。リアルタイム編集の接続は最大3件、透かしなしエクスポートは月10件までです。実製品で有料部分を使う場合にのみライセンスが必要になります。"
+    },
+    "alt:excel:app:univer.rev.qa[1].sources[0]": {
+      "h": "72ec454057a4",
+      "t": "Univer の料金"
+    },
+    "alt:excel:out:libreoffice.action": {
+      "h": "d3a99680ea77",
+      "t": "LibreOffice Calc にアクセス"
+    },
+    "alt:excel:out:genoffice.action": {
+      "h": "561085927273",
+      "t": "GitHub 上の GenOffice"
+    },
+    "alt:excel:compat.heading": {
+      "h": "ba80d71154cd",
+      "t": "Excel ファイルは往復しても残りますか？"
+    },
+    "alt:excel:compat.body": {
+      "h": "cc232760a2bd",
+      "t": "Univer は Excel インポートと書き出しを有料機能として挙げるため、この表には含まれていません。"
+    },
+    "alt:excel:compat.evidence": {
+      "h": "ebd1e6845907",
+      "t": "Univer の有料版で追加されるもの"
+    },
+    "alt:excel:compat.table.caption": {
+      "h": "de9b20262eed",
+      "t": "各数値は、20 件のワークブックのうちそのチェックに合格した件数を数えています。"
+    },
+    "alt:excel:compat.table.col[0]": {
+      "h": "530928c6328b",
+      "t": "Excel で開き、編集が保持されたもの"
+    },
+    "alt:excel:compat.table.col[1]": {
+      "h": "0512afe64736",
+      "t": "コピーが Excel で正しく見えるもの"
+    },
+    "alt:excel:compat.table.col[2]": {
+      "h": "3524d2e2504b",
+      "t": "アプリでも正しく見えるもの"
+    },
+    "alt:excel:compat.table.col[3]": {
+      "h": "dbb9970405d2",
+      "t": "保存方法"
+    },
+    "alt:excel:compat.table.row[0].c[3]": {
+      "h": "102acc10e67a",
+      "t": "スクリプト"
+    },
+    "alt:excel:compat.table.row[1].c[3]": {
+      "h": "10830b560982",
+      "t": "ウェブ版"
+    },
+    "alt:excel:compat.table.row[2].c[3]": {
+      "h": "b616e6d25c75",
+      "t": "コマンドラインツール"
+    },
+    "alt:excel:cred[0].text": {
+      "h": "ca0584aff9a2",
+      "t": "Excel テンプレート：Microsoft"
+    },
+    "orig:excel:plans": {
+      "h": "20a08142575a",
+      "t": "Microsoft 365 Personal の料金は月額 $9.99、または年額 $99.99 です。**Excel on the web は無料です。** 2026年12月に確認。"
+    },
+    "orig:excel:guideLink": {
+      "h": "66c77e2f27a5",
+      "t": "Excelの代替アプリを比較"
+    },
+    "orig:excel:win.alt": {
+      "h": "43e8eb2d0bd8",
+      "t": "Microsoft Excelで開いた、3つのグラフとデータバーがある売上ダッシュボード"
+    },
+    "orig:excel:slides[0].alt": {
+      "h": "715fb0dbb876",
+      "t": "Microsoft Excelで開いた、Microsoftの Project Planner テンプレート"
+    },
+    "orig:excel:perf.summary": {
+      "h": "df7001cf8c6e",
+      "t": "**GridCraft と Calc は大きなワークブックの並べ替えを Excel よりはるかに早く行いました。** Calc は再計算とフィルターでも最速でした。\n\nExcel はワークブックの保存と PivotTable の更新で最速でした。"
+    },
+    "orig:excel:perf.scope": {
+      "h": "4f06e3783db3",
+      "t": "同じ M4 Max で Excel、LibreOffice Calc、GridCraft の処理時間を計測しました。"
+    },
+    "orig:excel:perf.method": {
+      "h": "55ea758c12af",
+      "t": "評価対象は5つの作業です。再計算、フィルター、並べ替え、ピボットテーブルの更新、保存です。各作業は3回以上実行し、中央値を最速アプリの結果と比較します。どのアプリでも1秒未満で終わる作業は除外し、最速アプリとの差が0.1秒以内なら満点とします。それを超えた分の待ち時間だけを評価します。この小さな差を考慮するルールは、今回の計測結果を見て決めました。このルールがなければ、ExcelはD、LibreOffice CalcはCになります。GridCraftは引き続きDです。5つの比率の幾何平均を取り、その値で100を割ってスコアを算出します。つまり、スコアが低いほど今回の最速アプリより遅いという意味で、使いにくいという意味ではありません。各アプリの起動とブックを開く時間も計測しましたが、アプリごとにウィンドウのサイズが異なったため、評価には含めていません。残りの5つの作業では、すべてのウィンドウを同じサイズにしました。12月23日までは、起動とブックを開く時間も評価に含めていました。除外したことで、Excelのスコアは63.9から58.4に、GridCraftは34.3から29.0に、LibreOffice Calcは75.7から77.0に変わりました。いずれも評価は変わりませんでした。各操作はスクリプトで実行しました。Excelは別のプログラムから AppleScript 経由で、LibreOffice Calc はアプリ内で動くマクロ経由で、GridCraft は専用の制御ポート経由です。それぞれの方法に固有の遅延があるため、セルを選択するだけの操作にかかった時間を計測して差し引きました。Excelは0.07秒、LibreOffice Calcは0.05秒、GridCraftは0.04秒です。保存では、操作の応答が返るまでの時間を差し引きました。Excelは0.03秒、残りの2つはほぼ0秒です。レートは手入力でも変更しました。各アプリの中央値は、スクリプトでの計測値との差が12%以内でした。他の作業はこの方法では確認していません。"
+    },
+    "orig:excel:perf.limits": {
+      "h": "a1bb2db03642",
+      "t": "起動とブックを開く時間を計測する前に、各アプリを終了しました。この作業は、最初のセル画面が表示され、アプリが最終行についての質問に答えられる状態になった時点で終了としました。ピボットテーブルは、完成した表が画面に表示された時点で終了です。どちらも保存した画像を使いました。作業完了後も Excel のスクロールバーや macOS の通知で画面が変わり続けたためです。比較では、見分けにくい差、Excelのスクロールバーが表示される帯状の部分、通知が表示される画面部分を除外しています。再計算、フィルター、並べ替えは、セルの最後の変更が完了した時点で終了としました。保存は、操作の応答が返り、ファイルの変更が止まった時点で終了です。起動とブックを開く作業は4回、ピボットテーブルは3回、いずれも夜に実施しました。他の作業は5回で、午後に4回、夜に1回です。時間には大きなばらつきが出たものもあります。Excelの再計算は、最速で0.48秒、最遅で0.85秒でした。LibreOffice Calc の評価がBになったのは約2ポイント差で、どの1回分を除外しても評価は変わりません。1台のMacで非常に大きなブックを1つ使ってテストしたため、小さなファイルでは差がほとんど出ない可能性があります。Excelは AutoSave をオフにし、Adobe の Acrobat アドインを読み込んだ状態で実行しました。このアドインが速度に影響したかは測定していません。ファイルの互換性は、より新しい LibreOffice 26.8.4 で確認しました。各手順の前後で操作対象のアプリを確認しましたが、手順の途中では確認していません。"
+    },
+    "orig:excel:perf.evidence": {
+      "h": "97e9f32ec85e",
+      "t": "テストの詳細と測定結果"
+    },
+    "orig:excel:perf.short[af5abd4a9845]": {
+      "h": "bcad85e7033f",
+      "t": "起動とブックを開く（評価対象外）"
+    },
+    "orig:excel:perf.short[d55cafa9ee32]": {
+      "h": "071b97585777",
+      "t": "再計算"
+    },
+    "orig:excel:perf.short[9c6136bf73b2]": {
+      "h": "638e249f4a15",
+      "t": "フィルター"
+    },
+    "orig:excel:perf.short[19c9fa319d6c]": {
+      "h": "bec69036aa27",
+      "t": "並べ替え"
+    },
+    "orig:excel:perf.short[a49b05cacda1]": {
+      "h": "623d606d5a83",
+      "t": "ピボットテーブル"
+    },
+    "orig:excel:perf.short[f12cc7f317d6]": {
+      "h": "1509f561f241",
+      "t": "保存"
+    },
+    "orig:excel:st:project-planner.heading": {
+      "h": "a188a7e19d18",
+      "t": "Excelのブックは同じ見た目で表示されますか？"
+    },
+    "orig:excel:st:project-planner.body": {
+      "h": "089d2e505aad",
+      "t": "**進捗バーが変わったり消えたりすることがあります。** Microsoft の Project Planner では、Calc は進捗バーを保持しましたが、縞模様のものを塗りつぶしました。\n\nGenOffice Sheets は数値を保持しましたが、すべてのバーを失い、期間セレクターは黒くなりました。コマンドラインツールで保存したコピーの大半は Excel で正しく見えました。"
+    },
+    "orig:excel:st:project-planner.img[0].alt": {
+      "h": "bd913c8b50ae",
+      "t": "GenOffice Sheetsで開いた同じファイル。タスク番号は表示されていますがバーはなく、期間が表示されるはずの場所が黒いボックスになっています"
+    },
+    "orig:excel:st:project-planner.credit[0]": {
+      "h": "021cd4f27a23",
+      "t": "テンプレート: Microsoft"
+    },
+    "orig:excel:st:sales-dashboard.heading": {
+      "h": "c8531357a7dc",
+      "t": "グラフは正しく表示されますか？"
+    },
+    "orig:excel:st:sales-dashboard.body": {
+      "h": "1a0264b31cae",
+      "t": "**GenOffice Sheets では、ダッシュボードの棒グラフ、折れ線グラフ、円グラフが保持されました。** 合計の背景の網掛けも残りましたが、小さな傾向線は平坦になり、各地域の進捗がわからなくなりました。\n\n**あまり一般的でないグラフは、さらに確認が必要です。** パレート図は Calc と GenOffice Sheets で空白のままになり、ファネルチャートは Calc で傾いて表示されました。\n\nGridCraft では、誤差範囲を追加したり、軸の開始位置と終了位置を設定したりできないと案内されています。"
+    },
+    "orig:excel:st:sales-dashboard.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "出典: "
+    },
+    "orig:excel:st:sales-dashboard.credit[1]": {
+      "h": "b7a55aaab484",
+      "t": "GenOffice Sheets の対応機能"
+    },
+    "orig:excel:st:sales-dashboard.credit[2]": {
+      "h": "6201111b83a0",
+      "t": " および "
+    },
+    "orig:excel:st:sales-dashboard.credit[3]": {
+      "h": "c4a6000a1c30",
+      "t": "GridCraft のグラフに関するドキュメント"
+    },
+    "orig:excel:st:pivottable-totals.heading": {
+      "h": "adcac699d696",
+      "t": "ピボットテーブルも作成できますか？"
+    },
+    "orig:excel:st:pivottable-totals.body": {
+      "h": "19d19257727c",
+      "t": "**GridCraft は Mac で Excel の地域別・月別売上合計と一致しました。** 画像は Get がインストールする Web エディターを示しています。\n\nExcel は日付を自動でグループ化しました。GridCraft では、日付を Columns に移動し、Group by Months を選んでください。\n\n私たちの Mac PivotTable は Excel では数値を保持しましたが、**ドル記号を失いました**。\n\nCalc は私たちの PivotTable を更新しました。12 月 22 日、GenOffice Sheets は 120,000 行のワークブックを完全に読み込むには大きすぎるため、更新を拒否しました。\n\nUniver の無料 Quick pivot mod は 1 回限りの要約を作ります。"
+    },
+    "orig:excel:st:pivottable-totals.img[0].alt": {
+      "h": "0503b3f38118",
+      "t": "Excelのピボットテーブル。地域別、月別に売上を集計し、総計は $147,567"
+    },
+    "orig:excel:st:pivottable-totals.img[1].alt": {
+      "h": "645992b16433",
+      "t": "GridCraftのウェブ版で開いた同じピボットテーブル。総計は同じく $147,567"
+    },
+    "cmp:excel:gridIntro": {
+      "h": "cec3d1202305",
+      "t": "日常的な作業なら、5つのうち4つで数式、フィルター、Excel ファイル、一般的なグラフといった基本機能を使えます。**マクロ、Power Query、複数人でのブック編集が必要な場合は Excel が優れています。**"
+    },
+    "cmp:excel:takeaway": {
+      "h": "9da7564ec092",
+      "t": "**自分で管理するスプレッドシートについては LibreOffice Calc が当方一覧の Excel 機能を最もカバーします**。身近なコントロールが重要な場合は GridCraft を選んでください。\n\n**共有ワークブック、マクロ、Power Query については Excel を使い続けてください。** 別のエディターで正しく見えるコピーも、同僚が Excel で開くと変わる場合があります。"
+    },
+    "cmp:excel:method": {
+      "h": "ac89a3ab6a8b",
+      "t": "アプリごとの20ファイル中、Calc では7件、GridCraft では6件、GenOffice Sheets では8件が編集を保持し両アプリで正しく見えました。GenOffice Sheets 自体で正しく見えたのは9件でした。Univer Sheets の画像は当方テストページを示します。Apps & Mods 版は少し異なる見た目です。Univer の無料ウェブ版1.6.3 で TEXTSPLIT を確認しました。\n\nGridCraft のコマンドラインツールは編集可能な .xlsm ファイル6件すべてでマクロを保持し、シートが保護されていたため7件目を拒否しました。PivotTable の画像はウェブエディターの GridCraft 0.20.0 を示します。これら20ファイルについては GenOffice Sheets のコマンドラインツールでコピーを保存しました。\n\nExcelは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。\n\nHomebrew は確認した12か月それぞれで Mac 向け Excel の新バージョンを挙げています。\n\n機能は各プロジェクトのドキュメントとアプリ使用から取得します。ブラウザー内スクリプトで Univer Sheets 1.6.3 の数式、並べ替え、フィルタを確認しました。2026年12月24日に Excel 16.118 と Univer Sheets 1.6.3 で日付、通貨、色、罫線の書式を設定しました。Excel と GenOffice Sheets 0.15.259 の印刷選択も印刷せずに見ました。Chrome では GridCraft が選択範囲印刷、横向き、1ページへのシート収納ができました。Agent-Native では PDF が Preview で開きましたが、空カラムまで広がったテキストが切り取られる場合がありました。GridCraft 0.20.0、LibreOffice Calc 26.8.4、GenOffice Sheets、Univer Sheets ではテーブルの下に新しい行を入力しました。GenOffice Sheets では2条件での検索と合計を試し、Univer Sheets では CSV ファイルを開く方法やカラム分割を探しました。スコアはアプリがカバーする一覧の割合であり、部分的対応は半分として数えます。A は90以上、B は75以上、C は50以上です。Univer Sheets の Features 評価は D から C に上がりました。これは製作者が有料商用版で販売する機能に半点を与えるようになったためです。無料版は変わっていません。\n\n第1ラウンド後に元の20ワークブックのうち2件を置換しました。結果を見ていない人物が新しいものを選び、すべてのアプリが同じ2件を受け取りました。20件中2件はソフトウェアライブラリが自身のテスト用に保持するサンプルファイルです。10件は発行者自身のウェブサイトから取得しました。8件は他者の公開コレクションのテンプレートであり、製作者はファイル自体からしか分かりません。GridCraft、LibreOffice Calc、GenOffice Sheets は他の人が公開したワークブック20件からファイル評価を持ちます。GridCraft の Development 評価は完全な月1か月、GenOffice Sheets は3か月を対象とします。\n\n製作者の無料パッケージから Univer Sheets 1.6.3 を組み立て、すべてのメニューを開きました。そこには Excel ファイルを開いたり保存したりするものはありません。4つの小さい矢印を見逃したため、2回の実行で確認しました。キーボードショートカット、サイドパネル、シートへのファイルドロップは試していません。Get でインストールする版には無料部品がさらに4つあります。その版では Excel ファイルを試していませんが、製作者が同じバージョンで公開するコードを検索し、Excel ファイルを開いたり保存したりする方法は見つかりませんでした。\n\n各ワークブックで1セルを変更し、GridCraft ウェブ版、LibreOffice Calc 内スクリプト、GenOffice Sheets コマンドラインツールでコピーを保存しました。各コピーを Excel for Mac で開きました。修復なしに開けて編集を保持したコピー、Excel でも正しく見えたコピー、両アプリで正しく見えたコピーを数えました。最初の画面で値、数値書式、色、チャート、画像を確認しました。合格したすべてのワークブックについては、図を持つ各シートもアプリ内と Excel の保存コピーの両方で見ました。部分を失った図は欠陥として数えました。GridCraft と LibreOffice Calc で合格した1件のワークブックでは、画像の底辺と右側がアプリウィンドウの外にありました。保存コピーでは完全でした。小さな間隔変更、異なるフォント、欠けた太字は許容しました。少なくとも2つの AI モデルが、どのアプリか知らされずに各画像を判定しました。意見が食い違い、結果が変わりうる場合は、回答を見ずに別の読み手が見て、少なくとも1回は以前の読み手と同じモデルを使いました。その読み手の回答がいつも決め手になるとは限りませんでした。数件では最終決定を自分で行うか画像を計測しました。画像が引き伸ばされて見えた場合は Excel 版と比較して計測しました。画像は高さに対して Excel より少なくとも20%広いか狭い場合、3アプリすべてで不合格としました。LibreOffice Calc が保存したワークブック2件では、AI 読み手4人のうち3人がコピーを承認しました。画像が明らかに引き伸ばされていたため両方とも不合格と数えました。正確な引き伸ばし上限は、それらの読み取り後に設定しました。その2件のうち1件の結果を決めることがすでに分かっていたときです。GridCraft ワークブック1件では AI 読み手5人のうち3人がコピーを承認しました。青い矢印が黒に変わったため不合格と数えました。当方ルールはすべての色が同じでなければならないというものでした。件数がドルとして表示されるのを見た後、ワークブック全体で数値書式を確認し、その変更を不合格と数えました。\n\nマクロについては GridCraft と GenOffice Sheets のコマンドラインツールを使い公開ワークブックのセルを変更し、その後内部のマクロコードが同一であるか確認しました。LibreOffice Calc はそのようなワークブック1件を保存しました。マクロは保持しましたが、マクロを保持するファイル部分を書き直しました。その後マクロを実行することはしませんでした。PivotTable と XLOOKUP を確認し、GridCraft Mac アプリで速度を計測しました。\n\n速度については、120,000行のワークブック1件で6作業を、Excel、GridCraft、LibreOffice Calc の Mac アプリで計測しました。そのうち5件が評価に数えます。スクリプトがすべてのコマンドを与え、各アプリのコマンド到達時間は差し引きました。再計算、フィルタ、並べ替え、保存の4ラウンドは2026年12月22日午後に実行され、5つ目はその夜に実行されました。Mac は午後に他の作業で忙しかったですが、事前に設定した上限内でした。ワークブック付きでのアプリ起動と PivotTable 更新はその夜に計測しました。起動を計測する前にすべてのアプリを閉じました。Performance セクションは各作業の終了位置と評価の仕組みを示します。GenOffice Sheets は Linux で Calc に対して別途計測しました。Univer Sheets は計測しませんでした。\n\n日付付きアプリリリースのある完全な月の割合を直近12か月まで数えます。完全な記録が必要です。完全な月が6か月未満のアプリには、初回リリース後少なくとも2週間空けた公開更新2件も必要です。LibreOffice Calc と Univer Sheets は所属プロジェクトを通じて数えます。チャートはコード変更を示し、スコアには影響しません。\n\n各アプリのユーザーフィードバック出典はレポートとともに一覧されています。評価は肯定的な割合であり、混合レポートは半分として数えます。Excel iPhone および iPad アプリのレビューは数えません。人々は問題を報告するために GitHub を使うため、そこでの発言は引用に現れる場合がありますが、評価には決して数えません。"
+    },
+    "cmp:excel:row:cell-formulas.note": {
+      "h": "10ae8a6f1789",
+      "t": "5つすべてに表計算の数式が含まれます。GridCraft の Mac アプリでは、XLOOKUP が Excel と同じ価格を見つけました。Univer Sheets では小さなリストの9つの数式が正しい答えを出しました。"
+    },
+    "cmp:excel:row:format-cells.note": {
+      "h": "44fcd60611da",
+      "t": "5つすべてが数値、日付、通貨を書式設定し、セルの色と罫線を設定できます。"
+    },
+    "cmp:excel:row:sorting-and-filtering.note": {
+      "h": "0dee537dbc9d",
+      "t": "すべてのアプリが列を並べ替え、表を行に絞れます。GridCraft では、行を削除する前にフィルターを解除してください。Univer Sheets では、フィルターされた行を削除しても非表示の行は影響を受けませんでした。"
+    },
+    "cmp:excel:row:freeze-panes.note": {
+      "h": "9b04cf2f9761",
+      "t": "5つすべてが、スクロール中も見出し行と最初の列を画面に保ちます。"
+    },
+    "cmp:excel:row:several-sheets.note": {
+      "h": "1be0bb213472",
+      "t": "5つすべてでシートを追加、移動、コピーでき、数式は別のシートから読み取れます。"
+    },
+    "cmp:excel:row:conditional-formatting.note": {
+      "h": "a92b17e283d4",
+      "t": "「100より大きい」のようなルールを設定すると、一致するセルの色が5つすべてで変わります。"
+    },
+    "cmp:excel:row:charts-that-follow-your-data.note": {
+      "h": "1af10a0ea235",
+      "t": "日常的なグラフは、Univer Sheets の無料版を除くすべてで機能します。メーカーはグラフを有料の商用版で販売しています。特殊な種類はより難しくなります。GridCraft のドキュメントにはエラーバーのサポートが挙がっていません。私たちのテストでは、パレート図が LibreOffice Calc と GenOffice Sheets で空白のままでした。GenOffice Sheets は第2軸や近似曲線 のような詳細も省きます。"
+    },
+    "cmp:excel:row:print-sheet.note": {
+      "h": "605ae7f326ba",
+      "t": "Microsoft Excel、LibreOffice Calc、GenOffice Sheets では印刷範囲、向き、縮尺を選べます。GridCraft は空の隣接カラムに広がったテキストを切り取れます。まずテキストを含むカラムを広げてください。Agent-Native では Print で PDF が開きます。PDF ビューアーから印刷してください。Univer Sheets の印刷は有料版のみです。"
+    },
+    "cmp:excel:row:lookups.note": {
+      "h": "53918515f0a1",
+      "t": "5つすべてが、製品名に対する価格のように、別のリストで完全一致を見つけられます。GenOffice Sheets では VLOOKUP と XLOOKUP が2つ目のシートから正しい答えを出しました。"
+    },
+    "cmp:excel:row:conditional-totals.note": {
+      "h": "9e6a9ec5bed0",
+      "t": "5つすべてに SUMIFS、COUNTIFS、AVERAGEIFS があります。GenOffice Sheets で2条件で試しましたが、結果は正しいものでした。"
+    },
+    "cmp:excel:row:csv.note": {
+      "h": "405a45f75aee",
+      "t": "Excel、LibreOffice Calc、GridCraft、GenOffice Sheets は CSV ファイルを編集可能な列として開きます。GridCraft と GenOffice Sheets は区切り文字と文字エンコーディングを選ばせずに推測するため、通常と異なるファイルは間違って入ることがあります。Univer Sheets では、Store 版でそれを開くメニューコマンドは見つかりませんでした。ファイルのドラッグは試していません。"
+    },
+    "cmp:excel:row:pivottables.note": {
+      "h": "0d8c56dcb2d4",
+      "t": "PivotTable は、長いリストをグループごとに集計します。GridCraft の Mac アプリで簡単な PivotTable を作成したところ、合計値は Excel のものと一致しました。GridCraft には計算アイテムがないため、Distinct Count は Excel で更新すると通常の Count になってしまいます。12月22日には、GenOffice Sheets が 120,000 行のワークブックの PivotTable を更新できませんでした。ファイルが大きすぎて全体を読み込めなかったためです。Univer Sheets では、Quick pivot モッドを使って一度きりの集計を作成できます。"
+    },
+    "cmp:excel:row:opens-and-saves-excel-files.note": {
+      "h": "0c0f26237537",
+      "t": "Univer は Excel のインポートとエクスポートを有料機能として挙げています。ファイルの結果は互換性を確認してください。"
+    },
+    "cmp:excel:row:tables.note": {
+      "h": "ca80014cf950",
+      "t": "Excel、GridCraft、GenOffice Sheets は表に合計行を追加できます。LibreOffice Calc は1つを指定できますが、数式は自分で書く必要があります。表のすぐ下に入力した新しい行は、無料の4つのアプリのいずれでも表を広げませんでした。Univer Sheets はフィルターのボタン付きの表を作りますが、合計行はありません。"
+    },
+    "cmp:excel:row:split-column.note": {
+      "h": "f8d299f3e202",
+      "t": "1つのコマンドで氏名を2カラムに分割できます。Univer Sheets を除くすべてのアプリで可能です。Store 版のメニューには分割コマンドは見つかりませんでした。無料 Split rows mod はリストをカラムではなく行に分割します。Univer の無料ウェブ版では TEXTSPLIT 数式が名前を2セルに分割しましたが、Store 版では確認していません。"
+    },
+    "cmp:excel:row:dropdowns.note": {
+      "h": "aab0326bcf10",
+      "t": "5つすべてで、セルをリストや数値の範囲に制限できます。"
+    },
+    "cmp:excel:row:named-ranges.note": {
+      "h": "98a20012804e",
+      "t": "範囲に1度名前を付け、その名前を数式で使います。5つすべてで可能です。"
+    },
+    "cmp:excel:row:importing-and-cleaning-data-on-repeat.note": {
+      "h": "3641912e782f",
+      "t": "Excel はこれを Power Query で行います。LibreOffice Calc には Data Provider というより単純なツールがあり、ウェブページ、CSV ファイル、XML ファイルを取り込み、分割、結合、並べ替えができます。Excel のクエリは実行できません。GenOffice Sheets はドキュメントによればファイル内のクエリを保持しますが、更新はできません。"
+    },
+    "cmp:excel:row:several-people-editing-at-once.note": {
+      "h": "74765cf7567c",
+      "t": "Excel は全員の変更を入力する様子で表示します。LibreOffice Calc では複数の人が共有ファイルを編集できますが、変更は各人が保存したときにだけ統合されます。Univer Sheets では有料の商用版にのみあります。GenOffice Sheets にはありません。それを追加する提案は2026年12月に閉じられました。"
+    },
+    "cmp:excel:row:excel-macros.note": {
+      "h": "42e922eab418",
+      "t": "LibreOffice Calc はセキュリティ設定で許可すれば一部を実行します。GenOffice Sheets と GridCraft は Excel のマクロを実行できません。ただし、そのコマンドラインツールは編集したファイルのマクロを保持しました。"
+    },
+    "cmp:excel:fb[0].love": {
+      "h": "6d51866c851d",
+      "t": "**アイデアを素早く試せること。** 考える、変更する、結果を見るという流れに勝るものはないと語る人がいます。"
+    },
+    "cmp:excel:fb[0].miss": {
+      "h": "78c6b14d6ad3",
+      "t": "**すべてのコンピュータで動くマクロ。** Windows の同僚からのマクロが自分の Mac で定期的に壊れると語る人がいます。"
+    },
+    "cmp:excel:fb[0].q[0].text": {
+      "h": "60ea0c5d885a",
+      "t": "「考える／変更する／結果を見る」という感覚に勝るものはありません。"
+    },
+    "cmp:excel:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News、2023年"
+    },
+    "cmp:excel:fb[0].q[1].text": {
+      "h": "1e90281ee18e",
+      "t": "Mac 版 Excel は差を詰めてきましたが、Windows の同僚からの VBA マクロは定期的に壊れます。"
+    },
+    "cmp:excel:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:excel:fb[1].love": {
+      "h": "21c65829fc6c",
+      "t": "**日常的な表計算を扱えること。** Excel ファイルを開けると語る人もいます。"
+    },
+    "cmp:excel:fb[1].miss": {
+      "h": "ca532b4fa634",
+      "t": "**ない Excel の機能**と、より簡単なインターフェイスです。大きなシートで Calc が遅く、クラッシュしやすいと感じた人もいます。"
+    },
+    "cmp:excel:fb[2].love": {
+      "h": "8bbf03ac22c4",
+      "t": "**日常的な表計算をカバーし、高速に感じられること。**"
+    },
+    "cmp:excel:fb[2].miss": {
+      "h": "36e7837d49e5",
+      "t": "**まだない Excel の機能**と、一覧に表示されないフォントです。作業を失ったり、ファイルを Excel に戻したときにセルが黒くなったりした人もいます。"
+    },
+    "cmp:excel:fb[2].q[0].text": {
+      "h": "783e323325be",
+      "t": "とても速いアプリです。LibreOfficeよりずっと優れています"
+    },
+    "cmp:excel:fb[2].q[0].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linuxアプリストアのレビュー、2026年"
+    },
+    "cmp:excel:fb[3].love": {
+      "h": "b931b7b42315",
+      "t": "ブロガー1人がよく使い、**チャートと PivotTable** が気に入っています。"
+    },
+    "cmp:excel:fb[3].miss": {
+      "h": "d4ba7d23d99e",
+      "t": "**PDF に収まるグラフ。** GenOffice のコマンドラインツールでワークブックを PDF 化したときにグラフが切り取られたと語る人がいます。"
+    },
+    "cmp:excel:fb[4].love": {
+      "h": "885598f6cf7b",
+      "t": "それで構築する開発者の1人は、**非常に強力**と呼んでいます。"
+    },
+    "cmp:excel:fb[4].miss": {
+      "h": "89e671744d23",
+      "t": "同じ開発者は使いづらいと感じ、**よりよいドキュメント**を求めています。"
+    },
+    "cmp:excel:fb[4].q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "私の経験では、非常に強力ですが、ボイラープレートの多さ、ドキュメントの不足、中国市場向けに主に開発されているようだという点のために、かなり使いづらかったです。"
+    },
+    "cmp:excel:fb[4].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:excel:trial.scope": {
+      "h": "f39647f3eff4",
+      "t": "同じ Mac 上の Excel、LibreOffice Calc、GridCraft · 再計算、フィルター、並べ替え、PivotTable の更新、保存"
+    },
+    "cmp:excel:trial.metric": {
+      "h": "32b032c53ddb",
+      "t": "大きなワークブック1件で行う日常の作業5つ"
+    },
+    "cmp:excel:trial.summary": {
+      "h": "32d13500f6cb",
+      "t": "**大きなワークブックの並べ替えは、ExcelよりGridCraftとCalcでかなり速くなりました。** 再計算とフィルタでは、CalcがExcelをリードし、ExcelがGridCraftを上回りました。\n\nExcelはワークブックの保存とPivotTableの更新が最速でした。"
+    },
+    "cmp:excel:trial.method": {
+      "h": "c865a38e07a9",
+      "t": "2026年12月22日 · M4 Max、macOS 27.2 · Excel 16.118、GridCraft 0.20.0、LibreOffice 26.8.3。ワークブックは120,000行で、数式は約600,000個です。スクリプトを使ってMacアプリでの操作をすべて実行しました。各アプリに操作が届くまでの時間は計測時間から除いています。最速のアプリとの差が0.1秒以内であれば、満点とします。このわずかな差を許容するルールは、今回の計測後に決めました。このルールがなければ、ExcelはD、LibreOffice CalcはCになります。GridCraftはDのままです。各操作の前後に最前面のアプリを確認し、操作の途中では確認していません。"
+    },
+    "cmp:excel:trial.gn[GridCraft]": {
+      "h": "196507c0dbac",
+      "t": "このグレードは GridCraft の Mac アプリのものです。Get でインストールされるウェブ版も、Excel for Mac との比較では同じく D でした。"
+    },
+    "cmp:excel:add[1].scope": {
+      "h": "da91f3222bcc",
+      "t": "Mac 1 台で 3 ラウンド · 2026年12月27日"
+    },
+    "cmp:excel:add[1].metric": {
+      "h": "757953630159",
+      "t": "Mac での開く、貼り付け、保存"
+    },
+    "cmp:excel:add[1].summary": {
+      "h": "96dcf4a49d45",
+      "t": "**GenOffice Sheets の方が Excel ワークブックを開くのが速く、GridCraft の方が CSV を開き、20,001 行を貼り付けてコピーを保存するのが速かったです。** これらの評価は Mac 向けのこの 2 つのアプリのみを比較したものです。GridCraft のメイン表での評価は Excel テストの結果に基づいています。"
+    },
+    "cmp:excel:add[1].method": {
+      "h": "8a01036fb79d",
+      "t": "最初に起動するアプリを交互に入れ替え、GenOffice Sheets 0.15.893 と GridCraft 0.20.0 で新しいコピーを使用しました。各起動では、最後の行が読み取れるようになるまでを計測しました。貼り付けについては、貼り付けたデータの最後のセルを確認しました。GenOffice では Save As ダイアログ、GridCraft では保存コマンドを使用し、その後両方のコピーを確認してセルをサンプリングしました。中断されたラウンドについては最初の 3 つの計測結果を保持し、そのアプリで不足している保存のみを繰り返しました。各タスクについては中央の時間を使用しました。"
+    },
+    "cmp:excel:qa[0][0]": {
+      "h": "d2a2eb006c31",
+      "t": "Excel の最良の無料代替ソフトは何ですか？"
+    },
+    "cmp:excel:qa[0][1]": {
+      "h": "dfb7247a0b7c",
+      "t": "**Excel の機能を最もカバーしているのは LibreOffice Calc** で、GridCraft は見た目と使い方が Excel に最も似ています。試した 3 つのエディターすべてで、私たちの編集を保持し両アプリで正しく見えたワークブックは半分未満でした。"
+    },
+    "cmp:excel:qa[0][2]": {
+      "h": "27c882d05cdd",
+      "t": "LibreOffice Calc を入手"
+    },
+    "cmp:excel:qa[1][0]": {
+      "h": "47f015db4b0c",
+      "t": "Excel のマクロを保持できますか？"
+    },
+    "cmp:excel:qa[1][1]": {
+      "h": "a2c63a6ef9c8",
+      "t": "**Calc は一部の Excel マクロを実行できます。** GenOffice Sheets と GridCraft は実行できません。\n\nどちらのコマンドラインツールも、保存した .xlsm ファイルでマクロコードを保持しました。GridCraft の Web エディターは私たちの計算ツールを .xlsx として保存し、マクロを取り除きました。"
+    },
+    "cmp:excel:qa[1][2]": {
+      "h": "48640bc5c6d2",
+      "t": "GridCraft が Excel ファイルで保持するもの"
+    },
+    "cmp:excel:qa[2][0]": {
+      "h": "287a1bdb4997",
+      "t": "Excel のようにコードが日付に変わりますか？"
+    },
+    "cmp:excel:qa[2][1]": {
+      "h": "44c35ba36962",
+      "t": "**商品コードを入力すると、値が変わることがあります。** 5つのアプリすべてで、00123 の先頭のゼロが削除されました。\n\nExcel for Mac は MAR1 と 1-2 を日付として扱いましたが、Calc はどちらもテキストとして保持しました。GenOffice Sheets、GridCraft の Web エディター、Univer は 1-2 のみを変換しました。Univer では表示は 1-2 のままでした。\n\nGridCraft の Web エディターと Univer では、先頭にアポストロフィを付けると、1-2 と 00123 が入力どおりに保持されました。"
+    },
+    "cmp:excel:qa[2][2]": {
+      "h": "fadbb8bb46c5",
+      "t": "ワークブックのチェックと結果"
+    },
+    "cmp:excel:qa[3][0]": {
+      "h": "0567b929395d",
+      "t": "クラッシュしたときに作業を守ってくれるアプリはどれですか？"
+    },
+    "cmp:excel:qa[3][1]": {
+      "h": "2d521257fac7",
+      "t": "**LibreOffice Calc は作業中に復旧用コピーを保存します。** GenOffice Sheets ではファイルを一度保存し、AutoSave をオンにしてください。GridCraft のウェブ版では［保存］でコピーをダウンロードします。どちらのアプリもクラッシュ後に何を復旧するかはテストしていません。Univer Sheets は保存を組み込まれているアプリに任せます。"
+    },
+    "cmp:excel:qa[3][2]": {
+      "h": "4ef04600779c",
+      "t": "LibreOffice の復旧の仕組み"
+    },
+    "cmp:excel:qa[4][0]": {
+      "h": "8d09e3dba7b5",
+      "t": "Excel を使う人にファイルを送り返せますか？"
+    },
+    "cmp:excel:qa[4][1]": {
+      "h": "fb39436f8e69",
+      "t": "**保存したファイルが Excel で別のレイアウトで開くことがあります。** 表は、私たちの編集を保持し両アプリで正しく見えたコピーを数えています。\n\nコピーは GridCraft の Web 版、Calc のスクリプト、GenOffice Sheets のコマンドラインツールから得たものです。Linux 速度テストでは、GenOffice Sheets のウィンドウを使って別のワークブックを保存しました。\n\nUniver は Excel エクスポートを有料機能として掲載しています。"
+    },
+    "cmp:excel:qa[4][2]": {
+      "h": "fadbb8bb46c5",
+      "t": "ワークブックのチェックと結果"
+    },
+    "cmp:excel:qa[5][0]": {
+      "h": "79c37c19ba03",
+      "t": "パスワードで保護されたワークブックは開きますか？"
+    },
+    "cmp:excel:qa[5][1]": {
+      "h": "d58732a755fd",
+      "t": "**GridCraft は保護ワークブックを開けますが、保存時にパスワードを取り除きます。** LibreOffice Calc は保存時にパスワードを設定でき、GenOffice は GenOffice Sheets が元のパスワードを保持すると述べています。"
+    },
+    "cmp:excel:qa[5][2]": {
+      "h": "e51a74eb9261",
+      "t": "GridCraft がまだできないこと"
+    },
+    "cmp:excel:qa[6][0]": {
+      "h": "a992f1039602",
+      "t": "どのコンピュータで動きますか？"
+    },
+    "cmp:excel:qa[6][1]": {
+      "h": "448be997a506",
+      "t": "**GridCraft、LibreOffice Calc、GenOffice Sheets はすべて Windows、Mac、Linux で動作し**、GridCraft と Univer Sheets はブラウザーでも動作します。Excel には Windows、Mac、ウェブ、フル機能のスマートフォンアプリがあります。\n\nLibreOffice の Android アプリは主にビューアーですが、Collabora Office（LibreOffice ベース）は iPhone と Android で編集できます。"
+    },
+    "cmp:excel:qa[6][2]": {
+      "h": "a88643bac6ce",
+      "t": "LibreOffice をダウンロード"
+    },
+    "cmp:excel:qa[7][0]": {
+      "h": "c724bd428283",
+      "t": "Google Sheets はなぜこのリストにないのですか？"
+    },
+    "cmp:excel:qa[7][1]": {
+      "h": "5320f099fc1c",
+      "t": "**Google Sheets は Google のクラウドに住み**、このガイドは自分で実行できる無料アプリを対象とします。Google Sheets は独自ガイドで扱います。"
+    },
+    "cmp:excel:qa[7][2]": {
+      "h": "a396f0d83273",
+      "t": "Google Sheets のガイドを読む"
+    },
+    "cmp:excel:add[2].scope": {
+      "h": "ac2dd7ee5b18",
+      "t": "2026年12月26日、1台の Linux コンピューターで3回実施"
+    },
+    "cmp:excel:add[2].metric": {
+      "h": "1ec9fb1b5a56",
+      "t": "Linux での開く、検索、保存"
+    },
+    "cmp:excel:add[2].summary": {
+      "h": "ad6dfbdfac1f",
+      "t": "**Linuxでは、CalcがGenOffice Sheetsの半分未満の時間ですべての一致を見つけました。** GenOfficeはコピーをわずかに速く保存し、ワークブックを開く時間はどちらもほぼ同じでした。\n\nLinuxの評価はその3つの作業のみを対象とし、Macの評価とは比較できません。Excelのテスト ワークブックでは、GenOfficeは再計算、並べ替え、PivotTableの更新に失敗しました。"
+    },
+    "cmp:excel:add[2].method": {
+      "h": "0cf24f9e2ade",
+      "t": "両方のアプリを、同じ Ubuntu コンピューターでオフラインで実行しました。起動中のアプリでファイルを開いて Ctrl+End で最後のセルへ移動すること、120 件すべてを見つけること、1つのセルを変更した後に新しい XLSX ファイルを保存することの時間を計測しました。編集は、保存時間の計測を始める前に行いました。先頭から Ctrl+Down を押すと、GenOffice の3回の確認すべてで 111 行目で止まりました。ファイルには 120,000 行すべてが含まれていたにもかかわらずです。Ctrl+End では、両方のアプリで最後の行に到達しました。保存したすべてのセルと数値形式を確認しました。時間は、どちらを先に実行するかを交互に変えた3回の中央値です。"
+    },
+    "alt:excel:compat.table.takeaway": {
+      "h": "7c470c257162",
+      "t": "**セル 1 つを編集するだけでもワークブック全体を再保存します。** レイアウトがほかの場所で変わることがあります。"
+    },
+    "orig:excel:slides[1].alt": {
+      "h": "2de4cbce5949",
+      "t": "XLOOKUP が Excel でモニターアームの95ドル価格を見つけます。"
+    },
+    "alt:excel:app:libreoffice.slides[1].alt": {
+      "h": "c6d2d6db6c48",
+      "t": "為替レートを 1.1 に変更した後の、私たちの Margin ワークブックを表示した LibreOffice Calc: Total margin と Visible net の数式が再計算されています"
+    },
+    "alt:excel:app:libreoffice.slides[1].caption": {
+      "h": "0a7e3815cb1a",
+      "t": "為替レートを 1.1 に変更した後の Calc。合計は再計算されています。"
+    },
+    "alt:excel:cred[1].text": {
+      "h": "705aa41cbe8e",
+      "t": "LibreOffice Calc の再計算画像: Calc 内の私たちのテスト用ワークブック（2026 年 12 月）。大きなスクリーンショットから Calc ウィンドウに切り取ったものです。"
+    },
+    "cmp:excel:add[1].gn[GenOffice Sheets]": {
+      "h": "5d359eb01d6d",
+      "t": "GenOffice Sheets は、再計算と保存の後もインポートした Excel ワークブックに古い合計を残しました。B2 を 1 から 1.1 に変更しても、H5 は 2,718.76 ではなく 2,471.6 のままでした。\n\nGenOffice は、120,000 行は並べ替えには多すぎるとも述べました。新しい GenOffice ワークブックの単純な数式は正しく更新されました。"
+    },
+    "cmp:excel:add[2].dn[GenOffice Sheets]": {
+      "h": "3434eb1c4f3f",
+      "t": "GenOffice Sheets 0.15.893はB、UbuntuのLibreOffice Calc 24.2.7はAでした。12月22日にGenOfficeがExcelワークブックを再計算せず、並べ替えもPivotTableの更新も拒否したため、数式とPivotTableは除外しました。"
+    },
+    "cmp:excel:add[3].scope": {
+      "h": "7edd41387f2d",
+      "t": "起動と開く時間はグレードに数えません。各アプリが異なるウィンドウサイズで開いたためです。"
+    },
+    "cmp:excel:add[3].metric": {
+      "h": "a5adaaed7521",
+      "t": "アプリを起動して大きなワークブックを開く"
+    },
+    "cmp:excel:add[3].summary": {
+      "h": "c998d82bae65",
+      "t": "アプリを終了した状態から起動した場合、Excel は GridCraft より約1.5秒早くブックを開きました。"
+    },
+    "cmp:excel:add[3].method": {
+      "h": "251d558a2375",
+      "t": "各アプリの起動とワークブックを開く時間も計測しましたが、各アプリが独自のウィンドウサイズで開くため、評価には含まれません。他の5つの作業では、すべてのウィンドウを同じサイズにしました。12月23日までは、開く時間も含まれていました。これを外すと Excel のスコアは63.9から58.4に、GridCraft は34.3から29.0に、LibreOffice Calc は75.7から77.0に変わりました。文字評価は変わりませんでした。"
+    },
+    "cmp:excel:trial.gn[GenOffice Sheets]": {
+      "h": "4681cc78af3e",
+      "t": "Mac では、ワークブックと CSV を開くこと、120,000行での貼り付けと保存について、GenOffice Sheets と GridCraft を比較しました。"
+    },
+    "cmp:excel:speed[Univer Sheets]": {
+      "h": "35617653983e",
+      "t": "Linux の Chrome で、25,000行の貼り付け、フィル、再計算を GridCraft と比較して計測しました。Excel ファイルは使いませんでした。タイマーは最大で0.35秒遅れて止まる可能性があり、その差で評価が変わるほどでした。"
+    },
+    "cmp:excel:add[0].scope": {
+      "h": "24ee31c9ded5",
+      "t": "再計算と貼り付けは 5 回、並べ替えは 3 回 · Mac · 2026年12月27日"
+    },
+    "cmp:excel:add[0].metric": {
+      "h": "27622f49753d",
+      "t": "Excel for Mac と GridCraft のウェブ版での再計算、貼り付け、並べ替え"
+    },
+    "cmp:excel:add[0].summary": {
+      "h": "b452cd9eb839",
+      "t": "**Excel は 120,000 行の再計算も 60,000 行の貼り付けも、たいてい 1 秒未満で終えました。GridCraft のウェブ版はそれぞれ約 3 秒かかりました。** ワークブック全体の並べ替えは GridCraft のほうが約 3 秒早く終わりました。\n\nこのグレードは、Excel for Mac と Get でインストールされるウェブ版だけを比べたものです。"
+    },
+    "cmp:excel:add[0].method": {
+      "h": "68f282f9f176",
+      "t": "2026年12月27日 · M4 Max 搭載の Mac 1 台で、Excel for Mac 16.118 と、Chrome 159 でローカルに動かした GridCraft のウェブ版 0.20.0 を使いました。どちらも、120,000 行と約 600,000 個の数式を含む同じワークブックの新しいコピーを開き、先に実行するアプリを交互に入れ替えました。各作業には中央値を使いました。\n\n再計算では、為替レートを 1 つ変更して Return キーを押しました。貼り付けでは、60,000 行をコピーし、別のシートのセルを選んで Return キーを押しました。Command-V では、2 回試して 2 回とも、GridCraft は 13,053 行しか貼り付けませんでした。並べ替えでは、両方のアプリで同じ 3 列を設定して OK をクリックしました。各作業は、セルの最後の大きな変化で終了としました。毎回、合計、貼り付けた最後の行、並べ替え後の最初と最後の行を確認しました。\n\n時間のばらつきが 15% を超えたため、再計算と貼り付けは 5 回行いました。範囲を中央値で割った値は、0.39～0.46 秒だった Excel の再計算で 16.1%、貼り付けで 80.1% でした。Excel の貼り付けは 1 回目が 1.19 秒、残りの 4 回が 0.66 秒または 0.67 秒でした。Excel の貼り付けのうち 2 回は、こちらの準備の問題で失敗したためやり直しました。この Mac ではほかの処理も動いていました。\n\nGridCraft は、並べ替えた行が表示された後も最大で約 0.5 秒処理を続けました。それを含めると、Excel はちょうど B と A の境目になります。\n\nLibreOffice Calc とのテストは 5 つの作業と GridCraft の Mac アプリを対象としているため、そこでの Excel のグレードは異なります。"
+    },
+    "cmp:excel:add[0].gn[GridCraft]": {
+      "h": "c64e71bf4dce",
+      "t": "GridCraft のウェブ版では、Command-V で貼り付けると 60,000 行の表の大半が抜け落ち、エラーも表示されませんでした。GridCraft 内でコピーしたセルなら、代わりに Return キーを押してください。この方法ではすべての行が貼り付けられました。"
+    }
+  }
+}

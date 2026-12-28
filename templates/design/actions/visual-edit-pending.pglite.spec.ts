@@ -10,7 +10,8 @@ import {
 
 const accessState = vi.hoisted(() => ({ role: "editor" }));
 
-vi.mock("@agent-native/core/action", () => ({
+vi.mock("@agent-native/core/action", async (importOriginal) => ({
+  ...(await importOriginal<Record<string, unknown>>()),
   defineAction: (definition: unknown) => definition,
   defineActionErrors: (...codes: string[]) => codes,
   fail: (message: string) => {

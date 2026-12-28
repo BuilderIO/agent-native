@@ -26,7 +26,7 @@ how_to:
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F78b97b8d077644f28c627377157f1331
         alt: 数据源页面上 Stripe 的特写，标为 Connected，密钥已配置，测试连接后显示“Connection successful”。
     - title: 描述你想要的仪表板
-      body: 点击 **新仪表板**，描述你跟踪的 [SaaS 指标](https://www.agent-native.com/articles/what-should-a-saas-metrics-dashboard-include/)，例如“来自 Stripe 的 MRR 和流失率，来自 PostHog 的新注册和激活，按月显示”。agent 可能会先提几个问题，然后搭建每个面板并打开仪表板。
+      body: 点击 **新仪表板**，描述你跟踪的 SaaS 指标，例如“来自 Stripe 的 MRR 和流失率，来自 PostHog 的新注册和激活，按月显示”。agent 可能会先提几个问题，然后搭建每个面板并打开仪表板。
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fca8b7f3746ca419383e042cc0c142271
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fb167e98f0ac049fa8ad4b169e8f77ec9
@@ -101,4 +101,4 @@ faqs:
     - q: 谁能看到我的 KPI 仪表板？
       a: 在你分享之前，只有你自己能看。你可以把[仪表板分享](https://www.agent-native.com/docs/sharing/)给某位同事或整个组织，身份可以是查看者、编辑者或管理员。你修改的筛选条件只对你自己生效；想分享它们，就保存一个视图或发送链接。
     - q: Analytics 和我的分析工具里自带的 AI 有什么不同？
-      a: 单个分析工具里的 AI 助手只处理那个工具的数据。Analytics 能跨 Stripe、CRM 和产品数据工作，它的 agent 会搭建和编辑你正在看的仪表板，所以它的回答会变成你能保留的面板。正因如此，Analytics 是一个[智能体应用](https://www.agent-native.com/articles/what-is-an-agent-native-app/)：既有 agent 的智能，又有应用的直观易用。
+      a: 单个分析工具里的 AI 助手只处理那个工具的数据。Analytics 能跨 Stripe、CRM 和产品数据工作，它的 agent 会搭建和编辑你正在看的仪表板，所以它的回答会变成你能保留的面板。正因如此，Analytics 是一个[智能体应用](https://www.agent-native.com/docs/what-is-agent-native/)：既有 agent 的智能，又有应用的直观易用。

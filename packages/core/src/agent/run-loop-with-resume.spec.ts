@@ -2526,39 +2526,42 @@ describe("chunk-boundary recovery", () => {
     });
   });
 
-  it("still reports a cancel when the abort reason came from the client", async () => {
-    const turn = new AbortController();
-    const { control } = makeControl(turn.signal);
-    const messages: EngineMessage[] = [
-      { role: "user", content: [{ type: "text", text: "go" }] },
-    ];
-    mockRunAgentLoop.mockImplementation(async (opts: any) => {
-      turn.abort("stopped_by_reviewer");
-      await waitForAbort(opts.signal);
-      throw Object.assign(new Error("aborted"), { name: "AbortError" });
-    });
+  it.each(["stopped_by_reviewer", "execution_lease_lost"])(
+    "preserves the external cancellation outcome for %s",
+    async (reason) => {
+      const turn = new AbortController();
+      const { control } = makeControl(turn.signal);
+      const messages: EngineMessage[] = [
+        { role: "user", content: [{ type: "text", text: "go" }] },
+      ];
+      mockRunAgentLoop.mockImplementation(async (opts) => {
+        turn.abort(reason);
+        await waitForAbort(opts.signal);
+        throw Object.assign(new Error("aborted"), { name: "AbortError" });
+      });
 
-    const outcomes: AgentLoopOutcome[] = [];
-    await expect(
-      runAgentLoopDirectWithSoftTimeout(
-        makeOpts(
-          messages,
-          control.chunkSignal,
-          undefined,
-          "thread-client-stop",
-          outcomes,
+      const outcomes: AgentLoopOutcome[] = [];
+      await expect(
+        runAgentLoopDirectWithSoftTimeout(
+          makeOpts(
+            messages,
+            control.chunkSignal,
+            undefined,
+            "thread-client-stop",
+            outcomes,
+          ),
+          60_000,
+          { backgroundFunction: true },
+          control,
         ),
-        60_000,
-        { backgroundFunction: true },
-        control,
-      ),
-    ).rejects.toThrow();
+      ).rejects.toThrow();
 
-    expect(outcomes.at(-1)).toEqual({
-      state: "canceled",
-      message: "Agent run was aborted.",
-    });
-  });
+      expect(outcomes.at(-1)).toEqual({
+        state: "canceled",
+        message: "Agent run was aborted.",
+      });
+    },
+  );
 
   it("treats a Stop as a Stop even when a chunk control is present", async () => {
     const turn = new AbortController();
@@ -2679,6 +2682,8 @@ describe("clientAbortReason", () => {
       "user",
     );
     expect(clientAbortReason("no_progress")).toBe("user");
+    expect(clientAbortReason("execution_lease_lost")).toBe("user");
+    expect(clientAbortReason(" EXECUTION_LEASE_LOST ")).toBe("user");
     expect(clientAbortReason("RUN_TIMEOUT")).toBe("user");
   });
 

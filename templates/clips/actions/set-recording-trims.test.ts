@@ -13,12 +13,16 @@ vi.mock("@agent-native/core/action", async (original) => ({
   ...(await original<typeof import("@agent-native/core/action")>()),
   defineAction: (options: unknown) => options,
 }));
+vi.mock("../server/lib/viewer-copy.js", () => ({ discardCopies: vi.fn() }));
 vi.mock("@agent-native/core/application-state", () => ({ writeAppState }));
 vi.mock("@agent-native/core/sharing", () => ({
-  assertAccess: vi.fn(async () => ({ role: "editor", resource: {} })),
+  assertAccess: vi.fn(async () => ({
+    role: "editor",
+    resource: { ownerEmail: "owner@example.com" },
+  })),
 }));
 vi.mock("../server/lib/recording-read-access.js", () => ({
-  assertRecordingNotExpired: () => undefined,
+  assertRecordingNotExpired: (access: unknown) => access,
 }));
 vi.mock("./lib/native-media.js", () => ({
   assertNativeRecordingMedia: () => undefined,

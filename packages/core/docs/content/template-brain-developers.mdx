@@ -331,7 +331,7 @@ Slack, Granola, and GitHub sources can opt into background `autoSync` with a pol
     },
     {
       path: "app/routes/",
-      note: "Ask (/), Search, Knowledge, Review, Sources, Ops, Settings, Team, Extensions",
+      note: "Ask (/), Search, Knowledge, Review, Sources, Ops, Settings, Team",
     },
     {
       path: "server/db/schema.ts",
@@ -360,7 +360,7 @@ Slack, Granola, and GitHub sources can opt into background `autoSync` with a pol
 
 Brain follows the agent-native four-area contract — change behavior by editing the matching area, and the agent can make these edits for you:
 
-- `templates/brain/app/routes/` — the UI surface: Ask, Search, Knowledge, Review, Sources, Ops, Settings, Team, and Extensions routes.
+- `templates/brain/app/routes/` — the UI surface: Ask, Search, Knowledge, Review, Sources, Ops, Settings, and Team routes.
 - `templates/brain/actions/` — every agent-callable operation. Add a new file with `defineAction` to expose a new capability.
 - `templates/brain/.agents/skills/` — Brain-specific guidance for ingestion, distillation, and retrieval. Update or add a skill when you teach the agent a new workflow.
 - `templates/brain/AGENTS.md` — top-level agent guide. Update when you add major features.
@@ -379,4 +379,3 @@ data surface. See [Key Concepts](/docs/key-concepts#agent-modifies-code).
 - [**Talking to the Agent & Cross-App Use**](/docs/template-brain-agent) — prompts, `federatedCoverage`, and A2A
 - [**Actions**](/docs/actions-overview) — the action system Brain is built on
 - [**A2A Protocol**](/docs/a2a-protocol) — cross-app delegation
-- [**Extensions**](/docs/extensions) — the sandboxed widget system available from Brain's Settings page

@@ -1,29 +1,75 @@
+import "./store-posters.css";
 import { useT } from "@agent-native/core/client/i18n";
 import { useId, type ComponentProps, type ReactNode } from "react";
 import { Link, useLocation } from "react-router";
 
+import type { StoreClip } from "../../../../mods/desktop/store/videoPlayback";
+import { buttonClassName } from "../website-redesign/ds/button";
+import { appClip } from "./store-app-clips";
 import { type App, appScreenshots } from "./store-content";
+import { iconEdge } from "./store-even-icon";
+import { stripHighlights } from "./store-highlights";
 import { listingText } from "./store-listing-copy";
-import type { TileTheme } from "./store-palettes";
+import { pictureCopies } from "./store-picture-copies";
 import { Rail } from "./store-rail";
 import { useFeaturedShelf } from "./store-shelf";
 import { useStorePath } from "./store-site-flag";
+import { pictureSizes, StoreVideo } from "./store-video";
 
 const asset = "/store-preview/icons/";
-const pill =
-  "hidden @min-[330px]:inline-flex shrink-0 items-center rounded-full px-3.5 py-1.5 text-sm font-medium";
+export const storeTitle =
+  "m-0 text-[length:var(--b-t-heading-4)] font-medium leading-tight tracking-[-0.025em]";
+/** What a card or row opens. The whole card is the link, so this is a label. */
+function CardAction({ children }: { children: ReactNode }) {
+  return (
+    <span
+      data-card-action=""
+      className={buttonClassName({
+        variant: "secondary",
+        compact: true,
+        className: "shrink-0 group-hover:bg-[var(--b-action-secondary-hover)]",
+      })}
+    >
+      {children}
+    </span>
+  );
+}
 
 export function StoreScreenshot({
   hero,
+  sizes = pictureSizes,
+  decoding = "async",
   ...props
-}: Omit<ComponentProps<"img">, "loading" | "decoding"> & {
+}: Omit<ComponentProps<"img">, "loading" | "srcSet"> & {
   alt: string;
   hero: boolean;
 }) {
-  return <img {...props} loading={hero ? "eager" : "lazy"} decoding="async" />;
+  const { src, width } = props;
+  const srcSet = pictureCopies(src, width ? Number(width) : undefined);
+  return (
+    <img
+      {...props}
+      srcSet={srcSet}
+      sizes={srcSet && sizes}
+      loading={hero ? "eager" : "lazy"}
+      decoding={decoding}
+    />
+  );
 }
 
-export function AppIcon({ app, size }: { app: App; size: number }) {
+/** Width over height of the tallest picture on a card, the shape of most captures. */
+const frameRatio = 1.6;
+const heroSizes = "(min-width: 1280px) 730px, (min-width: 480px) 58vw, 90vw";
+export const cardSizes =
+  "(min-width: 1280px) 590px, (min-width: 768px) 46vw, 90vw";
+
+export function AppIcon({
+  app,
+  size,
+}: {
+  app: Pick<App, "id" | "icon">;
+  size: number;
+}) {
   return (
     <img
       loading="lazy"
@@ -33,137 +79,264 @@ export function AppIcon({ app, size }: { app: App; size: number }) {
       height={size}
       alt=""
       className={
-        app.id === "immich"
-          ? "shrink-0 rounded-[22%] object-contain"
-          : "shrink-0 object-contain"
+        "shrink-0 object-contain " +
+        (app.id === "immich" ? "rounded-[22%] " : "") +
+        iconEdge
       }
       style={{ width: size, height: size }}
     />
   );
 }
 
-export function FeatureCard({
+/**
+ * The compact listing for apps, mods, guides and reviews: an icon, the name
+ * over a short description, and what a click does.
+ */
+export function StoreRow({
   to,
-  theme,
+  id,
+  icon,
   name,
   summary,
-  image,
-  dimensions,
-  eager = false,
-  carousel,
-  closeUp,
-  badge,
   action,
 }: {
   to: string;
-  theme: TileTheme;
+  id?: string;
+  icon: ReactNode;
   name: string;
-  summary: string;
-  image: string;
-  dimensions?: { width: number; height: number };
-  eager?: boolean;
-  carousel?: boolean;
-  closeUp?: ReactNode;
-  badge?: ReactNode;
+  summary?: ReactNode;
   action: string;
 }) {
   return (
     <Link
       data-an-prefetch="viewport"
+      data-store-row=""
+      id={id}
       to={to}
-      className={`group @container block h-full overflow-hidden rounded-2xl bg-linear-to-br no-underline hover:no-underline ${theme.surface}`}
+      className="group flex min-w-0 scroll-mt-36 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline data-[highlighted=true]:bg-[var(--b-bg-raised)] data-[highlighted=true]:outline-2 data-[highlighted=true]:-outline-offset-2 data-[highlighted=true]:outline-[var(--b-text-primary)] data-[highlighted=true]:outline-solid"
     >
-      <div
-        className={`flex h-full min-h-[215px] items-center justify-between gap-[3cqw] p-[5cqw] @min-[470px]:min-h-[255px] ${closeUp ? "@max-[500px]:flex-col-reverse @max-[500px]:gap-5" : ""}`}
-      >
-        <div
-          className={`flex w-[44%] min-w-0 flex-col items-start gap-3 ${closeUp ? "@max-[500px]:w-full" : ""}`}
+      {icon}
+      <span className="min-w-0 flex-1 [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase]">
+        <span className="block text-[15px] font-semibold tracking-[-0.01em]">
+          {name}
+        </span>
+        <span className="block text-sm leading-snug text-[var(--b-text-secondary)]">
+          {summary}
+        </span>
+      </span>
+      <CardAction>{action}</CardAction>
+    </Link>
+  );
+}
+
+export function FeatureCard({
+  to,
+  name,
+  summary,
+  image,
+  icon,
+  imageAlt = "",
+  video,
+  dimensions,
+  eager = false,
+  hero = false,
+  compact = false,
+  note,
+  grade,
+  action,
+}: {
+  to: string;
+  name: string;
+  summary: string;
+  /** Without one, the card is its text area alone. */
+  image?: string | undefined;
+  /** Beside the name and the summary. */
+  icon?: ReactNode;
+  imageAlt?: string | undefined;
+  video?: StoreClip | undefined;
+  dimensions?: { width: number; height: number };
+  eager?: boolean;
+  hero?: boolean;
+  compact?: boolean;
+  /** A line about the picture, such as its credit. */
+  note?: { text: string; href?: string } | undefined;
+  /** Across from the name. */
+  grade?: ReactNode;
+  action: string;
+}) {
+  // A playback button or a credit's link can't sit inside a link, so a card
+  // with either is covered by its title's link instead.
+  const covered = video || note?.href;
+  const title = covered ? (
+    <Link
+      data-an-prefetch="viewport"
+      to={to}
+      className="text-inherit no-underline after:absolute after:inset-0 after:z-10 focus-visible:after:outline-2 focus-visible:after:-outline-offset-2"
+    >
+      {name}
+    </Link>
+  ) : (
+    name
+  );
+  const shape = video ?? dimensions;
+  const ratio = shape ? shape.width / shape.height : frameRatio;
+  const tall = ratio < frameRatio;
+  const clip = video && image && (
+    <div className="w-full rounded-[inherit]">
+      <StoreVideo
+        clip={video}
+        poster={image}
+        alt=""
+        tile
+        hero={eager}
+        zoom={false}
+        sizes={compact ? "160px" : hero ? heroSizes : cardSizes}
+      />
+    </div>
+  );
+  const still = !video && image && (
+    <StoreScreenshot
+      hero={eager}
+      fetchPriority={hero && eager ? "high" : undefined}
+      sizes={compact ? "160px" : hero ? heroSizes : cardSizes}
+      src={image}
+      width={dimensions?.width}
+      height={dimensions?.height}
+      alt={imageAlt}
+      className={`absolute inset-0 size-full rounded-[inherit] ${tall ? "object-cover object-top" : "object-contain object-top"}`}
+    />
+  );
+  const headingBlock = (
+    <>
+      <div className="flex items-baseline justify-between gap-3 self-stretch">
+        <h3
+          className={`m-0 min-w-0 font-bold leading-[1.1] tracking-[-0.035em] [overflow-wrap:anywhere] [&:lang(ja)]:[word-break:auto-phrase] ${hero ? "text-[clamp(20px,3.4cqw,40px)]" : "text-[clamp(18px,3.6cqw,22px)]"}`}
         >
-          <h3 className="m-0 flex items-center gap-3 text-[clamp(14px,5.5cqw,32px)] font-bold leading-[1.08] tracking-[-0.035em] [overflow-wrap:anywhere]">
-            {closeUp && badge}
-            {name}
-          </h3>
-          <p className="m-0 text-[clamp(13px,3cqw,16px)] leading-snug">
-            {summary}
-          </p>
-          <span
-            className={`mt-1 max-w-full rounded-full px-4 py-1.5 text-sm font-semibold ${theme.action}`}
-          >
-            {action}
-          </span>
-        </div>
-        <div
-          className={`relative w-[53%] min-w-0 motion-safe:transition-transform motion-safe:group-hover:scale-[1.025] ${closeUp ? "@max-[500px]:w-full" : ""}`}
-        >
-          {closeUp ?? (
-            <StoreScreenshot
-              hero={eager}
-              src={image}
-              width={dimensions?.width}
-              height={dimensions?.height}
-              alt=""
-              className={`mx-auto block max-w-full rounded-lg shadow-xl ${carousel ? "max-h-[30cqw]" : "max-h-[40cqw]"}`}
-            />
+          {title}
+        </h3>
+        {grade}
+      </div>
+      <p className="m-0 text-pretty text-base leading-snug text-[var(--b-text-secondary)] [&:lang(ja)]:[word-break:auto-phrase] [&:lang(ja)]:[overflow-wrap:anywhere]">
+        {stripHighlights(summary)}
+      </p>
+      {note && (
+        <p className="m-0 text-sm leading-snug text-[var(--b-text-secondary)]">
+          {note.href ? (
+            <a
+              href={note.href}
+              target="_blank"
+              rel="noreferrer"
+              className="relative z-20 text-inherit underline underline-offset-4"
+            >
+              {note.text}
+            </a>
+          ) : (
+            note.text
           )}
-          {!closeUp && badge && (
-            <div className="absolute -bottom-3 -start-2">{badge}</div>
-          )}
+        </p>
+      )}
+    </>
+  );
+  // Every picture spans the card from its top edge. Tall ones lose their bottom
+  // edge, and wide ones leave a little space below, so pictures, names and
+  // text line up across a row. The hero's text is beside its picture, on one surface.
+  const content = compact ? (
+    <div className="store-review-row flex items-center gap-4 py-5">
+      <div className="flex min-w-0 flex-1 items-center gap-4">
+        {icon}
+        <div className="flex min-w-0 flex-1 flex-col gap-1.5">
+          {headingBlock}
         </div>
       </div>
+      {image && (
+        <div
+          className="relative hidden w-40 shrink-0 overflow-hidden rounded-lg sm:block"
+          style={{ aspectRatio: frameRatio }}
+        >
+          {clip}
+          {still}
+        </div>
+      )}
+      <CardAction>{action}</CardAction>
+    </div>
+  ) : (
+    <div className={hero ? "store-hero store-poster" : "flex h-full flex-col"}>
+      {image && (
+        <div
+          className={`relative grid shrink-0 overflow-hidden ${hero ? "store-hero-picture" : "rounded-t-2xl bg-[var(--b-bg-raised)] shadow-[inset_1px_0_var(--b-border-subtle),inset_-1px_0_var(--b-border-subtle)]"} items-start ${video ? "pointer-events-none" : ""}`}
+          style={{
+            aspectRatio: hero ? Math.max(ratio, frameRatio) : frameRatio,
+          }}
+        >
+          {clip}
+          {still}
+        </div>
+      )}
+      <div
+        className={`flex flex-1 flex-col items-start gap-2.5 ${hero ? "store-hero-text" : `store-poster ${image ? "rounded-b-2xl border-t-0!" : "rounded-2xl"} p-5 pt-6 @min-[480px]:flex-row @min-[480px]:gap-4`}`}
+      >
+        <div
+          className={`flex min-w-0 gap-3 self-stretch ${hero ? "store-hero-heading items-center" : "items-start @min-[480px]:flex-1"}`}
+        >
+          {icon}
+          <div className="flex min-w-0 flex-1 flex-col items-start gap-1.5">
+            {headingBlock}
+          </div>
+        </div>
+        <CardAction>{action}</CardAction>
+      </div>
+    </div>
+  );
+  const card =
+    "group @container relative block h-full rounded-2xl text-inherit no-underline hover:no-underline";
+  return covered ? (
+    <div className={card}>{content}</div>
+  ) : (
+    <Link data-an-prefetch="viewport" to={to} className={card}>
+      {content}
     </Link>
   );
 }
 export function PromoTile({
   app,
-  theme,
   eager,
-  carousel,
+  hero,
 }: {
   app: App;
-  theme: TileTheme;
   eager?: boolean;
-  carousel?: boolean;
+  hero?: boolean;
 }) {
   const t = useT();
   const path = useStorePath();
+  const shot = appScreenshots(app).at(0);
+  const clip = appClip(app);
+  const image = clip?.poster ?? shot?.src;
   return (
     <FeatureCard
       to={path("/apps/store/" + app.id)}
-      theme={theme}
       name={app.name}
-      summary={listingText(app.id, t).tagline}
-      image={appScreenshots(app)[0]?.src ?? asset + app.icon}
-      dimensions={appScreenshots(app)[0]}
+      summary={stripHighlights(listingText(app.id, t).tagline)}
+      image={image}
+      video={clip}
+      dimensions={shot}
       eager={eager}
-      carousel={carousel}
-      action={t("store.view")}
+      hero={hero}
+      icon={<AppIcon app={app} size={52} />}
+      action={t("store.viewDetails")}
     />
   );
 }
 export function AppRow({ app }: { app: App }) {
   const t = useT();
-  const storePath = useStorePath();
+  const path = useStorePath();
   return (
-    <Link
-      data-an-prefetch="viewport"
-      to={storePath("/apps/store/" + app.id)}
-      className="group @container flex min-w-0 items-center gap-3 rounded-xl p-2.5 text-[var(--b-text-primary)] no-underline transition-colors hover:bg-[var(--b-bg-raised)] hover:no-underline"
-    >
-      <AppIcon app={app} size={52} />
-      <span className="min-w-0 flex-1">
-        <span className="block break-normal hyphens-none text-[15px] font-semibold tracking-[-0.01em]">
-          {app.name}
-        </span>
-        <span className="line-clamp-2 text-sm leading-snug text-[var(--b-text-secondary)]">
-          {listingText(app.id, t).tagline}
-        </span>
-      </span>
-      <span
-        className={`${pill} bg-[color-mix(in_srgb,currentColor_9%,transparent)] text-[var(--b-text-primary)]`}
-      >
-        {t("store.view")}
-      </span>
-    </Link>
+    <StoreRow
+      to={path("/apps/store/" + app.id)}
+      icon={<AppIcon app={app} size={52} />}
+      name={app.name}
+      summary={stripHighlights(listingText(app.id, t).tagline)}
+      action={t("store.viewDetails")}
+    />
   );
 }
 
@@ -171,17 +344,22 @@ export function Shelf({
   title,
   headingId,
   action,
+  className,
   children,
 }: {
   title: string;
   headingId?: string;
   action?: ReactNode;
+  className?: string | undefined;
   children: ReactNode;
 }) {
   const id = useId();
   const heading = headingId ?? id;
   return (
-    <section className="flex flex-col gap-4" aria-labelledby={heading}>
+    <section
+      className={`flex flex-col gap-4${className ? ` ${className}` : ""}`}
+      aria-labelledby={heading}
+    >
       <div className="flex items-center justify-between gap-4">
         <h2
           id={heading}
@@ -197,25 +375,45 @@ export function Shelf({
   );
 }
 
-export const rowGrid = "grid gap-x-4 gap-y-1 sm:grid-cols-2 lg:grid-cols-3";
+export const rowGrid = "grid gap-x-4 gap-y-1 md:grid-cols-2 xl:grid-cols-3";
 
-export function FeaturedApps({ discover = false }: { discover?: boolean }) {
+export function FeaturedApps({ action }: { action?: ReactNode }) {
   const { key } = useLocation();
-  const { tiles, rows } = useFeaturedShelf();
-  return (
-    <>
-      <Rail restoreKey={key}>
-        {tiles.map(({ item: app, theme }, index) => (
-          <PromoTile
-            key={app.id}
-            app={app}
-            theme={theme}
-            carousel
-            eager={discover && index < 2}
-          />
-        ))}
+  const { picks, rows } = useFeaturedShelf();
+  const t = useT();
+  const id = useId();
+  const cards = picks.map((app, index) => (
+    <PromoTile
+      key={app.id}
+      app={app}
+      hero={!!action}
+      eager={!!action && index === 0}
+    />
+  ));
+  // With an action this leads the Apps page: one app at a time, full width.
+  return action ? (
+    <section aria-labelledby={id}>
+      <Rail
+        restoreKey={key}
+        hero={(controls) => (
+          <div className="mb-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+            <h2 id={id} className={storeTitle}>
+              {t("store.featured")}
+            </h2>
+            <div className="flex min-h-9 items-center gap-4">
+              {action}
+              {controls}
+            </div>
+          </div>
+        )}
+      >
+        {cards}
       </Rail>
-      {!discover && <AppRows list={rows} scroll />}
+    </section>
+  ) : (
+    <>
+      <Rail restoreKey={key}>{cards}</Rail>
+      <AppRows list={rows} scroll />
     </>
   );
 }
@@ -223,16 +421,18 @@ export function FeaturedApps({ discover = false }: { discover?: boolean }) {
 export function AppRows({
   list,
   scroll = false,
+  stack = false,
 }: {
-  list: App[];
+  list: readonly App[];
   scroll?: boolean;
+  stack?: boolean;
 }) {
   const rows = list.map((app) => <AppRow key={app.id} app={app} />);
   if (!rows.length) return null;
   return scroll ? (
     <Rail compact>{rows}</Rail>
   ) : (
-    <div data-app-rows="" className={rowGrid}>
+    <div data-app-rows="" className={stack ? "grid gap-y-1" : rowGrid}>
       {rows}
     </div>
   );

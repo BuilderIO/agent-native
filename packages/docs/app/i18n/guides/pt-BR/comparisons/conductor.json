@@ -1,0 +1,708 @@
+{
+  "units": {
+    "alt:conductor:lead": {
+      "h": "863aa4df413e",
+      "t": "O Conductor dá uma cópia do seu projeto no Mac para cada agente de programação. Se você mudar para uma alternativa gratuita e de código aberto, **dá para manter esse fluxo de trabalho por tarefa com o mesmo acabamento?**"
+    },
+    "alt:conductor:overview": {
+      "h": "d6b141391a9f",
+      "t": "**T3 Code lista conversas, enquanto Conductor e Emdash listam tarefas como espaços de trabalho.** O Conductor mostra a solicitação de pull ao lado do chat para você ver o que falta antes de fazer o merge. O T3 Code traz uma conversa de volta ao topo quando um agente precisa de uma resposta. O Emdash dá a cada tarefa sua própria cópia do projeto, com as alterações e a solicitação de pull na mesma janela."
+    },
+    "alt:conductor:orig.intro": {
+      "h": "7f14c450eae9",
+      "t": "O Conductor é um app para Mac que executa uma equipe de agentes de programação, **do primeiro pedido ao pull request integrado**."
+    },
+    "alt:conductor:orig.slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "Janela do Conductor com uma lista de espaços de trabalho, uma solicitação concluída no chat e uma barra verde de pronto para fazer o merge"
+    },
+    "alt:conductor:orig.slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Um design de checkout aberto no Conductor, com um comentário em uma etapa e um painel para publicar um link"
+    },
+    "alt:conductor:orig.rev.intro": {
+      "h": "30817896c440",
+      "t": "**O Conductor oferece a experiência mais fluida no Mac para gerenciar worktrees de agentes até chegar a um pull request integrado**, embora as execuções na nuvem tenham custo extra e usuários tenham relatado travamentos e reinicializações."
+    },
+    "alt:conductor:orig.rev.good[0]": {
+      "h": "ee464b9e9f97",
+      "t": "**Você pode executar duas versões do app ao mesmo tempo.** O Conductor diz que cada espaço de trabalho local recebe sua própria cópia do projeto e suas próprias portas para executar servidores."
+    },
+    "alt:conductor:orig.rev.good[1]": {
+      "h": "1136b09dd2b9",
+      "t": "**Ele mostra o que falta antes de fazer o merge.** Testes com falha, comentários sem resposta e suas próprias tarefas ficam reunidos em uma única aba Checks."
+    },
+    "alt:conductor:orig.rev.good[2]": {
+      "h": "25719ea7d790",
+      "t": "**Você pode fechar um espaço sem perdê-lo.** Arquive um espaço de trabalho concluído e ele poderá voltar depois com os chats."
+    },
+    "alt:conductor:orig.rev.bad[0]": {
+      "h": "13094ef084c3",
+      "t": "**O trabalho na nuvem tem custo extra.** Os espaços de trabalho na nuvem do Conductor exigem um plano pago e só aceitam projetos hospedados no GitHub. No seu Mac, você também pode usar outros serviços Git."
+    },
+    "alt:conductor:orig.rev.bad[1]": {
+      "h": "92bd68451c41",
+      "t": "**Uma cópia separada não limita o que um agente pode acessar.** O Conductor diz que os agentes locais têm o mesmo acesso aos arquivos do seu Mac que você."
+    },
+    "alt:conductor:orig.rev.bad[2]": {
+      "h": "313416789277",
+      "t": "**Travamentos podem atrapalhar.** Um usuário relatou que o Conductor travava repetidamente ao iniciar. Outra pessoa parou de usá-lo depois de precisar reiniciar o laptop duas vezes por dia."
+    },
+    "alt:conductor:orig.rev.q[0].text": {
+      "h": "940df85f26e1",
+      "t": "Os worktrees exigiam configuração e acompanhamento demais para mim, mas https://conductor.build facilitou tudo!"
+    },
+    "alt:conductor:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:conductor:orig.rev.q[1].text": {
+      "h": "1fd8a0b00461",
+      "t": "Eles basicamente eliminaram 90% do atrito de trabalhar com worktrees e usá-los."
+    },
+    "alt:conductor:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:conductor:orig.rev.q[2].text": {
+      "h": "98ccb8e5bf89",
+      "t": "Não gostei muito dos extras que o Conductor adicionou à experiência (a renderização do texto sempre me irritava)."
+    },
+    "alt:conductor:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:conductor:orig.rev.q[3].text": {
+      "h": "93177abfdfc2",
+      "t": "Acabo alternando entre os painéis do Conductor ou do Codex e do Zed por causa da navegação pelo código."
+    },
+    "alt:conductor:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:conductor:orig.rev.link": {
+      "h": "c3f9a062de01",
+      "t": "Acesse o Conductor"
+    },
+    "alt:conductor:orig.rev.qa[0].q": {
+      "h": "16eecef0ae18",
+      "t": "É possível usar seu plano Claude atual no Conductor?"
+    },
+    "alt:conductor:orig.rev.qa[0].a": {
+      "h": "0769de42c341",
+      "t": "**Sim, sem pagar duas vezes.** Ele usa a sessão já iniciada no seu Mac, então seu plano Claude Pro ou Max continua valendo. Se você entrou no Claude Code com uma chave de API, ele usa essa chave, e você paga por cada uso."
+    },
+    "alt:conductor:orig.rev.qa[0].sources[0]": {
+      "h": "c75b7c452ce4",
+      "t": "Perguntas frequentes do Conductor"
+    },
+    "alt:conductor:orig.rev.qa[1].q": {
+      "h": "d19b2ede4bff",
+      "t": "O Conductor copia seu .env e outros arquivos privados?"
+    },
+    "alt:conductor:orig.rev.qa[1].a": {
+      "h": "830730ada65a",
+      "t": "**Arquivos .env ignorados pelo Git são copiados por padrão no seu Mac; outros arquivos privados precisam ser adicionados explicitamente.** Liste-os em “Files to copy” nas configurações do projeto e inclua também .env*, pois uma lista personalizada substitui a lista padrão."
+    },
+    "alt:conductor:orig.rev.qa[1].sources[0]": {
+      "h": "03121e74a362",
+      "t": "Conductor sobre arquivos a copiar"
+    },
+    "alt:conductor:orig.rev.qa[2].q": {
+      "h": "9325c4a842e5",
+      "t": "Qual é o nível de privacidade dos seus chats no Conductor?"
+    },
+    "alt:conductor:orig.rev.qa[2].a": {
+      "h": "818923866511",
+      "t": "**Chats locais ficam entre seu Mac e seu provedor de IA; chats na nuvem ficam nos servidores do Conductor.** Nos dois casos, o Conductor coleta dados de uso e registros de falhas."
+    },
+    "alt:conductor:orig.rev.qa[2].sources[0]": {
+      "h": "baf68a08812d",
+      "t": "Conductor sobre privacidade"
+    },
+    "alt:conductor:app:t3.intro": {
+      "h": "860d5b8bdc81",
+      "t": "O T3 Code é um app de código aberto que reúne seus agentes de programação em uma janela e **permite continuar pelo celular**."
+    },
+    "alt:conductor:app:t3.slides[0].alt": {
+      "h": "428370c913cd",
+      "t": "T3 Code com uma lista de conversas à esquerda e uma solicitação sendo trabalhada por quatro agentes"
+    },
+    "alt:conductor:app:t3.slides[1].alt": {
+      "h": "6ba6e666996f",
+      "t": "T3 Code em um desktop com uma solicitação concluída e um celular à frente mostrando os botões Allow e Decline"
+    },
+    "alt:conductor:app:t3.slides[2].alt": {
+      "h": "f3e2d722155c",
+      "t": "T3 Code em um iPad, com conversas de vários projetos à esquerda e um resumo da tarefa à direita"
+    },
+    "alt:conductor:app:t3.rev.intro": {
+      "h": "0efe7dc43065",
+      "t": "**O T3 Code é ideal para desenvolvedores que querem uma caixa de entrada gratuita no desktop e no celular**, embora ainda esteja em beta e precise de um computador ligado."
+    },
+    "alt:conductor:app:t3.rev.good[0]": {
+      "h": "8d36ff17626f",
+      "t": "**Você pode deixar uma tarefa de lado sem interrompê-la.** O T3 Code diz que uma conversa adiada continua em andamento e volta antes do previsto se o agente precisar de uma resposta."
+    },
+    "alt:conductor:app:t3.rev.good[1]": {
+      "h": "263f37c0cf8d",
+      "t": "**Você pode trocar de agente no meio da conversa.** O T3 Code diz que conversas longas são encurtadas e os anexos ficam para trás, então reenvie os arquivos de que o próximo agente precisa."
+    },
+    "alt:conductor:app:t3.rev.good[2]": {
+      "h": "5e1ed632d685",
+      "t": "**Você pode responder pelo celular Android.** O T3 Code tem aplicativos para iPhone e Android. O aplicativo para celular do Conductor é para iPhone."
+    },
+    "alt:conductor:app:t3.rev.bad[0]": {
+      "h": "ad2652441c2b",
+      "t": "**Ele precisa de um computador que fique ligado.** Fechar a última janela também interrompe o servidor do aplicativo para desktop, a menos que você tenha configurado o serviço em segundo plano."
+    },
+    "alt:conductor:app:t3.rev.bad[1]": {
+      "h": "d1efdac3db12",
+      "t": "**Novas tarefas podem alterar os mesmos arquivos.** O T3 Code começa na cópia atual do projeto; escolha New worktree para criar uma cópia separada e Supervised para fazer o agente pedir autorização antes de editar."
+    },
+    "alt:conductor:app:t3.rev.bad[2]": {
+      "h": "f4b7bc7016bc",
+      "t": "**Ainda está em beta, e isso pode ficar evidente.** Uma pessoa desistiu depois de testar por pouco tempo por causa de bugs. Outra, que mudou de aplicativo, sente falta de como o Conductor organiza as cópias antigas do projeto."
+    },
+    "alt:conductor:app:t3.rev.q[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "Adoro o T3 Code. Funciona como uma caixa de entrada zerada, ocultando conversas em andamento até o Claude precisar de uma resposta ou terminar."
+    },
+    "alt:conductor:app:t3.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:conductor:app:t3.rev.q[1].text": {
+      "h": "fcbe264e277e",
+      "t": "Instalei no meu laptop, configurei o túnel t3 connect pelo meu telefone e posso rodar vários agentes/threads no meu laptop de qualquer lugar."
+    },
+    "alt:conductor:app:t3.rev.q[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "alt:conductor:app:t3.rev.q[2].text": {
+      "h": "a9564cbd662d",
+      "t": "Testei o T3 Code por um instante, mas achei cheio de bugs e senti falta de recursos do Claude Code Desktop."
+    },
+    "alt:conductor:app:t3.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:conductor:app:t3.rev.q[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "migrei para fora do T3Code, é super avançado tecnicamente e polido, mas todo o workflow baseado em threads/PRs não é bem a minha praia, eu estava brigando muito com ele"
+    },
+    "alt:conductor:app:t3.rev.q[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "alt:conductor:app:t3.rev.qa[0].q": {
+      "h": "41a0c52bf37c",
+      "t": "Como funciona o T3 Code no celular?"
+    },
+    "alt:conductor:app:t3.rev.qa[0].a": {
+      "h": "a9f6646c930b",
+      "t": "**Funciona bem para acompanhar o trabalho e responder aos agentes, desde que seu computador fique ligado.** O T3 Connect conecta seu celular ao computador quando você entra com a mesma conta nos dois. O plano gratuito inclui três computadores, e seu celular não conta nesse limite."
+    },
+    "alt:conductor:app:t3.rev.qa[0].sources[0]": {
+      "h": "bf481c3d0187",
+      "t": "T3 Code sobre acesso remoto"
+    },
+    "alt:conductor:app:t3.rev.qa[1].q": {
+      "h": "7c4856dc273e",
+      "t": "O T3 Code limpa automaticamente os worktrees antigos?"
+    },
+    "alt:conductor:app:t3.rev.qa[1].a": {
+      "h": "8110437f3c59",
+      "t": "**Sim, depois que você ativa a opção.** Você escolhe quando as cópias antigas são removidas, inclusive depois de um merge, e também pode proteger arquivos locais ignorados, como .env."
+    },
+    "alt:conductor:app:t3.rev.qa[1].sources[0]": {
+      "h": "cf7bc5b6218e",
+      "t": "Configurações de limpeza do T3 Code"
+    },
+    "alt:conductor:app:t3.rev.qa[2].q": {
+      "h": "08b1d6dd9e10",
+      "t": "É possível desativar os relatórios de uso do T3 Code?"
+    },
+    "alt:conductor:app:t3.rev.qa[2].a": {
+      "h": "a426915a7ac7",
+      "t": "**Sim, usando uma variável de ambiente.** No Mac ou Linux, adicione export DO_NOT_TRACK=1 ao perfil do shell. No Windows, adicione DO_NOT_TRACK=1 às variáveis de ambiente. Depois, reinicie o aplicativo. Os relatórios incluem informações como o modelo usado, mas não seus prompts nem arquivos."
+    },
+    "alt:conductor:app:t3.rev.qa[2].sources[0]": {
+      "h": "861ba760738a",
+      "t": "T3 Code sobre dados de uso"
+    },
+    "alt:conductor:app:emdash.intro": {
+      "h": "86740c5bf7a5",
+      "t": "O Emdash é um app gratuito e de código aberto para desktop que **executa cada agente de programação em uma cópia própria do seu projeto**."
+    },
+    "alt:conductor:app:emdash.slides[0].alt": {
+      "h": "e95b1eb97f45",
+      "t": "Emdash com duas tarefas à esquerda, um botão de checkout alterado no centro e a lista de arquivos alterados à direita"
+    },
+    "alt:conductor:app:emdash.slides[1].alt": {
+      "h": "9b17d6eb8992",
+      "t": "Lista de tarefas do Emdash com seis tarefas para uma loja fictícia e o número de linhas adicionadas e removidas em cada uma"
+    },
+    "alt:conductor:app:emdash.rev.intro": {
+      "h": "939e10ba2373",
+      "t": "**O Emdash é a alternativa gratuita mais próxima dos espaços de trabalho por tarefa do Conductor**, desde que você trabalhe em um repositório por vez e não precise de um app para celular."
+    },
+    "alt:conductor:app:emdash.rev.good[0]": {
+      "h": "1323b3963468",
+      "t": "**Cada tarefa começa em uma cópia própria.** Agentes trabalhando em cópias separadas podem editar o mesmo arquivo sem sobrescrever as alterações uns dos outros. O Conductor também faz isso. No T3 Code, você escolhe essa opção para cada conversa ou a define como padrão."
+    },
+    "alt:conductor:app:emdash.rev.good[1]": {
+      "h": "f5b18ea7bccb",
+      "t": "**É gratuito e você pode começar sem uma conta do Emdash.** A primeira tela oferece a opção de conectar o GitHub para pull requests, e você pode selecionar Skip for now."
+    },
+    "alt:conductor:app:emdash.rev.good[2]": {
+      "h": "498badfbe465",
+      "t": "**Ele usa os agentes pelos quais você já paga.** O Emdash encontra os agentes de programação instalados no seu computador, incluindo Claude Code, Codex e OpenCode, e os executa com suas assinaturas ou chaves."
+    },
+    "alt:conductor:app:emdash.rev.bad[0]": {
+      "h": "689faf7781df",
+      "t": "**Não tem app para celular nem chat compartilhado.** Não dá para acompanhar pelo celular, e outras pessoas não podem participar do chat de uma tarefa. O T3 Code tem apps para celular e permite que convidados sugiram mensagens."
+    },
+    "alt:conductor:app:emdash.rev.bad[1]": {
+      "h": "b6c2f1c55d41",
+      "t": "**Cada projeto contém um repositório.** Se você altera vários repositórios juntos, use o T3 Code ou o Conductor."
+    },
+    "alt:conductor:app:emdash.rev.bad[2]": {
+      "h": "00943278e958",
+      "t": "**Para continuar trabalhando com o laptop fechado, você precisa de uma máquina remota que fique ligada.** O Emdash pode executar tarefas por SSH em uma máquina sua. Ele não tem um espaço de trabalho na nuvem próprio, então, se você fechar o laptop, o trabalho local para."
+    },
+    "alt:conductor:app:emdash.rev.qa[0].q": {
+      "h": "bef1ecfd23e7",
+      "t": "O que você precisa para começar a usar o Emdash?"
+    },
+    "alt:conductor:app:emdash.rev.qa[0].a": {
+      "h": "5358563339b9",
+      "t": "**Você só precisa dos agentes de programação que já tem, sem uma conta do Emdash.** A primeira tela oferece a opção de conectar o GitHub para pull requests e issues. Você pode selecionar Skip for now e conectar depois em Settings. Talvez seja necessário conectar para usar pull requests."
+    },
+    "alt:conductor:app:emdash.rev.qa[0].sources[0]": {
+      "h": "db1b1279c33b",
+      "t": "Primeira tela do Emdash"
+    },
+    "alt:conductor:app:emdash.rev.qa[1].q": {
+      "h": "8e761e321d15",
+      "t": "O Emdash pode continuar trabalhando depois que você fechar o laptop?"
+    },
+    "alt:conductor:app:emdash.rev.qa[1].a": {
+      "h": "2569d3791a99",
+      "t": "**Só usando uma máquina remota.** Você pode executar um projeto por SSH em um servidor ou outro computador que fique ligado e depois fechar o laptop. O trabalho no próprio laptop para quando ele fecha."
+    },
+    "alt:conductor:app:emdash.rev.qa[1].sources[0]": {
+      "h": "5c2896f6956d",
+      "t": "O Emdash em projetos remotos"
+    },
+    "alt:conductor:app:emdash.rev.qa[2].q": {
+      "h": "7aff20bbfbf7",
+      "t": "O Emdash mantém seu código fora dos servidores dele?"
+    },
+    "alt:conductor:app:emdash.rev.qa[2].a": {
+      "h": "6f2d104615b9",
+      "t": "**Segundo os criadores, sim.** O app mantém os dados no seu computador, mas os agentes que você executa podem enviar código e prompts aos próprios criadores."
+    },
+    "alt:conductor:app:emdash.rev.qa[2].sources[0]": {
+      "h": "20c22ebe3962",
+      "t": "O Emdash e a privacidade"
+    },
+    "alt:conductor:out:emdash.action": {
+      "h": "65fd9fc39c4c",
+      "t": "Acesse o Emdash"
+    },
+    "alt:conductor:compat.heading": {
+      "h": "0f34d5675353",
+      "t": "Dá para levar seus projetos para o T3 Code ou o Emdash?"
+    },
+    "alt:conductor:compat.body": {
+      "h": "adba67bb62e4",
+      "t": "**Seus scripts de configuração e botões não são transferidos sem alterações.** Você pode usar mais de um desses apps no mesmo projeto enquanto decide, usando uma branch separada para cada um."
+    },
+    "alt:conductor:compat.evidence": {
+      "h": "5c2896f6956d",
+      "t": "O Emdash em projetos remotos"
+    },
+    "alt:conductor:compat.table.takeaway": {
+      "h": "abbdcacedbeb",
+      "t": "Faça commit ou push de cada espaço de trabalho e depois **abra o mesmo projeto Git no novo app**."
+    },
+    "alt:conductor:compat.table.caption": {
+      "h": "b3b710b774f7",
+      "t": "As duas ferramentas trabalham diretamente no seu código, então você pode trocar sem converter um arquivo de projeto. Primeiro, transfira o trabalho do Conductor Cloud para o Mac usando “Transfer to local”."
+    },
+    "alt:conductor:compat.table.col[0]": {
+      "h": "92d503dfb996",
+      "t": "Projeto Git"
+    },
+    "alt:conductor:compat.table.col[1]": {
+      "h": "5ce7e50a5b7b",
+      "t": "Trabalhar com o laptop fechado"
+    },
+    "alt:conductor:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "alt:conductor:compat.table.row[0].c[0]": {
+      "h": "2cf711ed52f1",
+      "t": "Mesmo repositório Git"
+    },
+    "alt:conductor:compat.table.row[0].c[1]": {
+      "h": "a5708dc821ab",
+      "t": "Precisa de um computador que fique ligado"
+    },
+    "alt:conductor:compat.table.row[0].c[2]": {
+      "h": "74d353f7807a",
+      "t": "**Os scripts de configuração são ignorados quando um agente cria a cópia**, a menos que esse agente tenha acesso completo. É possível importar conversas recentes do Claude Code e do Codex, mas não tentamos isso com conversas iniciadas no Conductor."
+    },
+    "alt:conductor:compat.table.row[1].c[0]": {
+      "h": "2cf711ed52f1",
+      "t": "Mesmo repositório Git"
+    },
+    "alt:conductor:compat.table.row[1].c[1]": {
+      "h": "a744acbf423f",
+      "t": "Precisa de uma máquina remota"
+    },
+    "alt:conductor:compat.table.row[1].c[2]": {
+      "h": "c1e17550698e",
+      "t": "Cada projeto do Emdash contém um repositório. Os comandos de configuração ficam no próprio arquivo de configurações do Emdash, e **os arquivos .env não são mais copiados automaticamente para cada tarefa**, então inclua-os nesse arquivo."
+    },
+    "alt:conductor:cred[0].text": {
+      "h": "42029fb75c8c",
+      "t": "Imagens do Emdash: exemplo montado com uma loja fictícia."
+    },
+    "orig:conductor:plans": {
+      "h": "0303a8e2d78a",
+      "t": "O Conductor é gratuito no seu Mac, usando seus próprios planos ou chaves para cada agente. O Conductor Cloud exige um plano pago, mas as páginas públicas não informam o preço. Verificado em dezembro de 2026."
+    },
+    "orig:conductor:guideLink": {
+      "h": "831673cefb61",
+      "t": "Veja alternativas ao Conductor"
+    },
+    "orig:conductor:slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "Janela do Conductor com uma lista de espaços de trabalho, uma solicitação concluída no chat e uma barra verde Ready to merge"
+    },
+    "orig:conductor:slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Um design de checkout aberto no Conductor, com um comentário em uma etapa e um painel para publicar um link"
+    },
+    "orig:conductor:ch[0].fit": {
+      "h": "c57693552bcf",
+      "t": "para conhecer outro app de código aberto que executa agentes de programação em paralelo"
+    },
+    "orig:conductor:ch[1].fit": {
+      "h": "be7a20e10f79",
+      "t": "para executar agentes em um terminal do Mac com abas verticais"
+    },
+    "orig:conductor:ch[2].fit": {
+      "h": "b95d019c7781",
+      "t": "para gerenciar vários agentes sem sair do terminal"
+    },
+    "cmp:conductor:gridIntro": {
+      "h": "02d53a9044c9",
+      "t": "**A principal perda é o Conductor Cloud**, que executa agentes em um computador hospedado nos planos pagos e permite que usuários Pro compartilhem espaços de trabalho (o trabalho em equipe ao vivo exige um plano Team com convite).\n\nNem o T3 Code nem o Emdash hospeda computadores na nuvem, então os dois precisam de uma máquina sua que fique ligada. Na sua própria máquina, o T3 Code oferece quase tudo de graça e o Emdash corresponde às cópias separadas automáticas do Conductor."
+    },
+    "cmp:conductor:takeaway": {
+      "h": "b031cad29071",
+      "t": "**Troque para o T3 Code** se você usa Windows ou Linux, tem um celular Android ou precisa trabalhar com vários repositórios em uma tarefa.\n\n**Troque para o Emdash** se quiser continuar trabalhando de um jeito parecido com o que já faz no Conductor. Cada tarefa recebe sua própria cópia do projeto, com as alterações e o pull request na mesma janela. É gratuito no Mac, Windows e Linux.\n\n**Continue com o Conductor** se quiser agentes trabalhando na nuvem sem precisar cuidar de um servidor, ou se o fluxo dele, da tarefa ao pull request mesclado, já atende às suas necessidades.\n\nO Agent-Native Desktop, que desenvolvemos, é baseado no T3 Code."
+    },
+    "cmp:conductor:method": {
+      "h": "00d07cffbb53",
+      "t": "O Conductor recebe metade dos pontos por trabalhos na nuvem, que exigem pelo menos o plano Pro.\n\nVersões para a comparação de recursos. Conductor 0.107.2, T3 Code 0.1.17 (Beta) e Emdash v1.2.24, dezembro de 2026. Recursos e preços vêm das páginas de cada produto, lidas em 24 de dezembro de 2026.\n\nPontuação de recursos. Um ponto para suportado, metade para parcial, nenhum para ausente, em 13 linhas. O Conductor marca 10, o T3 Code marca 12 e o Emdash marca 9.5. O Emdash perde pontos porque não tem app para celular nem chat compartilhado, mantém um repositório por projeto e precisa de uma máquina remota sua para continuar trabalhando com o laptop fechado.\n\nCompatibilidade. O T3 Code 0.1.18 e o Emdash 1.2.26 salvaram nossa edição em 10 de 10 projetos npm publicados. No editor de arquivos de cada app, adicionamos a palavra “Example” e um espaço ao início de cada descrição em package.json. Comparamos todos os 74 arquivos byte a byte. Apenas as 10 descrições mudaram. Este teste separado abrange salvar edições sem um agente de IA. Não reabrimos os projetos no Conductor.\n\nFeedback do usuário. A maioria dos relatórios sobre Conductor e T3 Code vem do Hacker News. Sem o Hacker News, restariam apenas 5 dos 55 relatórios do Conductor, poucos demais para uma nota. Elogios e críticas ao Conductor foram quase igualmente divididos. Um relatório positivo vale um ponto e um misto vale meio. A lista pública de problemas do T3 Code só reúne problemas, então não conta. Uma nota de feedback precisa de 3 relatórios em primeira mão.\n\nDesenvolvimento. O número de meses com um lançamento público datado, dos últimos 12 meses completos, ou de todos os meses completos desde o primeiro lançamento, se esse período for menor. O Conductor teve lançamentos em 12 de 12 meses. O T3 Code lançou uma versão em cada um dos oito meses completos de abril a novembro de 2026. O Emdash teve um lançamento estável para desktop em cada um dos 12 meses de dezembro de 2025 a novembro de 2026.\n\nImagens. Todas as imagens do Conductor e do T3 Code são de seus próprios fabricantes, e algumas mostram projetos inventados. Tiramos as duas imagens do Emdash nós mesmos em um Mac. A loja nelas é inventada, e fizemos as alterações à mão, sem um agente. Usamos uma conta gratuita do Conductor no teste de velocidade. Também testamos importar um chat inacabado do Codex do Conductor para o T3 Code. Para a comparação de recursos, usamos a documentação e os relatórios de usuários do T3 Code, e a documentação e o código do Emdash.\n\nClaude redigiu este guia, o GPT o editou, e modelos Gemini e Muse ajudaram a organizar as avaliações de usuários. O Conductor agora faz parte da Meta, que também produz o Muse, e Anthropic, OpenAI e Google têm seus próprios apps para executar agentes de codificação."
+    },
+    "cmp:conductor:row:separate-copies.note": {
+      "h": "121170ce0e3d",
+      "t": "No T3 Code, você escolhe essa opção para cada conversa ou a define como padrão. O Emdash coloca cada tarefa em uma cópia própria do projeto, em uma branch separada."
+    },
+    "cmp:conductor:row:several-agents.note": {
+      "h": "04b14c9542c1",
+      "t": "O Conductor já inclui os agentes. O T3 Code pode instalar o Claude Code e o Codex para você. Você instala o OpenCode por conta própria. O Emdash encontra os agentes instalados no seu computador, incluindo Claude Code, Codex e OpenCode."
+    },
+    "cmp:conductor:row:comment-lines.note": {
+      "h": "57602ce8623d",
+      "t": "Os comentários voltam para o agente como instruções. No Emdash, eles aparecem nas linhas alteradas do diff."
+    },
+    "cmp:conductor:row:agent-finished.note": {
+      "h": "39bb02ee1ba2",
+      "t": "O T3 Code agrupa as threads em execução ativa em uma seção Trabalhando e as devolve quando terminam, falham ou precisam de entrada. O Conductor envia uma notificação de conclusão quando um agente termina, inclusive em workspaces locais. O Emdash mostra o estado de cada agente ao lado da sua tarefa na barra lateral."
+    },
+    "cmp:conductor:row:pull-requests.note": {
+      "h": "2f85732b3429",
+      "t": "O Conductor adiciona uma página Checks que mostra o que ainda impede a mesclagem. O Emdash cria pull requests, mostra as verificações automáticas e permite mesclá-los em um só lugar."
+    },
+    "cmp:conductor:row:terminal.note": {
+      "h": "4b702cb2660b",
+      "t": "Cada um abre um terminal ao lado do chat."
+    },
+    "cmp:conductor:row:setup-scripts.note": {
+      "h": "30f01039d2ea",
+      "t": "Cada um pode executar um script de configuração ao criar uma cópia. O T3 Code o ignora quando um agente cria a cópia, a menos que esse agente tenha Full access. O Emdash lê os scripts de configuração, execução e limpeza de um arquivo de configurações no projeto."
+    },
+    "cmp:conductor:row:browser.note": {
+      "h": "ea4ca85a2a1f",
+      "t": "Cada um abre páginas da web ao lado do chat."
+    },
+    "cmp:conductor:row:several-repositories.note": {
+      "h": "27de1f8772b6",
+      "t": "O Conductor ativou esse recurso para todos em dezembro de 2026, para trabalhos no Mac. O T3 Code aceita vários repositórios em uma tarefa. O Emdash comporta um repositório por projeto."
+    },
+    "cmp:conductor:row:shared-chat.note": {
+      "h": "d0d45d3e51a8",
+      "t": "O Conductor permite que usuários Pro compartilhem um espaço de trabalho. Para trabalhar juntos ao vivo, é preciso ter um plano Team, disponível apenas por convite. No T3 Code, um convidado pode sugerir mensagens, que você aprova. Não encontramos chat compartilhado no Emdash. O trabalho em equipe fica por conta do produto separado de equipes do criador, que está com lista de espera."
+    },
+    "cmp:conductor:row:laptop-closed.note": {
+      "h": "8abf73e899c4",
+      "t": "O Conductor Cloud exige um plano pago Pro, Team ou Enterprise. O T3 Code precisa de outra máquina que fique ligada. O Emdash também precisa de uma máquina ligada, que pode ser sua, acessada por uma conexão segura."
+    },
+    "cmp:conductor:row:windows-linux.note": {
+      "h": "388bc68e2796",
+      "t": "O Conductor é um app para Mac. O Emdash funciona no Mac, Windows e Linux."
+    },
+    "cmp:conductor:row:phone.note": {
+      "h": "ee73e5b6708d",
+      "t": "O Conductor tem um app para iPhone. O T3 Code tem apps para iPhone e Android. Não encontramos um app do Emdash para celular."
+    },
+    "cmp:conductor:fb[0].love": {
+      "h": "31fbd2da0d9c",
+      "t": "**Interface fluida e worktrees automáticas.** “Uma interface bonita e limpa, ótima experiência de uso e tudo funciona com fluidez”, escreve uma pessoa, que chama o app de “um grande ganho de produtividade”. Para outra, a cópia automática do projeto para cada agente é “o recurso matador”."
+    },
+    "cmp:conductor:fb[0].miss": {
+      "h": "623e82949ca1",
+      "t": "**Abertura e estabilidade.** “Não quero abrir mão da minha liberdade e ficar muito dependente de código fechado”, diz uma pessoa que, de resto, gosta do app. Uma pessoa que o usou no início desistiu quando o laptop “precisava ser reiniciado duas vezes por dia”."
+    },
+    "cmp:conductor:fb[0].q[0].text": {
+      "h": "b7cde7cbd45c",
+      "t": "um enorme ganho de produtividade"
+    },
+    "cmp:conductor:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:conductor:fb[0].q[1].text": {
+      "h": "4ac4e9e191df",
+      "t": "o recurso matador"
+    },
+    "cmp:conductor:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:conductor:fb[0].q[2].text": {
+      "h": "7db40d37d234",
+      "t": "Não quero abrir mão da minha liberdade e ficar muito dependente de código fechado"
+    },
+    "cmp:conductor:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:conductor:fb[0].q[3].text": {
+      "h": "cde58d5511d0",
+      "t": "precisava ser reiniciado duas vezes por dia"
+    },
+    "cmp:conductor:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:conductor:fb[1].love": {
+      "h": "a22dc33a4215",
+      "t": "**Gerenciamento de várias tarefas ao mesmo tempo.** Uma pessoa diz: “é muito bom poder resolver ou adiar conversas”. Alguém que foi “usuário assíduo do Conductor por um tempo” agora chama o T3 Code de “excelente”."
+    },
+    "cmp:conductor:fb[1].miss": {
+      "h": "c738c18fd368",
+      "t": "**Limpeza, navegação pelo código e bugs iniciais.** Uma pessoa que trocou de app sente falta de como o Conductor limpa facilmente o trabalho concluído e ainda abre um editor separado “só para pular para as definições”. Uma pessoa achou o app “cheio de bugs demais” em um teste curto, e outras reclamam que os relatórios de uso vêm ativados por padrão."
+    },
+    "cmp:conductor:fb[1].q[0].text": {
+      "h": "30f6d1c2deb7",
+      "t": "é muito bom poder encerrar/suspender conversas"
+    },
+    "cmp:conductor:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:conductor:fb[1].q[1].text": {
+      "h": "6d785acc7d4c",
+      "t": "excelente"
+    },
+    "cmp:conductor:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:conductor:fb[1].q[2].text": {
+      "h": "de2d9cc26b5e",
+      "t": "só para ir até as definições"
+    },
+    "cmp:conductor:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:conductor:fb[1].q[3].text": {
+      "h": "322ba529622d",
+      "t": "bugado demais"
+    },
+    "cmp:conductor:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:conductor:qa[0][0]": {
+      "h": "395d47e8cc3e",
+      "t": "O Conductor vai ser encerrado?"
+    },
+    "cmp:conductor:qa[0][1]": {
+      "h": "dbfb0fb097c7",
+      "t": "**Não.** Em novembro de 2026, a empresa disse que se juntaria à Meta e encerraria seu serviço de nuvem. Depois, em November 13, anunciou que “o Conductor não vai ser encerrado”. Uma página mais antiga do site ainda diz que o serviço de nuvem será encerrado."
+    },
+    "cmp:conductor:qa[0][2]": {
+      "h": "47c53690c5c3",
+      "t": "Registro de alterações do Conductor"
+    },
+    "cmp:conductor:qa[1][0]": {
+      "h": "8d3afec024b9",
+      "t": "Posso usar meu plano do Claude ou do ChatGPT com o T3 Code ou o Emdash?"
+    },
+    "cmp:conductor:qa[1][1]": {
+      "h": "86943f4ae668",
+      "t": "**Sim.** O T3 Code executa o Claude Code ou o Codex em que você já fez login, e o Emdash encontra os agentes instalados na sua máquina e também os executa nos seus próprios planos."
+    },
+    "cmp:conductor:qa[1][2]": {
+      "h": "ace8d96403cf",
+      "t": "Claude no T3 Code"
+    },
+    "cmp:conductor:qa[2][0]": {
+      "h": "ffc02912ac19",
+      "t": "O Emdash é gratuito?"
+    },
+    "cmp:conductor:qa[2][1]": {
+      "h": "866beed8badd",
+      "t": "**Sim.** O app para desktop é gratuito e de código aberto, e você pode começar sem uma conta do Emdash. As assinaturas dos agentes são cobradas separadamente, e o produto de equipe e nuvem do criador está em uma lista de espera."
+    },
+    "cmp:conductor:qa[2][2]": {
+      "h": "cb58f7de9e20",
+      "t": "Licença do Emdash"
+    },
+    "cmp:conductor:qa[3][0]": {
+      "h": "d54c0266f312",
+      "t": "Algum desses aplicativos inclui modelos de IA?"
+    },
+    "cmp:conductor:qa[3][1]": {
+      "h": "f2bc2cfff827",
+      "t": "**Só o Conductor inclui um.** Emdash e T3 Code usam seus próprios planos, enquanto o Conductor inclui um modelo Meta gratuito para trabalhar no Mac."
+    },
+    "cmp:conductor:qa[3][2]": {
+      "h": "47c53690c5c3",
+      "t": "Registro de alterações do Conductor"
+    },
+    "cmp:conductor:qa[4][0]": {
+      "h": "7d3eec9e3351",
+      "t": "Os agentes vão pedir permissão antes de fazer alterações?"
+    },
+    "cmp:conductor:qa[4][1]": {
+      "h": "fc77d341b049",
+      "t": "**Nem sempre.** Por padrão, o T3 Code permite que os agentes executem ações livremente, mas você pode escolher um modo mais restrito. O Conductor pode pedir confirmação antes de algumas ações, mas os agentes têm o mesmo acesso ao Mac que você, então é importante fazer backup dos arquivos."
+    },
+    "cmp:conductor:qa[4][2]": {
+      "h": "bce916778ee6",
+      "t": "Modos de permissão do T3 Code"
+    },
+    "cmp:conductor:qa[5][0]": {
+      "h": "2148091fe0e5",
+      "t": "Meu código é enviado para os servidores do T3 Code?"
+    },
+    "cmp:conductor:qa[5][1]": {
+      "h": "3e5ee93eb7e5",
+      "t": "**Segundo os desenvolvedores, não.** Seu código vai do computador para a empresa do agente que você usa."
+    },
+    "cmp:conductor:qa[5][2]": {
+      "h": "b17165c0060d",
+      "t": "Perguntas frequentes sobre o T3 Code"
+    },
+    "cmp:conductor:qa[6][0]": {
+      "h": "b609f89a7e40",
+      "t": "É possível trazer seus projetos?"
+    },
+    "cmp:conductor:qa[6][1]": {
+      "h": "5a5c18599125",
+      "t": "**Sim, porque os três trabalham diretamente com repositórios Git comuns.**"
+    },
+    "cmp:conductor:qa[6][2]": {
+      "h": "392c2aaa72fb",
+      "t": "Página de boas-vindas do T3 Code"
+    },
+    "gr:alternatives/conductor:Conductor:Compatibility.s": {
+      "h": "997f8e6be7d5",
+      "t": "Sem uma conta do Conductor, não conseguimos verificar quais instruções, sessões anteriores e configurações foram mantidas."
+    },
+    "gr:alternatives/conductor:Conductor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "cmp:conductor:fb[1].q[4].text": {
+      "h": "fcbe264e277e",
+      "t": "Instalei no meu laptop, configurei o túnel t3 connect pelo meu telefone e posso rodar vários agentes/threads no meu laptop de qualquer lugar."
+    },
+    "cmp:conductor:fb[1].q[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "cmp:conductor:link[0]": {
+      "h": "5ce0faed26bc",
+      "t": "Fluxo de trabalho do Conductor"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "e8df90b67aa8",
+      "t": "O Conductor reabriu e clonou um projeto mais cedo. O T3 Code mostrou um arquivo muito grande no terminal bem mais cedo."
+    },
+    "orig:conductor:perf.scope": {
+      "h": "d2a466439f03",
+      "t": "Cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "orig:conductor:perf.method": {
+      "h": "8eedb6aff191",
+      "t": "Usamos o T3 Code Beta 0.1.17 e o Conductor 0.107.2 em um Mac M4 com 16 GB de memória e macOS 27.0.1, alternando qual começava. Gravamos a tela a 60 quadros por segundo e cronometramos cada tarefa de uma tecla ou um clique até a última mudança na janela do app. Para o arquivo, digitamos um comando que mostra um arquivo de 22 MB com 1.000.000 de linhas e cronometramos desde o Return até aparecerem a última linha e um novo prompt. Para reabrir, encerramos os dois apps e cronometramos desde o clique no ícone do Dock até o chat vazio do projeto mais recente ser desenhado. Para clonar, copiamos um projeto de 21.501 arquivos de um servidor Git no mesmo Mac e cronometramos até o chat vazio do novo projeto ser desenhado. Cada rodada adicionou mais um projeto a cada app. No T3 Code, reabrir e clonar terminavam quando o nome do branch aparecia. O terminal do T3 Code é um painel largo na parte de baixo, e o do Conductor é um painel mais estreito na lateral. Adicionar uma pasta de projeto e abrir a lista de alterações levou menos de um segundo nos dois apps, então nenhum dos dois conta."
+    },
+    "orig:conductor:perf.limits": {
+      "h": "81d674f95f3a",
+      "t": "Cronometramos apenas o trabalho no Mac, não respostas de IA."
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "79dae7b411bf",
+      "t": "Como cronometramos os dois apps e cada execução"
+    },
+    "cmp:conductor:trial.scope": {
+      "h": "d2a466439f03",
+      "t": "Cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "cmp:conductor:trial.summary": {
+      "h": "e8df90b67aa8",
+      "t": "O Conductor reabriu e clonou um projeto mais cedo. O T3 Code mostrou um arquivo muito grande no terminal bem mais cedo."
+    },
+    "cmp:conductor:trial.method": {
+      "h": "8eedb6aff191",
+      "t": "Usamos o T3 Code Beta 0.1.17 e o Conductor 0.107.2 em um Mac M4 com 16 GB de memória e macOS 27.0.1, alternando qual começava. Gravamos a tela a 60 quadros por segundo e cronometramos cada tarefa de uma tecla ou um clique até a última mudança na janela do app. Para o arquivo, digitamos um comando que mostra um arquivo de 22 MB com 1.000.000 de linhas e cronometramos desde o Return até aparecerem a última linha e um novo prompt. Para reabrir, encerramos os dois apps e cronometramos desde o clique no ícone do Dock até o chat vazio do projeto mais recente ser desenhado. Para clonar, copiamos um projeto de 21.501 arquivos de um servidor Git no mesmo Mac e cronometramos até o chat vazio do novo projeto ser desenhado. Cada rodada adicionou mais um projeto a cada app. No T3 Code, reabrir e clonar terminavam quando o nome do branch aparecia. O terminal do T3 Code é um painel largo na parte de baixo, e o do Conductor é um painel mais estreito na lateral. Adicionar uma pasta de projeto e abrir a lista de alterações levou menos de um segundo nos dois apps, então nenhum dos dois conta."
+    },
+    "cmp:conductor:trial.gn[Emdash]": {
+      "h": "3d7daa783cf5",
+      "t": "Comparamos o T3 Code e o Emdash em um único Mac M4, usando comandos de terminal locais e a reinicialização de um projeto. O Conductor ficou fora deste teste."
+    },
+    "cmp:conductor:add[0].scope": {
+      "h": "d2a466439f03",
+      "t": "Cinco rodadas por tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "cmp:conductor:add[0].summary": {
+      "h": "a616ff16229d",
+      "t": "O T3 Code imprimiu quatro milhões de linhas em 1.20 segundos e o Emdash levou 2.29 segundos. O T3 Code também reabriu o projeto mais cedo."
+    },
+    "cmp:conductor:add[0].method": {
+      "h": "0ed30ee3af76",
+      "t": "Usamos o T3 Code Beta 0.1.17 e o Emdash 1.2.24 com um projeto Git local de exemplo em um Mac M4 com 16 GB de memória e macOS 26.6.2. Deixamos a rede ligada, mas não fizemos chamadas a modelos nem pushes. Somamos 12 ciclos, do clique para abrir um terminal até o novo prompt receber o foco e do fechamento até o prompt original voltar a receber o foco, incluindo a confirmação do T3 Code. Cronometramos a impressão de um arquivo de 88 MB, do Enter até a última linha e um prompt novo. Depois de sair, cronometramos cada abertura até o nome do projeto aparecer e o controle do terminal ficar utilizável. O Emdash restaura o terminal automaticamente. No T3 Code, você clica para abri-lo. Verificamos o prompt depois de cronometrar. O T3 Code foi primeiro nas rodadas ímpares. Adicionamos as rodadas quatro e cinco porque um terminal levou 1.05 segundos para abrir na rodada dois, elevando o total dessa rodada a 2.15 segundos. Mantivemos as cinco rodadas, incluindo a variação de 91.7% nessa tarefa. Cronometramos o Emdash contra o T3 Code, não diretamente contra o Conductor. Para a nota de velocidade, pegamos o resultado do Emdash em relação ao T3 Code e o aplicamos ao resultado do T3 Code contra o Conductor. Isso supõe que a diferença entre os dois seria a mesma nas tarefas do Conductor, o que não medimos."
+    },
+    "cmp:conductor:add[0].gn[T3 Code]": {
+      "h": "3d7daa783cf5",
+      "t": "Comparamos o T3 Code e o Emdash em um único Mac M4, usando comandos de terminal locais e a reinicialização de um projeto. O Conductor ficou fora deste teste."
+    },
+    "cmp:conductor:add[0].gn[Emdash]": {
+      "h": "3d7daa783cf5",
+      "t": "Comparamos o T3 Code e o Emdash em um único Mac M4, usando comandos de terminal locais e a reinicialização de um projeto. O Conductor ficou fora deste teste."
+    }
+  }
+}

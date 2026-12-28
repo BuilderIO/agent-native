@@ -1,0 +1,596 @@
+{
+  "units": {
+    "alt:substance-3d-designer:lead": {
+      "h": "08de06e3a946",
+      "t": "إذا استبدلت Substance 3D Designer، **فهل سيظل بإمكان أحد زملائك تعديل الخامة في Painter** باستخدام أشرطة التمرير التي أعددتها؟"
+    },
+    "alt:substance-3d-designer:overview": {
+      "h": "a5666d730b5e",
+      "t": "يصدر Material Maker إصدارات منذ 2018. يشبه MaterialCraft برنامج Designer أكثر، لكنه صدر لأول مرة في November 2026، وتتوقف بعض المواد المفصلة مع ظهور خطأ."
+    },
+    "alt:substance-3d-designer:orig.intro": {
+      "h": "46a684c1e51b",
+      "t": "تطبيق Adobe لإنشاء **مواد يمكنك مواصلة ضبطها**، من الأحجار المرصوفة إلى الأقمشة."
+    },
+    "alt:substance-3d-designer:orig.good": {
+      "h": "c051409a66a4",
+      "t": "**يمكنك تسليم شخص ما مادة عليها منزلقات.** يغير هو التآكل أو اللون في Substance 3D Painter وتطبيقات أخرى دون رؤية كيفية بنائها."
+    },
+    "alt:substance-3d-designer:orig.bad": {
+      "h": "efcf7c7b5b17",
+      "t": "**يتطلب وقتًا حقيقيًا لتعلمه، وشراؤه من Adobe يعني حزمة.** تكلف مجموعة Substance 3D Collection مبلغ 59.99 $ شهريًا. على Steam، خطة Indie مع Designer وPainter بسعر 24.99 $ شهريًا، أو يمكنك شراء نسخة 2026 مقابل 199.99 $، مع تحديثات حتى مارس 2027."
+    },
+    "alt:substance-3d-designer:orig.slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "مادة حجرية في Substance 3D Designer، ظاهرة ككتل متصلة، على أسطوانة وكصورة مسطحة"
+    },
+    "alt:substance-3d-designer:orig.rev.intro": {
+      "h": "292d039ecfa6",
+      "t": "ينشئ Substance 3D Designer المواد من كتل مترابطة بدلًا من ضربات الفرشاة، لذا **يؤدي تغيير خطوة في البداية إلى تحديث كل ما يليها**. وتتطلب الرسوم البيانية المعقدة انضباطًا للحفاظ على سهولة قراءتها."
+    },
+    "alt:substance-3d-designer:orig.rev.good[0]": {
+      "h": "3eeadb1421af",
+      "t": "**لا شيء تصنعه نهائي.** غيّر حجم النمط بعد أسبوع، وسيبقى التآكل الذي أضفته في الأعلى."
+    },
+    "alt:substance-3d-designer:orig.rev.good[1]": {
+      "h": "228b323969d3",
+      "t": "**تحتفظ موادك بعناصر التحكم في Painter.** يستطيع من يرسم بمادتك تحريك المنزلقات التي اخترت مشاركتها."
+    },
+    "alt:substance-3d-designer:orig.rev.bad[0]": {
+      "h": "5a3035947bd0",
+      "t": "**المواد الكبيرة تتطلب عملًا.** يقول فنان إن المواد المعقدة تتطلب جهدًا كبيرًا لصنعها. سمّ كتلك وجمّعها من البداية."
+    },
+    "alt:substance-3d-designer:orig.rev.bad[1]": {
+      "h": "8886fef55514",
+      "t": "**تبيعه Adobe فقط كجزء من اشتراك.** ما يزال Steam يبيع نسخة لمرة واحدة."
+    },
+    "alt:substance-3d-designer:orig.rev.link": {
+      "h": "042f127294dc",
+      "t": "زيارة Substance 3D Designer"
+    },
+    "alt:substance-3d-designer:orig.rev.qa[0].q": {
+      "h": "041936836643",
+      "t": "هل يمكنني شراء Substance 3D Designer مرة واحدة؟"
+    },
+    "alt:substance-3d-designer:orig.rev.qa[0].a": {
+      "h": "487b72813933",
+      "t": "**نعم، على Steam.** نسخة 2026 بسعر 199.99 $ في الولايات المتحدة. يبيعها موقع Adobe الخاص كجزء من اشتراك."
+    },
+    "alt:substance-3d-designer:orig.rev.qa[0].sources[0]": {
+      "h": "05a5d4a3782a",
+      "t": "Designer على Steam"
+    },
+    "alt:substance-3d-designer:orig.rev.qa[0].sources[1]": {
+      "h": "6e5ac63fda46",
+      "t": "Adobe حول Designer"
+    },
+    "alt:substance-3d-designer:orig.rev.qa[1].q": {
+      "h": "9b06e637ba61",
+      "t": "هل يعمل Substance 3D Designer على Linux؟"
+    },
+    "alt:substance-3d-designer:orig.rev.qa[1].a": {
+      "h": "d5c9f0806810",
+      "t": "**نعم، عبر Steam.** يدرج Steam نسخة Linux."
+    },
+    "alt:substance-3d-designer:orig.rev.qa[1].sources[0]": {
+      "h": "05a5d4a3782a",
+      "t": "Designer على Steam"
+    },
+    "alt:substance-3d-designer:app:material-maker.intro": {
+      "h": "978ce023317e",
+      "t": "تطبيق مجاني توصل فيه وحدات البناء لإنشاء مادة و**مشاهدتها على نموذج أثناء العمل**."
+    },
+    "alt:substance-3d-designer:app:material-maker.good": {
+      "h": "e84691fd8151",
+      "t": "**يمكنك البدء بأنماط وضوضاء بدل صنع أنماطك الخاصة.** تدرج مكتبتها بجانب كتلك، وتُظهر المعاينات النتيجة مسطحة وعلى نموذج. يصدّر لـ Unity وUnreal وGodot، ويمكنه رسم مادتك على نموذج 3D."
+    },
+    "alt:substance-3d-designer:app:material-maker.bad": {
+      "h": "5b4e83a3527a",
+      "t": "**ستبدأ مواد Designer الخاصة بك من جديد.** لا تدرج وثائقه ملفات Designer ضمن ما يفتحه. أما Blender، فيقول دليله إنه يصدّر الصور وأنت تصلها بنفسك."
+    },
+    "alt:substance-3d-designer:app:material-maker.slides[0].alt": {
+      "h": "53bfcb5bc307",
+      "t": "جدار من الطوب والخشب في Material Maker، مع كتل متصلة في الوسط، والنمط كصورة مسطحة والجدار المنتهي على مكعب"
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.intro": {
+      "h": "ee59fc3345d2",
+      "t": "بُني Material Maker على الفكرة نفسها التي يقوم عليها Designer: صل نمطًا بلون أو ضوضاء وشاهد النتيجة على نموذج. بُني بمحرك ألعاب Godot. وجده شخص ما أسهل وأكثر متعة من Designer."
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.good[0]": {
+      "h": "d1da95f98dc9",
+      "t": "**شاهد النمط على نموذج أثناء العمل.** يعرض Material Maker الصورة المسطحة بجانبه، فتستطيع اكتشاف تكرار يبدو غريبًا حول زاوية."
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.bad[0]": {
+      "h": "107e220d94fb",
+      "t": "**لن يحصل Painter على منزلقاتك.** لا يصنع Material Maker ملفات SBSAR التي يسلّمها Designer، لذا يحصل من يرسم بمادتك على صور منتهية."
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.bad[1]": {
+      "h": "2f002ce78dea",
+      "t": "**رسمه أساسي.** يمكنك الرسم على نموذج، لكن أحد المعجبين يقول إنه ليس تطبيق رسم كاملًا. خطط لتطبيق ثانٍ للأعمال المفصلة."
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.q[0].text": {
+      "h": "17b9a6da5cd3",
+      "t": "بشكل مفاجئ وجدته أسهل بكثير وأكثر متعة في الاستخدام."
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.q[1].text": {
+      "h": "2458dc4d7a5b",
+      "t": "إنه مجاني ورائع."
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.qa[0].q": {
+      "h": "36150a3eb872",
+      "t": "هل Material Maker مجاني إذا كان يكلف مالًا على Steam؟"
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.qa[0].a": {
+      "h": "86e492c20e8b",
+      "t": "**نعم.** يمكنك تنزيله مجانًا من itch.io أو GitHub. نسخة Steam بسعر 14.99 $ موجودة إذا أردت دعم المشروع."
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.qa[0].sources[0]": {
+      "h": "f6fd6a32c73a",
+      "t": "تنزيلات Material Maker"
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.qa[0].sources[1]": {
+      "h": "909988663310",
+      "t": "Material Maker على Steam"
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.qa[1].q": {
+      "h": "1ae2d86f39ac",
+      "t": "هل يمكنني استخدام Material Maker ضمن سير عملي للألعاب؟"
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.qa[1].a": {
+      "h": "75763229ac53",
+      "t": "**يعتمد على المحرك.** يأخذ Unity وGodot مادة منتهية. أما Unreal Engine 5، فغيّر إعدادًا واحدًا أولًا، ثم يبني نص برمجي المادة لك. في Unreal Engine 4 تصلها يدويًا."
+    },
+    "alt:substance-3d-designer:app:material-maker.rev.qa[1].sources[0]": {
+      "h": "740acc30d1ae",
+      "t": "Material Maker حول التصدير"
+    },
+    "alt:substance-3d-designer:app:materialcraft.intro": {
+      "h": "83ca0bc67a7a",
+      "t": "يناسب MaterialCraft مستخدمي Designer الذين يريدون **عناصر تحكم مألوفة ومكتبة أنماط يمكنهم تعديلها**."
+    },
+    "alt:substance-3d-designer:app:materialcraft.good": {
+      "h": "4771daa8c692",
+      "t": "**تنتقل عادات Designer الخاصة بك إليه.** يصف دليل MaterialCraft كيفية البحث عن كتلة ووصلها وضبطها في لوحة على اليمين."
+    },
+    "alt:substance-3d-designer:app:materialcraft.bad": {
+      "h": "3b1718346e8b",
+      "t": "**تفشل بعض الكتل عند دقات أعلى.** يمكن لنمط يعاين جيدا عند حجم صغير أن يتوقف بخطأ عندما ترفع الدقة."
+    },
+    "alt:substance-3d-designer:app:materialcraft.slides[0].alt": {
+      "h": "58ef3c1b6bab",
+      "t": "بلاطة خضراء مزججة في MaterialCraft، مع كتلها المتصلة في الأعلى، والبلاطة على مكعب مدور وإحدى صورها في الأسفل"
+    },
+    "alt:substance-3d-designer:app:materialcraft.slides[1].alt": {
+      "h": "73148ce02f05",
+      "t": "رسم العقد Atomic المدمج في MaterialCraft مع مكعب 3D Rounded ومعاينة 2D مفتوحين. السحب في عرض 3D يدير المكعب المظلل، والسحب عودة يعيد الزاوية البداية."
+    },
+    "alt:substance-3d-designer:app:materialcraft.slides[1].clip.alt": {
+      "h": "73148ce02f05",
+      "t": "رسم العقد Atomic المدمج في MaterialCraft مع مكعب 3D Rounded ومعاينة 2D مفتوحين. السحب في عرض 3D يدير المكعب المظلل، والسحب عودة يعيد الزاوية البداية."
+    },
+    "alt:substance-3d-designer:app:materialcraft.slides[2].alt": {
+      "h": "098ba3f232a3",
+      "t": "مادة بلاطة خضراء مزججة على كرة معاينة، مُصيّرة في MaterialCraft"
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.intro": {
+      "h": "4e18f5cb339a",
+      "t": "حتى مشروع Designer يفتح في MaterialCraft يمكن أن يفقد تعديلاتك ويحظر الاتصالات في طريق العودة."
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.good[0]": {
+      "h": "5ee48c1623d9",
+      "t": "**تنتقل عاداتك معك.** يصف MaterialCraft سير العمل نفسه: ابحث عن كتلة باستخدام مفتاح المسافة، وصّلها ثم عدّلها في اللوحة اليمنى."
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.good[1]": {
+      "h": "583646539698",
+      "t": "**ابدأ بنمط من المكتبة.** عُرضت معظم الأنماط بوضوح، لكن بعضها لم ينجح عندما طلبنا صورة أكثر تفصيلًا."
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.good[2]": {
+      "h": "1eead798c37a",
+      "t": "**يستطيع وكيل ذكاء اصطناعي بناء مادة لك.** أوامره مفتوحة لوكيل، لذا صِف سطحًا ثم غيّر الكتل بنفسك."
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.bad[0]": {
+      "h": "2bcffa7c8868",
+      "t": "**بعض الضوضاء الجاهزة تتعطل عند أحجام أكبر.** قد يفشل نمط يبدو صحيحًا في معاينة صغيرة عندما تزيد الدقة."
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.bad[1]": {
+      "h": "c46582aafe22",
+      "t": "**تعرض صفحة المشروع مكتبة أقدم.** لم يواكب سردها المجموعة الحالية من المواد."
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.q[0].text": {
+      "h": "081c4f63b2c1",
+      "t": "...بعض ضوضاء المكتبة تفشل عند مقاييس أعلى"
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.q[0].source": {
+      "h": "48ad4fd271f6",
+      "t": "GitHub, 2026, على النسخة 0.5"
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.qa[0].q": {
+      "h": "7bf264f1b336",
+      "t": "هل الكتلة الوردية الزاهية في MaterialCraft خطئي؟"
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.qa[0].a": {
+      "h": "a60def8ce0fe",
+      "t": "**لا، يعني ذلك أن الكتلة اصطدمت بحد مدمج.** أبلغ أحد المستخدمين أن Dirt 4 عملت عند 512 بكسل وفشلت عند 1024، لذا يمكن لخفض الحجم أو تبديل الضوضاء تجنب الخطأ."
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[0]": {
+      "h": "d788b854fea3",
+      "t": "مشكلة MaterialCraft 409"
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.qa[0].sources[1]": {
+      "h": "09e7a64ed1e2",
+      "t": "مشكلة MaterialCraft 548"
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.qa[1].q": {
+      "h": "196735fd1302",
+      "t": "هل يمكنني مشاركة أشرطة التمرير من دون MaterialCraft؟"
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.qa[1].a": {
+      "h": "139543427961",
+      "t": "**يحتاج زميلك إلى تثبيت تطبيقَي سطح المكتب كليهما** لتعديل خامة مرتبطة في TextureCraft. يجب تثبيت MaterialCraft على الكمبيوتر نفسه. لا يستطيع Painter قراءة الملف، لذا أرسل الصور النهائية إلى أي شخص لا يملك التطبيقين."
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.qa[1].sources[0]": {
+      "h": "6128f93f5904",
+      "t": "وثائق MaterialCraft"
+    },
+    "alt:substance-3d-designer:app:materialcraft.rev.qa[1].sources[1]": {
+      "h": "cd50762d7034",
+      "t": "دليل TextureCraft حول المواد المرتبطة"
+    },
+    "alt:substance-3d-designer:out:material-maker.action": {
+      "h": "e191b2a09695",
+      "t": "زيارة Material Maker"
+    },
+    "alt:substance-3d-designer:compat.heading": {
+      "h": "8240ba7b95e2",
+      "t": "هل يمكنني إحضار مشاريع Designer الخاصة بي؟"
+    },
+    "alt:substance-3d-designer:compat.body": {
+      "h": "7bd6f33e0d15",
+      "t": "**يمكن لـ MaterialCraft أن يرفع دقة النسيج المحفوظة.** عادت نسختان من نسخنا إلى Designer بتفاصيل أدق لأن MaterialCraft حفظ 1024 بكسل حيث لم تضبط الأصول حجما (يستخدم Designer افتراضيا 256 بكسل)."
+    },
+    "alt:substance-3d-designer:compat.evidence": {
+      "h": "681317bd2c7b",
+      "t": "Adobe حول ملفات SBSAR"
+    },
+    "alt:substance-3d-designer:compat.table.takeaway": {
+      "h": "26ab3c2b2e6f",
+      "t": "**4 فقط من 12 مشروع Designer عادت من MaterialCraft بمظهر صحيح.** فقد خمسة تعديلات واتصالات كتل، ولا يفتح Material Maker ملفات SBS."
+    },
+    "alt:substance-3d-designer:compat.table.col[0]": {
+      "h": "d10f2545fa08",
+      "t": "SBS الخاص بـ Designer في"
+    },
+    "alt:substance-3d-designer:compat.table.col[1]": {
+      "h": "8b8b47653af0",
+      "t": "عودة إلى Designer"
+    },
+    "alt:substance-3d-designer:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "ماذا تتوقع"
+    },
+    "alt:substance-3d-designer:compat.table.row[0].c[0]": {
+      "h": "688fbff3b7fa",
+      "t": "SBS أصلي"
+    },
+    "alt:substance-3d-designer:compat.table.row[0].c[1]": {
+      "h": "b7c23f259a17",
+      "t": "لا شيء لتحويله"
+    },
+    "alt:substance-3d-designer:compat.table.row[0].c[2]": {
+      "h": "34b00d7a975e",
+      "t": "تنقل ملفات SBSAR أشرطة التمرير إلى تطبيقات أخرى، لكنها لا تنقل خطوات الإنشاء. **اطلب مشروع SBS** عندما تحتاج إلى تعديل طريقة الإنشاء نفسها."
+    },
+    "alt:substance-3d-designer:compat.table.row[1].c[0]": {
+      "h": "286245e9e117",
+      "t": "فُتح 12 من 12"
+    },
+    "alt:substance-3d-designer:compat.table.row[1].c[1]": {
+      "h": "39470a286dad",
+      "t": "7 من 12 احتفظت بالتعديلات"
+    },
+    "alt:substance-3d-designer:compat.table.row[1].c[2]": {
+      "h": "52e9fd401e28",
+      "t": "فُتحت المشاريع الـ12 كلها، وعادت سبعة إلى Designer مع بقاء تعديلاتها سليمة (طابقت أربعة المظهر الأصلي). **فقدت الخمسة الأخرى التعديل والاتصالات بين الكتل**."
+    },
+    "alt:substance-3d-designer:compat.table.row[2].c[0]": {
+      "h": "6a3d19ed8004",
+      "t": "SBS غير مدرج"
+    },
+    "alt:substance-3d-designer:compat.table.row[2].c[1]": {
+      "h": "69c21b82dd81",
+      "t": "لا ملفات SBS لإعادتها"
+    },
+    "alt:substance-3d-designer:compat.table.row[2].c[2]": {
+      "h": "9f0a4cdbec86",
+      "t": "يحمّل كوده فقط نوعي مشاريعه الخاصين. أعد بناء المواد هناك؛ التصديرو لـ Unity وUnreal وGodot مدرجة في دليله."
+    },
+    "orig:substance-3d-designer:plans": {
+      "h": "00dea5c5e94c",
+      "t": "تبيع Adobe تطبيق Designer ضمن مجموعة Substance 3D Collection بسعر $59.99 شهريًا.\n\nعلى Steam، تبلغ تكلفة خطة Indie التي تضم Designer وPainter مبلغ $24.99 شهريًا، أو يمكنك **شراء إصدار 2026 نهائيًا بسعر $199.99**، مع تحديثات حتى مارس 2027. تم التحقق في ديسمبر 2026."
+    },
+    "orig:substance-3d-designer:guideLink": {
+      "h": "2a1c9e1c98de",
+      "t": "اطّلع على جميع بدائل Substance 3D Designer"
+    },
+    "orig:substance-3d-designer:slides[0].alt": {
+      "h": "60277c905aa5",
+      "t": "مادة حجرية في Substance 3D Designer، معروضة كوحدات مترابطة، وعلى أسطوانة، وكصورة مسطحة"
+    },
+    "orig:substance-3d-designer:perf.summary": {
+      "h": "a4449f3cffef",
+      "t": "**أنهى Designer المهام الثلاث كلها في وقت أقصر.** بعد أن غيّرنا قيمة واحدة، تحدثت خريطة الألوان في نحو نصف ثانية في Designer وفي ثانية ونصف في MaterialCraft."
+    },
+    "orig:substance-3d-designer:perf.scope": {
+      "h": "c6f60f9b9ed8",
+      "t": "ثلاث جولات على جهاز Mac واحد بدقة 4,096 × 4,096 بكسل · 27 ديسمبر 2026"
+    },
+    "orig:substance-3d-designer:perf.method": {
+      "h": "8eb6f508c804",
+      "t": "شغّلنا Substance 3D Designer 16.1.2 و MaterialCraft 0.5.0 على جهاز Mac واحد من نوع M4 بذاكرة 16 GB ونظام macOS 26.6.2 في 27 ديسمبر 2026. عمل كلاهما بدقة 4,096 × 4,096 بكسل. تناوبنا على من يبدأ أولا عبر ثلاث جولات واستخدمنا الوقت الأوسط لكل مهمة. قمنا بتوقيت التعديل من لحظة المفتاح الذي طبّق الرقم حتى تحدثت خريطة الألوان النهائية. كان ذلك Return في Designer والرقم نفسه في MaterialCraft."
+    },
+    "orig:substance-3d-designer:perf.limits": {
+      "h": "9321c3cc2986",
+      "t": "يبدأ MaterialCraft بمعاينة بدقة 512 بكسل. رفعناها لتطابق Designer، لذا قد يبدو MaterialCraft أسرع عند إعداده الافتراضي. استبعدنا الجولات السابقة ذات الدقات المختلفة. تأتي درجة Material Maker من اختبار منفصل على Linux مقابل MaterialCraft."
+    },
+    "orig:substance-3d-designer:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة القياس وكل جولة"
+    },
+    "cmp:substance-3d-designer:gridIntro": {
+      "h": "e80f6daaaa05",
+      "t": "يضم MaterialCraft معظم الأدوات اليومية ومكتبة كبيرة. **تنقل ملفات SBSAR من Designer أشرطة التمرير إلى تطبيقات أخرى.** ويضم Material Maker معظم أدوات الإنشاء أيضًا، لكن SBS ليس ضمن أنواع الملفات التي يذكرها للمشاريع."
+    },
+    "cmp:substance-3d-designer:takeaway": {
+      "h": "58fb405db16d",
+      "t": "**ابق مع Substance 3D Designer إذا كان أشخاص آخرون يعدلون موادك** في Painter عبر ملفات SBSAR، أو إذا اعتمدت على مكتبته.\n\n**انظر إلى Material Maker إذا كنت تصنع مواد للألعاب** (Unity أو Unreal أو Godot) وليس لديك مشاريع Designer تنقلها. تعطل مرة واحدة قبل أن يعمل عند إعادة المحاولة.\n\n**جرب MaterialCraft إذا أردت بناء مواد في تخطيط مثل Designer** وتحتاج فقط الصور المنتهية."
+    },
+    "cmp:substance-3d-designer:method": {
+      "h": "ff25a2244d9b",
+      "t": "أخذنا ميزات Substance 3D Designer من وثائق Adobe. ‏SBS هو تنسيق Designer الخاص، لذا يقول التوافق فيه Native. ويستبعده التقييم العام.\n\nيُثبّت Get إصدار الويب من MaterialCraft. استخدمنا تطبيق Mac وأداة سطر الأوامر لفحوصات البلاطات وتصدير الصور و FX-Map. كما تحققنا من وثائق المصنّعين وشفرتهم المصدرية.\n\nجرّبنا 12 مشروعا من مشاريع Designer في إصدار الويب من MaterialCraft (0.5.0) وفي Designer 16.1.2، وكلاهما على Mac. أنشأ أشخاص آخرون المشاريع الاثني عشر كلها ونشرها. خمسة منها معادن مبنية من الكتل الست نفسها بقيم مختلفة.\n\nفتحنا كل مشروع في MaterialCraft خلال 15 دقيقة، وغيّرنا قيمة واحدة، وحفظناه بصيغة SBS وفتحنا النسخة في Designer بجانب الأصل بالتغيير نفسه. وفي منتصف العمل وضعنا حدا زمنيا قدره 30 دقيقة لإعادة الحساب بعد التغيير.\n\nحصل مشروعان على محاولة ثانية لأن الأولى انتهت دون نتيجة، ولا تُحسب إلا الثانية. فُتحت المشاريع الاثنا عشر كلها في MaterialCraft، وفتحت 7 من النسخ المحفوظة الاثنتي عشرة في Designer مع بقاء تغييرنا في مكانه ودون أي إصلاح، وبدت 4 من تلك السبع صحيحة لقارئَي الذكاء الاصطناعي لدينا كليهما (حكّم نموذجا ذكاء اصطناعي على النسخ المحفوظة بدلا من شخص). أظهر اثنان من السبع، وهما حجر وصدأ، تفاصيل أدق من الأصول. يحفظ MaterialCraft حجم صورة قدره 1024 px في النسخة. لم تعيّن تلك الأصول أي حجم، لذا يرسمها Designer بدقة 256 px. اختلف القارئان حول الأخير، وهو مجموعة ألواح خشبية. النسخ الخمس الأخرى هي المعادن. فُتحت في Designer دون الوصلات بين كتلها، ولم يكن تغييرنا موجودا فيها هناك. وفي MaterialCraft كانت صور اللمعان والوهج فيها سوداء، رغم أن الأصول تُظهر ألوانا في Designer. لم نقيّم كيف بدت السبعة الأخرى داخل MaterialCraft، لأننا لم نضبط التطبيقين على حجم الصورة نفسه ولا على إضاءة 3D نفسها. كان ذلك خطأنا، وقررنا استبعاد تلك المقارنة بعد رؤية إجابات القارئين.\n\nعلى جهاز Mac، عرضت أداة سطر الأوامر في MaterialCraft 163 من أصل 180 نمطا وضوضاءا ومادة بدقة 1024 بكسل. وفشل الباقي وعدده 17، بما في ذلك Dirt 4.\n\nتحققنا من Material Maker 1.8 على Linux وعلى جهاز Mac. فُتحت الصور الست كلها من تصدير Blender الخاص به. وعلى Linux تحققنا من الكتل المتصلة والمكتبة ومعاينة 3D والرسومات SVG والتصديرات ونشر SBSAR والمواد القابلة للتعديل؛ تعطّل Material Maker مرة واحدة على Linux أثناء إعادة توصيل عنصر تحكم في الألوان، ثم عمل عند المحاولة الثانية.\n\nعلى جهاز Mac بحثنا عن إشارات مرجعية للمخطط. كما حاولنا فتح ملف SBS واحد هناك، كنا قد أنشأناه بأنفسنا باستخدام MaterialCraft، ولم يُفتح شيء. لا يحمّل كود Material Maker إلا نوعي ملفات المشاريع الخاصين به، لذا فإن درجة توافقه هي 0. يذكر كل صف ما جرّبناه، والباقي يأتي من وثائقه وشفرته المصدرية.\n\nنحسب درجة الميزات مرتين، أولا مع تخطي المجهولات ثم مع عدّها مفقودة. إذا تطابقت الحروف نستخدم الدرجة الأقل. لا نمنح أي درجة إذا اختلفت الحروف أو كان أكثر من ميزة واحدة من كل خمس ميزات مجهولة.\n\nقمنا بتوقيت Designer و MaterialCraft على جهاز Mac واحد بدقة 4,096 × 4,096 بكسل. كما قمنا بتوقيت MaterialCraft و Material Maker على Linux ببطاقة رسوميات NVIDIA L4."
+    },
+    "cmp:substance-3d-designer:row:connected-blocks.note": {
+      "h": "e60dfcbba702",
+      "t": "تعمل التطبيقات الثلاثة كلها بهذه الطريقة. تصل كتلة بأخرى حتى تبدو المادة صحيحة."
+    },
+    "cmp:substance-3d-designer:row:3d-preview.note": {
+      "h": "408e06a13053",
+      "t": "تعرض التطبيقات الثلاثة كلها المادة على نموذج أثناء العمل. أعادت إعادة فتح مشروع Material Maker واحد على Linux لون النموذج ورديًا بينما بقيت الصورة المسطحة صحيحة. لا نعرف لماذا."
+    },
+    "cmp:substance-3d-designer:row:sbs-projects.note": {
+      "h": "0fb8a6b9cf73",
+      "t": "فتحت مشاريع Designer الـ 12 كلها في MaterialCraft، وعادت 7 إلى Designer مع بقاء التعديلات سليمة، وطابق 4 الشكل الأصلي (فقد خمسة تعديلات واتصالات كتل). لا يعد صانعو MaterialCraft بأن كل تغيير يمكن أن يعود. SBS ليست من أنواع المشاريع التي يسردها Material Maker."
+    },
+    "cmp:substance-3d-designer:row:ready-made-blocks.note": {
+      "h": "eea2da0ace02",
+      "t": "لدى MaterialCraft مكتبة كبيرة. من بين 180 نمطًا وضجيجًا ومادة نهائية، عُرض 163 بوضوح بدقة 1024 بكسل على Mac، وفشل 17. غيّرنا نمط الطوب في Material Maker على Linux."
+    },
+    "cmp:substance-3d-designer:row:image-export.note": {
+      "h": "d4fa60aa6745",
+      "t": "يحفظ Designer وMaterialCraft PNG وTGA وEXR وغيرها. في تطبيق Mac، صدّرنا خريطة ارتفاع كصورة PNG بـ 16 بت. أعطانا تصدير Blender من Material Maker صور PNG وEXR على Linux."
+    },
+    "cmp:substance-3d-designer:row:publish-sbsar.note": {
+      "h": "e2fc710da7f8",
+      "t": "يحفظ MaterialCraft بدلًا من ذلك ملف MCMAT الخاص به. يدرج صانعوه TextureCraft كتطبيق يقرؤه. قائمة تصدير Material Maker لا تدرج SBSAR أيضًا."
+    },
+    "cmp:substance-3d-designer:row:frames-and-comments.note": {
+      "h": "c266711802c0",
+      "t": "سمّ أجزاء مشروع كبير. يصف دليل MaterialCraft الإطارات والتعليقات. يصف دليل Material Maker مربع تعليق يؤطر الكتل التي اخترتها."
+    },
+    "cmp:substance-3d-designer:row:svg-artwork.note": {
+      "h": "0d006ef57de5",
+      "t": "يستبعد Designer وMaterialCraft نص SVG ما لم تحوّله إلى أشكال أولًا. لا يدعم Designer التدرجات أيضًا، ويستبعد MaterialCraft الصور المرتبطة. على Linux، احتفظ Material Maker بمثلث صورتنا وتدرجها لكنه فقد نصها."
+    },
+    "cmp:substance-3d-designer:row:adjust-in-painter.note": {
+      "h": "8e231ab4fbe5",
+      "t": "تعمل منزلقات Designer في Substance 3D Painter. تعمل منزلقات MaterialCraft في تطبيق سطح مكتب TextureCraft إذا ثُبّت كلا التطبيقين، لكن الطبعة المتصفحية من TextureCraft تُظهرها فقط. بعد إعادة وصل التحكم في اللون في Material Maker، تغيّر الطوب من أصفر إلى أزرق. انهار مرة واحدة على Linux، ثم عمل عند التشغيل مجددًا. لم ننقل مادة قابلة للضبط من Material Maker إلى تطبيق آخر."
+    },
+    "cmp:substance-3d-designer:row:blur.note": {
+      "h": "ff022012d450",
+      "t": "ليّن صورة أو قناعًا. استخدمناه في نسخة الويب من MaterialCraft."
+    },
+    "cmp:substance-3d-designer:row:sharpen.note": {
+      "h": "8c884cc08c99",
+      "t": "أبرز التفاصيل الدقيقة."
+    },
+    "cmp:substance-3d-designer:row:directional-blur.note": {
+      "h": "97786c43478e",
+      "t": "ليّن التفاصيل على طول زاوية تختارها."
+    },
+    "cmp:substance-3d-designer:row:outside-fonts.note": {
+      "h": "44614a976b99",
+      "t": "يستخدم MaterialCraft خطًا محفوظًا مع المشروع. إذا كان الخط مفقودًا، يستبدله بآخر دون تحذير. لم يُعثر على أمر لإضافة خط. يفتح Material Maker خطوط TTF وOTF."
+    },
+    "cmp:substance-3d-designer:row:navigation-pins.note": {
+      "h": "f6a761d6560a",
+      "t": "قفز بين المواضع المُعلّمة. لم يُعثر على طريقة لوضع إشارة مرجعية لموضع في رسم Material Maker على Mac."
+    },
+    "cmp:substance-3d-designer:row:channel-shuffle.note": {
+      "h": "3339ef545c66",
+      "t": "احزم عدة أقنعة في صورة واحدة."
+    },
+    "cmp:substance-3d-designer:row:fx-maps.note": {
+      "h": "a0eef525b686",
+      "t": "بعثر الأشكال وكرّرها وفق قواعد. شغّلنا خريطتَي FX-Map في MaterialCraft. يمكن لـ Material Maker استخدام صورة لتغيير موضع كل نسخة وحجمها وزاويتها، لكن لم نتمكن من تأكيد وجود قواعد تُطبّق بشكل منفصل على كل نسخة."
+    },
+    "cmp:substance-3d-designer:row:pixel-functions.note": {
+      "h": "7b791a4c96d1",
+      "t": "احسب كل بكسل بنفسك."
+    },
+    "cmp:substance-3d-designer:row:value-functions.note": {
+      "h": "76022eae9f61",
+      "t": "احسب قيمة واحدة واستخدمها في أي مكان. تقبل معظم حقول الأعداد العشرية في Material Maker الصيغ. لم نستطع تأكيد طريقة لمشاركة نتيجة محسوبة في المشروع كله."
+    },
+    "cmp:substance-3d-designer:fb[0].miss": {
+      "h": "933b86c9e325",
+      "t": "يقول أحد الفنانين إن **إنشاء مواد معقدة يتطلب جهدًا كبيرًا**."
+    },
+    "cmp:substance-3d-designer:fb[0].q[0].text": {
+      "h": "ee8558797768",
+      "t": "جرّبت بعضًا من إعداد الخامات باستخدام Substance Designer وأعجبتني الطريقة كثيرًا، لكنني لم أعمل على هذا النوع من أعمال 3D مؤخرًا."
+    },
+    "cmp:substance-3d-designer:fb[0].q[0].source": {
+      "h": "8c16cb60d904",
+      "t": "Hacker News، 4 يوليو 2021"
+    },
+    "cmp:substance-3d-designer:fb[1].miss": {
+      "h": "b767c567f307",
+      "t": "**تفشل بعض أصوات الضجيج في المكتبة عند المقاييس الأعلى**، وفقًا لما ذكره أحد المستخدمين."
+    },
+    "cmp:substance-3d-designer:fb[1].q[0].text": {
+      "h": "b2b0894225b4",
+      "t": "بعض ضوضاء المكتبة تفشل عند مقاييس أعلى"
+    },
+    "cmp:substance-3d-designer:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:substance-3d-designer:trial.summary": {
+      "h": "a4449f3cffef",
+      "t": "**أنهى Designer المهام الثلاث كلها في وقت أقصر.** بعد أن غيّرنا قيمة واحدة، تحدثت خريطة الألوان في نحو نصف ثانية في Designer وفي ثانية ونصف في MaterialCraft."
+    },
+    "cmp:substance-3d-designer:trial.method": {
+      "h": "9f29b3a37618",
+      "t": "شغّلنا Substance 3D Designer 16.1.2 و MaterialCraft 0.5.0 على جهاز Mac واحد من نوع M4 بذاكرة 16 GB ونظام macOS 26.6.2 في 27 ديسمبر 2026. عمل كلاهما بدقة 4,096 × 4,096 بكسل. تناوبنا على من يبدأ أولا عبر ثلاث جولات واستخدمنا الوقت الأوسط لكل مهمة. قمنا بتوقيت التعديل من لحظة المفتاح الذي طبّق الرقم حتى تحدثت خريطة الألوان النهائية. كان ذلك Return في Designer والرقم نفسه في MaterialCraft. يبدأ MaterialCraft بمعاينة بدقة 512 بكسل. رفعناها لتطابق Designer، لذا قد يبدو MaterialCraft أسرع عند إعداده الافتراضي. استبعدنا الجولات السابقة ذات الدقات المختلفة. تأتي درجة Material Maker من اختبار منفصل على Linux مقابل MaterialCraft."
+    },
+    "cmp:substance-3d-designer:qa[0][0]": {
+      "h": "b15c561718ba",
+      "t": "هل يستطيع شخص آخر ضبط المادة التي أصنعها؟"
+    },
+    "cmp:substance-3d-designer:qa[0][1]": {
+      "h": "9d1dd9eece2d",
+      "t": "**إذا كان فريقك يعمل بملفات SBSAR، فابقَ مع Designer.** فهو ينشر ملفًا لا يتضمن إلا عناصر التحكم التي تختارها.\n\nيصدّر Material Maker الصور النهائية (وأدوات تظليل مباشرة تصبح منزلقاتها ثابتة في Godot وUnity)، بينما لا يتيح تنسيق MaterialCraft استخدام المنزلقات إلا عند تثبيت تطبيقي TextureCraft وMaterialCraft لسطح المكتب معًا."
+    },
+    "cmp:substance-3d-designer:qa[0][2]": {
+      "h": "2606bd6df946",
+      "t": "شيدرات Material Maker الحية"
+    },
+    "cmp:substance-3d-designer:qa[1][0]": {
+      "h": "b491d65bbbf1",
+      "t": "ما التطبيق المجاني الأقرب إلى Designer؟"
+    },
+    "cmp:substance-3d-designer:qa[1][1]": {
+      "h": "81e62bd23477",
+      "t": "**يبدو MaterialCraft الأقرب ويذكر استيراد SBS، بينما يستخدم Material Maker طريقة العقد نفسها ولديه سجل أطول.**"
+    },
+    "cmp:substance-3d-designer:qa[1][2]": {
+      "h": "180621b9b135",
+      "t": "MaterialCraft على GitHub"
+    },
+    "cmp:substance-3d-designer:qa[2][0]": {
+      "h": "ccc3d45507f0",
+      "t": "هل يمكنني تحرير SBSAR في تطبيق مجاني؟"
+    },
+    "cmp:substance-3d-designer:qa[2][1]": {
+      "h": "7e57600596b9",
+      "t": "**لا، اطلب مشروع SBS الأصلي** إذا كنت بحاجة إلى تغيير النمط نفسه؛ إذ لا يكشف SBSAR إلا عناصر التحكم التي اختارها مؤلفه."
+    },
+    "cmp:substance-3d-designer:qa[2][2]": {
+      "h": "681317bd2c7b",
+      "t": "Adobe حول ملفات SBSAR"
+    },
+    "cmp:substance-3d-designer:qa[3][0]": {
+      "h": "d63c584e517c",
+      "t": "هل يمكنني استخدام هذه المواد في Blender؟"
+    },
+    "cmp:substance-3d-designer:qa[3][1]": {
+      "h": "de42f9bbfd16",
+      "t": "**نعم.** صدّر الصور النهائية وصِلها في محرر التظليل في Blender."
+    },
+    "cmp:substance-3d-designer:qa[3][2]": {
+      "h": "ec8ac4da4ba2",
+      "t": "دليل تصدير Material Maker"
+    },
+    "cmp:substance-3d-designer:qa[4][0]": {
+      "h": "87ff10765116",
+      "t": "هل أحتاج Painter بالإضافة إلى Designer؟"
+    },
+    "cmp:substance-3d-designer:qa[4][1]": {
+      "h": "7c59958fca4c",
+      "t": "**فقط إذا كنت تريد الرسم يدويًا على النماذج.** تتضمن مجموعة Substance 3D من Adobe بسعر $59.99 كلا التطبيقين، وكذلك خطة Indie بسعر $24.99 على Steam."
+    },
+    "cmp:substance-3d-designer:qa[4][2]": {
+      "h": "114020d3688e",
+      "t": "بدائل Substance 3D Painter"
+    },
+    "cmp:substance-3d-designer:qa[5][0]": {
+      "h": "4afe2be954db",
+      "t": "لماذا فقد مشروع MaterialCraft صوره على حاسوب آخر؟"
+    },
+    "cmp:substance-3d-designer:qa[5][1]": {
+      "h": "e4c5c1c3c98a",
+      "t": "**أرسل ملف SBS ومجلد “resources” معًا**، أو احفظ مشروع MCRAFT بدلًا منه، إذ يجمع كل شيء في ملف واحد."
+    },
+    "cmp:substance-3d-designer:qa[5][2]": {
+      "h": "180621b9b135",
+      "t": "MaterialCraft على GitHub"
+    },
+    "gr:alternatives/substance-3d-designer:MaterialCraft:Development.s": {
+      "h": "6c968f0b846d",
+      "t": "صدر MaterialCraft أول مرة في نوفمبر 2026، لذا لا يملك شهرًا كاملًا من الإصدارات للتحقق منه بعد."
+    },
+    "gr:alternatives/substance-3d-designer:MaterialCraft:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "جديد"
+    },
+    "gr:alternatives/substance-3d-designer:MaterialCraft:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "لا مراجعات عمومية بعد."
+    },
+    "gr:alternatives/substance-3d-designer:MaterialCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "تقارير قليلة جدًا"
+    },
+    "alt:substance-3d-designer:orig.rev.q[0].text": {
+      "h": "ee8558797768",
+      "t": "جرّبت بعضًا من إعداد الخامات باستخدام Substance Designer وأعجبتني الطريقة كثيرًا، لكنني لم أعمل على هذا النوع من أعمال 3D مؤخرًا."
+    },
+    "alt:substance-3d-designer:orig.rev.q[0].source": {
+      "h": "8c16cb60d904",
+      "t": "Hacker News، 4 يوليو 2021"
+    },
+    "alt:substance-3d-designer:orig.rev.q[1].text": {
+      "h": "9ac24506dd10",
+      "t": "بصراحة، يتطلب إنشاء مواد معقدة في SD جهدًا كبيرًا جدًا."
+    },
+    "alt:substance-3d-designer:orig.rev.q[1].source": {
+      "h": "d558ec2c8ab0",
+      "t": "Blender Artists، 2017"
+    },
+    "cmp:substance-3d-designer:fb[0].love": {
+      "h": "6987dcf7bf44",
+      "t": "يحب الفنانون الذين يستخدمون Designer **طريقته القائمة على العقد لإنشاء المواد**."
+    },
+    "cmp:substance-3d-designer:fb[0].q[1].text": {
+      "h": "9ac24506dd10",
+      "t": "بصراحة، يتطلب إنشاء مواد معقدة في SD جهدًا كبيرًا جدًا."
+    },
+    "cmp:substance-3d-designer:fb[0].q[1].source": {
+      "h": "d558ec2c8ab0",
+      "t": "Blender Artists، 2017"
+    },
+    "alt:substance-3d-designer:app:material-maker.slides[1].alt": {
+      "h": "b385ba48d428",
+      "t": "Material Maker 1.8 يبني مادة خشبية، مع كتلتي Warp وBlend متصلتين في المنتصف، ومكتبة الكتل على اليسار، وحبيبات الخشب على مكعب مستدير في معاينة 3D في الأسفل يمينًا"
+    },
+    "cmp:substance-3d-designer:add[0].summary": {
+      "h": "8efadeb4a751",
+      "t": "**يبدو Material Maker أسرع بكثير عند تعديل مادة** تغييرًا واحدًا في كل مرة. يحدث ضبط المستويات هناك فورًا تقريبًا، بينما قد يتوقف MaterialCraft لنحو تسع ثوانٍ تقريبًا.\n\nيفتح Material Maker المشاريع أيضًا ويصدّر النسيجات المنتهية بسرعة أكبر. لا يُدرج Substance 3D Designer هنا، وقد تختلف النتائج على مخططات أخرى."
+    },
+    "cmp:substance-3d-designer:trial.scope": {
+      "h": "c6f60f9b9ed8",
+      "t": "ثلاث جولات على جهاز Mac واحد بدقة 4,096 × 4,096 بكسل · 27 ديسمبر 2026"
+    },
+    "cmp:substance-3d-designer:add[0].method": {
+      "h": "6959fad706ae",
+      "t": "قمنا بتوقيت Material Maker 1.8 (إصدار Linux الأصلي باستخدام Vulkan على NVIDIA L4) و MaterialCraft web 0.5.0 (في Chrome for Testing 159.0.8154.112 مع OpenGL العتادي عبر --use-angle=gl على NVIDIA L4 نفسه) في 26 ديسمبر 2026، على جهاز Linux نفسه العامل بنظام Ubuntu 24.04 (16 وحدة CPU افتراضية، وذاكرة 64 GB، و GPU من نوع NVIDIA L4). شغّل كلا التطبيقين المخطط نفسه المصنوع ذاتيا والمبني من صورتين نقطيتين PNG من نوع 8-bit بأبعاد 4096x4096 عبر Levels/Tones ومزج Multiply لإنتاج خرائط BaseColour و Height و Roughness. يحسب MaterialCraft داخليا بدقة 16 بت لكل قناة على خيط CPU واحد في WebAssembly ويصدّر ملفات PNG خام من نوع 8-bit داخل ملف ZIP واحد غير مضغوط؛ ويعرض Material Maker مخططات العقد على GPU بنقطة عائمة 16-bit لكل قناة (rgba16f) افتراضيا ويصدّر ثلاثة ملفات PNG منفصلة من نوع 8-bit. نفّذ كل تطبيق المهام الثلاث كلها خمس مرات بالتناوب، مع فتح تطبيق واحد في كل مرة في عملية جديدة، ويُحسب الوقت الأوسط. يحصل كل تطبيق على عشر ثانية لكل مهمة دون خصم، ولا تُحسب المهمة إلا إذا احتاج تطبيق واحد على الأقل إلى ثانية أو أكثر. يبدأ الفتح من تأكيد ملف المشروع حتى تنتهي معاينة 512 بكسل من الرسم وتتوقف عن التغيير لمدة ثانيتين. يؤدي تغيير حد واحد في Levels إلى ضبط الحد الأقصى لمخرج Red في مدخل الألوان من 0.90 إلى 0.00 عند معاينة بدقة 2048 بكسل حتى تستقر المعاينة على النتيجة المعاد تلوينها لمدة ثانيتين. يبدأ التصدير من النقر على Export/Open حتى تتوقف ملفات الإخراج عن التغيير لمدة ثانيتين، في جلسة جديدة دون أي تصدير سابق. اختبرنا على Linux ببطاقة رسوميات NVIDIA L4، لا على macOS أو Windows. يقارن اختبار Linux المنفصل هذا Material Maker مع MaterialCraft. يغطي هذا الاختبار مخططا واحدا من Levels و Multiply قائما على الصور النقطية؛ وقد تعطي الضوضاء الإجرائية و FX-Maps والمشاريع الأكبر متعددة المخططات نتائج مختلفة."
+    }
+  }
+}

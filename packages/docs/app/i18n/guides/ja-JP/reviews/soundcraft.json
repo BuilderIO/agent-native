@@ -1,0 +1,472 @@
+{
+  "units": {
+    "rev:soundcraft:title": {
+      "h": "4fdb620b6f38",
+      "t": "SoundCraftレビュー：2027年にAuditionの代わりになる？"
+    },
+    "rev:soundcraft:edition": {
+      "h": "4a8868dc1fba",
+      "t": "2026年12月 · SoundCraft 0.21.0 · GetでWeb版をインストール"
+    },
+    "rev:soundcraft:choice": {
+      "h": "79179c569276",
+      "t": "音声や音楽のミキシング向けの無料Adobe Audition代替アプリ"
+    },
+    "rev:soundcraft:reason": {
+      "h": "5f00ed191ff3",
+      "t": "SoundCraftは番組の仕上げに使えます。声のバランスを整え、声の下で音楽をフェードさせ、全体の音量を適切に調整できます。"
+    },
+    "rev:soundcraft:headline": {
+      "h": "ce5a104482fe",
+      "t": "SoundCraftはAuditionを使ったことがあれば、すぐに慣れますか？"
+    },
+    "rev:soundcraft:body": {
+      "h": "d7c74617145c",
+      "t": "**Pro Toolsを使ったことがあれば、すぐに慣れるでしょう。** SoundCraftは同じようなレイアウトで、配置用のタイムラインと、バランス調整用の独立したミキサーがあります。\n\nAudacityから乗り換える場合は、慣れるまで時間がかかるでしょう。どの声や音楽にも同じ操作項目が並んでいると気づくまでは、難しそうに見えます。"
+    },
+    "rev:soundcraft:result": {
+      "h": "6de6e1384ea7",
+      "t": "**MP3 を公開する場合は、もう 1 ステップ計画してください。**SoundCraft は WAV、AIFF、FLAC を保存します。そのため、最終ファイルには別のアプリが必要です。"
+    },
+    "rev:soundcraft:snag": {
+      "h": "128004bef9bd",
+      "t": "**長い録音は、末尾が静かに失われてしまうことがあります。** セッションを録音のサンプル・レートに合わせることで、私たちの録音は最後までそのまま保持されました。"
+    },
+    "rev:soundcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:soundcraft:tradeoff": {
+      "h": "15195fc56c59",
+      "t": "**SoundCraft は、録音の修復よりミキシングが得意です。** ディエッサーとノイズゲートはありますが、ファンの音やハムノイズを学習して取り除く機能はありません。\n\nAgent-Native 版ではマイクから録音もできないため、録音とノイズ処理は別の場所で行ってください。"
+    },
+    "rev:soundcraft:takeaway": {
+      "h": "b680a7cceebc",
+      "t": "**音声がすでにクリーンで、毎月の課金なしにミックスをしっかりコントロールしたいなら、SoundCraftを選んでください。** 開発者は今なおこれをpre-alphaと呼んでいます。\n\nノイズの多い録音を救済したり、Adobeのアプリを使うチームにセッションを渡したりする場合は、Auditionを使い続けてください。"
+    },
+    "rev:soundcraft:desc": {
+      "h": "028c6a363336",
+      "t": "SoundCraftは、収録済みのきれいな声や音楽を仕上げるための、無料でオープンソースのミキシングスタジオです。ノイズの多い録音の修復やチームでのセッション共有では、Auditionに違いがあります。"
+    },
+    "rev:soundcraft:v.intro": {
+      "h": "940de76235ec",
+      "t": "SoundCraftでは、声ごとにフェーダー、EQ、コンプレッサーを備えたミキシングデスクを画面上で使えます。Auditionには録音のノイズを取り除く機能もあります。サブスクリプションをやめるかどうかは、**ミキシングを始める前の録音がどれだけきれいか**で決まります。"
+    },
+    "rev:soundcraft:v.good[0]": {
+      "h": "f6e58e06ff98",
+      "t": "**無料で本格的なミキシング卓が使えます。**声ごとにEQ、ディエッサー、コンプレッサーを設定でき、複数の声で1つのリバーブを共有すれば、同じ部屋にいるような音にできます。"
+    },
+    "rev:soundcraft:v.good[1]": {
+      "h": "83f5fa8bf449",
+      "t": "**ミックスが完成しても、あとから変更できます。** 声と音楽を別々のファイルとして書き出せるため、あとで誰かが曲を差し替えることもできます。その場合はマキシマイザー（音量調整）をオフにし、トラックを1つずつソロにして、それぞれ同じ範囲を書き出してください。"
+    },
+    "rev:soundcraft:v.good[2]": {
+      "h": "90c4ade72054",
+      "t": "**手間のかかる作業をAIエージェントに任せられます。** SoundCraftは、すでに使っているエージェントから操作できます。ある音響エンジニアによると、実際の仕事でも非常にスムーズに動作するそうです。"
+    },
+    "rev:soundcraft:v.bad[0]": {
+      "h": "f938533697b1",
+      "t": "**長い録音は、末尾が静かに失われてしまうことがあります。** 私たちの録音は、セッションのサンプル・レートが合っていないときに最後の22分を失いました。一方、インポート前にセッションを録音のレートに合わせると、ファイル全体が保持されました。"
+    },
+    "rev:soundcraft:v.bad[1]": {
+      "h": "121be2b124fc",
+      "t": "**長時間の書き出しは、新しいセッションで始めましょう。** ほかの作業に使ったセッションでは、長時間の書き出し中にメモリ不足になりました。新しいセッションでは最後まで処理できました。"
+    },
+    "rev:soundcraft:v.bad[2]": {
+      "h": "b25f815de5d2",
+      "t": "**Bounce Mixでは、モノラルの音声がステレオになって音量も下がります。** 私たちのモノラル・クリップでは左右とも3 dB低くなりました。ミキサーのエフェクトが不要な場合は、Export Clips as Filesを使うことでこれを避けられます。"
+    },
+    "rev:soundcraft:v.bad[3]": {
+      "h": "08ed4c6b2cc2",
+      "t": "**ノイズ除去には別のアプリが必要です。**ノイズゲートで言葉の合間の音を抑えられますが、ファンやハム音を学習して取り除く機能はありません。Audacityで声をきれいにしてから、WAVとして読み込んでください。"
+    },
+    "rev:soundcraft:v.bad[4]": {
+      "h": "93676a672bf5",
+      "t": "**使い方を自分で試行錯誤するしかありません。** Audacityを知っていた初心者はヘルプ・ファイルが見つからず、メニューが分かりにくいと感じました。また、開発者は今なおこれをpre-alphaと呼んでいます。"
+    },
+    "rev:soundcraft:win.alt": {
+      "h": "0b3415852dd3",
+      "t": "タイムラインにドラム、ベース、キー、パッド、リード、アルペジオの6トラックを表示したSoundCraft"
+    },
+    "rev:soundcraft:slides[0].alt": {
+      "h": "c93e5bac4b85",
+      "t": "SoundCraft のナレーション付きエピソード。1 トラックにボイスクリップがあり、2 つの音楽トラックではその下に音量ラインが沈んでいます"
+    },
+    "rev:soundcraft:slides[1].alt": {
+      "h": "8880404a6b22",
+      "t": "Midnight Groove セッションと作り話の港のアルペジオトラックを含む SoundCraft。タイムラインをズームインすると新しいトラックの音が滑らかな波として表示され、ズームアウトすると広いビューに戻ります。"
+    },
+    "rev:soundcraft:perf": {
+      "h": "cdf73527ec31",
+      "t": "**長い録音をエクスポートする準備ができたとき、AuditionとAudacityの方が待ち時間は短くて済みます。** 30分の録音をリミットして保存するのに、どちらも数秒しかかかりませんでした。SoundCraftではほぼ1分かかっており、エクスポートをやり直すたびにその待ち時間を実感するでしょう。\n\n長い録音の読み込みと、短いトラック十数本のミックスは、3つとも十分に速かったため、選ぶ決め手にはなりませんでした。その他の編集作業とエフェクトは計測していません."
+    },
+    "rev:soundcraft:method[0][0]": {
+      "h": "e4a17394e0c9",
+      "t": "20件の録音は、音声認識研究用に作成された公開コレクションから選んだ5秒の抜粋です。Web版で編集した20件すべてをAuditionで開いたところ、編集内容は保たれていました。"
+    },
+    "rev:soundcraft:method[1][0]": {
+      "h": "c1968d36ea26",
+      "t": "Macで、ナレーター1人の声のクリップ6本と音楽3曲をミックスしました。SoundCraftのコマンドラインツールで声と音楽を別々のファイルに書き出したところ、音量を上げる前のミックスと一致しました。"
+    },
+    "rev:soundcraft:method[2][0]": {
+      "h": "46be9d89b39b",
+      "t": "マキシマイザーで、ミックスのラウドネスは−21.5 LUFSから−16 LUFSに上がりました。クリップを1つ選択したままにしていたため、Macではそのクリップだけが書き出されました。"
+    },
+    "rev:soundcraft:method[3][0]": {
+      "h": "c51abb52e28e",
+      "t": "末尾が欠けた録音は、44.1 kHzで115分でした。Macで48 kHzのセッションを使うと、SoundCraft 0.21.0はアプリとコマンドラインツールの両方で約22分を欠落させました。"
+    },
+    "rev:soundcraft:method[4][0]": {
+      "h": "0c00f238fc75",
+      "t": "30分の録音を書き出したところ、ほかの作業に使ったブラウザーセッションで“audio I/O failed: out of memory”と表示され、処理が止まりました。新しいセッションでは成功し、その後の時間計測付き書き出し5回でも問題ありませんでした。原因はわかっていません。"
+    },
+    "rev:soundcraft:method[5][0]": {
+      "h": "c6bb1fe7b589",
+      "t": "Linuxでモノラルのフィールド録音20本をBounce Mixで処理しました。左右それぞれの音量が3 dB下がりました。"
+    },
+    "rev:soundcraft:method[6][0]": {
+      "h": "75563a28c986",
+      "t": "SoundCraftのWeb版（0.21.0）で、短いモノラル録音20本をそれぞれ1秒ずつ、3 dB下げました。Export Clips as Filesを使って書き出し、WAVファイルをAuditionで開きました。"
+    },
+    "rev:soundcraft:method[7][0]": {
+      "h": "211bd09bb43d",
+      "t": "音を耳で聴いて評価したわけではありません。"
+    },
+    "rev:soundcraft:method[8][0]": {
+      "h": "f37e5c8a13b5",
+      "t": "Auditionでも同じ20本の録音に同じ変更を加えました。1秒分を3 dB下げてWAVで保存し、閉じてから開き直しました。20本すべてで3 dBの編集が保持され、編集した1秒以外には変更がありませんでした。"
+    },
+    "rev:soundcraft:method[9][0]": {
+      "h": "f6331a7600aa",
+      "t": "これは短いモノラル録音に対する1種類の編集だけを試した結果です。マルチトラックのプロジェクト、エフェクト、ステレオ、長いファイルについては何もわかりません。AIモデルは音ではなく波形の画像を評価し、ファイルを実際に聴いた人はいません。"
+    },
+    "rev:soundcraft:method[10][0]": {
+      "h": "ce1ab733cb63",
+      "t": "3票中2票を得て、1ファイルが合格しました。"
+    },
+    "rev:soundcraft:cred[0].text": {
+      "h": "cba01306d651",
+      "t": "Karol J. Piczak"
+    },
+    "rev:soundcraft:cred[1].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:compat.heading": {
+      "h": "241961212dc0",
+      "t": "Auditionのセッションを読み込めますか？"
+    },
+    "rev:soundcraft:compat.evidence": {
+      "h": "bafba570f66f",
+      "t": "SoundCraftで開けるファイルと保存できるファイルを確認"
+    },
+    "rev:soundcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "読み込むもの"
+    },
+    "rev:soundcraft:compat.table.takeaway": {
+      "h": "79687a66a445",
+      "t": "**Auditionのセッションは、SoundCraftで直接開けません。** 単純なWAV編集はAuditionにそのまま戻ってきましたが、サンプル・レートが一致していないと長い録音が途中で切れてしまいます。"
+    },
+    "rev:soundcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:soundcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想されること"
+    },
+    "rev:soundcraft:compat.table.row[0].c[0]": {
+      "h": "1229dbd0e5c8",
+      "t": "セッションの読み込みは記載なし"
+    },
+    "rev:soundcraft:compat.table.row[0].c[1]": {
+      "h": "fe26fdbd9ac5",
+      "t": "SoundCraftはAuditionのセッションを開けないため、編集可能なカット、フェード、エフェクトはAuditionに残ります。トラックを移行するには、同じ開始位置から各トラックをWAVとしてエクスポートする必要がありますが、この方法は試していません。"
+    },
+    "rev:soundcraft:compat.table.row[1].c[0]": {
+      "h": "61391fa3ea30",
+      "t": "20件中20件で編集を保持"
+    },
+    "rev:soundcraft:compat.table.row[1].c[1]": {
+      "h": "d1eaf6e82c9c",
+      "t": "短いモノラルWAVの編集はAuditionでもそのまま戻ってきました。SoundCraftは16ビット録音を24ビットファイルとして保存するため、コピーのサイズが大きくなります。"
+    },
+    "rev:soundcraft:compat.table.row[2].c[0]": {
+      "h": "ee04e411aa5d",
+      "t": "MP3で保存できない"
+    },
+    "rev:soundcraft:compat.table.row[2].c[1]": {
+      "h": "2c087b4857d2",
+      "t": "SoundCraft は MP3 を開き、WAV、AIFF、FLAC で保存できます。**最終的な MP3 の作成には別のアプリを使います。**"
+    },
+    "rev:soundcraft:compat.table.row[3].c[0]": {
+      "h": "3a2306a49364",
+      "t": "終わりが切れてしまうことがあります"
+    },
+    "rev:soundcraft:compat.table.row[3].c[1]": {
+      "h": "4f7f1dd5403f",
+      "t": "セッションレートが合っていないと、終わりが静かに切れてしまうことがあります。全体の長さを保つには、**セッションを録音のサンプルレートに合わせてください**。"
+    },
+    "rev:soundcraft:story:music-under-voice.heading": {
+      "h": "607a1518a82d",
+      "t": "SoundCraftで声の下に音楽をフェードできますか？"
+    },
+    "rev:soundcraft:story:music-under-voice.body": {
+      "h": "d5a7e987e56e",
+      "t": "**フェードは音楽トラック上に描きます。** ボイスが入る箇所で音量線を下げ、最後の単語の後に戻します。点を移動するとフェードがずれます。\n\n**全体をエクスポートする前に選択を解除してください。** クリップが1つでも選択されたままでは、SoundCraft はそのクリップだけをエクスポートします。"
+    },
+    "rev:soundcraft:story:music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "SoundCraftで、2つの音楽トラックの音量ラインがナレーターの声の下で下がっている様子"
+    },
+    "rev:soundcraft:story:music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:story:music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:soundcraft:story:music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:soundcraft:story:podcast-loudness.heading": {
+      "h": "4d01602bbf13",
+      "t": "SoundCraftでポッドキャストの音量を適切にできますか？"
+    },
+    "rev:soundcraft:story:podcast-loudness.body": {
+      "h": "e38ea0d8a544",
+      "t": "**ポッドキャストのミックスを −21.5 から −16 LUFS に上げました。** マスタートラックのマキシマイザーのしきい値を下げると、レベルが上がります。\n\nSoundCraft はラウドネスの数値をエクスポート後にしか表示しないため、調整のたびに確認用にもう一度エクスポートする必要があります。"
+    },
+    "rev:soundcraft:story:podcast-loudness.img[0].alt": {
+      "h": "1c60271b5cac",
+      "t": "SoundCraft のウェブ版のミキサー。10チャンネルがあります。マスターチャンネルの Maximizer で、スレッショルドを 0 から −17 dB まで下げてから、0 に戻します。"
+    },
+    "rev:soundcraft:story:podcast-loudness.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:story:podcast-loudness.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:soundcraft:story:podcast-loudness.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:soundcraft:story:long-recording.heading": {
+      "h": "4223a29c5efe",
+      "t": "長い録音の最後が消失したのはなぜですか？"
+    },
+    "rev:soundcraft:story:long-recording.body": {
+      "h": "7600af8c2346",
+      "t": "**サンプルレートの不一致で最後の22分を失いました。** 44.1 kHz のほぼ2時間の録音を 48 kHz のセッションに取り込んだとき、SoundCraft は警告を出しませんでした。\n\nセッションを録音の 44.1 kHz レートに設定してから取り込むことで、録音全体を取り込めました。"
+    },
+    "rev:soundcraft:story:long-recording.img[0].alt": {
+      "h": "2a0093680422",
+      "t": "録音は93分で止まり、マーカーより22分手前です"
+    },
+    "rev:soundcraft:story:long-recording.img[1].alt": {
+      "h": "f56a924e3205",
+      "t": "同じ録音は115分のマーカーまで到達します"
+    },
+    "rev:soundcraft:qa[0][0]": {
+      "h": "a5504dade389",
+      "t": "SoundCraft は無料ですか？"
+    },
+    "rev:soundcraft:qa[0][1]": {
+      "h": "a80bd81fef58",
+      "t": "**はい。**SoundCraft はオープンソースなので、無料で番組をミックスできます。"
+    },
+    "rev:soundcraft:qa[0][2]": {
+      "h": "67c2b372a461",
+      "t": "GitHub の SoundCraft"
+    },
+    "rev:soundcraft:qa[1][0]": {
+      "h": "2bbb5f45c8ac",
+      "t": "SoundCraft でポッドキャストを録音できますか？"
+    },
+    "rev:soundcraft:qa[1][1]": {
+      "h": "23a12a53d5d4",
+      "t": "**Agent-Native版ではマイクを使えません。** 公式サイトから入手するデスクトップ版では使えます。\n\nまたは、同じく無料のAudacityで録音し、ファイルをSoundCraftに取り込んでください。"
+    },
+    "rev:soundcraft:qa[1][2]": {
+      "h": "67c2b372a461",
+      "t": "GitHub の SoundCraft"
+    },
+    "rev:soundcraft:qa[2][0]": {
+      "h": "ef0b4d70b98f",
+      "t": "SoundCraft でプラグインを使えますか？"
+    },
+    "rev:soundcraft:qa[2][1]": {
+      "h": "a5809452470c",
+      "t": "**公式サイトのデスクトップアプリでは、VST3、CLAP、Audio Unitsへの対応が記載されています。** そちらでもAgent-Native版でも、プラグインは試していません。"
+    },
+    "rev:soundcraft:qa[2][2]": {
+      "h": "c9ba9fa8ea83",
+      "t": "SoundCraft でまだできないこと"
+    },
+    "rev:soundcraft:qa[3][0]": {
+      "h": "44870a6e6b50",
+      "t": "SoundCraft はオーディオインターフェイスに対応していますか？"
+    },
+    "rev:soundcraft:qa[3][1]": {
+      "h": "5e57dc849cc0",
+      "t": "**デスクトップ版では、再生や録音に使うインターフェイスを選べます。**ただし、各入力を別々のトラックに送ることはまだできないため、バンド全体の録音には向いていません。"
+    },
+    "rev:soundcraft:qa[3][2]": {
+      "h": "dcf3ab2741a9",
+      "t": "SoundCraft とオーディオインターフェイス"
+    },
+    "rev:soundcraft:qa[4][0]": {
+      "h": "d19a67bfd9f0",
+      "t": "SoundCraft で音楽も作れますか？"
+    },
+    "rev:soundcraft:qa[4][1]": {
+      "h": "702222e5b861",
+      "t": "**はい。** 2つのシンセとサンプラーが付属しています。\n\nStrum chords Modを使うと、硬い響きのコードを手弾きのようにできます。Selectでは1音おきにピッキングの向きが切り替わり、音を柔らかくできます。"
+    },
+    "rev:soundcraft:qa[4][2]": {
+      "h": "375e5c73ef13",
+      "t": "SoundCraft 用 Mod"
+    },
+    "rev:soundcraft:note:noise-reduction": {
+      "h": "6fee373af16a",
+      "t": "SoundCraft のノイズゲートは、言葉と言葉の間の無音部分を静かにできます。ファンのうなりを学習して、声から取り除くことはできません。"
+    },
+    "rev:soundcraft:note:spectral-selection": {
+      "h": "86418306e9c2",
+      "t": "Audition では、時間と周波数を指定してビープ音を選択できます。SoundCraft では、トラックをまたいだ時間範囲を選択します。"
+    },
+    "rev:soundcraft:note:volume-automation": {
+      "h": "62d50ed4ed54",
+      "t": "SoundCraft では、番組を再生しながらフェーダーを動かすと、音量の変化を記録できます。"
+    },
+    "rev:soundcraft:note:wav-mix": {
+      "h": "4ca2bea9f1d7",
+      "t": "SoundCraftのBounce Mixでは、モノラル録音がステレオに変換され、左右それぞれの音量が3 dB下がりました。"
+    },
+    "rev:soundcraft:note:mp3": {
+      "h": "e9d4cb20b624",
+      "t": "SoundCraft では MP3 ファイルを開けます。作成するには、WAV で書き出して別のアプリで変換してください。"
+    },
+    "rev:soundcraft:note:omf": {
+      "h": "c5705ead5141",
+      "t": "SoundCraft ではセッションを OMF ファイルにまとめられません。開始位置をそろえた個別の WAV ファイルを送ってください。"
+    },
+    "rev:soundcraft:note:macros": {
+      "h": "92cf7820adc9",
+      "t": "Audition では、録音ファイルをフォルダ単位でまとめて処理できます。SoundCraft では保存したコマンドを実行できますが、フォルダ単位での処理はまだ試していません。"
+    },
+    "rev:soundcraft:note:sibilance": {
+      "h": "60333f4f0a7c",
+      "t": "どちらのアプリにもディエッサーが内蔵されています。"
+    },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "t": "Audition は Adobe のサブスクリプションに含まれており、単体でも、ほかの Adobe アプリとのセットでも利用できます。買い切りはできません。現在の料金は Adobe のプランページで確認できます。"
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "t": "Audition の代替アプリをすべて見る"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Audition のマルチトラック画面でナレーション付きのエピソードを編集。1つのトラックに音声クリップ、ほかの3つのトラックに音楽を配置しています"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Audition の音声録音のスペクトル表示。明るい2本のバーのうち1本を選択しています"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "エピソードの再生中の Audition ミキサー。ナレーターのメーターは高く、音楽のメーターは低くなっています"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "66a9a48f2774",
+      "t": "**長時間の録音を書き出すときは、AuditionとAudacityのほうが待ち時間を短くできます。** 30分の録音のピークを抑えて保存するのに、どちらも約7秒でしたが、SoundCraftでは約49秒かかりました。書き出しをやり直すたびに、この待ち時間が気になるでしょう。\n\n長時間の録音を開く作業と、短いトラックを12本ミックスする作業は、3つとも数秒で終わったため、選ぶ決め手にはなりません。時間を計ったのはこの2つの作業だけです。"
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "t": "30分の録音1本と短いトラック12本を使った3つの作業の中央値。各5回 · 2026年12月25日〜26日"
+    },
+    "orig:audition:perf.method": {
+      "h": "5d050d6866f1",
+      "t": "同じモデルのMac miniを3台（M4、メモリ16 GB、macOS 26.6.2）用意し、Adobe Audition 27.0.1、Audacity 4.0.2、Chrome上のSoundCraft 0.21.0をそれぞれ別のマシンで時間計測しました。各アプリでそれぞれの作業を5回行い、中央値を採用しています。主な数値は、3つのアプリすべてでタイマー独自の終了条件を使い、画面の変化が止まるか、ファイルの作成が完了した時点で計測を止めています。各アプリには作業ごとに0.1秒を加算して採点し、少なくとも1つのアプリで1秒以上かかった作業だけを対象にしています。アプリごとの待ち時間を合計しました。開く作業は、Fileメニューを最初にクリックしてから波形全体が表示されるまでを計測し、クリックは2回です。リミッターの作業は、録音全体を選択し、リミッターと書き出しのウィンドウを操作してから、新しいWAVファイルが完全に書き込まれるまでを計測します。ミキシングの作業は、Fileメニューを最初にクリックしてから、新しいファイルが完全に書き込まれるまでを計測します。トラックの読み込みや位置合わせ、文字入力、ポインターの移動にかかった時間は含めていません。録音には30分、518 MB、48 kHz、24-bitのステレオWAVファイルを使いました。ミックスには35 MBのステレオWAVファイルを12本使いました。"
+    },
+    "orig:audition:perf.limits": {
+      "h": "721341ea8c79",
+      "t": "リミッターの処理時間はAuditionとAudacityで0.03秒差（6.93秒と6.95秒）しかないため、どちらが速いとはしていません。どのマシンも5%速い、または遅いとすると、Audacityのスコアは87.2（B）から95.9（A）の間で変わります。一方、AuditionはA（92.1から100）、SoundCraftはD（39.2から47.4）のままです。3つのアプリすべてで、リミッターは事前に−6 dBに設定しました。SoundCraftでは録音を空のセッションに読み込み、AuditionとAudacityでは録音を直接開きました。採点では、SoundCraftのリミッター処理とミックスの時間に0.11秒を加算しています。進行状況のサインは保存ウィンドウが表示される少し前に完了しますが、タイマーはそのサインを基準にしています。表には実測時間を示しています。SoundCraftがDになった主な理由はリミッターの処理時間です。この作業を除けば、75.5でBになります。"
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全計測結果"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "t": "ナレーションより音楽を小さくするには？"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "t": "白い線は、ナレーションに合わせて音楽が小さくなる箇所を示しています。**SoundCraft では点を動かしてフェードを調整できます。**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "SoundCraft で、2つの音楽トラックの音量ラインがナレーターの声に合わせて下がっています"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:soundcraft:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "どちらも録音の一部をカット、トリミング、移動できます。"
+    },
+    "rev:soundcraft:note:fades": {
+      "h": "0327f07d2270",
+      "t": "どちらもクリップの冒頭と末尾でフェードでき、つなぎ目で2つのクリップをクロスフェードできます。SoundCraft ではクリップの角から、5種類の形でフェードを作れます。"
+    },
+    "rev:soundcraft:note:loudness": {
+      "h": "2c96cf0996d6",
+      "t": "Audition では複数のクリップのラウドネスを一度にそろえられます。SoundCraft では Normalize を1回使うと、2つのクリップの表示上のピークが同じになりました。"
+    },
+    "rev:soundcraft:note:recording": {
+      "h": "7d6b6cfc5304",
+      "t": "Get からインストールする SoundCraft 版では、マイクを使えません。公式サイトのデスクトップ版では録音できます。"
+    },
+    "rev:soundcraft:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:soundcraft:slides[1].clip.alt": {
+      "h": "8880404a6b22",
+      "t": "Midnight Groove セッションと作り話の港のアルペジオトラックを含む SoundCraft。タイムラインをズームインすると新しいトラックの音が滑らかな波として表示され、ズームアウトすると広いビューに戻ります。"
+    },
+    "rev:soundcraft:slides[2].alt": {
+      "h": "c372ff394f42",
+      "t": "EQ、コンプレッサー、マキシマイザーのウィンドウが開いた SoundCraft ミキサー"
+    },
+    "rev:soundcraft:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    }
+  }
+}

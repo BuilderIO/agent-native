@@ -92,6 +92,14 @@ describe("generateActionRegistryForProject", () => {
         `import { createProviderApiCatalogAction } from "@agent-native/core/provider-api/actions/provider-api";\nexport default createProviderApiCatalogAction({} as any, {} as any);\n`,
       );
       fs.writeFileSync(
+        path.join(actionsDir, "extended-action.ts"),
+        `import { createSampleAction } from "../server/sample-action";\nconst action = createSampleAction({});\nexport default { ...action, http: { method: "POST" as const } };\n`,
+      );
+      fs.writeFileSync(
+        path.join(actionsDir, "sample-helper.ts"),
+        `import { createSampleAction } from "../server/sample-action";\nexport const sample = createSampleAction({});\n`,
+      );
+      fs.writeFileSync(
         path.join(actionsDir, "wrapped-action.ts"),
         `import { defineAppAction } from "../server/app-action";\nexport default defineAppAction({});\n`,
       );
@@ -108,6 +116,10 @@ describe("generateActionRegistryForProject", () => {
       expect(registry).toContain(
         '"factory-action": deployShapedActionModule("factory-action", a_factory_action)',
       );
+      expect(registry).toContain(
+        '"extended-action": deployShapedActionModule("extended-action", a_extended_action)',
+      );
+      expect(registry).not.toContain("sample-helper");
       expect(registry).toContain(
         '"wrapped-action": deployShapedActionModule("wrapped-action", a_wrapped_action)',
       );

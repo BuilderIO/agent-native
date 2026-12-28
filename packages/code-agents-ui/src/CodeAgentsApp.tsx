@@ -4086,6 +4086,7 @@ function CodeAgentComposer({
 
   return (
     <PromptComposer
+      inlineTextAttachments={false}
       // Desktop renders from file://; its host metadata IPC is the readiness
       // source, while the main-process dispatch still enforces provider setup.
       onBeforeSubmit={onBeforeSubmit}

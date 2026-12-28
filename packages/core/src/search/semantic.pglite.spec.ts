@@ -172,8 +172,15 @@ async function turnSemanticSearch(orgId: string, enabled: boolean) {
   else await search.forgetSemanticSearchForOrg(orgId);
 }
 
-beforeAll(async () => {
-  vi.stubEnv("DATABASE_URL", "pglite:memory");
+// Setup starts at module load, while Vitest collects this file, so the
+// dynamic imports and the first PGlite queries spend collection time
+// instead of the 30s hook budget. On a contended CI worker those imports
+// plus the PGlite boot are what pushed beforeAll past hookTimeout, which
+// skipped every test in the file. Sibling pglite specs import statically
+// for the same reason; the stub stays ahead of the dynamic imports here
+// because the db client may only be loaded against pglite:memory.
+vi.stubEnv("DATABASE_URL", "pglite:memory");
+const setupPromise = (async () => {
   client = await import("../db/client.js");
   context = await import("../server/request-context.js");
   const { integer, pgTable, text } = await import("drizzle-orm/pg-core");
@@ -262,7 +269,20 @@ beforeAll(async () => {
     if (!migration.run) throw new Error("Expected a run migration.");
     await migration.run(exec());
   }
-});
+})();
+// A setup failure surfaces through beforeAll below; keep the collection
+// phase from reporting it as an unhandled rejection first.
+setupPromise.catch(() => undefined);
+
+// This file's boot (dynamic imports, PGlite WASM first query, tables,
+// seeds, two migrations) stretches several-fold under CI runner contention
+// and exceeded the 30s hook budget even starting at module load, because
+// evaluation finishes almost immediately and the clock measures nearly the
+// whole remaining boot. Give this one hook 4x the global budget so a true
+// hang still fails instead of every contended run timing out.
+beforeAll(async () => {
+  await setupPromise;
+}, 120_000);
 
 afterAll(async () => {
   search.configureSemanticSearch({});

@@ -1,0 +1,888 @@
+{
+  "units": {
+    "alt:dropbox:lead": {
+      "h": "cd1703bacba7",
+      "t": "**Um app gratuito pode substituir o Dropbox sem perder seus links de compartilhamento e sua cópia online?** Com o Syncthing, seus computadores transferem arquivos diretamente entre si, e ambos precisam estar online ao mesmo tempo."
+    },
+    "alt:dropbox:overview": {
+      "h": "b6464aff823a",
+      "t": "**Onde suas fotos ficam quando o laptop está desligado?** O Dropbox mantém uma cópia online depois que você as envia. O Nextcloud mantém uma cópia no seu servidor, em casa ou em uma empresa de hospedagem. O Syncthing transfere as alterações diretamente entre seus dispositivos, então outro dispositivo precisa ter uma cópia antes de você desligar."
+    },
+    "alt:dropbox:orig.intro": {
+      "h": "d16cc973b72d",
+      "t": "**O Dropbox mantém uma cópia online** para você acessar seus arquivos mesmo quando seus computadores estão desligados."
+    },
+    "alt:dropbox:orig.good": {
+      "h": "c72003860166",
+      "t": "**Um cliente pode abrir um link sem uma conta.** O Dropbox também permite manter arquivos grandes online até você precisar deles, deixando espaço no seu disco."
+    },
+    "alt:dropbox:orig.bad": {
+      "h": "5bd2f8db338a",
+      "t": "**O espaço no plano gratuito é limitado.** O Dropbox Basic inclui 2 GB. Uma biblioteca maior de fotos pode precisar de um plano pago."
+    },
+    "alt:dropbox:orig.slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "Uma pasta do Dropbox em um navegador web, com uma pasta de equipe, uma foto de um hibisco rosa e um PDF"
+    },
+    "alt:dropbox:orig.slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Dropbox em um Mac, movendo uma pasta online para liberar espaço"
+    },
+    "alt:dropbox:orig.slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox, compartilhando com um clique direito"
+    },
+    "alt:dropbox:orig.slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox, trazendo de volta um arquivo apagado"
+    },
+    "alt:dropbox:orig.rev.intro": {
+      "h": "f373cd6a264e",
+      "t": "**O Dropbox ainda é o mais fácil dos três quando você quer ter seus arquivos em todos os lugares e um link que um cliente possa abrir**, mas uma biblioteca de fotos pode ultrapassar os 2 GB gratuitos."
+    },
+    "alt:dropbox:orig.rev.good[0]": {
+      "h": "0eb037f72b8c",
+      "t": "**Clientes podem abrir um link sem se cadastrar.** Um link só para visualizar permite que eles leiam um arquivo sem mudar sua cópia."
+    },
+    "alt:dropbox:orig.rev.good[1]": {
+      "h": "2e01056d1ffb",
+      "t": "**Você tem uma segunda chance depois de apagar.** O Dropbox diz que até o plano gratuito Basic permite restaurar um arquivo apagado por 30 dias."
+    },
+    "alt:dropbox:orig.rev.good[2]": {
+      "h": "07b12ff9c73f",
+      "t": "**Você pode liberar espaço em um disco pequeno.** A opção Tornar só online do Dropbox deixa a pasta no Finder para você abri-la depois com uma conexão com a internet."
+    },
+    "alt:dropbox:orig.rev.bad[0]": {
+      "h": "36fa1fd435aa",
+      "t": "**Uma biblioteca de fotos pode superar o plano gratuito.** O Dropbox lista 2 GB para o Basic. O Plus eleva isso para 2 TB por uma taxa mensal ou anual."
+    },
+    "alt:dropbox:orig.rev.bad[1]": {
+      "h": "190d3cdce86c",
+      "t": "**O app pode interromper você.** Um usuário do Windows saiu por mensagens repetidas sobre novos recursos e ferramentas empresariais de compartilhamento."
+    },
+    "alt:dropbox:orig.rev.bad[2]": {
+      "h": "fec1d20328cc",
+      "t": "**Muitos arquivos pequenos podem atrasar uma transferência.** Um usuário do Dropbox disse que uma pasta com mais de 100.000 arquivos levou um dia inteiro para sincronizar."
+    },
+    "alt:dropbox:orig.rev.q[0].text": {
+      "h": "497a720d4481",
+      "t": "sincronização super de baixa latência e nunca perdi dados."
+    },
+    "alt:dropbox:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:dropbox:orig.rev.q[1].text": {
+      "h": "586b4e6584bf",
+      "t": "Tentei hospedar o Nextcloud e também experimentei o Syncthing, mas o Dropbox sempre funcionou para quando eu só quero o problema resolvido sem me preocupar com algo cair."
+    },
+    "alt:dropbox:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:dropbox:orig.rev.q[2].text": {
+      "h": "6999b2e91325",
+      "t": "Parei de usar o Dropbox porque enjoei do cliente (no Windows) berrando constantemente sobre novos recursos e ferramentas empresariais de compartilhamento."
+    },
+    "alt:dropbox:orig.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:dropbox:orig.rev.q[3].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "Na verdade mudei do Dropbox para o Syncthing porque achei o Syncthing mais confiável, já que o Dropbox às vezes gerava conflitos espúrios mesmo entre meus dispositivos desktop."
+    },
+    "alt:dropbox:orig.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:dropbox:orig.rev.link": {
+      "h": "eff2ceea2db7",
+      "t": "Visite o Dropbox"
+    },
+    "alt:dropbox:orig.rev.qa[0].q": {
+      "h": "2b96dff98ad8",
+      "t": "Quão tolerante é o Dropbox quando algo dá errado?"
+    },
+    "alt:dropbox:orig.rev.qa[0].a": {
+      "h": "48d56c5b908e",
+      "t": "**Bastante tolerante, até no plano gratuito.** O Dropbox diz que o Basic mantém arquivos apagados por 30 dias: abra Arquivos apagados na web, selecione o arquivo e escolha Restaurar. Edições compartilhadas são menos tolerantes. Se duas pessoas mudam cópias separadas antes de sincronizarem, você pode acabar com uma “cópia em conflito” para mesclar à mão."
+    },
+    "alt:dropbox:orig.rev.qa[0].sources[0]": {
+      "h": "bdfc5383f2b7",
+      "t": "Dropbox sobre restaurar arquivos apagados"
+    },
+    "alt:dropbox:orig.rev.qa[0].sources[1]": {
+      "h": "d44af00a5654",
+      "t": "Dropbox sobre cópias em conflito"
+    },
+    "alt:dropbox:orig.rev.qa[1].q": {
+      "h": "b1d0e459391d",
+      "t": "Posso contar com o Dropbox sem internet?"
+    },
+    "alt:dropbox:orig.rev.qa[1].a": {
+      "h": "08dcaf25512b",
+      "t": "**Só para as pastas que você preparou.** Arquivos só online economizam espaço no seu disco, mas precisam de conexão para abrir. Antes de viajar, escolha Tornar disponível offline para as pastas de que você vai precisar e espere que baixem."
+    },
+    "alt:dropbox:orig.rev.qa[1].sources[0]": {
+      "h": "3b763526f426",
+      "t": "Dropbox sobre acesso offline"
+    },
+    "alt:dropbox:app:nextcloud.intro": {
+      "h": "db64442c1841",
+      "t": "**Nextcloud é um software gratuito e de código aberto para seu próprio armazenamento online**, com apps para computador e celular. Você mesmo executa o servidor ou paga uma empresa para fazer isso."
+    },
+    "alt:dropbox:app:nextcloud.slides[0].alt": {
+      "h": "983c2886ef18",
+      "t": "Uma pasta na página web do Nextcloud com fotos de uma raposa, um ônibus e uma coruja e um arquivo de texto, e links para arquivos recentes, compartilhamentos e arquivos apagados à esquerda"
+    },
+    "alt:dropbox:app:nextcloud.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:dropbox:app:nextcloud.slides[1].alt": {
+      "h": "7f9241cfdc15",
+      "t": "Uma foto de um ônibus antigo selecionada no Nextcloud, com um painel à direita para compartilhá-la por link, onde uma senha e uma data final estão ligadas"
+    },
+    "alt:dropbox:app:nextcloud.slides[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:dropbox:app:nextcloud.rev.intro": {
+      "h": "730d0b92ad5a",
+      "t": "**O Nextcloud combina com uma casa ou uma pequena empresa que tem alguém confortável cuidando de um servidor.**"
+    },
+    "alt:dropbox:app:nextcloud.rev.good[0]": {
+      "h": "623b5e1813cc",
+      "t": "**Você pode enviar um link às pessoas.** Um cliente pode visualizar e baixar sem uma conta, e não pode mudar sua cópia a menos que você permita."
+    },
+    "alt:dropbox:app:nextcloud.rev.good[1]": {
+      "h": "e0036f5b6688",
+      "t": "**Seus computadores podem estar desligados.** O servidor guarda a cópia online, e arquivos apagados esperam em uma lixeira de onde você pode restaurá-los."
+    },
+    "alt:dropbox:app:nextcloud.rev.good[2]": {
+      "h": "9f487d0ab0f3",
+      "t": "**Você escolhe onde os arquivos vivem.** Mantenha o servidor em casa, ou pague uma empresa de hospedagem para rodá-lo para você."
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[0]": {
+      "h": "191bf8e8b028",
+      "t": "**Você precisa de um servidor, e isso custa dinheiro.** O software é gratuito, mas um computador sempre ligado em casa ou a conta mensal de uma empresa de hospedagem não é."
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[1]": {
+      "h": "dda88ef0fcc7",
+      "t": "**Configurá-lo é mais trabalho que o Dropbox.** Alguém precisa instalar o servidor, mantê-lo atualizado e fazer backup dele. Esse alguém é você, ou a empresa de hospedagem que você paga."
+    },
+    "alt:dropbox:app:nextcloud.rev.bad[2]": {
+      "h": "6e0edc5a69f0",
+      "t": "**A sincronização nos dois sentidos no Android ainda não está pronta.** O Nextcloud diz que o app para Android ainda não consegue manter totalmente uma pasta sincronizada nos dois sentidos."
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].q": {
+      "h": "ad4d36dabdea",
+      "t": "Quão bom é o Nextcloud para compartilhar com clientes?"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].a": {
+      "h": "daf3a68aaf15",
+      "t": "**Ele cobre o que a maioria do trabalho com clientes precisa.** Um link público não precisa de conta, e você pode adicionar uma senha e uma data final depois da qual ele para de funcionar. Um link de pasta também pode permitir uploads e edições, para várias pessoas adicionarem e mudarem arquivos em um só lugar."
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[0].sources[0]": {
+      "h": "57f26a903d09",
+      "t": "Nextcloud sobre compartilhar arquivos"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].q": {
+      "h": "74a35f4f88a0",
+      "t": "Como é o Nextcloud no dia a dia?"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].a": {
+      "h": "ac52d9f279bc",
+      "t": "**Você pode fazer a maioria das coisas em um navegador.** Você pode abrir, criar e pesquisar seus arquivos lá, sem nada para instalar, e apps para seu computador e celular mantêm pastas sincronizadas. Sua conta vive no seu próprio servidor, ou no da empresa de hospedagem se você paga uma para rodá-lo."
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].sources[0]": {
+      "h": "7da98a25fa4b",
+      "t": "Nextcloud sobre usar a interface web"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[1].sources[1]": {
+      "h": "02928c352406",
+      "t": "Página de download do Nextcloud"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].q": {
+      "h": "156331f5e7bc",
+      "t": "Quão seguros são seus arquivos no Nextcloud?"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].a": {
+      "h": "0836b3bd833e",
+      "t": "**Erros são fáceis de desfazer, mas o servidor em si é sua responsabilidade.** Arquivos apagados esperam em uma lixeira de onde você pode restaurá-los, e o servidor mantém versões anteriores de arquivos alterados na aba Versões. Nada disso ajuda se o servidor falhar, então faça backup dele também."
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].sources[0]": {
+      "h": "7c26cbcafeb1",
+      "t": "Nextcloud sobre arquivos apagados"
+    },
+    "alt:dropbox:app:nextcloud.rev.qa[2].sources[1]": {
+      "h": "2768185d03c9",
+      "t": "Nextcloud sobre controle de versão"
+    },
+    "alt:dropbox:app:syncthing.intro": {
+      "h": "3ea4d840e082",
+      "t": "**Syncthing é um app gratuito e de código aberto** que mantém pastas sincronizadas nos dispositivos que você escolher."
+    },
+    "alt:dropbox:app:syncthing.good": {
+      "h": "701734c360af",
+      "t": "**Seus discos definem o limite de armazenamento.** Você escolhe quais dispositivos recebem cada pasta, e pode definir um para receber mudanças sem enviar nenhuma de volta."
+    },
+    "alt:dropbox:app:syncthing.bad": {
+      "h": "4b15a6c158ed",
+      "t": "**Dois dispositivos precisam estar online juntos para sincronizar.** Se você fechar seu laptop cedo demais, as mudanças esperam. O Syncthing não tem um link de download para enviar a um cliente."
+    },
+    "alt:dropbox:app:syncthing.rev.intro": {
+      "h": "8ec669de7372",
+      "t": "**O Syncthing é uma boa alternativa ao Dropbox para manter seus próprios computadores sincronizados**, mas não para compartilhar arquivos com outras pessoas."
+    },
+    "alt:dropbox:app:syncthing.rev.good[0]": {
+      "h": "19ca86469028",
+      "t": "**Seus arquivos ficam nos seus dispositivos.** O Syncthing diz que criptografa transferências, mesmo quando um repetidor precisa repassar os dados."
+    },
+    "alt:dropbox:app:syncthing.rev.good[1]": {
+      "h": "72525c5e3834",
+      "t": "**Não há assinatura de armazenamento.** Seus discos definem o limite. Compartilhe uma biblioteca de fotos com seu desktop e deixe-a fora do seu laptop se o espaço estiver apertado."
+    },
+    "alt:dropbox:app:syncthing.rev.good[2]": {
+      "h": "8446251b0f4d",
+      "t": "**Um servidor em casa pode manter uma cópia à mão.** Uma pessoa descreveu sincronizar um banco de senhas por Linux, Mac e Android por cerca de dez anos com um servidor em casa rodando."
+    },
+    "alt:dropbox:app:syncthing.rev.bad[0]": {
+      "h": "77eac7a206ec",
+      "t": "**Com dois computadores, os dois precisam estar online juntos.** Como um usuário explica, um servidor em casa que fica ligado pode ajudar se você raramente tem os dois computadores rodando ao mesmo tempo."
+    },
+    "alt:dropbox:app:syncthing.rev.bad[1]": {
+      "h": "fc278a54da79",
+      "t": "**Compartilhar exige mais que enviar um link.** A outra pessoa precisa de um app compatível e um dispositivo que você pareou com o seu."
+    },
+    "alt:dropbox:app:syncthing.rev.bad[2]": {
+      "h": "965e46a61806",
+      "t": "**Você precisa configurar a recuperação de arquivos.** Ative o versionamento para cada pasta no dispositivo que recebe antes de precisar dele. Um apagamento nesse dispositivo não vai para seu próprio histórico de versões."
+    },
+    "alt:dropbox:app:syncthing.rev.q[0].text": {
+      "h": "891960efcdfa",
+      "t": "Do jeito que eu uso, é uma substituição 1:1 do jeito que eu usava o Dropbox: um diretório de arquivos continuamente sincronizados entre máquinas diferentes, com uma cópia central durável que recebe backups regulares com instantâneos."
+    },
+    "alt:dropbox:app:syncthing.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:dropbox:app:syncthing.rev.q[1].text": {
+      "h": "b4c6cccdc1cb",
+      "t": "Como observação lateral, o Syncthing é um software incrível. Sincronizo tudo dos meus outros dispositivos para um PC central e a partir daí faço os backups."
+    },
+    "alt:dropbox:app:syncthing.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:dropbox:app:syncthing.rev.q[2].text": {
+      "h": "a443b6822f94",
+      "t": "não é perfeito, praticamente precisa de um servidor central que você gerencia"
+    },
+    "alt:dropbox:app:syncthing.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:dropbox:app:syncthing.rev.q[3].text": {
+      "h": "bd71ea1617cb",
+      "t": "Plot twist: tenho bem mais conflitos de sincronização com o SyncThing do que com o iCloud Drive."
+    },
+    "alt:dropbox:app:syncthing.rev.q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].q": {
+      "h": "645a4c033d55",
+      "t": "Quão difícil é configurar o Syncthing?"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].a": {
+      "h": "29e6ed3668df",
+      "t": "**Exige mais etapas do que entrar no Dropbox.** O Syncthing dá a cada computador um ID. Adicione o ID de cada um no outro, depois compartilhe uma pasta de um computador e aceite-a no outro."
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].sources[0]": {
+      "h": "a2630870c61c",
+      "t": "Guia de configuração do Syncthing"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[0].sources[1]": {
+      "h": "41f695662a61",
+      "t": "FAQ do Syncthing"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].q": {
+      "h": "e1d4f28445db",
+      "t": "O Syncthing pode substituir seu backup?"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].a": {
+      "h": "4d7d9b0f35d5",
+      "t": "**Não, uma exclusão pode se espalhar para seus outros dispositivos.** O Syncthing só salva cópias anteriores se você ativar o versionamento para essa pasta no dispositivo receptor."
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].sources[0]": {
+      "h": "ae2fabfc9216",
+      "t": "FAQ do Syncthing sobre backups"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[1].sources[1]": {
+      "h": "7351f0c628c2",
+      "t": "Syncthing sobre versionamento de arquivos"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].q": {
+      "h": "fd5fa7bfaf20",
+      "t": "Quanto controle você tem sobre o que sincroniza para onde?"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].a": {
+      "h": "b5245539afd0",
+      "t": "**Há bastante controle, pasta por pasta.** Você escolhe quais dispositivos recebem cada pasta, e um arquivo .stignore ignora arquivos dentro dela. Uma pasta somente para recebimento recebe atualizações sem enviar suas edições de volta. **Um novo rascunho adicionado em um Mac ainda não estava na outra cópia onze segundos depois, no mesmo Mac.** O que não dá para fazer é ver um arquivo no Finder e baixá-lo só quando você o abre, como nos arquivos disponíveis somente online do Dropbox."
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].sources[0]": {
+      "h": "66b21927ef59",
+      "t": "Syncthing sobre ignorar arquivos"
+    },
+    "alt:dropbox:app:syncthing.rev.qa[2].sources[1]": {
+      "h": "aadd04d0876d",
+      "t": "Dropbox sobre arquivos só online"
+    },
+    "alt:dropbox:app:google-drive.intro": {
+      "h": "b9e64a19a359",
+      "t": "**Google Drive é o armazenamento online de arquivos do Google**, na mesma Conta do Google usada pelo Gmail e pelo Google Fotos. Os arquivos enviados voltaram sem alterações, inclusive os que estavam em uma subpasta."
+    },
+    "alt:dropbox:app:google-drive.rev.intro": {
+      "h": "872f73a49671",
+      "t": "**O Google Drive combina com você se você quer um link que qualquer pessoa possa abrir e uma cópia online, sem rodar um servidor.**"
+    },
+    "alt:dropbox:app:google-drive.rev.good[0]": {
+      "h": "0bf504a4894a",
+      "t": "**Você pode compartilhar um arquivo sem exigir uma Conta Google.** Escolha ‘Qualquer pessoa com o link’ e defina o acesso como visualizador, comentador ou editor."
+    },
+    "alt:dropbox:app:google-drive.rev.good[1]": {
+      "h": "70d5827fe573",
+      "t": "**Arquivos apagados e versões antigas têm uma segunda chance.** Arquivos ficam na Lixeira por 30 dias, depois são apagados para sempre, e você pode restaurar um arquivo da Lixeira antes disso. Para arquivos enviados como PDFs, o Google pode apagar uma versão antiga depois de 30 dias ou depois de 100 versões mais novas, a menos que você selecione Manter para sempre."
+    },
+    "alt:dropbox:app:google-drive.rev.good[2]": {
+      "h": "00944f194aa9",
+      "t": "**Arquivos podem ficar online até você abri-los.** Com o streaming no Drive para desktop, arquivos são guardados na nuvem e usam muito pouco espaço no seu computador. Com o espelhamento, uma cópia completa fica no seu computador e está sempre disponível offline."
+    },
+    "alt:dropbox:app:google-drive.rev.bad[0]": {
+      "h": "1219543dfb97",
+      "t": "**Sem app de desktop para Linux.** O Drive para desktop roda no Windows 10 de 64 bits e superior e no macOS Ventura 13.0 ou superior. No Linux a versão desktop não está disponível, então o Google aponta você para o Drive na web."
+    },
+    "alt:dropbox:app:google-drive.rev.bad[1]": {
+      "h": "1470c337afff",
+      "t": "**Arquivos geralmente herdam as permissões da pasta.** Para restringir alguns arquivos, coloque-os em uma subpasta com acesso limitado. Em um drive compartilhado, gerentes ainda podem abri-lo."
+    },
+    "alt:dropbox:app:google-drive.rev.bad[2]": {
+      "h": "3eeb2ec036ee",
+      "t": "**Arquivos em streaming ainda contam para seu armazenamento do Google.** Eles usam muito pouco espaço no seu computador, mas contam se você é o dono deles, no mesmo espaço compartilhado do Gmail e do Google Photos."
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].q": {
+      "h": "795c7a4e75f2",
+      "t": "Quanto custa o Google Drive?"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].a": {
+      "h": "7562d1ee6722",
+      "t": "**Gratuito com 15 GB de armazenamento, divididos com o Gmail e o Google Photos.** Nos EUA, 100 GB custam $1.99 por mês. Preços nos EUA, conferidos em dezembro de 2026."
+    },
+    "alt:dropbox:app:google-drive.rev.qa[0].sources[0]": {
+      "h": "5c4d0ec4ff9b",
+      "t": "Planos do Google One"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[1].q": {
+      "h": "f043ae45e471",
+      "t": "O que acontece com meus arquivos do Dropbox se eu os mover para o Drive?"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[1].a": {
+      "h": "10b59c9903ea",
+      "t": "**Baixe seus arquivos do Dropbox e envie-os para o Drive.** Abra algumas cópias no Drive antes de apagar qualquer original."
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].q": {
+      "h": "a009bda3be20",
+      "t": "O que acontece quando apago um arquivo que compartilho com outras pessoas?"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].a": {
+      "h": "904010b83e71",
+      "t": "**Se você é o dono dele, ele vai para sua lixeira.** Colaboradores ainda podem visualizá-lo, comentar nele ou fazer uma cópia dele até você apagá-lo permanentemente. Se você não é o dono do arquivo, não pode apagá-lo. Removê-lo de uma pasta compartilhada o move para o Meu Drive do dono."
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].sources[0]": {
+      "h": "25da600ba666",
+      "t": "Compartilhar e gerenciar acesso a arquivos e pastas no Google Drive"
+    },
+    "alt:dropbox:app:google-drive.rev.qa[2].sources[1]": {
+      "h": "86792a6c5c02",
+      "t": "Recuperar um arquivo apagado no Google Drive"
+    },
+    "alt:dropbox:out:nextcloud.action": {
+      "h": "b5676c769a50",
+      "t": "Visite o Nextcloud"
+    },
+    "alt:dropbox:out:google-drive.action": {
+      "h": "3f0db9e0acb7",
+      "t": "Visite o Google Drive"
+    },
+    "alt:dropbox:compat.heading": {
+      "h": "6e5da8758c02",
+      "t": "Posso mover meus arquivos para Nextcloud, Syncthing ou Google Drive?"
+    },
+    "alt:dropbox:compat.body": {
+      "h": "ad62a165e2bf",
+      "t": "**O Nextcloud permite limitar o acesso a um link compartilhado** com uma senha e uma data de expiração."
+    },
+    "alt:dropbox:compat.evidence": {
+      "h": "78f21850f4d6",
+      "t": "Nextcloud sobre compartilhamentos por link público"
+    },
+    "alt:dropbox:compat.table.takeaway": {
+      "h": "b1ce6add9b7e",
+      "t": "**Sincronizar uma pasta não lhe dá um backup separado.** Exclusões podem se espalhar para outros dispositivos."
+    },
+    "alt:dropbox:compat.table.col[0]": {
+      "h": "58854684dff0",
+      "t": "Cópia online e links"
+    },
+    "alt:dropbox:compat.table.col[1]": {
+      "h": "a05dbf669a93",
+      "t": "Versões apagadas e anteriores"
+    },
+    "alt:dropbox:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "alt:dropbox:compat.table.row[0].c[0]": {
+      "h": "acf952879656",
+      "t": "Online, compartilhamento por link"
+    },
+    "alt:dropbox:compat.table.row[0].c[1]": {
+      "h": "b4ab15e0e8ee",
+      "t": "30 dias no Basic"
+    },
+    "alt:dropbox:compat.table.row[0].c[2]": {
+      "h": "f1dec0770861",
+      "t": "O espaço gratuito do Basic é limitado a 2 GB. Arquivos apagados podem ser restaurados da web dentro da janela."
+    },
+    "alt:dropbox:compat.table.row[1].c[0]": {
+      "h": "e40c763cfc2d",
+      "t": "Sem cópia online nem link"
+    },
+    "alt:dropbox:compat.table.row[1].c[1]": {
+      "h": "940d4106a69b",
+      "t": "Versionamento que você ativa"
+    },
+    "alt:dropbox:compat.table.row[1].c[2]": {
+      "h": "4217a464d71b",
+      "t": "Dispositivos sincronizam só enquanto os dois estão online. Um apagamento pode se espalhar para seus outros dispositivos, então ative o versionamento para essa pasta no dispositivo que recebe para manter uma cópia de recuperação."
+    },
+    "alt:dropbox:compat.table.row[2].c[0]": {
+      "h": "0d7be2a602a6",
+      "t": "No seu servidor"
+    },
+    "alt:dropbox:compat.table.row[2].c[1]": {
+      "h": "b69368f956b4",
+      "t": "Lixeira e versões"
+    },
+    "alt:dropbox:compat.table.row[2].c[2]": {
+      "h": "4142dc5a1e69",
+      "t": "Você executa o servidor em casa ou paga uma empresa de hospedagem. Links públicos não exigem conta. O Nextcloud diz que a sincronização nos dois sentidos no Android ainda não consegue manter totalmente uma pasta sincronizada."
+    },
+    "alt:dropbox:compat.table.row[3].c[0]": {
+      "h": "2afc7a33b385",
+      "t": "Cópia online, compartilhamento por link"
+    },
+    "alt:dropbox:compat.table.row[3].c[1]": {
+      "h": "41afcaa183ab",
+      "t": "30 dias na Lixeira"
+    },
+    "alt:dropbox:compat.table.row[3].c[2]": {
+      "h": "cd15cb4549de",
+      "t": "Os arquivos transmitidos ainda contam no seu armazenamento do Google se forem seus. Os arquivos excluídos ficam na Lixeira por 30 dias e depois são excluídos para sempre. Restaure-os da Lixeira antes disso. **Todos os 17 arquivos em um ZIP baixado mantiveram seus nomes, locais e conteúdos.**"
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "O Dropbox oferece 2 GB grátis no plano Basic. Para uma pessoa, o Plus inclui 2 TB pelo preço normal nos EUA de $11.99 por mês ou $9.99 por mês com cobrança anual. Verificado em dezembro de 2026."
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Melhores alternativas ao Dropbox"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "Uma pasta do Dropbox em um navegador, com uma pasta da equipe, uma foto de um hibisco rosa e um PDF"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Dropbox em um Mac, movendo uma pasta para a nuvem para liberar espaço"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox, compartilhamento pelo clique com o botão direito"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox, recuperando um arquivo excluído"
+    },
+    "orig:dropbox:perf.summary": {
+      "h": "5ffed6bd6b3f",
+      "t": "O Syncthing foi o mais rápido com 400 arquivos pequenos. O Dropbox foi o mais rápido com um arquivo grande e com uma edição nesse arquivo. O Google Drive foi o mais lento nas três tarefas. O Syncthing passou de A (100) para B (76,6) porque o teste anterior o comparava apenas com o Nextcloud, enquanto este o compara com o Dropbox e o Google Drive."
+    },
+    "orig:dropbox:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "orig:dropbox:perf.method": {
+      "h": "436e9a7f1f6e",
+      "t": "Em 27 de dezembro de 2026, sincronizamos arquivos entre dois Mac minis M4 na mesma rede, do macOS 26.6.2 para o 27.2. Medimos cada salvamento até o segundo Mac ter uma cópia completa e idêntica. Verificamos cada arquivo pelo seu checksum SHA-256. Usamos 400 arquivos de 16 KiB em 20 pastas, um arquivo de 256 MiB e uma alteração de 8 MiB no meio desse arquivo. Alternamos a ordem e usamos o tempo do meio de três rodadas. A conexão com a internet tinha cerca de 750 Mbps de upload e 775 a 845 Mbps de download."
+    },
+    "orig:dropbox:perf.limits": {
+      "h": "6f2269c53db8",
+      "t": "O Syncthing 2.2.0 conectou diretamente. Sua espera padrão de cerca de 10 segundos antes da sincronização conta. O Dropbox Basic 283.4.6250 e o Google Drive 135.0 usaram seus servidores. O Drive transmitiu os arquivos por streaming, então seu tempo inclui o download deles quando são abertos. A rota de rede afeta esses tempos."
+    },
+    "orig:dropbox:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Como medimos o tempo e cada execução"
+    },
+    "orig:dropbox:perf.note": {
+      "h": "76a68dc7e25e",
+      "t": "Ao longo de cinco rodadas, os 400 arquivos levaram de 12.0 a 13.9 segundos no Syncthing e de 32.4 a 55.8 no Nextcloud. O arquivo de 1 GiB levou de 15.6 a 18.4 segundos no Syncthing e de 30.1 a 54.1 no Nextcloud. Após a edição, o Syncthing levou de 15.94 a 15.96 segundos e o Nextcloud, de 28.6 a 52.6."
+    },
+    "orig:dropbox:perf.short[3520c80bba8b]": {
+      "h": "715146fe9aae",
+      "t": "400 arquivos"
+    },
+    "orig:dropbox:perf.short[2701d953871b]": {
+      "h": "2f609980e4a6",
+      "t": "Arquivo de 1 GiB"
+    },
+    "orig:dropbox:perf.short[56fe05ee2cbb]": {
+      "h": "7a0e9c553655",
+      "t": "Edição de 8 MiB"
+    },
+    "cmp:dropbox:gridIntro": {
+      "h": "e11cf7b050b5",
+      "t": "Dropbox, Syncthing e Nextcloud mantêm os arquivos sincronizados entre computadores e funcionam offline. **O Nextcloud é o mais parecido com o Dropbox para compartilhar links e manter uma cópia online**, mas você precisa administrar um servidor ou pagar uma empresa de hospedagem para mantê-lo.\n\nO Syncthing se destaca em privacidade e espaço, sem precisar administrar um servidor. O Google Drive oferece links e uma cópia online como o Dropbox, dentro dos limites de armazenamento do próprio Google."
+    },
+    "cmp:dropbox:takeaway": {
+      "h": "4b51e92e5d4d",
+      "t": "**Continue com o Dropbox** se os clientes abrem seus links todos os dias, você usa computadores emprestados e quer que tudo seja gerenciado para você.\n\nEscolha o Nextcloud se você quer links no estilo do Dropbox e uma cópia online, e pode cuidar de um servidor ou pagar uma empresa de hospedagem por mês. O software é grátis, mas o servidor não. Ele não está em Apps & Mods.\n\nEscolha o Syncthing se você usa principalmente seus próprios computadores, prioriza a privacidade e pode deixar algo ligado em casa. Você não precisa de um servidor.\n\nUse mais de um se fizer sentido: **Nextcloud para os arquivos que você compartilha, Syncthing para as pastas grandes entre seus próprios computadores.**"
+    },
+    "cmp:dropbox:method": {
+      "h": "b1e58e731d89",
+      "t": "Última atualização dezembro de 2026. Baseamos a tabela de recursos nas páginas de ajuda e documentação dos fabricantes, consultadas em 24 de dezembro de 2026. Deixamos de fora da tabela de recursos o trabalho em pasta compartilhada e a busca de arquivos porque não conseguimos verificar esses pontos no Dropbox. Executamos o Nextcloud 35.0.4 para as imagens e usamos seus manuais para conferir os recursos. Cronometramos o Syncthing, o Dropbox e o Google Drive entre dois Macs em 27 de dezembro. Também cronometramos o Syncthing e o Nextcloud no Linux em 26 de dezembro. Recorremos a relatos de usuários para entender o que acontece quando os dispositivos ficam offline ou duas pessoas editam o mesmo arquivo."
+    },
+    "cmp:dropbox:row:a-copy-online-even-with-your-computers-off.note": {
+      "h": "a48c7505cfa2",
+      "t": "Nextcloud: sim, no servidor que você escolher. Mantenha esse servidor ligado ou pague uma empresa de hospedagem por ele. Google Drive: os arquivos ficam armazenados na nuvem do Google e são sincronizados com seu computador."
+    },
+    "cmp:dropbox:row:a-download-link-for-anyone.note": {
+      "h": "a1cf87059ac1",
+      "t": "O Syncthing compartilha pastas entre dispositivos pareados. Um cliente não consegue baixar um arquivo simplesmente abrindo um link. Nextcloud: um link público permite que qualquer pessoa veja e baixe arquivos, sem ter uma conta no seu servidor. Google Drive: qualquer pessoa com o link pode abrir um arquivo como leitora, comentarista ou editora."
+    },
+    "cmp:dropbox:row:work-offline.note": {
+      "h": "6148e71821cb",
+      "t": "O Syncthing mantém uma cópia local. Você pode trabalhar offline e sincronizar as alterações quando os dispositivos se conectarem novamente. Nextcloud: os arquivos que você mantém baixados ficam disponíveis offline, e a sincronização clássica mantém uma cópia local. Google Drive: arquivos espelhados ficam disponíveis offline; arquivos transmitidos também podem ser disponibilizados offline."
+    },
+    "cmp:dropbox:row:earlier-versions-and-deleted-files.note": {
+      "h": "fd179906bb9f",
+      "t": "Dropbox: 30 dias no Basic. Syncthing: você ativa o recurso, que salva apenas as alterações recebidas de outros dispositivos. Nextcloud: os arquivos excluídos vão para uma lixeira de onde podem ser restaurados, e o servidor mantém versões anteriores dos arquivos alterados. Google Drive: os arquivos excluídos ficam na Lixeira por 30 dias, e os arquivos enviados mantêm versões anteriores, a menos que você escolha Keep forever."
+    },
+    "cmp:dropbox:row:share-without-letting-others-make-changes.note": {
+      "h": "3a5de6886fa9",
+      "t": "Syncthing: configure a pasta como Somente envio para que as alterações dos dispositivos pareados não sejam aplicadas à sua cópia. Nextcloud: um link público para uma pasta pode ser somente para leitura, permitindo visualizar e baixar arquivos. Google Drive: pessoas com acesso de leitura não podem fazer alterações, adicionar comentários nem compartilhar o arquivo com outras pessoas."
+    },
+    "cmp:dropbox:row:files-that-stay-online-until-you-open-them.note": {
+      "h": "84abd339df71",
+      "t": "Syncthing: não oferece arquivos somente online. O Synctrain, um app separado para Mac, permite baixar apenas os arquivos que você escolher. Não testamos esse app. Nextcloud: no Mac, o File Provider mostra os arquivos online e os baixa quando você os abre. A sincronização clássica copia as pastas que você escolher. Google Drive: transmitir um arquivo ocupa quase nenhum espaço no computador; espelhar baixa uma cópia completa."
+    },
+    "cmp:dropbox:row:choose-what-each-computer-keeps.note": {
+      "h": "5fe2851fba61",
+      "t": "Syncthing: com uma lista de regras. Nextcloud: escolha o que sincronizar em cada computador ou use o File Provider no Mac para manter os arquivos online até que sejam abertos. Google Drive: espelhe pastas inteiras ou disponibilize arquivos transmitidos específicos para uso offline."
+    },
+    "cmp:dropbox:row:iphone-and-ipad-app.note": {
+      "h": "55f1c68f406f",
+      "t": "Syncthing: desenvolvido por outros desenvolvedores. Nextcloud: desenvolve o app para iPhone e iPad. Google Drive: desenvolve apps para iPhone e iPad."
+    },
+    "cmp:dropbox:row:android-app.note": {
+      "h": "6b4e1274b9d8",
+      "t": "Syncthing: desenvolvido por outros desenvolvedores. Nextcloud: desenvolve o app para Android, mas o manual informa que a sincronização nos dois sentidos no Android ainda não está totalmente implementada. Google Drive: desenvolve um app para Android."
+    },
+    "cmp:dropbox:row:straight-across-your-home-or-office-network.note": {
+      "h": "99b8bba6c443",
+      "t": "Dropbox: Não está na versão para Mac que o Dropbox recomenda. Nextcloud: Os computadores sincronizam com seu servidor, não diretamente entre si. Um servidor em casa mantém essas transferências na sua rede. O Google Drive sincroniza cada computador com a nuvem do Google, então dois computadores em uma rede ainda passam pelos servidores do Google."
+    },
+    "cmp:dropbox:row:no-storage-limit.note": {
+      "h": "e64b4fe54bf9",
+      "t": "Nextcloud: com um servidor próprio, o limite é definido pelo seu disco, e um administrador pode estabelecer uma cota, ou seja, um limite de tamanho para sua conta. Com uma empresa de hospedagem, o limite é definido pelo plano contratado. Google Drive: 15 GB grátis, compartilhados entre Drive, Gmail e Fotos; para ter mais espaço, é preciso contratar um plano pago."
+    },
+    "cmp:dropbox:row:files-stay-off-a-companys-servers.note": {
+      "h": "e7cac0e99832",
+      "t": "Nextcloud: se você cuida do servidor, os arquivos ficam fora dos servidores do Nextcloud. Se você usa uma empresa de hospedagem, os arquivos ficam com ela. Google Drive: por definição, os arquivos ficam armazenados na nuvem do Google."
+    },
+    "cmp:dropbox:fb[0].love": {
+      "h": "837603795218",
+      "t": "**Ele simplesmente funciona.** Arquivos aparecem em todo lugar, e as pessoas confiam que ele não os perderá."
+    },
+    "cmp:dropbox:fb[0].miss": {
+      "h": "3bc8b6ba4951",
+      "t": "**Um app mais simples.** Alguns acham que ele cresceu inchado, e uma pasta com um número enorme de arquivos pequenos pode demorar muito."
+    },
+    "cmp:dropbox:fb[0].q[0].text": {
+      "h": "df95d00c141e",
+      "t": "sincronização super de baixa latência e nunca perdi dados"
+    },
+    "cmp:dropbox:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:dropbox:fb[0].q[1].text": {
+      "h": "92ce70f646a4",
+      "t": "compartilhar fora da minha organização é bem mais fácil e confiável com o Dropbox"
+    },
+    "cmp:dropbox:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:dropbox:fb[0].q[2].text": {
+      "h": "dd7acf0ad2d5",
+      "t": "berrando constantemente sobre novos recursos e ferramentas empresariais de compartilhamento"
+    },
+    "cmp:dropbox:fb[0].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:dropbox:fb[0].q[3].text": {
+      "h": "c6190689a943",
+      "t": "muitos arquivos pequenos deixam a sincronização em ritmo de lesma"
+    },
+    "cmp:dropbox:fb[0].q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:dropbox:fb[1].love": {
+      "h": "3de0dc244df9",
+      "t": "**Anos de serviço silencioso.** Várias pessoas o mantiveram rodando por anos sem problemas."
+    },
+    "cmp:dropbox:fb[1].miss": {
+      "h": "da1370d6a565",
+      "t": "**Algo para preencher a lacuna quando dispositivos dormem.** Editar a mesma nota em dois lugares também pode deixar uma cópia extra para organizar."
+    },
+    "cmp:dropbox:fb[1].q[0].text": {
+      "h": "dcccd8729c1d",
+      "t": "cerca de 10 anos e funcionou ótimo"
+    },
+    "cmp:dropbox:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:dropbox:fb[1].q[1].text": {
+      "h": "43370c902bd6",
+      "t": "praticamente precisa de um servidor central que você gerencia"
+    },
+    "cmp:dropbox:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:dropbox:fb[1].q[2].text": {
+      "h": "7abda04219a6",
+      "t": "tenho conflitos regulares que simplesmente resolvo à mão"
+    },
+    "cmp:dropbox:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:dropbox:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"
+    },
+    "cmp:dropbox:trial.summary": {
+      "h": "5ffed6bd6b3f",
+      "t": "O Syncthing foi o mais rápido com 400 arquivos pequenos. O Dropbox foi o mais rápido com um arquivo grande e com uma edição nesse arquivo. O Google Drive foi o mais lento nas três tarefas. O Syncthing passou de A (100) para B (76,6) porque o teste anterior o comparava apenas com o Nextcloud, enquanto este o compara com o Dropbox e o Google Drive."
+    },
+    "cmp:dropbox:trial.method": {
+      "h": "0778e167ed89",
+      "t": "Em 27 de dezembro de 2026, sincronizamos arquivos entre dois Mac minis M4 na mesma rede, do macOS 26.6.2 para o 27.2. Medimos cada salvamento até o segundo Mac ter uma cópia completa e idêntica. Verificamos cada arquivo pelo seu checksum SHA-256. Usamos 400 arquivos de 16 KiB em 20 pastas, um arquivo de 256 MiB e uma alteração de 8 MiB no meio desse arquivo. Alternamos a ordem e usamos o tempo do meio de três rodadas. A conexão com a internet tinha cerca de 750 Mbps de upload e 775 a 845 Mbps de download. O Syncthing 2.2.0 conectou diretamente. Sua espera padrão de cerca de 10 segundos antes da sincronização conta. O Dropbox Basic 283.4.6250 e o Google Drive 135.0 usaram seus servidores. O Drive transmitiu os arquivos por streaming, então seu tempo inclui o download deles quando são abertos. A rota de rede afeta esses tempos."
+    },
+    "cmp:dropbox:trial.gn[Syncthing]": {
+      "h": "fe2989f25cf7",
+      "t": "O Syncthing enviou os arquivos diretamente entre dois Macs. Incluímos sua espera padrão de cerca de 10 segundos."
+    },
+    "cmp:dropbox:trial.gn[Nextcloud]": {
+      "h": "5b3adf4f51d5",
+      "t": "Testamos o Nextcloud no Linux apenas contra o Syncthing. Sua pontuação não pode ser comparada diretamente com a dos outros três."
+    },
+    "cmp:dropbox:qa[0][0]": {
+      "h": "c7ec3efb5d32",
+      "t": "Quão seguros são meus arquivos em cada um?"
+    },
+    "cmp:dropbox:qa[0][1]": {
+      "h": "fc1e777d1ccc",
+      "t": "O Dropbox diz que **o plano gratuito Basic mantém arquivos apagados por 30 dias.** O Nextcloud mantém arquivos apagados em uma lixeira e versões anteriores no servidor.\n\nO guia do Syncthing avisa que **apagar uma foto pode removê-la dos outros computadores também.** Procure uma cópia de recuperação em um dispositivo que recebeu o apagamento, se o versionamento estiver ligado lá. O dispositivo onde você apagou o arquivo não vai salvar uma.\n\nNenhum deles substitui um backup separado."
+    },
+    "cmp:dropbox:qa[0][2]": {
+      "h": "0edef0b8bde2",
+      "t": "Guia do Syncthing para versionamento de arquivos"
+    },
+    "cmp:dropbox:qa[1][0]": {
+      "h": "6a41d0e53ad1",
+      "t": "Quanto eles custam?"
+    },
+    "cmp:dropbox:qa[1][1]": {
+      "h": "00672e98f018",
+      "t": "O Dropbox Basic é gratuito, com 2 GB. O Plus tem 2 TB para uma pessoa, a US$9.99 por mês pago anualmente ou US$11.99 pago mensalmente.\n\nO Syncthing é gratuito para qualquer uso. **O custo real é um computador que fica ligado**, se você quer seus dispositivos se atualizando a qualquer hora. Um laptop antigo ou um pequeno servidor doméstico serve.\n\nO software do Nextcloud é gratuito, mas **você ainda paga pelo servidor**: um computador sempre ligado em casa, ou uma empresa de hospedagem que cobra por mês e pelo espaço que você usa. O suporte Enterprise próprio do Nextcloud começa em 71.29 euros por usuário por ano para 100 usuários. A maioria das casas não vai precisar dele."
+    },
+    "cmp:dropbox:qa[1][2]": {
+      "h": "a62e4e48c125",
+      "t": "Planos do Dropbox"
+    },
+    "cmp:dropbox:qa[2][0]": {
+      "h": "b450859eba0b",
+      "t": "Posso editar arquivos no Syncthing enquanto meu outro computador está desligado?"
+    },
+    "cmp:dropbox:qa[2][1]": {
+      "h": "4d1881f2afe4",
+      "t": "Sim. Você pode editar a cópia local. Com só dois computadores, o Syncthing espera até os dois se conectarem para repassar suas edições."
+    },
+    "cmp:dropbox:qa[2][2]": {
+      "h": "41f695662a61",
+      "t": "FAQ do Syncthing"
+    },
+    "cmp:dropbox:qa[3][0]": {
+      "h": "242d111ead44",
+      "t": "Posso enviar um arquivo a alguém com o Syncthing?"
+    },
+    "cmp:dropbox:qa[3][1]": {
+      "h": "fae766d6f4d2",
+      "t": "Vocês dois adicionam os IDs de dispositivo um do outro e compartilham uma pasta primeiro. Para um arquivo único, um link do Dropbox poupa o destinatário essas etapas."
+    },
+    "cmp:dropbox:qa[3][2]": {
+      "h": "a2630870c61c",
+      "t": "Guia de configuração do Syncthing"
+    },
+    "cmp:dropbox:qa[4][0]": {
+      "h": "f6766e123fa9",
+      "t": "Outras pessoas conseguem ver meus arquivos do Syncthing?"
+    },
+    "cmp:dropbox:qa[4][1]": {
+      "h": "618ca1a8c7e5",
+      "t": "O Syncthing criptografa transferências e só compartilha pastas com dispositivos que você aprova. Qualquer pessoa com acesso a uma cópia local ainda pode lê-la."
+    },
+    "cmp:dropbox:qa[4][2]": {
+      "h": "9744de5953a8",
+      "t": "Syncthing"
+    },
+    "cmp:dropbox:qa[5][0]": {
+      "h": "96e3eb691d7a",
+      "t": "Existe um app para iPhone para o Syncthing?"
+    },
+    "cmp:dropbox:qa[5][1]": {
+      "h": "0213d27f0208",
+      "t": "Não há um oficial do Syncthing. O Synctrain, de outro desenvolvedor, funciona com o Syncthing, mas iPhones limitam o que um app pode fazer em segundo plano, então espere abri-lo de vez em quando. O Nextcloud faz seu próprio app para iPhone e iPad."
+    },
+    "cmp:dropbox:qa[5][2]": {
+      "h": "73efabd370a7",
+      "t": "Lista de apps da comunidade do Syncthing"
+    },
+    "cmp:dropbox:qa[6][0]": {
+      "h": "872f24ea5c62",
+      "t": "O que acontece no Syncthing se eu editar o mesmo arquivo em dois dispositivos?"
+    },
+    "cmp:dropbox:qa[6][1]": {
+      "h": "495901feaf7f",
+      "t": "**O Syncthing mantém as duas cópias** e coloca “sync-conflict” em um nome de arquivo. Ele deixa você decidir quais edições manter."
+    },
+    "cmp:dropbox:qa[6][2]": {
+      "h": "116868e8f436",
+      "t": "Como o Syncthing lida com conflitos"
+    },
+    "cmp:dropbox:qa[7][0]": {
+      "h": "fc2de2cd9c76",
+      "t": "Como mudo para o Syncthing?"
+    },
+    "cmp:dropbox:qa[7][1]": {
+      "h": "bd7309022de4",
+      "t": "**Deixe a pasta do Dropbox disponível offline**, depois copie-a para fora do Dropbox. Compartilhe essa cópia pelo Syncthing e aceite-a no outro computador.\n\nPara o Nextcloud, coloque uma cópia em uma pasta no seu servidor e compartilhe-a a partir dela."
+    },
+    "cmp:dropbox:qa[7][2]": {
+      "h": "e660a749f026",
+      "t": "Documentação do Syncthing"
+    },
+    "cmp:dropbox:qa[8][0]": {
+      "h": "436f56a0fc56",
+      "t": "O que é o Nextcloud, e preciso de um servidor?"
+    },
+    "cmp:dropbox:qa[8][1]": {
+      "h": "3d219d899d23",
+      "t": "O Nextcloud é um programa de servidor mais apps para seu computador e celular. O servidor guarda seus arquivos, então eles estão lá mesmo quando seus computadores estão desligados. Você pode rodar o servidor em um computador em casa, ou pagar uma empresa de hospedagem para rodar um para você. Sem um servidor, o app de desktop não tem para onde sincronizar."
+    },
+    "cmp:dropbox:qa[8][2]": {
+      "h": "937907534487",
+      "t": "Nextcloud sobre usar os clientes de desktop e celular"
+    },
+    "cmp:dropbox:qa[9][0]": {
+      "h": "95c4d629d2a9",
+      "t": "Preciso de uma conta no Nextcloud para usá-lo?"
+    },
+    "cmp:dropbox:qa[9][1]": {
+      "h": "d8c7d41406c9",
+      "t": "Não. Você cria uma conta no seu próprio servidor, ou no servidor da empresa de hospedagem. Uma pessoa para quem você envia um link público não precisa de nenhuma conta."
+    },
+    "cmp:dropbox:qa[9][2]": {
+      "h": "78f21850f4d6",
+      "t": "Nextcloud sobre compartilhamentos por link público"
+    },
+    "gr:alternatives/dropbox:Dropbox:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "Os três sincronizam seus arquivos existentes. Não testamos quão bem links compartilhados, versões antigas e configurações são transferidos."
+    },
+    "gr:alternatives/dropbox:Dropbox:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/dropbox:Dropbox:Development.s": {
+      "h": "f04d0fbcb79c",
+      "t": "As notas de lançamento do Dropbox incluem mudanças em seu site e ferramentas de administração, então não conseguimos verificar um ano completo de atualizações de seu app de sincronização de desktop."
+    },
+    "gr:alternatives/dropbox:Dropbox:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sem registro público"
+    },
+    "gr:alternatives/dropbox:Syncthing:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "Os três sincronizam seus arquivos existentes. Não testamos quão bem links compartilhados, versões antigas e configurações são transferidos."
+    },
+    "gr:alternatives/dropbox:Syncthing:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/dropbox:Nextcloud:Compatibility.s": {
+      "h": "2f4796d1113b",
+      "t": "Os três sincronizam seus arquivos existentes. Não testamos quão bem links compartilhados, versões antigas e configurações são transferidos."
+    },
+    "gr:alternatives/dropbox:Nextcloud:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "cmp:dropbox:trial.gn[Dropbox]": {
+      "h": "3d07138535ac",
+      "t": "O Dropbox sincronizou por meio de seus servidores. O tempo inclui o trajeto pela rede."
+    },
+    "cmp:dropbox:trial.gn[Google Drive]": {
+      "h": "a35078f51d6b",
+      "t": "Usamos o modo de streaming, então o tempo incluiu o download dos arquivos ao abrir."
+    },
+    "cmp:dropbox:add[0].gn[Syncthing]": {
+      "h": "1181ce79c966",
+      "t": "Medimos as duas pontas em uma única máquina Linux. As esperas incluem o tempo que cada aplicativo levou para notar as mudanças. O Dropbox e o Google Drive não fizeram parte deste teste no Linux."
+    },
+    "cmp:dropbox:add[0].gn[Nextcloud]": {
+      "h": "1181ce79c966",
+      "t": "Medimos as duas pontas em uma única máquina Linux. As esperas incluem o tempo que cada aplicativo levou para notar as mudanças. O Dropbox e o Google Drive não fizeram parte deste teste no Linux."
+    },
+    "cmp:dropbox:add[0].scope": {
+      "h": "b2dbdd7905a0",
+      "t": "Tempo mediano até a segunda pasta ter uma cópia completa, cinco rodadas · 26 de dezembro de 2026"
+    },
+    "cmp:dropbox:add[0].summary": {
+      "h": "b371377cac72",
+      "t": "O Syncthing moveu 400 arquivos pequenos para uma segunda pasta bem mais rápido que o Nextcloud, e um arquivo de 1 GiB chegou em bem menos da metade do tempo. Mudar uma parte pequena daquele arquivo levou quase o mesmo tempo que enviar tudo nos dois, então edições pequenas não economizam muito tempo."
+    },
+    "cmp:dropbox:add[0].method": {
+      "h": "f0a38ff4d01b",
+      "t": "Medimos o tempo do Syncthing 2.2.0 e do Nextcloud Desktop 35.0.7 desde o momento em que colocamos os arquivos em uma pasta até o segundo computador ter uma cópia completa. Conferimos cada arquivo duas vezes usando checksum. As duas pontas rodaram em uma máquina Linux com seis CPUs lógicas e 24 GiB de memória por lado. Nextcloud Server 35.0.4, MariaDB 12.3.4 e Redis 8.12.2 compartilharam o limite de recursos do lado que recebeu os arquivos. Alternamos qual app rodava primeiro e variamos o intervalo antes de cada tarefa. O Syncthing usou uma conexão direta, com descoberta global, retransmissores, travessia de NAT, relatórios de uso e relatórios de falhas desativados. Mantivemos os intervalos de verificação padrão. O Syncthing espera 10 segundos para agrupar alterações locais. Por padrão, o Nextcloud Desktop verifica se há alterações no servidor a cada 30 segundos. Uma alteração feita pouco antes da próxima verificação pode chegar bem mais rápido do que uma feita logo depois dela. Ao longo de cinco rodadas, os 400 arquivos levaram de 12.0 a 13.9 segundos no Syncthing e de 32.4 a 55.8 no Nextcloud. O arquivo de 1 GiB levou de 15.6 a 18.4 segundos no Syncthing e de 30.1 a 54.1 no Nextcloud. Após a edição, o Syncthing levou de 15.94 a 15.96 segundos e o Nextcloud, de 28.6 a 52.6."
+    }
+  }
+}

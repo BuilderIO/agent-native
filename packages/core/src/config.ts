@@ -68,7 +68,7 @@ export interface AgentNativeWorkspaceDeploymentConfig {
 }
 
 export interface AgentNativeDiagnosticsConfig {
-  failOnBuild?: boolean;
+  failOnBuild?: boolean | "hosted";
 }
 
 export interface AgentNativeInstructionsConfig {
@@ -208,7 +208,7 @@ const AGENT_NATIVE_CONFIG_ENV_NODES: readonly AgentNativeConfigEnvNode[] = [
   { path: ["deployment", "workspace", "authMode"], kind: "string" },
   { path: ["deployment", "workspace", "rootPage"], kind: "string" },
   { path: ["diagnostics"], kind: "object" },
-  { path: ["diagnostics", "failOnBuild"], kind: "boolean" },
+  { path: ["diagnostics", "failOnBuild"], kind: "union" },
   { path: ["instructions"], kind: "object" },
   { path: ["instructions", "runtime"], kind: "string" },
   { path: ["instructions", "development"], kind: "string" },
@@ -1103,9 +1103,10 @@ function normalizeDiagnosticsConfig(
   }
   if (
     value.failOnBuild !== undefined &&
-    typeof value.failOnBuild !== "boolean"
+    typeof value.failOnBuild !== "boolean" &&
+    value.failOnBuild !== "hosted"
   ) {
-    throw new Error(`${source}.failOnBuild must be a boolean`);
+    throw new Error(`${source}.failOnBuild must be true, false, or "hosted"`);
   }
   return value.failOnBuild === undefined
     ? {}

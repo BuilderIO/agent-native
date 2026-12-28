@@ -114,7 +114,6 @@ async function builderOutput(
   const result = await executeBuilderOperation({
     operation,
     fields,
-    owner: caller.userEmail,
     signal: new AbortController().signal,
     deps: builderDeps(),
   });

@@ -17,6 +17,7 @@ import { useCallback, useEffect, useMemo } from "react";
 import { buildAppGroups } from "../lib/app-groups";
 import { firstTaggedAppId, recordChatAppMark } from "../lib/chat-app-marks";
 import type { WorkspaceAppSummary } from "../lib/workspace-apps";
+import { workspaceAppRoute } from "../shared/workspace-app-route";
 import { AppMark } from "./app-mark";
 import { useDispatchWorkspaceAppLauncher } from "./layout/Layout";
 
@@ -239,6 +240,7 @@ export function useDispatchAppMentionProps(): Pick<
         source: "dispatch-app",
         refType: "app",
         refId: app.id,
+        refPath: workspaceAppRoute(app.id),
         section: groups.length > 1 ? group.label : t("mvpMentions.sectionApps"),
       })),
     );

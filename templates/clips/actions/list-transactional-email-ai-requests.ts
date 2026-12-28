@@ -15,6 +15,7 @@ import {
   transactionalEmailStore,
   type TransactionalEmailJob,
 } from "../server/lib/transactional-email-store.js";
+import { viewerCuts } from "../server/lib/viewer-cuts.js";
 
 const MAX_CLAIMS = 10;
 const MAX_TITLE_LENGTH = 200;
@@ -163,6 +164,7 @@ async function loadContextPackets(
       .select({
         id: schema.recordings.id,
         title: schema.recordings.title,
+        editsJson: schema.recordings.editsJson,
         description: schema.recordings.description,
         visibility: schema.recordings.visibility,
         ownerEmail: schema.recordings.ownerEmail,
@@ -254,7 +256,12 @@ async function loadContextPackets(
   const packets = job.recordingIds.map((recordingId) => {
     const recording = recordingById.get(recordingId);
     const senderEmail = senderByRecordingId.get(recordingId);
-    if (!recording || !senderEmail) return null;
+    if (
+      !recording ||
+      !senderEmail ||
+      viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
+    )
+      return null;
     return {
       recordingId,
       title: boundedText(recording.title, MAX_TITLE_LENGTH),
@@ -327,6 +334,26 @@ export async function claimTransactionalEmailAiRequests(
   }
 
   return { requests };
+}
+
+export async function canCompleteEmailSummary(jobId: string, claimant: string) {
+  const [job, config] = await Promise.all([
+    transactionalEmailStore.readJob(jobId),
+    transactionalEmailStore.readConfig(),
+  ]);
+  if (
+    !config ||
+    !job ||
+    job.state !== "ai_dispatched" ||
+    job.aiClaimedBy !== claimant ||
+    !isAiBackedType(job.type)
+  )
+    return false;
+  const cache = new Map<string, Promise<boolean>>();
+  return (
+    (await claimantMayClaim(job, claimant, cache)) &&
+    Boolean(await loadContextPackets(job, config.enabledAt, cache, claimant))
+  );
 }
 
 export default defineAction({

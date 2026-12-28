@@ -15,7 +15,7 @@ Verbinden Sie Ihren Agenten mit Slack, Microsoft Teams, Discord-Interaktionen, E
 
 ## Was Sie tun können {#what-you-can-do}
 
-- \*\*Schicken Sie Ihrem Agenten eine E-Mail an eine Adresse wie `agent@yourcompany.com` – er antwortet im Thread, genau wie ein Kollege.
+- **Schicken Sie Ihrem Agenten eine E-Mail** an eine Adresse wie `agent@yourcompany.com` – er antwortet im Thread, genau wie ein Kollege.
 - **Kontaktieren Sie Ihren Agenten** in einem Thread – er liest mit und springt ein, wenn Sie danach fragen.
 - **DM dem Agenten auf Slack** oder `@mention` ihm in einem beliebigen Kanal.
 - **Schreiben Sie dem Agenten von Ihrem Telefon aus eine Nachricht per Telegram oder WhatsApp**.
@@ -93,7 +93,7 @@ Verbinden Sie Ihren Agenten mit Slack, Microsoft Teams, Discord-Interaktionen, E
    - `SLACK_ALLOWED_API_APP_IDS` – empfohlen für Multi-Workspace-Apps; Durch Kommas getrennte Slack-App-IDs, die dieses Signaturgeheimnis verwenden dürfen
 6. Zurück in Slack öffnen Sie **Event-Abonnements**, schalten es ein und fügen diese Anfrage URL ein:
 
-   ```Text
+   ```text
    https://your-app.example.com/_agent-native/integrations/slack/webhook
    ```
 
@@ -393,7 +393,7 @@ Wenn nicht:
    - `TELEGRAM_BOT_TOKEN` – das Token von BotFather
 4. Registrieren Sie nach der Bereitstellung den Webhook durch `POST`ing bei Ihrer App unter:
 
-   ```Text
+   ```text
    POST https://your-app.example.com/_agent-native/integrations/telegram/setup
    ```
 
@@ -419,7 +419,7 @@ E-Mail ist die leistungsstärkste Integration – Ihr Agent erhält eine eigene 
    - **Branded:** Fügen Sie auf der Seite **Domains** von Resend eine benutzerdefinierte Domain (z. B. `yourcompany.com`) hinzu und befolgen Sie die DNS-Schritte.
 3. Öffnen Sie unter „Erneut senden“ **Webhooks** → **Endpunkt hinzufügen** und zeigen Sie auf:
 
-   ```Text
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -436,12 +436,12 @@ E-Mail ist die leistungsstärkste Integration – Ihr Agent erhält eine eigene 
 
 1. Melden Sie sich unter **[sendgrid.com](https://sendgrid.com)** an.
 2. Fügen Sie den MX-Eintrag für Ihre Domain hinzu, damit eingehende E-Mails an SendGrid fließen:
-   ```Text
+   ```text
    MX yourcompany.com → mx.sendgrid.net (Priorität 10)
    ```
 3. Öffnen Sie **Einstellungen → Eingehende Analyse**, klicken Sie auf **Host & URL hinzufügen** und legen Sie das Ziel fest auf:
 
-   ```Text
+   ```text
    https://your-app.example.com/_agent-native/integrations/email/webhook
    ```
 
@@ -483,7 +483,7 @@ E-Mail ist die leistungsstärkste Integration – Ihr Agent erhält eine eigene 
    - `WHATSAPP_VERIFY_TOKEN` – die zufällige Zeichenfolge, die Sie ausgewählt haben
 6. Zurück in der WhatsApp-Konfiguration von Meta öffnen Sie den Webhook-Bereich und legen Folgendes fest:
 
-   ```Text
+   ```text
    Rückruf URL: https://your-app.example.com/_agent-native/integrations/whatsapp/webhook
    Token überprüfen: die gleiche Zufallszeichenfolge, die Sie als WHATSAPP_VERIFY_TOKEN festgelegt haben
    ```

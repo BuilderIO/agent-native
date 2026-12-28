@@ -1,0 +1,428 @@
+{
+  "units": {
+    "rev:mail:title": {
+      "h": "d0f478912613",
+      "t": "Agent-Native Mail im Test 2027: Kann es den Gmail-Posteingang ersetzen?"
+    },
+    "rev:mail:edition": {
+      "h": "72f2560678de",
+      "t": "Geprüft im Dezember 2026"
+    },
+    "rev:mail:choice": {
+      "h": "bf44a57d3650",
+      "t": "Ein kostenloser E-Mail-Client für Gmail"
+    },
+    "rev:mail:reason": {
+      "h": "d41da20391a9",
+      "t": "Wir entwickeln Agent-Native Mail, einen kostenlosen Posteingang, der mehrere Gmail-Konten in einer tastaturorientierten Liste zusammenführt, die du auf einmal durchsuchen kannst. **Behalte Gmail daneben für Handy-Benachrichtigungen und Offline-Mail.**"
+    },
+    "rev:mail:headline": {
+      "h": "aaec1702d1d7",
+      "t": "Wie sieht Agent-Native Mail aus?"
+    },
+    "rev:mail:body": {
+      "h": "9795728350d2",
+      "t": "**Es fühlt sich an wie ein ruhigeres Gmail: eine Zeile pro Unterhaltung, deine vorhandenen Gmail-Labels und eigene Tabs, die du mit Add Split erstellst.**\n\nWir haben die Workshop-Agenda in der Web-App geschrieben und nicht gesendet. Die Gruppen High, Medium und Low im Eröffnungsbild stammen von der Priority Inbox-Mod. Das Antwortfeld im zweiten Galeriebild stammt von Docked Compose."
+    },
+    "rev:mail:result": {
+      "h": "a4b2bc9a882e",
+      "t": "**Die alltägliche Sichtung bleibt auf der Tastatur.** Bewege dich mit j und k, drücke E, um als erledigt zu markieren, oder H, um eine Erinnerung zu setzen, und öffne Mail Commands mit ⌘K, ohne Gmails versteckte Tastenkürzeleinstellungen zu aktivieren."
+    },
+    "rev:mail:snag": {
+      "h": "4630d3346fb7",
+      "t": "**Agent-Native Mail ist noch in der Alpha-Phase und braucht eine Live-Verbindung.** Handy-Benachrichtigungen und Offline-Mail kommen weiterhin von Gmail, und ein Arbeitgeber oder eine Schule kann externe Apps blockieren."
+    },
+    "rev:mail:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:mail:tradeoff": {
+      "h": "66cc84487fe6",
+      "t": "**Agent-Native Mail führt mehrere Gmail-Konten in einem Posteingang auf deinem Computer zusammen und durchsucht alle mit einer einzigen Abfrage.** In Gmail auf einem Computer wechselst du zwischen Konten, während die Handy-App von Gmail bereits eine Ansicht namens All inboxes hat.\n\n**Du verzichtest auf Gmails Offline-Modus in Chrome und in seinen Handy-Apps.** Beide Apps öffnen dasselbe Gmail-Postfach, sodass du Agent-Native Mail ausprobieren kannst, ohne deine Adresse zu wechseln."
+    },
+    "rev:mail:takeaway": {
+      "h": "05b06e55c195",
+      "t": "**Probiere Agent-Native Mail aus, wenn du auf einem Computer mehrere Gmail-Konten jonglierst** und eine Suche über alle, eine Sichtung über die Tastatur und eigene Posteingangsaufteilungen willst, ohne deine Gmail-Adresse aufzugeben.\n\n**Bleibe bei Gmail, wenn du dich auf Offline-Zugriff in Chrome oder eine App für Handy und Desktop verlässt.** Wenn du nur weniger Unordnung in einem einzigen Posteingang willst, schalte zuerst Gmails Tabs Promotions und Social aus."
+    },
+    "rev:mail:feedback": {
+      "h": "5b2d423181da",
+      "t": "Builder.io erstellt Agent-Native Mail und betreibt diese Website. Wir bewerten unsere eigenen Apps nach denselben Regeln wie die anderen.\n\nBeschreibungen von Agent-Native Mail stammen aus seinem Eintrag in Apps & Mods, seinem Open-Source-Vorlagencode und unseren veröffentlichten Screenshots, alle mit synthetischen E-Mails. Unsere Suchergebnisse decken ein einzelnes Gmail-Konto ab. Die Suche über Konten hinweg bleibt ungeprüft, ebenso die abgebildeten Mods (Priority Inbox, Docked Compose, Unanswered questions und Split Reading Pane). Die Funktionsbeschreibungen für Gmail stammen von Googles Hilfeseiten."
+    },
+    "rev:mail:desc": {
+      "h": "6c6045fda8c9",
+      "t": "Agent-Native Mail führt mehrere Gmail-Konten in einem tastaturorientierten Posteingang mit einer einzigen Suche über alle zusammen. Sieh dir an, was die App neben Gmail leistet."
+    },
+    "rev:mail:v.intro": {
+      "h": "b2299bd97106",
+      "t": "Gmail verteilt mehrere Konten auf einem Computer auf separate Tabs und lässt viele Tastenkürzel standardmäßig deaktiviert. **Kann ein tastaturorientierter Posteingang mehrere Gmail-Konten gleichzeitig bewältigen, oder verlässt du dich weiterhin auf Gmail daneben?**"
+    },
+    "rev:mail:v.good[0]": {
+      "h": "d01a08b8a55b",
+      "t": "**Durchsuche mehrere Gmail-Konten gleichzeitig.** Ein Posteingang führt verbundene Gmail-Konten zusammen, sodass eine einzige Abfrage alle abdeckt, statt zwischen Tabs zu wechseln wie in Gmail auf einem Computer."
+    },
+    "rev:mail:v.good[1]": {
+      "h": "eaa71d40f8fc",
+      "t": "**Bewege dich per Tastatur durch die Mail.** Gehe mit j und k oder den Pfeiltasten durch Threads, markiere mit einem Tastendruck als erledigt oder stelle zurück, und antworte inline neben der Konversation."
+    },
+    "rev:mail:v.bad[0]": {
+      "h": "e78c140d0cc4",
+      "t": "**Nur Gmail-Konten.** Die App verbindet sich nicht mit Outlook-, iCloud- oder Yahoo-Mail."
+    },
+    "rev:mail:v.bad[1]": {
+      "h": "58f3b802a4c2",
+      "t": "**Kein Offline-Modus und keine Handy-App.** Du brauchst eine Internetverbindung und behältst Gmail auf deinem Handy für mobile Mail und Benachrichtigungen."
+    },
+    "rev:mail:v.bad[2]": {
+      "h": "9f45ebce5dc9",
+      "t": "**Trennen stoppt den neuen Zugriff, nicht gespeicherte Daten.** Der Widerruf des Zugriffs in deinem Google-Konto verhindert, dass die App Mail liest, während das Entfernen bereits gespeicherter Inhalte einen Kontakt zu uns erfordert."
+    },
+    "rev:mail:win.alt": {
+      "h": "4d47e2284a8e",
+      "t": "Agent-Native Mail mit dem optionalen Priority Inbox-Mod, das die Tabs All, Important, Other und Studio über synthetischen Nachrichten zeigt, die in High, Medium und Low gruppiert sind"
+    },
+    "rev:mail:slides[0].alt": {
+      "h": "7faf8a157e9a",
+      "t": "Eine nicht gesendete Workshop-Agenda in Agent-Native Mail mit leerem To-Feld und Send, Send later und Remind me unter dem Entwurf"
+    },
+    "rev:mail:method[0][0]": {
+      "h": "312d8727c8da",
+      "t": "Wir haben Gmail-Updates im Web in fünf Monaten bestätigt. Googles Ankündigungen sagen uns nicht, wann jede Ausrollung abgeschlossen war."
+    },
+    "rev:mail:method[1][0]": {
+      "h": "c113f2fcc80a",
+      "t": "Wir haben seinen Eintrag in Apps & Mods, den Open-Source-Vorlagencode und unsere veröffentlichten Screenshots synthetischer E-Mails verwendet. Unsere Suchergebnisse decken ein einzelnes Gmail-Konto ab. Die Suche über Konten hinweg bleibt ungeprüft, ebenso die abgebildeten Mods."
+    },
+    "rev:mail:method[2][0]": {
+      "h": "a24f4c84bbc4",
+      "t": "Beide Apps öffnen dasselbe Postfach. Wir haben nicht getestet, wie gut Regeln, Signaturen und Einstellungen übernommen werden. Deshalb gibt es keine Kompatibilitätsbewertung."
+    },
+    "rev:mail:method[3][0]": {
+      "h": "78960f8bb682",
+      "t": "Ein Gemini-Modell hat beim Sortieren der Nutzerbewertungen auf dieser Seite geholfen. Google, der Hersteller des Modells, entwickelt auch Gmail."
+    },
+    "rev:mail:method[4][0]": {
+      "h": "fcf0be1bb081",
+      "t": "Gmail ist eine Marke von Google LLC. Dieser Test wird nicht von Google unterstützt und steht in keiner Verbindung zu Google."
+    },
+    "rev:mail:compat.heading": {
+      "h": "3f6d8008a5d6",
+      "t": "Funktioniert Agent-Native Mail mit Outlook oder mehreren Konten?"
+    },
+    "rev:mail:compat.body": {
+      "h": "ec96cc250fae",
+      "t": "**Ein Arbeitgeber oder eine Schule erlaubt möglicherweise keine externen Apps auf seinen Google-Konten.** Die Handy-App von Gmail zeigt bereits mehrere Konten zusammen, und Thunderbird kann Gmail, Outlook und Yahoo in einem Desktop-Posteingang zusammenführen."
+    },
+    "rev:mail:compat.evidence": {
+      "h": "1390b993510e",
+      "t": "So fügst du weitere Konten zur Gmail-App hinzu"
+    },
+    "rev:mail:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was du brauchst"
+    },
+    "rev:mail:compat.table.takeaway": {
+      "h": "48008e33da97",
+      "t": "Verwende Agent-Native Mail für Gmail-Konten. Für einen Posteingang, der auch Outlook oder Yahoo umfasst, probiere Thunderbird aus."
+    },
+    "rev:mail:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:mail:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was dich erwartet"
+    },
+    "rev:mail:compat.table.row[0].c[0]": {
+      "h": "0f283902011f",
+      "t": "Anmeldung mit Google"
+    },
+    "rev:mail:compat.table.row[0].c[1]": {
+      "h": "b48e6cc7cf40",
+      "t": "In unserer Beschreibung steht, dass Sie Ihr bestehendes Gmail-Konto verwenden können. **Sie können Gmail weiterhin parallel dazu nutzen**."
+    },
+    "rev:mail:compat.table.row[1].c[0]": {
+      "h": "045a99a97d29",
+      "t": "Nur Gmail"
+    },
+    "rev:mail:compat.table.row[1].c[1]": {
+      "h": "8b7584a6d9bd",
+      "t": "Verbindet sich nur mit Gmail, nicht mit Outlook, iCloud oder Yahoo."
+    },
+    "rev:mail:compat.table.row[2].c[0]": {
+      "h": "f6751cc436bd",
+      "t": "Dokumentiert"
+    },
+    "rev:mail:compat.table.row[2].c[1]": {
+      "h": "3c8683ae4264",
+      "t": "**Nachrichten aus mehreren Gmail-Konten zusammen sehen und suchen.** Dokumentiert im Mail-Projekt und im Template-Code; wir haben die Suche nur mit einem Konto getestet."
+    },
+    "rev:mail:qa[0][0]": {
+      "h": "242dec3ccd0c",
+      "t": "Funktionieren meine Gmail-Filter weiterhin?"
+    },
+    "rev:mail:qa[0][1]": {
+      "h": "8e1f5ba7895f",
+      "t": "**Sie sollten es.** Sie sind in Gmail eingerichtet, und Google verwendet sie zum Sortieren neuer Mail. Unsere Datenschutzrichtlinie sagt, dass unsere Mail-App Gmail-Einstellungen ändern kann, einschließlich Filter.\n\nWir haben Filter damit nicht getestet."
+    },
+    "rev:mail:qa[0][2]": {
+      "h": "8ef1387ccb17",
+      "t": "So funktionieren Gmail-Filter"
+    },
+    "rev:mail:qa[1][0]": {
+      "h": "bef6044ba634",
+      "t": "Was kann Agent-Native Mail lesen und speichern?"
+    },
+    "rev:mail:qa[1][1]": {
+      "h": "cd26036de0f7",
+      "t": "**Unsere Datenschutzrichtlinie sagt, dass unsere Mail-App deine Nachrichten und Anhänge lesen, von dir geschriebene Mail senden und Labels sowie Gmail-Einstellungen wie Filter ändern kann.** Sie gibt nicht an, welche Edition sie meint; die Daten werden nicht verkauft, nicht für Werbung verwendet und nicht zum Trainieren allgemeiner KI-Modelle verwendet, und Mail durchsucht auch deine Kontakte.\n\nGoogle-Daten können mit Unternehmen geteilt werden, die den Dienst betreiben helfen, und gelöschte Informationen können eine Zeit lang in Backups verbleiben."
+    },
+    "rev:mail:qa[1][2]": {
+      "h": "3b497187f026",
+      "t": "So verarbeitet Agent-Native Google-Daten"
+    },
+    "rev:mail:qa[2][0]": {
+      "h": "73112ffb81b6",
+      "t": "Wie entferne ich Agent-Native Mail?"
+    },
+    "rev:mail:qa[2][1]": {
+      "h": "b9bc6ea59651",
+      "t": "**Entziehe der App den Zugriff in deinem Google-Konto unter den verknüpften Apps.** Dann kann sie deine E-Mails nicht mehr lesen. Bereits gespeicherte Daten werden dadurch nicht gelöscht. Schreib uns daher über unsere Kontaktseite und bitte auch darum."
+    },
+    "rev:mail:qa[2][2]": {
+      "h": "f4daea444c3d",
+      "t": "Kontaktiere uns zu Agent-Native"
+    },
+    "rev:mail:qa[3][0]": {
+      "h": "44afeeb0c3ff",
+      "t": "Wird dadurch Speicherplatz in Gmail frei?"
+    },
+    "rev:mail:qa[3][1]": {
+      "h": "ac0d24162224",
+      "t": "**Nein.** Deine E-Mails zählen weiterhin zum Speicherlimit deines Google-Kontos (15 GB kostenlos). Lösche also große Nachrichten oder Dateien in Drive und Photos und leere anschließend den Papierkorb in beiden Diensten."
+    },
+    "rev:mail:qa[3][2]": {
+      "h": "6a0bad338dd6",
+      "t": "Was zählt zum Google-Speicherplatz?"
+    },
+    "rev:mail:qa[4][0]": {
+      "h": "1f6b9f241505",
+      "t": "Kann ich die KI stattdessen in Gmail ausschalten?"
+    },
+    "rev:mail:qa[4][1]": {
+      "h": "5ac5089a3163",
+      "t": "**Größtenteils, und dafür brauchen Sie keine weitere App.** Deaktivieren Sie in den Gmail-Einstellungen „Intelligente Funktionen in Google Workspace“, um Geminis Zusammenfassungen und Entwürfe auszuschalten. Wenn Sie „Intelligente Funktionen in Gmail, Chat und Meet“ deaktivieren, wird auch die Textvorschlag-Funktion ausgeschaltet. Dadurch entfallen aber auch die Tabs „Werbung“ und „Soziale Netzwerke“."
+    },
+    "rev:mail:qa[4][2]": {
+      "h": "4980f01326d9",
+      "t": "Gmails Einstellungen für intelligente Funktionen"
+    },
+    "rev:mail:qa[5][0]": {
+      "h": "80ad34a3b3a2",
+      "t": "Welche Version behandelt dieser Test?"
+    },
+    "rev:mail:qa[5][1]": {
+      "h": "7f0a7a566370",
+      "t": "**Die neuere Version, die im Web oder in der Desktop-App von Agent-Native geöffnet wird.** Sie ist unabhängig von der Open-Source-Vorlage."
+    },
+    "rev:mail:qa[5][2]": {
+      "h": "31cdd64dcf8c",
+      "t": "Agent-Native Mail"
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail ist mit 15 GB Speicher kostenlos. Der Speicher wird gemeinsam mit Google Drive und Google Photos genutzt. 100 GB kosten $1.99 pro Monat. Für die Arbeit beginnen die Preise für Google Workspace bei $7 pro Person und Monat, bei jährlicher Abrechnung. US-Preise, geprüft im Dezember 2026."
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "Kostenlose Gmail-Alternativen ansehen"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Googles Illustration des Gmail-Fensters zum Verfassen einer Nachricht"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "für ein neues Postfach mit einer neuen Adresse"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "Wenn du deine Gmail-Adresse weiterverwenden möchtest, öffnen Thunderbird und Agent-Native Mail deinen bestehenden Posteingang."
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "Der kostenlose Tarif bietet eine Adresse und erlaubt 150 Nachrichten pro Tag. Der Speicher beginnt bei 500 MB und kann auf 1 GB anwachsen, wenn du die Einrichtungsschritte für Mail abschließt."
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "Dezember 2026"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Protons Tarifdetails"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "für kostenpflichtige E-Mails ohne Werbung"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "Beide öffnen dasselbe Postfach. Wir haben nicht getestet, wie gut Regeln, Signaturen und Einstellungen übernommen werden."
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "Wir konnten keinen vollständigen Veröffentlichungsverlauf für die Mail-App in Agent-Native Desktop verifizieren."
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Kein öffentlicher Nachweis"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "t": "Wir konnten 11 der 15 geprüften Funktionen von Agent-Native Mail nicht verifizieren."
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "Wir konnten die Funktionen und die Entwicklung von Agent-Native Mail nicht bewerten. Daher gibt es keine Gesamtnote."
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "Noch nicht testbar"
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "Noch keine öffentlichen Bewertungen."
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Zu wenige Berichte"
+    },
+    "gr:reviews/mail:Gmail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "Beide öffnen dasselbe Postfach. Wir haben nicht getestet, wie gut Regeln, Signaturen und Einstellungen übernommen werden."
+    },
+    "gr:reviews/mail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "t": "Die Smartphone-App von Gmail hat eine Ansicht \"Alle Posteingänge\". Auf einem Computer wechselst du zwischen Konten. Agent-Native Mail führt mehrere Gmail-Konten in einem Posteingang zusammen."
+    },
+    "rev:mail:note:search-mail": {
+      "h": "26badea885a8",
+      "t": "Gmail durchsucht nach Absender, nach Betreffzeile und nach Wörtern in Nachrichten. Agent-Native Mail durchsucht jeden verbundenen Posteingang mit einer einzigen Abfrage unter Verwendung der Gmail-Suchsyntax und kann auf ein Konto filtern oder eine Suche speichern."
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "t": "In Gmail hängst du Dateien beim Verfassen an und kannst empfangene Anhänge herunterladen. Agent-Native Mail hängt Dateien an, während du schreibst, und lässt dich herunterladen, was du empfängst."
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "t": "In Gmail aktivierst du das Lesefenster in den Posteingangseinstellungen. In Agent-Native Mail gibt es die Mod \"Split Reading Pane\". Ein veröffentlichtes Bild zeigt sie, aber wir haben sie noch nicht ausprobiert."
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "t": "Agent-Native Mail behält deine Gmail-Labels bei und fügt eigene Labels hinzu, jedes mit seinem eigenen Tab."
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "t": "Gmail hat feste Tabs wie Werbung und Soziale Netzwerke. Agent-Native Mail hat eine Schaltfläche \"Add Split\", um eigene zu erstellen."
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "t": "Gmail nutzt Filter. Agent-Native Mail sortiert E-Mails mit Regeln, die du in einfachen Worten beschreibst, einschließlich Labeln und Archivieren."
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "t": "Agent-Native Mail stellt eine Nachricht bis zu einem von dir gewählten Zeitpunkt zurück."
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "t": "Agent-Native Mail sendet später zu einem von dir gewählten Zeitpunkt."
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "t": "Gmail funktioniert in Chrome offline, sobald du es einschaltest. Agent-Native Mail braucht eine Verbindung. Wir haben darin keinen Offline-Modus gefunden."
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "t": "Gmail fasst lange Unterhaltungen in unterstützten Sprachen kostenlos zusammen, wenn smarte Funktionen aktiviert sind. Agent-Native Mail fasst eine Unterhaltung zusammen, wenn du danach fragst."
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "t": "Viele Gmail-Tastenkürzel sind ausgeschaltet, bis du sie in den Einstellungen aktivierst. In Agent-Native Mail bewegen j und k oder die Pfeiltasten durch Unterhaltungen."
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "t": "Agent-Native Mail kann einen Link zu einer Unterhaltung kopieren."
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "t": "Gmail hat eigene Android- und iPhone-Apps. Agent-Native Mail hat keine eigene Smartphone-App."
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "t": "Unsere Mail-Seite sagt, dass du dein Gmail-Konto weiter nutzen kannst."
+    },
+    "rev:mail:v.good[2]": {
+      "h": "5bd685717423",
+      "t": "**Gestalte deine eigenen Posteingangsaufteilungen und Regeln.** Behalte deine Gmail-Labels, füge mit Add Split eigene Tabs hinzu und schreibe Regeln in einfacher Sprache, die eingehende Mail labeln, archivieren, mit einem Stern versehen oder in den Papierkorb verschieben."
+    },
+    "rev:mail:story:multi-account-search.heading": {
+      "h": "087204d8109b",
+      "t": "Kann ich mehrere Gmail-Konten gleichzeitig durchsuchen?"
+    },
+    "rev:mail:story:multi-account-search.body": {
+      "h": "a7b729e791a7",
+      "t": "**In der Dokumentation von Mail heißt es, eine Suche decke jedes verbundene Gmail-Konto ab.** Du kannst die Ergebnisse mit Gmail-Filtern wie from: und is:unread eingrenzen.\n\nEine Betreffsuche fand die richtige Unterhaltung in dem einen Postfach, das wir verbunden haben. Eine Suche über zwei Konten haben wir noch nicht getestet."
+    },
+    "rev:mail:story:keyboard-triage.heading": {
+      "h": "fc40a42d19cd",
+      "t": "Kann ich meinen Posteingang leeren, ohne die Maus zu verwenden?"
+    },
+    "rev:mail:story:keyboard-triage.body": {
+      "h": "61d177212764",
+      "t": "**Drücke E, um einen Thread als erledigt zu markieren, oder H, um eine Erinnerung zu setzen.** Du kannst von der Tastatur aus lesen, antworten, zurückstellen und archivieren, mit deinem Entwurf direkt unter der Unterhaltung.\n\nDie Checkliste neben dem Entwurf stammt von der optionalen Mod Unanswered questions. Sie markiert eine übersehene Frage in diesem Beispiel-Thread."
+    },
+    "rev:mail:story:keyboard-triage.img[0].alt": {
+      "h": "53c5a711be7d",
+      "t": "Ein geöffneter synthetischer Thread in Agent-Native Mail mit einem Antwortentwurf, den Steuerelementen Send later und Remind me, Tastaturhinweisen am unteren Rand und dem optionalen Unanswered questions-Mod, das eine übersehene Frage markiert"
+    },
+    "rev:mail:story:splits-and-rules.heading": {
+      "h": "3a2a46e82433",
+      "t": "Wie sortiere ich eingehende Mails in Tabs?"
+    },
+    "rev:mail:story:splits-and-rules.body": {
+      "h": "ff8b08c7f5bf",
+      "t": "**Wähle „Add Split“, um einer Person oder einem Thema einen eigenen Posteingang-Tab zu geben.** Du kannst eine Regel auch in einfachen Worten beschreiben, um eingehende Nachrichten zu etikettieren, zu archivieren, mit einem Stern zu versehen oder zu löschen.\n\nDas Lesen einer Nachricht neben dem Posteingang ist eine separate Funktion. Die optionale Split Reading Pane Mod fügt sie Mail hinzu. Gmail enthält einen Lesebereich in seinen Posteingang-Einstellungen."
+    },
+    "rev:mail:story:splits-and-rules.img[0].alt": {
+      "h": "c5ab48c4299e",
+      "t": "Das Formular “New Split Inbox” in Agent-Native Mail, mit “Studio reviews” als Tabname und “Studio review” als Betreff-Filter"
+    },
+    "rev:mail:perf": {
+      "h": "5de15cc49eb1",
+      "t": "Gmail zeigte den Posteingang immer noch zuerst, um etwa eine halbe Sekunde. Der Abstand war früher viel größer. Unsere Korrektur vom 27. Dezember senkte die Wartezeit für die ersten zehn Zeilen in Agent-Native Mail von fast 18 Sekunden auf etwa anderthalb Sekunden. Beide Apps öffneten eine Konversation mit 44 Nachrichten in etwa zwei Sekunden."
+    },
+    "rev:mail:slides[1].alt": {
+      "h": "dc801212e924",
+      "t": "Die einzeilige Posteingangsliste von Agent-Native Mail mit den Tabs All, Important und Add Split sowie einem angedockten Antwortentwurf mit Send, Send later und Remind me auf synthetischer Mail"
+    },
+    "rev:mail:slides[1].caption": {
+      "h": "342da78b4b1e",
+      "t": "Gezeigt mit unserem Docked Compose-Mod."
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "Posteingang von Agent-Native Mail mit einem fiktiven Konto, in dem die Taste j per Tastatur nach unten durch den Posteingang bewegt, die Taste h das Menü Remind me mit hervorgehobener nächster Woche öffnet und Escape das Menü zurück zum Posteingang schließt"
+    }
+  }
+}

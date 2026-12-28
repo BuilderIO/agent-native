@@ -564,14 +564,18 @@ describe("runMigrations – deployed server without a hosted database", () => {
   // does not await async plugins, so the plugin that starts serving can run
   // while this one is still loading its migrations.
   it.each([
-    ["was already serving", { startsServingWhileLoading: false }],
+    ["was already serving", { startsServing: "before", nitroApp: null }],
     [
       "starts serving while migrations load",
-      { startsServingWhileLoading: true },
+      { startsServing: "while loading", nitroApp: null },
+    ],
+    [
+      "runs this plugin before any other",
+      { startsServing: "with this plugin", nitroApp: {} },
     ],
   ])(
     "skips boot migrations instead of exiting when the server %s without a hosted database",
-    async (_timing, { startsServingWhileLoading }) => {
+    async (_timing, { startsServing, nitroApp }) => {
       for (const key of [
         "NODE_ENV",
         "APP_NAME",
@@ -593,7 +597,7 @@ describe("runMigrations – deployed server without a hosted database", () => {
       }
       vi.stubEnv("AGENT_NATIVE_BUILD_PRODUCTION_SERVER", "true");
       const { markServerRuntimeStarted } = await import("./server-runtime.js");
-      if (!startsServingWhileLoading) markServerRuntimeStarted();
+      if (startsServing === "before") markServerRuntimeStarted();
       // The real refusal, where the real client applies it: on first open.
       vi.mocked(getDbExec).mockImplementation(
         () =>
@@ -611,14 +615,14 @@ describe("runMigrations – deployed server without a hosted database", () => {
 
       const plugin = runMigrations(
         async () => {
-          if (startsServingWhileLoading) markServerRuntimeStarted();
+          if (startsServing === "while loading") markServerRuntimeStarted();
           return [
             { version: 1, sql: "CREATE TABLE t1 (id INTEGER PRIMARY KEY)" },
           ];
         },
         { table: "refused_migrations" },
       );
-      await plugin(null);
+      await plugin(nitroApp);
 
       expect(createDbExec).not.toHaveBeenCalled();
       expect(exit).not.toHaveBeenCalled();
@@ -627,6 +631,21 @@ describe("runMigrations – deployed server without a hosted database", () => {
       );
     },
   );
+
+  it("doesn't count the release step as a started server", async () => {
+    const { isServerRuntimeStarted } = await import("./server-runtime.js");
+    const execute = vi.fn(async () => ({ rows: [], rowsAffected: 0 }));
+    vi.mocked(getDbExec).mockReturnValue({ execute });
+    vi.mocked(createDbExec).mockResolvedValue({ execute });
+    const plugin = runMigrations(
+      [{ version: 1, sql: "CREATE TABLE t1 (id INTEGER PRIMARY KEY)" }],
+      { table: "release_migrations" },
+    );
+    await plugin(null);
+    expect(isServerRuntimeStarted()).toBe(false);
+    await plugin({});
+    expect(isServerRuntimeStarted()).toBe(true);
+  });
 });
 
 describe("runMigrations – empty migration list", () => {

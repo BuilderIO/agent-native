@@ -16,6 +16,7 @@ import { writeChatHistoryIncludesExternal } from "../../lib/chat-history-source"
 import { resetWorkspaceAppLayoutStoreForTests } from "../../lib/workspace-app-layout";
 import { CHAT_FIRST_PANE_STATE_KEY } from "../../shared/chat-first-pane";
 import { AdminShell } from "../admin-navigation";
+import { DispatchChatHomeApps } from "../chat-home-apps";
 import { Tooltip, TooltipProvider, TooltipTrigger } from "../ui/tooltip";
 import {
   buildChatFirstEmbedSessionInput,
@@ -52,6 +53,7 @@ const clientState = vi.hoisted(() => ({
   connectedApps: [] as Array<Record<string, unknown>>,
   connectedAppsError: null as Error | null,
   connectedAppsLoading: false,
+  workspaceInfo: undefined as unknown,
   appState: {} as Record<string, unknown>,
   appStatePromises: {} as Record<string, Promise<unknown>>,
   basePath: "",
@@ -192,7 +194,9 @@ vi.mock("@agent-native/core/client/hooks", async (importOriginal) => ({
         ? clientState.workspaceApps
         : connectedAppsQuery
           ? clientState.connectedApps
-          : undefined,
+          : action === "get-workspace-info"
+            ? clientState.workspaceInfo
+            : undefined,
       error,
       isError: Boolean(error),
       isLoading: workspaceAppsQuery
@@ -232,6 +236,10 @@ vi.mock("@agent-native/core/client/feature-flags", () => ({
 }));
 
 vi.mock("../../hooks/use-mobile", () => ({ useIsMobile: () => false }));
+
+vi.mock("../admin-access", () => ({
+  useDispatchAdminAccess: () => ({ status: "admin" }),
+}));
 
 vi.mock("next-themes", () => ({
   useTheme: () => ({ resolvedTheme: "light" }),
@@ -303,8 +311,18 @@ vi.mock("@agent-native/toolkit/app/feedback", () => ({
 
 vi.mock("@agent-native/toolkit/app/org", () => ({
   InvitationBanner: () => null,
-  OrgSwitcher: ({ utilityLinks }: { utilityLinks?: { href: string }[] }) => (
-    <div data-downloads={utilityLinks?.map((link) => link.href).join(" ")}>
+  OrgSwitcher: ({
+    utilityLinks,
+    hideCreateOrganization,
+  }: {
+    utilityLinks?: { href: string }[];
+    hideCreateOrganization?: boolean;
+  }) => (
+    <div
+      data-downloads={utilityLinks?.map((link) => link.href).join(" ")}
+      data-org-switcher
+      data-hide-create-organization={String(Boolean(hideCreateOrganization))}
+    >
       Organization
     </div>
   ),
@@ -486,6 +504,7 @@ describe("Dispatch NavContent", () => {
     clientState.workspaceApps = [];
     clientState.workspaceAppsError = null;
     clientState.workspaceAppsLoading = false;
+    clientState.workspaceInfo = undefined;
     clientState.connectedApps = [];
     clientState.connectedAppsError = null;
     clientState.connectedAppsLoading = false;
@@ -1748,6 +1767,75 @@ describe("Dispatch NavContent", () => {
     ).not.toBeNull();
   });
 
+  it("launches an app from the chat-home grid as the main surface when no chat is active", async () => {
+    clientState.workspaceApps = [
+      {
+        id: "mail",
+        name: "Mail",
+        path: "/mail",
+        url: "/mail",
+        status: "ready",
+      },
+    ];
+
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={["/chat"]}>
+          <Layout extensions={{ chatFirst: true }}>
+            <DispatchChatHomeApps />
+          </Layout>
+        </MemoryRouter>,
+      );
+    });
+    const open = container.querySelector<HTMLButtonElement>(
+      ".dispatch-home-app__open",
+    );
+    expect(open?.textContent).toContain("Mail");
+    await act(async () => open?.click());
+
+    expect(
+      getChatFirstSurfaceTabsStore("new")
+        .getSnapshot()
+        .tabs.filter((tab) => tab.kind === "app"),
+    ).toMatchObject([{ appId: "mail", placement: "main" }]);
+    expect(
+      container.querySelector("[data-dispatch-chat-first-main-app]"),
+    ).not.toBeNull();
+  });
+
+  it("launches an app from the chat-home grid as a side surface when a chat is active", async () => {
+    clientState.workspaceApps = [
+      {
+        id: "mail",
+        name: "Mail",
+        path: "/mail",
+        url: "/mail",
+        status: "ready",
+      },
+    ];
+
+    await act(async () => {
+      root.render(
+        <MemoryRouter initialEntries={["/chat/launcher-active-chat"]}>
+          <Layout extensions={{ chatFirst: true }}>
+            <DispatchChatHomeApps />
+          </Layout>
+        </MemoryRouter>,
+      );
+    });
+    const open = container.querySelector<HTMLButtonElement>(
+      ".dispatch-home-app__open",
+    );
+    expect(open?.textContent).toContain("Mail");
+    await act(async () => open?.click());
+
+    expect(
+      getChatFirstSurfaceTabsStore("launcher-active-chat")
+        .getSnapshot()
+        .tabs.filter((tab) => tab.kind === "app"),
+    ).toMatchObject([{ appId: "mail", placement: "side" }]);
+  });
+
   it("keeps saved pins when the rail pins an app before workspace state loads", async () => {
     clientState.workspaceApps = ["alpha", "beta"].map((id) => ({
       id,
@@ -2453,6 +2541,23 @@ describe("Dispatch NavContent", () => {
     );
   }
 
+  it("offers no organization creation in a Builder-managed workspace's account menu", async () => {
+    await renderChatFirst({ chatFirstApps: [{ id: "mail", name: "Mail" }] });
+    const switcher = () => container.querySelector("[data-org-switcher]");
+    expect(switcher()?.getAttribute("data-hide-create-organization")).toBe(
+      "false",
+    );
+
+    clientState.workspaceInfo = {
+      builderWorkspaceUrl: "https://builder.io/app/workspaces/space-1",
+    };
+    await renderChatFirst({ chatFirstApps: [{ id: "mail", name: "Mail" }] });
+
+    expect(switcher()?.getAttribute("data-hide-create-organization")).toBe(
+      "true",
+    );
+  });
+
   it("keeps Settings, Usage and Refresh in the chat-first footer and folds into the rail", async () => {
     const onCollapsedChange = vi.fn();
     await renderChatFirst({
@@ -2464,7 +2569,7 @@ describe("Dispatch NavContent", () => {
       '[data-dispatch-sidebar-footer="chat-first"]',
     );
     const settings = footer?.querySelector('a[href="/settings"]');
-    const usage = footer?.querySelector('a[href="/admin/metrics"]');
+    const usage = footer?.querySelector('a[href="/settings/usage"]');
     const refresh = footer?.querySelector(
       'button[aria-label="mvpShell.refresh"]',
     );
@@ -2478,7 +2583,7 @@ describe("Dispatch NavContent", () => {
       [...(footer?.querySelectorAll<HTMLAnchorElement>("a") ?? [])].map(
         (link) => link.getAttribute("href"),
       ),
-    ).toEqual(["/settings", "/admin/metrics"]);
+    ).toEqual(["/settings", "/settings/usage"]);
     expect(
       [
         ...must(
@@ -2600,7 +2705,7 @@ describe("Dispatch NavContent", () => {
       ),
     ).toEqual(["clips", "mail"]);
     expect(rail.querySelector('a[href="/settings"]')).not.toBeNull();
-    expect(rail.querySelector('a[href="/admin/metrics"]')).not.toBeNull();
+    expect(rail.querySelector('a[href="/settings/usage"]')).not.toBeNull();
     for (const href of [
       "/admin/integrations",
       "/admin/automations",

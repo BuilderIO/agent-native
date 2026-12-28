@@ -1,0 +1,700 @@
+{
+  "units": {
+    "alt:amplitude:lead": {
+      "h": "dce77cf374c8",
+      "t": "Amplitude 中的註冊數下降時，您可以追查使用者在哪個環節離開，但儲存圖表和價格可能很快就變得吃緊。**PostHog 或 Umami 能以較低成本幫您找出流失環節和背後的錯誤嗎？**"
+    },
+    "alt:amplitude:overview": {
+      "h": "b9ef890b0e20",
+      "t": "Amplitude 和 PostHog 都能秀從註冊圖表到錄製造訪的路徑。**Amplitude 能秀哪一步流失最多人，**PostHog 則把錯誤分組為工程師能接手處理的問題。Umami 也有漏斗、留存圖表與錄製，全都能放在你自己的伺服器上。"
+    },
+    "alt:amplitude:orig.intro": {
+      "h": "334c105cf495",
+      "t": "Amplitude 是一項產品分析服務，可**追蹤使用者在註冊、留下或離開之前的行為**。"
+    },
+    "alt:amplitude:orig.rev.intro": {
+      "h": "8836905e2cf1",
+      "t": "**如果大多由產品經理和行銷人員分析資料，Amplitude 很適合這類團隊**，但免費方案的圖表數量上限，可能會在事件數用完前就造成限制。"
+    },
+    "alt:amplitude:orig.rev.good[0]": {
+      "h": "eb2659f5e5b7",
+      "t": "**看看離開註冊流程的人走了哪條路。** Amplitude 表示，它的漏斗圖表會顯示使用者未完成註冊前走過的路徑。"
+    },
+    "alt:amplitude:orig.rev.good[1]": {
+      "h": "728fb27147b5",
+      "t": "**你能把整個團隊拉進來。** 連免費方案隊友數都不限，一家公司表示它是工程師、設計師與營運人員都上手過的唯一分析工具。"
+    },
+    "alt:amplitude:orig.rev.good[2]": {
+      "h": "eed116270ad1",
+      "t": "**小產品可能永遠不用付錢。** 免費方案每月涵蓋 2 百萬事件與 10,000 次錄製造訪。20 人以下、募資低於 $10 million 的新創能申請 Growth 方案免費一年。"
+    },
+    "alt:amplitude:orig.rev.bad[0]": {
+      "h": "3f57fbda4101",
+      "t": "**你可能先撞到圖表上限，再撞到事件上限。** Amplitude 允許全公司共 10 張儲存圖表。選免費方案前，先數你團隊靠著哪些圖表。"
+    },
+    "alt:amplitude:orig.rev.bad[1]": {
+      "h": "0a7755739423",
+      "t": "**成長後價格更難預測。** Amplitude 列了 Plus 的價格，但 Growth 或 Enterprise 你需要報價。"
+    },
+    "alt:amplitude:orig.rev.bad[2]": {
+      "h": "6915a0b6f8d0",
+      "t": "**第一張有用的圖表可能要花一會兒。** 一位自己做產品的人花了幾天才做出第一張。開始前先挑兩三個問題。"
+    },
+    "alt:amplitude:orig.rev.q[0].text": {
+      "h": "604cdff3bf02",
+      "t": "Amplitude 是唯一讓我們整個團隊都用起來的分析產品（營運、工程、設計、產品）。"
+    },
+    "alt:amplitude:orig.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "alt:amplitude:orig.rev.q[1].text": {
+      "h": "10b05f731cb9",
+      "t": "我們用 Amplitude 的功能旗標與實驗支援受益良多。"
+    },
+    "alt:amplitude:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "alt:amplitude:orig.rev.q[2].text": {
+      "h": "6be9ee186a0d",
+      "t": "字面意思花了幾天在 Amplitude 上想做出一張有用圖表，而不是做我的產品…"
+    },
+    "alt:amplitude:orig.rev.q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "alt:amplitude:orig.rev.q[3].text": {
+      "h": "e432079b8562",
+      "t": "部分或前綴搜尋（例如名或電子郵件前綴）沒有結果，即使符合的使用者存在。"
+    },
+    "alt:amplitude:orig.rev.q[3].source": {
+      "h": "bf8530c280ec",
+      "t": "Amplitude 社群，2026，找人"
+    },
+    "alt:amplitude:orig.rev.link": {
+      "h": "be7d7a1228b1",
+      "t": "造訪 Amplitude"
+    },
+    "alt:amplitude:orig.rev.qa[0].q": {
+      "h": "2eab88542c26",
+      "t": "我能用白話向 Amplitude 提問嗎？"
+    },
+    "alt:amplitude:orig.rev.qa[0].a": {
+      "h": "6d5c195d95ac",
+      "t": "**可以，免費方案也行。** 把 Amplitude 連到 Claude、Cursor 或其他支援 MCP 的工具，然後用白話問你的資料。"
+    },
+    "alt:amplitude:orig.rev.qa[0].sources[0]": {
+      "h": "6040220d92a7",
+      "t": "Amplitude 的方案與上限"
+    },
+    "alt:amplitude:orig.rev.qa[1].q": {
+      "h": "e93717152f21",
+      "t": "Amplitude 免費方案能走多遠？"
+    },
+    "alt:amplitude:orig.rev.qa[1].a": {
+      "h": "130abff8f2f4",
+      "t": "**事件很遠，圖表與歷史不遠。** 全公司允許 10 張儲存圖表，回溯一年，所以無法比較兩個完整年份。Plus 回溯兩年，能依人們做過的事存人群並設警示。兩者錄製造訪都留一個月。"
+    },
+    "alt:amplitude:orig.rev.qa[1].sources[0]": {
+      "h": "6040220d92a7",
+      "t": "Amplitude 的方案與上限"
+    },
+    "alt:amplitude:app:posthog.intro": {
+      "h": "4138a7a93a47",
+      "t": "PostHog 是一套主要採用開源授權、面向工程師的工具組，將**產品分析、工作階段回放、功能旗標和錯誤追蹤整合在同一處**。企業版功能採用獨立的付費授權，包含在 PostHog Cloud 中。"
+    },
+    "alt:amplitude:app:posthog.slides[0].alt": {
+      "h": "560c111a679d",
+      "t": "PostHog 圖表顯示多少人從首頁到註冊頁面再註冊"
+    },
+    "alt:amplitude:app:posthog.slides[0].caption": {
+      "h": "ed72f4e8afee",
+      "t": "從首頁到完成註冊的註冊漏斗。"
+    },
+    "alt:amplitude:app:posthog.slides[1].alt": {
+      "h": "d7d5c728ec69",
+      "t": "PostHog 儀表板，有一週註冊數折線、按國家註冊地圖、三步驟啟用圖表與回訪使用者表格"
+    },
+    "alt:amplitude:app:posthog.slides[1].caption": {
+      "h": "e449d62ae798",
+      "t": "顯示每週註冊數、國家、啟用率和留存率的儀表板。"
+    },
+    "alt:amplitude:app:posthog.rev.intro": {
+      "h": "d5de2cd781f9",
+      "t": "**對多數離開 Amplitude 的團隊來說，PostHog 是較接近的選擇，尤其適合由工程師負責操作的團隊**，但使用選單和管理帳單時需要多加留意。"
+    },
+    "alt:amplitude:app:posthog.rev.good[0]": {
+      "h": "9b04b3a210a2",
+      "t": "**為錯誤指派負責人。** Amplitude 會在錄影和圖表中顯示錯誤。PostHog 表示，你也可以將錯誤歸類為問題並指派給工程師。"
+    },
+    "alt:amplitude:app:posthog.rev.good[1]": {
+      "h": "0e3cc2bb77d8",
+      "t": "**用英文白話要一張圖表。** PostHog 表示其 Cloud 助手能從你的事件建圖表。一位通常不喜歡產品裡 AI 的使用者，在這裡愛上了它。"
+    },
+    "alt:amplitude:app:posthog.rev.good[2]": {
+      "h": "0183fefd7f51",
+      "t": "**你能按產品設花費上限。** 沒有信用卡，收集在免費上限停止。有信用卡，你能對大多數產品設花費上限，並在 80% 和 100% 收到電子郵件。"
+    },
+    "alt:amplitude:app:posthog.rev.bad[0]": {
+      "h": "6d257b6b90ba",
+      "t": "**選單能礙事。** 一位使用者難以找到對的工具，請 Claude 透過 PostHog 的 MCP 連線幫忙改東西。"
+    },
+    "alt:amplitude:app:posthog.rev.bad[1]": {
+      "h": "bb856af917c4",
+      "t": "**上限可能導致圖表出現缺口。** PostHog 表示，在短暫寬限期後，超過你支出上限的資料會被捨棄。"
+    },
+    "alt:amplitude:app:posthog.rev.bad[2]": {
+      "h": "d1e8bf8ba0c9",
+      "t": "**自己託管要花工。** PostHog 表示它對你自己跑的版本不提供付費支援。一支團隊試過跑自己的副本後，改用了雲端服務。"
+    },
+    "alt:amplitude:app:posthog.rev.q[0].text": {
+      "h": "624b9928ba01",
+      "t": "我平常不是 AI 被硬塞進產品的粉絲，但我愛 PostHog 裡的 AI。"
+    },
+    "alt:amplitude:app:posthog.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:amplitude:app:posthog.rev.q[1].text": {
+      "h": "c683fb824d66",
+      "t": "…我以前愛 PostHog 的簡單，也因此推動我的團隊從 Google Analytics 搬過來。情況變了。"
+    },
+    "alt:amplitude:app:posthog.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:amplitude:app:posthog.rev.qa[0].q": {
+      "h": "a7300f4d4ba9",
+      "t": "搬家後數字會一致嗎？"
+    },
+    "alt:amplitude:app:posthog.rev.qa[0].a": {
+      "h": "2864cb2fe74f",
+      "t": "**一開始不會，因為 PostHog 可能計數較少訪客。** 它的移轉指南表示它預設過濾機器人，Amplitude 沒有。比較一個月與上個月前，讓兩者並排跑。"
+    },
+    "alt:amplitude:app:posthog.rev.qa[0].sources[0]": {
+      "h": "7324c82e4d74",
+      "t": "PostHog 談從 Amplitude 搬家"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].q": {
+      "h": "4d124f88f2c8",
+      "t": "PostHog 對小網站來說太多嗎？"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].a": {
+      "h": "0091731ec58b",
+      "t": "**若你只想要訪客數字，是。** 你自己伺服器上的 Umami 對基本產品問題較輕，或者 Plausible 對簡單計數器更易。想知道人們為何離開時，PostHog 才合理。"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].sources[0]": {
+      "h": "857d1308e8ed",
+      "t": "一位使用者談小網站用 PostHog"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].sources[1]": {
+      "h": "d6ee24606707",
+      "t": "Umami 的雲端與自架比較"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].sources[2]": {
+      "h": "1b0e4aaac31c",
+      "t": "Plausible"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].q": {
+      "h": "5c94938ac43b",
+      "t": "PostHog 比 Amplitude 便宜嗎？"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].a": {
+      "h": "3b55c32c6af0",
+      "t": "**看你綁多少事件到一個人。** 按公布月費率，5 百萬事件時 PostHog 全匿名約 $153，全已識別 $560，對比 Amplitude Plus 的 $281。沒有信用卡，收集在免費上限停止。有信用卡，為你用的每個產品設花費上限，不過 PostHog 表示你無法封頂延長日誌保留的費用。"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].sources[0]": {
+      "h": "3c4c5396b77a",
+      "t": "PostHog 的事件費率"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].sources[1]": {
+      "h": "351a41c44317",
+      "t": "Amplitude 的方案"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].sources[2]": {
+      "h": "779a7070b07e",
+      "t": "PostHog 談花費上限"
+    },
+    "alt:amplitude:app:umami.intro": {
+      "h": "2db968445476",
+      "t": "Umami 是免費的開源分析工具，**可在自己的伺服器上免用 Cookie 執行**，也提供代管服務。"
+    },
+    "alt:amplitude:app:umami.slides[0].alt": {
+      "h": "0eb3943d5ca0",
+      "t": "虛構家具店在 Umami 裡一週的訪客與頁面瀏覽數"
+    },
+    "alt:amplitude:app:umami.slides[0].caption": {
+      "h": "9fa6692c760e",
+      "t": "每週訪客數和頁面瀏覽量。"
+    },
+    "alt:amplitude:app:umami.slides[1].alt": {
+      "h": "d310b78fe72b",
+      "t": "Umami 裡的三步驟註冊漏斗，從 794 位訪客降到 249 位"
+    },
+    "alt:amplitude:app:umami.slides[1].caption": {
+      "h": "e65d7f3be387",
+      "t": "三步驟註冊漏斗。"
+    },
+    "alt:amplitude:app:umami.slides[2].alt": {
+      "h": "bf353f9c0191",
+      "t": "Umami 裡的兩份清單，左邊是最常造訪頁面，右邊是訪客來自哪些網站"
+    },
+    "alt:amplitude:app:umami.slides[2].caption": {
+      "h": "d2a0a644398b",
+      "t": "熱門頁面和引薦網站。"
+    },
+    "alt:amplitude:app:umami.rev.intro": {
+      "h": "58bebc307e78",
+      "t": "**如果網站想在自己的伺服器上使用漏斗和錄影功能，又不想按事件數付費，Umami 很適合**，但與 Amplitude 相比，它的資料保留和使用路徑報表較為基本。"
+    },
+    "alt:amplitude:app:umami.rev.good[0]": {
+      "h": "58b4b6d6fe6b",
+      "t": "**你的資料免費留你伺服器。** Umami 開發者表示自架永遠免費，自架版包含漏斗、旅程、留存、簡單人群與回放。"
+    },
+    "alt:amplitude:app:umami.rev.good[1]": {
+      "h": "bdcc6d8fe48a",
+      "t": "**Umami 預設遮住表單欄位。** 開啟嚴格遮罩可藏頁面其他文字，那裡也可能有私人細節。你也能封鎖整個區塊不錄製。"
+    },
+    "alt:amplitude:app:umami.rev.good[2]": {
+      "h": "85fdd93588e6",
+      "t": "**跑起來更簡單。** Umami 只需要一個資料庫，不用 Cookie 計數造訪。"
+    },
+    "alt:amplitude:app:umami.rev.bad[0]": {
+      "h": "be87af7c84a4",
+      "t": "**留存只算每日回訪。** Umami 依人們第一次造訪那天分組。你無法從選定的事件開始留存圖表，也不能切換到週或月。"
+    },
+    "alt:amplitude:app:umami.rev.bad[1]": {
+      "h": "a6bedc9452a9",
+      "t": "**旅程只秀最熱路徑。** Umami 旅程報告用你先選的 3 到 7 步驟，所以註冊前人們做的事，秀的比 Amplitude 的旅程少。"
+    },
+    "alt:amplitude:app:umami.rev.bad[2]": {
+      "h": "d54e4c3add3f",
+      "t": "**沒有功能旗標。** 若你想先對部分人開啟新功能，那你需要獨立工具。"
+    },
+    "alt:amplitude:app:umami.rev.qa[0].q": {
+      "h": "828c2727a6c8",
+      "t": "Umami 能幫你追蹤錯誤嗎？"
+    },
+    "alt:amplitude:app:umami.rev.qa[0].a": {
+      "h": "ff3755958a65",
+      "t": "**理論上可以，但需要先啟用錯誤收集。** 它的程式碼會將錯誤歸類為問題，您可以將問題標記為已解決或忽略，也能看到每個問題發生的次數。我們還沒有試用過。"
+    },
+    "alt:amplitude:app:umami.rev.qa[0].sources[0]": {
+      "h": "b6e356b4f028",
+      "t": "Umami 程式碼裡的錯誤問題頁面"
+    },
+    "alt:amplitude:app:umami.rev.qa[1].q": {
+      "h": "402429343a3f",
+      "t": "Umami 留存圖表多有用？"
+    },
+    "alt:amplitude:app:umami.rev.qa[1].a": {
+      "h": "e4762bcdf579",
+      "t": "**只追蹤每日回訪。** Umami 依訪客第一次造訪那天分組，秀之後幾天回訪，所以你無法從註冊事件開始。挑一個月，圖表就從那裡填起來。"
+    },
+    "alt:amplitude:app:umami.rev.qa[1].sources[0]": {
+      "h": "0fc80f82d2a0",
+      "t": "Umami 留存指南"
+    },
+    "alt:amplitude:app:umami.rev.qa[2].q": {
+      "h": "1c57387e28ec",
+      "t": "Umami 能秀人們在頁面上點哪裡嗎？"
+    },
+    "alt:amplitude:app:umami.rev.qa[2].a": {
+      "h": "959453d04513",
+      "t": "**可以，而且在自己的伺服器上使用不會增加費用。** Umami 自行架設版本內含熱點圖；Umami Cloud 的 Business 和 Enterprise 方案也提供這項功能。"
+    },
+    "alt:amplitude:app:umami.rev.qa[2].sources[0]": {
+      "h": "d6ee24606707",
+      "t": "Umami 的雲端與自架比較"
+    },
+    "alt:amplitude:app:umami.rev.qa[3].q": {
+      "h": "03771dca7778",
+      "t": "你能從 Claude 或 Cursor 向 Umami 提問嗎？"
+    },
+    "alt:amplitude:app:umami.rev.qa[3].a": {
+      "h": "4308a2811105",
+      "t": "**可以，啟用後就能使用。** Umami 表示，你可以連接 Claude、ChatGPT 和 Cursor，讓它們讀取流量、事件和漏斗資料，並用白話回答問題。在自己的伺服器上，連接功能預設關閉，直到你啟用為止。"
+    },
+    "alt:amplitude:app:umami.rev.qa[3].sources[0]": {
+      "h": "257454b20713",
+      "t": "Umami 連接 AI 工具指南"
+    },
+    "alt:amplitude:out:umami.action": {
+      "h": "cb0eabd60a0a",
+      "t": "造訪 Umami"
+    },
+    "alt:amplitude:compat.heading": {
+      "h": "67a9249e2aa4",
+      "t": "你能把 Amplitude 設定帶走嗎？"
+    },
+    "alt:amplitude:compat.body": {
+      "h": "545a69563621",
+      "t": "**加信用卡到 PostHog 前先設花費上限。** 忙碌的網站可能比你預期更快超過免費上限。"
+    },
+    "alt:amplitude:compat.evidence": {
+      "h": "5583581661f4",
+      "t": "PostHog 從 Amplitude 移轉指南"
+    },
+    "alt:amplitude:compat.table.takeaway": {
+      "h": "c43fde63bccb",
+      "t": "在新工具中設定追蹤，並**繼續使用 Amplitude，直到新儀表板的結果一致**。"
+    },
+    "alt:amplitude:compat.table.caption": {
+      "h": "7d3286d85d23",
+      "t": "這些工具從網站或應用程式讀取活動，所以沒有專案檔案可在它們之間搬。"
+    },
+    "alt:amplitude:compat.table.col[0]": {
+      "h": "582d511916ee",
+      "t": "已追蹤事件"
+    },
+    "alt:amplitude:compat.table.col[1]": {
+      "h": "7a5672d8f3dd",
+      "t": "已存圖表與儀表板"
+    },
+    "alt:amplitude:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期情況"
+    },
+    "alt:amplitude:compat.table.row[0].c[0]": {
+      "h": "317ee7e57208",
+      "t": "匯入，一次最多一年"
+    },
+    "alt:amplitude:compat.table.row[0].c[1]": {
+      "h": "0351bc0e60db",
+      "t": "重新做它們"
+    },
+    "alt:amplitude:compat.table.row[0].c[2]": {
+      "h": "5c8c73e2712d",
+      "t": "PostHog 可在付費方案中匯入過去的事件，但匯入本身免費。**Cohort 也必須重新建立。**"
+    },
+    "alt:amplitude:compat.table.row[1].c[0]": {
+      "h": "1e6b7d9ee1db",
+      "t": "無法匯入事件"
+    },
+    "alt:amplitude:compat.table.row[1].c[1]": {
+      "h": "0351bc0e60db",
+      "t": "重新建立"
+    },
+    "alt:amplitude:compat.table.row[1].c[2]": {
+      "h": "283a2053b7c3",
+      "t": "Umami **無法匯入過去的 Amplitude 事件**。請在 Umami 設定追蹤，並在那裡重新建立漏斗。過去的報表則留在 Amplitude。"
+    },
+    "alt:amplitude:cred[0].text": {
+      "h": "3839e2f29fbb",
+      "t": "PostHog 畫面：使用示範資料的自架版本，不是 PostHog Cloud。"
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitude **每月最多可免費使用 2 million events**，包含 10,000 次工作階段回放、10 張已儲存圖表，且團隊成員人數不限。Plus 方案需要信用卡，前 2 million events 仍免費。每月 5 million events 時，費用為每月 $281，或按年付款時每月 $225。Growth 和 Enterprise 依報價計費。價格查詢於 December 2026。"
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "比較 Amplitude 替代方案"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "適合想找另一款以產品問題為核心的託管工具"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "適合想在自家伺服器上查看網站統計資料"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "適合想查看簡單網站數據且不使用 Cookie"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "為什麼轉換會從漏斗中消失？"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "假設有人在星期五註冊，星期六升級。**如果 PostHog 漏斗的結束日期設為星期五，就會漏掉這次升級。**請延長日期範圍，將星期六也包含在內，再與 Amplitude 圖表比較總數。"
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Amplitude 展示從歡迎頁面到升級的轉換漏斗插圖。"
+    },
+    "cmp:amplitude:gridIntro": {
+      "h": "4f1e9d00639b",
+      "t": "這三款都支援事件圖表、儀表板、轉換漏斗和隱私遮罩的工作階段回放。**PostHog 與 Amplitude 最相近**，另外內建功能旗標和獨立的錯誤追蹤工具。\n\nUmami 可在自架伺服器上免費使用漏斗、錯誤問題追蹤和回放，但沒有功能旗標，而且只追蹤首次造訪後的每日留存率。"
+    },
+    "cmp:amplitude:takeaway": {
+      "h": "4ee6b48d7854",
+      "t": "**如果主要由產品經理和行銷人員分析資料、符合免費方案的使用量，或團隊已經信任 Amplitude 的圖表，就繼續使用 Amplitude。**要重新建立信任，比搬移資料花的時間更久。\n\n**如果由工程師負責操作，或想在圖表旁使用錯誤追蹤工具和功能旗標，就選 PostHog。**它的 Cohort 和留存率圖表比 Umami 更有彈性。\n\n**如果想在自己的伺服器上使用較輕巧的工具，並享有漏斗、錯誤問題追蹤和回放，又不想按事件量付費，就選 Umami。**若需要功能旗標或每週留存率追蹤，再搭配其他工具。\n\n**如果您只因為價格而想離開**，先用上個月的事件數估算 Amplitude 和 PostHog 的費用。結果可能會讓您意外。"
+    },
+    "cmp:amplitude:method": {
+      "h": "18347fce7eaa",
+      "t": "功能、限制和價格來自每家公司自己的文件和價格頁面。歷史資料搬遷方面，我們透過 Managed migrations > S3 > Amplitude Events，把一份虛構的 Amplitude 匯出資料匯入自行架設的 PostHog（版本 91bf421c3992，2026 年 12 月 9 日建置）。10 個事件和 5 位使用者全部匯入，包含日期在內的 248 項屬性檢查全部通過。時間比原值晚存了 7 毫秒。每個事件都把匯入程式本身的系統版本（12.0.0）顯示為訪客的作業系統版本，所以匯入後的作業系統版本資料是錯的。匯入工作程序是我們手動加上的，檔案儲存使用自己的本機儲存，因此標準安裝的表現可能不同。我們沒有測試 Amplitude 的直接 API 匯入方式、PostHog Cloud、群組或重複匯入。Umami 沒有匯入 Amplitude 事件的方法。\n\nPostHog 使用者意見回饋大部分來自 Hacker News。支援貼文和錯誤回報不計入等級。500 萬個事件的帳單用的是 Amplitude 和 PostHog 已發表的費率。Umami 的各列來自它在 3.5.1 版的文件、價格頁面和程式碼。Umami 的圖片方面，我們自己運行了 3.5.1 版，並填入虛構的造訪。我們還沒有試過它的錯誤收集或錄影。PostHog 的圖片顯示的是 2026 年 12 月的版本，我們在 2026 年 12 月 23 日在自己的伺服器上運行，帶有它附的示範資料。本指南描述的是 PostHog Cloud，我們 Store 的版本連接到它。"
+    },
+    "cmp:amplitude:row:event-charts.note": {
+      "h": "d3b2f7f74974",
+      "t": "Amplitude 和 PostHog 能畫事件隨時間發生頻率，並依屬性拆分。Umami 在「事件」頁面畫已記錄事件，並依數值拆分自訂屬性。Amplitude 免費方案最多存十張圖表。"
+    },
+    "cmp:amplitude:row:dashboards.note": {
+      "h": "11aef2ad89c1",
+      "t": "Amplitude 和 PostHog 在一頁上把幾張圖表放在一起，可與隊友共用。在 Amplitude，沒有帳戶的人用公開連結需要 Startups、Growth 或 Enterprise 方案。Umami 看板把幾個小工具放在一頁，可與團隊或用公開連結共用。"
+    },
+    "cmp:amplitude:row:user-activity.note": {
+      "h": "4bf5523fa211",
+      "t": "三者都能開啟一個人並列出他們的事件。Amplitude 按工作階段分組，最新在前。PostHog 也讓你搜尋與篩選它們。"
+    },
+    "cmp:amplitude:row:conversion-funnels.note": {
+      "h": "edf0e7f5e3aa",
+      "t": "比較轉換率前，先對齊步驟順序與時間窗口。Umami 只在步驟依序發生時才算轉換。"
+    },
+    "cmp:amplitude:row:retention-windows.note": {
+      "h": "59a649ff8cb7",
+      "t": "比較包含 Umami 時，量第一次造訪後的每日回訪。Umami 不讓你選起始事件或週期間。"
+    },
+    "cmp:amplitude:row:export-data.note": {
+      "h": "e04f228a00a9",
+      "t": "Amplitude 和 PostHog 可將圖表數據匯出為 CSV 檔案。Umami 可讓您下載明細報告，或將展開的指標表格下載為 CSV。"
+    },
+    "cmp:amplitude:row:user-paths.note": {
+      "h": "06a5344f53b7",
+      "t": "Amplitude 稱之為旅程。PostHog 免費方案有基本路徑。進階路徑功能，例如分組相似頁面，需要付費方案。Umami 秀你先選的 3 到 7 步驟裡的最熱旅程。"
+    },
+    "cmp:amplitude:row:behavioral-cohorts.note": {
+      "h": "9ad26f60c8a1",
+      "t": "Amplitude 把儲存的行為人群排除在免費方案外。Umami 讓你存一群在日期範圍內造訪 URL 或觸發事件的人，包括在你自己伺服器上。那比 PostHog 的儲存人群窄，PostHog 的能從好幾個動作建群。"
+    },
+    "cmp:amplitude:row:session-replay.note": {
+      "h": "47c4683538cf",
+      "t": "沒有任何一款應用程式能回放您開啟錄製功能之前的造訪。Umami 支援工作階段回放，也能自架。"
+    },
+    "cmp:amplitude:row:feature-flags.note": {
+      "h": "15b2d308591e",
+      "t": "Amplitude 和 PostHog 免費方案都含功能旗標。Umami 沒有功能旗標，需要時用獨立工具涵蓋。"
+    },
+    "cmp:amplitude:row:error-tracking.note": {
+      "h": "198e2d2d125b",
+      "t": "Amplitude 在錄製造訪與圖表裡秀錯誤。PostHog 有獨立錯誤追蹤，每月免費 100,000 個錯誤。開啟錯誤收集後，Umami 把錯誤分組為問題，你能標記已解決或已忽略。"
+    },
+    "cmp:amplitude:row:replay-masking.note": {
+      "h": "ea627e1b00cc",
+      "t": "**Umami 預設會遮蔽所有表單欄位。** 其嚴格等級還會遮蔽所有頁面文字。"
+    },
+    "cmp:amplitude:row:self-hosting.note": {
+      "h": "003cc079578a",
+      "t": "PostHog 有免費版讓你自己跑，不含支援。它對大多數公司建議託管服務。Umami 自己跑免費，開發者表示託管版與自架版共用相同分析功能。"
+    },
+    "cmp:amplitude:row:source-code.note": {
+      "h": "9aa8e8bb485d",
+      "t": "Amplitude 的服務是封閉的，不過它的追蹤程式碼公開。PostHog 大多數是 MIT 授權，企業功能另有付費授權。Umami 整個平台是 MIT 授權。"
+    },
+    "cmp:amplitude:fb[0].love": {
+      "h": "d4213c7e9e79",
+      "t": "一支團隊因 Amplitude 的**慷慨免費方案**選了它，並因簡單介面留下來。"
+    },
+    "cmp:amplitude:fb[0].miss": {
+      "h": "f2fa0e2d2441",
+      "t": "一位使用者花了**幾天想做出一張有用圖表**。"
+    },
+    "cmp:amplitude:fb[0].q[0].text": {
+      "h": "c5c06e1a3612",
+      "t": "我們因慷慨免費方案上了車，因簡單的使用者體驗留下來。"
+    },
+    "cmp:amplitude:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "cmp:amplitude:fb[0].q[1].text": {
+      "h": "1df8de8e4d12",
+      "t": "字面意思花了幾天在 Amplitude 上想做出一張有用圖表，而不是做我的產品"
+    },
+    "cmp:amplitude:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News，2021"
+    },
+    "cmp:amplitude:fb[1].love": {
+      "h": "2d0a5b759716",
+      "t": "一位使用者喜歡 PostHog 的**慷慨免費方案**。另一位喜歡它回答自己資料問題的程度。"
+    },
+    "cmp:amplitude:fb[1].miss": {
+      "h": "e741d7189af2",
+      "t": "一位在幾乎所有網頁產品用 PostHog 的使用者，仍覺得它**對小網站太多**。"
+    },
+    "cmp:amplitude:fb[1].q[0].text": {
+      "h": "2a8dc3a46c42",
+      "t": "我能問它一個產品問題，叫它切片切丁資料等等，它篩我的事件做得真的很好"
+    },
+    "cmp:amplitude:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:amplitude:fb[1].q[1].text": {
+      "h": "a762ad5f54d2",
+      "t": "我是 Posthog 現在的大粉，因為他們有慷慨的免費層和慷慨的新創獎學金。"
+    },
+    "cmp:amplitude:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:amplitude:fb[1].q[2].text": {
+      "h": "cbb274e2300d",
+      "t": "我愛 PostHog（幾乎用在我們所有網路資產/產品），但對大多數用途來說是過剩，尤其小與個人專案/網站/應用程式。"
+    },
+    "cmp:amplitude:fb[1].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:amplitude:qa[0][0]": {
+      "h": "2c1f0264be8f",
+      "t": "PostHog 真的免費嗎？"
+    },
+    "cmp:amplitude:qa[0][1]": {
+      "h": "fdf6880ce755",
+      "t": "**是，每月最多 1 百萬事件，不用信用卡。** 沒有信用卡，收集在上限停止，你不會被收費。"
+    },
+    "cmp:amplitude:qa[0][2]": {
+      "h": "77810d8093ac",
+      "t": "PostHog 的價格"
+    },
+    "cmp:amplitude:qa[1][0]": {
+      "h": "bc212cd0dbc5",
+      "t": "Amplitude 或 PostHog 哪個免費託管方案更大？"
+    },
+    "cmp:amplitude:qa[1][1]": {
+      "h": "c87b1e33f862",
+      "t": "**Amplitude，事件與工作階段回放來說。** PostHog 的沒有列儲存圖表上限，並含完整錯誤追蹤。"
+    },
+    "cmp:amplitude:qa[1][2]": {
+      "h": "351a41c44317",
+      "t": "Amplitude 的方案"
+    },
+    "cmp:amplitude:qa[2][0]": {
+      "h": "48e2ed0780e7",
+      "t": "我能把 Amplitude 資料匯入 PostHog 嗎？"
+    },
+    "cmp:amplitude:qa[2][1]": {
+      "h": "b09a8ace8334",
+      "t": "**可以，事件，一次最多一年。** 執行匯入需要付費 PostHog 方案，不過匯入本身免費。圖表、儀表板與人群要重做。"
+    },
+    "cmp:amplitude:qa[2][2]": {
+      "h": "b19e0ee6619e",
+      "t": "從 Amplitude 搬到 PostHog"
+    },
+    "cmp:amplitude:qa[3][0]": {
+      "h": "47ca1a35f90d",
+      "t": "我能免費在自己伺服器跑 Umami 嗎？"
+    },
+    "cmp:amplitude:qa[3][1]": {
+      "h": "4b6c31ff6f52",
+      "t": "**可以，分析功能相同。** Umami 開發者表示自架永遠免費，漏斗、旅程、留存、人群與回放都含在自架版。"
+    },
+    "cmp:amplitude:qa[3][2]": {
+      "h": "d6ee24606707",
+      "t": "Umami 的雲端與自架比較"
+    },
+    "cmp:amplitude:qa[4][0]": {
+      "h": "9c4db566f897",
+      "t": "我能自己託管 PostHog 嗎？"
+    },
+    "cmp:amplitude:qa[4][1]": {
+      "h": "dab3c0993e76",
+      "t": "**能，免費，但不含支援。** PostHog 對大多數公司建議託管服務。"
+    },
+    "cmp:amplitude:qa[4][2]": {
+      "h": "dda42f9a554d",
+      "t": "託管 PostHog 前須知"
+    },
+    "cmp:amplitude:qa[5][0]": {
+      "h": "b2262863ad30",
+      "t": "PostHog 和 Umami 能藏錄製裡的私人資訊嗎？"
+    },
+    "cmp:amplitude:qa[5][1]": {
+      "h": "459fd6df2366",
+      "t": "**是的，兩者都能隱藏文字與表單欄位。** Amplitude 也有錄影的隱私設定。"
+    },
+    "cmp:amplitude:qa[5][2]": {
+      "h": "accac8226051",
+      "t": "PostHog 的回放隱私設定"
+    },
+    "gr:alternatives/amplitude:Amplitude:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "過去事件、圖表與設定在這些工具之間搬得有多好，我們沒有測試。"
+    },
+    "gr:alternatives/amplitude:Amplitude:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/amplitude:Umami:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "過去事件、圖表與設定在這些工具之間搬得有多好，我們沒有測試。"
+    },
+    "gr:alternatives/amplitude:Umami:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "alt:amplitude:cred[1].text": {
+      "h": "049375c0aee4",
+      "t": "Umami 畫面：虛構家具店的範例資料。"
+    },
+    "orig:amplitude:perf.summary": {
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud 開啟趨勢與留存報表各約需 1.8 秒。Amplitude 各約需 3.3 秒。三步驟漏斗在 Amplitude 花了約 1.5 秒，在 PostHog Cloud 花了約 1.8 秒。"
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
+    },
+    "orig:amplitude:perf.method": {
+      "h": "a6872b8fcbf1",
+      "t": "我們在兩個服務中都載入了同樣的 16,060 筆捏造的事件，對象為 4,200 位使用者。在一台 M4 Mac 上、已預熱且已登入的 Chrome 159 瀏覽器中，我們點按已儲存的報表連結，並測量預期結果與圖表出現所需的時間。這些時間包含網路與伺服器的工作時間。我們的連線速度測得下載 763 Mbps、上傳 810 Mbps。時間差異相當大。有一份 PostHog 留存報表花了 15 秒。我們保留該筆時間，並採用三輪測試的中間時間。因為測試期間另一個應用程式開啟了，我們換掉了一組較早的結果。兩組結果給出的評級字母相同。第一輪期間可能有一個約 576 KB 的本機檔案傳輸與測試重疊，但那份緩慢的報表出現在第三輪。"
+    },
+    "orig:amplitude:perf.limits": {
+      "h": "9ea3338ecaf7",
+      "t": "我們在 Linux 上計時了 PostHog 和 Umami 的自架版本。Store 連接到 PostHog Cloud。我們沒有 Amplitude 帳號可以測試。"
+    },
+    "orig:amplitude:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我們如何計時，以及每一次執行"
+    },
+    "cmp:amplitude:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud 開啟趨勢與留存報表各約需 1.8 秒。Amplitude 各約需 3.3 秒。三步驟漏斗在 Amplitude 花了約 1.5 秒，在 PostHog Cloud 花了約 1.8 秒。"
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "d42dcc712ce8",
+      "t": "我們在兩個服務中都載入了同樣的 16,060 筆捏造的事件，對象為 4,200 位使用者。在一台 M4 Mac 上、已預熱且已登入的 Chrome 159 瀏覽器中，我們點按已儲存的報表連結，並測量預期結果與圖表出現所需的時間。這些時間包含網路與伺服器的工作時間。我們的連線速度測得下載 763 Mbps、上傳 810 Mbps。時間差異相當大。有一份 PostHog 留存報表花了 15 秒。我們保留該筆時間，並採用三輪測試的中間時間。因為測試期間另一個應用程式開啟了，我們換掉了一組較早的結果。兩組結果給出的評級字母相同。第一輪期間可能有一個約 576 KB 的本機檔案傳輸與測試重疊，但那份緩慢的報表出現在第三輪。任一服務都可能會重複使用已儲存的結果。僅 Amplitude 與 PostHog Cloud 參加了這項測試。我們另外在 Linux 上測量了 self-hosted PostHog 與 Umami。"
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "4aef42267541",
+      "t": "此評級是 PostHog Cloud 對比 Amplitude。self-hosted 測試使用的是不同的報表。"
+    },
+    "cmp:amplitude:trial.gn[Amplitude]": {
+      "h": "b79dafc5a539",
+      "t": "我們在已登入的狀態下開啟已儲存的報表。這些時間包含網路與伺服器的工作時間。"
+    },
+    "cmp:amplitude:trial.gn[Umami]": {
+      "h": "273a6884dcd6",
+      "t": "我們在 Linux 上測量了 Umami 對比 self-hosted PostHog，並與雲端測試分開進行。"
+    },
+    "cmp:amplitude:add[0].scope": {
+      "h": "13fb39e56416",
+      "t": "三輪的中間等待 · 2026 年 12 月 26 日"
+    },
+    "cmp:amplitude:add[0].summary": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami 較早顯示了頁面計數，但它的註冊漏斗我們等了大約 91 秒。** PostHog 用 1.2 秒重新開啟了同一個漏斗。若你經常查看人們在註冊時在哪裡流失，這一點就很重要。\n\nPostHog 重用了已儲存的結果。Umami 重新計算了漏斗。我們計時的是有 78,750 筆虛構頁面瀏覽的自架版本。因為沒有帳號存取，我們無法計時 Amplitude。"
+    },
+    "cmp:amplitude:add[0].method": {
+      "h": "554c803572fc",
+      "t": "我們在一台離線 Linux 伺服器上運行 PostHog build 91bf421c 和 Umami 3.5.1，配備 16 個虛擬 CPU 核心和 61 GiB 記憶體。我們用了沒有可見視窗的 Chromium 156。這些結果量的不是雲端服務。\n\n我們開啟了 90 天的頁面瀏覽表格，改了八次起始日期，並開啟了一個三步驟的註冊漏斗。Umami 在表格和那八次更改上較快。我們把八次等待加起來，不算選擇日期花掉的時間。Umami 在畫面上四捨五入了漏斗計數。我們在報表回應中檢查了精確總數。\n\n第一次測試中，一次日期更改在兩個應用程式中都不到一秒。那隻剩下兩項計數的工作。第二次測試我們選了八次更改，並重新計時全部三項工作。一位看不到時間的 AI 審查者發現，我們的計時器在 Umami 的表格就緒後，還在等一個下載圖示。我們重新檢查了每個錄影，並在完成的報表處停止。\n\n我們也為每個報表量了三項全新計算。PostHog 表格花了 218 ms，八個範圍花了 2.31 秒，漏斗花了 296 ms。Umami 花了 426 ms、2.76 秒和 90.56 秒。我們在已開啟的 PostHog 報表中點了 Refresh，並在 Umami 中開啟新頁面，所以只有 Umami 的時間包含載入頁面的時間。這些獨立檢查不計入等級。"
+    },
+    "cmp:amplitude:add[0].gn[PostHog]": {
+      "h": "ddd5eb50fc5a",
+      "t": "我們計時的是自架的 PostHog。Store 連接到 PostHog Cloud。"
+    },
+    "orig:amplitude:win.alt": {
+      "h": "3d5c7bf444e3",
+      "t": "Amplitude 的漏斗顯示，註冊後有 53.3% 的訪客進入啟用階段"
+    }
+  }
+}

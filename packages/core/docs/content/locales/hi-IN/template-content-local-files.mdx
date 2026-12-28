@@ -127,15 +127,13 @@ npx @agent-native/core@latest content .
           }
         }
       ],
-      "components": "components",
-      "extensions": "extensions"
+      "components": "components"
     }
   }
 }
 ```
 
-Frontmatter ID rename या move पर पेज की पहचान बचाता है। लोकल components और
-extensions trusted local bridge से ही लोड होते हैं।
+Frontmatter ID rename या move पर पेज की पहचान बचाता है। स्थानीय कंपोनेंट तय किए गए `components/` फ़ोल्डर में रहते हैं और केवल भरोसेमंद स्थानीय ब्रिज से लोड होते हैं।
 
 ## Local File Mode से माइग्रेट करें
 

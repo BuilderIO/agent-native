@@ -4,6 +4,48 @@ export const WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE =
 
 const MAX_DETAIL_LENGTH = 160;
 
+const SAFE_DATABASE_ERROR_CODES = new Set([
+  "08000",
+  "08001",
+  "08003",
+  "08006",
+  "08007",
+  "08P01",
+  "23505",
+  "42501",
+  "42P01",
+  "42703",
+  "53300",
+  "57014",
+  "57P01",
+]);
+
+export function workspaceAccessFailureDiagnostic(error: unknown): {
+  kind: string;
+  databaseCode?: string;
+} {
+  try {
+    const kind =
+      error instanceof TypeError
+        ? "TypeError"
+        : error instanceof Error
+          ? "Error"
+          : "NonError";
+    const code =
+      error && typeof error === "object" && "code" in error
+        ? error.code
+        : undefined;
+    return {
+      kind,
+      ...(typeof code === "string" && SAFE_DATABASE_ERROR_CODES.has(code)
+        ? { databaseCode: code }
+        : {}),
+    };
+  } catch {
+    return { kind: "UnreadableError" };
+  }
+}
+
 export type WorkspaceAppAccessUnavailableReason =
   | "directory-url-invalid"
   | "org-domain-lookup-failed"
@@ -16,12 +58,46 @@ export type WorkspaceAppAccessUnavailableReason =
   | "registry-http-error"
   | "registry-malformed-response"
   | "claim-http-error"
-  | "claim-malformed-response";
+  | "claim-malformed-response"
+  | "local-access-lookup-failed"
+  | "access-record-failed";
+
+export function isWorkspaceAccessRecordFailure(
+  status: number,
+  body: unknown,
+): boolean {
+  return (
+    status === 500 &&
+    !!body &&
+    typeof body === "object" &&
+    (("errorCode" in body &&
+      body.errorCode === "workspace_app_access_record_failed") ||
+      ("code" in body && body.code === "access-record-failed"))
+  );
+}
+
+/** Only a recognized operator fault changes the retry contract. */
+export function workspaceAppAccessFailure(
+  reason: WorkspaceAppAccessUnavailableReason,
+) {
+  return reason === "access-record-failed"
+    ? ({
+        statusCode: 500,
+        errorCode: "workspace_app_access_record_failed",
+        message:
+          "Workspace app access records require administrator attention.",
+      } as const)
+    : ({
+        statusCode: 503,
+        errorCode: "workspace_app_access_unavailable",
+        message: WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE,
+      } as const);
+}
 
 /**
  * The access check could not reach a verdict. Distinct from `false`: the
  * caller is not refused, the answer is unknown, and `reason` says which step
- * failed so a 503 can be traced without server logs.
+ * failed so the response can be traced without server logs.
  */
 export interface WorkspaceAppAccessUnavailable {
   status: typeof WORKSPACE_APP_ACCESS_UNAVAILABLE;
@@ -82,7 +158,7 @@ export function workspaceAppAccessUnavailableBody(
   detail?: string;
 } {
   return {
-    error: WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE,
+    error: workspaceAppAccessFailure(outcome.reason).message,
     code: outcome.reason,
     ...(outcome.upstreamStatus === undefined
       ? {}

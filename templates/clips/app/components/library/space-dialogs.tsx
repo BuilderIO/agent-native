@@ -1,4 +1,7 @@
-import { useActionMutation } from "@agent-native/core/client/hooks";
+import {
+  actionErrorCode,
+  useActionMutation,
+} from "@agent-native/core/client/hooks";
 import { useT } from "@agent-native/core/client/i18n";
 import { reportWriteFailure } from "@agent-native/core/client/write-failure";
 import { toast } from "sonner";
@@ -51,6 +54,10 @@ export function SpaceDialogs({
       setRenameValue("");
       onMutationSuccess?.();
     } catch (err) {
+      if (actionErrorCode(err) === "space_name_taken") {
+        toast.error(t("spaceDialog.nameTaken"));
+        return;
+      }
       reportWriteFailure(err, { label: t("spaceDialog.renameFailed") });
     }
   };

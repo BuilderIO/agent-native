@@ -17,6 +17,7 @@ import actionsRegistry from "../../.generated/actions-registry.js";
 import { PANEL_RENDERED_PREFIX } from "../../shared/panel-rendered-prefix";
 import { INITIAL_TOOL_NAMES } from "../lib/agent-chat-plan-mode";
 import {
+  requestCatalogMatches,
   retrieveAnalyticsPromptReferences,
   summarizeAnalyticsRun,
 } from "../lib/analytics-agent-context";
@@ -35,6 +36,11 @@ import {
   isDbtUsable,
   type DbtConnectionReadiness,
 } from "../lib/dbt-connection";
+import {
+  dbtMetricLookupComplete,
+  loadDbtMetricCatalog,
+  type DbtMetricLookup,
+} from "../lib/dbt-metric-catalog";
 import { dbtProviderReadiness } from "../lib/dbt-readiness";
 import { isProductionServerlessRuntime } from "../lib/production-serverless-runtime.js";
 import { ANALYTICS_APP_ID } from "../lib/provider-credentials";
@@ -363,16 +369,20 @@ const DBT_READINESS_UNKNOWN_LINE =
 // not spend tokens on a source the org cannot use.
 async function dbtReadinessLine(event: any): Promise<string | null> {
   try {
-    const ctx = await getOrgContext(event);
+    // The dbt query action reads the run's org. An A2A or MCP event can lack the
+    // session getOrgContext needs, and a token check without an org reads as an
+    // error, so the line must use the run's org first.
+    const orgId =
+      getRequestOrgId() || (await getOrgContext(event)).orgId || null;
     const grantedConnections = await resolveWorkspaceConnectionsForApp({
       appId: ANALYTICS_APP_ID,
       provider: DBT_PROVIDER_ID,
       includeDisabled: true,
     });
-    const readiness = await dbtProviderReadiness(
-      grantedConnections,
-      ctx.orgId ?? null,
-    );
+    if (!orgId) {
+      return grantedConnections.length > 0 ? DBT_READINESS_UNKNOWN_LINE : null;
+    }
+    const readiness = await dbtProviderReadiness(grantedConnections, orgId);
     if (readiness === "not_connected") return null;
     if (readiness === "ready") return "dbt Semantic Layer: ready.";
     if (isDbtUsable(readiness)) {
@@ -500,7 +510,7 @@ function latestUserText(
 }
 
 const UNVERIFIED_DRAFT_RETRY_INSTRUCTION =
-  ' If you cannot run a query, restate every number, count, or trend in the draft as explicitly unverified (prefix the sentence with "Unverified:") rather than asserting it.';
+  " If you cannot run a query, explain the evidence gap and omit unsupported numbers and trends.";
 
 function sourceStatusDescription(summary: DataSourceStatusSummary): string {
   const healthyWorkspaceConnections = summary.workspaceConnectedSourceLabels;
@@ -552,6 +562,7 @@ const DBT_FALLBACK_WITHHELD =
   "The dbt Semantic Layer metric query did not complete, so no owner-approved figure is available for this answer. A warehouse value is not shown because the returned result does not prove that its calculation matches the owner-defined metric.";
 
 const WAREHOUSE_SOURCE = /\b(?:big\s*query|warehouse|sql)\b/gi;
+const POSTGRES_SOURCE = /\bpostgres(?:ql)?\b/gi;
 const WAREHOUSE_INTENT_BEFORE =
   /\b(?:show|give|calculate|query|use|pull|read|report|provide|find|run|check|return|answer|get|need|want)\b(?:\s+[\w-]+){0,10}\s*$/i;
 const WAREHOUSE_INTENT_AFTER =
@@ -575,11 +586,12 @@ function guardUserText(context: AgentLoopFinalResponseGuardContext): string {
 }
 function askedForWarehouseNumbers(
   context: AgentLoopFinalResponseGuardContext,
+  source = WAREHOUSE_SOURCE,
 ): boolean {
   const text = guardUserText(context);
   let hasAffirmativeRequest = false;
   let hasNegativeRequest = false;
-  for (const match of text.matchAll(WAREHOUSE_SOURCE)) {
+  for (const match of text.matchAll(source)) {
     const start = match.index ?? 0;
     const end = start + match[0].length;
     const before =
@@ -1310,26 +1322,42 @@ function approvedDataDictionaryMetric(
       return null;
     }
     for (const candidate of payload.record.results) {
-      const entry = actionSummaryRecord(candidate);
+      const entry = approvedDictionaryEntry(candidate);
       if (
-        entry.kind !== "record" ||
-        entry.record.kind !== "data-dictionary" ||
-        entry.record.origin !== "data-dictionary" ||
-        entry.record.approved !== true ||
-        entry.record.aiGenerated === true ||
-        entry.record.status === "deprecated" ||
-        typeof entry.record.metric !== "string" ||
-        dbtMetricIdentity(entry.record.metric) !==
-          dbtMetricIdentity(metricName) ||
-        typeof entry.record.definition !== "string" ||
-        !entry.record.definition.trim()
+        entry &&
+        dbtMetricIdentity(entry.metric) === dbtMetricIdentity(metricName)
       ) {
-        continue;
+        matching.push(entry.record);
       }
-      matching.push(entry.record);
     }
   }
   return matching.length === 1 ? matching[0]! : null;
+}
+
+function approvedDictionaryEntry(candidate: unknown): {
+  metric: string;
+  definition: string;
+  record: Record<string, unknown>;
+} | null {
+  const entry = actionSummaryRecord(candidate);
+  if (
+    entry.kind !== "record" ||
+    entry.record.kind !== "data-dictionary" ||
+    entry.record.origin !== "data-dictionary" ||
+    entry.record.approved !== true ||
+    entry.record.aiGenerated === true ||
+    entry.record.status === "deprecated" ||
+    typeof entry.record.metric !== "string" ||
+    typeof entry.record.definition !== "string" ||
+    !entry.record.definition.trim()
+  ) {
+    return null;
+  }
+  return {
+    metric: entry.record.metric,
+    definition: entry.record.definition,
+    record: entry.record,
+  };
 }
 
 // Query failures need matching metric and scope. A scope-less metric lookup can only be
@@ -2800,7 +2828,11 @@ export async function dbtFinalResponseGuard(
     context.text.trim() !== "" &&
     context.executionMode !== "plan" &&
     unresolvedDbtFailures(context).length > 0;
-  if (!checkDraft) return realDataFinalGuard(context);
+  if (!checkDraft) {
+    return (
+      realDataFinalGuard(context) ?? (await unapprovedMetricGuard(context))
+    );
+  }
   const unresolvedMetricQueries = unresolvedDbtMetricQueries(context);
   if (isExplicitWarehouseCalculation(context)) {
     const evidence = explicitWarehouseResultEvidence(context);
@@ -2853,6 +2885,206 @@ export async function dbtFinalResponseGuard(
         maxRetries: 0,
       }
     : guard;
+}
+
+// Shown to the person asking, so it avoids "dbt" and "semantic layer".
+export const UNAPPROVED_METRIC_LABEL =
+  "**Heads up: unofficial number.** I couldn't find an approved way from the data team to calculate this metric, so I used my best judgment. Double-check it before you rely on it.";
+// A check that did not run says so; it must never read as a verdict on the metric.
+const RESULT_FIGURE =
+  /\d|\b(?:no|zero|none|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|dozens?|hundreds?|thousands?|millions?|billions?|half|twice|doubled?|tripled?|halved|percent)\b/i;
+export const UNCHECKED_METRIC_LABEL =
+  "**Heads up: unchecked number.** I couldn't check this answer against the data team's approved metric definitions. Double-check it before you rely on it.";
+// The agent tools that run SQL the agent writes itself.
+const AGENT_SQL_TOOLS = [
+  "bigquery",
+  "query-postgres",
+  "query-agent-native-analytics",
+];
+const UNAPPROVED_METRIC_SEARCH_MS = 2_000;
+
+function succeededDbtMetricNames(
+  context: AgentLoopFinalResponseGuardContext,
+): string[] {
+  return context.toolResults.flatMap((result) => {
+    if (
+      result.isError === true ||
+      analyticsActionName(result.name) !== DBT_QUERY_TOOL
+    ) {
+      return [];
+    }
+    const payload = readDbtPayload(result.content);
+    return payload !== null &&
+      payload !== UNREADABLE_DBT_PAYLOAD &&
+      payload.status === "success" &&
+      typeof payload.metricName === "string"
+      ? [payload.metricName]
+      : [];
+  });
+}
+
+function readApprovedDictionaryEntry(
+  context: AgentLoopFinalResponseGuardContext,
+): boolean {
+  return context.toolResults.some((result) => {
+    if (!isNamedTool(result.name, "find-data") || result.isError === true) {
+      return false;
+    }
+    const payload = actionSummaryRecord(result.content);
+    return (
+      payload.kind === "record" &&
+      Array.isArray(payload.record.results) &&
+      payload.record.results.some(
+        (candidate) => approvedDictionaryEntry(candidate) !== null,
+      )
+    );
+  });
+}
+
+function recordUnapprovedMetricAnswer(details: {
+  outcome: "labeled" | "unchecked" | "sent_to_dbt";
+  reason: string;
+  catalogStatus: DbtMetricLookup["status"];
+}): void {
+  // The question and the org's metric names stay in its workspace; telemetry gets
+  // reason codes and the thread id only.
+  const threadId = getRequestRunContext()?.threadId ?? null;
+  console.info("[analytics] approved-metric check outcome", {
+    ...details,
+    threadId,
+  });
+  void import("@agent-native/core/tracking")
+    .then(({ track }) =>
+      track("analytics_unapproved_metric_answer", {
+        outcome: details.outcome,
+        reason: details.reason,
+        catalog_status: details.catalogStatus,
+        thread_id: threadId,
+      }),
+    )
+    .catch((error) => {
+      console.warn("[analytics] unapproved-metric event failed", {
+        errorName: error instanceof Error ? error.name : "UnknownError",
+      });
+    });
+}
+
+// A warehouse answer in an org whose data team defines metrics in dbt. A rule over
+// this turn's tool results and the same catalog search the prompt prefetch runs:
+// no dbt query and no approved definition for the question means the agent wrote
+// its own metric. A matching dbt metric sends the agent back once; otherwise the
+// draft is kept under a label, so the answer is never blocked.
+export async function unapprovedMetricGuard(
+  context: AgentLoopFinalResponseGuardContext,
+  options: {
+    loadCatalog?: (orgId: string | null) => Promise<DbtMetricLookup>;
+    findMatches?: typeof requestCatalogMatches;
+  } = {},
+): Promise<{
+  retryMessage: string;
+  exhaustedDraftPrefix: string;
+  maxRetries: number;
+  retryNotice?: string;
+  fallbackMessage?: string;
+} | null> {
+  const ranAgentSql = context.toolResults.some(
+    (result) =>
+      result.isError !== true &&
+      AGENT_SQL_TOOLS.some((tool) => isNamedTool(result.name, tool)),
+  );
+  // A draft with no figure in digits or words is a record list or a status reply.
+  if (
+    context.text.trim() === "" ||
+    context.executionMode === "plan" ||
+    !ranAgentSql ||
+    !RESULT_FIGURE.test(context.text) ||
+    askedForWarehouseNumbers(context) ||
+    askedForWarehouseNumbers(context, POSTGRES_SOURCE) ||
+    succeededDbtMetricNames(context).length > 0 ||
+    readApprovedDictionaryEntry(context)
+  ) {
+    return null;
+  }
+  const orgId = getRequestOrgId() || null;
+  const deadlineAt = Date.now() + UNAPPROVED_METRIC_SEARCH_MS;
+  // The run's prefetch already started this lookup and caches it, so the wait
+  // only matters for a cold catalog.
+  const catalog = (
+    options.loadCatalog ??
+    ((org: string | null) =>
+      loadDbtMetricCatalog({ orgId: org, waitUntil: deadlineAt }))
+  )(orgId);
+  const lookup = await catalog;
+  if (lookup.status === "no-connection" || lookup.status === "not-configured") {
+    return null;
+  }
+  const outcome = (kind: "labeled" | "unchecked", reason: string) => {
+    recordUnapprovedMetricAnswer({
+      outcome: kind,
+      reason,
+      catalogStatus: lookup.status,
+    });
+    const text =
+      kind === "labeled" ? UNAPPROVED_METRIC_LABEL : UNCHECKED_METRIC_LABEL;
+    return { retryMessage: text, exhaustedDraftPrefix: text, maxRetries: 0 };
+  };
+  const email = getRequestRunContext()?.owner ?? getRequestUserEmail();
+  if (!email) return outcome("unchecked", "no_requester");
+  let matches: Awaited<ReturnType<typeof requestCatalogMatches>>;
+  try {
+    matches = await (options.findMatches ?? requestCatalogMatches)({
+      request: guardUserText(context),
+      email,
+      orgId,
+      liveDbtMetrics: catalog,
+      deadlineAt,
+    });
+  } catch (error) {
+    console.warn("[analytics] approved-metric search failed", {
+      errorName: error instanceof Error ? error.name : "UnknownError",
+    });
+    return outcome("unchecked", "search_failed");
+  }
+  if (matches.status === "expired") {
+    return outcome("unchecked", "search_timed_out");
+  }
+  if (
+    matches.candidates.some(
+      (candidate) => approvedDictionaryEntry(candidate) !== null,
+    )
+  ) {
+    return null;
+  }
+  const dbtMetric = matches.candidates.find(
+    (candidate) =>
+      candidate.kind === "data-dictionary" && candidate.dbtSemanticLayer,
+  );
+  const dbtMetricName =
+    dbtMetric?.kind === "data-dictionary"
+      ? dbtMetric.dbtSemanticLayer?.metricName
+      : undefined;
+  if (dbtMetricName) {
+    if (context.retryCount > 0) {
+      return outcome("labeled", "dbt_metric_not_queried");
+    }
+    recordUnapprovedMetricAnswer({
+      outcome: "sent_to_dbt",
+      reason: "dbt_metric_matches",
+      catalogStatus: lookup.status,
+    });
+    return {
+      retryNotice: "Checking the data team's definition.",
+      retryMessage: `The answer calculates a metric with SQL the agent wrote, and the data team's dbt metric \`${dbtMetricName}\` matches this question. If it measures what the user asked, query it with ${DBT_QUERY_TOOL} for the requested scope and answer from that result; if that query fails, say so instead of reporting the SQL figure. If it measures something else, keep the answer as it is.`,
+      exhaustedDraftPrefix: UNAPPROVED_METRIC_LABEL,
+      maxRetries: 1,
+    };
+  }
+  // A search that missed part of the dictionary or the dbt catalog cannot say
+  // no approved definition exists.
+  if (!matches.complete || !dbtMetricLookupComplete(lookup)) {
+    return outcome("unchecked", "search_incomplete");
+  }
+  return outcome("labeled", "no_approved_definition");
 }
 
 // Names dbt only when this turn gives a reason to: the in-turn status check
@@ -4267,6 +4499,78 @@ function requestedComparisonCalendarRanges(
   return null;
 }
 
+type DbtPeriod = { grain: string; which: "current" | "previous" };
+type RelativePeriod = { unit: "quarter" | "year"; which: DbtPeriod["which"] };
+
+function requestedRelativePeriods(userText: string): RelativePeriod[] {
+  const periods = [
+    ...userText.matchAll(
+      /\b(?:(this|current|last|previous|prior)\s+(quarter|year)|(quarter|year)\s+to\s+date|(q|y)td)\b/gi,
+    ),
+  ].map((match): RelativePeriod => {
+    // An unmatched capture group is undefined at runtime despite its type.
+    const unit = (match[2] || match[3] || "").toLowerCase();
+    return {
+      unit:
+        unit === "quarter" || match[4]?.toLowerCase() === "q"
+          ? "quarter"
+          : "year",
+      which:
+        match[1] && /^(?:last|previous|prior)$/i.test(match[1])
+          ? "previous"
+          : "current",
+    };
+  });
+  return [
+    ...new Map(
+      periods.map((period) => [`${period.unit}:${period.which}`, period]),
+    ).values(),
+  ];
+}
+
+function dbtPeriod(value: unknown): DbtPeriod | null {
+  const parsed = actionSummaryRecord(value);
+  if (parsed.kind !== "record") return null;
+  const { grain, which } = parsed.record;
+  return typeof grain === "string" &&
+    grain &&
+    (which === "current" || which === "previous")
+    ? { grain: grain.toLowerCase(), which }
+    : null;
+}
+
+// A metric that lists a custom grain for the unit (fiscal_quarter) follows the
+// owner's calendar, so only that grain's period answers unless the user says
+// "calendar".
+function ownerPeriodRequired(
+  userText: string,
+  requested: RelativePeriod[],
+  metricDefinition: Record<string, unknown> | null,
+): boolean {
+  const grains = Array.isArray(metricDefinition?.queryableGranularities)
+    ? metricDefinition.queryableGranularities
+    : [];
+  return (
+    !/\bcalendar\b/i.test(userText) &&
+    requested.some(({ unit }) =>
+      grains.some(
+        (grain) =>
+          typeof grain === "string" &&
+          grain.toLowerCase() !== unit &&
+          grain.toLowerCase().includes(unit),
+      ),
+    )
+  );
+}
+
+// The dbt action reads a period's dates from dbt's time spine, so a fiscal
+// quarter answers "this quarter" when its grain names that unit.
+function dbtPeriodAnswers(period: DbtPeriod, requested: RelativePeriod) {
+  return (
+    period.which === requested.which && period.grain.includes(requested.unit)
+  );
+}
+
 function isCumulativeDbtMetric(
   metric: Record<string, unknown> | null | undefined,
 ): boolean {
@@ -4304,7 +4608,7 @@ function dbtMetricTimeScopeMismatch(
   const now = new Date(context.runStartedAt ?? Date.now());
   if (hasUnparsedNaturalDateRange(userText, now)) return true;
   const expectedRange = requestedCalendarRange(userText, now);
-  const expectedComparisonRanges = requestedComparisonCalendarRanges(
+  let expectedComparisonRanges = requestedComparisonCalendarRanges(
     userText,
     now,
   );
@@ -4372,15 +4676,21 @@ function dbtMetricTimeScopeMismatch(
     const rightRange = metricTimeRange(right.timeRange);
     const leftGroupBy = normalizedGroupBy(left.groupBy);
     const rightGroupBy = normalizedGroupBy(right.groupBy);
+    const leftPeriod = dbtPeriod(left.period);
+    // A period request carries no dates until the action reads them from dbt.
+    const periodWithoutDates =
+      leftPeriod !== null && (leftRange === null || rightRange === null);
     return (
       (left.allTime === true) === (right.allTime === true) &&
       leftGroupBy !== null &&
       rightGroupBy !== null &&
       JSON.stringify(leftGroupBy) === JSON.stringify(rightGroupBy) &&
-      (leftRange === null) === (rightRange === null) &&
-      (!leftRange ||
-        (leftRange.startDate === rightRange?.startDate &&
-          leftRange.endDate === rightRange?.endDate))
+      JSON.stringify(leftPeriod) === JSON.stringify(dbtPeriod(right.period)) &&
+      (periodWithoutDates ||
+        (leftRange && rightRange
+          ? leftRange.startDate === rightRange.startDate &&
+            leftRange.endDate === rightRange.endDate
+          : leftRange === rightRange))
     );
   };
   const recoveredDbtProviderError = (
@@ -4603,6 +4913,7 @@ function dbtMetricTimeScopeMismatch(
           groupBy: querySpec.groupBy,
           ...(querySpec.timeRange ? { timeRange: querySpec.timeRange } : {}),
           ...(querySpec.allTime === true ? { allTime: true } : {}),
+          ...(querySpec.period ? { period: querySpec.period } : {}),
         };
       }
       const priorCompleteMetricDefinition = priorMetricDefinitions.find(
@@ -4629,10 +4940,17 @@ function dbtMetricTimeScopeMismatch(
       !inputGroupBy.some((group) => group.startsWith("metric_time:"))
         ? returnedGroupBy.filter((group) => !group.startsWith("metric_time:"))
         : returnedGroupBy;
+    const inputPeriod = dbtPeriod(effectiveInput.period);
+    const period = dbtPeriod(querySpec.period);
+    const scopeMatches = inputPeriod
+      ? outputRange !== null &&
+        JSON.stringify(period) === JSON.stringify(inputPeriod)
+      : period === null &&
+        inputRange?.startDate === outputRange?.startDate &&
+        inputRange?.endDate === outputRange?.endDate;
     if (
       (effectiveInput.allTime === true) !== (querySpec.allTime === true) ||
-      inputRange?.startDate !== outputRange?.startDate ||
-      inputRange?.endDate !== outputRange?.endDate ||
+      !scopeMatches ||
       inputGroupBy === null ||
       outputGroupBy === null ||
       JSON.stringify(inputGroupBy) !== JSON.stringify(outputGroupBy)
@@ -4651,7 +4969,69 @@ function dbtMetricTimeScopeMismatch(
       input: effectiveInput,
       metricName,
       metricDefinition,
+      period,
     };
+  };
+
+  // Relative periods queried on one custom grain compare dbt's dates for them.
+  const requestedPeriods = requestedRelativePeriods(userText);
+  if (
+    expectedComparisonRanges &&
+    requestedPeriods.length === expectedComparisonRanges.length
+  ) {
+    const evidence = successfulResultIndexes.map(resolveDbtResultEvidence);
+    const matches = requestedPeriods.flatMap((requested) => {
+      const entry = evidence.find(
+        (item) => item?.period && dbtPeriodAnswers(item.period, requested),
+      );
+      const range = metricTimeRange(entry?.querySpec.timeRange);
+      return entry?.period && range
+        ? [{ grain: entry.period.grain, range }]
+        : [];
+    });
+    if (
+      matches.length === requestedPeriods.length &&
+      new Set(matches.map(({ grain }) => grain)).size === 1
+    ) {
+      expectedComparisonRanges = matches.map(({ range }) => range);
+    } else if (
+      evidence.some((entry) =>
+        ownerPeriodRequired(
+          userText,
+          requestedPeriods,
+          entry?.metricDefinition ?? null,
+        ),
+      )
+    ) {
+      return true;
+    }
+  }
+
+  const rangeAnswersRequest = (
+    range: DbtMetricTimeRange,
+    evidence: {
+      metricDefinition: Record<string, unknown> | null;
+      period: DbtPeriod | null;
+    },
+  ) => {
+    if (!expectedRange) return true;
+    const cumulative = isCumulativeDbtMetric(evidence.metricDefinition);
+    if (
+      !ownerPeriodRequired(
+        userText,
+        requestedPeriods,
+        evidence.metricDefinition,
+      ) &&
+      dbtRangeAnswersRequest(range, expectedRange, cumulative)
+    ) {
+      return true;
+    }
+    const { period } = evidence;
+    return (
+      period !== null &&
+      requestedPeriods.length === 1 &&
+      requestedPeriods.some((requested) => dbtPeriodAnswers(period, requested))
+    );
   };
 
   const normalizedDraft = normalizeMetricName(context.text);
@@ -4682,11 +5062,7 @@ function dbtMetricTimeScopeMismatch(
     if (
       expectedRange &&
       !expectedComparisonRanges &&
-      !dbtRangeAnswersRequest(
-        range,
-        expectedRange,
-        isCumulativeDbtMetric(evidence.metricDefinition),
-      )
+      !rangeAnswersRequest(range, evidence)
     ) {
       return true;
     }
@@ -4779,11 +5155,7 @@ function dbtMetricTimeScopeMismatch(
   if (
     expectedRange &&
     !expectedComparisonRanges &&
-    !dbtRangeAnswersRequest(
-      resultRange,
-      expectedRange,
-      isCumulativeDbtMetric(evidence.metricDefinition),
-    )
+    !rangeAnswersRequest(resultRange, evidence)
   ) {
     return true;
   }
@@ -5183,7 +5555,7 @@ export function realDataFinalGuard(
     return {
       retryNotice: DATA_CHECK_NOTICE,
       retryMessage:
-        "The dbt Semantic Layer evidence does not show the same bounded date range and requested grouping in every query input and result used for the answer. Retry `query-dbt-semantic-metric` with exact inclusive dates anchored to this run, do not use `allTime:true`, verify every requested breakdown against the metric dimensions and result grouping, and match explicit dates exactly. If the user's wording is vague or asks for a sub-day window the metric cannot represent, ask for a concrete date range or use a timestamp-capable source; do not guess. Do not report figures from an unbounded or mismatched query.",
+        "The dbt Semantic Layer evidence does not show the same bounded date range and requested grouping in every query input and result used for the answer. Retry `query-dbt-semantic-metric` with exact inclusive dates anchored to this run, do not use `allTime:true`, verify every requested breakdown against the metric dimensions and result grouping, and match explicit dates exactly. For this or last quarter or year on a metric that lists a custom grain such as fiscal_quarter, pass `period` with that grain instead of dates. If the user's wording is vague or asks for a sub-day window the metric cannot represent, ask for a concrete date range or use a timestamp-capable source; do not guess. Do not report figures from an unbounded or mismatched query.",
       fallbackMessage:
         "I can't report this period's dbt metric because the query evidence does not match the requested date range. Please retry the query for that exact period.",
       maxRetries: 2,

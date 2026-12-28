@@ -1,27 +1,25 @@
 ---
 title: "开始使用"
-description: "创建一个带聊天 UI 的智能体，并从智能体和 UI 调用同一个动作。"
+description: "在电脑上创建一个 Agent-Native 应用，再从终端、智能体和 React 页面调用同一个动作。"
 ---
 
-# 开始使用
+# 开始使用 {#getting-started}
 
 <GettingStartedPaths />
 
-Agent-Native 是一个开源 TypeScript 框架，用于构建配备直观 UI 的自主型智能体。你只需将每项能力定义一次，作为一个[动作](/docs/actions-overview)——一种由智能体用作工具、由 UI 从代码中调用的类型化函数。
+只需几分钟，你就能在电脑上运行一个内置聊天功能的 Web 应用。接下来，你将调用它的 `hello` 动作，编写一个使用该动作的页面，然后修改这个动作。[动作](/docs/actions-overview)是一个只需编写一次的函数，页面和应用的 AI 智能体都能调用它。
 
-本指南中，你将创建一个带聊天 UI 的智能体，并从智能体和 UI 调用其中自带的 `hello` 动作。
+本页适合想自己运行命令、写点代码的读者。如果想把这两件事都交给 AI 智能体，请参阅[用 AI 智能体创建应用](/docs/create-with-an-agent)。如果想用现成的应用或 mod，请参阅[什么是 Agent-Native？](/docs/what-is-agent-native#framework-or-mod)。
 
-想让 AI 智能体替你完成设置？请参阅[用 AI 智能体创建应用](/docs/create-with-an-agent)。
+## 准备工作 {#prerequisites}
 
-## 前提条件
+- [Node.js](https://nodejs.org) 22.22 或更高版本。运行 `node -v` 检查版本。
+- pnpm。下文的 `corepack enable` 命令会启用它。如果你的 Node.js 没有 `corepack`，请改为运行 `npm install -g pnpm`，跳过那条命令。
+- 只有在需要应用的智能体回答问题时才需要 AI 模型。没有模型也能设置应用并完成本指南的大部分步骤。
 
-- [Node.js](https://nodejs.org) 22.22 或更高版本
-- [pnpm](https://pnpm.io) 已安装并可通过 `PATH` 运行
-- 设置期间可选；运行智能体时需要：Builder.io、Anthropic/OpenAI 密钥或本地 Ollama
+## 创建应用 {#create-an-agent}
 
-## 创建智能体
-
-在一个新目录中，从 Chat 模板开始：
+在空文件夹中运行以下命令。
 
 ```bash
 npx --yes @agent-native/core@latest create my-app --standalone --template chat
@@ -30,61 +28,72 @@ corepack enable
 pnpm install
 ```
 
-该模板为智能体提供浏览器 UI、身份验证、持久化对话、实时同步、应用上下文和 `actions/` 目录。它还包含一个小型 `hello` 动作，你将在本指南中一直使用它。
+第一条命令结束时会显示 `Standalone app ready`。这条命令和 `pnpm install` 各自可能需要一两分钟。如果 Corepack 询问是否下载 pnpm，请输入 `Y`。
 
-CLI 会收集匿名使用数据，并在首次运行时告知你。[遥测](/docs/telemetry)页面列出了它发送的内容以及关闭方法。
+现在，应用已经有了登录功能、聊天记录、数据库和 `actions/` 文件夹。文件夹中有一个简单的 `hello` 动作。
 
-<Callout tone="info">
+命令行工具会收集匿名使用数据，并在首次运行时提示你。有关发送的内容和关闭方法，请参阅[遥测](/docs/telemetry)。
 
-如果这些命令因对等依赖错误而失败，原因可能是 npx 缓存中有过时的软件包副本。运行 `npx clear-npx-cache` 清除缓存，然后重新运行这些命令。
-
-</Callout>
-
-## 启动开发服务器
-
-启动开发服务器：
+## 启动开发服务器 {#start-the-development-server}
 
 ```bash
 pnpm dev
 ```
 
-浏览器 UI 会自动打开。如果没有打开，请使用 `pnpm dev` 输出的本地 URL；如果 8080 已被占用，端口号会递增。
+浏览器会打开应用。如果没有自动打开，请打开终端中 `Local:` 后面的地址，通常是 `http://localhost:8080`。让这个终端保持运行，另开一个终端执行后续命令。
 
-<Callout tone="info">
+在 **欢迎** 界面选择 **以本地开发身份继续**。无需邮箱或密码。接下来会打开 **开始使用** 页面。
 
-在欢迎界面中，选择 **Continue as local dev**。本地开发不需要输入电子邮件地址或密码。
+![“开始使用”页面的提示词输入框上方有一张“连接 AI”卡片，提供“使用 Builder.io”和“自定义密钥”两个选项](/screenshots/framework-get-started.webp)
 
-</Callout>
+## 从终端运行动作 {#run-from-terminal}
 
-## 连接 LLM（可选） {#connect-an-llm}
+这一步不需要 AI 模型。在第二个终端中运行以下命令。
 
-可选：通过 **Use Builder.io** 连接，使用 **Custom keys** 添加密钥，或在 `.env` 中设置提供商密钥以用于本地开发。对于自托管部署，服务器端密钥可作为整个应用的备用密钥。请参阅[LLM 提供商密钥](/docs/environment-variables#llm-provider-keys)。
-
-## 从智能体运行动作
-
-动作是 React UI 可以从代码中调用、智能体可以作为工具使用的类型化函数。Chat 模板包含一个简单的 `hello` 动作，让你可以在自己编写动作前先体验这一模式。
-
-在 **开始使用** 页面的输入框中，输入：
-
-> Call the hello action for Alex.
-
-智能体通过描述和输入模式找到 `hello`，将 `Alex` 作为 `name` 输入传入，并响应：
-
-```text
-Hello, Alex!
+```bash
+cd my-app
+pnpm action hello --name=Alex
 ```
 
-## 查看动作
+输出如下。
 
-在本地 `my-app` 目录中，用代码编辑器打开 `actions/hello.ts`：
+```text
+{ message: 'Hello, Alex!' }
+```
+
+## 连接 AI 模型（可选） {#connect-an-llm}
+
+连接模型后才能使用提示词输入框。请选择以下任一方式。
+
+- 在 **连接 AI** 卡片上选择 **使用 Builder.io**，然后登录 Builder。
+- 选择 **自定义密钥**，再选择 **在设置中添加密钥**，粘贴模型提供商的密钥。
+- 在 `my-app` 下创建 `.env` 文件，写入密钥，然后停止并重新启动 `pnpm dev`。
+
+  ```bash filename=".env"
+  ANTHROPIC_API_KEY=your-key
+  ```
+
+`OPENAI_API_KEY`、`OPENROUTER_API_KEY`、`GOOGLE_GENERATIVE_AI_API_KEY` 的用法相同。Git 会忽略 `.env`。如果应用已部署，请参阅 [LLM 提供商密钥](/docs/environment-variables#llm-provider-keys)。
+
+## 通过智能体运行动作 {#run-the-action-from-the-agent}
+
+连接模型后，在提示词输入框中输入以下内容。
+
+> 为 Alex 调用 hello 动作。
+
+智能体会根据描述选中 `hello`，将 `Alex` 作为 `name` 传入，然后告诉你问候语 `Hello, Alex!`。回复的具体措辞可能有所不同。要确认它确实运行了动作，请在对话中查找对 `hello` 工具的调用。
+
+## 查看动作 {#inspect-the-action}
+
+打开 `actions/hello.ts`。
 
 ```ts filename="actions/hello.ts"
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-// One action powers every app surface: UI, agent, HTTP, MCP, A2A, and CLI.
 export default defineAction({
   description: "Return a friendly greeting.",
+  mcpTool: true,
   schema: z.object({
     name: z.string().default("world").describe("Name to greet"),
   }),
@@ -95,19 +104,17 @@ export default defineAction({
 });
 ```
 
-现在先关注四个部分：
+- `description` 告诉智能体何时使用这个动作。
+- `schema` 检查输入，并告诉智能体要发送什么。
+- `http` 允许应用通过 `GET` 请求调用动作。`useActionQuery()` 就是这样做的。
+- `run` 负责实际处理工作，无论调用方是谁。
+- `mcpTool` 还会将动作提供给连接到应用的[外部 AI 工具](/docs/actions-other-surfaces#mcp)。
 
-- `description` 告诉智能体何时使用该动作。
-- `schema` 验证输入，并向智能体提供类型化的工具定义。
-- `http` 通过 `GET` 公开这个只读动作，让 `useActionQuery` 能够从 React 调用它。
-- `run` 包含由智能体和 UI 共享的应用逻辑。
+有关各个选项的说明，请参阅[定义动作](/docs/actions-defining)。
 
-完整 API 请参阅[定义动作](/docs/actions-defining)。
+## 从 React 调用动作 {#call-the-action-from-react}
 
-## 从 React 调用动作
-
-模板包含 `actions/hello.ts`，但没有对应页面。创建
-`app/routes/hello.tsx`：
+创建 `app/routes/hello.tsx` 文件。
 
 ```tsx filename="app/routes/hello.tsx"
 import { useActionQuery } from "@agent-native/core/client/hooks";
@@ -137,59 +144,69 @@ export default function HelloRoute() {
 }
 ```
 
-<Callout tone="info">
+在应用的本地地址末尾加上 `/hello` 并打开，例如 `http://localhost:8080/hello`。你会看到 **Hello, Alex!**，输入其他名字时问候语会随之变化。如果找不到页面，请停止并重新启动 `pnpm dev`。整个过程无需编写 API 路由。
 
-重启开发服务器，让它发现新路由，然后打开 `http://localhost:<port>/hello`。
+## 修改动作 {#change-the-action}
 
-</Callout>
-
-输入姓名时，`useActionQuery` 会调用 `hello` 并渲染结果。它会推断动作的输入和结果类型，因此该页面不需要自定义 API 路由或第二套问候语实现。
-
-## 修改动作
-
-在 `actions/hello.ts` 中，修改返回值：
+在 `actions/hello.ts` 中修改返回结果的那一行。
 
 ```ts
 return { message: `Welcome, ${name}.` };
 ```
 
-刷新 `/hello`，然后让智能体再次调用 `hello`。两者都会返回更新后的问候语，因为它们调用的是同一个动作。
+重新加载 `/hello`。现在显示的是 **Welcome, Alex.** 终端命令和智能体运行的是同一个动作，所以也会得到新的问候语。
 
-## 以其他方式调用动作
+## 调用动作的其他方式 {#call-actions-in-other-ways}
 
-你已从智能体和 UI 调用了同一个动作。这个动作还可以通过以下方式调用：
+- [HTTP API](/docs/http-api) 可供脚本或其他服务调用。调用方使用会话 Cookie 或[令牌](/docs/http-api#mint-token)登录。
+- [命令行](/docs/actions-other-surfaces#cli)可以像上面那样运行或测试动作。
+- [MCP](/docs/actions-other-surfaces#mcp) 让外部 AI 工具使用你的动作。
+- [A2A](/docs/actions-other-surfaces#a2a) 让其他智能体把任务交给你的智能体。
 
-| 调用方                                  | 用途                                       |
-| --------------------------------------- | ------------------------------------------ |
-| [HTTP API](/docs/http-api)              | 从脚本、后端或集成调用动作。               |
-| [CLI](/docs/actions-other-surfaces#cli) | 在终端中运行或测试动作。                   |
-| [MCP](/docs/actions-other-surfaces#mcp) | 让外部 AI 客户端发现并以工具形式调用动作。 |
-| [A2A](/docs/actions-other-surfaces#a2a) | 让另一个智能体将工作委派给你的智能体。     |
+## 停止、重启或删除应用 {#stop-or-remove}
 
-每个调用方都使用相同的动作定义。你不需要为每一种调用方分别实现。这个共享动作模型是 Agent-Native 的核心：随着你添加能力，UI、智能体和集成之间的行为、验证和权限始终保持一致。
+在终端中按 `Ctrl+C` 停止应用。在 `my-app` 中运行 `pnpm dev` 即可重启。要删除应用，请删除 `my-app` 文件夹。本地数据也保存在这个文件夹中。
 
-## 你构建了什么
+## 解决常见问题 {#troubleshooting}
 
-你创建了一个带聊天 UI 的智能体，从智能体和 React UI 调用了同一个 `hello` 动作，然后只修改一次问候语，并看到两端都更新。之后编写的每个动作都遵循相同模式。
+**`agent-native requires Node.js 22.22.0 or newer`.** Node.js 版本过旧。请安装更新的版本，用 `node -v` 检查，然后重新运行命令。
 
-## 后续步骤
+**`Directory "my-app" already exists.`** 换一个名称，或在不需要该文件夹时将其删除。
+
+**`PGlite database directory "./data/pglite" is already owned by process`.** 本地数据库同一时间只能由一个程序打开。为同一个应用再次运行 `pnpm dev` 时，终端仍会显示地址，但页面无法正常打开。请回到第一个终端，或在那里按 `Ctrl+C` 停止进程。`pnpm dev` 运行期间，仍可使用 `pnpm action db-schema` 和 `pnpm action db-query`。
+
+**`Port 8080 was in use`.** 其他程序正在占用这个端口。请使用终端显示的地址。
+
+**`Command "action" not found`.** 你不在应用文件夹中。请先运行 `cd my-app`。
+
+**提示词输入框无法输入。** 请连接 [AI 模型](#connect-an-llm)。
+
+**`The model provider rejected the saved API key.`** 密钥有误或已失效。请在 **设置** 中更正，或修改 `.env` 后重启 `pnpm dev`。
+
+**创建时出现对等依赖错误。** 可能是 npx 缓存中有旧版本。请运行 `npx clear-npx-cache` 后重试。
+
+## 你完成了什么 {#what-you-built}
+
+你创建了一个带聊天功能的应用，从终端和自己编写的 React 页面调用了同一个动作，然后只改了一处就更新了动作。以后编写的每个动作都遵循这个模式。
+
+## 后续步骤 {#next-steps}
 
 <Cards>
 
 ### [什么是 Agent-Native？](/docs/what-is-agent-native)
 
-了解 UI 和智能体为何共享动作、数据和上下文。
+了解框架的用途，以及什么时候更适合使用 mod。
 
-### [核心概念](/docs/key-concepts)
+### [关键概念](/docs/key-concepts)
 
-了解动作、SQL 数据、应用上下文、访问控制和实时同步如何协同工作。
+了解动作、数据、界面上下文和实时更新之间的关系。
 
 ### [动作](/docs/actions-overview)
 
-定义用于读取、写入和审批的动作，然后从 UI、智能体和外部客户端调用它们。
+定义读取、写入和审批操作，然后从任意位置调用。
 
 ### [部署应用](/docs/deploy-an-app)
 
-从本地开发转向持久数据库、生产身份验证和受支持的部署目标。
+改用真正的数据库、生产环境登录方式和托管服务。
 
 </Cards>

@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -8,7 +9,15 @@ import {
   screen,
   waitFor,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  onTestFinished,
+  vi,
+} from "vitest";
 
 const { appBasePathMock, WorkspaceAppMountResolutionError } = vi.hoisted(() => {
   class WorkspaceAppMountResolutionError extends Error {}
@@ -48,6 +57,7 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
         "downloadPage.mountError":
           "The desktop download page could not find its workspace path. Ask your workspace admin to check the app mount configuration.",
         "downloadPage.retry": "Retry",
+        "downloadPage.otherDownloads": "Other downloads",
         "downloadPage.unavailable": "Installer unavailable for this platform",
         "downloadPage.allPlatforms": "All platforms",
         "downloadPage.stable": "Stable",
@@ -57,6 +67,7 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
         "downloadPage.bodyWithIntel":
           "Available for Mac with Apple silicon or Intel.",
         "downloadPage.bodyWithLinux": "Available for Mac and Linux.",
+        "downloadPage.windowsEdgeWarning": enUS.downloadPage.windowsEdgeWarning,
         "downloadPage.installWindows": "Open the downloaded .exe file.",
         "downloadPage.platforms.windows.primary": "Download for Windows (x64)",
         "downloadPage.platforms.windows.primaryArm64":
@@ -93,6 +104,7 @@ vi.mock("./TemplateCard", () => ({ trackEvent }));
 
 import { MemoryRouter } from "react-router";
 
+import enUS from "../i18n/en-US";
 import Page from "../routes/download";
 import { useDesktopRelease } from "./desktop-download";
 import { DesktopLinkDialog } from "./store-site/desktop-link";
@@ -185,7 +197,13 @@ describe("DownloadPage", () => {
       "mod/excalidraw-code-window",
       "Open Code window",
       "mod/excalidraw-code-window",
-      "/apps/?tab=mods&mod=excalidraw-code-window",
+      "/apps/mods/excalidraw-code-window/",
+    ],
+    [
+      "mod/excalidraw-agent-mentions",
+      "Open Agent mentions",
+      "mod/excalidraw-agent-mentions",
+      "/apps/mods/excalidraw-agent-mentions/",
     ],
     [
       "mod/ghostty-toggle-tabs",
@@ -292,6 +310,26 @@ describe("DownloadPage", () => {
       ).toBeNull();
     },
   );
+
+  it.each([
+    ["Macintosh; Intel Mac OS X 14_0", "link", "Download for Apple Silicon"],
+    ["iPhone", "button", "siteContent.copyLink"],
+  ])("marks Linux-only listings on %s", async (ua, role, name) => {
+    Object.defineProperty(navigator, "userAgent", {
+      configurable: true,
+      value: ua,
+    });
+    for (const [target, count] of [
+      ["app/immich", 1],
+      ["mod/immich-compare-details", 1],
+      ["app/photocraft", 0],
+    ] as const) {
+      render(<DownloadPage hash={"#store=" + target} />);
+      await screen.findByRole(role, { name });
+      expect(screen.queryAllByText("store.linuxOnly")).toHaveLength(count);
+      cleanup();
+    }
+  });
 
   it("identifies the mod and host before copying the exact mobile handoff link", async () => {
     const writeText = vi.fn().mockResolvedValue(undefined);
@@ -655,6 +693,22 @@ describe("DownloadPage", () => {
 
   const releases =
     "https://github.com/BuilderIO/agent-native-desktop-releases/releases";
+
+  it("links the releases page while the release list can't load", async () => {
+    fetchMock
+      .mockRejectedValueOnce(new Error("offline"))
+      .mockRejectedValueOnce(new Error("offline"));
+    render(<DownloadPage />);
+    const link = () => screen.findByRole("link", { name: "Other downloads" });
+    expect((await link()).getAttribute("href")).toBe(releases + "/latest");
+    fireEvent.click(screen.getByRole("radio", { name: "Nightly" }));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalledTimes(2));
+    expect((await link()).getAttribute("href")).toBe(releases);
+    fireEvent.click(screen.getByRole("button", { name: "Retry" }));
+    await screen.findByRole("link", { name: "Download for Apple Silicon" });
+    expect(screen.queryByRole("link", { name: "Other downloads" })).toBeNull();
+  });
+
   const bothMacManifest = {
     version: "1.2.3",
     tag: "v1.2.3",
@@ -772,6 +826,41 @@ describe("DownloadPage", () => {
     expect(screen.getByText("Intel")).toBeTruthy();
   });
 
+  it("names the version of an older Intel installer and keeps it when offline", async () => {
+    const olderIntel = releases + "/download/v1.2.2/Agent-Native-1.2.2-x64.dmg";
+    const manifest = {
+      ...bothMacManifest,
+      assets: [
+        bothMacManifest.assets[0],
+        {
+          name: "Agent-Native-1.2.2-x64.dmg",
+          url: olderIntel,
+          size: 123,
+          kind: "mac-x64",
+          version: "1.2.2",
+        },
+      ],
+    };
+    fetchMock.mockResolvedValueOnce({ ok: true, json: async () => manifest });
+    render(<DownloadPage />);
+    const intel = await screen.findByRole("link", {
+      name: "Download for Intel (1.2.2)",
+    });
+    expect(intel.getAttribute("href")).toBe(olderIntel);
+    expect(screen.getByText("Intel (1.2.2)")).toBeTruthy();
+    expect(
+      screen.getByRole("link", { name: "Download for Apple Silicon" }),
+    ).toBeTruthy();
+
+    cleanup();
+    fetchMock.mockRejectedValueOnce(new Error("offline"));
+    render(<DownloadPage />);
+    const saved = await screen.findByRole("link", {
+      name: "Download for Intel (1.2.2)",
+    });
+    expect(saved.getAttribute("href")).toBe(olderIntel);
+  });
+
   it("offers no Mac download link when the release has no Mac installer", async () => {
     fetchMock.mockResolvedValueOnce({
       ok: true,
@@ -829,6 +918,58 @@ describe("DownloadPage", () => {
     );
     expect(screen.queryByText("Saved version 1.2.3")).toBeNull();
     expect(screen.getByRole("link", { name: "Open Ghostty" })).toBeTruthy();
+  });
+
+  it("waits for the live release before linking an installer", async () => {
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    let respond!: (value: Response) => void;
+    fetchMock.mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        respond = resolve;
+      }),
+    );
+    const { result } = renderHook(() => useDesktopRelease(true));
+    await waitFor(() => expect(fetchMock).toHaveBeenCalled());
+    expect(result.current.downloadOptions).toEqual([]);
+    respond(Response.json(productionManifest));
+    await waitFor(() => expect(result.current.downloadOptions).toHaveLength(1));
+    expect(result.current.manifestError).toBe(false);
+  });
+
+  it("offers the saved release when the live one is slow, then replaces it", async () => {
+    vi.useFakeTimers();
+    onTestFinished(() => {
+      vi.useRealTimers();
+    });
+    window.localStorage.setItem(
+      "agent-native-desktop-download-manifest-v2-production",
+      JSON.stringify(bothMacManifest),
+    );
+    let respond!: (value: Response) => void;
+    fetchMock.mockReturnValueOnce(
+      new Promise<Response>((resolve) => {
+        respond = resolve;
+      }),
+    );
+    const { result } = renderHook(() => useDesktopRelease(true));
+    act(() => {
+      vi.advanceTimersByTime(7999);
+    });
+    expect(result.current.downloadOptions).toEqual([]);
+    act(() => {
+      vi.advanceTimersByTime(1);
+    });
+    expect(result.current.downloadOptions).toHaveLength(2);
+    expect(result.current.manifestError).toBe(true);
+    await act(async () => {
+      respond(Response.json(productionManifest));
+      await vi.advanceTimersByTimeAsync(0);
+    });
+    expect(result.current.downloadOptions).toHaveLength(1);
+    expect(result.current.manifestError).toBe(false);
   });
 
   it("drops the Intel choice when a cached dual manifest refreshes to an ARM-only release", async () => {
@@ -929,7 +1070,9 @@ describe("DownloadPage", () => {
         screen.getByRole("link", { name: /^arm64 exe/ }).getAttribute("href"),
       ).toBe(arm.url);
       expect(screen.queryByRole("button", { name: /notified/ })).toBeNull();
+      expect(screen.queryByText(/Keep anyway/)).toBeNull();
       fireEvent.click(primary);
+      expect(screen.getByText(/Keep anyway/)).toBeTruthy();
       expect(screen.getByText("Open the downloaded .exe file.")).toBeTruthy();
       expect(trackEvent).toHaveBeenCalledWith(
         "desktop download",
@@ -945,6 +1088,24 @@ describe("DownloadPage", () => {
           .getByRole("link", { name: "Open Excalidraw" })
           .getAttribute("href"),
       ).toBe("agentnative-app://store/app/excalidraw");
+    });
+
+    it("omits Edge guidance when a Mac visitor downloads the Windows installer", async () => {
+      Object.defineProperty(navigator, "userAgent", {
+        configurable: true,
+        value: "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_0)",
+      });
+      fetchMock.mockResolvedValueOnce({
+        ok: true,
+        json: async () => ({
+          ...productionManifest,
+          assets: [installer("arm64")],
+        }),
+      });
+      render(<DownloadPage />);
+      fireEvent.click(await screen.findByRole("link", { name: /^arm64 exe/ }));
+      expect(screen.getByText("Open the downloaded .exe file.")).toBeTruthy();
+      expect(screen.queryByText(/Keep anyway/)).toBeNull();
     });
 
     it("refuses untrusted paths, wrong architectures, empty files and links for a different release", async () => {

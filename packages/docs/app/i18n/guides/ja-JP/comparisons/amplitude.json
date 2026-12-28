@@ -1,0 +1,700 @@
+{
+  "units": {
+    "alt:amplitude:lead": {
+      "h": "dce77cf374c8",
+      "t": "Amplitudeで登録数が減ったとき、どこでユーザーが離れたかは追えますが、保存したチャートや料金がすぐに負担になることがあります。**PostHogやUmamiなら、離脱とその原因となるバグを、もっと低コストで見つけられるでしょうか？**"
+    },
+    "alt:amplitude:overview": {
+      "h": "b9ef890b0e20",
+      "t": "Amplitude と PostHog では、登録数のグラフから記録された訪問の確認まで行う方法がわかります。**Amplitude では、どのステップで最も多くの人が離れたかを確認でき、** PostHog ではエラーが課題ごとにまとめられ、エンジニアが対応できます。Umami にもファネル、継続率グラフ、訪問記録があり、すべて自分のサーバーに保存できます。"
+    },
+    "alt:amplitude:orig.intro": {
+      "h": "334c105cf495",
+      "t": "Amplitudeは、**ユーザーが登録するまで、利用を続ける間、または離脱するまでの行動を追跡する**プロダクト分析サービスです。"
+    },
+    "alt:amplitude:orig.rev.intro": {
+      "h": "8836905e2cf1",
+      "t": "**プロダクトマネージャーやマーケターが主に分析するチームにはAmplitudeが向いています**が、イベント数を使い切る前に、無料プランのチャート数の上限に達することがあります。"
+    },
+    "alt:amplitude:orig.rev.good[0]": {
+      "h": "eb2659f5e5b7",
+      "t": "**離れた人をフォローしましょう。** Amplitude のファネルチャートでは、登録を完了しなかった人がどの経路をたどったか確認できます。"
+    },
+    "alt:amplitude:orig.rev.good[1]": {
+      "h": "728fb27147b5",
+      "t": "**チーム全員で使えます。** 無料プランでもチームメンバー数に上限はありません。ある企業は、エンジニア、デザイナー、運用担当者の全員が使う唯一の分析ツールだと話しています。"
+    },
+    "alt:amplitude:orig.rev.good[2]": {
+      "h": "eed116270ad1",
+      "t": "**小規模なプロダクトなら料金がかからないこともあります。** 無料プランでは月に 2 million 件のイベントと 10,000 件の記録された訪問に対応します。従業員 20 人未満で調達額が $10 million 未満のスタートアップは、Growth プランを 1 年間無料で利用できるよう申請できます。"
+    },
+    "alt:amplitude:orig.rev.bad[0]": {
+      "h": "3f57fbda4101",
+      "t": "**イベント数より先にグラフの上限に達するかもしれません。** Amplitude では会社全体で保存できるグラフは 10 件です。無料プランを選ぶ前に、チームが使うグラフの数を確認しましょう。"
+    },
+    "alt:amplitude:orig.rev.bad[1]": {
+      "h": "0a7755739423",
+      "t": "**規模が大きくなると料金の見通しが立てにくくなります。** Amplitude は Plus の料金を掲載していますが、Growth または Enterprise の利用には見積もりが必要です。"
+    },
+    "alt:amplitude:orig.rev.bad[2]": {
+      "h": "6915a0b6f8d0",
+      "t": "**最初に役立つグラフを作るまで時間がかかることがあります。** 自分のプロダクトを開発していたある人は、作成に数日かかりました。始める前に、確認したいことを 2、3 個決めておきましょう。"
+    },
+    "alt:amplitude:orig.rev.q[0].text": {
+      "h": "604cdff3bf02",
+      "t": "Amplitude は、チーム全員（運用担当者、エンジニア、デザイナー、プロダクト担当者）が使うようになった唯一の分析ツールです。"
+    },
+    "alt:amplitude:orig.rev.q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021"
+    },
+    "alt:amplitude:orig.rev.q[1].text": {
+      "h": "10b05f731cb9",
+      "t": "Amplitude の機能フラグと実験のサポートを大いに活用しています。"
+    },
+    "alt:amplitude:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024"
+    },
+    "alt:amplitude:orig.rev.q[2].text": {
+      "h": "6be9ee186a0d",
+      "t": "Amplitude で役立つグラフを作ろうとして、プロダクトの開発を進める代わりに何日も費やしました…"
+    },
+    "alt:amplitude:orig.rev.q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021"
+    },
+    "alt:amplitude:orig.rev.q[3].text": {
+      "h": "e432079b8562",
+      "t": "一部一致または前方一致の検索（例：名やメールアドレスの先頭部分）では、該当するユーザーが存在していても結果が表示されません。"
+    },
+    "alt:amplitude:orig.rev.q[3].source": {
+      "h": "bf8530c280ec",
+      "t": "Amplitude コミュニティ、2026、人を探す場合について"
+    },
+    "alt:amplitude:orig.rev.link": {
+      "h": "be7d7a1228b1",
+      "t": "Amplitude を見る"
+    },
+    "alt:amplitude:orig.rev.qa[0].q": {
+      "h": "2eab88542c26",
+      "t": "Amplitude に普段の言葉で質問できますか？"
+    },
+    "alt:amplitude:orig.rev.qa[0].a": {
+      "h": "6d5c195d95ac",
+      "t": "**はい、無料プランでもできます。** Amplitude を Claude、Cursor、または MCP に対応した別のツールに接続して、データについて普段の言葉で質問できます。"
+    },
+    "alt:amplitude:orig.rev.qa[0].sources[0]": {
+      "h": "6040220d92a7",
+      "t": "Amplitude のプランと上限"
+    },
+    "alt:amplitude:orig.rev.qa[1].q": {
+      "h": "e93717152f21",
+      "t": "Amplitude の無料プランはどこまで使えますか？"
+    },
+    "alt:amplitude:orig.rev.qa[1].a": {
+      "h": "130abff8f2f4",
+      "t": "**イベント数には余裕がありますが、グラフ数と履歴期間には制限があります。** 会社全体で保存できるグラフは 10 件で、履歴は 1 年分です。そのため、2 年分を丸ごと比較することはできません。Plus では 2 年分の履歴を確認でき、ユーザーの行動に基づくグループを保存したり、アラートを設定したりできます。どちらのプランでも記録された訪問の保存期間は 1 か月です。"
+    },
+    "alt:amplitude:orig.rev.qa[1].sources[0]": {
+      "h": "6040220d92a7",
+      "t": "Amplitude のプランと上限"
+    },
+    "alt:amplitude:app:posthog.intro": {
+      "h": "4138a7a93a47",
+      "t": "PostHog は、エンジニア向けのオープンソース中心のツールキットです。**プロダクト分析、セッションリプレイ、機能フラグ、エラー追跡をひとつにまとめています**。エンタープライズ機能には別途有料ライセンスが必要ですが、PostHog Cloud では利用料金に含まれています。"
+    },
+    "alt:amplitude:app:posthog.slides[0].alt": {
+      "h": "560c111a679d",
+      "t": "ホームページから登録ページに進み、その後登録した人の数を示す PostHog のグラフ"
+    },
+    "alt:amplitude:app:posthog.slides[0].caption": {
+      "h": "ed72f4e8afee",
+      "t": "ホームページから登録完了までの登録ファネル。"
+    },
+    "alt:amplitude:app:posthog.slides[1].alt": {
+      "h": "d7d5c728ec69",
+      "t": "週ごとの登録数の折れ線グラフ、国別登録数の地図、3 ステップのアクティベーションチャート、再訪ユーザーの表を表示した PostHog のダッシュボード"
+    },
+    "alt:amplitude:app:posthog.slides[1].caption": {
+      "h": "e449d62ae798",
+      "t": "週ごとの登録数、国、アクティベーション、継続率を示すダッシュボード。"
+    },
+    "alt:amplitude:app:posthog.rev.intro": {
+      "h": "d5de2cd781f9",
+      "t": "**Amplitudeから乗り換える多くのチームにはPostHogがより適しています。特にエンジニアが運用する場合に向いています**が、メニューの操作や料金の管理にはより注意が必要です。"
+    },
+    "alt:amplitude:app:posthog.rev.good[0]": {
+      "h": "9b04b3a210a2",
+      "t": "**バグの担当者を決めましょう。** Amplitude では、録画やチャートでエラーを確認できます。PostHog では、エラーを課題にまとめてエンジニアに割り当てることもできます。"
+    },
+    "alt:amplitude:app:posthog.rev.good[1]": {
+      "h": "0e3cc2bb77d8",
+      "t": "**普段の英語でグラフを頼めます。** PostHog によると、Cloud のアシスタントはイベントからグラフを作成できます。プロダクトに AI を組み込むのが苦手なユーザーも、この機能は気に入っています。"
+    },
+    "alt:amplitude:app:posthog.rev.good[2]": {
+      "h": "0183fefd7f51",
+      "t": "**プロダクトごとに支出上限を設定できます。** カードを登録しなければ、無料上限に達した時点でデータ収集が止まります。カードを登録すると、ほとんどのプロダクトで支出上限を設定でき、80% と 100% に達したときにメール通知を受け取れます。"
+    },
+    "alt:amplitude:app:posthog.rev.bad[0]": {
+      "h": "6d257b6b90ba",
+      "t": "**メニューが操作の妨げになることがあります。** あるユーザーは目的のツールを見つけにくく、PostHog の MCP 接続を通じて Claude に変更を依頼しました。"
+    },
+    "alt:amplitude:app:posthog.rev.bad[1]": {
+      "h": "bb856af917c4",
+      "t": "**上限により、グラフに穴が空くことがあります。** PostHog によれば、短い猶予期間の後、支出上限を超えたデータは破棄されます。"
+    },
+    "alt:amplitude:app:posthog.rev.bad[2]": {
+      "h": "d1e8bf8ba0c9",
+      "t": "**自分でホストするには手間がかかります。** PostHog によると、自分で運用するバージョンには有料サポートがありません。自分たちで運用してみた後、クラウドサービスに切り替えたチームもあります。"
+    },
+    "alt:amplitude:app:posthog.rev.q[0].text": {
+      "h": "624b9928ba01",
+      "t": "普段はプロダクトに AI を押し込むのが好きではありませんが、PostHog の AI は気に入っています。"
+    },
+    "alt:amplitude:app:posthog.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:amplitude:app:posthog.rev.q[1].text": {
+      "h": "c683fb824d66",
+      "t": "…以前は PostHog のシンプルさが気に入っていて、チームに Google Analytics からの移行を勧めました。でも、それも変わりました。"
+    },
+    "alt:amplitude:app:posthog.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "alt:amplitude:app:posthog.rev.qa[0].q": {
+      "h": "a7300f4d4ba9",
+      "t": "移行後も数値は一致しますか？"
+    },
+    "alt:amplitude:app:posthog.rev.qa[0].a": {
+      "h": "2864cb2fe74f",
+      "t": "**最初は一致しない可能性があります。PostHog のほうが訪問者数を少なく数えることがあるためです。** 移行ガイドによると、PostHog はデフォルトでボットを除外しますが、Amplitude は除外しません。1 か月分の数値を前月と比較する前に、両方を並行して動かしましょう。"
+    },
+    "alt:amplitude:app:posthog.rev.qa[0].sources[0]": {
+      "h": "7324c82e4d74",
+      "t": "Amplitude からの移行についての PostHog の説明"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].q": {
+      "h": "4d124f88f2c8",
+      "t": "小さなウェブサイトには PostHog は機能が多すぎますか？"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].a": {
+      "h": "0091731ec58b",
+      "t": "**訪問者数だけを知りたいなら、そうです。** 基本的なプロダクト分析なら、自分のサーバーで運用する Umami のほうが軽く、シンプルなカウンターなら Plausible がさらに手軽です。ユーザーが離れる理由まで知りたい場合は PostHog が向いています。"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].sources[0]": {
+      "h": "857d1308e8ed",
+      "t": "小規模サイトで PostHog を使うユーザー"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].sources[1]": {
+      "h": "d6ee24606707",
+      "t": "Umami のクラウド版とセルフホスト版の比較"
+    },
+    "alt:amplitude:app:posthog.rev.qa[1].sources[2]": {
+      "h": "1b0e4aaac31c",
+      "t": "Plausible"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].q": {
+      "h": "5c94938ac43b",
+      "t": "PostHog は Amplitude より安いですか？"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].a": {
+      "h": "3b55c32c6af0",
+      "t": "**1 人あたりに紐づけるイベント数によります。** 月間 5 million 件のイベントを公開されている月額料金で比較すると、すべてが匿名の場合 PostHog は約 $153、すべてがユーザー識別済みの場合は $560 です。Amplitude Plus は $281 です。カードを登録しなければ、無料上限に達した時点でデータ収集が止まります。カードを登録すると、利用する各プロダクトに支出上限を設定できます。ただし PostHog によると、ログの保存期間を延ばす費用には上限を設定できません。"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].sources[0]": {
+      "h": "3c4c5396b77a",
+      "t": "PostHog のイベント料金"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].sources[1]": {
+      "h": "351a41c44317",
+      "t": "Amplitude のプラン"
+    },
+    "alt:amplitude:app:posthog.rev.qa[2].sources[2]": {
+      "h": "779a7070b07e",
+      "t": "PostHog の支出上限について"
+    },
+    "alt:amplitude:app:umami.intro": {
+      "h": "2db968445476",
+      "t": "Umami は無料のオープンソース分析ツールです。**自分のサーバーで Cookie を使わずに動かすことも、ホスト型サービスとして使うこともできます**。"
+    },
+    "alt:amplitude:app:umami.slides[0].alt": {
+      "h": "0eb3943d5ca0",
+      "t": "架空の家具店の Umami に表示された、1 週間の訪問者数とページビュー数"
+    },
+    "alt:amplitude:app:umami.slides[0].caption": {
+      "h": "9fa6692c760e",
+      "t": "週ごとの訪問者数とページビュー。"
+    },
+    "alt:amplitude:app:umami.slides[1].alt": {
+      "h": "d310b78fe72b",
+      "t": "Umami の 3 ステップの登録ファネル。訪問者 794 人から 249 人まで減少しています"
+    },
+    "alt:amplitude:app:umami.slides[1].caption": {
+      "h": "e65d7f3be387",
+      "t": "3 段階の登録ファネル。"
+    },
+    "alt:amplitude:app:umami.slides[2].alt": {
+      "h": "bf353f9c0191",
+      "t": "Umami の 2 つのリスト。左には閲覧数の多いページ、右には訪問者が来たサイトが表示されています"
+    },
+    "alt:amplitude:app:umami.slides[2].caption": {
+      "h": "d2a0a644398b",
+      "t": "人気のページと参照元サイト。"
+    },
+    "alt:amplitude:app:umami.rev.intro": {
+      "h": "58bebc307e78",
+      "t": "**イベント数に応じた料金をかけず、自社サーバーでファネルや録画を使いたいサイトにはUmamiが向いています**が、リテンションやユーザー行動のレポートはAmplitudeに比べて基本的なものです。"
+    },
+    "alt:amplitude:app:umami.rev.good[0]": {
+      "h": "58b4b6d6fe6b",
+      "t": "**データは無料で自社サーバーに保存できます。** Umami の開発元によると、セルフホスト版は常に無料です。セルフホスト版にはファネル、ユーザー行動、リテンション、シンプルなコホート、リプレイが含まれます。"
+    },
+    "alt:amplitude:app:umami.rev.good[1]": {
+      "h": "bdcc6d8fe48a",
+      "t": "**Umami はデフォルトでフォームの入力欄をマスキングします。** 厳格なマスキングを有効にすると、個人情報が含まれる可能性のあるページ上のほかのテキストも非表示になります。録画対象からセクション全体を除外することもできます。"
+    },
+    "alt:amplitude:app:umami.rev.good[2]": {
+      "h": "85fdd93588e6",
+      "t": "**運用もシンプルです。** Umami に必要なデータベースは1つで、Cookie を使わずに訪問を計測します。"
+    },
+    "alt:amplitude:app:umami.rev.bad[0]": {
+      "h": "be87af7c84a4",
+      "t": "**リテンションで計測できるのは、日ごとの再訪だけです。** Umami は、初めて訪問した日ごとにユーザーをまとめます。任意のイベントを起点にリテンションのグラフを作成したり、週単位や月単位に切り替えたりはできません。"
+    },
+    "alt:amplitude:app:umami.rev.bad[1]": {
+      "h": "a6bedc9452a9",
+      "t": "**ユーザー行動レポートに表示されるのは、よくある経路だけです。** Umami のユーザー行動レポートでは、先に選んだ3〜7ステップの経路を使うため、Amplitude の Journeys と比べて、登録前にユーザーが何をしたか分かる範囲が限られます。"
+    },
+    "alt:amplitude:app:umami.rev.bad[2]": {
+      "h": "d54e4c3add3f",
+      "t": "**機能フラグはありません。** 新機能を一部のユーザーに先行公開するには、別のツールが必要です。"
+    },
+    "alt:amplitude:app:umami.rev.qa[0].q": {
+      "h": "828c2727a6c8",
+      "t": "Umami でエラーの原因を調べられますか？"
+    },
+    "alt:amplitude:app:umami.rev.qa[0].a": {
+      "h": "ff3755958a65",
+      "t": "**エラー収集を有効にすれば、機能上は可能です。** Umami のコードでは、エラーを課題ごとにまとめ、解決済みまたは無視としてマークできます。それぞれの発生回数も表示されます。こちらでは試していません。"
+    },
+    "alt:amplitude:app:umami.rev.qa[0].sources[0]": {
+      "h": "b6e356b4f028",
+      "t": "Umami のコードにあるエラー課題ページ"
+    },
+    "alt:amplitude:app:umami.rev.qa[1].q": {
+      "h": "402429343a3f",
+      "t": "Umami のリテンションのグラフはどれくらい役立ちますか？"
+    },
+    "alt:amplitude:app:umami.rev.qa[1].a": {
+      "h": "e4762bcdf579",
+      "t": "**計測できるのは、日ごとの再訪だけです。** Umami は初回訪問日ごとに訪問者をまとめ、その後の日に再訪した人を表示します。そのため、登録イベントを起点にはできません。月を選ぶと、その月からグラフが表示されます。"
+    },
+    "alt:amplitude:app:umami.rev.qa[1].sources[0]": {
+      "h": "0fc80f82d2a0",
+      "t": "Umami のリテンションガイド"
+    },
+    "alt:amplitude:app:umami.rev.qa[2].q": {
+      "h": "1c57387e28ec",
+      "t": "Umami でページ上のクリック箇所を確認できますか？"
+    },
+    "alt:amplitude:app:umami.rev.qa[2].a": {
+      "h": "959453d04513",
+      "t": "**はい。自分のサーバーで使えば追加料金はかかりません。** Umami では、自分のサーバーにインストールした場合と、Umami Cloud の Business および Enterprise プランでヒートマップを利用できます。"
+    },
+    "alt:amplitude:app:umami.rev.qa[2].sources[0]": {
+      "h": "d6ee24606707",
+      "t": "Umami のクラウド版とセルフホスト版の比較"
+    },
+    "alt:amplitude:app:umami.rev.qa[3].q": {
+      "h": "03771dca7778",
+      "t": "Claude や Cursor から Umami に質問できますか？"
+    },
+    "alt:amplitude:app:umami.rev.qa[3].a": {
+      "h": "4308a2811105",
+      "t": "**はい。有効にすれば使えます。** Umami によると、Claude、ChatGPT、Cursor を接続して、トラフィック、イベント、ファネルを読み取り、自然な言葉で質問に答えてもらえます。自分のサーバーでは、有効にするまで接続はオフのままです。"
+    },
+    "alt:amplitude:app:umami.rev.qa[3].sources[0]": {
+      "h": "257454b20713",
+      "t": "AI ツールの接続に関する Umami のガイド"
+    },
+    "alt:amplitude:out:umami.action": {
+      "h": "cb0eabd60a0a",
+      "t": "Umami にアクセス"
+    },
+    "alt:amplitude:compat.heading": {
+      "h": "67a9249e2aa4",
+      "t": "Amplitude の設定を引き継げますか？"
+    },
+    "alt:amplitude:compat.body": {
+      "h": "545a69563621",
+      "t": "**PostHog にカードを登録する前に、利用上限を設定しましょう。** アクセスの多いサイトでは、予想より早く無料枠を超えることがあります。"
+    },
+    "alt:amplitude:compat.evidence": {
+      "h": "5583581661f4",
+      "t": "Amplitude からの移行に関する PostHog のガイド"
+    },
+    "alt:amplitude:compat.table.takeaway": {
+      "h": "c43fde63bccb",
+      "t": "新しいツールでトラッキングを設定し、**新しいダッシュボードが一致するまで Amplitude を残しましょう**。"
+    },
+    "alt:amplitude:compat.table.caption": {
+      "h": "7d3286d85d23",
+      "t": "これらのツールはウェブサイトやアプリの利用状況を読み取るため、ツール間で移行するプロジェクトファイルはありません。"
+    },
+    "alt:amplitude:compat.table.col[0]": {
+      "h": "582d511916ee",
+      "t": "計測イベント"
+    },
+    "alt:amplitude:compat.table.col[1]": {
+      "h": "7a5672d8f3dd",
+      "t": "保存済みのグラフとダッシュボード"
+    },
+    "alt:amplitude:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "移行時のポイント"
+    },
+    "alt:amplitude:compat.table.row[0].c[0]": {
+      "h": "317ee7e57208",
+      "t": "最大1年分ずつインポート"
+    },
+    "alt:amplitude:compat.table.row[0].c[1]": {
+      "h": "0351bc0e60db",
+      "t": "作り直す"
+    },
+    "alt:amplitude:compat.table.row[0].c[2]": {
+      "h": "5c8c73e2712d",
+      "t": "PostHog では有料プランで過去のイベントをインポートできますが、インポート自体は無料です。**コホートも作り直す必要があります。**"
+    },
+    "alt:amplitude:compat.table.row[1].c[0]": {
+      "h": "1e6b7d9ee1db",
+      "t": "イベントのインポート不可"
+    },
+    "alt:amplitude:compat.table.row[1].c[1]": {
+      "h": "0351bc0e60db",
+      "t": "作り直す"
+    },
+    "alt:amplitude:compat.table.row[1].c[2]": {
+      "h": "283a2053b7c3",
+      "t": "Umamiは**過去のAmplitudeのイベントをインポートできません**。Umamiでトラッキングを設定し、ファネルを作り直してください。過去のレポートにはAmplitudeを使い続けましょう。"
+    },
+    "alt:amplitude:cred[0].text": {
+      "h": "3839e2f29fbb",
+      "t": "PostHog の画像：PostHog Cloud ではなく、デモデータを使ったセルフホスト版。"
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitudeは**月間2 millionイベントまで無料**で、セッションリプレイは10,000件、保存できるチャートは10個、チームメンバー数は無制限です。Plusの利用にはカードが必要で、最初の2 millionイベントは無料です。月間5 millionイベントの場合、月額$281、年払いなら月額$225です。GrowthとEnterpriseの料金は見積もり制です。料金は2026年12月に確認しました。"
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "Amplitudeの代替サービスを比較"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "プロダクトに関する疑問の分析に特化した、別のホスティング型ツールはこちら"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "自社サーバーで使えるウェブサイト統計はこちら"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "Cookieを使わないシンプルなウェブサイト分析はこちら"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "コンバージョンがファネルから消えるのはなぜですか？"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "金曜日に登録し、土曜日にアップグレードする人を考えてみましょう。**金曜日で終了するPostHogのファネルでは、アップグレードを把握できません。**Amplitudeのチャートと合計を比較する前に、期間を土曜日まで延ばしてください。"
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "ウェルカムページからアップグレードまでのコンバージョンファネルを示すAmplitudeの図。"
+    },
+    "cmp:amplitude:gridIntro": {
+      "h": "4f1e9d00639b",
+      "t": "3 つとも、プライバシー保護のマスキング機能付きで、イベントチャート、ダッシュボード、コンバージョンファネル、セッションリプレイを利用できます。**Amplitude に最も近いのは PostHog**で、機能フラグが組み込まれ、エラー追跡ツールも別に用意されています。\n\nUmami は、自分のサーバーで使えばファネル、エラー課題、リプレイを無料で利用できます。一方、機能フラグはなく、初回訪問後の継続率は日単位でしか追跡できません。"
+    },
+    "cmp:amplitude:takeaway": {
+      "h": "4ee6b48d7854",
+      "t": "**プロダクトマネージャーやマーケターが主に分析する場合、無料プランで足りる場合、またはチームがすでに Amplitude のチャートを信頼している場合は、Amplitude を使い続けましょう。** データを移すより、信頼を築き直すほうが時間がかかります。\n\n**エンジニアが運用する場合や、チャートと一緒にエラー追跡や機能フラグも使いたい場合は、PostHog を選びましょう。** コホートや継続率のチャートは Umami より柔軟です。\n\n**自分のサーバーで使える軽量なツールを探していて、イベント課金なしでファネル、エラー課題、リプレイを使いたい場合は、Umami を選びましょう。** 機能フラグや週単位の継続率が必要なら、別のツールを併用してください。\n\n**料金だけが乗り換えの理由なら**、まず先月のイベント数を使って Amplitude と PostHog の料金を見積もってみましょう。意外な結果になるかもしれません。"
+    },
+    "cmp:amplitude:method": {
+      "h": "18347fce7eaa",
+      "t": "機能、制限、価格は各社のドキュメントと料金ページから取得しました。履歴の移行については、架空の Amplitude エクスポートを Managed migrations > S3 > Amplitude Events からセルフホストの PostHog（リビジョン 91bf421c3992、2026年12月9日ビルド）に取り込みました。イベント10件とユーザー5人がすべて届き、日付を含むプロパティの確認248件もすべて合格しました。時刻は7 ms遅れて保存されました。どのイベントでも、訪問者の OS バージョン欄にインポーター自身のシステムバージョン（12.0.0）が入っていたため、インポート後の OS バージョンのデータは誤りです。インポート用ワーカーは手作業で追加し、独自のローカルファイルストレージを使ったので、標準のインストールでは動作が異なる場合があります。Amplitude の API から直接取り込む方法、PostHog Cloud、グループ、二度のインポートは試していません。Umami には Amplitude イベントをインポートする方法がありません。\n\nPostHog のユーザーフィードバックの多くは Hacker News から来ています。サポート投稿とバグレポートは評価には数えません。5百万イベントでの請求額は Amplitude と PostHog の公開料金を使います。Umami の行はバージョン3.5.1 のドキュメント、料金ページ、コードから取得しました。Umami の画像についてはバージョン3.5.1 を自分で実行し、架空の訪問で満たしました。そのエラー収集と録画は試していません。PostHog の画像は2026年12月23日に当方サーバーで実行した2026年12月ビルドに付属のデモデータを示します。このガイドは Store 版が接続する PostHog Cloud について説明します。"
+    },
+    "cmp:amplitude:row:event-charts.note": {
+      "h": "d3b2f7f74974",
+      "t": "Amplitude と PostHog では、イベントの発生頻度を時間の経過に沿ってグラフにし、プロパティ別に内訳を表示できます。Umami では Events ページで記録したイベントをグラフにし、カスタムプロパティの内訳を値ごとに表示します。Amplitude の無料プランでは、最大10個のグラフを保存できます。"
+    },
+    "cmp:amplitude:row:dashboards.note": {
+      "h": "11aef2ad89c1",
+      "t": "Amplitude と PostHog では、複数のグラフを1ページにまとめて、チームのメンバーと共有できます。Amplitude でアカウントを持たない人に公開リンクを共有するには、Startups、Growth、Enterprise のいずれかのプランが必要です。Umami のボードでは複数のウィジェットを1ページにまとめ、チーム内または公開リンクで共有できます。"
+    },
+    "cmp:amplitude:row:user-activity.note": {
+      "h": "4bf5523fa211",
+      "t": "3つとも、個人を1人選んでイベント一覧を表示できます。Amplitude ではセッションごとにまとめられ、新しい順に表示されます。PostHog では検索や絞り込みもできます。"
+    },
+    "cmp:amplitude:row:conversion-funnels.note": {
+      "h": "edf0e7f5e3aa",
+      "t": "転換率を比較する前に、ステップの順序と期間をそろえましょう。Umami では、ステップが順番どおりに発生した場合にのみコンバージョンとして数えます。"
+    },
+    "cmp:amplitude:row:retention-windows.note": {
+      "h": "59a649ff8cb7",
+      "t": "Umami を含めて比較する場合は、初回訪問後の日ごとの再訪を計測します。Umami では、起点となるイベントや週単位の期間を選べません。"
+    },
+    "cmp:amplitude:row:export-data.note": {
+      "h": "e04f228a00a9",
+      "t": "Amplitude と PostHog では、グラフの数値を CSV ファイルとしてエクスポートできます。Umami では、内訳レポートまたは指標の詳細テーブルを CSV としてダウンロードできます。"
+    },
+    "cmp:amplitude:row:user-paths.note": {
+      "h": "06a5344f53b7",
+      "t": "Amplitude ではこの機能を Journeys と呼びます。PostHog の無料プランには基本的な経路分析があります。類似ページのグループ化などの高度な機能には、有料プランが必要です。Umami では、先に選んだ3〜7ステップで、よくあるユーザー行動を表示します。"
+    },
+    "cmp:amplitude:row:behavioral-cohorts.note": {
+      "h": "9ad26f60c8a1",
+      "t": "Amplitude の無料プランでは、保存済みの行動コホートを利用できません。Umami では、期間を指定して、URL にアクセスした人やイベントを実行した人のグループを保存できます。自社サーバーでも利用できます。ただし、複数のアクションからグループを作成できる PostHog の保存済みコホートと比べると、対象範囲は限られます。"
+    },
+    "cmp:amplitude:row:session-replay.note": {
+      "h": "47c4683538cf",
+      "t": "録画を有効にする前の訪問をリプレイできるアプリはありません。Umami では、自分のサーバーでもセッションリプレイを記録できます。"
+    },
+    "cmp:amplitude:row:feature-flags.note": {
+      "h": "15b2d308591e",
+      "t": "Amplitude と PostHog の無料プランには機能フラグが含まれます。Umami には機能フラグがないため、必要な場合は別のツールで補います。"
+    },
+    "cmp:amplitude:row:error-tracking.note": {
+      "h": "198e2d2d125b",
+      "t": "Amplitude では、記録された訪問の中やグラフでエラーを確認できます。PostHog には専用のエラートラッカーがあり、月100,000件まで無料です。Umami では、エラー収集を有効にすると、エラーが課題ごとにまとめられ、解決済みまたは無視としてマークできます。"
+    },
+    "cmp:amplitude:row:replay-masking.note": {
+      "h": "ea627e1b00cc",
+      "t": "**Umami は、デフォルトでフォーム フィールドをすべてマスクします。** 厳格レベルでは、ページ テキストもすべてマスクします。"
+    },
+    "cmp:amplitude:row:self-hosting.note": {
+      "h": "003cc079578a",
+      "t": "PostHog には、サポートなしで自社運用できる無料版があります。多くの企業にはホスト版を推奨しています。Umami は自社運用なら無料で、開発元によるとホスト版とセルフホスト版で分析機能に違いはありません。"
+    },
+    "cmp:amplitude:row:source-code.note": {
+      "h": "9aa8e8bb485d",
+      "t": "Amplitude のサービスはクローズドですが、トラッキングコードは公開されています。PostHog の大半は MIT ライセンスで提供され、Enterprise 機能には別の有料ライセンスが適用されます。Umami のプラットフォーム全体は MIT ライセンスです。"
+    },
+    "cmp:amplitude:fb[0].love": {
+      "h": "d4213c7e9e79",
+      "t": "あるチームは**手厚い無料プラン**を理由に Amplitude を選び、シンプルなインターフェースを気に入って使い続けています。"
+    },
+    "cmp:amplitude:fb[0].miss": {
+      "h": "f2fa0e2d2441",
+      "t": "ある人は、**役立つグラフを作るのに何日もかかった**と話しています。"
+    },
+    "cmp:amplitude:fb[0].q[0].text": {
+      "h": "c5c06e1a3612",
+      "t": "手厚い無料プランが気に入って使い始め、シンプルな UX が気に入って使い続けています。"
+    },
+    "cmp:amplitude:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "cmp:amplitude:fb[0].q[1].text": {
+      "h": "1df8de8e4d12",
+      "t": "プロダクトの開発を進める代わりに、役立つグラフを作ろうとして Amplitude に何日も費やした"
+    },
+    "cmp:amplitude:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021年"
+    },
+    "cmp:amplitude:fb[1].love": {
+      "h": "2d0a5b759716",
+      "t": "ある人は PostHog の**手厚い無料プラン**を気に入っています。別の人は、データについて質問したときの回答の分かりやすさを評価しています。"
+    },
+    "cmp:amplitude:fb[1].miss": {
+      "h": "e741d7189af2",
+      "t": "ほとんどすべてのWeb製品でPostHogを使っている人でも、小規模なサイトには**機能が多すぎる**と感じています。"
+    },
+    "cmp:amplitude:fb[1].q[0].text": {
+      "h": "2a8dc3a46c42",
+      "t": "製品について質問したり、データを切り分けて分析したりできます。イベントの中から必要な情報を見つけるのがとても得意です。"
+    },
+    "cmp:amplitude:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "cmp:amplitude:fb[1].q[1].text": {
+      "h": "a762ad5f54d2",
+      "t": "今のPostHogはとても気に入っています。無料枠が充実していて、スタートアップ向けの奨学金制度も手厚いからです。"
+    },
+    "cmp:amplitude:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:amplitude:fb[1].q[2].text": {
+      "h": "cbb274e2300d",
+      "t": "PostHogは大好きで、ほとんどすべてのWeb資産や製品で使っています。ただ、多くの用途には機能が多すぎます。特に小規模な個人プロジェクト、Webサイト、アプリではそう感じます。"
+    },
+    "cmp:amplitude:fb[1].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:amplitude:qa[0][0]": {
+      "h": "2c1f0264be8f",
+      "t": "PostHogは本当に無料ですか？"
+    },
+    "cmp:amplitude:qa[0][1]": {
+      "h": "fdf6880ce755",
+      "t": "**はい、カード登録なしで月間最大 1 million 件のイベントを利用できます。** カードを登録しない場合、上限に達するとデータ収集が停止し、料金は発生しません。"
+    },
+    "cmp:amplitude:qa[0][2]": {
+      "h": "77810d8093ac",
+      "t": "PostHogの料金"
+    },
+    "cmp:amplitude:qa[1][0]": {
+      "h": "bc212cd0dbc5",
+      "t": "無料のホスティングプランはAmplitudeとPostHogのどちらが充実していますか？"
+    },
+    "cmp:amplitude:qa[1][1]": {
+      "h": "c87b1e33f862",
+      "t": "**イベント数とセッションリプレイではAmplitudeです。**PostHogは保存できるチャート数に上限を記載しておらず、エラー追跡機能もすべて含まれています。"
+    },
+    "cmp:amplitude:qa[1][2]": {
+      "h": "351a41c44317",
+      "t": "Amplitudeのプラン"
+    },
+    "cmp:amplitude:qa[2][0]": {
+      "h": "48e2ed0780e7",
+      "t": "AmplitudeのデータをPostHogにインポートできますか？"
+    },
+    "cmp:amplitude:qa[2][1]": {
+      "h": "b09a8ace8334",
+      "t": "**はい、イベントを一度に最大1年分インポートできます。**インポートの実行にはPostHogの有料プランが必要ですが、インポート自体は無料です。チャート、ダッシュボード、コホートは作り直す必要があります。"
+    },
+    "cmp:amplitude:qa[2][2]": {
+      "h": "b19e0ee6619e",
+      "t": "AmplitudeからPostHogへの移行"
+    },
+    "cmp:amplitude:qa[3][0]": {
+      "h": "47ca1a35f90d",
+      "t": "Umamiを自分のサーバーで無料運用できますか？"
+    },
+    "cmp:amplitude:qa[3][1]": {
+      "h": "4b6c31ff6f52",
+      "t": "**はい、同じ分析機能を使えます。**Umamiの開発元によると、セルフホストは常に無料です。ファネル、ジャーニー、リテンション、コホート、リプレイもセルフホスト版に含まれています。"
+    },
+    "cmp:amplitude:qa[3][2]": {
+      "h": "d6ee24606707",
+      "t": "Umamiのクラウド版とセルフホスト版の比較"
+    },
+    "cmp:amplitude:qa[4][0]": {
+      "h": "9c4db566f897",
+      "t": "PostHogを自分でホストできますか？"
+    },
+    "cmp:amplitude:qa[4][1]": {
+      "h": "dab3c0993e76",
+      "t": "**はい、無料で利用できますが、サポートはありません。**PostHogは、ほとんどの企業にホスティングサービスを推奨しています。"
+    },
+    "cmp:amplitude:qa[4][2]": {
+      "h": "dda42f9a554d",
+      "t": "PostHogをホストする前に知っておきたいこと"
+    },
+    "cmp:amplitude:qa[5][0]": {
+      "h": "b2262863ad30",
+      "t": "PostHogとUmamiでは、録画に含まれる個人情報を非表示にできますか？"
+    },
+    "cmp:amplitude:qa[5][1]": {
+      "h": "459fd6df2366",
+      "t": "**はい。どちらもテキストとフォーム フィールドを隠せます。** Amplitude には録音用のプライバシー設定もあります。"
+    },
+    "cmp:amplitude:qa[5][2]": {
+      "h": "accac8226051",
+      "t": "PostHogのリプレイに関するプライバシー設定"
+    },
+    "gr:alternatives/amplitude:Amplitude:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "過去のイベント、チャート、設定がこれらのツール間でどの程度移行できるかは、まだテストしていません。"
+    },
+    "gr:alternatives/amplitude:Amplitude:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:alternatives/amplitude:Umami:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "過去のイベント、チャート、設定がこれらのツール間でどの程度移行できるかは、まだテストしていません。"
+    },
+    "gr:alternatives/amplitude:Umami:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "alt:amplitude:cred[1].text": {
+      "h": "049375c0aee4",
+      "t": "Umami の画像：架空の家具店のサンプルデータ。"
+    },
+    "orig:amplitude:perf.summary": {
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud はトレンドレポートとリテンションレポートをそれぞれ約 1.8 秒で開きました。Amplitude ではそれぞれ約 3.3 秒かかりました。3 ステップのファネルは Amplitude で約 1.5 秒、PostHog Cloud で約 1.8 秒でした。"
+    },
+    "orig:amplitude:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "作業ごとに3ラウンドの中央値 · Mac · 2026年12月27日"
+    },
+    "orig:amplitude:perf.method": {
+      "h": "a6872b8fcbf1",
+      "t": "両サービスに、4,200 ユーザー分の捏造したイベント 16,060 件という同じデータを読み込みました。M4 Mac の Chrome 159 ブラウザーでログインした状態のまま、保存済みレポートのリンクをクリックし、期待される結果とチャートが表示されるまでの時間を計測しました。この時間にはネットワークとサーバーの処理も含まれています。接続速度はダウンロードが 763 Mbps、アップロードが 810 Mbps でした。時間には大きなばらつきがありました。PostHog のリテンションレポートの 1 つに 15 秒かかりました。その結果は保持し、3 回のうち中央の時間を使用しました。別のアプリが開いてしまったため、以前のセットを置き換えました。両セットとも同じ評価になりました。約 576 KB のローカルファイル転送が 1 回目と重なっていた可能性がありますが、遅かったレポートは 3 回目でした。"
+    },
+    "orig:amplitude:perf.limits": {
+      "h": "9ea3338ecaf7",
+      "t": "Linux 上で PostHog と Umami のセルフホスト版を計測しました。Store は PostHog Cloud に接続します。テストする Amplitude アカウントはありませんでした。"
+    },
+    "orig:amplitude:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "cmp:amplitude:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "作業ごとに3ラウンドの中央値 · Mac · 2026年12月27日"
+    },
+    "cmp:amplitude:trial.summary": {
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud はトレンドレポートとリテンションレポートをそれぞれ約 1.8 秒で開きました。Amplitude ではそれぞれ約 3.3 秒かかりました。3 ステップのファネルは Amplitude で約 1.5 秒、PostHog Cloud で約 1.8 秒でした。"
+    },
+    "cmp:amplitude:trial.method": {
+      "h": "d42dcc712ce8",
+      "t": "両サービスに、4,200 ユーザー分の捏造したイベント 16,060 件という同じデータを読み込みました。M4 Mac の Chrome 159 ブラウザーでログインした状態のまま、保存済みレポートのリンクをクリックし、期待される結果とチャートが表示されるまでの時間を計測しました。この時間にはネットワークとサーバーの処理も含まれています。接続速度はダウンロードが 763 Mbps、アップロードが 810 Mbps でした。時間には大きなばらつきがありました。PostHog のリテンションレポートの 1 つに 15 秒かかりました。その結果は保持し、3 回のうち中央の時間を使用しました。別のアプリが開いてしまったため、以前のセットを置き換えました。両セットとも同じ評価になりました。約 576 KB のローカルファイル転送が 1 回目と重なっていた可能性がありますが、遅かったレポートは 3 回目でした。どちらのサービスも保存済みの結果を再利用する場合があります。このテストを受けたのは Amplitude と PostHog Cloud のみです。セルフホスト版の PostHog と Umami は Linux 上で別途計測しました。"
+    },
+    "cmp:amplitude:trial.gn[PostHog]": {
+      "h": "4aef42267541",
+      "t": "この評価は PostHog Cloud と Amplitude の比較結果です。セルフホスト版のテストでは異なるレポートを使用しました。"
+    },
+    "cmp:amplitude:trial.gn[Amplitude]": {
+      "h": "b79dafc5a539",
+      "t": "ログインした状態で保存済みレポートを開きました。時間にはネットワークとサーバーの処理も含まれています。"
+    },
+    "cmp:amplitude:trial.gn[Umami]": {
+      "h": "273a6884dcd6",
+      "t": "Umami とセルフホスト版 PostHog の比較は、クラウドテストとは別に Linux 上で計測しました。"
+    },
+    "cmp:amplitude:add[0].scope": {
+      "h": "13fb39e56416",
+      "t": "3ラウンドの中央値待機時間 · 2026年12月26日"
+    },
+    "cmp:amplitude:add[0].summary": {
+      "h": "df4adbd0eccf",
+      "t": "**Umami はページ数を早く表示しましたが、サインアップファネルの完了を約91秒待ちました。** PostHog は同じファネルを1.2秒で開き直しました。登録中に人々がどこで離脱するか定期的に確認する場合はそれが重要です。\n\nPostHog は保存済み結果を再利用しました。Umami はファネルを再計算しました。架空ページビュー78,750件でセルフホスト版を計測しました。Amplitude はアカウントへのアクセスがなかったため計測できませんでした。"
+    },
+    "cmp:amplitude:add[0].method": {
+      "h": "554c803572fc",
+      "t": "PostHog ビルド91bf421c と Umami 3.5.1 を、仮想 CPU コア16基、メモリー61 GiB の1台のオフライン Linux サーバーで実行しました。Chromium 156 を目に見えるウィンドウなしで使いました。これらの結果はクラウドサービスを測るものではありません。\n\n90日間のページビュー表を開き、開始日を8回変更し、3ステップのサインアップファネルを開きました。表と8回の変更では Umami が速かったです。日付選択に費やした時間を除き、8回の待機を合計しました。Umami は画面上のファネル数値を丸めました。正確な合計はレポート応答で確認しました。\n\n第1テストでは、日付変更1回が両アプリとも1秒未満でした。そのため数える作業は2件のみでした。第2テストでは変更を8回選び、3作業すべてを再度計測しました。時間を見られない AI レビュアーが、Umami の表が準備できた後もタイマーがダウンロードアイコンを待っていたことに気付きました。すべての記録を再度確認し、完成したレポートで停止しました。\n\n各レポートについて新規計算も3件ずつ計測しました。PostHog は表に218 ms、8範囲に2.31秒、ファネルに296 msかかりました。Umami は426 ms、2.76秒、90.56秒かかりました。開いている PostHog レポートで Refresh をクリックし、Umami では新しいページを開いたため、Umami の時間のみにページ読み込みが含まれます。これらの別途確認は評価には数えません。"
+    },
+    "cmp:amplitude:add[0].gn[PostHog]": {
+      "h": "ddd5eb50fc5a",
+      "t": "セルフホスト版 PostHog を計測しました。Store は PostHog Cloud に接続します。"
+    },
+    "orig:amplitude:win.alt": {
+      "h": "3d5c7bf444e3",
+      "t": "Amplitude のファネルでは、サインアップした訪問者の 53.3% がアクティベーションに到達したことが示されています。"
+    }
+  }
+}

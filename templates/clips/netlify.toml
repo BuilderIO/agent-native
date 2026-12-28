@@ -1,8 +1,38 @@
 [build]
 ignore = "node ./scripts/netlify-ignore-build.mjs clips"
-command = "export DATABASE_URL=${NETLIFY_DATABASE_URL:-$DATABASE_URL} && if [ \"${agentNativePrebuiltBuild:-}\" = \"true\" ]; then export DATABASE_URL=\"${agentNativePrebuiltDatabaseUrl:?}\" BETTER_AUTH_SECRET=\"${agentNativePrebuiltAuthSecret:?}\"; fi && pnpm install && NITRO_PRESET=netlify pnpm --filter clips build && pnpm exec tsx templates/clips/jobs/emit-netlify-brain-export-cron.ts && if { [ \"${CONTEXT:-}\" = \"production\" ] || [ \"${AGENT_NATIVE_RUN_RELEASE_MIGRATIONS:-}\" = \"1\" ]; } && [ \"${agentNativePrebuiltBuild:-}\" != \"true\" ]; then pnpm --filter clips migrate:production; fi"
+command = "export DATABASE_URL=${NETLIFY_DATABASE_URL:-$DATABASE_URL} && if [ \"${agentNativePrebuiltBuild:-}\" = \"true\" ]; then export DATABASE_URL=\"${agentNativePrebuiltDatabaseUrl:?}\" BETTER_AUTH_SECRET=\"${agentNativePrebuiltAuthSecret:?}\"; fi && pnpm install && NITRO_PRESET=netlify pnpm --filter clips build && pnpm exec tsx templates/clips/jobs/emit-netlify-brain-export-cron.ts && pnpm exec tsx templates/clips/scripts/emit-netlify-recording-shell.ts && if { [ \"${CONTEXT:-}\" = \"production\" ] || [ \"${AGENT_NATIVE_RUN_RELEASE_MIGRATIONS:-}\" = \"1\" ]; } && [ \"${agentNativePrebuiltBuild:-}\" != \"true\" ]; then pnpm --filter clips migrate:production; fi"
 publish = "templates/clips/dist"
 functions = "templates/clips/.netlify/functions-internal"
+edge_functions = "templates/clips/netlify/edge-functions"
+
+# Serve the impersonal prerendered shell for /r/* directly from Netlify Edge
+# so opening a brand-new recording URL never waits on a cold SSR function.
+# Only /r/* is rewritten; /share/* and /embed/* stay on SSR for per-clip
+# public metadata, OG tags, password/expiry gates, and 404 handling.
+# /r/*.data never reaches this rule: a redirect splat only works at the end of a
+# path, so the recording-shell-data edge function answers it first.
+[[redirects]]
+from = "/r/*"
+to = "/_r-shell.html"
+status = 200
+force = true
+
+# Revalidate the static /r/* shell in the browser on every deploy so browsers
+# never keep stale HTML pointing at previous hashed chunks, while keeping the
+# same privacy and media capture headers as SSR responses.
+[[headers]]
+for = "/r/*"
+[headers.values]
+Cache-Control = "public, max-age=0, must-revalidate"
+Referrer-Policy = "no-referrer"
+Permissions-Policy = "camera=*, microphone=(self), display-capture=(self), geolocation=(), screen-wake-lock=()"
+
+[[headers]]
+for = "/_r-shell.html"
+[headers.values]
+Cache-Control = "public, max-age=0, must-revalidate"
+Referrer-Policy = "no-referrer"
+Permissions-Policy = "camera=*, microphone=(self), display-capture=(self), geolocation=(), screen-wake-lock=()"
 
 [build.environment]
 GA_MEASUREMENT_ID = "G-ESF7FYXGN9"
@@ -27,3 +57,6 @@ timeout = 75
 
 [functions.clips-brain-export-sweep-background]
 timeout = 120
+
+[functions.server-agent-background]
+timeout = 900

@@ -1,0 +1,524 @@
+{
+  "units": {
+    "rev:effectcraft:title": {
+      "h": "f00c0aad9dc6",
+      "t": "EffectCraft 评测：2027 年免费的 After Effects 替代软件"
+    },
+    "rev:effectcraft:edition": {
+      "h": "8ee482a9aadc",
+      "t": "2026 年 12 月 · 我们测试了项目文件和导出。网页版本 0.26.0 可通过 Get 安装，Mac 命令行工具 0.27.0 可提供更多导出选项"
+    },
+    "rev:effectcraft:choice": {
+      "h": "ed08e203c1cf",
+      "t": "一款免费开源的 Adobe After Effects 替代品"
+    },
+    "rev:effectcraft:reason": {
+      "h": "0e67585aca10",
+      "t": "EffectCraft 提供图层、关键帧和图形编辑器，使用方式很像 After Effects。你的插件无法一并带过来。"
+    },
+    "rev:effectcraft:headline": {
+      "h": "c362a46d2d06",
+      "t": "After Effects 的操作习惯能沿用多少？"
+    },
+    "rev:effectcraft:body": {
+      "h": "2fa7fce2edcb",
+      "t": "**上手会很熟悉。** 图层及其时间轴位于画面下方，Graph Editor 也在那里打开，布局和 After Effects 一样。"
+    },
+    "rev:effectcraft:result": {
+      "h": "2db2e975eea8",
+      "t": "**它适合制作动态标题和多层图形**，可以通过关键帧控制每个图层的时机。"
+    },
+    "rev:effectcraft:snag": {
+      "h": "282c7fa5e1cd",
+      "t": "**长渲染需要大量内存。** 没有显卡时，一段 1 分钟的影片峰值占用约 8 GB，在 8 GB 的笔记本上几乎没有空间留给其他应用。"
+    },
+    "rev:effectcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:effectcraft:tradeoff": {
+      "h": "10effa68878b",
+      "t": "**大多数动态图形所需的工具都齐备**，包括跟踪、抠像、3D 摄像机、表达式和数百种效果。\n\n**但它无法运行你收集的插件或 .ffx 预设。** 如果你标志性的风格依赖其中某项，就得手动重新制作。"
+    },
+    "rev:effectcraft:takeaway": {
+      "h": "45c5a176c837",
+      "t": "**如果您为自己的频道或公司制作图形，而且订阅费用让您困扰，可以选择 EffectCraft。** 如果客户会把项目发给您、您的风格依赖付费插件，或者延迟交付会让您失去客户，请继续使用 After Effects。\n\n项目无法安全地转回 After Effects。EffectCraft 的开发者称它仍处于 alpha 阶段，目前不建议用于客户项目。"
+    },
+    "rev:effectcraft:feedback": {
+      "h": "1ea277c3805d",
+      "t": "有位用户在一台无法运行较新版本 After Effects 的旧款 Mac 上使用 EffectCraft。另一位用户表示，使用显卡渲染时，每一帧都会占用更多视频内存。"
+    },
+    "rev:effectcraft:desc": {
+      "h": "b96f7f67fc11",
+      "t": "EffectCraft 免费提供图层、关键帧和图表编辑器。看看它处理标题和透明背景导出的效果。"
+    },
+    "rev:effectcraft:v.intro": {
+      "h": "1b9e7a5416a8",
+      "t": "客户想改动你去年制作的动画标题中的一个词。那时如果你已经改用 EffectCraft，**旧项目和明天就要交付的视频该怎么办？**"
+    },
+    "rev:effectcraft:v.good[0]": {
+      "h": "0abf1fad152a",
+      "t": "**你可以调整标题的运动方式。** Easy Ease 和图形编辑器可让你调整图层加速和减速的节奏。"
+    },
+    "rev:effectcraft:v.good[1]": {
+      "h": "4ff52c298d89",
+      "t": "**在无法使用 After Effects 的情况下，您可以试试它。** 它可在浏览器中打开，也能在 Linux 上运行，不过有位 Linux 用户表示，每次拖动都要等很久。另一位用户则是因为自己的 macOS 版本太旧，无法运行最新版 After Effects，才改用它。"
+    },
+    "rev:effectcraft:v.good[2]": {
+      "h": "76bb61878aec",
+      "t": "**标题可以保留透明背景。**命令行导出的 ProRes 4444 可以在另一片段之上保持透明，不过我们在“获取”所安装的版本中尚未尝试。"
+    },
+    "rev:effectcraft:v.bad[0]": {
+      "h": "fc09fcd6b6dc",
+      "t": "**MP4 导出失败。** 在 Get 安装的版本里，我们每次尝试 H.264 导出都失败；ProRes 可以用，只是文件大得多。"
+    },
+    "rev:effectcraft:v.bad[1]": {
+      "h": "a0649cde7dc2",
+      "t": "**你的 After Effects 项目无法干净迁移。**在我们的项目中，重新链接素材和保存要么丢弃了视频图层，要么让颜色条在 After Effects 中留存，且 After Effects 插件和 .ffx 预设无法使用。"
+    },
+    "rev:effectcraft:v.bad[2]": {
+      "h": "cbbe80914aef",
+      "t": "**长时间渲染需要充足的显存。** 有用户在使用显卡渲染时，发现显存占用随着每一帧不断攀升。"
+    },
+    "rev:effectcraft:slides[0].alt": {
+      "h": "0c3fd987c16f",
+      "t": "在 EffectCraft 中打开的一部关于北极圈挪威的影片，左侧是发光效果的设置，雪地河流上方是标题，底部是图层"
+    },
+    "rev:effectcraft:method[0][0]": {
+      "h": "9312a55f2b27",
+      "t": "After Effects 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:effectcraft:method[1][0]": {
+      "h": "cb37f0c55a31",
+      "t": "评分仅涵盖打开项目这一项，我们使用了 Fortiche 的 py-aep 集合中的 16 个小型项目，并将 40 个合成与其已发布的数据进行了比较。"
+    },
+    "rev:effectcraft:method[2][0]": {
+      "h": "c0f9da4242a8",
+      "t": "另外，我们还用公开的视频片段在 After Effects 中创建了 20 个不同的项目。这些不是从其他人那里下载的项目。"
+    },
+    "rev:effectcraft:method[3][0]": {
+      "h": "26d91618b749",
+      "t": "在 EffectCraft 网页版 (0.26.0) 中，我们制作的项目里的视频都没有显示，直到我们重新选择了每个片段。"
+    },
+    "rev:effectcraft:method[4][0]": {
+      "h": "96f34b50c9b6",
+      "t": "进行文件检查时，我们在 EffectCraft 网页版 (0.26.0) 中打开每个项目，重新选择缺失的片段，编辑一个标题并移动一个关键帧。我们保存每个项目，然后在 EffectCraft 中重新打开。"
+    },
+    "rev:effectcraft:method[5][0]": {
+      "h": "f60ffa8c86d4",
+      "t": "如果视频图层缺失，项目就算失败。我们在 After Effects 中打开了 20 份已保存副本中的 13 份，其中包括一份丢失了视频图层的副本。"
+    },
+    "rev:effectcraft:method[6][0]": {
+      "h": "e230fab8ba58",
+      "t": "另外七份没有在 After Effects 中打开，因为它们在 EffectCraft 中已经丢失了视频图层。其余 13 份中的标题和移动过的关键帧都仍可编辑。"
+    },
+    "rev:effectcraft:method[7][0]": {
+      "h": "ae3d1ae40d70",
+      "t": "我们用两个不知道文件对应关系的 AI 模型，对保留视频图层的 12 个项目进行画面对比。两个模型都判定这 12 个项目不匹配。"
+    },
+    "rev:effectcraft:method[8][0]": {
+      "h": "0f6e2b4f6a73",
+      "t": "我们先从单独的文件夹中打开已保存的副本。随后又从原项目所在的文件夹中打开这 12 份副本，让片段留在原项目预期的位置。"
+    },
+    "rev:effectcraft:method[9][0]": {
+      "h": "f6532cef9b9d",
+      "t": "After Effects 显示的仍是彩条。另一次检查中，After Effects 打开了一个简单的练习项目，移动过的关键帧仍可编辑。"
+    },
+    "rev:effectcraft:method[10][0]": {
+      "h": "de190d342c51",
+      "t": "那个项目不在这 20 个项目之中。我们将同样的 20 个项目跑了两遍。"
+    },
+    "rev:effectcraft:method[11][0]": {
+      "h": "52447f6d0c01",
+      "t": "这个数量来自第一遍测试，当时我们重新选择了缺失的片段。看到结果后，我们又跑了一遍，没有重新选择缺失的片段。"
+    },
+    "rev:effectcraft:method[12][0]": {
+      "h": "a48e0b3c19d8",
+      "t": "我们根据 EffectCraft 的文档和源代码核对了它的功能。在 M4 Mac mini 上，我们测试了网页版 (0.26.0) 的 H.264 导出：在 macOS 26.6.2 上手动测试一次，在 27.0.1 上通过脚本测试两次。"
+    },
+    "rev:effectcraft:method[13][0]": {
+      "h": "0ba78dbd829a",
+      "t": "我们用 0.27.0 的 Mac 命令行工具导出了一段三秒的 ProRes 4444 标题。我们在 FFmpeg 中把一帧叠加在一段视频上检查。半透明的条下方能透出背景, 清晰区域保持不变。用这个工具在 CPU 上渲染一部一分钟的 1080p 影片, 内存峰值用量约为 8 GB。我们还没有测量桌面应用中的 GPU 渲染。"
+    },
+    "rev:effectcraft:method[14][0]": {
+      "h": "8ae849f7b3ac",
+      "t": "我们比较了网页版 (0.26.0) 中的 Arial 标题。After Effects 副本会遗漏的内容列表展示在 0.27.0 中，标题叠加视频的效果展示在 0.26.0 中。"
+    },
+    "rev:effectcraft:cred[0].text": {
+      "h": "5c411e9400f0",
+      "t": "After Effects 图表显示的是条形的大小，而不是速度。"
+    },
+    "rev:effectcraft:compat.heading": {
+      "h": "a7fe1c43f976",
+      "t": "EffectCraft 能与 After Effects 交换项目吗？"
+    },
+    "rev:effectcraft:compat.body": {
+      "h": "6a8df2a0d3f7",
+      "t": "**如果 After Effects 显示彩条，把片段放进和项目相同的文件夹可能有帮助。** 我们试的那个项目就是这样恢复视频的。\n\nArial 标题在 EffectCraft 里看起来可能比在 After Effects 里略宽，但保存的文件保留了 Arial。"
+    },
+    "rev:effectcraft:compat.evidence": {
+      "h": "115f27adba93",
+      "t": "查看 EffectCraft 能从 After Effects 项目中读取哪些内容"
+    },
+    "rev:effectcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "导入内容"
+    },
+    "rev:effectcraft:compat.table.takeaway": {
+      "h": "672ba400674e",
+      "t": "重新链接缺失片段并保存，导致我们全部 20 个项目的视频损坏；只改标题时不动缺失片段，视频就能保持完好。"
+    },
+    "rev:effectcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:effectcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期效果"
+    },
+    "rev:effectcraft:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "打开时有 13 个与原项目匹配（共 16 个）"
+    },
+    "rev:effectcraft:compat.table.row[0].c[1]": {
+      "h": "f491cc06b8bf",
+      "t": "全部 16 个项目都能打开，但没有一个使用外部素材。其中三个项目的嵌套合成、预览分辨率，或合成的大小和时长设置不同。"
+    },
+    "rev:effectcraft:compat.table.row[1].c[0]": {
+      "h": "4093d35c32c3",
+      "t": "20 项中有 0 项保持完整"
+    },
+    "rev:effectcraft:compat.table.row[1].c[1]": {
+      "h": "023d1263f8f5",
+      "t": "保存前必须重新选择缺失的片段。**我们 20 个项目中有八个在保存时丢失了视频图层。**"
+    },
+    "rev:effectcraft:compat.table.row[2].c[0]": {
+      "h": "4313794497c3",
+      "t": "12 个项目中没有一个显示视频"
+    },
+    "rev:effectcraft:compat.table.row[2].c[1]": {
+      "h": "aeff5fdca0ec",
+      "t": "在保留视频图层的 12 个项目中，After Effects 显示的是**色条，而不是视频**。"
+    },
+    "rev:effectcraft:compat.table.row[3].c[0]": {
+      "h": "75ec63744b00",
+      "t": "20 个项目中的视频都能显示"
+    },
+    "rev:effectcraft:compat.table.row[3].c[1]": {
+      "h": "ff207f7f90d0",
+      "t": "只要跳过重新链接，小的标题或关键帧修改就能保留素材完好。请在保存的副本能在 After Effects 中找到原始片段的电脑上打开它。"
+    },
+    "rev:effectcraft:story:back-to-after-effects.heading": {
+      "h": "e8a107d3c96a",
+      "t": "可以把项目发回 After Effects 吗？"
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
+      "h": "430fc638e5a2",
+      "t": "**如果里面含视频，最好不要这样做。**在我们的项目中，重新连接缺失片段并保存要么丢弃了视频图层，要么让 After Effects 显示颜色条。"
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
+      "h": "ca3f97f08ded",
+      "t": "**小幅修改标题会安全得多。** 当我们只修改了一个标题和一个关键帧，且不去动缺失的片段时，After Effects 依然能正常显示所有视频。"
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
+      "h": "e957ecb57ac7",
+      "t": "**导出前，EffectCraft 会列出副本将遗漏或更改的内容。** 对这部影片，它列出了 2 个效果和 12 个文本图层。"
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
+      "h": "9f419f3f1b5a",
+      "t": "如果客户要求交回原工程文件，还是留在 After Effects 里吧，因为它不需要这种转换就能直接打开自己的文件。"
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:effectcraft:story:easing.heading": {
+      "h": "e509622b9e6b",
+      "t": "我能控制标题加速和减速的方式吗？"
+    },
+    "rev:effectcraft:story:easing.b[0].t[0]": {
+      "h": "8aa2ac5476ff",
+      "t": "与 After Effects 一样，每个图层的时机由关键帧决定。**Graph Editor 让您可以塑造关键帧之间的速度。**"
+    },
+    "rev:effectcraft:story:easing.b[1].t[0]": {
+      "h": "b0422403cf0c",
+      "t": "曲线显示物体在每个时刻的移动速度。峰值表示速度最快，平坦的两端表示物体开始和停止移动。"
+    },
+    "rev:effectcraft:story:easing.b[2].t[0]": {
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease 无需编辑曲线即可柔化开头和结尾。这里还有 "
+    },
+    "rev:effectcraft:story:easing.b[2].t[1]": {
+      "h": "dded7da95de0",
+      "t": "运动模糊和 wiggle 等表达式"
+    },
+    "rev:effectcraft:story:easing.b[2].t[2]": {
+      "h": "416698cad83e",
+      "t": "，无需关键帧也能让图层动起来。"
+    },
+    "rev:effectcraft:story:easing.b[3].img[0].alt": {
+      "h": "1399b6f9e073",
+      "t": "EffectCraft 0.26.0 展示 Signal Sweep 动画，时间轴下方打开了 Speed 曲线和速度控制手柄"
+    },
+    "rev:effectcraft:story:easing.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:effectcraft:story:easing.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraft 支持的功能"
+    },
+    "rev:effectcraft:story:easing.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:effectcraft:story:three-d.heading": {
+      "h": "c6e60245bb69",
+      "t": "可以在 EffectCraft 中制作 3D 场景吗？"
+    },
+    "rev:effectcraft:story:three-d.b[0].t[0]": {
+      "h": "6ca95c25f6ab",
+      "t": "**支持，而且自带一个示例场景可供上手。** 标题立在平面面板之间，灯光会让它们全部投下阴影。摄像机、灯光和每个面板在时间轴上都有各自的行。"
+    },
+    "rev:effectcraft:story:three-d.b[1].t[0]": {
+      "h": "7beaadba0fb6",
+      "t": "我们只探索了示例场景，还没有从零做过 3D 场景。"
+    },
+    "rev:effectcraft:story:three-d.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:effectcraft:story:three-d.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraft 支持什么"
+    },
+    "rev:effectcraft:story:three-d.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:effectcraft:story:three-d.clip.alt": {
+      "h": "66b20a9d0c49",
+      "t": "EffectCraft 的 3D Showcase 示例，时间轴中列出了摄像机、灯光和卡片。标题文字为 Classic 3D，沿 X 轴倾斜十五度后再回正。"
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "可以在自己的视频上叠加标题吗？"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "9b55abe55f38",
+      "t": "**位于片段上方图层上的标题会显示在视频上层。**"
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "EffectCraft 支持的功能"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:effectcraft:qa[0][0]": {
+      "h": "fa94a144e1ea",
+      "t": "EffectCraft 真的免费吗？"
+    },
+    "rev:effectcraft:qa[0][1]": {
+      "h": "a93a2694ef80",
+      "t": "**是的。** EffectCraft 是开源的。\n\n它的开发方称其为 alpha，暂时不建议用于客户项目或有工期的任务。"
+    },
+    "rev:effectcraft:qa[0][2]": {
+      "h": "c908845869b0",
+      "t": "EffectCraft 的许可证"
+    },
+    "rev:effectcraft:qa[1][0]": {
+      "h": "bd4ba3867dec",
+      "t": "EffectCraft 能在浏览器中运行吗？"
+    },
+    "rev:effectcraft:qa[1][1]": {
+      "h": "7123e8b8105d",
+      "t": "**是的。Get 安装的就是浏览器版。** 我们在那里每次尝试 H.264 MP4 导出都失败，ProRes 则可以正常导出。"
+    },
+    "rev:effectcraft:qa[1][2]": {
+      "h": "0b40b9281ccb",
+      "t": "关于浏览器版"
+    },
+    "rev:effectcraft:qa[2][0]": {
+      "h": "2f7290db994a",
+      "t": "我的 After Effects 表达式还能用吗？"
+    },
+    "rev:effectcraft:qa[2][1]": {
+      "h": "0ef1af72ed22",
+      "t": "**很多应该可以，但有些会弄坏图层。** EffectCraft 支持 wiggle 和 loopOut 等 JavaScript 表达式。\n\n一位评测者的第一个 wiggle 就弄坏了一个图层；EffectCraft 标记了问题，他们只好重写。"
+    },
+    "rev:effectcraft:qa[2][2]": {
+      "h": "ba94591c8442",
+      "t": "EffectCraft 支持什么"
+    },
+    "rev:effectcraft:qa[3][0]": {
+      "h": "863dfa20e4c8",
+      "t": "如何发现合成中的空白帧？"
+    },
+    "rev:effectcraft:qa[3][1]": {
+      "h": "86ceeed69bae",
+      "t": "**在 EffectCraft 中添加 Find gaps 模组。** 它会跳到工作区域内没有图层开启的帧，比来回拖动时间轴寻找一闪而过的黑屏更方便。\n\n它不会分析画面本身，因此可能找不到画面全黑或完全透明的图层。另一个模组 Find busy frames 会显示图层重叠过多的位置。"
+    },
+    "rev:effectcraft:qa[3][2]": {
+      "h": "d5c038e7fce2",
+      "t": "EffectCraft 模组"
+    },
+    "rev:effectcraft:note:open-aep": {
+      "h": "cf5c279164f6",
+      "t": "EffectCraft 可以读取 .aep 和 .aepx 项目，并会在打开项目前标出无法处理的内容。"
+    },
+    "rev:effectcraft:note:tracking": {
+      "h": "22fd05ffe4c1",
+      "t": "EffectCraft 可以将跟踪到的运动应用于图层。"
+    },
+    "rev:effectcraft:note:titles": {
+      "h": "2b7cb76bcb5d",
+      "t": "EffectCraft 可以在时间轴上为文本图层制作动画。"
+    },
+    "rev:effectcraft:note:easing": {
+      "h": "6d859693366f",
+      "t": "EffectCraft 提供 Easy Ease 和 Graph Editor，可用于调整运动速度。"
+    },
+    "rev:effectcraft:note:expressions": {
+      "h": "16aa64fab317",
+      "t": "EffectCraft 支持 wiggle 和 loopOut 等 JavaScript 表达式，不过一位评测者的第一个 wiggle 弄坏了一个图层，不得不重写。"
+    },
+    "rev:effectcraft:note:cameras": {
+      "h": "8bc8aa9156c8",
+      "t": "EffectCraft 为 3D 图层提供摄像机和灯光。"
+    },
+    "rev:effectcraft:note:keying": {
+      "h": "0b6726b88c49",
+      "t": "EffectCraft 内置绿幕抠像器。"
+    },
+    "rev:effectcraft:note:mp4": {
+      "h": "0744239f19e8",
+      "t": "在“获取”所安装的版本中，我们每次尝试 H.264 MP4 导出都失败。"
+    },
+    "rev:effectcraft:note:mattes": {
+      "h": "6509470e55db",
+      "t": "使用轨道遮罩控制另一图层中哪些部分显示出来。"
+    },
+    "rev:effectcraft:note:nesting": {
+      "h": "91942df08b69",
+      "t": "您可以将一个合成放入另一个合成中。"
+    },
+    "rev:effectcraft:note:motion-blur": {
+      "h": "1da29ea59a82",
+      "t": "EffectCraft 可以模糊运动中的图层。"
+    },
+    "rev:effectcraft:note:presets": {
+      "h": "1a22af13804d",
+      "t": "EffectCraft 自带 76 个预设，但无法加载 After Effects 的 .ffx 预设。"
+    },
+    "rev:effectcraft:note:plug-ins": {
+      "h": "e0e7c0d8a133",
+      "t": "EffectCraft 无法运行 After Effects 插件。请在 After Effects 中渲染镜头，再将其作为素材导入。"
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects 随 Adobe 订阅提供，您可以单独订阅，也可以与其他 Adobe 应用一起订阅。您无法一次性买断。当前价格请查看 Adobe 官方方案页面。"
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "查看所有 After Effects 替代应用"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "After Effects 中打开的一部关于挪威北极地区的电影，左侧显示效果控件，雪地河流上叠有标题，图层排列在底部"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "After Effects 中的日照时长图表，下方打开了 Graph Editor"
+    },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "两者都可以对位置、缩放、旋转和不透明度设置关键帧。"
+    },
+    "rev:effectcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:effectcraft:slides[1].alt": {
+      "h": "d80aa2aa22d1",
+      "t": "在 EffectCraft 中将虚构的 Harbor Nights 标题图层字号从 72px 放大到 92px。"
+    },
+    "rev:effectcraft:slides[1].clip.alt": {
+      "h": "d80aa2aa22d1",
+      "t": "在 EffectCraft 中将虚构的 Harbor Nights 标题图层字号从 72px 放大到 92px。"
+    },
+    "rev:effectcraft:perf": {
+      "h": "96d503c6ebb0",
+      "t": "**请预备 EffectCraft 渲染慢得多。**渲染耗时约为 After Effects 的十倍，而构建和逐步预览则较为接近。\n\n这些计时使用的是仅含图形的动画，含视频、文字或效果的项目表现可能不同。"
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
+      "h": "183b8faec48e",
+      "t": "EffectCraft 列出的 After Effects 工程副本将省略或更改的内容列表"
+    },
+    "orig:after-effects:perf.summary": {
+      "h": "14f9768ed222",
+      "t": "**用 EffectCraft 渲染时请做好长时间等待的准备。** 12 秒的 1080p 视频花了大约 91 秒，而 After Effects 不到 9 秒。\n\n预览速度的差距要小一些。准备 300 帧以实现流畅播放花了大约 13 秒，对比 After Effects 的 9 秒；以全分辨率显示 8 帧花了大约 3 秒，对比 1 秒。\n\n我们在 Chrome 中测试了 EffectCraft 网页版，使用的是一个由移动矩形组成的项目，因此包含视频、文字或特效的项目表现可能会有所不同。"
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "b8e3637e53ec",
+      "t": "使用一个 69 图层项目进行三项任务测试的中位耗时，每项三轮 · 2026 年 12 月 26 日"
+    },
+    "orig:after-effects:perf.method": {
+      "h": "423edd949c0d",
+      "t": "2026 年 12 月 26 日，我们在同一台配备 M4 芯片、16 GB 内存和 macOS 26.6.2 的 Mac 上，测试了 Adobe After Effects 27.0.1 和 Chrome 159.0.8154.113 中的 EffectCraft 网页版 0.26.0。每款应用各运行三轮，取中间值。两者打开同一个项目：包含 5 个合成共 69 个图层，内有 2,400 个移动、淡入淡出和相互混合的矩形，分辨率为 1,920 x 1,080 像素，帧率 25 fps。第一项任务是准备全部 300 帧以实现流畅播放，从开启 Cache Frames When Idle 开始计时，直到预览条停止变化。第二项任务是以全分辨率显示 8 帧并累加 8 次等待时间。第三项任务是以 ProRes 422 HQ 渲染 12 秒的 1080p 视频，从点击 Render 开始计时，直到视频文件生成完毕。两款应用在填充预览前都会等待，After Effects 为 2 秒（它允许的最小值），EffectCraft 为 1 秒，这些等待时间均计入第一项任务的耗时。每项任务为每款应用留出 0.1 秒而不做扣除，8 帧合计 0.8 秒，且仅当至少有一款应用耗时达到 1 秒或以上时，该任务才计入成绩。"
+    },
+    "orig:after-effects:perf.limits": {
+      "h": "cedf5499f30a",
+      "t": "我们只测试了一个由矩形组成的项目，其中没有模糊、文字、视频片段、图片、遮罩、3D 或特效，因此结果不能代表这些场景。我们测试的是 Chrome 中的 EffectCraft 网页版，而不是 Mac 原生应用。我们没有对比画质。After Effects 不会显示其视频编码方式，因此我们无法说明渲染耗时更长的原因。"
+    },
+    "orig:after-effects:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "我们的计时方法与每一轮数据"
+    },
+    "hl:effectcraft[0].text": {
+      "h": "c4a16d672246",
+      "t": "对于我们这些还在用旧版 macOS、跑不动新版 After Effects 的人来说，EffectCraft 简直是救星。"
+    },
+    "hl:effectcraft[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:effectcraft[1].text": {
+      "h": "f97aabf4c088",
+      "t": "使用 GPU 渲染时，每渲染一帧显存占用都在往上涨，而且不会释放。"
+    },
+    "hl:effectcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**要在其他视频编辑器中添加标题，请将其保存为 ProRes 4444**，这样背景会保持透明。"
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "在我们的标题中, 下方的视频透过一条半透明的条显示出来。我们从命令行导出, 并在 FFmpeg 中合并了片段。我们还没有在通过 Get 安装的版本中尝试这项功能。"
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "在 EffectCraft 中打开的一部关于北极挪威的影片。词语“北极挪威”在雪中的河流上方逐字出现，随后下方一行较小的文字渐渐显现，接着播放头回到开头。"
+    }
+  }
+}

@@ -1,0 +1,191 @@
+import { assert, expect, it, vi } from "vitest";
+
+import { DOCS_LOCALES } from "../components/docs-locale";
+import { reviews } from "../components/store-site/guides";
+import { alternatives } from "../components/store-site/store-alternatives-data";
+import { guideScore } from "../components/store-site/store-file-results";
+import {
+  appValues,
+  originalValues,
+  gradeCoverage,
+} from "../components/store-site/store-scoring";
+import { loader } from "../routes/apps.alternatives.$slug";
+import { comparisonBundleInput } from "./comparison-bundle.server";
+import { walkGuideData } from "./guides-i18n-walk";
+import * as bundles from "./guides-i18n.server";
+import { loadLocalizedReview } from "./localized-review.server";
+import { guideScores } from "./store-report.server";
+
+it("extracts the trials and speed explanations that each comparison uses", () => {
+  for (const guide of alternatives) {
+    const report = guideScores(guide);
+    const source = comparisonBundleInput(guide.slug);
+    expect(source.trial).toEqual(report.fieldwork?.trial);
+    expect(source.additionalTrials).toEqual(report.fieldwork?.additionalTrials);
+    const units = new Set<string>();
+    walkGuideData(source, (_id, en) => {
+      units.add(en);
+      return en;
+    });
+    const required = [
+      source.trial?.pairedGradeNotice,
+      ...[report.originalScores, ...report.rows].map(
+        (row) => row.performanceNote,
+      ),
+      ...[source.trial, ...(source.additionalTrials ?? [])].flatMap((trial) => [
+        trial?.method,
+        trial?.summary,
+        ...Object.values(trial?.gradeNotes ?? {}),
+      ]),
+    ].filter((text): text is string => Boolean(text?.trim()));
+    expect(required.filter((text) => !units.has(text))).toEqual([]);
+  }
+});
+
+it("requires a current local explanation for a grade borrowed from another comparison", async () => {
+  const slug = "lucidchart";
+  const locale = "de-DE";
+  const source = bundles.loadGuideI18n(locale, "comparison", slug);
+  assert(source);
+  const key = "cmp:lucidchart:speed[Excalidraw]";
+  const note = comparisonBundleInput(slug).speedNotes.Excalidraw;
+  assert(typeof note === "string" && note.length > 0);
+  const translated = "Der Test verglich Excalidraw mit tldraw.";
+  async function read(h: string) {
+    const spy = vi.spyOn(bundles, "loadGuideI18n").mockReturnValueOnce({
+      ...source,
+      [key]: { h, t: translated },
+    });
+    try {
+      const page = await loader({
+        params: { slug, locale },
+        request: new Request(
+          "https://www.agent-native.com/de-de/apps/alternatives/lucidchart/",
+        ),
+      });
+      assert("title" in page);
+      const row = page.scores?.find((item) => item.id === "excalidraw");
+      assert(row);
+      return { row, notes: page.translatedSpeedNotes };
+    } finally {
+      spy.mockRestore();
+    }
+  }
+  const visible = await read(bundles.sourceHash(note));
+  expect(visible.row.performance).toBe(100);
+  expect(visible.notes).toContain("Excalidraw: " + translated);
+  const hidden = await read("stale");
+  expect(hidden.row.performance).toBeNull();
+  expect(hidden.notes).not.toContain("Excalidraw: " + translated);
+});
+
+// oracle-change: Notion’s grades carry no note now that it was timed itself, so Arc’s apps do the job here.
+it("shares one translated explanation between the apps it covers", async () => {
+  const page = await loader({
+    params: { slug: "arc", locale: "de-DE" },
+    request: new Request(
+      "https://www.agent-native.com/de-de/apps/alternatives/arc/",
+    ),
+  });
+  assert("title" in page);
+  const shared = page.scores?.filter(
+    (row) => row.id === "zen" || row.id === "brave",
+  );
+  assert(shared?.length === 2);
+  const notes = shared.map((row) =>
+    "performanceNote" in row ? row.performanceNote : undefined,
+  );
+  const note = notes[0];
+  assert(typeof note === "string" && note.length > 0);
+  expect(notes[1]).toBe(note);
+  const lines = page.translatedSpeedNotes.filter((line) => line.includes(note));
+  expect(lines).toHaveLength(1);
+  expect(lines[0]).toContain("Zen");
+  expect(lines[0]).toContain("Brave");
+});
+
+it("resolves feature tables and keeps speed grades on translated reviews with current notes", async () => {
+  for (const review of reviews) {
+    const english = await loadLocalizedReview("en-us", review.id);
+    assert(english);
+    for (const locale of DOCS_LOCALES) {
+      if (locale === "en-US") continue;
+      const result = await loadLocalizedReview(locale.toLowerCase(), review.id);
+      assert(result);
+      const names = "featureNames" in result ? result.featureNames : undefined;
+      expect(names?.length ?? 0).toBeGreaterThan(0);
+      const table = gradeCoverage([
+        appValues(guideScore(result.score)),
+        originalValues(result.originalScores),
+      ]);
+      expect(table.shown[3]).toBe(
+        english.originalScores.performance !== null ||
+          english.score.performance !== null,
+      );
+      for (const key of ["score", "originalScores"] as const) {
+        const label = locale + "/" + review.id + "/" + key;
+        expect({ [label]: result[key].performance }).toEqual({
+          [label]: english[key].performance,
+        });
+        const source = english[key];
+        if (!("performanceNote" in source) || !source.performanceNote) continue;
+        const row = result[key];
+        const note = "performanceNote" in row ? row.performanceNote : undefined;
+        expect(note).toBeTruthy();
+        expect(note).not.toBe(source.performanceNote);
+      }
+    }
+  }
+}, 60000);
+
+it("hides a review speed grade when its comparison note is stale", async () => {
+  const load = bundles.loadGuideI18n;
+  const key = "cmp:google-photos:trial.gn[Immich]";
+  const spy = vi
+    .spyOn(bundles, "loadGuideI18n")
+    .mockImplementation((locale, kind, slug) => {
+      const bundle = load(locale, kind, slug);
+      return kind === "comparison" && slug === "google-photos"
+        ? { ...bundle, [key]: { h: "stale", t: "Veraltet" } }
+        : bundle;
+    });
+  try {
+    const page = await loadLocalizedReview("de-de", "immich");
+    assert(page);
+    expect(page.score.performance).toBeNull();
+    // oracle-change: Immich now uses the hosted photo test even when a stale translation hides its grade.
+    const english = await loadLocalizedReview("en-us", "immich");
+    assert(english);
+    expect(english.score.performance).toBeCloseTo(95.29146, 4);
+    expect(page.score).toMatchObject({
+      overallPerformance: english.score.performance,
+    });
+  } finally {
+    spy.mockRestore();
+  }
+});
+
+it("explains the separate Univer grade and links to the original test in each language", async () => {
+  for (const locale of DOCS_LOCALES) {
+    if (locale === "en-US") continue;
+    const segment = locale.toLowerCase();
+    const page = await loadLocalizedReview(segment, "univer");
+    assert(page && "translatedSpeedNotes" in page);
+    // oracle-change: Univer now has a Linux grade against GridCraft on its review.
+    expect(page.score.performance).toBeCloseTo(51.682795, 5);
+    expect(page.translatedSpeedNotes).toEqual([]);
+    assert("performanceNote" in page.score);
+    expect(page.score.performanceNote).toBeTruthy();
+    expect(page.score.performanceHref).toBe(
+      "/apps/alternatives/google-sheets/#performance",
+    );
+    expect(page.originalSpeedHref).toBe(
+      "/" + segment + "/apps/alternatives/excel/#performance",
+    );
+    const rendered = await loadLocalizedReview(segment, "hyperframes");
+    assert(rendered);
+    expect(rendered.score.performance).toBeCloseTo(60.08, 2);
+    assert("performanceNote" in rendered.score);
+    expect(rendered.score.performanceNote).toBeTruthy();
+  }
+});

@@ -1,0 +1,788 @@
+{
+  "units": {
+    "alt:omnigraffle:lead": {
+      "h": "daa525b6adaa",
+      "t": "OmniGraffleの無料代替アプリには、**すべての線を手作業で配置できる**ものと、ネットワークを自動でレイアウトできるものがありますか？"
+    },
+    "alt:omnigraffle:overview": {
+      "h": "a7bff0543d2a",
+      "t": "Excalidraw에서는 계정 없이도 게스트가 그림을 그릴 수 있지만 OmniGraffle 파일은 열 수 없습니다. Graphviz Online은 DOT 텍스트를 사용하며, OmniGraffle에서는 DOT 내보내기 기능을 찾지 못했습니다."
+    },
+    "alt:omnigraffle:orig.intro": {
+      "h": "c8408187efcf",
+      "t": "OmniGraffle은 **정확한 배치가 필요한 다이어그램과 도면**에 적합합니다. Apple 기기에서만 실행됩니다."
+    },
+    "alt:omnigraffle:orig.slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "OmniGraffle에서 가장자리에 눈금자가 표시된 크고 색상별로 구분된 프로세스 다이어그램"
+    },
+    "alt:omnigraffle:orig.slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "왼쪽에 캔버스 및 레이어 목록이 있는 OmniGraffle에서 그린 휴대폰 화면 3개"
+    },
+    "alt:omnigraffle:orig.slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "로고 옆에 단위, 축척, 격자, 자동 레이아웃 설정이 표시된 OmniGraffle 사이드 패널"
+    },
+    "alt:omnigraffle:orig.rev.intro": {
+      "h": "231a1acda812",
+      "t": "Mac 사용자가 **정밀도, 확장성, 완성도**를 중요하게 여긴다면 OmniGraffle을 선택하세요."
+    },
+    "alt:omnigraffle:orig.rev.good[0]": {
+      "h": "3122959cba0b",
+      "t": "**축척 도면과 레이어 기능이 기본 제공됩니다.** Omni에 따르면 캔버스에서 실제 도면 축척을 설정하고 라벨을 별도 레이어에 배치할 수 있습니다."
+    },
+    "alt:omnigraffle:orig.rev.good[1]": {
+      "h": "834cd42f57b8",
+      "t": "**자동 레이아웃을 적용한 뒤에도 직접 편집할 수 있습니다.** Omni에 따르면 Graphviz 엔진으로 복잡하게 얽힌 노드를 먼저 배치한 다음, 상자가 붐비는 연결 지점을 정리하도록 개별 상자를 드래그할 수 있습니다."
+    },
+    "alt:omnigraffle:orig.rev.good[2]": {
+      "h": "6cf69055cba2",
+      "t": "**사용자들은 완성도를 높이 평가합니다.** 한 사용자는 직접 배치한 다이어그램을 그릴 때 지금까지 써 본 앱 중 가장 좋아한다고 했고, 다른 사용자는 macOS를 떠난 지 몇 년이 지난 뒤에도 OmniGraffle이 그립다고 했습니다."
+    },
+    "alt:omnigraffle:orig.rev.bad[0]": {
+      "h": "1d056416b8c3",
+      "t": "**Apple 기기에서만 사용할 수 있습니다.** OmniGraffle은 Mac, iPhone, iPad에서만 실행되므로 Windows를 사용하는 동료에게는 Pro에서 내보낸 이미지, PDF 또는 이전 Visio 파일을 보내야 합니다."
+    },
+    "alt:omnigraffle:orig.rev.bad[1]": {
+      "h": "e2730bda4b7b",
+      "t": "**주요 내보내기 기능은 Pro 요금제에서만 사용할 수 있습니다.** SVG 내보내기, Visio 지원, 표, 프레젠테이션 모드는 모두 Pro가 필요하며, Mac 일회성 구매 가격에 $100이 추가됩니다."
+    },
+    "alt:omnigraffle:orig.rev.bad[2]": {
+      "h": "130c214aedb1",
+      "t": "**일회성 구매는 Mac과 iPad 앱이 별도입니다.** Mac 앱을 일회성으로 구매해도 iPhone 및 iPad 앱은 포함되지 않습니다."
+    },
+    "alt:omnigraffle:orig.rev.q[0].text": {
+      "h": "32206c9cad0f",
+      "t": "다이어그램을 직접 배치해야 할 때는 지금까지 써 본 앱 중 가장 좋아요"
+    },
+    "alt:omnigraffle:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:omnigraffle:orig.rev.q[1].text": {
+      "h": "47b2c436556d",
+      "t": "Draw.io도 괜찮지만 Omni는 유독 완성도가 뛰어났어요."
+    },
+    "alt:omnigraffle:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:omnigraffle:orig.rev.q[2].text": {
+      "h": "0939daaaf1b8",
+      "t": "하지만 Mac 전용 데스크톱 앱이라 개인 프로젝트에만 쓰게 되고, 회사에서는 제대로 활용할 수 없어요."
+    },
+    "alt:omnigraffle:orig.rev.q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:omnigraffle:orig.rev.q[3].text": {
+      "h": "ab7ed7524a11",
+      "t": "크로스 플랫폼 앱도 아닌데 draw.io보다 $150-$250 더 낼 만큼 좋다고 느껴지진 않아요."
+    },
+    "alt:omnigraffle:orig.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:omnigraffle:orig.rev.link": {
+      "h": "e6c3bf6f2111",
+      "t": "OmniGraffle 방문하기"
+    },
+    "alt:omnigraffle:orig.rev.qa[0].q": {
+      "h": "92e49e1a91b0",
+      "t": "OmniGraffle 라이선스 하나로 Mac과 iPad에서 모두 사용할 수 있나요?"
+    },
+    "alt:omnigraffle:orig.rev.qa[0].a": {
+      "h": "b6d48329f5df",
+      "t": "결제 방식에 따라 다릅니다. 연간 $129.99 구독에는 Mac, iPhone, iPad가 포함됩니다. 일회성으로 구매하면 Mac 앱과 iPhone 및 iPad 앱을 각각 구매해야 합니다."
+    },
+    "alt:omnigraffle:orig.rev.qa[0].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "OmniGraffle 가격"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].q": {
+      "h": "563f6ada57bb",
+      "t": "오래된 Mac에서도 OmniGraffle을 실행할 수 있나요?"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].a": {
+      "h": "95c7be72c54e",
+      "t": "Mac에서는 macOS 14 이상, iPhone이나 iPad에서는 버전 16 이상이 필요하다. Omni Group은 14일 무료 체험을 제공한다."
+    },
+    "alt:omnigraffle:orig.rev.qa[1].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "OmniGraffle 가격"
+    },
+    "alt:omnigraffle:orig.rev.qa[1].sources[1]": {
+      "h": "8070c3e5a70d",
+      "t": "OmniGraffle"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].q": {
+      "h": "7d15927e2280",
+      "t": "OmniGraffle이 마음에 들지 않으면 환불받을 수 있나요?"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].a": {
+      "h": "c97bd38bc84f",
+      "t": "네. Omni Group에서 일회성 구매한 경우 30일 이내에 환불받을 수 있습니다. 환불 안내는 가격 페이지에 있습니다. 구독은 다릅니다. Omni 지원 페이지에 따르면 구독료는 환불되지 않습니다."
+    },
+    "alt:omnigraffle:orig.rev.qa[2].sources[0]": {
+      "h": "0f2947f6762e",
+      "t": "OmniGraffle 가격"
+    },
+    "alt:omnigraffle:orig.rev.qa[2].sources[1]": {
+      "h": "ce67e658563e",
+      "t": "Omni 환불 정책"
+    },
+    "alt:omnigraffle:app:excalidraw.intro": {
+      "h": "d24b6ffe02d2",
+      "t": "Excalidraw는 동료들과 함께 스케치할 수 있는 무료 화이트보드입니다. 동료들은 **계정을 만들지 않고 브라우저에서 참여할 수 있습니다**."
+    },
+    "alt:omnigraffle:app:excalidraw.slides[0].alt": {
+      "h": "c17b522a4a40",
+      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+    },
+    "alt:omnigraffle:app:excalidraw.slides[0].clip.alt": {
+      "h": "c17b522a4a40",
+      "t": "Mermaid로 만든 순서도에서 Request access 상자가 아래로 이동하고 No 화살표도 따라 이동합니다. Undo를 실행하면 상자가 원래 위치로 돌아갑니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.intro": {
+      "h": "a53890c4d8a1",
+      "t": "Excalidraw는 OmniGraffle의 정밀함과 완성도 대신 가입 없이 바로 시작할 수 있는 크로스 플랫폼 협업 기능을 제공합니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[0]": {
+      "h": "dc3c6aa5a355",
+      "t": "**계정 없이도 게스트가 그림을 그릴 수 있습니다.** Excalidraw의 무료 요금제에는 종단 간 암호화된 실시간 협업이 포함됩니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[1]": {
+      "h": "0911424c1b82",
+      "t": "**편집해도 순서도가 연결된 상태로 유지됩니다.** 상자를 새 행으로 옮기면 연결된 화살표도 깔끔하게 따라옵니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.good[2]": {
+      "h": "281ebffb2e3f",
+      "t": "**SVG를 무료로 내보낼 수 있습니다.** 무료 메뉴에서 SVG와 PNG를 모두 내보낼 수 있습니다. OmniGraffle에서는 SVG 내보내기가 Pro 전용입니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[0]": {
+      "h": "57f7c83b0866",
+      "t": "**축척 도면 기능이나 전문적인 완성도는 기대하기 어렵습니다.** 평면도를 그릴 때 필요한 눈금자나 실제 단위가 없으며, 한 사용자는 손으로 그린 듯한 모양이 고객에게 보여 주는 다이어그램에는 전문성이 떨어져 보인다고 지적했습니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[1]": {
+      "h": "d55917223d36",
+      "t": "**기존 OmniGraffle 그림은 넘어오지 않습니다.** Excalidraw는 OmniGraffle 파일을 열 수 없으며, 내보낸 SVG는 편집할 수 없는 하나의 평면 사진으로 도착할 수 있습니다(저희 파일이 그랬습니다)."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.bad[2]": {
+      "h": "201f01b76c3d",
+      "t": "**여러 도면을 관리하기가 번거롭습니다.** 무료 편집기는 브라우저 저장 공간에 도면 하나를 보관하므로 브라우저 데이터를 지우면 도면이 사라질 수 있습니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[0].text": {
+      "h": "25d3149ec3b4",
+      "t": "draw.io 같은 앱만큼 기능이 많지는 않지만, 간단한 다이어그램을 그릴 때는 도구가 적고 기본 색상도 마음에 들어요…"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[1].text": {
+      "h": "17507e468d6e",
+      "t": "저는 여러 디지털 보드를 번갈아 쓰는 편인데, 빠르게 쓰기에는 Excalidraw를 자주 선택합니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[1].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[2].text": {
+      "h": "9e1a29021a2f",
+      "t": "네, 한동안 Excalidraw를 썼는데 손으로 그린 듯한 모양이 신기한 느낌이 사라지고 나니 정말 기본적인 그리기 프로그램이더라고요."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[3].text": {
+      "h": "9eb09db14953",
+      "t": "Excalidraw에서 여러 장면을 더 쉽게 관리할 수 있었다면 좋았을 것 같아요."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].q": {
+      "h": "c4a414fb268b",
+      "t": "Excalidraw에서 만든 도형을 저장해 두고 다시 사용할 수 있나요?"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].a": {
+      "h": "90df5ed194e0",
+      "t": "네. Excalidraw에서는 도형 그룹을 라이브러리에 저장해 다른 그림에서 다시 사용할 수 있습니다. 무료 요금제에서는 브라우저에 저장됩니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw 요금제"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "86bf690d97a4",
+      "t": "Excalidraw 도형 라이브러리"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].q": {
+      "h": "a24ac161f8e0",
+      "t": "Excalidraw에서 선을 곧게 만들 수 있나요?"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].a": {
+      "h": "cf075ca67b14",
+      "t": "네. 도형을 선택하고 가장 반듯한 선 스타일을 선택한 다음, 텍스트에는 기본 글꼴을 선택하세요."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw 프로젝트 페이지"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].q": {
+      "h": "b71c7a5d649c",
+      "t": "Excalidraw 그림을 보기 전용으로 공유하려면 어떻게 하나요?"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].a": {
+      "h": "5fb0950d140f",
+      "t": "Excalidraw에 따르면 실시간 세션은 종단 간 암호화됩니다. 결과만 확인하면 되는 사람을 위한 읽기 전용 링크도 제공한다고 안내합니다."
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw의 프로젝트 페이지"
+    },
+    "alt:omnigraffle:app:excalidraw.rev.qa[2].sources[1]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw 요금제"
+    },
+    "alt:omnigraffle:app:graphviz.intro": {
+      "h": "9496652514fc",
+      "t": "Graphviz Online은 **연결 목록을 바탕으로 네트워크를 무료로 배치합니다**. 텍스트로 설명할 수 있는 다이어그램에 적합하며, 특히 이미 스프레드시트가 있다면 편리합니다."
+    },
+    "alt:omnigraffle:app:graphviz.slides[0].alt": {
+      "h": "a8b942d410af",
+      "t": "두 프로세스가 연결된 예시 다이어그램이 표시된 Graphviz Online. 다이어그램이 오른쪽 아래로 이동했다가 다시 돌아옵니다. 이어 첫 번째 그룹의 레이블이 텍스트와 그림에서 process #1에서 process #1 revised로 바뀌었다가 다시 원래대로 돌아옵니다."
+    },
+    "alt:omnigraffle:app:graphviz.slides[0].clip.alt": {
+      "h": "a8b942d410af",
+      "t": "두 프로세스가 연결된 예시 다이어그램이 표시된 Graphviz Online. 다이어그램이 오른쪽 아래로 이동했다가 다시 돌아옵니다. 이어 첫 번째 그룹의 레이블이 텍스트와 그림에서 process #1에서 process #1 revised로 바뀌었다가 다시 원래대로 돌아옵니다."
+    },
+    "alt:omnigraffle:app:graphviz.slides[1].alt": {
+      "h": "d39a5a827868",
+      "t": "Graphviz Online에서 원형으로 배치된 공항 18곳과 공항 사이의 항공 노선을 나타내는 선"
+    },
+    "alt:omnigraffle:app:graphviz.slides[1].credit.text": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "alt:omnigraffle:app:graphviz.slides[2].alt": {
+      "h": "125b38c3b197",
+      "t": "Graphviz Online에서 같은 공항들을 느슨한 네트워크 형태로 배치해 서로 연결된 공항을 가까이 둔 모습"
+    },
+    "alt:omnigraffle:app:graphviz.slides[3].alt": {
+      "h": "e0d0700f1f93",
+      "t": "Graphviz Online에서 같은 공항들을 서로 닿지 않도록 간격을 두고 배치한 모습"
+    },
+    "alt:omnigraffle:app:graphviz.slides[4].alt": {
+      "h": "6b309331b400",
+      "t": "운항, 승무원, 승객 그룹이 표시된 Graphviz Online의 지연 항공편 계획"
+    },
+    "alt:omnigraffle:app:graphviz.rev.intro": {
+      "h": "f4b0e958c85d",
+      "t": "연결 관계를 일반 텍스트로 작성할 수 있다면, Graphviz Online에서 OmniGraffle과 같은 자동 레이아웃 엔진을 모든 브라우저에서 무료로 사용할 수 있습니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[0]": {
+      "h": "dfae0e47518e",
+      "t": "**레이아웃을 바꿔도 다시 그릴 필요가 없습니다.** 같은 DOT 연결 목록을 원형, 그룹형 네트워크, 넓게 펼친 그래프로 표시할 수 있습니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[1]": {
+      "h": "532eecc1f2ec",
+      "t": "**다른 도구에서 다이어그램을 만들 수도 있습니다.** 스프레드시트나 통계 프로그램으로 DOT 연결 목록을 작성해 Graphviz Online에 바로 붙여 넣을 수 있습니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.good[2]": {
+      "h": "3fa042a6db53",
+      "t": "**계정이나 Mac이 필요하지 않습니다.** OmniGraffle의 기반 레이아웃 엔진을 모든 브라우저에서 무료로 사용할 수 있습니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[0]": {
+      "h": "2fabc7b56072",
+      "t": "**상자나 레이블 하나만 살짝 옮길 수는 없습니다.** OmniGraffle과 달리 모든 세부 조정은 DOT 텍스트를 입력하거나 레이아웃 알고리즘을 바꿔서 해야 합니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[1]": {
+      "h": "bce993e2e3c9",
+      "t": "**선을 끌어서 치울 수 없습니다.** 흐름도에 긴 우회가 생길 수 있고, 제어 방법은 DOT 스타일링이나 레이아웃 전환뿐입니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.bad[2]": {
+      "h": "0aeb1cf416fb",
+      "t": "**매우 큰 네트워크는 브라우저에서 실패할 수 있습니다.** 한 사용자는 큰 다이어그램이 웹 편집기에서 실패했다고 보고했습니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "DOT를 사용하는 사람이라면 웹페이지에 바로 복사해 붙여 넣고 결과를 확인할 수 있다는 점이 늘 좋았습니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[1].text": {
+      "h": "069c4716172f",
+      "t": "저도 그래프를 빠르게 스케치할 때 이 도구를 씁니다"
+    },
+    "alt:omnigraffle:app:graphviz.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].q": {
+      "h": "ad2dd117fb7f",
+      "t": "스프레드시트로 Graphviz 지도를 만들 수 있나요?"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].a": {
+      "h": "0d59b26f5963",
+      "t": "네, 스프레드시트에서 연결 목록을 만들 수 있습니다. 두 열에는 연결된 장소를 적고 세 번째 열에는 \"London\" -> \"Rome\"처럼 연결 관계를 입력하세요. 여기에 digraph { … }를 씌우면 Graphviz Online에 붙여 넣을 수 있는 DOT 지도가 됩니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[0].sources[0]": {
+      "h": "1880457c0c6d",
+      "t": "Graphviz의 언어 설명"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].q": {
+      "h": "0080d5cb0128",
+      "t": "순서도에 Graphviz Online을 사용할 수 있나요?"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].a": {
+      "h": "b328fa5d2e8d",
+      "t": "네, 다만 저희가 만든 그림에서는 몇몇 선이 크게 돌아갔습니다. 사람들이 단계를 따라가야 할 때는 Excalidraw가 더 적합합니다."
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[1].sources[0]": {
+      "h": "2e0afc9d9399",
+      "t": "Graphviz Online"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].q": {
+      "h": "b5b214136ed7",
+      "t": "Graphviz Online에서 무엇을 공유하나요?"
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].a": {
+      "h": "621b97eef3b6",
+      "t": "페이지 주소에 다이어그램 전체가 포함될 수 있으며, Share를 누르면 링크를 줄이기 위해 외부 서비스 두 곳에 텍스트가 전송됩니다. 비공개 맵을 만들려면 주소와 DOT 파일을 팀 안에서만 보관하세요."
+    },
+    "alt:omnigraffle:app:graphviz.rev.qa[2].sources[0]": {
+      "h": "1155b29f28d0",
+      "t": "Graphviz Online 코드"
+    },
+    "alt:omnigraffle:compat.heading": {
+      "h": "2a0b731a4110",
+      "t": "OmniGraffle 그림을 계속 편집할 수 있나요?"
+    },
+    "alt:omnigraffle:compat.body": {
+      "h": "7f179ab1bd27",
+      "t": "**원본을 계속 편집할 수 있어야 한다면 OmniGraffle에서 옮기는 작업은 다시 그리는 것으로 보고, 완성된 PDF나 그림을 독자용으로 내보내세요.**"
+    },
+    "alt:omnigraffle:compat.evidence": {
+      "h": "95d2e04f236c",
+      "t": "Excalidraw의 마이그레이션 도구 계획"
+    },
+    "alt:omnigraffle:compat.table.takeaway": {
+      "h": "5bbc63995d30",
+      "t": "**그림을 계속 수정해야 한다면 OmniGraffle 파일을 보관하세요.** 옮기는 작업은 새로 그리는 것으로 생각하세요."
+    },
+    "alt:omnigraffle:compat.table.caption": {
+      "h": "a0714afa434c",
+      "t": "Graphviz Online은 OmniGraffle(.graffle) 파일을 직접 열 수 없으며, OmniGraffle은 DOT를 가져오기 형식으로만 표시합니다."
+    },
+    "alt:omnigraffle:compat.table.col[0]": {
+      "h": "1620f5db1ff8",
+      "t": "OmniGraffle 파일"
+    },
+    "alt:omnigraffle:compat.table.col[1]": {
+      "h": "eaff272723e9",
+      "t": "내보낸 그림 / DOT 목록"
+    },
+    "alt:omnigraffle:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 결과"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[0]": {
+      "h": "d9b725c7982c",
+      "t": "OmniGraffle 파일을 열 수 없음"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[1]": {
+      "h": "2055b6e8c2d9",
+      "t": "SVG는 하나의 평면 사진으로 열릴 수 있습니다"
+    },
+    "alt:omnigraffle:compat.table.row[0].c[2]": {
+      "h": "3eebd3a6af4f",
+      "t": "따로 편집하려는 도형은 **직접 다시 그려야 합니다**."
+    },
+    "alt:omnigraffle:compat.table.row[1].c[0]": {
+      "h": "d9b725c7982c",
+      "t": "OmniGraffle 파일을 열 수 없음"
+    },
+    "alt:omnigraffle:compat.table.row[1].c[1]": {
+      "h": "1bcb6e159fc6",
+      "t": "DOT 텍스트만 입력 가능"
+    },
+    "alt:omnigraffle:compat.table.row[1].c[2]": {
+      "h": "426e49e6dc8e",
+      "t": "Graphviz Online에서는 상자를 끌어 옮길 수 없으므로 DOT 텍스트를 편집하거나 레이아웃을 바꾸세요. OmniGraffle은 DOT 파일을 일부 가져올 수 있다고 안내하지만, **저희가 시험한 파일은 열리지 않았습니다.**"
+    },
+    "orig:omnigraffle:plans": {
+      "h": "ba3c0e34b721",
+      "t": "**Mac용 OmniGraffle을 한 번에 구매할 수 있습니다**. Standard는 $149.99, Pro는 $249.99입니다. 업그레이드에는 할인이 적용됩니다.\n\niPhone 및 iPad 앱은 별도이며, 일회성 구매 가격은 $59.99 또는 $119.99입니다. 구독료는 연간 $129.99이며 Mac, iPhone, iPad용 Pro가 포함됩니다.\n\n14일 무료 체험을 이용할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:omnigraffle:guideLink": {
+      "h": "094f20970b23",
+      "t": "OmniGraffle 대안 보기"
+    },
+    "orig:omnigraffle:win.alt": {
+      "h": "1c7a8f8c8453",
+      "t": "제작사가 보여 주는 OmniGraffle 화면으로, 큰 색상별 공정 다이어그램이 표시되어 있습니다"
+    },
+    "orig:omnigraffle:slides[0].alt": {
+      "h": "0e1eff41ca3c",
+      "t": "가장자리에 눈금자가 표시된 OmniGraffle의 큰 색상별 공정 다이어그램"
+    },
+    "orig:omnigraffle:slides[1].alt": {
+      "h": "38f74afdc9c7",
+      "t": "왼쪽에 캔버스와 레이어 목록이 있는 OmniGraffle 화면에 그려진 휴대폰 세 대"
+    },
+    "orig:omnigraffle:slides[2].alt": {
+      "h": "45d744b69ca9",
+      "t": "로고 옆에 단위, 배율, 격자, 자동 레이아웃 설정이 표시된 OmniGraffle 측면 패널"
+    },
+    "orig:omnigraffle:ch[0].fit": {
+      "h": "22cdd368ddb1",
+      "t": "정형화된 도형을 제공하며 어떤 컴퓨터에서나 쓸 수 있는 무료 앱을 찾는 경우"
+    },
+    "orig:omnigraffle:ch[1].fit": {
+      "h": "e9268445620c",
+      "t": "팀 전체가 함께 편집하는 정형 다이어그램을 만드는 경우"
+    },
+    "orig:omnigraffle:ch[2].fit": {
+      "h": "6f24b2e49e8a",
+      "t": "와이어프레임과 앱 디자인을 만드는 경우"
+    },
+    "cmp:omnigraffle:gridIntro": {
+      "h": "8daac10a1db0",
+      "t": "**축척에 맞춘 그림을 만들 때는 OmniGraffle을 사용하세요.** Excalidraw에서는 스케치를 직접 재배치할 수 있고, Graphviz Online에서는 레이아웃을 자동으로 처리합니다."
+    },
+    "cmp:omnigraffle:takeaway": {
+      "h": "54dc1ac594f4",
+      "t": "**간단한 순서도나 대략적인 와이어프레임을 만들거나 동료가 모두 Mac을 쓰지 않는다면 Excalidraw로 전환하세요.**\n\n**시스템, 경로, 가계도처럼 주로 연결 관계를 그리며 직접 입력해도 괜찮다면 Graphviz Online으로 전환하세요.**\n\n**축척에 맞춰 그리거나 여러 레이어에 걸쳐 정확하게 배치해야 한다면 OmniGraffle을 계속 사용하세요. 이 페이지의 다른 앱은 그런 작업에서 OmniGraffle에 미치지 못합니다.**"
+    },
+    "cmp:omnigraffle:method": {
+      "h": "a898deed3a7b",
+      "t": "OmniGraffle은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\nExcalidraw에서는 Mermaid 텍스트를 상자 세 개와 화살표 두 개로 변환했습니다. 다른 사람들이 OmniGraffle에서 만들고 공개적으로 공유한 OmniGraffle 파일 두 개와 SVG 하나도 시험했습니다. Excalidraw는 파일 두 개를 모두 열지 못했고, SVG는 하나의 평면 이미지로 표시됐습니다. Mac의 Chrome 159에서 Graphviz Online 웹 편집기(ecaf161a)를 로컬로 실행했습니다. 코드에서 입력한 텍스트를 DOT 파서로 보내는 것을 확인했고, Share가 다이어그램 텍스트를 외부 링크 단축 서비스 두 곳으로 전송하는지도 코드를 확인했습니다. 공개된 .graffle 파일 두 개의 전체 텍스트를 입력했으며, 두 파일 모두 첫 줄에서 구문 오류가 발생했습니다. DOT 다이어그램은 각 시도 전후에 정상적으로 작동했습니다. 도형 라이브러리를 포함한 Excalidraw의 미시험 기능은 설명서와 소스 코드를 참고했습니다. OmniGraffle에 대한 나머지 내용은 자체 페이지와 사용자들의 의견을 참고했습니다. 계정 없이 OmniGraffle에서 DOT 파일 하나를 열어 보려 했지만 열리지 않았습니다. 그림은 Omni Group에서 제공했으며 제작자가 직접 만든 다이어그램을 보여 줍니다. OmniGraffle은 Omni Group의 상표입니다. 경로 데이터는 Postgres Professional의 Airlines 데모 데이터베이스에서 가져왔습니다. 인용문에는 원문 게시물 링크가 있습니다."
+    },
+    "cmp:omnigraffle:row:place-shapes.note": {
+      "h": "8c6e177d6f0c",
+      "t": "Graphviz Online이 요소의 위치를 정합니다."
+    },
+    "cmp:omnigraffle:row:connectors.note": {
+      "h": "32f790df7e72",
+      "t": "OmniGraffle과 Excalidraw에서는 도형을 옮겨도 두 도형 사이의 선이 계속 연결되어 있습니다. Graphviz Online에서는 선을 직접 입력해야 하며 도형을 드래그할 수 없습니다."
+    },
+    "cmp:omnigraffle:row:scale.note": {
+      "h": "b2951685896e",
+      "t": "OmniGraffle에서는 실제 단위로 방이나 건물 전체를 설계할 수 있습니다."
+    },
+    "cmp:omnigraffle:row:arrange.note": {
+      "h": "be71b54af47d",
+      "t": "OmniGraffle과 Graphviz Online은 같은 레이아웃 엔진을 사용합니다. OmniGraffle에서는 결과를 손으로 조정할 수도 있습니다. Agent-Native 버전의 Excalidraw에서는 Tidy diagram 모드가 복잡하게 얽힌 순서도를 읽기 쉬운 행으로 정리하고 화살표 연결을 유지합니다."
+    },
+    "cmp:omnigraffle:row:layers.note": {
+      "h": "17dea8846441",
+      "t": "OmniGraffle에서는 각 레이어를 표시하거나 숨기고 잠글 수 있습니다."
+    },
+    "cmp:omnigraffle:row:canvases.note": {
+      "h": "092bd9365c00",
+      "t": "Excalidraw에서는 큰 캔버스 하나에 주제별 프레임을 배치하면 됩니다."
+    },
+    "cmp:omnigraffle:row:shape-sets.note": {
+      "h": "1b5b0adb200c",
+      "t": "OmniGraffle과 Excalidraw에는 다른 사람들이 만든 무료 세트가 있습니다."
+    },
+    "cmp:omnigraffle:row:pdf.note": {
+      "h": "4d16f5b38ac7",
+      "t": "Excalidraw에서 PDF로 내보내려면 Plus가 필요합니다."
+    },
+    "cmp:omnigraffle:row:present.note": {
+      "h": "38bcb59827e8",
+      "t": "OmniGraffle은 Pro가, Excalidraw는 Plus가 필요합니다. Agent-Native 버전의 Excalidraw에서는 Present frames 모드로 프레임을 차례로 볼 수 있습니다."
+    },
+    "cmp:omnigraffle:row:svg.note": {
+      "h": "89db751dde22",
+      "t": "이 기능을 사용하려면 OmniGraffle Pro가 필요합니다."
+    },
+    "cmp:omnigraffle:row:png.note": {
+      "h": "f789e3c88ab0",
+      "t": "세 도구 모두 어디에나 넣을 수 있는 그림을 만듭니다."
+    },
+    "cmp:omnigraffle:row:from-text.note": {
+      "h": "745078155881",
+      "t": "Graphviz Online은 DOT라는 언어를 읽고 Excalidraw는 Mermaid를 읽습니다. OmniGraffle은 DOT 파일을 열 수 있지만 언어의 일부만 이해합니다."
+    },
+    "cmp:omnigraffle:row:together.note": {
+      "h": "c2cc7fb7cebf",
+      "t": "OmniGraffle 페이지에는 이 기능이 안내되어 있지 않으며, 한 전 사용자는 이를 떠난 이유로 꼽았습니다."
+    },
+    "cmp:omnigraffle:row:visio.note": {
+      "h": "89db751dde22",
+      "t": "이 기능을 사용하려면 OmniGraffle Pro가 필요합니다."
+    },
+    "cmp:omnigraffle:row:automate.note": {
+      "h": "b2937e8c7e9c",
+      "t": "OmniGraffle 스크립트를 사용하려면 Pro가 필요합니다. 나머지 두 앱에는 자체 스크립트가 없지만, 어떤 프로그램으로든 파일을 만들 수 있습니다."
+    },
+    "cmp:omnigraffle:row:offline.note": {
+      "h": "fca46ef964e4",
+      "t": "Excalidraw 제작진은 웹 앱을 오프라인에서도 사용할 수 있다고 안내합니다. DOT 파일을 오프라인에서 다루려면 Graphviz에서 제공하는 별도의 무료 프로그램을 사용할 수 있습니다."
+    },
+    "cmp:omnigraffle:row:any-computer.note": {
+      "h": "d7a7d9a0a7ce",
+      "t": "OmniGraffle은 Mac, iPhone, iPad에서만 사용할 수 있습니다."
+    },
+    "cmp:omnigraffle:row:free.note": {
+      "h": "044b44eeb2bc",
+      "t": "OmniGraffle은 14일 동안 체험할 수 있습니다."
+    },
+    "cmp:omnigraffle:row:open-source.note": {
+      "h": "752d52d5b988",
+      "t": "Excalidraw는 MIT 라이선스를, Graphviz Online은 BSD 라이선스를 사용합니다."
+    },
+    "cmp:omnigraffle:fb[0].love": {
+      "h": "bab09e271f5b",
+      "t": "**정밀한 제어와 완성도.** 다이어그램을 정확히 원하는 모습으로 만들어야 할 때 OmniGraffle을 찾는 사용자가 있습니다. Mac을 떠난 지 몇 년이 지나도 OmniGraffle을 그리워하는 사람도 있습니다."
+    },
+    "cmp:omnigraffle:fb[0].miss": {
+      "h": "fad142ca5d7b",
+      "t": "**Mac이 없는 사람들과 공유할 때.** 가격과 유료 업그레이드도 자주 언급됩니다."
+    },
+    "cmp:omnigraffle:fb[0].q[0].text": {
+      "h": "6662df3bbca6",
+      "t": "솔직히 OSX에서 유일하게 그리운 도구는 다이어그램을 만들 때 쓰던 OmniGraffle입니다."
+    },
+    "cmp:omnigraffle:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:omnigraffle:fb[0].q[1].text": {
+      "h": "32206c9cad0f",
+      "t": "다이어그램을 직접 배치해야 할 때는 이게 역대 가장 마음에 드는 도구입니다"
+    },
+    "cmp:omnigraffle:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:omnigraffle:fb[0].q[2].text": {
+      "h": "4a08ececf24f",
+      "t": "다른 사람들은 라이선스가 없거나 Mac을 쓰지 않을 테니까요."
+    },
+    "cmp:omnigraffle:fb[0].q[2].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:omnigraffle:fb[0].q[3].text": {
+      "h": "d50376760658",
+      "t": "OmniGraffle에 대한 애정이 식었습니다. 작업하는 시간보다 씨름하는 시간이 더 길거든요."
+    },
+    "cmp:omnigraffle:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:omnigraffle:fb[1].love": {
+      "h": "43b0e2768bce",
+      "t": "**빠르고 부담이 없습니다.** 앱을 열고 아이디어를 스케치한 뒤, 누구에게도 가입을 요청하지 않고 공유할 수 있습니다."
+    },
+    "cmp:omnigraffle:fb[1].miss": {
+      "h": "b56f54c7131a",
+      "t": "**한 사용자는 고객에게 보여 줄 더 세련된 결과물을 원합니다.** 다른 사용자는 그림을 더 쉽게 정리하고, 굵은 글씨를 쓰고, 화살표를 더 편하게 다루고 싶어 합니다."
+    },
+    "cmp:omnigraffle:fb[1].q[0].text": {
+      "h": "17507e468d6e",
+      "t": "저는 디지털 보드를 여러 개 번갈아 사용하는 편인데, Excalidraw는 빠르게 쓰기 좋은 기본 도구로 자주 선택합니다."
+    },
+    "cmp:omnigraffle:fb[1].q[0].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk, 2025"
+    },
+    "cmp:omnigraffle:fb[1].q[1].text": {
+      "h": "f9f1c28a823a",
+      "t": "로그인이 필요 없어서 원격 취업 면접에 많이 사용했어요."
+    },
+    "cmp:omnigraffle:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:omnigraffle:fb[1].q[2].text": {
+      "h": "bca7e4bb8847",
+      "t": "excalidraw에서는 적당히 괜찮은 디자인으로 만족할 수 있어요."
+    },
+    "cmp:omnigraffle:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:omnigraffle:fb[1].q[3].text": {
+      "h": "0cf117bb5964",
+      "t": "excalidraw를 자주 사용하는데 그림이 여러 개면 관리하기가 어려워요."
+    },
+    "cmp:omnigraffle:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:omnigraffle:fb[2].love": {
+      "h": "b4db873ee068",
+      "t": "**빠르게 결과 확인.** 목록을 붙여 넣으면 요소의 배치를 고민하지 않아도 그림으로 볼 수 있습니다."
+    },
+    "cmp:omnigraffle:fb[2].miss": {
+      "h": "94e607c9d770",
+      "t": "**더 편한 편집 방식.** 한 사용자는 요소를 끌어다 놓아 배치하고 싶어 했습니다. 또 다른 사용자는 2022년에 큰 다이어그램이 웹 편집기에서 제대로 작동하지 않았다고 했습니다."
+    },
+    "cmp:omnigraffle:fb[2].q[0].text": {
+      "h": "c3f1a2e4d8e7",
+      "t": "DOT 파일을 다루는 경우, 웹페이지에 바로 복사해 붙여넣고 결과를 볼 수 있어 늘 좋았습니다."
+    },
+    "cmp:omnigraffle:fb[2].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:omnigraffle:fb[2].q[1].text": {
+      "h": "069c4716172f",
+      "t": "그래프를 빠르게 스케치할 때도 이 도구를 씁니다"
+    },
+    "cmp:omnigraffle:fb[2].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:omnigraffle:qa[0][0]": {
+      "h": "248854efce2a",
+      "t": "OmniGraffle을 한 번만 구매할 수 있나요?"
+    },
+    "cmp:omnigraffle:qa[0][1]": {
+      "h": "867a9ecab627",
+      "t": "**네.** Mac 버전은 Standard가 $149.99, Pro가 $249.99입니다. 이 가격에는 모든 7.x 업데이트가 포함되며, 이후 버전은 할인된 가격으로 판매됩니다. Standard 구매 가격은 구독료 약 14개월치와 비슷하지만, 구독에는 Pro가 포함됩니다."
+    },
+    "cmp:omnigraffle:qa[0][2]": {
+      "h": "0f2947f6762e",
+      "t": "OmniGraffle 가격"
+    },
+    "cmp:omnigraffle:qa[1][0]": {
+      "h": "8f63f0ae57d6",
+      "t": "OmniGraffle 파일을 무료 앱에서 열 수 있나요?"
+    },
+    "cmp:omnigraffle:qa[1][1]": {
+      "h": "08d9b735a410",
+      "t": "**아니요, 원본 그림을 보관하세요.** Excalidraw는 OmniGraffle 파일을 열 수 없으며, OmniGraffle Pro에서 내보낸 SVG는 하나의 평면 이미지로 표시됐습니다.\n\nGraphviz Online은 OmniGraffle 파일이 아닌 DOT 연결 목록을 사용하므로 다이어그램을 다시 만들어야 합니다."
+    },
+    "cmp:omnigraffle:qa[1][2]": {
+      "h": "e65b6c1b26c4",
+      "t": "OmniGraffle에서 내보낼 수 있는 형식"
+    },
+    "cmp:omnigraffle:qa[2][0]": {
+      "h": "8136c28d88ca",
+      "t": "무료 앱으로 복잡한 다이어그램을 정리할 수 있나요?"
+    },
+    "cmp:omnigraffle:qa[2][1]": {
+      "h": "9146e794d48b",
+      "t": "**네, Graphviz Online에서 가능합니다.** OmniGraffle의 자동 배치와 같은 엔진을 사용합니다. 차이는 그다음에 있습니다. OmniGraffle에서는 요소를 끌어다 놓아 마무리할 수 있지만 Graphviz Online에서는 그렇게 할 수 없습니다. Agent-Native 버전의 Excalidraw에서는 Tidy diagram 모드로 복잡한 순서도를 정리할 수 있습니다."
+    },
+    "cmp:omnigraffle:qa[2][2]": {
+      "h": "27a631932847",
+      "t": "OmniGraffle의 배치 기능 작동 방식"
+    },
+    "cmp:omnigraffle:qa[3][0]": {
+      "h": "244ca6c5ec8e",
+      "t": "Windows에서 또는 Mac이 없는 사람도 사용할 수 있는 앱은 무엇인가요?"
+    },
+    "cmp:omnigraffle:qa[3][1]": {
+      "h": "4683364a01d3",
+      "t": "**Excalidraw와 Graphviz Online은 모두 브라우저에서 사용할 수 있습니다.** OmniGraffle을 쓴다면 그림이나 PDF를 보내면 됩니다. Pro에서는 Visio 파일도 내보낼 수 있어, 해당 파일을 여는 앱을 쓰는 사람과 공유할 수 있습니다."
+    },
+    "cmp:omnigraffle:qa[3][2]": {
+      "h": "cc13c8d9aff4",
+      "t": "OmniGraffle을 사용할 수 있는 기기"
+    },
+    "cmp:omnigraffle:qa[4][0]": {
+      "h": "9c278c1cf666",
+      "t": "Visio 파일을 여는 앱은 무엇인가요?"
+    },
+    "cmp:omnigraffle:qa[4][1]": {
+      "h": "f5f38ce681f0",
+      "t": "**OmniGraffle만 해당하며, Pro가 필요하다.** Omni Group은 Visio 가져오기를 Pro 기능으로 열거하며, 저희는 여기서 Visio 파일을 테스트하지 않았다."
+    },
+    "cmp:omnigraffle:qa[4][2]": {
+      "h": "8b2748fcd748",
+      "t": "OmniGraffle에서 파일 열기"
+    },
+    "cmp:omnigraffle:qa[5][0]": {
+      "h": "58f512e6df59",
+      "t": "OmniGraffle과 더 비슷한 무료 앱이 있나요?"
+    },
+    "cmp:omnigraffle:qa[5][1]": {
+      "h": "243c88ff8073",
+      "t": "**형식적인 다이어그램에는 draw.io를 시도하세요.** 무료 브라우저 에디터에는 Mac과 Windows 모두에서 쓸 도형과 템플릿이 준비돼 있습니다."
+    },
+    "cmp:omnigraffle:qa[5][2]": {
+      "h": "0468da0ddde9",
+      "t": "draw.io로 옮겨 간 사용자"
+    },
+    "cmp:omnigraffle:qa[6][0]": {
+      "h": "087cc3d392ae",
+      "t": "누가 OmniGraffle로 계속 작업하고, 누가 다른 앱으로 옮기는 게 좋을까요?"
+    },
+    "cmp:omnigraffle:qa[6][1]": {
+      "h": "e92cb514f83c",
+      "t": "**정밀한 축척 도면에는 OmniGraffle을 유지하세요.** 무료 도구는 서로 다른 컴퓨터의 사람들과 스케치하기가 더 쉽습니다. Mac뿐 아니라 Windows에서도 형식적인 도형이 필요하다면 여기 브라우저 도구 어느 쪽보다 스타일이 더 가까운 draw.io도 살펴보세요."
+    },
+    "cmp:omnigraffle:qa[6][2]": {
+      "h": "00ce8159e51f",
+      "t": "OmniGraffle Standard 및 Pro의 모든 기능"
+    },
+    "cmp:omnigraffle:fb[1].q[4].text": {
+      "h": "80c2dff53313",
+      "t": "전문성이 떨어져 보이기도 해서 고객용 다이어그램을 만들어야 할 때면 도구가 여러 개로 나뉘게 됩니다."
+    },
+    "cmp:omnigraffle:fb[1].q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:omnigraffle:speed[Excalidraw]": {
+      "h": "9b19e8f36645",
+      "t": "Excalidraw의 속도 등급은 tldraw와의 좌석 배치도 테스트에서 나왔습니다. 두 편집기 모두 차트당 좌석 수 3,240석인 자체 테스트 페이지에서 오프라인으로 실행했습니다. 그 테스트에는 OmniGraffle가 포함되지 않았습니다."
+    },
+    "cmp:omnigraffle:trial.scope": {
+      "h": "8415a66a196a",
+      "t": "Graphviz Online과 Mermaid Live Editor에서 세 차례에 걸쳐 네 가지 작업을 수행한 시간의 중앙값 · Linux · 2026년 12월 27일"
+    },
+    "cmp:omnigraffle:trial.summary": {
+      "h": "8580074bf5a5",
+      "t": "**Mermaid Live Editor는 레이블 변경이나 다이어그램 전체를 교체하는 붙여넣기 직후에 큰 흐름도를 거의 즉시 다시 그렸습니다.** Graphviz Online은 어느 변경이든 표시하는 데 몇 초가 걸렸습니다.\n\nMermaid는 차트를 더 빨리 열기도 했습니다. 둘 다 약 3분의 1초 만에 PNG로 저장했습니다."
+    },
+    "cmp:omnigraffle:trial.method": {
+      "h": "12ef4df101c5",
+      "t": "2026년 12월 27일, 코어 8개와 메모리 30 GB를 갖춘 Linux 컴퓨터 한 대에서 Graphviz Online과 Mermaid Live Editor의 로컬 사본으로 오프라인으로 시간을 측정했습니다. Chromium 156을 사용했고 로그인하지 않았으며 각 앱 실행마다 새 빈 프로필을 사용했습니다. 노드 300개와 연결 450개로 순서도 하나를 만들어 DOT 텍스트와 Mermaid 텍스트로 각각 작성했습니다. 열기는 탐색을 시작해 전체 그림이 화면에 표시될 때까지, 레이블 변경은 노드 이름 하나를 키보드로 편집해 새 그림이 나타날 때까지, 교체는 같은 크기의 두 번째 그래프를 붙여 넣어 그려질 때까지, 내보내기는 다운로드 버튼을 클릭해 너비 1,216 픽셀인 PNG 파일이 완성될 때까지 측정했습니다. 두 편집기 모두 너비 1,216 픽셀로 내보냈습니다. 모든 작업이 끝난 뒤 노드 300개와 연결 450개, 레이블을 모두 확인했습니다. 각 앱은 작업당 감점 없이 0.1초를 받으며 적어도 한 앱에서 1초 이상 걸린 작업만 점수에 포함됩니다. 내보내기는 두 편집기 모두 1초 미만이었으므로 등급에 반영되지 않습니다. 세 차례에 걸쳐 어느 편집기를 먼저 실행할지 번갈아 바꿨습니다. 레이아웃은 편집기마다 다르게 보입니다. Graphviz Online은 그래프를 키가 큰 세로 열 하나처럼 그려 전체 그림을 한눈에 읽기 어렵습니다. 이 등급은 Linux에서 이 두 편집기만 비교한 결과이며 호스팅 페이지와 Excalidraw, draw.io, tldraw는 포함하지 않고 그 테스트들과 합치지도 않았습니다."
+    },
+    "cmp:omnigraffle:trial.gn[Graphviz Online]": {
+      "h": "c269fd84207c",
+      "t": "이 별도의 Linux 테스트는 Graphviz Online과 Mermaid Live Editor만 비교합니다. 등급에는 draw.io, Excalidraw, tldraw가 포함되지 않습니다."
+    },
+    "cmp:omnigraffle:trial.gn[Mermaid Live Editor]": {
+      "h": "c269fd84207c",
+      "t": "이 별도의 Linux 테스트는 Graphviz Online과 Mermaid Live Editor만 비교합니다. 등급에는 draw.io, Excalidraw, tldraw가 포함되지 않습니다."
+    },
+    "cmp:omnigraffle:speed[Graphviz Online]": {
+      "h": "4c8bde0c9645",
+      "t": "Linux 결과에서는 Graphviz Online과 Mermaid Live Editor를 비교합니다. OmniGraffle은 이 테스트에 포함되지 않았습니다."
+    },
+    "cmp:omnigraffle:add[0].scope": {
+      "h": "77bb340d2881",
+      "t": "작업당 세 라운드 · 2026년 12월 27일"
+    },
+    "cmp:omnigraffle:add[0].metric": {
+      "h": "9e7f6efbec66",
+      "t": "Mac에서의 OmniGraffle과 Excalidraw"
+    },
+    "cmp:omnigraffle:add[0].summary": {
+      "h": "99d2803fbad7",
+      "t": "Excalidraw는 도형 2,400개짜리 그림을 1초도 안 돼서 열었습니다. OmniGraffle은 창을 표시하는 데만 거의 10초가 걸렸습니다. 도형 10,000개를 복제하고 삭제하는 데 OmniGraffle은 각각 10초 이상 걸렸고 Excalidraw는 1초도 안 걸렸습니다."
+    },
+    "cmp:omnigraffle:add[0].method": {
+      "h": "1a68b0283caa",
+      "t": "2026년 12월 27일 · macOS 26.6.2가 설치된 Mac 한 대에서 OmniGraffle 7.26.1과 Chrome 159의 Excalidraw를 실행했습니다. 오프라인 상태가 되기 전에 Excalidraw를 불러왔습니다. 각 앱 자체 형식으로 같은 그림을 만들었습니다. 두 앱 모두 이미 실행 중이었습니다. OmniGraffle의 화면을 녹화할 수 없어서 OmniGraffle 창이 나타나는 시점에 열기를 종료했습니다. Excalidraw에서는 그림이 나타날 때까지 기다렸습니다. 덕분에 OmniGraffle이 유리한 출발을 한 셈입니다. 앞서 OmniGraffle을 시작하는 과정이 포함되었던 테스트 이후, 열기를 다시 측정했습니다.\n\n시작 전에 도형 10,000개를 모두 선택했습니다. 키를 누른 시점부터 도형이 20,000개가 되거나 캔버스가 비어 있을 때까지 시간을 쟀습니다. OmniGraffle의 선택 상태 표기와 Excalidraw의 캔버스를 확인했습니다. 타이밍 도구가 이미 실행 중이었으므로 측정 시간에는 스크립트 시작과 대기 시간이 포함되지 않습니다. 연습 과정에서 한 번의 키 입력으로 선택 영역을 이동하면 OmniGraffle에서 시간 초과가 발생했기 때문에 1라운드 전에 이동을 삭제로 교체했습니다. 앱마다 저장 대화 상자의 다른 단계에서 쓰기를 시작했으므로 PNG 내보내기는 제외했습니다. 어느 앱이 먼저 측정되는지를 번갈아 바꾸었고 세 라운드 모두 유지했습니다. Excalidraw의 삭제 시간은 144ms에서 191ms 사이였으며, 중간값 대비 편차는 32.4%였습니다. 47ms 차이는 허용 범위인 100ms 이내였습니다."
+    },
+    "cmp:omnigraffle:add[0].gn[OmniGraffle]": {
+      "h": "0431420570cf",
+      "t": "Excalidraw와의 Mac 비교에서는 OmniGraffle 창이 나타나는 즉시 점수를 줍니다. Graphviz Online 결과는 별도의 Linux 비교에서 왔습니다."
+    }
+  }
+}

@@ -68,6 +68,19 @@ export interface EnsureFusionContainerResult {
   errorSource?: "container" | "request";
 }
 
+export type BuilderRefusalCode =
+  | "builder_busy"
+  | "builder_out_of_credits"
+  | "builder_unreachable";
+
+const BUILDER_REFUSAL_CODES: Partial<Record<number, BuilderRefusalCode>> = {
+  402: "builder_out_of_credits",
+  409: "builder_busy",
+  502: "builder_unreachable",
+  503: "builder_unreachable",
+  504: "builder_unreachable",
+};
+
 export interface SendFusionMessageResult {
   sent: boolean;
   /**
@@ -85,6 +98,8 @@ export interface SendFusionMessageResult {
   unconfirmed?: boolean;
   response?: string;
   error?: string;
+  /** Set when Builder refused the message or could not be reached, so callers can show the reason. */
+  errorCode?: BuilderRefusalCode;
   /**
    * The message was not dispatched before this call gave up. Unlike a refusal,
    * it says nothing about the branch: a cold container can take longer than
@@ -415,7 +430,7 @@ export async function sendFusionBranchMessage(
   const timeoutMs = args.timeoutMs ?? DEFAULT_SEND_MESSAGE_TIMEOUT_MS;
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
-  let dispatched = false;
+  const stream = { dispatched: false };
   let finished = false;
   let finalText: string | undefined;
   let errorMessage: string | undefined;
@@ -457,18 +472,21 @@ export async function sendFusionBranchMessage(
         sent: false,
         error:
           text.slice(0, 500) || `branch message failed (${response.status})`,
+        ...(BUILDER_REFUSAL_CODES[response.status]
+          ? { errorCode: BUILDER_REFUSAL_CODES[response.status] }
+          : {}),
       };
     }
     await readNdjsonStream(response, (chunk) => {
       const type = asString(chunk.type);
-      if (type === "sending-message") dispatched = true;
+      if (type === "sending-message") stream.dispatched = true;
       if (type === "error") {
         errorMessage =
           asString(chunk.error) ?? asString(chunk.message) ?? "Message failed";
         return true;
       }
       if (type === "ai") {
-        dispatched = true;
+        stream.dispatched = true;
         const event = chunk.event;
         if (event && typeof event === "object") {
           const ev = event as Record<string, unknown>;
@@ -499,7 +517,7 @@ export async function sendFusionBranchMessage(
     });
   } catch (error) {
     if (controller.signal.aborted) {
-      if (dispatched) {
+      if (stream.dispatched) {
         // Fire-and-forget never waits for the run, so dispatch is the outcome.
         if (fireAndForget) return { sent: true };
         return {
@@ -515,23 +533,26 @@ export async function sendFusionBranchMessage(
         timedOut: true,
       };
     }
-    return {
-      sent: false,
-      error: error instanceof Error ? error.message : String(error),
-    };
+    const message = error instanceof Error ? error.message : String(error);
+    // Once dispatched, the agent may still apply it: reporting it unsent invites a second apply.
+    if (stream.dispatched) {
+      if (fireAndForget) return { sent: true };
+      return { sent: true, unconfirmed: true, error: message };
+    }
+    return { sent: false, error: message, errorCode: "builder_unreachable" };
   } finally {
     clearTimeout(timer);
   }
 
-  if (errorMessage) return { sent: dispatched, error: errorMessage };
+  if (errorMessage) return { sent: stream.dispatched, error: errorMessage };
   // Only the agent's own `done` event means the run finished. A stream that
   // ends without it (cut off, or no body) was at most dispatched.
   if (!finished) {
     // Fire-and-forget never waits for the run, so dispatch is the outcome.
-    if (fireAndForget) return { sent: dispatched };
+    if (fireAndForget) return { sent: stream.dispatched };
     return {
-      sent: dispatched,
-      ...(dispatched ? { unconfirmed: true } : {}),
+      sent: stream.dispatched,
+      ...(stream.dispatched ? { unconfirmed: true } : {}),
       error: "The app agent's run ended before it finished",
     };
   }

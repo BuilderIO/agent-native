@@ -318,7 +318,7 @@ export function Sidebar({
       <NavRow icon={IconLayoutGrid} label="My Apps" y={69} />
       <NavRow
         icon={IconBuildingStore}
-        label="Store"
+        label="Apps & Mods"
         y={94}
         selected={nav === "store"}
       />
@@ -837,7 +837,7 @@ export function Store({
           letterSpacing: "-0.02em",
         }}
       >
-        Store
+        Apps & Mods
       </div>
       <div
         style={{
@@ -935,7 +935,7 @@ export function Store({
             h={169}
             title="Agent-Native Clips"
             desc="Record your screen and share a walkthrough."
-            art="clips-1"
+            art="clips-chapters"
             cta="Open"
             bg="linear-gradient(135deg,#ddddfd 0%,#c4c1fb 55%,#aaa5f6 100%)"
             ink="#1d1a3f"

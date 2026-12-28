@@ -1143,6 +1143,8 @@ export default {
       "Der Agent hat {{count}} Dateien außerhalb deiner Auswahl geändert",
   },
   designEditor: {
+    outOfDate: "Veraltet",
+    reload: "Neu laden",
     standaloneHtmlDescription:
       "Eine HTML-Datei; externe Ressourcen benötigen möglicherweise eine Verbindung.",
     livePreview: {
@@ -1778,6 +1780,7 @@ export default {
       copyOf: "Kopie von {{route}}",
       made: "Erstellt",
       differs: "Abweichungen von Live",
+      leftOut: "Nicht enthalten: kein Quellort",
       frames_one: "{{count}} Frame",
       frames_other: "{{count}} Frames",
     },
@@ -2334,6 +2337,16 @@ export default {
       "agent-structural-edit": "Agent für Strukturbewegung nötig",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "Neuladen nicht möglich: Du hast Elemente auf diesem Bildschirm gelöscht, daher bleiben deine Änderungen unverändert.",
+      reloadBlockedByLocalDuplicate:
+        "Neuladen nicht möglich: Du hast Elemente auf diesem Bildschirm dupliziert oder hinzugefügt, daher bleiben deine Änderungen unverändert.",
+      reloadBlockedByPageConflict:
+        "Neuladen nicht möglich: Du und die neuere Änderung habt beide seitenweite Inhalte wie Stile bearbeitet, daher bleiben deine Änderungen unverändert.",
+      reloadNeedsManualMerge:
+        "Neu laden nicht möglich: Die neuere Änderung fügt Elemente hinzu oder entfernt sie, daher bleiben deine Bearbeitungen unverändert.",
+      reloadReplacedAgentChanges:
+        "Deine Bearbeitung hat die Änderung des Agenten ersetzt bei: {{elements}}",
       codingHandoffError: "Code-Übergabe konnte nicht erstellt werden",
       unknownCollaborator: "Mitwirkende Person",
       supersededVisualEditSuggestion:
@@ -2539,6 +2552,7 @@ export default {
     screens: "Frames",
     pages: "Seiten",
     components: "Komponenten",
+    noComponents: "Keine Komponenten",
     resizeScreens: "Größe des Seitenbereichs ändern",
     thumbnail: "Miniaturansicht",
     addScreen: "Seite hinzufügen",
@@ -3495,6 +3509,8 @@ export default {
     banner: {
       starting: "Deine App wird gestartet…",
       buildFailed: "Deine App konnte nicht erstellt werden",
+      buildTimedOut:
+        "Keine Antwort von der App. Die Änderungen könnten noch ankommen; prüfe den Live-Frame, bevor du erneut baust",
       retry: "Erneut versuchen",
     },
     setup: {

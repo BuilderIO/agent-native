@@ -1,0 +1,492 @@
+{
+  "units": {
+    "rev:marktext:title": {
+      "h": "bcfacfe94ed0",
+      "t": "MarkText 리뷰: 2027년에 무료 앱이 Typora를 대체할 수 있을까요?"
+    },
+    "rev:marktext:edition": {
+      "h": "d45af933e0ff",
+      "t": "2026년 12월 Linux에서 테스트, 속도는 Mac에서 측정"
+    },
+    "rev:marktext:intro": {
+      "h": "c802f1f3b73d",
+      "t": "MarkText는 Typora와 비슷하게 작동하는 무료 Markdown 편집기로, **깔끔한 페이지에서 글을 쓰면서 비용을 내고 싶지 않은** 분들을 위한 앱입니다. 4년간 업데이트가 없다가 다시 업데이트되고 있습니다."
+    },
+    "rev:marktext:speed": {
+      "h": "eba1d8d524ed",
+      "t": "Mac에서 Typora, Zettlr와 비교해 측정했습니다."
+    },
+    "rev:marktext:choice": {
+      "h": "039dcbc3fb1f",
+      "t": "Markdown 편집을 위한 무료 오픈소스 Typora 대안"
+    },
+    "rev:marktext:reason": {
+      "h": "faee7e891383",
+      "t": "깔끔한 한 페이지에서 글을 쓰면 입력하는 동안 Markdown 기호가 사라집니다. **무료 오픈 소스이며 업데이트가 다시 시작됐습니다.**"
+    },
+    "rev:marktext:headline": {
+      "h": "87174e507103",
+      "t": "MarkText는 정말 Typora와 비슷한가요?"
+    },
+    "rev:marktext:body": {
+      "h": "2da0666a850c",
+      "t": "같은 방식으로 만들어졌습니다. **한 페이지에 입력하면 Markdown이 그 자리에서 완성된 텍스트로 바뀝니다.**\n\n두 앱 모두 쓰고 있는 부분을 제외한 나머지를 흐리게 표시할 수 있습니다. Typora를 구매한 한 사용자는 2022년에 MarkText를 두고 “아마도 85% 정도 완성된 것 같다”고 했습니다."
+    },
+    "rev:marktext:result": {
+      "h": "42553c699cee",
+      "t": "MarkText는 열린 파일을 위쪽 탭에 표시하고 폴더는 옆에 보여 줍니다. 한 창에서 여러 폴더를 열어 둘 수 있습니다."
+    },
+    "rev:marktext:snag": {
+      "h": "d46b2ca056f3",
+      "t": "Git으로 파일을 공유한다면 전달하기 전에 변경 내용을 확인하세요. MarkText는 편집한 문단 바깥의 공백도 다시 쓸 수 있습니다."
+    },
+    "rev:marktext:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:marktext:tradeoff": {
+      "h": "aac119facfb1",
+      "t": "MarkText는 Typora의 글쓰기 방식을 무료로 제공하며 **여러 폴더를 한 창에서 열 수 있습니다.** 저희 Mac은 Typora를 허용했지만 서명되지 않은 MarkText 다운로드를 차단했습니다.\n\nMarkText는 편집한 부분 밖의 텍스트나 간격을 가끔 바꾸기도 합니다."
+    },
+    "rev:marktext:takeaway": {
+      "h": "b62420080ab6",
+      "t": "**Typora의 글쓰기 방식을 무료로 원한다면 간단한 메모에 MarkText를 시도하세요.** 이미 Mac에서 Typora를 사용 중이라면 그대로 유지하겠습니다.\n\n저희 Mac은 Typora를 허용했지만 서명되지 않은 MarkText 다운로드를 차단했습니다. 편집 검사는 Linux를 사용했습니다.\n\n**넓은 표는 두 앱 모두 저장 시 텍스트를 잃을 수 있습니다.** Mac에서는 표를 편집하고 저장할 때 Typora도 제목보다 넓은 행에서 추가 셀을 잃었습니다.\n\n그 아래 단락을 편집하면 셀은 그대로 남았습니다."
+    },
+    "rev:marktext:desc": {
+      "h": "f1130ff09f98",
+      "t": "MarkText는 Typora처럼 작성하는 곳에서 바로 서식을 적용하는 무료 오픈 소스 Markdown 편집기입니다. 간단한 메모에 적합하지만 저장 전에 표를 확인하세요. Mac용 다운로드는 Mac 보안 검사에서 거부됩니다."
+    },
+    "rev:marktext:v.intro": {
+      "h": "b908acb0375a",
+      "t": "**내 메모를 열기 전에, 넓은 표를 어떻게 보여 주는지 먼저 확인해 보세요.** MarkText는 글을 쓰는 동안 Markdown을 완성된 페이지처럼 보여 줍니다."
+    },
+    "rev:marktext:v.good[0]": {
+      "h": "aa8cb93075af",
+      "t": "**간단한 메모는 쓰는 동안 보기 좋게 완성됩니다.** 입력하면 제목, 굵은 글씨, 링크, 목록이 완성된 텍스트로 바뀝니다. 단어 위에 커서를 다시 놓으면 Markdown 기호가 나타납니다."
+    },
+    "rev:marktext:v.good[1]": {
+      "h": "48ab8617f3ad",
+      "t": "**코드, 수식, 다이어그램이 문서에 표시됩니다.** 문서 안에서 색이 적용된 코드와 수식, 순서도를 바로 볼 수 있습니다."
+    },
+    "rev:marktext:v.good[2]": {
+      "h": "8bc9a55f8cfc",
+      "t": "**무료이며 다시 업데이트되고 있습니다.** 4년 넘게 새 버전이 없었지만 2026년 5월부터 새 버전이 나오고 있습니다. Typora는 세금 별도로 $14.99를 한 번 결제하면 됩니다."
+    },
+    "rev:marktext:v.bad[0]": {
+      "h": "a7aef433d5f4",
+      "t": "**넓은 테이블 행은 저장 과정에서 텍스트를 잃을 수 있습니다.** 제목 변경 뒤 저장하면 제목보다 넓은 행의 텍스트가 잘렸고, 먼저 소스 뷰(Ctrl+E)에서 편집하면 텍스트가 유지됐습니다."
+    },
+    "rev:marktext:v.bad[1]": {
+      "h": "01e297bcdee4",
+      "t": "**Mac에서는 처음에 막힐 수 있습니다.** Mac 다운로드에 서명이 없어서 허용하기 전까지 macOS가 열기를 거부할 수 있습니다."
+    },
+    "rev:marktext:v.bad[2]": {
+      "h": "d3a4e210dac0",
+      "t": "**붙여넣은 테이블 행과 내보낸 이미지는 깨질 수 있습니다.** 테이블에 붙여넣은 탭 구분 텍스트는 행이 하나의 셀로 뭉개졌고, 내보낸 웹 페이지는 저희 컴퓨터에 있는 이미지에 연결됐습니다."
+    },
+    "rev:marktext:win.alt": {
+      "h": "47c83d55badd",
+      "t": "다크 테마의 MarkText. 파일 세 개가 탭으로 열려 있고 Passage report 페이지가 목차 옆에 표시됩니다"
+    },
+    "rev:marktext:slides[0].alt": {
+      "h": "3fc4f2029929",
+      "t": "빛이 얼마나 멀리 이동할 수 있는지 다룬 장에서 두 개의 수식을 표시하는 MarkText"
+    },
+    "rev:marktext:perf": {
+      "h": "33f9fc434899",
+      "t": "**Mac에서 잰 세 편집기 중 MarkText는 책 전체를 PDF로 가장 빨리 저장했지만, 책을 열고 대부분을 잘라내 저장하는 일은 가장 느렸습니다.** 열기는 Typora가, 잘라내고 저장하기는 Zettlr가 가장 빨랐습니다."
+    },
+    "rev:marktext:method[0][0]": {
+      "h": "583de51d70da",
+      "t": "2026년 12월 Linux에서 MarkText 0.24.0을 사용했습니다. MarkText 내부의 유일한 Mac 검사는 소스에서 빌드한 사본에서의 PDF 내보내기였습니다."
+    },
+    "rev:marktext:method[1][0]": {
+      "h": "5cefc69e86e4",
+      "t": "Linux에서 샘플 메모를 작성하고 수정했으며, 색이 적용된 코드와 수식, 순서도를 시험하고 표를 만들고 그림을 붙여넣고 폴더를 검색한 뒤 웹 페이지를 저장했습니다. 오픈 소스 프로젝트의 공개 파일 20개도 열어 각 제목에 단어 두 개를 추가하고 저장한 다음, 명령줄 도구로 모든 줄을 비교했습니다."
+    },
+    "rev:marktext:method[2][0]": {
+      "h": "5adaae981edf",
+      "t": "파일 20개를 편집했지만 18개로 계산했습니다. 두 파일은 Vue 소개 문서의 중국어와 아랍어 번역본입니다. 18개 중 하나는 짧은 각주 예시뿐입니다."
+    },
+    "rev:marktext:method[3][0]": {
+      "h": "b69f71d5236d",
+      "t": "MarkText에서 올바르게 보이고, 저장한 복사본을 Typora에서 열었을 때 수정 내용이 반영되어 있으며 새로운 문제가 없으면 통과로 봤습니다. 원본도 각각 Typora에서 열어 첫 번째 제목을 바꾸고 저장한 뒤 다시 열었습니다. Typora에서도 같은 문제가 나타나는 경우를 포함해 텍스트 누락이나 오류, 표, 링크, 코드처럼 눈에 보이는 결함을 세었습니다. 글꼴, 색상, 공백 차이, 파일과 함께 제공되지 않았거나 온라인에서 불러오지 못한 그림, {width=200px} 같은 그림 설정, GitHub에서도 일반 텍스트로 보이는 ::: 상자 같은 웹사이트 전용 기호는 세지 않았습니다."
+    },
+    "rev:marktext:method[4][0]": {
+      "h": "bbda6560c6aa",
+      "t": "AI 모델이 스크린샷을 평가했습니다. 첫 번째 평가를 마친 뒤 그림, 설정, 기호를 어떻게 처리할지 정하고, 영향을 받은 파일을 다른 AI 모델이 MarkText와 Typora에서 다시 평가하도록 했습니다. 이전 결과는 공개하지 않았습니다. MarkText에서 저장한 복사본을 Typora에서 다시 열었을 때는 변경된 부분만 계산했습니다."
+    },
+    "rev:marktext:method[5][0]": {
+      "h": "3e729f4cca5b",
+      "t": "Word 문서에 대해서는 자체 결과가 없습니다. 별도로 진행한 MarkText 0.24.0 Linux 실행에서는 표 행 하나를 위로 옮긴 뒤 다시 끌어서 원래 자리로 돌렸고, 열 끌기는 테스트하지 않았습니다. Linux PDF의 텍스트는 확인했습니다. 레이아웃 점검을 위해 공식 Mac 다운로드본에서는 창이 열리지 않아 MarkText 0.24.0을 소스에서 빌드했습니다. 592페이지 중 12페이지를 검사했습니다. 책에는 그림, 표, 코드가 들어 있지 않았습니다. 철자 검사는 잘못 쓴 두 단어 중 어느 것도 표시하지 않았고 그 이유를 알 수 없었으므로, 믿고 사용하기 전에 자신의 컴퓨터에서 직접 시험해 보세요."
+    },
+    "rev:marktext:method[6][0]": {
+      "h": "bd7ed6060681",
+      "t": "표 텍스트가 사라지는 현상은 두 번 직접 확인했습니다. 이전 버전에서 저장하지 않은 편집 내용이 사라졌다는 설명은 사용자와 개발자의 보고를 바탕으로 했습니다. 나머지는 MarkText 안내서와 코드, 공개 버그 보고서, Hacker News에 올라온 글을 참고했습니다. 2026년 12월에 Mac에서 저장된 복사본을 Typora 1.14.18로 다시 열었습니다. Typora 무료 체험판에서는 표에 추가 셀이 있는 작은 파일 네 개를 시험했습니다. 표에 입력하고 저장하면 셀이 사라졌습니다. 표 아래 문단을 편집했을 때는 셀이 그대로 남았습니다."
+    },
+    "rev:marktext:compat.heading": {
+      "h": "7d7a1bc30658",
+      "t": "MarkText에서 Typora 파일을 열 수 있나요?"
+    },
+    "rev:marktext:compat.body": {
+      "h": "bd2da587792d",
+      "t": "**그림 링크가 계속 작동하도록 그림을 파일 옆에 보관하세요.** 설정에서 붙여넣은 그림의 저장 위치도 선택하세요. 각주와 강조 표시 같은 일부 추가 기능은 Markdown 환경설정에서 켜기 전까지 꺼져 있습니다."
+    },
+    "rev:marktext:compat.evidence": {
+      "h": "a0cb60d2a4f9",
+      "t": "MarkText의 Markdown 안내서"
+    },
+    "rev:marktext:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "파일 가져오기"
+    },
+    "rev:marktext:compat.table.takeaway": {
+      "h": "808476104d12",
+      "t": "먼저 복사본으로 시험해 보고, 저장 결과를 믿을 수 있을 때까지 큰 표는 소스 보기에 두세요."
+    },
+    "rev:marktext:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:marktext:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상되는 동작"
+    },
+    "rev:marktext:compat.table.row[0].c[0]": {
+      "h": "19a9fae66564",
+      "t": "Linux에서 18개 중 8개 통과"
+    },
+    "rev:marktext:compat.table.row[0].c[1]": {
+      "h": "23cb41491a55",
+      "t": "변환할 것은 없지만, MarkText는 편집하는 부분 밖의 텍스트를 바꿀 수 있습니다. MarkText는 Linux에서 공개 파일 18개 중 8개를 올바르게 처리했습니다. Typora는 Mac에서 7개를 처리했습니다."
+    },
+    "rev:marktext:compat.table.row[1].c[0]": {
+      "h": "b57afe773953",
+      "t": "저장할 때 추가 셀이 사라짐"
+    },
+    "rev:marktext:compat.table.row[1].c[1]": {
+      "h": "ca76f115a219",
+      "t": "제목을 바꾼 뒤 저장하면 **마지막 열 제목을 넘어선 셀이 지워졌습니다.** 실행 취소로는 돌아오지 않았습니다."
+    },
+    "rev:marktext:compat.table.row[2].c[0]": {
+      "h": "d4affdb95e51",
+      "t": "가져오지 못하는 항목"
+    },
+    "rev:marktext:compat.table.row[2].c[1]": {
+      "h": "9879f50960fd",
+      "t": "Typora 테마는 가져오지 않습니다. MarkText 테마를 선택하세요."
+    },
+    "rev:marktext:story:tables-in-marktext.heading": {
+      "h": "436d7c29a170",
+      "t": "Markdown을 입력하지 않고 테이블을 편집할 수 있나요?"
+    },
+    "rev:marktext:story:tables-in-marktext.body": {
+      "h": "43af9f52d113",
+      "t": "**직접 만든 표에서는 가능하지만 붙여넣은 표에서는 그렇지 않습니다.** Markdown 기호가 표시되지 않은 채 셀에 직접 표 크기와 형식을 지정할 수 있고, 행과 열을 끌어 순서를 바꿀 수 있습니다. 행을 이동하려면 표 오른쪽 가장자리 바로 바깥쪽에 마우스를 올리고 핸들을 잠시 붙잡은 뒤 끌어야 합니다. Linux 테스트에서는 이렇게 해서 Menu cards 행을 Poster run 위로 옮겼다가 다시 원래대로 돌렸습니다.\n\n탭으로 구분된 텍스트를 붙여넣으면 한 셀에 들어갈 수 있으므로, 붙여넣은 표는 의존하기 전에 확인하세요. Typora도 셀에서 크기와 형식을 선택할 수 있어 표 때문에 전환할 이유는 없습니다."
+    },
+    "rev:marktext:story:tables-in-marktext.img[0].alt": {
+      "h": "4370243a0f26",
+      "t": "Markdown 기호 없이 보고서에 있는 두 표를 보여 주는 MarkText 화면"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[0]": {
+      "h": "51cb56d0f985",
+      "t": "MarkText의 편집 안내서"
+    },
+    "rev:marktext:story:folders-in-marktext.heading": {
+      "h": "b5667fbc0b14",
+      "t": "MarkText에서 메모 폴더 전체를 관리할 수 있나요?"
+    },
+    "rev:marktext:story:folders-in-marktext.body": {
+      "h": "0ac8b7533115",
+      "t": "**폴더를 열면 파일들이 페이지 옆에 표시되어 한 번에 모두 검색할 수 있습니다.** 검색 결과를 클릭하면 해당 파일이 열립니다.\n\n파일은 탭으로 열리며, 최신 버전에서는 한 창에 폴더를 여러 개 추가할 수 있습니다. Typora와 마찬가지로 [[note name]] 형식으로 작성한 메모 사이에 링크를 만들 수는 없습니다. 두 앱에서 모두 수년째 요청이 이어지고 있으니, 서로 연결되는 메모를 원한다면 Zettlr를 살펴보세요."
+    },
+    "rev:marktext:story:folders-in-marktext.credit[0]": {
+      "h": "a3e52a22bfcb",
+      "t": "폴더 사용 방법"
+    },
+    "rev:marktext:story:folders-in-marktext.credit[1]": {
+      "h": "d1dd0bc9cd46",
+      "t": "메모 연결 기능 요청"
+    },
+    "rev:marktext:story:export-in-marktext.heading": {
+      "h": "db356a45c84c",
+      "t": "MarkText에서 PDF나 Word 문서로 저장할 수 있나요?"
+    },
+    "rev:marktext:story:export-in-marktext.body": {
+      "h": "4decc92f6e09",
+      "t": "**MarkText는 긴 책을 PDF로 내보낼 수 있지만 페이지 번호를 빼버립니다.** Linux에서는 내보낸 텍스트가 책과 글자 하나하나 일치했습니다. Mac에서는 소스에서 빌드한 사본을 사용했습니다. 592페이지짜리 PDF의 처음 8페이지와 마지막 4페이지는 제목과 단락이 깔끔했고 잘린 텍스트가 없었습니다.\n\n페이지 번호가 필요하다면 Typora를 선택하세요. 두 편집기 모두 Word 파일에는 Pandoc이라는 무료 도우미가 필요합니다. 어느 쪽의 Word 내보내기도 아직 테스트하지 않았습니다."
+    },
+    "rev:marktext:story:export-in-marktext.credit[0]": {
+      "h": "5acbbc1e691b",
+      "t": "MarkText의 내보내기 안내서"
+    },
+    "rev:marktext:story:export-in-marktext.credit[1]": {
+      "h": "0d2145a6c342",
+      "t": "Pandoc 설정"
+    },
+    "rev:marktext:story:export-in-marktext.credit[2]": {
+      "h": "f1a1f33c0f24",
+      "t": "페이지 번호 기능 요청"
+    },
+    "rev:marktext:story:files-in-marktext.heading": {
+      "h": "a9fde1774948",
+      "t": "MarkText를 닫을 때 저장하지 않은 편집을 잃을 수 있나요?"
+    },
+    "rev:marktext:story:files-in-marktext.body": {
+      "h": "673f14d59a15",
+      "t": "**0.23에서 업데이트하기 전에 모든 것을 저장하세요.** 0.23까지의 버전은 저장하라는 확인 없이 종료될 수 있었으므로, 이전 버전의 저장하지 않은 텍스트는 새 버전에서 스스로 돌아오지 않습니다.\n\n사람들은 그런 식으로 전체 편집 내용을 잃었다고 보고했고, 한 사람은 두 번 그랬습니다. 다만 텍스트는 보통 MarkText를 다음에 열면 돌아왔습니다. 개발진은 버전 0.24부터 종료 전에 묻는다고 말합니다.\n\n저희의 저장하지 않은 제목은 강제 종료 뒤 한 번 돌아왔지만, 자동 저장은 켤 때까지 꺼져 있고, 이전 버전의 텍스트는 컴퓨터에 남긴 파일에 여전히 남아 있을 수 있습니다.\n\n한 줄을 바꾸면 다른 곳의 빈 줄과 간격이 달라질 수 있습니다. 모든 변경이 기록되는 Git으로 파일을 공유한다면 그건 번거롭습니다.\n\n**테이블에는 더 큰 위험이 있습니다.** 셀 안에 |가 있는 파일은 저장 과정에서 행 끝을 잃을 수 있습니다. 한 파일은 212개 행에 걸쳐 약 8,000단어를 잃었고, 다른 파일은 두 행을 잃었습니다.\n\n텍스트는 파일을 열었을 때 이미 사라져 있었고, 저장하면 완전히 사라졌습니다. 먼저 소스 뷰(Ctrl+E)에서 편집하면 텍스트가 유지됐습니다."
+    },
+    "rev:marktext:story:files-in-marktext.img[0].alt": {
+      "h": "65f53d617b08",
+      "t": "다시 시작한 뒤의 MarkText. 변경된 제목과 저장되지 않은 작업을 나타내는 점이 보입니다"
+    },
+    "rev:marktext:story:files-in-marktext.credit[0]": {
+      "h": "2d94c9c169ff",
+      "t": "공백 변경에 관한 보고"
+    },
+    "rev:marktext:story:files-in-marktext.credit[1]": {
+      "h": "4c2924a34a8e",
+      "t": "확인 없이 종료하기"
+    },
+    "rev:marktext:story:files-in-marktext.credit[2]": {
+      "h": "d7ce0388f250",
+      "t": "0.24 업데이트에서 달라진 점"
+    },
+    "rev:marktext:qa[0][0]": {
+      "h": "b2017ee95c89",
+      "t": "MarkText는 무료인가요?"
+    },
+    "rev:marktext:qa[0][1]": {
+      "h": "8e95d23c96f1",
+      "t": "네. 무료 오픈 소스이며 유료 버전은 없습니다. Typora는 15일 무료 체험 후 세금 별도로 $14.99를 한 번 결제하면 됩니다."
+    },
+    "rev:marktext:qa[0][2]": {
+      "h": "49dbec32aa61",
+      "t": "GitHub의 MarkText"
+    },
+    "rev:marktext:qa[1][0]": {
+      "h": "9d3d09cda277",
+      "t": "MarkText는 아직도 업데이트되나요?"
+    },
+    "rev:marktext:qa[1][1]": {
+      "h": "9eda124ac798",
+      "t": "네, 다시 업데이트되고 있습니다. 2022년 3월부터 2026년 5월까지 공백이 있었고, 이후 배포가 재개되어 최신 버전은 2026년 12월에 나왔습니다."
+    },
+    "rev:marktext:qa[1][2]": {
+      "h": "e2dacc045f5a",
+      "t": "MarkText 릴리스"
+    },
+    "rev:marktext:qa[2][0]": {
+      "h": "cd48e884a7a9",
+      "t": "Mac에서 MarkText를 열 수 있나요?"
+    },
+    "rev:marktext:qa[2][1]": {
+      "h": "fb223d4d8dac",
+      "t": "우리 Mac은 서명되지 않은 다운로드를 차단했습니다. Linux에서 MarkText를 사용하고, 소스에서 빌드한 복사본으로 Mac에서 PDF를 내보낼 수 있었습니다."
+    },
+    "rev:marktext:qa[2][2]": {
+      "h": "5e5e2f6e0e2d",
+      "t": "MarkText 0.24.0 릴리스 노트"
+    },
+    "rev:marktext:qa[3][0]": {
+      "h": "37dcde8b5526",
+      "t": "MarkText는 긴 문서를 처리할 수 있나요?"
+    },
+    "rev:marktext:qa[3][1]": {
+      "h": "1f6742f25376",
+      "t": "긴 문서의 성능은 직접 측정하지 않았습니다. 개발사는 최근 버전에서 대용량 파일 처리 속도가 빨라졌다고 밝혔지만, 스크롤할 때 멈춘다는 사용자 보고도 있습니다."
+    },
+    "rev:marktext:qa[3][2]": {
+      "h": "870b1906fc54",
+      "t": "스크롤 관련 보고"
+    },
+    "rev:marktext:qa[4][0]": {
+      "h": "37aa5f9400b2",
+      "t": "MarkText 휴대폰 앱이 있나요?"
+    },
+    "rev:marktext:qa[4][1]": {
+      "h": "df5eed83118f",
+      "t": "아니요. Mac, Windows, Linux에서 실행됩니다. 노트는 일반 파일이므로 폴더를 동기화하면 휴대폰의 다른 앱에서 열 수 있습니다."
+    },
+    "rev:marktext:qa[4][2]": {
+      "h": "49dbec32aa61",
+      "t": "GitHub의 MarkText"
+    },
+    "rev:marktext:rep:fb[0].love": {
+      "h": "12cba7792bb2",
+      "t": "**MarkText 사용 후기.** 한 사용자는 Git과 동기화되는 폴더에서 메모를 작성하며 매일 사용합니다."
+    },
+    "rev:marktext:rep:fb[0].miss": {
+      "h": "d9e1b4d33618",
+      "t": "2021년에 한 사용자는 MarkText가 “버그가 꽤 많다”고 했으며 데이터를 잃었다고 말했습니다. 아무도 업데이트하지 않는다는 예전 불만은 더 이상 사실이 아닙니다."
+    },
+    "rev:marktext:rep:fb[0].q[0].text": {
+      "h": "857efd17d06e",
+      "t": "MarkText 0.21.1은 정말 큰 발전이네요. 감사합니다! Git과 동기화되는 Markdown 파일 폴더에서 메모를 작성할 때 매일 사용하고 있습니다."
+    },
+    "rev:marktext:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:marktext:rep:fb[0].q[1].text": {
+      "h": "f4decbe04d70",
+      "t": "MarkText는 버그가 꽤 많고, 데이터를 잃는 일이 너무 자주 있어 추천하기 어렵습니다."
+    },
+    "rev:marktext:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021년"
+    },
+    "rev:marktext:note:mac-check": {
+      "h": "f0f32b8beb83",
+      "t": "Mac 자체 명령줄 검사에서 Typora는 승인되고 MarkText는 거부되었습니다. MarkText의 Mac 빌드에는 서명이 없습니다."
+    },
+    "rev:marktext:note:slides": {
+      "h": "e8d25286cf6f",
+      "t": "Typora에서 이 기능을 사용하려면 Pandoc이라는 무료 보조 도구가 필요합니다."
+    },
+    "rev:marktext:note:citations": {
+      "h": "a37f796fd722",
+      "t": "Typora에는 기본 기능으로 제공되지 않습니다. typora-plugin-zotero라는 무료 추가 기능을 사용하면 Typora를 Zotero에 연결할 수 있습니다. 별도의 플러그인 시스템과 Zotero 플러그인인 Better BibTeX가 필요하며, 둘 다 직접 설정해야 합니다. 사용해 보지는 않았습니다. MarkText에서는 참고 문헌 관리 도구와 연결하는 기능을 찾지 못했고, 인용 기능 요청은 아직 해결되지 않았습니다."
+    },
+    "rev:marktext:note:one-document": {
+      "h": "bdd7ed158dff",
+      "t": "두 앱 모두 이 기능 요청이 있었으며 아직 미해결 상태입니다."
+    },
+    "rev:marktext:note:daily-count": {
+      "h": "a8cc39ca9e80",
+      "t": "두 앱 모두 문서의 단어 수를 셉니다. MarkText 코드에서는 일일 총계를 찾지 못했고, Typora에도 내장된 일일 총계는 없습니다. Typora 가이드는 문서 단어 수만 나열합니다. 제작자의 Writing Stats 애드온은 매일 쓰는 단어 수를 세지만 Typora 2.0 베타가 필요합니다."
+    },
+    "rev:marktext:note:format-in-place": {
+      "h": "7b0fef41cb4a",
+      "t": "두 앱 모두 입력하는 동안 글을 서식에 맞게 표시합니다. 일부 기호는 계속 보이고, 나머지는 해당 페이지 부분을 편집할 때 다시 나타납니다."
+    },
+    "rev:marktext:note:tables": {
+      "h": "68b226094914",
+      "t": "MarkText에서는 제목보다 넓은 표 행의 텍스트가 사라질 수 있습니다. 탭으로 구분된 텍스트 두 행을 붙여 넣었을 때 모든 내용이 한 셀에 들어갔습니다."
+    },
+    "rev:marktext:note:export-word": {
+      "h": "e7dc0856ed0e",
+      "t": "두 앱 모두 Pandoc이라는 무료 보조 도구가 필요합니다. MarkText에서는 설정에서 해당 메뉴도 켜야 합니다."
+    },
+    "rev:marktext:note:export-pdf": {
+      "h": "1326d18ba68e",
+      "t": "Typora에서는 페이지 번호를 추가할 수 있습니다. MarkText에는 페이지 번호 설정이 없습니다."
+    },
+    "rev:marktext:note:footnotes": {
+      "h": "6df6ece0922b",
+      "t": "MarkText에서는 Markdown 환경 설정에서 켤 수 있습니다."
+    },
+    "rev:marktext:note:diagrams": {
+      "h": "327ae510d2c3",
+      "t": "MarkText는 PlantUML 한 종류를 웹 서버로 보내 그림으로 변환합니다. 서버를 선택할 수 있습니다."
+    },
+    "rev:marktext:note:themes": {
+      "h": "e77593449800",
+      "t": "MarkText에는 테마 33개가 등록되어 있습니다."
+    },
+    "rev:marktext:note:phone": {
+      "h": "948c037d1eb0",
+      "t": "두 앱 모두 컴퓨터에서만 사용할 수 있습니다."
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora는 한 사람이 기기 세 대에서 사용할 수 있으며 세금 별도로 $14.99를 한 번 결제하면 됩니다. 15일 동안 무료로 사용할 수 있습니다. 2026년 12월 확인."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Typora 대안 보기"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "후지산 삼십육경 전시 계획, 호쿠사이의 대파도, 체크리스트가 표시된 Typora"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "호쿠사이 판화 여덟 점의 크기, 전시실, 상태가 담긴 표가 표시된 Typora"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "호쿠사이의 붉은 후지산, 작품 설명, 번호가 매겨진 전시실 목록이 표시된 Typora"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "사이드바에 서로 짝을 이루는 파일이 표시되고 열린 문서에서 검색어가 강조된 Typora"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "오픈 소스가 중요하지 않다면 연결된 노트용"
+    },
+    "orig:typora:perf.summary": {
+      "h": "5ab8e4f8a2d6",
+      "t": "Mac에서 **Zettlr는 책 거의 전체를 잘라내고 저장하는 일을 MarkText나 Typora보다 훨씬 빨리 했습니다.** PDF 저장은 MarkText가 가장 빨랐고, 책을 여는 일은 Typora와 Zettlr가 MarkText보다 훨씬 빨랐습니다."
+    },
+    "orig:typora:perf.scope": {
+      "h": "62894fef3e9e",
+      "t": "Mac에서의 MarkText, Typora, Zettlr · 2026년 12월 27일"
+    },
+    "orig:typora:perf.method": {
+      "h": "7bcea81ae536",
+      "t": "이 테스트는 2026년 12월 27일 Apple M4 칩과 16GB 메모리를 갖춘 macOS 26.6.2 Mac mini 한 대에서 진행했습니다. 버전은 MarkText 0.24.0, Typora 1.14.18, Zettlr 4.11.1입니다. 세 앱 모두 같은 Markdown 책(‘모비 딕’ 본문에 두 줄을 더한 1,828,228바이트)을 사용했고, 잘라내기용 사본에는 마지막에 “End” 줄도 넣었습니다. MarkText와 Typora를 먼저 잰 뒤 잘라내기와 PDF 내보내기는 4회, 열기는 3회 진행했습니다. Zettlr는 그날 저녁 나중에 3회 진행했으며, 그 전에 Typora를 다시 재어 이전 시간과 3% 이내임을 확인했습니다. 각 작업은 가운데 시간을 씁니다. 잘라내기는 “End” 줄을 뺀 모두를 선택해 잘라내고 저장합니다. 시간은 Command-X에서 시작하며 약 0.3초 뒤 Command-S를 누릅니다. 각 잘라내기 시간은 저장 파일에 그 줄만 남을 때까지의 시간과, 같은 시간에서 그 간격을 뺀 시간의 중간값이므로 어림값입니다. Zettlr는 약 0.2초(0.04~0.37초 사이)이며, 어느 쪽 끝이어도 등급 글자는 같습니다. PDF는 각 앱의 자체 내보내기(Zettlr는 Simple PDF)를 쓰고 저장 창에서 보낸 시간은 뺍니다. 세 PDF 모두 A4이지만 배치가 달라 MarkText는 592쪽, Typora는 362쪽, Zettlr는 453쪽입니다. 열기는 파일을 여는 명령부터 제목과 첫 문단이 화면에 계속 보일 때까지이며, 실제보다 최대 0.1초 빠르게 나올 수 있습니다. 약 5초 뒤 책 끝까지 불러왔는지 확인했습니다. 각 작업은 0.1초까지 감점이 없고, 적어도 한 앱이 1초 이상 걸린 작업만 셉니다."
+    },
+    "orig:typora:perf.limits": {
+      "h": "dc72a8f1717e",
+      "t": "Mac 한 대에서 위 세 버전으로, 글자만 있는 긴 Markdown 책 한 권을 다룬 결과입니다. 그림이 많은 책이나 LaTeX PDF는 결과가 다를 수 있습니다."
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "여러 장을 하나의 문서로 내보낼 수 있나요?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Zettlr에서는 내보낼 장과 순서를 선택할 수 있습니다.** 노트는 내보내기에 표시하지 않고 같은 폴더에 둘 수 있습니다. 장을 추가하거나 이름을 바꾸면 목록을 직접 업데이트해야 합니다. Typora의 이 기능 요청은 아직 미해결 상태입니다."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "미리보기에서 왼쪽에는 네 개의 장이, 오른쪽에는 열린 장의 목차가 표시된 Zettlr"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "Zettlr에서 프로젝트 설정하는 방법"
+    },
+    "rev:marktext:perfText.summary": {
+      "h": "5ab8e4f8a2d6",
+      "t": "Mac에서 **Zettlr는 책 거의 전체를 잘라내고 저장하는 일을 MarkText나 Typora보다 훨씬 빨리 했습니다.** PDF 저장은 MarkText가 가장 빨랐고, 책을 여는 일은 Typora와 Zettlr가 MarkText보다 훨씬 빨랐습니다."
+    },
+    "rev:marktext:perfText.scope": {
+      "h": "62894fef3e9e",
+      "t": "Mac에서의 MarkText, Typora, Zettlr · 2026년 12월 27일"
+    },
+    "rev:marktext:perfText.method": {
+      "h": "7bcea81ae536",
+      "t": "이 테스트는 2026년 12월 27일 Apple M4 칩과 16GB 메모리를 갖춘 macOS 26.6.2 Mac mini 한 대에서 진행했습니다. 버전은 MarkText 0.24.0, Typora 1.14.18, Zettlr 4.11.1입니다. 세 앱 모두 같은 Markdown 책(‘모비 딕’ 본문에 두 줄을 더한 1,828,228바이트)을 사용했고, 잘라내기용 사본에는 마지막에 “End” 줄도 넣었습니다. MarkText와 Typora를 먼저 잰 뒤 잘라내기와 PDF 내보내기는 4회, 열기는 3회 진행했습니다. Zettlr는 그날 저녁 나중에 3회 진행했으며, 그 전에 Typora를 다시 재어 이전 시간과 3% 이내임을 확인했습니다. 각 작업은 가운데 시간을 씁니다. 잘라내기는 “End” 줄을 뺀 모두를 선택해 잘라내고 저장합니다. 시간은 Command-X에서 시작하며 약 0.3초 뒤 Command-S를 누릅니다. 각 잘라내기 시간은 저장 파일에 그 줄만 남을 때까지의 시간과, 같은 시간에서 그 간격을 뺀 시간의 중간값이므로 어림값입니다. Zettlr는 약 0.2초(0.04~0.37초 사이)이며, 어느 쪽 끝이어도 등급 글자는 같습니다. PDF는 각 앱의 자체 내보내기(Zettlr는 Simple PDF)를 쓰고 저장 창에서 보낸 시간은 뺍니다. 세 PDF 모두 A4이지만 배치가 달라 MarkText는 592쪽, Typora는 362쪽, Zettlr는 453쪽입니다. 열기는 파일을 여는 명령부터 제목과 첫 문단이 화면에 계속 보일 때까지이며, 실제보다 최대 0.1초 빠르게 나올 수 있습니다. 약 5초 뒤 책 끝까지 불러왔는지 확인했습니다. 각 작업은 0.1초까지 감점이 없고, 적어도 한 앱이 1초 이상 걸린 작업만 셉니다."
+    },
+    "rev:marktext:perfText.limits": {
+      "h": "dc72a8f1717e",
+      "t": "Mac 한 대에서 위 세 버전으로, 글자만 있는 긴 Markdown 책 한 권을 다룬 결과입니다. 그림이 많은 책이나 LaTeX PDF는 결과가 다를 수 있습니다."
+    },
+    "rev:marktext:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 전체 실행 기록"
+    },
+    "rev:marktext:story:tables-in-marktext.credit[1]": {
+      "h": "a69fdf5f32d6",
+      "t": "가상의 인쇄소 테이블이 담긴 Linux용 MarkText 0.24.0의 원본 화면 녹화입니다."
+    },
+    "rev:marktext:story:tables-in-marktext.clip.alt": {
+      "h": "3bad7739529e",
+      "t": "MarkText에서는 오른쪽 가장자리 핸들이 Menu cards를 Poster run 위로 이동하고 다시 되돌리며, Bluefin Cafe와 120장이 행을 따라옵니다."
+    },
+    "rev:marktext:story:folders-in-marktext.img[0].alt": {
+      "h": "29263ef0b13e",
+      "t": "폴더 검색을 연 MarkText. 열린 Beacon log 페이지 옆에 있는 네 파일에서 light라는 단어가 나온 결과를 보여 줍니다"
+    },
+    "rev:marktext:story:export-in-marktext.clip.alt": {
+      "h": "ebd389eb034e",
+      "t": "Linux의 MarkText 0.24.0이 가상의 하이킹 노트에서 File, Export, Export as HTML을 열어 Page, Style, Theme, Table of Contents 탭이 있는 Export Options 대화상자를 표시한 뒤, 편집기로 돌아가 닫힙니다"
+    }
+  }
+}

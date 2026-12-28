@@ -47,6 +47,7 @@ import {
   useNavigate,
   useRouteError,
   useLocation,
+  useNavigationType,
   useRevalidator,
   type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
@@ -64,12 +65,11 @@ import {
   type DocsLocale,
 } from "./components/docs-locale";
 import {
+  alternateLinksForPath,
   canonicalPathForPath,
-  docsAlternateLinksForPath,
   docsMarkdownPathForPath,
 } from "./components/docs-seo";
-import { DocsSections } from "./components/store-site/desktop-guides";
-import { STORE_META } from "./components/store-site/store-meta";
+import { STORE_META } from "./components/store-site/store-page-meta";
 import {
   STORE_PREVIEW_INIT_SCRIPT,
   STORE_SITE_ENABLED,
@@ -79,11 +79,13 @@ import { Footer } from "./components/website-redesign/footer";
 import { SiteHeader } from "./components/website-redesign/site-header";
 import { isStaleDocsChunkError } from "./docs-error-classification.js";
 import { docsI18nCatalog, loadDocsMessages } from "./i18n";
+import { rememberedScroll, rememberScroll } from "./scroll-memory";
 import {
   AssistantLoadingProvider,
   AssistantReadyProvider,
   ShellSettledProvider,
 } from "./shell-ready";
+import { newStoreSeed, StoreSeedProvider } from "./store-seed";
 
 import tokensCss from "./components/website-redesign/tokens.css?url";
 import appCss from "./global.css?url";
@@ -152,7 +154,14 @@ export async function loader({ url }: LoaderFunctionArgs) {
     loadRootLocale(locale),
     STORE_SITE_ENABLED ? null : getGithubStarCount(),
   ]);
-  return { ...localeData, starCount };
+  const path = sitePathForLocale(
+    url.pathname,
+    DEFAULT_DOCS_LOCALE,
+  ).toLowerCase();
+  const storeSeed = ["/", "/apps/", "/apps/mods/"].includes(path)
+    ? newStoreSeed()
+    : null;
+  return { ...localeData, starCount, storeSeed };
 }
 
 export async function clientLoader({
@@ -165,6 +174,8 @@ export async function clientLoader({
       resolveLayoutLocale(new URL(request.url).pathname),
     )),
     starCount: null,
+    // Layout keeps the seed the document arrived with.
+    storeSeed: 0,
   };
 }
 
@@ -247,6 +258,7 @@ function fallbackRootLocaleData(pathname: string): RootLocaleData {
     preference: { locale },
     messages: null,
     starCount: null,
+    storeSeed: 0,
   };
 }
 
@@ -363,7 +375,6 @@ function DocsChrome({ children }: { children: React.ReactNode }) {
       )}
       <SnackbarProvider>
         <SiteHeader starCount={starCount} />
-        <DocsSections />
         {children}
         <Footer />
         <ConsentBanner privacyPolicyHref="/privacy" />
@@ -396,12 +407,20 @@ function SeoLinks() {
   const location = useLocation();
   const canonicalPath = canonicalPathForPath(location.pathname);
   const canonical = `${SITE_URL}${canonicalPath}`;
-  const alternates = docsAlternateLinksForPath(location.pathname);
+  const alternates = alternateLinksForPath(location.pathname);
   const markdownPath = docsMarkdownPathForPath(location.pathname);
+  // Articles and use cases name their own address with the rest of their tags.
+  const namesItself = /^\/(?:articles|use-cases)\//.test(
+    sitePathForLocale(location.pathname),
+  );
   return (
     <>
-      <link rel="canonical" href={canonical} />
-      <meta property="og:url" content={canonical} />
+      {!namesItself && (
+        <>
+          <link rel="canonical" href={canonical} />
+          <meta property="og:url" content={canonical} />
+        </>
+      )}
       <meta property="og:site_name" content="Agent-Native" />
       {markdownPath ? (
         <link
@@ -460,13 +479,16 @@ function scrollElementIntoContainerView(target: HTMLElement) {
 }
 
 function ScrollManager() {
-  const { pathname, hash } = useLocation();
+  const location = useLocation();
+  const { pathname, hash, key } = location;
+  const returning = useNavigationType() === "POP";
   const ref = useRef<HTMLSpanElement>(null);
   const isInitialEffectRef = useRef(true);
 
   useBrowserLayoutEffect(() => {
     const isInitialEffect = isInitialEffectRef.current;
     isInitialEffectRef.current = false;
+    if (returning && rememberedScroll(location) !== undefined) return;
 
     // A Store handoff is navigation state, not an anchor. Reset the shell
     // scroll when Download was reached from the bottom of a listing.
@@ -505,6 +527,24 @@ function ScrollManager() {
     }
     window.scrollTo(0, 0);
   }, [pathname, hash]);
+
+  // Back and Forward return to the place the page was left at.
+  useBrowserLayoutEffect(() => {
+    const top = rememberedScroll(location);
+    if (returning && top !== undefined && ref.current)
+      findScrollContainerFrom(ref.current).scrollTo({
+        top,
+        behavior: "instant",
+      });
+    const remember = (event: Event) => {
+      const container = ref.current && findScrollContainerFrom(ref.current);
+      if (container instanceof HTMLElement && event.target === container)
+        rememberScroll(location, container.scrollTop);
+    };
+    const options = { capture: true, passive: true };
+    document.addEventListener("scroll", remember, options);
+    return () => document.removeEventListener("scroll", remember, options);
+  }, [key]);
   return (
     <span
       ref={ref}
@@ -517,6 +557,7 @@ function ScrollManager() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   const localeData = useRootLocaleData();
+  const [storeSeed] = useState(() => localeData.storeSeed ?? newStoreSeed());
   const matches = useMatches() as unknown as Array<{ loaderData: unknown }>;
   const hasDocBlocks = matches.some((match) => {
     if (!match.loaderData || typeof match.loaderData !== "object") return false;
@@ -552,9 +593,13 @@ export function Layout({ children }: { children: React.ReactNode }) {
         {/* Keyed on the build, not the hostname, so the prerendered and
             hydrated head agree. */}
         {isBetaDocsBuild() ? <meta name="robots" content="noindex" /> : null}
-        <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
         {!STORE_SITE_ENABLED && (
           <script
+            suppressHydrationWarning
             dangerouslySetInnerHTML={{ __html: STORE_PREVIEW_INIT_SCRIPT }}
           />
         )}
@@ -565,6 +610,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         />
         <script
           type="application/ld+json"
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: JSON_LD }}
         />
         <SeoLinks />
@@ -572,7 +618,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <Links />
       </head>
       <body className="font-sans antialiased" suppressHydrationWarning>
-        {children}
+        <StoreSeedProvider value={storeSeed}>{children}</StoreSeedProvider>
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -581,6 +627,23 @@ export function Layout({ children }: { children: React.ReactNode }) {
 }
 
 export default function Root() {
+  const { pathname } = useLocation();
+  const site = useRef<typeof import("./lib/site-analytics") | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    if (
+      !import.meta.env.SSR &&
+      import.meta.env.PROD &&
+      import.meta.env.VITE_SITE_POSTHOG_TOKEN &&
+      location.origin === SITE_URL
+    ) {
+      void import("./lib/site-analytics").then((analytics) => {
+        site.current = analytics;
+        analytics.trackSitePage();
+      });
+    }
+  }, [pathname]);
   const [queryClient] = useState(
     () =>
       new QueryClient({
@@ -617,10 +680,10 @@ export default function Root() {
           sessionReplay: false,
           // Public pages: the slug is what its analytics report on.
           routeTemplates: false,
-          getDefaultProps: (_name, properties) => ({
-            ...properties,
-            app: "agent-native-docs",
-          }),
+          getDefaultProps: (name, properties) => {
+            if (name === "web_vitals") site.current?.reportVitals(properties);
+            return { ...properties, app: "agent-native-docs" };
+          },
         });
       },
     );

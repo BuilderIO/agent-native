@@ -1,0 +1,275 @@
+# CapCut, FilmCraft, Shotcut, Kdenlive and Concat speed test · December 24 to 26, 2026
+
+## Result
+
+| App              | Score | Letter | Leaving out one round |
+| ---------------- | ----- | ------ | --------------------- |
+| FilmCraft 0.21.1 | 85.27 | B      | 85.22 to 85.96        |
+| CapCut 10.0.0    | 57.65 | C      | 57.64 to 57.81        |
+| Shotcut 26.11.15 | 23.93 | D      | 23.56 to 23.94        |
+| Kdenlive 26.12.0 | 14.98 | D      | 14.98 to 15.01        |
+| Concat 0.2.14    | 56.16 | C      | 56.15 to 56.30        |
+
+Concat’s Open round 1 and Import rounds 2 and 5 are left out, because a step where the readers found the timer ended wrongly (the last change was not the app’s work: window-control buttons or a desktop widget) takes its whole job out for that round, for that editor only, and nothing is added back or estimated.
+
+The left-out rounds move each score by 0.03 at most and change no letter. FilmCraft had an A before Concat joined. It has a B now only because Concat opened the project faster: 0.11 against 0.29 seconds. Concat’s window was smaller than the others, and we didn’t measure how much that helped.
+
+Importing decides Concat’s grade. All 11 clips were listed within 0.75 seconds, but our clock runs until nothing on screen changes any more, and Concat’s “Imported 11 files” message took about 5 seconds to go away. We also counted Shotcut’s “Opening” message and Kdenlive’s loading note. Counted only until the clips were listed, Concat would get an A instead of a C. Without Import it would get a B.
+
+We had seen practice times before the Import rule was settled. The first version ended Import at the last change in the file list. The second, set before round 1, watches the whole work area and needs 5 seconds without a change, as for the other editors.
+
+No earlier pictures exist, so 0.75 seconds is an upper limit. The listed time is 749 ms, the median of rounds 1, 3 and 4. With it Concat’s score is 90.27, close to the line for an A, and the other four scores stay the same (85.27, 57.65, 23.93, 14.98).
+
+Leaving out any one round changes no letter and no order. Before FilmCraft and Concat joined, CapCut had 100.00 (A), Shotcut 43.23 (D) and Kdenlive 27.07 (D) from the same rounds. The score compares each app with the fastest app in each job.
+
+We timed opening until the screen stopped changing. CapCut starts on its Home screen and has to build its editor. FilmCraft, Shotcut and Kdenlive already had an empty editor open. Concat also starts on a home screen and builds its editor when a project opens. Shotcut’s “Opening” message disappeared 4.5 to 5 seconds after the project appeared. Without that wait, Shotcut showed the project in 0.39 seconds. We didn’t test when any app would accept the next click.
+
+None of the rows below is the grade.
+
+| Other count                                              | FilmCraft | CapCut    | Shotcut   | Kdenlive  | Concat      |
+| -------------------------------------------------------- | --------- | --------- | --------- | --------- | ----------- |
+| Without Shotcut’s message and CapCut’s hover plus        | 85.27 (B) | 58.41 (C) | 45.14 (D) | 14.98 (D) | 56.16 (C)   |
+| Without the opening job (import, jumps and export only)  | 90.59 (A) | 85.70 (B) | 42.82 (D) | 21.95 (D) | 46.34 (D)   |
+| If Kdenlive’s opening ran until its sound wave was drawn | 85.27 (B) | 57.65 (C) | 23.93 (D) | 12.69 (D) | 56.16 (C)   |
+| Rounds 1 to 3 of every editor, nothing left out          | 85.30 (B) | 57.67 (C) | 23.94 (D) | 14.99 (D) | 56.14 (C)   |
+| All five Concat rounds, nothing left out                 | 85.29 (B) | 57.66 (C) | 23.94 (D) | 14.99 (D) | 56.14 (C)   |
+| Without Import (open, jumps and export only)             | 80.86 (B) | 55.98 (C) | 21.14 (D) | 17.97 (D) | 87.25 (B)   |
+| Without Concat                                           | 92.85 (A) | 67.60 (C) | 28.06 (D) | 17.57 (D) | not counted |
+
+The “without this” scores for Shotcut’s message and Kdenlive’s note, windows and sound wave rest on rounded times (Shotcut’s opening 0.39 s, Kdenlive’s import 4.0 s, export 8.6 s and opening 8.4 s), so they are approximate.
+
+Rounds 1 to 3 with the left-out steps removed would give Concat no grade, because only two rounds remain in Open (2 and 3) and in Import (1 and 3). The other four editors then match the row without Concat.
+
+Without the opening job, FilmCraft gets an A with any one round left out (90.57 to 90.64), close to the cutoff of 90.
+
+We also leave out each round once, the same round number for every editor, to check how stable the scores are.
+
+All four jobs counted. The table rounds to hundredths of a second. The calculations use the unrounded values.
+
+## Seconds per round
+
+| Job                                                   | App                                      | Round 1         | Round 2          | Round 3 | Round 4 | Round 5         | Median |
+| ----------------------------------------------------- | ---------------------------------------- | --------------- | ---------------- | ------- | ------- | --------------- | ------ |
+| Open a 10-minute 1080p project                        | CapCut                                   | 1.18            | 1.17             | 1.18    |         |                 | 1.18   |
+|                                                       | Shotcut (includes the “Opening” message) | 5.42            | 4.94             | 4.92    |         |                 | 4.94   |
+|                                                       | Kdenlive                                 | 4.34            | 4.32             | 4.31    |         |                 | 4.32   |
+|                                                       | FilmCraft                                | 0.27            | 0.29             | 0.29    |         |                 | 0.29   |
+|                                                       | Concat                                   | 1.55 (left out) | 0.11             | 0.11    | 0.11    | 0.11            | 0.11   |
+| Import 10 one-minute clips and a 10-minute soundtrack | CapCut                                   | 1.17            | 1.19             | 1.20    |         |                 | 1.19   |
+|                                                       | Shotcut                                  | 2.19            | 2.13             | 2.16    |         |                 | 2.16   |
+|                                                       | Kdenlive                                 | 8.60            | 8.66             | 8.65    |         |                 | 8.65   |
+|                                                       | FilmCraft                                | 0.65            | 0.65             | 0.66    |         |                 | 0.65   |
+|                                                       | Concat                                   | 5.02            | 11.99 (left out) | 4.97    | 5.01    | 8.34 (left out) | 5.01   |
+| Jump to 8 points in a 10-minute edit                  | CapCut                                   | 0.49            | 0.49             | 0.48    |         |                 | 0.49   |
+|                                                       | Shotcut                                  | 3.19            | 3.19             | 3.27    |         |                 | 3.19   |
+|                                                       | Kdenlive                                 | 5.75            | 5.73             | 5.70    |         |                 | 5.73   |
+|                                                       | FilmCraft                                | 0.71            | 0.72             | 0.73    |         |                 | 0.72   |
+|                                                       | Concat                                   | 0.66            | 0.66             | 0.64    | 0.63    | 0.64            | 0.64   |
+| Export 1 minute of 1080p video                        | CapCut                                   | 4.83            | 4.86             | 4.84    |         |                 | 4.84   |
+|                                                       | Shotcut                                  | 8.83            | 8.85             | 8.82    |         |                 | 8.83   |
+|                                                       | Kdenlive                                 | 9.13            | 9.12             | 9.13    |         |                 | 9.13   |
+|                                                       | FilmCraft                                | 6.65            | 6.65             | 6.64    |         |                 | 6.65   |
+|                                                       | Concat                                   | 7.44            | 7.44             | 7.44    | 7.46    | 7.45            | 7.44   |
+
+Times marked left out don’t count. Each median is over the rounds that count.
+
+- **Counted:** three rounds each in CapCut, Shotcut, Kdenlive and FilmCraft, and five in Concat. Concat got two more because its first three counted rounds varied too much. FilmCraft ran its three rounds on December 26, in a session of its own. Concat ran on December 26.
+- **Who went first:** CapCut in rounds 1 and 3, Shotcut in round 2. Kdenlive and FilmCraft each ran alone.
+- **Repeated or thrown-out rounds:** a first set of three Concat rounds does not count (see the Concat section).
+
+## What each job is
+
+CapCut and Shotcut got the same ten generated one-minute 1080p clips, at 25 frames a second, each with its own color, white blocks and tones, and the same ten-minute WAV soundtrack: 11 files, 661,675,888 bytes in all. We built the same edit by hand in each app, with the clips back to back, the music and one title. Before every job the app was closed, its project and settings were put back, and it was started again. Starting the app isn't in the times.
+
+- **Open a 10-minute 1080p project:** from the first click on the recent project until the window stops changing. That includes Shotcut’s double-click, with 60 ms between clicks, and its fading “Opening” message. It measures the screen, not when the app is ready for another click.
+- **Import 10 one-minute clips and a 10-minute soundtrack:** into an empty project. The waits of the timed steps added up. Depending on the app, these are the import menu, the file list, the click on the first file, and confirming until the app has finished. That includes the hover icon in CapCut. The table below gives the number of timed steps per app.
+- **Jump to 8 points in a 10-minute edit:** eight clicks along the timeline. Each wait ends when the full-quality preview stops changing. The eight waits are added up.
+- **Export 1 minute of 1080p video:** the first minute of the edit, as an H.264 MP4 file. We add up the waits from the step that opens the export view until the last change to the finished file. Pauses between our clicks aren't in the time.
+
+Timed steps in each job, per round:
+
+| App       | Open | Import | Jumps | Export |
+| --------- | ---- | ------ | ----- | ------ |
+| FilmCraft | 1    | 3      | 8     | 1      |
+| CapCut    | 1    | 4      | 8     | 2      |
+| Shotcut   | 1    | 4      | 8     | 3      |
+| Kdenlive  | 1    | 3      | 8     | 2      |
+| Concat    | 1    | 3      | 8     | 3      |
+
+We corrected Shotcut’s row on December 26. It had listed 3 import steps and 1 export step. The times and grades didn’t change.
+
+## Start state and start click
+
+- **FilmCraft:** freshly started, empty Untitled editor already built. The Import tab, then a double click on the recent project “ten”.
+- **Shotcut:** editor already built, with its project list. A double click on “ten”.
+- **Kdenlive:** empty editor already built. One click on “ten” in the open recent menu.
+- **CapCut:** Home screen with project tiles. One click on the “ten” tile. The editor isn’t built yet.
+- **Concat:** Home screen with project cards. One click on a project card. The editor isn’t built yet.
+
+We looked at the pictures of all three rounds for FilmCraft and of one round each for CapCut, Shotcut and Kdenlive. For Concat, a fresh reader judged every timed step in all five rounds (see Picture checks).
+
+## How we measured
+
+December 24, 2026 · We tested CapCut 10.0.0 and Shotcut 26.11.15 on a Mac mini with M4 and 16 GB, macOS 26.6.2. AI agents set up and ran the test.
+
+Three rounds. CapCut went first in rounds 1 and 3, Shotcut in round 2. Before every job we put the project and settings back and started the app again. Starting it isn’t in the times.
+
+Each time adds up the app’s own waits, without the pauses between our clicks. The clock ran until nothing changed any more in the area we watched. For the export, it ran until the last change to the finished file.
+
+Both previews were the same size, 628 × 353 points, at full quality and without smaller stand-in files.
+
+We used CapCut without signing in.
+
+Hardware encoding and decoding were on in both apps. CapCut has them on by default. In Shotcut both are off by default, and we turned them on.
+
+Both exports were 1080p H.264 at 25 frames a second, set to 20 Mb/s, with 44.1 kHz sound. Excluding audio, the video averaged 17.357 to 17.360 Mb/s across the three CapCut exports and 19.001 Mb/s in each Shotcut export. We checked length, pictures and sound of every file, but didn’t compare picture quality.
+
+Shotcut’s double-click to open the project included 60 ms between clicks. We chose the export settings beforehand, which may have helped Shotcut by opening its export panel in advance. In CapCut the clock started with the shortcut for the export window, in Shotcut with the click on the Export tab.
+
+The title is smaller and lower in Shotcut, because we kept each app’s default style.
+
+Shotcut’s project appeared before its “Opening” message faded. The message added 4.53 to 5.03 seconds across the three trials. In CapCut, a plus sign on an imported thumbnail stayed visible for another 55 to 67 milliseconds. We counted both changes. A separate reader who had seen no grades checked all 12 opening and final import sequences. The timer matched the reader’s final frame in all 12.
+
+The next two results come from an earlier comparison of only CapCut and Shotcut, before the other three editors joined. We can’t recalculate them, because their inputs aren’t in this repository. Excluding the “Opening” message and the hover plus gives CapCut 80.27 (B) and Shotcut 59.84 (C). Using the reader’s earliest complete picture for all 12 steps, including before the CapCut preview sharpened, also gives B and C.
+
+In the import, we timed the file window until the list of all 11 files stood still, and the click on the first file until it was selected. Marking all 11 files wasn’t timed in either app.
+
+Before the first counted round, the test lead reviewed the pictures and narrowed both checks to the same 11 file rows in each app. After the first selection, a corner of the window changed later in 4 of 7 CapCut trials and none of 7 Shotcut trials. In one of those four trials, separator lines also moved. Excluding those changes could favor CapCut.
+
+Two buttons in that window, “Import” in CapCut and “New Folder” in Shotcut, became active slightly after the list appeared. We didn’t count that, because the next step doesn’t use them.
+
+The AI agent that proposed the change had already seen Shotcut’s practice times for the Playlist menu and Add Files, plus the duration shown by Shotcut for a separate test export. It saw no CapCut times or counted results. The test lead made the decision, and separate reviewers calculated the scores.
+
+Shotcut crashed while closing in all 13 setup runs where we quit it with a video project open. It didn’t crash in the 11 where we closed the project first. So in both apps we closed the project before quitting, outside the times. We detected no crashes in the counted rounds.
+
+We can’t tell a crash while closing from a normal quit in CapCut as reliably as in Shotcut, so we may have missed some there.
+
+In CapCut we also clicked an empty spot in the title bar before closing the project, because a small extra window had taken the keyboard. That isn’t in the times.
+
+After the import, Shotcut’s project has to be saved by hand. That isn’t in the times.
+
+After an export, CapCut goes on by itself with a vertical version. That starts after our file is finished and isn’t in the times.
+
+Before anyone opened the counted times, another AI agent, which knew neither the times nor our timer’s answers, marked the end of all 29 practice steps from pictures. It agreed with the timer on every one.
+
+Before anyone opened the counted times, a second AI model reviewed the test program and both changes to the import test.
+
+The timer ignores very small color differences, up to 6 of 255 levels. Before Concat joined, we checked what would happen if each visual step took another 17 or 57 milliseconds in any of the other four apps, alone or together. No grade changed. We haven’t repeated that check with Concat.
+
+We switched off automatic updates in the Mac’s own settings, but a management program on the Mac keeps update checks and downloads on. No update check ran during the counted rounds.
+
+During export, CapCut did 2.62, 2.61 and 2.60 seconds of background work between our steps in rounds 1, 2 and 3. That time is outside the score. We measured none in the other jobs or in Shotcut.
+
+Giving 0.10 seconds for every action instead of every job would leave all five grades unchanged.
+
+## Kdenlive, December 25
+
+We timed Kdenlive 26.12.0 on the Mac mini that had run CapCut and Shotcut the day before, with the same project, clips and export settings, in three rounds. CapCut’s and Shotcut’s times didn’t change.
+
+- **Sound wave:** We didn’t wait for Kdenlive to finish drawing the sound wave, which it does in the background. In CapCut and Shotcut it was part of the area we watched. If opening the project had counted until the sound wave was drawn, 8.4 seconds at the longest, Kdenlive would score 12.7 instead of 15.0, still a D.
+- **Import:** The clock runs until Kdenlive’s loading note is gone. The clips were in the list at least 4.6 seconds earlier. Without that note and two windows that were still moving, importing takes 4.0 seconds and exporting 8.6, and Kdenlive would score 18.4 instead of 15.0, still a D. With the sound wave counted as well, it would score 15.6, still a D.
+- **Choosing the files:** In Kdenlive we clicked OK to import them, and that click counts. Marking all 11 files wasn’t timed in any app.
+- **Reader:** A separate reader checked the practice pictures without seeing the times and agreed with our clock on 10 of 13 steps and got both check folders right. In the other three the clock waited for the loading note or a moving window.
+- **Other programs’ load:** 6.1% at most, and never more than 5.0 points apart between the apps, inside our limit of 10. We didn’t record how much processor time our own checks took.
+- **Set aside:** Two series stopped before any counted round, because Kdenlive was still drawing clip pictures or the sound wave when our tool took its comparison picture. That was our setup. We kept all three counted rounds.
+- Kdenlive didn’t crash in the counted rounds.
+- For CapCut and Shotcut, the timer was set to stop if another app took over, but we didn’t record whether something briefly covered the window. For Kdenlive, we didn’t record whether something briefly covered the window.
+
+## FilmCraft, December 26
+
+We timed FilmCraft 0.21.1’s standalone Mac app on the same Mac mini, with the same files, jobs, export settings and scoring rule, in three rounds. The Get button installs its web edition, which we didn’t time. The scores compare these five apps only.
+
+- **Window:** FilmCraft’s window has a fixed size of 1600 × 960, and its video picture was 628 × 353 pixels. For CapCut and Shotcut we watched an area of 1918 × 959, with a picture of 628 × 353. For Kdenlive the area was 1920 × 960 and the picture 630 × 353. Concat’s window was 1400 × 900 and its picture 667 × 374. That was the smallest of these areas, and we haven’t measured whether a smaller window makes an app faster.
+- **Start:** FilmCraft opens a demo project by default. We saw that at first launch and kept no picture. We set it to start with an empty project and didn’t time the default.
+- **Sound wave:** FilmCraft showed no sound wave when the project opened, CapCut and Shotcut did, and Kdenlive draws it later. FilmCraft drew none for the soundtrack, not even in the picture five seconds after the last change.
+- **Thumbnails:** FilmCraft’s thumbnails on the timeline filled in clip by clip inside the timed 0.27 to 0.29 seconds.
+- **Reader:** A separate reader saw the 11 pictures of each of FilmCraft’s three openings with no times, no grades and no timer result and marked frame 10 each time, the frame of the timer’s last change; the picture five seconds later looked identical.
+- **Later pictures:** In round 1 the picture five seconds after the last change differed only in the translucent notification area, by at most 2 of 255 per color channel. In round 3 it differed only by window corner antialiasing.
+
+## Concat, December 26
+
+We timed Concat 0.2.14 with the same files and jobs, in five rounds.
+
+- **A first set that does not count:** we ran three rounds on December 26 at half preview quality while Concat was making smaller preview copies of the clips (its Scrub copies setting), which the other apps weren’t doing. That broke the rule we had for the group at the time, and making the copies was part of the timed import. We give no times from that set.
+- **Starting projects:** the new ones hold waveforms, thumbnails, film strips and converted sound, and no proxies.
+- **Build:** we built Concat ourselves from the maker’s source, commit ef21b1520bb72fd49f6db26191f80784f0ab491f, with an ad-hoc signature.
+- **Scrub copies:** we turned them off. They are on by default.
+- **Export rate:** we set it to 35 Mbit/s, because 20 gave a file below the range we set for all apps. We had seen practice times before we chose 35. Typing the rate isn’t in the time.
+- **Import step:** Before the counted rounds we added one timed step to Concat’s import, the click on the first file, because the other four editors were timed on it too. We had seen the times of the first, uncounted set by then. No counted round existed yet.
+- **How Open started:** Concat was either still running, and our script quit it, or already closed. Both also happened in rounds 1 to 3.
+- **Command key:** held when checked at 20:44 and 21:38; the AI agent running the test says it was held before round 4 and not before round 5; no log records the key state.
+- **Crash reports:** the test Mac wrote one Concat crash report at 16:52 and four other system reports naming Concat, the last at 17:29, all before round 1 began. Since then there are none from Concat or from our timing and input tools.
+- **A log slip:** At about 21:40 PST on December 26, while Concat’s rounds 4 and 5 were being run, the AI agent running the test printed some of their timing values by mistake (the end of the last Import step, the export and jump steps, and roughly how long round 4’s Open took). Two AI agents saw some of them before the scores were calculated. We counted rounds 4 and 5 anyway and calculated all scores with two separate programs.
+
+## Picture checks
+
+- **Readers:** a fresh reader for each editor, following a written rule, judged every timed step from the pictures alone: was the timer’s end set correctly?
+- **Done again:** the first reader of Concat’s 75 steps opened only 2 of its pictures, so we replaced its whole list with that of a second reader that opened all 75. The second list left out the same three steps and found the same five unclear. The first picture checks, and the first searches for clocks, elapsed times and notification banners, had not really opened the pictures. We repeated all of them with every picture opened.
+- **No clocks:** CapCut’s title bar has an autosave text that looks like a clock. A small dark patch covers it in every CapCut picture that shows the whole title bar, and covers nothing that is part of the result. Nothing in the pictures shows a time or a clock.
+- **Left-out rounds:** everything else counts, unclear steps too. Whoever set these rules knew the times of rounds 1 to 3. The left-out rounds include Concat’s longest Open and Import times, so we also show all five rounds.
+- **Larger pictures:** Kdenlive’s Import step 3 and Open step 1, and CapCut’s Import step 4, were read again unscaled, rounds 1 to 3 each. Kdenlive’s Import step counts. Its Open step and CapCut’s Import step 4 stay unclear and count. The Kdenlive Open picture shows the top 750 rows of the window, 1920 × 750 pixels from 30 pixels below the top of the screen. There is no larger picture of that step.
+- **Finished files:** no picture can show the file that the last Export step finishes. The readers judged those five Concat steps, rounds 1 to 5, from the pictures before and after only. They count.
+- **Notification cards:** a still stack of cards shows in the top right of some pictures: FilmCraft 9 of 39 steps, Kdenlive 6 of 42, CapCut 6 of 45, Shotcut 6 of 48, Concat 30 of 75. The cards, their order and their text stay the same, and none appears, moves or leaves during a measured step.
+- **Changed pixels under the cards:** for Concat’s Export step 2 and Import step 1, in all five rounds, we counted pixels that changed by more than 6 of 255, inside and outside the stack. None of these steps has all of them inside, so they count. Export step 2, rounds 1 to 5: 3, 2, 3, 338 and 2 changed pixels, none inside the five cards. With the heading above the first card counted as part of the stack, one pixel at screen position 930, 72, far left of the stack, stays outside in rounds 1, 2, 3 and 5, and at least 235 stay outside in round 4. Import step 1, all five rounds: 497,343 changed pixels, 1,026 inside the five cards and 496,317 outside.
+
+## Cache at the start of Import
+
+Each editor keeps its own cache of thumbnails and sound waves. This is what we know about it when the Import job started.
+
+- **Concat:** empty. Its cache belongs to the project and was removed before every Import, so Import started cold.
+- **CapCut:** filled, and not put back between jobs. See “CapCut’s cache” below.
+- **Shotcut:** its cache folders held files, but we don’t know whether they were for these clips.
+- **Kdenlive:** not known for certain.
+- **FilmCraft:** we found no sign of a filled cache, but we have not proven it was empty.
+
+We didn’t measure a difference from this, and we don’t know how much a cache helped any editor.
+
+## Sound in the exported files
+
+The sound rate in each app’s checked export file:
+
+- **CapCut:** 44.1 kHz, checked in every export file
+- **Shotcut:** 44.1 kHz, checked in every export file
+- **Kdenlive:** 44.1 kHz, checked in every export file
+- **FilmCraft:** 44.1 kHz, checked in every export file
+- **Concat:** 48 kHz, checked in its export files. Concat has no setting to change it.
+
+## Where the jumps landed
+
+For the jump job we checked that every jump showed the right clip, and every jump did, in every round. We also measured how far each landing was from its target frame. Largest miss: FilmCraft 6 frames, Shotcut 15, CapCut 6 (only four of its eight jumps could be read), Kdenlive 50 (2.0 seconds). Two more Kdenlive jumps missed by 33 frames (1.3 seconds); its other five missed by at most 17. Where a frame could be read, it was the same in every round. For Kdenlive the cause is that the plan used 171 and 1066 as the two ends of its timeline ruler; calculated from where the jumps landed, they are 169 and 1069. Even with the fastest possible jumps (0.488 seconds), Kdenlive would score 21.8 instead of 15.0, still a D.
+
+## CapCut's cache
+
+CapCut keeps thumbnails and waveforms in a cache that was not put back between jobs. By the file dates, no file in its thumbnail and waveform folders was written during the three rounds, so the cache was already filled before round 1 and did not grow. Its import did not get faster from round to round (1,167, 1,193 and 1,203 ms). We can't say how much the cache helped in all three rounds together. CapCut would drop to a D only if its import took about 2.1 seconds instead of 1.2.
+
+We checked each app’s preview quality, proxy and saved-preview settings in its own windows and settings during practice, and put the same settings back before every job.
+
+## Preview quality and drawn size
+
+Concat opens its preview at half quality. We left it there for opening, importing and exporting, and switched to Full for the jumps. Concat’s preview size comes from its source code: 960 × 540 at Half for our 1920 × 1080 project. We didn’t measure it on screen. Even at half, it draws more pixels than the preview area shows, which is 667 × 374. Concat goes back to Half at every start.
+
+- **The earlier rule:** before the pictures were taken, our rule was that Concat’s stopped picture at Half had to match its stopped picture at Full, with no color channel of any pixel more than 6 of 255 apart. They did not match. The largest difference was up to 180 of 255, and 8.29% of the pixels differed by more than 6.
+- **Why we replaced it:** We replaced it on December 26, after we had seen this result and the times of the first set. At Half, Concat draws more pixels than its preview area shows, and more than FilmCraft draws at Full. Since then we judge the size of the picture an editor draws, not the name of its setting. The counted rounds came after that.
+- **What it does not make equal:** enough pixels does not mean equal work. An editor that draws 1920 × 1080 does more than one that draws 720 × 405.
+- **FilmCraft:** The screen in our test has one real pixel for each point. FilmCraft draws stopped pictures at its Paused setting, Full, which in our 628 × 353 point preview area is 720 × 405 pixels, at least as many as the area has on the screen. Playback is Half by default and no counted job plays the video.
+
+## Premiere Pro speed test
+
+We timed Premiere Pro, Kdenlive, FilmCraft and Shotcut on the same Mac on December 27, 2026, with the same clips and the same four jobs. FilmCraft is our own app. Each time runs from the click or key press to the last change in the watched part of the window. The export ends when the video file is complete. The grade uses each job's middle time.
+
+- **Rounds:** Premiere Pro ran five, the other three editors ran three each. Under our rule, an editor whose times for any job vary by more than 15% runs two more rounds. Only Premiere Pro's time for opening varied that much: rounds 1 and 3 took about 1.5 seconds, rounds 2, 4 and 5 about 6, because the timeline was still filling in. We don't know why. With its first three rounds alone, Premiere Pro would get C (62.0) instead of D (44.4). We decided to count all five before anyone saw a time.
+- **Order:** Kdenlive 1, Premiere Pro 1, Kdenlive 2, Premiere Pro 2, Premiere Pro 3, Kdenlive 3, Premiere Pro 4, FilmCraft and Shotcut 1, Premiere Pro 5, FilmCraft and Shotcut 2, FilmCraft and Shotcut 3. We had planned a fixed order and gave it up because some runs stopped and because only one Adobe app could be open at a time. Nobody had seen a time when we changed it.
+- **Starting point:** Before each job we restored the same saved project, settings and cache. We opened and closed Kdenlive, FilmCraft and Shotcut once before each of their later turns, without timing it. Premiere Pro didn't get that extra start.
+- **Premiere Pro's status icon:** The Progress Dashboard icon changes a second time about five seconds after the project has opened, right where our clock stops waiting. We left that second change out, so chance doesn't decide whether it counts. With it, Premiere Pro would get D (38.1). We set this rule before any counted Premiere Pro round.
+- **Kdenlive’s own messages:** In Kdenlive, the last change when opening is a small time label disappearing from the preview, and when importing it is the message “Loading done” disappearing. Both count, like the messages of the other editors. Without them, Kdenlive would get D (30.1).
+- **Premiere Pro's fourth round:** After the timed steps, its Home window was still empty when our check compared the picture. We kept the round. The record of other programs' load is missing for it, and Adobe's background helpers were busier than in the earlier rounds. Our test program had stopped that round and we first treated it as void. We let it in because the fault came after the last timed step. Nobody had seen a time from any round at that point.
+- **A connection during a round:** In the second round of FilmCraft and Shotcut, one of our agents connected to the test Mac for about five seconds to read files. That fell in none of the timed steps, and our load check kept the round.
+- **Checking the pictures:** AI models that saw no times checked where each step ended. They confirmed 182 of 199 steps. We looked at the other 17 ourselves and kept them all: nine ended on a small message of Kdenlive's or Shotcut's own, six on a change that our partly covered pictures did not show, with the import window already complete, and in two the models misread a Premiere Pro panel that hadn't changed. We made these decisions before we saw a time.
+- **What the exports differ in:** The files weren't the same size. FilmCraft wrote 19.8 Mbit/s, Shotcut and Kdenlive 19.0 and Premiere Pro 18.0.
+
+| App          | Open   | Import | Jumps  | Export | Speed      |
+| ------------ | ------ | ------ | ------ | ------ | ---------- |
+| Premiere Pro | 5.91 s | 1.60 s | 0.56 s | 7.25 s | D (44.38)  |
+| Kdenlive     | 4.31 s | 8.63 s | 4.79 s | 9.11 s | D (21.75)  |
+| FilmCraft    | 0.27 s | 0.97 s | 0.69 s | 6.64 s | A (100.00) |
+| Shotcut      | 5.01 s | 2.44 s | 3.22 s | 8.85 s | D (31.95)  |

@@ -737,7 +737,7 @@ async function executeTurn(
     if (!(await deps.isEngineUsable(engine, { apiKey, owner, orgId }))) {
       return failed(
         "credentials",
-        `No usable model credential for the "${engine.name}" engine for ${owner}. Connect a provider in Settings > Agent > AI providers, or ask a workspace admin to.`,
+        `No usable model credential for the "${engine.name}" engine for ${owner}. Connect a provider in Settings > Agent > Model, or ask a workspace admin to.`,
         { provider: engine.name },
       );
     }

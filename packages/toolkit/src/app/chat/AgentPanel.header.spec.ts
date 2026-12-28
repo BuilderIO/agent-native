@@ -807,6 +807,13 @@ describe("AgentPanel Integrations link", () => {
 });
 
 describe("AgentPanel shortcut hints", () => {
+  it("honors the embedding editor's collapse shortcut without changing other hints", () => {
+    expect(getAgentPanelShortcutHints(true, "⌘⇧\\")).toEqual({
+      ...getAgentPanelShortcutHints(true),
+      toggleSidebar: "⌘⇧\\",
+    });
+  });
+
   it("uses compact modifier glyphs on every platform", () => {
     expect(getAgentPanelShortcutHints(true)).toEqual({
       closeTab: "⌃W",

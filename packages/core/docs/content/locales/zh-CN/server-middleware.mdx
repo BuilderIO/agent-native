@@ -105,7 +105,7 @@ export default defineEventHandler((event) => {
 
 ## 身份验证中间件 {#auth-middleware}
 
-每个代理本机应用都自带 `server/middleware/auth.ts`。它在所有路由上强制执行身份验证，包括公开的页面路由和自定义的 `/api/*` 路由——否则这些路由会绕过框架内置的身份验证。
+每个 Agent-Native 应用都自带 `server/middleware/auth.ts`。它在所有路由上强制执行身份验证，包括公开的页面路由和自定义的 `/api/*` 路由——否则这些路由会绕过框架内置的身份验证。
 
 ### 身份验证守卫 {#auth-guard}
 

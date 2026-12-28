@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "handy",
+  "name": "Handy",
+  "license": {
+    "spdx": "MIT",
+    "url": "https://github.com/cjpais/Handy/blob/v0.10.3/LICENSE"
+  },
+  "upstream": {
+    "repository": "https://github.com/cjpais/Handy",
+    "tag": "v0.10.3",
+    "commit": "bd77b22ee33231114da09aff91b37810b9d0e955",
+    "macosArm64Dmg": {
+      "url": "https://github.com/cjpais/Handy/releases/download/v0.10.3/Handy_0.10.3_aarch64.dmg",
+      "sha256": "b3309a06ff4ed8b9347761051207827a430181038ba9d2f6f589b09032a25a83",
+      "bytes": 15363329,
+      "bundleName": "Handy.app",
+      "executableName": "handy",
+      "bundleId": "com.pais.handy",
+      "teamId": "UWFLB4GC25",
+      "shortVersion": "0.10.3",
+      "minimumSystemVersion": "10.15"
+    }
+  }
+}

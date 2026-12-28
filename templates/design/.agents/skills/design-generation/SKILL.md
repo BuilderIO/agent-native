@@ -3,7 +3,8 @@ name: design-generation
 description: >-
   Generate or refine Design web prototypes and fixed promotional artwork. Use
   when creating screens, variants, ads, social graphics, flyers, posters, or
-  banners. For HubSpot email requests, read hubspot-email instead.
+  banners, and when deciding between generated imagery and SVG/CSS vectors. For
+  HubSpot email requests, read hubspot-email instead.
 ---
 
 # Design generation
@@ -55,6 +56,11 @@ Use `take-design-screenshot` for each returned verification target after all
 sections are complete. Inspect the images, requested data, layout and interaction.
 Check diagnostics and repair hints against the actual render. Report any size
 or behavior you could not check. Recheck repaired screens at the same size.
+
+Before repairing a screen saved by `generate-design`, pass its returned
+`savedFiles[].id` as `fileId` to `get-design-snapshot`. Use the saved markup
+for `edit-design` searches because saving normalizes the generated HTML.
+Keep the existing snapshot and edit sequence for variant picks.
 
 For routine edits or template copies, go directly to `get-design-snapshot`.
 Use `edit-design` with unique search text and the smallest non-overlapping

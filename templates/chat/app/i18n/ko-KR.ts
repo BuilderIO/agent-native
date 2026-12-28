@@ -2,6 +2,7 @@ const messages = {
   composerSources: {
     reference: "대화 참조…",
     group: "대화",
+    people: "사람",
     authentication: "참조를 추가하려면 로그인하세요.",
     invalid: "전송하기 전에 유효한 참조를 선택하세요.",
     unavailable:

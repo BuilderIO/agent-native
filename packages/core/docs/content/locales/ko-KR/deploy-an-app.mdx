@@ -19,11 +19,20 @@ Node.js `22.22+`가 필요합니다.
 | --------------------------------------------------------- | ----------------------------------------------- |
 | [Node.js](/docs/node-js)                                  | 가상 머신처럼 직접 관리하는 서버                |
 | [Docker](/docs/docker)                                    | 직접 관리하는 서버나 컨테이너 호스트의 컨테이너 |
+| [Render](/docs/render)                                    | Render가 Git 저장소에서 빌드하는 웹 서비스      |
 | [Vercel](/docs/vercel)                                    | 관리할 서버가 없는 Vercel 호스팅                |
 | [Netlify](/docs/netlify)                                  | 관리할 서버가 없는 Netlify 호스팅               |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | 관리할 서버가 없는 Cloudflare 네트워크          |
 
-앱이 실행되는 머신을 완전히 제어하고 싶다면 Node.js나 Docker를 선택하세요. 호스트가 앱을 대신 실행하고 HTTPS가 적용된 공개 주소를 제공하기를 원한다면 Vercel, Netlify, Cloudflare Workers를 선택하세요.
+앱이 실행되는 머신을 완전히 제어하고 싶다면 Node.js나 Docker를 선택하세요. 호스트가 앱을 대신 실행하고 HTTPS가 적용된 공개 주소를 제공하기를 원한다면 나머지 옵션 중 하나를 선택하세요.
+
+[Koyeb](/docs/koyeb), [Deno Deploy](/docs/deno-deploy), [AWS Amplify](/docs/aws-amplify), [AWS Lambda](/docs/aws-lambda), [Azure Static Web Apps](/docs/azure-static-web-apps) 가이드도 있습니다.
+
+<Callout tone="warning">
+
+기본 설정에서는 Chat 앱을 여는 사람이면 누구나 계정을 만들 수 있습니다. 팀 전용 앱이라면 주소를 공유하기 전에 [가입을 제한하세요](/docs/administered-deployments#close-signup-and-organization-creation).
+
+</Callout>
 
 ## 모든 배포가 따르는 단계 {#the-steps-every-deployment-follows}
 
@@ -49,7 +58,7 @@ Node.js `22.22+`가 필요합니다.
 
 ### 3단계: 마이그레이션 {#step-3-migrate}
 
-마이그레이션은 앱에 필요한 테이블을 데이터베이스에 만들고 업데이트합니다. 첫 방문 전에 프로덕션 데이터베이스를 대상으로 이 명령을 실행하고, 업그레이드할 때마다 다시 실행하세요.
+마이그레이션은 앱에 필요한 테이블을 데이터베이스에 만들고 업데이트합니다. 첫 방문 전에 프로덕션 데이터베이스를 대상으로 이 명령을 실행하고, 업그레이드할 때마다 다시 실행하세요. 다음 명령을 실행할 터미널에서 `DATABASE_URL`을 설정하세요.
 
 ```bash
 pnpm migrate:production
@@ -59,11 +68,11 @@ pnpm migrate:production
 
 ### 4단계: 빌드 {#step-4-build}
 
-호스트에 맞게 앱을 빌드합니다. 각 가이드는 `NITRO_PRESET`을 설정해 `node`, `vercel`, `netlify`, `cloudflare_module`처럼 해당 호스트가 기대하는 형식으로 빌드가 만들어지도록 합니다.
+호스트에 맞게 앱을 빌드합니다. 대부분의 가이드에서는 `NITRO_PRESET`을 설정해 `node`, `vercel`, `netlify`, `cloudflare_module`처럼 해당 호스트가 기대하는 형식으로 빌드가 만들어지도록 합니다.
 
 ### 5단계: 배포 {#step-5-deploy}
 
-빌드를 시작하거나 업로드합니다. Node.js와 Docker에서는 서버나 컨테이너를 직접 시작합니다. Vercel, Netlify, Cloudflare Workers에서는 명령줄 도구가 빌드를 업로드하고 앱의 공개 주소를 출력합니다.
+빌드를 시작하거나 업로드합니다. Node.js와 Docker에서는 서버나 컨테이너를 직접 시작합니다. Render에서는 Git 저장소를 연결합니다. Vercel, Netlify, Cloudflare Workers에서는 명령줄 도구가 빌드를 업로드하고 앱의 공개 주소를 출력합니다.
 
 <Callout tone="warning">
 
@@ -78,6 +87,20 @@ pnpm migrate:production
 - 계정을 만들고 로그인할 수 있습니다.
 - 만든 데이터가 페이지를 새로 고친 뒤에도 남아 있습니다.
 - 앱에서 사용하는 OAuth 로그인이나 webhook이 공개 주소를 가리킵니다.
+
+## 프로덕션 서버 먼저 테스트하기 {#test-the-production-server-locally}
+
+호스팅 비용을 지불하기 전에 자신의 컴퓨터에서 프로덕션 버전을 실행할 수 있습니다. 테스트용으로 빈 PostgreSQL 데이터베이스를 따로 준비하고 예시 주소를 해당 데이터베이스의 연결 문자열로 바꾸세요. 앱 폴더에서 새 터미널을 열고 다음 명령을 실행하세요.
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+`http://127.0.0.1:3000`을 열고 테스트 데이터로 계정을 만드세요. 서버를 중지하려면 터미널에서 **Ctrl+C**를 누르세요. 이 시크릿은 테스트 전용입니다.
 
 ## 다음 단계 {#whats-next}
 

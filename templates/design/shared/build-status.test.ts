@@ -1,6 +1,10 @@
 import { describe, expect, it } from "vitest";
 
-import { buildStatusView, isAlreadyBuilt } from "./build-status.js";
+import {
+  buildStatusView,
+  isAlreadyBuilt,
+  newestStatusByKey,
+} from "./build-status.js";
 import { changeKey, type PendingChange } from "./pending-changes.js";
 
 const change = (nodeId: string): PendingChange => ({
@@ -35,5 +39,18 @@ describe("isAlreadyBuilt", () => {
     expect(isAlreadyBuilt("unconfirmed", true)).toBe(true);
     expect(isAlreadyBuilt("unconfirmed", false)).toBe(false);
     expect(isAlreadyBuilt("missed", true)).toBe(false);
+  });
+});
+
+describe("newestStatusByKey", () => {
+  it("drops a value a later build of the same slot replaced", () => {
+    const first = change("a");
+    const second = { ...first, after: "green" };
+    const byKey = newestStatusByKey([
+      { change: first, status: "sent" },
+      { change: second, status: "sent" },
+    ]);
+    expect(byKey.has(changeKey(first))).toBe(false);
+    expect(byKey.get(changeKey(second))).toBe("sent");
   });
 });

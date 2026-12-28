@@ -27,7 +27,7 @@ export default createProviderApiDocsAction(
   { fetchDocs: fetchProviderApiDocs },
   {
     description:
-      "Inspect provider API docs/spec metadata, or fetch any public API documentation page, OpenAPI spec, changelog, or web page. Use this before provider-api-request when the exact Google Drive endpoint, export format, payload shape, pagination, or API version is uncertain.",
+      "Inspect provider API docs/spec metadata, or fetch any public API documentation page, OpenAPI spec, changelog, or web page. Use this before provider-api-request when the exact provider endpoint, export format, payload shape, pagination, or API version is uncertain.",
     schema: z.object({
       provider: ProviderSchema.describe(
         "Provider whose API docs/spec to inspect.",

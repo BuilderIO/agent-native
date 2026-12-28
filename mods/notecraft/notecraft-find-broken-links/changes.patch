@@ -301,20 +301,20 @@ index 0000000..04fdb07
 +#[cfg(target_arch = "wasm32")]
 +use notecraft_model::playground::std;
 diff --git a/crates/store/src/lib.rs b/crates/store/src/lib.rs
-index 087259c..ff323ee 100644
+index 2a72d5d..6b37c2a 100644
 --- a/crates/store/src/lib.rs
 +++ b/crates/store/src/lib.rs
-@@ -42,3 +42,4 @@ pub use tree::{Node, NodeInfo};
+@@ -43,3 +43,4 @@ pub use tree::{Node, NodeInfo};
  pub use tree_hash::{TreeSnapshot, file_hash, snapshot_tree, tree_manifest};
  
  pub mod coordination;
 +pub mod broken_links;
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index 87475e4..d07b0d0 100644
+index de29bdd..3f0f329 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -5,6 +5,8 @@
- 
+@@ -6,6 +6,8 @@
+ mod crop;
  #[path = "app/window_capture.rs"]
  mod window_capture;
 +#[path = "app/broken_links.rs"]
@@ -322,7 +322,7 @@ index 87475e4..d07b0d0 100644
  
  use crate::backstage;
  use crate::control::{ControlRequest, ControlServer, base64};
-@@ -2263,6 +2265,8 @@ pub struct NoteCraftApp {
+@@ -2437,6 +2439,8 @@ pub struct NoteCraftApp {
      search_sort: SearchSort,
      /// Search results pinned beside the page (issue #527).
      pinned_search: Option<PinnedSearch>,
@@ -331,7 +331,7 @@ index 87475e4..d07b0d0 100644
      /// The level the row of section tabs shows when it was chosen rather than followed: the
      /// section open then (none for an empty group), and the group or notebook the row shows
      /// (issue #511). Once another section is open, the row shows that section's own level again.
-@@ -2711,6 +2715,7 @@ impl NoteCraftApp {
+@@ -2910,6 +2914,7 @@ impl NoteCraftApp {
              search_scope: SearchScope::default(),
              search_sort: SearchSort::default(),
              pinned_search: None,
@@ -339,7 +339,7 @@ index 87475e4..d07b0d0 100644
              tabs_view: None,
              quick_notes_waiting: false,
              picked_pages: Vec::new(),
-@@ -14540,7 +14545,14 @@ impl NoteCraftApp {
+@@ -15547,7 +15552,14 @@ impl NoteCraftApp {
          }
          let field_id = Id::new(("page-search", ctx.viewport_id()));
          let empty = self.search.trim().is_empty();
@@ -355,7 +355,7 @@ index 87475e4..d07b0d0 100644
              return;
          }
          let mut chosen: Option<PathBuf> = None;
-@@ -14550,6 +14562,7 @@ impl NoteCraftApp {
+@@ -15557,6 +15569,7 @@ impl NoteCraftApp {
          let mut scope = self.search_scope;
          let mut sort = self.search_sort;
          let mut pin = false;
@@ -363,7 +363,7 @@ index 87475e4..d07b0d0 100644
          let tokens = self.tokens;
          // Issue #370: the results hang from the search box itself, as wide as it or wider, and
          // are kept inside the window, rather than sitting at a fixed place on the right.
-@@ -14603,6 +14616,12 @@ impl NoteCraftApp {
+@@ -15614,6 +15627,12 @@ impl NoteCraftApp {
                      {
                          audio = !audio;
                      }
@@ -376,7 +376,7 @@ index 87475e4..d07b0d0 100644
                  });
                  if !empty && !self.hits.is_empty() {
                      ui.horizontal_wrapped(|ui| {
-@@ -14693,6 +14712,7 @@ impl NoteCraftApp {
+@@ -15712,6 +15731,7 @@ impl NoteCraftApp {
          });
          // Keep the query editable while results are open. An outside press dismisses them
          // without consuming the press, so the clicked ribbon or page control still works.
@@ -384,7 +384,7 @@ index 87475e4..d07b0d0 100644
          let search_rect = ctx.read_response(Id::new(("page-search", ctx.viewport_id()))).map(|response| response.rect);
          let outside = ctx.input(|input| {
              input.pointer.any_pressed()
-@@ -14705,6 +14725,12 @@ impl NoteCraftApp {
+@@ -15724,6 +15744,12 @@ impl NoteCraftApp {
              self.pin_search();
              return;
          }
@@ -397,20 +397,20 @@ index 87475e4..d07b0d0 100644
          if let Some(clip) = chosen_clip {
              self.open_spoken_result(ctx, &clip);
              return;
-@@ -20752,6 +20778,7 @@ impl NoteCraftApp {
-         self.tags_panel(ui);
-         self.templates_panel(ui);
-         self.pinned_search_panel(ui);
-+        self.broken_links_panel(ui);
-         self.accessibility_panel(ui);
-         self.linked_notes_panel(ui);
-         #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
+@@ -21989,6 +22015,7 @@ impl NoteCraftApp {
+             self.tags_panel(ui);
+             self.templates_panel(ui);
+             self.pinned_search_panel(ui);
++            self.broken_links_panel(ui);
+             // Only one 300-point review pane fits alongside a useful writing column here.
+             // Keep a linked session alive when its pane is folded away.
+             if self.accessibility_open && self.linked_notes.open && ui.available_width() < 920.0 {
 diff --git a/crates/ui-egui/src/app/broken_links.rs b/crates/ui-egui/src/app/broken_links.rs
 new file mode 100644
 index 0000000..09d8a88
 --- /dev/null
 +++ b/crates/ui-egui/src/app/broken_links.rs
-@@ -0,0 +1,196 @@
+@@ -0,0 +1,214 @@
 +//! Right-side Broken links panel: lists unresolved local link targets across open notebooks
 +//! (or the current search scope) without creating any new pages.
 +
@@ -467,6 +467,7 @@ index 0000000..09d8a88
 +        self.broken_links.scope_label = label;
 +        self.broken_links.scope_dir = dir;
 +        self.broken_links.scan = None;
++        self.prefer_navigation = false;
 +        self.broken_links.open = true;
 +    }
 +
@@ -605,5 +606,22 @@ index 0000000..09d8a88
 +                }
 +            }
 +        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn open_broken_links_for_scope_clears_prefer_navigation() {
++        let temp = notecraft_store::testing::TempDir::new("broken-links-narrow-window");
++        let settings = notecraft_store::Settings::at(temp.path().join("settings.toml"));
++        let session = notecraft_engine::Session::new(temp.path(), settings).expect("session");
++        let mut app = NoteCraftApp::new(session);
++        app.prefer_navigation = true;
++        app.open_broken_links_for_scope();
++        assert!(!app.prefer_navigation, "opening Broken links in a narrow window must clear prefer_navigation");
++        assert!(app.broken_links.open);
 +    }
 +}

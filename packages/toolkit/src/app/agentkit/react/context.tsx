@@ -445,6 +445,8 @@ export interface AgentKitLabels {
   error: string;
   renderError: string;
   runFailed: string;
+  runLeaseLost?: string;
+  runLeaseAttachmentUnavailable?: string;
   continueRun: string;
   continueRunUnavailable: string;
   reconnect: string;
@@ -705,6 +707,8 @@ export const defaultAgentKitLabels: ResolvedAgentKitLabels = {
   error: "Something went wrong",
   renderError: "This content couldn’t be displayed.",
   runFailed: "Run failed",
+  runLeaseLost:
+    "The agent run stopped because the server lost track of it. Unsaved output may be missing.",
   continueRun: "Continue",
   continueRunUnavailable:
     "This run can't be continued anymore. Send a message to keep going.",

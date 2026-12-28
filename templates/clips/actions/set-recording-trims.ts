@@ -18,6 +18,7 @@ import {
 } from "../app/lib/timestamp-mapping.js";
 import { getDb, schema } from "../server/db/index.js";
 import { assertRecordingNotExpired } from "../server/lib/recording-read-access.js";
+import { syncViewerCopy, saveViewerCuts } from "../server/lib/viewer-cuts.js";
 import { assertNativeRecordingMedia } from "./lib/native-media.js";
 
 const MAX_TRIMS = 2_000;
@@ -48,9 +49,10 @@ export default defineAction({
   }),
   mcpTool: "search",
   run: async (args) => {
-    assertRecordingNotExpired(
+    const access = assertRecordingNotExpired(
       await assertAccess("recording", args.recordingId, "editor"),
     );
+    const ownerEmail = (access.resource as { ownerEmail?: string }).ownerEmail;
 
     let incoming: Array<z.infer<typeof TrimSchema>>;
     if (typeof args.trims === "string") {
@@ -93,6 +95,8 @@ export default defineAction({
 
     const db = getDb();
 
+    let savedEdits: string | undefined;
+    let replacedEdits: string | undefined;
     const { outcome, current } = await saveIfCurrent({
       record: "clip_trims",
       expectedRevision: args.expectedRevision,
@@ -119,11 +123,17 @@ export default defineAction({
         };
       },
       isSameSave: (currentTrims) => isSameRecord(currentTrims, trims),
-      write: ({ edits, previousEditsJson }) =>
-        db
+      write: ({ edits, previousEditsJson }) => {
+        replacedEdits = previousEditsJson;
+        savedEdits = saveViewerCuts(
+          previousEditsJson,
+          { ...edits, trims },
+          ownerEmail,
+        );
+        return db
           .update(schema.recordings)
           .set({
-            editsJson: serializeEdits({ ...edits, trims }),
+            editsJson: savedEdits,
             updatedAt: new Date().toISOString(),
           })
           .where(
@@ -132,12 +142,23 @@ export default defineAction({
               eq(schema.recordings.editsJson, previousEditsJson),
             ),
           )
-          .returning({ id: schema.recordings.id }),
+          .returning({ id: schema.recordings.id });
+      },
     });
 
-    const next = { ...current.edits, trims };
+    const next =
+      outcome === "written" && savedEdits
+        ? parseEdits(savedEdits)
+        : { ...current.edits, trims };
     const cuts = trims.filter((t) => t.excluded).length;
     if (outcome === "written") {
+      if (savedEdits)
+        await syncViewerCopy(
+          args.recordingId,
+          replacedEdits,
+          savedEdits,
+          ownerEmail,
+        );
       await writeAppState("refresh-signal", { ts: Date.now() });
       console.log(
         `Set trims on ${args.recordingId}: ${cuts} cut(s), ${trims.length - cuts} split marker(s)`,

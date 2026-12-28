@@ -1,0 +1,836 @@
+{
+  "units": {
+    "alt:autocad:lead": {
+      "h": "3fd8c7739f15",
+      "t": "AutoCAD에서 전환하는 경우, 치수와 단위, 시트 레이아웃을 그대로 유지한 채 편집한 도면을 **다시 보낼 수 있나요**?"
+    },
+    "alt:autocad:overview": {
+      "h": "d018850a2c08",
+      "t": "CADCraft 웹 버전은 DWG를 열거나 연결된 도면을 첨부할 수 없습니다. 설명서에는 데스크톱 앱에서 둘 다 가능하다고 나와 있습니다. Linux에서는 LibreCAD와 QCAD Community 모두 저희가 시험한 DWG를 열지 못했고, DXF를 저장할 때 둘 다 시트 내용을 잃었습니다."
+    },
+    "alt:autocad:orig.intro": {
+      "h": "2b850be078db",
+      "t": "여러 파일에 걸친 **편집 가능한 DWG, 연결된 도면, 도면 시트 세트**에는 AutoCAD를 계속 사용하세요."
+    },
+    "alt:autocad:orig.good": {
+      "h": "017c4cd09fe0",
+      "t": "**도면을 DWG로 유지하세요.** 고객이 편집 가능한 AutoCAD 파일을 돌려 달라고 하면 원본 형식에서 작업할 수 있어요. Autodesk의 eTransmit 도구는 도면을 연결된 파일과 함께 묶어요."
+    },
+    "alt:autocad:orig.bad": {
+      "h": "a1e112a3a8ab",
+      "t": "**구독료가 쌓여요.** Autodesk는 미국 좌석 1개를 연간 $2,095 또는 월 $260으로 꼽아요. Autodesk는 15일 체험판도 제공해요."
+    },
+    "alt:autocad:orig.slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Mac용 AutoCAD에서 열린 사무실 평면도. 책상 행, 선택된 녹색 의자, 반복 도형 팔레트가 보여요."
+    },
+    "alt:autocad:orig.rev.intro": {
+      "h": "4a5e6b289994",
+      "t": "단축키를 이미 알고 있다면 **메뉴를 찾지 않고 선을 그리거나 벽을 자를 수 있습니다**."
+    },
+    "alt:autocad:orig.rev.good[0]": {
+      "h": "017c4cd09fe0",
+      "t": "**도면을 DWG로 유지하세요.** 고객이 편집 가능한 AutoCAD 파일을 돌려 달라고 하면 원본 형식에서 작업할 수 있어요. Autodesk의 eTransmit 도구는 도면을 연결된 파일과 함께 묶어요."
+    },
+    "alt:autocad:orig.rev.good[1]": {
+      "h": "f27dd6bec2ec",
+      "t": "**키보드로 그리세요.** AutoCAD가 그리면서 명령을 입력하게 해 주는 걸 한 사용자가 좋아해요."
+    },
+    "alt:autocad:orig.rev.good[2]": {
+      "h": "022cf07766a1",
+      "t": "**여러 도면에 걸쳐 시트를 관리하세요.** Autodesk의 Sheet Set Manager는 별도 파일에 있어도 프로젝트 전체 시트를 묶어요."
+    },
+    "alt:autocad:orig.rev.bad[0]": {
+      "h": "a1e112a3a8ab",
+      "t": "**구독료가 쌓여요.** Autodesk는 미국 좌석 1개를 연간 $2,095 또는 월 $260으로 꼽아요. Autodesk는 15일 체험판도 제공해요."
+    },
+    "alt:autocad:orig.rev.bad[1]": {
+      "h": "f5f426a6f921",
+      "t": "**명령을 배우는 데 시간이 걸려요.** 튜토리얼 이틀 후에도 새 사용자 한 분은 여전히 헤맨다고 느꼈어요."
+    },
+    "alt:autocad:orig.rev.q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "저는 개인적으로 AutoCAD의 키보드와 명령줄 연동을 사랑해요. 효율적이고 촉감 있는 워크플로를 만들어 줘요."
+    },
+    "alt:autocad:orig.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:autocad:orig.rev.q[1].text": {
+      "h": "6010c482781d",
+      "t": "AutoCAD 기초를 배우려 했는데 튜토리얼 2일 후에도 여전히 압도당하는 기분이었어요."
+    },
+    "alt:autocad:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:autocad:orig.rev.link": {
+      "h": "6d42f5705baa",
+      "t": "AutoCAD 방문하기"
+    },
+    "alt:autocad:orig.rev.qa[0].q": {
+      "h": "62e4125bbe8d",
+      "t": "AutoCAD를 한 달만 결제할 수 있나요?"
+    },
+    "alt:autocad:orig.rev.qa[0].a": {
+      "h": "bcdc9f7d9e2a",
+      "t": "**네.** Autodesk는 미국 월 구독을 $260으로 꼽아요. 연간 요금제의 더 낮은 월 금액은 연간 평균이에요."
+    },
+    "alt:autocad:orig.rev.qa[0].sources[0]": {
+      "h": "2ae14561c825",
+      "t": "Autodesk의 미국 가격"
+    },
+    "alt:autocad:orig.rev.qa[1].q": {
+      "h": "d099e0886881",
+      "t": "DWG를 연결한 도면과 함께 어떻게 보내나요?"
+    },
+    "alt:autocad:orig.rev.qa[1].a": {
+      "h": "676954e69cd5",
+      "t": "**eTransmit는 도면을 의존성과 함께 묶습니다.** 연결된 참조를 포함합니다."
+    },
+    "alt:autocad:orig.rev.qa[1].sources[0]": {
+      "h": "a98e30f143ce",
+      "t": "도면 패키지에 관한 Autodesk 문서"
+    },
+    "alt:autocad:orig.rev.qa[2].q": {
+      "h": "54933a9a7599",
+      "t": "QCAD Community가 읽을 수 있는 DXF를 요청할 수 있나요?"
+    },
+    "alt:autocad:orig.rev.qa[2].a": {
+      "h": "f22cc0a2208b",
+      "t": "**네.** AutoCAD 사용자에게 DXF 사본을 저장하라고 하고 2000 버전을 고르게 하세요. QCAD는 이를 R15라고 불러요."
+    },
+    "alt:autocad:orig.rev.qa[2].sources[0]": {
+      "h": "bc9e891cb128",
+      "t": "AutoCAD Save As"
+    },
+    "alt:autocad:orig.rev.qa[2].sources[1]": {
+      "h": "5b28ada950c0",
+      "t": "QCAD 형식"
+    },
+    "alt:autocad:app:cadcraft.intro": {
+      "h": "e12954959c78",
+      "t": "CADCraft는 **단독 DXF 평면도**에 적합합니다. 도면 아래의 명령줄과 오른쪽의 속성 패널을 알아볼 수 있을 거예요."
+    },
+    "alt:autocad:app:cadcraft.good": {
+      "h": "5b9ff742ed07",
+      "t": "**도면을 축척으로 보여 주세요.** CADCraft 가이드는 도면의 축척 뷰를 시트에 올리는 방법을 보여 줘요."
+    },
+    "alt:autocad:app:cadcraft.bad": {
+      "h": "d91eb9341d58",
+      "t": "**여기서 받는 버전은 AutoCAD 도면에 DXF가 필요합니다.** DWG를 열 수 없고 자동 저장이 없어서 탭을 닫으면 저장하지 않은 작업을 잃을 수 있습니다."
+    },
+    "alt:autocad:app:cadcraft.slides[0].alt": {
+      "h": "3bd69a56820d",
+      "t": "CADCraft에서 왼쪽 원이 선택되고 반지름 49가 오른쪽에 보이는 저희 샘플 플레이트"
+    },
+    "alt:autocad:app:cadcraft.slides[1].alt": {
+      "h": "f17806278a58",
+      "t": "CADCraft 격자에 원 세 개가 있고 도구 세트, 레이어, 속성이 열려 있습니다. File 메뉴를 열고 Save As…를 강조 표시한 뒤 메뉴를 닫습니다. 도면은 여전히 저장되지 않은 상태로 표시됩니다."
+    },
+    "alt:autocad:app:cadcraft.slides[1].clip.alt": {
+      "h": "f17806278a58",
+      "t": "CADCraft 격자에 원 세 개가 있고 도구 세트, 레이어, 속성이 열려 있습니다. File 메뉴를 열고 Save As…를 강조 표시한 뒤 메뉴를 닫습니다. 도면은 여전히 저장되지 않은 상태로 표시됩니다."
+    },
+    "alt:autocad:app:cadcraft.slides[2].alt": {
+      "h": "c6613d3983ac",
+      "t": "치수가 있는 CADCraft의 작은 평면도와 옆의 레이어 목록"
+    },
+    "alt:autocad:app:cadcraft.rev.intro": {
+      "h": "ddc241359823",
+      "t": "Agent-Native는 DXF에서 작동하는 CADCraft 웹 에디션을 설치해요. 데스크톱 앱이 DWG 파일과 연결된 도면에 대한 문서가 있는 에디션이에요."
+    },
+    "alt:autocad:app:cadcraft.rev.good[0]": {
+      "h": "26b48fbb7fdd",
+      "t": "**도면을 축척으로 보여 주세요.** CADCraft 가이드는 시트에서 뷰 축척을 설정하는 방법을 설명해요. 도면 자체는 실제 크기로 유지할 수 있어요."
+    },
+    "alt:autocad:app:cadcraft.rev.good[1]": {
+      "h": "3b0dbc504866",
+      "t": "**구멍을 가리지 않고 패널을 채우세요.** 저희 패널 무늬는 검은색으로 인쇄됐고, 저장한 DXF에서도 편집 가능하게 유지됐습니다."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[0]": {
+      "h": "d91eb9341d58",
+      "t": "**여기서 받는 버전은 AutoCAD 도면에 DXF가 필요합니다.** DWG를 열 수 없고 자동 저장이 없어서 탭을 닫으면 저장하지 않은 작업을 잃을 수 있습니다."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[1]": {
+      "h": "f7c73f1d03b6",
+      "t": "**연결된 도면에는 데스크톱 앱이 필요합니다.** 웹 앱은 DWG 첨부를 거부했고, 도면에 표시하는 대신 연결된 DXF를 별도 탭에서 열었습니다."
+    },
+    "alt:autocad:app:cadcraft.rev.bad[2]": {
+      "h": "5a8bdf22aa2e",
+      "t": "**AutoCAD 플롯 스타일은 그대로 넘어오지 않는다.** CADCraft는 종이에서 선이 어떻게 보이는지 제어하는 바이너리 CTB나 STB 파일을 읽을 수 없다."
+    },
+    "alt:autocad:app:cadcraft.rev.q[0].text": {
+      "h": "01a433e00a87",
+      "t": "이제 제 프로젝트의 매일 쓰는 앱이 됐어요."
+    },
+    "alt:autocad:app:cadcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:autocad:app:cadcraft.rev.q[1].text": {
+      "h": "d7aad936b177",
+      "t": "MCP 브리지로 조종해요. 에이전트 우선 접근은 우리 직종에 정확히 부족했던 것이에요."
+    },
+    "alt:autocad:app:cadcraft.rev.q[1].source": {
+      "h": "52f27b8ed201",
+      "t": "GitHub, 2026, AI 에이전트 쓰기에 대해"
+    },
+    "alt:autocad:app:cadcraft.rev.q[2].text": {
+      "h": "dc2ddee48ac9",
+      "t": "레이아웃이 여러 개인 도면을 CADCraft가 DWG로 저장하면 AutoCAD 2026에서 열리지만 레이아웃 전환이 멈춰요. CADCraft에서는 같은 파일이 작동해요."
+    },
+    "alt:autocad:app:cadcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:autocad:app:cadcraft.rev.q[3].text": {
+      "h": "dd09ebbff68e",
+      "t": "안티앨리어싱이 없어서 글자 레이블이 금세 꽤 읽기 어려워져요."
+    },
+    "alt:autocad:app:cadcraft.rev.q[3].source": {
+      "h": "da3b80a980be",
+      "t": "GitHub, 2026, 축소해 보기에 대해"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].q": {
+      "h": "aa7b2a9e84ec",
+      "t": "DWG에는 CADCraft의 어떤 에디션을 써야 하나요?"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].a": {
+      "h": "dacbfe598f20",
+      "t": "**사본에서 데스크톱 앱을 쓰세요.** 브라우저 에디션은 DXF가 필요해요. CADCraft 제작자는 데스크톱 앱이 DWG를 저장할 때 일부 객체를 버릴 수 있다고 해요."
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].sources[0]": {
+      "h": "0c5fd7ebdd26",
+      "t": "CADCraft 파일 형식"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[0].sources[1]": {
+      "h": "a5b0dd9d21ac",
+      "t": "CADCraft의 알려진 한계"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[1].q": {
+      "h": "82673b5199fb",
+      "t": "제 AutoLISP 루틴이 CADCraft에서 실행될까요?"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[1].a": {
+      "h": "5f61e2e0ed59",
+      "t": "**일부 AutoLISP 루틴은 수정이 필요할 수 있습니다.** CADCraft 로드맵에는 Visual LISP, DCL로 쓴 사용자 지정 대화상자, 리액터가 미완성으로 나열되어 있습니다."
+    },
+    "alt:autocad:app:cadcraft.rev.qa[1].sources[0]": {
+      "h": "6e95123e96bd",
+      "t": "CADCraft 로드맵"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[2].q": {
+      "h": "dce94a3f76dd",
+      "t": "CADCraft는 DWG를 교체하기 전에 백업하나요?"
+    },
+    "alt:autocad:app:cadcraft.rev.qa[2].a": {
+      "h": "9c9a2f04868d",
+      "t": "**네, 데스크톱 빠른 저장용으로는 됩니다.** CADCraft 설명에 따르면 QSAVE는 DWG를 교체하기 전에 묻고 이전 파일을 .bak 사본으로 유지합니다."
+    },
+    "alt:autocad:app:cadcraft.rev.qa[2].sources[0]": {
+      "h": "ed43fd0d0b7a",
+      "t": "CADCraft 저장 경고"
+    },
+    "alt:autocad:app:librecad.intro": {
+      "h": "05e331117852",
+      "t": "LibreCAD는 **DXF로 주고받을 수 있는 평면도**를 위한 무료 2D 제도 앱입니다."
+    },
+    "alt:autocad:app:librecad.good": {
+      "h": "30f46e1e43ae",
+      "t": "**개별 레이어로 작업하려면 DXF를 사용하세요.** 저희 주택 설계도는 별도의 유리 레이어를 유지했습니다."
+    },
+    "alt:autocad:app:librecad.bad": {
+      "h": "3c5779aa4e98",
+      "t": "**DWG 다섯 개 중 어느 것도 열리지 않았습니다.** 오래된 R14 도면 두 개를 포함해 LibreCAD 기본 가져오기에서 열리지 않았습니다."
+    },
+    "alt:autocad:app:librecad.slides[0].alt": {
+      "h": "96644ed64e72",
+      "t": "LibreCAD에서 방 레이블과 차고가 있는 방 3개짜리 집. Layer Tree에서 유리가 강조돼 있어요."
+    },
+    "alt:autocad:app:librecad.slides[0].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite 기여자들"
+    },
+    "alt:autocad:app:librecad.slides[1].alt": {
+      "h": "c798c622822f",
+      "t": "오른쪽 여백에 둥근 심기 기호가 3개 있는 도면 옆 LibreCAD의 Library Browser"
+    },
+    "alt:autocad:app:librecad.slides[2].alt": {
+      "h": "b990baea857f",
+      "t": "LibreCAD의 흑백 미리보기에서 시트 1장에 가구 있는 River House 평면이 보여요."
+    },
+    "alt:autocad:app:librecad.rev.good[0]": {
+      "h": "30f46e1e43ae",
+      "t": "**개별 레이어로 작업하려면 DXF를 사용하세요.** 저희 주택 설계도는 별도의 유리 레이어를 유지했습니다."
+    },
+    "alt:autocad:app:librecad.rev.good[1]": {
+      "h": "7fa4d48558c2",
+      "t": "**기호를 한 번 편집하면 모든 사본이 업데이트됩니다.** 저희 식물 기호 사본 세 개 모두 저장한 도면에서 새 링을 유지했습니다."
+    },
+    "alt:autocad:app:librecad.rev.bad[0]": {
+      "h": "3c5779aa4e98",
+      "t": "**DWG 다섯 개 중 어느 것도 열리지 않았습니다.** 오래된 R14 도면 두 개를 포함해 LibreCAD 기본 가져오기에서 열리지 않았습니다."
+    },
+    "alt:autocad:app:librecad.rev.bad[1]": {
+      "h": "8a0643c4b74c",
+      "t": "**이름 붙은 시트 두 개가 사라졌습니다.** LibreCAD는 평면도는 유지했지만 시트를 빈 레이아웃 하나로 교체했습니다."
+    },
+    "alt:autocad:app:librecad.rev.q[0].text": {
+      "h": "44f15dd0b33c",
+      "t": "계정 없음, 백그라운드 서비스 없음, 완전 무료."
+    },
+    "alt:autocad:app:librecad.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:autocad:app:librecad.rev.q[1].text": {
+      "h": "16c5d151b662",
+      "t": "그리고 librecad는 2D 작업, 집 평면도, 투영 단면도 등에 아주 좋아요."
+    },
+    "alt:autocad:app:librecad.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:autocad:app:librecad.rev.q[2].text": {
+      "h": "9f0cb18d40f9",
+      "t": "LibreCAD는 더 새로운 버전의 dwg라 제 dwg를 열지 못했어요."
+    },
+    "alt:autocad:app:librecad.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:autocad:app:librecad.rev.q[3].text": {
+      "h": "4369ae094330",
+      "t": "LibreCAD는 여전히 강력한 그룹화와 블록 기능이 부족하고, AutoCAD의 DTEXT/MTEXT와 비교하면 텍스트가 더 좋아질 수 있어요."
+    },
+    "alt:autocad:app:librecad.rev.q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].q": {
+      "h": "6f6a11aaf429",
+      "t": "LibreCAD가 열지 못하는 DWG를 쓸 수 있나요?"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].a": {
+      "h": "38081332b849",
+      "t": "**LibreCAD는 가져오기에 실패하면 도면을 변환하라고 권장합니다.** DXF 2000은 QCAD Community가 저장할 수 있었던 형식이기도 합니다."
+    },
+    "alt:autocad:app:librecad.rev.qa[0].sources[0]": {
+      "h": "38b0be5427cf",
+      "t": "LibreCAD의 파일 조언"
+    },
+    "alt:autocad:app:librecad.rev.qa[0].sources[1]": {
+      "h": "5b28ada950c0",
+      "t": "QCAD 형식"
+    },
+    "alt:autocad:app:librecad.rev.qa[1].q": {
+      "h": "b15f6b12cc3a",
+      "t": "LibreCAD에서 문 하나를 바꾸면 다른 문도 업데이트되나요?"
+    },
+    "alt:autocad:app:librecad.rev.qa[1].a": {
+      "h": "c7a5d19b7b7b",
+      "t": "**네, 같은 블록의 인스턴스라면요.** Block List에서 삽입하세요. LibreCAD는 별도 파일에서 반복 가져오면 독립 블록이 생긴다고 해요."
+    },
+    "alt:autocad:app:librecad.rev.qa[1].sources[0]": {
+      "h": "26bd56c17ace",
+      "t": "LibreCAD 블록 가이드"
+    },
+    "alt:autocad:app:librecad.rev.qa[2].q": {
+      "h": "6b468a610d74",
+      "t": "LibreCAD에서 축척대로 인쇄할 수 있나요?"
+    },
+    "alt:autocad:app:librecad.rev.qa[2].a": {
+      "h": "2aa71e98ba18",
+      "t": "**네, PDF로 됩니다.** 도면 단위를 올바르게 설정하면 1:50 PDF가 가장 가까운 밀리미터까지 정확했습니다.\n\n종이 인쇄는 재지 않았습니다."
+    },
+    "alt:autocad:app:librecad.rev.qa[2].sources[0]": {
+      "h": "e4c00d2e6f2a",
+      "t": "LibreCAD의 자주 묻는 질문"
+    },
+    "alt:autocad:app:qcad.intro": {
+      "h": "fe5d8eb65dc7",
+      "t": "QCAD Community는 DXF 2000 파일로 납품할 수 있다면 **키보드 중심의 2D 제도 작업**에 적합합니다."
+    },
+    "alt:autocad:app:qcad.good": {
+      "h": "0cc6cfd69cec",
+      "t": "**그리는 동안 레이어를 보호하세요.** 유리 레이어를 잠그면 실수로 선택할 수 없어요. 숨겼다가 되돌릴 수도 있어요."
+    },
+    "alt:autocad:app:qcad.bad": {
+      "h": "bb718b8bbaeb",
+      "t": "**DWG 가져오기에는 QCAD Professional이 필요합니다.** R14 도면은 Community에서 열리지 않았습니다."
+    },
+    "alt:autocad:app:qcad.slides[0].alt": {
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community에서 열린 Garden House 평면도. 레이어 목록에서 유리 레이어가 선택돼 있어요."
+    },
+    "alt:autocad:app:qcad.slides[0].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "alt:autocad:app:qcad.slides[1].alt": {
+      "h": "ceee1c461c78",
+      "t": "스위치 개구부 위에 주황색 가장자리가 있는 QCAD Community의 키보드 플레이트"
+    },
+    "alt:autocad:app:qcad.slides[1].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "alt:autocad:app:qcad.slides[1].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "alt:autocad:app:qcad.slides[2].alt": {
+      "h": "7650d8ca33c2",
+      "t": "QCAD가 1:50으로 표시된 A3 시트에 검은색으로 Garden House 평면을 보여 줘요."
+    },
+    "alt:autocad:app:qcad.slides[2].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "alt:autocad:app:qcad.rev.intro": {
+      "h": "dafeb00ba922",
+      "t": "QCAD Community는 DXF로 공유하는 2D 도면용이에요. Linux에서는 더 새로운 DXF 도면을 열었지만 Save As는 DXF 2000 (R15)만 제공했어요."
+    },
+    "alt:autocad:app:qcad.rev.good[0]": {
+      "h": "0cc6cfd69cec",
+      "t": "**그리는 동안 레이어를 보호하세요.** 유리 레이어를 잠그면 실수로 선택할 수 없어요. 숨겼다가 되돌릴 수도 있어요."
+    },
+    "alt:autocad:app:qcad.rev.good[1]": {
+      "h": "ca05484913dc",
+      "t": "**도구는 두 글자로 시작하세요.** TR이 QCAD에서 사각형 선택을 시작하므로, 선을 줄이려면 Trim을 사용하세요."
+    },
+    "alt:autocad:app:qcad.rev.bad[0]": {
+      "h": "4cb3091b4cd2",
+      "t": "**Professional 시험이 끝나면 DWG 가져오기가 사라집니다.** R14 도면 세 개 중 어느 것도 Community에서 열리지 않았습니다."
+    },
+    "alt:autocad:app:qcad.rev.bad[1]": {
+      "h": "eaecbc9dd664",
+      "t": "**저장한 DXF의 시트 두 개가 평면도 이미지를 잃었습니다.** 시트 뷰포트와 연결된 도면에는 QCAD Professional이 필요합니다."
+    },
+    "alt:autocad:app:qcad.rev.q[0].text": {
+      "h": "eb76f137959c",
+      "t": "qcad에서 제가 사랑하는 건 키보드 중심으로 움직인다는 점이에요."
+    },
+    "alt:autocad:app:qcad.rev.q[0].source": {
+      "h": "9d8e3685a111",
+      "t": "Hacker News, 2024, QCAD 에디션 명시 없음"
+    },
+    "alt:autocad:app:qcad.rev.q[1].text": {
+      "h": "28dea8fccb6c",
+      "t": "하지만 qcad는 쓰기 매우 직관적이고 Linux에서 실행되며 저렴해요."
+    },
+    "alt:autocad:app:qcad.rev.q[1].source": {
+      "h": "f741a7490a39",
+      "t": "Hacker News, 2026, QCAD 에디션 명시 없음"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].q": {
+      "h": "961063221fea",
+      "t": "QCAD 체험판의 파일을 Community에서 열 수 있나요?"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].a": {
+      "h": "b1a999657e45",
+      "t": "**Professional 시험에는 DWG 가져오기가 포함됩니다.** Community는 제외합니다.\n\nCommunity는 DXF 2018 파일 일부를 열었지만 DXF 2000 (R15)만 저장할 수 있었습니다."
+    },
+    "alt:autocad:app:qcad.rev.qa[0].sources[0]": {
+      "h": "5d671adf56c4",
+      "t": "QCAD 에디션"
+    },
+    "alt:autocad:app:qcad.rev.qa[0].sources[1]": {
+      "h": "0e33bcade83d",
+      "t": "QCAD 다운로드"
+    },
+    "alt:autocad:app:qcad.rev.qa[1].q": {
+      "h": "350ee0ff09bc",
+      "t": "QCAD Community에는 시간 제한이 있나요?"
+    },
+    "alt:autocad:app:qcad.rev.qa[1].a": {
+      "h": "947231e2fc5c",
+      "t": "**아니요.** QCAD 다운로드는 한 번에 15분씩 실행되는 Professional 체험판을 포함해요."
+    },
+    "alt:autocad:app:qcad.rev.qa[1].sources[0]": {
+      "h": "0e33bcade83d",
+      "t": "QCAD 다운로드"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].q": {
+      "h": "bcb7baa91c36",
+      "t": "DWG 파일에는 QCAD Community와 LibreCAD 중 무엇을 고르나요?"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].a": {
+      "h": "18b9d1b4811d",
+      "t": "**LibreCAD도 QCAD Community도 DWG를 열지 못했습니다.** DWG를 되돌려 보내려면 AutoCAD 같은 다른 앱이 필요합니다."
+    },
+    "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
+      "h": "efd84f76d98e",
+      "t": "LibreCAD FAQ"
+    },
+    "alt:autocad:app:qcad.rev.qa[2].sources[1]": {
+      "h": "bac94a35fec2",
+      "t": "QCAD 기능 목록"
+    },
+    "alt:autocad:out:librecad.action": {
+      "h": "d58fd775c52a",
+      "t": "LibreCAD 방문하기"
+    },
+    "alt:autocad:out:qcad.action": {
+      "h": "42ec9603b24f",
+      "t": "QCAD 방문하기"
+    },
+    "alt:autocad:compat.heading": {
+      "h": "d92e9d1db713",
+      "t": "AutoCAD 쓰는 사람에게 도면을 돌려보낼 수 있나요?"
+    },
+    "alt:autocad:compat.body": {
+      "h": "fcf9cc69e7b3",
+      "t": "**CADCraft는 여기서 DXF가 필요합니다.** 제작사는 별도 데스크톱 앱이 DWG를 저장할 때 객체를 잃을 수 있다고 경고합니다.\n\n한 사용자는 CADCraft가 저장한 DWG가 AutoCAD에서 열렸지만 레이아웃을 한 번만 전환할 수 있었다고 보고했습니다."
+    },
+    "alt:autocad:compat.evidence": {
+      "h": "5c86c40bcca3",
+      "t": "CADCraft 레이아웃 보고 읽기"
+    },
+    "alt:autocad:compat.table.takeaway": {
+      "h": "48c988a1c172",
+      "t": "**편집한 DXF가 제대로 보일 수 있어도 데이터를 잃습니다.** 세 무료 앱 중 어느 것도 저희 세트 전체에서 도면 디테일을 모두 온전하게 되돌려 주지 못했습니다."
+    },
+    "alt:autocad:compat.table.caption": {
+      "h": "340ba39e68b0",
+      "t": "세 앱 모두 같은 공개 도면 20개로 시작했어요. 단위나 레이어가 바뀌어도 도면이 AutoCAD에서 올바르게 보일 수 있어요."
+    },
+    "alt:autocad:compat.table.col[0]": {
+      "h": "bb90152769d2",
+      "t": "DWG 파일"
+    },
+    "alt:autocad:compat.table.col[1]": {
+      "h": "d2d61cff97a3",
+      "t": "DXF 도면"
+    },
+    "alt:autocad:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "예상할 것"
+    },
+    "alt:autocad:compat.table.row[0].c[0]": {
+      "h": "fd9e5286f742",
+      "t": "데스크톱 앱 문서화됨; 웹 에디션은 DXF 필요"
+    },
+    "alt:autocad:compat.table.row[0].c[1]": {
+      "h": "14f50feaae0a",
+      "t": "도면 20개 중 18개 열림"
+    },
+    "alt:autocad:compat.table.row[0].c[2]": {
+      "h": "40cf319e53b2",
+      "t": "**AutoCAD는 저장한 사본 하나를 열지 못했습니다.** CADCraft는 도면 하나에서 드릴 노트 아래 선 두 개를 짧게 잘랐고, 사본 18개 중 17개에 빈 레이어를 추가했습니다."
+    },
+    "alt:autocad:compat.table.row[1].c[0]": {
+      "h": "15bf4a1d94b3",
+      "t": "저희 DWG 중 Linux에서 열린 것은 없음"
+    },
+    "alt:autocad:compat.table.row[1].c[1]": {
+      "h": "14f50feaae0a",
+      "t": "도면 20개 중 18개 열림"
+    },
+    "alt:autocad:compat.table.row[1].c[2]": {
+      "h": "e7aa02d1fc73",
+      "t": "**제대로 보인 도면 세 개가 단위를 바꿨고,** 사본 네 개는 페이지 탭을 잃었습니다. 사본 18개 모두 사용하지 않는 선 유형을 얻었고, AutoCAD는 하나를 열지 못했습니다."
+    },
+    "alt:autocad:compat.table.row[2].c[0]": {
+      "h": "15bf4a1d94b3",
+      "t": "저희 DWG 중 Linux에서 열린 것은 없음"
+    },
+    "alt:autocad:compat.table.row[2].c[1]": {
+      "h": "14f50feaae0a",
+      "t": "도면 20개 중 18개 열림"
+    },
+    "alt:autocad:compat.table.row[2].c[2]": {
+      "h": "69c36fc64170",
+      "t": "**AutoCAD는 저장한 사본 하나를 열지 못했습니다.** QCAD는 사본 18개 중 14개에 빈 페이지 탭을 추가했고, 17개에 사용하지 않는 선 유형을 추가했습니다."
+    },
+    "orig:autocad:plans": {
+      "h": "c61dafb50eab",
+      "t": "미국에서 단일 사용자 라이선스 기준 AutoCAD는 **연간 $2,095 또는 월간 $260**이며, 15일 체험판을 제공합니다. 2026년 12월 확인."
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "무료 AutoCAD 대안 보기"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "책상이 줄지어 놓여 있고 초록색 의자가 선택된 상태이며 반복 도형 팔레트가 보이는 Mac용 AutoCAD 사무실 평면도"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "ef9aeeacbb64",
+      "t": "**전체 설계도를 옮기는 것은 CADCraft에서 훨씬 더 빨랐습니다.** 도면을 여는 데는 거의 차이를 느끼지 못했습니다."
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "객체 300,000개가 있는 한 도면에서 네 가지 작업을 각각 세 차례 수행한 중앙값 · 2026년 12월 25일"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "2026년 12월 25일, 같은 MacBook Pro(M5 Pro, 메모리 48 GB, macOS 27.2)에서 두 앱의 시간을 쟀습니다. AutoCAD 2027 (26.0.119.246, 체험판)과 빈 프로필의 테스트 버전 Chrome에서 CADCraft 0.21.0을 사용했습니다. 도면은 자체 스크립트로 만든 28.8 MB DXF 파일로, 여섯 레이어에 선, 원, 호, 닫힌 프레임이 300,000개 있습니다. 각 앱에서 모든 작업을 세 차례 수행하고 가운데 시간을 기록했습니다. 화면이 더 이상 바뀌지 않거나 파일 생성이 끝나면 시간을 멈췄습니다. 앱마다 작업당 0.1초까지는 감점하지 않으며, 두 앱 중 하나에서 1초 이상 걸린 작업만 점수에 반영합니다. 별도의 검토자가 시간을 보지 않은 채 화면을 확인하고 타이머가 멈춘 시점을 검증했습니다. 파일 창에서 Open을 누른 순간부터 도면 전체가 나타날 때까지를 여는 시간으로 쟀습니다. 모두 보기 확대 명령을 한 번 클릭한 순간부터 화면 변화가 끝날 때까지를 축소 시간으로 쟀습니다. 이동 작업은 입력을 마칠 때마다 걸린 대기 시간을 더했습니다. 전체 선택, Move 선택, 시작점 클릭, 대상점 클릭 순서입니다. 이동된 도면을 PDF로 만들었으며, 마지막 클릭이나 Return을 누른 순간부터 파일이 완전히 기록될 때까지 시간을 쟀습니다. 이동된 도면은 DXF로도 저장했습니다. 두 앱 모두 1초보다 훨씬 짧게 걸려 점수에는 반영하지 않았습니다."
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "이동 작업에서 AutoCAD가 오래 기다리는 시간은 시작점을 클릭한 뒤에 발생합니다. 전체 11초 중 약 9초입니다. 전체 선택에는 AutoCAD가 약 0.5초, CADCraft가 1초 걸렸습니다. 시작점을 지정하는 데 왜 그렇게 오래 걸리는지는 알 수 없습니다. 첫 연습 때 AutoCAD 도구 모음 버튼을 누르자 도면 위에 도움말 상자가 나타나서, 메뉴에서 Move를 선택했습니다. 메뉴를 여는 데는 1,000분의 1초도 걸리지 않았으며, 이를 제외해도 AutoCAD 등급은 같습니다. 축소할 때 AutoCAD는 새 화면으로 부드럽게 이동하는데, 이 과정이 1.2초 중 대부분을 차지합니다. CADCraft는 한 번에 새 화면으로 이동합니다. 이 설정은 원래 상태 그대로 사용했습니다. 이동 시간을 계산하지 않아도 AutoCAD 등급은 D입니다. CADCraft는 파일을 연 직후 도면 전체를 보여 주지 않았습니다. 화면에 맞추려면 한 번 더 클릭해야 했고, 그 시간도 포함했습니다. AutoCAD는 도면 전체를 한 번에 보여 줬습니다. 2회차 이동 작업의 각 단계 사이에 CADCraft가 1.9초 동안 계속 작업했습니다. 2회차에 이 1.9초를 포함해도 중앙값과 두 앱의 등급은 달라지지 않습니다. 다른 프로그램이 이 Mac에서 파일을 제거한 시점은 CADCraft의 2회차 작업 30초 전까지였습니다. 다른 프로그램의 부하는 제한 시간 안에 있었으므로 해당 회차는 포함했습니다. 두 앱 모두 여는 시간의 일부 동안 자체 점검이 실행됐습니다. AutoCAD는 약 8%, CADCraft는 약 5%였습니다. 이 시간을 빼도 등급은 같습니다. 제외된 회차는 없었고, 점수에 반영된 회차에서 앱이 충돌한 적도 없습니다. 이 등급은 이 두 앱만 비교합니다. AutoCAD의 세 회차 모두에서 축소 테스트는 계획했던 부분보다 바로 위쪽 도면 영역을 확대한 상태로 시작했습니다. 이것이 시간에 영향을 주는지는 측정하지 않았습니다. 창 목록은 각 회차의 테스트 시작 시점에만 기록했으며, 테스트 내내 기록하지는 않았습니다."
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "객체 300,000개가 있는 도면 열기"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "치수를 새로 재면 부품이 여전히 맞을까요?"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "0241eeea2a4a",
+      "t": "**치수는 업데이트됐지만 부품 모양이 바뀌었다.** LibreCAD에서 처음 늘렸을 때는 이전 측정값이 그대로 남았다.\n\n치수점을 포함했을 때는 측정값이 37에서 47로 바뀌었지만 세로 모서리가 기울기 시작했다."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCAD 오른쪽의 단면에는 수직 단차와 37 치수가 표시되어 있습니다."
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "LibreCAD의 단면 치수가 47로 바뀌었으며, 기존에 직각이던 단차의 어깨 부분이 기울어져 있습니다."
+    },
+    "cmp:autocad:gridIntro": {
+      "h": "54a45477acf8",
+      "t": "**Agent-Native의 CADCraft는 DWG를 열거나 연결된 도면을 불러올 수 없습니다.** DWG, 연결된 표, 연결된 도면에 대한 점수는 별도의 데스크톱 앱을 포함합니다.\n\nQCAD는 DWG 파일, 경로를 따라 복사, 치수 스타일, 시트 뷰포트, 연결된 도면에 Professional을 요구합니다. 이 다섯 도구는 절반 점수를 받습니다.\n\n간단한 2D 설계도에서는 레이어, 블록, 스냅, DXF부터 시작하세요."
+    },
+    "cmp:autocad:takeaway": {
+      "h": "890fe60cf91a",
+      "t": "**고객이 편집 가능한 DWG를 기대하거나, 3D로 모델링하거나, 여러 도면에 걸쳐 시트를 관리한다면 AutoCAD를 계속 사용하세요.** 제대로 보이는 DXF도 단위가 바뀐 채, 추가 레이어가 붙은 채, 페이지 탭이 누락된 채 돌아올 수 있습니다.\n\nAutoCAD로 되돌려 보낼 필요가 없는 개인용 2D 도면에는 CADCraft를 시도해 보세요. DXF 파일이 브라우저에서 들어오는 길이고, 자동 저장이 없어 탭을 닫으면 저장하지 않은 편집을 잃을 수 있습니다.\n\n한 장짜리 DXF 작업, 특히 기호를 재사용하거나 축척 PDF가 필요하면 LibreCAD를 시도해 보세요. 저희 도면에서는 빈 레이아웃 하나가 이름 붙은 시트 두 개를 대신했습니다.\n\n팀이 DXF 2000을 받아들인다면 키보드 제도용으로 QCAD Community를 시도해 보세요. 저장한 DXF의 시트 두 개가 평면도 이미지를 잃었습니다."
+    },
+    "cmp:autocad:method": {
+      "h": "da9d8c6362d7",
+      "t": "AutoCAD에는 Autodesk 문서를 사용했습니다. CADCraft 웹 0.21.0으로 Joshua Vasquez(CC BY 4.0)의 Jubilee 뒷면 패널을 채우고, 청록색 해치를 검은색으로 한 A4 페이지에 단색 PDF로 인쇄하고, DXF를 다시 연 뒤 해치를 편집했습니다. DWG와 DXF를 참조로 첨부하는 것도 시도했습니다. DWG, 해치, 플롯 스타일, 3D 모델링, 시트 레이아웃, DXF에는 웹 0.21.0 출처를 사용했습니다. DWG, CSV 링크, 연결된 도면에는 0.22.1 데스크톱 문서도 읽었습니다. 나머지 행은 0.22.1 출처를 사용합니다.\n\nLinux 창에서 LibreCAD 2.2.1.6과 QCAD Community 27.1.0.0을 테스트했습니다. Linux 및 Qt 호환성을 위한 작은 코드 변경과 함께 소스에서 무료 QCAD 에디션을 빌드했습니다.\n\nLinux 기능 검사에서는 각 DWG를 최소 두 번 시도했습니다. LibreCAD는 R14 도면 두 개를 포함해 DWG 다섯 개 중 어느 것도 열지 못했습니다. QCAD Community는 시도한 R14 파일 세 개 중 어느 것도 열지 못했습니다. 각 앱에서 저장한 DXF를 확인했고 스크립트로 시트 내용을 검사했습니다. 둘 다에서 스냅, 레이어, 블록, 해치, 서식 있는 메모, 흑백 PDF, 원형 복사본도 시도했습니다.\n\nLibreCAD는 침실 세 개짜리 주택 설계도에서 유리 레이어를 나열했습니다. 식물 기호에 더한 링은 다시 연 뒤 사본 세 개 모두에 나타났습니다. 다른 기능 세부 사항은 제작사 문서와 공개 소스 코드에서 가져옵니다.\n\n각 기능은 동등하게 셉니다. 부분 지원은 절반 점수입니다. LibreCAD와 QCAD Community에서는 테스트한 버전의 제작사 문서나 공개 소스 코드에서 찾지 못하면 기능을 누락으로 표시했습니다. QCAD가 이 기능 중 하나를 Professional에서만 판매하면, Community에 포함되지 않더라도 부분 지원으로 셉니다.\n\n호환성에서는 CADCraft 웹 0.21.0, QCAD Community, LibreCAD에 같은 도면 20개 세트를 사용했습니다. 20개 도면은 기계 부품, 패널, 건축 부품을 보여주는 공개 파일로, 회사 일곱 곳과 오픈 하드웨어 프로젝트가 공개했습니다. 대부분 부품 하나를 보여주고, 여덟 개는 도형이 20개 미만입니다. 앱이 전체 건축 시트 세트를 어떻게 다루는지는 보여주지 않습니다. 도면은 테스트한 앱에서 제대로 보이고 AutoCAD에서도 다시 제대로 보여야 합니다. 저희 편집을 다른 변경 없이 유지한 사본만 셉니다. 빈 레이어나 여분 선종처럼 앱이 더하거나 버리는 쓰지 않는 항목은 변경으로 셉니다. LibreCAD는 저장한 사본 18개 모두에 쓰지 않는 선종을 더했고 DWG 두 개를 열지 못해 20개 중 어느 것도 통과하지 못했습니다. 12개에서는 도면 자체가 두 앱 모두에서 제대로 보였습니다. LibreCAD는 그 12개 중 세 개에서 단위를 바꾸고, 사본 18개 중 네 개에서 페이지 탭을 잃었습니다. 나머지 둘의 첫 뷰는 모서리만 보여서 어떻게 보였는지 판단할 수 없었습니다. QCAD Community도 DWG 두 개를 열지 못했고 20개 중 어느 것도 통과하지 못했습니다. 12개에서는 도면 자체가 두 앱 모두에서 제대로 보였습니다. QCAD Community는 그 12개를 포함해 사본 14개에 빈 페이지 탭을 더했고, 저장한 사본 18개 중 17개에 쓰지 않는 선종을 더했습니다. CADCraft는 사본 17개에 빈 레이어를 더했습니다. 다른 하나에서는 드릴 메모 아래 선 두 개가 짧아졌습니다. DWG 두 개를 열지 못했고 20개 중 어느 것도 통과하지 못했습니다. 14개에서는 도면 자체가 두 앱 모두에서 제대로 보였습니다. AutoCAD는 이 세 앱 각각의 사본 하나씩을 열지 못했습니다. AutoCAD은(는) 자체 형식의 기준이므로 호환성에 ‘네이티브 형식’이라고 표시합니다. 종합 등급에는 반영하지 않습니다.\n\n개발은 출시 이후 공개 릴리스가 있는 만료 개월의 비율을 최대 열두 개월까지 측정합니다. 버그 보고서는 사용자 피드백에 반영되지 않습니다. 2026년 12월에 마지막으로 업데이트했습니다."
+    },
+    "cmp:autocad:row:dwg-files.note": {
+      "h": "507604de32a4",
+      "t": "CADCraft 설명서에 따르면 데스크톱 앱은 DWG 파일을 읽지만 저장할 때 객체가 손실될 수 있습니다. CADCraft 웹 앱은 첨부하려던 DWG를 거부하고 DXF를 제안했습니다. LibreCAD에는 기본 DWG 가져오기가 있지만, Linux에서 저희 파일 다섯 개가 하나도 열리지 않았습니다. Linux의 QCAD Community도 시도한 DWG를 하나도 열지 못했습니다. QCAD는 DWG를 Professional 전용으로 제공합니다."
+    },
+    "cmp:autocad:row:object-snaps.note": {
+      "h": "e539a40dd4b5",
+      "t": "앱 4개 모두 끝점, 중점, 중심, 교차용 스냅을 꼽아요. Linux에서는 LibreCAD에서 끝점에, QCAD Community에서 교차점에 스냅했어요. AutoCAD에는 3D 스냅도 있지만 무료 앱 3개에는 없어요."
+    },
+    "cmp:autocad:row:layer-controls.note": {
+      "h": "d685b7119e76",
+      "t": "AutoCAD와 CADCraft는 레이어를 숨기고 격리하고 잠글 수 있어요. 숨기기와 잠그기는 Linux 앱 둘 다에서 작동했어요. 레이어를 격리하려면 LibreCAD에는 Show Active Layer Only가 있고 QCAD는 Community용 비슷한 명령을 꼽아요."
+    },
+    "cmp:autocad:row:reusable-blocks.note": {
+      "h": "e97008064b5e",
+      "t": "이 앱 중 어느 것에서든 블록을 편집하면 사본이 업데이트돼요. Linux의 LibreCAD와 QCAD Community에서 그랬어요. 동적 블록을 만들 수 있는 건 AutoCAD뿐이지만 CADCraft는 기존 블록을 조정할 수 있어요. QCAD는 블록 속성을 Professional에 남겨 둬요."
+    },
+    "cmp:autocad:row:dimension-styles.note": {
+      "h": "af8ec5e25915",
+      "t": "AutoCAD와 CADCraft는 모두 이름 붙은 치수 스타일을 저장해요. QCAD는 치수 스타일을 Professional 기능으로 꼽아요. LibreCAD는 이름 붙은 스타일 전환 없이 도면 전체의 치수 크기, 단위, 정밀도를 설정해요."
+    },
+    "cmp:autocad:row:hatches.note": {
+      "h": "b0ee7bc9cccf",
+      "t": "CADCraft에서는 ANSI31 해치로 패널을 채우면서 구멍을 비워 둘 수 있었습니다. 설명서에는 23개 패턴이 나와 있지만 해치 대화상자에는 미리보기가 없습니다. Linux에서는 LibreCAD와 QCAD Community 모두 영역을 채우면서 빈 부분을 유지했습니다. 두 Linux 앱에서는 윤곽선을 직접 선택했습니다. LibreCAD에서 복잡한 영역을 자동으로 채우는 기능은 시험하지 않았고 QCAD에서는 Professional 전용입니다."
+    },
+    "cmp:autocad:row:sheet-layouts.note": {
+      "h": "4cb9590120f9",
+      "t": "AutoCAD는 축척이 적용된 뷰를 지원합니다. CADCraft 설명서에는 시트에 도면을 축척에 맞게 표시하는 방법이 나와 있습니다. Linux에서는 LibreCAD와 QCAD Community 모두 저장 후 시트 내용이 사라졌습니다. LibreCAD는 인쇄물의 축척을 조정할 수 있지만 시트에 축척 뷰를 배치하는 도구는 없습니다. QCAD에서는 이 기능이 Professional 전용입니다."
+    },
+    "cmp:autocad:row:grid-and-circle-copies.note": {
+      "h": "8190178d17e8",
+      "t": "LibreCAD와 QCAD Community는 둘 다 만들 수 있지만 사본이 별도 객체라 원형 패턴 개수와 간격은 나중에 바꿀 수 없어요. 행과 열로 반복한 블록은 바꿀 수 있어요. AutoCAD와 CADCraft는 어느 패턴이든 개수와 간격을 바꿀 수 있어요."
+    },
+    "cmp:autocad:row:path-arrays.note": {
+      "h": "819f3778e8f3",
+      "t": "CADCraft는 경로를 따라 사본을 올릴 수 있지만 경로는 바뀌어도 업데이트되지 않아요. LibreCAD와 QCAD Community는 블록을 행과 열로 반복할 수 있어요. LibreCAD에서는 경로를 따라 사본을 펴는 방법을 찾지 못했고 QCAD는 그걸 Professional에 남겨 둬요."
+    },
+    "cmp:autocad:row:formatted-notes.note": {
+      "h": "b74a4c1cb0ca",
+      "t": "CADCraft 텍스트 에디터는 입력하는 동안 탭, 들여쓰기, 열의 최종 배치를 보여 주지 않아요. LibreCAD와 QCAD Community는 글꼴과 줄 간격을 바꿀 수 있지만 어느 에디터에도 탭, 들여쓰기, 열 컨트롤이 없어요."
+    },
+    "cmp:autocad:row:dxf-files.note": {
+      "h": "4413c53603bd",
+      "t": "저장한 DXF를 CADCraft에서 다시 열고 해치를 선택한 뒤 축척을 3으로 변경했습니다. CADCraft 설명서에는 2000부터 2018까지 DXF 저장을 지원한다고 나와 있습니다. R12로는 저장할 수 없으며, 여러 화살표를 하나의 메모에 연결하는 개별 선은 합쳐질 수 있습니다. Linux에서 LibreCAD는 DXF 2007 사본을 저장했습니다. QCAD Community는 일부 DXF 2018 도면을 열었지만 저장 형식으로 DXF 2000 (R15)만 제공했습니다. 두 Linux 앱 모두 종이 시트의 내용을 잃었습니다."
+    },
+    "cmp:autocad:row:plot-styles.note": {
+      "h": "f85c44805fe2",
+      "t": "CADCraft에서는 monochrome.ctb를 사용해 한 페이지 PDF에서 청록색 해치를 검은색으로 바꿨습니다. 설명서에 따르면 CADCraft는 AutoCAD의 바이너리 CTB 또는 STB 파일을 읽을 수 없습니다. LibreCAD와 QCAD Community는 컬러 도면을 흑백으로 인쇄할 수 있습니다. 둘 다 CTB 또는 STB 파일을 불러오는 명령은 없습니다."
+    },
+    "cmp:autocad:row:drawing-packages.note": {
+      "h": "9ac0d7cddc8b",
+      "t": "CADCraft, LibreCAD, QCAD Community에서는 도면을 보내기 전에 연결된 파일을 직접 모아야 해요."
+    },
+    "cmp:autocad:row:linked-drawings.note": {
+      "h": "bd554bc43236",
+      "t": "AutoCAD에서는 도면을 첨부하고 다시 불러오거나 해제할 수 있습니다. CADCraft 설명서에는 데스크톱 앱에서 해당 명령을 사용할 수 있다고 나와 있지만, 파일을 닫으면 해제한 도면을 기억하지 못합니다. CADCraft 웹 앱에서는 연결하려던 DXF가 두 번째 탭에서 열렸습니다. 어느 도면에도 참조 항목이 표시되지 않았습니다. QCAD에서는 외부 참조가 Professional 전용입니다. LibreCAD는 가져온 도면을 원본과의 연결 없이 블록으로 파일에 복사합니다."
+    },
+    "cmp:autocad:row:sheet-set-manager.note": {
+      "h": "08394c880216",
+      "t": "CADCraft는 개별 시트 배치는 할 수 있지만 여러 도면을 정리하는 AutoCAD의 Sheet Set Manager는 없어요. LibreCAD와 QCAD Community에도 시트 집합 도구는 없어요."
+    },
+    "cmp:autocad:row:drawing-comparison.note": {
+      "h": "18b2c8869eab",
+      "t": "AutoCAD는 모델 공간에서 변경을 강조 표시하고 CADCraft는 현재 탭만 비교합니다. LibreCAD와 QCAD Community에는 이를 위한 도구가 없습니다."
+    },
+    "cmp:autocad:row:trace-overlays.note": {
+      "h": "bf9e3c73a0ee",
+      "t": "CADCraft에는 원본을 바꾸지 않고 도면에 표시하는 AutoCAD의 Trace 도구가 없어요. LibreCAD와 QCAD Community도 없어요. 별도 레이어에 표시해도 도면은 바뀌어요."
+    },
+    "cmp:autocad:row:linked-tables.note": {
+      "h": "2e40e753375a",
+      "t": "CADCraft 데스크톱 앱은 CSV 파일을 연결합니다. Excel 범위는 연결할 수 없고 변경 내용을 다시 쓸 수도 없습니다. LibreCAD는 텍스트 파일에서 점을 가져올 수 있고 QCAD Community는 CSV에서 그릴 수 있습니다. 두 앱 모두 표를 파일에 연결된 상태로 유지하는 방법은 찾지 못했습니다."
+    },
+    "cmp:autocad:row:geometric-constraints.note": {
+      "h": "0a58faed190b",
+      "t": "AutoCAD와 CADCraft는 이동할 때 선을 평행으로 유지할 수 있어요. LibreCAD와 QCAD Community는 평행선을 그릴 수 있지만 편집한 뒤에는 평행을 유지하지 않아요."
+    },
+    "cmp:autocad:row:3d-modeling.note": {
+      "h": "8261f3964ab4",
+      "t": "CADCraft 설명서에는 3D 솔리드와 곡면이 지원되지 않는다고 나와 있습니다. LibreCAD와 QCAD Community는 2D 제도 도구입니다."
+    },
+    "cmp:autocad:fb[0].love": {
+      "h": "7deb7eecac5b",
+      "t": "한 사용자는 그리면서 **명령 입력**하는 걸 좋아해요."
+    },
+    "cmp:autocad:fb[0].miss": {
+      "h": "d7755201afb4",
+      "t": "초보자 한 분은 튜토리얼 이틀 후에도 여전히 **압도당한다고** 느꼈어요."
+    },
+    "cmp:autocad:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "저는 개인적으로 AutoCAD의 키보드와 명령줄 연동을 사랑해요. 효율적이고 촉감 있는 워크플로를 만들어 줘요."
+    },
+    "cmp:autocad:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:autocad:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "AutoCAD 기초를 배우려 했는데 튜토리얼 2일 후에도 여전히 압도당하는 기분이었어요."
+    },
+    "cmp:autocad:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:autocad:fb[1].love": {
+      "h": "21d06e843ac7",
+      "t": "CADCraft 사용자는 개인 프로젝트용으로 골랐어요. 다른 분은 AI 에이전트로 그리는 걸 설명해요."
+    },
+    "cmp:autocad:fb[1].miss": {
+      "h": "11db2c1f1c37",
+      "t": "한 사용자는 CADCraft가 저장한 DWG를 AutoCAD에서 열 수 있었지만 레이아웃을 한 번만 전환할 수 있었어요. 다른 분은 CADCraft에서 축소했을 때 레이블 읽기가 힘들었다고 보고했어요."
+    },
+    "cmp:autocad:fb[1].q[0].text": {
+      "h": "01a433e00a87",
+      "t": "이제 제 프로젝트의 매일 쓰는 앱이 됐어요."
+    },
+    "cmp:autocad:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:autocad:fb[1].q[1].text": {
+      "h": "d7aad936b177",
+      "t": "MCP 브리지로 조종해요. 에이전트 우선 접근은 우리 직종에 정확히 부족했던 것이에요."
+    },
+    "cmp:autocad:fb[1].q[1].source": {
+      "h": "52f27b8ed201",
+      "t": "GitHub, 2026, AI 에이전트 쓰기에 대해"
+    },
+    "cmp:autocad:fb[1].q[2].text": {
+      "h": "dc2ddee48ac9",
+      "t": "레이아웃이 여러 개인 도면을 CADCraft가 DWG로 저장하면 AutoCAD 2026에서 열리지만 레이아웃 전환이 멈춰요. CADCraft에서는 같은 파일이 작동해요."
+    },
+    "cmp:autocad:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:autocad:fb[1].q[3].text": {
+      "h": "dd09ebbff68e",
+      "t": "안티앨리어싱이 없어서 글자 레이블이 금세 꽤 읽기 어려워져요."
+    },
+    "cmp:autocad:fb[1].q[3].source": {
+      "h": "da3b80a980be",
+      "t": "GitHub, 2026, 축소해 보기에 대해"
+    },
+    "cmp:autocad:trial.summary": {
+      "h": "ef9aeeacbb64",
+      "t": "**전체 설계도를 옮기는 것은 CADCraft에서 훨씬 더 빨랐습니다.** 도면을 여는 데는 거의 차이를 느끼지 못했습니다."
+    },
+    "cmp:autocad:trial.method": {
+      "h": "d893dfb9ae25",
+      "t": "2026년 12월 25일에 같은 MacBook Pro (M5 Pro, 메모리 48 GB, macOS 27.2)에서 두 앱을 측정했어요. AutoCAD 2027 (26.0.119.246, 체험판)과 빈 프로필 Chrome 테스트 버전의 CADCraft 0.21.0입니다. 도면은 저희 스크립트가 만든 DXF 파일 28.8 MB로, 레이어 6개에 선, 원, 호, 닫힌 틀이 300,000개예요. 각 앱이 모든 작업을 3회 했고 가운데 시간이 셈에 들어가요. 시계는 그림이 바뀌기를 멈추거나 파일이 완성될 때 멈춰요. 각 앱은 작업마다 차감 없이 0.1초를 받고, 작업은 최소 한 앱이 1초 이상 필요했을 때만 셈에 들어가요. 별도 판독자가 시간을 모른 채 그림을 확인해 타이머가 멈춘 지점을 확인했어요. 열기는 파일 창에서 Open을 누른 때부터 도면 전체가 나타나기 끝날 때까지예요. 축소는 전체 확대 명령을 한 번 클릭한 때부터 그림이 바뀌기 끝날 때까지예요. 이동에서는 각 입력 후 대기를 더해요. 모두 선택, Move 선택, 시작점 클릭, 목표 클릭입니다. PDF는 이동한 도면을 보여 주고 시간은 마지막 클릭이나 Return부터 파일이 완전히 쓰일 때까지예요. 이동한 도면을 DXF로도 저장했어요. 두 앱 모두 1초를 훨씬 밑돌아서 셈에 넣지 않았어요. 이동할 때 AutoCAD의 긴 대기는 시작점을 클릭한 뒤에 와요. 11초 중 약 9초입니다. 모두 선택은 AutoCAD 약 0.5초, CADCraft 1초 걸렸어요. 시작점이 왜 그렇게 오래 걸리는지는 몰라요. 저희는 첫 연습에서 도구 모음 버튼이 도면 위에 힌트 상자를 보여 줘서 AutoCAD 메뉴에서 Move를 골랐어요. 그 메뉴 열기는 0.001초 미만이었고 그걸 빼도 AutoCAD 등급은 같아요. 축소할 때 AutoCAD는 새 뷰로 미끄러지듯 이동하는데 그게 1.2초 대부분을 차지해요. CADCraft는 한 단계로 점프해요. 그 설정은 발견한 그대로 뒀어요. 미끄러짐 시간 0을 셈에 넣어도 AutoCAD는 여전히 D를 받을 거예요. CADCraft는 열자마자 전체 도면을 보여 주지 않았어요. 화면에 맞추려면 클릭 한 번이 더 필요했고 그 클릭을 셈에 넣었어요. AutoCAD는 한 번에 전체 도면을 보여 줬어요. CADCraft는 라운드 2 이동 단계 사이에서 1.9초 동안 계속 작업했어요. 라운드 2에 그 1.9초를 포함해도 중앙값과 두 등급은 바뀌지 않아요. CADCraft 라운드 2 30초 전까지 다른 프로그램이 이 Mac에서 파일을 지우고 있었어요. 다른 프로그램 부하는 저희 한계 안에 있었으므로 라운드가 셈에 들어가요. 저희 자체 검사는 두 앱 열기 일부 시간에 실행됐어요. AutoCAD 약 8%, CADCraft 5% 시간입니다. 빼도 등급은 같아요. 버려진 라운드 없고 셈에 들어간 라운드에서 어느 앱도 충돌하지 않았어요. 글자는 이 두 앱만 비교해요. AutoCAD 라운드 3회 모두에서 확대 테스트는 계획보다 바로 위 도면 부분에 확대된 채 시작했어요. 그게 시간을 바꾸는지는 측정하지 않았어요. 창 목록은 각 라운드 테스트 시작에만 기록됐고 전 구간에는 기록되지 않았어요."
+    },
+    "cmp:autocad:add[0].summary": {
+      "h": "136165ff7771",
+      "t": "CADCraft가 저희 큰 설계도를 열어 화면에 맞추는 데 가장 빨랐습니다. **LibreCAD가 전체 도면을 가장 빨리 옮겼고**, QCAD Community는 거의 2분 동안 기다리게 했습니다."
+    },
+    "cmp:autocad:add[0].method": {
+      "h": "751693cc7acf",
+      "t": "2026년 12월 26일, 가상 CPU 16개와 NVIDIA L4가 있는 Ubuntu 24.04 클라우드 컴퓨터 한 대에서 각 작업을 세 번 실행했습니다. 제작사가 공개한 코드를 사용해 LibreCAD 2.2.1.7과 QCAD Community 3.33.1을 빌드했습니다. 두 앱 모두 Qt 5.15.13을 사용했습니다. 6개 레이어에 객체 300,000개가 있는 동일한 28.8 MB DXF를 사용했습니다. LibreCAD의 추가 Zoom Auto 명령을 포함해 전체 도면이 나타날 때까지 여는 시간을 측정했습니다. 확대된 화면에서 도면을 맞추는 데 걸리는 대기 시간 네 번을 합산했습니다. 이동 시간은 모두 선택하고 Move를 고른 뒤 시작점과 끝점을 입력하고 확인하는 데 걸린 대기 시간을 합산했으며, LibreCAD 메뉴를 여는 시간도 포함했습니다. 전체를 오른쪽으로 420단위, 위로 297단위 이동했습니다. 각 명령 후 마지막으로 화면에 변화가 보일 때까지 시간을 쟀습니다. 같은 Linux 컴퓨터에서 Chrome for Testing 159.0.8154.112로 CADCraft 0.21.0을 실행했습니다. QCAD와 CADCraft는 시작할 때 전체 도면을 표시했습니다. 세 번의 실행을 모두 계산했습니다. 이 결과는 큰 도면 한 개를 기준으로 측정했습니다."
+    },
+    "cmp:autocad:add[0].gn[CADCraft]": {
+      "h": "2cc01f59955f",
+      "t": "Linux에서 CADCraft의 B를 LibreCAD와 QCAD Community와 비교하세요. A는 Mac에서 AutoCAD와의 별도 비교입니다."
+    },
+    "cmp:autocad:qa[0][0]": {
+      "h": "1f17388fe4d1",
+      "t": "CADCraft Agent-Native 버전이 DWG를 열 수 있나요?"
+    },
+    "cmp:autocad:qa[0][1]": {
+      "h": "a6ec678a2e2e",
+      "t": "아니요. CADCraft는 여기서 DXF가 필요하며, 별도 데스크톱 앱은 DWG를 지원합니다."
+    },
+    "cmp:autocad:qa[0][2]": {
+      "h": "ac34635230d9",
+      "t": "CADCraft 파일 형식"
+    },
+    "cmp:autocad:qa[1][0]": {
+      "h": "ed966a3c6d6c",
+      "t": "CADCraft 평면을 축척으로 인쇄하려면 어떻게 하나요?"
+    },
+    "cmp:autocad:qa[1][1]": {
+      "h": "eb96ff85cfde",
+      "t": "시트 레이아웃에서 뷰 축척을 설정하고 그 시트를 PDF로 내보내세요. CADCraft 유지자는 모델 공간에서 내보내면 도면이 페이지에 맞춰진다고 해요. 축척을 끄고 실제 크기로 PDF를 인쇄해 종이에서 알려진 길이를 재세요."
+    },
+    "cmp:autocad:qa[1][2]": {
+      "h": "37333f945770",
+      "t": "인쇄 축척에 관한 CADCraft 설명"
+    },
+    "cmp:autocad:qa[2][0]": {
+      "h": "81aa4847a1a8",
+      "t": "제도 앱이 서로 다르면 어떤 DXF를 요청하나요?"
+    },
+    "cmp:autocad:qa[2][1]": {
+      "h": "642668e0c9ab",
+      "t": "DXF 2000 (R15)이 세 가지 모두에 공통입니다. LibreCAD는 이를 나열하고, CADCraft는 저장할 수 있으며, Linux의 QCAD Community는 더 새로운 DXF 일부를 열었지만 R15만 저장했습니다."
+    },
+    "cmp:autocad:qa[2][2]": {
+      "h": "03d6c2669edf",
+      "t": "QCAD 파일 형식"
+    },
+    "cmp:autocad:qa[3][0]": {
+      "h": "49460c151b16",
+      "t": "이 무료 앱들에서 솔리드를 모델링할 수 있나요?"
+    },
+    "cmp:autocad:qa[3][1]": {
+      "h": "29a3e7cc9077",
+      "t": "AutoCAD는 3D 솔리드를 지원해요. CADCraft, LibreCAD, QCAD Community는 2D 제도용이에요. LibreCAD의 등각 도면도 여전히 평면 도면이에요."
+    },
+    "cmp:autocad:qa[3][2]": {
+      "h": "0f5b9565a85b",
+      "t": "2차원 제도에서의 LibreCAD"
+    },
+    "cmp:autocad:qa[4][0]": {
+      "h": "71f084a93cde",
+      "t": "CADCraft가 고객 작업 준비가 됐나요?"
+    },
+    "cmp:autocad:qa[4][1]": {
+      "h": "24ca4726b43f",
+      "t": "제작사는 여전히 프리 알파라고 부릅니다. AutoCAD는 저희가 저장한 DXF 사본 하나를 열지 못했고, 데스크톱 앱은 DWG를 저장할 때 객체를 버릴 수 있습니다."
+    },
+    "cmp:autocad:qa[4][2]": {
+      "h": "6e95123e96bd",
+      "t": "CADCraft 로드맵"
+    }
+  }
+}

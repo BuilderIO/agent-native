@@ -21,7 +21,7 @@ how_to:
   heading: AIでランディングページのプロトタイプを作る方法
   steps:
     - title: ローンチの内容を説明する
-      body: Designのホーム画面で、**新しいデザイン**ボックスにローンチブリーフを貼り付けます。[オファー、対象ユーザー、行動喚起](https://www.agent-native.com/articles/how-do-you-build-a-landing-page-with-ai/)を書きましょう。ブリーフをファイルとして添付し、ボックスの下で自社ブランドのデザインシステムを選ぶこともできます。
+      body: Designのホーム画面で、**新しいデザイン**ボックスにローンチブリーフを貼り付けます。オファー、対象ユーザー、行動喚起を書きましょう。ブリーフをファイルとして添付し、ボックスの下で自社ブランドのデザインシステムを選ぶこともできます。
       image:
         dark: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2Fe8d189f62f944b3d935b058b826150b3
         light: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F8db8cda1abfe476f954bfa5bc50a7b6d
@@ -98,4 +98,4 @@ faqs:
     - q: ランディングページを書き出すと何が得られますか？
       a: "**HTML をダウンロード**では、どのブラウザーでも開け、スタイルをインターネット経由で読み込む1つのファイルが得られます。**ZIP をダウンロード**にはページのすべてのファイルが入り、**Figma 用にダウンロード（SVG）**ではFigmaで編集できるレイヤーが得られます。ドキュメントで[すべての書き出し方法](https://www.agent-native.com/docs/template-design-features/#export)を確認できます。"
     - q: チャットボットにランディングページを頼むのと何が違いますか？
-      a: チャットボットでは、ページを見るにはまず受け取ったコードをどこかに貼り付ける必要があります。Designでは、エージェントが見てクリックできるエディター上に、複数の案でページを作ります。同じページを手作業でも、依頼でも変更できます。これが[エージェント型アプリ](https://www.agent-native.com/articles/what-is-an-agent-native-app/)です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。
+      a: チャットボットでは、ページを見るにはまず受け取ったコードをどこかに貼り付ける必要があります。Designでは、エージェントが見てクリックできるエディター上に、複数の案でページを作ります。同じページを手作業でも、依頼でも変更できます。これが[エージェント型アプリ](https://www.agent-native.com/docs/what-is-agent-native/)です。エージェントの頭脳と、アプリの直感的な使いやすさを兼ね備えています。

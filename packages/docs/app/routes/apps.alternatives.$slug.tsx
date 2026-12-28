@@ -11,16 +11,46 @@ import {
   docsLocaleFromSegment,
   sitePathForLocale,
 } from "../components/docs-locale";
-import { StoreAlternatives } from "../components/store-site/store-alternatives";
+import {
+  alternativesGuide,
+  originalGuide,
+  reviewFor,
+} from "../components/store-site/guides";
+import { guideClientLoader } from "../components/store-site/guides/load";
+import { searchTitles } from "../components/store-site/search-titles";
+import {
+  StoreAlternatives,
+  type ComparisonMedia,
+} from "../components/store-site/store-alternatives";
 import {
   alternatives,
   alternativesPath,
 } from "../components/store-site/store-alternatives-data";
 import { comparisonPage } from "../components/store-site/store-comparison";
+import { questionsFor } from "../components/store-site/store-comparison-questions";
+import { separateTests } from "../components/store-site/store-fieldwork";
 import { storeRequestEnabled } from "../components/store-site/store-site-flag";
 import { loadDocsMessages } from "../i18n";
+import {
+  comparisonBundleInput,
+  missingPairedNotes,
+} from "../lib/comparison-bundle.server";
+import { localizedFeatureRows } from "../lib/feature-rows.server";
+import { gradeReasons } from "../lib/grade-reasons.server";
+import { walkAppGuide } from "../lib/guides-i18n-walk";
+import {
+  applyComparisonBundle,
+  resolveUnit,
+  loadGuideI18n,
+} from "../lib/guides-i18n.server";
 import { localeAlternates } from "../lib/site-content-seo";
-import { storeFieldwork } from "../lib/store-fieldwork.server";
+import { socialCard } from "../lib/social-card.server";
+import {
+  guideScores,
+  pageOrders,
+  localizedSpeed,
+} from "../lib/store-report.server";
+import { localizedTaskLabels } from "../lib/task-labels.server";
 import { SITE_URL, storeSocialImageMeta, withDefaultSocialImage } from "../seo";
 
 export async function loader({
@@ -35,9 +65,172 @@ export async function loader({
     return data(null, { status: 404 });
   const messages = await loadDocsMessages(locale);
   if (!messages) throw new Error("Missing catalog for " + locale);
+  const report = guide ? guideScores(guide) : undefined;
+  const localized =
+    guide && locale !== "en-US"
+      ? localizedFeatureRows(locale, guide.slug, report?.fieldwork?.grid)
+      : {};
+  let stage2: {
+    media?: Record<string, ComparisonMedia>;
+    words: ReturnType<typeof alternativesGuide>;
+    original: ReturnType<typeof originalGuide>;
+    questions?: ReturnType<typeof questionsFor>;
+    verdict?: string;
+    method?: string;
+    gridIntro?: string;
+    links?: { label: string; href: string }[];
+  } | null = null;
+  let localizedFieldwork = report?.fieldwork;
+  let localizedRowNotes: Record<string, string> | undefined;
+  if (guide && locale !== "en-US") {
+    const bundle = loadGuideI18n(locale, "comparison", guide.slug);
+    const alt = alternativesGuide(guide.slug);
+    const orig = originalGuide(guide.slug);
+    const applied = applyComparisonBundle(bundle, guide.slug, {
+      alt,
+      orig,
+      cmp: comparisonBundleInput(guide.slug, report),
+      gr: gradeReasons["alternatives/" + guide.slug],
+    });
+    if (applied) {
+      localizedRowNotes = applied.cmp?.speedNotes;
+      // Some windows and gallery slides belong to the app review, which has its own catalog.
+      const media: Record<string, ComparisonMedia> = {};
+      for (const { id } of [...guide.apps, ...(applied.alt.outside ?? [])]) {
+        const review = reviewFor(id);
+        if (!review) continue;
+        const { original, window, opensWithClip, pairs, slides } = review;
+        const catalog = loadGuideI18n(locale, "review", id);
+        media[id] = walkAppGuide(
+          {
+            id,
+            original,
+            slides,
+            ...(window ? { window } : {}),
+            ...(opensWithClip !== undefined ? { opensWithClip } : {}),
+            ...(pairs ? { pairs } : {}),
+          },
+          (key, source) => resolveUnit(catalog, key, source) ?? source,
+        );
+      }
+      stage2 = {
+        media,
+        words: applied.alt,
+        original: applied.orig,
+        ...(applied.cmp?.questions ? { questions: applied.cmp.questions } : {}),
+        ...(applied.cmp?.takeaway ? { verdict: applied.cmp.takeaway } : {}),
+        ...(applied.cmp?.method ? { method: applied.cmp.method } : {}),
+        ...(applied.cmp?.gridIntro ? { gridIntro: applied.cmp.gridIntro } : {}),
+        ...(applied.cmp?.links ? { links: applied.cmp.links } : {}),
+      };
+      if (report?.fieldwork && applied.cmp) {
+        localizedFieldwork = {
+          ...report.fieldwork,
+          ...(applied.cmp.grid ? { grid: applied.cmp.grid } : {}),
+          ...(report.fieldwork.feedback
+            ? {
+                feedback: report.fieldwork.feedback.map((row) => {
+                  const translated = applied.cmp?.feedback?.find(
+                    (item) => item.name === row.name,
+                  );
+                  return translated ? { ...row, ...translated } : row;
+                }),
+              }
+            : {}),
+          ...(applied.cmp.trial ? { trial: applied.cmp.trial } : {}),
+          ...(applied.cmp.additionalTrials
+            ? { additionalTrials: applied.cmp.additionalTrials }
+            : {}),
+        };
+      }
+    } else if ("href" in guide.cover) {
+      stage2 = { words: alt, original: orig };
+    } else if (report?.fieldwork) {
+      localizedFieldwork = {
+        ...report.fieldwork,
+        trial: undefined,
+        additionalTrials: [],
+      };
+    }
+  }
+  const trial = report?.fieldwork?.trial;
+  const localTrial = localizedFieldwork?.trial;
+  const hidePairedSpeed =
+    locale !== "en-US" && missingPairedNotes(trial, localTrial);
+  const translatedNotes = new Map<string, Set<string>>();
+  function addNote(app: string, note: string) {
+    const names = translatedNotes.get(note) ?? new Set<string>();
+    names.add(app);
+    translatedNotes.set(note, names);
+  }
+  function visibleSpeed<
+    T extends
+      | NonNullable<typeof report>["rows"][number]
+      | NonNullable<typeof report>["originalScores"],
+  >(row: T) {
+    if (locale === "en-US") return row;
+    const app = "app" in row ? row.app : row.name;
+    const name = trial?.timedAs?.[app] ?? app;
+    const sharedNote = localizedRowNotes?.[app];
+    if (!hidePairedSpeed && sharedNote && sharedNote !== row.performanceNote) {
+      addNote(app, sharedNote);
+      return localizedSpeed(row, false, sharedNote);
+    }
+    const source = trial?.gradeNotes?.[name];
+    const note = localizedFieldwork?.trial?.gradeNotes?.[name];
+    if (!hidePairedSpeed && source && row.performanceNote === source) {
+      if (note && note !== source) {
+        if (!trial.pairedGradeNotice) addNote(name, note);
+        return localizedSpeed(row, false, note);
+      }
+      if (trial.translatedNotes?.length) {
+        const { performanceNote: _note, ...score } = row;
+        return score;
+      }
+    }
+    return localizedSpeed(row, hidePairedSpeed);
+  }
+  if (hidePairedSpeed && localizedFieldwork) {
+    localizedFieldwork = {
+      ...localizedFieldwork,
+      trial: undefined,
+      additionalTrials: [],
+    };
+  }
+  const scores = report?.rows.map(visibleSpeed);
+  const originalScores = report
+    ? visibleSpeed(report.originalScores)
+    : undefined;
   return {
-    ...comparisonPage(locale, messages, guide),
-    fieldwork: storeFieldwork(locale, guide?.slug),
+    card: socialCard(guide?.path ?? alternativesPath),
+    ...comparisonPage(locale, messages, guide, pageOrders()),
+    stage2,
+    fieldwork: localizedFieldwork,
+    scores,
+    originalScores,
+    translatedSpeedNotes: Array.from(
+      translatedNotes,
+      ([note, names]) =>
+        new Intl.ListFormat(locale).format(names) + ": " + note,
+    ),
+    featureNames: localized.featureNames,
+    appendixNames: localized.appendixNames,
+    taskLabels: localizedTaskLabels(locale, [
+      localizedFieldwork?.trial,
+      ...(localizedFieldwork?.additionalTrials ?? []),
+    ]),
+    separateTests: report?.fieldwork?.trial
+      ? separateTests(
+          report.fieldwork.trial,
+          report.fieldwork.additionalTrials ?? [],
+          guide && (report.fieldwork.trial.timedAs?.[guide.name] ?? guide.name),
+        )
+      : null,
+    timedVersions: report?.fieldwork?.trial?.timedVersions ?? [],
+    speedNotes:
+      locale === "en-US"
+        ? []
+        : (report?.fieldwork?.trial?.translatedNotes ?? []),
   };
 }
 
@@ -46,13 +239,15 @@ export const meta: MetaFunction<typeof loader> = ({
   params,
 }) => {
   if (!page) return [{ name: "robots", content: "noindex" }];
-  const { title, description, path, locale, items } = page;
-  // Only describe evidence shown in this edition. Keep the H1 and share cards short.
-  const searchTitle =
-    locale === "en-US" && params.slug
-      ? comparisonTitles[params.slug]
-      : undefined;
-  const documentTitle = searchTitle ?? title + " | Agent-Native";
+  const { title, searchDescription: description, path, locale, items } = page;
+  const searchTitle = locale === "en-US" ? searchTitles[path] : undefined;
+  // Without its own search title, a page uses its heading and an ending.
+  const ending =
+    locale === "en-US" && params.slug === "photoshop"
+      ? "PhotoCraft vs. Compositor"
+      : "Agent-Native";
+  const documentTitle = searchTitle ?? title + " | " + ending;
+  const sharedTitle = searchTitle ?? title;
   const url = (path: string) => SITE_URL + sitePathForLocale(path, locale);
   const crumbs: [string, string][] = [
     [page.appsLabel, "/apps"],
@@ -90,15 +285,15 @@ export const meta: MetaFunction<typeof loader> = ({
     { title: documentTitle },
     { name: "description", content: description },
     { name: "robots", content: "max-image-preview:large" },
-    { property: "og:title", content: title },
+    { property: "og:title", content: sharedTitle },
     { property: "og:type", content: params.slug ? "article" : "website" },
     { property: "og:locale", content: locale.replace("-", "_") },
     ...DOCS_LOCALES.filter((other) => other !== locale).map((other) => ({
       property: "og:locale:alternate",
       content: other.replace("-", "_"),
     })),
-    ...storeSocialImageMeta(params.slug ?? "index", title),
-    { name: "twitter:title", content: title },
+    ...storeSocialImageMeta(page.card, title),
+    { name: "twitter:title", content: sharedTitle },
     { name: "twitter:description", content: description },
     {
       tagName: "link",
@@ -113,38 +308,10 @@ export const meta: MetaFunction<typeof loader> = ({
   ]);
 };
 
+export const clientLoader = guideClientLoader;
+
 export default function Alternatives() {
   const page = useLoaderData<typeof loader>();
   if (!page) return <h1>404</h1>;
   return <StoreAlternatives page={page} />;
 }
-
-// English search titles name the task or limitation a reader can check on the page.
-// Keep clients, demos and products with separate usage costs distinct.
-const comparisonTitles: Record<string, string> = {
-  photoshop: "Free Photoshop alternatives: PhotoCraft’s 26-file PSD test",
-  lightroom: "LightCraft as a free Lightroom alternative for RAW photos",
-  illustrator:
-    "Free Illustrator alternatives for SVG, PDF and editable artwork",
-  word: "WordCraft as a free Microsoft Word alternative: 20 DOCX files",
-  acrobat: "A free Adobe Acrobat alternative for scans: PdfCraft OCR",
-  excel: "Free Excel alternatives: XLSX files, formulas and VBA limits",
-  autocad: "CADCraft as a free AutoCAD alternative for 2D drawings",
-  dropbox: "Syncthing as a free Dropbox alternative for syncing devices",
-  "after-effects":
-    "Free After Effects alternatives for animation and video titles",
-  powerpoint: "Free PowerPoint alternatives: editing and sharing PPTX files",
-  indesign: "DesignCraft as a free InDesign alternative: INDD and IDML support",
-  capcut: "FilmCraft as a free CapCut alternative: captions and MP4 export",
-  "premiere-pro":
-    "A free Premiere Pro alternative: editing and exporting in FilmCraft",
-  solidworks: "A free SolidWorks alternative for 3D modeling and STL export",
-  loom: "A free Loom alternative for screen recording and subtitles",
-  lucidchart:
-    "Free Lucidchart alternatives for flowcharts and database diagrams",
-  figma: "Free Figma alternatives: 25 FIG files in FigCraft and OpenPencil",
-  miro: "Free Miro alternatives for whiteboards and diagrams",
-  notion: "Free Notion alternatives for notes, Markdown and local files",
-  chatgpt: "Is Open WebUI free? Local models, API costs and ChatGPT imports",
-  "vs-code": "VS Code alternatives: startup, editing and save benchmarks",
-};

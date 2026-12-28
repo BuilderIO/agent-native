@@ -32,7 +32,7 @@ OpenAI 插件扩展为模型调用的 MCP 工具增加应用启动入口。启�
 
 每当用户需要 UI 时，将真正的 React 应用程序与 `embedRoute()` 或 `embedApp()` 一起使用。思维模型很简单：操作的 `link` 目标也是 MCP 应用程序嵌入目标。将操作公开为正常操作/工具，返回与 `link` 相关的深层链接，并添加 `mcpApp.resource = embedApp(...)`，以便有能力的主机内联加载相同的路由，而不是打开新选项卡。当两者都应该从同一路由构建时，更喜欢 `embedRoute({ title, openLabel, path })`：它是一种方便的包装器，可以从一次调用中返回匹配的 `link` 和 `mcpApp` 字段，而 `embedApp(...)` 是您直接分配给 `mcpApp.resource` 的较低级别资源。
 
-这意味着完整的应用程序嵌入可以执行路由打开后可以执行的任何操作：查看或编辑电子邮件草稿、显示过滤的收件箱/搜索、打开日历事件或事件草稿、加载扩展页面、检查完整的分析仪表板或保存的分析、在幻灯片编辑器中继续幻灯片或打开设计项目/编辑器。优先选择 URL/深层链接参数和现有的 `/_agent-native/open` 导航/应用程序状态桥，而不是为 MCP 应用程序发明第二个状态协议。
+这意味着完整的应用程序嵌入可以执行路由打开后可以执行的任何操作：查看或编辑电子邮件草稿、显示过滤的收件箱/搜索、打开日历事件或事件草稿、检查完整的分析仪表板或保存的分析、在幻灯片编辑器中继续幻灯片或打开设计项目/编辑器。优先选择 URL/深层链接参数和现有的 `/_agent-native/open` 导航/应用程序状态桥，而不是为 MCP 应用程序发明第二个状态协议。
 
 在极少数情况下，正确的目标是渲染一个共享 React 组件而不是整个应用程序 shell 的集中应用程序路径。 Analytics 的 `/chart` 路线就是模型：它在 URL 中采用紧凑的 `SqlPanel` 有效负载，并呈现仪表板使用的相同图表组件。这仍然是一个应用程序嵌入，而不是一个普通的 HTML MCP 应用程序。通过正常操作 / `open_app({ path, embed: true })` 公开或调用它，保持 URL 的确定性，并让 `embedApp()` 内联渲染该路由。
 
@@ -147,11 +147,11 @@ export default defineAction({
 
 MCP 服务器通告扩展 `io.modelcontextprotocol/ui`，将 `_meta.ui.resourceUri` 和 `_meta["ui/resourceUri"]` 添加到 `tools/list`，并且还发出 ChatGPT 应用 SDK 兼容性元数据（`openai/outputTemplate`、小部件 CSP/描述/可访问性）。它通过 `resources/list`、`resources/templates/list` 和 `resources/read` 使用 MIME `text/html;profile=mcp-app` 公开 HTML。 stdio 代理从实时应用程序转发这些资源处理程序，因此桌面和 CLI 客户端可以看到与 HTTP 客户端相同的资源。
 
-即使添加 `mcpApp` 也保留现有的 `link` 构建器。仅 CLI 的客户端、较旧的主机以及任何不呈现 MCP 应用程序的主机将忽略 UI 元数据，并且仍然需要 `"Open in … →"` 链接。 `embedApp()` 使用该链接作为其启动目标，调用仅应用程序的 `create_embed_session` 帮助程序，在 `/_agent-native/embed/start` 交换一次性 SQL 票证，并通过短暂的浏览器会话以及同源提取的承载回退将 MCP 应用程序框架导航到目标路由。 `open_app({ app, path, embed: true })` 是用于完整仪表板、过滤收件箱、日历草稿视图、分析和扩展页面等路线的通用逃生口，当完整应用程序是最清晰的审查/编辑界面时，应广泛使用。
+即使添加 `mcpApp` 也保留现有的 `link` 构建器。仅 CLI 的客户端、较旧的主机以及任何不呈现 MCP 应用程序的主机将忽略 UI 元数据，并且仍然需要 `"Open in … →"` 链接。 `embedApp()` 使用该链接作为其启动目标，调用仅应用程序的 `create_embed_session` 帮助程序，在 `/_agent-native/embed/start` 交换一次性 SQL 票证，并通过短暂的浏览器会话以及同源提取的承载回退将 MCP 应用程序框架导航到目标路由。 `open_app({ app, path, embed: true })` 是用于完整仪表板、过滤收件箱、日历草稿视图和分析等路线的通用逃生口，当完整应用程序是最清晰的审查/编辑界面时，应广泛使用。
 
 `embedApp()` 在资源 CSP 中包含 MCP 请求源，以便启动器可以获取并在明确请求时构建已签名的第一方应用程序路由。 Dispatch 将授予的应用程序的确切来源添加到其 `open_app` 资源中，以便单个 Dispatch 连接器可以内联邮件、日历、幻灯片和其他内容，而无需允许每个 HTTPS 来源。仅为真正嵌入第三方播放器或加载第三方资源的自定义 MCP 应用传递额外的框架或资源域。
 
-在这些 `embedApp()` 路由中，`sendToAgentChat()` 是嵌入感知的。自动提交的提示会以 `ui/update-model-context` 加 `ui/message` 的形式中继到 MCP 主机，因此嵌入式应用程序中的按钮可以有意从所选应用程序状态继续 Claude/ChatGPT 对话。隐藏上下文作为模型上下文发送；可见的用户转向仅保留应用程序的提示，这避免了围绕内部应用程序状态文件路径的可怕的主机同意。 `submit: false` 保留本地预填充/审核行为。
+在这些 `embedApp()` 路由中，`sendToAgentChat()` 是嵌入感知的。自动提交的提示会以 `ui/update-model-context` 加 `ui/message` 的形式中继到 MCP 主机，因此嵌入式应用程序中的按钮可以有意从所选应用程序状态继续 Claude/ChatGPT 对话。隐藏上下文作为模型上下文发送；可见的用户回合仅保留应用程序的提示，这避免了围绕内部应用程序状态文件路径的可怕的主机同意。 `submit: false` 保留本地预填充/审核行为。
 
 ### 无需登录的视图 {#result-views}
 
@@ -228,7 +228,7 @@ export default function PageView() {
 
 MCP 应用嵌入是路线嵌入，而不是单独的迷你产品。 `embedApp()` 从操作的 `link` 目标开始，创建一个短暂的嵌入会话，并启动该签名的应用程序路由。当主机可以直接水合路线时，标准 MCP 应用程序主机可以自行导航 MCP 应用程序框架。
 
-<Diagram id="doc-block-1unh51g" title={"两条主桥路径，一条签名路由"} summary={"克劳德移植了水合路线，使用直接ui/_bridge； ChatGPT 通过 window.openai 获取受控 iframe，并通过 postMessage 中继主机操作。两者都指向同一个签名的应用程序路由。"}>
+<Diagram id="doc-block-1unh51g" title={"两条主桥路径，一条签名路由"} summary={"Claude 移植了水合路线，使用直接ui/_bridge； ChatGPT 通过 window.openai 获取受控 iframe，并通过 postMessage 中继主机操作。两者都指向同一个签名的应用程序路由。"}>
 
 ```html
 <div class="diagram-bridge">
@@ -298,8 +298,6 @@ ChatGPT通过`window.openai`获得专用的兼容路径：启动文档直接读�
 
 请勿将标准 `_meta.ui.domain` 设置为应用程序 URL。 MCP Apps 将该字段视为特定于主机的字段：Claude 验证 `{hash}.claudemcpcontent.com` 样式的沙箱域，而 ChatGPT 使用自己的 `openai/widgetDomain` 元数据。除非您故意发出特定于主机的值，否则请省略 `ui.domain`；主机将选择默认沙箱源。
 
-扩展页面将其沙箱保留在 MCP 聊天嵌入中，而无需导航第二个路由 iframe。正常应用程序使用会将 `/_agent-native/extensions/:id/render` 呈现为沙盒子 iframe。在 MCP 聊天桥模式下，框架在路由 iframe 内呈现与沙箱 `srcDoc` 相同的扩展文档，避免主机 `frame-ancestors` / `X-Frame-Options` 故障，同时保留 `sandbox="allow-scripts allow-forms"`。
-
 资源 shell 拥有外部主机大小。 `embedApp({ height })`默认为`560px`，将外壳夹到`320-900px`，并为小工具栏保留`44px`，因此路线视口为`height - 44px`。保持嵌入式应用程序路由内部可滚动，并让启动器报告有界的固有高度而不是完整的文档高度；否则主机自动调整大小可以将一个普通的应用页面变成一个很高的聊天神器。更改的 shell 仅影响新的 MCP App 资源和新的工具调用。旧的 ChatGPT/Claude 对话框架可以保留以前的资源行为，因此在判断修复之前使用新的内联渲染验证大小。 当主机拥有该框架时（侧面板、全屏或画中画视图，或 `containerDimensions.height`），shell 会改为填满整个框架，并且不再报告固有高度。 目录小组件（ChatGPT 和 Codex 插件应用）是运行在宿主窗格中的编辑器，因此始终填满框架。当宿主仅根据小组件上报的高度来确定窗格大小时（Codex 和 ChatGPT 的侧边面板只提供一个很小的 `containerDimensions.maxHeight` 提示，而不是具体高度），shell 会上报查看者的屏幕高度，而不是应用的内容高度。
 
 ### 嵌入模式 {#embed-modes}
@@ -331,7 +329,7 @@ Claude默认使用单帧移植路径。在调试主机模块加载行为时，�
 
 支持内联渲染 MCP Apps 的主机包括网页版、桌面版和移动版 Claude 聊天，以及 Claude Desktop 的 [Code](https://github.com/anthropics/claude-code/issues/103809) 选项卡； ChatGPT; VS Code GitHub Copilot (1.109+); Microsoft 365 Copilot; Cursor (2.6+); Goose; Postman; MCPJam; Codex Desktop (26.616+); T3 Code (Codex). 支持情况因套餐、发布渠道和客户端版本而异，请参阅 [MCP extension support matrix](https://modelcontextprotocol.io/extensions/client-matrix)。 ChatGPT 自定义 MCP 应用程序可通过 ChatGPT Web 上的商业和企业/教育工作区的开发人员模式使用；请参阅 OpenAI 的 [developer mode and MCP apps](https://help.openai.com/en/articles/12584461-developer-mode-and-full-mcp-apps-in-chatgpt-beta) 注释。
 
-在 Claude Code 终端、Cowork、claude.ai 网页版 Code 和 Codex CLI 中，请使用深层链接后备方案。[Cowork 尚未声明支持 MCP Apps，在同一连接器上使用它可能会导致 Chat 中的内联应用消失，直到您重新连接该连接器。](https://github.com/anthropics/claude-code/issues/103924) 当主机选择不渲染 iframe 时，深层链接仍然是可靠的后备方案。实际上，每个代理本机应用程序都应使用以下两种方式编写：用于在有能力的主机中进行内联审核/编辑的 MCP 应用程序，以及用于通用往返返回完整应用程序的 `link` 应用程序。
+在 Claude Code 终端、Cowork、claude.ai 网页版 Code 和 Codex CLI 中，请使用深层链接后备方案。[Cowork 尚未声明支持 MCP Apps，在同一连接器上使用它可能会导致 Chat 中的内联应用消失，直到您重新连接该连接器。](https://github.com/anthropics/claude-code/issues/103924) 当主机选择不渲染 iframe 时，深层链接仍然是可靠的后备方案。实际上，每个 Agent-Native 应用程序都应使用以下两种方式编写：用于在有能力的主机中进行内联审核/编辑的 MCP 应用程序，以及用于通用往返返回完整应用程序的 `link` 应用程序。
 
 Claude 和 ChatGPT 可以缓存现有自定义连接器的工具和资源元数据。更改MCP App元数据后，使用新的工具调用进行验证；如果主机仍使用旧描述符，请重新连接 Claude 连接器或重新扫描/检查 ChatGPT 连接器，以便刷新目录。如果部署后 Claude 在工具描述符上记录了有关 `_meta.ui.csp` 或 `_meta.ui.permissions` 的警告，则该连接器正在使用过时的元数据：删除/重新连接 Claude 连接器并开始新的聊天。
 

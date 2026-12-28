@@ -164,6 +164,22 @@ La plupart des actions ne lisent que `ctx?.userEmail` et `ctx?.orgId`, le [déco
 
 `run()` reste rétrocompatible : les gestionnaires existants à un argument et les gestionnaires qui ne déstructurent que `{ send }` continuent de fonctionner sans changement.
 
+### Points de contrôle d’annulation {#cancellation}
+
+Les appels de base de données effectués avec les helpers `getDb()` et `getDbExec()` du framework vérifient automatiquement le signal actif de l’action avant de démarrer une instruction. Les actions personnalisées peuvent utiliser le même signal pour les opérations hors base de données avec `throwIfActionAborted(ctx)` :
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+Utilisez ce point de contrôle après une opération attendue et avant de démarrer un autre effet secondaire ; les instructions de base de données n’exigent pas de vérification manuelle après chaque appel. Une opération déjà acceptée par le pilote n’est pas interrompue par cette vérification et peut se terminer. L’annulation ne garantit pas l’annulation d’un travail déjà validé. Voir [Annulation de la base de données](/docs/server-database#cancellation) pour le comportement des files d’attente, des instructions et des transactions.
+
 ### L’union `caller` {#caller}
 
 `caller` est l’union `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"` :

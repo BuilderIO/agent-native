@@ -1,23 +1,35 @@
 // @vitest-environment jsdom
 
-import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { renderToString } from "react-dom/server";
 import { Link, MemoryRouter, Route, Routes, useNavigate } from "react-router";
-import { afterEach, expect, it, onTestFinished, vi } from "vitest";
+import { afterEach, beforeEach, expect, it, onTestFinished, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
 import { ShellSettledProvider } from "../../shell-ready";
-import { AppDetail, StoreApps } from "./store-apps";
+import { StoreSeedProvider } from "../../store-seed";
+import { AppDetail } from "./store-apps";
 import {
   apps,
   featuredApps,
   firstPartyNames,
-  groupForApp,
+  homeCatalog,
   homeRows,
   storeApps,
 } from "./store-content";
-import { STORE_META, storeAppsMeta } from "./store-meta";
+import { storeHubMeta } from "./store-meta";
+import { StoreModDetail } from "./store-mod-detail";
+import { modsInGroup, publicMods } from "./store-mods-data";
+import { storeSharePath } from "./store-pages";
 import { Rail } from "./store-rail";
+import { featuredPicks } from "./store-shelf";
+import { StorePages } from "./store-test-pages";
 import { FeaturedApps } from "./store-tiles";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
@@ -34,7 +46,15 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
   },
 }));
 
+// oracle-change: Some listing pictures are kept with our guides and samples.
+const appPictures =
+  'img[src^="/store-preview/"]:not([src^="/store-preview/icons/"])';
+
 afterEach(cleanup);
+// jsdom has no layout or scrolling methods.
+beforeEach(() => {
+  HTMLElement.prototype.scrollIntoView = vi.fn();
+});
 
 function mockRailScrolling() {
   onTestFinished(() => {
@@ -50,15 +70,10 @@ function mockRailScrolling() {
 }
 
 it("shows each app once and accepts a localized category in search", () => {
-  const { container } = render(
-    <MemoryRouter initialEntries={["/apps/?tab=apps"]}>
-      <StoreApps />
-    </MemoryRouter>,
-  );
+  const { container } = render(<StorePages at="/apps/?tab=apps" />);
   const links = () =>
-    Array.from(
-      container.querySelectorAll('#store-tabpanel a[href*="/apps/store/"]'),
-      (a) => a.getAttribute("href"),
+    Array.from(container.querySelectorAll('a[href*="/apps/store/"]'), (a) =>
+      a.getAttribute("href"),
     );
   expect(links()).toHaveLength(storeApps.length);
   for (const [id, name] of Object.entries({
@@ -94,78 +109,117 @@ it("shows each app once and accepts a localized category in search", () => {
   }
 });
 
-it("hydrates curated Featured links, then keeps one selection across the homepage and Store tabs", async () => {
-  vi.resetModules();
-  // Equal draws make the modest category preference observable without
-  // a statistical test. Normal visit draws can select any eligible app.
-  const random = vi.spyOn(Math, "random").mockReturnValue(0.5);
-  onTestFinished(() => random.mockRestore());
-  const { StoreApps: VisitStore } = await import("./store-apps");
-  const { FeaturedApps: VisitFeatured } = await import("./store-tiles");
-  const { ShellSettledProvider: Settled } = await import("../../shell-ready");
-  random.mockRestore();
+it("finds a mod for an app that has no listing of its own", () => {
+  const { container } = render(<StorePages at="/apps/?tab=apps&q=VS%20Code" />);
+  const hrefs = Array.from(container.querySelectorAll("a[href]"), (a) =>
+    a.getAttribute("href"),
+  );
+  expect(hrefs).toContain("/fr-fr/apps/store/code-server/");
+  expect(hrefs).toContain("/fr-fr/apps/mods/vscode-canvas/");
+  expect(hrefs).not.toContain("/fr-fr/apps/store/vscode/");
+});
 
-  const page = (mounted: boolean) => (
-    <Settled value={mounted}>
-      <MemoryRouter initialEntries={["/apps/"]}>
-        <VisitStore />
-      </MemoryRouter>
-    </Settled>
+const appLinks = (root: Element) =>
+  Array.from(
+    root.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/"]'),
+    (link) => link.pathname + link.search,
   );
-  const container = document.createElement("div");
-  container.innerHTML = renderToString(page(false));
-  document.body.append(container);
-  const links = (root: Element) =>
-    Array.from(
-      root.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/store/"]'),
-      (link) => link.pathname,
-    );
+
+function seeded(seed: number, at: string, settled: boolean) {
+  return (
+    <StoreSeedProvider value={seed}>
+      <ShellSettledProvider value={settled}>
+        <StorePages at={at} />
+      </ShellSettledProvider>
+    </StoreSeedProvider>
+  );
+}
+
+// oracle-change: one server-drawn seed replaces the curated first render and the browser's own shuffle.
+// oracle-change: the Mods page keeps one order, so people find a mod where they last saw it.
+it.each([
+  ["/apps/", 6],
+  ["/apps/?category=creative", 6],
+  ["/apps/mods/", 1],
+])(
+  "keeps the server's order on %s through hydration for every seed",
+  (at, count) => {
+    const orders = new Set<string>();
+    for (const seed of [0, 1, 7, 123_456_789, 2 ** 31, 2 ** 32 - 1]) {
+      const container = document.createElement("div");
+      container.innerHTML = renderToString(seeded(seed, at, false));
+      document.body.append(container);
+      const order = appLinks(container);
+      orders.add(order.join());
+      const errors = vi.spyOn(console, "error");
+      const view = render(seeded(seed, at, false), {
+        container,
+        hydrate: true,
+      });
+      expect(appLinks(container)).toEqual(order);
+      view.rerender(seeded(seed, at, true));
+      expect(appLinks(container)).toEqual(order);
+      expect(errors).not.toHaveBeenCalled();
+      errors.mockRestore();
+      view.unmount();
+      container.remove();
+    }
+    expect(orders.size).toBe(count);
+  },
+);
+
+it("keeps one Featured selection across the homepage, filters and the Apps page", () => {
+  const { container } = render(seeded(42, "/apps/", true));
   const featured = () =>
-    links(screen.getByRole("region", { name: "store.featured" }));
-  const initial = featuredApps.map(
-    (app) => "/fr-fr/apps/store/" + app.id + "/",
-  );
-  expect(featured()).toEqual(initial);
-  const view = render(page(false), { container, hydrate: true });
-  expect(featured()).toEqual(initial);
-  view.rerender(page(true));
+    appLinks(screen.getByRole("region", { name: "store.featured" })).filter(
+      (href) => href.includes("/apps/store/"),
+    );
   const picks = featured();
   // oracle-change: the Featured carousel now spans four desktop pages.
   expect(picks).toHaveLength(8);
   expect(new Set(picks).size).toBe(8);
-  const favored = storeApps.filter((app) =>
-    ["creative", "develop"].includes(groupForApp(app)),
-  );
-  expect(favored.map((app) => "/fr-fr/apps/store/" + app.id + "/")).toEqual(
-    expect.arrayContaining(picks),
-  );
-  expect(picks.some((href) => !initial.includes(href))).toBe(true);
   const promos = Array.from(
     container.querySelectorAll<HTMLAnchorElement>(
-      '#store-tabpanel a[href*="/apps/store/"]:has(h3)',
+      'a[href*="/apps/store/"]:has(h3)',
     ),
     (link) => link.pathname,
   );
   expect(new Set(promos).size).toBe(promos.length);
-  fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
-  fireEvent.click(screen.getByRole("tab", { name: "store.discover" }));
+  // oracle-change: Apps and Mods are separate pages, so the category links replace the tabs.
+  fireEvent.click(screen.getByRole("link", { name: "Développement" }));
+  fireEvent.click(screen.getByRole("link", { name: "store.discover" }));
   expect(featured()).toEqual(picks);
 
   const home = document.createElement("div");
   home.innerHTML = renderToString(
-    <Settled value>
+    <StoreSeedProvider value={42}>
       <MemoryRouter>
-        <VisitFeatured />
+        <FeaturedApps />
       </MemoryRouter>
-    </Settled>,
+    </StoreSeedProvider>,
   );
-  const catalog = links(home);
+  const catalog = appLinks(home);
   expect(catalog.slice(0, picks.length)).toEqual(picks);
   expect(catalog.sort()).toEqual(
     [...featuredApps, ...homeRows]
       .map((app) => "/fr-fr/apps/store/" + app.id + "/")
       .sort(),
   );
+});
+
+// oracle-change: editorial tiers replace the category lottery across both Stores.
+it("leads with six Tier 1 apps and rotates two Tier 2 apps across visits", () => {
+  const seen = new Set();
+  for (let seed = 0; seed < 200; seed++) {
+    const picks = featuredPicks(seed);
+    expect(new Set(picks).size).toBe(8);
+    expect(picks.slice(0, 6).every((app) => featuredApps.includes(app))).toBe(
+      true,
+    );
+    expect(picks.slice(6).every((app) => homeRows.includes(app))).toBe(true);
+    picks.forEach((app) => seen.add(app));
+  }
+  expect(seen).toEqual(new Set(homeCatalog));
 });
 
 it("returns to the same Featured page on Back, but starts a new visit at the first app", () => {
@@ -209,16 +263,14 @@ it("returns to the same Featured page on Back, but starts a new visit at the fir
 it("keeps Zen and Zed in large tiles and branded apps in rows after hydration", () => {
   const { container } = render(
     <ShellSettledProvider value>
-      <MemoryRouter initialEntries={["/apps/"]}>
-        <StoreApps />
-      </MemoryRouter>
+      <StorePages at="/apps/" />
     </ShellSettledProvider>,
   );
   const checkTiles = () => {
+    // oracle-change: a tile with a clip has the link in its title, not around it.
     for (const id of ["zen", "zed"]) {
-      expect(
-        container.querySelector(`a[href$="/store/${id}/"] h3`),
-      ).toBeTruthy();
+      const link = `a[href$="/store/${id}/"]`;
+      expect(container.querySelector(`${link} h3, h3 ${link}`)).toBeTruthy();
     }
     for (const id of ["storybook", ...Object.keys(firstPartyNames)]) {
       const row = container.querySelector(`a[href$="/store/${id}/"]`);
@@ -227,17 +279,13 @@ it("keeps Zen and Zed in large tiles and branded apps in rows after hydration", 
     }
   };
   checkTiles();
-  fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
+  fireEvent.click(screen.getByRole("link", { name: "store.browseAll" }));
   checkTiles();
 });
 
 it("defers app tiles outside the first visible pair", () => {
-  const { container } = render(
-    <MemoryRouter initialEntries={["/apps/?tab=apps"]}>
-      <StoreApps />
-    </MemoryRouter>,
-  );
-  const tiles = container.querySelectorAll('img[src^="/store-preview/apps/"]');
+  const { container } = render(<StorePages at="/apps/?tab=apps" />);
+  const tiles = container.querySelectorAll(appPictures);
   expect(tiles.length).toBeGreaterThan(2);
   tiles.forEach((image, index) => {
     expect(image.getAttribute("loading")).toBe(index < 2 ? "eager" : "lazy");
@@ -255,19 +303,27 @@ it("loads the first app screenshot eagerly and defers the rest", () => {
   const shots = container.querySelectorAll(
     'img[src^="/store-preview/apps/photocraft"]',
   );
+  // oracle-change: One large picture opens the page, with a preview of each of the three.
   expect(Array.from(shots, (shot) => shot.getAttribute("loading"))).toEqual([
     "eager",
+    "lazy",
     "lazy",
     "lazy",
   ]);
 });
 
-it("opens the localized installer chooser from the selected mod", () => {
-  render(
-    <MemoryRouter initialEntries={["/fr-fr/apps/?tab=mods&mod=simple-sidebar"]}>
-      <StoreApps />
+function openMod(id: string) {
+  const mod = publicMods.find((entry) => entry.id === id);
+  if (!mod) throw new Error("Missing mod " + id);
+  return render(
+    <MemoryRouter>
+      <StoreModDetail mod={mod} />
     </MemoryRouter>,
   );
+}
+
+it("opens the localized installer chooser from a mod's page", () => {
+  openMod("simple-sidebar");
 
   // oracle-change: The mod download names the desktop app it installs.
   expect(
@@ -275,6 +331,23 @@ it("opens the localized installer chooser from the selected mod", () => {
       .getByRole("link", { name: "store.modDetail.get" })
       .getAttribute("href"),
   ).toBe("/fr-fr/download/#store=mod/simple-sidebar");
+});
+
+it.each(["mail", "calendar"] as const)("doesn't call %s open source", (id) => {
+  const listing = apps.find((app) => app.id === id);
+  if (!listing) throw new Error("Missing listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={listing} />
+    </MemoryRouter>,
+  );
+  const tagline = container.querySelector("h1")?.nextElementSibling;
+  expect(tagline?.textContent).toBe(
+    {
+      mail: frFR.store.summaries.mail,
+      calendar: frFR.store.summaries.calendar,
+    }[id],
+  );
 });
 
 it.each(["design", "clips"])(
@@ -297,6 +370,37 @@ it.each(["design", "clips"])(
     );
   },
 );
+
+it("shows the clip of an app that has no listing picture", () => {
+  const listing = apps.find((app) => app.id === "opencut");
+  if (!listing) throw new Error("Missing listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={listing} />
+    </MemoryRouter>,
+  );
+  expect(container.innerHTML).toContain("/store-preview/apps/opencut-clip.");
+});
+
+it("says which apps are built with Agent-Native", () => {
+  const labels = new Map<string, string>();
+  for (const app of apps) {
+    const { unmount } = render(
+      <MemoryRouter>
+        <AppDetail app={app} />
+      </MemoryRouter>,
+    );
+    const href = screen
+      .queryByRole("link", { name: "store.builtWith" })
+      ?.getAttribute("href");
+    if (href) labels.set(app.id, href);
+    unmount();
+  }
+  expect([...labels.keys()].sort()).toEqual(
+    Object.keys(firstPartyNames).sort(),
+  );
+  expect([...new Set(labels.values())]).toEqual(["/fr-fr/framework/"]);
+});
 
 it.each([true, false])(
   "hydrates localized app links with Store enabled=%s",
@@ -353,49 +457,44 @@ it.each([true, false])(
   },
 );
 
-it("opens Desktop collection and search links, then clears them across tabs", () => {
-  const { container } = render(
-    <MemoryRouter initialEntries={["/apps/?tab=apps&category=media&q=hyper"]}>
-      <StoreApps />
-    </MemoryRouter>,
+it("opens Desktop collection and search links", () => {
+  const { container, unmount } = render(
+    <StorePages at="/apps/?tab=apps&category=media&q=hyper" />,
   );
   expect(container.querySelector('[href*="/store/hyperframes/"]')).toBeTruthy();
   expect(container.querySelector('[href*="/store/mail/"]')).toBeNull();
-  fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
+  unmount();
+  // oracle-change: Mods has its own page, so an Apps search never carries over.
+  const page = render(<StorePages at="/apps/mods/" />);
   expect((screen.getByRole("searchbox") as HTMLInputElement).value).toBe("");
-  // oracle-change: the default Mods page now leads with the FigCraft showcase pair.
+  // oracle-change: the filters lead to a category, because its section already lists every mod.
   expect(
-    container.querySelector("#store-tabpanel a")?.getAttribute("href"),
-  ).toBe("/fr-fr/apps/mods/figcraft-classic-tools/");
+    within(screen.getByRole("navigation", { name: "store.category" }))
+      .getByRole("link", { name: "store.creative" })
+      .getAttribute("href"),
+  ).toBe("/fr-fr/apps/mods/?category=creative");
   fireEvent.change(screen.getByRole("searchbox"), {
     target: { value: "excalidraw-slides" },
   });
   expect(
-    container.querySelector('[href*="mod=excalidraw-slides"]'),
+    page.container.querySelector('[href*="/apps/mods/excalidraw-slides/"]'),
   ).toBeTruthy();
   expect(
-    container.querySelector('[href*="/apps/mods/photocraft-darkroom/"]'),
+    page.container.querySelector('[href*="/apps/mods/photocraft-darkroom/"]'),
   ).toBeNull();
 });
 it("leads Discover with apps and links directly into a category", () => {
-  const { container } = render(
-    <MemoryRouter initialEntries={["/apps/"]}>
-      <StoreApps />
-    </MemoryRouter>,
-  );
-  expect(container.querySelector("li a")?.getAttribute("href")).toContain(
-    "/store/excalidraw/",
-  );
+  const { container } = render(<StorePages at="/apps/" />);
   // oracle-change: Discover keeps all apps in each category, including the Featured picks.
-  const shelves = Array.from(
-    container.querySelectorAll("#store-tabpanel section"),
-  );
+  const shelves = Array.from(container.querySelectorAll("section section"));
   expect(
     shelves
       .slice(0, 3)
       .map((section) => section.querySelector("h2")?.textContent),
   ).toEqual(["store.featured", "store.creative", "Développement"]);
-  const categories = shelves.slice(1, -1);
+  const categories = shelves.filter((section) =>
+    section.getAttribute("aria-labelledby")?.startsWith("category-"),
+  );
   const listings = categories.flatMap((section) =>
     Array.from(
       section.querySelectorAll<HTMLAnchorElement>('a[href*="/apps/store/"]'),
@@ -406,13 +505,11 @@ it("leads Discover with apps and links directly into a category", () => {
     storeApps.map((app) => "/fr-fr/apps/store/" + app.id + "/").sort(),
   );
   for (const section of categories) {
-    const images = section.querySelectorAll('img[src^="/store-preview/apps/"]');
-    // oracle-change: Communication and Productivity each have one eligible app.
-    const heading = section.getAttribute("aria-labelledby");
+    const images = section.querySelectorAll(appPictures);
+    // oracle-change: Communication has one eligible app, so it shows plain rows.
     const single =
-      heading === "category-communication" ||
-      heading === "category-productivity";
-    expect(images).toHaveLength(single ? 1 : 2);
+      section.getAttribute("aria-labelledby") === "category-communication";
+    expect(images).toHaveLength(single ? 0 : 2);
     for (const image of images)
       expect(image.getAttribute("src")).not.toMatch(
         /\/(musescore|helio|syncthing|clips|design|mail|calendar|storybook)\.webp/,
@@ -420,7 +517,7 @@ it("leads Discover with apps and links directly into a category", () => {
   }
   const picks = (section: Element) =>
     Array.from(
-      section.querySelectorAll('img[src^="/store-preview/apps/"]'),
+      section.querySelectorAll(appPictures),
       (image) => image.closest("a")?.pathname,
     );
   const creativePicks = picks(
@@ -444,16 +541,17 @@ it("leads Discover with apps and links directly into a category", () => {
     "/fr-fr/apps/?tab=apps&category=creative",
   );
   fireEvent.click(link);
-  // oracle-change: See all anchors the full Apps catalog at this category.
+  // oracle-change: See all opens a page with only this category.
+  expect(HTMLElement.prototype.scrollIntoView).toHaveBeenCalled();
   const region = screen.getByRole("region", { name: "store.creative" });
   expect(picks(region)).toEqual(creativePicks);
   expect(document.activeElement).toBe(region.querySelector("h2"));
   expect(container.querySelector('[href*="/store/photocraft/"]')).toBeTruthy();
   expect(
     container.querySelector('[href*="/store/super-productivity/"]'),
-  ).toBeTruthy();
+  ).toBeNull();
   container.scrollTop = 0;
-  fireEvent.click(screen.getByRole("button", { name: "store.discover" }));
+  fireEvent.click(screen.getByText("Browser back"));
   expect(container.scrollTop).toBe(850);
   expect(
     screen.getByRole("region", { name: "store.creative" }).querySelector("ul")
@@ -479,34 +577,24 @@ it.each([
   ["photocraft-darkroom", "photocraft"],
   ["excalidraw-code-window", "excalidraw"],
 ])(
-  "shows and opens the named mod %s even with stale catalog filters",
+  // oracle-change: an old address for a mod opens the mod's own page.
+  "opens the page of the named mod %s even with stale catalog filters",
   (mod, app) => {
-    render(
-      <MemoryRouter
-        initialEntries={[
-          "/apps/?tab=mods&mod=" +
-            mod +
-            "&install=true&app=mail&q=stale&preview=store",
-        ]}
-      >
-        <StoreApps />
-      </MemoryRouter>,
+    const old = "/apps/?tab=mods&mod=" + mod + "&install=true&app=mail&q=stale";
+    expect(storeSharePath(new URL(old, "https://www.agent-native.com"))).toBe(
+      "/apps/mods/" + mod + "/",
     );
+    const { container } = openMod(mod);
+    const host = container.querySelector("header a")?.getAttribute("href");
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", { name: "store.openInAgentNative" })
         .getAttribute("href"),
     ).toBe("agentnative-app://store/mod/" + mod);
-    // oracle-change: The filter button opens a searchable combobox.
-    expect(
-      screen.getByRole("button", { name: /store.search/ }).textContent,
-    ).toBe("store.mods.app." + app);
-    expect(screen.queryByText(/stale/)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "store.seeAllMods" }));
-    expect(
-      screen.queryByRole("link", { name: "store.openInAgentNative" }),
-    ).toBeNull();
-    expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
+    expect(host).toBe("/fr-fr/apps/store/" + app + "/");
   },
 );
 
@@ -564,16 +652,18 @@ it.each([
   });
   const product =
     id === "openpencil" || id === "figcraft" ? "figma" : "photoshop";
-  // oracle-change: All comparisons now live in a single reading section.
-  const reading = screen.getByRole("region", { name: "alternatives.hub" });
+  // oracle-change: The primary guide follows the app overview. Only related guides remain in the collection.
+  const read = screen.getByRole("link", { name: "store.fullComparison" });
+  expect(read.getAttribute("href")).toBe(
+    "/fr-fr/apps/alternatives/" + product + "/",
+  );
+  const reading = screen.queryByRole("region", { name: "alternatives.hub" });
   const links = (root: Element) =>
     Array.from(root.querySelectorAll("a"), (link) =>
       link.getAttribute("href"),
     ).sort((a, b) => String(a).localeCompare(String(b)));
-  expect(links(reading)).toEqual(
-    (product === "photoshop" ? ["photoshop", "pixelmator"] : ["figma"]).map(
-      (slug) => "/fr-fr/apps/alternatives/" + slug + "/",
-    ),
+  expect(reading ? links(reading) : []).toEqual(
+    product === "photoshop" ? ["/fr-fr/apps/alternatives/pixelmator/"] : [],
   );
   expect(links(section)).toEqual(
     peers.map((peer) => "/fr-fr/apps/store/" + peer + "/").sort(),
@@ -602,18 +692,60 @@ it("keeps Get on phones and links to Remap fonts only in Mods", () => {
   expect(links[0]?.closest("#mods")).toBeTruthy();
 });
 
-it("keeps all three OpenPencil screenshots in one horizontal Store rail", () => {
-  const app = storeApps.find((entry) => entry.id === "openpencil");
-  if (!app) throw new Error("Missing OpenPencil");
-  render(
+it("shows DBeaver’s recording first and credits the query results when selected", () => {
+  const app = storeApps.find((entry) => entry.id === "dbeaver");
+  if (!app) throw new Error("Missing DBeaver");
+  const { container } = render(
     <MemoryRouter>
       <AppDetail app={app} />
     </MemoryRouter>,
   );
-  const gallery = screen.getByAltText("OpenPencil 1/3").closest("ul");
-  expect(gallery?.classList.contains("snap-x")).toBe(true);
-  expect(gallery?.querySelectorAll("li img")).toHaveLength(3);
-  expect(gallery?.classList.contains("grid-rows-1")).toBe(true);
+  // oracle-change: The ferry recording now precedes the credited query results.
+  const previews = [
+    ...container.querySelectorAll("figure button[aria-pressed]"),
+  ];
+  const sources = previews.map((button) =>
+    button.querySelector("img")?.getAttribute("src"),
+  );
+  expect(sources[0]).toContain("/apps/dbeaver-clip.webp?v=");
+  expect(sources[1]).toContain("/apps/dbeaver.webp?v=");
+  expect(sources).toHaveLength(4);
+  expect(new Set(sources).size).toBe(4);
+  const query = previews.at(1);
+  if (!query) throw new Error("Missing query results");
+  fireEvent.click(query);
+  expect(query.getAttribute("aria-pressed")).toBe("true");
+  screen.getByRole("link", { name: "Postgres Professional" });
+});
+
+// oracle-change: Every app page with several pictures shows clickable previews beside the first one.
+it("opens each of an app’s three pictures from its preview", () => {
+  const app = storeApps.find((entry) => entry.id === "gridcraft");
+  if (!app) throw new Error("Missing GridCraft");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const previews = [
+    ...container.querySelectorAll("figure button[aria-pressed]"),
+  ];
+  expect(previews).toHaveLength(3);
+  const first = previews.at(0);
+  const second = previews.at(1);
+  if (!first || !second) throw new Error("Missing previews");
+  const sources = previews.map((preview) =>
+    preview.querySelector("img")?.getAttribute("src"),
+  );
+  expect(new Set(sources).size).toBe(3);
+  expect(first.getAttribute("aria-pressed")).toBe("true");
+  expect(container.querySelector("figure video")).not.toBeNull();
+
+  fireEvent.click(second);
+  expect(second.getAttribute("aria-pressed")).toBe("true");
+  expect(container.querySelector("figure > a img")?.getAttribute("src")).toBe(
+    sources[1],
+  );
 });
 
 it("offers the Linux x64 download on the Immich listing", () => {
@@ -643,13 +775,12 @@ it.each([
   ["audacity-detect-plosives", "app/audacity"],
   ["musescore-check-page-turns", "app/musescore"],
 ])(
-  "opens the Desktop host for mods shown in the app listing (%s)",
+  "opens the Desktop host for mods chosen inside their app (%s)",
   (mod, path) => {
-    render(
-      <MemoryRouter initialEntries={["/apps/?tab=mods&mod=" + mod]}>
-        <StoreApps />
-      </MemoryRouter>,
-    );
+    openMod(mod);
+    // oracle-change: the link into Desktop moved from beside Get into the Get dialog.
+    vi.stubGlobal("fetch", async () => new Response(null, { status: 503 }));
+    fireEvent.click(screen.getByRole("link", { name: "store.modDetail.get" }));
     expect(
       screen
         .getByRole("link", {
@@ -662,20 +793,17 @@ it.each([
 
 it("resolves an incoming search without offering a Desktop action", () => {
   render(
-    <MemoryRouter
-      initialEntries={[
-        "/apps/?tab=apps&category=develop&q=T3%20Code&install=true&mod=wrong",
-      ]}
-    >
-      <StoreApps />
-    </MemoryRouter>,
+    <StorePages
+      at={"/apps/?tab=apps&category=develop&q=T3%20Code&install=true&mod=wrong"}
+    />,
   );
   expect(screen.getByRole("searchbox").getAttribute("value")).toBe("T3 Code");
   expect(
-    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
-  expect(screen.getByText("T3 Code")).toBeTruthy();
+  // oracle-change: matching mods now name T3 Code too, so look for the app row.
+  expect(screen.getByRole("link", { name: /^T3 Code/ })).toBeTruthy();
   expect(screen.queryByText("FigCraft")).toBeNull();
 });
 
@@ -684,93 +812,124 @@ it.each(["tab=apps&category=media", "tab=mods&app=t3"])(
   (filter) => {
     const query = "図".repeat(256);
     render(
-      <MemoryRouter
-        initialEntries={[
-          "/apps/?" + filter + "&q=" + encodeURIComponent(query),
-        ]}
-      >
-        <StoreApps />
-      </MemoryRouter>,
+      <StorePages
+        at={"/apps/?" + filter + "&q=" + encodeURIComponent(query)}
+      />,
     );
     expect(screen.getByRole("searchbox").getAttribute("value")).toBe(query);
     expect(
-      screen.queryByRole("link", { name: "store.openInAgentNative" }),
+      screen.queryByRole("link", { name: "store.modDetail.get" }),
     ).toBeNull();
   },
 );
 
 it("never forwards an unrecognized mod or invokes an action", () => {
-  render(
-    <MemoryRouter
-      initialEntries={["/apps/?tab=mods&mod=..%2Finstall&app=t3&run=yes"]}
-    >
-      <StoreApps />
-    </MemoryRouter>,
-  );
+  onTestFinished(() => {
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+  });
+  HTMLElement.prototype.scrollIntoView = vi.fn();
+  render(<StorePages at={"/apps/?tab=mods&mod=..%2Finstall&app=t3&run=yes"} />);
   expect(
-    screen.queryByRole("link", { name: "store.openInAgentNative" }),
+    screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   expect(screen.queryByRole("link", { name: "header.download" })).toBeNull();
 });
 
-it("uses the selected mod for the link preview and ignores arbitrary query text", () => {
-  const meta = storeAppsMeta("?tab=mods&mod=excalidraw-dark&q=private-text");
-  expect(meta).toContainEqual({
-    property: "og:title",
-    content: "Fixed Dark Mode · Agent-Native",
-  });
-  expect(JSON.stringify(meta)).not.toContain("private-text");
-  expect(storeAppsMeta("?tab=mods&mod=unknown")).toEqual(STORE_META.apps);
-  expect(storeAppsMeta("?tab=apps&mod=excalidraw-dark")).toEqual(
-    STORE_META.apps,
+it("ignores arbitrary query text in the link preview", () => {
+  const meta = storeHubMeta(
+    "?tab=mods&mod=excalidraw-dark&q=private-text",
+    false,
   );
+  expect(JSON.stringify(meta)).not.toContain("private-text");
 });
 
-it("keeps Discover highlight colors when opening Apps and Mods", () => {
-  const { container } = render(
-    <MemoryRouter initialEntries={["/apps/"]}>
-      <StoreApps />
-    </MemoryRouter>,
+// oracle-change: Steve asked for neutral cards, so no card brings colors of its own.
+// oracle-change(packages/docs/app/components/store-site/store-palettes.test.ts): Tiles and share images no longer use app colors, so the palettes this file checked are gone.
+it("puts every highlight on Apps and Mods on the same neutral card", () => {
+  const cards = (root: Element) =>
+    Array.from(root.querySelectorAll(".store-poster:has(h3)"), (card) => ({
+      href: (card.querySelector("h3 a") ?? card.closest("a"))?.getAttribute(
+        "href",
+      ),
+      style: card.getAttribute("style"),
+    }));
+  const discover = render(<StorePages at="/apps/" />);
+  const highlights = cards(discover.container);
+  expect(highlights.length).toBeGreaterThan(featuredApps.length);
+  expect(new Set(highlights.map(({ style }) => style))).toEqual(
+    new Set([null]),
   );
-  const cards = () =>
-    Array.from(
-      container.querySelectorAll("#store-tabpanel a:has(h3)"),
-      (link) => ({
-        href: link.getAttribute("href"),
-        gradient: Array.from(link.classList)
-          .filter(
-            (token) => token.startsWith("from-") || token.startsWith("to-"),
-          )
-          .join(" "),
-      }),
-    );
-  const discover = cards();
-  // oracle-change: eight Featured tiles now precede the first category pair.
-  const firstRows = discover.slice(0, featuredApps.length + 2);
-  expect(firstRows).toHaveLength(10);
-  expect(new Set(firstRows.map((card) => card.gradient)).size).toBe(10);
-  const modCards = discover.filter((card) =>
-    card.href?.includes("/apps/mods/"),
-  );
-  expect(modCards).toHaveLength(2);
-  expect(modCards[0]?.gradient).not.toBe(modCards[1]?.gradient);
-  fireEvent.click(screen.getByRole("tab", { name: "store.apps" }));
-  expect(cards()).toEqual(discover.slice(featuredApps.length, -2));
-  fireEvent.click(screen.getByRole("tab", { name: "guides.mods" }));
-  // oracle-change: the default Mods page intersperses seven showcase pairs,
-  // each pair keeping distinct highlight colors, including the Discover pair.
-  const modPageCards = cards();
-  expect(modPageCards).toHaveLength(14);
-  expect(new Set(modPageCards.map((card) => card.href)).size).toBe(14);
-  for (let index = 0; index < modPageCards.length; index += 2) {
-    expect(modPageCards[index]?.gradient).not.toBe(
-      modPageCards[index + 1]?.gradient,
-    );
-  }
-  expect(modPageCards.map((card) => card.href)).toEqual(
-    expect.arrayContaining(modCards.map((card) => card.href)),
-  );
+  expect(
+    highlights.filter((card) => /\/apps\/mods\/|mod=/.test(card.href ?? "")),
+  ).toHaveLength(2);
+  discover.unmount();
+  const modCards = cards(render(<StorePages at="/apps/mods/" />).container);
+  // oracle-change: two cards for every app with four or more mods.
+  expect(modCards.length).toBeGreaterThan(0);
+  expect(modCards.length % 2).toBe(0);
+  expect(new Set(modCards.map((card) => card.href)).size).toBe(modCards.length);
+  expect(new Set(modCards.map(({ style }) => style))).toEqual(new Set([null]));
 });
+
+// oracle-change: the list already holds every mod, so a category only narrows it.
+it("narrows the mods to a category and brings the whole list back", () => {
+  const { container } = render(<StorePages at="/apps/mods/" />);
+  onTestFinished(() => {
+    Reflect.deleteProperty(HTMLElement.prototype, "scrollIntoView");
+  });
+  HTMLElement.prototype.scrollIntoView = vi.fn();
+  const listed = () =>
+    container.querySelectorAll('#browse [id^="mod-"]').length;
+  expect(listed()).toBe(publicMods.length);
+  expect(screen.queryByRole("link", { name: "store.seeAll" })).toBeNull();
+  fireEvent.click(
+    within(
+      screen.getByRole("navigation", { name: "store.category" }),
+    ).getByRole("link", { name: "store.data" }),
+  );
+  expect(listed()).toBe(modsInGroup("data").length);
+  fireEvent.click(screen.getByText("Browser back"));
+  expect(listed()).toBe(publicMods.length);
+});
+
+it.each([
+  [false, "smooth"],
+  [true, "auto"],
+])(
+  "animates a row only from its arrows (reduced motion: %s)",
+  (matches, behavior) => {
+    onTestFinished(() => {
+      vi.unstubAllGlobals();
+      vi.restoreAllMocks();
+      Reflect.deleteProperty(HTMLUListElement.prototype, "scrollBy");
+    });
+    vi.stubGlobal("matchMedia", () => ({ matches }));
+    vi.stubGlobal(
+      "ResizeObserver",
+      class {
+        observe() {}
+        disconnect() {}
+      },
+    );
+    const scrollBy = vi.fn();
+    HTMLUListElement.prototype.scrollBy = scrollBy;
+    vi.spyOn(HTMLUListElement.prototype, "scrollWidth", "get").mockReturnValue(
+      900,
+    );
+    const { container } = render(
+      <Rail compact>
+        <a href="/apps/store/figcraft">FigCraft</a>
+      </Rail>,
+    );
+    expect(container.querySelector("ul")?.className).not.toContain(
+      "scroll-smooth",
+    );
+    fireEvent.click(screen.getByRole("button", { name: "docs.next" }));
+    expect(scrollBy).toHaveBeenCalledWith(
+      expect.objectContaining({ behavior }),
+    );
+  },
+);
 
 it("keeps each horizontal snap target in its slot when the visit order replaces the server order", () => {
   const shelf = (ids: string[]) => (
@@ -789,4 +948,22 @@ it("keeps each horizontal snap target in its slot when the visit order replaces 
   rerender(shelf(["svgedit", "lightcraft", "design", "figcraft"]));
   expect(screen.getAllByRole("listitem")[0]).toBe(first);
   expect(first?.textContent).toBe("svgedit");
+});
+
+// oracle-change: A listing should expose its primary guide once, before Mods, separately from installation.
+it("ends the T3 Code overview with its detailed comparison", () => {
+  const app = storeApps.find((entry) => entry.id === "t3");
+  if (!app) throw Error("Missing T3 listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={app} />
+    </MemoryRouter>,
+  );
+  const link = screen.getByRole("link", { name: "store.fullComparison" });
+  const about = screen.getByRole("region", { name: "store.modDetail.about" });
+  expect(about.lastElementChild).toBe(link);
+  expect(link.getAttribute("href")).toBe("/fr-fr/apps/alternatives/conductor/");
+  expect(
+    container.querySelectorAll('a[href$="/apps/alternatives/conductor/"]'),
+  ).toHaveLength(1);
 });

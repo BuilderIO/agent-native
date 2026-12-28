@@ -1,0 +1,608 @@
+{
+  "units": {
+    "rev:openpencil:title": {
+      "h": "c9403486a40c",
+      "t": "مراجعة OpenPencil لعام 2027: هل يمكنه أن يحل محل Figma؟"
+    },
+    "rev:openpencil:edition": {
+      "h": "72f2560678de",
+      "t": "تمت المراجعة في ديسمبر 2026"
+    },
+    "rev:openpencil:intro": {
+      "h": "268ac90efe6d",
+      "t": "كل ما تحتاج إليه هو تغيير عنوان. **ما الأشياء الأخرى التي ستتغير** عندما يعود الملف إلى Figma؟"
+    },
+    "rev:openpencil:choice": {
+      "h": "d9247935ae5d",
+      "t": "بديل مجاني ومفتوح المصدر لـ Figma لتحرير ملفات .fig"
+    },
+    "rev:openpencil:reason": {
+      "h": "345214d188ce",
+      "t": "يُعد OpenPencil مفيدًا لتعديل نسخة من ملف Figma. احتفظ بـ Figma للنماذج الأولية التفاعلية ومكتبات الفريق المشتركة."
+    },
+    "rev:openpencil:headline": {
+      "h": "c0a022bbf5d6",
+      "t": "ما الذي يتغير عند الانتقال من Figma؟"
+    },
+    "rev:openpencil:body": {
+      "h": "053838e24f42",
+      "t": "**ستبدو الطبقات على اليسار وإعدادات التحديد على اليمين مألوفة لك.** يمكنك إعادة استخدام الأنماط الحالية وتعيين متغيرات للألوان والأحجام، لكن لا يمكنك إنشاء أنماط جديدة للنصوص أو الألوان."
+    },
+    "rev:openpencil:result": {
+      "h": "1602a135469e",
+      "t": "حدد النص لرؤية حجمه وارتفاع السطر ولونه. يعرض OpenPencil صيغة Design JSX حيث يعرض Figma صيغة CSS."
+    },
+    "rev:openpencil:snag": {
+      "h": "399fa9787c01",
+      "t": "لا يوجد عرض فحص متكامل مثل Dev Mode في Figma."
+    },
+    "rev:openpencil:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:openpencil:tradeoff": {
+      "h": "526c019af43f",
+      "t": "**لا يمكنك ربط الشاشات في نموذج أولي تفاعلي.** يمكنك استخدام التخطيط التلقائي والمكوّنات والمتغيرات هنا، لكن الغرف المباشرة والمكتبات المستضافة غير متاحة."
+    },
+    "rev:openpencil:takeaway": {
+      "h": "7c3fdfde82ec",
+      "t": "**اختر OpenPencil للتعديلات الصغيرة والتصديرات** من ملفات Figma المحلية دون حساب، رغم أن التصاميم المعقدة قد تنزاح.\n\nاحتفظ بـ Figma للنماذج الأولية والإضافات والمكتبات المشتركة."
+    },
+    "rev:openpencil:feedback": {
+      "h": "8d80afced0d4",
+      "t": "يستخدم أحد الأشخاص OpenPencil بدلًا من Figma. ووجد شخص آخر أنه بطيء في الرسم التخطيطي."
+    },
+    "rev:openpencil:desc": {
+      "h": "5f707b0a6ba1",
+      "t": "يتيح لك OpenPencil تعديل ملفات Figma المحلية مجانًا. تعرّف على طريقة تعامله مع تغييرات التصميم، وما ستفتقده من نماذج أولية وإضافات ومكتبات الفريق."
+    },
+    "rev:openpencil:v.intro": {
+      "h": "268ac90efe6d",
+      "t": "كل ما تحتاج إليه هو تغيير عنوان. **ما الأشياء الأخرى التي ستتغير** عندما يعود الملف إلى Figma؟"
+    },
+    "rev:openpencil:v.good[0]": {
+      "h": "0d04df1d7c84",
+      "t": "**لا تحتاج إلى تحويل الملف.** استخدم Save As لحفظ تعديلاتك في ملف Figma منفصل."
+    },
+    "rev:openpencil:v.good[1]": {
+      "h": "3962e0080901",
+      "t": "**يمكنك العمل دون اتصال بالإنترنت.** يمكنك تعديل التصاميم المحلية دون تسجيل الدخول."
+    },
+    "rev:openpencil:v.good[2]": {
+      "h": "851757b04a4d",
+      "t": "**استخدام الذكاء الاصطناعي اختياري.** يمكنك استخدام مفتاح خدمة مدفوعة أو ربط تطبيق سطح المكتب بـ ChatGPT. لم نجرّب أيًا منهما."
+    },
+    "rev:openpencil:v.bad[0]": {
+      "h": "de9dfadb5c0e",
+      "t": "**لا يمكن للعملاء النقر للتنقل بين الشاشات.** يمكن أن تستجيب أزرار التبديل والقوائم في المعاينة، ويمكنك عرض الشرائح، لكن استخدم Figma أو FigCraft لربط الشاشات كاملة."
+    },
+    "rev:openpencil:v.bad[1]": {
+      "h": "4881cb010e4d",
+      "t": "**قد تكون معاينة OpenPencil مضللة.** اختفى شعار في تصميم واحد، لكن بدت كل النسخ تقريبًا صحيحة عند إعادة فتحها في Figma."
+    },
+    "rev:openpencil:v.bad[2]": {
+      "h": "fc3eb113b37c",
+      "t": "**قد تختفي الصور أو تفقد لونها.** قد تتحول الصور المستوردة إلى مربعات رمادية أو تفقد الشعارات المدمجة أو تتسطح إلى ظلال سوداء."
+    },
+    "rev:openpencil:v.bad[3]": {
+      "h": "643f6375dcd1",
+      "t": "**يتطلب إنشاء نظام تصميم عملًا إضافيًا.** لا يمكنك استبدال النصوص في التصميم كله، أو إنشاء أنماط جديدة للنصوص والألوان، أو الاتصال بمكتبات Figma."
+    },
+    "rev:openpencil:slides[0].alt": {
+      "h": "8def77b8f98f",
+      "t": "نص محدد أسفل العنوان في IT-Wallet. يحذر OpenPencil من أن خمسة خطوط غير متوفرة أو تم استبدالها."
+    },
+    "rev:openpencil:slides[1].alt": {
+      "h": "48e74ea314de",
+      "t": "بطاقة Summit Pass في OpenPencil. يُسحب لون تعبئة شارة EARLY ACCESS المرجانية في منتقي الألوان إلى الأزرق الملكي #4AB7FF، ثم يُتراجع عنه عودة إلى المرجاني."
+    },
+    "rev:openpencil:perf": {
+      "h": "1d3d3bcddf69",
+      "t": "**شعرنا أن FigCraft أسرع بشكل ملحوظ في تصميم كبير**، خاصة عند فتح ملف ثقيل أو تكرار عشرات الكائنات دفعة واحدة. استغرق OpenPencil وقتا أطول للفتح، وتوقف Agent-Native Design (الذي نصنعه) أطول مدة أثناء التكرار.\n\n**بدا تصدير PNG كبير سريعا في الثلاثة كلها**، مع فرق ضئيل بينها. يحفظ Agent-Native Design التغييرات أثناء الرسم، بينما يحفظ FigCraft و OpenPencil عند الحفظ من قبلك."
+    },
+    "rev:openpencil:method[0][0]": {
+      "h": "b075618d4baa",
+      "t": "Figma هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي."
+    },
+    "rev:openpencil:method[1][0]": {
+      "h": "dbf546845db8",
+      "t": "يؤدي Get إلى تثبيت تطبيق الويب. جرّبنا 21 تصميمًا في تطبيق سطح المكتب OpenPencil 0.18.0 وحفظنا 20 نسخة على جهاز Mac. انتهت مهلة تصميم واحد على Linux، ولم نحتسب المحاولة المكررة."
+    },
+    "rev:openpencil:method[2][0]": {
+      "h": "66a07647c154",
+      "t": "فتح Figma النسخ الـ20 كلها من دون إصلاح، وحافظ على العنوان المعدّل كما هو وفي موضعه وقابلًا للتحرير. وباستثناء ذلك التعديل، تطابقت 19 من أصل 20 معاينة مع الأصل في Figma."
+    },
+    "rev:openpencil:method[3][0]": {
+      "h": "fc6524979a76",
+      "t": "بدت التصاميم الـ 11 كلها التي تمكنا من الحكم عليها عند الفتح في OpenPencil مختلفة، لذا تُعد تلك وانتهاء المهلة إخفاقات. على سبيل المثال، أظهر تصميم واحد مربعين رماديين وشعار Figma مفقودا، وحوّل آخر خمسة دراجين ملونين إلى ظلال سوداء. استبعدنا التسعة الأخرى لأننا لم نتمكن من التحقق من شكلها الأول في OpenPencil."
+    },
+    "rev:openpencil:method[4][0]": {
+      "h": "002e364471a3",
+      "t": "قارنّا الملفات الأصلية والنسخ المعادة في Figma عبر Safari مع تشغيل مساعد الخطوط من Figma، لأن تسجيل الدخول إلى تطبيق سطح المكتب لم ينجح. وبالنسبة إلى تصميمين، كان إصدارا Avenir وAvenir Next مختلفين على جهازي Mac المستخدمين للتحرير والتحقق."
+    },
+    "rev:openpencil:method[5][0]": {
+      "h": "2861c7cda80b",
+      "t": "تحقّقنا من "
+    },
+    "rev:openpencil:method[5][1]": {
+      "h": "4dedc3689086",
+      "t": "اتصال MCP المحلي في OpenPencil"
+    },
+    "rev:openpencil:method[5][2]": {
+      "h": "ab68afe43f9d",
+      "t": " في الشيفرة وقرأنا "
+    },
+    "rev:openpencil:method[5][3]": {
+      "h": "09c0838f61dd",
+      "t": "دليل MCP من Figma"
+    },
+    "rev:openpencil:method[5][4]": {
+      "h": "ba60e179e74d",
+      "t": ". يحتاج الخادم المحلي لـ OpenPencil إلى تطبيق سطح المكتب أو إعداد تطوير. ولا يعمل مع عمليات التثبيت Get في إصدار الويب. لم نشغّل أيًا من الخادمين."
+    },
+    "rev:openpencil:method[6][0]": {
+      "h": "35d0bddfe9ac",
+      "t": "استندنا في تقييمات الميزات إلى "
+    },
+    "rev:openpencil:method[6][1]": {
+      "h": "3f5e667afa3a",
+      "t": "وثائق OpenPencil"
+    },
+    "rev:openpencil:method[6][2]": {
+      "h": "c6cd6f6d03d4",
+      "t": " وإعدادات إصدار Agent-Native. لم نختبر التحرير المباشر أو دردشة الذكاء الاصطناعي."
+    },
+    "rev:openpencil:method[7][0]": {
+      "h": "e2f0698615e4",
+      "t": "التطوير هو نسبة الأشهر التقويمية الكاملة التي صدر فيها إصدار عام منذ الإصدار الأول، بحد أقصى آخر 12 شهرًا. صدر OpenPencil لأول مرة في 1 مارس 2026، ولم يصدر له تحديث في يونيو أو يوليو."
+    },
+    "rev:openpencil:compat.heading": {
+      "h": "9286d9b4a3c7",
+      "t": "هل يمكن لزميل في الفريق فتح الملف في Figma ومتابعة العمل عليه؟"
+    },
+    "rev:openpencil:compat.body": {
+      "h": "38701674b697",
+      "t": "**قد تتغير الألوان والنصوص وأجزاء من المكوّنات** في التصاميم المعقدة حتى إن لم تعدّلها."
+    },
+    "rev:openpencil:compat.evidence": {
+      "h": "e818ccb1977c",
+      "t": "ملاحظة OpenPencil حول ملفات Figma"
+    },
+    "rev:openpencil:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي ترفقه؟"
+    },
+    "rev:openpencil:compat.table.takeaway": {
+      "h": "8d3e21c7f91a",
+      "t": "**تحقق من التصميم النهائي في Figma.** بدا كل تصميم يمكننا الحكم عليه مختلفًا في OpenPencil، رغم أن النسخ المحفوظة كلها تقريبًا تطابقت في Figma."
+    },
+    "rev:openpencil:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:openpencil:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه؟"
+    },
+    "rev:openpencil:compat.table.row[0].c[0]": {
+      "h": "102741a2c994",
+      "t": "تطابقت 19 من أصل 20 في Figma"
+    },
+    "rev:openpencil:compat.table.row[0].c[1]": {
+      "h": "53dcbc3360cf",
+      "t": "أعاد Figma فتح النسخ الـ 20 كلها بنظافة، و**طابقت 19 باستثناء التعديل**. بدا كل تصميم استطعنا الحكم عليه عند الفتح مختلفًا داخل OpenPencil نفسه، وانتهت مهلة أحدهم على Linux."
+    },
+    "rev:openpencil:compat.table.row[1].c[0]": {
+      "h": "5af8de185be2",
+      "t": "تبقى الأنماط، لكن المكتبات لا تتصل"
+    },
+    "rev:openpencil:compat.table.row[1].c[1]": {
+      "h": "9e309525727e",
+      "t": "تظل الأنماط الحالية تعمل، لكن لا يمكنك إنشاء أنماط جديدة للنصوص أو الألوان. لإجراء تحديثات على مستوى الفريق، استمر في استخدام Figma لأن OpenPencil **لا يمكنه الاتصال بمكتبات Figma المشتركة**."
+    },
+    "rev:openpencil:compat.table.row[2].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "غير مدعوم"
+    },
+    "rev:openpencil:compat.table.row[2].c[1]": {
+      "h": "dc6d0870f7fd",
+      "t": "**لا يمكنك تثبيت إضافات Figma.** يمكن لمن لديه خبرة بالبرمجة تشغيل نصوص Figma صغيرة بدلًا من ذلك."
+    },
+    "rev:openpencil:story:edit-a-figma-file.heading": {
+      "h": "e4ba303ef0d7",
+      "t": "هل يمكنك تغيير النص في ملف Figma؟"
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[0].t[0]": {
+      "h": "5d3aa07b6f4c",
+      "t": "**يعمل OpenPencil بشكل جيد للتعديلات السريعة على الصياغة.** ظل كل عنوان تم تغييره قابلًا للتحرير عند إعادة نسخنا إلى Figma."
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[1].t[0]": {
+      "h": "789857b12bcc",
+      "t": "قد تبدو الملفات مختلفة في OpenPencil عنها في Figma، وقد تؤدي الخطوط المفقودة أو المستبدلة إلى تغيير فواصل الأسطر."
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[2].img[0].alt": {
+      "h": "8def77b8f98f",
+      "t": "نص محدد أسفل العنوان في IT-Wallet. يحذّر OpenPencil من عدم توفر خمسة أوجه خطوط أو استبدالها."
+    },
+    "rev:openpencil:story:edit-a-figma-file.b[2].img[0].detail": {
+      "h": "8b3795aa2539",
+      "t": "Mac"
+    },
+    "rev:openpencil:story:edit-a-figma-file.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet من Designers Italia"
+    },
+    "rev:openpencil:story:edit-a-figma-file.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:openpencil:story:edit-a-figma-file.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:design-system.heading": {
+      "h": "3aa5aa3c7811",
+      "t": "هل يمكنني إعادة استخدام مكونات Figma عبر فريق؟"
+    },
+    "rev:openpencil:story:design-system.b[0].t[0]": {
+      "h": "1bb7794d5827",
+      "t": "**يمكنك إعادة استخدام مكون مستورد، لكن OpenPencil لا يستطيع الاتصال بمكتبات فريق Figma.** ما زال رأس IT-Wallet يوفر خيارات Color وNavigation وUser Status، إلى جانب تنبيهات بشأن خمسة خطوط."
+    },
+    "rev:openpencil:story:design-system.b[1].t[0]": {
+      "h": "f5f1f0c4b737",
+      "t": "يمكنك تطبيق أنماط موجودة لكن لا يمكنك إنشاء أنماط نص أو لون جديدة. وللمشاركة عبر الملفات، انشر مكتبة OpenPencil أو أبقِ مكتبة الفريق الحالية في Figma."
+    },
+    "rev:openpencil:story:design-system.b[2].img[0].alt": {
+      "h": "24131582a67f",
+      "t": "ترويسة IT-Wallet محددة في OpenPencil مع خيارات Color وNavigation وUser Status وتحذير بشأن خمسة خطوط مفقودة أو مستبدلة."
+    },
+    "rev:openpencil:story:design-system.b[2].img[0].detail": {
+      "h": "8b3795aa2539",
+      "t": "Mac"
+    },
+    "rev:openpencil:story:design-system.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet من Designers Italia"
+    },
+    "rev:openpencil:story:design-system.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:openpencil:story:design-system.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:developer-handoff.heading": {
+      "h": "f1c9ff355b77",
+      "t": "ما إعدادات النص التي يمكن للمطوّر قراءتها؟"
+    },
+    "rev:openpencil:story:developer-handoff.b[0].t[0]": {
+      "h": "30129f12b941",
+      "t": "**يمكن للمطور فحص حجم الخط وارتفاع السطر واللون نفسه في أي من التطبيقين.**"
+    },
+    "rev:openpencil:story:developer-handoff.b[1].t[0]": {
+      "h": "5b26f922b7d1",
+      "t": "يعرض Figma تلك القيم بصيغة CSS، بينما يعرض OpenPencil Design JSX."
+    },
+    "rev:openpencil:story:developer-handoff.b[3].t[0]": {
+      "h": "953be25eb75b",
+      "t": "لقياس العناصر في التخطيط، يعرض Figma واجهة فحص أكثر اكتمالًا، ويتطلب وضع Dev Mode الكامل مقعد Dev أو Full. يتيح OpenPencil التصدير إلى HTML وReact وVue، لكننا لم نجرّب إعادة استخدام هذا الرمز البرمجي."
+    },
+    "rev:openpencil:story:developer-handoff.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet من Designers Italia"
+    },
+    "rev:openpencil:story:developer-handoff.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:openpencil:story:developer-handoff.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:openpencil:qa[0][0]": {
+      "h": "e7f0b53b0172",
+      "t": "هل يوجد تطبيقان باسم OpenPencil؟"
+    },
+    "rev:openpencil:qa[0][1]": {
+      "h": "e1fe2369925b",
+      "t": "**نعم، المحرر على openpencil.dev يعمل مع ملفات Figma.** يستخدم التطبيق غير المرتبط به تنسيقًا خاصًا به، لذا تحقّق من العنوان قبل التنزيل."
+    },
+    "rev:openpencil:qa[0][2]": {
+      "h": "4c0dd0b5c56c",
+      "t": "مطوّر يستخدم تطبيقي OpenPencil"
+    },
+    "rev:openpencil:qa[1][0]": {
+      "h": "9619ea5c61e9",
+      "t": "هل يمكنني نقل نظام التصميم الخاص بنا إلى OpenPencil؟"
+    },
+    "rev:openpencil:qa[1][1]": {
+      "h": "6a59eafc9b91",
+      "t": "**يمكنك إعادة استخدام الأنماط الحالية وتعيين متغيرات للألوان والأحجام، لكن لا يمكنك إنشاء نمط أو تعديله.** لا تتصل مكتبات فرق Figma، لذا ستحتاج إلى نشر مكتبة OpenPencil لمشاركة أجزاء بين الملفات."
+    },
+    "rev:openpencil:qa[1][2]": {
+      "h": "2c8235daaf19",
+      "t": "OpenPencil عند الانتقال من Figma"
+    },
+    "rev:openpencil:qa[2][0]": {
+      "h": "2cbf04fffd1e",
+      "t": "هل يمكنني إنشاء نموذج أولي تفاعلي في OpenPencil؟"
+    },
+    "rev:openpencil:qa[2][1]": {
+      "h": "fa31ddf197a1",
+      "t": "**ليس بعد.** يمكن لمكوّن واحد، مثل مفتاح تبديل، أن يستجيب في المعاينة، لكن لا يمكنك ربط شاشة بأخرى."
+    },
+    "rev:openpencil:qa[2][2]": {
+      "h": "b40423d89f28",
+      "t": "ميزات Figma في OpenPencil"
+    },
+    "rev:openpencil:qa[3][0]": {
+      "h": "60a156e23a7e",
+      "t": "هل يجب أن أدفع مقابل الذكاء الاصطناعي في OpenPencil؟"
+    },
+    "rev:openpencil:qa[3][1]": {
+      "h": "b987688235fc",
+      "t": "**التصميم مجاني.** لاستخدام الذكاء الاصطناعي، يمكنك استخدام مفتاح خدمة خاص بك أو نموذج محلي أو أرصدة من خطة OpenPencil السحابية.\n\nيمكن لتطبيق سطح المكتب أيضًا استخدام خطة ChatGPT أو مساعد برمجة. لم نجرب الدردشة."
+    },
+    "rev:openpencil:qa[3][2]": {
+      "h": "0c0cbbc8e643",
+      "t": "OpenPencil وخدمات الذكاء الاصطناعي"
+    },
+    "rev:openpencil:qa[4][0]": {
+      "h": "8dddc1ae46ed",
+      "t": "ما الذي يمكنني تصديره من OpenPencil؟"
+    },
+    "rev:openpencil:qa[4][1]": {
+      "h": "659ac0497004",
+      "t": "يمكنك التصدير بتنسيقات **PNG وJPG وWebP وSVG وPDF وPowerPoint**."
+    },
+    "rev:openpencil:qa[4][2]": {
+      "h": "b40423d89f28",
+      "t": "ميزات Figma في OpenPencil"
+    },
+    "rev:openpencil:qa[5][0]": {
+      "h": "8e9a4d6235ca",
+      "t": "هل OpenPencil مجاني للأعمال المدفوعة؟"
+    },
+    "rev:openpencil:qa[5][1]": {
+      "h": "dc43b4f5ac19",
+      "t": "**نعم، يسمح الترخيص مفتوح المصدر بالعمل المدفوع دون حد لعدد الملفات.** وتضيف خطط السحابة الاختيارية مساحة تخزين ومحررين وأرصدة للذكاء الاصطناعي."
+    },
+    "rev:openpencil:qa[5][2]": {
+      "h": "ec1b5048a618",
+      "t": "مقارنة OpenPencil مع Figma"
+    },
+    "rev:openpencil:qa[6][0]": {
+      "h": "d35bfd4806ed",
+      "t": "هل أحتاج إلى حساب؟"
+    },
+    "rev:openpencil:qa[6][1]": {
+      "h": "699bfcd6c335",
+      "t": "**لا، ليس لفتح الملفات وتعديلها على جهاز الكمبيوتر.** ستحتاج إلى تسجيل الدخول فقط لاستخدام خدمة OpenPencil السحابية."
+    },
+    "rev:openpencil:qa[6][2]": {
+      "h": "6e731bd2749a",
+      "t": "OpenPencil والعمل معًا"
+    },
+    "rev:openpencil:qa[7][0]": {
+      "h": "c1c519dc3034",
+      "t": "هل يمكن لشخص آخر تعديل ملف معي؟"
+    },
+    "rev:openpencil:qa[7][1]": {
+      "h": "39678d98e559",
+      "t": "**الغرف المباشرة غير متاحة هنا.** في تطبيق OpenPencil نفسه، يمكن لأي شخص لديه الرابط التعديل دون حساب، ما دام شخص لديه الملف متصلًا بالإنترنت."
+    },
+    "rev:openpencil:qa[7][2]": {
+      "h": "6e731bd2749a",
+      "t": "OpenPencil والعمل معًا"
+    },
+    "rev:openpencil:note:prototypes": {
+      "h": "c528a3ee74c3",
+      "t": "لا يستطيع OpenPencil ربط شاشة بأخرى حتى الآن، لكن يمكن لمكوّن واحد، مثل مفتاح تبديل، أن يستجيب."
+    },
+    "rev:openpencil:note:plugins": {
+      "h": "095bbdacf649",
+      "t": "لا يمكنك تثبيت إضافات Figma في OpenPencil. لكن يمكن لمن لديه خبرة في البرمجة تشغيل نصوص برمجية صغيرة مكتوبة لـ Figma."
+    },
+    "rev:openpencil:note:libraries": {
+      "h": "115c5d8e9604",
+      "t": "لا يمكن للآخرين استخدام مكتبتك إلا عبر مساحة تخزين تُعدّها أو خدمة OpenPencil السحابية. يحتفظ إصدار Agent-Native بالمكتبات على جهاز الكمبيوتر الخاص بك."
+    },
+    "rev:openpencil:note:live-editing": {
+      "h": "aeabd5624eef",
+      "t": "يفتح OpenPencil غرفة مباشرة من رابط، من دون حساب. لم نجرّبها، وإصدار Agent-Native لا يتضمنها."
+    },
+    "rev:openpencil:note:version-history": {
+      "h": "728c3f121424",
+      "t": "يتضمن OpenPencil سجل الإصدارات للملفات الموجودة على خدمته السحابية فقط، وما تزال هذه الميزة في مرحلة المعاينة."
+    },
+    "rev:openpencil:note:handoff": {
+      "h": "e299be37b930",
+      "t": "يوثّق OpenPencil تصدير الشيفرة، لكنه لا يتضمن عرض فحص متكاملًا. يتطلب وضع Dev Mode الكامل في Figma مقعد Dev أو Full."
+    },
+    "rev:openpencil:note:ai": {
+      "h": "1539dfdcb2ae",
+      "t": "لذكاء Figma الاصطناعي حدّ للأرصدة. يوثّق OpenPencil دردشة للذكاء الاصطناعي، لكننا لم نجرّبها."
+    },
+    "rev:openpencil:note:own-ai": {
+      "h": "7ac86d30afe1",
+      "t": "يعمل OpenPencil مع حساب ذكاء اصطناعي مدفوع خاص بك، أو خطة ChatGPT الخاصة بك في تطبيق سطح المكتب. يمكنك توصيل وكيل ذكاء اصطناعي خارجي لتحرير تصاميم Figma. لم نتمكن من تأكيد إمكانية استخدام حسابك الخاص مع ذكاء Figma الاصطناعي المدمج."
+    },
+    "rev:openpencil:note:own-files": {
+      "h": "ed4f5b1d82a2",
+      "t": "يحتفظ Figma بملفاتك على خوادمه، ويمكنك حفظ نسخ منها. أما OpenPencil فيحتفظ بالملفات العادية على جهاز الكمبيوتر الخاص بك."
+    },
+    "rev:openpencil:note:open-figma": {
+      "h": "0ea98724b3a5",
+      "t": "يعمل OpenPencil مباشرةً مع ملفات Figma المحلية. استخدم Save As للاحتفاظ بالملف الأصلي."
+    },
+    "rev:openpencil:note:save-figma": {
+      "h": "c144b637cab1",
+      "t": "قد تتغير الألوان والنصوص وأجزاء من المكونات في التصاميم المعقدة."
+    },
+    "rev:openpencil:note:components": {
+      "h": "7ed32cc3e590",
+      "t": "غيّر الزر الرئيسي وستتغير كل نسخة منه في Figma وOpenPencil."
+    },
+    "rev:openpencil:note:auto-layout": {
+      "h": "6dd2f4258bd1",
+      "t": "يمكن لكليهما تغيير حجم التصميم وضبط المسافات فيه مع تغيّر محتواه."
+    },
+    "rev:openpencil:note:comments": {
+      "h": "b92d24e2701c",
+      "t": "يتيح لك كلاهما تثبيت تعليق في الموضع الذي تقصده."
+    },
+    "rev:openpencil:note:shape-tools": {
+      "h": "45187050f701",
+      "t": "يرسم كلاهما المستطيلات والأشكال البيضاوية والخطوط والأشكال المخصصة."
+    },
+    "orig:figma:plans": {
+      "h": "efd13c80f800",
+      "t": "**يمكنك العرض وإضافة التعليقات مجانًا**. تتضمن الخطة المجانية من Figma أيضًا مسودات غير محدودة ورصيدًا يوميًا من أرصدة الذكاء الاصطناعي.\n\nفي خطة Professional، تبلغ تكلفة مقعد Full design ‏$16 شهريًا عند الفوترة السنوية أو ‏$20 شهريًا عند الدفع الشهري. وتبلغ تكلفة مقعد Dev ‏$12 شهريًا عند الفوترة السنوية أو ‏$15 شهريًا عند الدفع الشهري، بينما تبلغ تكلفة مقعد Collab ‏$3 أو ‏$5 بالشروط نفسها.\n\nتبلغ تكلفة مقعد Full ‏$55 شهريًا في خطة Organization أو ‏$90 في خطة Enterprise، مع الفوترة السنوية في كلتا الخطتين. تم التحقق في ديسمبر 2026."
+    },
+    "orig:figma:guideLink": {
+      "h": "691a7b678b43",
+      "t": "قارن بدائل Figma المجانية"
+    },
+    "orig:figma:win.alt": {
+      "h": "23958de20687",
+      "t": "صفحة محفظة رقمية مفتوحة في Figma، مع الطبقات على اليسار وإعدادات الصفحة على اليمين"
+    },
+    "orig:figma:slides[0].alt": {
+      "h": "715dacfd0a02",
+      "t": "صفحة محفظة رقمية مفتوحة في Figma"
+    },
+    "orig:figma:slides[0].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[1].alt": {
+      "h": "f9ab1432aef6",
+      "t": "زر Download PDF محدد في Figma، مع إعدادات المكوّن على اليمين"
+    },
+    "orig:figma:slides[1].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:slides[2].alt": {
+      "h": "512c61e79bc8",
+      "t": "عنوان صفحة محدد في Figma، مع نمط النص الخاص به على اليمين"
+    },
+    "orig:figma:slides[2].credit.text": {
+      "h": "261c3ed0efc9",
+      "t": "Designers Italia"
+    },
+    "orig:figma:ch[0].fit": {
+      "h": "db990fde3454",
+      "t": "للفِرق التي تريد خادم تصميم مفتوح المصدر ونماذج أولية"
+    },
+    "orig:figma:perf.summary": {
+      "h": "366dd32ef431",
+      "t": "إذا كنت تتنقل بين ملفات كبيرة طوال اليوم، **فإن FigCraft يوفر أكبر قدر من الوقت عند فتحها**. فُتح تصميمنا في FigCraft خلال نحو 1.5 ثانية، وفي OpenPencil خلال 12.6 ثانية.\n\nكما نسخ FigCraft الصفحة بسرعة أكبر، لكن الفارق كان أقل عند تصدير PNG. لم يشمل هذا الاختبار Figma أو Agent-Native Design."
+    },
+    "orig:figma:perf.scope": {
+      "h": "4caf44f3fb55",
+      "t": "الأوقات الوسيطة لثلاث مهام على تصميم واحد · 25 ديسمبر 2026"
+    },
+    "orig:figma:perf.method": {
+      "h": "c44c71bc7fdc",
+      "t": "قِسنا الوقت في OpenPencil 0.18.0 (تطبيق Mac) وFigCraft 0.20.0 (في Chrome 159) بتاريخ Dec 25, 2026، على جهاز Mac mini نفسه (M4، و10 أنوية، وذاكرة 16 GB، ونظام macOS 26.6.2)، دون اتصال بالإنترنت. استخدمنا تصميمًا واحدًا يضم 9,704 طبقات و36 صورة، لذلك قد يكون الأداء أقرب مع الملفات الصغيرة. شغّلنا FigCraft من نسخة محلية، لذا لا تشمل أوقاته تحميل تطبيق الويب. نفّذ كل تطبيق كل مهمة ثلاث مرات. تفاوتت أوقات فتح OpenPencil كثيرًا، لذا فتح التطبيقان التصميم مرتين إضافيتين. نعتمد الوقت الأوسط. يحصل كل تطبيق على عُشر ثانية لكل مهمة دون خصم."
+    },
+    "orig:figma:perf.limits": {
+      "h": "092a25b74163",
+      "t": "تغطي النتائج تصميمًا واحدًا على Mac. وعمل FigCraft وAgent-Native Design محليًا في Chrome، وعمل OpenPencil كتطبيق Mac. وتغطي درجة Figma العرض فقط."
+    },
+    "orig:figma:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "طريقة القياس وكل جولة"
+    },
+    "rev:openpencil:slides[0].credit.text": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet من Designers Italia"
+    },
+    "rev:openpencil:slides[1].clip.alt": {
+      "h": "48e74ea314de",
+      "t": "بطاقة Summit Pass في OpenPencil. يُسحب لون تعبئة شارة EARLY ACCESS المرجانية في منتقي الألوان إلى الأزرق الملكي #4AB7FF، ثم يُتراجع عنه عودة إلى المرجاني."
+    },
+    "rev:openpencil:slides[2].alt": {
+      "h": "128fbccdb97e",
+      "t": "OpenPencil مع ثلاثة تصاميم جنباً إلى جنب على اللوحة: برنامج معرض، وملصق، وتذكرة، تعرض جميعها لوحة جبل فوجي لهوكوساي. تضيف إضافة Export sets الاختيارية زر PNG 1× و2× و3× وSVG على اليمين."
+    },
+    "hl:openpencil[0].text": {
+      "h": "3af85a2bb102",
+      "t": "أستخدم OpenPencil كبديل مباشر لـ Figma وهو يعمل بشكل جيد لاحتياجاتي."
+    },
+    "hl:openpencil[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:openpencil[1].text": {
+      "h": "de4f162dc075",
+      "t": "جربت OpenPencil، يبدو بطيئاً جداً ومشتتاً بشكل عام للغرض الذي أريده."
+    },
+    "hl:openpencil[1].source": {
+      "h": "2cbd504c585d",
+      "t": "منتدى Open Source Design، 2026"
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[0].alt": {
+      "h": "4eeb5eebb8db",
+      "t": "يعرض Dev Mode في Figma حجم العنوان وارتفاع السطر ولونه مع قائمة CSS ظاهرة جزئيًا."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].alt": {
+      "h": "59dbf6d87062",
+      "t": "يعرض Design JSX في OpenPencil للعنوان نفسه الحجم 40 وارتفاع السطر 48 واللون #1A1A1A."
+    },
+    "rev:openpencil:story:developer-handoff.b[2].img[1].detail": {
+      "h": "4b5e57f6eb2f",
+      "t": "الويب"
+    },
+    "rev:openpencil:story:developer-handoff.b[4].t[0]": {
+      "h": "08ffd4965008",
+      "t": "**يتطلب OpenPencil إعدادًا منفصلًا لـ MCP.** يوفّر كل من Figma وOpenPencil خوادم MCP يمكنها تمرير التصميم إلى مساعد برمجة يعمل بالذكاء الاصطناعي."
+    },
+    "rev:openpencil:story:returned-to-figma.heading": {
+      "h": "b6500210c9e4",
+      "t": "هل يعود الملف المعدل سليما في Figma؟"
+    },
+    "rev:openpencil:story:returned-to-figma.b[0].t[0]": {
+      "h": "fc7ee1ad00cf",
+      "t": "**قد يبدو التصميم خاطئًا في OpenPencil ويعود سليمًا مع ذلك في Figma.** أعاد Figma فتح النسخ العشرين كلها بعناوين قابلة للتحرير. في 19 منها، غيّر تعديلنا وحده التصميم."
+    },
+    "rev:openpencil:story:returned-to-figma.b[1].t[0]": {
+      "h": "32379b140531",
+      "t": "بدت التصاميم الأحد عشر كلها التي استطعنا فحصها في OpenPencil مختلفة هناك. اختفى شعار من واحد، وتحول خمسة راكبي دراجات إلى ظلال سوداء في آخر."
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].alt": {
+      "h": "454c605c5baa",
+      "t": "صفحة IT-Wallet الأصلية مفتوحة في Figma، مع الرأس الأزرق والعنوان وثلاثة أزرار"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[0].detail": {
+      "h": "0682c5f2076f",
+      "t": "الأصل"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].alt": {
+      "h": "17a5d0497544",
+      "t": "النسخة المحفوظة من IT-Wallet في OpenPencil أُعيد فتحها في Figma، مع الرأس والعنوان والأزرار وملاحظة المطور نفسها"
+    },
+    "rev:openpencil:story:returned-to-figma.b[2].img[1].detail": {
+      "h": "b17e613b4ae2",
+      "t": "نسخة أُعيد فتحها في Figma"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[0]": {
+      "h": "4d0b5206c28b",
+      "t": "IT-Wallet من Designers Italia"
+    },
+    "rev:openpencil:story:returned-to-figma.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:openpencil:story:returned-to-figma.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:openpencil:story:edit-a-figma-file.clip.alt": {
+      "h": "38b187c8b51f",
+      "t": "لوحة عرض OpenPencil بملء الشاشة مع عنوان Hello. الخيالي محددًا حيث يؤدي النقر المزدوج إلى تحرير العنوان ليصبح Spring launch notes are ready for everyone today، ثم يعيد التراجع Hello."
+    }
+  }
+}

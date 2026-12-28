@@ -1,4 +1,4 @@
-import type { ActionRunContext } from "../action.js";
+import { ActionContractError, type ActionRunContext } from "../action.js";
 import { getDbExec } from "../db/client.js";
 import {
   getAppPermissionOverrides,
@@ -7,7 +7,7 @@ import {
 } from "../org/app-roles.js";
 import {
   isWorkspaceAppAccessUnavailable,
-  WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE,
+  workspaceAppAccessFailure,
 } from "../org/workspace-app-access-outcome.js";
 import { checkWorkspaceAppAccess } from "../org/workspace-app-access.js";
 import { resolveWorkspaceAccessAppId } from "../org/workspace-app-identity.js";
@@ -127,9 +127,8 @@ export async function checkAction(
         })
       : true;
     if (isWorkspaceAppAccessUnavailable(appAllowed)) {
-      throw Object.assign(new Error(WORKSPACE_APP_ACCESS_UNAVAILABLE_MESSAGE), {
-        statusCode: 503,
-      });
+      const failure = workspaceAppAccessFailure(appAllowed.reason);
+      throw new ActionContractError(failure.message, failure);
     }
     if (!appAllowed) {
       return {

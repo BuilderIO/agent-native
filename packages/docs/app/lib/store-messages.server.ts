@@ -23,4 +23,7 @@ export const storeMessages = {
   "pt-BR": pt,
   "zh-CN": zh,
   "zh-TW": tw,
-} satisfies Record<DocsLocale, Pick<typeof en, "store" | "alternatives">>;
+} satisfies Record<
+  DocsLocale,
+  Pick<typeof en, "store" | "alternatives" | "templateLanding">
+>;

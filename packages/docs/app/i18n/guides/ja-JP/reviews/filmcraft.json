@@ -1,0 +1,632 @@
+{
+  "units": {
+    "rev:filmcraft:title": {
+      "h": "ae07ac369c0d",
+      "t": "FilmCraft レビュー：無料の動画編集ソフトで2027年にPremiere Proを置き換えられる？"
+    },
+    "rev:filmcraft:edition": {
+      "h": "da41f3f2d015",
+      "t": "FilmCraft 0.21.1 · 2026年12月 · Get で、動画に表示されているWeb版をインストールできます。画像はMac用のスタンドアロンアプリです。"
+    },
+    "rev:filmcraft:choice": {
+      "h": "f147698445b5",
+      "t": "Adobe Premiere Proの無料オープンソース代替アプリ"
+    },
+    "rev:filmcraft:reason": {
+      "h": "9438a9250e5b",
+      "t": "FilmCraftでは、素材と編集結果を別々に確認できます。Premiereからタイムラインを移すと、ショットを手作業でつなぎ直すことになる場合があります。"
+    },
+    "rev:filmcraft:headline": {
+      "h": "62aa22a599e2",
+      "t": "Premiere Proと共通している点は？"
+    },
+    "rev:filmcraft:body": {
+      "h": "f0f86ebe0451",
+      "t": "**基本的なカットの習慣はそのまま引き継げます。** ソースクリップと編集内容はタイムラインの上にPremiereと同じように並び、トリミングに使うQやWなどのキーも同じです。クリップのエフェクト設定は、ここにある写真のようにソースの隣のタブで開きます。\n\n**ショット探しで長く待つことはありません。** MacアプリではHD編集の中を移動しても画像表示の待ち時間はほとんどありません。Getがインストールするウェブ版は計測していません。"
+    },
+    "rev:filmcraft:result": {
+      "h": "5a2dac7514df",
+      "t": "**4K エクスポートはファイルも残さずに失敗することがある。** 4K クリップで作業中、FilmCraft は2回停止し、そのうち1回はエクスポートの最後だったが、同じ設定の別のエクスポートは成功した。"
+    },
+    "rev:filmcraft:snag": {
+      "h": "186ce3d260a6",
+      "t": "**FilmCraft で長編映画全体を手作業で編集したことはなく**、クラッシュ後にどう復旧するかもテストしていない。"
+    },
+    "rev:filmcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:filmcraft:tradeoff": {
+      "h": "b8f831dcc67c",
+      "t": "**日常の編集機能のほとんどは揃っている**。マルチカム、ネストされたシーケンス、ミキサーが含まれる。\n\n**自動キャプションと音声／エフェクトプラグインはない。** FilmCraft は音声を文字起こしできず、VST3、Audio Units、OpenFX プラグインも読み込めない。"
+    },
+    "rev:filmcraft:takeaway": {
+      "h": "d54bb9ffdd25",
+      "t": "**Premiere のレイアウトを知っていて、完成した動画を納品できるなら、新しい短い動画には FilmCraft を試す。**\n\n**クライアントから編集可能なプロジェクトが送られてくる場合は Premiere Pro を使う**。FilmCraft はそれらを開けないためである。After Effects やプラグインに依存する場合も、より安全な選択である。"
+    },
+    "rev:filmcraft:desc": {
+      "h": "fac5414a511c",
+      "t": "FilmCraftは、Premiere風のタイムラインを備えた無料の動画編集ソフトです。既存の編集データ、SRT字幕、4K書き出しにどこまで対応できるかをご紹介します。"
+    },
+    "rev:filmcraft:v.intro": {
+      "h": "5beddb549546",
+      "t": "編集中にクリップが見つからないとわかるのは困ります。FilmCraftで開いたとき、**すでに着手したプロジェクトはどうなるでしょうか**？また、カメラの録画形式を読み込めますか？"
+    },
+    "rev:filmcraft:v.good[0]": {
+      "h": "7829ba891c3d",
+      "t": "**素材と編集内容を同時に表示できます。** タイムラインの上に並んで表示され、リップル、ロール、スリップ、スライドの各ツールも使えます。"
+    },
+    "rev:filmcraft:v.good[1]": {
+      "h": "93cb4483f966",
+      "t": "**字幕は編集可能な状態で残ります。** SRT ファイルを読み込み、文字を修正して、別ファイルとして保存し直せます。"
+    },
+    "rev:filmcraft:v.good[2]": {
+      "h": "ee9dbdbe5b7d",
+      "t": "**再生しながらミックスを調整できます。** 動画の再生中にフェーダーを操作し、その後タイムラインで調整内容を修正できます。この方法でミックスを録音したことはありません。"
+    },
+    "rev:filmcraft:v.bad[0]": {
+      "h": "970ca2c3b935",
+      "t": "**Premiere から編集を移動すると、作り直すことになることがある。** FilmCraft は Premiere プロジェクトを開けず、Premiere からエクスポートしたすべてのタイムラインはクリップへのリンクを失った。"
+    },
+    "rev:filmcraft:v.bad[1]": {
+      "h": "6b79ae194600",
+      "t": "**カメラのファイルによっては開けません。** FilmCraftはカメラRAWに対応していません。また、10-bit 4:2:2 H.264とHEVCのファイルには、互換性のあるMacが必要です。"
+    },
+    "rev:filmcraft:v.bad[2]": {
+      "h": "e2b44972deaf",
+      "t": "**開発者は依然としてアルファと呼んでいる。** Windows と Linux でのテストは Mac より少ない。"
+    },
+    "rev:filmcraft:win.alt": {
+      "h": "f5c4c8b1f063",
+      "t": "タイムラインにArctic Norwayの旅行映像を配置したFilmCraftの編集画面"
+    },
+    "rev:filmcraft:slides[0].alt": {
+      "h": "5177af3cbfb4",
+      "t": "FilmCraft でクリップのモーション設定を表示。上部にはノルウェー北極圏の旅行映像があり、その下に素材とタイムラインが表示されています"
+    },
+    "rev:filmcraft:slides[1].alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft のカラーグレーディングワークスペースで、山の風景を映した Dawn.mp4 の「Basic Correction Temperature (-55.2)」を調整。リアルタイムの RGB Parade スコープも表示されています。"
+    },
+    "rev:filmcraft:slides[2].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft で凍った滝の横にカラー調整ツールを表示"
+    },
+    "rev:filmcraft:slides[2].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:method[0][0]": {
+      "h": "9fa0c8e11e5c",
+      "t": "互換性の確認では、FilmCraft Web 0.21.1が受け付ける形式を調べ、macOS 26.6.2で公開されているPremiereのプロジェクトを3つ試しました。インポーターは .prproj ファイルに対応していません。"
+    },
+    "rev:filmcraft:method[1][0]": {
+      "h": "75590fe26c20",
+      "t": "3つとも、クリップが表示される前に形式エラーになりました。以下のOpenTimelineIOの結果は、この検証には影響しません。"
+    },
+    "rev:filmcraft:method[2][0]": {
+      "h": "168f8072eafb",
+      "t": "Get でFilmCraft 0.21.1のWeb版がインストールされます。デスクトップアプリの外で、MacのChromeから起動しました。"
+    },
+    "rev:filmcraft:method[3][0]": {
+      "h": "e0cf95dc5d98",
+      "t": "公開されている動画クリップを使って、異なるタイムラインを20本作る計画を立て、スクリプトで作成しました。あらかじめ決めた順にPremiere Proから書き出し、最初の12本をFilmCraftで試しました。"
+    },
+    "rev:filmcraft:method[4][0]": {
+      "h": "dd564bac748b",
+      "t": "他の人がダウンロードできるプロジェクトではありません。12本ともFilmCraftのWeb版では正しく開けず、タイムラインは表示されてもクリップは見つからないままでした。FilmCraftのLocateコマンドで場所を指定しても状況は変わりませんでした。"
+    },
+    "rev:filmcraft:method[5][0]": {
+      "h": "0e1393518181",
+      "t": "見つからないショットは、1つずつ手作業で置き換えられます。そのためのコマンドが2つあります。あるプロジェクトの3つ目のショットでは、From Binを使うと16秒の位置ではなくクリップの先頭から始まりました。一方、アプリで位置を設定してからMatch Frameを使うと、4つのショットすべてが正しく配置されました。"
+    },
+    "rev:filmcraft:method[6][0]": {
+      "h": "bbd25367fc5b",
+      "t": "タイムラインの受け渡しには0.5点を付けました。Macでスクリプトを使って確認し、自分で作成した8秒のOpenTimelineIOファイルを読み込みました。"
+    },
+    "rev:filmcraft:method[7][0]": {
+      "h": "17680e26d6a0",
+      "t": "FilmCraftは4秒の位置でカットを維持しましたが、2つのクリップをリンクできませんでした。先にクリップを読み込んでも同じでした。この確認では、Premiereとの往復は試していません。"
+    },
+    "rev:filmcraft:method[8][0]": {
+      "h": "d4df0e1a3f67",
+      "t": "満点ではなく0.5点としたことで、ここでのFilmCraftの機能評価はBからCに下がりました。"
+    },
+    "rev:filmcraft:method[9][0]": {
+      "h": "7647d05088a6",
+      "t": "FilmCraftではSRT字幕を読み込み、別のSRTファイルとして保存できます。Web版で書き出したMP4とMOVには、字幕と音声の両方が残りました。"
+    },
+    "rev:filmcraft:method[10][0]": {
+      "h": "9710caa47f5d",
+      "t": "FilmCraftは4Kクリップで2回止まりました。1回はタイムライン上を移動したとき、もう1回はファイルが残らなかったH.264書き出しの終わりです。どちらもメモリ48 GBのM5 Pro MacBookとmacOS 27.2で、FilmCraft 0.21.1のウェブ版で発生しました。新しいセッションではタイムライン上の移動8回すべてが成功し、同じ設定での別のH.264書き出しも成功しました。"
+    },
+    "rev:filmcraft:method[11][0]": {
+      "h": "cf5589292236",
+      "t": "プレビューと書き出した MOV で Ultra Key も確認しました。単体版の FilmCraft 0.21.1 Mac アプリで字幕を編集し、プロジェクトを開き直して、修正内容を SRT ファイルとして保存しました。また、音声のない MP4 と MOV の書き出しも確認しました。"
+    },
+    "rev:filmcraft:method[12][0]": {
+      "h": "06f76d787df0",
+      "t": "掲載画像のプロジェクトはFilmCraftのコマンドラインツールで作成し、Macアプリで開きました。オーロラの映像を拡大して位置を調整する際にも、このツールを使いました。"
+    },
+    "rev:filmcraft:method[13][0]": {
+      "h": "34a34a344170",
+      "t": "このツールはKdenliveからOpenTimelineIOとして書き出した短い映像1本も開き、認識できなかったトランジション3つをクロスフェードとして扱いました。映像と音楽は引き継がれ、タイトルは欠けていて、Kdenliveは色調整をファイルに含めていませんでした。"
+    },
+    "rev:filmcraft:method[14][0]": {
+      "h": "1a51fc93fe0e",
+      "t": "別途、FilmCraftの編集1件をFinal Cut Pro 7 XMLとAAFとして書き出し、両ファイルを再オープンしました。タイトルはどちらにもありませんでした。XMLはカット、ディゾルブ、速度変更、ズーム、音楽レベル、基本的な色調整を保ちましたが、AAFでは速度変更、ズーム、色調整も失われていました。"
+    },
+    "rev:filmcraft:method[15][0]": {
+      "h": "807321ec529f",
+      "t": "Macアプリでは、HD編集内の別の時点への移動は0.1秒未満でした。"
+    },
+    "rev:filmcraft:method[16][0]": {
+      "h": "4e1ccba7d1c6",
+      "t": "公開されている FCPXML ファイルを11個、Web 版で開きました。Apple が書き出し用に挙げているのは FCPXML 1.13 から 1.15 で、FilmCraft 0.21.1 が挙げているのは 1.9 から 1.11 です。"
+    },
+    "rev:filmcraft:method[17][0]": {
+      "h": "2bdb54667bad",
+      "t": "FilmCraft の各ワークスペースと 0.21.1 のドキュメントで、字幕、プラグイン、カメラ形式の制限を含むその他の機能を確認しました。"
+    },
+    "rev:filmcraft:compat.heading": {
+      "h": "2c3e66bee86d",
+      "t": "Premiere Proのプロジェクトを引き継げますか？"
+    },
+    "rev:filmcraft:compat.body": {
+      "h": "87956f3c80e9",
+      "t": "**置き換えショットが間違った場所から始まることがある。** FilmCraft の From Bin コマンドでは、私たちのショット1つがカット位置ではなくクリップの先頭から始まった。位置を設定したら、Match Frame は4つすべて正しかった。\n\n**FilmCraft 自身のエクスポートでは作業が失われることがある。** 編集を Final Cut Pro 7 XML または AAF として保存して再び開くと、タイトルが消えた。AAF では速度変更、ズーム、色調整も失われたが、XML では保持された。\n\n**Kdenlive 編集ではタイトルと色が失われることがある。** 試した映画1本では、素材と音楽は引き継がれたが、タイトルと色調整が欠け、3つのトランジションがクロスフェードになった。"
+    },
+    "rev:filmcraft:compat.evidence": {
+      "h": "f45c18b9eaf6",
+      "t": "FilmCraftのタイムライン形式"
+    },
+    "rev:filmcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "引き継ぐもの"
+    },
+    "rev:filmcraft:compat.table.takeaway": {
+      "h": "ef504f83b5ef",
+      "t": "**字幕は引き継がれるが、編集は引き継がれない。** Premiere からエクスポートした12本のタイムラインはどれも無事に届かなかった。"
+    },
+    "rev:filmcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:filmcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認しておきたいこと"
+    },
+    "rev:filmcraft:compat.table.row[0].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "非対応"
+    },
+    "rev:filmcraft:compat.table.row[0].c[1]": {
+      "h": "3b6eb88e3e08",
+      "t": "FilmCraftでは開けません。後のテストビルドでは一部に対応していますが、試していません。"
+    },
+    "rev:filmcraft:compat.table.row[1].c[0]": {
+      "h": "13c94cdae329",
+      "t": "12本中0本が正常"
+    },
+    "rev:filmcraft:compat.table.row[1].c[1]": {
+      "h": "37eccdabcb4a",
+      "t": "カットは届いたが、Premiere からエクスポートした12本のタイムラインすべてで**すべてのショットが欠けていた**。"
+    },
+    "rev:filmcraft:compat.table.row[2].c[0]": {
+      "h": "2b4c8c6d38db",
+      "t": "対応"
+    },
+    "rev:filmcraft:compat.table.row[2].c[1]": {
+      "h": "8be6be113e90",
+      "t": "読み込み、修正、保存ができます。プロジェクトを開き直しても修正内容は編集可能な状態で残ります。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.heading": {
+      "h": "000909c7b06d",
+      "t": "Premiere Proの編集を引き継げますか？"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[0].t[0]": {
+      "h": "5d73d4542d1e",
+      "t": "**引き続き編集する必要があるプロジェクトには向きません。** FilmCraft は Premiere プロジェクトを開けず、Premiere から書き出したタイムラインも、どれも正しく開きませんでした。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
+      "h": "7904b2d3b615",
+      "t": "カットは画像なしで移行しました。映像を再リンクしても、画像はタイムラインに戻りませんでした。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
+      "h": "91628e684a9d",
+      "t": "**ショットを1つずつ手動で差し替えられます。** 短い動画なら問題ないかもしれませんが、長い動画では大変な作業です。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
+      "h": "52f33d19fd23",
+      "t": "**エクスポートした編集ではタイトルが失われることがある。** FilmCraft が編集を "
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[1]": {
+      "h": "c3758296247b",
+      "t": "他の編集アプリで開ける形式"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[2]": {
+      "h": "e0012c8841bb",
+      "t": " として保存し、再び開いたときにタイトルが消えた。"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
+      "h": "1488e28a45e0",
+      "t": "Premiere Proから書き出した、太陽、木、家が登場する影絵のシーン"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[4].img[1].alt": {
+      "h": "ad275c64a154",
+      "t": "同じ編集内容をFilmCraftで開いた画面。クリップがタイムラインに並び、映像が表示されるはずの場所に「Media not found」と表示されています"
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[0]": {
+      "h": "d41f68c66bd9",
+      "t": "Lemomo (LemoLab)"
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:filmcraft:story:captions.heading": {
+      "h": "871b86f0fc4c",
+      "t": "FilmCraftでインタビューに字幕を付けられますか？"
+    },
+    "rev:filmcraft:story:captions.body": {
+      "h": "b0966f65b912",
+      "t": "**うん。ただし、言葉は自分で用意する必要がある。** 入力するか SRT ファイルをインポートすると、修正内容とタイミングを新しいファイルとして保存できる。\n\nPremiere Pro はインタビューを文字起こしできるため、長いものでは入力の手間が大きく省ける。ただし、私たちの文字起こしには誤った単語がいくつかあった。\n\n**形式を変更するとキャプションがオフになることがある。** プレビューには言葉が表示されていても、設定が None にリセットされることがある。"
+    },
+    "rev:filmcraft:story:captions.img[0].alt": {
+      "h": "c206ff8cb947",
+      "t": "Tears of Steelのシーンの横とタイムライン上に字幕を表示したFilmCraft"
+    },
+    "rev:filmcraft:story:captions.img[1].alt": {
+      "h": "ef14b4ed9e78",
+      "t": "Tears of Steelの同じ字幕付きシーンを表示したPremiere Pro"
+    },
+    "rev:filmcraft:story:captions.credit[0]": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:filmcraft:story:captions.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:captions.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:color.heading": {
+      "h": "f9149fe4e729",
+      "t": "プラグインなしでショットの色を補正できますか？"
+    },
+    "rev:filmcraft:story:color.body": {
+      "h": "c243faab39fa",
+      "t": "**ショットを調整する際は、スコープを確認してください。** FilmCraft のウェブエディターでは、Temperature スライダーを動かすと山の色が変わり、画像の隣にある赤と青のグラフが移動します。\n\nMac のスクリーンショットでは、両方のエディターに同じ滝が表示されています。FilmCraft には、シャドウ、中間調、ハイライト用のホイールも個別に用意されていますが、それらは試していません。\n\n**OpenFX プラグインに依存するルックは、再構築が必要です**。FilmCraft ではプラグインを読み込めないためです。"
+    },
+    "rev:filmcraft:story:color.img[0].alt": {
+      "h": "573734d267fc",
+      "t": "凍った滝のショットの横にスコープを表示したFilmCraft"
+    },
+    "rev:filmcraft:story:color.img[1].alt": {
+      "h": "1bf507add5f3",
+      "t": "同じ凍った滝の横にカラーコントロールとスコープを表示したPremiere Pro"
+    },
+    "rev:filmcraft:story:color.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:story:color.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:color.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:vertical.heading": {
+      "h": "f82264354917",
+      "t": "FilmCraftでTikTokやReels向けの縦動画を作れますか？"
+    },
+    "rev:filmcraft:story:vertical.body": {
+      "h": "5fe8c5336df0",
+      "t": "**うん。それ専用のワークスペースがある。** Vertical ワークスペースでは画像に専用の縦長パネルが与えられるため、タイトルがスマートフォン画面に収まるかどうか確認できる。\n\n16:9 素材で 9:16 フレームを満たすと、幅の約3分の2が切り取られる。Auto Reframe は被写体を概ね追従するだけである。"
+    },
+    "rev:filmcraft:story:vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "3行のタイトルを付けた縦向きのオーロラ動画を表示したFilmCraft"
+    },
+    "rev:filmcraft:story:vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "rev:filmcraft:story:vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "rev:filmcraft:story:audio.heading": {
+      "h": "75675e029b4b",
+      "t": "話し手が話し始めたときに音楽を下げられますか？"
+    },
+    "rev:filmcraft:story:audio.body": {
+      "h": "6750526c4ff5",
+      "t": "Premiere と同様に、**再生中に音楽を下げて、フェーダーの動きをタイムライン上で編集できます。** 自分ではミックスを録音していません。\n\n**オーディオプラグインは残りません。** FilmCraft は VST3 も Audio Units も読み込めないため、それらに依存するミックスは作り直す必要があります。"
+    },
+    "rev:filmcraft:story:audio.img[0].alt": {
+      "h": "876f51a69c01",
+      "t": "オーディオミキサーを開いたFilmCraft"
+    },
+    "rev:filmcraft:story:audio.img[1].alt": {
+      "h": "3326713c8e62",
+      "t": "オーディオミキサーを開いたPremiere Pro"
+    },
+    "rev:filmcraft:story:audio.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:story:audio.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:audio.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:audio.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:filmcraft:story:audio.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:filmcraft:story:audio.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:audio.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:filmcraft:qa[0][0]": {
+      "h": "e36c18527d53",
+      "t": "FilmCraftは無料ですか？"
+    },
+    "rev:filmcraft:qa[0][1]": {
+      "h": "bba779306216",
+      "t": "**はい。** FilmCraftはオープンソースで、サブスクリプションはありません。\n\nAdobeの米国向け個人プランでは、Premiereの料金は月額$22.99です。年間契約で、毎月請求されます。"
+    },
+    "rev:filmcraft:qa[0][2]": {
+      "h": "15b73ecde154",
+      "t": "AdobeのPremiereプラン"
+    },
+    "rev:filmcraft:qa[1][0]": {
+      "h": "99e1c2e7420b",
+      "t": "Premiereのショートカットを引き継げますか？"
+    },
+    "rev:filmcraft:qa[1][1]": {
+      "h": "987fb6fc9224",
+      "t": "**よく使うキーには対応しています。** Premiereと同じように、QとWでリップルトリムができます。どのキーでも変更でき、キーが重複するとFilmCraftが知らせます。"
+    },
+    "rev:filmcraft:qa[1][2]": {
+      "h": "2dcd6b479687",
+      "t": "FilmCraftの編集コントロール"
+    },
+    "rev:filmcraft:qa[2][0]": {
+      "h": "43ddd11d03d0",
+      "t": "クラッシュ後に編集内容を復元できますか？"
+    },
+    "rev:filmcraft:qa[2][1]": {
+      "h": "c02d685a99a7",
+      "t": "**そのために作られている。** FilmCraft は自動保存し、最近の変更のジャーナルを保持するが、確認のために強制的にクラッシュさせてはいない。"
+    },
+    "rev:filmcraft:qa[2][2]": {
+      "h": "f15928b0e461",
+      "t": "FilmCraftの保存と復元に関する説明"
+    },
+    "rev:filmcraft:qa[3][0]": {
+      "h": "0cbc871fe37d",
+      "t": "カメラの映像はWindowsやLinuxで開けますか？"
+    },
+    "rev:filmcraft:qa[3][1]": {
+      "h": "c4e9f474dbc2",
+      "t": "**10ビット 4:2:2 H.264 や HEVC の場合はできない。** そのファイルには対応する Mac が必要である。"
+    },
+    "rev:filmcraft:qa[3][2]": {
+      "h": "da505dafc6e6",
+      "t": "FilmCraftで対応するカメラ形式の制限"
+    },
+    "rev:filmcraft:qa[4][0]": {
+      "h": "70f21d5e7e69",
+      "t": "Final Cut ProのタイムラインをFilmCraftに取り込めますか？"
+    },
+    "rev:filmcraft:qa[4][1]": {
+      "h": "ee89e7037773",
+      "t": "**すべて揃った状態ではできない。** 試した公開ファイルのどれも、メインタイムラインのタイトルを保持していなかった。\n\nFilmCraft は、Apple がエクスポート用に掲げるバージョンより古い FCPXML バージョンも掲げている。"
+    },
+    "rev:filmcraft:qa[4][2]": {
+      "h": "f45c18b9eaf6",
+      "t": "FilmCraftのタイムライン形式"
+    },
+    "rev:filmcraft:note:prproj": {
+      "h": "2fcc231896ad",
+      "t": "FilmCraftではPremiereのプロジェクトファイルを開けません。後のテストビルドでは一部の読み込みに対応していますが、試していません。"
+    },
+    "rev:filmcraft:note:multicam": {
+      "h": "e704cadc701d",
+      "t": "どちらのアプリにもマルチカム操作機能があります。どちらのアプリでも、カメラを切り替えながら編集したことはありません。"
+    },
+    "rev:filmcraft:note:nest": {
+      "h": "db6d4236ea97",
+      "t": "どちらも、あるシーケンスを別のシーケンス内でクリップとして使えます。どちらのアプリでも、ネストした編集を作ったことはありません。"
+    },
+    "rev:filmcraft:note:mixer": {
+      "h": "7d9bd91f5293",
+      "t": "どちらも、再生中にフェーダーの動きを記録できます。どちらのアプリでも、ミックスを録音したことはありません。"
+    },
+    "rev:filmcraft:note:loudness": {
+      "h": "cc2625e82048",
+      "t": "どちらにもラウドネスメーターがあります。どちらのアプリでも、ミックスを測定したことはありません。"
+    },
+    "rev:filmcraft:note:captions": {
+      "h": "030f7174f0ed",
+      "t": "Premiereでは音声を文字起こしできましたが、いくらか修正が必要でした。FilmCraftでは字幕を入力するか、読み込む必要があります。文字起こし機能は後のテストビルドでのみ利用できます。"
+    },
+    "rev:filmcraft:note:cutout": {
+      "h": "967fb9ea5724",
+      "t": "Premiere の Object Mask は1つのフレームで人物の輪郭を捉えました。追跡機能は確認していません。FilmCraft にはこのツールがありません。Ultra Key では、描いた図形の単色の緑の背景を取り除けましたが、境界が狭まり、わずかに色が付きました。"
+    },
+    "rev:filmcraft:note:steady": {
+      "h": "2002347433a4",
+      "t": "FilmCraft のスタビライザーは2次元でのみ補正する。手持ち素材で試していない。"
+    },
+    "rev:filmcraft:note:linux": {
+      "h": "896ca3d2e2d1",
+      "t": "FilmCraftはWindowsとLinuxでは、Macほど多くのテストが行われていません。"
+    },
+    "rev:filmcraft:note:exchange": {
+      "h": "182bab0e5c1f",
+      "t": "Premiere から書き出したタイムラインは12個とも、FilmCraft では正しく開かず、クリップにもリンクできませんでした。Premiere で OpenTimelineIO と AAF の書き出しを開き直すと、色調整が失われていました。FilmCraft で Final Cut Pro 7 XML と AAF の書き出しを開き直すと、どちらもタイトルが1つ消えていました。"
+    },
+    "rev:filmcraft:note:srt": {
+      "h": "7daa40a21858",
+      "t": "Premiere と FilmCraft は、SRT 字幕を読み込んで保存できます。FilmCraft では、音声付きの MP4 と MOV の書き出し映像に字幕を焼き込むこともできました。"
+    },
+    "rev:filmcraft:note:color": {
+      "h": "5b38bb0e117d",
+      "t": "どちらにもホイールとスコープがあります。FilmCraftのホイールでショットの色補正をしたことはありません。"
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Proは米国で、年間プランを月払いにすると月額$22.99です。2026年12月に確認。"
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "2027年版 Premiere Proのおすすめ無料代替ソフト"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "北極圏のノルウェーを旅する映像を開いたPremiere Pro"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "凍った滝の映像の横にカラー調整ツールを表示したPremiere Pro"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "『Tears of Steel』のシーンに字幕を表示したPremiere Pro"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "オーディオミキサーを開いたPremiere Pro"
+    },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "Linuxで使える本格的な動画編集ソフトをお探しの方に"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "画質を落とさず長時間の録画をトリミングしたい方に"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "タイトルと被写体はどちらもスマホ画面に収まりますか？"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "91355b06c92b",
+      "t": "**横長の映像を縦長の画面いっぱいに表示すると、横幅の約3分の2が切り取られます。**FilmCraftの「Vertical」ワークスペースでは、タイトルが画面内に収まっているか確認できます。開発元によると、自動リフレームはあくまでおおよその調整です。被写体が最初から最後まで画面に映っているか確認してください。"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "3行のタイトルを入れたオーロラの縦動画を表示したFilmCraft"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.s": {
+      "h": "76f45682a1f9",
+      "t": "FilmCraftの速度評価は、[CapCutとの比較](/apps/alternatives/capcut/#performance)で行いました。"
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "評価なし"
+    },
+    "rev:filmcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:slides[1].clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft のカラーグレーディングワークスペースで、山の風景を映した Dawn.mp4 の「Basic Correction Temperature (-55.2)」を調整。リアルタイムの RGB Parade スコープも表示されています。"
+    },
+    "rev:filmcraft:slides[3].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft で『Tears of Steel』のシーンに字幕を表示"
+    },
+    "rev:filmcraft:slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "動画編集にFilmCraftを使っていますが、今のところ問題は起きていません。"
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "しかし何度試しても、非常に見覚えのあるRelinkダイアログボックスが表示されるにもかかわらず、FilmCraftでメディアを再リンクできませんでした。"
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "rev:filmcraft:method[18][0]": {
+      "h": "792422c29820",
+      "t": "Premiere Pro 27.0.1 で、字幕、SRT ファイル、カラー調整、キーフレーム、1フレームへのマスク、タイムラインの読み込みを試しました。その他の操作項目はメニューとドキュメントで確認しました。"
+    },
+    "rev:filmcraft:method[19][0]": {
+      "h": "64da1e50a5d2",
+      "t": "Premiere Proは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "FilmCraft のカラーグレーディングワークスペースで、山の風景を映した Dawn.mp4 の「Basic Correction Temperature (-55.2)」を調整。リアルタイムの RGB Parade スコープも表示されています。"
+    }
+  }
+}

@@ -162,6 +162,22 @@ export default defineAction({
 
 `run()` 保持向后兼容:已有的单参数处理函数,以及只解构 `{ send }` 的处理函数,都可以照常继续工作。
 
+### 取消检查点 {#cancellation}
+
+通过框架的 `getDb()` 和 `getDbExec()` 发起的数据库调用,会在启动语句前自动检查当前 action 信号。自定义 action 可以使用 `throwIfActionAborted(ctx)` 在非数据库操作中检查同一个信号:
+
+```ts
+import { throwIfActionAborted } from "@agent-native/core/action";
+
+run: async (args, ctx) => {
+  const result = await fetchExternalResult(args);
+  throwIfActionAborted(ctx);
+  return saveResult(result);
+};
+```
+
+在等待的操作完成后、启动另一个副作用前使用此检查点;数据库语句无需在每次调用后手动检查。驱动程序已接受的操作不会被此检查中断,仍可能完成。取消不保证回滚已提交的工作。队列、语句和事务的行为请参阅[数据库取消](/docs/server-database#cancellation)。
+
 ### `caller` 联合类型 {#caller}
 
 `caller` 是联合类型 `"tool" | "http" | "frontend" | "cli" | "mcp" | "a2a" | "automation"`:

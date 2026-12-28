@@ -1,3 +1,7 @@
+import { alternativesGuide, inPageOrder, type PageOrders } from "./guides";
+import { guideData } from "./guides/comparisons";
+import { groups } from "./guides/groups";
+import type { OutsideApp } from "./guides/types";
 import {
   appScreenshots,
   storeApps,
@@ -33,17 +37,30 @@ const additionalMatches: Partial<Record<ListedId, string[]>> = {
 const slugs: Record<string, string> = {
   "Visual Studio Code": "vs-code",
   "Pixelmator Pro": "pixelmator",
-  "Substance Painter": "substance-3d-painter",
-  "Substance Designer": "substance-3d-designer",
 };
 
 export type Comparison = {
   name: string;
   slug: string;
   path: string;
-  apps: [App, ...App[]];
+  /** Store apps on the page. Empty when every alternative is outside the Store. */
+  apps: App[];
+  cover: App | OutsideApp;
   shot: Screenshot;
 };
+
+function pageApps(slug: string) {
+  const page = guideData(slug) && alternativesGuide(slug);
+  if (!page) return;
+  const outside = page.outside?.map(({ id }) => id) ?? [];
+  return Object.keys(page.apps)
+    .filter((id) => !outside.includes(id))
+    .map((id) => {
+      const app = storeApps.find((entry) => entry.id === id);
+      if (!app) throw new Error("Unknown app on the " + slug + " page: " + id);
+      return app;
+    });
+}
 
 function buildComparisons() {
   const byProduct = new Map<string, { name: string; apps: App[] }>();
@@ -54,6 +71,7 @@ function buildComparisons() {
         .replace(/^(Adobe|Microsoft) /, "")
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, "-");
+    if (comparesStoreEdition(slug, app.id)) return;
     const guide = byProduct.get(slug);
     if (!guide) {
       byProduct.set(slug, { name, apps: [app] });
@@ -77,21 +95,53 @@ function buildComparisons() {
     figma: "figcraft",
     outlook: "mailcraft",
   };
-  const guides = Array.from(byProduct, ([slug, { name, apps }]): Comparison => {
-    const primary =
-      apps.find((app) => app.id === recommended[slug]) ??
-      apps.find((app) => appScreenshots(app).length > 0);
-    const shot = primary && appScreenshots(primary)[0];
-    if (!primary || !shot)
+  // These guides list this app's mods and picture first.
+  const covers: Record<string, string> = {
+    cursor: "zed",
+    pitch: "openslide",
+    "vs-code": "zed",
+  };
+  const guides = Array.from(byProduct, ([slug, listed]): Comparison => {
+    const { name } = listed;
+    const chosen = pageApps(slug);
+    const apps = chosen ?? listed.apps;
+    if (!apps.length && !alternativesGuide(slug)?.outside?.length)
+      throw new Error("No alternatives on the " + slug + " page");
+    const candidates = apps.length ? apps : listed.apps;
+    const cover =
+      apps.find((app) => app.id === (chosen ? covers : recommended)[slug]) ??
+      candidates.find((app) => appScreenshots(app).length > 0);
+    const shot = cover && appScreenshots(cover)[0];
+    if (!cover || !shot)
       throw new Error("Missing comparison artwork for " + name);
     return {
       name,
       slug,
       path: alternativesPath + slug + "/",
       shot,
-      apps: [primary, ...apps.filter((app) => app !== primary)],
+      cover,
+      apps: apps.length ? [cover, ...apps.filter((app) => app !== cover)] : [],
     };
   });
+  for (const group of groups) {
+    for (const { slug, name } of group.originals) {
+      if (byProduct.has(slug)) continue;
+      const page = alternativesGuide(slug);
+      const cover = page?.outside?.[0];
+      if (!cover || !guideData(slug)) continue;
+      const slide = page.apps[cover.id]?.slides?.[0];
+      if (!slide?.width || !slide.height)
+        throw new Error("Missing comparison artwork for " + name);
+      guides.push({
+        slug,
+        name,
+        path: alternativesPath + slug + "/",
+        cover,
+        apps: [],
+        shot: { src: slide.src, width: slide.width, height: slide.height },
+      });
+    }
+  }
   const featured = ["figma", "photoshop"];
   const rank = ({ slug }: Comparison) => {
     const index = featured.indexOf(slug);
@@ -102,6 +152,71 @@ function buildComparisons() {
 
 export const alternatives = buildComparisons();
 
-export function alternativesForApp(id: string) {
-  return alternatives.filter(({ apps }) => apps.some((app) => app.id === id));
+export function guideApps(guide: Comparison, locale: string) {
+  return guide.apps.length ||
+    locale === "en-US" ||
+    "href" in guide.cover ||
+    alternativesGuide(guide.slug)?.outside?.length
+    ? guide.apps
+    : [guide.cover];
+}
+
+/** A page’s Store apps, in the page’s order. */
+export function orderedApps(
+  guide: Comparison,
+  locale: string,
+  orders: PageOrders,
+) {
+  return inPageOrder(guide.slug, guideApps(guide, locale), orders);
+}
+
+/** The names under a guide's title. */
+export function guideAppNames(
+  guide: Comparison,
+  locale: string,
+  orders: PageOrders,
+) {
+  const outside =
+    locale === "en-US" || "href" in guide.cover || !guide.apps.length
+      ? (alternativesGuide(guide.slug)?.outside ?? [])
+      : [];
+  return inPageOrder(
+    guide.slug,
+    [...guideApps(guide, locale), ...outside],
+    orders,
+  )
+    .map((app) => app.name)
+    .join(", ");
+}
+
+export function storeEdition(outside: OutsideApp) {
+  return storeApps.find(
+    (app) => app.id === outside.id && app.source === outside.href,
+  );
+}
+
+function comparesStoreEdition(slug: string, id: string) {
+  const outside = alternativesGuide(slug)?.outside?.find(
+    (entry) => entry.id === id,
+  );
+  return outside && storeEdition(outside);
+}
+
+export function alternativesForApp(id: string, locale: string) {
+  return alternatives.filter(
+    (guide) =>
+      guideApps(guide, locale).some((app) => app.id === id) ||
+      comparesStoreEdition(guide.slug, id),
+  );
+}
+
+/** Product names that find an app in search, whether or not a guide lists it. */
+export function alternativeNames(id: string) {
+  return alternatives
+    .filter(
+      ({ apps, cover, slug }) =>
+        [cover, ...apps].some((app) => app.id === id) ||
+        comparesStoreEdition(slug, id),
+    )
+    .map(({ name }) => name);
 }

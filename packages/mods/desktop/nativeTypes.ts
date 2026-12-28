@@ -11,7 +11,12 @@ export type NativeExternalAppId =
   | "rustyfiles"
   | "musescore"
   | "helio"
+  | "handy"
+  | "hex"
+  | "meetily"
+  | "openwhispr"
   | "audacity"
+  | "anarlog"
   | "mixxx";
 
 export interface NativeExternalLaunchOptions {

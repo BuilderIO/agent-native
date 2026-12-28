@@ -12,6 +12,8 @@ export default mergeConfig(
       },
     },
     test: {
+      globalSetup: ["./vitest.global-setup.ts"],
+      setupFiles: ["./vitest.setup.ts"],
       passWithNoTests: true,
       exclude: [
         "**/node_modules/**",

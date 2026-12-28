@@ -142,6 +142,7 @@ describe("creating a grant", () => {
       ownerEmail: "  Owner@Example.COM ",
       argumentsJson: storedApprovalArguments({
         title: "Team sync",
+        dashboardId: "sql-dashboard-123e4567-e89b-12d3-a456-426614174000",
         apiKey: "sk-live-1234567890",
       }),
       oauthClientId: "client-1",
@@ -166,6 +167,7 @@ describe("creating a grant", () => {
     });
     expect(JSON.parse(String(row.call_arguments))).toEqual({
       title: "Team sync",
+      dashboardId: "sql-dashboard-123e4567-e89b-12d3-a456-426614174000",
       apiKey: "[redacted]",
     });
     expect(String(row.call_arguments)).not.toContain("sk-live");

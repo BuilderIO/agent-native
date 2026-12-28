@@ -1,4 +1,4 @@
-import { fail } from "@agent-native/core/action";
+import { fail, runActionCleanup } from "@agent-native/core/action";
 import {
   AGENT_BACKGROUND_PROCESSOR_FIELD,
   AGENT_BACKGROUND_PROCESSOR_ROUTE,
@@ -1671,24 +1671,28 @@ async function saveRunState(
     : "running",
 ): Promise<boolean> {
   const now = Date.now();
-  const [updated] = await db
-    .update(schema.aiFilterBackfills)
-    .set({
-      status,
-      stateJson: JSON.stringify(state),
-      updatedAt: now,
-      ...(status === "completed" || status === "failed" || status === "undone"
-        ? { claimId: null, claimedAt: null }
-        : {}),
-    })
-    .where(
-      and(
-        eq(schema.aiFilterBackfills.id, id),
-        eq(schema.aiFilterBackfills.claimId, claimId),
-        eq(schema.aiFilterBackfills.status, expectedStatus),
-      ),
-    )
-    .returning({ id: schema.aiFilterBackfills.id });
+  const releasesClaim =
+    status === "completed" || status === "failed" || status === "undone";
+  const write = async () =>
+    await db
+      .update(schema.aiFilterBackfills)
+      .set({
+        status,
+        stateJson: JSON.stringify(state),
+        updatedAt: now,
+        ...(releasesClaim ? { claimId: null, claimedAt: null } : {}),
+      })
+      .where(
+        and(
+          eq(schema.aiFilterBackfills.id, id),
+          eq(schema.aiFilterBackfills.claimId, claimId),
+          eq(schema.aiFilterBackfills.status, expectedStatus),
+        ),
+      )
+      .returning({ id: schema.aiFilterBackfills.id });
+  const [updated] = releasesClaim
+    ? await runActionCleanup(write)
+    : await write();
   return !!updated;
 }
 

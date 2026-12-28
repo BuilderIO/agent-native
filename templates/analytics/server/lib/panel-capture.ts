@@ -27,6 +27,7 @@ import {
   axisDirection,
   isDateAxis,
 } from "@agent-native/toolkit/dashboard/chart-axis-labels";
+import { readPanelColumns } from "@agent-native/toolkit/dashboard/panel-columns";
 import { resolvePanelEvents } from "@agent-native/toolkit/dashboard/panel-events";
 import {
   LEGACY_CHART_TYPE_ALIASES,
@@ -438,6 +439,29 @@ export function capturePanelRows(args: {
   const planOptions = renderOptions(timeRange, args.today);
   const chartPanel = capturedChartPanel(type, chart, captureSource(panel));
   const drawn = drawnColumns(chartPanel, args.rows, allColumns, planOptions);
+  if (type === "table" && panel.config?.columns !== undefined) {
+    const configured = panel.config.columns;
+    // A schema rejection or an empty projection must never become "all columns".
+    // Check the raw hidden flags too: a duplicate key can disappear on read.
+    const visible = readPanelColumns(configured)?.filter(
+      (column) => !column.hidden,
+    );
+    if (
+      !visible?.length ||
+      chart.columns?.length !== visible.length ||
+      !visible.some((column) => allColumns.includes(column.key)) ||
+      drawn.length > ANALYTICS_CAPTURE_MAX_COLUMNS ||
+      configured.some(
+        (column: (typeof configured)[number] | null) =>
+          column?.hidden && drawn.includes(column.key),
+      )
+    ) {
+      return {
+        status: "unsupported",
+        message: "This table's visible columns could not be captured safely.",
+      };
+    }
+  }
   const columns = keptColumns(drawn, namedColumns(chart));
   const pivotXKey = chart.pivot?.xKey;
   const sourceRows = keepRows(
@@ -563,9 +587,9 @@ function captureSetting(
   if (key === "description" && typeof value === "string") {
     return value.slice(0, CAPTURE_DESCRIPTION_CHARS);
   }
-  if (key === "columns" && Array.isArray(config?.columns)) {
-    return config.columns
-      .filter((column) => !column.hidden)
+  if (key === "columns") {
+    return readPanelColumns(config?.columns)
+      ?.filter((column) => !column.hidden)
       .slice(0, ANALYTICS_CAPTURE_MAX_COLUMNS);
   }
   if (!Array.isArray(value)) return value;

@@ -12,5 +12,8 @@ describe("areExtensionSettingsEnabled", () => {
 
   it("allows hosts to opt into extension management", () => {
     expect(areExtensionSettingsEnabled({ extensionTools: true })).toBe(true);
+    expect(areExtensionSettingsEnabled({ extensionTools: "existing" })).toBe(
+      true,
+    );
   });
 });

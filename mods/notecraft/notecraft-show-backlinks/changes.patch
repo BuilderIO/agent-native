@@ -287,7 +287,7 @@ index 0000000..b2ca24f
 +#[cfg(target_arch = "wasm32")]
 +use notecraft_model::playground::std;
 diff --git a/crates/store/src/lib.rs b/crates/store/src/lib.rs
-index 087259c..50b7bd6 100644
+index 2a72d5d..2b1c188 100644
 --- a/crates/store/src/lib.rs
 +++ b/crates/store/src/lib.rs
 @@ -13,6 +13,7 @@
@@ -299,11 +299,11 @@ index 087259c..50b7bd6 100644
  pub mod check;
  pub mod cloud;
 diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
-index cb65c92..60ee82b 100644
+index de29bdd..dcce14f 100644
 --- a/crates/ui-egui/src/app.rs
 +++ b/crates/ui-egui/src/app.rs
-@@ -94,6 +94,8 @@ const AUTOSAVE_AFTER: Duration = Duration::from_millis(900);
- mod customize_ribbon;
+@@ -97,6 +97,8 @@ mod customize_ribbon;
+ mod deletion;
  #[path = "app/linked_notes.rs"]
  mod linked_notes;
 +#[path = "app/backlinks.rs"]
@@ -311,7 +311,7 @@ index cb65c92..60ee82b 100644
  #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
  mod live_captions;
  /// The system's microphone privacy settings, for dictation and live captions.
-@@ -2116,6 +2118,8 @@ enum Act {
+@@ -2284,6 +2286,8 @@ enum Act {
      Reveal(PathBuf),
      /// Put a link to this page on the clipboard, to paste into another page.
      CopyLink(PathBuf),
@@ -320,8 +320,8 @@ index cb65c92..60ee82b 100644
  }
  
  /// A file the UI's host should deliver through its download facility.
-@@ -2287,6 +2291,8 @@ pub struct NoteCraftApp {
-     accessibility_open: bool,
+@@ -2462,6 +2466,8 @@ pub struct NoteCraftApp {
+     linked_notes_last: bool,
      /// Review > Linked Notes: the pane and the session (issue #522).
      linked_notes: linked_notes::LinkedNotes,
 +    /// Incoming local links pointing to a page.
@@ -329,15 +329,15 @@ index cb65c92..60ee82b 100644
      /// View > Live Captions: the bar and the microphone it listens to (issue #300).
      #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
      captions: live_captions::Captions,
-@@ -2721,6 +2727,7 @@ impl NoteCraftApp {
-             last_find: String::new(),
+@@ -2921,6 +2927,7 @@ impl NoteCraftApp {
              accessibility_open: false,
+             linked_notes_last: false,
              linked_notes: linked_notes::LinkedNotes::default(),
 +            backlinks: backlinks::Backlinks::default(),
              #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
              captions,
              section_locks: section_locks::SectionLocks::default(),
-@@ -6992,6 +6999,7 @@ impl NoteCraftApp {
+@@ -7688,6 +7695,7 @@ impl NoteCraftApp {
                  }
              }
              Act::CopyLink(path) => self.copy_link_to(&path),
@@ -345,7 +345,7 @@ index cb65c92..60ee82b 100644
              Act::Reveal(path) => match open_folder(&path) {
                  Ok(()) => self.say(crate::i18n::format_message_id("ui.opened_path", &[("path", &self.shown(&path))])),
                  Err(e) => {
-@@ -7384,6 +7392,14 @@ impl NoteCraftApp {
+@@ -8080,6 +8088,14 @@ impl NoteCraftApp {
              acts.push(Act::CopyLink(node.path.clone()));
              ui.close();
          }
@@ -360,7 +360,7 @@ index cb65c92..60ee82b 100644
          if floating::menu_row(ui, Some(floating::Glyph::Icon(Icon::Folder)), crate::tl_id!("ui.open_folder"), t)
              .on_hover_text(self.shown(&node.path))
              .clicked()
-@@ -9799,6 +9815,7 @@ impl NoteCraftApp {
+@@ -10709,6 +10725,7 @@ impl NoteCraftApp {
              ribbon::Act::PastePlain => self.paste_plain(),
              ribbon::Act::PasteMerge => self.paste_merged(),
              ribbon::Act::CopyParagraphLink(block) => self.copy_link_to_paragraph(block),
@@ -368,7 +368,7 @@ index cb65c92..60ee82b 100644
              ribbon::Act::LinkedNotes => self.toggle_linked_notes(),
              #[cfg(all(not(target_arch = "wasm32"), not(target_os = "android")))]
              ribbon::Act::PictureFromCamera => self.picture_from_camera(),
-@@ -20769,6 +20786,7 @@ impl NoteCraftApp {
+@@ -22015,6 +22032,7 @@ impl NoteCraftApp {
          self.recording_bars(ui);
          self.spelling_panel(ui);
          self.thesaurus_panel(ui);
@@ -549,10 +549,10 @@ index 0000000..02d570e
 +    }
 +}
 diff --git a/crates/ui-egui/src/pagemenu.rs b/crates/ui-egui/src/pagemenu.rs
-index 68c0195..5ee7650 100644
+index fb33c8c..e0d2557 100644
 --- a/crates/ui-egui/src/pagemenu.rs
 +++ b/crates/ui-egui/src/pagemenu.rs
-@@ -136,6 +136,10 @@ pub fn show(
+@@ -328,6 +328,10 @@ pub fn show(
                  acts.push(Act::CopyParagraphLink(block));
                  picked = true;
              }
@@ -564,10 +564,10 @@ index 68c0195..5ee7650 100644
          // The page's lock, as the navigator's menus offer it (issue #441).
          let (label, icon) =
 diff --git a/crates/ui-egui/src/ribbon.rs b/crates/ui-egui/src/ribbon.rs
-index 4edb08a..ae5e23b 100644
+index b646267..80b1b9a 100644
 --- a/crates/ui-egui/src/ribbon.rs
 +++ b/crates/ui-egui/src/ribbon.rs
-@@ -160,6 +160,8 @@ pub enum Act {
+@@ -161,6 +161,8 @@ pub enum Act {
      SetReadOnly(bool),
      /// The page's menu > Copy Link to Paragraph, for the block it was opened over (issue #530).
      CopyParagraphLink(usize),

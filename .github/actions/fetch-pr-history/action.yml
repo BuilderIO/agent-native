@@ -3,8 +3,7 @@ description: >-
   Complete a depth-1 pull request checkout with the pull request merge commit's
   full ancestry and the base branch, blobless, so merge-base and base...head
   diffs resolve exactly without fetching every branch in the repository.
-  Requires actions/checkout with fetch-depth 1 and filter blob:none to have
-  already run.
+  Use a depth-1 checkout. Only sparse worktrees need to filter the initial fetch.
 
 runs:
   using: composite

@@ -26,38 +26,40 @@ function getEmptyBootstrap(): Promise<Blob> {
   return emptyBootstrap;
 }
 
-export async function createTestPglite(options?: {
-  reuseEmptyBootstrap?: boolean;
-}) {
-  const db =
-    options?.reuseEmptyBootstrap !== false
-      ? await PGlite.create("memory://", {
-          loadDataDir: await getEmptyBootstrap(),
-        })
-      : await PGlite.create("memory://");
+function executor(client: Pick<PGlite, "query" | "exec">): DbExec {
   return {
-    db,
-    transaction: <T>(fn: (tx: DbExec) => Promise<T>): Promise<T> =>
-      db.transaction(async (tx) =>
-        fn({
-          execute: async (input) => {
-            if (typeof input === "string") {
-              await tx.exec(input);
-              return { rows: [], rowsAffected: 0 };
-            }
-            const result = await tx.query(
+    async execute(input) {
+      // Plain strings include reads such as the migration ledger as well as DDL batches.
+      const result =
+        typeof input === "string"
+          ? (await client.exec(input)).at(-1)
+          : await client.query(
               postgresSql(input.sql),
               (input.args ?? []).map((value) => value ?? null),
             );
-            return {
-              rows: result.rows,
-              rowsAffected: result.affectedRows ?? 0,
-            };
-          },
-        }),
-      ),
+      if (!result) throw new Error("PGlite returned no statement result");
+      return { rows: result.rows, rowsAffected: result.affectedRows ?? 0 };
+    },
+  };
+}
+
+export async function createTestPglite(
+  options?: { reuseEmptyBootstrap?: boolean } | { loadDataDir: Blob },
+) {
+  const init =
+    options && "loadDataDir" in options
+      ? options
+      : options?.reuseEmptyBootstrap === false
+        ? {}
+        : { loadDataDir: await getEmptyBootstrap() };
+  const db = await PGlite.create("memory://", init);
+  return {
+    db,
+    ...executor(db),
+    transaction: <T>(fn: (tx: DbExec) => Promise<T>): Promise<T> =>
+      db.transaction((tx) => fn(executor(tx))),
     async exec(sql: string) {
-      await (db as any).exec(sql);
+      await db.exec(sql);
     },
     async query(sql: string, args: unknown[] = []) {
       return db.query(

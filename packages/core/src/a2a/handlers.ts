@@ -1373,14 +1373,18 @@ async function handleSend(
     if (!current) return { error: jsonRpcError(0, -32001, "Task not found") };
     if (current.contextId !== contextId)
       return { error: jsonRpcError(0, -32602, "Task context mismatch") };
-    if (
-      !canAnswerTask(current) ||
-      (message.messageId &&
-        current.history?.some(
-          (entry) =>
-            "messageId" in entry && entry.messageId === message.messageId,
-        ))
-    ) {
+    const { messageId } = message;
+    const previousInput = (history: Message[] | undefined) =>
+      messageId
+        ? history?.find(
+            (entry) => "messageId" in entry && entry.messageId === messageId,
+          )
+        : undefined;
+    const isReply = (entry: Message | undefined) =>
+      entry?.role === "user" && "taskId" in entry && entry.taskId === replyId;
+    const previous = previousInput(current.history);
+    if (isReply(previous)) return { task: current, reused: true };
+    if (previous || !canAnswerTask(current)) {
       return {
         error: jsonRpcError(0, -32002, "Task is not waiting for this input"),
       };
@@ -1391,7 +1395,15 @@ async function handleSend(
       message,
       taskMetadata,
     );
-    if (!task)
+    if (!task) {
+      // Another copy of this reply may have won the guarded update.
+      const latest = await getTask(replyId, scope);
+      if (
+        latest &&
+        latest.contextId === contextId &&
+        isReply(previousInput(latest.history))
+      )
+        return { task: latest, reused: true };
       return {
         error: jsonRpcError(
           0,
@@ -1399,6 +1411,7 @@ async function handleSend(
           "Task changed before input was accepted",
         ),
       };
+    }
     return { task, reused: false };
   };
 

@@ -98,4 +98,4 @@ faqs:
     - q: 这些数字可信吗？
       a: agent 在给出数字之前，会对你的数据运行实时查询；如果没有运行查询，就会把这个数字标为“Unverified”。不过，在把第一周的报告发给团队之前，还是先和 Google Analytics、HubSpot 对照一下。
     - q: Agent-Native Analytics 和 GA4、HubSpot 自带的报告有什么不同？
-      a: Google Analytics 和 HubSpot 各自只报告自己的数据。Agent-Native Analytics 能用日常语言跨两者回答一个问题，并把答案保存成一个仪表板，你可以继续提问来完善它。这就是[智能体应用](https://www.agent-native.com/articles/what-is-an-agent-native-app/)：既有 agent 的智能，又有应用的直观易用。
+      a: Google Analytics 和 HubSpot 各自只报告自己的数据。Agent-Native Analytics 能用日常语言跨两者回答一个问题，并把答案保存成一个仪表板，你可以继续提问来完善它。这就是[智能体应用](https://www.agent-native.com/docs/what-is-agent-native/)：既有 agent 的智能，又有应用的直观易用。

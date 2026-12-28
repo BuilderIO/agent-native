@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import "./__tests__/mock-selection-cleanup";
 import { docToNfm } from "@shared/nfm";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { NodeSelection, TextSelection } from "@tiptap/pm/state";

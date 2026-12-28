@@ -2024,7 +2024,7 @@ export function processEvent(
       // Upgrade the pending card in place. Prefer the server-assigned id so the
       // subsequent tool_done can match it precisely (parallel same-name calls
       // each carry their own id). Fall back to the locally-generated id.
-      content[pendingToolCallIndex] = {
+      const startedToolCall: ContentPart = {
         type: "tool-call",
         toolCallId: ev.id ?? pendingToolCall.toolCallId,
         toolName: tool,
@@ -2032,6 +2032,31 @@ export function processEvent(
         args,
         ...(omitFromPersistedHistory ? { omitFromPersistedHistory: true } : {}),
       };
+      content[pendingToolCallIndex] = startedToolCall;
+      if (pendingIsActivityPlaceholder) {
+        // Move narration ahead of the pending batch together. Moving one card
+        // per start would reorder parallel calls by arrival instead of id.
+        const inBatch = (part: ContentPart | undefined) =>
+          part?.type === "text" ||
+          part?.type === "reasoning" ||
+          (part?.type === "tool-call" &&
+            part.activity === true &&
+            part.result === undefined);
+        let first = pendingToolCallIndex;
+        while (first > 0 && inBatch(content.at(first - 1))) first--;
+        let end = pendingToolCallIndex + 1;
+        while (end < content.length && inBatch(content.at(end))) end++;
+        const batch = content.slice(first, end);
+        const narration = batch.filter((part) => part.type !== "tool-call");
+        if (narration.length > 0) {
+          content.splice(
+            first,
+            batch.length,
+            ...narration,
+            ...batch.filter((part) => part.type === "tool-call"),
+          );
+        }
+      }
     } else {
       content.push({
         type: "tool-call",

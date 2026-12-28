@@ -1,0 +1,431 @@
+diff --git a/crates/engine-core/src/cmd/smart_cmds/contents.rs b/crates/engine-core/src/cmd/smart_cmds/contents.rs
+index 5b887736be..fdaf5ae063 100644
+--- a/crates/engine-core/src/cmd/smart_cmds/contents.rs
++++ b/crates/engine-core/src/cmd/smart_cmds/contents.rs
+@@ -1,10 +1,10 @@
+ use super::filters::{smart, smart_mut};
+-use super::placing::detach_psd;
++use super::placing::{detach_psd, placement, set_placement};
+ use super::rendering::{refresh, refresh_or_fail, unapplied_filters};
+ use super::source::{authorized_source_bytes, source_bytes};
+ use super::{
+-    Arc, DocId, Document, EngineError, LayerContent, LayerId, Metadata, Result, Session, SmartContentsId, SmartLink, SmartSource, Value, bad, base_name,
+-    decode_source, encode_source, json, layer_param, other,
++    Arc, DocId, Document, EngineError, Homography, LayerContent, LayerId, Metadata, Result, Session, SmartContentsId, SmartLink, SmartSource, Value, bad,
++    base_name, decode_source, encode_source, json, layer_param, other,
+ };
+ 
+ pub(super) fn path_param<'a>(cmd: &str, p: &'a Value) -> Result<&'a str> {
+@@ -27,17 +27,41 @@ pub(super) fn set_source(
+     let id = layer_param(s, p)?;
+     let doc = &s.active().ok_or(EngineError::NoDocument)?.doc;
+     let new = make(&doc.metadata, &smart(doc, id)?.source)?;
+-    set_shared_source(s, id, label, keep_psd, new)
++    set_shared_source(s, id, label, keep_psd, new, None)
+ }
+ 
+ // Keep the shared-instance transaction out of the per-command source-builder instantiations.
+-fn set_shared_source(s: &mut Session, id: LayerId, label: &str, keep_psd: bool, new: SmartSource) -> Result<Value> {
++fn set_shared_source(s: &mut Session, id: LayerId, label: &str, keep_psd: bool, new: SmartSource, replacement: Option<super::Size>) -> Result<Value> {
+     let (parent, contents_id, changed, warnings) = s.edit(label, |doc, _| {
+         let contents_id = smart(doc, id)?.contents_id;
+         let changed = instances(doc, contents_id);
+         let mut warnings = std::collections::BTreeSet::new();
+         for &instance in &changed {
+-            smart_mut(doc, instance)?.source = new.clone();
++            let sm = smart_mut(doc, instance)?;
++            if let Some(size) = replacement {
++                // Parameterize the same surface over the new image, in the new source frame:
++                // scale the mesh control points by (new/old) about the old bounds origin, and
++                // right-compose the placement by the inverse map (new point -> old point), so
++                // bounds, budget pricing, warp re-entry and PSD corners all share the new
++                // frame while the rendered document surface (and Trnf quad) are unchanged.
++                let refit = sm.warp.as_ref().filter(|w| !w.is_identity()).and_then(|warp| {
++                    let [x0, y0, x1, y1] = warp.bounds;
++                    let (ow, oh) = (x1 - x0, y1 - y0);
++                    let bounds = [0., 0., f64::from(size.width), f64::from(size.height)];
++                    (ow > 0.0 && oh > 0.0 && warp.bounds != bounds).then(|| {
++                        let (sx, sy) = (f64::from(size.width) / ow, f64::from(size.height) / oh);
++                        let mesh = warp.to_mesh(1, 1).map_points(|[x, y]| [(x - x0) * sx, (y - y0) * sy]);
++                        let to_old = Homography([1.0 / sx, 0.0, x0, 0.0, 1.0 / sy, y0, 0.0, 0.0, 1.0]);
++                        (mesh, bounds, to_old)
++                    })
++                });
++                if let Some((mesh, bounds, to_old)) = refit {
++                    sm.warp = Some(photocraft_geom::warp::Warp::custom(mesh, bounds));
++                    let h = placement(sm).mul(&to_old);
++                    set_placement(sm, h);
++                }
++            }
++            sm.source = new.clone();
+             if !keep_psd {
+                 detach_psd(doc.layer_mut(instance).ok_or(EngineError::NoLayer(instance))?);
+             }
+@@ -110,8 +134,8 @@ pub fn replace_contents_from_bytes(s: &mut Session, p: &Value, file_name: &str,
+ 
+ /// Replace Contents from a file's name and bytes: what the desktop and web file pickers hand over.
+ pub fn replace_contents_bytes(s: &mut Session, id: LayerId, file_name: &str, bytes: Vec<u8>) -> Result<Value> {
+-    decode_source(file_name, &bytes)?; // fail before touching the document
+-    set_shared_source(s, id, "Replace Contents", false, SmartSource::Embedded { file_name: file_name.to_string(), bytes: Arc::new(bytes) })
++    let size = decode_source(file_name, &bytes)?.size; // fail before touching the document
++    set_shared_source(s, id, "Replace Contents", false, SmartSource::Embedded { file_name: file_name.to_string(), bytes: Arc::new(bytes) }, Some(size))
+ }
+ 
+ /// The file name and bytes of smart object `id`'s contents.
+diff --git a/crates/engine-core/src/cmd/smart_cmds/tests.rs b/crates/engine-core/src/cmd/smart_cmds/tests.rs
+--- a/crates/engine-core/src/cmd/smart_cmds/tests.rs
++++ b/crates/engine-core/src/cmd/smart_cmds/tests.rs
+@@ -2045,3 +2045,171 @@ fn placed_box_is_the_source_rect_through_the_placement() {
+     let d = s.active().unwrap();
+     assert!(placed_box(&d.doc, d.doc.layer(LayerId(id)).unwrap()).is_none(), "a warped object keeps the warp's own box");
+ }
++
++#[test]
++fn replacement_fits_a_warp_even_after_a_psd_round_trip() {
++    let mut s = session(8);
++    paint(&mut s);
++    convert(&mut s);
++    s.execute("edit.transform.warp", json!({"style":"arc", "bend":30})).unwrap();
++    let before = active_smart(&s);
++    let (ow, oh) = (before.warp.as_ref().unwrap().bounds[2], before.warp.as_ref().unwrap().bounds[3]);
++    let original = before.warp.as_ref().unwrap().to_mesh(1, 1);
++    let id = s.active().unwrap().active_layer.unwrap();
++    let replacement = Document::with_background("wide", Size::new(80, 20), ColorMode::Rgb, SampleType::U8, photocraft_color::Color::rgba(1., 0., 0., 1.));
++    let png = photocraft_io::export(&replacement, "png", &Default::default()).unwrap().bytes;
++    replace_contents_bytes(&mut s, id, "wide.png", png.clone()).unwrap();
++    let check = |sm: &SmartObject| {
++        let w = sm.warp.as_ref().unwrap();
++        assert_eq!(w.bounds, [0., 0., 80., 20.], "warp bounds move into the new source frame");
++        for (u, v) in [(0., 0.), (0.4, 0.25), (1., 1.)] {
++            let [x, y] = original.eval(u, v);
++            let (px, py) = w.map(u * 80., v * 20.);
++            assert!((px - x * 80. / ow).hypot(py - y * 20. / oh) < 1e-6, "control points scale with the source");
++            let (a, b) = placement(sm).apply(px, py);
++            let [m, n, r, t, dx, dy] = before.transform.m;
++            assert!((a - (m * x + r * y + dx)).hypot(b - (n * x + t * y + dy)) < 1e-6, "the rendered surface is unchanged");
++        }
++        // The placement footprint of the new bounds is the old footprint (budget/re-entry frames).
++        let (h_new, h_old) = (placement(sm), placement(&before));
++        for (x, y) in [(0., 0.), (80., 0.), (80., 20.), (0., 20.)] {
++            let (a, b) = h_new.apply(x, y);
++            let (c, d) = h_old.apply(x * ow / 80., y * oh / 20.);
++            assert!((a - c).hypot(b - d) < 1e-6);
++        }
++    };
++    check(&active_smart(&s));
++    let psd = photocraft_io::export(&s.active().unwrap().doc, "psd", &Default::default()).unwrap().bytes;
++    let reopened = photocraft_io::import("check.psd", &psd).unwrap().document;
++    let layer = reopened.walk().into_iter().find(|(_, _, l)| matches!(l.content, LayerContent::Smart(_))).unwrap().2;
++    let LayerContent::Smart(sm) = &layer.content else { panic!("missing smart object") };
++    check(sm);
++    assert_eq!(*contents_of(&reopened, layer.id).unwrap().1, png);
++}
++
++fn png_of(w: u32, h: u32) -> Vec<u8> {
++    let doc = Document::with_background("repl", Size::new(w, h), ColorMode::Rgb, SampleType::U8, photocraft_color::Color::rgba(0., 1., 0., 1.));
++    photocraft_io::export(&doc, "png", &Default::default()).unwrap().bytes
++}
++
++/// The doc-space point a warped smart object renders for source parameters `(u, v)`.
++fn doc_point(sm: &SmartObject, u: f64, v: f64) -> (f64, f64) {
++    let w = sm.warp.as_ref().unwrap();
++    let (px, py) = w.map(w.bounds[0] + u * (w.bounds[2] - w.bounds[0]), w.bounds[1] + v * (w.bounds[3] - w.bounds[1]));
++    placement(sm).apply(px, py)
++}
++
++#[test]
++fn replacement_rescales_a_projective_warp_and_survives_a_psd_round_trip() {
++    let mut s = session(8);
++    paint(&mut s);
++    let id = LayerId(convert(&mut s));
++    let r = active_smart(&s).cache.unwrap().content_bounds();
++    let (x0, y0, x1, y1) = (f64::from(r.x0), f64::from(r.y0), f64::from(r.x1), f64::from(r.y1));
++    let quad = [[x0, y0], [x1, y0], [x1 - 12.0, y1 - 8.0], [x0, y1]];
++    s.execute("edit.transform", json!({"layer": id, "rect": [x0, y0, x1, y1], "quad": quad})).unwrap();
++    assert!(active_smart(&s).perspective.is_some(), "the fixture is projective");
++    s.execute("edit.transform.warp", json!({"style": "arc", "bend": 30})).unwrap();
++    let before = active_smart(&s);
++    let h_old = placement(&before);
++    let sass = before.warp.as_ref().unwrap().bounds;
++    replace_contents_bytes(&mut s, id, "big.png", png_of(400, 300)).unwrap();
++    let check = |sm: &SmartObject| {
++        assert_eq!(sm.warp.as_ref().unwrap().bounds, [0., 0., 400., 300.]);
++        assert!(sm.perspective.is_some(), "the placement stays projective");
++        for (u, v) in [(0., 0.), (0.3, 0.7), (1., 1.)] {
++            let (a, b) = doc_point(sm, u, v);
++            let w = before.warp.as_ref().unwrap();
++            let (px, py) = w.map(sass[0] + u * (sass[2] - sass[0]), sass[1] + v * (sass[3] - sass[1]));
++            let (c, d) = h_old.apply(px, py);
++            assert!((a - c).hypot(b - d) < 1e-6, "rendered surface unchanged at ({u}, {v})");
++        }
++        // No horizon crossing introduced by the rescale: every new corner keeps the old side.
++        let h_new = placement(sm);
++        for (nx, ny, ox, oy) in [(0., 0., sass[0], sass[1]), (400., 0., sass[2], sass[1]), (400., 300., sass[2], sass[3]), (0., 300., sass[0], sass[3])] {
++            assert!(h_new.w(nx, ny).signum() == h_old.w(ox, oy).signum(), "same horizon side at ({nx}, {ny})");
++            let (a, b) = h_new.apply(nx, ny);
++            let (c, d) = h_old.apply(ox, oy);
++            assert!((a - c).hypot(b - d) < 1e-6);
++        }
++    };
++    check(&active_smart(&s));
++    let psd = photocraft_io::export(&s.active().unwrap().doc, "psd", &Default::default()).unwrap().bytes;
++    let reopened = photocraft_io::import("check.psd", &psd).unwrap().document;
++    let layer = reopened.walk().into_iter().find(|(_, _, l)| matches!(l.content, LayerContent::Smart(_))).unwrap().2;
++    let LayerContent::Smart(sm) = &layer.content else { panic!("missing smart object") };
++    check(sm);
++}
++
++#[test]
++fn replacement_refits_every_shared_instance() {
++    let mut s = session(8);
++    paint(&mut s);
++    let id = LayerId(convert(&mut s));
++    s.execute("edit.transform.warp", json!({"style": "arc", "bend": 30})).unwrap();
++    let dup_id = s
++        .edit("duplicate fixture", |doc, _| {
++            let src = doc.layer(id).ok_or(EngineError::NoLayer(id))?.duplicate();
++            Ok(doc.insert_above(Some(id), src))
++        })
++        .unwrap();
++    // The second instance sits elsewhere: its own placement must refit on its own terms.
++    let r = {
++        let st = s.active().unwrap();
++        let LayerContent::Smart(sm) = &st.doc.layer(dup_id).unwrap().content else { panic!("not smart") };
++        sm.cache.as_ref().unwrap().content_bounds()
++    };
++    let (x0, y0, x1, y1) = (f64::from(r.x0), f64::from(r.y0), f64::from(r.x1), f64::from(r.y1));
++    s.execute(
++        "edit.transform",
++        json!({"layer": dup_id, "rect": [x0, y0, x1, y1], "quad": [[x0 + 4.0, y0 + 2.0], [x1 + 4.0, y0 + 2.0], [x1 + 4.0, y1 + 2.0], [x0 + 4.0, y1 + 2.0]]}),
++    )
++    .unwrap();
++    let sm_of = |s: &Session, l: LayerId| match &s.active().unwrap().doc.layer(l).unwrap().content {
++        LayerContent::Smart(sm) => sm.clone(),
++        _ => panic!("not smart"),
++    };
++    let (first_before, second_before) = (active_smart(&s), sm_of(&s, dup_id));
++    assert_eq!(first_before.contents_id, second_before.contents_id, "the fixture shares contents");
++    assert_ne!(first_before.transform, second_before.transform, "the fixture placements differ");
++    let png = png_of(120, 60);
++    replace_contents_bytes(&mut s, id, "shared.png", png.clone()).unwrap();
++    for (before, layer_id) in [(&first_before, id), (&second_before, dup_id)] {
++        let sm = sm_of(&s, layer_id);
++        assert_eq!(sm.warp.as_ref().unwrap().bounds, [0., 0., 120., 60.]);
++        assert_eq!(*contents_of(&s.active().unwrap().doc, layer_id).unwrap().1, png, "shared contents replaced");
++        for (u, v) in [(0., 0.), (0.5, 0.5), (1., 1.)] {
++            let (a, b) = doc_point(&sm, u, v);
++            let (c, d) = doc_point(before, u, v);
++            assert!((a - c).hypot(b - d) < 1e-6, "instance surface unchanged at ({u}, {v})");
++        }
++    }
++}
++
++#[test]
++fn warp_replacement_undo_redo_restores_both_frames() {
++    let mut s = session(8);
++    paint(&mut s);
++    let id = LayerId(convert(&mut s));
++    s.execute("edit.transform.warp", json!({"style": "arc", "bend": 30})).unwrap();
++    let before = active_smart(&s);
++    let (old_bounds, old_bytes) = (before.warp.as_ref().unwrap().bounds, contents_of(&s.active().unwrap().doc, id).unwrap().1.clone());
++    let png = png_of(90, 45);
++    replace_contents_bytes(&mut s, id, "undo.png", png.clone()).unwrap();
++    assert_eq!(active_smart(&s).warp.as_ref().unwrap().bounds, [0., 0., 90., 45.]);
++    s.execute("history.undo", json!({})).unwrap();
++    let undone = active_smart(&s);
++    assert_eq!(undone.warp.as_ref().unwrap().bounds, old_bounds);
++    assert_eq!(undone.transform, before.transform);
++    assert_eq!(undone.perspective, before.perspective);
++    assert_eq!(*contents_of(&s.active().unwrap().doc, id).unwrap().1, *old_bytes);
++    s.execute("history.redo", json!({})).unwrap();
++    let redone = active_smart(&s);
++    assert_eq!(redone.warp.as_ref().unwrap().bounds, [0., 0., 90., 45.]);
++    assert_eq!(*contents_of(&s.active().unwrap().doc, id).unwrap().1, png);
++    for (u, v) in [(0., 0.), (0.5, 0.5), (1., 1.)] {
++        let (a, b) = doc_point(&redone, u, v);
++        let (c, d) = doc_point(&before, u, v);
++        assert!((a - c).hypot(b - d) < 1e-6);
++    }
++}
+diff --git a/crates/io/src/blocks.rs b/crates/io/src/blocks.rs
+--- a/crates/io/src/blocks.rs
++++ b/crates/io/src/blocks.rs
+@@ -694,7 +694,7 @@
+ /// A `warp` or `quiltWarp` descriptor (the `SoLd` key, or the whole descriptor after a `PlLd`
+ /// record's corners) as a warp: `Some(None)` for no warp (`warpNone`, or a warp that moves
+ /// nothing), `None` when it can't be read (an unknown style, missing bounds, a mesh that is
+-/// neither one 4 × 4 patch nor a consistent quilt grid, a cylinder that isn't a horizontal one
++/// neither one supported patch nor a consistent quilt grid, a cylinder that isn't a horizontal one
+ /// without perspective, the only kind measured).
+ pub(crate) fn warp_of(w: &Descriptor) -> Option<Option<photocraft_geom::warp::Warp>> {
+     use photocraft_geom::warp::{BezierMesh, Warp, WarpStyle};
+@@ -732,7 +732,20 @@
+             return None;
+         }
+         let points: Vec<[f64; 2]> = xs.iter().zip(&ys).map(|(x, y)| [*x, *y]).collect();
+-        let mesh = if points.len() == 16 && env.get("quiltSliceX").is_none() {
++        let sliced = env.get("quiltSliceX").is_some() || env.get("quiltSliceY").is_some();
++        let mesh = if points.len() == 8 {
++            // An eight-point patch can only span one cell. Never reinterpret
++            // an inconsistent or truncated multi-cell grid as a single patch.
++            for (slices, count, order) in [("quiltSliceX", "deformNumCols", "uOrder"), ("quiltSliceY", "deformNumRows", "vOrder")] {
++                if env.get(slices).is_some() {
++                    quilt_knots(env, slices, 1)?;
++                }
++                if w.get(count).is_some() && num(w.get(count))? != num(w.get(order))? {
++                    return None;
++                }
++            }
++            BezierMesh { us: vec![0.0, 1.0], vs: vec![0.0, 1.0], points: cubic_patch(w, points)? }
++        } else if points.len() == 16 && !sliced {
+             BezierMesh { us: vec![0.0, 1.0], vs: vec![0.0, 1.0], points }
+         } else {
+             quilt_mesh(w, env, points)?
+@@ -741,6 +754,147 @@
+         warp.mesh.as_ref()?;
+     }
+     Some((!warp.is_identity()).then_some(warp))
++}
++
++/// A single custom patch can be linear along one axis and cubic along
++/// the other (#10207). Degree elevation preserves every point on the
++/// surface, including the extrema of the linear control polygon used to
++/// recover placement. The renderer and PSD writer both use bicubics.
++fn cubic_patch(w: &Descriptor, points: Vec<[f64; 2]>) -> Option<Vec<[f64; 2]>> {
++    let along_rows = match (num(w.get("uOrder"))?, num(w.get("vOrder"))?, points.len()) {
++        (4.0, 2.0, 8) => true,
++        (2.0, 4.0, 8) => false,
++        _ => return None,
++    };
++    let mut cubic = Vec::with_capacity(16);
++    for y in 0..4 {
++        for x in 0..4 {
++            let (a, b, i) = if along_rows { (points[x], points[x + 4], y) } else { (points[2 * y], points[2 * y + 1], x) };
++            cubic.push(match i {
++                0 => a,
++                3 => b,
++                _ => std::array::from_fn(|k| a[k] + (b[k] - a[k]) * (i as f64 / 3.0)),
++            });
++        }
++    }
++    Some(cubic)
++}
++
++#[test]
++fn linear_axis_in_a_custom_patch_preserves_the_cubic_wave() {
++    use photocraft_geom::warp::BezierMesh;
++    let mut points = Vec::new();
++    for y in [0., 90.] {
++        for (x, rise) in [(0., 0.), (20., -60.), (40., 60.), (60., 0.)] {
++            points.push([x, y + rise]);
++        }
++    }
++    let desc = Descriptor::new("warp").with("uOrder", Value::Integer(4)).with("vOrder", Value::Integer(2));
++    let mesh = BezierMesh { us: vec![0., 1.], vs: vec![0., 1.], points: cubic_patch(&desc, points).unwrap() };
++    assert!(mesh.is_valid());
++    for u in [0.0, 0.25, 0.5, 0.75, 1.0] {
++        let rise = 180.0 * u * (1.0 - u) * (2.0 * u - 1.0);
++        for v in [0.0, 0.3, 1.0] {
++            let [x, y] = mesh.eval(u, v);
++            assert!((x - 60.0 * u).abs() < 1e-8 && (y - (90.0 * v + rise)).abs() < 1e-8);
++        }
++    }
++}
++
++#[test]
++fn linear_axis_2x4_custom_patch_preserves_the_cubic_wave() {
++    use photocraft_geom::warp::BezierMesh;
++    // uOrder=2, vOrder=4: linear along u (2 columns), cubic along v (4 rows), row-major.
++    let bulge = |j: usize| [0.0, -60.0, 60.0, 0.0][j]; // Bezier controls of 180*v*(1-v)*(2v-1)
++    let mut points = Vec::new();
++    for j in 0..4 {
++        points.push([bulge(j), j as f64 * 30.0]);
++        points.push([60.0 + bulge(j), j as f64 * 30.0]);
++    }
++    let desc = Descriptor::new("warp").with("uOrder", Value::Integer(2)).with("vOrder", Value::Integer(4));
++    let mesh = BezierMesh { us: vec![0., 1.], vs: vec![0., 1.], points: cubic_patch(&desc, points).unwrap() };
++    assert!(mesh.is_valid());
++    for v in [0.0, 0.25, 0.5, 0.75, 1.0] {
++        let rise = 180.0 * v * (1.0 - v) * (2.0 * v - 1.0);
++        for u in [0.0, 0.3, 1.0] {
++            let [x, y] = mesh.eval(u, v);
++            assert!((x - (60.0 * u + rise)).abs() < 1e-8 && (y - 90.0 * v).abs() < 1e-8, "at ({u}, {v}): ({x}, {y})");
++        }
++    }
++}
++
++#[test]
++fn linear_axis_unsupported_orders_are_rejected() {
++    let pts8: Vec<[f64; 2]> = (0..8).map(|i| [i as f64, 0.0]).collect();
++    let pts6: Vec<[f64; 2]> = (0..6).map(|i| [i as f64, 0.0]).collect();
++    let desc = |u: Option<i32>, v: Option<i32>| {
++        let mut d = Descriptor::new("warp");
++        if let Some(u) = u {
++            d = d.with("uOrder", Value::Integer(u));
++        }
++        if let Some(v) = v {
++            d = d.with("vOrder", Value::Integer(v));
++        }
++        d
++    };
++    assert!(cubic_patch(&desc(Some(8), Some(1)), pts8.clone()).is_none(), "8x1 is not a supported patch");
++    assert!(cubic_patch(&desc(Some(4), Some(2)), pts6).is_none(), "point count must match the orders");
++    assert!(cubic_patch(&desc(None, None), pts8.clone()).is_none(), "orders are required for 8 points");
++    assert!(cubic_patch(&desc(Some(2), Some(4)), pts8).is_some(), "2x4 stays supported");
++}
++
++#[cfg(test)]
++fn patch_descriptor(rows: i32, cols: i32, declared_rows: i32, sx: &[f64], sy: &[f64]) -> Descriptor {
++    use craft_psd::descriptor::{Id, ObjectArray};
++    let e = |t: &str, v: &str| Value::Enumerated { type_id: Id::new(t), value: Id::new(v) };
++    let pts: Vec<[f64; 2]> = (0..(rows * 4)).map(|i| [(i % 4) as f64 * 20.0, (i / 4) as f64 * 90.0 + [0.0, -60.0, 60.0, 0.0][(i % 4) as usize]]).collect();
++    let mesh = Descriptor::new("null")
++        .with("Hrzn", Value::UnitFloats { unit: *b"#Pxl", values: pts.iter().map(|p| p[0]).collect() })
++        .with("Vrtc", Value::UnitFloats { unit: *b"#Pxl", values: pts.iter().map(|p| p[1]).collect() });
++    let mut env = Descriptor::new("customEnvelopeWarp").with("meshPoints", Value::ObjectArray(ObjectArray { prefix: 16, body: mesh }));
++    for (key, values) in [("quiltSliceX", sx), ("quiltSliceY", sy)] {
++        if !values.is_empty() {
++            let slices = Descriptor::new("null").with(key, Value::UnitFloats { unit: *b"#Pxl", values: values.to_vec() });
++            env = env.with(key, Value::ObjectArray(ObjectArray { prefix: 2, body: slices }));
++        }
++    }
++    let bounds = Descriptor::new("Rctn")
++        .with("Top ", Value::Double(0.0))
++        .with("Left", Value::Double(0.0))
++        .with("Btom", Value::Double(90.0))
++        .with("Rght", Value::Double(60.0));
++    Descriptor::new("quiltWarp")
++        .with("warpStyle", e("warpStyle", "warpCustom"))
++        .with("bounds", Value::Descriptor(bounds))
++        .with("uOrder", Value::Integer(4))
++        .with("vOrder", Value::Integer(rows))
++        .with("deformNumCols", Value::Integer(cols))
++        .with("deformNumRows", Value::Integer(declared_rows))
++        .with("customEnvelopeWarp", Value::Descriptor(env))
++}
++
++#[test]
++fn linear_axis_single_patch_under_quilt_slices_is_read() {
++    let warp = patch_descriptor(2, 4, 2, &[0., 60.], &[]);
++    let w = warp_of(&warp).expect("readable").expect("a warp");
++    let mesh = w.mesh.as_ref().expect("custom mesh");
++    assert_eq!(mesh.points.len(), 16, "the single 4x2 patch elevates to one cubic patch");
++    assert!(mesh.is_valid());
++    assert_eq!(w.bounds, [0.0, 0.0, 60.0, 90.0]);
++}
++
++#[test]
++fn linear_axis_rejects_inconsistent_quilts() {
++    let (x, y) = (&[0., 60.][..], &[0., 90.][..]);
++    for rows in [2, 4] {
++        assert!(warp_of(&patch_descriptor(rows, 4, rows, x, y)).is_some());
++        assert!(warp_of(&patch_descriptor(rows, 7, rows, x, y)).is_none());
++        assert!(warp_of(&patch_descriptor(rows, 4, 7, x, y)).is_none());
++        for bad in [&[0., 30., 60.][..], &[60., 0.], &[0., f64::NAN]] {
++            assert!(warp_of(&patch_descriptor(rows, 4, rows, bad, y)).is_none());
++            assert!(warp_of(&patch_descriptor(rows, 4, rows, &[], bad)).is_none());
++        }
++    }
+ }
+ 
+ /// The most patches a `quiltWarp` is read with along each side.

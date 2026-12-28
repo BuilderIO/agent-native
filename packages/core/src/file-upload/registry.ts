@@ -20,7 +20,7 @@ export class FileUploadProviderUnavailableError extends Error {
   readonly errorCode = "file_upload_provider_unavailable";
   readonly statusCode = 503;
 
-  constructor(cause: Error) {
+  constructor(cause: unknown) {
     super("File upload provider status is temporarily unavailable.", {
       cause,
     });
@@ -120,6 +120,12 @@ export async function listFileUploadProviderStatusesForRequest(): Promise<
 
 export async function getActiveFileUploadProviderForRequest(): Promise<FileUploadProvider | null> {
   for (const provider of providers.values()) {
+    // The built-in provider's sync check only sees deployment configuration.
+    // Always require request authorization, even when explicitly registered.
+    if (provider === builderFileUploadProvider) {
+      if (provider.isConfigured()) break;
+      continue;
+    }
     if (provider.isConfigured()) return provider;
     if (provider.isConfiguredForRequest) {
       if (await provider.isConfiguredForRequest()) return provider;
@@ -148,9 +154,12 @@ export async function deleteUploadedFile(
   return provider.delete(input);
 }
 
-export async function uploadFile(
-  input: FileUploadInput,
-): Promise<FileUploadResult | null> {
+export async function uploadFile({
+  reportBuilderReauthorization,
+  ...input
+}: FileUploadInput & {
+  reportBuilderReauthorization?: boolean;
+}): Promise<FileUploadResult | null> {
   let provider: FileUploadProvider | null;
   try {
     provider = await getActiveFileUploadProviderForRequest();
@@ -162,35 +171,33 @@ export async function uploadFile(
     }
     throw error;
   }
-  // User-registered providers (S3, etc.) may be configured by sync runtime
-  // state or request-scoped DB secrets. Builder still gets an explicit async
-  // credential check below because its sync isConfigured() only checks env.
-  if (provider && provider !== builderFileUploadProvider) {
-    return provider.upload(input);
-  }
 
-  let hasBuilderCredential = false;
+  if (provider) return provider.upload(input);
+
+  // A refresh may have completed since selection. Preserve the null contract
+  // for queue and legacy callers that cannot surface reconnect guidance.
+  const { canAuthorizeBuilderApiRequest, hasStoredBuilderApiOAuthGrant } =
+    await import("../server/builder-api-auth.js");
+  const { BUILDER_ASSETS_WRITE_SCOPE } =
+    await import("../server/builder-oauth.js");
+  let authorized: boolean;
+  let reconnect = false;
   try {
-    const [{ canAuthorizeBuilderApiRequest }, { BUILDER_ASSETS_WRITE_SCOPE }] =
-      await Promise.all([
-        import("../server/builder-api-auth.js"),
-        import("../server/builder-oauth.js"),
-      ]);
-    hasBuilderCredential = await canAuthorizeBuilderApiRequest(
+    authorized = await canAuthorizeBuilderApiRequest(
       BUILDER_ASSETS_WRITE_SCOPE,
     );
-  } catch (err) {
-    // DB unavailable or credential store not ready — can't resolve a
-    // credential. Return an unavailable-provider state below; never fall back
-    // to SQL.
-    console.warn(
-      "[agent-native] Builder credential check failed:",
-      err instanceof Error ? err.message : String(err),
-    );
+    if (!authorized && reportBuilderReauthorization)
+      reconnect = await hasStoredBuilderApiOAuthGrant();
+  } catch (error) {
+    throw new FileUploadProviderUnavailableError(error);
   }
-
-  if (hasBuilderCredential) {
-    return await builderFileUploadProvider.upload(input);
+  if (authorized) return builderFileUploadProvider.upload(input);
+  if (reconnect) {
+    const { ActionContractError } = await import("../action.js");
+    throw new ActionContractError("Builder.io needs to be reconnected.", {
+      errorCode: "builder_oauth_reauthorization_required",
+      statusCode: 400,
+    });
   }
 
   if (!warnedFallbackRef.value) {

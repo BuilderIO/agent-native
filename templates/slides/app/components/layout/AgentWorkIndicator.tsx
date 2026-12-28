@@ -2,6 +2,7 @@ import {
   SIDEBAR_STATE_CHANGE_EVENT,
   type AgentSidebarStateChangeDetail,
 } from "@agent-native/core/client/agent-chat";
+import { useHostChat } from "@agent-native/core/client/host-chat";
 import { useT } from "@agent-native/core/client/i18n";
 import { focusAgentChat } from "@agent-native/toolkit/app/chat";
 import { IconLoader2, IconMessageCircle } from "@tabler/icons-react";
@@ -117,6 +118,7 @@ export function AgentWorkIndicator() {
     new Map<string, ReturnType<typeof setTimeout>>(),
   );
   const sidebarVisible = useAgentSidebarVisible();
+  const desktopHostChat = useHostChat() === "desktop";
 
   useEffect(() => {
     const legacySource = "__legacy__";
@@ -193,21 +195,23 @@ export function AgentWorkIndicator() {
             {t("raw.agentWorking")}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => {
-            window.dispatchEvent(
-              new CustomEvent("agent-panel:set-mode", {
-                detail: { mode: "chat" },
-              }),
-            );
-            focusAgentChat();
-          }}
-          className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
-        >
-          <IconMessageCircle className="h-3.5 w-3.5" />
-          {t("raw.openChat")}
-        </button>
+        {desktopHostChat ? null : (
+          <button
+            type="button"
+            onClick={() => {
+              window.dispatchEvent(
+                new CustomEvent("agent-panel:set-mode", {
+                  detail: { mode: "chat" },
+                }),
+              );
+              focusAgentChat();
+            }}
+            className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-border px-2 py-1 text-xs text-muted-foreground hover:bg-accent hover:text-foreground"
+          >
+            <IconMessageCircle className="h-3.5 w-3.5" />
+            {t("raw.openChat")}
+          </button>
+        )}
       </div>
     </div>
   );

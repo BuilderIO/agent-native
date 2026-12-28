@@ -1137,6 +1137,8 @@ export default {
       "O agente alterou {{count}} arquivos fora da sua seleção",
   },
   designEditor: {
+    outOfDate: "Desatualizado",
+    reload: "Recarregar",
     standaloneHtmlDescription:
       "Um arquivo HTML; recursos externos podem exigir conexão.",
     livePreview: {
@@ -1766,6 +1768,7 @@ export default {
       copyOf: "Cópia de {{route}}",
       made: "Criada",
       differs: "Diferenças em relação ao ao vivo",
+      leftOut: "Omitido: sem local de origem",
       frames_one: "{{count}} quadro",
       frames_many: "{{count}} quadros",
       frames_other: "{{count}} quadros",
@@ -2321,6 +2324,16 @@ export default {
       "agent-structural-edit": "Agente necessário para mover estrutura",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "Não é possível recarregar: você excluiu elementos nesta tela, então suas edições permanecem como estão.",
+      reloadBlockedByLocalDuplicate:
+        "Não é possível recarregar: você duplicou ou adicionou elementos nesta tela, então suas edições permanecem como estão.",
+      reloadBlockedByPageConflict:
+        "Não é possível recarregar: você e a alteração mais recente editaram conteúdo da página inteira, como estilos, então suas edições permanecem como estão.",
+      reloadNeedsManualMerge:
+        "Não é possível recarregar: a mudança mais recente adiciona ou remove elementos, então suas edições continuam como estão.",
+      reloadReplacedAgentChanges:
+        "Sua edição substituiu a mudança do agente em: {{elements}}",
       codingHandoffError: "Não foi possível criar o handoff de código",
       unknownCollaborator: "um colaborador",
       supersededVisualEditSuggestion:
@@ -2520,6 +2533,7 @@ export default {
     screens: "Quadros",
     pages: "Páginas",
     components: "Componentes",
+    noComponents: "Nenhum componente",
     resizeScreens: "Redimensionar a seção de páginas",
     thumbnail: "Miniatura",
     addScreen: "Adicionar página",
@@ -3478,6 +3492,8 @@ export default {
     banner: {
       starting: "Iniciando seu app…",
       buildFailed: "Não foi possível criar seu app",
+      buildTimedOut:
+        "Sem resposta do app. Ele ainda pode aplicar as mudanças; confira o frame ao vivo antes de criar de novo",
       retry: "Tentar novamente",
     },
     setup: {

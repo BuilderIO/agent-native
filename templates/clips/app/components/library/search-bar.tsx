@@ -8,6 +8,7 @@ import { IconClock, IconSearch, IconX } from "@tabler/icons-react";
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 
+import { SearchShortcut } from "@/components/library/search-shortcut";
 import { msToClock } from "@/components/player/scrubber";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,7 +18,6 @@ import {
   CommandList,
 } from "@/components/ui/command";
 import { Input } from "@/components/ui/input";
-import { Kbd } from "@/components/ui/kbd";
 import {
   Popover,
   PopoverAnchor,
@@ -161,34 +161,6 @@ export function SearchBar({ className, side = "right" }: SearchBarProps) {
   }, [focusSearchInput, routeRequestsFocus, setSearchParams]);
 
   useEffect(() => {
-    const onKey = (event: KeyboardEvent) => {
-      if (
-        event.key !== "/" ||
-        event.defaultPrevented ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.altKey
-      ) {
-        return;
-      }
-
-      const target = event.target;
-      if (
-        target instanceof HTMLElement &&
-        (target.isContentEditable ||
-          target.closest("input, textarea, select, [role='textbox']"))
-      ) {
-        return;
-      }
-
-      event.preventDefault();
-      focusSearchInput();
-    };
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [focusSearchInput]);
-
-  useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
       setOpen(false);
@@ -269,14 +241,8 @@ export function SearchBar({ className, side = "right" }: SearchBarProps) {
               >
                 <IconX className="size-3.5" />
               </Button>
-            ) : (
-              <Kbd
-                aria-hidden="true"
-                className="absolute end-1.5 top-1/2 h-5 -translate-y-1/2 px-1 font-mono text-[10px]"
-              >
-                /
-              </Kbd>
-            )}
+            ) : null}
+            <SearchShortcut inputRef={inputRef} showHint={!query} />
           </div>
         </PopoverAnchor>
 

@@ -92,6 +92,7 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ["scripts/feedback-fix-proof.ts", "scripts/feedback-fix-proof.test.ts"],
   ["scripts/ci-run-script-tests.ts", "scripts/ci-run-script-tests.test.ts"],
   ["scripts/ci-wait.ts", "scripts/ci-wait.test.ts"],
+  ["scripts/ci-build-workspaces.ts", "scripts/ci-build-workspaces.test.ts"],
   [
     "scripts/chat-health.mjs",
     ["scripts/chat-health.test.ts", "scripts/chat-health-terminal.test.ts"],
@@ -111,7 +112,13 @@ const RELATED_SCRIPT_TESTS = new Map<string, string | readonly string[]>([
   ],
   [
     ".github/workflows/auto-publish.yml",
-    "scripts/package-release-workflow.test.ts",
+    [
+      "scripts/package-release-workflow.test.ts",
+      "scripts/auto-publish-build-options.test.ts",
+      "scripts/auto-publish-build-step.test.ts",
+      "scripts/nightly-publish-build.test.ts",
+      "scripts/package-release-nightly-timeout.test.ts",
+    ],
   ],
 ]);
 const GUARD_SCOPE_FILES = new Set([
@@ -577,7 +584,12 @@ const CONTENT_DB_ACTION_RUNTIME_FILES = new Set([
 ]);
 
 const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
+  "templates/content/actions/_blocks-field-identity.ts",
+  "templates/content/actions/_database-membership-lock.ts",
+  "templates/content/actions/_document-edit-mutation.ts",
+  "templates/content/actions/_document-save-locks.ts",
   "templates/content/actions/_document-state-restore.ts",
+  "templates/content/actions/_row-lock-order.ts",
   "templates/content/actions/add-comment.ts",
   "templates/content/actions/create-document.ts",
   "templates/content/actions/delete-document.ts",
@@ -602,6 +614,13 @@ const CONTENT_CONVERGENCE_ACTION_FILES = new Set([
   "templates/content/actions/update-comment.ts",
   "templates/content/actions/update-document.ts",
   "templates/content/server/lib/chatgpt-directory-tools.ts",
+  "templates/content/server/lib/document-body-intents.ts",
+  "templates/content/server/lib/document-body-revision.ts",
+  "templates/content/server/lib/document-body-steps.ts",
+  "templates/content/server/lib/document-history.ts",
+  "templates/content/server/lib/document-revision.ts",
+  "templates/content/server/lib/document-updated-at.ts",
+  "templates/content/server/lib/live-body-writer.ts",
 ]);
 
 const CONTENT_CONVERGENCE_SHARED_FILES = new Set([
@@ -609,6 +628,8 @@ const CONTENT_CONVERGENCE_SHARED_FILES = new Set([
   "templates/content/shared/body-rebase.ts",
   "templates/content/shared/builder-mdx.ts",
   "templates/content/shared/content-source.ts",
+  "templates/content/shared/document-intent-order.ts",
+  "templates/content/shared/document-text-edits.ts",
   "templates/content/shared/labs.ts",
   "templates/content/shared/nfm-registry.ts",
   "templates/content/shared/nfm.ts",
@@ -704,6 +725,8 @@ const CORE_CLI_SCAFFOLD_FILES = new Set([
   "packages/core/src/cli/workspace-yaml.ts",
   "packages/core/src/cli/workspacify.ts",
   "packages/core/src/shared/workspace-app-id.ts",
+  "packages/core/src/vite/action-types-plugin.ts",
+  "packages/core/tsconfig.base.json",
 ]);
 
 const CORE_QUERY_BUDGET_REQUEST_FILES = new Set([
@@ -1815,7 +1838,7 @@ function designCanvasE2eSourcePaths(repositoryRoot: string): string[] {
     const root = join(repositoryRoot, rootPath);
     if (existsSync(root)) visit(root);
   }
-  return paths.sort();
+  return paths;
 }
 
 function designCanvasE2ePathsFromGit(repositoryRoot: string): string[] {
@@ -1928,15 +1951,19 @@ export function designCanvasE2eSpecsForPaths(
     }
     return [...new Set([...directSpecs, ...specs])].sort();
   };
-  let uncertainDependency = false;
+  const serverLibOnly = changedHelpers.every(isDesignServerLibPath);
 
   try {
     for (const sourcePath of sourcePaths) {
       const modules = moduleSpecifiersInE2eSource(
         readFileSync(join(repositoryRoot, sourcePath), "utf8"),
       );
-      if (sourcePath.startsWith(`${DESIGN_CANVAS_E2E_ROOT}/`)) {
-        uncertainDependency ||= modules.uncertain;
+      if (
+        !serverLibOnly &&
+        modules.uncertain &&
+        sourcePath.startsWith(`${DESIGN_CANVAS_E2E_ROOT}/`)
+      ) {
+        return allEligibleSpecs();
       }
       for (const specifier of modules.specifiers) {
         for (const importedPath of relativeE2eImportTargets(
@@ -1957,9 +1984,6 @@ export function designCanvasE2eSpecsForPaths(
   }
 
   const selectedSpecs = new Set(directSpecs);
-  if (uncertainDependency && !changedHelpers.every(isDesignServerLibPath)) {
-    return allEligibleSpecs();
-  }
 
   for (const helperPath of changedHelpers) {
     const visited = new Set<string>([helperPath]);
@@ -2273,6 +2297,7 @@ function isContentConvergenceRuntimePath(path: string): boolean {
     path.startsWith("templates/content/app/components/editor/");
   const contentDbRuntimeSource =
     path.startsWith("templates/content/server/db/") ||
+    path.startsWith("templates/content/server/live-copy/") ||
     [
       "templates/content/server/plugins/auth.ts",
       "templates/content/server/plugins/db.ts",
@@ -2905,6 +2930,18 @@ export function isExecutionLeasePath(
   );
 }
 
+export const CORE_SPEC_FILTER = "{packages/core}";
+
+function isCoreUnitSpec(path: string): boolean {
+  return (
+    path.startsWith("packages/core/src/") &&
+    /\.spec\.tsx?$/u.test(path) &&
+    !path.startsWith("packages/core/src/templates/") &&
+    !path.includes("/e2e/") &&
+    !/(?:\.(?:integration|e2e|live|perf)|\/create-e2e)\.spec\.tsx?$/u.test(path)
+  );
+}
+
 export function classifyChangedPaths(
   paths: readonly string[],
   sameDirectoryPureDesignSpecRenames: readonly string[] = [],
@@ -2927,12 +2964,22 @@ export function classifyChangedPaths(
   const markdownOnly =
     changedPaths.length > 0 &&
     changedPaths.every((path) => isDocsPath(path) || isMarkdownPath(path));
+  // Core excludes specs from its build. A rename can hide a runtime source
+  // deletion behind a spec destination, so require ordinary edits on both sides.
+  const coreSpecsOnly =
+    options?.regularEditsWithChangesetsOnly === true &&
+    paths.length > 0 &&
+    paths.every(isCoreUnitSpec);
   const workspaceFilters = markdownOnly
     ? []
-    : workspaceFiltersForPaths(changedPaths);
+    : coreSpecsOnly
+      ? [`${CORE_SPEC_FILTER}...`]
+      : workspaceFiltersForPaths(changedPaths);
   const testWorkspaceFilters = markdownOnly
     ? []
-    : testWorkspaceFiltersForPaths(changedPaths);
+    : coreSpecsOnly
+      ? [CORE_SPEC_FILTER]
+      : testWorkspaceFiltersForPaths(changedPaths);
   const allDesignCanvasE2eSpecs = designCanvasE2eSpecsForPaths(
     changedPaths,
     repositoryRoot,

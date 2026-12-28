@@ -3578,7 +3578,7 @@ export const editorChromeBridgeScript: string = `"use strict";
           resourceFragments.push("");
           continue;
         }
-        if (!rawUrl || rawUrl.startsWith("#") || /^(?:data|about):/i.test(rawUrl)) {
+        if (!rawUrl || rawUrl.startsWith("#") || rawUrl.startsWith(EXPORT_RESOURCE_PLACEHOLDER_PREFIX) || /^(?:data|about):/i.test(rawUrl)) {
           groupKeys.push(null);
           resourceFragments.push("");
           continue;
@@ -3707,8 +3707,10 @@ export const editorChromeBridgeScript: string = `"use strict";
     var externalStylesheets = Array.from(
       parsed.querySelectorAll("link[rel~='stylesheet']")
     );
+    var inlinedStylesheets = /* @__PURE__ */ new Set();
     for (var link of externalStylesheets) {
       var replacementStyle = parsed.createElement("style");
+      inlinedStylesheets.add(replacementStyle);
       if (link.media) replacementStyle.media = link.media;
       if (link.title) replacementStyle.title = link.title;
       try {
@@ -3738,7 +3740,9 @@ export const editorChromeBridgeScript: string = `"use strict";
     }
     var styledNodes = Array.from(
       parsed.querySelectorAll("[style], style")
-    );
+    ).filter(function(node) {
+      return !inlinedStylesheets.has(node);
+    });
     for (var styledNode of styledNodes) {
       if (styledNode.localName === "style") {
         var stylesheetBaseUrl = styledNode.getAttribute("data-agent-native-stylesheet-base") || document.baseURI;
@@ -7657,7 +7661,7 @@ export const editorChromeBridgeScript: string = `"use strict";
       }
       var vectorFillGradient = paintCs.getPropertyValue("--an-vector-fill-gradient").trim();
       var vectorStrokeGradient = strokeCs.getPropertyValue("--an-vector-stroke-gradient").trim();
-      return {
+      var styles = {
         color: cs.color,
         backgroundColor: cs.backgroundColor,
         backgroundImage: cs.backgroundImage,
@@ -7777,6 +7781,9 @@ export const editorChromeBridgeScript: string = `"use strict";
         isolation: cs.isolation,
         whiteSpace: cs.whiteSpace
       };
+      return Object.fromEntries(
+        Object.entries(styles).filter(([, value]) => value !== void 0)
+      );
     }
     function measureNormalLineHeightPx(el, cs) {
       if (!hasOwnTextContent(el) || cs.lineHeight.trim().toLowerCase() !== "normal" || !document.body) {
@@ -8227,6 +8234,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         selector: getSelector(el),
         classes: Array.from(el.classList),
         computedStyles: {},
+        needsLiveMeasurement: true,
         boundingRect: {
           x: rect.x + (window.scrollX || window.pageXOffset || 0),
           y: rect.y + (window.scrollY || window.pageYOffset || 0),
@@ -9536,7 +9544,7 @@ export const editorChromeBridgeScript: string = `"use strict";
         hideSelectionOverlay();
       }
       if (survivors.length > 0) {
-        postElementMarqueeSelect(survivors, false, void 0);
+        postElementMarqueeSelect(survivors, false, void 0, true);
       } else {
         window.parent.postMessage({ type: "clear-selection" }, "*");
       }

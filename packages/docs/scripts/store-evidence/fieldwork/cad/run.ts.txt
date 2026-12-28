@@ -20,7 +20,7 @@ await new Promise(r=>server.listen(0,'127.0.0.1',r));server.unref()
 const url='http://127.0.0.1:'+server.address().port+'/'
 await c.route('**/*',r=>r.request().url().startsWith(url)?r.continue():r.abort())
 const p=await c.newPage(),m=p.mouse,k=p.keyboard
-let start=performance.now(),log=(event,data={})=>fs.appendFileSync(dir+'/events.jsonl',JSON.stringify({ms:+(performance.now()-start).toFixed(1),event,...data})+'\n')
+const log=(event,data={})=>fs.appendFileSync(dir+'/events.jsonl',JSON.stringify({event,...data})+'\n')
 log('start',{date:new Date(),browser:browser.version(),spec})
 p.on('pageerror',e=>log('error',{message:e.message.slice(0,250)}))
 p.on('console',e=>{if(e.type()==='error')log('console',{message:e.text().slice(0,200)})})

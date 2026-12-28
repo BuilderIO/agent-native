@@ -448,6 +448,8 @@ export default {
       'لوحة المعلومات هذه فارغة. أخبر مساعد الذكاء الاصطناعي بالمخططات والبيانات التي تريد رؤيتها هنا، مثل: "اعرض التسجيلات حسب مصدر الإسناد خلال آخر 90 يومًا"، وسيملأ لوحة المعلومات لك.',
     editSqlQuery: "تحرير استعلام SQL",
     chartUnavailable: "المخطط غير متاح",
+    invalidPanelSql:
+      "استعلام SQL في هذه اللوحة غير صالح لمصدر البيانات المحدد. تحقق من أنواع الأعمدة والدوال المدعومة.",
     failedToDecodePanel: "تعذر فك ترميز اللوحة",
     untitledAnalysis: "تحليل بلا عنوان",
     untitledDashboard: "لوحة معلومات بلا عنوان",
@@ -1455,6 +1457,8 @@ export default {
     exportingToGoogleSheets: "جارٍ التصدير إلى Google Sheets...",
     googleSheetsExported: "تم التصدير إلى Google Sheets",
     openGoogleSheet: "فتح الورقة",
+    googleSheetsConnectRequired: "اربط Google Sheets لتصدير هذه اللوحة.",
+    googleSheetsReconnectRequired: "أعد ربط Google Sheets لتصدير هذه اللوحة.",
     googleSheetsExportFailed: "تعذر التصدير إلى Google Sheets: {{message}}",
     viewSql: "عرض SQL",
     dragToReorder: "اسحب لإعادة الترتيب",

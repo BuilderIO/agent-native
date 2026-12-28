@@ -1,0 +1,516 @@
+{
+  "units": {
+    "rev:posthog:title": {
+      "h": "33e334bf3442",
+      "t": "Avis sur PostHog : peut-il remplacer Amplitude ?"
+    },
+    "rev:posthog:edition": {
+      "h": "12e67aa229a8",
+      "t": "Relu en décembre 2026 · PostHog Cloud · Documentation, témoignages d’utilisateurs et tests de vitesse auto-hébergés"
+    },
+    "rev:posthog:choice": {
+      "h": "116a38119d08",
+      "t": "Une alternative à Amplitude largement open source pour les équipes d’ingénierie"
+    },
+    "rev:posthog:reason": {
+      "h": "a11a6d5495ff",
+      "t": "PostHog est un service d’analyse destiné aux équipes d’ingénierie : graphiques, enregistrements de sessions, suivi des erreurs et indicateurs de fonctionnalités au même endroit. Il convient aux équipes dont les ingénieurs cherchent à résoudre des problèmes dans le parcours d’inscription, car une étape de l’entonnoir mène directement à l’enregistrement d’une personne qui a abandonné. Passer d’Amplitude implique de recréer vos graphiques et tableaux de bord enregistrés."
+    },
+    "rev:posthog:headline": {
+      "h": "30084cdfbc10",
+      "t": "PostHog vous semblera-t-il familier après Amplitude ?"
+    },
+    "rev:posthog:body": {
+      "h": "bc8007c202d5",
+      "t": "**Les graphiques seront familiers aux utilisateurs d’Amplitude.** Le plus difficile sera de les trouver parmi les outils de PostHog pour les enregistrements, les erreurs et les feature flags."
+    },
+    "rev:posthog:result": {
+      "h": "a4952b6aa9aa",
+      "t": "Si les inscriptions baissent après une mise à jour, commencez par l’entonnoir. Repérez l’étape où les personnes ont abandonné, puis regardez un enregistrement pour comprendre ce qui s’est passé juste avant."
+    },
+    "rev:posthog:snag": {
+      "h": "2656fcace932",
+      "t": "Un utilisateur qui avait recommandé PostHog pour sa simplicité a ensuite trouvé plus facile de demander à Claude d’apporter des changements que de trouver les commandes. Demandez à un collègue qui utilise Amplitude chaque jour d’essayer de recréer un graphique dans PostHog."
+    },
+    "rev:posthog:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:posthog:tradeoff": {
+      "h": "7a3c7a63cf96",
+      "t": "**Réfléchissez aux personnes que vous souhaitez suivre.** L’offre gratuite de PostHog vous permet d’enregistrer des groupes selon les actions effectuées, par exemple les personnes qui ont visité la page d’inscription sans terminer leur inscription. Amplitude propose les groupes enregistrés dans son offre Plus.\n\nL’offre gratuite de PostHog propose des parcours de base. Les fonctionnalités avancées, comme le regroupement de pages similaires, nécessitent une offre payante. Vérifiez donc si la vue de base montre le parcours que vous souhaitez suivre."
+    },
+    "rev:posthog:takeaway": {
+      "h": "bb1966e9644c",
+      "t": "**Choisissez PostHog si les ingénieurs cherchent à résoudre des problèmes dans votre parcours d’inscription.** Ils peuvent consulter les enregistrements, attribuer les erreurs et tester une correction avec un indicateur de fonctionnalité.\n\nAvant de changer d’outil, estimez le coût en fonction de la part d’événements liés à des personnes identifiées.\n\n**Gardez Amplitude si l’équipe s’appuie déjà sur ses tableaux de bord** et si l’offre gratuite répond à vos besoins. Vous pouvez enregistrer davantage de visites gratuitement et vous n’aurez pas à recréer ces graphiques."
+    },
+    "rev:posthog:feedback": {
+      "h": "7005c5c2166b",
+      "t": "Nous avons utilisé la documentation des créateurs pour les fonctionnalités, les prix et les limites de migration de PostHog Cloud et d’Amplitude. Nous avons testé l’import Amplitude sur notre propre PostHog auto-hébergé. Les images de replay et de funnel sont des captures provenant de notre propre serveur exécutant le projet de démonstration de PostHog avec des données d’exemple.\n\nLes retours d’utilisateurs excluent les traqueurs de bogues. Dernière mise à jour : décembre 2026."
+    },
+    "rev:posthog:desc": {
+      "h": "4702869fd8d3",
+      "t": "PostHog aide les équipes d’ingénierie à remonter d’une baisse des inscriptions, d’un graphique à une visite enregistrée, puis à attribuer une erreur à un membre de l’équipe."
+    },
+    "rev:posthog:v.intro": {
+      "h": "db603d75daf6",
+      "t": "PostHog regroupe au même endroit l’analyse produit, les enregistrements de sessions, le suivi des erreurs et les indicateurs de fonctionnalité. **Quand les inscriptions baissent, pouvez-vous passer du graphique à l’enregistrement d’une personne qui a quitté le parcours ?**"
+    },
+    "rev:posthog:v.good[0]": {
+      "h": "9fc986502a5a",
+      "t": "**Vous pouvez attribuer une erreur à un membre de l’équipe d’ingénierie.** Les deux services permettent de passer d’un entonnoir aux enregistrements de session. PostHog regroupe aussi les erreurs dans des problèmes attribuables."
+    },
+    "rev:posthog:v.good[1]": {
+      "h": "5f719260bdbd",
+      "t": "**Vous pouvez commencer sans carte bancaire.** La collecte s’arrête à la limite gratuite, sans carte enregistrée, ce qui évite les factures inattendues. En revanche, les nouveaux événements ne sont plus enregistrés avant le renouvellement du quota."
+    },
+    "rev:posthog:v.good[2]": {
+      "h": "eb321e996ff6",
+      "t": "**La majeure partie du code est sous licence MIT.** Vous pouvez héberger PostHog vous-même si les données doivent rester sur vos serveurs, mais certaines fonctionnalités d’entreprise ne sont pas incluses."
+    },
+    "rev:posthog:v.bad[0]": {
+      "h": "fd75c4d63ccc",
+      "t": "**Un tableau de bord simple s’accompagne d’un long menu.** Les graphiques côtoient les sondages, les feature flags et le suivi des erreurs. Si vous avez seulement besoin de compter les visiteurs, cela fait beaucoup à apprendre."
+    },
+    "rev:posthog:v.bad[1]": {
+      "h": "8d64412b25f9",
+      "t": "**En l’hébergeant vous-même, vous devenez l’administrateur.** Vous l’installez, le gardez à jour et le réparez en cas de problème, car PostHog ne propose pas d’assistance payante pour votre propre installation. Certaines fonctionnalités manquent aussi, comme le regroupement de vos chiffres par entreprise cliente.\n\nPostHog recommande son service hébergé à la plupart des entreprises et indique qu’une installation personnelle risque de ne pas gérer plus de quelques centaines de milliers d’événements sans beaucoup de travail supplémentaire."
+    },
+    "rev:posthog:v.bad[2]": {
+      "h": "fd637012182e",
+      "t": "**Transférer votre historique demande plus qu’un compte gratuit.** PostHog exige un forfait payant pour importer les événements d’Amplitude, même si l’import lui-même est gratuit. Vous devrez recréer les graphiques et tableaux de bord enregistrés."
+    },
+    "rev:posthog:compat.heading": {
+      "h": "8626329c97a6",
+      "t": "Peut-on transférer l’historique d’Amplitude vers PostHog ?"
+    },
+    "rev:posthog:compat.body": {
+      "h": "690dff3b43d9",
+      "t": "**Le PostHog auto-hébergé a pris en charge notre export Amplitude fictif.** Les 10 événements et les 5 utilisateurs sont arrivés, et les 248 vérifications de propriétés ont réussi, dates comprises. Les heures ont été enregistrées avec quelques millisecondes de retard. Chaque événement indiquait la version système de l’outil d’import (12.0.0) comme version du système du visiteur : cette donnée est donc fausse après un import. Nous avons ajouté le processus d’import à la main et utilisé notre propre stockage de fichiers local, une installation standard peut donc se comporter autrement. Nous n’avons pas testé l’import direct par l’API d’Amplitude, PostHog Cloud, les groupes ni un second import.\n\n**Utilisez les deux services en parallèle avant de comparer les totaux.** PostHog indique qu’il filtre les robots par défaut, contrairement à Amplitude. Le nombre de visiteurs peut donc différer."
+    },
+    "rev:posthog:compat.evidence": {
+      "h": "68c27a499f3a",
+      "t": "Guide de PostHog pour passer d’Amplitude"
+    },
+    "rev:posthog:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Éléments transférés"
+    },
+    "rev:posthog:compat.table.takeaway": {
+      "h": "0c8c7c386406",
+      "t": "**Vous aurez besoin d’une offre PostHog payante pour importer les événements passés.** Même dans ce cas, vous devrez recréer les graphiques, les tableaux de bord et les groupes enregistrés."
+    },
+    "rev:posthog:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:posthog:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "rev:posthog:compat.table.row[0].c[0]": {
+      "h": "490298feb177",
+      "t": "Forfait payant requis"
+    },
+    "rev:posthog:compat.table.row[0].c[1]": {
+      "h": "c6ec6306094a",
+      "t": "**PostHog indique que l’importation est gratuite** et couvre jusqu’à un an de données à la fois. Les projets volumineux peuvent nécessiter une exportation manuelle."
+    },
+    "rev:posthog:compat.table.row[1].c[0]": {
+      "h": "5a57ad10221b",
+      "t": "À recréer"
+    },
+    "rev:posthog:compat.table.row[1].c[1]": {
+      "h": "89b513c64386",
+      "t": "Vous devrez recréer ces éléments dans PostHog."
+    },
+    "rev:posthog:story:funnels.heading": {
+      "h": "1f63c84abad0",
+      "t": "À quel endroit les visiteurs abandonnent-ils l’inscription ?"
+    },
+    "rev:posthog:story:funnels.body": {
+      "h": "fe6fdf17b055",
+      "t": "**La plus grosse chute dans l’entonnoir d’exemple de PostHog se produit avant le formulaire d’inscription.** Sur 403 visiteurs de la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrits.\n\nÀ partir de cette première chute, vous pouvez ouvrir les enregistrements des visites terminées avant l’inscription et voir ce que les visiteurs ont cliqué sur la page d’accueil.\n\n**Ne vous attendez pas à ce que vos chiffres correspondent d’emblée à ceux d’Amplitude.** PostHog ignore les étapes terminées après la date de fin du graphique : une inscription du vendredi convertie le samedi disparaît donc d’un graphique se terminant le vendredi."
+    },
+    "rev:posthog:story:funnels.img[0].alt": {
+      "h": "560c111a679d",
+      "t": "Un graphique PostHog montrant combien de personnes sont passées de la page d'accueil à la page d'inscription puis se sont inscrites"
+    },
+    "rev:posthog:story:experiments.heading": {
+      "h": "ef58d47ad43e",
+      "t": "PostHog peut-il tester un changement avant de le déployer pour tout le monde ?"
+    },
+    "rev:posthog:story:experiments.b[0].t[0]": {
+      "h": "74d30bd6d50f",
+      "t": "**Oui, et l’offre gratuite de PostHog est la plus simple pour commencer.** Un indicateur de fonctionnalité affiche une modification à une partie seulement des visiteurs, et PostHog montre "
+    },
+    "rev:posthog:story:experiments.b[0].t[1]": {
+      "h": "1a3f70d23790",
+      "t": "comment comparer les résultats"
+    },
+    "rev:posthog:story:experiments.b[0].t[2]": {
+      "h": "2a9091db5a8c",
+      "t": ". Son offre gratuite couvre un million de requêtes d’indicateurs par mois."
+    },
+    "rev:posthog:story:experiments.b[1].t[0]": {
+      "h": "28cd981cc66a",
+      "t": "Amplitude indique un seul test actif à la fois dans les offres Free et Plus. Son "
+    },
+    "rev:posthog:story:experiments.b[1].t[1]": {
+      "h": "154baa9f9bc7",
+      "t": "page des prix"
+    },
+    "rev:posthog:story:experiments.b[1].t[2]": {
+      "h": "707683ce82d8",
+      "t": " propose le graphique de résultats uniquement sur Growth et Enterprise."
+    },
+    "rev:posthog:story:experiments.b[2].t[0]": {
+      "h": "a42be145a714",
+      "t": "L’image montre l’écran de résultats propre de PostHog, exécuté localement sur des données d’exemple inventées : le paiement d’origine convertissait à 25.00%, une variante en une étape à 32.95% et une variante express à 29.55%. Les chiffres illustrent l’écran, pas de vrais acheteurs."
+    },
+    "rev:posthog:story:experiments.b[3].img[0].alt": {
+      "h": "63c43b2b368f",
+      "t": "Résultats d’expérience PostHog intitulés Checkout layouts (données d’exemple), comparant le paiement d’origine, finalisé à 25.00%, à une variante en une étape à 32.95% et à une variante express à 29.55%"
+    },
+    "rev:posthog:story:experiments.b[3].img[0].detail": {
+      "h": "fdc93ed38984",
+      "t": "Résultats d’expérience (données d’exemple)"
+    },
+    "rev:posthog:story:session-replay.heading": {
+      "h": "fbe281efe39f",
+      "t": "Puis-je aller directement au clic qui a posé problème ?"
+    },
+    "rev:posthog:story:session-replay.body": {
+      "h": "b88af1c02b76",
+      "t": "**PostHog signale les clics sur la frise orange.** Sélectionnez un enregistrement dans la liste à côté du lecteur et accédez directement à un clic.\n\nPostHog et Amplitude masquent par défaut ce que les visiteurs saisissent dans les formulaires, tandis que d’autres textes de la page peuvent rester visibles.\n\nNous avons exécuté PostHog en local avec des données d’exemple. Quatre secondes après le début de cette visite de onze secondes, le pointeur se trouve sur le fichier ouvert par le visiteur."
+    },
+    "rev:posthog:story:session-replay.img[0].alt": {
+      "h": "efe2338f7aa5",
+      "t": "Relecture de session PostHog d’une visite inventée du gestionnaire de fichiers Hedgebox, à côté de la liste des enregistrements, en pause à 00:04 sur 00:11 avec des marques de clic sur la chronologie (données d’exemple)"
+    },
+    "rev:posthog:qa[0][0]": {
+      "h": "659c9e3bff82",
+      "t": "Que se passe-t-il quand je dépasse la limite gratuite de PostHog ?"
+    },
+    "rev:posthog:qa[0][1]": {
+      "h": "3b4d10dd3ed3",
+      "t": "**Sans carte bancaire, PostHog cesse la collecte et aucun frais ne vous est facturé.** Avec une carte, l’utilisation supplémentaire est payante. Définissez une limite de facturation pour chaque produit qui le permet.\n\nPostHog indique que vous ne pouvez pas plafonner le coût d’une conservation plus longue des journaux. Une fois le court délai de grâce écoulé, tout dépassement de votre limite est définitivement perdu."
+    },
+    "rev:posthog:qa[0][2]": {
+      "h": "8ef98396f473",
+      "t": "Limites de facturation de PostHog"
+    },
+    "rev:posthog:qa[1][0]": {
+      "h": "9446c62b5a2d",
+      "t": "PostHog coûtera-t-il moins cher qu’Amplitude ?"
+    },
+    "rev:posthog:qa[1][1]": {
+      "h": "2468dd240d10",
+      "t": "**Les événements identifiés coûtent plus cher que les événements anonymes.** À 5 millions d’événements par mois, les tarifs publiés de PostHog reviennent à environ $153 si tous sont anonymes ou $560 si tous sont identifiés. Les événements serveur comptent comme identifiés par défaut.\n\nAmplitude affiche $281 par mois pour le même volume, ou $225 par mois en facturation annuelle."
+    },
+    "rev:posthog:qa[1][2]": {
+      "h": "3c4c5396b77a",
+      "t": "Tarifs de PostHog par événement"
+    },
+    "rev:posthog:qa[2][0]": {
+      "h": "7056ca2c020f",
+      "t": "Combien de temps PostHog conserve-t-il mes données ?"
+    },
+    "rev:posthog:qa[2][1]": {
+      "h": "db1843d311af",
+      "t": "**Un an d’événements et jusqu’à 30 jours d’enregistrements avec l’offre gratuite.** Le paiement à l’usage porte ces limites à deux ans et jusqu’à 90 jours. L’offre gratuite d’Amplitude comprend aussi un an de données et un mois d’enregistrements, mais n’enregistre que 10 graphiques.\n\nSon offre Plus n’impose aucune limite au nombre de graphiques."
+    },
+    "rev:posthog:qa[2][2]": {
+      "h": "6597005dd802",
+      "t": "Prix et limites de PostHog"
+    },
+    "rev:posthog:qa[3][0]": {
+      "h": "f8fe53b56397",
+      "t": "PostHog est-il entièrement open source ?"
+    },
+    "rev:posthog:qa[3][1]": {
+      "h": "e7fd22ceb02e",
+      "t": "**En grande partie.** PostHog publie son cœur sous licence MIT. Les fonctionnalités d’entreprise dans son dossier ee sont soumises à une licence propriétaire distincte."
+    },
+    "rev:posthog:qa[3][2]": {
+      "h": "eb998a5284de",
+      "t": "Licence de PostHog"
+    },
+    "rev:posthog:qa[4][0]": {
+      "h": "aedd68068b23",
+      "t": "Devrais-je héberger PostHog moi-même ?"
+    },
+    "rev:posthog:qa[4][1]": {
+      "h": "43a9d027dbcf",
+      "t": "**Uniquement si vous pouvez vous occuper de l’installation.** PostHog recommande son service hébergé à la plupart des entreprises et indique qu’au-delà de quelques centaines de milliers d’événements, l’installation demande beaucoup de travail supplémentaire. La version auto-hébergée ne comprend pas certaines fonctionnalités, comme l’analyse par groupe et les abonnements aux tableaux de bord."
+    },
+    "rev:posthog:qa[4][2]": {
+      "h": "dda42f9a554d",
+      "t": "À savoir avant d’héberger PostHog"
+    },
+    "rev:posthog:qa[5][0]": {
+      "h": "32919c2d7460",
+      "t": "L’IA de PostHog peut-elle répondre à des questions sur mes données ?"
+    },
+    "rev:posthog:qa[5][1]": {
+      "h": "7ff5f1643577",
+      "t": "**Oui, sur PostHog Cloud** une fois que l’administrateur a activé PostHog AI. L’outil crée des graphiques, écrit des requêtes SQL et trouve des enregistrements à partir de questions formulées en langage courant. Vous disposez de 500 crédits gratuits par mois, puis chaque crédit supplémentaire coûte 1¢.\n\nCette fonctionnalité n’est pas disponible dans l’édition auto-hébergée. Amplitude inclut des agents IA dans toutes ses offres, y compris Free."
+    },
+    "rev:posthog:qa[5][2]": {
+      "h": "919f89cc46e5",
+      "t": "Ce que PostHog AI peut faire"
+    },
+    "rev:posthog:qa[6][0]": {
+      "h": "4987f1590ac6",
+      "t": "PostHog entraîne-t-il des modèles d’IA avec mes données ?"
+    },
+    "rev:posthog:qa[6][1]": {
+      "h": "26862b36a5da",
+      "t": "**Sur ses serveurs américains, oui, sauf si vous désactivez cette option.** Un administrateur peut la désactiver dans les paramètres de l’organisation. Elle est désactivée par défaut sur les serveurs européens.\n\nPostHog indique anonymiser d’abord ces données et ne pas autoriser d’autres entreprises à les utiliser pour l’entraînement. Ses fonctionnalités d’IA transmettent toutefois vos données à Anthropic, OpenAI et Google, et un administrateur peut les désactiver.\n\nAmplitude indique ne pas utiliser vos données pour entraîner des modèles d’IA générative ni des modèles partagés entre clients."
+    },
+    "rev:posthog:qa[6][2]": {
+      "h": "024931c345f1",
+      "t": "PostHog sur l’entraînement des modèles d’IA"
+    },
+    "rev:posthog:qa[7][0]": {
+      "h": "8108df49add0",
+      "t": "Ai-je besoin d’un compte PostHog pour utiliser la version Agent-Native ?"
+    },
+    "rev:posthog:qa[7][1]": {
+      "h": "ac5a1eb9e61b",
+      "t": "**Oui, un compte PostHog Cloud.** Sur un tableau de bord, le mod Pin baseline permet de comparer les valeurs des tuiles numériques chargées à celles enregistrées au moment où vous les avez épinglées. Si vous changez de dates ou quittez le tableau de bord, la comparaison est effacée."
+    },
+    "rev:posthog:qa[7][2]": {
+      "h": "e1659c21c01a",
+      "t": "PostHog dans Apps & Mods"
+    },
+    "rev:posthog:rep:fb[0].love": {
+      "h": "dc100fcf3fb3",
+      "t": "Une entreprise a réussi à **faire adopter Amplitude à toute son équipe**, des ingénieurs aux designers. Un autre utilisateur a apprécié la générosité du forfait gratuit."
+    },
+    "rev:posthog:rep:fb[0].miss": {
+      "h": "a007ae32033f",
+      "t": "Une personne a trouvé la **hausse de prix** importante. Une autre a constaté que les recherches partielles par nom ne renvoyaient aucun résultat, même lorsque des correspondances existaient."
+    },
+    "rev:posthog:rep:fb[0].q[0].text": {
+      "h": "604cdff3bf02",
+      "t": "Amplitude est le seul outil d’analyse que nous ayons réussi à faire utiliser à toute l’équipe (responsables opérationnels, ingénieurs, designers et équipe produit)."
+    },
+    "rev:posthog:rep:fb[0].q[0].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:posthog:rep:fb[0].q[1].text": {
+      "h": "e379e1686a06",
+      "t": "Le seul inconvénient que j’ai trouvé, c’est leur tarification : l’offre gratuite est assez généreuse, pour être honnête, puis le prix grimpe soudainement beaucoup."
+    },
+    "rev:posthog:rep:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:posthog:rep:fb[0].q[2].text": {
+      "h": "e432079b8562",
+      "t": "Les recherches partielles ou par préfixe (par exemple, le prénom ou le début d’une adresse e-mail) ne renvoient aucun résultat, même lorsque des utilisateurs correspondent."
+    },
+    "rev:posthog:rep:fb[0].q[2].source": {
+      "h": "bf8530c280ec",
+      "t": "Communauté Amplitude, 2026, sur la recherche d’une personne"
+    },
+    "rev:posthog:rep:fb[1].love": {
+      "h": "7d66d288fc23",
+      "t": "Une start-up s’appuie sur **le forfait gratuit**. Un autre utilisateur a apprécié l’IA de PostHog, alors qu’il n’aime généralement pas l’ajout d’IA à d’autres produits."
+    },
+    "rev:posthog:rep:fb[1].miss": {
+      "h": "bde89502ea6d",
+      "t": "Une personne a eu du mal à **trouver les outils dont elle avait besoin**. Une autre est passée à PostHog Cloud après avoir rencontré des difficultés avec la version installée sur ses propres serveurs."
+    },
+    "rev:posthog:rep:fb[1].q[0].text": {
+      "h": "8d3f75dd3325",
+      "t": "Nous l’utilisons dans une start-up à laquelle je participe (environ 5 000 utilisateurs actifs mensuels) et nous n’avons jamais rien payé. Cela me surprend toujours, car c’est un élément essentiel de notre activité."
+    },
+    "rev:posthog:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:posthog:rep:fb[1].q[1].text": {
+      "h": "624b9928ba01",
+      "t": "D’habitude, je n’aime pas qu’on ajoute de l’IA à tout, mais j’adore celle de PostHog."
+    },
+    "rev:posthog:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:posthog:rep:fb[1].q[2].text": {
+      "h": "8fac8d08a509",
+      "t": "La dernière fois que j’ai utilisé PH, je n’arrivais pas à trouver ce dont j’avais besoin. J’ai donc connecté le MCP et demandé à Claude de faire les changements à ma place."
+    },
+    "rev:posthog:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:posthog:rep:fb[1].q[3].text": {
+      "h": "cb63fdf0cc48",
+      "t": "Mon expérience avec la solution auto-hébergée (Posthog) a été vraiment mauvaise et nous avons dû passer à leur version dans le cloud."
+    },
+    "rev:posthog:rep:fb[1].q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:posthog:note:behavioral-cohorts": {
+      "h": "6037a0223dde",
+      "t": "Amplitude n’inclut pas les cohortes comportementales enregistrées dans son forfait gratuit. Le forfait Plus en inclut 20."
+    },
+    "rev:posthog:note:error-tracking": {
+      "h": "7345e9c30be6",
+      "t": "Amplitude affiche les erreurs dans un enregistrement et permet de les représenter dans un graphique. PostHog les regroupe aussi dans des problèmes que vous pouvez attribuer et résoudre."
+    },
+    "rev:posthog:note:source-code": {
+      "h": "47cc073dbfe0",
+      "t": "La majeure partie de PostHog est sous licence MIT. Ses fonctionnalités d’entreprise sont couvertes par une licence propriétaire distincte."
+    },
+    "rev:posthog:note:self-hosting": {
+      "h": "2dc3c87e31fe",
+      "t": "PostHog ne propose pas d’assistance payante pour votre propre installation et n’inclut pas certaines fonctionnalités, comme l’analyse par groupe et les abonnements aux tableaux de bord."
+    },
+    "orig:amplitude:plans": {
+      "h": "bd48281ab276",
+      "t": "Amplitude est **gratuit jusqu’à 2 million d’événements par mois**, avec 10,000 relectures de session, 10 graphiques enregistrés et un nombre illimité de membres d’équipe. L’offre Plus nécessite une carte et conserve la gratuité des 2 premiers millions d’événements. Pour 5 millions d’événements par mois, elle coûte $281 par mois, ou $225 par mois avec un paiement annuel. Les offres Growth et Enterprise sont proposées sur devis. Prix vérifiés en décembre 2026."
+    },
+    "orig:amplitude:guideLink": {
+      "h": "3e003fd8af8d",
+      "t": "Comparer les alternatives à Amplitude"
+    },
+    "orig:amplitude:ch[0].fit": {
+      "h": "6b54e26bb213",
+      "t": "pour un autre outil hébergé axé sur les questions produit"
+    },
+    "orig:amplitude:ch[1].fit": {
+      "h": "bd31ca516bb2",
+      "t": "pour des statistiques de site web sur votre propre serveur"
+    },
+    "orig:amplitude:ch[2].fit": {
+      "h": "648138eddaba",
+      "t": "pour des statistiques simples de site web sans cookies"
+    },
+    "orig:amplitude:st:posthog-funnels.heading": {
+      "h": "ce050cf9e470",
+      "t": "Pourquoi une conversion peut-elle disparaître d’un entonnoir ?"
+    },
+    "orig:amplitude:st:posthog-funnels.body": {
+      "h": "f29ab7a11f59",
+      "t": "Imaginons qu’une personne s’inscrive le vendredi et passe à une offre supérieure le samedi. **Un entonnoir PostHog qui s’arrête au vendredi ne prend pas en compte ce changement d’offre.** Prolongez la période jusqu’au samedi avant de comparer les totaux avec votre graphique Amplitude."
+    },
+    "orig:amplitude:st:posthog-funnels.img[0].alt": {
+      "h": "a9f5c4554728",
+      "t": "Illustration par Amplitude d’un entonnoir de conversion, de la page de bienvenue au passage à une offre supérieure."
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.s": {
+      "h": "88915e9462cc",
+      "t": "Nous n’avons pas testé le transfert des événements, graphiques et paramètres existants entre ces outils."
+    },
+    "gr:reviews/posthog:Amplitude:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Non testé"
+    },
+    "rev:posthog:note:event-charts": {
+      "h": "367b8654bfad",
+      "t": "Amplitude et PostHog montrent dans des graphiques la fréquence d’un événement au fil du temps et permettent de la ventiler selon une propriété. L’offre gratuite d’Amplitude permet d’enregistrer jusqu’à dix graphiques."
+    },
+    "rev:posthog:note:dashboards": {
+      "h": "2fb1bca3bbfa",
+      "t": "Amplitude et PostHog permettent de regrouper plusieurs graphiques sur une même page à partager avec vos collègues. Dans Amplitude, les liens publics pour les personnes sans compte nécessitent une offre Startups, Growth ou Enterprise."
+    },
+    "rev:posthog:note:conversion-funnels": {
+      "h": "381f1548a3c7",
+      "t": "Vérifiez que l’ordre des étapes et la période sont identiques avant de comparer les taux."
+    },
+    "rev:posthog:note:retention-windows": {
+      "h": "a282f23f707f",
+      "t": "Amplitude et PostHog proposent tous deux des graphiques de rétention."
+    },
+    "rev:posthog:note:export-data": {
+      "h": "9ccff5256072",
+      "t": "Amplitude et PostHog permettent d’exporter les données d’un graphique dans un fichier CSV."
+    },
+    "rev:posthog:note:user-paths": {
+      "h": "b648f4f336ae",
+      "t": "Amplitude appelle cette fonctionnalité Journeys. L’offre gratuite de PostHog propose des parcours de base. Les fonctionnalités avancées, comme le regroupement de pages similaires, nécessitent l’offre payante."
+    },
+    "rev:posthog:note:session-replay": {
+      "h": "896ce8b91572",
+      "t": "Aucune application ne peut rejouer une visite enregistrée avant l’activation de l’enregistrement."
+    },
+    "rev:posthog:note:feature-flags": {
+      "h": "e748f6df5688",
+      "t": "Amplitude et PostHog incluent des indicateurs de fonctionnalité dans leurs offres gratuites."
+    },
+    "rev:posthog:note:replay-masking": {
+      "h": "751eb493f03a",
+      "t": "PostHog et Amplitude masquent tous deux par défaut ce que les personnes saisissent dans les formulaires, tandis que d’autres textes de la page peuvent toujours apparaître."
+    },
+    "rev:posthog:note:user-activity": {
+      "h": "065220b7dd90",
+      "t": "Les deux permettent d’ouvrir le profil d’une personne et d’afficher ses événements. Amplitude les regroupe par session, du plus récent au plus ancien. PostHog permet aussi de les rechercher et de les filtrer."
+    },
+    "rev:posthog:perf": {
+      "h": "9a2cd42072f0",
+      "t": "PostHog Cloud a ouvert les rapports de tendances et de rétention en environ 1,8 seconde chacun. Amplitude a mis environ 3,3 secondes pour chacun. L'entonnoir en trois étapes a pris environ 1,5 seconde dans Amplitude et 1,8 seconde dans PostHog Cloud."
+    },
+    "hl:posthog[0].text": {
+      "h": "aeebf4557278",
+      "t": "Je peux lui poser une question produit, lui demander de trancher et découper les données, etc., et il fait un très bon travail pour passer au crible mes événements, faire des analyses, construire des tableaux de bord, etc."
+    },
+    "hl:posthog[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:posthog[1].text": {
+      "h": "cbb274e2300d",
+      "t": "J’adore PostHog (et l’utiliser dans presque tous nos actifs/produits web), mais c’est excessif pour la plupart des usages, surtout les petits projets/sites/apps personnels."
+    },
+    "hl:posthog[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:posthog[2].text": {
+      "h": "89c8e9fab6af",
+      "t": "Genre, les requêtes les plus simples peuvent prendre une douzaine de secondes environ. Aussi, je semble perdre beaucoup d’enregistrements d’écran pour du trafic qui ne ressemble pas à des bots."
+    },
+    "hl:posthog[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:posthog[3].text": {
+      "h": "888eb63e97ea",
+      "t": "J’ai récemment dû désactiver PostHog sur mon app, il collectait tellement d’informations inutiles que cela rendait mon app inutilisable de lenteur."
+    },
+    "hl:posthog[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:posthog:story:funnels.img[0].detail": {
+      "h": "dfc7cec91641",
+      "t": "Entonnoir de la page d’accueil à l’inscription (données d’exemple)"
+    },
+    "rev:posthog:slides[0].alt": {
+      "h": "e32d148db4ad",
+      "t": "Un tableau de bord PostHog avec les inscriptions hebdomadaires, les inscriptions par pays, un graphique d'activation et un tableau de rétention des nouveaux utilisateurs (données d'exemple)"
+    },
+    "rev:posthog:slides[0].caption": {
+      "h": "3507fcad4a93",
+      "t": "Tableau de bord des indicateurs clés (données d'exemple)."
+    },
+    "rev:posthog:win.alt": {
+      "h": "6f508b5e3d25",
+      "t": "Tableau de bord de la documentation HogFlix de PostHog avec des spectateurs actifs, les tendances de visionnage et un entonnoir d’essai gratuit (données d’exemple)"
+    },
+    "rev:posthog:win.caption": {
+      "h": "144ef691967f",
+      "t": "Tableau de bord de la documentation de PostHog (données d’exemple)."
+    },
+    "rev:posthog:story:funnels.clip.alt": {
+      "h": "64de09c79a2a",
+      "t": "PostHog sous Linux affiche un entonnoir d’inscription fictif. Sur 403 visiteurs de la page d’accueil, 42 ont atteint la page d’inscription et 21 se sont inscrits. Le graphique indique que 361 visiteurs ont abandonné à la première étape. Sélectionner cette étape ouvre une liste de visiteurs."
+    }
+  }
+}

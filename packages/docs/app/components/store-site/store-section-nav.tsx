@@ -10,7 +10,7 @@ const SLACK = 32;
 
 export type StoreSection = { id: string; label: string };
 
-function prefersReducedMotion() {
+export function prefersReducedMotion() {
   return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
@@ -34,6 +34,12 @@ function scrollToSection(id: string) {
     behavior: prefersReducedMotion() ? "auto" : "smooth",
     block: "start",
   });
+}
+
+export function highlightMod(id: string) {
+  const mod = document.getElementById(id);
+  mod?.setAttribute("data-highlighted", "true");
+  return () => mod?.removeAttribute("data-highlighted");
 }
 
 /**
@@ -90,12 +96,9 @@ export function StoreSectionNav({
   useEffect(() => {
     if (deepTab !== "mods" && !deepMod) return;
     const id = deepMod ? "mod-" + deepMod : "";
-    const mod = id ? document.getElementById(id) : null;
-    mod?.setAttribute("data-highlighted", "true");
-    scrollToSection(mod ? id : "mods");
-    return () => {
-      document.getElementById(id)?.removeAttribute("data-highlighted");
-    };
+    const clear = highlightMod(id);
+    scrollToSection(id && document.getElementById(id) ? id : "mods");
+    return clear;
   }, [deepTab, deepMod]);
 
   return (
@@ -115,7 +118,7 @@ export function StoreSectionNav({
               scrollToSection(id);
             }}
             className={
-              "cursor-pointer whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-medium no-underline transition-colors hover:no-underline " +
+              "cursor-pointer whitespace-nowrap rounded-[var(--b-radius)] px-4 py-1.5 text-sm font-medium no-underline transition-colors hover:no-underline " +
               (active === id
                 ? "bg-[var(--b-text-primary)] text-[var(--b-bg-page)]"
                 : "text-[var(--b-text-secondary)] hover:bg-[var(--b-bg-raised)] hover:text-[var(--b-text-primary)]")

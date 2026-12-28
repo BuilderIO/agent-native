@@ -55,6 +55,7 @@ import {
   createAgentKitProtocolVersionOffer,
   isInlineDataUrl,
   isPersistableAttachmentUrl,
+  persistableFilePart,
   MAX_AGENT_REQUEST_ATTACHMENTS,
   parseAgentEvent,
   parseAgentMessage,
@@ -68,6 +69,8 @@ import {
   classifyAgentEvent,
   createAgentThreadState,
   hasActiveAgentRuns,
+  readRunStartMessageId,
+  RUN_START_MESSAGE_ID_KEY,
   selectLatestAgentRun,
   reconcileFoldedAssistantClaims,
   reduceAgentEvent,
@@ -292,6 +295,148 @@ function metadataRecord(value: unknown): Record<string, unknown> | undefined {
   return value && typeof value === "object" && !Array.isArray(value)
     ? (value as Record<string, unknown>)
     : undefined;
+}
+
+export function continuationPromptsForRun(
+  thread: AgentThreadState,
+  runId: RunId,
+  source?: string,
+) {
+  const matchesSource = (message: AgentMessage) =>
+    source !== undefined &&
+    (message.id === source ||
+      metadataRecord(message.metadata?.custom)?.agentKitMessageId === source);
+  const prompts = thread.messages.filter((message) => {
+    if (message.role !== "user") return false;
+    const custom = metadataRecord(message.metadata?.custom);
+    return (
+      (custom?.submittedRunId ?? custom?.submittedTurnId) === runId ||
+      matchesSource(message)
+    );
+  });
+  const candidate = prompts.length === 1 ? prompts.at(0) : undefined;
+  const prompt =
+    candidate &&
+    metadataRecord(candidate.metadata?.custom)?.agentNativeRunNotStarted !==
+      true &&
+    (source === undefined || matchesSource(candidate))
+      ? candidate
+      : undefined;
+  return { prompt, candidates: prompts };
+}
+
+/** Undefined means the run or its source is ambiguous. Only report a missing
+ * attachment once the original prompt has been uniquely identified. */
+export function resolveLeaseLossContinuation(
+  thread: AgentThreadState,
+  runId: RunId,
+):
+  | { status: "ready"; files: FilePart[]; promptId: string }
+  | { status: "attachment-unavailable" }
+  | undefined {
+  const runs = Object.values(thread.runs);
+  const failed = runs.find((run) => run.id === runId);
+  if (failed?.status !== "failed") return undefined;
+  const startedAt = failed.startedAt;
+  if (
+    runs.some(
+      (other) =>
+        other.id !== runId &&
+        (!startedAt || !other.startedAt || other.startedAt >= startedAt),
+    )
+  )
+    return undefined;
+
+  // A successor shares the original message, whose submittedRunId remains
+  // the first run. Only the adapter's terminal association can link it to a
+  // later run. Never select the most recent user message by position.
+  if (failed.leaseLossSource === null) return undefined;
+  const source =
+    failed.leaseLossSource?.messageId ?? failed.continuationPromptId;
+  const { prompt } = continuationPromptsForRun(thread, runId, source);
+  if (!prompt) return undefined;
+  const custom = metadataRecord(prompt.metadata?.custom);
+  const submitted = custom?.submittedRunId ?? custom?.submittedTurnId;
+  if (submitted !== runId) {
+    if (
+      typeof submitted !== "string" ||
+      !runs.some((run) => run.id === submitted) ||
+      thread.messages
+        .slice(thread.messages.indexOf(prompt) + 1)
+        .some(
+          (message) =>
+            message.role === "user" &&
+            metadataRecord(message.metadata?.custom)
+              ?.agentNativeRunNotStarted !== true,
+        )
+    )
+      return undefined;
+  }
+  if (custom?.agentNativeRetryAttachmentsUnavailable === true)
+    return { status: "attachment-unavailable" };
+
+  const files: FilePart[] = [];
+  for (const part of prompt.parts) {
+    if (part.type !== "file") continue;
+    const stored = persistableFilePart(part);
+    if (
+      part.omitted ||
+      !part.name.trim() ||
+      metadataRecord(part)?.data !== undefined ||
+      (!stored.fileId && !isPersistableAttachmentUrl(stored.url)) ||
+      (part.url !== undefined && !isPersistableAttachmentUrl(part.url))
+    )
+      return { status: "attachment-unavailable" };
+    files.push(stored);
+  }
+  const images = custom?.agentNativeRetryRequestAttachments;
+  if (images !== undefined) {
+    if (!Array.isArray(images)) return { status: "attachment-unavailable" };
+    const originals = [...files];
+    const used = new Set<string>();
+    for (const image of images) {
+      const item = metadataRecord(image);
+      if (
+        item?.type !== "image" ||
+        item.data !== undefined ||
+        !isPersistableAttachmentUrl(item.url) ||
+        (item.referenceUrl !== undefined &&
+          !isPersistableAttachmentUrl(item.referenceUrl))
+      )
+        return { status: "attachment-unavailable" };
+      // The uploader retains the original URL in referenceUrl when it stores
+      // a resized request image separately. Match it to exactly one original.
+      const reference = item.referenceUrl ?? item.url;
+      const index = originals.findIndex((file) => file.url === reference);
+      const file = originals.at(index);
+      if (
+        index < 0 ||
+        !file ||
+        file.name !== item.name ||
+        originals.some((other, i) => i !== index && other.url === reference) ||
+        used.has(reference)
+      )
+        return { status: "attachment-unavailable" };
+      used.add(reference);
+      if (item.url !== reference) {
+        const mediaType = item.contentType ?? file.mediaType;
+        if (
+          typeof mediaType !== "string" ||
+          !/^image\/[a-z0-9.+-]+$/i.test(mediaType)
+        )
+          return { status: "attachment-unavailable" };
+        // A provider fileId identifies the original upload. Only the image
+        // URL identifies the optimized bytes sent to the model.
+        files[index] = {
+          type: "file",
+          name: file.name,
+          mediaType,
+          url: item.url,
+        };
+      }
+    }
+  }
+  return { status: "ready", files, promptId: prompt.id };
 }
 
 function selectedEngineForDispatch(input: {
@@ -4563,7 +4708,10 @@ export class AgentKitClient implements AgentKitController {
     // gate as a new prompt. Automatic run continuations use the transport path.
     const continueRun = this.transport.continueRun;
     if (!continueRun) throw new AgentKitOperationError("run continuation");
-    const attachments = this.continuationAttachments(threadId, runId);
+    const { files: attachments, promptId } = this.continuationInput(
+      threadId,
+      runId,
+    );
     const result = await this.invokeRequest(
       this.createRequestContext(context),
       (request) =>
@@ -4573,7 +4721,11 @@ export class AgentKitClient implements AgentKitController {
         ),
     );
     this.assertActive();
-    this.markRunStarted(threadId, result.runId);
+    this.markRunStarted(
+      threadId,
+      result.runId,
+      readRunStartMessageId(promptId),
+    );
     this.trackConsumer(
       threadId,
       result.runId,
@@ -4586,26 +4738,54 @@ export class AgentKitClient implements AgentKitController {
    * that no longer holds that turn in memory (a reload, another tab) would
    * otherwise continue without the images the user asked about.
    */
-  private continuationAttachments(
+  private continuationInput(
     threadId: ThreadId,
     runId: RunId,
-  ): FilePart[] {
+  ): { files: FilePart[]; promptId?: string } {
     const thread = this.getThread(threadId);
-    const submittedId = this.submittedUserMessages.get(
-      this.runKey(threadId, runId),
+    const run = this.findRun(threadId, runId);
+    if (run?.error?.code === "aborted_execution_lease_lost") {
+      const continuation = resolveLeaseLossContinuation(thread, runId);
+      if (continuation?.status !== "ready")
+        throw new AgentKitOperationError(
+          "continuation without the original prompt and files",
+        );
+      return continuation;
+    }
+    const source =
+      this.submittedUserMessages.get(this.runKey(threadId, runId)) ??
+      run?.continuationPromptId;
+    const { prompt, candidates } = continuationPromptsForRun(
+      thread,
+      runId,
+      source,
     );
-    const message =
-      (submittedId &&
-        thread.messages.find((candidate) => candidate.id === submittedId)) ||
-      [...thread.messages].reverse().find(({ role }) => role === "user");
-    return (
-      message?.parts.filter(
+    if (!prompt) {
+      if (
+        candidates.some((candidate) => {
+          const custom = metadataRecord(candidate.metadata?.custom);
+          return (
+            candidate.parts.some((part) => part.type === "file") ||
+            custom?.agentNativeRetryAttachmentsUnavailable === true ||
+            custom?.agentNativeRetryRequestAttachments !== undefined
+          );
+        })
+      ) {
+        throw new AgentKitOperationError(
+          "continuation without the original prompt and files",
+        );
+      }
+      return { files: [] };
+    }
+    return {
+      promptId: prompt.id,
+      files: prompt.parts.filter(
         (part): part is FilePart =>
           part.type === "file" &&
           !part.omitted &&
           (part.fileId !== undefined || isPersistableAttachmentUrl(part.url)),
-      ) ?? []
-    );
+      ),
+    };
   }
 
   public supportsQueuedMessageReordering(): boolean {
@@ -5279,10 +5459,21 @@ export class AgentKitClient implements AgentKitController {
         (message) => !this.queuedMessageReservations.has(message.id),
       ),
       events: thread.events,
-      runs: Object.values(thread.runs).map((run) => ({
-        ...run,
-        threadId,
-      })),
+      runs: Object.values(thread.runs).map(
+        ({
+          continuationPromptId,
+          leaseLossSource: _leaseLossSource,
+          ...run
+        }) => ({
+          ...run,
+          threadId,
+          ...(continuationPromptId === undefined
+            ? {}
+            : {
+                metadata: { [RUN_START_MESSAGE_ID_KEY]: continuationPromptId },
+              }),
+        }),
+      ),
       activeRunIds: thread.activeRunIds,
       suggestions: thread.suggestions,
       activities: Object.values(thread.activities),
@@ -5557,9 +5748,40 @@ export class AgentKitClient implements AgentKitController {
     terminalEvent: AgentEvent,
     options: { projectionAlreadyCaughtUp?: boolean } = {},
   ): Promise<void> {
-    this.submittedUserMessages.delete(
-      this.runKey(threadId, terminalEvent.runId),
-    );
+    const key = this.runKey(threadId, terminalEvent.runId);
+    const current = this.getThread(threadId);
+    const submittedId =
+      this.submittedUserMessages.get(key) ??
+      current.runs[terminalEvent.runId]?.leaseLossSource?.messageId;
+    if (submittedId) {
+      const candidates = current.messages.filter((message) => {
+        const custom = metadataRecord(message.metadata?.custom);
+        return (
+          message.role === "user" &&
+          (message.id === submittedId ||
+            custom?.agentKitMessageId === submittedId)
+        );
+      });
+      const messages = current.messages.map((message) => {
+        if (candidates.length !== 1 || message !== candidates.at(0))
+          return message;
+        const custom = metadataRecord(message.metadata?.custom);
+        if (
+          custom?.submittedRunId !== undefined ||
+          custom?.agentNativeRunNotStarted === true
+        )
+          return message;
+        return {
+          ...message,
+          metadata: {
+            ...message.metadata,
+            custom: { ...custom, submittedRunId: terminalEvent.runId },
+          },
+        };
+      });
+      this.setThread(threadId, { ...current, messages });
+    }
+    this.submittedUserMessages.delete(key);
     const snapshotPersistence = this.persistThreadSnapshotToTransport(threadId);
     const completed =
       terminalEvent.type === "run.completed" ||
@@ -6215,7 +6437,16 @@ export class AgentKitClient implements AgentKitController {
     const approvalRunIds =
       snapshot.approvals === undefined
         ? hydrated.approvalRunIds
-        : snapshotApprovalRunIds;
+        : Object.fromEntries(
+            Object.keys(snapshotApprovals).flatMap((approvalId) => {
+              if (Object.hasOwn(snapshotApprovalRunIds, approvalId)) {
+                return [[approvalId, snapshotApprovalRunIds[approvalId]]];
+              }
+              if (!Object.hasOwn(hydrated.approvalRunIds, approvalId))
+                return [];
+              return [[approvalId, hydrated.approvalRunIds[approvalId]]];
+            }),
+          );
     const mergedRuns = this.mergeRuns(hydrated.runs, runs);
     for (const runId of eventProjectionRunIds) {
       const eventRun = hydrated.runs[runId];
@@ -6739,6 +6970,12 @@ export class AgentKitClient implements AgentKitController {
         messageId !== undefined &&
         (activeMessageId === undefined || activeMessageId === messageId),
     );
+    const continuationPromptId =
+      preferred.continuationPromptId ?? fallback.continuationPromptId;
+    const leaseLossSource =
+      preferred.leaseLossSource === undefined
+        ? fallback.leaseLossSource
+        : preferred.leaseLossSource;
     return {
       ...preferred,
       lastSequence,
@@ -6746,6 +6983,8 @@ export class AgentKitClient implements AgentKitController {
       completedAt: preferred.completedAt ?? fallback.completedAt,
       activeMessageId,
       inheritedMessageId,
+      ...(continuationPromptId === undefined ? {} : { continuationPromptId }),
+      ...(leaseLossSource === undefined ? {} : { leaseLossSource }),
     };
   }
 
@@ -7162,7 +7401,11 @@ export class AgentKitClient implements AgentKitController {
     this.scheduleQueuePromotionIfIdle(threadId);
   }
 
-  private markRunStarted(threadId: ThreadId, runId: RunId): void {
+  private markRunStarted(
+    threadId: ThreadId,
+    runId: RunId,
+    continuationPromptId?: string,
+  ): void {
     const thread = this.getThread(threadId);
     const run = thread.runs[runId] ?? this.runState(runId);
     if (this.isTerminalStatus(run.status)) return;
@@ -7171,7 +7414,13 @@ export class AgentKitClient implements AgentKitController {
       ...thread,
       runs: {
         ...thread.runs,
-        [runId]: { ...run, status: "running" },
+        [runId]: {
+          ...run,
+          status: "running",
+          ...(continuationPromptId === undefined
+            ? {}
+            : { continuationPromptId }),
+        },
       },
       activeRunIds,
       suggestions: [],
@@ -7205,6 +7454,9 @@ export class AgentKitClient implements AgentKitController {
   }
 
   private runState(runId: RunId, run?: AgentRunSnapshot | null) {
+    const continuationPromptId = readRunStartMessageId(
+      run?.metadata?.[RUN_START_MESSAGE_ID_KEY],
+    );
     return {
       id: runId,
       status: run?.status ?? ("running" as const),
@@ -7215,6 +7467,7 @@ export class AgentKitClient implements AgentKitController {
       error: run?.error,
       activeMessageId: run?.activeMessageId,
       inheritedMessageId: run?.inheritedMessageId,
+      ...(continuationPromptId === undefined ? {} : { continuationPromptId }),
     };
   }
 

@@ -1,7 +1,11 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { LLM_MISSING_CREDENTIALS_MESSAGE } from "../agent/engine/credential-errors.js";
-import { mergeThreadDataForClientSave } from "../agent/thread-data-builder.js";
+import {
+  buildAssistantMessage,
+  mergeThreadDataForClientSave,
+} from "../agent/thread-data-builder.js";
+import type { RunEvent } from "../agent/types.js";
 import { RUN_NO_PROGRESS_HARD_TIMEOUT_MS } from "../app-config/run-lifecycle-invariants.js";
 import { getBrowserTabId } from "./browser-tab-id.js";
 import { subscribeChatFirstOpenApp } from "./chat-first-state.js";
@@ -4151,6 +4155,144 @@ describe("SSE event processor error classification", () => {
           result: "1",
         }),
         { type: "text", text: "Step 2: corrected answer." },
+      ],
+    });
+  });
+
+  it("keeps model order when parallel same-name calls start and finish in reverse", async () => {
+    const results = await drain(
+      readSSEStream(
+        eventStream([
+          { type: "tool_input_start", tool: "query", id: "first" },
+          { type: "tool_input_start", tool: "query", id: "second" },
+          { type: "text", text: "Narration." },
+          {
+            type: "tool_start",
+            tool: "query",
+            id: "second",
+            input: { sql: "select 2" },
+          },
+          {
+            type: "tool_start",
+            tool: "query",
+            id: "first",
+            input: { sql: "select 1" },
+          },
+          { type: "tool_done", tool: "query", id: "second", result: "2" },
+          { type: "tool_done", tool: "query", id: "first", result: "1" },
+          { type: "text", text: "Discard." },
+          { type: "clear" },
+          { type: "text", text: "Complete." },
+          { type: "done" },
+        ]),
+        [],
+        { value: 0 },
+      ),
+    );
+    expect(results.at(-1)).toEqual({
+      content: [
+        { type: "text", text: "Narration." },
+        expect.objectContaining({ toolCallId: "first", result: "1" }),
+        expect.objectContaining({ toolCallId: "second", result: "2" }),
+        { type: "text", text: "Complete." },
+      ],
+    });
+  });
+
+  it.each([false, true])(
+    "keeps interleaved reasoning and narration in live and restored tool order (allText=%s)",
+    async (allText) => {
+      const events: RunEvent["event"][] = [
+        { type: "tool_input_start", tool: "query", id: "first" },
+        { type: "thinking", text: "Checking." },
+        { type: "text", text: "Narration." },
+        { type: "tool_input_start", tool: "query", id: "second" },
+        { type: "thinking", text: "Comparing." },
+        { type: "text", text: "More context." },
+        {
+          type: "tool_start",
+          tool: "query",
+          id: "first",
+          input: { sql: "select 1" },
+        },
+        {
+          type: "tool_start",
+          tool: "query",
+          id: "second",
+          input: { sql: "select 2" },
+        },
+        { type: "tool_done", tool: "query", id: "second", result: "2" },
+        { type: "tool_done", tool: "query", id: "first", result: "1" },
+        { type: "thinking", text: "Unfinished." },
+        { type: "text", text: "Discard." },
+        { type: "clear", allText },
+        { type: "text", text: "Complete." },
+      ];
+      const live = await drain(
+        readSSEStream(eventStream([...events, { type: "done" }]), [], {
+          value: 0,
+        }),
+      );
+      const restored = buildAssistantMessage(
+        events.map((event, seq) => ({ event, seq })),
+        "run-order",
+      );
+      const expected = [
+        ...(allText
+          ? []
+          : [
+              { type: "reasoning", text: "Checking." },
+              { type: "text", text: "Narration." },
+              { type: "reasoning", text: "Comparing." },
+              { type: "text", text: "More context." },
+            ]),
+        expect.objectContaining({
+          type: "tool-call",
+          toolCallId: "first",
+          result: "1",
+        }),
+        expect.objectContaining({
+          type: "tool-call",
+          toolCallId: "second",
+          result: "2",
+        }),
+        { type: "text", text: "Complete." },
+      ];
+      expect(live.at(-1)).toEqual({ content: expected });
+      expect(restored?.content).toEqual(expected);
+    },
+  );
+
+  it("keeps streamed narration before a completed tool across a normal clear", async () => {
+    const results = await drain(
+      readSSEStream(
+        eventStream([
+          { type: "tool_input_start", tool: "query", id: "query-1" },
+          { type: "text", text: "Narration." },
+          {
+            type: "tool_start",
+            tool: "query",
+            id: "query-1",
+            input: { sql: "select 1" },
+          },
+          { type: "tool_done", tool: "query", id: "query-1", result: "1" },
+          { type: "clear" },
+          { type: "text", text: "Complete." },
+          { type: "done" },
+        ]),
+        [],
+        { value: 0 },
+      ),
+    );
+    expect(results.at(-1)).toEqual({
+      content: [
+        { type: "text", text: "Narration." },
+        expect.objectContaining({
+          type: "tool-call",
+          toolName: "query",
+          result: "1",
+        }),
+        { type: "text", text: "Complete." },
       ],
     });
   });

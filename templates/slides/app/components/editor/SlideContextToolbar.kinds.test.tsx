@@ -5,14 +5,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
 
-import type { SlideStyleSnapshot } from "./slide-style";
-import { SlideContextToolbar } from "./SlideContextToolbar";
-
 const hostChat = vi.hoisted(() => ({ value: null as string | null }));
-
-vi.mock("@agent-native/core/client/host-chat", () => ({
+vi.mock("@agent-native/core/client/host-chat", async (importOriginal) => ({
+  ...(await importOriginal<
+    typeof import("@agent-native/core/client/host-chat")
+  >()),
   useHostChat: () => hostChat.value,
 }));
+
+import type { SlideStyleSnapshot } from "./slide-style";
+import { SlideContextToolbar } from "./SlideContextToolbar";
 
 function snapshot(
   overrides: Partial<SlideStyleSnapshot> = {},
@@ -74,7 +76,6 @@ describe("contextual toolbar kinds", () => {
     hostChat.value = null;
     cleanup();
   });
-
   it("shows the insert cluster and no agent button when nothing is selected", () => {
     renderToolbar({ leading: <button type="button">Insert</button> });
     expect(screen.getByRole("button", { name: "Insert" })).toBeTruthy();

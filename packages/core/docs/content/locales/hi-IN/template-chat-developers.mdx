@@ -171,14 +171,6 @@ Auth Better Auth पर चलता है: लॉगिन, साइनअप
       note: "/observability: एजेंट ट्रेसेस, कॉस्ट, evals, और फ़ीडबैक",
     },
     {
-      path: "app/routes/extensions._index.tsx",
-      note: "/extensions: /settings/extensions पर रीडायरेक्ट करता है, जो तभी मौजूद है जब Extensions चालू हों",
-    },
-    {
-      path: "app/routes/extensions.$id.tsx",
-      note: "/extensions/:id (और /extensions/:id/:slug): एक सेव किया हुआ extension चलाता है",
-    },
-    {
       path: "app/components/chat/ChatRouteContent.tsx",
       note: "पूरे पेज की चैट सतह। empty state, composer, और message स्लॉट्स यहां एडिट करें",
     },
@@ -201,14 +193,6 @@ Auth Better Auth पर चलता है: लॉगिन, साइनअप
 टेम्पलेट को मिलता है। यह हर एजेंट रन के लिए ट्रेसेस, कॉस्ट, evals, और फ़ीडबैक दिखाता है,
 जिसकी गणना आपके अपने डेटाबेस में पहले से मौजूद डेटा से होती है। [Agent
 Observability](/docs/observability) देखें।
-
-**एक्सटेंशन** sandboxed Alpine.js मिनी-ऐप्स हैं। चैट उन्हें देखने और चलाने वाले रूट्स
-(`/extensions/:id`) माउंट करती है और `/extensions` को `/settings/extensions` पर रीडायरेक्ट
-करती है। चैट एक्सटेंशन को दो जगह बंद रखती है। Settings पेज तभी दिखता है जब
-`app/routes/settings.tsx` `useAgentSettingsTabs()` को `extensionTools: true` पास करे।
-एजेंट एक्सटेंशन तभी बना सकता है जब `server/plugins/agent-chat.ts` में
-`frameworkTools.extensions` चालू हो। ये क्या कर सकते हैं और क्या नहीं, यह जानने के लिए
-[Extensions](/docs/extensions) देखें।
 
 ## इसे कस्टमाइज़ करना {#customizing}
 
@@ -642,5 +626,4 @@ the organization when one is active and private to its creator otherwise.
 - [**Native Chat UI**](/docs/native-chat-ui): चैट सतह के प्रिमिटिव्स और रनटाइम विकल्प
 - [**Database**](/docs/server-database): PostgreSQL कनेक्ट करना और फ़्रेमवर्क का डेटा मॉडल
 - [**Agent Observability**](/docs/observability): डैशबोर्ड क्या ट्रैक करता है और कैसे
-- [**Extensions**](/docs/extensions): टेम्पलेट के अंदर मिनी-ऐप्स बनाना
 - [**प्रमाणीकरण**](/docs/authentication): सेशन, organizations, और प्रोटेक्टेड रूट्स

@@ -1,15 +1,11 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
-  runPipeline: "current" as "current" | "resolved",
   calls: [] as string[],
   resolveRunContext: vi.fn(),
   handler: vi.fn(),
 }));
 
-vi.mock("../app-config/index.js", () => ({
-  getAppConfig: () => ({ agent: { runPipeline: mocks.runPipeline } }),
-}));
 vi.mock("./run-context.js", () => ({
   resolveRunContext: mocks.resolveRunContext,
 }));
@@ -38,9 +34,7 @@ beforeEach(() => {
 });
 
 describe("createChatRunHandler", () => {
-  it("resolves the run context before the handler on the resolved pipeline", async () => {
-    mocks.runPipeline = "resolved";
-
+  it("resolves the run context before the handler", async () => {
     await expect(callHandler()).resolves.toBe("reply");
 
     expect(mocks.calls).toEqual(["resolve", "handler"]);
@@ -48,16 +42,8 @@ describe("createChatRunHandler", () => {
     expect(mocks.handler).toHaveBeenCalledWith(event);
   });
 
-  it("goes straight to the handler on the current pipeline", async () => {
-    mocks.runPipeline = "current";
-
-    await expect(callHandler()).resolves.toBe("reply");
-
-    expect(mocks.calls).toEqual(["handler"]);
-  });
-
+  // oracle-change: the handler no longer skips the resolve step on any pipeline, so the test that it did is gone.
   it("fails the request when the run context cannot load", async () => {
-    mocks.runPipeline = "resolved";
     mocks.resolveRunContext.mockRejectedValueOnce(new Error("db down"));
 
     await expect(callHandler()).rejects.toThrow("db down");

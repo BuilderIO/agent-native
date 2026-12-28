@@ -5,6 +5,7 @@ import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+import { chromium } from "@playwright/test";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
 import { readDesignEditorSource } from "./read-design-editor-source";
@@ -12,7 +13,6 @@ import { readDesignEditorSource } from "./read-design-editor-source";
 const requireFromDesign = createRequire(
   path.resolve(process.cwd(), "package.json"),
 );
-const { chromium } = requireFromDesign("@playwright/test");
 const { transformSync } = requireFromDesign("esbuild");
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const SOURCE_OVERRIDE = process.env.SPACE_DESIGN_EDITOR_SOURCE;

@@ -105,7 +105,7 @@ export default defineEventHandler((event) => {
 
 ## 인증 미들웨어 {#auth-middleware}
 
-모든 에이전트 기반 앱은 `server/middleware/auth.ts`를 기본으로 갖추고 있습니다. 이 파일은 공개 페이지 라우트와, 그렇지 않으면 프레임워크의 내장 인증을 우회할 수 있는 커스텀 `/api/*` 라우트를 포함한 모든 라우트에 대해 인증을 강제합니다.
+모든 Agent-Native 앱은 `server/middleware/auth.ts`를 기본으로 갖추고 있습니다. 이 파일은 공개 페이지 라우트와, 그렇지 않으면 프레임워크의 내장 인증을 우회할 수 있는 커스텀 `/api/*` 라우트를 포함한 모든 라우트에 대해 인증을 강제합니다.
 
 ### 인증 가드 {#auth-guard}
 

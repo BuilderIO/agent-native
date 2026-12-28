@@ -1,0 +1,840 @@
+{
+  "units": {
+    "alt:powerpoint:lead": {
+      "h": "967c7b2b3ad6",
+      "t": "जब आप किसी दूसरे ऐप से अपनी अगली प्रस्तुति देते हैं, तो **आपकी पुरानी PowerPoint स्लाइड्स के वीडियो और ऐनिमेशन का क्या होता है**?"
+    },
+    "alt:powerpoint:overview": {
+      "h": "94adb8b896df",
+      "t": "DeckCraft PowerPoint फ़ाइलें खोलता और सहेजता है। इसमें टैब, थंबनेल और स्पीकर नोट्स वहीं दिखते हैं जहाँ PowerPoint इस्तेमाल करने वाले उन्हें देखने की उम्मीद करते हैं। नई प्रस्तुति के लिए Open Slide अच्छा विकल्प है, खासकर अगर आप पहले से Claude Code या Codex इस्तेमाल करते हैं। **Google Slides में टीम ब्राउज़र पर साथ मिलकर संपादन कर सकती है और PowerPoint फ़ाइल वापस पा सकती है।**"
+    },
+    "alt:powerpoint:orig.intro": {
+      "h": "20665b408c52",
+      "t": "PowerPoint स्लाइड लिखने, सजाने और प्रस्तुत करने के लिए Microsoft का ऐप है। **वीडियो या जटिल एनिमेशन वाली प्रस्तुतियों के लिए इसे इस्तेमाल करते रहें।**"
+    },
+    "alt:powerpoint:orig.slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "PowerPoint for Mac में NASA वार्ता की आकाशगंगा स्लाइड, ऊपर रिबन, बाईं ओर थंबनेल और नीचे नोट्स।"
+    },
+    "alt:powerpoint:orig.slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "PowerPoint for Mac में NASA वार्ता का कवर।"
+    },
+    "alt:powerpoint:orig.slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "PowerPoint for Mac में चुनी गई आकाशगंगा स्लाइड का शीर्षक, रिबन में दिखता उसका फ़ॉन्ट।"
+    },
+    "alt:powerpoint:orig.slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "PowerPoint for Mac में ग्रिड के रूप में NASA डेक की सभी 31 स्लाइडें।"
+    },
+    "alt:powerpoint:orig.slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "PowerPoint for Mac में Transitions टैब, आकाशगंगा स्लाइड के लिए चुना गया Fade।"
+    },
+    "alt:powerpoint:orig.rev.intro": {
+      "h": "90c0e4f5c0aa",
+      "t": "जब क्लाइंट को वीडियो, चार्ट या जटिल एनिमेशन वाली प्रस्तुति में आगे भी बदलाव करने हों, तो PowerPoint सबसे सुरक्षित विकल्प है।"
+    },
+    "alt:powerpoint:orig.rev.good[0]": {
+      "h": "cf4fb97b95c4",
+      "t": "**यह तेज़ डायग्राम टूल के रूप में भी काम करता है।** एक उपयोगकर्ता बिना दूसरा ऐप खोले स्लाइड पर ही व्यावसायिक और तकनीकी डायग्राम बनाता है।"
+    },
+    "alt:powerpoint:orig.rev.good[1]": {
+      "h": "884360e71302",
+      "t": "**शोध वार्ताएँ इसका घरेलू मैदान हैं।** वर्षों से कंप्यूटर विज़न लैब में काम करने वाला एक व्यक्ति इसे शोध प्रस्तुतियों के लिए सबसे अच्छा टूल कहता है।"
+    },
+    "alt:powerpoint:orig.rev.bad[0]": {
+      "h": "a356271795cb",
+      "t": "**कुछ सेटिंग्स खोजनी पड़ती हैं।** एक उपयोगकर्ता टेबल में टेक्स्ट के आसपास की जगह जैसे विकल्पों के लिए तीन-चार जगहें जाँचने का वर्णन करता है।"
+    },
+    "alt:powerpoint:orig.rev.bad[1]": {
+      "h": "5e148151b078",
+      "t": "**Copilot की स्लाइडों को हाथ से ठीक करना पड़ता है।** एक उपयोगकर्ता को बेतरतीब बुलेट्स और स्क्रीन से बाहर जाती स्लाइड के हिस्से मिले।"
+    },
+    "alt:powerpoint:orig.rev.q[0].text": {
+      "h": "b4d1ae3f1a71",
+      "t": "MS PowerPoint वार्ताओं और कक्षाओं के लिए स्लाइडें बनाने के लिए सबसे अच्छा है। Keynote और Impress भी गंभीरता से इस्तेमाल किए।"
+    },
+    "alt:powerpoint:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:powerpoint:orig.rev.q[1].text": {
+      "h": "4569bf0f9e71",
+      "t": "कभी-कभी मैं किसी अस्पष्ट विकल्प (जैसे टेबल पैडिंग) के लिए इनमें से 3 या 4 जगहों में खोजता रहता हूँ।"
+    },
+    "alt:powerpoint:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:powerpoint:orig.rev.q[2].text": {
+      "h": "836a6f85eb24",
+      "t": "बुलेट पॉइंट संरेखण से बाहर थे, और कई चीज़ें बस स्क्रीन से बाहर चली गईं।"
+    },
+    "alt:powerpoint:orig.rev.q[2].source": {
+      "h": "f7b5c1db13a2",
+      "t": "Hacker News, 2025, Copilot द्वारा बनाई गई स्लाइडों पर"
+    },
+    "alt:powerpoint:orig.rev.link": {
+      "h": "fdca6f3587c0",
+      "t": "Microsoft PowerPoint पर जाएँ"
+    },
+    "alt:powerpoint:orig.rev.qa[0].q": {
+      "h": "4538c27f22e5",
+      "t": "मैं अपनी सभी स्लाइड एक साथ कैसे देख सकता हूँ?"
+    },
+    "alt:powerpoint:orig.rev.qa[0].a": {
+      "h": "1c7273d68a86",
+      "t": "**Slide Sorter इस्तेमाल करें।** यह पूरे डेक को ग्रिड में रखता है ताकि आप वार्ता को पलटे बिना क्रम जाँच सकें।"
+    },
+    "alt:powerpoint:orig.rev.qa[0].sources[0]": {
+      "h": "1211fee59248",
+      "t": "PowerPoint for Mac में Slide Sorter का हमारा स्क्रीनशॉट"
+    },
+    "alt:powerpoint:app:deckcraft.intro": {
+      "h": "77edb868ec59",
+      "t": "**DeckCraft PowerPoint फ़ाइलें खोलता और सहेजता है**, और इसमें टैब, थंबनेल और स्पीकर नोट्स वहीं दिखते हैं जहाँ PowerPoint इस्तेमाल करने वाले उन्हें देखने की उम्मीद करते हैं।"
+    },
+    "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft में NASA स्लाइड पर चयनित एक टेक्स्ट बॉक्स।"
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft एक यात्रा स्लाइडशो पर खुला है, बाईं ओर थंबनेल और बीच में शीर्षक स्लाइड के साथ।"
+    },
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
+      "h": "4ffa4094d973",
+      "t": "DeckCraft में NASA की कवर स्लाइड।"
+    },
+    "alt:powerpoint:app:deckcraft.slides[3].alt": {
+      "h": "f443db4604c4",
+      "t": "DeckCraft में थंबनेल के ग्रिड के रूप में NASA डेक।"
+    },
+    "alt:powerpoint:app:deckcraft.slides[4].alt": {
+      "h": "f2a76993e3df",
+      "t": "NASA स्लाइड के ऊपर DeckCraft में Transitions टैब।"
+    },
+    "alt:powerpoint:app:deckcraft.slides[5].alt": {
+      "h": "5521cf026345",
+      "t": "DeckCraft की पहले से शामिल Northern Lights प्रस्तुति में एक आकृति खींचना।"
+    },
+    "alt:powerpoint:app:deckcraft.slides[5].clip.alt": {
+      "h": "5521cf026345",
+      "t": "DeckCraft की पहले से शामिल Northern Lights प्रस्तुति में एक आकृति खींचना।"
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].alt": {
+      "h": "24e3987ce150",
+      "t": "DeckCraft में बनाई गई Harbor Trip प्रस्तुति पर Fade ट्रांज़िशन लगाना।"
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
+      "h": "24e3987ce150",
+      "t": "DeckCraft में बनाई गई Harbor Trip प्रस्तुति पर Fade ट्रांज़िशन लगाना।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.intro": {
+      "h": "a217481367ab",
+      "t": "DeckCraft PowerPoint की विंडो के सबसे करीब मुफ़्त विकल्प है, हालाँकि Get से इंस्टॉल होने वाला वेब संस्करण आपके कंप्यूटर के फ़ॉन्ट इस्तेमाल नहीं कर सकता, और यहाँ की तस्वीरें Mac ऐप दिखाती हैं।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[0]": {
+      "h": "1cbe9dd3611c",
+      "t": "**PowerPoint इस्तेमाल करने वाले तुरंत शुरुआत कर सकते हैं।** स्लाइड पर किसी शीर्षक को संपादित करने के लिए उस पर क्लिक करें। आपके नोट्स उसके नीचे दिखेंगे।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[1]": {
+      "h": "efd0b2c46ab1",
+      "t": "**प्रस्तुति का क्रम बदलना तेज़ है।** स्लाइड सॉर्टर खोलें और स्लाइड को खींचकर नई जगह पर छोड़ें।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[0]": {
+      "h": "2f1596fbcca9",
+      "t": "**शो ही कमज़ोर जगह है।** लोगों ने रिपोर्ट किया है कि वीडियो शुरू नहीं होता, स्पेस बार स्लाइडों को आगे बढ़ाना बंद कर देता है, और निजी नोट्स साझा स्क्रीन पर दिख जाते हैं। जिस कंप्यूटर से आप प्रस्तुति देंगे, उसी पर रिहर्सल करें।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[1]": {
+      "h": "213488e6540e",
+      "t": "**वेब एडिटर में टेक्स्ट और प्रतीक हट सकते हैं।** हमारी जांच में, कुछ टेक्स्ट एक अतिरिक्त लाइन पर लिपट गया और कुछ प्रतीक खाली बॉक्स के रूप में दिखे।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "और यह pptx फ़ाइलें खोलने में बहुत बेहतर है…"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, DeckCraft की तुलना LibreOffice और OnlyOffice से"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "ट्रांज़िशन अटके हुए, धीमे और उम्मीद से कम तरल लगते हैं।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].text": {
+      "h": "47824299be04",
+      "t": "मैं अपने विश्वविद्यालय के लेक्चरर की प्रस्तुति दिखाना चाहता था, लेकिन वह DeckCraft में ठीक से नहीं दिखती, जबकि MS Powerpoint में बिल्कुल ठीक है।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
+      "h": "18be10b366af",
+      "t": "क्या मेरे PowerPoint डेक DeckCraft में वैसे ही दिखेंगे?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].a": {
+      "h": "c33d7d2307d2",
+      "t": "**वेब संस्करण आपके कंप्यूटर के फ़ॉन्ट इस्तेमाल नहीं कर सकता।** अगर हेडिंग लंबे न रहे, तो मूल फ़ॉन्ट इंस्टॉल करके डेस्कटॉप ऐप आज़माएं।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "66914afce769",
+      "t": "लेक्चरर की स्लाइडों के बारे में एक बग रिपोर्ट"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft के दस्तावेज़"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].q": {
+      "h": "169f1d990842",
+      "t": "क्या मेरे PowerPoint एनिमेशन DeckCraft में चलेंगे?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].a": {
+      "h": "c5847235360c",
+      "t": "**यह असर पर निर्भर करता है।** DeckCraft के दस्तावेज़ में 64 एनिमेशन असर सूचीबद्ध हैं। मुख्य दिन से पहले चरणों में बनने वाली हर स्लाइड को क्लिक करके देखें।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft की कमियों पर"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].q": {
+      "h": "1c72abafe87b",
+      "t": "क्या DeckCraft पुरानी .ppt फ़ाइलें खोल सकता है?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].a": {
+      "h": "d75b36e48b14",
+      "t": "**हाँ, लेकिन उनमें बहुत कुछ खो जाता है।** एनिमेशन, ध्वनि और वीडियो हटा दिए जाते हैं, और टेबल व चार्ट सामान्य रूप से संपादित नहीं हो सकते। यदि हो सके, तो पहले उन्हें PowerPoint में PPTX के रूप में सहेजें।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft की कमियों पर"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].q": {
+      "h": "4b557525846a",
+      "t": "क्या मैं DeckCraft डेक को वीडियो में बदल सकता हूँ?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].a": {
+      "h": "1cf1e5e9ee63",
+      "t": "**नहीं, सामान्य वीडियो फ़ाइल के रूप में नहीं।** यह ट्रांज़िशन के बिना, हर स्लाइड पर एक तस्वीर के साथ एनिमेटेड GIF सहेजता है। असली वीडियो के लिए, प्रस्तुति देते समय अपनी स्क्रीन रिकॉर्ड करें।"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft की कमियों पर"
+    },
+    "alt:powerpoint:app:openslide.intro": {
+      "h": "82db73c6f049",
+      "t": "Open Slide मुफ़्त है और नई प्रस्तुतियों के लिए अच्छा है। Agent-Native में हाथ से संपादन करें या **AI से मसौदा बनवाने के लिए टर्मिनल संस्करण इस्तेमाल करें**।"
+    },
+    "alt:powerpoint:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "बनावटी Product Launch Brief डेक के साथ Open Slide। स्लाइड दो पर क्लिक करने से ट्रैक्शन स्लाइड खुलती है, फिर स्लाइड एक पर क्लिक करने से कवर पर वापस आती है।"
+    },
+    "alt:powerpoint:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "बनावटी Product Launch Brief डेक के साथ Open Slide। स्लाइड दो पर क्लिक करने से ट्रैक्शन स्लाइड खुलती है, फिर स्लाइड एक पर क्लिक करने से कवर पर वापस आती है।"
+    },
+    "alt:powerpoint:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "अंतर्निहित Product Launch Brief नमूना डेक के साथ Open Slide। Notes बार खोलने से स्लाइड 1 के स्पीकर नोट्स दिखते हैं, अंत में Ship Feb 18. जुड़ता है, वह जोड़ हटता है, और Notes पैनल बंद हो जाता है।"
+    },
+    "alt:powerpoint:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "अंतर्निहित Product Launch Brief नमूना डेक के साथ Open Slide। Notes बार खोलने से स्लाइड 1 के स्पीकर नोट्स दिखते हैं, अंत में Ship Feb 18. जुड़ता है, वह जोड़ हटता है, और Notes पैनल बंद हो जाता है।"
+    },
+    "alt:powerpoint:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "एक टिप्पणी जो Add the meeting point कहती है, Open Slide में हमारी Coast walk स्लाइड के शीर्षक पर पिन की गई।"
+    },
+    "alt:powerpoint:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:powerpoint:app:openslide.rev.intro": {
+      "h": "40a2e8bb4e55",
+      "t": "Open Slide सबसे अधिक समझ में आता है यदि आप पहले से Claude Code या Codex के साथ काम करते हैं, और इसका AI पक्ष टर्मिनल संस्करण माँगता है, Get से इंस्टॉल होने वाला नहीं।"
+    },
+    "alt:powerpoint:app:openslide.rev.good[0]": {
+      "h": "310e9975be2b",
+      "t": "**आप बदलावों की सूची एक साथ दे सकते हैं।** टर्मिनल वर्शन में, जिन स्लाइड्स में बदलाव चाहते हैं उन पर नोट्स पिन करें और आपका एजेंट उन सभी पर एक साथ काम कर सकता है।"
+    },
+    "alt:powerpoint:app:openslide.rev.good[1]": {
+      "h": "eceb66cd1ff8",
+      "t": "**आपके नोट्स सामने रहते हैं।** प्रस्तुतकर्ता विंडो प्रस्तुति के दौरान आपके स्पीकर नोट्स दिखाती है।"
+    },
+    "alt:powerpoint:app:openslide.rev.good[2]": {
+      "h": "a4ba9ec9954a",
+      "t": "**तैयार डेक वेब पेज बन सकता है।** इसे किसी भी वेब होस्ट पर डालें और लिंक भेजें, ताकि किसी को इसे देखने के लिए PowerPoint की ज़रूरत न पड़े।"
+    },
+    "alt:powerpoint:app:openslide.rev.bad[0]": {
+      "h": "102faf8fe60a",
+      "t": "**आपकी पुरानी प्रस्तुतियाँ इसमें नहीं आएँगी।** हमें Open Slide में PowerPoint इंपोर्ट करने का विकल्प नहीं मिला, इसलिए मौजूदा प्रस्तुति दोबारा बनानी होगी या PowerPoint में ही रखनी होगी।"
+    },
+    "alt:powerpoint:app:openslide.rev.bad[1]": {
+      "h": "3d2820c14f43",
+      "t": "**PowerPoint में आप कुछ एडिटिंग टूल खो देते हैं।** Mac पर टेक्स्ट और आकृतियाँ एडिट करने योग्य बनी रहीं, लेकिन तालिका बॉक्सों में बँट गई और चार्ट एक तस्वीर बन गया। दो उपयोगकर्ताओं ने एनीमेशन खोने की भी रिपोर्ट की।"
+    },
+    "alt:powerpoint:app:openslide.rev.bad[2]": {
+      "h": "e6a5f7398813",
+      "t": "**कोई आपके लिए लेआउट नहीं जाँचता।** टर्मिनल संस्करण में, आपके एजेंट को अपनी स्लाइडें देखने के लिए ब्राउज़र टूल चाहिए। उसके बिना, टेक्स्ट किनारे से बाहर जा सकता है और किसी को तब तक पता नहीं चलता जब तक आप प्रस्तुति न दें।"
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].text": {
+      "h": "7351ae623c03",
+      "t": "मौजूदा एक्सपोर्ट दृश्य रूप से ठीक है, यह बस .pptx बनने के बाद टेबल संपादित करना मुश्किल कर देता है…"
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].text": {
+      "h": "0a7b1ee5b419",
+      "t": "जब कई लोग एक ही सेल्फ़-होस्टेड Open Slide instance पर डेक की समीक्षा करते हैं, तो यह बताना मुश्किल होता है कि किसने कौन सी टिप्पणी छोड़ी।"
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].q": {
+      "h": "017394ee1fb4",
+      "t": "क्या Open Slide इस्तेमाल करने के लिए मुझे AI के लिए भुगतान करना होगा?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].a": {
+      "h": "c812db89d5b7",
+      "t": "**यह आपके एजेंट पर निर्भर करता है।** Open Slide स्वयं मुफ़्त है। टर्मिनल संस्करण आपका Claude Code या Codex लॉगिन इस्तेमाल करता है, इसलिए कोई अलग कुंजी सेट करने की ज़रूरत नहीं है। एजेंट के बिना आप फिर भी डेक को हाथ से संपादित कर सकते हैं।"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide के दस्तावेज़"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].q": {
+      "h": "e6e049b169f0",
+      "t": "क्या Open Slide पोर्ट्रेट या 4:3 स्लाइडें बना सकता है?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].a": {
+      "h": "4f34ecd29300",
+      "t": "**नहीं।** हर स्लाइड वाइडस्क्रीन है, 1920 बाय 1080। अन्य स्लाइड आकारों के अनुरोध आए हैं।"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[0]": {
+      "h": "365edbaca906",
+      "t": "Open Slide issue 404"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[1]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide के दस्तावेज़"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].q": {
+      "h": "ae9ff9c86769",
+      "t": "क्या मैं वीडियो कॉल पर Open Slide से प्रस्तुति दे सकता हूँ?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].a": {
+      "h": "511353c3edad",
+      "t": "**गिरा हुआ टैब शो समाप्त कर सकता है।** एक प्रस्तुतकर्ता रिपोर्ट करता है कि अगर साझा टैब पूरे स्क्रीन से बाहर गिर जाए, तो शो समाप्त हो जाता है और आपकी प्रस्तुतकर्ता विंडो स्लाइड नियंत्रित करना बंद कर देती है।"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].sources[0]": {
+      "h": "e324884418ac",
+      "t": "Open Slide issue 661"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].q": {
+      "h": "efd1b04e3c87",
+      "t": "क्या Open Slide कोड या गणित वाली स्लाइडों के लिए अच्छा है?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].a": {
+      "h": "48292b67273d",
+      "t": "**यह निर्भर करता है। कोड काम करता है, लेकिन सूत्र कमज़ोर जगह हैं।** आपके एजेंट को रंग कोड हाथ से करना पड़ता है, और असली भिन्नों और योगों की ज़रूरत वाले शिक्षक को यह लगभग असंभव लगा।"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].sources[0]": {
+      "h": "19f1dad96a16",
+      "t": "Open Slide issue 467"
+    },
+    "alt:powerpoint:app:google-slides.intro": {
+      "h": "b450d0403133",
+      "t": "**Google Slides एक टीम को ब्राउज़र में एक प्रेज़ेंटेशन एडिट करने देता है।** PowerPoint फ़ाइल प्रस्तुत करने से पहले आरेख और लाइन ब्रेक जांच लें।"
+    },
+    "alt:powerpoint:app:google-slides.rev.intro": {
+      "h": "28cfe085b11d",
+      "t": "अगर आप फ़ाइलों की प्रतियाँ एक-दूसरे को भेजने के बजाय साथ मिलकर प्रस्तुति की समीक्षा करना चाहते हैं, तो Slides चुनें।"
+    },
+    "alt:powerpoint:app:google-slides.rev.good[0]": {
+      "h": "6bd724200653",
+      "t": "**आप PowerPoint फ़ाइल फ़ॉर्मैट बनाए रख सकते हैं।** Google के मुताबिक, Slides में किए गए बदलाव Drive में मौजूद मूल .pptx फ़ाइल में सहेजे जाते हैं।"
+    },
+    "alt:powerpoint:app:google-slides.rev.good[1]": {
+      "h": "f1ccfec7f345",
+      "t": "**आप पुराना मसौदा वापस पा सकते हैं।** वर्शन इतिहास में हर व्यक्ति के बदलाव अलग रंग में दिखते हैं। सहयोगी टिप्पणी कर सकते हैं और काम सौंप सकते हैं।"
+    },
+    "alt:powerpoint:app:google-slides.rev.good[2]": {
+      "h": "8e4db5d07420",
+      "t": "**आप Chrome, Edge या Safari में लाइव कैप्शन के साथ प्रस्तुति दे सकते हैं** और स्पीकर नोट्स बोलकर लिखवा सकते हैं। यात्रा पर जाने से पहले ऑफ़लाइन ऐक्सेस सेट करें, ताकि बिना इंटरनेट के भी फ़ाइल बना और संपादित कर सकें।"
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[0]": {
+      "h": "c5185213b7fc",
+      "t": "**फ़ाइल कन्वर्ट किए बिना भी एम्बेड किए गए चार्ट और वीडियो तस्वीरों में बदल जाते हैं।** SmartArt, Google Drawing बन जाता है और मैक्रो काम नहीं करते।"
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[1]": {
+      "h": "4a0c4442d09c",
+      "t": "**प्रस्तुति की अतिरिक्त सुविधाएँ सशुल्क योजनाओं के पीछे हैं।** Slides के अंदर प्रस्तुति रिकॉर्ड करना, Slides नियंत्रणों के साथ Meet से प्रस्तुति देना, और स्पीकर स्पॉटलाइट कुछ Workspace Business और Enterprise योजनाओं पर प्रीमियम सुविधाएँ हैं।"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].q": {
+      "h": "64914bcac78f",
+      "t": "क्या मैं PowerPoint प्रारूप में काम जारी रख सकता हूँ?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].a": {
+      "h": "f28e4599e181",
+      "t": "**हाँ, बिना रूपांतरण के।** Drive में .pptx पर डबल-क्लिक करें, Open with Google Slides चुनें, और संपादन मूल Office फ़ाइल में वापस सहेज जाते हैं। Slides में इसे संपादित करने से एम्बेडेड चार्ट और वीडियो तस्वीरों में, SmartArt Drawing में बदल जाता है, और वहाँ मैक्रो काम नहीं करते। इसे Slides कॉपी में केवल तब बदलें जब आपको ऐड-ऑन या Apps Script चाहिए।"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[0]": {
+      "h": "ef463e862257",
+      "t": "Office फ़ाइलों के साथ काम करने पर Google"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[1]": {
+      "h": "3f1ee7d6313e",
+      "t": "PowerPoint से Slides पर जाने पर Google"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].q": {
+      "h": "e15961a4d08e",
+      "t": "जब मेरा Google स्टोरेज भर जाता है तो क्या होता है?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].a": {
+      "h": "dd8b4f4c0149",
+      "t": "**आप तब तक नई प्रस्तुतियाँ नहीं बना सकते या प्रभावित फ़ाइलें संपादित नहीं कर सकते जब तक आप जगह खाली न करें या और स्टोरेज न ख़रीदें।** मुफ़्त 15 GB Gmail, Drive और Photos में साझा होता है।"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].sources[0]": {
+      "h": "c67cbd48b40d",
+      "t": "आपका स्टोरेज कैसे काम करता है इस पर Google"
+    },
+    "alt:powerpoint:out:google-slides.action": {
+      "h": "ab7554be4826",
+      "t": "Google Slides पर जाएँ"
+    },
+    "alt:powerpoint:compat.heading": {
+      "h": "6e4dce29bee4",
+      "t": "क्या आपके PowerPoint डेक खुलेंगे?"
+    },
+    "alt:powerpoint:compat.body": {
+      "h": "6c11ab0398ab",
+      "t": "**Google Slides और DeckCraft प्रत्येक ने उन्हीं 19 प्रेज़ेंटेशन में से 12 पास किए।** आठ दोनों ऐप्स में पास हुए, चार केवल Google Slides में और चार केवल DeckCraft में। तीन दोनों में विफल रहे।\n\nGoogle Slides में हाथ से बना एक आरेख गायब हो गया और दूसरे डेक में बहुत बड़े तीर के सिरों ने टेक्स्ट ढक लिया। DeckCraft में कुछ प्रतीक खाली डिब्बों में बदल गए। Open Slide PowerPoint डेक इम्पोर्ट नहीं कर सकता।"
+    },
+    "alt:powerpoint:compat.evidence": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft के दस्तावेज़"
+    },
+    "alt:powerpoint:compat.table.takeaway": {
+      "h": "d3b60921ef0c",
+      "t": "**DeckCraft की कॉपी खोलकर जांचे जाने तक अपने PowerPoint मूल रखें**।"
+    },
+    "alt:powerpoint:compat.table.caption": {
+      "h": "dc3254b44903",
+      "t": "DeckCraft के वेब संपादक ने हमारे आज़माए गए इंस्टॉल किए फ़ॉन्ट का उपयोग नहीं किया। कमांड-लाइन टूल से सहेजे गए 26 डेकों के अलग सेट में, सभी ने अपने स्पीकर नोट्स रखे और 25 में वही टेक्स्ट रहा।"
+    },
+    "alt:powerpoint:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "PowerPoint फ़ाइल (.pptx)"
+    },
+    "alt:powerpoint:compat.table.col[1]": {
+      "h": "9413fbd35a7c",
+      "t": "पुरानी .ppt फ़ाइल"
+    },
+    "alt:powerpoint:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद करें"
+    },
+    "alt:powerpoint:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "19 में से 12 पास"
+    },
+    "alt:powerpoint:compat.table.row[0].c[1]": {
+      "h": "47a13a5b9272",
+      "t": "खुलती है, नुकसान के साथ"
+    },
+    "alt:powerpoint:compat.table.row[0].c[2]": {
+      "h": "2ad2f1bf7879",
+      "t": "सात डेक DeckCraft के वेब संपादक में अलग दिखे। PowerPoint में वापस, सभी 19 ने हमारा संपादन रखा और 18 सही दिखे। पुरानी .ppt फ़ाइलें DeckCraft में **एनिमेशन, ध्वनि और वीडियो खो देती हैं**।"
+    },
+    "alt:powerpoint:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "कोई तरीका नहीं मिला"
+    },
+    "alt:powerpoint:compat.table.row[1].c[1]": {
+      "h": "1a481abafebe",
+      "t": "PowerPoint इम्पोर्ट नहीं"
+    },
+    "alt:powerpoint:compat.table.row[1].c[2]": {
+      "h": "5f62b32e42ed",
+      "t": "उन वार्ताओं को फिर से शुरू करें, या उन्हें PowerPoint या DeckCraft में रखें।"
+    },
+    "alt:powerpoint:compat.table.row[2].c[0]": {
+      "h": "39256c69e213",
+      "t": "19 में से 12 पास"
+    },
+    "alt:powerpoint:compat.table.row[2].c[1]": {
+      "h": "cdc09e2489fe",
+      "t": "Google .ppt को सूचीबद्ध करता है"
+    },
+    "alt:powerpoint:compat.table.row[2].c[2]": {
+      "h": "77b48ddd3b4d",
+      "t": "Google के अनुसार, बदलाव मूल Office फ़ाइल में सेव होते हैं, **एम्बेड किए गए चार्ट और वीडियो तस्वीरों में बदल जाते हैं**, SmartArt एक Drawing बन जाता है और मैक्रो काम नहीं करते।"
+    },
+    "alt:powerpoint:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "t": "आकाशगंगा की तस्वीरें: NASA और STScI"
+    },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal में डेस्कटॉप PowerPoint शामिल है, जिसकी कीमत $9.99 प्रति माह या $99.99 प्रति वर्ष है। **PowerPoint का वेब संस्करण मुफ़्त है।** दिसंबर 2026 में जाँचा गया।"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "PowerPoint के विकल्पों की तुलना करें"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "PowerPoint for Mac में खुली NASA गैलेक्सी स्लाइड, ऊपर रिबन और बाईं ओर थंबनेल"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "PowerPoint for Mac में NASA की प्रस्तुति की गैलेक्सी स्लाइड, ऊपर रिबन, बाईं ओर थंबनेल और नीचे नोट्स के साथ।"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "PowerPoint for Mac में NASA प्रस्तुति का कवर।"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "PowerPoint for Mac में चुनी हुई गैलेक्सी स्लाइड का शीर्षक, रिबन में उसका फ़ॉन्ट दिख रहा है।"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "PowerPoint for Mac में NASA डेक की सभी 31 स्लाइडों का ग्रिड।"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "PowerPoint for Mac का Transitions टैब, जिसमें गैलेक्सी स्लाइड के लिए Fade चुना गया है।"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "ऐसे पूरे मुफ़्त ऑफिस सुइट के लिए जो PowerPoint फ़ाइलें खोलता है"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "Mac, iPhone या iPad पर शानदार प्रस्तुतियों के लिए"
+    },
+    "cmp:powerpoint:gridIntro": {
+      "h": "129ed60678db",
+      "t": "DeckCraft परिचित PowerPoint टूल्स बनाए रखता है, जबकि Google Slides टीम को एक फाइल में काम करने देता है।\n\n**Open Slide में PowerPoint इंपोर्टर नहीं है।** खाली डेक से या उन स्लाइड्स से शुरू करें जिन्हें आपका कोडिंग एजेंट कोड के रूप में लिखता है।"
+    },
+    "cmp:powerpoint:takeaway": {
+      "h": "b122036520a3",
+      "t": "**वीडियो या जटिल एनिमेशन पर निर्भर हों तो PowerPoint के साथ रहें।** कभी कभार की बातों के लिए, पहले मुफ़्त वेब संस्करण आज़माएं।\n\n**अपने अपने कंप्यूटर पर संपादित की जाने वाली मौजूदा प्रस्तुतियों के लिए DeckCraft चुनें**, और पहले अभ्यास करें क्योंकि कुछ स्लाइड्स ने प्रतीक खोए या लेआउट बदला।\n\n**साझा मसौदे के लिए Google Slides चुनें**, या **नई बात के लिए Open Slide चुनें** यदि आप पहले से कोडिंग एजेंट उपयोग करते हैं और पुरानी स्लाइड्स इंपोर्ट करने की ज़रूरत नहीं है।"
+    },
+    "cmp:powerpoint:method": {
+      "h": "a5cd0aba8277",
+      "t": "Open Slide तस्वीर हमारा Agent-Native संस्करण दिखाती है। Google Slides की फीचर रेटिंग्स Google के सहायता पृष्ठों से आती हैं। हमने Google Slides और DeckCraft दोनों का परीक्षण उन्हीं 19 प्रेज़ेंटेशन के साथ किया। हमने हर प्रेज़ेंटेशन की पाँच स्लाइड जांचीं। उन्हें ऐप में सही दिखना था और एक शब्द बदलकर कॉपी सहेजने के बाद PowerPoint for Mac 16.118 में भी फिर से सही दिखना था। PowerPoint को वह कॉपी बिना किसी चेतावनी के, उतनी ही स्लाइड संख्या और किए गए संपादन के साथ खोलनी थी।\n\nदोनों में से किसी भी ऐप में केवल बुलेट का बदलना दोष नहीं माना गया। पाँच प्रेज़ेंटेशन में, Google Slides ने सहेजी गई कॉपी में नीले या सफ़ेद बुलेट को काला कर दिया। एक गहरे बैकग्राउंड पर उन्हें देखना कठिन था। DeckCraft ने भी अपने व्यू में कुछ बुलेट बदले, जिनमें नीले तीर छोटे काले बिंदुओं में बदल गए।\n\nGoogle के रिलीज़ नोट्स हमेशा नहीं कहते कि अपडेट सब तक कब पहुंचा, इसलिए हम Google Slides के लिए रिलीज़ तिथियों के पूरे वर्ष की पुष्टि नहीं कर सके।\n\nPowerPoint अपने फ़ॉर्मैट का मानक है, इसलिए उसकी संगतता में “मूल फ़ॉर्मैट” लिखा है। समग्र ग्रेड में इसे नहीं गिना जाता।\n\n23 दिसंबर 2026 को, हमने PowerPoint for Mac 16.118 में मैक्रोज़, फॉन्ट बदलना और हैंडआउट्स प्रिंट करना आज़माया। 24 दिसंबर को, हमने वहां तस्वीर और चार्ट जोड़ा। PowerPoint के साथ Google की तुलना पुष्टि करती है कि लोग SharePoint या OneDrive पर डेक साथ संपादित कर सकते हैं। हमने इसे खुद नहीं आज़माया।\n\nहमें Open Slide में PowerPoint फाइलें इंपोर्ट करने का कोई तरीका नहीं मिला, इसलिए हमने इसे अनुकूलता के लिए शून्य और कुल मिलाकर C दिया।\n\nHomebrew हमारे जांचे गए 12 महीनों में से प्रत्येक में Mac के लिए PowerPoint का नया संस्करण सूचीबद्ध करता है।\n\nAgent-Native DeckCraft का वेब संस्करण, संस्करण 0.20.0 इंस्टॉल करता है। हमने इसका परीक्षण Chrome में 19 प्रकाशित PowerPoint फाइलों के साथ किया: 12 पास हुईं। एक फाइल तभी पास हुई जब वह DeckCraft में सही दिखी, PowerPoint ने हमारा बदलाव यथास्थान रखते हुए DeckCraft की सहेजी गई कॉपी खोली, और वह कॉपी PowerPoint में सही दिखी। चरण दर चरण, 19 में से 12 DeckCraft में सही दिखीं, सभी 19 हमारा बदलाव यथास्थान रखते हुए PowerPoint में खुलीं, और 19 कॉपियों में से 18 PowerPoint में सही दिखीं। हर विफल डेक पहला चरण विफल हुआ। सबसे आम दोष थे अतिरिक्त पंक्तियों पर लिपटा और किसी अन्य चीज़ पर चढ़ा टेक्स्ट, और खाली बॉक्सों के रूप में दिखने वाले प्रतीक। अकेले अलग फॉन्ट दोष के रूप में नहीं गिना गया। वेब संस्करण ने कुछ फॉन्ट्स को बदला भले ही वे इंस्टॉल थे, जैसे Arial, और इसके Rescan Installed Fonts बटन ने हमारे परीक्षण में कुछ लोड नहीं किया। हमने सिद्ध नहीं किया कि फॉन्ट्स ने कोई विफलता पैदा की। दो AI मॉडलों ने प्रत्येक ने हर डेक में पांच स्लाइड्स की तस्वीरों का निर्णय किया, हर स्लाइड का नहीं। जहां वे असहमत थे, तीसरे मॉडल ने फैसला किया। सात विफल डेक्स में से दो प्रत्येक केवल एक तस्वीर के कारण विफल हुए जिसे 2 के मुकाबले 1 से तय किया गया था। हमने 20 डेक्स की योजना बनाई थी, लेकिन तस्वीर अधिकारों और निजी विवरणों की हमारी जांचें बहुत कम पास हुईं। जब हमने दो सेट जोड़े, 8 पहले के डेक्स के परिणाम पहले से ज्ञात थे, और उनमें से चार ने पुरानी संपादन सूची उपयोग की थी। एक डेक दूसरे Mac पर चला।\n\nपहले की, अलग जांच में, हमने DeckCraft 0.20.0 के कमांड लाइन टूल के साथ 26 PowerPoint डेक्स सहेजे और उनकी सामग्री की पहले और बाद में तुलना की। इसने वेब संस्करण का परीक्षण नहीं किया, इसलिए यह ग्रेड में नहीं गिना जाता। डेक्स NASA और सार्वजनिक GitHub प्रोजेक्ट्स से आए, जिनमें लेक्चर, सम्मेलन बातें और चीनी भाषा की स्लाइड्स शामिल हैं। शब्द 25 में मेल खाए, नोट्स सभी 26 में, और सभी 1,108 एनिमेशन अभी भी थे, हालांकि पांच डेक्स में कुछ अंदर से बदले थे। DeckCraft की विंडो से फिर सहेजे गए तीन डेक्स टूल की फाइलों से ठीक मेल खाए। फिर हमने सभी 26 को PowerPoint for Mac में खोला और एक डेक में कुछ स्लाइड्स को ध्यान से देखा। 24 में हमने एक शब्द भी बदला, सहेजा और डेक फिर खोला। वह 23 में काम किया। चीनी भाषा के डेक में, PowerPoint ने वह सामग्री हटा दी जिसे वह पढ़ नहीं सका। ये कुल चार अन्य डेक्स छोड़ देते हैं जिन्हें हमने भी चलाया, क्योंकि हम वे फाइलें साझा नहीं कर सकते। हमें Open Slide के 2.6.0 सोर्स कोड में PowerPoint इंपोर्टर नहीं मिला। हमने Agent-Native संस्करण में Chrome का उपयोग करके एक फाइल आज़माई। हमने AI एजेंट द्वारा लिखी गई स्लाइड्स का निर्णय नहीं किया है।\n\nहर ऐप के उपयोगकर्ता प्रतिक्रिया स्रोत उसकी रिपोर्टों के साथ सूचीबद्ध हैं। हम समस्याओं को दर्शाने के लिए GitHub समस्याओं को भी उद्धृत करते हैं, लेकिन वे ग्रेड में नहीं गिने जाते। कीमतें हर निर्माता की साइट पर जांची गईं।"
+    },
+    "cmp:powerpoint:row:slide-layouts.note": {
+      "h": "da2b700a8d64",
+      "t": "Open Slide में प्लेसहोल्डर वाले लेआउट की जगह थीम हैं। आपका एजेंट हर पेज बनाता है।"
+    },
+    "cmp:powerpoint:row:pictures-and-charts.note": {
+      "h": "ba5190522aa9",
+      "t": "Mac के लिए PowerPoint आपको तस्वीरें और चार्ट डालने देता है, और जब आप उसके नंबर संपादित करते हैं तो चार्ट अपडेट होता है। DeckCraft तस्वीरें और चार्ट डालता है, लेकिन चार्ट के डेटा का संपादन केवल आंशिक रूप से हुआ है। Open Slide का टर्मिनल संस्करण तस्वीरें डालता है, और उसके चार्ट कोड के रूप में लिखे जाते हैं। Agent-Native संस्करण में तस्वीरें डालना बंद है।"
+    },
+    "cmp:powerpoint:row:themes.note": {
+      "h": "a06bacd38ec1",
+      "t": "Microsoft PowerPoint और DeckCraft थीम या मास्टर से पूरे डेक को एक रूप देते हैं जो रंग, फ़ॉन्ट और लेआउट तय करता है। Open Slide के टर्मिनल संस्करण में, किसी थीम का नाम लें और एजेंट पूरे डेक में उसके फ़ॉन्ट और रंग इस्तेमाल करता है।"
+    },
+    "cmp:powerpoint:row:editable-pptx-files.note": {
+      "h": "872c3bab1ce9",
+      "t": "DeckCraft PPTX खोल और सेव कर सकता है। Open Slide PowerPoint फ़ाइलें नहीं खोल सकता, इसलिए उनकी प्रति PowerPoint, DeckCraft या Google Slides में रखें। Slides एम्बेड किए गए चार्ट और वीडियो को तस्वीरों में बदल देता है।"
+    },
+    "cmp:powerpoint:row:shapes.note": {
+      "h": "6b68b2e93271",
+      "t": "Microsoft PowerPoint और DeckCraft में टेक्स्ट वाली आकृतियाँ जोड़ी जा सकती हैं, उन्हें एक सीध में रखा जा सकता है और आगे-पीछे किया जा सकता है। Open Slide में आयत, गोल कोनों वाले आयत, अंडाकार और रेखाएँ जोड़कर, एक सीध में रखकर और एक-दूसरे के ऊपर रखा जा सकता है। उसके निर्देशों में किसी आकृति के अंदर टाइप करने का ज़िक्र नहीं है।"
+    },
+    "cmp:powerpoint:row:tables.note": {
+      "h": "a5e157617917",
+      "t": "PowerPoint में स्लाइड पर संपादन योग्य तालिका जोड़ी जा सकती है। Open Slide में तालिका जोड़ने का बटन नहीं है, लेकिन आप या कोडिंग एजेंट स्लाइड के कोड में तालिका लिख सकते हैं।"
+    },
+    "cmp:powerpoint:row:presenter-view.note": {
+      "h": "8a369a245873",
+      "t": "DeckCraft प्रस्तुतकर्ता दृश्य को अलग विंडो के रूप में खोलता है। शुरू करने से पहले इसे सही स्क्रीन पर खींचें।"
+    },
+    "cmp:powerpoint:row:pdf-export.note": {
+      "h": "98d7f8595f2f",
+      "t": "DeckCraft नोट्स या हैंडआउट जोड़ सकता है। Open Slide Safari से PDF एक्सपोर्ट नहीं कर सकता।"
+    },
+    "cmp:powerpoint:row:slide-comments.note": {
+      "h": "25818b95f5ac",
+      "t": "Open Slide टिप्पणियों को तत्व पर पिन करता है ताकि आपका एजेंट उन पर कार्य कर सके।"
+    },
+    "cmp:powerpoint:row:hidden-slides.note": {
+      "h": "5df000cb946d",
+      "t": "Open Slide यह स्वयं नहीं कर सकता। Skip slides मॉड इसे जोड़ता है, लेकिन केवल Open Slide के Agent-Native संस्करण में।"
+    },
+    "cmp:powerpoint:row:slide-transitions.note": {
+      "h": "e0c18ba317c2",
+      "t": "कुछ असर DeckCraft में अलग दिखते हैं। जिनका महत्व है उनकी रिहर्सल करें।"
+    },
+    "cmp:powerpoint:row:print-handouts.note": {
+      "h": "272f0dca8b9e",
+      "t": "DeckCraft PDF के माध्यम से छापता है। हैंडआउट चुनें, फिर खुलने वाले PDF व्यूअर में अपना प्रिंटर चुनें। Open Slide यह स्वयं नहीं कर सकता। Print handouts मॉड नोट्स के लिए जगह वाला पेज जोड़ता है, लेकिन केवल Agent-Native संस्करण में। PowerPoint for Mac में, File > Print प्रति पेज 2, 3, 4, 6 या 9 स्लाइडों वाले हैंडआउट देता है। हमने प्रति पेज तीन स्लाइडों वाला हैंडआउट PDF के रूप में सहेजा, हर स्लाइड के बगल में नोट्स के लिए पंक्तियों के साथ। हमने काग़ज़ पर नहीं छापा या अन्य लेआउट नहीं आज़माए।"
+    },
+    "cmp:powerpoint:row:live-editing.note": {
+      "h": "2f58d9e33f9c",
+      "t": "PowerPoint में प्रस्तुति को SharePoint या OneDrive पर सेव करके मिलकर संपादित करें। Google Slides में आप अपने साथियों के बदलाव उसी समय देख सकते हैं जब वे काम कर रहे हों। DeckCraft और Open Slide में बारी-बारी से फ़ाइल पर काम करें।"
+    },
+    "cmp:powerpoint:row:font-replacement.note": {
+      "h": "600834089359",
+      "t": "DeckCraft सिर्फ़ वही फ़ॉन्ट बदलता है जिसका नाम आप देते हैं, इसलिए हर फ़ॉन्ट के लिए यह प्रक्रिया दोहराएँ। Open Slide में यह काम Design पैनल से होता है। PowerPoint for Mac में Replace Fonts ने हमारी छह स्लाइड वाली परीक्षण प्रस्तुति में एक फ़ॉन्ट को दूसरे से एक ही चरण में बदल दिया। प्रस्तुति में नोट्स, चार्ट या समूहबद्ध आकृतियाँ नहीं थीं। Google Slides में थीम बदलने पर उसके फ़ॉन्ट बदलते हैं। हमें हर जगह एक फ़ॉन्ट बदलने का तरीका नहीं मिला।"
+    },
+    "cmp:powerpoint:row:macro-decks.note": {
+      "h": "ea7f4eb814b6",
+      "t": "DeckCraft और Google Slides, PPTM फ़ाइलों को सपोर्ट नहीं करते। अगर आपके पास मैक्रो के बिना PPTX प्रति है, तो उसका इस्तेमाल करें। PowerPoint for Mac में हमारा लिखा मैक्रो सामान्य चेतावनी के बाद चला और सेव करने के बाद भी मौजूद था। हमने Windows पर बनाए गए मैक्रो नहीं आज़माए।"
+    },
+    "cmp:powerpoint:fb[0].love": {
+      "h": "31353397a24e",
+      "t": "लोग PowerPoint को **तेज़ डायग्राम** और चीज़ें संरेखित करने के लिए पसंद करते हैं। शिक्षा जगत का एक व्यक्ति इसे “शोध प्रस्तुतियाँ तैयार करने का सबसे अच्छा टूल” कहता है।"
+    },
+    "cmp:powerpoint:fb[0].miss": {
+      "h": "ef1d8ebda256",
+      "t": "लोग **झंझटिया नियंत्रण**, Copilot से कमज़ोर स्लाइडों और कम पड़ने वाले वेब संस्करण की शिकायत करते हैं।"
+    },
+    "cmp:powerpoint:fb[0].q[0].text": {
+      "h": "d1cb37fdbb23",
+      "t": "मैं Microsoft के Powerpoint का प्रशंसक हूँ क्योंकि मैं इससे तेज़ी से जो भी व्यावसायिक या तकनीकी डायग्राम चाहूँ बना सकता हूँ।"
+    },
+    "cmp:powerpoint:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:powerpoint:fb[0].q[1].text": {
+      "h": "e14e51497d3c",
+      "t": "मैंने वर्षों तक शिक्षा जगत में काम किया है (कंप्यूटर विज़न लैब में) और मैं आत्मविश्वास से कह सकता हूँ कि PowerPoint शोध प्रस्तुतियाँ तैयार करने के लिए सबसे अच्छा टूल है।"
+    },
+    "cmp:powerpoint:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].love": {
+      "h": "78335dcdc0c0",
+      "t": "एक प्रशंसक को मामूली लैपटॉप पर **DeckCraft PowerPoint फ़ाइलों को कैसे संभालता है** पसंद है।"
+    },
+    "cmp:powerpoint:fb[1].miss": {
+      "h": "c171427715df",
+      "t": "लोग **शो के समय परेशानी** की रिपोर्ट करते हैं, अटके ट्रांज़िशन से लेकर साझा स्क्रीन पर नोट्स दिखने तक। इनमें से अधिकांश DeckCraft की सार्वजनिक समस्या सूची से आती हैं, जहाँ लोग तब जाते हैं जब कुछ टूटता है।"
+    },
+    "cmp:powerpoint:fb[1].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "मुझे हर समय कमज़ोर लैपटॉप पर powerpoint प्रस्तुतियाँ देनी पड़ती हैं और मैं कह सकता हूँ कि Deckcraft LibreOffice से बहुत बेहतर चलता है।"
+    },
+    "cmp:powerpoint:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[1].text": {
+      "h": "a754251aa254",
+      "t": "DeckCraft के लिए धन्यवाद, और CLI को स्क्रिप्ट करना इतना आसान बनाने के लिए भी।"
+    },
+    "cmp:powerpoint:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[2].text": {
+      "h": "81420e651c05",
+      "t": "जब मैं प्रस्तुतकर्ता मोड में प्रस्तुति देता हूँ और केवल अपनी स्लाइडों के लिए रखी स्क्रीन साझा करता हूँ, तो यह साझा स्क्रीन पर प्रस्तुतकर्ता नोट्स विंडो भी दिखाता है।"
+    },
+    "cmp:powerpoint:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].love": {
+      "h": "0d438eecf3d3",
+      "t": "डेवलपर **Open Slide के PDF एक्सपोर्ट** और उसके पीछे के विचार की प्रशंसा करते हैं। जो प्रशंसा हम उद्धृत करते हैं वह इसकी सार्वजनिक समस्या सूची से आती है।"
+    },
+    "cmp:powerpoint:fb[2].miss": {
+      "h": "8c2f5d39ba59",
+      "t": "दो लोग **PowerPoint तक जाते हुए गुम एनिमेशन** की रिपोर्ट करते हैं, और एक अन्य कहता है कि वहाँ टेबल संपादित करना मुश्किल है। ये रिपोर्ट Open Slide की सार्वजनिक समस्या सूची से आती हैं, जहाँ लोग तब जाते हैं जब कुछ टूटता है।"
+    },
+    "cmp:powerpoint:fb[2].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "नमस्ते, इस बढ़िया स्लाइड फ़्रेमवर्क के लिए धन्यवाद।"
+    },
+    "cmp:powerpoint:fb[2].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "open-slide का PDF एक्सपोर्टर इनमें सचमुच अच्छा है।"
+    },
+    "cmp:powerpoint:fb[2].q[1].source": {
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, फ़ॉन्ट और छायाओं पर"
+    },
+    "cmp:powerpoint:fb[2].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "मौजूदा एक्सपोर्ट दृश्य रूप से ठीक है, यह बस .pptx बनने के बाद टेबल संपादित करना मुश्किल कर देता है।"
+    },
+    "cmp:powerpoint:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:qa[0][0]": {
+      "h": "b5b48604891f",
+      "t": "PowerPoint का सबसे अच्छा मुफ़्त विकल्प क्या है?"
+    },
+    "cmp:powerpoint:qa[0][1]": {
+      "h": "e03e52c0ec7e",
+      "t": "**DeckCraft और Google Slides PowerPoint फ़ाइलें खोल सकते हैं।** अगर आपको सिर्फ़ बुनियादी संपादन करना है, तो पहले Microsoft का मुफ़्त वेब संस्करण आज़माएँ। LibreOffice Impress और Keynote भी PowerPoint फ़ाइलें खोलते हैं।"
+    },
+    "cmp:powerpoint:qa[0][2]": {
+      "h": "4a5a757134ee",
+      "t": "DeckCraft की सुविधाएँ"
+    },
+    "cmp:powerpoint:qa[1][0]": {
+      "h": "a4e32205eee2",
+      "t": "क्या मैं PowerPoint के बिना PPTX खोल सकता हूँ?"
+    },
+    "cmp:powerpoint:qa[1][1]": {
+      "h": "e1d6b3a8ad14",
+      "t": "**हाँ।** DeckCraft Mac, Windows और Linux पर PPTX फ़ाइलें खोलता है। इसका ब्राउज़र संस्करण भी है, लेकिन उसमें फ़ॉन्ट कम हैं, इसलिए डेस्कटॉप ऐप इस्तेमाल करें। हमें उन्हें Open Slide में खोलने का कोई तरीका नहीं मिला।"
+    },
+    "cmp:powerpoint:qa[1][2]": {
+      "h": "24f934d6f921",
+      "t": "DeckCraft जिन प्रारूपों को खोलता है"
+    },
+    "cmp:powerpoint:qa[2][0]": {
+      "h": "45948fbc5dfc",
+      "t": "क्या मेरे एनिमेशन और स्पीकर नोट्स बचेंगे?"
+    },
+    "cmp:powerpoint:qa[2][1]": {
+      "h": "3a0b6233302d",
+      "t": "**DeckCraft में नोट्स और ट्रांज़िशन फ़ाइल में बने रहते हैं।** एनिमेशन भी बने रहते हैं, लेकिन DeckCraft हर असर को PowerPoint की तरह नहीं चलाता। शो एक बार चलाकर देखें।"
+    },
+    "cmp:powerpoint:qa[2][2]": {
+      "h": "269d625ba0c9",
+      "t": "DeckCraft एनिमेशन कैसे चलाता है"
+    },
+    "cmp:powerpoint:qa[3][0]": {
+      "h": "0fc565a2f45a",
+      "t": "क्या Open Slide मेरी टीम के लिए PowerPoint फ़ाइल बना सकता है?"
+    },
+    "cmp:powerpoint:qa[3][1]": {
+      "h": "85f275d5f8a3",
+      "t": "**आपकी टीम टेक्स्ट और आकार संपादित कर सकती है।** Mac के लिए PowerPoint में, छह-स्लाइड निर्यात ने सभी स्पीकर नोट्स रखे, लेकिन तालिका संपादन योग्य बॉक्सों में बँट गई और चार्ट तस्वीर बन गया।\n\nउपयोगकर्ता एनिमेशन और तालिकाओं के साथ समस्याओं की रिपोर्ट करते हैं। हमने एनिमेशन की जाँच नहीं की।"
+    },
+    "cmp:powerpoint:qa[3][2]": {
+      "h": "3cdca098e62c",
+      "t": "Open Slide के रिलीज़ नोट्स"
+    },
+    "cmp:powerpoint:qa[4][0]": {
+      "h": "e2e7d7ab0ac0",
+      "t": "क्या मैं इंटरनेट कनेक्शन के बिना प्रस्तुति दे सकता हूँ?"
+    },
+    "cmp:powerpoint:qa[4][1]": {
+      "h": "9d02c67f6e5b",
+      "t": "**DeckCraft का डेस्कटॉप ऐप आपके कंप्यूटर पर चलता है।** Open Slide भी स्थानीय रूप से चलता है, हालाँकि इसके AI एजेंट को कनेक्शन चाहिए।"
+    },
+    "cmp:powerpoint:qa[4][2]": {
+      "h": "cfc2a6905f2e",
+      "t": "DeckCraft डाउनलोड"
+    },
+    "cmp:powerpoint:qa[5][0]": {
+      "h": "4954df25a035",
+      "t": "क्या स्विच करने से मैं Copilot से दूर हो जाऊँगा?"
+    },
+    "cmp:powerpoint:qa[5][1]": {
+      "h": "0215812df84a",
+      "t": "**DeckCraft में अपना असिस्टेंट नहीं है।** कोई बाहरी कोडिंग एजेंट इसके MCP सर्वर से तभी काम कर सकता है जब आप उसे कनेक्ट करें।\n\nOpen Slide टर्मिनल में कोडिंग एजेंट से मसौदा बनवाने की सुविधा देता है। Agent-Native में आप हाथ से संपादन करते हैं।"
+    },
+    "cmp:powerpoint:qa[5][2]": {
+      "h": "4a5a757134ee",
+      "t": "DeckCraft की सुविधाएँ"
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "ee0be74a2a30",
+      "t": "यह स्पीड अक्षर PowerPoint के मुक़ाबले नहीं, Pitch और DeckCraft के मुक़ाबले Open Slide का समय लेकर आता है। सख़्त गिनती पर C के क़रीब।"
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "15bf56ebb1cc",
+      "t": "हर काम के लिए पाँच राउंड · Mac · 27 दिसंबर 2026"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint 465 स्लाइड की प्रस्तुति को कुछ ही सेकंड में PDF के रूप में सहेज लेता है, जबकि DeckCraft के वेब संस्करण को लगभग चार मिनट लगते हैं।** DeckCraft सभी स्लाइडों की नकल PowerPoint के लगभग पाँचवें हिस्से जितने समय में कर लेता है। PowerPoint प्रस्तुति को लगभग एक सेकंड पहले खोलता है।"
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "3356ddb6a9a1",
+      "t": "यह तुलना एक Mac पर 465-स्लाइड डेक को खोलने और निर्यात करने को कवर करती है। Google Slides ऑनलाइन चला और DeckCraft स्थानीय रूप से चला। PowerPoint इस तुलना से बाहर था।"
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "2ea9f39f6595",
+      "t": "यह तुलना PowerPoint for Mac और DeckCraft के वेब संस्करण में 465 स्लाइड की प्रस्तुति खोलने, उसकी स्लाइडों की नकल करने और PDF बनाने को कवर करती है।"
+    },
+    "cmp:powerpoint:trial.gn[DeckCraft]": {
+      "h": "d581baa4a39d",
+      "t": "DeckCraft का ग्रेड उसके वेब संस्करण पर लागू होता है, जिसे Agent-Native इंस्टॉल करता है। इसकी तुलना PowerPoint for Mac से की गई है।"
+    },
+    "cmp:powerpoint:add[0].metric": {
+      "h": "db9cc2ae2182",
+      "t": "465-स्लाइड प्रस्तुति को खोलना और एक्सपोर्ट करना"
+    },
+    "cmp:powerpoint:add[0].scope": {
+      "h": "f3a525350424",
+      "t": "खोलने के लिए तीन राउंड और हर एक्सपोर्ट के लिए पाँच राउंड · Mac · 27 दिसंबर, 2026"
+    },
+    "cmp:powerpoint:add[0].summary": {
+      "h": "31545ffb0a28",
+      "t": "465-स्लाइड डेक की PDF के लिए, Google Slides ने 20 सेकंड से कम समय में समाप्त किया और DeckCraft को तीन मिनट से अधिक लगे। PowerPoint फ़ाइल सहेजने से परिणाम उलट गया। DeckCraft लगभग तुरंत समाप्त हुआ और Google Slides को लगभग छह सेकंड लगे।"
+    },
+    "cmp:powerpoint:add[0].method": {
+      "h": "f4e7b6fa4283",
+      "t": "हमने एक ही Mac पर Chrome 159 में एक ही 465-स्लाइड PowerPoint प्रस्तुति की नई कॉपियाँ खोलीं। Google Slides ऑनलाइन चला और DeckCraft web 0.20.0 लोकली चला। Google ने समय मापने से पहले फ़ाइल बदली और 310 स्लाइड नंबर खो दिए। DeckCraft ने फ़ॉन्ट बदले। हम तब रुके जब आखिरी स्लाइड और उसका लोगो, उसकी थंबनेल चुनी हुई अवस्था में, दिख गए। एक्सपोर्ट के लिए हमने पूरा डाउनलोड हो जाने तक समय मापा। हमने पहले राउंड में Google से मिली एक प्लेसहोल्डर PDF फिर से आज़माया। सभी 20 पूरे हुए एक्सपोर्ट में 465 पेज या स्लाइड थीं और वे उस टेक्स्ट से मेल खाते थे जो हर ऐप ने इंपोर्ट किया था। हमने बारी-बारी से तय किया कि कौन-सा ऐप पहले जाए, Google से शुरुआत करके। हमने तीन राउंड चलाए और दोनों एक्सपोर्ट के लिए दो और जोड़े, क्योंकि समयों में 15% से ज़्यादा अंतर था। Google के PowerPoint डाउनलोड में नेटवर्क की प्रतीक्षा शामिल थी और वह 5.1 से 9.1 सेकंड के बीच रहा। उस डाउनलोड के लिए रेंज को माध्यिका से भाग देने पर 65.4% आया, Google की PDF के लिए 23.3% और DeckCraft की PowerPoint फ़ाइल के लिए 15.2%।"
+    },
+    "cmp:powerpoint:add[1].summary": {
+      "h": "1769609c7c2f",
+      "t": "**DeckCraft ने PowerPoint की तुलना में लगभग एक तिहाई समय में 31 स्लाइडों की नकल की।** PowerPoint ने फ़ाइल को आधे समय में सहेजा। दोनों ने इसे लगभग तीन सेकंड में खोला।"
+    },
+    "cmp:powerpoint:add[1].scope": {
+      "h": "e19b1e3b3fb1",
+      "t": "सहेजने के लिए तीन राउंड और खोलने तथा डुप्लिकेट करने के लिए पाँच राउंड · Mac · 27 दिसंबर, 2026"
+    },
+    "cmp:powerpoint:add[1].method": {
+      "h": "f38f6bb75cf7",
+      "t": "27 दिसंबर, 2026 · हमने एक ही M4 Max वाले Mac पर PowerPoint for Mac 16.118 और DeckCraft का Mac ऐप 0.20.0 इस्तेमाल किया। दोनों ने एक ही 66 MB प्रस्तुति की नई प्रतियाँ खोलीं, जिसमें 31 स्लाइडें थीं, और हमने बारी-बारी से यह तय किया कि कौन सा ऐप पहले चले। हमने हर काम के लिए बीच का समय लिया।\n\nखोलना तब समाप्त माना गया जब पहली स्लाइड और स्लाइड सूची पूरी तरह बन चुकी थीं। हमने यह सहेजी गई स्क्रीन रिकॉर्डिंग से पढ़ा, क्योंकि DeckCraft का अपडेट नोटिस और PowerPoint का वेलकम टिप कभी-कभी बाद में स्क्रीन बदल देते थे। राउंड 11 में नोटिस तैयार स्लाइड के साथ ही आया, इसलिए DeckCraft के समय में वह शामिल है। डुप्लिकेट करना PowerPoint में Command-D से और DeckCraft में Duplicate Selected Slides पर क्लिक से शुरू हुआ, और तब समाप्त हुआ जब स्लाइड सूची बदलना बंद हो गई। सहेजने के लिए, हमने पूरे डेक में एक शब्द बदला, Command-S दबाया और तैयार फ़ाइल का इंतज़ार किया।\n\nइस Mac पर अन्य काम चल रहा था। हमने योजना बनाई थी कि राउंड तभी गिना जाए जब हर काम से पहले प्रोसेसर कम से कम आधा खाली हो। इसी कारण हमने राउंड 8 और 9 हटा दिए, और राउंड 6 अधूरा था। हमने खोलने और डुप्लिकेट करने के लिए पाँच राउंड चलाए क्योंकि उनके समय में 15% से अधिक का अंतर था। हमने राउंड 13 को डुप्लिकेट करने के लिए रखा, भले ही DeckCraft की बारी से पहले Mac हमारी सीमा से अधिक व्यस्त था। इसके बिना भी दोनों ग्रेड वही रहते हैं। हमने पूरे डेक में एक शब्द बदलने की कोशिश भी की, लेकिन दोनों ऐप 0.4 सेकंड से कम में समाप्त हो गए, ग्रेड देने के लिए बहुत तेज़।"
+    },
+    "cmp:powerpoint:add[1].metric": {
+      "h": "d1cbf09da438",
+      "t": "DeckCraft के Mac ऐप में 31 स्लाइड की प्रस्तुति खोलना, नकल करना और सहेजना"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint 465 स्लाइड की प्रस्तुति को कुछ ही सेकंड में PDF के रूप में सहेज लेता है, जबकि DeckCraft के वेब संस्करण को लगभग चार मिनट लगते हैं।** DeckCraft सभी स्लाइडों की नकल PowerPoint के लगभग पाँचवें हिस्से जितने समय में कर लेता है। PowerPoint प्रस्तुति को लगभग एक सेकंड पहले खोलता है।"
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "15bf56ebb1cc",
+      "t": "हर काम के लिए पाँच राउंड · Mac · 27 दिसंबर 2026"
+    },
+    "orig:powerpoint:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "हमने समय कैसे मापा और हर रन"
+    },
+    "orig:powerpoint:perf.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "27 दिसंबर, 2026 · हमने Mac के लिए PowerPoint 16.118 और Chrome में स्थानीय रूप से चल रहे DeckCraft के वेब संस्करण 0.20.0 का उपयोग किया, एक ही M4 Max वाले Mac पर। दोनों ने एक ही 465-स्लाइड वाली प्रस्तुति की नई प्रतियां खोलीं, और हमने बारी-बारी से यह तय किया कि कौन सा ऐप पहले जाएगा। हमने प्रत्येक कार्य के लिए बीच वाला समय लिया।\n\nखोलने की प्रक्रिया में दो समयबद्ध चरण शामिल हैं: फ़ाइल खोलना, फिर स्लाइड 465 बन जाने तक End दबाना। डुप्लिकेट करना PowerPoint में Command-D से शुरू हुआ और DeckCraft में Duplicate Selected Slides पर क्लिक करने से शुरू हुआ, और स्क्रीन पर बदलाव रुक जाने पर समाप्त हुआ। PDF तब समाप्त हुआ जब पूरी फ़ाइल सहेज ली गई। प्रत्येक PDF में 465 पृष्ठ थे।\n\nPowerPoint दो प्रकार की PDF प्रदान करता है। हमने “Best for printing” को गिना, जिसे यह Mac पर बनाता है। पहले के पांच चरणों में हमारे क्लिक ने वह विकल्प चूक लिया और Microsoft की ऑनलाइन सेवा ने फ़ाइल बनाई, जिसमें 20 से 58 सेकंड लगे। हम उन समयों को नहीं गिनते हैं, और उनके साथ भी दोनों के ग्रेड एक समान ही रहते।\n\nइस Mac पर अन्य कार्य चल रहे थे, इसलिए हमने कोई कार्य तभी शुरू किया जब प्रोसेसर कम से कम आधा खाली हो। हमने पांच चरण चलाए क्योंकि समयों में 15% से अधिक का अंतर था। माध्यिका से विभाजित सीमा PowerPoint की डुप्लिकेट करने की गति के लिए 43.2%, DeckCraft के लिए 20.6% और PowerPoint की PDF के लिए 15.5% थी। दोनों ऐपों में सहेजना और पूर्ववत करना एक सेकंड से भी कम समय लेता था, इसलिए ग्रेड देने के लिए बहुत तेज़ था।"
+    },
+    "orig:powerpoint:perf.limits": {
+      "h": "09db5ae70134",
+      "t": "यह एक लंबी, चित्रों से भरी प्रस्तुति है। 31 स्लाइडों के साथ, PowerPoint और DeckCraft का Mac ऐप लगभग एक ही समय में खुल गया। हमने स्लाइड शो चलाने की तुलना नहीं की।"
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "27 दिसंबर, 2026 · हमने Mac के लिए PowerPoint 16.118 और Chrome में स्थानीय रूप से चल रहे DeckCraft के वेब संस्करण 0.20.0 का उपयोग किया, एक ही M4 Max वाले Mac पर। दोनों ने एक ही 465-स्लाइड वाली प्रस्तुति की नई प्रतियां खोलीं, और हमने बारी-बारी से यह तय किया कि कौन सा ऐप पहले जाएगा। हमने प्रत्येक कार्य के लिए बीच वाला समय लिया।\n\nखोलने की प्रक्रिया में दो समयबद्ध चरण शामिल हैं: फ़ाइल खोलना, फिर स्लाइड 465 बन जाने तक End दबाना। डुप्लिकेट करना PowerPoint में Command-D से शुरू हुआ और DeckCraft में Duplicate Selected Slides पर क्लिक करने से शुरू हुआ, और स्क्रीन पर बदलाव रुक जाने पर समाप्त हुआ। PDF तब समाप्त हुआ जब पूरी फ़ाइल सहेज ली गई। प्रत्येक PDF में 465 पृष्ठ थे।\n\nPowerPoint दो प्रकार की PDF प्रदान करता है। हमने “Best for printing” को गिना, जिसे यह Mac पर बनाता है। पहले के पांच चरणों में हमारे क्लिक ने वह विकल्प चूक लिया और Microsoft की ऑनलाइन सेवा ने फ़ाइल बनाई, जिसमें 20 से 58 सेकंड लगे। हम उन समयों को नहीं गिनते हैं, और उनके साथ भी दोनों के ग्रेड एक समान ही रहते।\n\nइस Mac पर अन्य कार्य चल रहे थे, इसलिए हमने कोई कार्य तभी शुरू किया जब प्रोसेसर कम से कम आधा खाली हो। हमने पांच चरण चलाए क्योंकि समयों में 15% से अधिक का अंतर था। माध्यिका से विभाजित सीमा PowerPoint की डुप्लिकेट करने की गति के लिए 43.2%, DeckCraft के लिए 20.6% और PowerPoint की PDF के लिए 15.5% थी। दोनों ऐपों में सहेजना और पूर्ववत करना एक सेकंड से भी कम समय लेता था, इसलिए ग्रेड देने के लिए बहुत तेज़ था।"
+    }
+  }
+}

@@ -1,0 +1,369 @@
+import { solidcraftCheckBedFit, workflowImage } from "../../workflow-clips";
+import { solidcraftInspectSection, solidcraftRevisePart } from "../clips";
+import { solidworksPerformance } from "../solidworks-performance";
+import type { AppGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const solidcraft: AppGuide = {
+  id: "solidcraft",
+  name: "SolidCraft",
+  path: "/apps/reviews/solidcraft/",
+  title: "SolidCraft review: A free 3D design app compared with SOLIDWORKS",
+  description:
+    "SolidCraft is a free, open-source 3D design app for making parts to print. Choose SOLIDWORKS if you need to edit native assemblies or plan machining.",
+  edition: "Reviewed December 2026",
+  choice: "A free, open-source alternative to SOLIDWORKS",
+  reason:
+    "Use SolidCraft to design parts for 3D printing. Its own sketches can be revised, while a STEP copy from SOLIDWORKS leaves sketches and mates behind.",
+  verdict: {
+    intro:
+      "SolidCraft lets you sketch a part, adjust its dimensions and get it ready to print. But **how much can you change** if the design came from SOLIDWORKS?",
+    good: [
+      "**Use your own slicer.** Export your part as an STL or 3MF file.",
+      "**Give the shop a drawing.** Put several views of a part and their dimensions on one sheet.",
+      "**Users report making parts with AI.** Desktop chat supports Claude Code and Codex.",
+    ],
+    bad: [
+      "**You’ll need a STEP copy.** SolidCraft couldn’t open native SOLIDWORKS parts, and has no documented support for native assemblies either.",
+      "**You’ll need the desktop app for AI chat or a direct connection to your slicer.** In a browser, export a file for your slicer instead.",
+      "**You’ll need another tool for milling.** SOLIDWORKS includes basic milling with a subscription, while SolidCraft lists machining on its roadmap.",
+    ],
+  },
+  opensWithClip: true,
+  slides: [],
+  headline: "Will SolidCraft feel familiar after SOLIDWORKS?",
+  body: "**Looking around a part will feel familiar.** You can drag to turn the model, as we did with this plate, but you’ll need to learn a different way to connect parts in an assembly.",
+  result:
+    "Ctrl+1 through Ctrl+8 switch views as they do in SOLIDWORKS. Choose the SolidWorks keyboard profile if you want F to fit the model on screen instead of rounding an edge.",
+  snag: "SolidCraft uses joints where SOLIDWORKS uses mates. A STEP copy leaves the original mates behind, so you’ll need to set up the movement again.",
+  comparison: "Features",
+  tradeoff:
+    "**Native SOLIDWORKS parts didn’t open.** A STEP copy lets you edit the shape in SolidCraft, but it leaves the original sketches and mates behind.",
+  performance: solidworksPerformance.summary,
+  compatibility: {
+    heading: "Can I bring my SOLIDWORKS parts with me?",
+    table: {
+      rowLabel: "What you bring",
+      takeaway:
+        "Keep the SOLIDWORKS original and work from a STEP copy in SolidCraft.",
+      columns: ["Result", "What to expect"],
+      rows: [
+        {
+          app: "Native SOLIDWORKS part or assembly in",
+          cells: [
+            { status: "missing", text: "0 of 10 parts opened" },
+            "Native parts (.sldprt) didn’t open (0 of 10), and SolidCraft has no documented support for native assemblies (.sldasm). **You need a STEP copy** from SOLIDWORKS instead.",
+          ],
+        },
+        {
+          app: "STEP copy in, then edit",
+          cells: [
+            { status: "partial", text: "Shape editable, history left behind" },
+            "You can add features to the imported shape, but **the original sketches and mates don’t come across**. Parts of an assembly start out locked together, so unlock them and add joints where you need movement.",
+          ],
+        },
+        {
+          app: "Part out for printing (STL/3MF)",
+          cells: [
+            { status: "verified", text: "STL checked, 3MF documented" },
+            "A two-hole plate kept its dimensions as an STL. We didn’t try a slicer or print the part.",
+          ],
+        },
+        {
+          app: ".sc file from the browser",
+          cells: [
+            { status: "verified", text: "Reopens as solid body" },
+            "In Agent-Native, ⌘S saves inside SolidCraft, so use Download design to keep a local .sc copy. Reopening ours kept the solid body intact.",
+          ],
+        },
+      ],
+    },
+    body: "**Interference checks skip open surfaces.** SolidCraft’s STEP guide says only closed solids are checked for overlaps.",
+    evidence: {
+      label: "See which files SolidCraft can import and export",
+      href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+    },
+  },
+  stories: [
+    {
+      kind: "story",
+      id: "revise-a-part",
+      heading: "Can I revise a part without redrawing it?",
+      blocks: [
+        {
+          text: [
+            "**If you designed the part in SolidCraft, change a dimension in the sketch and the part rebuilds.** For a mounting plate, that might mean widening a bolt hole or moving it farther from the edge.",
+          ],
+        },
+        {
+          text: [
+            "You can ",
+            {
+              text: "model the spiral of a thread",
+              href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/features.md",
+            },
+            " or give a surface thickness to make a solid. If you sell a bracket in several sizes, you can keep different sets of dimensions in one design.",
+          ],
+        },
+        {
+          text: [
+            "**Imported STEP assemblies start locked together.** They arrive without sketches or mates, so use Unlock Contents and add joints wherever parts should slide or turn.",
+          ],
+        },
+      ],
+      clip: solidcraftRevisePart,
+    },
+    {
+      kind: "story",
+      id: "inspect-a-section",
+      heading: "How can I tell whether a hole goes all the way through?",
+      blocks: [
+        {
+          text: [
+            "**A section view slices through the part.** On this bearing plate, the stripes mark solid material. A hole that stops short leaves a strip of material at the bottom.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "SolidCraft",
+              src: "/store-preview/guides/solidworks/cutaway-solidcraft.webp",
+              alt: "A section through a bearing plate in SolidCraft, with diagonal lines across the cut faces",
+              width: 1559,
+              height: 899,
+            },
+          ],
+        },
+        {
+          text: [
+            "Depth is only half the question for a bolt. Its diameter has to fit the hole, too.",
+          ],
+        },
+      ],
+      clip: solidcraftInspectSection,
+    },
+    {
+      kind: "story",
+      id: "build-with-ai",
+      heading: "Can AI draft a part for me?",
+      blocks: [
+        {
+          text: [
+            "**You can ask for a first draft in the desktop app.** One user gave Codex a photo of a pencil sketch and a paragraph and got a 3D model back.",
+          ],
+        },
+        {
+          text: [
+            "In the desktop app, ",
+            {
+              text: "chat with Claude Code, Codex or a local model",
+              href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
+            },
+            ". You can undo all the changes from one request.",
+          ],
+        },
+        {
+          text: [
+            "We haven’t tried the assistant ourselves, so we haven’t verified the accuracy of its dimensions.",
+          ],
+        },
+      ],
+    },
+    {
+      kind: "story",
+      id: "3d-printing",
+      heading: "How do I get a part ready to print?",
+      blocks: [
+        {
+          text: [
+            "**Export includes only selected bodies.** SolidCraft saves STL or 3MF files for your slicer.",
+          ],
+        },
+        {
+          text: [
+            "You need the desktop app to ",
+            {
+              text: "send a part straight to a slicer on your computer",
+              href: "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+            },
+            ". EasyPrint uploads the part to an online slicer and needs a Printables sign-in.",
+          ],
+        },
+        {
+          text: [
+            "SolidCraft’s Mac command-line tool (0.75.0) exported a 60 × 40 × 8 mm plate with two holes. Both the standard and finest STL files were closed meshes, with the right dimensions and less than 0.01% error in volume. We didn’t test the desktop export window or 3MF.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "SolidCraft",
+              src: "/store-preview/guides/solidcraft-review/print-file-solidcraft.webp",
+              alt: "SolidCraft’s Save As Mesh panel shows one body selected, 3MF format and Standard quality beside the blue enclosure",
+              width: 1600,
+              height: 1000,
+            },
+          ],
+        },
+        {
+          text: [
+            "Before you print, the optional Check bed fit mod shows which way the part will fit on your printer bed. You can set how much space to leave around it.",
+          ],
+        },
+        {
+          images: [
+            {
+              label: "SolidCraft with the Check bed fit mod",
+              ...workflowImage(solidcraftCheckBedFit),
+            },
+          ],
+        },
+      ],
+      credit: [
+        "SolidCraft (MIT or Apache-2.0). We modified SolidCraft’s built-in “Plastic Enclosure” sample.",
+      ],
+    },
+  ],
+  takeaway:
+    "**SolidCraft fits new parts you plan to print.** Sketches stay editable and it exports STL, 3MF and multi-view drawings.\n\nFor hobby projects, SOLIDWORKS also offers a $48 yearly Makers edition. Commercial SOLIDWORKS can’t open native Makers files.\n\n**Keep SOLIDWORKS if customers need to revise your sketches or assemblies.** A STEP copy leaves the design history behind.\n\nIf you need to plan cuts for a mill, SOLIDWORKS includes basic milling with a subscription. FreeCAD is a free option for that job.",
+  feedback:
+    "We compared SolidCraft 0.69.1 with SOLIDWORKS Design Standard. For shortcuts, drawing sheets, desktop chat and mesh export, we relied on SolidCraft’s documentation.",
+  method: [
+    ["We reopened a .sc design from the web version on a Mac."],
+    [
+      "Without plugins, SolidCraft 0.73.0 on Linux opened our STEP control file but none of the 10 verified .sldprt parts. We checked opening only.",
+    ],
+    [
+      "We saved the section view in SolidCraft 0.62.0. The mesh export picture shows the choices in 0.69.1. Both pictures come from the web app.",
+    ],
+    [
+      "SLDPRT is SOLIDWORKS’s own format, so its Compatibility says Native. Overall leaves it out.",
+    ],
+    [
+      "Each app’s user feedback sources are listed with its reports. SolidCraft’s bug tracker doesn’t count.",
+    ],
+  ],
+  original: "solidworks",
+  studies: {},
+  notes: {
+    "solidworks-files":
+      "Ask for a STEP copy of an SLDPRT part or SLDASM assembly.",
+    "ai-assistant":
+      "Users describe making parts with AI in SolidCraft, but we haven’t tried its desktop chat. SOLIDWORKS shows its assistant adding holes from a prompt and making STEP and IGES parts editable, but we couldn’t confirm it builds a whole part from a description.",
+    machining:
+      "SOLIDWORKS includes basic milling with a subscription and sells more advanced machining separately. SolidCraft lists machining as planned.",
+    "product-renders":
+      "SOLIDWORKS includes Visualize with Professional and Premium, not with the Standard plan. SolidCraft describes a built-in Render workspace.",
+    interference:
+      "SolidCraft’s STEP guide says interference checks skip open surfaces, so only closed solids are checked.",
+    "glb-export":
+      "SolidCraft exports color, metal and roughness. See-through parts and image textures can stop the export.",
+    "flat-pattern": "Both fold sheet metal and save the flat shape as DXF.",
+    "constrained-sketches": "Change a dimension and the part rebuilds.",
+    "assembly-motion":
+      "SOLIDWORKS calls the connections mates. SolidCraft calls them joints.",
+    "dimensioned-drawings":
+      "Both make drawing sheets with several views and dimensions.",
+    "step-files":
+      "SolidCraft says it can read and write STEP files. You can add features to an imported shape, but it lacks the original sketches and mates.",
+    configurations: "One part can hold several sets of dimensions.",
+    thickening: "Give a surface thickness so it can be made.",
+    threads: "Both can model real threads.",
+    "exploded-views": "Pull an assembly apart to show how it fits together.",
+    "iges-files": "An older exchange format some suppliers still ask for.",
+    "mesh-import": "Both bring in mesh models as a starting point.",
+    "3mf-printing":
+      "Documented export for 3D printing; we haven’t tested it in a slicer.",
+  },
+  questions: [
+    [
+      "Can I lose work in SolidCraft’s web version?",
+      "**Clearing site data can delete designs saved in Firefox and Safari.** SolidCraft says a setting can keep unsaved work in the browser. Use Download design for a separate copy.",
+      "How SolidCraft saves in a browser",
+      "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+    ],
+    [
+      "Does SolidCraft upload my designs?",
+      "**SolidCraft says designs stay on your computer by default**, but an online AI model or the EasyPrint slicer will receive what you send it. SolidCraft collects anonymous usage statistics once you press OK on its first notice, and you can turn them off in Privacy settings.",
+      "What SolidCraft sends and when",
+      "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/privacy.md",
+    ],
+    [
+      "Why won’t the parts of my imported assembly move in SolidCraft?",
+      "**SolidCraft locks an imported assembly together, and the SOLIDWORKS mates don’t carry over.** Choose Unlock Contents under Placement, then add joints between the parts that should move.",
+      "How SolidCraft handles imported assemblies",
+      "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+    ],
+    [
+      "Why does Windows warn me when I install SolidCraft?",
+      "**The Windows build of SolidCraft 0.69.1 is unsigned.** If your company blocks unsigned apps, the web version needs no installation.",
+      "SolidCraft’s downloads and install notes",
+      "https://github.com/tangency-labs/solidcraft/releases/tag/v0.69.1",
+    ],
+    [
+      "Can I add a missing tool to SolidCraft?",
+      "**Check bed fit and Compare blanks are ready to use as mods.** You can describe a new mod or change SolidCraft’s open-source code yourself.",
+      "What mods are",
+      "/apps/mods",
+    ],
+  ],
+  reports: [
+    {
+      name: "SOLIDWORKS",
+      love: "One user described how a **single dimension** can drive the whole model. Another found it faster to make parts in SOLIDWORKS than in FreeCAD.",
+      miss: "One user reports **crashes, lost work** and trouble keeping file versions straight.",
+      quotes: [
+        {
+          text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
+          emphasis: "everything regenerates fairly reliably",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=46792229",
+        },
+        {
+          text: "SolidWorks can be very handy if you need to flatten shapes for cutting with a CNC.",
+          emphasis: "flatten shapes for cutting with a CNC",
+          source: "Graphic Design Forum, March 14, 2026",
+          href: "https://www.graphicdesignforum.com/t/bim-vs-traditional-cad-which-is-better/34261/4",
+        },
+        {
+          text: "Solidworks is an extremely difficult CAD system to learn.",
+          emphasis: "extremely difficult CAD system to learn",
+          source: "Family Woodworking, March 13, 2026",
+          href: "https://familywoodworking.org/forums/index.php?threads/f-360-paid-version.47182/post-568761",
+        },
+      ],
+    },
+    {
+      name: "SolidCraft",
+      love: "One user got a **3D model from a pencil sketch** and a short description. Another used SolidCraft to make parts to print at home.",
+      miss: "One user preferred FreeCAD after running into **bugs and slowdowns** in SolidCraft.",
+      quotes: [
+        {
+          text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",
+          emphasis: "a few minutes later I had a 3D model",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50420951",
+        },
+        {
+          text: "I've also tried out Solidcraft recently, it is impressive software but very slow and I keep running into bugs, so FreeCAD still wins for now.",
+          emphasis: "very slow and I keep running into bugs",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50571969",
+        },
+        {
+          text: "Editing stl files isn’t easy from most cad programs, but the convert options in solidcraft are the first that have made it somewhat easy.",
+          emphasis: "the first that have made it somewhat easy",
+          source: "Family Woodworking, November 29, 2026",
+          href: "https://familywoodworking.org/forums/index.php?threads/solidcraft.47694/post-573939",
+        },
+        {
+          text: "I've been trying it on every release, and it's making RAPID progress towards replacing Solidworks for my CAD workflows.",
+          emphasis: "making RAPID progress",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50499306",
+        },
+      ],
+    },
+  ],
+  credits: [{ text: "SOLIDWORKS picture: needs the Premium plan." }],
+};

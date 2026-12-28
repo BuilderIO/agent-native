@@ -84,3 +84,13 @@ export const BRIDGE_READINESS_PROBE_ATTEMPTS = 20;
 export const PENDING_TEXT_INTERCEPT_CAP_MS =
   PENDING_TEXT_EDIT_TIMEOUT_MS +
   BRIDGE_READINESS_PROBE_INTERVAL_MS * BRIDGE_READINESS_PROBE_ATTEMPTS;
+
+export function isBeginTextEditFor(message: unknown, nodeId: string): boolean {
+  if (typeof message !== "object" || message === null) return false;
+  return (
+    "type" in message &&
+    message.type === "begin-text-edit" &&
+    "nodeId" in message &&
+    message.nodeId === nodeId
+  );
+}

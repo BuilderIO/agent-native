@@ -1,6 +1,7 @@
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
+import { DOCS_HOME_SLUG } from "../app/components/docs-locale";
 import { docSourceSlugFromFilename } from "../lib/docs-source";
 import { listDocFiles, readDocFile } from "./docs-files";
 
@@ -36,7 +37,7 @@ export default defineAction({
     const docs = await loadDocsIndex();
     return docs
       .map((d) => {
-        const path = d.slug === "getting-started" ? "/docs" : `/docs/${d.slug}`;
+        const path = d.slug === DOCS_HOME_SLUG ? "/docs" : `/docs/${d.slug}`;
         return `- [${d.title}](${path})`;
       })
       .join("\n");

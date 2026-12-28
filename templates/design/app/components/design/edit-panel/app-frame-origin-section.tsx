@@ -12,7 +12,7 @@ import { PanelSection } from "./panel-primitives";
 export interface AppFrameOrigin {
   page: string;
   live?: boolean;
-  differs?: { name: string; count: number }[];
+  differs?: { name: string; count: number; leftOut?: boolean }[];
   width?: number;
   capturedAt?: string;
   onAskAgent?: () => void;
@@ -75,6 +75,9 @@ export function AppFrameOriginSection({ origin }: { origin: AppFrameOrigin }) {
                 title={place.name}
               >
                 {`${place.name} · ${place.count}`}
+                {place.leftOut
+                  ? ` · ${t("designEditor.liveFrame.leftOut")}`
+                  : ""}
               </Text>
             ))}
           </div>

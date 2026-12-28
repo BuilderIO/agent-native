@@ -567,7 +567,6 @@ async function start(
   def: OperationDefinition,
   task: TaskRef,
   fields: Readonly<Record<string, unknown>>,
-  owner: string,
   deps: BuilderOperationDeps,
   observe: BuilderObserve,
   signal: AbortSignal,
@@ -629,7 +628,6 @@ async function start(
       prompt,
       projectId: task.projectId,
       branchName: task.branchName,
-      userEmail: nonBlank(fields.userEmail) ?? owner,
     });
     observe.semantics({
       op: "start",
@@ -781,8 +779,6 @@ function refuseUngatedStart(
 export async function executeBuilderOperation(input: {
   operation: OperationDefinition;
   fields: Readonly<Record<string, unknown>>;
-  /** The job owner's email: who a started task is attributed to when the graph names no one. */
-  owner: string;
   signal: AbortSignal;
   /** Where Builder's answers are reported; absent in a spec that does not look at them. */
   tripwire?: TripwireSink;
@@ -814,15 +810,7 @@ export async function executeBuilderOperation(input: {
   if ("ok" in task) return task;
   switch (def.implementation.op) {
     case "start":
-      return start(
-        def,
-        task,
-        input.fields,
-        input.owner,
-        deps,
-        observe,
-        input.signal,
-      );
+      return start(def, task, input.fields, deps, observe, input.signal);
     case "check":
       return check(def, task, deps, observe);
     case "followUp":

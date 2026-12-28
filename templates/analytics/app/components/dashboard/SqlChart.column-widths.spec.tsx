@@ -3,9 +3,11 @@
 import type { SqlPanel } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { act } from "react";
 import { createRoot, type Root } from "react-dom/client";
+import { MemoryRouter } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { personalColumnWidthsKey } from "@/lib/personal-column-widths";
 
 const ROWS = vi.hoisted(() => [
   { name: "Ada", count: 3 },
@@ -107,18 +109,24 @@ describe("SqlChart table column widths", () => {
     });
   }
 
-  async function renderCard(editable: boolean, onSaveColumns: () => void) {
+  async function renderCard(
+    editable: boolean,
+    onSaveColumns: () => void,
+    panel: SqlPanel = TABLE,
+  ) {
     await act(async () => {
       root.render(
         <TooltipProvider>
-          <SqlChartCard
-            panel={TABLE}
-            dashboardId="d"
-            editable={editable}
-            eagerLoad
-            onRemove={() => {}}
-            onSaveColumns={onSaveColumns}
-          />
+          <MemoryRouter>
+            <SqlChartCard
+              panel={panel}
+              dashboardId="d"
+              editable={editable}
+              eagerLoad
+              onRemove={() => {}}
+              onSaveColumns={onSaveColumns}
+            />
+          </MemoryRouter>
         </TooltipProvider>,
       );
     });
@@ -215,6 +223,39 @@ describe("SqlChart table column widths", () => {
     ]);
   });
 
+  it("preserves a hidden column with a malformed width when editing another column", async () => {
+    const onSaveColumns = vi.fn();
+    const panel: SqlPanel = {
+      ...TABLE,
+      config: {
+        columns: [
+          { key: "name", width: 90 },
+          { key: "count" },
+          { key: "private", hidden: true, width: "wide" as never },
+        ],
+      },
+    };
+    await act(async () => {
+      root.render(
+        <SqlChart
+          panel={panel}
+          resultOverride={{ rows: ROWS }}
+          onSaveColumns={onSaveColumns}
+        />,
+      );
+    });
+
+    const separator =
+      container.querySelector<HTMLElement>('[role="separator"]');
+    if (!separator) throw new Error("Expected a resize handle");
+    await drag(separator, 200);
+    expect(onSaveColumns).toHaveBeenCalledWith([
+      { key: "name", width: 200 },
+      { key: "count" },
+      { key: "private", hidden: true },
+    ]);
+  });
+
   it("keeps resizable headers sticky", async () => {
     await act(async () => {
       root.render(
@@ -242,6 +283,62 @@ describe("SqlChart table column widths", () => {
         />,
       );
     });
+    expect(nameWidth()).toBe(pinned("260px"));
+  });
+
+  it.each([
+    { columns: [] },
+    { columns: [null, { key: "missing" }, { key: "name", hidden: true }] },
+    { columns: [{ key: "name" }, { key: "name", hidden: true }] },
+    { columns: { name: { hidden: true } } },
+  ])(
+    "keeps empty configured tables out of the data rows: $columns",
+    async ({ columns }) => {
+      await renderCard(false, vi.fn(), {
+        ...TABLE,
+        config: { columns: columns as never },
+      });
+      expect(container.querySelectorAll("tbody td")).toHaveLength(0);
+      expect(container.textContent).not.toContain("Ada");
+      expect(container.textContent).not.toContain("Grace");
+    },
+  );
+
+  it("retains the unhide control without rendering a hidden value or link", async () => {
+    const onSaveColumns = vi.fn();
+    await renderCard(true, onSaveColumns, {
+      ...TABLE,
+      config: {
+        columns: [
+          { key: "name", width: 90 },
+          null,
+          { key: "name", hidden: true, width: "bad" },
+          { key: "count", format: "link", linkKey: "name" },
+        ] as never,
+      },
+    });
+    expect(
+      container.querySelector('[aria-label="sqlDashboard.columnShowHidden"]'),
+    ).not.toBeNull();
+    expect(container.querySelector("tbody")?.textContent).toContain("3");
+    expect(container.innerHTML).not.toContain("Ada");
+    expect(container.innerHTML).not.toContain("Grace");
+    expect(onSaveColumns).not.toHaveBeenCalled();
+  });
+
+  it("renders a legacy object-shaped column configuration with personal widths", async () => {
+    localStorage.setItem(
+      personalColumnWidthsKey("d", "p"),
+      JSON.stringify({ name: { width: 260, base: null } }),
+    );
+    const panel: SqlPanel = {
+      ...TABLE,
+      config: { columns: { name: {} } as never },
+    };
+
+    await renderCard(false, vi.fn(), panel);
+
+    expect(nameHeader().textContent).toContain("name");
     expect(nameWidth()).toBe(pinned("260px"));
   });
 

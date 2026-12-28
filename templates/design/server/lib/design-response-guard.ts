@@ -285,7 +285,11 @@ function hasSuccessfulMutation(
       return typeof parsed.sentCount === "number" && parsed.sentCount > 0;
     }
     if (name === "build-frame-changes") {
-      return typeof parsed.sentCount === "number" && parsed.sentCount > 0;
+      // A timed-out or failed run also reports sentCount, but proves no edit.
+      // `changedFiles: null` means unknown; only an empty list proves a no-op.
+      const noOp =
+        Array.isArray(parsed.changedFiles) && parsed.changedFiles.length === 0;
+      return parsed.outcome === "finished" && !noOp;
     }
 
     if (name === "generate-design") {
@@ -848,6 +852,17 @@ export async function designFinalResponseGuard(
     }
     return null;
   }
+
+  // Builder may still be applying a timed-out Build, so a retry could send it twice.
+  if (
+    context.toolResults.some(
+      (result) =>
+        !result.isError &&
+        normalizeToolName(result.name) === "build-frame-changes" &&
+        parseResult(result.content)?.outcome === "timed_out",
+    )
+  )
+    return null;
 
   return {
     retryMessage:

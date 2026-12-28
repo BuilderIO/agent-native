@@ -1,0 +1,81 @@
+---
+title: "إدارة التطبيقات وMods"
+description: "استخدم نسخة لديك، وأضف عدة Mods، وأعد فتح التطبيقات، وتراجع عن التغييرات."
+---
+
+# إدارة التطبيقات وMods {#manage-apps-and-mods}
+
+## استخدم نسخة لديك {#target}
+
+وجّه الأمر إلى مجلدك. يوضع Mod في فرع جديد، فيبقى عملك كما كان.
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table --repo ~/Projects/excalidraw
+```
+
+تعمل النسخة المتفرعة (fork) أيضاً ما دام `origin` أو `upstream` هو مستودع التطبيق على GitHub.
+
+## أضف عدة Mods دفعة واحدة {#stack}
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+```
+
+أضف `--plan` لترى أولاً الملفات التي ستتغير. يقبل `--repo` اسم تطبيق أو مجلداً.
+
+## افتح تطبيقاً مجدداً {#launch}
+
+```bash
+npx an-mod@latest open excalidraw
+```
+
+أضف `--foreground` لرؤية مخرجات التطبيق وإيقافه بـ **Ctrl+C**.
+
+## أبقِ أيقونة في Dock {#dock}
+
+على Mac، أنشئ مشغّلاً ثم اسحب **Excalidraw Custom.app** من `~/Applications` إلى Dock.
+
+```bash
+npx an-mod@latest shortcut add excalidraw
+```
+
+يزيل `shortcut remove excalidraw` المشغّل ويُبقي نسختك.
+
+## احصل على تطبيق بلا Mod {#source}
+
+```bash
+npx an-mod@latest install excalidraw
+```
+
+توضع النسخة في `~/.agent-native/apps`. استخدم `--dir` لاختيار مجلد آخر، أو اذكر `owner/repo` من GitHub بدل اسم التطبيق.
+
+## ثبّت Mod من رابط GitHub {#github}
+
+لا يلزم أن يكون Mod مدرجاً. شغّل هذا في نسختك من التطبيق مع رابط مجلد Mod.
+
+```bash
+npx an-mod@latest add https://github.com/owner/repo/tree/main/mods/my-mod --repo .
+```
+
+تخضع Mods في Apps & Mods للمراجعة. أما الرابط من شخص آخر فاطّلع على شيفرته أولاً.
+
+## عندما لا يلائم Mod {#conflicts}
+
+قد يكون التطبيق تغيّر منذ إنشاء Mod. تبقى نسختك كما كانت. تطبع CLI سطراً تلصقه في وكيل البرمجة، فيُكمل الوكيل العمل.
+
+## تراجع عن تغيير {#undo}
+
+أزِل Mod واحداً، أو تراجع عن آخر تغيير كله بـ `rollback`.
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo excalidraw
+npx an-mod@latest rollback --repo excalidraw
+```
+
+## احفظ تعديلاتك في commit {#commits}
+
+في نسخة أنشأها `install`، شغّل `git switch -c my-changes` قبل عمل commit. إذا اختفت Mods بعد commit، يطبع `status` الأمر الذي يعيدها.
+
+```bash
+npx an-mod@latest status --repo excalidraw
+```

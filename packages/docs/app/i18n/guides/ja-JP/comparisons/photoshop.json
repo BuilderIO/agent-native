@@ -1,0 +1,764 @@
+{
+  "units": {
+    "alt:photoshop:lead": {
+      "h": "0a3645beb1e9",
+      "t": "ポスターの文字を1語だけ変更してほしいとクライアントに頼まれました。PSDをPhotoshopに戻したとき、**文字や効果、レイヤーは編集できる状態のまま**でしょうか？"
+    },
+    "alt:photoshop:overview": {
+      "h": "18b1729dff6a",
+      "t": "プラグインやアクション、細い髪の毛の選択では、Photoshopにまだ強みがあります。乗り換える前に、送付済みのPSDでロゴの差し替えや見出しの編集を試してみましょう。"
+    },
+    "alt:photoshop:heroNote": {
+      "h": "43ed2e771b1c",
+      "t": "ポスター、ブラシ、切り抜き、マスクの例では、Mac 用 PhotoCraft を使用しています。ここで利用できるバージョンはブラウザーで動作します。"
+    },
+    "alt:photoshop:orig.intro": {
+      "h": "e8f4bdf7e411",
+      "t": "**クライアントから、スマートオブジェクトを含むレイヤー付きファイルを編集可能な状態で返すよう求められるなら**、Photoshopを使い続ける価値があります。"
+    },
+    "alt:photoshop:orig.rev.intro": {
+      "h": "bf6e44c734db",
+      "t": "クライアントからレイヤー付きのデザインが届き、編集できる状態で返す必要があるなら、**Photoshopなら選択肢を最も多く保てます**。問題は、毎月料金を払い続けるほど、それらの機能を使っているかどうかです。"
+    },
+    "alt:photoshop:orig.rev.good[0]": {
+      "h": "87490c9bb42e",
+      "t": "**細かい切り抜きや修復ではPhotoshopが優れていました。** ワンクリックでフクロウの細かな羽毛を残せました。コンテンツに応じた塗りつぶしでは、バスをおおむね自然な砂漠の景色に置き換えられました。"
+    },
+    "alt:photoshop:orig.rev.good[1]": {
+      "h": "dff7aa05b745",
+      "t": "**PSDでは編集できる要素がすべて保たれます。** テキスト、調整レイヤー、スマートオブジェクト（1か所で差し替えられる画像素材）がそのまま残るため、複数のモックアップに使ったロゴも一度の変更で差し替えられます。"
+    },
+    "alt:photoshop:orig.rev.good[2]": {
+      "h": "975d920935f8",
+      "t": "**プラグインやアクションを実行できます。** PhotoshopのパネルはPhotoCraftでは読み込めません。また、対応していない手順でアクションが止まることがあります。"
+    },
+    "alt:photoshop:orig.rev.good[3]": {
+      "h": "85caa0312201",
+      "t": "**小さなブラシで素早くストロークすると、角ばった線になります。** 緊密なループはPhotoshopでは滑らかに、PhotoCraft for Macでは角ばって描画されました。"
+    },
+    "alt:photoshop:orig.rev.bad[0]": {
+      "h": "3464952d9f89",
+      "t": "**米国の年間プランでは、Photoshop単体は月額$22.99、Lightroom付きは月額$19.99です。** 早期に解約すると、手数料がかかる場合があります。"
+    },
+    "alt:photoshop:orig.rev.bad[1]": {
+      "h": "288f1f17e3d5",
+      "t": "**クラッシュすると作業内容が失われることがあります。** Photoshopはファイルの復元を試みますが、最後の復元用コピー以降の変更が失われる可能性があります。"
+    },
+    "alt:photoshop:orig.rev.bad[2]": {
+      "h": "e056d517cf82",
+      "t": "**簡単な編集でも、メニューを何度も開くことがあります。** 主にキャプションの追加や色の調整をするなら、Compositorのほうが画像を広く表示できます。"
+    },
+    "alt:photoshop:orig.rev.q[0].text": {
+      "h": "443a3fdd20df",
+      "t": "Photoshop、Illustrator、Acrobatに毎月$90も払うのは本当にうんざりです..."
+    },
+    "alt:photoshop:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:photoshop:orig.rev.link": {
+      "h": "31dbf74a4463",
+      "t": "Adobe Photoshopを見る"
+    },
+    "alt:photoshop:orig.rev.qa[0].q": {
+      "h": "d573db15624a",
+      "t": "Photoshopを早期解約すると手数料がかかりますか？"
+    },
+    "alt:photoshop:orig.rev.qa[0].a": {
+      "h": "19f1596c839d",
+      "t": "米国向けの月払い年間プランでは、Adobeによれば14日を過ぎてから解約すると残額の半分がかかる場合があります。残り3か月で月額$22.99の場合、それは約$34になります。\n\n条件はカリフォルニア州や米国外では異なります。"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[0]": {
+      "h": "ad19cc3e52b1",
+      "t": "解約手数料に関するAdobeのAcrobat FAQ"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[1]": {
+      "h": "e994f11fa3eb",
+      "t": "Adobeのサブスクリプション規約"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[2]": {
+      "h": "69c4aa8868ec",
+      "t": "Photoshopのプランと料金"
+    },
+    "alt:photoshop:orig.rev.qa[1].q": {
+      "h": "03920927574b",
+      "t": "Photoshopを買い切りで購入できますか？"
+    },
+    "alt:photoshop:orig.rev.qa[1].a": {
+      "h": "2510b167673e",
+      "t": "Photoshopの利用にはサブスクリプションが必要です。よりシンプルなPhotoshop Elementsは買い切りですが、3年間のライセンスが切れるとエディターを起動できなくなります。"
+    },
+    "alt:photoshop:orig.rev.qa[1].sources[0]": {
+      "h": "1c61dbee8aaa",
+      "t": "AdobeのPhotoshop Elementsに関する質問"
+    },
+    "alt:photoshop:orig.rev.qa[2].q": {
+      "h": "70b0ccf75d0f",
+      "t": "PhotoshopのAI機能をオフにできますか？"
+    },
+    "alt:photoshop:orig.rev.qa[2].a": {
+      "h": "27d3b85262a6",
+      "t": "バージョン28.1以降では、Macの「設定」またはWindowsの「環境設定」で「生成AI」の「生成AI機能を有効にする」のチェックを外します。「生成塗りつぶし」などのAdobeツールは表示されたまま無効になります。インストール済みのAIプラグインは引き続き使えます。"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[0]": {
+      "h": "2138844a4a51",
+      "t": "Adobeの手順"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[1]": {
+      "h": "c9203324ae2c",
+      "t": "オフになる機能についてのAdobeの説明"
+    },
+    "alt:photoshop:orig.rev.qa[3].q": {
+      "h": "71f440ecfc79",
+      "t": "Photoshopがクラッシュした後、作業内容を復元できますか？"
+    },
+    "alt:photoshop:orig.rev.qa[3].a": {
+      "h": "c34468e47832",
+      "t": "Photoshopは通常、10分ごとに復元用コピーを保存し、再起動時にそのファイルを開こうとしますが、それ以降の編集内容は失われることがあります。この間隔を短くするには、Macでは「設定」、Windowsでは「環境設定」の「ファイル管理」で5分に設定します。"
+    },
+    "alt:photoshop:orig.rev.qa[3].sources[0]": {
+      "h": "e587154e1d3d",
+      "t": "作業内容の消失を防ぐ方法についてのAdobeの説明"
+    },
+    "alt:photoshop:app:photocraft.intro": {
+      "h": "3b4759adf4e5",
+      "t": "**PhotoCraftは操作感が最もPhotoshopに近く**、アカウントなしでオフライン動作しますが、この初期リリースではPhotoshopプラグインを実行できません。開発者はPhotoCraftの別個のコマンドラインアプリを使い、MCP経由でファイルを調べたりレイヤーを書き出したりできます。"
+    },
+    "alt:photoshop:app:photocraft.rev.intro": {
+      "h": "07b029a11683",
+      "t": "**Photoshop を使ったことがある方なら、パネルやショートカットになじみがあるはずです。** PhotoCraft はアカウントやサブスクリプションなしで、Mac、Windows、Linux 上でオフライン動作します。"
+    },
+    "alt:photoshop:app:photocraft.rev.good[0]": {
+      "h": "d1fd0585de0d",
+      "t": "**チームメイトが Photoshop で作業を引き継げます。** ポスターの新しい都市名は PSD でも編集可能なまま残り、フォント、サイズ、間隔も維持されました。"
+    },
+    "alt:photoshop:app:photocraft.rev.good[1]": {
+      "h": "ec282e19a838",
+      "t": "**どちらの写真も切り抜かずに、2枚を合成できます。** Screen ブレンドモードでは、Normal に戻すまで、山の写真越しに灯台と海岸が見えます。"
+    },
+    "alt:photoshop:app:photocraft.rev.good[2]": {
+      "h": "7158940a9d58",
+      "t": "**切り抜きは後から調整できます。** プロジェクトを保存して開き直しても、マスクは編集可能なままでした。"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "564d5af29c83",
+      "t": "**ユーザーからクラッシュやメニューの遅さが報告されています。** メニューが開くまで数秒待った人がいます。"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
+      "h": "e6a11a6da05d",
+      "t": "**素早いカーブはMacアプリでは角ばって見えることがあります。** 小さく硬いブラシでは、緊密なループに角が残りました。Web版でマウスを使って素早く描いたストロークは滑らかでした。"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
+      "h": "a2f1520a5e0c",
+      "t": "**細い境界は手作業で仕上げるつもりでいてください。** PhotoCraftはフクロウの羽の周りに背景の多くを残しました。一方Photoshopはきれいに切り抜きました。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].text": {
+      "h": "0d2117d7eff4",
+      "t": "…PhotoCraftをダウンロードして…もう戻る気はありません。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].text": {
+      "h": "eae2c4cc403a",
+      "t": "プログラムを開いてみると、よく知っていて気に入っているものとよく似ていました。ただ、バグのせいで使いものになりません。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraftはとても不安定で、作業中に突然終了します。2つのレイヤーを選択して結合するときに最もよく起きます。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].text": {
+      "h": "1ccc861e6edf",
+      "t": "ブラシの動きが扱いにくく、作業になりません。私の作業手順にとっては致命的です。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:photoshop:app:photocraft.rev.clip.alt": {
+      "h": "a4eb6e095a81",
+      "t": "PhotoCraftで、ヘセタ・ヘッドの海岸写真にマッターホルンの写真を重ねています。描画モードメニューで「スクリーン」を選ぶと、海岸と灯台が透けて見えます。その後、レイヤーを「通常」に戻します。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].q": {
+      "h": "1f1d973f2113",
+      "t": "PhotoshopのブラシをPhotoCraftに持ち込めますか？"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].a": {
+      "h": "5c76dab52ed7",
+      "t": "BrushesパネルでImport Brushesを使ってABRファイルを読み込めます。読み込んだブラシをPhotoshopのオリジナルと比較したことはまだありません。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
+      "h": "5d1da77c6790",
+      "t": "PhotoCraftのファイル形式についての説明"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[1]": {
+      "h": "8e3a53d371c7",
+      "t": "機能チェックリスト"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].q": {
+      "h": "8d86dbc7897c",
+      "t": "PhotoCraftはペンタブレットに対応していますか？"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].a": {
+      "h": "a84325712bf8",
+      "t": "私たちはタブレットを試していませんが、PhotoCraftはMac、Windows、Linuxでの圧力対応をうたっています。Windowsでは、傾きには対応タブレットとWinTabの有効化が必要です。\n\nWindowsユーザーの1人は圧力が突然跳ねたと報告し、別の報告では0.24.6でタブレットボタンが機能しなくなったとされています。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
+      "h": "73501bcb3d0f",
+      "t": "PhotoCraftのタブレット対応"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[1]": {
+      "h": "a5c8e90d6fb1",
+      "t": "Windowsでの筆圧に関する報告"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[2]": {
+      "h": "751a7a3e5fd3",
+      "t": "ボタンに関する報告"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].q": {
+      "h": "4755ed95d737",
+      "t": "PhotoCraftに生成塗りつぶし機能はありますか？"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].a": {
+      "h": "577fc1d3d810",
+      "t": "PhotoCraftには生成塗りつぶし機能が組み込まれていません。無料のOpenFillベータ版では、最近のグラフィックカードまたはAppleシリコン搭載Macを使い、プロンプトに基づいて選択範囲を塗りつぶせると説明されています。\n\n有料のクラウド機能を使うと、画像のコピーがサービスに送信されます。こちらでは試しておらず、説明はPhotoCraft 0.23までを対象にしています。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].sources[0]": {
+      "h": "bddc34516569",
+      "t": "GitHubのOpenFill"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].q": {
+      "h": "64604fc016a5",
+      "t": "PhotoCraftは古いMacやLinuxで動きますか？"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].a": {
+      "h": "cdd2203d2547",
+      "t": "PhotoCraft は Linux 向けに Flatpak と AppImage を提供しており、Apple シリコン搭載 Mac と Intel Mac に対応しています。古い Intel Mac を macOS 15 で動くようにパッチした複数のユーザーから、バージョン 0.24.6 を含め、Mac アプリを起動できなかったという報告がありました。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
+      "h": "0d5e57808362",
+      "t": "PhotoCraft のダウンロード"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[1]": {
+      "h": "fac47862c478",
+      "t": "古い Mac での報告"
+    },
+    "alt:photoshop:app:compositor.intro": {
+      "h": "a649f71f5243",
+      "t": "macOS 26 以降を搭載した Apple シリコン Mac では、**Compositor を使うとキャンバスを広く使えます**。オプションの MCP 接続を使えば、AI アシスタントで開いているプロジェクトを編集できます。"
+    },
+    "alt:photoshop:app:compositor.rev.intro": {
+      "h": "3d6919f9744d",
+      "t": "Compositor は無料で、1人でメンテナンスされています。"
+    },
+    "alt:photoshop:app:compositor.rev.good[0]": {
+      "h": "dc762a0ab207",
+      "t": "**パネルが少ないので、画像を広く表示できます。**Photoshopのショートカットの多くが使え、⌘Fでツールやコマンドを名前から探せます。"
+    },
+    "alt:photoshop:app:compositor.rev.good[1]": {
+      "h": "54e7add5fa14",
+      "t": "**Compositor はフクロウの羽根の周りに残す背景が PhotoCraft より少なめでした。** それでも端を少し整える必要がありました。"
+    },
+    "alt:photoshop:app:compositor.rev.good[2]": {
+      "h": "ab9ce86acfee",
+      "t": "**要望は実際に実装されています。** トリミングとレイヤー付き PSD の書き出しは、どちらも GitHub で要望され、現在はアプリで使えます。"
+    },
+    "alt:photoshop:app:compositor.rev.bad[0]": {
+      "h": "895d4bb4c4cb",
+      "t": "**色がずれたり、文字が消えたりすることがあります。** Hubble の写真では緑の影が黄色に変わり、都市名の最後の文字が画面上でもエクスポートした画像でも欠けていました。"
+    },
+    "alt:photoshop:app:compositor.rev.bad[1]": {
+      "h": "afaa7de36f15",
+      "t": "**PSD書き出しでは見出しを打ち直すことになるかもしれません。** Compositorは調整を削除し、図形やテキストをピクセルに変換することがあります。"
+    },
+    "alt:photoshop:app:compositor.rev.bad[2]": {
+      "h": "7f47506fb417",
+      "t": "**すべての Mac で開けるわけではありません。** Apple シリコンと macOS 26 以降が必要です。macOS 15 のユーザーがこの要件に気づかず、困った例もあります。"
+    },
+    "alt:photoshop:app:compositor.rev.q[0].text": {
+      "h": "946d81c4af0e",
+      "t": "Apple シリコンでのネイティブな使い心地、非破壊のワークフロー、レイヤー編集、そして全体的に Photoshop に近い操作感が特に気に入っています。"
+    },
+    "alt:photoshop:app:compositor.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].text": {
+      "h": "9671133bbd36",
+      "t": "開発者はSequoia OS 15.xをサポートしないと明確に決めたようです。そのため、Universal binaryであるにもかかわらず、今のところM1 iMacではCompositorを使えません。"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily、2026年"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].text": {
+      "h": "b833b3b6eb19",
+      "t": "起動が速く見た目もすっきりしているので何度も試していますが、いつもワークフローの問題にぶつかります。"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].q": {
+      "h": "8c1c6b9ec678",
+      "t": "Windows 版の Compositor はありますか？"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].a": {
+      "h": "a1db15b5b9e5",
+      "t": "**Windows と Linux 版は非公式のものだけです。** Compositor の開発者は確認もサポートもしていないため、Mac 以外では PhotoCraft のほうが手軽です。"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].sources[0]": {
+      "h": "f3026040e2f6",
+      "t": "他のプラットフォームで使う Compositor"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].q": {
+      "h": "51c1c3cf21e9",
+      "t": "Compositor はすべての PSD を開けますか？"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].a": {
+      "h": "834b3b982978",
+      "t": "Compositor 2.1.1 は、テストした32ビット PSD を開けませんでした。また、Smart Objects を使った2つの小規模なサンプルでは、どちらも統合されました。コピーで作業を始める前に、読み込み時の警告を確認してください。\n\nコードは8ビットと16ビットの RGB または CMYK ファイルに対応していますが、グレースケールは開けません。README には、今も8ビット RGB のみと記載されています。"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
+      "h": "c847bd470969",
+      "t": "Compositor が読み込めるファイル"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[1]": {
+      "h": "f24eb01fbce4",
+      "t": "PSD を読み込むコード"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[2]": {
+      "h": "c4d992d36b72",
+      "t": "PSD のテスト結果"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].q": {
+      "h": "1a6359da26cd",
+      "t": "Compositor で RAW 写真を編集できますか？"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].a": {
+      "h": "99bb4fd439cf",
+      "t": "Compositor の説明には、RAW 現像の手順と、明るさ、色、ディテール、レンズ補正に使う Camera Raw フィルターが記載されています。こちらでは試していません。"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
+      "h": "699856419c03",
+      "t": "RAW 写真を開く"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[1]": {
+      "h": "f27e3c08f750",
+      "t": "Camera Raw フィルター"
+    },
+    "alt:photoshop:app:gimp.intro": {
+      "h": "2842aeb3b1bf",
+      "t": "GIMPは**フィルタをカスタマイズしたり、大量の画像をバッチ処理したりしたい**人向けの無料写真編集アプリです。ここでの結果はLinux上のGIMP 3.2.2のみを対象としています。"
+    },
+    "alt:photoshop:app:gimp.rev.intro": {
+      "h": "e0ad8b205087",
+      "t": "Photoshopに慣れている場合は、**GIMPを覚える時間を確保してください**。"
+    },
+    "alt:photoshop:app:gimp.rev.good[0]": {
+      "h": "a6ffc6975edc",
+      "t": "**サブスクリプションは不要です。** コミュニティによるこのプロジェクトは GPL のもとで無料で提供され、Linux、Windows、Mac 版があります。"
+    },
+    "alt:photoshop:app:gimp.rev.good[1]": {
+      "h": "bd4b11e0bd17",
+      "t": "**マスクやフィルターを編集し続けるには、GIMP 独自の形式で保存してください。** ファイルを開き直しても、マスクに描画したり、フィルターを表示・非表示にしたり、順序を変えたり、調整したりできます。"
+    },
+    "alt:photoshop:app:gimp.rev.good[2]": {
+      "h": "1f8640b2f3bf",
+      "t": "**スクリプトを使えば、複数の画像をまとめて変換できます。** GIMP はプラグインにも対応しています。"
+    },
+    "alt:photoshop:app:gimp.rev.bad[0]": {
+      "h": "139febadc106",
+      "t": "**慣れた編集方法を覚え直す必要がありそうです。** Photoshop を使っていたあるユーザーは、何年も使った後でも、GIMP での基本的な作業に苦労していました。"
+    },
+    "alt:photoshop:app:gimp.rev.bad[1]": {
+      "h": "cb77a23a6ae9",
+      "t": "**Photoshopの自動化については不明です。** GIMPでPhotoshopアクションやパネルをテストできませんでした。"
+    },
+    "alt:photoshop:app:gimp.rev.bad[2]": {
+      "h": "b05f65a36245",
+      "t": "**テキストはピクセル化し、Curves レイヤーは空になって戻ってきました。** この PSD では、他のレイヤーとマスクはインポートとエクスポートの両方で残りました。"
+    },
+    "alt:photoshop:app:gimp.rev.q[0].text": {
+      "h": "17c19626ff0b",
+      "t": "何年たっても、Photoshop なら迷わずできる簡単な作業の一部が、GIMP では今も悪夢のように大変です。"
+    },
+    "alt:photoshop:app:gimp.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].q": {
+      "h": "2d0cb3a68e30",
+      "t": "ファイルを1つずつ手作業で処理せずに、GIMP のスクリプトでまとめて処理できますか？"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].a": {
+      "h": "9f70db577e9b",
+      "t": "**はい、スクリプトを使えばできます。** Linux では、短い Python スクリプトを使って、サイズの大きな PNG 3枚を1回の実行で小さな JPEG に変換できました。標準の一括変換メニューは見つからなかったため、スクリプトを書くか、用意する必要があります。"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
+      "h": "6b43dccbb671",
+      "t": "GIMP のプロジェクト情報"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].q": {
+      "h": "06cfdd3f7beb",
+      "t": "GIMP は今もリリースされていますか？それとも古いソフトですか？"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].a": {
+      "h": "274b02455f97",
+      "t": "**GIMPは今も更新を受けています。** 2026年の3.2シリーズにはMacとWindows向けの修正が含まれていました。"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
+      "h": "cf313684d75f",
+      "t": "GIMP のリリース一覧"
+    },
+    "alt:photoshop:out:gimp.action": {
+      "h": "741ba3f8fe80",
+      "t": "GIMP を見る"
+    },
+    "alt:photoshop:cred[0].text": {
+      "h": "4c5ca9c8d695",
+      "t": "PhotoCraft の画像：Web 版。"
+    },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "米国では、AdobeのフォトプランにPhotoshopとLightroomが含まれ、**月額$19.99**です。年間契約で、毎月請求されます。\n\nLightroomを使うためにこのプランを継続するなら、写真編集アプリを乗り換えても節約にはなりません。料金は2026年12月に確認しました。"
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "無料のPhotoshop代替アプリを比較"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "同じアルプスの湖の写真を開いたPhotoshop"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "「Curves」のプロパティを開いたPhotoshopの夕焼け画像"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Photoshopで同じレイヤーを使ったRivieraのポスター"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "インストールせずにブラウザーで編集したい方に"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "描画やデジタルペイントをしたい方に"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "ac10cb3106e2",
+      "t": "**Photoshopは3つの作業すべてで最速でした**。Mac上でGIMPおよびPhotoCraftと比べました。別のテストでより大きなファイルを使ったところ、CompositorはPhotoCraftの約半分の時間でPNGを書き出しました。"
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "1f70bee3c045",
+      "t": "Macでのテスト2回とLinuxでのテスト1回。各テストで3つの作業を実施 · 2026年12月26日と27日"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "16e4afc8b87e",
+      "t": "Compositor 1.9.5 (build 91) は Mac アプリとして、PhotoCraft 0.24.6 は Google Chrome 159.0.8154.113 でウェブ版として、同じ Mac mini（M4、10コア、16 GB メモリー、macOS 26.6.2、1920 × 1080 ディスプレイ）で実行しました。どちらのアプリもオフラインで動作させました。このページの機能確認の一部で使用した Compositor 2.1.1 の計測はしていません。使用したのは、不透明な 8-bit ラスターレイヤー3枚からなる、非圧縮の合成 8192 × 6144 RGB PSD（604 MB）です。PhotoCraft の各ラウンドの前に、フォルダーウィンドウを毎回同じ初期状態に合わせました。2026年12月26日には、それぞれのアプリで両ファイルを別セッションで3回ずつ書き出しました。12月27日には、同じ Mac で5ラウンドにわたって、両アプリが交互にファイルを開く順番を入れ替えました。各作業では真ん中の時間（中央値）を採用しています。開く時間は、ファイル選択画面でファイルを確認してから最後の目に見える変化までの時間で、PhotoCraft のメモリーに関するプロンプトや、中央のレイヤーをクリックした際の応答も含みます。PhotoCraft の計測時間には、選択中のレイヤーの周囲で点滅する枠線の表示も含まれます。点滅の時間を差し引いても、開くのに約3秒かかり、PhotoCraft はやはり C 評価でした。PNG の書き出しとレイヤー付き PSD の保存は、コマンド実行からファイルへの最後の変更までの時間で、パス入力と5秒間の安定性チェックは除外しています。完成した画像はすべて、計測結果を開く前に自ら目視で確認し、PNG、PSD のプレビュー、3枚すべてのレイヤーの1ピクセル1ピクセルまで検証しました。これらは単純な画像レイヤーだったため、このテストではテキストやマスク、エフェクトを編集可能なまま保持できるかどうかは分かりません。Photoshop については、GIMP および PhotoCraft と比較した別のテストで計測しており、その結果を以下に示します。"
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "3c5549e0e04b",
+      "t": "Photoshopの作業はスクリプトで実行したため、その時間にはメニューやダイアログは含まれていません。PhotoshopとCompositorを直接比較して計測したことはまだありません。ファイルには単純な画像レイヤーしか含まれていませんでした。"
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "色の再現度はどのくらいですか？"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "Macアプリ3つすべてで、このハッブル宇宙望遠鏡の写真の12レイヤーを保持できました。元の色を保てたのは2つだけです。Photoshopは元の色を正確に再現し、PhotoCraftの画像もほとんど見分けがつきませんでした。Compositorでは星雲が黄色になりました。PNGのすべてのピクセルで、青の値が0でした。"
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Photoshopで元画像と同じ色を保った、Bug Nebulaの緑と金色の雲"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "PhotoCraftで同じ緑の影と金色のハイライトを再現"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Compositorでは雲と影が黄色に変化"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "色のテストを2つ見る"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Photoshopのテンプレートを編集し続けられますか？"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "旅行ポスターは、街の名前を変えてデザインをそのまま使えると便利です。MacアプリでNiceをLyonに変更したところ、PhotoshopとPhotoCraftでは名前全体が書き出されました。CompositorのPNGでは「LYO」までしか表示されませんでした。"
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "フォントがないと、Photoshopでもレイアウトが変わることがあります。ここでは3つのアプリすべてで、同じMacにArial Boldをインストールしました。PhotoCraftのPSDでは、Photoshopで名前を編集できました。Compositor 1.9.5では、文字が1つ欠けた状態のまま画像に変換されました。"
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "丘と夕日の下、日付の上に「NICE」と書かれたRivieraの旅行ポスター"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "編集可能なポスターをダウンロード（PSD）"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "Photoshopで日付の上に「LYON」の4文字が中央揃えで表示"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "PhotoCraftで日付の上に「LYON」の4文字すべてが表示"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Compositorでは日付の上に「LYO」だけが表示"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "元の文字と書き出し結果を比較"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "レイヤーとスマートオブジェクト"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "来週クライアントが商品写真を差し替える場合、スマートオブジェクトなら元のアートワークをレイアウト内に残せます。スマートオブジェクトを含む小さなサンプルファイルを2つ試したところ、PhotoCraftではスマートオブジェクトのまま保持されました。Compositorでは通常の画像レイヤーに変換されました。画像を移動することはできますが、元データとのリンクは失われます。"
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "ファイルの結果を見る"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "細い羽毛まで残して切り抜けるのは？"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshopでは、フクロウの顔の周りにある細い羽毛までワンクリックで残せました。**PhotoCraftでは背景の大部分が残りました。**フクロウの周りを囲むと改善しましたが、細い羽毛が切れてしまいました。Compositorでは背景のほとんどを除去できましたが、細い縁と耳の羽毛の間に背景が少し残りました。ここで使ったのはMacアプリのPhotoCraft 0.24.6とCompositor 2.1.1です。"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Photoshopでフクロウをきれいに切り抜いた画像。プロパティパネルにレイヤーマスクが表示"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "PhotoCraftでワンクリックした後の同じフクロウ。背景の大部分が残った状態"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraftで周囲を囲んで切り抜いたフクロウ。頭の後ろと耳の間に背景が残った状態"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Compositorで切り抜いた同じフクロウ。左耳の羽毛の間に背景が少し残った状態"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "大きなオブジェクトを消した後、どれくらい修正が必要ですか？"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "6b345e7be323",
+      "t": "**バスの背後の丘の斜面が、両方の無料アプリで編集の痕跡を明らかにしました。** Compositor は丘を鋭く切り取り、空をぼかしました。一方 PhotoCraft は岩の模様を繰り返し、輪郭を残しました。\n\nPhotoshop の砂漠はおおむね自然に見えました。3 つの Mac アプリはいずれも、柔らかな背景に対して小さな明るい星をきれいに除去しました。"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Compositorでなげなわツールを使い、輪郭を選択した砂漠の放置バス"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshopでバスを消し、砂漠の地面で置き換えた画像"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositorでバスを消し、砂漠の地面で置き換えた画像。丘がくっきり途切れ、空に白っぽいにじみがある"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "PhotoCraftでバスを粗く繰り返された岩の模様で覆った画像"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "cmp:photoshop:trial.summary": {
+      "h": "30db4e5f5a13",
+      "t": "**Compositor は 604 MB の PSD を開き、フルサイズの PNG を書き出すのにかかった時間が PhotoCraft の約半分だった**。同じ Mac で比較したもので、レイヤー付き PSD の保存も約3分の1秒ほど速かった。"
+    },
+    "cmp:photoshop:trial.method": {
+      "h": "16e4afc8b87e",
+      "t": "Compositor 1.9.5 (build 91) は Mac アプリとして、PhotoCraft 0.24.6 は Google Chrome 159.0.8154.113 でウェブ版として、同じ Mac mini（M4、10コア、16 GB メモリー、macOS 26.6.2、1920 × 1080 ディスプレイ）で実行しました。どちらのアプリもオフラインで動作させました。このページの機能確認の一部で使用した Compositor 2.1.1 の計測はしていません。使用したのは、不透明な 8-bit ラスターレイヤー3枚からなる、非圧縮の合成 8192 × 6144 RGB PSD（604 MB）です。PhotoCraft の各ラウンドの前に、フォルダーウィンドウを毎回同じ初期状態に合わせました。2026年12月26日には、それぞれのアプリで両ファイルを別セッションで3回ずつ書き出しました。12月27日には、同じ Mac で5ラウンドにわたって、両アプリが交互にファイルを開く順番を入れ替えました。各作業では真ん中の時間（中央値）を採用しています。開く時間は、ファイル選択画面でファイルを確認してから最後の目に見える変化までの時間で、PhotoCraft のメモリーに関するプロンプトや、中央のレイヤーをクリックした際の応答も含みます。PhotoCraft の計測時間には、選択中のレイヤーの周囲で点滅する枠線の表示も含まれます。点滅の時間を差し引いても、開くのに約3秒かかり、PhotoCraft はやはり C 評価でした。PNG の書き出しとレイヤー付き PSD の保存は、コマンド実行からファイルへの最後の変更までの時間で、パス入力と5秒間の安定性チェックは除外しています。完成した画像はすべて、計測結果を開く前に自ら目視で確認し、PNG、PSD のプレビュー、3枚すべてのレイヤーの1ピクセル1ピクセルまで検証しました。これらは単純な画像レイヤーだったため、このテストではテキストやマスク、エフェクトを編集可能なまま保持できるかどうかは分かりません。Photoshop については、GIMP および PhotoCraft と比較した別のテストで計測しており、その結果を以下に示します。"
+    },
+    "cmp:photoshop:trial.metric": {
+      "h": "684529e354f6",
+      "t": "Mac での Compositor と PhotoCraft"
+    },
+    "cmp:photoshop:trial.gn[Compositor]": {
+      "h": "45144e553b05",
+      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
+    },
+    "cmp:photoshop:trial.gn[PhotoCraft]": {
+      "h": "45144e553b05",
+      "t": "これらのMacでの結果はブラウザでのCompositorとPhotoCraftの比較です。Photoshopはこのテストに含まれていません。"
+    },
+    "cmp:photoshop:add[0].metric": {
+      "h": "c97e9d7f75cd",
+      "t": "Linux での GIMP と PhotoCraft"
+    },
+    "cmp:photoshop:add[0].summary": {
+      "h": "7994cc12ea75",
+      "t": "**Linuxでは3つの作業すべてでGIMPが速くなりました。** 最も時間短縮が大きかったのはレイヤー付きPSDの書き込みで、PhotoCraftの約半分の時間で済みました。\n\nどちらもPNGとPSDで画像を保持しました。レイヤーはシンプルな画像だったため、テキストやエフェクトが編集可能なままかは分かりません。"
+    },
+    "cmp:photoshop:add[0].method": {
+      "h": "e227e061788d",
+      "t": "2026年12月26日に、NVIDIA L4 を搭載した Linux コンピューター 1 台で、Chromium 156.0.8078.159 上の GIMP 3.2.2 と Web 版 PhotoCraft 0.24.6 を実行しました。PNG、PSD プレビュー、3 つのラスターレイヤーすべてでピクセルが完全に一致しました。各アプリで練習を 2 回行った後、3 ラウンドで先行するアプリを交互に入れ替え、各作業について中央値を採用しました。開く操作は「開く」ボタンから最後の再描画までを計測し、PhotoCraft のメモリに関するプロンプトも含めました。エクスポートはコマンド実行から最後のファイル変更までを計測し、ダイアログの時間も含めました。GIMP はエクスポート中に Glycin イメージローダーが独自のサンドボックスなしで実行されたと報告しました。これにより GIMP の時間が短くなった可能性があります。どちらのアプリもオフラインで実行されました。"
+    },
+    "cmp:photoshop:add[0].gn[GIMP]": {
+      "h": "42243116a031",
+      "t": "GIMPのLinuxでの結果は、PhotoCraftのウェブ版との比較です。このテストにPhotoshopは含まれていませんでした。"
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "t": "PhotoCraft で作成した PSD を Photoshop を使う人に送り返すことはできますか？"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "t": "**はい、私たちが試したリビジョンについては可能です。** PhotoCraft の Mac アプリでポスターの都市名を変更し、PSD として保存しました。Photoshop でもテキストを編集できました。クライアントが Smart Object 内の写真を差し替える必要がある場合は、切り替えを決める前に別途試してみてください。"
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "t": "PhotoCraft のレビューを読む"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "t": "Photoshop と同じことができる無料のエディターはありますか？"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "t": "**PhotoCraft も Compositor も、Photoshop のすべてのワークフローをカバーしていません。** たとえば、PhotoCraft では Photoshop の UXP パネルを実行できず、Compositor ではインポートした Smart Object がピクセルに変換されます。特定のプラグインや再利用可能なモックアップに依存している場合は、まずそれを確認してください。"
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "t": "編集機能を比較する"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "t": "Compositor で作成した見出しを Photoshop で編集し続けることはできますか？"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "t": "**今後の修正のために .comp プロジェクトを保存してください。** Compositor は PSD にエクスポートする際、文字をピクセルとして出力します。チームの誰かが Photoshop で見出しを書き直す必要がある場合は、編集可能なテキストレイヤーを含む Photoshop 版を保持してください。"
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "t": "Compositor のレビューを読む"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "t": "すべてのレイヤーが残っているのに、なぜ PSD の見た目が変わるのですか？"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "t": "エディターはレイヤーを保持しながら、**エフェクトの描画方法だけを変えることがあります**。パターンや色調整でこの現象が見られました。ファイルを統合したり印刷に送ったりする前に、エクスポートした PNG と元のファイルを見比べてください。"
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "t": "ピクセルの差分を確認する"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "t": "Photoshop のアクションを PhotoCraft で再利用できますか？"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "t": "**一部のアクションには変更が必要です。** PhotoCraft は実行できないステップで停止し、そのステップ名を表示します。撮影全体に適用する前に、写真 1 枚のコピーでアクションを試してみてください。"
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "t": "アクションのサポート状況を確認する"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "キャンバスに合成された土星のポスターが表示された GIMP と、紫色の山々に浮かぶ土星とその環、そして右側のレイヤーパネルにある Saturn、Ice rings、Twilight sky を含む 10 件の名前付きレイヤー"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "土星のポスターの上にある分割プレビューで「色相と彩度」ダイアログを開いたGIMP。左側は紫色への色相シフト、右側は元の色を示し、レイヤーパネルでは土星レイヤーが選択されている"
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "52aee6d3cce0",
+      "t": "1台のMacで3回から5回 · 2026年12月27日"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "d2a037382066",
+      "t": "Mac上のPhotoshop、GIMP、PhotoCraft"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "9c70f861e1d1",
+      "t": "**3 件のジョブすべてで Photoshop が最速でした。** Photoshop は PNG を、無料アプリ 2 件のどちらよりも半分以下の時間でエクスポートしました。GIMP と PhotoCraft の Web 版は PSD をほぼ同じ速さで開きました。リサイズが速かったのは PhotoCraft で、エクスポートが速かったのは GIMP でした。"
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "98f7df8949f2",
+      "t": "2026年12月27日、メモリ16 GBとmacOS 26.6.2を搭載した1台のM4 Mac mini上で、Photoshop 2027（28.1.0）、GIMP 3.2.8、およびGoogle Chrome 159.0.8154.113上のWeb版PhotoCraft 0.24.6を実行しました。3つとも、2レイヤーの同じ7,680 × 5,760 PSDを使用しました。練習の後、すべての作業を3回実行し、その後、時間のばらつきが15%を超えたものがあったため、PNGの書き出しとリサイズをさらに2回実行しました。順序は毎回変え、各作業では中央の時間を採用しました。読み込みは、ファイルを引き渡してから画像が表示されるまでを計測しました。PhotoCraftについては、そのメモリ警告も含みます。警告はスクリプトで確認し、各読み込みのうち約0.43秒は、その確認を待つタイマーの時間でした。PNGの計測は、ファイルへの最後の変更時点で停止しました。当初は、PhotoshopのPNGはスクリプトが戻るまでを計測する予定でした（中央値1.15秒）。結果を確認した後、GIMPとPhotoCraftの計測方法に合わせるため、完成したファイル時点（0.59秒）に切り替えました。Photoshopの読み込みとリサイズの時間は、Photoshopに再描画を指示してからスクリプトが戻った時点で終わりますが、その時点で画像が表示されたことを画面上で確認したわけではありません。GIMPとPhotoCraftは、画像の変化が止まった時点で終わります。空のPhotoshopスクリプトは約0.08秒かかり、その時間はPhotoshopの時間に含めたままにしました。GIMPのリサイズは3.14秒から3.65秒の範囲で、中央値は3.20秒でしたが、なぜそれほどばらついたのかはわかりません。元のPNGの計測方法では、Photoshopは100点、GIMPは67.18、PhotoCraftは66.76でしたが、3つとも文字評価は変わりませんでした。すべてのPNGが元の画像とピクセル単位で一致し、リサイズされたすべての画像で、両方のレイヤーが3,840 × 2,880で保持されていました。"
+    },
+    "cmp:photoshop:add[1].gn[Photoshop]": {
+      "h": "fc15f681802e",
+      "t": "Photoshopの作業はスクリプトで実行したため、その時間にはメニューやダイアログは含まれていません。GIMPとPhotoCraftは、キーボードとマウスで操作しました。"
+    }
+  }
+}

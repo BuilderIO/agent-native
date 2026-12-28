@@ -16,7 +16,7 @@ A2A est le substrat de la délégation entre applications dans ce cadre, notamme
 Concepts clés :
 
 - **Carte d'agent** : métadonnées publiques sur `/.well-known/agent-card.json` décrivant skills et ses fonctionnalités
-- **JSON-RPC** : les applications natives d'agent utilisent `POST /_agent-native/a2a` ; les pairs externes/anciens peuvent utiliser `POST /a2a`
+- **JSON-RPC** : les applications Agent-Native utilisent `POST /_agent-native/a2a` ; les pairs externes/anciens peuvent utiliser `POST /a2a`
 - **Tâches** — chaque message crée une tâche avec un cycle de vie (soumis, en cours d'exécution, terminé, échoué, annulé)
 - **Authentification du porteur JWT** — la production A2A nécessite `A2A_SECRET` ou un ancien `apiKeyEnv` explicite
 
@@ -99,10 +99,10 @@ export default defineNitroPlugin((nitro) => {
 Ce montage :
 
 - `GET /.well-known/agent-card.json` : métadonnées de découverte publiques.
-- `POST /_agent-native/a2a` : point de terminaison JSON-RPC natif de l'agent principal.
+- `POST /_agent-native/a2a` : point de terminaison JSON-RPC Agent-Native principal.
 - `POST /_agent-native/a2a/_process-task` — route de processeur asynchrone interne, signée avec `A2A_SECRET`.
 
-Le client utilise également `/a2a` pour les agents externes qui exposent le chemin hérité/simple. Les déploiements natifs d'agent de production doivent définir `A2A_SECRET` ; sans cela, les environnements d'exécution hébergés échouent au lieu d'accepter le travail à distance non authentifié.
+Le client utilise également `/a2a` pour les agents externes qui exposent le chemin hérité/simple. Les déploiements Agent-Native de production doivent définir `A2A_SECRET` ; sans cela, les environnements d'exécution hébergés échouent au lieu d'accepter le travail à distance non authentifié.
 
 ## Carte d'agent {#agent-card}
 
@@ -278,7 +278,7 @@ Lorsque `message/send` est appelé avec `async: true`, le gestionnaire JSON-RPC 
 
 > [!IMPORTANT]
 > **Délai d'expiration du webhook et de la passerelle sans serveur :**
-> Les passerelles d'environnement hébergées (telles que Netlify, Vercel ou Cloudflare Workers) imposent des limites d'exécution strictes (souvent de 10 à 30 secondes) sur les routes HTTP publiques. Étant donné que les boucles d'agent peuvent prendre beaucoup de temps pour exécuter des requêtes, récupérer le contexte et exécuter des outils, vous ** devez utiliser `async: true`** lorsque vous appelez des points de terminaison A2A ou gérez un webhooks externe. Cela renvoie immédiatement un statut `working` à la passerelle API, gardant la connexion ouverte pendant quelques millisecondes seulement, tandis que le `/process-task` POST auto-déclenché exécute la boucle d'agent en arrière-plan. Ne bloquez pas la requête HTTP principale en attendant la fin de la boucle de l'agent.
+> Les passerelles d'environnement hébergées (telles que Netlify, Vercel ou Cloudflare Workers) imposent des limites d'exécution strictes (souvent de 10 à 30 secondes) sur les routes HTTP publiques. Étant donné que les boucles d'agent peuvent prendre beaucoup de temps pour exécuter des requêtes, récupérer le contexte et exécuter des outils, vous **devez utiliser `async: true`** lorsque vous appelez des points de terminaison A2A ou gérez un webhooks externe. Cela renvoie immédiatement un statut `working` à la passerelle API, gardant la connexion ouverte pendant quelques millisecondes seulement, tandis que le `/process-task` POST auto-déclenché exécute la boucle d'agent en arrière-plan. Ne bloquez pas la requête HTTP principale en attendant la fin de la boucle de l'agent.
 
 Les messages contiennent des parties saisies : le texte, les données structurées et les fichiers peuvent tous voyager dans un seul message :
 
@@ -486,7 +486,7 @@ const handler = createAnthropicManagedAgentsHandler({
 
 ## Invocation d'un espace de travail programmatique {#programmatic-invoke}
 
-Pour les espaces de travail natifs d'agent, préférez l'assistant `agentNative` lorsque du code ou un
+Pour les espaces de travail Agent-Native, préférez l'assistant `agentNative` lorsque du code ou un
 L'application sans tête doit découvrir les applications sœurs et les appeler par identifiant, nom ou
 URL. Il utilise les mêmes primitives de découverte et d'invocation A2A que le
 Commandes `agent-native agents` et `agent-native invoke` CLI.
@@ -507,7 +507,7 @@ console.log(`Called ${result.target.name}: ${result.responseText}`);
 
 Utilisez ceci pour les mini-applications composables : Dispatch ou une application Orchestrator découvre
 frères et sœurs de l'espace de travail, puis appelle l'application spécialisée propriétaire du fournisseur,
-ensemble de données ou flux de travail. Dans les applications natives d'agent de production, définissez `A2A_SECRET` dans chaque
+ensemble de données ou flux de travail. Dans les applications Agent-Native de production, définissez `A2A_SECRET` dans chaque
 environnement d'application et transmettre l'identité de l'appelant (`userEmail`) afin que les appels sortants soient
 signé en tant que jetons au porteur JWT. Utilisez `apiKeyEnv` uniquement pour les anciens homologues externes qui
 attendez-vous à un jeton de porteur statique. Utilisez actions local au lieu de vous invoquer.
@@ -592,7 +592,7 @@ Les tâches persistent dans la table `a2a_tasks` SQL et peuvent être récupér�
 
 ## Sécurité {#security}
 
-Définissez `A2A_SECRET` sur chaque application de production qui appelle ou reçoit du trafic A2A. Les appelants natifs de l'agent signent les jetons du porteur JWT avec ce secret afin que les destinataires puissent vérifier l'identité de l'appelant avant le début de la boucle de l'agent.
+Définissez `A2A_SECRET` sur chaque application de production qui appelle ou reçoit du trafic A2A. Les appelants Agent-Native signent les jetons du porteur JWT avec ce secret afin que les destinataires puissent vérifier l'identité de l'appelant avant le début de la boucle de l'agent.
 
 Pour les homologues externes qui utilisent toujours un jeton statique partagé, définissez `apiKeyEnv` dans votre configuration sur le nom d'une variable d'environnement contenant le jeton de support attendu :
 

@@ -1,12 +1,18 @@
+import { guideData, sharedEntry } from "./guides/comparisons";
+import { additionalFeatures } from "./store-additional-features-data";
 import { dataDate } from "./store-data-date";
 import { groupReport } from "./store-group-report-data";
 import { relatedFeatures } from "./store-related-features";
 // Support can be verified from first-party references. Hands-on checks are identified separately.
 export const evidenceUrl =
   "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/README.md";
-const photoEditing = evidenceUrl.replace(
+const macPsdResults = evidenceUrl.replace(
   "/README.md",
-  "/photocraft/editing/README.md",
+  "/psd-import/mac-apps/README.md",
+);
+const posterType = evidenceUrl.replace(
+  "/README.md",
+  "/fieldwork/visual/template-edits.md#type-on-the-riviera-poster",
 );
 const adobe = "https://helpx.adobe.com/photoshop/desktop/";
 const pinned =
@@ -20,6 +26,10 @@ const adjustments =
   "create-manage-layers/create-layer-compositions/non-destructive-editing-techniques.html";
 const fc =
   "https://github.com/storytold/figcraft/blob/7caa0f2a188a0ce83e7d50562dfff50d81705d20";
+const storeEditions = evidenceUrl.replace(
+  "/README.md",
+  "/figcraft/editing/README.md#store-editions",
+);
 const fig = fc + "/README.md";
 const figma = "https://help.figma.com/hc/en-us/articles/";
 const sharing = figma + "360040531773-Share-files-and-prototypes";
@@ -31,7 +41,7 @@ export const labels = {
   partial: "Partial",
   missing: "Unavailable",
   unknown: "Unverified",
-  mod: "With mod",
+  mod: "With a mod",
 } as const;
 export type Status = keyof typeof labels;
 type Feature = readonly [
@@ -50,11 +60,11 @@ export type Report = {
 
   rows: readonly Feature[];
 };
-export const featureIntros: Partial<Record<string, string>> = {
+const featureIntros: Partial<Record<string, string>> = {
   photoshop:
-    "All three editors cover **layers, masks and curves**. Photoshop pulls ahead for **reusable Smart Objects and batch edits**. If you hand off layered files, check which parts stay editable after saving.",
+    "**PhotoCraft can send editable text back to Photoshop.** Compositor turns it into pixels and leaves adjustment layers out of the PSD.\n\nAll four editors let you blend layers, paint masks and adjust contrast. GIMP kept our masks and filters editable in its own project format, but its PSD export turned text into pixels.\n\nIf you process a shoot with Photoshop actions and plug-ins, check those first. PhotoCraft can run some actions, but it can’t load your Photoshop plug-ins.",
   figma:
-    "FigCraft and Figma support **components and interactive prototypes**. OpenPencil is another option for editing .fig files. FigCraft lets you manage your own design files. Figma makes it easier to **share a library across a team**.",
+    "All three editors let you **reuse components**. For a clickable prototype you can send offline, choose FigCraft. For **live editing and a hosted team library**, choose Figma. The FigCraft and OpenPencil columns cover the Agent-Native versions.",
   miro: "For **live workshops**, Miro has the widest range of tools. Excalidraw is a good fit for **sketching together**, while Mermaid keeps **diagrams editable as text**.",
   "vs-code":
     "Every editor here has **Git tools and a terminal**. The bigger differences are in **extensions, debugging and remote work**. Check the tools you rely on before moving a project.",
@@ -75,7 +85,7 @@ const reports: Partial<Record<string, Report>> = {
         "Open a layered PSD",
         "verified",
         "verified",
-        "Photoshop and the standard web version of PhotoCraft opened all 26 PSDs. Of 22 comparable exports, 12 matched exactly and 17 stayed within 8 levels per channel. We excluded three 32-bit files and one artboard with different dimensions.",
+        "Layers can remain editable even when effects look different, especially patterns and color adjustments.",
         samples + "riviera.psd",
         psd,
       ],
@@ -84,8 +94,11 @@ const reports: Partial<Record<string, Report>> = {
         "Layer masks",
         "verified",
         "verified",
-        "Both editors let you hide part of a layer without erasing it. PhotoCraft kept a blank mask when we reopened the PSD. We haven’t checked painted edges.",
-        photo + "#L119-L125",
+        "In PhotoCraft’s Mac app, we reopened a project and painted on the same mask again. The original image stayed intact.",
+        evidenceUrl.replace(
+          "/README.md",
+          "/fieldwork/visual/README.md#painting-on-a-saved-photocraft-mask",
+        ),
         adobe + "create-masks/layer-masks/edit-and-refine-layer-masks.html",
       ],
       [
@@ -93,8 +106,8 @@ const reports: Partial<Record<string, Report>> = {
         "Curves adjustment layers",
         "verified",
         "verified",
-        "PhotoCraft reopened the Curves controls. Photoshop recognized the adjustment layer. We didn’t test custom points.",
-        photo + "#L103-L105",
+        "In PhotoCraft’s Mac app, our Curves sample looked almost identical to Photoshop’s original. When Photoshop reopened the saved copy, the pictures matched pixel for pixel.",
+        macPsdResults + "#results",
         adobe +
           "adjust-color/color-corrections/apply-color-adjustments-with-adjustments-panel.html",
       ],
@@ -103,8 +116,8 @@ const reports: Partial<Record<string, Report>> = {
         "Editable filters",
         "verified",
         "verified",
-        "We could still adjust Gaussian Blur on a Smart Object after reopening the PSD in PhotoCraft. Photoshop kept the blur enabled at the same radius. We didn’t adjust it there.",
-        photo,
+        "PhotoCraft’s guide says you can change, hide or reorder filters applied to a Smart Object.",
+        photo + "#L151-L154",
         adjustments,
       ],
       [
@@ -112,7 +125,7 @@ const reports: Partial<Record<string, Report>> = {
         "Compare edits",
         "verified",
         "verified",
-        "Toggle Last State switches between edits in PhotoCraft. Photoshop lets you revisit snapshots in the History panel.",
+        "PhotoCraft’s guide lists Toggle Last State for switching between edits. Photoshop lets you revisit snapshots in the History panel.",
         photo + "#L167",
         adobe +
           "get-started/set-up-toolbars-panels/history-panel-overview.html",
@@ -123,7 +136,7 @@ const reports: Partial<Record<string, Report>> = {
         "mod",
         "verified",
         "In Photoshop, choose View > Quick Compare and drag the divider to see what changed since you opened the image. PhotoCraft’s History wipe mod lets you pick an earlier edit.",
-        "/apps/?tab=mods&mod=photocraft-history-wipe",
+        "/apps/mods/photocraft-history-wipe/",
         adobe +
           "get-started/learn-the-basics/compare-edits-with-quick-compare.html",
         "History wipe",
@@ -133,9 +146,9 @@ const reports: Partial<Record<string, Report>> = {
         "Text and masks in saved PSDs",
         "partial",
         "verified",
-        "After replacing a missing font, we could edit the new text layer in Photoshop. Both blank masks stayed linked and enabled. We didn’t test painted edges.",
-        photoEditing,
-        photoEditing + "#photoshop-handoff",
+        "In one poster saved by PhotoCraft for Mac, the edited text stayed editable in Photoshop. We haven’t checked whether Photoshop can still edit a mask painted in PhotoCraft.",
+        posterType,
+        posterType,
       ],
       [
         "actions",
@@ -192,10 +205,10 @@ const reports: Partial<Record<string, Report>> = {
       [
         "libraries",
         "Shared libraries",
-        "partial",
+        "missing",
         "verified",
-        "FigCraft’s browser editor published a component but required the desktop app to link a local library. Figma hosts shared libraries on eligible plans.",
-        fc + "/docs/components-parity.md#libraries",
+        "The Agent-Native version of FigCraft can’t link a local library or connect to a library server. Figma hosts team libraries on eligible plans.",
+        storeEditions,
         libraries,
       ],
       [
@@ -203,17 +216,17 @@ const reports: Partial<Record<string, Report>> = {
         "Interactive prototypes",
         "verified",
         "verified",
-        "FigCraft can export a standalone HTML prototype. Figma lets you share a link that follows your latest changes.",
-        fig,
+        "FigCraft’s offline HTML export keeps links between screens but drops overlays and transitions. Figma’s prototype link follows your latest changes.",
+        fc + "/docs/prototyping-parity.md?plain=1#L108",
         sharing,
       ],
       [
         "collaboration",
         "Live collaboration",
-        "partial",
+        "missing",
         "verified",
-        "FigCraft’s live sessions are in preview and need a local network or a server. Figma hosts the shared file.",
-        fig,
+        "Figma lets teammates edit the same file together. The Agent-Native version of FigCraft can’t host or join a live session.",
+        storeEditions,
         sharing,
       ],
       [
@@ -239,7 +252,7 @@ const reports: Partial<Record<string, Report>> = {
         "Edit and save .fig files",
         "partial",
         "verified",
-        "Figma opened a button set saved by FigCraft. Moving the label in the main component moved it in both instances, and the red Cancel button kept its override. We haven’t tried a whole design system.",
+        "Figma opened a button set saved by FigCraft in its web version. Moving the label in the main component moved it in both instances, and the red Cancel button kept its override. We haven’t tried a whole design system.",
         formats,
         figma + "360040028114-Export-static-designs-from-Figma",
       ],
@@ -252,17 +265,31 @@ export type FeatureGrid = {
     id: string;
     name: string;
     values: Status[];
-    note: string;
+    /** Left out when the marks say it all. */
+    note?: string | undefined;
+    /** Said instead of “Unverified”, by column. */
+    reasons?: string[];
+    /** Columns whose reason is written in the cell, in place of the mark. */
+    shown?: number[];
     sources: string[];
     mod?: string;
     tested?: number[];
   }[];
 };
-export function featureReport(slug: string): FeatureGrid | undefined {
+export function featureIntro(slug: string) {
+  return guideData(slug)?.gridIntro ?? sharedEntry(featureIntros, slug);
+}
+
+export function featureReport(
+  slug: string,
+  editor?: string,
+): FeatureGrid | undefined {
+  const own = guideData(slug);
+  if (own) return own.grid;
   const editing =
     slug === "photoshop"
-      ? ["masks", "curves", "smart-filters", "history"]
-      : ["layout", "components", "libraries", "inspection"];
+      ? ["masks", "curves"]
+      : ["layout", "components", "inspection"];
   const pair = reports[slug];
   if (!pair) return groupReport(slug);
   return {
@@ -270,71 +297,115 @@ export function featureReport(slug: string): FeatureGrid | undefined {
       pair.app,
       pair.original,
       slug === "figma" ? "OpenPencil" : "Compositor",
+      ...(slug === "photoshop" ? ["GIMP"] : []),
     ],
     rows: pair.rows.map(([id, name, left, right, note, a, b, mod]) => {
       const related = relatedFeatures[slug]?.[id];
       if (!related) throw new Error(`Missing related feature: ${slug}/${id}`);
       const [support, extra, source] = related;
+      const gimp =
+        slug === "photoshop" ? relatedFeatures.gimp?.[id] : undefined;
+      if (slug === "photoshop" && !gimp)
+        throw new Error("Missing GIMP feature: " + id);
+      const tested =
+        id === "open-psd" || id === "fig"
+          ? [0, 1, 2]
+          : id === "psd-handoff"
+            ? [0, 1]
+            : editing.includes(id) ||
+                (slug === "figma" && ["shapes", "pdf"].includes(id))
+              ? [0]
+              : [];
+      if (
+        gimp &&
+        [
+          "open-psd",
+          "masks",
+          "curves",
+          "smart-filters",
+          "history",
+          "divider",
+          "psd-handoff",
+        ].includes(id)
+      )
+        tested.push(3);
       return {
         id,
         name,
-        values: [left, right, support],
-        note: note + " " + extra,
-        sources:
-          id === "open-psd"
-            ? ["psd-import", "psd-import", "psd-import/compositor"].map((dir) =>
-                evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
-              )
+        values: [left, right, support, ...(gimp ? [gimp[0]] : [])],
+        note:
+          editor === "photocraft"
+            ? note
+            : editor === "compositor"
+              ? extra
+              : [note, extra, gimp?.[1]].filter(Boolean).join(" "),
+        sources: [
+          ...(id === "open-psd"
+            ? [macPsdResults, macPsdResults + "#how-we-ran-it", macPsdResults]
             : id === "fig"
               ? ["fig-files", "storefront/figma", "fig-files"].map((dir) =>
                   evidenceUrl.replace("/README.md", "/" + dir + "/README.md"),
                 )
               : [
-                  ...(editing.includes(id)
-                    ? [
-                        slug === "photoshop"
-                          ? photoEditing
-                          : evidenceUrl.replace(
-                              "/README.md",
-                              "/figcraft/editing/README.md",
-                            ),
-                        b,
-                      ]
-                    : [a, b]),
+                  slug === "figma" && editing.includes(id)
+                    ? evidenceUrl.replace(
+                        "/README.md",
+                        "/figcraft/editing/README.md",
+                      )
+                    : a,
+                  b,
                   source,
-                ],
+                ]),
+          ...(gimp ? [gimp[2]] : []),
+        ],
         ...(mod ? { mod } : {}),
-        tested:
-          id === "open-psd" || id === "fig"
-            ? [0, 1, 2]
-            : id === "psd-handoff"
-              ? [0, 1]
-              : editing.includes(id) ||
-                  (slug === "figma" && ["shapes", "pdf"].includes(id))
-                ? [0]
-                : [],
+        tested,
       };
     }),
   };
 }
-export const evidenceNote =
-  "Checks indicate support confirmed in testing or from project and extension sources. Expand a row for evidence and limitations.";
+// Source access is graded under Customization, so these rows aren’t counted.
+const sourceRows: Record<string, string> = {
+  "open-source": "open source",
+  "source-code": "source code",
+};
+export const countsTowardFeatures = ({ id = "" }: { id?: string }) =>
+  !(id in sourceRows);
+const evidenceNotes = {
+  page: "A check marked “Hands-on” is one we tested ourselves. The other checks come from documentation or source code. Expand a row for evidence and limitations.",
+  markdown:
+    "A result marked “(hands-on)” is one we tested ourselves. Other supported results come from documentation or source code.",
+};
+export function featuresNote(
+  rows: FeatureGrid["rows"],
+  format: keyof typeof evidenceNotes = "page",
+) {
+  const note = evidenceNotes[format];
+  const row = rows.find((item) => !countsTowardFeatures(item));
+  return row
+    ? `${note} The ${sourceRows[row.id]} row isn’t counted here, because source access is part of Customization.`
+    : note;
+}
 export function featureReportMarkdown(
   slug: string,
   report = featureReport(slug),
+  localizedNames?: readonly string[],
 ) {
   if (!report) return [];
+  const introduction = localizedNames ? undefined : featureIntro(slug);
   return [
     "## " + reportCopy.heading,
     "",
-    ...(featureIntros[slug] ? [featureIntros[slug], ""] : []),
-    evidenceNote,
-    "",
-    "[How we verify features](" + evidenceUrl + "#feature-checks)",
+    ...(introduction ? [introduction, ""] : []),
+    ...(localizedNames ? [] : [featuresNote(report.rows, "markdown"), ""]),
+    "[How we check feature support](" + evidenceUrl + "#feature-checks)",
     "",
     ...report.rows.flatMap(
-      ({ id, name, values, note, sources, mod, tested }) => [
-        "### " + name,
+      (
+        { name, values, note, sources, mod, tested, reasons, shown },
+        rowIndex,
+      ) => [
+        "### " + (localizedNames?.[rowIndex] ?? name),
         "",
         ...report.apps.map((app, i) => {
           const status = values.at(i);
@@ -347,22 +418,156 @@ export function featureReportMarkdown(
               ? app === "Compositor"
                 ? "Compare edits"
                 : mod
-              : labels[status]) +
-            (id === "open-psd" && app === "Compositor"
-              ? " (decoder test)"
-              : tested?.includes(i)
-                ? " (hands-on)"
-                : "");
+              : shown?.includes(i)
+                ? reasons?.[i]
+                : labels[status]) +
+            (tested?.includes(i) ? " (hands-on)" : "");
           return (
             "- " + (sources[i] ? "[" + text + "](" + sources[i] + ")" : text)
           );
         }),
         "",
-        note,
-        "",
+        ...(note && !localizedNames ? [note, ""] : []),
       ],
     ),
     reportCopy.date,
     "",
   ];
+}
+
+export type FeatureRowTranslation = { english: string; name: string };
+export type FeatureRowRegistry = Partial<
+  Record<string, Partial<Record<string, FeatureRowTranslation>>>
+>;
+type TrackerEntry = NonNullable<(typeof additionalFeatures)[string]>;
+export type AssembledFeatureRows = {
+  report: FeatureGrid;
+  rows: (FeatureGrid["rows"][number] & { tracker?: boolean })[];
+  combined: TrackerEntry | undefined;
+  tracker: TrackerEntry | undefined;
+  appendix: TrackerEntry | undefined;
+};
+export const statusTextKeys: Record<Status, string> = {
+  verified: "features.supported",
+  mod: "features.withMod",
+  partial: "features.partial",
+  missing: "features.unavailable",
+  unknown: "features.unverified",
+};
+/** The one assembly every edition renders: grid rows, combined extras, tracker appendix. */
+export function assembleFeatureRows(
+  slug: string,
+  grid?: FeatureGrid,
+): AssembledFeatureRows | undefined {
+  const report = grid ?? featureReport(slug);
+  if (!report) return undefined;
+  const tracker = sharedEntry(additionalFeatures, slug);
+  // A two-column checklist is only comparable when both products line up.
+  const combined =
+    tracker &&
+    report.apps.length === 2 &&
+    report.apps.includes(tracker.app) &&
+    report.apps.includes(tracker.reference)
+      ? tracker
+      : undefined;
+  const rows = (
+    combined
+      ? report.rows.concat(
+          combined.rows.map((row, i) => ({
+            id: "extra-" + (i + 1),
+            name: row.feature,
+            note: row.note,
+            sources: report.apps.map((name) =>
+              name === combined.app ? row.url : row.originalUrl,
+            ),
+            values: report.apps.map(
+              (name): Status =>
+                name === combined.app
+                  ? row.status
+                  : row.originalUrl
+                    ? "verified"
+                    : "unknown",
+            ),
+            tracker: true,
+          })),
+        )
+      : report.rows
+  ) as AssembledFeatureRows["rows"];
+  const appendix =
+    !combined && tracker && report.apps.includes(tracker.app)
+      ? tracker
+      : undefined;
+  return { report, rows, combined, tracker, appendix };
+}
+export function featureRowKey(row: {
+  id: string;
+  name: string;
+  tracker?: boolean;
+}) {
+  return row.tracker ? "tracker:" + row.name : row.id;
+}
+/**
+ * Localized row names, or undefined when any row lacks a valid translation.
+ * A missing row never renders partially: the caller omits the whole table.
+ */
+export function resolveLocalizedFeatureRows(
+  locale: string,
+  slug: string,
+  rows: readonly { id: string; name: string; tracker?: boolean }[],
+  registry: FeatureRowRegistry,
+): string[] | undefined {
+  if (locale === "en-US") return rows.map((row) => row.name);
+  const guide = registry[slug];
+  if (!guide) return undefined;
+  const names: string[] = [];
+  for (const row of rows) {
+    const entry = guide[featureRowKey(row)];
+    if (!entry || entry.english !== row.name) return undefined;
+    names.push(entry.name);
+  }
+  return names;
+}
+export function missingFeatureTranslations(
+  locale: string,
+  slug: string,
+  rows: readonly { id: string; name: string; tracker?: boolean }[],
+  registry: FeatureRowRegistry,
+) {
+  if (locale === "en-US") return [];
+  const guide = registry[slug];
+  return rows.flatMap((row) => {
+    const entry = guide?.[featureRowKey(row)];
+    return !entry || entry.english !== row.name
+      ? [{ rowId: featureRowKey(row), english: row.name }]
+      : [];
+  });
+}
+const warnedMissing = new Set<string>();
+/** Print what is missing; a missing translation must never block the English page from shipping. */
+export function warnMissingFeatureTranslations(
+  locale: string,
+  slug: string,
+  rows: readonly { id: string; name: string; tracker?: boolean }[],
+  registry: FeatureRowRegistry,
+) {
+  for (const { rowId, english } of missingFeatureTranslations(
+    locale,
+    slug,
+    rows,
+    registry,
+  )) {
+    const key = locale + "|" + slug + "|" + rowId + "|" + english;
+    if (warnedMissing.has(key)) continue;
+    warnedMissing.add(key);
+    console.warn(
+      "MISSING_TRANSLATION locale=" +
+        locale +
+        " guide=" +
+        slug +
+        " row=" +
+        rowId +
+        " english=" +
+        JSON.stringify(english),
+    );
+  }
 }

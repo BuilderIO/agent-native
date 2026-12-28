@@ -247,8 +247,8 @@ export default createAgentChatPlugin({
 ## 调试作业 {#debugging}
 
 - 在 **Settings › Automations** 中打开该自动化的详情，或在代理资源中检查 `jobs/<name>.md` — frontmatter 显示 `lastRun`、`lastStatus`、`lastError`、`nextRun`。
-- **无需等待即可测试：**在 **Settings › Automations** 中点击 **Run now**，或让代理运行它（`manage-automations` 搭配 `action=run-now`）。作业的提示会立即运行并产生真实的副作用，`nextRun` 不会改变。例外情况是框架暂停的作业：成功的运行会重新开启它并重新计算 `nextRun`。Run now 不必等待调度周期，因此在 localhost 上不设置 `AGENT_NATIVE_ENABLE_LOCAL_RECURRING_JOBS` 也能使用，在没有调度触发器的托管环境中同样可用。
-- **暂停：**翻转`enabled: false`。文件保持不变，只是停止运行。
+- **无需等待即可测试**：在 **Settings › Automations** 中点击 **Run now**，或让代理运行它（`manage-automations` 搭配 `action=run-now`）。作业的提示会立即运行并产生真实的副作用，`nextRun` 不会改变。例外情况是框架暂停的作业：成功的运行会重新开启它并重新计算 `nextRun`。Run now 不必等待调度周期，因此在 localhost 上不设置 `AGENT_NATIVE_ENABLE_LOCAL_RECURRING_JOBS` 也能使用，在没有调度触发器的托管环境中同样可用。
+- **暂停**：翻转`enabled: false`。文件保持不变，只是停止运行。
 
 ## 代理工具 {#agent-tool}
 
@@ -261,7 +261,7 @@ export default createAgentChatPlugin({
 | `update` | `name`（必填）； `schedule`、`instructions`、`enabled`、`runAs`、`mcpTools` | 编辑现有作业                                      |
 | `delete` | `name`（必填）                                                              | 删除作业 - 始终先与用户确认                       |
 
-**个人与共享范围。**每个自动化都位于个人或组织范围，并以创建者身份运行。管理员可以管理共享定义，但不能更改创建者身份。每次组织运行前，框架都会验证创建者仍然存在且仍是组织成员。
+**个人与共享范围。** 每个自动化都位于个人或组织范围，并以创建者身份运行。管理员可以管理共享定义，但不能更改创建者身份。每次组织运行前，框架都会验证创建者仍然存在且仍是组织成员。
 
 ## 与调度包不同 {#vs-scheduling-package}
 

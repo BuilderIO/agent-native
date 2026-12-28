@@ -468,36 +468,7 @@ minimales et maximales, colonnes de grille automatiques), et non par des
 surcharges propres à chaque largeur. Les cadres d'appareil et les écrans
 redimensionnés prévisualisent ce même document à d'autres largeurs.
 
-## Extensions de l'éditeur
-
-L'éditeur inclut un onglet d'inspecteur **Extensions** après **Tweaks**. Il
-fonctionne comme une piste de plugins propre à Design : les utilisateurs
-peuvent cliquer sur **+ Extension** pour demander à l'agent de créer une
-extension, ou installer une extension qui déclare l'emplacement
-`design.editor.inspector`, en utilisant les actions du framework
-`create-extension`, `add-extension-slot-target`, et `install-extension`, pas
-une action propre à Design.
-
-Les extensions Design s'affichent en ligne à côté du plan de travail via le
-bac à sable standard des extensions. L'hôte transmet les mises à jour
-`window.slotContext` et `window.onSlotContext(...)` avec le `designId`
-actuel, le fichier actif, la liste des écrans, les ids d'écrans
-sélectionnés, les métadonnées de l'élément sélectionné, le mode
-d'affichage, le zoom, l'outil actif, et les valeurs de réglage. Cela permet
-à une extension d'afficher des informations sur la sélection actuelle,
-d'offrir des contrôles de style, ou de construire des workflows compacts
-autour du design ouvert.
-
-Pour un travail déterministe, les extensions peuvent appeler les actions de
-l'application via le pont d'extension. Pour les changements pilotés par
-l'IA, faites appeler à l'extension `agentNative.chat.send(...)` avec le
-sélecteur/id source de l'élément sélectionné et le changement demandé.
-L'agent doit d'abord appeler `view-screen`, puis utiliser
-`apply-visual-edit` pour les changements de style, classe, texte, ou
-déplacement d'élément, ou `update-design` / `generate-design` avec
-`canvasFrames` pour les changements de placement du plan de travail.
-Consultez [Extensions](/docs/extensions#capabilities) pour le bac à sable,
-l'état persistant, et les API du pont.
+Pour modifier un design, l’agent appelle d’abord `view-screen` pour lire la sélection actuelle. `apply-visual-edit` change le texte, le style, les classes ou la position d’un élément. `update-design` déplace un écran existant avec `dataOperations` sur `canvasFrames`. `generate-design` utilise `canvasFrames` pour placer les nouveaux écrans.
 
 ## Référence des routes
 
@@ -540,7 +511,7 @@ l'état persistant, et les API du pont.
 />
 
 Autres routes sous `templates/design/app/routes/` : `examples.tsx`,
-`extensions.tsx` et ses routes imbriquées, `observability.tsx`, plus
+`observability.tsx`,
 `settings.tsx` et `team.tsx`.
 
 ## Le personnaliser
@@ -567,4 +538,3 @@ d'agent.
 - [**Design dans un espace de travail multi-apps**](/docs/template-design-integrations) — comment ces actions sont exposées à d'autres applications et à des agents externes
 - [**Actions**](/docs/actions-overview) — le système d'actions sur lequel ce modèle est construit
 - [**Partage**](/docs/sharing) — le modèle de subvention de partage utilisé par `design_shares`
-- [**Extensions**](/docs/extensions) — le bac à sable et les API du pont derrière l'emplacement d'extension de l'éditeur

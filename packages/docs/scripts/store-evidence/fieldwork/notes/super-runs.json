@@ -7,31 +7,26 @@
     {
       "i": 1,
       "start": "2026-12-20T01:14:36.084Z",
-      "ms": 135.49,
       "verified": "All three task labels visible after closing composer"
     },
     {
       "i": 2,
       "start": "2026-12-20T01:14:38.159Z",
-      "ms": 106.98,
       "verified": "All three task labels visible after closing composer"
     },
     {
       "i": 3,
       "start": "2026-12-20T01:14:40.381Z",
-      "ms": 147.25,
       "verified": "All three task labels visible after closing composer"
     },
     {
       "i": 4,
       "start": "2026-12-20T01:14:42.585Z",
-      "ms": 172.77,
       "verified": "All three task labels visible after closing composer"
     },
     {
       "i": 5,
       "start": "2026-12-20T01:14:44.751Z",
-      "ms": 223.86,
       "verified": "All three task labels visible after closing composer"
     }
   ]

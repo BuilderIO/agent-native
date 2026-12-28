@@ -1,0 +1,520 @@
+{
+  "units": {
+    "rev:deckcraft:title": {
+      "h": "803db76ddbc5",
+      "t": "DeckCraft 评测：2027 年能替代 PowerPoint 吗？"
+    },
+    "rev:deckcraft:edition": {
+      "h": "f3b0e4b2d611",
+      "t": "Mac 版 DeckCraft 0.20.0，于 2026 年 12 月测试。点击 Get 会安装网页版。"
+    },
+    "rev:deckcraft:choice": {
+      "h": "2dec089f6d2f",
+      "t": "一款免费开源的 Microsoft PowerPoint 替代品"
+    },
+    "rev:deckcraft:reason": {
+      "h": "34e5ffbf01e2",
+      "t": "DeckCraft 将标签页和演讲者备注放在 PowerPoint 用户熟悉的位置。**请用自己的幻灯片进行排练**，因为字体和动画可能会发生变化。"
+    },
+    "rev:deckcraft:headline": {
+      "h": "41d12b489e98",
+      "t": "PowerPoint 用户会觉得顺手吗？"
+    },
+    "rev:deckcraft:body": {
+      "h": "b24e021fb6d8",
+      "t": "**幻灯片排序器的用法与 PowerPoint 很相似。** 将幻灯片拖动排序，然后打开一张幻灯片编辑其标题，或在其下方添加演讲者备注。"
+    },
+    "rev:deckcraft:result": {
+      "h": "d5d76af82f34",
+      "t": "如果你只有十分钟而不是二十分钟，请隐藏可以跳过的幻灯片。它们仍会保留在演示文稿中，供更长的演讲使用。"
+    },
+    "rev:deckcraft:snag": {
+      "h": "89cf60aa50c8",
+      "t": "**有些幻灯片在演示电脑上看起来不同，尽管编辑已经回到 PowerPoint。**"
+    },
+    "rev:deckcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:deckcraft:tradeoff": {
+      "h": "c2a1af7cec2b",
+      "t": "**DeckCraft 只支持部分 PowerPoint 动画。** 逐级构建的幻灯片可能会丢失步骤。\n\nDeckCraft 列出了一个 MCP 服务器，可以让编程智能体编辑幻灯片。PowerPoint 宏仍需要 PowerPoint，因为 DeckCraft 无法打开 .pptm 文件。"
+    },
+    "rev:deckcraft:takeaway": {
+      "h": "ecb440232039",
+      "t": "DeckCraft 适合你自己撰写的演讲。若要使用公司字体，请在已安装该字体的 Mac 上用 Mac 应用。\n\n**视频、复杂动画，或需要同事更新的图表，就保留 PowerPoint。** 图表即使丢了数据，看起来也可能没问题。"
+    },
+    "rev:deckcraft:feedback": {
+      "h": "615e661943df",
+      "t": "这里引用的 GitHub 问题描述了用户遇到的问题，不计入用户反馈评分。"
+    },
+    "rev:deckcraft:desc": {
+      "h": "04cc0bda0961",
+      "t": "DeckCraft 是一款免费的开源编辑器，适合自己编写演讲稿件。它的标签页、缩略图和演讲者备注都在 PowerPoint 用户熟悉的位置。演讲中的视频和复杂动画需要提前排练，而且网页版无法使用电脑上安装的字体。"
+    },
+    "rev:deckcraft:v.intro": {
+      "h": "b9132366bdb7",
+      "t": "用 DeckCraft 演示时，你的 PowerPoint 幻灯片能**保留自定义字体和动画**吗？"
+    },
+    "rev:deckcraft:v.good[0]": {
+      "h": "5574ede02ceb",
+      "t": "**日常编辑不费工夫。**您可以直接在幻灯片上改写标题，也可以在幻灯片浏览视图中调整演讲内容的顺序。"
+    },
+    "rev:deckcraft:v.good[1]": {
+      "h": "2cfc522709f8",
+      "t": "**演讲备注触手可及。**编写时，备注就在幻灯片下方，因此您可以把较长的说明移出屏幕。"
+    },
+    "rev:deckcraft:v.good[2]": {
+      "h": "212ebd1a767f",
+      "t": "**无需账号或订阅也能使用。**桌面应用可在 Mac、Windows 和 Linux 上离线运行。它没有内置 AI 助手。"
+    },
+    "rev:deckcraft:v.bad[0]": {
+      "h": "b8bd65ba52ae",
+      "t": "**公司字体可能会变化。**您在这里安装的版本无法使用电脑上的字体。Mac 版 DeckCraft 可以使用。"
+    },
+    "rev:deckcraft:v.bad[1]": {
+      "h": "03d9d9b64fe4",
+      "t": "**编辑嵌入数据的图表可能会删除其 Excel 工作簿。** DeckCraft 自家测试发现，编辑图表后嵌入数据就消失了。"
+    },
+    "rev:deckcraft:v.bad[2]": {
+      "h": "951d4365636e",
+      "t": "**已有崩溃、视频无法播放和演讲者备注出现在观众屏幕上的报告。**"
+    },
+    "rev:deckcraft:v.bad[3]": {
+      "h": "252e6cb76583",
+      "t": "**您需要记得手动保存。**DeckCraft 可以在崩溃后恢复工作，但不会自动保存。"
+    },
+    "rev:deckcraft:win.alt": {
+      "h": "f24d973fbb98",
+      "t": "DeckCraft 中的一份旅行幻灯片，左侧显示幻灯片缩略图，中间打开了标题页"
+    },
+    "rev:deckcraft:slides[0].alt": {
+      "h": "4ffa4094d973",
+      "t": "DeckCraft 中的 NASA 封面幻灯片。"
+    },
+    "rev:deckcraft:slides[1].alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft 排序器将虚构的渡轮幻灯片排列成新顺序。"
+    },
+    "rev:deckcraft:method[0][0]": {
+      "h": "88f44dd02390",
+      "t": "我们关于演示者窗口、讲义打印、PDF 选项和字体替换的说明针对的是 Mac 应用。我们在 Mac 上的无头 Chromium 中用一个网页填充剪贴板, 然后在网页版 DeckCraft 0.20.0 中每种粘贴操作各试了一次。我们没有测试 Mac 应用中的粘贴。仅英文菜单的说明针对 DeckCraft 0.20。"
+    },
+    "rev:deckcraft:method[1][0]": {
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:deckcraft:method[2][0]": {
+      "h": "89b8ea548bc2",
+      "t": "2026 年 12 月 23 日，我们在 PowerPoint for Mac 16.118 中测试了宏、更改字体和打印讲义。12 月 24 日，我们又在其中添加了图片和图表。Google 对比 PowerPoint 的说明确认，用户可以在 SharePoint 或 OneDrive 上共同编辑演示文稿。我们没有亲自测试这一点。"
+    },
+    "rev:deckcraft:method[3][0]": {
+      "h": "d122444353f7",
+      "t": "在我们检查的 12 个月中，Homebrew 每个月都列出了一个新版 PowerPoint for Mac。"
+    },
+    "rev:deckcraft:method[4][0]": {
+      "h": "56024dd3216f",
+      "t": "DeckCraft 网页版通过了 19 个已发布 PowerPoint 文件中的 12 个文件的全部三项检查：12 个在 DeckCraft 中显示正常，19 个都能在 PowerPoint 中打开并保留我们的修改，其中 18 个副本在 PowerPoint 中显示正常。"
+    },
+    "rev:deckcraft:method[5][0]": {
+      "h": "205a8c521444",
+      "t": "两个 AI 模型分别评估了每份演示文稿中五张幻灯片的图片，而不是所有幻灯片。两者意见不同时，由第三个模型裁定。七份未通过的演示文稿中，有两份仅因一张图片未通过，裁定结果为 2 比 1。我们原计划测试 20 份演示文稿，但通过图片版权和隐私信息检查的数量太少。网页版会替换部分已安装字体，例如 Arial；在我们的测试中，“Rescan Installed Fonts”按钮没有加载任何内容。仅字体不同不算问题，我们也无法确定字体是否导致任何一项失败。"
+    },
+    "rev:deckcraft:compat.heading": {
+      "h": "6930125afdf6",
+      "t": "把演示文稿发回去前应该检查什么？"
+    },
+    "rev:deckcraft:compat.body": {
+      "h": "0179455dd769",
+      "t": "**请让同事修改图表中的一个数字。**即使图表失去了用于更新的电子表格，它看起来仍可能正常。"
+    },
+    "rev:deckcraft:compat.evidence": {
+      "h": "23ca45dc6421",
+      "t": "DeckCraft 对嵌入式工作簿的测试"
+    },
+    "rev:deckcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您提供的材料"
+    },
+    "rev:deckcraft:compat.table.takeaway": {
+      "h": "195ac04782c2",
+      "t": "**编辑图表可能会删除其链接的 Excel 工作簿。**"
+    },
+    "rev:deckcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:deckcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:deckcraft:compat.table.row[0].c[0]": {
+      "h": "5481e0f8ba0f",
+      "t": "19 张中有 12 张在两款应用中看起来正确"
+    },
+    "rev:deckcraft:compat.table.row[0].c[1]": {
+      "h": "8f0ffaa2ecb7",
+      "t": "全部 19 份演示文稿都保留了我们的编辑，18 份回到 PowerPoint 后看起来正确。19 份中有 7 份在 DeckCraft 网页编辑器自身中看起来不同。"
+    },
+    "rev:deckcraft:compat.table.row[1].c[0]": {
+      "h": "c0a3d0212a5c",
+      "t": "图表数据可能丢失"
+    },
+    "rev:deckcraft:compat.table.row[1].c[1]": {
+      "h": "02f330649228",
+      "t": "在 DeckCraft 自身测试中，编辑图表可能**移除内嵌的 Excel 工作簿**，导致同事无法更改数字。"
+    },
+    "rev:deckcraft:compat.table.row[2].c[0]": {
+      "h": "9c6a87fea701",
+      "t": "打开后内容有损失"
+    },
+    "rev:deckcraft:compat.table.row[2].c[1]": {
+      "h": "7107d74f860e",
+      "t": "**动画和链接可能丢失。** 请先在 PowerPoint 中将重要的 .ppt 文件转换为 .pptx。"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.heading": {
+      "h": "6f8886d84190",
+      "t": "我可以用 DeckCraft 进行现场演讲吗？"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.body": {
+      "h": "e28bdbc07153",
+      "t": "**一位演讲者的演讲者备注出现在了观众屏幕上。**DeckCraft 在单独窗口打开备注，所以共享屏幕时它出现在哪里很重要。\n\n你会在和 PowerPoint 相同的选项卡里找到幻灯片切换，但有些在 DeckCraft 里看起来不一样。\n\nDeckCraft 列出 64 种动画效果，不支持 WMV 视频。用户报告在带 Touch Bar 的 MacBook Pro 上崩溃过，在 Linux 上有视频起不来。"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[0].alt": {
+      "h": "3b351f54d371",
+      "t": "PowerPoint for Mac 中 NASA 幻灯片上方的切换选项卡"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.img[1].alt": {
+      "h": "f87a77330838",
+      "t": "DeckCraft 中 NASA 幻灯片上方的切换选项卡"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 和 STScI"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[2]": {
+      "h": "31a0ecf047e1",
+      "t": "带 Touch Bar 的设备上发生崩溃"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[4]": {
+      "h": "8bacbeeb60b7",
+      "t": "Linux 上的视频"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[6]": {
+      "h": "c07da86e2686",
+      "t": "共享屏幕中的备注"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[8]": {
+      "h": "9a6c37e5ef94",
+      "t": "动画效果"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[9]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.credit[10]": {
+      "h": "057eb0eb6e7f",
+      "t": "视频和演讲者视图"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.heading": {
+      "h": "7c18f7133c10",
+      "t": "我的 PowerPoint 标题还放得下吗？"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.body": {
+      "h": "c0db9cc621f6",
+      "t": "**换一种字体可能会把标题挤到第 2 行。** 幻灯片排序视图能帮你发现拥挤的标题，但查看小标签时需要放大。\n\n可选的 Flag overflow 模组可以找出溢出文本框的文字。点击某个结果即可跳转到对应幻灯片并选中该文本框。\n\nDeckCraft 提醒，阿拉伯语或希伯来语字母可能会显示为方框。在 Mac 上，单独的桌面应用会使用已安装的字体，不过仍有一位用户反映阿拉伯字体存在问题。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[0].alt": {
+      "h": "9c9ffee6b34b",
+      "t": "PowerPoint for Mac 中以缩略图网格形式显示的 NASA 演示文稿"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[1].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft 中以缩略图网格形式显示的 NASA 演示文稿"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 和 STScI"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "无法识别的字体"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft 的网络字体和语言支持"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.heading": {
+      "h": "37bd714e1f36",
+      "t": "现有演示文稿中，我能复用多少内容？"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.body": {
+      "h": "cf8d2ccb9235",
+      "t": "**在网页编辑器中使用 Command-V 粘贴纯文本。** 功能区的粘贴按钮和右键菜单的粘贴都会清除选中的标题, 而且什么都不插入。撤销可以恢复它。\n\nCommand-V 保留了网页内容的文字, 但去掉了粗体、斜体、链接和项目符号。如果没有选中任何内容, 文本会落入一个覆盖在标题上方的新文本框中。\n\n粘贴的 PNG 从未出现, 所以图片请使用图片按钮。你无法在两个 DeckCraft 窗口之间复制幻灯片或形状。"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[0].alt": {
+      "h": "12cb577f2986",
+      "t": "在 Mac 版 PowerPoint 中选中的 NASA 幻灯片文本框"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.img[1].alt": {
+      "h": "8a353c306673",
+      "t": "在 DeckCraft 中选中的 NASA 幻灯片文本框"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 和 STScI"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[2]": {
+      "h": "8d7adf36bf54",
+      "t": "“粘贴”按钮"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[4]": {
+      "h": "00d7d3399c20",
+      "t": "粘贴图片"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[5]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.credit[6]": {
+      "h": "e9a3afdc7471",
+      "t": "在窗口之间复制"
+    },
+    "rev:deckcraft:qa[0][0]": {
+      "h": "1f45734bdd94",
+      "t": "可以用自己的语言使用 DeckCraft 吗？"
+    },
+    "rev:deckcraft:qa[0][1]": {
+      "h": "2c8d79426837",
+      "t": "您可以用其他语言撰写幻灯片，但我们检查的版本只有英文菜单。之后的版本代码中已加入德语。"
+    },
+    "rev:deckcraft:qa[0][2]": {
+      "h": "7fed4aa166b0",
+      "t": "DeckCraft 0.20 支持的语言"
+    },
+    "rev:deckcraft:qa[1][0]": {
+      "h": "ce2c253754b7",
+      "t": "DeckCraft 可以离线使用吗？"
+    },
+    "rev:deckcraft:qa[1][1]": {
+      "h": "38d2354f61d7",
+      "t": "可以，桌面应用支持离线使用。浏览器版无法使用你电脑上的字体，而且自带字体只有两种，因此阿拉伯语和希伯来语等文字可能显示成方框。"
+    },
+    "rev:deckcraft:qa[1][2]": {
+      "h": "d142cfd974f3",
+      "t": "DeckCraft 语言支持缺失情况列表"
+    },
+    "rev:deckcraft:qa[2][0]": {
+      "h": "1c72abafe87b",
+      "t": "DeckCraft 可以打开旧版 .ppt 文件吗？"
+    },
+    "rev:deckcraft:qa[2][1]": {
+      "h": "628e9a8f69e7",
+      "t": "可以，但旧版文件会丢失更多内容，包括动画和链接。重要文件请先在 PowerPoint 中转换，并在副本上操作。"
+    },
+    "rev:deckcraft:qa[2][2]": {
+      "h": "f7e5c90dae83",
+      "t": "DeckCraft 对 .ppt 文件的支持限制"
+    },
+    "rev:deckcraft:rep:fb[0].love": {
+      "h": "9d4c81f6f0d3",
+      "t": "一位用户喜欢 DeckCraft 在性能较弱的笔记本电脑上的运行表现。另一位用户则很欣赏它支持脚本编写。"
+    },
+    "rev:deckcraft:rep:fb[0].miss": {
+      "h": "8080524bff9a",
+      "t": "一位演示者报告观众能看到其演讲者备注。该 GitHub issue 未计入上文计数。"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "我一直要用性能较弱的笔记本做 PowerPoint 演示，可以说 DeckCraft 的运行效果比 LibreOffice 好得多"
+    },
+    "rev:deckcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026 年"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].text": {
+      "h": "a754251aa254",
+      "t": "感谢你们开发 DeckCraft，也感谢你们让 CLI 变得如此容易编写脚本。"
+    },
+    "rev:deckcraft:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026 年"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].text": {
+      "h": "81420e651c05",
+      "t": "我用演讲者模式演示时，只共享专门显示幻灯片的屏幕，但演讲者备注窗口也会出现在共享屏幕上"
+    },
+    "rev:deckcraft:rep:fb[0].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026 年"
+    },
+    "rev:deckcraft:note:editable-pptx-files": {
+      "h": "943ecd89c86e",
+      "t": "DeckCraft 可以打开和保存 PPTX 文件，但编辑可能会丢失嵌入的图表数据和部分动画。"
+    },
+    "rev:deckcraft:note:live-editing": {
+      "h": "8bea2a5a4be1",
+      "t": "轮流编辑 DeckCraft 文件。"
+    },
+    "rev:deckcraft:note:macro-decks": {
+      "h": "c7a0d98355e5",
+      "t": "DeckCraft 不支持 PPTM 文件。"
+    },
+    "rev:deckcraft:note:slide-layouts": {
+      "h": "9a38bdd348f9",
+      "t": "在 DeckCraft 中使用幻灯片版式，让连续的幻灯片保持相同结构。"
+    },
+    "rev:deckcraft:note:presenter-view": {
+      "h": "8b437225fd84",
+      "t": "DeckCraft 会在单独的窗口中打开备注。开始前，请把备注窗口移到您自己的屏幕上。"
+    },
+    "rev:deckcraft:note:pdf-export": {
+      "h": "9145eac147fd",
+      "t": "您可以在 PDF 中加入演讲者备注。"
+    },
+    "rev:deckcraft:note:hidden-slides": {
+      "h": "f8c82c14131e",
+      "t": "在 DeckCraft 中隐藏幻灯片，即可在不删除它的情况下让它不出现在演讲中。"
+    },
+    "rev:deckcraft:note:print-handouts": {
+      "h": "a3126e4eb830",
+      "t": "选择版式，然后在打开的查看器中完成打印。"
+    },
+    "rev:deckcraft:note:slide-comments": {
+      "h": "48279729e64d",
+      "t": "在 DeckCraft 的幻灯片上发表评论。"
+    },
+    "rev:deckcraft:note:slide-transitions": {
+      "h": "66b2b0c29ef1",
+      "t": "某些效果在 DeckCraft 中看起来不一样。"
+    },
+    "rev:deckcraft:note:font-replacement": {
+      "h": "f419f559bfe9",
+      "t": "DeckCraft 一次只换一种字体，所以小标签需要单独更换。"
+    },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal 包含桌面版 PowerPoint，价格为每月 $9.99 或每年 $99.99。**PowerPoint 网页版免费。**信息核对于 2026 年 12 月。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "比较 PowerPoint 替代方案"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "在 Mac 版 PowerPoint 中打开的 NASA 星系幻灯片，顶部是功能区，左侧是缩略图"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "NASA 演讲中的一张星系幻灯片，在 Mac 版 PowerPoint 中打开，顶部是功能区，左侧是缩略图，下方是备注。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "NASA 演讲在 Mac 版 PowerPoint 中的封面。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "在 Mac 版 PowerPoint 中选中的星系幻灯片标题，功能区中显示了字体。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "NASA 演示文稿的全部 31 张幻灯片，以网格形式显示在 Mac 版 PowerPoint 中。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Mac 版 PowerPoint 中的“切换”选项卡，为星系幻灯片选中了“淡化”。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "适合需要打开 PowerPoint 文件的完整免费办公套件"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "适合在 Mac、iPhone 或 iPad 上制作精致演讲"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.s": {
+      "h": "d5e8c8bf4cdc",
+      "t": "19 个文件有明确结果。"
+    },
+    "gr:reviews/deckcraft:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "rev:deckcraft:note:pictures-and-charts": {
+      "h": "0cacb717c7c9",
+      "t": "两者都可以添加图片和图表。在 Mac 版 PowerPoint 中，修改数字后图表会随之更新。DeckCraft 只能部分支持编辑图表的底层数据。"
+    },
+    "rev:deckcraft:note:themes": {
+      "h": "9a98cd4c6b9c",
+      "t": "两者都可以通过主题或幻灯片母版，为整套演示文稿设置颜色、字体和版式。"
+    },
+    "rev:deckcraft:note:shapes": {
+      "h": "41fab018db41",
+      "t": "两者都可以在形状内输入文字、对齐形状，并选择哪个形状显示在前面。"
+    },
+    "rev:deckcraft:note:tables": {
+      "h": "20f5fdd98d9f",
+      "t": "两者都可以插入表格，并直接在幻灯片上编辑单元格。"
+    },
+    "rev:deckcraft:slides[1].clip.alt": {
+      "h": "c2d15887bf5c",
+      "t": "DeckCraft 排序器将虚构的渡轮幻灯片排列成新顺序。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[2].alt": {
+      "h": "94fb858cbd92",
+      "t": "DeckCraft 网页编辑器中的 NASA 演示文稿第 7 页，标题和项目符号已重新换行，仍然清晰易读"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.img[3].alt": {
+      "h": "d52e5ba5752f",
+      "t": "DeckCraft 内置的 Northern Lights 演示文稿显示在 Slide Sorter 中。Flag overflow 列出了第 1 张幻灯片上 1 个过高的文本框。点击它会打开该幻灯片并选中副标题，其中第 2 行位于文本框下方。随后又回到幻灯片列表视图。"
+    },
+    "rev:deckcraft:perf": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint 只需几秒就能把 465 张幻灯片存为 PDF，而 DeckCraft 网页版需要将近四分钟。** DeckCraft 复制全部幻灯片的用时约为 PowerPoint 的五分之一。PowerPoint 打开演示文稿大约快一秒。"
+    },
+    "rev:deckcraft:story:fonts-in-deckcraft.clip.alt": {
+      "h": "16a9dbd84616",
+      "t": "DeckCraft 网页版编辑器里 Northern Lights 标题页显示为一行，放大标题会把标题挤到幻灯片和缩略图中都变成两行，然后撤销恢复单行标题"
+    },
+    "rev:deckcraft:story:presenting-with-deckcraft.clip.alt": {
+      "h": "bffb5a880a5a",
+      "t": "DeckCraft 网页版编辑器的 Northern Lights 文稿中，Transitions 标签页给第 1 张幻灯片应用 Push 转场，并把 Duration 从 0.7s 改为 1s，然后撤销并打开 Home 标签页恢复初始视图"
+    },
+    "rev:deckcraft:story:copy-and-paste-in-deckcraft.clip.alt": {
+      "h": "0424a72cc18a",
+      "t": "DeckCraft 网页版编辑器里第 1 张幻灯片选中了 Northern Lights 标题，Command-V 会以匹配样式粘贴纯文本 Aurora Season Guide，然后撤销恢复 Northern Lights"
+    }
+  }
+}

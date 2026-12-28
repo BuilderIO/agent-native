@@ -1,7 +1,10 @@
 import { defineAction } from "@agent-native/core/action";
 import { z } from "zod";
 
-import { listDispatchMcpApps } from "../server/lib/mcp-gateway.js";
+import {
+  assertWorkspaceMountsAvailable,
+  listDispatchMcpApps,
+} from "../server/lib/mcp-gateway.js";
 
 export default defineAction({
   description:
@@ -10,7 +13,8 @@ export default defineAction({
   http: { method: "GET" },
   readOnly: true,
   run: async () => {
-    const { settings, apps } = await listDispatchMcpApps();
+    const { settings, apps, degradedSources } = await listDispatchMcpApps();
+    assertWorkspaceMountsAvailable(degradedSources);
     return {
       mode: settings.mode,
       selectedAppIds: settings.selectedAppIds,

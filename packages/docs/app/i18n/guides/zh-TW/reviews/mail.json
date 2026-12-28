@@ -1,0 +1,428 @@
+{
+  "units": {
+    "rev:mail:title": {
+      "h": "d0f478912613",
+      "t": "Agent-Native Mail 評測 2027：能取代 Gmail 收件匣嗎？"
+    },
+    "rev:mail:edition": {
+      "h": "72f2560678de",
+      "t": "2026 年 12 月審閱"
+    },
+    "rev:mail:choice": {
+      "h": "bf44a57d3650",
+      "t": "一款免費的 Gmail 電子郵件用戶端"
+    },
+    "rev:mail:reason": {
+      "h": "d41da20391a9",
+      "t": "我們製作了 Agent-Native Mail，這是一個免費收件匣，可以把多個 Gmail 帳號合併成一個鍵盤優先、可以一次搜尋的清單。**請在旁邊保留 Gmail，用於手機提醒和離線郵件。**"
+    },
+    "rev:mail:headline": {
+      "h": "aaec1702d1d7",
+      "t": "Agent-Native Mail 看起來如何？"
+    },
+    "rev:mail:body": {
+      "h": "9795728350d2",
+      "t": "**用起來感覺像更安靜的 Gmail：每個對話一行、沿用你現有的 Gmail 標籤，還有可以用 Add Split 建立的自訂分頁。**\n\n我們在網頁應用程式中寫了工作坊議程並留在未寄出狀態。開頭圖片中的 High、Medium 和 Low 群組來自 Priority Inbox 模組。第二張圖庫圖片中的回覆框來自 Docked Compose。"
+    },
+    "rev:mail:result": {
+      "h": "a4b2bc9a882e",
+      "t": "**日常分流操作都可以留在鍵盤上。** 用 j 和 k 移動，按 E 表示完成，或按 H 設定提醒，並用 ⌘K 開啟 Mail Commands，不必開啟 Gmail 隱藏的快捷鍵設定。"
+    },
+    "rev:mail:snag": {
+      "h": "4630d3346fb7",
+      "t": "**Agent-Native Mail 目前仍是 alpha，運作需要即時連線。** 手機提醒和離線郵件仍由 Gmail 提供，雇主或學校也可能封鎖外部應用程式。"
+    },
+    "rev:mail:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:mail:tradeoff": {
+      "h": "66cc84487fe6",
+      "t": "**Agent-Native Mail 把多個 Gmail 帳號匯入電腦上的一個收件匣，並能一次查詢搜尋全部帳號。** 在電腦版 Gmail 裡，你要一個帳號一個帳號切換，而 Gmail 的手機應用程式本身就有「All inboxes」檢視。\n\n**你會失去 Chrome 和 Gmail 手機應用程式的離線模式。** 兩個應用程式開啟的是同一個 Gmail 信箱，所以你不用搬家換信箱地址，也能試用 Agent-Native Mail。"
+    },
+    "rev:mail:takeaway": {
+      "h": "05b06e55c195",
+      "t": "**如果你在電腦上同時應付多個 Gmail 帳號，可以試試 Agent-Native Mail**，一次搜尋全部帳號，用鍵盤分流，還能自訂收件匣分區，不必離開你的 Gmail 地址。\n\n**如果你依賴 Chrome 離線存取，或需要手機和桌機共用一個應用程式，請繼續用 Gmail。** 如果你只想讓單一收件匣少一點雜亂，先關掉 Gmail 的 Promotions 和 Social 分頁。"
+    },
+    "rev:mail:feedback": {
+      "h": "5b2d423181da",
+      "t": "Builder.io 製作了 Agent-Native Mail 並營運這個網站。我們用同一套規則評分我們自己的應用程式。\n\nAgent-Native Mail 的描述來自其 Apps & Mods 清單、開源範本程式碼和我們發布的截圖，全部使用合成郵件。我們的搜尋結果涵蓋單一 Gmail 帳戶。跨帳戶搜尋仍未經證實，圖中展示的模組（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）亦然。Gmail 功能的說明來自 Google 的說明頁面。"
+    },
+    "rev:mail:desc": {
+      "h": "6c6045fda8c9",
+      "t": "Agent-Native Mail 把多個 Gmail 帳號匯入一個鍵盤優先的收件匣，一次查詢就能搜尋全部帳號。看看它與 Gmail 並排時能處理什麼。"
+    },
+    "rev:mail:v.intro": {
+      "h": "b2299bd97106",
+      "t": "Gmail 在電腦上把多個帳號分散在不同分頁，也預設關閉許多快捷鍵。**一個鍵盤優先的收件匣能一次處理多個 Gmail 帳號嗎，還是你最後仍要靠旁邊的 Gmail？**"
+    },
+    "rev:mail:v.good[0]": {
+      "h": "d01a08b8a55b",
+      "t": "**一次搜尋多個 Gmail 帳號。** 一個收件匣把已連線的 Gmail 帳號匯在一起，一次查詢就能涵蓋全部，不必像電腦版 Gmail 那樣切換分頁。"
+    },
+    "rev:mail:v.good[1]": {
+      "h": "eaa71d40f8fc",
+      "t": "**用鍵盤處理郵件。** 用 j 和 k 或方向鍵逐段瀏覽對話，按一下就標示完成或延後，並直接在對話旁邊回覆。"
+    },
+    "rev:mail:v.bad[0]": {
+      "h": "e78c140d0cc4",
+      "t": "**僅限 Gmail 帳號。** 它無法連接 Outlook、iCloud 或 Yahoo 郵件。"
+    },
+    "rev:mail:v.bad[1]": {
+      "h": "58f3b802a4c2",
+      "t": "**沒有離線模式，也沒有手機應用程式。** 你需要網際網路連線，而且還是會在手機上保留 Gmail，用於行動郵件和提醒。"
+    },
+    "rev:mail:v.bad[2]": {
+      "h": "9f45ebce5dc9",
+      "t": "**中斷連線只能停止新的存取，停不掉已儲存的資料。** 在你的 Google Account 撤銷存取權後，它就無法讀取郵件，但要刪除已經儲存的資料，必須聯絡我們。"
+    },
+    "rev:mail:win.alt": {
+      "h": "4d47e2284a8e",
+      "t": "Agent-Native Mail 使用選用的 Priority Inbox mod，上方有 All、Important、Other 和 Studio 分頁，下方是分成 High、Medium 和 Low 的合成訊息"
+    },
+    "rev:mail:slides[0].alt": {
+      "h": "7faf8a157e9a",
+      "t": "Agent-Native Mail 中一份未寄出的工作坊議程，收件人欄位是空的，草稿下方有 Send、Send later 和 Remind me"
+    },
+    "rev:mail:method[0][0]": {
+      "h": "312d8727c8da",
+      "t": "我們確認 Gmail 網頁版在五個月有更新。Google 的公告沒有告訴我們每次推送何時完成。"
+    },
+    "rev:mail:method[1][0]": {
+      "h": "c113f2fcc80a",
+      "t": "我們使用了其在 Apps & Mods 中的清單、開源範本程式碼和我們發布的合成郵件截圖。我們的搜尋結果涵蓋單一 Gmail 帳戶。跨帳戶搜尋仍未經證實，圖中展示的模組亦然。"
+    },
+    "rev:mail:method[2][0]": {
+      "h": "a24f4c84bbc4",
+      "t": "兩款應用程式都會開啟同一個信箱。我們尚未測試規則、簽名和設定能否順利轉移，因此沒有相容性評分。"
+    },
+    "rev:mail:method[3][0]": {
+      "h": "78960f8bb682",
+      "t": "本頁使用 Gemini 模型協助整理使用者評價。模型的開發者 Google 同時也是 Gmail 的開發者。"
+    },
+    "rev:mail:method[4][0]": {
+      "h": "fcf0be1bb081",
+      "t": "Gmail 是 Google LLC 的商標。本評測未經 Google 背書，也與 Google 沒有任何關聯。"
+    },
+    "rev:mail:compat.heading": {
+      "h": "3f6d8008a5d6",
+      "t": "Agent-Native Mail 能搭配 Outlook 或多個帳戶使用嗎？"
+    },
+    "rev:mail:compat.body": {
+      "h": "ec96cc250fae",
+      "t": "**雇主或學校可能不允許在它的 Google 帳號上使用外部應用程式。** Gmail 的手機應用程式本身就能把多個帳號一起顯示，Thunderbird 也能在一個桌面收件匣中合併 Gmail、Outlook 和 Yahoo。"
+    },
+    "rev:mail:compat.evidence": {
+      "h": "1390b993510e",
+      "t": "如何在 Gmail 應用程式中新增其他帳戶"
+    },
+    "rev:mail:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您需要準備"
+    },
+    "rev:mail:compat.table.takeaway": {
+      "h": "48008e33da97",
+      "t": "Gmail 帳戶請用 Agent-Native Mail。如果收件匣還要包含 Outlook 或 Yahoo，試試 Thunderbird。"
+    },
+    "rev:mail:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:mail:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用時的預期情況"
+    },
+    "rev:mail:compat.table.row[0].c[0]": {
+      "h": "0f283902011f",
+      "t": "使用 Google 登入"
+    },
+    "rev:mail:compat.table.row[0].c[1]": {
+      "h": "b48e6cc7cf40",
+      "t": "我們的介紹頁面表示，您可以使用現有的 Gmail 帳戶。**您可以繼續搭配 Gmail 使用**。"
+    },
+    "rev:mail:compat.table.row[1].c[0]": {
+      "h": "045a99a97d29",
+      "t": "僅支援 Gmail"
+    },
+    "rev:mail:compat.table.row[1].c[1]": {
+      "h": "8b7584a6d9bd",
+      "t": "只能連接 Gmail，不能連接 Outlook、iCloud 或 Yahoo。"
+    },
+    "rev:mail:compat.table.row[2].c[0]": {
+      "h": "f6751cc436bd",
+      "t": "有文件記錄"
+    },
+    "rev:mail:compat.table.row[2].c[1]": {
+      "h": "3c8683ae4264",
+      "t": "**同時查看並搜尋來自多個 Gmail 帳號的郵件。** 這一點記錄在 Mail 專案和範本程式碼中；我們測試搜尋時只用了一個帳號。"
+    },
+    "rev:mail:qa[0][0]": {
+      "h": "242dec3ccd0c",
+      "t": "我的 Gmail 篩選器還能用嗎？"
+    },
+    "rev:mail:qa[0][1]": {
+      "h": "8e1f5ba7895f",
+      "t": "**應該可以。** 它們是在 Gmail 中設定的，Google 用它們來分類新郵件。我們的隱私權政策說明，我們的 Mail 應用程式可以變更 Gmail 設定，包括篩選器。\n\n我們尚未用它測試篩選器。"
+    },
+    "rev:mail:qa[0][2]": {
+      "h": "8ef1387ccb17",
+      "t": "Gmail 篩選器的運作方式"
+    },
+    "rev:mail:qa[1][0]": {
+      "h": "bef6044ba634",
+      "t": "Agent-Native Mail 能讀取和保留哪些內容？"
+    },
+    "rev:mail:qa[1][1]": {
+      "h": "cd26036de0f7",
+      "t": "**我們的隱私權政策說明，我們的 Mail 應用程式可以讀取你的訊息和附件、寄出你寫的郵件，並變更標籤以及 Gmail 設定（例如篩選器）。** 它沒有寫明指的是哪個版本；這些資料不會被出售、不會用於廣告，也不會用於訓練一般 AI 模型，而且 Mail 也會查尋你的聯絡人。\n\nGoogle 資料可能會與協助營運這項服務的公司分享，已刪除的資訊也可能在備份中保留一段時間。"
+    },
+    "rev:mail:qa[1][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native 如何處理 Google 資料"
+    },
+    "rev:mail:qa[2][0]": {
+      "h": "73112ffb81b6",
+      "t": "如何移除 Agent-Native Mail？"
+    },
+    "rev:mail:qa[2][1]": {
+      "h": "b9bc6ea59651",
+      "t": "**在 Google 帳戶的已連結應用程式清單中，撤銷它的存取權。** 這樣它就無法再讀取您的郵件。已儲存的內容不會因此刪除，請透過我們的聯絡頁面來信，要求一併刪除。"
+    },
+    "rev:mail:qa[2][2]": {
+      "h": "f4daea444c3d",
+      "t": "聯絡我們，詢問 Agent-Native 相關事宜"
+    },
+    "rev:mail:qa[3][0]": {
+      "h": "44afeeb0c3ff",
+      "t": "它能釋出 Gmail 儲存空間嗎？"
+    },
+    "rev:mail:qa[3][1]": {
+      "h": "ac0d24162224",
+      "t": "**不會。** 您的郵件仍會計入 Google 帳戶的儲存空間上限（免費 15 GB）。請刪除大型郵件或 Drive 和 Photos 中的檔案，再清空各處的垃圾桶。"
+    },
+    "rev:mail:qa[3][2]": {
+      "h": "6a0bad338dd6",
+      "t": "哪些內容會計入 Google 儲存空間"
+    },
+    "rev:mail:qa[4][0]": {
+      "h": "1f6b9f241505",
+      "t": "我可以改為關閉 Gmail 中的 AI 嗎？"
+    },
+    "rev:mail:qa[4][1]": {
+      "h": "5ac5089a3163",
+      "t": "**大致可以，而且不需要另外安裝應用程式。**在 Gmail 設定中，關閉「Google Workspace 智慧功能」即可停止 Gemini 摘要和草稿功能。關閉「Gmail、Chat 和 Meet 中的智慧功能」也會停止文字建議，但「促銷內容」和「社交網路」分頁也會一併消失。"
+    },
+    "rev:mail:qa[4][2]": {
+      "h": "4980f01326d9",
+      "t": "Gmail 的智慧功能設定"
+    },
+    "rev:mail:qa[5][0]": {
+      "h": "80ad34a3b3a2",
+      "t": "這篇評測涵蓋哪個版本？"
+    },
+    "rev:mail:qa[5][1]": {
+      "h": "7f0a7a566370",
+      "t": "**是較新的版本，可在網頁或 Agent-Native 桌面應用程式中開啟。**它與開源範本分開。"
+    },
+    "rev:mail:qa[5][2]": {
+      "h": "31cdd64dcf8c",
+      "t": "Agent-Native Mail"
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail 提供免費方案，含 15 GB 儲存空間，與 Google Drive 和 Google Photos 共用。100 GB 每月 $1.99。工作用的 Google Workspace 每人每月 $7 起，按年計費。美國價格，查詢日期為 2026 年 12 月。"
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "查看免費的 Gmail 替代方案"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Google 繪製的 Gmail 撰寫視窗插圖，畫面中正在撰寫郵件"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "適合用新地址建立新信箱"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "如果您想繼續使用 Gmail 地址，Thunderbird 和 Agent-Native Mail 都能開啟您現有的收件匣。"
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "免費方案提供一個地址，每天最多可寄送 150 封郵件。儲存空間從 500 MB 起，完成 Mail 設定步驟後最多可增加到 1 GB。"
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Proton 的方案詳情"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "適合想使用無廣告付費郵件服務的人"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "兩者都能開啟同一個信箱。我們尚未測試規則、簽名和設定能否順利轉移。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "我們無法確認 Agent-Native Desktop 中 Mail 應用程式的完整發行紀錄。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "t": "我們無法確認 Agent-Native Mail 的 15 項受測功能中有 11 項。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "我們無法評估 Agent-Native Mail 的功能或開發情況，因此沒有整體評分。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前無法測試"
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "尚無公開評論。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "回報太少"
+    },
+    "gr:reviews/mail:Gmail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "兩者都能開啟同一個信箱。我們尚未測試規則、簽名和設定能否順利轉移。"
+    },
+    "gr:reviews/mail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "t": "Gmail 的手機應用程式有「所有收件匣」檢視模式，在電腦上則需要切換帳號。Agent-Native Mail 則將多個 Gmail 帳號整合在同一個收件匣中。"
+    },
+    "rev:mail:note:search-mail": {
+      "h": "26badea885a8",
+      "t": "Gmail 會依寄件者、主旨行和訊息內文中的詞彙搜尋。Agent-Native Mail 用 Gmail 搜尋語法，一次查詢就能跨所有已連線收件匣搜尋，也能篩選到單一帳號或儲存搜尋。"
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "t": "在 Gmail 中，您可以在撰寫時附加檔案，並下載收到的附件。Agent-Native Mail 同樣能在撰寫時附加檔案，並讓您下載收到的檔案。"
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "t": "在 Gmail 中，請於「收件匣」設定開啟讀取窗格。在 Agent-Native Mail 中則有 Split Reading Pane 模組，公開圖片有展示此功能，但我們尚未試用。"
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "t": "Agent-Native Mail 會保留您的 Gmail 標籤，並可新增自訂標籤，每個標籤各有獨立分頁。"
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "t": "Gmail 設有「促銷內容」與「社交網路」等固定分頁。Agent-Native Mail 則提供 Add Split 按鈕，讓您自行建立分頁。"
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "t": "Gmail 使用篩選器。Agent-Native Mail 則可透過您用日常語言描述的規則來分類郵件，包含套用標籤與封存。"
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "t": "Agent-Native Mail 可將信件延後至您指定的時間再顯示。"
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "t": "Agent-Native Mail 可在您指定的時間延後寄出信件。"
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "t": "開啟功能後，Gmail 可在 Chrome 中離線運作。Agent-Native Mail 則需要網路連線，我們在其中未發現離線模式。"
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "t": "開啟智慧功能後，Gmail 會在支援的語言中免費摘要長篇對話。Agent-Native Mail 則會在您要求時為對話產生摘要。"
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "t": "Gmail 的許多快速鍵在「設定」中開啟前預設為關閉。在 Agent-Native Mail 中，j 與 k 或方向鍵即可在對話之間移動。"
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "t": "Agent-Native Mail 可以複製對話的連結。"
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "t": "Gmail 擁有自己的 Android 與 iPhone 應用程式。Agent-Native Mail 目前沒有專屬的手機應用程式。"
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "t": "我們的 Mail 頁面說明您可以繼續使用原有的 Gmail 帳號。"
+    },
+    "rev:mail:v.good[2]": {
+      "h": "5bd685717423",
+      "t": "**建立你自己的收件匣分區和規則。** 保留你的 Gmail 標籤，用 Add Split 新增自訂分頁，並用淺白的語言寫規則，讓新進郵件自動加上標籤、封存、加星號或丟到垃圾桶。"
+    },
+    "rev:mail:story:multi-account-search.heading": {
+      "h": "087204d8109b",
+      "t": "我能一次搜尋多個 Gmail 帳號嗎？"
+    },
+    "rev:mail:story:multi-account-search.body": {
+      "h": "a7b729e791a7",
+      "t": "**Mail 的說明文件寫明，一次搜尋就能涵蓋所有已連接的 Gmail 帳號。** 您可以使用 from: 和 is:unread 等 Gmail 篩選條件來縮小結果範圍。\n\n在我們連接的那一個信箱中，以主旨搜尋找到了正確的對話。我們尚未測試跨兩個帳號搜尋。"
+    },
+    "rev:mail:story:keyboard-triage.heading": {
+      "h": "fc40a42d19cd",
+      "t": "我能不用滑鼠就清理收件匣嗎？"
+    },
+    "rev:mail:story:keyboard-triage.body": {
+      "h": "61d177212764",
+      "t": "**按 E 可將對話標示為完成，按 H 可設定提醒。** 您可以使用鍵盤閱讀、回覆、稍後處理和封存，草稿就在對話下方。\n\n草稿旁的檢核表來自選用的 Unanswered questions 模組。它在這個範例對話中標示出一個被遺漏的問題。"
+    },
+    "rev:mail:story:keyboard-triage.img[0].alt": {
+      "h": "53c5a711be7d",
+      "t": "在 Agent-Native Mail 中開啟的一封合成對話，有回覆草稿、Send later 和 Remind me 控制項，底部有鍵盤提示，還有選用的 Unanswered questions mod 標記了一個遺漏的問題"
+    },
+    "rev:mail:story:splits-and-rules.heading": {
+      "h": "3a2a46e82433",
+      "t": "我該如何把新進信件分到不同分頁？"
+    },
+    "rev:mail:story:splits-and-rules.body": {
+      "h": "ff8b08c7f5bf",
+      "t": "**選擇「Add Split」，為某位聯絡人或主題建立專屬的收件匣分頁。** 你也可以用簡單的話描述規則，自動為傳入的郵件加上標籤、封存、加星號或移到垃圾桶。\n\n在收件匣旁邊閱讀郵件是另一項獨立功能。可選的 Split Reading Pane mod 可為 Mail 加入這項功能。Gmail 的收件匣設定中本身就包含閱讀窗格功能。"
+    },
+    "rev:mail:story:splits-and-rules.img[0].alt": {
+      "h": "c5ab48c4299e",
+      "t": "Agent-Native Mail 中的 New Split Inbox 表單，分頁名稱為 Studio reviews，主旨篩選條件為 “Studio review”"
+    },
+    "rev:mail:perf": {
+      "h": "5de15cc49eb1",
+      "t": "Gmail 依然先顯示收件匣，快了大約半秒。差距已經比以前小得多。我們在 12 月 27 日的修正，把 Agent-Native Mail 中前十列的等待時間，從近 18 秒縮短到大約一秒半。兩個應用程式開啟一封有 44 封訊息的對話，都花了大約兩秒。"
+    },
+    "rev:mail:slides[1].alt": {
+      "h": "dc801212e924",
+      "t": "Agent-Native Mail 的單行收件匣清單，有 All、Important 和 Add Split 分頁，還有一個停靠式回覆草稿，在合成郵件上顯示 Send、Send later 和 Remind me"
+    },
+    "rev:mail:slides[1].caption": {
+      "h": "342da78b4b1e",
+      "t": "畫面中使用的是我們的 Docked Compose mod。"
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "虛構帳號的 Agent-Native Mail 收件匣中，按 j 透過鍵盤在收件匣向下移動，按 h 開啟 Remind me 選單並反白顯示下週，按 Escape 關閉選單回到收件匣"
+    }
+  }
+}

@@ -1,0 +1,161 @@
+diff --git a/apps/filmcraft-web/src/import.rs b/apps/filmcraft-web/src/import.rs
+index 4f033ec..bc9df11 100644
+--- a/apps/filmcraft-web/src/import.rs
++++ b/apps/filmcraft-web/src/import.rs
+@@ -139,10 +139,21 @@ pub async fn open_project_file(file: web_sys::File) -> Result<Value, String> {
+ }
+ 
+ /// Open a `.fcproj` handed over as bytes (a host's `filmcraft:open`) at a virtual `/projects/`
+-/// path, like a picked or dropped project: into the file table, then `file.open`.
++/// path, like a picked or dropped project: into the file table, then ask if dirty before `file.open`.
+ pub async fn open_project_bytes(path: String, bytes: Vec<u8>) -> Result<Value, String> {
+-    fs::put(&path, bytes);
+-    on_ui(move |w, _| w.app.session.execute("file.open", json!({ "path": path })).map_err(|e| e.to_string())).await
++    on_ui(move |w, _| {
++        let open_path = if w.app.session.is_dirty() && w.app.session.path.as_deref() == Some(path.as_str()) {
++            format!("/incoming/{}", path.rsplit('/').next().unwrap_or("project.fcproj"))
++        } else {
++            path
++        };
++        fs::put(&open_path, bytes);
++        if let Some(r) = filmcraft_ui_egui::panels::clip_dialogs::ask_before_open(&mut w.app, &open_path) {
++            return r;
++        }
++        w.app.session.execute("file.open", json!({ "path": open_path })).map_err(|e| e.to_string())
++    })
++    .await
+ }
+ 
+ /// Import a file handed over by a host (`filmcraft:open`): registered like a dropped file (a
+diff --git a/crates/ui-egui/src/panels/clip_dialogs.rs b/crates/ui-egui/src/panels/clip_dialogs.rs
+index 46b35f5..a7bebb9 100644
+--- a/crates/ui-egui/src/panels/clip_dialogs.rs
++++ b/crates/ui-egui/src/panels/clip_dialogs.rs
+@@ -68,6 +68,8 @@ fn meta(command: &str) -> Option<(&'static str, &'static str)> {
+         "file.closeProject" => (tl!("Save Project"), "closeProject"),
+         "app.quit" => (tl!("Save Project"), "quit"),
+         "file.open" => (tl!("Save Project"), "openProject"),
++        "file.newProject" => (tl!("Save Project"), "newProject"),
++        "file.openDemoProject" => (tl!("Save Project"), "openDemoProject"),
+         _ => return None,
+     })
+ }
+@@ -132,7 +134,9 @@ pub fn route(app: &mut FilmcraftApp, id: &str, params: &Value) -> Option<Result<
+     if id == "file.saveAll" && app.session.path.is_none() {
+         return Some(app.file_dialog("file.save", params));
+     }
+-    if (id == "file.closeProject" && !app.session.is_dirty()) || id == "app.quit" {
++    if (matches!(id, "file.closeProject" | "file.newProject" | "file.openDemoProject") && !app.session.is_dirty())
++        || id == "app.quit"
++    {
+         return None;
+     }
+     meta(id)?;
+@@ -289,7 +293,7 @@ fn defaults(app: &FilmcraftApp, id: &str) -> (Value, Value) {
+                 json!({"duration": it.as_ref().map_or(0, |i| i.duration.0), "speed": speed.abs(), "fps": fps, "maintainPitch": maintain_pitch}),
+             )
+         }
+-        "file.closeProject" => (json!({}), asked_over(s)),
++        "file.closeProject" | "file.newProject" | "file.openDemoProject" => (json!({}), asked_over(s)),
+         _ => (json!({}), Value::Null),
+     }
+ }
+@@ -662,7 +666,7 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
+                     }
+                 }
+             }
+-            "file.closeProject" | "app.quit" | "file.open" => {
++            "file.closeProject" | "app.quit" | "file.open" | "file.newProject" | "file.openDemoProject" => {
+                 ui.label(tlf!("Save changes to “{project_name}” before closing?", project_name));
+                 ui.add_space(8.0);
+                 ui.horizontal(|ui| {
+@@ -711,7 +715,7 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
+     }
+     if action.is_none()
+         && ctx.input(|i| i.key_pressed(egui::Key::Enter) && !i.pointer.any_down())
+-        && !matches!(d.command.as_str(), "file.closeProject" | "app.quit" | "file.open")
++        && !matches!(d.command.as_str(), "file.closeProject" | "app.quit" | "file.open" | "file.newProject" | "file.openDemoProject")
+     {
+         action = Some("ok");
+     }
+@@ -765,7 +769,10 @@ pub fn show(app: &mut FilmcraftApp, ctx: &egui::Context) {
+                 }
+                 // a newer prompt (Quit asked while Close Project's dialog was open) is the one to
+                 // finish or to show again
+-                let newer = matches!(app.ui.clip_dialog.as_ref().map(|c| c.command.as_str()), Some("app.quit" | "file.closeProject" | "file.open"));
++                let newer = matches!(
++                    app.ui.clip_dialog.as_ref().map(|c| c.command.as_str()),
++                    Some("app.quit" | "file.closeProject" | "file.open" | "file.newProject" | "file.openDemoProject")
++                );
+                 let prompt = if newer { app.ui.clip_dialog.take().unwrap_or(prompt) } else { prompt };
+                 let Some(path) = paths.into_iter().next() else {
+                     // cancelled: the prompt again, unless another dialog is open now
+@@ -823,6 +830,12 @@ fn leave(app: &mut FilmcraftApp, ctx: &egui::Context, prompt: &ClipDialogDraft)
+             Err(e) => app.ui.status = e.to_string(),
+         }
+     }
++    if matches!(command, "file.newProject" | "file.openDemoProject") {
++        match app.session.execute(command, prompt.params.clone()) {
++            Ok(_) => edit_after_open(app, prompt),
++            Err(e) => app.ui.status = e.to_string(),
++        }
++    }
+ }
+ 
+ /// A Recent row on Home asked (`editAfterOpen`): the project it chose is open, so Home switches to
+diff --git a/crates/ui-egui/tests/it/clip_dialogs_ui.rs b/crates/ui-egui/tests/it/clip_dialogs_ui.rs
+index cc4171a..8c3ff17 100644
+--- a/crates/ui-egui/tests/it/clip_dialogs_ui.rs
++++ b/crates/ui-egui/tests/it/clip_dialogs_ui.rs
+@@ -852,3 +852,51 @@ fn a_dropped_project_file_opens_and_asks_about_unsaved_changes() {
+     d.click("openProject.dontSave");
+     assert!(d.path().is_some_and(|p| p.ends_with("B.FCPROJ")));
+ }
++
++#[test]
++fn new_project_and_demo_project_prompt_when_dirty() {
++    let dir = std::env::temp_dir().join(format!("fc-new-project-prompt-{}", std::process::id()));
++    let _ = std::fs::remove_dir_all(&dir);
++    std::fs::create_dir_all(&dir).unwrap();
++    let a = dir.join("A.fcproj");
++    let a_path = a.to_string_lossy().into_owned();
++
++    let mut d = Driver::demo();
++    d.app().session.execute("file.saveAs", json!({"path": a_path})).unwrap();
++    assert!(!d.app().session.is_dirty());
++
++    // Clean project: File > New Project runs immediately without prompting.
++    d.menu("file.newProject");
++    assert!(d.app().ui.clip_dialog.is_none(), "no prompt when clean");
++    assert!(d.path().is_none());
++
++    // Reopen saved A, edit, and try File > New Project: Cancel keeps A and its edits.
++    d.app().session.execute("file.open", json!({"path": a_path})).unwrap();
++    d.edit();
++    assert!(d.app().session.is_dirty());
++    assert_eq!(d.menu("file.newProject")["dialog"], "newProject");
++    assert!(d.has("newProject.save") && d.has("newProject.dontSave") && d.has("newProject.cancel"));
++    d.click("newProject.cancel");
++    assert_eq!(d.path().as_deref(), Some(a_path.as_str()));
++    assert!(d.app().session.is_dirty());
++
++    // Save saves A to disk, then creates the new project.
++    d.menu("file.newProject");
++    d.click("newProject.save");
++    assert!(d.path().is_none(), "new project opened after saving A");
++    assert!(!d.app().session.is_dirty());
++
++    // Edit again and try File > New > Demo Project: Cancel keeps edits, Don't Save opens demo.
++    d.app().session.execute("file.open", json!({"path": a_path})).unwrap();
++    d.edit();
++    assert_eq!(d.menu("file.openDemoProject")["dialog"], "openDemoProject");
++    assert!(d.has("openDemoProject.save") && d.has("openDemoProject.dontSave") && d.has("openDemoProject.cancel"));
++    d.click("openDemoProject.cancel");
++    assert_eq!(d.path().as_deref(), Some(a_path.as_str()));
++    assert!(d.app().session.is_dirty());
++    d.menu("file.openDemoProject");
++    d.click("openDemoProject.dontSave");
++    assert!(d.path().is_none(), "demo project replaced A after Don't Save");
++    assert!(!d.app().session.is_dirty());
++    let _ = std::fs::remove_dir_all(&dir);
++}

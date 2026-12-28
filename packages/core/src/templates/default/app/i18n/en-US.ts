@@ -509,6 +509,7 @@ const messages = {
     inviteMembers: "Invite members",
     appRolesOptional: "App roles",
     noAppRolesFound: "No roles found",
+    appAccessFromOrgRole: "Full access",
     notAssigned: "Not assigned",
     appPermissions: "App permissions",
     applications: "Applications",

@@ -411,7 +411,7 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     }
   });
 
-  it("allows required native builds through pnpm-workspace.yaml", async () => {
+  it("keeps node-pty optional and allows native builds through pnpm-workspace.yaml", async () => {
     await createApp("test-app", { template: "chat" });
     const root = path.join(tmpDir, "test-app");
     const pkg = readPkg(root);
@@ -421,6 +421,8 @@ describe("standalone scaffold — chat template", { timeout: 180_000 }, () => {
     );
 
     expect(pkg.pnpm).toBeUndefined();
+    expect(pkg.optionalDependencies?.["node-pty"]).toBeDefined();
+    expect(pkg.dependencies?.["node-pty"]).toBeUndefined();
     expect(workspaceYaml).toContain("allowBuilds:");
     expect(workspaceYaml).toContain("node-pty: true");
     expect(workspaceYaml).toContain("node-pty@*:");
@@ -1379,7 +1381,10 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
       JSON.parse(
         fs.readFileSync(path.join(wsDir, "agent-native.json"), "utf-8"),
       ),
-    ).toMatchObject({ doctor: { failOnBuild: true } });
+    ).toMatchObject({
+      doctor: { failOnBuild: true },
+      diagnostics: { failOnBuild: "hosted" },
+    });
     expect(fs.readFileSync(path.join(wsDir, "AGENTS.md"), "utf-8")).toContain(
       "Guarded verification",
     );
@@ -1389,7 +1394,10 @@ describe("workspace scaffold — required packages", { timeout: 60000 }, () => {
       JSON.parse(
         fs.readFileSync(path.join(appDir, "agent-native.json"), "utf-8"),
       ),
-    ).toMatchObject({ doctor: { failOnBuild: false } });
+    ).toMatchObject({
+      doctor: { failOnBuild: false },
+      diagnostics: { failOnBuild: "hosted" },
+    });
     expect(fs.readFileSync(path.join(appDir, "AGENTS.md"), "utf-8")).toContain(
       "Guarded verification",
     );
@@ -1517,6 +1525,16 @@ describe("workspace add-app scaffold", { timeout: 60000 }, () => {
     expect(readPkg(wsDir).dependencies?.["drizzle-orm"]).toBeDefined();
     const dispatchPkg = readPkg(path.join(wsDir, "apps", "dispatch"));
     expect(dispatchPkg.name).toBe("dispatch");
+    expect(
+      JSON.parse(
+        fs.readFileSync(
+          path.join(wsDir, "apps", "dispatch", "agent-native.json"),
+          "utf8",
+        ),
+      ),
+    ).toMatchObject({
+      diagnostics: { failOnBuild: "hosted" },
+    });
     expect(
       fs.existsSync(path.join(wsDir, "apps", "dispatch", "package.json")),
     ).toBe(true);

@@ -1,21 +1,21 @@
 ---
-title: "Agent-Native Código UI"
-description: "Crie e personalize superfícies de código Agent-Native com o pacote UI compartilhado, ponte de host de desktop e armazenamento de execução CLI."
+title: "Agent-Native Code UI"
+description: "Crie e personalize superfícies de Agent-Native Code com o pacote UI compartilhado, ponte de host de desktop e armazenamento de execução CLI."
 ---
 
-# Agent-Native Código UI
+# Agent-Native Code UI
 
 > **A quem se destina:** autores de hospedagem que criam ou personalizam um espaço de trabalho de codificação
 > superfície (CLI, Desktop ou um modelo de navegador) no pacote de código UI compartilhado.
 
 ## Qual documento de codificação eu quero? {#which-doc}
 
-| Você quer…                                                                               | Usar                                     |
-| ---------------------------------------------------------------------------------------- | ---------------------------------------- |
-| Renderizar um espaço de trabalho de codificação estilo Claude/Codex **UI**               | **Agent-Native Código UI** (esta página) |
-| Execute o código Claude / Codex / Pi **como agente**, com seu próprio loop + ferramentas | [Harness Agents](/docs/harness-agents)   |
-| Troque o back-end que executa a **ferramenta `run-code`** do agente                      | [Adapters](/docs/sandbox-adapters)       |
-| Prepare uma ferramenta CLI (`gh`, `ffmpeg`) para o agente ligar                          | [Adapters](/docs/sandbox-adapters)       |
+| Você quer…                                                                             | Usar                                   |
+| -------------------------------------------------------------------------------------- | -------------------------------------- |
+| Renderizar um espaço de trabalho de codificação estilo Claude/Codex **UI**             | **Agent-Native Code UI** (esta página) |
+| Execute o Claude Code / Codex / Pi **como agente**, com seu próprio loop + ferramentas | [Harness Agents](/docs/harness-agents) |
+| Troque o back-end que executa a **ferramenta `run-code`** do agente                    | [Adapters](/docs/sandbox-adapters)     |
+| Prepare uma ferramenta CLI (`gh`, `ffmpeg`) para o agente ligar                        | [Adapters](/docs/sandbox-adapters)     |
 
 Agent-Native Code é a superfície de codificação Agent-Native: um espaço de trabalho local no estilo Claude Code/Codex para sessões de codificação, comandos de barra, migrações, auditorias, transcrições, controles de execução e acompanhamentos. Um comando `npx @agent-native/core@latest` simples abre este espaço de trabalho; `npx @agent-native/core@latest code` é o subcomando explícito para a mesma experiência.
 
@@ -92,7 +92,7 @@ Existem três camadas:
 
 </Diagram>
 
-A divisão atual está convergindo intencionalmente: a barra lateral padrão do agente e as equipes de agentes são executadas no ciclo de vida principal do `run-manager`, enquanto o código Agent-Native usa sessões locais de longa execução apoiadas pelo armazenamento de execução de código baseado em arquivo e pelo vocabulário compartilhado do controlador de execução em segundo plano.
+A divisão atual está convergindo intencionalmente: a barra lateral padrão do agente e as equipes de agentes são executadas no ciclo de vida principal do `run-manager`, enquanto o Agent-Native Code usa sessões locais de longa execução apoiadas pelo armazenamento de execução de código baseado em arquivo e pelo vocabulário compartilhado do controlador de execução em segundo plano.
 
 O UI compartilhado é controlado por host. Ele não sabe se está sendo executado no Electron, em um modelo de navegador ou em um futuro shell hospedado. Os hosts fornecem uma implementação `CodeAgentsHost`.
 
@@ -120,7 +120,7 @@ export function CodeSurface() {
 }
 ```
 
-Os hosts podem misturar fontes de execução na mesma lista. Sessões locais do código Agent-Native
+Os hosts podem misturar fontes de execução na mesma lista. Sessões locais do Agent-Native Code
 pode aparecer ao lado de equipes de agentes ou outros adaptadores executados em segundo plano, desde que cada um
 normaliza para `CodeAgentRun`. Quando um host fornece `sourceLabel`,
 `source` ou `kind`, o hub renderiza um pequeno rótulo de origem, como "Código Local"
@@ -143,7 +143,7 @@ Essa separação é importante. O UI pode ser reutilizado por templates, mas o c
 
 ## Autenticação Codex CLI {#codex-cli-auth}
 
-O código Agent-Native pode usar um login Codex CLI local em vez de uma chave OpenAI API.
+O Agent-Native Code pode usar um login Codex CLI local em vez de uma chave OpenAI API.
 Instale o Codex CLI em seu `PATH`, faça login uma vez e reinicie o Desktop ou o
 Código UI se já estiver aberto:
 
@@ -189,7 +189,7 @@ armazenamento de execução baseado em arquivo e executor usado pelo CLI.
 
 ## Controles de execução CLI
 
-O CLI de nível superior se comporta como o código Claude ou Codex:
+O CLI de nível superior se comporta como o Claude Code ou Codex:
 
 ```bash
 npx @agent-native/core@latest
@@ -237,7 +237,7 @@ Os modos de execução tornam a política de edição explícita por sessão:
 | **Modo de planejamento** | `--plan`        | Inspecione, planeje e explique sem gravar arquivos ou executar mutações.                                                           |
 | **Modo automático**      | `--auto`        | Edite arquivos, execute verificações e pause apenas para operações genuinamente destrutivas de arquivos, git, publicação ou dados. |
 
-O modo automático é o padrão para sessões locais do código Agent-Native. Use o modo Plano para
+O modo automático é o padrão para sessões locais do Agent-Native Code. Use o modo Plano para
 avaliação, arquitetura, revisão ou qualquer tarefa onde você queira uma proposta antes
 edições.
 
@@ -273,7 +273,7 @@ Hosts apoiados por adaptador também podem anexar metadados de origem:
 
 ## Executar loja
 
-As execuções locais do código Agent-Native são armazenadas em:
+As execuções locais do Agent-Native Code são armazenadas em:
 
 ```text
 ~/.agent-native/code-agents
@@ -307,7 +307,7 @@ Os hosts do navegador devem retornar um erro `openTerminal` normal em vez de ten
 
 ## Compositor Compartilhado
 
-O código Agent-Native usa o mesmo `AgentComposerFrame` + `PromptComposer` /
+O Agent-Native Code usa o mesmo `AgentComposerFrame` + `PromptComposer` /
 Pilha `TiptapComposer` exportada de `@agent-native/toolkit/app/chat/composer` como
 barra lateral do agente de estrutura. Não bifurque um separado
 área de texto, seletor de ferramenta de codificação, seletor de upload, botão de voz, seletor de modelo ou Enter-to-submit
@@ -321,7 +321,7 @@ compositor padrão da barra lateral. O código usa `PromptComposer` diretamente 
 
 ## Ferramentas de codificação compartilhadas
 
-O agente de desenvolvimento da barra lateral e o código Agent-Native usam o mesmo mínimo
+O agente de desenvolvimento da barra lateral e o Agent-Native Code usam o mesmo mínimo
 perfil da ferramenta de codificação: `bash`, `read`, `edit` e `write`. `bash` é o padrão
 para listar/pesquisar arquivos, executar testes e invocar projetos CLIs; `read`
 mostra fatias de arquivo numeradas em linha; `edit` aplica substituições exatas de texto; e
@@ -342,13 +342,13 @@ atalhos e semântica de envio.
 
 A transcrição voltada para o usuário deve permanecer coloquial. Hosts de código normalizam brutos
 transcrição/status/eventos de ferramenta no renderizador de conversa compartilhada: assistente
-o texto se aglutina em uma volta, o ruído do ciclo de vida do sinal baixo fica fora do principal
+o texto se aglutina em um turno, o ruído do ciclo de vida do sinal baixo fica fora do principal
 superfícies e atividades de ferramentas são renderizadas como resumos in-line compactos com detalhes
 disponível quando necessário.
 
 ## Comandos de barra
 
-O código Agent-Native trata a migração como um recurso, não como uma categoria de aplicativo separada. `/migrate` pode ser um objetivo integrado, um comando de projeto ou um pacote de instruções personalizado no mesmo contrato de host.
+O Agent-Native Code trata a migração como um recurso, não como uma categoria de aplicativo separada. `/migrate` pode ser um objetivo integrado, um comando de projeto ou um pacote de instruções personalizado no mesmo contrato de host.
 
 ### Migrando para Agent-Native com `/migrate` {#migrate}
 
@@ -377,7 +377,7 @@ Projeto skills ativo em:
 .agents/skills/*/SKILL.md
 ```
 
-Quando o host implementa `listCodePacks`, o UI compartilhado mostra comandos de projeto e skills no trilho. As linhas de comando inserem `/<command>` e as linhas de habilidade inserem um prompt focado “Use a habilidade `<skill>`…” para que o trilho permaneça acionável. As metas de barra integradas `/migrate` e `/audit` permanecem reservadas para os controles de código Agent-Native globais, assim como os nomes de controle de execução, como `status` e `resume` — esses são subcomandos invocados sem barra (`npx @agent-native/core@latest code status`, `npx @agent-native/core@latest code resume`), e não metas de barra.
+Quando o host implementa `listCodePacks`, o UI compartilhado mostra comandos de projeto e skills no trilho. As linhas de comando inserem `/<command>` e as linhas de habilidade inserem um prompt focado “Use a habilidade `<skill>`…” para que o trilho permaneça acionável. As metas de barra integradas `/migrate` e `/audit` permanecem reservadas para os controles de Agent-Native Code globais, assim como os nomes de controle de execução, como `status` e `resume` — esses são subcomandos invocados sem barra (`npx @agent-native/core@latest code status`, `npx @agent-native/core@latest code resume`), e não metas de barra.
 
 Não crie um registro de comando de barra separado para um novo host de código. Projeto
 comandos e skills são descobertos em `.agents/commands/*.md` e
@@ -397,31 +397,31 @@ resto de Agent-Native:
 - Use `agent-teams` / `spawnTask()` quando o UI estiver delegando trabalho a um
   subagente em segundo plano de um bate-papo normal do aplicativo.
 
-Não adicione um executor de agente de segundo plano paralelo só porque uma nova superfície precisa de um
-layout diferente. Construa um adaptador host ou slot UI sobre o compartilhado
-base run-manager.
+Não adicione um executor paralelo de agentes em segundo plano só porque uma nova superfície precisa de um
+layout diferente. Em vez disso, construa um adaptador de host ou slot de UI sobre a base compartilhada
+run-manager.
 
 ## Acompanhamentos
 
 Acompanhamentos em execuções ativas suportam dois modos de entrega:
 
-- Pressionar Enter ou clicar em enviar registra um prompt de direção imediato que o
-  o executor ativo é aplicado no próximo ponto de continuação seguro.
-- Pressionar Cmd+Enter no macOS ou Ctrl+Enter em outro lugar coloca o prompt para execução
-  após o término do turno atual.
+- Pressionar Enter ou clicar em enviar registra um prompt de direcionamento imediato que o
+  executor ativo aplica no próximo ponto de continuação seguro.
+- Pressionar Cmd+Enter no macOS ou Ctrl+Enter em outros sistemas coloca o prompt na fila para ser executado
+  depois que o turno atual terminar.
 
 As execuções inativas mantêm o comportamento compatível: o acompanhamento é anexado e a execução é retomada imediatamente.
 
-Isso dá ao Code o mesmo formato de mensagem bidirecional voltado para o usuário que as equipes de agentes:
-o usuário pode continuar conversando com o trabalho ativo, mas a execução só consome isso
-mensagem em um ponto de continuação seguro. Se um corredor não puder dirigir imediatamente,
-deve persistir o acompanhamento como trabalho na fila, em vez de abandoná-lo ou acelerá-lo.
+Isso dá ao Code o mesmo formato de mensagens bidirecionais do Agent Teams:
+o usuário pode continuar conversando com o trabalho ativo, mas a execução só consome essa
+mensagem em um ponto de continuação seguro. Se um executor não puder mudar de direção imediatamente,
+ele deve guardar o acompanhamento como trabalho na fila, em vez de descartá-lo ou competir com ele.
 
-## Envio remoto
+## Dispatch remoto
 
-O Desktop pode expor o executor local do Code Agent a uma retransmissão de Dispatch implantada para que
-o bate-papo por telefone ou Telegram pode iniciar, monitorar e continuar sessões enquanto o
-o computador está ativado.
+O aplicativo para desktop pode expor o executor local do Code Agent a um relay do Dispatch implantado, para que
+um telefone ou um chat do Telegram possa iniciar, monitorar e continuar sessões enquanto
+o computador estiver ativo.
 
 A conexão é somente de saída do Desktop:
 

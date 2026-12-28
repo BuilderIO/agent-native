@@ -15,6 +15,8 @@ import {
 } from "node:fs";
 import { extname, join } from "node:path";
 
+import { bundledCatalog } from "./catalog.ts";
+import { fetchUrlForBase, mergeJson } from "./jsonMerge.ts";
 import {
   type Mod,
   checkoutSources,
@@ -22,6 +24,7 @@ import {
   paths,
   validate,
 } from "./packages.ts";
+import { checkCandidate as checkModCandidate } from "./policy.ts";
 import {
   check,
   checkoutMatches,
@@ -33,6 +36,8 @@ import {
   oid,
   rootOf,
   save,
+  shellQuote,
+  slug,
   withLease,
 } from "./runtime.ts";
 
@@ -59,6 +64,7 @@ interface Receipt {
   commit: string;
   intent: string;
   checks: { file: string; includes: string }[];
+  declaredHosts?: string[];
   adapted: boolean;
 }
 interface Stack {
@@ -96,28 +102,185 @@ export function project(dir: string) {
   const head = git(root, ["rev-parse", "HEAD"]);
   const branch = () => git(root, ["rev-parse", "--abbrev-ref", "HEAD"]);
   const name = branch();
-  const ref =
-    "refs/heads/agent-native/mods/" +
-    hash(name === "HEAD" ? head : name).slice(0, 16);
+  const prefix = "refs/heads/agent-native/mods/";
+  const modRef = (key: string) => prefix + hash(key).slice(0, 16);
+  const ref = modRef(name === "HEAD" ? head : name);
   const repo = origin(root);
   const record = join(common, "agent-native", "base.json");
   const installed = existsSync(record) ? json(record) : undefined;
   const target = () =>
     git(root, ["for-each-ref", "--format=%(objectname)", ref]);
   const tree = (commit: string) => git(root, ["rev-parse", commit + "^{tree}"]);
-  function state(expected = target()) {
+  function readLock(base: string) {
+    if (!git(root, ["ls-tree", base, "--", lock])) return;
+    return git(root, ["show", base + ":" + lock]);
+  }
+  function parseStack(text: string | undefined) {
+    if (text === undefined) return;
+    const stack: Stack = JSON.parse(text);
+    check(
+      stack.schemaVersion === 1 &&
+        oid(stack.upstream) &&
+        typeof stack.repo === "string" &&
+        Array.isArray(stack.mods) &&
+        stack.mods.every(
+          (m) =>
+            slug(m.id) &&
+            oid(m.commit) &&
+            Array.isArray(m.checks) &&
+            m.checks.every(
+              (c) =>
+                typeof c.file === "string" && typeof c.includes === "string",
+            ),
+        ),
+      "Invalid mods lock",
+    );
+    return stack;
+  }
+  function savedStacks() {
+    const refs = git(root, [
+      "for-each-ref",
+      "--format=%(refname) %(objectname)",
+      prefix,
+    ]);
+    const unreadable: string[] = [];
+    const sets = refs.split("\n").flatMap((line) => {
+      const [branch, commit] = line.split(" ");
+      if (
+        !branch ||
+        !commit ||
+        !/^[a-f0-9]{16}$/.test(branch.slice(prefix.length))
+      )
+        return [];
+      let stack: Stack | undefined;
+      try {
+        stack = parseStack(readLock(commit));
+      } catch {
+        unreadable.push(branch.slice(11));
+      }
+      if (!stack?.mods.length) return [];
+      return [
+        {
+          branch: branch.slice(11),
+          commit,
+          mods: stack.mods.map((mod) => mod.id),
+          detached:
+            branch === modRef(stack.upstream) ? stack.upstream : undefined,
+        },
+      ];
+    });
+    return { sets, unreadable };
+  }
+  function unreadableNote(branches: string[]) {
+    return branches.length
+      ? ["These saved mods can't be read: " + branches.join(", ") + "."]
+      : [];
+  }
+  function availableBranch(base: string) {
+    let candidate = base;
+    for (let n = 2; git(root, ["branch", "--list", candidate]); n++)
+      candidate = base + "-" + n;
+    return candidate;
+  }
+  function recovery(
+    { sets, unreadable }: ReturnType<typeof savedStacks>,
+    damaged?: string,
+  ) {
+    const backupBranch = availableBranch("my-work-" + head.slice(0, 8));
+    const command = "git -C " + shellQuote(root);
+    const save = `${command} branch ${backupBranch} HEAD`;
+    const savedMods = sets.map(({ detached, ...entry }) => {
+      const destination = detached
+        ? "--detach " + detached
+        : "-c " +
+          availableBranch("mods-" + entry.commit.slice(0, 8)) +
+          " " +
+          entry.commit;
+      return {
+        ...entry,
+        recover: `${save} && ${command} switch --no-overwrite-ignore ${destination}`,
+      };
+    });
+    const brief = [
+      damaged
+        ? `The mods on ${damaged} can't be read.`
+        : name === "HEAD"
+          ? "This copy is on a different commit. Your saved mods are not active here."
+          : `Branch ${name} changed after you added mods. Your saved mods are not active here.`,
+      ...(git(root, ["status", "--porcelain"])
+        ? ["Commit or stash your uncommitted changes first."]
+        : []),
+      ...unreadableNote(unreadable.filter((branch) => branch !== damaged)),
+      ...(damaged && !target()
+        ? [`Restore ${lock} from an earlier commit.`]
+        : []),
+      ...(sets.length > 1 ? ["Choose one set of mods."] : []),
+      ...(sets.length
+        ? [
+            `Run this to save your commits on ${backupBranch} and return to your mods:`,
+          ]
+        : []),
+      ...savedMods.map(
+        (s) => s.mods.join(", ") + " (" + s.branch + ")\n" + s.recover,
+      ),
+      ...(name === "HEAD" && !damaged
+        ? [
+            "Or keep working without these mods on a new branch:",
+            `${command} switch -c ${backupBranch}`,
+          ]
+        : []),
+    ].join("\n");
+    return { savedMods, brief, backupBranch };
+  }
+  function stop({ brief, ...details }: ReturnType<typeof recovery>): never {
+    throw new Failure(3, brief, details);
+  }
+  function state(expected = target(), inspect = false) {
     check(!expected || oid(expected), "Invalid result reference", 3);
-    if (expected)
-      check(
-        existsSync(join(common, "agent-native", "operations")),
-        "Unrecognized result branch",
-        3,
-      );
+    const managed = existsSync(join(common, "agent-native", "operations"));
+    check(!expected || managed, "Unrecognized result branch", 3);
     const base = expected || head;
-    if (!git(root, ["ls-tree", base, "--", lock]))
+    const text = readLock(base);
+    let stack: Stack | undefined;
+    try {
+      stack = parseStack(text);
+    } catch {
+      const place =
+        name === "HEAD" ? "commit " + head.slice(0, 8) : "branch " + name;
+      stop(
+        recovery(
+          managed ? savedStacks() : { sets: [], unreadable: [] },
+          expected ? ref.slice(11) : place,
+        ),
+      );
+    }
+    if (!stack) {
+      const saved =
+        !expected && managed && (inspect || name === "HEAD")
+          ? savedStacks()
+          : { sets: [], unreadable: [] };
+      const found = saved.sets.length + saved.unreadable.length > 0;
+      const inactive = found && name === "HEAD" ? recovery(saved) : undefined;
+      if (inactive && !inspect) stop(inactive);
       return {
         expected,
         base,
+        notice:
+          inactive ??
+          (found
+            ? {
+                note: [
+                  ...(saved.sets.length
+                    ? [
+                        "Mods saved elsewhere: " +
+                          saved.sets.map((s) => s.branch).join(", ") +
+                          ".",
+                      ]
+                    : []),
+                  ...unreadableNote(saved.unreadable),
+                ].join(" "),
+              }
+            : undefined),
         stack: {
           schemaVersion: 1,
           upstream: installed?.base ?? head,
@@ -126,27 +289,30 @@ export function project(dir: string) {
           payload: tree(head),
           mods: [],
           recipe: installed?.recipe ?? [],
-        } as Stack,
+        } satisfies Stack,
       };
-    const stack: Stack = JSON.parse(git(root, ["show", base + ":" + lock]));
-    check(
-      stack.schemaVersion === 1 &&
-        oid(stack.upstream) &&
-        Array.isArray(stack.mods) &&
-        stack.mods.every((m) => oid(m.commit)),
-      "Invalid mods lock",
-    );
-    if (expected)
+    }
+    if (
+      expected &&
+      stack.upstream !== head &&
+      git(root, ["rev-list", "--max-count=1", head, "^" + expected])
+    ) {
+      const saved = savedStacks();
       check(
-        stack.upstream === head ||
-          git(root, ["merge-base", head, expected]) === head,
-        "Checkout changed since publication",
+        saved.sets.length + saved.unreadable.length,
+        "Branch " +
+          name +
+          " changed. No saved mods remain on " +
+          ref.slice(11) +
+          ".",
         3,
       );
+      stop(recovery(saved));
+    }
     return { base, expected, stack };
   }
-  const status = () => {
-    const { base, expected, stack } = state();
+  const status = (inspect = false) => {
+    const { base, expected, stack, notice } = state(target(), inspect);
     return {
       branch: ref.slice(11),
       commit: base,
@@ -154,6 +320,7 @@ export function project(dir: string) {
       head,
       root,
       ...stack,
+      ...notice,
     };
   };
   const journal = (id: string) =>
@@ -210,19 +377,102 @@ export function project(dir: string) {
       to,
     ]);
   }
+  // Some apps commit files that their own filters would rewrite, such as media
+  // that skipped Git LFS. Git then reports them as changed although their bytes
+  // still match the commit.
+  function sameBytes(dir: string, against: string[], index?: string) {
+    const fields = git(
+      dir,
+      [
+        "diff",
+        "--raw",
+        "-z",
+        "--no-abbrev",
+        "--no-renames",
+        "--diff-filter=M",
+        ...against,
+      ],
+      undefined,
+      index,
+    ).split("\0");
+    const files: { mode: string; blob: string; path: string }[] = [];
+    for (let i = 0; i + 1 < fields.length; i += 2) {
+      const [from = "", mode = "", blob = ""] = (fields[i] ?? "").split(" ");
+      const path = fields[i + 1] ?? "";
+      if (from === ":" + mode && mode.startsWith("100"))
+        files.push({ mode, blob, path });
+    }
+    if (!files.length) return [];
+    const raw = git(dir, [
+      "hash-object",
+      "--no-filters",
+      "--",
+      ...files.map((f) => f.path),
+    ]).split("\n");
+    return files.filter((f, i) => raw[i] === f.blob);
+  }
+  function stage(dir: string, base: string, index?: string) {
+    git(dir, ["add", "-A", "--", "."], undefined, index);
+    const same = sameBytes(dir, ["--cached", base], index);
+    if (same.length)
+      git(
+        dir,
+        ["update-index", "-z", "--index-info"],
+        same.map((f) => f.mode + " " + f.blob + "\t" + f.path + "\0").join(""),
+        index,
+      );
+  }
+  const held = (dir: string) => dir + "-removing";
+  function restoreWorkspace(dir: string) {
+    if (existsSync(dir) || !existsSync(held(dir))) return;
+    git(root, ["worktree", "move", held(dir), dir]);
+  }
+  // Returns the folder that still holds edits, or nothing once it is removed.
+  function removeWorkspace(dir: string): string | undefined {
+    const files = (at: string) => {
+      const entries = git(at, [
+        "status",
+        "--porcelain",
+        "-z",
+        "--ignored",
+        "--untracked-files=all",
+      ]).split("\0");
+      const same = sameBytes(at, []).map((f) => " M " + f.path);
+      return { same, edits: entries.filter((e) => e && !same.includes(e)) };
+    };
+    const { same, edits } = files(dir);
+    if (edits.length) return dir;
+    if (!same.length) {
+      git(root, ["worktree", "remove", dir]);
+      return undefined;
+    }
+    // Git calls those files modified and only removes them by force. Take the
+    // folder away from its known path first, so a late save cannot land in it,
+    // and check it again there.
+    const away = held(dir);
+    if (existsSync(away)) return away;
+    git(root, ["worktree", "move", dir, away]);
+    if (files(away).edits.length) {
+      restoreWorkspace(dir);
+      return existsSync(away) ? away : dir;
+    }
+    git(root, ["worktree", "remove", "--force", away]);
+    return existsSync(dir) ? dir : undefined;
+  }
   function verify(
     o: Operation,
     step: Change,
     resolving: boolean,
     index: string,
+    prepared?: string,
   ) {
-    const dir = o.workspace;
+    const dir = prepared ? root : o.workspace;
     // Check manual resolutions in a scratch index. A failed check must not
     // stage the working copy over a separate edit in the candidate.
     const staging = resolving ? index : undefined;
     if (resolving) git(dir, ["read-tree", o.cursor], undefined, staging);
-    git(dir, ["add", "-A", "--", "."], undefined, staging);
-    const tree = git(dir, ["write-tree"], undefined, staging);
+    if (!prepared) stage(dir, o.cursor, staging);
+    const tree = prepared ?? git(dir, ["write-tree"], undefined, staging);
     const patch = delta(o.cursor, tree);
     check(
       patch && !/^\+(?:<{7}|={7}|>{7}|\|{7})/m.test(patch),
@@ -240,9 +490,12 @@ export function project(dir: string) {
         step.files.every((f) => changed.includes(f)),
       "Resolution changed the patch scope",
     );
-    if (step.add) paths(patch);
+    if (step.add) {
+      paths(patch);
+      checkModCandidate(step.add, patch);
+    }
     check(
-      !/^(?:old mode|new mode|new file mode (?!100644)|deleted file mode (?!100644))/m.test(
+      !/^(?:old mode|new mode|new file mode (?!100(?:644|755))|deleted file mode (?!100(?:644|755)))/m.test(
         patch,
       ),
       "File type change refused",
@@ -286,7 +539,137 @@ export function project(dir: string) {
     rmSync(prepared, { force: true });
     return { index, prepared, pending };
   }
-  function applyPatch(dir: string, patch: string, index?: string) {
+  // Only a primary install attempt may fetch or semantically merge. Replays
+  // that reproduce a manual resolution call applyPatch without a step, so
+  // their conflict stages stay comparable byte for byte.
+  function fetchBase(dir: string, step?: Change) {
+    const mod = step?.add;
+    if (!mod || !oid(mod.manifest.base)) return;
+    const base = mod.manifest.base;
+    try {
+      git(dir, ["cat-file", "-e", base + "^{commit}"]);
+      return;
+    } catch {
+      // coercion-ok: a missing base only routes to the fetch below
+      // Missing locally (for example a shallow clone): fetch below.
+    }
+    let url: string | undefined;
+    try {
+      url = fetchUrlForBase(bundledCatalog().apps, mod.repo, base);
+    } catch {
+      return;
+    }
+    if (!url) return;
+    try {
+      // Anonymous fetch only: a direct catalog URL, an empty credential
+      // helper, and blanked askpass programs, so no configured or ambient
+      // credential is consulted or sent (command() also sets
+      // GIT_TERMINAL_PROMPT=0). An unreachable base falls through below.
+      command(
+        dir,
+        "git",
+        [
+          "-c",
+          "credential.helper=",
+          "-c",
+          "credential.interactive=false",
+          "fetch",
+          "--no-tags",
+          "--depth=1",
+          url,
+          base,
+        ],
+        {
+          env: {
+            ...process.env,
+            GIT_ASKPASS: "",
+            SSH_ASKPASS: "",
+            GIT_SSH_COMMAND: "ssh -o BatchMode=yes",
+          },
+        },
+      );
+      check(
+        git(dir, ["rev-parse", base + "^{commit}"]) === base,
+        "Fetched base does not match the pinned base",
+      );
+    } catch {
+      // coercion-ok: an unreachable base decides for the manual path, not success
+      // Offline or unreachable: the three-way and manual paths decide.
+    }
+  }
+  function semanticMerge(
+    dir: string,
+    index: string | undefined,
+    step?: Change,
+  ) {
+    if (!step?.add) return false;
+    const raw = git(dir, ["ls-files", "-u", "-z"], undefined, index);
+    if (!raw) return false;
+    const stages = new Map<
+      string,
+      Map<number, { mode: string; blob: string }>
+    >();
+    for (const entry of raw.split("\0")) {
+      if (!entry) continue;
+      const at = entry.indexOf("\t");
+      if (at < 0) return false;
+      const [mode = "", blob = "", stage = ""] = entry.slice(0, at).split(" ");
+      // ls-files prints the full mode (100644 for a regular file). Only
+      // regular files may merge; symlinks, gitlinks and trees refuse.
+      if (mode !== "100644" && mode !== "100755") return false;
+      const path = entry.slice(at + 1);
+      const found = stages.get(path) ?? new Map();
+      found.set(Number(stage), { mode, blob });
+      stages.set(path, found);
+    }
+    const writes: { path: string; mode: string; text: string }[] = [];
+    for (const [path, byStage] of stages) {
+      const base = byStage.get(1),
+        ours = byStage.get(2),
+        theirs = byStage.get(3);
+      if (
+        !base ||
+        !ours ||
+        !theirs ||
+        !step.files.includes(path) ||
+        !path.toLowerCase().endsWith(".json")
+      )
+        return false;
+      const read = (id: string) =>
+        command(dir, "git", ["cat-file", "blob", id]);
+      let oursText: string, merged: string | undefined;
+      try {
+        oursText = read(ours.blob);
+        merged = mergeJson(read(base.blob), oursText, read(theirs.blob));
+      } catch {
+        // coercion-ok: an unreadable blob refuses the merge, never guesses
+        return false;
+      }
+      if (merged === undefined || merged === oursText) return false;
+      writes.push({ path, mode: ours.mode, text: merged });
+    }
+    if (!writes.length) return false;
+    for (const { path, mode, text } of writes) {
+      const blob = command(dir, "git", ["hash-object", "-w", "--stdin"], {
+        input: text,
+        index,
+      }).trim();
+      git(
+        dir,
+        ["update-index", "--cacheinfo", mode + "," + blob + "," + path],
+        undefined,
+        index,
+      );
+      if (!index) writeFileSync(join(dir, path), text);
+    }
+    return !git(dir, ["ls-files", "-u"], undefined, index);
+  }
+  function applyPatch(
+    dir: string,
+    patch: string,
+    index?: string,
+    step?: Change,
+  ) {
     const mismatch = (e: unknown) =>
       e instanceof Error &&
       /patch does not apply|already exists in (?:the )?index|does not exist in (?:the )?index|with conflicts|does not match index|does not exist in working directory|already exists in working directory|repository lacks the necessary blob/.test(
@@ -309,12 +692,13 @@ export function project(dir: string) {
       attempt(false);
     } catch (error) {
       if (!mismatch(error)) throw error;
+      fetchBase(dir, step);
       try {
         attempt(true);
       } catch (e) {
         if (!mismatch(e) && !git(dir, ["ls-files", "-u"], undefined, index))
           throw e;
-        return false;
+        return semanticMerge(dir, index, step);
       }
     }
     return true;
@@ -351,19 +735,36 @@ export function project(dir: string) {
       next: "resolve " + o.id + " --verify",
     });
   }
-  function apply(o: Operation, scratch: string, mode?: "verify" | "commit") {
+  // Most installs only need Git objects. Materialize an editable checkout
+  // when a conflict needs a person or agent to resolve it.
+  function prepareTrees(op: Operation, index: string) {
+    const trees: string[] = [];
+    git(root, ["read-tree", op.cursor], undefined, index);
+    for (const step of op.steps) {
+      if (!applyPatch(root, step.patch, index, step)) return;
+      trees.push(git(root, ["write-tree"], undefined, index));
+    }
+    return trees;
+  }
+  function apply(
+    o: Operation,
+    scratch: string,
+    mode?: "verify" | "commit",
+    trees?: string[],
+  ) {
     const resolving = mode === "commit";
-    const dir = o.workspace;
+    const dir = trees ? root : o.workspace;
     guard(o);
-    checkCandidate(o);
+    if (!trees) checkCandidate(o);
     while (o.steps.length) {
       const step = o.steps[0];
       check(step, "Missing operation step", 3);
       const mod = step.add;
       const adapted = !!mode;
-      if (!mode && !applyPatch(dir, step.patch)) reportConflict(o, step);
+      if (!trees && !mode && !applyPatch(dir, step.patch, undefined, step))
+        reportConflict(o, step);
       const resolution = mode ? resolutionIndex(o) : undefined;
-      const after = verify(o, step, adapted, scratch);
+      const after = verify(o, step, adapted, scratch, trees?.shift());
       if (
         !adapted &&
         mod?.proof &&
@@ -388,6 +789,9 @@ export function project(dir: string) {
           digest: hash(mod.patch),
           identity: mod.identity,
           commit: "",
+          ...(mod.manifest.metadata.networkHosts?.length
+            ? { declaredHosts: mod.manifest.metadata.networkHosts }
+            : {}),
           intent: mod.manifest.metadata.intent,
           checks: mod.manifest.metadata.checks ?? [],
           adapted: prior
@@ -448,7 +852,7 @@ export function project(dir: string) {
         // stats so same-size edits within one clock tick are read again.
         rmSync(scratch);
         staged(["read-tree", o.cursor]);
-        staged(["add", "-A", "--", "."]);
+        stage(dir, o.cursor, scratch);
         check(
           staged(["write-tree"]) === after,
           "Candidate changed. Verify it again.",
@@ -528,9 +932,9 @@ export function project(dir: string) {
       o.cursor,
       "Record source mod stack",
     );
-    checkCandidate(o);
+    if (!trees) checkCandidate(o);
     const answer = publish(o, result);
-    finishPublished(o);
+    if (!trees) finishPublished(o);
     return answer;
   }
   function checkCandidate(o: Operation, published = false) {
@@ -553,28 +957,25 @@ export function project(dir: string) {
   }
   function finishPublished(o: Operation) {
     const dir = o.workspace;
+    restoreWorkspace(dir);
     if (!existsSync(dir)) return;
     const current = checkCandidate(o, true);
     // The detached checkout still points at the original base. Move only
     // its HEAD to the checked payload so Git can remove it without force.
     if (current !== o.cursor)
       git(dir, ["update-ref", "--no-deref", "HEAD", o.cursor, current]);
+    const left = removeWorkspace(dir);
     check(
-      !git(dir, [
-        "status",
-        "--porcelain",
-        "--ignored",
-        "--untracked-files=all",
-      ]),
+      !left,
       "Mods already published. Save the remaining edits in " +
-        dir +
+        left +
         " before retrying.",
       3,
     );
-    git(root, ["worktree", "remove", dir]);
   }
   function discardInterrupted(id: string, base: string) {
     const workspace = join(common, "agent-native", "candidates", id);
+    restoreWorkspace(workspace);
     // A journal may belong to a resolution the user is still editing.
     if (existsSync(journal(id)) || !existsSync(workspace)) return;
     const entry = "worktree " + workspace + "\0HEAD " + base + "\0detached";
@@ -583,16 +984,9 @@ export function project(dir: string) {
       git(root, ["worktree", "list", "--porcelain", "-z"])
         .split("\0\0")
         .includes(entry) &&
-      !git(workspace, [
-        "status",
-        "--porcelain",
-        "--ignored",
-        "--untracked-files=all",
-      ])
-    ) {
-      git(root, ["worktree", "remove", workspace]);
+      !removeWorkspace(workspace)
+    )
       rmSync(join(common, "agent-native", id + ".index"), { force: true });
-    }
   }
   function change(mods: Mod[], remove: string[] = [], plan = false) {
     return withLease(common, (id, directory) => {
@@ -620,7 +1014,8 @@ export function project(dir: string) {
         steps.push({
           id,
           patch: mod.patch,
-          files: validate(mod.manifest, mod.patch, !!mod.identity),
+          // The loader chose which schemas to accept.
+          files: validate(mod.manifest, mod.patch, true),
           add: mod,
         });
       }
@@ -679,15 +1074,22 @@ export function project(dir: string) {
       guard(op);
       mkdirSync(candidates, { recursive: true });
       // A plan or an update check can reclaim the lease before the retry.
-      for (const abandoned of readdirSync(candidates))
+      const found = readdirSync(candidates).map((name) =>
+        name.replace(/-removing$/, ""),
+      );
+      for (const abandoned of new Set(found))
         if (
           /^[\da-f-]{36}$/.test(abandoned) &&
           existsSync(join(common, "agent-native", "dead-" + abandoned))
         )
           discardInterrupted(abandoned, base);
+      const scratch = join(directory, id + ".index");
+      const trees = prepareTrees(op, scratch);
+      if (trees) return apply(op, scratch, undefined, trees);
+      rmSync(scratch, { force: true });
       git(root, ["worktree", "add", "--quiet", "--detach", workspace, base]);
       try {
-        return apply(op, join(directory, id + ".index"));
+        return apply(op, scratch);
       } catch (e) {
         if (
           !(e instanceof Failure && e.code === 4) &&
@@ -708,6 +1110,7 @@ export function project(dir: string) {
     );
     return withLease(common, (attempt, directory) => {
       const o: Operation = json(journal(id));
+      if (o.head !== head) state();
       check(
         o.id === id &&
           o.workspace === join(common, "agent-native", "candidates", id) &&

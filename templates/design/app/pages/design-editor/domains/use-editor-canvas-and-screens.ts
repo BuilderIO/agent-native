@@ -46,6 +46,7 @@ import {
   elementInfoFromCodeLayerNode,
   preferredCodeLayerSelector,
 } from "../code-layer-state";
+import { subscribeDesignOutputSync } from "../collab-sync";
 import type {
   DesignCanvasEmbeddedFrame,
   RuntimeLayerSnapshot,
@@ -188,6 +189,8 @@ export function useEditorCanvasAndScreens({
     historyFilesRef,
     pendingLocalFileContentsRef,
     sourceLoader,
+    sourceMetadata,
+    leaseSources,
     createFileMutation,
     createFileAsync,
     currentPageId,
@@ -543,6 +546,36 @@ export function useEditorCanvasAndScreens({
           duplicateRecoveryRef,
           displayedCanvasFrameGeometryById,
           files,
+          fileMetadata: sourceMetadata,
+          sourceSignal: sourceLoader?.signal,
+          loadSource: async (fileId) => {
+            const release = await leaseSources([fileId]);
+            try {
+              const file = historyFilesRef.current.find(
+                (entry) => entry.id === fileId,
+              );
+              if (file) return file;
+              // The loader can finish before the editor list reflects its read.
+              const state = sourceLoader?.get(fileId);
+              const metadata = sourceMetadata.find(
+                (entry) => entry.id === fileId,
+              );
+              if (
+                metadata &&
+                state?.status === "ready" &&
+                !state.refreshError
+              ) {
+                return {
+                  ...metadata,
+                  content: state.content,
+                  updatedAt: state.updatedAt,
+                };
+              }
+              return undefined;
+            } finally {
+              release();
+            }
+          },
           getCurrentScreenContentForDuplicate: (targetScreenId) =>
             historySourceReaderRef.current(targetScreenId),
           focusCreatedScreen,
@@ -571,6 +604,10 @@ export function useEditorCanvasAndScreens({
       displayedCanvasFrameGeometryById,
       designSourceType,
       files,
+      historyFilesRef,
+      leaseSources,
+      sourceLoader,
+      sourceMetadata,
       focusCreatedScreen,
       recordFileCreationHistoryEntry,
       id,
@@ -722,6 +759,12 @@ export function useEditorCanvasAndScreens({
     requestSource: TAB_ID,
     user: currentUser,
   });
+
+  useEffect(
+    () =>
+      subscribeDesignOutputSync(window, () => sourceLoader?.refreshVisible()),
+    [sourceLoader],
+  );
 
   useViewerPresence({
     designId: id ?? null,
@@ -1331,7 +1374,7 @@ export function useEditorCanvasAndScreens({
         routePath?: string;
         relativeOperations?: Record<string, PendingRelativeStyleOperation>;
       },
-    ) =>
+    ) => {
       runRecordPendingVisualStyleEdit(
         {
           activeBreakpointWidthState,
@@ -1370,7 +1413,9 @@ export function useEditorCanvasAndScreens({
         styles,
         elementInfo,
         metadata,
-      ),
+      );
+      syncUndoRedoState();
+    },
     [
       activeBreakpointWidthState,
       activeFile?.id,
@@ -1384,6 +1429,7 @@ export function useEditorCanvasAndScreens({
       selectedElement?.computedStyles,
       selectedElement?.inlineStyles,
       selectedElement?.sourceId,
+      syncUndoRedoState,
     ],
   );
 

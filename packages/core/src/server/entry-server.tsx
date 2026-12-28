@@ -6,7 +6,6 @@ const { renderToReadableStream } = ReactDOMServer;
 
 import { isbot } from "isbot";
 
-import { ROUTE_CHUNK_RECOVERY_BOOTSTRAP_SCRIPT } from "../shared/route-chunk-recovery-bootstrap.js";
 import {
   getSsrSessionBootstrapScriptTag,
   SsrSessionBootstrapContext,
@@ -16,10 +15,12 @@ import {
   documentBuildId,
   documentBuildIdMetaTag,
 } from "./document-build-id.js";
+import {
+  CHUNK_RECOVERY_BOOTSTRAP_TAG,
+  installEarlyHeadScripts,
+} from "./early-head-scripts.js";
 
 export const streamTimeout = 5_000;
-
-const HEAD_OPEN_PATTERN = /<head\b[^>]*>/i;
 
 /**
  * The document's build id, served as an inline script first in <head> so a client chunk —
@@ -35,60 +36,6 @@ function buildIdStampScriptTag(): string {
 }
 
 const HAS_OWN_BOOTSTRAP_TAG = `<script data-agent-native-has-own-bootstrap>if(typeof Object.hasOwn!=="function"){Object.defineProperty(Object,"hasOwn",{configurable:true,writable:true,value:{hasOwn(object,key){if(object==null)throw new TypeError("Cannot convert nullish value to object");return Object.prototype.hasOwnProperty.call(object,key)}}.hasOwn})}</script>`;
-
-const CHUNK_RECOVERY_BOOTSTRAP_TAG = `<script data-agent-native-chunk-recovery-bootstrap>${ROUTE_CHUNK_RECOVERY_BOOTSTRAP_SCRIPT}</script>`;
-
-// Inline scripts placed first in <head> run before any stylesheet or module
-// preload is requested; anywhere after a stylesheet they wait for it to load.
-function installEarlyHeadScripts(
-  body: ReadableStream<Uint8Array>,
-  tags: string,
-): ReadableStream<Uint8Array> {
-  const decoder = new TextDecoder();
-  const encoder = new TextEncoder();
-  let pending = "";
-  let injected = false;
-
-  return body.pipeThrough(
-    new TransformStream<Uint8Array, Uint8Array>({
-      transform(chunk, controller) {
-        pending += decoder.decode(chunk, { stream: true });
-
-        if (!injected) {
-          const headOpenMatch = HEAD_OPEN_PATTERN.exec(pending);
-          if (!headOpenMatch || headOpenMatch.index === undefined) return;
-
-          const headEnd = headOpenMatch.index + headOpenMatch[0].length;
-          controller.enqueue(encoder.encode(pending.slice(0, headEnd) + tags));
-          pending = pending.slice(headEnd);
-          injected = true;
-        }
-
-        if (pending) {
-          controller.enqueue(encoder.encode(pending));
-          pending = "";
-        }
-      },
-      flush(controller) {
-        pending += decoder.decode();
-
-        if (!injected) {
-          const headOpenMatch = HEAD_OPEN_PATTERN.exec(pending);
-          if (headOpenMatch && headOpenMatch.index !== undefined) {
-            const headEnd = headOpenMatch.index + headOpenMatch[0].length;
-            controller.enqueue(
-              encoder.encode(pending.slice(0, headEnd) + tags),
-            );
-            pending = pending.slice(headEnd);
-            injected = true;
-          }
-        }
-
-        if (pending) controller.enqueue(encoder.encode(pending));
-      },
-    }),
-  );
-}
 
 type ServerRouterComponent = (props: {
   context: EntryContext;

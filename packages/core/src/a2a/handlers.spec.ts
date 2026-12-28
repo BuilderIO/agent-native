@@ -1424,6 +1424,13 @@ describe("handleJsonRpc", () => {
         message: "Task changed before input was accepted",
       });
       expect(handler).not.toHaveBeenCalled();
+      vi.mocked(store.resumeA2ATaskWithInput).mockImplementationOnce(
+        async () => {
+          // An identical request wins the claim between the read and update.
+          await send(reply);
+          return null;
+        },
+      );
       const result = await send(reply);
       expect(result.result).toMatchObject({
         id: task.id,

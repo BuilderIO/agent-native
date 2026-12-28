@@ -1,0 +1,784 @@
+{
+  "units": {
+    "alt:chatgpt:lead": {
+      "h": "96464d57e16a",
+      "t": "**考虑不再使用 ChatGPT，您更想在自己的电脑上运行模型，还是使用打开应用后即可使用的模型？** Jan 是一款需要下载并打开的桌面应用，模型在本地运行。Open WebUI 也可以让您选择模型，不过需要先设置服务器并连接模型。"
+    },
+    "alt:chatgpt:overview": {
+      "h": "e7de0c28406c",
+      "t": "OpenAI 将网页搜索和图像生成列为 ChatGPT 内置工具。设置好后，Open WebUI 也能使用这两项功能，还可以并排比较两个模型的回答。您需要先准备一台服务器并连接模型。\n\nJan 的项目可让其中的每次聊天都查询相同的文件。"
+    },
+    "alt:chatgpt:orig.intro": {
+      "h": "233c135c4c90",
+      "t": "ChatGPT 是 OpenAI 的托管助手。你可以从一个问题、一张照片或一条语音消息开始。"
+    },
+    "alt:chatgpt:orig.slides[0].alt": {
+      "h": "373852c23402",
+      "t": "一段 ChatGPT 对话，里面有一张西班牙菜单照片、翻译请求，以及英文的前几道菜"
+    },
+    "alt:chatgpt:orig.slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "一段 ChatGPT 对话，有个生成的异星风景，下面是第二次请求做的热带海滩"
+    },
+    "alt:chatgpt:orig.rev.intro": {
+      "h": "3f6ad29bfb67",
+      "t": "使用 ChatGPT，您可以翻译照片或生成图像，**无需设置模型或服务器**。"
+    },
+    "alt:chatgpt:orig.rev.good[0]": {
+      "h": "347d5d5b344d",
+      "t": "**登录前就能搜索。** OpenAI 说你可以不用账户就让 ChatGPT 在网上查东西。"
+    },
+    "alt:chatgpt:orig.rev.good[1]": {
+      "h": "91e0e8c60445",
+      "t": "**你可以探索电子表格。** OpenAI 的指南展示了 ChatGPT 如何对你的数据跑 Python。在网页版上，你可以指向交互图表上的一个点看数值。"
+    },
+    "alt:chatgpt:orig.rev.good[2]": {
+      "h": "9c2d1e3f0839",
+      "t": "**它是个耐心的老师。** 一人上传略超出自己水平的研究论文，反复提问直到弄懂，然后让 ChatGPT 出一套测验。"
+    },
+    "alt:chatgpt:orig.rev.bad[0]": {
+      "h": "c2852741fe0c",
+      "t": "**OpenAI 能把你的聊天用于训练。** OpenAI 说这个设置在个人套餐上默认是开着的。关掉“Improve the model for everyone”就能退出并保留你的历史。"
+    },
+    "alt:chatgpt:orig.rev.bad[1]": {
+      "h": "d4fdf18e6e86",
+      "t": "**找旧聊天要花功夫。** 一人把侧边栏称为丛林，普通聊天、工作和代码都放在不同地方。"
+    },
+    "alt:chatgpt:orig.rev.bad[2]": {
+      "h": "2a1016007d55",
+      "t": "**网页版可能有小故障。** 一人描述点消息框时页面跳到顶部，输入的字母一秒多后才出现。"
+    },
+    "alt:chatgpt:orig.rev.q[0].text": {
+      "h": "567b9d6b457a",
+      "t": "我用开到 Pro 的 ChatGPT，带“extended”思考，一次搞定我本来要花时间用 Google 查的东西。"
+    },
+    "alt:chatgpt:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:orig.rev.q[1].text": {
+      "h": "f9ccf29e65d1",
+      "t": "我大量使用 ChatGPT，现在不常得到明显的胡扯了。"
+    },
+    "alt:chatgpt:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:orig.rev.q[2].text": {
+      "h": "7c837020887a",
+      "t": "侧边栏是个丛林，找聊天很费劲……"
+    },
+    "alt:chatgpt:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:orig.rev.q[3].text": {
+      "h": "8b08504f3ad9",
+      "t": "自从他们把所有 ChatGPT 合并成一个应用后，就变得一团乱了。"
+    },
+    "alt:chatgpt:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:orig.rev.link": {
+      "h": "da7e44afe159",
+      "t": "访问 ChatGPT"
+    },
+    "alt:chatgpt:orig.rev.qa[0].q": {
+      "h": "d703df20113f",
+      "t": "你对 ChatGPT 记住什么有多少控制权？"
+    },
+    "alt:chatgpt:orig.rev.qa[0].a": {
+      "h": "9e042a76c3ec",
+      "t": "**比关掉开关看起来的少。** 关掉记忆会保留你的旧聊天，如果你再打开，ChatGPT 能重新从它们中学习。“Delete and turn off memory”会清掉它记住的东西，但聊天本身要单独删除。如果你是为隐私才看别处，把那些也删了。"
+    },
+    "alt:chatgpt:orig.rev.qa[0].sources[0]": {
+      "h": "e78bd9362896",
+      "t": "ChatGPT 的记忆"
+    },
+    "alt:chatgpt:orig.rev.qa[1].q": {
+      "h": "0798c6df51db",
+      "t": "ChatGPT 处理长对话有多好？"
+    },
+    "alt:chatgpt:orig.rev.qa[1].a": {
+      "h": "d1da16f4e57c",
+      "t": "**只能到某个点为止。** ChatGPT 能记住一段对话的量是有限的，长消息会更快装满。一旦聊天满了，除非给你升级选项，否则没法继续，删记忆或删别的聊天也帮不上忙。开一个新聊天，把你正在做的那部分粘进去。"
+    },
+    "alt:chatgpt:orig.rev.qa[1].sources[0]": {
+      "h": "760891c96b48",
+      "t": "ChatGPT 的免费套餐"
+    },
+    "alt:chatgpt:orig.rev.qa[2].q": {
+      "h": "ef1b10f3fbf4",
+      "t": "免费套餐能用到什么程度？"
+    },
+    "alt:chatgpt:orig.rev.qa[2].a": {
+      "h": "4cba9df8e772",
+      "t": "**日常问题足够了。** 普通文字消息没有固定上限，不过 OpenAI 能对滥用出手。上传、图片和数据分析各自有上限，所以如果你大多做图片或分析文件，要预期有时得等。ChatGPT 会告诉你什么时候能再试。"
+    },
+    "alt:chatgpt:orig.rev.qa[2].sources[0]": {
+      "h": "760891c96b48",
+      "t": "ChatGPT 的免费套餐"
+    },
+    "alt:chatgpt:app:open-webui.intro": {
+      "h": "e7e42ad26ed6",
+      "t": "Open WebUI 是你自己运行的聊天应用，模型在你的电脑上，或由你付费让服务商运行。"
+    },
+    "alt:chatgpt:app:open-webui.slides[0].alt": {
+      "h": "ce1985862b1a",
+      "t": "Open WebUI 的一条回答，打开了「Suggest a change」菜单，显示 Try Again、Add Details 和 More Concise"
+    },
+    "alt:chatgpt:app:open-webui.rev.intro": {
+      "h": "a84c6d3eecf5",
+      "t": "**Open WebUI 适合想共用一个聊天应用的家庭或小团队**，前提是有人愿意负责维护。"
+    },
+    "alt:chatgpt:app:open-webui.rev.good[0]": {
+      "h": "9de5e4ffd368",
+      "t": "**您可以听听另一种意见。**它的指南展示了两个模型如何并排回答同一个问题，方便您选择要继续完善的回答。"
+    },
+    "alt:chatgpt:app:open-webui.rev.good[1]": {
+      "h": "3e15a3386fa8",
+      "t": "**全家人可以共享。** 一位家长在家里服务器上运行它，他们的青少年在家庭网络里有自己的账户。"
+    },
+    "alt:chatgpt:app:open-webui.rev.good[2]": {
+      "h": "c2f1a1fc39f2",
+      "t": "**您可以接着之前的对话聊。**它的指南介绍了如何将上周的聊天附加到新对话中，这样您就不必把所有事情再解释一遍。"
+    },
+    "alt:chatgpt:app:open-webui.rev.bad[0]": {
+      "h": "b5bb1c3b8258",
+      "t": "**开始聊天前，您需要先准备一个模型。**Open WebUI 介绍了如何连接本地模型或托管模型；托管模型会收到您发送的内容。"
+    },
+    "alt:chatgpt:app:open-webui.rev.bad[1]": {
+      "h": "1678ae9a2a3a",
+      "t": "**为了一个聊天窗口，要装的软件实在太多了。**有人下载了 12 GB 后放弃安装；另一个人发现，在这台电脑上没有模型时，它也占用了 960 MB 内存。"
+    },
+    "alt:chatgpt:app:open-webui.rev.bad[2]": {
+      "h": "500b393b16b5",
+      "t": "**有些功能需要额外设置。**网页搜索需要管理员启用；文档搜索只在完整应用中可用，通过 Get 安装的版本没有这项功能。"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[0].text": {
+      "h": "331ddcf0de52",
+      "t": "我一直用 Open WebUI，惊艳到了，它比 ChatGPT 本身还好的 ChatGPT 界面！"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[1].text": {
+      "h": "355a5a8b7469",
+      "t": "它功能集很棒，对 MCP 支持好，而且容易装好维护。"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[2].text": {
+      "h": "2f84ae791bb7",
+      "t": "我家青少年对 AI 不是特别感兴趣，但每当好奇时，他们在家庭网络里有自己的账户可以用。"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[3].text": {
+      "h": "bc9c3c6fe24b",
+      "t": "我经常用 Open WebUI，但它在几方面欠缺（UI、巨大的 Docker 镜像）……"
+    },
+    "alt:chatgpt:app:open-webui.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[0].q": {
+      "h": "a70a4706fd74",
+      "t": "共享的 Open WebUI 有多私密？"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[0].a": {
+      "h": "b5d9d7a6a8b9",
+      "t": "**隐私保护程度取决于运行它的人。**除非对所有人关闭相关选项，否则管理员可以打开其他人的聊天记录。任何能访问数据库的人也仍然可以读取这些记录，所以在大家开始使用共享工作副本前，请先告知他们。"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[0].sources[0]": {
+      "h": "34c5533c3d0f",
+      "t": "Open WebUI 的角色"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[1].q": {
+      "h": "581a99a91f56",
+      "t": "Open WebUI 在手机上用起来怎么样？"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[1].a": {
+      "h": "b577b04e8478",
+      "t": "**只要手机能连接到运行 Open WebUI 的电脑，就可以在手机浏览器中使用。**如果您经常在外聊天，这比 ChatGPT 应用少了些便利；要使用语音功能，还需要 HTTPS 地址，这样浏览器才能请求麦克风权限。"
+    },
+    "alt:chatgpt:app:open-webui.rev.qa[1].sources[0]": {
+      "h": "a8812b3f68ab",
+      "t": "Open WebUI 的语音帮助"
+    },
+    "alt:chatgpt:app:jan.intro": {
+      "h": "6dff527b3081",
+      "t": "Jan 是 Mac、Windows 和 Linux 的桌面应用。它也能用服务商的密钥接入云模型。"
+    },
+    "alt:chatgpt:app:jan.slides[0].alt": {
+      "h": "10707e4421ae",
+      "t": "Jan 的聊天问三天春季徒步该带什么，下面有十样东西的清单"
+    },
+    "alt:chatgpt:app:jan.slides[1].alt": {
+      "h": "e90eba7c7711",
+      "t": "Jan 的 Hub，有三个它自己的模型可下载，标了尺寸，其中一个展开显示更多版本"
+    },
+    "alt:chatgpt:app:jan.slides[1].caption": {
+      "h": "c3f392fdfb6d",
+      "t": "“Fits”是 Jan 对我们这台 16 GB 内存 Mac 的自家标记。"
+    },
+    "alt:chatgpt:app:jan.rev.intro": {
+      "h": "f54e56a16629",
+      "t": "只要您能接受小型模型偶尔会弄错事实，Jan 就是**在自己的电脑上保存聊天记录的最简单方式**。"
+    },
+    "alt:chatgpt:app:jan.rev.good[0]": {
+      "h": "ab8dd2a8d6a2",
+      "t": "**打开就能用。** Jan 会下载自带的 2.8 GB 模型，无需服务器、账户或密钥即可获取回答。"
+    },
+    "alt:chatgpt:app:jan.rev.good[1]": {
+      "h": "40b3d71a9e44",
+      "t": "**网页搜索不需要密钥。** Jan 的指南说内置网页搜索默认打开，用能用工具的模型时不用 API 密钥就能工作。"
+    },
+    "alt:chatgpt:app:jan.rev.good[2]": {
+      "h": "153f57a91672",
+      "t": "**项目把文件放在一起。** Jan 让你往一个项目里上传一次文档，里面每个聊天都能问到同一批文件。"
+    },
+    "alt:chatgpt:app:jan.rev.bad[0]": {
+      "h": "ddbd94ddcb09",
+      "t": "**网页搜索可能把入门模型的空间用光。** 在一台 16 GB 的 Mac 上，开启网页搜索后，Jan 的入门模型根本答不出话，所以回复失败时请关闭搜索。"
+    },
+    "alt:chatgpt:app:jan.rev.bad[1]": {
+      "h": "2c9fdba6da22",
+      "t": "**入门模型经常答错事实。** 没有网页搜索时，它把波尔图的圣本图车站塞进了里斯本的行程里。"
+    },
+    "alt:chatgpt:app:jan.rev.bad[2]": {
+      "h": "74d38bdfd857",
+      "t": "**它缺一些 ChatGPT 的工具。** 稳定桌面版不能做图片、不能出声说话，也不能跨聊天记住你。"
+    },
+    "alt:chatgpt:app:jan.rev.qa[0].q": {
+      "h": "97f559e40f36",
+      "t": "Jan 的回答有多好？"
+    },
+    "alt:chatgpt:app:jan.rev.qa[0].a": {
+      "h": "94f79f242531",
+      "t": "**快速清单没问题，但不能在没法核查的事实上靠它。** 如果入门模型不够，Jan 的 Hub 会标记哪些模型适合你电脑的内存。你也能用服务商的 API 密钥接入一个云模型，不过那样你的消息会发给那家服务商。"
+    },
+    "alt:chatgpt:app:jan.rev.qa[0].sources[0]": {
+      "h": "2c15fe7fcde2",
+      "t": "Jan 的快速入门指南"
+    },
+    "alt:chatgpt:app:jan.rev.qa[1].q": {
+      "h": "2dbcab97d5c5",
+      "t": "Jan 能帮我搜网页吗？"
+    },
+    "alt:chatgpt:app:jan.rev.qa[1].a": {
+      "h": "f2175d3828cb",
+      "t": "**用入门模型并不可靠。** Jan 的指南称，内置网页搜索默认开启，使用无需密钥的免费服务，并配有能调用工具的模型。在一台 16 GB 的 Mac 上，入门模型是没了空间而不是给出回答；从聊天工具栏关闭搜索即可避免这一点。"
+    },
+    "alt:chatgpt:app:jan.rev.qa[1].sources[0]": {
+      "h": "ac32132d9752",
+      "t": "Jan 的网页搜索指南"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].q": {
+      "h": "e6a795f9c24e",
+      "t": "从 ChatGPT 那里会想念什么？"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].a": {
+      "h": "a3de97efca3b",
+      "t": "**图片、语音和记忆。** 稳定桌面版不能生成图片、不能出声说话、不能跨聊天记住你，不过视觉模型能看你加的图片。其制作者有做图和语音输入的公开请求。也没有手机应用。"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].sources[0]": {
+      "h": "1f8b71c9190e",
+      "t": "Jan 生成图片请求"
+    },
+    "alt:chatgpt:app:jan.rev.qa[2].sources[1]": {
+      "h": "2071617357fc",
+      "t": "Jan 语音输入请求"
+    },
+    "alt:chatgpt:app:gemini.intro": {
+      "h": "6cd37ada0270",
+      "t": "Gemini 是 Google 在浏览器或应用里的助手，背后是 Google 的模型。我们还没试过 Gemini。"
+    },
+    "alt:chatgpt:app:gemini.rev.intro": {
+      "h": "9d6dbb250743",
+      "t": "如果您已经在使用 Google 的应用，并且想要**无需设置的助手**，Gemini 会很适合您。"
+    },
+    "alt:chatgpt:app:gemini.rev.good[0]": {
+      "h": "358f0c5485fd",
+      "t": "**不用登录就能在网页上试 Gemini。** 你可以问基本的文字问题。用 Google Account 登录后还能附文件或保存历史。"
+    },
+    "alt:chatgpt:app:gemini.rev.good[1]": {
+      "h": "154aff0b8d30",
+      "t": "**它能读你附上的文件。** 登录后，你能附上文档、电子表格、笔记本、照片、视频等，在可用情况下同一提示词最多 10 个支持的文件。Drive 里的文件需要开着 History，并且在 Gemini 里接入 Google Workspace。"
+    },
+    "alt:chatgpt:app:gemini.rev.good[2]": {
+      "h": "5338b03808a3",
+      "t": "**很多额外功能不用付费套餐也有。** 没有 Google AI 套餐时，Google 列出了 Deep Research、图片生成、音乐生成、Canvas 和 Gmail、Calendar 这类 Connected Apps 是可用的。视频生成和定时操作没有。"
+    },
+    "alt:chatgpt:app:gemini.rev.bad[0]": {
+      "h": "9afa5b3ff3ac",
+      "t": "**免费额度可能不通知就变。** 在达到每周额度之前，你的额度每 5 小时刷新一次，长聊天和更大的请求会更快用完。2026 年 12 月 26 日核查。"
+    },
+    "alt:chatgpt:app:gemini.rev.bad[1]": {
+      "h": "96d2f85dd5b9",
+      "t": "**Google 可能按你的设置用你的聊天训练。** 人们可能审阅其中一些，以帮助保护用户和改进 Gemini。被审阅过的聊天最多保留三年，哪怕你删了历史记录。"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].q": {
+      "h": "6308f4cc6b71",
+      "t": "我对 Google 保留什么有多少控制权？"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].a": {
+      "h": "5fc6d03b0a98",
+      "t": "**你能删除历史，并改变训练如何用它。** 你可以把自动删除从默认的 18 个月改成 3 个月、36 个月或无限期，也能随时手动删除聊天。临时聊天不会用来训练 Google 的模型，你在 History 关掉、又不提交反馈时以后的聊天也不会。"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].sources[0]": {
+      "h": "381bfb2ada1e",
+      "t": "Gemini Apps Privacy Hub"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[0].sources[1]": {
+      "h": "24bc5b22e105",
+      "t": "使用 Gemini Apps"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].q": {
+      "h": "e7cc2f4d02f3",
+      "t": "我能把我的 ChatGPT 聊天和文件带走吗？"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].a": {
+      "h": "a1392fceff1b",
+      "t": "你能导入聊天，但文件要重新附上。用个人 Google Account 登录、且年满 18 岁时，Gemini 能从其他 AI 平台导入记忆和完整聊天历史。它目前不在 EEA、瑞士或英国提供。新聊天的文件要单独附上，在可用情况下同一提示词最多 10 个支持的文件。"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].sources[0]": {
+      "h": "c40968e01be1",
+      "t": "从其他 AI 平台导入到 Gemini Apps"
+    },
+    "alt:chatgpt:app:gemini.rev.qa[1].sources[1]": {
+      "h": "aef89aab2c2d",
+      "t": "在 Gemini Apps 里附上和分析文件"
+    },
+    "alt:chatgpt:out:jan.action": {
+      "h": "2d0750d3fcb2",
+      "t": "访问 Jan"
+    },
+    "alt:chatgpt:out:gemini.action": {
+      "h": "d207c09d1d49",
+      "t": "访问 Gemini"
+    },
+    "alt:chatgpt:compat.heading": {
+      "h": "e0c704823126",
+      "t": "你能把你的 ChatGPT 聊天带走吗？"
+    },
+    "alt:chatgpt:compat.body": {
+      "h": "3ceefa502e1d",
+      "t": "**尽早申请导出数据。**导出文件最长可能需要 7 天才能收到，链接有效期为 24 小时。\n\nChatGPT Business 和 Enterprise 账号没有导出按钮。"
+    },
+    "alt:chatgpt:compat.evidence": {
+      "h": "2c15fe7fcde2",
+      "t": "Jan 的快速入门指南"
+    },
+    "alt:chatgpt:compat.table.takeaway": {
+      "h": "e92a3c18043d",
+      "t": "**离开前先导出 ChatGPT 聊天记录**，然后重新上传您的文档。"
+    },
+    "alt:chatgpt:compat.table.caption": {
+      "h": "c2a8e46e297b",
+      "t": "这些聊天工具处理的是对话，所以没有一个共享项目文件能编辑后发回去。"
+    },
+    "alt:chatgpt:compat.table.col[0]": {
+      "h": "a89841032f76",
+      "t": "文档和文件"
+    },
+    "alt:chatgpt:compat.table.col[1]": {
+      "h": "05a05aa2fd48",
+      "t": "聊天历史"
+    },
+    "alt:chatgpt:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期结果"
+    },
+    "alt:chatgpt:compat.table.row[0].c[0]": {
+      "h": "a1551179d4b9",
+      "t": "完整版的知识库"
+    },
+    "alt:chatgpt:compat.table.row[0].c[1]": {
+      "h": "146b19ebec9d",
+      "t": "导入 conversations.json"
+    },
+    "alt:chatgpt:compat.table.row[0].c[2]": {
+      "h": "13621b6514bd",
+      "t": "解压 ChatGPT 导出文件，然后从中导入 conversations.json。**图片和附件需要单独保存**。Agent-Native 版本不包含文档搜索。"
+    },
+    "alt:chatgpt:compat.table.row[1].c[0]": {
+      "h": "a8a50594e06f",
+      "t": "每个项目上传一次"
+    },
+    "alt:chatgpt:compat.table.row[1].c[1]": {
+      "h": "127a99958175",
+      "t": "未列出 ChatGPT 导入"
+    },
+    "alt:chatgpt:compat.table.row[1].c[2]": {
+      "h": "3b0760c18a07",
+      "t": "Jan 项目里每个聊天都能问到同一批文件。我们还没确认把 ChatGPT 聊天带进来的办法。"
+    },
+    "alt:chatgpt:compat.table.row[2].c[0]": {
+      "h": "6a464c7f8b4a",
+      "t": "每次提示最多附 10 个文件"
+    },
+    "alt:chatgpt:compat.table.row[2].c[1]": {
+      "h": "4da23c1bae74",
+      "t": "从其他平台导入聊天"
+    },
+    "alt:chatgpt:compat.table.row[2].c[2]": {
+      "h": "8b380b37b255",
+      "t": "要将 ChatGPT 对话导入 Gemini，您需要拥有个人 Google 账号且年满 18 岁。**目前，欧洲经济区、瑞士和英国暂不支持导入**。新聊天中的附件需要单独添加。"
+    },
+    "alt:chatgpt:cred[0].text": {
+      "h": "108b1ede46fb",
+      "t": "Open WebUI 图片：我们对 0.14.3 版的离线测试；附着的图片是 NASA 的 Cosmic Cliffs（NASA、ESA、CSA 和 STScI）。"
+    },
+    "orig:chatgpt:plans": {
+      "h": "91a4a5147187",
+      "t": "ChatGPT 可免费使用，但有使用限制。在美国，Go 每月 $8，可能会显示广告。Plus 每月 $20，Pro 每月 $100 起。信息核实于 2026 年 12 月。"
+    },
+    "orig:chatgpt:guideLink": {
+      "h": "6f087ec9dafd",
+      "t": "查看 ChatGPT 的替代产品"
+    },
+    "orig:chatgpt:slides[0].alt": {
+      "h": "373852c23402",
+      "t": "一段 ChatGPT 对话：用户上传西班牙语菜单照片并请求翻译，随后显示了英文菜品名称"
+    },
+    "orig:chatgpt:slides[1].alt": {
+      "h": "5b3f0204f55f",
+      "t": "一段 ChatGPT 对话：先生成外星景观图，接着根据第二个请求生成热带海滩图"
+    },
+    "orig:chatgpt:ch[0].fit": {
+      "h": "a416696adc3d",
+      "t": "适合为一群人托管聊天应用，并在一个地方接入多家模型公司"
+    },
+    "cmp:chatgpt:gridIntro": {
+      "h": "664b871b91df",
+      "t": "ChatGPT **开箱即用的功能更多**。Open WebUI 在您运行的服务器上，**由您掌控的内容更多**。Jan **上手最简单**：下载应用后，默认模型也会一并提供。\n\n我们没有比较 ChatGPT 的深度研究模式，也没有比较 Open WebUI 一次向多个模型发送同一问题的功能。对于 Gemini，我们查看了 Google 为拥有个人账号的成年人提供的功能。"
+    },
+    "cmp:chatgpt:takeaway": {
+      "h": "958abff86c2b",
+      "t": "**转到 Open WebUI**，如果你想在自己运行的服务器上得到 ChatGPT 大部分日常工具，包括语音、跨聊天记忆、定时提示词，或者给家庭或团队的聊天。\n\n**转到 Jan**，如果你想下载一个应用，在自己电脑上用模型聊天，不用搭服务器。用它自家模型的聊天留在你电脑上，但那个模型很小，所以核查它给的事实。\n\n**留在 ChatGPT**，如果你想要一个现成可用的模型，或者你依赖做图、实时视频或手机应用。\n\n你也可以用 ChatGPT 的内置工具，同时跑 Open WebUI 或 Jan 用本地模型处理你想留在电脑上的聊天。"
+    },
+    "cmp:chatgpt:method": {
+      "h": "4259e516f203",
+      "t": "我们查阅了 OpenAI、Open WebUI、Jan 和 Google 的文档，核对了功能和限制。功能表涵盖 Open WebUI 完整版和 Jan 稳定的桌面应用。我们还在一台配有 16 GB 内存的 Mac mini 上，用 Jan 0.8.8 和它自带的模型进行了测试。\n\n用户反馈。每款应用的来源都列在其报告旁边。正向报告得一分，混合报告得半分。\n\n开发情况按应用有标注发布日期的月份计数。Google 的发布说明和 Workspace 公告显示，Gemini 网页应用在全部 12 个月里都有更新。\n\n图片。ChatGPT 的图片来自 OpenAI 的 App Store 页面，是其官方图片。Jan 的两张图片都是我们拍的。\n\nOpenAI 开发了 ChatGPT 和编辑了本指南的 GPT 模型。Anthropic 的 Claude 起草了本指南，另外两款竞品助手 Google 的 Gemini 和 Meta 的 Muse 帮助整理了用户报告。"
+    },
+    "cmp:chatgpt:row:web-search.note": {
+      "h": "e8807c43fc7b",
+      "t": "Open WebUI 管理员需要开启网页搜索。其中一个搜索选项无需密钥。Jan 的网页搜索默认开启，也无需密钥，但我们在一台配有 16 GB 内存的 Mac 上用 Jan 自带模型试了两次，两次都报错停止。Gemini 的深度研究默认使用 Google 搜索。"
+    },
+    "cmp:chatgpt:row:ask-about-picture.note": {
+      "h": "64e1155bcdca",
+      "t": "Open WebUI 的指南指出，您需要使用能识别图片的模型。Jan 只会为能识别图片的模型显示图片按钮。登录后即可向 Gemini 询问照片内容。"
+    },
+    "cmp:chatgpt:row:ask-documents.note": {
+      "h": "4a02c02b31c6",
+      "t": "ChatGPT 在项目中保存参考文件。Open WebUI 在知识库中保存这些文件。此评分针对完整版本的 Open WebUI；Agent-Native 版本不包含文档搜索。Jan 会将文档上传到项目中并拆分成多个片段，让该项目中的每个聊天都能查询这些文档。Gemini 可以回答您附加的文档和电子表格相关问题。"
+    },
+    "cmp:chatgpt:row:make-images.note": {
+      "h": "020281386596",
+      "t": "ChatGPT 免费方案对图片数量有限制。连接图像服务后，Open WebUI 可以生成图片。Jan 没有内置的图片生成工具。有人提交了功能请求，希望 Jan 开发团队添加这项功能。Gemini 可以在聊天中生成和编辑图片。"
+    },
+    "cmp:chatgpt:row:voice.note": {
+      "h": "d04f3eaa39f1",
+      "t": "在 ChatGPT 中，通话时实时视频需要 Plus。Open WebUI 可以将摄像头画面作为静态图片分享，但需要搭配能识别图片的模型。Jan 稳定版桌面应用没有语音输入或聊天朗读功能。有人提交了功能请求，希望 Jan 开发团队添加语音输入。Gemini Live 可以在手机上进行双向对话。"
+    },
+    "cmp:chatgpt:row:phone.note": {
+      "h": "64500e489745",
+      "t": "如果手机能连接到您的服务器，就可以在手机浏览器中打开 Open WebUI。Jan 提供适用于 Mac、Windows 和 Linux 的桌面应用下载。其开发者也提供浏览器版本，但没有手机应用。Google 提供 Gemini 手机应用。"
+    },
+    "cmp:chatgpt:row:group-chats.note": {
+      "h": "191124049afa",
+      "t": "ChatGPT 称之为项目。Open WebUI 称之为文件夹。Jan 也称之为项目。项目中的聊天共用项目的助手和文件。Gemini 笔记本可以将聊天、文件和指令归在一起。"
+    },
+    "cmp:chatgpt:row:memory.note": {
+      "h": "ffd337aca92e",
+      "t": "ChatGPT 和 Open WebUI 允许您查看并删除它们记住的内容。Jan 稳定版桌面应用中的聊天彼此独立，不会在聊天之间保留记忆。对于拥有个人账号的成年人，开启 Keep Activity 后，Gemini 可以使用过去的聊天记录。"
+    },
+    "cmp:chatgpt:row:run-python.note": {
+      "h": "776ac866816d",
+      "t": "Open WebUI 会在浏览器中运行 Python，并提供一组固定的软件包。Jan 只有在您添加代码运行工具后才能运行代码。Gemini Canvas 可以将 Python 代码发送到 Google Colab，供您运行。"
+    },
+    "cmp:chatgpt:row:reusable-assistant.note": {
+      "h": "2c28f757bcd8",
+      "t": "OpenAI 于 December 11, 2026 在标准方案中停止提供自定义 GPT，并建议用户改用插件。Open WebUI 允许您保存带有专属提示词、文件和工具的模型。Jan 可以保存带有专属指令和设置的助手，您可以在任意聊天中切换到它，也可以将它指定给某个项目。在 Gemini 中，拥有个人账号的成年人可以将指令保存为可重复使用的技能。"
+    },
+    "cmp:chatgpt:row:scheduled-prompts.note": {
+      "h": "9087a2c63478",
+      "t": "ChatGPT 免费方案最多允许 3 项正在进行的任务。Jan 稳定版桌面应用没有定时提示词功能。Jan 开发团队将其列为目标功能。Google 仍在向个人账号逐步推出定时安排功能。开启 History 后，Gemini 最多允许 10 项正在进行的定时安排。"
+    },
+    "cmp:chatgpt:row:local-model.note": {
+      "h": "7c268c8b6be8",
+      "t": "ChatGPT 只能运行 OpenAI 托管的模型。Jan 首次启动时会下载一个默认模型，因此安装完成后即可在自己的电脑上运行模型。Gemini 的 Mac 应用需要联网。"
+    },
+    "cmp:chatgpt:fb[0].love": {
+      "h": "5a2a706489ec",
+      "t": "很多东西都在一处。一人称它在代码、搜索、语音、图片和记忆方面“遥遥领先”。另一人在四小时内做了一个可用的会议室预订系统：“感觉像微风拂面”。第三人上传研究论文，最后请它出测验。"
+    },
+    "cmp:chatgpt:fb[0].miss": {
+      "h": "89d4644335c6",
+      "t": "速度和条理。一人描述网页版有“按键到输入 1 秒以上的延迟”。另一人说“侧边栏是个丛林，找聊天很费劲”。"
+    },
+    "cmp:chatgpt:fb[0].q[0].text": {
+      "h": "c848ed2d33d1",
+      "t": "遥遥领先"
+    },
+    "cmp:chatgpt:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:chatgpt:fb[0].q[1].text": {
+      "h": "5d3ea294f156",
+      "t": "感觉像微风拂面"
+    },
+    "cmp:chatgpt:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:chatgpt:fb[0].q[2].text": {
+      "h": "5a5521bd071f",
+      "t": "按键到输入有 1 秒以上延迟"
+    },
+    "cmp:chatgpt:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:chatgpt:fb[0].q[3].text": {
+      "h": "9b5c1d81625b",
+      "t": "侧边栏是个丛林，找聊天很费劲"
+    },
+    "cmp:chatgpt:fb[0].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:chatgpt:fb[1].love": {
+      "h": "a8db8a56dd8d",
+      "t": "有人称它是“比 ChatGPT 本身更好的 ChatGPT 界面”。一位在家中运行它的家长说，自己的孩子“有自己的账号，可以在我们的家庭网络上使用”。\n\n一个使用自有模型的团队表示，它“很容易部署和维护”。"
+    },
+    "cmp:chatgpt:fb[1].miss": {
+      "h": "295a445d2e62",
+      "t": "对于一个聊天窗口来说，它占用的资源不少。有人在下载了“最初的 12 GB”后放弃了。\n\n另一个人发现，即使所有模型都托管在别处，它也占用了“高达 960 MB”的内存。"
+    },
+    "cmp:chatgpt:fb[1].q[0].text": {
+      "h": "cb8eb31d3662",
+      "t": "比 ChatGPT 还好的 ChatGPT 界面"
+    },
+    "cmp:chatgpt:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:chatgpt:fb[1].q[1].text": {
+      "h": "0ebd67f93e68",
+      "t": "他们能在家庭网络上用的自己的账户"
+    },
+    "cmp:chatgpt:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:chatgpt:fb[1].q[2].text": {
+      "h": "16355e83a1d3",
+      "t": "容易搭起来维护"
+    },
+    "cmp:chatgpt:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:chatgpt:fb[1].q[3].text": {
+      "h": "6008b6bea899",
+      "t": "在下载了前 12 GB 之后"
+    },
+    "cmp:chatgpt:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:chatgpt:qa[0][0]": {
+      "h": "cbd1dd5520e9",
+      "t": "在家里运行 Open WebUI 需要账号吗？"
+    },
+    "cmp:chatgpt:qa[0][1]": {
+      "h": "aa3be1509ac8",
+      "t": "我们在一台离线服务器上创建了本地管理员账号。我们根据 OpenAI Cookbook 中的食谱数据创建了 10 个各含两条消息的聊天，并按 ChatGPT 的 conversations.json 格式保存。Open WebUI 0.14.3 在 Linux 上成功导入了全部 10 个聊天。我们核对了保存的标题、每个聊天中的两条消息、发言者和消息顺序。我们没有测试直接导入 ZIP 文件、附件，也没有测试将聊天记录移回 ChatGPT。此项单独评分不影响排名。"
+    },
+    "cmp:chatgpt:qa[0][2]": {
+      "h": "9b54a5bcb8cb",
+      "t": "Open WebUI 账号设置界面"
+    },
+    "cmp:chatgpt:qa[1][0]": {
+      "h": "714b4fb3cca6",
+      "t": "Open WebUI 真的免费吗？"
+    },
+    "cmp:chatgpt:qa[1][1]": {
+      "h": "c373f6dd3bd9",
+      "t": "是的。您可以在自己的电脑或服务器上免费运行 Open WebUI。如果在任意连续 30 天内，直接使用它的不同用户超过 50 人，要移除其品牌标识，需要获得书面许可或企业许可证。托管模型和租用服务器需要额外付费。"
+    },
+    "cmp:chatgpt:qa[1][2]": {
+      "h": "c6b2cf2ad1a9",
+      "t": "Open WebUI 许可证"
+    },
+    "cmp:chatgpt:qa[2][0]": {
+      "h": "f2ff8ae0fa82",
+      "t": "Open WebUI 的隐私保护好吗？"
+    },
+    "cmp:chatgpt:qa[2][1]": {
+      "h": "d9743aa90f5a",
+      "t": "如果应用和模型都运行在您的电脑上，您可以离线聊天。托管模型会收到您的消息；在共享服务器上，管理员可能可以读取聊天记录。"
+    },
+    "cmp:chatgpt:qa[2][2]": {
+      "h": "f2607ec5e14a",
+      "t": "将模型连接到 Open WebUI"
+    },
+    "cmp:chatgpt:qa[3][0]": {
+      "h": "50d7b5f51905",
+      "t": "ChatGPT Plus 能在 Open WebUI 中使用吗？"
+    },
+    "cmp:chatgpt:qa[3][1]": {
+      "h": "221f29dc109f",
+      "t": "只能用于编程。设置好 Open Terminal 插件后，Open WebUI 可以通过您的 ChatGPT 登录信息运行 OpenAI 的 Codex agent。您的 ChatGPT 方案不包含在 Open WebUI 中进行普通聊天的费用。使用 OpenAI 托管模型的常见方式是注册 OpenAI 开发者账号，费用另行计算。"
+    },
+    "cmp:chatgpt:qa[3][2]": {
+      "h": "a5897d39b135",
+      "t": "在 Open WebUI 中使用 Codex"
+    },
+    "cmp:chatgpt:qa[4][0]": {
+      "h": "e7ad18e1228e",
+      "t": "Open WebUI 需要什么样的电脑？"
+    },
+    "cmp:chatgpt:qa[4][1]": {
+      "h": "f702d2543403",
+      "t": "其桌面应用可在 macOS 12 或更高版本、Windows 10 或更高版本以及 Linux 上运行。"
+    },
+    "cmp:chatgpt:qa[4][2]": {
+      "h": "8b0db6534aa9",
+      "t": "Open WebUI 桌面应用"
+    },
+    "cmp:chatgpt:qa[5][0]": {
+      "h": "38fb85ab8611",
+      "t": "我的自定义 GPT 怎么了？"
+    },
+    "cmp:chatgpt:qa[5][1]": {
+      "h": "53346caae688",
+      "t": "OpenAI 于 December 11, 2026 在标准方案中停止提供自定义 GPT，部分 Enterprise 和 FedRAMP 工作区可使用至 February 28, 2027。您之前的聊天记录仍然保留。"
+    },
+    "cmp:chatgpt:qa[5][2]": {
+      "h": "99d655f062c0",
+      "t": "OpenAI 关于自定义 GPT 的说明"
+    },
+    "cmp:chatgpt:qa[6][0]": {
+      "h": "6876924b760b",
+      "t": "可以导入旧聊天记录吗？"
+    },
+    "cmp:chatgpt:qa[6][1]": {
+      "h": "67aabc2d62fa",
+      "t": "导入 Open WebUI 可以。ChatGPT 允许个人账号将聊天记录导出为 ZIP 文件，Open WebUI 可以导入其中的 conversations.json 文件。我们尚未确认能否将聊天记录导入 Jan。"
+    },
+    "cmp:chatgpt:qa[6][2]": {
+      "h": "f784be46a2c8",
+      "t": "导出 ChatGPT 聊天记录"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Compatibility.s": {
+      "h": "a3121b18696f",
+      "t": "我们还没测过去的聊天、指令和设置在这些应用间迁移得有多好。"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Performance.s": {
+      "h": "b8b57c21fc3d",
+      "t": "两款应用能用不同的 AI 模型和服务器，这改变了你等回复要等多久。"
+    },
+    "gr:alternatives/chatgpt:ChatGPT:Performance.st": {
+      "h": "6cd49c0652e4",
+      "t": "还无法测试"
+    },
+    "orig:chatgpt:perf.summary": {
+      "h": "e98acd868e2d",
+      "t": "多久可以开始输入，或在长对话之间切换？这正是速度评级涵盖的内容。它不说明 AI 需要多久才能回复。我们启动 Chrome 时，Open WebUI 的本地服务器已在运行。从零启动它后，典型等待时间约为五秒半。"
+    },
+    "orig:chatgpt:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
+    },
+    "orig:chatgpt:perf.method": {
+      "h": "64d74b50cdbf",
+      "t": "在一台运行 macOS 27.2.1 的 M4 Mac 上，我们交替测试了 Chrome 161 中的 Open WebUI 0.14.3 和桌面端的 Jan 0.8.8，从 Open WebUI 开始。我们从启动开始计时，直到输入框能接受一个字符为止。从一个包含 2,000 个对话的资料库中，我们打开了一个包含 600 条消息和 300 个表格的对话，然后切换到另一个包含 300 个代码块和一个 512 行表格的对话。每个对话我们都在其最后一行出现时停止计时。我们在一台 Mac 上使用相同的合成对话，并取三次运行的中间时间。"
+    },
+    "orig:chatgpt:perf.limits": {
+      "h": "c39a3f81cd87",
+      "t": "Open WebUI 在服务器停止时单独启动一次耗时 5.4 到 6.6 秒。这一项不计入评分。本次已保存聊天测试未包括 ChatGPT 和 Gemini。"
+    },
+    "cmp:chatgpt:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
+    },
+    "cmp:chatgpt:trial.summary": {
+      "h": "e98acd868e2d",
+      "t": "多久可以开始输入，或在长对话之间切换？这正是速度评级涵盖的内容。它不说明 AI 需要多久才能回复。我们启动 Chrome 时，Open WebUI 的本地服务器已在运行。从零启动它后，典型等待时间约为五秒半。"
+    },
+    "cmp:chatgpt:trial.method": {
+      "h": "ae19b67cb4e7",
+      "t": "在一台运行 macOS 27.2.1 的 M4 Mac 上，我们交替测试了 Chrome 161 中的 Open WebUI 0.14.3 和桌面端的 Jan 0.8.8，从 Open WebUI 开始。我们从启动开始计时，直到输入框能接受一个字符为止。从一个包含 2,000 个对话的资料库中，我们打开了一个包含 600 条消息和 300 个表格的对话，然后切换到另一个包含 300 个代码块和一个 512 行表格的对话。每个对话我们都在其最后一行出现时停止计时。我们在一台 Mac 上使用相同的合成对话，并取三次运行的中间时间。单独在服务器停止的情况下启动 Open WebUI 用时 5.4 到 6.6 秒。该时间不计入评级。此已保存对话测试未包含 ChatGPT 和 Gemini。"
+    },
+    "cmp:chatgpt:trial.gn[Open WebUI]": {
+      "h": "63589b14e41c",
+      "t": "本地服务器已经在运行。这些时间衡量的是界面，而不是 AI 回答。"
+    },
+    "cmp:chatgpt:trial.gn[Jan]": {
+      "h": "46a8bc8c0c5c",
+      "t": "Jan 的评级涵盖启动和打开已保存的对话，不包括等待 AI 回复的时间。"
+    },
+    "orig:chatgpt:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行的结果"
+    },
+    "cmp:chatgpt:add[0].scope": {
+      "h": "ec97654ec9eb",
+      "t": "每项任务测试三轮 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:chatgpt:add[0].summary": {
+      "h": "e1e28917b46f",
+      "t": "未登录的 ChatGPT 网站更早可以输入，不过打开时间相差约三分之一。同一台 Mac 上的 Open WebUI 粘贴 10,000 行报告的速度快五倍以上，替换速度快三倍以上。这些结果仅涵盖起草。两款应用都没有把报告发送给 AI。"
+    },
+    "cmp:chatgpt:add[0].method": {
+      "h": "9596b372f5f9",
+      "t": "我们在一台运行 macOS 26.6.2 的 M4 Mac 上启动了一个全新的 Chrome 161 进程，并等待到可以输入为止。ChatGPT 通过互联网加载。Open WebUI 0.14.3 禁用了登录功能，其本地服务器已经在运行。我们粘贴了一份包含 10,000 行的报告，然后选中整个草稿并将其替换为修订后的报告。每次我们都等待最后一行出现，并检查全文。两个编辑器都容纳了这份 1 MB 的草稿。我们从未发送它，也没有测试消息长度限制。我们交替决定哪个应用先测试，并取三次时间的中位数。"
+    },
+    "cmp:chatgpt:add[0].gn[ChatGPT]": {
+      "h": "824b8bdae9c1",
+      "t": "此评分涵盖与 Open WebUI 对比的草稿编辑测试。与 Jan 进行的已保存聊天测试使用了不同的 Mac 和不同的任务。"
+    },
+    "cmp:chatgpt:add[0].gn[Open WebUI]": {
+      "h": "5ec5824b87f1",
+      "t": "该评分针对与 ChatGPT 比较的草稿编辑。与 Jan 的已保存聊天测试使用了不同的 Mac 和不同的任务。"
+    },
+    "cmp:chatgpt:add[1].scope": {
+      "h": "5c96f4389fa9",
+      "t": "草稿编辑 · 在同一台 Mac 上进行七轮测试 · 2026 年 12 月 27 日"
+    },
+    "cmp:chatgpt:add[1].summary": {
+      "h": "88c032a21105",
+      "t": "Gemini 打开稍快，清除草稿也更快。替换草稿则是另一回事。Open WebUI 通常在不到半秒内完成，而 Gemini 在七次尝试中的六次里约需七秒。这些是编辑时间，不是 AI 回复时间。"
+    },
+    "cmp:chatgpt:add[1].method": {
+      "h": "c048eb1b1221",
+      "t": "我们通过互联网使用未登录的 Gemini，同时在同一台搭载 M4 的 Mac 上运行 Open WebUI 0.14.3，且其服务器已在运行。我们使用 Chrome 159。未登录的 Gemini 会在 32,000 个字符处截断草稿，因此我们在两个应用中都使用同一份 28,900 字符的日志。我们没有发送任何内容。在两个应用中，粘贴的中位数时间都不足一秒，因此我们用清除草稿代替粘贴作为计时项目。Gemini 的粘贴时间在 0.30 秒到 1.41 秒之间波动。由于时间波动较大，我们在第四轮之前决定改为运行七轮，并保留了全部七轮结果。Gemini 的打开时间波动为 59.7%，替换波动为 105.7%，清除波动为 23.6%。一次替换用了 0.35 秒，其余六次为 6.9 秒到 7.8 秒。Google 显示了三种布局。我们不知道时间为何存在差异。"
+    },
+    "cmp:chatgpt:add[1].gn[Gemini]": {
+      "h": "a9b7321cf16e",
+      "t": "此评级比较 Gemini 未登录网站上的草稿编辑与同一台 Mac 上运行的 Open WebUI。它与答案到达速度无关。"
+    },
+    "cmp:chatgpt:add[1].gn[Open WebUI]": {
+      "h": "3f5382cf6fac",
+      "t": "主表采用 Open WebUI 与 ChatGPT 的单独测试结果。"
+    },
+    "cmp:chatgpt:speed[Open WebUI]": {
+      "h": "5ec5824b87f1",
+      "t": "该评分针对与 ChatGPT 比较的草稿编辑。与 Jan 的已保存聊天测试使用了不同的 Mac 和不同的任务。"
+    }
+  }
+}

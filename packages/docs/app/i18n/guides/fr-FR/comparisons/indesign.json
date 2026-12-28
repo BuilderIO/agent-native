@@ -1,0 +1,628 @@
+{
+  "units": {
+    "alt:indesign:lead": {
+      "h": "23e79fa14c12",
+      "t": "Un magazine peut être parfait en PDF et pourtant devenir un casse-tête pour le prochain graphiste. **Une application de mise en page gratuite peut-elle renvoyer à InDesign un numéro modifiable** sans déplacer le texte ?"
+    },
+    "alt:indesign:overview": {
+      "h": "e7bc34872d30",
+      "t": "Scribus propose des outils pour vérifier un document avant son impression. DesignCraft relie les blocs de texte comme InDesign, mais le texte importé peut disparaître."
+    },
+    "alt:indesign:orig.intro": {
+      "h": "9133cd2b0b08",
+      "t": "InDesign réunit **les longs documents, la préparation à l’impression et les retours des clients** dans une seule application."
+    },
+    "alt:indesign:orig.rev.intro": {
+      "h": "69d96e88f9ae",
+      "t": "InDesign facilite la cohérence d’un livre d’un chapitre à l’autre et permet de recueillir des commentaires sans échanger de copies."
+    },
+    "alt:indesign:orig.rev.good[0]": {
+      "h": "1363f992e9f2",
+      "t": "**La composition se distingue toujours.** Un auteur a été surpris de voir à quel point le texte paraissait meilleur dans son premier PDF issu d'InDesign."
+    },
+    "alt:indesign:orig.rev.good[1]": {
+      "h": "78d8251789ed",
+      "t": "**Un changement atteint chaque page.** Le guide d'Adobe montre comment placer les numéros de page sur une page parent, un chapitre entier se numérote donc lui-même."
+    },
+    "alt:indesign:orig.rev.good[2]": {
+      "h": "757da263bdfa",
+      "t": "**La préparation des fichiers pour l’imprimeur est intégrée.** La commande Package rassemble la mise en page, les images liées et les polices dans un seul dossier."
+    },
+    "alt:indesign:orig.rev.bad[0]": {
+      "h": "9bc8f8c53e7a",
+      "t": "**Arrêter l'abonnement vous enferme hors de l'édition dans InDesign.** Enregistrez un PDF pour l'impression et une copie IDML pour d'autres applications de mise en page avant d'annuler."
+    },
+    "alt:indesign:orig.rev.bad[1]": {
+      "h": "9a5d41714dcd",
+      "t": "**La facturation mensuelle peut quand même impliquer un engagement d'un an.** Résilier un abonnement annuel facturé chaque mois entraîne des frais de résiliation anticipée si vous n'aviez besoin d'InDesign que pour un seul travail."
+    },
+    "alt:indesign:orig.rev.q[0].text": {
+      "h": "0f902a7be43a",
+      "t": "Mais j'ai été époustouflé quand j'ai fait ma première copie PDF avec InDesign de voir à quel point la composition est meilleure."
+    },
+    "alt:indesign:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:indesign:orig.rev.q[1].text": {
+      "h": "577f2a079be3",
+      "t": "Tous les documents que j'ai créés dans InDesign sont pratiquement partis."
+    },
+    "alt:indesign:orig.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:indesign:orig.rev.link": {
+      "h": "9f2ed35f2bbf",
+      "t": "Visiter Adobe InDesign"
+    },
+    "alt:indesign:orig.rev.qa[0].q": {
+      "h": "0ea781af1e6b",
+      "t": "Puis-je utiliser InDesign gratuitement pour un projet ?"
+    },
+    "alt:indesign:orig.rev.qa[0].a": {
+      "h": "d547f1c338e4",
+      "t": "Oui, si vous pouvez le terminer en sept jours. C'est la durée de l'essai gratuit, après quoi il devient un plan payant sauf si vous annulez."
+    },
+    "alt:indesign:orig.rev.qa[0].sources[0]": {
+      "h": "aa79bdfb29e4",
+      "t": "Les plans d'InDesign"
+    },
+    "alt:indesign:orig.rev.qa[1].q": {
+      "h": "a1c1cc1f8da5",
+      "t": "Annuler InDesign tôt coûte-t-il quelque chose ?"
+    },
+    "alt:indesign:orig.rev.qa[1].a": {
+      "h": "20f24777d7f6",
+      "t": "Les paiements mensuels peuvent quand même vous engager pour un an avec des frais de résiliation anticipée, comme l'a découvert une personne après s'être inscrite pour un seul projet."
+    },
+    "alt:indesign:orig.rev.qa[1].sources[0]": {
+      "h": "a200603147ef",
+      "t": "Adobe sur l'annulation"
+    },
+    "alt:indesign:orig.rev.qa[1].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "Un article Hacker News"
+    },
+    "alt:indesign:orig.rev.qa[2].q": {
+      "h": "15db4066add8",
+      "t": "Mon client a-t-il besoin d'InDesign pour vérifier une mise en page ?"
+    },
+    "alt:indesign:orig.rev.qa[2].a": {
+      "h": "fe6ec3560ba7",
+      "t": "Non, Adobe indique que les clients peuvent commenter dans un navigateur grâce à un lien de révision. Vous pouvez aussi envoyer un PDF."
+    },
+    "alt:indesign:orig.rev.qa[2].sources[0]": {
+      "h": "426bb7fffbc0",
+      "t": "Adobe sur les liens de relecture"
+    },
+    "alt:indesign:app:scribus.intro": {
+      "h": "e166091c05d1",
+      "t": "Scribus est une application de mise en page gratuite et open source, forte de plus de vingt ans d’expérience dans l’impression. Elle convient surtout pour **créer un livre ou une brochure de zéro**."
+    },
+    "alt:indesign:app:scribus.slides[0].alt": {
+      "h": "76be2c1a1b6f",
+      "t": "Une lettre d'information de deux pages appelée The Heath Post dans Scribus, avec des photos de bruyère et d'un hibou, des flèches entre les cadres de texte, et des listes d'objets de page et de styles de texte à droite"
+    },
+    "alt:indesign:app:scribus.slides[0].caption": {
+      "h": "aaa46e1ad236",
+      "t": "Version 1.6.3, pas la plus récente."
+    },
+    "alt:indesign:app:scribus.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:indesign:app:scribus.slides[1].alt": {
+      "h": "fc4f9c399412",
+      "t": "La fenêtre Save as PDF de Scribus à côté de la lettre, avec traits de coupe, repères de registre, barres couleur et informations de page activés"
+    },
+    "alt:indesign:app:scribus.slides[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:indesign:app:scribus.rev.intro": {
+      "h": "9cb667fb58a2",
+      "t": "Scribus fonctionne sur Mac, Windows et Linux. Ses créateurs recommandent la version stable pour la production, et nos conseils pour l’impression viennent de leur manuel."
+    },
+    "alt:indesign:app:scribus.rev.good[0]": {
+      "h": "ab8425fbc027",
+      "t": "**Vos mises en page ne sont pas verrouillées.** Il est gratuit, open source, et enregistre ses fichiers en texte brut."
+    },
+    "alt:indesign:app:scribus.rev.good[1]": {
+      "h": "6feffa256ffd",
+      "t": "**Vérifiez le document avant l’impression.** Scribus propose des contrôles en amont, l’export PDF/X-1a, PDF/X-3 et PDF/X-4, ainsi que Collect for Output pour rassembler la mise en page, les images et les polices."
+    },
+    "alt:indesign:app:scribus.rev.good[2]": {
+      "h": "bcc1b4efe82e",
+      "t": "**Réutilisez une mise en page dans tout un livre.** Scribus prend en charge les pages parentes, les styles de texte, les blocs liés, les tableaux avec cellules fusionnées et la table des matières."
+    },
+    "alt:indesign:app:scribus.rev.bad[0]": {
+      "h": "087326a7c173",
+      "t": "**Scribus a besoin d’une copie IDML.** Une seule mise en page s’est ouverte correctement. Les autres avaient de mauvaises polices, des formes rouges ou une page vide."
+    },
+    "alt:indesign:app:scribus.rev.bad[1]": {
+      "h": "d81ff4dbe8a0",
+      "t": "**Vous ne pouvez pas renvoyer une mise en page vers InDesign.** Il enregistre seulement son propre format .sla et ne peut pas exporter IDML, écartez-le donc quand un client a besoin d'un fichier InDesign modifiable."
+    },
+    "alt:indesign:app:scribus.rev.bad[2]": {
+      "h": "6a752ea6f237",
+      "t": "**Le partage signifie envoyer des fichiers.** Sa liste de fonctionnalités n'a ni liens de relecture ni travail en équipe en ligne, les commentaires passent donc par un PDF."
+    },
+    "alt:indesign:app:scribus.rev.qa[0].q": {
+      "h": "08c0104ccaed",
+      "t": "Scribus peut-il ouvrir mes fichiers InDesign ?"
+    },
+    "alt:indesign:app:scribus.rev.qa[0].a": {
+      "h": "89dd4f269d23",
+      "t": "**Exportez d’abord une copie IDML.** Scribus ne peut pas lire les fichiers .indd, et presque toutes les mises en page IDML que nous avons essayées ont nécessité des corrections ou se sont ouvertes vides."
+    },
+    "alt:indesign:app:scribus.rev.qa[0].sources[0]": {
+      "h": "5f3c157b904c",
+      "t": "Le manuel de Scribus sur les fichiers InDesign"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].q": {
+      "h": "611505d4b91e",
+      "t": "Scribus est-il prêt pour un travail d'impression payant ?"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].a": {
+      "h": "37f4f84f668b",
+      "t": "Ses créateurs recommandent la version stable pour presque tout le travail de production. Il exporte en PDF/X-1a, PDF/X-3 et PDF/X-4, selon la norme acceptée par votre imprimeur."
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[0]": {
+      "h": "e879f679c915",
+      "t": "La page de téléchargement de Scribus"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[1]": {
+      "h": "5d284ca1b178",
+      "t": "Le manuel Collect for Output de Scribus"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[2]": {
+      "h": "5ef5f1bff04c",
+      "t": "La fiche technique 1.6.x de Scribus"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].q": {
+      "h": "e689b25bade9",
+      "t": "Scribus coûte-t-il quelque chose, ou exige-t-il un compte ?"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].a": {
+      "h": "ce38b61b721d",
+      "t": "Non, vous pouvez mettre en page un document gratuitement sur votre propre ordinateur, sans compte."
+    },
+    "alt:indesign:app:scribus.rev.qa[2].sources[0]": {
+      "h": "5cbeb79ae4bb",
+      "t": "Le fichier de licence de Scribus"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].q": {
+      "h": "c7c559fbe499",
+      "t": "Scribus peut-il créer un ebook ?"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].a": {
+      "h": "23e1610238de",
+      "t": "Scribus exporte en PDF, PostScript et XPS. Pour créer un EPUB, vous aurez besoin d’une autre application."
+    },
+    "alt:indesign:app:scribus.rev.qa[3].sources[0]": {
+      "h": "5ef5f1bff04c",
+      "t": "La fiche technique 1.6.x de Scribus"
+    },
+    "alt:indesign:app:designcraft.intro": {
+      "h": "d249be2f4873",
+      "t": "**DesignCraft convient aux newsletters et aux articles illustrés** que vous livrerez en PDF. Son application distincte en ligne de commande permet aussi à un assistant IA de mettre en page des documents via MCP."
+    },
+    "alt:indesign:app:designcraft.slides[0].alt": {
+      "h": "d7e79091162d",
+      "t": "DesignCraft avec un double magazine appelé First light, une estampe japonaise du mont Fuji. Le pointeur traîne un soleil rouge depuis derrière la montagne puis le ramène."
+    },
+    "alt:indesign:app:designcraft.slides[0].clip.alt": {
+      "h": "d7e79091162d",
+      "t": "DesignCraft avec un double magazine appelé First light, une estampe japonaise du mont Fuji. Le pointeur traîne un soleil rouge depuis derrière la montagne puis le ramène."
+    },
+    "alt:indesign:app:designcraft.slides[1].alt": {
+      "h": "7107a9ec2b5b",
+      "t": "La couverture d'un magazine exemple dans DesignCraft. Ouvrir le panneau Pages passe à un double d'article de deux pages, puis revient à la couverture."
+    },
+    "alt:indesign:app:designcraft.slides[1].clip.alt": {
+      "h": "7107a9ec2b5b",
+      "t": "La couverture d'un magazine exemple dans DesignCraft. Ouvrir le panneau Pages passe à un double d'article de deux pages, puis revient à la couverture."
+    },
+    "alt:indesign:app:designcraft.slides[2].alt": {
+      "h": "75bfd05181da",
+      "t": "DesignCraft 0.22.0 montrant une mise en page de notes de terrain en deux colonnes avec le panneau Paragraph Styles ouvert à côté de la page"
+    },
+    "alt:indesign:app:designcraft.rev.intro": {
+      "h": "7fb1b2c82f2d",
+      "t": "Si vous avez l’habitude d’InDesign, vous reconnaîtrez les blocs de texte et les styles de paragraphe. Dans la version disponible ici, nous avons essayé IDML, mais nous n’avons pas ouvert de fichier .indd."
+    },
+    "alt:indesign:app:designcraft.rev.good[0]": {
+      "h": "2402d472be1e",
+      "t": "**Vous pourrez peut-être récupérer une ancienne mise en page .indd sans renouveler InDesign.** L’outil en ligne de commande distinct de DesignCraft a ouvert la nôtre, mais toutes les mises en page ont perdu du texte."
+    },
+    "alt:indesign:app:designcraft.rev.good[1]": {
+      "h": "8adcbdcad88a",
+      "t": "**Le texte passe d’un bloc à l’autre.** Quand nous avons ajouté une ligne dans un bloc, la dernière ligne est passée dans le suivant."
+    },
+    "alt:indesign:app:designcraft.rev.good[2]": {
+      "h": "8f0fe247fdab",
+      "t": "**Vous pouvez créer un ebook à partir de la même mise en page.** Notre EPUB contenait des titres de chapitres liés, et DesignCraft prend aussi en charge les diapositives PowerPoint modifiables."
+    },
+    "alt:indesign:app:designcraft.rev.bad[0]": {
+      "h": "375a2c3f8a02",
+      "t": "**Installez d’abord les polices d’origine.** Des polices manquantes nous ont fait perdre trois titres dans un dépliant."
+    },
+    "alt:indesign:app:designcraft.rev.bad[1]": {
+      "h": "042f97b48689",
+      "t": "**C'est encore un logiciel pré-alpha.** Ses créateurs avertissent que certaines polices installées peuvent ne pas apparaître et que Windows et Linux ont eu peu de tests."
+    },
+    "alt:indesign:app:designcraft.rev.bad[2]": {
+      "h": "7cb4e22f6a58",
+      "t": "**DesignCraft ne peut renvoyer que du IDML vers InDesign.** La plupart des mises en page ont changé au retour, en perdant parfois des pages de garde entières."
+    },
+    "alt:indesign:app:designcraft.rev.q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "Je l'ai utilisé pour quelques choses, surtout pour créer des PDF remplissables avec designcraft. Ça a l'air plutôt cool."
+    },
+    "alt:indesign:app:designcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:indesign:app:designcraft.rev.q[1].text": {
+      "h": "a69311b34876",
+      "t": "Quand j'insère des images et du texte, l'application commence à se bloquer et déplacer des boîtes est littéralement impossible."
+    },
+    "alt:indesign:app:designcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:indesign:app:designcraft.rev.q[2].text": {
+      "h": "193eb2a031c2",
+      "t": "sur mon portable, j'utilise Debian 13, et j'utilise toujours FontBase comme gestionnaire de polices. Je ne vois aucune police installée dans Craft Design, mais je les vois dans Vector et Photo."
+    },
+    "alt:indesign:app:designcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].q": {
+      "h": "e08619b02065",
+      "t": "Ma mise en page InDesign paraîtra-t-elle la même dans DesignCraft ?"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].a": {
+      "h": "c839af8b1cbf",
+      "t": "**La plupart des pages de notre livret avaient un aspect différent même avec les polices d'origine**, et trois cadres tronquaient le texte. DesignCraft supprime aussi les notes de fin sans avertissement."
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].sources[0]": {
+      "h": "baaecab196d8",
+      "t": "Le rapport sur les notes de fin manquantes"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].q": {
+      "h": "6a931e4e1284",
+      "t": "Puis-je envoyer un PDF DesignCraft à un imprimeur professionnel ?"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].a": {
+      "h": "2360d5baed2b",
+      "t": "**Le préréglage Commercial Printing seul ne sélectionne ni PDF/X-1a ni PDF/X-4.** Choisissez la norme PDF/X acceptée par votre imprimeur, et notez que PDF/X-1a présente un problème signalé de bandes dans les dégradés bleus."
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].sources[0]": {
+      "h": "f7b8528380d0",
+      "t": "Ce qui manque encore à DesignCraft"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].q": {
+      "h": "5272abfcc619",
+      "t": "Puis-je ouvrir mes anciens fichiers InDesign sous Linux ?"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].a": {
+      "h": "35e54fe4d25e",
+      "t": "DesignCraft annonce l'importation .indd sous Linux, mais ses créateurs préviennent que la version Linux a peu été testée et nous ne l'avons pas testée sous Linux."
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
+      "h": "938c2f89ebe5",
+      "t": "La page projet de DesignCraft"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].sources[1]": {
+      "h": "f7b8528380d0",
+      "t": "Ce qui manque encore à DesignCraft"
+    },
+    "alt:indesign:out:scribus.action": {
+      "h": "347211036542",
+      "t": "Visiter Scribus"
+    },
+    "alt:indesign:compat.heading": {
+      "h": "18555aa0d6c4",
+      "t": "Vos fichiers InDesign s'ouvriront-ils ?"
+    },
+    "alt:indesign:compat.body": {
+      "h": "8497c04be9e1",
+      "t": "**Les fichiers IDML retournés avaient perdu les pages de garde, déplacé des cadres et modifié les retours à la ligne**, et certains textes avaient perdu l'italique ou l'espacement des paragraphes. Un fichier exporté a fait planter InDesign à la réouverture, et trois ont changé de couleur après avoir perdu leurs profils colorimétriques.\n\nChoisir le dossier des images dans le panneau Links de DesignCraft a ramené les images manquantes en les intégrant, mais les illustrations EPS sont restées absentes. Même avec les polices d'origine installées, les cadres tronquent le texte, et DesignCraft supprime les notes de fin sans avertissement."
+    },
+    "alt:indesign:compat.evidence": {
+      "h": "6e8cc8039d9e",
+      "t": "Le rapport ouvert sur les notes de fin"
+    },
+    "alt:indesign:compat.table.takeaway": {
+      "h": "05e8a15dab2d",
+      "t": "**Gardez le fichier InDesign original.** Scribus a eu du mal à ouvrir les mises en page IDML, et la plupart des fichiers modifiés dans DesignCraft ont changé lorsqu’ils ont été rouverts dans InDesign."
+    },
+    "alt:indesign:compat.table.caption": {
+      "h": "9c3a44249aa8",
+      "t": "DesignCraft compte les mises en page modifiées puis rouvertes dans InDesign ; Scribus ne compte que l’ouverture, car il ne peut pas enregistrer en IDML."
+    },
+    "alt:indesign:compat.table.col[0]": {
+      "h": "dd5442e4a641",
+      "t": "Fichiers .indd dans"
+    },
+    "alt:indesign:compat.table.col[1]": {
+      "h": "3270735e8faa",
+      "t": "Mises en page IDML"
+    },
+    "alt:indesign:compat.table.col[2]": {
+      "h": "164409821cce",
+      "t": "Enregistrer pour InDesign"
+    },
+    "alt:indesign:compat.table.col[3]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s'attendre"
+    },
+    "alt:indesign:compat.table.row[0].c[0]": {
+      "h": "2f8e220b0d68",
+      "t": "S'ouvre via l'outil en ligne de commande"
+    },
+    "alt:indesign:compat.table.row[0].c[1]": {
+      "h": "ddbbad8277a7",
+      "t": "5 réussis, 11 échecs. Aucun des cinq qui ont réussi n’avait d’images liées, et quatre venaient d’un même projet."
+    },
+    "alt:indesign:compat.table.row[0].c[2]": {
+      "h": "845ae541bf4d",
+      "t": "IDML uniquement. Les neuf mises en page avec des images liées ont toutes échoué, même si les images n’étaient pas toujours en cause."
+    },
+    "alt:indesign:compat.table.row[0].c[3]": {
+      "h": "7aa6775aec1c",
+      "t": "Les quatre fichiers .indd se sont ouverts, mais du texte a disparu. Même avec les polices installées, **trois blocs tronquaient le texte** dans un livret de 28 pages."
+    },
+    "alt:indesign:compat.table.row[1].c[0]": {
+      "h": "6f748bedd3b5",
+      "t": "Ne peut pas ouvrir .indd"
+    },
+    "alt:indesign:compat.table.row[1].c[1]": {
+      "h": "973a1174e8af",
+      "t": "1 sur 20 s'est ouverte sans erreurs"
+    },
+    "alt:indesign:compat.table.row[1].c[2]": {
+      "h": "d5b342d3f2b9",
+      "t": "Seulement son propre format .sla"
+    },
+    "alt:indesign:compat.table.row[1].c[3]": {
+      "h": "c076e9cc18f1",
+      "t": "Sur 20 mises en page IDML, **19 ont nécessité des réparations ou se sont ouvertes vides**. Quinze utilisaient les mauvaises polices alors qu’elles étaient installées, quatre ont rendu les formes rouges et une s’est ouverte vide."
+    },
+    "alt:indesign:cred[0].text": {
+      "h": "43bb5e77333d",
+      "t": "Image Scribus : version 1.6.3, pas la plus récente."
+    },
+    "orig:indesign:plans": {
+      "h": "bc85f6774933",
+      "t": "**InDesign coûte $22.99 par mois** avec un abonnement annuel aux États-Unis, avec un essai gratuit de 7 jours. Vérifié en décembre 2026."
+    },
+    "orig:indesign:guideLink": {
+      "h": "310f59afe455",
+      "t": "Comparer l’alternative gratuite à InDesign"
+    },
+    "orig:indesign:win.alt": {
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027 avec une photo de la cathédrale de São Paulo sur la page de gauche et le cadre du titre sélectionné au-dessus de deux colonnes de texte sur la droite"
+    },
+    "orig:indesign:slides[0].alt": {
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027 avec une photo de la cathédrale de São Paulo sur la page de gauche et le cadre du titre sélectionné au-dessus de deux colonnes de texte sur la droite"
+    },
+    "orig:indesign:perf.summary": {
+      "h": "0629665e660a",
+      "t": "**DesignCraft fait gagner le plus de temps lorsque vous envoyez des épreuves.** Exporter un PDF de livre entier a semblé environ six fois plus rapide que dans InDesign.\n\nDesignCraft a aussi ouvert un long livre sensiblement plus vite, tandis que le rechercher-remplacer dans tout le livre a semblé rapide dans les deux cas."
+    },
+    "orig:indesign:perf.scope": {
+      "h": "0b066cf2a6d9",
+      "t": "Temps médians pour trois tâches sur un livre de 112 pages, trois essais chacune · 25 décembre 2026"
+    },
+    "orig:indesign:perf.method": {
+      "h": "fc63c01952b8",
+      "t": "Nous avons chronométré chaque application sur son propre Mac mini, du même modèle (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2), le 25 décembre 2026. Nous avons utilisé Adobe InDesign 2027 (22.0.1.10) et DesignCraft 0.22.0 dans Google Chrome 159 avec un profil vierge. Chaque application a effectué chaque tâche trois fois, et nous avons retenu le temps intermédiaire. Le chronomètre s’arrête quand l’image cesse de changer ou que le fichier est terminé. Chaque application reçoit un dixième de seconde par tâche sans pénalité, et une tâche n’est prise en compte que si au moins une application a eu besoin d’une seconde ou plus. Le livre est un fichier IDML de 69.8 MB contenant ses images, créé à partir d’un livret de 28 pages répété quatre fois. Pour l’ouverture, le chronomètre démarre au premier clic sur File > Open et s’arrête quand la première page a fini de s’afficher. Pour le remplacement, il démarre au premier clic sur Edit > Find/Change et s’arrête quand l’application a signalé 52 remplacements, que sa fenêtre est fermée et que la page a cessé de changer. Pour l’export, il démarre au premier clic sur File > Export et s’arrête quand le PDF du livre avec le mot remplacé est entièrement écrit. Le démarrage des applications n’a pas été chronométré."
+    },
+    "orig:indesign:perf.limits": {
+      "h": "69bd6285f33d",
+      "t": "InDesign nécessite deux clics supplémentaires, qui sont comptés : OK après le remplacement (environ 0.24 seconde) et Continue to Export dans sa fenêtre Check Document (environ 0.9 seconde). Sans ces clics, InDesign obtient 38.1, soit toujours un D. Les applications ont été exécutées sur deux Mac. Accélérer ou ralentir les temps de l’une ou l’autre application de 5 % ne change aucune note. Nous avons vérifié chaque PDF : 112 pages, les 52 libellés remplacés, les textes, les polices et les images. Les images ont été compressées, mais pas réduites, et le PDF n’était pas balisé. Les deux applications avaient déjà ouvert une fois un fichier de 28 pages avant le début du chronométrage."
+    },
+    "orig:indesign:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tâches, avec tous les essais"
+    },
+    "cmp:indesign:gridIntro": {
+      "h": "49cd2da6c288",
+      "t": "**InDesign prend l’avantage sur les longs livres, les gros tableaux et les relectures en équipe.** Les trois couvrent le travail de mise en page quotidien.\n\nPour DesignCraft, l’import .indd et PDF/X n’ont pas été testés dans la version que Get installe, mais seulement dans son outil en ligne de commande séparé."
+    },
+    "cmp:indesign:takeaway": {
+      "h": "379800b596d2",
+      "t": "**Gardez InDesign si un client a besoin d'un fichier .indd modifiable en retour.** Ses outils pour les livres longs, les catalogues et les relectures en équipe en font aussi le choix le plus sûr pour la production quotidienne.\n\nChoisissez Scribus pour un nouveau travail d'impression. Il prend en charge trois normes PDF/X courantes pour les imprimeurs.\n\nEssayez DesignCraft pour une façon familière de mettre en page des articles, de créer un ebook simple ou de récupérer un ancien fichier .indd, même s'il est encore en pré-alpha et que le texte importé peut disparaître."
+    },
+    "cmp:indesign:method": {
+      "h": "ef2f7d2d91c3",
+      "t": "InDesign sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte.\n\nNous avons vérifié l’importation .indd et le PDF/X dans DesignCraft 0.23.0 en ligne de commande. Get installe l’édition web 0.22.0, dans laquelle nous avons essayé les blocs liés, les styles, la fusion de données et l’EPUB. Lorsqu’une fonctionnalité n’existe que dans l’application de bureau du fabricant, elle est considérée comme partiellement prise en charge.\n\nNous avons ouvert quatre documents InDesign, d’une à 28 pages, avec l’outil en ligne de commande de DesignCraft 0.23.0. Les quatre se sont ouverts. Pour le livret de 28 pages, nous avions les polices et les images d’origine et nous les avons toutes comparées au PDF créé par InDesign. La plus grande différence concernait 6.8% des pixels d’une page. Sur une page type, elle se situait entre 2% et 3%. Les trois autres fichiers ont été ouverts sans leurs polices d’origine, et tous les quatre ont perdu du texte. Le convertisseur utilisé par DesignCraft a été développé avec des fichiers provenant de la même collection publique ; vos propres fichiers peuvent donc donner de moins bons résultats. Nous avons exporté des EPUB avec l’outil en ligne de commande de DesignCraft et dans l’édition web. Nous n’avons pas essayé d’exporter des diapositives PowerPoint.\n\nNous comptons les mois ayant connu une version datée au cours de l’année écoulée. Une application ayant moins de six mois complets d’historique de versions doit aussi avoir publié deux mises à jour après sa première version, espacées d’au moins deux semaines.\n\nPour les fonctionnalités, une réponse entièrement positive vaut un point, une réponse partielle un demi-point et une réponse négative zéro point.\n\nLes sources d’avis des utilisateurs de chaque application sont indiquées avec ses évaluations. Il faut au moins 3 avis pour qu’un produit obtienne une note. Nous ne transformons pas les listes publiques de bugs en notes, car les utilisateurs s’y rendent pour signaler des problèmes.\n\nPour le nombre de mises en page, nous avons ouvert les fichiers d’échange IDML d’InDesign dans l’édition web 0.22.0 de DesignCraft, effectué une modification de texte prévue dans chacun, puis enregistré à nouveau en IDML. InDesign a ouvert les fichiers par script ; nous ne les avons pas ouverts manuellement. Nous avons comparé les résultats avec les copies qu’InDesign avait lui-même rouvertes, afin de ne pas attribuer à DesignCraft les changements effectués par InDesign. 5 des 16 mises en page ont réussi. Nous en avions choisi 20, mais quatre n’ont pas de résultat. Pour trois d’entre elles, la copie rouverte par InDesign lui-même masquait plus de la moitié d’une page ou tronquait plus de la moitié du texte ; nous n’avions donc rien d’équitable à comparer. Pour la quatrième, nous n’étions pas autorisés à prendre des photos. Nous avons exclu chacune des quatre avant d’obtenir un résultat. Sa note porte sur 16 mises en page. La note de Scribus porte sur ses 20 mises en page. L’un des onze échecs était dû au fait qu’InDesign a planté les deux fois où nous avons ouvert le fichier enregistré par DesignCraft.\n\nPour Scribus, les réponses proviennent du manuel et de la liste de fonctionnalités de ses créateurs pour la version 1.6.7. Nous avons créé la newsletter illustrée dans les images avec la version 1.6.3 sous Linux, à l’aide d’un script.\n\nNous avons aussi ouvert les fichiers IDML d’InDesign dans Scribus 1.6.3 sous Linux, à partir du paquet Debian, et non de la version la plus récente. Nous comptons 20 mises en page, toutes créées par d’autres personnes et toutes avec les polices utilisées par leur texte visible. Nous avons d’abord choisi et essayé 20 fichiers, mais en avons écarté six parce qu’ils nécessitaient des polices absentes de notre système Linux. Nous les avons remplacés par six autres, choisis avant que Scribus en ouvre un seul. Nous avons comparé les pages, le texte, les polices, les blocs, les images et les couleurs avec le fichier IDML lui-même, car nous n’avions pas de PDF créé par InDesign. Contrairement au test de DesignCraft, celui-ci portait uniquement sur l’ouverture des fichiers, car Scribus ne peut pas enregistrer en IDML. L’un des 20 fichiers s’est ouvert sans erreur, 18 comportaient des erreurs et un était vide. Quinze affichaient le texte dans une mauvaise police, alors que la bonne était installée. Même sans ce problème de police, trop peu de mises en page réussiraient pour obtenir une meilleure note que D. Certaines ont perdu du texte ou en ont tronqué, et cela peut aussi arriver dans InDesign. Quatre comportaient des formes devenues rouges. Dans trois fichiers, le texte des pages parentes était imprimé par-dessus la page ou avait disparu. Le D porte sur l’ouverture des mises en page InDesign, pas sur la qualité de ce que vous créez dans Scribus.\n\nScribus 1.6 ne peut rechercher et remplacer que dans un seul texte lié à la fois ; il n’a donc pas pu remplacer les 52 libellés distincts du livre de 112 pages sur Mac. Nous avons chronométré Scribus 1.6.1 et DesignCraft 0.22.0 dans un test Linux distinct, à l’aide d’un livre IDML de 240 pages dont le texte s’écoule dans un seul article lié."
+    },
+    "cmp:indesign:row:open-indd-files.note": {
+      "h": "b732142ec24e",
+      "t": "L’outil en ligne de commande de DesignCraft a ouvert les quatre fichiers .indd, mais chacun a perdu du texte. Trois n’avaient pas les polices originales. DesignCraft supprime aussi les notes de fin sans avertissement. Scribus a besoin d’une copie IDML, et même alors la plupart des mises en page avaient besoin de réparations ou s’ouvraient vides."
+    },
+    "cmp:indesign:row:text-that-flows-from-frame-to-frame.note": {
+      "h": "11622d77559e",
+      "t": "Les trois peuvent faire passer un récit dans des cadres liés. Dans DesignCraft, la création automatique de pages peut laisser des pages supplémentaires difficiles à supprimer, liez donc les cadres à la main. Scribus fait couler le texte entre les cadres à la main, automatiquement ou avec des pages fixes."
+    },
+    "cmp:indesign:row:paragraph-and-character-styles.note": {
+      "h": "3d2dc43c9ec1",
+      "t": "Changer un style dans DesignCraft met à jour le texte qui l'utilise. InDesign et DesignCraft documentent aussi le style par motif, comme chaque prix. Scribus a des styles de paragraphe pour un paragraphe entier et des styles de caractère pour le texte sélectionné."
+    },
+    "cmp:indesign:row:parent-pages.note": {
+      "h": "effd23d546ce",
+      "t": "Placez les numéros de page et les illustrations répétées sur une page parent et chaque page suit. Scribus appelle ceux-ci des pages maîtres."
+    },
+    "cmp:indesign:row:tables.note": {
+      "h": "9e0f2baf6682",
+      "t": "DesignCraft traite les en-têtes, les cellules fusionnées et les tableaux qui courent sur plusieurs pages. Certaines options de tableau d'InDesign manquent. Scribus liste les cellules fusionnées et les styles pour tableaux et cellules."
+    },
+    "cmp:indesign:row:warnings-before-you-print-and-packaging.note": {
+      "h": "e15e084e1453",
+      "t": "InDesign et DesignCraft listent les polices manquantes, les images manquantes et le texte qui ne tient pas, et peuvent tout rassembler en un seul dossier. Scribus avertit des images manquantes et du texte qui ne tient pas avant que vous imprimiez ou exportiez. Il peut aussi tout rassembler en un seul dossier."
+    },
+    "cmp:indesign:row:pdf-x-files-for-printers.note": {
+      "h": "52770e03cc0d",
+      "t": "Les photos ordinaires passent dans le PDF/X-4 de DesignCraft, tandis que des couleurs RVB dans la mise en page ou un PDF placé peuvent échouer à son contrôle. L'ancien PDF/X-1a convertit automatiquement les RVB, mais un rapport ouvert décrit des bandes grises ou brunes dans les dégradés bleus. Scribus exporte en PDF/X-1a, PDF/X-3 et PDF/X-4."
+    },
+    "cmp:indesign:row:spelling-and-hyphenation-in-many-languages.note": {
+      "h": "19fd2266fcb5",
+      "t": "DesignCraft a un dictionnaire orthographique anglais. D'autres langues exigent un dictionnaire que vous installez, et la césure couvre environ deux douzaines de langues. Scribus vérifie l'orthographe avec des dictionnaires Hunspell que vous installez. Pour les langues moins courantes, ses créateurs disent que vous devrez peut-être chercher des dictionnaires auprès d'autres sources."
+    },
+    "cmp:indesign:row:save-indd-files.note": {
+      "h": "fd10d115f6ef",
+      "t": "DesignCraft enregistre son propre format et exporte IDML, le format d'échange. Scribus enregistre son propre fichier .sla, et sa liste d'exports n'a aucun format InDesign."
+    },
+    "cmp:indesign:row:share-a-link-for-comments.note": {
+      "h": "28e553b97244",
+      "t": "InDesign peut recueillir des commentaires sur un lien web. Avec DesignCraft, envoyez un PDF. La fiche technique de Scribus ne liste aucun lien de partage ni collaboration en ligne, envoyez donc un PDF pour les commentaires."
+    },
+    "cmp:indesign:row:see-each-ink-before-printing.note": {
+      "h": "97027f18abd7",
+      "t": "Les trois peuvent montrer une encre à la fois, y compris les couleurs d'accompagnement. Scribus peut montrer les couleurs CMJN et d'accompagnement à l'écran, et vous pouvez activer ou désactiver n'importe quelle encre."
+    },
+    "cmp:indesign:row:epub-books.note": {
+      "h": "378b69e0e078",
+      "t": "InDesign et DesignCraft peuvent tous deux créer un ebook. Dans l'édition web de DesignCraft, les deux chapitres sont apparus dans le sommaire de l'ebook une fois le style de titre réglé pour exporter en h1, l'option Split Document activée dans ce style et le livre découpé par balises d'export. Si vous avez besoin de pages fixes, DesignCraft enregistre chacune sous forme d'image plutôt que de texte modifiable. Scribus exporte en PDF, PostScript et XPS, sans export EPUB."
+    },
+    "cmp:indesign:row:open-and-save-idml.note": {
+      "h": "1ca4d81f60b7",
+      "t": "IDML est le format d'échange pour déplacer une mise en page entre les deux. Les créateurs de DesignCraft disent que le voyage retour n'est pas prouvé sur de vrais fichiers, et DesignCraft supprime les notes de fin quand il ouvre un fichier IDML. Scribus importe IDML. Il ne peut pas réenregistrer IDML."
+    },
+    "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
+      "h": "08fc44c3722a",
+      "t": "DesignCraft peut joindre des chapitres en un livre et créer une table des matières. Il ne peut pas construire un seul index dans tout le livre. Scribus construit une table des matières, mais sa fiche technique stable ne liste aucun index. Nous n'avons trouvé aucune synchronisation de livre multi-fichiers dans sa fiche technique."
+    },
+    "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
+      "h": "978bf996c028",
+      "t": "InDesign et DesignCraft appellent cela Data Merge. Elle remplit des noms, adresses ou images dans un modèle. Dans l'édition web que Get installe, il n'y a aucun moyen de choisir un fichier tableur ; le créateur offre cela dans son application bureau. Scribus lui-même n'a aucune fusion de tableur, mais l'add-on séparé Scribus Generator remplit un modèle à partir de données de tableur, il exige donc un téléchargement supplémentaire."
+    },
+    "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
+      "h": "43f9b072d0b8",
+      "t": "DesignCraft a ses propres scripts et laisse les agents IA le contrôler, mais les outils faits pour InDesign ne tournent pas. Scribus a son propre script Python. Les outils faits pour InDesign ne tournent pas dedans."
+    },
+    "cmp:indesign:fb[0].love": {
+      "h": "c5a385924212",
+      "t": "**Le contrôle sur les longs documents et un texte qui a fière allure.**"
+    },
+    "cmp:indesign:fb[0].miss": {
+      "h": "8bae6f3e7976",
+      "t": "**Un prix équitable pour un usage occasionnel, et moins de plantages.** Une personne a toujours ses fichiers InDesign mais ne peut plus les ouvrir."
+    },
+    "cmp:indesign:fb[0].q[0].text": {
+      "h": "a89db33bc6bc",
+      "t": "Tous les documents que j'ai créés dans InDesign sont pratiquement partis. J'ai toujours les fichiers, mais ils sont verrouillés derrière un logiciel propriétaire que je ne pourrais pas utiliser même si je le voulais."
+    },
+    "cmp:indesign:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:indesign:fb[1].love": {
+      "h": "3e9a005dd0b1",
+      "t": "**Des mises en page simples et des formulaires PDF remplissables.**"
+    },
+    "cmp:indesign:fb[1].miss": {
+      "h": "3a1d819e9ccc",
+      "t": "**Un enregistrement fiable et des polices.** Ces problèmes viennent de sa liste publique de bogues, où les gens vont quand quelque chose casse."
+    },
+    "cmp:indesign:fb[1].q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "Je l'ai utilisé pour quelques choses, surtout pour créer des PDF remplissables avec designcraft. Ça a l'air plutôt cool."
+    },
+    "cmp:indesign:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:indesign:trial.summary": {
+      "h": "0629665e660a",
+      "t": "**DesignCraft fait gagner le plus de temps lorsque vous envoyez des épreuves.** Exporter un PDF de livre entier a semblé environ six fois plus rapide que dans InDesign.\n\nDesignCraft a aussi ouvert un long livre sensiblement plus vite, tandis que le rechercher-remplacer dans tout le livre a semblé rapide dans les deux cas."
+    },
+    "cmp:indesign:trial.method": {
+      "h": "84466bd0322f",
+      "t": "Nous avons chronométré chaque application sur son propre Mac mini du même modèle (M4, 10 cœurs, 16 Go de mémoire, macOS 26.6.2), le 25 décembre 2026. Nous avons utilisé Adobe InDesign 2027 (22.0.1.10) et DesignCraft 0.22.0 dans Google Chrome 159 avec un profil vide. Chaque application a effectué chaque tâche trois fois, et nous retenons le temps médian. Le chronomètre s’arrête lorsque l’image cesse de changer ou que le fichier est terminé. Chaque application bénéficie d’un dixième de seconde par tâche sans pénalité, et une tâche n’est prise en compte que si au moins une application a mis une seconde ou plus. Le livre est un fichier IDML de 69.8 MB avec ses images intégrées, créé à partir d’un livret de 28 pages répété quatre fois. Pour l’ouverture, le chronométrage commence au premier clic sur File > Open et s’arrête lorsque la première page a fini de s’afficher. Pour le remplacement, il commence au premier clic sur Edit > Find/Change et s’arrête lorsque l’application a signalé 52 remplacements, que sa fenêtre est fermée et que la page a fini de changer. Pour l’exportation, il commence au premier clic sur File > Export et s’arrête lorsque le PDF du livre contenant le mot remplacé est entièrement écrit. Le lancement des applications n’a pas été chronométré. InDesign nécessite deux clics supplémentaires, qui sont comptés : OK après le remplacement (environ 0.24 secondes) et Continue to Export dans sa fenêtre Check Document (environ 0.9 secondes). Sans ces clics, InDesign obtient 38.1, soit toujours un D. Les applications ont tourné sur deux Mac. Accélérer ou ralentir de 5 % les temps de l’une ou l’autre application ne change aucune note. Nous avons vérifié chaque PDF : 112 pages, les 52 libellés remplacés, les textes, les polices et les images. Les images ont été compressées, mais pas réduites, et le PDF n’était pas balisé. Les deux applications avaient déjà ouvert une fois un fichier de 28 pages avant le début du chronométrage."
+    },
+    "cmp:indesign:add[0].summary": {
+      "h": "102b8f3b8bd6",
+      "t": "**DesignCraft accélère aussi les épreuves répétées sous Linux.** Exporter un livre illustré en PDF a semblé plusieurs fois plus rapide que dans Scribus.\n\nDesignCraft a aussi ouvert le livre plus vite et a réduit environ de moitié le rechercher-remplacer dans tout le livre."
+    },
+    "cmp:indesign:add[0].method": {
+      "h": "6609e6a2d979",
+      "t": "26 décembre 2026 · Nous avons chronométré Scribus 1.6.1 (paquet Ubuntu) et DesignCraft 0.22.0 dans Chrome for Testing 159.0.8154.112 avec un profil vide et WebGL matériel, sur une machine Linux (Ubuntu 24.04, Intel Xeon à 16 cœurs, 62 Go de mémoire, carte graphique NVIDIA L4). Nous avons effectué cinq séries en alternant les applications, avec une seule application ouverte à la fois, et retenu le temps médian. Chaque application bénéficie d’un dixième de seconde par tâche sans pénalité, et une tâche n’est prise en compte que si au moins une application a mis une seconde ou plus. Le livre est un fichier IDML US Letter de 240 pages et 37.5 MB, créé par nos soins, avec 240 images intégrées distinctes et un seul texte lié (98,392 mots, dont 2,510 occurrences en majuscules d’un même mot), utilisant Source Sans 3. Pour l’ouverture, le chronométrage commence en appuyant sur Return dans la fenêtre Open et s’arrête lorsque la première page a fini de s’afficher. Pour le remplacement, il commence en cliquant sur Replace All ou Change All et s’arrête lorsque le nombre de remplacements apparaît et que la page a fini de changer. Pour l’exportation, il commence en cliquant sur Save ou OK et s’arrête lorsque le fichier PDF est entièrement écrit sur le disque. Le lancement des applications et le remplissage des boîtes de dialogue n’ont pas été chronométrés. La note actuelle de DesignCraft vient de notre test Mac avec InDesign. Nous avons retesté DesignCraft ici sous Linux uniquement pour le comparer à Scribus. Dans Scribus, Replace All n’est disponible qu’après un clic sur Search, qui met en surbrillance le premier résultat. Nous n’avons pas chronométré ce clic. Tous les PDF exportés comptaient 240 pages Letter, avec les 2,510 remplacements, 98,392 mots, 240 images et les polices Source Sans 3 intégrées. Les images ont été compressées, mais pas réduites, et les PDF n’étaient pas balisés. Les deux applications ont ouvert une fois un fichier de préparation de 28 pages avant chaque série."
+    },
+    "cmp:indesign:qa[0][0]": {
+      "h": "4e8824c86253",
+      "t": "DesignCraft peut-il ouvrir mes fichiers .indd ?"
+    },
+    "cmp:indesign:qa[0][1]": {
+      "h": "25a74141f53b",
+      "t": "Oui, via l’outil en ligne de commande. Même avec les polices originales installées, une partie du texte ne tenait plus dans ses cadres. Les notes de fin disparaissent sans avertissement."
+    },
+    "cmp:indesign:qa[0][2]": {
+      "h": "6e8cc8039d9e",
+      "t": "Le rapport ouvert sur les notes de fin"
+    },
+    "cmp:indesign:qa[1][0]": {
+      "h": "57c66b5ade60",
+      "t": "Puis-je renvoyer mon travail à quelqu'un avec InDesign ?"
+    },
+    "cmp:indesign:qa[1][1]": {
+      "h": "a7104063fa3f",
+      "t": "DesignCraft peut renvoyer un fichier IDML, mais il ne peut pas enregistrer de .indd. La plupart des mises en page ont changé lorsqu’elles ont été rouvertes dans InDesign, et un fichier a fait planter InDesign."
+    },
+    "cmp:indesign:qa[1][2]": {
+      "h": "3036c55cc8bb",
+      "t": "Déplacer des fichiers entre les deux"
+    },
+    "cmp:indesign:qa[2][0]": {
+      "h": "0abc94c1beec",
+      "t": "DesignCraft est-il prêt pour un travail d'impression payant ?"
+    },
+    "cmp:indesign:qa[2][1]": {
+      "h": "06fff777f6a1",
+      "t": "Pour un dépliant ou un livret simple, avec une épreuve imprimée, il le peut. Ses créateurs l'appellent encore une version de test précoce."
+    },
+    "cmp:indesign:qa[2][2]": {
+      "h": "f7b8528380d0",
+      "t": "Ce qui manque encore à DesignCraft"
+    },
+    "cmp:indesign:qa[3][0]": {
+      "h": "673d509cce75",
+      "t": "Puis-je ouvrir mes anciens fichiers après avoir annulé Adobe ?"
+    },
+    "cmp:indesign:qa[3][1]": {
+      "h": "194037cfb673",
+      "t": "Pas dans InDesign. DesignCraft peut les ouvrir, et enregistrer des copies PDF et IDML avant d'annuler est plus sûr."
+    },
+    "cmp:indesign:qa[3][2]": {
+      "h": "0d99772cd0f8",
+      "t": "Les formats pris en charge par DesignCraft"
+    },
+    "cmp:indesign:qa[4][0]": {
+      "h": "70f9752a314f",
+      "t": "Et Affinity ?"
+    },
+    "cmp:indesign:qa[4][1]": {
+      "h": "1269e7bb9992",
+      "t": "C'est une application de design soignée et gratuite à télécharger, mais son code n'est pas public. Ce guide couvre les applications open source."
+    },
+    "cmp:indesign:qa[4][2]": {
+      "h": "5a2e54bbcb99",
+      "t": "Affinity"
+    },
+    "gr:alternatives/indesign:DesignCraft:Compatibility.s": {
+      "h": "229be0e49e38",
+      "t": "16 mises en page ont donné des résultats clairs."
+    },
+    "gr:alternatives/indesign:DesignCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "Non noté"
+    }
+  }
+}

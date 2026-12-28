@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "kind": "source",
+  "id": "vscode-peel-stack",
+  "app": "vscode",
+  "title": "Peel the Stack",
+  "summary": "Read a stack of pull requests as one diff, then pull out any one of them.",
+  "description": "Open a public GitHub stack, a range of commits or a chain of branches. See the combined result, then drag through what each step changed, even where a later one replaced it.",
+  "author": "Agent-Native",
+  "defaultOn": false,
+  "version": 1,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "video": "assets/demo.mp4",
+  "screenshots": ["assets/preview-1.webp", "assets/preview-2.webp"],
+  "base": "5333c1dd678257d8b3d71cbd683e0923ad2d3d0d",
+  "target": {
+    "repo": "microsoft/vscode",
+    "subdir": "."
+  },
+  "metadata": {
+    "intent": "Keep review and editing in the native multi-file diff, preserve each layer's historical changes and keep notes and edits in the local profile.",
+    "checks": [
+      {
+        "file": "extensions/git/src/main.ts",
+        "includes": "registerPeelStack(context, git, model)"
+      },
+      {
+        "file": "src/vs/workbench/contrib/multiDiffEditor/browser/peelStack.ts",
+        "includes": "_workbench.openPeelStack"
+      },
+      {
+        "file": "extensions/git/src/peelHistory.ts",
+        "includes": "export class PeelHistory"
+      },
+      {
+        "file": "src/vs/editor/browser/widget/multiDiffEditor/multiDiffEditorViewModel.ts",
+        "includes": "public setItemFilter("
+      }
+    ]
+  }
+}

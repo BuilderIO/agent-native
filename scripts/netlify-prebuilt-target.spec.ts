@@ -129,3 +129,17 @@ test("rejects unknown sites", () => {
     /Unknown beta Netlify site/,
   );
 });
+
+test("resolves where a redirected public host sends its pages", () => {
+  for (const app of ["mail", "calendar"]) {
+    assert.equal(
+      resolveNetlifyPrebuiltTarget("beta", app).redirectsTo,
+      `https://beta.${app}-2.agent-native.com`,
+    );
+    assert.equal(
+      resolveNetlifyPrebuiltTarget("production", app).redirectsTo,
+      `https://apps.agent-native.com/${app}-2`,
+    );
+  }
+  assert.equal(resolveNetlifyPrebuiltTarget("beta", "forms").redirectsTo, "");
+});

@@ -1,4 +1,17 @@
+const mockViewerCopy = vi.hoisted(() => vi.fn());
+vi.mock("../server/lib/viewer-copy.js", () => ({
+  resolveViewerCopy: mockViewerCopy,
+}));
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+
+beforeEach(() => {
+  vi.stubEnv("CLIPS_VIEWER_COPIES", "1");
+  vi.stubEnv("CLIPS_RENDER_EXISTING_TRIMS", "1");
+  vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", "release-verified");
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+});
 
 const { MockForbiddenError } = vi.hoisted(() => {
   class MockForbiddenError extends Error {}
@@ -396,6 +409,75 @@ describe("get-recording-player-data view count", () => {
     mockPlayerQuery.build = null;
   });
 
+  it.each([
+    null,
+    "",
+    '{"trims":"bad"}',
+    '{"trims":[{"startMs":0,"endMs":100,"excluded":true}]}',
+  ])("holds the signed-in viewer with edits %s", async (editsJson) => {
+    vi.stubEnv("CLIPS_VIEWER_COPY_HOLD", undefined);
+    mockShareLimit.mockResolvedValue([{ id: "share-1" }]);
+    mockResolveAccess.mockResolvedValue({
+      role: "viewer",
+      resource: {
+        id: "rec-1",
+        visibility: "public",
+        ownerEmail: "owner@example.com",
+        status: "ready",
+        videoUrl: "/api/video/rec-1",
+        durationMs: 3000,
+        editsJson,
+        filmstripUrl: "/film.jpg",
+        enableDownloads: true,
+      },
+    });
+    const result = await action.run({ recordingId: "rec-1" });
+    expect(result.recording).toMatchObject({
+      videoUrl: null,
+      filmstripUrl: null,
+      enableDownloads: false,
+      viewerMessage: "This clip isn't available right now.",
+    });
+    expect(result.transcript).toBeNull();
+  });
+
+  it.each(["viewer", "editor", "owner"])(
+    "uses the correct playback timeline for a signed-in %s",
+    async (role) => {
+      const editsJson = JSON.stringify({
+        viewerCopyId: "active",
+        trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+      });
+      mockViewerCopy.mockResolvedValue({
+        state: "ready",
+        video: "https://cdn.example.com/kept.mp4",
+        revision: "new",
+      });
+      mockShareLimit.mockResolvedValue([{ id: "share-1" }]);
+      mockResolveAccess.mockResolvedValue({
+        role,
+        resource: {
+          id: "rec-1",
+          visibility: "public",
+          ownerEmail: "owner@example.com",
+          status: "ready",
+          videoUrl: "/api/video/rec-1",
+          durationMs: 3000,
+          mediaUpdatedAt: "source-version",
+          editsJson,
+        },
+      });
+      const result = await action.run({ recordingId: "rec-1" });
+      expect(result.recording.durationMs).toBe(role === "viewer" ? 2000 : 3000);
+      expect(result.recording.mediaUpdatedAt).toBe(
+        role === "viewer" ? "new" : "source-version",
+      );
+      expect(result.recording.editsJson).toBe(
+        role === "viewer" ? "{}" : editsJson,
+      );
+      expect(JSON.stringify(result)).not.toContain("kept.mp4");
+    },
+  );
   it("returns the counted-view total for the recording", async () => {
     mockCountRecordingViews.mockResolvedValue(9);
 
@@ -484,6 +566,7 @@ describe("get-recording-player-data view count", () => {
         password: null,
         expiresAt: null,
         imageUrl: "https://cdn.example.com/burned.png",
+        mediaUpdatedAt: "burned-version",
         editsJson: JSON.stringify({
           burnInProgress: {
             staleUrls: ["https://cdn.example.com/original.png"],
@@ -503,6 +586,7 @@ describe("get-recording-player-data view count", () => {
 
     const result = await action.run({ recordingId: "rec-1" });
 
+    expect(result.recording.mediaUpdatedAt).toBe("burned-version");
     expect(JSON.stringify(result)).not.toContain("original.png");
   });
 
@@ -563,6 +647,11 @@ describe("get-recording-player-data view count", () => {
           expiresAt: null,
           status: "ready",
           chaptersJson: "[]",
+          enableDownloads: true,
+          editsJson: JSON.stringify({
+            trims: [{ startMs: 1000, endMs: 2000, excluded: true }],
+          }),
+          filmstripUrl: "/original.jpg",
         },
       });
       let transcriptRead = false;
@@ -592,6 +681,11 @@ describe("get-recording-player-data view count", () => {
 
       const result = await action.run({ recordingId: "rec-1" });
 
+      expect(result.recording.enableDownloads).toBe(listed);
+      expect(result.recording.filmstripUrl).toBe(
+        listed ? "/original.jpg" : null,
+      );
+      expect(result.transcript?.fullText).toBe(listed ? "Imported words." : "");
       if (listed) {
         expect(result.transcript?.versions).toEqual(versions);
         expect(mockListTranscriptVersions).toHaveBeenCalledWith(
@@ -1003,5 +1097,85 @@ describe("get-recording-player-data for agents reading a YouTube clip", () => {
     expect(result).not.toHaveProperty("media");
     expect(result.comments[0]).toMatchObject({ content: "", attachments });
     expect(result.comments[0]).not.toHaveProperty("transcriptContext");
+  });
+
+  it("runs post-access player metadata queries in parallel instead of sequentially", async () => {
+    mockResolveAccess.mockResolvedValue({
+      role: "owner",
+      resource: {
+        id: "rec-parallel",
+        ownerEmail: "owner@example.com",
+        visibility: "private",
+        password: null,
+        expiresAt: null,
+        status: "ready",
+        enableComments: true,
+        chaptersJson: "[]",
+        sourceAppName: null,
+        sourceWindowTitle: null,
+        videoUrl: "https://storage.example.com/rec-parallel.webm",
+      },
+    });
+
+    let resolveTranscript!: (rows: unknown[]) => void;
+    let queriesStartedBeforeTranscriptSettled = 0;
+    let transcriptSettled = false;
+    let selectIndex = 0;
+
+    mockPlayerQuery.build = () => {
+      const idx = selectIndex++;
+      type MockSelectChain = {
+        from: () => MockSelectChain;
+        where: () => MockSelectChain;
+        orderBy: () => Promise<unknown[]>;
+        limit: () => Promise<unknown[]>;
+      };
+      const q: MockSelectChain = {
+        from: () => q,
+        where: () => q,
+        orderBy: () => {
+          if (!transcriptSettled) queriesStartedBeforeTranscriptSettled++;
+          return Promise.resolve([]);
+        },
+        limit: () => {
+          if (idx === 0) {
+            return new Promise<unknown[]>((resolve) => {
+              resolveTranscript = (rows) => {
+                transcriptSettled = true;
+                resolve(rows);
+              };
+            });
+          }
+          if (!transcriptSettled) queriesStartedBeforeTranscriptSettled++;
+          return Promise.resolve([]);
+        },
+      };
+      return q;
+    };
+
+    const runPromise = action.run({ recordingId: "rec-parallel" });
+    await vi.waitFor(() => {
+      expect(resolveTranscript).toBeDefined();
+      expect(queriesStartedBeforeTranscriptSettled).toBeGreaterThanOrEqual(4);
+    });
+    resolveTranscript([]);
+
+    const result = await runPromise;
+    expect(result.recording.videoUrl).toBe("/api/video/rec-1");
+  });
+
+  it("blocks unauthorized private clip access before running metadata queries or resolving video URL", async () => {
+    mockResolveAccess.mockResolvedValue(null);
+    mockPlayerQuery.build = () => {
+      throw new Error(
+        "should not query recording tables when access is denied",
+      );
+    };
+
+    await expect(
+      action.run({ recordingId: "rec-private-denied" }),
+    ).rejects.toThrow("No access to recording rec-private-denied");
+    expect(mockResolvePlayerVideoUrl).not.toHaveBeenCalled();
+    expect(mockComments).not.toHaveBeenCalled();
   });
 });

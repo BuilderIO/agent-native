@@ -17,13 +17,9 @@ import {
   appsDomainCutoverPreviewQuery,
   useAppsDomainCutover,
 } from "../apps-domain-cutover";
-import {
-  isDocsPath,
-  docsSlugFromPathname,
-  sitePathForLocale,
-} from "../docs-locale";
+import { isDocsPath, sitePathForLocale } from "../docs-locale";
 import MobileDocsNav from "../MobileDocsNav";
-import { benchmarkIndex } from "../store-site/benchmark-pages";
+import { benchmarkIndex } from "../store-site/benchmark-index";
 import {
   useStorePath,
   useDesktopDownloadPath,
@@ -173,7 +169,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
   );
   const docs = {
     label: t("header.docs"),
-    href: storePath(storeSite ? "/docs/desktop" : "/docs"),
+    href: localizedPath("/docs"),
     analyticsEvent: "nav_docs_click",
   };
   const navLinks: (typeof apps & {
@@ -206,11 +202,6 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
         ]
       : [docs, apps, ...(appsCutover ? [download] : [])]),
   ];
-  const slug = docsSlugFromPathname(location.pathname);
-  const showFrameworkMenu =
-    isDocsPath(location.pathname) &&
-    !(storeSite && (slug === "desktop" || slug === "mods"));
-
   const searchLabel = t("search.dialogLabel");
 
   return (
@@ -220,7 +211,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           <div className="flex items-center gap-[var(--spacing-8)]">
             <LogoContextMenu brandHref={localizedPath("/brand")}>
               <Link
-                data-an-prefetch="render"
+                data-an-prefetch="intent"
                 to={storePath("/")}
                 aria-label="Agent-Native"
                 className="flex text-[var(--b-text-primary)]"
@@ -316,7 +307,7 @@ export function SiteHeader({ starCount }: SiteHeaderProps) {
           </Suspense>
         )}
       </header>
-      {showFrameworkMenu ? <MobileDocsNav /> : null}
+      {isDocsPath(location.pathname) ? <MobileDocsNav /> : null}
     </div>
   );
 }

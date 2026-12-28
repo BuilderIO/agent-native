@@ -1,0 +1,772 @@
+{
+  "units": {
+    "alt:pitch:lead": {
+      "h": "56b930cfa80d",
+      "t": "如果您离开 Pitch，还能**发给客户一个链接，并查看谁打开了演示文稿**吗？"
+    },
+    "alt:pitch:overview": {
+      "h": "2715cdfa8eb9",
+      "t": "**DeckCraft 适合需要继续处理现有 PowerPoint 演示文稿的人。** Open Slide 适合已经使用 AI 编程代理，并希望将演示文稿作为文件保存在自己设备上的人。"
+    },
+    "alt:pitch:orig.intro": {
+      "h": "06bc005f1ca2",
+      "t": "Pitch 是一款在线演示文稿应用，**适合向投资者、客户和合作伙伴发送演示文稿的团队**。"
+    },
+    "alt:pitch:orig.slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Pitch for Mac 里一张 NASA 星系幻灯片，左侧有缩略图，幻灯片周围有几个工具。"
+    },
+    "alt:pitch:orig.slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "Pitch 里选中星系幻灯片的标题，上方有一小条文字工具栏。"
+    },
+    "alt:pitch:orig.rev.intro": {
+      "h": "307ae7018b5f",
+      "t": "Pitch 打开就是看起来已经设计好的模板，所以团队把时间花在填内容上，然后发出一个链接。"
+    },
+    "alt:pitch:orig.rev.good[0]": {
+      "h": "e8e03c252547",
+      "t": "**很难做出难看的幻灯片。** 一人喜欢现成的幻灯片、图表和表格能把他们引向正确的选择，避开坏选择。"
+    },
+    "alt:pitch:orig.rev.good[1]": {
+      "h": "8b93108b4f23",
+      "t": "**一人能给所有人定好样子。** 字体和颜色定一次，其余团队成员不用重新设计就能写。"
+    },
+    "alt:pitch:orig.rev.good[2]": {
+      "h": "f2489a453800",
+      "t": "**你能知道发出之后发生了什么。** Team 套餐及以上会显示访问次数和人们在每张幻灯片上停留的时间，所以跟进时你知道要提哪一页。"
+    },
+    "alt:pitch:orig.rev.bad[0]": {
+      "h": "6eb56b9fa880",
+      "t": "**一有两个人价格就跳一档。** Plus 只覆盖一人。如果两个人需要 PowerPoint 导出或自己的字体，那就是 Team，美国价格每月每人 $19，年付。"
+    },
+    "alt:pitch:orig.rev.bad[1]": {
+      "h": "315501c27928",
+      "t": "**你的手机用来看，不用来做。** 你能评论、改备注、播放演示文稿，但不能创建或编辑幻灯片。"
+    },
+    "alt:pitch:orig.rev.q[0].text": {
+      "h": "63dfbe022b47",
+      "t": "Pitch 正是我需要的：一套预定义的幻灯片、图表、表格，不让我这种人做出坏的演示决定"
+    },
+    "alt:pitch:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:pitch:orig.rev.q[1].text": {
+      "h": "9557551a2ff2",
+      "t": "在 Pitch 中，您可以通过一个按钮创建链接，与任何外部人员分享。"
+    },
+    "alt:pitch:orig.rev.q[1].source": {
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
+    },
+    "alt:pitch:orig.rev.link": {
+      "h": "87fbe1620b49",
+      "t": "访问 Pitch"
+    },
+    "alt:pitch:orig.rev.qa[0].q": {
+      "h": "b1d615a80587",
+      "t": "离开时我能把演示文稿从 Pitch 里带走吗？"
+    },
+    "alt:pitch:orig.rev.qa[0].a": {
+      "h": "762a0bfd3c2b",
+      "t": "**可以，但每次只能导出一个。** 所有套餐都支持导出 PDF，免费套餐导出的文件会带有小水印。\n\n导出 PowerPoint 需要付费套餐。动画会消失，上传的视频会变成静态图片。"
+    },
+    "alt:pitch:orig.rev.qa[0].sources[0]": {
+      "h": "e5e40c55ae95",
+      "t": "Pitch 关于 PDF 导出"
+    },
+    "alt:pitch:orig.rev.qa[0].sources[1]": {
+      "h": "474e44d79d78",
+      "t": "Pitch 关于 PowerPoint 导出"
+    },
+    "alt:pitch:orig.rev.qa[1].q": {
+      "h": "203402c46e90",
+      "t": "我能在手机上编辑 Pitch 演示文稿吗？"
+    },
+    "alt:pitch:orig.rev.qa[1].a": {
+      "h": "6570d7a16a81",
+      "t": "**不能，不能在手机应用里。** 它是用来评论、改演讲者备注和播放演示文稿的。"
+    },
+    "alt:pitch:orig.rev.qa[1].sources[0]": {
+      "h": "2e1d1dae8e41",
+      "t": "Pitch 关于手机应用"
+    },
+    "alt:pitch:orig.rev.qa[2].q": {
+      "h": "778175a339cc",
+      "t": "我的 PowerPoint 演示文稿能干净利落地导入 Pitch 吗？"
+    },
+    "alt:pitch:orig.rev.qa[2].a": {
+      "h": "8b6f5384ef20",
+      "t": "**即使在宽屏演示文稿里图片也可能丢失。** Pitch 从我们的 NASA 封面里删掉了望远镜照片，还把背景从黑色改成了奶油色。Pitch 还警告，动画和嵌入视频不会带过去。"
+    },
+    "alt:pitch:orig.rev.qa[2].sources[0]": {
+      "h": "87704a6dc0f3",
+      "t": "Pitch 关于导入"
+    },
+    "alt:pitch:app:deckcraft.intro": {
+      "h": "2f4008edc8e8",
+      "t": "DeckCraft 是一款可免费使用的编辑器，适合处理现有 PowerPoint 演示文稿。Get 安装的版本**无法使用电脑上的字体**，因此请仔细检查公司模板。"
+    },
+    "alt:pitch:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "DeckCraft 里一张 NASA 幻灯片上选中了一个文本框。"
+    },
+    "alt:pitch:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft 打开了一份旅行幻灯片，左侧有缩略图，中间是标题页。"
+    },
+    "alt:pitch:app:deckcraft.rev.good[0]": {
+      "h": "22c692b399f9",
+      "t": "**PowerPoint 用户可以立刻上手。** 点标题就能在幻灯片上编辑，不删幻灯片也能隐藏它，还能在演示文稿里留评论，和 PowerPoint 里一样。"
+    },
+    "alt:pitch:app:deckcraft.rev.good[1]": {
+      "h": "b1a5fc91b313",
+      "t": "**PowerPoint 文件不要钱。** DeckCraft 免费打开和保存 PPTX 文件，Pitch 的 PowerPoint 导出则需要付费套餐。"
+    },
+    "alt:pitch:app:deckcraft.rev.good[2]": {
+      "h": "f1607df6e68c",
+      "t": "**没有账户，也没有内置 AI。** 桌面应用在你自己的电脑上工作，想要 AI 智能体可以接入。"
+    },
+    "alt:pitch:app:deckcraft.rev.bad[0]": {
+      "h": "e9851250f79b",
+      "t": "**你不会知道谁读了你的演示文稿。** 没有托管链接，所以你只能发文件或 PDF。这是你从 Pitch 那里放弃的最大一样东西。"
+    },
+    "alt:pitch:app:deckcraft.rev.bad[1]": {
+      "h": "9ef82807889c",
+      "t": "**队友得轮流用那个文件。** DeckCraft 还没有实时编辑，不过制作者正在做。"
+    },
+    "alt:pitch:app:deckcraft.rev.bad[2]": {
+      "h": "12ac8f978ae8",
+      "t": "**它是 alpha 软件，有人报告共享屏幕时能看到私人笔记。**"
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].text": {
+      "h": "a4e787752aaf",
+      "t": "DeckCraft 让制作演示文稿变得特别简单，我会用它来解释事情的运作方式。它比 Google Slides 好用得多，我也确实更喜欢它。"
+    },
+    "alt:pitch:app:deckcraft.rev.q[0].source": {
+      "h": "37daae627b58",
+      "t": "How-To Geek，2026"
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].text": {
+      "h": "c7f7d2c68726",
+      "t": "而且它打开 pptx 文件的效果好得多……"
+    },
+    "alt:pitch:app:deckcraft.rev.q[1].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News，2026，比较 DeckCraft、LibreOffice 和 OnlyOffice"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].q": {
+      "h": "e5bf055aff2a",
+      "t": "DeckCraft 能打开我在 Pitch 里做的演示文稿吗？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].a": {
+      "h": "2055d962fca1",
+      "t": "**先在 Pitch 里把它导出成 PowerPoint 文件，再打开。** 我们还没试从 Pitch 导出的演示文稿，所以检查副本之前请保留原件。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "474e44d79d78",
+      "t": "Pitch 关于 PowerPoint 导出"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 的文档"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].q": {
+      "h": "6e6b84e7c6b7",
+      "t": "没有 DeckCraft 的人能看我的演示文稿吗？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].a": {
+      "h": "e5f1933260f3",
+      "t": "**发 PDF 或 PowerPoint 文件。** DeckCraft 没法把演示文稿发布成网页。Open Slide 可以，如果你想自己托管。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCraft 的文档"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[1].sources[1]": {
+      "h": "0f6a096e17e0",
+      "t": "DeckCraft 的 HTML 导出请求"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].q": {
+      "h": "88378a7d69cf",
+      "t": "Claude 或 ChatGPT 能在 DeckCraft 里做演示文稿吗？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].a": {
+      "h": "6fe6cacc8709",
+      "t": "**你可以连接外部编程代理。**DeckCraft 没有内置助手，但 DeckCraft 表示，代理可以通过 MCP 连接操作所有按钮。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "68ffa80d5725",
+      "t": "DeckCraft 关于智能体、CLI 和 MCP"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].q": {
+      "h": "1429b6e233ef",
+      "t": "我演讲时演讲者备注出现在哪里？"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].a": {
+      "h": "23e24feddf60",
+      "t": "**在单独的演讲者窗口里。** 它可能不在你自己的屏幕上打开，所以共享任何东西之前先看看它在哪里。"
+    },
+    "alt:pitch:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "1d6fe63af28a",
+      "t": "DeckCraft 关于演讲者视图"
+    },
+    "alt:pitch:app:openslide.intro": {
+      "h": "82db73c6f049",
+      "t": "Open Slide 免费，适合制作新演示文稿。您可以在 Agent-Native 中手动编辑，也可以**使用终端版本生成 AI 初稿**。"
+    },
+    "alt:pitch:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide 里一份虚构的 Product Launch Brief 演示文稿。点第二张打开 traction 幻灯片，再点第一张回到封面。"
+    },
+    "alt:pitch:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide 里一份虚构的 Product Launch Brief 演示文稿。点第二张打开 traction 幻灯片，再点第一张回到封面。"
+    },
+    "alt:pitch:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide 里内置的 Product Launch Brief 示例演示文稿。打开 Notes 栏显示第 1 张的演讲者备注，在末尾加上 Ship Feb 18.，去掉那次添加，再关闭 Notes 面板。"
+    },
+    "alt:pitch:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide 里内置的 Product Launch Brief 示例演示文稿。打开 Notes 栏显示第 1 张的演讲者备注，在末尾加上 Ship Feb 18.，去掉那次添加，再关闭 Notes 面板。"
+    },
+    "alt:pitch:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "Open Slide 里我们的 Coast walk 幻灯片标题上钉了一条说 Add the meeting point 的评论"
+    },
+    "alt:pitch:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:pitch:app:openslide.rev.intro": {
+      "h": "81f355500693",
+      "t": "**Open Slide 适合制作新演示文稿和自定义设计。** 您可以在 Agent-Native 中手动编辑，也可以使用终端版本，通过 Claude Code 或 Codex 起草幻灯片。"
+    },
+    "alt:pitch:app:openslide.rev.good[0]": {
+      "h": "920a85a8398f",
+      "t": "**你的演示文稿以文件的形式归你所有。** 终端版把它存成一个文件夹，所以你能留住早期草稿，并把喜欢的那份发到自己网站上。"
+    },
+    "alt:pitch:app:openslide.rev.good[1]": {
+      "h": "310e9975be2b",
+      "t": "**您可以一次性交付一份修改清单。**在终端版本中，您可以把备注固定到需要修改的幻灯片上，让您的智能体一次性处理这些修改。"
+    },
+    "alt:pitch:app:openslide.rev.good[2]": {
+      "h": "e484e4972566",
+      "t": "**没有东西藏在付费墙后面。** Google Fonts、视频、无水印 PDF 和 PowerPoint 导出都包含，不过两位用户报告 PowerPoint 导出会丢动画，另一人说表格很难编辑。"
+    },
+    "alt:pitch:app:openslide.rev.bad[0]": {
+      "h": "bd677445ebc0",
+      "t": "**老演讲得重搭。** 我们在 Open Slide 里没找到 PowerPoint 导入器，所以哪怕把 Pitch 演示文稿导出成 PowerPoint 也进不来。"
+    },
+    "alt:pitch:app:openslide.rev.bad[1]": {
+      "h": "cfb0d73f4a4e",
+      "t": "**访问跟踪要靠你自己。** 我们没法确认有这种功能。如果你把幻灯片发到自己网站上，可以加上自己的分析工具。"
+    },
+    "alt:pitch:app:openslide.rev.bad[2]": {
+      "h": "1b0333df23e8",
+      "t": "**团队审阅很笨拙。** 一位自托管版用户觉得很难分清每条评论是谁留的。"
+    },
+    "alt:pitch:app:openslide.rev.bad[3]": {
+      "h": "bf794bb21524",
+      "t": "**没有工具会替你检查布局。**如果没有浏览器工具，终端版中的编程代理可能会让文字超出幻灯片边缘而没有察觉；Pitch 的模板则能降低这种情况发生的可能。"
+    },
+    "alt:pitch:app:openslide.rev.q[0].text": {
+      "h": "0a7b1ee5b419",
+      "t": "多个人在同一个自托管 Open Slide 实例上审一份演示文稿时，很难分清每条评论是谁留的。"
+    },
+    "alt:pitch:app:openslide.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:pitch:app:openslide.rev.q[1].text": {
+      "h": "7351ae623c03",
+      "t": "当前导出视觉上还行，就是生成 .pptx 后表格很难编辑……"
+    },
+    "alt:pitch:app:openslide.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].q": {
+      "h": "b656a6c0e930",
+      "t": "我能把 Open Slide 演示文稿发给没有它的人吗？"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].a": {
+      "h": "9d6714d68583",
+      "t": "**可以，发 PDF、PowerPoint 文件或链接。** 要链接的话，你得自己把演示文稿放到网页托管上，比如 Netlify 或 Vercel。这比 Pitch 里复制一个链接多花些功夫。"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[0]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide 关于导出"
+    },
+    "alt:pitch:app:openslide.rev.qa[0].sources[1]": {
+      "h": "de839a95f23e",
+      "t": "Open Slide 的变更列表"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].q": {
+      "h": "e63dcaa81467",
+      "t": "我能保住品牌的样式吗？"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].a": {
+      "h": "96174aef94ed",
+      "t": "**为下一份演示文稿保存主题。**在终端版本中，您可以添加徽标，并为整份演示文稿选择字体和颜色。您的智能体下次可以重复使用这些设置。"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 的文档"
+    },
+    "alt:pitch:app:openslide.rev.qa[1].sources[1]": {
+      "h": "09dc7e22a6cb",
+      "t": "Open Slide 关于主题"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].q": {
+      "h": "017394ee1fb4",
+      "t": "用 Open Slide 得为 AI 付费吗？"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].a": {
+      "h": "b65e4a79fb39",
+      "t": "**看你的智能体。** Open Slide 本身免费，不用 AI 也能手动编辑演示文稿。要让它帮你做幻灯片，终端版会用你已经有的 Claude Code 或 Codex 登录。"
+    },
+    "alt:pitch:app:openslide.rev.qa[2].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slide 的文档"
+    },
+    "alt:pitch:compat.heading": {
+      "h": "b42a53a4b05a",
+      "t": "你的 Pitch 演示文稿能打开吗？"
+    },
+    "alt:pitch:compat.body": {
+      "h": "62212e2040a0",
+      "t": "**从 Pitch 导出的 PowerPoint 会丢失动画，并把上传的视频变成静态图片。** 导出需要付费计划。\n\nDeckCraft 能打开 PowerPoint 文件，但我们还没试过 Pitch 导出的文件。Open Slide 无法导入导出的演示文稿。"
+    },
+    "alt:pitch:compat.evidence": {
+      "h": "474e44d79d78",
+      "t": "Pitch 关于 PowerPoint 导出"
+    },
+    "alt:pitch:compat.table.takeaway": {
+      "h": "b3b93130db1f",
+      "t": "将旧的 Pitch 演示文稿导出为 PowerPoint，再导入 DeckCraft；**确认无误之前，请保留 Pitch 中的原件**。"
+    },
+    "alt:pitch:compat.table.caption": {
+      "h": "f2a4a83ff6e4",
+      "t": "Pitch 本身只能导入宽屏 PPTX 文件，而且部分内容可能丢失：我们的 NASA 封面丢了望远镜图片，黑色背景变成了奶油色。"
+    },
+    "alt:pitch:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "PowerPoint 文件 (.pptx)"
+    },
+    "alt:pitch:compat.table.col[1]": {
+      "h": "9bed929e81bf",
+      "t": "导出的 Pitch 演示文稿到 PowerPoint"
+    },
+    "alt:pitch:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期结果"
+    },
+    "alt:pitch:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "19 份通过了 12 份"
+    },
+    "alt:pitch:compat.table.row[0].c[1]": {
+      "h": "938e12a6eafa",
+      "t": "需要 Pitch 付费套餐"
+    },
+    "alt:pitch:compat.table.row[0].c[2]": {
+      "h": "360a38d759d6",
+      "t": "19 个 PowerPoint 文件中，**有 12 个在 DeckCraft 中以及返回 PowerPoint 后显示正常**，我们的修改也保留了。Pitch 仅在付费套餐中支持导出 PowerPoint（免费套餐导出带 Pitch 标识的 PDF），我们没有试过其导出文件。"
+    },
+    "alt:pitch:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "没有办法"
+    },
+    "alt:pitch:compat.table.row[1].c[1]": {
+      "h": "2c7cd0d9c0e1",
+      "t": "没有找到导入器"
+    },
+    "alt:pitch:compat.table.row[1].c[2]": {
+      "h": "2f8491919779",
+      "t": "我们在 Open Slide 中**没有找到 PowerPoint 导入器**，因此需要做好重新制作这些演示文稿的准备。"
+    },
+    "alt:pitch:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "t": "星系图片：NASA 和 STScI"
+    },
+    "orig:pitch:plans": {
+      "h": "63b1b6346615",
+      "t": "Pitch **最多支持五人免费使用**，演示文稿数量不限。Plus 每月 $13，适用于一人。Team 每人每月 $19，Business 每人每月 $25。所有套餐均按年付费。详细查看跟踪功能从 Team 套餐开始提供。各国价格有所不同，价格信息于 December 2026 核实。"
+    },
+    "orig:pitch:guideLink": {
+      "h": "826448302e6b",
+      "t": "比较 Pitch 的替代产品"
+    },
+    "orig:pitch:win.alt": {
+      "h": "5c09954e6c08",
+      "t": "Pitch for Mac 中打开的 NASA 星系幻灯片，左侧显示缩略图"
+    },
+    "orig:pitch:slides[0].alt": {
+      "h": "90200b6bdbc8",
+      "t": "Pitch for Mac 中的 NASA 星系幻灯片，左侧显示缩略图，幻灯片周围有一些工具。"
+    },
+    "orig:pitch:slides[1].alt": {
+      "h": "50f1735f64b7",
+      "t": "在 Pitch 中选中的星系幻灯片标题，上方有一个小型文本工具栏。"
+    },
+    "orig:pitch:ch[0].fit": {
+      "h": "0ffcd621d33d",
+      "t": "适合与任何人免费实时编辑"
+    },
+    "orig:pitch:ch[1].fit": {
+      "h": "fed1d41c6886",
+      "t": "适合喜欢用 Markdown 编写幻灯片的开发者"
+    },
+    "orig:pitch:ch[2].fit": {
+      "h": "42f8dbcb7451",
+      "t": "适合在 Mac、iPhone 或 iPad 上制作精致演讲"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.heading": {
+      "h": "060957a9c78b",
+      "t": "我的标题还放得下吗？"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.body": {
+      "h": "a6299492bed5",
+      "t": "**以完整尺寸检查较长的标题。**DeckCraft for Mac 使用已安装的字体，不过有用户报告阿拉伯文字体遇到问题。\n\nDeckCraft 提示，网页版编辑器可能会用方框代替阿拉伯语或希伯来语字母。"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.img[0].alt": {
+      "h": "225bb2a7c88c",
+      "t": "DeckCraft 中以缩略图网格显示的 NASA 演示文稿"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[0]": {
+      "h": "ca7ded8ee3ac",
+      "t": "NASA 和 STScI"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[2]": {
+      "h": "c7fec40cffde",
+      "t": "无法识别的字体"
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:pitch:st:deckcraft-fonts-in-deckcraft.credit[4]": {
+      "h": "f2c8e4b7f48d",
+      "t": "DeckCraft 的网页版字体和语言支持"
+    },
+    "cmp:pitch:gridIntro": {
+      "h": "8e929c999fb0",
+      "t": "**Pitch 支持多人同时编辑一份演示文稿。** DeckCraft 可以打开现有 PowerPoint 文件，Open Slide 则可以让您在自己的网站上发布新演示文稿。"
+    },
+    "cmp:pitch:takeaway": {
+      "h": "5be68370a52e",
+      "t": "**需要实时编辑，或查看客户看过哪些幻灯片时，请继续使用 Pitch。**详细跟踪功能需要 Team 或更高方案；DeckCraft 不跟踪访问情况，我们也无法确认 Open Slide 是否支持这一点。\n\n**想免费编辑和发送 PowerPoint 文件，就选择 DeckCraft**；如果想用编程代理起草新演示文稿并发布到自己的网站，就**选择 Open Slide**。\n\n如果你最关心价格，可以先试试 Pitch 的免费方案。"
+    },
+    "cmp:pitch:method": {
+      "h": "4d78a96e0455",
+      "t": "DeckCraft 的图片展示的是 Mac 应用，而 Get 会安装网页版编辑器。Open Slide 的图片展示的是我们的 Agent-Native 版本。\n\n我们没有找到将 PowerPoint 文件导入 Open Slide 的方法，因此它的兼容性评分为零。\n\n排除年度回顾内容，并确认 7 月和 9 月都没有发布后，Pitch 的开发评分从 A 降到了 B。\n\n我们将一份公开的 NASA PowerPoint 演示文稿导入 Pitch for Mac 2.158.0，并查看了封面和一张照片幻灯片。我们没有测试从 Pitch 导出的文件。Pitch 可以导出 PowerPoint 文件。我们在 Open Slide 的 2.6.0 源代码中没有找到 PowerPoint 导入功能。Open Slide 的其他功能信息来自其文档和 2.6.0 源代码。Pitch 的功能、限制和价格信息来自其帮助中心和定价页面。我们没有评估 AI 代理在这些应用中编写的幻灯片。DeckCraft 的功能信息来自其文档、0.20.0 版本代码，以及一项尚未完成的实时编辑功能变更。我们用其网页版测试了 19 个公开发布的 PowerPoint 文件，这些文件用于我们的 PowerPoint 指南：其中 12 个通过了检查，我们分别在 DeckCraft 网页版和 PowerPoint 中查看了示例幻灯片。我们还没有试过从 Pitch 导出的演示文稿。\n\n我们引用了 Hacker News、GitHub、Figma Forum 和 How-To Geek 上的评论。漏洞报告和支持请求不计入评分。\n\n速度测试使用的第 1 到第 31 张幻灯片来自 NASA 关于罗曼望远镜的公开演示文稿。我们更换图片后重复了两次，因此演示文稿共有 93 张幻灯片。新增图片中没有重复文件。在新增幻灯片中的 12 张上，左侧菜单里的文字显示为镜像。这是我们更换图片的方式导致的。三个应用中的显示都一样，并非任何一个应用的问题。每轮使用的新增图片文件都不同。计时前，每款应用都先在不计时的情况下完成了全部三项任务，然后又进行了一轮练习。之前只用 31 张幻灯片进行的测试未能给出评分，因此我们改用更大的演示文稿。"
+    },
+    "cmp:pitch:row:live-editing.note": {
+      "h": "6b847f021a11",
+      "t": "用 Open Slide 时你们共享文件，像开发者那样。用 DeckCraft 时轮流用那个文件。"
+    },
+    "cmp:pitch:row:slide-comments.note": {
+      "h": "7779c5022e06",
+      "t": "Open Slide 把评论和演示文稿一起存，如果你是通过终端装的，你的智能体就能照着处理。DeckCraft 把评论包含在演示文稿里。"
+    },
+    "cmp:pitch:row:themes.note": {
+      "h": "7910e5538919",
+      "t": "Pitch 和 DeckCraft 用主题或幻灯片样式让整个演示文稿统一外观，设定颜色和字体。在 Open Slide 终端版里，命名一个主题，智能体会全稿用它的字体和颜色。"
+    },
+    "cmp:pitch:row:share-link.note": {
+      "h": "9670a76e5440",
+      "t": "Pitch 的免费套餐包含基本共享链接。有些链接会要求电子邮箱或通行码。DeckCraft 导出文件。Open Slide 终端版能搭一个你自己托管的网站。"
+    },
+    "cmp:pitch:row:speaker-view.note": {
+      "h": "46f2a1151efb",
+      "t": "Open Slide 显示带演讲者备注的演讲者视图。DeckCraft 在单独窗口打开演讲者视图。开始之前把它拖到右侧屏幕。"
+    },
+    "cmp:pitch:row:powerpoint-import.note": {
+      "h": "1240ed3ff7ba",
+      "t": "Pitch 只导入宽屏 PPTX 文件，而且部分内容可能丢失。我们的 NASA 封面保留了徽标和标题，但大的望远镜图片丢失了，黑色背景也变成了奶油色。我们在 Open Slide 的源代码中没有找到 PowerPoint 导入功能。DeckCraft 可以打开和保存 PPTX 文件。"
+    },
+    "cmp:pitch:row:tables-and-charts.note": {
+      "h": "5e8b4b09b3b2",
+      "t": "Pitch 可以添加可编辑表格，也可以添加可编辑图表并手动输入数据。DeckCraft 可以插入表格和图表，但编辑图表数据的功能有限。Open Slide 没有添加表格或图表的按钮，不过您或编程代理可以在幻灯片代码中编写它们。"
+    },
+    "cmp:pitch:row:pdf-export.note": {
+      "h": "ff01cf7efc45",
+      "t": "Pitch 免费套餐带水印。Open Slide 没法从 Safari 导出 PDF。DeckCraft 能导出带可选中文字的 PDF 幻灯片、备注页和讲义。"
+    },
+    "cmp:pitch:row:powerpoint-export.note": {
+      "h": "f8b015b47dcc",
+      "t": "Pitch 需要付费套餐，所以确认 Plus 是否包含。Open Slide 的发布说明说文字可编辑，但两位用户报告会丢动画。DeckCraft 免费保存 PPTX 文件。"
+    },
+    "cmp:pitch:row:viewer-analytics.note": {
+      "h": "93244aa34449",
+      "t": "Pitch 在 Team 及以上包含详细跟踪。用 DeckCraft 你发的是文件，所以没法告诉你谁打开了。我们没法确认 Open Slide 有访问跟踪。"
+    },
+    "cmp:pitch:row:skip-slides.note": {
+      "h": "44e478cd64a7",
+      "t": "Pitch 内置了这个功能。Open Slide 自己做不到。Skip slides 模组能加上，但只在 Agent-Native 版本里。DeckCraft 能不删除就隐藏一张幻灯片。"
+    },
+    "cmp:pitch:row:slide-transitions.note": {
+      "h": "5ab097ef0b4b",
+      "t": "Pitch 把匹配对象的转场叫 Continuity。Open Slide 能让共享元素变形。有些效果在 DeckCraft 里看起来不同，所以把重要的那些先排练一遍。"
+    },
+    "cmp:pitch:row:own-website.note": {
+      "h": "8cdb5704bf13",
+      "t": "Open Slide 能搭一个小网站，你能放到任何网页托管上。Pitch 把演示文稿留在自家服务上，不过 Team 和 Business 的链接能用你自己的网页地址。DeckCraft 没法把演示文稿发布成网站。已经有人提过想要这个了。"
+    },
+    "cmp:pitch:row:own-agent.note": {
+      "h": "2af71395d310",
+      "t": "Pitch 在每个套餐上都允许，不用它的 AI 额度。Open Slide 能配合 Claude Code、Codex 和类似智能体。DeckCraft 能在接入后配合支持 MCP 的 AI 智能体。"
+    },
+    "cmp:pitch:fb[0].love": {
+      "h": "56a19c0cace0",
+      "t": "人们喜欢 Pitch 的 **好看的模板、顺畅的团队合作和简单的链接**。"
+    },
+    "cmp:pitch:fb[0].miss": {
+      "h": "0d526770d345",
+      "t": "**更容易用的形状工具。** 一人想从画布上的形状直接用箭头连起两个形状。"
+    },
+    "cmp:pitch:fb[0].q[0].text": {
+      "h": "b633f6f4e638",
+      "t": "进入 Pitch 时默认就是漂亮的幻灯片，做起来很有趣，因为它让你很容易把幻灯片做漂亮。"
+    },
+    "cmp:pitch:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:pitch:fb[0].q[1].text": {
+      "h": "7af9dadfb82e",
+      "t": "pitch.com 改变了我们做协作演示的方式，从 CEO 到实习生都因为易用而真的很受欢迎"
+    },
+    "cmp:pitch:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:pitch:fb[0].q[2].text": {
+      "h": "9557551a2ff2",
+      "t": "在 Pitch 里，从一个按钮你就能创建一个链接，分享给任何外部方。"
+    },
+    "cmp:pitch:fb[0].q[2].source": {
+      "h": "1eab1b91b07f",
+      "t": "Figma Forum, 2025"
+    },
+    "cmp:pitch:fb[0].q[3].text": {
+      "h": "3a29f2d438a2",
+      "t": "从画布上的形状出发，用箭头/线连接两个形状应该可以做到"
+    },
+    "cmp:pitch:fb[0].q[3].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:pitch:fb[1].love": {
+      "h": "868cd5cf466c",
+      "t": "开发者称赞 **Open Slide 的 PDF 导出**和它背后的想法。"
+    },
+    "cmp:pitch:fb[1].miss": {
+      "h": "f232e83422dd",
+      "t": "两人报告**动画去 PowerPoint 的路上丢了**，另一人说表格在那里很难编辑。我们引用的报告来自 Open Slide 的公开问题列表，人们在出问题时去那里。"
+    },
+    "cmp:pitch:fb[1].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "你好，谢谢你们这个很棒的幻灯片框架。"
+    },
+    "cmp:pitch:fb[1].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:pitch:fb[1].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "open-slide 的 PDF 导出器在这些方面真的很不错"
+    },
+    "cmp:pitch:fb[1].q[1].source": {
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026，字体和阴影相关"
+    },
+    "cmp:pitch:fb[1].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "当前导出视觉上还行，就是生成 .pptx 后表格很难编辑"
+    },
+    "cmp:pitch:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:pitch:fb[2].love": {
+      "h": "78335dcdc0c0",
+      "t": "一位粉丝喜欢 **DeckCraft 处理 PowerPoint 文件的方式**，在配置普通的笔记本上也能跑。"
+    },
+    "cmp:pitch:fb[2].miss": {
+      "h": "c171427715df",
+      "t": "人们报告**放映时出问题**，从转场卡顿到备注出现在共享屏幕上。这些大多来自 DeckCraft 的公开问题列表，人们在出问题时去那里。"
+    },
+    "cmp:pitch:fb[2].q[0].text": {
+      "h": "a4e787752aaf",
+      "t": "DeckCraft 让制作演示文稿变得特别简单，我会用它来解释事情的运作方式。它比 Google Slides 好用得多，我也确实更喜欢它。"
+    },
+    "cmp:pitch:fb[2].q[0].source": {
+      "h": "37daae627b58",
+      "t": "How-To Geek，2026"
+    },
+    "cmp:pitch:fb[2].q[1].text": {
+      "h": "dd504ca20d23",
+      "t": "我经常要在性能较弱的笔记本电脑上做 PowerPoint 演示，可以说 DeckCraft 的运行效果比 LibreOffice 好得多。"
+    },
+    "cmp:pitch:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "cmp:pitch:fb[2].q[2].text": {
+      "h": "a754251aa254",
+      "t": "感谢你们开发 DeckCraft，也感谢你们把 CLI 做得这么容易编写脚本。"
+    },
+    "cmp:pitch:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:pitch:trial.summary": {
+      "h": "9ef526f59efd",
+      "t": "**Open Slide 导出大演示文稿为 PDF 快得多，Pitch 替换图片最慢。** 三款打开演示文稿都很快。Pitch 几乎立刻就显示每张新图片，哪怕幻灯片之后还会变化好几秒。DeckCraft 的等级只涵盖它的网页版。"
+    },
+    "cmp:pitch:trial.method": {
+      "h": "1e27600906c3",
+      "t": "2026年12月26日 · 我们在一台配有 M4 芯片、10 核、16 GB 内存的 Mac mini 上测试，系统是 macOS 26.6.2，Chrome 是 159.0.8154.113。我们用网页版 Pitch（免费计划）、从终端安装的 Open Slide 2.6.0 版，以及 DeckCraft 网页版 0.20.0。Pitch 通过互联网工作，所以它的计时取决于连接。另两款在同一台 Mac 上的小型服务器运行。应用们轮流进行了三轮。Pitch 的打开时间有波动，所以它又跑了第 4 轮和第 5 轮。Open Slide 和 DeckCraft 是在之后跑的，那时我们已经知道了前面的时间，也不是和 Pitch 轮流。五轮都计数。只算前三轮，等级也一样。演示文稿是 NASA 公开的 31 页罗马空间望远镜演示，外加两套同样幻灯片的版本，图片做了镜像或裁剪。我们把内容量加到三倍，让测试比日常短演示更重。Pitch 和 DeckCraft 拿到的是一个大约 51 MB 的 PowerPoint 文件，我们事先把它导入过 Pitch。Open Slide 打不开 PowerPoint 文件，所以我们用相同的幻灯片、图片和文字在它自己的格式里重建了演示文稿。打开的终点是第 1 页或你能看到的旁边预览里最后一次可见变化。我们没有等全部 93 个预览。在 Pitch 和 Open Slide 里，计时从在刚加载的演示文稿列表里点开演示文稿开始。在 DeckCraft 里，计时从在已经运行的编辑器里选定文件开始，这可能对它有利。图片方面，我们替换了第 1、3、10、11、15、19、23 和 27 页上各一张。新图片是放大的 NASA 图片并加了噪点，每张至多 4.6 MB。我们把八次等待加起来，每次从选定文件到幻灯片停止变化。Pitch 显示每张新图片的过程是先清晰、再变软、再变清晰，我们的时间以最后那次变化结束。如果我们改在第一张完整图片出现时停，Pitch 的八次等待加起来大约是 1.4 秒而不是 28，三款的等级仍不变。Open Slide 的保存时间算在内，直到它显示“Saved”。Pitch 自己保存，不显示何时保存，所以它的结果里没有保存时间。DeckCraft 导出编辑后的演示文稿时不保存。对于 PDF，我们用编辑后的演示文稿，从最后一次点击导出开始计时，直到成品文件进了“下载”文件夹。Pitch 在它自己的服务器上生成 PDF，所以它的时间包括下载。我们选了它高质量的 PDF。免费计划会在 93 页之后加一页它自己的。Open Slide 用 Chrome 自己的打印功能，我们的测试浏览器在没有显示打印窗口的情况下保存了文件，你在那里也会点击“保存”。PDF 大小差别很大：Open Slide 大约 73 MB，Pitch 307 MB，DeckCraft 414 MB。在看某一轮计时之前，脚本把每个打开的演示文稿和替换过的图片的最后一张图、以及每个 PDF，都和我们自己画的幻灯片图做了比较。全部正确。在幻灯片间移动和打开菜单不算在计时里。我们等待确认幻灯片停止变化的 3 秒也不算。我们的计时器可能会漏掉淡入淡出最后微弱的一步，约每张图片 17 ms。我们自己的检查最多用了十个处理器核心中的一个核的 12%，用 Pitch 时比其他两款略多。一个以大约每秒四次记录的日志显示，没有其他程序挡在浏览器前面。它可能会漏掉更短的情况。一个事先计划好的检查会让 Open Slide 得到 C；我们把它排除在外，因为它扣掉的时间比某些等待持续的时间还长。"
+    },
+    "cmp:pitch:trial.gn[Open Slide]": {
+      "h": "448191751049",
+      "t": "严格一点算，接近 C。"
+    },
+    "cmp:pitch:trial.gn[DeckCraft]": {
+      "h": "f4e736eb0b20",
+      "t": "DeckCraft 的 D 分数接近 C。如果计时器在打开时以及 Open Slide 每次更换图片时都提前 57 ms 停止，而在 DeckCraft 中不提前停止，DeckCraft 就会得到 C。"
+    },
+    "cmp:pitch:trial.gn[Pitch]": {
+      "h": "e5bcb97e3f9d",
+      "t": "Pitch 通过互联网工作，所以它的计时取决于你的连接。只算到第一张完整图片，Pitch 仍然会得到 D。"
+    },
+    "cmp:pitch:qa[0][0]": {
+      "h": "1ebe3189b85a",
+      "t": "有 Pitch 的免费替代应用吗？"
+    },
+    "cmp:pitch:qa[0][1]": {
+      "h": "205a5c50a7fe",
+      "t": "**两个替代方案都免费且开源。** Pitch 也有免费套餐，但导出的 PDF 会带水印，而且无法导出 PowerPoint 文件。"
+    },
+    "cmp:pitch:qa[0][2]": {
+      "h": "58959ad513b1",
+      "t": "Pitch 的套餐"
+    },
+    "cmp:pitch:qa[1][0]": {
+      "h": "78a3b534373c",
+      "t": "两款免费应用中，有哪款能显示谁看了我的演示文稿？"
+    },
+    "cmp:pitch:qa[1][1]": {
+      "h": "7f7c4884997a",
+      "t": "**DeckCraft 不能，因为你发的是文件。** 我们没法确认 Open Slide 有访问跟踪。你可以把它的幻灯片发到自己网站上，再加上自己的分析工具。"
+    },
+    "cmp:pitch:qa[1][2]": {
+      "h": "9852b5280dc7",
+      "t": "Pitch 的跟踪如何运作"
+    },
+    "cmp:pitch:qa[2][0]": {
+      "h": "c8a50ee14be2",
+      "t": "我能把 Pitch 演示文稿搬到免费应用吗？"
+    },
+    "cmp:pitch:qa[2][1]": {
+      "h": "0c433218d2b9",
+      "t": "**请保留你的 Pitch 原稿。** 付费计划可以导出 PowerPoint 文件，但我们还没试过在 DeckCraft 中打开 Pitch 导出文件。Open Slide 无法导入它。"
+    },
+    "cmp:pitch:qa[2][2]": {
+      "h": "eda24d0c7020",
+      "t": "从 Pitch 导出"
+    },
+    "cmp:pitch:qa[3][0]": {
+      "h": "bdc633b68dd5",
+      "t": "两款免费应用我需要会写代码吗？"
+    },
+    "cmp:pitch:qa[3][1]": {
+      "h": "b2c83ff90ec9",
+      "t": "**不需要。** 两款应用都支持手动编辑，DeckCraft 的外部代理也是可选的。\n\n要在 Open Slide 中生成 AI 初稿，您需要 Node.js，并通过 3 条终端命令安装和启动编辑器。在 Agent-Native 中，您可以从示例演示文稿开始手动编辑。"
+    },
+    "cmp:pitch:qa[3][2]": {
+      "h": "6f7b291941a3",
+      "t": "如何开始用 Open Slide"
+    },
+    "cmp:pitch:qa[4][0]": {
+      "h": "06b30dd25c88",
+      "t": "多个人能一起在一份免费演示文稿上工作吗？"
+    },
+    "cmp:pitch:qa[4][1]": {
+      "h": "a7f175f543e8",
+      "t": "**两款都不能同时。** 在 DeckCraft 里传文件，或者像开发者那样共享 Open Slide 的文件。你们不能一起在同一张幻灯片上输入。"
+    },
+    "cmp:pitch:qa[4][2]": {
+      "h": "cf2bf2d7232f",
+      "t": "GitHub 上的 Open Slide"
+    },
+    "cmp:pitch:link[0]": {
+      "h": "508171b7da0d",
+      "t": "Pitch：编辑图表数据"
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.s": {
+      "h": "d5e8c8bf4cdc",
+      "t": "19 份文件的结果清晰。"
+    },
+    "gr:alternatives/pitch:DeckCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未评分"
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.s": {
+      "h": "356de4bff5ad",
+      "t": "我们没法测这个，因为测试需要的 PowerPoint 导出是付费 Pitch 套餐的一部分。"
+    },
+    "gr:alternatives/pitch:Pitch:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "还无法测试"
+    },
+    "alt:pitch:app:deckcraft.rev.q[2].text": {
+      "h": "3bcb447be743",
+      "t": "转场看起来会卡顿、延迟，不如预期流畅。"
+    },
+    "alt:pitch:app:deckcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "cmp:pitch:fb[2].q[3].text": {
+      "h": "e1524ecf4c3e",
+      "t": "我在演示时使用演讲者模式，只共享显示幻灯片的屏幕，但共享画面里也会显示演讲者备注窗口……"
+    },
+    "cmp:pitch:fb[2].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "cmp:pitch:add[0].scope": {
+      "h": "fc6aea1e1a41",
+      "t": "四项任务各测三轮 · Mac · 2026 年 12 月 27 日"
+    },
+    "cmp:pitch:add[0].metric": {
+      "h": "5587f9b17cbd",
+      "t": "编辑一份 465 张幻灯片的演示文稿"
+    },
+    "cmp:pitch:add[0].summary": {
+      "h": "02af0c6fac37",
+      "t": "**在有 465 张幻灯片时，DeckCraft 在每项任务上都比 Pitch 快，只有一项例外：打开演示文稿。** 复制全部幻灯片，DeckCraft 用了 0.4 秒，Pitch 用了 2.2 秒。撤销这个操作，DeckCraft 用了 0.3 秒，Pitch 用了 2.2 秒。"
+    },
+    "cmp:pitch:add[0].method": {
+      "h": "b0c9eefa0ea8",
+      "t": "2026 年 12 月 27 日 · 我们在两款应用里用了同一份 465 张幻灯片的 PowerPoint 文件。它把我们的 93 张幻灯片演示文稿重复了五次，大小是 51.5 MB。两款应用都运行在 Mac 上的 Chrome 159.0.8154.113 里，这台 Mac 装有 M4 芯片、16 GB 内存，运行的是 macOS 26.6.2。\n\n打开这一步，两款应用做的事情并不一样。Pitch 打开的是我们已经在线导入过的演示文稿，DeckCraft web 0.20.0 打开的是 Mac 上的文件，DeckCraft 本身也运行在这台 Mac 上。Pitch 的耗时包含它的服务器和我们的网络连接。\n\n计时开始前，我们先在两款应用里都选中了全部幻灯片。在 Pitch 里，我们用一个快捷键复制它们；在 DeckCraft 里，我们用的是复制和粘贴。每次计时都在幻灯片和幻灯片列表的最后一处变化完成后结束。复制和撤销之后，我们都核对了幻灯片数量。\n\n每项任务我们取三轮的中位耗时。因为我们的脚本里一次等待混进了 Pitch 前几轮的耗时，我们重新测了打开和跳转。Pitch 打开和撤销的耗时波动都超过了 15%，DeckCraft 跳转和复制的耗时波动也超过了 15%，所以我们又跑了第四轮来核对。把第四轮算进去，字母评级不变。我们没有跑第五轮，因为第五轮改不了结果。"
+    },
+    "cmp:pitch:add[0].gn[Pitch]": {
+      "h": "b372414ae0cb",
+      "t": "Pitch 打开演示文稿最快，不过它打开的是已经导入好的那份。另外三项任务，它用时都更久。"
+    },
+    "cmp:pitch:add[0].gn[DeckCraft]": {
+      "h": "aafdc33f0bbc",
+      "t": "DeckCraft 的网页版在这里得了 A，在 93 张幻灯片那份演示文稿上却得了 D。那个测试测的是不同的任务，包括替换图片和导出 PDF。表格里显示的是那个测试的评级。"
+    }
+  }
+}

@@ -1,6 +1,9 @@
 import type { AgentError, AgentEvent } from "@agent-native/agentkit/protocol";
 
-import { isRequestedStopAbortReason } from "../../agent/abort-reasons.js";
+import {
+  EXECUTION_LEASE_LOST_ERROR,
+  isRequestedStopAbortReason,
+} from "../../agent/abort-reasons.js";
 import {
   isTimeLimitStop,
   type AutoContinueRefusalCode,
@@ -418,8 +421,12 @@ function interruptedOrFailed(
     outcome: interrupted ? "interrupted" : "failed",
     error: {
       code,
-      message: interrupted ? RUN_INTERRUPTED_MESSAGE : RUN_FAILED_MESSAGE,
-      retryable: interrupted,
+      ...(code === EXECUTION_LEASE_LOST_ERROR.code
+        ? EXECUTION_LEASE_LOST_ERROR
+        : {
+            message: interrupted ? RUN_INTERRUPTED_MESSAGE : RUN_FAILED_MESSAGE,
+            retryable: interrupted,
+          }),
       details: { runId, terminalReason: code },
     },
   };

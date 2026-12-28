@@ -5,6 +5,7 @@
  * every other workspace alongside starves that request until it times out.
  *
  *   node scripts/ci-build-workspaces.ts --full
+ *   node scripts/ci-build-workspaces.ts --full --include-community-templates
  *   CI_WORKSPACE_FILTERS='["...{packages/core}..."]' node scripts/ci-build-workspaces.ts
  */
 import { execFileSync, spawnSync } from "node:child_process";
@@ -33,12 +34,16 @@ export function parseWorkspaceFilters(raw: string | undefined): string[] {
   return parsed;
 }
 
+const COMMUNITY_TEMPLATES_EXCLUSION = "!./community-templates/**";
+
 /**
  * The pnpm argument lists for each pass. A full build keeps `pnpm build`'s
  * fail-fast behavior; an affected build keeps going so every failure shows.
  */
 export function buildPasses(input: {
   full: boolean;
+  /** A full build skips ./community-templates/** unless this is set. */
+  includeCommunityTemplates?: boolean;
   filters: readonly string[];
   prerenderPackages: readonly string[];
   /**
@@ -53,8 +58,8 @@ export function buildPasses(input: {
   const excluded = [input.rootPackage, ...input.prerenderPackages].flatMap(
     (name) => ["--filter", `!${name}`],
   );
-  if (input.full) {
-    excluded.push("--filter", "!./community-templates/**");
+  if (input.full && !input.includeCommunityTemplates) {
+    excluded.push("--filter", COMMUNITY_TEMPLATES_EXCLUSION);
   }
   const passes = [["-r", ...mode, ...selection, ...excluded, "run", "build"]];
   if (input.prerenderPackages.length) {
@@ -151,6 +156,12 @@ export function parseShard(
 
 function main(): void {
   const full = process.argv.includes("--full");
+  const includeCommunityTemplates = process.argv.includes(
+    "--include-community-templates",
+  );
+  const fullFilters = includeCommunityTemplates
+    ? []
+    : [COMMUNITY_TEMPLATES_EXCLUSION];
   let filters = full
     ? []
     : parseWorkspaceFilters(process.env.CI_WORKSPACE_FILTERS);
@@ -159,7 +170,7 @@ function main(): void {
   const skipDocs = process.env.CI_SKIP_DOCS === "true";
   if (shard) {
     const mine = shardNames(
-      listWorkspaces(full ? ["!./community-templates/**"] : filters)
+      listWorkspaces(full ? fullFilters : filters)
         .map((pkg) => pkg.name)
         .filter((name): name is string => !!name && name !== rootPackage)
         .filter((name) => !skipDocs || name !== SOLO_SHARD_PACKAGE),
@@ -171,11 +182,12 @@ function main(): void {
     filters = mine.map((name) => `${name}...`);
   }
   const prerenderPackages = selectedPrerenderPackages(
-    full && !shard ? ["!./community-templates/**"] : filters,
+    full && !shard ? fullFilters : filters,
   );
   let failed = false;
   for (const args of buildPasses({
     full,
+    includeCommunityTemplates,
     filters,
     prerenderPackages,
     rootPackage,

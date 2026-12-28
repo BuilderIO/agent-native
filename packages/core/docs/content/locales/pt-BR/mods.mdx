@@ -1,0 +1,60 @@
+---
+title: "Personalize um aplicativo com mods"
+description: "Encontre um mod que mude a aparência ou o funcionamento de um aplicativo, remova-o depois ou descreva sua própria alteração a um agente de IA."
+search: "mods"
+---
+
+# Personalize um aplicativo com mods {#customize-an-app-with-mods}
+
+Um mod muda a aparência ou o funcionamento de um aplicativo. [Explore os mods](/apps/mods/) ou peça a um agente de IA que crie um.
+
+## Instale um mod {#install-a-mod}
+
+1. [Baixe o aplicativo](/docs/desktop#local-apps-from-the-store).
+2. Abra **Apps e mods → Mods** e pesquise o seu aplicativo.
+3. Clique em **Get** em um mod e conecte uma conta de IA se for solicitado.
+
+![A aba Mods com mods para o Excalidraw, cada um com um botão Get.](/screenshots/desktop-mods.webp)
+
+Quando **Get** mudar para **Manage**, abra o aplicativo em **My Apps**. Por exemplo, o **Code window** desenha código destacado em uma tela do Excalidraw.
+
+<Video
+  src="/store-preview/mods/excalidraw-code-window.mp4"
+  alt="Uma janela de código é adicionada a um quadro do Excalidraw sobre uma viagem pelo litoral do Oregon."
+  autoplay
+  loop
+/>
+
+Para desfazer ou remover um mod, abra **Apps & Mods → Installed** e escolha **Manage** ao lado dele.
+
+![A aba Installed com o menu Manage de um mod aberto, mostrando Undo last change e Uninstall mod.](/screenshots/desktop-manage-mod.webp)
+
+## Crie seu próprio mod {#make-your-own-mod}
+
+Escolha **Make a mod**, selecione um aplicativo e descreva a alteração. Por exemplo, “Adicione um botão ao lado do nível de zoom que volte a tela de desenho a 100%.”
+
+![Uma mudança digitada no chat ao lado de um quadro do Excalidraw.](/screenshots/desktop-make-mod.webp)
+
+Ao terminar, você verá o novo botão no aplicativo.
+
+![Excalidraw com um novo botão para redefinir o zoom ao lado do nível de zoom.](/screenshots/desktop-make-mod-result.webp)
+
+Para voltar, escolha **App options → History → Restore** em uma versão anterior. Isso também desfaz as alterações posteriores.
+
+## Salve uma alteração do seu próprio app {#your-own-app}
+
+Funciona com apps que você cria, mesmo que não estejam em Apps e mods. Você precisa do código no Git, conectado ao GitHub, de um agente de programação e das [skills de mods](/docs/skills#skills). Peça uma alteração ao agente, teste e depois diga:
+
+```text
+Use an-mod to save that change as a mod called count-words.
+```
+
+Depois você pode pedir que ele adicione o mod a outra cópia ou o remova. Os comandos estão em [Criar e publicar mods](/docs/mod-cli-publish/) e [Gerenciar apps e mods](/docs/mod-cli-manage/).
+
+## Use um frontend personalizado {#custom-frontend}
+
+Você pode carregar sua própria versão das telas do app desktop. Conexões, configurações e agentes em execução continuam.
+
+Escolha **View → Use Custom Frontend…** (no Windows e no Linux, pressione **Alt** para ver o menu) e selecione uma pasta ou o endereço de um servidor. Para voltar, escolha **View → Restore Bundled Frontend**.
+
+Use uma versão de alguém em quem você confia. Ela pode fazer o que você faz no app.

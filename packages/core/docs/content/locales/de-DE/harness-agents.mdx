@@ -1,29 +1,30 @@
 ---
 title: "Harness-Agenten"
-description: "Führen Sie Claude Code, Codex, Pi und andere vollständige Codierungssysteme als eingebettete Agenten in Agent-Native aus, mit eigener Schleife, Sandbox, nativen Tools und wiederaufnehmbaren, von SQL unterstützten Sitzungen."
-search: "Harness Agents AgentHarness ai-sdk HarnessAgent Claude Code Codex Pi Cursor Mastra eingebetteter Codierungsagent discoverAgentHarness startAgentHarnessRun fortsetzbare Sitzungs-Sandbox-Host-Tools"
+description: "Führen Sie Claude Code, Codex, Pi und andere vollständige Coding-Harnesses als eingebettete Agenten in Agent-Native aus, mit eigener Schleife, Sandbox, nativen Tools und fortsetzbaren, in SQL gespeicherten Sitzungen."
+search: "Harness-Agenten Harness Agents AgentHarness ai-sdk HarnessAgent Claude Code Codex Pi Cursor Mastra eingebetteter Coding-Agent resolveAgentHarness startAgentHarnessRun fortsetzbare Sitzung Sandbox Host-Tools"
 ---
 
 # Harness-Agenten
 
-> **Für wen ist das gedacht:** Host-Autoren, die eine vollständige Coding-Laufzeit verkabeln (Claude-Code,
-> Codex, Pi) als Agent in Agent-Native ein. Eine App erstellen? Beginnen Sie mit
+> **Für wen ist das gedacht:** Host-Autoren, die eine vollständige Coding-Laufzeit (Claude Code,
+> Codex, Pi) als Agenten in Agent-Native einbinden. Sie erstellen eine App? Beginnen Sie mit
 > [Creating Templates](/docs/creating-templates).
 
-Ein Harness-Agent ist eine vollständige Agentenlaufzeit – Claude-Code, Codex, Pi und ähnliches –
-das über eine eigene Schleife, einen eigenen Arbeitsbereich, native Dateitools, einen eigenen Sitzungsstatus und eine eigene Komprimierung verfügt
-Genehmigungsmodell und Sandbox-Verhalten. Agent-Native führt diese über den
-**`AgentHarness`** Substrat in `@agent-native/core/agent/harness`, streamt ihre
-Ereignisse in das normale Transkript und behält ihre native Sitzung als Thread bei
-kann pausieren und fortsetzen.
+Ein Harness ist die Software, die einen Agenten ausführt. Ein Harness-Agent ist eine
+vollständige Agentenlaufzeit – Claude Code, Codex, Pi und ähnliche – mit eigener Schleife,
+eigenem Arbeitsbereich, nativen Dateitools, eigenem Sitzungszustand, eigener Komprimierung,
+eigenem Genehmigungsmodell und eigenem Sandbox-Verhalten. Agent-Native führt sie über das
+**`AgentHarness`**-Substrat in `@agent-native/core/agent/harness` aus, streamt ihre
+Ereignisse in das normale Transkript und speichert ihre native Sitzung, sodass ein Thread
+pausieren und fortgesetzt werden kann.
 
-Dies unterscheidet sich vom integrierten Chat-Agenten und vom Mitbringen Ihres eigenen Chats
-Laufzeit. Der integrierte Agent und `AgentEngine` sind für einen Modell-Roundtrip
-unter `runAgentLoop`. Ein Kabelbaum ist kein `AgentEngine`-Anbieter – er betreibt seinen
-Eigene End-to-End-Schleife, daher fährt Agent-Native sie als Sitzung und nicht als einzelne
-Modellaufruf.
+Das unterscheidet sich vom integrierten Chat-Agenten und vom Einbinden einer eigenen
+Chat-Laufzeit. Der integrierte Agent und `AgentEngine` sind für einen einzelnen
+Modell-Roundtrip unterhalb von `runAgentLoop` gedacht. Ein Harness ist kein
+`AgentEngine`-Anbieter – er führt seine eigene Schleife von Anfang bis Ende aus. Deshalb
+steuert Agent-Native ihn als Sitzung und nicht als einzelnen Modellaufruf.
 
-<Diagram id="doc-block-q2hd5a" title={"Ein Geschirr besitzt seine Schlaufe; Agent-Native steuert die Sitzung"} summary={"Das AgentHarness-Substrat creates/resumes der nativen Sitzung, streamt seine Ereignisse in das normale Transkript und behält zwischen den Runden den resumeState in SQL bei."}>
+<Diagram id="doc-block-q2hd5a" title={"Ein Harness führt seine eigene Schleife aus; Agent-Native steuert die Sitzung"} summary={"Das AgentHarness-Substrat erstellt die native Sitzung oder setzt sie fort, streamt ihre Ereignisse in das normale Transkript und speichert resumeState zwischen den Runden in SQL."}>
 
 ```html
 <div class="diagram-harness">
@@ -71,54 +72,55 @@ Modellaufruf.
 
 </Diagram>
 
-## Welches Codierungsdokument möchte ich? {#which-doc}
+## Welche Coding-Dokumentation brauche ich? {#which-doc}
 
-| Sie möchten…                                                                       | Verwenden                                    |
+| Sie möchten…                                                                       | Verwenden Sie                                |
 | ---------------------------------------------------------------------------------- | -------------------------------------------- |
-| Führen Sie Claude Code / Codex / Pi **als Agent** mit eigener Schleife + Tools aus | **Harness-Agenten** (diese Seite)            |
-| Rendern Sie einen **Codierungsarbeitsbereich UI** im Claude-Code/Codex-Stil        | [Agent-Native Code UI](/docs/code-agents-ui) |
-| Tausch das Backend, das das **`run-code`-Tool** des Agenten ausführt               | [Adapters](/docs/sandbox-adapters)           |
-| Verpacken Sie ein CLI-Tool (`gh`, `ffmpeg`), damit der Agent anrufen kann          | [Adapters](/docs/sandbox-adapters)           |
+| Claude Code / Codex / Pi **als Agenten** ausführen, mit eigener Schleife und Tools | **Harness-Agenten** (diese Seite)            |
+| Eine **Coding-Arbeitsoberfläche** im Stil von Claude Code/Codex anzeigen           | [Agent-Native Code UI](/docs/code-agents-ui) |
+| Das Backend austauschen, das das **`run-code`-Tool** des Agenten ausführt          | [Adapters](/docs/sandbox-adapters)           |
+| Ein CLI-Tool (`gh`, `ffmpeg`) so verpacken, dass der Agent es aufrufen kann        | [Adapters](/docs/sandbox-adapters)           |
 
-Angrenzende Oberflächen: Platzieren Sie einen Agenten, den Sie an anderer Stelle erstellt haben, hinter dem Chat von Agent-Native
-UI mit [`AgentChatRuntime`](/docs/native-chat-ui#byo-agent-runtimes); lass ein
-externer MCP-Hostaufruf in Ihre App über [External Agents](/docs/external-agents);
-Spawn-Hintergrund/Subagent läuft mit [Custom Agents & Teams](/docs/agent-teams).
+Verwandte Schnittstellen: Einen Agenten, den Sie anderswo gebaut haben, setzen Sie mit
+[`AgentChatRuntime`](/docs/native-chat-ui#byo-agent-runtimes) hinter die Chat-Oberfläche von
+Agent-Native; über [External Agents](/docs/external-agents) lassen Sie einen externen
+MCP-Host Ihre App aufrufen; Hintergrund- und Subagenten-Ausführungen starten Sie mit
+[Custom Agents & Teams](/docs/agent-teams).
 
-## Eingebaute Gurte {#built-in}
+## Integrierte Harnesses {#built-in}
 
-`registerBuiltinAgentHarnesses()` registriert drei Adapter, die von der AI SDK unterstützt werden
-`HarnessAgent`:
+`registerBuiltinAgentHarnesses()` registriert drei Adapter auf Basis des
+`HarnessAgent` aus dem AI SDK:
 
 | Name                         | Laufzeit    | Sandbox | Genehmigungen |
 | ---------------------------- | ----------- | ------- | ------------- |
-| `ai-sdk-harness:claude-code` | Claude-Code | Ja      | Ja            |
-| `ai-sdk-harness:codex`       | Codex       | Ja      | nein          |
-| `ai-sdk-harness:pi`          | Pi          | nein    | Ja            |
+| `ai-sdk-harness:claude-code` | Claude Code | ja      | ja            |
+| `ai-sdk-harness:codex`       | Codex       | ja      | nein          |
+| `ai-sdk-harness:pi`          | Pi          | nein    | ja            |
 
-Ihre Laufzeitpakete sind **optionale Peer-Abhängigkeiten** und werden träge geladen, also ein
-Apps, die niemals ein Geschirr verwenden, zahlen nicht dafür. Jeder Adapter trägt eine
-`installPackage`-Hinweis (zum Beispiel „@ai-sdk/harness@latest“
-@ai-sdk/harness-codex@latest`); `resolveAgentHarness`löst eine klare Installation aus
-Fehler, wenn die Pakete fehlen, und`isAgentHarnessPackageInstalled(entry)`
-ermöglicht es Ihnen, zuerst zu prüfen.
+Ihre Laufzeitpakete sind **optionale Peer-Abhängigkeiten** und werden erst bei Bedarf
+geladen, sodass eine App, die nie einen Harness verwendet, auch keinen Aufwand dafür hat.
+Jeder Adapter enthält einen `installPackage`-Hinweis (zum Beispiel
+`@ai-sdk/harness@latest @ai-sdk/harness-codex@latest`); `resolveAgentHarness` löst einen
+klaren Installationsfehler aus, wenn die Pakete fehlen, und mit
+`isAgentHarnessPackageInstalled(entry)` können Sie das vorher prüfen.
 
-`registerBuiltinAgentHarnesses()` registriert auch die [ACP](#acp)-Kabelbäume
+`registerBuiltinAgentHarnesses()` registriert auch die [ACP](#acp)-Harnesses
 (`acp`, `acp:gemini`, `acp:claude-code`).
 
 ## ACP-Agenten {#acp}
 
-Agent-Native kann als [ACP](https://agentclientprotocol.com) (Agent Client) fungieren
-Protokoll) **Client** und steuern Sie einen lokalen Codierungsagenten – Gemini CLI, Claude Code,
-oder ein beliebiger ACP-kompatibler Agent – über dasselbe Substrat. Der Agent wird als
-lokaler Unterprozess, der durch Zeilenumbrüche getrennte JSON-RPC über stdio spricht; Editor von ACP
-↔ Agentenmodell hat genau diese Form.
+Agent-Native kann als [ACP](https://agentclientprotocol.com)-**Client** (Agent Client
+Protocol) auftreten und einen lokalen Coding-Agenten – Gemini CLI, Claude Code oder einen
+beliebigen anderen ACP-kompatiblen Agenten – über dasselbe Substrat steuern. Der Agent läuft
+als lokaler Unterprozess, der über stdio durch Zeilenumbrüche getrenntes JSON-RPC spricht;
+genau diese Form hat das Editor-↔-Agent-Modell von ACP.
 
-Dieser Adapter ist auf **lokale Codierung** ausgelegt. Der untergeordnete Prozess erbt die
-übergeordnete Umgebung, sodass der Agent alle lokalen CLI-Anmeldungen wiederverwendet, über die er bereits verfügt
-(zum Beispiel `gemini`- oder `claude`-Authentifizierung im Home-Verzeichnis des Benutzers). Es ist kein
-gehosteter oder Sandbox-Transport, und es handelt sich nicht um einen Chat/A2A-Transport – für diese
-siehe [Agent Surfaces](/docs/agent-surfaces).
+Dieser Adapter ist auf **lokales Coding** beschränkt. Der Kindprozess erbt die Umgebung des
+Elternprozesses, sodass der Agent die lokale CLI-Anmeldung wiederverwendet, die er bereits
+hat (zum Beispiel die `gemini`- oder `claude`-Anmeldung im Home-Verzeichnis des Benutzers).
+Er ist kein gehosteter oder in einer Sandbox laufender Transport und auch kein
+Chat-/A2A-Transport – dafür siehe [Agent Surfaces](/docs/agent-surfaces).
 
 | Name              | Standardbefehl                                        | Fortsetzbar\* |
 | ----------------- | ----------------------------------------------------- | ------------- |
@@ -126,8 +128,8 @@ siehe [Agent Surfaces](/docs/agent-surfaces).
 | `acp:gemini`      | `npx -y @google/gemini-cli --experimental-acp`        | Ja            |
 | `acp:claude-code` | `npx -y @zed-industries/claude-code-acp`              | Ja            |
 
-\*Resume funktioniert, wenn der Agent die `loadSession`-Fähigkeit ankündigt und
-wird andernfalls zu einer neuen Sitzung degradiert.
+\*Das Fortsetzen funktioniert, wenn der Agent die Fähigkeit `loadSession` meldet;
+andernfalls wird stattdessen eine neue Sitzung begonnen.
 
 ```ts
 import {
@@ -147,20 +149,21 @@ const custom = resolveAgentHarness("acp", {
 });
 ```
 
-Der Protokolltransport (`@zed-industries/agent-client-protocol`) ist optional
-Abhängigkeit wird träge über den `installPackage`-Hinweis geladen, genau wie die KI SDK
-Geschirr. Die Agent-Binärdatei selbst (`@google/gemini-cli`,
-`@zed-industries/claude-code-acp`, …) ist ein separater externer CLI; die Voreinstellungen
-Starten Sie es über `npx` und der Befehl/die Argumente bleiben überschreibbar, da Agent ACP
-Eintrittsflaggen entwickeln sich noch weiter.
+Der Protokolltransport (`@zed-industries/agent-client-protocol`) ist eine optionale
+Abhängigkeit, die wie bei den AI-SDK-Harnesses über den `installPackage`-Hinweis erst bei
+Bedarf geladen wird. Das Programm des Agenten selbst (`@google/gemini-cli`,
+`@zed-industries/claude-code-acp`, …) ist eine separate, externe CLI; die Voreinstellungen
+starten sie über `npx`, und Befehl und Argumente bleiben überschreibbar, weil sich die
+ACP-Startoptionen der Agenten noch ändern.
 
-`permissionMode` wird mithilfe des Tool-Aufrufs auf ACP `session/request_permission` abgebildet
-Art der Agent-Berichte: Lesevorgänge werden immer ausgeführt, Bearbeitungen werden unter `allow-edits` ausgeführt und
-alles riskante Eingabeaufforderungen, es sei denn `allow-all`. Genehmigungen werden wie gewohnt angezeigt
-`approval-request`-Ereignisse. Der Adapter bedient `fs/read_text_file` und
-`fs/write_text_file` für den Sitzungsarbeitsbereich (verweigert entkommene Pfade
-it) und Schreibvorgänge geben `file-change`-Ereignisse aus; Terminalmethoden werden nicht angekündigt,
-daher verwendet der Agent seine eigene Shell.
+`permissionMode` wird anhand der vom Agenten gemeldeten Art des Toolaufrufs auf ACP
+`session/request_permission` abgebildet: Lesevorgänge laufen immer, Bearbeitungen laufen
+unter `allow-edits`, und bei allem Riskanten wird nachgefragt, außer bei `allow-all`.
+Genehmigungen erscheinen als die normalen `approval-request`-Ereignisse. Der Adapter
+bedient `fs/read_text_file` und `fs/write_text_file` innerhalb des Arbeitsbereichs der
+Sitzung (Pfade, die daraus hinausführen, lehnt er ab), und Schreibvorgänge lösen
+`file-change`-Ereignisse aus; Terminalmethoden werden nicht angeboten, daher verwendet der
+Agent seine eigene Shell.
 
 ## Codex-Authentifizierung: Code UI vs. Harness-Adapter {#codex-auth}
 
@@ -181,7 +184,7 @@ Der integrierte Adapter `ai-sdk-harness:codex` unterstützt nur
 Codex-Laufzeit ist. Lassen Sie `permissionMode` weg, um diesen Standard zu
 verwenden; `allow-reads` und `allow-edits` werden für diesen Adapter abgelehnt.
 
-## Registrieren und lösen {#register-resolve}
+## Registrieren und auflösen {#register-resolve}
 
 ```ts
 import {
@@ -193,23 +196,23 @@ registerBuiltinAgentHarnesses();
 const adapter = resolveAgentHarness("ai-sdk-harness:codex");
 ```
 
-`resolveAgentHarness(name, config?)` gibt einen `AgentHarnessAdapter` zurück. Die
-optionales `config` wird an die Adapterfabrik weitergeleitet – für die AI SDK-Adapter
-das ist `AiSdkHarnessAdapterOptions` (`label`, `description`,
-`permissionMode`, `harnessOptions` und `agentOptions`). Verwenden Sie `listAgentHarnesses()`, um aufzulisten, wofür registriert ist
-ein Pflücker.
+`resolveAgentHarness(name, config?)` gibt einen `AgentHarnessAdapter` zurück. Das optionale
+`config` wird an die Adapter-Factory weitergegeben – bei den AI-SDK-Adaptern entspricht es
+`AiSdkHarnessAdapterOptions` (`label`, `description`, `permissionMode`, `harnessOptions` und
+`agentOptions`). Mit `listAgentHarnesses()` listen Sie für ein Auswahlmenü auf, was
+registriert ist.
 
 Für integrierte Harnesses mit Sandbox übergeben Sie beim Registrieren einen
 Sandbox-Provider über `agentOptions.sandbox`. Der Provider muss `resumeSession`
 für die Rehydrierung nach einem Prozessneustart implementieren; eine vom Aufrufer
 bereitgestellte `sandbox`-Sitzung gilt nur für die initiale Erstellung.
 
-## Führe eine Runde aus {#run-a-turn}
+## Eine Runde ausführen {#run-a-turn}
 
-`startAgentHarnessRun` überbrückt eine Harness-Sitzung in den gemeinsam genutzten Run-Manager
-Lebenszyklus. Es erstellt (oder verwendet) die native Sitzung, behält sie bei und streamt die
-turn, übersetzt jedes Harness-Ereignis in Transkriptereignisse und trennt das
-Wiederaufnahmestatus, wenn die Runde abgeschlossen ist.
+`startAgentHarnessRun` bindet eine Harness-Sitzung in den gemeinsamen Lebenszyklus des
+Run-Managers ein. Es erstellt die native Sitzung (oder verwendet eine vorhandene), speichert
+sie, streamt die Runde, übersetzt jedes Harness-Ereignis in Transkriptereignisse und löst
+den fortsetzbaren Zustand heraus, wenn die Runde abgeschlossen ist.
 
 ```ts
 import { startAgentHarnessRun } from "@agent-native/core/agent/harness";
@@ -232,19 +235,19 @@ const run = startAgentHarnessRun({
 });
 ```
 
-`startAgentHarnessRun` gibt den `ActiveRun` vom Run-Manager zurück, also der Zug
-wird in den vorhandenen Laufrouten, Transkripten und Stornierungen angezeigt, genau wie
-jede andere Agentenausführung. Übergeben Sie ein bereits erstelltes `session` anstelle von `createSession`
+`startAgentHarnessRun` gibt den `ActiveRun` des Run-Managers zurück, sodass die Runde wie jede
+andere Agentenausführung über die vorhandenen Ausführungsrouten, das Transkript und den
+Abbruch verfügbar ist. Übergeben Sie eine bereits erstellte `session` statt `createSession`,
 um eine Sitzung fortzusetzen, die Sie im Speicher halten.
 
-## Sitzungen und Lebenslauf {#sessions}
+## Sitzungen und Fortsetzen {#sessions}
 
-Ein Harness besitzt einen langlebigen nativen Sitzungsstatus. Agent-Native behält es in SQL
-damit ein Thread über Runden, Prozesse und Bereitstellungen hinweg überleben kann. Der `resumeState`
-ist **undurchsichtig** – Agent-Native speichert es und gibt es zurück, inspiziert es jedoch nie oder
-interpretiert es.
+Ein Harness besitzt einen langlebigen nativen Sitzungszustand. Agent-Native speichert ihn in
+SQL, damit ein Thread über Runden, Prozesse und Deployments hinweg bestehen bleibt. Der
+`resumeState` ist **undurchsichtig** – Agent-Native speichert ihn und gibt ihn zurück, wertet
+ihn aber nie aus.
 
-<Diagram id="doc-block-u53lmj" title={"Fortsetzen über Runden, Prozesse und Bereitstellungen hinweg"} summary={"Bei jeder Runde wird ein undurchsichtiger „resumeState“ in SQL abgetrennt; In der nächsten Runde wird es wieder in createSession eingespeist, anstatt den Chatverlauf erneut abzuspielen."}>
+<Diagram id="doc-block-u53lmj" title={"Fortsetzen über Runden, Prozesse und Deployments hinweg"} summary={"Jede Runde legt einen undurchsichtigen resumeState in SQL ab; die nächste Runde übergibt ihn wieder an createSession, statt den Chatverlauf erneut abzuspielen."}>
 
 ```html
 <div class="diagram-resume">
@@ -291,61 +294,60 @@ const last = await getLatestAgentHarnessSessionForThread(threadId);
 // Feed last?.resumeState into createSession.resumeState on the next turn.
 ```
 
-Der Store macht auch `saveAgentHarnessSession`, `updateAgentHarnessSession`,
+Der Store bietet außerdem `saveAgentHarnessSession`, `updateAgentHarnessSession`,
 `getAgentHarnessSession`, `getAgentHarnessSessionByRunId`,
 `markAgentHarnessSessionStopped` und `ensureAgentHarnessSessionTables`.
-`startAgentHarnessRun` ruft die Speicher-/Aktualisierungs-/Stopppfade für Sie auf; Greifen Sie nach ihnen
-direkt nur in einem benutzerdefinierten Host.
+`startAgentHarnessRun` ruft die Pfade zum Speichern, Aktualisieren und Stoppen für Sie auf;
+verwenden Sie sie nur in einem eigenen Host direkt.
 
 ## Host-Tools und Berechtigungen {#host-tools}
 
-Ein Harness bringt seine eigenen nativen Tools mit (Lesen, Bearbeiten, Schreiben, Shell usw.), also
-Sie stellen die Dateibearbeitung **nicht** erneut als Host-Tools zur Verfügung. Passieren Sie nur eine **schmale,
-absichtliche Festlegung** von Agent-Native actions bis `createSession.tools`, wenn Sie
-Sie möchten, dass der Kabelbaum bestimmte App-Vorgänge erreicht – und `defineAction` beibehalten
-Authentifizierung, Anforderungskontext, Zeitüberschreitungen, Kürzung und schreibgeschützte Metadaten intakt, wenn
-Das tun Sie.
+Ein Harness bringt seine eigenen nativen Tools mit (Lesen, Bearbeiten, Schreiben, Shell usw.),
+daher stellen Sie die Dateibearbeitung **nicht** noch einmal als Host-Tools bereit. Übergeben
+Sie über `createSession.tools` nur eine **kleine, bewusst gewählte Auswahl** an
+Agent-Native-Actions, wenn der Harness bestimmte App-Vorgänge erreichen soll – und lassen Sie
+dabei Authentifizierung, Anfragekontext, Timeouts, Kürzung und Nur-Lese-Metadaten von
+`defineAction` unverändert.
 
-`permissionMode` grenzt ein, was der Gurt ohne Genehmigung tun darf:
+`permissionMode` legt fest, was der Harness ohne Genehmigung tun darf:
 
-| Modus         | Bedeutung                                                                       |
-| ------------- | ------------------------------------------------------------------------------- |
-| `allow-reads` | Standard. Liest ausgeführt; Änderungen und riskante actions-Eingabeaufforderung |
-| `allow-edits` | Lese- und Bearbeitungslauf; andere riskante actions-Eingabeaufforderung         |
-| `allow-all`   | Kein Genehmigungs-Gating                                                        |
+| Modus         | Bedeutung                                                                                |
+| ------------- | ---------------------------------------------------------------------------------------- |
+| `allow-reads` | Standard. Lesevorgänge laufen; bei Bearbeitungen und riskanten Aktionen wird nachgefragt |
+| `allow-edits` | Lesevorgänge und Bearbeitungen laufen; bei anderen riskanten Aktionen wird nachgefragt   |
+| `allow-all`   | Keine Genehmigung nötig                                                                  |
 
-Wenn ein Kabelbaum zur Genehmigung pausiert, gibt er ein `approval-request`-Ereignis aus und
-Die Sitzung wird als `idle` markiert, wobei die ausstehende Genehmigung aufgezeichnet wird, sodass UI dies tun kann
-Auftauchen und nach der Entscheidung des Benutzers fortfahren. Siehe
-[Human Approval](/docs/actions-access-control#needs-approval) für die Genehmigungsoberfläche.
+Wenn ein Harness auf eine Genehmigung wartet, gibt er ein `approval-request`-Ereignis aus, und
+die Sitzung wird mit der ausstehenden Genehmigung als `idle` markiert, sodass die Oberfläche
+sie anzeigen und nach der Entscheidung des Benutzers fortfahren kann. Mehr zur
+Genehmigungsoberfläche unter [Human Approval](/docs/actions-access-control#needs-approval).
 
 ## Ereignisse {#events}
 
-Eine Harness-Sitzung streamt `AgentHarnessEvent`-Werte, die Agent-Native
-übersetzt in den Standard-`AgentChatEvent`-Stream mit
-`agentHarnessEventToAgentChatEvents`. Die Ereignisunion umfasst `text-delta`,
-`thinking-delta`, `activity`, `tool-start`, `tool-done` (die einen tragen können
-`mcpApp`-Nutzlast für native Widgets), `approval-request`, `file-change`,
-`compaction`, `usage`, `error` und `done`. Denn Werkzeugergebnisse fließen durch das
-gleiche Übersetzung, aktionsdeklarierte native Widgets werden weiterhin gerendert – siehe
-[Native Chat-Oberfläche](/docs/native-chat-ui).
+Eine Harness-Sitzung streamt `AgentHarnessEvent`-Werte, die Agent-Native mit
+`agentHarnessEventToAgentChatEvents` in den standardmäßigen `AgentChatEvent`-Stream übersetzt.
+Die Ereignistypen umfassen `text-delta`, `thinking-delta`, `activity`, `tool-start`,
+`tool-done` (das `mcpApp`-Daten für native Widgets enthalten kann), `approval-request`,
+`file-change`, `compaction`, `usage`, `error` und `done`. Weil Toolergebnisse dieselbe
+Übersetzung durchlaufen, werden von Actions deklarierte native Widgets weiterhin angezeigt –
+siehe [Native Chat-Oberfläche](/docs/native-chat-ui).
 
-## Hintergrundläufe und UI {#background-runs}
+## Hintergrundausführungen und die Oberfläche {#background-runs}
 
-Harness führt das Projekt in die gemeinsame `BackgroundAgentRun`-Form aus
-`createAgentHarnessBackgroundAgentController()` und sind über die
-vorhandene Laufrouten als `goalId=agent-harness`. Das bedeutet einen lang laufenden Claude
-Code oder Codex-Sitzung werden in denselben Hintergrundausführungs- und Transkriptoberflächen angezeigt
-als Agent Teams und andere Adapter, mit `listAgentHarnessBackgroundRuns`,
-`listAgentHarnessBackgroundTranscriptEvents`, `getAgentHarnessBackgroundRun` und
-`stopAgentHarnessBackgroundRun` verfügbar für benutzerdefinierte Hosts.
+Harness-Ausführungen werden mit `createAgentHarnessBackgroundAgentController()` auf die
+gemeinsame Form `BackgroundAgentRun` abgebildet und sind über die vorhandenen
+Ausführungsrouten als `goalId=agent-harness` verfügbar. Eine lang laufende Claude-Code- oder
+Codex-Sitzung erscheint dadurch in denselben Ansichten für Hintergrundausführungen und
+Transkripte wie Agent Teams und andere Adapter. Für eigene Hosts stehen
+`listAgentHarnessBackgroundRuns`, `listAgentHarnessBackgroundTranscriptEvents`,
+`getAgentHarnessBackgroundRun` und `stopAgentHarnessBackgroundRun` bereit.
 
 ## Benutzerdefinierte Adapter {#custom-adapters}
 
-Um eine Laufzeit einzuschließen, die nicht zu den integrierten Funktionen gehört, implementieren Sie
-`AgentHarnessAdapter` und registrieren Sie es. Der Adapter deklariert seine Fähigkeiten und
-erstellt Sitzungen; Eine Sitzung macht `streamTurn` und optional `continueTurn` verfügbar,
-`approve`, `detach`, `stop` und `destroy`.
+Um eine Laufzeit einzubinden, die nicht zu den integrierten gehört, implementieren Sie
+`AgentHarnessAdapter` und registrieren den Adapter. Er deklariert seine Fähigkeiten und
+erstellt Sitzungen; eine Sitzung stellt `streamTurn` und optional `continueTurn`,
+`approve`, `detach`, `stop` und `destroy` bereit.
 
 ```ts
 import {
@@ -381,30 +383,31 @@ registerAgentHarness({
 });
 ```
 
-Halten Sie das Laufzeitpaket optional mit einem dynamischen Import in `createSession` und einem
-`installPackage` Hinweis. Für brückengestützte Codierungskabelbäume ist ein echtes
-Sandbox/Workspace-Anbieter, anstatt einen beliebigen Codierungsagenten im
-Host-Prozess – siehe [Sandbox Adapters](/docs/sandbox-adapters). Der AI SDK-Adapter
-(`createAiSdkHarnessAdapter`, unterstützt durch `HarnessAgent` von `@ai-sdk/harness`) ist
-Eine Implementierung dieses Vertrags, nicht die öffentliche Abstraktion.
+Halten Sie das Laufzeitpaket mit einem dynamischen Import in `createSession` und einem
+`installPackage`-Hinweis optional. Verlangen Sie für Coding-Harnesses, die über eine Bridge
+laufen, einen echten Sandbox-/Workspace-Anbieter, statt einen beliebigen Coding-Agenten im
+Host-Prozess auszuführen – siehe [Sandbox Adapters](/docs/sandbox-adapters). Der
+AI-SDK-Adapter (`createAiSdkHarnessAdapter`, auf Basis von `HarnessAgent` aus
+`@ai-sdk/harness`) ist eine Implementierung dieses Vertrags, nicht die öffentliche
+Abstraktion.
 
-## Nicht {#donts}
+## Was Sie vermeiden sollten {#donts}
 
-- Fügen Sie Claude-Code, Codex, Cursor, Mastra oder Pi nicht als `AgentEngine` hinzu. Sie
-  eigene Schleife; Wenn Sie einen unter `AgentEngine.stream()` ausführen, wird die Schleife doppelt ausgeführt
-  und die Semantik des Sitzungslebenszyklus geht verloren.
-- Spielen Sie nicht jede Runde den gesamten Agent-Native-Chatverlauf in einem Geschirr ab. Fortsetzen
-  Stattdessen die Harness-Sitzung mit ihrem `resumeState`.
-- Don't store `resumeState` in `application_state`. It belongs in the harness
-  Sitzungs-SQL-Tabelle.
-- Machen Sie nicht standardmäßig jede App-Aktion für jede Harness-Sitzung verfügbar. Geben Sie es ab
-  kleines, gezieltes Werkzeugset.
+- Fügen Sie Claude Code, Codex, Cursor, Mastra oder Pi nicht als `AgentEngine` hinzu. Sie
+  haben ihre eigene Schleife; unter `AgentEngine.stream()` würde die Schleife doppelt laufen,
+  und die Semantik des Sitzungslebenszyklus ginge verloren.
+- Spielen Sie nicht in jeder Runde den gesamten Agent-Native-Chatverlauf in einen Harness ein.
+  Setzen Sie stattdessen die Harness-Sitzung mit ihrem `resumeState` fort.
+- Speichern Sie `resumeState` nicht in `application_state`. Er gehört in die SQL-Tabelle der
+  Harness-Sitzungen.
+- Machen Sie nicht standardmäßig jede App-Aktion für jede Harness-Sitzung verfügbar. Geben Sie
+  ihr eine kleine, bewusst gewählte Auswahl an Tools.
 
 ## Verwandte Dokumente {#related-docs}
 
-- [Native Chat-Oberfläche](/docs/native-chat-ui) – Stellen Sie Ihren eigenen Agenten hinter den Chat-Oberfläche mit `AgentChatRuntime`.
-- [Agent Surfaces](/docs/agent-surfaces) – wählen Sie Headless, Chat, Sidecar oder Voll-App.
-- [Agent-Native Code UI](/docs/code-agents-ui) – die wiederverwendbare Codierungsarbeitsbereichsoberfläche.
-- [Custom Agents & Teams](/docs/agent-teams) – Hintergrundausführungen und Subagentendelegierung.
-- [Sandbox Adapters](/docs/sandbox-adapters) – steckbare Ausführungs-Backends für Codierungskabelbäume.
-- [Human Approval](/docs/actions-access-control#needs-approval) – der zugelassene Oberflächenkabelbaum läuft.
+- [Native Chat-Oberfläche](/docs/native-chat-ui) – setzen Sie Ihren eigenen Agenten mit `AgentChatRuntime` hinter die Chat-Oberfläche.
+- [Agent Surfaces](/docs/agent-surfaces) – wählen Sie zwischen Headless, Chat, Sidecar und vollständiger App.
+- [Agent-Native Code UI](/docs/code-agents-ui) – die wiederverwendbare Coding-Arbeitsoberfläche.
+- [Custom Agents & Teams](/docs/agent-teams) – Hintergrundausführungen und Delegierung an Subagenten.
+- [Sandbox Adapters](/docs/sandbox-adapters) – austauschbare Ausführungs-Backends für Coding-Harnesses.
+- [Human Approval](/docs/actions-access-control#needs-approval) – die Genehmigungsoberfläche, die Harness-Ausführungen verwenden.

@@ -87,6 +87,7 @@ function makeSeedHarness(ydoc: Y.Doc) {
     setCollabContent,
     setCollabContentFileId,
     setContentRenderRevision: vi.fn(),
+    setFileOutOfDate: vi.fn(),
     setHoveredElement: vi.fn(),
     setSelectedElement: vi.fn(),
     staleAgentCollabRecoveryTimerRef: ref<number | null>(null),
@@ -118,6 +119,7 @@ it.each([
   "stored seed",
   "pending observer",
   "SQL adoption",
+  "SQL held edit",
   "SQL malformed",
   "SQL recovery",
 ])(
@@ -135,7 +137,7 @@ it.each([
     let painted: string | null = before;
     const ref = <T>(current: T) => ({ current });
     const pending = new Map();
-    if (path.startsWith("pending")) {
+    if (path.startsWith("pending") || path === "SQL held edit") {
       pending.set(fileId, { content: next, startedAt: 1 });
     }
     const args = {
@@ -171,6 +173,7 @@ it.each([
       },
       setCollabContent: vi.fn(),
       setCollabContentFileId: vi.fn(),
+      setFileOutOfDate: vi.fn(),
       setContentRenderRevision: vi.fn(),
       setHoveredElement: vi.fn(),
       setSelectedElement: vi.fn(),
@@ -215,6 +218,9 @@ it.each([
       runSeedCollabContent(args);
     }
     expect(painted).toBe(next);
+    expect(args.setFileOutOfDate.mock.calls.length > 0).toBe(
+      path !== "pending seed" && path !== "SQL held edit",
+    );
     cleanup?.();
     Y.applyUpdate(client, serverUpdate, "remote");
     for (const update of clientUpdates) Y.applyUpdate(server, update, "remote");

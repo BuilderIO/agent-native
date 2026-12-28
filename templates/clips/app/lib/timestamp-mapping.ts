@@ -28,6 +28,7 @@ export interface ThumbnailSpec {
 }
 
 export interface EditsJson {
+  viewerCopyId?: string;
   version: 1;
   trims: TrimRange[];
   blurs: BlurBox[];

@@ -156,10 +156,10 @@ Dispatch 可以在管理員審核後控制敏感的執行時更改。如今，�
 端對端地演練一個範例。使用者向機器人傳送私信：_“總結上週的註冊情況。”_
 
 1. **Slack → webhook。** Dispatch 應用程式上的 Slack `POST` 到 `/_agent-native/integrations/slack/webhook`。處理常式驗證簽名並**將一行插入 `integration_pending_tasks`**，然後將自定位的 `POST` 觸發到其自己的處理器並立即返回 `200`，以便 Slack 不會重試。
-2. **新處理器執行。**處理器端點在全新的函式執行中執行，具有自己的完全超時。它以原子方式聲明工作並啟動代理迴圈。
-3. **調度代理決定。**代理讀取訊息，將“註冊”識別為分析意圖，並針對分析應用程式的 [A2A endpoint](/docs/a2a-protocol) 呼叫 `call-agent`。實際的 SQL 工作在那裡執行。
-4. **線上程中發布回覆。**分析代理返回結果。 Dispatch 將其格式化並回發到使用者寫入的同一個 Slack 對話串中，如果存在連結身分，則使用連結身分（因此代理根據請求者的權限進行操作，而不是工作區所有者的權限）。
-5. **如果出現任何問題則進行恢復。**如果處理器在執行中當機 — A2A 超時、下游代理錯誤、功能凍結 — 重試作業每 60 秒清除卡住的工作並重新啟動處理器。在工作被標記為 `failed` 之前最多嘗試 3 次。
+2. **新處理器執行。** 處理器端點在全新的函式執行中執行，具有自己的完全超時。它以原子方式聲明工作並啟動代理迴圈。
+3. **調度代理決定。** 代理讀取訊息，將“註冊”識別為分析意圖，並針對分析應用程式的 [A2A endpoint](/docs/a2a-protocol) 呼叫 `call-agent`。實際的 SQL 工作在那裡執行。
+4. **線上程中發布回覆。** 分析代理返回結果。 Dispatch 將其格式化並回發到使用者寫入的同一個 Slack 對話串中，如果存在連結身分，則使用連結身分（因此代理根據請求者的權限進行操作，而不是工作區所有者的權限）。
+5. **如果出現任何問題則進行恢復。** 如果處理器在執行中當機 — A2A 超時、下游代理錯誤、功能凍結 — 重試作業每 60 秒清除卡住的工作並重新啟動處理器。在工作被標記為 `failed` 之前最多嘗試 3 次。
 
 <Diagram id="doc-block-186nh7y" title={"透過 Dispatch 的 Slack 訊息"} summary={"Slack 排隊到 SQL 中，新的執行耗盡它，Dispatch 代理將域工作委托給 A2A，並且回覆返回到原始對話串。 60 秒重試作業可恢復任何在飛行中死亡的內容。"}>
 
@@ -255,9 +255,9 @@ Dispatch 可以在管理員審核後控制敏感的執行時更改。如今，�
 
 三個簡短步驟：
 
-1. **建立工作區。**執行 `npx --yes @agent-native/core@latest create my-company-platform` 並選取 **First-party template**。CLI 會自動將 Dispatch 加入 `apps/dispatch`。如果只需要 Dispatch，請取消勾選 **Chat**。你也可以選取其他應用程式。請參閱[Multi-App Workspace](/docs/multi-app-workspace)。
+1. **建立工作區。** 執行 `npx --yes @agent-native/core@latest create my-company-platform` 並選取 **First-party template**。CLI 會自動將 Dispatch 加入 `apps/dispatch`。如果只需要 Dispatch，請取消勾選 **Chat**。你也可以選取其他應用程式。請參閱[Multi-App Workspace](/docs/multi-app-workspace)。
 2. **連線訊息傳遞。** 在 Dispatch 中開啟 **管理 → 訊息傳遞**，然後點選連線 Slack、電子郵件、電報或 WhatsApp。表單欄位與 [Messaging](/docs/messaging) 檔案中的環境變數相匹配 - 請參閱那裡了解每個平台的需求。
-3. **新增其他應用程式。**從每個域應用程式的工作區根執行 `pnpm exec agent-native add-app`。它們在 Dispatch 的 `list-workspace-apps` 中自動顯示為 A2A 對等體 — 無需手動註冊，無需編輯代理卡。一旦可以聯絡到他們的代理卡，Dispatch 就會開始委派給他們。
+3. **新增其他應用程式。** 從每個域應用程式的工作區根執行 `pnpm exec agent-native add-app`。它們在 Dispatch 的 `list-workspace-apps` 中自動顯示為 A2A 對等體 — 無需手動註冊，無需編輯代理卡。一旦可以聯絡到他們的代理卡，Dispatch 就會開始委派給他們。
 
 然後將憑證新增到保管庫並（可選）在**資源**下創作全域工作區資源。保管庫金鑰仍然可以根據存取模式同步或授予；所有應用程式工作區資源都會自動繼承。如果您需要每個應用程式的秘密隔離，請在授予單一應用程式之前將保管庫存取設定切換為手動。
 

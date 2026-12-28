@@ -1,0 +1,440 @@
+{
+  "units": {
+    "rev:vikunja:title": {
+      "h": "726e5ba45dbd",
+      "t": "Avaliação do Vikunja: é uma boa alternativa ao Todoist em 2027?"
+    },
+    "rev:vikunja:edition": {
+      "h": "7ff8308ff381",
+      "t": "Testado em dezembro de 2026 em um navegador em um Mac em uma instância Vikunja 2.9.1 auto-hospedada com contas fictícias locais, incluindo compartilhar um projeto com um segundo usuário local e criar um link de compartilhamento somente leitura."
+    },
+    "rev:vikunja:intro": {
+      "h": "5c7458b4abde",
+      "t": "Vikunja é um app de tarefas de código aberto para quem compartilha projetos e não quer pagar por pessoa. **Você usa seu próprio servidor ou paga para hospedá-lo**, e as mesmas tarefas aparecem como lista, quadro, tabela ou linha do tempo."
+    },
+    "rev:vikunja:choice": {
+      "h": "e38d0c09e4b7",
+      "t": "Uma alternativa grátis e de código aberto ao Todoist para compartilhar projetos"
+    },
+    "rev:vikunja:reason": {
+      "h": "4d27863933ce",
+      "t": "Vikunja mantém projetos compartilhados em um servidor que você administra ou em uma hospedagem paga, sem os limites de projetos do Todoist. **Compartilhar é grátis no seu próprio servidor, com quantas pessoas quiser.**"
+    },
+    "rev:vikunja:headline": {
+      "h": "27926aad60db",
+      "t": "Como o Vikunja se compara ao Todoist?"
+    },
+    "rev:vikunja:body": {
+      "h": "a826d63eb8a8",
+      "t": "Para listas do dia a dia, os dois são parecidos. **O Vikunja é quase tão simples de usar quanto o Todoist.**\n\nEle pode até usar os atalhos de digitação do Todoist, depois que você os escolhe nas configurações. A diferença está em onde suas tarefas ficam.\n\nO Todoist as mantém na própria nuvem. O Vikunja as mantém em um servidor administrado por você ou por alguém de confiança, ou na hospedagem paga dele na Europa.\n\nOs apps de desktop do Vikunja se conectam a esse servidor."
+    },
+    "rev:vikunja:result": {
+      "h": "b43bb6ff2574",
+      "t": "Você pode alternar entre lista, quadro, tabela e linha do tempo sem inserir as tarefas de novo."
+    },
+    "rev:vikunja:snag": {
+      "h": "bf570c00cd98",
+      "t": "Os apps para celular do Vikunja ainda não estão prontos. O app para Android está em versão de teste, e o app para iPhone ainda não foi lançado."
+    },
+    "rev:vikunja:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:vikunja:tradeoff": {
+      "h": "7b3f646e14f5",
+      "t": "O Vikunja oferece **projetos ilimitados, uma linha do tempo e tarefas no seu próprio servidor**. Você abre mão dos aplicativos de celular prontos do Todoist e das datas recorrentes mais inteligentes, e alguém precisa administrar o servidor ou pagar pela hospedagem."
+    },
+    "rev:vikunja:takeaway": {
+      "h": "8a8272ab4808",
+      "t": "**Escolha o Vikunja se você compartilha projetos e alguém pode administrar um servidor, ou se vai pagar €10 por mês para compartilhar com sua família na hospedagem dele.** Continue com o Todoist se você usa muito o celular, depende de datas como “every third Friday” ou quer começar de graça sem configurar nada."
+    },
+    "rev:vikunja:feedback": {
+      "h": "ede6e5946d1c",
+      "t": "Usamos o Vikunja 2.9.1 em um navegador em um Mac, na nossa própria cópia local com contas descartáveis e tarefas inventadas, incluindo compartilhar um projeto com uma segunda conta local e criar um link de compartilhamento. Não testamos compartilhamento em equipe, a hospedagem paga, uma conta real do Todoist, lembretes por e-mail nem os aplicativos de telefone. O que dizemos sobre isso vem das próprias páginas do Vikunja. O arquivo CSV tinha duas linhas que fizemos no layout do Todoist, não um arquivo salvo pelo Todoist."
+    },
+    "rev:vikunja:desc": {
+      "h": "81dd4456504f",
+      "t": "Vikunja é um app de tarefas de código aberto que você executa no seu próprio servidor ou paga para hospedar, com projetos compartilhados em formato de lista, quadro, tabela ou linha do tempo. Os apps para celular ainda não estão prontos, e as repetições de datas são mais simples que as do Todoist."
+    },
+    "rev:vikunja:v.intro": {
+      "h": "aa05957f1430",
+      "t": "**Antes de levar seus prazos para lá, decida quem na sua equipe vai cuidar desse servidor.** O Vikunja permite que uma equipe compartilhe projetos e tarefas ilimitados em seu próprio servidor."
+    },
+    "rev:vikunja:v.good[0]": {
+      "h": "99fbde328fd6",
+      "t": "**Você pode compartilhar com quantas pessoas quiser.** No seu próprio servidor, um projeto pode ser compartilhado gratuitamente com uma pessoa, uma equipe ou qualquer pessoa que tenha o link. O plano gratuito do Todoist permite até cinco projetos pessoais com cinco pessoas cada, além de cinco projetos de equipe."
+    },
+    "rev:vikunja:v.good[1]": {
+      "h": "07307fe7db40",
+      "t": "**Você pode ver um projeto de quatro formas.** As mesmas tarefas podem aparecer como lista, quadro, tabela ou linha do tempo."
+    },
+    "rev:vikunja:v.good[2]": {
+      "h": "ea6411899584",
+      "t": "**Uma linha digitada pode configurar uma tarefa inteira.** Digite “a cada 2 semanas” ou “próxima segunda-feira às 10:00” e o Vikunja define a repetição ou a data, as etiquetas e a prioridade na mesma linha."
+    },
+    "rev:vikunja:v.bad[0]": {
+      "h": "615eb5fc6cb9",
+      "t": "**Alguém precisa administrá-lo.** Se você hospedar por conta própria, fica responsável pelas atualizações, pelos backups e por mantê-lo online; ou pode pagar ao Vikunja pela hospedagem: €4 por mês para uma pessoa ou €10 para uma família de até cinco pessoas."
+    },
+    "rev:vikunja:v.bad[1]": {
+      "h": "e9c8a855392f",
+      "t": "**Os apps para celular ainda não estão prontos.** O Android tem uma versão de teste e o app para iPhone ainda não foi lançado. Então, se sua lista de tarefas fica no celular, continue com o Todoist."
+    },
+    "rev:vikunja:v.bad[2]": {
+      "h": "19a61a6f7f5f",
+      "t": "**Datas que se repetem têm limites e podem sumir na importação de CSV.** O Vikunja não consegue repetir em uma regra como a primeira terça-feira do mês, e nossa importação de CSV descartou “toda sexta-feira” sem data, sem repetição e sem aviso."
+    },
+    "rev:vikunja:win.alt": {
+      "h": "afd151bd0c89",
+      "t": "Vikunja com as tarefas de exposição em uma tabela, com colunas para etiquetas, pessoas e datas de vencimento. Nenhuma tarefa foi atribuída a alguém"
+    },
+    "rev:vikunja:slides[0].alt": {
+      "h": "182a178ea164",
+      "t": "Vikunja com tarefas de exposição em uma lista, cada uma com uma etiqueta colorida e uma data de vencimento"
+    },
+    "rev:vikunja:compat.heading": {
+      "h": "9109ddbdaa80",
+      "t": "Posso transferir minhas tarefas do Todoist para o Vikunja?"
+    },
+    "rev:vikunja:compat.body": {
+      "h": "f5d3e4cabe7d",
+      "t": "**Defina as colunas você mesmo ao importar um CSV no estilo Todoist.** O mapeamento padrão do Vikunja pode transformar linhas em tarefas urgentes sem título e sem datas, e não testamos um arquivo exportado direto do Todoist."
+    },
+    "rev:vikunja:compat.evidence": {
+      "h": "0f008dec05a6",
+      "t": "Guia de importação e exportação do Vikunja"
+    },
+    "rev:vikunja:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você importa"
+    },
+    "rev:vikunja:compat.table.takeaway": {
+      "h": "9743c8963593",
+      "t": "Um prazo recorrente desapareceu sem aviso em nosso exemplo de duas linhas. Não testamos uma transferência direta ou um CSV exportado pelo próprio Todoist."
+    },
+    "rev:vikunja:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:vikunja:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:vikunja:compat.table.row[0].c[0]": {
+      "h": "80259beac1fb",
+      "t": "Consta no guia de importação"
+    },
+    "rev:vikunja:compat.table.row[0].c[1]": {
+      "h": "53ba0515e2c3",
+      "t": "O guia do Vikunja lista o Todoist entre as opções de importação. Nenhuma conta do Todoist foi conectada neste teste."
+    },
+    "rev:vikunja:compat.table.row[1].c[0]": {
+      "h": "d41c37d34175",
+      "t": "Funciona depois de mapear as colunas"
+    },
+    "rev:vikunja:compat.table.row[1].c[1]": {
+      "h": "e93008ad28cf",
+      "t": "Escolher as colunas de título e data de entrega e deixar a prioridade em branco preservou os nomes das tarefas e a data comum. @Rooms permaneceu no título, e **“every Friday” perdeu tanto a data quanto a repetição**."
+    },
+    "rev:vikunja:story:sharing-in-vikunja.heading": {
+      "h": "8ca830222fe8",
+      "t": "Posso compartilhar um projeto sem fazer todo mundo se cadastrar?"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.body": {
+      "h": "69fa354c4157",
+      "t": "**Qualquer pessoa com um link de compartilhamento pode abrir o projeto sem uma conta.** Você decide se ela pode editar tarefas ou apenas lê-las.\n\nO Todoist permite até cinco pessoas em cada um de cinco projetos pessoais gratuitos, com cinco projetos de equipe por cima. Se você executa o Vikunja no seu próprio servidor, pode compartilhar gratuitamente com qualquer número de pessoas.\n\nVocê também pode dar a uma pessoa ou equipe acesso de leitura ou edição. Para parar de compartilhar com um usuário ou desativar um link, remova-o no painel de compartilhamento.\n\nNa hospedagem paga do Vikunja, o plano de €4 compartilha só por link. O compartilhamento entre contas começa em €10 por mês para até cinco pessoas."
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[0]": {
+      "h": "f2a338d041e6",
+      "t": "Vikunja 2.9.1 auto-hospedado em um Mac com contas fictícias locais (alex e sam) em um projeto sintético Neighborhood Tool Library."
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[1]": {
+      "h": "90f93832aaad",
+      "t": "Como funciona o compartilhamento"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[2]": {
+      "h": "9e5ff86cd85c",
+      "t": "Limites do Todoist"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.heading": {
+      "h": "19774c0b6c25",
+      "t": "Vikunja pode mostrar minhas tarefas em uma linha do tempo?"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.body": {
+      "h": "a26037d0d52c",
+      "t": "**Todo projeto inclui uma linha do tempo gratuita.** Um clique alterna entre linha do tempo, lista, quadro e tabela.\n\nNa linha do tempo, chamada de Gantt no Vikunja, cada tarefa é uma barra do seu início ao seu fim. Edite as datas de uma tarefa para mover sua barra. Arrastar a barra não mudou as datas na versão gratuita auto-hospedada que testamos.\n\nSe você pensa em semanas e meses, note que não há calendário dentro do Vikunja. O Todoist tem um, mas só nos planos pagos."
+    },
+    "rev:vikunja:story:timeline-in-vikunja.img[0].alt": {
+      "h": "09a74b7623ae",
+      "t": "Vikunja com tarefas de exposição como barras em uma linha do tempo de dez dias em dezembro"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.credit[0]": {
+      "h": "25ccd94d4396",
+      "t": "As quatro visualizações"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.credit[1]": {
+      "h": "9beefca40929",
+      "t": "A solicitação de um calendário"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.credit[2]": {
+      "h": "9d2c27d5eff0",
+      "t": "Planos do Todoist"
+    },
+    "rev:vikunja:story:running-vikunja.heading": {
+      "h": "db5b89b6c2bf",
+      "t": "É difícil administrar o Vikunja por conta própria?"
+    },
+    "rev:vikunja:story:running-vikunja.body": {
+      "h": "2626a47fefba",
+      "t": "**Se sua família depende do Vikunja, alguém precisa manter o servidor ligado e atualizado.** Faça backup do banco de dados e dos arquivos anexados.\n\nSe preferir deixar esse trabalho para quem criou o app, o plano Family hospedado custa €10 por mês para até cinco pessoas."
+    },
+    "rev:vikunja:story:running-vikunja.credit[0]": {
+      "h": "ca8e92035459",
+      "t": "Instalação do Vikunja"
+    },
+    "rev:vikunja:story:running-vikunja.credit[1]": {
+      "h": "6b4fc314ae7d",
+      "t": "O que incluir no backup"
+    },
+    "rev:vikunja:story:running-vikunja.credit[2]": {
+      "h": "30564db99b42",
+      "t": "Preços do Vikunja"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.heading": {
+      "h": "1dc0d9748377",
+      "t": "Vikunja pode repetir tarefas e me lembrar delas?"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.body": {
+      "h": "823ae241199e",
+      "t": "**Funciona para “a cada 2 semanas”, mas não para “toda terceira sexta-feira”.** Digitar “a cada 2 semanas” também define a data de vencimento para hoje.\n\nUma tarefa pode se repetir no mesmo dia de cada mês, mas regras mais complicadas ainda não são suportadas. Continue com o Todoist se você depende delas.\n\n**Lembretes são gratuitos, mas e-mail exige configuração.** Você pode adicionar vários a uma tarefa, e eles aparecem no app.\n\nPara e-mail, o servidor precisa estar configurado para enviá-lo. A versão de teste para Android também lembra você no celular.\n\nNo Todoist, um lembrete separado para uma tarefa exige um plano pago."
+    },
+    "rev:vikunja:story:repeating-in-vikunja.img[0].alt": {
+      "h": "1816a58d66ea",
+      "t": "Tarefa do Vikunja “Call the framer” com a etiqueta Prints, prioridade High, repetição a cada duas semanas e vencimento hoje"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.credit[0]": {
+      "h": "e73d7607a7a2",
+      "t": "Datas e lembretes"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.credit[1]": {
+      "h": "9ce848e68f63",
+      "t": "Como digitar datas"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.credit[2]": {
+      "h": "638bbc1fa3e2",
+      "t": "Lembretes do Todoist"
+    },
+    "rev:vikunja:qa[0][0]": {
+      "h": "1bcd947f98c6",
+      "t": "Vikunja é grátis?"
+    },
+    "rev:vikunja:qa[0][1]": {
+      "h": "d8c4d90c875d",
+      "t": "Sim, no seu próprio servidor, para qualquer número de pessoas. A hospedagem custa €4 por mês para uma pessoa ou €10 para uma família de até cinco pessoas (€40 ou €99 por ano); equipes pagam €5 por pessoa ao mês (€50 por ano), com IVA incluído."
+    },
+    "rev:vikunja:qa[0][2]": {
+      "h": "30564db99b42",
+      "t": "Preços do Vikunja"
+    },
+    "rev:vikunja:qa[1][0]": {
+      "h": "7d7ccf81216a",
+      "t": "O Vikunja ainda recebe atualizações?"
+    },
+    "rev:vikunja:qa[1][1]": {
+      "h": "891d0b95a0aa",
+      "t": "Sim. O Vikunja publicou atualizações em oito dos 12 meses entre dezembro de 2025 e novembro de 2026."
+    },
+    "rev:vikunja:qa[1][2]": {
+      "h": "2241b02e2d8e",
+      "t": "Atualizações do Vikunja"
+    },
+    "rev:vikunja:qa[2][0]": {
+      "h": "14092fc802d0",
+      "t": "O Vikunja tem um app para iPhone?"
+    },
+    "rev:vikunja:qa[2][1]": {
+      "h": "2a614d84a3a9",
+      "t": "O app próprio do Vikunja para iPhone ainda não foi lançado. O guia para dispositivos móveis sugere abrir o Vikunja no navegador do celular."
+    },
+    "rev:vikunja:qa[2][2]": {
+      "h": "c9280fb35321",
+      "t": "Vikunja em celulares"
+    },
+    "rev:vikunja:qa[3][0]": {
+      "h": "076018865f95",
+      "t": "O Vikunja tem um cronômetro de tarefas?"
+    },
+    "rev:vikunja:qa[3][1]": {
+      "h": "a911bd402918",
+      "t": "**Disponível apenas para quem participa dos testes privados.** O cronômetro faz parte do Pro, um complemento pago para quem hospeda por conta própria que ainda não está à venda; você pode entrar na lista de espera."
+    },
+    "rev:vikunja:qa[3][2]": {
+      "h": "3e2db9287605",
+      "t": "Vikunja Pro"
+    },
+    "rev:vikunja:qa[4][0]": {
+      "h": "e25e4c940091",
+      "t": "Posso experimentar o Vikunja sem configurar nada?"
+    },
+    "rev:vikunja:qa[4][1]": {
+      "h": "2e521e8b1b39",
+      "t": "Sim. Há uma demonstração pública no navegador, sem precisar se cadastrar. Todos compartilham o ambiente e ele é apagado regularmente, então não digite informações privadas."
+    },
+    "rev:vikunja:qa[4][2]": {
+      "h": "e2ef1ec50a88",
+      "t": "Demonstração do Vikunja"
+    },
+    "rev:vikunja:rep:fb[0].love": {
+      "h": "0ff01119bc2d",
+      "t": "**Compartilhar uma lista de compras.** Uma pessoa que usa o Vikunja em casa diz que a família não fica mais sem leite por falta de comunicação."
+    },
+    "rev:vikunja:rep:fb[0].miss": {
+      "h": "c87bb08bfa49",
+      "t": "**Controles do teclado.** Uma pessoa que experimentou o Vikunja descobriu que os atalhos de teclado comuns não funcionam em todos os lugares."
+    },
+    "rev:vikunja:rep:fb[0].q[0].text": {
+      "h": "e5e6ebb96437",
+      "t": "Finalmente encontrei o vikunja, instalei no meu cluster doméstico e foi uma mudança e tanto. Nunca mais ficamos sem leite por falta de comunicação"
+    },
+    "rev:vikunja:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:vikunja:rep:fb[0].q[1].text": {
+      "h": "39ed24e8f845",
+      "t": "Experimentei praticamente todos os apps de gerenciamento de tarefas que existem, e o Vikunja foi o único que atendeu a todos os meus critérios."
+    },
+    "rev:vikunja:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:vikunja:rep:fb[0].q[2].text": {
+      "h": "0d4a57e05219",
+      "t": "No entanto, a interface web muitas vezes exige vários cliques para fazer coisas básicas. Atalhos de teclado comuns (ESC para fechar, CTRL+ENTER para salvar, ...) não funcionam em todos os lugares."
+    },
+    "rev:vikunja:rep:fb[0].q[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "rev:vikunja:note:priorities": {
+      "h": "39e6a26dfc4f",
+      "t": "Cada aplicativo atribui um nível de prioridade às tarefas. O Todoist tem quatro níveis, e no Vikunja a prioridade vai de Unset a Do Now."
+    },
+    "rev:vikunja:note:plan-day": {
+      "h": "291e348a216a",
+      "t": "O Todoist Pro permite definir a duração das tarefas e colocá-las em um calendário. O Vikunja não permite estimar a duração das tarefas."
+    },
+    "rev:vikunja:note:focus-timer": {
+      "h": "7f8351ae13ba",
+      "t": "O complemento 2day do Todoist inicia sessões de foco de 25 minutos a partir de uma tarefa e lembra você de fazer pausas. Um app separado para Vikunja no iPhone, iPad e Mac, chamado mDone, tem um cronômetro de foco, mas a página não menciona pausas."
+    },
+    "rev:vikunja:note:calendar": {
+      "h": "8995bae7ad3c",
+      "t": "O calendário do Todoist exige o Pro. O Vikunja não tem calendário integrado. As pessoas já pediram esse recurso."
+    },
+    "rev:vikunja:note:custom-reminders": {
+      "h": "e504b873e5a7",
+      "t": "No plano gratuito do Todoist, uma configuração define com quanta antecedência todos os lembretes chegam. Um lembrete separado para uma tarefa exige o Pro. O Vikunja envia lembretes dentro do app, por e-mail se você ativar essa opção e o servidor puder enviar mensagens, e no celular na versão de teste para Android."
+    },
+    "rev:vikunja:note:share-project": {
+      "h": "26d8f2ad96bb",
+      "t": "O plano gratuito do Todoist permite até cinco pessoas em um projeto pessoal e até 250 pessoas em cada um de cinco projetos de equipe. Na hospedagem do Vikunja, para compartilhar com outras contas é preciso ter o plano Family ou Organization."
+    },
+    "rev:vikunja:note:same-everywhere": {
+      "h": "db0b6bca61b3",
+      "t": "No iPhone, por enquanto, você abre o Vikunja no navegador."
+    },
+    "rev:vikunja:note:widget": {
+      "h": "db4dea3192e1",
+      "t": "A versão de teste do Vikunja para Android inclui um widget para a tela inicial."
+    },
+    "rev:vikunja:note:repeating": {
+      "h": "37ca3920f763",
+      "t": "Digitar “every 2 weeks” também define a primeira data de entrega para hoje. Tarefas mensais se repetem na mesma data, então você não pode agendar uma para a primeira terça-feira de cada mês."
+    },
+    "rev:vikunja:note:subtasks": {
+      "h": "653b2c705141",
+      "t": "No Vikunja, uma subtarefa é uma tarefa separada, vinculada à tarefa principal."
+    },
+    "rev:vikunja:note:saved-filters": {
+      "h": "e47ec2306c89",
+      "t": "O plano gratuito do Todoist salva três."
+    },
+    "rev:vikunja:note:import": {
+      "h": "9abf8fdccf6e",
+      "t": "O Todoist abre arquivos CSV e listas do Microsoft To Do. O Vikunja oferece importações do Todoist, Trello, TickTick e outros. Em um CSV de duas linhas feito no layout do Todoist, as próprias escolhas de colunas do Vikunja teriam gerado duas tarefas sem título e sem datas. Depois que definimos as colunas de título e data de entrega no app e deixamos a prioridade de fora, ambos os nomes e a data simples chegaram, um rótulo escrito como @Rooms permaneceu no título, e “every Friday” chegou sem data, sem repetição e sem aviso."
+    },
+    "orig:todoist:plans": {
+      "h": "a02571f881b4",
+      "t": "O Todoist é gratuito e inclui cinco projetos pessoais e cinco de equipe. O Pro custa $5 por mês no pagamento anual ou $7 no pagamento mensal. O Business custa $8 por pessoa ao mês no pagamento anual ou $10 no pagamento mensal. Os impostos são cobrados à parte. Todos os planos permitem até 300 tarefas abertas em um projeto. Verificado em dezembro de 2026."
+    },
+    "orig:todoist:guideLink": {
+      "h": "1dba09cef9f6",
+      "t": "Ver alternativas ao Todoist"
+    },
+    "orig:todoist:ifLink": {
+      "h": "1f630e382176",
+      "t": "Ver o site do Todoist"
+    },
+    "gr:reviews/vikunja:Todoist:Compatibility.s": {
+      "h": "206d362d470f",
+      "t": "Não avaliamos este item. Não testamos como salvar e abrir novamente arquivos no Todoist."
+    },
+    "gr:reviews/vikunja:Todoist:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/vikunja:Vikunja:Compatibility.s": {
+      "h": "3e7c09e68f08",
+      "t": "Não avaliamos este item. O Vikunja pode importar tarefas do Todoist, mas o guia não menciona uma opção de exportação que o Todoist possa abrir."
+    },
+    "gr:reviews/vikunja:Vikunja:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "rev:vikunja:perf": {
+      "h": "c2120d57689d",
+      "t": "**O Vikunja importou 300 tarefas em cerca de 1 segundo. O Todoist levou cerca de 8.** O Todoist foi mais rápido ao abrir um projeto e rolar até o fim, e ao concluir 250 tarefas de uma vez."
+    },
+    "orig:todoist:perf.summary": {
+      "h": "c2120d57689d",
+      "t": "**O Vikunja importou 300 tarefas em cerca de 1 segundo. O Todoist levou cerca de 8.** O Todoist foi mais rápido ao abrir um projeto e rolar até o fim, e ao concluir 250 tarefas de uma vez."
+    },
+    "orig:todoist:perf.scope": {
+      "h": "bc23906f083f",
+      "t": "Cinco rodadas por tarefa · Mac e web · 27 de dezembro de 2026"
+    },
+    "orig:todoist:perf.method": {
+      "h": "e613e99e8769",
+      "t": "Usamos o Chrome 159 em um Mac e importamos as mesmas 300 tarefas de um arquivo CSV para um projeto novo em cada app. O Todoist rodou em seus próprios servidores. Rodamos o Vikunja 2.9.1 em um Mac mini M4 separado, por uma conexão privada à internet, com 300 tarefas por página em vez das habituais 50. Incluímos o tempo de conexão. Uma solicitação pequena levou cerca de 0.19 segundos no Todoist e 0.21 no Vikunja. Outro servidor ou outra conexão pode mudar os resultados. Os apps se revezaram ao sair na frente. Depois de cada rodada, recarregamos e conferimos todas as 300 tarefas, suas datas e quais 250 estavam concluídas."
+    },
+    "orig:todoist:perf.limits": {
+      "h": "9b9d0d04233b",
+      "t": "Adicionamos duas rodadas porque alguns tempos variaram mais de 15%. Só as três primeiras deram um D ao Todoist e um B ao Vikunja. Com as cinco, os dois ganharam um C. Deixar uma rodada de fora por vez deu ao Todoist 49.28 a 50.38 (D a C) e ao Vikunja 73.30 a 74.82 (sempre C). Deixamos pelo menos 15 minutos entre as rodadas do Todoist depois que ele rejeitou uma solicitação anterior por excesso de envios.\n\nEm uma checagem separada de três rodadas com o Vikunja no mesmo Mac do Chrome, importar levou 3.0 segundos, abrir e rolar 0.6, e concluir 250 tarefas 1.2. O Vikunja verifica imediatamente se a importação terminou, depois a cada três segundos. No mesmo Mac, essa primeira verificação parece ter vindo cedo demais, então a importação esperou a segunda. No servidor remoto, a primeira verificação já a encontrou concluída. Esses tempos locais não contam para as notas."
+    },
+    "orig:todoist:perf.evidence": {
+      "h": "dcae86c9ea2b",
+      "t": "Como cronometramos as tarefas e cada execução"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.credit[3]": {
+      "h": "30564db99b42",
+      "t": "Preços do Vikunja"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.img[0].alt": {
+      "h": "c1078a187efb",
+      "t": "O painel Compartilhar este projeto do Vikunja para um projeto fictício Neighborhood Tool Library, compartilhado somente leitura com o usuário sam e com um link de compartilhamento somente leitura ativo definido para a visualização em Lista, cada um com um botão excluir"
+    },
+    "rev:vikunja:story:timeline-in-vikunja.clip.alt": {
+      "h": "ace95ae12c53",
+      "t": "O Vikunja 2.9.1 muda de uma lista de tarefas fictícia da exposição de outono para a linha do tempo Gantt depois de avançar em dois dias as datas de Track lighting para que sua barra se desloque para a direita, e então restaura as datas originais e a visualização em lista"
+    },
+    "rev:vikunja:story:sharing-in-vikunja.clip.alt": {
+      "h": "c521e68475d6",
+      "t": "O Vikunja 2.9.1 autossediado com a lista de projetos Autumn Launch onde Share this project abre uma caixa de diálogo de link compartilhado definida como somente leitura, e Cancel fecha a caixa de volta para a lista de projetos"
+    },
+    "rev:vikunja:story:repeating-in-vikunja.clip.alt": {
+      "h": "c69cfa268cd4",
+      "t": "O Vikunja 2.9.1 autossediado com uma lista fictícia de manutenção do estúdio onde digitar Water studio ferns every 2 weeks cria uma tarefa com vencimento em 2 horas, abrir seu detalhe mostra Repeat Every 2 weeks, e excluí-la restaura a lista"
+    }
+  }
+}

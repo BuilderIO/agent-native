@@ -60,7 +60,7 @@ async function test(n, i) {
         delete window.showSaveFilePicker;
       });
       const chooser = p.waitForEvent("filechooser");
-      start = performance.now();
+      const deadline = Date.now() + 5000;
       await key("Meta+o");
       await (await chooser).setFiles("fixtures/" + fixture[n]);
       const [x, y, color] = [
@@ -80,11 +80,9 @@ async function test(n, i) {
         for (let j = 0; j < img.data.length; j += 4)
           if (color.every((v, k) => Math.abs(img.data[j + k] - v) < 4)) count++;
         if (count > 15) break;
-        if (stamp() > 5000) throw Error("Import marker absent");
+        if (Date.now() > deadline) throw Error("Import marker absent");
       }
-      row.openMs = stamp();
       await pause(450);
-      start = performance.now();
       if (n === 0) await p.keyboard.type("Annual ", { delay: 55 });
       if (n === 1) {
         await click(320, 402);
@@ -112,7 +110,6 @@ async function test(n, i) {
       const d = await download;
       row.output = "results/" + name + "." + ["docx", "xlsx", "pdf", "pdf"][n];
       await d.saveAs(row.output);
-      row.taskMs = stamp();
       row.check = await verify(n, row.output);
       if (n === 2) await key("Escape");
       await p.mouse.move(1410, 890);

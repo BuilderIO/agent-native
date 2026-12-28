@@ -1123,6 +1123,8 @@ export default {
       "에이전트가 선택 영역 밖의 파일 {{count}}개를 변경했습니다",
   },
   designEditor: {
+    outOfDate: "오래됨",
+    reload: "다시 로드",
     standaloneHtmlDescription:
       "HTML 파일 하나입니다. 외부 리소스에는 연결이 필요할 수 있습니다.",
     livePreview: {
@@ -1738,6 +1740,7 @@ export default {
       copyOf: "{{route}}의 사본",
       made: "생성",
       differs: "라이브와 다른 점",
+      leftOut: "제외됨: 소스 위치 없음",
       frames_other: "프레임 {{count}}개",
     },
     buildChip: {
@@ -2279,6 +2282,16 @@ export default {
       "agent-structural-edit": "구조 이동에는 에이전트 필요",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "다시 불러올 수 없습니다. 이 화면에서 요소를 삭제했으므로 편집 내용은 그대로 유지됩니다.",
+      reloadBlockedByLocalDuplicate:
+        "다시 불러올 수 없습니다. 이 화면에서 요소를 복제하거나 추가했으므로 편집 내용은 그대로 유지됩니다.",
+      reloadBlockedByPageConflict:
+        "다시 불러올 수 없습니다. 스타일 같은 페이지 전체 콘텐츠를 사용자와 최신 변경이 모두 편집했으므로 편집 내용은 그대로 유지됩니다.",
+      reloadNeedsManualMerge:
+        "다시 로드할 수 없습니다. 새 변경에서 요소가 추가되거나 제거되어 편집 내용은 그대로 유지됩니다.",
+      reloadReplacedAgentChanges:
+        "내 편집이 에이전트의 변경 사항을 대체했습니다: {{elements}}",
       codingHandoffError: "코딩 인계를 만들 수 없음",
       unknownCollaborator: "공동 작업자",
       supersededVisualEditSuggestion:
@@ -2467,6 +2480,7 @@ export default {
     screens: "프레임",
     pages: "페이지",
     components: "컴포넌트",
+    noComponents: "컴포넌트가 없습니다",
     resizeScreens: "페이지 섹션 크기 조정",
     thumbnail: "썸네일",
     addScreen: "페이지 추가",
@@ -3400,6 +3414,8 @@ export default {
     banner: {
       starting: "앱을 시작하는 중…",
       buildFailed: "앱을 빌드하지 못했습니다",
+      buildTimedOut:
+        "앱에서 응답이 없습니다. 변경 사항이 아직 반영될 수 있으니, 다시 빌드하기 전에 라이브 프레임을 확인하세요",
       retry: "다시 시도",
     },
     setup: {

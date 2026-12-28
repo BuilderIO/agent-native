@@ -1,0 +1,632 @@
+{
+  "units": {
+    "rev:filmcraft:title": {
+      "h": "ae07ac369c0d",
+      "t": "مراجعة FilmCraft: هل يمكن لمحرر مجاني أن يحل محل Premiere Pro في 2027؟"
+    },
+    "rev:filmcraft:edition": {
+      "h": "da41f3f2d015",
+      "t": "FilmCraft 0.21.1 · ديسمبر 2026 · يثبّت Get إصدار الويب، كما يظهر في المقطع. الصور تعرض تطبيق Mac المستقل."
+    },
+    "rev:filmcraft:choice": {
+      "h": "f147698445b5",
+      "t": "بديل مجاني ومفتوح المصدر لبرنامج Adobe Premiere Pro"
+    },
+    "rev:filmcraft:reason": {
+      "h": "9438a9250e5b",
+      "t": "يعرض FilmCraft لقطاتك وتعديلاتك في مشاهد منفصلة. وقد يتطلب نقل خط زمني من Premiere إعادة ربط اللقطات يدويًا."
+    },
+    "rev:filmcraft:headline": {
+      "h": "62aa22a599e2",
+      "t": "ما الذي سيبدو مألوفًا من Premiere Pro؟"
+    },
+    "rev:filmcraft:body": {
+      "h": "f0f86ebe0451",
+      "t": "**تنتقل عادات القص الأساسية لديك.** يقع المقطع المصدر وتعديلك جنبا إلى جنب فوق الخط الزمني، كما في Premiere، والمفاتيح التي تستخدمها للتقليم، مثل Q و W، هي نفسها. تفتح إعدادات تأثيرات مقطع في تبويب بجانب مصدره، كما في الصورة هنا.\n\n**لن تنتظر طويلا للعثور على لقطة.** في تطبيق Mac بالكاد تنتظر الصورة أثناء التنقل في تعديل HD. لم نوقّت إصدار الويب الذي يثبته Get."
+    },
+    "rev:filmcraft:result": {
+      "h": "5a2dac7514df",
+      "t": "**قد يفشل تصدير 4K دون ترك ملف.** توقف FilmCraft مرتين أثناء العمل مع مقاطع 4K، مرة في نهاية تصدير، رغم أن تصديرًا آخر بالإعدادات نفسها نجح."
+    },
+    "rev:filmcraft:snag": {
+      "h": "186ce3d260a6",
+      "t": "**لم نقص فيلمًا كاملًا يدويًا في FilmCraft**، ولم نختبر كيفية تعافيه بعد عطل."
+    },
+    "rev:filmcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:filmcraft:tradeoff": {
+      "h": "b8f831dcc67c",
+      "t": "**معظم قائمة التحرير اليومية موجودة هنا**، بما في ذلك تعدد الكاميرات والتسلسلات المتداخلة وخلاط.\n\n**التسميات التوضيحية التلقائية وإضافات الصوت أو التأثيرات مفقودة.** لا يمكن لـ FilmCraft نسخ الكلام أو تحميل إضافات VST3 أو Audio Units أو OpenFX."
+    },
+    "rev:filmcraft:takeaway": {
+      "h": "d54bb9ffdd25",
+      "t": "**جرّب FilmCraft لفيديو قصير جديد** إذا كنت تعرف تخطيط Premiere ويمكنك تسليم فيلم منتهٍ.\n\n**ابقَ مع Premiere Pro** إذا أرسل إليك العملاء مشاريع قابلة للتحرير، لأن FilmCraft لا يمكنه فتحها. وهو أيضًا الخيار الأكثر أمانًا إذا كنت تعتمد على After Effects أو الإضافات."
+    },
+    "rev:filmcraft:desc": {
+      "h": "fac5414a511c",
+      "t": "FilmCraft محرر فيديو مجاني بخط زمني يشبه Premiere. تعرّف على طريقة تعامله مع التعديلات الحالية وترجمات SRT وعمليات التصدير بدقة 4K."
+    },
+    "rev:filmcraft:v.intro": {
+      "h": "5beddb549546",
+      "t": "منتصف التعديل وقت سيئ لاكتشاف اختفاء مقاطعك. **ماذا سيحدث للمشاريع التي بدأتها بالفعل** عندما تفتحها في FilmCraft، وهل سيقرأ ما تسجله كاميرتك؟"
+    },
+    "rev:filmcraft:v.good[0]": {
+      "h": "7829ba891c3d",
+      "t": "**تظل اللقطة الأصلية والمونتاج أمامك.** يظهران جنبًا إلى جنب فوق المخطط الزمني، كما تتوفر أدوات ripple وroll وslip وslide."
+    },
+    "rev:filmcraft:v.good[1]": {
+      "h": "93cb4483f966",
+      "t": "**تبقى ملفات الترجمة النصية قابلة للتحرير.** يمكنك استيراد ملف SRT، وتصحيح الكلمات، ثم حفظها مجددًا في ملف منفصل."
+    },
+    "rev:filmcraft:v.good[2]": {
+      "h": "ee9dbdbe5b7d",
+      "t": "**يمكنك ضبط المزيج أثناء الاستماع.** حرّك منزلق الصوت أثناء تشغيل الفيديو، ثم عدّل الحركات على المخطط الزمني. لم نسجل مزيجًا بهذه الطريقة بأنفسنا."
+    },
+    "rev:filmcraft:v.bad[0]": {
+      "h": "970ca2c3b935",
+      "t": "**قد يعني نقل تعديل من Premiere إعادة بنائه.** لا يمكن لـ FilmCraft فتح مشاريع Premiere، وفقد كل خط زمني صدّرناه من Premiere رابطه بمقاطعه."
+    },
+    "rev:filmcraft:v.bad[1]": {
+      "h": "6b79ae194600",
+      "t": "**لن تُفتح بعض ملفات الكاميرا.** لا يدعم FilmCraft ملفات camera RAW، وتحتاج ملفات H.264 وHEVC بدقة 10-bit 4:2:2 إلى جهاز Mac متوافق."
+    },
+    "rev:filmcraft:v.bad[2]": {
+      "h": "e2b44972deaf",
+      "t": "**ما زال صانعوه يسمونه alpha.** كما يحصل على اختبارات أقل على Windows و Linux مما يحصل عليه على Mac."
+    },
+    "rev:filmcraft:win.alt": {
+      "h": "f5c4c8b1f063",
+      "t": "مساحة عمل التعديل في FilmCraft، مع فيلم السفر في القطب الشمالي بالنرويج على الخط الزمني"
+    },
+    "rev:filmcraft:slides[0].alt": {
+      "h": "5177af3cbfb4",
+      "t": "FilmCraft مع إعدادات حركة المقطع بجانب فيلم سفر عن القطب الشمالي في النرويج، وفوق اللقطات والخط الزمني"
+    },
+    "rev:filmcraft:slides[1].alt": {
+      "h": "fcaa9982435d",
+      "t": "مساحة العمل Color Grading في FilmCraft تضبط Basic Correction Temperature (-55.2) لمقطع المناظر الجبلية Dawn.mp4، إلى جانب نطاقات RGB Parade المباشرة."
+    },
+    "rev:filmcraft:slides[2].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft مع أدوات الألوان بجانب شلال متجمد"
+    },
+    "rev:filmcraft:slides[2].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:method[0][0]": {
+      "h": "9fa0c8e11e5c",
+      "t": "لتقييم التوافق، تحققنا من التنسيقات التي يقبلها FilmCraft للويب 0.21.1، وجرّبنا ثلاثة مشاريع Premiere متاحة للعامة على macOS 26.6.2. لا يدعم المستورد ملفات .prproj."
+    },
+    "rev:filmcraft:method[1][0]": {
+      "h": "75590fe26c20",
+      "t": "ظهرت رسالة خطأ بشأن التنسيق في الحالات الثلاث قبل ظهور أي مقاطع. نتائج OpenTimelineIO المنفصلة أدناه لا تؤثر في ذلك."
+    },
+    "rev:filmcraft:method[2][0]": {
+      "h": "168f8072eafb",
+      "t": "يثبّت Get نسخة الويب من FilmCraft 0.21.1. شغّلناها في Chrome على جهاز Mac خارج تطبيق سطح المكتب."
+    },
+    "rev:filmcraft:method[3][0]": {
+      "h": "e0cf95dc5d98",
+      "t": "خططنا لـ 20 مخططًا زمنيًا مختلفًا باستخدام مقاطع فيديو متاحة للعامة، وأنشأناها ببرنامج نصي. وبترتيب حددناه مسبقًا، صدّرنا مخططات زمنية من Premiere Pro واختبرنا أول 12 منها في FilmCraft."
+    },
+    "rev:filmcraft:method[4][0]": {
+      "h": "dd564bac748b",
+      "t": "هذه ليست مشاريع نزّلناها من أشخاص آخرين. لم يُفتح أيّ من المخططات الزمنية الـ 12 بشكل صحيح في نسخة FilmCraft على الويب: فُتحت المخططات، لكن المقاطع ظلت مفقودة، حتى بعد استخدام أمر Locate في FilmCraft للعثور عليها."
+    },
+    "rev:filmcraft:method[5][0]": {
+      "h": "0e1393518181",
+      "t": "يمكنك استبدال اللقطة المفقودة يدويًا، واحدة تلو الأخرى. لدى FilmCraft أمران لذلك، وبدأ أمر From Bin اللقطة الثالثة في أحد المشاريع من بداية المقطع بدلًا من 16 ثانية، بينما ضبط Match Frame اللقطات الأربع كلها بشكل صحيح بعد أن حددنا موضع كل منها في التطبيق."
+    },
+    "rev:filmcraft:method[6][0]": {
+      "h": "bbd25367fc5b",
+      "t": "منحنا FilmCraft نصف نقطة لتبادل المخططات الزمنية. في اختبارنا المبرمج على جهاز Mac، استوردنا ملف OpenTimelineIO مدته ثماني ثوانٍ أنشأناه بأنفسنا."
+    },
+    "rev:filmcraft:method[7][0]": {
+      "h": "17680e26d6a0",
+      "t": "احتفظ FilmCraft بالقطع عند أربع ثوانٍ، لكنه لم يتمكن من ربط المقطعين، حتى بعد تحميلهما أولًا. لم نختبر في هذا الفحص إعادة المشروع إلى Premiere."
+    },
+    "rev:filmcraft:method[8][0]": {
+      "h": "d4df0e1a3f67",
+      "t": "أدى منح نصف نقطة بدلًا من نقطة كاملة إلى خفض تقييم ميزات FilmCraft هنا من B إلى C."
+    },
+    "rev:filmcraft:method[9][0]": {
+      "h": "7647d05088a6",
+      "t": "يمكن لـ FilmCraft استيراد ترجمة نصية بصيغة SRT وحفظها في ملف SRT منفصل. في نسخة الويب، احتفظ ملفا MP4 وMOV المُصدّران بالترجمة النصية والصوت."
+    },
+    "rev:filmcraft:method[10][0]": {
+      "h": "9710caa47f5d",
+      "t": "توقف FilmCraft مرتين مع مقاطع 4K، مرة أثناء تنقلنا على الخط الزمني ومرة في نهاية تصدير H.264 لم يترك ملفا. كان كلاهما في إصدار الويب من FilmCraft 0.21.1، على MacBook M5 Pro بذاكرة 48 GB و macOS 27.2. نجحت التنقلات الثمانية كلها على الخط الزمني في جلسة جديدة، ونجح تصدير H.264 آخر بالإعدادات نفسها."
+    },
+    "rev:filmcraft:method[11][0]": {
+      "h": "cf5589292236",
+      "t": "تحققنا أيضًا من Ultra Key في المعاينة وملف MOV المُصدّر. حررنا ملف ترجمة نصية في تطبيق FilmCraft 0.21.1 المستقل على Mac، وأعدنا فتح المشروع، وحفظنا التصحيحات في ملف SRT، ثم تحققنا من تصديري MP4 وMOV الصامتين."
+    },
+    "rev:filmcraft:method[12][0]": {
+      "h": "06f76d787df0",
+      "t": "أنشأنا المشاريع الظاهرة باستخدام أداة سطر الأوامر في FilmCraft وفتحناها في تطبيق Mac. واستخدمنا الأداة لتكبير لقطات الشفق القطبي وإعادة تموضعها."
+    },
+    "rev:filmcraft:method[13][0]": {
+      "h": "34a34a344170",
+      "t": "فتحت الأداة أيضا فيلما قصيرا واحدا صُدّر من Kdenlive بصيغة OpenTimelineIO وعاملت ثلاث انتقالات غير معروفة كتلاشيات متقاطعة. وصلت اللقطات والموسيقى، وفُقدت العناوين، وكان Kdenlive قد ترك تعديلات الألوان خارج الملف."
+    },
+    "rev:filmcraft:method[14][0]": {
+      "h": "1a51fc93fe0e",
+      "t": "بشكل منفصل، استخدمناها لتصدير تعديل FilmCraft واحد بصيغ Final Cut Pro 7 XML و AAF وإعادة فتح كلا الملفين. فُقد العنوان من كليهما. احتفظ XML بالقصات والذوبانات وتغيير السرعة والتكبير ومستوى الموسيقى وتعديلات الألوان الأساسية، بينما فقد AAF أيضا تغيير السرعة والتكبير وتعديلات الألوان."
+    },
+    "rev:filmcraft:method[15][0]": {
+      "h": "807321ec529f",
+      "t": "في تطبيق Mac، استغرق الانتقال إلى لحظة أخرى في تعديل HD أقل من عُشر ثانية."
+    },
+    "rev:filmcraft:method[16][0]": {
+      "h": "4e1ccba7d1c6",
+      "t": "فتحنا 11 ملفًا منشورًا بتنسيق FCPXML في إصدار الويب. تدرج Apple الإصدارات من FCPXML 1.13 إلى 1.15 للتصدير، بينما يدرج FilmCraft 0.21.1 الإصدارات من 1.9 إلى 1.11."
+    },
+    "rev:filmcraft:method[17][0]": {
+      "h": "2bdb54667bad",
+      "t": "تحققنا من ميزات FilmCraft الأخرى في مساحات العمل ووثائق الإصدار 0.21.1، بما فيها قيوده على ملفات الترجمة النصية والإضافات وتنسيقات الكاميرا."
+    },
+    "rev:filmcraft:compat.heading": {
+      "h": "2c3e66bee86d",
+      "t": "هل يمكنني نقل مشاريعي من Premiere Pro؟"
+    },
+    "rev:filmcraft:compat.body": {
+      "h": "87956f3c80e9",
+      "t": "**قد تبدأ لقطة بديلة في المكان الخاطئ.** بدأ أمر From Bin في FilmCraft إحدى لقطاتنا في بداية المقطع بدلًا من نقطة قصّنا. حصل Match Frame على الأربعة كلها صحيحة بمجرد ضبط الموضع.\n\n**قد تفقد صادرات FilmCraft نفسها العمل.** اختفى عنوان عندما حفظ تعديلًا بصيغة Final Cut Pro 7 XML أو AAF وأعاد فتحه. فقد AAF أيضًا تغيير السرعة والتكبير وتعديلات الألوان، التي احتفظ بها XML.\n\n**قد يفقد تعديل Kdenlive عناوينه وألوانه.** في الفيلم الوحيد الذي جرّبناه، وصلت اللقطات والموسيقى، لكن العناوين وتعديلات الألوان كانت مفقودة وتحولت ثلاثة انتقالات إلى تلاشٍ متقاطع."
+    },
+    "rev:filmcraft:compat.evidence": {
+      "h": "f45c18b9eaf6",
+      "t": "تنسيقات الخط الزمني في FilmCraft"
+    },
+    "rev:filmcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تنقله"
+    },
+    "rev:filmcraft:compat.table.takeaway": {
+      "h": "ef504f83b5ef",
+      "t": "**تصل الترجمة المصاحبة، لكن تعديلك لا يصل.** لم يصل أي من الخطوط الزمنية الـ 12 التي صدّرناها من Premiere سليمًا."
+    },
+    "rev:filmcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:filmcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:filmcraft:compat.table.row[0].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "غير مدعوم"
+    },
+    "rev:filmcraft:compat.table.row[0].c[1]": {
+      "h": "3b6eb88e3e08",
+      "t": "لا يستطيع FilmCraft فتحها. يتضمن إصدار اختبار لاحق دعمًا جزئيًا لم نجرّبه."
+    },
+    "rev:filmcraft:compat.table.row[1].c[0]": {
+      "h": "13c94cdae329",
+      "t": "0 من 12 سليمة"
+    },
+    "rev:filmcraft:compat.table.row[1].c[1]": {
+      "h": "37eccdabcb4a",
+      "t": "وصلت القصات، لكن **كانت كل لقطة مفقودة** في الخطوط الزمنية الـ 12 كلها التي صدّرناها من Premiere."
+    },
+    "rev:filmcraft:compat.table.row[2].c[0]": {
+      "h": "2b4c8c6d38db",
+      "t": "يعمل"
+    },
+    "rev:filmcraft:compat.table.row[2].c[1]": {
+      "h": "8be6be113e90",
+      "t": "يمكنك استيرادها وتصحيحها وحفظها. وتظل التصحيحات قابلة للتحرير بعد إعادة فتح المشروع."
+    },
+    "rev:filmcraft:story:take-over-an-edit.heading": {
+      "h": "000909c7b06d",
+      "t": "هل يمكنك متابعة تعديل بدأ في Premiere Pro؟"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[0].t[0]": {
+      "h": "5d73d4542d1e",
+      "t": "**ليس مشروعًا تحتاج إلى مواصلة العمل عليه.** لا يستطيع FilmCraft فتح مشروع Premiere، ولم يُفتح أي من المخططات الزمنية التي صدّرناها من Premiere بشكل صحيح."
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[1].t[0]": {
+      "h": "7904b2d3b615",
+      "t": "وصلت القصات من دون الصور. لم تُعد إعادة ربط اللقطات الصور إلى الخط الزمني."
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[2].t[0]": {
+      "h": "91628e684a9d",
+      "t": "**يمكنك استبدال كل لقطة يدويًا.** قد يناسب ذلك فيديو قصيرًا، لكنه يتطلب جهدًا كبيرًا لفيديو طويل."
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[0]": {
+      "h": "52f33d19fd23",
+      "t": "**قد تفقد التعديلات المصدرة العناوين.** اختفى عنوان عندما حفظ FilmCraft تعديلًا في "
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[1]": {
+      "h": "c3758296247b",
+      "t": "يمكن للمحررات الأخرى فتحها"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[3].t[2]": {
+      "h": "e0012c8841bb",
+      "t": " وأعاد فتحه."
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[4].img[0].alt": {
+      "h": "1488e28a45e0",
+      "t": "مشهد بدمى الظل فيه شمس وشجرة ومنزل، مُصدّر من Premiere Pro"
+    },
+    "rev:filmcraft:story:take-over-an-edit.b[4].img[1].alt": {
+      "h": "ad275c64a154",
+      "t": "التعديل نفسه في FilmCraft، مع ترتيب المقاطع على المخطط الزمني وظهور Media not found مكان الصورة"
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[0]": {
+      "h": "d41f68c66bd9",
+      "t": "Lemomo (LemoLab)"
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:take-over-an-edit.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:filmcraft:story:captions.heading": {
+      "h": "871b86f0fc4c",
+      "t": "هل يستطيع FilmCraft إضافة ترجمات إلى مقابلة؟"
+    },
+    "rev:filmcraft:story:captions.body": {
+      "h": "b0966f65b912",
+      "t": "**نعم، لكنه يحتاج إلى الكلمات منك.** اكتبها أو استورد ملف SRT، ويمكنك حفظ تصحيحاتك وتوقيتها كملف جديد.\n\nيمكن لـ Premiere Pro نسخ المقابلة، ما يوفر كثيرًا من الكتابة في مقابلة طويلة، رغم أن نصّنا المنسوخ احتوى على بعض الكلمات الخاطئة.\n\n**قد يؤدي تغيير التنسيقات إلى إيقاف التسميات التوضيحية.** قد يعود الإعداد إلى None بينما تظل المعاينة تُظهر الكلمات."
+    },
+    "rev:filmcraft:story:captions.img[0].alt": {
+      "h": "c206ff8cb947",
+      "t": "يعرض FilmCraft ترجمات بجانب مشهد من Tears of Steel وعلى الخط الزمني"
+    },
+    "rev:filmcraft:story:captions.img[1].alt": {
+      "h": "ef14b4ed9e78",
+      "t": "يعرض Premiere Pro المشهد نفسه من Tears of Steel مع الترجمات"
+    },
+    "rev:filmcraft:story:captions.credit[0]": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:filmcraft:story:captions.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:captions.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:color.heading": {
+      "h": "f9149fe4e729",
+      "t": "هل يستطيع FilmCraft ضبط ألوان لقطة دون إضافات؟"
+    },
+    "rev:filmcraft:story:color.body": {
+      "h": "c243faab39fa",
+      "t": "**راقب النطاقات أثناء ضبط اللقطة.** في محرر الويب الخاص بـ FilmCraft، يؤدي تحريك منزلق Temperature إلى تغيير لون الجبال وإزاحة الرسوم البيانية الحمراء والزرقاء بجانب الصورة.\n\nتُظهر لقطات Mac الشاشة نفس الشلال في كلا المحررين. لدى FilmCraft أيضًا عجلات منفصلة للظلال والدرجات المتوسطة والإضاءات. لم نجرّب تلك العجلات.\n\n**يتطلب المظهر الذي يعتمد على إضافة OpenFX إعادة بناء**، لأن FilmCraft لا يستطيع تحميل إضافة من هذا النوع."
+    },
+    "rev:filmcraft:story:color.img[0].alt": {
+      "h": "573734d267fc",
+      "t": "مخططات النطاقات في FilmCraft بجانب لقطة لشلال متجمّد"
+    },
+    "rev:filmcraft:story:color.img[1].alt": {
+      "h": "1bf507add5f3",
+      "t": "أدوات الألوان ومخططات النطاقات في Premiere Pro بجانب الشلال المتجمّد نفسه"
+    },
+    "rev:filmcraft:story:color.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:story:color.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:filmcraft:story:color.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:vertical.heading": {
+      "h": "f82264354917",
+      "t": "هل يستطيع FilmCraft إنشاء فيديوهات عمودية لـ TikTok وReels؟"
+    },
+    "rev:filmcraft:story:vertical.body": {
+      "h": "5fe8c5336df0",
+      "t": "**نعم، في مساحة عمل مصممة لذلك.** تمنح مساحة عمل Vertical الصورة لوحة طويلة خاصة بها، لذا يمكنك رؤية ما إذا كان العنوان ما زال يناسب شاشة الهاتف.\n\nملء إطار 9:16 بلقطات 16:9 يقص نحو ثلثي العرض. يتبع Auto Reframe موضوعك تقريبًا فقط."
+    },
+    "rev:filmcraft:story:vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "فيديو عمودي للشفق القطبي في FilmCraft مع عنوان من ثلاثة أسطر"
+    },
+    "rev:filmcraft:story:vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "وكالة الفضاء الأوروبية"
+    },
+    "rev:filmcraft:story:vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:filmcraft:story:vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "rev:filmcraft:story:audio.heading": {
+      "h": "75675e029b4b",
+      "t": "هل يمكنني خفض الموسيقى عند بدء شخص في الكلام؟"
+    },
+    "rev:filmcraft:story:audio.body": {
+      "h": "6750526c4ff5",
+      "t": "كما في Premiere، **يمكنك خفض الموسيقى أثناء التشغيل وتحرير حركات المنزلق على الخط الزمني.** ولم نسجل مزيجًا بأنفسنا.\n\n**تبقى الإضافات الصوتية خلفًا.** لا يستطيع FilmCraft تحميل VST3 أو Audio Units، لذا فإن المزيج الذي يعتمد عليها يحتاج إلى إعادة بناء."
+    },
+    "rev:filmcraft:story:audio.img[0].alt": {
+      "h": "876f51a69c01",
+      "t": "FilmCraft مع فتح أداة مزج الصوت"
+    },
+    "rev:filmcraft:story:audio.img[1].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro مع فتح أداة مزج الصوت"
+    },
+    "rev:filmcraft:story:audio.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:story:audio.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:filmcraft:story:audio.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:filmcraft:story:audio.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:filmcraft:story:audio.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:filmcraft:story:audio.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:filmcraft:story:audio.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:filmcraft:qa[0][0]": {
+      "h": "e36c18527d53",
+      "t": "هل FilmCraft مجاني؟"
+    },
+    "rev:filmcraft:qa[0][1]": {
+      "h": "bba779306216",
+      "t": "**نعم.** FilmCraft مفتوح المصدر ولا يتطلب اشتراكًا.\n\nتبلغ تكلفة خطة Premiere الفردية من Adobe في الولايات المتحدة $22.99 شهريًا مع التزام سنوي، وتُحصّل الفاتورة شهريًا."
+    },
+    "rev:filmcraft:qa[0][2]": {
+      "h": "15b73ecde154",
+      "t": "خطط Premiere من Adobe"
+    },
+    "rev:filmcraft:qa[1][0]": {
+      "h": "99e1c2e7420b",
+      "t": "هل يمكنني الاحتفاظ باختصارات Premiere؟"
+    },
+    "rev:filmcraft:qa[1][1]": {
+      "h": "987fb6fc9224",
+      "t": "**المفاتيح الشائعة، نعم.** ينفذ Q وW قصات ripple كما في Premiere. ويمكنك تغيير أي مفتاح، ويُظهر FilmCraft عند تعارض مفتاحين."
+    },
+    "rev:filmcraft:qa[1][2]": {
+      "h": "2dcd6b479687",
+      "t": "أدوات التحرير في FilmCraft"
+    },
+    "rev:filmcraft:qa[2][0]": {
+      "h": "43ddd11d03d0",
+      "t": "هل يمكنني استعادة تعديلات بعد تعطل البرنامج؟"
+    },
+    "rev:filmcraft:qa[2][1]": {
+      "h": "c02d685a99a7",
+      "t": "**إنه مصمم لذلك.** يحفظ FilmCraft تلقائيًا ويحتفظ بسجل للتغييرات الأخيرة، لكننا لم نتسبب في عطل للتحقق من ذلك."
+    },
+    "rev:filmcraft:qa[2][2]": {
+      "h": "f15928b0e461",
+      "t": "ملاحظات الحفظ والاستعادة في FilmCraft"
+    },
+    "rev:filmcraft:qa[3][0]": {
+      "h": "0cbc871fe37d",
+      "t": "هل ستُفتح لقطات الكاميرا لدي على Windows أو Linux؟"
+    },
+    "rev:filmcraft:qa[3][1]": {
+      "h": "c4e9f474dbc2",
+      "t": "**لا إذا كان 10-bit 4:2:2 H.264 أو HEVC.** تحتاج تلك الملفات إلى Mac متوافق."
+    },
+    "rev:filmcraft:qa[3][2]": {
+      "h": "da505dafc6e6",
+      "t": "قيود تنسيقات الكاميرا في FilmCraft"
+    },
+    "rev:filmcraft:qa[4][0]": {
+      "h": "70f21d5e7e69",
+      "t": "هل يمكنني استيراد خط زمني من Final Cut Pro إلى FilmCraft؟"
+    },
+    "rev:filmcraft:qa[4][1]": {
+      "h": "ee89e7037773",
+      "t": "**لا مع بقاء كل شيء في مكانه.** لم يحتفظ أي من الملفات المنشورة التي جرّبناها بالعناوين على الخط الزمني الرئيسي.\n\nيذكر FilmCraft أيضًا إصدارات FCPXML أقدم من تلك التي يذكرها Apple للتصدير."
+    },
+    "rev:filmcraft:qa[4][2]": {
+      "h": "f45c18b9eaf6",
+      "t": "تنسيقات الخط الزمني في FilmCraft"
+    },
+    "rev:filmcraft:note:prproj": {
+      "h": "2fcc231896ad",
+      "t": "لا يستطيع FilmCraft فتح ملفات مشاريع Premiere. يتضمن إصدار اختبار لاحق استيرادًا جزئيًا لم نجرّبه."
+    },
+    "rev:filmcraft:note:multicam": {
+      "h": "e704cadc701d",
+      "t": "يتضمن التطبيقان أدوات للتحرير متعدد الكاميرات. لم نجرّب التبديل بين الكاميرات في أيٍّ منهما."
+    },
+    "rev:filmcraft:note:nest": {
+      "h": "db6d4236ea97",
+      "t": "يتيح لك كلا التطبيقين استخدام تسلسل كمقطع في تسلسل آخر. لم ننشئ تعديلًا متداخلًا في أيٍّ منهما."
+    },
+    "rev:filmcraft:note:mixer": {
+      "h": "7d9bd91f5293",
+      "t": "يمكن لكليهما تسجيل حركات منزلقات الصوت أثناء التشغيل. لم نسجل مزيجًا في أيٍّ منهما."
+    },
+    "rev:filmcraft:note:loudness": {
+      "h": "cc2625e82048",
+      "t": "يتضمن كلاهما مقاييس جهارة الصوت. لم نقس جهارة مزيج في أيٍّ منهما."
+    },
+    "rev:filmcraft:note:captions": {
+      "h": "030f7174f0ed",
+      "t": "فرّغ Premiere الكلام، مع الحاجة إلى بعض التصحيحات. أما FilmCraft فيتطلب كتابة ملفات الترجمة أو استيرادها. لا تتوفر ميزة التفريغ إلا في إصدارات اختبار لاحقة."
+    },
+    "rev:filmcraft:note:cutout": {
+      "h": "967fb9ea5724",
+      "t": "حدّد Object Mask في Premiere ملامح شخص في إطار واحد. لم نتحقق من التتبع. لا يتوفر هذا الخيار في FilmCraft. أزال Ultra Key فيه خلفية خضراء موحدة عن شكل مرسوم، لكن الحافة الناعمة أصبحت أضيق واكتسبت مسحة لونية طفيفة."
+    },
+    "rev:filmcraft:note:steady": {
+      "h": "2002347433a4",
+      "t": "يصحح مثبت FilmCraft في بعدين فقط. لم نجربه على لقطات محمولة باليد."
+    },
+    "rev:filmcraft:note:linux": {
+      "h": "896ca3d2e2d1",
+      "t": "يحظى FilmCraft باختبارات أقل على Windows وLinux مقارنةً بجهاز Mac."
+    },
+    "rev:filmcraft:note:exchange": {
+      "h": "182bab0e5c1f",
+      "t": "لم يُفتح أي من المخططات الزمنية الـ12 التي صدّرناها من Premiere بشكل صحيح في FilmCraft، إذ لم يتمكّن من ربط المقاطع. أعاد Premiere فتح ملفاته المصدّرة بتنسيقي OpenTimelineIO وAAF من دون تعديلات الألوان. وعندما أعاد FilmCraft فتح ملفاته المصدّرة بتنسيقي Final Cut Pro 7 XML وAAF، كان عنوان مفقودًا من كليهما."
+    },
+    "rev:filmcraft:note:srt": {
+      "h": "7daa40a21858",
+      "t": "يمكن لـ Premiere وFilmCraft استيراد ترجمات SRT وحفظها. كما أدرج FilmCraft الكلمات في تصديري MP4 وMOV مع الصوت."
+    },
+    "rev:filmcraft:note:color": {
+      "h": "5b38bb0e117d",
+      "t": "يتضمن كلاهما عجلات ونطاقات قياس. لم نضبط ألوان لقطة باستخدام عجلات FilmCraft."
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "يبلغ سعر Premiere Pro في الولايات المتحدة $22.99 شهريًا ضمن خطة سنوية تُفوتر شهريًا. تم التحقق في ديسمبر 2026."
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "أفضل البدائل المجانية لـ Premiere Pro في 2027"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "واجهة Premiere Pro مفتوحة على فيلم السفر في القطب الشمالي بالنرويج"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro مع أدوات الألوان بجوار شلال متجمد"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro مع ترجمة نصية على مشهد من Tears of Steel"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro مع خلاط الصوت مفتوحًا"
+    },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "لمحرر متكامل على Linux"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "لقص التسجيلات الطويلة دون فقدان الجودة"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "هل سيتسع العنوان والعنصر الأساسي معًا على شاشة الهاتف؟"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "91355b06c92b",
+      "t": "**يؤدي ملء إطار عمودي بلقطة عريضة إلى اقتطاع نحو ثلثي عرضها.** في FilmCraft، توضح مساحة العمل العمودية ما إذا كان العنوان لا يزال ملائمًا. ويصف المطوّرون إعادة التأطير التلقائية بأنها تقريبية، لذا تحقّق من بقاء العنصر في إطار الصورة طوال الوقت."
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "فيديو عمودي للشفق القطبي في FilmCraft مع عنوان من ثلاثة أسطر"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "وكالة الفضاء الأوروبية"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.s": {
+      "h": "76f45682a1f9",
+      "t": "قيّمنا سرعة FilmCraft في [مقارنة CapCut](/apps/alternatives/capcut/#performance)."
+    },
+    "gr:reviews/filmcraft:FilmCraft:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيّم"
+    },
+    "rev:filmcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:filmcraft:slides[1].clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "مساحة العمل Color Grading في FilmCraft تضبط Basic Correction Temperature (-55.2) لمقطع المناظر الجبلية Dawn.mp4، إلى جانب نطاقات RGB Parade المباشرة."
+    },
+    "rev:filmcraft:slides[3].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft مع ترجمة على مشهد من Tears of Steel"
+    },
+    "rev:filmcraft:slides[3].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "hl:filmcraft[0].text": {
+      "h": "59e0fe01512f",
+      "t": "أستخدم FilmCraft لمونتاج الفيديو ولم أواجه أي مشاكل."
+    },
+    "hl:filmcraft[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News، 2026"
+    },
+    "hl:filmcraft[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "لكن مهما حاولت، لم أتمكن من جعل FilmCraft يعيد ربط الوسائط، رغم وجود مربع حوار Relink مألوف جداً."
+    },
+    "hl:filmcraft[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition، 2026"
+    },
+    "rev:filmcraft:method[18][0]": {
+      "h": "792422c29820",
+      "t": "في Premiere Pro 27.0.1 جرّبنا ملفات الترجمة النصية وملفات SRT وعناصر التحكم بالألوان والإطارات المفتاحية وقناعًا على إطار واحد واستيراد المخطط الزمني. وتحققنا من عناصر التحكم الأخرى عبر القوائم والوثائق."
+    },
+    "rev:filmcraft:method[19][0]": {
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي."
+    },
+    "rev:filmcraft:story:color.clip.alt": {
+      "h": "fcaa9982435d",
+      "t": "مساحة العمل Color Grading في FilmCraft تضبط Basic Correction Temperature (-55.2) لمقطع المناظر الجبلية Dawn.mp4، إلى جانب نطاقات RGB Parade المباشرة."
+    }
+  }
+}

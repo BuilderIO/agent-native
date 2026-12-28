@@ -1,0 +1,428 @@
+{
+  "units": {
+    "rev:mail:title": {
+      "h": "d0f478912613",
+      "t": "Agent-Native Mail 评测 2027：它能取代 Gmail 收件箱吗？"
+    },
+    "rev:mail:edition": {
+      "h": "72f2560678de",
+      "t": "审核于 2026年12月"
+    },
+    "rev:mail:choice": {
+      "h": "bf44a57d3650",
+      "t": "一款免费的 Gmail 邮件客户端"
+    },
+    "rev:mail:reason": {
+      "h": "d41da20391a9",
+      "t": "我们制作 Agent-Native Mail，这是一款免费收件箱应用，可将多个 Gmail 账户合并到一个以键盘为先的列表中，并能一次搜索全部账户。**请在旁边保留 Gmail，用于手机提醒和离线邮件。**"
+    },
+    "rev:mail:headline": {
+      "h": "aaec1702d1d7",
+      "t": "Agent-Native Mail 看起来是什么样？"
+    },
+    "rev:mail:body": {
+      "h": "9795728350d2",
+      "t": "**用起来像一个更安静的 Gmail：每个对话只占一行，沿用你现有的 Gmail 标签，还可以用 Add Split 创建自定义选项卡。**\n\n我们在网页应用里写了工作坊议程，并把它留在未发送状态。首图里的 High、Medium 和 Low 分组来自 Priority Inbox mod。第二张图库图片里的回复框来自 Docked Compose。"
+    },
+    "rev:mail:result": {
+      "h": "a4b2bc9a882e",
+      "t": "**日常分拣全程留在键盘上。**用 j 和 k 移动，按 E 标记完成或按 H 设置提醒，并用 ⌘K 打开 Mail Commands，无需开启 Gmail 中隐藏的快捷键设置。"
+    },
+    "rev:mail:snag": {
+      "h": "4630d3346fb7",
+      "t": "**Agent-Native Mail 目前仍是 alpha，需要保持联网。**手机提醒和离线邮件仍来自 Gmail，而且雇主或学校可能会阻止外部应用。"
+    },
+    "rev:mail:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:mail:tradeoff": {
+      "h": "66cc84487fe6",
+      "t": "**Agent-Native Mail 把多个 Gmail 账户集中到你电脑上的一个收件箱里，并能用一次查询搜索所有账户。**在电脑上使用 Gmail 时你需要切换账户，而 Gmail 的手机应用已经有「All inboxes」视图。\n\n**你需要放弃 Chrome 和手机应用中的 Gmail 离线模式。**两个应用打开的是同一个 Gmail 邮箱，所以不换地址也能试用 Agent-Native Mail。"
+    },
+    "rev:mail:takeaway": {
+      "h": "05b06e55c195",
+      "t": "**如果你在电脑上同时用多个 Gmail 账户，可以试试 Agent-Native Mail**，它能一次搜索所有账户、通过键盘分拣，并自定义收件箱分栏，无需更换 Gmail 地址。\n\n**如果你依赖 Chrome 中的离线访问，或同一款应用需跨手机和桌面使用，请继续用 Gmail。**如果你只是想减少单个收件箱的杂乱，先关掉 Gmail 的 Promotions 和 Social 标签页。"
+    },
+    "rev:mail:feedback": {
+      "h": "5b2d423181da",
+      "t": "Builder.io 制作 Agent-Native Mail 并运营此网站。我们按照与其他应用相同的规则为自己的应用评级。\n\nAgent-Native Mail 的说明来自其 Apps & Mods 上架页面、开源模板代码以及我们发布的、使用合成邮件的截图。我们的搜索结果涵盖单个 Gmail 账户。跨账户搜索仍未经验证，图中展示的 mods（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）也未经验证。Gmail 的功能说明来自 Google 的帮助页面。"
+    },
+    "rev:mail:desc": {
+      "h": "6c6045fda8c9",
+      "t": "Agent-Native Mail 将多个 Gmail 账户集中到一个以键盘为先的收件箱中，并能一次搜索所有账户。看看它与 Gmail 并排时能处理什么。"
+    },
+    "rev:mail:v.intro": {
+      "h": "b2299bd97106",
+      "t": "在电脑上，Gmail 把多个账户分散在不同的标签页中，许多快捷键默认关闭。**一个以键盘为先的收件箱能否一次处理多个 Gmail 账户，还是说你仍然需要 Gmail 在旁边配合？**"
+    },
+    "rev:mail:v.good[0]": {
+      "h": "d01a08b8a55b",
+      "t": "**一次搜索多个 Gmail 账户。**一个收件箱把已连接的 Gmail 账户集中在一起，一次查询即可覆盖所有账户，而不是像电脑上的 Gmail 那样切换标签页。"
+    },
+    "rev:mail:v.good[1]": {
+      "h": "eaa71d40f8fc",
+      "t": "**用键盘处理邮件。**用 j 和 k 或方向键逐条浏览对话，一次按键即可标记完成或稍后处理，并在对话旁直接回复。"
+    },
+    "rev:mail:v.bad[0]": {
+      "h": "e78c140d0cc4",
+      "t": "**仅支持 Gmail 账户。**它不能连接 Outlook、iCloud 或 Yahoo 邮件。"
+    },
+    "rev:mail:v.bad[1]": {
+      "h": "58f3b802a4c2",
+      "t": "**没有离线模式，也没有手机应用。**你需要联网，而且在手机上仍要保留 Gmail 来处理移动邮件和提醒。"
+    },
+    "rev:mail:v.bad[2]": {
+      "h": "9f45ebce5dc9",
+      "t": "**断开连接只停止新的访问，不删除已存储的数据。**在你的 Google 账户中撤销访问可阻止它读取邮件，但删除任何已存储内容需要联系我们。"
+    },
+    "rev:mail:win.alt": {
+      "h": "4d47e2284a8e",
+      "t": "装有可选 Priority Inbox mod 的 Agent-Native Mail，上方显示 All、Important、Other 和 Studio 标签页，合成消息按 High、Medium 和 Low 分组"
+    },
+    "rev:mail:slides[0].alt": {
+      "h": "7faf8a157e9a",
+      "t": "Agent-Native Mail 中一封未发送的工作坊议程草稿，收件人字段为空，草稿下方有 Send、Send later 和 Remind me"
+    },
+    "rev:mail:method[0][0]": {
+      "h": "312d8727c8da",
+      "t": "我们确认 Gmail 网页版在 5 个月里有更新。Google 的公告没有说明每次推送具体何时全部完成。"
+    },
+    "rev:mail:method[1][0]": {
+      "h": "c113f2fcc80a",
+      "t": "我们使用了其在 Apps & Mods 中的上架页面、开源模板代码以及我们发布的合成邮件截图。我们的搜索结果涵盖单个 Gmail 账户。跨账户搜索仍未经验证，图中展示的 mods 也未经验证。"
+    },
+    "rev:mail:method[2][0]": {
+      "h": "a24f4c84bbc4",
+      "t": "两款应用打开的是同一个邮箱。我们尚未测试规则、签名和设置能否顺利迁移，因此没有兼容性评分。"
+    },
+    "rev:mail:method[3][0]": {
+      "h": "78960f8bb682",
+      "t": "本页用户评价的分类由 Gemini 模型协助完成。其开发者 Google 也开发了 Gmail。"
+    },
+    "rev:mail:method[4][0]": {
+      "h": "fcf0be1bb081",
+      "t": "Gmail 是 Google LLC 的商标。本评测未经 Google 认可，也与 Google 没有任何关联。"
+    },
+    "rev:mail:compat.heading": {
+      "h": "3f6d8008a5d6",
+      "t": "Agent-Native Mail 支持 Outlook 或多个账号吗？"
+    },
+    "rev:mail:compat.body": {
+      "h": "ec96cc250fae",
+      "t": "**雇主或学校可能不允许在其 Google 账户上使用外部应用。**Gmail 手机应用已经能把多个账户一起显示，Thunderbird 也能在桌面收件箱中合并 Gmail、Outlook 和 Yahoo。"
+    },
+    "rev:mail:compat.evidence": {
+      "h": "1390b993510e",
+      "t": "如何在 Gmail 应用中添加其他账号"
+    },
+    "rev:mail:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你需要准备"
+    },
+    "rev:mail:compat.table.takeaway": {
+      "h": "48008e33da97",
+      "t": "Gmail 账户请使用 Agent-Native Mail。如果你的收件箱还需要包括 Outlook 或 Yahoo，可以试试 Thunderbird。"
+    },
+    "rev:mail:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:mail:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "可以期待什么"
+    },
+    "rev:mail:compat.table.row[0].c[0]": {
+      "h": "0f283902011f",
+      "t": "使用 Google 登录"
+    },
+    "rev:mail:compat.table.row[0].c[1]": {
+      "h": "b48e6cc7cf40",
+      "t": "我们的介绍页说明，您可以使用已有的 Gmail 账号。**您可以继续同时使用 Gmail**。"
+    },
+    "rev:mail:compat.table.row[1].c[0]": {
+      "h": "045a99a97d29",
+      "t": "仅支持 Gmail"
+    },
+    "rev:mail:compat.table.row[1].c[1]": {
+      "h": "8b7584a6d9bd",
+      "t": "只能连接 Gmail，不能连接 Outlook、iCloud 或 Yahoo。"
+    },
+    "rev:mail:compat.table.row[2].c[0]": {
+      "h": "f6751cc436bd",
+      "t": "有文档说明"
+    },
+    "rev:mail:compat.table.row[2].c[1]": {
+      "h": "3c8683ae4264",
+      "t": "**可以一起查看和搜索来自多个 Gmail 账户的消息。** 这在 Mail 项目和模板代码中有记录；我们只用一个账户测试了搜索功能。"
+    },
+    "rev:mail:qa[0][0]": {
+      "h": "242dec3ccd0c",
+      "t": "我的 Gmail 过滤器还能用吗？"
+    },
+    "rev:mail:qa[0][1]": {
+      "h": "8e1f5ba7895f",
+      "t": "**应该可以。**它们是在 Gmail 中设置的，Google 会用它们对新邮件分类。我们的隐私政策称我们的 Mail 应用可以更改 Gmail 设置，包括过滤器。\n\n我们还没有用它测试过滤器。"
+    },
+    "rev:mail:qa[0][2]": {
+      "h": "8ef1387ccb17",
+      "t": "Gmail 过滤器的工作方式"
+    },
+    "rev:mail:qa[1][0]": {
+      "h": "bef6044ba634",
+      "t": "Agent-Native Mail 能读取和保留哪些内容？"
+    },
+    "rev:mail:qa[1][1]": {
+      "h": "cd26036de0f7",
+      "t": "**我们的隐私政策称，我们的 Mail 应用可以读取你的消息和附件、发送你写好的邮件，并更改标签以及过滤器等 Gmail 设置。**它没有说明具体指哪个版本；数据不会被出售、用于广告或训练通用 AI 模型，Mail 还会查找你的联系人。\n\nGoogle 数据可与协助运营服务的公司共享，已删除的信息可能在备份中保留一段时间。"
+    },
+    "rev:mail:qa[1][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native 如何处理 Google 数据"
+    },
+    "rev:mail:qa[2][0]": {
+      "h": "73112ffb81b6",
+      "t": "如何移除 Agent-Native Mail？"
+    },
+    "rev:mail:qa[2][1]": {
+      "h": "b9bc6ea59651",
+      "t": "**在 Google 账号的关联应用列表中撤销它的访问权限。**这样它就无法再读取你的邮件。但这不会删除已存储的内容，因此请通过我们的联系页面联系我们，并提出删除请求。"
+    },
+    "rev:mail:qa[2][2]": {
+      "h": "f4daea444c3d",
+      "t": "就 Agent-Native 联系我们"
+    },
+    "rev:mail:qa[3][0]": {
+      "h": "44afeeb0c3ff",
+      "t": "它能释放 Gmail 存储空间吗？"
+    },
+    "rev:mail:qa[3][1]": {
+      "h": "ac0d24162224",
+      "t": "**不会。** 邮件仍会占用 Google 账号的存储空间（免费 15 GB）。你可以删除大邮件或 Drive 和 Photos 中的文件，然后清空各处的垃圾箱。"
+    },
+    "rev:mail:qa[3][2]": {
+      "h": "6a0bad338dd6",
+      "t": "Google 存储空间的计入范围"
+    },
+    "rev:mail:qa[4][0]": {
+      "h": "1f6b9f241505",
+      "t": "我可以改为关闭 Gmail 中的 AI 吗？"
+    },
+    "rev:mail:qa[4][1]": {
+      "h": "5ac5089a3163",
+      "t": "**大部分可以，而且您无需为此安装其他应用。**在 Gmail 设置中，关闭“Google Workspace 智能功能”，即可停用 Gemini 的摘要和草稿。关闭“Gmail、Chat 和 Meet 中的智能功能”也会停用文字建议，但促销和社交分类标签也会随之消失。"
+    },
+    "rev:mail:qa[4][2]": {
+      "h": "4980f01326d9",
+      "t": "Gmail 智能功能设置"
+    },
+    "rev:mail:qa[5][0]": {
+      "h": "80ad34a3b3a2",
+      "t": "这篇评测涵盖哪个版本？"
+    },
+    "rev:mail:qa[5][1]": {
+      "h": "7f0a7a566370",
+      "t": "**是较新的版本，可在网页或 Agent-Native 桌面应用中打开。**它与开源模板相互独立。"
+    },
+    "rev:mail:qa[5][2]": {
+      "h": "31cdd64dcf8c",
+      "t": "Agent-Native Mail"
+    },
+    "orig:gmail:plans": {
+      "h": "d1ad841e7c71",
+      "t": "Gmail 免费提供 15 GB 存储空间，与 Google Drive 和 Google Photos 共用。100 GB 的费用为每月 $1.99。面向工作用途的 Google Workspace 起价为每人每月 $7，按年计费。美国价格，核实于 2026 年 12 月。"
+    },
+    "orig:gmail:guideLink": {
+      "h": "88db2fcfc664",
+      "t": "查看免费的 Gmail 替代应用"
+    },
+    "orig:gmail:slides[0].alt": {
+      "h": "948dadb090a2",
+      "t": "Google 绘制的 Gmail 写邮件窗口插图，显示正在撰写的邮件"
+    },
+    "orig:gmail:ch[0].fit": {
+      "h": "edc5b7b278c2",
+      "t": "适用于使用新地址注册的新邮箱"
+    },
+    "orig:gmail:ch[0].cmp": {
+      "h": "5fb15128907e",
+      "t": "如果您想继续使用 Gmail 地址，Thunderbird 和 Agent-Native Mail 可以打开您现有的收件箱。"
+    },
+    "orig:gmail:ch[0].free": {
+      "h": "16bea21c0e71",
+      "t": "免费套餐提供一个邮箱地址，每天最多可收发 150 封邮件。存储空间从 500 MB 起，完成 Mail 设置步骤后可增加到 1 GB。"
+    },
+    "orig:gmail:ch[0].chk": {
+      "h": "7c05274264fb",
+      "t": "2026 年 12 月"
+    },
+    "orig:gmail:ch[0].src": {
+      "h": "37961931c4a7",
+      "t": "Proton 套餐详情"
+    },
+    "orig:gmail:ch[1].fit": {
+      "h": "66d8e1089bea",
+      "t": "适用于无广告的付费邮箱"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "两者都能打开同一个邮箱。我们尚未测试规则、签名和设置能否顺利迁移。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未测试"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "我们无法核实 Agent-Native Desktop 中 Mail 应用的完整发布记录。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "没有公开记录"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.s": {
+      "h": "2029ab55ef0d",
+      "t": "我们无法核实为 Agent-Native Mail 检查的 15 项功能中的 11 项。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前无法测试"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "我们无法评估 Agent-Native Mail 的功能或开发情况，因此没有总体评分。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "目前无法测试"
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "尚无公开评论。"
+    },
+    "gr:reviews/mail:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "评价太少"
+    },
+    "gr:reviews/mail:Gmail:Compatibility.s": {
+      "h": "f4ab154efe2a",
+      "t": "两者都能打开同一个邮箱。我们尚未测试规则、签名和设置能否顺利迁移。"
+    },
+    "gr:reviews/mail:Gmail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未测试"
+    },
+    "rev:mail:note:accounts": {
+      "h": "ad54038895af",
+      "t": "Gmail 的手机应用有“所有收件箱”视图，但在电脑上需要切换账号。Agent-Native Mail 可以把多个 Gmail 账号合并到同一个收件箱里。"
+    },
+    "rev:mail:note:search-mail": {
+      "h": "26badea885a8",
+      "t": "Gmail 按发件人、主题行和消息内的词语搜索。Agent-Native Mail 用一次查询、采用 Gmail 搜索语法跨每个已连接收件箱搜索，并可筛选到单个账户或保存一次搜索。"
+    },
+    "rev:mail:note:attach-files": {
+      "h": "2bc6ccb827be",
+      "t": "在 Gmail 中你可以在撰写时添加附件，也能下载收到的附件。Agent-Native Mail 同样支持在写信时添加附件，并下载收到的文件。"
+    },
+    "rev:mail:note:reading-pane": {
+      "h": "cc1ff97677bf",
+      "t": "在 Gmail 中，可在“收件箱”设置里开启阅读窗格。Agent-Native Mail 则有 Split Reading Pane mod。公开截图展示了它的效果，但我们尚未实际试用。"
+    },
+    "rev:mail:note:labels": {
+      "h": "03feababa831",
+      "t": "Agent-Native Mail 会保留你的 Gmail 标签，并能添加自己的标签，每个标签都有独立的标签页。"
+    },
+    "rev:mail:note:tabs": {
+      "h": "62cacb019630",
+      "t": "Gmail 有固定的分类标签页，例如“推广”和“社交”。Agent-Native Mail 则提供了一个 Add Split 按钮，方便你自定义分类。"
+    },
+    "rev:mail:note:rules": {
+      "h": "230751cb3f23",
+      "t": "Gmail 使用过滤器。Agent-Native Mail 则支持用大白话描述规则来整理邮件，包括打标签和归档。"
+    },
+    "rev:mail:note:snooze": {
+      "h": "7417d234352a",
+      "t": "Agent-Native Mail 可以将邮件延后到你指定的时间再提醒。"
+    },
+    "rev:mail:note:send-later": {
+      "h": "650cd0bac26f",
+      "t": "Agent-Native Mail 支持在你指定的时间定时发送。"
+    },
+    "rev:mail:note:offline": {
+      "h": "98d101b7bd26",
+      "t": "开启离线功能后，Gmail 可以在 Chrome 中离线使用。Agent-Native Mail 需要联网，我们在其中没有找到离线模式。"
+    },
+    "rev:mail:note:summaries": {
+      "h": "09e19c9fac61",
+      "t": "开启智能功能后，Gmail 可以在支持的语言中免费总结长对话。Agent-Native Mail 会在你要求时总结对话。"
+    },
+    "rev:mail:note:shortcuts": {
+      "h": "8fffca16a122",
+      "t": "Gmail 的许多快捷键默认关闭，需要去设置里开启。在 Agent-Native Mail 中，j 和 k 键或方向键可以直接在对话间移动。"
+    },
+    "rev:mail:note:share": {
+      "h": "a87fbf608af3",
+      "t": "Agent-Native Mail 可以复制对话链接。"
+    },
+    "rev:mail:note:phone": {
+      "h": "bd929d5aea4f",
+      "t": "Gmail 有自己的 Android 和 iPhone 应用。Agent-Native Mail 没有独立的手机应用。"
+    },
+    "rev:mail:note:address": {
+      "h": "a75adc9fb25f",
+      "t": "我们的 Mail 页面说明你可以继续使用现有的 Gmail 账号。"
+    },
+    "rev:mail:v.good[2]": {
+      "h": "5bd685717423",
+      "t": "**打造你自己的收件箱分栏和规则。**保留你的 Gmail 标签，用 Add Split 添加自定义标签页，并用通俗语言写规则，对收到的邮件自动打标签、归档、加星标或删除。"
+    },
+    "rev:mail:story:multi-account-search.heading": {
+      "h": "087204d8109b",
+      "t": "我能一次搜索多个 Gmail 账户吗？"
+    },
+    "rev:mail:story:multi-account-search.body": {
+      "h": "a7b729e791a7",
+      "t": "**Mail 的文档说明，一次搜索就能覆盖所有已连接的 Gmail 账号。** 你可以用 Gmail 筛选条件来缩小结果范围，比如 from: 和 is:unread。\n\n按主题搜索时，在我们连接的那个邮箱里找到了正确的会话。不过，我们还没有测试同时跨两个账号搜索的效果。"
+    },
+    "rev:mail:story:keyboard-triage.heading": {
+      "h": "fc40a42d19cd",
+      "t": "不用鼠标，我能清空收件箱吗？"
+    },
+    "rev:mail:story:keyboard-triage.body": {
+      "h": "61d177212764",
+      "t": "**按 E 可以把会话标记为已完成，按 H 可以设置提醒。** 你可以用键盘阅读、回复、稍后处理和归档，草稿就放在会话正下方。\n\n草稿旁边的清单来自可选的“未回答的问题”mod。它在这个示例会话中标出了一个被遗漏的问题。"
+    },
+    "rev:mail:story:keyboard-triage.img[0].alt": {
+      "h": "53c5a711be7d",
+      "t": "Agent-Native Mail 中打开的一个合成对话，带有回复草稿、Send later 和 Remind me 控件，底部有键盘提示，可选的 Unanswered questions mod 标出了一个遗漏的问题"
+    },
+    "rev:mail:story:splits-and-rules.heading": {
+      "h": "3a2a46e82433",
+      "t": "我怎么把新邮件分到各个标签页？"
+    },
+    "rev:mail:story:splits-and-rules.body": {
+      "h": "ff8b08c7f5bf",
+      "t": "**选择“添加拆分”，为某个人或某个主题创建一个专属的收件箱标签页。** 你也可以用通俗的语言描述一条规则，自动为收到的邮件添加标签、归档、加星标或移至垃圾箱。\n\n在收件箱旁阅读邮件是一项单独的功能。可选的 Split Reading Pane 模组可以为 Mail 添加这一功能。Gmail 的收件箱设置中包含阅读窗格功能。"
+    },
+    "rev:mail:story:splits-and-rules.img[0].alt": {
+      "h": "c5ab48c4299e",
+      "t": "Agent-Native Mail 中的“新建拆分收件箱”表单，标签页名称为 Studio reviews，主题筛选条件为“Studio review”"
+    },
+    "rev:mail:perf": {
+      "h": "5de15cc49eb1",
+      "t": "Gmail 仍以大约半秒的优势先显示收件箱。差距过去要大得多。我们 12 月 27 日的修复将 Agent-Native Mail 中首十行的等待时间从近 18 秒缩短到大约一秒半。两个应用打开一个包含 44 封邮件的对话都用了大约两秒。"
+    },
+    "rev:mail:slides[1].alt": {
+      "h": "dc801212e924",
+      "t": "Agent-Native Mail 的单行收件箱列表，带有 All、Important 和 Add Split 标签页，外加一个显示在合成邮件上的停靠回复草稿，包含 Send、Send later 和 Remind me"
+    },
+    "rev:mail:slides[1].caption": {
+      "h": "342da78b4b1e",
+      "t": "图中搭配了我们的 Docked Compose mod。"
+    },
+    "rev:mail:story:keyboard-triage.clip.alt": {
+      "h": "40b6883c2cf5",
+      "t": "虚构账号的 Agent-Native Mail 收件箱中，按 j 通过键盘在收件箱向下移动，按 h 打开 Remind me 菜单并高亮显示下周，按 Escape 关闭菜单回到收件箱"
+    }
+  }
+}

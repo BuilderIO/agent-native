@@ -1,0 +1,375 @@
+// @vitest-environment jsdom
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, assert, expect, it } from "vitest";
+
+import { storeFieldwork } from "../../lib/store-fieldwork.server";
+import { guideScores } from "../../lib/store-report.server";
+import { reviewReport } from "../../lib/store-review.server";
+import { reviewFor } from "./guides";
+import { excel } from "./guides/comparisons/excel";
+import { univerCalcLinuxTrial } from "./guides/google-sheets-performance";
+import { alternatives } from "./store-alternatives-data";
+import {
+  ApartGrades,
+  matchedTasks,
+  speedScores,
+  speedRatios,
+  type Trial,
+  WorkflowTrial,
+} from "./store-fieldwork";
+
+afterEach(cleanup);
+
+const syncTrial: Trial = {
+  metric: "Syncing two folders on one Mac with Syncthing",
+  summary: "All **24 file changes** reached the second folder.",
+  method: "We didn’t time Dropbox.",
+  source: "https://github.com/BuilderIO/agent-native",
+  images: [],
+  runs: [
+    {
+      app: "Syncthing",
+      tasks: [
+        {
+          task: "Create a file",
+          ms: [2282.726, 2280.852, 2290.367, 2335.794, 2293.032, 2312.043],
+        },
+        {
+          task: "Edit the contents",
+          ms: [2277.46, 2292.348, 2295.794, 2295.078, 2302.591, 2289.156],
+        },
+        {
+          task: "Rename the file",
+          ms: [2266.433, 2306.212, 2289.483, 2312.016, 2278.158, 2307.839],
+        },
+        {
+          task: "Delete the file",
+          ms: [2299.182, 6501.039, 2287.881, 2267.271, 2275.453, 2285.078],
+        },
+      ],
+    },
+  ],
+};
+
+const group = "Group two photos in a new folder";
+const compress = "Compress two photos into a ZIP";
+const commandTrial: Trial = {
+  summary: "Both ZIPs preserved the original image bytes.",
+  method: "Four pairs per task.",
+  source: "https://github.com/BuilderIO/agent-native",
+  images: [],
+  runs: [
+    {
+      app: "Finder",
+      tasks: [
+        { task: group, ms: [381.976, 388.468, 379.913, 387.687] },
+        { task: compress, ms: [382.019, 359.812, 383.767, 365.635] },
+      ],
+    },
+    {
+      app: "RustyFiles",
+      tasks: [
+        { task: group, ms: [354.914, 355.112, 353.817, 356.756] },
+        { task: compress, ms: [351.315, 357.403, 357.637, 354.602] },
+      ],
+    },
+  ],
+};
+
+it("shows the measured app and its result before standalone timings", () => {
+  const data = storeFieldwork("en-US", "dropbox");
+  assert.isDefined(data?.grid);
+  const trial = syncTrial;
+  const view = render(<WorkflowTrial trial={trial} names={data.grid.apps} />);
+  expect(view.getByRole("heading").textContent).toContain("Syncthing");
+  expect(view.queryByRole("figure")).toBeNull();
+  expect(view.getByText("24 file changes").closest("details")).toBeNull();
+  expect(view.getByText(/No comparable timing for Dropbox/)).toBeDefined();
+  expect(view.getAllByRole("definition")).toHaveLength(4);
+  // oracle-change: Google Drive is the fourth column and has no comparable timing.
+  expect(speedRatios(data.grid.apps, trial)).toEqual([null, null, null, null]);
+});
+
+// oracle-change: The three two-Mac scores share a trial. Nextcloud keeps its Linux result.
+it("uses the two-Mac sync trial and keeps Nextcloud’s separate Linux grade", () => {
+  const guide = alternatives.find((page) => page.slug === "dropbox");
+  const review = reviewFor("syncthing");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  const page = reviewReport(review);
+  const speed = (id: string) =>
+    comparison.rows.find((row) => row.id === id)?.performance;
+  expect(comparison.originalScores.performance).toBeCloseTo(73.2, 1);
+  expect(page.originalScores.performance).toBe(
+    comparison.originalScores.performance,
+  );
+  expect(speed("google-drive")).toBeCloseTo(14.8, 1);
+  expect(speed("syncthing")).toBeCloseTo(76.6, 1);
+  expect(speed("nextcloud")).toBeCloseTo(34.44036, 3);
+  expect(page.score.performance).toBe(speed("syncthing"));
+  expect(page.trials[0]?.runs.map((run) => run.app)).toEqual([
+    "Syncthing",
+    "Dropbox",
+    "Google Drive",
+  ]);
+  expect(
+    storeFieldwork("en-US", "dropbox")?.additionalTrials?.[0]?.runs.map(
+      (run) => run.app,
+    ),
+  ).toEqual(["Syncthing", "Nextcloud"]);
+});
+
+it("grades RustyFiles, muCommander and Finder on both pages", () => {
+  const guide = alternatives.find((page) => page.slug === "finder");
+  const review = reviewFor("rustyfiles");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  const page = reviewReport(review);
+  for (const scores of [comparison.originalScores, page.originalScores]) {
+    expect(scores.performance).toBeCloseTo(50.01, 2);
+    expect(scores.performanceRange?.[0]).toBeCloseTo(49.11, 2);
+    expect(scores.performanceRange?.[1]).toBeCloseTo(54.48, 2);
+  }
+  const rusty = comparison.rows.find((row) => row.id === "rustyfiles");
+  for (const scores of [rusty, page.score]) {
+    expect(scores?.performance).toBeCloseTo(70.33, 2);
+    expect(scores?.performanceRange).toBeUndefined();
+  }
+  const mu = comparison.rows.find((row) => row.id === "mucommander");
+  expect(mu?.performance).toBeCloseTo(31.66, 2);
+  expect(mu?.performanceRange).toBeUndefined();
+  expect(page.trials[0]?.runs).toEqual(comparison.fieldwork?.trial?.runs);
+  expect(
+    page.trials[0]?.runs.map((run) => run.tasks.map((t) => t.ms.length)),
+  ).toEqual([
+    [5, 5, 5],
+    [5, 5, 5],
+    [7, 7, 7],
+  ]);
+});
+
+it("keeps the earlier two-command check separate from the graded trial", () => {
+  // oracle-change: The new three-job trial replaces the untimed state.
+  const data = storeFieldwork("en-US", "finder");
+  assert.isDefined(data?.grid);
+  assert.isDefined(data.trial);
+  const trial = commandTrial;
+  // oracle-change: muCommander is now a third app on this page, and it wasn’t in this test.
+  const apps = data.grid.apps.filter((app) => app !== "muCommander");
+  expect(matchedTasks(apps, trial).map((row) => row.values)).toEqual([
+    [expect.closeTo(384.83, 2), expect.closeTo(355.01, 2)],
+    [expect.closeTo(373.83, 2), expect.closeTo(356, 2)],
+  ]);
+  expect(
+    trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
+  ).toEqual([
+    [4, 4],
+    [4, 4],
+  ]);
+  // oracle-change: Two tasks no longer earn a speed grade.
+  expect(speedRatios(apps, trial)).toEqual([null, null]);
+});
+
+it("keeps all three browsers in the speed comparison on both guides and reviews", () => {
+  const scores = (slug: string) => {
+    const guide = alternatives.find((page) => page.slug === slug);
+    assert.isDefined(guide);
+    return guideScores(guide);
+  };
+  const chrome = scores("google-chrome");
+  const arc = scores("arc");
+  expect(chrome.originalScores.performance).toBeCloseTo(50.5, 2);
+  expect(arc.originalScores.performance).toBeNull();
+  // oracle-change: The shorter Arc note still excludes Arc from the timed browsers.
+  const note =
+    "Arc wasn’t timed here, so these grades don’t say how they compare with Arc.";
+  for (const page of [chrome, arc]) {
+    const brave = page.rows.find((row) => row.id === "brave");
+    expect(brave?.performance).toBeCloseTo(49.33, 2);
+    expect(brave?.performanceRange?.[1]).toBeGreaterThan(50);
+    expect(page.rows.find((row) => row.id === "zen")?.performance).toBe(100);
+  }
+  expect(arc.rows.find((row) => row.id === "zen")?.performanceNote).toBe(note);
+  expect(arc.rows.find((row) => row.id === "brave")?.performanceNote).toBe(
+    note,
+  );
+  const brave = reviewFor("brave");
+  const zen = reviewFor("zen");
+  assert(brave && zen);
+  const bravePage = reviewReport(brave);
+  const zenPage = reviewReport(zen);
+  expect(bravePage.score.performance).toBe(
+    chrome.rows.find((row) => row.id === "brave")?.performance,
+  );
+  expect(bravePage.originalScores.performance).toBe(
+    chrome.originalScores.performance,
+  );
+  expect(zenPage.score.performance).toBe(100);
+  expect(zenPage.score.performanceNote).toBe(note);
+  expect(zenPage.originalScores.performance).toBeNull();
+  for (const page of [bravePage, zenPage]) {
+    expect(page.trials[0]?.runs).toEqual(chrome.fieldwork?.trial?.runs);
+    expect(page.trials[0]?.runs.map(({ app }) => app)).toEqual([
+      "Google Chrome",
+      "Brave",
+      "Zen",
+    ]);
+  }
+});
+
+it("grades local video editing on the Mac and keeps Linux downloads separate", () => {
+  const guide = alternatives.find((page) => page.slug === "loom");
+  const review = reviewFor("clips");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  // oracle-change: both services ran online for five rounds. Keep local recording and editing separate.
+  expect(comparison.originalScores.performance).toBeCloseTo(97.54745, 4);
+  const recordings =
+    storeFieldwork("en-US", "loom")?.additionalTrials?.filter((t) => t.apart) ??
+    [];
+  // oracle-change: Cap and Loom now have their own recording comparison.
+  expect(recordings).toHaveLength(3);
+  const [recording, cap, local] = recordings;
+  assert.isDefined(cap);
+  expect(cap.runs.map((run) => run.tasks.map((task) => task.actions))).toEqual([
+    [1, 2, 2],
+    [1, 2, 2],
+  ]);
+  expect(
+    speedScores(["Cap", "Loom"], cap).map((result) => result?.score.toFixed(2)),
+  ).toEqual(["100.00", "20.94"]);
+  assert.isDefined(recording);
+  assert.isDefined(local);
+  const apps = ["Loom", "Agent-Native Clips"];
+  const hosted = speedScores(apps, recording);
+  expect(hosted[0]?.score).toBeCloseTo(97.54745, 4);
+  expect(hosted[1]?.score).toBeCloseTo(75.96607, 4);
+  expect(hosted[1]?.range?.[0]).toBeCloseTo(73.59676, 4);
+  expect(hosted[1]?.range?.[1]).toBeCloseTo(77.13678, 4);
+  const localScores = speedScores(apps, local);
+  expect(localScores[0]?.score).toBeCloseTo(52.02202, 4);
+  expect(localScores[1]?.score).toBe(100);
+  expect(recording.gradeNotes?.Loom).toContain("Clips is ours");
+  expect(comparison.rows.find((row) => row.app === "Cap")?.performance).toBe(
+    100,
+  );
+  // oracle-change: The Loom page and the Clips review grade Clips from the test with Loom.
+  expect(reviewReport(review).score.performance).toBeCloseTo(75.96607, 4);
+  expect(
+    comparison.rows.find((row) => row.app === "Agent-Native Clips")
+      ?.performance,
+  ).toBeCloseTo(75.96607, 4);
+  const linux = storeFieldwork("en-US", "loom")?.additionalTrials?.[0];
+  expect(linux?.platform).toBe("linux");
+  expect(linux?.graded).toBeFalsy();
+  expect(linux?.method).toContain("stored original unchanged");
+});
+
+it("uses the same hosted inbox for Gmail and Mail and keeps Thunderbird’s separate MailCraft test", () => {
+  const guide = alternatives.find((page) => page.slug === "gmail");
+  const review = reviewFor("mail");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  // oracle-change: The December 27 hosted retest includes five rounds after the inbox fix.
+  expect(comparison.originalScores.performance).toBeCloseTo(99.2502, 4);
+  const [, mail] = speedScores(
+    ["Gmail", "Agent-Native Mail"],
+    comparison.fieldwork?.trial,
+  );
+  expect(mail?.range?.[0]).toBeCloseTo(86.9865, 4);
+  expect(mail?.range?.[1]).toBeCloseTo(90.7661, 4);
+  expect(
+    comparison.rows.find((row) => row.app === "Thunderbird")?.performance,
+  ).toBeCloseTo(12.86843, 4);
+  expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
+});
+
+it("shows each separate spreadsheet pair with its own scores", () => {
+  for (const [trial, expected] of [
+    [
+      excel.additionalTrials?.find((t) =>
+        t.runs.some((run) => run.app === "Microsoft Excel"),
+      ),
+      [87.9895, 35.8784],
+    ],
+    [
+      excel.additionalTrials?.find(
+        (t) =>
+          t.platform === "mac" &&
+          t.runs.some((run) => run.app === "GenOffice Sheets"),
+      ),
+      [21.477, 84.328],
+    ],
+    [univerCalcLinuxTrial, [17.665, 100]],
+  ] as const) {
+    assert(trial);
+    const scores = speedScores(
+      trial.runs.map((run) => run.app),
+      trial,
+    );
+    const view = render(<ApartGrades trial={trial} />);
+    const rows = view.getAllByRole("listitem");
+    expected.forEach((score, index) => {
+      expect(scores[index]?.score).toBeCloseTo(score, 3);
+      expect(rows[index]?.textContent).toContain(
+        String(Number(score.toFixed(1))),
+      );
+    });
+    view.unmount();
+  }
+});
+
+it("keeps composer scores separate from opening saved chats", () => {
+  const data = storeFieldwork("en-US", "chatgpt");
+  const composer = data?.additionalTrials?.find((t) =>
+    t.runs.some((run) => run.app === "ChatGPT"),
+  );
+  assert(data?.trial && composer);
+  const pair = speedScores(["ChatGPT", "Open WebUI"], composer);
+  expect(pair[0]?.score).toBeCloseTo(41.8456, 3);
+  expect(pair[1]?.score).toBeCloseTo(82.3913, 3);
+  const table = speedScores(
+    ["ChatGPT", "Open WebUI", "Jan", "Gemini"],
+    data.trial,
+    data.additionalTrials,
+  );
+  expect(table[0]?.score).toBeCloseTo(41.8456, 3);
+  expect(table[1]?.score).toBeCloseTo(85.5, 1);
+  expect(table[2]?.score).toBeCloseTo(23.6, 1);
+  const gemini = data.additionalTrials?.find((t) => t.plannedRounds === 7);
+  assert(gemini);
+  expect(table[3]?.score).toBeCloseTo(42.9, 1);
+  expect(speedScores(["Gemini", "Open WebUI"], gemini)[1]?.score).toBeCloseTo(
+    53.8,
+    1,
+  );
+});
+
+// oracle-change: Manus and OpenClaw now use the desktop trial. Hermes keeps its separate terminal trial.
+it("grades local commands separately from Manus and AI answers", () => {
+  const data = storeFieldwork("en-US", "manus");
+  assert(data?.trial);
+  for (const run of data.trial.runs)
+    expect(run.tasks.map((t) => t.actions)).toEqual([1, 1, 7]);
+  const names = ["Manus", "OpenClaw", "Hermes Agent"];
+  const scores = speedScores(names, data.trial, data.additionalTrials);
+  expect(scores[0]?.score).toBeCloseTo(88.7086, 4);
+  expect(scores[1]?.score).toBeCloseTo(85.5597, 4);
+  expect(scores[2]?.score).toBeCloseTo(82.501517, 3);
+  const guide = alternatives.find(({ slug }) => slug === "manus");
+  const review = reviewFor("openclaw");
+  assert(guide && review);
+  const comparison = guideScores(guide);
+  expect(comparison.originalScores.performance).toBeCloseTo(88.7086, 4);
+  const terminal = speedScores(names, data.additionalTrials?.[0]);
+  expect(terminal[0]).toBeNull();
+  expect(terminal[1]?.score).toBeCloseTo(67.483982, 3);
+  expect(terminal[2]?.score).toBeCloseTo(82.501517, 3);
+  expect(
+    comparison.rows.find((row) => row.app === "OpenClaw")?.performance,
+  ).toBeCloseTo(85.5597, 4);
+  expect(
+    comparison.rows.find((row) => row.app === "Hermes Agent")?.performance,
+  ).toBeCloseTo(82.501517, 3);
+  expect(reviewReport(review).score.performance).toBeCloseTo(85.5597, 4);
+});

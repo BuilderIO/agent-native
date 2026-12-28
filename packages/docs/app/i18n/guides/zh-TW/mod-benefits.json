@@ -1,0 +1,3728 @@
+{
+  "units": {
+    "mod:simple-sidebar:intro": {
+      "h": "0dd00b27a208",
+      "t": "**新訊息進來時，已釘選的聊天會留在原位**。跨專案依序顯示「Pinned」和「Recents」，後者依最後傳送時間排列。每列只顯示提供者標誌、標題，以及一個狀態標記或簡短時間。"
+    },
+    "mod:simple-sidebar:points.0": {
+      "h": "85011d3749f7",
+      "t": "聊天進行中時，時間會改為轉圈圖示；聊天結束後則會改為勾號。"
+    },
+    "mod:simple-sidebar:points.1": {
+      "h": "2409bc299b3a",
+      "t": "將游標移至某一列或使其取得焦點，即可在 Settle 旁看到 Pin 或 Unpin。"
+    },
+    "mod:simple-sidebar:points.2": {
+      "h": "f72cdeda7ef7",
+      "t": "專案資料夾和拉取請求、終端機、問題、草稿及子代理標記都會隱藏，側邊欄只顯示聊天。"
+    },
+    "mod:simple-sidebar:howTo": {
+      "h": "0b1665811ea1",
+      "t": "開啟任何一列即可繼續該聊天。"
+    },
+    "mod:mail-priority-inbox:intro": {
+      "h": "719072f5d62e",
+      "t": "**優先查看需要你處理的對話，並依高、中、低分組**，而不是面對一份沒有區別的清單。"
+    },
+    "mod:mail-priority-inbox:points.0": {
+      "h": "a01db5d6f0bc",
+      "t": "優先排序可在收件匣檢視中使用；連結 AI 提供者後即可啟用。"
+    },
+    "mod:mail-priority-inbox:points.1": {
+      "h": "4fcd07bc314b",
+      "t": "我們尚未測試它整理真實郵件的效果，請把分組當作起始排序，而非判定結果。"
+    },
+    "mod:mail-priority-inbox:howTo": {
+      "h": "0c933a8e352e",
+      "t": "開啟「Priority Inbox」，然後先處理「High」群組。"
+    },
+    "mod:figcraft-classic-tools:intro": {
+      "h": "f4fc21a9168a",
+      "t": "**將工具列移到視窗頂端**，左側放「Layers」、右側放「Design」，就像 Figma 早期的版面配置。"
+    },
+    "mod:figcraft-classic-tools:points.0": {
+      "h": "ee9ada9cbba3",
+      "t": "工具不會再浮在設計畫面的底部。"
+    },
+    "mod:figcraft-classic-tools:points.1": {
+      "h": "ee9312306cd4",
+      "t": "「Layers」和「Assets」會以分頁形式放在左側面板頂端，旁邊不會多出一排圖示。"
+    },
+    "mod:figcraft-classic-tools:points.2": {
+      "h": "42e38bf68f6f",
+      "t": "「Share」、「Present」和縮放功能會與工具列放在同一列。"
+    },
+    "mod:figcraft-classic-tools:points.3": {
+      "h": "2ded633d3674",
+      "t": "你熟悉的工具和鍵盤快速鍵都能照常使用。"
+    },
+    "mod:figcraft-classic-tools:howTo": {
+      "h": "118f79a65c67",
+      "t": "在寬視窗中，選擇 View → Panels → Classic UI。在同一個選單中即可關閉。"
+    },
+    "mod:calendar-conflict-preview:intro": {
+      "h": "f2ca52f0bcfc",
+      "t": "發送邀請前，先查看**提議的會議時間會與哪些行程重疊**。"
+    },
+    "mod:calendar-conflict-preview:points.0": {
+      "h": "1b7a4598b97d",
+      "t": "你可以查看哪些活動時間衝突，並在行事曆上試看最多兩個替代時段。"
+    },
+    "mod:calendar-conflict-preview:points.1": {
+      "h": "f5ad349f8786",
+      "t": "預覽時間不會儲存活動或通知來賓。任何可用時間不明的人，仍會標示為不明。"
+    },
+    "mod:calendar-conflict-preview:howTo": {
+      "h": "0ed7f69d276c",
+      "t": "在有衝突且尚未儲存的活動中，使用「Conflict Preview」試選其他時間。準備好後再儲存。"
+    },
+    "mod:browser-element-picker:intro": {
+      "h": "ddc7d7a0447a",
+      "t": "在聊天旁的瀏覽器中**選取頁面元素，它就會以可移除的標籤形式加入下一則訊息**，顯示在撰寫區上方。標籤會標示元素名稱，讓你的要求指向頁面上的正確位置。"
+    },
+    "mod:browser-element-picker:points.0": {
+      "h": "74457f3a12a5",
+      "t": "標籤會顯示元件或標籤名稱，並附上簡短名稱、文字或選取器資訊；傳送前可以移除。"
+    },
+    "mod:browser-element-picker:points.1": {
+      "h": "4026b46e6ba6",
+      "t": "訊息內容會包含選取器、角色和無障礙名稱或文字片段；如果有資料，也會包含 React 原始檔案和位置。"
+    },
+    "mod:browser-element-picker:points.2": {
+      "h": "72ea4abf2130",
+      "t": "跨來源 iframe 的內部頁面無法存取，因此標籤會改為顯示 iframe 及其來源。"
+    },
+    "mod:browser-element-picker:howTo": {
+      "h": "951befc5d4db",
+      "t": "在瀏覽器工具列選擇「Select element」，再點選頁面上的元素，接著在撰寫區描述要做的變更。按 Esc 可取消選取。"
+    },
+    "mod:mail-split-pane:intro": {
+      "h": "33a6e74ad524",
+      "t": "**左側保留收件匣清單，右側閱讀選取的對話**，不必逐一開啟訊息。"
+    },
+    "mod:mail-split-pane:points.0": {
+      "h": "0c1e0e4ed202",
+      "t": "拖曳清單與郵件之間的分隔線可調整寬度，連按兩下可重設。"
+    },
+    "mod:mail-split-pane:points.1": {
+      "h": "6350a46824f0",
+      "t": "視窗寬度至少需要 1024 px。"
+    },
+    "mod:mail-split-pane:howTo": {
+      "h": "8a4563f1a89b",
+      "t": "開啟 Reading pane，再點選郵件或按 J 逐一瀏覽對話。"
+    },
+    "mod:excalidraw-code-window:intro": {
+      "h": "c007b9e955e1",
+      "t": "在圖表相關部分旁邊放上**易讀的程式碼範例**。"
+    },
+    "mod:excalidraw-code-window:points.0": {
+      "h": "8021e987c6af",
+      "t": "選擇語言即可為語法上色。"
+    },
+    "mod:excalidraw-code-window:points.1": {
+      "h": "4bde07f2c781",
+      "t": "變更視窗標題，或在淺色與深色程式碼主題間切換。若長程式碼行換行，可將視窗拉寬。"
+    },
+    "mod:excalidraw-code-window:howTo": {
+      "h": "2fe4cb334f39",
+      "t": "選擇「Code window」並貼上程式碼。再次雙擊視窗即可編輯。"
+    },
+    "mod:inbox:intro": {
+      "h": "c3a459bc821e",
+      "t": "「Inbox」位於「Pinned」和「Recents」上方，彙整**跨專案等待處理的問題、核准事項和計畫審查**。每個待處理聊天只會顯示一次；在原聊天中回覆後，就會回到原本的位置。"
+    },
+    "mod:inbox:points.0": {
+      "h": "affa97e71f47",
+      "t": "開啟某一列即可在原聊天中回覆或審查要求，系統不會替你核准任何事項，將游標移到列標題上會顯示完整要求。"
+    },
+    "mod:inbox:points.1": {
+      "h": "f9ab1bb8dcc5",
+      "t": "已執行 Settle 的聊天即使仍有要求待處理也不會顯示，沒有等待處理的事項時 Inbox 會消失。"
+    },
+    "mod:inbox:points.2": {
+      "h": "5ae9e1d1acf3",
+      "t": "「Clear from Inbox」只會隱藏該項要求；選擇「Show」即可讓已清除的要求重新顯示。"
+    },
+    "mod:inbox:howTo": {
+      "h": "f3c5f9558d48",
+      "t": "在「Inbox」中開啟某一列，並在該聊天中回覆；或使用「Clear from Inbox」隱藏該項要求，再選擇「Show」讓它重新顯示。"
+    },
+    "mod:photocraft-history-wipe:intro": {
+      "h": "4893b8e2754d",
+      "t": "不用來回切換，就能**查看編輯造成的變化**。畫布上會同時顯示較早版本和目前畫面，中間有一道可拖曳的分隔線。"
+    },
+    "mod:photocraft-history-wipe:points.0": {
+      "h": "39ce1357974e",
+      "t": "比較兩個版本中的相同位置。放大或移動畫面時，兩側都會保持對齊。"
+    },
+    "mod:photocraft-history-wipe:points.1": {
+      "h": "8440e7ef8f85",
+      "t": "在「History」面板中選擇任何步驟或快照，找出編輯過頭的那一步。"
+    },
+    "mod:photocraft-history-wipe:points.2": {
+      "h": "929aa4552596",
+      "t": "切換到其他步驟時，分隔線會留在原位。"
+    },
+    "mod:photocraft-history-wipe:points.3": {
+      "h": "7311b8aa9943",
+      "t": "比較時，你的圖層、選取項目和復原記錄都會維持原樣。"
+    },
+    "mod:photocraft-history-wipe:howTo": {
+      "h": "e100298e98b7",
+      "t": "在「History」面板中選擇一個步驟，點選「Pin Wipe」並拖曳分隔線。按 Escape 關閉比較畫面。"
+    },
+    "mod:calendar-focus-blocks:intro": {
+      "h": "2668ac614eb2",
+      "t": "在忙碌的行事曆中**找出一段完整的一到兩小時空檔**，不必自己逐一檢查。"
+    },
+    "mod:calendar-focus-blocks:points.0": {
+      "h": "cc4f784cf8c4",
+      "t": "你可以在目前查看的日期中搜尋 60、90 或 120 分鐘的時段。"
+    },
+    "mod:calendar-focus-blocks:points.1": {
+      "h": "f0c8077a0b07",
+      "t": "先以草稿方式檢視建議時段，再將它加入行事曆。"
+    },
+    "mod:calendar-focus-blocks:howTo": {
+      "h": "f46cfa148dc8",
+      "t": "選擇「Suggest focus blocks」，設定時段長度，再選擇「Suggest open times」。"
+    },
+    "mod:mail-compose-dock:intro": {
+      "h": "8f509904ea40",
+      "t": "撰寫草稿時**仍可查看收件匣**，不會有撰寫視窗蓋住你正在回覆的郵件。"
+    },
+    "mod:mail-compose-dock:points.0": {
+      "h": "36f54328ef76",
+      "t": "可將草稿最小化至底部列，或在需要更大空間時展開。"
+    },
+    "mod:mail-compose-dock:howTo": {
+      "h": "2b58cb4ec9fe",
+      "t": "開啟 Docked Compose 後撰寫新郵件或回覆，即可從視窗右下角編寫。"
+    },
+    "mod:mail-unanswered-questions:intro": {
+      "h": "14e4c5cfd350",
+      "t": "發送回覆前，先**找出對方訊息中的問題是否有尚未在草稿中回答**。"
+    },
+    "mod:mail-unanswered-questions:points.0": {
+      "h": "da88744304c1",
+      "t": "我們尚未在真實郵件上測試此功能，重要回覆發送前請先對照原始郵件。"
+    },
+    "mod:mail-unanswered-questions:howTo": {
+      "h": "6517940a0656",
+      "t": "開啟「Unanswered questions」撰寫回覆；對於標示出的內容，請決定要回答或刻意略過。"
+    },
+    "mod:calendar-meeting-briefs:intro": {
+      "h": "b8442ab818ea",
+      "t": "準備會議時，可在活動中直接閱讀**一份私人簡報**。"
+    },
+    "mod:calendar-meeting-briefs:points.0": {
+      "h": "49022043c4ad",
+      "t": "你可以選擇由哪個機器人準備簡報，也可以在計畫變更時重新整理。"
+    },
+    "mod:calendar-meeting-briefs:points.1": {
+      "h": "e3133e983eec",
+      "t": "簡報會保持私人，不會傳送給與會者。"
+    },
+    "mod:calendar-meeting-briefs:howTo": {
+      "h": "235be97de1ae",
+      "t": "在活動中開啟「Prep brief」，選擇機器人，再選擇「Generate prep brief」。"
+    },
+    "mod:pdfcraft-compare-ocr:intro": {
+      "h": "8502f2a9b9ac",
+      "t": "在維持頁面影像完整的前提下，**校正掃描 PDF 中的可搜尋文字**。"
+    },
+    "mod:pdfcraft-compare-ocr:points.0": {
+      "h": "06a95e94a93e",
+      "t": "PdfCraft 會在你的電腦上重新讀取掃描檔並標記差異。例如掃描檔中寫的是「soon」，可搜尋文字卻是「now」。"
+    },
+    "mod:pdfcraft-compare-ocr:points.1": {
+      "h": "9e56f5267230",
+      "t": "放大檢視不一致之處，選擇要套用哪些修正。您可以一次復原整批變更。"
+    },
+    "mod:pdfcraft-compare-ocr:howTo": {
+      "h": "3d47bcb25c58",
+      "t": "在 Scan & OCR 中，選擇 Correct recognized text。開啟 Compare embedded text 並點選 Run OCR。"
+    },
+    "mod:hyperframes-linked-narration:intro": {
+      "h": "144de0b78957",
+      "t": "**試聽新版口白錄音**，再連同字幕一併替換。執行一次 Undo 即可同時復原兩者。"
+    },
+    "mod:hyperframes-linked-narration:points.0": {
+      "h": "5a8ab85c1d2b",
+      "t": "如果錄音超過下一個提示點或作品結尾，就無法使用；畫面會以秒數顯示超出的長度，讓您先選擇較短的錄音，再進行替換。"
+    },
+    "mod:hyperframes-linked-narration:points.1": {
+      "h": "890269f4ab38",
+      "t": "選擇 .wav、.mp3、.m4a、.ogg 或 .webm 檔案。如果與現有錄音衝突，請改選其他檔案。"
+    },
+    "mod:hyperframes-linked-narration:points.2": {
+      "h": "25e0d9d2781b",
+      "t": "Estimated word timings 下的字詞時間是按比例估算，並非實際測量的對齊時間。"
+    },
+    "mod:hyperframes-linked-narration:points.3": {
+      "h": "afe491bb40cb",
+      "t": "只會變更選取的提示點，附近的片段和其他素材都會維持原樣。"
+    },
+    "mod:hyperframes-linked-narration:howTo": {
+      "h": "b3fc20babd0c",
+      "t": "在 Narration 中選取已連結的字幕並點選 Choose audio。使用 Play original 和 Play new take 比較兩個版本，必要時編輯 Caption，然後點選 Replace narration。"
+    },
+    "mod:squoosh-batch-compression:intro": {
+      "h": "5fae88364937",
+      "t": "**使用 Squoosh 的預設 JPEG 設定，將多張照片壓縮成 JPEG**，並比較每張照片的原始大小和壓縮結果。您可以將完成的 JPEG 存成一個 ZIP 檔，或逐張下載。"
+    },
+    "mod:squoosh-batch-compression:points.0": {
+      "h": "ecc984443478",
+      "t": "圖片會逐張壓縮，一張圖片失敗不會影響其他圖片。即使發生錯誤或從 Compare 返回，已完成的結果仍會保留。"
+    },
+    "mod:squoosh-batch-compression:points.1": {
+      "h": "28496a5697ec",
+      "t": "ZIP 檔中的同名檔案仍會分開保留。移除項目列後可以復原，已完成的圖片會以原本的結果還原。"
+    },
+    "mod:squoosh-batch-compression:points.2": {
+      "h": "45718796f284",
+      "t": "原始檔案不會變更；在單張圖片編輯器中開啟一張照片，也不會影響批次中的其他照片。"
+    },
+    "mod:squoosh-batch-compression:howTo": {
+      "h": "d8bfefae7a56",
+      "t": "拖放或選取多張圖片即可開啟批次視窗。選擇 Save all JPEGs 下載一個 ZIP 檔，或按單一項目列上的下載按鈕。"
+    },
+    "mod:super-productivity-freshstart:intro": {
+      "h": "1acd9089bb28",
+      "t": "**一次將選取的逾期每日計畫移到今天或之後的日期**，不會變更任何截止日。選取列會顯示可移動的選取任務數量。"
+    },
+    "mod:super-productivity-freshstart:points.0": {
+      "h": "e5f12ddcb96e",
+      "t": "只會移動可移動的任務：有截止日、重複規則、排定時間或提醒的任務都會留在原處。"
+    },
+    "mod:super-productivity-freshstart:points.1": {
+      "h": "c5cbcb863d4f",
+      "t": "您可以在確認畫面選擇 Undo，還原原本的日期。移動後若任務已刪除、完成、重新排程或設為固定承諾，就會略過該任務。"
+    },
+    "mod:super-productivity-freshstart:points.2": {
+      "h": "28fcceef1e59",
+      "t": "日期選項從今天開始，因此只能往後重新排程。"
+    },
+    "mod:super-productivity-freshstart:howTo": {
+      "h": "51d16f875985",
+      "t": "在 Today 的 From previous days 中，按住 Command 或 Ctrl 並點選可彈性調整的任務，在選取列中選擇 Reschedule，再選今天或之後的日期。"
+    },
+    "mod:super-productivity-focus3:intro": {
+      "h": "0a9145be90fe",
+      "t": "**在 Today 中最多將三個任務加上星號，讓它們固定在頂端，其餘任務則收合**。高優先級任務和今天或更早到期的截止事項仍會顯示。"
+    },
+    "mod:super-productivity-focus3:points.0": {
+      "h": "e74f12e5d908",
+      "t": "只有在固定第三個任務後，其餘任務才會收合。再次選取星號即可取消固定，Done 中也一樣；取消最後一個固定項目後，清單會恢復原本的樣子。"
+    },
+    "mod:super-productivity-focus3:points.1": {
+      "h": "ba4ca5ec6a47",
+      "t": "固定項目只會儲存在這台裝置上，僅適用於今天，隔天就會重設。"
+    },
+    "mod:super-productivity-focus3:howTo": {
+      "h": "6a54eaf062c5",
+      "t": "將游標移到 Today 的任務上，或將焦點移到該任務列，再選取星號（Pin for today）。再次選取即可取消固定。"
+    },
+    "mod:dbeaver-assistant:intro": {
+      "h": "71a41c502cd5",
+      "t": "請助理**說明一段較長 SQL 查詢中的某個部分**。"
+    },
+    "mod:dbeaver-assistant:points.0": {
+      "h": "ee6efe7cbbfe",
+      "t": "請求會包含選取的 SQL、使用的方言和您的問題，不會自動包含查詢結果或連線資訊。"
+    },
+    "mod:dbeaver-assistant:points.1": {
+      "h": "79856394fac1",
+      "t": "傳送前請檢查選取內容是否含有密碼、個人資料等私人資訊。"
+    },
+    "mod:dbeaver-assistant:howTo": {
+      "h": "b914e21706a0",
+      "t": "在編輯器中選取 SQL，按右鍵並選擇 Ask assistant about selection。確認問題後選擇 Send。"
+    },
+    "mod:excalidraw-slides:intro": {
+      "h": "e2cb86832335",
+      "t": "**逐個畫格展示白板**，並隱藏繪圖工具。"
+    },
+    "mod:excalidraw-slides:points.0": {
+      "h": "0a15e4a3277a",
+      "t": "先選取一個畫格，就能直接跳到需要的段落。"
+    },
+    "mod:excalidraw-slides:points.1": {
+      "h": "f025de98e0cf",
+      "t": "由左至右排列投影片，不會移動白板上的任何內容。"
+    },
+    "mod:excalidraw-slides:howTo": {
+      "h": "a91c7446daa4",
+      "t": "在主選單中選擇 Present frames。使用方向鍵切換投影片，按 Escape 結束。"
+    },
+    "mod:excalidraw-dark:intro": {
+      "h": "a7e406da8af2",
+      "t": "將 Desktop 切換為深色模式時，讓白板使用**黑色畫布**。"
+    },
+    "mod:excalidraw-dark:points.0": {
+      "h": "897b433c79c3",
+      "t": "照片會保留原本的色彩。"
+    },
+    "mod:excalidraw-dark:points.1": {
+      "h": "643d75d4d14a",
+      "t": "色彩選擇器會顯示深色畫布上所見顏色的十六進位值，方便您比對螢幕上的顏色。"
+    },
+    "mod:excalidraw-dark:howTo": {
+      "h": "8d8b19b8e522",
+      "t": "將 Desktop 切換為深色模式。開啟 Canvas background 查看顯示的顏色。"
+    },
+    "mod:opencode-review:intro": {
+      "h": "a4c75873b3a8",
+      "t": "**逐一檢視代理程式的變更檔案**，完成檢視後標記為已檢閱，隨時掌握還有哪些檔案待處理。"
+    },
+    "mod:opencode-review:points.0": {
+      "h": "ecbf976f60ed",
+      "t": "將檔案標記為已檢閱後，會跳到下一個尚未檢閱的檔案。完成第一次標記後就會顯示進度。"
+    },
+    "mod:opencode-review:points.1": {
+      "h": "0907831f404c",
+      "t": "標記會在重新啟動後繼續保留於目前工作階段；代理程式再次修改檔案時，該檔案的標記會清除。"
+    },
+    "mod:opencode-review:points.2": {
+      "h": "6846ad8ecbb4",
+      "t": "差異內容、留言和檔案樹都會維持原樣。"
+    },
+    "mod:opencode-review:howTo": {
+      "h": "657862a91e6e",
+      "t": "在檢閱面板中，完成檢視每個變更檔案後，將它標記為已檢閱。"
+    },
+    "mod:photocraft-darkroom:intro": {
+      "h": "36c632155c51",
+      "t": "**讓寬幅照片有更多空間**，將編輯面板浮在深色畫布上。"
+    },
+    "mod:photocraft-darkroom:points.0": {
+      "h": "da142ab163c6",
+      "t": "將圖層和色彩調整面板移開，避免遮住您正在修飾的部分。"
+    },
+    "mod:photocraft-darkroom:points.1": {
+      "h": "e5f9e75dff7e",
+      "t": "第一次使用時會自動開啟此版面。您可以重新停駐面板，調整過的內容不會遺失。"
+    },
+    "mod:photocraft-darkroom:howTo": {
+      "h": "0b4934515ac5",
+      "t": "選擇 Window → Workspace → Essentials，即可返回停駐版面。"
+    },
+    "mod:figcraft-original-tabs:intro": {
+      "h": "4eb504528e16",
+      "t": "**在不關閉任一檔案的情況下切換設計。** 在一個分頁開啟參考檔案，同時在另一個分頁調整新版本。"
+    },
+    "mod:figcraft-original-tabs:points.0": {
+      "h": "d3bbfb7005ca",
+      "t": "檔案名稱會顯示在分頁上，因此即使設計看起來相似，您也能分辨版本。"
+    },
+    "mod:figcraft-original-tabs:howTo": {
+      "h": "b36a0cb97073",
+      "t": "點選分頁以切換檔案，或使用 + 按鈕建立新設計。"
+    },
+    "mod:appflowy-assistant:intro": {
+      "h": "21b10f441b90",
+      "t": "**選取頁面上的文字後，直接詢問助理**，不必先將文字複製到其他地方。"
+    },
+    "mod:appflowy-assistant:points.0": {
+      "h": "684d8b16b88a",
+      "t": "問題會連同您選取的內容一起傳送，因此助理會針對該段文字回答，而不是整個頁面。"
+    },
+    "mod:appflowy-assistant:howTo": {
+      "h": "8589a1f02d62",
+      "t": "選取頁面上的文字，然後向助理詢問相關問題。"
+    },
+    "mod:figcraft-agent-mentions:intro": {
+      "h": "85e4152b514a",
+      "t": "在設計註解中標記 Claude 或 Codex，**不用離開頁面就能獲得回覆**。"
+    },
+    "mod:figcraft-agent-mentions:points.0": {
+      "h": "6a58a0a66980",
+      "t": "你發布註解時，代理程式就會收到請求。"
+    },
+    "mod:figcraft-agent-mentions:howTo": {
+      "h": "6498461f4857",
+      "t": "在設計留言中輸入 @ 和代理程式名稱，然後發布留言。"
+    },
+    "mod:photocraft-agent-mentions:intro": {
+      "h": "c395890e1718",
+      "t": "直接詢問助理**您正在編輯的圖層**，不必把圖層尺寸複製到聊天室。"
+    },
+    "mod:photocraft-agent-mentions:points.0": {
+      "h": "452d2c8b53ea",
+      "t": "標記的留言會將您的文字，以及圖層名稱、大小、不透明度和可見性傳送給助理。"
+    },
+    "mod:photocraft-agent-mentions:points.1": {
+      "h": "206aea1a62a3",
+      "t": "請求會描述圖層，但不會包含圖層影像的像素資料。"
+    },
+    "mod:photocraft-agent-mentions:howTo": {
+      "h": "517c84ccae83",
+      "t": "在圖層留言中輸入 @，即可查看已連線的助理。發布前請確認您輸入的內容。"
+    },
+    "mod:appflowy-export-markdown:intro": {
+      "h": "903f83193050",
+      "t": "將 AppFlowy 中的頁面、空間或整個工作區匯出為**一般 Markdown 檔案，方便您隨處保存、搜尋和編輯**。"
+    },
+    "mod:appflowy-export-markdown:points.0": {
+      "h": "95f955f20010",
+      "t": "每次匯出都會建立專屬資料夾，每份文件各存成一個 Markdown 檔案，巢狀頁面則會放在子資料夾中。"
+    },
+    "mod:appflowy-export-markdown:points.1": {
+      "h": "c56ab5236317",
+      "t": "標題、清單、核取方塊、簡易表格和程式碼都會保留為可編輯文字。"
+    },
+    "mod:appflowy-export-markdown:points.2": {
+      "h": "38590cab026b",
+      "t": "資料庫、聊天室和附件會留在 AppFlowy，頁面不會移動或刪除。"
+    },
+    "mod:appflowy-export-markdown:howTo": {
+      "h": "83bffe60e4dc",
+      "t": "在頁面或空間旁開啟選單，選擇 Export Markdown，然後選擇存放位置。若要匯出整個工作區，請使用 Settings → Manage data。"
+    },
+    "mod:chrome-devtools-responsive-bar:intro": {
+      "h": "a6faadea2633",
+      "t": "分享本機建置版本前，先**找出需要左右捲動的頁面**。"
+    },
+    "mod:chrome-devtools-responsive-bar:points.0": {
+      "h": "41b89e63ef86",
+      "t": "不用調整視窗大小，就能在 390 像素、768 像素和完整視窗之間切換。"
+    },
+    "mod:chrome-devtools-responsive-bar:points.1": {
+      "h": "fb92d16554a9",
+      "t": "同時檢查這三種寬度，再開啟窄版檢視，看看有哪些內容超出範圍。"
+    },
+    "mod:chrome-devtools-responsive-bar:howTo": {
+      "h": "0993369b4d40",
+      "t": "在 Chrome DevTools 中開啟本機頁面，然後在工具列選擇 Check fit。"
+    },
+    "mod:compositor-compare-edits:intro": {
+      "h": "0e32fb1cc8b4",
+      "t": "在影像的兩個版本之間拖曳分隔線，無須編輯任一檔案即可**查看變更之處**。"
+    },
+    "mod:compositor-compare-edits:points.0": {
+      "h": "e0eb4191126d",
+      "t": "在 Before 和 After 中選擇、拖放或貼上影像。使用 Swap 可互換兩側。"
+    },
+    "mod:compositor-compare-edits:points.1": {
+      "h": "935d5d5093e9",
+      "t": "對於已儲存的 .comp 專案，你會看到它的 Quick Look 預覽。"
+    },
+    "mod:compositor-compare-edits:points.2": {
+      "h": "27805020b39b",
+      "t": "比較時會將大型影像長邊縮放至 2,048 像素，因此檢查細微細節時請檢視原圖。"
+    },
+    "mod:compositor-compare-edits:howTo": {
+      "h": "47f06f51aa62",
+      "t": "啟用模組後，切換到你從 Store 安裝的 Compositor 副本，並從選單列選擇 Compare edits。"
+    },
+    "mod:dbeaver-copy-mermaid:intro": {
+      "h": "9e1d270f9c8f",
+      "t": "不必手動繪製每條連線，即可呈現**各資料表之間的關聯方式**。"
+    },
+    "mod:dbeaver-copy-mermaid:points.0": {
+      "h": "2d558636def9",
+      "t": "將資料表及其外部索引鍵的 Mermaid 圖表貼到 README 中。結構描述變更時，你可以直接編輯文字。"
+    },
+    "mod:dbeaver-copy-mermaid:points.1": {
+      "h": "36679cc7f1c8",
+      "t": "DBeaver 會從連線讀取欄位和限制條件的中繼資料。它不會查詢資料列，也不會將結構描述傳送給助理。"
+    },
+    "mod:dbeaver-copy-mermaid:howTo": {
+      "h": "9994d1d9cb81",
+      "t": "重新啟動 DBeaver 後，在資料庫導覽器中對資料表按右鍵，選擇 Copy Mermaid。"
+    },
+    "mod:excalidraw-agent-mentions:intro": {
+      "h": "cc60997a39d6",
+      "t": "**將請求釘選**在圖表中你希望代理程式修改的確切位置。"
+    },
+    "mod:excalidraw-agent-mentions:points.0": {
+      "h": "1047a1a599c1",
+      "t": "請代理程式在形狀旁補上遺漏的步驟。發布提及內容後，你的請求就會傳送給該助理。"
+    },
+    "mod:excalidraw-agent-mentions:points.1": {
+      "h": "453c9eb1b56c",
+      "t": "留言會保留在這台裝置上，不會出現在共用工作階段或匯出的圖面中。"
+    },
+    "mod:excalidraw-agent-mentions:howTo": {
+      "h": "b4b08f97b57f",
+      "t": "在形狀或空白處按右鍵，選擇 Add comment，然後用 @ 提及代理程式。"
+    },
+    "mod:excalidraw-export-grid:intro": {
+      "h": "6fd16b62ee97",
+      "t": "分享在方格紙上繪製的平面圖時，**讓比例保持可見**。"
+    },
+    "mod:excalidraw-export-grid:points.0": {
+      "h": "df1cb40ff096",
+      "t": "如果圖例標示每格代表 30 cm，那麼寬四格的書桌就是 120 cm。"
+    },
+    "mod:excalidraw-export-grid:points.1": {
+      "h": "9d9e7d3f09de",
+      "t": "儲存 PNG 或 SVG，或複製 PNG 前，先在預覽中檢查格線。"
+    },
+    "mod:excalidraw-export-grid:howTo": {
+      "h": "8a4b8bfa3668",
+      "t": "開啟 Export image，並啟用 Include grid。"
+    },
+    "mod:excalidraw-highlight-words:intro": {
+      "h": "bb490f9bf551",
+      "t": "**強調句子的一部分**，不必將它拆成獨立的文字框。截止日期或決定事項可以醒目呈現，而整則備註仍可編輯。"
+    },
+    "mod:excalidraw-highlight-words:points.0": {
+      "h": "4d51bdb9db17",
+      "t": "編輯句子時，標記會隨著文字移動。"
+    },
+    "mod:excalidraw-highlight-words:points.1": {
+      "h": "cffbc81322cc",
+      "t": "調整方塊大小時，即使換行位置改變，醒目標示仍會留在相同文字上。"
+    },
+    "mod:excalidraw-highlight-words:howTo": {
+      "h": "652c6f1f0524",
+      "t": "連按兩下文字方塊，選取文字，然後在 Highlight 下選擇顏色。"
+    },
+    "mod:excalidraw-insert-equation:intro": {
+      "h": "470f8944b213",
+      "t": "將排版好的方程式放到畫布上，並**保留之後修改所需的 LaTeX**。"
+    },
+    "mod:excalidraw-insert-equation:points.0": {
+      "h": "b7c51b0d100a",
+      "t": "放大檢視時，分數仍然清晰。"
+    },
+    "mod:excalidraw-insert-equation:points.1": {
+      "h": "5234d0daec00",
+      "t": "重新開啟公式，就能修改其中一項，不必重新輸入整個算式。"
+    },
+    "mod:excalidraw-insert-equation:howTo": {
+      "h": "f2413ba1baa3",
+      "t": "選擇 More tools → Equation，將範例替換為下方範本後按 Enter。輸入自己的 LaTeX 時請省略錢字號。若要修改，請在結果上按右鍵並選擇 Edit equation。"
+    },
+    "mod:excalidraw-paste-table:intro": {
+      "h": "04472939afb6",
+      "t": "將試算表中的範圍放到畫布上，做成**可編輯的表格**。"
+    },
+    "mod:excalidraw-paste-table:points.0": {
+      "h": "ff258d1c9e3c",
+      "t": "移動表格時，列和欄會一起移動。"
+    },
+    "mod:excalidraw-paste-table:points.1": {
+      "h": "292d352c9ae0",
+      "t": "只要修正一個儲存格中的數字，不必重新貼上整個範圍。"
+    },
+    "mod:excalidraw-paste-table:howTo": {
+      "h": "6273b40a961e",
+      "t": "複製儲存格，在畫布上貼上並選擇 Table。連按兩下儲存格，再按 Enter 即可編輯。"
+    },
+    "mod:figcraft-compare-gaps:intro": {
+      "h": "e991f3b243b8",
+      "t": "**清楚看出一排卡片的欄或列從哪裡開始不再整齊**。每對相鄰圖層之間的間距都會直接在畫布上以像素標示。"
+    },
+    "mod:figcraft-compare-gaps:points.0": {
+      "h": "068ded7219c9",
+      "t": "當多數間距相符時，例外項目會變為紅色。"
+    },
+    "mod:figcraft-compare-gaps:points.1": {
+      "h": "c12f8af8f388",
+      "t": "選取整個框架即可檢查間距，不必逐一點選每個圖層。"
+    },
+    "mod:figcraft-compare-gaps:points.2": {
+      "h": "5091621cc6e7",
+      "t": "如果沒有任何尺寸超過一半的間距數量，所有量測都會維持中性色。"
+    },
+    "mod:figcraft-compare-gaps:howTo": {
+      "h": "8d7a08eeb82d",
+      "t": "選取同層圖層或包住它們的外框，然後選擇 View → Compare gaps (Alt+Shift+R)。按 Escape 隱藏測量結果。"
+    },
+    "mod:figcraft-export-presets:intro": {
+      "h": "78108d51d67c",
+      "t": "**一次將同一個圖層或外框匯出為 1x、2x 和 3x**，不必手動逐一新增並命名各種尺寸。"
+    },
+    "mod:figcraft-export-presets:points.0": {
+      "h": "926fc5bbfcc5",
+      "t": "不必自行輸入 @2x 和 @3x 尾碼。"
+    },
+    "mod:figcraft-export-presets:points.1": {
+      "h": "96d2d4e8de4f",
+      "t": "SVG 和 WebP 可以放在同一組中，核取記號會顯示哪些預設值已啟用。"
+    },
+    "mod:figcraft-export-presets:points.2": {
+      "h": "9317fd4447b2",
+      "t": "再選一次已勾選的預設值，或按一次 Undo，即可移除整組設定。"
+    },
+    "mod:figcraft-export-presets:howTo": {
+      "h": "0e8dac596847",
+      "t": "選取圖層或外框，點選 Export 旁的 +，然後開啟 Presets 並選擇 PNG 1x, 2x, 3x。點選 Export 儲存。"
+    },
+    "mod:figcraft-merge-shades:intro": {
+      "h": "ff8a8ef51c3c",
+      "t": "**合併選取範圍中相近的顏色**，同時保留你刻意做出的差異。"
+    },
+    "mod:figcraft-merge-shades:points.0": {
+      "h": "27c77b52a79e",
+      "t": "每組會先選取使用最多的色調；如果設計系統指定了其他色票，你也可以改選。"
+    },
+    "mod:figcraft-merge-shades:points.1": {
+      "h": "e41493902645",
+      "t": "取消勾選某組，即可保留該組原有的顏色。"
+    },
+    "mod:figcraft-merge-shades:points.2": {
+      "h": "4849a60870a9",
+      "t": "不透明度和混合模式會保留；隱藏或鎖定的圖層、連結樣式、色彩變數和漸層則會略過。"
+    },
+    "mod:figcraft-merge-shades:howTo": {
+      "h": "8883c54b2150",
+      "t": "選取一個框架並選擇 Edit → Merge shades。在套用變更前確認卡片仍能與背景區分，或按 Escape 取消。"
+    },
+    "mod:figcraft-simulate-colorblindness:intro": {
+      "h": "7e8a84d0362d",
+      "t": "預覽色覺差異的讀者可能看到的頁面，**找出只靠顏色才能理解的內容**。"
+    },
+    "mod:figcraft-simulate-colorblindness:points.0": {
+      "h": "d7b1916b65fc",
+      "t": "四種模擬模式為 Protanopia、Deuteranopia、Tritanopia 和 Achromatopsia。"
+    },
+    "mod:figcraft-simulate-colorblindness:points.1": {
+      "h": "3c4d9564e1f2",
+      "t": "如果圖表中的兩條線混在一起，請改用不同線型，或直接為每條線加上標籤。"
+    },
+    "mod:figcraft-simulate-colorblindness:points.2": {
+      "h": "162b37f8d335",
+      "t": "這些模擬呈現的是接近完全程度的色覺差異，切換模式不會新增復原步驟。"
+    },
+    "mod:figcraft-simulate-colorblindness:howTo": {
+      "h": "bb8bc27f425d",
+      "t": "開啟 View → Color vision 並選擇一種模擬。選擇 Normal 即可返回原始色盤。"
+    },
+    "mod:vscode-canvas:intro": {
+      "h": "dce7550b61f5",
+      "t": "**將開啟的分頁攤開在可縮放的畫布上，每張卡片都是真正的編輯器**。沿著匯入連線找到載入的檔案，並直接在那裡編輯。"
+    },
+    "mod:vscode-canvas:points.0": {
+      "h": "6cd09af83f54",
+      "t": "在畫布與分頁之間切換時，未儲存的變更與復原記錄會隨每個檔案保留；相較於大量檔案，畫布在處理少量檔案時會維持較快速度。"
+    },
+    "mod:vscode-canvas:points.1": {
+      "h": "316bc00d58c1",
+      "t": "你可以從 Explorer 或 Go to Definition 開啟定義，直接放到畫布上呼叫端旁邊。"
+    },
+    "mod:vscode-canvas:points.2": {
+      "h": "df773c9944a9",
+      "t": "連按兩下卡片即可放大檢視；連按兩下卡片標籤則會返回分頁並選取該編輯器。"
+    },
+    "mod:vscode-canvas:howTo": {
+      "h": "4787be486ac0",
+      "t": "在 Mac 上按 Control-Command-M（其他平台按 Ctrl+Alt+Space），或選擇 View → Appearance → Toggle Canvas；再次操作即可切回分頁。"
+    },
+    "mod:vscode-live-component:intro": {
+      "h": "a972775c5cd3",
+      "t": "**在 JSX 標籤正下方查看 React 元件的呈現結果**。按住 Command 並拖曳數字，即可即時修改結果，不必先儲存。"
+    },
+    "mod:vscode-live-component:points.0": {
+      "h": "504df6bbf158",
+      "t": "整段拖曳會合併成一次編輯，因此按一次復原就能還原。"
+    },
+    "mod:vscode-live-component:points.1": {
+      "h": "dcd247c3d00a",
+      "t": "按 Escape 可取消拖曳，並保留原本的值。"
+    },
+    "mod:vscode-live-component:points.2": {
+      "h": "fa7a7810dc43",
+      "t": "在編輯器中復原或重做時，預覽也會同步更新。"
+    },
+    "mod:vscode-live-component:howTo": {
+      "h": "b0cbd1ae57f7",
+      "t": "在受信任的 Vite 專案中啟動元件伺服器，將游標放在 JSX 標籤內，再從編輯器標題列或 Command Palette 選擇 Toggle Live Component。"
+    },
+    "mod:vscode-agent-workbench:intro": {
+      "h": "2ac5670971a9",
+      "t": "**用精簡的深色版面，讓聊天視窗和程式碼並排顯示**，並在專屬的 Agents 視窗瀏覽代理程式工作階段。用一個快捷鍵即可在兩者間切換。"
+    },
+    "mod:vscode-agent-workbench:points.0": {
+      "h": "d54d74951840",
+      "t": "在 Settings 關閉外觀後，標準外觀和設定會立即還原，不必重新建置。"
+    },
+    "mod:vscode-agent-workbench:points.1": {
+      "h": "9bd153d86030",
+      "t": "在 Start Over 或編輯較早訊息將檔案回復之前，你會看到哪些檔案將被變更，以及哪些檔案還包含非代理程式所做的修改；無法檢查其他視窗中未儲存的文字，請先儲存。"
+    },
+    "mod:vscode-agent-workbench:points.2": {
+      "h": "4910ef18e4fc",
+      "t": "精簡外觀套用於深色主題；在淺色主題中則會使用標準外觀與快速鍵。"
+    },
+    "mod:vscode-agent-workbench:howTo": {
+      "h": "7aa824548385",
+      "t": "按 Command-I 開啟聊天，按 Command-L 附加選取的程式碼，按 Command-E（或標題列中的 Agents Window）在編輯器與 Agents 視窗之間切換。"
+    },
+    "mod:vscode-code-move:intro": {
+      "h": "73498fa9cf31",
+      "t": "**將程式碼移到另一個檔案時，通常會顯示成大量刪除和大量新增**。你可以先查看程式碼區塊移到哪裡，再只閱讀剩下的內容。"
+    },
+    "mod:vscode-code-move:points.0": {
+      "h": "f6aa98b3f2eb",
+      "t": "移動的程式碼區段會在兩個檔案中摺疊成一列，顯示程式碼移至何處以及包含多少行。"
+    },
+    "mod:vscode-code-move:points.1": {
+      "h": "8ed207c1a524",
+      "t": "同時經過編輯的行會在兩個檔案中保持顯示。"
+    },
+    "mod:vscode-code-move:points.2": {
+      "h": "2af9bc9be62b",
+      "t": "只會摺疊較長且未修改的區段（十行程式碼，整份檔案移動時為五行），複製或重新縮排的程式碼不會摺疊；超過 200,000 行或 1,200 萬個字元的比較過大而不會檢查；摺疊行上的審查註解在你重新顯示這些行之前會維持隱藏。"
+    },
+    "mod:vscode-code-move:howTo": {
+      "h": "773184a44251",
+      "t": "在同一個差異檢視中開啟多個檔案的變更，然後按 Option-F7（或使用編輯器標題列中的箭頭按鈕）。點選摺疊列上的檔案名稱可跳至另一端，或再按一次 Option-F7 顯示所有行。"
+    },
+    "mod:vscode-pr-map:intro": {
+      "h": "e3473fe20fae",
+      "t": "**以檔案磚呈現提取要求中變更的所有檔案**，依資料夾分組，變更越多的檔案磚越大。點選檔案磚即可開啟差異檢視。"
+    },
+    "mod:vscode-pr-map:points.0": {
+      "h": "b8c5a5b4455f",
+      "t": "點選某個名稱會反白在新增行中使用它的檔案，但由於檢查僅比對文字，註解與拼法相同的無關名稱也會符合。"
+    },
+    "mod:vscode-pr-map:points.1": {
+      "h": "03e5ce2aaabc",
+      "t": "你可以將檔案標記為已審查並直接前進到下一個未審查檔案，不必每次返回地圖；切換檔案前請先儲存備註，否則草稿會遺失。"
+    },
+    "mod:vscode-pr-map:points.2": {
+      "h": "d0f4bb72ca12",
+      "t": "當本機比較中較新的一側已檢出且沒有未提交的變更時，你在差異檢視中儲存的修正會直接編輯檢出副本中的實際檔案。"
+    },
+    "mod:vscode-pr-map:points.3": {
+      "h": "9ec0da815120",
+      "t": "來自較新提交上單次測試的 LCOV 涵蓋率報告，可依測試是否執行過對應行來為程式碼著色。"
+    },
+    "mod:vscode-pr-map:howTo": {
+      "h": "c9ea936db73c",
+      "t": "在 Command Palette 選擇 Pull Request Map: Open Comparison，貼上公開的 Pull Request 網址或輸入修訂範圍（例如 main...HEAD），再選擇 Map 檢視圖塊。"
+    },
+    "mod:vscode-peel-stack:intro": {
+      "h": "81fa530650b4",
+      "t": "**將一疊提取要求合併成一個差異檢視**，再抽出任一層，單獨查看該層的變更。"
+    },
+    "mod:vscode-peel-stack:points.0": {
+      "h": "1f8a9ba459cf",
+      "t": "抽出的層仍會顯示後續提取要求取代的行。"
+    },
+    "mod:vscode-peel-stack:points.1": {
+      "h": "2659b1d3a9c7",
+      "t": "將游標移到變更的行上，即可查看最後修改該行的是哪一層。"
+    },
+    "mod:vscode-peel-stack:points.2": {
+      "h": "f7217d5fb200",
+      "t": "備註和編輯會留在編輯器內的審查副本中，並按相同順序綁定至相同提交；儲存絕不會更改你的本機檢出，也不會發布到 GitHub。"
+    },
+    "mod:vscode-peel-stack:howTo": {
+      "h": "37dbdfe1610c",
+      "t": "在 Command Palette 選擇 Git: Peel the Stack，輸入堆疊中的公開提取要求、main..HEAD 這類版本範圍，或依序排列的分支清單。按 Enter 查看合併後的差異檢視，再將數字向右拖曳，並上下拖動以瀏覽各層。"
+    },
+    "mod:figcraft-explode-layers:intro": {
+      "h": "5c5668e760da",
+      "t": "將畫框中的圖層在空間中分開，**方便你選取被其他圖層遮住的圖層**，不會更改文件。"
+    },
+    "mod:figcraft-explode-layers:points.0": {
+      "h": "0b749a68623a",
+      "t": "選取的圖層及其子圖層會暫時置頂，圖層順序則維持不變。"
+    },
+    "mod:figcraft-explode-layers:points.1": {
+      "h": "513b02355dff",
+      "t": "按 Escape 或選擇 Close 可保留目前選取範圍。檢視圖層不會在 Undo 記錄中新增任何項目。"
+    },
+    "mod:figcraft-explode-layers:points.2": {
+      "h": "f3c6c0282fb4",
+      "t": "如果沒有選取項目，會使用畫布中央的畫框，或距離最近的畫框。"
+    },
+    "mod:figcraft-explode-layers:howTo": {
+      "h": "c0f30109382f",
+      "t": "選取畫框中的項目後，按 Shift+3（或在 Shift+3 有其他用途的鍵盤配置上按 Shift+U），或選擇 View → Explode layers。"
+    },
+    "mod:figcraft-stress-test-text:intro": {
+      "h": "338c35422fac",
+      "t": "在設計空間還不太緊之前，先查看翻譯後的文字變長約三分之一時，**按鈕或標籤是否仍放得下**。"
+    },
+    "mod:figcraft-stress-test-text:points.0": {
+      "h": "aa6f385ce5e6",
+      "t": "畫框旁會出現暫時副本，將字母改成帶重音符號並重複顯示，讓標籤長度增加約 35%。"
+    },
+    "mod:figcraft-stress-test-text:points.1": {
+      "h": "01acb50196b4",
+      "t": "並排查看時，很容易發現被裁切的字母、換行和間距變化。"
+    },
+    "mod:figcraft-stress-test-text:points.2": {
+      "h": "3717d1a3ad64",
+      "t": "副本不會寫入已儲存的檔案、匯出內容或復原記錄；編輯時也會清除副本。"
+    },
+    "mod:figcraft-stress-test-text:howTo": {
+      "h": "be6e6aaca2fb",
+      "t": "選取含有文字的畫框，然後選擇 Text → Stress test text (Alt+Shift+T)。按 Escape 即可移除副本。"
+    },
+    "mod:figcraft-swatch-pinning:intro": {
+      "h": "3dc5b1ca74e6",
+      "t": "**釘選你的品牌色彩**，方便在不同檔案間重複使用。"
+    },
+    "mod:figcraft-swatch-pinning:points.0": {
+      "h": "35ab079d4dee",
+      "t": "釘選的色票會排在色彩網格前方並加上外框，位於目前、頁面及最近使用的色彩之前。"
+    },
+    "mod:figcraft-swatch-pinning:points.1": {
+      "h": "ff1178dc042b",
+      "t": "重新載入後，釘選項目仍會保留。"
+    },
+    "mod:figcraft-swatch-pinning:points.2": {
+      "h": "80db894001b7",
+      "t": "最多可釘選 24 種色彩。重複色彩只計一次，第 25 種色彩會取代最後一個釘選項目。"
+    },
+    "mod:figcraft-swatch-pinning:howTo": {
+      "h": "6f5706b889a2",
+      "t": "在 Fill 色彩選擇器中按右鍵點選色票，然後選擇 Pin swatch。按右鍵點選已釘選的色票即可取消釘選。"
+    },
+    "mod:ghostty-fix-this-error:intro": {
+      "h": "1aa3dac76734",
+      "t": "**選取終端機錯誤訊息並按 Shift-Command-I，即可在 Ghostty 上方的浮動覆蓋視窗中取得建議的修正指令**。只有選擇 Insert 時才會貼上指令，且不會自行執行。"
+    },
+    "mod:ghostty-fix-this-error:points.0": {
+      "h": "206727e4168f",
+      "t": "請求只會附上目前選取的內容，最多 4000 個字元。不會讀取捲動緩衝區。"
+    },
+    "mod:ghostty-fix-this-error:points.1": {
+      "h": "6c0ee7ad02d6",
+      "t": "建議內容會提供單行指令和一行修正說明，方便你在插入前檢查。"
+    },
+    "mod:ghostty-fix-this-error:points.2": {
+      "h": "d4d89ca305b8",
+      "t": "支援 zsh、fish、bash、tmux、SSH 工作階段和 REPL，無須設定 Shell hook。使用快捷鍵需要 macOS 輔助使用權限。"
+    },
+    "mod:ghostty-fix-this-error:howTo": {
+      "h": "873764f33884",
+      "t": "在 Ghostty 中選取錯誤訊息並按 Shift-Command-I。你可以在覆蓋視窗中加入背景資訊，然後選擇 Insert，將指令貼到提示字元。"
+    },
+    "mod:ghostty-natural-language-terminal:intro": {
+      "h": "bbae3a03b2ca",
+      "t": "**在 Ghostty 中用自然語言描述 shell 指令**，在送進提示字元前先檢視單行建議。在你選擇 Insert 前不會插入任何內容。"
+    },
+    "mod:ghostty-natural-language-terminal:points.0": {
+      "h": "e4880da3d60c",
+      "t": "請求只會傳送你輸入的文字，因此捲動緩衝區、選取內容、剪貼簿、指令歷史記錄和工作目錄都會留在你的電腦上。"
+    },
+    "mod:ghostty-natural-language-terminal:points.1": {
+      "h": "eaef3a694a00",
+      "t": "Insert 只會貼上指令而不會執行，也不會送出 Return；這適用於基於 1.4.0 版本的 macOS 版 Ghostty。執行前請檢查整行內容，因為窗格中目前使用中的程式會接收貼上的文字。"
+    },
+    "mod:ghostty-natural-language-terminal:howTo": {
+      "h": "57c188dcaa6f",
+      "t": "在 Ghostty 中按 Command-I，輸入你要執行的內容，再選擇 Insert 將它貼到提示字元，或按 Escape 關閉。"
+    },
+    "mod:ghostty-tag-agent:intro": {
+      "h": "a3135e5cd068",
+      "t": "在配備 Apple 晶片的 Mac 上，於空白的 Ghostty Tag 提示字元**輸入標籤，讓已登入的代理程式說明終端機錯誤**，並在提示字元放入一個建議指令。按 Return 執行前，指令不會執行。"
+    },
+    "mod:ghostty-tag-agent:points.0": {
+      "h": "502e9a394b8e",
+      "t": "你可以按 Command-R 要求提供不同的指令，也可以直接編輯建議內容，再執行任何指令。"
+    },
+    "mod:ghostty-tag-agent:points.1": {
+      "h": "4da69d79da8f",
+      "t": "它最多讀取同一個 shell 中最後 200 列畫面與最近四輪對話，代理程式最多可讀取一個專案文字檔（上限 8 KiB）但不能直接開啟檔案，因此最後只會回傳一條不超過 1,000 位元組的指令。"
+    },
+    "mod:ghostty-tag-agent:points.2": {
+      "h": "3b5cf602eda2",
+      "t": "前 0.5 秒會忽略 Return 鍵，避免確認按鍵不小心直接執行建議指令。"
+    },
+    "mod:ghostty-tag-agent:howTo": {
+      "h": "85367ff8f4b5",
+      "t": "在空白提示字元處輸入 @claude 或 @codex 並加上你的問題後按 Return，確認建議的指令後再按一次 Return。"
+    },
+    "mod:ghostty-toggle-tabs:intro": {
+      "h": "832c958ac0fa",
+      "t": "**Command-B 可讓 Ghostty 跳回同一視窗的上一個分頁**，再按一次則返回。"
+    },
+    "mod:ghostty-toggle-tabs:points.0": {
+      "h": "408f6fed0edb",
+      "t": "即使任一分頁正在執行指令或輸出日誌串流，也能來回切換。"
+    },
+    "mod:ghostty-toggle-tabs:points.1": {
+      "h": "376fdc84aa92",
+      "t": "Command-9 仍會選取最右側的分頁，Control-Tab 仍會切換到下一個分頁。"
+    },
+    "mod:ghostty-toggle-tabs:points.2": {
+      "h": "b1a25e1bb65f",
+      "t": "在 macOS 上使用 Ghostty 1.4.0 或更新版本時，需要 macOS 輔助使用權限。"
+    },
+    "mod:ghostty-toggle-tabs:points.3": {
+      "h": "92ab9f0c5456",
+      "t": "它只會監看 Ghostty 程序，不會讀取捲動緩衝區、剪貼簿或分頁標題。"
+    },
+    "mod:ghostty-toggle-tabs:howTo": {
+      "h": "99f05a0763a5",
+      "t": "在同一個 Ghostty 視窗中開啟並瀏覽兩個分頁，再使用 Command-B 在兩者之間切換。"
+    },
+    "mod:helio-arpeggio-patterns:intro": {
+      "h": "d88be3d8d10c",
+      "t": "將選取的和弦以琶音模式播放，**不必逐個寫出音符**。"
+    },
+    "mod:helio-arpeggio-patterns:points.0": {
+      "h": "3cb40611f8b7",
+      "t": "您可以選擇 Up、Down、Up and down、Alberti 或 Sparkle，這些模式都由和弦中最低的三個音組成。"
+    },
+    "mod:helio-arpeggio-patterns:howTo": {
+      "h": "d0639c7ff5a3",
+      "t": "在鋼琴捲簾中選取三個以上音符，開啟 Arpeggiate 並選擇樣式（或按 A 預聽）。執行 Undo 可復原原始音符。"
+    },
+    "mod:helio-custom-scale:intro": {
+      "h": "ccc166a5c82e",
+      "t": "從 Studio Blues 出發，**在 Helio 的音階選擇器中加入你自己的音階**。"
+    },
+    "mod:helio-custom-scale:points.0": {
+      "h": "4e1d9438ddbf",
+      "t": "替音階命名並設定音程步進，配合你創作的音樂。"
+    },
+    "mod:helio-custom-scale:howTo": {
+      "h": "6d6f98cdf924",
+      "t": "開啟 Custom scale，編輯名稱和音程步進，再從 Store 重新開啟 Helio，即可在選擇器中看到該音階。"
+    },
+    "mod:lapce-review-changes:intro": {
+      "h": "df10e9f9c45f",
+      "t": "從選單列逐項檢視 Git 專案的變更，並**標記已實際檢查的項目**。"
+    },
+    "mod:lapce-review-changes:points.0": {
+      "h": "704256c6d7af",
+      "t": "Next Unreviewed 會略過已完成的變更，直接跳到尚未檢查的項目。"
+    },
+    "mod:lapce-review-changes:points.1": {
+      "h": "3c7c12cd5239",
+      "t": "標記會依 Store 個人檔案和專案分開保存，編輯差異區塊時會清除該標記。需要 macOS Git 命令列工具。"
+    },
+    "mod:lapce-review-changes:howTo": {
+      "h": "27e7d5ead4bf",
+      "t": "啟用 Store 版本的 Lapce 後，從選單列開啟 Review changes，選擇 Git 專案，並將每項變更標記為已檢查。"
+    },
+    "mod:openclaw-prompt-preflight:intro": {
+      "h": "b3769c4534af",
+      "t": "如果提示內容符合風險模式，**送出時會先暫停並顯示警告，不會立即送出**。您可以編輯提示，或選擇仍要送出。"
+    },
+    "mod:openclaw-prompt-preflight:points.0": {
+      "h": "8155f7e9e1f4",
+      "t": "警告涵蓋具破壞性的 git 和檔案命令、強制推送、sudo、在工作階段外分享或發布，以及揭露憑證。"
+    },
+    "mod:openclaw-prompt-preflight:points.1": {
+      "h": "195469cbaf37",
+      "t": "只用來說明或排除某項操作的文字不會觸發警告。"
+    },
+    "mod:openclaw-prompt-preflight:points.2": {
+      "h": "6f640794f39c",
+      "t": "只有列出的模式會觸發警告；其他措辭會直接送出，不會顯示警告。"
+    },
+    "mod:openclaw-prompt-preflight:howTo": {
+      "h": "6b795a0464bf",
+      "t": "照常送出。如果出現 Check before sending，選擇 Edit prompt 修改提示，或選擇 Send anyway 按原樣繼續。"
+    },
+    "mod:openclaw-session-brief-export:intro": {
+      "h": "26b219a5a441",
+      "t": "從工作階段複製交接摘要，取得你的第一則要求與最近兩輪對話，作為**分享前可編輯的摘錄**。系統只會將符合已知模式的密鑰替換為 [REDACTED]。"
+    },
+    "mod:openclaw-session-brief-export:points.0": {
+      "h": "834abb3af962",
+      "t": "每輪對話最多保留 600 個字元，較長的訊息會被截斷。"
+    },
+    "mod:openclaw-session-brief-export:points.1": {
+      "h": "5aeefa6496e3",
+      "t": "如果剪貼簿存取遭到拒絕，文字會維持選取狀態，方便手動複製。"
+    },
+    "mod:openclaw-session-brief-export:howTo": {
+      "h": "cc81b93cf29c",
+      "t": "從工作階段選單選擇 Copy a handoff 或按 Alt+Shift+E。在選擇 Copy 之前，請先檢查摘錄中的私密資訊並將其移除。"
+    },
+    "mod:opencode-diff-bookmarks:intro": {
+      "h": "7b8f14f805bb",
+      "t": "**釘選常用的檔案和差異區塊**，並一眼查看各工作區已檢查的進度。"
+    },
+    "mod:opencode-diff-bookmarks:points.0": {
+      "h": "807911bc3de6",
+      "t": "按 B 切換書籤，或按 M 顯示或隱藏已檢查進度，例如 3/7 reviewed。"
+    },
+    "mod:opencode-diff-bookmarks:points.1": {
+      "h": "428e9818d58f",
+      "t": "只有在有書籤時才會看到跳轉導覽列；清單沒有項目時就會隱藏。"
+    },
+    "mod:opencode-diff-bookmarks:points.2": {
+      "h": "aecce55578dc",
+      "t": "書籤和已檢查標記會依工作區儲存在本機，檔案的差異內容變更時會自動清除。"
+    },
+    "mod:opencode-diff-bookmarks:howTo": {
+      "h": "abb0234481f3",
+      "t": "在檢視工具列中使用 Bookmark (B) 釘選檔案或差異區塊，再從導覽列跳回該處。"
+    },
+    "mod:opendaw-select-alternates:intro": {
+      "h": "a576d3e4dc98",
+      "t": "**讓每隔一個 hi-hat 音變輕**，不必逐個挑出弱拍。"
+    },
+    "mod:opendaw-select-alternates:points.0": {
+      "h": "22531e3b2ecc",
+      "t": "先用一個音符計算該音高的敲擊次數，或選取一段樂句來限制套用範圍。"
+    },
+    "mod:opendaw-select-alternates:points.1": {
+      "h": "2e08bc283e6c",
+      "t": "在 Velocity 音軌中將一個已選取的點向下拖曳，即可一起降低所選敲擊的力度。"
+    },
+    "mod:opendaw-select-alternates:howTo": {
+      "h": "459ca90973ee",
+      "t": "在 Piano Roll 中右鍵點選 hi-hat，選擇 Select alternates → Every 2nd。"
+    },
+    "mod:opendaw-strip-silence:intro": {
+      "h": "4fb1b909d38d",
+      "t": "**剪掉錄音中的安靜空檔**，同時讓每個樂句與其他音軌保持同步。"
+    },
+    "mod:opendaw-strip-silence:points.0": {
+      "h": "a9ec844deb49",
+      "t": "波形上的網底區域會在套用前顯示即將移除的部分。"
+    },
+    "mod:opendaw-strip-silence:points.1": {
+      "h": "b47fa0b659bb",
+      "t": "調整 Threshold 以保留輕聲字詞，調整 Min gap 以保留短暫停頓，調整 Fade 以柔化切口邊緣。"
+    },
+    "mod:opendaw-strip-silence:howTo": {
+      "h": "100e8390e6cf",
+      "t": "在音訊片段上按右鍵並選擇 Strip silence。檢視網底標出的裁切範圍後，選擇 Apply（或選擇 Cancel 維持原狀）。"
+    },
+    "mod:openpencil-agent-mentions:intro": {
+      "h": "51fbdf485683",
+      "t": "針對某個圖層詢問 Claude 或 ChatGPT，並**在同一個註解討論串中收到回覆**。套用的任何編輯都可復原。"
+    },
+    "mod:openpencil-agent-mentions:points.0": {
+      "h": "12bd63d61903",
+      "t": "建議可取代文字、移動圖層或調整自動版面配置間距。已鎖定或你無法編輯的圖層不會收到建議。"
+    },
+    "mod:openpencil-agent-mentions:points.1": {
+      "h": "00b627653e80",
+      "t": "只有在發布提及註解時，才會將你的註解、近期回覆和釘選圖層的詳細資訊傳送給助理。"
+    },
+    "mod:openpencil-agent-mentions:points.2": {
+      "h": "2c0c763124b1",
+      "t": "@ChatGPT 使用你的 Codex 連線。@Agent 則使用指定名稱的代理程式，或第一個可用的已連線助理。"
+    },
+    "mod:openpencil-agent-mentions:howTo": {
+      "h": "149bb433e1d8",
+      "t": "在圖層上釘選註解，輸入 @ 選擇助理並發布請求。若回覆包含編輯建議，在你選擇 Apply 之前圖層會保持不變。"
+    },
+    "mod:openpencil-merge-shades:intro": {
+      "h": "e04a5dd692c8",
+      "t": "**一次編輯就能讓一組圖示或卡片的色彩保持一致**。"
+    },
+    "mod:openpencil-merge-shades:points.0": {
+      "h": "57b1331b5179",
+      "t": "OpenPencil 會依不透明度將相近的純色填滿與筆畫分組。每組中出現最多次的色調勝出，次數相同時依十六進位色碼決定。"
+    },
+    "mod:openpencil-merge-shades:points.1": {
+      "h": "2439d6a13323",
+      "t": "選取框架會一併包含其中的形狀。"
+    },
+    "mod:openpencil-merge-shades:points.2": {
+      "h": "7f7277490a8a",
+      "t": "鎖定的圖層、漸層、共用樣式以及連結至變數的色彩都維持不變。"
+    },
+    "mod:openpencil-merge-shades:points.3": {
+      "h": "c3ee2a79417e",
+      "t": "執行一次 Undo 即可復原原本的色調。"
+    },
+    "mod:openpencil-merge-shades:howTo": {
+      "h": "fc4a4e92f233",
+      "t": "選取圖層或框架，然後選擇 Edit → Merge shades。"
+    },
+    "mod:openpencil-remap-fonts:intro": {
+      "h": "9476bdc37dc3",
+      "t": "在選取範圍或整頁中切換字型，並**為缺少的字重挑選替代項目**。"
+    },
+    "mod:openpencil-remap-fonts:points.0": {
+      "h": "05627fc9b274",
+      "t": "OpenPencil 會保留相符的字重，並為每個缺少的字重建議最接近的可用字重。"
+    },
+    "mod:openpencil-remap-fonts:points.1": {
+      "h": "a83d6dac64f3",
+      "t": "你可以更改每項建議。例如以 Medium 替代缺少的 Semibold，同時讓標題維持 Bold。"
+    },
+    "mod:openpencil-remap-fonts:points.2": {
+      "h": "9333dbabbf47",
+      "t": "只能使用 OpenPencil 提供的字型。若有字型載入失敗，請重試或在套用變更前改選其他字型。"
+    },
+    "mod:openpencil-remap-fonts:points.3": {
+      "h": "00e2ec7f363d",
+      "t": "執行一次 Undo 即可還原所有受影響圖層的原始字型。"
+    },
+    "mod:openpencil-remap-fonts:howTo": {
+      "h": "55d6cb8a1365",
+      "t": "選擇 Text → Remap fonts，若已選取圖層，可選擇 Selection 或 Page。挑選新字型，並在點選 Apply 前確認字重與受影響的圖層數。"
+    },
+    "mod:openpencil-simulate-colorblindness:intro": {
+      "h": "e195e4d7322f",
+      "t": "使用四種色覺模擬，**找出可能難以分辨的色彩**。"
+    },
+    "mod:openpencil-simulate-colorblindness:points.0": {
+      "h": "89592662498e",
+      "t": "可選擇 Protanopia、Deuteranopia、Tritanopia 或 Achromatopsia。"
+    },
+    "mod:openpencil-simulate-colorblindness:points.1": {
+      "h": "93e227c0284f",
+      "t": "預覽僅在目前文件開啟期間套用。"
+    },
+    "mod:openpencil-simulate-colorblindness:points.2": {
+      "h": "a4e811f1cab1",
+      "t": "只會變更畫布檢視。填滿、筆畫、色票與匯出檔案都會保留原始色彩。"
+    },
+    "mod:openpencil-simulate-colorblindness:howTo": {
+      "h": "05e6f17be5f5",
+      "t": "選擇 View → Color vision 並挑選一種模擬。選擇 Normal 可恢復原始檢視。"
+    },
+    "mod:openpencil-spacing-guides:intro": {
+      "h": "f407f5796386",
+      "t": "不用移動任何項目，即可**找出一排按鈕或一欄卡片中不均勻的間距**。"
+    },
+    "mod:openpencil-spacing-guides:points.0": {
+      "h": "ce8ebb831187",
+      "t": "標籤會以像素顯示每對相鄰項目之間的間距。"
+    },
+    "mod:openpencil-spacing-guides:points.1": {
+      "h": "992ea8f528d7",
+      "t": "若超過一半的間距一致，其餘會顯示為紅色。若數量平手，所有標籤都維持灰色。"
+    },
+    "mod:openpencil-spacing-guides:points.2": {
+      "h": "43df175b4823",
+      "t": "請用於手動定位的圖層。此功能不會量測自動版面配置中的間距。"
+    },
+    "mod:openpencil-spacing-guides:points.3": {
+      "h": "871e318fef0a",
+      "t": "按 Escape 或取消選取即可隱藏量測結果。"
+    },
+    "mod:openpencil-spacing-guides:howTo": {
+      "h": "4342f63424a0",
+      "t": "選取兩個以上同父層的圖層，或選取至少包含三個可見圖層的框架。選擇 View → Compare gaps 或按 Alt+Shift+R。"
+    },
+    "mod:openpencil-stress-test-text:intro": {
+      "h": "2a8948c576d6",
+      "t": "將設計送去翻譯前，**先找出可能被截斷的標籤文字**。"
+    },
+    "mod:openpencil-stress-test-text:points.0": {
+      "h": "6eaa5d76068c",
+      "t": "OpenPencil 會在框架旁建立臨時複本，透過加入重音符號與重複字母讓文字拉長約 35%。"
+    },
+    "mod:openpencil-stress-test-text:points.1": {
+      "h": "3739fa21d4fa",
+      "t": "比較兩個框架，檢查被截斷的按鈕文字、多出的換行以及間距偏移。"
+    },
+    "mod:openpencil-stress-test-text:points.2": {
+      "h": "759ac09bbcd3",
+      "t": "臨時複本不會進入儲存的檔案、匯出結果或復原記錄。"
+    },
+    "mod:openpencil-stress-test-text:howTo": {
+      "h": "da03365d66d4",
+      "t": "選取一個畫面，然後選擇 Text → Stress test text，或按 Alt+Shift+T。"
+    },
+    "mod:openslide-agent-mentions:intro": {
+      "h": "54d21482d13b",
+      "t": "在投影片留言中標記 @Claude 或 @ChatGPT，就能**針對選取的文字或區域取得建議**，回覆會留在同一串討論中。只有你在留言或回覆中明確標記並發布的內容才會傳送，而且只會傳給已連線的助理；未標記的留言會留在本機。"
+    },
+    "mod:openslide-agent-mentions:points.0": {
+      "h": "0eda83efc8d8",
+      "t": "你可以直接在投影片留言中詢問選取的文字或拖曳框選的區域，不必離開投影片。"
+    },
+    "mod:openslide-agent-mentions:points.1": {
+      "h": "70d771363b96",
+      "t": "助理的回答會留在同一串討論中，並顯示在你選取的內容旁，方便你就地處理。"
+    },
+    "mod:openslide-agent-mentions:howTo": {
+      "h": "c611ed20c17a",
+      "t": "按 C，點選投影片元素或拖曳框選區域，接著在留言或回覆中輸入 @，選擇已連線的助理並發布，即可傳送問題。"
+    },
+    "mod:openslide-loop-slides:intro": {
+      "h": "8088a765d9e8",
+      "t": "為攤位或等候畫面**循環播放簡報**，從你指定的投影片開始重複，且每份簡報的循環設定都會儲存在這部裝置上。"
+    },
+    "mod:openslide-loop-slides:points.0": {
+      "h": "87dc2db16f0f",
+      "t": "選擇 Loop from 設定重複播放的第一張投影片；從第 1 張開始播放時，之前的投影片會先播放一次。"
+    },
+    "mod:openslide-loop-slides:points.1": {
+      "h": "9f83640ec380",
+      "t": "在 Advance every 中選擇 3、5、10、15、30 或 60 秒，預設為 5 秒。"
+    },
+    "mod:openslide-loop-slides:points.2": {
+      "h": "96f76f935170",
+      "t": "在相同選單中關閉 Loop slides，即可改回手動播放；或按 Escape 離開簡報。"
+    },
+    "mod:openslide-loop-slides:howTo": {
+      "h": "130e6b8f828a",
+      "t": "開啟 Present 旁的箭頭並啟用 Loop slides，接著設定 Loop from 和 Advance every。"
+    },
+    "mod:openslide-print-handouts:intro": {
+      "h": "7b6d72384357",
+      "t": "製作講義，**每張 A4 紙上並排三張投影片和有橫線的筆記區**，每張投影片旁有八行筆記空間。先儲存成 PDF 檢查圖表標籤是否太小，再列印給現場使用。"
+    },
+    "mod:openslide-print-handouts:points.0": {
+      "h": "767e61a384a4",
+      "t": "最後一頁即使內容較少，也會保留相同的書寫空間。"
+    },
+    "mod:openslide-print-handouts:points.1": {
+      "h": "52f52fcce528",
+      "t": "每頁都會顯示簡報標題和頁碼，例如 1 / 4。"
+    },
+    "mod:openslide-print-handouts:points.2": {
+      "h": "edd78fbf2d68",
+      "t": "一般 PDF 匯出功能維持不變。"
+    },
+    "mod:openslide-print-handouts:howTo": {
+      "h": "c4cce063638b",
+      "t": "在一般 PDF 匯出旁選擇 Print handouts，或從指令選單中尋找。"
+    },
+    "mod:openslide-speaker-notes:intro": {
+      "h": "a8f29fbf7471",
+      "t": "在 Presenter view 中為每張投影片設定時間目標，**排練時就能一眼看出哪些投影片超時**。目標會儲存在這台裝置上，觀眾看不到計時器。"
+    },
+    "mod:openslide-speaker-notes:points.0": {
+      "h": "67526a7d18f1",
+      "t": "超過該張投影片的時間目標時，經過時間會變成琥珀色。"
+    },
+    "mod:openslide-speaker-notes:points.1": {
+      "h": "0b21f998b4c2",
+      "t": "回到某張投影片時，會接續累計時間，不會重新計時。"
+    },
+    "mod:openslide-speaker-notes:points.2": {
+      "h": "1cad1f0e7a68",
+      "t": "重設會移除你設定的目標，並恢復簡報原本提供的時間長度。"
+    },
+    "mod:openslide-speaker-notes:howTo": {
+      "h": "5b112ab669c6",
+      "t": "在 Presenter view 中選擇 Slide time，輸入秒數作為目標，然後選擇 Save。"
+    },
+    "mod:pdfcraft-agent-mentions:intro": {
+      "h": "25dc176f8b33",
+      "t": "在相關條款旁提出問題，並**將回答留在留言串中**。"
+    },
+    "mod:pdfcraft-agent-mentions:points.0": {
+      "h": "370bbd5e36d7",
+      "t": "標示續約條款並詢問通知期何時開始。任何收到這份已儲存 PDF 的人都能閱讀這段對話。"
+    },
+    "mod:pdfcraft-agent-mentions:points.1": {
+      "h": "858657e667cf",
+      "t": "發布或儲存加上標記的註解時，會連同簡短的頁面摘錄（如有提供）傳送給助理。回覆也會包含母註解。"
+    },
+    "mod:pdfcraft-agent-mentions:howTo": {
+      "h": "1e5817543c19",
+      "t": "在 Comments 面板中輸入 @ 並選擇已連線的助理。如果頁面沒有可讀文字，請在註解中引用相關段落。"
+    },
+    "mod:pdfcraft-find-duplicates:intro": {
+      "h": "334fef9ec58f",
+      "t": "PdfCraft 在本機比較頁面，保留第一次出現的頁面，**只選取後面的副本**。"
+    },
+    "mod:pdfcraft-find-duplicates:points.0": {
+      "h": "e74b2d202356",
+      "t": "隱藏文字或小字可能不同。分開掃描的頁面通常不會相符。"
+    },
+    "mod:pdfcraft-find-duplicates:points.1": {
+      "h": "acbfbeda2055",
+      "t": "含連結、註解、表單欄位或無法顯示的頁面會略過。"
+    },
+    "mod:pdfcraft-find-duplicates:howTo": {
+      "h": "05b6ce6fd62b",
+      "t": "選擇 Edit → Pages → Find duplicate pages。點選 Done 後複本會維持選取狀態，因此在刪除前，請以 Command-click（Windows 上為 Ctrl-click）點選你想保留的頁面。"
+    },
+    "mod:photocraft-layer-names:intro": {
+      "h": "ea4c77418f3f",
+      "t": "**一次在多個圖層名稱中尋找並取代字詞**，同時保留各名稱的其餘部分及畫布上的文字。"
+    },
+    "mod:photocraft-layer-names:points.0": {
+      "h": "ce30367843f1",
+      "t": "只修改所選圖層和群組。搜尋區分大小寫，會取代所有完全相符的文字。"
+    },
+    "mod:photocraft-layer-names:points.1": {
+      "h": "5894c168f7bf",
+      "t": "可以預覽相符數量和範例。復原一次就能還原所有名稱。"
+    },
+    "mod:photocraft-layer-names:howTo": {
+      "h": "47f6a28082c5",
+      "t": "選取圖層，開啟 Layer → Find and Replace Layer Names。取代欄位留空即可移除搜尋的文字。"
+    },
+    "mod:openpencil-copy-all-text:intro": {
+      "h": "d456f9a6eadd",
+      "t": "從標題到按鈕文案，整張卡片的文字都能**貼成純文字**。"
+    },
+    "mod:openpencil-copy-all-text:points.0": {
+      "h": "59a98d97b856",
+      "t": "從上往下複製，同一高度從左往右。巢狀文字只複製一次。"
+    },
+    "mod:openpencil-copy-all-text:points.1": {
+      "h": "081953be61a7",
+      "t": "略過隱藏或完全透明的文字，但包含遭裁切或遮住的文字。分享前請檢查。"
+    },
+    "mod:openpencil-copy-all-text:howTo": {
+      "h": "e923b183d66f",
+      "t": "在選取範圍按右鍵，選擇 Copy/Paste as → Copy all text。"
+    },
+    "mod:pdfcraft-find-blanks:intro": {
+      "h": "1cdbcfcc8d73",
+      "t": "在分享 PDF 之前，**找出雙面掃描檔中的空白頁**。"
+    },
+    "mod:pdfcraft-find-blanks:points.0": {
+      "h": "a645aee66002",
+      "t": "PdfCraft 會在你的電腦上檢查頁面並選取疑似空白頁。在你確認前不會刪除任何內容。"
+    },
+    "mod:pdfcraft-find-blanks:points.1": {
+      "h": "62bfeb8e532d",
+      "t": "刪除前請留意淡色的簽名縮寫或鉛筆痕跡。執行 Undo 可復原整組頁面。"
+    },
+    "mod:pdfcraft-find-blanks:howTo": {
+      "h": "2e3684f66ec9",
+      "t": "選擇 Edit → Pages → Find blank pages。在 Mac 上按住 Command 點選縮圖，或在 Windows 上按住 Ctrl 點選，將該頁保留。"
+    },
+    "mod:photocraft-separate-texture:intro": {
+      "h": "245854d76534",
+      "t": "修整大範圍色彩時**保留細節，不會把細節磨平**。"
+    },
+    "mod:photocraft-separate-texture:points.0": {
+      "h": "f27b06eabbac",
+      "t": "在 Tone 圖層提亮陰影，同時由 Texture 圖層保留橘子皮上的小凹點。"
+    },
+    "mod:photocraft-separate-texture:points.1": {
+      "h": "1469da6c73bd",
+      "t": "此指令會套用到 8 位元 RGB 照片中整個可見的像素圖層，並保留底下的原始圖層。"
+    },
+    "mod:photocraft-separate-texture:howTo": {
+      "h": "cad65383508d",
+      "t": "選擇 Image → Separate texture…，調高 Radius 直到細微細節從 Tone 中消失。調低 Radius 可避免大輪廓進入 Texture。"
+    },
+    "mod:squoosh-choose-background:intro": {
+      "h": "46119336d912",
+      "t": "**編碼前先將透明圖片合成到指定的十六進位色碼背景上**，讓匯出的檔案帶有你選擇的背景。"
+    },
+    "mod:squoosh-choose-background:points.0": {
+      "h": "e5369927f745",
+      "t": "只有圖片含有透明像素時才會顯示 Background 列。不透明照片不會顯示這一列。"
+    },
+    "mod:squoosh-choose-background:points.1": {
+      "h": "b5265630446e",
+      "t": "使用色票或六位數十六進位值設定顏色。每個輸出項目都會保留自己的背景設定，因此其中一邊可以維持透明，另一邊則使用指定顏色。"
+    },
+    "mod:squoosh-choose-background:points.2": {
+      "h": "db56ef3970db",
+      "t": "關閉 Background 即可讓該輸出項目恢復透明。"
+    },
+    "mod:squoosh-choose-background:howTo": {
+      "h": "b23cbbebe033",
+      "t": "開啟透明影像，在 Edit 面板中開啟 Background，設定色票或十六進位欄位後匯出。"
+    },
+    "mod:squoosh-crop-freely:intro": {
+      "h": "34b9582cc191",
+      "t": "**將兩個 Squoosh 輸出項目都裁切到想要的範圍**，再以同一張圖片比較兩種編碼器。移除裁切前，都可以還原。"
+    },
+    "mod:squoosh-crop-freely:points.0": {
+      "h": "873123ae74d9",
+      "t": "你可以在放大的畫布上拖曳邊緣或角落來繪製、移動或調整裁切範圍，兩個輸出項目會一起變更。"
+    },
+    "mod:squoosh-crop-freely:points.1": {
+      "h": "483ed7ab4483",
+      "t": "拖曳時在套用前就能即時看到像素尺寸，方便你裁切出精確大小。"
+    },
+    "mod:squoosh-crop-freely:points.2": {
+      "h": "b9dca24d7ab0",
+      "t": "啟用 Resize 後，設定寬度時高度會依照裁切範圍的形狀調整。"
+    },
+    "mod:squoosh-crop-freely:howTo": {
+      "h": "e8754f8f3b10",
+      "t": "在 Edit 面板中按一下 Crop，拖曳裁切框，接著按 Enter 或按一下 Apply，即可套用到兩邊。按 Escape 取消，或再按一次 Crop，接著選擇 Reset 和 Apply，即可還原整張照片。"
+    },
+    "mod:squoosh-limit-size:intro": {
+      "h": "341a294f946f",
+      "t": "**設定檔案大小上限**，Squoosh 會降低品質，直到匯出檔符合限制。"
+    },
+    "mod:squoosh-limit-size:points.0": {
+      "h": "48b5f35663ac",
+      "t": "Squoosh 會選出不超過上限的最高畫質，不必自己反覆猜測滑桿位置。"
+    },
+    "mod:squoosh-limit-size:points.1": {
+      "h": "a0187da40278",
+      "t": "你可以為品質低於 100 的 MozJPEG、失真 WebP 或 AVIF 在兩側分別設定整數 KB 目標（1 KB 為 1,000 位元組）。"
+    },
+    "mod:squoosh-limit-size:points.2": {
+      "h": "7cb7fd4a78f5",
+      "t": "如果最低品質仍超過大小限制，系統會保留目前設定，你可以調整圖片尺寸後再試一次。"
+    },
+    "mod:squoosh-limit-size:howTo": {
+      "h": "ef4b1df5f111",
+      "t": "選擇 MozJPEG、有損 WebP 或 AVIF，輸入 Limit size in KB，然後按一下 Fit。"
+    },
+    "mod:squoosh-presets:intro": {
+      "h": "30b9d743136d",
+      "t": "**從命名的壓縮預設開始**，不必手動設定格式和品質。"
+    },
+    "mod:squoosh-presets:points.0": {
+      "h": "a6d85e13e22b",
+      "t": "挑選專為網頁主視覺（AVIF）、頭像或 Retina 圖像（WebP）、社群貼文（MozJPEG）或平面圖形（較小調色盤的 OxiPNG）調校的預設集。"
+    },
+    "mod:squoosh-presets:points.1": {
+      "h": "d646c5c1dd53",
+      "t": "Recipes 不會變更你的 Resize 設定與影像尺寸，如果你之後調整了任何設定，選單會切換為 Custom。"
+    },
+    "mod:squoosh-presets:howTo": {
+      "h": "45ae39721adb",
+      "t": "開啟 Compress 旁的 Recipe 選單，挑選 Web hero、Avatar、Social JPG、Tiny PNG 或 Retina WebP，再僅於該側微調 Quality。"
+    },
+    "mod:rustyfiles-compare-folders:intro": {
+      "h": "5c813d451454",
+      "t": "**比較兩個資料夾的內容，找出缺少或已變更的檔案**。比較過程只會讀取檔案，不會複製、移動或刪除任何內容。"
+    },
+    "mod:rustyfiles-compare-folders:points.0": {
+      "h": "40b32d409050",
+      "t": "兩個資料夾中缺少或內容已變更的檔案都會列出，供你檢查。"
+    },
+    "mod:rustyfiles-compare-folders:points.1": {
+      "h": "8a480ab2e490",
+      "t": "選取差異，即可在 Finder 中顯示並直接檢視。"
+    },
+    "mod:rustyfiles-compare-folders:howTo": {
+      "h": "59696212862e",
+      "t": "啟用模組，在 Store 副本處於使用狀態時從選單列開啟 Compare folders，再選擇或拖放兩個資料夾。"
+    },
+    "mod:storybook-viewport-bar:intro": {
+      "h": "f13330b80c41",
+      "t": "在元件送到你的應用程式之前，**找出它是否超出窄螢幕的邊界**。"
+    },
+    "mod:storybook-viewport-bar:points.0": {
+      "h": "1e84c0152a6c",
+      "t": "不用調整視窗大小，就能以 390 像素、768 像素和全寬預覽同一個故事。"
+    },
+    "mod:storybook-viewport-bar:points.1": {
+      "h": "d349f008b3b4",
+      "t": "選取一個寬度，查看元件會在哪裡溢出。"
+    },
+    "mod:storybook-viewport-bar:howTo": {
+      "h": "52e0c5d6a30b",
+      "t": "在本機 Storybook 開啟故事，然後在工具列選擇 Check fit。"
+    },
+    "mod:univer-agent-mentions:intro": {
+      "h": "4f228b6cf187",
+      "t": "**直接在儲存格的留言串中提問**，使用 @Claude 或 @ChatGPT 標記助理，並在原本的提問位置查看回答。"
+    },
+    "mod:univer-agent-mentions:points.0": {
+      "h": "45b499dd9ad8",
+      "t": "輸入 @，用滑鼠或方向鍵選擇已連結的助理，也可以輸入完整名稱；按 Escape 關閉建議清單。"
+    },
+    "mod:univer-agent-mentions:points.1": {
+      "h": "44889891c52d",
+      "t": "每位被標記的助理都會收到留言、工作表名稱、儲存格位置、顯示值和公式，並可建議修正方式而不變更儲存格。"
+    },
+    "mod:univer-agent-mentions:points.2": {
+      "h": "443bf5e4a381",
+      "t": "只有新增留言或回覆才會送出請求；移除模組後，工作簿中原有的留言和回答仍會保留。"
+    },
+    "mod:univer-agent-mentions:howTo": {
+      "h": "8cb46c4117a7",
+      "t": "在儲存格新增留言或回覆留言串並標記助理，例如 @Claude 第 4 季營收為什麼增加了 $83k？"
+    },
+    "mod:univer-compare-sheets:intro": {
+      "h": "b11126cc4371",
+      "t": "**查看工作表兩個版本之間所有變更的值**，新增和刪除的列會與單純的價格變動分開顯示。"
+    },
+    "mod:univer-compare-sheets:points.0": {
+      "h": "73fda7ae5694",
+      "t": "依你選擇的識別欄位配對列，例如產品代碼；重複的識別值會依順序配對。"
+    },
+    "mod:univer-compare-sheets:points.1": {
+      "h": "545f5a54f296",
+      "t": "比較時會使用計算結果並忽略格式；如果數值相同，就不會新增工作表。"
+    },
+    "mod:univer-compare-sheets:points.2": {
+      "h": "82b145c34879",
+      "t": "兩張來源工作表都會保持不變，按一次 Undo 就能移除比較工作表。"
+    },
+    "mod:univer-compare-sheets:howTo": {
+      "h": "fd3cc802996c",
+      "t": "在原始工作表標籤上按右鍵並選擇 Compare sheets，接著選擇修訂後的工作表，以及用來識別每一列的欄位。"
+    },
+    "mod:univer-formula-auditor:intro": {
+      "h": "acb3f3cc5d19",
+      "t": "**追查錯誤總計，找出第一個出錯的輸入值**，免得猜測要修改計算鏈中的哪個儲存格。"
+    },
+    "mod:univer-formula-auditor:points.0": {
+      "h": "63ff2dceac7d",
+      "t": "側邊欄會顯示公式、結果和中間計算；Precedents 和 Dependents 會標示提供公式資料或使用公式結果的儲存格。"
+    },
+    "mod:univer-formula-auditor:points.1": {
+      "h": "5798e45d4268",
+      "t": "選擇任何位置即可跨工作表追蹤計算，編輯數值時也能查看結果更新。"
+    },
+    "mod:univer-formula-auditor:points.2": {
+      "h": "3f5344298512",
+      "t": "遇到非常大的公式時，反白上限為每組 64 個參照與 24 個中間步驟，且部分運算式沒有獨立步驟。稽核不會變動你的數值與格式。"
+    },
+    "mod:univer-formula-auditor:howTo": {
+      "h": "b85171c8250f",
+      "t": "選取儲存格並選擇 Formulas → Audit formulas，或在儲存格上按右鍵並選擇 Audit formulas。按 Esc 清除標示。"
+    },
+    "mod:univer-match-names:intro": {
+      "h": "2e11f53f9f6b",
+      "t": "**即使公司名稱拼法不同，也能配對兩份清單中的同一家公司**，並將不確定的配對留待人工檢查。"
+    },
+    "mod:univer-match-names:points.0": {
+      "h": "c23cf78b1419",
+      "t": "比對名稱前會先統一處理 Inc. 和 LLC 等後綴、標點符號、大小寫及連字號。"
+    },
+    "mod:univer-match-names:points.1": {
+      "h": "740aaa91e962",
+      "t": "清楚的配對、信心百分比和標示為 Needs review 的邊界配對及其最佳候選結果，都會放在新的 Matched Names 工作表中。"
+    },
+    "mod:univer-match-names:points.2": {
+      "h": "6b33a499aca9",
+      "t": "兩份來源清單都不會被覆寫，按一次 Undo 就能移除產生的工作表。"
+    },
+    "mod:univer-match-names:howTo": {
+      "h": "a617394fa4f8",
+      "t": "選取第一份清單，按右鍵並選擇 Match names，然後選擇第二份清單。使用配對結果前，請先檢查標示為 Needs review 的項目。"
+    },
+    "mod:univer-split-rows:intro": {
+      "h": "f658819c433c",
+      "t": "**將一個儲存格中的整份姓名清單拆成每人一列**，並在每個姓名旁重複顯示該列的其他內容。"
+    },
+    "mod:univer-split-rows:points.0": {
+      "h": "1c6ea36a24ae",
+      "t": "逗號、分號和換行會分隔項目；使用雙引號可讓 “Lee, Kim” 這類姓名保持完整。"
+    },
+    "mod:univer-split-rows:points.1": {
+      "h": "6107db8b5ddc",
+      "t": "沒有清單的列會保留一份，計算後的數值也會複製到每個項目旁。"
+    },
+    "mod:univer-split-rows:points.2": {
+      "h": "38330d9287d9",
+      "t": "原始工作表會保持不變，按一次 Undo 就能移除新工作表。"
+    },
+    "mod:univer-split-rows:howTo": {
+      "h": "9396df344e86",
+      "t": "選取含有清單的欄位，按右鍵並選擇 Split rows。如果選取的多個欄位都含有清單，請選擇要拆分的欄位。"
+    },
+    "mod:univer-unpivot-columns:intro": {
+      "h": "0feb6e4bed95",
+      "t": "**將十二個月份欄位整理成每月一列**，並讓每位客戶的資料都保留在每列中。"
+    },
+    "mod:univer-unpivot-columns:points.0": {
+      "h": "056fa4607f47",
+      "t": "預設會將取消樞紐的欄位左側欄位保留為識別欄位；建立工作表前，可以切換任何欄位。"
+    },
+    "mod:univer-unpivot-columns:points.1": {
+      "h": "fdffa1034947",
+      "t": "即時預覽會在寫入資料前顯示結果的樣子。"
+    },
+    "mod:univer-unpivot-columns:points.2": {
+      "h": "d55e381a3a94",
+      "t": "新工作表會凍結標題列並保留數字格式；來源工作表不會變更，按一次 Undo 就能移除結果。"
+    },
+    "mod:univer-unpivot-columns:howTo": {
+      "h": "e6a1125604f5",
+      "t": "選取表格並從右鍵選單中選擇 Unpivot columns。確認即時預覽後點選 Create sheet。"
+    },
+    "mod:zed-test-screenshot:intro": {
+      "h": "50ec0273df63",
+      "t": "**在失敗的程式碼行下方查看截圖測試實際捕捉到的內容**，不必自己並排開啟預期和實際圖片。"
+    },
+    "mod:zed-test-screenshot:points.0": {
+      "h": "3663c5cd1689",
+      "t": "在圖片上拖曳即可比較預期和實際結果，也可以只顯示變更的像素，讓缺少的按鈕一目了然。"
+    },
+    "mod:zed-test-screenshot:points.1": {
+      "h": "6f1523038595",
+      "t": "修正頁面並重新執行測試；測試通過後，圖片就會消失。"
+    },
+    "mod:zed-test-screenshot:points.2": {
+      "h": "0ed90fdc73f4",
+      "t": "需要搭載 Apple 晶片的 Mac，且具備已儲存參考擷取畫面的 Playwright 專案。如果測試在另一個專案或不同檔案也失敗，則不會顯示圖片。"
+    },
+    "mod:zed-test-screenshot:howTo": {
+      "h": "e5bca9f01fae",
+      "t": "在含有 Playwright 和已儲存參考截圖的專案中，按一下測試旁的三角形。如果頁面已變更，圖片就會顯示在失敗的程式碼行下方。"
+    },
+    "mod:zed-agent-tasks:intro": {
+      "h": "a69f075e83b4",
+      "t": "**將想詢問的確切程式碼準備就緒，隨時交給助理**。"
+    },
+    "mod:zed-agent-tasks:points.0": {
+      "h": "2735dc9e136b",
+      "t": "儲存的副本會記錄來源，因此之後提問時仍能指向正確的程式碼行。"
+    },
+    "mod:zed-agent-tasks:howTo": {
+      "h": "30ca36577259",
+      "t": "在編輯器中選取程式碼，然後透過 Zed 的 Ask 儲存；副本會包含檔案名稱和行號。"
+    },
+    "mod:zed-compare-syntax:intro": {
+      "h": "c5dea50a71eb",
+      "t": "**閱讀程式碼差異時去除格式造成的雜訊**，讓你專注查看變更的計算內容。"
+    },
+    "mod:zed-compare-syntax:points.0": {
+      "h": "19edebecc44a",
+      "t": "你可以忽略縮排、換行、引號樣式、可選的分號、尾隨逗號和重新排版的註解。"
+    },
+    "mod:zed-compare-syntax:points.1": {
+      "h": "1d311c9fa610",
+      "t": "若已安裝 Difftastic 會搭配它運作；未安裝時則以內建比較功能處理常見程式碼檔案與純文字。"
+    },
+    "mod:zed-compare-syntax:points.2": {
+      "h": "2b44d052058b",
+      "t": "在 Store 關閉模組會移除它的工作、快捷鍵和輔助程式，同時保留你自己的 Zed 設定。"
+    },
+    "mod:zed-compare-syntax:howTo": {
+      "h": "c3bb2ef065ed",
+      "t": "開啟有本機編輯內容的檔案，並從 Zed 的任務執行器執行 Compare syntax，或按 Option+Shift+Command+D。變更會與 Git HEAD 比較。"
+    },
+    "mod:zed-open-workspace:intro": {
+      "h": "424458f76e03",
+      "t": "只要開啟一次 VS Code 工作區檔案，就能**在同一個 Zed 視窗中開啟所有本機專案資料夾**。"
+    },
+    "mod:zed-open-workspace:points.0": {
+      "h": "b6f476a09c87",
+      "t": "你可以使用相對路徑、~/ 路徑和 file:// 連結，每個資料夾只會開啟一次。"
+    },
+    "mod:zed-open-workspace:points.1": {
+      "h": "f6b39ce773d6",
+      "t": "遠端資料夾、找不到的路徑和 VS Code 專用設定會略過，因此混合工作區仍能開啟其中的本機資料夾。"
+    },
+    "mod:zed-open-workspace:points.2": {
+      "h": "2b44d052058b",
+      "t": "在 Store 關閉模組會移除它的工作、快捷鍵和輔助程式，同時保留你自己的 Zed 設定。"
+    },
+    "mod:zed-open-workspace:howTo": {
+      "h": "082a91cd5650",
+      "t": "從 Zed 的任務執行器執行 Open workspace，或按 Option+Shift+Command+O，然後選擇 .code-workspace 檔案。"
+    },
+    "mod:zen-agent-split-view:intro": {
+      "h": "a81dddad3171",
+      "t": "**讓 Zen 與完整的 Agent-Native 聊天並排顯示**，讓網頁和相關對話同時留在畫面上。"
+    },
+    "mod:zen-agent-split-view:points.0": {
+      "h": "fae9a7892420",
+      "t": "按一下即可開啟，不必在視窗間來回切換。"
+    },
+    "mod:zen-agent-split-view:points.1": {
+      "h": "d2a829b1b83c",
+      "t": "需要 macOS 視窗控制權限。"
+    },
+    "mod:zen-agent-split-view:howTo": {
+      "h": "e59edfd27326",
+      "t": "選擇 Agent Split View 將兩者並排開啟。"
+    },
+    "mod:zen-ask-my-tabs:intro": {
+      "h": "86bf1f3a29bb",
+      "t": "向助理詢問你選取的網頁內容，並**在送出前清楚查看將分享的內容**。"
+    },
+    "mod:zen-ask-my-tabs:points.0": {
+      "h": "abde2ba335db",
+      "t": "只會讀取已勾選的分頁，並會移除連結中的 URL 查詢參數。"
+    },
+    "mod:zen-ask-my-tabs:points.1": {
+      "h": "458e6e986000",
+      "t": "不會自動傳送任何內容：編輯訊息後，由你自行複製並貼到聊天中。"
+    },
+    "mod:zen-ask-my-tabs:howTo": {
+      "h": "6e2c80680bda",
+      "t": "選擇 Ask across tabs，選取分頁，再使用 Edit message 將文字複製到聊天中。"
+    },
+    "mod:zen-link-scrolling:intro": {
+      "h": "fef9cf3fc29e",
+      "t": "**在分割畫面中同步捲動文件的兩個版本**，閱讀時對應的位置會保持對齊。"
+    },
+    "mod:zen-link-scrolling:points.0": {
+      "h": "1c7b8619b12a",
+      "t": "捲動會按比例連動，因此長頁面捲到一半時，另一側也會同步捲到其頁面的一半。"
+    },
+    "mod:zen-link-scrolling:howTo": {
+      "h": "e819a379ddc3",
+      "t": "在分割檢視中開啟兩個頁面，選擇 Link scrolling 進行配對，然後捲動任一側。"
+    },
+    "mod:zen-smart-history:intro": {
+      "h": "d58eddfe8b55",
+      "t": "**不用開啟完整瀏覽紀錄清單，就能重新找到過去造訪過的頁面**。"
+    },
+    "mod:zen-smart-history:points.0": {
+      "h": "83c3fedbf855",
+      "t": "輸入網站（如 site:example.com）、設定 From 和 To 日期，並用鍵盤搜尋，從冗長的紀錄中快速篩出你記得的那次造訪。"
+    },
+    "mod:zen-smart-history:points.1": {
+      "h": "93da4de876fc",
+      "t": "使用方向鍵在符合項目之間移動，選取結果即可開啟該頁面。"
+    },
+    "mod:zen-smart-history:howTo": {
+      "h": "a2966da0f928",
+      "t": "選擇 Find a past visit，若有詢問請選擇 Allow access，然後執行搜尋。"
+    },
+    "mod:zen-snooze-tabs:intro": {
+      "h": "bb50287dab62",
+      "t": "將研究用分頁暫時移出工作區，直到明天早上再放回，**等你需要時就能繼續使用**。"
+    },
+    "mod:zen-snooze-tabs:points.0": {
+      "h": "f97b67e2cc9e",
+      "t": "可選擇 Later today、Tomorrow 9 AM、Next week，或自訂日期與時間。"
+    },
+    "mod:zen-snooze-tabs:points.1": {
+      "h": "527ed11bf2f0",
+      "t": "如果要提早使用頁面，請在暫停清單中找到它並選擇 Wake now。"
+    },
+    "mod:zen-snooze-tabs:points.2": {
+      "h": "2f3ca8a90ea9",
+      "t": "適用於目前使用中且未釘選的網頁，可設為未來的任意時間。"
+    },
+    "mod:zen-snooze-tabs:howTo": {
+      "h": "1ca7bb7c9a96",
+      "t": "在想稍後再看的頁面上開啟 Snooze tabs，並選擇要重新顯示的時間。"
+    },
+    "mod:zen-tab-cleanup:intro": {
+      "h": "cc88b6e34d69",
+      "t": "一次關閉重複和閒置的分頁，**需要時再還原**。"
+    },
+    "mod:zen-tab-cleanup:points.0": {
+      "h": "375e5694658f",
+      "t": "可依 All、Duplicates 或 Idle 篩選，並將閒置門檻設為 1h、24h、7d 或 30d。"
+    },
+    "mod:zen-tab-cleanup:points.1": {
+      "h": "7a90e4420d64",
+      "t": "使用中、已釘選、正在播放聲音或標記為可能有未儲存變更的分頁都會保持開啟。"
+    },
+    "mod:zen-tab-cleanup:howTo": {
+      "h": "5d255b0726ec",
+      "t": "開啟 Archive idle tabs，檢視已勾選的分頁後選擇 Archive & Close。"
+    },
+    "mod:zen-website-redesign:intro": {
+      "h": "d3e8345c1d9b",
+      "t": "**為特定網站設定專屬閱讀樣式**，並儲存字體大小和對比設定。"
+    },
+    "mod:zen-website-redesign:points.0": {
+      "h": "32d8ca7943fa",
+      "t": "其他網站不受影響，點選 Reset 可讓目前網站恢復原本外觀。"
+    },
+    "mod:zen-website-redesign:howTo": {
+      "h": "ca3b4ddc3ebb",
+      "t": "選擇 Site reading styles，調整頁面樣式後點選 Save for site。"
+    },
+    "mod:code-server-ask-selection:intro": {
+      "h": "5a2b47711326",
+      "t": "**一步複製選取的程式碼和檔名**，方便貼到聊天中。"
+    },
+    "mod:code-server-ask-selection:points.0": {
+      "h": "e427e2fa7431",
+      "t": "可從編輯器的右鍵選單或 Command Palette 使用，且只有在選取內容時才會執行。"
+    },
+    "mod:code-server-ask-selection:points.1": {
+      "h": "95faad8ddf13",
+      "t": "如果複製失敗，會顯示訊息，請你檢查剪貼簿存取權限並重試。"
+    },
+    "mod:code-server-ask-selection:howTo": {
+      "h": "92cc40268873",
+      "t": "選取程式碼，然後從右鍵選單或 Command Palette 執行 Ask about selected code。將結果貼到聊天中。"
+    },
+    "mod:code-server-modern-workbench:intro": {
+      "h": "7d8887a4eba5",
+      "t": "**不用離開目前檢視的程式碼，就能向助理提問**；並可在工具列位於側邊欄上方的視窗中工作。"
+    },
+    "mod:code-server-modern-workbench:points.0": {
+      "h": "8bc905249e67",
+      "t": "提問欄會直接出現在選取內容上方，並標示檔案名稱和行號，讓助理清楚知道你指的是哪裡。"
+    },
+    "mod:code-server-modern-workbench:points.1": {
+      "h": "263c96f24302",
+      "t": "按 Return 將問題傳送到 Agents 面板，按 Esc 關閉提問欄而不送出。"
+    },
+    "mod:code-server-modern-workbench:howTo": {
+      "h": "200b891efe7c",
+      "t": "選取程式碼並按 Cmd+K（Windows 和 Linux 上按 Ctrl+K）。輸入問題，確認檔案和行號標示，再按 Return。"
+    },
+    "mod:code-server-vertical-tabs:intro": {
+      "h": "d5c273787654",
+      "t": "**在側邊欄的直向清單中，依編輯器窗格分組查看已開啟的檔案**，不必在編輯器分頁中尋找。"
+    },
+    "mod:code-server-vertical-tabs:points.0": {
+      "h": "72bc2974dea7",
+      "t": "在篩選欄輸入部分檔名，清單就只會顯示符合的已開啟檔案。"
+    },
+    "mod:code-server-vertical-tabs:points.1": {
+      "h": "74056299cc9c",
+      "t": "選取清單項目即可直接跳到該檔案，同時保留其編輯器群組顯示。"
+    },
+    "mod:code-server-vertical-tabs:howTo": {
+      "h": "46229f097554",
+      "t": "在側邊欄開啟 Tabs 檢視，或按 Option+Shift+V 切換。輸入 Filter open tabs 縮小清單範圍，再選取檔案。"
+    },
+    "mod:immich-library-shortcuts:intro": {
+      "h": "80410dc457e3",
+      "t": "不用伸手操作側邊欄，就能**在 Photos、Albums 和 Favorites 之間切換**。"
+    },
+    "mod:immich-library-shortcuts:points.0": {
+      "h": "17a16d5966ed",
+      "t": "也可以從 Archive 或 Explore 返回這些檢視。"
+    },
+    "mod:immich-library-shortcuts:points.1": {
+      "h": "f69bee6b9e60",
+      "t": "輸入文字、使用對話框或選取照片時，快捷鍵會暫停作用。"
+    },
+    "mod:immich-library-shortcuts:howTo": {
+      "h": "22fef50d035b",
+      "t": "按 Alt + Shift，再按 1 開啟 Photos、按 2 開啟 Albums，或按 3 開啟 Favorites。"
+    },
+    "mod:immich-selection-focus:intro": {
+      "h": "1594d6a997bf",
+      "t": "在擁擠的網格中清楚看出**你選了哪些照片**。"
+    },
+    "mod:immich-selection-focus:points.0": {
+      "h": "92a4c10858e9",
+      "t": "選取照片後，未選取的縮圖會立即淡化。"
+    },
+    "mod:immich-selection-focus:points.1": {
+      "h": "1f760d261307",
+      "t": "將指標移到淡化的照片上，或用鍵盤移動焦點到該照片，仍可清楚檢視。"
+    },
+    "mod:immich-selection-focus:howTo": {
+      "h": "d861be5308c6",
+      "t": "在網格中選取照片，再移到其他縮圖上查看選取結果。"
+    },
+    "mod:immich-thumbnail-privacy:intro": {
+      "h": "b7d1bbe8a8c1",
+      "t": "分享螢幕畫面時**模糊縮圖**，一次只顯示一張照片。"
+    },
+    "mod:immich-thumbnail-privacy:points.0": {
+      "h": "f86346cff11f",
+      "t": "瀏覽網格時，不必一次顯示所有照片。"
+    },
+    "mod:immich-thumbnail-privacy:points.1": {
+      "h": "24f3a6cb79d5",
+      "t": "模糊效果只會套用在縮圖上，不會變更或保護原始檔案。"
+    },
+    "mod:immich-thumbnail-privacy:howTo": {
+      "h": "134e7696764d",
+      "t": "將指標移到縮圖上，或用鍵盤將焦點移到縮圖，即可查看照片。"
+    },
+    "mod:dbeaver-query-studio:intro": {
+      "h": "b028461432f9",
+      "t": "隱藏多餘的工具列控制項和圖示，**為 SQL 和查詢結果騰出更多空間**。"
+    },
+    "mod:dbeaver-query-studio:points.0": {
+      "h": "9878a64cee98",
+      "t": "交錯的列底色有助於你在寬廣的網格中追蹤同一筆資料。"
+    },
+    "mod:dbeaver-query-studio:points.1": {
+      "h": "6a2672874eb9",
+      "t": "數字靠右對齊，方便比較同一欄中的金額。"
+    },
+    "mod:dbeaver-query-studio:howTo": {
+      "h": "69a9e5f31de4",
+      "t": "變更 Query studio 後重新啟動 DBeaver，即可看到新的版面配置。"
+    },
+    "mod:syncthing-sync-help:intro": {
+      "h": "2c8fc36e409b",
+      "t": "確認同步報告內容後，**複製報告以便在發生問題時分享**。"
+    },
+    "mod:syncthing-sync-help:points.0": {
+      "h": "dc88f2890cd9",
+      "t": "分享報告時，不會透露資料夾名稱、路徑或裝置 ID。"
+    },
+    "mod:syncthing-sync-help:howTo": {
+      "h": "41a9ce937ace",
+      "t": "開啟 Help，檢查報告內容，再複製報告。"
+    },
+    "mod:appflowy-agent-mentions:intro": {
+      "h": "3a380799eab2",
+      "t": "在段落末尾或選取的文字上標註 @Claude 或 @ChatGPT，**回覆就會顯示在筆記旁邊**。"
+    },
+    "mod:appflowy-agent-mentions:points.0": {
+      "h": "8c835777a6ab",
+      "t": "只有選取的文字和問題會傳送到本機助理對話串；選擇 Ask 前，你可以先確認收件助理和文字內容。"
+    },
+    "mod:appflowy-agent-mentions:points.1": {
+      "h": "23e79fd06c0a",
+      "t": "選擇 Copy reply 或 Insert below；Undo 可移除插入的段落，關閉對話框則不會更動筆記。"
+    },
+    "mod:appflowy-agent-mentions:points.2": {
+      "h": "6d908cdcbf4a",
+      "t": "若未連接名為 ChatGPT 的助理，ChatGPT 會使用 Codex。"
+    },
+    "mod:appflowy-agent-mentions:howTo": {
+      "h": "803652afb71a",
+      "t": "輸入 @ 選擇已連接的助理，加入問題並按 Command+Return。若要針對選取內容提問，請先反白文字，再確認收件助理和內容並選擇 Ask。"
+    },
+    "mod:comfyui-compare-workflows:intro": {
+      "h": "26e691d178fc",
+      "t": "**將目前開啟的工作流程與已儲存的 JSON 檔案比較，逐步查看相符的差異**。逐一比對節點的種子、步驟、取樣器和輸入連結。"
+    },
+    "mod:comfyui-compare-workflows:points.0": {
+      "h": "032447c86d1d",
+      "t": "它會列出變更的輸入連結，並同時顯示目前值和檔案中的值，讓你看出另一個檔案改了哪些內容。"
+    },
+    "mod:comfyui-compare-workflows:points.1": {
+      "h": "bc300351ec51",
+      "t": "「上一個」和「下一個」會依序選取並置中顯示每個變更的節點。"
+    },
+    "mod:comfyui-compare-workflows:points.2": {
+      "h": "2126279b6752",
+      "t": "不會比對其他小工具的值，找不到相符項目的節點會略過。"
+    },
+    "mod:comfyui-compare-workflows:howTo": {
+      "h": "1d521270f20f",
+      "t": "開啟 Workflow 並選擇 Compare workflows，接著選取要比對的 JSON 檔案。在對話框中使用「上一個」和「下一個」瀏覽變更。"
+    },
+    "mod:excalidraw-run-diagram:intro": {
+      "h": "c48dcfd3d43f",
+      "t": "**沿著流程圖中的流程追蹤脈衝**，看看每個決策會通往何處。"
+    },
+    "mod:excalidraw-run-diagram:points.0": {
+      "h": "da17bf3164ba",
+      "t": "遇到分岔時，脈衝會沿著兩條路徑前進。"
+    },
+    "mod:excalidraw-run-diagram:points.1": {
+      "h": "2f1ea7e9cd91",
+      "t": "每個形狀只會傳遞一次脈衝，因此迴圈不會讓動畫一直播放。"
+    },
+    "mod:excalidraw-run-diagram:howTo": {
+      "h": "390fc5481de5",
+      "t": "選取有輸出箭頭的形狀，並從右鍵選單選擇 Run diagram。按 Escape 停止。"
+    },
+    "mod:excalidraw-select-branch:intro": {
+      "h": "2dae900378bf",
+      "t": "**移動流程圖的一個分支**，不會連帶拉動圖表的其他部分。"
+    },
+    "mod:excalidraw-select-branch:points.0": {
+      "h": "c05f2e86d766",
+      "t": "相連的箭頭會帶著選取範圍從一個方框移到下一個。"
+    },
+    "mod:excalidraw-select-branch:points.1": {
+      "h": "c2f5d82f3c1b",
+      "t": "選取範圍會在與其他分支共用的方框前停止。"
+    },
+    "mod:excalidraw-select-branch:howTo": {
+      "h": "fd3cc623432c",
+      "t": "在單一矩形、菱形或橢圓上按右鍵，該形狀須有輸出箭頭，然後選擇 Select branch。將選取範圍拖曳到適當位置。"
+    },
+    "mod:excalidraw-tidy-diagram:intro": {
+      "h": "8f91e4c5c64e",
+      "t": "**將雜亂的流程圖整理成列**，不必手動重新連接箭頭。"
+    },
+    "mod:excalidraw-tidy-diagram:points.0": {
+      "h": "fcde681c4454",
+      "t": "箭頭方向會告訴版面配置哪些形狀要排在前面。"
+    },
+    "mod:excalidraw-tidy-diagram:points.1": {
+      "h": "ef296abcb411",
+      "t": "如果有方框留在原處，請復原變更，並將箭頭端點吸附到方框上，再試一次。"
+    },
+    "mod:excalidraw-tidy-diagram:howTo": {
+      "h": "e3977bb26a4b",
+      "t": "選取相連的矩形、菱形或橢圓，然後按右鍵並選擇 Tidy diagram。"
+    },
+    "mod:gridcraft-compare-sheets:intro": {
+      "h": "fc40100e8fba",
+      "t": "找出同一個活頁簿中兩張工作表之間**新增、移除和變更的值**。"
+    },
+    "mod:gridcraft-compare-sheets:points.0": {
+      "h": "81a696990779",
+      "t": "GridCraft 會比較兩張工作表相同位置的儲存格。檢查超過 200,000 個儲存格位置（包含空白）後便會停止。"
+    },
+    "mod:gridcraft-compare-sheets:points.1": {
+      "h": "c792a602c14a",
+      "t": "將游標停留在反白儲存格上即可檢視變更內容。按 Esc 可清除反白，且不會修改任一張工作表。"
+    },
+    "mod:gridcraft-compare-sheets:howTo": {
+      "h": "6e4d1c7213c2",
+      "t": "選擇 Review → Compare Sheets 並選取另一張工作表。確認前請先檢查差異數量。"
+    },
+    "mod:gridcraft-unpivot-columns:intro": {
+      "h": "4526a1e5f440",
+      "t": "**將寬表轉為可篩選的清單。**兩個地區三個月的數據會整理成六列，每列對應一個地區與月份。"
+    },
+    "mod:gridcraft-unpivot-columns:points.0": {
+      "h": "b8dae8de4f44",
+      "t": "你可以將新欄位從 Attribute 和 Value 重新命名為 Month 和 Sales。"
+    },
+    "mod:gridcraft-unpivot-columns:points.1": {
+      "h": "fc1f12e85e13",
+      "t": "原始工作表維持不變。執行一次 Undo 即可移除新工作表。"
+    },
+    "mod:gridcraft-unpivot-columns:howTo": {
+      "h": "0fefcab11f78",
+      "t": "選取 April 到 June 欄，然後選擇 Data → Unpivot Columns。保持勾選 Region，讓它保留在每筆金額旁。"
+    },
+    "mod:memos-carry-unfinished:intro": {
+      "h": "375042095f56",
+      "t": "**開始撰寫下一份備忘錄時，只帶入尚未完成的任務**，並連結回原本的備忘錄。"
+    },
+    "mod:memos-carry-unfinished:points.0": {
+      "h": "d38c74108572",
+      "t": "建立前可以在私人草稿中編輯延續過來的任務，已勾選完成的任務會留在原處。"
+    },
+    "mod:memos-carry-unfinished:howTo": {
+      "h": "661f68f68fa4",
+      "t": "在備忘錄選單中選擇 Carry unfinished，視需要編輯草稿，然後儲存新的關聯備忘錄。"
+    },
+    "mod:memos-split-headings:intro": {
+      "h": "8a6af29844e0",
+      "t": "檢視即將建立的內容後，**將一份長備忘錄依 Markdown 標題拆成多份連結備忘錄**。"
+    },
+    "mod:memos-split-headings:points.0": {
+      "h": "a42fc479380a",
+      "t": "可辨識一到六個 # 標題，略過第一個標題前的文字，且程式碼區塊內的標題不會拆分備忘錄。"
+    },
+    "mod:memos-split-headings:howTo": {
+      "h": "5970d3b71c82",
+      "t": "在對話框中檢視各標題對應的備忘錄，再選擇 Create memo 或 Create memos。"
+    },
+    "mod:openpencil-export-sets:intro": {
+      "h": "8b8119b289cb",
+      "t": "將每個選取的圖層或框架以**三種 PNG 尺寸加上一個 SVG** 匯出成單一 ZIP 檔案。"
+    },
+    "mod:openpencil-export-sets:points.0": {
+      "h": "cfbb03c73172",
+      "t": "勾選記號代表每個選取項目都具備這四項設定。再次選擇此預設集會移除這四項並保留你的自訂設定。"
+    },
+    "mod:openpencil-export-sets:points.1": {
+      "h": "211f7f578e0a",
+      "t": "取消選取即可匯出整頁。執行 Undo 會還原每個項目原本的匯出設定。"
+    },
+    "mod:openpencil-export-sets:points.2": {
+      "h": "6bd6b97ddc32",
+      "t": "請檢查你選取的第一個圖層。OpenPencil 會將它的可見匯出設定套用到整個批次。"
+    },
+    "mod:openpencil-export-sets:howTo": {
+      "h": "e100ea73879f",
+      "t": "在 Export 面板中，選擇 PNG 1x · 2x · 3x + SVG，然後點選 Export。"
+    },
+    "mod:super-productivity-quick-capture:intro": {
+      "h": "2a8bb0d7853d",
+      "t": "從加號按鈕或鍵盤開啟 Quick capture，**將輸入的一行文字轉成任務**，並加上日期、專案和時長。輸入時會顯示解析結果預覽。"
+    },
+    "mod:super-productivity-quick-capture:points.0": {
+      "h": "df56497941b8",
+      "t": "按 Enter 儲存，按 Escape 取消。在十秒內選擇 Undo 即可移除新任務。"
+    },
+    "mod:super-productivity-quick-capture:points.1": {
+      "h": "887c223b5090",
+      "t": "日期請使用英文，並以當地時間為準。輸入 # 後接一個現有專案名稱，大小寫不拘；未知或有歧義的名稱會保留在標題中。"
+    },
+    "mod:super-productivity-quick-capture:points.2": {
+      "h": "636afb5f34ea",
+      "t": "如果沒有指定專案，任務會加入 Inbox。"
+    },
+    "mod:super-productivity-quick-capture:howTo": {
+      "h": "d40bf02d3003",
+      "t": "按一下頂端列的加號（Quick capture），或在 Mac 上按 Cmd+Shift+N，其他裝置按 Ctrl+Shift+N，輸入文字後按 Enter。"
+    },
+    "mod:univer-highlight-duplicates:intro": {
+      "h": "e57e875a95c1",
+      "t": "**找出選取範圍中所有重複的值或列**，然後將整理好的資料複製到新工作表，不必手動挑出重複項目。"
+    },
+    "mod:univer-highlight-duplicates:points.0": {
+      "h": "933fec76974c",
+      "t": "Values 模式會找出選取範圍中任何位置的重複值；Rows 模式會一起比對選取的欄。每個重複項目都會標示，包括第一個。"
+    },
+    "mod:univer-highlight-duplicates:points.1": {
+      "h": "da759ec2c5c6",
+      "t": "比對時不區分大小寫，也會忽略多餘空格；空白儲存格和列不列入計算，數字也會與文字分開判定。"
+    },
+    "mod:univer-highlight-duplicates:points.2": {
+      "h": "f60babc68288",
+      "t": "Copy unique rows 會保留每種不同列的第一列；Trim extra spaces 會保留所有非空白列；原始工作表不會變更。"
+    },
+    "mod:univer-highlight-duplicates:howTo": {
+      "h": "3d289636dd15",
+      "t": "選取儲存格，然後從 Data 索引標籤或右鍵選單選擇 Highlight duplicates。按 Esc 或關閉側邊欄即可清除標示。"
+    },
+    "mod:univer-quick-pivot:intro": {
+      "h": "0e27cd2935c2",
+      "t": "只要設定幾個選項，就能**依兩種分類彙總表格，例如將銷售額依地區和月份分組**，並放到新工作表。"
+    },
+    "mod:univer-quick-pivot:points.0": {
+      "h": "ca620a1aee96",
+      "t": "在側邊欄選擇 Rows、Columns、Values 和 Summarize by；若選擇已在使用中的欄位，兩個欄位會互換。"
+    },
+    "mod:univer-quick-pivot:points.1": {
+      "h": "a83293386361",
+      "t": "Sum 和 Average 會略過非數字項目；Count 會計入非空白值；缺少分類標籤的列會略過。"
+    },
+    "mod:univer-quick-pivot:points.2": {
+      "h": "75af229af1a1",
+      "t": "結果是目前資料的快照：編輯活頁簿後，請重新選取來源以產生最新摘要。復原一次即可移除摘要。"
+    },
+    "mod:univer-quick-pivot:howTo": {
+      "h": "7855315e4c64",
+      "t": "選取包含標題列的表格，按右鍵並選擇 Quick pivot，然後選取 Update pivot。"
+    },
+    "mod:zed-cursor-mode:intro": {
+      "h": "bc93fec12498",
+      "t": "**讓 Zed 擁有 Cursor 的外觀和操作感**：霧面質感的 Cursor Dark Midnight 和 Cursor Light 主題，以及你熟悉的快速鍵。"
+    },
+    "mod:zed-cursor-mode:points.0": {
+      "h": "52247a4af43f",
+      "t": "主題會配合系統設定：深色模式使用 Cursor Dark Midnight，淺色模式使用 Cursor Light。"
+    },
+    "mod:zed-cursor-mode:points.1": {
+      "h": "b2afe886d625",
+      "t": "VS Code 基本快速鍵配置包含 Cursor 快速鍵，例如 Cmd+P、Cmd+B、Cmd+J、Cmd+L 和 Cmd+K，不會與你自己的快速鍵衝突。"
+    },
+    "mod:zed-cursor-mode:points.2": {
+      "h": "f40dadee7c43",
+      "t": "關閉模組會還原先前的主題和快速鍵配置，並保留其他 Zed 模組及編輯內容。"
+    },
+    "mod:zed-cursor-mode:howTo": {
+      "h": "81e769271085",
+      "t": "在 Store 開啟 Cursor mode。原本的主題、基本快速鍵配置和個人編輯內容都會保留。"
+    },
+    "mod:syncthing-test-ignores:intro": {
+      "h": "e1309d92359d",
+      "t": "**儲存前先查看哪條忽略規則符合路徑**，不必等到下次同步出錯才發現。"
+    },
+    "mod:syncthing-test-ignores:points.0": {
+      "h": "40d428a2da94",
+      "t": "每條路徑都會得到各自的結果，旁邊會列出第一條符合的規則。"
+    },
+    "mod:syncthing-test-ignores:howTo": {
+      "h": "e3ad0bae9b79",
+      "t": "開啟資料夾的 Ignores 分頁，在 Ignore Patterns 下的 Test ignores 中貼上相對路徑（每行一條）。"
+    },
+    "mod:code-server-route-comments:intro": {
+      "h": "08242a8c0b27",
+      "t": "**讓代理程式依照你已寫在程式碼中的審查註記採取動作**，並在修改檔案前檢視指定範圍的編輯內容。"
+    },
+    "mod:code-server-route-comments:points.0": {
+      "h": "d7df66ebf03d",
+      "t": "// @Claude 或 // @ChatGPT 註記會轉成提議的編輯內容，依文件符號限定範圍，並顯示差異預覽。"
+    },
+    "mod:code-server-route-comments:points.1": {
+      "h": "0fe9226da444",
+      "t": "審查時可從編輯器標題列選擇 Apply reviewed edit 套用已審查的編輯內容，或選擇 Discard reviewed edit 捨棄。"
+    },
+    "mod:code-server-route-comments:howTo": {
+      "h": "94fe5a9a78a6",
+      "t": "寫下包含 // @Claude 或 // @ChatGPT 的註記，描述你的需求並執行，接著選擇 Apply reviewed edit 或 Discard reviewed edit。"
+    },
+    "mod:immich-compare-details:intro": {
+      "h": "8d09cc2c9844",
+      "t": "**並排比較兩張照片中的相同細節**，即使放大也能比較。"
+    },
+    "mod:immich-compare-details:points.0": {
+      "h": "0bd461a7054e",
+      "t": "移動兩個檢視畫面，就能確認兩張照片中的人臉是否都對焦清晰。"
+    },
+    "mod:immich-compare-details:points.1": {
+      "h": "d8222a2b2dc6",
+      "t": "連按兩下任一張照片即可重設檢視畫面。"
+    },
+    "mod:immich-compare-details:howTo": {
+      "h": "2bf88d0cfb4a",
+      "t": "選取兩張照片，並從選取項目選單選擇 Compare details。捲動即可縮放，拖曳即可平移。"
+    },
+    "mod:immich-rank-sharpness:intro": {
+      "h": "e6bd50a76183",
+      "t": "從一組相似照片中**找出值得保留的照片**，再決定要留下哪些。"
+    },
+    "mod:immich-rank-sharpness:points.0": {
+      "h": "de051e368075",
+      "t": "你可以先將看起來最清晰的預覽排在前面，再還原原本順序。"
+    },
+    "mod:immich-rank-sharpness:points.1": {
+      "h": "cd106200cea9",
+      "t": "Immich 會比較縮圖。排名相近的兩張照片在全尺寸下仍可能在細節上不同。"
+    },
+    "mod:immich-rank-sharpness:howTo": {
+      "h": "37f2a9d80fe8",
+      "t": "開啟 Group options 並選擇 Rank sharpness。選擇 Restore original order 即可復原排序。"
+    },
+    "mod:posthog-pin-baseline:intro": {
+      "h": "fcb8446fdaf1",
+      "t": "**固定已載入數字圖塊的目前數值**，重新整理儀表板，並在每個圖塊上查看帶正負號的變化標記。基準值只會保留在此儀表板檢視畫面中，不會儲存到共用儀表板。"
+    },
+    "mod:posthog-pin-baseline:points.0": {
+      "h": "ec6e3389a3b8",
+      "t": "只會固定已有數值結果的已載入數字圖塊。圖表和之後載入的圖塊不會改變。"
+    },
+    "mod:posthog-pin-baseline:points.1": {
+      "h": "c9fca3dc65f3",
+      "t": "將游標移到徽章上即可檢視釘選的基準值。"
+    },
+    "mod:posthog-pin-baseline:points.2": {
+      "h": "bf091a780e75",
+      "t": "變更篩選條件、變數或日期，關閉檢視畫面，或選擇 Clear baseline，都會移除基準值。"
+    },
+    "mod:posthog-pin-baseline:howTo": {
+      "h": "898ba3b37428",
+      "t": "等待數字圖塊載入完成，接著選擇 Customize → Pin baseline（或 Edit → Pin baseline），重新整理即可比較。"
+    },
+    "mod:univer-keep-latest:intro": {
+      "h": "51ad40fef400",
+      "t": "**每個 ID 只保留最新的一筆記錄**，較舊的列另存一處；有疑慮的項目則送交審查，不會自行猜測。"
+    },
+    "mod:univer-keep-latest:points.0": {
+      "h": "a702f5d42c60",
+      "t": "建立前可先預覽將保留的記錄；ID 必須完全相符，包括大小寫和數值型別。"
+    },
+    "mod:univer-keep-latest:points.1": {
+      "h": "d1e3f153bbd1",
+      "t": "在 Review dates 中查看日期相同、日期無效或沒有 ID 的記錄，不必猜哪筆最新。"
+    },
+    "mod:univer-keep-latest:points.2": {
+      "h": "3d3ddd87c7c7",
+      "t": "Create sheets 會將值和格式複製到 Latest records 和 Excluded rows，來源資料保持不變；按一次 Undo 就能移除全部三個結果工作表。"
+    },
+    "mod:univer-keep-latest:howTo": {
+      "h": "c8f229e3a1a2",
+      "t": "選取包含標題列的表格，按右鍵並選擇 Keep latest，選取 ID 和日期欄，再點選 Create sheets。"
+    },
+    "mod:actual-budget-check-balances:intro": {
+      "h": "08b6c09835b3",
+      "t": "匯入 YNAB 預算前，先**找出與交易紀錄不符的帳戶餘額**。"
+    },
+    "mod:actual-budget-check-balances:points.0": {
+      "h": "d3c5a9ca5bb1",
+      "t": "此檢查會在本機讀取完整的計畫 JSON 檔案，大小上限為 50 MB。它不會匯入計畫。"
+    },
+    "mod:actual-budget-check-balances:points.1": {
+      "h": "c391c82d5fb7",
+      "t": "你會先看到有差異的帳戶。總額包含期初餘額和未來交易，分拆交易只計算一次。"
+    },
+    "mod:actual-budget-check-balances:howTo": {
+      "h": "92704759f62f",
+      "t": "選擇 Import my budget → nYNAB → Check balances without importing，然後選取匯出檔。"
+    },
+    "mod:actual-budget-find-repeats:intro": {
+      "h": "98d3c28e174e",
+      "t": "找出**可能重複輸入的付款和存款**，不會刪除任何項目。"
+    },
+    "mod:actual-budget-find-repeats:points.0": {
+      "h": "4a6cca0a3cf0",
+      "t": "符合的項目會有相同的帳戶、日期、收款人和金額。"
+    },
+    "mod:actual-budget-find-repeats:points.1": {
+      "h": "412558eae86d",
+      "t": "兩筆相同的付款也可能都是真的。移除其中一筆前，請先查看收據或銀行對帳單。"
+    },
+    "mod:actual-budget-find-repeats:howTo": {
+      "h": "c4d736246f76",
+      "t": "清除搜尋和篩選條件，再從帳戶選單選擇 Find possible duplicates。"
+    },
+    "mod:clips-copy-chapters:intro": {
+      "h": "b3510200bb77",
+      "t": "複製**與剪輯後影片時間戳記相符**的章節清單。"
+    },
+    "mod:clips-copy-chapters:points.0": {
+      "h": "ce5f71db4c16",
+      "t": "剪輯後不必重新計算時間，就能直接將清單貼到影片說明中。"
+    },
+    "mod:clips-copy-chapters:points.1": {
+      "h": "307ead4bd026",
+      "t": "清單會略過隱藏章節；若第一個章節較晚開始，則會在 0 加上介紹段落。"
+    },
+    "mod:clips-copy-chapters:howTo": {
+      "h": "629285a66d61",
+      "t": "選擇 Copy chapters，檢查時間戳記並複製清單。"
+    },
+    "mod:clips-loop-selection:intro": {
+      "h": "e69f4cb93b19",
+      "t": "**重複播放一句難懂的語音**，不必每次都拖動播放頭返回。逐字稿可讓您透過選擇詞語（而非時間戳）來設定循環的起點與終點。"
+    },
+    "mod:clips-loop-selection:points.0": {
+      "h": "47b677e8003e",
+      "t": "在逐字稿中選取文字，就能標記要重播的段落。"
+    },
+    "mod:clips-loop-selection:points.1": {
+      "h": "5d4c547d086f",
+      "t": "每次段落播放完畢後，都會從第一個選取的字詞重新播放。"
+    },
+    "mod:clips-loop-selection:howTo": {
+      "h": "45535b9d86da",
+      "t": "選取文字並選擇 Loop selection。按 Escape 即可停止。"
+    },
+    "mod:design-check-tap-zones:intro": {
+      "h": "6b5d80ec0f6a",
+      "t": "**標出太小或彼此重疊的觸控目標**，避免手機版面上的問題直到測試時才被發現。"
+    },
+    "mod:design-check-tap-zones:points.0": {
+      "h": "dbe720cb0925",
+      "t": "只會醒目顯示被標記的觸控目標，其餘畫面仍清楚易讀。"
+    },
+    "mod:design-check-tap-zones:howTo": {
+      "h": "b85606503f38",
+      "t": "在預覽檢查中開啟 Check tap zones，即可醒目顯示太小或彼此重疊的觸控目標。"
+    },
+    "mod:design-stress-text:intro": {
+      "h": "0ae56c530d63",
+      "t": "**預覽標籤放大約 35% 後是否仍放得下**，模擬翻譯文字常見的增長情況，而且不會改動設計。"
+    },
+    "mod:design-stress-text:points.0": {
+      "h": "a82162c91ffe",
+      "t": "文字擴展只用於預覽，不會更改設計本身。"
+    },
+    "mod:design-stress-text:howTo": {
+      "h": "62a010d85f9b",
+      "t": "在預覽檢查中開啟 Stress text，將標籤擴展 35%，檢查是否遭到裁切或換行。"
+    },
+    "mod:drawdb-copy-join:intro": {
+      "h": "d548d6c6a8fc",
+      "t": "**找出圖表中兩個資料表之間最短的 SQL 連接路徑**，必要時也會經過中間資料表。你可以複製結果並用在自己的查詢中。"
+    },
+    "mod:drawdb-copy-join:points.0": {
+      "h": "00ce47c31958",
+      "t": "你會取得兩張資料表之間最短外部索引鍵路徑的 FROM 與 JOIN 子句。"
+    },
+    "mod:drawdb-copy-join:points.1": {
+      "h": "74c92e35fa7a",
+      "t": "若有多條同樣短的路徑，可選擇要使用的外鍵。平行外鍵會分別列出。"
+    },
+    "mod:drawdb-copy-join:points.2": {
+      "h": "cd9582ad9568",
+      "t": "識別字的引號格式會依照圖表中設定的資料庫而定。"
+    },
+    "mod:drawdb-copy-join:points.3": {
+      "h": "e09b427d6f3c",
+      "t": "如果資料表之間沒有外鍵路徑，對話框會說明情況，且不提供可複製的內容。"
+    },
+    "mod:drawdb-copy-join:howTo": {
+      "h": "ca7da2bdced1",
+      "t": "開啟 Copy join，選擇 From table 和 To table；若系統詢問，請選擇外鍵路徑。點選 Copy SQL。"
+    },
+    "mod:drawdb-find-unindexed-keys:intro": {
+      "h": "18f955c30ae2",
+      "t": "**列出沒有相符索引的外鍵**，以及子資料表欄位和各自參照的父資料表。只有索引以外鍵欄位依序開頭時，才算符合。"
+    },
+    "mod:drawdb-find-unindexed-keys:points.0": {
+      "h": "3a30a1a035eb",
+      "t": "標題會統計缺少索引的數量，例如圖表中的外鍵有多少個沒有相符索引。"
+    },
+    "mod:drawdb-find-unindexed-keys:points.1": {
+      "h": "71d38a496969",
+      "t": "每筆缺少索引的項目都會列出子資料表、要建立索引的欄位，以及所參照的父資料表。"
+    },
+    "mod:drawdb-find-unindexed-keys:points.2": {
+      "h": "872e294f8de7",
+      "t": "如果所有外鍵都有索引，對話框會告知你。如果圖表沒有外鍵，也會說明沒有需要檢查的項目。"
+    },
+    "mod:drawdb-find-unindexed-keys:howTo": {
+      "h": "a9ab67b54353",
+      "t": "開啟 Find unindexed keys 查看清單。建立每個缺少的索引時，請依照列出的順序，以所列欄位開頭。"
+    },
+    "mod:stackedit-paste-table:intro": {
+      "h": "836914c86c50",
+      "t": "**將試算表儲存格貼到 Markdown 文件**，不必手動輸入表格分隔符號。"
+    },
+    "mod:stackedit-paste-table:points.0": {
+      "h": "269af4663313",
+      "t": "第一列會成為標題列，換行也會保留在儲存格內。"
+    },
+    "mod:stackedit-paste-table:points.1": {
+      "h": "542c722e2bad",
+      "t": "一般文字會維持原樣。若要貼上表格，請複製至少有兩列、兩欄的矩形範圍。"
+    },
+    "mod:stackedit-paste-table:howTo": {
+      "h": "1d139324f617",
+      "t": "從試算表複製範圍，再貼到 StackEdit 編輯器。"
+    },
+    "mod:stackedit-check-anchors:intro": {
+      "h": "1cc6fc63000d",
+      "t": "**重新命名標題後尋找失效的連結。** StackEdit 會一起檢查文件中的章節連結，您不必逐一手動追蹤。"
+    },
+    "mod:stackedit-check-anchors:points.0": {
+      "h": "7bc3cdb6f03f",
+      "t": "你可以從清單中的失效連結跳到需要編輯的位置。"
+    },
+    "mod:stackedit-check-anchors:points.1": {
+      "h": "3d82ebc9823f",
+      "t": "此檢查只會涵蓋目前預覽中的區段連結。"
+    },
+    "mod:stackedit-check-anchors:howTo": {
+      "h": "3bb9860e6a92",
+      "t": "在預覽中對區段連結按右鍵，並選擇 Check anchors。"
+    },
+    "mod:mermaid-rename-node:intro": {
+      "h": "8ca83eef950d",
+      "t": "**在整張圖表中重新命名流程圖節點。** 預覽參照其 ID 的行，以便在編輯程式碼前查看哪些連線會改變。"
+    },
+    "mod:mermaid-rename-node:points.0": {
+      "h": "fa169cd2b169",
+      "t": "在你確認重新命名之前，不會進行任何變更。"
+    },
+    "mod:mermaid-rename-node:howTo": {
+      "h": "85f71ef5091e",
+      "t": "將游標放在 Code 中的流程圖節點 ID 上，選擇 Preview rename，確認前檢查每一行受影響的程式碼。"
+    },
+    "mod:mermaid-number-edges:intro": {
+      "h": "38dff1a95c0d",
+      "t": "點擊流程圖箭頭旁的行號，**直接跳到該箭頭所在的程式碼行**。"
+    },
+    "mod:mermaid-number-edges:points.0": {
+      "h": "b6ed9db7e1b2",
+      "t": "不用再到原始碼中搜尋剛才點擊的箭頭。"
+    },
+    "mod:mermaid-number-edges:howTo": {
+      "h": "623b8d7ee7dc",
+      "t": "在 Code 中開啟有效的流程圖，啟動 Number edges，再點選箭頭旁的數字即可跳到對應行。"
+    },
+    "mod:plannotator-check-overlaps:intro": {
+      "h": "f54dcf4b3d61",
+      "t": "**在送出回饋前，找出草稿編輯內容中涉及相同字詞的衝突**。只有涉及刪除的衝突會標示，因為註解彼此重疊不受限制。"
+    },
+    "mod:plannotator-check-overlaps:points.0": {
+      "h": "836ecbf6f76d",
+      "t": "註解面板標題列中的按鈕會顯示衝突配對的數量。"
+    },
+    "mod:plannotator-check-overlaps:points.1": {
+      "h": "c72fbc6e0287",
+      "t": "點擊按鈕可逐一查看每組衝突，重疊的字詞會加底線，兩張註解卡片也會加上外框。"
+    },
+    "mod:plannotator-check-overlaps:points.2": {
+      "h": "3b62438224ad",
+      "t": "按 Escape 清除醒目提示。"
+    },
+    "mod:plannotator-check-overlaps:points.3": {
+      "h": "022cce0dd6d6",
+      "t": "僅適用於此模組針對的 Plannotator 0.29.29 版本。其他版本不會顯示控制項。"
+    },
+    "mod:plannotator-check-overlaps:howTo": {
+      "h": "86f00b513cba",
+      "t": "開啟註解面板，點擊 Check overlaps 按鈕逐一查看衝突配對。"
+    },
+    "mod:plannotator-check-anchors:intro": {
+      "h": "0816e48652ba",
+      "t": "**找出計畫 Markdown 中無法前往任何位置的連結，並直接跳到每個連結**。涵蓋失效的標題錨點和不存在的相對檔案連結；外部連結會略過。"
+    },
+    "mod:plannotator-check-anchors:points.0": {
+      "h": "441881a05b72",
+      "t": "按鈕會顯示找到的失效連結數量。"
+    },
+    "mod:plannotator-check-anchors:points.1": {
+      "h": "b8b73ee08b17",
+      "t": "點擊按鈕會在 Markdown 編輯器中選取下一個失效連結，並捲動到該處。"
+    },
+    "mod:plannotator-check-anchors:points.2": {
+      "h": "14b654962a62",
+      "t": "程式碼中的連結會略過，標題錨點則依照 GitHub 樣式比對。"
+    },
+    "mod:plannotator-check-anchors:points.3": {
+      "h": "022cce0dd6d6",
+      "t": "僅適用於此模組針對的 Plannotator 0.29.29 版本。其他版本不會顯示控制項。"
+    },
+    "mod:plannotator-check-anchors:howTo": {
+      "h": "894e42929e7e",
+      "t": "點擊 Check anchors 按鈕，逐一查看失效連結。"
+    },
+    "mod:open-webui-compare-answers:intro": {
+      "h": "42ea2bf7e8ab",
+      "t": "精確查看同一個提示的**兩個回答之間有哪些變更**。"
+    },
+    "mod:open-webui-compare-answers:points.0": {
+      "h": "25830e80bae9",
+      "t": "比對字詞，找出細微的措辭變更；也可以切換成逐行比對，檢查較長的改寫內容。"
+    },
+    "mod:open-webui-compare-answers:points.1": {
+      "h": "13b408ec529b",
+      "t": "不必將任一回答複製出聊天，就能選擇要拿來比對的其他回覆。"
+    },
+    "mod:open-webui-compare-answers:howTo": {
+      "h": "c82690f07efa",
+      "t": "儲存聊天，選擇某則回覆旁的 Compare answers，再從 Compare with 選擇另一則回覆。"
+    },
+    "mod:open-webui-collect-code:intro": {
+      "h": "21e5a34f02b7",
+      "t": "將單則回覆中的**所有程式碼區塊**儲存成一個 Markdown 檔案。"
+    },
+    "mod:open-webui-collect-code:points.0": {
+      "h": "8a1fcf5de7a7",
+      "t": "程式碼區塊會依照閱讀順序排列，讓設定指令和範例保持在一起。"
+    },
+    "mod:open-webui-collect-code:points.1": {
+      "h": "de228c7d3479",
+      "t": "標題會加上編號，方便尋找各個區塊；檔案副檔名則依語言標籤而定。"
+    },
+    "mod:open-webui-collect-code:howTo": {
+      "h": "baafef384cfe",
+      "t": "在包含程式碼區塊的回覆上選擇 Collect code。"
+    },
+    "mod:svgedit-select-matching-paint:intro": {
+      "h": "70caed94d854",
+      "t": "**選取所有共用相同純色填滿或外框色彩的可見未鎖定形狀**，方便一併改色或調整。"
+    },
+    "mod:svgedit-select-matching-paint:points.0": {
+      "h": "df2bec367651",
+      "t": "如果選取的圖形同時有純色填滿和純色外框，請選擇 Matching fill 或 Matching stroke。"
+    },
+    "mod:svgedit-select-matching-paint:points.1": {
+      "h": "b08be51342db",
+      "t": "只會比對完全相同且明確設定的純色；漸層、無、透明和繼承的值不列入比對。"
+    },
+    "mod:svgedit-select-matching-paint:points.2": {
+      "h": "769b9bbc072e",
+      "t": "鎖定、隱藏與不透明度為零的形狀，以及位於定義、裁切、遮色片或符號內的形狀，都不會被選取。"
+    },
+    "mod:svgedit-select-matching-paint:howTo": {
+      "h": "ab940e449fc4",
+      "t": "選取有純色填滿或外框的圖形，再從主選單或畫布快顯選單選擇 Select matching paint。"
+    },
+    "mod:graphviz-trace-branch:intro": {
+      "h": "ecfd7fab6a8a",
+      "t": "**查看分支的去向。** Graphviz 會淡化從所選節點無法到達的圖表部分，同時保持您的 DOT 原始碼不變。"
+    },
+    "mod:graphviz-trace-branch:points.0": {
+      "h": "7556ecbfa942",
+      "t": "橫幅會統計該分支可到達的節點與邊數量，其餘部分則會變暗。"
+    },
+    "mod:graphviz-trace-branch:howTo": {
+      "h": "d089227a03cc",
+      "t": "在任意已算繪節點上按右鍵並選擇 Trace branch，它永遠無法到達的節點就會變暗。按 Escape 清除。"
+    },
+    "mod:graphviz-shortest-route:intro": {
+      "h": "8ad917e58f5e",
+      "t": "**尋找兩個節點之間的最少步驟。** Graphviz 會在圖表中強調路徑，讓您能沿著它穿過交錯的連線。"
+    },
+    "mod:graphviz-shortest-route:points.0": {
+      "h": "ec19aabf6d49",
+      "t": "橫幅會依序列出節點，並計算它們之間的邊數。它衡量的是連線數，而不是畫面上的距離。"
+    },
+    "mod:graphviz-shortest-route:howTo": {
+      "h": "ce0c4c0e8b8d",
+      "t": "在起始節點按右鍵，選擇 Shortest route，再點選目標節點。"
+    },
+    "mod:jsoncrack-create-patch:intro": {
+      "h": "d9aa0c45ab54",
+      "t": "**將目前的 JSON 文件和貼上的目標版本轉換為標準 RFC 6902 JSON Patch**。Patch 會列出可在其他工具中重複使用的 add、remove 和 replace 操作。"
+    },
+    "mod:jsoncrack-create-patch:points.0": {
+      "h": "7e4a06c58820",
+      "t": "編輯目標 JSON 時，會即時顯示操作數量和 Patch 預覽。"
+    },
+    "mod:jsoncrack-create-patch:points.1": {
+      "h": "9dc23ecd4580",
+      "t": "你可以將修補檔複製到剪貼簿，或下載為 patch.json 供其他地方重複使用。"
+    },
+    "mod:jsoncrack-create-patch:points.2": {
+      "h": "fd5ed9607c24",
+      "t": "文件完全相同時會產生空的 Patch；任一窗格中的 JSON 無效時會顯示錯誤，不會產生 Patch。"
+    },
+    "mod:jsoncrack-create-patch:howTo": {
+      "h": "00f6abfeab2d",
+      "t": "從 Tools 選單選擇 Create patch，貼上目標 JSON，再使用 Copy patch 或 Download patch.json。"
+    },
+    "mod:jsoncrack-find-outliers:intro": {
+      "h": "5bdfe601a185",
+      "t": "**在物件陣列上按右鍵，找出不符合其他項目模式的項目**。每個結果都會指出缺少、多出或拼寫錯誤的鍵，方便直接跳到該處。"
+    },
+    "mod:jsoncrack-find-outliers:points.0": {
+      "h": "7c2812ea49b3",
+      "t": "會標示大多數物件都有但某些物件缺少的鍵、只有少數物件有的多餘鍵，以及值的類型與該鍵常見類型不同的項目。陣列至少需要兩個物件才能比對。"
+    },
+    "mod:jsoncrack-find-outliers:points.1": {
+      "h": "cdf1bdaf3f78",
+      "t": "工具列會以 Prev 和 Next 切換結果，並顯示每個結果的陣列路徑、索引和原因。"
+    },
+    "mod:jsoncrack-find-outliers:points.2": {
+      "h": "99a5c33235e1",
+      "t": "按 Escape 可移除醒目提示和工具列，不會變更文件。"
+    },
+    "mod:jsoncrack-find-outliers:howTo": {
+      "h": "e81c81cb4f1f",
+      "t": "在圖表或編輯器中的陣列上按右鍵，選擇 Find outliers；也可以選擇 Find outliers in the array，將檢查範圍限制在該陣列。按 Escape 清除。"
+    },
+    "mod:dbeaver-compare-results:intro": {
+      "h": "e581b7a5ec48",
+      "t": "比較兩個已開啟的查詢結果，**找出新增、移除和變更的值**，不必重新執行任何查詢。"
+    },
+    "mod:dbeaver-compare-results:points.0": {
+      "h": "d8ff08ef711f",
+      "t": "依據一個欄位比對資料列，該欄位在兩個結果中的值都必須唯一且非空。"
+    },
+    "mod:dbeaver-compare-results:points.1": {
+      "h": "cc8b506d3a4b",
+      "t": "比較結果僅供檢視。如果網格只載入部分資料列，比較範圍也只涵蓋這些資料列。"
+    },
+    "mod:dbeaver-compare-results:howTo": {
+      "h": "ad8fb77f74f3",
+      "t": "在起始網格上按右鍵，選擇 Compare results。選擇另一個結果和鍵欄。"
+    },
+    "mod:figcraft-check-tap-zones:intro": {
+      "h": "230fbf58e606",
+      "t": "**在任何人測試前檢查原型的點擊目標**，並直接跳到尺寸過小或彼此重疊的目標。"
+    },
+    "mod:figcraft-check-tap-zones:points.0": {
+      "h": "6b62dc1f0432",
+      "t": "將目標最小尺寸設為 44 px 或 48 px；只有尺寸不足的熱點，以及最小點擊範圍彼此碰撞的重疊區域會醒目標示。"
+    },
+    "mod:figcraft-check-tap-zones:points.1": {
+      "h": "d04da2fe66eb",
+      "t": "點擊標示的熱點或配對，或使用 Previous 和 Next 切換，即可跳到畫布上的對應位置。"
+    },
+    "mod:figcraft-check-tap-zones:points.2": {
+      "h": "64f51dd5bcac",
+      "t": "清除檢查結果不會影響文件或復原記錄。"
+    },
+    "mod:figcraft-check-tap-zones:howTo": {
+      "h": "1831e0544dbb",
+      "t": "在 Dev Mode 的 Inspect → Measurements 下，選擇 Check tap zones。按 Escape 清除外框。"
+    },
+    "mod:openpencil-preview-breakpoints:intro": {
+      "h": "06f05464eade",
+      "t": "並排比較手機、平板與桌面版面，**找出不自然的換行和被裁切的按鈕**。"
+    },
+    "mod:openpencil-preview-breakpoints:points.0": {
+      "h": "54b0cf1d34c0",
+      "t": "每個預覽都套用你目前的文字、字型和版面規則，寬度分別為 390、768 或 1,280 像素。"
+    },
+    "mod:openpencil-preview-breakpoints:points.1": {
+      "h": "d292ea161241",
+      "t": "在小螢幕上，水平捲動即可檢視全部三個預覽。"
+    },
+    "mod:openpencil-preview-breakpoints:points.2": {
+      "h": "b13177ef4a63",
+      "t": "預覽不會變動你的檔案、匯出結果或復原記錄。"
+    },
+    "mod:openpencil-preview-breakpoints:howTo": {
+      "h": "094609c975c4",
+      "t": "選取一個自動版面配置框架，然後選擇 View → Preview breakpoints。按 Escape 返回編輯。"
+    },
+    "mod:openslide-speaker-teleprompter:intro": {
+      "h": "250d8e0b7977",
+      "t": "**以捲動檢視閱讀演講者備忘稿**，同時查看目前投影片、下一張投影片和經過時間。此視窗會顯示備忘稿，請使用另一個觀眾檢視畫面向他人簡報。"
+    },
+    "mod:openslide-speaker-teleprompter:points.0": {
+      "h": "8a8038cce836",
+      "t": "您可以將備忘稿文字大小調整為 20 到 72 px，並手動捲動，或使用 Auto-scroll 以 1x、1.5x、2x 或 0.5x 捲動。"
+    },
+    "mod:openslide-speaker-teleprompter:points.1": {
+      "h": "da780dbd8858",
+      "t": "Pause 會停止捲動，但不會停止經過時間計時器，因此您追上進度時，計時仍會繼續。"
+    },
+    "mod:openslide-speaker-teleprompter:points.2": {
+      "h": "d65d32f80f10",
+      "t": "您可以使用方向鍵或投影片按鈕移動；選擇 Exit 或按 Escape，即可返回編輯器並回到起始投影片。"
+    },
+    "mod:openslide-speaker-teleprompter:howTo": {
+      "h": "e8a4ae4a1a22",
+      "t": "在投影片中加入演講者備忘稿，然後選擇 Present 旁箭頭中的 Present → Speaker teleprompter。"
+    },
+    "mod:hyperframes-zoom-clicks:intro": {
+      "h": "bc22e34c238c",
+      "t": "**在螢幕錄影中放大每次點擊的位置**，讓觀眾看清你指的地方。"
+    },
+    "mod:hyperframes-zoom-clicks:points.0": {
+      "h": "d1a7eae4abb7",
+      "t": "你需要一份點擊紀錄，且必須先移除錄影上原有的位置、縮放或旋轉編輯。紀錄可以是包含數值型 time、x 與 y 欄位的 JSON 陣列，或是含 time,x,y 標頭的 CSV，上限 20,000 列。"
+    },
+    "mod:hyperframes-zoom-clicks:points.1": {
+      "h": "bfb93bd69ab2",
+      "t": "時間是從原始錄製開始算起的秒數，座標是從畫面左上角起算的像素；經過剪輯或變更速度的片段會使用可見的來源範圍。"
+    },
+    "mod:hyperframes-zoom-clicks:points.2": {
+      "h": "17708cc29439",
+      "t": "0.85 秒內快速連續的點擊會共用一個以第一次點擊為中心的縮放；可見範圍以外的點擊會略過。"
+    },
+    "mod:hyperframes-zoom-clicks:points.3": {
+      "h": "7081e9cb852f",
+      "t": "使用 Studio Undo 一次即可移除整筆匯入內容。"
+    },
+    "mod:hyperframes-zoom-clicks:howTo": {
+      "h": "1f98acb23e02",
+      "t": "選取一段錄製內容，在片段或關鍵影格上按右鍵，選擇 Zoom clicks…，然後選取與錄製內容一同儲存的點擊記錄。"
+    },
+    "mod:pdfcraft-interleave-scans:intro": {
+      "h": "d8b4088b1206",
+      "t": "將分開掃描的正面和背面**依閱讀順序合併成一份 PDF**。"
+    },
+    "mod:pdfcraft-interleave-scans:points.0": {
+      "h": "32adba835257",
+      "t": "Reverse backs 預設為開啟。如果背面頁已經是從第一頁排到最後一頁，請將其關閉。"
+    },
+    "mod:pdfcraft-interleave-scans:points.1": {
+      "h": "c00c96f641a4",
+      "t": "合併前請檢查交錯排列的縮圖。較長那疊多出的頁面會排在最後。"
+    },
+    "mod:pdfcraft-interleave-scans:howTo": {
+      "h": "9adef328d5ac",
+      "t": "在 Combine files 中加入兩份掃描檔，然後選擇 Order → Interleave scans。"
+    },
+    "mod:pdfcraft-split-spreads:intro": {
+      "h": "2fd02bbfcc4c",
+      "t": "將打開的書本掃描內容轉成**可逐頁閱讀**的 PDF。"
+    },
+    "mod:pdfcraft-split-spreads:points.0": {
+      "h": "78619053dcad",
+      "t": "一條分隔線會決定所有跨頁的裁切位置。將它拖曳到裝訂線處，並在預覽中檢查幾頁。"
+    },
+    "mod:pdfcraft-split-spreads:points.1": {
+      "h": "664b0774cf8b",
+      "t": "選擇由左至右或由右至左的閱讀順序。原始 PDF 不會變更。"
+    },
+    "mod:pdfcraft-split-spreads:howTo": {
+      "h": "70061f967fd8",
+      "t": "在 Organize pages 中，開啟 Crop pages 旁的 More，然後選擇 Split spreads。"
+    },
+    "mod:jspaint-mirror-brush:intro": {
+      "h": "0f5893daa820",
+      "t": "用一次筆刷筆觸畫出**蝴蝶的兩側翅膀**。"
+    },
+    "mod:jspaint-mirror-brush:points.0": {
+      "h": "11a153269830",
+      "t": "您可以左右鏡射、上下鏡射，或同時使用兩種方式，形成四向圖樣。"
+    },
+    "mod:jspaint-mirror-brush:points.1": {
+      "h": "ac281f0bdff7",
+      "t": "虛線指引會顯示筆觸相接的位置。復原一次即可移除某個筆觸的所有複製。"
+    },
+    "mod:jspaint-mirror-brush:howTo": {
+      "h": "6dc4eb2041ed",
+      "t": "選取 Brush，並在筆刷選項中開啟 Mirror Horizontal、Mirror Vertical，或同時開啟兩者。"
+    },
+    "mod:jspaint-tile-preview:intro": {
+      "h": "0db6d0c93450",
+      "t": "繪製時查看**重複圖樣的邊緣是否對齊**。"
+    },
+    "mod:jspaint-tile-preview:points.0": {
+      "h": "c26942a37338",
+      "t": "在中央圖塊上繪製，並查看周圍八個圖塊同步更新。"
+    },
+    "mod:jspaint-tile-preview:points.1": {
+      "h": "bc3e03210291",
+      "t": "預覽不會改變畫布大小，因此儲存時會保留原始圖塊及您的編輯內容。"
+    },
+    "mod:jspaint-tile-preview:howTo": {
+      "h": "5ae26717cf68",
+      "t": "選擇 View → Tile Preview。按 Escape 返回一般畫布。"
+    },
+    "mod:deckcraft-estimate-pacing:intro": {
+      "h": "e33e768e30f8",
+      "t": "找出**演講者備忘稿可能超時的投影片**。"
+    },
+    "mod:deckcraft-estimate-pacing:points.0": {
+      "h": "2c3e9980763e",
+      "t": "DeckCraft 會以每分鐘 130 字估算每張可見投影片的朗讀時間。若未設定時間，則預設為一分鐘。"
+    },
+    "mod:deckcraft-estimate-pacing:points.1": {
+      "h": "182cd59f8897",
+      "t": "選取一筆結果即可開啟其備忘稿。使用 Previous 和 Next 在超時的投影片之間移動。"
+    },
+    "mod:deckcraft-estimate-pacing:points.2": {
+      "h": "f0164284f7a9",
+      "t": "檢查不會改動你的備忘稿。編輯後可再次執行。"
+    },
+    "mod:deckcraft-estimate-pacing:howTo": {
+      "h": "c2343d668984",
+      "t": "在演講者備忘稿中按右鍵，或選擇 Slide Show → Estimate pacing。按 Esc 返回原本的選取項目。"
+    },
+    "mod:deckcraft-flag-overflow:intro": {
+      "h": "ae03a949282d",
+      "t": "找出自動調整後**仍溢出方塊的文字**。"
+    },
+    "mod:deckcraft-flag-overflow:points.0": {
+      "h": "3e6c493b2dbb",
+      "t": "選取一筆結果即可選取對應投影片上的方塊。「Too tall」提示表示這些行需要更多垂直空間。"
+    },
+    "mod:deckcraft-flag-overflow:points.1": {
+      "h": "a532f42ff00b",
+      "t": "DeckCraft 不會修改你的投影片。縮短文字或調整方塊大小後可再次執行檢查。"
+    },
+    "mod:deckcraft-flag-overflow:howTo": {
+      "h": "f62f3eb4705c",
+      "t": "開啟 Slide Sorter → Flag overflow。按 Esc 返回原本的選取項目。"
+    },
+    "mod:wordcraft-check-acronyms:intro": {
+      "h": "95227ed54ee8",
+      "t": "找出**尚未寫出全名就先使用的縮寫**。"
+    },
+    "mod:wordcraft-check-acronyms:points.0": {
+      "h": "5fedcc49d79e",
+      "t": "即使你在後面才解釋，WordCraft 仍會標記第一次出現的 API。它在首次出現時能辨識「application programming interface (API)」與「API (application programming interface)」兩種寫法。"
+    },
+    "mod:wordcraft-check-acronyms:points.1": {
+      "h": "92676a55d20d",
+      "t": "它會檢查文件本文中的簡短大寫術語，並略過由兩個以上單字組成的全大寫段落。不帶括號的定義仍可能觸發提示。"
+    },
+    "mod:wordcraft-check-acronyms:howTo": {
+      "h": "dd9a95909d76",
+      "t": "選擇 Review → Check acronyms。選取一筆結果即可在不更動文字的情況下將其反白，再按 Esc 還原選取範圍。"
+    },
+    "mod:designcraft-size-cover:intro": {
+      "h": "befd2cd5fc3e",
+      "t": "計算**書籍封面的寬度**，讓封面、書背和封底能正確拼合。"
+    },
+    "mod:designcraft-size-cover:points.0": {
+      "h": "91e12d3290fe",
+      "t": "您可以複製完整尺寸和摺線位置給印刷廠，不會變更書籍內頁。"
+    },
+    "mod:designcraft-size-cover:points.1": {
+      "h": "04767a072696",
+      "t": "估算以單一裁切尺寸膠裝的書籍。請與印刷廠確認裝訂預留尺寸。"
+    },
+    "mod:designcraft-size-cover:howTo": {
+      "h": "279477647163",
+      "t": "開啟內頁文件並選擇 Layout → Size cover。輸入單張紙的厚度和出血尺寸。"
+    },
+    "mod:designcraft-weigh-copies:intro": {
+      "h": "fff6aaa8fbc6",
+      "t": "估算一本小冊子或整批印刷**需要攜帶多少紙張**。"
+    },
+    "mod:designcraft-weigh-copies:points.0": {
+      "h": "e73c5c87be19",
+      "t": "您可以依實際頁面大小比較單面和雙面列印。最後一頁若為單數，仍會使用一張紙。"
+    },
+    "mod:designcraft-weigh-copies:points.1": {
+      "h": "d66d0b125924",
+      "t": "估算不包含墨水、裝訂和包裝。"
+    },
+    "mod:designcraft-weigh-copies:howTo": {
+      "h": "c73c91be3eb5",
+      "t": "選擇 Layout → Weigh copies，並輸入紙張的每平方公尺克重、份數和列印面數。"
+    },
+    "mod:cadcraft-total-paths:intro": {
+      "h": "068866c5875f",
+      "t": "**加總各圖層的路徑長度並複製總數，以估算裁切用量**，無需逐一測量物件。"
+    },
+    "mod:cadcraft-total-paths:points.0": {
+      "h": "1748fa95cd1e",
+      "t": "先選取物件即可限制計算範圍；若沒有選取物件，則會計算目前空間中的所有圖層，包括隱藏圖層。"
+    },
+    "mod:cadcraft-total-paths:points.1": {
+      "h": "c09b1aa27eb0",
+      "t": "直線、圓弧、圓形與輕量聚合線會以圖面單位計算，圖塊與不支援的形狀會被略過，重疊路徑則分別計算。"
+    },
+    "mod:cadcraft-total-paths:points.2": {
+      "h": "7ff723040ba7",
+      "t": "計算不會修改您的繪圖。"
+    },
+    "mod:cadcraft-total-paths:howTo": {
+      "h": "169e0cb319f5",
+      "t": "選擇 Tools → Total paths，然後點選 Copy layer totals。"
+    },
+    "mod:cadcraft-group-circles:intro": {
+      "h": "acc3e887a759",
+      "t": "比較圓的直徑並複製各圖層的圓心座標，**方便在加工前確認哪些圓是孔洞**。"
+    },
+    "mod:cadcraft-group-circles:points.0": {
+      "h": "e291f93a8975",
+      "t": "展開某個直徑可查看其圖層及以圖面單位表示的圓心座標，並可複製完整清單供試算表使用。"
+    },
+    "mod:cadcraft-group-circles:points.1": {
+      "h": "deebdcceae13",
+      "t": "僅計算獨立圓形（排除圖塊）。未選取項目時，會包含作用空間的所有圖層，即使已隱藏亦然。"
+    },
+    "mod:cadcraft-group-circles:howTo": {
+      "h": "fead62c5acff",
+      "t": "選擇 Tools → Group circles。先選取物件，即可限定範圍。"
+    },
+    "mod:filmcraft-copy-chapters:intro": {
+      "h": "0b87906b42b6",
+      "t": "**將時間軸標記轉為適用於 YouTube 的章節清單**，若 YouTube 不會接受則會顯示提示。"
+    },
+    "mod:filmcraft-copy-chapters:points.0": {
+      "h": "c8f774003590",
+      "t": "標題依序取自標記名稱、標記留言，或含編號的 Chapter 標題。"
+    },
+    "mod:filmcraft-copy-chapters:points.1": {
+      "h": "e9710792f5f2",
+      "t": "YouTube 至少需要三個章節，第一個章節必須從 00:00 開始，而且每個章節至少 10 秒，包含最後一個章節到序列結尾的時間。符合這些規定前，「Copy timestamps」會維持停用。"
+    },
+    "mod:filmcraft-copy-chapters:points.2": {
+      "h": "8dd5757c3bf8",
+      "t": "位於序列之外的標記必須先移到序列內。"
+    },
+    "mod:filmcraft-copy-chapters:howTo": {
+      "h": "dcbf8c6badf3",
+      "t": "選擇 Markers → Copy chapters，檢查預覽後選擇 Copy timestamps，或按 Escape 取消。"
+    },
+    "mod:filmcraft-zoom-clicks:intro": {
+      "h": "bc22e34c238c",
+      "t": "**在螢幕錄影中放大每次點擊的位置**，讓觀眾看清你指的地方。"
+    },
+    "mod:filmcraft-zoom-clicks:points.0": {
+      "h": "c7fa2b9ee5c3",
+      "t": "套用前可預覽帶編號的點擊路徑。每次縮放都會在 Motion 中建立可編輯的 Scale 與 Position 關鍵影格，執行一次復原即可全部移除。"
+    },
+    "mod:filmcraft-zoom-clicks:points.1": {
+      "h": "a3c503bfe07f",
+      "t": "每列 CSV 格式為 seconds,x,y（x 與 y 介於 0 到 1，以左上角為起點），最多 500 次點擊。"
+    },
+    "mod:filmcraft-zoom-clicks:points.2": {
+      "h": "4b50e21d8468",
+      "t": "僅適用於已啟用 Motion、開啟 Uniform Scale 且沒有現有 Scale 或 Position 關鍵影格的片段。"
+    },
+    "mod:filmcraft-zoom-clicks:howTo": {
+      "h": "c54531ff11c4",
+      "t": "選取一個未鎖定的影片片段，在 Timeline 面板選單中開啟 Zoom clicks，貼上你的點擊 CSV，挑選縮放倍率後選擇 Add keyframes（或按 Escape 取消）。"
+    },
+    "mod:soundcraft-select-alternates:intro": {
+      "h": "b73e1f390302",
+      "t": "讓穩定的 MIDI 節拍**在弱拍上聽起來柔和一些**，不必逐一手動選取音符。"
+    },
+    "mod:soundcraft-select-alternates:points.0": {
+      "h": "6462ac44c350",
+      "t": "SoundCraft 會分別計算每個音高，因此兩個 hi-hat 音之間的 kick 不會打亂節奏型態。"
+    },
+    "mod:soundcraft-select-alternates:points.1": {
+      "h": "771fa9141f30",
+      "t": "編輯前按 Escape 可恢復先前的選取項目；更改力度後也可以復原。"
+    },
+    "mod:soundcraft-select-alternates:howTo": {
+      "h": "7b2381952aa8",
+      "t": "在 MIDI 編輯器中選擇 Event → Select alternates。選擇 Vel −10，讓選取的敲擊聲柔和一些。"
+    },
+    "mod:soundcraft-strum-chords:intro": {
+      "h": "544e4c996994",
+      "t": "稍微拉開 MIDI 和弦中各音符的間距，**讓聽起來更像撥弦**。"
+    },
+    "mod:soundcraft-strum-chords:points.0": {
+      "h": "1cbde6c30fb3",
+      "t": "選擇先開始的低音或高音，並設定 tick 間隔。"
+    },
+    "mod:soundcraft-strum-chords:points.1": {
+      "h": "87a464489c6c",
+      "t": "選取音符以限定編輯範圍。若沒有選取項目，編輯會套用到片段中的所有和弦。"
+    },
+    "mod:soundcraft-strum-chords:howTo": {
+      "h": "639daac39cfe",
+      "t": "在 MIDI 編輯器中選擇 Event → Strum chords。選擇 Apply strum 套用變更，或按 Escape 取消。"
+    },
+    "mod:materialcraft-find-dead-ends:intro": {
+      "h": "3441e3723630",
+      "t": "**跳到材質圖中無法連到任何輸出的分支**，讓無效作業不再藏在圖中。"
+    },
+    "mod:materialcraft-find-dead-ends:points.0": {
+      "h": "c238d64264ca",
+      "t": "檢查會從每個輸出往回追蹤，將未使用的節點分組成分支；選擇分支即可在圖中定位。"
+    },
+    "mod:materialcraft-find-dead-ends:points.1": {
+      "h": "ab01f16687c4",
+      "t": "註解會略過，也不會刪除任何內容。檢查不會修改圖表。"
+    },
+    "mod:materialcraft-find-dead-ends:howTo": {
+      "h": "b4a9fb9ec1d8",
+      "t": "選擇 Tools → Find dead ends。使用 Previous 和 Next 切換結果，按 Esc 返回原始檢視位置。"
+    },
+    "mod:materialcraft-trace-impact:intro": {
+      "h": "e0e9b7993a18",
+      "t": "變更上游內容前，**查看選取節點到每個受影響輸出的最短路徑**。"
+    },
+    "mod:materialcraft-trace-impact:points.0": {
+      "h": "203df86454aa",
+      "t": "選擇輸出，即可定位它與該節點之間的最短路徑。"
+    },
+    "mod:materialcraft-trace-impact:points.1": {
+      "h": "f0bbe755c8ac",
+      "t": "每個輸出的共用路徑和循環只計算一次。檢查不會修改圖表。"
+    },
+    "mod:materialcraft-trace-impact:howTo": {
+      "h": "a5213ae208b1",
+      "t": "選取節點並選擇 Tools → Trace impact。按 Esc 返回原始檢視位置。"
+    },
+    "mod:effectcraft-find-gaps:intro": {
+      "h": "b7f0e82e09c0",
+      "t": "算繪前，**找出畫面上沒有任何內容的空白區段**。選取其中一項即可跳至其第一格影格。"
+    },
+    "mod:effectcraft-find-gaps:points.0": {
+      "h": "767f89bfeef0",
+      "t": "工作區中的每筆結果會顯示影格範圍和空白影格數，且不會變更你的合成。"
+    },
+    "mod:effectcraft-find-gaps:points.1": {
+      "h": "a938e5d06d85",
+      "t": "僅檢查圖層時間以及啟用與獨奏開關（不檢查像素或不透明度），並忽略參考線圖層、調整圖層與環境圖層。"
+    },
+    "mod:effectcraft-find-gaps:howTo": {
+      "h": "af34f80ddef8",
+      "t": "在時間軸中按右鍵點選工作區列，選擇 Find gaps，再使用 Previous 和 Next 切換結果。按 Escape 返回原本的播放頭位置。"
+    },
+    "mod:effectcraft-find-busy-frames:intro": {
+      "h": "6a589abd2537",
+      "t": "**找出動畫中多個圖層同時出現在畫面上的擁擠片段**。選取其中一項即可直接跳至該處。"
+    },
+    "mod:effectcraft-find-busy-frames:points.0": {
+      "h": "584a8e0101fd",
+      "t": "將工作區內至少有兩個重疊圖層的區段依最擁擠程度由高到低排序（平手則依時間順序），並列出各圖層名稱，且不會變更你的合成。"
+    },
+    "mod:effectcraft-find-busy-frames:points.1": {
+      "h": "c8b9939bd0a0",
+      "t": "僅依圖層時間以及啟用與獨奏開關計算（不檢查像素或不透明度），並忽略參考線圖層、調整圖層與環境圖層。"
+    },
+    "mod:effectcraft-find-busy-frames:howTo": {
+      "h": "15d642618c1b",
+      "t": "在時間軸中按右鍵點選工作區列，選擇 Find busy frames，再使用 Previous 和 Next 切換結果。按 Escape 返回原本的播放頭位置。"
+    },
+    "mod:notecraft-show-backlinks:intro": {
+      "h": "7c7b079df678",
+      "t": "在已開啟的筆記本中查看**哪些筆記連結到目前頁面**。"
+    },
+    "mod:notecraft-show-backlinks:points.0": {
+      "h": "209c11e2d98b",
+      "t": "在側邊面板中預覽每個段落。選取任一項即可在來源頁面的對應段落處開啟。"
+    },
+    "mod:notecraft-show-backlinks:points.1": {
+      "h": "a0d6b087ca6e",
+      "t": "NoteCraft 只會列出本機連結，會略過網頁連結和單純提及頁面標題的純文字。"
+    },
+    "mod:notecraft-show-backlinks:howTo": {
+      "h": "809018eb5380",
+      "t": "在筆記本樹狀結構中的頁面或頁面上的段落按右鍵，然後選擇 Show backlinks。"
+    },
+    "mod:notecraft-find-broken-links:intro": {
+      "h": "b72effc0d074",
+      "t": "分享筆記前，**找出無法開啟的本機連結**。"
+    },
+    "mod:notecraft-find-broken-links:points.0": {
+      "h": "07e826c22551",
+      "t": "NoteCraft 會標記遺失的目標以及指向筆記本外部的連結，並略過網頁連結。"
+    },
+    "mod:notecraft-find-broken-links:points.1": {
+      "h": "2ac6f7277392",
+      "t": "選取一筆結果即可跳至需要修正的段落。這項檢查不會改動你的筆記，也不會建立新頁面。"
+    },
+    "mod:notecraft-find-broken-links:howTo": {
+      "h": "af4169c4e058",
+      "t": "開啟筆記本搜尋，選擇檢查範圍（從單一頁面到所有已開啟的筆記本），再選擇 Find broken links。"
+    },
+    "mod:mailcraft-split-inbox:intro": {
+      "h": "567b9abcb70c",
+      "t": "在瀏覽器版的範例收件匣中，**你可以將個人郵件與電子報分開閱讀**。在 Mac 上，新增這個模組之前請先結束 MailCraft；它會重新建立應用程式。每次重新開啟 MailCraft 時，請在排序選單中開啟 Split inbox。"
+    },
+    "mod:mailcraft-split-inbox:points.0": {
+      "h": "15eb36bb5962",
+      "t": "使用 Direct 檢視私人對話，使用 Lists 檢視電子報、郵件群組、帳單通知和自動更新。"
+    },
+    "mod:mailcraft-split-inbox:points.1": {
+      "h": "304740ecb8d8",
+      "t": "每個分頁都會顯示即時對話數量，且兩種檢視模式中都會保留日期標題。"
+    },
+    "mod:mailcraft-split-inbox:points.2": {
+      "h": "b3d4758c9ab1",
+      "t": "按 Esc 即可在不移動郵件的情況下重新一起檢視所有範例郵件。"
+    },
+    "mod:mailcraft-split-inbox:howTo": {
+      "h": "841b8ec010a7",
+      "t": "在範例收件匣中，開啟 By Date 選單並選擇 Split inbox。在郵件上方切換 Direct 和 Lists。在 Mac 上，請先結束 MailCraft，因為新增模組會重新建立它；新增模組或更新後，macOS 可能會再次要求使用已儲存郵件密碼的權限。"
+    },
+    "mod:mailcraft-check-audience:intro": {
+      "h": "99dae5351190",
+      "t": "寄出前，**找出 Reply All 中不知不覺新增的外部、新增或相似地址收件者**。"
+    },
+    "mod:mailcraft-check-audience:points.0": {
+      "h": "2eb8b8b8748c",
+      "t": "將你的 To、Cc 和 Bcc 欄位與討論串中的上一封郵件比對。"
+    },
+    "mod:mailcraft-check-audience:points.1": {
+      "h": "6a90faf2025e",
+      "t": "在內嵌列中按一下即可移除意外新增的收件者；選擇 Undo remove 可將其加回。"
+    },
+    "mod:mailcraft-check-audience:points.2": {
+      "h": "3361b8e387ef",
+      "t": "關閉此列或按 Esc，即可關閉檢查並返回一般撰寫列。"
+    },
+    "mod:mailcraft-check-audience:howTo": {
+      "h": "1b183b63daf5",
+      "t": "在全部回覆草稿中，寄送前請點按撰寫列中的 Check audience。在 Mac 上，新增這個模組之前請先結束 MailCraft；它會重新建立應用程式，兩個模組可以一起運作。"
+    },
+    "mod:vectorcraft-compare-gaps:intro": {
+      "h": "41a7a9103518",
+      "t": "**Compare gaps 會找出所選列或欄中不均勻的間距**，並在畫布上標示該處間距，旁邊附上間距大小和一般間距大小。"
+    },
+    "mod:vectorcraft-compare-gaps:points.0": {
+      "h": "0f704942407b",
+      "t": "如果所有間距都一致，狀態列會顯示間距均勻，不必自行量測就能確認該列或該欄排得整齊。"
+    },
+    "mod:vectorcraft-compare-gaps:points.1": {
+      "h": "477c76539773",
+      "t": "您可以只修正這個間距；如果有多個間距不一致，狀態列也會計算不一致的數量。"
+    },
+    "mod:vectorcraft-compare-gaps:points.2": {
+      "h": "414d65184731",
+      "t": "只有當某個間距與常見間距相差超過 0.5 個文件單位時，才會被視為不均勻；系統只會標示差異最大的間距。"
+    },
+    "mod:vectorcraft-compare-gaps:points.3": {
+      "h": "78b984fcc2d7",
+      "t": "文件和選取內容都不會變更；按 Escape、變更選取內容或編輯文件即可清除標記。"
+    },
+    "mod:vectorcraft-compare-gaps:howTo": {
+      "h": "e083e4733c07",
+      "t": "選取同一列或同一欄中的三個以上圖形，然後選擇 Object → Align → Compare Gaps。"
+    },
+    "mod:vectorcraft-flag-fractional-edges:intro": {
+      "h": "de5e24220c9f",
+      "t": "**「標示小數像素邊緣」會檢查圖形邊緣在儲存的匯出比例下，是否對齊整數輸出像素**。未對齊的圖形會以外框標示，方便您在匯出前修正。"
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.0": {
+      "h": "029564950ce2",
+      "t": "每個被標記的形狀都會描出外框、標示小數像素邊緣，並加上如 \"left, top 0.5 px\" 的標籤，說明哪些邊緣落在整數輸出像素之間。"
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.1": {
+      "h": "10d207ae879c",
+      "t": "狀態列會計算所有標示物件的數量，將游標停在上方即可查看完整清單；畫布標記最多顯示 500 個外框和 12 個標籤。"
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.2": {
+      "h": "0b6e32354a6c",
+      "t": "只有當邊緣與畫板角落起算的整數像素相差超過 0.01 個輸出像素時，才會視為小數像素邊緣。檢查範圍包含最多 10000 個可見物件，或您選取的物件；若未儲存匯出比例，則使用 1x。"
+    },
+    "mod:vectorcraft-flag-fractional-edges:points.3": {
+      "h": "36d8114e11ef",
+      "t": "圖形不會移動或吸附對齊；按 Escape、變更選取內容或編輯文件即可清除標記。"
+    },
+    "mod:vectorcraft-flag-fractional-edges:howTo": {
+      "h": "07294230a152",
+      "t": "選擇 File → Export → Flag Fractional Edges；選取物件可限制檢查範圍，未選取任何物件則會檢查整張圖。"
+    },
+    "mod:lightcraft-focus-peaking:intro": {
+      "h": "adf8bbfb2996",
+      "t": "查看**要放大哪些位置**，才能檢查照片的對焦情況。"
+    },
+    "mod:lightcraft-focus-peaking:points.0": {
+      "h": "fc84701e92cf",
+      "t": "琥珀色標記會在 Loupe 預覽中標出清晰邊緣，並隨平移與縮放跟隨移動，不會改變照片或匯出結果。"
+    },
+    "mod:lightcraft-focus-peaking:points.1": {
+      "h": "9c59b2b28d4b",
+      "t": "如果畫面平淡或非常柔和而沒有明顯邊緣，標籤會告知找不到清晰邊緣。"
+    },
+    "mod:lightcraft-focus-peaking:howTo": {
+      "h": "c83ebdc37ce1",
+      "t": "在 Loupe 中，選擇 View → Loupe Overlay → Focus Peaking。按 Escape 關閉覆蓋層。"
+    },
+    "mod:lightcraft-blink-compare:intro": {
+      "h": "fd1a6ee1e21b",
+      "t": "在同一位置交替顯示兩張照片，**找出對焦或曝光上的細微差異**。"
+    },
+    "mod:lightcraft-blink-compare:points.0": {
+      "h": "01e2288a33ee",
+      "t": "兩張照片會使用相同的縮放比例和位置，因此您可以不移動視線就比較同一條邊緣。"
+    },
+    "mod:lightcraft-blink-compare:points.1": {
+      "h": "9870cfdc0a85",
+      "t": "標籤會顯示你目前看到的是 Select 還是 Candidate；執行期間點選不會對任一張照片評分、加上旗標或編輯。"
+    },
+    "mod:lightcraft-blink-compare:howTo": {
+      "h": "68e63349450d",
+      "t": "在 Compare 中，選擇 View → Before/After → Blink Compare。按 Escape 返回並排檢視。"
+    },
+    "mod:solidcraft-check-bed-fit:intro": {
+      "h": "895cde14a14b",
+      "t": "**將實體與印表機的列印空間比對，檢查全部六種軸向擺放方式**，並找出最合適的列印方向。"
+    },
+    "mod:solidcraft-check-bed-fit:points.0": {
+      "h": "a1215390f1dd",
+      "t": "將單一實體或所有實體合併後的結果，與常見印表機的列印空間或自訂 X、Y、Z 範圍比對。"
+    },
+    "mod:solidcraft-check-bed-fit:points.1": {
+      "h": "38daf0227398",
+      "t": "以您的設計單位顯示邊緣間距、可用空間、剩餘邊界或超出量，並清楚標出 Z 軸最低的最佳擺放方式。"
+    },
+    "mod:solidcraft-check-bed-fit:points.2": {
+      "h": "10795f5e835f",
+      "t": "關閉視窗不會變更設計或復原記錄。"
+    },
+    "mod:solidcraft-check-bed-fit:howTo": {
+      "h": "d6032299b227",
+      "t": "開啟 Inspect → Bed Fit，調整印表機預設值和邊緣間距，然後按 Esc 或 Close 關閉。"
+    },
+    "mod:solidcraft-compare-blanks:intro": {
+      "h": "838c3c98315b",
+      "t": "**切割實體前，比較矩形鋼胚和圓棒料**，並查看各選項會浪費多少材料。"
+    },
+    "mod:solidcraft-compare-blanks:points.0": {
+      "h": "492d13ad51d3",
+      "t": "設定單邊加工裕度，讓 Auto 挑選材料利用率最高的車削軸，或鎖定為 X、Y 或 Z。"
+    },
+    "mod:solidcraft-compare-blanks:points.1": {
+      "h": "c1fe65cec5ec",
+      "t": "在 Exact dimensions 與 Standard stock increments 之間切換，比較毛坯體積、移除材料量與材料利用率百分比，需要數據時點選 Copy report。"
+    },
+    "mod:solidcraft-compare-blanks:points.2": {
+      "h": "10795f5e835f",
+      "t": "關閉視窗不會變更設計或復原記錄。"
+    },
+    "mod:solidcraft-compare-blanks:howTo": {
+      "h": "c36bebdcf3ff",
+      "t": "在封閉實體上開啟 Inspect → Stock → Blanks，完成後按 Esc 或選擇 Close。"
+    },
+    "mod:texturecraft-check-seams:intro": {
+      "h": "dfee7ad79ac9",
+      "t": "透過將相對通道邊緣與鄰近內部梯度比對，**在紋理平鋪顯露接縫前排序最嚴重的環繞接縫**。"
+    },
+    "mod:texturecraft-check-seams:points.0": {
+      "h": "650bb5114731",
+      "t": "每條排序後的接縫都會顯示跳變的位置與陡峭程度，方便你優先修正最明顯的斷層。"
+    },
+    "mod:texturecraft-check-seams:points.1": {
+      "h": "2e3690719198",
+      "t": "點選任一列即可在 2D UV 檢視上反白對應的邊緣組（每個通道最多 8 個熱點）。"
+    },
+    "mod:texturecraft-check-seams:points.2": {
+      "h": "b07e6c3db54c",
+      "t": "這項檢查為唯讀模式，不會改動你的專案；按 Esc 可清除所有標記。"
+    },
+    "mod:texturecraft-check-seams:howTo": {
+      "h": "d344bbf1922e",
+      "t": "開啟專案後，選擇 Viewport → Check Seams，並切換通道以檢查每張貼圖。"
+    },
+    "mod:texturecraft-budget-maps:intro": {
+      "h": "bc08452ba3e0",
+      "t": "發布前，**估算每個紋理集與通道的交付繪圖記憶體用量**，並排比較全解析度與半解析度。"
+    },
+    "mod:texturecraft-budget-maps:points.0": {
+      "h": "73dba876749a",
+      "t": "總計涵蓋所有紋理集與通道，包含非正方形貼圖與 UDIM 貼圖集。"
+    },
+    "mod:texturecraft-budget-maps:points.1": {
+      "h": "2f13f7d6ae55",
+      "t": "可在 GPU 壓縮（BC7/BC5/BC4）、8-bit、16-bit 浮點或各通道自身的儲存格式之間切換，並選擇包含或略過直至 1×1 的 mip 鏈。"
+    },
+    "mod:texturecraft-budget-maps:points.2": {
+      "h": "fb0d4544bc18",
+      "t": "可將總計與選用的記憶體預算上限核對。數值為估算結果，不會改動你的專案。"
+    },
+    "mod:texturecraft-budget-maps:howTo": {
+      "h": "b7b92fb97a8d",
+      "t": "開啟專案後，選擇 File → Budget Maps，需要明細時點選 Copy budget，或按 Esc 關閉。"
+    },
+    "mod:photocraft-check-fringes:intro": {
+      "h": "691d241ffab6",
+      "t": "接受遮色片前，**找出去背物件周圍可能出現的淺色或深色邊緣**。"
+    },
+    "mod:photocraft-check-fringes:points.0": {
+      "h": "5a5a9748482c",
+      "t": "深色背景更容易看出淺色邊緣，淺色背景則能顯示深色邊緣。"
+    },
+    "mod:photocraft-check-fringes:points.1": {
+      "h": "1e36d88cc014",
+      "t": "彩色外框會標出預覽中需要檢查的位置，不會變更遮色片。"
+    },
+    "mod:photocraft-check-fringes:howTo": {
+      "h": "af3bf30898f5",
+      "t": "在 Select and Mask 中，選擇 View Mode → Check fringes。點選標示區域即可檢查。"
+    },
+    "mod:photocraft-keep-the-warp:intro": {
+      "h": "0211a929b112",
+      "t": "替換曲面標籤上的圖稿，**不必手動彎曲新設計**。"
+    },
+    "mod:photocraft-keep-the-warp:points.0": {
+      "h": "0c86d9459c45",
+      "t": "替換圖稿會沿用智慧型物件原有的曲面，即使新圖片的尺寸不同也一樣。"
+    },
+    "mod:photocraft-keep-the-warp:points.1": {
+      "h": "4c026c017260",
+      "t": "復原替換，即可比較新設計與原始設計。"
+    },
+    "mod:photocraft-keep-the-warp:howTo": {
+      "h": "203744ab0c04",
+      "t": "在 PSD 中選取扭曲的智慧型物件，然後選擇 Replace Contents。"
+    },
+    "mod:photocraft-smooth-brush:intro": {
+      "h": "b9387193a36a",
+      "t": "修整用小筆刷快速畫出弧線時**可能出現的尖角**。"
+    },
+    "mod:photocraft-smooth-brush:points.0": {
+      "h": "43c05df37b98",
+      "t": "直線段會保持筆直，尖角可能會稍微圓滑一點。"
+    },
+    "mod:photocraft-smooth-brush:points.1": {
+      "h": "d7747bc9dfe5",
+      "t": "Pencil 不會彎曲，非常慢的筆觸看起來可能和一般筆刷相同。"
+    },
+    "mod:photocraft-smooth-brush:howTo": {
+      "h": "b18a5dc3f0a5",
+      "t": "使用已開啟 Spacing 且關閉 Build-up 的筆刷。停頓或按住游標不動時，曲線會停在該處。"
+    },
+    "mod:posthog-rotate-dashboards:intro": {
+      "h": "0685391483c4",
+      "t": "**在共用螢幕上以全螢幕輪播多個儀表板**，每個儀表板顯示 30 秒、60 秒或 2 分鐘。每個儀表板會保留自己的篩選條件，輪播只會持續到本次工作階段結束。"
+    },
+    "mod:posthog-rotate-dashboards:points.0": {
+      "h": "56927bd9901c",
+      "t": "目前專案至少需要兩個儀表板；目前檢視的儀表板預設會處於選取狀態。"
+    },
+    "mod:posthog-rotate-dashboards:points.1": {
+      "h": "22394426dea9",
+      "t": "儀表板會依選取順序顯示，並持續重複直到您停止。"
+    },
+    "mod:posthog-rotate-dashboards:points.2": {
+      "h": "25f75928ca73",
+      "t": "按 Escape 或退出全螢幕，即可停止輪播並停留在目前檢視的儀表板。"
+    },
+    "mod:posthog-rotate-dashboards:howTo": {
+      "h": "8d1e660ea2c5",
+      "t": "在 Edit 選單中選擇 Fullscreen → Rotate dashboards（或在標準頂部列開啟 Fullscreen），挑選儀表板與輪播間隔後點選 Start rotation。"
+    },
+    "mod:opendesign-comments:intro": {
+      "h": "e7e4798b07b5",
+      "t": "**針對設計留言取得回饋**，同時保留原本的討論脈絡。"
+    },
+    "mod:opendesign-comments:points.0": {
+      "h": "c313db2beaf7",
+      "t": "將內容傳送給已連線的助理前，您可以先檢視確切文字；也可以取消，讓內容保留在本機。"
+    },
+    "mod:opendesign-comments:points.1": {
+      "h": "7c6057c1cb3e",
+      "t": "助理的回覆會回到您詢問的那則留言。"
+    },
+    "mod:opendesign-comments:howTo": {
+      "h": "2e89887b2e0a",
+      "t": "在您的留言上選擇 Ask @Claude。檢視文字後，再選擇 Send to @Claude。"
+    },
+    "mod:opendesign-check-tap-targets:intro": {
+      "h": "b03aa698e850",
+      "t": "找出在窄版版面中**可能難以點選的按鈕和連結**。"
+    },
+    "mod:opendesign-check-tap-targets:points.0": {
+      "h": "79bb0481048e",
+      "t": "您可以在目前的預覽寬度下逐一檢查標示的控制項，再調整寬度，確認其他版面。"
+    },
+    "mod:opendesign-check-tap-targets:points.1": {
+      "h": "5cc775783c40",
+      "t": "24 和 44 像素的參考線只檢查尺寸。間距和其他達成相同操作的方式，仍需要您自行判斷。"
+    },
+    "mod:opendesign-check-tap-targets:howTo": {
+      "h": "5518361c590f",
+      "t": "開啟 HTML 預覽，選擇 Check tap targets。按 Escape 清除標示。"
+    },
+    "mod:presenton-comments:intro": {
+      "h": "56d47d6c266f",
+      "t": "在投影片的留言串中 @Claude，請它**精簡內容或釐清重點**。"
+    },
+    "mod:presenton-comments:points.0": {
+      "h": "556ede5ebe09",
+      "t": "只會分享選取的投影片和已發布的留言，回覆也會出現在同一個留言串。"
+    },
+    "mod:presenton-comments:points.1": {
+      "h": "c229e2753206",
+      "t": "一般留言仍只會保留在本機，關閉模組後，已儲存的工作也會保留。"
+    },
+    "mod:presenton-comments:howTo": {
+      "h": "d3ba864ea33a",
+      "t": "在投影片留言中標記 @Claude，並說明要精簡或釐清的內容。"
+    },
+    "mod:presenton-flag-overflow:intro": {
+      "h": "d569a12ab590",
+      "t": "逐一檢查簡報，**找出文字仍會被截斷的投影片**，避免到匯出時才發現。"
+    },
+    "mod:presenton-flag-overflow:points.0": {
+      "h": "3300ceb15808",
+      "t": "逐步切換會帶你從一張被裁切的投影片移到下一張，方便你邊找邊修。"
+    },
+    "mod:presenton-flag-overflow:points.1": {
+      "h": "2b4bdd048daa",
+      "t": "請目視檢查圖片、圖表和舊版版面；標準投影片會使用匯出版面，可能與畫布略有不同。"
+    },
+    "mod:presenton-flag-overflow:points.2": {
+      "h": "49db66641384",
+      "t": "這個指令不會變更簡報，也能獨立於 Deck feedback 使用。"
+    },
+    "mod:presenton-flag-overflow:howTo": {
+      "h": "518b8375cb07",
+      "t": "開啟簡報並選擇 Flag overflow。按 Escape 返回您開始檢查的投影片。"
+    },
+    "mod:pireel-import-captions:intro": {
+      "h": "f4bf35071410",
+      "t": "**將本機 SRT 檔案直接放到時間軸上，做為可編輯的定時字幕**，無須轉錄。匯入時會先詢問是否取代目前的字幕，並保留編輯後時間軸上的字幕時間。"
+    },
+    "mod:pireel-import-captions:points.0": {
+      "h": "3f0e386183ec",
+      "t": "您可以匯入小於 2 MB 的 SRT 檔案，按一次 Undo 就能一併還原先前的字幕。"
+    },
+    "mod:pireel-import-captions:points.1": {
+      "h": "b1f50c20f68b",
+      "t": "跨越剪接點的字幕會放到重疊時間較長的片段上。"
+    },
+    "mod:pireel-import-captions:points.2": {
+      "h": "1ca8d8851e2a",
+      "t": "影片範圍以外的字幕會略過，字幕也可能在下一則字幕出現前短暫停留。"
+    },
+    "mod:pireel-import-captions:howTo": {
+      "h": "785b1dd79d3e",
+      "t": "將影片素材加入時間軸，在逐字稿面板中選擇 Import SRT，然後選取 .srt 檔案。確認取代後，請在匯出前檢查字幕。"
+    },
+    "mod:pireel-correct-all:intro": {
+      "h": "5c37c31b5cdf",
+      "t": "**一次修正字幕中所有拼錯的人名或詞句**，不會變更時間或錄音。套用前可查看符合筆數，並用一次復原操作取消所有變更。"
+    },
+    "mod:pireel-correct-all:points.0": {
+      "h": "064173d5f797",
+      "t": "您可以選擇搜尋時區分大小寫，並在每則字幕中比對完全相符的文字。"
+    },
+    "mod:pireel-correct-all:points.1": {
+      "h": "ed6a22d724d8",
+      "t": "會略過可能讓字幕變成空白的變更。"
+    },
+    "mod:pireel-correct-all:points.2": {
+      "h": "98dc08bc7e5a",
+      "t": "跨越兩行字幕的詞句會計入筆數，但不會變更。"
+    },
+    "mod:pireel-correct-all:howTo": {
+      "h": "3d15e5aafb41",
+      "t": "開啟逐字稿工具列中的放大鏡，輸入原始文字與修正文字，若須區分大小寫請選取 Aa。選擇 Replace all 更新符合的字幕。"
+    },
+    "mod:musescore-find-parallels:intro": {
+      "h": "8200b5c34f68",
+      "t": "**找出可能的平行五度和八度**，不會在樂譜中為音符上色。"
+    },
+    "mod:musescore-find-parallels:points.0": {
+      "h": "3f3077a226ff",
+      "t": "在樂譜中逐一查看標示的音符組合，判斷哪些樂段需要再檢查。"
+    },
+    "mod:musescore-find-parallels:points.1": {
+      "h": "7d69031207e0",
+      "t": "這項檢查會比較兩個單音聲部中同時開始的音符。若未選取聲部，則會使用前兩個譜表。"
+    },
+    "mod:musescore-find-parallels:howTo": {
+      "h": "1b8b814c281b",
+      "t": "在 Store 的 MuseScore Studio 個人檔案中，選取兩個聲部，然後選擇 Plugins → Find parallels。使用 Previous 和 Next 在符合項目間移動。"
+    },
+    "mod:musescore-check-page-turns:intro": {
+      "h": "689e0a49d808",
+      "t": "找出**換頁時留給演奏者時間太短的地方**。"
+    },
+    "mod:musescore-check-page-turns:points.0": {
+      "h": "540949e763a5",
+      "t": "您可以選擇需要多少拍的休止，並跳到樂譜中不方便換頁的位置。"
+    },
+    "mod:musescore-check-page-turns:points.1": {
+      "h": "85f8ef09de14",
+      "t": "檢查時會加總換頁處兩側的休止拍數。若音符以連結線跨越換頁處，就沒有空出的拍數。"
+    },
+    "mod:musescore-check-page-turns:howTo": {
+      "h": "9e2f5768955d",
+      "t": "在 Store 的 MuseScore Studio 個人檔案中，開啟分譜並選擇 Plugins → Check page turns。設定 Minimum rest for the player。"
+    },
+    "mod:audacity-detect-plosives:intro": {
+      "h": "bf8f572603bb",
+      "t": "標記人聲錄音中的爆破音和低沉撞擊聲，**方便您在發生的位置逐一修正**。"
+    },
+    "mod:audacity-detect-plosives:points.0": {
+      "h": "2986a534f17b",
+      "t": "標記會放在獨立的標籤軌上，不會改動你的音訊。可設定爆破音要多強才會標記，以及相鄰爆音間隔多近時要合併。"
+    },
+    "mod:audacity-detect-plosives:points.1": {
+      "h": "5a9272b17189",
+      "t": "請覆核結果，因為低頻隆隆聲和低沉嗓音也可能觸發偵測。"
+    },
+    "mod:audacity-detect-plosives:howTo": {
+      "h": "7d60e580ce06",
+      "t": "選取人聲片段，在 Analyze → Nyquist 下開啟模組子選單並選擇 Detect plosives。在 Audacity 中執行 Undo 可移除標籤軌。"
+    },
+    "mod:audacity-tame-sibilance:intro": {
+      "h": "c1891d8ec709",
+      "t": "柔化人聲中刺耳的 S 和 SH 音，**不會讓整體音量變小**。"
+    },
+    "mod:audacity-tame-sibilance:points.0": {
+      "h": "15b704e5df89",
+      "t": "選擇高頻衰減的起點、刺耳齒音達到多大音量時介入，以及要柔化多少。"
+    },
+    "mod:audacity-tame-sibilance:points.1": {
+      "h": "51252167e133",
+      "t": "將衰減設為零即可略過處理，在 Audacity 中執行 Undo 可還原原始音訊。"
+    },
+    "mod:audacity-tame-sibilance:howTo": {
+      "h": "f51840caaffd",
+      "t": "選取人聲片段，在 Effect → Nyquist 下開啟模組子選單，選擇 Tame sibilance 並點選 Apply。"
+    },
+    "mod:chrome-devtools-quick-ports:intro": {
+      "h": "b7dcf49888b8",
+      "t": "**點一下就填入本機伺服器位址**，不必記住連接埠號。"
+    },
+    "mod:chrome-devtools-quick-ports:howTo": {
+      "h": "a151b311d5c3",
+      "t": "在 Local page URL 下選擇預設集，確認連接埠後選擇 Open DevTools。"
+    },
+    "mod:chrome-devtools-quick-ports:points.0": {
+      "h": "332358932bd7",
+      "t": "可為 Vite、Next.js、Astro 或 Storybook 選擇預設集。"
+    },
+    "mod:chrome-devtools-quick-ports:points.1": {
+      "h": "0266b80adc43",
+      "t": "連線前可以編輯位址。預設集不會掃描正在執行的伺服器。"
+    },
+    "mod:storybook-story-jump:intro": {
+      "h": "f673109ff793",
+      "t": "從本機 Storybook 頂端列開啟**元件的另一個範例**。"
+    },
+    "mod:storybook-story-jump:howTo": {
+      "h": "aa6c31e310c8",
+      "t": "連線至本機 Storybook，並從 Jump to story 中選擇一個範例。"
+    },
+    "mod:storybook-story-jump:points.0": {
+      "h": "52dedf13f04b",
+      "t": "每個項目都會將標題與 story 名稱配對顯示，方便區分不同範例。"
+    },
+    "mod:storybook-story-jump:points.1": {
+      "h": "020ccf17bc54",
+      "t": "此選單會顯示目前開啟的 story，且僅在 Storybook 提供清單時出現。"
+    },
+    "mod:codeedit-review-changes:intro": {
+      "h": "704e08637d59",
+      "t": "逐步瀏覽 Git 專案，並**略過已經審查過的變更**。"
+    },
+    "mod:codeedit-review-changes:howTo": {
+      "h": "09804c3ea0ac",
+      "t": "在 Store 版本的 CodeEdit 處於使用狀態時，從選單列開啟 Review changes 並選擇一個 Git 專案。邊審查邊標記每項變更，再選擇 Next Unreviewed 繼續。"
+    },
+    "mod:codeedit-review-changes:points.0": {
+      "h": "e3e304643635",
+      "t": "你的標記會隨專案儲存在 Store 設定檔中。編輯已標記的區段會清除該標記。"
+    },
+    "mod:codeedit-review-changes:points.1": {
+      "h": "bc0c4bf3e5cf",
+      "t": "你的 Mac 需要安裝 Git 命令列工具。"
+    },
+    "mod:figcraft-agent-mentions:points.1": {
+      "h": "b6eab156fe38",
+      "t": "回覆會出現在同一個註解討論串中。"
+    },
+    "mod:zen-tab-cleanup:points.2": {
+      "h": "1368731fb0f3",
+      "t": "還原時會在新分頁中開啟已儲存的網址，封存前請先完成未儲存的表單。"
+    },
+    "mod:mail-compose-dock:points.1": {
+      "h": "4c4617b617ac",
+      "t": "開啟的草稿會以分頁形式顯示在撰寫視窗的標題列中。"
+    },
+    "mod:helio-arpeggio-patterns:points.1": {
+      "h": "23fa81a69e7d",
+      "t": "如果你在 Helio 中已有自訂琶音器，請關閉此模組以繼續使用。"
+    },
+    "mod:helio-custom-scale:points.1": {
+      "h": "21bfb7088bfc",
+      "t": "如果你在 Helio 中已有自訂音階，請關閉此模組以繼續使用。"
+    },
+    "mod:syncthing-test-ignores:points.1": {
+      "h": "c8f0becfe8ec",
+      "t": "測試器無法讀取的規則（例如 #include 和 #escape 行）會回傳 Unknown，而不會自行猜測。"
+    },
+    "mod:memos-carry-unfinished:points.1": {
+      "h": "69bc12b810a2",
+      "t": "已完成任務底下未勾選的子任務也會一併延續並上移層級，不會隨母任務遺漏。"
+    },
+    "mod:memos-split-headings:points.1": {
+      "h": "2ed576757c09",
+      "t": "每則新備忘錄都是私人的並連結回原文，方便你一次開啟一個標題檢視，不必來回捲動。"
+    },
+    "mod:cadcraft-group-circles:points.2": {
+      "h": "7ff723040ba7",
+      "t": "計算不會修改您的繪圖。"
+    },
+    "mod:openpencil-stress-test-text:points.3": {
+      "h": "315509befb0f",
+      "t": "按 Escape 或再次執行指令即可關閉複本。編輯設計或切換頁面也會將其清除。"
+    },
+    "mod:vscode-peel-stack:points.3": {
+      "h": "49e6b25efc15",
+      "t": "如果 GitHub 下載逾時，你可以重新開啟上一次完整的堆疊，同時會顯示通知提醒變更可能已過時。"
+    },
+    "mod:ghostty-tag-agent:points.3": {
+      "h": "612aefa3b117",
+      "t": "請先檢查每個建議指令，因為終端機文字可能造成誤導，而且一個指令仍可能損壞檔案。"
+    },
+    "mod:openslide-skip-slides:intro": {
+      "h": "7e3cdd0e540a",
+      "t": "進行精簡版簡報，同時**將多餘的投影片留在同一份簡報中**供下次使用。"
+    },
+    "mod:openslide-skip-slides:howTo": {
+      "h": "0fe513f0f287",
+      "t": "在縮圖上按右鍵並選擇 Skip slide。選擇 Unskip slide 即可恢復。"
+    },
+    "mod:openslide-skip-slides:points.0": {
+      "h": "8a3eed470978",
+      "t": "變暗並加上斜線眼睛圖示的縮圖會顯示哪些投影片將被略過。"
+    },
+    "mod:openslide-skip-slides:points.1": {
+      "h": "bbb5ae92aa78",
+      "t": "你隨時能將投影片加回簡報，不必重新製作。"
+    },
+    "mod:hyperframes-copy-chapters:intro": {
+      "h": "dea87bf3f521",
+      "t": "確認清單後，從 Studio 現有的標記**為影片說明複製章節標題與時間戳記**。"
+    },
+    "mod:hyperframes-copy-chapters:howTo": {
+      "h": "d70c7906583b",
+      "t": "在時間軸尺規或影片下方的進度條按右鍵，選擇 Copy chapters。確認清單後，選擇 Copy 並貼到影片說明中。"
+    },
+    "mod:hyperframes-copy-chapters:points.0": {
+      "h": "4fa9b70f346c",
+      "t": "每一整秒內只會保留第一個章節，因此同一秒內快速剪接產生的章節會合併為單一列。"
+    },
+    "mod:hyperframes-copy-chapters:points.1": {
+      "h": "5c384da37ce7",
+      "t": "若無法存取剪貼簿，可改為手動選取並複製這些行。"
+    },
+    "mod:hyperframes-copy-chapters:points.2": {
+      "h": "21389134a7d8",
+      "t": "移動剪接點後可重新開啟清單查看新的時間，不必自己計算。"
+    },
+    "mod:last-project:intro": {
+      "h": "7634c3d44c61",
+      "t": "按 ⌘N **在你剛才使用的專案中開始新聊天**，不必先選擇專案。"
+    },
+    "mod:last-project:howTo": {
+      "h": "cf07c3c38cbd",
+      "t": "按 ⌘N。"
+    },
+    "mod:last-project:points.0": {
+      "h": "d05873fba86e",
+      "t": "在你目前工作的專案中，按 ⌘N 就會直接在該專案開始聊天。"
+    },
+    "mod:last-project:points.1": {
+      "h": "a02ef23fe75b",
+      "t": "在 T3 Code 的其他位置，按 ⌘N 會在你上一個專案中開啟聊天。"
+    },
+    "mod:last-project:points.2": {
+      "h": "444999ff6a3e",
+      "t": "如果還沒有可用專案，會在聊天開始前先請你選擇一個。"
+    },
+    "mod:comfyui-trace-inputs:intro": {
+      "h": "e2bb1c009893",
+      "t": "在密集的工作流程中，不必手動逐條追蹤連線，就能**看出哪些步驟將資料輸入到某個節點**。"
+    },
+    "mod:comfyui-trace-inputs:howTo": {
+      "h": "b7fd3115e67e",
+      "t": "在節點上按右鍵即可選取所有為它提供輸入的項目。按 Esc 清除選取。"
+    },
+    "mod:comfyui-trace-inputs:points.0": {
+      "h": "93e3ae2ca9ae",
+      "t": "該節點以及一路回溯至起點的所有上游步驟會一次全部選取，方便你就地檢查整條鏈路。"
+    },
+    "mod:wordcraft-find-repeats:intro": {
+      "h": "06d71f7730a1",
+      "t": "合併草稿時，**找出重複出現多次的段落**。"
+    },
+    "mod:wordcraft-find-repeats:howTo": {
+      "h": "bebf8d5171b4",
+      "t": "選擇 Review → Find repeats。使用 Previous 和 Next 比較符合項目，再按 Esc 返回原本的選取範圍。"
+    },
+    "mod:wordcraft-find-repeats:points.0": {
+      "h": "bf8a2f98f470",
+      "t": "WordCraft 會檢查文件本文（包含表格），忽略多餘空白，並略過空白段落與內嵌物件。"
+    },
+    "mod:wordcraft-find-repeats:points.1": {
+      "h": "cdf7b4bad8a1",
+      "t": "選取一筆符合項目即可在上下文中反白顯示。由你決定要保留哪些複本。"
+    },
+    "mod:wordcraft-find-repeats:points.2": {
+      "h": "cbaf7d335f75",
+      "t": "這項檢查不會進行任何修改。修訂文件後可再次執行。"
+    },
+    "mod:brave-ask-my-tabs:intro": {
+      "h": "26086c234eb9",
+      "t": "**針對多個分頁提出一個問題。** Brave 會將相關文字與連結彙總成一則訊息，您可以在分享前編輯。"
+    },
+    "mod:brave-ask-my-tabs:points.0": {
+      "h": "bd8f40312ef3",
+      "t": "只會讀取您選取的分頁。每段摘錄都會附上頁面標題與連結。"
+    },
+    "mod:brave-ask-my-tabs:points.1": {
+      "h": "14bcab96a7e4",
+      "t": "如果頁面已變更或無法讀取，訊息會列出略過的分頁並說明原因。"
+    },
+    "mod:brave-ask-my-tabs:howTo": {
+      "h": "36e78415124c",
+      "t": "選擇 Compare selected tabs，挑選頁面並輸入您的問題。選擇 Edit message，在將文字複製到聊天室前先檢視內容。"
+    },
+    "mod:svgedit-merge-shades:intro": {
+      "h": "0e909f8b8a7e",
+      "t": "**將幾乎相同的填色合併為一種顏色。** SVG-Edit 會將相似的純色分組，讓您不必逐一選取形狀，即可簡化調色盤。"
+    },
+    "mod:svgedit-merge-shades:points.0": {
+      "h": "1bf6504b3870",
+      "t": "預覽可讓您保留刻意留下的差異，例如按鈕滑鼠停留狀態的較深色調。"
+    },
+    "mod:svgedit-merge-shades:points.1": {
+      "h": "9abf737128b1",
+      "t": "Escape 可取消預覽。合併後，一次 Undo 即可還原所有原始色調。"
+    },
+    "mod:svgedit-merge-shades:howTo": {
+      "h": "0528567dc3ca",
+      "t": "從 SVG-Edit 選單中選擇 Merge shades。取消選取您希望保持獨立的分組，然後選擇 Merge。"
+    }
+  }
+}

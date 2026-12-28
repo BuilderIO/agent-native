@@ -1,0 +1,560 @@
+{
+  "units": {
+    "rev:memos:title": {
+      "h": "67b11302c2ba",
+      "t": "Memos レビュー：プライベートなフィードは2027年にApple Notesの代わりになる？"
+    },
+    "rev:memos:edition": {
+      "h": "036707e39ca5",
+      "t": "2026年12月に確認済み · ご自身で管理するコンピューターまたはサーバー上のブラウザーで動作します"
+    },
+    "rev:memos:choice": {
+      "h": "da1caefda86b",
+      "t": "素早くメモを取れる無料のAppleメモ代替アプリ"
+    },
+    "rev:memos:reason": {
+      "h": "37cb42b5b09f",
+      "t": "チェックリストや写真、複数のタグを使って短いメモを書き、自分で管理するマシンに保存できます。"
+    },
+    "rev:memos:headline": {
+      "h": "9000129383c1",
+      "t": "Apple Notesと比べて、Memosの使い心地は？"
+    },
+    "rev:memos:body": {
+      "h": "274a8e317239",
+      "t": "**Apple Notesではタグを引き続き使えますが、フォルダは選べません。** #dinner と #vegetarian のタグを付けたレシピは、同じ一覧の両方の見出しに表示されます。"
+    },
+    "rev:memos:result": {
+      "h": "7167c002648e",
+      "t": "Memosでは、タグがひとつのメモフィードと並んでサイドバーに表示されます。"
+    },
+    "rev:memos:snag": {
+      "h": "f3d8d8c5eba7",
+      "t": "仕事とプライベートをフォルダで分けているなら、タグでメモを探す方法が合うか考えてみてください。"
+    },
+    "rev:memos:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:memos:tradeoff": {
+      "h": "02f753e703dc",
+      "t": "**紙や手書きには Apple Notes のほうが適しています。** ページをスキャンして、ノートに直接書き込めます。Memos のドキュメントには、内蔵スキャナーの記載が見当たりませんでした。\n\nMemos では写真を添付してその上に描いたり、別のスケッチを作成したりできます。描画ツールは試していません。"
+    },
+    "rev:memos:takeaway": {
+      "h": "6f88293b0e63",
+      "t": "**自分で管理するパソコンで、タグを使って短いメモを整理したいなら、Memosに切り替えましょう。** 家族とリストを共有したり、紙の書類をスキャンしたり、手書きしたり、設定なしですぐiPhoneでメモを使いたい場合は、Apple Notesを使い続けましょう。"
+    },
+    "rev:memos:feedback": {
+      "h": "d37e2b8fa890",
+      "t": "Memosの公開バグ報告一覧は、不具合が起きたときに利用されるため、評価の対象外です。"
+    },
+    "rev:memos:desc": {
+      "h": "f6892e20d0ae",
+      "t": "Memosは、チェックリストや表、タグを使って短いメモを投稿できるプライベートなフィードです。自分で管理するパソコンやサーバーで使えます。Apple Notesから移行する方法をご紹介します。"
+    },
+    "rev:memos:v.intro": {
+      "h": "329b036d5b8e",
+      "t": "自分でノートのフィードを運用するなら、**すべてのノートをいつでも使えるようにし、バックアップを保つこと**も自分の責任です。Apple Notesのアーカイブは自動では取り込めず、共有チェックリストの動作も異なります。"
+    },
+    "rev:memos:v.good[0]": {
+      "h": "c133f401f7c1",
+      "t": "**レシピと買い物リストを一緒にまとめられます。** ひとつのメモにチェックリストや表、写真を入れられます。"
+    },
+    "rev:memos:v.good[1]": {
+      "h": "8978804ff17d",
+      "t": "**タグで検索を絞り込めます。** レシピに #dinner を付けて、そのタグ内で食材を検索できます。"
+    },
+    "rev:memos:v.good[2]": {
+      "h": "af6ecdf3ef33",
+      "t": "**メモを期間限定で共有できます。** 1日、1週間、1か月後に無効になるリンクを作れます。メモを誰かに見せるには便利ですが、一緒に編集する用途には向きません。"
+    },
+    "rev:memos:v.good[3]": {
+      "h": "1b8453933564",
+      "t": "**Memos以外でもファイルを読めます。** エクスポートすると、メモはMarkdownファイル、添付ファイルは別々に保存されます。"
+    },
+    "rev:memos:v.bad[0]": {
+      "h": "b0bc4fe76650",
+      "t": "**家族で使うリストはApple Notesに残しましょう。** Memosのユーザーから、チェックリストを共有した相手が項目にチェックを付けられなかったという報告がありました。"
+    },
+    "rev:memos:v.bad[1]": {
+      "h": "6be491507c0b",
+      "t": "**信頼できるサーバーを選びましょう。** 非公開に設定したメモもサーバーの運営者には読めます。自分で運用する場合は、アップデートとバックアップの管理が必要です。"
+    },
+    "rev:memos:v.bad[2]": {
+      "h": "e2ba5e96b6cc",
+      "t": "**Apple Notes のアーカイブを取り込む方法はない。** Memos のインポートページは独自の ZIP バックアップを想定しており、私たちの Apple Notes の Markdown ファイルを拒否した。"
+    },
+    "rev:memos:perf": {
+      "h": "0173b7be2816",
+      "t": "**Apple Notes は約176,000語のノートを0.14秒で開きました。** Memos は0.79秒、AFFiNE は18.3秒でした。貼り付けと保存は Memos が最速で、AFFiNE が数分遅れて最遅でした。1つの単語の検索は Apple Notes と Memos では速く、AFFiNE では遅めでした。短いノートでは差はもっと小さいと感じるかもしれません。"
+    },
+    "rev:memos:method[0][0]": {
+      "h": "005524f72f14",
+      "t": "検索結果のハイライトはAgent-Nativeからのものです。Linuxでは、Apple Notesから公開したMarkdownノート10件すべてがMemosに読み込めませんでした。インポーターがMemosのZIPファイルを想定しているためです。"
+    },
+    "rev:memos:method[1][0]": {
+      "h": "ff4365ad3c3d",
+      "t": "Mac で Apple Notes のアップデートを2件確認しましたが、残りの5か月で Notes が変わったかどうかは分かりませんでした。"
+    },
+    "rev:memos:method[2][0]": {
+      "h": "4ffd84393340",
+      "t": "Memos 26.11.3 について、ドキュメント、公開されているコード、ユーザーからの報告を確認しました。Apple Notes へのファイルの読み込みを試し、Mac でチェックリストのサンプルを作成しました。また、"
+    },
+    "rev:memos:method[2][1]": {
+      "h": "6446d3df08f0",
+      "t": "AppleのApp StoreにあるNotesの説明"
+    },
+    "rev:memos:method[2][2]": {
+      "h": "52777ad6bb10",
+      "t": "と、Macでの読み込みと書き出しに関するガイドも確認しました。"
+    },
+    "rev:memos:compat.heading": {
+      "h": "e96916649370",
+      "t": "Apple NotesをMemosに取り込めますか？"
+    },
+    "rev:memos:compat.body": {
+      "h": "ca7a4f695e05",
+      "t": "**Agent-Native版は設定不要です**が、メモは1台のMacに保存されます。書き出しボタンが動作しない場合があります。\n\n書き出しを開始したというメッセージが表示されても、頼りにする前にダウンロードフォルダにZIPファイルがあるか確認してください。ノートのテキストは「Copy Content」でもコピーできますが、写真やその他のファイルは別に保存してください。"
+    },
+    "rev:memos:compat.evidence": {
+      "h": "c20261424398",
+      "t": "Memosでインポート・エクスポートできるもの"
+    },
+    "rev:memos:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "取り込むもの"
+    },
+    "rev:memos:compat.table.takeaway": {
+      "h": "37361dcebee2",
+      "t": "**Apple Notes のアーカイブは Apple Notes のままである。** Memos が受け入れるのは独自の ZIP バックアップである。"
+    },
+    "rev:memos:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:memos:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "できること"
+    },
+    "rev:memos:compat.table.row[0].c[0]": {
+      "h": "0bc1bb157c03",
+      "t": "開けません"
+    },
+    "rev:memos:compat.table.row[0].c[1]": {
+      "h": "a60323480796",
+      "t": "**テキストをノートごとに貼り付けます。** インポーターは Memos の ZIP ファイルを想定しているため、Linux では Apple Notes の Markdown ファイル10個すべてが読み込めませんでした。"
+    },
+    "rev:memos:compat.table.row[1].c[0]": {
+      "h": "ead77453ad19",
+      "t": "Markdownと添付ファイル"
+    },
+    "rev:memos:compat.table.row[1].c[1]": {
+      "h": "ef9e29657aed",
+      "t": "エクスポート形式では、メモはMarkdownファイルとして、添付ファイルは別々に保存されます。アカウントと設定は含まれないため、更新の前に**データベースと添付ファイルをバックアップしてください**。"
+    },
+    "rev:memos:story:find-a-note.heading": {
+      "h": "a85ed7dfc746",
+      "t": "古いメモをすぐに見つけられますか？"
+    },
+    "rev:memos:story:find-a-note.b[0].t[0]": {
+      "h": "eb008dbd7ea2",
+      "t": "**単語やタグで見つかることがよくあります。** 検索結果では一致する単語がハイライトされるため、似たメモを一つずつ開かずに見分けられます。"
+    },
+    "rev:memos:story:find-a-note.b[1].img[0].alt": {
+      "h": "27c398a9584c",
+      "t": "Agent-Native内で「notebook」を検索したMemosの画面。文房具店に関する一致したメモでは検索語が強調表示され、サイドバーにはタグが表示されています"
+    },
+    "rev:memos:story:find-a-note.b[2].t[0]": {
+      "h": "84f0c973eb7e",
+      "t": "たまに見返す短いメモがいくつかあるなら、フィード形式が便利です。同じ長い文書を何度も編集するなら、Apple Notesのフォルダを使うと戻りやすくなります。"
+    },
+    "rev:memos:story:organize-by-tag.heading": {
+      "h": "b993a83a1341",
+      "t": "Memosでメモを整理しやすいですか？"
+    },
+    "rev:memos:story:organize-by-tag.b[0].t[0]": {
+      "h": "a04a99e22370",
+      "t": "**ひとつのメモを複数の場所に分類したいとき、Memosは便利です。** 庭のチェックリストを、プロジェクトと季節の両方に表示できます。更新するリストはひとつだけです。"
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[0].alt": {
+      "h": "319c4f6d6fad",
+      "t": "Memosの画面。Balcony garden, first jobs というメモに3項目のチェックリストがあり、サイドバーに garden と spring のタグが表示されています"
+    },
+    "rev:memos:story:organize-by-tag.b[1].img[1].alt": {
+      "h": "4e29782be202",
+      "t": "Apple Notesの画面。#coast と #packing が選択され、Friday at the shore と Saturday picnic の2件のメモが表示されています"
+    },
+    "rev:memos:story:organize-by-tag.b[2].t[0]": {
+      "h": "0a79c2587abf",
+      "t": "Apple Notesでも複数のタグで検索を絞り込めます。仕事用と自宅用に別々のフォルダも必要なら、Apple Notesならどちらも使えます。"
+    },
+    "rev:memos:story:look-after-memos.heading": {
+      "h": "4760bfd1f298",
+      "t": "Memosの運用にはどれくらい手間がかかりますか？"
+    },
+    "rev:memos:story:look-after-memos.b[0].t[0]": {
+      "h": "5ee07391f292",
+      "t": "**Memosを自分で運用する場合、サーバーが稼働している間だけスマートフォンからメモにアクセスできます。** 自分のパソコンをサーバーとして使えます。"
+    },
+    "rev:memos:story:look-after-memos.b[1].t[0]": {
+      "h": "71e3494c7540",
+      "t": "**アップデートの前に、データベースと添付ファイルをバックアップしてください。** 通常の書き出しではアカウントと設定が含まれません。"
+    },
+    "rev:memos:story:look-after-memos.b[2].t[0]": {
+      "h": "8ad4993f8605",
+      "t": "必須バージョンを取り逃がしたため Memos を開けなくなったユーザーがいる。"
+    },
+    "rev:memos:story:look-after-memos.b[3].t[0]": {
+      "h": "49c1077798a8",
+      "t": "Agent-Native 版ではセットアップを回避できるが、ノートは1台の Mac にとどまる。エクスポートが届かないことがある。"
+    },
+    "rev:memos:story:share-a-list.heading": {
+      "h": "894d1120b76a",
+      "t": "家族で使うチェックリストにMemosを使えますか？"
+    },
+    "rev:memos:story:share-a-list.b[0].t[0]": {
+      "h": "f123df76aea9",
+      "t": "**家族で共有する荷造りリストはApple Notesに残しましょう。** Memosは自分の用事を管理するには十分ですが、家族で使うなら、誰かがすでに荷造りしたものを確認できる必要があります。"
+    },
+    "rev:memos:qa[0][0]": {
+      "h": "e5003c81a339",
+      "t": "Memosは無料ですか？"
+    },
+    "rev:memos:qa[0][1]": {
+      "h": "943afb62d017",
+      "t": "**はい、すべて無料です。** サーバーを借りる場合にのみ費用がかかります。"
+    },
+    "rev:memos:qa[0][2]": {
+      "h": "7950fcf0a7d4",
+      "t": "Memosの料金"
+    },
+    "rev:memos:qa[1][0]": {
+      "h": "07a4d39e6364",
+      "t": "Memosはスマートフォンで使えますか？"
+    },
+    "rev:memos:qa[1][1]": {
+      "h": "5f9ad18d4bbc",
+      "t": "**サーバーに接続できれば、スマートフォンのブラウザで使えます。** パソコンの電源が切れていると、ブラウザからノートにアクセスできませんが、Moe Memosなどのサードパーティ製アプリならオフラインで使えます。"
+    },
+    "rev:memos:qa[1][2]": {
+      "h": "70b6e727aea9",
+      "t": "他の人が作ったスマートフォンアプリ、Moe Memos"
+    },
+    "rev:memos:qa[2][0]": {
+      "h": "57a49879a36d",
+      "t": "Memosを使うにはサーバーが必要ですか？"
+    },
+    "rev:memos:qa[2][1]": {
+      "h": "c361c40abe77",
+      "t": "**自分のパソコンでMemosを動かせます。** Dockerでインストールするか、プログラムを自分で起動してください。\n\nGetからインストールできるバージョンは設定不要ですが、メモは1台のMacに保存されます。ZIPファイルが保存されないことがあるため、書き出し後に「ダウンロード」を確認してください。"
+    },
+    "rev:memos:qa[2][2]": {
+      "h": "4432453aa03f",
+      "t": "アプリと Mod の Memos"
+    },
+    "rev:memos:qa[3][0]": {
+      "h": "ce262b37b0d7",
+      "t": "Memos のアップデートはスムーズに進みますか？"
+    },
+    "rev:memos:qa[3][1]": {
+      "h": "f946a6ef8ab9",
+      "t": "**必須リリースをスキップしたため、Memos を開けなくなった人がいる。**\n\n更新前にデータベースと添付ファイルをバックアップする。エクスポートだけではアカウントと設定は含まれない。"
+    },
+    "rev:memos:qa[3][2]": {
+      "h": "e9f3f4d9597e",
+      "t": "Memos のアップグレードガイド"
+    },
+    "rev:memos:qa[4][0]": {
+      "h": "a60def7e302e",
+      "t": "Memos で紙をスキャンしたり、手書きしたりできますか？"
+    },
+    "rev:memos:qa[4][1]": {
+      "h": "2b91951769aa",
+      "t": "**ノートに直接スキャンした画像や手書き文字を追加するなら、Apple Notesがおすすめです。** Memosでは写真を添付して書き込んだり、別のスケッチを描いたりできますが、描画ツールはまだ試していません。"
+    },
+    "rev:memos:qa[4][2]": {
+      "h": "cb356457f310",
+      "t": "Memos の描画と添付ファイル"
+    },
+    "rev:memos:note:shared-list": {
+      "h": "a8913a691665",
+      "t": "Memos のユーザーから、チェックリストを共有した相手が項目にチェックを付けられなかったという報告がありました。"
+    },
+    "rev:memos:note:scan": {
+      "h": "7c466d656472",
+      "t": "Apple Notes では iPhone または iPad でスキャンできます。Memos では写真を追加できます。"
+    },
+    "rev:memos:note:lock-note": {
+      "h": "0befad650a96",
+      "t": "Memos サーバーの管理者は、サーバー上の非公開メモを読むことができます。"
+    },
+    "rev:memos:note:handwriting": {
+      "h": "8fe8b41899ca",
+      "t": "Memos ではメモ自体ではなく、別のスケッチや画像の上に描画します。まだ試していません。"
+    },
+    "rev:memos:note:import-folder": {
+      "h": "5756fdf9e208",
+      "t": "Apple Notes では Markdown ファイルが入ったフォルダを読み込めます。Memos のインポーターは独自のバックアップ形式に対応しています。"
+    },
+    "rev:memos:note:save-all": {
+      "h": "dbdc06133ed5",
+      "t": "Apple のドキュメントには、ノートを1つずつ書き出す方法が記載されています。Memos の書き出しでは、ノートが Markdown ファイルとして保存され、添付ファイルは別のファイルになります。"
+    },
+    "rev:memos:note:record-audio": {
+      "h": "c3970f9a0c51",
+      "t": "Apple Notes では、話した内容も書き起こせます。Memos でも管理者が AI サービスに接続すれば利用できます。"
+    },
+    "orig:apple-notes:plans": {
+      "h": "f69c7ee15bef",
+      "t": "Apple Notesは、すべてのMac、iPhone、iPadで無料で使えます。**iCloudの追加ストレージは有料です。** 2026年12月確認。"
+    },
+    "orig:apple-notes:guideLink": {
+      "h": "bcbeb5dd1d39",
+      "t": "Apple Notes の代替アプリを見る"
+    },
+    "orig:apple-notes:slides[0].alt": {
+      "h": "cb6c18b819ae",
+      "t": "Mac の Apple Notes に、2項目にチェックが付いたチェックリストと灯台の写真が表示されています"
+    },
+    "orig:apple-notes:slides[1].alt": {
+      "h": "4e29782be202",
+      "t": "「#coast」と「#packing」を選択し、「Friday at the shore」と「Saturday picnic」の2件の一致するメモが表示された Apple Notes"
+    },
+    "orig:apple-notes:perf.summary": {
+      "h": "c3336ca8e274",
+      "t": "**Apple Notesは約176,000語のメモを0.14秒で開きました。** Memosは0.79秒、AFFiNEは18.3秒でした。テキストの貼り付けはMemosが最速で、Saveを押す前までに0.40秒かかりました。Apple Notesは1.17秒、AFFiNEは4分51秒でした。単語の検索には、Chromeの検索機能を使ったMemosで0.13秒、Apple Notesで0.19秒、AFFiNEで1.86秒かかりました。短いメモなら、差はもっと小さく感じられるでしょう。"
+    },
+    "orig:apple-notes:perf.scope": {
+      "h": "be5f17cabe97",
+      "t": "約176,000語のメモ1件あたりの中央値、各アプリで3回実施 · 2026年12月26日"
+    },
+    "orig:apple-notes:perf.method": {
+      "h": "8c92ac1b9f62",
+      "t": "2026年12月26日、同じMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）でApple Notes 4.13、AFFiNE 0.27.4、Memos 26.11.3の時間を計測しました。各アプリには、約176,000語の同じ架空のMarkdownガイドを使いました。各作業を3回実施し、アプリの実行順を入れ替えて、中央値を採用しました。最速のアプリとの差が最初の0.1秒以内なら、減点しません。写真は続けて撮影しました。写真の時間差の中央値は、Apple Notesが19ミリ秒、AFFiNEが22ミリ秒、Memosが28ミリ秒でした。"
+    },
+    "orig:apple-notes:perf.limits": {
+      "h": "74854dbcfc59",
+      "t": "空のメモに貼り付け、最後の行が表示されるまで待ちました。Apple NotesではMarkdownの記号がテキストのまま残りました。AFFiNEではテキストが書式付きのブロックに変わりました。Memosでは、Saveをクリックする前にエディター上でリストとチェックボックスが表示されました。保存は計測時間に含めていません。保存したメモを開くときは、一覧でクリックして、最初の画面のテキストが表示されるまで待ちました。検索では、最後の行に一度だけ出てくる単語を入力しました。時間を計らない事前試行の後、該当行の表示と検索結果の一致が確認できるまで待つ方法に決めました。正しい画面が表示されて0.2秒間動かなくなった時点で撮影し、その待ち時間は計測から除外しました。Apple NotesはメモをMacに保存しました。Memosは同じMac上のChrome 159.0.8154.113で動作させました。今回の933 KiBのガイドが収まるよう、管理者がメモあたりの上限を8から1,024 KiBに引き上げました。Memosにはメモ内検索がないため、Chromeの検索機能を使いました。AFFiNEは接続を拒否するプロキシ経由でオフライン動作させました。計測終了後、オフラインのまま終了すると毎回クラッシュしました。保存した各ガイドを開き直し、最初と最後の行を確認しました。作業が失われた形跡はありませんでした。"
+    },
+    "orig:apple-notes:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "gr:reviews/memos:Apple Notes:Compatibility.s": {
+      "h": "888cba28dacd",
+      "t": "今回の評価では、AFFiNE を経由してメモがどのように取り込まれ、戻されるかを確認したため、Apple Notes は採点していません。"
+    },
+    "gr:reviews/memos:Apple Notes:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評価"
+    },
+    "gr:reviews/memos:Apple Notes:Features.s": {
+      "h": "d5db78109041",
+      "t": "公平に評価するのに十分な機能を確認できませんでした。"
+    },
+    "gr:reviews/memos:Apple Notes:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "gr:reviews/memos:Apple Notes:Overall.s": {
+      "h": "2dc0263dfce2",
+      "t": "Apple Notes の総合評価を付けるには、機能の確認とエクスポートしたメモのテストが十分にできませんでした。"
+    },
+    "gr:reviews/memos:Apple Notes:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "まだテストできません"
+    },
+    "rev:memos:story:capture-and-platforms.heading": {
+      "h": "9c9c592614d2",
+      "t": "同じノートを携帯とコンピューターで開けますか？"
+    },
+    "rev:memos:story:capture-and-platforms.b[0].t[0]": {
+      "h": "c6f4f593ba35",
+      "t": "**Agent-Native 版ではノートが 1 台の Mac に保持されます。** 自分の Memos サーバーを実行している場合は、そのサーバーにアクセスできる携帯やコンピューターのブラウザーでノートを開けます。"
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[0]": {
+      "h": "40fb8e7902c5",
+      "t": "スクリーンショットを貼り付けたり、音声を録音したり（管理者がAIサービスを接続している場合は文字起こしもできます）、公開リンクでノートを共有したりできます。セルフホスト版のMemosと"
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[1]": {
+      "h": "13afb0f8a715",
+      "t": "Moe Memos"
+    },
+    "rev:memos:story:capture-and-platforms.b[1].t[2]": {
+      "h": "68b1e15406e7",
+      "t": "を組み合わせてスマートフォンでオフライン利用するユーザーもいます。また、TailscaleやWireGuardなどのプライベートVPN経由でサーバーに接続することもできます。"
+    },
+    "rev:memos:story:capture-and-platforms.b[2].t[0]": {
+      "h": "74fcc1b36800",
+      "t": "Memos は編集を自動保存しないため、保存し忘れると変更を失うことがあります。1 つのフィードで何年分ものノートをスクロールするのも、遅く感じることがあります。"
+    },
+    "rev:memos:qa[5][0]": {
+      "h": "19bcc82cb1ad",
+      "t": "Memosに足りないツールを追加できますか？"
+    },
+    "rev:memos:qa[5][1]": {
+      "h": "91224dc7708d",
+      "t": "**Carry unfinishedとSplit headingsは、すぐに使えるModです。** Carry unfinishedは、ノート内の未完了タスクだけを新しいリンク付きメモにコピーします。Split headingsは、プレビューを表示してから、1つの長いノートをMarkdownの見出しごとにリンク付きメモへ分割します。"
+    },
+    "rev:memos:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "Modとは"
+    },
+    "rev:memos:rep:fb[0].love": {
+      "h": "7add24cebd5c",
+      "t": "**Apple NotesはiPhone、iPad、Mac間で同期でき、共有も簡単です。** あるユーザーは「デバイス間で完璧に使えた」と述べ、別のユーザーは共有が「ほかのツールと違ってとても簡単」と評価しています。"
+    },
+    "rev:memos:rep:fb[0].miss": {
+      "h": "d6e3a1d848e1",
+      "t": "**リストを同時に編集すると崩れることや、表の不具合があります。** あるユーザーは、2人が同時に編集すると共有の買い物リストが「ぐちゃぐちゃになる」と述べています。また、別のユーザーはデスクトップで表の行が消えていくと報告しています。"
+    },
+    "rev:memos:rep:fb[0].q[0].text": {
+      "h": "69e1fb16e09c",
+      "t": "Apple Notesとリマインダーで十分でしたし、デバイス間で完璧に使えました"
+    },
+    "rev:memos:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:memos:rep:fb[0].q[1].text": {
+      "h": "8f157c85934c",
+      "t": "最新バージョンのApple Notesは本当にいいし、共有もほかのツールと違ってとても簡単。しかも無料、やった！"
+    },
+    "rev:memos:rep:fb[0].q[1].source": {
+      "h": "19fd1a0513ed",
+      "t": "Bluesky、2023年4月"
+    },
+    "rev:memos:rep:fb[0].q[2].text": {
+      "h": "99e66d46e8c4",
+      "t": "妻と買い物リストなどを共有するのに使っています。妻も編集中に自分が何かを編集すると、内容がぐちゃぐちゃになります。"
+    },
+    "rev:memos:rep:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "rev:memos:rep:fb[0].q[3].text": {
+      "h": "5bab58661b09",
+      "t": "表を使うと、最後の数行がフェードアウトし始めます。これはすべてのノートで使われるすべての表で起こります。"
+    },
+    "rev:memos:rep:fb[0].q[3].source": {
+      "h": "b56190a7aca7",
+      "t": "Bluesky、2024年4月"
+    },
+    "rev:memos:rep:fb[1].love": {
+      "h": "caa959342571",
+      "t": "**Memosは時間を重視し、セルフホストでも軽快です。** あるユーザーは、時間を重要な機能として扱うノートアプリに初めて本格的に乗り換えたと述べ、別のユーザーは「ちょっとしたメモや考えを書き留めるのにすてき」と評価しています。"
+    },
+    "rev:memos:rep:fb[1].miss": {
+      "h": "ce942a93958b",
+      "t": "**共有チェックリスト、エクスポート、古いノートの検索には課題があります。** 共有チェックリストの項目にほかの人がチェックを付けられないという声や、エクスポート方法が分かりにくいという声があります。また、無限スクロールの中から古いノートを見つけにくいという意見もあります。"
+    },
+    "rev:memos:rep:fb[1].q[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "時間を重要な機能として扱っているように感じた、初めて本格的に使い込んだノートアプリです"
+    },
+    "rev:memos:rep:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "rev:memos:rep:fb[1].q[1].text": {
+      "h": "325f0ad65820",
+      "t": "これは個人用のTwitterみたいなもので、ちょっとしたメモや考えを書き留めるのにすてきです。"
+    },
+    "rev:memos:rep:fb[1].q[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky、2025年3月"
+    },
+    "rev:memos:rep:fb[1].q[2].text": {
+      "h": "1dce1eeaab02",
+      "t": "前回usememosを試したとき、ノートのエクスポート方法が分からず、少し不安になりました"
+    },
+    "rev:memos:rep:fb[1].q[2].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy、2025年8月"
+    },
+    "rev:memos:rep:fb[1].q[3].text": {
+      "h": "971c46bbedec",
+      "t": "最近、Memosの自分のインスタンスでは、共有したノートをほかのユーザーが編集できないことに気づきました。リストのチェックマークを付けることすらできません。"
+    },
+    "rev:memos:rep:fb[1].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "rev:memos:note:same-notes-everywhere": {
+      "h": "ff0f2b6476b3",
+      "t": "iCloudを有効にすると、Apple NotesはApple製デバイス間で自動的に同期されます。セルフホスト版のMemosはサーバーに接続できるブラウザから開けます。一方、Agent-Native版は1台のMacにノートを保存します。"
+    },
+    "rev:memos:note:format-text": {
+      "h": "b2783f07f8ea",
+      "t": "どちらも見出し、太字、リストに対応しています。Memosには書式設定ツールバーとショートカットがあり、Markdownも使えます。"
+    },
+    "hl:memos[0].text": {
+      "h": "2dddb04b6d00",
+      "t": "時間を第一級の機能にしているように見えるノートアプリに本格的に移行したのはこれが初めてです"
+    },
+    "hl:memos[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:memos[1].text": {
+      "h": "325f0ad65820",
+      "t": "これは個人的な Twitter のようなもので、素早いメモや考えに素晴らしいです。"
+    },
+    "hl:memos[1].source": {
+      "h": "74ecb215a6cf",
+      "t": "Bluesky、2025 年 3 月"
+    },
+    "hl:memos[2].text": {
+      "h": "534ba9b99d7f",
+      "t": "過去 6 か月間、自分の Tailnet 上で https://usememos.com/ をセルフホスティングしていて、問題なく素晴らしく動作しています"
+    },
+    "hl:memos[2].source": {
+      "h": "093ff09c5db1",
+      "t": "Lemmy、2026 年 9 月"
+    },
+    "hl:memos[3].text": {
+      "h": "1dce1eeaab02",
+      "t": "最後に usememos を試したとき、ノートのエクスポート方法がわからず、良くない印象を受けました"
+    },
+    "hl:memos[3].source": {
+      "h": "e37973a1dc15",
+      "t": "Lemmy、2025 年 8 月"
+    },
+    "hl:memos[4].text": {
+      "h": "971c46bbedec",
+      "t": "最近、自分の memos インスタンスの他のユーザーが私が共有したノートを編集できないことに気づきました。リストのチェックマークさえ付けられません"
+    },
+    "hl:memos[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:memos:story:share-a-list.b[1].img[0].alt": {
+      "h": "bd7d73fe481c",
+      "t": "架空の「Weekend camping pack list」チェックリストの上に「Share this memo」ダイアログが重なって表示されている Memos の画面。有効期限の選択肢として Never、1 day、7 days、30 days が表示され、「Create new link」ボタンがあります。"
+    },
+    "rev:memos:story:share-a-list.b[2].t[0]": {
+      "h": "ca8922e6de56",
+      "t": "Memosのユーザーから、チェックリストを共有した相手が項目にチェックを付けられなかったという報告がありました。家族がリストを読むだけなら、リンクでの共有が便利です。有効期限は1日、1週間、1か月後に設定できます。"
+    },
+    "rev:memos:story:share-a-list.clip.alt": {
+      "h": "cc6d879e5ae2",
+      "t": "Memos は架空の Weekend camping pack list チェックリストを表示し、Share と Manage share links を開いてから、リンクを作成せずにリンクの有効期限メニューで 7 days を選択しています"
+    },
+    "rev:memos:story:organize-by-tag.clip.alt": {
+      "h": "d4b805380569",
+      "t": "Tags サイドバー付き Memos の完全なタイムライン フィードで、#garden をクリックするとフィードが Balcony garden チェックリストのノート1件だけに絞り込まれ、#garden を再クリックするとすべてのノートが戻ります"
+    },
+    "rev:memos:story:find-a-note.clip.alt": {
+      "h": "c9f13d5311af",
+      "t": "架空のノート3件を表示する Memos フィードで、Search に notebook と入力すると notebook がハイライトされた一致する2件に絞り込まれ、フィルターを取り除くと3件すべてが戻ります"
+    },
+    "rev:memos:story:look-after-memos.clip.alt": {
+      "h": "1ed528be868a",
+      "t": "ループバック上の Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプからメモ詳細を開くとこの自身のサーバーで Edit、Write a comment、Share のアクションが表示され、Home でタイムラインに戻ります"
+    },
+    "rev:memos:story:capture-and-platforms.clip.alt": {
+      "h": "f607c64f4158",
+      "t": "ループバック上の Memos 26.11.3 で架空の Weekend camping pack list メモを表示し、そのタイムスタンプから詳細を開いて Share を展開するとリンクを作成せず Copy Link、Share as image、Manage share links が表示され、Home でタイムラインに戻ります"
+    }
+  }
+}

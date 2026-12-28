@@ -200,7 +200,7 @@ describe("SearchModal", () => {
     fireEvent.change(search, { target: { value: "Simple Sidebar" } });
     expect(
       screen.getByRole("link", { name: /Simple Sidebar/ }).getAttribute("href"),
-    ).toBe("/apps/?tab=mods&mod=simple-sidebar");
+    ).toBe("/apps/mods/simple-sidebar/");
 
     fireEvent.change(search, { target: { value: "Classic UI" } });
     expect(

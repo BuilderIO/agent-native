@@ -3,23 +3,23 @@ title: "用 AI 代理建立應用程式"
 description: "把一則提示詞交給 Claude、ChatGPT、Codex、Cursor 或其他 AI 代理，讓它為您建立並啟動一個新的 Agent-Native 應用程式。"
 ---
 
-# 用 AI 代理建立應用程式
+# 用 AI 代理建立應用程式 {#create-an-app-with-an-ai-agent}
 
 您可以請 AI 代理來建立您的 Agent-Native 應用程式。您只需貼上一則提示詞，代理就會執行設定指令，並在完成後向您展示一個正在執行的應用程式。
 
 如果您比較想自己輸入指令，請改為依照[開始使用](/docs/getting-started)操作。
 
-## 開始之前
+## 開始之前 {#before-you-start}
 
 - 一個能執行終端機指令的 AI 代理，例如 Claude Code、Codex 或 Cursor。只能聊天的代理，例如 ChatGPT 或網頁版 Claude，也能提供協助。請參閱[無法執行指令的代理](#chat-only-agents)。
-- [Node.js](https://nodejs.org) 22.22 或更新版本。
+- [Node.js](https://nodejs.org) 22.22 或更新版本。如果不確定是否已安裝，直接貼上提示詞即可。代理會先檢查。
 - 一個用來存放新應用程式的空資料夾。
 
-建立應用程式不需要 API 金鑰。只有當您希望應用程式內建的代理回答您時才需要。請參閱[連接 LLM](/docs/getting-started#connect-an-llm)。
+建立應用程式時不需要連線至 AI 模型。當您希望內建代理回答問題時，才需要連線。您可以登入 Builder.io，或新增 AI 供應商提供的金鑰。請參閱[連線至 LLM](/docs/getting-started#connect-an-llm)。
 
-## 貼上這則提示詞
+## 貼上這則提示詞 {#paste-this-prompt}
 
-在空資料夾中開啟您的代理，然後貼上下方的提示詞。把第一行的 `my-app` 改成您想要的名稱。只需要改這一處。
+在空資料夾中開啟代理，貼上下方的提示詞。將第一行的 `my-app` 改成應用程式名稱。名稱須以小寫字母開頭，只能包含小寫字母、數字和連字號，例如 `support-tracker`。只需改這一處。
 
 ```markdown
 在名為 my-app 的新資料夾中建立一個新的 Agent-Native 應用
@@ -34,26 +34,26 @@ description: "把一則提示詞交給 Claude、ChatGPT、Codex、Cursor 或其�
    npx --yes @agent-native/core@latest create APP_NAME \
     --standalone --template chat
 3. 在新建立的 APP_NAME 資料夾中執行 `pnpm install`。
-4. 閱讀 APP_NAME/AGENTS.md，了解應用程式的結構。
+4. 閱讀 該資料夾中的 AGENTS.md，了解應用程式的結構。
 5. 用 `pnpm dev --no-open` 啟動應用程式，並讓它在背景持續執行。
 6. 讀取 `pnpm dev` 輸出的本機 URL。檢查它是否有回應，
    用 `curl "<url>/_agent-native/ping?configuration=1"`。回應中應包含
    `"message":"pong"` 和設定狀態 `"ok"`。不要開啟瀏覽器，也不要
    使用無頭瀏覽器工具。我會自己開啟應用程式。
 7. 在 APP_NAME 資料夾中執行 `pnpm action hello`。它會執行應用程式的
-   範例操作，並應輸出 "Hello, world!"。
+   範例 action，輸出應包含 "Hello, world!"。
 8. 向我展示結果。告訴我本機 URL 以及兩項檢查輸出的內容。
    不要只說設定已完成。
 
 規則：
 
-- 不要捏造 API 金鑰，也不要要求我貼上 API 金鑰。連接 LLM 是
+- 不要捏造 API 金鑰，也不要向我索取 API 金鑰。連線至 AI 模型是
   選擇性的，我會自己處理。
 - 不要印出任何 .env 檔案中的機密資訊。
 - 如果指令失敗，請向我展示錯誤和您嘗試過的做法。不要隱瞞。
 ```
 
-## 代理應該完成什麼
+## 代理應該完成什麼 {#what-the-agent-should-do}
 
 一次順利的執行會得到以下結果，您可以自行逐項檢查：
 
@@ -61,9 +61,9 @@ description: "把一則提示詞交給 Claude、ChatGPT、Codex、Cursor 或其�
 - `pnpm dev` 正常執行且沒有錯誤。
 - 一個本機 URL，通常是 `http://localhost:8080`，代理已經檢查過它有回應。
 - `<url>/_agent-native/ping?configuration=1` 的回應，設定狀態為 `ok`。
-- `pnpm action hello` 輸出 "Hello, world!"。
+- `pnpm action hello` 輸出 `Hello, world!`。
 
-然後在您自己的瀏覽器中開啟這個本機 URL。在歡迎畫面中選取 **Continue as local dev**。開始使用頁面就會出現。
+接著在瀏覽器開啟本機 URL。在「歡迎」畫面選取 **以本機開發身分繼續**，就會看到「開始使用」頁面。[連線至 AI 模型](/docs/getting-started#connect-an-llm)後才能在聊天室傳送訊息。您也可以稍後再連線。
 
 如果缺少其中任何一項，請代理展示它最後執行的指令及其輸出。
 
@@ -73,12 +73,24 @@ description: "把一則提示詞交給 Claude、ChatGPT、Codex、Cursor 或其�
 
 </Callout>
 
-## 為您的代理選擇合適的方式
+## 停止、重新啟動或移除應用程式 {#stop-or-remove}
 
-| 代理類型          | 範例                                                    | 運作方式                               |
-| ----------------- | ------------------------------------------------------- | -------------------------------------- |
-| 終端機與 IDE 代理 | Claude Code、Codex、Cursor、VS Code 中的 GitHub Copilot | 貼上提示詞。代理會替您執行每一條指令。 |
-| 僅聊天的代理      | ChatGPT、網頁版 Claude                                  | 請它給出指令，然後由您自己執行。       |
+- **停止** 請代理停止它啟動的應用程式。如果是您自己在終端機啟動的，請在該終端機按 **Ctrl+C**。
+- **重新啟動** 在應用程式資料夾（例如 `my-app`）開啟代理，請它啟動應用程式。也可以在該資料夾開啟終端機，執行 `pnpm dev`。
+- **移除** 停止應用程式，然後刪除其資料夾。您在這台電腦上透過應用程式儲存的所有內容也會一併刪除，包括聊天記錄。
+
+## 排解常見問題 {#troubleshooting}
+
+- **代理表示 Node.js 版本太舊。** 從 [nodejs.org](https://nodejs.org) 安裝 22.22 或更新版本，然後重新貼上提示詞。
+- **資料夾已存在。** 修改提示詞第一行的 `my-app`。
+- **頁面無法載入，或資料庫錯誤訊息中出現「already owned」。** 應用程式啟動了兩次。請代理停止這兩個執行個體，再啟動一個。
+
+其他錯誤請參閱[開始使用](/docs/getting-started#troubleshooting)。
+
+## 為您的代理選擇合適的方式 {#pick-the-right-setup-for-your-agent}
+
+- **Claude Code、Codex、Cursor、VS Code 中的 GitHub Copilot 等可使用終端機的代理**會替您執行所有指令。貼上提示詞即可。
+- **無法在您的電腦上執行指令的聊天應用程式**可以依照下方的方式列出指令，由您自行執行。
 
 ### 無法執行指令的代理 {#chat-only-agents}
 
@@ -91,24 +103,30 @@ description: "把一則提示詞交給 Claude、ChatGPT、Codex、Cursor 或其�
 
 代理會帶您完成同樣的步驟，並在出現問題時提供協助。
 
-## 您自己的代理和應用程式的代理
+## 您自己的代理和應用程式的代理 {#your-agent-and-the-apps-agent}
 
 有兩個代理可以處理您的應用程式，它們的分工不同。
 
 - **您自己的代理**就是您貼上提示詞的那個，例如 Claude Code、Codex 或 Cursor。它在應用程式之外，執行在您的終端機或編輯器裡。
 - **應用程式的代理**是應用程式內建的聊天。應用程式執行時，您在瀏覽器中開啟它。
 
-|                            | 您自己的代理（應用程式之外）                                                             | 應用程式的代理（應用程式之內）                                                   |
-| -------------------------- | ---------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
-| 在哪裡使用                 | 您的終端機或編輯器                                                                       | 瀏覽器中的應用程式聊天                                                           |
-| 處理什麼                   | 您專案的檔案                                                                             | 應用程式的資料和您正在查看的畫面                                                 |
-| 能做什麼                   | 建立專案、安裝套件、執行 `pnpm dev`、撰寫和修改 action、頁面和資料庫資料表，以及準備部署 | 把應用程式的 action 當作工具呼叫、讀取和更新應用程式資料、回答關於畫面內容的問題 |
-| 是否需要為應用程式連接 LLM | 不需要，它使用自己的模型                                                                 | 需要。請參閱[連接 LLM](/docs/getting-started#connect-an-llm)                     |
-| 最適合                     | 建置和修改應用程式                                                                       | 使用應用程式並完成日常工作                                                       |
+**您自己的代理**
 
-您自己的代理負責建置應用程式，應用程式的代理負責執行應用程式。當您自己的代理新增了一個 action，應用程式的代理可以立刻呼叫它，因為兩者使用的是同一個 action。
+- 透過終端機或編輯器處理專案檔案。
+- 建立專案、安裝套件、執行 `pnpm dev`、撰寫 action、頁面和資料庫資料表，並準備部署。
+- 使用自己的 AI 模型。
+- 最適合建置和修改應用程式。
 
-### 協助您自己的代理順利建置
+**應用程式的代理**
+
+- 透過應用程式內的聊天功能處理資料，知道您正在查看哪個畫面。
+- 執行應用程式的 [action](/docs/actions-overview)，也就是應用程式能做的事，並回答與資料有關的問題。
+- 需要[已連線至應用程式](/docs/getting-started#connect-an-llm)的模型。
+- 最適合在應用程式中處理日常工作。
+
+您自己的代理負責建置應用程式，應用程式的代理負責操作應用程式。只要 `pnpm dev` 正在執行，您自己的代理新增的 action，應用程式的代理也能找到並使用。
+
+### 協助您的代理開發應用程式 {#help-your-own-agent-build-well}
 
 產生的應用程式已經設定好，您自己的代理不需額外說明就能在其中順利運作。
 
@@ -120,7 +138,7 @@ description: "把一則提示詞交給 Claude、ChatGPT、Codex、Cursor 或其�
 
 如果想讓您自己的代理使用正在執行的應用程式的工具，而不是它的程式碼，請參閱[外部代理](/docs/external-agents)。
 
-## 提出您的第一個修改
+## 提出您的第一個修改 {#ask-for-your-first-change}
 
 應用程式執行後，請代理做一個小修改，並看著它運作。以下是幾個範例：
 
@@ -139,9 +157,9 @@ Alex 呼叫它來確認。
 應用程式上線。
 ```
 
-代理修改的是與 UI 和應用程式內建代理相同的 action。正是這種共用的 action 模型，讓一次修改能在所有地方生效。[核心概念](/docs/key-concepts)介紹了它們是如何組合在一起的。
+代理修改的是與 UI 和應用程式內建代理相同的 action。正是這種共用的 action 模型，讓一次修改能在所有地方生效。[關鍵概念](/docs/key-concepts)介紹了它們是如何組合在一起的。
 
-## 後續步驟
+## 後續步驟 {#next-steps}
 
 <Cards>
 
@@ -153,7 +171,7 @@ Alex 呼叫它來確認。
 
 把 Claude、ChatGPT、Codex 或 Cursor 連接到一個已在執行的應用程式。
 
-### [Actions](/docs/actions-overview)
+### [動作](/docs/actions-overview)
 
 定義 UI 和代理共同使用的能力。
 

@@ -108,4 +108,4 @@ faqs:
     - q: PostHog, Amplitude, Mixpanel 데이터를 쓸 수 있나요?
       a: "네. **데이터 소스**에서 연결하고, 거기서 추적하는 이벤트에 대해 물어보세요. 에이전트가 도구마다 쿼리해 줘요. 세션 리플레이는 Analytics 자체 추적에서만 나오니, 멈춘 사람들을 보려면 앱에 추적을 추가하세요."
     - q: Analytics는 내 분석 도구에 들어 있는 AI와 무엇이 다른가요?
-      a: "분석 도구의 AI는 그 도구의 데이터로만 일해요. Analytics 에이전트는 연결한 모든 소스를 넘나들고, 멈춘 바로 그 사람들의 리플레이를 찾아 설명하거나 코딩 에이전트에 넘겨요. 게다가 오픈 소스예요. 그래서 Analytics는 [에이전틱 앱](https://www.agent-native.com/articles/what-is-an-agent-native-app/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."
+      a: "분석 도구의 AI는 그 도구의 데이터로만 일해요. Analytics 에이전트는 연결한 모든 소스를 넘나들고, 멈춘 바로 그 사람들의 리플레이를 찾아 설명하거나 코딩 에이전트에 넘겨요. 게다가 오픈 소스예요. 그래서 Analytics는 [에이전틱 앱](https://www.agent-native.com/docs/what-is-agent-native/)이에요. 에이전트의 두뇌와 앱의 직관성을 함께 갖췄죠."

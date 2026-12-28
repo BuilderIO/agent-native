@@ -470,6 +470,22 @@ describe("chat thread store", () => {
         });
         return { rows: [], rowsAffected: 1 };
       }
+      if (
+        /SELECT 1 FROM chat_threads WHERE id = \? AND updated_at = \?/i.test(
+          sql,
+        )
+      ) {
+        const unchanged =
+          row &&
+          row.id === args[0] &&
+          row.updated_at === args[1] &&
+          row.owner_email.toLowerCase() === String(args[2]).toLowerCase() &&
+          row.thread_data === args[3] &&
+          row.title === args[4] &&
+          row.preview === args[5] &&
+          row.message_count === args[6];
+        return { rows: unchanged ? [{ 1: 1 }] : [], rowsAffected: 0 };
+      }
       if (/SELECT id, owner_email, thread_data, message_count/i.test(sql)) {
         return { rows: [], rowsAffected: 0 };
       }
@@ -514,7 +530,21 @@ describe("chat thread store", () => {
           if (row) row = { ...row, updated_at: row.updated_at + 1 };
           return { rows: [], rowsAffected: 0 };
         }
-        if (!row || row.id !== args[5] || row.updated_at !== args[6]) {
+        const hasSnapshotPredicate =
+          /AND thread_data = \? AND title = \? AND preview = \? AND message_count = \?/i.test(
+            sql,
+          );
+        if (
+          !row ||
+          row.id !== args[5] ||
+          row.updated_at !== args[6] ||
+          row.owner_email.toLowerCase() !== String(args[7]).toLowerCase() ||
+          (hasSnapshotPredicate &&
+            (row.thread_data !== args[8] ||
+              row.title !== args[9] ||
+              row.preview !== args[10] ||
+              row.message_count !== args[11]))
+        ) {
           return { rows: [], rowsAffected: 0 };
         }
         row = {
@@ -1448,6 +1478,238 @@ describe("chat thread store", () => {
     expect(row!.title).toBe("My renamed thread");
   });
 
+  function storedThread(): ChatThreadRow {
+    if (!row) throw new Error("Expected a stored thread");
+    return row;
+  }
+
+  it("does not reorder a thread when saving an unchanged snapshot", async () => {
+    const repository = {
+      headId: userMessage.id,
+      messages: [{ message: userMessage, parentId: null }],
+    };
+    storedThread().thread_data = JSON.stringify(repository);
+    const updatedAt = storedThread().updated_at;
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify(repository),
+      storedThread().title,
+      storedThread().preview,
+      storedThread().message_count,
+    );
+
+    expect(storedThread().updated_at).toBe(updatedAt);
+    expect(
+      executeMock.mock.calls.some(([query]) =>
+        /UPDATE chat_threads SET thread_data/i.test(
+          typeof query === "string" ? query : query.sql,
+        ),
+      ),
+    ).toBe(false);
+    expect(emitChatThreadChangeMock).not.toHaveBeenCalled();
+  });
+
+  it("remerges an unchanged snapshot after a concurrent metadata write", async () => {
+    const repository = {
+      headId: userMessage.id,
+      messages: [{ message: userMessage, parentId: null }],
+    };
+    storedThread().thread_data = JSON.stringify(repository);
+    storedThread().updated_at = 100;
+    const execute = executeMock.getMockImplementation();
+    if (!execute) throw new Error("Expected a database executor");
+    let raced = false;
+    executeMock.mockImplementation(async (query: { sql: string }) => {
+      if (!raced && /SELECT 1 FROM chat_threads/.test(query.sql)) {
+        raced = true;
+        row = {
+          ...storedThread(),
+          thread_data: JSON.stringify({
+            ...repository,
+            concurrentMetadata: true,
+          }),
+        };
+      }
+      return execute(query);
+    });
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify(repository),
+      storedThread().title,
+      storedThread().preview,
+      storedThread().message_count,
+    );
+
+    expect(JSON.parse(storedThread().thread_data)).toMatchObject({
+      concurrentMetadata: true,
+    });
+    expect(storedThread().updated_at).toBe(100);
+  });
+
+  it("keeps thread metadata updates out of conversation ordering", async () => {
+    const repository = { messages: [{ message: userMessage, parentId: null }] };
+    storedThread().thread_data = JSON.stringify(repository);
+    storedThread().updated_at = 100;
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify({ ...repository, engineMeta: { engineName: "test" } }),
+      "Updated title",
+      "Updated preview",
+      1,
+    );
+
+    expect(storedThread().thread_data).toContain('"engineMeta"');
+    expect(storedThread().title).toBe("Updated title");
+    expect(storedThread().preview).toBe("Updated preview");
+    expect(storedThread().updated_at).toBe(100);
+  });
+
+  it.each([
+    [
+      "root messages",
+      { messages: [{ message: userMessage, parentId: null }] },
+      {
+        messages: [
+          { message: userMessage, parentId: null },
+          { message: assistantMessage, parentId: userMessage.id },
+        ],
+      },
+    ],
+    [
+      "AgentKit messages",
+      { agentKit: { messages: [] } },
+      {
+        agentKit: {
+          messages: [
+            { id: "agentkit-assistant", role: "assistant", parts: [] },
+          ],
+        },
+      },
+    ],
+    [
+      "AgentKit tool calls",
+      { agentKit: { toolCalls: [] } },
+      {
+        agentKit: {
+          toolCalls: [{ id: "call-1", name: "search", input: { query: "x" } }],
+        },
+      },
+    ],
+    [
+      "AgentKit run status",
+      {
+        agentKit: {
+          runs: [{ id: "run-1", status: "running", lastSequence: 1 }],
+        },
+      },
+      {
+        agentKit: {
+          runs: [{ id: "run-1", status: "completed", lastSequence: 2 }],
+        },
+      },
+    ],
+    [
+      "active conversation head",
+      {
+        headId: "assistant-1",
+        messages: [
+          { message: userMessage, parentId: null },
+          {
+            message: { ...assistantMessage, id: "assistant-1", createdAt: 1 },
+            parentId: userMessage.id,
+          },
+          {
+            message: { ...assistantMessage, id: "assistant-2", createdAt: 2 },
+            parentId: userMessage.id,
+          },
+        ],
+      },
+      {
+        headId: "assistant-2",
+        messages: [
+          { message: userMessage, parentId: null },
+          {
+            message: { ...assistantMessage, id: "assistant-1", createdAt: 1 },
+            parentId: userMessage.id,
+          },
+          {
+            message: { ...assistantMessage, id: "assistant-2", createdAt: 2 },
+            parentId: userMessage.id,
+          },
+        ],
+      },
+    ],
+  ])(
+    "advances conversation ordering when %s changes",
+    async (_, current, incoming) => {
+      storedThread().thread_data = JSON.stringify(current);
+      storedThread().updated_at = 100;
+
+      await updateThreadData(
+        "thread-1",
+        JSON.stringify(incoming),
+        storedThread().title,
+        storedThread().preview,
+        storedThread().message_count,
+      );
+
+      expect(storedThread().updated_at).toBeGreaterThan(100);
+    },
+  );
+
+  it("remerges a concurrent metadata-only save without changing ordering", async () => {
+    const current = { messages: [{ message: userMessage, parentId: null }] };
+    storedThread().thread_data = JSON.stringify(current);
+    storedThread().updated_at = 100;
+    conflictOnce = () => {
+      row = {
+        ...storedThread(),
+        thread_data: JSON.stringify({ ...current, concurrentMetadata: true }),
+      };
+    };
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify({ ...current, clientMetadata: true }),
+      storedThread().title,
+      storedThread().preview,
+      storedThread().message_count,
+    );
+
+    expect(JSON.parse(storedThread().thread_data)).toMatchObject({
+      concurrentMetadata: true,
+      clientMetadata: true,
+    });
+    expect(storedThread().updated_at).toBe(100);
+  });
+
+  it("runs update hooks for unchanged conversation data", async () => {
+    const repository = {
+      headId: userMessage.id,
+      messages: [{ message: userMessage, parentId: null }],
+    };
+    storedThread().thread_data = JSON.stringify(repository);
+    storedThread().updated_at = 100;
+    const beforeUpdate = vi.fn(async () => true);
+    const afterUpdate = vi.fn(async () => {});
+
+    await updateThreadData(
+      "thread-1",
+      JSON.stringify(repository),
+      storedThread().title,
+      storedThread().preview,
+      storedThread().message_count,
+      { beforeUpdate, afterUpdate },
+    );
+
+    expect(beforeUpdate).toHaveBeenCalledOnce();
+    expect(afterUpdate).toHaveBeenCalledOnce();
+    expect(storedThread().updated_at).toBe(100);
+  });
+
   it("reports when the thread disappeared before a save", async () => {
     row = null;
 
@@ -1532,6 +1794,7 @@ describe("chat thread store", () => {
         operation: "upsert",
       },
     ]);
+    expect(storedThread().updated_at).toBe(2);
   });
 
   it("counts AgentKit-only messages when saving thread history", async () => {
@@ -3800,6 +4063,85 @@ describe("chat thread store", () => {
     ).rejects.toMatchObject({
       code: "queued_message_already_submitted",
       submittedRunId: "run-winner",
+    });
+  });
+
+  it("accepts an idempotent queued submission replay for the same run", async () => {
+    const actor = { email: "user@example.com", anonymous: false };
+    const tx = {
+      execute: executeMock,
+    } as unknown as Parameters<typeof markQueuedSubmissionSubmitted>[0];
+    const submissionPayload = {
+      threadId: "thread-1",
+      id: "queued-rich-payload-replay",
+      text: "Run once",
+      options: { model: "test-model", mode: "plan" },
+      metadata: { custom: { source: "composer" } },
+    };
+    await mutateThreadQueuedMessages(
+      "thread-1",
+      {
+        type: "append",
+        message: submissionPayload,
+        hashInput: submissionPayload,
+      },
+      { actor },
+    );
+
+    const persist = () =>
+      markQueuedSubmissionSubmitted(tx, {
+        threadId: submissionPayload.threadId,
+        messageId: submissionPayload.id,
+        runId: "run-queued-promotion",
+        actor,
+        message: {
+          id: submissionPayload.id,
+          threadId: submissionPayload.threadId,
+          text: submissionPayload.text,
+        },
+        messageIsQueueProjection: true,
+      });
+
+    await persist();
+    await expect(persist()).resolves.toBeUndefined();
+    await expect(
+      markQueuedSubmissionSubmitted(tx, {
+        threadId: submissionPayload.threadId,
+        messageId: submissionPayload.id,
+        runId: "run-queued-promotion",
+        actor,
+        hashInput: { ...submissionPayload, text: "Changed prompt" },
+      }),
+    ).rejects.toMatchObject({ code: "queued_message_id_conflict" });
+    await expect(
+      markQueuedSubmissionSubmitted(tx, {
+        threadId: submissionPayload.threadId,
+        messageId: submissionPayload.id,
+        runId: "different-run",
+        actor,
+        message: {
+          id: submissionPayload.id,
+          threadId: submissionPayload.threadId,
+          text: submissionPayload.text,
+        },
+        messageIsQueueProjection: true,
+      }),
+    ).rejects.toMatchObject({
+      code: "queued_message_already_submitted",
+      submittedRunId: "run-queued-promotion",
+    });
+    await expect(
+      getQueuedSubmissionReceipt(
+        submissionPayload.threadId,
+        submissionPayload.id,
+      ),
+    ).resolves.toMatchObject({
+      state: "submitted",
+      submittedRunId: "run-queued-promotion",
+      payloadHash: hashQueuedSubmissionPayload(
+        submissionPayload.threadId,
+        submissionPayload,
+      ),
     });
   });
 

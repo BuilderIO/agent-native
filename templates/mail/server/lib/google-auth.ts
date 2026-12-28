@@ -44,7 +44,10 @@ import {
 } from "./google-api.js";
 import { clearSyncAccountReauth } from "./inbox-store.js";
 import { getMailProviderApiRuntime } from "./provider-api.js";
-import { resolveGoogleSenderIdentity } from "./sender-identity.js";
+import {
+  resolveGoogleSenderIdentity,
+  usableDisplayName,
+} from "./sender-identity.js";
 import { invalidateThreadCache } from "./thread-cache.js";
 
 const SCOPES = [
@@ -726,8 +729,12 @@ export interface GoogleAuthStatus {
 export async function getAuthStatus(
   forEmail?: string,
 ): Promise<GoogleAuthStatus> {
-  const oauthAccounts = (await getOAuthAccounts("google", forEmail)).filter(
-    (account) => hasGmailScope(account.tokens),
+  const [rawOAuthAccounts, managedResult] = await Promise.all([
+    getOAuthAccounts("google", forEmail),
+    resolveManagedGmailClientWithError(forEmail),
+  ]);
+  const oauthAccounts = rawOAuthAccounts.filter((account) =>
+    hasGmailScope(account.tokens),
   );
 
   const accounts: Array<{
@@ -741,57 +748,83 @@ export async function getAuthStatus(
   const oauthAccountEmails = new Set(
     oauthAccounts.map((account) => account.accountId.toLowerCase()),
   );
-  for (const account of oauthAccounts) {
-    const tokens = account.tokens as unknown as GoogleTokens;
-    if (!tokens) continue;
-    const email = account.accountId;
-    let photoUrl: string | undefined;
-    const accountDisplayName = (account as { displayName?: string | null })
-      .displayName;
-    let displayName =
-      accountDisplayName ?? getAccountDisplayName(account.accountId);
-    let accessToken: string;
-    try {
-      accessToken = await getValidAccessToken(email, tokens, forEmail ?? email);
-    } catch (err) {
-      errors.push({
-        email,
-        error:
-          err instanceof Error ? err.message : "Google token refresh failed",
-      });
-      console.warn(
-        `[mail] skipping unusable Google OAuth row for ${email}:`,
-        err instanceof Error ? err.message : err,
-      );
-      continue;
-    }
+  const resolvedAccounts = await Promise.all(
+    oauthAccounts.map(async (account) => {
+      const tokens = account.tokens as unknown as GoogleTokens | undefined;
+      if (!tokens) return null;
+      const email = account.accountId;
+      let photoUrl: string | undefined;
+      const accountDisplayName = (account as { displayName?: string | null })
+        .displayName;
+      let displayName =
+        accountDisplayName ?? getAccountDisplayName(account.accountId);
+      let accessToken: string;
+      try {
+        accessToken = await getValidAccessToken(
+          email,
+          tokens,
+          forEmail ?? email,
+        );
+      } catch (err) {
+        console.warn(
+          `[mail] skipping unusable Google OAuth row for ${email}:`,
+          err instanceof Error ? err.message : err,
+        );
+        return {
+          kind: "error" as const,
+          error: {
+            email,
+            error:
+              err instanceof Error
+                ? err.message
+                : "Google token refresh failed",
+          },
+        };
+      }
 
-    try {
-      const identity = await resolveGoogleSenderIdentity({
-        accessToken,
-        email,
-        cachedName: displayName,
-        onResolvedDisplayName: (name) => {
-          displayName = name;
-          setAccountDisplayName(email, name);
-          void setOAuthDisplayName("google", email, name).catch(() => {});
+      const cachedDisplayName = usableDisplayName(displayName, email);
+      const [identityResult, profileResult] = await Promise.allSettled([
+        cachedDisplayName
+          ? Promise.resolve(null)
+          : resolveGoogleSenderIdentity({
+              accessToken,
+              email,
+              ...(displayName !== undefined ? { cachedName: displayName } : {}),
+              onResolvedDisplayName: (name) => {
+                displayName = name;
+                setAccountDisplayName(email, name);
+                void setOAuthDisplayName("google", email, name).catch(() => {});
+              },
+            }),
+        peopleGetProfile(accessToken, "photos"),
+      ]);
+      if (identityResult.status === "fulfilled" && identityResult.value) {
+        displayName = identityResult.value.displayName;
+      } else if (cachedDisplayName) {
+        displayName = cachedDisplayName;
+      }
+      if (profileResult.status === "fulfilled") {
+        photoUrl = profileResult.value?.photos?.[0]?.url ?? undefined;
+      }
+      return {
+        kind: "account" as const,
+        account: {
+          email,
+          ...(displayName ? { displayName } : {}),
+          ...(tokens.expiry_date
+            ? { expiresAt: new Date(tokens.expiry_date).toISOString() }
+            : {}),
+          ...(photoUrl ? { photoUrl } : {}),
         },
-      });
-      displayName = identity.displayName;
-      const profile = await peopleGetProfile(accessToken, "photos");
-      photoUrl = profile.photos?.[0]?.url ?? undefined;
-    } catch {}
-    accounts.push({
-      email,
-      ...(displayName ? { displayName } : {}),
-      expiresAt: tokens.expiry_date
-        ? new Date(tokens.expiry_date).toISOString()
-        : undefined,
-      photoUrl,
-    });
+      };
+    }),
+  );
+  for (const entry of resolvedAccounts) {
+    if (!entry) continue;
+    if (entry.kind === "error") errors.push(entry.error);
+    else accounts.push(entry.account);
   }
 
-  const managedResult = await resolveManagedGmailClientWithError(forEmail);
   if (!managedResult.ok) {
     errors.push(managedResult.error);
   } else {

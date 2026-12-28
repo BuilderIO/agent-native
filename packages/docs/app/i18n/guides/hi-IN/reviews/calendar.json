@@ -1,0 +1,508 @@
+{
+  "units": {
+    "rev:calendar:title": {
+      "h": "a79714bd6092",
+      "t": "Agent-Native Calendar की समीक्षा 2027: क्या इसे Google Calendar में जोड़ना सही रहेगा?"
+    },
+    "rev:calendar:edition": {
+      "h": "7291beb6b33b",
+      "t": "दिसंबर 2026 में समीक्षा की गई। इसमें नया संस्करण शामिल है, जो वेब पर या Agent-Native Desktop में खुलता है और ओपन-सोर्स टेम्पलेट से अलग है।"
+    },
+    "rev:calendar:choice": {
+      "h": "5f2834811cd4",
+      "t": "Google Calendar के लिए एक मुफ़्त शेड्यूलिंग ऐप"
+    },
+    "rev:calendar:reason": {
+      "h": "692788eca67e",
+      "t": "Agent-Native Calendar आपके मौजूदा Google Calendar के ऊपर मल्टी-अकाउंट प्लानिंग, स्लॉट खोज और बुकिंग लिंक्स के लिए काम करता है। **कुछ भी हटाना ज़रूरी नहीं है, और Google Calendar फ़ोन अलर्ट और आवर्ती .ics इम्पोर्ट्स के लिए इसके साथ रहता है।**"
+    },
+    "rev:calendar:headline": {
+      "h": "9852ea4602ec",
+      "t": "Agent-Native Calendar कैसा दिखता है?"
+    },
+    "rev:calendar:body": {
+      "h": "6574d44e299a",
+      "t": "**यह Google Calendar की तरह ही रंग-कोडित साप्ताहिक ग्रिड पर खुलता है**, जिसमें दिन, सप्ताह और महीने के दृश्य, साइडबार में टीम के साथियों के कैलेंडर और इवेंट्स पर जाने के लिए कमांड बार शामिल है।\n\nवेब ऐप में, हमने Los Angeles और Amsterdam के समय को साथ-साथ रखा। डिज़ाइन वर्कशॉप Los Angeles में 8 a.m. और Amsterdam में 5 p.m. शुरू होती है। शुरुआती तस्वीर में सुझाए गए समय वैकल्पिक Focus Blocks mod से आते हैं।"
+    },
+    "rev:calendar:result": {
+      "h": "36a198b3144e",
+      "t": "**रोज़ की प्लानिंग उसी शेड्यूल पर रहती है जो आप पहले से इस्तेमाल करते हैं।** जुड़े हुए Google खातों को ओवरले करें, टीममेट कैलेंडर की तुलना करें, कार्य स्थान सेट करें और इवेंट्स को Google Calendar से बाहर निकाले बिना टाइम ज़ोन बदलें।"
+    },
+    "rev:calendar:snag": {
+      "h": "e01c60ddaaa8",
+      "t": "**फ़ोन अलर्ट और .ics फाइलों में आवर्ती इवेंट्स के लिए अभी भी Google Calendar चाहिए।** Agent-Native Calendar में कोई फ़ोन ऐप नहीं है, और इसने हमारी आज़माई गई चारों आवर्ती-इवेंट फाइलों को अस्वीकार कर दिया।"
+    },
+    "rev:calendar:comparison": {
+      "h": "5697d03daef4",
+      "t": "सुविधाएँ"
+    },
+    "rev:calendar:tradeoff": {
+      "h": "565fafacd293",
+      "t": "**Agent-Native Calendar का कोड एक मुफ़्त वर्कस्पेस में मल्टी-कैलेंडर टकराव जांच, कस्टम प्रश्नों के साथ बुकिंग लिंक्स, अतिथि रिमाइंडर ईमेल और कार्य स्थान जोड़ता है**, हालांकि हमने इन्हें लाइव परीक्षण नहीं किया है। हमें कोई भुगतान विकल्प, टास्क सूची या फ़ोन ऐप नहीं मिला।\n\nGoogle Calendar हर व्यक्तिगत खाते को एक मुफ़्त बुकिंग पेज देता है, जबकि मल्टी-कैलेंडर जांच, रिमाइंडर और Stripe भुगतान योग्य सशुल्क योजनाओं पर होते हैं, और कार्य स्थान तथा केंद्र समय को योग्य कार्य या स्कूल Google Workspace योजनाएं चाहिए।"
+    },
+    "rev:calendar:takeaway": {
+      "h": "edec12c3c99e",
+      "t": "**अगर आप कई Google कैलेंडरों या टीममेट्स में प्लान करते हैं तो Agent-Native Calendar आज़माएं** और उच्च Google टियर के लिए भुगतान किए बिना कीबोर्ड नेविगेशन, मल्टी-कैलेंडर स्लॉट खोज और समृद्ध बुकिंग लिंक्स चाहते हैं।\n\n**अगर आपको बुकिंग्स पर Stripe भुगतान, टास्क सूची, आवर्ती .ics इम्पोर्ट्स या फ़ोन और डेस्कटॉप पर एक ऐप चाहिए तो Google Calendar के साथ रहें।** जब एक कैलेंडर के विरुद्ध जांचा गया एक लिंक आपके शेड्यूल को कवर करता है तो इसका मुफ़्त बुकिंग पेज ही पर्याप्त है।"
+    },
+    "rev:calendar:feedback": {
+      "h": "ad808efb04e7",
+      "t": "Builder.io Agent-Native Calendar बनाता है और इस साइट को चलाता है। हम अपने ऐप्स को भी दूसरों जैसे ही नियमों के अनुसार ग्रेड देते हैं। हर ऐप की रिपोर्ट के साथ उसके उपयोगकर्ता प्रतिक्रिया के स्रोत दिए गए हैं।"
+    },
+    "rev:calendar:desc": {
+      "h": "b3e647cef400",
+      "t": "Agent-Native Calendar Google Calendar के ऊपर मल्टी-अकाउंट प्लानिंग, स्लॉट खोज और बुकिंग लिंक्स जोड़ता है। देखें कि यह क्या जोड़ता है और Google Calendar कहाँ जीतता है।"
+    },
+    "rev:calendar:v.intro": {
+      "h": "44d0cd8a65a5",
+      "t": "Google Calendar पहले से ही हर व्यक्तिगत खाते को फ़ोन ऐप और एक मुफ़्त बुकिंग पेज देता है। **क्या Agent-Native Calendar रोज़ की सप्ताह प्लानिंग और बुकिंग लिंक्स के लिए दूसरे टैब की क़ीमत पर्याप्त जोड़ता है, या Google Calendar पहले से ही आपका सप्ताह कवर करता है?**"
+    },
+    "rev:calendar:v.good[0]": {
+      "h": "6c04f3692d0e",
+      "t": "**अपना कैलेंडर हटाए बिना खातों और टीममेट्स में प्लान करें।** इवेंट्स Google Calendar में रहते हैं, दिन, सप्ताह और महीने के दृश्यों, टीममेट ओवरले, कार्य स्थान और मल्टी-कैलेंडर स्लॉट खोज के साथ।"
+    },
+    "rev:calendar:v.good[1]": {
+      "h": "20d229f2d6cd",
+      "t": "**बुकिंग लिंक्स उन अतिरिक्तों को कवर करते हैं जो Google सशुल्क योजनाओं पर रखता है।** ओपन-सोर्स टेम्पलेट कोड कई अवधियों, कस्टम प्रश्नों, आवश्यक सह-मेज़बानों, एकल-उपयोग लिंक्स, अतिथि रिमाइंडर ईमेल और Zoom या Google Meet लिंक्स का समर्थन करता है, हालांकि हमने इन्हें लाइव परीक्षण नहीं किया है।"
+    },
+    "rev:calendar:v.good[2]": {
+      "h": "ca8b16106d3d",
+      "t": "**कीबोर्ड नेविगेशन Google Calendar को दर्शाता है।** D, W या M से दृश्य बदलें, J या K से आगे बढ़ें, P से टीममेट कैलेंडर दिखाएं, और / या ⌘K से इवेंट्स खोजें।"
+    },
+    "rev:calendar:v.bad[0]": {
+      "h": "8e7dee705173",
+      "t": "**यह मुफ़्त अल्फ़ा है, हमारे परीक्षण में कमियों के साथ।** हमने असली खाते पर लाइव Google सिंक या बुकिंग पेज जांचे नहीं हैं।"
+    },
+    "rev:calendar:v.bad[1]": {
+      "h": "87d82a955e17",
+      "t": "**कोई भुगतान संग्रह, टास्क सूची या फ़ोन ऐप नहीं।** सशुल्क क्लाइंट बुकिंग, टास्क सूचियों और फ़ोन नोटिफ़िकेशन के लिए Google Calendar रखें।"
+    },
+    "rev:calendar:win.alt": {
+      "h": "3fda84387cbd",
+      "t": "Agent-Native Calendar में सिंथेटिक कार्य सप्ताह, रंगीन इवेंट ब्लॉक्स के साथ और नीचे वैकल्पिक Focus Blocks mod से तीन सुझाए गए केंद्र ब्लॉक्स"
+    },
+    "rev:calendar:method[0][0]": {
+      "h": "63aedd8bfc99",
+      "t": "Agent-Native Calendar के बारे में हमारे विवरण उसकी लिस्टिंग, कृत्रिम शेड्यूल की प्रकाशित तस्वीरों और ओपन-सोर्स टेम्पलेट कोड से आए हैं, इसके अलावा हमने छह कैलेंडर फ़ाइलों (चार में दोहराए जाने वाले इवेंट अस्वीकार किए गए, दो बिना दोहराए जाने वाले इवेंट स्वीकार किए गए) और Import रीडर के माध्यम से 12 अलग-अलग ICS फ़ाइलों का परीक्षण किया (चार Mozilla से, आठ icalendar लाइब्रेरी से; तीन बिल्कुल समान डुप्लिकेट एक बार गिने गए; 21 इवेंटों ने अपने शीर्षक बनाए रखे; खाते में सहेजने का परीक्षण नहीं किया गया)। हमने कृत्रिम कैलेंडर और बिना आउटबाउंड ईमेल वाली स्थानीय डेवलपमेंट कॉपी पर दोहराए जाने वाले बुकिंग लिंक का उपयोग किया। साइन आउट किए गए अतिथि ने दो टकरावों वाले दिन 16 में से 14 स्लॉट देखे। उस दिन दो प्रयासों को लिया हुआ बताकर अस्वीकार कर दिया गया। दूसरे दिन की बुकिंग सफल हुई। हमने होस्टेड बुकिंग पेजों, सिंक-बैक, बाहरी फ़ीड या मॉड्स को लाइव जाँचा नहीं है।"
+    },
+    "rev:calendar:method[1][0]": {
+      "h": "e4452dace800",
+      "t": "Google Calendar, Google LLC का ट्रेडमार्क है। इस समीक्षा का Google से कोई समर्थन या संबंध नहीं है।"
+    },
+    "rev:calendar:method[2][0]": {
+      "h": "c33bb253909b",
+      "t": "इस पेज पर उपयोगकर्ता समीक्षाओं को व्यवस्थित करने में Gemini मॉडल ने मदद की। इसे बनाने वाली कंपनी Google, Google Calendar भी बनाती है।"
+    },
+    "rev:calendar:compat.heading": {
+      "h": "dc450904e916",
+      "t": "क्या मैं Outlook या iCloud कैलेंडर जोड़ सकता हूँ?"
+    },
+    "rev:calendar:compat.body": {
+      "h": "ecc8881dd7d4",
+      "t": "**अगर आप शेड्यूल जोड़ते हैं तो अपने फ़ोन पर Google Calendar रखें।** इसके फ़ोन ऐप्स Outlook और iCloud कैलेंडर दिखा सकते हैं और आपको वहाँ इवेंट्स जोड़ने दे सकते हैं, जबकि वेब लिंक्स केवल सार्वजनिक या साझा किए जा सकने वाले फ़ीड्स के लिए काम करते हैं।\n\nफ़ीड लिंक का मतलब है पहले निजी कैलेंडर को सार्वजनिक या साझा किया जा सकने वाला बनाना। हमने Agent-Native Calendar के बाहरी ICS फ़ीड्स को लाइव परीक्षण नहीं किया है।"
+    },
+    "rev:calendar:compat.evidence": {
+      "h": "958618c766b7",
+      "t": "Google Calendar के फ़ोन ऐप Outlook और Apple कैलेंडर के साथ कैसे काम करते हैं"
+    },
+    "rev:calendar:story:bookings.heading": {
+      "h": "16b2ce8d6e75",
+      "t": "क्या बुकिंग लेने के लिए मुझे सशुल्क योजना की आवश्यकता है?"
+    },
+    "rev:calendar:qa[0][0]": {
+      "h": "b6466b696a7c",
+      "t": "क्या Agent-Native Calendar मुफ़्त है?"
+    },
+    "rev:calendar:qa[0][1]": {
+      "h": "e5ed15a8b013",
+      "t": "**ऐप मुफ़्त है।** Agent-Native के सशुल्क प्लान नहीं हैं, इसके असिस्टेंट के लिए ऐसा AI खाता चाहिए जिसकी कीमत हो सकती है, और Google को आप जो भी भुगतान करते हैं वह पहले जैसा ही रहता है।"
+    },
+    "rev:calendar:qa[0][2]": {
+      "h": "ad484a46b9c7",
+      "t": "Agent-Native के कानूनी पेज"
+    },
+    "rev:calendar:qa[1][0]": {
+      "h": "4544a7bc5523",
+      "t": "क्या मुझे Google Calendar इस्तेमाल करना बंद करना होगा?"
+    },
+    "rev:calendar:qa[1][1]": {
+      "h": "5de90042b17c",
+      "t": "**नहीं, और हम इसे बनाए रखेंगे।** Agent-Native Calendar आपके Google खाते के इवेंट के साथ काम करता है और इसका अपना फ़ोन ऐप नहीं है, इसलिए अलर्ट पाने के लिए अपने फ़ोन पर Google Calendar रखें।"
+    },
+    "rev:calendar:qa[1][2]": {
+      "h": "9b21447b0e9e",
+      "t": "आपके फ़ोन पर Google Calendar"
+    },
+    "rev:calendar:qa[2][0]": {
+      "h": "7dab4397800e",
+      "t": "Agent-Native Calendar क्या देखता और सहेजता है?"
+    },
+    "rev:calendar:qa[2][1]": {
+      "h": "8767a52e3f34",
+      "t": "**हमारी गोपनीयता नीति कहती है कि Calendar ऐप आपके कैलेंडर सूची, इवेंट विवरण और free/busy समय पढ़ता है, बिना यह निर्दिष्ट किए कि कौन सा संस्करण है।** डेटा बेचा नहीं जाता, विज्ञापनों के लिए इस्तेमाल नहीं किया जाता या सामान्य AI मॉडल्स को प्रशिक्षित करने के लिए इस्तेमाल नहीं किया जाता, हालांकि इसे सेवा चलाने में मदद करने वाली कंपनियों के साथ साझा किया जा सकता है, और हटाया गया डेटा बैकअप्स में बना रह सकता है।"
+    },
+    "rev:calendar:qa[2][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native Google डेटा को कैसे संभालता है"
+    },
+    "rev:calendar:qa[3][0]": {
+      "h": "b79ed7e7f3dd",
+      "t": "मैं Agent-Native Calendar का ऐक्सेस कैसे हटाऊँ?"
+    },
+    "rev:calendar:qa[3][1]": {
+      "h": "a9a807e25e66",
+      "t": "**अपने Google खाते में लिंक किए गए ऐप्स की सूची से इसका ऐक्सेस हटाएँ।** इससे ऐप को नई जानकारी दिखना बंद हो जाएगी। इससे पहले से सहेजा गया डेटा नहीं मिटेगा, इसलिए हमसे संपर्क पेज के ज़रिए लिखकर उसे भी हटाने के लिए कहें।"
+    },
+    "rev:calendar:qa[3][2]": {
+      "h": "f4daea444c3d",
+      "t": "Agent-Native के बारे में हमसे संपर्क करें"
+    },
+    "rev:calendar:qa[4][0]": {
+      "h": "ce05a964ef01",
+      "t": "क्या Google को पैसे दिए बिना लोगों से बुकिंग ली जा सकती है?"
+    },
+    "rev:calendar:qa[4][1]": {
+      "h": "7944ce8de160",
+      "t": "**हाँ, एक बुकिंग पेज के साथ।** मुफ़्त निजी Google खाते में यह शामिल है। ज़्यादा पेज, एक से ज़्यादा कैलेंडर की जाँच और बुकिंग करने वाले लोगों को रिमाइंडर भेजने के लिए आपको पैसे देने होंगे।"
+    },
+    "rev:calendar:qa[4][2]": {
+      "h": "903a4e0d600e",
+      "t": "Google के मुफ़्त और सशुल्क बुकिंग पेज में क्या मिलता है"
+    },
+    "rev:calendar:qa[5][0]": {
+      "h": "80ad34a3b3a2",
+      "t": "इस समीक्षा में किस वर्शन को देखा गया है?"
+    },
+    "rev:calendar:qa[5][1]": {
+      "h": "7f0a7a566370",
+      "t": "**नया वाला, जो वेब पर या Agent-Native डेस्कटॉप ऐप में खुलता है।** यह ओपन-सोर्स टेम्पलेट से अलग है।"
+    },
+    "rev:calendar:qa[5][2]": {
+      "h": "287dbc516d01",
+      "t": "Agent-Native Calendar"
+    },
+    "orig:google-calendar:plans": {
+      "h": "15b4aa275724",
+      "t": "Google खाते के साथ Google Calendar मुफ़्त मिलता है और इसमें एक कैलेंडर से जाँचा जाने वाला एक बुकिंग पेज शामिल है। Google Workspace Business Starter में भी यही सीमा है, जबकि Frontline और Essentials प्लान में कोई बुकिंग पेज नहीं है। कई कैलेंडर की जाँच, रिमाइंडर भेजना और भुगतान लेना, ये सभी Business Standard में शामिल हैं। इसकी कीमत सालाना बिलिंग पर हर व्यक्ति के लिए हर महीने $14 या मासिक बिलिंग पर $16.80 है। Google One Premium और Google AI Pro में पहली दो सुविधाएँ शामिल हैं, लेकिन भुगतान लेना शामिल नहीं है। अमेरिका की कीमतें, दिसंबर 2026 में जाँची गईं।"
+    },
+    "orig:google-calendar:guideLink": {
+      "h": "d640bd05ac45",
+      "t": "Google Calendar के मुफ़्त विकल्प देखें"
+    },
+    "orig:google-calendar:slides[0].alt": {
+      "h": "3f11da797e05",
+      "t": "Google का चित्र, जिसमें Google Calendar में बुकिंग के लिए उपलब्ध घंटे तय करना दिखाया गया है"
+    },
+    "orig:google-calendar:slides[1].alt": {
+      "h": "a8932c400b60",
+      "t": "Google का चित्र, जिसमें Google Calendar का बुकिंग पेज साझा करना दिखाया गया है"
+    },
+    "orig:google-calendar:ch[0].fit": {
+      "h": "d411e8f5b507",
+      "t": "एन्क्रिप्टेड कैलेंडर के लिए"
+    },
+    "orig:google-calendar:ch[1].fit": {
+      "h": "81ab162b772b",
+      "t": "भुगतान लेने वाले बुकिंग पेज के लिए"
+    },
+    "orig:google-calendar:ch[2].fit": {
+      "h": "951e121b603f",
+      "t": "Google, Outlook और iCloud कैलेंडर एक साथ इस्तेमाल करने के लिए"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Compatibility.s": {
+      "h": "09e98df6c482",
+      "t": "Agent-Native Calendar उन चार कैलेंडर फ़ाइलों को इंपोर्ट नहीं कर पाया जिनमें हमने दोहराए जाने वाले इवेंट बनाए थे। हम उन फ़ाइलों को ही ग्रेड देते हैं जिन्हें दूसरे लोगों ने प्रकाशित किया है।"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Development.s": {
+      "h": "df30ffb7aaad",
+      "t": "हम Agent-Native Desktop में Calendar ऐप की पूरी रिलीज़ हिस्ट्री की पुष्टि नहीं कर पाए।"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Development.st": {
+      "h": "5f1009f86533",
+      "t": "कोई सार्वजनिक रिकॉर्ड नहीं"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Features.s": {
+      "h": "13e68b0c5cbd",
+      "t": "हम Agent-Native Calendar में ग्रेड देने के लिए पर्याप्त सुविधाओं की पुष्टि नहीं कर पाए, जिनमें बुकिंग रिमाइंडर और कैलेंडरों के बीच टकराव की जाँच शामिल हैं।"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Features.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Overall.s": {
+      "h": "878efe458512",
+      "t": "हम Agent-Native Calendar की सुविधाओं, फ़ाइल संगतता या डेवलपमेंट को ग्रेड नहीं दे पाए, इसलिए इसे समग्र ग्रेड नहीं मिला।"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:Overall.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "अभी तक कोई सार्वजनिक समीक्षा नहीं है।"
+    },
+    "gr:reviews/calendar:Agent-Native Calendar:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "रिपोर्टें कम हैं"
+    },
+    "gr:reviews/calendar:Google Calendar:Compatibility.s": {
+      "h": "eec26c33b272",
+      "t": "हमने यह जानने के लिए पर्याप्त कैलेंडर फ़ाइलें नहीं जाँची हैं कि Google Calendar में वापस भेजने पर दोहराए जाने वाले इवेंट और टाइम ज़ोन बने रहते हैं या नहीं।"
+    },
+    "gr:reviews/calendar:Google Calendar:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "ग्रेड नहीं दिया गया"
+    },
+    "rev:calendar:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "आप क्या साथ रखेंगे"
+    },
+    "rev:calendar:compat.table.takeaway": {
+      "h": "4b94911b5d5c",
+      "t": "दोहराई जाने वाली .ics फ़ाइलें इम्पोर्ट करने और फ़ोन से Outlook या iCloud कैलेंडर में बदलाव करने के लिए Google Calendar रखें।"
+    },
+    "rev:calendar:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "नतीजा"
+    },
+    "rev:calendar:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद रखें"
+    },
+    "rev:calendar:compat.table.row[0].c[0]": {
+      "h": "78bc40451cbe",
+      "t": "Google के साथ सिंक"
+    },
+    "rev:calendar:compat.table.row[0].c[1]": {
+      "h": "6ef9ec443649",
+      "t": "आपके इवेंट Google Calendar में ही रहते हैं, इसलिए **कुछ भी कहीं ले जाने की ज़रूरत नहीं है**। हमने दोनों तरफ़ सिंक लाइव नहीं आज़माया है।"
+    },
+    "rev:calendar:compat.table.row[1].c[0]": {
+      "h": "fb701d270fa6",
+      "t": "सिर्फ़ देखने के लिए साझा लिंक"
+    },
+    "rev:calendar:compat.table.row[1].c[1]": {
+      "h": "f6a53404a212",
+      "t": "Agent-Native Calendar का कोड साझा किए जा सकने वाले ICS लिंक से बाहरी कैलेंडर जोड़ता है, कुछ-कुछ वेब पर Google Calendar की तरह। Outlook या iCloud इवेंट में सीधे बदलाव करने के लिए **अपने फ़ोन पर Google Calendar रखें**।"
+    },
+    "rev:calendar:compat.table.row[2].c[0]": {
+      "h": "02af1d620cc2",
+      "t": "नमूने की 2 में से 2 फ़ाइलें"
+    },
+    "rev:calendar:compat.table.row[2].c[1]": {
+      "h": "901a18e0e520",
+      "t": "एकल घटना वाली .ics फ़ाइलें साफ़ तौर पर आयात हो सकती हैं।"
+    },
+    "rev:calendar:compat.table.row[3].c[0]": {
+      "h": "ec3692fd396c",
+      "t": "नमूने की 4 में से 0 फ़ाइलें"
+    },
+    "rev:calendar:compat.table.row[3].c[1]": {
+      "h": "4a2746f4154e",
+      "t": "Agent-Native Calendar **ने हमारे आज़माए गए चारों दोहराव-इवेंट फ़ाइलों को अस्वीकार कर दिया** और इसके बजाय उन्हें Google Calendar में आयात करने के लिए निर्देशित किया।"
+    },
+    "rev:calendar:rep:fb[0].love": {
+      "h": "96d404f055ce",
+      "t": "**कैलेंडर साझा करना।** एक व्यक्ति का कहना है कि साझा Google Calendar उनके पहले इस्तेमाल किए गए तरीके से “काफ़ी बेहतर काम करता है”। दूसरे का कहना है कि स्कूल और खेल के शेड्यूल के लिए उनका परिवार “Google calendar के हिसाब से चलता है”।"
+    },
+    "rev:calendar:rep:fb[0].miss": {
+      "h": "28e3b42efd1d",
+      "t": "**Outlook के साथ सिंक करना और अलग-अलग टाइम ज़ोन में यात्रा करना।** एक व्यक्ति का कहना है कि HTTP के ज़रिए Outlook और Google Calendar को सिंक करना “बिल्कुल भरोसेमंद नहीं है”। दूसरे को शहर से बाहर शेड्यूल बनाते समय “दो बार डबल बुकिंग की गड़बड़ी” हुई।"
+    },
+    "rev:calendar:rep:fb[0].q[0].text": {
+      "h": "70a5693832da",
+      "t": "अब हम साझा Google calendar इस्तेमाल करते हैं, जो पहले के तरीकों से काफ़ी बेहतर काम करता है।"
+    },
+    "rev:calendar:rep:fb[0].q[0].source": {
+      "h": "aa5374dcd3d6",
+      "t": "Hacker News, अप्रैल 2025"
+    },
+    "rev:calendar:rep:fb[0].q[1].text": {
+      "h": "ecf040a81866",
+      "t": "हमारा परिवार Google calendar के हिसाब से चलता है। बहुत शुक्रगुज़ार हूँ कि अब एक स्कूल और ज़्यादातर खेल लीग ऐसे कैलेंडर देते हैं जिन्हें आप सब्सक्राइब कर सकते हैं और वे अपने आप अपडेट होते रहते हैं।"
+    },
+    "rev:calendar:rep:fb[0].q[1].source": {
+      "h": "0e44c3355aad",
+      "t": "Bluesky, सितंबर 2024"
+    },
+    "rev:calendar:rep:fb[0].q[2].text": {
+      "h": "99c49f67f166",
+      "t": "मेरे पास Outlook (काम पर) और Google Calendar (घर पर) हैं, और उन्हें HTTP के ज़रिए सिंक करना बिल्कुल भरोसेमंद नहीं है।"
+    },
+    "rev:calendar:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:calendar:rep:fb[0].q[3].text": {
+      "h": "50c6fac3d33c",
+      "t": "इस हफ़्ते मुझे समझ आ रहा है कि शहर से बाहर रहते हुए मुझे कुछ भी शेड्यूल नहीं करना चाहिए, क्योंकि मेरा Google calendar छुट्टी वाले टाइम ज़ोन में घर के अपॉइंटमेंट दिखा रहा है। दो बार डबल बुकिंग की गड़बड़ी हुई। उफ़।"
+    },
+    "rev:calendar:rep:fb[0].q[3].source": {
+      "h": "e0ae582c0a44",
+      "t": "Bluesky, सितंबर 2023"
+    },
+    "rev:calendar:note:views": {
+      "h": "2926463350be",
+      "t": "Google Calendar में तीनों व्यू हैं। Agent-Native Calendar में दिन, हफ़्ते और महीने के व्यू हैं।"
+    },
+    "rev:calendar:note:create-events": {
+      "h": "184f5abb995a",
+      "t": "Google Calendar में आप ईमेल पते वाले किसी भी व्यक्ति को मेहमान बना सकते हैं और उसे नया आमंत्रण ईमेल मिलना चाहिए। Agent-Native Calendar में भी आप ईमेल पते से मेहमानों को आमंत्रित कर सकते हैं।"
+    },
+    "rev:calendar:note:other-calendars": {
+      "h": "7782d58747cb",
+      "t": "Google Calendar के फ़ोन ऐप इन कैलेंडरों को दिखा सकते हैं और उनमें इवेंट जोड़ सकते हैं। कंप्यूटर पर आप कैलेंडर केवल लिंक से जोड़ सकते हैं, और वह भी तभी जब वह सार्वजनिक हो। Agent-Native Calendar साझा किए जा सकने वाले लिंक से दूसरे कैलेंडर जोड़ता है, जिनमें iCloud और Outlook के लिंक भी शामिल हैं।"
+    },
+    "rev:calendar:note:google-events": {
+      "h": "88404281b6bd",
+      "t": "हमारी लिस्टिंग के मुताबिक, Agent-Native Calendar Google Calendar के साथ बदलाव सिंक कर सकता है। इवेंट Google Calendar में ही रहते हैं।"
+    },
+    "rev:calendar:note:find-time": {
+      "h": "54f054e77ed2",
+      "t": "Google Calendar उन शेड्यूल की तुलना कर सकता है जिन्हें मेहमान आपके साथ साझा करते हैं। Agent-Native Calendar आपके जोड़े हुए कैलेंडरों में समय ढूँढ़ता है।"
+    },
+    "rev:calendar:note:search-events": {
+      "h": "09ca9df8ebd0",
+      "t": "Google Calendar की खोज आपके खोजे गए शब्दों से पुराने और आने वाले इवेंट ढूँढ़ती है। Agent-Native Calendar अपने कमांड बार से आपके इवेंट खोजता है।"
+    },
+    "rev:calendar:note:time-zones": {
+      "h": "f28acf1989dc",
+      "t": "Google Calendar इवेंट आपके स्थानीय टाइम ज़ोन में दिखाता है। Agent-Native Calendar में आप कैलेंडर का टाइम ज़ोन सेट कर सकते हैं और उसे हटाकर अपने आप होने वाली सेटिंग पर वापस जा सकते हैं।"
+    },
+    "rev:calendar:note:tasks": {
+      "h": "a519cd240e61",
+      "t": "Google Calendar में आप इवेंट के साथ टास्क भी रख सकते हैं। हमें Agent-Native Calendar में टास्क सूची नहीं मिली।"
+    },
+    "rev:calendar:note:booking": {
+      "h": "b23addb00ca9",
+      "t": "मुफ़्त व्यक्तिगत Google खाते को एक बुकिंग पेज मिलता है, लेकिन Workspace Frontline और Essentials में कोई नहीं मिलता। Agent-Native Calendar की स्थानीय कॉपी में, बुकिंग पेज ने व्यस्त समय छोड़ दिए और अतिथि के बुक करते ही स्लॉट हटा दिया।"
+    },
+    "rev:calendar:note:conflicts": {
+      "h": "6c7af021a0a2",
+      "t": "Google Calendar कुछ प्लान में यह सुविधा देता है, जैसे Google One Premium और Workspace Business Standard। Agent-Native Calendar बुकिंग के लिए समय ढूँढ़ते समय आपके जुड़े कैलेंडरों की जाँच करता है।"
+    },
+    "rev:calendar:note:location": {
+      "h": "eecec90ff701",
+      "t": "Google कुछ Workspace प्लान में काम की जगह की सुविधा देता है, जैसे Business Standard और Education। मुफ़्त व्यक्तिगत खातों में यह सुविधा नहीं है। Agent-Native Calendar में भी काम की जगहें हैं।"
+    },
+    "rev:calendar:note:focus": {
+      "h": "c6e620966f81",
+      "t": "Google कुछ काम और स्कूल वाले प्लान में फ़ोकस समय देता है, जैसे Workspace Business Standard, जहाँ यह आपके लिए मीटिंग कम कर सकता है। हमारी प्रकाशित तस्वीर में Agent-Native Calendar का Focus Blocks मॉड खाली समय के सुझाव देता दिखता है। हमने यह मॉड नहीं आज़माया है।"
+    },
+    "rev:calendar:note:guest-reminders": {
+      "h": "aeb97a66c57b",
+      "t": "Google कुछ प्लान में ये रिमाइंडर भेजता है, जैसे Google One Premium और Workspace Business Standard। Agent-Native Calendar बुकिंग करने वाले लोगों को ईमेल से रिमाइंडर भेजता है।"
+    },
+    "rev:calendar:note:questions": {
+      "h": "a35a93131730",
+      "t": "Agent-Native Calendar के बुकिंग पेज भी कस्टम सवाल पूछते हैं। Google Calendar में आप अपने बुकिंग पेज पर सवाल जोड़ते हैं। Workspace Frontline और Essentials में बुकिंग पेज शामिल नहीं है।"
+    },
+    "rev:calendar:note:payments": {
+      "h": "51db7d381423",
+      "t": "Google Calendar कुछ Workspace प्लान में भुगतान ले सकता है, जैसे Business Standard, लेकिन Google One में नहीं। हमें Agent-Native Calendar में भुगतान का विकल्प नहीं मिला।"
+    },
+    "rev:calendar:note:phone": {
+      "h": "828778ab747c",
+      "t": "Google Calendar के iPhone और Android ऐप हैं। Agent-Native Calendar का अपना फ़ोन ऐप नहीं है। अलर्ट पाने के लिए अपने फ़ोन पर Google Calendar रखें।"
+    },
+    "rev:calendar:v.bad[2]": {
+      "h": "480cccf4af3b",
+      "t": "**आवर्ती इवेंट्स फाइलों से इम्पोर्ट नहीं होते।** इसने हमारी आज़माई गई आवर्ती इवेंट्स वाली चारों .ics फाइलों को अस्वीकार कर दिया। Outlook और iCloud कैलेंडर केवल रीड-ओनली शेयर लिंक्स के रूप में जुड़ते हैं।"
+    },
+    "rev:calendar:story:week-planning.heading": {
+      "h": "7393b60bec6a",
+      "t": "मैं वह समय कैसे खोजूं जो सभी के लिए काम करे?"
+    },
+    "rev:calendar:story:bookings.b[0].t[0]": {
+      "h": "8b704ea27938",
+      "t": "**दोनों कैलेंडर मुफ़्त बुकिंग लिंक देते हैं।** निजी Google Calendar अकाउंट में एक बुकिंग पेज शामिल है। योग्य सशुल्क योजनाएँ एक साथ कई कैलेंडर भी जाँचती हैं, मेहमानों को रिमाइंडर भेजती हैं और Stripe भुगतान लेती हैं।"
+    },
+    "rev:calendar:story:bookings.b[1].t[0]": {
+      "h": "f1db87b95ed8",
+      "t": "Agent-Native Calendar के कोड में शामिल है "
+    },
+    "rev:calendar:story:bookings.b[1].t[4]": {
+      "h": "e312089a6f07",
+      "t": " जो एक बुकिंग के बाद समाप्त हो जाते हैं और "
+    },
+    "rev:calendar:story:bookings.b[3].t[0]": {
+      "h": "28689bb3e33a",
+      "t": "**स्थानीय बुकिंग पेज ने दो कैलेंडर टकराव छिपाए।** अतिथि ने सुबह 10 बजे बुक किया और बैठक कैलेंडर पर दिखने लगी। अगले आगंतुक को वह स्लॉट अब नहीं दिखा। दो अन्य समय उपलब्ध दिखे लेकिन जब अतिथि ने बुक करने का प्रयास किया तो वे लिए हुए बता कर लौट आए।\n\nAgent-Native Calendar भुगतान एकत्र नहीं करता। हमने होस्टेड बुकिंगों, रिमाइंडर ईमेलों या लाइव Google सिंक की जाँच नहीं की है।"
+    },
+    "rev:calendar:story:planning-limits.heading": {
+      "h": "bcaca1b6ccd8",
+      "t": "अभी भी Google Calendar की क्या ज़रूरत है?"
+    },
+    "rev:calendar:story:planning-limits.body": {
+      "h": "3e6a50df0944",
+      "t": "**टास्क सूचियां, फ़ोन अलर्ट और आवर्ती इवेंट्स वाली .ics फाइलें सभी Google Calendar में रहती हैं।** हमारी आज़माई गई, आवर्ती इवेंट्स न रखने वाली दो फाइलें स्वीकार की गईं।\n\nGoogle का Focus time योग्य कार्य और स्कूल योजनाओं पर आपके लिए आमंत्रणों को भी अस्वीकार कर सकता है। Agent-Native Calendar का वैकल्पिक Focus Blocks mod केवल 60- से 120-मिनट के अंतराल सुझाता है, और हमने इसे परीक्षण नहीं किया है।"
+    },
+    "rev:calendar:story:bookings.b[1].t[1]": {
+      "h": "62cc7cecabca",
+      "t": "अवधि के कई विकल्प, कस्टम सवाल, ज़रूरी सह-मेज़बान और मेहमानों को रिमाइंडर ईमेल"
+    },
+    "rev:calendar:story:bookings.b[1].t[2]": {
+      "h": "865ed4ed838c",
+      "t": "; साथ ही "
+    },
+    "rev:calendar:story:bookings.b[1].t[3]": {
+      "h": "ed802b3afe7e",
+      "t": "एक बार इस्तेमाल होने वाले लिंक"
+    },
+    "rev:calendar:story:bookings.b[1].t[5]": {
+      "h": "b6d54dadbecd",
+      "t": "Zoom और Google Meet लिंक"
+    },
+    "rev:calendar:story:bookings.b[1].t[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:calendar:story:bookings.b[2].img[0].alt": {
+      "h": "e048e67111ed",
+      "t": "Google का चित्र, जिसमें Google Calendar में बुकिंग रोकने वाले कैलेंडर चुनना दिखाया गया है"
+    },
+    "rev:calendar:slides[0].alt": {
+      "h": "9756b198f78b",
+      "t": "Agent-Native Calendar का सप्ताह दृश्य, जिसमें दो समय क्षेत्र और बगल में तीन इवेंट हैं: Studio planning, Review new concepts और Design workshop"
+    },
+    "rev:calendar:perf": {
+      "h": "11bfc4a7edf4",
+      "t": "**Agent-Native Calendar ने 5,000 इवेंट 1.2 सेकंड में इम्पोर्ट किए। Thunderbird को लगभग तीन मिनट लगे।** पाँच महीनों में घूमना भी Agent-Native Calendar में ज़्यादा तेज़ था। Thunderbird ने पाँच इवेंट थोड़ा तेज़ी से खोजे।"
+    },
+    "rev:calendar:story:week-planning.b[0].t[0]": {
+      "h": "6ea373b478fc",
+      "t": "**आप अपने सभी जुड़े खातों के साथ अपनी टीम के सदस्यों के कैलेंडर देख सकते हैं।** सप्ताह के लिए W दबाएँ और यह देखने के लिए P कि कौन व्यस्त है। D और M दिन और महीने के व्यू पर स्विच करते हैं, और ⌘K इवेंट खोजता है।"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].alt": {
+      "h": "292e98765941",
+      "t": "रविवार की गैलरी वॉक से शनिवार की ओपन स्टूडियो तक, सात दिनों के स्टूडियो इवेंट, बुधवार सुबह डिज़ाइन वर्कशॉप के साथ, लोकल Mac 18 पर"
+    },
+    "rev:calendar:story:week-planning.b[1].img[0].detail": {
+      "h": "0a22a898199a",
+      "t": "रविवार, 7 जनवरी से शनिवार, 13 जनवरी तक 19 इवेंट"
+    },
+    "rev:calendar:story:week-planning.b[2].t[0]": {
+      "h": "2879c1efe980",
+      "t": "बैठक को फिर से शेड्यूल करने के लिए, Find a new time आपके कैलेंडरों में खाली समय खोजता है। वैकल्पिक Conflict Preview मॉड यहाँ दिखाया गया ओवरलैप पैनल जोड़ता है। इसके 1 PM और 2 PM के सुझाव एक नमूना सप्ताह के लिए हैं।"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].alt": {
+      "h": "008afcdc19e8",
+      "t": "अतिथि फ़ॉर्म सोमवार, 28 दिसंबर को प्रशांत समय सुबह 10:30 बजे बैठक शेड्यूल करने से पहले नाम और ईमेल पता माँगता है"
+    },
+    "rev:calendar:story:bookings.b[4].img[0].detail": {
+      "h": "f767f93ec5b1",
+      "t": "बुकिंग से पहले, सुबह 10:30 चुना गया"
+    },
+    "rev:calendar:story:week-planning.b[3].img[0].alt": {
+      "h": "25c1d8a13c42",
+      "t": "Agent-Native Calendar में सिंथेटिक सप्ताह, Scheduling, Meet with और My calendars वाला साइडबार, इवेंट पैनल में Find a new time, और ओवरलैपिंग मीटिंग के लिए 1 PM और 2 PM सुझाता वैकल्पिक Conflict Preview mod दिखाते हुए"
+    },
+    "rev:calendar:story:week-planning.clip.alt": {
+      "h": "5e64d4eab2a2",
+      "t": "Agent-Native Calendar में, सप्ताह ग्रिड के ऊपर “Orchid 30” की खोज खुलती है। खोज बंद करने पर वही सप्ताह फिर से दिखता है।"
+    }
+  }
+}

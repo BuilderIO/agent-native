@@ -566,7 +566,7 @@ export default defineAction({
     const dashboardId = resolveDashboardId(args);
     const suppliedModes = [code, requestedOperations].filter(Boolean).length;
     if (suppliedModes === 0) {
-      throw new Error("provide `code` or `operations`.");
+      fail("provide `code` or `operations`.");
     }
     if (suppliedModes > 1) {
       throw new Error("provide only one of `code` or `operations`.");

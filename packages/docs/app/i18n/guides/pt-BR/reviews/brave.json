@@ -1,0 +1,592 @@
+{
+  "units": {
+    "rev:brave:title": {
+      "h": "96d3bf12df9d",
+      "t": "Avaliação do Brave Browser em 2027: vale a pena trocar o Chrome?"
+    },
+    "rev:brave:edition": {
+      "h": "1798002edeb1",
+      "t": "Dezembro de 2026 · Brave 1.101.67 para Mac · Com base na documentação e no nosso teste de velocidade da versão 1.101.68"
+    },
+    "rev:brave:intro": {
+      "h": "9cfa666d3326",
+      "t": "Brave é um navegador parecido com o Chrome, com bloqueio de anúncios integrado. **Ele pode mostrar menos anúncios sem você abrir mão das extensões, abas e senhas?**"
+    },
+    "rev:brave:choice": {
+      "h": "d056c20885ae",
+      "t": "Uma alternativa gratuita ao Google Chrome com bloqueador de anúncios integrado"
+    },
+    "rev:brave:reason": {
+      "h": "732eada9e502",
+      "t": "O Brave diz que bloqueia anúncios de terceiros desde o início e aceita extensões do Chrome."
+    },
+    "rev:brave:headline": {
+      "h": "7a46078a3a15",
+      "t": "O que posso manter do Chrome?"
+    },
+    "rev:brave:body": {
+      "h": "d3e35f5ecd0b",
+      "t": "**Seus grupos de abas podem ficar bem parecidos no Brave.** Assim como no Chrome, você pode nomear um grupo, mover suas abas para uma barra lateral ou colocar duas páginas lado a lado."
+    },
+    "rev:brave:result": {
+      "h": "5a26d8657cfa",
+      "t": "O Brave diz que você pode instalar extensões da Chrome Web Store."
+    },
+    "rev:brave:snag": {
+      "h": "2297df2ec097",
+      "t": "O Brave não sincroniza suas senhas nem suas abas pela Conta do Google. Ele usa o próprio serviço de sincronização."
+    },
+    "rev:brave:comparison": {
+      "h": "5697d03daef4",
+      "t": "Recursos"
+    },
+    "rev:brave:tradeoff": {
+      "h": "845b342f8901",
+      "t": "**A maior diferença está no que acontece antes de você instalar um bloqueador de anúncios.** O Chrome filtra apenas os anúncios mais invasivos, enquanto o Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão."
+    },
+    "rev:brave:takeaway": {
+      "h": "b0eff4959ca5",
+      "t": "**Experimente o Brave se você gosta do layout do Chrome e quer menos anúncios.** Senhas não migram do Chrome para o Brave, então mantenha o Chrome para acessos no início.\n\nContinue com o Chrome se seu empregador o gerencia ou se você quer que celular e computador continuem compartilhando abas pelo Google.\n\nExperimente o Zen se você quer um espaço separado para cada projeto e pode usar complementos do Firefox."
+    },
+    "rev:brave:feedback": {
+      "h": "2f465d2421f3",
+      "t": "Esta avaliação compara o Brave com o Google Chrome. O guia do Arc usa uma lista de verificação diferente."
+    },
+    "rev:brave:desc": {
+      "h": "c4864ca7decb",
+      "t": "O Brave é uma boa opção para quem usa o Chrome e quer bloqueio de anúncios integrado e acesso à Chrome Web Store. Continue com o Chrome se você depende do Google para sincronizar seus dispositivos."
+    },
+    "rev:brave:v.intro": {
+      "h": "3181c3a434ba",
+      "t": "Antes de defini-lo como padrão, **você consegue continuar no celular de onde parou no computador?**"
+    },
+    "rev:brave:v.good[0]": {
+      "h": "1de928c44e5f",
+      "t": "**O bloqueio de anúncios vem ativado desde o início.** O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros sem nenhuma configuração."
+    },
+    "rev:brave:v.good[1]": {
+      "h": "efb7b182cb0e",
+      "t": "**Você ainda pode usar a versão completa do uBlock Origin.** O Chrome já não executa essa extensão, mas o Brave mantém uma cópia própria nas configurações de extensões, para você ter mais controle junto com a Chrome Web Store."
+    },
+    "rev:brave:v.good[2]": {
+      "h": "9ee943956e14",
+      "t": "**Você pode levar seus favoritos.** Os nossos chegaram do Chrome com as pastas. Mantenha os dois navegadores enquanto confere os sites de que depende."
+    },
+    "rev:brave:v.good[3]": {
+      "h": "1a8ddc064137",
+      "t": "**Você pode sincronizar o celular sem uma conta.** Instale o Brave no celular e vincule os dispositivos com um código privado. Segundo o Brave, a sincronização inclui favoritos, senhas e abas abertas."
+    },
+    "rev:brave:v.bad[0]": {
+      "h": "32f3f07b899d",
+      "t": "**Talvez você ainda veja anúncios na página inicial.** Uma pessoa diz que foi por isso que saiu do Brave. A carteira de criptomoedas e o programa de recompensas ficam desativados, a menos que você os ative."
+    },
+    "rev:brave:v.bad[1]": {
+      "h": "42646f2b0a0e",
+      "t": "**Alguns sites pedem verificações extras.** Uma pessoa diz que sites que antes abriam direto agora pedem que ela prove que é humana."
+    },
+    "rev:brave:v.bad[2]": {
+      "h": "2f36037dbd38",
+      "t": "**Sua Conta do Google não manterá os dois navegadores sincronizados.** Senhas e abas não são transferidas por meio dela."
+    },
+    "rev:brave:v.bad[3]": {
+      "h": "c0305b399838",
+      "t": "**Os grupos de abas têm algumas limitações.** Você pode nomear grupos de abas e colocá-los na parte superior ou na lateral. Se quiser um espaço separado para cada projeto, experimente o Zen."
+    },
+    "rev:brave:slides[0].alt": {
+      "h": "77c9ffa1c576",
+      "t": "Uma página fictícia de anotações sobre um piquenique em Harbor, aberta no Brave. A página rola para baixo pelas caixas coloridas, faz uma pausa e depois volta ao topo."
+    },
+    "rev:brave:slides[0].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Uma página fictícia de anotações sobre um piquenique em Harbor, aberta no Brave. A página rola para baixo pelas caixas coloridas, faz uma pausa e depois volta ao topo."
+    },
+    "rev:brave:perf": {
+      "h": "a56643c261a0",
+      "t": "**O Zen desenhou uma página de miniaturas muito mais rápido que o Chrome ou o Brave**, e também terminou primeiro o manual longo e a tabela grande. Chrome e Brave ficaram próximos nas três tarefas."
+    },
+    "rev:brave:method[0][0]": {
+      "h": "cf1ef947663f",
+      "t": "Última atualização em dezembro de 2026. Comparamos o Brave 1.101.67 e o Google Chrome 159.0.8154.113 para Mac usando a documentação e as notas de lançamento dos navegadores."
+    },
+    "rev:brave:method[1][0]": {
+      "h": "20276a40de93",
+      "t": "Testamos a importação de favoritos com dados fictícios do Chrome. As respostas sobre sincronizar dispositivos e bloquear anúncios vêm do Brave. Reproduzimos um vídeo de teste protegido no Brave 1.101.68 em um Mac, mas não testamos a Netflix."
+    },
+    "rev:brave:method[2][0]": {
+      "h": "36e091155fba",
+      "t": "Um modelo Gemini ajudou a organizar as avaliações de usuários nesta página. A criadora do modelo, Google, também é responsável pelo Google Chrome."
+    },
+    "rev:brave:method[3][0]": {
+      "h": "c6255beb4b62",
+      "t": "Google Chrome é uma marca registrada da Google LLC. Esta avaliação não é endossada nem afiliada à Google de forma alguma."
+    },
+    "rev:brave:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "Arquivo Carol M. Highsmith, Biblioteca do Congresso"
+    },
+    "rev:brave:cred[1].text": {
+      "h": "6c5b14f942db",
+      "t": "Nas nossas duas páginas de exemplo, o painel Shields do Brave mostra 5 itens bloqueados no Harbor Ferries e 0 no Larkhollow Journal."
+    },
+    "rev:brave:cred[2].text": {
+      "h": "bc6c3b1dbe24",
+      "t": "Brave (MPL-2.0) para a imagem da página inicial."
+    },
+    "rev:brave:compat.heading": {
+      "h": "778f0f17cfb3",
+      "t": "Trocando o Chrome pelo Brave"
+    },
+    "rev:brave:compat.body": {
+      "h": "c331f34fd633",
+      "t": "**Mantenha o Chrome instalado até conseguir abrir seus sites salvos e entrar neles pelo Brave.**"
+    },
+    "rev:brave:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "Etapas do Google para exportar senhas"
+    },
+    "rev:brave:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "O que você pode levar"
+    },
+    "rev:brave:compat.table.takeaway": {
+      "h": "710aa442d03f",
+      "t": "Sua Conta do Google não levará suas senhas e abas para o Brave."
+    },
+    "rev:brave:compat.table.caption": {
+      "h": "7490d038f7ea",
+      "t": "Não tentamos transferir um perfil do Chrome."
+    },
+    "rev:brave:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Resultado"
+    },
+    "rev:brave:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "O que esperar"
+    },
+    "rev:brave:compat.table.row[0].c[0]": {
+      "h": "d32779564a3f",
+      "t": "O código do Brave os importa"
+    },
+    "rev:brave:compat.table.row[0].c[1]": {
+      "h": "96767188e3ba",
+      "t": "**O Brave importa os favoritos do Chrome.** Os três favoritos de teste chegaram com as pastas."
+    },
+    "rev:brave:compat.table.row[1].c[0]": {
+      "h": "4e27a1114fe0",
+      "t": "Só extensões da Web Store"
+    },
+    "rev:brave:compat.table.row[1].c[1]": {
+      "h": "360acbc2d208",
+      "t": "O Brave informa que você pode instalar extensões da Chrome Web Store. Ele também oferece uma cópia própria do uBlock Origin."
+    },
+    "rev:brave:compat.table.row[2].c[0]": {
+      "h": "ce2731d5b486",
+      "t": "Por arquivo, sem importação direta"
+    },
+    "rev:brave:compat.table.row[2].c[1]": {
+      "h": "a38a0a81d4cf",
+      "t": "O Google explica como exportar senhas do Chrome. **Qualquer pessoa que abrir o arquivo poderá lê-las, então exclua-o quando terminar.**"
+    },
+    "rev:brave:compat.table.row[3].c[0]": {
+      "h": "74e8477e28e0",
+      "t": "Não é compatível"
+    },
+    "rev:brave:compat.table.row[3].c[1]": {
+      "h": "9713d7b8a4ad",
+      "t": "O Brave usa um código de sincronização privado próprio em vez do Google. Instale o Brave no celular para compartilhar abas e senhas."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.heading": {
+      "h": "2598e25371a5",
+      "t": "O que é transferido do Chrome?"
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[0].t[0]": {
+      "h": "d149657d8875",
+      "t": "**O Brave diz que consegue importar seus favoritos do Chrome.** Você pode instalar extensões da Chrome Web Store."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[1].t[0]": {
+      "h": "749371180074",
+      "t": "**Sua Conta do Google não manterá os dois navegadores sincronizados.** Para compartilhar abas e senhas com seu celular, instale o Brave nele e vincule seus dispositivos com um código de sincronização privado."
+    },
+    "rev:brave:story:can-i-bring-everything-from-chrome.b[2].t[0]": {
+      "h": "d1510f73f375",
+      "t": "Você pode manter o Chrome instalado junto com o Brave enquanto faz a troca."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.heading": {
+      "h": "f7aab2348dd4",
+      "t": "Ele bloqueia anúncios sem configuração?"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[0].t[0]": {
+      "h": "bbb4a5d0b4ef",
+      "t": "**Não precisa instalar nada extra.** O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão. Nas nossas duas páginas de exemplo, o leão na barra de endereços relatou cinco itens bloqueados no Harbor Ferries e nenhum no Larkhollow Journal."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[1].t[0]": {
+      "h": "18a990319449",
+      "t": "Você ainda pode ver anúncios na página inicial do próprio Brave."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].alt": {
+      "h": "8d8b2c6a7a82",
+      "t": "Brave com o painel Shields aberto sobre uma página de agenda local, mostrando Shields ativado, 5 rastreadores, anúncios e mais bloqueados, e as opções avançadas expandidas"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[0].detail": {
+      "h": "106bd5433860",
+      "t": "Shields ativado"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave com as opções avançadas do Shields abertas sobre a página local do Larkhollow Journal, mostrando controles para rastreadores e anúncios, atualizações para HTTPS, scripts, impressão digital do navegador e cookies de terceiros"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[2].img[1].detail": {
+      "h": "9443ff69463e",
+      "t": "Opções avançadas"
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[3].t[0]": {
+      "h": "b6b01201d22c",
+      "t": "Se uma página parar de funcionar, desative o Shields para esse site e tente novamente. Nas opções avançadas, você pode alterar uma coisa de cada vez, como scripts ou cookies de terceiros."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[4].t[0]": {
+      "h": "05049a416874",
+      "t": "Para ter mais controle, o Brave também oferece sua própria versão do uBlock Origin, o bloqueador que o Chrome não executa mais."
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[0]": {
+      "h": "4fd522c2f398",
+      "t": "Um usuário do Brave percebeu mais interrupções durante a navegação. Ele escreveu: "
+    },
+    "rev:brave:story:can-it-block-ads-without-any-setup.b[5].t[1]": {
+      "h": "7e6d88d73c57",
+      "t": "“Muitos sites que não me mostravam esses captchas e camadas de proteção do Cloudflare agora começaram a exibi-los regularmente.”"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.heading": {
+      "h": "6715b3dc8346",
+      "t": "Preciso usar os recursos de criptomoedas?"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[0].t[0]": {
+      "h": "30605395428d",
+      "t": "**O Brave diz que a carteira e o programa de recompensas ficam desativados até você ativá-los.**"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[0]": {
+      "h": "cb34d10fc239",
+      "t": "Uma pessoa diz que levou "
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[1]": {
+      "h": "394f2c2d4b54",
+      "t": "“uns 20 segundos”"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[1].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[2].t[0]": {
+      "h": "45fe48114449",
+      "t": "**O navegador ainda pode exibir anúncios.** Uma pessoa deixou o Brave por causa dos anúncios na página inicial."
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].alt": {
+      "h": "be21f54dcef8",
+      "t": "Página inicial do Brave com fundo simples e uma caixa de pesquisa. As estatísticas abaixo mostram 0 rastreadores e anúncios bloqueados, e um painel do Rewards oferece recompensas que ficam desativadas até você ativá-las"
+    },
+    "rev:brave:story:can-i-turn-off-the-crypto-and-the-sponsored-ads.b[3].img[0].detail": {
+      "h": "d0b3b9edd263",
+      "t": "Página inicial"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.heading": {
+      "h": "a54e54b30dc7",
+      "t": "Posso colocar minhas abas na lateral?"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[0].t[0]": {
+      "h": "4ab7198c895a",
+      "t": "**Você pode experimentar uma barra lateral sem abrir mão da fileira superior de vez.** O Brave permite voltar ao layout anterior. O Chrome também oferece os dois layouts, então as abas verticais, por si só, não são um bom motivo para trocar."
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[1].img[0].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "Brave com cinco abas na barra lateral esquerda, mostrando uma revista fictícia chamada Larkhollow Journal, com fotos de um lago, um pico de montanha e um farol no litoral"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[0]": {
+      "h": "f22fb44b5cc8",
+      "t": "Se quiser um conjunto separado de abas para cada projeto, veja a "
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[1]": {
+      "h": "f4eb42636513",
+      "t": "avaliação do Zen"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.b[2].t[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:brave:qa[0][0]": {
+      "h": "c79ac0535f03",
+      "t": "O Brave sincroniza pelo Google?"
+    },
+    "rev:brave:qa[0][1]": {
+      "h": "208e8aed4921",
+      "t": "**Não, o Brave sincroniza do jeito dele.** Ele vincula dispositivos com um código privado para favoritos, senhas e abas abertas, em vez de usar uma Conta do Google."
+    },
+    "rev:brave:qa[0][2]": {
+      "h": "be1c23558fab",
+      "t": "Como funciona a sincronização do Brave"
+    },
+    "rev:brave:qa[1][0]": {
+      "h": "231bac2adf15",
+      "t": "Como transfiro as senhas salvas no Chrome?"
+    },
+    "rev:brave:qa[1][1]": {
+      "h": "576b0570ad37",
+      "t": "**Exporte-as do Chrome, importe-as para o Brave e depois exclua o arquivo.** Qualquer pessoa que abrir um arquivo de senhas em texto simples poderá ler todas as senhas nele."
+    },
+    "rev:brave:qa[1][2]": {
+      "h": "a732a82b4c33",
+      "t": "Instruções do Google para exportar senhas"
+    },
+    "rev:brave:qa[2][0]": {
+      "h": "a42981acb529",
+      "t": "Quais anúncios o Brave bloqueia?"
+    },
+    "rev:brave:qa[2][1]": {
+      "h": "0a1caf5a5191",
+      "t": "**O Brave diz que o Shields bloqueia anúncios e rastreadores de terceiros por padrão.** Nem todos os anúncios desaparecem: um usuário deixou de usar o Brave por causa dos anúncios na página inicial."
+    },
+    "rev:brave:qa[2][2]": {
+      "h": "a9fd1524e655",
+      "t": "Como funciona o Brave Shields"
+    },
+    "rev:brave:qa[3][0]": {
+      "h": "10ec572c9bbc",
+      "t": "Minhas extensões do Chrome vão funcionar?"
+    },
+    "rev:brave:qa[3][1]": {
+      "h": "9c7d4963e9d7",
+      "t": "**O Brave instala extensões da Chrome Web Store.** Extensões individuais não foram testadas, então um gerenciador de senhas pode não funcionar lá."
+    },
+    "rev:brave:qa[3][2]": {
+      "h": "148dd6e284c7",
+      "t": "Comparação do Brave com o Chrome"
+    },
+    "rev:brave:qa[4][0]": {
+      "h": "dd6cda23fa25",
+      "t": "A Netflix funciona?"
+    },
+    "rev:brave:qa[4][1]": {
+      "h": "b283f0e04a0c",
+      "t": "**Ative o Widevine para vídeo protegido.** Depois disso, um vídeo de teste protegido foi reproduzido no Brave 1.101.68 em um Mac. Não testamos a Netflix."
+    },
+    "rev:brave:qa[4][2]": {
+      "h": "49309385a3e5",
+      "t": "Informações do Brave sobre a instalação do Widevine"
+    },
+    "rev:brave:rep:fb[0].love": {
+      "h": "9e6e50514c6f",
+      "t": "**Como quase não precisam pensar nisso.**"
+    },
+    "rev:brave:rep:fb[0].miss": {
+      "h": "dae81dbae291",
+      "t": "**Menos anúncios e interrupções.** Uma pessoa foi embora por causa dos anúncios na tela inicial. Outra migrou para o Firefox depois que o navegador ficou lento."
+    },
+    "rev:brave:rep:fb[0].q[0].text": {
+      "h": "897ae0565cdf",
+      "t": "não vi nenhum anúncio desde que comecei a usar o Brave. já vem integrado, você nem pensa nisso."
+    },
+    "rev:brave:rep:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:brave:rep:fb[0].q[1].text": {
+      "h": "899461998427",
+      "t": "Muitos sites que antes não exibiam captchas nem camadas de proteção da Cloudflare começaram a mostrar isso com frequência."
+    },
+    "rev:brave:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:brave:rep:fb[0].q[2].text": {
+      "h": "ddc98a9e3d26",
+      "t": "depois que começaram a enfiar anúncios na tela inicial"
+    },
+    "rev:brave:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:brave:rep:fb[1].love": {
+      "h": "0cb195343ca9",
+      "t": "**As pessoas gostam de como os sites simplesmente funcionam.** Uma pessoa continua usando o navegador por causa da sincronização de senhas."
+    },
+    "rev:brave:rep:fb[1].miss": {
+      "h": "af47186501af",
+      "t": "**O bloqueador de anúncios e o menor impacto no computador.**"
+    },
+    "rev:brave:rep:fb[1].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "Hoje em dia, continuo usando porque mantenho minhas senhas sincronizadas pela minha Conta do Google"
+    },
+    "rev:brave:rep:fb[1].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "rev:brave:rep:fb[1].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "fazia meu Mac esquentar muito"
+    },
+    "rev:brave:rep:fb[1].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:brave:rep:fb[1].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "troquei o Chrome pelo Edge para continuar usando o ublock origin"
+    },
+    "rev:brave:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:brave:note:translate": {
+      "h": "dba28ca62172",
+      "t": "Chrome e Brave traduzem uma página inteira sem precisar de uma extensão."
+    },
+    "rev:brave:note:profiles": {
+      "h": "ee3d1aa1ffdb",
+      "t": "No Chrome, cada perfil tem seus próprios favoritos, senhas e extensões. O Brave faz o mesmo."
+    },
+    "rev:brave:note:tab-groups": {
+      "h": "f6a48833acc5",
+      "t": "Chrome e Brave chamam isso de grupos de guias."
+    },
+    "rev:brave:note:reading-list": {
+      "h": "24dd67cf4e2a",
+      "t": "Chrome e Brave têm uma lista de leitura separada para páginas salvas para ler mais tarde."
+    },
+    "rev:brave:note:private-windows": {
+      "h": "48a667389124",
+      "t": "Brave: com uma janela opcional do Tor."
+    },
+    "rev:brave:note:chrome-web-store-extensions": {
+      "h": "5a26d8657cfa",
+      "t": "O Brave diz que você pode instalar extensões da Chrome Web Store."
+    },
+    "rev:brave:note:google-account-passwords-bookmarks-and-tabs": {
+      "h": "d36aeeda95f6",
+      "t": "O Brave vincula os dispositivos por um código privado."
+    },
+    "rev:brave:note:ads-blocked-from-the-start": {
+      "h": "0330b1e7ba22",
+      "t": "O Chrome bloqueia apenas anúncios muito invasivos. O Brave diz que o Shields bloqueia anúncios de terceiros."
+    },
+    "rev:brave:note:the-original-ublock-origin": {
+      "h": "2d07649b41e2",
+      "t": "O Brave fornece uma cópia própria da extensão."
+    },
+    "rev:brave:note:built-in-ai-assistant": {
+      "h": "423e0a91bd33",
+      "t": "O Chrome tem o Gemini. O Brave tem o Leo."
+    },
+    "rev:brave:note:netflix-and-other-protected-video": {
+      "h": "ea14a55d0a8d",
+      "t": "Um vídeo de teste protegido foi reproduzido no Brave 1.101.68 em um Mac depois que ativamos o Widevine. Não testamos a Netflix."
+    },
+    "rev:brave:note:sync-between-computers": {
+      "h": "65b6ed1294a4",
+      "t": "O Chrome usa uma Conta do Google. O Brave usa um código privado de sincronização."
+    },
+    "rev:brave:note:vertical-tabs": {
+      "h": "780e98056b77",
+      "t": "Os dois navegadores oferecem uma barra lateral para as abas."
+    },
+    "rev:brave:note:two-pages-side-by-side": {
+      "h": "4c87ebba7fe6",
+      "t": "Os dois navegadores permitem usar a tela dividida."
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "O Google Chrome é gratuito em computadores e celulares. Alguns recursos do Gemini exigem um plano pago do Google AI. Verificado em dezembro de 2026."
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "As melhores alternativas ao Google Chrome"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome com cinco abas na parte superior, três delas em um grupo de abas azul chamado Winter trip, mostrando um artigo fictício do Larkhollow Journal com a foto de um farol no litoral"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "cbd5d6405dc1",
+      "t": "**O Zen desenhou uma página de miniaturas mais de três vezes mais rápido** que o Chrome e o Brave. Ele também terminou primeiro o manual longo e a tabela grande. O Chrome e o Brave tiveram resultados próximos nos três testes, apesar das notas diferentes."
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "Três tarefas, três rodadas cada, em um Mac mini."
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 de dezembro de 2026 · Fizemos estes testes em um Mac mini com M4, 16 GB e macOS 26.6.2. O Chrome 159.0.8154.113, o Brave 1.101.68 e o Zen 1.27.1b abriram nossas páginas de teste, armazenadas nesse Mac, em novos perfis sem login. Cada navegador usou uma aba normal. A janela do Zen era menor que as outras duas, mas a parte testada tinha o mesmo tamanho e estava totalmente visível nos três. Imediatamente antes e depois de cada tarefa, verificamos se algo cobria a parte da janela que medimos. O Zen ativa sozinho um modo de desenvolvedor para páginas armazenadas no Mac. Desativamos esse modo para nossa página de teste. É provável que um aviso do macOS estivesse na tela durante os testes. Ele ficava fora das três janelas dos navegadores. Repetimos uma rodada porque um atualizador de software estava em execução. Verificamos se havia atualizadores em execução nos três navegadores da mesma forma. Para o Chrome e o Brave, também verificamos se o próprio registro do atualizador havia mudado. Não fizemos essa segunda verificação no Zen. Cronometramos esses navegadores duas vezes. Usamos apenas a segunda execução, porque na primeira o Zen abriu as páginas em janelas pequenas e uma dica cobriu parte da página."
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "Os tempos não incluem abrir o navegador, carregar sites ou trocar de aba. Uma rodada foi interrompida depois do Chrome porque um atualizador de software estava em execução. Desconsideramos esse tempo e repetimos a rodada inteira."
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "Veja todos os tempos dos navegadores"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "Abra um manual"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "Pesquisar e ordenar"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "Desenhar miniaturas"
+    },
+    "gr:reviews/brave:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "Não testamos como os favoritos, as senhas, as extensões e as configurações são transferidos entre esses navegadores."
+    },
+    "gr:reviews/brave:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "Não testamos como os favoritos, as senhas, as extensões e as configurações são transferidos entre esses navegadores."
+    },
+    "gr:reviews/brave:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "hl:brave[0].text": {
+      "h": "b24d82db8f8d",
+      "t": "Rápido, leve no consumo de bateria, não vi nenhum anúncio desde que comecei a usar o Brave."
+    },
+    "hl:brave[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:brave[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "O Brave é o único navegador baseado em Chromium de que tenho conhecimento que continua a dar suporte ao Manifest V2 para o UBlock Origin, o que é fundamental para o meu caso de uso."
+    },
+    "hl:brave[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:brave[2].text": {
+      "h": "1c39317e3a7b",
+      "t": "Uso o Brave Browser para uso pessoal desde talvez 2019, e só esta semana finalmente fiquei incomodado com a lentidão que ele ficou e mudei para o Firefox."
+    },
+    "hl:brave[2].source": {
+      "h": "da41a55ad764",
+      "t": "Mastodon, 2026"
+    },
+    "hl:brave[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "Parei de usar o Brave depois que eles começaram a enfiar anúncios na tela inicial."
+    },
+    "hl:brave[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:brave:story:can-i-put-my-tabs-down-the-side.clip.alt": {
+      "h": "abad0ef979fa",
+      "t": "O Brave 1.101.68 com abas horizontais em uma página local de notas de piquenique Harbor onde ativar Vertical Tabs mostra as abas Studio schedule e Reading list na barra lateral, e desativar restaura as abas horizontais"
+    }
+  }
+}

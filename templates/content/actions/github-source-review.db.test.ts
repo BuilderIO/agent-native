@@ -149,7 +149,7 @@ let liveBodyWriterGate: typeof import("../server/lib/live-body-writer.js").liveB
 let spaceId: string;
 
 const as = async <T>(run: () => T | Promise<T>): Promise<Awaited<T>> =>
-  await runWithRequestContext({ userEmail: owner }, run);
+  await runWithRequestContext({ userEmail: owner, orgScope: "personal" }, run);
 
 async function failure(promise: Promise<unknown>) {
   try {

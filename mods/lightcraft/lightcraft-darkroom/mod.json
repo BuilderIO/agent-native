@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "id": "lightcraft-darkroom",
+  "app": "lightcraft",
+  "title": "Darkroom theme",
+  "description": "A charcoal theme with rounded floating panels, a slim tool rail and pink accents. Switch back to Charcoal at any time.",
+  "summary": "A charcoal theme with rounded floating panels, a slim tool rail and pink accents. Switch back to Charcoal at any time.",
+  "base": "4ddea79fae78d10b3d2b86ac108a26fa9ed01581",
+  "version": 2,
+  "defaultOn": false,
+  "icon": "assets/icon.svg",
+  "promoTile": "assets/preview-1.webp",
+  "screenshots": [
+    "assets/preview-1.webp",
+    "assets/preview-2.webp",
+    "assets/preview-3.webp"
+  ],
+  "author": "Agent Native",
+  "kind": "source",
+  "metadata": {
+    "intent": "Add a Darkroom dark theme to LightCraft next to Charcoal and Midnight: charcoal surfaces, a compact top bar, rounded floating side panels without a tab strip, a narrow floating tool rail and restrained pink accents. Apply it once on the first launch of the web build, keep it selectable in View > Appearance and Settings > Interface, never re-apply it after the person picks another theme, and leave saved settings readable by an unmodified build. Do not change photo rendering, tools, shortcuts or the library."
+  }
+}

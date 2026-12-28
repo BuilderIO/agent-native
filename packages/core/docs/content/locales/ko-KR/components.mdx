@@ -192,13 +192,13 @@ Toolkit 스타일에는 공유 치수가 포함됩니다. `@agent-native/toolkit
 | `<AssistantChat>`                    | `@agent-native/toolkit/app/chat`       | 표준 대화 및 작성기 런타임을 유지하면서 주변 크롬을 소유하고 싶습니다.             |
 | `<MultiTabAssistantChat>`            | `@agent-native/toolkit/app/chat`       | `AgentPanel` 크롬이 없는 프레임워크의 스레드 탭을 원합니다.                        |
 | `createHttpAgentChatRuntime()`       | `@agent-native/core/client/agent-chat` | 정규화된 채팅 이벤트를 스트리밍하는 BYO 에이전트 엔드포인트가 있습니다.            |
-| `createOpenAIAgentsChatRuntime()`    | `@agent-native/core/client/agent-chat` | OpenAI 상담원 SDK 스트림이 있고 그 주변에 표준 채팅 UI가 있기를 원합니다.          |
+| `createOpenAIAgentsChatRuntime()`    | `@agent-native/core/client/agent-chat` | OpenAI 에이전트 SDK 스트림이 있고 그 주변에 표준 채팅 UI가 있기를 원합니다.        |
 | `createOpenAIResponsesChatRuntime()` | `@agent-native/core/client/agent-chat` | OpenAI 응답 이벤트 스트림이 있고 이를 채팅 UI로 정규화하려고 합니다.               |
 | `createAgUiChatRuntime()`            | `@agent-native/core/client/agent-chat` | AG-UI 이벤트 스트림이 있고 이를 채팅 UI로 정규화하려고 합니다.                     |
 | `createClaudeAgentChatRuntime()`     | `@agent-native/core/client/agent-chat` | Claude 에이전트 SDK 스트림이 있고 이를 채팅 UI로 정규화하려고 합니다.              |
 | `createVercelAiChatRuntime()`        | `@agent-native/core/client/agent-chat` | Vercel AI SDK 스트림이 있고 이를 채팅 UI로 정규화하려고 합니다.                    |
 | `useChatThreads()`                   | `@agent-native/core/client/agent-chat` | 맞춤 스레드 목록, 기록 선택기 또는 범위 지정 채팅 UI가 필요합니다.                 |
-| `sendToAgentChat()`                  | `@agent-native/core/client/agent-chat` | 제품 작업은 상담원 채팅에서 직접 수행해야 합니다.                                  |
+| `sendToAgentChat()`                  | `@agent-native/core/client/agent-chat` | 제품 작업은 에이전트 채팅에서 직접 수행해야 합니다.                                |
 
 `AgentChatRuntime`는 표준 채팅 셸에 대한 BYO 에이전트 계약입니다. 패스
 외부 에이전트가 전원을 공급해야 하는 경우 `runtime`에서 `<AssistantChat>`까지
@@ -602,7 +602,7 @@ const collab = useCollaborativeDoc({
 ## 작업공간 리소스 {#resources}
 
 동일한 내용을 노출하고 싶을 때 `@agent-native/core/client/resources`를 사용하세요
-상담원 패널의 작업 공간 탭을 지원하는 작업 공간 리소스 모델
+에이전트 패널의 작업 공간 탭을 지원하는 작업 공간 리소스 모델
 
 | API                                                                   | 다음 경우에 사용                                                         |
 | --------------------------------------------------------------------- | ------------------------------------------------------------------------ |

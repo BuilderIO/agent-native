@@ -220,7 +220,7 @@ async function syncSelection(selection: unknown | null) {
 
 1. 读取`window.getSelection()`
 2. 将 `{ text, capturedAt }` 写入 `pending-selection-context`
-3. 聚焦客服人员聊天
+3. 聚焦代理聊天
 
 生产代理将该密钥作为立即选择上下文注入下一回合，并在其过时后忽略它。这是使“选择文本，按 Cmd+I，询问‘使其更加有力’”工作的路径，而无需用户将选择内容复制到提示中。
 
@@ -242,11 +242,11 @@ await setClientAppState(
 
 ## 查看屏幕操作 {#view-screen-action}
 
-每个模板都应该有一个 `view-screen` 操作。它读取导航和选择状态，获取相关数据，并返回用户所看到内容的快照。这是特工的眼睛。
+每个模板都应该有一个 `view-screen` 操作。它读取导航和选择状态，获取相关数据，并返回用户所看到内容的快照。这是代理的眼睛。
 
 <AnnotatedCode
   id="doc-block-1lxelj5"
-  title={"查看屏幕 — 特工的眼睛"}
+  title={"查看屏幕 — 代理的眼睛"}
   filename="actions/view-screen.ts"
   language="ts"
   code={
@@ -280,7 +280,7 @@ await setClientAppState(
 
 <Callout id="doc-block-1q75hxp" tone="info">
 
-**保持 `navigation` 和 `selection` 小。**商店 ID 加上短标签，而不是整个记录。 `view-screen` 根据需要获取事实来源，因此陈旧或庞大的状态永远不会到达代理。
+**保持 `navigation` 和 `selection` 小。** 商店 ID 加上短标签，而不是整个记录。 `view-screen` 根据需要获取事实来源，因此陈旧或庞大的状态永远不会到达代理。
 
 </Callout>
 
@@ -377,8 +377,8 @@ export const navigate = createNavigateAction();
 
 `useNavigationState` 是 **您的应用程序的钩子，而不是框架导入。** 每个模板都在 `app/hooks/use-navigation-state.ts` 上发布一个，并从应用程序 shell (`root.tsx`) 调用它一次。这是连接两个方向导航的单一位置：
 
-- **出站（UI→代理）：**每当路线改变时写入`navigation`密钥，因此代理始终知道当前视图。
-- **入站（代理 → UI）：**轮询 `navigate` 命令、运行导航并删除命令。
+- **出站（UI→代理）**：每当路线改变时写入`navigation`密钥，因此代理始终知道当前视图。
+- **入站（代理 → UI）**：轮询 `navigate` 命令、运行导航并删除命令。
 
 它很短，因为它是真实框架原语 `useAgentRouteState`（从 `@agent-native/core/client` 导出）的薄包装。您提供两个特定于应用程序的功能，框架将完成其余的工作：
 

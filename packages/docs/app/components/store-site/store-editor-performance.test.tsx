@@ -1,0 +1,148 @@
+import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
+import { renderToStaticMarkup } from "react-dom/server";
+import { MemoryRouter } from "react-router";
+import { expect, it } from "vitest";
+
+import { docsI18nCatalog } from "../../i18n";
+import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import { buildReviewPages } from "../../lib/store-review.server";
+import {
+  abletonLivePerformance,
+  abletonLiveTrial,
+} from "./guides/ableton-live-performance";
+import {
+  solidworksPerformance,
+  solidworksTrial,
+} from "./guides/solidworks-performance";
+import {
+  genOfficeDocsTrial,
+  wordPerformance,
+  wordTrial,
+} from "./guides/word-performance";
+import { EditorPerformance } from "./store-editor-performance";
+import { guideScore } from "./store-file-results";
+
+it("shows Word document sizes as secondary text and keeps setup in expanded timings", () => {
+  const html = renderToStaticMarkup(
+    <MemoryRouter>
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <EditorPerformance
+          trial={wordTrial}
+          extras={[genOfficeDocsTrial]}
+          slug="word"
+          text={wordPerformance}
+          summary={wordPerformance.summary}
+        />
+      </AgentNativeI18nProvider>
+    </MemoryRouter>,
+  );
+  // oracle-change: Keep workload sizes visible but reserve setup details for expanded timings.
+  const [chart = "", body = ""] = html.split("</summary>");
+  const [expanded = "", below = ""] = body.split("</details>");
+  expect(chart).toContain("Open an illustrated document");
+  for (const size of [
+    "836,000 words · 49 images",
+    "1.7 million words",
+    "418,000 words · 25 images",
+  ])
+    expect(chart).toContain(`text-[var(--b-text-secondary)]">${size}</span>`);
+  // oracle-change: The separate long-document grades appear beside the summary, with their own evidence below.
+  expect(chart).toContain(
+    "GenOffice Docs earned a D and LibreOffice Writer an A",
+  );
+  expect(expanded).toContain("Replace 2,743 matches");
+  expect(expanded).toContain(genOfficeDocsTrial.source);
+  expect(expanded).toContain("GenOffice split one line");
+  expect(chart).not.toContain(wordPerformance.note);
+  expect(expanded).toContain(wordPerformance.note);
+  expect(below).not.toContain(wordPerformance.note);
+});
+
+it("keeps timed-version notes inside Show all timings without losing them", () => {
+  const html = renderToStaticMarkup(
+    <MemoryRouter>
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <EditorPerformance
+          trial={solidworksTrial}
+          extras={[]}
+          slug="solidcraft"
+          text={solidworksPerformance}
+          summary={solidworksPerformance.summary}
+        />
+      </AgentNativeI18nProvider>
+    </MemoryRouter>,
+  );
+  const [visible = "", details = ""] = html.split("Show all timings");
+  for (const version of ["0.71.0", "0.69.1", "26.3.0"]) {
+    expect(visible).not.toContain(version);
+    expect(details).toContain(version);
+  }
+  expect(details).toContain(
+    "We timed SolidCraft 0.71.0 on Windows. Most other checks on this page come from its 0.69.1 documentation.",
+  );
+  expect(details).toContain(
+    "We timed FreeCAD 26.3.0 on Windows. Most other checks on this page used 26.3.0 on Linux.",
+  );
+});
+
+it("keeps grade caveats visible while moving version numbers inside Show all timings", () => {
+  const html = renderToStaticMarkup(
+    <MemoryRouter>
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <EditorPerformance
+          trial={abletonLiveTrial}
+          extras={[]}
+          slug="helio"
+          text={abletonLivePerformance}
+          summary={abletonLivePerformance.summary}
+        />
+      </AgentNativeI18nProvider>
+    </MemoryRouter>,
+  );
+  const [visible = "", details = ""] = html.split("Show all timings");
+  expect(visible).toContain("Opening the note editor counts");
+  expect(visible).not.toContain("on Linux without a graphics card");
+  expect(visible).not.toContain("3.18");
+  expect(visible).not.toContain("159.0.8154.112");
+  expect(details).toContain("on Linux without a graphics card");
+  expect(details).toContain("3.18");
+  expect(details).toContain("159.0.8154.112");
+});
+
+it("keeps timed-version details in the method/how-we-tested blocks of Markdown pages", () => {
+  const reviewMd = buildReviewPages(
+    guideScore,
+    "https://agent-native.com",
+  ).find((page) => page.path === "/apps/reviews/solidcraft/")?.markdown;
+  expect(reviewMd).toBeDefined();
+  const perfSection =
+    reviewMd?.split("## Performance").at(1)?.split("\n## ").at(0) ?? "";
+  expect(perfSection).not.toContain("0.71.0");
+  expect(perfSection).not.toContain("26.3.0");
+  const howTested = reviewMd?.split("## How we tested").at(1) ?? "";
+  expect(howTested).toContain(
+    "We timed SolidCraft 0.71.0 on Windows. Most other checks on this page come from its 0.69.1 documentation.",
+  );
+  expect(howTested).toContain(
+    "We timed FreeCAD 26.3.0 on Windows. Most other checks on this page used 26.3.0 on Linux.",
+  );
+
+  const comparisonMd = buildAlternativesPages("true").find(
+    (page) => page.path === "/apps/alternatives/solidworks/",
+  )?.markdown;
+  expect(comparisonMd).toBeDefined();
+  const compPerf =
+    comparisonMd?.split("## Performance").at(1)?.split("\n## ").at(0) ?? "";
+  const firstRow = compPerf.indexOf("- Open a model with 4,000 parts");
+  expect(firstRow).toBeGreaterThan(0);
+  const beforeRows = compPerf.slice(0, firstRow);
+  const afterRows = compPerf.slice(firstRow);
+  expect(beforeRows).not.toContain("0.71.0");
+  expect(beforeRows).not.toContain("26.3.0");
+  expect(afterRows).toContain(
+    "We timed SolidCraft 0.71.0 on Windows. Most other checks on this page come from its 0.69.1 documentation.",
+  );
+  expect(afterRows).toContain(
+    "We timed FreeCAD 26.3.0 on Windows. Most other checks on this page used 26.3.0 on Linux.",
+  );
+});

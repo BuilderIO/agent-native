@@ -12,6 +12,7 @@ import { assertRecordingNotExpired } from "../server/lib/recording-read-access.j
 import { getCurrentOwnerEmail } from "../server/lib/recordings.js";
 import { uploadRecordingMedia } from "../server/lib/upload-recording-media.js";
 import { requiresConfiguredVideoStorage } from "../server/lib/video-storage.js";
+import { assertReadableTimeline } from "../server/lib/viewer-cuts.js";
 import { decodeDataUrl } from "./lib/data-url.js";
 import { assertNativeRecordingMedia } from "./lib/native-media.js";
 
@@ -183,6 +184,12 @@ export default defineAction({
       }
 
       const previousEditsJson = current.editsJson;
+      try {
+        assertReadableTimeline(previousEditsJson);
+      } catch (error) {
+        await discardUpload();
+        throw error;
+      }
       const edits = parseEdits(previousEditsJson);
 
       if (thumbnailPatch) edits.thumbnail = thumbnailPatch;

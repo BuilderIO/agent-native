@@ -1,0 +1,608 @@
+{
+  "units": {
+    "rev:squoosh:title": {
+      "h": "e2dbeeadda31",
+      "t": "Squoosh 評測：2027 年能取代 TinyPNG 嗎？"
+    },
+    "rev:squoosh:edition": {
+      "h": "72f2560678de",
+      "t": "2026 年 12 月審閱"
+    },
+    "rev:squoosh:intro": {
+      "h": "b2c40a3dc687",
+      "t": "不把照片上傳到別人的伺服器，**照片最多能縮小到什麼程度**，才不會讓細節變得模糊？手動調整每張圖片，值得放棄 TinyPNG 的批次處理佇列嗎？"
+    },
+    "rev:squoosh:choice": {
+      "h": "f772448a6e07",
+      "t": "TinyPNG 的免費開源替代工具"
+    },
+    "rev:squoosh:reason": {
+      "h": "3acbaa02006a",
+      "t": "Squoosh 會在儲存前顯示畫質損失，圖片也會留在您的電腦上。這種掌控感的代價是一次只能處理一張圖片。"
+    },
+    "rev:squoosh:headline": {
+      "h": "3903ca1bcdec",
+      "t": "您希望多大程度掌控檔案大小？"
+    },
+    "rev:squoosh:body": {
+      "h": "cf7c7efb2c94",
+      "t": "**您可以將照片拖放到任一款應用程式中，但 TinyPNG 會自行選擇設定。**Squoosh 則讓您調整畫質時，比較壓縮後的圖片和原圖。"
+    },
+    "rev:squoosh:result": {
+      "h": "f75a80488744",
+      "t": "在降低畫質之前先縮小寬幅照片，通常能減少更多位元組且模糊較少。將畫質調到 100% 反而可能讓檔案比原圖更大。"
+    },
+    "rev:squoosh:snag": {
+      "h": "235c2f0a007e",
+      "t": "Squoosh 一次只會開啟一張圖片，而且每開啟新檔案都會重設設定，因此處理 50 張圖片就得重複做 50 次相同選擇。"
+    },
+    "rev:squoosh:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:squoosh:tradeoff": {
+      "h": "4f8e647d8d98",
+      "t": "**Squoosh 讓您自行取捨檔案大小與細節。**比較兩張圖片時，您可以調整畫質、尺寸和格式。\n\nTinyPNG 也能移除背景，並在您將圖片加入 WordPress 時進行壓縮。"
+    },
+    "rev:squoosh:takeaway": {
+      "h": "74b23b821dcf",
+      "t": "**如果有重要照片想仔細檢查或保存在電腦上，請使用 Squoosh**，尤其是檔案超過 TinyPNG 免費版的 5 MB 限制時。\n\n**批次處理產品圖片、使用 WordPress 自動上傳、移除背景，或縮小 SVG 且不將它轉成像素時，請繼續使用 TinyPNG**。\n\nSquoosh 的主要程式碼上次更新於 2024 年 8 月。如果您也想免費在本機批次壓縮 WebP 或 PNG，請試試 MAZANOKE。"
+    },
+    "rev:squoosh:feedback": {
+      "h": "939b7b6abba5",
+      "t": "Squoosh 的使用者回饋大多來自 Hacker News、Lemmy 和 YouTube。"
+    },
+    "rev:squoosh:desc": {
+      "h": "6c5807f259a8",
+      "t": "Squoosh 可讓您在瀏覽器中縮小照片，並在儲存前查看細節損失了多少。TinyPNG 每次免費使用最多可處理 20 張圖片。"
+    },
+    "rev:squoosh:v.intro": {
+      "h": "b2c40a3dc687",
+      "t": "不把照片上傳到別人的伺服器，**照片最多能縮小到什麼程度**，才不會讓細節變得模糊？手動調整每張圖片，值得放棄 TinyPNG 的批次處理佇列嗎？"
+    },
+    "rev:squoosh:v.good[0]": {
+      "h": "dbc449ba50f8",
+      "t": "**儲存前先看看畫質損失。**調整畫質、格式或尺寸，並在預覽中留意邊緣是否出現方塊狀失真。"
+    },
+    "rev:squoosh:v.good[1]": {
+      "h": "d5fb294957f7",
+      "t": "**您的圖片會留在自己的電腦上。**Squoosh 會將檔案大小回報給 Google Analytics，而 TinyPNG 可能會保留您上傳的圖片，最長可達 48 小時。"
+    },
+    "rev:squoosh:v.good[2]": {
+      "h": "4fd463275113",
+      "t": "**在同一個畫面調整大小並比較新式格式。**可在 MozJPEG、OxiPNG、WebP、AVIF 和測試版 JPEG XL 之間切換，不受 TinyPNG 免費版 5 MB 檔案限制。"
+    },
+    "rev:squoosh:v.bad[0]": {
+      "h": "3acc4973b62c",
+      "t": "**Squoosh 一次只處理一張圖片，而且開啟下一個檔案時會重設設定。**免費的 Agent-Native 批次模組只會儲存 JPEG。"
+    },
+    "rev:squoosh:v.bad[1]": {
+      "h": "2893251c54f6",
+      "t": "**需要透明背景時，請選擇 OxiPNG 或 WebP。**TinyPNG 會保留 PNG 的原始格式，而在 Squoosh 中存成 JPEG 會失去透明背景。"
+    },
+    "rev:squoosh:v.bad[2]": {
+      "h": "244295fddbdc",
+      "t": "**使用某些編碼器處理大型檔案時需要耐心等候。**在我們的測試中，OxiPNG 處理一張非常大的照片時停住了；也有一位 Android 使用者回報切換到 AVIF 時遇到記憶體錯誤。"
+    },
+    "rev:squoosh:slides[0].alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "在 Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改為 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；再關閉 Resize，就會還原原始設定。"
+    },
+    "rev:squoosh:slides[0].clip.alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "在 Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改為 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；再關閉 Resize，就會還原原始設定。"
+    },
+    "rev:squoosh:perf": {
+      "h": "d0bfb86c0695",
+      "t": "MAZANOKE 完成三項工作的速度都是最快的。它的 JPEG 在 1.1 秒內完成壓縮，相較之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。PNG 處理方面 TinyPNG 勝過 Squoosh，5.3 秒對 6.8 秒。先前的測試只涵蓋轉換，未納入 TinyPNG，而且由於 MAZANOKE 的 PNG 匯出較慢，給了它較低的評級。"
+    },
+    "rev:squoosh:method[0][0]": {
+      "h": "40542c7c911c",
+      "t": "本比較參考了開發者提供的文件和公開程式碼。批次處理範例展示的是 Agent-Native 中的 Compress multiple images 模組。TinyPNG 的限制是以其免費網站為準。"
+    },
+    "rev:squoosh:method[1][0]": {
+      "h": "5553c884d1c6",
+      "t": "在 Mac 上使用 Chrome 處理一張 51 百萬像素的照片時，OxiPNG 兩次嘗試都在三分鐘內沒有產生檔案，而 Browser PNG 約兩秒就完成。照片載入完成前選擇 WebP，三次嘗試都沒有產生檔案，也沒有顯示訊息；載入完成後則每次都能正常使用。"
+    },
+    "rev:squoosh:method[2][0]": {
+      "h": "6e4e13fe4c53",
+      "t": "本頁使用者評論由 Gemini 模型協助整理。Gemini 的開發者 Google 也開發了 Squoosh。"
+    },
+    "rev:squoosh:compat.heading": {
+      "h": "ded027e09d1d",
+      "t": "Squoosh 能開啟 iPhone 照片和其他格式嗎？"
+    },
+    "rev:squoosh:compat.evidence": {
+      "h": "12283ec463eb",
+      "t": "為什麼 HEIC 取決於您的瀏覽器"
+    },
+    "rev:squoosh:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您需要準備什麼"
+    },
+    "rev:squoosh:compat.table.takeaway": {
+      "h": "5213e58a46ac",
+      "t": "**HEIC 是否支援取決於你的瀏覽器，而且 SVG 會存成扁平像素檔。**先匯出一份 JPEG 副本，就能繞過 Chrome 對 HEIC 的缺口。"
+    },
+    "rev:squoosh:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:squoosh:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用時的情況"
+    },
+    "rev:squoosh:compat.table.row[0].c[0]": {
+      "h": "25fc233f8184",
+      "t": "視瀏覽器而定"
+    },
+    "rev:squoosh:compat.table.row[0].c[1]": {
+      "h": "ed3be893fd1f",
+      "t": "Squoosh 會依靠瀏覽器開啟 HEIC 照片。如果照片無法在 Chrome 中開啟，**轉成 JPEG 前先試試 Safari**。"
+    },
+    "rev:squoosh:compat.table.row[1].c[0]": {
+      "h": "7ccad76b0c81",
+      "t": "以像素儲存"
+    },
+    "rev:squoosh:compat.table.row[1].c[1]": {
+      "h": "81f4d8d28a97",
+      "t": "Squoosh 儲存的是由像素組成的圖片，不是可編輯的圖稿。"
+    },
+    "rev:squoosh:compat.table.row[2].c[0]": {
+      "h": "189801c22be6",
+      "t": "OxiPNG/WebP 可保留透明背景"
+    },
+    "rev:squoosh:compat.table.row[2].c[1]": {
+      "h": "700b9b86b7f3",
+      "t": "**JPEG 無法保留透明背景。**開啟 Reduce palette 會減少顏色，並可能讓柔和邊緣出現色帶。"
+    },
+    "rev:squoosh:story:quality.heading": {
+      "h": "ab6784cb875c",
+      "t": "JPEG 最小可以壓到什麼程度，還不會看起來塊狀感很重？"
+    },
+    "rev:squoosh:story:quality.b[0].t[0]": {
+      "h": "78e74bcb1411",
+      "t": "**在畫質 11 的情況下，燈塔照片小於 50 kB，邊緣也開始碎裂。**把 JPEG 滑桿從 75 拉到 11，檔案就從 374 kB 降到 48.8 kB。"
+    },
+    "rev:squoosh:story:quality.b[1].t[0]": {
+      "h": "14d5e56ef0d3",
+      "t": "TinyPNG 會自動選擇設定。Squoosh 會隨著您移動滑桿更新分割預覽，讓您判斷縮小檔案是否值得犧牲細節。"
+    },
+    "rev:squoosh:story:quality.clip.alt": {
+      "h": "def07be9c3bf",
+      "t": "本機 loopback 中的 Squoosh 裡有 Carol M. Highsmith 的 Heceta Head Lighthouse 照片，把 MozJPEG Quality 滑桿從 75 一步步降到 11 會把檔案從 374 kB 砍到 48.8 kB，天空變塊狀、邊緣破碎，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
+    },
+    "rev:squoosh:story:transparent.heading": {
+      "h": "ab6ceea70df9",
+      "t": "標誌能保留透明背景嗎？"
+    },
+    "rev:squoosh:story:transparent.b[0].t[0]": {
+      "h": "97568a4f75c8",
+      "t": "**OxiPNG 和無損 WebP 在每個像素都保留了相同的透明度**（將我們的 46.8 kB 標誌縮小到 21.3 kB 和 18.1 kB）。JPEG 會捨棄透明度，而開啟 Reduce palette 可能讓柔和陰影或漸層出現色帶。"
+    },
+    "rev:squoosh:story:many-images.heading": {
+      "h": "7d1b5f3479af",
+      "t": "可以縮小整個資料夾的圖片嗎？"
+    },
+    "rev:squoosh:story:many-images.b[0].t[0]": {
+      "h": "ab2f7e2b0191",
+      "t": "**批次處理時，TinyPNG 更方便。**免費網站每次可處理 20 張圖片，而 Squoosh 一次只會開啟一張，每開啟新檔案都會重設設定。"
+    },
+    "rev:squoosh:story:many-images.b[1].t[0]": {
+      "h": "c8127558a0f6",
+      "t": "Agent-Native 的選用 Compress multiple images 模組可將多張 JPEG 一起存成 ZIP，或分別儲存，且不會動到原始檔。透明標誌請逐張匯出；若要在本機免費批次處理 WebP 和 PNG，也可以試試 MAZANOKE。"
+    },
+    "rev:squoosh:story:many-images.b[2].img[0].alt": {
+      "h": "784f2a2678d5",
+      "t": "Squoosh 首頁，放進三張照片，批次處理表將它們從 2.06 MB 壓縮到 558 kB，並停留在結果畫面，然後返回首頁。"
+    },
+    "rev:squoosh:story:many-images.b[2].img[0].detail": {
+      "h": "6529f2f49317",
+      "t": "使用模組"
+    },
+    "rev:squoosh:story:many-images.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "以我們的 "
+    },
+    "rev:squoosh:story:many-images.credit[1]": {
+      "h": "21db7edc5021",
+      "t": "Compress multiple images"
+    },
+    "rev:squoosh:story:many-images.credit[2]": {
+      "h": "ee51623ea85c",
+      "t": " 模組展示。"
+    },
+    "rev:squoosh:story:many-images.credit[3]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith 檔案館，美國國會圖書館"
+    },
+    "rev:squoosh:story:many-images.credit[4]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:squoosh:story:many-images.credit[5]": {
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
+    },
+    "rev:squoosh:story:many-images.credit[6]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:squoosh:story:many-images.credit[7]": {
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
+    },
+    "rev:squoosh:qa[0][0]": {
+      "h": "2d2ffcbad42e",
+      "t": "Squoosh 真的免費嗎？"
+    },
+    "rev:squoosh:qa[0][1]": {
+      "h": "83e813f13788",
+      "t": "**Squoosh 免費使用，無須帳戶。**其程式碼為開放原始碼。"
+    },
+    "rev:squoosh:qa[0][2]": {
+      "h": "a4556b38a168",
+      "t": "Squoosh 的授權"
+    },
+    "rev:squoosh:qa[1][0]": {
+      "h": "ba97d84b62af",
+      "t": "Squoosh 會上傳我的圖片嗎？"
+    },
+    "rev:squoosh:qa[1][1]": {
+      "h": "3cac064c862e",
+      "t": "**圖片會留在您的電腦上。**Squoosh 會將壓縮前後的檔案大小，以及一般訪客資料傳送給 Google Analytics。"
+    },
+    "rev:squoosh:qa[1][2]": {
+      "h": "c199d91be05e",
+      "t": "Squoosh 的隱私說明"
+    },
+    "rev:squoosh:qa[2][0]": {
+      "h": "15dbf3a1a5b2",
+      "t": "沒有網路也能使用 Squoosh 嗎？"
+    },
+    "rev:squoosh:qa[2][1]": {
+      "h": "b775f16cb0df",
+      "t": "**先用您要離線使用的瀏覽器開啟一次 Squoosh 網頁版**。您也可以從瀏覽器安裝，讓它在獨立視窗中開啟。"
+    },
+    "rev:squoosh:qa[2][2]": {
+      "h": "578f4c40513c",
+      "t": "Squoosh 如何為下次使用做好準備"
+    },
+    "rev:squoosh:qa[3][0]": {
+      "h": "cedc9c593fd0",
+      "t": "Squoosh 還有持續更新嗎？"
+    },
+    "rev:squoosh:qa[3][1]": {
+      "h": "d1734a86cbe3",
+      "t": "Squoosh 的主要程式碼**上次更新於 2024 年 8 月**。如果您需要特定格式，切換前請先確認它能在您的瀏覽器中使用。"
+    },
+    "rev:squoosh:qa[3][2]": {
+      "h": "33bf9b165093",
+      "t": "我們檢查時 Squoosh 最近一次變更的時間"
+    },
+    "rev:squoosh:qa[4][0]": {
+      "h": "ed7c76d23d31",
+      "t": "圖片該存成 WebP 還是 AVIF？"
+    },
+    "rev:squoosh:qa[4][1]": {
+      "h": "caf9fb770ebd",
+      "t": "**請先使用支援度廣的 WebP，並在最大張的照片上比較 AVIF。**AVIF 通常能產生較小的檔案，但有一位 Android 使用者回報記憶體錯誤，因此請保留原始檔。"
+    },
+    "rev:squoosh:qa[4][2]": {
+      "h": "5e5158a9ebb4",
+      "t": "Squoosh 的網頁編輯器"
+    },
+    "rev:squoosh:rep:fb[0].love": {
+      "h": "661e17686d51",
+      "t": "有位使用者認為，在檔案大小相同的情況下，**TinyPNG 的圖片品質**比 Photoshop 好。"
+    },
+    "rev:squoosh:rep:fb[0].q[0].text": {
+      "h": "7ab6283c6aea",
+      "t": "TinyPNG 輸出的 jpg 和 ping 檔案，一直比 Photoshop 的匯出演算法看起來更好，檔案大小也一樣。"
+    },
+    "rev:squoosh:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:squoosh:rep:fb[0].q[1].text": {
+      "h": "483407f57204",
+      "t": "你也可以用 https://tinypng.com 這類工具幫你做（大致上是）有損 PNG 壓縮。效果還不錯。"
+    },
+    "rev:squoosh:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:squoosh:rep:fb[1].love": {
+      "h": "25aecceea649",
+      "t": "有位使用者喜歡**縮小大型圖片的版面設計**。"
+    },
+    "rev:squoosh:rep:fb[1].miss": {
+      "h": "05ad9057d936",
+      "t": "有位使用者表示，**設定選項的數量可能讓人不知所措**。"
+    },
+    "rev:squoosh:rep:fb[1].q[0].text": {
+      "h": "dfd90e783304",
+      "t": "如果您想盡可能縮小檔案，或比較不同格式，squoosh 還不錯"
+    },
+    "rev:squoosh:rep:fb[1].q[0].source": {
+      "h": "851acb668940",
+      "t": "Blocs 論壇，2025 年"
+    },
+    "rev:squoosh:rep:fb[1].q[1].text": {
+      "h": "47b94da9e95a",
+      "t": "https://squoosh.app/ 一直是我的首選。介面很棒，能讓我輕鬆完成最常需要做的事：縮小大型圖片檔案。"
+    },
+    "rev:squoosh:rep:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:squoosh:rep:fb[1].q[2].text": {
+      "h": "8d5f37015f7b",
+      "t": "Squoosh 很棒，但對一般使用者來說，這麼多參數讓人不知所措，結果也有點奇怪。"
+    },
+    "rev:squoosh:rep:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:squoosh:rep:fb[1].q[3].text": {
+      "h": "bd565eac4631",
+      "t": "他們離開 Google 之後，CLI 專案就被放棄了，網頁版似乎也一樣。"
+    },
+    "rev:squoosh:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "orig:tinypng:plans": {
+      "h": "cb1cef0f6381",
+      "t": "TinyPNG 免費網站每次可處理**最多 20 張圖片，每張最大 5 MB**，並支援三種格式轉換。\n\nWeb Pro 每月 $3.25，Web Ultra 每月 $12.42，兩者皆按年付款。查閱於 2026 年 12 月。"
+    },
+    "orig:tinypng:guideLink": {
+      "h": "3b3fe13070f7",
+      "t": "比較免費的 TinyPNG 替代方案"
+    },
+    "orig:tinypng:perf.summary": {
+      "h": "c6c99b37130e",
+      "t": "**處理大型 WebP 時，MAZANOKE 最快完成。**處理 PNG 時，Squoosh 的 Browser PNG 約花兩秒，MAZANOKE 則花了一分 45 秒。\n\nSquoosh 會保留每個像素；MAZANOKE 則會減少色彩，將檔案縮小到原本的三分之一。如果 OxiPNG 卡住了，可以試試 Browser PNG，我們測試時也遇到這個情況。\n\nPNG 匯出速度慢，拉低了 MAZANOKE 的評分。我們沒有測量 TinyPNG 線上服務的時間。"
+    },
+    "orig:tinypng:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "三項工作各執行三輪的中位時間 · 2026 年 12 月 25 日"
+    },
+    "orig:tinypng:perf.method": {
+      "h": "ee2479247349",
+      "t": "我們於 2026 年 12 月 25 日，在同一台 Mac mini（M4、10 核心、16 GB 記憶體、macOS 26.6.2）和 Chrome 159 中，測量 Squoosh (squoosh.app) 與 MAZANOKE 1.1.7 的速度。兩款應用程式都使用同一張 51 百萬像素、10 MB 的 JPEG 照片，載入後離線運作。兩次嘗試中，OxiPNG 都在三分鐘內未能產生檔案，因此我們改用 Browser PNG。產生的 PNG 在 Squoosh 中為 75.1 MB，在 MAZANOKE 中為 25.1 MB。若不計 PNG，MAZANOKE 會得到 A，Squoosh 則會得到 C。每款應用程式的每項工作都測了三次，採用中間那次的時間。各輪測試的工作時間差異都不超過 3%。每項工作都給每款應用程式十分之一秒，不扣分。"
+    },
+    "orig:tinypng:perf.limits": {
+      "h": "def50c244f48",
+      "t": "每項工作的計時從交付照片開始，到完成的檔案存入磁碟為止。兩項全尺寸工作都保留照片的 8,256 x 6,192 像素尺寸。第三項工作會將照片縮小至 6,000 x 4,500。兩項 WebP 工作都使用 80 的品質設定。兩個 PNG 檔案的處理方式不同：Squoosh 保留每個像素，MAZANOKE 則減少色彩。如果你要轉成 WebP，PNG 的時間對你來說並不重要。Squoosh 每次處理新照片都會忘記設定，因此選擇設定也算在它的時間內。我們的腳本在照片顯示後立即完成設定。MAZANOKE 會保留設定並立即開始，所以我們事先設定好。我們腳本自己的檢查約佔 Squoosh 每次計時的 0.2 秒。扣除這些時間後，兩者的評級都不變。PNG 使用的是 Squoosh 的「Browser PNG」。兩個應用程式的 80 品質設定代表的品質並不相同。WebP 檔案大小幾乎相同：全尺寸為 2.9 MB，縮至 6,000 像素時為 1.6 MB。我們也確認了完成後的圖片看起來相近。我們拍攝的畫面沒有顯示 MAZANOKE 的設定，因此腳本改為在每項工作開始前讀取設定。先前版本的大多數工作都在一秒內完成，因此我們選擇這些較大的工作來測試。我們事先看過未計時的結果，知道 MAZANOKE 處理 PNG 需要很久。先前的測試讓 Squoosh 等待的時間比實際使用者需要等待的更長，因此我們捨棄那些時間並重新測試。操作前，我們確認應用程式位於最前方，但沒有全程錄製螢幕，因此短暫的干擾可能沒有被發現。"
+    },
+    "orig:tinypng:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次執行結果"
+    },
+    "gr:reviews/squoosh:Squoosh:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "這些應用程式只會縮小圖片，所以沒有需要帶走的東西。"
+    },
+    "gr:reviews/squoosh:Squoosh:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "不適用"
+    },
+    "gr:reviews/squoosh:TinyPNG:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "這些應用程式只會縮小圖片，所以沒有需要帶走的東西。"
+    },
+    "gr:reviews/squoosh:TinyPNG:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "不適用"
+    },
+    "rev:squoosh:method[3][0]": {
+      "h": "3265412cc73b",
+      "t": "Google 是 Google LLC 的商標。本評測未獲 Google 背書，也與 Google 毫無關聯。"
+    },
+    "rev:squoosh:compat.body": {
+      "h": "02b225b4d8ff",
+      "t": "**Squoosh 中的 AVIF 和 JPEG XL 還有不少粗邊角。**Squoosh 仍將 JPEG XL 標示為 beta，一位 Android 使用者回報，切換到 AVIF 時出現記憶體錯誤。"
+    },
+    "rev:squoosh:compat.table.row[3].c[0]": {
+      "h": "b4a94b7abf29",
+      "t": "沒有檔案大小上限"
+    },
+    "rev:squoosh:compat.table.row[3].c[1]": {
+      "h": "bdf4df758301",
+      "t": "TinyPNG 免費網站的上限是 5 MB。Squoosh 沒有檔案大小上限，但**選擇 WebP 前，請等非常大的照片載入完成**；如果 OxiPNG 停住了，請改用 Browser PNG。"
+    },
+    "rev:squoosh:story:quality.b[2].t[0]": {
+      "h": "c19449e16f93",
+      "t": "也請留意輸出檔案大小。使用者回報，將畫質調到 100% 或使用高畫質 WebP，可能會產生比原始檔更大的檔案；先縮小寬幅照片，通常能減少更多位元組，也較不容易模糊。"
+    },
+    "rev:squoosh:story:transparent.b[2].t[0]": {
+      "h": "295464ae3dbe",
+      "t": "處理非常大的照片時，OxiPNG 可能會停住。在我們的測試中，改用 Browser PNG 約兩秒就完成，不過它會保留所有色彩，並產生大得多的檔案。"
+    },
+    "rev:squoosh:story:formats-and-limits.heading": {
+      "h": "49939036c9bf",
+      "t": "我能把照片控制在上傳上限內嗎？"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
+      "h": "c0ce31c5c16d",
+      "t": "**選用的 Limit size mod 會調整品質，讓檔案符合您設定的上限。**上限設為 200 KB 時，沙漠照片輸出的大小是 193 KB。這個 mod 可搭配 MozJPEG、有損 WebP 和 AVIF 使用。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "如果不用這個 mod，請把同一張照片放在兩邊，手動調整品質。比較檔案大小，再放大檢查哪種格式保留較多細節。Squoosh 也有測試版的 JPEG XL。"
+    },
+    "rev:squoosh:qa[5][0]": {
+      "h": "ca3a925689fc",
+      "t": "可以為 Squoosh 加上批次壓縮、裁切或檔案大小限制嗎？"
+    },
+    "rev:squoosh:qa[5][1]": {
+      "h": "84b35b79eaaf",
+      "t": "**Agent-Native 有五個可直接使用的模組：**Compress multiple images、Crop freely、Limit size、Choose background 和 Compression recipes。您也可以描述想新增的模組，或自行編輯 Squoosh 的開放原始碼。"
+    },
+    "rev:squoosh:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "什麼是模組"
+    },
+    "rev:squoosh:note:shrink-jpeg-photos": {
+      "h": "484588b23b7e",
+      "t": "兩者都能直接壓縮 JPEG，無需設定。Squoosh 預設使用 MozJPEG，您可以自行調整畫質。"
+    },
+    "rev:squoosh:note:shrink-pngs-and-keep-the-transparent-background": {
+      "h": "4d04dffbc5cd",
+      "t": "TinyPNG 會自動減少色彩數量。在 Squoosh 中，開啟 Reduce palette 就能做出相同取捨；若要保留所有色彩，請關閉此選項，並以原始尺寸檢查柔和邊緣。"
+    },
+    "rev:squoosh:note:choose-the-quality-and-watch-it-change": {
+      "h": "d11d86a0a632",
+      "t": "Squoosh 會隨著您移動滑桿更新分割預覽。TinyPNG 會自動選擇壓縮設定，沒有畫質滑桿。"
+    },
+    "rev:squoosh:note:make-the-picture-smaller-in-pixels": {
+      "h": "cec6d5f640ed",
+      "t": "Squoosh 在預覽旁提供 Resize 開關。TinyPNG 只能透過開發者工具調整大小。"
+    },
+    "rev:squoosh:note:several-pictures-at-once": {
+      "h": "e7959d13c6d6",
+      "t": "TinyPNG 免費網站每次可處理 20 張圖片。Squoosh 一次只會開啟一張，而 Agent-Native 的選用 Compress multiple images 模組只會儲存 JPEG。"
+    },
+    "rev:squoosh:note:convert-to-webp": {
+      "h": "b818facdcfc4",
+      "t": "TinyPNG 免費版每次可轉換三次格式。Squoosh 可自由轉換，但處理非常大的照片時，請等載入完成再選擇 WebP。"
+    },
+    "rev:squoosh:note:open-iphone-heic-photos": {
+      "h": "66a0edb0d09e",
+      "t": "Squoosh 依賴瀏覽器解碼 HEIC，因此可在 Safari 使用，但無法在 Chrome 使用。TinyPNG 可在任何瀏覽器接受 HEIC，並輸出 JPEG。"
+    },
+    "rev:squoosh:note:convert-to-avif": {
+      "h": "d0143a5bf20e",
+      "t": "TinyPNG 免費版的三次轉換額度由所有格式共用。Squoosh 一次只會轉換一張圖片，但有一位 Android 使用者回報使用 AVIF 時遇到記憶體錯誤。"
+    },
+    "rev:squoosh:note:shrink-svg-files": {
+      "h": "872ebb411ead",
+      "t": "TinyPNG 可縮小 SVG 檔案。Squoosh 會將 SVG 轉成像素圖片，因此請保留標誌的原始 SVG。"
+    },
+    "rev:squoosh:note:remove-a-background": {
+      "h": "575608366a5f",
+      "t": "TinyPNG 免費版每天可移除五個背景。Squoosh 沒有移除背景的工具。"
+    },
+    "rev:squoosh:note:connect-it-to-your-website-or-design-app": {
+      "h": "4ac014220e3d",
+      "t": "TinyPNG 有 WordPress 外掛、Figma 外掛和開發者工具。Squoosh 的開發者於 2023 年移除了開發者版本。"
+    },
+    "rev:squoosh:note:pictures-stay-on-your-computer": {
+      "h": "8e3e66ed878e",
+      "t": "TinyPNG 最多會保留上傳檔案 48 小時。Squoosh 在瀏覽器本機執行，但會將壓縮前後的檔案大小傳送給 Google Analytics。"
+    },
+    "rev:squoosh:note:works-without-internet": {
+      "h": "410a8a5f7584",
+      "t": "TinyPNG 需要網路連線。Squoosh 只要先在線上開啟一次，就能在該瀏覽器中離線使用。"
+    },
+    "rev:squoosh:note:pictures-over-5-mb-for-free": {
+      "h": "f4ac047cc53e",
+      "t": "TinyPNG 免費網站的上限是 5 MB，而開發者工具可處理最大 500 MB 的檔案（每月免費處理 500 張圖片）。Squoosh 沒有檔案大小上限，但手機匯出大型 AVIF 時可能會遇到記憶體限制。"
+    },
+    "rev:squoosh:note:convert-to-jpeg-xl": {
+      "h": "feb0aea19551",
+      "t": "兩者都能轉成 JPEG XL。Squoosh 仍將 JPEG XL 標示為 beta，舊版瀏覽器可能打不開。"
+    },
+    "hl:squoosh[0].text": {
+      "h": "347604a87c15",
+      "t": "預設選項 - 75% 品質的 MozJPEG - 把圖片大小減到一半以下，降至 2.24MB，即使在高倍縮放下也看不出品質損失。"
+    },
+    "hl:squoosh[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "hl:squoosh[1].text": {
+      "h": "dfd90e783304",
+      "t": "如果你想壓榨到最後一點容量，或比較不同格式，squoosh 真的相當不錯"
+    },
+    "hl:squoosh[1].source": {
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
+    },
+    "hl:squoosh[2].text": {
+      "h": "bd565eac4631",
+      "t": "他們離開 Google 之後，CLI 專案就被棄置了，感覺網頁版也一樣。"
+    },
+    "hl:squoosh[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:story:transparent.credit[0]": {
+      "h": "081e68c08b65",
+      "t": "原生圖片：2026 年 12 月 27 日在 Linux 上使用原版 Squoosh，搭配我們虛構的透明標誌。我們解碼匯出的 OxiPNG 和 WebP 檔案後，發現每個像素的透明度都與原圖相同。下方圖片搭配我們的 "
+    },
+    "rev:squoosh:story:transparent.credit[1]": {
+      "h": "01e466d1e5d4",
+      "t": "Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[2]": {
+      "h": "c2fe88b8c93f",
+      "t": " 模組。藍色底板是模組產生的預覽合成圖，並非 Squoosh 原生的透明背景匯出。"
+    },
+    "rev:squoosh:story:transparent.b[3].t[0]": {
+      "h": "a2beb1d78c91",
+      "t": "如果網站要求透明標誌使用 JPEG，Agent-Native 中選用的 Choose background 模組會在匯出前將標誌合成到精確的十六進位顏色上。Squoosh 會將匯入的 SVG 存成扁平像素圖，而不是可編輯的向量圖。"
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Squoosh 中虛構的港口標誌，搭配 Choose background 模組：預覽右側顯示標誌疊在藍色底板（#88C8F9）上，此為存成 JPEG 前的畫面"
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "搭配 Choose background 模組"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].alt": {
+      "h": "8dd06872ba56",
+      "t": "Squoosh 中一張虛構的透明日落標誌，顯示在棋盤格背景上：右側的 OxiPNG 為 21.3 kB，而非原始檔案的 46.8 kB，並完整保留透明度"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].detail": {
+      "h": "b8e61e2d8af1",
+      "t": "OxiPNG，原生尺寸"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].alt": {
+      "h": "d7f8c0c63771",
+      "t": "Squoosh 中同一張虛構的透明日落標誌，顯示在棋盤格背景上：右側的無損 WebP 為 18.1 kB，而非原始檔案的 46.8 kB，並完整保留透明度"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].detail": {
+      "h": "f6c024d29c48",
+      "t": "無損 WebP，原生尺寸"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "在 Squoosh 中，沙漠裡一輛舊巴士的照片在 200 KB 上限下，品質降到 10，大小變成 193 kB，之後又恢復成先前的設定。"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "搭配 Limit size mod"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "在大型照片上，如果它還沒載入完成就切換成 WebP，可能會什麼檔案都沒留下，也不會有任何警告。有些手機在編碼 AVIF 時會記憶體不足。"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "10e8e149bb84",
+      "t": "Squoosh 裡有一個透明六角形標誌，左邊是原圖，右邊 MozJPEG 把透明背景壓成黑色，然後切換到無損 WebP 恢復透明背景並減小檔案大小，再切回 MozJPEG 即回到起點"
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "11aa1d6f8a9a",
+      "t": "本機 loopback 中的 Squoosh 裡有一張 Matterhorn 照片，Quality 75、100 kB，設定 Limit size 200 kB 並點 Fit 會把 Quality 提升到 86、191 kB，拖動對比把手顯示壓縮側，然後恢復 Quality 75 即回到起點"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "本機 loopback 中的 Squoosh Batch 工作區裡有其內建的兩張示範 JPEG panda-photo.jpg 和 artwork-scan.jpg，批次清單從 5.71 MB 變為 1.25 MB，開啟 Compare 再返回會保留結果，然後單擊 Save all JPEGs 會下載它們，之後工作區即恢復"
+    }
+  }
+}

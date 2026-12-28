@@ -10,6 +10,7 @@ export const skillNames = [
   "an-mod-add",
   "an-mod-search",
   "an-mod-publish",
+  "an-mod-publish-app",
 ];
 
 export function installSkills(

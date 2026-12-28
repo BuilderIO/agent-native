@@ -1,65 +1,40 @@
 ---
-title: "Mod CLI 與 Agent Skills"
-description: "Mod CLI 讓你在本機擁有一份開放原始碼應用程式的副本。在終端機或使用程式碼代理時，可以在 Git 分支上新增功能。"
+title: "CLI 快速入門"
+description: "在終端機用一個指令為開源應用程式加入 Mod。"
 ---
 
-# Mod CLI 與 Agent Skills
+# CLI 快速入門 {#mod-cli}
 
-## 設定 Agent Skills {#skills}
+在終端機為開源應用程式加入 Mod。正在使用程式代理？[Skills](/docs/skills/) 會替你執行。
 
-在專案中執行一次以下指令，並選擇程式設計代理程式。
+需要 [Node.js](https://nodejs.org/) 22.18 以上版本，以及設定好姓名和電子郵件的 [Git](https://git-scm.com/)。
 
-```bash
-npx skills add BuilderIO/agent-native@an-mod
-```
-
-在聊天中輸入以下任一指令。代理程式會下載指定版本，在獨立的 Git 分支套用模組並啟動應用程式。請只執行您信任的程式碼。
-
-```text
-/an-mod t3-code simple-sidebar
-/an-mod opencode opencode-diff-bookmarks
-```
-
-## 設定 CLI {#setup}
-
-Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+## 加入 Mod 並開啟應用程式 {#paste-table}
 
 ```bash
-npx an-mod@latest t3-code simple-sidebar
+npx an-mod@latest excalidraw excalidraw-paste-table
 ```
 
-使用 `--plan` 預覽變更，用 `--dir <parent>` 指定上層資料夾，用 `--foreground` 等待應用程式結束。
+按 **Enter** 安裝新副本。瀏覽器會開啟帶有 Mod 的 Excalidraw。若要用 **Ctrl+C** 停止，請加上 `--foreground`。
 
-## 試用 Paste table {#paste-table}
+![貼在奧勒岡海岸之旅 Excalidraw 畫板上的表格。](/store-preview/mods/excalidraw-paste-table-result.webp)
 
-Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
-
-執行指令碼前請先檢視 [Excalidraw 原始碼](https://github.com/excalidraw/excalidraw)。
+## 尋找其他 Mod {#find}
 
 ```bash
-npx an-mod install excalidraw
-npx an-mod find "paste table"
-npx an-mod add excalidraw-paste-table --plan
+npx an-mod@latest find "dark mode"
 ```
 
-在計畫中檢查目標、檔案與基底。符合你的需求後，套用修補檔並啟動結果。
+## 移除它 {#remove}
 
 ```bash
-npx an-mod add excalidraw-paste-table
-npx an-mod open excalidraw
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
 ```
 
-複製兩列儲存格，將它們貼到畫布上並選擇**表格**。編輯一個儲存格以確認表格可用。要復原上一次變更，請執行 `npx an-mod rollback --repo excalidraw`。
+更多操作請見[管理應用程式和 Mod](/docs/mod-cli-manage/) 或 [CLI 參考](/docs/mod-cli-reference/)。
 
-## 其他技能
+## 遇到問題時 {#if-something-goes-wrong}
 
-```bash
-npx an-mod skills install
-```
-
-| 在聊天中試用                                                       | 代理程式的操作                                               |
-| ------------------------------------------------------------------ | ------------------------------------------------------------ |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | 準備可編輯的 Excalidraw 副本並顯示路徑。                     |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | 尋找 Paste table 並檢查是否提供原始碼修補檔。                |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | 在獨立的分支上套用修補檔並顯示差異。                         |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | 將變更封裝為 `my-mod` 並預覽發佈位置。推送前需要你明確授權。 |
+- `an-mod requires Node.js 22.18.0 or newer.` 更新 Node.js 後重新執行指令。
+- 有些應用程式需要更多工具。Ghostty 需要 Xcode 和 Zig，PhotoCraft 需要 Rust。
+- 在 Windows 上，Excalidraw 還需要 Node.js 22 和 Yarn 1.22.22。

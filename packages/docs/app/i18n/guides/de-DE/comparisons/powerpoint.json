@@ -1,0 +1,840 @@
+{
+  "units": {
+    "alt:powerpoint:lead": {
+      "h": "967c7b2b3ad6",
+      "t": "Was passiert mit **den Videos und Animationen in Ihren alten PowerPoint-Folien**, wenn Sie Ihren nächsten Vortrag mit einer anderen App halten?"
+    },
+    "alt:powerpoint:overview": {
+      "h": "94adb8b896df",
+      "t": "DeckCraft öffnet und speichert PowerPoint-Dateien. Die Registerkarten, Miniaturansichten und Sprechernotizen sind dort, wo PowerPoint-Nutzer sie erwarten. Open Slide eignet sich für eine neue Präsentation, besonders wenn du bereits Claude Code oder Codex nutzt. **Mit Google Slides kann ein Team gemeinsam im Browser bearbeiten und eine PowerPoint-Datei zurückgeben.**"
+    },
+    "alt:powerpoint:orig.intro": {
+      "h": "20665b408c52",
+      "t": "PowerPoint ist Microsofts Präsentations-App zum Schreiben, Anordnen und Vorführen von Folien. **Behalte sie für Foliensätze mit Videos oder komplexen Animationen.**"
+    },
+    "alt:powerpoint:orig.slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Eine Galaxie-Folie aus einem NASA-Vortrag in PowerPoint für Mac, mit der Multifunktionsleiste oben, Miniaturen links und Notizen unten."
+    },
+    "alt:powerpoint:orig.slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Das Cover des NASA-Vortrags in PowerPoint für Mac."
+    },
+    "alt:powerpoint:orig.slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "Der Titel der Galaxie-Folie, ausgewählt in PowerPoint für Mac, mit seiner Schriftart in der Multifunktionsleiste."
+    },
+    "alt:powerpoint:orig.slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Alle 31 Folien des NASA-Decks als Raster in PowerPoint für Mac."
+    },
+    "alt:powerpoint:orig.slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Die Registerkarte Übergänge in PowerPoint für Mac mit Ausblenden, gewählt für die Galaxie-Folie."
+    },
+    "alt:powerpoint:orig.rev.intro": {
+      "h": "90c0e4f5c0aa",
+      "t": "PowerPoint ist die sicherste Wahl, wenn ein Kunde einen Foliensatz mit Videos, Diagrammen oder komplexen Animationen weiterbearbeiten muss."
+    },
+    "alt:powerpoint:orig.rev.good[0]": {
+      "h": "cf4fb97b95c4",
+      "t": "**Es dient auch als schnelles Diagrammwerkzeug.** Ein Nutzer zeichnet Geschäfts- und technische Diagramme direkt auf der Folie, ohne eine andere App zu öffnen."
+    },
+    "alt:powerpoint:orig.rev.good[1]": {
+      "h": "884360e71302",
+      "t": "**Forschungsvorträge sind sein Heimspiel.** Eine Person, die seit Jahren in Computer-Vision-Laboren arbeitet, nennt es das beste Werkzeug für Forschungspräsentationen."
+    },
+    "alt:powerpoint:orig.rev.bad[0]": {
+      "h": "a356271795cb",
+      "t": "**Manche Einstellungen brauchen Suchen.** Ein Nutzer beschreibt, an drei oder vier Orten nach Optionen wie dem Abstand um Text in einer Tabelle zu suchen."
+    },
+    "alt:powerpoint:orig.rev.bad[1]": {
+      "h": "5e148151b078",
+      "t": "**Folien von Copilot brauchen Handarbeit.** Ein Nutzer fand falsch ausgerichtete Aufzählungszeichen und Teile der Folie, die vom Bildschirm liefen."
+    },
+    "alt:powerpoint:orig.rev.q[0].text": {
+      "h": "b4d1ae3f1a71",
+      "t": "MS PowerPoint ist am besten zum Erstellen von Folien für Vorträge und Unterricht. Ich habe auch Keynote und Impress ernsthaft verwendet."
+    },
+    "alt:powerpoint:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:powerpoint:orig.rev.q[1].text": {
+      "h": "4569bf0f9e71",
+      "t": "Manchmal finde ich mich dabei, durch 3 oder 4 dieser Orte nach einer obskuren (z. B. Tabellenabstand) Option zu suchen."
+    },
+    "alt:powerpoint:orig.rev.q[1].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:powerpoint:orig.rev.q[2].text": {
+      "h": "836a6f85eb24",
+      "t": "Aufzählungszeichen waren falsch ausgerichtet, und mehrere Dinge gingen einfach vom Bildschirm weg."
+    },
+    "alt:powerpoint:orig.rev.q[2].source": {
+      "h": "f7b5c1db13a2",
+      "t": "Hacker News, 2025, zu von Copilot erstellten Folien"
+    },
+    "alt:powerpoint:orig.rev.link": {
+      "h": "fdca6f3587c0",
+      "t": "Microsoft PowerPoint ansehen"
+    },
+    "alt:powerpoint:orig.rev.qa[0].q": {
+      "h": "4538c27f22e5",
+      "t": "Wie kann ich alle meine Folien auf einmal sehen?"
+    },
+    "alt:powerpoint:orig.rev.qa[0].a": {
+      "h": "1c7273d68a86",
+      "t": "**Verwenden Sie die Foliensortierung.** Sie legt das ganze Deck in ein Raster, sodass Sie die Reihenfolge prüfen können, ohne durch den Vortrag zu blättern."
+    },
+    "alt:powerpoint:orig.rev.qa[0].sources[0]": {
+      "h": "1211fee59248",
+      "t": "Unser Screenshot der Foliensortierung in PowerPoint für Mac"
+    },
+    "alt:powerpoint:app:deckcraft.intro": {
+      "h": "77edb868ec59",
+      "t": "**DeckCraft öffnet und speichert PowerPoint-Dateien**, mit den Registerkarten, Miniaturansichten und Sprechernotizen dort, wo PowerPoint-Nutzer sie erwarten."
+    },
+    "alt:powerpoint:app:deckcraft.slides[0].alt": {
+      "h": "781b4750a7c8",
+      "t": "Ein ausgewähltes Textfeld auf einer NASA-Folie in DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[1].alt": {
+      "h": "c0a95797c71f",
+      "t": "DeckCraft, geöffnet auf einer Reiseslideshow, mit Miniaturen links und der Titelfolie in der Mitte."
+    },
+    "alt:powerpoint:app:deckcraft.slides[2].alt": {
+      "h": "4ffa4094d973",
+      "t": "Die NASA-Coverfolie in DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[3].alt": {
+      "h": "f443db4604c4",
+      "t": "Das NASA-Deck als Raster von Miniaturen in DeckCraft."
+    },
+    "alt:powerpoint:app:deckcraft.slides[4].alt": {
+      "h": "f2a76993e3df",
+      "t": "Die Registerkarte Übergänge in DeckCraft über einer NASA-Folie."
+    },
+    "alt:powerpoint:app:deckcraft.slides[5].alt": {
+      "h": "5521cf026345",
+      "t": "Eine Form im integrierten Deck „Northern Lights“ von DeckCraft ziehen."
+    },
+    "alt:powerpoint:app:deckcraft.slides[5].clip.alt": {
+      "h": "5521cf026345",
+      "t": "Eine Form im integrierten Deck „Northern Lights“ von DeckCraft ziehen."
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].alt": {
+      "h": "24e3987ce150",
+      "t": "Den Übergang „Fade“ in einem erfundenen Deck „Harbor Trip“ in DeckCraft anwenden."
+    },
+    "alt:powerpoint:app:deckcraft.slides[6].clip.alt": {
+      "h": "24e3987ce150",
+      "t": "Den Übergang „Fade“ in einem erfundenen Deck „Harbor Trip“ in DeckCraft anwenden."
+    },
+    "alt:powerpoint:app:deckcraft.rev.intro": {
+      "h": "a217481367ab",
+      "t": "DeckCraft ist die nächstliegende kostenlose Entsprechung für das Fenster von PowerPoint, obwohl die Web-Edition, die Get installiert, die Schriftarten Ihres Computers nicht verwenden kann, und die Bilder hier die Mac-App zeigen."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[0]": {
+      "h": "1cbe9dd3611c",
+      "t": "**PowerPoint-Nutzer können sofort loslegen.** Klicke auf eine Überschrift, um sie direkt auf der Folie zu bearbeiten. Deine Notizen stehen darunter."
+    },
+    "alt:powerpoint:app:deckcraft.rev.good[1]": {
+      "h": "efd0b2c46ab1",
+      "t": "**Die Reihenfolge einer Präsentation lässt sich schnell ändern.** Öffne die Foliensortierung und ziehe eine Folie an die gewünschte Stelle."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[0]": {
+      "h": "2f1596fbcca9",
+      "t": "**Die Show selbst ist der Schwachpunkt.** Personen haben von einem Video berichtet, das nicht startet, einer Leertaste, die aufhört, die Folien weiterzuschalten, und privaten Notizen, die auf einem geteilten Bildschirm sichtbar sind. Probieren Sie auf dem Computer, von dem aus Sie präsentieren werden."
+    },
+    "alt:powerpoint:app:deckcraft.rev.bad[1]": {
+      "h": "213488e6540e",
+      "t": "**Text und Symbole können sich im Web-Editor verschieben.** In unserem Test umbrach sich mancher Text in eine zusätzliche Zeile und manche Symbole erschienen als leere Kästen."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].text": {
+      "h": "c7f7d2c68726",
+      "t": "Und es ist viel besser darin, pptx-Dateien zu öffnen …"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[0].source": {
+      "h": "e3a25ff8673c",
+      "t": "Hacker News, 2026, im Vergleich zu LibreOffice und OnlyOffice"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].text": {
+      "h": "3bcb447be743",
+      "t": "Übergänge wirken stotternd, träge und weniger flüssig als erwartet."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].text": {
+      "h": "47824299be04",
+      "t": "Ich wollte eine Präsentation von meinem Universitätsdozenten zeigen, aber sie wird in DeckCraft nicht korrekt angezeigt, während sie in MS PowerPoint perfekt ist."
+    },
+    "alt:powerpoint:app:deckcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].q": {
+      "h": "18be10b366af",
+      "t": "Werden meine PowerPoint-Decks in DeckCraft gleich aussehen?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].a": {
+      "h": "c33d7d2307d2",
+      "t": "**Die Webversion kann die Schriftarten Ihres Computers nicht nutzen.** Passt eine Überschrift nicht mehr, probieren Sie die Desktop-App mit installierter Originalschriftart."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[0]": {
+      "h": "66914afce769",
+      "t": "Ein Fehlerbericht zu den Folien eines Dozenten"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[0].sources[1]": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCrafts Dokumentation"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].q": {
+      "h": "169f1d990842",
+      "t": "Werden meine PowerPoint-Animationen in DeckCraft abgespielt?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].a": {
+      "h": "c5847235360c",
+      "t": "**Es hängt vom Effekt ab.** Die Dokumentation von DeckCraft nennt 64 Animationseffekte. Klicken Sie sich vor dem Tag durch jede Folie, die sich in Schritten aufbaut."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[1].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft zu dem, was fehlt"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].q": {
+      "h": "1c72abafe87b",
+      "t": "Kann DeckCraft alte .ppt-Dateien öffnen?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].a": {
+      "h": "d75b36e48b14",
+      "t": "**Ja, aber sie verlieren viel.** Animationen, Ton und Video werden fallen gelassen, und Tabellen und Diagramme können nicht normal bearbeitet werden. Wenn Sie können, speichern Sie sie zuerst in PowerPoint als PPTX."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[2].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft zu dem, was fehlt"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].q": {
+      "h": "4b557525846a",
+      "t": "Kann ich ein DeckCraft-Deck in ein Video verwandeln?"
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].a": {
+      "h": "1cf1e5e9ee63",
+      "t": "**Nein, nicht als normale Videodatei.** Es speichert ein animiertes GIF mit einem Bild pro Folie, ohne Übergänge. Zeichnen Sie für ein echtes Video Ihren Bildschirm auf, während Sie präsentieren."
+    },
+    "alt:powerpoint:app:deckcraft.rev.qa[3].sources[0]": {
+      "h": "a242b8731887",
+      "t": "DeckCraft zu dem, was fehlt"
+    },
+    "alt:powerpoint:app:openslide.intro": {
+      "h": "82db73c6f049",
+      "t": "Open Slide ist kostenlos und eignet sich für neue Foliensätze. Bearbeite sie manuell in Agent-Native oder **nutze die Terminal-Version für einen KI-Entwurf**."
+    },
+    "alt:powerpoint:app:openslide.slides[0].alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide mit einem ausgedachten Product-Launch-Brief-Deck. Das Anklicken von Folie zwei öffnet die Traktionsfolie, dann bringt das Anklicken von Folie eins Sie zum Cover zurück."
+    },
+    "alt:powerpoint:app:openslide.slides[0].clip.alt": {
+      "h": "09c90eec24aa",
+      "t": "Open Slide mit einem ausgedachten Product-Launch-Brief-Deck. Das Anklicken von Folie zwei öffnet die Traktionsfolie, dann bringt das Anklicken von Folie eins Sie zum Cover zurück."
+    },
+    "alt:powerpoint:app:openslide.slides[1].alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide mit dem eingebauten Product-Launch-Brief-Beispieldeck. Das Öffnen der Notizen-Leiste zeigt Referentennotizen für Folie 1, hängt Ship Feb 18. ans Ende an, entfernt diese Ergänzung und schließt das Notizen-Panel."
+    },
+    "alt:powerpoint:app:openslide.slides[1].clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide mit dem eingebauten Product-Launch-Brief-Beispieldeck. Das Öffnen der Notizen-Leiste zeigt Referentennotizen für Folie 1, hängt Ship Feb 18. ans Ende an, entfernt diese Ergänzung und schließt das Notizen-Panel."
+    },
+    "alt:powerpoint:app:openslide.slides[2].alt": {
+      "h": "7547d97f1714",
+      "t": "Ein Kommentar mit der Aufforderung, den Meetingpunkt hinzuzufügen, angepinnt an den Titel unserer Coast-Walk-Folie in Open Slide"
+    },
+    "alt:powerpoint:app:openslide.slides[2].credit.text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:powerpoint:app:openslide.rev.intro": {
+      "h": "40a2e8bb4e55",
+      "t": "Open Slide ergibt am meisten Sinn, wenn Sie bereits mit Claude Code oder Codex arbeiten, und seine KI-Seite braucht die Terminal-Version, nicht die, die Get installiert."
+    },
+    "alt:powerpoint:app:openslide.rev.good[0]": {
+      "h": "310e9975be2b",
+      "t": "**Sie können eine Liste mit Änderungen auf einmal übergeben.** In der Terminal-Version können Sie Notizen an den Folien anheften, die geändert werden sollen. Ihr Agent kann sie dann gemeinsam bearbeiten."
+    },
+    "alt:powerpoint:app:openslide.rev.good[1]": {
+      "h": "eceb66cd1ff8",
+      "t": "**Ihre Notizen bleiben in Sicht.** Das Referentenfenster zeigt Ihre Referentennotizen, während Sie präsentieren."
+    },
+    "alt:powerpoint:app:openslide.rev.good[2]": {
+      "h": "a4ba9ec9954a",
+      "t": "**Ein fertiges Deck kann eine Webseite sein.** Legen Sie es auf einen beliebigen Webhost und senden Sie einen Link, sodass niemand PowerPoint braucht, um es anzusehen."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[0]": {
+      "h": "102faf8fe60a",
+      "t": "**Deine alten Foliensätze bleiben außen vor.** Wir haben in Open Slide keinen PowerPoint-Importer gefunden. Eine bestehende Präsentation muss daher neu erstellt oder in PowerPoint behalten werden."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[1]": {
+      "h": "3d2820c14f43",
+      "t": "**In PowerPoint verlierst du einige Bearbeitungswerkzeuge.** Text und Formen blieben auf einem Mac bearbeitbar, aber die Tabelle zerfiel in einzelne Kästen und das Diagramm wurde zu einem Bild. Zwei Nutzer berichteten außerdem, dass Animationen verloren gingen."
+    },
+    "alt:powerpoint:app:openslide.rev.bad[2]": {
+      "h": "e6a5f7398813",
+      "t": "**Nichts prüft das Layout für Sie.** In der Terminal-Version braucht Ihr Agent ein Browser-Werkzeug, um seine Folien zu sehen. Ohne eines kann Text über den Rand laufen, und niemand merkt es, bis Sie präsentieren."
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].text": {
+      "h": "7351ae623c03",
+      "t": "Der aktuelle Export ist visuell in Ordnung, er macht Tabellen nach der .pptx-Erstellung nur schwer zu bearbeiten …"
+    },
+    "alt:powerpoint:app:openslide.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].text": {
+      "h": "0a7b1ee5b419",
+      "t": "Wenn mehrere Personen ein Deck in derselben selbst gehosteten Open-Slide-Instanz prüfen, ist schwer zu erkennen, wer jeden Kommentar hinterließ."
+    },
+    "alt:powerpoint:app:openslide.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].q": {
+      "h": "017394ee1fb4",
+      "t": "Muss ich für KI bezahlen, um Open Slide zu verwenden?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].a": {
+      "h": "c812db89d5b7",
+      "t": "**Es hängt von Ihrem Agenten ab.** Open Slide selbst ist kostenlos. Die Terminal-Version verwendet Ihre Claude-Code- oder Codex-Anmeldung, es muss also kein separater Schlüssel eingerichtet werden. Ohne einen Agenten können Sie ein Deck weiterhin von Hand bearbeiten."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[0].sources[0]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slides Dokumentation"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].q": {
+      "h": "e6e049b169f0",
+      "t": "Kann Open Slide Hochformat- oder 4:3-Folien erstellen?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].a": {
+      "h": "4f34ecd29300",
+      "t": "**Nein.** Jede Folie ist Breitbild, 1920 mal 1080. Es gab Wünsche nach anderen Folienformen."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[0]": {
+      "h": "365edbaca906",
+      "t": "Open-Slide-Issue 404"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[1].sources[1]": {
+      "h": "2ac7aabe8add",
+      "t": "Open Slides Dokumentation"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].q": {
+      "h": "ae9ff9c86769",
+      "t": "Kann ich aus Open Slide in einem Videoanruf präsentieren?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].a": {
+      "h": "511353c3edad",
+      "t": "**Ein verlorener Tab kann die Show beenden.** Ein Präsentator meldet, dass die Show endet und Ihr Präsentatorfenster die Folien nicht mehr steuert, wenn der geteilte Tab aus dem Vollbild herausfällt."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[2].sources[0]": {
+      "h": "e324884418ac",
+      "t": "Open-Slide-Issue 661"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].q": {
+      "h": "efd1b04e3c87",
+      "t": "Ist Open Slide gut für Folien mit Code oder Mathematik?"
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].a": {
+      "h": "48292b67273d",
+      "t": "**Das hängt ab. Code funktioniert, aber Formeln sind ein Schwachpunkt.** Ihr Agent muss Code von Hand einfärben, und eine Lehrkraft, die echte Brüche und Summen braucht, fand sie nahezu unmöglich."
+    },
+    "alt:powerpoint:app:openslide.rev.qa[3].sources[0]": {
+      "h": "19f1dad96a16",
+      "t": "Open-Slide-Issue 467"
+    },
+    "alt:powerpoint:app:google-slides.intro": {
+      "h": "b450d0403133",
+      "t": "**Google Slides lässt ein Team eine Präsentation in einem Browser bearbeiten.** Prüfen Sie Diagramme und Zeilenumbrüche, bevor Sie eine PowerPoint-Datei präsentieren."
+    },
+    "alt:powerpoint:app:google-slides.rev.intro": {
+      "h": "28cfe085b11d",
+      "t": "Wähle Slides, wenn du eine Präsentation gemeinsam durchsehen möchtest, statt Kopien hin und her zu schicken."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[0]": {
+      "h": "6bd724200653",
+      "t": "**Du kannst das PowerPoint-Dateiformat beibehalten.** Laut Google werden Änderungen in Slides in Drive in der ursprünglichen .pptx-Datei gespeichert."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[1]": {
+      "h": "f1ccfec7f345",
+      "t": "**Du kannst einen früheren Entwurf wiederherstellen.** Im Versionsverlauf werden die Änderungen jeder Person farbig angezeigt. Mitwirkende können außerdem Kommentare hinterlassen und Aufgaben zuweisen."
+    },
+    "alt:powerpoint:app:google-slides.rev.good[2]": {
+      "h": "8e4db5d07420",
+      "t": "**Du kannst mit Live-Untertiteln präsentieren** und in Chrome, Edge oder Safari Sprechernotizen diktieren. Richte den Offlinezugriff vor einer Reise ein, damit du ohne Verbindung Inhalte erstellen und bearbeiten kannst."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[0]": {
+      "h": "c5185213b7fc",
+      "t": "**Eingebettete Diagramme und Videos werden auch ohne Konvertierung der Datei zu Bildern.** SmartArt wird zu einer Google-Zeichnung, und Makros funktionieren nicht."
+    },
+    "alt:powerpoint:app:google-slides.rev.bad[1]": {
+      "h": "4a0c4442d09c",
+      "t": "**Präsentations-Extras liegen hinter kostenpflichtigen Plänen.** Das Aufzeichnen einer Präsentation in Slides, das Präsentieren aus Meet mit Slides-Steuerelementen an einem Ort und das Referenten-Spotlight sind Premium-Funktionen auf manchen Workspace-Business- und Enterprise-Plänen."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].q": {
+      "h": "64914bcac78f",
+      "t": "Kann ich weiterhin im PowerPoint-Format arbeiten?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].a": {
+      "h": "f28e4599e181",
+      "t": "**Ja, ohne Konvertierung.** Doppelklicken Sie die .pptx in Drive, wählen Sie Mit Google Slides öffnen, und Bearbeitungen speichern sich in die ursprüngliche Office-Datei zurück. Das Bearbeiten in Slides verwandelt eingebettete Diagramme und Videos in Bilder und SmartArt in eine Zeichnung, und Makros funktionieren dort nicht. Konvertieren Sie sie nur dann in eine Slides-Kopie, wenn Sie Add-ons oder Apps Script brauchen."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[0]": {
+      "h": "ef463e862257",
+      "t": "Google zum Arbeiten mit Office-Dateien"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[0].sources[1]": {
+      "h": "3f1ee7d6313e",
+      "t": "Google zum Wechsel von PowerPoint zu Slides"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].q": {
+      "h": "e15961a4d08e",
+      "t": "Was passiert, wenn mein Google-Speicher voll wird?"
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].a": {
+      "h": "dd8b4f4c0149",
+      "t": "**Sie können keine neuen Präsentationen erstellen oder betroffene Dateien bearbeiten, bis Sie Speicher freigeben oder mehr Speicher kaufen.** Die kostenlosen 15 GB werden über Gmail, Drive und Fotos geteilt."
+    },
+    "alt:powerpoint:app:google-slides.rev.qa[1].sources[0]": {
+      "h": "c67cbd48b40d",
+      "t": "Google dazu, wie Ihr Speicher funktioniert"
+    },
+    "alt:powerpoint:out:google-slides.action": {
+      "h": "ab7554be4826",
+      "t": "Google Slides ansehen"
+    },
+    "alt:powerpoint:compat.heading": {
+      "h": "6e4dce29bee4",
+      "t": "Werden Ihre PowerPoint-Decks sich öffnen?"
+    },
+    "alt:powerpoint:compat.body": {
+      "h": "6c11ab0398ab",
+      "t": "**Google Slides und DeckCraft bestanden jeweils 12 derselben 19 Präsentationen.** Acht bestanden in beiden Apps, vier nur in Google Slides und vier nur in DeckCraft. Drei fielen in beiden durch.\n\nIn Google Slides verschwand ein handgezeichnetes Diagramm, und in einem anderen Deck verdeckten übergroße Pfeilspitzen Text. In DeckCraft wurden einige Symbole zu leeren Kästchen. Open Slide kann keine PowerPoint-Präsentation importieren."
+    },
+    "alt:powerpoint:compat.evidence": {
+      "h": "bbb33b2f76dc",
+      "t": "DeckCrafts Dokumentation"
+    },
+    "alt:powerpoint:compat.table.takeaway": {
+      "h": "d3b60921ef0c",
+      "t": "**Behalten Sie Ihre PowerPoint-Originale**, bis die Kopie von DeckCraft geöffnet und geprüft wurde."
+    },
+    "alt:powerpoint:compat.table.caption": {
+      "h": "dc3254b44903",
+      "t": "Der Web-Editor von DeckCraft konnte die installierten Schriften, die wir versuchten, nicht verwenden. In einem separaten Satz von 26 Präsentationen, die mit dem Befehlszeilentool gespeichert wurden, behielten alle ihre Sprecher-Notizen und 25 behielten denselben Text."
+    },
+    "alt:powerpoint:compat.table.col[0]": {
+      "h": "7dbd312626e6",
+      "t": "PowerPoint-Datei (.pptx)"
+    },
+    "alt:powerpoint:compat.table.col[1]": {
+      "h": "9413fbd35a7c",
+      "t": "Alte .ppt-Datei"
+    },
+    "alt:powerpoint:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "alt:powerpoint:compat.table.row[0].c[0]": {
+      "h": "39256c69e213",
+      "t": "12 von 19 bestanden"
+    },
+    "alt:powerpoint:compat.table.row[0].c[1]": {
+      "h": "47a13a5b9272",
+      "t": "Öffnet sich, mit Verlusten"
+    },
+    "alt:powerpoint:compat.table.row[0].c[2]": {
+      "h": "2ad2f1bf7879",
+      "t": "Sieben Präsentationen sahen im Web-Editor von DeckCraft anders aus. Zurück in PowerPoint behielten alle 19 unsere Änderung und 18 sahen richtig aus. Alte .ppt-Dateien **verlieren Animationen, Ton und Video** in DeckCraft."
+    },
+    "alt:powerpoint:compat.table.row[1].c[0]": {
+      "h": "38f12553b332",
+      "t": "Kein Weg gefunden"
+    },
+    "alt:powerpoint:compat.table.row[1].c[1]": {
+      "h": "1a481abafebe",
+      "t": "Kein PowerPoint-Import"
+    },
+    "alt:powerpoint:compat.table.row[1].c[2]": {
+      "h": "5f62b32e42ed",
+      "t": "Beginnen Sie diese Vorträge neu oder behalten Sie sie in PowerPoint oder DeckCraft."
+    },
+    "alt:powerpoint:compat.table.row[2].c[0]": {
+      "h": "39256c69e213",
+      "t": "12 von 19 bestanden"
+    },
+    "alt:powerpoint:compat.table.row[2].c[1]": {
+      "h": "cdc09e2489fe",
+      "t": "Google führt .ppt auf"
+    },
+    "alt:powerpoint:compat.table.row[2].c[2]": {
+      "h": "77b48ddd3b4d",
+      "t": "Laut Google werden Änderungen in der ursprünglichen Office-Datei gespeichert. **Eingebettete Diagramme und Videos werden zu Bildern**, SmartArt wird zu einer Zeichnung, und Makros funktionieren nicht."
+    },
+    "alt:powerpoint:cred[0].text": {
+      "h": "5d7631a1b57c",
+      "t": "Galaxiebilder: NASA und STScI"
+    },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal umfasst die Desktopversion von PowerPoint für $9.99 pro Monat oder $99.99 pro Jahr. **PowerPoint im Web ist kostenlos.** Geprüft im Dezember 2026."
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "Alternativen zu PowerPoint vergleichen"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "Eine NASA-Galaxienfolie in PowerPoint für Mac, mit Menüband oben und Miniaturansichten links"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "Eine Galaxienfolie aus einem NASA-Vortrag in PowerPoint für Mac, mit Menüband oben, Miniaturansichten links und Notizen darunter."
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "Das Titelblatt des NASA-Vortrags in PowerPoint für Mac."
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "Der Titel der ausgewählten Galaxienfolie in PowerPoint für Mac, mit der Schriftart im Menüband."
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "Alle 31 Folien der NASA-Präsentation als Raster in PowerPoint für Mac."
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Die Registerkarte „Übergänge“ in PowerPoint für Mac, mit „Verblassen“ für die Galaxienfolie ausgewählt."
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "für eine vollständige kostenlose Office-Suite, die PowerPoint-Dateien öffnet"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "für ausgefeilte Vorträge auf einem Mac, iPhone oder iPad"
+    },
+    "cmp:powerpoint:gridIntro": {
+      "h": "129ed60678db",
+      "t": "DeckCraft behält die vertrauten PowerPoint-Tools, während Google Slides es dem Team erlaubt, in einer Datei zu arbeiten.\n\n**Open Slide hat keinen PowerPoint-Importeur.** Beginnen Sie mit einem leeren Deck oder mit Folien, die Ihr Coding-Agent als Code schreibt."
+    },
+    "cmp:powerpoint:takeaway": {
+      "h": "b122036520a3",
+      "t": "**Bleiben Sie bei PowerPoint, wenn Sie auf Video oder komplexe Animationen angewiesen sind.** Für gelegentliche Vorträge probieren Sie zuerst die kostenlose Web-Version.\n\n**Wählen Sie DeckCraft für bestehende Präsentationen**, die Sie auf Ihrem eigenen Computer bearbeiten, und proben Sie zuerst, weil einige Folien Symbole verloren oder ihr Layout änderten.\n\n**Wählen Sie Google Slides für einen gemeinsamen Entwurf**, oder **wählen Sie Open Slide** für einen neuen Vortrag, wenn Sie bereits einen Coding-Agenten nutzen und alte Folien nicht importieren müssen."
+    },
+    "cmp:powerpoint:method": {
+      "h": "a5cd0aba8277",
+      "t": "Das Open-Slide-Bild zeigt unsere Agent-Native-Version. Die Funktionsbewertungen von Google Slides stammen von den Hilfeseiten von Google. Wir haben Google Slides und DeckCraft mit denselben 19 Präsentationen getestet. Pro Präsentation haben wir fünf Folien geprüft. Sie mussten in der App richtig aussehen und erneut in PowerPoint for Mac 16.118, nachdem wir ein Wort geändert und eine Kopie gespeichert hatten. PowerPoint musste die Kopie ohne Warnung, mit derselben Folienanzahl und mit der Änderung an der richtigen Stelle öffnen.\n\nEine reine Änderung eines Aufzählungszeichens zählte in keiner der beiden Apps als Fehler. In fünf Präsentationen färbte Google Slides blaue oder weiße Aufzählungszeichen in der gespeicherten Kopie schwarz. Auf einem dunklen Hintergrund waren sie schwer zu erkennen. Auch DeckCraft veränderte in seiner eigenen Ansicht einige Aufzählungszeichen, darunter blaue Pfeile, die zu kleinen schwarzen Punkten wurden.\n\nDie Release Notes von Google sagen nicht immer, wann ein Update alle erreicht hat, daher konnten wir kein volles Jahr an Veröffentlichungsdaten für Google Slides bestätigen.\n\nPowerPoint ist die Referenz für das eigene Format, daher steht bei der Kompatibilität „Natives Format“. In die Gesamtnote fließt sie nicht ein.\n\nAm 23. Dezember 2026 haben wir Makros, das Ändern einer Schrift und das Drucken von Handzetteln in PowerPoint für Mac 16.118 ausprobiert. Am 24. Dezember haben wir dort ein Bild und ein Diagramm hinzugefügt. Der Vergleich von Google mit PowerPoint bestätigt, dass Menschen ein Deck gemeinsam auf SharePoint oder OneDrive bearbeiten können. Wir haben das selbst nicht ausprobiert.\n\nWir haben keinen Weg gefunden, PowerPoint-Dateien in Open Slide zu importieren, daher gaben wir ihm null für Kompatibilität und ein C insgesamt.\n\nHomebrew führt in jedem der 12 geprüften Monate eine neue Version von PowerPoint für Mac auf.\n\nAgent-Native installiert die Web-Edition von DeckCraft, Version 0.20.0. Wir haben sie in Chrome mit 19 veröffentlichten PowerPoint-Dateien getestet: 12 bestanden. Eine Datei bestand nur, wenn sie in DeckCraft richtig aussah, PowerPoint die gespeicherte Kopie von DeckCraft mit unserer Bearbeitung erneut öffnen konnte und diese Kopie in PowerPoint richtig aussah. Nach Schritt sahen 12 von 19 in DeckCraft richtig aus, alle 19 öffneten sich in PowerPoint mit der Bearbeitung, und 18 der 19 Kopien sahen in PowerPoint richtig aus. Jedes scheiternde Deck scheiterte am ersten Schritt. Die häufigsten Fehler waren Text, der in zusätzliche Zeilen umbrach und etwas anderes überdeckte, und Symbole, die als leere Kästen erschienen. Eine andere Schrift allein zählte nicht als Fehler. Die Web-Edition ersetzte einige Schriften, selbst wenn sie installiert waren, wie Arial, und ihre Schaltfläche „Installierte Schriften erneut scannen“ lud in unserem Test nichts. Wir haben nicht bewiesen, dass Schriften einen Fehler verursachten. Zwei KI-Modelle beurteilten jeweils Bilder von fünf Folien in jedem Deck, nicht jede Folie. Wo sie sich uneinig waren, entschied ein drittes Modell. Zwei der sieben scheiternden Decks scheiterten nur wegen eines Bildes, das mit 2 zu 1 entschieden wurde. Wir hatten 20 Decks geplant, aber zu wenige bestanden unsere Prüfungen zu Bildrechten und privaten Details. Als wir die beiden Sätze zusammenführten, waren die Ergebnisse von 8 früheren Decks bereits bekannt, und vier davon hatten eine ältere Bearbeitungsliste verwendet. Ein Deck lief auf einem zweiten Mac.\n\nIn einer früheren, gesonderten Prüfung haben wir 26 PowerPoint-Decks mit dem Befehlszeilentool von DeckCraft 0.20.0 gespeichert und ihre Inhalte vor und nachher verglichen. Sie testete nicht die Web-Edition, daher zählt sie nicht zur Note. Die Decks stammten von der NASA und aus öffentlichen GitHub-Projekten, darunter Vorlesungen, Konferenzvorträge und Folien auf Chinesisch. Die Wörter stimmten in 25 überein, die Notizen in allen 26, und alle 1,108 Animationen waren immer noch da, obwohl sich in fünf Decks einige im Inneren geändert hatten. Drei Decks, erneut aus dem Fenster von DeckCraft gespeichert, stimmten genau mit den Dateien des Tools überein. Dann haben wir alle 26 in PowerPoint für Mac geöffnet und uns einige Folien in einem Deck genauer angesehen. In 24 haben wir auch ein Wort geändert, gespeichert und das Deck erneut geöffnet. Das funktionierte in 23. In einem Deck auf Chinesisch entfernte PowerPoint Inhalte, die es nicht lesen konnte. Diese Summen lassen vier andere Decks aus, die wir ebenfalls ausgeführt haben, weil wir diese Dateien nicht teilen können. Wir fanden keinen PowerPoint-Importeur im Quellcode von Open Slide 2.6.0. Wir haben eine Datei in der Agent-Native-Version mit Chrome ausprobiert. Wir haben Folien nicht beurteilt, die ein KI-Agent schreibt.\n\nDie Quellen für das Benutzerfeedback jeder App sind mit ihren Berichten aufgeführt. Wir zitieren auch GitHub-Issues zur Veranschaulichung von Problemen, aber sie zählen nicht zur Note. Die Preise wurden auf der Website jedes Herstellers geprüft."
+    },
+    "cmp:powerpoint:row:slide-layouts.note": {
+      "h": "da2b700a8d64",
+      "t": "Open Slide hat Themen statt Layouts mit Platzhaltern. Ihr Agent baut jede Seite."
+    },
+    "cmp:powerpoint:row:pictures-and-charts.note": {
+      "h": "ba5190522aa9",
+      "t": "PowerPoint für Mac lässt Sie Bilder und Diagramme einfügen, und das Diagramm aktualisiert sich, wenn Sie seine Zahlen bearbeiten. DeckCraft fügt Bilder und Diagramme ein, aber das Bearbeiten der Daten eines Diagramms ist nur teilweise erledigt. Die Terminalversion von Open Slide fügt Bilder ein, und ihre Diagramme werden als Code geschrieben. Das Einfügen von Bildern ist in der Agent-Native-Version ausgeschaltet."
+    },
+    "cmp:powerpoint:row:themes.note": {
+      "h": "a06bacd38ec1",
+      "t": "Microsoft PowerPoint und DeckCraft geben einem ganzen Deck mit einem Thema oder Master, der Farben, Schriftarten und Layouts festlegt, ein einheitliches Aussehen. Benennen Sie in der Terminal-Version von Open Slide ein Thema, und der Agent verwendet seine Schriftarten und Farben im ganzen Deck."
+    },
+    "cmp:powerpoint:row:editable-pptx-files.note": {
+      "h": "872c3bab1ce9",
+      "t": "DeckCraft öffnet und speichert PPTX-Dateien. Open Slide kann keine PowerPoint-Dateien öffnen. Bewahren Sie daher eine Kopie in PowerPoint, DeckCraft oder Google Slides auf. Slides wandelt eingebettete Diagramme und Videos in Bilder um."
+    },
+    "cmp:powerpoint:row:shapes.note": {
+      "h": "6b68b2e93271",
+      "t": "Microsoft PowerPoint und DeckCraft fügen Formen mit Text hinzu, richten sie aus und ändern ihre Ebenenreihenfolge. In Open Slide können Sie Rechtecke, abgerundete Rechtecke, Ellipsen und Linien hinzufügen, ausrichten und übereinanderlegen. In der Anleitung wird nicht erwähnt, dass Sie Text in eine Form eingeben können."
+    },
+    "cmp:powerpoint:row:tables.note": {
+      "h": "a5e157617917",
+      "t": "Microsoft PowerPoint und DeckCraft fügen eine bearbeitbare Tabelle in eine Folie ein. Open Slide hat keine Schaltfläche zum Hinzufügen einer Tabelle, aber Sie oder ein Coding-Agent können sie im Code der Folie schreiben."
+    },
+    "cmp:powerpoint:row:presenter-view.note": {
+      "h": "8a369a245873",
+      "t": "DeckCraft öffnet die Referentenansicht als separates Fenster. Ziehen Sie sie vor dem Start auf den rechten Bildschirm."
+    },
+    "cmp:powerpoint:row:pdf-export.note": {
+      "h": "98d7f8595f2f",
+      "t": "DeckCraft kann Notizen oder Handzettel hinzufügen. Open Slide kann kein PDF aus Safari exportieren."
+    },
+    "cmp:powerpoint:row:slide-comments.note": {
+      "h": "25818b95f5ac",
+      "t": "Open Slide pinnt Kommentare an ein Element, sodass Ihr Agent auf sie reagieren kann."
+    },
+    "cmp:powerpoint:row:hidden-slides.note": {
+      "h": "5df000cb946d",
+      "t": "Open Slide kann dies selbst nicht tun. Der Skip-Slides-Mod fügt es hinzu, aber nur in der Agent-Native-Version von Open Slide."
+    },
+    "cmp:powerpoint:row:slide-transitions.note": {
+      "h": "e0c18ba317c2",
+      "t": "Manche Effekte sehen in DeckCraft anders aus. Probieren Sie die, die zählen."
+    },
+    "cmp:powerpoint:row:print-handouts.note": {
+      "h": "272f0dca8b9e",
+      "t": "DeckCraft druckt über ein PDF. Wählen Sie Handzettel und wählen Sie dann Ihren Drucker im sich öffnenden PDF-Betrachter. Open Slide kann dies selbst nicht tun. Der Print-Handouts-Mod fügt eine Seite mit Platz zum Notieren hinzu, aber nur in der Agent-Native-Version. In PowerPoint für Mac bietet Datei > Drucken Handzettel mit 2, 3, 4, 6 oder 9 Folien pro Seite. Wir haben einen Handzettel mit drei pro Seite als PDF gespeichert, mit Linien zum Notieren neben jeder Folie. Wir haben nicht auf Papier gedruckt oder die anderen Layouts ausprobiert."
+    },
+    "cmp:powerpoint:row:live-editing.note": {
+      "h": "2f58d9e33f9c",
+      "t": "Speichern Sie die Präsentation in PowerPoint auf SharePoint oder OneDrive, um gemeinsam daran zu arbeiten. In Google Slides sehen Sie die Änderungen Ihrer Teammitglieder während der Bearbeitung. Bei DeckCraft und Open Slide müssen Sie sich mit der Datei abwechseln."
+    },
+    "cmp:powerpoint:row:font-replacement.note": {
+      "h": "600834089359",
+      "t": "DeckCraft ändert nur die Schriftart, die Sie angeben. Wiederholen Sie den Vorgang daher für jede Schriftart. In Open Slide geht das im Bereich „Design“. In PowerPoint für Mac hat „Replace Fonts“ in einem Schritt eine Schriftart im gesamten sechs Folien langen Testdeck durch eine andere ersetzt. Das Deck enthielt keine Notizen, Diagramme oder gruppierten Formen. In Google Slides ändert sich die Schriftart, wenn Sie das Design ändern. Wir konnten nicht bestätigen, ob sich eine einzelne Schriftart überall ersetzen lässt."
+    },
+    "cmp:powerpoint:row:macro-decks.note": {
+      "h": "ea7f4eb814b6",
+      "t": "DeckCraft und Google Slides unterstützen keine PPTM-Dateien. Verwenden Sie stattdessen eine PPTX-Kopie ohne Makros. In PowerPoint für Mac wurde ein Makro, das wir selbst geschrieben hatten, nach der üblichen Warnung ausgeführt und war nach dem Speichern noch vorhanden. Makros aus Windows haben wir nicht ausprobiert."
+    },
+    "cmp:powerpoint:fb[0].love": {
+      "h": "31353397a24e",
+      "t": "Personen mögen PowerPoint für **schnelle Diagramme** und zum Ausrichten von Dingen. Eine Person aus der Wissenschaft nennt es „das beste Werkzeug zur Vorbereitung von Forschungspräsentationen“."
+    },
+    "cmp:powerpoint:fb[0].miss": {
+      "h": "ef1d8ebda256",
+      "t": "Personen beschweren sich über **frickelnde Steuerelemente**, schwache Folien von Copilot und eine Web-Version, die zu kurz kommt."
+    },
+    "cmp:powerpoint:fb[0].q[0].text": {
+      "h": "d1cb37fdbb23",
+      "t": "Ich bin Fan von Microsofts PowerPoint, weil ich es schnell verwenden kann, um jede Art von Geschäfts- oder technischem Diagramm zu zeichnen, die ich möchte."
+    },
+    "cmp:powerpoint:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:powerpoint:fb[0].q[1].text": {
+      "h": "e14e51497d3c",
+      "t": "Ich habe jahrelang in der Wissenschaft gearbeitet (in Computer-Vision-Laboren) und kann zuversichtlich sagen, dass PowerPoint das beste Werkzeug zur Vorbereitung von Forschungspräsentationen ist."
+    },
+    "cmp:powerpoint:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].love": {
+      "h": "78335dcdc0c0",
+      "t": "Ein Fan mag, **wie DeckCraft mit PowerPoint-Dateien umgeht**, auf einem bescheidenen Laptop."
+    },
+    "cmp:powerpoint:fb[1].miss": {
+      "h": "c171427715df",
+      "t": "Personen berichten von **Problemen zur Showtime**, von abgehackten Übergängen bis zu Notizen, die auf einem geteilten Bildschirm erscheinen. Die meisten davon stammen aus der öffentlichen Issue-Liste von DeckCraft, wohin Personen gehen, wenn etwas kaputtgeht."
+    },
+    "cmp:powerpoint:fb[1].q[0].text": {
+      "h": "dd504ca20d23",
+      "t": "Ich muss die ganze Zeit PowerPoint-Präsentationen auf einem schwachen Laptop machen, und ich kann sagen, dass DeckCraft viel besser läuft als LibreOffice"
+    },
+    "cmp:powerpoint:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[1].text": {
+      "h": "a754251aa254",
+      "t": "Danke für DeckCraft und dafür, die CLI so leicht skriptbar zu machen."
+    },
+    "cmp:powerpoint:fb[1].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[1].q[2].text": {
+      "h": "81420e651c05",
+      "t": "Wenn ich mit dem Referentenmodus präsentiere und nur den Bildschirm teile, der für meine Folien vorgesehen ist, zeigt er auch das Referentennotizen-Fenster auf dem geteilten Bildschirm an"
+    },
+    "cmp:powerpoint:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].love": {
+      "h": "0d438eecf3d3",
+      "t": "Entwickler loben **den PDF-Export von Open Slide** und die Idee dahinter. Das Lob, das wir zitieren, stammt aus seiner öffentlichen Issue-Liste."
+    },
+    "cmp:powerpoint:fb[2].miss": {
+      "h": "8c2f5d39ba59",
+      "t": "Zwei Personen berichten von **auf dem Weg nach PowerPoint verlorenen Animationen**, und eine andere sagt, Tabellen seien dort schwer zu bearbeiten. Diese Berichte stammen aus der öffentlichen Issue-Liste von Open Slide, wohin Personen gehen, wenn etwas kaputtgeht."
+    },
+    "cmp:powerpoint:fb[2].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "Hallo, danke für dieses großartige Folien-Framework."
+    },
+    "cmp:powerpoint:fb[2].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:fb[2].q[1].text": {
+      "h": "7bfdbb41628c",
+      "t": "der PDF-Exporter von Open Slide ist darin wirklich gut"
+    },
+    "cmp:powerpoint:fb[2].q[1].source": {
+      "h": "33fb81a7a720",
+      "t": "GitHub, 2026, zu Schriftarten und Schatten"
+    },
+    "cmp:powerpoint:fb[2].q[2].text": {
+      "h": "e21e7cbe98aa",
+      "t": "Der aktuelle Export ist visuell in Ordnung, er macht Tabellen nach der .pptx-Erstellung nur schwer zu bearbeiten"
+    },
+    "cmp:powerpoint:fb[2].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:powerpoint:qa[0][0]": {
+      "h": "b5b48604891f",
+      "t": "Was ist die beste kostenlose Alternative zu PowerPoint?"
+    },
+    "cmp:powerpoint:qa[0][1]": {
+      "h": "e03e52c0ec7e",
+      "t": "**DeckCraft und Google Slides können PowerPoint-Dateien öffnen.** Probieren Sie zuerst die kostenlose Web-Version von Microsoft aus, wenn Sie nur einfache Bearbeitungen vornehmen müssen. LibreOffice Impress und Keynote öffnen ebenfalls PowerPoint-Dateien."
+    },
+    "cmp:powerpoint:qa[0][2]": {
+      "h": "4a5a757134ee",
+      "t": "DeckCrafts Funktionen"
+    },
+    "cmp:powerpoint:qa[1][0]": {
+      "h": "a4e32205eee2",
+      "t": "Kann ich eine PPTX ohne PowerPoint öffnen?"
+    },
+    "cmp:powerpoint:qa[1][1]": {
+      "h": "e1d6b3a8ad14",
+      "t": "**Ja.** DeckCraft öffnet PPTX-Dateien auf Mac, Windows und Linux. Es hat auch eine Browser-Version, aber der fehlen Schriftarten, verwenden Sie also die Desktop-App. Wir fanden keinen Weg, sie in Open Slide zu öffnen."
+    },
+    "cmp:powerpoint:qa[1][2]": {
+      "h": "24f934d6f921",
+      "t": "Formate, die DeckCraft öffnet"
+    },
+    "cmp:powerpoint:qa[2][0]": {
+      "h": "45948fbc5dfc",
+      "t": "Werden meine Animationen und Referentennotizen überleben?"
+    },
+    "cmp:powerpoint:qa[2][1]": {
+      "h": "3a0b6233302d",
+      "t": "**In DeckCraft bleiben Notizen und Übergänge in der Datei.** Animationen auch, aber DeckCraft spielt nicht jeden Effekt so ab wie PowerPoint. Gehen Sie die Show einmal durch."
+    },
+    "cmp:powerpoint:qa[2][2]": {
+      "h": "269d625ba0c9",
+      "t": "Wie DeckCraft Animationen abspielt"
+    },
+    "cmp:powerpoint:qa[3][0]": {
+      "h": "0fc565a2f45a",
+      "t": "Kann Open Slide eine PowerPoint-Datei für mein Team erstellen?"
+    },
+    "cmp:powerpoint:qa[3][1]": {
+      "h": "85f275d5f8a3",
+      "t": "**Ihr Team kann Text und Formen bearbeiten.** In PowerPoint für Mac behielt der Export mit sechs Folien alle Sprecher-Notizen, aber die Tabelle zerfiel in bearbeitbare Kästen und das Diagramm wurde ein Bild.\n\nNutzer berichten von Problemen mit Animationen und Tabellen. Wir haben Animationen nicht geprüft."
+    },
+    "cmp:powerpoint:qa[3][2]": {
+      "h": "3cdca098e62c",
+      "t": "Open Slides Release Notes"
+    },
+    "cmp:powerpoint:qa[4][0]": {
+      "h": "e2e7d7ab0ac0",
+      "t": "Kann ich ohne Internetverbindung präsentieren?"
+    },
+    "cmp:powerpoint:qa[4][1]": {
+      "h": "9d02c67f6e5b",
+      "t": "**Die Desktop-App von DeckCraft läuft auf Ihrem Computer.** Open Slide läuft auch lokal, obwohl sein KI-Agent eine Verbindung braucht."
+    },
+    "cmp:powerpoint:qa[4][2]": {
+      "h": "cfc2a6905f2e",
+      "t": "DeckCraft-Downloads"
+    },
+    "cmp:powerpoint:qa[5][0]": {
+      "h": "4954df25a035",
+      "t": "Werde ich beim Wechsel Copilot los?"
+    },
+    "cmp:powerpoint:qa[5][1]": {
+      "h": "0215812df84a",
+      "t": "**DeckCraft hat keinen integrierten Assistenten.** Ein externer Coding-Agent kann nur dann über den MCP-Server damit arbeiten, wenn du ihn verbindest.\n\nOpen Slide unterstützt Entwürfe mit einem Coding-Agenten im Terminal. In Agent-Native bearbeitest du sie manuell."
+    },
+    "cmp:powerpoint:qa[5][2]": {
+      "h": "4a5a757134ee",
+      "t": "DeckCrafts Funktionen"
+    },
+    "cmp:powerpoint:speed[Open Slide]": {
+      "h": "ee0be74a2a30",
+      "t": "Dieser Geschwindigkeitsbuchstabe stammt aus der Zeitmessung von Open Slide im Vergleich zu Pitch und DeckCraft, nicht zu PowerPoint. Nahe an einem C bei strengerer Zählung."
+    },
+    "cmp:powerpoint:trial.scope": {
+      "h": "15bf56ebb1cc",
+      "t": "Fünf Runden für jede Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "cmp:powerpoint:trial.summary": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint speichert eine Präsentation mit 465 Folien in wenigen Sekunden als PDF, während die Web-Edition von DeckCraft fast vier Minuten braucht.** DeckCraft dupliziert alle Folien in etwa einem Fünftel der Zeit, die PowerPoint benötigt. PowerPoint öffnet die Präsentation etwa eine Sekunde früher."
+    },
+    "cmp:powerpoint:trial.gn[Google Slides]": {
+      "h": "3356ddb6a9a1",
+      "t": "Dieser Vergleich betrifft das Öffnen und Exportieren einer Präsentation mit 465 Folien auf einem Mac. Google Slides lief online und DeckCraft lief lokal. PowerPoint war außerhalb dieses Vergleichs."
+    },
+    "cmp:powerpoint:trial.gn[Microsoft PowerPoint]": {
+      "h": "2ea9f39f6595",
+      "t": "Dieser Vergleich umfasst das Öffnen, das Duplizieren und die PDF-Ausgabe einer Präsentation mit 465 Folien in PowerPoint für Mac und der Web-Edition von DeckCraft."
+    },
+    "cmp:powerpoint:trial.gn[DeckCraft]": {
+      "h": "d581baa4a39d",
+      "t": "Die Note von DeckCraft gilt für die Web-Edition, die Agent-Native installiert, im Vergleich mit PowerPoint für Mac."
+    },
+    "cmp:powerpoint:add[0].metric": {
+      "h": "db9cc2ae2182",
+      "t": "Öffnen und Exportieren einer Präsentation mit 465 Folien"
+    },
+    "cmp:powerpoint:add[0].scope": {
+      "h": "f3a525350424",
+      "t": "Drei Runden zum Öffnen und fünf für jeden Export · Mac · 27. Dezember 2026"
+    },
+    "cmp:powerpoint:add[0].summary": {
+      "h": "31545ffb0a28",
+      "t": "Für ein PDF der Präsentation mit 465 Folien wurde Google Slides in unter 20 Sekunden fertig und DeckCraft brauchte über drei Minuten. Das Speichern einer PowerPoint-Datei kehrte das Ergebnis um. DeckCraft wurde fast sofort fertig und Google Slides brauchte etwa sechs Sekunden."
+    },
+    "cmp:powerpoint:add[0].method": {
+      "h": "f4e7b6fa4283",
+      "t": "Wir haben frische Kopien derselben PowerPoint-Präsentation mit 465 Folien in Chrome 159 auf einem Mac geöffnet. Google Slides lief online und DeckCraft web 0.20.0 lief lokal. Google hat die Datei vor der Zeitmessung umgewandelt und dabei 310 Foliennummern verloren. DeckCraft hat Schriftarten ersetzt. Wir haben gestoppt, als die letzte Folie und ihr Logo erschienen und ihre Miniaturansicht ausgewählt war. Für Exporte haben wir bis zum abgeschlossenen Download gemessen. Wir haben ein Platzhalter-PDF von Google in Runde eins erneut versucht. Alle 20 abgeschlossenen Exporte hatten 465 Seiten oder Folien und stimmten mit dem Text überein, den jede App importiert hatte. Wir haben abgewechselt, welche App zuerst an der Reihe war, beginnend mit Google. Wir haben drei Runden durchgeführt und für beide Exporte zwei hinzugefügt, weil die Zeiten um mehr als 15% schwankten. Googles PowerPoint-Download enthielt die Netzwerkwartezeit und reichte von 5.1 bis 9.1 Sekunden. Die Spanne geteilt durch den Median betrug 65.4% für diesen Download, 23.3% für Googles PDF und 15.2% für DeckCrafts PowerPoint-Datei."
+    },
+    "cmp:powerpoint:add[1].summary": {
+      "h": "1769609c7c2f",
+      "t": "**DeckCraft duplizierte 31 Folien in etwa einem Drittel der Zeit, die PowerPoint brauchte.** PowerPoint speicherte die Datei in der Hälfte der Zeit. Beide öffneten sie in etwa drei Sekunden."
+    },
+    "cmp:powerpoint:add[1].scope": {
+      "h": "e19b1e3b3fb1",
+      "t": "Drei Runden zum Speichern und fünf zum Öffnen und Duplizieren · Mac · 27. Dezember 2026"
+    },
+    "cmp:powerpoint:add[1].method": {
+      "h": "f38f6bb75cf7",
+      "t": "27. Dezember 2026 · Wir haben PowerPoint für Mac 16.118 und die Mac-App von DeckCraft 0.20.0 auf einem Mac mit einem M4 Max verwendet. Beide haben frische Kopien derselben Präsentation mit 66 MB und 31 Folien geöffnet, und wir haben abgewechselt, welche App zuerst an der Reihe war. Wir haben für jede Aufgabe die mittlere Zeit verwendet.\n\nDas Öffnen endete, als die erste Folie und die Folienliste vollständig gezeichnet waren. Wir haben das aus den gespeicherten Bildschirmaufzeichnungen abgelesen, weil der Update-Hinweis von DeckCraft und ein Willkommens-Tipp von PowerPoint den Bildschirm manchmal später veränderten. In Runde 11 traf der Hinweis mit der fertigen Folie ein, sodass die Zeit von DeckCraft ihn einschließt. Das Duplizieren begann in PowerPoint mit Command-D und in DeckCraft mit einem Klick auf „Duplicate Selected Slides“ und endete, als die Folienliste aufhörte, sich zu verändern. Zum Speichern haben wir ein Wort im gesamten Deck geändert, Command-S gedrückt und auf die fertige Datei gewartet.\n\nAndere Arbeit lief auf diesem Mac. Wir hatten geplant, eine Runde nur zu zählen, wenn der Prozessor vor jeder Aufgabe mindestens zur Hälfte idle war. Wir haben die Runden 8 und 9 aus diesem Grund fallen gelassen, und Runde 6 war unvollständig. Wir haben fünf Runden für das Öffnen und Duplizieren durchgeführt, weil ihre Zeiten um mehr als 15% schwankten. Wir haben Runde 13 für das Duplizieren behalten, obwohl der Mac vor DeckCrafts Durchgang stärker ausgelastet war als unsere Grenze. Ohne sie bleiben beide Noten gleich. Wir haben auch versucht, ein Wort im gesamten Deck zu ersetzen, aber beide Apps waren in unter 0.4 Sekunden fertig, zu schnell, um eine Note zu vergeben."
+    },
+    "cmp:powerpoint:add[1].metric": {
+      "h": "d1cbf09da438",
+      "t": "Öffnen, Duplizieren und Speichern einer Präsentation mit 31 Folien in der Mac-App von DeckCraft"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint speichert eine Präsentation mit 465 Folien in wenigen Sekunden als PDF, während die Web-Edition von DeckCraft fast vier Minuten braucht.** DeckCraft dupliziert alle Folien in etwa einem Fünftel der Zeit, die PowerPoint benötigt. PowerPoint öffnet die Präsentation etwa eine Sekunde früher."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "15bf56ebb1cc",
+      "t": "Fünf Runden für jede Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "orig:powerpoint:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:powerpoint:perf.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "27. Dezember 2026 · Wir haben PowerPoint für Mac 16.118 und die Web-Edition 0.20.0 von DeckCraft in Chrome verwendet, lokal ausgeführt auf einem Mac mit M4 Max. Beide Apps haben frische Kopien derselben Präsentation mit 465 Folien geöffnet, und wir haben abgewechselt, welche App zuerst startete. Für jede Aufgabe haben wir den mittleren Wert verwendet.\n\nDas Öffnen besteht aus zwei gemessenen Schritten zusammen: Datei öffnen, dann End drücken, bis Folie 465 dargestellt war. Das Duplizieren begann mit Command-D in PowerPoint und einem Klick auf „Duplicate Selected Slides“ in DeckCraft und endete, als sich auf dem Bildschirm nichts mehr änderte. Das PDF war fertig, sobald die Datei vollständig gespeichert war. Jedes PDF hatte 465 Seiten.\n\nPowerPoint bietet zwei Arten von PDFs. Wir haben „Best for printing“ gezählt, das auf dem Mac erstellt wird. In fünf früheren Durchläufen hat unser Klick diese Option verfehlt, und Microsofts Online-Dienst hat die Datei in 20 bis 58 Sekunden erstellt. Diese Zeiten zählen wir nicht mit, und beide Bewertungen wären mit ihnen gleich geblieben.\n\nAuf diesem Mac liefen noch andere Aufgaben, daher haben wir einen Job nur gestartet, wenn der Prozessor mindestens zur Hälfte im Leerlauf war. Wir haben fünf Durchläufe gemacht, weil die Zeiten um mehr als 15 % schwankten. Die Spannweite, geteilt durch den Median, betrug 43,2 % für das Duplizieren in PowerPoint, 20,6 % für DeckCraft und 15,5 % für das PDF in PowerPoint. Speichern und Rückgängig dauerten in beiden Apps unter einer Sekunde, zu kurz für eine Bewertung."
+    },
+    "orig:powerpoint:perf.limits": {
+      "h": "09db5ae70134",
+      "t": "Dies ist eine lange, bildlastige Präsentation. Mit 31 Folien öffneten PowerPoint und die Mac-App von DeckCraft in etwa der gleichen Zeit. Das Abspielen einer Diashow haben wir nicht verglichen."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "27. Dezember 2026 · Wir haben PowerPoint für Mac 16.118 und die Web-Edition 0.20.0 von DeckCraft in Chrome verwendet, lokal ausgeführt auf einem Mac mit M4 Max. Beide Apps haben frische Kopien derselben Präsentation mit 465 Folien geöffnet, und wir haben abgewechselt, welche App zuerst startete. Für jede Aufgabe haben wir den mittleren Wert verwendet.\n\nDas Öffnen besteht aus zwei gemessenen Schritten zusammen: Datei öffnen, dann End drücken, bis Folie 465 dargestellt war. Das Duplizieren begann mit Command-D in PowerPoint und einem Klick auf „Duplicate Selected Slides“ in DeckCraft und endete, als sich auf dem Bildschirm nichts mehr änderte. Das PDF war fertig, sobald die Datei vollständig gespeichert war. Jedes PDF hatte 465 Seiten.\n\nPowerPoint bietet zwei Arten von PDFs. Wir haben „Best for printing“ gezählt, das auf dem Mac erstellt wird. In fünf früheren Durchläufen hat unser Klick diese Option verfehlt, und Microsofts Online-Dienst hat die Datei in 20 bis 58 Sekunden erstellt. Diese Zeiten zählen wir nicht mit, und beide Bewertungen wären mit ihnen gleich geblieben.\n\nAuf diesem Mac liefen noch andere Aufgaben, daher haben wir einen Job nur gestartet, wenn der Prozessor mindestens zur Hälfte im Leerlauf war. Wir haben fünf Durchläufe gemacht, weil die Zeiten um mehr als 15 % schwankten. Die Spannweite, geteilt durch den Median, betrug 43,2 % für das Duplizieren in PowerPoint, 20,6 % für DeckCraft und 15,5 % für das PDF in PowerPoint. Speichern und Rückgängig dauerten in beiden Apps unter einer Sekunde, zu kurz für eine Bewertung."
+    }
+  }
+}

@@ -5,7 +5,7 @@ description: "Écrivez des cas de test *.eval.ts qui exécutent l'agent réel su
 
 # Porte d'évaluation CI
 
-Les évaluations sont une primitive de test de première classe : vous déclarez une invite ainsi que le comportement que vous attendez, le coureur **exécute en fait la boucle d'agent** sur cette entrée, note la sortie avec des marqueurs composables et sort non nul si un cas obtient un score inférieur à son seuil. Cette sortie non nulle fait de `agent-native eval` une porte de déploiement CI instantanée.
+Les évaluations sont une primitive de test de première classe : vous déclarez une invite ainsi que le comportement que vous attendez, l'exécuteur **exécute en fait la boucle d'agent** sur cette entrée, note la sortie avec des marqueurs composables et sort non nul si un cas obtient un score inférieur à son seuil. Cette sortie non nulle fait de `agent-native eval` une porte de déploiement CI instantanée.
 
 Ceci est complémentaire à la notation post-hoc dans [Observability](/docs/observability) :
 
@@ -14,7 +14,7 @@ Ceci est complémentaire à la notation post-hoc dans [Observability](/docs/obse
 
 Le programme d'exécution résout un moteur/modèle indépendant du fournisseur à partir du registre existant (aucun modèle n'est codé en dur) de sorte que la même suite s'exécute sur le moteur pour lequel l'application est configurée.
 
-<Diagram id="doc-block-1wn8g9m" title={"De l'entrée fixe à la porte déployée"} summary={"Le coureur exécute en fait la boucle d'agent sur chaque cas, note la sortie et sort non nul si un marqueur tombe en dessous du seuil, ce qui en fait une porte CI directe."}>
+<Diagram id="doc-block-1wn8g9m" title={"De l'entrée fixe à la porte déployée"} summary={"L'exécuteur exécute en fait la boucle d'agent sur chaque cas, note la sortie et sort non nul si un marqueur tombe en dessous du seuil, ce qui en fait une porte CI directe."}>
 
 ```html
 <div class="eval-flow">
@@ -93,7 +93,7 @@ Une évaluation réussit uniquement lorsque **tous** les marqueurs atteignent le
 | Champ       | Tapez                 | Remarques                                                                                      |
 | ----------- | --------------------- | ---------------------------------------------------------------------------------------------- |
 | `name`      | chaîne                | Obligatoire. Affiché dans le rapport.                                                          |
-| `input`     | `{ prompt, history }` | `prompt` requis ; Virages `{ role, text }` préalables en option.                               |
+| `input`     | `{ prompt, history }` | `prompt` requis ; tours `{ role, text }` précédents en option.                                 |
 | `scorers`   | `Scorer[]`            | Obligatoire, au moins un.                                                                      |
 | `threshold` | numéro `0..1`         | Barre de passe par buteur. `0.5` par défaut ; remplaçable à partir du CLI.                     |
 | `run`       | fonction              | Remplacement facultatif pour une configuration personnalisée (données de départ, multi-tours). |
@@ -122,7 +122,7 @@ Importé depuis `@agent-native/core/eval` :
 | `usesTool(toolName)`     | `1.0` si l'agent a invoqué cet outil/action au moins une fois                 | Non      |
 | `llmJudge({ criteria })` | LLM-en tant que juge a été noté selon une grille en langage naturel, → `0..1` | Oui      |
 
-Les `exactMatch` et `contains` acceptent un `{ caseSensitive }` en option. `llmJudge` prend `{ criteria, rubric?, name?, scoreRange? }` — sa sortie est normalisée à `[0, 1]` et le modèle de jugement est celui que le coureur a résolu (jamais un fournisseur codé en dur).
+Les `exactMatch` et `contains` acceptent un `{ caseSensitive }` en option. `llmJudge` prend `{ criteria, rubric?, name?, scoreRange? }` — sa sortie est normalisée à `[0, 1]` et le modèle de jugement est celui que l'exécuteur a résolu (jamais un fournisseur codé en dur).
 
 ## Scoreurs personnalisés : le pipeline en 4 étapes {#custom}
 

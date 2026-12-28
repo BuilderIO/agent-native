@@ -63,7 +63,7 @@ export function TabItem({
       onKeyDown={handleKeyDown}
       data-force={forceAttr}
       className={[
-        "cursor-pointer border-none p-[14px] font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] font-semibold tracking-[0.02em] outline-none transition-[background,color] duration-150 ease-[ease]",
+        "cursor-pointer border-none p-[14px] font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] font-semibold tracking-[0.02em] transition-[background,color] duration-150 ease-[ease]",
         isActive
           ? "bg-[var(--b-action-tab-bg-active)] text-[var(--b-action-tab-text-active)] shadow-[inset_0_-2px_0_0_var(--b-action-tab-indicator)]"
           : "bg-[var(--b-action-tab-bg)] text-[var(--b-action-tab-text)] shadow-none hover:bg-[var(--b-action-tab-bg-hover)] hover:text-[var(--b-action-tab-text-hover)] data-[force=hover]:bg-[var(--b-action-tab-bg-hover)] data-[force=hover]:text-[var(--b-action-tab-text-hover)]",

@@ -1,0 +1,67 @@
+---
+title: "अपने कोडिंग एजेंट से ओपन सोर्स ऐप में Mod लगाएँ"
+description: "ओपन सोर्स ऐप की अपनी कॉपी में Mods खोजने, जोड़ने और हटाने के लिए Agent-Native Skills इंस्टॉल करें।"
+search: "skills, an-mod, install skills"
+---
+
+# अपने कोडिंग एजेंट से ओपन सोर्स ऐप में Mod लगाएँ {#skills-for-your-coding-agent}
+
+Agent-Native Skills आपके कोडिंग एजेंट को [Mod](/apps/mods/) खोजना, उसे ऐप की आपकी कॉपी में जोड़ना और खोलना सिखाती हैं। ये Claude Code, Codex, OpenCode, Antigravity और [दूसरे एजेंट](https://github.com/vercel-labs/skills#supported-agents) के साथ काम करती हैं।
+
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="स्प्रेडशीट के सेल ओरेगन तट की यात्रा वाले Excalidraw बोर्ड पर टेबल के रूप में पेस्ट हो रहे हैं।"
+  autoplay
+  loop
+/>
+
+## 1. Skills इंस्टॉल करें {#skills}
+
+जिस फ़ोल्डर में आप एजेंट इस्तेमाल करते हैं, वहाँ चलाएँ:
+
+```bash
+npx an-mod skills install
+```
+
+**Space** से अपना एजेंट चुनें, **Enter** दबाएँ और **Project** चुनें। [Node.js](https://nodejs.org/) 22.18 या नया और नाम व ईमेल सेट किया हुआ [Git](https://git-scm.com/) चाहिए।
+
+## 2. Mod माँगें {#ask-for-a-mod}
+
+उसी फ़ोल्डर में नई चैट शुरू करें और लिखें:
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+अगर आपका एजेंट स्लैश कमांड नहीं लेता, तो कहें: "an-mod skill से excalidraw-paste-table के साथ Excalidraw चलाओ।"
+
+## 3. आज़माएँ {#try-it}
+
+किसी स्प्रेडशीट के सेल या ये पंक्तियाँ कॉपी करें। उन्हें कैनवास पर पेस्ट करें और **Table** चुनें।
+
+```text
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
+```
+
+## आप और क्या माँग सकते हैं {#other-skills}
+
+| एजेंट से कहें                         | Skill            |
+| ------------------------------------- | ---------------- |
+| किसी ऐप के Mods खोजे                  | `an-mod-search`  |
+| Mod जोड़े या हटाए                     | `an-mod-add`     |
+| ऐप की कॉपी तैयार करे                  | `an-install`     |
+| आपके बदलाव को Mod के रूप में साझा करे | `an-mod-publish` |
+
+Skills हटाने के लिए उसी फ़ोल्डर में चलाएँ:
+
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
+```
+
+## अगर कुछ गड़बड़ हो {#if-something-goes-wrong}
+
+- `command not found: npx`: [Node.js](https://nodejs.org/) इंस्टॉल करें, फिर टर्मिनल दोबारा खोलें।
+- Skill पहचानी न जाए: जिस फ़ोल्डर में इंस्टॉल की थी, वहाँ नई चैट शुरू करें।
+- Mod न जुड़े: पूछें कि क्या विफल हुआ, या [कमांड खुद चलाएँ](/docs/mod-cli/)।

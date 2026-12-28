@@ -13,7 +13,7 @@ import { safeExportBaseName } from "@shared/export-filename";
 import { MAX_EXPORT_RESOURCE_BYTES } from "@shared/export-limits";
 import { readFusionApp } from "@shared/full-app";
 import { normalizeDesignSourceType } from "@shared/source-mode";
-import { useState, useCallback, useRef, useMemo } from "react";
+import { useState, useCallback, useEffect, useRef, useMemo } from "react";
 
 import { type ExportSettingsValue } from "@/components/design/inspector";
 import { type LayersPanelHandle } from "@/components/design/LayersPanel";
@@ -27,10 +27,12 @@ import {
 } from "@/lib/figma-svg-copy";
 
 import {
+  applyBatchKeys as buildApplyBatchKeys,
   composeApplyHandoff,
   deliveredLocalRecords,
   getDurableApplyHandoff,
   styleHandoffRecord,
+  submittedApplyBatchKeys,
   tweakHandoffRecord,
   type ApplyHandoff,
   type VisualEditHandoffRecord,
@@ -160,6 +162,9 @@ export function useEditorExportAndHandoff({
     stagedHandoffStartTimerRef,
     stagedHandoffStartedRef,
     setApplyingViaHost,
+    applyHintDismissed,
+    applyHintDismissedRef,
+    setApplyHintDismissed,
     clearPendingLiveEditState,
     setActiveLeftPanel,
     setMinimalUi,
@@ -610,6 +615,42 @@ export function useEditorExportAndHandoff({
     pendingApplyPrompt,
     pendingTweakChanges.length,
   ]);
+  const { remoteVisualEditPending, remoteVisualEditSuggestion } =
+    editorFilesAndSaving;
+  const remoteBatch = remoteVisualEditPending
+    ? editorFilesAndSaving.visualEditPendingQuery.data
+    : undefined;
+  const { pendingVisualEditRecoveryVisible } = editorCore;
+  const applyBatchKeys = useMemo(
+    () =>
+      buildApplyBatchKeys({
+        local: localHandoffRecords,
+        ...(remoteBatch ? { remote: remoteBatch } : {}),
+        ...(remoteVisualEditSuggestion
+          ? { suggestion: remoteVisualEditSuggestion }
+          : {}),
+        recovery: {
+          visible: pendingVisualEditRecoveryVisible,
+          marker: pendingEditSessionRecoveryMarker,
+        },
+      }),
+    [
+      localHandoffRecords,
+      pendingEditSessionRecoveryMarker,
+      pendingVisualEditRecoveryVisible,
+      remoteBatch,
+      remoteVisualEditSuggestion,
+    ],
+  );
+  const submittedApplyBatchKeysRef = useRef<ReadonlySet<string>>(new Set());
+  useEffect(() => {
+    if (!applyHintDismissed) return;
+    if (
+      applyBatchKeys.some((key) => !submittedApplyBatchKeysRef.current.has(key))
+    ) {
+      setApplyHintDismissed(false);
+    }
+  }, [applyBatchKeys, applyHintDismissed, setApplyHintDismissed]);
   const handleApplyPendingVisualStylesWithAgent = useCallback(
     async (remote?: {
       prompt: string;
@@ -624,7 +665,22 @@ export function useEditorExportAndHandoff({
       )
         .filter((record) => record.kind === "style")
         .map((record) => record.key);
+      submittedApplyBatchKeysRef.current = new Set(
+        submittedApplyBatchKeys({
+          handoff,
+          ...(remote ? { remote } : {}),
+          recovery: {
+            visible: pendingVisualEditRecoveryVisible,
+            marker: pendingEditSessionRecoveryMarker,
+          },
+          ...(remote?.reviewOnly && remoteVisualEditSuggestion
+            ? { suggestion: remoteVisualEditSuggestion }
+            : {}),
+        }),
+      );
       return runApplyPendingVisualStylesWithAgent({
+        applyHintDismissedRef,
+        setApplyHintDismissed,
         cancelPendingStructureVerification,
         id,
         overviewScreens,
@@ -707,16 +763,21 @@ export function useEditorExportAndHandoff({
       });
     },
     [
+      applyHintDismissedRef,
+      setApplyHintDismissed,
       cancelPendingStructureVerification,
       clearPendingLiveEditState,
       composeHandoff,
       id,
       localHandoffRecords,
       overviewScreens,
+      pendingEditSessionRecoveryMarker,
       pendingLiveNonStyleEdits,
       pendingStructureVerificationStatus,
+      pendingVisualEditRecoveryVisible,
       pendingVisualStyleEdits,
       pendingTweakChanges,
+      remoteVisualEditSuggestion,
       t,
     ],
   );

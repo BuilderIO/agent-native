@@ -1,65 +1,40 @@
 ---
-title: "Mod CLI et compétences d'agent"
-description: "La Mod CLI vous donne une copie locale d'une application open source. Ajoutez une fonction sur une branche Git depuis votre terminal ou avec un agent de codage."
+title: "Démarrage rapide de la CLI"
+description: "Ajoutez un mod à une app open source depuis votre terminal avec une seule commande."
 ---
 
-# Mod CLI et compétences d'agent
+# Démarrage rapide de la CLI {#mod-cli}
 
-## Configurer les compétences d'agent {#skills}
+Ajoutez un mod à une app open source depuis votre terminal. Vous utilisez un agent de code ? Les [skills](/docs/skills/) le font pour vous.
 
-Lancez cette commande une fois dans le projet et choisissez votre agent de programmation.
+Il faut [Node.js](https://nodejs.org/) 22.18 ou version ultérieure et [Git](https://git-scm.com/) avec votre nom et votre e-mail.
 
-```bash
-npx skills add BuilderIO/agent-native@an-mod
-```
-
-Saisissez une de ces commandes dans le chat. L’agent télécharge la version prévue, applique le mod sur une branche Git distincte et lance l’application. Exécutez uniquement du code de confiance.
-
-```text
-/an-mod t3-code simple-sidebar
-/an-mod opencode opencode-diff-bookmarks
-```
-
-## Configurer la CLI {#setup}
-
-Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+## Ajoutez un mod et ouvrez l’app {#paste-table}
 
 ```bash
-npx an-mod@latest t3-code simple-sidebar
+npx an-mod@latest excalidraw excalidraw-paste-table
 ```
 
-Utilisez `--plan` pour examiner les modifications, `--dir <parent>` pour choisir le dossier parent et `--foreground` pour attendre la fermeture de l’application.
+Appuyez sur **Enter** pour installer une nouvelle copie. Votre navigateur ouvre Excalidraw avec le mod. Pour pouvoir l’arrêter avec **Ctrl+C**, ajoutez `--foreground`.
 
-## Essayer Paste table {#paste-table}
+![Un tableau collé sur un tableau Excalidraw sur un voyage sur la côte de l’Oregon.](/store-preview/mods/excalidraw-paste-table-result.webp)
 
-Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
-
-Consultez les [sources d'Excalidraw](https://github.com/excalidraw/excalidraw) avant d'exécuter ses scripts.
+## Trouvez un autre mod {#find}
 
 ```bash
-npx an-mod install excalidraw
-npx an-mod find "paste table"
-npx an-mod add excalidraw-paste-table --plan
+npx an-mod@latest find "dark mode"
 ```
 
-Vérifiez la cible, les fichiers et la base dans le plan. Lorsqu'ils correspondent à ce que vous voulez, appliquez le correctif et lancez le résultat.
+## Retirez-le {#remove}
 
 ```bash
-npx an-mod add excalidraw-paste-table
-npx an-mod open excalidraw
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
 ```
 
-Copiez deux lignes de cellules, collez-les sur le canevas et choisissez **Table**. Modifiez une cellule pour vérifier que le tableau fonctionne. Pour annuler le dernier changement, exécutez `npx an-mod rollback --repo excalidraw`.
+Pour aller plus loin, voir [Gérer les apps et les mods](/docs/mod-cli-manage/) ou la [référence de la CLI](/docs/mod-cli-reference/).
 
-## Autres compétences
+## En cas de problème {#if-something-goes-wrong}
 
-```bash
-npx an-mod skills install
-```
-
-| À essayer dans le chat                                             | Action de l’agent                                                                                                         |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | Prépare une copie modifiable d’Excalidraw et indique son chemin.                                                          |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | Recherche Paste table et vérifie si le mod contient un correctif du code source.                                          |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | Applique le correctif sur une branche distincte et affiche les différences.                                               |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | Regroupe vos modifications sous le nom `my-mod` et affiche la destination. Tout envoi exige votre autorisation explicite. |
+- `an-mod requires Node.js 22.18.0 or newer.` Mettez Node.js à jour, puis relancez la commande.
+- Certaines apps demandent d’autres outils. Ghostty demande Xcode et Zig, et PhotoCraft demande Rust.
+- Sous Windows, Excalidraw demande aussi Node.js 22 et Yarn 1.22.22.

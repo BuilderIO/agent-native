@@ -5,3 +5,16 @@ export function isRetryableInfraError(error: unknown) {
   const message = error instanceof Error ? error.message : String(error);
   return INFRA.test(message);
 }
+
+export async function retryInfraOnce<T>(
+  run: () => Promise<T>,
+  onRetry?: (error: unknown) => void,
+): Promise<T> {
+  try {
+    return await run();
+  } catch (error) {
+    if (!isRetryableInfraError(error)) throw error;
+    onRetry?.(error);
+    return run();
+  }
+}

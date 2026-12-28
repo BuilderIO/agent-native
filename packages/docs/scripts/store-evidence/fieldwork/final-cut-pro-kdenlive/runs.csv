@@ -1,0 +1,25 @@
+app,task,round,ms
+Final Cut Pro,Open a 10-minute project,1,4873.2
+Final Cut Pro,Open a 10-minute project,2,4490.1
+Final Cut Pro,Open a 10-minute project,3,6792.1
+Final Cut Pro,Open a 10-minute project,4,5426.3
+Final Cut Pro,Open a 10-minute project,5,4666.2
+Final Cut Pro,Jump to 8 points in a 10-minute edit,1,3378.1
+Final Cut Pro,Jump to 8 points in a 10-minute edit,2,3411.2
+Final Cut Pro,Jump to 8 points in a 10-minute edit,3,3407.8
+Final Cut Pro,Jump to 8 points in a 10-minute edit,4,3405.4
+Final Cut Pro,Jump to 8 points in a 10-minute edit,5,3407.3
+Final Cut Pro,Export 1 minute of 1080p video,1,9315.7
+Final Cut Pro,Export 1 minute of 1080p video,2,8453.6
+Final Cut Pro,Export 1 minute of 1080p video,3,9344.2
+Final Cut Pro,Export 1 minute of 1080p video,4,9558
+Final Cut Pro,Export 1 minute of 1080p video,5,9319.3
+Kdenlive,Open a 10-minute project,1,5126.2
+Kdenlive,Open a 10-minute project,2,5118.1
+Kdenlive,Open a 10-minute project,3,5005.1
+Kdenlive,Jump to 8 points in a 10-minute edit,1,2224.2
+Kdenlive,Jump to 8 points in a 10-minute edit,2,2250.2
+Kdenlive,Jump to 8 points in a 10-minute edit,3,2240.1
+Kdenlive,Export 1 minute of 1080p video,1,13889.3
+Kdenlive,Export 1 minute of 1080p video,2,13937.3
+Kdenlive,Export 1 minute of 1080p video,3,14045.5

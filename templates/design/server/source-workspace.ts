@@ -51,6 +51,9 @@ import { failOnSourceInputError } from "./lib/fail-on-source-input-error.js";
 import {
   recordFrameElementEdits,
   recordFrameElementEditsRaw,
+  restoreUserEdits,
+  userTouchedElements,
+  type SkippedAgentTarget,
 } from "./lib/frame-element-edits.js";
 import {
   LegacyEmailFrameTypeNotStoredError,
@@ -563,18 +566,38 @@ export async function prepareInlineSourceEdit(args: {
 }
 
 export async function writeInlineSourceFile(
-  input: Parameters<typeof writeInlineSourceFileContent>[0],
-): ReturnType<typeof writeInlineSourceFileContent> {
-  const { content } = input;
+  input: Parameters<typeof writeInlineSourceFileContent>[0] & {
+    /** Set for an agent write: elements the user changed after this time keep the user's version. */
+    agentTurnStart?: string;
+  },
+): Promise<
+  Awaited<ReturnType<typeof writeInlineSourceFileContent>> & {
+    skipped: SkippedAgentTarget[];
+  }
+> {
+  const { content, agentTurnStart, ...rest } = input;
+  const touched = agentTurnStart
+    ? await userTouchedElements(input.designId, input.file.id, agentTurnStart)
+    : new Set<string>();
+  const skipped: SkippedAgentTarget[] = [];
+  const guard = (live: string, next: string) => {
+    const kept = restoreUserEdits(live, next, touched);
+    skipped.push(...kept.skipped);
+    return kept.content;
+  };
   const args = {
-    ...input,
+    ...rest,
     content:
       typeof content === "function"
         ? (liveContent: string) =>
-            restoreSignedCanvasImageUrls(content(liveContent))
-        : restoreSignedCanvasImageUrls(content),
+            restoreSignedCanvasImageUrls(
+              guard(liveContent, content(liveContent)),
+            )
+        : restoreSignedCanvasImageUrls(
+            guard(input.file.content ?? "", content),
+          ),
   };
-  return writeWithLegacyEmailFrameTypes({
+  const result = await writeWithLegacyEmailFrameTypes({
     designId: args.designId,
     markedFileIds:
       args.frameType === undefined &&
@@ -584,6 +607,7 @@ export async function writeInlineSourceFile(
     write: (storedLegacyEmailIds) =>
       writeInlineSourceFileContent(args, storedLegacyEmailIds),
   });
+  return { ...result, skipped };
 }
 
 async function writeInlineSourceFileContent(
@@ -1053,7 +1077,7 @@ export type InlineSourceBatchCollaborationFileStatus = {
 
 export async function writeInlineSourceFilesBatch(
   input: Parameters<typeof writeInlineSourceFilesBatchContent>[0],
-): ReturnType<typeof writeInlineSourceFilesBatchContent> {
+): Promise<Awaited<ReturnType<typeof writeInlineSourceFilesBatchContent>>> {
   const args = {
     ...input,
     files: input.files.map((entry) => ({
@@ -1061,13 +1085,14 @@ export async function writeInlineSourceFilesBatch(
       content: restoreSignedCanvasImageUrls(entry.content),
     })),
   };
-  return writeWithLegacyEmailFrameTypes({
+  const result = await writeWithLegacyEmailFrameTypes({
     designId: args.designId,
     markedFileIds: args.files.flatMap(({ file }) =>
       isHubSpotEmailHtml(file.content ?? "") ? [file.id] : [],
     ),
     write: (stored) => writeInlineSourceFilesBatchContent(args, stored),
   });
+  return result;
 }
 
 async function writeInlineSourceFilesBatchContent(

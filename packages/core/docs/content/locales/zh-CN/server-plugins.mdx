@@ -9,7 +9,7 @@ description: "server/plugins/ 中的启动插件——它们是什么、每个�
 
 Nitro 会自动从文件系统中发现插件，不需要注册或导入。文件按字母顺序运行，因此执行顺序由文件名前缀控制。
 
-每个代理本机应用默认自带两个插件：
+每个 Agent-Native 应用默认自带两个插件：
 
 ```text
 server/plugins/
@@ -53,7 +53,7 @@ export default createAuthPlugin({
 
 ## Agent-Chat 插件 {#agent-chat-plugin}
 
-`server/plugins/agent-chat.ts` 用你应用的 actions、系统提示和初始工具集挂载 Agent 循环。正是这个插件让你的应用成为一个代理本机应用。
+`server/plugins/agent-chat.ts` 用你应用的 actions、系统提示和初始工具集挂载 Agent 循环。正是这个插件让你的应用成为一个 Agent-Native 应用。
 
 ```ts filename="server/plugins/agent-chat.ts"
 import { getOrgContext } from "@agent-native/core/org";

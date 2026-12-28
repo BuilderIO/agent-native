@@ -1,0 +1,608 @@
+{
+  "units": {
+    "rev:squoosh:title": {
+      "h": "e2dbeeadda31",
+      "t": "Squoosh 리뷰: 2027년에 TinyPNG를 대체할 수 있을까요?"
+    },
+    "rev:squoosh:edition": {
+      "h": "72f2560678de",
+      "t": "2026년 12월 검토"
+    },
+    "rev:squoosh:intro": {
+      "h": "b2c40a3dc687",
+      "t": "다른 사람의 서버에 업로드하지 않고 사진을 **세부 묘사가 깨지기 전까지 얼마나 작게 줄일 수 있을까요**? TinyPNG의 일괄 처리 기능을 포기하고 사진마다 직접 조정할 만큼 가치가 있을까요?"
+    },
+    "rev:squoosh:choice": {
+      "h": "f772448a6e07",
+      "t": "TinyPNG의 무료 오픈 소스 대안"
+    },
+    "rev:squoosh:reason": {
+      "h": "3acbaa02006a",
+      "t": "Squoosh는 저장하기 전에 화질 손실을 보여 주고 사진을 컴퓨터에 그대로 둡니다. 이런 제어 기능을 제공하는 대신 한 번에 한 장씩 처리합니다."
+    },
+    "rev:squoosh:headline": {
+      "h": "3903ca1bcdec",
+      "t": "파일 크기를 얼마나 세밀하게 조정하고 싶으신가요?"
+    },
+    "rev:squoosh:body": {
+      "h": "cf7c7efb2c94",
+      "t": "**두 앱 모두 사진을 끌어다 놓을 수 있지만, 설정은 TinyPNG가 선택합니다.** Squoosh에서는 품질을 조정하면서 압축된 사진과 원본을 비교할 수 있습니다."
+    },
+    "rev:squoosh:result": {
+      "h": "f75a80488744",
+      "t": "화질을 낮추기 전에 넓은 사진을 리사이즈하면 흐림이 덜하면서 용량을 더 줄이는 경우가 많습니다. 화질을 100%까지 올리면 원본보다 파일이 더 커질 수 있습니다."
+    },
+    "rev:squoosh:snag": {
+      "h": "235c2f0a007e",
+      "t": "Squoosh는 한 번에 사진 한 장씩 열고 새 파일을 열 때마다 설정을 초기화하므로, 사진 50장이 든 폴더라면 같은 선택을 50번 반복해야 합니다."
+    },
+    "rev:squoosh:comparison": {
+      "h": "5697d03daef4",
+      "t": "기능"
+    },
+    "rev:squoosh:tradeoff": {
+      "h": "4f8e647d8d98",
+      "t": "**Squoosh에서는 파일 크기와 디테일 사이의 균형을 선택할 수 있습니다.** 두 이미지를 비교하면서 품질, 크기, 형식을 바꿔 볼 수 있습니다.\n\nTinyPNG는 WordPress에 이미지를 추가할 때 배경을 제거하고 이미지를 압축할 수도 있습니다."
+    },
+    "rev:squoosh:takeaway": {
+      "h": "74b23b821dcf",
+      "t": "**자세히 살펴보거나 컴퓨터에 보관할 중요한 사진은 Squoosh를 사용하세요.** 특히 TinyPNG 무료 버전의 5 MB 제한을 넘는 파일에 적합합니다.\n\n**제품 사진을 여러 장 처리하거나**, WordPress에 자동으로 업로드하거나, 배경을 제거하거나, SVG를 픽셀 이미지로 바꾸지 않고 줄일 때는 TinyPNG를 계속 사용하세요.\n\nSquoosh의 주요 코드는 2024년 8월에 마지막으로 변경되었습니다. WebP나 PNG도 무료로 로컬에서 여러 장 압축하고 싶다면 MAZANOKE를 사용해 보세요."
+    },
+    "rev:squoosh:feedback": {
+      "h": "939b7b6abba5",
+      "t": "Squoosh 사용자 피드백은 대부분 Hacker News, Lemmy, YouTube에서 확인할 수 있습니다."
+    },
+    "rev:squoosh:desc": {
+      "h": "6c5807f259a8",
+      "t": "Squoosh를 사용하면 브라우저에서 사진 용량을 줄이고 저장하기 전에 디테일이 얼마나 손실되는지 확인할 수 있습니다. TinyPNG는 무료 세션당 사진을 최대 20장까지 처리합니다."
+    },
+    "rev:squoosh:v.intro": {
+      "h": "b2c40a3dc687",
+      "t": "다른 사람의 서버에 업로드하지 않고 사진을 **세부 묘사가 깨지기 전까지 얼마나 작게 줄일 수 있을까요**? TinyPNG의 일괄 처리 기능을 포기하고 사진마다 직접 조정할 만큼 가치가 있을까요?"
+    },
+    "rev:squoosh:v.good[0]": {
+      "h": "dbc449ba50f8",
+      "t": "**저장하기 전에 화질이 얼마나 달라지는지 확인하세요.** 품질, 형식 또는 크기를 조정하고 미리보기에서 가장자리가 뭉개지는지 살펴보세요."
+    },
+    "rev:squoosh:v.good[1]": {
+      "h": "d5fb294957f7",
+      "t": "**사진은 컴퓨터에 그대로 남습니다.** Squoosh는 파일 크기를 Google Analytics에 전송하고, TinyPNG는 업로드된 사진을 최대 48시간 동안 보관할 수 있습니다."
+    },
+    "rev:squoosh:v.good[2]": {
+      "h": "4fd463275113",
+      "t": "**최신 형식을 한 화면에서 크기를 조정하고 비교하세요.** TinyPNG의 무료 5 MB 파일 제한 없이 MozJPEG, OxiPNG, WebP, AVIF, 베타 JPEG XL을 전환해 볼 수 있습니다."
+    },
+    "rev:squoosh:v.bad[0]": {
+      "h": "3acc4973b62c",
+      "t": "**Squoosh는 한 번에 사진 한 장씩 처리하며, 다음 파일을 열면 설정이 초기화됩니다.** 무료 Agent-Native 일괄 처리 모드는 JPEG만 저장합니다."
+    },
+    "rev:squoosh:v.bad[1]": {
+      "h": "2893251c54f6",
+      "t": "**투명도를 유지하려면 OxiPNG 또는 WebP를 선택하세요.** TinyPNG는 PNG를 원래 형식으로 유지하지만, Squoosh에서 JPEG로 저장하면 투명한 배경이 사라집니다."
+    },
+    "rev:squoosh:v.bad[2]": {
+      "h": "244295fddbdc",
+      "t": "**일부 인코더에서는 대용량 파일을 처리할 때 기다려야 합니다.** 테스트에서 매우 큰 사진을 처리하던 OxiPNG가 멈췄고, Android 사용자 한 명은 AVIF로 전환할 때 메모리 오류가 났다고 전했습니다."
+    },
+    "rev:squoosh:slides[0].alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "Squoosh에서 가상의 harbor-photo.png 이미지를 연 화면입니다. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 조정되고 출력 파일 크기가 3.83 kB에서 1.91 kB로 줄어듭니다. 그런 다음 Resize를 끄면 처음 상태로 돌아갑니다."
+    },
+    "rev:squoosh:slides[0].clip.alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "Squoosh에서 가상의 harbor-photo.png 이미지를 연 화면입니다. Resize를 켜고 Width를 640에서 320으로 바꾸면 Height가 240으로 조정되고 출력 파일 크기가 3.83 kB에서 1.91 kB로 줄어듭니다. 그런 다음 Resize를 끄면 처음 상태로 돌아갑니다."
+    },
+    "rev:squoosh:perf": {
+      "h": "d0bfb86c0695",
+      "t": "MAZANOKE가 세 가지 작업 모두 가장 빠르게 끝냈습니다. JPEG 압축에는 1.1초가 걸렸으며, Squoosh는 3.2초, TinyPNG는 25.1초였습니다. PNG에서는 TinyPNG가 Squoosh보다 빨랐습니다. 5.3초 대 6.8초였습니다. 이전 테스트는 변환만 다루었고 TinyPNG를 제외했으며, PNG 내보내기가 느리다는 이유로 MAZANOKE에 더 낮은 등급을 주었습니다."
+    },
+    "rev:squoosh:method[0][0]": {
+      "h": "40542c7c911c",
+      "t": "이 비교는 제작사의 문서와 공개 코드에 바탕을 두고 있습니다. 여러 이미지를 처리하는 예시는 Agent-Native의 Compress multiple images 모드를 보여 줍니다. TinyPNG의 제한은 무료 웹사이트 기준입니다."
+    },
+    "rev:squoosh:method[1][0]": {
+      "h": "5553c884d1c6",
+      "t": "Mac의 Chrome에서 51메가픽셀 사진을 처리했을 때 OxiPNG는 2번 모두 3분 안에 파일을 만들지 못했지만, Browser PNG는 약 2초 만에 완료됐습니다. 사진이 로드되기 전에 WebP를 선택하면 3번 모두 파일도 메시지도 나타나지 않았습니다. 사진이 로드된 뒤에는 매번 정상적으로 작동했습니다."
+    },
+    "rev:squoosh:method[2][0]": {
+      "h": "6e4e13fe4c53",
+      "t": "이 페이지의 사용자 리뷰를 분류하는 데 Gemini 모델을 사용했습니다. Squoosh도 Gemini를 만든 Google에서 제작했습니다."
+    },
+    "rev:squoosh:compat.heading": {
+      "h": "ded027e09d1d",
+      "t": "Squoosh에서 iPhone 사진이나 다른 형식을 열 수 있나요?"
+    },
+    "rev:squoosh:compat.evidence": {
+      "h": "12283ec463eb",
+      "t": "HEIC 지원은 브라우저에 따라 다릅니다"
+    },
+    "rev:squoosh:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "준비할 항목"
+    },
+    "rev:squoosh:compat.table.takeaway": {
+      "h": "5213e58a46ac",
+      "t": "**HEIC 지원은 브라우저에 따라 달라지며, SVG는 평면 픽셀로 저장됩니다.** 먼저 JPEG 복사본으로 내보내면 Chrome의 HEIC 제한을 우회할 수 있습니다."
+    },
+    "rev:squoosh:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "결과"
+    },
+    "rev:squoosh:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "예상할 수 있는 점"
+    },
+    "rev:squoosh:compat.table.row[0].c[0]": {
+      "h": "25fc233f8184",
+      "t": "브라우저에 따라 다름"
+    },
+    "rev:squoosh:compat.table.row[0].c[1]": {
+      "h": "ed3be893fd1f",
+      "t": "Squoosh는 브라우저를 통해 HEIC 사진을 엽니다. Chrome에서 사진이 열리지 않으면 JPEG로 변환하기 전에 **Safari에서 먼저 열어 보세요**."
+    },
+    "rev:squoosh:compat.table.row[1].c[0]": {
+      "h": "7ccad76b0c81",
+      "t": "픽셀 이미지로 저장"
+    },
+    "rev:squoosh:compat.table.row[1].c[1]": {
+      "h": "81f4d8d28a97",
+      "t": "Squoosh는 편집 가능한 그림 대신 픽셀로 이루어진 사진을 저장합니다."
+    },
+    "rev:squoosh:compat.table.row[2].c[0]": {
+      "h": "189801c22be6",
+      "t": "OxiPNG/WebP는 투명도를 유지합니다"
+    },
+    "rev:squoosh:compat.table.row[2].c[1]": {
+      "h": "700b9b86b7f3",
+      "t": "**JPEG는 투명 배경을 유지할 수 없습니다.** Reduce palette를 켜면 색상이 줄고 부드러운 가장자리에 밴딩이 생길 수 있습니다."
+    },
+    "rev:squoosh:story:quality.heading": {
+      "h": "ab6784cb875c",
+      "t": "JPEG가 뭉개져 보이기 전에 얼마나 작아질 수 있나요?"
+    },
+    "rev:squoosh:story:quality.b[0].t[0]": {
+      "h": "78e74bcb1411",
+      "t": "**품질 11에서는 등대 사진이 50 kB 아래로 떨어졌고 가장자리가 깨졌습니다.** JPEG 슬라이더를 75에서 11로 내리자 파일이 374 kB에서 48.8 kB로 줄었습니다."
+    },
+    "rev:squoosh:story:quality.b[1].t[0]": {
+      "h": "14d5e56ef0d3",
+      "t": "TinyPNG는 설정을 자동으로 선택합니다. Squoosh는 슬라이더를 움직일 때마다 분할 미리보기를 업데이트하므로, 세부 표현이 줄어들더라도 파일 크기를 줄일 가치가 있는지 직접 판단할 수 있습니다."
+    },
+    "rev:squoosh:story:quality.clip.alt": {
+      "h": "def07be9c3bf",
+      "t": "루프백의 Squoosh에서 Carol M. Highsmith의 Heceta Head Lighthouse 사진을 보여주며 MozJPEG Quality 슬라이더를 75에서 11로 단계적으로 내리면 파일이 374 kB에서 48.8 kB로 줄어들고 하늘이 블록처럼 되고 가장자리가 깨지며, 비교 핸들을 끌면 압축된 쪽이 드러나고, Quality 75를 복원하면 시작으로 돌아갑니다"
+    },
+    "rev:squoosh:story:transparent.heading": {
+      "h": "ab6ceea70df9",
+      "t": "로고의 투명도가 유지될까요?"
+    },
+    "rev:squoosh:story:transparent.b[0].t[0]": {
+      "h": "97568a4f75c8",
+      "t": "**OxiPNG와 무손실 WebP는 모든 픽셀에서 동일한 투명도를 유지했습니다** (46.8 kB 로고를 21.3 kB와 18.1 kB로 줄였습니다). JPEG는 투명도를 버리고, Reduce palette를 켜면 부드러운 그림자나 그라디언트에 밴딩이 생길 수 있습니다."
+    },
+    "rev:squoosh:story:many-images.heading": {
+      "h": "7d1b5f3479af",
+      "t": "폴더 전체의 크기를 줄일 수 있나요?"
+    },
+    "rev:squoosh:story:many-images.b[0].t[0]": {
+      "h": "ab2f7e2b0191",
+      "t": "**사진을 여러 장 처리할 때는 TinyPNG가 더 간편합니다.** 무료 웹사이트에서는 세션당 사진 20장을 처리할 수 있지만, Squoosh는 한 번에 한 장씩 열고 새 파일을 열 때마다 설정을 초기화합니다."
+    },
+    "rev:squoosh:story:many-images.b[1].t[0]": {
+      "h": "c8127558a0f6",
+      "t": "Agent-Native의 선택 기능인 Compress multiple images 모드는 원본을 건드리지 않고 JPEG 묶음을 하나의 ZIP 파일로 저장하거나 개별 파일로 저장합니다. 투명한 로고는 한 번에 하나씩 내보내세요. WebP와 PNG 파일을 무료로 로컬에서 일괄 처리하려면 MAZANOKE를 사용해 보세요."
+    },
+    "rev:squoosh:story:many-images.b[2].img[0].alt": {
+      "h": "784f2a2678d5",
+      "t": "Squoosh 랜딩 페이지에 사진 세 장을 넣으면, 일괄 처리 시트가 2.06 MB에서 558 kB로 압축한 뒤 결과를 보여 주고, 다시 랜딩 페이지로 돌아갑니다."
+    },
+    "rev:squoosh:story:many-images.b[2].img[0].detail": {
+      "h": "6529f2f49317",
+      "t": "모드 사용"
+    },
+    "rev:squoosh:story:many-images.credit[0]": {
+      "h": "91ba5444f5a8",
+      "t": "저희가 만든 "
+    },
+    "rev:squoosh:story:many-images.credit[1]": {
+      "h": "21db7edc5021",
+      "t": "Compress multiple images"
+    },
+    "rev:squoosh:story:many-images.credit[2]": {
+      "h": "ee51623ea85c",
+      "t": " 모드로 표시했습니다. "
+    },
+    "rev:squoosh:story:many-images.credit[3]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "rev:squoosh:story:many-images.credit[4]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:squoosh:story:many-images.credit[5]": {
+      "h": "3ae0812ca73b",
+      "t": "Tingwei Zhang"
+    },
+    "rev:squoosh:story:many-images.credit[6]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:squoosh:story:many-images.credit[7]": {
+      "h": "3d2793eca9e5",
+      "t": "Wilfredo Rodríguez"
+    },
+    "rev:squoosh:qa[0][0]": {
+      "h": "2d2ffcbad42e",
+      "t": "Squoosh는 정말 무료인가요?"
+    },
+    "rev:squoosh:qa[0][1]": {
+      "h": "83e813f13788",
+      "t": "**Squoosh는 계정 없이 무료로 사용할 수 있습니다.** 코드는 오픈 소스입니다."
+    },
+    "rev:squoosh:qa[0][2]": {
+      "h": "a4556b38a168",
+      "t": "Squoosh 라이선스"
+    },
+    "rev:squoosh:qa[1][0]": {
+      "h": "ba97d84b62af",
+      "t": "Squoosh에 사진이 업로드되나요?"
+    },
+    "rev:squoosh:qa[1][1]": {
+      "h": "3cac064c862e",
+      "t": "**사진은 컴퓨터에 그대로 남습니다.** Squoosh는 압축 전후의 크기와 일반적인 방문자 데이터를 Google Analytics에 전송합니다."
+    },
+    "rev:squoosh:qa[1][2]": {
+      "h": "c199d91be05e",
+      "t": "Squoosh 개인정보 보호 안내"
+    },
+    "rev:squoosh:qa[2][0]": {
+      "h": "15dbf3a1a5b2",
+      "t": "인터넷 연결 없이 Squoosh를 사용할 수 있나요?"
+    },
+    "rev:squoosh:qa[2][1]": {
+      "h": "b775f16cb0df",
+      "t": "오프라인으로 사용할 브라우저에서 **Squoosh를 온라인으로 한 번 여세요**. 브라우저에서 설치하면 별도 창으로 열 수도 있습니다."
+    },
+    "rev:squoosh:qa[2][2]": {
+      "h": "578f4c40513c",
+      "t": "나중에 사용할 수 있도록 Squoosh를 저장하는 방법"
+    },
+    "rev:squoosh:qa[3][0]": {
+      "h": "cedc9c593fd0",
+      "t": "Squoosh는 아직 업데이트되고 있나요?"
+    },
+    "rev:squoosh:qa[3][1]": {
+      "h": "d1734a86cbe3",
+      "t": "Squoosh의 주요 코드는 **2024년 8월에 마지막으로 변경되었습니다**. 특정 형식이 필요하다면 전환하기 전에 브라우저에서 작동하는지 확인하세요."
+    },
+    "rev:squoosh:qa[3][2]": {
+      "h": "33bf9b165093",
+      "t": "확인 당시 Squoosh의 마지막 변경 사항"
+    },
+    "rev:squoosh:qa[4][0]": {
+      "h": "ed7c76d23d31",
+      "t": "사진을 WebP와 AVIF 중 어떤 형식으로 저장해야 하나요?"
+    },
+    "rev:squoosh:qa[4][1]": {
+      "h": "caf9fb770ebd",
+      "t": "**폭넓은 브라우저 지원을 위해 WebP부터 사용하고, 가장 큰 사진은 AVIF와 비교해 보세요.** AVIF는 파일 크기가 더 작은 경우가 많지만, Android 사용자 한 명이 메모리 오류를 겪었다고 전했으니 원본을 보관하세요."
+    },
+    "rev:squoosh:qa[4][2]": {
+      "h": "5e5158a9ebb4",
+      "t": "Squoosh 웹 편집기"
+    },
+    "rev:squoosh:rep:fb[0].love": {
+      "h": "661e17686d51",
+      "t": "한 사용자는 같은 파일 크기에서 **TinyPNG의 이미지 품질**이 Photoshop보다 낫다고 합니다."
+    },
+    "rev:squoosh:rep:fb[0].q[0].text": {
+      "h": "7ab6283c6aea",
+      "t": "TinyPNG는 같은 파일 크기에서 Photoshop의 내보내기 알고리즘보다 일관되게 더 보기 좋은 JPG와 PNG 파일을 만듭니다."
+    },
+    "rev:squoosh:rep:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "rev:squoosh:rep:fb[0].q[1].text": {
+      "h": "483407f57204",
+      "t": "https://tinypng.com 같은 서비스도 있어요. 기본적으로 PNG를 손실 압축해 줍니다. 꽤 잘 작동해요."
+    },
+    "rev:squoosh:rep:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "rev:squoosh:rep:fb[1].love": {
+      "h": "25aecceea649",
+      "t": "한 사용자는 **큰 사진을 줄이는 레이아웃**이 마음에 든다고 합니다."
+    },
+    "rev:squoosh:rep:fb[1].miss": {
+      "h": "05ad9057d936",
+      "t": "한 사용자는 **설정이 너무 많아 부담스러울 수 있다**고 합니다."
+    },
+    "rev:squoosh:rep:fb[1].q[0].text": {
+      "h": "dfd90e783304",
+      "t": "마지막으로 용량을 조금 더 줄이거나 다양한 형식을 비교하고 싶다면 squoosh도 꽤 괜찮습니다"
+    },
+    "rev:squoosh:rep:fb[1].q[0].source": {
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
+    },
+    "rev:squoosh:rep:fb[1].q[1].text": {
+      "h": "47b94da9e95a",
+      "t": "https://squoosh.app/은 오랫동안 제가 즐겨 쓰는 도구였어요. 가장 자주 필요한 작업인 큰 이미지 파일 줄이기를 쉽게 해 주는 UI가 정말 훌륭합니다."
+    },
+    "rev:squoosh:rep:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:rep:fb[1].q[2].text": {
+      "h": "8d5f37015f7b",
+      "t": "Squoosh는 훌륭하지만, 일반 사용자는 매개변수가 너무 많아 부담스럽고 결과도 이상하게 나온다고 느낄 수 있어요."
+    },
+    "rev:squoosh:rep:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:rep:fb[1].q[3].text": {
+      "h": "bd565eac4631",
+      "t": "Google을 떠난 뒤 CLI 프로젝트는 방치됐고 웹 앱도 그런 것 같아요."
+    },
+    "rev:squoosh:rep:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "orig:tinypng:plans": {
+      "h": "cb1cef0f6381",
+      "t": "TinyPNG 무료 웹사이트에서는 **세션당 사진을 최대 20장, 사진당 최대 5 MB까지** 처리할 수 있으며, 형식 변환 기능 3가지를 제공합니다.\n\nWeb Pro는 월 $3.25, Web Ultra는 월 $12.42이며, 둘 다 연간 결제입니다. 2026년 12월 확인."
+    },
+    "orig:tinypng:guideLink": {
+      "h": "3b3fe13070f7",
+      "t": "무료 TinyPNG 대안 비교"
+    },
+    "orig:tinypng:perf.summary": {
+      "h": "c6c99b37130e",
+      "t": "**용량이 큰 WebP는 MAZANOKE가 먼저 작업을 마쳤습니다.** PNG의 경우 Squoosh의 Browser PNG는 약 2초가 걸렸고, MAZANOKE는 1분 45초가 걸렸습니다.\n\nSquoosh는 모든 픽셀을 유지하지만 MAZANOKE는 색상을 줄여 파일 크기를 3분의 1로 저장합니다. 저희가 사용했을 때처럼 OxiPNG가 멈추면 Browser PNG를 사용해 보세요.\n\n느린 PNG 내보내기 때문에 MAZANOKE의 등급이 낮아졌습니다. TinyPNG 온라인 서비스의 작업 시간은 측정하지 않았습니다."
+    },
+    "orig:tinypng:perf.scope": {
+      "h": "694dea681fb9",
+      "t": "세 작업을 각각 세 차례 수행한 중앙값 · 2026년 12월 25일"
+    },
+    "orig:tinypng:perf.method": {
+      "h": "ee2479247349",
+      "t": "2026년 12월 25일, 같은 Mac mini(M4, 10코어, 메모리 16 GB, macOS 26.6.2)에서 Chrome 159를 사용해 Squoosh(squoosh.app)와 MAZANOKE 1.1.7의 처리 시간을 측정했습니다. 두 앱에 같은 사진인 51메가픽셀, 10 MB JPEG를 제공했고, 로드한 뒤에는 네트워크 연결 없이 작업했습니다. 두 차례 시도에서 모두 OxiPNG가 3분 안에 파일을 만들지 못해 Browser PNG를 사용했습니다. 결과 PNG 크기는 Squoosh에서 75.1 MB, MAZANOKE에서 25.1 MB였습니다. PNG를 제외하면 MAZANOKE는 A, Squoosh는 C를 받습니다. 각 앱에서 모든 작업을 세 번 수행하고 중간 시간을 기록했습니다. 회차별 작업 시간 차이는 3%를 넘지 않았습니다. 각 앱은 감점 없이 작업마다 0.1초를 받습니다."
+    },
+    "orig:tinypng:perf.limits": {
+      "h": "def50c244f48",
+      "t": "각 작업은 사진을 앱에 전달하는 순간부터 완성된 파일이 디스크에 저장될 때까지 측정했습니다. 전체 크기 작업 두 가지는 사진을 8,256 x 6,192픽셀로 유지합니다. 세 번째 작업은 6,000 x 4,500픽셀로 줄입니다. 두 WebP 작업 모두 품질을 80으로 설정했습니다. 두 PNG 파일은 같은 방식으로 만들어지지 않았습니다. Squoosh는 모든 픽셀을 유지하고 MAZANOKE는 색상 수를 줄입니다. WebP로 변환한다면 PNG 작업 시간은 중요하지 않습니다. Squoosh는 사진을 새로 열 때마다 설정을 초기화하므로 설정을 고르는 시간도 측정에 포함됩니다. 스크립트는 사진이 표시되자마자 설정했습니다. MAZANOKE는 설정을 유지하고 바로 시작하므로 미리 설정해 두었습니다. 스크립트 자체 확인 작업은 Squoosh 시간에서 약 0.2초를 차지했습니다. 이를 제외해도 두 앱의 등급은 그대로입니다. PNG에는 Squoosh의 “Browser PNG”를 사용했습니다. 품질 80의 의미는 두 앱에서 같지 않습니다. WebP 파일 크기는 거의 같았습니다. 전체 크기에서는 2.9 MB, 6,000픽셀 크기에서는 1.6 MB였습니다. 완성된 사진의 모양도 비슷한지 확인했습니다. 촬영한 사진에서는 MAZANOKE 설정이 보이지 않아, 스크립트가 각 작업 전에 설정을 읽도록 했습니다. 이전 버전에서는 대부분의 작업이 1초 안에 끝나 더 큰 사진을 사용하는 작업을 선택했습니다. 시간을 재지 않고 살펴봤을 때 MAZANOKE의 PNG 작업이 오래 걸린다는 점도 알고 있었습니다. 이전 테스트에서는 Squoosh가 실제 사용자보다 더 오래 기다리게 되어 해당 시간은 버리고 다시 테스트했습니다. 작업 전에 앱 창이 앞에 있는지 확인했지만 화면을 계속 녹화하지는 않아 짧은 방해가 있었더라도 알아채지 못했을 수 있습니다."
+    },
+    "orig:tinypng:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "측정 방법과 모든 실행 기록"
+    },
+    "gr:reviews/squoosh:Squoosh:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "이 앱들은 사진 크기만 줄이므로 가져갈 만한 내용이 없습니다."
+    },
+    "gr:reviews/squoosh:Squoosh:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "해당 없음"
+    },
+    "gr:reviews/squoosh:TinyPNG:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "이 앱들은 사진 크기만 줄이므로 가져갈 만한 내용이 없습니다."
+    },
+    "gr:reviews/squoosh:TinyPNG:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "해당 없음"
+    },
+    "rev:squoosh:method[3][0]": {
+      "h": "3265412cc73b",
+      "t": "Google은 Google LLC의 상표입니다. 이 리뷰는 Google의 보증을 받지 않으며 Google과 아무런 제휴 관계가 없습니다."
+    },
+    "rev:squoosh:compat.body": {
+      "h": "02b225b4d8ff",
+      "t": "**AVIF와 JPEG XL은 Squoosh에서 아직 다듬어지지 않은 부분이 있습니다.** Squoosh는 여전히 JPEG XL을 베타로 표시하고 있으며, Android 사용자 한 명은 AVIF로 전환할 때 메모리 오류를 보고했습니다."
+    },
+    "rev:squoosh:compat.table.row[3].c[0]": {
+      "h": "b4a94b7abf29",
+      "t": "파일 크기 제한 없음"
+    },
+    "rev:squoosh:compat.table.row[3].c[1]": {
+      "h": "bdf4df758301",
+      "t": "TinyPNG 무료 웹사이트는 5 MB까지 지원합니다. Squoosh에는 제한이 없지만, **매우 큰 사진은 로딩이 끝날 때까지 기다린 뒤** WebP를 선택하고 OxiPNG가 멈추면 Browser PNG를 사용하세요."
+    },
+    "rev:squoosh:story:quality.b[2].t[0]": {
+      "h": "c19449e16f93",
+      "t": "출력 파일 크기도 확인하세요. 화질을 100%로 높이거나 고화질 WebP를 사용하면 원본보다 파일이 커질 수 있다는 사용자가 있습니다. 넓은 사진은 먼저 크기를 조정하면 흐릿해지는 정도를 줄이면서 용량을 더 많이 줄이는 경우가 많습니다."
+    },
+    "rev:squoosh:story:transparent.b[2].t[0]": {
+      "h": "295464ae3dbe",
+      "t": "매우 큰 사진에서는 OxiPNG가 멈출 수 있습니다. 테스트에서는 Browser PNG로 전환하자 약 2초 만에 완료되었습니다. 다만 모든 색상을 유지하기 때문에 파일이 훨씬 커집니다."
+    },
+    "rev:squoosh:story:formats-and-limits.heading": {
+      "h": "49939036c9bf",
+      "t": "업로드 제한 이하로 사진을 줄일 수 있을까요?"
+    },
+    "rev:squoosh:story:formats-and-limits.b[0].t[0]": {
+      "h": "c0ce31c5c16d",
+      "t": "**선택형 Limit size mod는 설정한 제한 이하로 파일 크기를 맞추도록 품질을 조정합니다.** 200 KB 제한을 적용하면 사막 사진은 193 KB로 나옵니다. 이 mod는 MozJPEG, 손실형 WebP, AVIF와 함께 작동합니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[2].t[0]": {
+      "h": "b5bf8a40700d",
+      "t": "mod 없이 같은 사진을 양쪽에 놓고 품질을 직접 조정해 보세요. 파일 크기를 비교하고 확대해 어떤 형식이 디테일을 더 잘 유지하는지 확인해 보세요. Squoosh는 베타 버전으로 JPEG XL도 제공합니다."
+    },
+    "rev:squoosh:qa[5][0]": {
+      "h": "ca3a925689fc",
+      "t": "Squoosh에 일괄 압축, 자르기 또는 크기 제한 기능을 추가할 수 있나요?"
+    },
+    "rev:squoosh:qa[5][1]": {
+      "h": "84b35b79eaaf",
+      "t": "**Agent-Native에서 바로 사용할 수 있는 모드 5개가 있습니다:** Compress multiple images, Crop freely, Limit size, Choose background, Compression recipes. 새 모드를 설명해 만들거나 Squoosh의 오픈소스 코드를 직접 수정할 수도 있습니다."
+    },
+    "rev:squoosh:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "모드란 무엇인가요"
+    },
+    "rev:squoosh:note:shrink-jpeg-photos": {
+      "h": "484588b23b7e",
+      "t": "둘 다 설정할 필요 없이 JPEG를 압축합니다. Squoosh는 기본적으로 MozJPEG를 사용하므로 화질을 직접 조정할 수 있습니다."
+    },
+    "rev:squoosh:note:shrink-pngs-and-keep-the-transparent-background": {
+      "h": "4d04dffbc5cd",
+      "t": "TinyPNG는 색상 팔레트를 자동으로 줄입니다. Squoosh에서 같은 방식으로 파일 크기를 줄이려면 Reduce palette를 켜세요. 모든 색상을 유지하려면 끄고 가장자리의 부드러운 표현을 전체 크기로 확인하세요."
+    },
+    "rev:squoosh:note:choose-the-quality-and-watch-it-change": {
+      "h": "d11d86a0a632",
+      "t": "Squoosh는 슬라이더를 움직일 때마다 분할 미리보기를 업데이트합니다. TinyPNG는 화질 슬라이더 없이 압축을 자동으로 선택합니다."
+    },
+    "rev:squoosh:note:make-the-picture-smaller-in-pixels": {
+      "h": "cec6d5f640ed",
+      "t": "Squoosh에는 미리보기 옆에 Resize 스위치가 있습니다. TinyPNG에서는 개발자 도구를 통해서만 크기를 조정할 수 있습니다."
+    },
+    "rev:squoosh:note:several-pictures-at-once": {
+      "h": "e7959d13c6d6",
+      "t": "TinyPNG 무료 웹사이트에서는 세션당 사진 20장을 처리할 수 있습니다. Squoosh는 한 번에 한 장씩 열며, Agent-Native의 선택 기능인 Compress multiple images 모드는 JPEG만 저장합니다."
+    },
+    "rev:squoosh:note:convert-to-webp": {
+      "h": "b818facdcfc4",
+      "t": "TinyPNG 무료 버전에서는 세션당 세 가지 형식 변환을 이용할 수 있습니다. Squoosh는 제한 없이 변환할 수 있지만, 매우 큰 사진은 로딩이 끝난 뒤 WebP를 선택하세요."
+    },
+    "rev:squoosh:note:open-iphone-heic-photos": {
+      "h": "66a0edb0d09e",
+      "t": "Squoosh는 HEIC 디코딩을 브라우저에 맡기므로 Safari에서는 작동하지만 Chrome에서는 작동하지 않습니다. TinyPNG는 어떤 브라우저에서든 HEIC를 받아 JPEG로 변환합니다."
+    },
+    "rev:squoosh:note:convert-to-avif": {
+      "h": "d0143a5bf20e",
+      "t": "TinyPNG 무료 버전에서는 모든 형식을 통틀어 세션당 세 번 변환할 수 있습니다. Squoosh는 한 번에 사진 한 장씩 변환하며, Android 사용자 한 명은 AVIF 사용 중 메모리 오류가 났다고 전했습니다."
+    },
+    "rev:squoosh:note:shrink-svg-files": {
+      "h": "872ebb411ead",
+      "t": "TinyPNG는 SVG 파일을 줄입니다. Squoosh는 SVG를 픽셀 이미지로 변환하므로 로고에 사용할 원본 SVG를 보관하세요."
+    },
+    "rev:squoosh:note:remove-a-background": {
+      "h": "575608366a5f",
+      "t": "TinyPNG 무료 버전에서는 하루에 배경 5개를 제거할 수 있습니다. Squoosh에는 배경 제거 기능이 없습니다."
+    },
+    "rev:squoosh:note:connect-it-to-your-website-or-design-app": {
+      "h": "4ac014220e3d",
+      "t": "TinyPNG에는 WordPress 플러그인, Figma 플러그인, 개발자 도구가 있습니다. Squoosh 제작사는 2023년에 개발자 버전을 없앴습니다."
+    },
+    "rev:squoosh:note:pictures-stay-on-your-computer": {
+      "h": "8e3e66ed878e",
+      "t": "TinyPNG는 업로드 파일을 최대 48시간 동안 보관합니다. Squoosh는 브라우저에서 로컬로 실행되지만, 압축 전후의 파일 크기를 Google Analytics에 전송합니다."
+    },
+    "rev:squoosh:note:works-without-internet": {
+      "h": "410a8a5f7584",
+      "t": "TinyPNG를 사용하려면 인터넷 연결이 필요합니다. Squoosh를 온라인에서 한 번 열면 해당 브라우저에서 오프라인으로도 계속 사용할 수 있습니다."
+    },
+    "rev:squoosh:note:pictures-over-5-mb-for-free": {
+      "h": "f4ac047cc53e",
+      "t": "TinyPNG 무료 웹사이트는 5 MB까지 지원하지만, 개발자 도구는 최대 500 MB까지 처리할 수 있습니다(무료 사진 월 500장). Squoosh에는 제한이 없지만, 휴대전화에서는 AVIF를 대용량으로 내보낼 때 메모리 제한에 걸릴 수 있습니다."
+    },
+    "rev:squoosh:note:convert-to-jpeg-xl": {
+      "h": "feb0aea19551",
+      "t": "둘 다 JPEG XL로 변환됩니다. Squoosh는 여전히 JPEG XL을 베타로 표시하고 있으며, 오래된 브라우저에서는 열리지 않을 수 있습니다."
+    },
+    "hl:squoosh[0].text": {
+      "h": "347604a87c15",
+      "t": "기본 옵션인 품질 75%의 MozJPEG는 고배율에서도 눈에 띄는 품질 손실 없이 이미지 크기를 절반 이상, 2.24MB까지 줄였습니다."
+    },
+    "hl:squoosh[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "hl:squoosh[1].text": {
+      "h": "dfd90e783304",
+      "t": "squoosh는 마지막 한 방울까지 짜내고 싶거나 다양한 형식을 비교하려 할 때 꽤 좋습니다"
+    },
+    "hl:squoosh[1].source": {
+      "h": "851acb668940",
+      "t": "Blocs Forum, 2025"
+    },
+    "hl:squoosh[2].text": {
+      "h": "bd565eac4631",
+      "t": "Google을 떠난 뒤 CLI 프로젝트는 버려졌고 웹 앱도 그런 것 같습니다."
+    },
+    "hl:squoosh[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "rev:squoosh:story:transparent.credit[0]": {
+      "h": "081e68c08b65",
+      "t": "원본 사진: 2026년 12월 27일 Linux에서 실행한 기본 상태의 Squoosh 화면에 저희가 만든 투명한 로고를 넣은 사진입니다. 내보낸 OxiPNG와 WebP 파일을 디코딩해 보니 모든 픽셀의 투명도가 원본과 같았습니다. 아래 사진은 저희의 "
+    },
+    "rev:squoosh:story:transparent.credit[1]": {
+      "h": "01e466d1e5d4",
+      "t": "Choose background"
+    },
+    "rev:squoosh:story:transparent.credit[2]": {
+      "h": "c2fe88b8c93f",
+      "t": " 모드입니다. 이 파란색 배경은 모드의 미리보기 합성이지, Squoosh의 기본 투명도 내보내기는 아닙니다."
+    },
+    "rev:squoosh:story:transparent.b[3].t[0]": {
+      "h": "a2beb1d78c91",
+      "t": "사이트에서 투명 로고에 JPEG를 요구한다면, Agent-Native의 선택 사항인 Choose background 모드가 내보내기 전에 로고를 정확한 헥스 색상에 합성합니다. Squoosh는 가져온 SVG를 편집 가능한 벡터가 아니라 평면 픽셀 이미지로 저장합니다."
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].alt": {
+      "h": "2b5004d340bf",
+      "t": "Squoosh에서 Choose background 모드를 사용해 만든 가상의 항구 로고입니다. 미리보기 오른쪽에는 JPEG로 저장하기 전에 파란색 배경(#88C8F9) 위에 로고가 표시됩니다."
+    },
+    "rev:squoosh:story:transparent.b[4].img[0].detail": {
+      "h": "79e8129e3bdf",
+      "t": "Choose background 모드 사용"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].alt": {
+      "h": "8dd06872ba56",
+      "t": "Squoosh에서 체크무늬 배경 위에 표시된 저희가 만든 투명 배경의 일몰 로고입니다. 오른쪽의 OxiPNG는 원본 46.8 kB가 아니라 21.3 kB이고, 투명도는 유지되었습니다"
+    },
+    "rev:squoosh:story:transparent.b[1].img[0].detail": {
+      "h": "b8e61e2d8af1",
+      "t": "OxiPNG, 원본 크기"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].alt": {
+      "h": "d7f8c0c63771",
+      "t": "Squoosh에서 체크무늬 배경 위에 표시된 같은 저희가 만든 투명 배경의 일몰 로고입니다. 오른쪽의 무손실 WebP는 원본 46.8 kB가 아니라 18.1 kB이고, 투명도는 유지되었습니다"
+    },
+    "rev:squoosh:story:transparent.b[1].img[1].detail": {
+      "h": "f6c024d29c48",
+      "t": "WebP 무손실, 원본 크기"
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].alt": {
+      "h": "298ee7957432",
+      "t": "Squoosh에서 200 KB 제한을 적용한 사막의 오래된 버스 사진이 화질 10과 193 kB로 줄어든 뒤, 이전 설정으로 돌아갑니다."
+    },
+    "rev:squoosh:story:formats-and-limits.b[1].img[0].detail": {
+      "h": "b511cb50b9d3",
+      "t": "Limit size mod를 적용한 모습"
+    },
+    "rev:squoosh:story:formats-and-limits.b[3].t[0]": {
+      "h": "678ced02ae86",
+      "t": "큰 사진에서 로딩이 끝나기 전에 WebP로 전환하면 파일도 경고도 없이 아무것도 남지 않을 수 있습니다. 일부 휴대폰에서는 AVIF 인코딩 중 메모리가 부족해집니다."
+    },
+    "rev:squoosh:story:formats-and-limits.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "rev:squoosh:story:formats-and-limits.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:squoosh:story:formats-and-limits.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "rev:squoosh:story:transparent.clip.alt": {
+      "h": "10e8e149bb84",
+      "t": "투명한 육각형 로고가 있는 Squoosh에서 원본은 왼쪽에 있고 MozJPEG가 오른쪽에서 투명 배경을 검정으로 압축하며, 무손실 WebP로 전환하면 투명 배경이 복원되고 파일 크기가 줄고, MozJPEG로 되돌리면 시작으로 돌아갑니다"
+    },
+    "rev:squoosh:story:formats-and-limits.clip.alt": {
+      "h": "11aa1d6f8a9a",
+      "t": "루프백의 Squoosh에서 Quality 75, 100 kB의 Matterhorn 사진을 보여주며 Limit size 200 kB를 설정하고 Fit을 누르면 Quality가 86, 191 kB로 올라가고 비교 핸들을 끌면 압축된 쪽이 드러나며, Quality 75를 복원하면 시작으로 돌아갑니다"
+    },
+    "rev:squoosh:story:many-images.clip.alt": {
+      "h": "210106433da1",
+      "t": "루프백의 Squoosh Batch 워크스페이스에서 내장 데모 JPEG 두 개 panda-photo.jpg와 artwork-scan.jpg를 보여주며 배치 목록이 5.71 MB에서 1.25 MB가 되고, Compare를 열고 돌아와도 결과가 유지되며, Save all JPEGs를 클릭하면 다운로드된 뒤 워크스페이스가 복원됩니다"
+    }
+  }
+}

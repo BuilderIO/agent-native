@@ -2,6 +2,7 @@ const messages = {
   composerSources: {
     reference: "Unterhaltung referenzieren…",
     group: "Unterhaltungen",
+    people: "Personen",
     authentication: "Melde dich an, um eine Referenz hinzuzufügen.",
     invalid: "Wähle vor dem Senden eine gültige Referenz.",
     unavailable:

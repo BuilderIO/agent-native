@@ -1,0 +1,592 @@
+{
+  "units": {
+    "alt:superhuman:lead": {
+      "h": "284c73ca7bec",
+      "t": "Superhuman te permite dividir tu bandeja de entrada y procesarla desde el teclado. **¿Cuánto de esa rutina puedes mantener gratis, en tu ordenador o en el navegador?**"
+    },
+    "alt:superhuman:overview": {
+      "h": "7bedda53f455",
+      "t": "Thunderbird es la bandeja de entrada gratuita para ordenador, tanto para Gmail como para Microsoft 365. Agent-Native Mail es la opción web más ligera para Gmail y aún está en fase alfa.\n\nSi dependes de las confirmaciones de lectura o de los atajos de teclado de Superhuman, compruébalos primero."
+    },
+    "alt:superhuman:orig.intro": {
+      "h": "189006bc313d",
+      "t": "Superhuman es una app de correo de pago para Gmail y Microsoft 365 **pensada para vaciar la bandeja de entrada con el teclado**."
+    },
+    "alt:superhuman:orig.rev.intro": {
+      "h": "105024bfa0fc",
+      "t": "**Superhuman está pensado para quienes quieren gestionar el correo con el teclado**, y el precio hace que algunas personas no se decidan."
+    },
+    "alt:superhuman:orig.rev.good[0]": {
+      "h": "27fd5a408b65",
+      "t": "**Casi nunca necesitas el ratón.** Casi todo tiene una tecla. Una persona dice que hacerlo «absolutamente todo» así marca una diferencia enorme."
+    },
+    "alt:superhuman:orig.rev.good[1]": {
+      "h": "aa2d5fdf6082",
+      "t": "**Puedes gestionar el correo por lotes.** Divídelo en grupos y aparta un mensaje hasta el día en que lo necesites."
+    },
+    "alt:superhuman:orig.rev.good[2]": {
+      "h": "fc95f169d548",
+      "t": "**También funciona con Microsoft 365.** Puedes usar Superhuman con una cuenta de trabajo en Microsoft 365 y también con Gmail."
+    },
+    "alt:superhuman:orig.rev.bad[0]": {
+      "h": "1dd6527703c1",
+      "t": "**Es mucho pagar por el correo.** Starter cuesta $30 al mes, o $25 si pagas anualmente, y no hay plan gratuito. Business añade borradores automáticos y respuestas sobre tu correo por $40 por persona y mes, o $33 al mes con facturación anual."
+    },
+    "alt:superhuman:orig.rev.bad[1]": {
+      "h": "8701725bc8b0",
+      "t": "**Aun así necesitas un buzón.** Superhuman se conecta a Gmail o Microsoft 365. Si pagas por tu buzón, esa factura sigue existiendo."
+    },
+    "alt:superhuman:orig.rev.q[0].text": {
+      "h": "646e61858812",
+      "t": "La capacidad de hacerlo absolutamente todo desde el teclado y de responder tan rápido marca una diferencia enorme de verdad."
+    },
+    "alt:superhuman:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:superhuman:orig.rev.q[1].text": {
+      "h": "172fb59e3597",
+      "t": "Al final lo dejé por el precio."
+    },
+    "alt:superhuman:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:superhuman:orig.rev.qa[0].q": {
+      "h": "fe5191f3541f",
+      "t": "¿Puedes confiar en Superhuman sin conexión?"
+    },
+    "alt:superhuman:orig.rev.qa[0].a": {
+      "h": "8cc857008fb5",
+      "t": "**En teoría, sí.** El soporte sin conexión aparece en todos los planes, Starter incluido. No lo hemos probado, así que pruébalo antes de un vuelo largo."
+    },
+    "alt:superhuman:orig.rev.qa[0].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Los planes de Superhuman"
+    },
+    "alt:superhuman:orig.rev.qa[1].q": {
+      "h": "9b1caf4a8f80",
+      "t": "¿Cuánto calendario tienes en Superhuman?"
+    },
+    "alt:superhuman:orig.rev.qa[1].a": {
+      "h": "30ec780f7c9c",
+      "t": "**Lo básico, junto a tu correo.** Puedes ver tu día o tu semana, crear eventos y compartir enlaces de reserva, y los eventos se quedan en tu calendario de Google o Microsoft."
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Los planes de Superhuman"
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[1]": {
+      "h": "a60452741c15",
+      "t": "El sitio web de Superhuman"
+    },
+    "alt:superhuman:app:thunderbird.intro": {
+      "h": "12ef13b151f9",
+      "t": "Thunderbird es una aplicación gratuita de correo para escritorio, de Mozilla, que **funciona con Gmail y Microsoft 365 y guarda copias sin conexión**. En el clip, Order ya está en Quick Filter con 24 mensajes inventados seleccionados, y Tag 1 Important tiñe de rojo a mano las filas seleccionadas. Remove All Tags borra entonces todas las etiquetas de la selección: es una ayuda para ordenar, no una regla automática."
+    },
+    "alt:superhuman:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird con las carpetas a la izquierda, una lista de pedidos en el centro y un pedido abierto a la derecha"
+    },
+    "alt:superhuman:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "t": "La ventana de reglas de filtro de Thunderbird, configurada para mover los mensajes sobre pedidos a una carpeta y etiquetarlos"
+    },
+    "alt:superhuman:app:thunderbird.rev.intro": {
+      "h": "9a3223202e86",
+      "t": "**Thunderbird puede recrear las divisiones de Superhuman con filtros y búsquedas guardadas**, pero no su forma de trabajar con el teclado como prioridad."
+    },
+    "alt:superhuman:app:thunderbird.rev.good[0]": {
+      "h": "7b287587ee2a",
+      "t": "**Sin factura mensual por la app.** Es de código abierto y gratuita, tanto para cuentas de Gmail como de Microsoft 365. La factura de tu buzón, si tienes una, sigue siendo la que pagas ahora."
+    },
+    "alt:superhuman:app:thunderbird.rev.good[1]": {
+      "h": "5b71e71fa317",
+      "t": "**Varias cuentas en una sola lista.** Unified Folders reúne las cuentas, y las carpetas de búsqueda guardada vuelven a dividir el correo en grupos como un remitente o un proyecto."
+    },
+    "alt:superhuman:app:thunderbird.rev.good[2]": {
+      "h": "db14f1077d6b",
+      "t": "**Funciona sin conexión.** Thunderbird guarda copias de tu correo en el ordenador y puede iniciarse sin conexión, y los mensajes que escribas mientras tanto esperan para enviarse."
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[0]": {
+      "h": "64e5d1179756",
+      "t": "**No está pensado en torno al teclado.** Existen atajos, incluido un botón para su barra de filtros, pero vaciar el correo sin ratón no es la rutina en torno a la que está organizado Thunderbird."
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[1]": {
+      "h": "630932afc2f6",
+      "t": "**Enviar más tarde no es un reloj.** Su botón Send Later guarda un mensaje para enviarlo más tarde en lugar de enviarlo ahora. No encontramos ninguna opción para elegir la hora en la aplicación integrada."
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[2]": {
+      "h": "f84c8cf8c056",
+      "t": "**La configuración encuentra los servidores de Exchange y Office 365.** Tu empleador aún puede necesitar permitir otra aplicación de correo."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].q": {
+      "h": "a9591a1709d5",
+      "t": "¿Puede Thunderbird sustituir las confirmaciones de lectura de Superhuman?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].a": {
+      "h": "7188a8526b6e",
+      "t": "**No.** Puede pedir una confirmación de recepción, pero solo la aplicación de correo de la otra persona decide si enviar una. Eso no es seguimiento automático de aperturas, y una confirmación puede bloquearse o llegar tarde."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "1258b6cbfa51",
+      "t": "Los ajustes de confirmación de lectura de Thunderbird"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].q": {
+      "h": "59a5612d5fb3",
+      "t": "¿Hasta dónde puede acercarse Thunderbird a la rutina de Superhuman?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].a": {
+      "h": "0bc07fff45ad",
+      "t": "**Cerca en la organización, más lejos en la velocidad.** Los filtros que se ejecutan al llegar el correo, las etiquetas y las carpetas de búsqueda guardada pueden dividir tu bandeja de entrada en grupos como un remitente o un proyecto. Existen atajos, pero vaciar el correo sin ratón no es aquello en torno a lo que está organizado, y Send Later retiene un mensaje sin dejarte elegir la hora."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "t": "Las cadenas de envío de Thunderbird"
+    },
+    "alt:superhuman:app:mail.intro": {
+      "h": "217cdd62994e",
+      "t": "Creamos Agent-Native Mail, una **bandeja de entrada web gratuita para Gmail que se controla con el teclado** y aún está en fase alfa."
+    },
+    "alt:superhuman:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "t": "La bandeja de entrada de Agent-Native Mail, con los mensajes ordenados en High, Medium y Low, debajo de las pestañas All, Important, Other y Studio"
+    },
+    "alt:superhuman:app:mail.slides[0].caption": {
+      "h": "614b529a73ab",
+      "t": "Se muestra con nuestro mod Priority Inbox."
+    },
+    "alt:superhuman:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "t": "Una respuesta en Agent-Native Mail con el mod Unanswered questions que enumera lo que la respuesta no ha cubierto"
+    },
+    "alt:superhuman:app:mail.slides[1].caption": {
+      "h": "2c4be0a54110",
+      "t": "Se muestra con nuestro mod Unanswered questions."
+    },
+    "alt:superhuman:app:mail.rev.intro": {
+      "h": "15a77e4ffec6",
+      "t": "Esto se refiere a la nueva aplicación web, independiente de la versión anterior de código abierto: **una versión alfa inicial para probar junto a Superhuman, pero que todavía no lo sustituye**."
+    },
+    "alt:superhuman:app:mail.rev.good[0]": {
+      "h": "83b5e77c3bf5",
+      "t": "**Puede probarla junto con Superhuman.** Ambas se conectan a Gmail, y Agent-Native Mail reúne varias cuentas de Gmail en una sola bandeja de entrada, así que no tiene que elegir desde el primer día."
+    },
+    "alt:superhuman:app:mail.rev.good[1]": {
+      "h": "7dbd81848516",
+      "t": "**Puede gestionar el correo con el teclado.** Su código asigna J y K o las teclas de flecha para recorrer las conversaciones, E para archivar y R para responder."
+    },
+    "alt:superhuman:app:mail.rev.bad[0]": {
+      "h": "430aa631c26a",
+      "t": "**Agent-Native Mail solo se conecta a Gmail.** El correo de Microsoft 365 necesita Thunderbird o Superhuman."
+    },
+    "alt:superhuman:app:mail.rev.bad[1]": {
+      "h": "d885432ae24e",
+      "t": "**Aún no tiene aplicación para móvil ni modo sin conexión.** Funciona en un navegador o dentro de la aplicación de escritorio Agent-Native, así que mantenga Gmail en el móvil y tenga en cuenta que necesitará conexión."
+    },
+    "alt:superhuman:app:mail.rev.qa[0].q": {
+      "h": "ad7f635373a6",
+      "t": "¿Qué atajos de teclado de Superhuman funcionan en Agent-Native Mail?"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].a": {
+      "h": "31593a7d550f",
+      "t": "**Los atajos principales para gestionar el correo están en su código.** J y K o las teclas de flecha sirven para moverse entre conversaciones, Enter u O para abrir un hilo, E para archivarlo, D o # para moverlo a la papelera, y R o A para responder. No hemos cronometrado ni probado una sesión completa de gestión de la bandeja de entrada."
+    },
+    "alt:superhuman:app:mail.rev.qa[0].sources[0]": {
+      "h": "9916d52eebfb",
+      "t": "Atajos de teclado de la bandeja de entrada de Agent-Native Mail"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].q": {
+      "h": "cadf76dfde00",
+      "t": "¿Qué tendrá que volver a configurar al dejar Superhuman?"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].a": {
+      "h": "a5997610707c",
+      "t": "**Quizá los recordatorios y los fragmentos de texto.** No hemos confirmado que se transfieran. Guarde en un documento los fragmentos que más usa y espere a que se cumplan los recordatorios de Superhuman antes de cancelar."
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
+      "h": "a60452741c15",
+      "t": "Sitio web de Superhuman"
+    },
+    "alt:superhuman:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Visita Thunderbird"
+    },
+    "alt:superhuman:cred[0].text": {
+      "h": "25c23df5bcad",
+      "t": "Imágenes de Agent-Native Mail: se muestran con nuestros mods Priority Inbox y Unanswered questions."
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail no tiene un plan gratuito. Starter cuesta $30 por persona al mes, o $25 al mes con facturación anual. Business cuesta $40, o $33 al mes con facturación anual, e incluye borradores automáticos y preguntas sobre su correo. Precios de EE. UU., comprobados en diciembre de 2026."
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "Ver alternativas gratuitas a Superhuman"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "Ver Superhuman en su sitio web"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "para una bandeja de entrada basada en la IA"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "para una aplicación rápida de Gmail para Mac"
+    },
+    "cmp:superhuman:takeaway": {
+      "h": "5a5a0b266405",
+      "t": "**Pruebe primero Thunderbird** si quiere una aplicación gratuita para ordenador que funcione sin conexión, reúna varias cuentas en una sola bandeja de entrada o tenga que conectarse a Microsoft 365.\n\n**Pruebe Agent-Native Mail junto con su aplicación actual** si usa Gmail y quiere gestionar el correo con el teclado, usar pestañas divididas, posponer y obtener resúmenes de IA en un navegador sin pagar una cuota mensual.\n\n**Siga con Superhuman** si depende de su rapidez, los recordatorios de seguimiento, las confirmaciones de lectura o la compatibilidad con iPhone y el modo sin conexión en un mismo lugar."
+    },
+    "cmp:superhuman:method": {
+      "h": "f25d25f33cbf",
+      "t": "Las respuestas de Superhuman proceden de sus planes y páginas de ayuda y de su foro comunitario, y no la hemos usado. Esta página cubre la aplicación web más reciente de Agent-Native Mail. Comprobamos su código público en templates/mail, su ficha en Apps & Mods e imágenes de mods publicadas. Todo lo que no pudimos confirmar se marca como desconocido. No puntuamos las funciones de una aplicación mientras las desconocidas puedan cambiar su nota. Nosotros creamos Agent-Native Mail. Las respuestas de Thunderbird proceden de su código público y sus fechas de versión. Para las imágenes abrimos Thunderbird 153.9, su versión de larga duración, en Linux con correo y eventos inventados. No conectamos una cuenta ni probamos sus funciones. Las fuentes de comentarios de usuarios de cada aplicación se enumeran junto con sus informes. Una nota de comentarios de usuarios necesita 3 informes. La compatibilidad aquí significa abrir archivos de correo guardados (.eml y .mbox). Las tres aplicaciones pueden trabajar con el mismo buzón de Gmail, así que solo importa si guardas el correo como archivos. Dejamos fuera la búsqueda de correo y los archivos adjuntos de la tabla de funciones porque no pudimos comprobarlos en Superhuman."
+    },
+    "cmp:superhuman:row:accounts.note": {
+      "h": "0e247720e8b3",
+      "t": "El modo Unified Folders de Thunderbird reúne las cuentas en una sola lista. Agent-Native Mail combina varias cuentas de Gmail en una bandeja de entrada. Superhuman admite varias cuentas, pero en noviembre de 2025 su responsable de comunidad escribió que no tenían planes para una bandeja de entrada unificada."
+    },
+    "cmp:superhuman:row:split.note": {
+      "h": "b1189f6c0d58",
+      "t": "Agent-Native Mail tiene un botón Add Split para crear tus propias pestañas. Thunderbird no tiene grupos automáticos. Sus carpetas de búsqueda guardada y etiquetas dividen el correo en los grupos que tú configuras."
+    },
+    "cmp:superhuman:row:keyboard.note": {
+      "h": "3bb5bf5e9eba",
+      "t": "El código de Agent-Native Mail asigna J y K o las teclas de flecha para moverse entre conversaciones, E para archivar, R para responder y Enter para abrir. Thunderbird tiene atajos, incluido uno para su barra de filtros, pero no está diseñado para gestionar todo el correo solo con el teclado."
+    },
+    "cmp:superhuman:row:snooze.note": {
+      "h": "061e96ec6ff6",
+      "t": "Agent-Native Mail pospone un mensaje hasta la hora que elijas. No encontramos en Thunderbird una opción para posponer un mensaje. Puedes archivarlo o dejarlo como no leído."
+    },
+    "cmp:superhuman:row:send-later.note": {
+      "h": "d8a388072f77",
+      "t": "Agent-Native Mail envía más tarde, a la hora que elijas. Send Later de Thunderbird guarda un mensaje para enviarlo más tarde en lugar de enviarlo en ese momento. No encontramos una opción integrada para elegir la hora."
+    },
+    "cmp:superhuman:row:reminders.note": {
+      "h": "ff09c291376b",
+      "t": "No encontramos en Agent-Native Mail una opción para que te recuerde que nadie ha respondido. Tampoco encontramos esa opción en Thunderbird. Sus recordatorios son para eventos del calendario y para avisarte si olvidas adjuntar un archivo mientras escribes."
+    },
+    "cmp:superhuman:row:auto-archive.note": {
+      "h": "eff7fbe248e8",
+      "t": "Agent-Native Mail organiza los correos automáticamente con reglas que describes en palabras sencillas, incluido el archivado. Los filtros de Thunderbird pueden mover los correos nuevos a carpetas a medida que llegan."
+    },
+    "cmp:superhuman:row:offline.note": {
+      "h": "a7a45087d3d6",
+      "t": "Agent-Native Mail necesita conexión. No encontramos un modo sin conexión. Thunderbird puede iniciarse sin conexión y guarda copias de tus correos en el ordenador."
+    },
+    "cmp:superhuman:row:snippets.note": {
+      "h": "2c81428c9b84",
+      "t": "Agent-Native Mail tiene fragmentos de texto que puedes insertar en cualquier respuesta. Thunderbird permite guardar un mensaje como plantilla y responder con ella. Así se reutiliza un mensaje entero, no un fragmento que puedas insertar en cualquier respuesta."
+    },
+    "cmp:superhuman:row:block.note": {
+      "h": "d1c367153eb5",
+      "t": "Agent-Native Mail muestra un botón para darse de baja de las listas de correo. No encontramos una forma de bloquear a un remitente. Thunderbird muestra un botón Unsubscribe para las listas de correo. Para bloquear a un remitente, tienes que crear tu propio filtro."
+    },
+    "cmp:superhuman:row:summaries.note": {
+      "h": "40647820c090",
+      "t": "Agent-Native Mail resume una conversación cuando se lo pides. No encontramos resúmenes escritos integrados en Thunderbird. El panel Message Summary solo enumera los mensajes que has seleccionado."
+    },
+    "cmp:superhuman:row:ask.note": {
+      "h": "7ce8991b9d63",
+      "t": "Superhuman requiere el plan Business. Agent-Native Mail te permite hacerle preguntas sobre tus correos a su agente. No encontramos en Thunderbird una forma integrada de hacer preguntas sobre tus correos."
+    },
+    "cmp:superhuman:row:auto-drafts.note": {
+      "h": "7e43d55deaff",
+      "t": "Superhuman requiere el plan Business. Agent-Native Mail redacta respuestas cuando se lo pides a su agente. No encontramos borradores preparados antes de abrir un mensaje. Tampoco encontramos en Thunderbird respuestas redactadas de antemano."
+    },
+    "cmp:superhuman:row:opens.note": {
+      "h": "0ed05ab655b4",
+      "t": "Agent-Native Mail puede hacer seguimiento de las aperturas y los clics en los correos que envías si activas el seguimiento, que viene desactivado de forma predeterminada. Thunderbird puede solicitar una confirmación de lectura para cada mensaje, pero depende de que la app de correo de la otra persona la envíe."
+    },
+    "cmp:superhuman:row:share.note": {
+      "h": "9c36a83e6bd3",
+      "t": "Agent-Native Mail permite copiar un enlace a una conversación. No encontramos una opción para comentarla. Thunderbird permite copiar un enlace a un mensaje, pero se abre en una app de correo, no en una página web, y nadie puede comentarlo."
+    },
+    "cmp:superhuman:row:gmail.note": {
+      "h": "78e7cd649e9a",
+      "t": "Nuestra página de Mail dice que puedes seguir usando tu cuenta de Gmail. Thunderbird se conecta a una cuenta de Gmail y muestra su carpeta «All Mail»."
+    },
+    "cmp:superhuman:row:m365.note": {
+      "h": "7f61741686d3",
+      "t": "Superhuman funciona con Gmail y Microsoft 365. La versión de Agent-Native Mail activa el 23 de diciembre de 2026 solo se conecta a Gmail. Puedes configurar una cuenta de Microsoft 365 en Thunderbird. No hemos confirmado que el envío funcione, así que compruébalo antes de depender de él para el trabajo."
+    },
+    "cmp:superhuman:row:phone.note": {
+      "h": "dad18b11c980",
+      "t": "Thunderbird tiene una app para Android, pero su app para iPhone aún está en desarrollo. Superhuman tiene apps para iPhone y Android. Agent-Native Mail no tiene una app propia para móviles."
+    },
+    "cmp:superhuman:row:desktop.note": {
+      "h": "1353227579f4",
+      "t": "Superhuman tiene apps de escritorio para Mac y Windows. Agent-Native Mail se abre dentro de la app de escritorio Agent-Native, en lugar de tener una app propia. Thunderbird es una app de escritorio para Windows, Mac y Linux."
+    },
+    "cmp:superhuman:fb[0].love": {
+      "h": "2c20957ad3dc",
+      "t": "**Velocidad y atajos.** Una persona dice que hacerlo «absolutamente todo» desde el teclado, en una app que responde tan rápido, marca una diferencia enorme."
+    },
+    "cmp:superhuman:fb[0].miss": {
+      "h": "0f3f8d429b6d",
+      "t": "**Un precio más fácil de justificar.** Una persona dejó de usarlo por lo que costaba."
+    },
+    "cmp:superhuman:fb[0].q[0].text": {
+      "h": "646e61858812",
+      "t": "La capacidad de hacerlo absolutamente todo desde el teclado y de responder tan rápido marca una diferencia enorme de verdad."
+    },
+    "cmp:superhuman:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:superhuman:fb[0].q[1].text": {
+      "h": "172fb59e3597",
+      "t": "Al final lo dejé por el precio."
+    },
+    "cmp:superhuman:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:superhuman:qa[0][0]": {
+      "h": "84d452a540b7",
+      "t": "¿Agent-Native Mail funciona con Outlook?"
+    },
+    "cmp:superhuman:qa[0][1]": {
+      "h": "d13699ce59cd",
+      "t": "**Agent-Native Mail no.** La versión disponible el 23 de diciembre de 2026 solo se conecta a Gmail. Superhuman funciona con Gmail y Microsoft 365."
+    },
+    "cmp:superhuman:qa[0][2]": {
+      "h": "45887a1455a6",
+      "t": "Cuentas compatibles con Superhuman"
+    },
+    "cmp:superhuman:qa[1][0]": {
+      "h": "a3ac1dba6d5c",
+      "t": "¿Se conservarán mis divisiones de Superhuman?"
+    },
+    "cmp:superhuman:qa[1][1]": {
+      "h": "26a9aeb93e11",
+      "t": "**No cuentes con ello.** No hemos confirmado que se puedan transferir tus divisiones, así que comprueba si puedes volver a crear las que usas."
+    },
+    "cmp:superhuman:qa[1][2]": {
+      "h": "93e599cd1fc2",
+      "t": "Prueba Agent-Native Mail"
+    },
+    "cmp:superhuman:qa[2][0]": {
+      "h": "bfe278910fb0",
+      "t": "¿Qué puede hacer Agent-Native Mail con mis correos?"
+    },
+    "cmp:superhuman:qa[2][1]": {
+      "h": "e72fc09633b2",
+      "t": "**Nuestra política de privacidad dice que nuestra app Mail puede leer tus mensajes y archivos adjuntos, enviar los correos que redactes y cambiar etiquetas y ajustes de Gmail, con tu permiso.** No especifica a qué versión se refiere. Indica que esa información no se vende, no se usa para mostrar anuncios ni para entrenar modelos generales de IA."
+    },
+    "cmp:superhuman:qa[2][2]": {
+      "h": "3b497187f026",
+      "t": "Cómo gestiona Agent-Native los datos de Google"
+    },
+    "cmp:superhuman:qa[3][0]": {
+      "h": "d7bb95013f41",
+      "t": "¿Puedo usar más de una mientras decido?"
+    },
+    "cmp:superhuman:qa[3][1]": {
+      "h": "5c307f636cf8",
+      "t": "**Las tres funcionan con Gmail.** Puedes seguir usando Superhuman mientras decides si te conviene Thunderbird o Agent-Native Mail."
+    },
+    "cmp:superhuman:qa[3][2]": {
+      "h": "c3f1f667bef6",
+      "t": "Planes de Superhuman"
+    },
+    "cmp:superhuman:qa[4][0]": {
+      "h": "2f49dcf829f0",
+      "t": "¿Debería seguir con Superhuman por las confirmaciones de lectura?"
+    },
+    "cmp:superhuman:qa[4][1]": {
+      "h": "8c5163393738",
+      "t": "**Sí, si dependes de ellas.** Agent-Native Mail tiene un ajuste para hacer seguimiento de las aperturas. Está desactivado de forma predeterminada y no lo hemos probado. Toma cualquier confirmación de lectura como una indicación, porque la persona a la que escribes puede bloquear el seguimiento que la genera."
+    },
+    "cmp:superhuman:qa[4][2]": {
+      "h": "7f83424b52ad",
+      "t": "Cómo funcionan los estados de lectura de Superhuman"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "Las tres abren el mismo buzón. No hemos probado qué tal se trasladan las reglas, firmas y ajustes."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "No pudimos verificar un historial completo de publicaciones de la app Mail en Agent-Native Desktop."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.s": {
+      "h": "417492ac68fd",
+      "t": "No pudimos verificar 14 de las 19 funciones que comprobamos para Agent-Native Mail."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "No pudimos poner nota a las Funciones ni al Desarrollo de Agent-Native Mail, así que no tiene nota General."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "Aún no se puede probar"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "Todavía no hay reseñas públicas."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "Muy pocos informes"
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "Las tres abren el mismo buzón. No hemos probado qué tal se trasladan las reglas, firmas y ajustes."
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "No probado"
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.s": {
+      "h": "9a0fc1a73be1",
+      "t": "Encontramos actualizaciones de Mail con fecha en abril y julio de 2026, pero no pudimos verificar un año completo de publicaciones de escritorio."
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.st": {
+      "h": "5f1009f86533",
+      "t": "Sin registro público"
+    },
+    "alt:superhuman:orig.rev.bad[2]": {
+      "h": "74ab3110e383",
+      "t": "**No hay una bandeja de entrada unificada para todas las cuentas.** Superhuman se conecta a varias cuentas de Gmail y Microsoft 365, pero su responsable de comunidad escribió que no tienen previsto unificarlas en una sola bandeja de entrada."
+    },
+    "alt:superhuman:orig.rev.qa[2].q": {
+      "h": "f89b29ea6d0e",
+      "t": "¿Puede Superhuman reunir todas sus cuentas en una sola bandeja de entrada?"
+    },
+    "alt:superhuman:orig.rev.qa[2].a": {
+      "h": "b5159ceb4327",
+      "t": "**No.** Puede conectar varias cuentas de Gmail y Microsoft 365 y cambiar de una a otra, pero en noviembre de 2025 el responsable de comunidad de Superhuman escribió que no tenían previsto ofrecer una bandeja de entrada unificada."
+    },
+    "alt:superhuman:orig.rev.qa[2].sources[0]": {
+      "h": "d2c7840ab219",
+      "t": "Hilo de la comunidad de Superhuman"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].q": {
+      "h": "da82daccc101",
+      "t": "¿Thunderbird tiene una aplicación para móvil y la opción de posponer?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].a": {
+      "h": "aff3b3b475b9",
+      "t": "**Solo para Android y sin opción integrada para posponer.** Thunderbird tiene una aplicación para Android, mientras que la de iPhone aún está en desarrollo, y no encontramos ninguna opción para posponer en la aplicación de ordenador."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "dcdc70122bc4",
+      "t": "Thunderbird para Android"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].sources[1]": {
+      "h": "ca4f2e150297",
+      "t": "Cadenas de texto de Thunderbird para ordenador"
+    },
+    "alt:superhuman:app:mail.rev.good[2]": {
+      "h": "f3cab14ac746",
+      "t": "**Incluye pestañas divididas personalizadas, posponer, enviar más tarde y fragmentos de texto.** También puede organizar el correo con reglas en lenguaje natural y pedir al agente que resuma hilos largos o busque en varias cuentas."
+    },
+    "alt:superhuman:app:mail.rev.bad[2]": {
+      "h": "bd494a12f4db",
+      "t": "**Desconectarla no elimina lo que ha almacenado.** Su política de privacidad indica que debe ponerse en contacto para solicitar que se elimine."
+    },
+    "alt:superhuman:app:mail.rev.qa[0].sources[1]": {
+      "h": "86c4f9d77339",
+      "t": "Atajos de teclado de los hilos de Agent-Native Mail"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].q": {
+      "h": "d569ae34160a",
+      "t": "¿Puede revocar más adelante el acceso a Gmail?"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].a": {
+      "h": "6c1883b90430",
+      "t": "**Sí, pero eso por sí solo no elimina nada.** Abra su cuenta de Google, busque la aplicación entre las vinculadas y quite el acceso para impedir que lea su correo; los datos almacenados se conservarán hasta que solicite su eliminación, tal como explica la política de privacidad."
+    },
+    "alt:superhuman:app:mail.rev.qa[2].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Página de ayuda de Google"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "Política de privacidad de Agent-Native"
+    },
+    "cmp:superhuman:gridIntro": {
+      "h": "b1d2e20a8d78",
+      "t": "Superhuman sigue ofreciendo **la forma más rápida de gestionar el correo con el teclado, recordatorios de seguimiento y compatibilidad sin conexión integrada** con Gmail, Microsoft 365 y dispositivos móviles.\n\nAgent-Native Mail ofrece gestión del correo con el teclado, pestañas divididas, posponer, enviar más tarde y resúmenes de IA para Gmail en un navegador. Thunderbird añade correo gratuito para ordenador sin conexión y configuración de Microsoft 365, sin cuota mensual."
+    },
+    "cmp:superhuman:qa[5][0]": {
+      "h": "131b2a04d69b",
+      "t": "¿Cuál reúne varias cuentas en una sola bandeja de entrada?"
+    },
+    "cmp:superhuman:qa[5][1]": {
+      "h": "6a513ce5f443",
+      "t": "**Tanto Thunderbird como Agent-Native Mail lo hacen.** Las Carpetas unificadas de Thunderbird agrupan las cuentas en una sola lista, y Agent-Native Mail combina varias cuentas de Gmail. Superhuman se conecta a varias cuentas, pero su responsable de comunidad escribió que no tienen previsto ofrecer una bandeja de entrada unificada."
+    },
+    "cmp:superhuman:qa[5][2]": {
+      "h": "d2c7840ab219",
+      "t": "Hilo de la comunidad de Superhuman"
+    },
+    "cmp:superhuman:speed[Thunderbird]": {
+      "h": "fdde67ce4255",
+      "t": "Thunderbird obtuvo su nota de velocidad en nuestra prueba con MailCraft. Superhuman no formaba parte de esa prueba. La comparación en Linux utilizó una carpeta local con 100,000 mensajes inventados. Se midió el tiempo de la aplicación de escritorio de MailCraft, no el del navegador ni el de la edición para Mac. La búsqueda de Thunderbird fue su Filtro rápido. Aun contando hasta los primeros resultados, Thunderbird seguiría obteniendo una D."
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "Thunderbird con una carpeta inventada llamada Orders. Order ya está en Quick Filter y hay 24 mensajes seleccionados. Tag 1 Important tiñe de rojo las filas seleccionadas, y luego Remove All Tags borra todas las etiquetas de la selección y restaura las filas azules."
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Clip de Thunderbird: nuestra grabación de una carpeta inventada llamada Orders, sin mensajes reales."
+    },
+    "orig:superhuman:perf.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman fue más rápido para leer correo nuevo. Tanto la bandeja de entrada como un mensaje individual se abrieron en menos de un segundo. Agent-Native Mail fue más rápido para encontrar correo antiguo, terminando siete búsquedas en menos de un tercio del tiempo."
+    },
+    "orig:superhuman:perf.scope": {
+      "h": "67559622f850",
+      "t": "Cinco rondas para la bandeja de entrada y tres para cada una de las demás tareas · Mac · 27 de diciembre de 2026"
+    },
+    "orig:superhuman:perf.method": {
+      "h": "c733822262d3",
+      "t": "Abrimos el mismo buzón en Chrome 159 en un Mac M4, usando la extensión oficial de Superhuman y la versión alojada de Agent-Native Mail. Alternamos cuál aplicación iba primero. Desde un enlace en una nueva pestaña con sesión iniciada, esperamos hasta poder leer diez filas de la bandeja de entrada o el asunto y la primera línea de un mensaje. Para siete búsquedas de asuntos diferentes, sumamos las esperas desde que pulsábamos Intro hasta que aparecía la fila coincidente, sin contar el tiempo de escritura ni las pausas."
+    },
+    "orig:superhuman:perf.limits": {
+      "h": "8c909c28e4e9",
+      "t": "Los tiempos incluyen los retrasos de red y del servidor. Chrome puede haber reutilizado datos en caché. Los tiempos de la bandeja de entrada de Mail variaron un 22 %, así que añadimos dos rondas para ambas aplicaciones. Mail obtuvo 50.53, justo por encima de los 50 necesarios para una C. Al excluir una ronda cada vez, Mail quedó entre 50.6 y 50.9, y Superhuman entre 85.3 y 86.0. Ninguna letra cambió."
+    },
+    "orig:superhuman:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "Cómo cronometramos ambas aplicaciones y cada ronda"
+    },
+    "cmp:superhuman:trial.scope": {
+      "h": "67559622f850",
+      "t": "Cinco rondas para la bandeja de entrada y tres para cada una de las demás tareas · Mac · 27 de diciembre de 2026"
+    },
+    "cmp:superhuman:trial.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman fue más rápido para leer correo nuevo. Tanto la bandeja de entrada como un mensaje individual se abrieron en menos de un segundo. Agent-Native Mail fue más rápido para encontrar correo antiguo, terminando siete búsquedas en menos de un tercio del tiempo."
+    },
+    "cmp:superhuman:trial.method": {
+      "h": "f295aaed30b8",
+      "t": "Abrimos el mismo buzón en Chrome 159 en un Mac M4, usando la extensión oficial de Superhuman y la versión alojada de Agent-Native Mail. Alternamos cuál aplicación iba primero. Desde un enlace en una nueva pestaña con sesión iniciada, esperamos hasta poder leer diez filas de la bandeja de entrada o el asunto y la primera línea de un mensaje. Para siete búsquedas de asuntos diferentes, sumamos las esperas desde que pulsábamos Intro hasta que aparecía la fila coincidente, sin contar el tiempo de escritura ni las pausas. Los tiempos incluyen los retrasos de red y del servidor. Chrome puede haber reutilizado datos en caché. Los tiempos de la bandeja de entrada de Mail variaron un 22 %, así que añadimos dos rondas para ambas aplicaciones. Mail obtuvo 50.53, justo por encima de los 50 necesarios para una C. Al excluir una ronda cada vez, Mail quedó entre 50.6 y 50.9, y Superhuman entre 85.3 y 86.0. Ninguna letra cambió."
+    },
+    "cmp:superhuman:trial.gn[Superhuman]": {
+      "h": "0ccc21129731",
+      "t": "Superhuman abrió la bandeja de entrada y un mensaje más rápido que Agent-Native Mail."
+    },
+    "cmp:superhuman:trial.gn[Agent-Native Mail]": {
+      "h": "267f5b8057eb",
+      "t": "La ventaja de Mail fue la búsqueda. Su C estuvo cerca de una D, pero omitir cualquier ronda la mantuvo en C."
+    }
+  }
+}

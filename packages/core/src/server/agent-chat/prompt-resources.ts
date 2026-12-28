@@ -822,6 +822,7 @@ async function loadResourceSkillPromptEntries(
     maxEntries,
     maxDescriptionChars,
   }: ReturnType<typeof getAppConfig>["agent"]["promptSkills"],
+  requiredOnly = false,
 ): Promise<{
   entries: ResourceSkillPromptEntry[];
   requiredBlocks: string[];
@@ -842,6 +843,15 @@ async function loadResourceSkillPromptEntries(
     }).catch((error) => {
       throw new SkillChoicesReadError(error);
     });
+    if (requiredOnly && requiredSkillPaths(choices).length === 0) {
+      return {
+        entries: [],
+        requiredBlocks: [],
+        total: 0,
+        metadataRead: 0,
+        hasOmittedSkills: false,
+      };
+    }
     const listLayers = async () =>
       owner === SHARED_OWNER
         ? {
@@ -867,10 +877,12 @@ async function loadResourceSkillPromptEntries(
       owner,
       ...inOrg,
     });
-    const optionalSkills = sortResourceSkills(listed(rest), {
-      owner,
-      ...inOrg,
-    });
+    const optionalSkills = requiredOnly
+      ? []
+      : sortResourceSkills(listed(rest), {
+          owner,
+          ...inOrg,
+        });
     const sorted = [...requiredSkills, ...optionalSkills];
     const requiredIds = new Set(requiredSkills.map((resource) => resource.id));
     const seen = new Set<string>();
@@ -2180,6 +2192,7 @@ export async function loadResourcesForPrompt(
     runtimeToolHints?: boolean;
     /** Absolute deadline for optional app discovery shared with prompt preload. */
     promptPreloadDeadlineAt?: number;
+    disableAutomaticContextPrefetch?: boolean;
   },
 ): Promise<string> {
   const promptSkills = getAppConfig().agent.promptSkills;
@@ -2191,6 +2204,7 @@ export async function loadResourcesForPrompt(
   await ensurePersonalDefaults(owner);
   const skillReadTool =
     opts?.skillReadTool === undefined ? "docs-search" : opts.skillReadTool;
+  const prefetch = !opts?.disableAutomaticContextPrefetch;
   const runtimeToolHints = opts?.runtimeToolHints !== false;
   const resourceReadHint = runtimeToolHints ? undefined : null;
 
@@ -2247,12 +2261,14 @@ export async function loadResourcesForPrompt(
     addSection(block);
   }
 
-  const runtimeSkills = await getRuntimeSkillsForUser(
-    bundle,
-    owner === SHARED_OWNER
-      ? (getRequestUserEmail() ?? getRequestRunContext()?.owner)
-      : owner,
-  );
+  const runtimeSkills = !prefetch
+    ? []
+    : await getRuntimeSkillsForUser(
+        bundle,
+        owner === SHARED_OWNER
+          ? (getRequestUserEmail() ?? getRequestRunContext()?.owner)
+          : owner,
+      );
   if (!compact && (runtimeToolHints || skillReadTool)) {
     const skillsBlock = generateSkillsPromptBlock(bundle, runtimeSkills, {
       includeSupportingFiles,
@@ -2283,33 +2299,35 @@ export async function loadResourcesForPrompt(
   const includePersonalResources =
     owner !== SHARED_OWNER && !isWorkspaceResourceOwner(owner);
   const includeOrganizationResources = organizationOwner !== SHARED_OWNER;
-  const includePersonalMemoryIndex = owner !== SHARED_OWNER;
+  const includePersonalMemoryIndex = prefetch && owner !== SHARED_OWNER;
 
-  const appDiscoveryPromise = frameworkGroupEnabled(
-    opts?.disabledFrameworkGroups,
-    "workspaceApps",
-  )
-    ? (async (): Promise<DiscoveredAgentsWithDirectoryStatus> => {
-        try {
-          const appRead = await readPromptAppDiscovery({
-            selfAppId,
-            owner,
-            deadlineAt: promptPreloadDeadlineAt,
-            reader: "system prompt",
-          });
-          if (appRead.status === "completed") return appRead.value;
-          return {
-            agents: [],
-            directory: { status: "unavailable", reason: "discovery-timed-out" },
-          };
-        } catch {
-          return {
-            agents: [],
-            directory: { status: "unavailable", reason: "discovery-failed" },
-          };
-        }
-      })()
-    : undefined;
+  const appDiscoveryPromise =
+    prefetch &&
+    frameworkGroupEnabled(opts?.disabledFrameworkGroups, "workspaceApps")
+      ? (async (): Promise<DiscoveredAgentsWithDirectoryStatus> => {
+          try {
+            const appRead = await readPromptAppDiscovery({
+              selfAppId,
+              owner,
+              deadlineAt: promptPreloadDeadlineAt,
+              reader: "system prompt",
+            });
+            if (appRead.status === "completed") return appRead.value;
+            return {
+              agents: [],
+              directory: {
+                status: "unavailable",
+                reason: "discovery-timed-out",
+              },
+            };
+          } catch {
+            return {
+              agents: [],
+              directory: { status: "unavailable", reason: "discovery-failed" },
+            };
+          }
+        })()
+      : undefined;
 
   const [
     workspaceAgents,
@@ -2331,7 +2349,11 @@ export async function loadResourcesForPrompt(
     promptContextProviderBlocks,
   ] = await withResourceReadSnapshot(
     [owner, SHARED_OWNER, organizationOwner, workspaceOwner, WORKSPACE_OWNER],
-    PROMPT_SNAPSHOT_CONTENT_PATHS,
+    prefetch
+      ? PROMPT_SNAPSHOT_CONTENT_PATHS
+      : PROMPT_SNAPSHOT_CONTENT_PATHS.filter(
+          (path) => path !== "memory/MEMORY.md",
+        ),
     () =>
       Promise.all([
         loadAgentsResourceForPrompt(
@@ -2413,7 +2435,7 @@ export async function loadResourcesForPrompt(
               ok: true as const,
               value: null as Awaited<ReturnType<typeof resourceGetByPath>>,
             }),
-        loadResourceSkillPromptEntries(owner, orgId, promptSkills),
+        loadResourceSkillPromptEntries(owner, orgId, promptSkills, !prefetch),
         includeOrganizationResources
           ? resourceGetByPath(organizationOwner, "LEARNINGS.md", {
               orgId,
@@ -2436,13 +2458,13 @@ export async function loadResourcesForPrompt(
               },
             )
           : Promise.resolve(null),
-        runtimeToolHints
+        prefetch && runtimeToolHints
           ? loadResourceIndexForPrompt(workspaceOwner, "workspace", orgId)
           : Promise.resolve(null),
-        runtimeToolHints
+        prefetch && runtimeToolHints
           ? loadResourceIndexForPrompt(SHARED_OWNER, "shared", orgId)
           : Promise.resolve(null),
-        runtimeToolHints && includeOrganizationResources
+        prefetch && runtimeToolHints && includeOrganizationResources
           ? loadResourceIndexForPrompt(organizationOwner, "shared", orgId)
           : Promise.resolve(null),
         loadPromptContextProviderBlocks({
@@ -2525,7 +2547,7 @@ export async function loadResourcesForPrompt(
       });
       addSection(block);
     }
-    if (runtimeToolHints)
+    if (runtimeToolHints && prefetch)
       addSection(
         `<context-note>\`save-memory\` writes personal memory (memory/MEMORY.md) immediately without extra approval; \`resources\` reads personal memory and organization learnings. Keep setup findings personal; shared LEARNINGS.md or organization-memory writes require approval. "Remember this" alone is not approval for shared writes.</context-note>`,
         "required",

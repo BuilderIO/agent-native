@@ -16,20 +16,13 @@ tools यह ऐप expose करता है। हर group आज के व
 export default createAgentChatPlugin({
   frameworkTools: {
     database: "read", // "write" | "read" | "off", default "read"
-    extensions: true, // default false
     sharing: false, // this app has no share surface
     review: false,
   },
 });
 ```
 
-```ts filename="server/plugins/core-routes.ts"
-export default createCoreRoutesPlugin({
-  extensionTools: true,
-});
-```
-
-`database` और `extensions` वही values accept करते हैं जो पुराने top-level flags करते थे:
+`database` के लिए पुराने शीर्ष स्तर के फ़्लैग वाले ही मान मान्य हैं।
 
 - `database: "read"`। डिफ़ॉल्ट। केवल `db-schema` और `db-query` register करता है।
   Agents SQL से data inspect करते हैं लेकिन writes के लिए typed app actions
@@ -39,11 +32,6 @@ export default createCoreRoutesPlugin({
   user/org तक scoped रहते हैं और schema changes block किए जाते हैं।
 - `database: "off"` या `false`। Agent surface से raw database tools हटा
   देता है ताकि ऐप के actions ही एकमात्र data access path हों।
-- `extensions: true`। ऐप को framework extension-management actions और
-  prompt guidance (`create-extension`, `update-extension`, आदि) में opt in
-  कराता है। Authenticated REST creation की अनुमति देने के लिए core-routes
-  plugin पर भी `extensionTools: true` सेट करें। Extensions डिफ़ॉल्ट रूप से
-  disabled हैं।
 
 बाकी groups boolean हैं, सब डिफ़ॉल्ट रूप से on: `sharing`, `review`,
 `history`, `featureFlags`, `localization`, `audit`, `contextXray`,
@@ -68,12 +56,9 @@ request में promote नहीं होते। वे searchable registr
 नाम देता है।
 
 <Callout tone="warning">
-  Top-level `databaseTools` और `extensionTools` options
-  `frameworkTools.database` और `frameworkTools.extensions` के पक्ष में
-  deprecated हैं। वे अब भी honor किए जाते हैं, लेकिन एक top-level flag और उसके
-  `frameworkTools` equivalent को conflicting values पर सेट करने से plugin
-  startup पर throw होता है, बजाय किसी ऐसे tool surface के साथ boot होने के जिसे
-  किसी ने नहीं चुना।
+  शीर्ष स्तर के `databaseTools` की जगह अब `frameworkTools.database` इस्तेमाल
+  करें। पुराना विकल्प अभी भी काम करता है, लेकिन दोनों मान अलग होने पर अनचाहे टूल
+  चालू करने के बजाय प्लगइन शुरू होते समय त्रुटि देता है।
 </Callout>
 
 ## प्रोडक्शन कोड निष्पादन {#production-code-execution}

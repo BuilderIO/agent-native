@@ -1,0 +1,2297 @@
+diff --git a/apps/pdfcraft-web/src/desktop_save.rs b/apps/pdfcraft-web/src/desktop_save.rs
+new file mode 100644
+index 0000000..29a51f2
+--- /dev/null
++++ b/apps/pdfcraft-web/src/desktop_save.rs
+@@ -0,0 +1,198 @@
++//! Saves in Desktop. Desktop takes the download, shows the save window and then reports what came
++//! of that one blob, so a save there is confirmed, unlike a download in a browser.
++
++use craft::host::{PickId, Picked};
++
++/// The saves Desktop hasn't answered yet, and the answers not taken yet.
++#[derive(Default)]
++struct DesktopSaves {
++    waiting: Vec<(PickId, String)>,
++    answered: Vec<(PickId, Picked)>,
++}
++
++impl DesktopSaves {
++    /// Desktop's word on the blob `url`; `false` when it is none of these saves. `name` is the file
++    /// the user chose. Desktop leaves it out when it can't tell which of its windows asked.
++    fn finish(&mut self, url: &str, state: &str, name: Option<String>) -> bool {
++        let Some(at) = self.waiting.iter().position(|(_, waiting)| waiting == url) else { return false };
++        let picked = match state {
++            "completed" => {
++                let plain = |name: &String| !name.trim().is_empty() && !name.contains(['/', '\\']) && name != "." && name != "..";
++                Picked::Paths(name.filter(plain).map(Into::into).into_iter().collect())
++            }
++            "cancelled" => Picked::Cancelled,
++            "interrupted" => Picked::Failed("the file could not be written".into()),
++            _ => return false,
++        };
++        let (id, _) = self.waiting.remove(at);
++        self.answered.push((id, picked));
++        true
++    }
++
++    fn take(&mut self, id: PickId) -> Option<Picked> {
++        let at = self.answered.iter().position(|(answered, _)| *answered == id)?;
++        Some(self.answered.remove(at).1)
++    }
++
++    fn forget(&mut self, id: PickId) {
++        self.waiting.retain(|(waiting, _)| *waiting != id);
++        self.answered.retain(|(answered, _)| *answered != id);
++    }
++}
++
++#[cfg(target_arch = "wasm32")]
++pub(crate) use web::{DesktopFiles, in_desktop};
++
++#[cfg(target_arch = "wasm32")]
++mod web {
++    use std::path::{Path, PathBuf};
++    use std::sync::{Arc, Mutex, MutexGuard, PoisonError};
++
++    use craft::host::{FileError, Files, PickId, PickRequest, Picked, WriteIntent};
++    use craft::platform::browser_files::BrowserFiles;
++    use eframe::wasm_bindgen::{JsCast, closure::Closure};
++
++    use super::DesktopSaves;
++
++    /// How long a blob lives: Desktop has copied it well before.
++    const REVOKE_AFTER_MS: i32 = 60_000;
++
++    /// Whether this page is an app inside Desktop.
++    pub(crate) fn in_desktop() -> bool {
++        web_sys::window().and_then(|w| w.location().hostname().ok()).is_some_and(|host| host.ends_with(".artcraft.invalid"))
++    }
++
++    /// The browser's files, with saves answered by Desktop.
++    pub(crate) struct DesktopFiles {
++        inner: BrowserFiles,
++        saves: Arc<Mutex<DesktopSaves>>,
++        listening: bool,
++    }
++
++    fn lock(saves: &Mutex<DesktopSaves>) -> MutexGuard<'_, DesktopSaves> {
++        saves.lock().unwrap_or_else(PoisonError::into_inner)
++    }
++
++    impl DesktopFiles {
++        pub(crate) fn new(inner: BrowserFiles, ctx: egui::Context) -> Self {
++            let saves = Arc::new(Mutex::new(DesktopSaves::default()));
++            let answers = saves.clone();
++            let listener = Closure::<dyn Fn(web_sys::CustomEvent)>::new(move |event: web_sys::CustomEvent| {
++                let detail = event.detail();
++                let field = |key: &str| js_sys::Reflect::get(&detail, &key.into()).ok()?.as_string();
++                let (Some(url), Some(state)) = (field("url"), field("state")) else { return };
++                if lock(&answers).finish(&url, &state, field("name")) {
++                    // Tells Desktop that this page deals with the answer itself.
++                    event.prevent_default();
++                    ctx.request_repaint();
++                }
++            });
++            let listening = web_sys::window()
++                .is_some_and(|w| w.add_event_listener_with_callback("agentNative.download", listener.as_ref().unchecked_ref()).is_ok());
++            listener.forget();
++            Self { inner, saves, listening }
++        }
++
++        /// Downloads `bytes` and waits for Desktop's word on it as `id`.
++        fn download(&self, id: PickId, name: &str, bytes: &[u8]) -> Result<(), String> {
++            let window = web_sys::window().ok_or("no window")?;
++            let link = window.document().and_then(|d| d.create_element("a").ok()).and_then(|a| a.dyn_into::<web_sys::HtmlAnchorElement>().ok());
++            let link = link.ok_or("no download link")?;
++            if !self.listening {
++                return Err("Desktop's answer can't be heard".into());
++            }
++            let part = js_sys::Array::of1(&js_sys::Uint8Array::from(bytes));
++            let blob = web_sys::Blob::new_with_u8_array_sequence(&part).map_err(|e| format!("{e:?}"))?;
++            let url = web_sys::Url::create_object_url_with_blob(&blob).map_err(|e| format!("{e:?}"))?;
++            link.set_href(&url);
++            link.set_download(name);
++            let object = url.clone();
++            let revoke = Closure::once_into_js(move || {
++                let _ = web_sys::Url::revoke_object_url(&object);
++            });
++            let _ = window.set_timeout_with_callback_and_timeout_and_arguments_0(revoke.unchecked_ref(), REVOKE_AFTER_MS);
++            lock(&self.saves).waiting.push((id, url));
++            link.click();
++            Ok(())
++        }
++    }
++
++    impl Files for DesktopFiles {
++        fn save(&self, request: PickRequest, bytes: Vec<u8>) -> PickId {
++            let name = request.file_name.unwrap_or_else(|| "document.pdf".into());
++            // The browser's files number every ticket. A folder pick shows nothing and yields one.
++            let id = self.inner.pick(PickRequest::folder("save"));
++            self.inner.forget(id);
++            if let Err(error) = self.download(id, &name, &bytes) {
++                lock(&self.saves).answered.push((id, Picked::Failed(error)));
++            }
++            id
++        }
++
++        fn take_answer(&self, id: PickId) -> Option<Picked> {
++            let answer = lock(&self.saves).take(id);
++            answer.or_else(|| self.inner.take_answer(id))
++        }
++
++        fn forget(&self, id: PickId) {
++            lock(&self.saves).forget(id);
++            self.inner.forget(id);
++        }
++
++        fn pick(&self, request: PickRequest) -> PickId {
++            self.inner.pick(request)
++        }
++
++        fn pick_pending(&self) -> bool {
++            self.inner.pick_pending()
++        }
++
++        fn read(&self, path: &Path) -> Result<Vec<u8>, FileError> {
++            self.inner.read(path)
++        }
++
++        fn write(&self, path: &Path, bytes: &[u8], intent: WriteIntent) -> Result<bool, FileError> {
++            self.inner.write(path, bytes, intent)
++        }
++
++        fn last_folder(&self, purpose: &str) -> Option<PathBuf> {
++            self.inner.last_folder(purpose)
++        }
++
++        fn can_pick(&self) -> bool {
++            self.inner.can_pick()
++        }
++
++        fn browser_saves(&self) -> bool {
++            self.inner.browser_saves()
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn only_desktops_word_on_the_same_file_answers_a_save() {
++        let mut saves = DesktopSaves::default();
++        for (id, url) in [(1, "blob:a"), (2, "blob:b"), (3, "blob:c"), (4, "blob:d")] {
++            saves.waiting.push((PickId(id), url.into()));
++        }
++        assert!(!saves.finish("blob:x", "completed", None) && !saves.finish("blob:a", "started", None));
++        assert!(saves.take(PickId(1)).is_none(), "nothing is known yet");
++        assert!(saves.finish("blob:b", "cancelled", None) && saves.finish("blob:c", "interrupted", None));
++        assert!(saves.finish("blob:a", "completed", Some("Chosen.pdf".into())) && !saves.finish("blob:a", "completed", None));
++        assert_eq!(saves.take(PickId(1)), Some(Picked::Paths(vec!["Chosen.pdf".into()])));
++        assert_eq!(saves.take(PickId(2)), Some(Picked::Cancelled));
++        assert!(matches!(saves.take(PickId(3)), Some(Picked::Failed(_))));
++        saves.forget(PickId(4));
++        assert!(!saves.finish("blob:d", "completed", None));
++
++        for name in [None, Some("../x".to_owned())] {
++            saves.waiting.push((PickId(5), "blob:e".into()));
++            assert!(saves.finish("blob:e", "completed", name));
++            assert_eq!(saves.take(PickId(5)), Some(Picked::Paths(vec![])), "saved, under a name nobody told");
++        }
++    }
++}
+diff --git a/apps/pdfcraft-web/src/main.rs b/apps/pdfcraft-web/src/main.rs
+index a1fe76c..b7439ae 100644
+--- a/apps/pdfcraft-web/src/main.rs
++++ b/apps/pdfcraft-web/src/main.rs
+@@ -7,6 +7,8 @@
+ 
+ #[cfg(any(target_arch = "wasm32", test))]
+ mod api;
++#[cfg(any(target_arch = "wasm32", test))]
++mod desktop_save;
+ 
+ #[cfg(target_arch = "wasm32")]
+ fn main() {
+@@ -38,10 +40,14 @@ fn main() {
+                     let files = craft::platform::browser_files::BrowserFiles::new(move || wake.wake())
+                         .limits(limits)
+                         .page_saves(craft_web_host::files::page_save);
+-                    let app_host = craft::host::Host::builder(pdfcraft_ui_egui::APP_INFO)
+-                        .files(Arc::new(files))
+-                        .i18n(pdfcraft_ui_egui::i18n::host_catalogs())
+-                        .build();
++                    // Desktop says whether the user saved a file or cancelled.
++                    let files: Arc<dyn craft::host::Files> = if desktop_save::in_desktop() {
++                        Arc::new(desktop_save::DesktopFiles::new(files, cc.egui_ctx.clone()))
++                    } else {
++                        Arc::new(files)
++                    };
++                    let app_host =
++                        craft::host::Host::builder(pdfcraft_ui_egui::APP_INFO).files(files).i18n(pdfcraft_ui_egui::i18n::host_catalogs()).build();
+                     let mut app = PdfCraftApp::with_host(Arc::new(app_host), AppServices::system(&cc.egui_ctx, intake));
+                     app.session = std::mem::take(&mut app.session).with_wall_clock(
+                         || (js_sys::Date::now() / 1000.0).floor() as i64,
+diff --git a/crates/engine/src/export.rs b/crates/engine/src/export.rs
+index 97fee96..6009a62 100644
+--- a/crates/engine/src/export.rs
++++ b/crates/engine/src/export.rs
+@@ -9,6 +9,7 @@ use std::panic::{AssertUnwindSafe, catch_unwind};
+ use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
+ use std::sync::{Condvar, Mutex, PoisonError, mpsc};
+ 
++pub use pdfcraft_export::{Bundle, Bundled};
+ use pdfcraft_render::{PageRenderer, RenderRequest, RequestKind};
+ 
+ use crate::Document;
+diff --git a/crates/engine/src/session/save.rs b/crates/engine/src/session/save.rs
+index a8770bc..97be160 100644
+--- a/crates/engine/src/session/save.rs
++++ b/crates/engine/src/session/save.rs
+@@ -247,6 +247,17 @@ impl Session {
+         }
+     }
+ 
++    /// A file was saved from an earlier state of document `id`: the document stays unsaved, also
++    /// when Undo brings back the state it was opened in.
++    pub fn mark_unsaved(&mut self, id: DocId) {
++        if let Some(d) = self.docs.iter_mut().find(|d| d.id == id) {
++            d.dirty = true;
++            if let Some(e) = d.editor.as_mut() {
++                e.unsaved_file = true;
++            }
++        }
++    }
++
+     /// The certificates trusted for signing.
+     pub fn trusted_certificates(&self) -> &[pdfcraft_sign::Certificate] {
+         &self.trust.certs
+diff --git a/crates/export/src/bundle.rs b/crates/export/src/bundle.rs
+new file mode 100644
+index 0000000..1b329e1
+--- /dev/null
++++ b/crates/export/src/bundle.rs
+@@ -0,0 +1,200 @@
++//! Several files on their way to one download, as a ZIP archive written piece by piece.
++//!
++//! A page that starts more than ten downloads within a second loses the rest: the browser drops
++//! them and reports nothing. So where files are downloads, more than one goes out as one archive.
++
++use std::cell::RefCell;
++use std::io::{Error, ErrorKind, Seek, SeekFrom, Write};
++use std::rc::Rc;
++
++use craft_zip::{Compression, Writer};
++
++/// The end of an archive being written: what the writer may still go back to. The bytes before it
++/// have been handed on.
++#[derive(Default)]
++struct Tail {
++    /// Where `bytes` starts in the archive.
++    start: u64,
++    bytes: Vec<u8>,
++    at: u64,
++}
++
++impl Tail {
++    fn end(&self) -> u64 {
++        self.start.saturating_add(self.bytes.len() as u64)
++    }
++
++    /// Takes the bytes before archive position `to`.
++    fn take_until(&mut self, to: u64) -> Vec<u8> {
++        let count = usize::try_from(to.saturating_sub(self.start)).unwrap_or(usize::MAX).min(self.bytes.len());
++        let rest = self.bytes.split_off(count);
++        self.start = self.start.saturating_add(count as u64);
++        std::mem::replace(&mut self.bytes, rest)
++    }
++}
++
++struct SharedTail(Rc<RefCell<Tail>>);
++
++impl Write for SharedTail {
++    fn write(&mut self, buf: &[u8]) -> std::io::Result<usize> {
++        let mut tail = self.0.borrow_mut();
++        let from = tail.at.checked_sub(tail.start).and_then(|n| usize::try_from(n).ok());
++        let Some(from) = from.filter(|n| *n <= tail.bytes.len()) else {
++            return Err(Error::new(ErrorKind::InvalidInput, "that part of the archive is already written"));
++        };
++        let over = buf.len().min(tail.bytes.len() - from);
++        let (again, more) = buf.split_at(over);
++        if let Some(old) = tail.bytes.get_mut(from..from + over) {
++            old.copy_from_slice(again);
++        }
++        tail.bytes.extend_from_slice(more);
++        tail.at = tail.at.saturating_add(buf.len() as u64);
++        Ok(buf.len())
++    }
++
++    fn flush(&mut self) -> std::io::Result<()> {
++        Ok(())
++    }
++}
++
++impl Seek for SharedTail {
++    fn seek(&mut self, to: SeekFrom) -> std::io::Result<u64> {
++        let mut tail = self.0.borrow_mut();
++        let at = match to {
++            SeekFrom::Start(at) => Some(at),
++            SeekFrom::End(by) => tail.end().checked_add_signed(by),
++            SeekFrom::Current(by) => tail.at.checked_add_signed(by),
++        };
++        tail.at = at.ok_or_else(|| Error::new(ErrorKind::InvalidInput, "a position outside the archive"))?;
++        Ok(tail.at)
++    }
++}
++
++/// An archive handed on piece by piece, so the pages of a long document are never all in memory.
++struct ZipPieces {
++    zip: Writer<SharedTail>,
++    tail: Rc<RefCell<Tail>>,
++}
++
++impl ZipPieces {
++    fn new() -> Self {
++        let tail = Rc::new(RefCell::new(Tail::default()));
++        Self { zip: Writer::to_writer(SharedTail(tail.clone())), tail }
++    }
++
++    /// Adds a file. Images and PDFs are compressed already, so the bytes are stored as they are.
++    fn add(&mut self, name: &str, bytes: &[u8], mut piece: impl FnMut(&[u8]) -> Result<(), String>) -> Result<(), String> {
++        let start = self.tail.borrow().end();
++        self.zip.add(name, bytes, Compression::Stored).map_err(|e| e.to_string())?;
++        // The writer completes a file's header when the next one starts, so this file stays.
++        let done = self.tail.borrow_mut().take_until(start);
++        if done.is_empty() { Ok(()) } else { piece(&done) }
++    }
++
++    fn finish(self, mut piece: impl FnMut(&[u8]) -> Result<(), String>) -> Result<(), String> {
++        self.zip.finish_into().map_err(|e| e.to_string())?;
++        piece(&self.tail.borrow_mut().take_until(u64::MAX))
++    }
++}
++
++/// What a finished [`Bundle`] holds.
++#[derive(Debug, PartialEq, Eq)]
++pub enum Bundled {
++    Nothing,
++    /// One file, which goes out as it is.
++    One(String, Vec<u8>),
++    /// Every piece of the archive has been handed on.
++    Zip,
++}
++
++/// Files on their way to one download: a single file stays itself, more become an archive.
++///
++/// An archive that lost a piece is damaged from there on, so the first failure is the answer to
++/// everything after it: a caller that carries on can't finish such an archive.
++#[derive(Default)]
++pub struct Bundle {
++    first: Option<(String, Vec<u8>)>,
++    zip: Option<ZipPieces>,
++    failed: Option<String>,
++}
++
++impl Bundle {
++    pub fn add(&mut self, name: &str, bytes: &[u8], piece: impl FnMut(&[u8]) -> Result<(), String>) -> Result<(), String> {
++        if let Some(e) = &self.failed {
++            return Err(e.clone());
++        }
++        let added = self.put(name, bytes, piece);
++        self.failed = added.as_ref().err().cloned();
++        added
++    }
++
++    fn put(&mut self, name: &str, bytes: &[u8], mut piece: impl FnMut(&[u8]) -> Result<(), String>) -> Result<(), String> {
++        if self.zip.is_none() && self.first.is_none() {
++            self.first = Some((name.to_owned(), bytes.to_vec()));
++            return Ok(());
++        }
++        let zip = self.zip.get_or_insert_with(ZipPieces::new);
++        if let Some((name, bytes)) = self.first.take() {
++            zip.add(&name, &bytes, &mut piece)?;
++        }
++        zip.add(name, bytes, &mut piece)
++    }
++
++    pub fn finish(self, piece: impl FnMut(&[u8]) -> Result<(), String>) -> Result<Bundled, String> {
++        if let Some(e) = self.failed {
++            return Err(e);
++        }
++        match (self.zip, self.first) {
++            (Some(zip), _) => zip.finish(piece).map(|()| Bundled::Zip),
++            (None, Some((name, bytes))) => Ok(Bundled::One(name, bytes)),
++            (None, None) => Ok(Bundled::Nothing),
++        }
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn one_file_stays_itself_and_more_become_one_archive() {
++        let mut one = Bundle::default();
++        one.add("a.png", b"a", |_| Err("nothing to hand on".into())).unwrap();
++        assert_eq!(one.finish(|_| Err("nothing to hand on".into())).unwrap(), Bundled::One("a.png".into(), b"a".to_vec()));
++
++        let (mut many, mut archive, mut held) = (Bundle::default(), Vec::new(), 0);
++        let file = |n: usize| vec![n as u8; 10_000 + n];
++        for n in 0..50 {
++            many.add(&format!("{n}.png"), &file(n), |piece| {
++                archive.extend_from_slice(piece);
++                Ok(())
++            })
++            .unwrap();
++            held = held.max(many.zip.as_ref().map_or(0, |zip| zip.tail.borrow().bytes.len()));
++        }
++        let end = many.finish(|piece| {
++            archive.extend_from_slice(piece);
++            Ok(())
++        });
++        assert_eq!(end.unwrap(), Bundled::Zip);
++        assert!(held < 3 * file(50).len(), "{held} bytes held at once");
++        let limits = craft_zip::Limits { max_entries: 100, max_total_bytes: 1 << 20 };
++        let mut zip = craft_zip::Archive::open(&archive, limits).unwrap();
++        for n in 0..50 {
++            assert_eq!(zip.read(&format!("{n}.png"), 1 << 20).unwrap().unwrap(), file(n));
++        }
++    }
++
++    #[test]
++    fn an_archive_that_lost_a_piece_is_never_finished() {
++        let (mut bundle, mut pieces) = (Bundle::default(), 0);
++        let mut lose_the_second = |_: &[u8]| {
++            pieces += 1;
++            if pieces == 2 { Err("no room for a piece".to_owned()) } else { Ok(()) }
++        };
++        let added: Vec<_> = (0..5).map(|n| bundle.add(&format!("{n}.pdf"), b"%PDF", &mut lose_the_second)).collect();
++        assert!(added[..2].iter().all(Result::is_ok) && added[2..].iter().all(Result::is_err), "{added:?}");
++        assert_eq!(bundle.finish(&mut lose_the_second), Err("no room for a piece".into()));
++        assert_eq!(pieces, 2, "nothing is handed on after the failure");
++    }
++}
+diff --git a/crates/export/src/lib.rs b/crates/export/src/lib.rs
+index b759851..02687b6 100644
+--- a/crates/export/src/lib.rs
++++ b/crates/export/src/lib.rs
+@@ -10,9 +10,11 @@
+ 
+ #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
+ 
++mod bundle;
+ mod pptx;
+ mod zip;
+ 
++pub use bundle::{Bundle, Bundled};
+ pub use pptx::pptx;
+ pub use zip::Zip;
+ 
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index d5ff9df..2fbbb0c 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -512,6 +512,9 @@ impl PdfCraftApp {
+             attachment_description: None,
+             export_draft: Default::default(),
+             export_status: None,
++            #[cfg(target_arch = "wasm32")]
++            export_result: Default::default(),
++            pages_save: None,
+             signature: None,
+             initials: None,
+             sign_graphic: sign_ui::SignGraphic::Name,
+@@ -856,6 +859,7 @@ impl PdfCraftApp {
+         }
+         self.process_pending_edits(ctx);
+         self.poll_export();
++        self.poll_pages_save(ctx);
+         self.auto_ocr_scanned_page(ctx);
+         self.poll_ocr(ctx);
+         self.poll_optimize();
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index fffd09f..08c23de 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -1137,6 +1137,8 @@ impl PdfCraftApp {
+             }
+             self.placed_signatures.remove(&id);
+             self.forget_recovery(id);
++            self.cancel_export_of(id);
++            self.forget_browser_save(id);
+             self.session.close(id);
+         }
+         self.active = match self.active {
+diff --git a/crates/ui-egui/src/app/picks.rs b/crates/ui-egui/src/app/picks.rs
+index d647d7d..b4d0409 100644
+--- a/crates/ui-egui/src/app/picks.rs
++++ b/crates/ui-egui/src/app/picks.rs
+@@ -9,7 +9,7 @@
+ use std::collections::BTreeMap;
+ use std::path::PathBuf;
+ 
+-use craft::host::{PickId, PickRequest, Picked};
++use craft::host::{PickId, PickKind, PickRequest, Picked};
+ 
+ use crate::PdfCraftApp;
+ use crate::files::PickTarget;
+@@ -17,11 +17,14 @@ use crate::files::PickTarget;
+ /// What runs with a pick's answer, given the context of the pass that takes it.
+ type Then = Box<dyn FnOnce(&mut PdfCraftApp, &egui::Context, Picked)>;
+ 
++/// A pick's document, the name a save suggested, and its continuation.
++type Waiting = (Option<PickTarget>, Option<String>, Then);
++
+ /// The picks asked for and not answered yet, each with the document it acts on and its
+ /// continuation. Keyed by ticket, in the order they were asked (tickets grow).
+ #[derive(Default)]
+ pub struct Picks {
+-    waiting: BTreeMap<PickId, (Option<PickTarget>, Then)>,
++    waiting: BTreeMap<PickId, Waiting>,
+ }
+ 
+ impl std::fmt::Debug for Picks {
+@@ -44,8 +47,9 @@ impl PdfCraftApp {
+         target: Option<PickTarget>,
+         then: impl FnOnce(&mut PdfCraftApp, &egui::Context, Picked) + 'static,
+     ) -> PickId {
++        let save_name = request.file_name.clone().filter(|_| request.kind == PickKind::Save);
+         let id = self.host.files().pick(request);
+-        self.picks.waiting.insert(id, (target, Box::new(then)));
++        self.picks.waiting.insert(id, (target, save_name, Box::new(then)));
+         id
+     }
+ 
+@@ -72,7 +76,12 @@ impl PdfCraftApp {
+         let asked: Vec<PickId> = self.picks.waiting.keys().copied().collect();
+         for id in asked {
+             let Some(picked) = self.host.files().take_answer(id) else { continue };
+-            let Some((target, then)) = self.picks.waiting.remove(&id) else { continue };
++            let Some((target, save_name, then)) = self.picks.waiting.remove(&id) else { continue };
++            // A browser has no picker to ask first: it takes the file under the suggested name.
++            let picked = match (picked, save_name) {
++                (Picked::Unavailable(_), Some(name)) if self.host.files().browser_saves() => Picked::Paths(vec![PathBuf::from(name)]),
++                (picked, _) => picked,
++            };
+             if let Picked::Unavailable(cause) = &picked {
+                 self.notify_fmt("Couldn't show the file picker: {e}", &[("e", cause.as_str())]);
+             }
+diff --git a/crates/ui-egui/src/canvas.rs b/crates/ui-egui/src/canvas.rs
+index 2d06b03..d8ca4b9 100644
+--- a/crates/ui-egui/src/canvas.rs
++++ b/crates/ui-egui/src/canvas.rs
+@@ -497,6 +497,8 @@ pub enum ViewAction {
+     ReplacePages,
+     /// Save the document as the grid shows it.
+     Save,
++    /// Save the selected pages as a new PDF; the document stays as it is.
++    SaveSelected,
+     Extract,
+     Split,
+     /// Split before each selected page: opens Split on that mode.
+diff --git a/crates/ui-egui/src/canvas/organize.rs b/crates/ui-egui/src/canvas/organize.rs
+index 0a44b20..bf16af2 100644
+--- a/crates/ui-egui/src/canvas/organize.rs
++++ b/crates/ui-egui/src/canvas/organize.rs
+@@ -159,15 +159,23 @@ pub(super) fn organize_grid(view: &mut DocView, doc: &pdfcraft_engine::Document,
+         1 => tl!("1 page selected").to_string(),
+         k => crate::i18n::fmt(tl!("{n} pages selected"), &[("n", &k.to_string())]),
+     };
+-    let (mut earlier, mut later, mut save, mut close) = (false, false, false, false);
++    let (mut earlier, mut later, mut save, mut save_selected, mut close) = (false, false, false, false, false);
++    let picked = !view.selected.items.is_empty();
+     let zoom = &mut *cx.zoom;
+     Bar::new(tl!("Organize pages"), BarKind::Tool)
+         .trailing(|ui, _| {
+             ThumbnailSlider::new(tl!("Page size"), Bind::bound(&mut *zoom), ORGANIZE_ZOOM).show(ui);
++            if picked {
++                let variant = if dirty { Variant::GHOST } else { Variant::PRIMARY };
++                let hint = craft::ui::contract::TooltipSpec::new(tl!("Save the selected pages as a new PDF"));
++                save_selected = Button::new(tl!("Save selected pages")).variant(variant).tooltip(hint).show(ui).clicked();
++            }
+             // What the grid shows is what is saved.
+             // PLAN: assumed `Props::tooltip(impl Into<Tooltip>)` and `TooltipSpec -> Tooltip`.
+             let hint = craft::ui::contract::TooltipSpec::new(tl!("Save these pages as one PDF")).disabled_text(tl!("No changes to save"));
+-            save |= Button::new(tl!("Save pages")).variant(Variant::PRIMARY).enabled(dirty).tooltip(hint).show(ui).clicked();
++            if dirty || !picked {
++                save |= Button::new(tl!("Save pages")).variant(Variant::PRIMARY).enabled(dirty).tooltip(hint).show(ui).clicked();
++            }
+             close |= Button::new(tl!("Close")).variant(Variant::GHOST).icon(IconId::new("close")).show(ui).clicked();
+         })
+         .show(cx.ui, |ui, _| {
+@@ -184,6 +192,9 @@ pub(super) fn organize_grid(view: &mut DocView, doc: &pdfcraft_engine::Document,
+     if save {
+         view.pending_action = Some(ViewAction::Save);
+     }
++    if save_selected {
++        view.pending_action = Some(ViewAction::SaveSelected);
++    }
+     if close {
+         view.organize = false;
+     }
+diff --git a/crates/ui-egui/src/editing.rs b/crates/ui-egui/src/editing.rs
+index d4dc91f..7b303a0 100644
+--- a/crates/ui-egui/src/editing.rs
++++ b/crates/ui-egui/src/editing.rs
+@@ -534,6 +534,7 @@ impl PdfCraftApp {
+             Some(crate::canvas::ViewAction::Save) => {
+                 self.save_active(ctx, SaveTarget::InPlace);
+             }
++            Some(crate::canvas::ViewAction::SaveSelected) => self.save_selected_pages(ctx),
+             Some(crate::canvas::ViewAction::Extract) => self.open_extract(ctx),
+             Some(crate::canvas::ViewAction::Split) => self.open_split(ctx, false),
+             // Split before the selected pages: the dialog opens over the selection scope.
+diff --git a/crates/ui-egui/src/editing/save.rs b/crates/ui-egui/src/editing/save.rs
+index ccf5d40..9cb1567 100644
+--- a/crates/ui-egui/src/editing/save.rs
++++ b/crates/ui-egui/src/editing/save.rs
+@@ -5,9 +5,9 @@ use std::sync::Arc;
+ 
+ #[cfg(not(target_arch = "wasm32"))]
+ use craft::dialogs::save::{SaveDocument, SaveStep};
+-use craft::host::{FileFilter, WriteIntent};
+-#[cfg(target_arch = "wasm32")]
+-use craft::host::{PickId, PickRequest, Picked};
++#[cfg(not(target_arch = "wasm32"))]
++use craft::host::WriteIntent;
++use craft::host::{FileFilter, PickId, PickRequest, Picked};
+ #[cfg(not(target_arch = "wasm32"))]
+ use craft::ui::dialog::{DialogId, PromptChoice, StandardPrompt};
+ use pdfcraft_engine::DocId;
+@@ -30,12 +30,18 @@ pub enum SaveTarget {
+     Copy,
+ }
+ 
+-/// A web save the browser's save picker holds ([`craft::host::Files::save`]): the bytes went with the
+-/// request, so the answer only says where they ended up.
+-#[cfg(target_arch = "wasm32")]
++/// How long a save waits for the browser's answer, in seconds, before the document can be saved again.
++const BROWSER_SAVE_WAIT: f64 = 15.0 * 60.0;
++
++/// A web save the browser holds ([`craft::host::Files::save`]): the bytes went with the request, so the
++/// answer only says where they ended up.
+ struct BrowserSave {
+     ticket: PickId,
+     bytes: Arc<Vec<u8>>,
++    /// The document's edit generation the bytes were made at: later edits are not in them.
++    generation: Option<u64>,
++    /// When to stop waiting, on the interface's clock.
++    until: f64,
+ }
+ 
+ /// What runs once a save has ended one way or the other, given the context of the pass it ends on.
+@@ -71,8 +77,7 @@ pub struct PendingSave {
+     /// The changed-on-disk question on screen, answered in [`PdfCraftApp::save_flow_pass`].
+     #[cfg(not(target_arch = "wasm32"))]
+     prompt: Option<DialogId>,
+-    /// The browser's save picker, on the web.
+-    #[cfg(target_arch = "wasm32")]
++    /// The save the browser holds, on the web.
+     browser: Option<BrowserSave>,
+ }
+ 
+@@ -145,7 +150,7 @@ impl PdfCraftApp {
+             failed(self, ctx);
+             return false;
+         };
+-        let (name, path, saved) = (doc.name.clone(), doc.path.clone(), doc.saved_bytes());
++        let name = doc.name.clone();
+         // After Apply redactions, Save asks where and proposes the name with `_Redacted`.
+         let redacted = self.views.get(index).is_some_and(|v| v.redactions_applied > 0);
+         let not_delivered = self.views.get(index).is_some_and(|v| v.redactions_applied > v.redactions_downloaded);
+@@ -168,31 +173,27 @@ impl PdfCraftApp {
+             redactions: (redacted, unredacted),
+             #[cfg(not(target_arch = "wasm32"))]
+             prompt: None,
+-            #[cfg(target_arch = "wasm32")]
+             browser: None,
+         };
+-        self.start_save(ctx, pending, name, path, saved, target)
++        #[cfg(not(target_arch = "wasm32"))]
++        if !self.saves_download() {
++            return self.start_save(ctx, pending, name, target);
++        }
++        self.start_browser_save(ctx, pending, name, target)
+     }
+ 
+     /// Hands the save to the framework's save flow: the picker, the changed-on-disk question, then the write.
+     #[cfg(not(target_arch = "wasm32"))]
+-    fn start_save(
+-        &mut self,
+-        ctx: &egui::Context,
+-        mut pending: PendingSave,
+-        name: String,
+-        path: Option<String>,
+-        saved: Arc<Vec<u8>>,
+-        target: SaveTarget,
+-    ) -> bool {
++    fn start_save(&mut self, ctx: &egui::Context, mut pending: PendingSave, name: String, target: SaveTarget) -> bool {
++        let (path, saved) = self.session.get(pending.key).map(|d| (d.path.clone(), d.saved_bytes())).unzip();
+         let document = SaveDocument {
+             key: pending.key,
+             name,
+-            path: path.map(PathBuf::from),
++            path: path.flatten().map(PathBuf::from),
+             extension: "pdf".into(),
+             filters: vec![FileFilter::new("PDF", &["pdf"])],
+             purpose: "document".into(),
+-            saved: Some(saved),
++            saved,
+         };
+         let step = self.save_flow.start(self.host.files(), &self.watch, document, target);
+         if step == SaveStep::Busy {
+@@ -206,21 +207,10 @@ impl PdfCraftApp {
+         self.run_save_step(ctx, step)
+     }
+ 
+-    /// The web's save: the document's own file goes to the page or the downloads now; anything else
+-    /// is written through the browser's save picker ([`craft::host::Files::save`], the platform's
+-    /// BrowserFiles), which falls back to a download, and answers on a later pass
+-    /// ([`Self::save_flow_pass`]). Nothing on the page can change behind the app's back, so there is
+-    /// no changed-on-disk question.
+-    #[cfg(target_arch = "wasm32")]
+-    fn start_save(
+-        &mut self,
+-        ctx: &egui::Context,
+-        mut pending: PendingSave,
+-        name: String,
+-        path: Option<String>,
+-        _saved: Arc<Vec<u8>>,
+-        target: SaveTarget,
+-    ) -> bool {
++    /// The web's save: the bytes go to the page that hosts the app, or to the browser
++    /// ([`craft::host::Files::save`]), which answers on a later pass ([`Self::browser_save_pass`]).
++    /// Nothing on the page can change behind the app's back, so there is no changed-on-disk question.
++    fn start_browser_save(&mut self, ctx: &egui::Context, mut pending: PendingSave, name: String, target: SaveTarget) -> bool {
+         let id = pending.key;
+         if self.pending_save.is_some() {
+             self.notify_tr("Finish the save in progress before starting another.");
+@@ -236,16 +226,6 @@ impl PdfCraftApp {
+             }
+             return saved;
+         }
+-        if target == SaveTarget::InPlace
+-            && let Some(path) = path
+-        {
+-            let saved = self.save_doc_to(ctx, id, Path::new(&path), target);
+-            let then = if saved { pending.after.take() } else { pending.failed.take() };
+-            if let Some(then) = then {
+-                then(self, ctx);
+-            }
+-            return saved;
+-        }
+         let Some((_, bytes)) = self.document_bytes(ctx, id, target, None) else {
+             if let Some(failed) = pending.failed.take() {
+                 failed(self, ctx);
+@@ -256,13 +236,13 @@ impl PdfCraftApp {
+         let mut request = PickRequest::save("document").file_name(file_name).suggested_extension("pdf");
+         request.filters = vec![FileFilter::new("PDF", &["pdf"])];
+         let ticket = self.host.files().save(request, bytes.to_vec());
+-        pending.browser = Some(BrowserSave { ticket, bytes });
++        let generation = self.session.get(id).map(|d| d.edit_generation());
++        pending.browser = Some(BrowserSave { ticket, bytes, generation, until: ctx.input(|i| i.time) + BROWSER_SAVE_WAIT });
+         self.pending_save = Some(pending);
+         false
+     }
+ 
+     /// Deliver through a connected embedding page; `None` leaves an unhosted save to the picker.
+-    #[cfg(any(target_arch = "wasm32", test))]
+     pub(super) fn save_to_host(&mut self, ctx: &egui::Context, id: DocId, name: &str, target: SaveTarget) -> Option<bool> {
+         self.host_save.as_ref()?;
+         let Some((_, bytes)) = self.document_bytes(ctx, id, target, None) else { return Some(false) };
+@@ -277,34 +257,32 @@ impl PdfCraftApp {
+         }
+     }
+ 
+-    /// The browser's save picker answered: where the bytes went, a failure or a cancel.
+-    #[cfg(target_arch = "wasm32")]
+-    pub(crate) fn save_flow_pass(&mut self, ctx: &egui::Context) {
+-        let Some(ticket) = self.pending_save.as_ref().and_then(|p| p.browser.as_ref()).map(|b| b.ticket) else { return };
+-        let Some(picked) = self.host.files().take_answer(ticket) else { return };
++    /// Takes the browser's answer about a save. Only a file that was really written makes the
++    /// document saved and runs what waited on the save. A download that started is no such answer:
++    /// the browser may still ask where to save it, and never says that the user cancelled.
++    fn browser_save_pass(&mut self, ctx: &egui::Context) {
++        let Some((ticket, until)) = self.pending_save.as_ref().and_then(|p| p.browser.as_ref()).map(|b| (b.ticket, b.until)) else { return };
++        let picked = match self.host.files().take_answer(ticket) {
++            Some(picked) => picked,
++            None if ctx.input(|i| i.time) > until => {
++                self.host.files().forget(ticket);
++                Picked::Failed(tl!("the browser didn't say whether the file was saved").to_string())
++            }
++            None => return,
++        };
+         let Some(mut pending) = self.pending_save.take() else { return };
+         let Some(browser) = pending.browser.take() else { return };
+         let id = pending.key;
+         let name = self.session.get(id).map(|d| d.name.clone()).unwrap_or_default();
+         let saved = match picked {
+-            // The picker wrote the file the user chose; the document takes its name.
+-            Picked::Paths(paths) => match paths.first() {
+-                Some(path) => {
+-                    let saved = self.finish_save(ctx, id, browser.bytes, Some(path.to_string_lossy().into_owned()));
+-                    if saved {
+-                        self.notify_fmt("Saved {name}", &[("name", &short_name(path))]);
+-                    }
+-                    saved
+-                }
+-                None => false,
+-            },
+-            // A download names no file the app could write again: the document keeps its own.
++            // The file was written; the document takes the name the user chose, when it is known.
++            Picked::Paths(paths) => self.browser_saved(ctx, id, browser, paths.first().map(|path| path.as_path())),
+             Picked::Downloaded(file) => {
+-                let saved = self.finish_save(ctx, id, browser.bytes, None);
+-                if saved {
+-                    self.notify_fmt("Downloaded {name}", &[("name", &file)]);
+-                }
+-                saved
++                self.notify_written("", &file);
++                self.notify_tr(
++                    "The document still has unsaved changes, because the browser can't confirm that the download was saved. Once you have it, you can close the document with Don't save.",
++                );
++                false
+             }
+             Picked::Failed(e) => {
+                 self.notify_fmt("Couldn't save {name}: {e}", &[("name", &name), ("e", &e)]);
+@@ -318,11 +296,51 @@ impl PdfCraftApp {
+         }
+     }
+ 
++    /// The browser wrote `browser`'s bytes, to `path` when it says so. Whether the document is saved as it is now:
++    /// what was changed while the save window was open is not in that file.
++    fn browser_saved(&mut self, ctx: &egui::Context, id: DocId, browser: BrowserSave, path: Option<&Path>) -> bool {
++        let name = path.map(short_name);
++        if self.session.get(id).map(|d| d.edit_generation()) == browser.generation {
++            if !self.finish_save(ctx, id, browser.bytes, path.map(|path| path.to_string_lossy().into_owned())) {
++                return false;
++            }
++            if !(0..self.views.len()).any(|i| self.views[i].id == id && self.has_unsaved_work(i)) {
++                match name {
++                    Some(name) => self.notify_fmt("Saved {name}", &[("name", &name)]),
++                    None => self.notify_tr("The file was saved"),
++                }
++                return true;
++            }
++        } else {
++            // Undo may have brought back the state the document was opened in, which is not in the file.
++            self.session.mark_unsaved(id);
++        }
++        match name {
++            Some(name) => self.notify_fmt("Saved {name}, but not the changes made since. Save again to keep them.", &[("name", &name)]),
++            None => self.notify_tr("The file was saved, but not the changes made since. Save again to keep them."),
++        }
++        false
++    }
++
++    /// Document `id` closes: nothing waits any longer for the browser's answer about its save.
++    pub(crate) fn forget_browser_save(&mut self, id: DocId) {
++        if let Some(browser) = self.pending_save.take_if(|p| p.key == id && p.browser.is_some()).and_then(|p| p.browser) {
++            self.host.files().forget(browser.ticket);
++        }
++    }
++
++    /// Each pass: the browser's answer about a save.
++    #[cfg(target_arch = "wasm32")]
++    pub(crate) fn save_flow_pass(&mut self, ctx: &egui::Context) {
++        self.browser_save_pass(ctx);
++    }
++
+     /// Each pass: the save picker's answer, and the changed-on-disk question's. Neither is the
+     /// frame's input: both are taken once from where they wait, so a second pass in a frame finds
+     /// nothing the first took, and no answer is applied twice.
+     #[cfg(not(target_arch = "wasm32"))]
+     pub(crate) fn save_flow_pass(&mut self, ctx: &egui::Context) {
++        self.browser_save_pass(ctx);
+         if let Some(step) = self.save_flow.take_pick(self.host.files(), &self.watch) {
+             self.run_save_step(ctx, step);
+         }
+@@ -485,35 +503,22 @@ impl PdfCraftApp {
+ 
+     /// Write document `id` to `dest` through the host's file service and, unless the target is
+     /// the document's own file kept as it is, make `dest` the document's file. Returns `true` if
+-    /// written. The service writes atomically on the desktop and hands the bytes to the page or
+-    /// the browser's downloads on the web.
++    /// written. The service writes atomically.
++    #[cfg(not(target_arch = "wasm32"))]
+     fn save_doc_to(&mut self, ctx: &egui::Context, id: DocId, dest: &Path, target: SaveTarget) -> bool {
+         let dest_text = dest.to_string_lossy().into_owned();
+         let Some((_, bytes)) = self.document_bytes(ctx, id, target, Some(&dest_text)) else { return false };
+         let intent = if target == SaveTarget::InPlace { WriteIntent::Save } else { WriteIntent::SaveAs };
+-        let to_page = match self.host.files().write(dest, &bytes, intent) {
+-            Ok(to_page) => to_page,
+-            Err(e) => {
+-                self.notify_fmt("Couldn't save {name}: {e}", &[("name", &dest_text), ("e", &e.to_string())]);
+-                return false;
+-            }
+-        };
++        if let Err(e) = self.host.files().write(dest, &bytes, intent) {
++            self.notify_fmt("Couldn't save {name}: {e}", &[("name", &dest_text), ("e", &e.to_string())]);
++            return false;
++        }
+         // Our own write is not a change on disk to reload (#431), and the flow is free again.
+-        #[cfg(not(target_arch = "wasm32"))]
+         self.save_flow.written(&mut self.watch, id, dest);
+         if !self.finish_save(ctx, id, bytes, Some(dest_text)) {
+             return false;
+         }
+-        // A page that took the bytes reports where they went itself; the browser's downloads say
+-        // nothing, so the notice does.
+-        if !to_page {
+-            let short = short_name(dest);
+-            if cfg!(target_arch = "wasm32") {
+-                self.notify_fmt("Downloaded {name}", &[("name", &short)]);
+-            } else {
+-                self.notify_fmt("Saved {name}", &[("name", &short)]);
+-            }
+-        }
++        self.notify_fmt("Saved {name}", &[("name", &short_name(dest))]);
+         #[cfg(target_os = "macos")]
+         crate::macos_association::repair(dest);
+         true
+diff --git a/crates/ui-egui/src/editing/tests.rs b/crates/ui-egui/src/editing/tests.rs
+index 97446c2..861ff2b 100644
+--- a/crates/ui-egui/src/editing/tests.rs
++++ b/crates/ui-egui/src/editing/tests.rs
+@@ -25,7 +25,11 @@ fn staging_dir(test: &str) -> PathBuf {
+ /// The app on a host whose picks wait until the test answers them, in a window: the save flow
+ /// takes a pick's answer on a pass, as it does for the user.
+ fn shown_with_picks() -> (Harness<'static, crate::PdfCraftApp>, Arc<ScriptedFiles>, Arc<ManualJobs>) {
+-    let files = Arc::new(ScriptedFiles::held());
++    shown_on(ScriptedFiles::held())
++}
++
++fn shown_on(files: ScriptedFiles) -> (Harness<'static, crate::PdfCraftApp>, Arc<ScriptedFiles>, Arc<ManualJobs>) {
++    let files = Arc::new(files);
+     let jobs = Arc::new(ManualJobs::new());
+     let info = AppInfo { id: "pdfcraft", name: "PdfCraft", version: env!("CARGO_PKG_VERSION") };
+     let host = Host::builder(info).jobs(jobs.clone()).files(files.clone()).build();
+@@ -180,6 +184,258 @@ fn refused_greek_in_a_winansi_times_resource_stays_editable_and_can_be_retried()
+     );
+ }
+ 
++/// Organize pages with pages selected in a document without edits: the only save button was "Save
++/// pages", which is disabled then, so a click did nothing and said nothing.
++#[test]
++fn selected_pages_of_an_unedited_document_are_saved_as_a_new_pdf() {
++    use egui_kittest::kittest::Queryable as _;
++    let dir = staging_dir("selected-pages");
++    let (mut h, files, jobs) = shown_with_picks();
++    let ctx = h.ctx.clone();
++    h.state_mut().open_bytes(&ctx, "doc.pdf", None, crate::export_ui::tests::pages_pdf(10)).unwrap();
++    h.state_mut().set_option(&ctx, "organize", "on").unwrap();
++    h.run_steps(3);
++    assert!(h.query_by_label("Save selected pages").is_none(), "nothing is selected yet");
++    h.state_mut().views[0].select_pages(&(2..7).collect::<Vec<_>>());
++    h.run_steps(2);
++    h.get_by_label("Save selected pages").click();
++    h.run_steps(1);
++    assert!(h.state().pages_save.is_some() && files.requests().is_empty(), "the notice shows before the work starts");
++    h.run_steps(4);
++    let asked = files.requests();
++    assert_eq!(asked.last().and_then(|r| r.file_name.as_deref()), Some("doc (pages 3-7).pdf"));
++
++    let dest = dir.join("out.pdf");
++    answer_save(&mut h, &files, &jobs, &dest);
++    let saved = files.file(&dest).expect("the file was written");
++    let mut session = pdfcraft_engine::Session::new();
++    let id = session.open("out.pdf", None, Arc::new(saved.to_vec()), None).unwrap();
++    let widths: Vec<f32> = session.get(id).unwrap().info.pages.iter().map(|p| p.width).collect();
++    assert_eq!(widths, (203..=207).map(|w| w as f32).collect::<Vec<_>>());
++    let doc = h.state().views[0].id;
++    assert!(!h.state().session.get(doc).unwrap().dirty, "the open document stays as it was");
++}
++
++/// The work of Save selected pages starts a moment after the click. The page numbers are those of
++/// the click: a document edited since is refused, and so is a second click, with a notice each.
++#[test]
++fn selected_pages_are_those_of_the_click_or_none() {
++    let (mut h, files, _) = shown_with_picks();
++    let ctx = h.ctx.clone();
++    let app = h.state_mut();
++    app.open_bytes(&ctx, "doc.pdf", None, crate::export_ui::tests::pages_pdf(10)).unwrap();
++    app.views[0].select_pages(&[2, 3]);
++    app.save_selected_pages(&ctx);
++    app.views[0].select_pages(&[7]);
++    app.save_selected_pages(&ctx);
++    let said = crate::notices::texts(app, &ctx);
++    assert!(said.iter().any(|t| t.contains("Still saving doc (pages 3-4).pdf")), "{said:?}");
++    h.run_steps(5);
++    let asked: Vec<_> = files.requests().into_iter().filter_map(|r| r.file_name).collect();
++    assert_eq!(asked, ["doc (pages 3-4).pdf"], "the first click's pages");
++
++    let app = h.state_mut();
++    app.save_selected_pages(&ctx);
++    assert!(app.apply_edit(&ctx, pdfcraft_engine::Edit::DeletePages { pages: vec![0] }));
++    h.run_steps(5);
++    let said = crate::notices::texts(h.state_mut(), &ctx);
++    assert!(said.iter().any(|t| t.contains("because the document changed")), "{said:?}");
++    assert_eq!(files.requests().len(), 1, "no other pages are saved instead");
++}
++
++/// A browser asks where to save a download after the app has let go of it, and never says that the
++/// user cancelled. Extracting to separate files with "Delete pages after extracting" keeps the pages.
++#[test]
++fn pages_extracted_to_a_download_stay_in_the_document() {
++    let (mut h, files, _) = shown_on(ScriptedFiles::held().in_browser());
++    let ctx = h.ctx.clone();
++    let app = h.state_mut();
++    app.open_bytes(&ctx, "doc.pdf", None, crate::export_ui::tests::pages_pdf(10)).unwrap();
++    app.extract_selection(&ctx, crate::files::ExtractOptions { pages: "2-4".into(), delete: true, separate: true, ..Default::default() });
++    assert_eq!(files.written(), [PathBuf::from("doc.zip")], "one download holds every page");
++    let zip = files.file(Path::new("doc.zip")).unwrap();
++    let zip = craft::zip::Archive::open(&zip, craft::zip::Limits { max_entries: 10, max_total_bytes: 1 << 20 }).unwrap();
++    assert_eq!(zip.names().collect::<Vec<_>>(), ["doc (page 02).pdf", "doc (page 03).pdf", "doc (page 04).pdf"]);
++    let id = app.views[0].id;
++    assert_eq!(app.session.get(id).unwrap().info.pages.len(), 10);
++    assert!(!app.session.get(id).unwrap().dirty);
++    let said = crate::notices::texts(app, &ctx);
++    assert!(said.iter().any(|t| t == "Download started: doc.zip") && said.iter().any(|t| t.contains("were not deleted")), "{said:?}");
++}
++
++/// Extracting into one file opens it as a new document that is nowhere saved yet. In the browser the
++/// pages stay in the original; anywhere they stay when the new document doesn't open.
++#[test]
++fn pages_extracted_to_one_file_stay_until_their_copy_is_safe() {
++    let extract = || crate::files::ExtractOptions { pages: "2-4".into(), delete: true, ..Default::default() };
++    for (files, left) in [(ScriptedFiles::held().in_browser(), 10), (ScriptedFiles::held(), 7)] {
++        let (mut h, _, _) = shown_on(files);
++        let ctx = h.ctx.clone();
++        let app = h.state_mut();
++        app.open_bytes(&ctx, "doc.pdf", None, crate::export_ui::tests::pages_pdf(10)).unwrap();
++        app.extract_selection(&ctx, extract());
++        let pages: Vec<_> = app.views.iter().map(|v| app.session.get(v.id).unwrap().info.pages.len()).collect();
++        assert_eq!(pages, [left, 3]);
++        let said = crate::notices::texts(app, &ctx);
++        assert_eq!(said.iter().any(|t| t.contains("were not deleted")), left == 10, "{said:?}");
++    }
++
++    let (mut h, _, _) = shown_with_picks();
++    let ctx = h.ctx.clone();
++    let app = h.state_mut();
++    app.open_bytes(&ctx, "doc.pdf", None, crate::export_ui::tests::pages_pdf(10)).unwrap();
++    app.open_extracted(&ctx, 0, "doc (extract).pdf", Arc::new(b"not a PDF".to_vec()), "Extracted 3 pages", Some(vec![1, 2, 3]));
++    let said = crate::notices::texts(app, &ctx);
++    assert!(said.iter().any(|t| t.starts_with("Couldn't open the result")), "{said:?}");
++    assert_eq!((app.views.len(), app.session.get(app.views[0].id).unwrap().info.pages.len()), (1, 10));
++}
++
++/// A document changed in the browser, with the unsaved-changes question answered by Save.
++fn closing_in_the_browser(quit: bool) -> (Harness<'static, crate::PdfCraftApp>, Arc<ScriptedFiles>, pdfcraft_engine::DocId) {
++    let (mut h, files, _) = shown_on(ScriptedFiles::held().in_browser());
++    let ctx = h.ctx.clone();
++    h.state_mut().open_bytes(&ctx, "doc.pdf", None, one_page_pdf()).unwrap();
++    assert!(h.state_mut().apply_edit(&ctx, rotate()));
++    let id = h.state().views[0].id;
++    save_and_close(&mut h, quit);
++    assert_eq!(files.open(), 1, "the browser has the file");
++    assert!(h.state().session.get(id).unwrap().dirty && h.state().views.len() == 1, "nothing is saved yet");
++    (h, files, id)
++}
++
++fn rotate() -> pdfcraft_engine::Edit {
++    pdfcraft_engine::Edit::RotatePages { pages: vec![0], degrees: 90 }
++}
++
++fn save_and_close(h: &mut Harness<'static, crate::PdfCraftApp>, quit: bool) {
++    use egui_kittest::kittest::Queryable as _;
++    let ctx = h.ctx.clone();
++    if quit {
++        assert!(!h.state_mut().request_quit(&ctx));
++    } else {
++        h.state_mut().request_close_tab(&ctx, 0);
++    }
++    h.run_steps(3);
++    // The toolbar has a Save button too.
++    h.query_all_by_label("Save").last().unwrap().click();
++    h.run_steps(3);
++}
++
++/// Closing a changed document and choosing Save hands the browser a download. The browser may still
++/// ask where to save it, and never says that the user cancelled, so a started download keeps the
++/// document open, unsaved and recoverable. Closing it without saving stays one question away.
++#[test]
++fn a_started_download_does_not_close_or_clean_the_document() {
++    use egui_kittest::kittest::Queryable as _;
++    for quit in [false, true] {
++        for answer in [Picked::Downloaded("doc.pdf".into()), Picked::Cancelled, Picked::Failed("disk full".into())] {
++            let (mut h, files, id) = closing_in_the_browser(quit);
++            let ctx = h.ctx.clone();
++            h.state_mut().placed_signatures.insert(id);
++            files.answer(answer.clone());
++            h.run_steps(3);
++            let app = h.state_mut();
++            assert_eq!(app.views.len(), 1, "{answer:?}: the tab stays");
++            assert!(app.session.get(id).unwrap().dirty && app.work_at_risk(), "{answer:?}: and stays unsaved");
++            assert!(app.placed_signatures.contains(&id), "nothing a save forgets is forgotten");
++            assert!(
++                app.close_guard.is_none() && !app.dialogs.is_open::<craft::ui::dialog::UnsavedChangesDialog>(),
++                "no question comes back by itself"
++            );
++            let said = crate::notices::texts(app, &ctx);
++            assert_eq!(said.iter().any(|t| t.contains("Download started: doc.pdf")), matches!(answer, Picked::Downloaded(_)), "{said:?}");
++
++            h.state_mut().request_close_tab(&ctx, 0);
++            h.run_steps(3);
++            h.get_by_label("Don't save").click();
++            h.run_steps(3);
++            assert!(h.state().views.is_empty(), "Don't save closes it");
++        }
++    }
++}
++
++/// A file that was really written saves the document, under the name the user chose, and lets the
++/// close go on; a change made meanwhile isn't in that file and holds it.
++#[test]
++fn a_confirmed_browser_save_closes_the_document_unless_it_changed_meanwhile() {
++    let (mut h, files, _) = closing_in_the_browser(false);
++    files.answer(Picked::Paths(vec!["chosen.pdf".into()]));
++    h.run_steps(3);
++    assert!(h.state().views.is_empty());
++    assert!(files.file(Path::new("chosen.pdf")).is_some());
++
++    let (mut h, files, id) = closing_in_the_browser(false);
++    let ctx = h.ctx.clone();
++    assert!(h.state_mut().apply_edit(&ctx, rotate()));
++    files.answer(Picked::Paths(vec!["chosen.pdf".into()]));
++    h.run_steps(3);
++    let app = h.state_mut();
++    let doc = app.session.get(id).unwrap();
++    assert!(app.views.len() == 1 && doc.dirty);
++    assert_eq!(doc.info.pages[0].rotation, 180, "the later change is still there");
++    let said = crate::notices::texts(app, &ctx);
++    assert!(said.iter().any(|t| t.contains("not the changes made since")), "{said:?}");
++
++    // Every later save waits for its own answer, also once the document has a name.
++    save_and_close(&mut h, false);
++    files.answer(Picked::Paths(vec!["chosen.pdf".into()]));
++    h.run_steps(3);
++    assert!(h.state().views.is_empty());
++}
++
++/// Undo during the save brings back the state the document was opened in. The file holds the undone
++/// change, so the document is unsaved, and the close asks again.
++#[test]
++fn undo_during_a_browser_save_leaves_the_document_unsaved() {
++    let (mut h, files, id) = closing_in_the_browser(false);
++    let ctx = h.ctx.clone();
++    h.state_mut().execute(&ctx, "edit.undo");
++    assert!(!h.state().session.get(id).unwrap().dirty, "undone back to the opened file");
++    files.answer(Picked::Paths(vec!["chosen.pdf".into()]));
++    h.run_steps(3);
++    let app = h.state_mut();
++    assert!(app.views.len() == 1 && app.session.get(id).unwrap().dirty);
++    app.request_close_tab(&ctx, 0);
++    assert!(app.close_guard.is_some() && app.views.len() == 1, "closing asks");
++}
++
++/// The browser wrote the file but doesn't say under which name: the document is saved and keeps its own.
++#[test]
++fn a_browser_save_without_a_name_adopts_none() {
++    let (mut h, files, _) = shown_on(ScriptedFiles::held().in_browser());
++    let ctx = h.ctx.clone();
++    let app = h.state_mut();
++    app.open_bytes(&ctx, "doc.pdf", None, one_page_pdf()).unwrap();
++    assert!(app.apply_edit(&ctx, rotate()));
++    app.save_active(&ctx, SaveTarget::InPlace);
++    files.answer(Picked::Paths(vec![]));
++    h.run_steps(3);
++    let app = h.state_mut();
++    let doc = app.session.get(app.views[0].id).unwrap();
++    assert!(!doc.dirty && doc.path.is_none() && doc.name == "doc.pdf");
++    let said = crate::notices::texts(app, &ctx);
++    assert!(said.iter().any(|t| t == "The file was saved") && !said.iter().any(|t| t.contains("Saved doc")), "{said:?}");
++}
++
++/// A save the browser never answers doesn't block later saves: not once its document is closed, and
++/// not for longer than a quarter of an hour.
++#[test]
++fn a_save_the_browser_never_answers_does_not_block_later_ones() {
++    let (mut h, files, _) = closing_in_the_browser(false);
++    let ctx = h.ctx.clone();
++    h.state_mut().close_tab(0);
++    assert_eq!(files.open(), 0);
++    h.state_mut().open_bytes(&ctx, "next.pdf", None, one_page_pdf()).unwrap();
++    assert!(h.state_mut().apply_edit(&ctx, rotate()));
++    h.state_mut().save_active(&ctx, SaveTarget::InPlace);
++    assert_eq!(files.requests().last().and_then(|r| r.file_name.clone()).as_deref(), Some("next.pdf"));
++
++    h.input_mut().time = Some(3600.0);
++    h.run_steps(2);
++    assert!(h.state().pending_save.is_none() && files.open() == 0);
++    assert!(h.state().work_at_risk(), "the document is still unsaved");
++}
++
+ /// Save commits the open text box before anything is written, even when it then asks where.
+ #[test]
+ fn save_commits_the_open_text_box() {
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index 8a35f51..c284682 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -726,8 +726,13 @@ pub struct PdfCraftApp {
+     pub(crate) attachment_description: Option<(craft::ui::dialog::DialogId, dialogs::attachment_description::AttachmentOpen)>,
+     /// Export dialog settings.
+     pub export_draft: export_ui::ExportDraft,
+-    /// A running export's progress.
+-    export_status: Option<std::sync::Arc<JobCount>>,
++    /// The document a running export is of, and its progress.
++    export_status: Option<(DocId, std::sync::Arc<JobCount>)>,
++    /// What an export that runs beside the frames says once it is done (the web build).
++    #[cfg(target_arch = "wasm32")]
++    export_result: std::rc::Rc<std::cell::RefCell<Option<String>>>,
++    /// Selected pages to save as a new PDF, once their notice has been drawn.
++    pub(crate) pages_save: Option<files::PagesSave>,
+     pub(crate) export_jobs: export_ui::ExportJobs,
+     /// The saved Fill & Sign signature and initials (drawn, typed or an image).
+     pub signature: Option<craft::review::SavedSignature>,
+diff --git a/crates/ui-egui/src/notices.rs b/crates/ui-egui/src/notices.rs
+index 46646bb..c98232f 100644
+--- a/crates/ui-egui/src/notices.rs
++++ b/crates/ui-egui/src/notices.rs
+@@ -181,8 +181,9 @@ fn route(app: &mut PdfCraftApp, end: &NoticeEnd) {
+         ProgressKey::ScanClean => app.cancel_scan_clean(),
+         ProgressKey::Ocr if app.ocr_batch.is_some() => app.cancel_ocr_batch(),
+         ProgressKey::Ocr => app.cancel_ocr(),
++        ProgressKey::Export => app.cancel_export(),
+         // These jobs offer no Cancel.
+-        ProgressKey::Export | ProgressKey::Action | ProgressKey::Print => {}
++        ProgressKey::Action | ProgressKey::Print => {}
+     }
+ }
+ 
+diff --git a/crates/ui-egui/src/workflows.rs b/crates/ui-egui/src/workflows.rs
+index 6627b23..9fafbf1 100644
+--- a/crates/ui-egui/src/workflows.rs
++++ b/crates/ui-egui/src/workflows.rs
+@@ -5,6 +5,7 @@ pub(super) mod combine_ui;
+ pub(super) mod compare_ui;
+ pub(super) mod create_multiple_ui;
+ pub(super) mod create_ui;
++pub(super) mod downloads;
+ pub(super) mod export_ui;
+ pub(super) mod files;
+ pub(crate) mod job_count;
+diff --git a/crates/ui-egui/src/workflows/combine_ui/session.rs b/crates/ui-egui/src/workflows/combine_ui/session.rs
+index a5160f7..c0c733f 100644
+--- a/crates/ui-egui/src/workflows/combine_ui/session.rs
++++ b/crates/ui-egui/src/workflows/combine_ui/session.rs
+@@ -534,7 +534,7 @@ impl PdfCraftApp {
+             Ok(bytes) => {
+                 self.close_combine_tab(ctx);
+                 let message = crate::i18n::fmt(tl!("Combined {n} files"), &[("n", &count.to_string())]);
+-                self.open_created("Combined.pdf", bytes, &message)
++                self.open_created("Combined.pdf", bytes, &message);
+             }
+             // The list stays, so the user can fix it.
+             Err(e) => self.notify_fmt("Couldn't combine files: {e}", &[("e", &e.to_string())]),
+diff --git a/crates/ui-egui/src/workflows/create_multiple_ui.rs b/crates/ui-egui/src/workflows/create_multiple_ui.rs
+index 5fa2a13..9ad773e 100644
+--- a/crates/ui-egui/src/workflows/create_multiple_ui.rs
++++ b/crates/ui-egui/src/workflows/create_multiple_ui.rs
+@@ -11,6 +11,9 @@ use pdfcraft_engine::{EditError, SourceKind};
+ 
+ use crate::PdfCraftApp;
+ 
++/// The download of the separate PDFs, when there are several.
++const SEPARATE_ZIP: &str = "PDFs.zip";
++
+ fn stem(name: &str) -> &str {
+     name.rsplit_once('.').map_or(name, |(s, _)| s)
+ }
+@@ -34,6 +37,8 @@ impl PdfCraftApp {
+     where
+         I: IntoIterator<Item = Result<(String, Vec<u8>), (String, String)>>,
+     {
++        // Without a folder (the web) the PDFs are one download.
++        let mut downloads = dir.is_none().then(|| self.downloads());
+         let mut used = HashSet::new();
+         let mut made = 0usize;
+         let mut refused = Vec::new();
+@@ -62,20 +67,27 @@ impl PdfCraftApp {
+                 used.contains(&candidate.to_lowercase()) || dir.as_ref().is_some_and(|d| self.host.files().exists(&d.join(candidate)))
+             });
+             used.insert(filename.to_lowercase());
+-            // Without a folder (the web) the write is a download.
++            if let Some(downloads) = &mut downloads {
++                // They share one download: without this file it would be damaged, so there is none.
++                if let Err(e) = downloads.add(&filename, &pdf) {
++                    self.notify_download(Err(e), SEPARATE_ZIP);
++                    return;
++                }
++                continue;
++            }
+             let path = dir.as_ref().map_or_else(|| PathBuf::from(&filename), |d| d.join(&filename));
+             match self.host.files().write(&path, &pdf, WriteIntent::SaveAs) {
+                 Ok(_) => made += 1,
+                 Err(error) => refused.push(format!("{filename} ({error})")),
+             }
+         }
+-        if made > 0 {
+-            #[cfg(not(target_arch = "wasm32"))]
+-            if let Some(dir) = &dir {
+-                self.notify_fmt("Wrote {n} files to {dir}", &[("n", &made.to_string()), ("dir", &dir.display().to_string())]);
+-            }
+-            #[cfg(target_arch = "wasm32")]
+-            self.notify(crate::i18n::trn(crate::i18n::current(), made as u64, "Downloaded {n} PDF", "Downloaded {n} PDFs"));
++        if let Some(downloads) = downloads {
++            self.notify_download(downloads.finish(SEPARATE_ZIP), SEPARATE_ZIP);
++        }
++        if made > 0
++            && let Some(dir) = &dir
++        {
++            self.notify_fmt("Wrote {n} files to {dir}", &[("n", &made.to_string()), ("dir", &dir.display().to_string())]);
+         }
+         if !refused.is_empty() {
+             self.notify(crate::i18n::fmt(tl!("Left out: {names}"), &[("names", &refused.join(", "))]));
+diff --git a/crates/ui-egui/src/workflows/create_ui.rs b/crates/ui-egui/src/workflows/create_ui.rs
+index 84a685f..6f07d96 100644
+--- a/crates/ui-egui/src/workflows/create_ui.rs
++++ b/crates/ui-egui/src/workflows/create_ui.rs
+@@ -309,6 +309,13 @@ impl PdfCraftApp {
+         }
+         let saved = move |app: &mut PdfCraftApp, place: String| {
+             let (b, a) = (crate::panels::human_size(before), crate::panels::human_size(after));
++            if app.saves_download() {
++                app.notify_fmt(
++                    "Download started: {name} ({before} → {after}){detail}",
++                    &[("name", &place), ("before", &b), ("after", &a), ("detail", &detail)],
++                );
++                return;
++            }
+             if after < before {
+                 let pct = 100.0 * (1.0 - after as f64 / before.max(1) as f64);
+                 app.notify_fmt(
+diff --git a/crates/ui-egui/src/workflows/downloads.rs b/crates/ui-egui/src/workflows/downloads.rs
+new file mode 100644
+index 0000000..cf3d576
+--- /dev/null
++++ b/crates/ui-egui/src/workflows/downloads.rs
+@@ -0,0 +1,122 @@
++//! Downloads of the web build: the files of one job as one download, a ZIP archive when there are
++//! several ([`Bundle`]). The browser may still ask where to save it, and the answer never comes
++//! back: a download that started is all there is to report.
++
++use std::path::Path;
++use std::sync::Arc;
++
++use craft::host::{Host, WriteIntent};
++use pdfcraft_engine::export::{Bundle, Bundled};
++#[cfg(target_arch = "wasm32")]
++use wasm_bindgen::{JsCast, JsValue};
++
++/// The archive so far.
++#[derive(Default)]
++struct Pieces {
++    /// Blobs, which the browser keeps outside the app's memory.
++    #[cfg(target_arch = "wasm32")]
++    blobs: Vec<web_sys::Blob>,
++    /// Outside a browser only the tests make downloads.
++    #[cfg(not(target_arch = "wasm32"))]
++    bytes: Vec<u8>,
++}
++
++#[cfg(target_arch = "wasm32")]
++impl Pieces {
++    fn push(&mut self, bytes: &[u8]) -> Result<(), String> {
++        let part = js_sys::Array::of1(&js_sys::Uint8Array::from(bytes));
++        self.blobs.push(web_sys::Blob::new_with_u8_array_sequence(&part).map_err(|e| js_text(&e))?);
++        Ok(())
++    }
++
++    fn download(self, _: &Host, name: &str) -> Result<(), String> {
++        use craft::platform::browser::{DownloadOptions, download_blob};
++        let options = web_sys::BlobPropertyBag::new();
++        options.set_type("application/zip");
++        let blobs: js_sys::Array = self.blobs.iter().collect();
++        let zip = web_sys::Blob::new_with_blob_sequence_and_options(&blobs, &options).map_err(|e| js_text(&e))?;
++        download_blob(name, &zip, DownloadOptions::default()).map_err(|e| js_text(&e))
++    }
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++impl Pieces {
++    fn push(&mut self, bytes: &[u8]) -> Result<(), String> {
++        self.bytes.extend_from_slice(bytes);
++        Ok(())
++    }
++
++    fn download(self, host: &Host, name: &str) -> Result<(), String> {
++        write(host, name, &self.bytes)
++    }
++}
++
++#[cfg(target_arch = "wasm32")]
++fn js_text(error: &JsValue) -> String {
++    format!("{error:?}")
++}
++
++fn write(host: &Host, name: &str, bytes: &[u8]) -> Result<(), String> {
++    host.files().write(Path::new(name), bytes, WriteIntent::SaveAs).map(|_| ()).map_err(|e| format!("{name}: {e}"))
++}
++
++/// The files of one job, delivered as one download. A page that hosts the app stores files
++/// itself, so there each file goes to it on its own.
++pub(crate) struct Downloads {
++    host: Arc<Host>,
++    hosted: bool,
++    bundle: Bundle,
++    pieces: Pieces,
++}
++
++impl Downloads {
++    /// `hosted`: whether a page that takes the files itself is connected.
++    pub(crate) fn new(host: Arc<Host>, hosted: bool) -> Self {
++        Self { host, hosted, bundle: Bundle::default(), pieces: Pieces::default() }
++    }
++
++    /// Takes the next file. After an error the download is lost, and [`Self::finish`] says so too.
++    pub(crate) fn add(&mut self, name: &str, bytes: &[u8]) -> Result<(), String> {
++        if self.hosted {
++            return write(&self.host, name, bytes);
++        }
++        let pieces = &mut self.pieces;
++        self.bundle.add(name, bytes, |piece| pieces.push(piece))
++    }
++
++    /// Starts the download; the answer is its file name, or `None` when there is nothing left to
++    /// download.
++    pub(crate) fn finish(self, zip_name: &str) -> Result<Option<String>, String> {
++        let Self { host, bundle, mut pieces, .. } = self;
++        match bundle.finish(|piece| pieces.push(piece))? {
++            Bundled::Nothing => Ok(None),
++            Bundled::One(name, bytes) => write(&host, &name, &bytes).map(|()| Some(name)),
++            Bundled::Zip => pieces.download(&host, zip_name).map(|()| Some(zip_name.to_owned())),
++        }
++    }
++}
++
++/// Lets the page draw and take input between two steps of a long job. A message rather than a
++/// frame or a timer: those stop or slow down while the page is hidden.
++#[cfg(target_arch = "wasm32")]
++pub(crate) async fn pause() {
++    let message = js_sys::Promise::new(&mut |resolve, _| {
++        // Without a channel the promise is settled at once, and the job goes on.
++        if post_to_self(&resolve).is_err() {
++            let _ = resolve.call0(&JsValue::NULL);
++        }
++    });
++    let _ = wasm_bindgen_futures::JsFuture::from(message).await;
++}
++
++/// Calls `then` from the page's next message, sent over a `MessageChannel`.
++#[cfg(target_arch = "wasm32")]
++fn post_to_self(then: &js_sys::Function) -> Result<(), JsValue> {
++    let get = |of: &JsValue, name: &str| js_sys::Reflect::get(of, &name.into());
++    let make: js_sys::Function = get(&js_sys::global(), "MessageChannel")?.dyn_into()?;
++    let channel = js_sys::Reflect::construct(&make, &js_sys::Array::new())?;
++    js_sys::Reflect::set(&get(&channel, "port1")?, &"onmessage".into(), then)?;
++    let to = get(&channel, "port2")?;
++    get(&to, "postMessage")?.dyn_into::<js_sys::Function>()?.call1(&to, &JsValue::NULL)?;
++    Ok(())
++}
+diff --git a/crates/ui-egui/src/workflows/export_ui.rs b/crates/ui-egui/src/workflows/export_ui.rs
+index 7c44ae1..9ae35be 100644
+--- a/crates/ui-egui/src/workflows/export_ui.rs
++++ b/crates/ui-egui/src/workflows/export_ui.rs
+@@ -7,6 +7,7 @@ use std::path::PathBuf;
+ use std::sync::Arc;
+ 
+ use craft::host::queue::Priority;
++#[cfg(not(target_arch = "wasm32"))]
+ use craft::host::{PickRequest, WriteIntent};
+ use craft::pages::PageRange;
+ use craft::pages::ui::range::{PageRangeChoices, PageRangeOptions};
+@@ -141,7 +142,12 @@ pub(crate) fn open(app: &mut PdfCraftApp, ctx: &egui::Context, kind: ExportKind)
+                     Some("tiff") => ImageFormat::Tiff,
+                     _ => ImageFormat::Png,
+                 };
+-                (tl!("Export to Image"), crate::i18n::fmt(tl!("One {f} file per page, named after the document."), &[("f", f.label())]))
++                let mut note = crate::i18n::fmt(tl!("One {f} file per page, named after the document."), &[("f", f.label())]);
++                if cfg!(target_arch = "wasm32") {
++                    note.push(' ');
++                    note.push_str(tl!("Several pages download as one ZIP file."));
++                }
++                (tl!("Export to Image"), note)
+             }
+             ExportKind::Text => (tl!("Export to Text"), tl!("Plain text in reading order; pages are separated by form feeds.").to_string()),
+             ExportKind::AllImages => (
+@@ -205,87 +211,167 @@ struct ExportTask<'a> {
+     lang: crate::i18n::Lang,
+ }
+ 
+-fn run(task: ExportTask<'_>, mut sink: impl FnMut(&str, Vec<u8>) -> Result<(), String>) -> String {
++/// Runs `task` in one go and answers its summary, or why it stopped.
++fn run(task: ExportTask<'_>, mut sink: impl FnMut(&str, Vec<u8>) -> Result<(), String>) -> Result<String, String> {
+     let ExportTask { src, kind, dpi, format, min_side, pages, stem, status, lang } = task;
+-    // Runs on a worker thread: messages are drawn in the UI's language.
++    // May run on a worker thread: messages are drawn in the UI's language.
+     crate::i18n::set_current(lang);
+     let total = pages.len();
+     let set = |done: usize| status.set(done, total);
+     if kind == ExportKind::AllImages {
+         set(0);
+-        let out = match pdfcraft_engine::export::extract_images(&src, &pages, min_side) {
+-            Ok(o) => o,
+-            Err(e) => return crate::i18n::fmt(tl!("Export stopped: {e}"), &[("e", &e.to_string())]),
+-        };
++        let out = pdfcraft_engine::export::extract_images(&src, &pages, min_side)?;
+         for (k, img) in out.images.iter().enumerate() {
+-            if let Err(e) = sink(&pdfcraft_engine::export::image_file_name(&stem, img, k + 1, src.pages), img.data.clone()) {
+-                return crate::i18n::fmt(tl!("Export stopped: {e}"), &[("e", &e.to_string())]);
+-            }
++            sink(&pdfcraft_engine::export::image_file_name(&stem, img, k + 1, src.pages), img.data.clone())?;
+         }
+-        let n = out.images.len();
+-        let mut msg = if n == 1 {
+-            crate::i18n::fmt(tl!("Exported 1 image"), &[])
+-        } else {
+-            crate::i18n::fmt(tl!("Exported {n} images"), &[("n", &n.to_string())])
+-        };
+-        if !out.skipped.is_empty() {
+-            msg.push_str(&crate::i18n::fmt(
+-                tl!(" ({s} not exported: {first})"),
+-                &[("s", &out.skipped.len().to_string()), ("first", &out.skipped[0].2)],
+-            ));
+-        }
+-        return msg;
++        return Ok(exported(out.images.len(), out.skipped.iter().map(|s| s.2.as_str())));
+     }
++    let count = src.pages;
+     let mut ex = Exporter::from_source(src);
+     match kind {
+         // Handled above.
+-        ExportKind::AllImages => String::new(),
++        ExportKind::AllImages => Ok(String::new()),
+         ExportKind::Image => {
+             set(0);
+             // Pages are drawn several at once and handed over in order: the progress counts the
+             // pages written so far.
+             let mut done = 0;
+-            let result = ex.images(&pages, dpi, format, |p, img| {
+-                sink(&format!("{stem}_page_{}.{}", p + 1, format.extension()), img)?;
++            ex.images(&pages, dpi, format, |p, img| {
++                sink(&page_file_name(&stem, p, count, format), img)?;
+                 done += 1;
+                 set(done);
+                 Ok(())
+-            });
+-            if let Err(e) = result {
+-                return crate::i18n::fmt(tl!("Export stopped: {e}"), &[("e", &e.to_string())]);
+-            }
+-            let mut msg = if total == 1 {
+-                crate::i18n::fmt(tl!("Exported 1 image"), &[])
+-            } else {
+-                crate::i18n::fmt(tl!("Exported {n} images"), &[("n", &total.to_string())])
+-            };
+-            // Pages too large for the renderer at the chosen resolution are drawn at the most it
+-            // allows: say so, rather than leave a smaller image unexplained.
+-            let lowered: Vec<f64> = pages.iter().map(|p| ex.dpi_used(*p, dpi)).filter(|used| *used < dpi.clamp(18.0, 1200.0) - 0.5).collect();
+-            if let Some(lowest) = lowered.iter().copied().reduce(f64::min) {
+-                msg.push_str(&crate::i18n::fmt(
+-                    tl!(" ({n} at {dpi} dpi, the largest size they can be drawn at)"),
+-                    &[("n", &lowered.len().to_string()), ("dpi", &format!("{}", lowest.floor()))],
+-                ));
+-            }
+-            msg
++            })?;
++            Ok(exported(total, std::iter::empty()) + &lowered(&ex, &pages, dpi))
+         }
+         ExportKind::Text => {
+             set(0);
+-            match ex.text_of(&pages).and_then(|text| sink(&format!("{stem}.txt"), text.into_bytes())) {
+-                Ok(()) => {
+-                    if total == 1 {
+-                        crate::i18n::fmt(tl!("Exported the text of 1 page"), &[])
+-                    } else {
+-                        crate::i18n::fmt(tl!("Exported the text of {n} pages"), &[("n", &total.to_string())])
+-                    }
+-                }
+-                Err(e) => crate::i18n::fmt(tl!("Export stopped: {e}"), &[("e", &e.to_string())]),
+-            }
++            ex.text_of(&pages).and_then(|text| sink(&format!("{stem}.txt"), text.into_bytes()))?;
++            Ok(if total == 1 {
++                crate::i18n::fmt(tl!("Exported the text of 1 page"), &[])
++            } else {
++                crate::i18n::fmt(tl!("Exported the text of {n} pages"), &[("n", &total.to_string())])
++            })
+         }
+     }
+ }
+ 
++/// The file of the 0-based `page` in a document of `count` pages: the files sort as the pages do.
++fn page_file_name(stem: &str, page: usize, count: usize, format: ImageFormat) -> String {
++    format!("{stem}_page_{:0digits$}.{}", page + 1, format.extension(), digits = crate::files::digits_of(count))
++}
++
++fn stopped(e: &str) -> String {
++    crate::i18n::fmt(tl!("Export stopped: {e}"), &[("e", e)])
++}
++
++/// `msg`, and that the download `name` started: whether it is saved the browser doesn't say.
++#[cfg(target_arch = "wasm32")]
++fn started(msg: String, name: Option<String>) -> String {
++    match name {
++        Some(name) => crate::i18n::fmt(tl!("{msg}. Download started: {name}"), &[("msg", &msg), ("name", &name)]),
++        None => msg,
++    }
++}
++
++#[cfg(not(target_arch = "wasm32"))]
++fn message_to(msg: &str, place: &str) -> String {
++    crate::i18n::fmt(tl!("{msg} to {dir}"), &[("msg", msg), ("dir", place)])
++}
++
++/// "Exported 5 images", and how many of them are missing with the first one's cause.
++fn exported<'a>(n: usize, mut missing: impl ExactSizeIterator<Item = &'a str>) -> String {
++    let mut msg =
++        if n == 1 { crate::i18n::fmt(tl!("Exported 1 image"), &[]) } else { crate::i18n::fmt(tl!("Exported {n} images"), &[("n", &n.to_string())]) };
++    let count = missing.len();
++    if let Some(first) = missing.next() {
++        msg.push_str(&crate::i18n::fmt(tl!(" ({s} not exported: {first})"), &[("s", &count.to_string()), ("first", first)]));
++    }
++    msg
++}
++
++/// Pages too large for the renderer at the chosen resolution are drawn at the most it allows: say
++/// so, rather than leave a smaller image unexplained.
++fn lowered(ex: &Exporter, pages: &[usize], dpi: f64) -> String {
++    let lowered: Vec<f64> = pages.iter().map(|p| ex.dpi_used(*p, dpi)).filter(|used| *used < dpi.clamp(18.0, 1200.0) - 0.5).collect();
++    lowered.iter().copied().reduce(f64::min).map_or_else(String::new, |lowest| {
++        crate::i18n::fmt(
++            tl!(" ({n} at {dpi} dpi, the largest size they can be drawn at)"),
++            &[("n", &lowered.len().to_string()), ("dpi", &format!("{}", lowest.floor()))],
++        )
++    })
++}
++
++/// Export to Image a page at a time, for the web: there is no thread for [`run`], and one pass over
++/// a long document holds up the window without a sign of progress. A page that can't be drawn is
++/// left out and named at the end; the others still come out.
++// Outside the browser only the tests step through one.
++#[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
++struct PageImages {
++    ex: Exporter,
++    /// How many pages the document has.
++    count: usize,
++    pages: Vec<usize>,
++    next: usize,
++    dpi: f64,
++    format: ImageFormat,
++    stem: String,
++    failed: Vec<String>,
++}
++
++#[cfg_attr(not(target_arch = "wasm32"), allow(dead_code))]
++impl PageImages {
++    fn new(task: ExportTask_) -> Self {
++        let ExportTask_ { src, dpi, format, pages, stem, .. } = task;
++        Self { count: src.pages, ex: Exporter::from_source(src), pages, next: 0, dpi, format, stem, failed: Vec::new() }
++    }
++
++    /// Draws the next page and hands it to `sink`; `false` when there is none left.
++    fn step(&mut self, mut sink: impl FnMut(&str, &[u8]) -> Result<(), String>) -> Result<bool, String> {
++        let Some(&page) = self.pages.get(self.next) else { return Ok(false) };
++        self.next += 1;
++        match self.ex.image(page, self.dpi, self.format) {
++            Ok(image) => sink(&page_file_name(&self.stem, page, self.count, self.format), &image)?,
++            Err(e) => self.failed.push(e),
++        }
++        Ok(true)
++    }
++
++    /// The summary, or the first page's failure when no page came out.
++    fn summary(&self) -> Result<String, String> {
++        let written = self.next.saturating_sub(self.failed.len());
++        match self.failed.first() {
++            Some(e) if written == 0 => Err(e.clone()),
++            _ => Ok(exported(written, self.failed.iter().map(String::as_str)) + &lowered(&self.ex, &self.pages, self.dpi)),
++        }
++    }
++}
++
++/// Draws the pages of `task` between the app's frames and downloads them: one file, or one ZIP.
++#[cfg(target_arch = "wasm32")]
++async fn download_pages(task: ExportTask_, mut downloads: super::downloads::Downloads, status: Arc<JobCount>, wake: craft::host::Wake) -> String {
++    let total = task.pages.len();
++    let zip_name = format!("{}_pages.zip", task.stem);
++    let mut images = PageImages::new(task);
++    status.set(0, total);
++    loop {
++        wake.wake();
++        super::downloads::pause().await;
++        if status.cancelled() {
++            return tl!("Export cancelled").to_string();
++        }
++        match images.step(|name, bytes| downloads.add(name, bytes)) {
++            Ok(true) => status.set(images.next, total),
++            Ok(false) => break,
++            Err(e) => return stopped(&e),
++        }
++    }
++    match images.summary().and_then(|msg| Ok((msg, downloads.finish(&zip_name)?))) {
++        Ok((msg, name)) => started(msg, name),
++        Err(e) => stopped(&e),
++    }
++}
++
+ impl PdfCraftApp {
+     /// Start exporting the active document with the dialog's settings.
+     pub(crate) fn start_export(&mut self, ctx: &egui::Context, kind: ExportKind) {
+@@ -315,7 +401,41 @@ impl PdfCraftApp {
+         });
+     }
+ 
+-    /// Submits the export of `task` into `dir` (empty on the web).
++    /// Exports `task` as one download. Pages are drawn between frames; the other kinds are one step.
++    #[cfg(target_arch = "wasm32")]
++    fn submit_export(&mut self, id: crate::DocId, task: ExportTask_, _: PathBuf) {
++        if self.export_status.is_some() {
++            self.notify_tr("An export is already running");
++            return;
++        }
++        let status = Arc::new(JobCount::default());
++        self.export_status = Some((id, status.clone()));
++        if task.kind == ExportKind::Image {
++            let (downloads, wake, result) = (self.downloads(), self.wake.clone(), self.export_result.clone());
++            wasm_bindgen_futures::spawn_local(async move {
++                let said = download_pages(task, downloads, status, wake.clone()).await;
++                *result.borrow_mut() = Some(said);
++                wake.wake();
++            });
++            return;
++        }
++        let (host, hosted) = (self.host.clone(), self.host_save.is_some());
++        let lang = crate::i18n::current();
++        self.export_jobs.submit(id, Priority::VISIBLE, move |_| {
++            let ExportTask_ { src, kind, dpi, format, min_side, pages, stem } = task;
++            let zip_name = format!("{stem}_images.zip");
++            let mut downloads = super::downloads::Downloads::new(host, hosted);
++            let task = ExportTask { src, kind, dpi, format, min_side, pages, stem, status: &status, lang };
++            let done = run(task, |name, bytes| downloads.add(name, &bytes)).and_then(|msg| Ok((msg, downloads.finish(&zip_name)?)));
++            match done {
++                Ok((msg, name)) => started(msg, name),
++                Err(e) => stopped(&e),
++            }
++        });
++    }
++
++    /// Submits the export of `task` into `dir`.
++    #[cfg(not(target_arch = "wasm32"))]
+     fn submit_export(&mut self, id: crate::DocId, task: ExportTask_, dir: PathBuf) {
+         let ExportTask_ { src, kind, dpi, format, min_side, pages, stem } = task;
+         let count = Arc::new(JobCount::default());
+@@ -328,11 +448,11 @@ impl PdfCraftApp {
+             let sink = |name: &str, bytes: Vec<u8>| {
+                 host.files().write(&dir.join(name), &bytes, WriteIntent::SaveAs).map(|_| ()).map_err(|e| format!("{name}: {e}"))
+             };
+-            let msg = run(ExportTask { src, kind, dpi, format, min_side, pages, stem, status: &job_count, lang }, sink);
+-
+-            if shown.is_empty() { msg } else { crate::i18n::fmt(tl!("{msg} to {dir}"), &[("msg", &msg), ("dir", &shown)]) }
++            let msg =
++                run(ExportTask { src, kind, dpi, format, min_side, pages, stem, status: &job_count, lang }, sink).unwrap_or_else(|e| stopped(&e));
++            message_to(&msg, &shown)
+         });
+-        self.export_status = Some(count);
++        self.export_status = Some((id, count));
+     }
+ 
+     /// Show export progress, and the result once it is done.
+@@ -340,17 +460,36 @@ impl PdfCraftApp {
+         // Without lanes the owner runs the job, one per pass.
+         #[cfg(target_arch = "wasm32")]
+         self.export_jobs.run_inline(1);
+-        let Some(count) = self.export_status.clone() else { return };
+-        if let Some(finished) = self.export_jobs.try_recv() {
++        let Some((_, count)) = self.export_status.clone() else { return };
++        let finished = self.export_jobs.try_recv().map(|finished| finished.result);
++        #[cfg(target_arch = "wasm32")]
++        let finished = finished.or_else(|| self.export_result.borrow_mut().take());
++        if let Some(said) = finished {
+             self.export_status = None;
+             notices::end_progress(self, ProgressKey::Export);
+-            self.notify(finished.result);
++            self.notify(said);
+             return;
+         }
+         let Some((done, total)) = count.take_change() else { return };
+         if total > 1 {
+             let label = crate::i18n::fmt(tl!("Exporting… {d} of {t}"), &[("d", &done.to_string()), ("t", &total.to_string())]);
+-            notices::set_progress(self, ProgressKey::Export, ProgressNotice { label, fraction: done as f32 / total as f32, cancellable: false });
++            // Only the web draws the pages in steps that can stop.
++            let cancellable = cfg!(target_arch = "wasm32");
++            notices::set_progress(self, ProgressKey::Export, ProgressNotice { label, fraction: done as f32 / total as f32, cancellable });
++        }
++    }
++
++    /// The Cancel of the export's notice.
++    pub(crate) fn cancel_export(&mut self) {
++        if let Some((_, status)) = &self.export_status {
++            status.cancel();
++        }
++    }
++
++    /// Stops the export of a document that is closed. Another document's goes on.
++    pub(crate) fn cancel_export_of(&mut self, id: crate::DocId) {
++        if self.export_status.as_ref().is_some_and(|(of, _)| *of == id) {
++            self.cancel_export();
+         }
+     }
+ }
+@@ -365,3 +504,86 @@ struct ExportTask_ {
+     pages: Vec<usize>,
+     stem: String,
+ }
++
++#[cfg(test)]
++pub(crate) mod tests {
++    use pdfcraft_engine::export::{Bundle, Bundled};
++
++    use super::*;
++
++    /// A document of `count` empty pages, each a point wider than the one before: page 1 is 201 wide.
++    pub(crate) fn pages_pdf(count: usize) -> Vec<u8> {
++        let kids: String = (0..count).map(|i| format!("{} 0 R ", i + 3)).collect();
++        let mut objs = vec!["<< /Type /Catalog /Pages 2 0 R >>".to_owned(), format!("<< /Type /Pages /Kids [{kids}] /Count {count} >>")];
++        objs.extend((1..=count).map(|n| format!("<< /Type /Page /Parent 2 0 R /MediaBox [0 0 {} 300] >>", 200 + n)));
++        let mut out = b"%PDF-1.7\n".to_vec();
++        let mut table = format!("xref\n0 {}\n0000000000 65535 f \n", objs.len() + 1);
++        for (i, o) in objs.iter().enumerate() {
++            table.push_str(&format!("{:010} 00000 n \n", out.len()));
++            out.extend_from_slice(format!("{} 0 obj\n{o}\nendobj\n", i + 1).as_bytes());
++        }
++        let xref = out.len();
++        out.extend_from_slice(format!("{table}trailer\n<< /Size {} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n", objs.len() + 1).as_bytes());
++        out
++    }
++
++    /// The pages `pages` of a document of `count`, exported the way the web build does.
++    fn web_export(count: usize, pages: Vec<usize>) -> (Vec<u8>, Bundled, Result<String, String>) {
++        let mut app = PdfCraftApp::for_unit_tests();
++        app.open_bytes(&egui::Context::default(), "doc.pdf", None, pages_pdf(count)).unwrap();
++        let src = app.session.get(app.active_ids().unwrap().1).unwrap().export_source();
++        let task = ExportTask_ { src, kind: ExportKind::Image, dpi: 72.0, format: ImageFormat::Png, min_side: 0, pages, stem: "doc".into() };
++        let (mut images, mut bundle, mut zip) = (PageImages::new(task), Bundle::default(), Vec::new());
++        while images
++            .step(|name, bytes| {
++                bundle.add(name, bytes, |piece| {
++                    zip.extend_from_slice(piece);
++                    Ok(())
++                })
++            })
++            .unwrap()
++        {}
++        let end = bundle.finish(|piece| {
++            zip.extend_from_slice(piece);
++            Ok(())
++        });
++        (zip, end.unwrap(), images.summary())
++    }
++
++    #[test]
++    fn a_long_document_comes_out_as_one_archive_that_holds_every_page() {
++        // More pages than a browser takes downloads at once, and one that isn't there.
++        let (zip, end, said) = web_export(100, (0..101).collect());
++        assert_eq!(end, Bundled::Zip);
++        let said = said.unwrap();
++        assert!(said.contains("Exported 100 images") && said.contains("1 not exported: page 101"), "{said}");
++        let mut zip = craft::zip::Archive::open(&zip, craft::zip::Limits { max_entries: 200, max_total_bytes: 1 << 28 }).unwrap();
++        assert_eq!(zip.names().count(), 100);
++        for page in 1..=100 {
++            let image = zip.read(&format!("doc_page_{page:03}.png"), 1 << 24).unwrap().unwrap();
++            // Each file decodes, and its width says it is the page its name says.
++            let image = image::load_from_memory_with_format(&image, image::ImageFormat::Png).unwrap();
++            assert_eq!(image.width(), 200 + page, "page {page}");
++        }
++
++        let (_, end, said) = web_export(1, vec![0]);
++        assert!(matches!(end, Bundled::One(name, _) if name == "doc_page_1.png"));
++        assert_eq!(said.unwrap(), "Exported 1 image");
++        let (_, end, said) = web_export(1, vec![7]);
++        assert_eq!((end, said.is_err()), (Bundled::Nothing, true));
++    }
++
++    #[test]
++    fn closing_a_document_stops_its_export_only() {
++        let mut app = PdfCraftApp::for_unit_tests();
++        for name in ["a.pdf", "b.pdf"] {
++            app.open_bytes(&egui::Context::default(), name, None, pages_pdf(1)).unwrap();
++        }
++        let status = Arc::new(JobCount::default());
++        app.export_status = Some((app.views[0].id, status.clone()));
++        app.close_tab(1);
++        assert!(!status.cancelled(), "another document's tab closed");
++        app.close_tab(0);
++        assert!(status.cancelled());
++    }
++}
+diff --git a/crates/ui-egui/src/workflows/files.rs b/crates/ui-egui/src/workflows/files.rs
+index d13c4ac..6a19a60 100644
+--- a/crates/ui-egui/src/workflows/files.rs
++++ b/crates/ui-egui/src/workflows/files.rs
+@@ -11,6 +11,18 @@ use craft::ui::contract::OsFile;
+ use pdfcraft_engine::{DocId, Edit, SplitBy};
+ 
+ use crate::PdfCraftApp;
++use crate::notices::{self, ProgressKey, ProgressNotice};
++
++/// Selected pages about to be saved as a new PDF.
++pub(crate) struct PagesSave {
++    doc: DocId,
++    /// The document's edits at the click: after another one the page numbers may name other pages.
++    generation: Option<u64>,
++    pages: Vec<usize>,
++    name: String,
++    /// The context time the work starts at, which gives its notice time to show.
++    due: f64,
++}
+ 
+ /// Why files were picked.
+ #[derive(Clone, Copy, Debug, PartialEq, Eq)]
+@@ -286,14 +298,15 @@ impl PdfCraftApp {
+     where
+         I: IntoIterator<Item = Result<(String, Vec<u8>), (String, String)>> + 'static,
+     {
+-        #[cfg(not(target_arch = "wasm32"))]
++        if self.saves_download() {
++            self.stage_create_separate(sources, None);
++            return;
++        }
+         self.pick_file(PickRequest::folder("export.separate").title(tl!("Choose a folder for the exported files")), None, move |app, _, picked| {
+             if let Some(dir) = picked.first_path() {
+                 app.stage_create_separate(sources, Some(dir));
+             }
+         });
+-        #[cfg(target_arch = "wasm32")]
+-        self.stage_create_separate(sources, None);
+     }
+ 
+     /// Files dropped on the Combine files tab join its list in the order dropped (see
+@@ -506,24 +519,37 @@ impl PdfCraftApp {
+         let renamed = !chosen.is_empty() && chosen != safe_file_stem(&stem, "pdf");
+         let base = if chosen.is_empty() { stem.clone() } else { chosen };
+         if opts.separate {
+-            // Each page as its own file, in a chosen folder.
++            // Each page as its own file, in a chosen folder. The numbers sort as the pages do.
++            let digits = digits_of(self.views[i].page_count());
+             let mut named = Vec::new();
+             for &p in &pages {
+                 match self.session.extract(id, &[p]) {
+                     // One page the user named is saved under exactly that name.
+                     Ok(bytes) if renamed && pages.len() == 1 => named.push((format!("{base}.pdf"), bytes)),
+-                    Ok(bytes) => named.push((format!("{base} (page {}).pdf", p + 1), bytes)),
++                    Ok(bytes) => named.push((format!("{base} (page {:0digits$}).pdf", p + 1), bytes)),
+                     Err(e) => {
+                         self.notify_fmt("Couldn't extract pages: {e}", &[("e", &e.to_string())]);
+                         return;
+                     }
+                 }
+             }
++            if self.saves_download() {
++                // The browser may still ask where to save, and doesn't tell the app what came of
++                // it. A cancelled save must not cost the pages, so they stay.
++                if self.download_files(&named) && opts.delete {
++                    self.notify_tr(
++                        "The pages were not deleted, because the browser can't confirm that the download was saved. Delete them once you have it.",
++                    );
++                }
++                return;
++            }
+             // Delete the pages only once their files are written, which is on a later frame when
+             // the user chooses the folder, and only if they are still what was written: the
+             // document must be unedited since (page numbers shift, and edits to those pages
+             // aren't in the files) and still the active one (deleting edits the active document).
++            #[cfg(not(target_arch = "wasm32"))]
+             let generation = self.session.get(id).map(|d| d.edit_generation());
++            #[cfg(not(target_arch = "wasm32"))]
+             let delete = move |app: &mut Self, ctx: &egui::Context| {
+                 if !opts.delete {
+                     return;
+@@ -537,11 +563,6 @@ impl PdfCraftApp {
+             };
+             #[cfg(not(target_arch = "wasm32"))]
+             self.write_files_then(named, tl!("Choose a folder for the extracted pages"), delete);
+-            // The web has no folder to ask for: the files download now, and the pages go with them.
+-            #[cfg(target_arch = "wasm32")]
+-            if self.download_files(&named) {
+-                delete(self, ctx);
+-            }
+             return;
+         }
+         match self.session.extract(id, &pages) {
+@@ -553,29 +574,125 @@ impl PdfCraftApp {
+                 };
+                 // Save As offers the tab's name, so a name typed in the dialog is kept.
+                 let name = if renamed { format!("{base}.pdf") } else { format!("{stem} (extract).pdf") };
+-                self.open_created(&name, bytes, &message)
++                self.open_extracted(ctx, i, &name, bytes, &message, opts.delete.then_some(doomed));
+             }
++            Err(e) => self.notify_fmt("Couldn't extract pages: {e}", &[("e", &e.to_string())]),
++        }
++    }
++
++    /// Opens the extracted pages as a new document, then deletes `doomed` from the document in tab
++    /// `from`, which comes to the front again. Pages go only once their copy is open.
++    pub(crate) fn open_extracted(
++        &mut self,
++        ctx: &egui::Context,
++        from: usize,
++        name: &str,
++        bytes: Arc<Vec<u8>>,
++        message: &str,
++        doomed: Option<Vec<usize>>,
++    ) {
++        if !self.open_created(name, bytes, message) {
++            return;
++        }
++        let Some(pages) = doomed else { return };
++        if self.saves_download() {
++            // The copy is only in this page until it is saved, and a download can still be cancelled.
++            self.notify_tr("The pages were not deleted, because the extracted PDF isn't saved yet. Delete them once you have saved it.");
++            return;
++        }
++        // Back on the original document.
++        self.active = Some(from);
++        self.apply_edit(ctx, pdfcraft_engine::Edit::DeletePages { pages });
++    }
++
++    /// Organize ▸ Save selected pages: the selected pages as a new PDF, saved under a name that says
++    /// which they are. The document stays as it is. Copying many pages holds up the frame, so
++    /// [`Self::poll_pages_save`] does it once the notice about it shows.
++    pub(crate) fn save_selected_pages(&mut self, ctx: &egui::Context) {
++        // What's typed in a form field is part of the document (#166).
++        if !self.commit_form_typing(ctx) {
++            return;
++        }
++        if let Some(waiting) = &self.pages_save {
++            let name = waiting.name.clone();
++            self.notify_fmt("Still saving {name}. Try again in a moment.", &[("name", &name)]);
++            return;
++        }
++        let Some((i, id)) = self.active_ids() else { return };
++        let pages = self.views[i].target_pages();
++        let (Some(first), Some(last)) = (pages.first().map(|p| p + 1), pages.last().map(|p| p + 1)) else { return };
++        let which = if first == last {
++            format!("page {first}")
++        } else if last - first + 1 == pages.len() {
++            format!("pages {first}-{last}")
++        } else {
++            "selected pages".to_owned()
++        };
++        let stem = self.session.get(id).map(|d| strip_pdf(&d.name).to_string()).unwrap_or_default();
++        let name = format!("{stem} ({which}).pdf");
++        let label = crate::i18n::fmt(tl!("Saving {name}…"), &[("name", &name)]);
++        notices::set_progress(self, ProgressKey::Action, ProgressNotice { label, fraction: 0.0, cancellable: false });
++        let generation = self.session.get(id).map(|d| d.edit_generation());
++        self.pages_save = Some(PagesSave { doc: id, generation, pages, name, due: ctx.input(|i| i.time) + 0.25 });
++        ctx.request_repaint();
++    }
++
++    /// Makes and saves the PDF of [`Self::save_selected_pages`] once it is due.
++    pub(crate) fn poll_pages_save(&mut self, ctx: &egui::Context) {
++        let Some(save) = self.pages_save.take_if(|s| s.due <= ctx.input(|i| i.time)) else {
++            if self.pages_save.is_some() {
++                ctx.request_repaint();
++            }
++            return;
++        };
++        let PagesSave { doc, generation, pages, name, .. } = save;
++        if self.session.get(doc).map(|d| d.edit_generation()) != generation {
++            notices::end_progress(self, ProgressKey::Action);
++            self.notify_fmt("Didn't save {name}, because the document changed. Select the pages again.", &[("name", &name)]);
++            return;
++        }
++        let made = pdfcraft_engine::guard(|| self.session.extract(doc, &pages).map_err(|e| e.to_string())).and_then(|made| made);
++        notices::end_progress(self, ProgressKey::Action);
++        let bytes = match made {
++            Ok(bytes) => bytes,
+             Err(e) => {
+-                self.notify_fmt("Couldn't extract pages: {e}", &[("e", &e.to_string())]);
++                self.notify_fmt("Couldn't save {name}: {e}", &[("name", &name), ("e", &e)]);
+                 return;
+             }
+-        }
+-        if opts.delete {
+-            // Back on the original document.
+-            self.active = Some(i);
+-            self.apply_edit(ctx, pdfcraft_engine::Edit::DeletePages { pages: doomed });
+-        }
++        };
++        let request = PickRequest::save("pages.save").file_name(name).filter("PDF", &["pdf"]).suggested_extension("pdf");
++        self.pick_first(request, None, move |app, _, path| {
++            let name = name_of(&path);
++            match app.host.files().write(&path, &bytes, WriteIntent::SaveAs) {
++                Ok(_) => app.notify_written("Saved {name}", &name),
++                Err(e) => app.notify_fmt("Couldn't save {name}: {e}", &[("name", &name), ("e", &e.to_string())]),
++            }
++        });
+     }
+ 
+     /// Write named files into a chosen folder (desktop) or as downloads (web).
+     pub(crate) fn write_files(&mut self, named: &[(String, Arc<Vec<u8>>)], title: &str) {
+-        #[cfg(not(target_arch = "wasm32"))]
+-        self.write_files_then(named.to_vec(), title, |_, _| {});
+-        #[cfg(target_arch = "wasm32")]
+-        {
+-            let _ = title;
++        if self.saves_download() {
+             self.download_files(named);
++            return;
+         }
++        #[cfg(target_arch = "wasm32")]
++        let _ = title;
++        #[cfg(not(target_arch = "wasm32"))]
++        self.write_files_then(named.to_vec(), title, |_, _| {});
++    }
++
++    /// Whether files go out as downloads, the web build's way: there is no folder to ask for, and
++    /// no word on whether a download was saved.
++    pub(crate) fn saves_download(&self) -> bool {
++        cfg!(target_arch = "wasm32") || self.host.files().browser_saves()
++    }
++
++    /// Says that the file `name` was written, with the message `written`. A download has only
++    /// started by then: the browser may still ask where to save it.
++    pub(crate) fn notify_written(&mut self, written: &str, name: &str) {
++        let message = if self.saves_download() { DOWNLOAD_STARTED } else { written };
++        self.notify_fmt(message, &[("name", name), ("path", name)]);
+     }
+ 
+     /// [`Self::write_files`], then `after` once every file is written, on the later frame when
+@@ -612,22 +729,39 @@ impl PdfCraftApp {
+         }
+     }
+ 
+-    /// The web's [`Self::write_files`]: there is no folder to ask for, so each file is a download.
+-    /// Returns `true` once every file is handed over.
+-    #[cfg(target_arch = "wasm32")]
++    /// The web's [`Self::write_files`]: there is no folder to ask for, so the files are one
++    /// download, named after the active document when it is an archive. Returns `true` once every
++    /// file is handed over.
+     pub(crate) fn download_files(&mut self, named: &[(String, Arc<Vec<u8>>)]) -> bool {
+         if !self.plain_file_names(named) {
+             return false;
+         }
+-        for (name, bytes) in named {
+-            if let Err(e) = self.host.files().write(std::path::Path::new(name), bytes, WriteIntent::SaveAs) {
+-                self.notify_fmt("Couldn't download {name}: {e}", &[("name", name), ("e", &e.to_string())]);
++        let stem = self.active_ids().and_then(|(_, id)| self.session.get(id)).map_or("files", |d| strip_pdf(&d.name));
++        let zip_name = format!("{stem}.zip");
++        let mut downloads = self.downloads();
++        let started = named.iter().try_for_each(|(name, bytes)| downloads.add(name, bytes)).and_then(|()| downloads.finish(&zip_name));
++        self.notify_download(started, &zip_name)
++    }
++
++    /// Says that a download started, or why there is none; `false` then.
++    pub(crate) fn notify_download(&mut self, started: Result<Option<String>, String>, zip_name: &str) -> bool {
++        match started {
++            Ok(Some(name)) => self.notify_fmt(DOWNLOAD_STARTED, &[("name", &name)]),
++            // The page that hosts the app took the files.
++            Ok(None) => {}
++            Err(e) => {
++                self.notify_fmt("Couldn't download {name}: {e}", &[("name", zip_name), ("e", &e)]);
+                 return false;
+             }
+         }
+         true
+     }
+ 
++    /// One download for the files a job makes.
++    pub(crate) fn downloads(&self) -> crate::workflows::downloads::Downloads {
++        crate::workflows::downloads::Downloads::new(self.host.clone(), self.host_save.is_some())
++    }
++
+     /// Whether every name in `named` is a plain file name ([`is_plain_file_name`]); otherwise the
+     /// user is told which one is not.
+     fn plain_file_names(&mut self, named: &[(String, Arc<Vec<u8>>)]) -> bool {
+@@ -681,6 +815,7 @@ impl PdfCraftApp {
+                 return;
+             }
+         };
++        let digits = digits_of(parts.last().map_or(0, |p| p.1));
+         let safe = |t: &str| t.chars().map(|c| if c.is_alphanumeric() || " -_.,()".contains(c) { c } else { '_' }).collect::<String>();
+         let mut used = std::collections::HashSet::new();
+         let named: Vec<(String, Arc<Vec<u8>>)> = parts
+@@ -690,8 +825,8 @@ impl PdfCraftApp {
+                 let title = titles.iter().find(|(p, _)| *p + 1 == a).map(|(_, t)| safe(t));
+                 let name = match title {
+                     Some(t) => format!("{stem} - {t}.pdf"),
+-                    None if a == b => format!("{stem} (page {a}).pdf"),
+-                    None => format!("{stem} (pages {a}-{b}).pdf"),
++                    None if a == b => format!("{stem} (page {a:0digits$}).pdf"),
++                    None => format!("{stem} (pages {a:0digits$}-{b:0digits$}).pdf"),
+                 };
+                 // Equal titles (or titles that sanitize alike) get (2), (3), ... so no part overwrites another; compared case-insensitively.
+                 let mut unique = name.clone();
+@@ -712,17 +847,22 @@ impl PdfCraftApp {
+         let stem =
+             self.session.get(id).map(|d| std::path::Path::new(&d.name).file_stem().map(|s| s.to_string_lossy().into_owned()).unwrap_or_default());
+         match self.session.summarize_comments(id, self.summary_sort) {
+-            Ok(bytes) => self.open_created(&format!("Summary of comments on {}.pdf", stem.unwrap_or_default()), bytes, "Created a comment summary"),
++            Ok(bytes) => {
++                self.open_created(&format!("Summary of comments on {}.pdf", stem.unwrap_or_default()), bytes, "Created a comment summary");
++            }
+             Err(e) => self.notify_fmt("Couldn't summarize comments: {e}", &[("e", &e.to_string())]),
+         }
+     }
+ 
+     /// Open `bytes` as a new unsaved document named `name` and say `message`.
+-    pub(crate) fn open_created(&mut self, name: &str, bytes: Arc<Vec<u8>>, message: &str) {
+-        match self.open_new_document(name, bytes) {
++    /// Whether it opened.
++    pub(crate) fn open_created(&mut self, name: &str, bytes: Arc<Vec<u8>>, message: &str) -> bool {
++        let opened = self.open_new_document(name, bytes);
++        match &opened {
+             Ok(()) => self.notify_tr(message),
+-            Err(e) => self.notify_fmt("Couldn't open the result: {e}", &[("e", &e)]),
++            Err(e) => self.notify_fmt("Couldn't open the result: {e}", &[("e", e)]),
+         }
++        opened.is_ok()
+     }
+ 
+     /// The fonts installed on this machine, scanned off the UI thread: `None` while the scan
+@@ -753,6 +893,15 @@ impl PdfCraftApp {
+     }
+ }
+ 
++/// What a download says once it started.
++const DOWNLOAD_STARTED: &str = "Download started: {name}";
++
++/// How many digits page numbers in file names take, so the files of a document with `count` pages
++/// sort as its pages do.
++pub(crate) fn digits_of(count: usize) -> usize {
++    count.max(1).ilog10() as usize + 1
++}
++
+ pub(crate) fn strip_pdf(name: &str) -> &str {
+     name.strip_suffix(".pdf").or_else(|| name.strip_suffix(".PDF")).unwrap_or(name)
+ }
+@@ -830,7 +979,7 @@ impl PdfCraftApp {
+         self.pick_file(request, None, move |app, _, picked| {
+             let Some(path) = picked.first_path() else { return };
+             match app.host.files().write(&path, &bytes, WriteIntent::SaveAs) {
+-                Ok(_) => app.notify_fmt("Exported to {path}", &[("path", &path.display().to_string())]),
++                Ok(_) => app.notify_written("Exported to {path}", &path.display().to_string()),
+                 Err(e) => app.notify_fmt("Couldn't write {name}: {e}", &[("name", &path.display().to_string()), ("e", &e.to_string())]),
+             }
+         });
+@@ -861,6 +1010,7 @@ impl PdfCraftApp {
+         self.pick_file(request, None, move |app, _, picked| {
+             let Some(path) = picked.first_path() else { return };
+             match app.host.files().write(&path, csv.as_bytes(), WriteIntent::SaveAs) {
++                Ok(_) if app.saves_download() => app.notify_written("", &path.display().to_string()),
+                 Ok(_) if count == 1 => app.notify_fmt("Merged 1 file into {path}", &[("path", &path.display().to_string())]),
+                 Ok(_) => app.notify_fmt("Merged {n} files into {path}", &[("n", &count.to_string()), ("path", &path.display().to_string())]),
+                 Err(e) => app.notify_fmt("Couldn't write {name}: {e}", &[("name", &path.display().to_string()), ("e", &e.to_string())]),
+@@ -909,7 +1059,7 @@ impl PdfCraftApp {
+             let format = pdfcraft_engine::DataFormat::from_extension(&ext).unwrap_or(pdfcraft_engine::DataFormat::Xfdf);
+             match app.session.export_data(id, format, comments, fields) {
+                 Ok(bytes) => match app.host.files().write(&path, &bytes, WriteIntent::SaveAs) {
+-                    Ok(_) => app.notify_fmt("Exported to {path}", &[("path", &path.display().to_string())]),
++                    Ok(_) => app.notify_written("Exported to {path}", &path.display().to_string()),
+                     Err(e) => app.notify_fmt("Couldn't write {name}: {e}", &[("name", &path.display().to_string()), ("e", &e.to_string())]),
+                 },
+                 Err(e) => app.notify_error(e),

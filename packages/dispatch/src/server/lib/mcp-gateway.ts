@@ -1245,7 +1245,32 @@ export async function listGrantedDispatchMcpAppsWithStatus(): Promise<{
 export async function listGrantedDispatchMcpApps(): Promise<
   DispatchMcpAccessibleApp[]
 > {
-  return (await listGrantedDispatchMcpAppsWithStatus()).apps;
+  const { apps, degradedSources } =
+    await listGrantedDispatchMcpAppsWithStatus();
+  assertWorkspaceMountsAvailable(degradedSources);
+  return apps;
+}
+
+export function assertWorkspaceMountsAvailable(
+  degradedSources: DispatchMcpDegradedSource[],
+  unavailableMessage = "Workspace app access is temporarily unavailable.",
+): void {
+  const unavailable = degradedSources.find(
+    (source) =>
+      source.source === "workspace-mounts" && source.status === "unavailable",
+  );
+  if (unavailable?.errorCode === "workspace_app_access_record_failed") {
+    fail("Workspace app access records require administrator attention.", {
+      statusCode: 500,
+      errorCode: unavailable.errorCode,
+    });
+  }
+  if (unavailable) {
+    fail(unavailableMessage, {
+      statusCode: 503,
+      errorCode: "workspace_app_access_unavailable",
+    });
+  }
 }
 
 export async function listGrantedDispatchMcpAppOrigins(): Promise<string[]> {
@@ -1258,7 +1283,7 @@ export async function resolveGrantedDispatchMcpApp(
 ): Promise<DispatchMcpAccessibleApp> {
   const target = normalizeAppId(app);
   if (!target) throw new Error("app is required");
-  const { apps } = await listDispatchMcpApps();
+  const { apps, degradedSources } = await listDispatchMcpApps();
   const candidates = matchDispatchAppCandidates(apps, target);
   if (candidates.length > 1) {
     throw new Error(
@@ -1277,9 +1302,9 @@ export async function resolveGrantedDispatchMcpApp(
     );
   }
   if (match.mountedPathUnavailable) {
-    throw new Error(
-      `Dispatch MCP app "${match.id}" is unavailable until its Workspace mount resolves. Try again shortly.`,
-    );
+    const message = `Dispatch MCP app "${match.id}" is unavailable until its Workspace mount resolves. Try again shortly.`;
+    assertWorkspaceMountsAvailable(degradedSources, message);
+    throw new Error(message);
   }
   if (!safeAppOrigin(match)) {
     throw new Error(
@@ -3039,6 +3064,17 @@ async function createEmbedSessionForResolvedApp(input: {
         status: targetMcpErrorStatus(error),
         category: isRetryableTargetMcpError(error) ? "transient" : "permanent",
       });
+      if (
+        mcpToolCallWasNotSent(error) &&
+        error instanceof Error &&
+        error.message ===
+          'MCP server "target" does not expose tool "create_embed_session"'
+      ) {
+        throw new NoWriteError(
+          `App "${targetDetails.app}" does not offer embed sessions to Dispatch (${error.message}).`,
+          { errorCode: "embed_session_tool_unavailable", statusCode: 424 },
+        );
+      }
       throw error;
     }
   }

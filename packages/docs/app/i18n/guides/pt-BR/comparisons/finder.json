@@ -1,0 +1,632 @@
+{
+  "units": {
+    "alt:finder:lead": {
+      "h": "b40ae3195ba9",
+      "t": "Alternar entre pastas no Finder significa trocar de aba ou alinhar duas janelas. **Um gerenciador de arquivos com painel duplo pode agilizar isso sem abrir mão da integração do Finder com o Mac?**"
+    },
+    "alt:finder:overview": {
+      "h": "3de42817d03a",
+      "t": "O Finder, o RustyFiles e o muCommander funcionam com suas pastas existentes. **O RustyFiles e o muCommander também permitem navegar em um ZIP como uma pasta** sem descompactá-lo antes."
+    },
+    "alt:finder:orig.intro": {
+      "h": "0ab7f89e321b",
+      "t": "O Finder vem em todos os Macs e se conecta diretamente ao **iCloud, AirDrop, Quick Look e Pastas Inteligentes**."
+    },
+    "alt:finder:orig.good": {
+      "h": "cb4f175de6ed",
+      "t": "**O Finder vem com seu Mac.** O guia da Apple mostra como visualizar um arquivo, salvar uma pesquisa como Pasta inteligente ou enviar um arquivo pelo AirDrop."
+    },
+    "alt:finder:orig.bad": {
+      "h": "3693dffc32dd",
+      "t": "**O Finder tem abas, mas não visão dividida.** Para ver duas pastas sem relação lado a lado, alinhe duas janelas. Clicar duas vezes em um ZIP o descompacta."
+    },
+    "alt:finder:orig.rev.intro": {
+      "h": "279da0fc6f0c",
+      "t": "**O Finder ainda é o gerenciador de arquivos mais integrado ao Mac**, mas organizar arquivos entre duas pastas exige lidar com várias janelas."
+    },
+    "alt:finder:orig.rev.good[0]": {
+      "h": "a511f86027b5",
+      "t": "**Você pode visualizar sem abrir.** Selecione qualquer arquivo e pressione Espaço para visualizá-lo com o Quick Look."
+    },
+    "alt:finder:orig.rev.good[1]": {
+      "h": "43f7d24bcef6",
+      "t": "**O RustyFiles mostra as etiquetas de cor do seu Finder.** Você pode alternar entre os dois aplicativos sem etiquetar os mesmos arquivos duas vezes."
+    },
+    "alt:finder:orig.rev.bad[0]": {
+      "h": "ecc32808f455",
+      "t": "**A pesquisa pode sair da sua pasta.** Uma pessoa procurando um arquivo pelo nome recebeu correspondências de e-mails sem relação."
+    },
+    "alt:finder:orig.rev.bad[1]": {
+      "h": "01b7eb678ff2",
+      "t": "**Coisas simples se escondem.** Um usuário de Mac ainda espera clicar com o botão direito em uma pasta e criar uma nova dentro dela."
+    },
+    "alt:finder:orig.rev.bad[2]": {
+      "h": "9366be703dd1",
+      "t": "**Mover coisas significa equilibrar.** Ver duas pastas lado a lado exige duas janelas, e você as alinha sozinho."
+    },
+    "alt:finder:orig.rev.q[0].text": {
+      "h": "5efe9c87736b",
+      "t": "Por outro lado, o Finder tem colunas Miller, que para mim é a melhor maneira de gerenciar e explorar arquivos."
+    },
+    "alt:finder:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:finder:orig.rev.q[1].text": {
+      "h": "a39dda8a1711",
+      "t": "Sempre que preciso organizar muitos arquivos no Linux ou Windows, tenho uma experiência melhor exportando um compartilhamento SMB e organizando em um Mac."
+    },
+    "alt:finder:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:finder:orig.rev.q[2].text": {
+      "h": "f39de896d502",
+      "t": "Até o dia em que eu puder clicar com o botão direito em uma pasta e criar uma pasta dentro dessa pasta, considerarei o Finder inferior ao explorador do Windows 98."
+    },
+    "alt:finder:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:finder:orig.rev.qa[0].q": {
+      "h": "237337c7fbbf",
+      "t": "Quão bom é o Finder para organizar um grande lote de fotos?"
+    },
+    "alt:finder:orig.rev.qa[0].a": {
+      "h": "026895136256",
+      "t": "**Capaz, depois que você sabe onde estão suas ferramentas.** Selecione as fotos, escolha Renomear e depois Substituir texto para mudar a parte do nome que elas compartilham. Uma pesquisa que você repete pode ser salva como Pasta inteligente e editada depois."
+    },
+    "alt:finder:orig.rev.qa[0].sources[0]": {
+      "h": "878a87fbafac",
+      "t": "Apple sobre renomear arquivos"
+    },
+    "alt:finder:orig.rev.qa[0].sources[1]": {
+      "h": "9743846a1ed2",
+      "t": "Apple sobre Pastas inteligentes"
+    },
+    "alt:finder:orig.rev.qa[1].q": {
+      "h": "bcfae0d25ce2",
+      "t": "Como o Finder lida com arquivos ZIP?"
+    },
+    "alt:finder:orig.rev.qa[1].a": {
+      "h": "bd264ea1034f",
+      "t": "**Abrir um ZIP descompacta o arquivo inteiro.** O RustyFiles e o muCommander permitem navegar dentro dele como uma pasta e copiar só o que você precisa."
+    },
+    "alt:finder:orig.rev.qa[1].sources[0]": {
+      "h": "108e2378f002",
+      "t": "Apple sobre abrir arquivos ZIP"
+    },
+    "alt:finder:app:rustyfiles.intro": {
+      "h": "5784d4e77d06",
+      "t": "RustyFiles é um gerenciador de arquivos gratuito e de código aberto com **duas pastas em uma janela, navegação em ZIPs e renomeação em lote**."
+    },
+    "alt:finder:app:rustyfiles.good": {
+      "h": "6c65d5ff935a",
+      "t": "**Trabalhos que exigem duas janelas do Finder exigem uma aqui.** As duas pastas ficam lado a lado, e você pode navegar em um ZIP sem descompactá-lo. Renomear um lote mostra todos os novos nomes antes de qualquer mudança. Ele reconhece as etiquetas coloridas que você já usa no Finder."
+    },
+    "alt:finder:app:rustyfiles.bad": {
+      "h": "5fdf7b8e9101",
+      "t": "**O RustyFiles pode deixar arquivos vinculados fora de um ZIP sem aviso.** Um relatório de bug aberto diz que descompactar faz o mesmo e lista outras ações que pulam um arquivo em silêncio."
+    },
+    "alt:finder:app:rustyfiles.slides[0].alt": {
+      "h": "0f3067becb57",
+      "t": "RustyFiles, uma pasta de fotografias ao lado de todo o projeto"
+    },
+    "alt:finder:app:rustyfiles.slides[1].alt": {
+      "h": "e19e59934759",
+      "t": "RustyFiles, olhando dentro de um ZIP sem descompactá-lo"
+    },
+    "alt:finder:app:rustyfiles.slides[2].alt": {
+      "h": "7a7fb652d280",
+      "t": "Navegação no RustyFiles 1.3.3 dentro de um arquivo FieldKit.zip fictício, sem extraí-lo. A gravação está acelerada."
+    },
+    "alt:finder:app:rustyfiles.slides[2].clip.alt": {
+      "h": "7a7fb652d280",
+      "t": "Navegação no RustyFiles 1.3.3 dentro de um arquivo FieldKit.zip fictício, sem extraí-lo. A gravação está acelerada."
+    },
+    "alt:finder:app:rustyfiles.slides[3].alt": {
+      "h": "7dd16a640e21",
+      "t": "RustyFiles, conferindo os novos nomes antes de alterá-los"
+    },
+    "alt:finder:app:rustyfiles.slides[4].alt": {
+      "h": "8d53c2209c61",
+      "t": "RustyFiles, mostrando o que ocupa mais espaço em uma pasta"
+    },
+    "alt:finder:app:rustyfiles.slides[5].alt": {
+      "h": "1c4e2a0bb076",
+      "t": "RustyFiles mostrando fotos da NASA como miniaturas"
+    },
+    "alt:finder:app:rustyfiles.rev.intro": {
+      "h": "1a9e86bac3f8",
+      "t": "**RustyFiles é a melhor opção para organizar e renomear muitos arquivos**, mas o app para Mac ainda está em versão beta, então confira o que ele copia."
+    },
+    "alt:finder:app:rustyfiles.rev.good[0]": {
+      "h": "f61af9480c33",
+      "t": "**Você pode navegar em um ZIP antes de descompactá-lo.** Clique duas vezes no arquivo para ver o que há dentro. O código-fonte do RustyFiles também mostra como ele copia um único arquivo para fora."
+    },
+    "alt:finder:app:rustyfiles.rev.good[1]": {
+      "h": "4bd18711f2a9",
+      "t": "**Você vê todos os novos nomes antes de renomear um lote.** Se você mudar de ideia depois, um desfazer restaura todos os nomes originais."
+    },
+    "alt:finder:app:rustyfiles.rev.good[2]": {
+      "h": "a8a2f552bf8f",
+      "t": "**Ele mostra para onde seu espaço foi.** As maiores pastas vêm primeiro, e você pode continuar abrindo-as até encontrar o culpado."
+    },
+    "alt:finder:app:rustyfiles.rev.bad[0]": {
+      "h": "fa93b92a09cd",
+      "t": "**O RustyFiles pode deixar arquivos vinculados fora de um ZIP sem aviso.** Esses vínculos apontam para outros arquivos ou pastas. Sem eles, um aplicativo ou um projeto de código pode parar de funcionar."
+    },
+    "alt:finder:app:rustyfiles.rev.bad[1]": {
+      "h": "acf98888178c",
+      "t": "**Um usuário do Windows 11 relatou que arrastar às vezes falha ao começar.** Arrastar entre painéis funcionou para nós. O menu também permite copiar arquivos para o outro painel."
+    },
+    "alt:finder:app:rustyfiles.rev.bad[2]": {
+      "h": "6af4e50ac137",
+      "t": "**Return faz outra coisa.** A lista de atalhos de teclado para Mac do RustyFiles lista Return para abrir um arquivo. No Finder ela inicia uma renomeação."
+    },
+    "alt:finder:app:rustyfiles.rev.q[0].text": {
+      "h": "ecd655053235",
+      "t": "Abri uma das minhas pastas de fotos e as miniaturas apareceram quase instantaneamente enquanto eu rolava pela grande coleção."
+    },
+    "alt:finder:app:rustyfiles.rev.q[0].source": {
+      "h": "17effa2bb5f2",
+      "t": "How-To Geek, 2026, no Windows"
+    },
+    "alt:finder:app:rustyfiles.rev.q[1].text": {
+      "h": "b925fa0c106a",
+      "t": "Iniciar uma operação de arrastar em arquivos ou pastas falha intermitentemente."
+    },
+    "alt:finder:app:rustyfiles.rev.q[1].source": {
+      "h": "54f75c55f31e",
+      "t": "GitHub, 2026, no Windows 11"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].q": {
+      "h": "8620bfcc1fb0",
+      "t": "Quão bem o RustyFiles se encaixa ao lado do Finder?"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].a": {
+      "h": "225fa3c7fb29",
+      "t": "**Bem, como uma segunda janela em vez de um substituto.** Ele roda ao lado do Finder no macOS 26 ou posterior, e seu código-fonte mostra que ele pode abrir suas Pastas inteligentes existentes."
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].sources[0]": {
+      "h": "f53fc97e9a32",
+      "t": "RustyFiles no Mac"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[0].sources[1]": {
+      "h": "13b42cc18f37",
+      "t": "Como o RustyFiles abre Pastas inteligentes"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].q": {
+      "h": "3cfe3117934e",
+      "t": "O RustyFiles se atualiza sozinho?"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].a": {
+      "h": "2b4e9e6b1856",
+      "t": "**Não a versão do Agent-Native.** O RustyFiles diz que a versão para Mac verifica se há atualizações, mas a versão do Agent-Native desativa as verificações automáticas. Por isso, procure uma versão mais recente em Apps & Mods."
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].sources[0]": {
+      "h": "fab8f7a1b718",
+      "t": "Guia próprio do RustyFiles"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[1].sources[1]": {
+      "h": "1c93484836f6",
+      "t": "Nossas notas sobre a versão do Agent-Native"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[2].q": {
+      "h": "54839e77e816",
+      "t": "Você consegue confiar no RustyFiles com uma grande renomeação?"
+    },
+    "alt:finder:app:rustyfiles.rev.qa[2].a": {
+      "h": "9ae7a5ae44ad",
+      "t": "**Sim, esse é um dos seus pontos fortes.** Você vê todos os novos nomes antes de qualquer mudança, o código de renomeação verifica nomes duplicados antes de começar, e um desfazer recoloca todos os nomes antigos."
+    },
+    "alt:finder:app:rustyfiles.rev.qa[2].sources[0]": {
+      "h": "89736ac0c15d",
+      "t": "O código de renomeação"
+    },
+    "alt:finder:app:mucommander.intro": {
+      "h": "ebb1b3bbb108",
+      "t": "muCommander é um gerenciador de arquivos gratuito e de código aberto com dois painéis e **comparação de pastas e conexões com servidores integradas**."
+    },
+    "alt:finder:app:mucommander.slides[0].alt": {
+      "h": "ca92e5d8fdbb",
+      "t": "muCommander com uma pasta de fotografias à esquerda, três delas marcadas em vermelho, e uma pasta de entrega à direita"
+    },
+    "alt:finder:app:mucommander.slides[1].alt": {
+      "h": "4ba2d2ec0806",
+      "t": "muCommander com uma pasta de fotografias à esquerda e as três fotos dentro de Night Sky.zip à direita"
+    },
+    "alt:finder:app:mucommander.rev.intro": {
+      "h": "cd24e34157a9",
+      "t": "**muCommander é uma boa opção para quem passa o dia movendo arquivos entre pastas e servidores**, desde que consiga reaprender alguns hábitos do Finder."
+    },
+    "alt:finder:app:mucommander.rev.good[0]": {
+      "h": "3d93135f599a",
+      "t": "**Ele compara duas pastas para você.** Seus criadores dizem que a ação de comparar marca os arquivos que diferem entre os dois painéis."
+    },
+    "alt:finder:app:mucommander.rev.good[1]": {
+      "h": "27605443a50a",
+      "t": "**Ele se conecta a servidores na mesma janela.** Seu site lista FTP, SFTP, SMB e NFS ao lado das suas pastas."
+    },
+    "alt:finder:app:mucommander.rev.good[2]": {
+      "h": "a25098ed82aa",
+      "t": "**Você pode navegar em um ZIP antes de descompactá-lo.** O muCommander abre um ZIP como uma pasta, e também pode criar um ZIP a partir dos arquivos que você marca."
+    },
+    "alt:finder:app:mucommander.rev.bad[0]": {
+      "h": "84d03aed08be",
+      "t": "**Copiar de uma imagem de disco somente leitura mudou as permissões em todas as 10 pastas.** O conteúdo dos arquivos permaneceu intacto."
+    },
+    "alt:finder:app:mucommander.rev.bad[1]": {
+      "h": "0bd4999c4c25",
+      "t": "**A barra de espaço marca o arquivo em vez de mostrar uma prévia.** A lista de atalhos do muCommander atribui Espaço a marcar um arquivo e F3 ao visualizador."
+    },
+    "alt:finder:app:mucommander.rev.bad[2]": {
+      "h": "56a5b8b5ca79",
+      "t": "**De onde você copia importa.** Todas as 10 pastas perderam suas etiquetas e comentários quando copiadas da imagem de disco somente leitura. As mesmas pastas mantiveram ambos quando copiadas do armazenamento gravável."
+    },
+    "alt:finder:app:mucommander.rev.bad[3]": {
+      "h": "cc8712ab5b14",
+      "t": "**Ele tem uma árvore de pastas, não as colunas do Finder.** A árvore mostra a hierarquia de pastas ao lado da lista."
+    },
+    "alt:finder:app:mucommander.rev.qa[0].q": {
+      "h": "b614a9392a78",
+      "t": "Quanto do Finder o muCommander pode substituir?"
+    },
+    "alt:finder:app:mucommander.rev.qa[0].a": {
+      "h": "589bd156baa5",
+      "t": "**Não tudo.** Ele abre em sua própria janela ao lado do Finder, e o Finder ainda comanda o desktop. Não encontramos suporte a AirDrop nem a Pastas inteligentes na sua lista de recursos, então mantenha o Finder para isso."
+    },
+    "alt:finder:app:mucommander.rev.qa[0].sources[0]": {
+      "h": "187f75149164",
+      "t": "Site do muCommander"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].q": {
+      "h": "61539c039b6a",
+      "t": "Quais hábitos do Finder você terá de reaprender?"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].a": {
+      "h": "5c1ea4140dba",
+      "t": "**Algumas teclas, principalmente.** A barra de espaço marca um arquivo em vez de visualizá-lo, então pressione F3 para abrir o visualizador. Você ainda define tags de cor no Finder. Se copiar de uma imagem de disco somente leitura, confira as tags depois."
+    },
+    "alt:finder:app:mucommander.rev.qa[1].sources[0]": {
+      "h": "b01bfc7f038b",
+      "t": "Atalho do muCommander para Ver"
+    },
+    "alt:finder:app:mucommander.rev.qa[1].sources[1]": {
+      "h": "e2f83e9721be",
+      "t": "Como o muCommander copia etiquetas no macOS"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].q": {
+      "h": "fdf27650b11e",
+      "t": "O que o muCommander adiciona ao Finder?"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].a": {
+      "h": "95b50b258151",
+      "t": "**No papel, comparação de pastas e conexões com servidores.** Sua ação de comparar marca os arquivos que diferem entre os dois painéis, e seu site lista conexões FTP, SFTP, SMB e NFS na mesma janela das suas pastas. Não testamos comparar pastas nem conectar a servidores no muCommander."
+    },
+    "alt:finder:app:mucommander.rev.qa[2].sources[0]": {
+      "h": "750138ed85f4",
+      "t": "A ação de comparar no código do muCommander"
+    },
+    "alt:finder:app:mucommander.rev.qa[2].sources[1]": {
+      "h": "187f75149164",
+      "t": "Site do muCommander"
+    },
+    "alt:finder:out:mucommander.action": {
+      "h": "2eafc4ead377",
+      "t": "Visite o muCommander"
+    },
+    "alt:finder:cred[0].text": {
+      "h": "5c1edfd0340e",
+      "t": "Fotos do RustyFiles: NASA. Cosmic Cliffs: NASA, ESA, CSA e STScI"
+    },
+    "orig:finder:plans": {
+      "h": "f55277071a8e",
+      "t": "O Finder vem em todo Mac. Você não precisa comprar nada."
+    },
+    "orig:finder:guideLink": {
+      "h": "996c61a205da",
+      "t": "Melhores alternativas ao Finder"
+    },
+    "orig:finder:win.alt": {
+      "h": "d009cc90b973",
+      "t": "Finder em visualização em galeria aberto na imagem Pine ridge de Print selections, com seu painel de informações e uma tira de três seleções abaixo"
+    },
+    "orig:finder:slides[0].alt": {
+      "h": "d009cc90b973",
+      "t": "Finder em visualização em galeria aberto na imagem Pine ridge de Print selections, com seu painel de informações e uma tira de três seleções abaixo"
+    },
+    "orig:finder:ch[0].fit": {
+      "h": "03ff28c4b748",
+      "t": "para um gerenciador de arquivos pago para Mac com dois painéis"
+    },
+    "orig:finder:perf.summary": {
+      "h": "bc52b0469833",
+      "t": "**Compactar uma pasta grande é onde o RustyFiles dispara, e o Finder é o mais rápido para descompactar.** Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando. O muCommander é mais lento para copiar e descompactar. Estes tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
+    },
+    "orig:finder:perf.scope": {
+      "h": "df8127dd4e88",
+      "t": "Cinco rodadas para Finder e RustyFiles, sete para muCommander · de 24 a 27 de dezembro de 2026"
+    },
+    "orig:finder:perf.method": {
+      "h": "651a05a484aa",
+      "t": "24 e 25 de dezembro de 2026 · Cronometramos o Finder no macOS 26.6.2 e o RustyFiles 1.3.0 em 24 de dezembro, com cinco rodadas cada, e o muCommander 1.6.2 em 25 de dezembro, com três rodadas, em Mac minis M4 com 10 núcleos e 16 GB de memória. Um script clicou nos controles. Medimos o tempo desde que o mouse foi solto até a gravação do último arquivo. Testamos o Finder e o RustyFiles em um Mac mini e o muCommander em outro do mesmo modelo, em dias consecutivos, todos com macOS 26.6.2. Quando repetimos o teste do Finder em um segundo Mac do mesmo modelo, ele foi de 5 a 9% mais rápido em todas as tarefas. A nota do Finder ficou perto do limite: sem a rodada 2 ou a rodada 4, receberia D em vez de C, e as pontuações sem rodadas individuais variam de 49.1 a 54.5. As notas dos outros dois continuariam iguais mesmo com uma diferença de 20% nos tempos do Finder. Criamos o ZIP para descompactar com o próprio comando zip do Mac. Para o muCommander, compactamos a pasta novamente, com o mesmo conteúdo e horários diferentes. A pasta contém o código-fonte do Linux 6.12: 86,602 arquivos em 5,758 pastas, totalizando 1.48 GB. Essa pasta tem muito mais arquivos pequenos do que a maioria das pessoas transfere de uma só vez. Para copiar, arrastamos a pasta para uma segunda imagem de disco vazia e começamos a cronometrar ao soltá-la. Para compactar, começamos a cronometrar ao usar o comando Compress do Finder, Compress to ZIP do RustyFiles ou o botão Pack do muCommander. Para descompactar, começamos a cronometrar ao usar Open no Finder, Extract smartly no RustyFiles ou o botão Unpack do muCommander. A contagem terminou com a gravação do último arquivo. O tempo de configuração, navegação pelos menus e conferência dos arquivos prontos não está incluído. Nossos testes das janelas foram feitos nos três testes, mas não registramos quanto tempo levaram. Repetimos o primeiro teste de descompactação para Finder e RustyFiles porque outros programas usaram diferentes quantidades de tempo do processador. O Finder foi testado primeiro nas rodadas 1, 3 e 5. Na rodada 1, durante o teste do Finder, outros programas usaram 17.2% do Mac; durante o teste do RustyFiles, usaram 4.0%. Os cinco tempos do RustyFiles para compactar variaram de 2.6 a 5.9 segundos. Não sabemos o motivo. Nas rodadas 1 e 2, os dois apps também levaram mais tempo para descompactar do que nas rodadas seguintes. No primeiro teste de descompactação, usamos a repetição para os dois apps. Cada tempo exibido é o valor mediano das rodadas aceitas. O muCommander fez mais quatro rodadas em 27 de dezembro em um terceiro Mac mini do mesmo modelo, com a mesma pasta e os mesmos passos. Seus tempos são o valor central das sete."
+    },
+    "orig:finder:perf.limits": {
+      "h": "1558050f5249",
+      "t": "Conferimos nomes, tamanhos, conteúdos e marcas de executável. Não comparamos datas, outras permissões nem atributos estendidos. O Finder já estava em execução. O RustyFiles foi iniciado do zero em cada rodada, sem sessão iniciada, com configurações padrão e sua verificação de atualizações desativada. O tempo do Finder para descompactar inclui iniciar o Archive Utility. O RustyFiles precisa de mais uma etapa de menu para descompactar. Os menus não são contados para nenhum dos dois aplicativos."
+    },
+    "orig:finder:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "Ver todos os tempos"
+    },
+    "cmp:finder:gridIntro": {
+      "h": "24ab6d28976e",
+      "t": "Os três dão conta das tarefas comuns de copiar, mover e renomear. **RustyFiles e muCommander mostram duas pastas lado a lado e abrem ZIPs sem extraí-los**, enquanto o Finder continua sendo a melhor opção para integração com iCloud, AirDrop e o restante do Mac."
+    },
+    "cmp:finder:takeaway": {
+      "h": "a48aeda53ecd",
+      "t": "**Fique no Finder** se ele faz o que você precisa, você vive no iCloud, ou seu Mac roda qualquer versão anterior ao macOS 26.\n\n**Adicione o RustyFiles junto ao Finder** se você organiza fotos, entrega projetos ou costuma trabalhar entre duas pastas. O app dele para Mac ainda está em beta, e os ZIPs dele podem perder arquivos vinculados e marcas de executável.\n\n**Adicione o muCommander** se você move arquivos entre pastas o dia todo, compara pastas ou se conecta a servidores. Ele não está em Apps & Mods.\n\nOlhe o ForkLift se você quer dois painéis de um app para Mac mais consolidado e não se importa em pagar. Ele não está em Apps & Mods e nós ainda não demos nota a ele."
+    },
+    "cmp:finder:method": {
+      "h": "e25eecce9287",
+      "t": "Última atualização em dezembro de 2026. Usamos o guia e as páginas de suporte da Apple para os recursos do Finder. Também experimentamos quatro coisas nós mesmos no Finder 26.3 no macOS 26.3.1. Ativamos Calcular todos os tamanhos e ordenamos pastas por tamanho, e abrimos pastas aninhadas em colunas. Também demos a um arquivo uma etiqueta verde. A etiqueta Verde na barra lateral não mostrou nada no início, e listou o arquivo depois que o copiamos para a área de trabalho. Na área de trabalho, visualizamos um arquivo e o movemos para uma nova pasta, mas não rearranjamos ícones. Em 24 de dezembro de 2026, no Finder 27.3, movemos um arquivo para o Lixo e encontramos outro pelo seu nome e por uma palavra contida nele. Também digitamos o endereço de um servidor em Conectar ao Servidor, mas não conectamos. Os comentários sobre a visualização em colunas vêm de usuários de Mac. As respostas do RustyFiles vêm de sua documentação, código público e relatórios de bugs abertos, e do uso da versão 1.3.3 em um Mac. O Agent-Native instala a 1.3.0. Verificamos seu código e documentação para os recursos da tabela. O RustyFiles 1.3.3 pula arquivos vinculados quando cria um ZIP, como seu código público mostra. A versão Agent-Native, 1.3.0, tem o mesmo código. O relatório de bug aberto sobre ZIPs e arquivos pulados é o problema 4021 na página do RustyFiles no GitHub. Uma nota precisa de pelo menos 3 relatórios no total, e relatórios de bugs não contam. Os relatórios incluem versões mais antigas. A imagem do Finder vem de um teste anterior de cópia de pastas no Finder 26.4. As fotografias nas imagens do RustyFiles são da NASA. Para o muCommander, lemos seu site e o código-fonte da versão 1.6.2. Abrimos a versão 1.6.2 em 24 de dezembro de 2026, apenas para tirar suas duas imagens. Nelas, marcamos arquivos e abrimos um ZIP. Algumas das datas em suas listas de arquivos são inventadas.\n\nCompatibilidade. Copiamos as mesmas 10 pastas de uma imagem de disco somente leitura e comparamos cada cópia com a do Finder. O RustyFiles correspondeu em todas as 10. O muCommander concluiu todas as 10 cópias e preservou o conteúdo dos arquivos, nomes, pastas, destinos de links, aliases do Finder e pacotes de apps. Nenhum correspondeu ao Finder em todas as verificações. Cada um perdeu uma etiqueta e um comentário, mudou permissões de arquivo e mudou a data de modificação do link simbólico.\n\nEm uma verificação separada a partir de armazenamento gravável, o muCommander manteve todas as 10 etiquetas e comentários. A data de modificação do link mudou nas 10 pastas e as permissões do documento principal mudaram em 8. Essa verificação não afetou a nota.\n\nTambém copiamos e compactamos quatro arquivos pequenos com cada app, e descompactamos um ZIP deles feito com o próprio comando zip do macOS. O RustyFiles perdeu um link e a marca que torna um arquivo executável, tanto ao criar um ZIP quanto ao descompactar um. Ao descompactar, também renomeou aux.c para aux_.c. O Finder manteve tudo. Ao copiar, os dois apps mantiveram tudo. É por isso que removemos links, marcas de executável e três arquivos da pasta de teste, para os dois apps. Com a pasta original, o RustyFiles teria reprovado em nossa verificação. Essa verificação separada não contou para as notas de velocidade.\n\nAs janelas de teste do Finder estavam em visualização em lista, as do RustyFiles em sua própria visualização padrão. O Finder mostra brevemente uma pequena janela própria quando abre um arquivo. Achamos que é o efeito de abertura. Isso não pode mudar um tempo. Os dois ZIPs diferem um pouco de tamanho: 300.1 MB do Finder e 296.7 MB do RustyFiles. Desativamos as atualizações automáticas nas configurações do próprio Mac, mas um programa de gerenciamento no Mac mantém verificações e downloads de atualização ativados. O registro do macOS não mostra nenhuma verificação ou download de atualização durante as rodadas cronometradas.\n\nEste é um segundo teste, completamente novo. O primeiro parou em 24 de dezembro depois de duas rodadas completas e não tem nota. Nosso script descartou sua terceira rodada três vezes e então parou por sua própria regra: duas vezes porque a janela de progresso do Finder tinha uma largura que a rodada de prática não tinha mostrado, e uma vez porque a quantidade de outro trabalho no Mac diferiu demais entre os dois apps. Ninguém leu os tempos do primeiro teste, e não usamos nada dele.\n\nAntes do segundo teste, mudamos dois limites, iguais para os dois apps. Uma janela de progresso agora pode ter qualquer largura até 600 por 220 pontos. E o DesktopServicesHelper, o programa que o macOS usa para copiar arquivos para o Finder, não conta mais como outro trabalho. Nossas regras sempre o contaram como trabalho próprio do Finder, mas nosso script o procurava em um caminho errado. Foi nosso erro.\n\nEncontramos isso em uma rodada de prática sem tempo. Ali o auxiliar usou 12.2% de todo o Mac durante a cópia do Finder e quase nada antes e depois. Mesmo com o auxiliar contado, a diferença entre os dois apps nessa cópia foi de 6.7 pontos, abaixo do nosso limite de 10. Nas rodadas cronometradas, o auxiliar usou de 12.6 a 16.0% durante as cópias do Finder.\n\nDuas verificações são mais rigorosas do que no primeiro teste. Se o macOS corrigir seu relógio durante um trabalho, todas as leituras de relógio em torno do fim precisam concordar dentro de 10 milissegundos. E antes da verificação de estabilidade, precisam haver dez minutos seguidos sem atividade de atualização da Apple. As duas só podem parar um teste, nunca salvar um.\n\nAntes do primeiro teste, vários inícios de prática pararam antes que qualquer rodada fosse cronometrada, incluindo uma vez quando o macOS estava ocupado com atividade de atualização da Apple, que nossa verificação de estabilidade trata como uma parada. Esses inícios não produziram tempos."
+    },
+    "cmp:finder:row:copy-move-delete.note": {
+      "h": "4d47e47b7a8c",
+      "t": "Os três copiam, movem, renomeiam e apagam arquivos, e arquivos apagados vão para a Lixeira. No muCommander você faz isso entre seus dois painéis."
+    },
+    "cmp:finder:row:search-files.note": {
+      "h": "229acfeaedfe",
+      "t": "O Finder encontra arquivos por nome e por palavras dentro deles. O RustyFiles pesquisa nomes de arquivo, não as palavras dentro dos arquivos. O muCommander pesquisa por nome e pode procurar palavras dentro de arquivos."
+    },
+    "cmp:finder:row:columns.note": {
+      "h": "00acd5920fc6",
+      "t": "muCommander: Ele tem uma árvore de pastas, mas não colunas do Finder."
+    },
+    "cmp:finder:row:preview-with-the-space-bar.note": {
+      "h": "8571c7e709ad",
+      "t": "muCommander: Espaço marca o arquivo em vez disso. F3 abre seu visualizador."
+    },
+    "cmp:finder:row:folder-tabs.note": {
+      "h": "eb3c54d97eb4",
+      "t": "muCommander: Ele tem várias abas."
+    },
+    "cmp:finder:row:make-and-open-zip-files.note": {
+      "h": "ff9449ae36bf",
+      "t": "RustyFiles: Ele deixa arquivos vinculados fora dos ZIPs que cria. muCommander: Ele cria um ZIP a partir dos arquivos que você marca."
+    },
+    "cmp:finder:row:color-tags.note": {
+      "h": "6b47fe4678b1",
+      "t": "O RustyFiles mostra as tags de cor do Finder. O muCommander manteve essas tags ao copiar de um armazenamento gravável, mas as perdeu ao copiar da nossa imagem de disco somente leitura."
+    },
+    "cmp:finder:row:rename-many-files-at-once.note": {
+      "h": "d5443ccd4dbd",
+      "t": "RustyFiles: Ele avisa você sobre conflitos. muCommander: Sua caixa de renomeação em lote renomeia os arquivos que você seleciona."
+    },
+    "cmp:finder:row:airdrop.note": {
+      "h": "6eecb3762933",
+      "t": "RustyFiles: A versão do Agent-Native tem o compartilhamento por proximidade desligado. O download próprio para Mac do criador tem AirDrop. O README de lançamento do muCommander não lista AirDrop."
+    },
+    "cmp:finder:row:two-folders-side-by-side-in-one-window.note": {
+      "h": "e27b7498c811",
+      "t": "muCommander: Duas pastas ficam lado a lado em seus dois painéis."
+    },
+    "cmp:finder:row:smart-folders.note": {
+      "h": "139821171600",
+      "t": "RustyFiles: Ele abre Pastas inteligentes que você cria no Finder. muCommander: Não encontramos suporte a Pastas inteligentes em sua lista de recursos."
+    },
+    "cmp:finder:row:connect-to-a-server.note": {
+      "h": "641dbb1d1932",
+      "t": "No Finder, Conectar ao servidor no menu Ir aceita o endereço de um servidor, sem conexão feita para este guia. O sim do RustyFiles vem de sua documentação, também não testado aqui. Os criadores do muCommander dizem que ele se conecta a servidores FTP, SFTP, SMB e NFS."
+    },
+    "cmp:finder:row:look-inside-a-zip-without-unpacking-it.note": {
+      "h": "1485b30a1071",
+      "t": "muCommander: Um ZIP abre como uma pasta."
+    },
+    "cmp:finder:row:run-the-desktop-and-its-icons.note": {
+      "h": "b27ca661bb0a",
+      "t": "RustyFiles: Só sua versão para Windows pode. muCommander: Não encontramos um jeito de rodar o desktop do Mac ou organizar seus ícones em seu código de desktop; esse código cobre a lixeira, avisos, distintivos e atalhos."
+    },
+    "cmp:finder:row:see-whats-filling-your-disk.note": {
+      "h": "d59c73a8e3de",
+      "t": "Finder: Ele pode mostrar tamanhos de pastas e ordenar por eles depois que você ativa Calcular todos os tamanhos. muCommander: Ele soma o tamanho de uma pasta quando você pede."
+    },
+    "cmp:finder:row:compare-two-folders.note": {
+      "h": "5795a0f65ecd",
+      "t": "O RustyFiles precisa do mod Compare folders para isso. muCommander: Comparar as duas pastas está incluído."
+    },
+    "cmp:finder:fb[0].love": {
+      "h": "c57d8ad18455",
+      "t": "**Colunas, e um app que se comporta como o resto do Mac.**"
+    },
+    "cmp:finder:fb[0].miss": {
+      "h": "6f62eb30a095",
+      "t": "**Uma pesquisa em que possam confiar, e coisas simples mantidas simples.**"
+    },
+    "cmp:finder:fb[0].q[0].text": {
+      "h": "feade28551fa",
+      "t": "O Finder tem colunas Miller, que para mim é a melhor maneira de gerenciar e explorar arquivos."
+    },
+    "cmp:finder:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:finder:fb[0].q[1].text": {
+      "h": "902219343da7",
+      "t": "é consistente e funciona como o macOS funciona"
+    },
+    "cmp:finder:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:finder:fb[0].q[2].text": {
+      "h": "5e60e5929e3c",
+      "t": "A pesquisa no Finder é uma porcaria"
+    },
+    "cmp:finder:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:finder:fb[0].q[3].text": {
+      "h": "f39de896d502",
+      "t": "Até o dia em que eu puder clicar com o botão direito em uma pasta e criar uma pasta dentro dessa pasta, considerarei o Finder inferior ao explorador do Windows 98."
+    },
+    "cmp:finder:fb[0].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:finder:fb[1].q[0].text": {
+      "h": "ecd655053235",
+      "t": "Abri uma das minhas pastas de fotos e as miniaturas apareceram quase instantaneamente enquanto eu rolava pela grande coleção."
+    },
+    "cmp:finder:fb[1].q[0].source": {
+      "h": "17effa2bb5f2",
+      "t": "How-To Geek, 2026, no Windows"
+    },
+    "cmp:finder:fb[1].q[1].text": {
+      "h": "b925fa0c106a",
+      "t": "Iniciar uma operação de arrastar em arquivos ou pastas falha intermitentemente."
+    },
+    "cmp:finder:fb[1].q[1].source": {
+      "h": "54f75c55f31e",
+      "t": "GitHub, 2026, no Windows 11"
+    },
+    "cmp:finder:trial.summary": {
+      "h": "bc52b0469833",
+      "t": "**Compactar uma pasta grande é onde o RustyFiles dispara, e o Finder é o mais rápido para descompactar.** Use outra ferramenta se o ZIP precisar manter arquivos vinculados ou programas funcionando. O muCommander é mais lento para copiar e descompactar. Estes tempos são para uma pasta muito grande, então pastas menores parecerão mais próximas."
+    },
+    "cmp:finder:trial.method": {
+      "h": "5ca6c1ab9c6d",
+      "t": "24 e 25 de dezembro de 2026 · Cronometramos o Finder no macOS 26.6.2 e o RustyFiles 1.3.0 em 24 de dezembro, cinco rodadas cada um, e o muCommander 1.6.2 em 25 de dezembro, três rodadas, em Mac minis M4 com 10 núcleos e 16 GB de memória. Um script clicou nos controles. Medimos da soltura do mouse até o último arquivo escrito. Testamos o Finder e o RustyFiles em um Mac mini e o muCommander em outro do mesmo modelo, em dias consecutivos, todos com macOS 26.6.2. Quando repetimos o teste do Finder em um segundo Mac do mesmo modelo, ele foi de 5 a 9% mais rápido em todas as tarefas. A nota do Finder está perto do limite: deixar de fora a rodada 2 ou a rodada 4 a tornaria um D em vez de um C, e as pontuações sem rodadas individuais vão de 49.1 a 54.5. As outras duas notas permaneceriam as mesmas mesmo com uma diferença de 20% nos tempos do Finder. Fizemos o ZIP para descompactar com o comando zip próprio do Mac. Para o muCommander, empacotamos de novo, com o mesmo conteúdo e timestamps diferentes. A pasta é o código-fonte do Linux 6.12: 86,602 arquivos em 5,758 pastas, 1.48 GB. Esta pasta tem muito mais arquivos pequenos do que a maioria das pessoas transfere de uma vez. Para copiar, arrastamos para uma segunda imagem de disco vazia e cronometramos a partir de soltar a pasta. Para compactar, cronometramos a partir do comando Compactar do Finder, Compactar para ZIP do RustyFiles ou do botão Empacotar do muCommander. Para descompactar, cronometramos a partir de Abrir do Finder, Extrair com inteligência do RustyFiles ou do botão Desempacotar do muCommander. A cronometragem terminou na última escrita de arquivo. Preparar, mover pelos menus e conferir os arquivos concluídos não estão nos tempos. Nossas verificações de janela foram executadas nos três testes, mas não registramos quanto tempo levaram. Repetimos a primeira descompactação para Finder e RustyFiles porque outros programas usaram quantidades diferentes de tempo de processador. O Finder foi primeiro nas rodadas 1, 3 e 5. Na rodada 1, durante o turno do Finder outros programas usaram 17.2% do Mac, e durante o turno do RustyFiles, 4.0%. Os cinco tempos do RustyFiles para compactar variaram de 2.6 a 5.9 segundos. Não sabemos por quê. Nas rodadas 1 e 2, ambos os aplicativos também demoraram mais para descompactar do que nas rodadas seguintes. Para a primeira descompactação, usamos a repetição para ambos os aplicativos. Cada tempo mostrado é o do meio entre as rodadas aceitas. Conferimos nomes, tamanhos, conteúdos e marcas de executável. Não comparamos datas, outras permissões nem atributos estendidos. O Finder já estava em execução. O RustyFiles foi iniciado do zero em cada rodada, sem sessão iniciada, com configurações padrão e sua verificação de atualizações desativada. O tempo do Finder para descompactar inclui iniciar o Archive Utility. O RustyFiles precisa de mais uma etapa de menu para descompactar. Os menus não são contados para nenhum dos dois aplicativos. O muCommander fez mais quatro rodadas em 27 de dezembro em um terceiro Mac mini do mesmo modelo, com a mesma pasta e os mesmos passos. Seus tempos são o valor central das sete."
+    },
+    "cmp:finder:qa[0][0]": {
+      "h": "7e255535901b",
+      "t": "Posso confiar no RustyFiles com meus arquivos?"
+    },
+    "cmp:finder:qa[0][1]": {
+      "h": "e223b2eb4e7e",
+      "t": "O Finder tem décadas de história.\n\n**O RustyFiles pode deixar de fora arquivos vinculados e perder marcas de executável nos seus ZIPs.** Use-o para olhar, organizar e renomear; para apps e projetos de código, o Finder é mais seguro."
+    },
+    "cmp:finder:qa[0][2]": {
+      "h": "da417993d9c9",
+      "t": "Código e lançamentos do RustyFiles"
+    },
+    "cmp:finder:qa[1][0]": {
+      "h": "a997689714e0",
+      "t": "O RustyFiles é seguro?"
+    },
+    "cmp:finder:qa[1][1]": {
+      "h": "7b9184c51b62",
+      "t": "**Sim, se você baixar de uma fonte oficial.** O código-fonte é público e o app não exige uma conta. Baixe somente em Apps & Mods, rustyfiles.com ou na página do GitHub, pois os desenvolvedores alertam que rustyfiles.org distribui uma cópia com um minerador de criptomoedas oculto."
+    },
+    "cmp:finder:qa[1][2]": {
+      "h": "5b3be13b29bd",
+      "t": "O aviso do criador sobre o site imitador"
+    },
+    "cmp:finder:qa[2][0]": {
+      "h": "686fa9965278",
+      "t": "O RustyFiles vai substituir o Finder?"
+    },
+    "cmp:finder:qa[2][1]": {
+      "h": "9df822b3f80e",
+      "t": "**Não por completo.** O RustyFiles abre em uma janela própria ao lado do Finder, e por enquanto a versão dele para desktop só está disponível no Windows."
+    },
+    "cmp:finder:qa[2][2]": {
+      "h": "c91df2b7c053",
+      "t": "Documentação do RustyFiles"
+    },
+    "cmp:finder:qa[3][0]": {
+      "h": "93ef64a48deb",
+      "t": "Minhas etiquetas e pastas vão ficar iguais?"
+    },
+    "cmp:finder:qa[3][1]": {
+      "h": "0c1042bee428",
+      "t": "**O Finder e o RustyFiles mantiveram as mesmas tags nas 10 pastas.** O muCommander manteve a estrutura de pastas, mas perdeu as tags e os comentários ao copiar da nossa imagem de disco somente leitura. Manteve ambos quando repetimos o teste a partir de armazenamento gravável."
+    },
+    "cmp:finder:qa[3][2]": {
+      "h": "c91df2b7c053",
+      "t": "Documentação do RustyFiles"
+    },
+    "cmp:finder:qa[4][0]": {
+      "h": "1e864a5ff7e8",
+      "t": "Posso olhar dentro de um ZIP antes de descompactá-lo?"
+    },
+    "cmp:finder:qa[4][1]": {
+      "h": "68653ea66404",
+      "t": "**Sim, no RustyFiles e no muCommander.** Clique duas vezes no ZIP para navegar por ele como se fosse uma pasta."
+    },
+    "cmp:finder:qa[4][2]": {
+      "h": "c91df2b7c053",
+      "t": "Documentação do RustyFiles"
+    },
+    "cmp:finder:qa[5][0]": {
+      "h": "02b361b0d644",
+      "t": "Posso usar o AirDrop a partir do RustyFiles?"
+    },
+    "cmp:finder:qa[5][1]": {
+      "h": "afd51bda621a",
+      "t": "**Não na cópia de Apps & Mods**, que está com o compartilhamento por proximidade desativado. Na versão para Mac baixada diretamente do site do desenvolvedor, o AirDrop aparece em Enviar com Ferry quando você clica com o botão direito em um arquivo. Não enviamos um arquivo com ele."
+    },
+    "cmp:finder:qa[5][2]": {
+      "h": "6e36aea99143",
+      "t": "Como a versão do Agent-Native é configurada"
+    },
+    "cmp:finder:qa[6][0]": {
+      "h": "02b9f9e1b673",
+      "t": "O RustyFiles funciona em Macs antigos?"
+    },
+    "cmp:finder:qa[6][1]": {
+      "h": "8039b1feca0c",
+      "t": "**Não, ele precisa do macOS 26 ou posterior.**"
+    },
+    "cmp:finder:qa[6][2]": {
+      "h": "c91df2b7c053",
+      "t": "Documentação do RustyFiles"
+    },
+    "gr:alternatives/finder:Finder:Compatibility.s": {
+      "h": "7ca8c1f83565",
+      "t": "Os três funcionam com seus arquivos existentes. Não testamos quão bem favoritos, atalhos e configurações são transferidos."
+    },
+    "gr:alternatives/finder:Finder:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/finder:RustyFiles:Compatibility.s": {
+      "h": "7ca8c1f83565",
+      "t": "Os três funcionam com seus arquivos existentes. Não testamos quão bem favoritos, atalhos e configurações são transferidos."
+    },
+    "gr:alternatives/finder:RustyFiles:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Não testado"
+    },
+    "gr:alternatives/finder:RustyFiles:Development.s": {
+      "h": "00c370b630af",
+      "t": "O RustyFiles saiu primeiro em novembro de 2026, então ainda não tem um mês completo de lançamentos para conferir."
+    },
+    "gr:alternatives/finder:RustyFiles:Development.st": {
+      "h": "18fdd549b2ed",
+      "t": "Novo"
+    },
+    "cmp:finder:fb[1].love": {
+      "h": "e26e9db5a299",
+      "t": "**Miniaturas de fotos rápidas.** Um avaliador no Windows disse que as miniaturas apareciam quase instantaneamente ao percorrer uma pasta grande de fotos."
+    },
+    "cmp:finder:fb[1].miss": {
+      "h": "0c0724995826",
+      "t": "**Arrastar e soltar confiável.** Um usuário do Windows 11 relatou que iniciar o arraste de arquivos ou pastas falha de vez em quando."
+    },
+    "alt:finder:orig.slides[0].alt": {
+      "h": "d009cc90b973",
+      "t": "Finder em visualização em galeria aberto na imagem Pine ridge de Print selections, com seu painel de informações e uma tira de três seleções abaixo"
+    },
+    "alt:finder:orig.slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "Duas janelas do Finder lado a lado: pastas e imagens de Coast Field Guide à esquerda, e a visualização em galeria de Print selections à direita"
+    },
+    "orig:finder:slides[1].alt": {
+      "h": "ab4871343374",
+      "t": "Duas janelas do Finder lado a lado: pastas e imagens de Coast Field Guide à esquerda, e a visualização em galeria de Print selections à direita"
+    }
+  }
+}

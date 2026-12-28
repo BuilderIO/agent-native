@@ -21,7 +21,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "final-cut-pro": {
-    lead: "FilmCraft lists support for FCPXML 1.9 through 1.11 and reads connected clips into lanes. If the next editor needs to revise the cut in Final Cut Pro, keep the original library and media. We haven’t verified the return trip.",
+    lead: "FilmCraft reads and writes FCPXML 1.9 through 1.11. Connected clips appear in lanes. If the next editor needs to revise the cut in Final Cut Pro, keep the original library and media. We haven’t verified the return trip.",
     options: {
       filmcraft: {
         fit: "Cut between an interview and supporting footage.",
@@ -33,21 +33,21 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What does the next editor need?", // i18n-ignore: English editorial edition only.
         detail:
-          "A movie lets a reviewer watch the cut. To test an editable handoff, export a short scene from Final Cut as FCPXML and note the version. In FilmCraft, move a cutaway and change one caption. Check both edits back in Final Cut before handing off the project.",
+          "A movie lets a reviewer watch the cut. For an editable handoff, check whether a changed caption and a moved cutaway survive a short round trip before transferring the whole project.",
         label: "Apple’s guide to transferring projects", // i18n-ignore: English editorial edition only.
         url: "https://support.apple.com/guide/final-cut-pro/use-xml-to-transfer-projects-verdbd66ae/mac",
       },
       {
         title: "Sending a cut for review", // i18n-ignore: English editorial edition only.
         detail:
-          "If your reviewer needs an MP4, export a short scene before you switch. We could export a playable MOV in FilmCraft’s 0.21.1 web release, but MP4 export failed on the same clip.",
-        label: "FilmCraft’s MP4 export issue", // i18n-ignore: English editorial edition only.
-        url: "https://github.com/storytold/filmcraft/pull/4636",
+          "In FilmCraft for Mac, select the format first. Switching to QuickTime reset our caption choice and turned audio back on. Check both controls before exporting.",
+        label: "FilmCraft caption and export checks", // i18n-ignore: English editorial edition only.
+        url: "https://github.com/BuilderIO/agent-native/blob/main/packages/docs/scripts/store-evidence/fieldwork/media/README.md#filmcraft-0211",
       },
     ],
   },
   "apple-notes": {
-    lead: "Try Memos for a private recipe collection you search by tag on your Mac. Keep a shared shopping list in Apple Notes if you check off items on your phone. We opened a public memo while signed out of a separate Memos server. We didn’t test moving private photos into the Store app.",
+    lead: "Try Memos for a private recipe collection you search by tag on your Mac. Keep a shared shopping list in Apple Notes if you check off items on your phone. Check that photo attachments come across before moving a collection that depends on them.",
     options: {
       memos: {
         fit: "Find personal notes by tag or search.",
@@ -69,9 +69,11 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     lead: "Univer Sheets gives you a private place to run the numbers on your Mac. Keep the team’s working copy in Google Sheets when several people edit it or you need to see who changed a figure.",
     options: {
       univer: {
-        fit: "Calculate and filter a private copy of a table.",
+        fit: "Which price should you keep?",
         detail:
-          "This edition can’t import or export Excel files. To check a quote, enter quantities in column A and prices in B. Type =A2*B2 in C2 and change the quantity. You can check the new total without changing the team’s quote.",
+          "With the optional Keep latest mod enabled in Univer Sheets, paste the table below and keep the latest row per ID by Quote date. The price of 90 should appear under Latest records and 88 under Excluded rows. All four Q2 and Q3 rows still need review.",
+        example:
+          "ID\tQuote date\tPrice\nQ1\t2026-12-05\t90\nQ1\t2026-12-03\t88\nQ2\t2026-12-03\t40\nQ2\t2026-12-03\t45\nQ3\tunconfirmed\t50\nQ3\t2026-12-02\t58",
       },
     },
     notes: [
@@ -90,7 +92,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       openslide: {
         fit: "Present a live demo with speaker notes.",
         detail:
-          "Our test covered reloading a cover slide. Before a call, rehearse the live part too. Run the React demo in presentation mode, advance to pricing and check that you can see your speaker notes while the audience sees only the slide.",
+          "Rehearse the live part before the call, not just the cover slide. Run the React demo in presentation mode, advance to pricing and check that you can see your speaker notes while the audience sees only the slide.",
       },
     },
     notes: [
@@ -104,26 +106,26 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   onenote: {
-    lead: "Use NoteCraft for a temporary sketch. In our demo, refreshing the tab erased a newly titled page. Keep your meeting notes in OneNote and capture any sketch you need before refreshing or closing NoteCraft.",
+    lead: "Use OneNote for a shared notebook. NoteCraft keeps typed text and pen lines on your Mac between starts, ready to draw on again.",
     options: {
       notecraft: {
-        fit: "Sketch on a copy during a single session.",
+        fit: "Sketch beside a paragraph during a call.",
         detail:
-          "Open a copy of an unprotected OneNote section in NoteCraft. Sketch beside the meeting brief, then attach a screenshot to the original page in OneNote. Reopen that page to check the image. You can’t edit individual strokes in a screenshot.",
+          "The Agent-Native version keeps the page on your Mac, so you can draw more on it later. Take a screenshot if someone else needs to see the sketch. Draw directly in OneNote if other people need to edit it.",
       },
     },
     notes: [
       {
         title: "Will the next person see the change?", // i18n-ignore: English editorial edition only.
         detail:
-          "For a shared meeting agenda, send a link to the OneNote page. Add a picture of your sketch there so colleagues see the decision and the drawing together. Changes made in NoteCraft won’t appear in that shared notebook.",
-        label: "Microsoft’s OneNote sync checks", // i18n-ignore: English editorial edition only.
-        url: "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/fix-issues-when-you-can-t-sync-onenote",
+          "Send a page link to colleagues who already have notebook access. If someone should see just this page, send a PDF. Changes made in NoteCraft won’t appear in the shared notebook.",
+        label: "Microsoft’s notebook sharing options", // i18n-ignore: English editorial edition only.
+        url: "https://support.microsoft.com/en-us/onenote/onenote-help-and-learning/how-to-share-a-onenote-notebook",
       },
     ],
   },
   amplitude: {
-    lead: "PostHog can pair a signup funnel with session replays if you send events and recordings to PostHog Cloud. Keep your Amplitude report as a reference until you’ve checked who counts as a signup. We haven’t compared the same events in both projects.",
+    lead: "PostHog can pair a signup funnel with session replays if you send events and recordings to PostHog Cloud. Keep your Amplitude report as a reference until you’ve checked who counts as a signup in each project.",
     options: {
       posthog: {
         fit: "Compare signup steps in a PostHog Cloud project.",
@@ -142,7 +144,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "What will the events cost?", // i18n-ignore: English editorial edition only.
         detail:
-          "This Store edition requires a PostHog Cloud account. If you already pay for Amplitude, budget for the overlap while both tools collect events. PostHog charges for usage above its free allowances.",
+          "The Agent-Native version requires a PostHog Cloud account. If you already pay for Amplitude, budget for the overlap while both tools collect events. PostHog charges for usage above its free allowances.",
         label: "PostHog Cloud pricing", // i18n-ignore: English editorial edition only.
         url: "https://posthog.com/pricing",
       },
@@ -154,31 +156,31 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       drawdb: {
         fit: "Draw relationships and inspect the resulting SQL.",
         detail:
-          "A reading list can start with two tables for books and authors. A book with two authors changes the design. Add a third table linking each book to its authors, then inspect both foreign keys in the SQL. Diagrams stay in your Desktop profile.",
+          "A reading list can start with two tables for books and authors. A book with two authors changes the design. Add a third table linking each book to its authors, then inspect both foreign keys in the SQL. The Agent-Native version saves diagrams in your local profile. Export a copy before moving to another computer.",
       },
     },
     notes: [
       {
         title: "Keep the editable schema", // i18n-ignore: English editorial edition only.
         detail:
-          "In dbdiagram.io, save your DBML and generate SQL for the database you use. Compare the foreign keys in that SQL with the diagram you rebuild. An exported image is useful for review, but you can’t use it to recreate the tables directly.",
-        label: "dbdiagram.io’s DBML editor and export options", // i18n-ignore: English editorial edition only.
-        url: "https://docs.dbdiagram.io/basic-editing-experience/",
+          "Keep your DBML from dbdiagram.io. In drawDB, export a diagram backup and test importing it before removing the original. Check the table positions, notes and both foreign keys. SQL describes the database, but it won’t tell you how you arranged the canvas.",
+        label: "How drawDB stores diagrams", // i18n-ignore: English editorial edition only.
+        url: "https://www.drawdb.app/docs/",
       },
     ],
   },
   "ableton-live": {
-    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. We tested WAV export and haven’t checked whether you can delay one part while the others play.",
+    lead: "Use openDAW to mix audio and MIDI or Helio to write melodies. For live sets, openDAW can launch grouped clips together. Check whether you can delay one part while the others play before relying on grouped launches on stage.",
     options: {
       opendaw: {
         fit: "Arrange recorded takes alongside software instruments.",
         detail:
-          "Build eight bars with a recorded vocal and a sampled beat. Move the vocal entrance back one beat, then listen across the loop boundary for a clipped syllable. This tests the timing you’ll hear in a finished mix.",
+          "Export the vocal and drums from Live as separate WAV files with the same start time. Drop both together at bar one in an empty openDAW arrangement. Check the first beat against your original mix.",
       },
       helio: {
         fit: "Write melodies against a scale on an Apple silicon Mac.",
         detail:
-          "Set the scale of your song and use the highlighted notes to write a bass line under a chord progression. Keep the vocal recording in your audio editor while you work out the notes.",
+          "Import a MIDI file and select a note in the piano roll. Press Up to raise it one semitone. Press Right to move it later. At our starting zoom, one press moved it half a beat. Check the exported velocities before replacing your original.",
       },
     },
     notes: [
@@ -192,7 +194,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   audition: {
-    lead: "Audacity offers offline speech cleanup with built-in effects, but version 4.0.2 stalled while checking plug-ins in our test. Try SoundCraft if you also write music under the voice. We measured volume and timing with an eight-second WAV. We didn’t compare speech cleanup.",
+    lead: "Audacity offers offline speech cleanup with built-in effects. Version 4.0.2 stalled while checking plug-ins on our Mac, so make sure it opens and compare cleanup on your own recording before a deadline. If you’re mixing a podcast in SoundCraft, record the narration elsewhere and import the WAV.",
     options: {
       audacity: {
         fit: "Edit speech with built-in effects on an Apple silicon Mac.",
@@ -216,7 +218,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   "after-effects": {
-    lead: "Keep After Effects if you need to revise an existing .aep project. EffectCraft uses .ecproj files and excludes proprietary project formats. For new work, try EffectCraft for a title that follows a speaker or HyperFrames for charts that change with your data.",
+    lead: "For a title that follows a speaker, try EffectCraft. For a chart you update every week, try HyperFrames. If a client sends an After Effects project, open a copy in EffectCraft and compare the layers before committing to the handoff.",
     options: {
       hyperframes: {
         fit: "Build a reusable animation with HTML, CSS and JavaScript.",
@@ -233,7 +235,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       {
         title: "Does the title follow the subject?", // i18n-ignore: English editorial edition only.
         detail:
-          "EffectCraft and After Effects can both apply tracked motion to a layer. We checked a single frame in EffectCraft. To compare tracking, use the same shot in both apps and count how often you have to reposition the title after the speaker turns.",
+          "EffectCraft and After Effects can both apply tracked motion to a layer. Compare tracking on the same shot in both apps and count how often you have to reposition the title after the speaker turns.",
         label: "Adobe’s motion tracking guide", // i18n-ignore: English editorial edition only.
         url: "https://helpx.adobe.com/after-effects/desktop/animate-in-after-effects/track-motion/tracking-stabilizing-motion-cs5.html",
       },
@@ -245,7 +247,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       appflowy: {
         fit: "Organize private project notes and records on your Mac.",
         detail:
-          "Rebuild one project with two tasks. Change the due date and check where you expect to see it. If you have to correct the date in several places, keep the linked records in Notion until you can reproduce that relationship.",
+          "Unzip the Notion export first. Local AppFlowy can’t import the entire Notion ZIP. Compare the CSV headers and a familiar row with the original database. Check IDs, dates and any hidden columns you need. Rebuild a relation and change one linked value to see whether its total updates.",
       },
       stackedit: {
         fit: "Revise a Markdown article alongside its formatted preview.",
@@ -264,7 +266,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
     ],
   },
   excel: {
-    lead: "GridCraft is a free, open-source Excel alternative for updating budgets and charts. Keep Excel if the workbook runs VBA. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
+    lead: "GridCraft is a free, open-source Excel alternative for updating budgets and charts. Keep the original XLSM in Excel for VBA. Save As in the Agent-Native version of GridCraft downloads an XLSX copy without the macros. Univer Sheets is an embeddable spreadsheet editor. This edition can’t open or save XLSX files.",
     options: {
       gridcraft: {
         fit: "Track a budget with a chart that changes as you edit.",
@@ -272,9 +274,10 @@ export const docsGuides: Partial<Record<string, Reading>> = {
           "Enter January and February costs, chart the two months and double January’s figure. Check that the right bar grows. If someone needs to edit the workbook in Excel, verify that they can change the source cells and update the chart there too.",
       },
       univer: {
-        fit: "Sort and filter a working copy of a list.",
+        fit: "Turn monthly columns into a list you can filter.",
         detail:
-          "Enter two quotes from the same supplier and filter by supplier name. Add a comment to the higher price explaining which fee changed. Keep the original workbook if you need to return the comparison as an Excel file.",
+          "With the optional Unpivot columns mod enabled, paste the table below and unpivot it with Rep as the only ID, Month as the attribute column and blank values skipped. You should get five data rows totaling 100. Sam’s January zero stays in the list. Ava’s missing February figure drops out.",
+        example: "Rep\tJan\tFeb\tMar\nAva\t10\t\t30\nSam\t0\t20\t40",
       },
     },
     notes: [
@@ -317,7 +320,7 @@ export const docsGuides: Partial<Record<string, Reading>> = {
       stackedit: {
         fit: "Check the source and preview side by side.",
         detail:
-          "Paste this table into StackEdit. Add another row in the source and watch which column the price lands in. Before moving a folder of drafts, check a page with a relative image link in the browser and again where you’ll publish it.",
+          "Paste this table into StackEdit. Add another row in the source and watch which column the price lands in. The Agent-Native version keeps drafts on this device. Use Workspace backups to save a separate JSON copy of your files and folders. Check that you can reopen important Markdown files before clearing local data. Before moving a folder of drafts, check a page with a relative image link in the browser and again where you’ll publish it.",
         example: "| Item | Price |\n| --- | ---: |\n| Tea | 3 |",
       },
     },

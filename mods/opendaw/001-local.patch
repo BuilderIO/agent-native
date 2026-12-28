@@ -450,3 +450,20 @@ index 4834669..f1cfa38 100644
      }
  
      const customCursors: Map<number, string> = new Map()
+diff --git a/packages/lib/dom/src/files.ts b/packages/lib/dom/src/files.ts
+index e386d6d..49e306f 100644
+--- a/packages/lib/dom/src/files.ts
++++ b/packages/lib/dom/src/files.ts
+@@ -23,8 +23,10 @@ export namespace Files {
+             }
+             const {status: writeStatus, error: writeError} = await Promises.tryCatch(writeFile())
+             if (writeStatus === "rejected") {
+-                console.warn(writeError)
+-                RuntimeNotifier.notify({message: "Could not save file.", icon: "Warning"})
++                if (!Errors.isAbort(writeError)) {
++                    console.warn(writeError)
++                    RuntimeNotifier.notify({message: "Could not save file.", icon: "Warning"})
++                }
+                 return Promise.reject(writeError)
+             }
+             return handle.name ?? "unknown"

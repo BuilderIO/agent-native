@@ -213,12 +213,10 @@ export default defineAction({
       brandKitSummary,
     });
 
-    const ownerEmail = getRequestUserEmail();
     const result = await runBuilderAgent({
       prompt: seed.prompt,
       projectId,
       branchName: branchName?.trim() || undefined,
-      userEmail: ownerEmail ?? undefined,
     });
 
     return {

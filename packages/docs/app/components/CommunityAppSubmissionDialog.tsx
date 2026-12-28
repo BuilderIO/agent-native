@@ -27,7 +27,7 @@ export function CommunityAppSubmissionDialog() {
 
   return (
     <Dialog>
-      <DialogTrigger className="inline-flex cursor-pointer select-none items-center justify-center gap-[6px] whitespace-nowrap rounded-[var(--b-radius)] border border-solid border-[var(--b-action-secondary-border)] bg-[var(--b-action-secondary-bg)] px-4 py-[10px] font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] font-semibold leading-none tracking-[0.02em] text-[var(--b-action-secondary-text)] no-underline outline-none transition-[background,box-shadow,border-color] duration-150 hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]">
+      <DialogTrigger className="inline-flex cursor-pointer select-none items-center justify-center gap-[6px] whitespace-nowrap rounded-[var(--b-radius)] border border-solid border-[var(--b-action-secondary-border)] bg-[var(--b-action-secondary-bg)] px-4 py-[10px] font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-1)] font-semibold leading-none tracking-[0.02em] text-[var(--b-action-secondary-text)] no-underline transition-[background,box-shadow,border-color] duration-150 hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]">
         {t("templatesPage.submitCommunityTemplate")}
         <IconUpload size={16} />
       </DialogTrigger>
@@ -40,7 +40,7 @@ export function CommunityAppSubmissionDialog() {
             <button
               type="button"
               aria-label={t("search.close")}
-              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--b-radius)] border border-solid border-[var(--b-border-default)] bg-transparent text-[var(--b-text-primary)] outline-none transition-[background,border-color] duration-150 hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]"
+              className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center rounded-[var(--b-radius)] border border-solid border-[var(--b-border-default)] bg-transparent text-[var(--b-text-primary)] transition-[background,border-color] duration-150 hover:bg-[var(--b-action-secondary-hover)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--b-text-primary)]"
             >
               <IconX size={18} />
             </button>

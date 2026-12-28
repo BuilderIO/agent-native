@@ -1,5 +1,51 @@
 # @agent-native/agentkit
 
+## 0.248.1
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.248.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.247.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.246.2
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.246.1
+
+### Patch Changes
+
+- 7a6ef67: Explain when a run stops after losing its execution lease and warn that unsaved output may be missing.
+- Release all public npm packages with a patch version bump.
+- a4a143b: Retire pending approvals when their run fails or is cancelled.
+- ad18825: Stopping a chat run no longer shows a "must be contiguous" sequence error when the run's stopped status arrives before the rest of its stream.
+
+## 0.246.0
+
+### Patch Changes
+
+- Release all public npm packages with a patch version bump.
+
+## 0.245.5
+
+### Patch Changes
+
+- 8ad294b: Add a `default` condition to every AgentKit subpath export so CommonJS-style resolution of `@agent-native/agentkit/client` and friends no longer throws `ERR_PACKAGE_PATH_NOT_EXPORTED` when `pnpm action` loads a workspace config.
+- Release all public npm packages with a patch version bump.
+
 ## 0.245.4
 
 ### Patch Changes
@@ -771,88 +817,5 @@
 - Release all public npm packages with a patch version bump.
 - Updated dependencies
   - @agent-native/toolkit@0.20.8
-
-## 0.2.7
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [2427195]
-- Updated dependencies [d43305d]
-- Updated dependencies
-  - @agent-native/toolkit@0.20.7
-
-## 0.2.6
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [e973e00]
-  - @agent-native/toolkit@0.20.6
-
-## 0.2.5
-
-### Patch Changes
-
-- 93d3a58: Restore bullet and ordered-list markers in rendered AgentKit Markdown content.
-- 93d3a58: Add an inline message action transition for copying the server request ID from AgentKit responses.
-- 93d3a58: Keep AgentKit chat streams causally ordered across refreshes and settle streamed work when runs complete, fail, or cancel.
-- Release all public npm packages with a patch version bump.
-- 15ec2fb: Keep chat lifecycle state and queue rows clear of stale UI overlap, and reserve space for the share dialog close control.
-- 93d3a58: Settle AgentKit assistant messages at terminal boundaries and preserve queue mutation intent across overlapping requests.
-- Updated dependencies [58b0779]
-- Updated dependencies [3ecc476]
-- Updated dependencies
-- Updated dependencies [15ec2fb]
-  - @agent-native/toolkit@0.20.5
-
-## 0.2.4
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [5ede9f7]
-- Updated dependencies
-- Updated dependencies [ffafd84]
-- Updated dependencies [424d0cd]
-  - @agent-native/toolkit@0.20.4
-
-## 0.2.3
-
-### Patch Changes
-
-- 901376b: Keep composer controls balanced, keep popovers within the viewport, and prevent first-run prompts from racing model authentication.
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [901376b]
-- Updated dependencies [b35949b]
-- Updated dependencies [116c315]
-- Updated dependencies
-  - @agent-native/toolkit@0.20.3
-
-## 0.2.2
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies
-- Updated dependencies [c9cb7de]
-  - @agent-native/toolkit@0.20.2
-
-## 0.2.1
-
-### Patch Changes
-
-- Release all public npm packages with a patch version bump.
-- Updated dependencies [9f08f5d]
-- Updated dependencies [cd40555]
-- Updated dependencies [1f43d89]
-- Updated dependencies [25dc407]
-- Updated dependencies [e32e1d5]
-- Updated dependencies
-- Updated dependencies [657bba1]
-- Updated dependencies [25dc407]
-- Updated dependencies [6ba23d3]
-  - @agent-native/toolkit@0.20.1
 
 For the full list of releases, see the [changelog archive](./changelog/archive/CHANGELOG.md).

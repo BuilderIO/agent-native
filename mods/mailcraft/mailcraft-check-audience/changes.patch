@@ -1,16 +1,16 @@
 diff --git a/crates/ui-egui/src/compose.rs b/crates/ui-egui/src/compose.rs
-index d80ffd7..070cfaa 100644
+index ca003ba..3f793f0 100644
 --- a/crates/ui-egui/src/compose.rs
 +++ b/crates/ui-egui/src/compose.rs
-@@ -13,6 +13,7 @@ use crate::{MailApp, icons};
- mod align_tests;
+@@ -15,6 +15,7 @@ mod align_tests;
+ mod alt_letter_tests;
  #[cfg(test)]
  mod attachment_tests;
 +pub(crate) mod audience;
  pub(crate) mod editor;
  #[cfg(test)]
- mod font_tests;
-@@ -300,13 +301,19 @@ pub(crate) fn show_in(app: &mut MailApp, ui: &mut Ui, window: Option<u64>, keybo
+ mod follow_link_tests;
+@@ -314,13 +315,19 @@ pub(crate) fn show_in(app: &mut MailApp, ui: &mut Ui, window: Option<u64>, keybo
  
      if window.is_some() {
          ui.horizontal_top(|ui| {
@@ -31,7 +31,7 @@ index d80ffd7..070cfaa 100644
      signing_line(app, ui, &c);
      encryption_line(app, ui);
  
-@@ -558,9 +565,11 @@ fn action_bar(app: &mut MailApp, ui: &mut Ui, c: &Shown, window: Option<u64>) {
+@@ -579,9 +586,11 @@ fn action_bar(app: &mut MailApp, ui: &mut Ui, c: &Shown, window: Option<u64>) {
          let status_width = ui.painter().layout_no_wrap(status.clone(), regular(11.5), t.text_dim).size().x;
          let right_width = status_width + GAP + if window.is_none() { 2.0 * (WINDOW_ICON + 8.0 + GAP) } else { 0.0 };
          let recent_width = if app.services.recent_attachments.is_some() { crate::recent_attachments::ARROW + 8.0 + GAP } else { 0.0 };
@@ -45,7 +45,7 @@ index d80ffd7..070cfaa 100644
  
          let actions = |app: &mut MailApp, ui: &mut Ui| {
              let shortcut = crate::widgets::shortcut_text(app, "compose.send");
-@@ -568,6 +577,9 @@ fn action_bar(app: &mut MailApp, ui: &mut Ui, c: &Shown, window: Option<u64>) {
+@@ -589,6 +598,9 @@ fn action_bar(app: &mut MailApp, ui: &mut Ui, c: &Shown, window: Option<u64>) {
                  let _ = app.run("compose.send", json!({}));
              }
              crate::send_later::arrow(ui, app);
@@ -658,10 +658,10 @@ index 0000000..48e7f6a
 +    }
 +}
 diff --git a/crates/ui-egui/src/keys.rs b/crates/ui-egui/src/keys.rs
-index 3403710..fea10a0 100644
+index 4e3be3f..da2aa12 100644
 --- a/crates/ui-egui/src/keys.rs
 +++ b/crates/ui-egui/src/keys.rs
-@@ -763,6 +763,9 @@ pub fn global_shortcuts(app: &mut MailApp, ctx: &egui::Context) {
+@@ -787,6 +787,9 @@ pub fn global_shortcuts(app: &mut MailApp, ctx: &egui::Context) {
          app.search_text.clear();
          let _ = app.run("view.clearSearch", json!({}));
      }
@@ -672,10 +672,10 @@ index 3403710..fea10a0 100644
      // too (#365).
      if (!typing || crate::windows::compose_window::pane_compose(app).is_some())
 diff --git a/crates/ui-egui/src/windows.rs b/crates/ui-egui/src/windows.rs
-index 3646125..9bf3fe8 100644
+index fe41201..c7de165 100644
 --- a/crates/ui-egui/src/windows.rs
 +++ b/crates/ui-egui/src/windows.rs
-@@ -911,6 +911,9 @@ struct Keys {
+@@ -943,6 +943,9 @@ struct Keys {
  fn keys_of(ctx: &egui::Context, window: &Open, layer: egui::LayerId) -> Keys {
      let engaged = window.asking || window.what.form().is_some_and(Form::engaged);
      let form = window.what.form().is_some();
@@ -683,5 +683,5 @@ index 3646125..9bf3fe8 100644
 +        crate::compose::audience::escape(ctx, layer, id);
 +    }
      let escape = crate::keys::take_escape(ctx, layer);
+     let typing_mac = crate::keys::on_mac(ctx) && ctx.egui_wants_keyboard_input();
      ctx.input_mut(|i| {
-         let mut keys = Keys { close: take_key(i, Modifiers::COMMAND, Key::W) | escape, ask: None, mine: true };

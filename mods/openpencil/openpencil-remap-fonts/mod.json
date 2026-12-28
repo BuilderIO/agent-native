@@ -6,7 +6,7 @@
   "description": "Switch a page to a new typeface and map missing Semibold to Medium in one pass.",
   "summary": "Switch a page to a new typeface and map missing Semibold to Medium in one pass.",
   "base": "c67206c77864d0c4cf45d5852e217cc20943f676",
-  "version": 1,
+  "version": 2,
   "defaultOn": false,
   "icon": "assets/icon.svg",
   "promoTile": "assets/preview-1.webp",

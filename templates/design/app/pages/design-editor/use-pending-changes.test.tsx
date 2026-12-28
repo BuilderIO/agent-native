@@ -33,7 +33,16 @@ let builds: {
 
 vi.mock("@agent-native/core/client/hooks", () => ({
   useActionQuery: (name: string) => ({
-    data: name === "read-build-batch" ? builds : baselines,
+    data:
+      name === "read-build-batch"
+        ? { running: builds.running }
+        : name === "list-frame-changes"
+          ? {
+              changes: [],
+              savedHashByFrame: {},
+              statusByKey: builds.statusByKey,
+            }
+          : baselines,
     isPending: false,
     isError: false,
   }),

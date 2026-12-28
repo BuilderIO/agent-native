@@ -1,0 +1,608 @@
+{
+  "units": {
+    "rev:librecad:title": {
+      "h": "cf437c371492",
+      "t": "LibreCADレビュー：AutoCADの代わりになる？"
+    },
+    "rev:librecad:edition": {
+      "h": "5b8f82afd649",
+      "t": "2026年12月にテスト"
+    },
+    "rev:librecad:choice": {
+      "h": "6313f0e3ea08",
+      "t": "2Dの平面図や部品に使える、無料のオープンソースAutoCAD代替アプリ"
+    },
+    "rev:librecad:reason": {
+      "h": "ae7285ed5d72",
+      "t": "LibreCADは、1枚のシートで完結する2D作業に向いています。寸法を基に作図して、縮尺付きのPDFを送れます。ただし、編集可能なAutoCAD図面を期待するクライアントがいる場合は、ファイルのやり取り方法を変える必要があるかもしれません。"
+    },
+    "rev:librecad:headline": {
+      "h": "aa76fd7b83b3",
+      "t": "AutoCADを使った後、LibreCADはどれくらい馴染みやすいですか？"
+    },
+    "rev:librecad:body": {
+      "h": "9358543af2b6",
+      "t": "**レイヤーとスナップは使い慣れた感覚ですが、ショートカットは異なります。** 前の点からの相対座標は、今でも @ で入力できます。"
+    },
+    "rev:librecad:result": {
+      "h": "c8f093dcec19",
+      "t": "「tm」と入力すると線をトリムできます。おなじみの「tr」では円が始まります。\n\nレイヤーツリーで家具を非表示にすると間取り図が見やすくなり、セクションをロックすると下にあるものを選択できます。"
+    },
+    "rev:librecad:snag": {
+      "h": "0a31ae605739",
+      "t": "寸法を追加する前に両端点にスナップしてください。目で配置すると部品が実際より長く見えてしまいました。"
+    },
+    "rev:librecad:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:librecad:tradeoff": {
+      "h": "34bb1ef1a2e7",
+      "t": "**作業を1枚のシートで完結できる場合、LibreCADが最もうまく機能しました。** ブロックの編集、端点への寸法スナップ、穴を覆わないリングの塗りつぶしができました。\n\n私たちが保存したコピーではペーパー・レイアウトが失われており、LibreCADには複数の縮尺ビューをシートに配置するツールがありません。不足している項目の多くは、AutoCADの3D作業、リンクファイル、多数のシートを持つプロジェクト向けツールです。"
+    },
+    "rev:librecad:takeaway": {
+      "h": "c1e5a02a2e58",
+      "t": "**DXFの間取り図に注記を付けたり、1枚シート用の部品を描いたりするには、LibreCADを使います。** 座標で作業し、シンボルの一貫性を保ち、縮尺どおりにPDFをエクスポートできます。\n\nFeatures評価が低いのは、3Dモデリングやシートセットを含むAutoCADのプロフェッショナル・ツールと比較しているためです。単純な2D図面だけでよい場合は、その多くがなくても作業できます。\n\n**契約でDWGや編集可能なレイアウト一式が求められる場合は、AutoCADを使い続けます。** シート全体が空で戻ってくることがあります。"
+    },
+    "rev:librecad:feedback": {
+      "h": "2df6a12d2e1d",
+      "t": "Linux (Debian 13.7) で LibreCAD 2.2.1.6 をテストしました。"
+    },
+    "rev:librecad:desc": {
+      "h": "f69efa9c2117",
+      "t": "LibreCADは、DXFでやり取りし、縮尺付きのPDFシートとして印刷できる2D図面や部品を作成できます。シート、単位、文字が保存後も正しく保たれるかをご紹介します。"
+    },
+    "rev:librecad:v.intro": {
+      "h": "f4bbcf337f2c",
+      "t": "平面図の壁を動かして、図面をクライアントに送り返します。AutoCADで開いたとき、**すべてのシートが残っているでしょうか**？"
+    },
+    "rev:librecad:v.good[0]": {
+      "h": "1d68cf3d45b4",
+      "t": "**必要な部分だけ印刷できます。** 壁を作業している間は家具を非表示にしたり、レイヤー全体を印刷対象から外したりできます。再び表示すれば、すべて元に戻ります。"
+    },
+    "rev:librecad:v.good[1]": {
+      "h": "db5d3e31ce8f",
+      "t": "**同じ記号を統一したまま使えます。** 同じブロックのコピーは、図面を閉じて開き直した後も、まとめて更新されます。"
+    },
+    "rev:librecad:v.good[2]": {
+      "h": "61344bbf28bf",
+      "t": "**図面はスケール合わせて書き出してください。** 私たちの1:50 PDFでは、測定したスパンが最も近いミリメートルまで正確に保たれました。"
+    },
+    "rev:librecad:v.bad[0]": {
+      "h": "e01d8837a937",
+      "t": "**私たちのDWGは1つも開けませんでした。** AutoCADでは正しく見えたDXFでさえ、変更された状態で戻ってきました。"
+    },
+    "rev:librecad:v.bad[1]": {
+      "h": "8a0643c4b74c",
+      "t": "**名前付きシートの両方が消えました。** LibreCADは間取り図を保持しましたが、シートは空のレイアウト1つに置き換わりました。"
+    },
+    "rev:librecad:v.bad[2]": {
+      "h": "983603229ee1",
+      "t": "**部品番号を校正してください。** LibreCADでは、切断用図面のラベル内に「Arial」と表示されました。別の電気図面では、こちらの環境でキリル文字が菱形として表示されました。"
+    },
+    "rev:librecad:win.alt": {
+      "h": "96644ed64e72",
+      "t": "LibreCADで表示した、部屋名とカーポート付きの3ベッドルーム住宅。Layer Treeでは窓ガラスのレイヤーを強調表示"
+    },
+    "rev:librecad:slides[0].alt": {
+      "h": "bec412a1564f",
+      "t": "LibreCADで、家具付きRiver Houseの平面図を緑とシアンで表示。横にLayer Treeを配置"
+    },
+    "rev:librecad:slides[1].alt": {
+      "h": "96644ed64e72",
+      "t": "ラベル付きの部屋とカーポートのある3ベッドルームの住宅。LibreCAD で、［レイヤーツリー］でガラスが強調されています"
+    },
+    "rev:librecad:perf": {
+      "h": "136165ff7771",
+      "t": "大きな図面を開いて画面に合わせる作業ではCADCraftが最速でした。**図面全体の移動ではLibreCADが最速で**、QCAD Communityは2分近く待たされました。"
+    },
+    "rev:librecad:perfText.summary": {
+      "h": "136165ff7771",
+      "t": "大きな図面を開いて画面に合わせる作業ではCADCraftが最速でした。**図面全体の移動ではLibreCADが最速で**、QCAD Communityは2分近く待たされました。"
+    },
+    "rev:librecad:perfText.scope": {
+      "h": "5fb123218d91",
+      "t": "300,000 個のオブジェクトを含む1つの図面で3つの作業を各3回行った際の中央値 · 2026年12月26日"
+    },
+    "rev:librecad:perfText.method": {
+      "h": "b8d3eaaeda2e",
+      "t": "2026年12月26日に、仮想CPU 16個とNVIDIA L4を搭載したUbuntu 24.04のクラウドコンピューター1台で、各作業を3回ずつ実行しました。LibreCAD 2.2.1.7とQCAD Community 3.33.1は、それぞれ開発元が公開しているコードからビルドしました。どちらもQt 5.15.13を使用しました。6つのレイヤーに300,000個のオブジェクトを含む、同じ28.8 MBのDXFを使用しました。開く操作では、図面全体が表示されるまでの時間を計測しました。LibreCADでは追加のZoom Autoコマンドも含めました。拡大表示から図面全体を表示するため、4回の待ち時間を合計しました。移動操作では、すべてを選択し、Moveを選び、始点と終点を入力して確定するまでの待ち時間を合計しました。LibreCADのメニューを開く時間も含めました。すべてを右に420単位、上に297単位移動しました。各コマンドの実行後、最後に画面上で変化が見えるまでの時間を計測しました。同じLinuxマシン上のChrome for Testing 159.0.8154.112でCADCraft 0.21.0を実行しました。QCADとCADCraftは、開いたときに図面全体を表示しました。"
+    },
+    "rev:librecad:perfText.limits": {
+      "h": "26700de2da76",
+      "t": "3回すべての結果を集計しました。この測定は、大きな図面1件を対象としています。"
+    },
+    "rev:librecad:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "rev:librecad:perfText.short[cf892898046e]": {
+      "h": "2ae0db4c2931",
+      "t": "図面を開く"
+    },
+    "rev:librecad:perfText.short[213e31f31244]": {
+      "h": "1bd1afb26bd3",
+      "t": "画面に合わせる操作を4回"
+    },
+    "rev:librecad:perfText.short[05c15222c29f]": {
+      "h": "1ce303a3b27f",
+      "t": "すべての要素を移動"
+    },
+    "rev:librecad:method[0][0]": {
+      "h": "2fc3d0cc1432",
+      "t": "ある区間は目測で111、端点スナップでは110と測定されました。ストレッチ確認では寸法が37から47に変わりました。"
+    },
+    "rev:librecad:method[1][0]": {
+      "h": "6d68b98e6ea1",
+      "t": "LibreCADを強制終了した後も、自動保存ファイルには最後に描いた円が残っていました。"
+    },
+    "rev:librecad:method[2][0]": {
+      "h": "293e3158d67b",
+      "t": "スクリプトで図形は検出できましたが、CAM/plain SVGの書き出しデータにはテキスト要素がありませんでした。"
+    },
+    "rev:librecad:method[3][0]": {
+      "h": "abd46d02fda6",
+      "t": "スクリプトでテスト用の図面を用意しました。編集には作図ツールを使い、スナップ、レイヤー、ブロック、ハッチング、円形コピーも試しました。"
+    },
+    "rev:librecad:method[4][0]": {
+      "h": "538dea068d44",
+      "t": "AutoCADの機能情報はAutodeskのドキュメントに基づいています。それ以外の情報はLibreCADのドキュメントと公開ソースコードに基づいています。"
+    },
+    "rev:librecad:method[5][0]": {
+      "h": "f83d2124bac5",
+      "t": "最初の20点の図面では、開けたDXFすべてにレイヤーを追加し、それぞれの新しいコピーにメモを追加しました。読み込み可能な18点のDXFすべてでメモが保持されました。"
+    },
+    "rev:librecad:method[6][0]": {
+      "h": "bb3573df3209",
+      "t": "4点で文字またはレイアウトに問題がありました。追加の6ファイルには、寝室が3つある家の図面が含まれていました。"
+    },
+    "rev:librecad:method[7][0]": {
+      "h": "9f6422b41f2f",
+      "t": "R14の図面を2点、2007年、2013年、2018年の図面を各1点試しました。5点のDWGはいずれも開けませんでした。"
+    },
+    "rev:librecad:method[8][0]": {
+      "h": "da68c4d14bdc",
+      "t": "それぞれを少なくとも2回試しました。LibreCADで再度開いた図面を確認し、スクリプトでメモ、オブジェクト、レイアウトをチェックしました。"
+    },
+    "rev:librecad:method[9][0]": {
+      "h": "733c764c69e2",
+      "t": "互換性の確認には公開図面を20点使いました。LibreCADとAutoCADの両方で正しく表示されることを合格条件としました。"
+    },
+    "rev:librecad:method[10][0]": {
+      "h": "707e3a2f688e",
+      "t": "編集内容が保持され、ほかに変更がないコピーだけを数えました。空のレイヤーや予備の線種など、アプリが追加または削除した未使用項目も変更として扱います。"
+    },
+    "rev:librecad:method[11][0]": {
+      "h": "5d06b52a5dff",
+      "t": "LibreCADは保存した18点すべてに未使用の線種を追加し、2点のDWGを開けませんでした。そのため、20点のうち合格したものはありませんでした。AutoCADはLibreCADで保存したコピーのうち1点を開けませんでした。"
+    },
+    "rev:librecad:method[12][0]": {
+      "h": "b83b15645637",
+      "t": "12件では、どちらのアプリでも図面自体は正しく表示されました。LibreCADでは、12件中3件で単位も変更され、18件中4件でページタブが失われました。"
+    },
+    "rev:librecad:method[13][0]": {
+      "h": "84373b8fd8a6",
+      "t": "ほかの2点は最初の表示が図面の一角だけだったため、見た目を評価できませんでした。"
+    },
+    "rev:librecad:method[14][0]": {
+      "h": "d9e977e6fe57",
+      "t": "AutoCADは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
+    },
+    "rev:librecad:method[15][0]": {
+      "h": "de3f6ea5727b",
+      "t": "図面ではミリメートルを使っていました。1:50では、13.5 mのスパンがA3 PDFで270.065 mmとスクリプトで測定され、期待値の270 mmと比べてずれていました。"
+    },
+    "rev:librecad:compat.heading": {
+      "h": "f1e9c9a94ca1",
+      "t": "AutoCAD図面を開き、戻ってきたファイルを確認する"
+    },
+    "rev:librecad:compat.body": {
+      "h": "828c9d87f6c9",
+      "t": "**LibreCADは、DWGサポートが不完全だと警告しました。** 私たちのDXFコピーでは、シート・タブが失われたり単位が変わったりすることもありました。"
+    },
+    "rev:librecad:compat.evidence": {
+      "h": "51d83cbdef06",
+      "t": "図面のやり取りに関するLibreCADの案内"
+    },
+    "rev:librecad:compat.table.rowLabel": {
+      "h": "532eaabd9574",
+      "t": "テスト"
+    },
+    "rev:librecad:compat.table.takeaway": {
+      "h": "376aaf14cb8e",
+      "t": "**AutoCADでは図面が正しく見えても、DXFが異なる単位で戻ってくることがあります**。"
+    },
+    "rev:librecad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:librecad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想されること"
+    },
+    "rev:librecad:compat.table.row[0].c[0]": {
+      "h": "da60322eafde",
+      "t": "5件中0件が開けました"
+    },
+    "rev:librecad:compat.table.row[0].c[1]": {
+      "h": "3c5779aa4e98",
+      "t": "**私たちのDWG5件は、どれもLibreCADの基本インポーターでは開けませんでした**。古いR14図面2件も含まれます。"
+    },
+    "rev:librecad:compat.table.row[1].c[0]": {
+      "h": "734233f14d7d",
+      "t": "完全に一致したコピーは20件中0件"
+    },
+    "rev:librecad:compat.table.row[1].c[1]": {
+      "h": "e7aa02d1fc73",
+      "t": "**正しく見えた図面3件で単位が変わり**、4件のコピーではページ・タブが失われました。18件のコピーすべてに未使用の線種が追加され、1件はAutoCADで開けませんでした。"
+    },
+    "rev:librecad:compat.table.row[2].c[0]": {
+      "h": "1a838798cc2c",
+      "t": "シートが失われることがあります"
+    },
+    "rev:librecad:compat.table.row[2].c[1]": {
+      "h": "8a0643c4b74c",
+      "t": "**名前付きシートの両方が消えました。** LibreCADは間取り図を保持しましたが、シートは空のレイアウト1つに置き換わりました。"
+    },
+    "rev:librecad:story:repeated-symbols.heading": {
+      "h": "0c0c68b21a88",
+      "t": "記号のコピーをすべて一度に変更できますか？"
+    },
+    "rev:librecad:story:repeated-symbols.body": {
+      "h": "dff4548e7b5d",
+      "t": "**ブロックを共有するコピーだけが一緒に更新されます。**\n\nライブラリブラウザーからの挿入はそれぞれ独立したブロックを作成します。後続のコピーは Block List から配置して、リンクを保ってください。"
+    },
+    "rev:librecad:story:repeated-symbols.img[0].alt": {
+      "h": "c798c622822f",
+      "t": "LibreCADのLibrary Browser。右端に丸い植栽記号が3つ並んだ平面図の横に表示"
+    },
+    "rev:librecad:story:repeated-symbols.credit[0]": {
+      "h": "3268969f4808",
+      "t": "リンクされたブロックに関するLibreCADのガイド"
+    },
+    "rev:librecad:story:stretch-dimensions.heading": {
+      "h": "c14745be0b64",
+      "t": "部品をストレッチしても形は保たれますか？"
+    },
+    "rev:librecad:story:stretch-dimensions.body": {
+      "h": "0678d51837ea",
+      "t": "**寸法は更新されたのに、ストレッチでパーツが歪みました。** 寸法点を含めると、寸法は37から47に変わりましたが、四角い肩が傾斜になってしまいました。\n\n寸法が編集に自動で追従するかどうかは確認できませんでした。"
+    },
+    "rev:librecad:story:stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCADの右側の断面図には、垂直な段差と37の寸法が表示されています"
+    },
+    "rev:librecad:story:stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "LibreCADの断面図は47と表示され、以前は四角かった段差の肩が斜めになっています"
+    },
+    "rev:librecad:story:print-a-plan.heading": {
+      "h": "9f30865cd7eb",
+      "t": "平面図を縮尺どおりに書き出せますか？"
+    },
+    "rev:librecad:story:print-a-plan.body": {
+      "h": "370e67b88d57",
+      "t": "1枚ならはい。正しい図面単位を使えば、**私たちの 1:50 PDF は最も近いミリメートルまで想定長と一致しました。**\n\nメートルとミリメートルの混同はプレビューではもっともらしく見えることがあります。測定したのは紙への印刷ではなく PDF のみです。"
+    },
+    "rev:librecad:story:print-a-plan.img[0].alt": {
+      "h": "b990baea857f",
+      "t": "LibreCADのモノクロプレビューでは、家具付きのRiver Houseの平面図が1枚のシートに表示されています"
+    },
+    "rev:librecad:story:print-a-plan.img[1].alt": {
+      "h": "71b8f7f105be",
+      "t": "2枚のシートを使った例を保存した後、LibreCADで家具を除いたRiver Houseの図面を表示"
+    },
+    "rev:librecad:story:part-labels.heading": {
+      "h": "84a380d3cd09",
+      "t": "切断用図面のラベルは読みやすいままですか？"
+    },
+    "rev:librecad:story:part-labels.body": {
+      "h": "3b57690084eb",
+      "t": "**テキストがそのまま保持されていても、ラベルが間違って見えることがあります。** 切断プランのラベルにフォント指示が表示され、一部のキリル文字がダイヤモンド記号に置き換わっているのを見ました。"
+    },
+    "rev:librecad:story:part-labels.img[0].alt": {
+      "h": "d47b4c71d6a2",
+      "t": "LibreCADでは、細長い青いパネルが並ぶ列に、部品コードの横にArialが表示されています"
+    },
+    "rev:librecad:story:part-labels.credit[0]": {
+      "h": "586b536772cc",
+      "t": "wikihouseproject"
+    },
+    "rev:librecad:story:part-labels.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:librecad:story:part-labels.credit[2]": {
+      "h": "5975213b61b0",
+      "t": "CC BY-SA 3.0"
+    },
+    "rev:librecad:qa[0][0]": {
+      "h": "365155926f99",
+      "t": "LibreCADでは、どのバージョンのDWGで問題が起きましたか？"
+    },
+    "rev:librecad:qa[0][1]": {
+      "h": "365228ef12ec",
+      "t": "**R14、2007、2013、2018です。** LibreCADはDWGサポートを基本的なものと説明しています。"
+    },
+    "rev:librecad:qa[0][2]": {
+      "h": "ef32298e7428",
+      "t": "LibreCADのDWGサポートに関するFAQ"
+    },
+    "rev:librecad:qa[1][0]": {
+      "h": "67916937e726",
+      "t": "ラベル付きの図面をSVGで送れますか？"
+    },
+    "rev:librecad:qa[1][1]": {
+      "h": "38d638aea6b1",
+      "t": "**文字が重要ならPDFを使ってください。** CAM/plain SVGの書き出しでは部屋名、寸法、タイトルが消えましたが、PNGでは文字が保持されました。"
+    },
+    "rev:librecad:qa[1][2]": {
+      "h": "7f520ddfd338",
+      "t": "LibreCADで印刷用シートを準備する方法"
+    },
+    "rev:librecad:qa[2][0]": {
+      "h": "232d4526cf6f",
+      "t": "リングにハッチングを入れるとき、穴を塗りつぶさないようにするには？"
+    },
+    "rev:librecad:qa[2][1]": {
+      "h": "ee33bcee9a42",
+      "t": "**Hatchを始める前に両方の円を選択してください。** 保存した図面では、ベタ塗りでも斜線塗りでも穴ははっきり残っていました。"
+    },
+    "rev:librecad:qa[2][2]": {
+      "h": "764ac5975d34",
+      "t": "LibreCADの作図ツール"
+    },
+    "rev:librecad:qa[3][0]": {
+      "h": "adee79847ff1",
+      "t": "LibreCADで未保存の変更を復元できますか？"
+    },
+    "rev:librecad:qa[3][1]": {
+      "h": "56b95a2e4706",
+      "t": "**元のファイルの隣で「#」で始まるファイル名を探してください。** その自動保存ファイルを開いて新しいコピーとして保存してください。"
+    },
+    "rev:librecad:qa[3][2]": {
+      "h": "88685ae92e90",
+      "t": "LibreCADの自動保存ファイルの命名方法"
+    },
+    "rev:librecad:qa[4][0]": {
+      "h": "1bc9c269bf15",
+      "t": "ファイルに正しい文字があるのに、ひし形で表示される場合は？"
+    },
+    "rev:librecad:qa[4][1]": {
+      "h": "c5722af5915b",
+      "t": "**一部のキリル文字がダイヤモンド記号で表示されたにもかかわらず、私たちの電気図面ではテキストが保持されていました。** 原因は特定できませんでした。"
+    },
+    "rev:librecad:qa[4][2]": {
+      "h": "35207cdba655",
+      "t": "LibreCADに含まれるフォント"
+    },
+    "rev:librecad:rep:fb[0].love": {
+      "h": "3813888f4ad1",
+      "t": "あるAutoCADユーザーは特に、**キーボードで作図すること**が気に入っています。"
+    },
+    "rev:librecad:rep:fb[0].miss": {
+      "h": "31cdc1e6854b",
+      "t": "別のユーザーは、チュートリアルを2日間見た後、情報量の多さに圧倒されたと感じました。"
+    },
+    "rev:librecad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "AutoCADのキーボードとコマンドラインの連携がとても気に入っています。効率よく、手応えのある作業ができます"
+    },
+    "rev:librecad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024"
+    },
+    "rev:librecad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "AutoCADの基本を学ぼうとしましたが、チュートリアルを2日間見ても、まだ圧倒された気分でした。"
+    },
+    "rev:librecad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025"
+    },
+    "rev:librecad:rep:fb[1].love": {
+      "h": "0fbf03af1de5",
+      "t": "ユーザーは、アカウントを作らずに**住宅の間取り図を作成**し、ダウンロードした図面に寸法を追加できると話しています。"
+    },
+    "rev:librecad:rep:fb[1].miss": {
+      "h": "1911a4efa084",
+      "t": "あるユーザーは建築家から受け取ったDWGを開けませんでした。別のユーザーは、**ブロックとテキストのツールをもっと充実させてほしい**と感じています。"
+    },
+    "rev:librecad:rep:fb[1].q[0].text": {
+      "h": "44f15dd0b33c",
+      "t": "アカウント不要、バックグラウンドサービスなし、完全無料です。"
+    },
+    "rev:librecad:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "rev:librecad:rep:fb[1].q[1].text": {
+      "h": "16c5d151b662",
+      "t": "また、librecadは2D作業や住宅の間取り図、投影プロフィール図などにとても便利です。"
+    },
+    "rev:librecad:rep:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024"
+    },
+    "rev:librecad:rep:fb[1].q[2].text": {
+      "h": "9f0cb18d40f9",
+      "t": "LibreCADでは、バージョンが新しすぎたため、私のDWGすら開けませんでした。"
+    },
+    "rev:librecad:rep:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026"
+    },
+    "rev:librecad:rep:fb[1].q[3].text": {
+      "h": "4369ae094330",
+      "t": "LibreCADには強力なグループ化機能やブロック機能がまだなく、テキスト機能もAutoCADのDTEXT/MTEXTと比べると改善の余地があります。"
+    },
+    "rev:librecad:rep:fb[1].q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News、2021"
+    },
+    "rev:librecad:note:dwg-files": {
+      "h": "44f2872441a7",
+      "t": "LibreCADの基本DWGインポーターでは、私たちのDWGファイル5件のうちどれも開けませんでした。"
+    },
+    "rev:librecad:note:hatches": {
+      "h": "075bc4a0f37e",
+      "t": "2つの円を選択してリングを塗りつぶし、穴はそのまま残せました。複雑な境界を自動で塗りつぶす機能は試していません。"
+    },
+    "rev:librecad:note:formatted-notes": {
+      "h": "797b717dc79f",
+      "t": "複数行の注記を追加しました。フォントと行間は変更できますが、エディターにはタブ、インデント、段組みの設定がありません。"
+    },
+    "rev:librecad:note:linked-tables": {
+      "h": "4b3eb8e6cacb",
+      "t": "LibreCADではテキストファイルから点を読み込めます。スプレッドシートと連動した表を維持する方法は見つかりませんでした。"
+    },
+    "rev:librecad:note:plot-styles": {
+      "h": "38c77ce1d1f1",
+      "t": "モノクロPDFを書き出しました。LibreCADにはAutoCADのCTBやSTBの印刷スタイルを読み込むコマンドがありません。"
+    },
+    "rev:librecad:note:path-arrays": {
+      "h": "b12d52ce4f89",
+      "t": "LibreCADではブロックを行と列に繰り返し配置できますが、パスに沿ってコピーを並べることはできません。"
+    },
+    "rev:librecad:note:reusable-blocks": {
+      "h": "c41f168268a9",
+      "t": "ブロックを1つ編集すると、3つのコピーすべてが更新されました。LibreCADではダイナミックブロックを作成できません。"
+    },
+    "rev:librecad:note:object-snaps": {
+      "h": "b4d27dadba32",
+      "t": "2Dで端点にスナップしました。LibreCADには中点、中心、交点へのスナップもあります。マニュアルには、ポリラインとの交点に関する制限が記載されています。"
+    },
+    "rev:librecad:note:sheet-set-manager": {
+      "h": "77177a8a2958",
+      "t": "LibreCADには、複数の図面にまたがるシートを整理するツールがありません。"
+    },
+    "rev:librecad:note:trace-overlays": {
+      "h": "9e71d280c267",
+      "t": "LibreCADには、レビュー用のマークを付ける独立したオーバーレイがありません。新しいレイヤーに注釈を付けても、図面自体が変更されます。"
+    },
+    "rev:librecad:note:drawing-packages": {
+      "h": "8a7d1065ad96",
+      "t": "LibreCADには、図面とリンク先ファイルをまとめて1つのパッケージにするコマンドがありません。"
+    },
+    "rev:librecad:note:3d-modeling": {
+      "h": "ac48ba462423",
+      "t": "LibreCADは2D作図アプリです。"
+    },
+    "rev:librecad:note:layer-controls": {
+      "h": "61caa396cd62",
+      "t": "レイヤーを非表示にしたりロックしたりして、印刷プレビューに表示されないようにできました。LibreCADには、1つのレイヤーだけを表示する「Show Active Layer Only」もあります。"
+    },
+    "rev:librecad:note:dimension-styles": {
+      "h": "b63581cc5045",
+      "t": "図面の尺度と精度を変更しました。LibreCADでは、名前付きの寸法スタイルを保存して切り替えることはできません。"
+    },
+    "rev:librecad:note:geometric-constraints": {
+      "h": "ea8e76241a9d",
+      "t": "LibreCADでは平行線を描けますが、一方の線を回転しても平行な状態は維持されません。"
+    },
+    "rev:librecad:note:sheet-layouts": {
+      "h": "a0ded8f31894",
+      "t": "保存したコピーでは、名前付きの用紙レイアウトが失われました。LibreCADでは印刷物の尺度を変更できますが、シート上に尺度付きのビューを配置するツールはありません。"
+    },
+    "rev:librecad:note:linked-drawings": {
+      "h": "384cedfa3cc9",
+      "t": "図面をブロックとして読み込むと、ファイル内にコピーされます。LibreCADでは外部図面をアタッチして再読み込みすることはできません。"
+    },
+    "rev:librecad:note:dxf-files": {
+      "h": "d077a8a04b4c",
+      "t": "LibreCADでは編集内容をDXF 2007として保存できましたが、保存した図面から名前付きシートが2つ消えていました。"
+    },
+    "rev:librecad:note:grid-and-circle-copies": {
+      "h": "ca7c72e0691a",
+      "t": "どちらも作成できますが、コピーが個別のオブジェクトになるため、円形パターンの個数や間隔を後から変更することはできません。グリッド状に繰り返したブロックなら、行数、列数、間隔を変更できます。"
+    },
+    "rev:librecad:note:drawing-comparison": {
+      "h": "d7e7cf1eb1a1",
+      "t": "LibreCADには2つの図面の変更箇所を強調表示するツールがありません。"
+    },
+    "orig:autocad:plans": {
+      "h": "c61dafb50eab",
+      "t": "AutoCADは米国で1ライセンスあたり**年額$2,095または月額$260**で、15日間のトライアルがあります。2026年12月に確認しました。"
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "AutoCADの無料代替アプリを見る"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "Mac版AutoCADのオフィス間取り図。机が列になって並び、緑色の椅子が選択され、繰り返し使える図形のパレットが表示されています"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "b3f0aa9540ea",
+      "t": "**図面全体を移動するとき、CADCraftが最も時間を節約できました。** 今回のような大きな平面図では、AutoCADで11秒かかるところを約2秒で移動できました。\n\nCADCraftはズームアウトもPDFの作成も早くできました。ファイルを開く速度もわずかに速かったものの、どちらのアプリも十分に速く、ほとんど差を感じない程度でした。"
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "300,000個のオブジェクトを含む1つの図面で、4つの作業をそれぞれ3回実施した際の中央値 · 2026年12月25日"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "2026年12月25日、同じ MacBook Pro（M5 Pro、メモリ 48 GB、macOS 27.2）で両方のアプリを計測しました。AutoCAD 2027（26.0.119.246、試用版）と、空のプロファイルを使ったテスト版 Chrome 上の CADCraft 0.21.0 です。図面は、独自のスクリプトで作成した 28.8 MB の DXF ファイルで、6 つのレイヤーに 300,000 個の線、円、円弧、閉じた枠が含まれています。各アプリでそれぞれの作業を3回行い、中央の計測値を採用しました。図面の表示が変わらなくなるか、ファイルの作成が完了した時点で計測を止めています。作業ごとに0.1秒までは減点せず、少なくとも一方のアプリで1秒以上かかった作業だけを評価対象にしました。計測時間を知らない別の確認者が画面を見て、タイマーを止めたタイミングを確認しました。開く時間は、ファイルウィンドウで「Open」を押してから図面全体が表示されるまでです。ズームアウトの時間は、全体表示コマンドを1回クリックしてから画面の変化が終わるまでです。移動では、すべて選択、「Move」を選択、始点をクリック、移動先をクリックした後の待ち時間を合計しました。PDFには移動後の図面が表示され、最後のクリックまたは Return からファイルの書き込みが完了するまでを計測しています。移動後の図面は DXF としても保存しました。両アプリとも1秒を大きく下回ったため、この作業は評価に含めていません。"
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "AutoCADで移動に時間がかかるのは、始点をクリックした後です。約11秒のうち、約9秒かかります。すべて選択するのに、AutoCADは約0.5秒、CADCraftは1秒かかりました。始点の指定に時間がかかる理由はわかりません。最初の練習でツールバーのボタンにカーソルを合わせたところ、図面の上にヒントが表示されたため、AutoCADではメニューから「Move」を選びました。そのメニューを開く時間は1000分の1秒未満で、メニューを含めなくてもAutoCADの評価は変わりません。ズームアウトすると、AutoCADは新しい表示位置まで滑らかに移動し、その動きに1.2秒の大半がかかります。CADCraftは一度でその位置に切り替わります。この設定は初期状態のままにしました。滑らかな移動の時間を計測に含めなくても、AutoCADの評価はDのままです。CADCraftは開いた直後に図面全体を表示しませんでした。画面に収めるためにもう1回クリックする必要があり、その時間も計測に含めています。AutoCADでは図面全体が一度に表示されました。CADCraftは2回目の移動作業で手順の合間も処理を続け、1.9秒かかりました。この1.9秒を2回目の計測に含めても、中央値も両方の評価も変わりません。CADCraftの2回目の計測の30秒前まで、別のプログラムがこのMacからファイルを削除していました。他のプログラムの読み込みは制限時間内に収まったため、その計測回は有効です。両アプリとも、開く処理の一部と並行して独自の確認処理を行いました。AutoCADでは計測時間の約8%、CADCraftでは約5%です。この時間を除いても評価は同じです。計測対象から除外した回はなく、対象となった計測中にどちらのアプリもクラッシュしませんでした。評価の文字は、この2つのアプリだけを比較したものです。AutoCADでは3回とも、ズームテスト開始時に、予定していた部分より少し上の部分が拡大表示されていました。これによって時間が変わるかどうかは計測していません。ウィンドウ一覧は各回の開始時にだけ記録し、テスト中は記録していません。"
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての計測結果"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "300,000個のオブジェクトを含む図面を開く"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "寸法を変更しても、部品は収まりますか？"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**数値だけでなく、輪郭も確認しましょう。** LibreCADで最初にストレッチしたとき、古い寸法が残りました。次に37を47に変更できましたが、縦の辺が傾いてしまいました。ストレッチする範囲を選ぶときは、寸法を定義する点も含めてください。"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCADの右側の部分には、縦の段差と37の寸法があります"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "LibreCADの部分は47に変わりましたが、段差が直角だった箇所の肩が斜めになっています"
+    },
+    "rev:librecad:slides[2].alt": {
+      "h": "308c89b95d4c",
+      "t": "架空のスタジオの LibreCAD 間取り図。Window Zoom でキッチンアイランドを囲み、2410 の寸法を表示した後、Auto Zoom で全体図に戻ります。"
+    },
+    "rev:librecad:slides[2].clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "架空のスタジオの LibreCAD 間取り図。Window Zoom でキッチンアイランドを囲み、2410 の寸法を表示した後、Auto Zoom で全体図に戻ります。"
+    },
+    "rev:librecad:slides[1].credit.text": {
+      "h": "7b8bbbfa72ce",
+      "t": "floorplan-suite contributors"
+    },
+    "rev:librecad:method[16][0]": {
+      "h": "2a09f942a6e1",
+      "t": "「機能」の評価ではLibreCADをAutoCADのプロ向けツールと比較し、各項目を同じ重みで採点します。LibreCADでシンプルな2D図面をどれだけうまく扱えるかは評価しません。"
+    },
+    "rev:librecad:method[17][0]": {
+      "h": "c336dee94253",
+      "t": "ここで引用したコメントはHacker Newsからのものです。最終更新は2026年12月です。"
+    },
+    "rev:librecad:story:zoom-to-detail.heading": {
+      "h": "4e8e5ef74529",
+      "t": "込み入った図面で寸法を確認するにはどうすればよいですか？"
+    },
+    "rev:librecad:story:zoom-to-detail.b[0].t[0]": {
+      "h": "906205f9e377",
+      "t": "**Window Zoom を使うと、囲んだ範囲の詳細へ直接移動できます。** ここでは、キッチンアイランドの幅 2,410 mm が読みやすくなっています。Auto Zoom を使うと、スタジオ全体が再び表示されます。"
+    },
+    "rev:librecad:story:zoom-to-detail.clip.alt": {
+      "h": "308c89b95d4c",
+      "t": "架空のスタジオの LibreCAD 間取り図。Window Zoom でキッチンアイランドを囲み、2410 の寸法を表示した後、Auto Zoom で全体図に戻ります。"
+    }
+  }
+}

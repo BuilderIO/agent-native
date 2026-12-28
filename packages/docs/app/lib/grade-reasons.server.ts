@@ -1,0 +1,1501 @@
+import type { GradeReasons } from "../components/store-site/store-grade-reasons";
+import enUS from "../i18n/en-US";
+
+// Only the entries for the current page travel to the browser.
+export const gradeReasons: Partial<
+  Record<string, Record<string, GradeReasons>>
+> = {
+  "alternatives/ableton-live": {
+    openDAW: {},
+  },
+  "alternatives/acrobat": {
+    "Adobe Acrobat": {},
+    PdfCraft: {},
+    "ONLYOFFICE Document Editor": {},
+  },
+  "alternatives/after-effects": {
+    "Adobe After Effects": {},
+    EffectCraft: {},
+    HyperFrames: {
+      Compatibility: {
+        sentence:
+          "We didn’t have the paid Bodymovin add-on to export animations from After Effects for testing in HyperFrames.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "alternatives/amplitude": {
+    Amplitude: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well past events, charts and settings move between these tools.",
+        status: "Not tested",
+      },
+    },
+    Umami: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well past events, charts and settings move between these tools.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/apple-notes": {
+    "Apple Notes": {
+      Compatibility: {
+        sentence:
+          "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
+        status: "Not graded",
+      },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t verify enough features or test enough exported notes to give Apple Notes an overall grade.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "alternatives/arc": {
+    Arc: {
+      Compatibility: {
+        sentence:
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
+      },
+      Features: {
+        sentence:
+          "Arc stopped working on Mac and Windows on December 22, 2026.",
+        status: "No longer available",
+      },
+      Overall: {
+        sentence:
+          "Arc stopped working on Mac and Windows on December 22, 2026.",
+        status: "No longer available",
+      },
+      Performance: {
+        sentence:
+          "Arc stopped working on Mac and Windows on December 22, 2026, so we couldn't time it.",
+        status: "No longer available",
+      },
+    },
+    Brave: {
+      Compatibility: {
+        sentence:
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
+      },
+    },
+    Zen: {
+      Compatibility: {
+        sentence:
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
+      },
+    },
+  },
+  "alternatives/audition": {
+    "Adobe Audition": {},
+  },
+  "alternatives/autocad": {
+    AutoCAD: {},
+  },
+  "alternatives/capcut": {
+    CapCut: {
+      Compatibility: {
+        sentence:
+          "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/chatgpt": {
+    ChatGPT: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "The two apps can use different AI models and servers, which changes how long you wait for a reply.",
+        status: "Can't test yet",
+      },
+    },
+    "Open WebUI": {},
+    Gemini: {},
+    Jan: {},
+  },
+  "alternatives/claude-code": {
+    "Claude Code": {
+      Compatibility: {
+        sentence:
+          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
+      },
+    },
+    OpenCode: {
+      Compatibility: {
+        sentence:
+          "All three work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
+      },
+    },
+    "Codex CLI": {},
+  },
+  "alternatives/conductor": {
+    Conductor: {
+      Compatibility: {
+        sentence:
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/cursor": {
+    Cursor: {
+      Compatibility: {
+        sentence:
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
+      },
+      Development: {
+        sentence:
+          "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
+        status: "No public record",
+      },
+    },
+    "VS Code (OSS)": {
+      Features: {
+        sentence:
+          "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "alternatives/datagrip": {
+    DataGrip: {
+      Compatibility: {
+        sentence:
+          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
+      },
+    },
+    DbGate: {},
+  },
+  "alternatives/dbdiagram-io": {
+    drawDB: {
+      Compatibility: {
+        sentence:
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
+        status: "Not graded",
+      },
+    },
+    ChartDB: {},
+  },
+  "alternatives/dropbox": {
+    Dropbox: {
+      Compatibility: {
+        sentence:
+          "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
+      },
+      Development: {
+        sentence:
+          "Dropbox’s release notes include changes to its website and admin tools, so we couldn’t verify a full year of updates to its desktop sync app.",
+        status: "No public record",
+      },
+    },
+    Syncthing: {
+      Compatibility: {
+        sentence:
+          "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
+      },
+    },
+    Nextcloud: {
+      Compatibility: {
+        sentence:
+          "All three sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
+      },
+    },
+    "Google Drive": {},
+  },
+  "alternatives/excel": {
+    "GenOffice Sheets": {},
+    "Univer Sheets": {},
+  },
+  "alternatives/figma": {
+    "Agent-Native Design": {
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+  },
+  "alternatives/finder": {
+    Finder: {
+      Compatibility: {
+        sentence:
+          "All three work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+        status: "Not tested",
+      },
+    },
+    RustyFiles: {
+      Compatibility: {
+        sentence:
+          "All three work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+        status: "Not tested",
+      },
+      Development: {
+        sentence:
+          "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
+        status: "New",
+      },
+    },
+    muCommander: {},
+  },
+  "alternatives/gmail": {
+    "Agent-Native Mail": {
+      Compatibility: {
+        sentence:
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
+      },
+      Development: {
+        sentence:
+          "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
+        status: "No public record",
+      },
+      Features: {
+        sentence:
+          "We couldn’t verify 11 of the 15 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
+        status: "Can't test yet",
+      },
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+    Gmail: {
+      Compatibility: {
+        sentence:
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
+      },
+    },
+    Thunderbird: {},
+  },
+  "alternatives/google-calendar": {
+    "Agent-Native Calendar": {
+      Compatibility: {
+        sentence:
+          "Agent-Native Calendar couldn’t import the four calendar files with repeating events that we made. We only give a letter for files that other people published.",
+        status: "Not graded",
+      },
+      Development: {
+        sentence:
+          "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
+        status: "No public record",
+      },
+      Features: {
+        sentence:
+          "We couldn’t verify enough features to grade Agent-Native Calendar, including booking reminders and checks for conflicts across calendars.",
+        status: "Not graded",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
+        status: "Not graded",
+      },
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+    "Google Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Not graded",
+      },
+    },
+    Thunderbird: {},
+  },
+  "alternatives/google-chrome": {
+    Brave: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
+      },
+    },
+    "Google Chrome": {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
+      },
+    },
+    Zen: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/google-docs": {
+    "GenOffice Docs": {},
+    "Google Docs": {
+      Compatibility: {
+        sentence:
+          "In our first test, we couldn’t tell whether differences came from the apps or from replacement fonts. The second test stopped during setup, before we could check the fonts or score any files.",
+        status: "Not graded",
+      },
+    },
+    "LibreOffice Writer": {},
+    "ONLYOFFICE Document Editor": {},
+    WordCraft: {},
+  },
+  "alternatives/google-photos": {
+    "Google Photos": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/google-sheets": {
+    "Google Sheets": {
+      Compatibility: {
+        sentence:
+          "We didn’t repeat the file test because we couldn’t verify that our script would remove only our own files from Google Drive.",
+        status: "Not tested",
+      },
+    },
+    "Univer Sheets": {},
+  },
+  "alternatives/granola": {
+    Granola: {
+      Performance: {
+        sentence:
+          "We didn’t play our test call to Granola, so we can’t say how long it would take to summarize it.",
+        status: "Can't test yet",
+      },
+      "User feedback": {
+        sentence: "We haven’t counted firsthand opinions about Granola yet.",
+        status: "Too few reports",
+      },
+    },
+    Meetily: {
+      Compatibility: {
+        sentence:
+          "Meetily has no way to bring in old Granola notes that we could find.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 3 firsthand opinions about Meetily, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+    Anarlog: {
+      Compatibility: {
+        sentence:
+          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 3 firsthand opinions about Anarlog, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+    Yogurt: {
+      Compatibility: {
+        sentence:
+          "We haven’t tried moving a Granola library, because that needs a Granola account with real meetings in it.",
+        status: "Can't test yet",
+      },
+      Performance: {
+        sentence:
+          "We only checked what each app wrote. The apps used different AI models, so their times wouldn’t compare the apps themselves.",
+        status: "Not tested",
+      },
+      "User feedback": {
+        sentence:
+          "We found fewer than 3 firsthand opinions about Yogurt, too few for a grade.",
+        status: "Too few reports",
+      },
+    },
+  },
+  "alternatives/illustrator": {
+    "SVG-Edit": {},
+    VectorCraft: {},
+  },
+  "alternatives/indesign": {
+    DesignCraft: {
+      Compatibility: {
+        sentence: "16 layouts had clear results.",
+        status: "Not graded",
+      },
+    },
+    Scribus: {},
+  },
+  "alternatives/lightroom": {
+    "Adobe Lightroom": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
+        status: "Not tested",
+      },
+    },
+    LightCraft: {
+      Compatibility: {
+        sentence:
+          "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
+        status: "Not tested",
+      },
+    },
+    darktable: {
+      Compatibility: {
+        sentence:
+          "We haven’t checked whether darktable keeps adjustments editable when photos are reopened in another app.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/loom": {
+    "Agent-Native Clips": {
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+    Loom: {
+      Compatibility: {
+        sentence:
+          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "alternatives/lucidchart": {
+    Lucidchart: {
+      Compatibility: {
+        sentence: "We haven’t tested this.",
+        status: "Not tested",
+      },
+    },
+    "Mermaid Live Editor": {},
+    drawDB: {},
+  },
+  "alternatives/manus": {
+    Manus: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+        status: "Not tested",
+      },
+    },
+    OpenClaw: {},
+    "Hermes Agent": {},
+  },
+  "alternatives/midjourney": {
+    ComfyUI: {
+      Compatibility: {
+        sentence:
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
+      },
+    },
+    Midjourney: {
+      Compatibility: {
+        sentence:
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
+      },
+    },
+    InvokeAI: {
+      Compatibility: {
+        sentence:
+          "A finished Midjourney picture doesn’t contain InvokeAI settings. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/miro": {
+    "Mermaid Live Editor": {},
+    Miro: {
+      Compatibility: {
+        sentence: "We haven’t tested this. It needs a Miro account.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/notion": {
+    AFFiNE: {},
+    AppFlowy: {},
+    Notion: {
+      Compatibility: {
+        sentence:
+          "We haven’t graded this, because we don’t have 10 pages by other people that we’re allowed to use.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We tried to time Notion against AFFiNE. With a 90,000-word page, too few jobs took long enough to compare. With 180,000 words of plain lines, AFFiNE didn’t finish opening the page within about five minutes in either of two tries.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/omnigraffle": {
+    "Graphviz Online": {},
+    OmniGraffle: {},
+  },
+  "alternatives/onenote": {
+    "Microsoft OneNote": {
+      Compatibility: {
+        sentence:
+          "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
+        status: "Not tested",
+      },
+    },
+    NoteCraft: {
+      "User feedback": {
+        sentence: enUS.feedback.onlyOne + ".",
+        status: "Too few reports",
+      },
+    },
+  },
+  "alternatives/outlook": {
+    MailCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
+        status: "Can't test yet",
+      },
+    },
+    "Microsoft Outlook": {
+      Compatibility: {
+        sentence:
+          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
+        status: "Can't test yet",
+      },
+    },
+    Thunderbird: {},
+  },
+  "alternatives/photoshop": {
+    "Adobe Photoshop": {},
+    Compositor: {},
+  },
+  "alternatives/pitch": {
+    DeckCraft: {
+      Compatibility: {
+        sentence: "19 files had clear results.",
+        status: "Not graded",
+      },
+    },
+    "Open Slide": {},
+    Pitch: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested this, because the PowerPoint export we’d need is part of a paid Pitch plan.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "alternatives/pixelmator": {
+    Compositor: {},
+    PhotoCraft: {},
+  },
+  "alternatives/powerpoint": {
+    DeckCraft: {},
+    "Google Slides": {},
+    "Microsoft PowerPoint": {},
+    "Open Slide": {},
+  },
+  "alternatives/premiere-pro": {},
+  "alternatives/sibelius": {
+    Sibelius: {},
+  },
+  "alternatives/solidworks": {
+    FreeCAD: {
+      Compatibility: {
+        sentence:
+          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+        status: "Can't test yet",
+      },
+    },
+    SolidCraft: {
+      Compatibility: {
+        sentence:
+          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "alternatives/substance-3d-designer": {
+    MaterialCraft: {
+      Development: {
+        sentence:
+          "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
+        status: "New",
+      },
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+  },
+  "alternatives/substance-3d-painter": {
+    "Substance 3D Painter": {
+      Performance: {
+        sentence:
+          "We haven’t timed Substance 3D Painter. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
+        status: "Not tested",
+      },
+    },
+    TextureCraft: {
+      "User feedback": {
+        sentence: enUS.feedback.onlyTwo + ".",
+        status: "Too few reports",
+      },
+    },
+  },
+  "alternatives/superhuman": {
+    "Agent-Native Mail": {
+      Compatibility: {
+        sentence:
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
+      },
+      Development: {
+        sentence:
+          "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
+        status: "No public record",
+      },
+      Features: {
+        sentence:
+          "We couldn’t verify 14 of the 19 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
+        status: "Can't test yet",
+      },
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+    Superhuman: {
+      Compatibility: {
+        sentence:
+          "All three open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
+      },
+      Development: {
+        sentence:
+          "We found dated Mail updates in April and July 2026, but couldn’t verify a full year of desktop releases.",
+        status: "No public record",
+      },
+    },
+    Thunderbird: {},
+  },
+  "alternatives/tableplus": {
+    TablePlus: {
+      Compatibility: {
+        sentence:
+          "All three connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
+      },
+    },
+    DbGate: {},
+  },
+  "alternatives/tinypng": {
+    Squoosh: {
+      Compatibility: {
+        sentence:
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
+      },
+    },
+    TinyPNG: {
+      Compatibility: {
+        sentence:
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
+      },
+    },
+    MAZANOKE: {
+      Compatibility: {
+        sentence:
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
+      },
+    },
+  },
+  "alternatives/tldraw": {
+    tldraw: {
+      Compatibility: {
+        sentence:
+          "We used tldraw’s own boards to test Excalidraw and haven’t graded tldraw itself on them.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/todoist": {
+    Todoist: {
+      Compatibility: {
+        sentence:
+          "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
+        status: "Not tested",
+      },
+    },
+    Vikunja: {
+      Compatibility: {
+        sentence:
+          "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
+        status: "Not tested",
+      },
+    },
+  },
+  "alternatives/typora": {
+    MarkText: {},
+  },
+  "alternatives/vs-code": {
+    Cursor: {
+      Development: {
+        sentence:
+          "We verified desktop releases in seven months, including January’s update with subagents, but couldn’t confirm the other five months.",
+        status: "No public record",
+      },
+    },
+    "VS Code (OSS)": {
+      Features: {
+        sentence:
+          "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
+        status: "Can't test yet",
+      },
+    },
+    "Visual Studio Code": {
+      Compatibility: {
+        sentence:
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
+      },
+    },
+  },
+  "alternatives/warp": {
+    Ghostty: {
+      Compatibility: {
+        sentence:
+          "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
+        status: "Not graded",
+      },
+    },
+    Warp: {
+      Compatibility: {
+        sentence:
+          "All three run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
+        status: "Not graded",
+      },
+    },
+    iTerm2: {},
+  },
+  "alternatives/word": {
+    "GenOffice Docs": {},
+    "LibreOffice Writer": {},
+    "ONLYOFFICE Document Editor": {},
+    WordCraft: {},
+  },
+  "reviews/appflowy": {
+    AppFlowy: {},
+    Notion: {
+      Compatibility: {
+        sentence:
+          "We haven’t graded this, because we don’t have 10 pages by other people that we’re allowed to use.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "We tried to time Notion against AFFiNE. With a 90,000-word page, too few jobs took long enough to compare. With 180,000 words of plain lines, AFFiNE didn’t finish opening the page within about five minutes in either of two tries.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/audacity": {
+    "Adobe Audition": {},
+  },
+  "reviews/brave": {
+    Brave: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
+      },
+    },
+    "Google Chrome": {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well bookmarks, passwords, extensions and settings move between these browsers.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/cadcraft": {
+    AutoCAD: {},
+  },
+  "reviews/calendar": {
+    "Agent-Native Calendar": {
+      Compatibility: {
+        sentence:
+          "Agent-Native Calendar couldn’t import the four calendar files with repeating events that we made. We only give a letter for files that other people published.",
+        status: "Not graded",
+      },
+      Development: {
+        sentence:
+          "We couldn’t verify a complete release history for the Calendar app in Agent-Native Desktop.",
+        status: "No public record",
+      },
+      Features: {
+        sentence:
+          "We couldn’t verify enough features to grade Agent-Native Calendar, including booking reminders and checks for conflicts across calendars.",
+        status: "Not graded",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t grade Agent-Native Calendar’s features, file compatibility or development, so it has no overall grade.",
+        status: "Not graded",
+      },
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+    "Google Calendar": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked enough calendar files to tell whether recurring events and time zones survive a return to Google Calendar.",
+        status: "Not graded",
+      },
+    },
+  },
+  "reviews/clips": {
+    "Agent-Native Clips": {
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+    Loom: {
+      Compatibility: {
+        sentence:
+          "We didn’t have the paid Loom Business plan needed to download recordings and upload edited copies for comparison.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "reviews/code-server": {
+    "VS Code (OSS)": {
+      Features: {
+        sentence:
+          "We couldn’t confirm whether the version Get installs includes Copilot or supports notebooks, debugging and tests.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We haven’t been able to grade its features, and we don’t work out an Overall grade from development alone.",
+        status: "Can't test yet",
+      },
+    },
+    "Visual Studio Code": {
+      Compatibility: {
+        sentence:
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
+      },
+    },
+    Cursor: {},
+  },
+  "reviews/comfyui": {
+    ComfyUI: {
+      Compatibility: {
+        sentence:
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
+      },
+    },
+    Midjourney: {
+      Compatibility: {
+        sentence:
+          "A finished Midjourney picture doesn’t contain a ComfyUI workflow. We haven’t tested how well prompts and reference pictures come across.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/compositor": {
+    "Adobe Photoshop": {},
+    Compositor: {},
+  },
+  "reviews/concat": {
+    CapCut: {
+      Compatibility: {
+        sentence:
+          "We haven’t verified how edits to exported videos and captions hold up when the files go back into CapCut.",
+        status: "Not tested",
+      },
+    },
+    Concat: {
+      Performance: {
+        sentence:
+          "We graded Concat’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
+      },
+    },
+  },
+  "reviews/dbeaver": {
+    DBeaver: {
+      Compatibility: {
+        sentence:
+          "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
+      },
+    },
+    DataGrip: {
+      Compatibility: {
+        sentence:
+          "Both connect to the database you already have. We haven’t tested how well saved connections, queries and settings come across.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/deckcraft": {
+    DeckCraft: {
+      Compatibility: {
+        sentence: "19 files had clear results.",
+        status: "Not graded",
+      },
+    },
+    "Microsoft PowerPoint": {},
+  },
+  "reviews/designcraft": {
+    DesignCraft: {
+      Compatibility: {
+        sentence: "16 layouts had clear results.",
+        status: "Not graded",
+      },
+    },
+  },
+  "reviews/drawdb": {
+    drawDB: {
+      Compatibility: {
+        sentence:
+          "We can’t give a letter because a script generated the SQL from our own apps’ designs.",
+        status: "Not graded",
+      },
+    },
+  },
+  "reviews/effectcraft": {
+    "Adobe After Effects": {},
+    EffectCraft: {},
+  },
+  "reviews/excalidraw": {
+    Miro: {
+      Compatibility: {
+        sentence: "We haven’t tested this. It needs a Miro account.",
+        status: "Not tested",
+      },
+    },
+    "Mermaid Live Editor": {},
+  },
+  "reviews/figcraft": {},
+  "reviews/filmcraft": {
+    FilmCraft: {
+      Performance: {
+        sentence:
+          "We graded FilmCraft’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
+      },
+    },
+  },
+  "reviews/freecad": {
+    FreeCAD: {
+      Compatibility: {
+        sentence:
+          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "reviews/ghostty": {
+    Ghostty: {
+      Compatibility: {
+        sentence:
+          "Both run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
+        status: "Not graded",
+      },
+    },
+    Warp: {
+      Compatibility: {
+        sentence:
+          "Both run the same shell commands. We haven’t graded how well themes, shortcuts and settings come across.",
+        status: "Not graded",
+      },
+    },
+  },
+  "reviews/graphviz": {
+    "Graphviz Online": {},
+    OmniGraffle: {},
+  },
+  "reviews/helio": {},
+  "reviews/hyperframes": {
+    "Adobe After Effects": {},
+    HyperFrames: {
+      Compatibility: {
+        sentence:
+          "We didn’t have the paid Bodymovin add-on to export animations from After Effects for testing in HyperFrames.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "reviews/immich": {
+    "Google Photos": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked whether Google Photos keeps dates and captions when exported photos are added back.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/kdenlive": {
+    Kdenlive: {
+      Performance: {
+        sentence:
+          "We graded Kdenlive’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
+      },
+    },
+  },
+  "reviews/lightcraft": {
+    "Adobe Lightroom": {
+      Compatibility: {
+        sentence:
+          "We haven’t checked whether Lightroom keeps adjustments editable when exported raw photos are reopened.",
+        status: "Not tested",
+      },
+    },
+    LightCraft: {
+      Compatibility: {
+        sentence:
+          "LightCraft’s documentation says it reads some of Lightroom’s edits but saves its own in a different format. We haven’t tested its files in Lightroom.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/mail": {
+    "Agent-Native Mail": {
+      Compatibility: {
+        sentence:
+          "Both open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
+      },
+      Development: {
+        sentence:
+          "We couldn’t verify a complete release history for the Mail app in Agent-Native Desktop.",
+        status: "No public record",
+      },
+      Features: {
+        sentence:
+          "We couldn’t verify 11 of the 15 features we checked for Agent-Native Mail.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t grade Agent-Native Mail’s features or development, so it has no overall grade.",
+        status: "Can't test yet",
+      },
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+    Gmail: {
+      Compatibility: {
+        sentence:
+          "Both open the same mailbox. We haven’t tested how well rules, signatures and settings come across.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/mailcraft": {
+    MailCraft: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
+        status: "Can't test yet",
+      },
+    },
+    "Microsoft Outlook": {
+      Compatibility: {
+        sentence:
+          "We haven’t tested this, because we don’t have 10 Outlook drafts by other people that we’re allowed to use.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "reviews/marktext": { Typora: {} },
+  "reviews/materialcraft": {
+    MaterialCraft: {
+      Development: {
+        sentence:
+          "MaterialCraft first came out in November 2026, so it has no full month of releases to check yet.",
+        status: "New",
+      },
+      "User feedback": {
+        sentence: enUS.feedback.noPublic + ".",
+        status: "Too few reports",
+      },
+    },
+  },
+  "reviews/memos": {
+    "Apple Notes": {
+      Compatibility: {
+        sentence:
+          "We didn’t grade Apple Notes here, because our test checked how its notes came through AFFiNE and back.",
+        status: "Not graded",
+      },
+      Features: {
+        sentence:
+          "We couldn't confirm enough of its features to give a fair grade.",
+        status: "Can't test yet",
+      },
+      Overall: {
+        sentence:
+          "We couldn’t verify enough features or test enough exported notes to give Apple Notes an overall grade.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "reviews/mermaid": {
+    Lucidchart: {
+      Compatibility: {
+        sentence: "We haven’t tested this.",
+        status: "Not tested",
+      },
+    },
+    "Mermaid Live Editor": {},
+  },
+  "reviews/musescore": {
+    Sibelius: {},
+  },
+  "reviews/notecraft": {
+    "Microsoft OneNote": {
+      Compatibility: {
+        sentence:
+          "We haven’t graded this, because we don’t have 10 OneNote notebooks by other people that we’re allowed to use.",
+        status: "Not tested",
+      },
+    },
+    NoteCraft: {
+      "User feedback": {
+        sentence: enUS.feedback.onlyOne + ".",
+        status: "Too few reports",
+      },
+    },
+  },
+  "reviews/onlyoffice": {
+    "ONLYOFFICE Document Editor": {},
+  },
+  "reviews/open-webui": {
+    ChatGPT: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well past chats, instructions and settings move between these apps.",
+        status: "Not tested",
+      },
+      Performance: {
+        sentence:
+          "The two apps can use different AI models and servers, which changes how long you wait for a reply.",
+        status: "Can't test yet",
+      },
+    },
+    "Open WebUI": {},
+    Jan: {},
+    Gemini: {},
+  },
+  "reviews/openclaw": {
+    Manus: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well past tasks, instructions and settings move between these assistants.",
+        status: "Not tested",
+      },
+    },
+    OpenClaw: {},
+    "Hermes Agent": {},
+  },
+  "reviews/opencode": {
+    "Claude Code": {
+      Compatibility: {
+        sentence:
+          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
+      },
+    },
+    OpenCode: {
+      Compatibility: {
+        sentence:
+          "Both work directly on your code. We haven’t tested how well instructions, past sessions and settings come across.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/opendaw": {
+    openDAW: {},
+  },
+  "reviews/openpencil": {},
+  "reviews/openslide": {
+    "Microsoft PowerPoint": {
+      Performance: {
+        sentence:
+          "We only timed moving between slides in PowerPoint and Open Slide, which was too quick to grade. PowerPoint’s speed grade is in our [PowerPoint comparison](/apps/alternatives/powerpoint/#performance).",
+        status: "Not graded",
+      },
+    },
+    "Open Slide": {},
+  },
+  "reviews/pdfcraft": {
+    "Adobe Acrobat": {},
+    PdfCraft: {},
+  },
+  "reviews/photocraft": {
+    "Adobe Photoshop": {},
+  },
+  "reviews/posthog": {
+    Amplitude: {
+      Compatibility: {
+        sentence:
+          "We haven’t tested how well past events, charts and settings move between these tools.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/rustyfiles": {
+    Finder: {
+      Compatibility: {
+        sentence:
+          "Both work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+        status: "Not tested",
+      },
+    },
+    RustyFiles: {
+      Compatibility: {
+        sentence:
+          "Both work with your existing files. We haven’t tested how well favorites, shortcuts and settings come across.",
+        status: "Not tested",
+      },
+      Development: {
+        sentence:
+          "RustyFiles first came out in November 2026, so it has no full month of releases to check yet.",
+        status: "New",
+      },
+    },
+  },
+  "reviews/shotcut": {
+    Shotcut: {
+      Performance: {
+        sentence:
+          "We graded Shotcut’s speed in our [CapCut comparison](/apps/alternatives/capcut/#performance).",
+        status: "Not graded",
+      },
+    },
+  },
+  "reviews/solidcraft": {
+    SolidCraft: {
+      Compatibility: {
+        sentence:
+          "We don't have a paid SOLIDWORKS plan or a Windows PC with graphics on its certified list.",
+        status: "Can't test yet",
+      },
+    },
+  },
+  "reviews/soundcraft": {
+    "Adobe Audition": {},
+  },
+  "reviews/squoosh": {
+    Squoosh: {
+      Compatibility: {
+        sentence:
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
+      },
+    },
+    TinyPNG: {
+      Compatibility: {
+        sentence:
+          "These apps only make pictures smaller, so there’s nothing to bring with you.",
+        status: "Doesn't apply",
+      },
+    },
+  },
+  "reviews/stackedit": {},
+  "reviews/super-productivity": {
+    Todoist: {
+      Compatibility: {
+        sentence:
+          "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/svgedit": {
+    "SVG-Edit": {},
+  },
+  "reviews/syncthing": {
+    Dropbox: {
+      Compatibility: {
+        sentence:
+          "Both sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
+      },
+      Development: {
+        sentence:
+          "Dropbox’s release notes include changes to its website and admin tools, so we couldn’t verify a full year of updates to its desktop sync app.",
+        status: "No public record",
+      },
+    },
+    Syncthing: {
+      Compatibility: {
+        sentence:
+          "Both sync your existing files. We haven’t tested how well shared links, older versions and settings come across.",
+        status: "Not tested",
+      },
+    },
+    "Google Drive": {},
+  },
+  "reviews/t3": {
+    Conductor: {
+      Compatibility: {
+        sentence:
+          "Without a Conductor account, we couldn’t check which instructions, past sessions and settings carried over.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/texturecraft": {
+    "Substance 3D Painter": {
+      Performance: {
+        sentence:
+          "We haven’t timed Substance 3D Painter. It needs an Adobe sign-in, so it wasn’t in our Linux test.",
+        status: "Not tested",
+      },
+    },
+    TextureCraft: {
+      "User feedback": {
+        sentence: enUS.feedback.onlyTwo + ".",
+        status: "Too few reports",
+      },
+    },
+  },
+  "reviews/univer": {
+    "Univer Sheets": {},
+  },
+  "reviews/vectorcraft": {
+    VectorCraft: {},
+  },
+  "reviews/vikunja": {
+    Todoist: {
+      Compatibility: {
+        sentence:
+          "We haven’t graded this. We didn’t test saving and reopening files in Todoist.",
+        status: "Not tested",
+      },
+    },
+    Vikunja: {
+      Compatibility: {
+        sentence:
+          "We haven’t graded this. Vikunja can bring in Todoist tasks, but its guide doesn’t list an export that Todoist can open.",
+        status: "Not tested",
+      },
+    },
+  },
+  "reviews/wordcraft": {
+    WordCraft: {},
+  },
+  "reviews/zed": {
+    "Visual Studio Code": {
+      Compatibility: {
+        sentence:
+          "These editors work directly on your source files. We haven’t graded how well projects and settings come across. Extension support counts under Features.",
+        status: "Not graded",
+      },
+    },
+    Cursor: {},
+  },
+  "reviews/zen": {
+    Arc: {
+      Compatibility: {
+        sentence:
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
+      },
+      Features: {
+        sentence:
+          "Arc stopped working on Mac and Windows on December 22, 2026.",
+        status: "No longer available",
+      },
+      Overall: {
+        sentence:
+          "Arc stopped working on Mac and Windows on December 22, 2026.",
+        status: "No longer available",
+      },
+      Performance: {
+        sentence:
+          "Arc stopped working on Mac and Windows on December 22, 2026, so we couldn't time it.",
+        status: "No longer available",
+      },
+    },
+    Zen: {
+      Compatibility: {
+        sentence:
+          "Arc’s launch screen says “Arc is no longer available”. We couldn’t import bookmarks to test them.",
+        status: "No longer available",
+      },
+    },
+  },
+  "reviews/zettlr": {},
+};

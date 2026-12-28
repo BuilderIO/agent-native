@@ -123,6 +123,7 @@ function onlySteps(
       | "ga4"
       | "dailyDev"
       | "searchConsole"
+      | "searchConsoleAi"
       | "searchConsoleQueries"
       | "signups"
       | "agentNativeSignups"
@@ -148,6 +149,7 @@ function onlySteps(
         sites,
         historyMonths: searchConsole.historyMonths ?? 1,
       },
+      searchConsoleAi: { enabled: steps.searchConsoleAi ?? false },
       searchConsoleQueries: {
         enabled: steps.searchConsoleQueries ?? false,
         perPage: searchConsole.queriesPerPage ?? 25,
@@ -516,6 +518,7 @@ describe("content collection", () => {
         "ga4",
         "daily_dev",
         "search_console",
+        "search_console_ai",
         "search_console_queries",
         "signups",
         "agent_native_signups",
@@ -1853,6 +1856,77 @@ describe("content collection", () => {
             "Search Console stopped at its 50,000-row daily limit on 1 day (2026-10-06 (sc-domain:builder.io)), so less-clicked queries are missing there.",
         }),
       ]);
+    });
+
+    it("saves AI Overviews and AI Mode numbers apart from the Web totals, only through the last final day", async () => {
+      await onlySteps(
+        { builderBlog: true, searchConsole: true, searchConsoleAi: true },
+        BLOG,
+      );
+      feed(article("a1"));
+      const web = [
+        { date: "2026-10-10", clicks: 5, impressions: 40 },
+        { date: "2026-10-12", clicks: 4, impressions: 30 },
+      ];
+      const ai = [{ date: "2026-10-10", clicks: 1, impressions: 9 }];
+      mocks.querySearchAnalytics.mockImplementation(
+        async (args: { scope?: string; startDate: string; endDate: string }) =>
+          (args.scope === "generativeAi" ? ai : web)
+            .filter(
+              ({ date }) => date >= args.startDate && date <= args.endDate,
+            )
+            .map(({ date, ...values }) => ({ keys: [date, POST], ...values })),
+      );
+      const aiCalls = () =>
+        mocks.querySearchAnalytics.mock.calls
+          .map(([args]) => args)
+          .filter((args) => args.scope === "generativeAi");
+
+      await collectContentForAllTenants({
+        now: new Date("2026-10-15T07:00:00Z"),
+      });
+
+      expect(
+        await rows(
+          "SELECT metric_date, metric, value, source FROM analytics_content_metric_snapshots ORDER BY metric_date, metric",
+        ),
+      ).toEqual(
+        [
+          ["2026-10-10", "search_console_ai_clicks", 1, "search_console_ai"],
+          [
+            "2026-10-10",
+            "search_console_ai_impressions",
+            9,
+            "search_console_ai",
+          ],
+          ["2026-10-10", "search_console_clicks", 5, "search_console"],
+          ["2026-10-10", "search_console_impressions", 40, "search_console"],
+          ["2026-10-12", "search_console_clicks", 4, "search_console"],
+          ["2026-10-12", "search_console_impressions", 30, "search_console"],
+        ].map(([metric_date, metric, value, source]) => ({
+          metric_date,
+          metric,
+          value,
+          source,
+        })),
+      );
+      expect(aiCalls()[0].startDate).toBe("2026-05-18");
+      expect(await runWindows("search_console_ai")).toEqual([
+        {
+          window_start: "2026-05-18",
+          window_end: "2026-10-12",
+          row_count: 2,
+          detail: null,
+        },
+      ]);
+
+      mocks.querySearchAnalytics.mockClear();
+      await collectContentForAllTenants({
+        now: new Date("2026-10-16T07:00:00Z"),
+      });
+      expect(
+        aiCalls().map(({ startDate, endDate }) => [startDate, endDate]),
+      ).toEqual([["2026-10-08", "2026-10-12"]]);
     });
 
     it("waits for Search Console's daily page numbers under the current properties before reading queries", async () => {

@@ -29,6 +29,13 @@ describe("site locale redirect", () => {
     expect(response?.headers.get(SSR_QUERY_CACHE_KEY_HEADER)).toBe("query");
   });
 
+  it("redirects an en-us review address to the unprefixed path", () => {
+    const path = "/apps/reviews/figcraft/?q=1#frag";
+    const response = loadLocale("en-us", path);
+    expect(response?.status).toBe(301);
+    expect(response?.headers.get("location")).toBe(path);
+  });
+
   it("leaves a non-default locale on its localized page", () => {
     expect(
       loadLocale("fr-fr", "/apps/?tab=mods&mod=simple-sidebar"),

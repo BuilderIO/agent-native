@@ -34,6 +34,7 @@ import { UrlScreenControls } from "@/components/design/editor/UrlScreenControls"
 import { FusionAppEditsMenu } from "@/components/design/FusionAppEditsMenu";
 import { FusionAppRunsMenu } from "@/components/design/FusionAppRunsMenu";
 import { InviteCommenterButton } from "@/components/design/InviteCommenterButton";
+import { TOGGLE_MINIMAL_UI_SHORTCUT } from "@/components/design/keyboard-shortcuts";
 import { KeyboardShortcutsDialog } from "@/components/design/KeyboardShortcutsDialog";
 import type { LayersPanelNode } from "@/components/design/LayersPanel";
 import { LiveContextMenu } from "@/components/design/LiveContextMenu";
@@ -48,7 +49,7 @@ import { SaveStatusIndicator } from "@/components/visual-editor/SaveStatusIndica
 import { useDesignViewers } from "@/hooks/use-design-viewers";
 import { useSpotlight } from "@/hooks/use-spotlight";
 import { getDesignHostChannel } from "@/host/design-host-channel";
-import { isDesignHostChatEmbed, sendToDesignAgentChat } from "@/lib/agent-chat";
+import { isDesignHostChatEmbed } from "@/lib/agent-chat";
 import {
   DESIGN_IMPORT_FORMATS,
   importFormatsAccept,
@@ -97,6 +98,7 @@ import { mergePresenceUsers, viewingScreenNames } from "./presence-users";
 import { shouldDisableExportsUntilCanvasFramesExist } from "./selection-state";
 import { getDesignBottomToolbarMode } from "./tool-state";
 import { type EditorMode } from "./types";
+import { noteBuildRequested } from "./use-design-build-batch";
 import type { PendingChangesState } from "./use-pending-changes";
 import { renderEditorCanvasArea } from "./view/editor-canvas-area";
 import { editorCommands } from "./view/editor-commands";
@@ -546,6 +548,7 @@ export function useDesignEditorView(editor: {
   const spotlight = useSpotlight(id ?? "");
   const previousViewers = useDesignViewers(
     id ?? "",
+    Boolean(design),
     currentUser
       ? {
           avatarUrl: currentUser.avatarUrl,
@@ -639,7 +642,7 @@ export function useDesignEditorView(editor: {
       </TooltipTrigger>
       <ShortcutTooltipContent
         label={minimalUiToggleLabel}
-        shortcut={"$mod+shift+\\"}
+        shortcut={TOGGLE_MINIMAL_UI_SHORTCUT}
       />
     </Tooltip>
   );
@@ -1389,13 +1392,19 @@ export function useDesignEditorView(editor: {
                 selectedLayers={editorLayerModels.selectedLayerTargets}
                 buildFrames={buildFrames}
                 onRefreshFrame={editorModes.refreshAppFrame}
-                onBuild={(message, frames) =>
-                  sendToDesignAgentChat({
+                onBuild={(message, frames) => {
+                  noteBuildRequested(id);
+                  return runAskAgentSubmit(
+                    {
+                      designId: id,
+                      designTitle: design.title,
+                      activeFile,
+                      layers: [],
+                      instruction: `Build these copies into the app with build-frame-changes: designId ${id}, frameIds ${JSON.stringify(frames.map((frame) => frame.id))}`,
+                    },
                     message,
-                    context: `Build these copies into the app with build-frame-changes: designId ${id}, frameIds ${JSON.stringify(frames.map((frame) => frame.id))}`,
-                    submit: true,
-                  })
-                }
+                  );
+                }}
                 onSubmit={(prompt, layers, image) =>
                   runAskAgentSubmit(
                     {
@@ -1480,6 +1489,7 @@ export function useDesignEditorView(editor: {
             {!(activeFileId && activeFileId in pendingChanges.captureByFrame) &&
             shouldShowVisualEditApplyHint({
               editorCore,
+              editorHistory,
               editorFilesAndSaving,
               editorExportAndHandoff,
             }) ? (

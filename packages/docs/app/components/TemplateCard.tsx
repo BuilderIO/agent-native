@@ -171,12 +171,14 @@ export function TemplateCard(
         ? t("templateLanding.slides.s007")
         : t(`templates.${slug}.description`);
   const screenshots =
-    "launchApp" in props
-      ? {
-          dark: `/app-launch-screenshots/${props.launchApp}-dark.webp`,
-          light: `/app-launch-screenshots/${props.launchApp}-light.webp`,
-        }
-      : props.template.screenshot;
+    slug === "clips"
+      ? TEMPLATE_SCREENSHOTS.clips
+      : "launchApp" in props
+        ? {
+            dark: `/app-launch-screenshots/${props.launchApp}-dark.webp`,
+            light: `/app-launch-screenshots/${props.launchApp}-light.webp`,
+          }
+        : props.template.screenshot;
 
   return (
     <article className="group flex min-w-0 flex-col overflow-hidden border border-solid border-[var(--b-border-subtle)] bg-[var(--b-bg-page)] transition-[background-color] duration-150 ease-[ease] hover:bg-[var(--b-bg-raised)]">

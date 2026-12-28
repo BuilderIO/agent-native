@@ -63,7 +63,7 @@ In Chat kann `rootAuth: true` abhängig vom Home-Pfad die Anmeldung unter `/` au
 | -------------------------- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------- |
 | `_index.tsx`               | `/`                    | Index-Route                                                                                                            |
 | `dashboard.tsx`            | `/dashboard`           | Einfache Seite                                                                                                         |
-| `extensions.$id.tsx`       | `/extensions/:id`      | Nistet innerhalb des `<Outlet/>` von `extensions.tsx`. `$` ist ein dynamischer Parameter                               |
+| `reports.$id.tsx`          | `/reports/:id`         | Nistet innerhalb des `<Outlet/>` von `reports.tsx`. `$` ist ein dynamischer Parameter                                  |
 | `dashboard_.$ticketId.tsx` | `/dashboard/:ticketId` | Ein nachgestelltes `_` überspringt die Verschachtelung unter `dashboard.tsx`, sodass dies eine eigenständige Seite ist |
 | `_app.tsx`                 | (kein URL-Segment)     | Pathless-Layout. Mit `_` präfixieren                                                                                   |
 | `inbox/route.tsx`          | `/inbox`               | Ordnerform. `route.tsx` ist der Index                                                                                  |

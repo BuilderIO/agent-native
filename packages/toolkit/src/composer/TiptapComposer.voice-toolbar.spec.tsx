@@ -343,6 +343,64 @@ describe("TiptapComposer dictation", () => {
     expect(slot("editor")?.textContent).toContain("make the header blue");
   });
 
+  it("keeps an agent response out of the composer after correcting live dictation", async () => {
+    const focusRef =
+      React.createRef<import("./TiptapComposer.js").TiptapComposerHandle>();
+    voice.state = "recording";
+    await act(async () => root.render(<Harness focusRef={focusRef} />));
+
+    await act(async () =>
+      voice.options?.onLiveUpdate("Please fix comment", ""),
+    );
+    await act(async () => {
+      focusRef.current?.setSelection(12, 19);
+      focusRef.current?.insertTextAtCursor("selection");
+    });
+    await act(async () =>
+      voice.options?.onLiveUpdate(
+        "Please fix comment. The agent updated the selected comment.",
+        "",
+      ),
+    );
+
+    expect(slot("editor")?.textContent).toBe("Please fix selection");
+
+    await act(async () => {
+      voice.options?.onTranscript(
+        "Please fix comment. The agent updated the selected comment.",
+      );
+      voice.state = "idle";
+      root.render(<Harness focusRef={focusRef} />);
+    });
+
+    expect(slot("editor")?.textContent).toBe("Please fix selection");
+  });
+
+  it("keeps an edit before the live preview and inserts the final transcript once", async () => {
+    const focusRef =
+      React.createRef<import("./TiptapComposer.js").TiptapComposerHandle>();
+    voice.state = "recording";
+    await act(async () => root.render(<Harness focusRef={focusRef} />));
+
+    await act(async () => voice.options?.onLiveUpdate("dictated phrase", ""));
+    await act(async () => {
+      focusRef.current?.setSelection(1);
+      focusRef.current?.insertTextAtCursor("Manual edit ");
+    });
+    await act(async () =>
+      voice.options?.onLiveUpdate("dictated phrase", " updated"),
+    );
+    await act(async () => {
+      voice.options?.onTranscript("dictated phrase updated");
+      voice.state = "idle";
+      root.render(<Harness focusRef={focusRef} />);
+    });
+
+    expect(slot("editor")?.textContent).toBe(
+      "Manual edit dictated phrase updated. ",
+    );
+  });
+
   it("settles a live preview into one sentence that submits once", async () => {
     const onSubmit = vi.fn();
     voice.state = "recording";

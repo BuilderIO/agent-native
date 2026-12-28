@@ -28,11 +28,11 @@ import { Link, useNavigate } from "react-router";
 
 import { useAssistantReady } from "../shell-ready";
 import { buildSearchIndexAsync, type SearchEntry } from "./docs-content";
-import { docsPathForSlug } from "./docs-locale";
+import { DOCS_HOME_SLUG, docsPathForSlug } from "./docs-locale";
 import { storeApps } from "./store-site/store-content";
 import { listingText } from "./store-site/store-listing-copy";
 import { useModCopy } from "./store-site/store-mods-copy";
-import { mods } from "./store-site/store-mods-data";
+import { publicMods } from "./store-site/store-mods-data";
 import { modHref } from "./store-site/store-pages";
 import { useStorePath, useStoreSite } from "./store-site/store-site-flag";
 import { useDocsTheme } from "./ThemeToggle";
@@ -93,7 +93,7 @@ function resultHref(entry: SearchEntry) {
   return entry.sectionId ? `${entry.path}#${entry.sectionId}` : entry.path;
 }
 
-function search(query: string, index: SearchResult[]): SearchResult[] {
+export function search(query: string, index: SearchResult[]): SearchResult[] {
   if (!query.trim()) return [];
   const q = query.trim().toLowerCase();
   const words = q.split(/\s+/).filter(Boolean);
@@ -114,6 +114,8 @@ function search(query: string, index: SearchResult[]): SearchResult[] {
         if (textLower.includes(word)) score += 3;
       }
       if (keywordsLower.includes(q)) score += 35;
+      // A page that names the query as a whole keyword is the answer to it.
+      if (keywordsLower.split(",").some((k) => k.trim() === q)) score += 200;
       if (pageLower.includes(q)) score += isPageEntry ? 25 : 5;
       if (textLower.includes(q)) score += 20;
       if (sectionLower.includes(q)) score += 30;
@@ -186,7 +188,7 @@ export function SearchModal({
               keywords: app.id + " " + app.category,
             }),
           ),
-          ...mods.map(
+          ...publicMods.map(
             (mod): SearchResult => ({
               kind: "mod",
               page: t("guides.mods"),
@@ -225,7 +227,9 @@ export function SearchModal({
   const queryWords = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const showThemeAction =
     queryWords.length === 0 ||
-    queryWords.every((word) => themeSearchTerms.includes(word));
+    queryWords.every(
+      (word) => word.length > 2 && themeSearchTerms.includes(word),
+    );
   const showSidebarAction =
     queryWords.length === 0 ||
     queryWords.every((word) => sidebarSearchTerms.includes(word));
@@ -513,7 +517,7 @@ export function SearchModal({
             <div className="px-4 py-8 text-center text-sm text-[var(--fg-secondary)]">
               <p className="mb-3">{t("search.noResults", { query })}</p>
               <Link
-                to={docsPathForSlug("getting-started", locale)}
+                to={docsPathForSlug(DOCS_HOME_SLUG, locale)}
                 onClick={onClose}
                 className="inline-flex items-center gap-1 rounded-md border border-[var(--docs-border)] px-3 py-1.5 text-xs text-[var(--fg)] no-underline transition hover:border-[var(--fg-secondary)]"
               >

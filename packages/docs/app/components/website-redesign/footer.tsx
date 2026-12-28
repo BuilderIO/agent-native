@@ -5,7 +5,7 @@ import { Link } from "react-router";
 
 import { ARTICLES_BASE, USE_CASES_BASE } from "../../../lib/site-content";
 import { firstPartyAppUrl } from "../deployment-links";
-import { benchmarkIndex } from "../store-site/benchmark-pages";
+import { benchmarkIndex } from "../store-site/benchmark-index";
 import {
   useStoreSite,
   useStorePath,
@@ -41,6 +41,7 @@ function footerColumns(
         { label: t("store.browseAll"), href: path("/apps") },
         { label: t("guides.mods"), href: path("/apps/mods") },
         { label: t("alternatives.hub"), href: path("/apps/alternatives") },
+        { label: t("store.reviews"), href: path("/apps/reviews/") },
         { label: t("homepage.footer.download"), href: download },
         { label: t("homepage.footer.docs"), href: path("/docs/desktop") },
       ],
@@ -49,7 +50,10 @@ function footerColumns(
       title: t("homepage.footer.framework"),
       links: [
         { label: t("homepage.footer.overview"), href: path("/framework") },
-        { label: t("homepage.footer.docs"), href: path("/docs") },
+        {
+          label: t("homepage.footer.docs"),
+          href: path("/docs/getting-started"),
+        },
         {
           label: t("nav.whatIsAgentNative"),
           href: path("/docs/what-is-agent-native"),
@@ -189,7 +193,7 @@ export function Footer() {
         <div className="flex items-center gap-[var(--spacing-6)]">
           <span className="font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] font-medium tracking-[0.04em] text-[var(--b-text-primary)]">
             {/* i18n-ignore: a year and the wordmark, nothing translatable */}©
-            2026 AGENT-NATIVE
+            {new Date().getUTCFullYear()} AGENT-NATIVE
           </span>
         </div>
 

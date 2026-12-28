@@ -1,0 +1,768 @@
+{
+  "units": {
+    "alt:midjourney:lead": {
+      "h": "85cbabe54dd0",
+      "t": "如果不再使用 Midjourney，改在自己的電腦上生成圖片，要怎麼**讓一系列插畫保持一致的風格**？"
+    },
+    "alt:midjourney:overview": {
+      "h": "477e8489253a",
+      "t": "Midjourney 會處理設定，讓您專心挑選圖片。InvokeAI 提供表單和畫布，方便修改；ComfyUI 則可讓您調整從提示詞到最終檔案的每個步驟。"
+    },
+    "alt:midjourney:orig.intro": {
+      "h": "41af392b883d",
+      "t": "用一句話描述場景，**讓 Midjourney 補上細節**。"
+    },
+    "alt:midjourney:orig.unique": {
+      "h": "6afff6d8b9e3",
+      "t": "Midjourney 有自己的風格，也能學你的風格。**評分圖片建立風格檔案**，供新提示使用。"
+    },
+    "alt:midjourney:orig.good": {
+      "h": "73a159932902",
+      "t": "**您可以從模糊的想法開始。**描述一個場景，例如柔和窗光下的藍色琺瑯水壺，不必先設定模型。"
+    },
+    "alt:midjourney:orig.bad": {
+      "h": "39db7a855df7",
+      "t": "**要把特定細節做對，可能得試好幾次。**參考圖片能提供 Midjourney 靈感，但我們尚未測試它能多貼近參考圖片。"
+    },
+    "alt:midjourney:orig.slides[0].alt": {
+      "h": "451d1f1fb3a1",
+      "t": "完成 Midjourney 影像，夕陽下林中山丘上的城堡"
+    },
+    "alt:midjourney:orig.slides[0].caption": {
+      "h": "537b4c6184e4",
+      "t": "以舊版製作。"
+    },
+    "alt:midjourney:orig.slides[0].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "alt:midjourney:orig.slides[1].alt": {
+      "h": "af96648210ff",
+      "t": "完成 Midjourney 影像，玻璃穹頂和空中花園的河畔小鎮"
+    },
+    "alt:midjourney:orig.slides[2].alt": {
+      "h": "7beeb6c870b6",
+      "t": "完成 Midjourney 影像，雪中的蓬鬆白熊幼崽"
+    },
+    "alt:midjourney:orig.slides[2].caption": {
+      "h": "537b4c6184e4",
+      "t": "以舊版製作。"
+    },
+    "alt:midjourney:orig.slides[2].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "alt:midjourney:orig.rev.intro": {
+      "h": "d4bc92b46e91",
+      "t": "**用簡單文字描述場景，讓 Midjourney 決定風格。** 不必下載模型，但它可能會漏掉提示中的細節。"
+    },
+    "alt:midjourney:orig.rev.good[0]": {
+      "h": "0506f29db838",
+      "t": "**你可以給它看你的意思。**若「old-fashioned」一直給你錯年代，試試對年代的參考圖片。"
+    },
+    "alt:midjourney:orig.rev.good[1]": {
+      "h": "123c0ec33779",
+      "t": "**它能讓簡報動起來。**有人省了好幾小時的投影片插圖，即使之後在 Photoshop 修過也是。"
+    },
+    "alt:midjourney:orig.rev.good[2]": {
+      "h": "738de4845b16",
+      "t": "**你可以修圖片的一部分。**若城堡對但塔看起來不對，在編輯器只抹掉塔，再試一次。"
+    },
+    "alt:midjourney:orig.rev.bad[0]": {
+      "h": "009ba3390452",
+      "t": "**細節可能會消失。** 一位使用者發現，其他模型更精確地遵循提示詞中的細節。"
+    },
+    "alt:midjourney:orig.rev.bad[1]": {
+      "h": "a50178e8eed0",
+      "t": "**種子存不了整個配方。**若你計畫回到一張圖片，提示、模型版本和設定也要保留。"
+    },
+    "alt:midjourney:orig.rev.bad[2]": {
+      "h": "d797c6f2f08b",
+      "t": "**訂閱會累積起來。**Midjourney Basic 每月 $10，或按年付 $96。"
+    },
+    "alt:midjourney:orig.rev.q[0].text": {
+      "h": "59c2451e478c",
+      "t": "我仍在用 Midjourney，因為這些大玩家在風格和創意工作上都這麼差。"
+    },
+    "alt:midjourney:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:midjourney:orig.rev.q[1].text": {
+      "h": "574e37c72f08",
+      "t": "我猜很多人試了之後又彈回 Midjourney，就像我一樣。"
+    },
+    "alt:midjourney:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:midjourney:orig.rev.q[2].text": {
+      "h": "44960f16bba4",
+      "t": "我剛取消 Midjourney 訂閱，對我想做的東西，它感覺落後太多了。"
+    },
+    "alt:midjourney:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:midjourney:orig.rev.q[3].text": {
+      "h": "c277ffbfac31",
+      "t": "我只用過 Midjourney，但你展示的其他模型真的更緊跟提示細節。"
+    },
+    "alt:midjourney:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:midjourney:orig.rev.link": {
+      "h": "7eda137d1d63",
+      "t": "前往 Midjourney"
+    },
+    "alt:midjourney:orig.rev.qa[0].q": {
+      "h": "18de3b97a81a",
+      "t": "我能用圖片作為 Midjourney 的起點嗎？"
+    },
+    "alt:midjourney:orig.rev.qa[0].a": {
+      "h": "95d697b62927",
+      "t": "**可以，適合用來尋找靈感，不適合精準複製。** 提供參考圖片並描述場景，Midjourney 會生成圖片，但細節可能有所變化。"
+    },
+    "alt:midjourney:orig.rev.qa[0].sources[0]": {
+      "h": "24b14ad59a22",
+      "t": "使用參考圖片"
+    },
+    "alt:midjourney:orig.rev.qa[1].q": {
+      "h": "369709bb9cc0",
+      "t": "我能讓 Midjourney 圖片變大嗎？"
+    },
+    "alt:midjourney:orig.rev.qa[1].a": {
+      "h": "5785bd884e92",
+      "t": "**可以，但需要使用創意放大。** 放大可能會改變原始圖片的精細細節。"
+    },
+    "alt:midjourney:orig.rev.qa[1].sources[0]": {
+      "h": "8fa3a904b3a6",
+      "t": "Midjourney 的放大器"
+    },
+    "alt:midjourney:orig.rev.qa[2].q": {
+      "h": "4c3e357918e8",
+      "t": "如何讓一系列圖片有相似外觀？"
+    },
+    "alt:midjourney:orig.rev.qa[2].a": {
+      "h": "70517edda351",
+      "t": "**替圖片評分，建立個人風格檔案。** 在系列中的每個提示都套用該檔案。"
+    },
+    "alt:midjourney:orig.rev.qa[2].sources[0]": {
+      "h": "336b93867f2b",
+      "t": "Midjourney 個人化"
+    },
+    "alt:midjourney:app:invokeai.intro": {
+      "h": "bd1d61fd1e57",
+      "t": "InvokeAI 提供提示詞欄位讓您生成圖片，還有**畫布可讓您只修改選定的部分**。它是免費的開源軟體。"
+    },
+    "alt:midjourney:app:invokeai.unique": {
+      "h": "8f4e2ea14af3",
+      "t": "每張圖片在檔案內保留自己的設定。**Recall all 帶回它的模型、文字和起始編號**，隨時改一處。"
+    },
+    "alt:midjourney:app:invokeai.good": {
+      "h": "c74240f7226c",
+      "t": "**從表單開始。**選擇模型、描述圖片並設定尺寸。"
+    },
+    "alt:midjourney:app:invokeai.bad": {
+      "h": "e050d8d0bdb5",
+      "t": "**生成第一張圖片前，請先下載模型。**Model Manager 可一鍵下載入門套件，但大型檔案需要較長時間。"
+    },
+    "alt:midjourney:app:invokeai.slides[0].alt": {
+      "h": "c539f7d61682",
+      "t": "InvokeAI 左側有提示和尺寸設定，中間是木桌上藍水壺的圖片，右側是畫廊"
+    },
+    "alt:midjourney:app:invokeai.slides[1].alt": {
+      "h": "70aa9ea91c4f",
+      "t": "InvokeAI 的畫布有木桌上藍水壺和一碗檸檬，圖層清單有兩個 inpaint 遮罩，還有 Accept to layer 按鈕"
+    },
+    "alt:midjourney:app:invokeai.rev.intro": {
+      "h": "bc41d5c6e916",
+      "t": "InvokeAI 讓您**從表單開始**，不必連接由步驟組成的流程圖。"
+    },
+    "alt:midjourney:app:invokeai.rev.good[0]": {
+      "h": "7d3a185a43dd",
+      "t": "**你可以修圖片的一部分。**在看起來不對的角畫一個遮罩，描述那裡該放什麼，把結果接受到新圖層。遮罩外一切保留。"
+    },
+    "alt:midjourney:app:invokeai.rev.good[1]": {
+      "h": "7b6119479aa0",
+      "t": "**你可以從停下的地方接續舊圖片。**InvokeAI 把每張圖片的設定存進檔案內，所以 Recall all 能還原它的模型、文字、起始編號和尺寸，即使從下載副本也行。"
+    },
+    "alt:midjourney:app:invokeai.rev.good[2]": {
+      "h": "b68f473c486e",
+      "t": "**客戶工作可以留在你電腦上。**用本地模型，提示和圖片留在你的機器上，網路只在下載模型時需要。"
+    },
+    "alt:midjourney:app:invokeai.rev.bad[0]": {
+      "h": "5651daab4d50",
+      "t": "**預設會要求您建立本機登入帳戶。**管理員帳戶會留在您的伺服器上，不需要電子郵件地址。"
+    },
+    "alt:midjourney:app:invokeai.rev.bad[1]": {
+      "h": "d33ed586909c",
+      "t": "**請預留足夠記憶體。**開發者建議配備 Apple 晶片的 Mac 至少有 16 GB 記憶體，較大型模型則需要更多；他們也將影片支援稱為原型功能。"
+    },
+    "alt:midjourney:app:invokeai.rev.bad[2]": {
+      "h": "de69aaaef6c8",
+      "t": "**為您的模型系列選擇風格檔案。**不用像在 Midjourney 中那樣替圖片排名，而是加入相符的概念或 LoRA。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[0].q": {
+      "h": "534072b0dfb5",
+      "t": "我能一次對許多圖片執行相同步驟嗎？"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[0].a": {
+      "h": "ad4afd6f373e",
+      "t": "**可以，透過工作流程迴圈節點即可。** 工作流程可以對集合中的每個項目重複相同步驟，也可以依序嘗試多個起始編號。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[0].sources[0]": {
+      "h": "d87d6ae894c4",
+      "t": "InvokeAI 談工作流程中的 loop 節點"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[1].q": {
+      "h": "0811e76d9b00",
+      "t": "InvokeAI 需要帳號嗎？"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[1].a": {
+      "h": "4eeaac9eabe2",
+      "t": "**InvokeAI 通常會要求建立本機管理員帳號**，電子郵件則為選填。開發者也說明了如何切換回單一使用者模式。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[1].sources[0]": {
+      "h": "0f18c0398604",
+      "t": "InvokeAI 安裝"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[1].sources[1]": {
+      "h": "11c1b1816bd8",
+      "t": "升級到 InvokeAI 7"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[2].q": {
+      "h": "36bece86f4f7",
+      "t": "圖片的設定在我儲存時去哪裡？"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[2].a": {
+      "h": "10cc78024c51",
+      "t": "**你的提示詞和設定會隨下載檔案一同保存。** 任何取得該檔案的人都能讀取其中的中繼資料，或使用 Recall all 還原設定。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[2].sources[0]": {
+      "h": "09af763e1320",
+      "t": "InvokeAI 談從圖片喚回設定"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[3].q": {
+      "h": "1161fcfcf1f0",
+      "t": "InvokeAI 能讓圖片變大嗎？"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[3].a": {
+      "h": "9f12b7edf56f",
+      "t": "**可以，Upscale 會使用專用模型放大圖片。** 接著，Refine 可以根據您的提示新增細節。"
+    },
+    "alt:midjourney:app:invokeai.rev.qa[3].sources[0]": {
+      "h": "531a54b5c923",
+      "t": "InvokeAI 放大"
+    },
+    "alt:midjourney:app:comfyui.intro": {
+      "h": "e20a2d745e30",
+      "t": "免費開放原始碼應用程式，讓你**選擇模型，並連結把文字變成圖片的步驟**。我們 ComfyUI 圖片中的蝴蝶是一張真實照片，我們用那些步驟縮放它，不是生成的插圖。"
+    },
+    "alt:midjourney:app:comfyui.unique": {
+      "h": "eacf9a8987e9",
+      "t": "ComfyUI 的 PNG 能記住它如何製成。**把它拖回畫布重開配方**，隨時修改。"
+    },
+    "alt:midjourney:app:comfyui.good": {
+      "h": "34705a291839",
+      "t": "**你可以重用工作成果。**店裡產品照片定好尺寸後，下一批交付用同樣步驟。用本地模型你也能離線工作。"
+    },
+    "alt:midjourney:app:comfyui.bad": {
+      "h": "feb25734889c",
+      "t": "**要設定的東西更多。**在 Agent-Native 版中用文字作圖，模型檔案由你提供。單一下載可能要幾 gigabytes。"
+    },
+    "alt:midjourney:app:comfyui.slides[0].alt": {
+      "h": "efbb8e486645",
+      "t": "將儲存的 PNG 丟回後的 ComfyUI 畫布：六個已還原的步驟與其設定在蝴蝶照片旁"
+    },
+    "alt:midjourney:app:comfyui.slides[0].caption": {
+      "h": "0889e9d102cf",
+      "t": "重新開啟一張儲存的圖片。未使用 AI 模型。"
+    },
+    "alt:midjourney:app:comfyui.rev.intro": {
+      "h": "112e6ca4990d",
+      "t": "**沿著線條查看圖片是如何生成的。**您可以修改其中一個步驟，並在生成下一張圖片時保留其他步驟。"
+    },
+    "alt:midjourney:app:comfyui.rev.good[0]": {
+      "h": "637570c354d0",
+      "t": "**你可以一次修一件東西。**若圖片需要合適高大的書封，改尺寸，文字和模型別動。"
+    },
+    "alt:midjourney:app:comfyui.rev.good[1]": {
+      "h": "4b194688b196",
+      "t": "**你可以帶來自己的風格。**一位使用者用自己畫訓練的模型做了一本漫畫。"
+    },
+    "alt:midjourney:app:comfyui.rev.good[2]": {
+      "h": "9bbd233640ac",
+      "t": "**客戶工作可以留在你電腦上。**有了需要的模型和檔案，你就能離線工作。"
+    },
+    "alt:midjourney:app:comfyui.rev.bad[0]": {
+      "h": "cb635134fd0b",
+      "t": "**從範本開始。**範本會顯示步驟之間如何連接，並列出所需的模型檔案。"
+    },
+    "alt:midjourney:app:comfyui.rev.bad[1]": {
+      "h": "dc0297c0fd13",
+      "t": "**處理速度由你的電腦決定。** 在 16 GB 的 Mac 上，本機生成圖片每張至少需要一分鐘，尺寸較大或使用較重的模型時則需要更久。"
+    },
+    "alt:midjourney:app:comfyui.rev.bad[2]": {
+      "h": "6fe1151f337f",
+      "t": "**請等到期限過後再更新。**有位 Windows 使用者回報更新 ComfyUI 時遇到問題。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[0].text": {
+      "h": "f872d1a0c12f",
+      "t": "…一旦習慣了，我覺得它是個不錯的介面。若迷路，從複製貼上一個工作流程開始。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:midjourney:app:comfyui.rev.q[1].text": {
+      "h": "de0458251f0c",
+      "t": "我最近在用 ComfyUI，文件叫我把節點設定的截圖拖過去載入。我不相信，但它成功了。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:midjourney:app:comfyui.rev.q[2].text": {
+      "h": "2dda1759d981",
+      "t": "我喜歡透過 ComfyUI 在本地執行 Flux2。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:midjourney:app:comfyui.rev.q[3].text": {
+      "h": "e4091a16e312",
+      "t": "用 ComfyUI 的默認 z-image 工作流程，生成單張圖片就花了我 399 秒，期間電腦凍結，AirPods 也失去了聲音。"
+    },
+    "alt:midjourney:app:comfyui.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:midjourney:app:comfyui.rev.q[4].text": {
+      "h": "a647514b3392",
+      "t": "我用的是全 AMD 系統，配備 9070（不是 XT），這幾週一直在跟 Comfy UI 奮戰……"
+    },
+    "alt:midjourney:app:comfyui.rev.q[4].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs，2025"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[0].q": {
+      "h": "e939cc15fe75",
+      "t": "ComfyUI 需要 NVIDIA 顯示卡嗎？"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[0].a": {
+      "h": "faeea0c481ba",
+      "t": "**不會，有些 AMD 和 Intel 顯示卡也能使用。** 在 Mac 上，ComfyUI Desktop 需要 Apple 晶片和至少 8 GB 記憶體，建議使用 16 GB；較大的模型則需要更多記憶體。"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[0].sources[0]": {
+      "h": "663b077264fe",
+      "t": "ComfyUI 的需求"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[0].sources[1]": {
+      "h": "25ef123dc171",
+      "t": "Mac 上的 ComfyUI Desktop"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[1].q": {
+      "h": "b29cd8e6d506",
+      "t": "我能複製別人的 ComfyUI 配方嗎？"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[1].a": {
+      "h": "fb06443f2450",
+      "t": "**將 PNG 拖到畫布上，即可載入已儲存的工作流程。** 如果沒有顯示任何內容，請索取工作流程檔案，並確認您有安裝所需模型和附加元件。"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[1].sources[0]": {
+      "h": "27200461804a",
+      "t": "ComfyUI 的工作流程指南"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[2].q": {
+      "h": "60bd801614a7",
+      "t": "ComfyUI 能做影片嗎？"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[2].a": {
+      "h": "78f974312144",
+      "t": "**可以，但短短一段影片就可能吃掉大量時間和記憶體。** 一位 MacBook Pro 使用者花了一個多小時，才做出九秒的影片。另一位使用者在為照片做動畫時，記憶體差點用完。"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[2].sources[0]": {
+      "h": "e866c9eddf22",
+      "t": "從照片做一段影片"
+    },
+    "alt:midjourney:app:comfyui.rev.qa[2].sources[1]": {
+      "h": "178dece9b7c1",
+      "t": "在 MacBook Pro 上做影片"
+    },
+    "alt:midjourney:out:invokeai.action": {
+      "h": "8067db715175",
+      "t": "前往 InvokeAI"
+    },
+    "alt:midjourney:compat.heading": {
+      "h": "84ecdb5e7db9",
+      "t": "你能把你的 Midjourney 圖片帶走嗎？"
+    },
+    "alt:midjourney:compat.body": {
+      "h": "7ae96cd7d9f0",
+      "t": "**除了圖片，也請保留提示。** 如果您分享 InvokeAI 或 ComfyUI 檔案，收件者可能看得到檔案內儲存的設定。"
+    },
+    "alt:midjourney:compat.evidence": {
+      "h": "b1764008c2b5",
+      "t": "ComfyUI 如何儲存工作流程"
+    },
+    "alt:midjourney:compat.table.takeaway": {
+      "h": "4f7f48ff1986",
+      "t": "**連同圖片一起帶上提示詞和設定**，並預期需要在新工具中重新建立步驟。"
+    },
+    "alt:midjourney:compat.table.caption": {
+      "h": "05ce46b4f201",
+      "t": "完成的 Midjourney 圖片不含可編輯傳回的工作流程。"
+    },
+    "alt:midjourney:compat.table.col[0]": {
+      "h": "e84d2bf2f881",
+      "t": "完成的 Midjourney 圖片"
+    },
+    "alt:midjourney:compat.table.col[1]": {
+      "h": "58c0877c9747",
+      "t": "你在新應用程式中製作的圖片"
+    },
+    "alt:midjourney:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "預期結果"
+    },
+    "alt:midjourney:compat.table.row[0].c[0]": {
+      "h": "fc8d83c63b9e",
+      "t": "可作圖片編輯"
+    },
+    "alt:midjourney:compat.table.row[0].c[1]": {
+      "h": "57c5ae7e4894",
+      "t": "設定存在檔案中（文件）"
+    },
+    "alt:midjourney:compat.table.row[0].c[2]": {
+      "h": "efae03beac7d",
+      "t": "Recall 只適用於在 InvokeAI 製作的圖片，**不適用於從 Midjourney 下載的圖片**。即使輸入相同文字，換個模型也可能呈現不同風格。"
+    },
+    "alt:midjourney:compat.table.row[1].c[0]": {
+      "h": "fc8d83c63b9e",
+      "t": "可作圖片編輯"
+    },
+    "alt:midjourney:compat.table.row[1].c[1]": {
+      "h": "29427f95d99b",
+      "t": "PNG 能帶它的配方（文件）"
+    },
+    "alt:midjourney:compat.table.row[1].c[2]": {
+      "h": "31158654c58e",
+      "t": "將 ComfyUI 製作的 PNG 拖回畫布，即可重新開啟其中的步驟。**您仍需要安裝它使用的模型和附加元件。**"
+    },
+    "alt:midjourney:cred[0].text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "alt:midjourney:cred[1].text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "alt:midjourney:cred[2].text": {
+      "h": "40214e142360",
+      "t": "Midjourney 圖片：以舊版製作。"
+    },
+    "alt:midjourney:cred[3].text": {
+      "h": "55d0a544d4c3",
+      "t": "ComfyUI 的圖片：一張以無 AI 模型方式縮放的真實照片和一張重新打開的已存圖片，外加一張在本地以 SD 1.5 融圖（inpainting）重繪的沙漠巴士圖。"
+    },
+    "orig:midjourney:plans": {
+      "h": "668ed49c7626",
+      "t": "Midjourney 的 Basic 方案每月 $10，按年付費則是 $96。"
+    },
+    "orig:midjourney:guideLink": {
+      "h": "5f2883569e1d",
+      "t": "比較免費的 Midjourney 替代方案"
+    },
+    "orig:midjourney:win.alt": {
+      "h": "af96648210ff",
+      "t": "Midjourney 生成的河畔小鎮成品圖，有玻璃穹頂和空中花園"
+    },
+    "orig:midjourney:slides[0].alt": {
+      "h": "af96648210ff",
+      "t": "Midjourney 生成的河畔小鎮成品圖，有玻璃穹頂和空中花園"
+    },
+    "orig:midjourney:slides[1].alt": {
+      "h": "451d1f1fb3a1",
+      "t": "Midjourney 生成的林木山丘城堡日落成品圖"
+    },
+    "orig:midjourney:slides[1].caption": {
+      "h": "537b4c6184e4",
+      "t": "使用較舊版本製作。"
+    },
+    "orig:midjourney:slides[1].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "菊草葉"
+    },
+    "orig:midjourney:slides[2].alt": {
+      "h": "7beeb6c870b6",
+      "t": "Midjourney 生成的雪地白色毛茸茸小熊成品圖"
+    },
+    "orig:midjourney:slides[2].caption": {
+      "h": "537b4c6184e4",
+      "t": "使用較舊版本製作。"
+    },
+    "orig:midjourney:slides[2].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "菊草葉"
+    },
+    "orig:midjourney:perf.summary": {
+      "h": "c8745d2b4c1c",
+      "t": "在 16 GB 的 Mac 上，Midjourney 完成三項圖片工作都比 ComfyUI 或 InvokeAI 快得多。"
+    },
+    "orig:midjourney:perf.scope": {
+      "h": "c7bbff7041ca",
+      "t": "三項工作的中位時間，每項各跑三輪 · 2026 年 12 月 27 日"
+    },
+    "orig:midjourney:perf.method": {
+      "h": "6d9cf454bac7",
+      "t": "2026 年 12 月 27 日，我們計時了使用每月 Basic 方案的 Midjourney 網站（V7、Fast 模式、正方形、Standard、關閉個人化），以及在一台 16 GB 記憶體的 M4 Mac 上搭配 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在這台 Mac 上運算，Midjourney 則透過我們的網路連線在自家伺服器上執行。每項工作是一次產生四張圖片的要求，各執行三次。從送出要求計時到四張完成的圖片全部顯示且進度標記消失，排隊等待也算在內。ComfyUI 的圖片為 1024 × 1024。撰寫提示、選擇 Remix、塗遮罩與載入步驟都在開始計時前完成。兩款應用程式修改圖片局部的方式不同。Midjourney 用 Remix Strong 依新提示重做圖片，ComfyUI 則重畫我們塗過的區域。Midjourney 從畫面上第一次顯示已收到要求時開始計時，ComfyUI 從按下 Run 時開始。在 Midjourney 的一次修改中，最後一張圖片先出現在側邊縮圖列，之後我們才能看到四張原尺寸圖片，我們採用較早的那個時間點。"
+    },
+    "orig:midjourney:perf.limits": {
+      "h": "084c74bdb636",
+      "t": "這裡量的是時間，不是圖片品質或操作反應。換一台電腦，ComfyUI 的時間會不同。InvokeAI 7.0.1 在同一台 Mac（macOS 26.7）上用相同的模型檔案、提示詞、種子和設定做了同樣的三項工作。它使用 torch 2.7.1，ComfyUI 使用 torch 2.16.0。兩者沒有輪流進行：ComfyUI 先完成了全部回合。InvokeAI 從我們按下 Invoke 時開始計時。它劃分取樣步驟和重繪局部的方式不同，所以兩個應用程式產生的圖片不一樣。"
+    },
+    "orig:midjourney:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次執行結果"
+    },
+    "cmp:midjourney:gridIntro": {
+      "h": "04535f86e43a",
+      "t": "**Midjourney 不需要本機設定。**這三款應用程式都能根據文字生成圖片，也能編輯圖片的部分區域。\n\nInvokeAI 在自己的電腦上更容易上手，ComfyUI 則能讓您重用相同步驟來製作另一張圖片。"
+    },
+    "cmp:midjourney:takeaway": {
+      "h": "2455f13f59b9",
+      "t": "**若想快速產生點子，例如書籍封面或投影片插圖，可保留使用 Midjourney**，這類情況你只想輸入一句話，跳過模型設定。\n\n**若想從提示詞生成圖片，並一次修飾一個局部，可選擇 InvokeAI。** 其 Generate 面板是一個表單，Model Manager 會為你安裝一個入門模型。\n\n**若需要為產品照片目錄套用相同的處理方式，可選擇 ComfyUI。** 你可以儲存這些步驟、更改其中一環，再重新執行。\n\n只要你提供本機模型和足夠的記憶體 (Mac 建議至少 16 GB)，這兩款本機工具都會將客戶圖片保留在你的電腦上。"
+    },
+    "cmp:midjourney:method": {
+      "h": "67ccc1378f8f",
+      "t": "我們檢查了三個應用程式的文件，並閱讀了第一手說明。2026 年 12 月 26 日，我們檢查了 ClickUp 的硬體比較和 Zapier 的 Midjourney 網頁應用程式指南。我們沒有測試個別的瀏覽器或作業系統。InvokeAI 的各列來自它的 7.0.1 版文件。我們用這個應用程式做了圖片，但沒有測試表格中的功能。我們只在速度測試中使用 Midjourney Basic 方案。我們沒有測試任何應用程式多緊貼提示或參考圖片。對一張圖片做變體，我們留在了功能表格之外。Get 安裝的是我們沒有測試過的 ComfyUI 0.49.0 修改副本。2026 年 12 月 24 日，我們在配備 16 GB 記憶體的 Mac 上，用同一台 Mac 上的模型做了 InvokeAI 的水壺圖片。完成的 Midjourney 圖片是 Dennis Sylvester Hurd 和 Chikorita 分享的範例。\n\n最後更新 2026 年 12 月。"
+    },
+    "cmp:midjourney:row:pictures-from-a-description.note": {
+      "h": "4d684e8dd2cf",
+      "t": "Midjourney 加上它自己的風格。在 ComfyUI 中外觀取決於你選的模型。InvokeAI 的 Generate 面板要模型、提示和尺寸，然後作圖。"
+    },
+    "cmp:midjourney:row:change-one-part-of-a-picture.note": {
+      "h": "6395539544e9",
+      "t": "在 Midjourney 編輯器抹掉一塊，或在 ComfyUI 畫遮罩。在 InvokeAI 的 Canvas 中，你在要改的部分畫遮罩並描述那裡該放什麼。"
+    },
+    "cmp:midjourney:row:follow-a-reference-picture.note": {
+      "h": "7bca7b243c3e",
+      "t": "Midjourney 用它當靈感。用對的模型，ComfyUI 也能跟它的輪廓或姿勢。InvokeAI 透過額外模型用參考圖片，控制圖層能跟邊緣、深度或姿勢。"
+    },
+    "cmp:midjourney:row:make-a-picture-larger.note": {
+      "h": "67e1d8d48e35",
+      "t": "Midjourney 提供創意放大。ComfyUI 能直接縮放或用放大模型。InvokeAI 的 Upscale 面板先用放大器模型放大，然後能用主模型加細節。"
+    },
+    "cmp:midjourney:row:browse-other-people-s-pictures-for-ideas.note": {
+      "h": "23e3cd8d88cb",
+      "t": "Midjourney 的 Explore 頁面會顯示其他人的圖片和影片，以及他們的提示詞和設定。ComfyUI 有可瀏覽現成配方的頁面。InvokeAI 的 Gallery 會存放您的媒體，以及同一伺服器上其他人分享給您的看板。我們在 InvokeAI 中找不到可瀏覽他人圖片來尋找靈感的地方。"
+    },
+    "cmp:midjourney:row:works-without-setting-up-a-model.note": {
+      "h": "95130380c7c9",
+      "t": "ComfyUI 範本列出缺少什麼並可抓取。預期下載幾 gigabytes。InvokeAI 引導你一鍵安裝入門包，或加外部服務商金鑰並為每張圖付費給那家服務商。"
+    },
+    "cmp:midjourney:row:keep-pictures-private.note": {
+      "h": "efd0e636b25a",
+      "t": "Midjourney 生成的內容預設為公開。只有 Pro 和 Mega 方案提供 Stealth mode，可在其網站上對其他使用者隱藏內容。ComfyUI 會將圖片保存在您的電腦上，除非您使用雲端模型。使用本機模型時，InvokeAI 會將提示詞和圖片保存在您的電腦上；使用外部服務商的模型時，內容則會傳給該服務商。"
+    },
+    "cmp:midjourney:row:short-videos.note": {
+      "h": "5b7dd419fe6a",
+      "t": "所有 Midjourney 方案都能將起始圖片轉成 5 秒影片並延長影片。在 ComfyUI 中，影片長度取決於模型和您的記憶體。InvokeAI 能根據文字或起始圖片製作短片，但開發者稱影片為原型功能，因此使用時可能會遇到一些問題。"
+    },
+    "cmp:midjourney:row:learns-your-taste.note": {
+      "h": "dbf71c92b428",
+      "t": "Midjourney 從你評分的圖片建立風格。在 ComfyUI 和 InvokeAI 中，你能加一個叫 concept 或 LoRA 的小檔案來複製外觀。"
+    },
+    "cmp:midjourney:row:choose-your-model.note": {
+      "h": "91ad1b751561",
+      "t": "Midjourney 提供它自己的版本。ComfyUI 執行多個模型家族。InvokeAI 在你電腦上執行 FLUX、SDXL 和 Z-Image 等開源家族，也能呼叫外部服務商。"
+    },
+    "cmp:midjourney:row:reopen-the-steps-behind-a-picture.note": {
+      "h": "5678dd6f1143",
+      "t": "把存有工作流程的 ComfyUI PNG 拖到畫布重開步驟。Midjourney 讓你重用文字和叫種子的起始編號。InvokeAI 把每張圖片設定存進檔案內，Recall all 把它們帶回來。"
+    },
+    "cmp:midjourney:row:run-a-job-on-many-files-by-itself.note": {
+      "h": "ab659844dd01",
+      "t": "ComfyUI 可以透過指令碼操作。Midjourney 的條款不允許自動輸入，因此指令碼無法代您操作。在 InvokeAI 中，工作流程可以為集合中的每個項目重複相同步驟。"
+    },
+    "cmp:midjourney:row:works-on-any-computer.note": {
+      "h": "8b4e5e9f31b6",
+      "t": "Midjourney 在它的伺服器上製作圖片，所以你可以用沒有強大顯示卡的網頁瀏覽器。ComfyUI 為它的 Mac 桌面應用程式建議至少 16 GB 記憶體，該程式需要 Apple 晶片和至少 8 GB。InvokeAI 在 macOS 14 或更新版上運行，全部 Apple silicon Mac 都可以，建議 16 GB 以上記憶體。"
+    },
+    "cmp:midjourney:row:work-offline.note": {
+      "h": "67e812d30e05",
+      "t": "若模型在您的電腦上，您可以在 ComfyUI 中離線生成圖片。Midjourney 使用自家伺服器的圖形處理器生成圖片，因此無法離線建立圖片。將模型下載到電腦後，InvokeAI 只在下載時需要網際網路；使用外部服務商的模型時，每次生成圖片都需要網際網路。"
+    },
+    "cmp:midjourney:fb[0].love": {
+      "h": "98a9b11a837e",
+      "t": "**人們喜歡它的風格**和實驗時偶然發現的想法。"
+    },
+    "cmp:midjourney:fb[0].miss": {
+      "h": "a9fee3ed2551",
+      "t": "**人們想要精確控制。**Midjourney 可能漏掉提示中的細節。有人希望有更容易做小改的方法。"
+    },
+    "cmp:midjourney:fb[0].q[0].text": {
+      "h": "59c2451e478c",
+      "t": "我仍在用 Midjourney，因為這些大玩家在風格和創意工作上都這麼差。"
+    },
+    "cmp:midjourney:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:midjourney:fb[0].q[1].text": {
+      "h": "c1c12e50d9b8",
+      "t": "在我經驗中，MidJourney 做出的整體影像最好看，但最不跟你的提示。"
+    },
+    "cmp:midjourney:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:midjourney:fb[0].q[2].text": {
+      "h": "c277ffbfac31",
+      "t": "我只用過 Midjourney，但你展示的其他模型真的更緊跟提示細節。"
+    },
+    "cmp:midjourney:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:midjourney:fb[1].love": {
+      "h": "bfe9f7634728",
+      "t": "**他們能存、改和再跑的配方**，在自己的電腦上。"
+    },
+    "cmp:midjourney:fb[1].miss": {
+      "h": "7307c8dd87e9",
+      "t": "**足夠的顯示記憶體，還有更容易的開始。** modest 電腦可能讓它慢得痛苦。"
+    },
+    "cmp:midjourney:fb[1].q[0].text": {
+      "h": "4fe7651e3a87",
+      "t": "你可以建立合你用的工作流程並存起來"
+    },
+    "cmp:midjourney:fb[1].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:midjourney:fb[1].q[1].text": {
+      "h": "fce0d0c58cc4",
+      "t": "comfyui 一定會支援它，一旦習慣了，我覺得它是個不錯的介面。"
+    },
+    "cmp:midjourney:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:midjourney:fb[1].q[2].text": {
+      "h": "a647514b3392",
+      "t": "我用的是全 AMD 系統，配備 9070（不是 XT），我已經跟 Comfy UI 奮戰好幾週了……"
+    },
+    "cmp:midjourney:fb[1].q[2].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs，2025"
+    },
+    "cmp:midjourney:trial.summary": {
+      "h": "c8745d2b4c1c",
+      "t": "在 16 GB 的 Mac 上，Midjourney 完成三項圖片工作都比 ComfyUI 或 InvokeAI 快得多。"
+    },
+    "cmp:midjourney:trial.method": {
+      "h": "8d1334921853",
+      "t": "2026 年 12 月 27 日，我們計時了使用每月 Basic 方案的 Midjourney 網站（V7、Fast 模式、正方形、Standard、關閉個人化），以及在一台 16 GB 記憶體的 M4 Mac 上搭配 SDXL Base 1.0 的 ComfyUI 0.50.0。ComfyUI 在這台 Mac 上運算，Midjourney 則透過我們的網路連線在自家伺服器上執行。每項工作是一次產生四張圖片的要求，各執行三次。從送出要求計時到四張完成的圖片全部顯示且進度標記消失，排隊等待也算在內。ComfyUI 的圖片為 1024 × 1024。撰寫提示、選擇 Remix、塗遮罩與載入步驟都在開始計時前完成。兩款應用程式修改圖片局部的方式不同。Midjourney 用 Remix Strong 依新提示重做圖片，ComfyUI 則重畫我們塗過的區域。Midjourney 從畫面上第一次顯示已收到要求時開始計時，ComfyUI 從按下 Run 時開始。在 Midjourney 的一次修改中，最後一張圖片先出現在側邊縮圖列，之後我們才能看到四張原尺寸圖片，我們採用較早的那個時間點。這裡量的是時間，不是圖片品質或操作反應。換一台電腦，ComfyUI 的時間會不同。InvokeAI 7.0.1 在同一台 Mac（macOS 26.7）上用相同的模型檔案、提示詞、種子和設定做了同樣的三項工作。它使用 torch 2.7.1，ComfyUI 使用 torch 2.16.0。兩者沒有輪流進行：ComfyUI 先完成了全部回合。InvokeAI 從我們按下 Invoke 時開始計時。它劃分取樣步驟和重繪局部的方式不同，所以兩個應用程式產生的圖片不一樣。"
+    },
+    "cmp:midjourney:qa[0][0]": {
+      "h": "303b751dadc9",
+      "t": "ComfyUI 真的免費嗎？"
+    },
+    "cmp:midjourney:qa[0][1]": {
+      "h": "399784f899e0",
+      "t": "**可以，在自己的電腦上執行即可。** 雲端電腦和 App 內的部分託管模型會額外收費，兩者都是選用功能。"
+    },
+    "cmp:midjourney:qa[0][2]": {
+      "h": "ed9c9e88c8b4",
+      "t": "ComfyUI 的價格"
+    },
+    "cmp:midjourney:qa[1][0]": {
+      "h": "6495fa5369ca",
+      "t": "InvokeAI 真的免費嗎？"
+    },
+    "cmp:midjourney:qa[1][1]": {
+      "h": "739ca6dd0903",
+      "t": "**可以，在自己的電腦上搭配本機模型執行**，只需負擔硬體和電費。選用的外部服務商會按請求次數收費。"
+    },
+    "cmp:midjourney:qa[1][2]": {
+      "h": "8de462a500ab",
+      "t": "InvokeAI 的模型指南"
+    },
+    "cmp:midjourney:qa[2][0]": {
+      "h": "4323ab4f098c",
+      "t": "ComfyUI 和 InvokeAI 會在我 Mac 上執行嗎？"
+    },
+    "cmp:midjourney:qa[2][1]": {
+      "h": "f9010b03b3ef",
+      "t": "**兩者都需要 Apple 晶片，建議配備 16 GB 記憶體。** ComfyUI Desktop 最低需要 8 GB；InvokeAI 需要 macOS 14 或更新版本。兩款 App 使用較大型模型時都需要更多記憶體。"
+    },
+    "cmp:midjourney:qa[2][2]": {
+      "h": "cc0c2be9ac35",
+      "t": "InvokeAI 的需求"
+    },
+    "cmp:midjourney:qa[3][0]": {
+      "h": "45a3c6fb420f",
+      "t": "我能販售我做的東西嗎？"
+    },
+    "cmp:midjourney:qa[3][1]": {
+      "h": "44ad49eb5b63",
+      "t": "**本機應用程式由模型本身的授權決定。** InvokeAI 和 ComfyUI 是開放原始碼軟體，但部分開放模型限制商業使用，Midjourney 則在其條款中訂定商業使用規則。"
+    },
+    "cmp:midjourney:qa[3][2]": {
+      "h": "ffbc3679a780",
+      "t": "Midjourney 的條款"
+    },
+    "cmp:midjourney:qa[4][0]": {
+      "h": "6057ae9e4d83",
+      "t": "我一定要用方塊畫布嗎？"
+    },
+    "cmp:midjourney:qa[4][1]": {
+      "h": "35a133219908",
+      "t": "**在這兩款應用程式中，都不適合用來畫第一張圖。**在 ComfyUI 中從範本或 App Mode 開始，或在 InvokeAI 中使用 Generate 面板；只有想查看每個步驟時，才打開完整的節點檢視。"
+    },
+    "cmp:midjourney:qa[4][2]": {
+      "h": "a487ee9c2ce9",
+      "t": "InvokeAI 工作流程"
+    },
+    "cmp:midjourney:qa[5][0]": {
+      "h": "25a3f51146ec",
+      "t": "我的圖片是私密的嗎？"
+    },
+    "cmp:midjourney:qa[5][1]": {
+      "h": "51f73e48c0c4",
+      "t": "**在 ComfyUI 或 InvokeAI 中使用本機模型，作品會留在你的電腦上。**外部模型會收到你傳送的內容；除非你在 Pro 或 Mega 方案中付費使用 Stealth mode，否則 Midjourney 的作品預設為公開。"
+    },
+    "cmp:midjourney:qa[5][2]": {
+      "h": "8de462a500ab",
+      "t": "InvokeAI 的模型指南"
+    },
+    "gr:alternatives/midjourney:ComfyUI:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "t": "完成的 Midjourney 圖片不含 ComfyUI 工作流程。提示和參考圖片帶過去得如何我們尚未測試。"
+    },
+    "gr:alternatives/midjourney:ComfyUI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/midjourney:Midjourney:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "t": "完成的 Midjourney 圖片不含 ComfyUI 工作流程。提示和參考圖片帶過去得如何我們尚未測試。"
+    },
+    "gr:alternatives/midjourney:Midjourney:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "gr:alternatives/midjourney:InvokeAI:Compatibility.s": {
+      "h": "c1134774bc54",
+      "t": "完成的 Midjourney 圖片不含 InvokeAI 設定。提示和參考圖片帶過去得如何我們尚未測試。"
+    },
+    "gr:alternatives/midjourney:InvokeAI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    }
+  }
+}

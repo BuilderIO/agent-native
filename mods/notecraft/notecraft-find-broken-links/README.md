@@ -9,4 +9,4 @@ Scan your notebooks from search and list unresolved local link targets without c
 
 ## Source and verification
 
-Apply `changes.patch` on top of the NoteCraft `v0.0.34` web build (`f3b267d4c2e13ea82058001ad140839b9d851b0e`). Open notebook search in a workspace with valid local links, external web links, and unresolved local targets, click **Find broken links**, confirm only unresolved local targets appear and zero new pages are created on disk, and press **Esc** to close cleanly.
+Apply `changes.patch` on top of the NoteCraft `v0.0.42` web build (`54e9c1ff76c9c4844569d90e18003cf6104edfe5`). Open notebook search in a workspace with valid local links, external web links, and unresolved local targets, click **Find broken links**, confirm only unresolved local targets appear and zero new pages are created on disk, and press **Esc** to close cleanly.

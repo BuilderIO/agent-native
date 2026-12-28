@@ -15,6 +15,8 @@ import {
 } from "../server/lib/agent-frame-load.js";
 import {
   checkAgentFrameClip,
+  cleanupAfterFrameFailure,
+  cleanupAfterFrameSuccess,
   describeFrameFailure,
   frameFailureStatus,
 } from "../server/lib/agent-frame-request.js";
@@ -43,6 +45,7 @@ import {
   SourceFrameEvidenceError,
   sourceIntervalLimitMs,
 } from "../server/lib/source-frame-evidence.js";
+import { frameRecording, viewerCuts } from "../server/lib/viewer-cuts.js";
 import { numberListParam } from "./lib/cli-params.js";
 
 const MAX_FRAMES_PER_CALL = 4;
@@ -748,7 +751,10 @@ export default defineAction({
           "unsupported",
         );
       }
-      if (timeline.hasCuts && !access.viewerIsOwner) {
+      if (
+        !access.viewerIsOwner &&
+        viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
+      ) {
         return failWithNextStep(
           "source_timeline_unavailable",
           403,
@@ -765,6 +771,17 @@ export default defineAction({
 
     // A still image has one frame, the picture itself.
     if (isImageRecording(recording)) {
+      if (
+        !access.viewerIsOwner &&
+        viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
+      )
+        return failWithNextStep(
+          "not_ready",
+          409,
+          "This clip isn't available right now.",
+          "Contact the owner.",
+          "processing",
+        );
       let image: Uint8Array;
       try {
         image = await loadScreenshotJpeg(recording);
@@ -795,6 +812,25 @@ export default defineAction({
       };
     }
 
+    const mediaRecording = await frameRecording(
+      recording,
+      access.viewerIsOwner,
+    );
+    if (!mediaRecording)
+      return failWithNextStep(
+        "not_ready",
+        409,
+        "This clip is unavailable.",
+        "Try again later.",
+        "processing",
+      );
+    const mediaTimeline =
+      mediaRecording === recording
+        ? timeline
+        : buildAgentEditedTimeline(
+            mediaRecording.editsJson,
+            mediaRecording.durationMs,
+          );
     const recommendedFrames = await recommendedAgentFrames(recording);
     const requested =
       args.atMs ??
@@ -823,16 +859,16 @@ export default defineAction({
 
     // One at a time: the first miss cuts and stores the clip's recommended
     // frames from a single download, and the rest are served from them.
-    const media = createAgentFrameMediaSource(recording);
+    const media = createAgentFrameMediaSource(mediaRecording);
     try {
       for (const [atMs, askedAtMs] of asked) {
         try {
           const loaded = await loadAgentFrame(
-            recording,
-            timeline.toSourceMs(atMs),
+            mediaRecording,
+            mediaTimeline.toSourceMs(atMs),
             { media },
           );
-          const servedAtMs = timeline.fromSourceMs(loaded.atMs);
+          const servedAtMs = mediaTimeline.fromSourceMs(loaded.atMs);
           const data = Buffer.from(loaded.frame).toString("base64");
           if (data.length > MAX_IMAGE_BASE64_CHARS) {
             failures.push({
@@ -858,11 +894,26 @@ export default defineAction({
           failures.push(frameFailureOf(atMs, error));
         }
       }
-    } finally {
-      await media.cleanup();
+    } catch (error) {
+      await cleanupAfterFrameFailure(() => media.cleanup());
+      throw error;
     }
 
-    if (frames.length === 0) return failAllFrames(failures);
+    if (frames.length === 0) {
+      await cleanupAfterFrameFailure(() => media.cleanup());
+      return failAllFrames(failures);
+    }
+    try {
+      await cleanupAfterFrameSuccess(() => media.cleanup());
+    } catch {
+      return failWithNextStep(
+        "frame_extraction_failed",
+        502,
+        "Recording media cleanup failed.",
+        "Retry once; if it continues, report the cleanup error.",
+        "cleanup",
+      );
+    }
 
     return {
       ...summary,

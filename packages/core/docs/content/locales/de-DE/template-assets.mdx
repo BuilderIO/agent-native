@@ -139,7 +139,7 @@ Generieren und wählen Sie Markenmedien aus, ohne Codex, Claude Code, Claude ode
 1. **Einmal installieren.** Dadurch werden die Skill-Anweisungen hinzugefügt und der gehostete MCP-Connector zusammen registriert:
 
    ```bash
-   npx @agent-native/core@latest skills Assets hinzufügen # Alias: Image-Generierung
+   npx @agent-native/core@latest skills add assets # Alias: image-generation
    ```
 
    Standard-Client ist `codex`; Fügen Sie `--client claude-code` oder `--client all` für andere hinzu.
@@ -147,7 +147,7 @@ Generieren und wählen Sie Markenmedien aus, ohne Codex, Claude Code, Claude ode
    Skills CLI, verwenden Sie:
 
    ```bash
-   npx skills@latest add BuilderIO/agent-native --skill asset
+   npx skills@latest add BuilderIO/agent-native --skill assets
    ```
 
    Der Vercel/open Skills CLI installiert nur die Anweisungsdatei; Das ist nicht der Fall
@@ -155,9 +155,9 @@ Generieren und wählen Sie Markenmedien aus, ohne Codex, Claude Code, Claude ode
    das Ein-Befehl-Setup.
 
 2. **Fragen Sie nach Bildern.** Im Chat Ihres Agenten: „Generieren Sie drei Blog-Hero-Optionen aus den Acme-Produktaufnahmen.“ Der Agent öffnet die Auswahl mit Kandidatenbildern, die Sie neu generieren, neu abstimmen (Eingabeaufforderung, Seitenverhältnis, Anzahl) und aus denen Sie auswählen können.
-3. **Pick.** In Inline-Hosts (ChatGPT, Claude.ai, Claude Desktop-Hauptchat) wird der Picker direkt im Chat gerendert – klicken Sie auf einen Kandidaten und die Auswahl wird automatisch zurückgesendet. Auf CLI/Nur-Link-Hosts (Codex, Claude Code, Claude Desktop-Registerkarte „Code“) erhalten Sie einen Link **„In Assets öffnen →“**; Öffnen Sie es, wählen Sie es im Browser aus und fügen Sie dann die kopierte Übergabezusammenfassung wieder in Ihren Chat ein – oder sagen Sie einfach „Bild A verwenden“.
+3. **Pick.** In Inline-Hosts (ChatGPT, Claude.ai, Claude Desktop-Hauptchat) wird der Picker direkt im Chat gerendert – klicken Sie auf einen Kandidaten und die Auswahl wird automatisch zurückgesendet. Auf CLI/Nur-Link-Hosts (Codex, Claude Code, Registerkarte „Code“ in Claude Desktop) erhalten Sie einen Link **„In Assets öffnen →“**; Öffnen Sie es, wählen Sie es im Browser aus und fügen Sie dann die kopierte Übergabezusammenfassung wieder in Ihren Chat ein – oder sagen Sie einfach „Bild A verwenden“.
 
-   ```Text
+   ```text
    Fügen Sie diese Auswahl wieder in Ihren Chat ein, damit der Agent sie verwenden kann.
 
    Ausgewähltes Assets-Bild für den nächsten Schritt: <label>
@@ -481,7 +481,7 @@ kopiert eine Übergabezusammenfassung und zeigt einen kopierbaren Kontextblock a
 zurück in den Chat, damit der externe Agent die ausgewählten Medien URL und
 Asset-Metadaten.
 
-Codex-, Claude-Code und Claude-Desktop-Code sollten als Link-Out-Hosts behandelt werden
+Codex, Claude Code und Claude Desktop Code sollten als Link-Out-Hosts behandelt werden
 für diesen Fluss. Sie können MCP-Apps möglicherweise nicht inline und mit Remote-CDN-Markdown rendern
 Bilder werden im Chat-Transkript möglicherweise nicht zuverlässig angezeigt. Agenten sollten die
 Asset-Link als Quelle der Wahrheit; wenn eine sichtbare Inline-Vorschau in einem
@@ -531,7 +531,7 @@ Links, wenn Inline-MCP-Apps nicht verfügbar sind.
 
 Der Marktplatzadapter Claude enthält einen `.claude-plugin/marketplace.json`
 Katalog und ein `agent-native-assets`-Plugin mit `skills/assets/SKILL.md` plus
-das gehostete `.mcp.json`. Im interaktiven Claude-Code ist der gleiche Ablauf verfügbar
+das gehostete `.mcp.json`. Im interaktiven Claude Code ist der gleiche Ablauf verfügbar
 als `/plugin marketplace add ./dist/assets-skill/adapters/claude-marketplace`,
 `/plugin install agent-native-assets@agent-native-apps`, `/reload-plugins` und
 `/mcp` für MCP-Authentifizierung.

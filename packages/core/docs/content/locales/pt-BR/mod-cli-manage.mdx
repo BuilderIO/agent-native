@@ -1,0 +1,81 @@
+---
+title: "Gerenciar apps e mods"
+description: "Use uma cópia que você já tem, adicione vários mods, reabra apps e desfaça mudanças."
+---
+
+# Gerenciar apps e mods {#manage-apps-and-mods}
+
+## Use uma cópia que você já tem {#target}
+
+Aponte o comando para a sua pasta. O mod vai para uma branch nova, e seu trabalho fica como estava.
+
+```bash
+npx an-mod@latest excalidraw excalidraw-paste-table --repo ~/Projects/excalidraw
+```
+
+Um fork também funciona, desde que o `origin` ou `upstream` seja o repositório do app no GitHub.
+
+## Adicione vários mods de uma vez {#stack}
+
+```bash
+npx an-mod@latest add excalidraw-paste-table excalidraw-export-grid --repo excalidraw
+```
+
+Adicione `--plan` para ver antes quais arquivos mudam. `--repo` aceita o nome de um app ou uma pasta.
+
+## Abra um app de novo {#launch}
+
+```bash
+npx an-mod@latest open excalidraw
+```
+
+Adicione `--foreground` para ver a saída do app e pará-lo com **Ctrl+C**.
+
+## Mantenha um ícone no Dock {#dock}
+
+No Mac, crie um atalho e arraste **Excalidraw Custom.app** de `~/Applications` para o Dock.
+
+```bash
+npx an-mod@latest shortcut add excalidraw
+```
+
+`shortcut remove excalidraw` remove o atalho e mantém sua cópia.
+
+## Instale um app sem mod {#source}
+
+```bash
+npx an-mod@latest install excalidraw
+```
+
+A cópia fica em `~/.agent-native/apps`. Use `--dir` para escolher outra pasta, ou informe um `owner/repo` do GitHub no lugar do nome do app.
+
+## Instale um mod por um link do GitHub {#github}
+
+O mod não precisa estar listado. Execute isto na sua cópia do app com o link da pasta do mod.
+
+```bash
+npx an-mod@latest add https://github.com/owner/repo/tree/main/mods/my-mod --repo .
+```
+
+Os mods do Apps & Mods são revisados. Se o link for de outra pessoa, veja o código antes.
+
+## Quando um mod não encaixa {#conflicts}
+
+Às vezes o app mudou desde que o mod foi criado. Sua cópia fica como estava. A CLI mostra uma linha para colar no seu agente de programação, e o agente termina o trabalho.
+
+## Desfaça uma mudança {#undo}
+
+Remova um mod ou desfaça toda a última mudança com `rollback`.
+
+```bash
+npx an-mod@latest remove excalidraw-export-grid --repo excalidraw
+npx an-mod@latest rollback --repo excalidraw
+```
+
+## Faça commit das suas mudanças {#commits}
+
+Em uma cópia criada com `install`, execute `git switch -c my-changes` antes de fazer commit. Se os mods sumirem depois de um commit, `status` mostra o comando que os traz de volta.
+
+```bash
+npx an-mod@latest status --repo excalidraw
+```

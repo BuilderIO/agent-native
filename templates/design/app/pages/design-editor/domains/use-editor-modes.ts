@@ -3,6 +3,7 @@ import {
   useActionQuery,
 } from "@agent-native/core/client/hooks";
 import { toast } from "@agent-native/toolkit/ui/base-ui/toast";
+import { hasTimedOutBuild, isBuildSettled } from "@shared/build-status";
 import { getFrameGroupBounds } from "@shared/canvas-math";
 import { type CodeLayerNode } from "@shared/code-layer";
 import {
@@ -775,25 +776,37 @@ export function useEditorModes({
     { enabled: Boolean(id) && capturedFrames.length > 0 },
   );
   const designBuild = useDesignBuildBatch(id ?? "", anStudioEnabled);
-  const wasBuilding = useRef(false);
+  const pendingBatch = useRef<string | null>(null);
   const seenBatchId = useRef<string | null | undefined>(undefined);
   useEffect(() => {
     if (designBuild.batchId === undefined) return;
     const previousBatchId = seenBatchId.current;
     seenBatchId.current = designBuild.batchId;
-    // A short build can start and finish between two polls, so a new settled batch counts too.
+    // A short build can start and finish between two polls, and its rows turn
+    // "sent" only after the run is marked done, so wait for the batch to settle.
+    const unsettled = !isBuildSettled(
+      designBuild.running,
+      designBuild.outcome,
+      designBuild.changes ?? [],
+    );
     const newBatch =
-      previousBatchId !== undefined &&
-      Boolean(designBuild.batchId) &&
-      designBuild.batchId !== previousBatchId;
-    const finished = !designBuild.running && (wasBuilding.current || newBatch);
-    wasBuilding.current = designBuild.running;
-    if (!finished) return;
+      previousBatchId !== undefined && designBuild.batchId !== previousBatchId;
+    if (unsettled || newBatch) pendingBatch.current = designBuild.batchId;
+    if (unsettled || !designBuild.batchId) return;
+    if (pendingBatch.current !== designBuild.batchId) return;
+    pendingBatch.current = null;
     if (designBuild.changes?.some((row) => row.status === "error")) {
       toast.add({
         id: "build-failed",
         type: "error",
         title: t("fusionApp.banner.buildFailed"),
+      });
+    }
+    if (hasTimedOutBuild(designBuild.outcome, designBuild.changes ?? [])) {
+      toast.add({
+        id: "build-timed-out",
+        type: "error",
+        title: t("fusionApp.banner.buildTimedOut"),
       });
     }
     const landed = new Set(
@@ -816,6 +829,7 @@ export function useEditorModes({
     designBuild.running,
     designBuild.batchId,
     designBuild.changes,
+    designBuild.outcome,
     capturedFrames,
     t,
   ]);

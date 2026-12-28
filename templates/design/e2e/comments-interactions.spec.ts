@@ -281,3 +281,76 @@ test("comments toolbar opens an anchored composer", async ({ app }) => {
     threadPopover(page).getByRole("button", { name: "Resolve", exact: true }),
   ).toBeVisible();
 });
+
+for (const { width, xPct, height } of [
+  { width: 800, xPct: 2, height: 700 },
+  { width: 1440, xPct: 98, height: 700 },
+  { width: 1440, xPct: 98, height: 360 },
+]) {
+  test(`panel thread keeps the reply visible at the canvas edge at ${width}x${height}px`, async ({
+    app,
+  }, testInfo) => {
+    const page = app.page;
+    await page.setViewportSize({ width, height });
+    const resourceId = await app.seed(COMMENT_SCREEN);
+    const response = await page.request.post(
+      appPath("/_agent-native/actions/create-review-comment"),
+      {
+        data: {
+          resourceId,
+          resourceType: "design",
+          body: "Please check the spacing along this edge. ".repeat(120),
+          anchor: { point: { xPct, yPct: 98 } },
+        },
+      },
+    );
+    expect(response.ok(), await response.text()).toBe(true);
+    await app.open(resourceId);
+    await openThreadsPanel(page);
+    await page
+      .locator("[data-review-thread-row]")
+      .getByText(/Please check/)
+      .first()
+      .click();
+
+    const card = page.locator(
+      "[data-review-thread-card]:has([data-review-reply-input])",
+    );
+    await expect(page.locator("[data-design-comments-panel]")).toBeHidden();
+    const reply = card.locator("[data-review-reply-input]");
+    if (height === 700) {
+      await reply.click({ trial: true });
+      await expect(card).toBeInViewport({ ratio: 1 });
+      await expect(reply).toBeInViewport({ ratio: 1 });
+      await testInfo.attach("open-thread", {
+        body: await page.screenshot(),
+        contentType: "image/png",
+      });
+      const history = card.locator("[data-review-history]");
+      await history.evaluate((element) => {
+        element.scrollTop = element.scrollHeight;
+      });
+      expect(
+        await history.evaluate((element) => element.scrollTop),
+      ).toBeGreaterThan(0);
+      await expect(reply).toBeInViewport({ ratio: 1 });
+
+      return;
+    }
+    await reply.fill("A longer reply draft.\n".repeat(20));
+    const frame = card.locator("..");
+    const submit = card.getByRole("button", { name: "Reply", exact: true });
+    await submit.click({ trial: true });
+    await expect(submit).toBeInViewport({ ratio: 1 });
+    expect(
+      await frame.evaluate(
+        (element) => getComputedStyle(element).backgroundColor,
+      ),
+    ).not.toBe("rgba(0, 0, 0, 0)");
+    expect(
+      await card.evaluate(
+        (element) => getComputedStyle(element).borderBottomWidth,
+      ),
+    ).toBe("0px");
+  });
+}

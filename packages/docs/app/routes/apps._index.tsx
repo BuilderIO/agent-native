@@ -1,13 +1,13 @@
-import { withSsrHtmlContentType } from "@agent-native/core/shared";
+import { lazy, Suspense } from "react";
 import {
-  redirect,
+  useSearchParams,
   type ClientLoaderFunctionArgs,
   type LoaderFunctionArgs,
 } from "react-router";
 
-import { StoreApps } from "../components/store-site/store-apps";
+import { StoreApps } from "../components/store-site/store-apps-catalog";
 import { storeHubMeta } from "../components/store-site/store-meta";
-import { storeSharePath } from "../components/store-site/store-pages";
+import { redirectStoreShare } from "../components/store-site/store-share-redirect";
 import {
   STORE_SITE_ENABLED,
   isPreview,
@@ -15,22 +15,22 @@ import {
   useStoreSite,
 } from "../components/store-site/store-site-flag";
 import type enUS from "../i18n/en-US";
+import { socialCard } from "../lib/social-card.server";
+import { templatesMeta } from "../lib/templates-meta";
 import type { loader as rootLoader } from "../root";
-import TemplatesPage, {
-  loader as loadTemplates,
-  meta as templatesMeta,
-} from "./templates._index";
 
-function redirectStoreShare(request: Request) {
-  if (!STORE_SITE_ENABLED) return;
-  const target = storeSharePath(new URL(request.url));
-  if (target)
-    return withSsrHtmlContentType(redirect(target, 301), { varyByQuery: true });
-}
+const LazyStoreModsPage = lazy(() =>
+  import("../components/store-site/store-mods-page").then((mod) => ({
+    default: mod.StoreModsPage,
+  })),
+);
+const LazyTemplatesPage = lazy(() => import("./templates._index"));
 
 export function loader({ request }: LoaderFunctionArgs) {
-  if (!storeRequestEnabled(request)) return loadTemplates();
-  return redirectStoreShare(request) ?? null;
+  if (!storeRequestEnabled(request)) {
+    return import("./templates._index").then((mod) => mod.loader());
+  }
+  return redirectStoreShare(request) ?? { card: socialCard("/apps/") };
 }
 export function clientLoader({
   request,
@@ -43,7 +43,7 @@ export function clientLoader({
 export const meta: import("react-router").MetaFunction<
   typeof loader,
   { root: typeof rootLoader }
-> = ({ location, params, matches }) =>
+> = ({ loaderData, location, params, matches }) =>
   STORE_SITE_ENABLED
     ? storeHubMeta(
         location.search,
@@ -53,11 +53,29 @@ export const meta: import("react-router").MetaFunction<
           | Pick<typeof enUS, "guides" | "store">
           | null
           | undefined,
+        loaderData && "card" in loaderData ? loaderData.card : undefined,
       )
     : isPreview(location.search)
       ? [{ name: "robots", content: "noindex" }]
       : templatesMeta();
 
 export default function AppsIndex() {
-  return useStoreSite() ? <StoreApps /> : <TemplatesPage />;
+  const store = useStoreSite();
+  const [params] = useSearchParams();
+  if (!store) {
+    return (
+      <Suspense fallback={null}>
+        <LazyTemplatesPage />
+      </Suspense>
+    );
+  }
+  // The Store preview keeps its query, so this tab isn't redirected there.
+  if (params.get("tab") === "mods") {
+    return (
+      <Suspense fallback={null}>
+        <LazyStoreModsPage />
+      </Suspense>
+    );
+  }
+  return <StoreApps />;
 }

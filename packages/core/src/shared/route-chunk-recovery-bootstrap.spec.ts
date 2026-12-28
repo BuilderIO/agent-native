@@ -36,6 +36,8 @@ function installBootstrap(
   userAgent = "Mozilla/5.0",
   sessionStorageThrows = false,
   onLine = true,
+  readyState: DocumentReadyState = "loading",
+  fetchRecovery: () => Promise<Response> = async () => new Response(),
 ) {
   const windowListeners = new Map<string, () => void>();
   let onError: ((event: BootstrapResourceError) => void) | undefined;
@@ -49,8 +51,10 @@ function installBootstrap(
   };
   const assign = vi.fn();
   const reload = vi.fn();
+  const replace = vi.fn();
   const location = {
     assign,
+    replace,
     reload,
     href,
     hostname: new URL(href).hostname,
@@ -61,8 +65,10 @@ function installBootstrap(
     Date: { now: () => 2_000_000 },
     URL,
     URLSearchParams,
+    fetch: fetchRecovery,
     window: windowState,
     document: {
+      readyState,
       addEventListener: (
         _type: string,
         listener: (event: BootstrapResourceError) => void,
@@ -92,6 +98,7 @@ function installBootstrap(
     location,
     onError,
     reload,
+    replace,
     sessionValues,
     windowListeners,
     windowState,
@@ -109,7 +116,98 @@ function moduleScriptFailure(): BootstrapResourceError {
   };
 }
 
+function stylesheetFailure(href: string): BootstrapResourceError {
+  return {
+    target: {
+      getAttribute: (name) => (name === "rel" ? "stylesheet" : null),
+      hasAttribute: () => false,
+      href,
+      rel: "stylesheet",
+      tagName: "LINK",
+    },
+    stopImmediatePropagation: vi.fn(),
+  };
+}
+
 describe("route chunk recovery bootstrap", () => {
+  it("loads a fresh page once when the build's stylesheet is gone", async () => {
+    const { onError, replace } = installBootstrap();
+
+    onError(stylesheetFailure("https://example.test/assets/global-1a2b.css"));
+    onError(stylesheetFailure("https://example.test/assets/tokens-3c4d.css"));
+
+    await vi.waitFor(() => expect(replace).toHaveBeenCalledOnce());
+    expect(new URL(replace.mock.calls[0]?.[0]).pathname).toBe(
+      `/apps${CHUNK_RECOVERY_PATH_SUFFIX}`,
+    );
+  });
+
+  it.each([
+    ["answers with an error", async () => new Response(null, { status: 500 })],
+    ["is rate limited", async () => new Response(null, { status: 429 })],
+    [
+      "can't be reached",
+      async () => {
+        throw new TypeError("Failed to fetch");
+      },
+    ],
+  ])(
+    "keeps the readable page when the fresh one %s",
+    async (_name, fetchRecovery) => {
+      const { assign, onError, replace, windowState } = installBootstrap(
+        undefined,
+        undefined,
+        false,
+        true,
+        "loading",
+        fetchRecovery,
+      );
+
+      onError(stylesheetFailure("https://example.test/assets/global-1a2b.css"));
+      expect(windowState[STALE_CHUNK_NAVIGATING_AT_KEY]).toBeDefined();
+
+      await vi.waitFor(() =>
+        expect(windowState[STALE_CHUNK_NAVIGATING_AT_KEY]).toBeUndefined(),
+      );
+      expect(assign).not.toHaveBeenCalled();
+      expect(replace).not.toHaveBeenCalled();
+    },
+  );
+
+  it("does not retry a missing stylesheet on the recovery page, even once its address is restored", () => {
+    const { location, onError, sessionValues } = installBootstrap(
+      `https://example.test/apps${CHUNK_RECOVERY_PATH_SUFFIX}`,
+    );
+    location.href = "https://example.test/apps";
+
+    onError(stylesheetFailure("https://example.test/assets/global-1a2b.css"));
+
+    expect(sessionValues.has(STALE_CHUNK_RELOAD_AT_KEY)).toBe(false);
+  });
+
+  it("ignores stylesheets that are not the build's own", () => {
+    const { onError, sessionValues } = installBootstrap();
+
+    onError(stylesheetFailure("https://example.test/theme.css"));
+    onError(stylesheetFailure("https://cdn.example/assets/global-1a2b.css"));
+
+    expect(sessionValues.has(STALE_CHUNK_RELOAD_AT_KEY)).toBe(false);
+  });
+
+  it("does not reload a page already in use for a late stylesheet", () => {
+    const { onError, sessionValues } = installBootstrap(
+      undefined,
+      undefined,
+      false,
+      true,
+      "complete",
+    );
+
+    onError(stylesheetFailure("https://example.test/assets/dialog-1a2b.css"));
+
+    expect(sessionValues.has(STALE_CHUNK_RELOAD_AT_KEY)).toBe(false);
+  });
+
   it("keeps the page offline and retries the original URL once back online", () => {
     const {
       assign,

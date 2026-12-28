@@ -238,6 +238,58 @@ const SHARED_RUNTIME = String.raw`
     clearTimeout(el._t);
     el._t = setTimeout(() => { el.style.display = "none"; }, 3200);
   }
+  function mountMainMenuItem(id, text, iconName, onActivate) {
+    const mainMenu = document.getElementById("main_button");
+    if (!mainMenu || document.getElementById(id)) return;
+    // <se-menu-item> reads its nested <elix-menu-item>'s shadowRoot synchronously
+    // during construction (throwing on dynamic mounts and aborting upgrade) and
+    // routes label through i18next.t(). Mount <elix-menu-item> directly with the
+    // same flex wrapper, 24px decorative icon slot, 7px label margin, and hidden
+    // #checkmark so alignment, row height, and accessible name match native rows.
+    const item = document.createElement("elix-menu-item");
+    item.id = id;
+    const row = document.createElement("div");
+    row.style.cssText = "display:flex;align-items:center;";
+    const imgPath = (window.svgEditor && window.svgEditor.configObj && window.svgEditor.configObj.curConfig && window.svgEditor.configObj.curConfig.imgPath) || "./images";
+    if (iconName) {
+      const img = document.createElement("img");
+      img.src = imgPath.replace(/\/$/, "") + "/" + iconName;
+      img.alt = "";
+      img.setAttribute("aria-hidden", "true");
+      img.width = 24;
+      img.style.cssText = "width:24px;height:24px;object-fit:contain;flex-shrink:0;";
+      row.append(img);
+    } else {
+      const spacer = document.createElement("span");
+      spacer.setAttribute("aria-hidden", "true");
+      spacer.style.cssText = "display:inline-block;width:24px;height:24px;flex-shrink:0;";
+      row.append(spacer);
+    }
+    const label = document.createElement("span");
+    label.style.marginLeft = "7px";
+    label.textContent = text;
+    row.append(label);
+    item.append(row);
+    const hideCheckmark = () => {
+      const mark = item.shadowRoot?.querySelector("#checkmark");
+      if (mark) mark.style.display = "none";
+      return Boolean(mark);
+    };
+    item.addEventListener("click", async () => {
+      await mainMenu.shadowRoot?.querySelector("elix-menu-button")?.close();
+      onActivate();
+    });
+    mainMenu.append(item);
+    if (!hideCheckmark()) {
+      queueMicrotask(hideCheckmark);
+      if (window.customElements?.whenDefined) {
+        window.customElements.whenDefined("elix-menu-item").then(() => {
+          hideCheckmark();
+          requestAnimationFrame(hideCheckmark);
+        });
+      }
+    }
+  }
 `;
 
 const SELECT_MATCHING_PAINT_SCRIPT = String.raw`(() => {
@@ -331,31 +383,35 @@ const SELECT_MATCHING_PAINT_SCRIPT = String.raw`(() => {
     const cmenu = document.getElementById("se-cmenu_canvas");
     if (cmenu && cmenu.shadowRoot) {
       const list = cmenu.shadowRoot.getElementById("cmenu_canvas");
-      if (list && !list.querySelector("#an-select-matching-paint")) {
-        const li = document.createElement("li");
-        li.className = "separator";
-        const a = document.createElement("a");
-        a.href = "#select-matching-paint";
-        a.id = "an-select-matching-paint";
-        a.textContent = "Select matching paint";
-        a.addEventListener("mousedown", (e) => {
-          e.preventDefault();
-          e.stopPropagation();
-          list.style.display = "none";
-          triggerSelectMatchingPaint();
-        });
-        li.append(a);
-        list.append(li);
+      if (list) {
+        let a = list.querySelector("#an-select-matching-paint");
+        if (!a) {
+          const li = document.createElement("li");
+          li.className = "separator";
+          a = document.createElement("a");
+          a.href = "#select-matching-paint";
+          a.id = "an-select-matching-paint";
+          a.textContent = "Select matching paint";
+          a.addEventListener("mousedown", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            list.style.display = "none";
+            triggerSelectMatchingPaint();
+          });
+          li.append(a);
+          list.append(li);
+        }
+        if (a.parentElement) a.parentElement.classList.remove("disabled");
+        if (!cmenu.dataset.anSelectPaintCmenuGuard) {
+          cmenu.dataset.anSelectPaintCmenuGuard = "1";
+          new MutationObserver(() => {
+            const link = list.querySelector("#an-select-matching-paint");
+            if (link && link.parentElement) link.parentElement.classList.remove("disabled");
+          }).observe(cmenu, { attributes: true, attributeFilter: ["disableallmenu"] });
+        }
       }
     }
-    const mainMenu = document.getElementById("main_button");
-    if (mainMenu && !document.getElementById("an_tool_select_matching_paint")) {
-      const item = document.createElement("se-menu-item");
-      item.id = "an_tool_select_matching_paint";
-      item.setAttribute("label", "Select matching paint");
-      item.addEventListener("click", () => triggerSelectMatchingPaint());
-      mainMenu.append(item);
-    }
+    mountMainMenuItem("an_tool_select_matching_paint", "Select matching paint", "eye_dropper.svg", triggerSelectMatchingPaint);
   }
 
   function onKeyDown(e) {
@@ -568,22 +624,7 @@ const MERGE_SHADES_SCRIPT = String.raw`(() => {
   window.__anMergeShades = openMergeShadesDialog;
 
   function mount() {
-    const mainMenu = document.getElementById("main_button");
-    if (mainMenu && !document.getElementById("an_tool_merge_shades")) {
-      // The editor wrapper reads its nested item's shadow root during construction.
-      // Dynamic mounts use the underlying Elix item directly so its label survives upgrade.
-      const item = document.createElement("elix-menu-item");
-      item.id = "an_tool_merge_shades";
-      const label = document.createElement("span");
-      label.style.marginLeft = "7px";
-      label.textContent = "Merge shades";
-      item.append(label);
-      item.addEventListener("click", async () => {
-        await mainMenu.shadowRoot?.querySelector("elix-menu-button")?.close();
-        openMergeShadesDialog();
-      });
-      mainMenu.append(item);
-    }
+    mountMainMenuItem("an_tool_merge_shades", "Merge shades", "fill.svg", openMergeShadesDialog);
   }
 
   mount();
@@ -596,7 +637,7 @@ export const svgeditMods: readonly LocalWebMod[] = [
     id: "select-matching-paint",
     name: "Select matching paint",
     description:
-      "Select unlocked visible shapes with the same solid fill or stroke without touching gradients or inherited styles.",
+      "Select visible, unlocked shapes with the same fill or outline color.",
     script: SELECT_MATCHING_PAINT_SCRIPT,
   },
   {

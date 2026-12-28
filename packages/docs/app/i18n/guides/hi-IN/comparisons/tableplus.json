@@ -1,0 +1,952 @@
+{
+  "units": {
+    "alt:tableplus:lead": {
+      "h": "bd42328a2737",
+      "t": "दो टेबल और उन्हें जोड़ने वाली क्वेरी के लिए तीन टैब लगते हैं। **क्या TablePlus का कोई मुफ़्त विकल्प तीनों को खुला रख सकता है**, बिना स्क्रीन पर भीड़ किए?"
+    },
+    "alt:tableplus:overview": {
+      "h": "931b302c6983",
+      "t": "DBeaver PostgreSQL की क्वेरी योजनाएँ ट्री के रूप में दिखाता है, और DbGate में MongoDB और Redis मुफ़्त शामिल हैं। TablePlus की विंडो ज़्यादा सुव्यवस्थित रहती है और Mac पर क्वेरी के नतीजे को सीधे चार्ट में बदल सकता है।"
+    },
+    "alt:tableplus:orig.intro": {
+      "h": "db122456eaff",
+      "t": "TablePlus **Mac पर जल्दी बदलाव करने और लाइव चार्ट देखने** के लिए अच्छा है। मुफ़्त संस्करण में दो टैब, दो विंडो और दो उन्नत फ़िल्टर तक सीमित हैं।"
+    },
+    "alt:tableplus:orig.slides[0].alt": {
+      "h": "947e2e8b8241",
+      "t": "TablePlus में राजस्व अनुसार एयरलाइन मार्गों की रैंकिंग क्वेरी, नीचे इसके परिणामों के साथ।"
+    },
+    "alt:tableplus:orig.slides[1].alt": {
+      "h": "46762edb4dda",
+      "t": "TablePlus में Delayed में बदली और हाइलाइट की उड़ान स्थिति।"
+    },
+    "alt:tableplus:orig.slides[2].alt": {
+      "h": "70d135a62082",
+      "t": "TablePlus आरेख, एयरलाइन की तालिकाओं को जोड़ने वाली रेखाओं के साथ।"
+    },
+    "alt:tableplus:orig.slides[3].alt": {
+      "h": "04f56c7bb4e8",
+      "t": "TablePlus में एयरलाइन मार्ग अनुसार राजस्व का बार चार्ट।"
+    },
+    "alt:tableplus:orig.slides[3].caption": {
+      "h": "254f577c3fb6",
+      "t": "बार शून्य से शुरू नहीं होते।"
+    },
+    "alt:tableplus:orig.rev.intro": {
+      "h": "6f535ed2bd32",
+      "t": "**जल्दी बदलाव करने और लाइव चार्ट देखने के लिए TablePlus सबसे साफ़-सुथरा विकल्प है**, हालाँकि मुफ़्त संस्करण में दो टैब, दो विंडो और दो उन्नत फ़िल्टर तक ही इस्तेमाल कर सकते हैं।"
+    },
+    "alt:tableplus:orig.rev.good[0]": {
+      "h": "6b97054346f7",
+      "t": "**छोटे बदलावों के लिए SQL की ज़रूरत नहीं है।** टेबल में कोई सेल बदलें और commit करने तक TablePlus उसे हाइलाइट करता है। TablePlus के मुताबिक, आप पहले SQL भी देख सकते हैं।"
+    },
+    "alt:tableplus:orig.rev.good[1]": {
+      "h": "a52b3a4f7260",
+      "t": "**आप किसी नतीजे को चार्ट में बदल सकते हैं।** Mac पर TablePlus क्वेरी के नतीजे का ग्राफ सीधे ऐप में दिखाता है। TablePlus के मुताबिक, आप लाइव डैशबोर्ड पर चार्ट और टेबल को साथ रख सकते हैं।"
+    },
+    "alt:tableplus:orig.rev.good[2]": {
+      "h": "57bf3b329b58",
+      "t": "**आप अपने फ़ोन से कोई टेबल देख सकते हैं।** Mac, Windows और Linux के नेटिव डेस्कटॉप ऐप के साथ TablePlus iPhone और iPad ऐप भी देता है।"
+    },
+    "alt:tableplus:orig.rev.bad[0]": {
+      "h": "1aa8f362fe17",
+      "t": "**मुफ़्त संस्करण फ़िल्टरों को भी सीमित करता है।** TablePlus एक समय में दो उन्नत फ़िल्टर सूचीबद्ध करता है। यदि आपको परिणाम और सीमित करने हैं, तो शर्तें SQL में लिखें।"
+    },
+    "alt:tableplus:orig.rev.bad[1]": {
+      "h": "cb73f3f86ef0",
+      "t": "**क्वेरी योजना पढ़ने में ज़्यादा काम लगता है।** दृश्य योजना TablePlus में अभी भी अनुरोध है। PostgreSQL पर आप स्वयं EXPLAIN चला सकते हैं और लौटाया टेक्स्ट पढ़ सकते हैं।"
+    },
+    "alt:tableplus:orig.rev.bad[2]": {
+      "h": "d07b644a05f8",
+      "t": "**TablePlus Firebird या Teradata सूचीबद्ध नहीं करता।** DBeaver Community दोनों सूचीबद्ध करता है।"
+    },
+    "alt:tableplus:orig.rev.q[0].text": {
+      "h": "b1c36d994d3c",
+      "t": "मुझे तेज़ संपादन के साथ-साथ त्वरित और गंदे फ़िल्टरों के लिए यह बिल्कुल पसंद है। साधारण चीज़ों के लिए SQL टाइप करने को मात देता है।"
+    },
+    "alt:tableplus:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:tableplus:orig.rev.q[1].text": {
+      "h": "b6089052f28b",
+      "t": "एक बार जब मुझे पता चला कि मैं कौन सी नौकरी जानकारी कैप्चर करना चाहता हूँ, तो लगभग एक घंटे में मेरे पास रीयल-टाइम डैशबोर्ड हो गया।"
+    },
+    "alt:tableplus:orig.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tableplus:orig.rev.q[2].text": {
+      "h": "d7e82a537c11",
+      "t": "…चलते-फिरते क्वेरीों के लिए अच्छा iOS ऐप भी है।"
+    },
+    "alt:tableplus:orig.rev.q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:tableplus:orig.rev.q[3].text": {
+      "h": "2925df3cab4e",
+      "t": "लगता है इसने स्वयं को समर्थित संस्करण से बाहर ऑटो अपडेट किया जो थोड़ा चालाकी भरा है।"
+    },
+    "alt:tableplus:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tableplus:orig.rev.q[4].text": {
+      "h": "75f30d437d6e",
+      "t": "मैं कुछ समय से TablePlus इस्तेमाल कर रहा हूँ लेकिन वहाँ क्वेरी लिखना, उन कीबोर्ड शॉर्टकटों आदि के बिना जिनके मैं आदी हूँ, आदर्श नहीं है।"
+    },
+    "alt:tableplus:orig.rev.q[4].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tableplus:orig.rev.link": {
+      "h": "a863541e123c",
+      "t": "TablePlus देखें"
+    },
+    "alt:tableplus:orig.rev.qa[0].q": {
+      "h": "5498857c818a",
+      "t": "TablePlus का एकमुश्त लाइसेंस कैसे टिकता है?"
+    },
+    "alt:tableplus:orig.rev.qa[0].a": {
+      "h": "476396086f88",
+      "t": "**आप ऐप रखते हैं, नए अपडेट्स नहीं।** एक बार का डेस्कटॉप लाइसेंस आपको अपडेट्स के आपके वर्ष द्वारा कवर किए गए अंतिम संस्करण को बनाए रखने देता है, हालाँकि एक TablePlus उपयोगकर्ता सोचता है कि ऐप स्वयं उनके लाइसेंस से परे अपडेट हो गया।"
+    },
+    "alt:tableplus:orig.rev.qa[0].sources[0]": {
+      "h": "265a92ad3e89",
+      "t": "लाइसेंसों पर TablePlus"
+    },
+    "alt:tableplus:orig.rev.qa[0].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "A Hacker News पोस्ट"
+    },
+    "alt:tableplus:orig.rev.qa[1].q": {
+      "h": "498a594e5b55",
+      "t": "क्या आप TablePlus लाइसेंस दो कंप्यूटरों पर साझा कर सकते हैं?"
+    },
+    "alt:tableplus:orig.rev.qa[1].a": {
+      "h": "2237507f8f47",
+      "t": "**मानक लाइसेंस के साथ नहीं।** एकल-उपकरण लाइसेंस एक समय में एक कंप्यूटर कवर करता है: आप उसे किसी अन्य मशीन पर जाने के लिए अनलिंक कर सकते हैं, या $129 के लिए दो-उपकरण Combo लाइसेंस ख़रीद सकते हैं।"
+    },
+    "alt:tableplus:orig.rev.qa[1].sources[0]": {
+      "h": "265a92ad3e89",
+      "t": "लाइसेंसों पर TablePlus"
+    },
+    "alt:tableplus:orig.rev.qa[1].sources[1]": {
+      "h": "eb6242a4ce18",
+      "t": "TablePlus की कीमतें"
+    },
+    "alt:tableplus:orig.rev.qa[2].q": {
+      "h": "07f3f6dd2d19",
+      "t": "क्या TablePlus बिना SQL के डेटाबेस उपयोगकर्ताओं को संभाल सकता है?"
+    },
+    "alt:tableplus:orig.rev.qa[2].a": {
+      "h": "f0b47a8a029b",
+      "t": "**PostgreSQL, MySQL और MariaDB के लिए, हाँ।** TablePlus तीनों के लिए उपयोगकर्ता प्रबंधन दस्तावेज़ करता है, आपको SQL लिखे बिना उपयोगकर्ता जोड़ने और उनकी अनुमतियाँ चुनने देता है।"
+    },
+    "alt:tableplus:orig.rev.qa[2].sources[0]": {
+      "h": "77e641bdef89",
+      "t": "डेटाबेस उपयोगकर्ताओं पर TablePlus"
+    },
+    "alt:tableplus:app:dbeaver.intro": {
+      "h": "7b7ab051993f",
+      "t": "DBeaver Community एक मुफ़्त, ओपन सोर्स विकल्प है, जिसमें **संबंधित क्वेरी और टेबल साथ-साथ खुली रख सकते हैं**। अगर टेबल की सूची भरी-भरी लगे, तो DBeaver Simple view इस्तेमाल करने की सलाह देता है।"
+    },
+    "alt:tableplus:app:dbeaver.slides[0].alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver में एक काल्पनिक फ़ेरी टेबल। एक क्वेरी में सिर्फ़ वे पंक्तियाँ रहती हैं जिनके bikes_left कॉलम में 3 या उससे ज़्यादा है। दूसरी क्वेरी सभी फ़ेरी वापस दिखाती है।"
+    },
+    "alt:tableplus:app:dbeaver.slides[1].alt": {
+      "h": "2f3552a6d774",
+      "t": "DBeaver में वही एयरलाइन रेवेन्यू क्वेरी और उसके नतीजे।"
+    },
+    "alt:tableplus:app:dbeaver.slides[2].alt": {
+      "h": "9fcdf009850a",
+      "t": "DBeaver में डायग्राम के रूप में दिखाया गया एयरलाइन डेटाबेस।"
+    },
+    "alt:tableplus:app:dbeaver.slides[3].alt": {
+      "h": "7fef52dee7ce",
+      "t": "DBeaver के टेबल एडिटर में बदली हुई फ़्लाइट स्थिति हाइलाइट की गई है।"
+    },
+    "alt:tableplus:app:dbeaver.slides[4].alt": {
+      "h": "b2f6be2e463d",
+      "t": "DBeaver की एक विंडो में बदलाव सेव करने से पहले उसका SQL दिख रहा है।"
+    },
+    "alt:tableplus:app:dbeaver.rev.intro": {
+      "h": "efed7f401978",
+      "t": "**DBeaver Community, TablePlus की दो टैब वाली सीमा हटाता है** और काम पर मुफ़्त में PostgreSQL के विज़ुअल क्वेरी प्लान देता है। इसके बदले विंडो में ज़्यादा चीज़ें दिखती हैं और फ़ोन ऐप नहीं है।"
+    },
+    "alt:tableplus:app:dbeaver.rev.good[0]": {
+      "h": "94658ef09e42",
+      "t": "**आप संबंधित काम खुला रख सकते हैं।** जॉइन के दोनों ओर की तालिकाओं को उनके अपने टैबों में छोड़ें जबकि आप तीसरे में परिणाम जाँचते हैं।"
+    },
+    "alt:tableplus:app:dbeaver.rev.good[1]": {
+      "h": "ef851d607954",
+      "t": "**आप PostgreSQL क्वेरी के हर चरण को देख सकते हैं।** DBeaver प्लान को ट्री के रूप में दिखाता है और हर चरण के साथ अनुमानित लागत देता है। SQL Server प्लान देखने के लिए पेड एडिशन चाहिए।"
+    },
+    "alt:tableplus:app:dbeaver.rev.good[2]": {
+      "h": "a37dce83d11d",
+      "t": "**आप अपने बदलावों की समीक्षा कर सकते हैं।** TablePlus की तरह, बदला हुआ सेल हाइलाइट रहता है और DBeaver आपको सेव करने से पहले SQL पढ़ने देता है।"
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[0]": {
+      "h": "bc4817c7ba7b",
+      "t": "**यहाँ नेविगेट करने के लिए ज़्यादा चीज़ें हैं।** किसी टेबल तक पहुँचने के लिए आपको ट्री की कई शाखाएँ खोलनी पड़ सकती हैं। छोटी सूची के लिए DBeaver Simple view का सुझाव देता है।"
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[1]": {
+      "h": "ec0f9ec68fd9",
+      "t": "**आप फ़ोन ऐप खो देते हैं।** DBeaver Mac, Windows और Linux के लिए डेस्कटॉप डाउनलोड सूचीबद्ध करता है। यदि आप iPhone से डेटाबेस जाँचते हैं तो TablePlus पास रखें।"
+    },
+    "alt:tableplus:app:dbeaver.rev.bad[2]": {
+      "h": "b680af82826a",
+      "t": "**क्वेरी परिणामों के चार्ट, MongoDB और Redis की अतिरिक्त लागत है।** DBeaver तीनों को अपने सशुल्क संस्करणों में सूचीबद्ध करता है, $113 प्रति वर्ष पर Lite से शुरू।"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[0].text": {
+      "h": "6bad4233cc9c",
+      "t": "इसमें हर वह सुविधा है जो आप सोच सकते हैं, और काफ़ी अच्छी तरह व्यवस्थित भी।"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[1].text": {
+      "h": "fef882955cd5",
+      "t": "मैं इसे अपने सभी कंप्यूटरों पर स्थापित करता हूँ।"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[2].text": {
+      "h": "ec525f810602",
+      "t": "…बस डेटा तक पहुँचना मुझे ट्री में 3-4 स्तर गहरा ड्रिल कराता है और यह काफ़ी परेशान करता है…"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[3].text": {
+      "h": "f11b7d214504",
+      "t": "मैंने कुछ साल DBeaver इस्तेमाल किया जब तक मैं अपनी मशीन के संसाधनों का 50% देना थका नहीं, फिर TablePlus पर गया और काफ़ी खुश रहा हूँ।"
+    },
+    "alt:tableplus:app:dbeaver.rev.q[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].q": {
+      "h": "273c9a5a1543",
+      "t": "TablePlus से DBeaver जाने में कितना काम है?"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].a": {
+      "h": "3268368f1450",
+      "t": "**आपका डेटा डेटाबेस में रहता है।** काम है कनेक्शन फिर से सेट करना और कोई ज़रूरी सहेजी क्वेरी कॉपी करना।"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].sources[0]": {
+      "h": "3761412b9347",
+      "t": "कनेक्शन आयात करने पर DBeaver"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[0].sources[1]": {
+      "h": "2f31ce2fbc4a",
+      "t": "जुड़ने पर DBeaver"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].q": {
+      "h": "1441d50199ba",
+      "t": "क्या आप DBeaver को कम अव्यवस्थित बना सकते हैं?"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].a": {
+      "h": "86cf8bb35d2d",
+      "t": "**हाँ, हालाँकि यह TablePlus जितना सादा नहीं होगा।** डेटाबेस ट्री को छोटा करने के लिए DBeaver Simple view का सुझाव देता है। आप टूलबार के बटन अलग से छिपा सकते हैं।"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].sources[0]": {
+      "h": "4bb9047b0474",
+      "t": "DBeaver का सरल दृश्य"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[1].sources[1]": {
+      "h": "70082b3bd58a",
+      "t": "टूलबारों पर DBeaver"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].q": {
+      "h": "eea731d7dd16",
+      "t": "क्या DBeaver फ़ोन या टैबलेट पर काम करता है?"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].a": {
+      "h": "c73b5bf2f2c6",
+      "t": "**नहीं।** DBeaver Community केवल-डेस्कटॉप है; TablePlus iPhone और iPad ऐप देता है।"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].sources[0]": {
+      "h": "3822d5f17b64",
+      "t": "DBeaver के डाउनलोड"
+    },
+    "alt:tableplus:app:dbeaver.rev.qa[2].sources[1]": {
+      "h": "6680216f996d",
+      "t": "iPhone और iPad के लिए TablePlus"
+    },
+    "alt:tableplus:app:dbgate.intro": {
+      "h": "351942dc34d5",
+      "t": "अगर आप **SQL और MongoDB दोनों के साथ काम करते हैं**, तो DbGate Community एक मुफ़्त, ओपन सोर्स विकल्प है। बदलाव सहेजने से पहले आप उनके पीछे का SQL देख सकते हैं।"
+    },
+    "alt:tableplus:app:dbgate.slides[0].alt": {
+      "h": "140c046e9d89",
+      "t": "DbGate में राजस्व अनुसार रैंक एयरलाइन मार्ग, परिणामों के ऊपर क्वेरी के साथ।"
+    },
+    "alt:tableplus:app:dbgate.slides[1].alt": {
+      "h": "2c1f02b9e9cd",
+      "t": "DbGate में आरेख के रूप में एयरलाइन डेटाबेस।"
+    },
+    "alt:tableplus:app:dbgate.rev.intro": {
+      "h": "9d0151dd04a2",
+      "t": "**अगर आपको काम पर MongoDB या Redis मुफ़्त में चाहिए, तो DbGate Community चुनें**। हालाँकि, रिज़ल्ट चार्ट और डेटाबेस की तुलना के लिए अतिरिक्त शुल्क लगता है और लाइव डैशबोर्ड नहीं है।"
+    },
+    "alt:tableplus:app:dbgate.rev.good[0]": {
+      "h": "637bbfcb9987",
+      "t": "**MongoDB और Redis मुफ़्त हैं।** DbGate के मुफ़्त एडिशन में MongoDB, Redis, Firebird और DuckDB शामिल हैं। DBeaver में MongoDB और Redis के लिए पेड टियर चाहिए।"
+    },
+    "alt:tableplus:app:dbgate.rev.good[1]": {
+      "h": "2d0791877216",
+      "t": "**आप चलने से पहले बदलाव जाँच सकते हैं।** रोके संपादन बदलाव सूची में बैठते हैं, और DbGate सहेजने से पहले SQL स्क्रिप्ट का पूर्वावलोकन करता है।"
+    },
+    "alt:tableplus:app:dbgate.rev.good[2]": {
+      "h": "ba251dd5f0e5",
+      "t": "**आप आरेख व्यवस्थित कर सकते हैं।** उसमें तालिकाएँ जोड़ें, उन्हें इधर-उधर हिलाएँ और तस्वीर एक्सपोर्ट करें। आप तालिकाओं को DbGate के अलग तालिका संपादक में स्वयं बदलते हैं।"
+    },
+    "alt:tableplus:app:dbgate.rev.bad[0]": {
+      "h": "668690702922",
+      "t": "**चार्टों के लिए Premium चाहिए, और कोई लाइव डैशबोर्ड नहीं है।** DbGate के परिणाम चार्ट सशुल्क Premium सुविधा हैं, और मुफ़्त संस्करण में कोई लाइव डैशबोर्ड स्क्रीन नहीं है।"
+    },
+    "alt:tableplus:app:dbgate.rev.bad[1]": {
+      "h": "d32c0afed3c5",
+      "t": "**कोई फ़ोन ऐप नहीं है।** DbGate केवल Mac, Windows और Linux पर चलता है। मोबाइल वेब संस्करण केवल नियोजित है, इसलिए यदि आप iPhone से डेटाबेस जाँचते हैं तो TablePlus पास रखें।"
+    },
+    "alt:tableplus:app:dbgate.rev.bad[2]": {
+      "h": "5ea162fce1a8",
+      "t": "**डेटाबेस की तुलना करने के लिए अतिरिक्त शुल्क लगता है।** DbGate का तुलना टूल केवल Premium में उपलब्ध है।"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].q": {
+      "h": "52d7ae7f7714",
+      "t": "मुफ़्त DbGate क्या छोड़ देता है?"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].a": {
+      "h": "fe1ef235f9c4",
+      "t": "**चार्ट, लाइव डैशबोर्ड और डेटाबेस की तुलना।** DbGate Community GPL-3.0 लाइसेंस के तहत है और किसी भी काम के लिए मुफ़्त है। नतीजों के चार्ट, डेटाबेस तुलना और AI assistant के लिए Premium चाहिए, और इसमें लाइव डैशबोर्ड नहीं है।"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[0]": {
+      "h": "449f726d13cd",
+      "t": "DbGate का README"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[1]": {
+      "h": "6d500c76fa6a",
+      "t": "DbGate Community डाउनलोड"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[2]": {
+      "h": "e2efed59d048",
+      "t": "DbGate का चार्ट घटक"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[0].sources[3]": {
+      "h": "66bb6fd5f699",
+      "t": "DbGate का चेंजलॉग"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].q": {
+      "h": "d9c2a143921d",
+      "t": "मुफ़्त DbGate कौन से डेटाबेस कवर करता है?"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].a": {
+      "h": "8971baa2e0a0",
+      "t": "**अधिकांश प्रमुख SQL डेटाबेस, साथ में MongoDB और Redis।** इसके निर्माता PostgreSQL, MySQL, MariaDB, CockroachDB, SQL Server, Oracle, SQLite, DuckDB, Firebird, ClickHouse, Cassandra, MongoDB और Redis सूचीबद्ध करते हैं। Amazon Redshift और कुछ अन्य को Premium चाहिए।"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[1].sources[0]": {
+      "h": "64f8ae24630c",
+      "t": "DbGate के समर्थित डेटाबेस"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].q": {
+      "h": "6df00399cf11",
+      "t": "क्या कोडिंग एजेंट DbGate से आपके डेटाबेस का इस्तेमाल कर सकता है?"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].a": {
+      "h": "aa636cd3ec21",
+      "t": "**हाँ, मुफ़्त संस्करण में केवल-पढ़ने योग्य।** MCP के माध्यम से, AI एजेंट को अन्य ऐपों से जोड़ने का सामान्य तरीका, एजेंट मुफ़्त DbGate में आपका डेटा देख सकता है लेकिन बदल नहीं सकता। बदलाव करने देने के लिए Team Premium चाहिए।"
+    },
+    "alt:tableplus:app:dbgate.rev.qa[2].sources[0]": {
+      "h": "66bb6fd5f699",
+      "t": "DbGate का चेंजलॉग"
+    },
+    "alt:tableplus:out:dbgate.action": {
+      "h": "612c712d4639",
+      "t": "DbGate देखें"
+    },
+    "alt:tableplus:compat.heading": {
+      "h": "26197f465a7a",
+      "t": "क्या मैं अपने TablePlus कनेक्शन और क्वेरी ला सकता हूँ?"
+    },
+    "alt:tableplus:compat.body": {
+      "h": "b5fba78a8575",
+      "t": "**आपके TablePlus चार्टों का यहाँ कोई मुफ़्त मेल नहीं है।** DBeaver और DbGate दोनों क्वेरी परिणामों के चार्टों को सशुल्क संस्करणों के लिए रखते हैं।"
+    },
+    "alt:tableplus:compat.evidence": {
+      "h": "3761412b9347",
+      "t": "कनेक्शन आयात करने पर DBeaver"
+    },
+    "alt:tableplus:compat.table.takeaway": {
+      "h": "262579d43320",
+      "t": "**अपने कनेक्शन फिर से सेट अप करने की योजना बनाएँ।** आपका डेटा डेटाबेस में ही रहता है।"
+    },
+    "alt:tableplus:compat.table.caption": {
+      "h": "1b622a545e60",
+      "t": "DBeaver की आयात गाइड TablePlus सूचीबद्ध नहीं करती।"
+    },
+    "alt:tableplus:compat.table.col[0]": {
+      "h": "0c667864ef01",
+      "t": "सहेजे कनेक्शन"
+    },
+    "alt:tableplus:compat.table.col[1]": {
+      "h": "38f5131ea85d",
+      "t": "सहेजी क्वेरी"
+    },
+    "alt:tableplus:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद करें"
+    },
+    "alt:tableplus:compat.table.row[0].c[0]": {
+      "h": "92b7cdebbaa1",
+      "t": "कोई TablePlus आयात सूचीबद्ध नहीं"
+    },
+    "alt:tableplus:compat.table.row[0].c[1]": {
+      "h": "59c11a68e9ea",
+      "t": "TablePlus क्वेरी इम्पोर्ट सूचीबद्ध नहीं"
+    },
+    "alt:tableplus:compat.table.row[0].c[2]": {
+      "h": "88936f44ef72",
+      "t": "कनेक्शन फिर से सेट करें, या CSV से विवरण आयात करें।"
+    },
+    "alt:tableplus:compat.table.row[1].c[0]": {
+      "h": "92b7cdebbaa1",
+      "t": "TablePlus इम्पोर्ट सूचीबद्ध नहीं"
+    },
+    "alt:tableplus:compat.table.row[1].c[1]": {
+      "h": "92b7cdebbaa1",
+      "t": "TablePlus इम्पोर्ट सूचीबद्ध नहीं"
+    },
+    "alt:tableplus:compat.table.row[1].c[2]": {
+      "h": "38e6860a2de8",
+      "t": "DbGate में TablePlus इम्पोर्ट सूचीबद्ध नहीं है, इसलिए **दोनों को दोबारा सेट करने का समय रखें**।"
+    },
+    "alt:tableplus:cred[0].text": {
+      "h": "4cb990cdb5df",
+      "t": "TablePlus की तस्वीर: बार शून्य से शुरू नहीं होते।"
+    },
+    "orig:tableplus:plans": {
+      "h": "b47184998a2d",
+      "t": "TablePlus का एक बार का लाइसेंस **एक कंप्यूटर के लिए $99** का है और इसमें एक साल के अपडेट शामिल हैं। लाइसेंस में शामिल आख़िरी वर्शन आप आगे भी इस्तेमाल कर सकते हैं। मुफ़्त संस्करण में एक बार में दो टैब, दो विंडो और दो उन्नत फ़िल्टर इस्तेमाल कर सकते हैं। कीमतें दिसंबर 2026 में जाँची गईं।"
+    },
+    "orig:tableplus:guideLink": {
+      "h": "32212366b300",
+      "t": "TablePlus के विकल्पों की तुलना करें"
+    },
+    "orig:tableplus:win.alt": {
+      "h": "c492844e3317",
+      "t": "TablePlus में एयरलाइन रूट को राजस्व के आधार पर रैंक करती क्वेरी, नीचे उसके नतीजे"
+    },
+    "orig:tableplus:slides[0].alt": {
+      "h": "46762edb4dda",
+      "t": "TablePlus में फ़्लाइट का स्टेटस Delayed में बदला हुआ और हाइलाइट किया गया है।"
+    },
+    "orig:tableplus:slides[1].alt": {
+      "h": "70d135a62082",
+      "t": "TablePlus का डायग्राम, जिसमें एयरलाइन की टेबलों के बीच रेखाएँ जुड़ी हैं।"
+    },
+    "orig:tableplus:slides[2].alt": {
+      "h": "04f56c7bb4e8",
+      "t": "TablePlus में एयरलाइन रूट के अनुसार राजस्व का बार चार्ट।"
+    },
+    "orig:tableplus:slides[2].caption": {
+      "h": "254f577c3fb6",
+      "t": "बार शून्य से शुरू नहीं होते।"
+    },
+    "orig:tableplus:ch[0].fit": {
+      "h": "202a423e173a",
+      "t": "कम भरे हुए लेआउट और अपनी टेबलों के डायग्राम वाले Mac ऐप के लिए"
+    },
+    "orig:tableplus:ch[1].fit": {
+      "h": "594a4d155289",
+      "t": "Mac पर MySQL के लिए, अगर अगली पंक्ति पर जाते समय बदलाव सहेजना आपको ठीक लगे"
+    },
+    "orig:tableplus:ch[2].fit": {
+      "h": "ccb0de48650e",
+      "t": "अपनी क्वेरी और उससे मिलने वाली पंक्तियाँ सरलता से देखने के लिए"
+    },
+    "orig:tableplus:ch[3].fit": {
+      "h": "b115a23a20fd",
+      "t": "Windows पर MySQL टेबलों में बदलाव करने के लिए, जहाँ अगली पंक्ति पर जाने से बदलाव सहेजा जाता है"
+    },
+    "orig:tableplus:perf.summary": {
+      "h": "87a6251bfbe8",
+      "t": "**TablePlus ने एक बड़े MySQL नतीजे को ब्राउज़ करना कहीं तेज़ किया।** पंक्तियाँ एक सेकंड से कम में दिखीं, जबकि DBeaver को कहीं ज़्यादा लगा।\n\nबड़े CSV एक्सपोर्ट के लिए फ़ायदा DBeaver की तरफ़ चला गया, जो जल्दी पूरा हुआ।"
+    },
+    "orig:tableplus:perf.scope": {
+      "h": "088c1656440c",
+      "t": "एक Mac पर चार काम, हर काम के तीन राउंड।"
+    },
+    "orig:tableplus:perf.method": {
+      "h": "ade66f4f9cf9",
+      "t": "24 दिसंबर, 2026 · हमने उसी MySQL 8.4.9 डेटाबेस पर चार कामों का समय मापा: जॉइन चलाना, 50,000 पंक्तियाँ लोड करना, 2,000,000 पंक्तियाँ CSV में एक्सपोर्ट करना और 5,000 टेबलों की सूची दिखाना। हमने ऐप शुरू करने, क्वेरी टाइप करने, डेटा में बदलाव करने या दूसरे डेटाबेस का समय नहीं मापा। TablePlus 27.6.0 का मुफ़्त संस्करण और DBeaver 26.3.1, M2 Pro, 16 GB और macOS 26.5.2 वाले MacBook Pro पर चलाए गए। तीन राउंड हुए और हर बार बारी-बारी से तय किया कि कौन पहले चलेगा। हर बार का समय हमारे क्लिक या कुंजी दबाने से शुरू होकर नतीजा स्क्रीन पर आने तक का है। एक्सपोर्ट के लिए समय फ़ाइल पूरी बनने तक मापा गया।"
+    },
+    "orig:tableplus:perf.limits": {
+      "h": "e0590d20eb36",
+      "t": "TablePlus मुफ़्त संस्करण में चला, जिसमें दो टैब इस्तेमाल कर सकते हैं। टेस्ट से पहले हमने उसके अपने आप अपडेट होने का विकल्प बंद कर दिया। TablePlus में पंक्तियों की कोई सीमा नहीं थी और DBeaver को 50,000 पंक्तियाँ तक लोड करने के लिए सेट किया गया था। 5,000 टेबलों की सूची वाले काम से पहले दोनों ऐप डेटाबेस से जुड़े हुए थे। एक्सपोर्ट के विकल्प चुनने और फ़ाइल का नाम टाइप करने का समय शामिल नहीं है। इसमें हमारे अपने चेक समेत TablePlus के हर एक्सपोर्ट में लगभग 9 सेकंड और DBeaver में लगभग 14 सेकंड शामिल नहीं हुए। एक्सपोर्ट का समय फ़ाइल पूरी बनने पर खत्म होता है, ऐप का संदेश दिखने पर नहीं। दोनों फ़ाइलों के आकार में लगभग 2% का अंतर है, क्योंकि DBeaver तारीखों और कॉलम नामों के आसपास उद्धरण चिह्न लगाता है। दोनों में सही 2,000,000 पंक्तियाँ थीं। राउंड 2 और 3 में, हमारी जाँच वाली तस्वीरों पर लगे कवर ने DBeaver के नतीजों का छोटा हिस्सा ढक दिया था और पहले तस्वीर जाँचने वाले ने दो तस्वीरों पर फ़ैसला नहीं किया। हमारे नियमों के मुताबिक दूसरे जाँचने वाले ने उन्हें स्वीकार कर लिया। अभ्यास में, TablePlus के एक काम के अंत के आसपास ली गई तस्वीरों के बीच बहुत ज़्यादा अंतर था। हमने उस काम का अभ्यास दोहराया, गिने गए राउंड नहीं। हर चरण के दौरान हमने सिर्फ़ एक बार जाँच की।"
+    },
+    "orig:tableplus:perf.evidence": {
+      "h": "de8f07005af5",
+      "t": "सभी समय देखें"
+    },
+    "orig:tableplus:perf.short[883847275f48]": {
+      "h": "883847275f48",
+      "t": "जॉइन चलाएँ"
+    },
+    "orig:tableplus:perf.short[a3a0b2397fe2]": {
+      "h": "a3a0b2397fe2",
+      "t": "50,000 पंक्तियाँ लोड करें"
+    },
+    "orig:tableplus:perf.short[73194761249a]": {
+      "h": "73194761249a",
+      "t": "CSV में एक्सपोर्ट करें"
+    },
+    "orig:tableplus:perf.short[5731ce858107]": {
+      "h": "5731ce858107",
+      "t": "5,000 टेबलों की सूची दिखाएँ"
+    },
+    "orig:tableplus:st:everyday-query.heading": {
+      "h": "a84b3c9f2dc4",
+      "t": "मुफ़्त ऐप TablePlus जैसे कितने लगते हैं?"
+    },
+    "orig:tableplus:st:everyday-query.body": {
+      "h": "8b0188ffe80d",
+      "t": "**TablePro, TablePlus के सबसे करीब लगता है।** Mac पर, दोनों में आपके SQL के आसपास की जगह लगभग खाली रहती है। DBeaver Community उसी क्वेरी के आसपास ज़्यादा कंट्रोल दिखाता है। Sequel Ace और HeidiSQL में एयरलाइन डेटाबेस की छोटी MySQL कॉपी इस्तेमाल होती है और रूट को राजस्व के बजाय फ़्लाइट की संख्या के आधार पर रैंक किया जाता है।"
+    },
+    "orig:tableplus:st:everyday-query.img[0].alt": {
+      "h": "29732cc5b93a",
+      "t": "TablePlus में राजस्व के आधार पर रैंक किए गए एयरलाइन रूट"
+    },
+    "orig:tableplus:st:everyday-query.img[1].alt": {
+      "h": "fac8731ed34e",
+      "t": "DBeaver में राजस्व के आधार पर रैंक किए गए एयरलाइन रूट"
+    },
+    "orig:tableplus:st:everyday-query.img[2].alt": {
+      "h": "7c62db7b4add",
+      "t": "TablePro में राजस्व के आधार पर रैंक किए गए एयरलाइन रूट"
+    },
+    "orig:tableplus:st:everyday-query.img[3].alt": {
+      "h": "2960716314df",
+      "t": "Sequel Ace में फ़्लाइट की संख्या के आधार पर रैंक किए गए एयरलाइन रूट"
+    },
+    "orig:tableplus:st:everyday-query.img[4].alt": {
+      "h": "6d293cbc06de",
+      "t": "Beekeeper Studio में राजस्व के आधार पर रैंक किए गए एयरलाइन रूट"
+    },
+    "orig:tableplus:st:everyday-query.img[5].alt": {
+      "h": "aba7bc54dea5",
+      "t": "DbGate में राजस्व के आधार पर रैंक किए गए एयरलाइन रूट"
+    },
+    "orig:tableplus:st:everyday-query.img[6].alt": {
+      "h": "5e183cf8b5b9",
+      "t": "HeidiSQL में फ़्लाइट की संख्या के आधार पर रैंक किए गए एयरलाइन रूट"
+    },
+    "orig:tableplus:st:everyday-query.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:everyday-query.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:tableplus:st:everyday-query.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:tableplus:st:fixing-data.heading": {
+      "h": "aafdb4b46a52",
+      "t": "क्या मैं TablePlus जितनी सुरक्षा के साथ डेटा बदल सकता हूँ?"
+    },
+    "orig:tableplus:st:fixing-data.body": {
+      "h": "4f8ffeb3798c",
+      "t": "**TablePlus और DBeaver Community, दोनों में बदलाव डेटाबेस तक पहुँचने से पहले उसकी समीक्षा कर सकते हैं।** TablePro, Beekeeper Studio और DbGate में भी बदलाव सहेजने से पहले रुके रहते हैं। Sequel Ace और HeidiSQL में अगली पंक्ति पर जाने से बदलाव सहेज दिया जाता है।"
+    },
+    "orig:tableplus:st:fixing-data.img[0].alt": {
+      "h": "8f28f32c6b58",
+      "t": "बदली हुई फ़्लाइट, TablePlus में कमिट होने का इंतज़ार कर रही है"
+    },
+    "orig:tableplus:st:fixing-data.img[1].alt": {
+      "h": "74fb9bfdf4a9",
+      "t": "बदली हुई फ़्लाइट, DBeaver में सहेजे जाने का इंतज़ार कर रही है"
+    },
+    "orig:tableplus:st:fixing-data.img[2].alt": {
+      "h": "8105af10c12c",
+      "t": "बदली हुई फ़्लाइट, TablePro में सहेजे जाने का इंतज़ार कर रही है"
+    },
+    "orig:tableplus:st:fixing-data.img[3].alt": {
+      "h": "d5959b35e7aa",
+      "t": "बदली हुई फ़्लाइट, Beekeeper Studio में Apply किए जाने का इंतज़ार कर रही है"
+    },
+    "orig:tableplus:st:fixing-data.img[4].alt": {
+      "h": "266fa515699f",
+      "t": "बदली हुई फ़्लाइट, DbGate में सहेजे जाने का इंतज़ार कर रही है"
+    },
+    "orig:tableplus:st:fixing-data.img[5].alt": {
+      "h": "c1970d8e4150",
+      "t": "किसी दूसरी पंक्ति पर जाने के बाद Sequel Ace, बदली हुई फ़्लाइट पहले ही सहेजी जा चुकी है"
+    },
+    "orig:tableplus:st:fixing-data.img[6].alt": {
+      "h": "29b6fd6fedf1",
+      "t": "HeidiSQL में बदली हुई फ़्लाइट, अगली पंक्ति पर जाने से सहेजे जाने से ठीक पहले"
+    },
+    "orig:tableplus:st:fixing-data.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:fixing-data.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:tableplus:st:fixing-data.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "orig:tableplus:st:database-diagram.heading": {
+      "h": "fee1b9b48b11",
+      "t": "क्या मैं देख सकता हूँ कि मेरा डेटाबेस आपस में कैसे जुड़ा है?"
+    },
+    "orig:tableplus:st:database-diagram.body": {
+      "h": "46f95dc586b1",
+      "t": "**DBeaver Community, TablePro और DbGate टेबलों के बीच के लिंक मुफ़्त में दिखाते हैं।** TablePlus की गाइड के मुताबिक, उसमें डायग्राम में बदलाव भी कर सकते हैं। नीचे Sequel Ace, Beekeeper Studio और HeidiSQL की विंडो में एक बार में एक ही टेबल दिखती है।"
+    },
+    "orig:tableplus:st:database-diagram.img[0].alt": {
+      "h": "0d6c701c7ee4",
+      "t": "TablePlus में एयरलाइन डेटाबेस का डायग्राम"
+    },
+    "orig:tableplus:st:database-diagram.img[1].alt": {
+      "h": "dd2bd06c7553",
+      "t": "DBeaver में एयरलाइन डेटाबेस का डायग्राम"
+    },
+    "orig:tableplus:st:database-diagram.img[2].alt": {
+      "h": "e9d9d311ae02",
+      "t": "TablePro में एयरलाइन डेटाबेस का डायग्राम"
+    },
+    "orig:tableplus:st:database-diagram.img[3].alt": {
+      "h": "f66a8d998288",
+      "t": "DbGate में एयरलाइन डेटाबेस का डायग्राम"
+    },
+    "orig:tableplus:st:database-diagram.img[4].alt": {
+      "h": "3b021ac75928",
+      "t": "Sequel Ace में flights टेबल के लिंक की सूची"
+    },
+    "orig:tableplus:st:database-diagram.img[5].alt": {
+      "h": "1a067fd3ee95",
+      "t": "Beekeeper Studio में दिखाई गई एक टेबल के कॉलम"
+    },
+    "orig:tableplus:st:database-diagram.img[6].alt": {
+      "h": "6e8e27889c43",
+      "t": "HeidiSQL के टेबल एडिटर में खुली flights टेबल"
+    },
+    "orig:tableplus:st:database-diagram.credit[0]": {
+      "h": "e1f83fe3a8d2",
+      "t": "Postgres Professional"
+    },
+    "orig:tableplus:st:database-diagram.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:tableplus:st:database-diagram.credit[2]": {
+      "h": "e5dcffe836b6",
+      "t": "MIT"
+    },
+    "cmp:tableplus:gridIntro": {
+      "h": "cacfb875125b",
+      "t": "**लाइव डैशबोर्ड के लिए TablePlus रखें।** दोनों मुफ़्त विकल्पों में आप बदलावों का प्रीव्यू देख सकते हैं, लेकिन उनके चार्ट के लिए अतिरिक्त शुल्क लगता है।"
+    },
+    "cmp:tableplus:takeaway": {
+      "h": "bfae99b378ea",
+      "t": "**अगर TablePlus के मुफ़्त वर्शन के दो टैब आपके लिए कम पड़ रहे हैं और आपको ज़्यादा सुविधाएँ चाहिए, तो DBeaver पर जाएँ**, जिसमें PostgreSQL के विज़ुअल क्वेरी प्लान भी हैं।\n\n**अगर आप MongoDB, Redis और मुफ़्त डायग्राम एक ही ऐप में चाहते हैं और iPhone ऐप या लाइव डैशबोर्ड की ज़रूरत नहीं है, तो DbGate पर जाएँ।**\n\n**अगर आपने TablePlus के लिए पहले से भुगतान किया है और यह आपके काम का है, तो इसे जारी रखें।** यह भी चुनें अगर आप इसका iPhone ऐप इस्तेमाल करते हैं या इसके लाइव डैशबोर्ड पर निर्भर हैं।"
+    },
+    "cmp:tableplus:method": {
+      "h": "89f6bc1702d4",
+      "t": "DBeaver के हर उस फ़ीचर के लिए जो सिर्फ़ पेड एडिशन में मिलता है, DBeaver Community को आधा पॉइंट मिलता है। जिन फ़ीचर की जाँच नहीं की गई, उनकी जानकारी, कीमतें, लाइसेंस और समर्थित डेटाबेस के विवरण हर ऐप के दस्तावेज़, मूल्य पेज और सार्वजनिक सोर्स कोड से लिए गए हैं। इसमें DbGate 7.4.0 भी शामिल है।"
+    },
+    "cmp:tableplus:row:browse-tables.note": {
+      "h": "8d953380e58f",
+      "t": "TablePlus, DBeaver और DbGate में, आप तालिका खोल सकते हैं, उसकी पंक्तियों में बढ़ सकते हैं, और SQL लिखे बिना उन्हें छाँट और फ़िल्टर कर सकते हैं। मुफ़्त TablePlus एक समय में दो उन्नत फ़िल्टर की अनुमति देता है।"
+    },
+    "cmp:tableplus:row:completion.note": {
+      "h": "3007c0e2eab1",
+      "t": "TablePlus और DBeaver दोनों तालिकाएँ, कॉलम और कीवर्ड सुझाते हैं। DbGate का संपादक जैसे-जैसे आप टाइप करते हैं तालिका और कॉलम नाम पूरे करता है।"
+    },
+    "cmp:tableplus:row:pending-edits.note": {
+      "h": "47297bdae3f5",
+      "t": "TablePlus और DBeaver में बदला सेल आपके अनुमोदन तक प्रतीक्षा करता है। DbGate तालिका संपादनों को सहेजने तक बदलाव सूची में रोकता है।"
+    },
+    "cmp:tableplus:row:sql-preview.note": {
+      "h": "41464d1a0c10",
+      "t": "TablePlus और DBeaver दोनों डेटाबेस तक पहुँचने से पहले ठीक बदलाव दिखा सकते हैं। DbGate सहेजने से पहले आपके संपादनों के लिए SQL बदलाव स्क्रिप्ट का पूर्वावलोकन करता है।"
+    },
+    "cmp:tableplus:row:protect-production.note": {
+      "h": "7bf329fa0c47",
+      "t": "TablePlus जोखिम भरी क्वेरीों से पहले पासवर्ड माँग सकता है। DBeaver कनेक्शन को केवल-पढ़ने योग्य बना सकता है, या प्रत्येक बदलाव से पहले पूछ सकता है। DbGate कनेक्शन को केवल पढ़ने योग्य चिह्नित कर सकता है।"
+    },
+    "cmp:tableplus:row:common-databases.note": {
+      "h": "2727cd58caea",
+      "t": "TablePlus और DBeaver दोनों छहों से जुड़ते हैं, और मुफ़्त TablePlus उनमें से किसी को नहीं रोकता। DbGate छहों सूचीबद्ध करता है, और उनमें से किसी को Premium नहीं चाहिए।"
+    },
+    "cmp:tableplus:row:import-csv.note": {
+      "h": "5c84729ed236",
+      "t": "TablePlus और DBeaver दोनों CSV को तालिका में लोड करते हैं। DbGate CSV फ़ाइलें भी आयात करता है।"
+    },
+    "cmp:tableplus:row:export-text.note": {
+      "h": "dc81e0ef36f5",
+      "t": "TablePlus और DBeaver दोनों तालिका या क्वेरी परिणाम एक्सपोर्ट करते हैं। DbGate CSV और JSON भी एक्सपोर्ट करता है।"
+    },
+    "cmp:tableplus:row:diagrams.note": {
+      "h": "0110cbfcb390",
+      "t": "TablePlus और DBeaver दोनों आपकी तालिकाएँ और उनके बीच लिंक बनाते हैं। DbGate आपकी तालिकाओं और उनके लिंक का ER आरेख बनाता है।"
+    },
+    "cmp:tableplus:row:diagram-editing.note": {
+      "h": "384fad7c1815",
+      "t": "TablePlus आरेख पर तालिकाएँ, कॉलम और लिंक जोड़ सकता है। DBeaver इसे Enterprise और Ultimate के लिए रखता है। DbGate का आरेख देखने के लिए तालिकाएँ और लिंक व्यवस्थित करता है, लेकिन मॉडल से तालिकाएँ बदलना Premium के तुलना उपकरण का हिस्सा है। मुफ़्त DbGate में आप तालिका संरचना उसके अलग तालिका संपादक में बदलते हैं।"
+    },
+    "cmp:tableplus:row:query-plans.note": {
+      "h": "52cede132ee3",
+      "t": "योजना की तस्वीर TablePlus के लिए खुला अनुरोध है। मुफ़्त DBeaver लागतों के साथ ट्री दिखाता है, लेकिन हर डेटाबेस के लिए नहीं। SQL Server और ClickHouse छूट गए हैं। DbGate में भी कोई अंतर्निहित योजना दृश्य नहीं है। आप स्वयं EXPLAIN चला सकते हैं और परिणाम को टेक्स्ट के रूप में पढ़ सकते हैं। अंतर्निहित प्रदर्शन DbGate में अभी भी खुला अनुरोध है।"
+    },
+    "cmp:tableplus:row:compare-data.note": {
+      "h": "ca08319ebf3c",
+      "t": "यह TablePlus के लिए खुला अनुरोध है, और DBeaver इसे Enterprise और Ultimate के लिए रखता है। मुफ़्त DBeaver के लिए, Compare results मॉड दो खुले परिणाम कवर करता है, केवल पहले से लोड पंक्तियाँ इस्तेमाल करके। पूरी तालिकाओं की तुलना के लिए DbGate Premium चाहिए।"
+    },
+    "cmp:tableplus:row:compare-structure.note": {
+      "h": "6aa724664bb5",
+      "t": "यह TablePlus के लिए खुला अनुरोध है। DBeaver अंतर मुफ़्त में सूचीबद्ध करता है। स्क्रिप्ट जो दो डेटाबेसों को मेल खाती है, उसे Enterprise या Ultimate चाहिए। DbGate का डेटाबेस तुलना उपकरण Premium का हिस्सा है, इसलिए मुफ़्त DbGate में कोई संरचना तुलना नहीं है।"
+    },
+    "cmp:tableplus:row:result-charts.note": {
+      "h": "efb66567d79a",
+      "t": "TablePlus रेखा, बार और पाई चार्ट बनाता है। DBeaver के क्वेरी परिणामों के चार्ट उसके सशुल्क Lite संस्करण से शुरू होते हैं। DbGate के चार्ट उसके सशुल्क Premium संस्करण का हिस्सा हैं।"
+    },
+    "cmp:tableplus:row:dashboards.note": {
+      "h": "894b8d32b62c",
+      "t": "TablePlus बोर्ड चार्ट, तालिकाएँ और फ़ॉर्म फ़ील्ड मिला सकता है। मुफ़्त DBeaver में केवल लाइव चार्टों का डैशबोर्ड है। DbGate में कोई लाइव डैशबोर्ड नहीं है। इसके चार्ट Premium का हिस्सा हैं, और मुफ़्त ऐप में कोई डैशबोर्ड स्क्रीन नहीं है।"
+    },
+    "cmp:tableplus:row:export-excel.note": {
+      "h": "b253bf3dfb83",
+      "t": "TablePlus और DBeaver दोनों तालिका या क्वेरी परिणाम को Excel फ़ाइल के रूप में सहेजते हैं। DbGate Excel फ़ाइलें भी एक्सपोर्ट करता है।"
+    },
+    "cmp:tableplus:row:copy-tables.note": {
+      "h": "026d003f4f4a",
+      "t": "TablePlus दो PostgreSQL, दो MySQL या दो MariaDB डेटाबेसों के बीच कॉपी करता है, और पहले से मौजूद तालिकाएँ बदल देता है। DBeaver अलग प्रकार के डेटाबेसों के बीच कॉपी कर सकता है। कनेक्शनों के बीच सीधे कॉपी करना DbGate का सशुल्क डेटा डिप्लॉयर है। मुफ़्त DbGate एक डेटाबेस से एक्सपोर्ट करके दूसरे में आयात करके कॉपी करता है।"
+    },
+    "cmp:tableplus:row:ssh.note": {
+      "h": "3aa1e8f3b6b7",
+      "t": "TablePlus और DBeaver दोनों SSH टनल से निजी डेटाबेस तक पहुँचते हैं। DbGate भी SSH टनल से जुड़ता है।"
+    },
+    "cmp:tableplus:row:backups.note": {
+      "h": "06b383de62d2",
+      "t": "TablePlus PostgreSQL, MySQL और MariaDB के लिए अपने स्वयं के उपकरण लाता है। DBeaver के पास समर्थित डेटाबेसों की अपनी सूची है। DbGate के पास आपके डेटाबेसों के लिए अपनी बैकअप स्क्रीन है। बैकअप के लिए अलग-अलग तालिकाएँ चुनना Premium का हिस्सा है।"
+    },
+    "cmp:tableplus:row:scheduled-backups.note": {
+      "h": "057f75d2d6dc",
+      "t": "DBeaver अपना शेड्यूलर Enterprise और Ultimate के लिए रखता है। DbGate में कोई अंतर्निहित निर्धारित बैकअप नहीं है। इसका शेड्यूलर स्क्रिप्ट के ऊपर cron पंक्ति के साथ आपकी अपनी स्क्रिप्ट चलाता है।"
+    },
+    "cmp:tableplus:row:plugins.note": {
+      "h": "40175719cd4e",
+      "t": "TablePlus प्लग-इन JavaScript में लिखे जाते हैं। DBeaver के Eclipse दुनिया से आते हैं। DbGate के प्लग-इन डेटाबेस ड्राइवर, फ़ाइल फ़ॉर्मैट और एक्सपोर्ट जोड़ते हैं।"
+    },
+    "cmp:tableplus:row:ai-chat.note": {
+      "h": "7f6255160eda",
+      "t": "TablePlus कई AI प्रदाताओं के साथ काम करता है। मुफ़्त DBeaver OpenAI, GitHub Copilot, या Ollama से आपके स्वयं के कंप्यूटर पर मॉडल के साथ काम करता है। DbGate का AI सहायक Premium का हिस्सा है।"
+    },
+    "cmp:tableplus:row:coding-agents.note": {
+      "h": "9bca1a3c7f36",
+      "t": "TablePlus Claude Code जैसे एजेंट को अपने माध्यम से काम करने दे सकता है, लेकिन इसकी गाइड केवल Mac ऐप कवर करती है। मुफ़्त DBeaver इसे DataDam से करता है, ऑनलाइन सेवा जिसमें आप साइन इन करते हैं। अपने स्वयं के कंप्यूटर पर करना सशुल्क सुविधा है। मुफ़्त DbGate का MCP सर्वर केवल पढ़ने योग्य है। एजेंट से डेटा बदलने के लिए उन्नत Team Premium सर्वर चाहिए।"
+    },
+    "cmp:tableplus:row:nosql.note": {
+      "h": "6fcdfd7b8724",
+      "t": "DBeaver Lite और ऊँचे संस्करणों में उनसे जुड़ता है। DbGate अपने मुफ़्त संस्करण में MongoDB और Redis दोनों शामिल करता है।"
+    },
+    "cmp:tableplus:row:less-common-databases.note": {
+      "h": "034a753c7d4c",
+      "t": "Firebird TablePlus में सबसे अधिक माँगे गए जोड़ों में से एक है, और कोई भी डेटाबेस उसकी सूची में नहीं है। मुफ़्त DBeaver दोनों सूचीबद्ध करता है। DbGate Firebird सूचीबद्ध करता है, लेकिन Teradata नहीं।"
+    },
+    "cmp:tableplus:row:phone.note": {
+      "h": "73cbcacac0d3",
+      "t": "DBeaver केवल Mac, Windows और Linux पर चलता है। DbGate Mac, Windows और Linux पर चलता है। मोबाइल वेब संस्करण केवल नियोजित है।"
+    },
+    "cmp:tableplus:fb[0].love": {
+      "h": "1d3fa127493b",
+      "t": "**लोगों को पसंद है कि TablePlus कैसा दिखता है और कितना तेज़ लगता है।** कई खुश हैं कि वे एक बार भुगतान करके इसे रख सके।"
+    },
+    "cmp:tableplus:fb[0].miss": {
+      "h": "f7d277b57499",
+      "t": "**मुफ़्त संस्करण की सीमाएँ कुछ लोगों को परेशान करती हैं।** अन्य ने सेल के साथ स्प्रेडशीट की तरह काम करना माँगा, और Mac के लिए TablePlus अब आपको ब्लॉक चुनने, कॉपी करने और पेस्ट करने देता है।"
+    },
+    "cmp:tableplus:fb[0].q[0].text": {
+      "h": "65a167ec0b46",
+      "t": "मैं कुछ सालों से TablePlus इस्तेमाल कर रहा हूँ और सचमुच पसंद करता हूँ। अच्छी तरह डिज़ाइन किया और तेज़।"
+    },
+    "cmp:tableplus:fb[0].q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[0].q[1].text": {
+      "h": "c1cd4964fa8e",
+      "t": "मुझे पहले table plus पसंद था। मेरा पसंदीदा हिस्सा था कि आप क्वेरी को चार्ट से जोड़ सकते थे।"
+    },
+    "cmp:tableplus:fb[0].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tableplus:fb[0].q[2].text": {
+      "h": "a9de117e1683",
+      "t": "मुफ़्त संस्करण में परेशान करने वाली सीमाएँ हैं (एक समय में कितने टैब खोल सकते हैं) लेकिन यदि आप अभी शुरू कर रहे हैं तो यह काफ़ी से ज़्यादा है।"
+    },
+    "cmp:tableplus:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].love": {
+      "h": "55295985fec4",
+      "t": "**लोगों को पसंद है कि एक मुफ़्त ऐप जो भी डेटाबेस उन्हें दिया जाए खोल देता है।** कई इसके आरेखों की प्रशंसा करते हैं, और कुछ पसंद करते हैं कि यह लाइव डेटा की सुरक्षा कैसे करता है।"
+    },
+    "cmp:tableplus:fb[1].miss": {
+      "h": "17b344128cba",
+      "t": "**DBeaver अव्यवस्थित लग सकता है।** लोग पॉपअपों और बहुत ज़्यादा क्लिकों की शिकायत करते हैं। एक व्यक्ति को यह पुराना लगता है।"
+    },
+    "cmp:tableplus:fb[1].q[0].text": {
+      "h": "015f05e9dd2e",
+      "t": "बहुत कम दस्तावेज़ों वाले प्रोजेक्ट पर, स्टेजिंग डेटाबेस की ओर इशारा करना और विभिन्न इकाइयों के बीच संबंधों को दृश्यमान कर पाना बेहद प्रसन्न करने वाला था।"
+    },
+    "cmp:tableplus:fb[1].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tableplus:fb[1].q[1].text": {
+      "h": "df3b1d3690c0",
+      "t": "मैंने किसी तरह अनपुनप्राप्य ग़लतियाँ करना बंद कर दीं।"
+    },
+    "cmp:tableplus:fb[1].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].q[2].text": {
+      "h": "7a5c9de539f1",
+      "t": "बुनियादी चीज़ें करने में दस लाख क्लिक लगते हैं"
+    },
+    "cmp:tableplus:fb[1].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tableplus:fb[1].q[3].text": {
+      "h": "227c20f09665",
+      "t": "सभी निराशाजनक पॉपअप बिल्कुल बंद नहीं कर सकते।"
+    },
+    "cmp:tableplus:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:tableplus:trial.summary": {
+      "h": "87a6251bfbe8",
+      "t": "**TablePlus ने एक बड़े MySQL नतीजे को ब्राउज़ करना कहीं तेज़ किया।** पंक्तियाँ एक सेकंड से कम में दिखीं, जबकि DBeaver को कहीं ज़्यादा लगा।\n\nबड़े CSV एक्सपोर्ट के लिए फ़ायदा DBeaver की तरफ़ चला गया, जो जल्दी पूरा हुआ।"
+    },
+    "cmp:tableplus:trial.method": {
+      "h": "2497bb486b07",
+      "t": "24 दिसंबर, 2026 · हमने एक ही MySQL 8.4.9 डेटाबेस पर चार कामों का समय नापा: जॉइन चलाना, 50,000 पंक्तियाँ लोड करना, CSV में 2,000,000 पंक्तियाँ एक्सपोर्ट करना और 5,000 तालिकाएँ सूचीबद्ध करना। हमने ऐप शुरू करने, क्वेरी टाइप करने, डेटा संपादित करने या अन्य डेटाबेसों का समय नहीं नापा। TablePlus 27.6.0, अपने मुफ़्त संस्करण में, और DBeaver 26.3.1 M2 Pro, 16 GB, macOS 26.5.2 वाले MacBook Pro पर चले। तीन दौर, बारी-बारी पहले जाने के साथ। प्रत्येक समय हमारे क्लिक या कुंजी दबाव से चलता है जब तक परिणाम स्क्रीन पर न आ जाए, और एक्सपोर्ट के लिए जब तक फ़ाइल पूरी न हो जाए। TablePlus अपने मुफ़्त संस्करण में चला, जो दो टैबों की अनुमति देता है। हमने परीक्षण से पहले उसके स्वचालित अपडेट बंद कर दिए। TablePlus की कोई पंक्ति सीमा नहीं थी और DBeaver 50,000 पंक्तियों तक लोड करने के लिए सेट था। दोनों ऐप 5,000 तालिकाएँ सूचीबद्ध करने वाले काम से पहले ही डेटाबेस से जुड़े थे। एक्सपोर्ट विकल्प चुनना और फ़ाइल नाम टाइप करना समयों में नहीं हैं। इससे TablePlus में प्रति एक्सपोर्ट लगभग 9 सेकंड और DBeaver में लगभग 14 सेकंड छूट गए, हमारी अपनी जाँचों समेत। एक्सपोर्ट तब समाप्त होता है जब फ़ाइल पूरी हो, न कि जब ऐप अपना संदेश दिखाता है। दोनों फ़ाइलें आकार में लगभग 2% अलग हैं, क्योंकि DBeaver तिथियों और कॉलम नामों के इर्द-गिर्द उद्धरण रखता है। दोनों में सही 2,000,000 पंक्तियाँ थीं। दौर 2 और 3 में, हमारी जाँच तस्वीरों में कवर ने DBeaver के परिणामों का छोटा हिस्सा छिपाया, और पहले तस्वीर पाठक ने दो तस्वीरों पर निर्णय नहीं कर सका। दूसरे पाठक ने उन्हें स्वीकार किया, जैसा हमारे नियम अनुमति देते हैं। व्यवहार में, एक TablePlus काम के अंत के आसपास की तस्वीरें बहुत दूर थीं। हमने उस काम के लिए अभ्यास दोहराया, गिने दौर नहीं। हमने कदम के दौरान केवल एक बार जाँचा।"
+    },
+    "cmp:tableplus:qa[0][0]": {
+      "h": "6f39956c5b15",
+      "t": "क्या TablePlus मुफ़्त है?"
+    },
+    "cmp:tableplus:qa[0][1]": {
+      "h": "7120f0ce90df",
+      "t": "**TablePlus का मुफ़्त वर्शन बिना समय सीमा के चलता है, लेकिन इसमें कुछ सीमाएँ हैं।** एक समय में आपको दो टैब, दो विंडो और दो एडवांस्ड फ़िल्टर मिलते हैं। एक कंप्यूटर के लिए एक बार का लाइसेंस $99 का है।"
+    },
+    "cmp:tableplus:qa[0][2]": {
+      "h": "b1d446f7f1e3",
+      "t": "TablePlus के मुफ़्त वर्शन में क्या शामिल है"
+    },
+    "cmp:tableplus:qa[1][0]": {
+      "h": "8eb150e279f2",
+      "t": "क्या TablePlus सब्सक्रिप्शन पर मिलता है?"
+    },
+    "cmp:tableplus:qa[1][1]": {
+      "h": "b822d372e292",
+      "t": "**नहीं। आप एक बार भुगतान करते हैं, एक साल तक अपडेट पाते हैं और ऐप अपने पास रखते हैं।** नए वर्शन चाहिए हों, तभी आपको दोबारा भुगतान करना होगा। टीमें सालाना प्लान चुन सकती हैं।"
+    },
+    "cmp:tableplus:qa[1][2]": {
+      "h": "1beb51ac7727",
+      "t": "TablePlus के मूल्य"
+    },
+    "cmp:tableplus:qa[2][0]": {
+      "h": "7eb1e97bb049",
+      "t": "Mac के लिए TablePlus का सबसे अच्छा मुफ़्त विकल्प कौन सा है?"
+    },
+    "cmp:tableplus:qa[2][1]": {
+      "h": "7063be34b4c8",
+      "t": "**अगर आप सिर्फ़ MySQL इस्तेमाल करते हैं, तो Sequel Ace आज़माएँ।** कई तरह के डेटाबेस के लिए TablePro का अनुभव नेटिव ऐप जैसा है और Beekeeper Studio का रिकॉर्ड लंबा है। सबसे ज़्यादा सुविधाएँ चाहिए हों, तो DBeaver चुनें।"
+    },
+    "cmp:tableplus:qa[2][2]": {
+      "h": "a7489ebcacb0",
+      "t": "TablePro के मुफ़्त वर्शन में क्या शामिल है"
+    },
+    "cmp:tableplus:qa[3][0]": {
+      "h": "03b276143446",
+      "t": "Windows के लिए TablePlus का सबसे अच्छा मुफ़्त विकल्प कौन सा है?"
+    },
+    "cmp:tableplus:qa[3][1]": {
+      "h": "6baa4938346f",
+      "t": "**यहाँ दिए गए दो मुफ़्त विकल्पों में से DbGate या DBeaver चुनें।** दोनों Windows पर चलते हैं। DbGate में MongoDB और Redis मुफ़्त शामिल हैं। TablePro का Windows वर्शन अभी पूरी तरह तैयार नहीं है।"
+    },
+    "cmp:tableplus:qa[3][2]": {
+      "h": "64f8ae24630c",
+      "t": "DbGate के साथ काम करने वाले डेटाबेस"
+    },
+    "cmp:tableplus:qa[4][0]": {
+      "h": "8ef714fe1223",
+      "t": "क्या मैं अपने TablePlus कनेक्शन DBeaver में ला सकता हूँ?"
+    },
+    "cmp:tableplus:qa[4][1]": {
+      "h": "79be9b4c5fe1",
+      "t": "**DBeaver की इंपोर्ट गाइड में TablePlus का नाम नहीं है।** आप CSV फ़ाइल से कनेक्शन की जानकारी इंपोर्ट कर सकते हैं।"
+    },
+    "cmp:tableplus:qa[4][2]": {
+      "h": "988603f602f0",
+      "t": "वे ऐप्स जिनसे DBeaver इंपोर्ट कर सकता है"
+    },
+    "cmp:tableplus:qa[5][0]": {
+      "h": "123982fcfb59",
+      "t": "किसे TablePlus इस्तेमाल करते रहना चाहिए?"
+    },
+    "cmp:tableplus:qa[5][1]": {
+      "h": "e089f085acef",
+      "t": "**अगर आपने पहले से भुगतान किया है और यह आपके काम का है, तो इसे जारी रखें**, या अगर आप इसके लाइव डैशबोर्ड पर निर्भर हैं। डेस्कटॉप का एक बार खरीदा गया लाइसेंस खत्म नहीं होता और दो टैब हमेशा मुफ़्त रहते हैं।\n\nअगर आपको iPhone ऐप की कमी खलेगी, तो TablePro का भी एक मुफ़्त वर्शन है।"
+    },
+    "cmp:tableplus:qa[5][2]": {
+      "h": "c8fb24b166c3",
+      "t": "TablePlus के लाइसेंस"
+    },
+    "gr:alternatives/tableplus:TablePlus:Compatibility.s": {
+      "h": "82b2f67a1c1f",
+      "t": "तीनों आपके पहले से मौजूद डेटाबेस से जुड़ते हैं। हमने परीक्षण नहीं किया है कि सहेजे कनेक्शन, क्वेरी और सेटिंग्स कितनी अच्छी तरह आते हैं।"
+    },
+    "gr:alternatives/tableplus:TablePlus:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "alt:tableplus:app:dbeaver.slides[0].clip.alt": {
+      "h": "303db7330aa7",
+      "t": "DBeaver में एक काल्पनिक फ़ेरी टेबल। एक क्वेरी में सिर्फ़ वे पंक्तियाँ रहती हैं जिनके bikes_left कॉलम में 3 या उससे ज़्यादा है। दूसरी क्वेरी सभी फ़ेरी वापस दिखाती है।"
+    },
+    "alt:tableplus:app:dbeaver.slides[5].alt": {
+      "h": "92b9c0aebd29",
+      "t": "DBeaver में लागत के साथ ट्री के रूप में दिखाया गया क्वेरी प्लान।"
+    },
+    "cmp:tableplus:add[0].summary": {
+      "h": "34eb202c2453",
+      "t": "**DbGate ने आठ सेकंड से भी कम समय में दो मिलियन पंक्तियाँ एक्सपोर्ट कीं। TablePlus को लगभग 23 सेकंड लगे।** Join चलाने और 50,000 पंक्तियाँ देखने में दोनों ऐप्स में लगभग समान समय लगा। उन दो कार्यों पर विजेता घोषित करने के लिए हमारी स्क्रीन जाँचें बहुत दूर-दूर थीं।"
+    },
+    "cmp:tableplus:add[0].method": {
+      "h": "971a57a4846d",
+      "t": "27 दिसंबर, 2026 को हमने एक ही Mac पर macOS 26.6.2 चलाते हुए एक ही स्थानीय MySQL 8.4.9 शॉप डेटाबेस के साथ DbGate Community 7.4.0 और TablePlus 27.6.0 (build 868) का उपयोग किया। हमने तीन runs के बीच वाले समय का उपयोग किया, या TablePlus join के लिए पाँच runs का। क्वेरीज़ के लिए हमने स्क्रीन पर स्थिर परिणाम की प्रतीक्षा की, जिससे कुछ सेकंड और बढ़ सकते हैं। ग्रिड के लिए हमने अंतिम पंक्ति पर भी छलांग लगाई और एक सेल पर क्लिक किया। हमने हर एक्सपोर्ट का समय एक्सपोर्ट मेनू खोलने से लेकर पूरी CSV फ़ाइल की अंतिम लिखावट तक मापा। TablePlus ने अलग DBeaver परीक्षण से अपना ग्रेड बनाए रखा है।"
+    }
+  }
+}

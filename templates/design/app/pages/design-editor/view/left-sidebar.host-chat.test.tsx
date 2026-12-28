@@ -18,10 +18,17 @@ vi.mock("@agent-native/core/client/i18n", () => ({
   useT: () => (key: string) => key,
 }));
 vi.mock("@agent-native/toolkit/app/chat", () => ({
-  AgentChatSurface: ({ suggestionLayout }: { suggestionLayout?: string }) => (
+  AgentChatSurface: ({
+    suggestionLayout,
+    collapseShortcut,
+  }: {
+    suggestionLayout?: string;
+    collapseShortcut?: string;
+  }) => (
     <div
       data-test-agent-chat-surface
       data-suggestion-layout={suggestionLayout}
+      data-collapse-shortcut={collapseShortcut}
     />
   ),
 }));
@@ -74,7 +81,13 @@ async function renderSidebar(
   editorLayerModels: Record<string, unknown> = {},
 ) {
   const sidebar = renderLeftSidebar({
-    editorCore: { t: (key: string) => key, mode, isSignedIn: true, hostChat },
+    editorCore: {
+      t: (key: string) => key,
+      mode,
+      isSignedIn: true,
+      hostChat,
+      shortcut: (binding: string) => binding,
+    },
     editorHistory: { designLeftPanel: "agent" },
     editorGenerationAndAccess: { canEditDesign: true },
     editorFilesAndSaving: {},
@@ -127,6 +140,9 @@ describe("left column agent chat", () => {
     expect(sidebar.tabs).toEqual(["agent", "file", "library"]);
     expect(sidebar.agentChat).not.toBeNull();
     expect(sidebar.suggestionLayout).toBe("wrap");
+    expect(sidebar.agentChat?.getAttribute("data-collapse-shortcut")).toBe(
+      "$mod+shift+\\",
+    );
     expect(sidebar.agentPanelShown).toBe(true);
   });
 

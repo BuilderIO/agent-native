@@ -1,0 +1,628 @@
+{
+  "units": {
+    "alt:indesign:lead": {
+      "h": "23e79fa14c12",
+      "t": "雑誌はPDFとして完璧に見えても、次のデザイナーにとって扱いにくいことがあります。**無料のレイアウトアプリで、テキストの位置を変えずに編集可能な誌面をInDesignに戻せますか？**"
+    },
+    "alt:indesign:overview": {
+      "h": "e7bc34872d30",
+      "t": "Scribusには、印刷に出す前に仕上がりを確認する機能があります。DesignCraftではInDesignと同じようにテキストフレームを連結できますが、読み込んだテキストが消えることがあります。"
+    },
+    "alt:indesign:orig.intro": {
+      "h": "9133cd2b0b08",
+      "t": "InDesignなら、**長い文書の作成、印刷の準備、クライアントとの確認を**ひとつのアプリで進められます。"
+    },
+    "alt:indesign:orig.rev.intro": {
+      "h": "69d96e88f9ae",
+      "t": "InDesignなら、章をまたいで本の体裁を統一し、ファイルを何度もやり取りせずにコメントを集められます。"
+    },
+    "alt:indesign:orig.rev.good[0]": {
+      "h": "1363f992e9f2",
+      "t": "**組版は依然として抜きん出ています。** あるライターは InDesign での初めての PDF でテキストがいかに良く見えるかに驚きました。"
+    },
+    "alt:indesign:orig.rev.good[1]": {
+      "h": "78d8251789ed",
+      "t": "**1つの変更がすべてのページに届きます。** Adobe のガイドは親ページにページ番号を置く方法を示しており、章全体が自動で番号付けされます。"
+    },
+    "alt:indesign:orig.rev.good[2]": {
+      "h": "757da263bdfa",
+      "t": "**印刷所への入稿準備機能が備わっています。** Package コマンドを使うと、レイアウト、リンクされた画像、フォントが1つのフォルダにまとめられます。"
+    },
+    "alt:indesign:orig.rev.bad[0]": {
+      "h": "9bc8f8c53e7a",
+      "t": "**サブスクリプションを止めると InDesign での編集がロックされます。** キャンセルする前に印刷用 PDF と他のレイアウトアプリ用 IDML コピーを保存してください。"
+    },
+    "alt:indesign:orig.rev.bad[1]": {
+      "h": "9a5d41714dcd",
+      "t": "**月払いでも1年契約になることがあります。** 月払いの年間プランを解約する場合は、InDesignが1件の作業にしか必要なかった場合でも早期解約手数料がかかります。"
+    },
+    "alt:indesign:orig.rev.q[0].text": {
+      "h": "0f902a7be43a",
+      "t": "でも InDesign で初めて PDF コピーを作ったとき、組版がいかに良いかに驚かされた。"
+    },
+    "alt:indesign:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:indesign:orig.rev.q[1].text": {
+      "h": "577f2a079be3",
+      "t": "私が InDesign で作ったドキュメントは、どれも文字通りなくなりかけている。"
+    },
+    "alt:indesign:orig.rev.q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:indesign:orig.rev.link": {
+      "h": "9f2ed35f2bbf",
+      "t": "Adobe InDesign を見る"
+    },
+    "alt:indesign:orig.rev.qa[0].q": {
+      "h": "0ea781af1e6b",
+      "t": "1プロジェクトだけ無料で InDesign を使えますか？"
+    },
+    "alt:indesign:orig.rev.qa[0].a": {
+      "h": "d547f1c338e4",
+      "t": "はい。7日以内に終えられるなら可能です。無料トライアルはそれだけ続き、その後はキャンセルしない限り有料プランになります。"
+    },
+    "alt:indesign:orig.rev.qa[0].sources[0]": {
+      "h": "aa79bdfb29e4",
+      "t": "InDesign のプラン"
+    },
+    "alt:indesign:orig.rev.qa[1].q": {
+      "h": "a1c1cc1f8da5",
+      "t": "InDesign を早くキャンセルするのに料金はかかりますか？"
+    },
+    "alt:indesign:orig.rev.qa[1].a": {
+      "h": "20f24777d7f6",
+      "t": "月払いでも、1件のプロジェクトのために申し込んだ人が発見したように、早期解約手数料付きで1年間の契約を負う場合があります。"
+    },
+    "alt:indesign:orig.rev.qa[1].sources[0]": {
+      "h": "a200603147ef",
+      "t": "キャンセルについての Adobe の説明"
+    },
+    "alt:indesign:orig.rev.qa[1].sources[1]": {
+      "h": "59f844abd57e",
+      "t": "Hacker News の投稿"
+    },
+    "alt:indesign:orig.rev.qa[2].q": {
+      "h": "15db4066add8",
+      "t": "クライアントはレイアウトを確認するために InDesign が必要ですか？"
+    },
+    "alt:indesign:orig.rev.qa[2].a": {
+      "h": "fe6ec3560ba7",
+      "t": "いいえ。Adobeによると、レビューリンクを使えば、クライアントはブラウザでコメントできます。PDFを送ることもできます。"
+    },
+    "alt:indesign:orig.rev.qa[2].sources[0]": {
+      "h": "426bb7fffbc0",
+      "t": "レビューリンクについての Adobe の説明"
+    },
+    "alt:indesign:app:scribus.intro": {
+      "h": "e166091c05d1",
+      "t": "Scribusは、20年以上にわたる印刷制作の実績がある、無料のオープンソースのレイアウトアプリです。**本やパンフレットを一から作る**のに最適です。"
+    },
+    "alt:indesign:app:scribus.slides[0].alt": {
+      "h": "76be2c1a1b6f",
+      "t": "Scribus の The Heath Post という2ページのニュースレター。ヘザーとフクロウの写真、テキストフレーム間の矢印、右にページメタデータとテキストスタイルのリストがあります。"
+    },
+    "alt:indesign:app:scribus.slides[0].caption": {
+      "h": "aaa46e1ad236",
+      "t": "バージョン 1.6.3 です。最新ではありません。"
+    },
+    "alt:indesign:app:scribus.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:indesign:app:scribus.slides[1].alt": {
+      "h": "fc4f9c399412",
+      "t": "ニュースレターの横にある Scribus の PDF として保存ウィンドウ。トンボ、レジストレーションマーク、カラーバー、ページ情報がオンになっています。"
+    },
+    "alt:indesign:app:scribus.slides[1].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:indesign:app:scribus.rev.intro": {
+      "h": "9cb667fb58a2",
+      "t": "ScribusはMac、Windows、Linuxで使えます。開発元は制作現場で安定版を使うことを推奨しており、印刷に関する説明は公式マニュアルを参考にしています。"
+    },
+    "alt:indesign:app:scribus.rev.good[0]": {
+      "h": "ab8425fbc027",
+      "t": "**レイアウトはロックされません。** 無料のオープンソースで、ファイルはプレーンテキストとして保存します。"
+    },
+    "alt:indesign:app:scribus.rev.good[1]": {
+      "h": "6feffa256ffd",
+      "t": "**印刷に出す前に仕上がりを確認できます。** Scribusにはプリフライトチェック、PDF/X-1a、PDF/X-3、PDF/X-4への書き出し機能があり、Collect for Outputでレイアウト、画像、フォントをまとめられます。"
+    },
+    "alt:indesign:app:scribus.rev.good[2]": {
+      "h": "bcc1b4efe82e",
+      "t": "**本全体でレイアウトを再利用できます。** Scribusは親ページ、テキストスタイル、リンクされたフレーム、セルを結合できる表、目次に対応しています。"
+    },
+    "alt:indesign:app:scribus.rev.bad[0]": {
+      "h": "087326a7c173",
+      "t": "**Scribus には IDML のコピーが必要です。** 正常に開いたレイアウトは 1 件だけでした。残りはフォントが違っていたり、赤い図形が入っていたり、空のページになっていたりしました。"
+    },
+    "alt:indesign:app:scribus.rev.bad[1]": {
+      "h": "d81ff4dbe8a0",
+      "t": "**レイアウトを InDesign へ送り返せません。** 独自の .sla 形式のみを保存し IDML を書き出せないので、クライアントが編集可能な InDesign ファイルを必要とする場合は避けてください。"
+    },
+    "alt:indesign:app:scribus.rev.bad[2]": {
+      "h": "6a752ea6f237",
+      "t": "**共有はファイル交換を意味します。** 機能リストにレビューリンクやオンラインで共同作業する機能はないので、コメントは PDF を介して行います。"
+    },
+    "alt:indesign:app:scribus.rev.qa[0].q": {
+      "h": "08c0104ccaed",
+      "t": "Scribus は私の InDesign ファイルを開けますか？"
+    },
+    "alt:indesign:app:scribus.rev.qa[0].a": {
+      "h": "89dd4f269d23",
+      "t": "**まずIDMLファイルを書き出しましょう。**Scribusは.inddファイルを読み込めません。試したIDMLレイアウトも、ほぼすべて修正が必要か、空白で開きました。"
+    },
+    "alt:indesign:app:scribus.rev.qa[0].sources[0]": {
+      "h": "5f3c157b904c",
+      "t": "InDesign ファイルに関する Scribus のマニュアル"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].q": {
+      "h": "611505d4b91e",
+      "t": "Scribus は有料の印刷作業に使えますか？"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].a": {
+      "h": "37f4f84f668b",
+      "t": "開発元はほぼすべての実務に安定版を推奨しています。プリンターが受け付ける規格に応じて、PDF/X-1a、PDF/X-3、PDF/X-4を書き出せます。"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[0]": {
+      "h": "e879f679c915",
+      "t": "Scribus のダウンロードページ"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[1]": {
+      "h": "5d284ca1b178",
+      "t": "Scribus の Collect for Output マニュアル"
+    },
+    "alt:indesign:app:scribus.rev.qa[1].sources[2]": {
+      "h": "5ef5f1bff04c",
+      "t": "Scribus の 1.6.x データシート"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].q": {
+      "h": "e689b25bade9",
+      "t": "Scribus は料金がかかりますか？ アカウントが必要ですか？"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].a": {
+      "h": "ce38b61b721d",
+      "t": "いいえ。アカウントを作らなくても、自分のパソコンで無料で文書をレイアウトできます。"
+    },
+    "alt:indesign:app:scribus.rev.qa[2].sources[0]": {
+      "h": "5cbeb79ae4bb",
+      "t": "Scribus のライセンスファイル"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].q": {
+      "h": "c7c559fbe499",
+      "t": "Scribus は電子書籍を作れますか？"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].a": {
+      "h": "23e1610238de",
+      "t": "ScribusはPDF、PostScript、XPSを書き出せます。EPUBを作るには別のアプリが必要です。"
+    },
+    "alt:indesign:app:scribus.rev.qa[3].sources[0]": {
+      "h": "5ef5f1bff04c",
+      "t": "Scribus の 1.6.x データシート"
+    },
+    "alt:indesign:app:designcraft.intro": {
+      "h": "d249be2f4873",
+      "t": "**DesignCraftは、PDFで納品するニュースレターやイラスト入りの記事に向いています**。別のコマンドラインアプリを使えば、AIアシスタントからMCP経由でページをレイアウトすることもできます。"
+    },
+    "alt:indesign:app:designcraft.slides[0].alt": {
+      "h": "d7e79091162d",
+      "t": "富士山の日本の版画がある、First light という雑誌見開きの DesignCraft。ポインターが赤い太陽を山の後ろから上にドラッグし、次に戻します。"
+    },
+    "alt:indesign:app:designcraft.slides[0].clip.alt": {
+      "h": "d7e79091162d",
+      "t": "富士山の日本の版画がある、First light という雑誌見開きの DesignCraft。ポインターが赤い太陽を山の後ろから上にドラッグし、次に戻します。"
+    },
+    "alt:indesign:app:designcraft.slides[1].alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft のサンプル雑誌の表紙。Pages パネルを開くと2ページの記事見開きに切り替わり、次に表紙に戻ります。"
+    },
+    "alt:indesign:app:designcraft.slides[1].clip.alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraft のサンプル雑誌の表紙。Pages パネルを開くと2ページの記事見開きに切り替わり、次に表紙に戻ります。"
+    },
+    "alt:indesign:app:designcraft.slides[2].alt": {
+      "h": "75bfd05181da",
+      "t": "ページの横に Paragraph Styles パネルを開いた2段組みの野外記録レイアウトを表示する DesignCraft 0.22.0。"
+    },
+    "alt:indesign:app:designcraft.rev.intro": {
+      "h": "7fb1b2c82f2d",
+      "t": "InDesign を使い慣れている方なら、テキストフレームや段落スタイルに見覚えがあるでしょう。こちらで利用できるバージョンでは IDML を試しましたが、.indd ファイルは開いていません。"
+    },
+    "alt:indesign:app:designcraft.rev.good[0]": {
+      "h": "2402d472be1e",
+      "t": "**InDesignを更新しなくても、古い.inddレイアウトを復元できる場合があります。**DesignCraftの別のコマンドラインツールでファイルを開けましたが、どのレイアウトでもテキストがすべて失われました。"
+    },
+    "alt:indesign:app:designcraft.rev.good[1]": {
+      "h": "8adcbdcad88a",
+      "t": "**テキストはフレーム間で流し込まれます。**ひとつのフレームに1行追加すると、最後の行が次のフレームに移動しました。"
+    },
+    "alt:indesign:app:designcraft.rev.good[2]": {
+      "h": "8f0fe247fdab",
+      "t": "**同じレイアウトから電子書籍も作れます。** 作成したEPUBでは章見出しがリンクされており、DesignCraftは編集可能なPowerPointスライドにも対応しています。"
+    },
+    "alt:indesign:app:designcraft.rev.bad[0]": {
+      "h": "375a2c3f8a02",
+      "t": "**最初に元のフォントをインストールしましょう。**フォントがなかったため、チラシの見出しが3つ失われました。"
+    },
+    "alt:indesign:app:designcraft.rev.bad[1]": {
+      "h": "042f97b48689",
+      "t": "**まだプリアルファソフトウェアです。** 開発者はインストール済みのフォントの一部が表示されない場合があることや、Windows と Linux はテストが少ないことを警告しています。"
+    },
+    "alt:indesign:app:designcraft.rev.bad[2]": {
+      "h": "7cb4e22f6a58",
+      "t": "**DesignCraft が InDesign に戻せるのは IDML のみです。** レイアウトの大半は戻す途中で変わり、表紙全体が失われることもありました。"
+    },
+    "alt:indesign:app:designcraft.rev.q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "いくつか使ってみました。主に DesignCraft で入力可能な PDF フォームを作るためです。かなりクールに思えます。"
+    },
+    "alt:indesign:app:designcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:indesign:app:designcraft.rev.q[1].text": {
+      "h": "a69311b34876",
+      "t": "画像とテキストを入れ始めるとアプリがフリーズし始め、ボックスを動かすことが文字通り不可能です。"
+    },
+    "alt:indesign:app:designcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:indesign:app:designcraft.rev.q[2].text": {
+      "h": "193eb2a031c2",
+      "t": "私のノートパソコンでは Debian 13 を使い、フォントマネージャーとして FontBase を使っていますが、Craft Design ではインストール済みフォントが何も見えず、Vector と Photo では見えます。"
+    },
+    "alt:indesign:app:designcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].q": {
+      "h": "e08619b02065",
+      "t": "私の InDesign レイアウトは DesignCraft でも同じに見えますか？"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].a": {
+      "h": "c839af8b1cbf",
+      "t": "**私たちの小冊子のほとんどのページは、元のフォントを使っても見た目が異なっていました**し、3つのフレームではテキストが切り取られていました。DesignCraftは警告なしに脚注を削除します。"
+    },
+    "alt:indesign:app:designcraft.rev.qa[0].sources[0]": {
+      "h": "baaecab196d8",
+      "t": "欠落した脚注についてのレポート"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].q": {
+      "h": "6a931e4e1284",
+      "t": "DesignCraft の PDF をプロの印刷業者へ送れますか？"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].a": {
+      "h": "2360d5baed2b",
+      "t": "**Commercial PrintingプリセットだけではPDF/X-1aもPDF/X-4も選択されません。** プリンターが受け付けるPDF/X規格を選んでください。なお、PDF/X-1aでは青いグラデーションにバンディングの問題があると報告されています。"
+    },
+    "alt:indesign:app:designcraft.rev.qa[1].sources[0]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft にまだ欠けているもの"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].q": {
+      "h": "5272abfcc619",
+      "t": "Linux で古い InDesign ファイルを開けますか？"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].a": {
+      "h": "35e54fe4d25e",
+      "t": "DesignCraftはLinuxでの.inddインポートをうたっていますが、開発元はLinux版のテストがほとんどされていないと警告しており、私たちはその環境でテストしていません。"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].sources[0]": {
+      "h": "938c2f89ebe5",
+      "t": "DesignCraft のプロジェクトページ"
+    },
+    "alt:indesign:app:designcraft.rev.qa[2].sources[1]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft にまだ欠けているもの"
+    },
+    "alt:indesign:out:scribus.action": {
+      "h": "347211036542",
+      "t": "Scribus を見る"
+    },
+    "alt:indesign:compat.heading": {
+      "h": "18555aa0d6c4",
+      "t": "InDesign ファイルは開けますか？"
+    },
+    "alt:indesign:compat.body": {
+      "h": "8497c04be9e1",
+      "t": "**戻ってきたIDMLファイルでは表紙が失われ、フレームが移動し、行の区切りが変わっていました**し、斜体や段落の間隔が失われたテキストもありました。書き出したファイルの1つは再オープン時にInDesignをクラッシュさせ、3つはカラープロファイルを失って色がずれていました。\n\nDesignCraftのLinksパネルで画像のフォルダーを選ぶと、埋め込みにより欠落した画像が戻ってきましたが、EPSアートワークは欠落したままでした。元のフォントがインストールされていてもフレームでテキストが切り取られ、DesignCraftは警告なしに脚注を削除します。"
+    },
+    "alt:indesign:compat.evidence": {
+      "h": "6e8cc8039d9e",
+      "t": "脚注についての公開レポート"
+    },
+    "alt:indesign:compat.table.takeaway": {
+      "h": "05e8a15dab2d",
+      "t": "**元の InDesign ファイルを保管してください。** Scribus は IDML レイアウトを開くのに苦労し、DesignCraft で編集したファイルの大半は InDesign で開き直すと変わっていました。"
+    },
+    "alt:indesign:compat.table.caption": {
+      "h": "9c3a44249aa8",
+      "t": "DesignCraftはInDesignで編集して再読み込みしたレイアウトを数え、ScribusはIDMLを保存できないため、開いたかどうかだけを数えます。"
+    },
+    "alt:indesign:compat.table.col[0]": {
+      "h": "dd5442e4a641",
+      "t": ".indd ファイルの取り込み"
+    },
+    "alt:indesign:compat.table.col[1]": {
+      "h": "3270735e8faa",
+      "t": "IDML レイアウト"
+    },
+    "alt:indesign:compat.table.col[2]": {
+      "h": "164409821cce",
+      "t": "InDesign への保存"
+    },
+    "alt:indesign:compat.table.col[3]": {
+      "h": "7ef84dcd839c",
+      "t": "想定されること"
+    },
+    "alt:indesign:compat.table.row[0].c[0]": {
+      "h": "2f8e220b0d68",
+      "t": "コマンドラインツール経由で開けます"
+    },
+    "alt:indesign:compat.table.row[0].c[1]": {
+      "h": "ddbbad8277a7",
+      "t": "5 件合格、11 件不合格。合格した 5 件はいずれもリンク画像がなく、そのうち 4 件は同じプロジェクトからでした。"
+    },
+    "alt:indesign:compat.table.row[0].c[2]": {
+      "h": "845ae541bf4d",
+      "t": "IDMLのみです。連結画像がある9件はすべて失敗しましたが、必ずしも画像が原因ではありませんでした。"
+    },
+    "alt:indesign:compat.table.row[0].c[3]": {
+      "h": "7aa6775aec1c",
+      "t": "4つの.inddファイルはすべて開きましたが、テキストが一部失われました。フォントをインストールしても、28ページの冊子では**3つのフレームでテキストが切れていました**。"
+    },
+    "alt:indesign:compat.table.row[1].c[0]": {
+      "h": "6f748bedd3b5",
+      "t": ".indd を開けません"
+    },
+    "alt:indesign:compat.table.row[1].c[1]": {
+      "h": "973a1174e8af",
+      "t": "20件中1件が間違いなしで開けました"
+    },
+    "alt:indesign:compat.table.row[1].c[2]": {
+      "h": "d5b342d3f2b9",
+      "t": "独自の .sla 形式のみ"
+    },
+    "alt:indesign:compat.table.row[1].c[3]": {
+      "h": "c076e9cc18f1",
+      "t": "20個の IDML レイアウトのうち、**19個は修正が必要か、空の状態で開きました**。15個はフォントをインストール済みでも違うフォントが使われ、4個は図形が赤くなり、1個は空の状態で開きました。"
+    },
+    "alt:indesign:cred[0].text": {
+      "h": "43bb5e77333d",
+      "t": "Scribus 画像：バージョン 1.6.3 です。最新ではありません。"
+    },
+    "orig:indesign:plans": {
+      "h": "bc85f6774933",
+      "t": "**InDesignの料金は月額$22.99**で、米国の年契約プランの場合です。7日間の無料体験があります。2026年12月確認。"
+    },
+    "orig:indesign:guideLink": {
+      "h": "310f59afe455",
+      "t": "無料のInDesign代替アプリを比較"
+    },
+    "orig:indesign:win.alt": {
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027。左ページにはSão Paulo Cathedralの写真があり、右ページでは見出しフレームが選択された状態で、その下に2カラムのテキストが配置されています"
+    },
+    "orig:indesign:slides[0].alt": {
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027。左ページにはSão Paulo Cathedralの写真があり、右ページでは見出しフレームが選択された状態で、その下に2カラムのテキストが配置されています"
+    },
+    "orig:indesign:perf.summary": {
+      "h": "0629665e660a",
+      "t": "**校正原稿を送る場面で最も時間を節約できるのはDesignCraftです。** 書籍全体のPDFの書き出しは、InDesignよりも約6倍速く感じられました。\n\nDesignCraftは長い書籍を開くのも明らかに速く、書籍全体の置換はどちらでも速く感じられました。"
+    },
+    "orig:indesign:perf.scope": {
+      "h": "0b066cf2a6d9",
+      "t": "112ページの本を使った3つの作業を各3回実行したときの中央値 · 2026年12月25日"
+    },
+    "orig:indesign:perf.method": {
+      "h": "fc63c01952b8",
+      "t": "2026年12月25日、同じモデルのMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）で各アプリの時間を計測しました。使用したのはAdobe InDesign 2027 (22.0.1.10)と、空のプロフィールを使ったGoogle Chrome 159上のDesignCraft 0.22.0です。各アプリで各作業を3回行い、中央の時間を採用しました。画像の変化が止まった時点、またはファイルが完成した時点で計測を終了しました。各作業にはアプリごとに0.1秒の猶予を設け、少なくとも一方のアプリで1秒以上かかった作業だけを採点しました。本は、画像を内包した69.8 MBのIDMLファイルで、28ページの冊子を4回繰り返して作成しました。開く作業は、File > Openを最初にクリックしてから1ページ目が表示され終わるまでを計測しました。置換作業は、Edit > Find/Changeを最初にクリックしてから、アプリが52件の置換を報告し、ウィンドウが閉じてページの変化が止まるまでを計測しました。書き出し作業は、File > Exportを最初にクリックしてから、置換後の単語を含む本のPDFが完全に書き出されるまでを計測しました。アプリの起動時間は計測していません。"
+    },
+    "orig:indesign:perf.limits": {
+      "h": "69bd6285f33d",
+      "t": "InDesignでは追加のクリックが2回必要で、その時間も計測に含めています。置換後のOK（約0.24秒）と、Check DocumentウィンドウでのContinue to Export（約0.9秒）です。これらを含めない場合、InDesignのスコアは38.1で、評価はDのままです。アプリは2台のMacで実行しました。どちらかのアプリの時間が5%速く、または遅くなっても評価は変わりません。PDFはすべて確認しました。112ページ、置換した52個のラベル、テキスト、フォント、画像を確認しています。画像は圧縮しましたが、サイズは小さくしていません。PDFにはタグを付けていません。計測開始前に、どちらのアプリでも28ページのファイルを一度開いています。"
+    },
+    "orig:indesign:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法とすべての実行結果"
+    },
+    "cmp:indesign:gridIntro": {
+      "h": "49cd2da6c288",
+      "t": "**長い書籍、大きな表、チームレビューではInDesignが優れています。** 日常的なレイアウト作業は3つとも対応しています。\n\nDesignCraftについては、Getがインストールするバージョンで.inddの取り込みとPDF/Xはテストしておらず、別途提供されるコマンドラインツールでのみ確認しています。"
+    },
+    "cmp:indesign:takeaway": {
+      "h": "379800b596d2",
+      "t": "**クライアントが編集可能な.inddファイルの返却を求める場合はInDesignを維持してください。** 長い書籍、カタログ、チームレビュー向けのツールも、日々の実務ではInDesignの方が安全な選択です。\n\n新しい印刷物にはScribusを選んでください。プリンター向けの一般的なPDF/X規格に3つ対応しています。\n\n記事のレイアウト、シンプルな電子書籍の作成、古い.inddファイルの復旧にはDesignCraftを試してください。ただし、まだプレアルファであり、インポートしたテキストが欠落することがあります。"
+    },
+    "cmp:indesign:method": {
+      "h": "ef2f7d2d91c3",
+      "t": "InDesignは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。\n\nDesignCraft 0.23.0のコマンドラインで.inddの読み込みとPDF/Xを確認しました。Getでインストールされるのは0.22.0のウェブ版です。リンクされたフレーム、スタイル、データ結合、EPUBをそこで試しました。機能が開発元のデスクトップアプリにしかない場合は、一部対応として扱います。\n\nDesignCraft 0.23.0のコマンドラインツールで、1ページから28ページまでのInDesignドキュメントを4つ開きました。すべて開けました。28ページの冊子では元のフォントと画像を用意し、InDesignで作成したPDFとすべて比較しました。最も大きな違いは、あるページのピクセルの6.8%でした。一般的なページでは2%から3%でした。他の3ファイルは元のフォントなしで開き、4ファイルすべてで一部のテキストが失われました。DesignCraftが使用する変換ツールは、同じ公開コレクションのファイルを使って開発されたため、お客様のファイルでは結果が悪くなる可能性があります。DesignCraftのコマンドラインツールとウェブ版でEPUBを書き出しました。PowerPointスライドの書き出しは試していません。\n\n過去1年間に日付付きのリリースがあった月を数えます。リリースから6か月未満のアプリは、最初のリリース後に少なくとも2週間の間隔を空けて、公開アップデートを2回以上行う必要もあります。\n\n機能評価では、完全対応を1点、一部対応を0.5点、非対応を0点とします。\n\n各アプリのユーザーからの評価の情報源は、ユーザー報告と一緒に記載しています。製品に評価を付けるには、3件以上の報告が必要です。公開バグ一覧は、問題を報告するための場所なので、スコアには反映しません。\n\nレイアウトの件数を評価するため、InDesignのIDML交換ファイルをDesignCraft 0.22.0のウェブ版で開き、それぞれ計画したテキスト変更を1つ行って、再びIDML形式で保存しました。InDesignでファイルを開いたのはスクリプト経由で、手作業ではありません。InDesignで再度開いたファイルと比較したため、InDesign自身が加えた変更はDesignCraftの評価に含めていません。16件中5件が合格しました。20件を選びましたが、4件は結果がありません。うち3件は、InDesignで再度開いたファイルでページの半分以上が隠れるか、テキストの半分以上が切れており、公平に比較できませんでした。残る1件は、画像を取得する許可がありませんでした。結果が出る前に4件とも除外しました。評価は16件のレイアウトに基づいています。Scribusのスコアは20件のレイアウトに基づいています。不合格だった11件のうち1件は、Scribusで保存したファイルをInDesignで開いた際、2回ともInDesignがクラッシュしたためです。\n\nScribusについては、バージョン1.6.7の開発元のマニュアルと機能一覧に基づいて評価しました。画像のニュースレターはLinuxでバージョン1.6.3を使い、スクリプトで作成しました。\n\nInDesignのIDMLファイルをScribus 1.6.3（最新バージョンではなく、Debianのパッケージ）でLinux上に開きました。件数は20レイアウトです。すべて他の人が作成したもので、表示されるテキストに使われているフォントをすべて用意しました。最初に20件を選んで試しましたが、Linuxシステムにないフォントが必要な6件を除外しました。Scribusで開く前に選んだ別の6件と差し替えています。InDesignのPDFがなかったため、IDMLファイル自体とページ、テキスト、フォント、フレーム、画像、色を比較しました。DesignCraftのテストとは異なり、ScribusはIDMLで保存できないため、このテストではファイルを開いただけです。20件中、問題なく開けたものは1件、問題があったものは18件、空だったものは1件でした。正しいフォントをインストールしていても、15件ではテキストが別のフォントで表示されました。このフォントの問題を除いても、Dより高い評価に必要な合格数には届きません。テキストが失われたり切れたりしたものもあり、その一部はInDesignでも起きる可能性があります。4件では図形が赤くなりました。3件では親ページのテキストがページ上に重なって印刷されるか、表示されませんでした。D評価は、InDesignのレイアウトを開く機能についてのものです。Scribusで作成したものの品質を評価したものではありません。\n\nScribus 1.6は、一度に1つのリンクされたテキスト内しか検索・置換できないため、112ページのMac用の本にある52個の個別ラベルを置換できませんでした。別途Linuxで、1つのリンクされたストーリーにテキストが流し込まれた240ページのIDML形式の本を使い、Scribus 1.6.1とDesignCraft 0.22.0の時間を計測しました。"
+    },
+    "cmp:indesign:row:open-indd-files.note": {
+      "h": "b732142ec24e",
+      "t": "DesignCraft のコマンドラインツールは .indd ファイル 4 件すべてを開けましたが、それぞれテキストが失われました。3 件は元のフォントがありませんでした。DesignCraft は警告なしに脚注を削除することもあります。Scribus には IDML のコピーが必要で、それでもレイアウトの大半は修復が必要だったり、空で開いたりしました。"
+    },
+    "cmp:indesign:row:text-that-flows-from-frame-to-frame.note": {
+      "h": "11622d77559e",
+      "t": "3つすべてがリンクされたフレームを通して1つのストーリーを流せます。DesignCraft では自動ペー作成で削除しにくい余分なページが残ることがあるので、フレームは手でリンクしてください。Scribus はテキストをフレーム間で手で、自動で、または固定ページを使って流します。"
+    },
+    "cmp:indesign:row:paragraph-and-character-styles.note": {
+      "h": "3d2dc43c9ec1",
+      "t": "DesignCraft でスタイルを変更すると、それを使うテキストが更新されます。InDesign と DesignCraft はすべての価格のようなパターンでテキストをスタイリングすることもドキュメント化しています。Scribus には段落全体向けの段落スタイルと、選択したテキスト向けの文字スタイルがあります。"
+    },
+    "cmp:indesign:row:parent-pages.note": {
+      "h": "effd23d546ce",
+      "t": "ページ番号と繰り返すアートワークを親ページに置けば、すべてのページが従います。Scribus ではこれをマスターページと呼びます。"
+    },
+    "cmp:indesign:row:tables.note": {
+      "h": "9e0f2baf6682",
+      "t": "DesignCraft は見出し、結合セル、複数ページにわたる表に対応しています。InDesign の表オプションの一部は欠けています。Scribus は表とセルの結合セルとスタイルを挙げています。"
+    },
+    "cmp:indesign:row:warnings-before-you-print-and-packaging.note": {
+      "h": "e15e084e1453",
+      "t": "InDesign と DesignCraft は不足したフォント、不足した画像、収まらないテキストを挙げて、すべてを1つのフォルダに集められます。Scribus は印刷や書き出し前に不足した画像と収まらないテキストを警告します。すべてを1つのフォルダに集めることもできます。"
+    },
+    "cmp:indesign:row:pdf-x-files-for-printers.note": {
+      "h": "52770e03cc0d",
+      "t": "通常の写真はDesignCraftのPDF/X-4で合格しますが、レイアウト内のRGBカラーや配置したPDFはそのチェックに失敗することがあります。旧式のPDF/X-1aはRGBを自動変換しますが、青いグラデーションにグレーのバンドや茶色のバンドが現れるという未解決の報告があります。ScribusはPDF/X-1a、PDF/X-3、PDF/X-4を書き出せます。"
+    },
+    "cmp:indesign:row:spelling-and-hyphenation-in-many-languages.note": {
+      "h": "19fd2266fcb5",
+      "t": "DesignCraft には英語のスペル辞書があります。他の言語にはインストールする辞書が必要で、ハイフネーションは約2ダースの言語をカバーします。Scribus はインストールする Hunspell 辞書でスペルチェックを行います。あまり一般的でない言語については、他の出典から辞書を探す必要があるかもしれないと開発者は述べています。"
+    },
+    "cmp:indesign:row:save-indd-files.note": {
+      "h": "fd10d115f6ef",
+      "t": "DesignCraft は独自形式を保存し、交換形式である IDML を書き出します。Scribus は独自の .sla ファイルを保存し、書き出しリストに InDesign 形式は含まれません。"
+    },
+    "cmp:indesign:row:share-a-link-for-comments.note": {
+      "h": "28e553b97244",
+      "t": "InDesign はウェブリンクでコメントを集められます。DesignCraft では PDF を送ってください。Scribus のデータシートには共有リンクもオンライン共同作業も挙がっていないので、コメントには PDF を送ってください。"
+    },
+    "cmp:indesign:row:see-each-ink-before-printing.note": {
+      "h": "97027f18abd7",
+      "t": "3つすべてがスポットカラーを含め、インクを1つずつ表示できます。Scribus は画面上で CMYK とスポットカラーを表示でき、任意のインクをオンにもオフにも切り替えられます。"
+    },
+    "cmp:indesign:row:epub-books.note": {
+      "h": "378b69e0e078",
+      "t": "InDesignとDesignCraftはいずれも電子書籍を作成できます。DesignCraftのウェブ版では、見出しスタイルをh1として書き出すよう設定し、そのスタイルでSplit Documentをオンにして、書き出しタグで書籍を分割すると、両方の章が電子書籍の目次に表示されました。固定ページが必要な場合、DesignCraftは各ページをライブテキストではなく画像として保存します。ScribusはPDF、PostScript、XPSを書き出しますが、EPUB書き出しはありません。"
+    },
+    "cmp:indesign:row:open-and-save-idml.note": {
+      "h": "1ca4d81f60b7",
+      "t": "IDML は2つの間でレイアウトを移動するための交換形式です。DesignCraft の開発者は往復が実際のファイルで証明されていないと述べ、DesignCraft は IDML ファイルを開くと脚注を落とします。Scribus は IDML をインポートします。IDML を戻して保存はできません。"
+    },
+    "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
+      "h": "08fc44c3722a",
+      "t": "DesignCraft は章を1冊の本にまとめ、1つの目次を作れます。本全体を貫く索引は作れません。Scribus は目次を作りますが、安定版データシートに索引は挙がっていません。そのデータシートに複数ファイルの本の同期は見つかりませんでした。"
+    },
+    "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
+      "h": "978bf996c028",
+      "t": "InDesign と DesignCraft はこれを Data Merge と呼びます。名前、住所、画像をテンプレートに入力します。Get がインストールするウェブ版では、スプレッドシートファイルを選ぶ方法がありません。開発者はデスクトップアプリでこれを提供しています。Scribus 自体にはスプレッドシート統合がありませんが、別途ある Scribus Generator アドオンはスプレッドシートデータからテンプレートを入力するので、追加ダウンロードが必要です。"
+    },
+    "cmp:indesign:row:indesign-plug-ins-and-scripts.note": {
+      "h": "43f9b072d0b8",
+      "t": "DesignCraft には独自のスクリプトがあり、AI エージェントによる制御も許可しますが、InDesign 向けに作られたツールは動きません。Scribus には独自の Python スクリプト作成があります。InDesign 向けに作られたツールはその中では動きません。"
+    },
+    "cmp:indesign:fb[0].love": {
+      "h": "c5a385924212",
+      "t": "**長いドキュメントに対するコントロールと、見た目の良いテキスト。**"
+    },
+    "cmp:indesign:fb[0].miss": {
+      "h": "8bae6f3e7976",
+      "t": "**たまに使うのに公正な料金と、クラッシュの少なさ。** ある人は依然として InDesign ファイルを持っていますが、もう開けません。"
+    },
+    "cmp:indesign:fb[0].q[0].text": {
+      "h": "a89db33bc6bc",
+      "t": "私が InDesign で作ったドキュメントは、どれも文字通りなくなりかけている。ファイルはまだ持っていますが、使いたくても使えない独自ソフトウェアの後ろに閉じ込められています。"
+    },
+    "cmp:indesign:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:indesign:fb[1].love": {
+      "h": "3e9a005dd0b1",
+      "t": "**シンプルなレイアウトと、入力可能な PDF フォーム。**"
+    },
+    "cmp:indesign:fb[1].miss": {
+      "h": "3a1d819e9ccc",
+      "t": "**信頼できる保存とフォント。** これらの問題は公開バグリストから得ており、人々は壊れたときにそこへ行きます。"
+    },
+    "cmp:indesign:fb[1].q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "いくつか使ってみました。主に DesignCraft で入力可能な PDF フォームを作るためです。かなりクールに思えます。"
+    },
+    "cmp:indesign:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:indesign:trial.summary": {
+      "h": "0629665e660a",
+      "t": "**校正原稿を送る場面で最も時間を節約できるのはDesignCraftです。** 書籍全体のPDFの書き出しは、InDesignよりも約6倍速く感じられました。\n\nDesignCraftは長い書籍を開くのも明らかに速く、書籍全体の置換はどちらでも速く感じられました。"
+    },
+    "cmp:indesign:trial.method": {
+      "h": "84466bd0322f",
+      "t": "2026年12月25日に、同じモデルのMac mini（M4、10コア、メモリ16 GB、macOS 26.6.2）で各アプリの時間を計測しました。Adobe InDesign 2027（22.0.1.10）と、空のプロファイルを使ったGoogle Chrome 159上のDesignCraft 0.22.0を使用しました。各アプリで各作業を3回行い、中央の計測時間を採用しました。画像の変化が止まるか、ファイルの作成が完了した時点で計測を終了します。各作業では0.1秒分を差し引きます。少なくとも一方のアプリで1秒以上かかった作業だけを評価対象にします。本には、画像を埋め込んだ69.8 MBのIDMLファイルを使いました。28ページの小冊子を4回繰り返した構成です。ファイルを開く時間は「File > Open」を最初にクリックしてから、最初のページが表示されるまでを計測しました。置換は「Edit > Find/Change」を最初にクリックしてから、アプリが52件の置換を報告し、ウィンドウを閉じ、ページの変化が止まるまでを計測しました。書き出しは「File > Export」を最初にクリックしてから、置換後の単語を含む本のPDFが完全に書き出されるまでを計測しました。アプリの起動時間は計測していません。InDesignでは追加で2回クリックする必要があり、その時間も計測に含めました。置換後のOK（約0.24秒）と、「Check Document」ウィンドウの「Continue to Export」（約0.9秒）です。これらを除いたInDesignの評価は38.1で、Dのままです。アプリはそれぞれ別のMacで動作させました。どちらかの計測時間が5%速くても遅くても、評価は変わりません。各PDFをすべて確認し、112ページ、置換後のラベル52件、テキスト、フォント、画像を検証しました。画像は圧縮しましたが、サイズは小さくしていません。PDFにはタグを付けていません。計測開始前に、どちらのアプリでも28ページのファイルを一度開いています。"
+    },
+    "cmp:indesign:add[0].summary": {
+      "h": "102b8f3b8bd6",
+      "t": "**繰り返し校正する作業はLinuxでもDesignCraftの方が速くなります**。イラスト入りの書籍をPDFとして書き出す処理は、Scribusよりも数倍速く感じられました。\n\nDesignCraftは書籍を開くのも速く、書籍全体の置換は時間をほぼ半分に短縮しました。"
+    },
+    "cmp:indesign:add[0].method": {
+      "h": "6609e6a2d979",
+      "t": "2026年12月26日・空のプロファイルとハードウェアWebGLを使い、1台のLinuxマシン（Ubuntu 24.04、16コアのIntel Xeon、メモリ62 GB、NVIDIA L4グラフィックカード）で、Scribus 1.6.1（Ubuntuパッケージ）とChrome for Testing 159.0.8154.112上のDesignCraft 0.22.0を計測しました。アプリをひとつずつ起動し、交互に5回計測して、中央の時間を採用しました。各作業では0.1秒分を差し引きます。少なくとも一方のアプリで1秒以上かかった作業だけを評価対象にします。本には、自作した37.5 MBのUSレターサイズ、240ページのIDMLファイルを使いました。異なる画像240枚を埋め込み、ひとつの連結テキストストーリー（98,392語、特定の単語の大文字表記2,510件）をSource Sans 3で組んでいます。ファイルを開く時間は、「Open」ウィンドウでReturnキーを押してから最初のページが表示されるまでを計測しました。置換は「Replace All」または「Change All」をクリックしてから、置換数が表示され、ページの変化が止まるまでを計測しました。書き出しは「Save」または「OK」をクリックしてから、PDFファイルがディスクに完全に書き込まれるまでを計測しました。アプリの起動とダイアログの入力は計測していません。DesignCraftの現在の評価は、InDesignを使ったMacでのテストに基づいています。ここではScribusとの比較のため、Linux上でもDesignCraftを計測しました。Scribusでは、「Search」を一度クリックして最初の一致箇所をハイライトすると、「Replace All」が使えるようになります。このクリックは計測していません。書き出したPDFはすべて、レターサイズの240ページで、2,510件の置換、98,392語、画像240枚を含み、Source Sans 3フォントが埋め込まれていました。画像は圧縮しましたが、サイズは小さくしていません。PDFにはタグを付けていません。どちらのアプリも各ラウンドの前に、ウォームアップ用の28ページのファイルを一度開いています。"
+    },
+    "cmp:indesign:qa[0][0]": {
+      "h": "4e8824c86253",
+      "t": "DesignCraft は私の .indd ファイルを開けますか？"
+    },
+    "cmp:indesign:qa[0][1]": {
+      "h": "25a74141f53b",
+      "t": "はい、コマンドラインツール経由です。元のフォントがインストールされていても、一部のテキストが枠に収まらなくなりました。脚注は警告なしに消えます。"
+    },
+    "cmp:indesign:qa[0][2]": {
+      "h": "6e8cc8039d9e",
+      "t": "脚注についての公開レポート"
+    },
+    "cmp:indesign:qa[1][0]": {
+      "h": "57c66b5ade60",
+      "t": "私の作業を InDesign の相手へ送り返せますか？"
+    },
+    "cmp:indesign:qa[1][1]": {
+      "h": "a7104063fa3f",
+      "t": "DesignCraft は IDML ファイルを返せますが、.indd ファイルは保存できません。レイアウトの大半は InDesign で開き直すと変わっており、1 件のファイルでは InDesign がクラッシュしました。"
+    },
+    "cmp:indesign:qa[1][2]": {
+      "h": "3036c55cc8bb",
+      "t": "2つの間でファイルを移動する"
+    },
+    "cmp:indesign:qa[2][0]": {
+      "h": "0abc94c1beec",
+      "t": "DesignCraft は有料の印刷作業に使えますか？"
+    },
+    "cmp:indesign:qa[2][1]": {
+      "h": "06fff777f6a1",
+      "t": "印刷した校正があれば、シンプルなチラシや小冊子には使えるかもしれません。開発者は依然としてこれを初期テスト版と呼んでいます。"
+    },
+    "cmp:indesign:qa[2][2]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft にまだ欠けているもの"
+    },
+    "cmp:indesign:qa[3][0]": {
+      "h": "673d509cce75",
+      "t": "Adobe をキャンセルした後、古いファイルを開けますか？"
+    },
+    "cmp:indesign:qa[3][1]": {
+      "h": "194037cfb673",
+      "t": "InDesign では開けません。DesignCraft は開けるかもしれませんし、キャンセルする前に PDF と IDML のコピーを保存しておく方が安全です。"
+    },
+    "cmp:indesign:qa[3][2]": {
+      "h": "0d99772cd0f8",
+      "t": "DesignCraft の対応形式"
+    },
+    "cmp:indesign:qa[4][0]": {
+      "h": "70f9752a314f",
+      "t": "Affinity はどうですか？"
+    },
+    "cmp:indesign:qa[4][1]": {
+      "h": "1269e7bb9992",
+      "t": "洗練されたデザインアプリでダウンロードは無料ですが、コードは公開されていません。このガイドはオープンソースアプリをカバーしています。"
+    },
+    "cmp:indesign:qa[4][2]": {
+      "h": "5a2e54bbcb99",
+      "t": "Affinity"
+    },
+    "gr:alternatives/indesign:DesignCraft:Compatibility.s": {
+      "h": "229be0e49e38",
+      "t": "結果を明確に判定できたレイアウトは16件でした。"
+    },
+    "gr:alternatives/indesign:DesignCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "未評価"
+    }
+  }
+}

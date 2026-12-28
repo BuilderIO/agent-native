@@ -1,0 +1,67 @@
+---
+title: "코딩 에이전트로 오픈 소스 앱에 Mod 적용하기"
+description: "Agent-Native Skills를 설치해 내 오픈 소스 앱 사본에서 Mod를 찾고 추가하고 제거하세요."
+search: "skills, an-mod, install skills"
+---
+
+# 코딩 에이전트로 오픈 소스 앱에 Mod 적용하기 {#skills-for-your-coding-agent}
+
+Agent-Native Skills를 사용하면 코딩 에이전트가 [Mod](/apps/mods/)를 찾아 내 앱 사본에 추가하고 열어 줍니다. Claude Code, Codex, OpenCode, Antigravity와 [다른 에이전트](https://github.com/vercel-labs/skills#supported-agents)에서 작동합니다.
+
+<Video
+  src="/store-preview/mods/excalidraw-paste-table.mp4"
+  alt="스프레드시트 셀을 오리건 해안 여행에 관한 Excalidraw 보드에 표로 붙여넣는 모습."
+  autoplay
+  loop
+/>
+
+## 1. Skills 설치 {#skills}
+
+에이전트를 사용하는 폴더에서 실행하세요:
+
+```bash
+npx an-mod skills install
+```
+
+**Space**로 에이전트를 고르고 **Enter**를 누른 뒤 **Project**를 선택합니다. [Node.js](https://nodejs.org/) 22.18 이상과 이름·이메일을 설정한 [Git](https://git-scm.com/)이 필요합니다.
+
+## 2. Mod 요청 {#ask-for-a-mod}
+
+같은 폴더에서 새 채팅을 열고 입력하세요:
+
+```text
+/an-mod excalidraw excalidraw-paste-table
+```
+
+에이전트가 슬래시 명령을 지원하지 않으면 "an-mod 스킬로 excalidraw-paste-table을 적용한 Excalidraw를 실행해 줘"라고 말하세요.
+
+## 3. 사용해 보기 {#try-it}
+
+스프레드시트 셀이나 아래 줄을 복사합니다. 캔버스에 붙여넣고 **Table**을 선택하세요.
+
+```text
+Day,Stop,Plan
+Sat,Cannon Beach,Sunset walk
+Sun,Newport,Crab lunch
+```
+
+## 더 요청할 수 있는 것 {#other-skills}
+
+| 에이전트에게 요청         | Skill            |
+| ------------------------- | ---------------- |
+| 앱에 맞는 Mod 찾기        | `an-mod-search`  |
+| Mod 추가 또는 제거        | `an-mod-add`     |
+| 앱 사본 준비              | `an-install`     |
+| 내 변경 사항을 Mod로 공유 | `an-mod-publish` |
+
+Skills를 제거하려면 같은 폴더에서 실행하세요:
+
+```bash
+npx skills remove an-mod an-install an-mod-search an-mod-add an-mod-publish
+```
+
+## 문제가 있을 때 {#if-something-goes-wrong}
+
+- `command not found: npx`: [Node.js](https://nodejs.org/)를 설치한 뒤 터미널을 다시 여세요.
+- 스킬을 인식하지 못함: 설치한 폴더에서 새 채팅을 시작하세요.
+- Mod를 추가할 수 없음: 무엇이 실패했는지 묻거나 [명령을 직접 실행](/docs/mod-cli/)하세요.

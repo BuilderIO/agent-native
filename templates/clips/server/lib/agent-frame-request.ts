@@ -1,10 +1,9 @@
+import { getAgentClipReadiness } from "@shared/agent-context";
 /**
  * Checks and failure descriptions shared by the agent frame routes: the
  * single frame (/api/agent-frame.jpg) and the frame sheet
  * (/api/agent-frames.jpg). Both must refuse the same clips the same way.
  */
-
-import { getAgentClipReadiness } from "@shared/agent-context";
 import {
   embedFramesUnavailableReason,
   recordingEmbedProvider,
@@ -29,7 +28,26 @@ import {
   RecordingMediaFetchError,
   type PublicAgentAccess,
 } from "./public-agent-context.js";
+import { logFrameMediaCleanupFailure } from "./recording-media-fetch-error.js";
 import { VideoFrameExtractionError } from "./video-frame.js";
+import { frameRecording } from "./viewer-cuts.js";
+
+export async function cleanupAfterFrameFailure(cleanup: () => Promise<void>) {
+  try {
+    await cleanup();
+  } catch (error) {
+    logFrameMediaCleanupFailure(error);
+  }
+}
+
+export async function cleanupAfterFrameSuccess(cleanup: () => Promise<void>) {
+  try {
+    await cleanup();
+  } catch (error) {
+    logFrameMediaCleanupFailure(error);
+    throw new Error("Recording media cleanup failed.");
+  }
+}
 
 export function sendFrameJson<T>(
   event: H3Event,
@@ -84,7 +102,19 @@ export async function loadAgentFrameAccess(
     };
   }
 
-  return { ok: true, access: accessResult.access };
+  const recording = await frameRecording(
+    accessResult.access.recording,
+    accessResult.access.viewerIsOwner,
+  );
+  if (!recording)
+    return {
+      ok: false,
+      body: sendFrameJson(event, 409, {
+        error: "This clip is unavailable.",
+        failureKind: "processing",
+      }),
+    };
+  return { ok: true, access: { ...accessResult.access, recording } };
 }
 
 /** Why a clip's frames are withheld after access was granted. */

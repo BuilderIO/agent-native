@@ -15,20 +15,19 @@ Server routing in an agent-native app is split across two surfaces.
 
 The framework reserves the `/_agent-native/` namespace for its own endpoints. Never put custom routes here. This table is representative, not exhaustive.
 
-| Route prefix                     | Purpose                                                                         |
-| -------------------------------- | ------------------------------------------------------------------------------- |
-| `/_agent-native/actions/:name`   | Action HTTP endpoints                                                           |
-| `/_agent-native/agent-chat`      | Agent chat loop                                                                 |
-| `/_agent-native/poll`            | SQL-backed UI sync                                                              |
-| `/_agent-native/runs`            | Progress primitive. The `RunsTray` polls this; see [Progress](/docs/progress)   |
-| `/_agent-native/resources/*`     | Workspace resources                                                             |
-| `/_agent-native/extensions/*`    | Runtime extensions and extension proxy (legacy alias: `/_agent-native/tools/*`) |
-| `/_agent-native/integrations/*`  | Messaging/webhook integrations                                                  |
-| `/_agent-native/a2a`             | Agent-to-agent JSON-RPC                                                         |
-| `/mcp`                           | MCP endpoint                                                                    |
-| `/_agent-native/onboarding/*`    | Setup checklist                                                                 |
-| `/_agent-native/observability/*` | Traces, feedback, evals, experiments                                            |
-| `/_agent-native/file-upload`     | File upload provider endpoint                                                   |
+| Route prefix                     | Purpose                                                                       |
+| -------------------------------- | ----------------------------------------------------------------------------- |
+| `/_agent-native/actions/:name`   | Action HTTP endpoints                                                         |
+| `/_agent-native/agent-chat`      | Agent chat loop                                                               |
+| `/_agent-native/poll`            | SQL-backed UI sync                                                            |
+| `/_agent-native/runs`            | Progress primitive. The `RunsTray` polls this; see [Progress](/docs/progress) |
+| `/_agent-native/resources/*`     | Workspace resources                                                           |
+| `/_agent-native/integrations/*`  | Messaging/webhook integrations                                                |
+| `/_agent-native/a2a`             | Agent-to-agent JSON-RPC                                                       |
+| `/mcp`                           | MCP endpoint                                                                  |
+| `/_agent-native/onboarding/*`    | Setup checklist                                                               |
+| `/_agent-native/observability/*` | Traces, feedback, evals, experiments                                          |
+| `/_agent-native/file-upload`     | File upload provider endpoint                                                 |
 
 Custom app routes go in `/api/*` or another path that doesn't collide with `/_agent-native/`.
 

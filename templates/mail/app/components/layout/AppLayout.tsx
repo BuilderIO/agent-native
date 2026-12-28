@@ -103,7 +103,7 @@ import {
   useDisconnectGoogle,
 } from "@/hooks/use-google-auth";
 import {
-  INBOX_PAGE_SIZE,
+  inboxFirstPageInput,
   invalidateInboxThreads,
   refreshInboxNow,
   mergeOptimisticInboxTabCounts,
@@ -757,13 +757,11 @@ function AppLayoutInner({ children }: AppLayoutProps) {
     }),
   );
   useInboxSyncPoller(inboxAccountEmails, { enabled: view === "inbox" });
-  const inboxThreadInput = {
+  const inboxThreadInput = inboxFirstPageInput({
     tab: resolvedInboxTab,
     accountEmails: inboxAccountEmails,
-    limit: INBOX_PAGE_SIZE,
-    offset: 0,
-    ...(inboxFilter ? { inboxFilter } : {}),
-  };
+    inboxFilter,
+  });
   const inboxThreads = useInboxThreads(inboxThreadInput);
   const inboxRawPage = queryClient.getQueryData<
     NonNullable<typeof inboxThreads.data>

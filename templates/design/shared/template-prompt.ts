@@ -1,0 +1,1 @@
+export const MAX_TEMPLATE_PROMPT_CHARS = 24_000;

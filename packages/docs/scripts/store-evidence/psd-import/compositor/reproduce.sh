@@ -6,7 +6,7 @@
 # No app UI is launched or tested. Requires: macOS, swiftc (Xcode CLT), curl, python3.
 # Usage: ./reproduce.sh [input_dir] [output_json]   defaults: ../input (or ./input), ./results.json
 set -euo pipefail
-COMMIT=cabf6f4beb7b8f447ad19791139629da1f31a6fd
+COMMIT=6fe28ab920c6e558461f92f90643f779501d1478
 REPO=https://github.com/robbietilton/Compositor
 RAW=https://raw.githubusercontent.com/robbietilton/Compositor/$COMMIT
 INPUT="${1:-}"
@@ -17,7 +17,7 @@ fi
 WORK="$(mktemp -d)"
 trap 'rm -rf "$WORK"' EXIT
 mkdir -p "$WORK/src"
-for f in Compositor/IO/PSD/PSDReader.swift Compositor/IO/PSD/PSDChannelCoder.swift Compositor/IO/PSD/PSDTypes.swift Compositor/IO/PSD/PSDEffects.swift Compositor/IO/PSD/PSDVector.swift Compositor/IO/PSD/PSDText.swift Compositor/IO/CMYK.swift Compositor/Document/DocumentLimits.swift; do
+for f in Compositor/IO/PSD/PSDReader.swift Compositor/IO/PSD/PSDChannelCoder.swift Compositor/IO/PSD/PSDTypes.swift Compositor/IO/PSD/PSDEffects.swift Compositor/IO/PSD/PSDVector.swift Compositor/IO/PSD/PSDText.swift Compositor/IO/CMYK.swift Compositor/Document/DocumentLimits.swift Compositor/IO/ParallelWork.swift; do
   echo "fetch $f"
   curl -sf "$RAW/$f" -o "$WORK/src/$(basename "$f")"
 done

@@ -553,6 +553,40 @@ describe("Analytics agent Plan mode policy", () => {
     warn.mockRestore();
   });
 
+  it("checks dbt readiness for the run's org, which an A2A event may not carry", async () => {
+    const extraContext = agentChatPluginOptions[0]?.extraContext as
+      | ((event: unknown, owner: string) => Promise<string>)
+      | undefined;
+    getOrgContext.mockResolvedValueOnce({ orgId: null } as never);
+    getRequestOrgId.mockReturnValueOnce("org_run" as never);
+
+    await extraContext?.({}, "owner@example.test");
+
+    expect(dbtProviderReadiness).toHaveBeenLastCalledWith(
+      expect.anything(),
+      "org_run",
+    );
+  });
+
+  it("reports dbt readiness as unknown when the run has no org to check", async () => {
+    const extraContext = agentChatPluginOptions[0]?.extraContext as
+      | ((event: unknown, owner: string) => Promise<string>)
+      | undefined;
+    getOrgContext.mockResolvedValueOnce({ orgId: null } as never);
+    listWorkspaceConnectionsForApp.mockResolvedValueOnce([
+      { id: "dbt_1" },
+    ] as never);
+    dbtProviderReadiness.mockClear();
+
+    const line = await extraContext?.({}, "owner@example.test");
+
+    expect(line).toContain(
+      "dbt Semantic Layer: unknown (the readiness check failed).",
+    );
+    expect(line).not.toContain("not ready");
+    expect(dbtProviderReadiness).not.toHaveBeenCalled();
+  });
+
   const ruleText = (id: string) => {
     const rule = ANALYTICS_PROMPT_RULES.find((entry) => entry.id === id);
     if (!rule) throw new Error(`missing prompt rule ${id}`);
@@ -9511,6 +9545,10 @@ describe("realDataFinalGuard", () => {
     });
 
     expect(result?.retryMessage).toMatch(/no real source query ran/);
+    expect(result?.retryMessage).toContain(
+      "omit unsupported numbers and trends",
+    );
+    expect(result?.retryMessage).not.toContain("restate every number");
     expect(result).toMatchObject({
       exhaustedDraftPrefix: expect.stringMatching(/^Unverified/),
     });

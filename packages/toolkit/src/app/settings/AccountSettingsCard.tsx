@@ -49,9 +49,9 @@ import {
 import { QRCodeSVG } from "qrcode.react";
 import { useEffect, useRef, useState, type ChangeEvent } from "react";
 
+import { personInitials } from "../shared/person-initials.js";
 import {
   passwordErrorText,
-  profileInitials,
   twoFactorErrorText,
 } from "./account/account-copy.js";
 import {
@@ -722,7 +722,7 @@ export function AccountSettingsForm({
             <Avatar
               name={displayName}
               src={avatarUrl}
-              fallback={profileInitials(displayName)}
+              fallback={personInitials(displayName)}
               size="default"
               className="size-10 shrink-0 rounded-full border border-border bg-accent font-semibold text-muted-foreground"
             />

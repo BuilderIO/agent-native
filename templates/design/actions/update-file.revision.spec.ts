@@ -235,6 +235,17 @@ vi.mock("../server/db/index.js", async () => {
     createdAt: pgliteCore.text("created_at"),
     updatedAt: pgliteCore.text("updated_at"),
   });
+  const designFrameElementEdits = pgliteCore.pgTable(
+    "design_frame_element_edits",
+    {
+      id: pgliteCore.text("id").primaryKey(),
+      designId: pgliteCore.text("design_id").notNull(),
+      frameId: pgliteCore.text("frame_id").notNull(),
+      target: pgliteCore.text("target").notNull(),
+      editedBy: pgliteCore.text("edited_by").notNull(),
+      editedAt: pgliteCore.text("edited_at").notNull(),
+    },
+  );
   const requireFromCore = createRequire(
     new URL("../../../packages/core/package.json", import.meta.url),
   );
@@ -300,11 +311,24 @@ vi.mock("../server/db/index.js", async () => {
       created_at TEXT,
       updated_at TEXT
     );
+    CREATE TABLE design_frame_element_edits (
+      id TEXT PRIMARY KEY,
+      design_id TEXT NOT NULL,
+      frame_id TEXT NOT NULL,
+      target TEXT NOT NULL,
+      edited_by TEXT NOT NULL,
+      edited_at TEXT NOT NULL
+    );
   `);
   localDb.pglite = pglite;
   return {
     getDb: () => drizzle(pglite as never),
-    schema: { designs, designFiles, designShares: {} },
+    schema: {
+      designs,
+      designFiles,
+      designFrameElementEdits,
+      designShares: {},
+    },
   };
 });
 

@@ -22,8 +22,8 @@ import {
 export const english = "A recording hasn't finished uploading";
 export const spanish = "Una grabación no ha terminado de subirse";
 
-function Watcher() {
-  useLocalRecordingRecovery();
+function Watcher({ enabled = true }: { enabled?: boolean }) {
+  useLocalRecordingRecovery(enabled);
   return null;
 }
 
@@ -32,13 +32,17 @@ function Probe() {
   const t = useT();
   const oldT = useRef(t);
   const [watching, setWatching] = useState(true);
+  const [recoveryEnabled, setRecoveryEnabled] = useState(true);
   return (
     <>
-      {watching && <Watcher />}
+      {watching && <Watcher enabled={recoveryEnabled} />}
       <button onClick={() => void setPreference("es-ES")}>
         Change language
       </button>
       <button onClick={() => setWatching(false)}>Unmount watcher</button>
+      <button onClick={() => setRecoveryEnabled(false)}>
+        Disable recovery
+      </button>
       <button
         onClick={() =>
           offerLocalRecording({

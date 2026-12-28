@@ -1,0 +1,592 @@
+{
+  "units": {
+    "rev:qcad:title": {
+      "h": "287113129276",
+      "t": "QCAD Community 评测：它能替代 AutoCAD 吗？"
+    },
+    "rev:qcad:edition": {
+      "h": "5b8f82afd649",
+      "t": "测试于 2026 年 12 月"
+    },
+    "rev:qcad:choice": {
+      "h": "4ef850e4b64c",
+      "t": "适用于 DXF 2D 图纸的免费开源 AutoCAD 替代方案"
+    },
+    "rev:qcad:reason": {
+      "h": "a4b73de8d06f",
+      "t": "如果您的 2D 作品可以交付为 DXF 图纸或按比例输出的 PDF，QCAD Community 就很合适。如果客户需要可编辑的 DWG 或一组互相关联的图纸页，请为这项工作保留 AutoCAD。"
+    },
+    "rev:qcad:headline": {
+      "h": "3f1e6e17e8d2",
+      "t": "我的 AutoCAD 工作流程有多少能沿用？"
+    },
+    "rev:qcad:body": {
+      "h": "4ec5fee24a00",
+      "t": "**图层操作会让您感到熟悉，但有些 AutoCAD 快捷键的功能不同。**您可以隐藏图层，让视图更清晰；也可以锁定图层，保护已完成的工作。"
+    },
+    "rev:qcad:result": {
+      "h": "bd358dfb1136",
+      "t": "TR 会启动矩形选区，而不是修剪线条。剪切请使用 Trim 工具，圆形请使用 C2，平行线请使用 LP。"
+    },
+    "rev:qcad:snag": {
+      "h": "7c309b879015",
+      "t": "光标在命令框里时，Ctrl+Z 没有撤销我们最后一次绘图修改。"
+    },
+    "rev:qcad:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:qcad:tradeoff": {
+      "h": "bc39be66dd83",
+      "t": "**QCAD Community 最适合自包含的图纸。** 你可以修剪边缘、填充一个圆环，并绕中心旋转副本。\n\n要链接其他图纸、保存命名的标注样式或给图纸加视口，需要用 Professional。\n\n缺失的许多功能是 AutoCAD 的 3D 工具、链接表格和多图纸项目功能。"
+    },
+    "rev:qcad:takeaway": {
+      "h": "6ae9b304e50f",
+      "t": "**自包含的 DXF 图纸和单页 PDF 可以用 QCAD Community。** 你可以输入坐标、重复细节并自己设定比例。\n\nProfessional 试用结束时，DWG 支持和指向其他图纸的链接会消失。\n\n它的 Features 评级反映了与 AutoCAD 的比较，包括 3D 建模和图纸集。简单的 2D 图纸可以不用这些功能。\n\n**必须以 DWG 交回的任务请继续使用 AutoCAD。** 我们保存的 DXF 丢了符号与其值之间的链接，图纸也丢了平面图图像。"
+    },
+    "rev:qcad:feedback": {
+      "h": "0a4451d54522",
+      "t": "我们在 Linux (Debian 13.7) 上从源代码构建了 QCAD Community 27.1.0.0，并针对我们的 Qt 设置做了少量修改。我们用脚本准备了自己的起始图纸，然后在 QCAD 窗口中进行编辑。"
+    },
+    "rev:qcad:desc": {
+      "h": "601036b7a2da",
+      "t": "QCAD Community 是一款免费的 2D 制图应用，适合绘制 DXF 图纸和按比例输出 PDF。如果客户需要 DWG 文件或可编辑的图纸布局，请继续使用 AutoCAD。"
+    },
+    "rev:qcad:v.intro": {
+      "h": "5ec6a65c1e88",
+      "t": "QCAD Professional 试用期结束了，但您的图纸才完成了一半。**哪些工具可以继续免费使用？**"
+    },
+    "rev:qcad:v.good[0]": {
+      "h": "a5fb853fda42",
+      "t": "**根据尺寸绘图。**直接输入长度和角度，无需目测对齐每个角点。"
+    },
+    "rev:qcad:v.good[1]": {
+      "h": "39261f9c189e",
+      "t": "**让重复细节保持一致。**只需更改一次块，所有该块的副本都会更新。"
+    },
+    "rev:qcad:v.good[2]": {
+      "h": "7ac52987f4d0",
+      "t": "**按固定比例分享图纸。**您可以为单张 PDF 设定比例，无需缩小图纸来适应页面。"
+    },
+    "rev:qcad:v.bad[0]": {
+      "h": "715baa3885f4",
+      "t": "**Professional 试用期结束时，DWG 导入就没了。** Community 不包含这项功能。"
+    },
+    "rev:qcad:v.bad[1]": {
+      "h": "fe69bfa7dc07",
+      "t": "**符号值可能会和图块断开连接。** 我们 DXF 里的 5 个值都保留了下来，但没有一个保持关联。"
+    },
+    "rev:qcad:v.bad[2]": {
+      "h": "8c0c57ef8f7d",
+      "t": "**保存并重新打开 DXF 后，两张图纸都丢了平面图图像**。"
+    },
+    "rev:qcad:win.alt": {
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community 中打开的 Garden House 平面图，图层列表中选中了 glazing 图层"
+    },
+    "rev:qcad:slides[0].alt": {
+      "h": "ceee1c461c78",
+      "t": "QCAD Community 里的一块键盘底板，开关孔上方有一条橙色边缘"
+    },
+    "rev:qcad:slides[1].alt": {
+      "h": "f0f7287d8f08",
+      "t": "QCAD Community 里打开的 Garden House 平面图，图层列表里选中了玻璃层"
+    },
+    "rev:qcad:perf": {
+      "h": "136165ff7771",
+      "t": "CADCraft 打开我们的大图纸并使其适应屏幕最快。**LibreCAD 移动整张图纸最快**，而 QCAD Community 让我们等了近两分钟。"
+    },
+    "rev:qcad:perfText.summary": {
+      "h": "136165ff7771",
+      "t": "CADCraft 打开我们的大图纸并使其适应屏幕最快。**LibreCAD 移动整张图纸最快**，而 QCAD Community 让我们等了近两分钟。"
+    },
+    "rev:qcad:perfText.scope": {
+      "h": "5fb123218d91",
+      "t": "同一张含 300,000 个对象的图纸中，三个任务各运行三轮的中位时间 · 2026 年 12 月 26 日"
+    },
+    "rev:qcad:perfText.method": {
+      "h": "b8d3eaaeda2e",
+      "t": "2026 年 12 月 26 日，我们在一台搭载 16 个虚拟 CPU 和 NVIDIA L4 的 Ubuntu 24.04 云计算机上，对每项任务各运行了三次。我们从开发者公开的代码构建了 LibreCAD 2.2.1.7 和 QCAD Community 3.33.1。两者都使用 Qt 5.15.13。我们使用同一份 28.8 MB 的 DXF，其中包含 300,000 个对象，分布在六个图层上。打开时间从开始操作计时，直到整张图纸显示出来，其中包括 LibreCAD 额外执行的 Zoom Auto 命令。为完成四次适合屏幕的缩放，我们累计计算了四次等待时间。移动操作的计时累计了选择全部对象、选择 Move、输入起点和终点并确认的等待时间，其中包括打开 LibreCAD 的菜单。我们将全部对象向右移动 420 个单位，向上移动 297 个单位。每次命令执行后，我们都计时到最后一处可见变化。我们还在同一台 Linux 计算机上的 Chrome for Testing 159.0.8154.112 中运行了 CADCraft 0.21.0。QCAD 和 CADCraft 打开图纸时会显示整张图纸。"
+    },
+    "rev:qcad:perfText.limits": {
+      "h": "26700de2da76",
+      "t": "三轮测试结果全部计入。这项测试针对一张大型图纸。"
+    },
+    "rev:qcad:perfText.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行结果"
+    },
+    "rev:qcad:perfText.short[cf892898046e]": {
+      "h": "2ae0db4c2931",
+      "t": "打开图纸"
+    },
+    "rev:qcad:perfText.short[213e31f31244]": {
+      "h": "1bd1afb26bd3",
+      "t": "四次适合屏幕的缩放"
+    },
+    "rev:qcad:perfText.short[05c15222c29f]": {
+      "h": "1ce303a3b27f",
+      "t": "移动全部对象"
+    },
+    "rev:qcad:method[0][0]": {
+      "h": "4ad508650dcd",
+      "t": "对于 DWG 功能检查，我们将三个 R14 文件各至少尝试了两次。没有一个能在 QCAD Community 中打开。"
+    },
+    "rev:qcad:method[1][0]": {
+      "h": "266248aa5f89",
+      "t": "自动保存设为一分钟后，我们强制关闭 QCAD，恢复了未保存的插入内容，并保存了一份新副本。"
+    },
+    "rev:qcad:method[2][0]": {
+      "h": "c43d58d5599a",
+      "t": "我们构建板上的五个属性都保留在保存后的 DXF 中，但它们与块的关联丢失了。"
+    },
+    "rev:qcad:method[3][0]": {
+      "h": "c3fe1a415ca2",
+      "t": "在我们的平面图里，我们把玻璃做成青色，让它从墙体里突出出来。我们试了图层、图块、捕捉、填充、环形复制、图纸空间和文件交换。\n\n输入 @120,0 把 14 个选中的元素向右移动了 120 个单位。工具栏上的 Undo 把它们恢复到了原位置。"
+    },
+    "rev:qcad:method[4][0]": {
+      "h": "116831437162",
+      "t": "在一份比例为 1:50 的 A3 PDF 中，13.6 m 的跨度测量为 272.1 mm，预期值为 272 mm。我们没有将其打印到纸上。"
+    },
+    "rev:qcad:method[5][0]": {
+      "h": "d92684813dc8",
+      "t": "其他功能来自 QCAD 的功能列表和公开源代码，以及 Autodesk 的文档。"
+    },
+    "rev:qcad:method[6][0]": {
+      "h": "64a1f5be22f2",
+      "t": "在第一组 20 张图纸中，我们修改了 18 个 DXF 的颜色或图层，并在 QCAD 中重新打开 R15 副本。所有副本都保留了修改。"
+    },
+    "rev:qcad:method[7][0]": {
+      "h": "3f296123c972",
+      "t": "我们对比了视图，并用脚本检查图纸数据。"
+    },
+    "rev:qcad:method[8][0]": {
+      "h": "f9a1ecc8b05f",
+      "t": "一个文件丢失了块属性链接。两个 DWG 都各自失败了两次。"
+    },
+    "rev:qcad:method[9][0]": {
+      "h": "b5bb09735c2f",
+      "t": "对于兼容性，图纸必须在 QCAD 中显示正确，并且在 AutoCAD 中也能正确显示，且只包含我们的修改。应用添加或删除的未使用条目也算作更改，例如空图层或备用线型。"
+    },
+    "rev:qcad:method[10][0]": {
+      "h": "bd093708c9ec",
+      "t": "QCAD Community 打开了 20 份公开图纸中的 18 份，但无法打开两份 DWG；20 份都未通过。QCAD 保存的副本中有一份无法被 AutoCAD 打开。"
+    },
+    "rev:qcad:method[11][0]": {
+      "h": "291f9a0c0b19",
+      "t": "QCAD Community 给它保存的 18 份副本中的 14 份添加了一个空页面标签，给 17 份添加了未使用的线型。两个应用中看起来都正确的 12 张图纸都有这两种变化。"
+    },
+    "rev:qcad:method[12][0]": {
+      "h": "d9e977e6fe57",
+      "t": "AutoCAD 是自身格式的基准，因此兼容性显示为“原生格式”。总体评分不计入这一项。"
+    },
+    "rev:qcad:method[13][0]": {
+      "h": "d39937f04d71",
+      "t": "功能评分将 QCAD Community 与 AutoCAD 的专业工具进行对比，每项权重相同。五项各得半分，因为 QCAD 在 Professional 版中提供这些功能：DWG 文件、沿路径复制、尺寸样式、图纸视口和链接图纸。"
+    },
+    "rev:qcad:compat.heading": {
+      "h": "badbf9f61a15",
+      "t": "编辑后的图纸能发回 AutoCAD 吗？"
+    },
+    "rev:qcad:compat.body": {
+      "h": "332c0a55066b",
+      "t": "**图纸本身可能保留下来，但图纸布局会变。** 我们保存的 DXF 里两张图纸都丢了平面图图像。"
+    },
+    "rev:qcad:compat.evidence": {
+      "h": "b45e4afd314f",
+      "t": "比较 QCAD 两个版本的文件格式"
+    },
+    "rev:qcad:compat.table.rowLabel": {
+      "h": "166cdf6620cd",
+      "t": "AutoCAD 往返测试（18 个 DXF，2 个 DWG）"
+    },
+    "rev:qcad:compat.table.takeaway": {
+      "h": "61d7c4886994",
+      "t": "**我们唯一能保存的格式是 DXF 2000**，即便是更新的图纸也一样。"
+    },
+    "rev:qcad:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:qcad:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:qcad:compat.table.row[0].c[0]": {
+      "h": "55193326e080",
+      "t": "免费版没有导入器"
+    },
+    "rev:qcad:compat.table.row[0].c[1]": {
+      "h": "e73e9fd4b5ba",
+      "t": "**我们的 3 个 R14 DWG 在 Community 里一个也打不开。** QCAD 把 DWG 支持留给了 Professional。"
+    },
+    "rev:qcad:compat.table.row[1].c[0]": {
+      "h": "f53197346051",
+      "t": "部分可打开"
+    },
+    "rev:qcad:compat.table.row[1].c[1]": {
+      "h": "7152b68c2ee9",
+      "t": "我们的免费版打开了一些以 DXF 2018 保存的图纸。**Save As 只提供 DXF 2000 (R15)**。"
+    },
+    "rev:qcad:compat.table.row[2].c[0]": {
+      "h": "734233f14d7d",
+      "t": "0/20 个完全相同的副本"
+    },
+    "rev:qcad:compat.table.row[2].c[1]": {
+      "h": "e1cee30c9d05",
+      "t": "**AutoCAD 打不开其中一个副本。** 在两个应用里看起来都正常的 12 张图纸都多了一个空白页面标签和未使用的线型。"
+    },
+    "rev:qcad:story:keyboard-drafting.heading": {
+      "h": "ed2a327819aa",
+      "t": "我可以用键盘精确绘图吗？"
+    },
+    "rev:qcad:story:keyboard-drafting.body": {
+      "h": "7be05124ab3d",
+      "t": "**你可以通过输入坐标、长度和角度来定位角点。** 如果在交点标记出现前点击，标注可能会选错点。"
+    },
+    "rev:qcad:story:keyboard-drafting.img[0].alt": {
+      "h": "037f87deb4d7",
+      "t": "QCAD 中的一条短边带有红蓝色手柄，键盘板下方显示命令历史记录"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:keyboard-drafting.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:keyboard-drafting.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:repeated-holes.heading": {
+      "h": "4190ace9c974",
+      "t": "一次编辑，我能调整八个螺栓孔的尺寸吗？"
+    },
+    "rev:qcad:story:repeated-holes.body": {
+      "h": "3cedaa1b4530",
+      "t": "**如果这些孔是同一个块的副本，更改其直径会更新全部八个。**它们的位置保持不变。更改间距意味着要重新排布圆形阵列。"
+    },
+    "rev:qcad:story:repeated-holes.img[0].alt": {
+      "h": "15e753a95607",
+      "t": "QCAD 中，八个孔围绕着轴孔。右上方的孔已选中，Property Editor 显示旋转角度为 315°"
+    },
+    "rev:qcad:story:repeated-holes.img[1].alt": {
+      "h": "b7a43c22fef1",
+      "t": "QCAD 中背板上的两个库插入件，其中一个以黄色选中"
+    },
+    "rev:qcad:story:repeated-holes.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:repeated-holes.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:qcad:story:repeated-holes.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:story:scaled-sheets.heading": {
+      "h": "c0ef1a7ee537",
+      "t": "按比例绘制图纸时，PDF 可靠吗？"
+    },
+    "rev:qcad:story:scaled-sheets.body": {
+      "h": "acb766c25e15",
+      "t": "**我们的单页 A3 PDF 与预期尺寸相差在 0.1 mm 以内。**在 1:50 比例下，一个 13.6 m 的跨度在文件中量得 272.1 mm，而不是 272 mm。我们没有打印在纸上。固定比例下，更大的图纸可能会超出可打印边距。"
+    },
+    "rev:qcad:story:scaled-sheets.img[0].alt": {
+      "h": "7650d8ca33c2",
+      "t": "QCAD 在标注比例为 1:50 的 A3 纸张上以黑色显示 Garden House 平面图"
+    },
+    "rev:qcad:story:scaled-sheets.img[1].alt": {
+      "h": "6b721dde41d5",
+      "t": "保存图纸前，在 QCAD 的图纸空间中放置的 Garden House PNG"
+    },
+    "rev:qcad:story:scaled-sheets.credit[0]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:story:scaled-sheets.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:qcad:story:scaled-sheets.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:qcad:qa[0][0]": {
+      "h": "350ee0ff09bc",
+      "t": "QCAD Community 有使用期限吗？"
+    },
+    "rev:qcad:qa[0][1]": {
+      "h": "bc70853f3875",
+      "t": "**Community 没有时间限制。** 通常的下载包含限时的 Professional 试用，所以DWG 导入等功能会在试用结束时消失。"
+    },
+    "rev:qcad:qa[0][2]": {
+      "h": "354222fc98bc",
+      "t": "QCAD 下载和试用条款"
+    },
+    "rev:qcad:qa[1][0]": {
+      "h": "2a22feea8b43",
+      "t": "我该请客户提供哪个版本的 DXF？"
+    },
+    "rev:qcad:qa[1][1]": {
+      "h": "da98f765660c",
+      "t": "**DXF 2000 (R15) 双向都可以。** 我们能读取一些更新的 DXF，但唯一能保存的格式是 R15。"
+    },
+    "rev:qcad:qa[1][2]": {
+      "h": "081d2009ca0c",
+      "t": "QCAD 的格式列表"
+    },
+    "rev:qcad:qa[2][0]": {
+      "h": "5cf11ad3398a",
+      "t": "拉伸零件后，尺寸标注会跟着变化吗？"
+    },
+    "rev:qcad:qa[2][1]": {
+      "h": "f008e4df9001",
+      "t": "**选中标注点拉伸零件时，两个测量值都更新了。** 我们没有检查它们是否会自动跟随修改。"
+    },
+    "rev:qcad:qa[2][2]": {
+      "h": "2deb46f0973a",
+      "t": "QCAD 的绘图工具"
+    },
+    "rev:qcad:qa[3][0]": {
+      "h": "2539eb7c535f",
+      "t": "我可以使用自己的符号吗？"
+    },
+    "rev:qcad:qa[3][1]": {
+      "h": "907e71090586",
+      "t": "**将 DXF 导入为块。**输入每个副本中心的坐标即可放置副本。"
+    },
+    "rev:qcad:qa[3][2]": {
+      "h": "ffd9d6322466",
+      "t": "QCAD 的块工具"
+    },
+    "rev:qcad:qa[4][0]": {
+      "h": "4fc3d0aa25c2",
+      "t": "崩溃后可以恢复图纸吗？"
+    },
+    "rev:qcad:qa[4][1]": {
+      "h": "5a0c8e9160e7",
+      "t": "**重新打开原始图纸，留意恢复提示。**把恢复的图纸另存为新副本，这样你就能保留原件。"
+    },
+    "rev:qcad:qa[4][2]": {
+      "h": "34f4533103af",
+      "t": "QCAD 项目网站"
+    },
+    "rev:qcad:rep:fb[0].love": {
+      "h": "3813888f4ad1",
+      "t": "一位 AutoCAD 用户特别喜欢**用键盘绘图**。"
+    },
+    "rev:qcad:rep:fb[0].miss": {
+      "h": "31cdc1e6854b",
+      "t": "另一位用户看了两天教程后觉得不知所措。"
+    },
+    "rev:qcad:rep:fb[0].q[0].text": {
+      "h": "1335e5a7dfb7",
+      "t": "我个人很喜欢 AutoCAD 的键盘和命令行整合，让工作流程既高效又有“触感”"
+    },
+    "rev:qcad:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024 年"
+    },
+    "rev:qcad:rep:fb[0].q[1].text": {
+      "h": "6010c482781d",
+      "t": "我试着学习 AutoCAD 的基础知识，但看了 2 天教程后还是觉得不知所措。"
+    },
+    "rev:qcad:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025 年"
+    },
+    "rev:qcad:rep:fb[1].love": {
+      "h": "772b1e89842b",
+      "t": "一位 QCAD 用户喜欢**通过输入命令完成很多操作**。另一位觉得它用起来很直观。两人都没有说明使用的版本。"
+    },
+    "rev:qcad:rep:fb[1].miss": {
+      "h": "9bfedababb00",
+      "t": "喜欢它价格的那位用户觉得缺少 **3D 建模**功能。一位从其他 CAD 软件转来的建筑师觉得**工作流程不熟悉**。"
+    },
+    "rev:qcad:rep:fb[1].q[0].text": {
+      "h": "eb76f137959c",
+      "t": "我喜欢 qcad 的一点是，它的大部分操作都可以通过键盘完成。"
+    },
+    "rev:qcad:rep:fb[1].q[0].source": {
+      "h": "49e6fb17d556",
+      "t": "Hacker News，2024 年，未说明版本"
+    },
+    "rev:qcad:rep:fb[1].q[1].text": {
+      "h": "bbd14624b531",
+      "t": "不过 qcad 用起来很直观，能在 Linux 上运行，价格也实惠。遗憾的是没有 3D 功能"
+    },
+    "rev:qcad:rep:fb[1].q[1].source": {
+      "h": "c4779eb3fce1",
+      "t": "Hacker News，2026 年，未说明版本"
+    },
+    "rev:qcad:rep:fb[1].q[2].text": {
+      "h": "27045a0c6440",
+      "t": "不过，我发现它的工作流程与 AutoCAD 等常见的商业 CAD 绘图软件有很多不同之处。例如，我需要先点击命令行才能输入内容"
+    },
+    "rev:qcad:rep:fb[1].q[2].source": {
+      "h": "7ad2e3cdadd9",
+      "t": "QCAD 论坛，2026年，版本未注明"
+    },
+    "rev:qcad:note:dwg-files": {
+      "h": "eae084f1addc",
+      "t": "我们的 3 个 R14 DWG 在 Community 里一个也打不开。QCAD 把 DWG 支持留给了 Professional。"
+    },
+    "rev:qcad:note:hatches": {
+      "h": "601c8478576c",
+      "t": "选中两个圆，就能为圆环填充剖面线，同时保留中间的孔。复杂边界的自动填充需要 Professional。"
+    },
+    "rev:qcad:note:formatted-notes": {
+      "h": "bd97b188ffed",
+      "t": "您可以更改字体、高度和行距，但文本编辑器不支持制表符、缩进和分栏。"
+    },
+    "rev:qcad:note:linked-tables": {
+      "h": "c7f08c51246d",
+      "t": "QCAD Community 可以根据 CSV 文件绘图，但不会保留与文件关联的表格。"
+    },
+    "rev:qcad:note:plot-styles": {
+      "h": "e217feefd8a1",
+      "t": "您可以导出单色 PDF，但 QCAD Community 无法加载 AutoCAD 的 CTB 或 STB 打印样式。"
+    },
+    "rev:qcad:note:path-arrays": {
+      "h": "1c54189eb99c",
+      "t": "QCAD Community 可以按行和列重复放置块。沿路径放置副本需要 QCAD Professional。"
+    },
+    "rev:qcad:note:reusable-blocks": {
+      "h": "a5def6ce99a6",
+      "t": "编辑共享块后，圆形阵列中的八个孔都随之更新。重新打开文件后，更改仍然保留。QCAD 将块属性列为 Professional 功能。"
+    },
+    "rev:qcad:note:object-snaps": {
+      "h": "dd0d68c65a6e",
+      "t": "您可以在 2D 中捕捉交点。QCAD 还提供端点、中点和圆心捕捉。"
+    },
+    "rev:qcad:note:sheet-set-manager": {
+      "h": "79737f73f3dc",
+      "t": "QCAD Community 没有用于整理多个图纸文件中各张图纸的工具。"
+    },
+    "rev:qcad:note:trace-overlays": {
+      "h": "1921b661bd4e",
+      "t": "QCAD Community 没有用于叠加审阅标记的独立图层。"
+    },
+    "rev:qcad:note:drawing-packages": {
+      "h": "eff560f26f60",
+      "t": "QCAD Community 没有将图纸及其关联文件打包到一起的命令。"
+    },
+    "rev:qcad:note:3d-modeling": {
+      "h": "7e20836fb564",
+      "t": "QCAD Community 是一款 2D 绘图应用。"
+    },
+    "rev:qcad:note:layer-controls": {
+      "h": "9255228add3e",
+      "t": "隐藏图层可简化视图，锁定图层可防止意外修改。QCAD 还提供仅显示当前图层的选项。"
+    },
+    "rev:qcad:note:dimension-styles": {
+      "h": "a237614173bf",
+      "t": "QCAD 将命名尺寸样式列为 Professional 功能。"
+    },
+    "rev:qcad:note:geometric-constraints": {
+      "h": "df6092960e9d",
+      "t": "QCAD Community 可以绘制平行线，但旋转其中一条线后，无法保持两条线平行。"
+    },
+    "rev:qcad:note:sheet-layouts": {
+      "h": "799c37efadd8",
+      "t": "QCAD 将图幅视口留给了专业版。我们保存的 DXF 中，两张图幅都丢失了平面图图像。"
+    },
+    "rev:qcad:note:linked-drawings": {
+      "h": "07aa5c9aac14",
+      "t": "QCAD 将外部图纸参照列为 Professional 功能。"
+    },
+    "rev:qcad:note:dxf-files": {
+      "h": "c1f40d8325ac",
+      "t": "我们的免费版本可以打开一些较新的 DXF，包括 DXF 2018。另存为时仅提供 DXF 2000 (R15)。"
+    },
+    "rev:qcad:note:grid-and-circle-copies": {
+      "h": "c04692fa9427",
+      "t": "QCAD Community 可以创建这两种阵列，但创建后无法再更改圆形阵列的数量和间距，因为副本是独立对象。您可以更改网格重复块的行数、列数和间距。"
+    },
+    "rev:qcad:note:drawing-comparison": {
+      "h": "9fc8aa0d9bfe",
+      "t": "QCAD Community 可以通过命令行合并图纸，但没有用于突出显示差异的工具。"
+    },
+    "orig:autocad:plans": {
+      "h": "c61dafb50eab",
+      "t": "AutoCAD 单个美国席位的费用为 **每年 $2,095 或每月 $260**，并提供 15 天试用。已于 2026 年 12 月核实。"
+    },
+    "orig:autocad:guideLink": {
+      "h": "3f41a83d8f70",
+      "t": "查看免费的 AutoCAD 替代软件"
+    },
+    "orig:autocad:slides[0].alt": {
+      "h": "9e414883459a",
+      "t": "AutoCAD for Mac 中的办公室平面图，包含多排办公桌、选中的绿色椅子，以及一组重复形状"
+    },
+    "orig:autocad:perf.summary": {
+      "h": "b3f0aa9540ea",
+      "t": "**移动整张图纸时，CADCraft 为我们节省的时间最多。**对于像我们这样的大型平面图，等待时间约为两秒，而在 AutoCAD 中约为十一秒。\n\nCADCraft 缩小视图并导出 PDF 也更快。它打开文件也稍快一些，不过两个应用都足够快，几乎感觉不出差别。"
+    },
+    "orig:autocad:perf.scope": {
+      "h": "7c0e18e3d3fc",
+      "t": "一张含 300,000 个对象的图纸中四项操作的中位用时，每项操作进行三轮 · 2026 年 12 月 25 日"
+    },
+    "orig:autocad:perf.method": {
+      "h": "cb00ee5391cf",
+      "t": "2026 年 12 月 25 日，我们在同一台 MacBook Pro（M5 Pro、48 GB 内存、macOS 27.2）上为两款应用计时：AutoCAD 2027 (26.0.119.246，试用版) 和 CADCraft 0.21.0。CADCraft 在 Chrome 的测试版本中运行，使用空白配置文件。测试图纸是一个 28.8 MB 的 DXF 文件，包含六个图层上的 300,000 条线、圆、弧和闭合边框，由我们自己的脚本生成。每款应用的每项操作都运行三次，以中间值计时。画面停止变化或文件写入完成时，计时结束。每款应用每项操作有 0.1 秒宽限时间，不扣分；只有至少一款应用耗时达到一秒或以上，该项操作才计入。另一位检查者在不知道计时结果的情况下查看了画面，并确认计时停止的位置。打开文件的计时从在文件窗口中按下 Open 开始，到整张图纸完全显示为止。缩小视图的计时从点击一次缩放至全图命令开始，到画面停止变化为止。移动操作的计时是每次输入后的等待时间总和：全选、选择 Move、点击起点，再点击目标位置。PDF 显示移动后的图纸，计时从最后一次点击或按下 Return 开始，到文件完全写入为止。我们还将移动后的图纸另存为 DXF。两款应用都不到一秒，因此这项不计入。"
+    },
+    "orig:autocad:perf.limits": {
+      "h": "02e232df93a4",
+      "t": "AutoCAD 移动操作中较长的等待发生在点击起点之后：约占总计十一秒中的九秒。全选时，AutoCAD 约需半秒，CADCraft 约需一秒。我们不知道为什么起点操作要花这么久。我们从 AutoCAD 的菜单中选择 Move，因为第一次练习时，工具栏按钮在图纸上方显示了提示框。打开菜单不到千分之一秒；不计入这段时间时，AutoCAD 的成绩不变。缩小视图时，AutoCAD 会平滑过渡到新视图，这段动画占了 1.2 秒中的大部分时间。CADCraft 则一步跳到新视图。我们保留了两款应用原有的设置。即使不计入过渡动画时间，AutoCAD 仍会得到 D。CADCraft 打开文件后没有立即显示整张图纸；它还需要再点击一次才能将图纸适配到屏幕中，这次点击也计入了。AutoCAD 会立即显示整张图纸。第 2 轮移动操作的各步骤之间，CADCraft 还在运行，耗时 1.9 秒。将这 1.9 秒计入第 2 轮后，中位用时和两款应用的成绩都不变。CADCraft 第 2 轮开始前 30 秒内，这台 Mac 上有另一个程序移除了文件。其他程序的负载都在我们的限制范围内，因此这轮仍计入。两款应用打开文件时，我们自己的检查程序有一部分时间也在运行：AutoCAD 约 8%，CADCraft 约 5%。扣除这部分时间后，成绩不变。没有丢弃任何一轮，也没有应用在计入的轮次中崩溃。字母等级只用于比较这两款应用。AutoCAD 的三轮缩小测试中，开始时显示的都是计划测试部分上方的那一块图纸。我们没有测量这是否会影响用时。窗口列表只在每轮测试开始时记录，没有在整个过程中持续记录。"
+    },
+    "orig:autocad:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次运行记录"
+    },
+    "orig:autocad:perf.short[e282ff9a505c]": {
+      "h": "ed12b0a84a6e",
+      "t": "打开一个包含 300,000 个对象的图形"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.heading": {
+      "h": "40b12433c04e",
+      "t": "测量值变了，零件还合适吗？"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.body": {
+      "h": "41b6fed6cbdd",
+      "t": "**检查轮廓，也要检查数值。**我们第一次在 LibreCAD 中拉伸时，旧测量值仍然保留。下一次测量值从 37 变成了 47，但竖直边缘现在倾斜了。选择拉伸范围时，请把定义尺寸的点也包括进去。"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[0].alt": {
+      "h": "ff59c1498ae5",
+      "t": "LibreCAD 中右侧的部分有一个竖直台阶，尺寸为 37"
+    },
+    "orig:autocad:st:librecad-stretch-dimensions.img[1].alt": {
+      "h": "bdcb1f29f260",
+      "t": "LibreCAD 中该部分现在显示 47，原本方正的台阶处出现了倾斜的边缘"
+    },
+    "rev:qcad:story:keyboard-drafting.clip.alt": {
+      "h": "ffd2557f2428",
+      "t": "在 QCAD 中，一个支架的 14 个选中部件用 @120,0 向右移动了 120 个单位。Undo 把它们移回起始位置。"
+    },
+    "rev:qcad:slides[0].credit[0]": {
+      "h": "9b8abd0b7fbf",
+      "t": "OLKB"
+    },
+    "rev:qcad:slides[0].credit[1]": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:slides[1].credit.text": {
+      "h": "70bf126df001",
+      "t": "QCAD"
+    },
+    "rev:qcad:method[14][0]": {
+      "h": "86e538899a2d",
+      "t": "Community 不包含这些功能。该评分不代表 QCAD Community 处理简单 2D 图纸的能力。"
+    },
+    "rev:qcad:method[15][0]": {
+      "h": "87882379c172",
+      "t": "引用中提到 QCAD 的用户没有说明自己使用的是哪个版本。最后更新于 2026年12月。"
+    }
+  }
+}

@@ -7,6 +7,10 @@ import { useStorePath } from "./store-site-flag";
 
 export function StoreBenchmarkMethodology() {
   const path = useStorePath();
+  function studyLink(href: string) {
+    const [pathname = "", fragment] = href.split("#");
+    return path(pathname) + (fragment ? "#" + fragment : "");
+  }
   return (
     <div className="builder-brand-tokens font-[family-name:var(--b-font-sans)] text-[var(--b-text-primary)]">
       <PageSection gridLines="edges" className="overflow-clip!">
@@ -44,7 +48,7 @@ export function StoreBenchmarkMethodology() {
                       <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm [&_a]:underline! [&_a]:underline-offset-4">
                         {sources.map(([name, href]) =>
                           href.startsWith("/") ? (
-                            <Link key={href} to={path(href)}>
+                            <Link key={href} to={studyLink(href)}>
                               {name}
                             </Link>
                           ) : (

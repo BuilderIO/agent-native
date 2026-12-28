@@ -8,12 +8,27 @@ import {
 } from "../shared/component-model.js";
 import {
   applyComponentAnnotations,
+  createComponentChangeResource,
   createComponentSourceMatches,
   deriveComponentPropStamps,
   isLinkedComponentDescendant,
   normalizeComponentName,
   setAttributeOnOpenTag,
 } from "./create-component.js";
+
+describe("createComponentChangeResource", () => {
+  it("publishes a design change only when the component was persisted", () => {
+    expect(
+      createComponentChangeResource("design-1", { persisted: true }),
+    ).toEqual({
+      resourceType: "design",
+      resourceId: "design-1",
+    });
+    expect(
+      createComponentChangeResource("design-1", { persisted: false }),
+    ).toBe(null);
+  });
+});
 
 describe("createComponentSourceMatches", () => {
   const live = {

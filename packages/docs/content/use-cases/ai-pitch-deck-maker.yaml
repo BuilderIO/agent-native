@@ -72,14 +72,14 @@ integrations:
         - name: PDF
           src: https://cdn.builder.io/api/v1/image/assets%2FYJIGb4i01jvw0SRdL5Bt%2F41bdb33bacf14c309dd75ac568c13486
       body: Export an editable PowerPoint file, open it in Google Slides, or send a PDF.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Notion
         - name: Granola
         - name: Stripe
         - name: Amplitude
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 faqs:
   heading: Questions? We have answers
   items:
@@ -90,8 +90,8 @@ faqs:
     - q: Can Slides start from my notes, doc or website?
       a: Describe your pitch on the Slides home screen and attach your notes or a doc, or add your website's link. You can also import a Google Doc, a Word file or a PowerPoint. If the agent can't read a PDF or a website, it tells you instead of guessing.
     - q: How is Slides different from asking a chatbot to write my slides?
-      a: "A chatbot gives you text to copy into slides yourself. In Slides, the agent builds the real deck in an editor you can see. You can change any slide by hand or ask the agent, on the same deck, and every change can be undone. That's what makes Slides an [agentic app](https://www.agent-native.com/articles/what-is-an-agent-native-app/): the brains of an agent, the intuitiveness of an app."
+      a: "A chatbot gives you text to copy into slides yourself. Slides is an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/), so the agent builds the real deck in an editor you can see. You can change any slide by hand or ask the agent, on the same deck, and every change can be undone."
     - q: Can my co-founder edit the pitch deck with me?
       a: You, your co-founder and the agent can edit the same deck at the same time. You can comment on a slide or on one part of it. Slides saves a version before each meaningful change, so you can restore an earlier version at any time.
     - q: How many slides should a pitch deck have?
-      a: Around ten is a good length for a first pitch ([what goes in a pitch deck](https://www.agent-native.com/articles/how-to-make-a-pitch-deck-with-ai/)), and Slides suggests "Build a 10-slide pitch from this doc". Tell the agent a different length if you want one, and it plans the outline to fit.
+      a: Around ten is a good length for a first pitch, and Slides suggests "Build a 10-slide pitch from this doc". Tell the agent a different length if you want one, and it plans the outline to fit.

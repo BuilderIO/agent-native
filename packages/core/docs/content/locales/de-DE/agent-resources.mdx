@@ -73,7 +73,7 @@ Der Clou: **Es sind PostgreSQL/PGlite-Zeilen, keine Dateisystemdateien.** Jeder 
 
 </Diagram>
 
-| Claude-Code / Codex                                | Agent-Native Ressourcen                                            |
+| Claude Code / Codex                                | Agent-Native Ressourcen                                            |
 | -------------------------------------------------- | ------------------------------------------------------------------ |
 | Dateien auf Ihrer lokalen Festplatte               | Zeilen in einer gemeinsam genutzten PostgreSQL/PGlite-Datenbank    |
 | Eine Codebasis pro Entwickler                      | Eine Codebasis, viele Benutzer                                     |
@@ -176,7 +176,7 @@ Exportiere ein JSON-Paket mit Prüfsumme der Textdateien, die du bereits lesen k
 1. Öffnen Sie die Registerkarte **Ressourcen** → **Freigegeben** → `AGENTS.md` (erstellen Sie sie mit `+` → **Datei**, falls fehlend).
 2. Fügen Sie eine Regel hinzu, z. B.:
 
-   ```Markdown
+   ```markdown
    ## Ton
 
    Seien Sie prägnant. Geben Sie die Antwort.
@@ -456,10 +456,10 @@ pnpm action resource-read --scope workspace --path "context/brand.md"
 pnpm action resource-effective --path "context/brand.md"
 
 # Schreiben Sie eine Ressource
-pnpm action resource-write --path "notes/meeting.md" --content "# Besprechungsnotizen ...“
+pnpm action resource-write --path "notes/meeting.md" --content "# Besprechungsnotizen..."
 
 # Eine Ressource nur ersetzen, wenn seit Ihrem Lesen niemand gespeichert hat
-pnpm action resource-write --path "notes/meeting.md" --content "# Besprechungsnotizen ...“ --expected-revision "rev_…"
+pnpm action resource-write --path "notes/meeting.md" --content "# Besprechungsnotizen..." --expected-revision "rev_…"
 
 # Löschen Sie eine Ressource
 pnpm action resource-delete --path "notes/old.md"

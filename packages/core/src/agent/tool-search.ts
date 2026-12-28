@@ -124,7 +124,7 @@ export function createToolSearchEntry(
             type: "string",
             maxLength: 3600,
             description:
-              "One-line task summary for relevant recommendations. Results report ranking and provider status.",
+              "One-line task summary that guides relevant recommendations.",
           },
           query: {
             type: "string",
@@ -163,8 +163,22 @@ export function createToolSearchEntry(
     },
     http: false,
     readOnly: true,
-    run: async (args: Record<string, string>, context) =>
-      searchToolRegistryForRequest(getRegistry(), args, options, context),
+    run: async (args: Record<string, string>, context) => {
+      const response = await searchToolRegistryForRequest(
+        getRegistry(),
+        args,
+        options,
+        context,
+      );
+      if (context?.caller === "mcp") return response;
+      const {
+        ranking: _ranking,
+        status: _status,
+        recommendations: _recommendations,
+        ...agentResponse
+      } = response;
+      return agentResponse;
+    },
   });
 }
 

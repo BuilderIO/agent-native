@@ -1,0 +1,688 @@
+{
+  "units": {
+    "alt:tinypng:lead": {
+      "h": "3955039c6759",
+      "t": "換掉 TinyPNG 後，還能**一次縮小整批產品照片**嗎？還是需要逐張調整畫質？"
+    },
+    "alt:tinypng:overview": {
+      "h": "a9387df443bc",
+      "t": "如果您想自動壓縮 WordPress 上傳的圖片，可以繼續使用 TinyPNG。若想自行選擇格式，Squoosh 會在儲存前預覽 AVIF 和 JPEG XL。"
+    },
+    "alt:tinypng:orig.intro": {
+      "h": "634477222eb9",
+      "t": "一個**可為您批次縮小圖片**的網站，不必設定任何選項。"
+    },
+    "alt:tinypng:orig.rev.intro": {
+      "h": "2836795d76ec",
+      "t": "**如果您信任 TinyPNG 的自動壓縮功能，或想讓網站自行縮小上傳的圖片，TinyPNG 是最省事的選擇。**"
+    },
+    "alt:tinypng:orig.rev.good[0]": {
+      "h": "2a7fdffd177c",
+      "t": "**拖放一次就能處理整批圖片，不必挑選設定。** TinyPNG 免費網站一次最多可處理 20 張圖片，有位使用者認為，在相同檔案大小下，它輸出的 JPEG 和 PNG 效果比 Photoshop 好。"
+    },
+    "alt:tinypng:orig.rev.good[1]": {
+      "h": "8ea6700f6c22",
+      "t": "**標誌會保留透明背景。** TinyPNG 會縮減 PNG 的色盤，同時保留透明度。"
+    },
+    "alt:tinypng:orig.rev.good[2]": {
+      "h": "10f360938824",
+      "t": "**WordPress 網站可以自動縮小上傳的圖片。** 它的外掛會在您發布內容時壓縮每張新圖片，而這裡介紹的兩款瀏覽器工具都沒有這項功能。"
+    },
+    "alt:tinypng:orig.rev.bad[0]": {
+      "h": "3344773a16df",
+      "t": "**免費網站限制每個檔案不得超過 5 MB**，每次工作階段最多只能轉換三種格式；大型照片可能得改用其他工具或付費方案。"
+    },
+    "alt:tinypng:orig.rev.bad[1]": {
+      "h": "aea79e799774",
+      "t": "**您無法微調壓縮效果。** 如果邊緣或漸層看起來粗糙，也沒有品質滑桿可供調整。"
+    },
+    "alt:tinypng:orig.rev.bad[2]": {
+      "h": "80d0be70d01a",
+      "t": "**TinyPNG 表示上傳的檔案最多可保留 48 小時。** 上傳私人圖片前請先詢問客戶，或改用本機工具。"
+    },
+    "alt:tinypng:orig.rev.q[0].text": {
+      "h": "7ab6283c6aea",
+      "t": "在相同檔案大小下，Tinypng 一直能產生比 Photoshop 匯出功能更好看的 jpg 和 ping 檔案。"
+    },
+    "alt:tinypng:orig.rev.q[0].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023 年"
+    },
+    "alt:tinypng:orig.rev.link": {
+      "h": "0d2e776ad891",
+      "t": "造訪 TinyPNG"
+    },
+    "alt:tinypng:orig.rev.qa[0].q": {
+      "h": "c2955882ac56",
+      "t": "可以免費批次轉換成 WebP 嗎？"
+    },
+    "alt:tinypng:orig.rev.qa[0].a": {
+      "h": "cc55d4d67786",
+      "t": "**TinyPNG 免費網站每次工作階段最多可處理三個檔案。** 網站一次最多可壓縮 20 張圖片，但三次轉換的上限是所有格式共用的。"
+    },
+    "alt:tinypng:orig.rev.qa[0].sources[0]": {
+      "h": "53d0971d8743",
+      "t": "TinyPNG 的網頁方案"
+    },
+    "alt:tinypng:orig.rev.qa[1].q": {
+      "h": "02cbef431522",
+      "t": "TinyPNG 會讓我的圖片看起來變差嗎？"
+    },
+    "alt:tinypng:orig.rev.qa[1].a": {
+      "h": "b70415a58dc1",
+      "t": "**壓縮是有損的，遺失的細節不會回來。** TinyPNG 稱變化幾乎看不見，但銳利邊緣和強烈對比可能會變柔和。"
+    },
+    "alt:tinypng:orig.rev.qa[1].sources[0]": {
+      "h": "fa012ca06731",
+      "t": "TinyPNG"
+    },
+    "alt:tinypng:orig.rev.qa[2].q": {
+      "h": "d64af7ac6e3e",
+      "t": "TinyPNG 免費 WordPress 外掛能處理整個網站的圖片嗎？"
+    },
+    "alt:tinypng:orig.rev.qa[2].a": {
+      "h": "b5595d8f98fc",
+      "t": "**每月 500 點免費額度約可處理 100 張圖片，**若包含轉檔則約 50 張。WordPress 建立的每種尺寸都會扣點，因此請停用不需要的尺寸。"
+    },
+    "alt:tinypng:orig.rev.qa[2].sources[0]": {
+      "h": "657bb9729d35",
+      "t": "TinyPNG 的 WordPress 外掛"
+    },
+    "alt:tinypng:app:mazanoke.intro": {
+      "h": "722562eb5092",
+      "t": "MAZANOKE 可在瀏覽器中**一次縮小一批照片**。不必註冊，也不用上傳檔案。"
+    },
+    "alt:tinypng:app:mazanoke.slides[0].alt": {
+      "h": "156404b54a3a",
+      "t": "MAZANOKE 中處理完成的五張照片，每張都顯示新檔案大小、節省的百分比和 Download 按鈕，上方另有 Download all"
+    },
+    "alt:tinypng:app:mazanoke.slides[0].credit.text": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "alt:tinypng:app:mazanoke.slides[1].alt": {
+      "h": "53572660e087",
+      "t": "MAZANOKE 的設定畫面，包含設為 80% 的品質滑桿、保留或限制尺寸的選項，以及可轉換成 JPG、PNG、WebP 和 ICO 的格式選項"
+    },
+    "alt:tinypng:app:mazanoke.rev.intro": {
+      "h": "4f292b222f00",
+      "t": "**MAZANOKE 是最接近 TinyPNG 批次拖放區的直接替代品，**沒有 5 MB 檔案限制，也不會上傳到雲端。"
+    },
+    "alt:tinypng:app:mazanoke.rev.good[0]": {
+      "h": "c7d821324353",
+      "t": "**整批圖片一次就能處理完成。** 您可以一次選取或拖放多張圖片，套用相同的品質數值、檔案大小上限或長邊像素限制，再個別下載，或打包成單一 zip 檔下載。"
+    },
+    "alt:tinypng:app:mazanoke.rev.good[1]": {
+      "h": "0b93c67db303",
+      "t": "**照片不會離開您的裝置。** 所有處理都在瀏覽器中於本機進行，不必建立帳號；載入後可離線使用，也能直接開啟 iPhone 的 HEIC 檔案。"
+    },
+    "alt:tinypng:app:mazanoke.rev.good[2]": {
+      "h": "b5d439735b13",
+      "t": "**照片變小了，但小型索引 PNG 圖示變大了。** MAZANOKE 在清單中每個檔案旁都顯示新舊大小。"
+    },
+    "alt:tinypng:app:mazanoke.rev.bad[0]": {
+      "h": "606c401c0844",
+      "t": "**調整品質時沒有即時預覽。** 整批處理完成後才會顯示新檔案大小，因此要找出棘手照片的合適設定，得重複處理幾次。"
+    },
+    "alt:tinypng:app:mazanoke.rev.bad[1]": {
+      "h": "a6b0b0bd13e2",
+      "t": "**輸出格式只有 JPG、PNG、WebP 和 ICO。** 它可以開啟 AVIF 和 JPEG XL，但無法儲存成這兩種格式。"
+    },
+    "alt:tinypng:app:mazanoke.rev.bad[2]": {
+      "h": "51401d4928e3",
+      "t": "**大型 PNG 匯出可能要花很久。** 將非常大的照片匯出為 PNG 可能要超過一分鐘，WebP 只要幾秒。"
+    },
+    "alt:tinypng:app:mazanoke.rev.bad[3]": {
+      "h": "8031445883b6",
+      "t": "**SVG 標誌會轉成不透明的 PNG。** 匯出 SVG 時會將它點陣化成像素，因此需要縮放標誌時，請保留原始 SVG。"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[0].q": {
+      "h": "5376d9dccc0b",
+      "t": "在 MAZANOKE 中，圖片能縮小多少？"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[0].a": {
+      "h": "f82ef2294c0b",
+      "t": "**我們的照片在 80% 品質下變小，但小型索引 PNG 圖示卻比原檔更大。** MAZANOKE 在下載按鈕旁顯示每個檔案的新大小和變化百分比。"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[0].sources[0]": {
+      "h": "d91bb6d2b3f5",
+      "t": "我們試用的 MAZANOKE 版本"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[1].q": {
+      "h": "e2871411db28",
+      "t": "在 MAZANOKE 中處理時，我的圖片會離開裝置嗎？"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[1].a": {
+      "h": "63c1216bc46e",
+      "t": "**不會，MAZANOKE 表示圖片會留在您的裝置上，**而且不需要帳戶。"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[1].sources[0]": {
+      "h": "7e19779ec203",
+      "t": "MAZANOKE 的裝置端處理說明"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].q": {
+      "h": "b8a600c3ee85",
+      "t": "MAZANOKE 能儲存 AVIF 或 JPEG XL，或縮小 SVG 標誌嗎？"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].a": {
+      "h": "56d2a4f89392",
+      "t": "**不行，它只能儲存為 JPG、PNG、WebP 或 ICO。** 它可以開啟 AVIF 和 JPEG XL，並將 SVG 標誌轉成一般 PNG 圖片。"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].sources[0]": {
+      "h": "82f272c65428",
+      "t": "MAZANOKE 的儲存格式"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].sources[1]": {
+      "h": "65c1d096e128",
+      "t": "JPEG XL 功能需求"
+    },
+    "alt:tinypng:app:mazanoke.rev.qa[2].sources[2]": {
+      "h": "adf5e100a993",
+      "t": "MAZANOKE 對 SVG 的預設轉換方式"
+    },
+    "alt:tinypng:app:squoosh.intro": {
+      "h": "8813ba6e36a6",
+      "t": "Squoosh 可讓你在電腦上一次壓縮一張照片，並**比較壓縮前後的效果**。"
+    },
+    "alt:tinypng:app:squoosh.slides[0].alt": {
+      "h": "870a5b37ee15",
+      "t": "Squoosh 中的綠色和粉紅色葉片上的蝴蝶。比較線向左移時會顯示八色版本的照片，向右移時會顯示原始照片，再移回中間。"
+    },
+    "alt:tinypng:app:squoosh.slides[0].caption": {
+      "h": "e289458a648b",
+      "t": "右側刻意設為八種顏色。"
+    },
+    "alt:tinypng:app:squoosh.slides[0].clip.alt": {
+      "h": "870a5b37ee15",
+      "t": "Squoosh 中的綠色和粉紅色葉片上的蝴蝶。比較線向左移時會顯示八色版本的照片，向右移時會顯示原始照片，再移回中間。"
+    },
+    "alt:tinypng:app:squoosh.slides[0].clip.caption": {
+      "h": "e289458a648b",
+      "t": "右側刻意設為八種顏色。"
+    },
+    "alt:tinypng:app:squoosh.slides[1].alt": {
+      "h": "5d4cc3d66cf1",
+      "t": "Squoosh 中開啟 Heceta Head Lighthouse。將 MozJPEG Quality 滑桿從 75 拉到 11，右側會變得塊狀，檔案也會從 374 kB 縮小到 48.8 kB。再拉回 75，圖片就會恢復原樣。"
+    },
+    "alt:tinypng:app:squoosh.slides[1].clip.alt": {
+      "h": "5d4cc3d66cf1",
+      "t": "Squoosh 中開啟 Heceta Head Lighthouse。將 MozJPEG Quality 滑桿從 75 拉到 11，右側會變得塊狀，檔案也會從 374 kB 縮小到 48.8 kB。再拉回 75，圖片就會恢復原樣。"
+    },
+    "alt:tinypng:app:squoosh.slides[2].alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改成 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；關閉 Resize 後則會還原原始設定。"
+    },
+    "alt:tinypng:app:squoosh.slides[2].clip.alt": {
+      "h": "b3ad3d67bcf1",
+      "t": "Squoosh 中開啟一張虛構的 harbor-photo.png 圖片。開啟 Resize 並將 Width 從 640 改成 320，Height 會更新為 240，輸出檔案也會從 3.83 kB 縮小到 1.91 kB；關閉 Resize 後則會還原原始設定。"
+    },
+    "alt:tinypng:app:squoosh.rev.intro": {
+      "h": "ba26e050c240",
+      "t": "**如果要處理一張重要照片，且同時在意檔案大小和視覺細節，Squoosh 是首選工具。**"
+    },
+    "alt:tinypng:app:squoosh.rev.good[0]": {
+      "h": "028b8c446224",
+      "t": "**分割預覽可在儲存前發現畫質受損。** 放大頭髮、葉片或文字，再拖曳分隔線，同時降低品質或比較 WebP 和 AVIF。"
+    },
+    "alt:tinypng:app:squoosh.rev.good[1]": {
+      "h": "c2f41fbea916",
+      "t": "**內建調整尺寸和新式格式。** 您可以輸入目標像素寬度，並在檢視檔案大小縮減的同時，匯出 WebP、AVIF 或 JPEG XL。"
+    },
+    "alt:tinypng:app:squoosh.rev.good[2]": {
+      "h": "f47eceb08670",
+      "t": "**圖片會留在您的瀏覽器中。** 載入後可離線使用，但其隱私說明指出，會將檔案大小指標傳送給 Google Analytics。"
+    },
+    "alt:tinypng:app:squoosh.rev.bad[0]": {
+      "h": "2bfc3e022102",
+      "t": "**一次只能處理一張圖片。** 免費的 Compress multiple images 模組可在 Agent-Native 中批次處理，但只會儲存 JPEG，無法儲存透明 PNG。"
+    },
+    "alt:tinypng:app:squoosh.rev.bad[1]": {
+      "h": "d2a3a5ff9a53",
+      "t": "**控制項可能讓一般使用者不知所措。** 有位使用者提到，許多編碼器滑桿可能會產生奇怪的結果，而且品質設定過高時，檔案可能比原始檔更大。"
+    },
+    "alt:tinypng:app:squoosh.rev.bad[2]": {
+      "h": "8f4cd477f0ce",
+      "t": "**開發進度似乎停滯了。** Squoosh 的主要程式碼自 2024 年 8 月以來就沒有變動，有位使用者也覺得它似乎已經被放棄。"
+    },
+    "alt:tinypng:app:squoosh.rev.q[0].text": {
+      "h": "dfd90e783304",
+      "t": "如果你想榨出最後一點壓縮空間，或比較不同格式，squoosh 相當不錯"
+    },
+    "alt:tinypng:app:squoosh.rev.q[0].source": {
+      "h": "851acb668940",
+      "t": "Blocs Forum，2025"
+    },
+    "alt:tinypng:app:squoosh.rev.q[1].text": {
+      "h": "47b94da9e95a",
+      "t": "https://squoosh.app/ 一直是我首選的工具。介面很棒，能讓我快速完成最常做的事：縮小大型圖片檔案。"
+    },
+    "alt:tinypng:app:squoosh.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:tinypng:app:squoosh.rev.q[2].text": {
+      "h": "8d5f37015f7b",
+      "t": "Squoosh 很好用，但對一般使用者來說，這麼多參數讓人不知所措，結果也有點奇怪。"
+    },
+    "alt:tinypng:app:squoosh.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:tinypng:app:squoosh.rev.q[3].text": {
+      "h": "bd565eac4631",
+      "t": "他們離開 Google 之後，CLI 專案就被放棄了，感覺網頁版也是如此。"
+    },
+    "alt:tinypng:app:squoosh.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[0].q": {
+      "h": "6e371c1c939c",
+      "t": "Squoosh 會把我的圖片上傳到任何地方嗎？"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[0].a": {
+      "h": "f686a9b4a0a2",
+      "t": "**不會，圖片會留在您的瀏覽器中。** Squoosh 只會將原始檔和壓縮後檔案的大小傳送給 Google Analytics。"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[0].sources[0]": {
+      "h": "8c522b4cd8d1",
+      "t": "Squoosh 的隱私說明"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[1].q": {
+      "h": "fa6d6c29ad4f",
+      "t": "我需要了解所有那些設定嗎？"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[1].a": {
+      "h": "1719ba50d607",
+      "t": "**照片請先使用 MozJPEG。** 如果圖片比頁面寬，請先開啟 Resize，再降低品質。"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[1].sources[0]": {
+      "h": "fa56580f274d",
+      "t": "Squoosh 的 JPEG 設定"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[2].q": {
+      "h": "335d067a009a",
+      "t": "我的標誌在 Squoosh 裡會保留透明背景嗎？"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[2].a": {
+      "h": "6052dc1cf006",
+      "t": "**若要保留透明度，請選 WebP 或 PNG。** JPEG 無法儲存透明背景。"
+    },
+    "alt:tinypng:app:squoosh.rev.qa[2].sources[0]": {
+      "h": "a0c6a65a8163",
+      "t": "Mozilla 的圖片格式說明"
+    },
+    "alt:tinypng:out:mazanoke.action": {
+      "h": "d733dcfad729",
+      "t": "前往 MAZANOKE"
+    },
+    "alt:tinypng:compat.heading": {
+      "h": "5707847d7d5a",
+      "t": "iPhone 照片和標誌會怎麼處理？"
+    },
+    "alt:tinypng:compat.body": {
+      "h": "1c3dc39a7208",
+      "t": "**如果 Squoosh 無法開啟 iPhone 照片，請先匯出一份 JPEG 副本。** 兩個應用程式都無法將 SVG 標誌另存為圖形檔。"
+    },
+    "alt:tinypng:compat.evidence": {
+      "h": "12283ec463eb",
+      "t": "為什麼 HEIC 支援取決於瀏覽器"
+    },
+    "alt:tinypng:compat.table.takeaway": {
+      "h": "671976e17cc9",
+      "t": "**兩款都無法把 SVG 存回可縮放向量。** 兩款都會把 SVG 標誌轉成像素圖片。"
+    },
+    "alt:tinypng:compat.table.caption": {
+      "h": "6dfe6947a26d",
+      "t": "Squoosh 的 HEIC 支援取決於你的瀏覽器。在 MAZANOKE 預設設定下，我們的照片變小，但小型索引 PNG 圖示卻比原檔更大。"
+    },
+    "alt:tinypng:compat.table.col[0]": {
+      "h": "bb9738102ce4",
+      "t": "HEIC 照片"
+    },
+    "alt:tinypng:compat.table.col[1]": {
+      "h": "5ea266d87512",
+      "t": "SVG 標誌"
+    },
+    "alt:tinypng:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "使用時的情況"
+    },
+    "alt:tinypng:compat.table.row[0].c[0]": {
+      "h": "734b2421ccf6",
+      "t": "直接開啟 HEIC"
+    },
+    "alt:tinypng:compat.table.row[0].c[1]": {
+      "h": "0e3feea8a7dd",
+      "t": "存回 PNG"
+    },
+    "alt:tinypng:compat.table.row[0].c[2]": {
+      "h": "159b3f482c64",
+      "t": "可儲存為 JPG、PNG、WebP 或 ICO。**SVG 會輸出為 PNG** 圖片，因此無法無限放大。"
+    },
+    "alt:tinypng:compat.table.row[1].c[0]": {
+      "h": "9648b522dfb9",
+      "t": "取決於瀏覽器"
+    },
+    "alt:tinypng:compat.table.row[1].c[1]": {
+      "h": "836e87d4dd58",
+      "t": "存回點陣圖"
+    },
+    "alt:tinypng:compat.table.row[1].c[2]": {
+      "h": "81778e77835c",
+      "t": "分隔預覽會在下載前並排顯示原圖與較小的副本。**HEIC 可在 Safari 中開啟，但無法在 Chrome 中開啟。**"
+    },
+    "alt:tinypng:cred[0].text": {
+      "h": "0eabe156eddc",
+      "t": "Squoosh 蝴蝶圖示：我們刻意將右側設為八種顏色。"
+    },
+    "orig:tinypng:plans": {
+      "h": "cb1cef0f6381",
+      "t": "TinyPNG 免費網站每次最多可處理 **20 張照片，每張上限 5 MB**，並包含三種格式轉換。\n\nWeb Pro 每月 $3.25，Web Ultra 每月 $12.42，兩者皆按年付款。已於 2026 年 12 月確認。"
+    },
+    "orig:tinypng:guideLink": {
+      "h": "3b3fe13070f7",
+      "t": "比較免費的 TinyPNG 替代方案"
+    },
+    "orig:tinypng:perf.summary": {
+      "h": "d0bfb86c0695",
+      "t": "MAZANOKE 完成三項工作的速度都是最快的。它的 JPEG 在 1.1 秒內完成壓縮，相較之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。PNG 處理方面 TinyPNG 勝過 Squoosh，5.3 秒對 6.8 秒。先前的測試只涵蓋轉換，未納入 TinyPNG，而且由於 MAZANOKE 的 PNG 匯出較慢，給了它較低的評級。"
+    },
+    "orig:tinypng:perf.scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
+    },
+    "orig:tinypng:perf.method": {
+      "h": "9f01a9616a17",
+      "t": "我們在搭載 16 GB 記憶體的 M4 Mac 上使用 Chrome 159，每項工作計時三次。取從交出檔案到結果存到磁碟的中間時間。TinyPNG 的時間包含在高速連線（上行 736 Mbps、下行 829 Mbps）下上傳、伺服器處理及下載。Squoosh 和 MAZANOKE 都在本機運作。我們在 Squoosh 中開啟檔案後選擇了 OxiPNG 和 WebP，其他應用程式則事先設定完成。OxiPNG 在 8000 × 4200 的尺寸下 90 秒後逾時，因此三個應用程式都改用同一張合成的 6000 × 3200 PNG 測試。我們使用 Hannes Röst 的 Fronalpstock 照片（CC BY-SA 3.0）重新裁切的圖檔，每一輪在各應用程式之間保持一致。"
+    },
+    "orig:tinypng:perf.limits": {
+      "h": "e1db29174cdb",
+      "t": "全部 27 個檔案都以原始尺寸開啟，而且佔用的空間都較小。品質設定和檔案大小各不相同。TinyPNG 產出的壓縮 JPEG 最小，MAZANOKE 則最大。只有三個應用程式都完成的三項工作才列入這些評級。"
+    },
+    "orig:tinypng:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式與每次測試結果"
+    },
+    "cmp:tinypng:gridIntro": {
+      "h": "e15070e37334",
+      "t": "**TinyPNG 提供背景移除功能和 WordPress 外掛。**MAZANOKE 可批次處理 JPG、PNG、WebP 和 ICO 檔案，也能開啟 HEIC、AVIF 和 TIFF 圖片。\n\nSquoosh 可調整尺寸並壓縮單張照片，支援的格式包括 JPEG、PNG、WebP、AVIF 和 JPEG XL。"
+    },
+    "cmp:tinypng:takeaway": {
+      "h": "43a99cc70ee4",
+      "t": "**使用 MAZANOKE 縮小電腦中的整個資料夾，**不受 TinyPNG 的 5 MB 限制。**使用 Squoosh 檢查單張照片的細節，**再儲存檔案。\n\n**如果您的網站會自動壓縮新上傳的圖片，或需要移除背景，請繼續使用 TinyPNG。** 這兩款免費工具都會在本機處理，不必上傳原始檔。\n\nSquoosh 的主要程式碼最後一次更新是在 2024 年 8 月；MAZANOKE 最新的穩定版則於 2026 年 9 月發布。"
+    },
+    "cmp:tinypng:method": {
+      "h": "bd0ce542a585",
+      "t": "我們依據開發者的文件和公開程式碼，比較了 TinyPNG 的免費網站、標準的 Squoosh 網頁應用程式和 MAZANOKE 網頁應用程式。Squoosh 的批次處理選項需要 Agent-Native 中的 Compress multiple images mod。MAZANOKE 可在你的裝置瀏覽器中、其託管頁面，或你自行運行的副本中縮小檔案。我們在 Mac 的 Chrome 中運行了自己的一份 1.1.7 版，並保持其預設設定，品質為 80%。我們嘗試了五張照片和四個小型 PNG 圖示（以最多 256 色儲存）。在預設 80% 品質下，五張照片縮小了 8% 至 62%（採用應用程式顯示的節省幅度），而我們自行比較檔案大小時，四個小型圖示則增大了 9% 至 20%。\n\n在一張 51 百萬畫素照片載入期間，腳本選擇 WebP 的速度比大多數人更快。Squoosh 在最初三次嘗試中都沒有產生檔案或警告，照片載入後則每次都能正常運作。在 MAZANOKE 中，剛加入照片後切換格式，在 8 次嘗試中有 2 次產生了名稱為 .webp 的 JPEG。\n\n關於開發，我們以應用程式有帶日期發布的月份來計算。程式碼的變更不計為發布。\n\n一個 Gemini 模型協助整理了本頁的使用者評論。其開發商 Google 也製作了 Squoosh。\n\nGoogle 是 Google LLC 的商標。本指南未獲得 Google 的認可，也與 Google 沒有任何關聯。"
+    },
+    "cmp:tinypng:row:shrink-jpeg-photos.note": {
+      "h": "0d17de6ee48a",
+      "t": "TinyPNG 和 Squoosh 不必設定就能完成這項處理。MAZANOKE 也能縮小 JPG，並將其他圖片轉成 JPG。"
+    },
+    "cmp:tinypng:row:shrink-pngs-and-keep-the-transparent-background.note": {
+      "h": "0e61a431d134",
+      "t": "TinyPNG 會為你減少顏色數量。在 Squoosh 中開啟 Reduce palette 可達到同樣效果，或關閉它以保留所有色彩。MAZANOKE 的 PNG 選項在減少顏色數量的同時保留透明度，這可能會影響柔邊。"
+    },
+    "cmp:tinypng:row:choose-the-quality-and-watch-it-change.note": {
+      "h": "b093cf1f81ec",
+      "t": "在 Squoosh 中移動滑桿時，圖片會跟著更新。TinyPNG 會自動決定，沒有畫質設定。MAZANOKE 可讓你設定畫質或目標檔案大小，並顯示每個完成的副本及新舊檔案大小，但移動滑桿時圖片不會即時更新。"
+    },
+    "cmp:tinypng:row:make-the-picture-smaller-in-pixels.note": {
+      "h": "6528b3bcf1f5",
+      "t": "Squoosh 在圖片旁有 Resize 開關。TinyPNG 可透過開發者工具調整大小。MAZANOKE 可在批次縮小圖片時限制較長邊的像素尺寸。"
+    },
+    "cmp:tinypng:row:several-pictures-at-once.note": {
+      "h": "32a0fc3b8f65",
+      "t": "TinyPNG 免費方案每次可處理 20 張圖片。Squoosh 一次開啟一張。免費的 Compress multiple images 模組可在 Agent-Native 中執行的 Squoosh 副本加入批次處理功能，但只會儲存 JPEG。MAZANOKE 可一次處理多張圖片，並以同一組設定依序處理。"
+    },
+    "cmp:tinypng:row:convert-to-webp.note": {
+      "h": "1898d5e20c36",
+      "t": "TinyPNG 每次工作階段包含三次免費轉換。MAZANOKE 可以一次轉換整個批次，但請在加入大型照片前先選擇 WebP。加入後立即切換有時會產生名為 .webp 的 JPEG。在 Squoosh 中，請等照片載入完畢，否則匯出可能無聲無息地失敗。兩個問題都出現在異常快速的自動點擊情況下。"
+    },
+    "cmp:tinypng:row:open-iphone-heic-photos.note": {
+      "h": "4765bccec780",
+      "t": "Squoosh 在 Safari 中可以開啟 HEIC，但在 Chrome 中不行，因為它仰賴瀏覽器支援。TinyPNG 在任何瀏覽器中都能接受 HEIC，並提供 JPEG。MAZANOKE 可直接開啟 HEIC 照片，並存成 JPG、PNG 或 WebP。"
+    },
+    "cmp:tinypng:row:convert-to-avif.note": {
+      "h": "0282836f4c9a",
+      "t": "TinyPNG 免費方案的三次轉檔額度由所有格式共用。Squoosh 可將單張圖片存成 AVIF。MAZANOKE 沒有 AVIF 儲存選項，可選格式為 JPG、PNG、WebP 或 ICO。"
+    },
+    "cmp:tinypng:row:shrink-svg-files.note": {
+      "h": "e16012e7128f",
+      "t": "Squoosh 會將 SVG 轉成一般圖片，而不是較小的 SVG。MAZANOKE 也會這樣處理，並將 SVG 轉成 PNG 圖片，因此標誌請保留原始 SVG。"
+    },
+    "cmp:tinypng:row:remove-a-background.note": {
+      "h": "e2a318226e36",
+      "t": "TinyPNG 免費方案每天可移除五張圖片的背景。我們在 MAZANOKE 的功能清單中找不到移除背景工具。"
+    },
+    "cmp:tinypng:row:connect-it-to-your-website-or-design-app.note": {
+      "h": "3f1299f330ee",
+      "t": "TinyPNG 有 WordPress 外掛、Figma 外掛和開發者工具。Squoosh 的開發者在 2023 年移除了開發者版本。MAZANOKE 沒有網站或設計應用程式外掛。其開發者提供託管網頁、自行執行的副本，以及可選擇安裝到裝置上的版本。"
+    },
+    "cmp:tinypng:row:pictures-stay-on-your-computer.note": {
+      "h": "7779e62bb08a",
+      "t": "TinyPNG 最多會保留上傳檔案 48 小時。Squoosh 在瀏覽器中運作，但會將處理前後的檔案大小傳送給 Google Analytics。MAZANOKE 直接在你的裝置瀏覽器中運作，不需要帳戶，也不必上傳檔案。"
+    },
+    "cmp:tinypng:row:works-without-internet.note": {
+      "h": "269b88cc904b",
+      "t": "連線時使用一次 Squoosh，之後它就能繼續運作。只要 MAZANOKE 的應用程式檔案已載入裝置，就能離線使用。"
+    },
+    "cmp:tinypng:row:pictures-over-5-mb-for-free.note": {
+      "h": "7aba26066be7",
+      "t": "TinyPNG 免費網站的檔案上限為 5 MB。其開發者工具可處理最大 500 MB 的圖片，每月免費處理 500 張。Squoosh 沒有設定上限，但有位使用者回報切換到 AVIF 時發生記憶體錯誤。MAZANOKE 免費使用，且不限制輸入圖片的大小。"
+    },
+    "cmp:tinypng:row:convert-to-jpeg-xl.note": {
+      "h": "d192a4814434",
+      "t": "Squoosh 目前仍將 JPEG XL 標示為 beta。請保留一份 JPEG 副本，以便在較舊的瀏覽器中使用。MAZANOKE 無法儲存 JPEG XL。在 MAZANOKE 的問題清單中，新增此功能的請求仍未解決。"
+    },
+    "cmp:tinypng:fb[0].love": {
+      "h": "f3284de89438",
+      "t": "有位使用者喜歡**TinyPNG 壓縮 PNG 的效果**。"
+    },
+    "cmp:tinypng:fb[0].q[0].text": {
+      "h": "483407f57204",
+      "t": "你也可以使用 https://tinypng.com 這類工具，它基本上會替你對 PNG 進行有損壓縮。效果相當不錯。"
+    },
+    "cmp:tinypng:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "cmp:tinypng:fb[1].love": {
+      "h": "02a7dc6b6586",
+      "t": "有位使用者喜歡**比較不同格式**。另一位使用者很喜歡它的版面，能用來縮小大型圖片。"
+    },
+    "cmp:tinypng:fb[1].miss": {
+      "h": "05ad9057d936",
+      "t": "有位使用者表示，**設定選項太多可能讓人不知所措**。"
+    },
+    "cmp:tinypng:fb[1].q[0].text": {
+      "h": "47b94da9e95a",
+      "t": "https://squoosh.app/ 一直是我首選的工具。介面很棒，能讓我快速完成最常做的事：縮小大型圖片檔案。"
+    },
+    "cmp:tinypng:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:tinypng:fb[1].q[1].text": {
+      "h": "dfd90e783304",
+      "t": "如果想再縮小一點，或比較不同格式，squoosh 相當好用"
+    },
+    "cmp:tinypng:fb[1].q[1].source": {
+      "h": "851acb668940",
+      "t": "Blocs Forum，2025"
+    },
+    "cmp:tinypng:fb[1].q[2].text": {
+      "h": "8d5f37015f7b",
+      "t": "Squoosh 很棒，但對一般使用者來說，要處理這麼多參數可能會讓人不知所措，也容易得到奇怪的結果。"
+    },
+    "cmp:tinypng:fb[1].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:tinypng:fb[1].q[3].text": {
+      "h": "bd565eac4631",
+      "t": "自從他們離開 Google 後，CLI 專案就被放棄了，網頁應用程式似乎也一樣。"
+    },
+    "cmp:tinypng:fb[1].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "cmp:tinypng:trial.summary": {
+      "h": "d0bfb86c0695",
+      "t": "MAZANOKE 完成三項工作的速度都是最快的。它的 JPEG 在 1.1 秒內完成壓縮，相較之下 Squoosh 用了 3.2 秒，TinyPNG 用了 25.1 秒。PNG 處理方面 TinyPNG 勝過 Squoosh，5.3 秒對 6.8 秒。先前的測試只涵蓋轉換，未納入 TinyPNG，而且由於 MAZANOKE 的 PNG 匯出較慢，給了它較低的評級。"
+    },
+    "cmp:tinypng:trial.method": {
+      "h": "39158c90db6a",
+      "t": "我們在搭載 16 GB 記憶體的 M4 Mac 上使用 Chrome 159，每項工作計時三次。取從交出檔案到結果存到磁碟的中間時間。TinyPNG 的時間包含在高速連線（上行 736 Mbps、下行 829 Mbps）下上傳、伺服器處理及下載。Squoosh 和 MAZANOKE 都在本機運作。我們在 Squoosh 中開啟檔案後選擇了 OxiPNG 和 WebP，其他應用程式則事先設定完成。OxiPNG 在 8000 × 4200 的尺寸下 90 秒後逾時，因此三個應用程式都改用同一張合成的 6000 × 3200 PNG 測試。我們使用 Hannes Röst 的 Fronalpstock 照片（CC BY-SA 3.0）重新裁切的圖檔，每一輪在各應用程式之間保持一致。全部 27 個檔案都以原始尺寸開啟，而且佔用的空間都較小。品質設定和檔案大小各不相同。TinyPNG 產出的壓縮 JPEG 最小，MAZANOKE 則最大。只有三個應用程式都完成的三項工作才列入這些評級。"
+    },
+    "cmp:tinypng:trial.gn[TinyPNG]": {
+      "h": "6c08ab3bdb87",
+      "t": "TinyPNG 的時間包含上傳圖片和下載結果。"
+    },
+    "cmp:tinypng:trial.gn[Squoosh]": {
+      "h": "824f72f05f41",
+      "t": "squoosh.app 的時間包括在開啟檔案後選擇 OxiPNG 和 WebP。「Get」安裝的是修改過的版本。"
+    },
+    "cmp:tinypng:trial.gn[MAZANOKE]": {
+      "h": "9a8398a111a7",
+      "t": "MAZANOKE 完成三項工作的速度都是最快的，而且它產出的壓縮 JPEG 最大。"
+    },
+    "cmp:tinypng:qa[0][0]": {
+      "h": "2d2ffcbad42e",
+      "t": "Squoosh 真的免費嗎？"
+    },
+    "cmp:tinypng:qa[0][1]": {
+      "h": "4f0cd7e85e2d",
+      "t": "**可以，不需要付費方案或帳戶，**而且程式碼採用開源授權。"
+    },
+    "cmp:tinypng:qa[0][2]": {
+      "h": "a4556b38a168",
+      "t": "Squoosh 的授權條款"
+    },
+    "cmp:tinypng:qa[1][0]": {
+      "h": "9b9eb45c62d6",
+      "t": "Squoosh 可以一次縮小多張圖片嗎？"
+    },
+    "cmp:tinypng:qa[1][1]": {
+      "h": "ac124daaff7d",
+      "t": "**單靠它本身不行。** 免費的 Compress multiple images 模組可在 Agent-Native 中加入批次處理功能，但只會儲存 JPEG，因此不適用於透明標誌。"
+    },
+    "cmp:tinypng:qa[1][2]": {
+      "h": "21db7edc5021",
+      "t": "Compress multiple images"
+    },
+    "cmp:tinypng:qa[2][0]": {
+      "h": "8498df292f6f",
+      "t": "將圖片上傳到 TinyPNG 安全嗎？"
+    },
+    "cmp:tinypng:qa[2][1]": {
+      "h": "06cf38f1ebdf",
+      "t": "TinyPNG 表示會在 48 小時內刪除圖片。**處理機密內容時，請使用 Squoosh 或 MAZANOKE 等本機工具。**"
+    },
+    "cmp:tinypng:qa[2][2]": {
+      "h": "9eef297c58a1",
+      "t": "TinyPNG 的隱私權政策"
+    },
+    "cmp:tinypng:qa[3][0]": {
+      "h": "b071641c8205",
+      "t": "MAZANOKE 可以免費縮小整批圖片嗎？"
+    },
+    "cmp:tinypng:qa[3][1]": {
+      "h": "faf5a0120121",
+      "t": "**可以，不需要帳戶，也沒有 5 MB 上限。** 在 mazanoke.com 加入多張圖片後，可逐張下載或一次下載成 zip 檔。"
+    },
+    "cmp:tinypng:qa[3][2]": {
+      "h": "9d22f1011944",
+      "t": "MAZANOKE 的全部下載為 zip 功能"
+    },
+    "cmp:tinypng:qa[4][0]": {
+      "h": "a22254725717",
+      "t": "我需要安裝 MAZANOKE 或設定伺服器嗎？"
+    },
+    "cmp:tinypng:qa[4][1]": {
+      "h": "c42396d9e0f2",
+      "t": "**不行，請在瀏覽器中使用託管頁面，**或安裝到裝置上離線使用。自行架設伺服器是選用項目。"
+    },
+    "cmp:tinypng:qa[4][2]": {
+      "h": "6b1d7129bfed",
+      "t": "MAZANOKE 的安裝選項"
+    },
+    "cmp:tinypng:qa[5][0]": {
+      "h": "5f9318b05e7a",
+      "t": "我該使用 WebP 還是 AVIF？"
+    },
+    "cmp:tinypng:qa[5][1]": {
+      "h": "75278508bd64",
+      "t": "**WebP 是最簡單的選擇，**因為所有主流瀏覽器都能開啟。AVIF 通常更小，建議先用最大的照片試試看。"
+    },
+    "cmp:tinypng:qa[5][2]": {
+      "h": "398b58c3a2e8",
+      "t": "TinyPNG 關於格式的說明"
+    },
+    "cmp:tinypng:qa[6][0]": {
+      "h": "ea0363732520",
+      "t": "縮小圖片會幫助我在 Google 上的排名嗎？"
+    },
+    "cmp:tinypng:qa[6][1]": {
+      "h": "145106f0b5a9",
+      "t": "**它們能讓網頁更快載入，**而 Google 也會將網頁體驗與許多其他訊號一併納入考量。別指望只靠圖片大小就能提升排名。"
+    },
+    "cmp:tinypng:qa[6][2]": {
+      "h": "0af701496053",
+      "t": "Google 的網頁體驗指南"
+    },
+    "gr:alternatives/tinypng:Squoosh:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "這些應用程式只會縮小圖片，因此沒有需要帶著走的內容。"
+    },
+    "gr:alternatives/tinypng:Squoosh:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "不適用"
+    },
+    "gr:alternatives/tinypng:TinyPNG:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "這些應用程式只會縮小圖片，因此沒有需要帶著走的內容。"
+    },
+    "gr:alternatives/tinypng:TinyPNG:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "不適用"
+    },
+    "gr:alternatives/tinypng:MAZANOKE:Compatibility.s": {
+      "h": "069b234fa1df",
+      "t": "這些應用程式只會縮小圖片，因此沒有需要帶著走的內容。"
+    },
+    "gr:alternatives/tinypng:MAZANOKE:Compatibility.st": {
+      "h": "9346653a9693",
+      "t": "不適用"
+    },
+    "alt:tinypng:app:squoosh.slides[3].alt": {
+      "h": "8dd06872ba56",
+      "t": "Squoosh 中一張虛構的透明日落標誌，顯示在棋盤格背景上：右側的 OxiPNG 為 21.3 kB，而非原始檔案的 46.8 kB，並完整保留透明度"
+    },
+    "alt:tinypng:app:squoosh.slides[4].alt": {
+      "h": "d7f8c0c63771",
+      "t": "Squoosh 中同一張虛構的透明日落標誌，顯示在棋盤格背景上：右側的無損 WebP 為 18.1 kB，而非原始檔案的 46.8 kB，並完整保留透明度"
+    },
+    "alt:tinypng:cred[1].text": {
+      "h": "50cbe44f38f1",
+      "t": "Squoosh 原生透明度圖片：在 Linux 上的原版 Squoosh，日期為 2026 年 12 月 27 日，使用我們自製的透明標誌。我們解碼匯出的 OxiPNG 與 WebP 檔案，發現每個像素的透明度都與原始檔案相同。"
+    },
+    "orig:tinypng:win.alt": {
+      "h": "ab1e8f57c7d6",
+      "t": "TinyPNG 顯示一張山景照片的縮減幅度為 77%，從 2 MB 縮小到 519 kB"
+    },
+    "cmp:tinypng:add[0].summary": {
+      "h": "e73d43096d26",
+      "t": "我們在 12 月 25 日只比較了轉換本身，沒有納入 TinyPNG。MAZANOKE 轉成 WebP 的速度較快，而 Squoosh 的 Browser PNG 則先完成了大型 PNG。這些時間沒有列入上述評級。"
+    },
+    "cmp:tinypng:add[0].method": {
+      "h": "68a7c70055dd",
+      "t": "我們在 2026 年 12 月 25 日於同一台 Mac mini（M4，10 核，16 GB 記憶體，macOS 26.6.2）上使用 Chrome 159，為 Squoosh（squoosh.app）和 MAZANOKE 1.1.7 計時。兩者都使用同一張照片，一張 51 百萬畫素、10 MB 的 JPEG，並且在載入完成後不需連網即可運作。OxiPNG 在兩次嘗試中都沒有在三分鐘內產出檔案，所以我們改用 Browser PNG。產生的 PNG 在 Squoosh 中為 75.1 MB，在 MAZANOKE 中為 25.1 MB。每個應用程式都把每項工作做了三次，以中間時間為準。沒有任何一項工作的各輪時間相差超過 3%。每項工作都從交出照片開始，直到完成檔案存到磁碟為止。兩項全尺寸工作都將照片保持在 8,256 x 6,192 像素。第三項則將其縮為 6,000 x 4,500。兩項 WebP 工作都使用品質 80。兩份 PNG 檔案的工作並不相同：Squoosh 保留每個像素，MAZANOKE 則減少色彩數。如果你要轉成 WebP，PNG 的時間對你就不重要了。Squoosh 每換一張新照片就會忘記設定，所以選擇設定也是它時間的一部分。我們的腳本在照片顯示後立刻就這麼做了。MAZANOKE 會保留設定並立即開始，所以我們事先設定好。我們的腳本本身的檢查佔了每一次 Squoosh 時間約 0.2 秒。拿掉這些檢查，兩者的評級還是不變。PNG 部分我們使用 Squoosh 的「Browser PNG」。品質 80 在兩個應用程式中的意義並不相同。WebP 檔案產出的大小幾乎一樣：全尺寸時為 2.9 MB，6,000 像素時為 1.6 MB。我們也檢查了完成圖片的外觀是否相似。我們拍下的畫面沒有顯示 MAZANOKE 的設定，所以我們的腳本改為在每項工作之前讀取設定。我們之所以選擇這些較大的工作，是因為先前一個版本中的大多數工作都在一秒內完成。從未計時的觀察中我們知道 MAZANOKE 的 PNG 需要很久的時間。先前的測試曾讓 Squoosh 等了比真人還要久的時間。我們捨棄了那些時間，重新測試。我們在操作前檢查應用程式是否在最前方，但沒有全程錄影螢幕，所以短暫的中斷可能沒有被注意到。"
+    },
+    "cmp:tinypng:trial.scope": {
+      "h": "d63962c323e7",
+      "t": "每項工作三輪的中位數 · Mac · December 27, 2026"
+    }
+  }
+}

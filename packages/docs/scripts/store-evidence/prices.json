@@ -36,8 +36,13 @@
   },
   "Agent-Native Calendar": {
     "label": "Free",
-    "note": "The open-source Calendar app connects to Google Calendar. Hosting and AI provider charges may apply.",
-    "url": "https://www.agent-native.com/docs/template-calendar/"
+    "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
+    "url": "https://www.agent-native.com/apps/store/calendar/"
+  },
+  "Agent-Native Design": {
+    "label": "Free",
+    "note": "The app is open source. Our hosted version comes with free AI credits up to a daily limit, or you can use your own AI key.",
+    "url": "https://github.com/BuilderIO/agent-native/blob/main/templates/design/CHANGELOG.md"
   },
   "Agent-Native Clips": {
     "label": "Free",
@@ -46,8 +51,8 @@
   },
   "Agent-Native Mail": {
     "label": "Free",
-    "note": "Free open-source Gmail client. Your AI provider may charge separately for model usage.",
-    "url": "https://www.agent-native.com/apps/mail/"
+    "note": "Free, with no paid plans or upgrades in the app. AI features need an AI account.",
+    "url": "https://www.agent-native.com/apps/store/mail/"
   },
   "Amplitude": {
     "label": "Free tier",
@@ -66,8 +71,13 @@
   },
   "Arc": {
     "label": "Unavailable",
-    "note": "New accounts are closed. Arc shuts down on December 22, 2026.",
-    "url": "https://arc.net/farewell"
+    "note": "Arc for Mac and Windows stopped working on December 22, 2026.",
+    "url": "https://arc.net/"
+  },
+  "ArmorPaint": {
+    "label": "$19 once",
+    "note": "One payment for the ready-made app. The source code is free to build yourself.",
+    "url": "https://armorpaint.org/download.html"
   },
   "Audacity": {
     "label": "Free",
@@ -86,8 +96,13 @@
   },
   "CADCraft": {
     "label": "Free",
-    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/cadcraft#readme"
+  },
+  "Cap": {
+    "label": "Free tier",
+    "note": "Free is for personal use, with local recordings of any length and 25 shareable links a month up to five minutes each. A Desktop License is $29 a year or $58 once for commercial use, and Cap Pro is $12 a month per person.",
+    "url": "https://cap.so/pricing"
   },
   "CapCut": {
     "label": "Free tier",
@@ -109,15 +124,15 @@
     "note": "Free, open-source macOS editor.",
     "url": "https://www.codeedit.app/"
   },
+  "Codex CLI": {
+    "label": "Free",
+    "note": "The open-source coding agent is free. OpenAI models need a ChatGPT plan or API credit. Models on your own computer through Ollama or LM Studio need neither.",
+    "url": "https://github.com/openai/codex/blob/1c48bf80c58773e3fd012667fa450b66cd5092c0/README.md"
+  },
   "ComfyUI": {
     "label": "Free",
     "note": "Local ComfyUI is free. Cloud GPUs, hosted models and paid APIs can cost extra.",
     "url": "https://github.com/Comfy-Org/ComfyUI"
-  },
-  "Compositor": {
-    "label": "Free",
-    "note": "MIT-licensed Mac editor. Build and run locally for free.",
-    "url": "https://github.com/robbietilton/Compositor"
   },
   "Conductor": {
     "label": "Free",
@@ -149,6 +164,16 @@
     "note": "Free open-source page layout editor under the MIT or Apache 2.0 license.",
     "url": "https://github.com/storytold/designcraft"
   },
+  "DeskDive": {
+    "label": "Free",
+    "note": "Free and open source. Cloud model calls are yours to configure and can be blocked entirely.",
+    "url": "https://github.com/lymvista/DeskDive"
+  },
+  "draw.io": {
+    "label": "Free",
+    "note": "The desktop app and the editor source are free to use. Its makers sell a paid version to organizations that run draw.io as their own production service.",
+    "url": "https://github.com/jgraph/drawio"
+  },
   "Dropbox": {
     "label": "Free tier",
     "note": "Dropbox Basic includes 2 GB of storage for free.",
@@ -158,6 +183,16 @@
     "label": "Free",
     "note": "The open-source motion graphics and compositing editor is free to run locally.",
     "url": "https://github.com/storytold/effectcraft"
+  },
+  "Emdash": {
+    "label": "Free",
+    "note": "The app is free and open source, and you don’t need an Emdash account. You pay for your coding agents separately.",
+    "url": "https://github.com/generalaction/emdash/blob/v1.2.24/README.md"
+  },
+  "Ente Photos": {
+    "label": "Free app, 10 GB hosted free",
+    "note": "The Ente Photos app and server are open source and free to run yourself. Hosted by Ente, the first 10 GB are free forever; paid plans start at 50 GB and rise to several terabytes, monthly or yearly, and only paid plans can set up a family plan. You pay for hosted storage, or you supply your own server and storage.",
+    "url": "https://github.com/ente/ente/blob/b3d918e84e2dce4bfe25fff319807313a273a2d1/docs/docs/photos/faq/storage-and-plans.md"
   },
   "Excalidraw": {
     "label": "Free",
@@ -189,10 +224,30 @@
     "note": "The file manager comes with macOS.",
     "url": "https://support.apple.com/guide/mac-help/mchlp2605/mac"
   },
+  "Freefall": {
+    "label": "Free",
+    "note": "Free apart from your model usage. The maker's Demo mode is scripted and never acts.",
+    "url": "https://github.com/walidboulanouar/freefall"
+  },
+  "FreeCAD": {
+    "label": "Free",
+    "note": "The open-source 3D modeling app is free.",
+    "url": "https://www.freecad.org/downloads.php"
+  },
+  "Gemini": {
+    "label": "Free tier",
+    "note": "You can use Gemini without a paid plan, within limits. Paid Google AI plans raise them.",
+    "url": "https://support.google.com/gemini/answer/16275805"
+  },
   "Ghostty": {
     "label": "Free",
     "note": "The desktop terminal is free under the MIT license.",
     "url": "https://github.com/ghostty-org/ghostty"
+  },
+  "GIMP": {
+    "label": "Free",
+    "note": "GIMP is free and open source under the GPL. There is no subscription.",
+    "url": "https://github.com/GNOME/gimp/blob/master/desktop/org.gimp.GIMP.appdata.xml.in.in.in"
   },
   "Gmail": {
     "label": "Free",
@@ -214,6 +269,11 @@
     "note": "Personal Google Docs is free with a Google Account. Paid Google Workspace plans add business features.",
     "url": "https://workspace.google.com/products/docs/"
   },
+  "Google Drive": {
+    "label": "Free tier",
+    "note": "Free with 15 GB of storage, shared with Gmail and Google Photos.",
+    "url": "https://one.google.com/about/plans"
+  },
   "Google Photos": {
     "label": "Free tier",
     "note": "A Google Account includes 15 GB shared across Photos, Drive and Gmail.",
@@ -223,6 +283,11 @@
     "label": "Free",
     "note": "Personal Google Sheets is free with a Google Account. Paid Google Workspace plans add business features.",
     "url": "https://workspace.google.com/products/sheets/"
+  },
+  "Google Slides": {
+    "label": "Free",
+    "note": "Personal Google Slides is free with a Google Account. Paid Google Workspace plans add business features.",
+    "url": "https://workspace.google.com/products/slides/"
   },
   "Graphviz Online": {
     "label": "Free",
@@ -234,10 +299,25 @@
     "note": "Open-source spreadsheet editor. No subscription required for local use.",
     "url": "https://github.com/storytold/gridcraft"
   },
+  "Handy": {
+    "label": "Free",
+    "note": "The MIT-licensed dictation app is free and works completely offline. Checked December 2026.",
+    "url": "https://github.com/cjpais/Handy"
+  },
   "Helio": {
     "label": "Free",
     "note": "The GPL-licensed desktop music sequencer is free.",
     "url": "https://github.com/helio-fm/helio-sequencer"
+  },
+  "Hermes Agent": {
+    "label": "Free",
+    "note": "Hermes Agent itself is free and open source. A hosted model or the optional Nous Portal subscription may cost extra.",
+    "url": "https://hermesagent.com/"
+  },
+  "Hex": {
+    "label": "Free",
+    "note": "The MIT-licensed dictation app is free. Its first run downloads a speech model. Checked December 2026.",
+    "url": "https://github.com/anomalyco/hex"
   },
   "HyperFrames": {
     "label": "Free",
@@ -249,29 +329,69 @@
     "note": "Free self-hosted edition. You supply the server, storage and backups.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Inkscape": {
+    "label": "Free",
+    "note": "Inkscape is free and open source.",
+    "url": "https://github.com/inkscape/inkscape/blob/master/README.md"
+  },
+  "InvokeAI": {
+    "label": "Free",
+    "note": "InvokeAI is free and open source on your own computer, with no paid plan. Each model has its own license, and some limit commercial use. Outside provider models are billed by that provider for each request.",
+    "url": "https://github.com/invoke-ai/InvokeAI"
+  },
+  "iTerm2": {
+    "label": "Free",
+    "note": "The Mac terminal is free and open source. Optional AI features use your own provider key or a local model.",
+    "url": "https://iterm2.com/index.html"
+  },
+  "Jan": {
+    "label": "Free",
+    "note": "Free desktop app. Cloud models need a provider’s API key, which costs extra.",
+    "url": "https://jan.ai/download"
+  },
+  "Kdenlive": {
+    "label": "Free",
+    "note": "The open-source video editor is free and has no paid version.",
+    "url": "https://kdenlive.org/"
+  },
   "Lapce": {
     "label": "Free",
     "note": "The desktop code editor is free under Apache 2.0.",
     "url": "https://github.com/lapce/lapce"
+  },
+  "LibreCAD": {
+    "label": "Free",
+    "note": "The open-source 2D drafting app is free.",
+    "url": "https://librecad.org/"
   },
   "LightCraft": {
     "label": "Free",
     "note": "Open-source photo editor. Local editing requires no subscription.",
     "url": "https://github.com/storytold/lightcraft"
   },
+  "LilyPond and Frescobaldi": {
+    "label": "Free",
+    "note": "LilyPond and Frescobaldi are both free and open source.",
+    "url": "https://github.com/lilypond/lilypond/blob/v2.26.0/LICENSE"
+  },
+  "LocalDive": {
+    "label": "Free",
+    "note": "Free and open source. Setup downloads a model profile sized to your computer.",
+    "url": "https://github.com/EschatiaLabs/localdive"
+  },
   "Loom": {
     "label": "Free tier",
-    "note": "Starter includes up to 25 videos per person and 5 minutes per recording.",
-    "url": "https://www.loom.com/pricing"
+    "note": "The free Starter plan covers 25 videos of up to five minutes each, according to ScreenOtter’s review of December 10, 2026. ScreenOtter makes a rival recorder.",
+    "url": "https://screenotter.com/blog/loom-review"
   },
   "Lucidchart": {
     "label": "Free tier",
-    "note": "The Free plan allows three editable documents with up to 60 shapes each.",
-    "url": "https://lucid.co/lucidchart/trial"
+    "note": "The Free plan allows three editable documents with up to 75 shapes each.",
+    "url": "https://lucid.co/pricing/lucidchart"
   },
   "MailCraft": {
     "label": "Free",
-    "note": "The guide covers the free offline demo with sample mail. It cannot connect to a live inbox.",
+    "note": "MailCraft is free for everyone. MailCraft for Business adds paid deployment, support and features for organizations. The Store version opens saved .eml and .mbox files. To connect a live inbox, get MailCraft’s desktop app.",
     "url": "https://github.com/UCSLabs/mailcraft"
   },
   "Manus": {
@@ -283,6 +403,16 @@
     "label": "Free",
     "note": "The open-source material editor runs locally without a subscription.",
     "url": "https://github.com/storytold/materialcraft"
+  },
+  "Material Maker": {
+    "label": "Free",
+    "note": "Free on itch.io and GitHub. The $14.99 Steam version is a way to support the project.",
+    "url": "https://rodzilla.itch.io/material-maker"
+  },
+  "MAZANOKE": {
+    "label": "Free",
+    "note": "The hosted web app at mazanoke.com is free with no account. Running your own copy is also free.",
+    "url": "https://mazanoke.com/"
   },
   "Memos": {
     "label": "Free",
@@ -329,19 +459,29 @@
     "note": "The Free plan includes three editable boards.",
     "url": "https://miro.com/pricing/?country=US"
   },
+  "muCommander": {
+    "label": "Free",
+    "note": "The GPL-licensed desktop file manager is free.",
+    "url": "https://www.mucommander.com/"
+  },
   "MuseScore Studio": {
     "label": "Free",
     "note": "The desktop notation editor is free under GPLv3. No score subscription is required.",
     "url": "https://github.com/musescore/MuseScore"
   },
+  "Nextcloud": {
+    "label": "Free software, server extra",
+    "note": "The server and desktop app are free to download. You pay for the server itself: an always-on computer at home, or a hosting company by the month. Nextcloud Enterprise support starts at 71.29 euros per user per year for 100 users.",
+    "url": "https://nextcloud.com/pricing/"
+  },
   "NoteCraft": {
     "label": "Free",
-    "note": "Open-source desktop notebook. No subscription required for local use.",
+    "note": "Free and open source. No subscription is required to sketch or type notes.",
     "url": "https://github.com/AlienTechSoftware/notecraft"
   },
   "Notion": {
     "label": "Free tier",
-    "note": "Notion Free includes unlimited pages and blocks for individuals. Team and file upload limits apply.",
+    "note": "Notion is free for one person. Plus costs $10 per person a month when you pay yearly.",
     "url": "https://www.notion.com/pricing"
   },
   "OmniGraffle": {
@@ -374,14 +514,24 @@
     "note": "Free open-source editor. Optional AI uses your own provider, which may charge for model usage.",
     "url": "https://github.com/open-pencil/open-pencil"
   },
+  "Opensky": {
+    "label": "Free",
+    "note": "Free. The built-in local model is Mac and Windows only; Linux uses a local server you set up.",
+    "url": "https://github.com/saadkamal/opensky"
+  },
   "PdfCraft": {
     "label": "Free",
-    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/pdfcraft#readme"
+  },
+  "Compositor": {
+    "label": "Free",
+    "note": "Open-source editor for Apple silicon Macs running macOS 26 or later.",
+    "url": "https://github.com/robbietilton/Compositor"
   },
   "PhotoCraft": {
     "label": "Free",
-    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/photocraft#readme"
   },
   "Photoshop": {
@@ -409,10 +559,30 @@
     "note": "Adobe Premiere single-app plan, annual commitment billed monthly.",
     "url": "https://www.adobe.com/products/premiere/plans.html"
   },
+  "QCAD Community": {
+    "label": "Free",
+    "note": "The Community edition is free. QCAD Professional, which opens DWG, costs $48 once.",
+    "url": "https://www.qcad.org/en/download"
+  },
   "RustyFiles": {
     "label": "Free",
     "note": "The MIT-licensed desktop file manager is free.",
     "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Skydive": {
+    "label": "$100/mo",
+    "note": "ChatGPT Pro 100 tier, from $100 a month. Skydive draws on ChatGPT and Codex usage limits (about 5 hours a week on Pro 100, 25 on Pro 500 at Default speed). Checked Dec 26, 2026.",
+    "url": "https://chatgpt.com/pricing"
+  },
+  "Scribus": {
+    "label": "Free",
+    "note": "Scribus is free and open source under the GPL.",
+    "url": "https://www.scribus.net/downloads/"
+  },
+  "Shotcut": {
+    "label": "Free",
+    "note": "The open-source video editor is free.",
+    "url": "https://www.shotcut.org/"
   },
   "SVG-Edit": {
     "label": "Free",
@@ -421,7 +591,7 @@
   },
   "Sibelius": {
     "label": "Free tier",
-    "note": "Sibelius First supports scores with up to four staves. Larger scores require a paid edition to edit.",
+    "note": "Sibelius First supports scores with up to eight staves. Larger scores require a paid edition to edit.",
     "url": "https://www.avid.com/sibelius/comparison"
   },
   "SolidCraft": {
@@ -429,7 +599,7 @@
     "note": "Open-source CAD application. No license fee for local use.",
     "url": "https://github.com/tangency-labs/solidcraft"
   },
-  "SolidWorks": {
+  "SOLIDWORKS": {
     "label": "$2,820/yr",
     "note": "SOLIDWORKS Design Standard, annual US commercial license for one user, excluding local taxes.",
     "url": "https://www.solidworks.com/how-to-buy/solidworks-design-plans-pricing"
@@ -449,12 +619,12 @@
     "note": "The Apache 2.0 Markdown editor is free to self-host. Hosting may cost extra.",
     "url": "https://github.com/benweet/stackedit"
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "label": "$59.99/mo",
     "url": "https://www.adobe.com/products/substance3d/plans.html",
     "note": "The individual Substance 3D Collection includes both Painter and Designer."
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "label": "$59.99/mo",
     "url": "https://www.adobe.com/products/substance3d/plans.html",
     "note": "The individual Substance 3D Collection includes both Painter and Designer."
@@ -526,12 +696,12 @@
   },
   "Warp": {
     "label": "Free tier",
-    "note": "The Free plan includes the terminal with limited AI usage.",
+    "note": "The Free plan includes the terminal without AI use. Bring your own key, or pay from $20 a month.",
     "url": "https://www.warp.dev/pricing"
   },
   "WordCraft": {
     "label": "Free",
-    "note": "Open-source desktop app. The code is available under MIT or Apache 2.0.",
+    "note": "Open source. The code is available under MIT or Apache 2.0.",
     "url": "https://github.com/storytold/wordcraft#readme"
   },
   "Zed": {
@@ -544,15 +714,20 @@
     "note": "Zen Browser is free and open source.",
     "url": "https://zen-browser.app/"
   },
+  "Firefox": {
+    "label": "Free",
+    "note": "Mozilla offers the Firefox browser at no charge.",
+    "url": "https://www.firefox.com/en-US/"
+  },
   "dbdiagram.io": {
     "label": "Free tier",
-    "note": "The Free plan includes public diagrams. Private diagrams require a paid plan.",
+    "note": "The Free plan includes up to 10 diagrams, which can be private. You need a paid plan to invite other people to edit your diagrams.",
     "url": "https://dbdiagram.io/pricing"
   },
   "drawDB": {
     "label": "Free",
-    "note": "Free open-source database diagram editor. If you self-host, you supply the hosting.",
-    "url": "https://github.com/drawdb-io/drawdb"
+    "note": "The editor is free, with no account. Solo Pro costs $14 a month and adds online storage and version history. Team Pro costs $17 a month for each person and adds editing together. Paid yearly, that’s $12 and $14 a month.",
+    "url": "https://www.drawdb.app/pricing"
   },
   "openDAW": {
     "label": "Free",
@@ -563,5 +738,115 @@
     "label": "Free",
     "note": "The tldraw.com whiteboard is free. The SDK has separate licensing terms.",
     "url": "https://tldraw.dev/faq"
+  },
+  "LibreOffice Calc": {
+    "label": "Free",
+    "note": "Free and open source, with the full LibreOffice suite included.",
+    "url": "https://www.libreoffice.org/download/download-libreoffice/"
+  },
+  "GenOffice Sheets": {
+    "label": "Free",
+    "note": "Free and open source. The AI agent uses your own key or a Genspark account.",
+    "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "AFFiNE": {
+    "label": "Free tier",
+    "note": "The free cloud plan includes 10 GB, files up to 10 MB and three people. The community edition is free to run on your own server.",
+    "url": "https://affine.pro/pricing"
+  },
+  "MarkText": {
+    "label": "Free",
+    "note": "Free and open source under the MIT license.",
+    "url": "https://github.com/marktext/marktext"
+  },
+  "Zettlr": {
+    "label": "Free",
+    "note": "Free and open source under the GPL 3.0 license.",
+    "url": "https://github.com/Zettlr/Zettlr"
+  },
+  "Vikunja": {
+    "label": "Free",
+    "note": "Free on your own server. Hosting by the Vikunja team starts at €4 a month.",
+    "url": "https://vikunja.io/pricing/"
+  },
+  "LibreOffice Writer": {
+    "label": "Free",
+    "note": "Free and open source, with the full LibreOffice suite included.",
+    "url": "https://www.libreoffice.org/download/download-libreoffice/"
+  },
+  "OpenWhispr": {
+    "label": "Free",
+    "note": "The MIT-licensed app is free for local models. Cloud providers charge for their own minutes. Checked December 2026.",
+    "url": "https://github.com/OpenWhispr/openwhispr"
+  },
+  "ONLYOFFICE Document Editor": {
+    "label": "Free",
+    "note": "The desktop editors are free and open source. Hosting live editing on your own server may cost extra.",
+    "url": "https://www.onlyoffice.com/desktop.aspx"
+  },
+  "GenOffice Docs": {
+    "label": "Free",
+    "note": "Free and open source. The AI assistant uses a Genspark sign-in, your own key or a model on your computer.",
+    "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "Concat": {
+    "label": "Free",
+    "note": "The open-source desktop editor is free. It’s an early release.",
+    "url": "https://github.com/jub0t/Concat"
+  },
+  "DbGate": {
+    "label": "Free",
+    "note": "DbGate Community is free and open source for any purpose. A paid Premium edition adds features such as database compare, charts and the visual query designer.",
+    "url": "https://www.dbgate.io/download-community/"
+  },
+  "ChartDB": {
+    "label": "Free",
+    "note": "The hosted free plan covers one database with up to 10 tables. Pro costs $25 a month for one person. Team costs $59 a month. Running your own copy with Docker is free.",
+    "url": "https://chartdb.io/pricing"
+  },
+  "darktable": {
+    "label": "Free",
+    "note": "Free to download for Mac, Windows and Linux. No plan and no account. Optional AI models download free from the app preferences.",
+    "url": "https://www.darktable.org/install/"
+  },
+  "RawTherapee": {
+    "label": "Free",
+    "note": "Free software under the GNU General Public License version 3, for Mac, Windows and Linux.",
+    "url": "https://raw.githubusercontent.com/rawtherapee/RawTherapee/dev/README.md"
+  },
+  "Umami": {
+    "label": "Free",
+    "note": "Self-hosting is always free under the MIT license. Umami Cloud starts free with 100K events a month and charges for volume after that. On Umami Cloud, replays and heatmaps need the Business plan.",
+    "url": "https://umami.is/pricing"
+  },
+  "Thunderbird": {
+    "label": "Free",
+    "note": "The Thunderbird app is free and open source. Your mail provider may charge for the account itself.",
+    "url": "https://github.com/thunderbird/thunderbird-desktop/blob/79386e4eb5f7e185cb58f6f158041a1fe05714d4/README.md"
+  },
+  "Granola": {
+    "label": "Free tier",
+    "note": "Basic is free and shows the last 30 days of meetings. Business is $14 per user a month, and Enterprise starts at $35. US prices, checked December 26, 2026.",
+    "url": "https://www.granola.ai/pricing"
+  },
+  "Meetily": {
+    "label": "Free",
+    "note": "The Community Edition is free and open source under the MIT license. Meetily Pro, a separate product, is $10 per user a month, billed yearly.",
+    "url": "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/README.md"
+  },
+  "Anarlog": {
+    "label": "Free tier",
+    "note": "The app is free with AI you set up yourself. Pro is $14 a month or $140 a year.",
+    "url": "https://docs.anarlog.so/help"
+  },
+  "Yogurt": {
+    "label": "Free",
+    "note": "Yogurt is free and open source under the MIT license.",
+    "url": "https://github.com/FrigadeHQ/yogurt"
+  },
+  "Wispr Flow": {
+    "label": "$15/mo",
+    "note": "Free includes a weekly dictation allowance. Pro is $15 a month, or $12 a month billed yearly. Checked December 26, 2026.",
+    "url": "https://wisprflow.ai/pricing"
   }
 }

@@ -50,6 +50,7 @@ it("keeps a deferred upload out of collaboration seeding", () => {
       setCollabContent,
       setCollabContentFileId,
       setContentRenderRevision: vi.fn(),
+      setFileOutOfDate: vi.fn(),
       ydoc,
     });
 

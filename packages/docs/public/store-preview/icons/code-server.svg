@@ -1,11 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-  <defs>
-    <linearGradient id="blue" x1="14" y1="0" x2="48" y2="64" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#27b4ff"/>
-      <stop offset="1" stop-color="#124dd9"/>
-    </linearGradient>
-  </defs>
-  <rect x="1" y="1" width="62" height="62" rx="15" fill="url(#blue)"/>
-  <path d="m20 22-10 10 10 10m24-20 10 10-10 10" stroke="white" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M36 16 28 48" stroke="#c2f1ff" stroke-width="5" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 140" fill="none">
+  <rect x="1.5" y="1.5" width="137" height="137" rx="31" fill="#000" stroke="#484848" stroke-width="3"/>
+  <path fill="#fff" fill-rule="evenodd" transform="translate(20 20)" d="M70.912 99.317a6.223 6.223 0 0 0 4.96-.19l20.589-9.907A6.25 6.25 0 0 0 100 83.587V16.413a6.25 6.25 0 0 0-3.54-5.632L75.874.874a6.226 6.226 0 0 0-7.104 1.21L29.355 38.04 12.187 25.01a4.162 4.162 0 0 0-5.318.236l-5.506 5.009a4.168 4.168 0 0 0-.004 6.162L16.247 50 1.36 63.583a4.168 4.168 0 0 0 .004 6.162l5.506 5.01a4.162 4.162 0 0 0 5.318.236l17.168-13.032L68.77 97.917a6.217 6.217 0 0 0 2.143 1.4ZM75.015 27.3 45.11 50l29.906 22.701V27.3Z"/>
 </svg>

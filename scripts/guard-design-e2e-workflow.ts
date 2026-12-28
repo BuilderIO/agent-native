@@ -64,8 +64,6 @@ assert.deepEqual(Object.keys(workflow.on ?? {}).sort(), [
 ]);
 assert.deepEqual(workflow.on?.pull_request?.paths, [
   ".github/actions/setup-pnpm/**",
-  "package.json",
-  "pnpm-lock.yaml",
   "pnpm-workspace.yaml",
   "scripts/prebuild-workspace-packages.ts",
   "templates/design/agent-native.config.ts",

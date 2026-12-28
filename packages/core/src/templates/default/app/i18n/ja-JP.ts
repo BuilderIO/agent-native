@@ -510,6 +510,7 @@ const messages = {
     inviteMembers: "メンバーを招待",
     appRolesOptional: "アプリのロール",
     noAppRolesFound: "ロールが見つかりません",
+    appAccessFromOrgRole: "フルアクセス",
     notAssigned: "未割り当て",
     appPermissions: "アプリの権限",
     applications: "アプリケーション",

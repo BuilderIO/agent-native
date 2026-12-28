@@ -1,0 +1,644 @@
+{
+  "units": {
+    "rev:kdenlive:title": {
+      "h": "c7e22a3ea2a8",
+      "t": "Kdenlive レビュー：2027年、Premiere Pro の代わりになる？"
+    },
+    "rev:kdenlive:edition": {
+      "h": "b2160867afb6",
+      "t": "2026年12月 · Kdenlive 26.12 · Macで確認。Windows と Linux にも対応"
+    },
+    "rev:kdenlive:choice": {
+      "h": "f147698445b5",
+      "t": "Adobe Premiere Proの無料オープンソース代替アプリ"
+    },
+    "rev:kdenlive:reason": {
+      "h": "cd03e67aecb3",
+      "t": "Kdenlive は、Mac、Windows、Linux で、サブスクリプションなしにカラーホイール、スコープ、キャプションを提供する。一部の編集者はクラッシュを報告している。"
+    },
+    "rev:kdenlive:headline": {
+      "h": "cc338ef7d0ce",
+      "t": "Premiere Pro と比べて、Kdenlive の使い心地は？"
+    },
+    "rev:kdenlive:body": {
+      "h": "9c1261ffbc89",
+      "t": "**Premiere Pro と同じく、Kdenlive には作業ごとに切り替えられるワークスペースがあります。** 同じプロジェクト内で、映像の整理からカット編集、音声ミックス、カラーグレーディングまで移動できます。"
+    },
+    "rev:kdenlive:result": {
+      "h": "27c550b760c3",
+      "t": "**1日中使うツールが揃っています。** リップルとスリップのトリミング、クロスフェード、アニメーションによる動き、他のシーケンスの中に置けるシーケンスです。\n\nカメラ間を切り替えるには、映像の再生中に画像をクリックするか数字キーを押します。私たちはそれを試していません。\n\n長い編集の中を移動するには忍耐が必要です。新しい画像が表示される前に、はっきり分かる待ち時間があることがあります。"
+    },
+    "rev:kdenlive:snag": {
+      "h": "f65dd9165d79",
+      "t": "**古いチュートリアルは間違った場所へ案内することがある**。Kdenlive は2025年12月にメニューを再構成したためである。\n\nFinal Cut Pro から移行する場合は、タイトルと音楽は先にショットとグループ化しない限り、そのショットに付いてこないことを覚えておく。"
+    },
+    "rev:kdenlive:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:kdenlive:tradeoff": {
+      "h": "d78e9835bfbc",
+      "t": "**仕様上、Kdenliveはマルチカム、プロキシ、手ブレ補正など日常的な機能の多くでPremiere Proと並んでいます。** 音声からの字幕生成や人物の切り抜きもありますが、先にセットアップが必要です。\n\n**音周りには物足りない点があります。** ミキサーで各トラックの音量は設定できますが、フェーダーの動きを記録する方法は見つかりませんでした。Kdenliveはミックスを放送用のラウドネス基準に合わせることはできますが、それを確認するラウドネスメーターは見つかりませんでした。"
+    },
+    "rev:kdenlive:takeaway": {
+      "h": "10edcb756c99",
+      "t": "**最初から最後まで自分の動画を作り、エディターのレンタルを止めたいなら Kdenlive を選ぶ。** 簡単なエディターが物足りなく感じ始めたときの自然な次の一手でもある。\n\n**クライアントや同僚から Premiere Pro プロジェクトが送られてくる場合は Premiere Pro のままで**、作業が After Effects に依存する場合も同様である。編集は2つの間を安全に移動しない。\n\n**マグネティックタイムラインが気に入っているなら Final Cut Pro のままで**。Kdenlive にはそれに似たものはない。\n\n**スマートフォンで編集する場合や、既成の動画から始める場合は CapCut のままで**。"
+    },
+    "rev:kdenlive:feedback": {
+      "h": "45ad372ac0f9",
+      "t": "各アプリのユーザーからの評価の情報源は、各アプリのレポートに記載しています。"
+    },
+    "rev:kdenlive:desc": {
+      "h": "fece2b1ceaca",
+      "t": "Kdenlive は、カラーホイール、スコープ、字幕を備えた無料の動画編集ソフトです。Premiere のタイムラインを開くとどうなるか見てみましょう。"
+    },
+    "rev:kdenlive:v.intro": {
+      "h": "f8adf20dc776",
+      "t": "長時間のインタビューは、編集、色調整、音声ミックス、字幕作成に何日もかかります。**失うわけにいかないプロジェクトをKdenliveに任せられるでしょうか**？また、ほかの人が開く必要があるときはどうなりますか？"
+    },
+    "rev:kdenlive:v.good[0]": {
+      "h": "900e4354a47f",
+      "t": "**編集作業をひと通りこなせます。** 1つの無料アプリで、トリミング、カメラの切り替え、色の調整、字幕の追加、音声のミックスができます。有料版限定の機能はありません。"
+    },
+    "rev:kdenlive:v.good[1]": {
+      "h": "96915c3b2bd4",
+      "t": "**パソコンを替えても作業を続けられます。** Kdenlive は Windows、Mac、Linux で動作します。Premiere Pro は Linux では動作せず、Final Cut Pro は Apple 製デバイス専用です。"
+    },
+    "rev:kdenlive:v.good[2]": {
+      "h": "9f6e2876ffb6",
+      "t": "**継続して開発されています。** Kdenlive は2025年12月から2026年11月まで、毎月リリースを公開しました。"
+    },
+    "rev:kdenlive:v.bad[0]": {
+      "h": "ccea7cf56809",
+      "t": "**エフェクトを追加すると、一部の編集者はクラッシュやカクつくプレビューを報告している。** Kdenlive はプロジェクトの古いコピーを保持しており、戻すことができる。"
+    },
+    "rev:kdenlive:v.bad[1]": {
+      "h": "669ce68b7168",
+      "t": "**複数人でプロジェクトを共有する用途には向きません。** KdenliveはPremiere Proのプロジェクトを開けず、両者の間で移したタイムラインはどれも元の状態を保てませんでした。Kdenliveのタイムラインも、ほかの編集ソフトではタイトルやカラーが失われることがあります。"
+    },
+    "rev:kdenlive:v.bad[2]": {
+      "h": "52d094256439",
+      "t": "**便利な機能のうち2つは、使う前に設定が必要です。** Kdenlive で音声から字幕を作ったり、映像から人物を切り抜いたりするには、無料のプログラミングツール Python をインストールし、さらに追加のファイルをダウンロードします。Mac では Python の設定方法を自分で調べる必要があります。"
+    },
+    "rev:kdenlive:win.alt": {
+      "h": "e4c5037343b6",
+      "t": "Kdenliveで開いた旅行動画。左上にクリップ、プレビューには雪のフィヨルド、タイムラインにはタイトル、映像、音楽が表示されている"
+    },
+    "rev:kdenlive:slides[0].alt": {
+      "h": "b1a9adefe3ee",
+      "t": "オーディオミキサーを開いた Kdenlive"
+    },
+    "rev:kdenlive:slides[1].alt": {
+      "h": "e4c5037343b6",
+      "t": "Kdenliveで開いた旅行動画。左上にクリップ、プレビューには雪のフィヨルド、タイムラインにはタイトル、映像、音楽が表示されている"
+    },
+    "rev:kdenlive:slides[2].alt": {
+      "h": "f0029c11d44a",
+      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
+    },
+    "rev:kdenlive:slides[3].alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 版 Kdenlive で、夕焼けのクリップと灯台のクリップを2つのビデオトラックに配置。再生ヘッドがタイムライン上を進むと、プレビュー内で灯台の光が回転して止まり、最初の位置に戻ります。"
+    },
+    "rev:kdenlive:method[0][0]": {
+      "h": "64da1e50a5d2",
+      "t": "Premiere Proは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
+    },
+    "rev:kdenlive:method[1][0]": {
+      "h": "9405a767481e",
+      "t": "Kdenliveの互換性評価では、ファイル変換ツール向けに公開されたPremiereのプロジェクトを3つ試しました。映像は自作の代替素材に差し替え、macOS 26.6.2上のKdenlive 26.12.0で開きました。いずれもファイルを開けないというメッセージが表示されました。"
+    },
+    "rev:kdenlive:method[2][0]": {
+      "h": "e600781f8d2b",
+      "t": "Kdenliveのプロジェクトと動画はどちらも正常に開きました。書き出した12本のタイムラインは評価には含めていません。"
+    },
+    "rev:kdenlive:method[3][0]": {
+      "h": "9e155673d478",
+      "t": "機能表の多くの項目は、Kdenlive 26.12のマニュアル、AdobeやFrame.ioのページを参照しており、それぞれ出典にリンクしています。Kdenliveで長時間の編集作業はしていません。Macで完成済みの短編映画を開き、個々のカットを移動し、カラーホイールやスコープ、字幕トラック、完成したタイムラインを確認しました。"
+    },
+    "rev:kdenlive:method[4][0]": {
+      "h": "d74847d1a176",
+      "t": "音声からの字幕作成、Object Mask、マルチカム、バックアップは自分たちでは試していません。公開されている動画クリップを使って20種類のタイムラインを考え、スクリプトで作成しました。"
+    },
+    "rev:kdenlive:method[5][0]": {
+      "h": "ffc882595843",
+      "t": "事前に決めた順番でPremiere Proからタイムラインを書き出し、最初の12本をテストしました。他の人からダウンロードしたプロジェクトではありません。"
+    },
+    "rev:kdenlive:method[6][0]": {
+      "h": "e5fc2f8bb788",
+      "t": "Kdenliveでは、タイムラインを開いた直後にPremiereの映像と比べました。9本はすでに見た目が違っていたため不合格とし、Premiereでは再度開きませんでした。"
+    },
+    "rev:kdenlive:method[7][0]": {
+      "h": "5c93409c7d4d",
+      "t": "残りのタイムラインでは、Mac上のKdenliveのウィンドウでカットを1か所動かし、タイムラインを書き出してPremiereで再度開きました。そこでほかの変化が見つかれば不合格としました。"
+    },
+    "rev:kdenlive:method[8][0]": {
+      "h": "559c5faba565",
+      "t": "ファイルの中だけで見つかる違いは評価に含めませんでした。映像の比較にはAIモデルを使いました。"
+    },
+    "rev:kdenlive:method[9][0]": {
+      "h": "45416d36fa54",
+      "t": "Kdenliveのファイルを3つPremiereに戻しました。Kdenliveのファイルに記録されたクリップの場所は、作成したMac上でも使えなかったため、Premiereでクリップを再指定する必要がありました。"
+    },
+    "rev:kdenlive:method[10][0]": {
+      "h": "43cc49d67e16",
+      "t": "この点は不合格にはしませんでした。Kdenlive 26.12.0で、12本のタイムラインを使ってOpenTimelineIOの読み込みと書き出しを試しました。"
+    },
+    "rev:kdenlive:method[11][0]": {
+      "h": "fc019e35e2da",
+      "t": "Premiereから書き出した12本のタイムラインは、Kdenliveで少し編集したあと、どれも元どおりには戻りませんでした。9本はKdenliveで開いた時点ですでに見た目が違っていました。"
+    },
+    "rev:kdenlive:method[12][0]": {
+      "h": "b3681112b94e",
+      "t": "5本ではタイトルがなくなり、3本では映像が小さくなってサイズや位置がずれ、1本ではフェードがなくなりました。残る3本はKdenliveでは正常に見え、ショット、タイミング、小さな編集変更も正しく戻りました。"
+    },
+    "rev:kdenlive:method[13][0]": {
+      "h": "8d6fb8a0e340",
+      "t": "ただしPremiereに戻すと、Premiere自身で作った元のバージョンよりショットが小さくなっていました。2本はすべてのショットが、もう1本は一部のショットが小さくなっていました。Premiereでクリップを再指定したことが原因かどうかも確認しました。"
+    },
+    "rev:kdenlive:method[14][0]": {
+      "h": "87e8c1a5d573",
+      "t": "原因ではありませんでした。最初からクリップが見つかっている状態なら、映像は同一でした。"
+    },
+    "rev:kdenlive:method[15][0]": {
+      "h": "142e631b9299",
+      "t": "OpenTimelineIOの例では、35秒の映像を1本使いました。Kdenlive 26.12からOpenTimelineIOとして保存し、FilmCraft 0.21.1のコマンドラインツール（ウィンドウなし）で開きました。トランジション3つがクロスフェードになり、Kdenliveは色調整をファイルに含めていませんでした。"
+    },
+    "rev:kdenlive:method[16][0]": {
+      "h": "ef02d567ba8d",
+      "t": "2026年12月に、M5 Pro搭載のMacBook Pro 1台でKdenlive 26.12.0とFinal Cut Pro 13.0.1の書き出し時間を測りました。それぞれ3回ずつ実施し、テスト用プロジェクトは事前に用意しました。これらのプロジェクトは速度測定専用です。アプリ間でファイルをどれだけ適切に受け渡せるかを示すものではありません。"
+    },
+    "rev:kdenlive:method[16][1]": {
+      "h": "1052a52cad97",
+      "t": "測定方法を見る"
+    },
+    "rev:kdenlive:method[16][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:kdenlive:method[17][0]": {
+      "h": "5f1abd423296",
+      "t": "5分の動画の書き出しに、Kdenliveでは99秒、Final Cut Proでは43秒かかりました。"
+    },
+    "rev:kdenlive:method[18][0]": {
+      "h": "6c803d4cdfe4",
+      "t": "Mac miniでの10分プロジェクトでは、タイムライン上の移動1回に0.5秒以上かかりました。"
+    },
+    "rev:kdenlive:method[19][0]": {
+      "h": "6c4dc1049c9c",
+      "t": "FCPXML 1.13のテストプロジェクトを、Open、OpenTimelineIOの読み込み、Add Clip、ドラッグ＆ドロップでKdenlive 26.12.0に読み込もうとしました。マニュアルでは、.kdenliveプロジェクトにはOpen、OpenTimelineIOには別の読み込み方法が案内されています。"
+    },
+    "rev:kdenlive:compat.heading": {
+      "h": "fe8f109548d9",
+      "t": "Premiere Pro や Final Cut Pro のプロジェクトを Kdenlive に持ち込めますか？"
+    },
+    "rev:kdenlive:compat.body": {
+      "h": "38513e7a781d",
+      "t": "**エクスポートしたタイムラインで進めるのは一部だけである。** Premiere Pro はタイムラインを OpenTimelineIO としてエクスポートでき Kdenlive はそれを開けるが、私たちのものはどれもその過程を生き残らなかった。"
+    },
+    "rev:kdenlive:compat.evidence": {
+      "h": "3b47e28dd47e",
+      "t": "Kdenlive でタイムラインを開いて保存する方法"
+    },
+    "rev:kdenlive:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "持ち込むもの"
+    },
+    "rev:kdenlive:compat.table.takeaway": {
+      "h": "927a64c2f418",
+      "t": "**Premiere からエクスポートした12本のタイムラインは、どれも無事に戻らなかった。** Kdenlive は私たちの Premiere プロジェクトも Final Cut Pro テストプロジェクトも開けなかった。"
+    },
+    "rev:kdenlive:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:kdenlive:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想される状態"
+    },
+    "rev:kdenlive:compat.table.row[0].c[0]": {
+      "h": "80620436df89",
+      "t": "Macでは非対応"
+    },
+    "rev:kdenlive:compat.table.row[0].c[1]": {
+      "h": "f7f0d38760a6",
+      "t": "私たちのものは開けなかった。編集を移動するにはエクスポートしたタイムラインが必要だが、12本のうち無事に戻ったものはなかった。"
+    },
+    "rev:kdenlive:compat.table.row[1].c[0]": {
+      "h": "d6dfb15a5464",
+      "t": "ライブラリの読み込みは記載なし"
+    },
+    "rev:kdenlive:compat.table.row[1].c[1]": {
+      "h": "c2c10c467367",
+      "t": "Final Cut Pro のライブラリを Kdenlive で直接開く方法は、マニュアルに見つかりませんでした。"
+    },
+    "rev:kdenlive:compat.table.row[2].c[0]": {
+      "h": "a76a252a7df6",
+      "t": "開けない"
+    },
+    "rev:kdenlive:compat.table.row[2].c[1]": {
+      "h": "3801e5fcac08",
+      "t": "私たちの FCPXML プロジェクトは開けなかった。持ち込むことができるのは元の素材か完成した動画である。"
+    },
+    "rev:kdenlive:compat.table.row[3].c[0]": {
+      "h": "13c94cdae329",
+      "t": "12本中、正しく戻ったものは0本"
+    },
+    "rev:kdenlive:compat.table.row[3].c[1]": {
+      "h": "0925a49a8f56",
+      "t": "9本は、**タイトルが欠けていたり、フェードが欠けていたり**、画像のサイズや位置が間違っていたりして開いた。残りの3本は、より小さいショットになって Premiere に戻った。"
+    },
+    "rev:kdenlive:compat.table.row[4].c[0]": {
+      "h": "ecb803ee6597",
+      "t": "タイトルとカラー調整が失われる"
+    },
+    "rev:kdenlive:compat.table.row[4].c[1]": {
+      "h": "28b125be5fb0",
+      "t": "私たちのものはクリップと音楽を保持したが、**タイトルは空で**、色調整は消えていた。3つのトランジションもクロスフェードに変わった。"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.heading": {
+      "h": "29a463a50421",
+      "t": "Kdenliveで字幕を自動作成できますか？"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[0].img[0].alt": {
+      "h": "29a861298471",
+      "t": "橋の上にいる2人の映像に字幕が重なって表示されています。Kdenliveのタイムライン上で字幕が選択され、右側にはテキストボックスが開いています"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[0]": {
+      "h": "513e24d88a31",
+      "t": "**はい。ただし、設定には根気が必要です。** Kdenlive では "
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[1]": {
+      "h": "2f78f21d9714",
+      "t": "動画を聞き取って字幕を作成"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[2]": {
+      "h": "91cdd6e03926",
+      "t": "できます。処理は自分のパソコン上で行われますが、こちらではこの機能を試していません。"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
+      "h": "bd99d039d245",
+      "t": "字幕を入力したり、受け取った字幕ファイルを開いたりすることもできます。"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[3].t[0]": {
+      "h": "5be33abb3ba2",
+      "t": "**映像に合わせて並んだ字幕を確認できます。** 字幕を選ぶと、タイムラインの横にテキストと表示タイミングが開き、すぐに修正できます。"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
+      "h": "eb059481030a",
+      "t": "**Macでは、セットアップを自分で調べる前提で考えてください。** Pythonと音声認識モデルが必要ですが、KdenliveのPython手順はWindowsとLinuxのみを対象としています。Premiere Proでも音声を文字起こしできますが、一部の単語は修正が必要になります。"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.heading": {
+      "h": "09ce4ac5e51f",
+      "t": "編集がうまくいかなかった場合、何を復旧できますか？"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
+      "h": "eef5cc9bb56e",
+      "t": "**Kdenlive は保存するたびにバックアップを作成します。** File > Open Backup File を使えば、過去1時間、1日、1週間のバージョンにアクセスできます。"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
+      "h": "421f209ff600",
+      "t": "7年間 Kdenlive でドキュメンタリーを作ってきた編集者もいれば、Premiere Pro より作業を失うことが少なかったと報告した編集者もいました。以前のバージョンでクラッシュしたと報告した人もいます。"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[2].t[0]": {
+      "h": "2025d389af2c",
+      "t": "クラッシュリカバリーは試していないため、最後に保存した時点からどれくらい作業を取り戻せるかは言えません。"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.heading": {
+      "h": "dab75bc0baf8",
+      "t": "色深度を損なわずに 10-bit フッテージをグレーディングできますか？"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[0].img[0].alt": {
+      "h": "7c1fc24982ce",
+      "t": "Kdenliveの「Color」レイアウトです。凍った滝の静止画の横に赤、緑、青のスコープとベクトルスコープがあり、右側に3つのカラーホイールが表示されています"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[1].t[0]": {
+      "h": "a9e2b8b5ec79",
+      "t": "**エフェクトやトランジションを追加すると、10-bit フッテージの余分な色深度を失うことがあります。** シャドウ、中間調、ハイライトは別々のホイールで変更でき、スコープが各調整の映像への影響を示します。"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[2].t[0]": {
+      "h": "633ceedbdb38",
+      "t": "明るい部分がすでに上限に達していれば、ショット全体を明るくすると淡い空が白飛びする可能性があるとわかります。"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[3].t[0]": {
+      "h": "e0a7236201f4",
+      "t": "スコープは2つのカットの色を合わせるのにも役立ちます。あらかじめ用意されたルックである LUT を読み込むこともできます。"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[0]": {
+      "h": "4e047e041711",
+      "t": "Kdenlive のエクスポートガイドによれば、完成した動画は "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[1]": {
+      "h": "b96dc6c96435",
+      "t": "保たれるのは"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.b[4].t[2]": {
+      "h": "810aac082e6c",
+      "t": "一部の安全と表示されたものを除き、エフェクトやトランジションを使わない場合だけです。有料の映像制作では大きな制約になります。"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:kdenlive:story:can-kdenlive-do-serious-color-work.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.heading": {
+      "h": "c8765538070b",
+      "t": "Kdenliveでグリーンスクリーンなしに人物を切り抜けますか？"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
+      "h": "49b5d982b09d",
+      "t": "**うん。Object Mask というツールを使う。** 人物をクリックするか、その周りにボックスを描くと、Kdenlive がクリップのその部分にマスクを作成する。試していない。"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
+      "h": "370694f2b441",
+      "t": "マスクを作成する前に、抜けた部分を追加したり不要な部分を除外したりできます。グリーンバックがある場合は、専用の別ツールもあります。"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
+      "h": "2e7d3f617878",
+      "t": "**難点はセットアップです。** 字幕機能と同様に、最初にPythonと追加のダウンロードが必要で、Mac向けのPython手順は用意されていません。"
+    },
+    "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
+      "h": "db464b947f86",
+      "t": "Premiere Proでは1フレーム上で人物の輪郭を取ることはできましたが、ショット全体を通してトラッキングする機能はまだ試していません。"
+    },
+    "rev:kdenlive:qa[0][0]": {
+      "h": "9b2f3f1b238b",
+      "t": "Kdenliveは本当に無料ですか？"
+    },
+    "rev:kdenlive:qa[0][1]": {
+      "h": "4c89dcd00795",
+      "t": "**はい。** オープンソースで、小規模なボランティア中心のチームが開発し、寄付で運営されています。\n\n有料版はありません。Premiere Pro は米国の年額プランで月 US$22.99、年間約 $276 です。"
+    },
+    "rev:kdenlive:qa[0][2]": {
+      "h": "4166e74dc350",
+      "t": "AdobeのPremiereの料金"
+    },
+    "rev:kdenlive:qa[1][0]": {
+      "h": "b3e8f42901a1",
+      "t": "KdenliveはMacで使えますか？"
+    },
+    "rev:kdenlive:qa[1][1]": {
+      "h": "269e0f1a3a76",
+      "t": "**macOS 14.4 以降で使えます。** Apple シリコン搭載 Mac 用と Intel Mac 用でダウンロードが分かれています。初回起動時に Mac から警告が表示されることがあります。対処方法は Kdenlive のマニュアルで確認できます。"
+    },
+    "rev:kdenlive:qa[1][2]": {
+      "h": "0881edbad773",
+      "t": "Kdenliveのダウンロード"
+    },
+    "rev:kdenlive:qa[2][0]": {
+      "h": "726ba798ec0b",
+      "t": "KdenliveでHDR動画を編集できますか？"
+    },
+    "rev:kdenlive:qa[2][1]": {
+      "h": "a91065ad35f6",
+      "t": "**その準備ができているとは言えない。** 多くのエフェクトとトランジションは10ビットカラーを失い、HDR はテストしていない。"
+    },
+    "rev:kdenlive:qa[2][2]": {
+      "h": "e59c9136fddd",
+      "t": "10-bit動画についてのマニュアルの説明"
+    },
+    "rev:kdenlive:qa[3][0]": {
+      "h": "eab7b5e1e011",
+      "t": "KdenliveはFinal Cut Proの代わりになりますか？"
+    },
+    "rev:kdenlive:qa[3][1]": {
+      "h": "6cf052e594ff",
+      "t": "**Mac を離れる場合や無料のものがほしい場合はそうである。** マグネティックタイムライン、内容を説明してショットを探す機能、縦動画の自動フレーミングが使えなくなる。\n\nカラーホイール、マルチカム編集、オブジェクトトラッキングは保持される。5分の動画は、私たちの Mac で Final Cut Pro の2倍以上エクスポートに時間がかかった。"
+    },
+    "rev:kdenlive:qa[3][2]": {
+      "h": "53f703dd9dd4",
+      "t": "Kdenliveでの編集方法"
+    },
+    "rev:kdenlive:qa[4][0]": {
+      "h": "38cf804fc4f4",
+      "t": "KdenliveはCapCutの代わりになりますか？"
+    },
+    "rev:kdenlive:qa[4][1]": {
+      "h": "171fb7240b10",
+      "t": "**パソコンで使うなら、細かく調整でき、習得に時間がかかってもよい場合に向いています。** 縦型動画用のレイアウトがあり、テキストを画面内に収めるためのガイドも使えます。\n\nスマートフォンアプリや、差し替えて使える動画テンプレートはありません。また、テキストから音声を作る方法も見つかりませんでした。"
+    },
+    "rev:kdenlive:qa[4][2]": {
+      "h": "602d315630cc",
+      "t": "Kdenliveでの縦型動画"
+    },
+    "rev:kdenlive:qa[5][0]": {
+      "h": "b7cac0a7c434",
+      "t": "他の人から受け取ったKdenliveのプロジェクトを開いても安全ですか？"
+    },
+    "rev:kdenlive:qa[5][1]": {
+      "h": "239c881c3a31",
+      "t": "**まずアップデートしてください。** バージョン 26.12 では、悪意のあるプロジェクトファイルによってファイルが破損したり、パソコン上でコードが実行されたりする可能性のあるセキュリティ上の問題が2件修正されました。\n\nアップデート後も、信頼できる人から受け取ったプロジェクトだけを開いてください。"
+    },
+    "rev:kdenlive:qa[5][2]": {
+      "h": "8760d711bd1d",
+      "t": "Kdenlive 26.12の新機能"
+    },
+    "rev:kdenlive:note:prproj": {
+      "h": "cb1b788ce081",
+      "t": "Macで試したPremiere Proのプロジェクト3件は、Kdenliveで開けませんでした。"
+    },
+    "rev:kdenlive:note:exchange": {
+      "h": "bc5d33127496",
+      "t": "Premiere からエクスポートした12本のタイムラインは、どれも Kdenlive での小さな編集を無事に耐えなかった。9本は Kdenlive が開いた時点で既に違って見え、残りの3本はより小さいショットになって Premiere に戻った。"
+    },
+    "rev:kdenlive:note:multicam": {
+      "h": "6b7469f433fa",
+      "t": "映像の再生中にカメラを切り替えられます。アングルの切り替えは試していません。"
+    },
+    "rev:kdenlive:note:nest": {
+      "h": "c5955c54c435",
+      "t": "Kdenlive では、1つのシーケンスを別のシーケンス内のクリップとして使えます。"
+    },
+    "rev:kdenlive:note:captions": {
+      "h": "e94373e91924",
+      "t": "Premiere Pro では音声を文字起こしできましたが、いくつか修正が必要でした。Kdenlive では事前に Python と音声モデルが必要で、Python の設定手順は Windows と Linux 向けのみです。"
+    },
+    "rev:kdenlive:note:steady": {
+      "h": "6b47343cc7f6",
+      "t": "Kdenlive には手ブレ補正コマンドがあります。手ブレした映像では試していません。"
+    },
+    "rev:kdenlive:note:cutout": {
+      "h": "dcc0ddda7443",
+      "t": "Premiere Pro では、1フレーム上の人物の輪郭を表示できました。トラッキングは試していません。Kdenlive の Object Mask には Python と別途ダウンロードが必要です。"
+    },
+    "rev:kdenlive:note:mixer": {
+      "h": "194c5cdc06db",
+      "t": "Kdenliveにはトラックミキサーがありますが、フェーダーの動きを記録する方法は見つかりませんでした。"
+    },
+    "rev:kdenlive:note:srt": {
+      "h": "4460aeeef341",
+      "t": "Premiere ProではSRTファイルを読み込み、書き出しました。Kdenliveでは、動画自体に含まれる字幕をタイムライン上で確認しました。"
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "Premiere Proは米国で年間プランを選ぶと月額$22.99で、毎月請求されます。2026年12月に確認。"
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "2027年版 Premiere Proのおすすめ無料代替ソフト"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "Premiere Proで開いた北極圏のノルウェーを旅する動画"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "凍った滝の横にカラー調整ツールを表示したPremiere Pro"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "『Tears of Steel』のシーンに字幕を表示したPremiere Pro"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "オーディオミキサーを開いたPremiere Pro"
+    },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "別の視点"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "Linuxで本格的な編集をする"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "画質を保ったまま長時間の録画をトリミングする"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "タイトルと被写体の両方がスマートフォンの画面に収まりますか？"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "91355b06c92b",
+      "t": "**縦向きのフレームに横長の映像を合わせると、幅の約3分の2が切り取られます。** FilmCraft の「Vertical」ワークスペースで、タイトルが収まっているか確認できます。開発元は自動リフレーミングを概算と説明しているため、映像全体を通して被写体が表示されているか確認してください。"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "FilmCraftで3行のタイトルを重ねた、縦長のオーロラ動画"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "欧州宇宙機関"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "gr:reviews/kdenlive:Kdenlive:Performance.s": {
+      "h": "1bcd84994b19",
+      "t": "Kdenliveの速度は、[CapCutとの比較](/apps/alternatives/capcut/#performance)で評価しました。"
+    },
+    "gr:reviews/kdenlive:Kdenlive:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評価"
+    },
+    "rev:kdenlive:slides[2].clip.alt": {
+      "h": "f0029c11d44a",
+      "t": "架空のフェリークリップにタイミングを合わせた字幕を配置したKdenliveのタイムライン。"
+    },
+    "hl:kdenlive[0].text": {
+      "h": "c94c2a300795",
+      "t": "Linux版のKdenliveはおおむね良好ですが、ごく基本的なエフェクトを追加しただけでも、スクラブ時やプレビューウィンドウでの通常再生時に紙芝居のようになります。"
+    },
+    "hl:kdenlive[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:kdenlive[1].text": {
+      "h": "4e49b9941177",
+      "t": "Kdenliveを7年間使っていますがこれ以上ないほど満足しています。毎年数本のドキュメンタリーを制作していますが、改善され続けています。"
+    },
+    "hl:kdenlive[1].source": {
+      "h": "b285d44b8bbf",
+      "t": "Linux app store, January 2026"
+    },
+    "hl:kdenlive[2].text": {
+      "h": "3743298fb2d2",
+      "t": "iMovieのような基本的なエディタよりはるかに高機能でありながら、圧倒されるような学習コストはありません"
+    },
+    "hl:kdenlive[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "rev:kdenlive:slides[0].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[0].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:kdenlive:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:kdenlive:slides[3].clip.alt": {
+      "h": "ec97d2b47e80",
+      "t": "Mac 版 Kdenlive で、夕焼けのクリップと灯台のクリップを2つのビデオトラックに配置。再生ヘッドがタイムライン上を進むと、プレビュー内で灯台の光が回転して止まり、最初の位置に戻ります。"
+    },
+    "rev:kdenlive:method[20][0]": {
+      "h": "385c0fcd048d",
+      "t": "クラッシュの報告は公開投稿やレビューから集めました。こちらでは再現していません。"
+    },
+    "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.clip.alt": {
+      "h": "aa3f26cf1702",
+      "t": "ビデオトラック V1 に並んだデモクリップ3本の Kdenlive で、中央のクリップを削除するとタイムラインに空白が残り、Undo を押すとクリップが復元されタイムラインの先頭に戻ります"
+    }
+  }
+}

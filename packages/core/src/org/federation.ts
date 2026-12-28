@@ -5,7 +5,10 @@ import type { H3Event } from "h3";
 
 import { signA2AToken, canonicalA2AAudience } from "../a2a/index.js";
 import { getDbExec, getEnclosingTransactionDbExec } from "../db/client.js";
-import { withDatabaseErrorProvenance } from "../db/errors.js";
+import {
+  isTransientDatabaseError,
+  withDatabaseErrorProvenance,
+} from "../db/errors.js";
 import { evaluateFeatureFlagStrict } from "../feature-flags/store.js";
 import { iconValueSchema, type IconValue } from "../icons/index.js";
 import { readDeployCredentialEnv } from "../server/credential-provider.js";
@@ -20,6 +23,7 @@ import {
   CROSS_APP_ORG_FEDERATION_FLAG,
   CROSS_APP_ORG_FEDERATION_SCOPE,
 } from "./feature-flags.js";
+import { recordMembershipLookupOutage } from "./membership.js";
 import { invalidateMemberOrgCaches } from "./request-org-cache.js";
 import type { OrgRole } from "./types.js";
 import { parseOrganizationIconJson } from "./visual-identity.js";
@@ -193,7 +197,7 @@ function validateIdentity(input: FederatedOrganizationIdentity): void {
   }
 }
 
-type FederationRolloutState = "enabled" | "disabled" | "unavailable";
+type FederationRolloutState = "enabled" | "disabled";
 
 async function federationRolloutState(
   email: string,
@@ -209,8 +213,12 @@ async function federationRolloutState(
       ? "enabled"
       : "disabled";
   } catch (error) {
-    void error;
-    return "unavailable";
+    const failure = new Error(
+      "Cross-app organization federation rollout is unavailable.",
+    );
+    if (isTransientDatabaseError(error, { source: "database" }))
+      recordMembershipLookupOutage(failure);
+    throw failure;
   }
 }
 
@@ -264,6 +272,10 @@ async function sendFederationAssertion(
       ...(serializedBody ? { body: serializedBody } : {}),
       redirect: "error",
       signal: AbortSignal.timeout(5_000),
+    }).catch((error: unknown) => {
+      if (extraClaims.federation_operation === "check-member")
+        recordMembershipLookupOutage(error);
+      throw error;
     }),
   };
 }
@@ -319,9 +331,7 @@ async function sendFederatedMemberOperation(
   const rollout = await federationRolloutState(input.actorEmail, input.orgId);
   if (rollout !== "enabled") {
     throw new Error(
-      rollout === "unavailable"
-        ? "Cross-app organization federation rollout is unavailable."
-        : "Cross-app organization federation is disabled for this organization.",
+      "Cross-app organization federation is disabled for this organization.",
     );
   }
 
@@ -555,11 +565,6 @@ export async function validateFederatedOrganizationMembership(
   if (rollout === "disabled") {
     return { active: true, role: localRole };
   }
-  if (rollout === "unavailable") {
-    throw new Error(
-      "Cross-app organization federation rollout is unavailable.",
-    );
-  }
   if (!event) {
     throw new Error(
       "Federated membership validation requires a request origin.",
@@ -606,14 +611,32 @@ export async function validateFederatedOrganizationMembership(
   );
   if (!sent) throw new Error("Identity authority is not configured.");
   if (!sent.response.ok) {
-    throw new Error(
+    const error = new Error(
       `Identity authority membership check failed (${sent.response.status}).`,
     );
+    if (
+      sent.response.status >= 500 ||
+      sent.response.status === 408 ||
+      sent.response.status === 429
+    )
+      recordMembershipLookupOutage(error);
+    throw error;
   }
-  const body = (await sent.response.json().catch((error) => {
-    void error;
-    return null;
-  })) as Record<string, unknown> | null;
+  let body: Record<string, unknown> | null;
+  try {
+    body = await sent.response.json();
+  } catch (error) {
+    // Fetch can fail after the headers arrive, while consuming the stream.
+    if (
+      error instanceof TypeError ||
+      (error instanceof Error &&
+        (error.name === "TimeoutError" || error.name === "AbortError"))
+    ) {
+      recordMembershipLookupOutage(error);
+      throw error;
+    }
+    throw new Error("Identity authority returned an invalid membership check.");
+  }
   if (
     body?.orgId !== identityId ||
     String(body.memberEmail ?? "")
@@ -686,11 +709,6 @@ export async function syncOrganizationToIdentityHub(
   input: FederatedOrganizationSyncInput,
 ): Promise<boolean> {
   const rollout = await federationRolloutState(input.email, input.id);
-  if (rollout === "unavailable") {
-    throw new Error(
-      "Cross-app organization federation rollout is unavailable.",
-    );
-  }
   if (rollout === "disabled") return false;
   validateOrganizationFields(input);
 
@@ -798,11 +816,6 @@ export async function provisionFederatedOrganization(
   } = {},
 ): Promise<FederatedOrganizationProvisionResult> {
   const rollout = await federationRolloutState(identity.email, identity.id);
-  if (rollout === "unavailable") {
-    throw new Error(
-      "Cross-app organization federation rollout is unavailable.",
-    );
-  }
   if (rollout === "disabled") return "disabled";
   validateIdentity(identity);
 

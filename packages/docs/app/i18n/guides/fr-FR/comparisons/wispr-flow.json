@@ -1,0 +1,589 @@
+{
+  "locale": "fr-FR",
+  "units": {
+    "alt:wispr-flow:lead": {
+      "h": "d141de57b6a9",
+      "t": "Vous pensez à quitter Wispr Flow : préférez-vous garder une dictée cloud payée au mois, ou **faire fonctionner la dictée gratuitement sur votre propre ordinateur** ? Hex, Handy et OpenWhispr font ce compromis de trois façons différentes."
+    },
+    "alt:wispr-flow:overview": {
+      "h": "0a70646269ad",
+      "t": "Wispr Flow transcrit dans le cloud et met en forme vos paroles en fonction de l’application active. Sa formule gratuite comporte une limite hebdomadaire d’utilisation, et l’entraînement des modèles y est activé par défaut.\n\nHex, Handy et OpenWhispr sont gratuits et open source, et chacun transcrit sur votre propre ordinateur. Hex ajoute des étapes de nettoyage et une liste de vocabulaire que vous choisissez. Handy reste simple et fonctionne entièrement hors ligne. OpenWhispr ajoute un nettoyage par IA et un assistant, avec des modèles locaux ou un fournisseur cloud que vous connectez vous-même."
+    },
+    "alt:wispr-flow:orig.intro": {
+      "h": "8d38f2c60045",
+      "t": "Wispr Flow est une application de dictée hébergée qui **place le texte nettoyé là où se trouve votre curseur**."
+    },
+    "alt:wispr-flow:orig.rev.intro": {
+      "h": "54120ec03113",
+      "t": "**Wispr Flow reste l'option soignée et disponible partout, si vous acceptez le cloud.** Il met en forme avec l'application qui entoure votre texte, sur Mac, Windows, iPhone et Android. Ses créateurs affirment que la transcription se fait toujours dans le cloud, et que l'entraînement des modèles est activé par défaut sur Free et Pro."
+    },
+    "alt:wispr-flow:orig.rev.good[0]": {
+      "h": "b86e81a38398",
+      "t": "**Il dicte dans n'importe quelle application.** Wispr Flow annonce une dictée dans n'importe quelle application sur sa page de tarifs, avec une mise en forme qui tient compte du nom de l'application et de la zone de texte environnante."
+    },
+    "alt:wispr-flow:orig.rev.good[1]": {
+      "h": "2fde94e317c9",
+      "t": "**Il fonctionne aussi sur votre téléphone.** Wispr Flow propose des applications Mac, Windows, iPhone et Android, ce qu'aucune des trois applications gratuites ici n'a."
+    },
+    "alt:wispr-flow:orig.rev.bad[0]": {
+      "h": "4062c09cd1d4",
+      "t": "**La transcription se fait toujours dans le cloud.** La propre page de contrôles de données de Wispr l'indique, donc il n'y a pas de dictée hors ligne dans Wispr Flow."
+    },
+    "alt:wispr-flow:orig.rev.bad[1]": {
+      "h": "b69b1bcdf175",
+      "t": "**L'entraînement des modèles est activé par défaut sur Free et Pro.** Le centre d'aide de Wispr indique que le choix est activé sauf si vous le désactivez dans Settings > Data and Privacy, ou choisissez Don't use my data for training lors de l'inscription."
+    },
+    "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "38ebd288a398",
+      "t": "**La formule gratuite s'épuise.** Free inclut un quota hebdomadaire de dictée. Pro coûte $15 par mois, ou $12 par mois facturé annuellement."
+    },
+    "alt:wispr-flow:orig.rev.q[0].text": {
+      "h": "48b75e55df3d",
+      "t": "Wispr Flow porte la dictée à un niveau étonnant de qualité"
+    },
+    "alt:wispr-flow:orig.rev.q[0].source": {
+      "h": "e7b2676ccd6f",
+      "t": "Hacker News, August 2025"
+    },
+    "alt:wispr-flow:orig.rev.q[1].text": {
+      "h": "9a1d3f83b703",
+      "t": "il y a une nette régression : le Word Error Rate est passé de 9.0% à 11.2% (plus bas, c'est mieux)"
+    },
+    "alt:wispr-flow:orig.rev.q[1].source": {
+      "h": "65fb754378fe",
+      "t": "Hacker News, June 2026"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].q": {
+      "h": "335c8cae951c",
+      "t": "Wispr Flow est-il gratuit ?"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].a": {
+      "h": "698eff77408b",
+      "t": "**Partiellement.** Free inclut un quota hebdomadaire de dictée. Pro coûte $15 par mois, ou $12 par mois facturé annuellement, pour une dictée illimitée."
+    },
+    "alt:wispr-flow:orig.rev.qa[0].sources[0]": {
+      "h": "4f3971a8c233",
+      "t": "Tarifs de Wispr Flow"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].q": {
+      "h": "00ee7d7f1f69",
+      "t": "Wispr Flow fonctionne-t-il hors ligne ?"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].a": {
+      "h": "5798756c72d7",
+      "t": "**Non.** Wispr affirme que la transcription se produit toujours dans le cloud, que vous autorisiez ou non l'utilisation de vos données pour améliorer ses modèles."
+    },
+    "alt:wispr-flow:orig.rev.qa[1].sources[0]": {
+      "h": "0a84a89b8f82",
+      "t": "Contrôles de données de Wispr Flow"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].q": {
+      "h": "7baff2a4d07d",
+      "t": "Wispr Flow est-il open source ?"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].a": {
+      "h": "24b5904b487b",
+      "t": "**Non.** C'est un produit hébergé de Wispr. Hex, Handy et OpenWhispr ci-dessous sont sous licence MIT sur GitHub."
+    },
+    "alt:wispr-flow:orig.rev.qa[2].sources[0]": {
+      "h": "4f3971a8c233",
+      "t": "Tarifs de Wispr Flow"
+    },
+    "alt:wispr-flow:app:hex.intro": {
+      "h": "55d8387a3bd4",
+      "t": "Hex est une dictée gratuite et open source qui **transcrit sur votre appareil et colle là où vous êtes**."
+    },
+    "alt:wispr-flow:app:hex.slides[0].alt": {
+      "h": "ccb4cd3c0031",
+      "t": "Un document vierge contenant le passage dicté par Hex sous Linux, avec PRIAR mal entendu et les paroles prononcées New paragraph tapées comme du texte."
+    },
+    "alt:wispr-flow:app:hex.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "Le même passage dicté dans un brouillon de message non envoyé adressé à Priya Nair."
+    },
+    "alt:wispr-flow:app:hex.slides[2].alt": {
+      "h": "f82c395edd7a",
+      "t": "Les réglages de Hex sous Linux après le test de dictée."
+    },
+    "alt:wispr-flow:app:hex.slides[3].alt": {
+      "h": "609d9db18703",
+      "t": "Les choix de modèles vocaux de Hex sous Linux, avec Parakeet Unified English sélectionné."
+    },
+    "alt:wispr-flow:app:hex.slides[4].alt": {
+      "h": "3b9a875784fb",
+      "t": "Un document vierge avec la pastille noire de forme d'onde flottante de Hex en haut, enregistré pendant une dictée sous Linux."
+    },
+    "alt:wispr-flow:app:hex.rev.intro": {
+      "h": "2ecd6c6a7ce1",
+      "t": "**Hex a supprimé nos mots de remplissage en dictant sous Linux, mais il a mal orthographié le nom à chaque fois.** Avec une parole synthétique via un microphone virtuel, Hex a collé au curseur dans un document vierge et un brouillon de message non envoyé, a transcrit la correction prononcée mot pour mot au lieu de l'appliquer, et a conservé la facture de $1,240, et a fait passer un passage de 26 secondes en entier. Son nettoyage est activé par défaut, et la sortie peut aussi passer par des étapes que vous choisissez."
+    },
+    "alt:wispr-flow:app:hex.rev.good[0]": {
+      "h": "23badfe4c4b3",
+      "t": "**Il a collé à votre curseur dans les deux cibles.** Lors de notre test Linux, le texte est arrivé dans un document vierge et un brouillon de message non envoyé, en un seul collage lorsque vous relâchez le raccourci, et votre presse-papiers a conservé son contenu précédent ensuite."
+    },
+    "alt:wispr-flow:app:hex.rev.good[1]": {
+      "h": "49236500dcdf",
+      "t": "**Il a supprimé les mots de remplissage.** « Um » et « you know » n'ont pas atteint le document, la correction prononcée a été transcrite mot pour mot, pas appliquée, et « one thousand two hundred forty dollars » est devenu $1,240."
+    },
+    "alt:wispr-flow:app:hex.rev.good[2]": {
+      "h": "11be9a401163",
+      "t": "**Le hors ligne a tenu, et le re-collage fonctionne.** Réseau coupé, le même passage est sorti mot pour mot identique sous Linux. Ctrl+Alt+V a recollé la dernière dictée, une copie par appui."
+    },
+    "alt:wispr-flow:app:hex.rev.bad[0]": {
+      "h": "abf539864bd0",
+      "t": "**Il a mal orthographié le nom à chaque fois.** Notre voix synthétique prononce Priya comme pree-ya, et Hex a écrit des variantes de « Prior » à chaque essai. Ajouter Priya Nair à sa liste de vocabulaire n'a pas changé le résultat du retest. Certains mots ont aussi reçu d'étranges majuscules."
+    },
+    "alt:wispr-flow:app:hex.rev.bad[1]": {
+      "h": "b9ca752bfcb3",
+      "t": "**Un nouveau paragraphe prononcé reste des mots.** « New paragraph » a été tapé au lieu de commencer un nouveau paragraphe."
+    },
+    "alt:wispr-flow:app:hex.rev.bad[2]": {
+      "h": "a7c8e4f0db64",
+      "t": "**Sur notre Mac, Hex a automatiquement téléchargé environ 733 MB de fichiers de modèle vocal la première fois que nous l'avons ouvert.**"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[3]": {
+      "h": "d9cbac461c9b",
+      "t": "**Il n'y a pas d'application téléphonique, et Linux se dit beta.** Hex est pour Mac, Windows et le bureau Linux, et sa ligne de commande appelle la version Linux « Linux beta »."
+    },
+    "alt:wispr-flow:app:hex.rev.q[0].text": {
+      "h": "4bcb2beb1653",
+      "t": "Je suis pratiquement passé entièrement de la frappe à la dictée"
+    },
+    "alt:wispr-flow:app:hex.rev.q[0].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, December 2026"
+    },
+    "alt:wispr-flow:app:hex.rev.clip.alt": {
+      "h": "69c06cbced29",
+      "t": "Hex dictant le passage de test dans un document vierge sous Linux."
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].q": {
+      "h": "3a69927f868c",
+      "t": "Hex est-il gratuit ?"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].a": {
+      "h": "1b9444cceaa6",
+      "t": "**Oui.** Hex 3.9.1 (19 décembre 2026) est sous licence MIT sur GitHub, avec environ 12,000 étoiles lorsque nous avons vérifié le 26 décembre 2026."
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].sources[0]": {
+      "h": "426df2a93f3e",
+      "t": "Hex sur GitHub"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].q": {
+      "h": "f8eb10e3d829",
+      "t": "Hex fonctionne-t-il hors ligne ?"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].a": {
+      "h": "cd4ac928de7c",
+      "t": "**Oui, après le premier lancement.** Son créateur affirme qu'il télécharge un modèle vocal au premier lancement et transcrit ensuite sur votre machine. Par ailleurs, sur un Mac loué le 26 décembre 2026, l'outil en ligne de commande de Hex 3.9.1 a transcrit un enregistrement inventé hors ligne et a conservé Tuesday at 10, le budget du vendredi de Maya, April 15 et le total de $500, avec les nombres et les dates remises en forme. Nous n'avons pas testé sa fenêtre Mac. Lors de tests de fichiers avec nos passages inventés sur le même Mac, Hex a conservé Priya, Thursday, $1,240 et l'impression des 36 views, mais une instruction prononcée de nouveau paragraphe est restée du texte avec virgule et les mots de remplissage sont restés dans le deuxième passage. Sous Linux avec une parole synthétique via un microphone virtuel, le même passage est sorti mot pour mot identique avec le réseau coupé."
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].sources[0]": {
+      "h": "426df2a93f3e",
+      "t": "Hex sur GitHub"
+    },
+    "alt:wispr-flow:app:handy.intro": {
+      "h": "4e43a9e2889f",
+      "t": "Handy est une application gratuite et open source de parole en texte qui **fonctionne entièrement hors ligne**."
+    },
+    "alt:wispr-flow:app:handy.slides[0].alt": {
+      "h": "4fe3ed2e0161",
+      "t": "Un document vierge contenant le passage dicté par Handy sous Linux, avec Prior mal entendu, 430 sans deux-points, et aucun point final."
+    },
+    "alt:wispr-flow:app:handy.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "Le même passage dicté dans un brouillon de message non envoyé adressé à Priya Nair."
+    },
+    "alt:wispr-flow:app:handy.slides[2].alt": {
+      "h": "39554351718c",
+      "t": "Les réglages de Handy sous Linux après le test de dictée."
+    },
+    "alt:wispr-flow:app:handy.slides[3].alt": {
+      "h": "6e9fe96bdc4d",
+      "t": "Les choix de modèles vocaux de Handy sous Linux."
+    },
+    "alt:wispr-flow:app:handy.rev.intro": {
+      "h": "4e77d513b5ba",
+      "t": "**Handy est le choix simple et hors ligne.** Appuyez sur un raccourci, parlez, et Handy colle la transcription dans votre champ de texte. Son créateur affirme que rien n'est envoyé au cloud."
+    },
+    "alt:wispr-flow:app:handy.rev.good[0]": {
+      "h": "c45891cb21d0",
+      "t": "**Il a collé à votre curseur hors ligne.** Lors de notre test Linux, Handy a livré le texte dans un document vierge et un brouillon non envoyé, et a fonctionné de la même façon avec le réseau coupé. Son créateur décrit une transcription simple, centrée sur la confidentialité, sur votre propre ordinateur, sous Windows, Mac et Linux."
+    },
+    "alt:wispr-flow:app:handy.rev.good[1]": {
+      "h": "1d4d069301a7",
+      "t": "**Vous choisissez le modèle vocal, et il demande d'abord.** Handy propose des modèles Whisper et Parakeet, avec accélération GPU lorsque disponible. Le premier lancement demande avant de télécharger un modèle."
+    },
+    "alt:wispr-flow:app:handy.rev.bad[0]": {
+      "h": "e62ed1962bef",
+      "t": "**Sa ponctuation a varié et les noms sont sortis mal orthographiés.** Le même enregistrement a reçu une ponctuation différente entre les essais, les points finals manquaient à chaque fois, et ajouter Priya Nair à ses mots personnalisés n'a pas corrigé le nom."
+    },
+    "alt:wispr-flow:app:handy.rev.bad[1]": {
+      "h": "c24a0f2c89b7",
+      "t": "**« You know » est resté.** Handy a supprimé « um » lors de notre test, mais « you know » est resté et une instruction prononcée de nouveau paragraphe a été tapée comme des mots."
+    },
+    "alt:wispr-flow:app:handy.rev.bad[2]": {
+      "h": "049691b97018",
+      "t": "**Il n'y a pas d'application téléphonique.** Handy est une application de bureau pour Windows, Mac et Linux. Nous n'avons trouvé aucun raccourci pour recoller la dernière dictée dans Handy 0.10.3 sous Linux ; son historique conserve les cinq dernières dictées avec des boutons de copie."
+    },
+    "alt:wispr-flow:app:handy.rev.q[0].text": {
+      "h": "f416652bf47c",
+      "t": "Je l'utilise chaque jour pour piloter Claude et il me convient vraiment très bien (bien mieux que le mode dictée de macOS)"
+    },
+    "alt:wispr-flow:app:handy.rev.q[0].source": {
+      "h": "238336720149",
+      "t": "Hacker News, March 2026"
+    },
+    "alt:wispr-flow:app:handy.rev.q[1].text": {
+      "h": "5aca14ea689b",
+      "t": "il n'était pas précis pour mon accent, il manquait beaucoup de mots"
+    },
+    "alt:wispr-flow:app:handy.rev.q[1].source": {
+      "h": "a869b47dec05",
+      "t": "Hacker News, October 2026"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].q": {
+      "h": "4a5a86950d6d",
+      "t": "Handy est-il gratuit ?"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].a": {
+      "h": "fb33acdaf616",
+      "t": "**Oui.** Handy 0.10.3 (7 décembre 2026) est sous licence MIT sur GitHub, avec environ 44,000 étoiles lorsque nous avons vérifié le 26 décembre 2026."
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].sources[0]": {
+      "h": "19563184253d",
+      "t": "Handy sur GitHub"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].q": {
+      "h": "8e66febf4d08",
+      "t": "Handy fonctionne-t-il hors ligne ?"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].a": {
+      "h": "269aac5862d9",
+      "t": "**Oui.** Son créateur affirme que Handy fonctionne entièrement hors ligne, sans envoyer d'informations au cloud. Sur un Mac loué le 26 décembre 2026, l'outil en ligne de commande de Handy a transcrit un enregistrement inventé hors ligne avec Whisper Small et a renvoyé les mêmes mots que Hex sur le même script, avec les nombres et les dates remises en forme. Sous Linux avec une parole synthétique via un microphone virtuel, Handy a collé au curseur dans un document vierge et un brouillon non envoyé et a fonctionné de la même façon hors ligne. Sa ponctuation a varié entre les essais et le nom est sorti mal orthographié à chaque essai. Nous ne l'avons pas testé avec un vrai microphone."
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].sources[0]": {
+      "h": "19563184253d",
+      "t": "Handy sur GitHub"
+    },
+    "alt:wispr-flow:app:openwhispr.intro": {
+      "h": "76008918a6d9",
+      "t": "OpenWhispr est une dictée gratuite et open source avec **des modèles locaux, ou un fournisseur cloud que vous connectez**."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[0].alt": {
+      "h": "959d464af392",
+      "t": "Un document vierge contenant le passage dicté par OpenWhispr sous Linux, orthographié harbour, avec is$1,240 sans son espace."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "Le même passage dicté dans un brouillon de message non envoyé adressé à Priya Nair."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[2].alt": {
+      "h": "a87ecfb2f2e5",
+      "t": "Les réglages d'OpenWhispr sous Linux après le test de dictée."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[3].alt": {
+      "h": "95cbbffecffb",
+      "t": "Le choix d'OpenWhispr entre dictée cloud et transcription sur l'appareil pendant la configuration."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[4].alt": {
+      "h": "7cd1928ea9cb",
+      "t": "Les réglages de confidentialité d'OpenWhispr, avec des choix de partage de données désactivés par défaut."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[5].alt": {
+      "h": "bac6bc832356",
+      "t": "Un document vierge avec la boîte de transcription en direct d'OpenWhispr en bas à droite affichant High Prior, pendant une dictée sous Linux."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.intro": {
+      "h": "9677e1cad448",
+      "t": "**OpenWhispr est le choix riche en fonctions.** Son créateur cite des modèles vocaux locaux dont l'audio ne quitte jamais votre appareil, un traitement cloud facultatif avec votre propre clé API, un nettoyage par IA, et un assistant vocal qui modifie le texte surligné sur place."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.good[0]": {
+      "h": "10c0a2d73dc4",
+      "t": "**Vous choisissez où tourne la transcription.** Des modèles locaux comme Parakeet et Whisper gardent l'audio sur votre appareil. Lors de notre test Linux sur sa voie sur l'appareil, OpenWhispr a collé au curseur dans les deux cibles et a fonctionné de la même façon hors ligne. Le traitement cloud est facultatif, via un fournisseur que vous connectez."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.good[1]": {
+      "h": "2d3b720c652c",
+      "t": "**Il nettoie et traduit, lorsque vous activez le nettoyage.** OpenWhispr documente une passe de nettoyage, un dictionnaire personnalisé, et un raccourci qui dicte dans une langue et colle dans une autre. Le nettoyage est désactivé par défaut ; nous avons testé avec lui désactivé."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[0]": {
+      "h": "569393a07052",
+      "t": "**Le modèle par défaut ne peut pas utiliser son dictionnaire.** Les créateurs d'OpenWhispr affirment que Ribbon 1 ne peut pas utiliser votre dictionnaire pour la dictée, donc les mots ajoutés n'ont pas changé notre résultat. Le nom Priya est sorti mal orthographié à chaque essai."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[1]": {
+      "h": "2aa23a856344",
+      "t": "**Les mots de remplissage restent sauf si vous activez le nettoyage.** Lors de notre test, « um » et « you know » sont restés, une phrase s'est coupée au mauvais endroit, et l'espace avant $1,240 manquait."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
+      "h": "836ce706abf2",
+      "t": "**Le mode cloud exige un compte, et il n'y a pas d'application téléphonique.** Le traitement cloud ne se fait qu'avec un fournisseur que vous connectez, et le créateur d'OpenWhispr présente l'API cloud personnelle et les fonctions MCP comme payantes. Il n'y a pas d'applications téléphoniques ; OpenWhispr est pour Mac, Windows et Linux."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
+      "h": "9d6b7df65988",
+      "t": "J'ai dicté pendant plus d'une minute puis j'ai appris que rien n'avait été capté, donc j'ai dû tout redire."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.q[0].source": {
+      "h": "de93c38a3d7e",
+      "t": "Issue GitHub, December 2026"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.clip.alt": {
+      "h": "192ad9388208",
+      "t": "OpenWhispr dictant le passage de test dans un document vierge sous Linux."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].q": {
+      "h": "b143695257a0",
+      "t": "OpenWhispr est-il gratuit ?"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].a": {
+      "h": "7aaa94777af2",
+      "t": "**Oui pour l'application open source.** OpenWhispr 1.12.8 (24 décembre 2026) est sous licence MIT sur GitHub, avec environ 14,000 étoiles lorsque nous avons vérifié le 26 décembre 2026. Les fournisseurs cloud facturent leurs propres minutes."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].sources[0]": {
+      "h": "504474788075",
+      "t": "OpenWhispr sur GitHub"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].q": {
+      "h": "49b8e3b465d0",
+      "t": "OpenWhispr fonctionne-t-il hors ligne ?"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].a": {
+      "h": "471e116840cd",
+      "t": "**Oui, avec des modèles locaux.** Son créateur affirme que la transcription locale signifie que votre audio ne quitte jamais votre appareil. Le traitement cloud est un choix séparé et facultatif. Sous Linux avec une parole synthétique via un microphone virtuel, sa voie sur l'appareil a collé au curseur dans les deux cibles et est sortie mot pour mot identique avec le réseau coupé. Sa voie cloud exige un compte et n'a pas été testée."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].sources[0]": {
+      "h": "504474788075",
+      "t": "OpenWhispr sur GitHub"
+    },
+    "alt:wispr-flow:out:hex.action": {
+      "h": "1718a97af0ce",
+      "t": "Visiter Hex"
+    },
+    "alt:wispr-flow:out:handy.action": {
+      "h": "201ce0193461",
+      "t": "Visiter Handy"
+    },
+    "alt:wispr-flow:out:openwhispr.action": {
+      "h": "9aaa2526b80a",
+      "t": "Visiter OpenWhispr"
+    },
+    "orig:wispr-flow:plans": {
+      "h": "e21bf37bbd8d",
+      "t": "Wispr Flow est gratuit avec un quota hebdomadaire de dictée. Pro coûte $15 par mois, ou $12 par mois facturé annuellement. Vérifié en December 2026 sur wisprflow.ai/pricing."
+    },
+    "orig:wispr-flow:guideLink": {
+      "h": "0d54fb456600",
+      "t": "Voir les alternatives à Wispr Flow"
+    },
+    "orig:wispr-flow:ifLink": {
+      "h": "d482506fa4ef",
+      "t": "Voir Wispr Flow sur son site"
+    },
+    "orig:wispr-flow:ch[0].fit": {
+      "h": "b57a06d90ecb",
+      "t": "vous convient si vous voulez une dictée hors ligne qui se colle à votre curseur avec les mots de remplissage supprimés ; elle peut écorcher des noms, même ceux que vous avez ajoutés à son vocabulaire"
+    },
+    "orig:wispr-flow:ch[0].free": {
+      "h": "a18d22d76d2b",
+      "t": "Gratuit et open source (MIT). Hex télécharge automatiquement les modèles vocaux à la première ouverture."
+    },
+    "orig:wispr-flow:ch[0].src": {
+      "h": "426df2a93f3e",
+      "t": "Hex sur GitHub"
+    },
+    "orig:wispr-flow:ch[1].fit": {
+      "h": "58823c3ba642",
+      "t": "vous convient si vous voulez une dictée gratuite, entièrement hors ligne, sur votre propre ordinateur et n'avez pas besoin d'étapes de nettoyage"
+    },
+    "orig:wispr-flow:ch[1].free": {
+      "h": "e2e0933e4b26",
+      "t": "Gratuit et open source (MIT). La transcription tourne entièrement hors ligne sur votre ordinateur."
+    },
+    "orig:wispr-flow:ch[1].src": {
+      "h": "19563184253d",
+      "t": "Handy sur GitHub"
+    },
+    "orig:wispr-flow:ch[2].fit": {
+      "h": "07c9913384f2",
+      "t": "vous convient si vous voulez du nettoyage, de la traduction et un assistant, en local ou via un fournisseur que vous connectez"
+    },
+    "orig:wispr-flow:ch[2].free": {
+      "h": "345fc3872ed5",
+      "t": "Gratuit et open source (MIT) pour les modèles locaux. Les fournisseurs cloud facturent leurs propres minutes."
+    },
+    "orig:wispr-flow:ch[2].src": {
+      "h": "504474788075",
+      "t": "OpenWhispr sur GitHub"
+    },
+    "cmp:wispr-flow:gridIntro": {
+      "h": "c9deb42f7f20",
+      "t": "**Les trois applications gratuites dictent toutes sur votre propre ordinateur ; Wispr Flow dicte dans son cloud.** Ce à quoi vous renoncez, ce sont les applications téléphoniques, et ce que vous gagnez, c'est une dictée hors ligne sans quota hebdomadaire."
+    },
+    "cmp:wispr-flow:takeaway": {
+      "h": "66b9e97b117c",
+      "t": "**Passez à Handy** si vous voulez une dictée gratuite, entièrement hors ligne, et rien d'autre.\n\n**Passez à Hex** si vous voulez une dictée locale avec des étapes de nettoyage que vous contrôlez et des mots de remplissage supprimés.\n\n**Passez à OpenWhispr** si vous voulez du nettoyage, de la traduction et un assistant, sur des modèles locaux ou un fournisseur que vous connectez.\n\n**Qui devrait rester avec Wispr Flow ?** Restez si le cloud vous convient, si vous voulez des applications téléphoniques, et si une mise en forme soignée partout compte plus que le prix mensuel. Désactivez son choix d'entraînement des modèles dans Settings > Data and Privacy si vous ne voulez pas que votre dictée serve à améliorer ses modèles."
+    },
+    "cmp:wispr-flow:method": {
+      "h": "fc2c755e7afb",
+      "t": "Versions vérifiées sur GitHub le 26 décembre 2026 : Hex 3.9.1 (19 décembre 2026), MIT, environ 12,000 étoiles ; Handy 0.10.3 (7 décembre 2026), MIT, environ 44,000 étoiles ; OpenWhispr 1.12.8 (24 décembre 2026), MIT, environ 14,000 étoiles. Les prix et les limites de formules de Wispr Flow viennent de sa propre page de tarifs, vérifiée le 26 décembre 2026 : Free comporte un quota hebdomadaire de dictée, Pro est à $15 par mois ou $12 par mois facturé annuellement. La transcription cloud, les réglages par défaut d'entraînement des modèles et la gestion du contexte viennent de la page de contrôles de données et du centre d'aide de Wispr eux-mêmes, vérifiés le 26 décembre 2026. Là où le tableau n'indique pas que nous avons testé quelque chose, la réponse vient des pages des créateurs eux-mêmes. Sous Linux, Hex 3.9.1 a dicté nos passages inventés, prononcés par une voix synthétique, via un microphone virtuel dans un document vierge et un brouillon de message non envoyé. Hex a été testé depuis son paquet .deb Linux officiel sur Ubuntu 24.04. Les mots de remplissage ont été supprimés, la correction prononcée a été transcrite mot pour mot au lieu d'être appliquée, et $1,240 a été conservé, une instruction prononcée de nouveau paragraphe est restée comme des mots, et le nom Priya est sorti mal orthographié à chaque essai. Le même passage est sorti mot pour mot identique avec le réseau coupé, et Ctrl+Alt+V a recollé la dernière dictée. Lors de tests de fichiers Mac séparés avec les mêmes passages inventés le 26 décembre 2026, Hex a conservé Priya correctement et les mots de remplissage sont restés, le résultat inverse. Les deux tests ont utilisé une voix, un système d'exploitation et une méthode de saisie différents, donc les résultats ne sont pas directement comparables. Sous Linux, Handy 0.10.3 (son paquet .deb officiel, lancé tel que livré sans option sandbox) a dicté les mêmes passages via un microphone virtuel. Il a supprimé « um » mais conservé « you know », sa ponctuation a varié entre les essais du même enregistrement et les points finals manquaient, le nom Priya est sorti mal orthographié à chaque essai même après avoir ajouté Priya Nair à ses mots personnalisés, et une instruction prononcée de nouveau paragraphe est restée comme des mots. Avec le réseau coupé, le résultat a ressemblé à son essai en ligne. Nous n'avons trouvé aucun raccourci dans Handy pour recoller la dernière dictée. OpenWhispr 1.12.8 sous Linux (son paquet .deb officiel ; nous n'avons transmis aucune option sandbox, et l'application lance elle-même une fenêtre avec le sandbox désactivé) a dicté les mêmes passages sur sa voie sur l'appareil, sans compte et avec son nettoyage désactivé, tel que livré. Les mots de remplissage sont restés, le nom Priya est sorti mal orthographié à chaque essai, une phrase s'est coupée au mauvais endroit, et l'espace avant le montant en dollars manquait. Son dictionnaire n'a pas pu guider le modèle Ribbon 1 par défaut, ce que ses créateurs indiquent sur la page du dictionnaire. Avec le réseau coupé, le résultat est sorti mot pour mot identique. Nous n'avons trouvé aucun raccourci pour recoller la dernière dictée sur la page Shortcuts d'OpenWhispr. Sa voie cloud exige un compte et n'a pas été testée. Par ailleurs, sur un Mac loué le 26 décembre 2026, l'outil en ligne de commande de Hex 3.9.1 a transcrit un enregistrement inventé différent hors ligne, en conservant Tuesday at 10, le budget du vendredi de Maya, le lancement du April 15 et le total de $500, avec les nombres et les dates remises en forme. Ses contrôles de téléchargement (checksum du créateur, signature et notarisation) ont réussi. Ce n'était pas le même enregistrement que nos passages, et pas un test de sa fenêtre ni de sa dictée en direct. Les citations d'utilisateurs figurent dans l'avis de chaque application sur la page des alternatives. Elles viennent de commentaires Hacker News et d'issues GitHub rédigées par des personnes décrivant leur propre usage ou leurs tests, vérifiés le 26 décembre 2026. Nous n'avons trouvé aucun commentaire négatif adapté sur Hex et aucun commentaire de louange de première main sur OpenWhispr sur ces sources. Ces expériences individuelles ne montrent pas la fréquence d'un problème ou d'un avantage. La capture d'écran dans Wispr Flow n'est pas indiquée sur les pages de Wispr que nous avons pu lire, donc nous n'affirmons rien à ce sujet."
+    },
+    "cmp:wispr-flow:row:dictation-anywhere.note": {
+      "h": "64d7b48e7bfc",
+      "t": "Wispr Flow annonce une dictée dans n'importe quelle application. Hex colle dans l'application où vous êtes, Handy dans n'importe quel champ de texte, et OpenWhispr à votre curseur. Lors de notre test Linux, les trois ont collé au curseur dans un document vierge et un brouillon non envoyé."
+    },
+    "cmp:wispr-flow:row:offline.note": {
+      "h": "792074b42335",
+      "t": "Wispr Flow transcrit toujours dans le cloud. Hex télécharge son modèle au premier lancement puis transcrit sur votre machine. Handy fonctionne entièrement hors ligne. Les modèles locaux d'OpenWhispr gardent l'audio sur votre appareil, et son mode cloud est facultatif. Lors de notre test Linux, chaque application gratuite a sorti le même passage hors ligne comme en ligne."
+    },
+    "cmp:wispr-flow:row:cleanup.note": {
+      "h": "41da16f04864",
+      "t": "Wispr Flow met en forme avec l'application et la zone de texte autour de vos paroles. Hex a supprimé « um » et « you know » en dictant sous Linux et a transformé « one thousand two hundred forty dollars » en $1,240, mais une instruction prononcée de nouveau paragraphe est restée comme des mots ; lors d'un test de fichier Mac, les mêmes mots de remplissage sont restés. Handy a supprimé « um » mais conservé « you know » lors de notre test Linux ; sa ponctuation a varié entre les essais du même enregistrement et les points finals manquaient. Le nettoyage d'OpenWhispr est désactivé par défaut, donc « um » et « you know » sont restés lors de notre test Linux ; sa ponctuation était présente mais une phrase s'est coupée au mauvais endroit."
+    },
+    "cmp:wispr-flow:row:vocabulary.note": {
+      "h": "87e792b6fce4",
+      "t": "Wispr Flow peut ajouter automatiquement à son dictionnaire les mots que vous corrigez. Hex a une liste de vocabulaire ; ajouter Priya Nair n'a pas changé notre retest Linux, où la prononciation de la voix synthétique est encore sortie mal orthographiée. Handy a une liste de mots personnalisés ; ajouter Priya Nair n'a pas non plus corrigé le nom lors de notre retest Linux. OpenWhispr a un dictionnaire, mais ses créateurs affirment que le modèle Ribbon 1 par défaut ne peut pas l'utiliser pour la dictée, donc les mots ajoutés n'ont pas changé notre résultat."
+    },
+    "cmp:wispr-flow:row:translate.note": {
+      "h": "e113eafb39a5",
+      "t": "OpenWhispr propose un raccourci de traduction. Avec Wispr Flow Pro, sélectionnez le texte après la dictée et demandez à Command Mode de le traduire. Handy ne traduit qu'en anglais avec un modèle compatible. Hex réserve la traduction aux builds de développement sur Mac."
+    },
+    "cmp:wispr-flow:row:repaste.note": {
+      "h": "e493b1787337",
+      "t": "Wispr Flow liste un raccourci Paste last transcript pour Mac et Windows. Lors de notre test sous Linux, Ctrl+Alt+V a collé une copie par pression dans Hex. Nous n'avons trouvé aucun raccourci équivalent dans Handy ni dans OpenWhispr. Copiez la dictée depuis l'historique et collez-la vous-même dans l'une ou l'autre app."
+    },
+    "cmp:wispr-flow:row:phones.note": {
+      "h": "0a8a56590893",
+      "t": "Wispr Flow fonctionne sur Mac, Windows, iPhone et Android. Hex, Handy et OpenWhispr sont des applications de bureau pour Mac, Windows et Linux."
+    },
+    "cmp:wispr-flow:row:open-source.note": {
+      "h": "221a3ca6370f",
+      "t": "Hex 3.9.1 (19 décembre 2026), Handy 0.10.3 (7 décembre 2026) et OpenWhispr 1.12.8 (24 décembre 2026) sont sous licence MIT sur GitHub, avec environ 12,000, 44,000 et 14,000 étoiles lorsque nous avons vérifié le 26 décembre 2026. Wispr Flow est un produit hébergé."
+    },
+    "cmp:wispr-flow:fb[0].love": {
+      "h": "dd4987a7636f",
+      "t": "**Une dictée dans n'importe quelle application, mise en forme pour l'endroit où vous êtes.** Wispr Flow utilise le nom de l'application et la zone de texte environnante pour façonner sa sortie."
+    },
+    "cmp:wispr-flow:fb[0].miss": {
+      "h": "d62519fa09cb",
+      "t": "**Cloud uniquement, avec l'entraînement activé par défaut.** La transcription se fait toujours dans le cloud, et l'amélioration des modèles est activée pour Free et Pro jusqu'à ce que vous la désactiviez."
+    },
+    "cmp:wispr-flow:fb[0].take": {
+      "h": "fa9fc95d37ee",
+      "t": "Choisissez Wispr Flow si vous voulez surtout une dictée soignée partout, téléphone inclus, et acceptez le cloud et le prix mensuel."
+    },
+    "cmp:wispr-flow:fb[1].love": {
+      "h": "12d6544574b1",
+      "t": "**Il a collé au curseur et supprimé nos mots de remplissage.** Lors de notre test Linux, Hex a livré le texte dans un document vierge et un brouillon non envoyé, a retiré « um » et « you know », et a continué à fonctionner de la même façon hors ligne."
+    },
+    "cmp:wispr-flow:fb[1].miss": {
+      "h": "c77743198fda",
+      "t": "**Le nom était incorrect à chaque fois sous Linux.** Notre voix synthétique prononce Priya comme pree-ya, l’ajout du nom à son vocabulaire n’a rien changé, et un nouveau paragraphe parlé est resté sous forme de mots."
+    },
+    "cmp:wispr-flow:fb[1].take": {
+      "h": "d5cb569f5a9d",
+      "t": "Choisissez Hex si vous voulez une dictée locale avec des étapes de nettoyage que vous contrôlez. Elle a écorché le nom lors de notre test sous Linux à chaque fois, et il n’y a pas d’application téléphone."
+    },
+    "cmp:wispr-flow:fb[2].love": {
+      "h": "17920125207d",
+      "t": "**Il a collé au curseur et a fonctionné entièrement hors ligne.** Lors de notre test Linux, Handy a livré le texte dans un document vierge et un brouillon non envoyé, a supprimé « um », et a continué à fonctionner de la même façon hors ligne."
+    },
+    "cmp:wispr-flow:fb[2].miss": {
+      "h": "40f227974380",
+      "t": "**Sa ponctuation a hésité et les noms sont sortis mal orthographiés.** Le même enregistrement a reçu une ponctuation différente entre les essais, les points finals manquaient, « you know » est resté, et ajouter Priya Nair à ses mots personnalisés n'a rien changé."
+    },
+    "cmp:wispr-flow:fb[2].take": {
+      "h": "e67cf1d304f4",
+      "t": "Choisissez Handy si vous voulez une dictée gratuite et entièrement hors ligne et si vous n’avez pas besoin d’étapes de nettoyage. Sa ponctuation a varié d’un essai à l’autre lors de notre test sous Linux, et il a écorché le nom."
+    },
+    "cmp:wispr-flow:fb[3].love": {
+      "h": "0eca3c1ce00d",
+      "t": "**Il a collé au curseur hors ligne, avec les mots qui s'affichent pendant que vous parlez.** Lors de notre test Linux, OpenWhispr a livré le texte dans un document vierge et un brouillon non envoyé sur sa voie sur l'appareil, et a continué à fonctionner de la même façon hors ligne."
+    },
+    "cmp:wispr-flow:fb[3].miss": {
+      "h": "a5c4f77e6dbc",
+      "t": "**Le nettoyage est désactivé par défaut et son dictionnaire ne peut pas guider le modèle par défaut.** Les mots de remplissage sont restés dans notre test, le nom est sorti incorrect à chaque essai et le formatage oral est resté sous forme de mots. Lorsque nous avons importé un clip de 10.7 secondes avec Ribbon, OpenWhispr 1.12.8 a exporté un seul sous-titre SRT couvrant seulement les trois premières secondes."
+    },
+    "cmp:wispr-flow:fb[3].take": {
+      "h": "e3fceb6407d1",
+      "t": "Choisissez OpenWhispr si vous voulez le nettoyage, la traduction et un assistant, avec des modèles locaux ou votre propre clé de fournisseur. Le nettoyage est désactivé jusqu’à ce que vous l’activiez, et il a écorché le nom à chaque fois lors de notre test."
+    },
+    "cmp:wispr-flow:qa[0][0]": {
+      "h": "335c8cae951c",
+      "t": "Wispr Flow est-il gratuit ?"
+    },
+    "cmp:wispr-flow:qa[0][1]": {
+      "h": "698eff77408b",
+      "t": "**Partiellement.** Free inclut un quota hebdomadaire de dictée. Pro coûte $15 par mois, ou $12 par mois facturé annuellement, pour une dictée illimitée."
+    },
+    "cmp:wispr-flow:qa[0][2]": {
+      "h": "4f3971a8c233",
+      "t": "Tarifs de Wispr Flow"
+    },
+    "cmp:wispr-flow:qa[1][0]": {
+      "h": "00ee7d7f1f69",
+      "t": "Wispr Flow fonctionne-t-il hors ligne ?"
+    },
+    "cmp:wispr-flow:qa[1][1]": {
+      "h": "60dae7cd33bf",
+      "t": "**Non.** Wispr affirme que la transcription se produit toujours dans le cloud."
+    },
+    "cmp:wispr-flow:qa[1][2]": {
+      "h": "0a84a89b8f82",
+      "t": "Contrôles de données de Wispr Flow"
+    },
+    "cmp:wispr-flow:qa[2][0]": {
+      "h": "5020dc096045",
+      "t": "Wispr Flow peut-il s'entraîner sur ce que je dicte ?"
+    },
+    "cmp:wispr-flow:qa[2][1]": {
+      "h": "2fc980b30dce",
+      "t": "**Par défaut sur Free et Pro, oui.** Le centre d'aide de Wispr indique que Improve the model for everyone est activé par défaut là et toujours désactivé sur Growth et Enterprise. Vous pouvez le désactiver dans Settings > Data and Privacy. Les fournisseurs d'IA tiers ne s'entraînent jamais sur vos données, affirme Wispr."
+    },
+    "cmp:wispr-flow:qa[2][2]": {
+      "h": "7b7fb9cc3e7c",
+      "t": "Centre d'aide de Wispr Flow"
+    },
+    "cmp:wispr-flow:qa[3][0]": {
+      "h": "968483df5fc5",
+      "t": "Quelle est la meilleure alternative gratuite à Wispr Flow ?"
+    },
+    "cmp:wispr-flow:qa[3][1]": {
+      "h": "9540b2ce05c9",
+      "t": "**Handy** si vous voulez une dictée hors ligne simple. **Hex** si vous voulez des étapes de nettoyage et une liste de vocabulaire. **OpenWhispr** si vous voulez du nettoyage, de la traduction et un assistant, en local ou via un fournisseur que vous connectez."
+    },
+    "cmp:wispr-flow:qa[3][2]": {
+      "h": "19563184253d",
+      "t": "Handy sur GitHub"
+    },
+    "cmp:wispr-flow:qa[4][0]": {
+      "h": "f6b3ae01981e",
+      "t": "Les applications gratuites fonctionnent-elles sur les téléphones ?"
+    },
+    "cmp:wispr-flow:qa[4][1]": {
+      "h": "4950190cdbf8",
+      "t": "**Non.** Hex, Handy et OpenWhispr sont des applications de bureau pour Mac, Windows et Linux. Wispr Flow fonctionne aussi sur iPhone et Android."
+    },
+    "cmp:wispr-flow:qa[4][2]": {
+      "h": "4f3971a8c233",
+      "t": "Tarifs de Wispr Flow"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
+      "h": "00f7e70704ae",
+      "t": "**Les sous-titres exportés peuvent ne couvrir qu’une partie de l’audio.** Lorsque nous avons importé un clip de 10.7 secondes avec Ribbon, OpenWhispr 1.12.8 a exporté un seul sous-titre SRT couvrant seulement les trois premières secondes."
+    },
+    "cmp:wispr-flow:trial.scope": {
+      "h": "d02537193391",
+      "t": "Trois enregistrements, trois essais chacun · Mac · 27 décembre 2026"
+    },
+    "cmp:wispr-flow:trial.metric": {
+      "h": "73d4229541c4",
+      "t": "Délai entre l'arrêt de la dictée et l'affichage du texte"
+    },
+    "cmp:wispr-flow:trial.summary": {
+      "h": "3db39b0f8b11",
+      "t": "Handy a affiché le texte final en moins de 0.4 seconde après l'arrêt de l'enregistrement. Wispr Flow a mis environ une demi-seconde pour la phrase courte et juste moins d'une seconde pour chaque passage plus long. La note de vitesse couvre uniquement l'attente du texte terminé après le relâchement du raccourci, sur trois enregistrements de longueurs différentes. Dans les trois tests du jardin, OpenWhispr a écrit “overlooking theoking the water” au lieu de “overlooking the water”. Handy, Hex et Wispr Flow ont obtenu les mots corrects dans les neuf essais chacun. OpenWhispr l'a fait dans quatre essais sur neuf."
+    },
+    "cmp:wispr-flow:trial.method": {
+      "h": "2f7d6b75c00a",
+      "t": "Nous avons lu les mêmes trois enregistrements anglais synthétiques via un microphone virtuel sur un seul Mac à 48 kHz. Handy 0.10.3 et Hex 3.9.1 utilisaient Parakeet Unified English. OpenWhispr 1.12.8 utilisait Ribbon 1 avec le nettoyage désactivé. Nous avons démarré le chronomètre lorsque nous avons relâché la touche d'arrêt et nous nous sommes arrêtés à la première image d'écran affichant le texte final dans un champ de texte vide. Nous avons également vérifié l'image précédente. Handy, Hex et OpenWhispr sont chacun passés en premier une fois. Nous avons testé Wispr Flow 1.6.1959 plus tard sur le même Mac mini M4 avec les mêmes enregistrements. Le Mac était en ligne tout du long. Nous avons ignoré la ponctuation, la capitalisation, les espacements et les nombres écrits en chiffres lors de la vérification des mots. Nous avons utilisé la valeur médiane des trois temps par enregistrement. Les enregistrements duraient 2.822, 64.364 et 66.365 secondes. Le temps d'enregistrement est exclu."
+    }
+  }
+}

@@ -23,13 +23,28 @@ Node.js `22.22+` is required.
 | --------------------------------------------------------- | ---------------------------------------------------- |
 | [Node.js](/docs/node-js)                                  | A server you manage, such as a virtual machine       |
 | [Docker](/docs/docker)                                    | A container on a server or container host you manage |
+| [Render](/docs/render)                                    | A web service Render builds from your Git repository |
 | [Vercel](/docs/vercel)                                    | Vercel's hosting, with no server to manage           |
 | [Netlify](/docs/netlify)                                  | Netlify's hosting, with no server to manage          |
 | [Cloudflare Workers](/docs/cloudflare#cloudflare-workers) | Cloudflare's network, with no server to manage       |
 
 Choose Node.js or Docker when you want full control over the machine the app
-runs on. Choose Vercel, Netlify, or Cloudflare Workers when you want the host to
-run the app for you and give it a public address with HTTPS.
+runs on. Choose one of the others when you want the host to run the app for you
+and give it a public address with HTTPS.
+
+There are also guides for [Koyeb](/docs/koyeb),
+[Deno Deploy](/docs/deno-deploy), [AWS Amplify](/docs/aws-amplify),
+[AWS Lambda](/docs/aws-lambda), and
+[Azure Static Web Apps](/docs/azure-static-web-apps).
+
+<Callout tone="warning">
+
+The default Chat app lets anyone who opens it create an account. If your app is
+only for your team,
+[restrict signup](/docs/administered-deployments#close-signup-and-organization-creation)
+before you share the address.
+
+</Callout>
 
 ## The steps every deployment follows
 
@@ -66,7 +81,7 @@ lists every other production setting.
 
 Migrations create and update the tables the app needs in your database. Run them
 against the production database before the first visit, and again after every
-upgrade:
+upgrade. Set `DATABASE_URL` in the terminal where you run this:
 
 ```bash
 pnpm migrate:production
@@ -78,15 +93,16 @@ the first real query fail.
 
 ### Step 4: Build
 
-Build the app for your host. Each guide sets `NITRO_PRESET` so the build
+Build the app for your host. Most guides set `NITRO_PRESET` so the build
 produces the format that host expects, such as `node`, `vercel`, `netlify`, or
 `cloudflare_module`.
 
 ### Step 5: Deploy
 
 Start or upload the build. On Node.js and Docker, you start the server or
-container yourself. On Vercel, Netlify, and Cloudflare Workers, a command-line
-tool uploads the build and prints the app's public address.
+container yourself. On Render, you connect a Git repository. On Vercel, Netlify,
+and Cloudflare Workers, a command-line tool uploads the build and prints the
+app's public address.
 
 <Callout tone="warning">
 
@@ -105,6 +121,24 @@ After the first deploy, open the app's public address and check that:
 - You can create an account and sign in.
 - Data you create is still there after you reload the page.
 - Any OAuth sign-in or webhook your app uses points to the public address.
+
+## Test the production server first {#test-the-production-server-locally}
+
+You can run the production version on your own computer before you pay for a
+host. Use a separate, empty PostgreSQL database, and replace the example address
+with its connection string. Run these commands in a new terminal in the app
+folder:
+
+```bash
+export DATABASE_URL='postgresql://localhost:5432/my_app_test'
+export BETTER_AUTH_SECRET="$(openssl rand -hex 32)"
+NITRO_PRESET=node pnpm build
+pnpm migrate:production
+NODE_ENV=production HOST=127.0.0.1 PORT=3000 pnpm start
+```
+
+Open `http://127.0.0.1:3000` and create an account with test data. Press
+**Ctrl+C** in the terminal to stop the server. This secret is only for the test.
 
 ## What's next
 

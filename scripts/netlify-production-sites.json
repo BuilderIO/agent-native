@@ -29,7 +29,8 @@
   },
   "mail": {
     "siteId": "dee98bb0-6143-4205-8c04-afe7bf83d5b5",
-    "host": "mail.agent-native.com"
+    "host": "mail.agent-native.com",
+    "redirectsTo": "https://apps.agent-native.com/mail-2"
   },
   "forms": {
     "siteId": "aa0b2020-9983-4d6c-8fb0-65462f960fc4",
@@ -49,7 +50,8 @@
   },
   "calendar": {
     "siteId": "954fe53b-052e-4401-aac2-2e973e498af8",
-    "host": "calendar.agent-native.com"
+    "host": "calendar.agent-native.com",
+    "redirectsTo": "https://apps.agent-native.com/calendar-2"
   },
   "analytics": {
     "siteId": "ba983662-dac4-478d-a481-5079e67e4d33",

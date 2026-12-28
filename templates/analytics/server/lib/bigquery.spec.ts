@@ -1362,6 +1362,90 @@ describe("runQuery cancellation", () => {
     );
   });
 
+  describe("poll 404 location recovery", () => {
+    const notFoundResponse = () =>
+      ({
+        ok: false,
+        status: 404,
+        text: async () =>
+          JSON.stringify({
+            error: { code: 404, errors: [{ reason: "notFound" }] },
+          }),
+      }) as Response;
+
+    const mockRegionalJob = (listing: (jobId: string) => Response) => {
+      let jobId = "";
+      return vi
+        .fn<typeof globalThis.fetch>()
+        .mockImplementation(async (input, init) => {
+          const url = String(input);
+          if (url.endsWith("/jobs")) {
+            const request = JSON.parse(String(init?.body)) as {
+              jobReference: { jobId: string; projectId: string };
+            };
+            jobId = request.jobReference.jobId;
+            return jsonResponse({ jobReference: request.jobReference });
+          }
+          if (url.includes("/jobs?")) return listing(jobId);
+          if (url.includes("/cancel")) return jsonResponse({});
+          return url.includes("location=europe-west1")
+            ? jsonResponse({
+                jobComplete: true,
+                schema: { fields: [{ name: "signups", type: "INT64" }] },
+                rows: [{ f: [{ v: "42" }] }],
+              })
+            : notFoundResponse();
+        });
+    };
+
+    it("retries the same job in the location the job listing confirms", async () => {
+      const fetchMock = mockRegionalJob((jobId) =>
+        jsonResponse({
+          kind: "bigquery#jobList",
+          jobs: [{ jobReference: { jobId, location: "europe-west1" } }],
+        }),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(
+        runQuery("SELECT 1 AS regional_poll"),
+      ).resolves.toMatchObject({ rows: [{ signups: 42 }] });
+
+      const polls = fetchMock.mock.calls
+        .map(([input]) => String(input))
+        .filter((url) => url.includes("/queries/"));
+      expect(polls).toHaveLength(2);
+      expect(polls[0]).not.toContain("location=");
+      expect(polls[1]).toBe(`${polls[0]}?location=europe-west1`);
+      expect(finalizeUsage.mock.calls[0]?.[0]).toMatchObject({
+        submissionState: "accepted",
+        location: "europe-west1",
+      });
+    });
+
+    it("keeps the original poll error when the listing cannot confirm a new location", async () => {
+      const fetchMock = mockRegionalJob((jobId) =>
+        jsonResponse({
+          kind: "bigquery#jobList",
+          jobs: [{ jobReference: { jobId } }],
+        }),
+      );
+      vi.stubGlobal("fetch", fetchMock);
+
+      await expect(
+        runQuery("SELECT 1 AS unlocated_poll"),
+      ).rejects.toMatchObject({
+        name: "BigQueryBackendError",
+        backendStatus: 404,
+      });
+      expect(
+        fetchMock.mock.calls.filter(([input]) =>
+          String(input).includes("/queries/"),
+        ),
+      ).toHaveLength(1);
+    });
+  });
+
   it("returns the dry-run result schema and byte estimate and keeps dryRunQuery a plain pass", async () => {
     const dryRunJob = {
       statistics: {

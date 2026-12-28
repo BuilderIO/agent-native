@@ -11,15 +11,18 @@ import {
   type TablerIcon,
 } from "@tabler/icons-react";
 import { Fragment, useEffect, useRef, useState, type FormEvent } from "react";
-import { Link, useLocation } from "react-router";
+import { Link, useLocation, type MetaFunction } from "react-router";
 
 import {
+  releasesPage,
   useDesktopRelease,
+  withInstallerVersion,
   useMacInstaller,
   type DesktopReleaseChannel,
   type DownloadOption,
 } from "../components/desktop-download";
 import { DesktopLinkForm } from "../components/store-site/desktop-link";
+import { isLinuxOnly } from "../components/store-site/store-content";
 import { readStoreDestination } from "../components/store-site/store-destination";
 import { useModCopy } from "../components/store-site/store-mods-copy";
 import { modHref } from "../components/store-site/store-pages";
@@ -40,17 +43,23 @@ import {
   GridInner,
   PageSection,
 } from "../components/website-redesign/page-grid";
+import enUS from "../i18n/en-US";
+import type { loader as rootLoader } from "../root";
 import { withDefaultSocialImage } from "../seo";
 
-export const meta = () =>
-  withDefaultSocialImage([
-    { title: "Download - Agent-Native" },
-    {
-      name: "description",
-      content:
-        "Download Agent-Native for Mac. Try open source agentic apps for meetings, design, presentations, analytics, email, and more.",
-    },
+export const meta: MetaFunction<undefined, { root: typeof rootLoader }> = ({
+  matches,
+}) => {
+  const messages = matches.at(0)?.loaderData.messages as
+    | Pick<typeof enUS, "downloadPage">
+    | null
+    | undefined;
+  const copy = messages?.downloadPage ?? enUS.downloadPage;
+  return withDefaultSocialImage([
+    { title: copy.metaTitle },
+    { name: "description", content: copy.metaDescription },
   ]);
+};
 
 const OPEN_DESKTOP_URL = "agentnative://open";
 const CREATE_COMMAND = `npx @agent-native/core@latest create my-platform
@@ -334,6 +343,11 @@ export default function DownloadPage() {
       {selection && (
         <div className="flex flex-col items-center gap-3 text-sm">
           {listing}
+          {isLinuxOnly(selection.app.id) && (
+            <span className="text-[var(--b-text-secondary)]">
+              {t("store.linuxOnly")}
+            </span>
+          )}
           <div className="flex flex-wrap justify-center items-center gap-3 text-[var(--b-text-secondary)]">
             {t("downloadPage.afterInstall")}
             <Button
@@ -481,6 +495,12 @@ function DesktopDownload({
         aria-live="polite"
         className="m-0 max-w-[22rem] px-[var(--spacing-3)] text-sm leading-normal text-[var(--b-text-secondary)]"
       >
+        {/* Remove once Windows installers are signed and Edge stops warning. */}
+        {visitorOS === "Windows" && option.platform === "windows" && (
+          <span className="mb-2 block">
+            {t("downloadPage.windowsEdgeWarning")}
+          </span>
+        )}
         {t(option.installHelpKey)}
         <a
           href={option.asset.url}
@@ -522,7 +542,10 @@ function DesktopDownload({
     ) : (
       <>
         <IconDownload size={18} aria-hidden="true" />
-        <span className="truncate">{label}</span>
+        <span className="truncate">{label}</span>{" "}
+        {option.asset.version && (
+          <span className="shrink-0">({option.asset.version})</span>
+        )}
       </>
     );
   }
@@ -604,7 +627,7 @@ function DesktopDownload({
                     target="_blank"
                     rel="noreferrer"
                     onClick={() => handleDownload("primary", option)}
-                    className="w-full max-w-[18rem]"
+                    className="w-full max-w-[20rem]"
                   >
                     {primaryButtonContentFor(option)}
                   </Button>
@@ -635,7 +658,7 @@ function DesktopDownload({
               <span key={option.kind}>{installHelpFor(option, "primary")}</span>
             ))}
 
-            <div className="flex items-center font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
+            <div className="flex flex-wrap items-center justify-center font-[family-name:var(--b-font-mono)] text-[length:var(--b-t-label-2)] text-[var(--b-text-secondary)]">
               {releaseStatus && <span role="status">{releaseStatus}</span>}
               {manifestError &&
                 !mountResolutionError &&
@@ -648,6 +671,17 @@ function DesktopDownload({
                     {t("downloadPage.retry")}
                   </Button>
                 )}
+              {manifestError && !mountResolutionError && (
+                <Button
+                  variant="tertiary"
+                  className="text-[var(--b-text-primary)]! underline! underline-offset-4"
+                  href={releasesPage(channel)}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  {t("downloadPage.otherDownloads")}
+                </Button>
+              )}
             </div>
           </div>
           {children}
@@ -719,7 +753,10 @@ function DesktopDownload({
                             className={`${GRID_ROW_CLASS} text-[var(--b-text-secondary)] hover:text-[var(--b-text-primary)]`}
                           >
                             <span className={GRID_LABEL_CLASS}>
-                              {t("downloadPage.platforms.mac.gridAlternative")}
+                              {withInstallerVersion(
+                                t("downloadPage.platforms.mac.gridAlternative"),
+                                intelOption,
+                              )}
                             </span>
                             <span className={GRID_META_CLASS}>dmg</span>
                           </a>

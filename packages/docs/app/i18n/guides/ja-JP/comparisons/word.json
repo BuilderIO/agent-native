@@ -1,0 +1,1156 @@
+{
+  "units": {
+    "alt:word:lead": {
+      "h": "9cb228a06d17",
+      "t": "同僚から、契約書の12ページにある条項を確認してほしいと頼まれました。Wordの無料代替アプリで開いても、**お互いに12ページが同じ内容を指していますか**？"
+    },
+    "alt:word:overview": {
+      "h": "3c75a63f6897",
+      "t": "**改ページ、脚注、変更履歴はエディター間でずれることがあります**。代替アプリ4つすべてがMac、Windows、Linuxで無料です。\n\nWordCraftには見慣れたタブがあり、LibreOffice Writerではサイドバーから長いレポートを管理できます。\n\nONLYOFFICEではチームがオンラインで1つのコピーを編集できます。GenOfficeは、そのアシスタントが編集を変更履歴として表示できるとしています。"
+    },
+    "alt:word:orig.intro": {
+      "h": "d58a2825025c",
+      "t": "Microsoft Wordは、**ページレイアウト、変更履歴、リアルタイム編集を1つの文書にまとめています**。"
+    },
+    "alt:word:orig.slides[0].alt": {
+      "h": "e34472ba8b5a",
+      "t": "Microsoft Word for Macで、コーヒーについての記事のスペルと文法をチェックしている画面"
+    },
+    "alt:word:orig.slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Microsoft Word for Macで、記事の横に2人分のコメントが表示されている画面"
+    },
+    "alt:word:orig.slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Microsoft Word for Macで、コーヒーのドリンク一覧表の上に表のスタイルが開いている画面"
+    },
+    "alt:word:orig.rev.intro": {
+      "h": "3ee1754a02e3",
+      "t": "Wordでは、スタイル、ページレイアウト、校閲ツールがそれぞれ別のタブにあります。場所がわかれば、同じウィンドウでレポートの構成を考え、最終原稿を確認できます。"
+    },
+    "alt:word:orig.rev.good[0]": {
+      "h": "a4b71995e441",
+      "t": "**別々の下書きを組み合わせられます。** レビュアー1人の編集を新しい文書に統合し、次のコピーで繰り返せると Microsoft は述べています。"
+    },
+    "alt:word:orig.rev.good[1]": {
+      "h": "c36508123bf0",
+      "t": "**チーム全体が1つの下書きに注釈を付けられます。** OneDrive や SharePoint 経由で共有した文書で互いの編集を入力しながら見られ、変更履歴で誰が何を変えたか示せると Microsoft は述べています。"
+    },
+    "alt:word:orig.rev.good[2]": {
+      "h": "ed29e0a751d3",
+      "t": "**長いレポートには目次が付きます。** 読者が長い章をナビゲートしやすいよう、見出しスタイル、脚注、目次を Microsoft は挙げています。"
+    },
+    "alt:word:orig.rev.bad[0]": {
+      "h": "ad9fa05269ab",
+      "t": "**必要以上の料金を払っているかもしれません。** Microsoft 365 Personalは米国で月額$9.99、年額$99.99です。たまに手紙を書く程度なら、まずWord for the webを試してみましょう。"
+    },
+    "alt:word:orig.rev.bad[1]": {
+      "h": "75af887354d6",
+      "t": "**ブラウザー版ではWordマクロを実行できません。** Microsoftの比較によると、自動化されたテンプレートのコードを実行するには、デスクトップ版のWordが必要です。"
+    },
+    "alt:word:orig.rev.bad[2]": {
+      "h": "1e70dd362146",
+      "t": "**画像の移動はわかりにくいです。** 長年Wordを使っている人でも、どういうルールなのか説明できないそうです。"
+    },
+    "alt:word:orig.rev.q[0].text": {
+      "h": "66d8140cc5bf",
+      "t": "共同編集者が変更すると、その内容をすぐに確認できます。2台のデバイスで同じファイルを同時に編集できます。こういう同期機能を使いたいです。"
+    },
+    "alt:word:orig.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "alt:word:orig.rev.q[1].text": {
+      "h": "b25180bd6181",
+      "t": "たとえば、Word文書で画像を動かしてみてください。MS Wordは一生使ってきたようなものなのに、いまだにルールがわかりません（笑）。"
+    },
+    "alt:word:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:word:orig.rev.q[2].text": {
+      "h": "d0e43737a5a1",
+      "t": "…MS Officeはユーザーインターフェースが改善されるどころか使いにくくなり始めたので、私の用途ではLibreOffice WriterのほうがMS Wordより使いやすくなりました…"
+    },
+    "alt:word:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:word:orig.rev.qa[0].q": {
+      "h": "8a788ecf35dc",
+      "t": "Microsoft 365を解約しても、Wordファイルを開けますか？"
+    },
+    "alt:word:orig.rev.qa[0].a": {
+      "h": "26510942430d",
+      "t": "はい。ウェブ版WordはMicrosoft Accountがあれば無料で、ここでの無料エディター4つすべてがWordファイルを開けます。"
+    },
+    "alt:word:orig.rev.qa[0].sources[0]": {
+      "h": "217fa167f8dd",
+      "t": "デスクトップ版WordとWord for the webのMicrosoftによる比較"
+    },
+    "alt:word:orig.rev.qa[0].sources[1]": {
+      "h": "76835db37bd4",
+      "t": "Microsoft 365 Personal"
+    },
+    "alt:word:orig.rev.qa[1].q": {
+      "h": "19e67c70f3fb",
+      "t": "変更履歴の記録を忘れた下書きを校閲するにはどうすればよいですか？"
+    },
+    "alt:word:orig.rev.qa[1].a": {
+      "h": "bfcc71943d63",
+      "t": "送った文書のコピーを残しておきましょう。Microsoftの比較コマンドを使うと、その文書と編集済みのコピーの違いを表示できます。"
+    },
+    "alt:word:orig.rev.qa[1].sources[0]": {
+      "h": "22114f1daa4d",
+      "t": "文書を比較する方法についてのMicrosoftのガイド"
+    },
+    "alt:word:app:wordcraft.intro": {
+      "h": "b99bad8070c9",
+      "t": "WordCraftは、使い慣れたWordのタブを備えた無料のオープンソース文書作成ソフトです。**1人で書く手紙やレポートに向いています。**"
+    },
+    "alt:word:app:wordcraft.slides[0].alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraftで作成したヨセミテ旅行レポート。ページがタイトル写真から月ごとの訪問者数を示すグラフと横のコメントまでスクロールし、その後、先頭に戻ります。"
+    },
+    "alt:word:app:wordcraft.slides[0].clip.alt": {
+      "h": "573352d1e3fe",
+      "t": "WordCraftで作成したヨセミテ旅行レポート。ページがタイトル写真から月ごとの訪問者数を示すグラフと横のコメントまでスクロールし、その後、先頭に戻ります。"
+    },
+    "alt:word:app:wordcraft.slides[1].alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraftの「Open Studio Handbook」テンプレート。見出しの「share a studio?」をドラッグして選択し、「Italic」をクリックすると斜体になり、もう一度「Italic」をクリックすると通常の文字に戻ります。"
+    },
+    "alt:word:app:wordcraft.slides[1].clip.alt": {
+      "h": "53d14a76a0cf",
+      "t": "WordCraftの「Open Studio Handbook」テンプレート。見出しの「share a studio?」をドラッグして選択し、「Italic」をクリックすると斜体になり、もう一度「Italic」をクリックすると通常の文字に戻ります。"
+    },
+    "alt:word:app:wordcraft.slides[2].alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0の「Open Studio Handbook」テンプレート。「Why share a studio?」の見出しをクリックして「Center align」を選ぶと、見出しがページ中央に配置されます。次に「Left align」をクリックすると左余白に戻ります。最後にクリックすると、カーソルがタイトルに戻ります。"
+    },
+    "alt:word:app:wordcraft.slides[2].clip.alt": {
+      "h": "7699e2e2189d",
+      "t": "WordCraft 0.21.0の「Open Studio Handbook」テンプレート。「Why share a studio?」の見出しをクリックして「Center align」を選ぶと、見出しがページ中央に配置されます。次に「Left align」をクリックすると左余白に戻ります。最後にクリックすると、カーソルがタイトルに戻ります。"
+    },
+    "alt:word:app:wordcraft.slides[3].alt": {
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0で作成した、架空のHarborチェックリストメモ。チェック項目3行を選んで「Bullets」をクリックすると、字下げされた箇条書きになります。もう一度「Bullets」をクリックすると、通常の行に戻ります。"
+    },
+    "alt:word:app:wordcraft.slides[3].clip.alt": {
+      "h": "557798b1e2b6",
+      "t": "WordCraft 0.21.0で作成した、架空のHarborチェックリストメモ。チェック項目3行を選んで「Bullets」をクリックすると、字下げされた箇条書きになります。もう一度「Bullets」をクリックすると、通常の行に戻ります。"
+    },
+    "alt:word:app:wordcraft.slides[4].alt": {
+      "h": "c8fdaeeaf7c5",
+      "t": "WordCraftで変更履歴とコメントが付いた写真撮影契約書"
+    },
+    "alt:word:app:wordcraft.slides[5].alt": {
+      "h": "a7870ccd7a51",
+      "t": "WordCraftで作成した数式入りの研究論文"
+    },
+    "alt:word:app:wordcraft.slides[6].alt": {
+      "h": "564dd1dd5b34",
+      "t": "WordCraftで作成した、幅広の星雲写真が載ったニュースレター"
+    },
+    "alt:word:app:wordcraft.slides[7].alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraftで架空の業務委託契約書に文章を入力している画面。"
+    },
+    "alt:word:app:wordcraft.slides[7].clip.alt": {
+      "h": "51ff8b13ab39",
+      "t": "WordCraftで架空の業務委託契約書に文章を入力している画面。"
+    },
+    "alt:word:app:wordcraft.slides[8].alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraftで架空の季節モデル文書の用紙サイズをLetterからA4に変更し、元に戻している画面。"
+    },
+    "alt:word:app:wordcraft.slides[8].clip.alt": {
+      "h": "e50ab0e0b087",
+      "t": "WordCraftで架空の季節モデル文書の用紙サイズをLetterからA4に変更し、元に戻している画面。"
+    },
+    "alt:word:app:wordcraft.rev.intro": {
+      "h": "37d5cae0674c",
+      "t": "WordCraft は、余白コメントから References タブまで、草稿の見直しにおいて親しみやすい感があります。PDF エクスポートはデスクトップアプリでは動作しましたが、Get がインストールするバージョンでは失敗しました。"
+    },
+    "alt:word:app:wordcraft.rev.good[0]": {
+      "h": "fed8a97c1921",
+      "t": "**レイアウトは元の状態に近く保たれることが多いです。** 4つのエディターのうち、WordCraftはPDFに書き出したときに、元の位置の近くに単語が残ることが最も多くありました。"
+    },
+    "alt:word:app:wordcraft.rev.good[1]": {
+      "h": "129ba0fc0dfb",
+      "t": "**レビュー担当者ごとに変更の色が異なります。** コメントは本文の横に表示されます。保存したコピーには既存の変更履歴表示が残っていましたが、Word でどう開き直されるかは未検証です。"
+    },
+    "alt:word:app:wordcraft.rev.good[2]": {
+      "h": "23a3c0a801d8",
+      "t": "**参考文献一覧を作れます。** APA や MLA を含む引用スタイルと Zotero ライブラリ対応を WordCraft は挙げています。"
+    },
+    "alt:word:app:wordcraft.rev.bad[0]": {
+      "h": "5e4b581c8777",
+      "t": "**WordCraftはまだアルファ版です**。開発元によれば。"
+    },
+    "alt:word:app:wordcraft.rev.bad[1]": {
+      "h": "c92974e49980",
+      "t": "**長い表では改ページ位置が変わることがあります。** United Nations の予算書は WordCraft の PDF で9ページ長くなりました。"
+    },
+    "alt:word:app:wordcraft.rev.bad[2]": {
+      "h": "b1f5d80b9940",
+      "t": "**一緒に書き込むことはできません。** 一度に1人が編集し、戻れるバージョン履歴もありません。"
+    },
+    "alt:word:app:wordcraft.rev.q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "クラッシュしたことはなく、機能の90%はすでに揃っています。"
+    },
+    "alt:word:app:wordcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:word:app:wordcraft.rev.q[1].text": {
+      "h": "e85625e6e996",
+      "t": "…テキストを見出しに変えたら、M4 MacBookでクラッシュしました…"
+    },
+    "alt:word:app:wordcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:word:app:wordcraft.rev.q[2].text": {
+      "h": "2664d17eb383",
+      "t": "ibus-unikey、m17nでベトナム語を入力できない"
+    },
+    "alt:word:app:wordcraft.rev.q[2].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linuxアプリストアのレビュー、2026年"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].q": {
+      "h": "cafc78df6d89",
+      "t": "執筆中にWordCraftがクラッシュしたらどうなりますか？"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].a": {
+      "h": "866d0f38671b",
+      "t": "WordCraftによれば、そのデスクトップアプリは**パスワード保護されたファイルを除き、回復用コピーを保存します**。ウェブ版での回復は確認していません。"
+    },
+    "alt:word:app:wordcraft.rev.qa[0].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraftのドキュメント"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].q": {
+      "h": "73aef90f4a7c",
+      "t": "かなり古いWordファイルもWordCraftで開けますか？"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].a": {
+      "h": "368db7e81e98",
+      "t": "はい。1997年から2003年にWordで作成された.docファイルを開けますが、保存すると新しい.docx形式になります。ある人はその際に脚注番号を失ったため、保存後の文書を確認しましょう。"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft のドキュメント"
+    },
+    "alt:word:app:wordcraft.rev.qa[1].sources[1]": {
+      "h": "35dcaa4dba8e",
+      "t": "WordCraft のバグ報告"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].q": {
+      "h": "e15600ea6dff",
+      "t": "レイアウトを正確に保ったまま、文書を共有するにはどうすればよいですか？"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].a": {
+      "h": "f4fa0e8618b6",
+      "t": "**WordCraftのMacアプリは私たちの短いドキュメントをPDFとして書き出しました。** ウェブエディターは.docxを保存しましたが、PDFは作りませんでした。"
+    },
+    "alt:word:app:wordcraft.rev.qa[2].sources[0]": {
+      "h": "b0b246d2efc7",
+      "t": "WordCraft のドキュメント"
+    },
+    "alt:word:app:libreoffice-writer.intro": {
+      "h": "466ac01a0f4d",
+      "t": "LibreOffice Writer は、**本や論文など、長い文書を書くのに**長年使われている無料のワープロソフトです。"
+    },
+    "alt:word:app:libreoffice-writer.slides[0].alt": {
+      "h": "93730494350f",
+      "t": "LibreOffice Writer で開いたヨセミテ旅行記"
+    },
+    "alt:word:app:libreoffice-writer.slides[1].alt": {
+      "h": "0a2f0c55ba9a",
+      "t": "変更履歴とコメントを含む写真撮影契約書を LibreOffice Writer で表示"
+    },
+    "alt:word:app:libreoffice-writer.slides[2].alt": {
+      "h": "7caff1d172aa",
+      "t": "同じ旅行記の来訪者グラフを LibreOffice Writer で表示。ナビゲーターも開いています"
+    },
+    "alt:word:app:libreoffice-writer.slides[3].alt": {
+      "h": "04b1eefbb535",
+      "t": "数式を含む研究論文を LibreOffice Writer で表示"
+    },
+    "alt:word:app:libreoffice-writer.slides[4].alt": {
+      "h": "c4e72242c95a",
+      "t": "星雲の横長写真を載せたニュースレターを LibreOffice Writer で表示"
+    },
+    "alt:word:app:libreoffice-writer.rev.intro": {
+      "h": "2e7bca1b588c",
+      "t": "LibreOffice Writer は、何年も前に使っていた Word を思い出させる見た目です。シンプルで堅実、しかも無料です。"
+    },
+    "alt:word:app:libreoffice-writer.rev.good[0]": {
+      "h": "9b48995d860e",
+      "t": "**数百ページの文書にも対応できます。** 実際に博士論文を丸ごと書いた人もいて、小説を書くのが楽しいという人もいます。見出しスタイルを1つ変更すれば、すべての章に反映されます。"
+    },
+    "alt:word:app:libreoffice-writer.rev.good[1]": {
+      "h": "fddd1d611ad8",
+      "t": "**一部の Word マクロは Writer で実行できます。** 事前に編集が必要な場合があります。WordCraft と ONLYOFFICE は Word マクロを実行できません。"
+    },
+    "alt:word:app:libreoffice-writer.rev.good[2]": {
+      "h": "03db54a40c49",
+      "t": "**サインインせずに書き始められます。** パソコン上のファイルを開いて、すぐ編集できます。クラウドアカウントは必要ありません。"
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[0]": {
+      "h": "ad001f30aa92",
+      "t": "**脚注は番号が変わることがあります。** 1つのドキュメントではWordに戻したときに1ではなく8から始まり、一部の書き出しPDFでは改ページが移動しました。"
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[1]": {
+      "h": "db4a4dffbcc7",
+      "t": "**ボタンが小さく、数も多いです。** Word のタブに慣れている場合、最初は目的の機能を探すことになりそうです。"
+    },
+    "alt:word:app:libreoffice-writer.rev.bad[2]": {
+      "h": "cdb1d8db2421",
+      "t": "Writerはスペルミスを捕捉しましたが、私たちのドキュメントでは**文法ミスを2つ見逃しました**。そのヘルプでは、文法チェックのためにLanguageToolをオンにする方法を説明しています。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "Writer で小説を書くのは楽しいです。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[1].text": {
+      "h": "9ebc9ff4c7d6",
+      "t": "…LibreOffice Writer で博士論文を丸ごと書きましたが、何の問題もありませんでした。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "ほとんどの場合、問題なく使えて、Word を使う人とも文書をやり取りできます。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…既存の文書の表示がずれていたときは、元のソフトに戻さざるを得ませんでした。"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[4].text": {
+      "h": "e9df45f949aa",
+      "t": "…LibreOffice Writer は扱いにくく、Word もそれほど使いやすくはありません…"
+    },
+    "alt:word:app:libreoffice-writer.rev.q[4].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].q": {
+      "h": "785dd87f8348",
+      "t": "LibreOffice では .docx と .odt のどちらで保存すればよいですか？"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].a": {
+      "h": "3a424470529d",
+      "t": "次に誰が使うかによります。文書を自分だけで使う間は、独自形式の .odt を使いましょう。Word を使う人には .docx のコピーを、読むだけの人には PDF を保存して渡します。"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[0].sources[0]": {
+      "h": "89337d98578a",
+      "t": "LibreOffice のヘルプページ"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].q": {
+      "h": "4ba6ad9a9073",
+      "t": "LibreOffice は OpenOffice と同じですか？"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].a": {
+      "h": "5e7bf6372861",
+      "t": "いいえ。ただし、同じ系譜を持っています。LibreOffice は OpenOffice のコードから生まれ、独自の開発元によって開発されています。ここで比較しているのは LibreOffice です。"
+    },
+    "alt:word:app:libreoffice-writer.rev.qa[1].sources[0]": {
+      "h": "c2153697d832",
+      "t": "LibreOffice のライセンスページ"
+    },
+    "alt:word:app:onlyoffice.intro": {
+      "h": "be211de20ea7",
+      "t": "ONLYOFFICE は、**Microsoft 独自のファイル形式を中心に作られた**無料のオフィススイートです。"
+    },
+    "alt:word:app:onlyoffice.slides[0].alt": {
+      "h": "ef25646b1b68",
+      "t": "ONLYOFFICE で開いたヨセミテ旅行記"
+    },
+    "alt:word:app:onlyoffice.slides[1].alt": {
+      "h": "85cceb69d14d",
+      "t": "変更履歴とコメントを含む写真撮影契約書を ONLYOFFICE で表示"
+    },
+    "alt:word:app:onlyoffice.slides[2].alt": {
+      "h": "8166dc7070dc",
+      "t": "同じ旅行記の目次と来訪者グラフを ONLYOFFICE で表示"
+    },
+    "alt:word:app:onlyoffice.slides[3].alt": {
+      "h": "5d77b337423a",
+      "t": "数式を含む研究論文を ONLYOFFICE で表示"
+    },
+    "alt:word:app:onlyoffice.slides[4].alt": {
+      "h": "a9f0d9a9dff4",
+      "t": "星雲の横長写真を載せたニュースレターを ONLYOFFICE で表示"
+    },
+    "alt:word:app:onlyoffice.rev.good[0]": {
+      "h": "16e6078e9fab",
+      "t": "**チームで共同執筆できます。** 開発元によると、Dropbox、Nextcloud、または自分のサーバーに接続すれば、複数人で1つの文書を同時に編集できます。"
+    },
+    "alt:word:app:onlyoffice.rev.good[1]": {
+      "h": "0e7aa2fd3443",
+      "t": "**ほとんどの文書で、PDF にしてもページ数は変わりませんでした。** 競合ツールの開発元が行った別の比較では、4製品の中で ONLYOFFICE のサーバー版が1位でした。"
+    },
+    "alt:word:app:onlyoffice.rev.good[2]": {
+      "h": "d4c9a2ddb121",
+      "t": "**Word の後なら、なじみやすい操作感です。** 上部に「ホーム」、「挿入」、「レイアウト」が並び、「ホーム」タブには各スタイルの見本が表示されます。"
+    },
+    "alt:word:app:onlyoffice.rev.bad[0]": {
+      "h": "b03d6cf130e1",
+      "t": "**保存したファイルでは、画像キャプションのスペースが失われることがあります。** 一部のファイルでは、隠れたコメントもテキストへのリンクを失っていました。"
+    },
+    "alt:word:app:onlyoffice.rev.bad[1]": {
+      "h": "e8311d8bd952",
+      "t": "**差し込み印刷にはオンラインの文書が必要です。** コンピューターに保存した文書に、名前の一覧を差し込んで手紙を作ることはできません。Word 用のマクロも書き直す必要があります。"
+    },
+    "alt:word:app:onlyoffice.rev.bad[2]": {
+      "h": "6307b3710cc1",
+      "t": "**1つのチームが数日分の作業を失いました。** 変更履歴とファイルバージョンの問題の後、エディターを切り替えました。"
+    },
+    "alt:word:app:onlyoffice.rev.q[0].text": {
+      "h": "5951a45a634f",
+      "t": "Word 文書の編集では、ONLYOFFICE のほうが Word より優れていると思います。"
+    },
+    "alt:word:app:onlyoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:word:app:onlyoffice.rev.q[1].text": {
+      "h": "44a15da058ba",
+      "t": "この1年、共同執筆に OnlyOffice を使っていますが、とてもよかったです。"
+    },
+    "alt:word:app:onlyoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News、2025年"
+    },
+    "alt:word:app:onlyoffice.rev.q[2].text": {
+      "h": "d40fc055aab2",
+      "t": "OnlyOffice には、きちんと機能する文字スタイルがほとんどありません。"
+    },
+    "alt:word:app:onlyoffice.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:word:app:onlyoffice.rev.q[3].text": {
+      "h": "eebb2b1f859f",
+      "t": "変更や文書のバージョン履歴を扱う際の深刻なバグ（後で広く知られているとわかりました）で数日分の作業を失い、数年前に OnlyOffice から移行しました。"
+    },
+    "alt:word:app:onlyoffice.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].q": {
+      "h": "3701c2a32a7e",
+      "t": "ONLYOFFICE を使うにはサーバーが必要ですか？"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].a": {
+      "h": "5e3d1a29c445",
+      "t": "いいえ。デスクトップアプリは無料で、ほかのアプリと同じようにパソコン上のファイルを開けます。複数人で同時に編集する場合に限り、サーバーまたは接続先のクラウドアカウントが必要です。"
+    },
+    "alt:word:app:onlyoffice.rev.qa[0].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE のウェブサイト"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].q": {
+      "h": "f946ec3c1031",
+      "t": "準備ができるまで、ほかの人に編集内容を見せないようにできますか？"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].a": {
+      "h": "e7a72ec278f7",
+      "t": "はい。オンラインで共同作業している場合に利用できます。Fast モードでは、入力した変更がすべてすぐに表示されます。Strict モードでは、保存するまで自分の編集内容はほかの人に表示されません。"
+    },
+    "alt:word:app:onlyoffice.rev.qa[1].sources[0]": {
+      "h": "f14a822a5bff",
+      "t": "ONLYOFFICE のウェブサイト"
+    },
+    "alt:word:app:genoffice-docs.intro": {
+      "h": "588f3899acee",
+      "t": "GenOffice Docsは、**文書そのものを編集するAIアシスタント**を備えた無料のワープロです。"
+    },
+    "alt:word:app:genoffice-docs.slides[0].alt": {
+      "h": "8aa81648c3ad",
+      "t": "GenOffice Docsで開いたヨセミテ旅行レポート"
+    },
+    "alt:word:app:genoffice-docs.slides[1].alt": {
+      "h": "9c98257b6b3f",
+      "t": "変更履歴とコメントを表示した、GenOffice Docsの写真撮影契約書"
+    },
+    "alt:word:app:genoffice-docs.slides[2].alt": {
+      "h": "65d679d25062",
+      "t": "GenOffice Docsで開いた同じレポートの目次と来訪者数のグラフ"
+    },
+    "alt:word:app:genoffice-docs.slides[3].alt": {
+      "h": "0922adb2ea59",
+      "t": "幅広い星雲の写真を載せたGenOffice Docsのニュースレター"
+    },
+    "alt:word:app:genoffice-docs.rev.intro": {
+      "h": "845d97098fea",
+      "t": "GenOffice Docsは、ページの横にアシスタントが表示されるワープロです。開発元によると、セクションの書き直しを頼むことも、パネルを閉じてWordと同じように入力することもできます。"
+    },
+    "alt:word:app:genoffice-docs.rev.good[0]": {
+      "h": "380b75689162",
+      "t": "**AI による書き換えを確認してから適用できます。** GenOffice によると、変更履歴をオンにすると、アシスタントが編集箇所を示すため、ひとつずつ適用するか却下するか選べます。"
+    },
+    "alt:word:app:genoffice-docs.rev.good[1]": {
+      "h": "6b0941940075",
+      "t": "**AI は誰のものか選べます。** Genspark でサインインしたり、OpenAI、Claude、Gemini 用に自分の API キーを追加したり、ローカルモデルを使ったりできると GenOffice は述べています。"
+    },
+    "alt:word:app:genoffice-docs.rev.good[2]": {
+      "h": "c68333c91811",
+      "t": "**オフラインで作業できます。** アシスタントを閉じてアカウントなしでコンピューター上のファイルを編集でき、オンラインアシスタントのみがテキストを外部送信すると GenOffice は述べています。"
+    },
+    "alt:word:app:genoffice-docs.rev.bad[0]": {
+      "h": "7648343f5203",
+      "t": "**自動PDF書き出しでは1ページ目のレイアウトが失われることがあります。** いくつかの国際連合ドキュメントでレターへッドやカスタムの1ページ目が失われました。"
+    },
+    "alt:word:app:genoffice-docs.rev.bad[1]": {
+      "h": "fffb0ead4e8d",
+      "t": "**変更履歴はスクリプトによる編集を見逃しました。** GenOffice Docsは、変更履歴がオンでもそれを通常テキストとして保存し、ウィンドウでの入力は確認していません。"
+    },
+    "alt:word:app:genoffice-docs.rev.bad[2]": {
+      "h": "a0fcdbd50712",
+      "t": "**複数人で同時に編集することはできません。**一度に編集できるのは1人です。アシスタントが変更を加える前にはコピーが保存されますが、自分で行った編集のコピーは保存されません。"
+    },
+    "alt:word:app:genoffice-docs.rev.q[0].text": {
+      "h": "f219cdd83b84",
+      "t": "GenOfficeでWord文書を開くと、MathTypeの数式が空白になります。Microsoft Wordでは正しく表示されます。"
+    },
+    "alt:word:app:genoffice-docs.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].q": {
+      "h": "cde13ffdd9df",
+      "t": "AIを使わずにGenOfficeを使えますか？"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].a": {
+      "h": "2c452a06bad7",
+      "t": "はい。アシスタントを閉じれば、アカウントやインターネット接続なしで使える通常のワープロになります。"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[0].sources[0]": {
+      "h": "265d95be89ef",
+      "t": "GenOfficeのドキュメント"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].q": {
+      "h": "240aabc7d116",
+      "t": "GenOfficeは文書をどこかに送信しますか？"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].a": {
+      "h": "59af6ff38139",
+      "t": "GenOfficeによると、通常の編集ではファイルはコンピューター上に保存されたままです。オンラインのアシスタントは、必要なテキストを受け取ります。Gensparkにサインインしている場合は、Genspark経由で送信されます。\n\n利用状況レポートにはファイル名や内容は含まれません。設定でオフにできます。"
+    },
+    "alt:word:app:genoffice-docs.rev.qa[1].sources[0]": {
+      "h": "dd866e756af7",
+      "t": "GenOfficeのプライバシーに関する説明"
+    },
+    "alt:word:out:libreoffice-writer.action": {
+      "h": "67b61773b481",
+      "t": "LibreOffice Writerを見る"
+    },
+    "alt:word:out:onlyoffice.action": {
+      "h": "e34586d59bf9",
+      "t": "ONLYOFFICEを見る"
+    },
+    "alt:word:out:genoffice-docs.action": {
+      "h": "561085927273",
+      "t": "GitHubのGenOffice"
+    },
+    "alt:word:compat.heading": {
+      "h": "b7c38ff214a8",
+      "t": "Word文書を持ち込めますか？"
+    },
+    "alt:word:compat.body": {
+      "h": "428404b4e21a",
+      "t": "**4つのエディターすべてが、Microsoft 365のサブスクリプションなしにWordファイルを開けます**。ウェブ版Wordもアカウントがあれば無料です。"
+    },
+    "alt:word:compat.evidence": {
+      "h": "67f04a20af3f",
+      "t": "WordファイルとPDFの確認方法"
+    },
+    "alt:word:compat.table.takeaway": {
+      "h": "2fe186243f80",
+      "t": "**改ページ、脚注、1ページ目はエディターを切り替えると変わることがあります**。"
+    },
+    "alt:word:compat.table.caption": {
+      "h": "10d2a6e428f5",
+      "t": "GOV.UK 文書12件を編集して Word で開き直し、別途22ファイル PDF 確認（GenOffice は21件を完了）を行いました。アプリごとの版またはツールについては「評価方法」を参照してください。"
+    },
+    "alt:word:compat.table.col[0]": {
+      "h": "523eccd52744",
+      "t": "Wordで正しく表示された"
+    },
+    "alt:word:compat.table.col[1]": {
+      "h": "86941b7832f4",
+      "t": "PDFでページ数が維持された"
+    },
+    "alt:word:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "確認結果"
+    },
+    "alt:word:compat.table.row[0].c[0]": {
+      "h": "1b2b26bb5426",
+      "t": "12件中9件"
+    },
+    "alt:word:compat.table.row[0].c[1]": {
+      "h": "4373c0a057ee",
+      "t": "22件中18件"
+    },
+    "alt:word:compat.table.row[0].c[2]": {
+      "h": "b938fcfcff70",
+      "t": "1件では表の黒い背景が失われ、白い見出しが白地に黒文字で表示されました。"
+    },
+    "alt:word:compat.table.row[1].c[0]": {
+      "h": "e6fbbbc070d6",
+      "t": "12件中3件"
+    },
+    "alt:word:compat.table.row[1].c[1]": {
+      "h": "fa9eded4271d",
+      "t": "22件中15件"
+    },
+    "alt:word:compat.table.row[1].c[2]": {
+      "h": "bb58e7ff8ec3",
+      "t": "ほとんどの文書はWordで開いたときと見た目が異なりました。ある文書では、**脚注が1ではなく8から始まりました**。"
+    },
+    "alt:word:compat.table.row[2].c[0]": {
+      "h": "1b2b26bb5426",
+      "t": "12件中9件"
+    },
+    "alt:word:compat.table.row[2].c[1]": {
+      "h": "4373c0a057ee",
+      "t": "22件中18件"
+    },
+    "alt:word:compat.table.row[2].c[2]": {
+      "h": "13b3bf1ad76c",
+      "t": "デスクトップ画面から保存したほかのファイルでは、**非表示のコメントとページのリンクが失われ**、画像のキャプションでは単語がつながってしまいました。"
+    },
+    "alt:word:compat.table.row[3].c[0]": {
+      "h": "884529cd532b",
+      "t": "12件中11件"
+    },
+    "alt:word:compat.table.row[3].c[1]": {
+      "h": "614f4f4597ec",
+      "t": "21件中18件"
+    },
+    "alt:word:compat.table.row[3].c[2]": {
+      "h": "f925c1213a73",
+      "t": "変更履歴がオンでスクリプトが文書を編集した場合、**通常テキストとして保存されました**（ウィンドウでの入力は確認していません）。国際連合の PDF 数件はレターヘッドを失いました。"
+    },
+    "orig:word:plans": {
+      "h": "5a5d338cf0bc",
+      "t": "Microsoft 365 Personalにはデスクトップ版Wordが含まれ、米国では1人あたり月額$9.99、または年額$99.99です。**Word for the webはMicrosoftアカウントがあれば無料で使えます。**"
+    },
+    "orig:word:guideLink": {
+      "h": "a150695a46d6",
+      "t": "無料のMicrosoft Word代替アプリを比較"
+    },
+    "orig:word:win.alt": {
+      "h": "e34472ba8b5a",
+      "t": "コーヒーに関する記事のスペルと文法を確認するMicrosoft Word for Mac"
+    },
+    "orig:word:slides[0].alt": {
+      "h": "e34472ba8b5a",
+      "t": "コーヒーに関する記事のスペルと文法を確認するMicrosoft Word for Mac"
+    },
+    "orig:word:slides[1].alt": {
+      "h": "8543bacd7bde",
+      "t": "Microsoft Word for Macで記事の横に表示された2人分のコメント"
+    },
+    "orig:word:slides[2].alt": {
+      "h": "08a21845d242",
+      "t": "Microsoft Word for Macでコーヒー飲料の表の上に開いた表のスタイル"
+    },
+    "orig:word:perf.summary": {
+      "h": "bdb5695d0c5e",
+      "t": "**長い図解入り文書を開いて保存する速度はLibreOffice Writerが最速で、原稿全体のテキスト置換はWordCraftが最速でした。** この編集にはONLYOFFICEで5分以上かかりましたが、Wordとほかの2つのエディターでは数秒でした。"
+    },
+    "orig:word:perf.scope": {
+      "h": "e58abafd9f4f",
+      "t": "本を開くのに最も時間がかかったのはWordでしたが、4つのエディターすべてで2秒以内に保存できました。"
+    },
+    "orig:word:perf.method": {
+      "h": "c12f3cd1ca7b",
+      "t": "2026年12月25日 · 各作業を3回行い、その中央値を使いました。本には209,128語と13枚の画像があります。繰り返しで長くしたバージョンを使いました。開いた文書は836,392語、49枚の画像、約1,300ページです。Openコマンドを実行してから、ファイルを選び、最初のページが表示され、入力したReturnが画面に反映されるまでの4つの待ち時間を合計しました。置換用の文書は1,672,744語です。大文字と小文字を区別し、「mountains」のような単語も含めて、“mountain”を“icefield”に5,168回置換しました。両方の単語はあらかじめ入力してあります。「Replace All」をクリックしてから最後の変更が画面に表示されるまでを計測し、保存したファイルですべての5,168件の変更を確認しました。保存用の文書は418,216語と25枚の画像で、計測前に“glacier”を708回置換しました。新しい名前で.docxファイルとして保存しました。保存を開始する最後のクリックまたはキー操作から、ファイルが完成するまでを計測しました。名前とフォルダを選ぶ時間は含みません。WordCraftのWeb版はChromeの保存画面を使って保存します。テキスト、置換結果、画像の枚数を確認しましたが、書式は確認していません。各アプリはM4チップ、メモリ16 GB、macOS 26.6.2搭載のそれぞれ別のMac miniで3回実行しました（Word 16.118.1、Chrome 159.0.8154.113上のWordCraft、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOfficeの3回分の保存結果は、別のログインによって最初の計測が乱れた後に、同じ一連の作業を繰り返して得たものです。"
+    },
+    "orig:word:perf.limits": {
+      "h": "f32acc7094d8",
+      "t": "このテストでは、書式がどの程度保たれるかは分かりません。LibreOfficeでは、新しい単語は約0.5秒後にページ上に表示されました。LibreOfficeがその後、単語の下に赤いスペルチェックの線を描画したため、計測時間は長くなりました。最後に見た目が変わるまでを計測しています。新しい単語が表示されるまでだけを計測した場合、LibreOfficeはA、WordCraftはCとなるため、どちらもB評価は僅差です。"
+    },
+    "orig:word:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全実行結果"
+    },
+    "orig:word:perf.note": {
+      "h": "8accc3bc24d7",
+      "t": "4つのアプリすべてで、同じ図解入りの本『The Range of Light』を使いました。時間を計測できるほど差が出るよう、文書が極端に長くなるまで本を繰り返し追加しました。"
+    },
+    "orig:word:perf.short[47fa83cc68d0]": {
+      "h": "262d4e22496b",
+      "t": "図解入り文書を開く\n836,000語 · 49枚の画像"
+    },
+    "orig:word:perf.short[520f4c636c06]": {
+      "h": "85cc307e7221",
+      "t": "5,168件すべてを置換\n1.7百万語"
+    },
+    "orig:word:perf.short[9ebde265ba77]": {
+      "h": "bf3e284012ab",
+      "t": "新しい.docxファイルを保存\n418,000語 · 25枚の画像"
+    },
+    "orig:word:st:word-file-layout.heading": {
+      "h": "7f54081eede7",
+      "t": "Wordのファイルは同じ見た目になりますか？"
+    },
+    "orig:word:st:word-file-layout.body": {
+      "h": "d9ea626342d1",
+      "t": "**WordCraftは、Wordと比較したPDFで単語を元の位置に最もよく保持しました**。\n\nLibreOffice Writerは1つのドキュメントで1行目を前のページへ移動しました。一部のGenOffice Docs PDFではレターへッドが失われました。\n\nWriterで保存したドキュメントでは、**脚注が1ではなく8から始まりました**。\n\n一部のONLYOFFICEファイルでは、隠れたコメントがページへのリンクを失い、画像キャプションで単語がくっついていました。"
+    },
+    "orig:word:st:word-file-layout.img[0].alt": {
+      "h": "e36c846bb8da",
+      "t": "Microsoft Wordでレイアウトした図書館の利用許諾ガイドの2ページ目"
+    },
+    "orig:word:st:word-file-layout.img[1].alt": {
+      "h": "e80ae27e230d",
+      "t": "LibreOffice Writerでの同じページ。先頭行が前のページに移動し、Wordでは次のページに表示される注がページ下部にあります"
+    },
+    "orig:word:st:word-file-layout.img[2].alt": {
+      "h": "6fccfc127a62",
+      "t": "ONLYOFFICEでの同じページ。すべての行がWordと同じ位置にあります"
+    },
+    "orig:word:st:word-file-layout.img[3].alt": {
+      "h": "aa66a2f7ff29",
+      "t": "GenOffice Docsでの同じページ。すべての行がWordと同じ位置にあります"
+    },
+    "orig:word:st:word-file-layout.credit[0]": {
+      "h": "404f2ffcaf7e",
+      "t": "アルバータ大学図書館"
+    },
+    "orig:word:st:word-file-layout.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "orig:word:st:word-file-layout.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:word:st:word-file-layout.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:word:st:word-file-layout.credit[4]": {
+      "h": "e24ad2a526ba",
+      "t": "別のベンチマーク"
+    },
+    "orig:word:st:word-file-layout.credit[5]": {
+      "h": "b74af9bbb299",
+      "t": "。その著者は競合ツールも開発しています"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.heading": {
+      "h": "7ba4dd4c507a",
+      "t": "WordCraftは表のレイアウトを保持できますか？"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.body": {
+      "h": "3b146272392c",
+      "t": "WordCraftは見出しを各ページで繰り返し、セルを結合し、行を並べ替えることができます。人々から**列幅のずれ**や表スタイルの変更に問題があることが報告されています。"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.img[0].alt": {
+      "h": "d429b1d7cb0b",
+      "t": "WordCraftで旅行日程をまとめた表。上部に表ツールが開いています。"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive、米国議会図書館"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[1]": {
+      "h": "652c9d686fdf",
+      "t": "。表に関する未解決の報告はこちらです："
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[2]": {
+      "h": "4950bfec9577",
+      "t": "表のスタイル"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[3]": {
+      "h": "6201111b83a0",
+      "t": "と"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[4]": {
+      "h": "0e4b5f08a787",
+      "t": "列幅"
+    },
+    "orig:word:st:wordcraft-pictures-and-tables.credit[5]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "cmp:word:gridIntro": {
+      "h": "54ed2de29c15",
+      "t": "**ONLYOFFICEは共有サービスを通じたリアルタイム編集に対応しています。**WordCraftでは、レビュー担当者がファイルをやり取りし、変更履歴を確認できます。"
+    },
+    "cmp:word:takeaway": {
+      "h": "bf5b78e3f4cc",
+      "t": "**長いレポートには LibreOffice Writer から始めてください**。身近な Word レイアウトには WordCraft や ONLYOFFICE を試してください。\n\n**ONLYOFFICE は接続サービスを通じて共有下書きを扱い**、GenOffice Docs はページ横に AI アシスタントを置きます。\n\n**他の人が毎日文書を編集する場合**、Word マクロを実行する場合、契約が正確な改ページに左右される場合は Word を使い続けてください。"
+    },
+    "cmp:word:method": {
+      "h": "3af5eaa7f457",
+      "t": "WordCraftは22件のPDF中13件で、語の少なくとも95%をWordでの位置から約2 mm以内に保持しました。ONLYOFFICEは7件でそうし、競合ツールの開発元による別途の比較は1,000ファイルにわたっていました。\n\nWordCraftのWebエディターで編集したコピーをWordで開き、PDF比較にはそのコマンドラインツールを用いました。国際連合の予算は44ページから53ページに増えました。\n\nWordは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。\n\nWordCraftの機能評価はBからCに下がりました。PDFへの書き出しと2つの原稿の比較が現在は部分的にあると数えられるためです。PDFへの書き出しはMacアプリの短いドキュメントでは成功しましたが、Web版ではファイルが得られませんでした。2つの原稿の比較にはWordCraftのデスクトップアプリが必要です。\n\nHomebrewは、確認した12か月それぞれでMac向けWordの新バージョンを記載しています。\n\n2026年12月23日にWord 16.118を自らテストし、引用、そのAI執筆パネル、テキスト列、検索と置換を確認しました。12月24日には、印刷せずにWord、ONLYOFFICE 10.0.0、GenOffice Docs 0.15.259の印刷ウィンドウでページの選択を探しました。Chromeでは、WordCraftが2ページと3ページをPDFに印刷しました。署名済みのAgent-NativeビルドはWordCraftのPDFをPreviewで開きましたが、そこから選択ページを印刷することは確認していません。デスクトップ版WordにはMicrosoftからLinux版がないため、Linuxで動作するはWordについてはゼロとして数え、機能の評価文字は変わりません。\n\n行とページの改行を比較するため、公開されたWordファイル22件を代替4製品のコマンドラインツールそれぞれで試しました。WordCraftについてはMacでバージョン0.21.0のコマンドラインツールを用いました。GenOffice Docsは21件を終え、その他は22件すべてを終えました。各ページを作成者がWordで作成したPDFと比較しました。WordCraftとONLYOFFICEは22ファイル中18件でページ数を保持し、GenOffice Docsは終えた21件中18件で保持し、LibreOffice Writerは22件中15件で保持しました。フォントを合わせることができなかったため、アラビア語ファイル1件と中国語ファイル1件は除外しました。Agent-NativeがインストールするWordCraftのWeb版は、その22ファイル確認にはかけていません。そのExportメニューは別途テストしました。WordCraftのMacアプリ、バージョン0.21.0でも短いドキュメントをPDFに書き出しました。別途のベンチマークでは、ONLYOFFICEのサーバー版が1位、旧版のWordCraft 0.19.1がこれら4製品の中で2位となっていました。\n\nGOV.UK（英国政府のWebサイト）で公開されたWordドキュメント20件を用いました。AIエージェントがそのうち18件分のWebページを自ら選び、固定のルールが残り2件を選びました。数える12件のうち、エージェントが選んだのは11件でした。両方のページ一覧は、どのアプリもコピーを保存する前に固定しました。その後、メール アドレスを含む3件のドキュメントを、確認に合格した同じページ一覧の他のファイルに置き換えました。その時点では一部のアプリが既にそれら3件のコピーを保存していましたが、私たちはそれら3件をWordで開いていませんでした。スクリプトが各ドキュメントに小さな編集を1つ行い、保存しました。Agent-NativeがインストールするWordCraft 0.21.0のWeb版、ONLYOFFICE 10.0.0自身のウィンドウ、LibreOffice Writer 26.8.4をウィンドウなしで用いました。GenOffice Docs 0.15.259については、作業に用いるウィンドウではなく、そのコマンドラインツールを用いました。保存したコピーをMacのMicrosoft Word 16.118で開き、そのページを原本と比較しました。数えるドキュメントは12件のみです。残り8件は、2台のテスト Macの両方になかったフォントを使用しているためです。\n\n4つのアプリすべてについて、原本がエディターで正しく見え、編集済みコピーがWordに戻っても正しく見えることが求められました。AIモデルは、どのアプリが保存したかを知らずに戻ってきたページを比較しました。最初の数え方の後、確認を1つ追加しました。12件中8件では、編集自体が何かを動かした可能性があるため、Wordでも同じ編集を行って再比較しました。Wordも行う変化はアプリの不利には数えません。そのルールは新しい結果を見る前に定めました。2回目のこの比較は1つのAIモデル、Claude Opus 5.6が行いました。結果が5件変わりました。もう1件のドキュメントが4つのアプリすべてから正しく戻り、もう1件はWordCraftからの戻りで不合格になりました。\n\nWordCraft自体では、元の12件中5件がWordでの見た目通りでした。その5件のうち4件も正しく戻ってきました。この確認ではMac自身のフォントを読み込むWordCraftコマンドを用いました。これをツールバーに追加する必要があります。GenOffice DocsではMacで元の7件が正しく見えました。そのうち6件が正しく戻り、コマンドラインツールは7件目でテキスト ボックスの編集を失いました。Writerから正しく戻った3件のドキュメントのうち、2件は元のフォントを備えたMacのWriterウィンドウでも正しく見えました。3件目では、チェックリストの項目2件が10ページから9ページへ移動していました。Linuxでの別途の読み込みテストでは代替フォントを用いました。ONLYOFFICE 10.0.0では、5つのフォントすべてをインストールしたMacで元の4件が正しく見えました。4件すべてが、Wordに正しく戻った編集済みコピー9件の中にありました。\n\n編集と保存に関する以前の確認（変更履歴を含む）では、ONLYOFFICE自身のウィンドウ、ウィンドウを開かずにLibreOffice Writerを実行するスクリプト、WordCraftとGenOffice Docsのコマンドラインツールを用いました。WordCraftのコマンドライン コピーは既存の変更履歴を保持しましたが、それらのコピーはWordで開いていません。GenOffice Docsのコマンドラインツールは、変更履歴を有効にしても新しい編集を通常のテキストとして保存しました。ONLYOFFICEは画像キャプションのスペースを落としたり、隠れたコメントとページのリンクを失ったりすることがありました。ONLYOFFICEでの共同編集やGenOffice DocsのAIアシスタントは試していません。WordCraftの引用スタイルとZotero対応はそのドキュメントに基づき、Wordの未テスト機能はMicrosoftのドキュメントに基づいています。\n\nエディターに関するレポートは、そのエディターを具体的に論じている場合、またはそのエディター固有の機能を評価している場合のみ数えます。オフィス スイート全般に関する一般的なコメントは数えません。GenOffice Docsに関する一次情報のレポートを17件見つけました。"
+    },
+    "cmp:word:row:word-files.note": {
+      "h": "28b8d47c0b24",
+      "t": "5つすべてで.docxを開き、編集して、再び.docxとして保存できます。"
+    },
+    "cmp:word:row:spelling-and-grammar.note": {
+      "h": "9081c8769740",
+      "t": "5つすべてでスペルを確認できます。Wordでは文法も確認できます。WordCraftの文法ルールは、一部の言語でよりシンプルです。文法確認には、LibreOffice WriterではLanguageToolを有効にでき、ONLYOFFICEでは無料のLanguageToolプラグインを使えます。GenOffice DocsではAIアシスタントを使います。"
+    },
+    "cmp:word:row:styles.note": {
+      "h": "ddc4b53cd5c7",
+      "t": "見出しのスタイルを一度変更すると、同じスタイルの見出しすべてに反映されます。"
+    },
+    "cmp:word:row:find-and-replace.note": {
+      "h": "0893634203b4",
+      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE、GenOffice Docsでは、文書全体の単語を置き換えられます。Word for Macでは、1回の操作で13か所を置換でき、保存して開き直しても変更が保持されました。"
+    },
+    "cmp:word:row:tables.note": {
+      "h": "93edc08ac2ee",
+      "t": "5つすべてでセルを結合したり分割したりできます。"
+    },
+    "cmp:word:row:pictures.note": {
+      "h": "1d605d2ef8f4",
+      "t": "5つすべてで、画像の周りにテキストをどのように配置するか選べます。"
+    },
+    "cmp:word:row:comments.note": {
+      "h": "8e589a0de871",
+      "t": "5つすべてで、誰の発言かをテキストの横に表示できます。"
+    },
+    "cmp:word:row:print.note": {
+      "h": "155a59917cfa",
+      "t": "Word、LibreOffice Writer、ONLYOFFICE、GenOffice Docs はページ範囲を提供します。Agent-Native では WordCraft で Print を選び、その後 PDF ビューアーから印刷してください。選択ページには Chrome の印刷ダイアログを使ってください。Agent-Native 経由のページ範囲は確認していません。"
+    },
+    "cmp:word:row:tracked-changes.note": {
+      "h": "a0bd3da26baa",
+      "t": "5つすべてで、返ってきた草稿の変更を1つずつ承認または却下できます。"
+    },
+    "cmp:word:row:pdf-export.note": {
+      "h": "711d4f204b74",
+      "t": "WordCraftのMacアプリでは、短い文書をPDFに書き出せました。ウェブ版では文書をPDFに書き出せませんでしたが、.docxとしての保存はできました。GenOffice Docsでは、コマンドラインツールでPDFを作成しました。"
+    },
+    "cmp:word:row:headers-and-footers.note": {
+      "h": "9b8d1a3123c6",
+      "t": "5つすべてでヘッダーとフッターを使えます。LibreOffice Writerでは、ページスタイルを使って最初のページを別の形式にできます。"
+    },
+    "cmp:word:row:contents-list.note": {
+      "h": "b7247395d428",
+      "t": "5つすべてで見出しから一覧を作成し、更新できます。"
+    },
+    "cmp:word:row:multilevel-lists.note": {
+      "h": "5ca9850d807a",
+      "t": "5つすべてで、契約書やアウトラインに必要な番号付きリストの入れ子を作成できます。"
+    },
+    "cmp:word:row:footnotes.note": {
+      "h": "1717ee960c1a",
+      "t": "5つすべてで脚注に番号が自動で付きます。"
+    },
+    "cmp:word:row:compare-drafts.note": {
+      "h": "603c26802c2c",
+      "t": "変更履歴を記録せずにコピーを編集する場合に便利です。WordCraft のデスクトップアプリではこれができます。Agent-Native 版では、比較用に2つ目のファイルを開けません。"
+    },
+    "cmp:word:row:offline-writing.note": {
+      "h": "1f29facdca30",
+      "t": "Word のデスクトップアプリと4つの無料アプリは、どれもインターネット接続なしで使えます。AI 機能は、モデルをパソコン上で実行する場合を除き、接続が必要です。"
+    },
+    "cmp:word:row:document-translation.note": {
+      "h": "26016a5420cc",
+      "t": "Word では文書を翻訳できます。ONLYOFFICE の無料プラグインでは、選択したテキストを翻訳できます。ヘルプによると、AI に接続すれば文書全体も翻訳できます。GenOffice Docs では、アシスタントを使って選択範囲または文書全体を翻訳できます。LibreOffice Writer では、無料の LibreThinker 拡張機能を使って選択範囲または全文を翻訳できますが、全文を翻訳すると書式が失われます。WordCraft には翻訳機能がありません。"
+    },
+    "cmp:word:row:dictation.note": {
+      "h": "0f06d69d626a",
+      "t": "Word には音声入力が標準搭載されています。ONLYOFFICE には音声入力用のプラグインがありますが、Chrome のウェブ版でのみ使え、デスクトップアプリでは使えません。WordCraft はまだ音声入力に対応していませんが、パソコン本体の音声入力は使える可能性があります。GenOffice Docs にはアシスタント向けの実験的な音声コマンドが記載されていますが、音声での文字入力には対応していません。Mac 版の LibreOffice Writer には、Mac 本体の音声入力を使うメニュー項目があります。"
+    },
+    "cmp:word:row:mail-merge.note": {
+      "h": "08a084cf6604",
+      "t": "Word と LibreOffice Writer では、差し込み印刷した手紙を印刷またはメール送信できます。WordCraft と GenOffice Docs では手紙を作成できますが、送信はできません。ONLYOFFICE の差し込み印刷はオンラインに保存した文書で使えますが、パソコン上のファイルには使えません。"
+    },
+    "cmp:word:row:citations.note": {
+      "h": "31d5ec05adb1",
+      "t": "WordCraft と LibreOffice Writer には引用ツールが標準搭載されています。ONLYOFFICE では Zotero または Mendeley のプラグインを使います。GenOffice Docs は Zotero に対応しています。Mac 版 Word では、自分で作成したテスト文書に架空の出典を1件追加し、Insert Citation と Works Cited が使えることを確認しました。"
+    },
+    "cmp:word:row:columns.note": {
+      "h": "26a6f45df7a8",
+      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE、GenOffice Docs では、ニュースレターのようにテキストを段組みにできます。Mac 版 Word では、文書全体を2段組みにして保存し、開き直しても設定が保たれました。テスト文書に入れた固定幅の表は、右端からはみ出しました。"
+    },
+    "cmp:word:row:equations.note": {
+      "h": "7ac54eeb0a5e",
+      "t": "5つすべてに数式エディターがあります。GenOffice DocsはWordの数式を開けます。\n\n私たちの論文では、1つのyの上のバーがずれた位置にありました。"
+    },
+    "cmp:word:row:ai-writing-help.note": {
+      "h": "9d52b89386f9",
+      "t": "Mac 版 Word では、Copilot ボタンを押すと文書の編集を提案するパネルが開きました。対象となる Microsoft 365 サブスクリプションまたは Copilot ライセンスがあれば、Copilot で Mac 版 Word の文章を下書きしたり書き直したりできます。これは試していません。ONLYOFFICE では、AI サービスまたは自分のパソコン上のモデルを用意して接続する必要があります。GenOffice Docs では Genspark にサインインするか、別の AI を接続できます。サービスによっては利用料がかかります。LibreOffice Writer の無料 LibreThinker 拡張機能には、自分のモデルを接続せずに使える AI アシスタントがあります。WordCraft に独自の AI はありませんが、技術的な設定をすれば Claude など外部の AI を接続できます。"
+    },
+    "cmp:word:row:existing-word-macros.note": {
+      "h": "da0483258f8b",
+      "t": "WordCraft はファイル内のマクロを保持しますが、実行はできません。LibreOffice Writer のマクロ対応は不完全で、編集が必要になる場合があります。ONLYOFFICE には JavaScript で記述する独自のマクロがあるため、Word のマクロは書き直す必要があります。GenOffice Docs では、開けるファイルの一覧にマクロ有効 Word 文書 (.docm) がありません。マクロが必要な場合は Word を使い続けてください。"
+    },
+    "cmp:word:row:live-coauthoring.note": {
+      "h": "cbc9450e1473",
+      "t": "Word では複数人が1つの共有文書に入力できます。ONLYOFFICE では独自のクラウドまたは自分のサーバーを使えば共同編集できますが、無料のデスクトップアプリ単体ではできません。WordCraft、LibreOffice Writer、GenOffice Docs では、ファイルを受け渡して作業します。"
+    },
+    "cmp:word:row:runs-on-linux.note": {
+      "h": "8c94e954a01a",
+      "t": "WordCraft、LibreOffice Writer、ONLYOFFICE、GenOffice Docs はすべて Linux 版を持っています。デスクトップ Word は Windows と Mac のみで動作します。2026年4月時点の Rhode Island College の Microsoft 365 デスクトップ要件は、対応 Windows と macOS バージョンを挙げ、Linux 版はありません。ウェブ版 Word はブラウザーで動作する別版であり、Linux で Wine 経由で Windows 版を実行することは別経路であり、Microsoft の Linux 版ではありません。"
+    },
+    "cmp:word:fb[0].love": {
+      "h": "ee97806779fa",
+      "t": "**共同編集者の変更がすぐに見える。** 変更が加えられるたびに表示される点を気に入っている人がいます。"
+    },
+    "cmp:word:fb[0].miss": {
+      "h": "b15526addb35",
+      "t": "**画像を迷わず動かせる。** Word をほぼずっと使っている人でも、画像の配置ルールは説明できないそうです。"
+    },
+    "cmp:word:fb[0].q[0].text": {
+      "h": "66d8140cc5bf",
+      "t": "共同編集者が変更すると、その内容がすぐに表示されます。2台の異なるデバイスで、同時に1つのファイルを編集できます。こういう同期機能が欲しいです。"
+    },
+    "cmp:word:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:word:fb[0].q[1].text": {
+      "h": "331bd75fc7c3",
+      "t": "Word 文書で画像を動かしてみてください。ずっと MS Word を使っているのに、いまだに配置のルールがわかりません（笑）。"
+    },
+    "cmp:word:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[1].love": {
+      "h": "eed55aa4110b",
+      "t": "ある人は、WordCraft は**一度もクラッシュしていない**と話し、機能の90%はすでにそろっていると見ています。"
+    },
+    "cmp:word:fb[1].miss": {
+      "h": "5989982aa5b1",
+      "t": "ある Mac ユーザーは、テキスト行を見出しに変えたときに WordCraft が**クラッシュした**と話しています。"
+    },
+    "cmp:word:fb[1].q[0].text": {
+      "h": "3c068a6a74db",
+      "t": "一度もクラッシュしていないし、機能もすでに90%そろっています。"
+    },
+    "cmp:word:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[1].q[1].text": {
+      "h": "6957e91690f6",
+      "t": "PhotoCraft や WordCraft など、スイート内のアプリを使っていますが、正直なところ、まだ足りないと感じる機能はありません。"
+    },
+    "cmp:word:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[1].q[2].text": {
+      "h": "69a34715d60f",
+      "t": "テキストを見出しに変えたら、M4 MacBook でクラッシュしてしまいました。"
+    },
+    "cmp:word:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[2].love": {
+      "h": "6a9c66b66505",
+      "t": "2人が LibreOffice Writer を**長い作品の執筆**に使って高く評価しています。1人は小説に、もう1人は博士論文全体に使いました。別の人は**Word ユーザーとファイルをやり取り**していますが、問題はほとんどないそうです。"
+    },
+    "cmp:word:fb[2].miss": {
+      "h": "cba560d69a6e",
+      "t": "Word との**ファイルのやり取りに困った**人が複数います。ある人は、LibreOffice で開いた Word ファイルの見た目が今も異なると話しています。小規模な家族経営の会社は、文書の配置がずれてしまうため Word に戻しました。Mac App Store 版は $8.99 です。LibreOffice の公式サイトからは無料でダウンロードできます。"
+    },
+    "cmp:word:fb[2].q[0].text": {
+      "h": "1a4af8dce540",
+      "t": "Writer で小説を書くのは楽しいです。"
+    },
+    "cmp:word:fb[2].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:word:fb[2].q[1].text": {
+      "h": "8f6d8c97adc1",
+      "t": "博士論文をすべて LibreOffice Writer で書きましたが、問題はありませんでした。"
+    },
+    "cmp:word:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[2].q[2].text": {
+      "h": "f93f1d8429e8",
+      "t": "ほとんどの場合、問題なく使えて、Word を使う人とも文書をやり取りできます。"
+    },
+    "cmp:word:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[2].q[3].text": {
+      "h": "aceaae6b1989",
+      "t": "…既存の文書の見た目がずれてしまったため、Word に戻すことになりました。"
+    },
+    "cmp:word:fb[2].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:word:fb[3].love": {
+      "h": "d58e0b0e432b",
+      "t": "**Word ファイルの扱い方**や、共同で執筆できるところが好評です。"
+    },
+    "cmp:word:fb[3].miss": {
+      "h": "70cd1c124d40",
+      "t": "数年前、**数日分の作業を失った**ことをきっかけに使うのをやめた人がいます。"
+    },
+    "cmp:word:fb[3].q[0].text": {
+      "h": "6f61e63a9cee",
+      "t": "「履歴書」のような文書を Word と ONLYOFFICE の両方で編集していますが、書式の違いは見当たりません。"
+    },
+    "cmp:word:fb[3].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[3].q[1].text": {
+      "h": "44a15da058ba",
+      "t": "この1年、共同執筆に OnlyOffice を使っていますが、とても良いです。"
+    },
+    "cmp:word:fb[3].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:word:fb[3].q[2].text": {
+      "h": "8d77fec3d3a8",
+      "t": "数日分の作業を失ったことをきっかけに、数年前に使うのをやめました。"
+    },
+    "cmp:word:fb[3].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:word:fb[4].miss": {
+      "h": "0525b877ef54",
+      "t": "古い .doc ファイルを .docx に変換したとき、**ヘッダーとフッターがずれた**という人がいます。"
+    },
+    "cmp:word:fb[4].q[0].text": {
+      "h": "d578361c59a0",
+      "t": "変換するとレイアウトが崩れることがよくあります（表の幅、ページ設定、フォント、ヘッダーやフッターの位置がずれます）。"
+    },
+    "cmp:word:fb[4].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "cmp:word:trial.summary": {
+      "h": "bdb5695d0c5e",
+      "t": "**長い画像入り文書を最も速く開いて保存できたのは LibreOffice Writer で、原稿全体のテキスト置換が最も速かったのは WordCraft でした。** この置換には ONLYOFFICE で5分以上かかりましたが、Word とほかの2つのエディターでは数秒でした。"
+    },
+    "cmp:word:trial.method": {
+      "h": "ea621eae9f77",
+      "t": "4つのアプリすべてで、同じ画像入りの本『The Range of Light』を使いました。時間を計れるほど差が出るよう、繰り返し複製して通常より長い文書を作りました。2026年12月25日 · 各作業を3回行い、その中央値を使いました。本の本文は209,128語、画像は13枚です。繰り返し複製した長い版を使いました。開くテストでは836,392語、画像49枚、約1,300ページの文書を使いました。「開く」コマンドを選ぶ、ファイルを選ぶ、最初のページが表示される、入力した Return がページに表示される、という4つの待ち時間を合計しました。置換テストの文書は1,672,744語です。「mountain」を「icefield」に5,168か所置換しました。大文字小文字を区別し、「mountains」などの語も対象にしました。置換する語と置換後の語は、どちらもあらかじめ入力してありました。「すべて置換」をクリックしてから画面上の最後の変更が終わるまで計測し、保存したファイルで5,168か所すべてが置換されたことを確認しました。保存テストの文書は418,216語、画像25枚で、計測前に「glacier」を708か所置換しました。新しい名前で .docx ファイルとして保存しました。保存を開始する最後のクリックまたはキー入力から、ファイルの保存完了までを計測しました。名前とフォルダの選択時間は含みません。WordCraft のウェブ版では、Chrome の保存ウィンドウを使います。テキスト、置換箇所、画像の数を確認しましたが、書式は確認していません。各アプリを、M4 チップ、メモリ16 GB、macOS 26.6.2 の Mac mini でそれぞれ3回実行しました（Word 16.118.1、Chrome 159.0.8154.113 の WordCraft、LibreOffice Writer 26.8.4.1、ONLYOFFICE 10.0.0）。LibreOffice の保存3回分の記録は、別のログインで最初の測定が乱れた後、同じ手順を繰り返して得たものです。このテストでは、書式がどれだけ保たれるかはわかりません。LibreOffice では新しい語が約0.5秒でページに表示されました。LibreOffice がその後、語の下に赤いスペルチェック線を描画したため、計測時間はそれより長くなりました。画面上の最後の変更までを計測しています。新しい語だけで計測した場合、LibreOffice は A、WordCraft は C となるため、どちらも B という評価は境界に近い判定です。"
+    },
+    "cmp:word:qa[0][0]": {
+      "h": "4e38cb04d328",
+      "t": "Microsoft Word の無料の代替アプリで最もおすすめなのは？"
+    },
+    "cmp:word:qa[0][1]": {
+      "h": "b12560be7279",
+      "t": "**自分のドキュメントには、まずLibreOffice Writerから始めてください。** 私たちが確認したWord機能のうち、他の3つより多くをカバーしています。\n\nWordCraftはWordに最も近く感じられ、私たちのPDFではONLYOFFICEより頻繁にテキストの位置を保持しました。まだアルファ版です。\n\nONLYOFFICEの方が確立しており、そのサーバー版は別の比較でより高いスコアでした。ページの横にAIアシスタントが欲しい場合はGenOffice Docsを試してください。"
+    },
+    "cmp:word:qa[0][2]": {
+      "h": "1a409c1334c5",
+      "t": "比較したすべての機能"
+    },
+    "cmp:word:qa[1][0]": {
+      "h": "1d470746cd19",
+      "t": "変更履歴は引き継がれますか？"
+    },
+    "cmp:word:qa[1][1]": {
+      "h": "03f67e25c1c9",
+      "t": "**4つすべて、確認したファイルで既存の変更履歴を保持していました。** WordCraft、LibreOffice Writer、ONLYOFFICE は新しい編集にも変更履歴を記録しました。\n\nGenOffice Docs では、変更履歴をオンにしていても、スクリプトによる編集は通常のテキストとして戻ってきました。GenOffice Docs に直接入力した編集や、Word での変更履歴の見え方は確認していません。"
+    },
+    "cmp:word:qa[1][2]": {
+      "h": "ec437d91e0e4",
+      "t": "ONLYOFFICE の変更履歴"
+    },
+    "cmp:word:qa[2][0]": {
+      "h": "5105b54cbdd6",
+      "t": "Word を使わずに、2人で同時に文書を編集できますか？"
+    },
+    "cmp:word:qa[2][1]": {
+      "h": "3fa11a2d249c",
+      "t": "**ここで紹介した4つの無料アプリのうち、これができるのは ONLYOFFICE だけです。** クラウドサービスまたは自分のサーバーへの接続が必要です。WordCraft、LibreOffice Writer、GenOffice Docs では、一度に1人ずつ編集します。"
+    },
+    "cmp:word:qa[2][2]": {
+      "h": "b1c2fb10c6ba",
+      "t": "ONLYOFFICE での共同編集"
+    },
+    "cmp:word:qa[3][0]": {
+      "h": "84ab001a9d0d",
+      "t": "Word のマクロは使えますか？"
+    },
+    "cmp:word:qa[3][1]": {
+      "h": "cf1ee51dec00",
+      "t": "**マクロが必要なら、Word を使い続けてください。** LibreOffice Writer の対応は不完全で、ヘルプにも編集が必要な場合があると記載されています。WordCraft はマクロを実行できませんが、ファイル内には保持されます。ONLYOFFICE は独自のマクロを使います。"
+    },
+    "cmp:word:qa[3][2]": {
+      "h": "af8bd4e5f8f6",
+      "t": "LibreOffice での Word マクロ"
+    },
+    "cmp:word:qa[4][0]": {
+      "h": "91847787ddfa",
+      "t": "Microsoft Word は無料で使えますか？"
+    },
+    "cmp:word:qa[4][1]": {
+      "h": "2e688b7f63c0",
+      "t": "**はい、ブラウザーで使えます。** Word for the web は Microsoft アカウントがあれば無料です。ここで紹介する4つのアプリは、パソコンで無料で使えます。"
+    },
+    "cmp:word:qa[4][2]": {
+      "h": "76835db37bd4",
+      "t": "Microsoft 365 Personal"
+    },
+    "cmp:word:qa[5][0]": {
+      "h": "227751696e24",
+      "t": "Microsoft Word を使い続けたほうがよいのはどんな人ですか？"
+    },
+    "cmp:word:qa[5][1]": {
+      "h": "83bb1c37ca7c",
+      "t": "**毎日ほかの人と文書を編集する場合**や、マクロを使う場合、ページ番号の位置がずれると問題になる場合は、Word を使い続けるのがおすすめです。"
+    },
+    "cmp:word:qa[5][2]": {
+      "h": "5bd6b25b51b2",
+      "t": "Word に含まれる機能"
+    },
+    "cmp:word:add[0].scope": {
+      "h": "f15cb4c5073c",
+      "t": "1 台の Mac で実施した 3 ラウンド · 2026年12月26日と27日"
+    },
+    "cmp:word:add[0].metric": {
+      "h": "bc6add2ecb65",
+      "t": "2,400 ページの Word ドキュメントの編集"
+    },
+    "cmp:word:add[0].summary": {
+      "h": "b8f59e0e0c40",
+      "t": "**LibreOffice Writer はドキュメントを開いて最終行を編集するまでに 2.74 秒かかりました。GenOffice Docs は 34.92 秒かかりました。** GenOffice ではテキストが早く表示されましたが、必要なのは最終ページでした。全 2,400 ページの読み込みを待つ時間に約 33 秒が費やされました。より短いドキュメントでは体感が異なる場合があります。\n\nGenOffice の開く時間 3 回は 32.26 秒から 46.86 秒の範囲で、その差は中央値の 42% でした。このばらつきではどちらの評価も変わらないため、3 ラウンドで終了しました。どちらのアプリでも各実行から読み込み待ち時間を差し引いても、GenOffice の評価は D (20.6 点) のままでした。\n\nGenOffice Docs は D、LibreOffice Writer は A という評価でした。図解された Word テストでは異なるファイルと作業を使用したため、評価をテスト間で比較することはできません。"
+    },
+    "cmp:word:add[0].method": {
+      "h": "2dc4e3c5370b",
+      "t": "同じ Mac で、各ラウンドごとに各アプリを再起動し、3 回の計測時間の中央値を採用しました。まず短いファイルを開き、次にファイル選択ダイアログから 837,604 ワードのドキュメントを開き、末尾に移動して最後の文字を削除するまでの時間を計測しました。その文字を削除して新規コピーをその場で保存する時間、および “sluice” を “floodgate” に 2,743 回置換する時間も計測しました。\n\n3 ページのテストファイルの PDF 出力はいずれも、GenOffice では 1 行が 2 ページ目の下部と 3 ページ目の上部に分割され、文字が切断されました。Writer では正しく出力されました。計測前に、PDF 出力ではなくすべて置換を選択しました。第 1 ラウンドの後、誰も計測時間を確認する前に、タイマーが保存ウィンドウを繰り返し却下したため、どちらのアプリでも「名前を付けて保存」から「保存」に切り替えました。試行実行が失敗した後、ファイル確認の間隔の許容上限を 10 ミリ秒から 50 ミリ秒に上げました。\n\nどちらのアプリもサインアウトした状態で、ネットワークアクセスありで実行されました。GenOffice は起動時と作業の間に自動的に接続を行いました。テスト対象は GenOffice 0.15.259 と LibreOffice 26.8.4.1 です。GenOffice は 0.15.893 を提示しましたが、インストールせずにそのままにしました。"
+    },
+    "cmp:word:trial.gn[GenOffice Docs]": {
+      "h": "dac4aeaccd5b",
+      "t": "Mac では、2,400ページの文書を開く、編集する、保存する、テキストを置き換える作業について、GenOffice Docs と LibreOffice Writer を比較しました。"
+    }
+  }
+}

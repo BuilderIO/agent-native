@@ -76,6 +76,15 @@ describe("set-recording-overlays under contention", () => {
     state.written = [];
   });
 
+  it("does not rewrite an unreadable timeline on retry", async () => {
+    state.reads = [
+      { id: "rec_1", editsJson: editsWith([]) },
+      { id: "rec_1", editsJson: '{"trims":[null]}' },
+    ];
+    state.writeWins = [false, true];
+    await expect(run([box("r1", 1000)])).rejects.toThrow("Saved trims");
+    expect(state.written).toHaveLength(1);
+  });
   it("retries when something else changed the trims", async () => {
     const overlays = [box("r1", 1_000)];
     state.reads = [

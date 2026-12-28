@@ -82,6 +82,7 @@ function defaultDispatchBasePath(sourceApp?: string): string | null {
 
 const ERROR_FAILURE_REASONS = new Set([
   "builder-error",
+  "builder-rejected",
   "builder-not-connected",
   "credential-store-unavailable",
 ]);

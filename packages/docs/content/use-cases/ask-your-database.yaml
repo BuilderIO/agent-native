@@ -67,13 +67,13 @@ integrations:
         - name: HubSpot
         - name: PostHog
       body: Connect Stripe, HubSpot or PostHog, so an answer can put database numbers next to revenue, deals or product events.
-    - title: Connect anything through MCP
+    - title: Connect more tools through MCP
       logos:
         - name: Supabase
         - name: Neon
         - name: Notion
       more: true
-      body: Connect the tools your team uses through MCP, or add any MCP server by its URL.
+      body: Connect the tools your team uses through MCP, or add a compatible remote MCP server by its URL.
 other_uses:
   heading: Other things you can do with Agent-Native Analytics
   cards:
@@ -100,4 +100,4 @@ faqs:
     - q: How do I know an answer is right?
       a: Check the query behind it. Ask the agent to show its SQL, or open **View SQL** on a dashboard chart. You can also ask which tables and filters it used. The agent marks a number **Unverified** when no live query ran.
     - q: How is this different from asking ChatGPT about a CSV export?
-      a: "A chat assistant answers from the file you exported, so every new question starts with a new export. Analytics queries your warehouse directly, uses your team's metric definitions, and keeps the answers you need again on a dashboard. That's an [agentic app](https://www.agent-native.com/articles/what-is-an-agent-native-app/): the brains of an agent, the intuitiveness of an app."
+      a: "A chat assistant answers from the file you exported, so every new question starts with a new export. Analytics is an [agentic app](https://www.agent-native.com/docs/what-is-agent-native/) that queries your warehouse directly, uses your team's metric definitions, and keeps the answers you need again on a dashboard."

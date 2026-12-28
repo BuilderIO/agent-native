@@ -389,6 +389,7 @@ export async function recommendedAgentFrames(
   const { agentSegments } = await loadAgentTranscript(
     recording.id,
     sourceDurationMs,
+    recording.editsJson,
   );
   const seen = new Set<number>();
   const frames: AgentFrameSuggestion[] = [];

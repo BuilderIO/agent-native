@@ -5,11 +5,13 @@
     "runs": [
       {
         "app": "Microsoft Excel",
-        "ms": [81, 80, 71, 79, 141]
+        "ms": [81, 80, 71, 79, 141],
+        "edition": "Mac"
       },
       {
         "app": "GridCraft",
-        "ms": [69, 46, 37, 45, 44]
+        "edition": "Web",
+        "outputsVerified": 5
       }
     ]
   },
@@ -19,11 +21,13 @@
     "runs": [
       {
         "app": "Microsoft Word",
-        "ms": [340, 360, 341, 337, 568]
+        "ms": [340, 360, 341, 337, 568],
+        "edition": "Mac"
       },
       {
         "app": "WordCraft",
-        "ms": [86, 89, 62, 62, 56]
+        "edition": "Web",
+        "outputsVerified": 5
       }
     ]
   },
@@ -33,11 +37,13 @@
     "runs": [
       {
         "app": "Microsoft PowerPoint",
-        "ms": [392, 383, 398, 373, 441]
+        "ms": [392, 383, 398, 373, 441],
+        "edition": "Mac"
       },
       {
         "app": "DeckCraft",
-        "ms": [298, 288, 295, 293, 297]
+        "edition": "Web",
+        "outputsVerified": 5
       }
     ]
   }

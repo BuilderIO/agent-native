@@ -1,0 +1,589 @@
+{
+  "locale": "ko-KR",
+  "units": {
+    "alt:wispr-flow:lead": {
+      "h": "d141de57b6a9",
+      "t": "Wispr Flow를 떠나는 것을 생각 중인가요. 클라우드 받아쓰기를 유지하고 월 비용을 낼까요, 아니면 **본인 컴퓨터에서 무료로 받아쓰기를 실행할까요**? Hex, Handy, OpenWhispr은 그 선택을 세 가지 다른 방식으로 택합니다."
+    },
+    "alt:wispr-flow:overview": {
+      "h": "0a70646269ad",
+      "t": "Wispr Flow는 클라우드에서 음성을 텍스트로 변환하고 현재 사용 중인 앱에 맞춰 문장을 다듬어 줍니다. 무료 요금제에는 주간 사용 한도가 있으며, 이 요금제에서는 모델 학습이 기본으로 켜져 있습니다.\n\nHex, Handy, OpenWhispr은 무료 오픈소스 앱이며 모두 사용자의 컴퓨터에서 직접 음성을 변환합니다. Hex는 텍스트 정리 단계와 직접 지정하는 어휘 목록을 제공합니다. Handy는 단순하고 완전히 오프라인으로 동작합니다. OpenWhispr은 AI 정리 기능과 어시스턴트를 더하며, 로컬 모델이나 사용자가 직접 연결한 클라우드 제공업체를 사용할 수 있습니다."
+    },
+    "alt:wispr-flow:orig.intro": {
+      "h": "8d38f2c60045",
+      "t": "Wispr Flow는 **커서가 있는 곳에 정리된 텍스트를 넣는** 호스팅 받아쓰기 앱입니다."
+    },
+    "alt:wispr-flow:orig.rev.intro": {
+      "h": "54120ec03113",
+      "t": "**클라우드를 수용한다면 Wispr Flow는 여전히 다듬어진 어디서나 쓰는 옵션입니다.** Mac, Windows, iPhone, Android에서 텍스트 주변 앱에 맞춰 다듬습니다. 제작자는 전사가 항상 클라우드에서 일어나며 무료와 Pro에서는 모델 학습이 기본으로 켜져 있다고 합니다."
+    },
+    "alt:wispr-flow:orig.rev.good[0]": {
+      "h": "b86e81a38398",
+      "t": "**어떤 앱에서도 받아쓰기를 합니다.** Wispr Flow는 가격 페이지에 어떤 앱에서도 받아쓰기를 할 수 있다고 나열하며 앱 이름과 주변 텍스트 상자를 고려하는 다듬기를 제공합니다."
+    },
+    "alt:wispr-flow:orig.rev.good[1]": {
+      "h": "2fde94e317c9",
+      "t": "**휴대폰에서도 실행됩니다.** Wispr Flow는 Mac, Windows, iPhone, Android 앱을 제공하며 여기 무료 앱 셋 중에는 없습니다."
+    },
+    "alt:wispr-flow:orig.rev.bad[0]": {
+      "h": "4062c09cd1d4",
+      "t": "**전사는 항상 클라우드에서 일어납니다.** Wispr 자체 데이터 제어 페이지가 그렇게 밝히므로 Wispr Flow에는 오프라인 받아쓰기가 없습니다."
+    },
+    "alt:wispr-flow:orig.rev.bad[1]": {
+      "h": "b69b1bcdf175",
+      "t": "**모델 학습은 Free와 Pro에서 기본으로 켜져 있습니다.** Wispr 도움말 센터는 Settings > Data and Privacy에서 끈 경우나 가입 시 Don't use my data for training 옵션을 선택하지 않는 한 켜져 있다고 합니다."
+    },
+    "alt:wispr-flow:orig.rev.bad[2]": {
+      "h": "38ebd288a398",
+      "t": "**무료 요금제는 소진됩니다.** Free에는 주간 받아쓰기 허용량이 포함됩니다. Pro는 월 $15이며 연간 결제 시 월 $12입니다."
+    },
+    "alt:wispr-flow:orig.rev.q[0].text": {
+      "h": "48b75e55df3d",
+      "t": "Wispr Flow는 받아쓰기에서 놀랄 만큼 뛰어납니다"
+    },
+    "alt:wispr-flow:orig.rev.q[0].source": {
+      "h": "e7b2676ccd6f",
+      "t": "Hacker News, August 2025"
+    },
+    "alt:wispr-flow:orig.rev.q[1].text": {
+      "h": "9a1d3f83b703",
+      "t": "분명한 회귀가 있습니다. Word Error Rate가 9.0%에서 11.2%로 올랐습니다 (낮을수록 좋습니다)"
+    },
+    "alt:wispr-flow:orig.rev.q[1].source": {
+      "h": "65fb754378fe",
+      "t": "Hacker News, June 2026"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].q": {
+      "h": "335c8cae951c",
+      "t": "Wispr Flow는 무료인가요?"
+    },
+    "alt:wispr-flow:orig.rev.qa[0].a": {
+      "h": "698eff77408b",
+      "t": "**부분적으로 그렇습니다.** Free에는 주간 받아쓰기 허용량이 포함됩니다. Pro는 월 $15이며 연간 결제 시 월 $12로 무제한 받아쓰기를 제공합니다."
+    },
+    "alt:wispr-flow:orig.rev.qa[0].sources[0]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow 요금"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].q": {
+      "h": "00ee7d7f1f69",
+      "t": "Wispr Flow는 오프라인으로 작동하나요?"
+    },
+    "alt:wispr-flow:orig.rev.qa[1].a": {
+      "h": "5798756c72d7",
+      "t": "**아니요.** Wispr은 여러분이 모델 개선에 데이터를 허용하든 아니든 전사가 항상 클라우드에서 일어난다고 합니다."
+    },
+    "alt:wispr-flow:orig.rev.qa[1].sources[0]": {
+      "h": "0a84a89b8f82",
+      "t": "Wispr Flow 데이터 제어"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].q": {
+      "h": "7baff2a4d07d",
+      "t": "Wispr Flow는 오픈소스인가요?"
+    },
+    "alt:wispr-flow:orig.rev.qa[2].a": {
+      "h": "24b5904b487b",
+      "t": "**아니요.** Wispr의 호스팅 제품입니다. 아래 Hex, Handy, OpenWhispr은 GitHub에서 MIT 라이선스입니다."
+    },
+    "alt:wispr-flow:orig.rev.qa[2].sources[0]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow 요금"
+    },
+    "alt:wispr-flow:app:hex.intro": {
+      "h": "55d8387a3bd4",
+      "t": "Hex는 **기기에서 전사하고 여러분이 있는 곳에 붙여넣는** 무료 오픈소스 받아쓰기입니다."
+    },
+    "alt:wispr-flow:app:hex.slides[0].alt": {
+      "h": "ccb4cd3c0031",
+      "t": "Linux에서 Hex가 받아쓰기한 내용을 담은 빈 문서로 PRIAR로 잘못 들었고 말한 New paragraph라는 단어가 텍스트로 입력되었습니다."
+    },
+    "alt:wispr-flow:app:hex.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "Priya Nair에게 보내는 전송되지 않은 메시지 초안에 담긴 같은 받아쓰기 내용입니다."
+    },
+    "alt:wispr-flow:app:hex.slides[2].alt": {
+      "h": "f82c395edd7a",
+      "t": "받아쓰기 테스트 이후 Linux의 Hex 설정입니다."
+    },
+    "alt:wispr-flow:app:hex.slides[3].alt": {
+      "h": "609d9db18703",
+      "t": "Parakeet Unified English가 선택된 Linux의 Hex 음성 모델 선택 항목입니다."
+    },
+    "alt:wispr-flow:app:hex.slides[4].alt": {
+      "h": "3b9a875784fb",
+      "t": "Linux에서 받아쓰기 중 녹화된 것으로 상단에 Hex의 떠다니는 검은 파형 알약이 있는 빈 문서입니다."
+    },
+    "alt:wispr-flow:app:hex.rev.intro": {
+      "h": "2ecd6c6a7ce1",
+      "t": "**Hex는 Linux 받아쓰기에서 저희 채움말을 제거했지만 이름은 매번 틀렸습니다.** 가상 마이크를 통한 합성 음성으로 Hex는 빈 문서와 전송되지 않은 메시지 초안의 커서에 붙여넣었고 말한 교정을 적용하지 않고 단어 그대로 전사했으며 $1,240 인보이스를 유지했고 26초 분량의 내용을 완전히 가져왔습니다. 정리는 기본으로 켜져 있으며 출력은 선택한 단계를 거칠 수도 있습니다."
+    },
+    "alt:wispr-flow:app:hex.rev.good[0]": {
+      "h": "23badfe4c4b3",
+      "t": "**두 대상 모두에서 커서에 붙여넣었습니다.** 저희 Linux 테스트에서 텍스트가 빈 문서와 전송되지 않은 메시지 초안에 도착했고 바로가기를 떼면 한 번에 붙여넣어졌으며 이후 클립보드는 이전 내용을 유지했습니다."
+    },
+    "alt:wispr-flow:app:hex.rev.good[1]": {
+      "h": "49236500dcdf",
+      "t": "**채움말을 제거했습니다.** \"Um\"과 \"you know\"는 문서에 도달하지 않았고 말한 교정은 적용되지 않고 단어 그대로 전사되었으며 \"one thousand two hundred forty dollars\"는 $1,240이 되었습니다."
+    },
+    "alt:wispr-flow:app:hex.rev.good[2]": {
+      "h": "11be9a401163",
+      "t": "**오프라인이 유지되었고 다시 붙여넣기가 작동합니다.** 네트워크를 끊으면 같은 내용이 Linux에서 단어 그대로 동일하게 나왔습니다. Ctrl+Alt+V는 마지막 받아쓰기를 다시 붙여넣었으며 한 번 누를 때마다 한 번 복사됩니다."
+    },
+    "alt:wispr-flow:app:hex.rev.bad[0]": {
+      "h": "abf539864bd0",
+      "t": "**이름을 매번 틀렸습니다.** 저희 합성 음성은 Priya를 pree-ya라고 발음하며 Hex는 매번 시도에서 \"Prior\"의 변형을 썼습니다. Priya Nair를 어휘 목록에 추가해도 재테스트는 달라지지 않았습니다. 일부 단어에는 이상한 대문자가 붙었습니다."
+    },
+    "alt:wispr-flow:app:hex.rev.bad[1]": {
+      "h": "b9ca752bfcb3",
+      "t": "**말한 새 단락은 단어로 남습니다.** \"New paragraph\"는 새 단락을 시작하는 대신 문자 그대로 입력되었습니다."
+    },
+    "alt:wispr-flow:app:hex.rev.bad[2]": {
+      "h": "a7c8e4f0db64",
+      "t": "**저희 Mac에서는 Hex를 처음 열었을 때 음성 모델 파일 약 733 MB를 자동으로 다운로드했습니다.**"
+    },
+    "alt:wispr-flow:app:hex.rev.bad[3]": {
+      "h": "d9cbac461c9b",
+      "t": "**휴대폰 앱이 없으며 Linux는 스스로를 beta라고 부릅니다.** Hex는 Mac, Windows, Linux 바탕화면용이며 명령줄에서는 Linux 버전을 \"Linux beta\"라고 부릅니다."
+    },
+    "alt:wispr-flow:app:hex.rev.q[0].text": {
+      "h": "4bcb2beb1653",
+      "t": "기본적으로 타이핑에서 완전히 벗어났습니다"
+    },
+    "alt:wispr-flow:app:hex.rev.q[0].source": {
+      "h": "5a7482ccc46c",
+      "t": "Hacker News, December 2026"
+    },
+    "alt:wispr-flow:app:hex.rev.clip.alt": {
+      "h": "69c06cbced29",
+      "t": "Linux의 빈 문서에 테스트 내용을 받아쓰고 있는 Hex입니다."
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].q": {
+      "h": "3a69927f868c",
+      "t": "Hex는 무료인가요?"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].a": {
+      "h": "1b9444cceaa6",
+      "t": "**네.** Hex 3.9.1 (2026년 12월 19일)은 GitHub에서 MIT 라이선스이며 2026년 12월 26일 확인 시 약 12,000개의 스타를 받았습니다."
+    },
+    "alt:wispr-flow:app:hex.rev.qa[0].sources[0]": {
+      "h": "426df2a93f3e",
+      "t": "GitHub의 Hex"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].q": {
+      "h": "f8eb10e3d829",
+      "t": "Hex는 오프라인으로 작동하나요?"
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].a": {
+      "h": "cd4ac928de7c",
+      "t": "**네, 첫 실행 이후에 그렇습니다.** 제작자는 첫 실행 때 음성 모델을 다운로드하고 이후에는 여러분의 머신에서 전사한다고 합니다. 별도로 2026년 12월 26일에 렌탈한 Mac에서는 Hex 3.9.1의 명령줄 도구가 오프라인으로 가상 녹음을 전사해 Tuesday at 10, Maya의 Friday 예산, April 15, $500 합계를 유지했으며 숫자와 날짜가 다시 형식화되었습니다. Mac 창은 테스트하지 않았습니다. 같은 Mac에서 발명한 내용의 파일 테스트에서는 Hex가 Priya, Thursday, $1,240, 36 views 인쇄물을 유지했지만 말한 새 단락 지시는 쉼표 텍스트로 남았고 두 번째 내용에서는 채움말이 남았습니다. 가상 마이크를 통한 합성 음성의 Linux에서는 네트워크를 끊으면 같은 내용이 단어 그대로 동일하게 나왔습니다."
+    },
+    "alt:wispr-flow:app:hex.rev.qa[1].sources[0]": {
+      "h": "426df2a93f3e",
+      "t": "GitHub의 Hex"
+    },
+    "alt:wispr-flow:app:handy.intro": {
+      "h": "4e43a9e2889f",
+      "t": "Handy는 **완전히 오프라인으로 작동하는** 무료 오픈소스 음성-텍스트 앱입니다."
+    },
+    "alt:wispr-flow:app:handy.slides[0].alt": {
+      "h": "4fe3ed2e0161",
+      "t": "Linux에서 Handy가 받아쓰기한 내용을 담은 빈 문서로 Prior로 잘못 들었고 콜론 없는 430과 마침표가 없습니다."
+    },
+    "alt:wispr-flow:app:handy.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "Priya Nair에게 보내는 전송되지 않은 메시지 초안에 담긴 같은 받아쓰기 내용입니다."
+    },
+    "alt:wispr-flow:app:handy.slides[2].alt": {
+      "h": "39554351718c",
+      "t": "받아쓰기 테스트 이후 Linux의 Handy 설정입니다."
+    },
+    "alt:wispr-flow:app:handy.slides[3].alt": {
+      "h": "6e9fe96bdc4d",
+      "t": "Linux의 Handy 음성 모델 선택 항목입니다."
+    },
+    "alt:wispr-flow:app:handy.rev.intro": {
+      "h": "4e77d513b5ba",
+      "t": "**Handy는 간명하고 오프라인인 선택입니다.** 바로가기를 누르고 말하면 Handy가 여러분의 텍스트 필드에 전사를 붙여넣습니다. 제작자는 아무것도 클라우드로 보내지지 않는다고 합니다."
+    },
+    "alt:wispr-flow:app:handy.rev.good[0]": {
+      "h": "c45891cb21d0",
+      "t": "**오프라인으로 커서에 붙여넣었습니다.** 저희 Linux 테스트에서 Handy는 빈 문서와 전송되지 않은 초안에 텍스트를 전달했고 네트워크를 끊어도 같은 방식으로 작동했습니다. 제작자는 Windows, Mac, Linux에서 본인 컴퓨터의 간명하고 개인 정보 중심 전사를 설명합니다."
+    },
+    "alt:wispr-flow:app:handy.rev.good[1]": {
+      "h": "1d4d069301a7",
+      "t": "**음성 모델을 여러분이 고르며 먼저 묻습니다.** Handy는 GPU 가속이 가능할 때 Whisper 모델과 Parakeet을 제공하며 첫 실행 시 모델 다운로드 전에 묻습니다."
+    },
+    "alt:wispr-flow:app:handy.rev.bad[0]": {
+      "h": "e62ed1962bef",
+      "t": "**구두점이 들쭉날쭉했고 이름이 잘못 나왔습니다.** 같은 녹음도 시도마다 다른 구두점을 받았고 마지막 마침표는 매번 빠져 있었으며 Priya Nair를 사용자 단어에 추가해도 이름이 교정되지 않았습니다."
+    },
+    "alt:wispr-flow:app:handy.rev.bad[1]": {
+      "h": "c24a0f2c89b7",
+      "t": "**\"You know\"가 남았습니다.** 저희 테스트에서 Handy는 \"um\"을 제거했지만 \"you know\"는 남았고 말한 새 단락 지시는 단어로 입력되었습니다."
+    },
+    "alt:wispr-flow:app:handy.rev.bad[2]": {
+      "h": "049691b97018",
+      "t": "**휴대폰 앱이 없습니다.** Handy는 Windows, Mac, Linux용 바탕화면 앱입니다. Linux의 Handy 0.10.3에서는 마지막 받아쓰기를 다시 붙여넣는 바로가기를 찾지 못했습니다. 기록에는 복사 버튼과 함께 마지막 받아쓰기 다섯 개가 유지됩니다."
+    },
+    "alt:wispr-flow:app:handy.rev.q[0].text": {
+      "h": "f416652bf47c",
+      "t": "매일 Claude를 구동하는 데 사용하고 있으며 제게는 정말 잘 작동합니다 (macOS 받아쓰기 모드보다 훨씬 낫습니다)"
+    },
+    "alt:wispr-flow:app:handy.rev.q[0].source": {
+      "h": "238336720149",
+      "t": "Hacker News, March 2026"
+    },
+    "alt:wispr-flow:app:handy.rev.q[1].text": {
+      "h": "5aca14ea689b",
+      "t": "제 억양에는 정확하지 않았고 많은 단어가 빠져 있었습니다"
+    },
+    "alt:wispr-flow:app:handy.rev.q[1].source": {
+      "h": "a869b47dec05",
+      "t": "Hacker News, October 2026"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].q": {
+      "h": "4a5a86950d6d",
+      "t": "Handy는 무료인가요?"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].a": {
+      "h": "fb33acdaf616",
+      "t": "**네.** Handy 0.10.3 (2026년 12월 7일)은 GitHub에서 MIT 라이선스이며 2026년 12월 26일 확인 시 약 44,000개의 스타를 받았습니다."
+    },
+    "alt:wispr-flow:app:handy.rev.qa[0].sources[0]": {
+      "h": "19563184253d",
+      "t": "GitHub의 Handy"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].q": {
+      "h": "8e66febf4d08",
+      "t": "Handy는 오프라인으로 작동하나요?"
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].a": {
+      "h": "269aac5862d9",
+      "t": "**네.** 제작자는 Handy가 클라우드로 정보를 보내지 않고 완전히 오프라인으로 작동한다고 합니다. 2026년 12월 26일에 렌탈한 Mac에서는 Handy의 명령줄 도구가 Whisper Small로 오프라인 전사를 하여 같은 대본의 Hex와 같은 단어를 반환했으며 숫자와 날짜가 다시 형식화되었습니다. 가상 마이크를 통한 합성 음성의 Linux에서는 Handy가 빈 문서와 전송되지 않은 초안의 커서에 붙여넣었고 오프라인에서도 같은 방식으로 작동했습니다. 구두점은 시도마다 달랐고 이름은 매번 시도에서 잘못 나왔습니다. 실제 마이크로는 테스트하지 않았습니다."
+    },
+    "alt:wispr-flow:app:handy.rev.qa[1].sources[0]": {
+      "h": "19563184253d",
+      "t": "GitHub의 Handy"
+    },
+    "alt:wispr-flow:app:openwhispr.intro": {
+      "h": "76008918a6d9",
+      "t": "OpenWhispr은 **로컬 모델, 또는 직접 연결하는 클라우드 제공업체**를 갖춘 무료 오픈소스 받아쓰기입니다."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[0].alt": {
+      "h": "959d464af392",
+      "t": "Linux에서 OpenWhispr이 받아쓰기한 내용을 담은 빈 문서로 harbour라고 철자했고 is$1,240 앞 공백이 빠졌습니다."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[1].alt": {
+      "h": "787f1024fbcc",
+      "t": "Priya Nair에게 보내는 전송되지 않은 메시지 초안에 담긴 같은 받아쓰기 내용입니다."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[2].alt": {
+      "h": "a87ecfb2f2e5",
+      "t": "받아쓰기 테스트 이후 Linux의 OpenWhispr 설정입니다."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[3].alt": {
+      "h": "95cbbffecffb",
+      "t": "설정 중 클라우드 받아쓰기와 기기 내 전사 사이에서 OpenWhispr이 선택하는 화면입니다."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[4].alt": {
+      "h": "7cd1928ea9cb",
+      "t": "데이터 공유 선택이 기본으로 꺼진 OpenWhispr 개인 정보 설정입니다."
+    },
+    "alt:wispr-flow:app:openwhispr.slides[5].alt": {
+      "h": "bac6bc832356",
+      "t": "Linux 받아쓰기 중 High Prior를 표시하는 오른쪽 하단의 OpenWhispr 실시간 전사 상자가 있는 빈 문서입니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.intro": {
+      "h": "9677e1cad448",
+      "t": "**OpenWhispr은 기능이 풍부한 선택입니다.** 제작자는 오디오가 기기 밖으로 나가지 않는 로컬 음성 모델, 본인의 API 키를 쓰는 선택적 클라우드 처리, AI 정리, 강조 표시한 텍스트를 제자리에서 편집하는 음성 비서를 나열합니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.good[0]": {
+      "h": "10c0a2d73dc4",
+      "t": "**전사가 어디서 실행될지 여러분이 선택합니다.** Parakeet과 Whisper 같은 로컬 모델은 오디오를 기기에 유지합니다. 저희 Linux 테스트에서 기기 내 경로로 OpenWhispr은 두 대상 모두의 커서에 붙여넣었고 오프라인에서도 같은 방식으로 작동했습니다. 클라우드 처리는 선택 사항이며 직접 연결한 제공업체를 통합니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.good[1]": {
+      "h": "2d3b720c652c",
+      "t": "**정리를 켜면 정리하고 번역합니다.** OpenWhispr은 정리 단계, 사용자 사전, 한 언어로 받아쓰고 다른 언어로 붙여넣는 핫키를 문서화합니다. 정리는 기본으로 꺼져 있으며 저희는 끈 상태로 테스트했습니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[0]": {
+      "h": "569393a07052",
+      "t": "**기본 모델은 사전을 사용할 수 없습니다.** OpenWhispr 제작자는 Ribbon 1이 받아쓰기에 여러분의 사전을 사용할 수 없다고 밝히므로 추가한 단어도 저희 결과를 바꾸지 못했습니다. Priya라는 이름은 매번 시도에서 잘못 나왔습니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[1]": {
+      "h": "2aa23a856344",
+      "t": "**정리를 켜지 않으면 채움말이 남습니다.** 저희 테스트에서 \"um\"과 \"you know\"가 남았고 문장 하나가 잘못된 위치에서 나뉘었으며 $1,240 앞 공백이 빠졌습니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[2]": {
+      "h": "836ce706abf2",
+      "t": "**클라우드 모드에는 계정이 필요하며 휴대폰 앱이 없습니다.** 클라우드 처리는 직접 연결한 제공업체와 함께할 때만 일어나며 OpenWhispr 제작자는 개인 클라우드 API와 MCP 기능을 유료로 나열합니다. 휴대폰 앱은 없으며 OpenWhispr은 Mac, Windows, Linux용입니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.q[0].text": {
+      "h": "9d6b7df65988",
+      "t": "1분 넘게 받아쓰기를 했는데 아무것도 잡히지 않은 것을 알게 되어 전부 다시 말해야 했습니다"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.q[0].source": {
+      "h": "de93c38a3d7e",
+      "t": "GitHub issue, December 2026"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.clip.alt": {
+      "h": "192ad9388208",
+      "t": "Linux의 빈 문서에 테스트 내용을 받아쓰고 있는 OpenWhispr입니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].q": {
+      "h": "b143695257a0",
+      "t": "OpenWhispr은 무료인가요?"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].a": {
+      "h": "7aaa94777af2",
+      "t": "**네, 오픈소스 앱은 무료입니다.** OpenWhispr 1.12.8 (2026년 12월 24일)은 GitHub에서 MIT 라이선스이며 2026년 12월 26일 확인 시 약 14,000개의 스타를 받았습니다. 클라우드 제공업체는 자체 사용 분에 요금을 부과합니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[0].sources[0]": {
+      "h": "504474788075",
+      "t": "GitHub의 OpenWhispr"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].q": {
+      "h": "49b8e3b465d0",
+      "t": "OpenWhispr은 오프라인으로 작동하나요?"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].a": {
+      "h": "471e116840cd",
+      "t": "**네, 로컬 모델과 함께라면 그렇습니다.** 제작자는 로컬 전사는 오디오가 기기 밖으로 나가지 않는 것을 의미한다고 합니다. 클라우드 처리는 별도의 선택 사항입니다. 가상 마이크를 통한 합성 음성의 Linux에서는 기기 내 경로가 두 대상 모두의 커서에 붙여넣었고 네트워크를 끊으면 단어 그대로 동일하게 나왔습니다. 클라우드 경로는 계정이 필요해 테스트하지 않았습니다."
+    },
+    "alt:wispr-flow:app:openwhispr.rev.qa[1].sources[0]": {
+      "h": "504474788075",
+      "t": "GitHub의 OpenWhispr"
+    },
+    "alt:wispr-flow:out:hex.action": {
+      "h": "1718a97af0ce",
+      "t": "Hex 방문하기"
+    },
+    "alt:wispr-flow:out:handy.action": {
+      "h": "201ce0193461",
+      "t": "Handy 방문하기"
+    },
+    "alt:wispr-flow:out:openwhispr.action": {
+      "h": "9aaa2526b80a",
+      "t": "OpenWhispr 방문하기"
+    },
+    "orig:wispr-flow:plans": {
+      "h": "e21bf37bbd8d",
+      "t": "Wispr Flow는 주간 받아쓰기 허용량과 함께 무료입니다. Pro는 월 $15이며 연간 결제 시 월 $12입니다. December 2026에 wisprflow.ai/pricing에서 확인했습니다."
+    },
+    "orig:wispr-flow:guideLink": {
+      "h": "0d54fb456600",
+      "t": "Wispr Flow 대안 보기"
+    },
+    "orig:wispr-flow:ifLink": {
+      "h": "d482506fa4ef",
+      "t": "Wispr Flow 사이트에서 보기"
+    },
+    "orig:wispr-flow:ch[0].fit": {
+      "h": "b57a06d90ecb",
+      "t": "커서가 있는 위치에 필러 단어를 제거한 상태로 붙여 넣는 오프라인 받아쓰기를 원한다면 적합합니다. 어휘에 추가한 이름이라도 잘못 표기할 수 있습니다."
+    },
+    "orig:wispr-flow:ch[0].free": {
+      "h": "a18d22d76d2b",
+      "t": "무료 오픈 소스(MIT)입니다. Hex는 처음 열 때 음성 모델을 자동으로 다운로드합니다."
+    },
+    "orig:wispr-flow:ch[0].src": {
+      "h": "426df2a93f3e",
+      "t": "GitHub의 Hex"
+    },
+    "orig:wispr-flow:ch[1].fit": {
+      "h": "58823c3ba642",
+      "t": "본인 컴퓨터에서 무료로 완전히 오프라인 받아쓰기를 원하고 정리 단계가 필요하지 않다면 적합합니다"
+    },
+    "orig:wispr-flow:ch[1].free": {
+      "h": "e2e0933e4b26",
+      "t": "무료이며 오픈소스입니다 (MIT). 전사는 여러분의 컴퓨터에서 완전히 오프라인으로 실행됩니다."
+    },
+    "orig:wispr-flow:ch[1].src": {
+      "h": "19563184253d",
+      "t": "GitHub의 Handy"
+    },
+    "orig:wispr-flow:ch[2].fit": {
+      "h": "07c9913384f2",
+      "t": "로컬로 또는 직접 연결한 제공업체를 통해 정리, 번역, 비서를 원한다면 적합합니다"
+    },
+    "orig:wispr-flow:ch[2].free": {
+      "h": "345fc3872ed5",
+      "t": "무료이며 오픈소스입니다 (MIT) 로컬 모델 기준입니다. 클라우드 제공업체는 자체 사용 분에 요금을 부과합니다."
+    },
+    "orig:wispr-flow:ch[2].src": {
+      "h": "504474788075",
+      "t": "GitHub의 OpenWhispr"
+    },
+    "cmp:wispr-flow:gridIntro": {
+      "h": "c9deb42f7f20",
+      "t": "**무료 앱 셋은 모두 본인 컴퓨터에서 받아쓰기를 하고 Wispr Flow는 클라우드에서 받아쓰기를 합니다.** 포기하는 것은 휴대폰 앱이며 얻는 것은 주간 허용량 없는 오프라인 받아쓰기입니다."
+    },
+    "cmp:wispr-flow:takeaway": {
+      "h": "66b9e97b117c",
+      "t": "**Handy로 전환하세요** 무료로 완전히 오프라인 받아쓰기만 원한다면.\n\n**Hex로 전환하세요** 제어하는 정리 단계와 제거된 채움말을 갖춘 로컬 받아쓰기를 원한다면.\n\n**OpenWhispr로 전환하세요** 로컬 모델이나 직접 연결한 제공업체로 정리, 번역, 비서를 원한다면.\n\n**누가 Wispr Flow에 계속 머물러야 할까요?** 클라우드가 괜찮고 휴대폰 앱을 원하며 월 요금보다 어디서나 다듬어진 다듬기가 더 중요하다면 계속 머무르세요. 받아쓰기가 모델 개선에 사용되는 것을 원하지 않는다면 Settings > Data and Privacy에서 모델 학습 선택을 끄세요."
+    },
+    "cmp:wispr-flow:method": {
+      "h": "fc2c755e7afb",
+      "t": "2026년 12월 26일에 GitHub에서 확인한 버전은 Hex 3.9.1 (2026년 12월 19일) MIT 약 12,000 스타, Handy 0.10.3 (2026년 12월 7일) MIT 약 44,000 스타, OpenWhispr 1.12.8 (2026년 12월 24일) MIT 약 14,000 스타입니다. Wispr Flow 가격과 요금제 한도는 2026년 12월 26일에 확인한 자체 가격 페이지에서 가져왔습니다. Free에는 주간 받아쓰기 허용량이 있으며 Pro는 월 $15 또는 연간 결제 시 월 $12입니다. 클라우드 전사, 모델 학습 기본값, 맥락 처리는 2026년 12월 26일에 확인한 Wispr 자체 데이터 제어 페이지와 도움말 센터에서 가져왔습니다. 표에서 테스트했다고 명시하지 않은 항목의 답은 제작자 자체 페이지에서 가져왔습니다. Linux에서는 Hex 3.9.1이 발명한 내용을 합성 음성으로 말해 가상 마이크를 통해 빈 문서와 전송되지 않은 메시지 초안에 받아쓰기했습니다. Hex는 Ubuntu 24.04에서 공식 Linux .deb 패키지로 테스트했습니다. 채움말이 제거되었고 말한 교정은 적용되지 않고 단어 그대로 전사되었으며 $1,240이 유지되었고 말한 새 단락 지시는 단어로 남았으며 Priya라는 이름은 매번 시도에서 잘못 나왔습니다. 네트워크를 끊으면 같은 내용이 단어 그대로 동일하게 나왔고 Ctrl+Alt+V가 마지막 받아쓰기를 다시 붙여넣었습니다. 2026년 12월 26일에 같은 Mac에서 같은 발명 내용으로 별도로 한 Mac 파일 테스트에서는 Hex가 Priya를 올바르게 유지했고 채움말은 남았는데 반대 결과였습니다. 두 테스트는 음성, 운영 체제, 입력 방식이 달라 결과가 직접 비교되지 않습니다. Linux에서는 Handy 0.10.3 (공식 .deb 패키지, 샌드박스 스위치 없이 출하 상태대로 시작)이 같은 내용을 가상 마이크를 통해 받아쓰기했습니다. \"um\"은 제거했지만 \"you know\"는 유지했고 같은 녹음의 시도마다 구두점이 달랐으며 마지막 마침표가 빠져 있었고 Priya Nair를 사용자 단어에 추가한 뒤에도 Priya라는 이름이 매번 잘못 나왔으며 말한 새 단락 지시는 단어로 남았습니다. 네트워크를 끊으면 온라인 시도처럼 나왔습니다. Handy에서 마지막 받아쓰기를 다시 붙여넣는 바로가기는 찾지 못했습니다. Linux의 OpenWhispr 1.12.8 (공식 .deb 패키지, 샌드박스 스위치를 넘기지 않았고 앱 자체가 샌드박스를 끈 채 창 하나를 시작합니다)은 계정 없이 정리를 끈 출하 상태로 기기 내 경로에서 같은 내용을 받아쓰기했습니다. 채움말이 남았고 Priya라는 이름이 매번 잘못 나왔으며 문장 하나가 잘못된 위치에서 나뉘었고 달러 금액 앞 공백이 빠졌습니다. 사전은 Ribbon 1 기본 모델을 안내할 수 없었으며 제작자가 사전 페이지에 이를 밝히고 있습니다. 네트워크를 끊으면 단어 그대로 동일하게 나왔습니다. OpenWhispr의 Shortcuts 페이지에서 마지막 받아쓰기를 다시 붙여넣는 바로가기는 찾지 못했습니다. 클라우드 경로는 계정이 필요해 테스트하지 않았습니다. 별도로 2026년 12월 26일에 렌탈한 Mac에서는 Hex 3.9.1의 명령줄 도구가 다른 가상 녹음을 오프라인으로 전사해 Tuesday at 10, Maya의 Friday 예산, April 15 출시, $500 합계를 유지했으며 숫자와 날짜가 다시 형식화되었습니다. 다운로드 검사 (제작자 체크섬, 서명, 공증)는 통과했습니다. 이는 저희 내용과 같은 녹음이 아니며 창이나 실시간 받아쓰기 테스트도 아닙니다. 사용자 인용은 대안 페이지의 각 앱 리뷰에 있습니다. Hacker News 댓글과 본인 사용이나 테스트를 설명하는 사람들이 쓴 GitHub 이슈에서 왔으며 2026년 12월 26일에 확인했습니다. 해당 출처에서는 적합한 부정 Hex 댓글과 OpenWhispr에 대한 직접 찬사 댓글을 찾지 못했습니다. 이러한 개별 경험은 문제나 이점이 얼마나 흔한지를 보여주지 않습니다. Wispr Flow의 스크린샷 캡처는 읽을 수 있던 Wispr 페이지에 명시되어 있지 않아 이에 대해 주장하지 않습니다."
+    },
+    "cmp:wispr-flow:row:dictation-anywhere.note": {
+      "h": "64d7b48e7bfc",
+      "t": "Wispr Flow는 어떤 앱에서도 받아쓰기를 한다고 나열합니다. Hex는 여러분이 있는 앱에 붙여넣고 Handy는 어떤 텍스트 필드에든 붙여넣으며 OpenWhispr은 커서에 붙여넣습니다. 저희 Linux 테스트에서 셋 모두 빈 문서와 전송되지 않은 초안의 커서에 붙여넣었습니다."
+    },
+    "cmp:wispr-flow:row:offline.note": {
+      "h": "792074b42335",
+      "t": "Wispr Flow는 항상 클라우드에서 전사합니다. Hex는 첫 실행 때 모델을 다운로드한 뒤 여러분의 머신에서 전사합니다. Handy는 완전히 오프라인으로 작동합니다. OpenWhispr의 로컬 모델은 오디오를 기기에 유지하며 클라우드 모드는 선택 사항입니다. 저희 Linux 테스트에서 각 무료 앱은 온라인 때와 같은 내용을 오프라인으로 동일하게 가져왔습니다."
+    },
+    "cmp:wispr-flow:row:cleanup.note": {
+      "h": "41da16f04864",
+      "t": "Wispr Flow는 여러분의 말 주변 앱과 텍스트 상자에 맞춰 다듬습니다. Hex는 Linux 받아쓰기에서 \"um\"과 \"you know\"를 제거하고 \"one thousand two hundred forty dollars\"를 $1,240로 바꾸었지만 말한 새 단락 지시는 단어로 남았습니다. Mac 파일 테스트에서는 같은 채움말이 남았습니다. Handy는 저희 Linux 테스트에서 \"um\"을 제거했지만 \"you know\"를 유지했고 같은 녹음의 시도마다 구두점이 달랐으며 마지막 마침표가 빠져 있었습니다. OpenWhispr의 정리는 기본으로 꺼져 있어 저희 Linux 테스트에서 \"um\"과 \"you know\"가 남았습니다. 구두점은 있었지만 문장 하나가 잘못된 위치에서 나뉘었습니다."
+    },
+    "cmp:wispr-flow:row:vocabulary.note": {
+      "h": "87e792b6fce4",
+      "t": "Wispr Flow는 교정한 단어를 사전에 자동으로 추가할 수 있습니다. Hex에는 어휘 목록이 있으며 Priya Nair를 추가해도 저희 Linux 재테스트는 달라지지 않았는데 합성 음성의 발음이 여전히 잘못 나왔습니다. Handy에는 사용자 단어 목록이 있으며 Priya Nair를 추가해도 저희 Linux 재테스트에서 이름이 교정되지 않았습니다. OpenWhispr에는 사전이 있지만 제작자는 기본 Ribbon 1 모델이 받아쓰기에 이를 사용할 수 없다고 밝히므로 추가한 단어도 저희 결과를 바꾸지 못했습니다."
+    },
+    "cmp:wispr-flow:row:translate.note": {
+      "h": "e113eafb39a5",
+      "t": "OpenWhispr에는 번역 단축키가 있습니다. Wispr Flow Pro에서는 받아쓰기한 뒤 텍스트를 선택하고 Command Mode에 번역을 요청하세요. Handy는 호환 모델로 영어로만 번역합니다. Hex는 Mac 개발 빌드에서만 번역을 제공합니다."
+    },
+    "cmp:wispr-flow:row:repaste.note": {
+      "h": "e493b1787337",
+      "t": "Wispr Flow는 Mac과 Windows용 마지막 전사본 붙여넣기 단축키를 나열합니다. Linux 테스트에서는 Ctrl+Alt+V로 Hex에서 누를 때마다 복사본 하나씩 붙여넣었습니다. Handy와 OpenWhispr에서는 그와 동등한 단축키를 찾지 못했습니다. 어느 앱에서든 기록에서 받아쓰기 내용을 복사해 직접 붙여넣으세요."
+    },
+    "cmp:wispr-flow:row:phones.note": {
+      "h": "0a8a56590893",
+      "t": "Wispr Flow는 Mac, Windows, iPhone, Android에서 실행됩니다. Hex, Handy, OpenWhispr은 Mac, Windows, Linux용 바탕화면 앱입니다."
+    },
+    "cmp:wispr-flow:row:open-source.note": {
+      "h": "221a3ca6370f",
+      "t": "Hex 3.9.1 (2026년 12월 19일), Handy 0.10.3 (2026년 12월 7일), OpenWhispr 1.12.8 (2026년 12월 24일)은 GitHub에서 MIT이며 2026년 12월 26일 확인 시 약 12,000개, 44,000개, 14,000개의 스타를 받았습니다. Wispr Flow는 호스팅 제품입니다."
+    },
+    "cmp:wispr-flow:fb[0].love": {
+      "h": "dd4987a7636f",
+      "t": "**어떤 앱에서도 받아쓰기를 하며 여러분이 있는 곳에 맞춰 다듬습니다.** Wispr Flow는 앱 이름과 주변 텍스트 상자를 사용해 출력을 만듭니다."
+    },
+    "cmp:wispr-flow:fb[0].miss": {
+      "h": "d62519fa09cb",
+      "t": "**클라우드 전용이며 학습이 기본으로 켜져 있습니다.** 전사는 항상 클라우드에서 일어나며 끄기 전까지 Free와 Pro에서 모델 개선이 켜져 있습니다."
+    },
+    "cmp:wispr-flow:fb[0].take": {
+      "h": "fa9fc95d37ee",
+      "t": "주로 어디서든 다듬어진 받아쓰기를 원하고 휴대폰을 포함하며 클라우드와 월 요금을 수용한다면 Wispr Flow를 선택하세요."
+    },
+    "cmp:wispr-flow:fb[1].love": {
+      "h": "12d6544574b1",
+      "t": "**커서에 붙여넣었고 저희 채움말을 제거했습니다.** 저희 Linux 테스트에서 Hex는 빈 문서와 전송되지 않은 초안에 텍스트를 전달했고 \"um\"과 \"you know\"를 제거했으며 오프라인에서도 같은 방식으로 계속 작동했습니다."
+    },
+    "cmp:wispr-flow:fb[1].miss": {
+      "h": "c77743198fda",
+      "t": "**Linux에서는 매번 이름을 틀렸습니다.** 합성 음성은 Priya를 pree-ya라고 말하고, 이름을 어휘에 추가해도 아무것도 바뀌지 않았고, 말한 새 단락은 단어로 남아 있었습니다."
+    },
+    "cmp:wispr-flow:fb[1].take": {
+      "h": "d5cb569f5a9d",
+      "t": "자신이 제어할 수 있는 정리 단계가 있는 로컬 받아쓰기를 원한다면 Hex를 선택하세요. Linux 테스트에서는 매번 이름을 잘못 표기했고, 휴대폰 앱은 없습니다."
+    },
+    "cmp:wispr-flow:fb[2].love": {
+      "h": "17920125207d",
+      "t": "**오프라인으로 커서에 붙여넣었고 완전히 오프라인으로 작동했습니다.** 저희 Linux 테스트에서 Handy는 빈 문서와 전송되지 않은 초안에 텍스트를 전달했고 \"um\"을 제거했으며 오프라인에서도 같은 방식으로 계속 작동했습니다."
+    },
+    "cmp:wispr-flow:fb[2].miss": {
+      "h": "40f227974380",
+      "t": "**구두점이 흔들렸고 이름이 잘못 나왔습니다.** 같은 녹음이 시도마다 다른 구두점을 받았고 마지막 마침표가 빠져 있었으며 \"you know\"가 남았고 Priya Nair를 사용자 단어에 추가해도 아무것도 바뀌지 않았습니다."
+    },
+    "cmp:wispr-flow:fb[2].take": {
+      "h": "e67cf1d304f4",
+      "t": "무료이고 완전히 오프라인인 받아쓰기를 원하고 정리 단계는 필요 없다면 Handy를 선택하세요. Linux 테스트에서는 시도마다 구두점이 달랐고, 이름도 잘못 표기했습니다."
+    },
+    "cmp:wispr-flow:fb[3].love": {
+      "h": "0eca3c1ce00d",
+      "t": "**오프라인으로 커서에 붙여넣었고 말하는 대로 단어가 표시됩니다.** 저희 Linux 테스트에서 OpenWhispr은 기기 내 경로로 빈 문서와 전송되지 않은 초안에 텍스트를 전달했고 오프라인에서도 같은 방식으로 계속 작동했습니다."
+    },
+    "cmp:wispr-flow:fb[3].miss": {
+      "h": "a5c4f77e6dbc",
+      "t": "**정리는 기본값으로 꺼져 있으며, 사전으로는 기본 모델을 안내할 수 없습니다.** 테스트에서는 필러가 남아 있었고, 이름을 매번 잘못 표기했으며, 말한 서식이 단어 그대로 남았습니다. Ribbon으로 10.7초짜리 클립을 가져왔을 때, OpenWhispr 1.12.8은 처음 세 초만 다루는 SRT 자막 하나를 내보냈습니다."
+    },
+    "cmp:wispr-flow:fb[3].take": {
+      "h": "e3fceb6407d1",
+      "t": "정리, 번역, 어시스턴트가 필요하고 로컬 모델이나 자신의 제공업체 키를 사용하고 싶다면 OpenWhispr를 선택하세요. 켜기 전에는 정리가 꺼져 있으며, 테스트에서는 매번 이름을 잘못 표기했습니다."
+    },
+    "cmp:wispr-flow:qa[0][0]": {
+      "h": "335c8cae951c",
+      "t": "Wispr Flow는 무료인가요?"
+    },
+    "cmp:wispr-flow:qa[0][1]": {
+      "h": "698eff77408b",
+      "t": "**부분적으로 그렇습니다.** Free에는 주간 받아쓰기 허용량이 포함됩니다. Pro는 월 $15이며 연간 결제 시 월 $12로 무제한 받아쓰기를 제공합니다."
+    },
+    "cmp:wispr-flow:qa[0][2]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow 요금"
+    },
+    "cmp:wispr-flow:qa[1][0]": {
+      "h": "00ee7d7f1f69",
+      "t": "Wispr Flow는 오프라인으로 작동하나요?"
+    },
+    "cmp:wispr-flow:qa[1][1]": {
+      "h": "60dae7cd33bf",
+      "t": "**아니요.** Wispr은 전사가 항상 클라우드에서 일어난다고 합니다."
+    },
+    "cmp:wispr-flow:qa[1][2]": {
+      "h": "0a84a89b8f82",
+      "t": "Wispr Flow 데이터 제어"
+    },
+    "cmp:wispr-flow:qa[2][0]": {
+      "h": "5020dc096045",
+      "t": "Wispr Flow가 제 받아쓰기로 학습할 수 있나요?"
+    },
+    "cmp:wispr-flow:qa[2][1]": {
+      "h": "2fc980b30dce",
+      "t": "**Free와 Pro에서는 기본으로 가능합니다.** Wispr 도움말 센터는 거기서 Improve the model for everyone이 기본으로 켜져 있고 Growth와 Enterprise에서는 항상 꺼져 있다고 합니다. Settings > Data and Privacy에서 끌 수 있습니다. Wispr은 제3자 AI 제공업체가 여러분의 데이터로 절대 학습하지 않는다고 합니다."
+    },
+    "cmp:wispr-flow:qa[2][2]": {
+      "h": "7b7fb9cc3e7c",
+      "t": "Wispr Flow 도움말 센터"
+    },
+    "cmp:wispr-flow:qa[3][0]": {
+      "h": "968483df5fc5",
+      "t": "최상의 무료 Wispr Flow 대안은 무엇인가요?"
+    },
+    "cmp:wispr-flow:qa[3][1]": {
+      "h": "9540b2ce05c9",
+      "t": "간명한 오프라인 받아쓰기를 원한다면 **Handy**, 정리 단계와 어휘 목록을 원한다면 **Hex**, 로컬이나 직접 연결한 제공업체로 정리, 번역, 비서를 원한다면 **OpenWhispr**입니다."
+    },
+    "cmp:wispr-flow:qa[3][2]": {
+      "h": "19563184253d",
+      "t": "GitHub의 Handy"
+    },
+    "cmp:wispr-flow:qa[4][0]": {
+      "h": "f6b3ae01981e",
+      "t": "무료 앱들은 휴대폰에서 작동하나요?"
+    },
+    "cmp:wispr-flow:qa[4][1]": {
+      "h": "4950190cdbf8",
+      "t": "**아니요.** Hex, Handy, OpenWhispr은 Mac, Windows, Linux용 바탕화면 앱입니다. Wispr Flow는 iPhone과 Android에서도 실행됩니다."
+    },
+    "cmp:wispr-flow:qa[4][2]": {
+      "h": "4f3971a8c233",
+      "t": "Wispr Flow 요금"
+    },
+    "alt:wispr-flow:app:openwhispr.rev.bad[3]": {
+      "h": "00f7e70704ae",
+      "t": "**내보낸 자막은 오디오의 일부만 다룰 수도 있습니다.** Ribbon으로 10.7초짜리 클립을 가져왔을 때, OpenWhispr 1.12.8은 처음 세 초만 다루는 SRT 자막 하나를 내보냈습니다."
+    },
+    "cmp:wispr-flow:trial.scope": {
+      "h": "d02537193391",
+      "t": "녹음 세 개, 각 세 번씩 · Mac · 2026년 12월 27일"
+    },
+    "cmp:wispr-flow:trial.metric": {
+      "h": "73d4229541c4",
+      "t": "받아쓰기를 중지한 시점부터 텍스트가 보이는 순간까지의 시간"
+    },
+    "cmp:wispr-flow:trial.summary": {
+      "h": "3db39b0f8b11",
+      "t": "Handy는 녹음을 중지한 후 0.4초 미만에 최종 텍스트를 표시했습니다. Wispr Flow는 짧은 문장에서 약 0.5초가 걸렸고, 더 긴 구간마다 1초 미만이 걸렸습니다. 속도 등급은 길이가 다른 세 개의 녹음에서 단축 키를 놓은 뒤 완성된 텍스트가 나올 때까지 기다린 시간만을 다룹니다. 세 번의 정원 테스트 모두에서 OpenWhispr는 “overlooking the water” 대신 “overlooking theoking the water”로 적었습니다. Handy와 Hex, Wispr Flow는 각각 아홉 번씩 시도한 모두에서 단어를 올바르게 알아들었습니다. OpenWhispr는 아홉 번 중 네 번만 그렇게 했습니다."
+    },
+    "cmp:wispr-flow:trial.method": {
+      "h": "2f7d6b75c00a",
+      "t": "같은 합성 영어 녹음 세 개를 한 대의 Mac에서 48 kHz로 가상 마이크를 통해 재생했습니다. Handy 0.10.3과 Hex 3.9.1은 Parakeet Unified English를 사용했습니다. OpenWhispr 1.12.8은 정리를 끈 상태의 Ribbon 1을 사용했습니다. 중지 키를 놓은 시점에 시계를 시작했고, 빈 텍스트 입력 필드에 최종 텍스트가 처음 표시된 화면 프레임에서 멈췄습니다. 바로 앞 프레임도 확인했습니다. Handy와 Hex, OpenWhispr는 각각 한 번씩 먼저였습니다. Wispr Flow 1.6.1959는 나중에 같은 M4 Mac mini에서 같은 녹음으로 테스트했습니다. Mac은 내내 온라인 상태였습니다. 단어를 확인할 때는 구두점, 대소문자, 띄어쓰기, 숫자로 쓰인 숫자는 무시했습니다. 각 녹음마다 세 번의 시간 중 중간값을 사용했습니다. 녹음 길이는 2.822초, 64.364초, 66.365초였습니다. 녹음 시간은 포함하지 않았습니다."
+    }
+  }
+}

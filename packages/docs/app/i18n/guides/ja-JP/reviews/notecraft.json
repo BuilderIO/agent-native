@@ -1,0 +1,384 @@
+{
+  "units": {
+    "rev:notecraft:title": {
+      "h": "f3081482104a",
+      "t": "NoteCraft レビュー：OneNote の代わりになる？"
+    },
+    "rev:notecraft:edition": {
+      "h": "7636bba034b8",
+      "t": "2026年12月レビュー · Mac（Windows と Linux でも利用可能。Android 版はテスト中）"
+    },
+    "rev:notecraft:intro": {
+      "h": "da72f21762ab",
+      "t": "NoteCraftでは、ノートのページ上の好きな場所にテキスト、画像、スケッチを配置できます。**アプリの外でも読めるコピーを保存できますか**？"
+    },
+    "rev:notecraft:choice": {
+      "h": "3116c5574e6c",
+      "t": "無料でオープンソースのMicrosoft OneNote代替アプリ"
+    },
+    "rev:notecraft:reason": {
+      "h": "b1911b2bb0e4",
+      "t": "**NoteCraft 独自のデスクトップアプリは OneNote ノートブックを通常のファイルに変換する。** インポートしたページでは、ペンの跡が約2行分高く表示されることがある。"
+    },
+    "rev:notecraft:headline": {
+      "h": "654a223719c2",
+      "t": "OneNote と比べて NoteCraft の使い心地は？"
+    },
+    "rev:notecraft:body": {
+      "h": "de166e84d346",
+      "t": "**OneNote のユーザーなら、セクションやページ、自由に動かせるテキストボックスに見覚えがあるでしょう。**画像にラベルを付けたり、あとからラベルを移動したりできます。アカウントなしでも使えます。"
+    },
+    "rev:notecraft:result": {
+      "h": "34a58d177117",
+      "t": "Mac では、色付きのセクションでページを分けられます。検索結果は開いているページの横に表示されるため、ノートブックをまたいでトピックを追えます。"
+    },
+    "rev:notecraft:snag": {
+      "h": "c44f20e4c732",
+      "t": "Agent-Native では、ノートブックの書き出しに失敗し、File メニューが固まり、ページやセクションを削除するとごみ箱エラーが出ました。新しい Web 版では File メニューは動作しました。"
+    },
+    "rev:notecraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:notecraft:tradeoff": {
+      "h": "2bf670b6c2b1",
+      "t": "**交代で編集するなら、共有フォルダでも使えます。**NoteCraft のデスクトップアプリでは、同時に行った編集をまとめられません。\n\n**OneDrive でノートブックを共有している方や、iPad で書き込む方は OneNote をお使いください。**NoteCraft には iPhone 版や iPad 版のアプリがありません。"
+    },
+    "rev:notecraft:takeaway": {
+      "h": "a15899dfd0e5",
+      "t": "**主に文字を入力し、ローカルファイルで保存したい場合は、NoteCraftのデスクトップアプリをお試しください。**Agent-NativeではNoteCraftからノートブックをエクスポートできなかったため、OneNoteの元データは残しておきましょう。\n\nNoteCraftでは、パスワードで保護されたセクションとページの日付が引き継がれず、編集可能なノートブックを戻す方法も見つかりませんでした。\n\n**スライドに注釈を付けたり、共同で編集したりする場合は、OneNoteを使い続けましょう。**下線が2行ずれると、メモの意味が変わることがあります。"
+    },
+    "rev:notecraft:feedback": {
+      "h": "8f336d9b5598",
+      "t": "NoteCraft の機能評価は C です。Agent-Native では「Send Page」でノートブックをエクスポートできず、音声録音やセクションのロック機能もありません。\n\n不具合の報告は、問題が起きたときに投稿されることが多いため、ユーザーからの評価の集計には含めていません。"
+    },
+    "rev:notecraft:desc": {
+      "h": "738a37003861",
+      "t": "NoteCraft のデスクトップアプリは、通常のフォルダにノートを保存します。OneNote のノートブックを5つ移行し、画像、手書き文字、ページの日付がどうなるかを確認しました。"
+    },
+    "rev:notecraft:v.intro": {
+      "h": "da72f21762ab",
+      "t": "NoteCraftでは、ノートのページ上の好きな場所にテキスト、画像、スケッチを配置できます。**アプリの外でも読めるコピーを保存できますか**？"
+    },
+    "rev:notecraft:v.good[0]": {
+      "h": "113f639b5453",
+      "t": "**OneNote のノートブックを取り込めます。**試したノートブックはすべて変換できましたが、一部では画像やファイルの欠落が表示されたため、元データを残しておきましょう。"
+    },
+    "rev:notecraft:v.good[1]": {
+      "h": "8654a0469452",
+      "t": "**ページの好きな場所に入力できます。** テキストは移動できるボックスに入り、画像と並べて配置できます。ノートブック、セクション、リボンも、OneNote ユーザーになじみのある場所にあります。"
+    },
+    "rev:notecraft:v.good[2]": {
+      "h": "aec15daed914",
+      "t": "**すべてのノートブックをまとめて検索できます。** 読んでいる間、検索結果がページの横に表示されるため、元の場所を見失いません。"
+    },
+    "rev:notecraft:v.good[3]": {
+      "h": "8b9132e04092",
+      "t": "**NoteCraft がなくてもノートを読めます。** NoteCraft のデスクトップアプリでは、各ページがテキストや画像と一緒にフォルダに保存されます。別のパソコンでも使うには、Dropbox または iCloud で同期するフォルダにノートブックを保存してください。"
+    },
+    "rev:notecraft:v.bad[0]": {
+      "h": "4a635c475a00",
+      "t": "**下線が誤った文を指すことがあります。** 下線とハイライトが、マークした単語より約 2 行上に来ることがあります。"
+    },
+    "rev:notecraft:v.bad[1]": {
+      "h": "d25d35f1768a",
+      "t": "**NoteCraft の開発者は初期バージョンと呼んでいる。** 信頼された証明書で署名されていないため、ダウンロードについてコンピューターから警告されることがある。"
+    },
+    "rev:notecraft:v.bad[2]": {
+      "h": "576f4d50992a",
+      "t": "**共有したり、持ち歩いたりするには不便です。** NoteCraft のデスクトップアプリでは、2人で同じフォルダを使えますが、交代で作業する必要があります。iPhone と iPad 用アプリはなく、Android 版はテスト版です。"
+    },
+    "rev:notecraft:v.bad[3]": {
+      "h": "f09f3f42d245",
+      "t": "**ノートブックを元に戻すのは難しいです。** OneNote のセクションを取り込む方法は見つかりましたが、編集できるノートブックを送り返す方法は見つかりませんでした。"
+    },
+    "rev:notecraft:win.alt": {
+      "h": "1abf500756b4",
+      "t": "1ページに北斎の版画2点、入力したメモ、赤ペンで書かれた「もっと高く吊るす」が表示された NoteCraft"
+    },
+    "rev:notecraft:slides[0].alt": {
+      "h": "102422f4a771",
+      "t": "NoteCraftで北斎の版画の横に描かれた手書きの矢印とメモ。"
+    },
+    "rev:notecraft:slides[1].alt": {
+      "h": "cb40366ef979",
+      "t": "架空のフェリー運航開始タスクが並んだNoteCraftのチェックリスト。"
+    },
+    "rev:notecraft:method[0][0]": {
+      "h": "8be1b7dfed6b",
+      "t": "ファイル評価では、Linux上でNoteCraft 0.0.44のコマンドラインインポータが公開テストコレクションの9つの.oneセクションと1つの.onepkgノートブックパッケージから抽出したテキストを確認しました。10個すべてが合格しました。OneNote側へコピーを戻す確認はしていません。"
+    },
+    "rev:notecraft:method[1][0]": {
+      "h": "7b83a35117ec",
+      "t": "別のMacでの確認では、5つの講義ノートブックのうち2つにそれぞれ1,000枚以上の画像が含まれていました。1つのノートブックの2ページでペンの配置を確認しました。"
+    },
+    "rev:notecraft:method[2][0]": {
+      "h": "6424c51b4531",
+      "t": "Agent-Native Desktop 0.2.2099 の NoteCraft 0.0.34 ではファイルメニューがフリーズし、ページ送信ではエクスポートエラーになりました。Web 版 0.0.42 では動作しました。"
+    },
+    "rev:notecraft:method[3][0]": {
+      "h": "b8e757bb181c",
+      "t": "OneNote ノートブックのインポートについては大学のガイドとドキュメントを使いました。"
+    },
+    "rev:notecraft:method[4][0]": {
+      "h": "266547f16d13",
+      "t": "2026 年 12 月 26 日、サインアウトした状態で Mac 用 OneNote 16.118.1 の新規インストールを開きました。ウェルカム画面では「Sign up for free」と「Sign in」だけが提供されました。"
+    },
+    "rev:notecraft:compat.heading": {
+      "h": "71e076d9887b",
+      "t": "NoteCraft で OneNote のノートブックを開けますか？"
+    },
+    "rev:notecraft:compat.body": {
+      "h": "09f8e51a60e5",
+      "t": "**パスワード保護されたセクションとページの日付はインポートされない。**"
+    },
+    "rev:notecraft:compat.evidence": {
+      "h": "9c7185926fd1",
+      "t": "OneNote から NoteCraft に取り込めるもの"
+    },
+    "rev:notecraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "取り込むもの"
+    },
+    "rev:notecraft:compat.table.takeaway": {
+      "h": "621f542abfd8",
+      "t": "**A の評価はインポートしたテキストのみを対象とします。** 10件すべてがそのチェックに合格しました。画像や手書きはその評価には含まれません。"
+    },
+    "rev:notecraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:notecraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "確認できたこと"
+    },
+    "rev:notecraft:compat.table.row[0].c[0]": {
+      "h": "96d6b0cfe8ea",
+      "t": "5冊中5冊を変換"
+    },
+    "rev:notecraft:compat.table.row[0].c[1]": {
+      "h": "22cc498983e2",
+      "t": "Mac インポータはノートブック 5 件中 2 件で **不足画像またはファイル** をフラグし、ペンの跡が約 2 行高く来ることがあります。"
+    },
+    "rev:notecraft:compat.table.row[1].c[0]": {
+      "h": "12698ce1ea5c",
+      "t": "取り込まれない"
+    },
+    "rev:notecraft:compat.table.row[1].c[1]": {
+      "h": "5bc4edb44b10",
+      "t": "パスワードで保護されたセクションと、元のページの日付はどちらもインポート時に引き継がれません。"
+    },
+    "rev:notecraft:compat.table.row[2].c[0]": {
+      "h": "3397774f9fef",
+      "t": "戻す方法は見当たりません"
+    },
+    "rev:notecraft:compat.table.row[2].c[1]": {
+      "h": "d408b98b1a86",
+      "t": "**編集可能なノートブックをOneNoteに戻す方法は見つかりませんでした**。NoteCraftのMacデスクトップアプリでは、各ページがローカルフォルダに保存されます。"
+    },
+    "rev:notecraft:story:typing-anywhere-in-notecraft.heading": {
+      "h": "4d7d8d0fbc16",
+      "t": "画像の横にメモを置けますか？"
+    },
+    "rev:notecraft:story:typing-anywhere-in-notecraft.body": {
+      "h": "0a380ec20a6b",
+      "t": "**画像を移動せずにラベルを移動できます。** これにより、1 枚の印刷物の下にキャプション、別の印刷物の横にコメントを置く余白が生まれます。\n\n入力したノートは、再起動後も置いた場所に留まりました。"
+    },
+    "rev:notecraft:story:typing-anywhere-in-notecraft.img[0].alt": {
+      "h": "9659fad838c5",
+      "t": "版画があるページの空白部分に、新しいテキストボックスを追加した NoteCraft"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.heading": {
+      "h": "d95a3523be42",
+      "t": "NoteCraft は手書きノートの代わりになりますか？"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.body": {
+      "h": "53ce2fa18d8f",
+      "t": "**手早い注釈には NoteCraft、長時間の手書きには OneNote をお使いください。**ノートブックを開き直しても、矢印や下線はページ上に残りました。\n\nMac 版 NoteCraft はペンの筆圧を感知できません。以前の Windows 版を使った方からは、手のひらで触れると跡が付き、ペンのボタンも動作しなかったという報告がありました。"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.img[0].alt": {
+      "h": "6afc8badcf1e",
+      "t": "版画の横に赤ペンで「もっと高く吊るす」と矢印が書かれ、上部にペンツールが開いている NoteCraft"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.credit[0]": {
+      "h": "04932ce559b1",
+      "t": "NoteCraft のペンと筆圧"
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:notecraft:story:writing-by-hand-in-notecraft.credit[2]": {
+      "h": "af4c833d4e3e",
+      "t": "手のひらとペンのボタンに関する問題の報告"
+    },
+    "rev:notecraft:story:searching-in-notecraft.heading": {
+      "h": "43fed2711ea2",
+      "t": "場所を見失わずにページをまたいで検索できますか？"
+    },
+    "rev:notecraft:story:searching-in-notecraft.body": {
+      "h": "ea046034c364",
+      "t": "**検索では、開いているページの横に一致結果が表示されます。** 最初からやり直さずに結果間を移動できます。検索語を含むすべてのページが一覧に表示されました。\n\nNoteCraftの開発元によると、追加設定を行うことで画像内のラテン文字の印刷文字も検索できるとのことです。こちらは試していません。"
+    },
+    "rev:notecraft:story:searching-in-notecraft.img[0].alt": {
+      "h": "131bdfcd44c9",
+      "t": "ページの横に「mountain」の検索結果5件が表示された NoteCraft"
+    },
+    "rev:notecraft:qa[0][0]": {
+      "h": "2702748a567b",
+      "t": "NoteCraft は無料ですか？"
+    },
+    "rev:notecraft:qa[0][1]": {
+      "h": "b45228a4e935",
+      "t": "はい。オープンソースで、有料版もアカウントもありません。"
+    },
+    "rev:notecraft:qa[0][2]": {
+      "h": "90e754cb0768",
+      "t": "NoteCraft on GitHub"
+    },
+    "rev:notecraft:qa[1][0]": {
+      "h": "5f99f15b9e17",
+      "t": "2人でNoteCraftのノートブックを一緒に編集できますか？"
+    },
+    "rev:notecraft:qa[1][1]": {
+      "h": "24f34992a9d6",
+      "t": "同時には編集できません。NoteCraftのデスクトップアプリでは、フォルダを共有して交代で編集できます。OneNoteでは、OneDriveを通じてノートブックを共有できます。"
+    },
+    "rev:notecraft:qa[1][2]": {
+      "h": "dc7878a10b1e",
+      "t": "NoteCraftを機能ごとに比較"
+    },
+    "rev:notecraft:qa[2][0]": {
+      "h": "37fdf12516c0",
+      "t": "NoteCraftは大切なメモに使えますか？"
+    },
+    "rev:notecraft:qa[2][1]": {
+      "h": "dd19a346164c",
+      "t": "単独での使用はおすすめできません。開発元は初期バージョンと説明し、バックアップを取るよう案内しています。また、ダウンロードファイルには信頼できる証明書による署名がないため、開くときにパソコンに警告が表示されることがあります。"
+    },
+    "rev:notecraft:qa[2][2]": {
+      "h": "6108bf063147",
+      "t": "NoteCraftでできないこと"
+    },
+    "rev:notecraft:qa[3][0]": {
+      "h": "9d4ee1854913",
+      "t": "NoteCraftはペン入力に対応していますか？"
+    },
+    "rev:notecraft:qa[3][1]": {
+      "h": "d47bb2853165",
+      "t": "はい。ただし、筆圧を感知できるのはWindowsと一部のLinuxパソコンのみで、Macには対応していません。"
+    },
+    "rev:notecraft:qa[3][2]": {
+      "h": "4b55559b24d0",
+      "t": "NoteCraftでペンを使って描く"
+    },
+    "rev:notecraft:qa[4][0]": {
+      "h": "1872cbb31821",
+      "t": "NoteCraft は作業内容をどこに保存しますか？"
+    },
+    "rev:notecraft:qa[4][1]": {
+      "h": "9e41245da90a",
+      "t": "**Agent-Native では、テキストやペンの書き込みは再起動後も残りましたが、アプリ内に保存されていました。**組み込みの Welcome ノートブックに書いた場合は、「Welcome notes」を確認してください。\n\n自分で開いたりバックアップしたりできるフォルダに保存するには、NoteCraft の GitHub ページからデスクトップアプリを入手してください。"
+    },
+    "rev:notecraft:qa[4][2]": {
+      "h": "1d5771df80e7",
+      "t": "「アプリとMod」にあるNoteCraft"
+    },
+    "rev:notecraft:note:open-onenote": {
+      "h": "7043c60032f3",
+      "t": "NoteCraft の Mac インポートツールはノートブック 5 件すべてを変換しましたが、2 件で不足画像またはファイルをフラグしました。ペンの跡が約 2 行高く来ることがあります。"
+    },
+    "rev:notecraft:note:take-out": {
+      "h": "858e34721f50",
+      "t": "OneNote の Web 版でエクスポートするには、個人用 OneDrive のノートブックが必要です。NoteCraft 専用のデスクトップアプリではページがフォルダに保存されますが、Agent-Native では「Send Page」でノートブックをエクスポートできませんでした。"
+    },
+    "rev:notecraft:note:ink-to-text": {
+      "h": "6eb92eccf87b",
+      "t": "NoteCraftのテキスト読み上げ機能は設定が必要で、印刷物向けに設計されています。手書きへの対応は試していません。"
+    },
+    "rev:notecraft:note:search-pictures": {
+      "h": "97f7f61be6af",
+      "t": "NoteCraftの開発元によると、テキスト読み上げ機能を設定すれば、ラテン文字で印刷された単語を見つけられます。こちらでは試していません。"
+    },
+    "rev:notecraft:note:password": {
+      "h": "f142642f7060",
+      "t": "NoteCraftはインポート時に、パスワードで保護されたOneNoteのセクションを読み込みません。"
+    },
+    "rev:notecraft:note:edit-together": {
+      "h": "c96719d72315",
+      "t": "NoteCraftでは、2人の編集内容を統合できません。"
+    },
+    "rev:notecraft:note:handwriting": {
+      "h": "80f559e14d22",
+      "t": "Macでは、NoteCraftは筆圧を感知しません。"
+    },
+    "orig:onenote:plans": {
+      "h": "3dc97d3c9e97",
+      "t": "**OneNote の Web 版は、Microsoft アカウントがあれば無料で使えます。**2026年12月に確認しました。"
+    },
+    "orig:onenote:guideLink": {
+      "h": "43ceb6c6eaf9",
+      "t": "Microsoft OneNoteの代替アプリを見る"
+    },
+    "orig:onenote:slides[0].alt": {
+      "h": "5a8ee2771aa1",
+      "t": "ハチドリの図の周りに手書きメモを添えたMac版OneNote"
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Compatibility.s": {
+      "h": "f565e2a806c5",
+      "t": "評価はしていません。使用許可を得た、他の人が作成したOneNoteのノートブックが10冊ないためです。"
+    },
+    "gr:reviews/notecraft:Microsoft OneNote:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "gr:reviews/notecraft:NoteCraft:User feedback.s": {
+      "h": "7cca063dcf92",
+      "t": "公開レビューはまだ1件のみです。"
+    },
+    "gr:reviews/notecraft:NoteCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "報告が少なすぎます"
+    },
+    "rev:notecraft:slides[1].clip.alt": {
+      "h": "cb40366ef979",
+      "t": "架空のフェリー運航開始タスクが並んだNoteCraftのチェックリスト。"
+    },
+    "rev:notecraft:slides[2].alt": {
+      "h": "85041ae6079e",
+      "t": "チェックリスト、北斎の神奈川沖浪裏、版画の一覧表を表示したNoteCraft"
+    },
+    "rev:notecraft:method[5][0]": {
+      "h": "0eff7e0c0e7d",
+      "t": "ノートブックを開いたり作成したり、ページを追加したりするコマンドは無効化されていました。そこで止めたため、ノートの保存や再オープンについては確認していません。"
+    },
+    "rev:notecraft:method[6][0]": {
+      "h": "167830bcaf85",
+      "t": "Homebrew によれば、確認した 12 か月のそれぞれで Mac 用 OneNote の新バージョンが挙げられています。"
+    },
+    "rev:notecraft:perf": {
+      "h": "29a97bb1ce11",
+      "t": "**NoteCraft は 176,000 ワードのノートを約 5 分の 1 秒で貼り付けました。** OneNote は 3 秒強必要でした。ノート全体を切り取って元に戻すのも、NoteCraft では 5 分の 1 秒以下でした。それぞれ OneNote では約 1.5 秒かかりました。\n\n**NoteCraft はノート全体をほぼ即座に開きました。AFFiNE では待ち時間が 18 秒に近かったです。** 日常的なノートでは、この 176,000 ワードの例よりも差は小さい可能性があります。NoteCraft ではテーブル内のテキストを保持するには HTML を選んでください。保存されたノートは完全でしたが、プレーンテキストエクスポートではテーブルの 1,332 ワードすべてが失われました。ここのエクスポート時間は HTML のものです。"
+    },
+    "rev:notecraft:method[7][0]": {
+      "h": "ae8e694cd403",
+      "t": "他のファイル形式については、"
+    },
+    "rev:notecraft:method[7][1]": {
+      "h": "e9ef3b8c4c4c",
+      "t": "NoteCraft がエクスポートできる内容"
+    },
+    "rev:notecraft:method[7][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:notecraft:method[8][0]": {
+      "h": "1fab4e12c2bd",
+      "t": "2026 年 12 月、自分のノートを用いて Mac 上で NoteCraft 0.0.42 を使いました。また、学生が公開共有した 5 件の講義ノートブックでインポートツールを実行し、その 1 件を NoteCraft で開きました。2026 年 12 月 24 日、Mac 上の Agent-Native Desktop 0.2.2099 で NoteCraft 0.0.34 を試しました。終了して再オープンし、File をクリックしてノートブックのエクスポートを試みました。"
+    },
+    "rev:notecraft:story:searching-in-notecraft.clip.alt": {
+      "h": "9081ca8ad6c3",
+      "t": "架空の5ページノートブックを開いた NoteCraft Desktop 0.0.42 で、Search all pages に Aurora と入力するとページの横に結果ドロップダウンが開き、5件の一致の中から一致する closing-notes スニペットがハイライトされ、検索をクリアすると開いたページに戻ります"
+    }
+  }
+}

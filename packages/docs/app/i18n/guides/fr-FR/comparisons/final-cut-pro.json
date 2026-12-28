@@ -1,0 +1,984 @@
+{
+  "units": {
+    "alt:final-cut-pro:lead": {
+      "h": "59f3bfd2973d",
+      "t": "Final Cut Pro garde un plan, son titre et sa musique ensemble quand vous réorganisez un film. Kdenlive, FilmCraft et Shotcut sont gratuits, mais **que deviennent les projets que vous avez créés de cette façon si vous changez d’outil ?**"
+    },
+    "alt:final-cut-pro:overview": {
+      "h": "1cf378ff4f20",
+      "t": "Kdenlive convient aux projets plus longs et dispose d’un outil multicaméra. Shotcut convient aux montages simples à une caméra, et FilmCraft à celles et ceux qui aiment la mise en page de Premiere Pro. Tous trois utilisent des pistes séparées, et **nous n’avons trouvé aucun équivalent à la façon dont Final Cut Pro garde les titres et la musique avec un plan**."
+    },
+    "alt:final-cut-pro:orig.intro": {
+      "h": "91840665ea41",
+      "t": "Final Cut Pro est le logiciel de montage vidéo d’Apple pour Mac et iPad. Ce guide porte sur la version Mac."
+    },
+    "alt:final-cut-pro:orig.slides[0].alt": {
+      "h": "52875132da71",
+      "t": "Final Cut Pro ouvert avec le film de voyage en Norvège arctique"
+    },
+    "alt:final-cut-pro:orig.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:orig.slides[1].alt": {
+      "h": "216ca9af8bf0",
+      "t": "Final Cut Pro avec ses outils colorimétriques près d’une cascade gelée"
+    },
+    "alt:final-cut-pro:orig.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:orig.slides[2].alt": {
+      "h": "a943024579b1",
+      "t": "Final Cut Pro avec des sous-titres sur une scène de Tears of Steel"
+    },
+    "alt:final-cut-pro:orig.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:orig.slides[3].alt": {
+      "h": "7fce85c02a68",
+      "t": "Final Cut Pro avec la piste musicale sélectionnée et ses commandes de volume ouvertes"
+    },
+    "alt:final-cut-pro:orig.slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:orig.slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "alt:final-cut-pro:orig.rev.intro": {
+      "h": "61088792b125",
+      "t": "La timeline magnétique d’Apple comble les espaces par défaut lorsque vous réorganisez les plans. **Vous pouvez déplacer un extrait d’interview et emporter d’un seul geste les plans de coupe et le son qui lui sont liés.**"
+    },
+    "alt:final-cut-pro:orig.rev.good[0]": {
+      "h": "149420565aad",
+      "t": "**Trouvez un plan en le décrivant.** Sur un Mac avec une puce Apple, vous pouvez rechercher une action à l’image ou une phrase dans les dialogues. La recherche visuelle fonctionne uniquement en anglais américain."
+    },
+    "alt:final-cut-pro:orig.rev.good[1]": {
+      "h": "badddd8393e0",
+      "t": "**Essayez une autre prise au même endroit.** Les auditions vous permettent de comparer plusieurs plans au même endroit sur la timeline."
+    },
+    "alt:final-cut-pro:orig.rev.good[2]": {
+      "h": "d3805de07af4",
+      "t": "**Obtenez vite des vidéos terminées.** L’exportation d’un film de cinq minutes prenait moins de la moitié du temps de Kdenlive, l’app suivante la plus rapide que nous ayons chronométrée."
+    },
+    "alt:final-cut-pro:orig.rev.good[3]": {
+      "h": "8b26b2d81aaf",
+      "t": "**Achetez l’application Mac sans abonnement.** Apple vend toujours Final Cut Pro pour Mac séparément au prix de $299.99 aux États-Unis."
+    },
+    "alt:final-cut-pro:orig.rev.bad[0]": {
+      "h": "6c4d30060a72",
+      "t": "**Passer à Windows implique de changer d’éditeur.** Apple ne propose pas de version pour Windows ou Linux, et nous n’avons trouvé aucune méthode documentée pour ouvrir directement une bibliothèque Final Cut Pro dans ces trois éditeurs."
+    },
+    "alt:final-cut-pro:orig.rev.bad[1]": {
+      "h": "06aefd42b311",
+      "t": "**Certains extras nécessitent un abonnement.** Apple réserve la bibliothèque MotionVFX aux abonnés Creator Studio, même si vous avez acheté Final Cut Pro."
+    },
+    "alt:final-cut-pro:orig.rev.q[0].text": {
+      "h": "e2863c338989",
+      "t": "Le montage est plus rapide et plus simple dans FCP. Les performances sont meilleures, car Apple l’a conçu pour fonctionner avec son matériel."
+    },
+    "alt:final-cut-pro:orig.rev.q[0].source": {
+      "h": "f1b9c95dd8d8",
+      "t": "DVXuser, 2025"
+    },
+    "alt:final-cut-pro:orig.rev.q[1].text": {
+      "h": "26aa2e9d6e23",
+      "t": "littéralement 13 ans avec toutes les mises à jour"
+    },
+    "alt:final-cut-pro:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:final-cut-pro:orig.rev.q[2].text": {
+      "h": "7932523b0cf0",
+      "t": "Il faut générer le XML dans les moindres détails, sinon FCP plante à l’importation."
+    },
+    "alt:final-cut-pro:orig.rev.q[2].source": {
+      "h": "06579160e14c",
+      "t": "Hacker News, 2025, à propos de la génération de XML"
+    },
+    "alt:final-cut-pro:orig.rev.link": {
+      "h": "96f4929a9e70",
+      "t": "Visiter Final Cut Pro"
+    },
+    "alt:final-cut-pro:orig.rev.qa[0].q": {
+      "h": "b6b92b2a679d",
+      "t": "Puis-je déplacer un plan sans déplacer la musique ?"
+    },
+    "alt:final-cut-pro:orig.rev.qa[0].a": {
+      "h": "da1eedec86ba",
+      "t": "**Oui.** Maintenez la touche accent grave enfoncée pendant que vous déplacez un plan dans la séquence principale : les clips connectés restent en place."
+    },
+    "alt:final-cut-pro:orig.rev.qa[0].sources[0]": {
+      "h": "8e7a5bba96c3",
+      "t": "Notes de version de Final Cut Pro"
+    },
+    "alt:final-cut-pro:orig.rev.qa[1].q": {
+      "h": "9f27124ac455",
+      "t": "Final Cut Pro peut-il créer des sous-titres dans d’autres langues que l’anglais ?"
+    },
+    "alt:final-cut-pro:orig.rev.qa[1].a": {
+      "h": "32a4a9e9816b",
+      "t": "**Oui.** Final Cut Pro 13 a ajouté 23 langues pour les sous-titres et la recherche dans les transcriptions."
+    },
+    "alt:final-cut-pro:orig.rev.qa[1].sources[0]": {
+      "h": "8e7a5bba96c3",
+      "t": "Notes de version de Final Cut Pro"
+    },
+    "alt:final-cut-pro:app:kdenlive.intro": {
+      "h": "07e710ff6fac",
+      "t": "Kdenlive vous permet de quitter le Mac, mais **vous perdez la timeline magnétique** : les titres et la musique ne suivront pas un plan, sauf si vous les groupez avec lui au préalable. Il est gratuit, proposé par KDE, pour Mac, Windows et Linux."
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[0].alt": {
+      "h": "c66df5e9f252",
+      "t": "Kdenlive ouvert avec le film de voyage en Norvège arctique"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[1].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "Kdenlive avec ses outils colorimétriques près d’une cascade gelée"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[2].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Kdenlive avec des sous-titres sur une scène de Tears of Steel"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[3].alt": {
+      "h": "7340080e8b15",
+      "t": "Kdenlive avec un film vertical de la Terre vue depuis l’orbite"
+    },
+    "alt:final-cut-pro:app:kdenlive.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.intro": {
+      "h": "febb12b7a08b",
+      "t": "Vous pouvez **changer d’angle pendant la lecture d’une interview** et transformer toute la scène en un seul clip pour le montage plus long. Nous ne l’avons pas essayé nous-mêmes."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.good[0]": {
+      "h": "513946876440",
+      "t": "**Réutilisez une scène sans la copier.** Quand vous modifiez une séquence imbriquée, elle est mise à jour partout où vous l’avez utilisée."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.good[1]": {
+      "h": "3c7aa88c2d5b",
+      "t": "**Vérifiez les couleurs et la luminosité ensemble.** Les roues chromatiques sont placées à côté des oscilloscopes, ce qui vous permet de contrôler les niveaux sans changer de panneau."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.bad[0]": {
+      "h": "087d2ec679fc",
+      "t": "**Groupez les clips avant de déplacer une scène.** Placez un plan dans un groupe avec ses titres et sa musique : ils resteront alignés lorsque vous le déplacerez. Si vous oubliez de les grouper, ils resteront en place."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
+      "h": "0fef17b75c98",
+      "t": "**Les sous-titres et les détournages demandent une configuration supplémentaire.** Kdenlive requiert Python et des téléchargements supplémentaires pour transformer la parole en sous-titres ou détourer une personne."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "Il est bien plus complet que les éditeurs basiques comme iMovie, sans pour autant être difficile à apprendre"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[1].text": {
+      "h": "c94c2a300795",
+      "t": "Kdenlive sous Linux est plutôt correct, mais même l’ajout des effets les plus basiques provoque un diaporama quand on se déplace dans la timeline ou pendant la lecture normale dans la fenêtre d’aperçu."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[2].text": {
+      "h": "a036a74f00c1",
+      "t": "je l’ai utilisé pour quelques documentaires chaque année et il ne cesse de s’améliorer."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.q[2].source": {
+      "h": "b285d44b8bbf",
+      "t": "Boutique d’applications Linux, janvier 2026"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[0].q": {
+      "h": "4941f6c173f7",
+      "t": "Comment synchroniser deux caméras dans Kdenlive ?"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[0].a": {
+      "h": "e3d485879b45",
+      "t": "**Synchronisez-les à partir du son enregistré ou placez les clips selon leur code temporel.** Placez chaque angle sur sa propre piste avant de changer de caméra."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "14e080ff588a",
+      "t": "Outil multicam de Kdenlive"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[1].q": {
+      "h": "3d9bc9df7b20",
+      "t": "Puis-je transformer un premier montage en un seul clip tout en gardant la possibilité de le modifier ?"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[1].a": {
+      "h": "26720c07bde2",
+      "t": "**Oui.** Sélectionnez les clips et choisissez Create Sequence from Selection.\n\nDouble-cliquez sur la nouvelle séquence pour modifier les plans qu’elle contient."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "7ec2992639f2",
+      "t": "Séquences imbriquées de Kdenlive"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "bf7cfc056020",
+      "t": "Grouper des clips pour les déplacer"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[2].q": {
+      "h": "7bf35b9997d3",
+      "t": "Puis-je configurer les sous-titres automatiques sur un Mac ?"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
+      "h": "62b92a2c1be3",
+      "t": "**Nous n’avons pas pu confirmer la configuration sur Mac.** Kdenlive fournit des instructions d’installation de Python uniquement pour Windows et Linux.\n\nSi vous avez déjà des sous-titres, son éditeur de sous-titres accepte les fichiers SRT."
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
+      "h": "e467b323d035",
+      "t": "Configuration de la reconnaissance vocale"
+    },
+    "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[1]": {
+      "h": "661f750c69c7",
+      "t": "Formats de sous-titres"
+    },
+    "alt:final-cut-pro:app:filmcraft.intro": {
+      "h": "e976ff746373",
+      "t": "FilmCraft est un logiciel de montage gratuit à pistes, dont l’interface ressemble à celle de Premiere Pro. **Il lit certains fichiers XML de Final Cut Pro, mais ignore les titres**, et ses créateurs le qualifient toujours de version alpha."
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[0].alt": {
+      "h": "56b74a853c7b",
+      "t": "FilmCraft avec son Demo Project intégré ouvert sur une timeline. Un balayage doux montre le plan Neon_Loop sélectionné avec ses propriétés ouvertes à droite et raccourci depuis le bord droit sur la piste vidéo V1 et la piste audio A1."
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[0].clip.alt": {
+      "h": "56b74a853c7b",
+      "t": "FilmCraft avec son Demo Project intégré ouvert sur une timeline. Un balayage doux montre le plan Neon_Loop sélectionné avec ses propriétés ouvertes à droite et raccourci depuis le bord droit sur la piste vidéo V1 et la piste audio A1."
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "FilmCraft avec ses outils de couleur près d’une cascade gelée"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "FilmCraft avec des sous-titres sur une scène de Tears of Steel"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[3].alt": {
+      "h": "057e02de769e",
+      "t": "FilmCraft avec une vidéo verticale de la Terre vue depuis l’orbite"
+    },
+    "alt:final-cut-pro:app:filmcraft.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "Agence spatiale européenne"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.intro": {
+      "h": "aa24dce05c2d",
+      "t": "Parmi ces trois applications, seule FilmCraft propose **un moyen d’échanger des fichiers XML Final Cut Pro (FCPXML)**. Les versions indiquées sont plus anciennes que celles proposées par Apple pour l’export."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.good[0]": {
+      "h": "4b9ff5bd88dc",
+      "t": "**Faites glisser le long de la timeline et l'image suit.** Dans l'application Mac, vous attendez à peine l'image suivante. Nous n'avons pas chronométré l'édition web installée par Get."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.good[1]": {
+      "h": "93e3a0f72e73",
+      "t": "**Passez d’un angle à l’autre dans une scène.** FilmCraft propose des commandes multicaméra, et une séquence imbriquée vous permet de réutiliser toute la scène comme un seul clip. Nous n’y avons pas fait de montage entre plusieurs caméras."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[0]": {
+      "h": "aefe0e0ac2d7",
+      "t": "**Une partie de votre montage n’arrivera pas.** FilmCraft ignore les titres, les clips audio séparés, les clips multicaméra et les clips synchronisés quand il lit le FCPXML."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[1]": {
+      "h": "f22b2e2ab415",
+      "t": "**Les ralentissements progressifs peuvent s’exporter à vitesse normale.** Quand nous avons réglé un clip pour ralentir progressivement, FilmCraft l’a lu à vitesse normale dans l’aperçu comme dans la vidéo exportée."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.bad[2]": {
+      "h": "90da3986ffeb",
+      "t": "**Il n’écrira pas vos sous-titres.** La reconnaissance vocale est désactivée dans FilmCraft. Vous pouvez plutôt importer un fichier SRT et enregistrer les sous-titres dans un nouveau."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[0].text": {
+      "h": "21b0c0b6b232",
+      "t": "J’utilise filmcraft pour le montage vidéo et je n’ai rencontré aucun problème"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "J’ai eu beau essayer, je n’ai pas réussi à faire relier les médias par FilmCraft, malgré une boîte de dialogue Relink qui m’était très familière."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[2].text": {
+      "h": "d68db876cfe1",
+      "t": "J’utilise toujours Davinci Resolve Studio, car Filmcraft n’est pas aussi avancé que Photocraft"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[0].q": {
+      "h": "63c0e223214f",
+      "t": "FilmCraft conservera-t-il un titre créé dans Final Cut Pro ?"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[0].a": {
+      "h": "3ca39bc273ff",
+      "t": "**Non.** L’importateur FCPXML de FilmCraft ignore les titres.\n\nLe titre avait disparu quand FilmCraft a exporté un montage en FCPXML et l’a rouvert."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "e086ada2f134",
+      "t": "L’importateur XML de FilmCraft"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[1].q": {
+      "h": "2203a2313121",
+      "t": "Puis-je utiliser les fichiers originaux de ma caméra dans FilmCraft ?"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[1].a": {
+      "h": "ebd1d38c3e20",
+      "t": "**Pas s’ils sont en RAW caméra.** FilmCraft prend en charge ProRes, mais pas ProRes RAW, BRAW ni d’autres formats RAW caméra."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "8027ecd92ae7",
+      "t": "Les formats de caméra de FilmCraft"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[1].sources[1]": {
+      "h": "fbdc3cce4a35",
+      "t": "Les formats pris en charge par FilmCraft"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[2].q": {
+      "h": "f073c0091760",
+      "t": "Puis-je utiliser mes Audio Units dans FilmCraft ?"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[2].a": {
+      "h": "ed4e33093132",
+      "t": "**Non, et pas VST3 non plus.** Un mix qui en dépend doit être reconstruit."
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.qa[2].sources[0]": {
+      "h": "899463c9453b",
+      "t": "Les limites de FilmCraft concernant les plug-ins"
+    },
+    "alt:final-cut-pro:app:shotcut.intro": {
+      "h": "e4effd5da9b2",
+      "t": "Shotcut est un logiciel de montage vidéo gratuit pour Mac, Windows et Linux qui utilise des filtres pour des tâches comme l’ajout de texte et le redimensionnement des plans. **Nous n’avons trouvé aucun moyen d’y ouvrir des projets Final Cut Pro.**"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "Shotcut ouvert avec le film de voyage en Norvège arctique"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut avec ses outils de couleur près d’une cascade gelée"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Shotcut avec des sous-titres sur une scène de Tears of Steel"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[3].alt": {
+      "h": "54503abec172",
+      "t": "Shotcut avec une vidéo verticale de la Terre vue depuis l’orbite"
+    },
+    "alt:final-cut-pro:app:shotcut.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "Agence spatiale européenne"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.intro": {
+      "h": "04ef5438317d",
+      "t": "Essayez Shotcut si vos séquences ne sont pas toutes au même format. Vous pouvez **mélanger les résolutions et les fréquences d’images sur une même timeline** sans étape d’importation distincte."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.good[0]": {
+      "h": "81de2c04fb71",
+      "t": "**Créez des sous-titres à partir de la parole.** Vous téléchargez le modèle de reconnaissance vocale directement dans la fenêtre Speech to Text. Nous ne l’avons pas essayé."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.good[1]": {
+      "h": "b1b00b43d1a2",
+      "t": "**Montez avec des copies plus légères.** Si la navigation dans les images d’origine est lente, Shotcut peut les remplacer par des copies basse résolution appelées proxys. Nous n’avons pas essayé cette fonction."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[0]": {
+      "h": "72b7644bf158",
+      "t": "**Les titres et les effets fonctionnent différemment.** Les contrôles de texte et de taille se trouvent sous Filters. Un ancien utilisateur de Final Cut Pro regrettait les effets prêts à l’emploi."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[1]": {
+      "h": "9faa431cf0de",
+      "t": "**Les longues exportations sont bien plus lentes que dans Final Cut Pro.** Sur notre film de cinq minutes, Shotcut a pris près du double du temps de Kdenlive et plus de quatre fois celui de Final Cut Pro."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.bad[2]": {
+      "h": "deeb3a92e742",
+      "t": "**Vous coupez entre les caméras à la main.** Shotcut peut aligner les clips par leur son, mais nous n’avons trouvé aucun sélecteur multicaméra dans l’app ni dans sa liste de fonctionnalités."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[0].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut fonctionnait bien sur mon Macbook Pro de 2014"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[1].text": {
+      "h": "977b5d63b7e2",
+      "t": "Non seulement il était parfaitement stable, mais le montage en 1080p60fps était une excellente expérience."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Boutique d’applications Linux, avril 2026"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[2].text": {
+      "h": "2db9ffb04aa8",
+      "t": "Blocages et plantages fréquents !"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.q[2].source": {
+      "h": "7d4eb243f324",
+      "t": "Boutique d’applications Linux, mai 2026"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[0].q": {
+      "h": "ba7c13bb4938",
+      "t": "Puis-je ouvrir un ancien projet Shotcut dans un nouveau projet ?"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[0].a": {
+      "h": "e141fb8512f6",
+      "t": "**Oui, sous forme de clip.** C’est une façon de réutiliser une séquence d’ouverture. Nous ne l’avons pas essayé.\n\nNous n’avons trouvé aucun moyen de transformer une sélection en un seul clip sur place."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "d10c37850622",
+      "t": "Les outils de montage de Shotcut"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[1].q": {
+      "h": "1addf9c4a8e0",
+      "t": "Shotcut peut-il recadrer une interview en format large pour en faire une vidéo courte verticale ?"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[1].a": {
+      "h": "133802edbd07",
+      "t": "**Oui, avec le filtre Reframe**, qui recadre toute la sortie. Vous pouvez déplacer le recadrage avec des images clés ou le suivi, mais sa taille reste fixe.\n\nReframe est indisponible dans le mode de traitement GPU/CPU linéaire 10 bits."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "a955f76c37cf",
+      "t": "Le filtre Reframe de Shotcut"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[2].q": {
+      "h": "2d80843c6bad",
+      "t": "Shotcut fonctionnera-t-il sur mon ancien Mac ?"
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[2].a": {
+      "h": "91cb27e7bc6a",
+      "t": "**Oui, s’il dispose de macOS 12 ou plus récent.** Il existe des versions plus anciennes pour les systèmes antérieurs."
+    },
+    "alt:final-cut-pro:app:shotcut.rev.qa[2].sources[0]": {
+      "h": "1b5091353396",
+      "t": "Téléchargements Mac de Shotcut"
+    },
+    "alt:final-cut-pro:out:kdenlive.action": {
+      "h": "6c92b940bba1",
+      "t": "Visiter Kdenlive"
+    },
+    "alt:final-cut-pro:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "Visiter Shotcut"
+    },
+    "alt:final-cut-pro:compat.heading": {
+      "h": "6f74dcbda6d8",
+      "t": "Vos projets Final Cut Pro s’ouvriront-ils ?"
+    },
+    "alt:final-cut-pro:compat.body": {
+      "h": "5a279e11c48c",
+      "t": "**Un film terminé ne vous rendra pas les plans, titres et pistes audio séparés.** Les sous-titres sont plus faciles à déplacer, car les trois éditeurs indiquent tous l’importation SRT."
+    },
+    "alt:final-cut-pro:compat.evidence": {
+      "h": "9aac31ef3873",
+      "t": "Versions XML prises en charge par FilmCraft"
+    },
+    "alt:final-cut-pro:compat.table.takeaway": {
+      "h": "3d6fe44a0882",
+      "t": "**Aucun des fichiers FCPXML essayés n’est arrivé complet.** Nous n’avons aussi trouvé aucun moyen documenté d’ouvrir une bibliothèque Final Cut Pro dans ces éditeurs."
+    },
+    "alt:final-cut-pro:compat.table.caption": {
+      "h": "1822ec8a90ce",
+      "t": "FilmCraft a lu les 11 fichiers FCPXML que nous avons essayés. Aucun n’a conservé les titres sur la timeline principale. Dix timelines ne contenaient aucun élément vidéo et l’une conservait trois plans imbriqués."
+    },
+    "alt:final-cut-pro:compat.table.col[0]": {
+      "h": "eb8b9d804e34",
+      "t": "Bibliothèque Final Cut Pro"
+    },
+    "alt:final-cut-pro:compat.table.col[1]": {
+      "h": "b76b4a550d4f",
+      "t": "Timeline FCPXML"
+    },
+    "alt:final-cut-pro:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi s’attendre"
+    },
+    "alt:final-cut-pro:compat.table.row[0].c[0]": {
+      "h": "d6dfb15a5464",
+      "t": "Aucun import de bibliothèque indiqué"
+    },
+    "alt:final-cut-pro:compat.table.row[0].c[1]": {
+      "h": "0da8e948bcc3",
+      "t": "Notre fichier de test ne s’est pas ouvert"
+    },
+    "alt:final-cut-pro:compat.table.row[0].c[2]": {
+      "h": "3801e5fcac08",
+      "t": "Notre projet FCPXML ne s’ouvrait pas. Vous pouvez apporter les images originales ou un film terminé."
+    },
+    "alt:final-cut-pro:compat.table.row[1].c[0]": {
+      "h": "d6dfb15a5464",
+      "t": "Aucun import de bibliothèque indiqué"
+    },
+    "alt:final-cut-pro:compat.table.row[1].c[1]": {
+      "h": "a8ccec394fd6",
+      "t": "Versions 1.9 à 1.11 répertoriées"
+    },
+    "alt:final-cut-pro:compat.table.row[1].c[2]": {
+      "h": "b68f8b4461cc",
+      "t": "Apple exporte aux versions 1.13 à 1.15 : les versions documentées n’ont donc aucune plage en commun. **Les titres, les pistes audio séparées, le multicam et les plans synchronisés sont ignorés** lors de l’importation."
+    },
+    "alt:final-cut-pro:compat.table.row[2].c[0]": {
+      "h": "c6ff6f6bf1ca",
+      "t": "Aucun importateur dans le code"
+    },
+    "alt:final-cut-pro:compat.table.row[2].c[1]": {
+      "h": "c6cfeba1c614",
+      "t": "Le fichier d’exemple ne s’est pas ouvert"
+    },
+    "alt:final-cut-pro:compat.table.row[2].c[2]": {
+      "h": "6f63bd5c6790",
+      "t": "Shotcut n’a pas d’importateur FCPXML, donc modifier des plans individuels signifie reconstruire le montage."
+    },
+    "alt:final-cut-pro:cred[0].text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:final-cut-pro:cred[1].text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:final-cut-pro:cred[2].text": {
+      "h": "8c91b740e64f",
+      "t": "Agence spatiale européenne"
+    },
+    "alt:final-cut-pro:cred[3].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:final-cut-pro:plans": {
+      "h": "821919c7aba9",
+      "t": "Apple propose Final Cut Pro pour Mac à $299.99 aux États-Unis. Apple Creator Studio l’inclut pour $12.99 par mois ou $129 par an après un essai gratuit de 30 jours. Vérifié en décembre 2026."
+    },
+    "orig:final-cut-pro:guideLink": {
+      "h": "5d5d8363562e",
+      "t": "Les meilleures alternatives gratuites à Final Cut Pro en 2027"
+    },
+    "orig:final-cut-pro:slides[0].alt": {
+      "h": "52875132da71",
+      "t": "Final Cut Pro ouvert avec le film de voyage en Arctique norvégien"
+    },
+    "orig:final-cut-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:final-cut-pro:slides[1].alt": {
+      "h": "216ca9af8bf0",
+      "t": "Final Cut Pro avec ses outils de couleur à côté d’une cascade gelée"
+    },
+    "orig:final-cut-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:final-cut-pro:slides[2].alt": {
+      "h": "a943024579b1",
+      "t": "Final Cut Pro avec des sous-titres sur une scène de Tears of Steel"
+    },
+    "orig:final-cut-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:final-cut-pro:slides[3].alt": {
+      "h": "7fce85c02a68",
+      "t": "Final Cut Pro avec la piste musicale sélectionnée et ses commandes de volume ouvertes"
+    },
+    "orig:final-cut-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:final-cut-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:final-cut-pro:ch[0].fit": {
+      "h": "2b8471cbe88a",
+      "t": "pour une timeline magnétique que vous pouvez activer, selon les créateurs de Concat"
+    },
+    "orig:final-cut-pro:ch[1].fit": {
+      "h": "fb2893e3e94f",
+      "t": "pour un éditeur complet sous Linux"
+    },
+    "orig:final-cut-pro:ch[2].fit": {
+      "h": "b1698dd99176",
+      "t": "pour découper des enregistrements sans réencoder la vidéo"
+    },
+    "orig:final-cut-pro:perf.summary": {
+      "h": "67a439fd5512",
+      "t": "**Choisissez Final Cut Pro si vous attendez souvent après les exports.** Kdenlive nous a fait attendre plus longtemps même pour un film d'une minute, et l'écart était plus large avec un film de cinq minutes.\n\nSe déplacer dans la timeline ne vous ralentira dans aucun des deux. Kdenlive y était un peu plus rapide, et les deux ont pris environ cinq secondes pour ouvrir un projet de dix minutes."
+    },
+    "orig:final-cut-pro:perf.scope": {
+      "h": "ec32621fadc7",
+      "t": "Temps médians pour trois tâches, cinq essais dans Final Cut Pro et trois dans Kdenlive · 25 et 26 décembre 2026"
+    },
+    "orig:final-cut-pro:perf.method": {
+      "h": "5e75d331c676",
+      "t": "Nous avons chronométré Final Cut Pro 13.0.1 le 25 décembre 2026 et Kdenlive 26.12.0 le 26 décembre, sur le même modèle de MacBook Pro (M5 Pro, 18 cœurs, 48 Go de mémoire, macOS 27.2). Nous avons effectué cinq essais avec Final Cut Pro et trois avec Kdenlive, puis retenu le temps médian. Chaque application reçoit un dixième de seconde par tâche sans pénalité, ainsi qu’un dixième par saut. Une tâche n’est comptabilisée que si au moins une application a mis une seconde ou plus. Pour l’ouverture, le chronomètre démarre à la première commande et s’arrête quand le montage terminé de dix minutes ne change plus à l’écran, avec l’application déjà lancée. Pour les sauts, nous avons cliqué sur les mêmes huit endroits de la timeline dans les deux applications et additionné les huit temps d’attente, chacun jusqu’à l’affichage de l’image finale. L’export est un montage distinct d’une minute en 1080p, à 25 images par seconde et en H.264. Le chronomètre s’arrête quand le fichier terminé cesse de changer. Les montages utilisent des plans 4K, un titre et de la musique."
+    },
+    "orig:final-cut-pro:perf.limits": {
+      "h": "fd8f2ec1210d",
+      "t": "Les deux applications ont tourné des jours différents. Notre comparaison CapCut a chronométré Kdenlive sur un autre modèle de Mac. Kdenlive tournait sur secteur. Nous n'avons pas consigné la source d'alimentation pour Final Cut Pro. L'ouverture de projet de Final Cut Pro a le plus varié, de 4.5 à 6.8 secondes. L'image de Final Cut Pro était plus grande pendant les sauts, 597 par 336 points contre 420 par 236 dans Kdenlive. Final Cut Pro a exporté avec son réglage H.264 à passage unique plus rapide, qui choisit lui-même le débit de données. Kdenlive a exporté avec l'encodeur matériel d'Apple à une moyenne de 20 Mb/s. Nous avons vérifié chaque fichier exporté, sans comparer la qualité d'image."
+    },
+    "orig:final-cut-pro:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tâches et chaque essai"
+    },
+    "cmp:final-cut-pro:gridIntro": {
+      "h": "ad573ad73ac2",
+      "t": "La Magnetic Timeline d’Apple garde les clips connectés avec un plan par défaut. **Nous n’avons trouvé aucun équivalent dans les trois éditeurs fondés sur des pistes.** Les quatre documentent les sous-titres SRT, donc vous pouvez apporter un fichier de sous-titres même si vous changez votre façon de monter."
+    },
+    "cmp:final-cut-pro:takeaway": {
+      "h": "ff9b88164025",
+      "t": "**Restez avec Final Cut Pro si vous devez réviser des bibliothèques existantes** ou si vous comptez sur la façon dont les clips connectés suivent une scène. Aucun des éditeurs gratuits n’a ouvert intact un fichier XML de Final Cut Pro lors de nos tests.\n\n**Regardez Kdenlive si vous filmez avec plusieurs caméras sous Windows ou Linux.** Il peut couper entre les angles pendant la lecture, mais nous ne l’avons pas essayé.\n\n**Choisissez Shotcut pour un montage à une seule caméra avec des sous-titres.** Vous pouvez importer un fichier SRT ou télécharger un modèle vocal dans l’application, ce que nous n’avons pas essayé.\n\n**Essayez FilmCraft pour un court nouveau montage** si vous connaissez la disposition de Premiere Pro. Ses créateurs le qualifient de version alpha, et nous n’avons pas ouvert ses fichiers dans Final Cut Pro."
+    },
+    "cmp:final-cut-pro:method": {
+      "h": "132eb0e79695",
+      "t": "Dans la version web de FilmCraft 0.21.1, un plan réglé pour ralentir de 100% à 25% en huit secondes a été lu à vitesse normale dans l’aperçu comme dans le fichier MOV exporté. Cette même version a importé deux sous-titres et les a enregistrés dans un nouveau fichier SRT. Elle a également lu les 11 fichiers FCPXML.\n\nLe plan et les images de FilmCraft montrent l’application Mac.\n\nNous avons ouvert les mêmes projets créés par script dans Kdenlive, l’application FilmCraft autonome pour Mac et Shotcut sur un Mac. Les sous-titres provenaient du film.\n\nNous avons vu les roues chromatiques et les oscilloscopes de Kdenlive côte à côte. Dans FilmCraft et Shotcut, nous avons vu les oscilloscopes et consulté la documentation pour vérifier la présence des roues chromatiques.\n\nNous avons aussi parcouru les menus et les outils des trois éditeurs pour repérer les fonctionnalités manquantes. Get installe la version web de FilmCraft 0.21.1.\n\nNous l’avons utilisée en dehors de l’application de bureau, dans Chrome 159.0.8154.113 sur macOS 26.6.2. FilmCraft peut importer des sous-titres SRT et les enregistrer dans un fichier SRT séparé.\n\nDans la version web, les fichiers MP4 et MOV exportés ont conservé les sous-titres et le son. Les autres vérifications de fonctionnalités reposent sur la documentation des créateurs et le code source public.\n\nNous avons utilisé l’outil en ligne de commande de FilmCraft pour exporter un montage FilmCraft au format FCPXML, puis le rouvrir dans FilmCraft. Nous avons utilisé Final Cut Pro 13.0.1 uniquement pour le test de vitesse et pour prendre des images des mêmes montages. Nous n’avons pas ouvert dans FilmCraft de projet provenant de Final Cut Pro.\n\nNous n’avons pas non plus essayé la transcription dans Shotcut ou Kdenlive, ni le détourage d’une personne dans Kdenlive. Final Cut Pro sert de référence pour son propre format : sa compatibilité indique donc « Format natif ».\n\nLa note globale n’en tient pas compte. Nous avons essayé un fichier FCPXML d’exemple public dans Shotcut 26.11.15 sous Linux, mais il ne s’est pas ouvert.\n\nNous avons essayé notre propre projet de test FCPXML 1.13 dans Kdenlive 26.12.0 avec Open, l’importation OpenTimelineIO, Add Clip et le glisser-déposer. Aucune de ces méthodes ne l’a ouvert. Le manuel de Kdenlive indique que Open sert aux projets .kdenlive et que l’importation OpenTimelineIO est une option distincte.\n\nLes détails des fonctionnalités de Final Cut Pro proviennent d’Apple, et les commentaires des utilisateurs proviennent des avis liés. Kdenlive ne présente pas de graphique des changements de code, car la copie publique que nous avons consultée sur GitHub est un miroir.\n\nLe 24 décembre 2026, nous n’avons pas réussi à mener un test de vitesse équitable de Final Cut Pro et Kdenlive. Nous avons écarté trois séries d’essais avant que quiconque ne consulte les temps.\n\nKdenlive a ensuite quitté une deuxième fois pendant la configuration, alors que nous préparions la série suivante. Selon notre règle, deux fermetures avant les essais chronométrés signifient qu’il n’y a pas de note de vitesse.\n\nKdenlive a quitté trois fois le 24 décembre, jamais pendant une tâche chronométrée. La première fois, nous faisions le nettoyage après une série écartée et ses préréglages d’exportation étaient ouverts.\n\nCet incident ne compte pas dans la limite, car la série était déjà terminée. La deuxième fois, nous préparions une nouvelle série et ouvrions notre premier projet de test.\n\nLa troisième fois, nous étions dans sa fenêtre Open, sur le point de saisir le dossier d’un projet de test, sans projet ouvert. Shotcut a quitté deux fois le même jour pendant la configuration, chaque fois à l’ouverture de notre deuxième projet de test alors que le premier était encore ouvert.\n\nNous ne savons pas pourquoi les deux applications ont quitté. Nos outils de test lisent les fenêtres d’une application depuis l’extérieur, et nous ne pouvons pas exclure que cela ait joué un rôle.\n\nLes temps d’exportation et d’ouverture du 22 décembre indiqués plus haut proviennent d’un test distinct et terminé. Ils restent valables. Décembre 2026."
+    },
+    "cmp:final-cut-pro:row:magnetic.note": {
+      "h": "ec1e9e337b08",
+      "t": "Dans Final Cut Pro, les espaces se referment par défaut et les clips connectés se déplacent avec leur plan. Nous n’avons trouvé aucun équivalent à cette combinaison dans les trois éditeurs basés sur des pistes."
+    },
+    "cmp:final-cut-pro:row:multicam.note": {
+      "h": "ff6c5511aa27",
+      "t": "Nous n’avons trouvé aucun outil multicaméra dans Shotcut."
+    },
+    "cmp:final-cut-pro:row:captions.note": {
+      "h": "d474f6e54bd8",
+      "t": "Kdenlive a besoin de Python et d’un modèle de reconnaissance vocale, sans instructions d’installation de Python sur Mac. Shotcut propose un téléchargeur de modèles dans l’application. La reconnaissance vocale est désactivée dans FilmCraft."
+    },
+    "cmp:final-cut-pro:row:find.note": {
+      "h": "0d65657f22ad",
+      "t": "Apple indique que Visual Search est disponible en anglais des États-Unis sur les Mac avec puce Apple. Nous n’avons trouvé aucune recherche similaire par contenu d’image dans Kdenlive, FilmCraft ou Shotcut."
+    },
+    "cmp:final-cut-pro:row:tracking.note": {
+      "h": "7a0e944b79d9",
+      "t": "La liste des commandes de FilmCraft comprend le suivi des masques. Nous n’avons pas pu confirmer comment attacher un titre ou une image à l’objet en mouvement."
+    },
+    "cmp:final-cut-pro:row:cutout.note": {
+      "h": "b7ab811ca92d",
+      "t": "Kdenlive a besoin de Python et d’un modèle distinct. Nous n’avons trouvé aucun détourage automatique du sujet dans Shotcut, et FilmCraft ne propose pas de masquage d’objet."
+    },
+    "cmp:final-cut-pro:row:srt.note": {
+      "h": "5d698944889f",
+      "t": "FilmCraft a importé nos sous-titres et les a enregistrés dans un nouveau fichier SRT."
+    },
+    "cmp:final-cut-pro:row:nest.note": {
+      "h": "4ba8749a01ad",
+      "t": "Shotcut permet de grouper des clips pour les déplacer ensemble ou de placer un projet enregistré sur la timeline comme un seul clip. Nous n’avons trouvé aucun moyen de convertir sur place des clips sélectionnés en un seul clip."
+    },
+    "cmp:final-cut-pro:row:auditions.note": {
+      "h": "a62f412973b2",
+      "t": "Final Cut Pro appelle ces éléments des auditions. Nous n’avons trouvé aucun outil équivalent dans Kdenlive, FilmCraft ou Shotcut."
+    },
+    "cmp:final-cut-pro:row:ramps.note": {
+      "h": "104c070158d9",
+      "t": "Un plan réglé pour ralentir progressivement a été lu à vitesse normale dans FilmCraft, dans l’aperçu comme dans le MOV exporté."
+    },
+    "cmp:final-cut-pro:row:autoframe.note": {
+      "h": "1337b7f0a5e1",
+      "t": "FilmCraft décrit le cadrage automatique comme approximatif. Le filtre Reframe de Shotcut peut suivre un sujet, mais utilise une taille de recadrage fixe et n’est pas disponible en mode Linear 10-bit GPU/CPU. Dans Kdenlive, nous n’avons trouvé que le cadrage manuel."
+    },
+    "cmp:final-cut-pro:fb[0].love": {
+      "h": "d4f4168a803d",
+      "t": "Les monteurs saluent **la rapidité du montage**. Les utilisateurs de longue date apprécient aussi les mises à jour incluses dans un achat unique."
+    },
+    "cmp:final-cut-pro:fb[0].miss": {
+      "h": "2af3262ff00b",
+      "t": "Un développeur a signalé **un plantage lors de l’importation XML** lorsque le fichier généré ne correspondait pas à ce qu’attend Final Cut Pro."
+    },
+    "cmp:final-cut-pro:fb[0].q[0].text": {
+      "h": "e2863c338989",
+      "t": "FCP est plus rapide et plus facile à utiliser pour le montage. Il est plus performant, car Apple l’a conçu pour fonctionner avec son matériel."
+    },
+    "cmp:final-cut-pro:fb[0].q[0].source": {
+      "h": "f1b9c95dd8d8",
+      "t": "DVXuser, 2025"
+    },
+    "cmp:final-cut-pro:fb[0].q[1].text": {
+      "h": "26aa2e9d6e23",
+      "t": "littéralement 13 ans avec toutes les mises à jour"
+    },
+    "cmp:final-cut-pro:fb[0].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:final-cut-pro:fb[0].q[2].text": {
+      "h": "7932523b0cf0",
+      "t": "Il faut générer le XML dans ses moindres détails, sinon FCP plantera lors de son importation."
+    },
+    "cmp:final-cut-pro:fb[0].q[2].source": {
+      "h": "06579160e14c",
+      "t": "Hacker News, 2025, à propos de la génération XML"
+    },
+    "cmp:final-cut-pro:fb[1].love": {
+      "h": "ef075543f8b9",
+      "t": "Un monteur dit utiliser Kdenlive depuis sept ans pour **quelques documentaires par an**."
+    },
+    "cmp:final-cut-pro:fb[1].miss": {
+      "h": "5466ed1502c8",
+      "t": "Certains monteurs signalent **des plantages et des aperçus saccadés**. L’un d’eux a dit que même des effets simples rendaient difficile le défilement dans les séquences."
+    },
+    "cmp:final-cut-pro:fb[1].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "C’est beaucoup plus complet que les éditeurs de base comme iMovie, sans avoir une courbe d’apprentissage insurmontable"
+    },
+    "cmp:final-cut-pro:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:final-cut-pro:fb[1].q[1].text": {
+      "h": "5817a276a493",
+      "t": "les plantages à répétition sont trop pénibles pour que l’application soit prête à un usage quotidien."
+    },
+    "cmp:final-cut-pro:fb[1].q[1].source": {
+      "h": "656119471872",
+      "t": "Hacker News, 2026, à propos des versions antérieures"
+    },
+    "cmp:final-cut-pro:fb[1].q[2].text": {
+      "h": "a036a74f00c1",
+      "t": "j’ai réalisé quelques documentaires par an avec et ça ne fait que s’améliorer."
+    },
+    "cmp:final-cut-pro:fb[1].q[2].source": {
+      "h": "b285d44b8bbf",
+      "t": "Boutique d’applications Linux, janvier 2026"
+    },
+    "cmp:final-cut-pro:fb[2].love": {
+      "h": "9d46d10325f0",
+      "t": "Un monteur venant de Premiere a apprécié **les commandes familières**. Un autre a utilisé la ligne de commande de FilmCraft pour créer des vidéos de produits à partir d’enregistrements téléphoniques."
+    },
+    "cmp:final-cut-pro:fb[2].miss": {
+      "h": "c75410aff5b7",
+      "t": "Un critique de ProVideo Coalition **n’a pas réussi à reconnecter des fichiers multimédias manquants**."
+    },
+    "cmp:final-cut-pro:fb[2].q[0].text": {
+      "h": "21b0c0b6b232",
+      "t": "J’utilise FilmCraft pour le montage vidéo et je n’ai rencontré aucun problème"
+    },
+    "cmp:final-cut-pro:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:final-cut-pro:fb[2].q[1].text": {
+      "h": "f9af7c0eca67",
+      "t": "Mais malgré tous mes efforts, je n’ai pas réussi à faire relier les médias par FilmCraft, malgré une boîte de dialogue Relink à l’apparence très familière."
+    },
+    "cmp:final-cut-pro:fb[2].q[1].source": {
+      "h": "703348293bad",
+      "t": "ProVideo Coalition, 2026"
+    },
+    "cmp:final-cut-pro:fb[2].q[2].text": {
+      "h": "d68db876cfe1",
+      "t": "J’utilise toujours Davinci Resolve Studio, car Filmcraft n’est pas aussi avancé que Photocraft"
+    },
+    "cmp:final-cut-pro:fb[2].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:final-cut-pro:fb[3].love": {
+      "h": "43a53133b3f9",
+      "t": "Deux monteurs ont vanté **Shotcut sur des ordinateurs portables anciens**, l’un sur un MacBook Pro et l’autre sur un ThinkPad."
+    },
+    "cmp:final-cut-pro:fb[3].miss": {
+      "h": "462b55756ecd",
+      "t": "Un ancien utilisateur de Final Cut Pro regrettait l’absence d’**effets prêts à l’emploi**. Un avis signalait une lecture saccadée après l’ajout de texte ou d’effets. Un autre signalait des blocages et des plantages fréquents."
+    },
+    "cmp:final-cut-pro:fb[3].q[0].text": {
+      "h": "934da52ea031",
+      "t": "Shotcut fonctionnait bien sur mon Macbook Pro de 2014"
+    },
+    "cmp:final-cut-pro:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:final-cut-pro:fb[3].q[1].text": {
+      "h": "977b5d63b7e2",
+      "t": "Non seulement le logiciel était parfaitement stable, mais le montage en 1080p60fps était très agréable."
+    },
+    "cmp:final-cut-pro:fb[3].q[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "Boutique d’applications Linux, avril 2026"
+    },
+    "cmp:final-cut-pro:fb[3].q[2].text": {
+      "h": "2db9ffb04aa8",
+      "t": "Blocages et plantages fréquents !"
+    },
+    "cmp:final-cut-pro:fb[3].q[2].source": {
+      "h": "7d4eb243f324",
+      "t": "Boutique d’applications Linux, mai 2026"
+    },
+    "cmp:final-cut-pro:trial.summary": {
+      "h": "67a439fd5512",
+      "t": "**Choisissez Final Cut Pro si vous attendez souvent après les exports.** Kdenlive nous a fait attendre plus longtemps même pour un film d'une minute, et l'écart était plus large avec un film de cinq minutes.\n\nSe déplacer dans la timeline ne vous ralentira dans aucun des deux. Kdenlive y était un peu plus rapide, et les deux ont pris environ cinq secondes pour ouvrir un projet de dix minutes."
+    },
+    "cmp:final-cut-pro:trial.method": {
+      "h": "cb8cc3d23b7e",
+      "t": "Nous avons chronométré Final Cut Pro 13.0.1 le 25 décembre 2026 et Kdenlive 26.12.0 le 26 décembre, sur le même modèle de MacBook Pro (M5 Pro, 18 cœurs, 48 GB de mémoire, macOS 27.2). Final Cut Pro a fait cinq manches et Kdenlive trois, et le temps médian compte. Chaque application dispose d'un dixième de seconde par tâche sans déduction, pour les sauts d'un dixième par saut, et une tâche ne compte que si au moins une application a demandé une seconde ou plus. L'ouverture va de la première commande jusqu'à ce que le montage fini de dix minutes ait cessé de changer à l'écran, l'application étant déjà en marche. Pour les sauts, nous avons cliqué les mêmes huit endroits sur la timeline dans les deux applications et additionné les huit attentes, chacune jusqu'à l'arrivée de l'image finale. L'export est un montage séparé d'une minute en 1080p et 25 images par seconde en H.264. Il se termine lorsque le fichier fini change pour la dernière fois. Les montages utilisent des clips 4K, un titre et de la musique. Les deux applications ont tourné des jours différents. Notre comparaison CapCut a chronométré Kdenlive sur un autre modèle de Mac. Kdenlive tournait sur secteur. Nous n'avons pas consigné la source d'alimentation pour Final Cut Pro. L'ouverture de projet de Final Cut Pro a le plus varié, de 4.5 à 6.8 secondes. L'image de Final Cut Pro était plus grande pendant les sauts, 597 par 336 points contre 420 par 236 dans Kdenlive. Final Cut Pro a exporté avec son réglage H.264 à passage unique plus rapide, qui choisit lui-même le débit de données. Kdenlive a exporté avec l'encodeur matériel d'Apple à une moyenne de 20 Mb/s. Nous avons vérifié chaque fichier exporté, sans comparer la qualité d'image."
+    },
+    "cmp:final-cut-pro:trial.gn[Kdenlive]": {
+      "h": "919830a6dd40",
+      "t": "Cette note compare Kdenlive avec Final Cut Pro. Elle est plus basse dans notre comparaison CapCut, qui couvre des tâches différentes."
+    },
+    "cmp:final-cut-pro:add[0].metric": {
+      "h": "ae8e2f2db3fc",
+      "t": "Exporter un film terminé"
+    },
+    "cmp:final-cut-pro:add[0].summary": {
+      "h": "4a6e03b85f38",
+      "t": "**Final Cut Pro est beaucoup plus rapide pour l’exportation.** Un film de cinq minutes a pris 43 secondes, contre 99 dans Kdenlive et 186 dans Shotcut."
+    },
+    "cmp:final-cut-pro:add[0].method": {
+      "h": "dc553e8a87de",
+      "t": "22 décembre 2026 · Trois séries chacune dans Final Cut Pro 13.0.1, Kdenlive 26.12.0 et Shotcut 26.11.15 sur un MacBook Pro M5 Pro."
+    },
+    "cmp:final-cut-pro:add[1].metric": {
+      "h": "e1a1c9164e27",
+      "t": "Ouvrir un projet"
+    },
+    "cmp:final-cut-pro:add[1].summary": {
+      "h": "c487c80e7684",
+      "t": "Shotcut et Kdenlive ont affiché le projet en un peu plus d’une seconde. Final Cut Pro a changé de projet dans une bibliothèque ouverte, son temps n’est donc pas comparable."
+    },
+    "cmp:final-cut-pro:add[1].method": {
+      "h": "9239dc7b0bea",
+      "t": "22 décembre 2026 · Trois séries chacune sur un MacBook Pro M5 Pro. Kdenlive et Shotcut affichent environ la première minute."
+    },
+    "cmp:final-cut-pro:qa[0][0]": {
+      "h": "dbf144416fe8",
+      "t": "Existe-t-il un logiciel de montage gratuit avec une timeline magnétique ?"
+    },
+    "cmp:final-cut-pro:qa[0][1]": {
+      "h": "088271c41d08",
+      "t": "**Concat en propose un en option**, que nous n’avons pas essayé. Nous n’avons trouvé dans Kdenlive, FilmCraft ou Shotcut aucun équivalent à la combinaison de Final Cut Pro qui ferme automatiquement les espaces et déplace les clips connectés."
+    },
+    "cmp:final-cut-pro:qa[0][2]": {
+      "h": "4d27b8b2be5c",
+      "t": "Concat"
+    },
+    "cmp:final-cut-pro:qa[1][0]": {
+      "h": "3fda9ee82420",
+      "t": "Kdenlive peut-il ouvrir un projet Final Cut Pro ?"
+    },
+    "cmp:final-cut-pro:qa[1][1]": {
+      "h": "d2b85c8bdb3e",
+      "t": "**Non.** Kdenlive n’a ouvert notre projet de test Final Cut Pro XML d’aucune des façons essayées. Vous pouvez apporter les images originales ou un film terminé."
+    },
+    "cmp:final-cut-pro:qa[1][2]": {
+      "h": "9780e0a22bc9",
+      "t": "Le menu File de Kdenlive"
+    },
+    "cmp:final-cut-pro:qa[2][0]": {
+      "h": "7faff3c80660",
+      "t": "Shotcut peut-il ouvrir un projet Final Cut Pro ?"
+    },
+    "cmp:final-cut-pro:qa[2][1]": {
+      "h": "311a40c3fe36",
+      "t": "**Non.** Le fichier Final Cut Pro XML essayé ne s’est pas ouvert, et le code de Shotcut n’a pas d’importateur pour les projets Final Cut Pro."
+    },
+    "cmp:final-cut-pro:qa[2][2]": {
+      "h": "4c5aaa3915f7",
+      "t": "Types de fichiers reconnus par le moteur vidéo de Shotcut"
+    },
+    "cmp:final-cut-pro:qa[3][0]": {
+      "h": "9b3d0e567827",
+      "t": "Puis-je ouvrir une bibliothèque Final Cut Pro sous Windows ?"
+    },
+    "cmp:final-cut-pro:qa[3][1]": {
+      "h": "2ec470f2cf90",
+      "t": "**Pas directement.** Nous n’avons trouvé aucune méthode documentée pour le faire dans les versions Windows de ces trois éditeurs.\n\nTant que vous avez encore le Mac, sauvegardez la bibliothèque et les séquences originales, puis exportez un film finalisé, les sous-titres et le XML."
+    },
+    "cmp:final-cut-pro:qa[3][2]": {
+      "h": "5dbe03b88d55",
+      "t": "Exporter un XML depuis Final Cut Pro"
+    },
+    "cmp:final-cut-pro:qa[4][0]": {
+      "h": "66d6a2165cfd",
+      "t": "Final Cut Pro est-il maintenant un abonnement ?"
+    },
+    "cmp:final-cut-pro:qa[4][1]": {
+      "h": "3f1cb3ee3cf0",
+      "t": "**Pas forcément.** Apple vend toujours l’application Mac au prix de $299.99 aux États-Unis. Elle est aussi incluse dans Apple Creator Studio à $12.99 par mois ou $129 par an. Apple cite MotionVFX parmi les avantages réservés aux abonnés."
+    },
+    "cmp:final-cut-pro:qa[4][2]": {
+      "h": "7d473e807dcb",
+      "t": "Prix de Final Cut Pro"
+    },
+    "cmp:final-cut-pro:qa[5][0]": {
+      "h": "91cb92c4c24d",
+      "t": "Quel logiciel de montage choisir pour une interview YouTube ?"
+    },
+    "cmp:final-cut-pro:qa[5][1]": {
+      "h": "b1035b524cb9",
+      "t": "**Kdenlive pour plusieurs caméras, Shotcut pour des sous-titres rapides.** Kdenlive peut changer d’angle pendant la lecture, et Shotcut peut télécharger la reconnaissance vocale depuis l’app.\n\nNous n’avons essayé ni l’un ni l’autre."
+    },
+    "cmp:final-cut-pro:qa[5][2]": {
+      "h": "14e080ff588a",
+      "t": "L’outil multicam de Kdenlive"
+    },
+    "cmp:final-cut-pro:qa[6][0]": {
+      "h": "02d07857efe4",
+      "t": "Puis-je renvoyer un montage modifiable à une personne qui utilise Final Cut Pro ?"
+    },
+    "cmp:final-cut-pro:qa[6][1]": {
+      "h": "bd78fd6290d9",
+      "t": "**Nous ne pouvons pas le confirmer.** FilmCraft peut exporter le FCPXML, mais un titre avait disparu quand il a rouvert son propre fichier, et nous n’en avons ouvert aucun dans Final Cut Pro."
+    },
+    "cmp:final-cut-pro:qa[6][2]": {
+      "h": "acde47d10de8",
+      "t": "Formats d’échange de FilmCraft"
+    },
+    "alt:final-cut-pro:app:filmcraft.rev.good[2]": {
+      "h": "0a462e9669c3",
+      "t": "**Enregistrez un mixage tout en le regardant.** La table de mixage peut enregistrer vos mouvements de curseurs pendant la lecture. Vous pouvez ensuite les modifier sur la timeline. Nous n’avons pas enregistré de mixage."
+    },
+    "cmp:final-cut-pro:speed[FilmCraft]": {
+      "h": "141cc433d328",
+      "t": "FilmCraft a obtenu sa lettre de vitesse dans notre test avec CapCut. Final Cut Pro ne faisait pas partie de ce test. La note de vitesse de FilmCraft s'applique à l'application Mac. Get installe l'édition web, elle peut donc sembler différente. Cette édition web a cessé de fonctionner deux fois avec des fichiers 4K pendant que nous préparions un autre test. CapCut démarre sur son écran d'accueil et doit construire son éditeur. FilmCraft, Shotcut et Kdenlive démarrent avec un éditeur vide déjà ouvert."
+    },
+    "cmp:final-cut-pro:speed[Shotcut]": {
+      "h": "513c992f88fc",
+      "t": "Shotcut a obtenu sa note de vitesse dans notre test avec CapCut. Final Cut Pro ne faisait pas partie de ce test. La note couvre plusieurs tâches, et les temps d'exportation de cette page sont une mesure distincte. Le temps d'ouverture de Shotcut inclut son message \"Opening\", qui reste affiché plusieurs secondes après l'apparition du projet. Sans ce message, Shotcut obtiendrait 45.1 au lieu de 23.9, toujours un D."
+    }
+  }
+}

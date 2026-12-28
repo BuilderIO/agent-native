@@ -1,0 +1,640 @@
+{
+  "units": {
+    "rev:pdfcraft:title": {
+      "h": "30214362b79b",
+      "t": "PdfCraft 評測：2027 年可以取消 Acrobat 嗎？"
+    },
+    "rev:pdfcraft:edition": {
+      "h": "ecbda568ae8f",
+      "t": "測試於 2026 年 12 月 · Mac 版 PdfCraft 0.23.2、命令列工具及網頁版"
+    },
+    "rev:pdfcraft:choice": {
+      "h": "f98efc0e80dd",
+      "t": "一款免費的 Adobe Acrobat PDF 編輯替代方案"
+    },
+    "rev:pdfcraft:reason": {
+      "h": "f662863ba3e9",
+      "t": "PdfCraft 讓你免費合併 PDF 並重新排列頁面。文字編輯可能會使版面移位，而且塗黑的字詞仍可能存在於檔案中。"
+    },
+    "rev:pdfcraft:headline": {
+      "h": "70954e1bd173",
+      "t": "PdfCraft 用起來和 Acrobat 有什麼不同？"
+    },
+    "rev:pdfcraft:body": {
+      "h": "9181a0da3198",
+      "t": "**Acrobat 使用者會認得頁面上方的工具列**，裡面有編輯、轉換和簽署工具。您可以瀏覽書籤，同時繼續查看文件。"
+    },
+    "rev:pdfcraft:result": {
+      "h": "f8ff450b8b46",
+      "t": "兩款應用程式都能並排檢視兩頁，地圖或照片跨頁時特別方便。"
+    },
+    "rev:pdfcraft:snag": {
+      "h": "db5bf40f28e5",
+      "t": "有些工具標示為「Ready」，其他工具則呈現灰色。看起來熟悉的按鈕，不一定代表該功能可以使用。"
+    },
+    "rev:pdfcraft:comparison": {
+      "h": "de70d2f3109f",
+      "t": "我會失去哪些 Acrobat 工具？"
+    },
+    "rev:pdfcraft:tradeoff": {
+      "h": "4f75ef7e7ae8",
+      "t": "**保留 Acrobat 來取得可信任的簽署時間戳記。** PdfCraft 可用來閱讀、留言和重新排列頁面，但掃描紙本文件需要另外使用其他應用程式。"
+    },
+    "rev:pdfcraft:takeaway": {
+      "h": "5cb7685161c4",
+      "t": "**若要閱讀、填寫普通表格和整理頁面，可以選 PdfCraft。** 你可以合併檔案、重新排列頁面並新增註解。\n\n更改一個字可能會使版面移位，而且列印會透過你電腦的 PDF 檢視器進行。\n\n**若需要受信任的時間戳記，請保留 Acrobat。** Adobe 說明了如何新增時間戳記。\n\n**機敏內容的塗銷請改用其他工具。** 頁面上的黑色方塊可能遮住仍存在於檔案中的字詞。"
+    },
+    "rev:pdfcraft:activity": {
+      "h": "d394e115e481",
+      "t": "PdfCraft 首次於 October 2026 推出。其製作團隊**仍將桌面編輯器描述為 alpha 版本**。"
+    },
+    "rev:pdfcraft:desc": {
+      "h": "e17037b0e5f6",
+      "t": "PdfCraft 是免費 PDF 編輯器，可合併檔案、重新排列頁面及填寫表單。在我們的測試中，改一個字就讓版面跑掉，遮蔽後的隱藏文字也還在。"
+    },
+    "rev:pdfcraft:v.intro": {
+      "h": "e7024fa510b2",
+      "t": "如果您在 PDF 中遮住客戶姓名，**別人還能在檔案中找到它嗎？**"
+    },
+    "rev:pdfcraft:v.good[0]": {
+      "h": "c331458b2852",
+      "t": "**透過縮圖尋找頁面。** 不必逐頁開啟，就能在長文件中找出顛倒的掃描頁或重複頁。"
+    },
+    "rev:pdfcraft:v.good[1]": {
+      "h": "3fc36f8da025",
+      "t": "**可以填寫普通表格。** 三份表格在透過指令列儲存後，答案在另一個閱讀器中仍保留，不過我們尚未在 Acrobat 中檢查。"
+    },
+    "rev:pdfcraft:v.good[2]": {
+      "h": "6bdfd55e31c7",
+      "t": "**離線使用，不必登入帳號。** 桌面應用程式支援 Mac、Windows 和 Linux，開發者表示不會收集使用資料。"
+    },
+    "rev:pdfcraft:v.good[3]": {
+      "h": "9f49f7f06f43",
+      "t": "**網頁編輯器會另外儲存複本。**請到「下載」資料夾尋找編輯後的 PDF，您的原始檔案會留在原地不動。"
+    },
+    "rev:pdfcraft:v.bad[0]": {
+      "h": "6c7563f57f47",
+      "t": "**不要依賴 PdfCraft 處理機敏內容的塗銷。** 被塗黑的姓名可能仍留在螢幕閱讀器會朗讀的圖片說明中，而且塗銷一個字詞可能會把後面的照片也一起抹掉（我們的測試在 Mac 上就是如此）。"
+    },
+    "rev:pdfcraft:v.bad[1]": {
+      "h": "4dd455d724a2",
+      "t": "**更改一個字可能會移動一整個清單。** 在一次單字編輯後，某一頁的項目符號和縮排移位了。PdfCraft 也警告，匯出為 Word 會遺失版面。"
+    },
+    "rev:pdfcraft:v.bad[2]": {
+      "h": "b13e80e2f59d",
+      "t": "**在 Agent-Native 中列印多一個步驟。**Print 會在你電腦的 PDF 檢視器中開啟一份 PDF。請在那裡選 Print，或在瀏覽器中使用 Chrome 的列印對話框。"
+    },
+    "rev:pdfcraft:v.bad[3]": {
+      "h": "e13702d686f7",
+      "t": "**紙張尺寸和顏色可能出錯。** 使用者回報，應該是 A4 時卻得到 A3，而且選了灰階時卻印出彩色頁面。"
+    },
+    "rev:pdfcraft:v.bad[4]": {
+      "h": "b0fa578969d2",
+      "t": "**指令列工具預設會覆寫你的原始檔案。** 若你想讓原始 PDF 保持不變，請傳入新的檔案名稱。"
+    },
+    "rev:pdfcraft:win.alt": {
+      "h": "9d671fbf382f",
+      "t": "PdfCraft 中的旅遊指南頁面，左側是工具，中間的縮圖中有一頁已選取"
+    },
+    "rev:pdfcraft:slides[0].alt": {
+      "h": "9998b5e8c7fc",
+      "t": "在 PdfCraft 中開啟 NASA 的《Earth at Night》，左側為工具清單，中間為雙頁跨頁檢視，右側為書籤"
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "021490284b6d",
+      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的三頁 PDF。點擊第二頁下方的旋轉按鈕會順時針旋轉，經過四次九十度旋轉後回到正向。"
+    },
+    "rev:pdfcraft:slides[1].clip.alt": {
+      "h": "021490284b6d",
+      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的三頁 PDF。點擊第二頁下方的旋轉按鈕會順時針旋轉，經過四次九十度旋轉後回到正向。"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁並將 Pages selected 從 1 變為 2，接著點擊第 1 頁則會重新選取第 1 頁。"
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCraft 的「整理頁面」檢視畫面，開啟一份虛構的兩頁 PDF。點擊第 2 頁縮圖會選取該頁並將 Pages selected 從 1 變為 2，接著點擊第 1 頁則會重新選取第 1 頁。"
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "4636059a8485",
+      "t": "PdfCraft 的文字校正檢視畫面，開啟一頁純圖片的虛構頁面。執行 OCR 會辨識出 Harbor ferry at nine 這行字，並在四個單字周圍各畫出一個框。"
+    },
+    "rev:pdfcraft:slides[4].alt": {
+      "h": "05f1fb7959f0",
+      "t": "PdfCraft for Mac 中的頁面縮圖，已選取介紹 Mount Etna 的頁面。"
+    },
+    "rev:pdfcraft:slides[4].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[5].alt": {
+      "h": "23884d1c08c4",
+      "t": "在 PdfCraft 中遮蔽 PDF 頁面的部分內容。"
+    },
+    "rev:pdfcraft:slides[5].clip.alt": {
+      "h": "23884d1c08c4",
+      "t": "在 PdfCraft 中遮蔽 PDF 頁面的部分內容。"
+    },
+    "rev:pdfcraft:slides[6].alt": {
+      "h": "a813b78ade76",
+      "t": "PdfCraft for Mac 中選取了一段文字，位於 Mount Etna 照片上方。"
+    },
+    "rev:pdfcraft:slides[6].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:perf": {
+      "h": "8680d21d4302",
+      "t": "**PdfCraft 儲存個別擷取頁面和合併檔案的速度比 Acrobat 快。** 組合多份文件包時，你會感受到這個差距。"
+    },
+    "rev:pdfcraft:method[0][0]": {
+      "h": "2bad4d2650f1",
+      "t": "Get 會安裝網頁版。我們在 Agent-Native Desktop 0.2.2099 中使用 PdfCraft 0.23.2 檢查 Save，並比較 Mac app 中的介面。"
+    },
+    "rev:pdfcraft:method[1][0]": {
+      "h": "13ca2f14b8f1",
+      "t": "我們測試了 23 份 PDF，其中包括三份原始檔案，以及 20 份由已發布簡報製作的檔案。另外，我們把一本書拆成十個檔案，並在 Mac 上透過命令列填寫了三份表單。我們用 MuPDF 檢查答案，沒有用 Acrobat。"
+    },
+    "rev:pdfcraft:method[2][0]": {
+      "h": "0ac8a82ba2cc",
+      "t": "2026 年 12 月 23 日，我們在 Acrobat Pro 26.003.22210 中試了文字編輯、匯出 Word 和填寫表單，三者都成功。我們第一次嘗試建立數位 ID 時，卡在密碼步驟。"
+    },
+    "rev:pdfcraft:method[3][0]": {
+      "h": "4f0d6062e04b",
+      "t": "2026 年 12 月 26 日，我們在未登入的狀態下，在免費的 Acrobat Reader 26.003.22210 for Mac 中簽署了一份測試 PDF。我們使用自己建立並儲存到檔案的憑證。"
+    },
+    "rev:pdfcraft:method[4][0]": {
+      "h": "dea8d0c41fbd",
+      "t": "12 月 27 日，我們在登入狀態下使用 Acrobat Pro for Mac，以儲存在檔案中的新憑證簽署另一份 PDF。Pro 和 Reader 都在重新開啟時將我們的簽名標示為有效，並確認文件未變更。"
+    },
+    "rev:pdfcraft:method[5][0]": {
+      "h": "d1b61c53f664",
+      "t": "每次簽署時間都來自 Mac 的時鐘。我們沒有檢查收件者的軟體是否信任任一憑證。"
+    },
+    "rev:pdfcraft:cred[0].text": {
+      "h": "1a24c6a6758b",
+      "t": "片段展示的是 PdfCraft 網頁版，圖片則來自 Mac 應用程式。"
+    },
+    "rev:pdfcraft:compat.heading": {
+      "h": "743675d4633d",
+      "t": "在 PdfCraft 中儲存 PDF 後會有哪些變化？"
+    },
+    "rev:pdfcraft:compat.body": {
+      "h": "8dbb488a667b",
+      "t": "**這項評分只涵蓋旋轉和刪除頁面。** 它無法說明表格是否保留了答案，也無法說明姓名是否在我們檢查的每一處都消失了。"
+    },
+    "rev:pdfcraft:compat.evidence": {
+      "h": "9fdb26421f37",
+      "t": "Government Publishing Office 如何為 PDF 簽署"
+    },
+    "rev:pdfcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "使用前須知"
+    },
+    "rev:pdfcraft:compat.table.takeaway": {
+      "h": "205d437f4fc6",
+      "t": "這項評分只涵蓋旋轉和刪除頁面。它對表格、文字編輯或塗銷一無所知。"
+    },
+    "rev:pdfcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:pdfcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期狀況"
+    },
+    "rev:pdfcraft:compat.table.row[0].c[0]": {
+      "h": "7b84413a45f1",
+      "t": "23 份中有 10 份看起來正確"
+    },
+    "rev:pdfcraft:compat.table.row[0].c[1]": {
+      "h": "17e097a88746",
+      "t": "23 份 PDF 都保留了兩項頁面編輯。六個檔案出現視覺差異，另外七個檔案很難判斷。"
+    },
+    "rev:pdfcraft:compat.table.row[1].c[0]": {
+      "h": "d9c19d970804",
+      "t": "認證失效"
+    },
+    "rev:pdfcraft:compat.table.row[1].c[1]": {
+      "h": "a05f7ed14550",
+      "t": "**編輯已簽署 PDF 會破壞其憑證。** 在頁面變更後，Acrobat 將一份已憑證的文件標示為無效。"
+    },
+    "rev:pdfcraft:compat.table.row[2].c[0]": {
+      "h": "c195ff7084a2",
+      "t": "版面會跑掉"
+    },
+    "rev:pdfcraft:compat.table.row[2].c[1]": {
+      "h": "31c82c140653",
+      "t": "PdfCraft 的開發者提醒，**匯出成 Word 會失去原有版面**，所以請預期需要整理結果。"
+    },
+    "rev:pdfcraft:story:pages.heading": {
+      "h": "b7d1d6e82bf8",
+      "t": "我能把幾份 PDF 的頁面按我想要的順序放在一起嗎？"
+    },
+    "rev:pdfcraft:story:pages.body": {
+      "h": "6c15fcacd225",
+      "t": "**縮圖檢視讓你很容易找出順序錯誤的頁面。** 旋轉和刪除頁面的兩項變更，在我們測試的 23 個檔案中都保留下來了，不過有些頁面看起來不同。\n\n合併檔案時，每個檔案都有自己的書籤，原始書籤則在其下層。**分割可能會悄悄改變底層文字：**頁面看起來一樣，但我們分割的那本書裡，一個標題從可搜尋文字中消失，而且連字號也改變了。"
+    },
+    "rev:pdfcraft:story:pages.img[0].alt": {
+      "h": "7b65abc66796",
+      "t": "PdfCraft 的整理頁面檢視畫面，顯示頁面縮圖、選取的一頁，以及插入、取代和拆分按鈕"
+    },
+    "rev:pdfcraft:story:pages.img[1].alt": {
+      "h": "67f7dec532c1",
+      "t": "Acrobat Pro 的整理頁面檢視畫面，顯示同一本書的縮圖和選取的一頁"
+    },
+    "rev:pdfcraft:story:pages.credit[0]": {
+      "h": "b245d9910006",
+      "t": "PdfCraft 的整理頁面功能"
+    },
+    "rev:pdfcraft:story:pages.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:pages.credit[2]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:story:forms.heading": {
+      "h": "a311c6ddb274",
+      "t": "PdfCraft 可以填寫並簽署表單嗎？"
+    },
+    "rev:pdfcraft:story:forms.body": {
+      "h": "f85ea609ad0e",
+      "t": "**普通表格的答案在另一個閱讀器中仍可見，不過我們尚未在 Acrobat 中檢查。** PdfCraft 警告，有些舊的政府表格支援有限。\n\n你可以在此輸入簽名和日期。你無法新增受信任的時間戳記來證明你何時簽署。"
+    },
+    "rev:pdfcraft:story:forms.img[0].alt": {
+      "h": "5724f9b03b61",
+      "t": "PdfCraft 中填入虛構姓名和地址的美國稅務表單，旁邊是「填寫與簽署」面板"
+    },
+    "rev:pdfcraft:story:forms.img[1].alt": {
+      "h": "cf9b7c6a50d3",
+      "t": "PdfCraft for Mac 中的同一份稅務表單，使用命令列工具加入虛構的簽名和日期"
+    },
+    "rev:pdfcraft:story:forms.credit[0]": {
+      "h": "1dbc97ae9592",
+      "t": "PdfCraft 列出的表單與簽名功能限制"
+    },
+    "rev:pdfcraft:story:edit-text.heading": {
+      "h": "84f609931eab",
+      "t": "我能在不影響排版的情況下修正錯字嗎？"
+    },
+    "rev:pdfcraft:story:edit-text.body": {
+      "h": "1ced940e4bf7",
+      "t": "**換掉一個字後，我們頁面上的項目符號和縮排跟著移位**，儘管字體維持不變。若你有原始文件，請在那裡編輯，再製作一份新的 PDF。\n\n在 Mac 上，會以方框標示可編輯的文字。PdfCraft 只使用電腦上已安裝的開放授權字體，因此換上的文字外觀可能不同。"
+    },
+    "rev:pdfcraft:story:edit-text.img[0].alt": {
+      "h": "ca8eb72e99b9",
+      "t": "PdfCraft 的「編輯 PDF」面板，旁邊是一頁介紹 Mount Etna 的內容，其中一段文字已選取，其他文字周圍也有方框"
+    },
+    "rev:pdfcraft:story:edit-text.img[1].alt": {
+      "h": "acd55f556492",
+      "t": "Acrobat Pro 的「編輯」面板，旁邊是同一頁介紹 Mount Etna 的內容，每個文字區塊周圍都有虛線方框"
+    },
+    "rev:pdfcraft:story:edit-text.credit[0]": {
+      "h": "0a4da10b5850",
+      "t": "PdfCraft 說明哪些功能已就緒、哪些尚未完成"
+    },
+    "rev:pdfcraft:story:edit-text.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:edit-text.credit[2]": {
+      "h": "808eebeceb77",
+      "t": "PdfCraft 的文字與字型編輯說明"
+    },
+    "rev:pdfcraft:story:edit-text.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:edit-text.credit[4]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:story:redaction.heading": {
+      "h": "a53b0d50597e",
+      "t": "PdfCraft 可以遮蔽私人資訊嗎？"
+    },
+    "rev:pdfcraft:story:redaction.body": {
+      "h": "10c6291332a8",
+      "t": "**敏感內容遮蔽請改用其他工具。塗黑一個字可能會抹掉整個字背後的照片。** Acrobat 保留了照片，但移除了其他頁面附近的文字。\n\n**該字可能在頁面之外存活下來。** 它仍留在書籤中（應用程式有提出警告），也留在隱藏的圖片說明中，即使清理之後也是如此。\n\nAcrobat 的預設清理功能在我們檢查的每個地方都移除了該字，但大多數頁面失去了可選取的文字，變成了圖片。"
+    },
+    "rev:pdfcraft:story:redaction.img[0].alt": {
+      "h": "c3dac168bd72",
+      "t": "PdfCraft 遮蔽後的 Mount Etna 頁面。名稱已被塗黑，整張照片也消失，只留下白底上的幾個地名"
+    },
+    "rev:pdfcraft:story:redaction.img[1].alt": {
+      "h": "8bd9279815d6",
+      "t": "Acrobat Pro 遮蔽後的 Mount Etna 頁面。名稱已被遮住，夜景照片仍然保留"
+    },
+    "rev:pdfcraft:story:redaction.credit[0]": {
+      "h": "9f805cdefa48",
+      "t": "照片與掃描文件尚未解決的問題"
+    },
+    "rev:pdfcraft:story:redaction.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:pdfcraft:story:redaction.credit[2]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:qa[0][0]": {
+      "h": "40748f7dd6a7",
+      "t": "PdfCraft 真的免費嗎？"
+    },
+    "rev:pdfcraft:qa[0][1]": {
+      "h": "e144e60f5893",
+      "t": "**是。**您可以免費使用編輯器，無須建立帳戶。"
+    },
+    "rev:pdfcraft:qa[0][2]": {
+      "h": "c563750ff734",
+      "t": "PdfCraft 的專案頁面"
+    },
+    "rev:pdfcraft:qa[1][0]": {
+      "h": "49631a238cf7",
+      "t": "PdfCraft 適合處理私人文件嗎？"
+    },
+    "rev:pdfcraft:qa[1][1]": {
+      "h": "21efbd494ef0",
+      "t": "**離線作業不代表遮蔽內容會永久移除。** PdfCraft 的開發者表示，桌面應用程式不會收集使用資料。遮蔽後仍有隱藏文字，因此分享前若要移除私人資訊，請勿依賴它。"
+    },
+    "rev:pdfcraft:qa[1][2]": {
+      "h": "057a240dcad4",
+      "t": "PdfCraft 的隱私說明"
+    },
+    "rev:pdfcraft:qa[2][0]": {
+      "h": "74c2272a6f9c",
+      "t": "PdfCraft 可以讀取掃描文件嗎？"
+    },
+    "rev:pdfcraft:qa[2][1]": {
+      "h": "22783156ada7",
+      "t": "**清晰的英文列印內容可以變成可搜尋文字。** 在透過指令列處理的模擬掃描中，PdfCraft 大約辨識了每 100 字裡的 95 字。重音符號可能變成問號，因此複製出來的姓名和數字可能會出錯。"
+    },
+    "rev:pdfcraft:qa[2][2]": {
+      "h": "ac87d36371cc",
+      "t": "PdfCraft 的掃描文件辨識說明"
+    },
+    "rev:pdfcraft:qa[3][0]": {
+      "h": "7731e6569b22",
+      "t": "PdfCraft 可以將 PDF 轉成 Word 文件嗎？"
+    },
+    "rev:pdfcraft:qa[3][1]": {
+      "h": "78ac86807e7e",
+      "t": "**可以，但版面會消失**，所以您需要整理轉換後的文件。"
+    },
+    "rev:pdfcraft:qa[3][2]": {
+      "h": "dfb1c87e479e",
+      "t": "PdfCraft 已知的功能限制"
+    },
+    "rev:pdfcraft:qa[4][0]": {
+      "h": "28b6a75c5ae0",
+      "t": "PdfCraft 支援 Windows 和 Linux 嗎？"
+    },
+    "rev:pdfcraft:qa[4][1]": {
+      "h": "a13a4cf2fb5b",
+      "t": "**可以，而且也有 Mac 應用程式。** 我們的測試結果來自 Mac。幾則列印問題的回報來自 Windows 使用者。"
+    },
+    "rev:pdfcraft:qa[4][2]": {
+      "h": "74d7a3749087",
+      "t": "PdfCraft 下載頁面"
+    },
+    "rev:pdfcraft:rep:fb[0].love": {
+      "h": "0553efcf0795",
+      "t": "支持者喜歡**擺脫訂閱制**。其中一位已取消 Acrobat 訂閱。"
+    },
+    "rev:pdfcraft:rep:fb[0].miss": {
+      "h": "ceaf1702b3bd",
+      "t": "使用者反映**列印不可靠，文字也不夠清晰**。這些問題來自 PdfCraft 的公開問題清單，使用者會在遇到故障時到那裡回報。"
+    },
+    "rev:pdfcraft:rep:fb[0].q[0].text": {
+      "h": "091afdad6c38",
+      "t": "PdfCraft 對我來說夠好用，所以我取消了訂閱"
+    },
+    "rev:pdfcraft:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[1].text": {
+      "h": "f4542893f0fa",
+      "t": "它就像 adobe acrobat，但免費、開放原始碼，而且能在 linux 上執行"
+    },
+    "rev:pdfcraft:rep:fb[0].q[1].source": {
+      "h": "3b4cf2f27654",
+      "t": "Linux 應用程式商店評論，2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[2].text": {
+      "h": "1d1c4f6d65e2",
+      "t": "它會以彩色列印"
+    },
+    "rev:pdfcraft:rep:fb[0].q[2].source": {
+      "h": "3545bd92a00f",
+      "t": "GitHub，2026，關於勾選灰階方框"
+    },
+    "rev:pdfcraft:rep:fb[0].q[3].text": {
+      "h": "fba9b39a0f0b",
+      "t": "從 0.23.0 開始，頁面內容的呈現變得模糊。"
+    },
+    "rev:pdfcraft:rep:fb[0].q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:pdfcraft:rep:fb[0].q[4].text": {
+      "h": "7f037fa5fd1e",
+      "t": "辨識掃描的德文頁面時，每個帶重音的字母都會變成「?“」"
+    },
+    "rev:pdfcraft:rep:fb[0].q[4].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:pdfcraft:note:sign-documents": {
+      "h": "c06b7b8b3c09",
+      "t": "我們在登入時使用 Acrobat Pro 中的憑證簽署 PDF，在登出時使用免費的 Acrobat Reader。兩款應用程式都在同一台 Mac 上重新開啟副本時，將我們的簽名標示為有效。\n\n收件者的 PDF 閱讀器可能不信任你自己建立的憑證。\n\nPdfCraft 的 Mac 命令列工具支援輸入和憑證簽名。它的開發者也列出支援手繪簽名。"
+    },
+    "orig:acrobat:plans": {
+      "h": "f099735d2c81",
+      "t": "Acrobat Pro 每月費用為 **$19.99，採按月收費的年約方案**。"
+    },
+    "orig:acrobat:guideLink": {
+      "h": "5a8d91f27bf7",
+      "t": "比較 Acrobat 替代方案"
+    },
+    "orig:acrobat:win.alt": {
+      "h": "5729ff6059c8",
+      "t": "Acrobat Pro for Mac 中開啟的 NASA《Earth at Night》兩頁內容，右側顯示書籤"
+    },
+    "orig:acrobat:slides[0].alt": {
+      "h": "d30a60ef3d49",
+      "t": "Acrobat Pro for Mac 中 NASA《Earth at Night》介紹 Naples 夜景的兩頁內容，右側顯示書籤。"
+    },
+    "orig:acrobat:slides[1].alt": {
+      "h": "02f43366b834",
+      "t": "Acrobat Pro for Mac 中《Earth at Night》的封面。"
+    },
+    "orig:acrobat:slides[2].alt": {
+      "h": "9b193550c53f",
+      "t": "Acrobat Pro 編輯模式，頁面上 Mount Etna 相關文字和標籤周圍顯示方框。"
+    },
+    "orig:acrobat:slides[3].alt": {
+      "h": "480e82375573",
+      "t": "Acrobat Pro「Organize pages」檢視中的《Earth at Night》頁面縮圖。"
+    },
+    "orig:acrobat:ch[0].fit": {
+      "h": "a3f3e2cfbf5c",
+      "t": "適合在你現有的 Mac 上簽署、標註及合併 PDF"
+    },
+    "orig:acrobat:ch[1].fit": {
+      "h": "f35bb9e91396",
+      "t": "適合在自己的伺服器上執行 PDF 工具"
+    },
+    "orig:acrobat:perf.summary": {
+      "h": "de6b6e9e35f9",
+      "t": "**PdfCraft 儲存個別擷取頁面和合併檔案的速度都比 Acrobat 快。**在 PdfCraft 中新增文件約需三秒，在 Acrobat 中約需七秒；組合多份資料時，就會感受到這個差異。"
+    },
+    "orig:acrobat:perf.scope": {
+      "h": "badbb3513825",
+      "t": "在兩款 app 中，旋轉、移動和刪除頁面所需時間大致相同。兩者的速度評等都接近臨界值。"
+    },
+    "orig:acrobat:perf.method": {
+      "h": "94021aeb46a3",
+      "t": "擷取頁面的中間耗時，PdfCraft 為 1.7 秒，Acrobat 為 4.8 秒。附加文件分別需 2.6 秒和 7.0 秒；重新排列頁面則兩者都約需七秒。2026 年 12 月 26 日，我們在一份 600 頁的 PDF 中計時三項工作：將 56 頁另存為新檔、在最後附加一份 31 頁的 PDF，以及旋轉、刪除和移動頁面。兩款 app 都在同一台 Mac mini 上執行，配備 10 核心、16 GB 記憶體和 macOS 26.6.2。Adobe Acrobat 26.003.22210 以 Mac app 執行，並關閉生成式 AI 功能。PdfCraft 0.23.2 在 Google Chrome 159 中執行，未登入，使用儲存在該 Mac 上的副本。每款 app 都各自執行每項工作三次，輪流先做，並採用中間值。每款 app 每項工作可有十分之一秒的時間寬限，不扣分；只有至少一款 app 耗時一秒或以上的工作才列入計算。計時從我們點擊開始，直到結果顯示在畫面上且停止變動。兩款 app 中稍後出現的小幅變動也列入計算。儲存作業會在檔案完成儲存且停止變動時結束。此後 app 在畫面上繼續執行的工作不列入計算。我們不計入自行輸入文字或移動滑鼠的時間。Acrobat 會詢問新頁面的插入位置。每次啟動後、開始計時前，我們都將其設為「Last」。PdfCraft 不會詢問。它會將新頁面加在所選頁面之後，因此我們先選擇「All pages」，這兩次點擊後的反應時間也列入計算。移動 20 頁時，PdfCraft 需要點兩下縮小頁面圖片，並按一次 Tab。這些操作後的反應時間也列入計算。另一個 AI 閱讀器在看不到任何時間的情況下檢查錄下的畫面。我們沒有計時開啟檔案、捲動、搜尋、編輯文字、填表或簽名。PDF 來自 NASA 的「Earth at Night」和「Expanding Our View」。NASA 不為這項測試背書。"
+    },
+    "orig:acrobat:perf.limits": {
+      "h": "a469640d1e6d",
+      "t": "這是我們第二次測試這兩個應用程式。第一次沒有給出評分，因為結果會隨著我們計算兩件事的方式而改變：應用程式在步驟之間執行的工作，以及畫面上稍晚出現的小變化。之後我們修改了計算規則。修改時，我們已經知道第一次測試的時間。第二次測試前，我們先記下新規則，並從頭重新測試兩個應用程式。第一次測試的時間完全沒有用到。兩個應用程式也會在我們操作步驟之間自行處理一些工作，這段時間我們並沒有等它們。我們沒有把這些時間加進去：Acrobat 儲存頁面時約 3.3 秒，整理頁面時最多 1.7 秒；PdfCraft 整理頁面時約 3.3 秒。若把這些時間加進去，Acrobat 會得到 D，PdfCraft 則仍是 A。我們的計時器會比較畫面圖片來監看畫面。在正式計時前，我們希望 PdfCraft 的每次畫面比較都在 11 千分之一秒內完成。有兩次比較較慢，分別是 11.4 和 13。Acrobat 在一次初期練習中的比較則是 24.6。之後，在第一輪正式計時前，我們修改了規則，當時還沒看過任何時間：不停止計時，而是估算較慢的比較最多會讓每個步驟增加多少時間，再扣除這部分重新計算評分。每個步驟最多可能讓 Acrobat 增加 0.06 秒，PdfCraft 增加 0.08 秒。扣除後，Acrobat 得到 C 或 D，PdfCraft 仍是 A。這樣一來，PdfCraft 在旋轉、刪除和移動頁面方面可能略快或略慢於 Acrobat，因此這項工作差距太小，無法判定哪個應用程式比較快。Acrobat 的檔案視窗會在我們測試檔案的儲存資料夾中開啟，因此清單項目從第 1 輪的 9 個增加到 15 個和 21 個。從第 2 輪起，清單已經長到無法完整顯示在視窗中。PdfCraft 的清單一直只有 5 個項目。清單變長只會拖慢 Acrobat。我們在第 1 輪後注意到這點，並決定在還沒看過時間前，再扣除這個步驟重新計算。兩者的字母評分都維持不變。有些畫面是在已登入的帳戶中擷取的，因此我們在閱讀器查看前，用灰色方框遮住私人資訊。在 Acrobat 的 105 個步驟中，有 9 個步驟的結果被方框遮住；PdfCraft 的 96 個步驟中則有 3 個。對這些步驟，程式比較未被遮住的畫面，確認計時器停止的位置。我們在閱讀前就知道 Acrobat 有 9 個這樣的步驟。PdfCraft 的 3 個是在閱讀過程中才發現的，當時時間仍未公開，我們便決定如何處理。在另外 14 個步驟中，方框遮住部分變化，因此由程式判定畫面何時停止變動。第一位閱讀器無法判斷的 6 個步驟各交由第二位閱讀器檢查一次，且沒有告訴他原因。我們也用閱讀器認為第一張看起來已完成的畫面重新計算評分，即使之後仍有小幅變化也一樣。對 12 個被遮住的步驟，我們分別採用計時器停止時間和最早出現的畫面來計算。在這 8 種計算方式中，PdfCraft 都得到 B，Acrobat 則得到 B 或 C。若每次點擊或按鍵都給予 0.1 秒寬限，也就是我們一開始預計採用的方式，兩者的字母評分都不變。拿掉三輪中的任一輪，評分也不變。計時期間沒有其他視窗遮住這兩個應用程式，macOS 也沒有在測試輪次中檢查更新，且沒有任何一輪被排除。這些字母評分只比較這兩個應用程式。我們沒有測量 ONLYOFFICE。"
+    },
+    "orig:acrobat:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計時方式和每次測試紀錄"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.heading": {
+      "h": "9a4f4124dd5d",
+      "t": "塗黑頁面後，哪些內容會消失？"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.body": {
+      "h": "7d22d5cd4036",
+      "t": "**塗黑姓名後，看看還剩下什麼。**我們在 PdfCraft 的 Mac 應用程式中移除 “Etna” 時，標籤後方的整張照片也消失了。Acrobat Pro 保留了照片，卻移除了書中其他位置的一些相鄰文字。\n\n**這個詞仍留在隱藏的圖片描述中**，即使用 PdfCraft 命令列工具建立副本並清理後也是如此。Acrobat Pro 在關閉清理功能時也保留了這個詞。使用預設的清理功能後，Acrobat 移除了我們檢查到的所有位置中的這個詞，但書中 200 頁有 155 頁失去了可選取的文字。"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[0].alt": {
+      "h": "9fca459605cb",
+      "t": "一頁介紹 Mount Etna，配有熔岩和城市燈光的夜景照片"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[1].alt": {
+      "h": "8f743e45c4ca",
+      "t": "在 PdfCraft for Mac 中塗黑後的同一頁。名稱已塗黑，照片也不見了"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.img[2].alt": {
+      "h": "81c79600ee31",
+      "t": "在 Acrobat Pro 中塗黑後的同一頁。名稱已塗黑，照片仍然保留"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:acrobat:st:redacting-a-page-with-a-photo.credit[2]": {
+      "h": "f624ec9eb981",
+      "t": "PdfCraft 關於圖片的未解問題"
+    },
+    "rev:pdfcraft:note:fill-forms": {
+      "h": "5d397a759ec2",
+      "t": "答案保留在 PdfCraft 儲存的三份普通表單副本中。它僅部分支援某些政府使用的較舊表單類型。在 Acrobat Pro 中，一份表單的文字、核取方塊和清單選取在儲存並重新開啟後仍可編輯。"
+    },
+    "rev:pdfcraft:note:edit-text": {
+      "h": "0cd757ca5e24",
+      "t": "替換一個字讓一頁的項目符號和縮排移位，而且已簽署的檔案完全無法編輯。開發者提醒，文字編輯功能有限。在 Acrobat Pro 中，更改一個字後，重新開啟時行距保持相同。分欄、表格和掃描檔沒有測試。"
+    },
+    "rev:pdfcraft:note:review-comments": {
+      "h": "f47430769771",
+      "t": "透過 PdfCraft 命令列工具加入的註解與螢光標記，在另一款 PDF 閱讀器中也能正常顯示。"
+    },
+    "rev:pdfcraft:note:organize-pages": {
+      "h": "6c429b566f55",
+      "t": "儲存會立即套用頁面變更。網頁編輯器會下載副本，而指令列工具除非你傳入新的檔案名稱，否則會覆寫你的原始檔案。"
+    },
+    "rev:pdfcraft:note:combine-pdfs": {
+      "h": "97c840dbaa9b",
+      "t": "PdfCraft 的命令列工具為每個檔案建立了各自的書籤，並在其底下保留了原本的書籤。"
+    },
+    "rev:pdfcraft:note:searchable-scans": {
+      "h": "c0e24fc720f8",
+      "t": "PdfCraft 可以讀取您電腦上的單一 PDF 或多個選取的 PDF。"
+    },
+    "rev:pdfcraft:note:word-export": {
+      "h": "36e3bcd04b5a",
+      "t": "從 PdfCraft 匯出後，請做好在 Word 中重新修復版面的心理準備。在 Acrobat Pro 的一次簡單兩頁匯出測試中，文字保持可編輯，斷行與編號清單也都保留下來，粗體標題則移入頁首並附帶自動頁碼。該文件不包含多欄、表格、圖片或掃描內容。"
+    },
+    "rev:pdfcraft:note:direct-scanning": {
+      "h": "f1eb4e54e686",
+      "t": "請先在其他應用程式中完成掃描，再將 PDF 開啟至 PdfCraft。"
+    },
+    "rev:pdfcraft:note:ocr-corrections": {
+      "h": "a3ed9990147e",
+      "t": "Acrobat 會標記出不確定的單字。PdfCraft 則只有在您安裝了免費文字辨識工具 Tesseract 時才會醒目提示。"
+    },
+    "rev:pdfcraft:note:compare-versions": {
+      "h": "d1f6fc1f0d19",
+      "t": "PdfCraft 會並排顯示兩個版本，但會將圖片、註解與格式的變更歸類在一起。"
+    },
+    "rev:pdfcraft:note:accented-text-recognition": {
+      "h": "4faefec9e133",
+      "t": "PdfCraft 內建的辨識器會漏掉重音符號，因此請務必檢查像 José 這類的名稱。安裝免費文字辨識工具 Tesseract 可新增更多語言支援。"
+    },
+    "rev:pdfcraft:note:permanent-redaction": {
+      "h": "8dc2834e3a61",
+      "t": "掃描檔、照片和敏感細節請避開 PdfCraft。塗黑一個字會刪掉它背後的整張照片，而且該字仍留在隱藏的圖片說明中。Acrobat 保留了照片：開啟清理功能時，它移除了隱藏字，但讓大多數頁面變成沒有可選取文字的圖片；關閉清理功能時，隱藏字仍在。"
+    },
+    "rev:pdfcraft:note:trusted-timestamps": {
+      "h": "a7d10919ffe7",
+      "t": "PdfCraft 無法向時間戳記伺服器請求驗證您的簽署時間。"
+    },
+    "rev:pdfcraft:slides[0].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "此頁面為虛構內容。"
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "PdfCraft 的文字校正檢視畫面，開啟一頁純圖片的虛構頁面。執行 OCR 會辨識出 Harbor ferry at nine 這行字，並在四個單字周圍各畫出一個框。"
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "此頁面為虛構內容。"
+    },
+    "rev:pdfcraft:method[6][0]": {
+      "h": "3fa7b4612c15",
+      "t": "我們試用了 Mac 版 PdfCraft 0.23.2 和 Mac 版 Acrobat Pro 26.003.22210。我們在 Mac 上用 PdfCraft 的命令列工具進行文字編輯、表單、簽名、留言和讀取掃描，這些是獨立檢查，不列入檔案計數。我們在兩款 Mac 應用程式和 PdfCraft 的命令列工具中測試了遮蔽處理。其他功能來自廠商文件。PdfCraft 公開議題清單上的問題不影響評級。"
+    },
+    "rev:pdfcraft:method[7][0]": {
+      "h": "e2dcbac9fc21",
+      "t": "在相容性方面，我們在 PdfCraft 網頁版中旋轉了第一頁，並刪除了第二頁。23 份都保留了兩項編輯。10 份頁面看起來正確，六份失敗，七份我們的 AI 讀者無法判斷頁面是否相符。那七份不列為通過。有明確結果的檔案有 16 份。先前的一個 A 被撤下，因為它針對的是 PdfCraft 的命令列工具，我們現在改測網頁版。我們把 886 頁中的 91 頁與原始檔比較。PdfCraft 在某些頁面邊緣顯示一道最寬兩像素的白線，Acrobat 則沒有。我們在計數之前就已決定，這道線本身不算頁面失敗。沒有檔案因為它而通過，但三份因此結為「無法判斷」而非失敗。我們選了每份文件第一、第三、中間和最後一頁，最短那份則選三頁。AI 讀者比較了 PdfCraft 和 Acrobat 中的原始檔，以及原始檔與變更後的副本。PDF 由 Adobe 建立，因此 Acrobat 的相容性顯示為「原生格式」。整體評分不計入這一項。"
+    },
+    "rev:pdfcraft:method[8][0]": {
+      "h": "7cc5f653725f",
+      "t": "在掃描檢查方面，PdfCraft 的命令列工具在 Mac 上讀取了十頁轉為圖片的英文頁面。我們不計順序計算相符單字。我們沒有測試手寫字或掃描器。"
+    },
+    "rev:pdfcraft:story:pages.clip.alt": {
+      "h": "beac13d842b9",
+      "t": "在 PdfCraft 網頁版中，把綠色頁面從第 2 頁拖到第 4 頁，黃色和紫色頁面就會往上移。"
+    },
+    "rev:pdfcraft:story:edit-text.clip.alt": {
+      "h": "98a0d95a1cd5",
+      "t": "本機 loopback 的 PdfCraft 網頁版 0.23.2 裡有一份只有一列字的合成 PDF，內容為 The quick invented fox visits the harbor，雙擊並拖過 invented 輸入 curious 會原地取代該詞，然後一次復原即恢復 invented"
+    },
+    "rev:pdfcraft:story:redaction.clip.alt": {
+      "h": "bdc1a389c1be",
+      "t": "本機 loopback 的 PdfCraft 網頁版 0.23.2 裡有一份合成實地報告 PDF，在虛構的 Account code PINE-4082 上畫塗黑標記並套用塗黑會用一條實心黑條蓋住它，然後復原兩次即移除標記並恢復頁面"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 的填寫並簽署中，在虛構的 WorkshopPermit.pdf 許可表單的四個表單欄位中輸入虛構的姓名、地址、日期和打字簽名可填滿空白表單，復原則將每個欄位清空"
+    }
+  }
+}

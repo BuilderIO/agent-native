@@ -1,17 +1,23 @@
 // @vitest-environment jsdom
 
-import { cleanup, render, screen } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import { afterEach, expect, it, vi } from "vitest";
 
 import frFR from "../../i18n/fr-FR";
-import { loader, meta } from "../../routes/apps.store.$slug";
-import { AppDetail, StoreApps } from "./store-apps";
-import { STORE_META, storeAppsMeta, storeHubMeta } from "./store-meta";
-import { hasModDetail } from "./store-mod-details";
+import { clientLoader, loader, meta } from "../../routes/apps.store.$slug";
+import { AppDetail } from "./store-apps";
+import { storeHubMeta } from "./store-meta";
 import { modName } from "./store-mods-copy";
-import { mods } from "./store-mods-data";
-import { storeSharePath } from "./store-pages";
+import { publicMods } from "./store-mods-data";
+import { modsIntroId, storeSharePath } from "./store-pages";
+import { StorePages } from "./store-test-pages";
 
 vi.mock("@agent-native/core/client/i18n", async (original) => ({
   ...(await original<typeof import("@agent-native/core/client/i18n")>()),
@@ -22,11 +28,7 @@ vi.mock("@agent-native/core/client/i18n", async (original) => ({
 afterEach(cleanup);
 
 function openStore(query: string) {
-  return render(
-    <MemoryRouter initialEntries={["/apps/?" + query]}>
-      <StoreApps />
-    </MemoryRouter>,
-  );
+  return render(<StorePages at={"/apps/?" + query} />);
 }
 
 function loadApp(slug: string) {
@@ -38,13 +40,22 @@ function loadApp(slug: string) {
   });
 }
 
+// oracle-change: a client navigation now loads the page's guides first.
+it("navigates to a Store app with local data only", async () => {
+  const result = await clientLoader({
+    params: { slug: "figcraft" },
+    request: new Request("https://www.agent-native.com/apps/store/figcraft/"),
+  });
+  expect(result).toEqual({ app: expect.objectContaining({ id: "figcraft" }) });
+});
+
 it("publishes a matching app identity and Markdown link only for listed apps", () => {
   const result = loadApp("figcraft");
   if (!("app" in result)) throw new Error("Missing Store detail");
-  const { app } = result;
+  const { app, card } = result;
   function tags(slug: string) {
     return meta({
-      loaderData: { app: { ...app, id: slug } },
+      loaderData: { ...(card && { card }), app: { ...app, id: slug } },
       matches: [],
       params: { slug },
       location: {
@@ -84,6 +95,14 @@ it("publishes a matching app identity and Markdown link only for listed apps", (
       ]),
     }),
   });
+  const zen = "Zen Browser - Make it your own with mods";
+  expect(tags("zen")).toEqual(
+    expect.arrayContaining([
+      { title: zen },
+      { property: "og:title", content: zen },
+      { name: "twitter:title", content: zen },
+    ]),
+  );
   const retired = tags("retired-app");
   expect(retired).toContainEqual({ name: "robots", content: "noindex" });
   expect(retired).not.toContainEqual(
@@ -100,25 +119,52 @@ it("finds the four public Agent-Native apps in Store search", () => {
     ).sort((a, b) => a.localeCompare(b));
   }
   // oracle-change: Keep all matching mods without the fixed Clips and Design promotions.
+  // oracle-change: Every mod links to its own page.
   const selections = Array.from(
-    container.querySelectorAll<HTMLAnchorElement>("a[href]"),
-  ).filter((link) => new URL(link.href).searchParams.has("mod"));
+    container.querySelectorAll<HTMLAnchorElement>('a[href^="/apps/mods/"]'),
+  ).filter((link) => /^\/apps\/mods\/[^/]+\/$/.test(link.pathname));
   expect(selections.length).toBeGreaterThan(0);
   for (const link of selections) {
-    const id = new URL(link.href).searchParams.get("mod");
+    const id = link.pathname.split("/").at(3);
     expect(["calendar", "clips", "design", "mail"]).toContain(
-      mods.find((mod) => mod.id === id)?.app,
+      publicMods.find((mod) => mod.id === id)?.app,
     );
   }
   expect(
-    paths('a[href^="/apps/"]:not([href^="/apps/store/"]):not([role="tab"])'),
-  ).toEqual(selections.map((link) => link.pathname));
+    paths('a[href^="/apps/"]:not([href^="/apps/store/"]):not(nav a)'),
+  ).toEqual(
+    selections.map((link) => link.pathname).sort((a, b) => a.localeCompare(b)),
+  );
   expect(paths("[data-app-rows] a")).toEqual([
     "/apps/store/calendar/",
     "/apps/store/clips/",
     "/apps/store/design/",
     "/apps/store/mail/",
   ]);
+});
+
+it("opens the Hex dictation listing and keeps the publisher and guide links", () => {
+  const result = loadApp("hex");
+  if (!("app" in result)) throw new Error("Missing Hex listing");
+  const { container } = render(
+    <MemoryRouter>
+      <AppDetail app={result.app} />
+    </MemoryRouter>,
+  );
+  const links = Array.from(container.querySelectorAll("a"), (a) =>
+    a.getAttribute("href"),
+  );
+  expect(links).toEqual(
+    expect.arrayContaining([
+      "/download/#store=app/hex",
+      "https://github.com/anomalyco/hex",
+      "/apps/alternatives/wispr-flow/",
+    ]),
+  );
+  // oracle-change: The Mac first-open check measured the speech model files.
+  expect(container.textContent).toContain(
+    "On our Mac, Hex automatically downloaded about 733 MB of speech model files the first time we opened it.",
+  );
 });
 
 it.each([
@@ -134,11 +180,8 @@ it.each([
         <AppDetail app={result.app} />
       </MemoryRouter>,
     );
-    expect(
-      container.querySelector(
-        `#mods img[src*="/store-preview/mods/${mod}.webp"]`,
-      ),
-    ).not.toBeNull();
+    // oracle-change: A compact row shows the mod's icon, so look for the listing itself.
+    expect(container.querySelector(`#mods #mod-${mod}`)).not.toBeNull();
     // oracle-change: The desktop deep link lives inside the setup dialog.
     expect(container.querySelector('a[href^="agentnative-app:"]')).toBeNull();
     // oracle-change: The primary Store action names the app used to get the listing.
@@ -167,7 +210,6 @@ it.each([
 ])("falls back to the public Mods tab for a stale %s share", (mod, app) => {
   const query = "tab=mods&mod=" + mod + "&app=" + app;
   const { container } = openStore(query);
-  expect(storeAppsMeta("?" + query)).toEqual(STORE_META.apps);
   // oracle-change: The filter button opens a searchable combobox.
   expect(screen.getByRole("button", { name: /store.search/ }).textContent).toBe(
     "store.all",
@@ -178,25 +220,17 @@ it.each([
   expect(
     screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
-  expect(container.querySelector('[href*="mod=' + mod + '"]')).toBeNull();
+  expect(container.querySelector('[href*="' + mod + '"]')).toBeNull();
   expect(
-    container.querySelector('[href*="mod=figcraft-agent-mentions"]'),
+    container.querySelector('[href="/apps/mods/figcraft-agent-mentions/"]'),
   ).toBeTruthy();
 });
 
-it("links to the Mods catalog and renders every mod on the hub", () => {
-  const browse = openStore("");
-  expect(
-    screen.getByRole("tab", { name: "guides.mods" }).getAttribute("href"),
-  ).toBe("/apps/mods/");
-  browse.unmount();
-  render(
-    <MemoryRouter initialEntries={["/apps/mods/"]}>
-      <StoreApps />
-    </MemoryRouter>,
-  );
+it("renders every mod on the Mods page", () => {
+  const { container } = render(<StorePages at={"/apps/mods/"} />);
+  // oracle-change: the Mods page opens with a short headline for people new to mods.
   expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
-    "guides.mods",
+    "store.modsWhat.heading",
   );
   expect(
     screen.queryByRole("link", { name: "store.openInAgentNative" }),
@@ -205,15 +239,36 @@ it("links to the Mods catalog and renders every mod on the hub", () => {
     screen.queryByRole("link", { name: "store.modDetail.get" }),
   ).toBeNull();
   // Compare the DOM attributes directly. The selector engine missed links containing &.
-  const links = screen.getAllByRole("link");
-  for (const mod of mods) {
-    const href = hasModDetail(mod)
-      ? "/apps/mods/" + mod.id + "/"
-      : "/apps/?tab=mods&mod=" + mod.id;
+  // The intro repeats one mod link, so check the catalog only.
+  const catalog = container.querySelector<HTMLElement>("#browse");
+  if (!catalog) throw new Error("Missing mods catalog");
+  const links = within(catalog).getAllByRole("link");
+  for (const mod of publicMods) {
+    const href = "/apps/mods/" + mod.id + "/";
     const matches = links.filter((item) => item.getAttribute("href") === href);
     expect(matches).toHaveLength(1);
     expect(matches[0]?.textContent).toContain(modName(mod.id));
   }
+});
+
+it("shows what a mod does on the Mods page and drops the example while searching", () => {
+  const { container } = render(<StorePages at="/apps/mods/" />);
+  expect(container.querySelector("#" + modsIntroId)).toBeTruthy();
+  const shots = () =>
+    Array.from(
+      container.querySelectorAll('img[src*="photocraft-darkroom-"]'),
+      (image) => image.getAttribute("src"),
+    );
+  // oracle-change: one real app before and after its mod replaces the three-mod picker.
+  expect(shots()).toEqual([
+    "/store-preview/mods/photocraft-darkroom-after.webp",
+    "/store-preview/mods/photocraft-darkroom-before.webp",
+  ]);
+  const search = screen.getByRole("searchbox");
+  search.focus();
+  fireEvent.change(search, { target: { value: "sidebar" } });
+  expect(shots()).toEqual([]);
+  expect(document.activeElement).toBe(search);
 });
 
 it("only advertises the unfiltered English mod mirror and excludes filter text", () => {
@@ -237,7 +292,8 @@ it("only advertises the unfiltered English mod mirror and excludes filter text",
   );
   expect(french).toContainEqual({
     property: "og:description",
-    content: frFR.store.modsDescription,
+    // oracle-change: the Mods page description now explains what mods do.
+    content: frFR.store.modsWhat.body,
   });
   for (const key of ["app", "mod", "category", "q", "tab"]) {
     const tags = storeHubMeta("?" + key + "=private-text", true);
@@ -262,9 +318,29 @@ it("consolidates the old Mods tab without losing an app, query or selection", ()
     share("/fr-fr/apps/?tab=mods&app=figcraft&q=a%26b+%23&install=true"),
   ).toBe("/fr-fr/apps/mods/?app=figcraft&q=a%26b+%23");
   expect(share("/apps/?tab=apps&category=media&q=photo")).toBeUndefined();
-  for (const filter of ["mod=simple-sidebar", "mod=unknown"]) {
-    expect(share("/apps/?tab=mods&" + filter)).toBeUndefined();
+  expect(share("/apps/?tab=mods&category=media")).toBe(
+    "/apps/mods/?category=media",
+  );
+});
+
+// oracle-change: every mod has one page, so an old address for it redirects there.
+it("sends every old address of a mod to its page", () => {
+  const share = (path: string) =>
+    storeSharePath(new URL(path, "https://www.agent-native.com"));
+  for (const { id } of publicMods) {
+    expect(share("/apps/?tab=mods&mod=" + id)).toBe(`/apps/mods/${id}/`);
+    expect(share("/apps/mods/?mod=" + id)).toBe(`/apps/mods/${id}/`);
+    expect(share("/fr-fr/apps/mods/?mod=" + id)).toBe(
+      `/fr-fr/apps/mods/${id}/`,
+    );
   }
+  for (const id of ["unknown", "mailspring-palette"]) {
+    expect(share("/apps/?tab=mods&mod=" + id)).toBe("/apps/mods/");
+    // A redirect here could come back with the same query and never end.
+    expect(share("/apps/mods/?mod=" + id)).toBeUndefined();
+  }
+  expect(share("/apps/mods/")).toBeUndefined();
+  expect(share("/apps/mods/simple-sidebar/")).toBeUndefined();
 });
 
 it.each([

@@ -533,7 +533,8 @@ function scanActionFiles(actionsDir: string): ActionFileEntry[] {
       const reexportsDefaultAction =
         /export\s*\{\s*default\s*\}\s*from\s*["'][^"']+["']/.test(content);
       const exportsActionFactory =
-        /export\s+default\s+(?:(?:create|define)[A-Z][A-Za-z0-9]*Action|defineActionFactory)\s*\(/.test(
+        /export\s+default\b/.test(content) &&
+        /(?:export\s+default|=)\s+(?:(?:create|define)[A-Z][A-Za-z0-9]*Action|defineActionFactory)\s*\(/.test(
           content,
         );
       return (

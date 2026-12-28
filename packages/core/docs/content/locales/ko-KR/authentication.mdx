@@ -5,14 +5,14 @@ description: "이메일/비밀번호, 소셜 공급자, 조직 및 MCP 보유자
 
 # 인증
 
-에이전트 기반 앱은 계정 우선 설계로 인증을 위해 [Better Auth](https://better-auth.com)를 사용합니다. 사용자는 첫 방문 시 계정을 만들고 첫날부터 실제 신원을 얻습니다.
+Agent-Native 앱은 계정 우선 설계로 인증을 위해 [Better Auth](https://better-auth.com)를 사용합니다. 사용자는 첫 방문 시 계정을 만들고 첫날부터 실제 신원을 얻습니다.
 
 ## 개요 {#overview}
 
 인증은 인증 서버 플러그인의 `autoMountAuth(app)`를 통해 자동으로 구성됩니다. 세 가지 모드가 있습니다:
 
 - **기본값:** 발신 이메일을 사용할 수 있으면 Better Auth에서 magic link를 우선 사용하고, 이메일/비밀번호를 대체 흐름으로 사용하며 소셜 제공자를 지원합니다. 대체 흐름을 강제하려면 `AUTH_MAGIC_LINK=0`을 설정하세요.
-- **원격 MCP OAuth:** Claude 코드 및 ChatGPT 커넥터와 같은 MCP 호스트용 표준 OAuth 2.1.
+- **원격 MCP OAuth:** Claude Code 및 ChatGPT 커넥터와 같은 MCP 호스트용 표준 OAuth 2.1.
 - **사용자 정의:** `getSession` 콜백을 통해 자신만의 인증을 가져옵니다.
 
 <Diagram id="doc-block-14pt28n" title={"세 가지 방법으로 하나의 세션"} summary={"브라우저 방문자, MCP 호스트 및 사용자 정의 공급자는 모두 다운스트림 범위 지정이 읽는 동일한 AuthSession을 확인합니다."}>
@@ -225,7 +225,7 @@ Google API 범위 또는 배포가 분할되지 않은 경우 레거시 대체
 - 활성 조직 전환
 - `org_id` 열을 통한 조직별 데이터 범위 지정
 
-활성 조직은 세션에서 `session.orgId`로 추적되며, 조직을 전환하면 사용자와 상담원이 보는 데이터가 변경됩니다. Data scoping itself happens further down the stack — see [Security & Data Scoping](/docs/security#data-scoping) for the full `session.orgId → AGENT_ORG_ID → SQL` pipeline and the access guards. The [Multi-Tenancy](/docs/multi-tenancy) docs cover the org-management surface.
+활성 조직은 세션에서 `session.orgId`로 추적되며, 조직을 전환하면 사용자와 에이전트가 보는 데이터가 변경됩니다. Data scoping itself happens further down the stack — see [Security & Data Scoping](/docs/security#data-scoping) for the full `session.orgId → AGENT_ORG_ID → SQL` pipeline and the access guards. The [Multi-Tenancy](/docs/multi-tenancy) docs cover the org-management surface.
 
 ## 정적 MCP 전달자 토큰 {#access-tokens}
 

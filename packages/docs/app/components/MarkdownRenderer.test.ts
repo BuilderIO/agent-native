@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { slugifyHeading } from "./heading-slug";
 import {
   renderMarkdownToHtml,
   resolveRenderedMarkdownHtml,
@@ -19,6 +20,19 @@ describe("renderMarkdownToHtml", () => {
 
     expect(html).toContain('<span id="legacy-section"></span>');
     expect(html).not.toContain("&lt;a");
+  });
+
+  it("gives a heading the id its link in the contents list uses", () => {
+    for (const heading of [
+      "What's next",
+      "Privacy & data",
+      'The "Always allow" button',
+      "`<DocsLink>` and `a > b`",
+    ])
+      expect(renderMarkdownToHtml(`## ${heading}`)).toContain(
+        `<h2 id="${slugifyHeading(heading.replaceAll("`", ""))}">`,
+      );
+    expect(slugifyHeading("What's next")).toBe("whats-next");
   });
 
   it("drops unsafe markdown link and image URLs", () => {

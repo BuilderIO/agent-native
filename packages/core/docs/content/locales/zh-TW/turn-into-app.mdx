@@ -117,7 +117,7 @@ pnpm dev
 
 若要在本機使用你自己的模型供應商，請在同一個 `.env` 中放入諸如 `ANTHROPIC_API_KEY` 之類的金鑰。否則，應用程式仍會以範例資料開啟，而在你使用代理時，代理側邊欄會提供共用的 Use Builder.io 或 Custom keys 設定。
 
-只有在你要求部署或供應商已設定時，skill 才會部署。一次正常的本機建構仍會印出一個 "production configuration errors" 區塊，結束碼為 0。這就是部署清單：穩定的 `BETTER_AUTH_SECRET` 和持久的 `DATABASE_URL`，以及工作區內應用程式所需的 `A2A_SECRET`。skill 會將這些回報為待辦步驟，並且不會建立預留值。請參閱[部署應用程式](/docs/deploy-an-app)和[部署工作區](/docs/workspace-deployment)。
+只有在你要求部署或供應商已設定時，skill 才會部署。在本機建置新應用程式時，所有缺少的設定都會列在同一則警告中。skill 會列出缺少的設定，不會填入虛構的值。請參閱[部署應用程式](/docs/deploy-an-app)和[部署工作區](/docs/workspace-deployment)。
 
 最終報告以你的應用程式開頭：skill 開啟了本機建構時是 "Your app is open at …"（否則說明應用程式在哪裡以及如何開啟）。託管的應用程式在 Dispatch 啟動了建構時是 Builder 連結，否則是 Dispatch 自己的訊息。接著說明如何修改應用程式、每個控制項的作用，以及應用程式內建的功能，例如整合、自動化和一個 MCP 伺服器。細節放在後面獨立的標題下，各項證據分別標註：本機執行中、本機已驗證、可建構、已部署和線上已驗證是不同的狀態，報告絕不會讓其中一個取代另一個。
 

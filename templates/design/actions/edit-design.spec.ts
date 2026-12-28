@@ -145,7 +145,39 @@ describe("edit-design action schema", () => {
     ]);
 
     expect(applied).toBe(1);
-    expect(content).toBe(`<main><button>Start</button></main>`);
+    expect(content).toBe(
+      `<main><button data-agent-native-node-id="live-node">Start</button></main>`,
+    );
+  });
+
+  it("preserves live IDs inside the replacement without rewriting unrelated markup", () => {
+    const live =
+      '<section><p data-agent-native-node-id="live">Buy</p><em data-agent-native-node-id="note">Today</em></section>';
+    const { content } = applySearchReplaceEdits(live, [
+      {
+        search:
+          '<section><p data-agent-native-node-id="old">Buy</p><em>Today</em></section>',
+        replace:
+          '<section><p data-agent-native-node-id="old">Start</p><em class="quiet">Now</em></section>',
+      },
+    ]);
+    expect(content).toBe(
+      '<section><p data-agent-native-node-id="live">Start</p><em data-agent-native-node-id="note" class="quiet">Now</em></section>',
+    );
+  });
+
+  it.each([
+    "<section><strong>Start</strong></section>",
+    "<section><p>One</p><p>Two</p></section>",
+    "<section></section><section><p>Start</p></section>",
+    "<section><div><p>Start</p></div></section>",
+  ])("rejects ambiguous live ID placement in %s", (replace) => {
+    expect(() =>
+      applySearchReplaceEdits(
+        '<section><p data-agent-native-node-id="live">Buy</p></section>',
+        [{ search: "<section><p>Buy</p></section>", replace }],
+      ),
+    ).toThrow(/stable.*ID/i);
   });
 
   it("rejects whitespace-variant duplicates after stripping stable ids", () => {

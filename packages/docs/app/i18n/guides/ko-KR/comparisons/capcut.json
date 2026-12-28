@@ -1,0 +1,1032 @@
+{
+  "units": {
+    "alt:capcut:lead": {
+      "h": "93bb4690f7b8",
+      "t": "CapCut은 빠르지만 Pro 효과 하나 때문에 내보내기가 막힐 수 있습니다. 무료 편집기 네 가지를 컴퓨터에서 대신 사용할 수 있지만, **자막, 템플릿, 미완성 편집본을 얼마나 다시 만들어야 할까요?**"
+    },
+    "alt:capcut:overview": {
+      "h": "ea05809a63bd",
+      "t": "자막이 있는 짧은 영상을 만들려면 Concat, 색 보정과 세심한 자막 작업이 필요한 인터뷰에는 Kdenlive, 오래된 노트북에서 간단히 편집하려면 Shotcut을 선택하세요. 이미 Premiere Pro를 알고 있다면 FilmCraft를 사용해 보세요. **iPhone에서 편집하거나 CapCut 템플릿으로 시작한다면 CapCut을 계속 사용하세요.**"
+    },
+    "alt:capcut:orig.intro": {
+      "h": "379124848c56",
+      "t": "CapCut은 휴대폰 템플릿 갤러리, 자동 자막, 데스크톱 및 웹 편집기를 결합했습니다."
+    },
+    "alt:capcut:orig.slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "미리보기에 스케이트보더가 있고, 왼쪽에 클립, 오른쪽에 설정, 아래에 타임라인이 보이는 CapCut 데스크톱 편집기"
+    },
+    "alt:capcut:orig.slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "말하는 여성 위에 자막이 있고 오른쪽에 자막 목록이 확대된 CapCut 화면"
+    },
+    "alt:capcut:orig.rev.intro": {
+      "h": "1bfab9f6b6ce",
+      "t": "**CapCut은 휴대폰에서 템플릿으로 시작할 때 가장 편리합니다.** 컴퓨터 버전의 템플릿 갤러리는 더 작고, 일부 도구는 내보내기 전에 Pro 요금제가 필요합니다."
+    },
+    "alt:capcut:orig.rev.good[0]": {
+      "h": "37bfcb0342ad",
+      "t": "**휴대폰에서 템플릿으로 시작하세요.** 기존 디자인의 사진과 클립을 내 파일로 바꾸세요."
+    },
+    "alt:capcut:orig.rev.good[1]": {
+      "h": "4f4b42cf2ac9",
+      "t": "**편집하는 곳 어디서나 자막을 추가하세요.** CapCut은 휴대폰, 컴퓨터, 웹에서 자동 자막을 제공합니다. 데스크톱과 웹에서는 자막 파일을 가져올 수도 있습니다."
+    },
+    "alt:capcut:orig.rev.bad[0]": {
+      "h": "156b391e12ae",
+      "t": "**Pro 효과 하나 때문에 내보내기가 막힐 수 있습니다.** 편집 중에는 유료 도구를 사용해 볼 수 있지만, 내보내기 전에 해당 도구를 제거하거나 교체하거나 업그레이드해야 합니다. 일부 자동 자막 옵션도 Pro가 필요합니다."
+    },
+    "alt:capcut:orig.rev.bad[1]": {
+      "h": "bbd3152b63a8",
+      "t": "**데스크톱 갤러리는 더 작습니다.** CapCut 공식 템플릿은 있지만, 커뮤니티 템플릿은 휴대폰 앱에서만 볼 수 있습니다."
+    },
+    "alt:capcut:orig.rev.q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "제 생각에 제가 써 본 영상 편집 소프트웨어 중 UI가 최고입니다"
+    },
+    "alt:capcut:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.q[1].text": {
+      "h": "db5dbe4f8aa4",
+      "t": "지금까지 CAPCUT 무료 버전으로 필요한 건 다 할 수 있었어요."
+    },
+    "alt:capcut:orig.rev.q[1].source": {
+      "h": "6eaf113ba730",
+      "t": "Family Woodworking, 2024"
+    },
+    "alt:capcut:orig.rev.q[2].text": {
+      "h": "9dfb75f581eb",
+      "t": "CapCut 웹사이트는 별로고, 데스크톱 앱에는 모바일 앱에 있는 기능이 잔뜩 빠져 있습니다"
+    },
+    "alt:capcut:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:capcut:orig.rev.link": {
+      "h": "3d1c83df4a45",
+      "t": "CapCut 방문하기"
+    },
+    "alt:capcut:orig.rev.qa[0].q": {
+      "h": "66f4e09ba7e9",
+      "t": "무료 4K 내보내기에 워터마크가 들어갈까요?"
+    },
+    "alt:capcut:orig.rev.qa[0].a": {
+      "h": "bd37155c6cf1",
+      "t": "**웹에서는 그럴 수 있습니다.** CapCut은 무료 4K 웹 내보내기에 워터마크가 붙거나 비트 레이트가 낮아질 수 있다고 하며, 데스크톱 안내는 어느 플랜에서 4K를 다루는지 말하지 않습니다."
+    },
+    "alt:capcut:orig.rev.qa[0].sources[0]": {
+      "h": "bea54fec8697",
+      "t": "CapCut 웹 내보내기"
+    },
+    "alt:capcut:orig.rev.qa[0].sources[1]": {
+      "h": "ec8001ac3a14",
+      "t": "CapCut 4K 제공 여부"
+    },
+    "alt:capcut:orig.rev.qa[1].q": {
+      "h": "aebb1c121e03",
+      "t": "자막만 따로 저장하려면 어떻게 하나요?"
+    },
+    "alt:capcut:orig.rev.qa[1].a": {
+      "h": "02d2ef59c29c",
+      "t": "**데스크톱에서 Export를 열고 Captions 또는 Caption export를 찾으세요.** SRT를 선택할 수 있으면 선택하세요.\n\n사용할 수 있는 옵션은 버전과 자막 트랙 종류에 따라 다릅니다."
+    },
+    "alt:capcut:orig.rev.qa[1].sources[0]": {
+      "h": "a379d03d5f12",
+      "t": "CapCut 자막 가이드"
+    },
+    "alt:capcut:orig.rev.qa[2].q": {
+      "h": "9053926cb74d",
+      "t": "CapCut Pro 가격은 얼마인가요?"
+    },
+    "alt:capcut:orig.rev.qa[2].a": {
+      "h": "1f3ca1e146b7",
+      "t": "**다릅니다.** 2026년 12월 22일 여러 번 방문했을 때 CapCut은 월 17.99달러 또는 19.99달러(연 149.99달러 또는 179.99달러)로 Pro를 나열했습니다."
+    },
+    "alt:capcut:orig.rev.qa[2].sources[0]": {
+      "h": "d42554296249",
+      "t": "CapCut 가격"
+    },
+    "alt:capcut:orig.rev.qa[2].sources[1]": {
+      "h": "d573097402f0",
+      "t": "CapCut이 Pro를 요구할 때"
+    },
+    "alt:capcut:app:concat.intro": {
+      "h": "4e2ab4c4abae",
+      "t": "Concat은 Windows, Mac, Linux, Android에서 사용할 수 있는 무료 편집기로, **기기에서 실행되는 자동 자막 기능**을 제공합니다."
+    },
+    "alt:capcut:app:concat.slides[0].alt": {
+      "h": "307e849c3f2f",
+      "t": "북극 노르웨이 여행 영상을 연 Concat 화면"
+    },
+    "alt:capcut:app:concat.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:concat.slides[1].alt": {
+      "h": "d1a70a6de224",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 있는 Concat 화면"
+    },
+    "alt:capcut:app:concat.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:concat.slides[2].alt": {
+      "h": "4251e9982543",
+      "t": "Tears of Steel 장면에 자막이 있는 Concat 화면"
+    },
+    "alt:capcut:app:concat.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:app:concat.slides[3].alt": {
+      "h": "2fb2e9af97da",
+      "t": "궤도에서 본 지구의 세로 영상인 표본이 있는 Concat 화면"
+    },
+    "alt:capcut:app:concat.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:app:concat.rev.intro": {
+      "h": "4b25c169941e",
+      "t": "Concat은 **컴퓨터에서 만드는 자막이 있는 짧은 영상**에 잘 맞습니다. 화면 옆에서 문구를 수정하고 별도의 자막 파일로 저장할 수 있습니다."
+    },
+    "alt:capcut:app:concat.rev.good[0]": {
+      "h": "00b4f6f0e36f",
+      "t": "**모든 캡션을 다시 타이밍하지 않고 말소리를 빠르게 하세요.** Concat에서 내레이션을 빠르게 하면 캡션도 함께 따라갈 수 있습니다."
+    },
+    "alt:capcut:app:concat.rev.good[1]": {
+      "h": "d0fa6f2f38b9",
+      "t": "**세로 프레임에 장면 전체가 들어오게 하세요.** 가로로 넓은 클립 뒤의 빈 공간을 흐리게 처리할 수 있습니다. 피사체가 가운데에 있다면 프레임을 채우고 가장자리를 잘라도 됩니다."
+    },
+    "alt:capcut:app:concat.rev.bad[0]": {
+      "h": "479582df1ff3",
+      "t": "**자막이 마지막 샷을 넘어갈 수 있습니다.** 가져온 자막 파일이 편집보다 길면 내보내기가 검은 화면 위에서 계속 재생될 수 있습니다."
+    },
+    "alt:capcut:app:concat.rev.bad[1]": {
+      "h": "fd175d750a09",
+      "t": "**완성된 템플릿은 없습니다.** Concat에서 직접 만들 수 있습니다. 새 영상으로 교체해도 원래 편집의 제목, 디졸브, 고정 클립은 그대로 유지됐습니다."
+    },
+    "alt:capcut:app:concat.rev.bad[2]": {
+      "h": "42871e80d523",
+      "t": "**현재 iPhone 빌드가 없습니다.** Concat은 Windows, Mac, Linux, Android에서 실행되지만 iPhone 빌드는 0.2.12 이후 중단됐습니다."
+    },
+    "alt:capcut:app:concat.rev.q[0].text": {
+      "h": "eca8f1422328",
+      "t": "아주 빠르고 가벼우며 오래된 하드웨어에서도 부드럽게 실행됩니다"
+    },
+    "alt:capcut:app:concat.rev.q[0].source": {
+      "h": "f911e414cf6b",
+      "t": "GitHub"
+    },
+    "alt:capcut:app:concat.rev.qa[0].q": {
+      "h": "8ab472354165",
+      "t": "오프라인으로 자막을 만들 수 있나요?"
+    },
+    "alt:capcut:app:concat.rev.qa[0].a": {
+      "h": "2f4efe8bc10d",
+      "t": "**네.** 먼저 음성 모델을 다운로드하세요.\n\n그런 다음 Concat이 음성을 텍스트로 변환하는 동안 오디오는 기기에 저장된 상태로 유지됩니다."
+    },
+    "alt:capcut:app:concat.rev.qa[0].sources[0]": {
+      "h": "6363faf0ff85",
+      "t": "Concat 자막 가이드"
+    },
+    "alt:capcut:app:concat.rev.qa[0].sources[1]": {
+      "h": "8b3b1eda1ec2",
+      "t": "모델 다운로드"
+    },
+    "alt:capcut:app:concat.rev.qa[1].q": {
+      "h": "cb0695b89ac3",
+      "t": "CapCut에서 저장한 자막 스타일을 바꿀 수 있나요?"
+    },
+    "alt:capcut:app:concat.rev.qa[1].a": {
+      "h": "0ac807440024",
+      "t": "**네, SRT 파일로 저장했다면 가능합니다.** 파일을 Concat으로 가져온 다음 새 스타일을 선택하세요. 각 줄은 파일에 저장된 시간에 맞춰 제목으로 표시됩니다."
+    },
+    "alt:capcut:app:concat.rev.qa[1].sources[0]": {
+      "h": "b07a3b00a88d",
+      "t": "SRT 가져오기와 내보내기"
+    },
+    "alt:capcut:app:concat.rev.qa[2].q": {
+      "h": "9578c2fcb123",
+      "t": "레이블이 프레임을 가로질러 사람을 따라갈 수 있나요?"
+    },
+    "alt:capcut:app:concat.rev.qa[2].a": {
+      "h": "5cd1f62fb477",
+      "t": "**Concat에서만으로는 안 됩니다.** 키프레임을 사용해 클립의 여러 지점에서 레이블 위치를 설정하세요.\n\nTracking 설정은 제목의 글자 간격만 넓힙니다."
+    },
+    "alt:capcut:app:concat.rev.qa[2].sources[0]": {
+      "h": "43b6ab1e58a9",
+      "t": "Concat 키프레임 가이드"
+    },
+    "alt:capcut:app:concat.rev.qa[2].sources[1]": {
+      "h": "813a907e7074",
+      "t": "Concat 글자 간격 맞추기"
+    },
+    "alt:capcut:app:kdenlive.intro": {
+      "h": "4ebf70b08f16",
+      "t": "KDE에서 만든 데스크톱 편집기 Kdenlive는 **전용 자막 트랙과 색 보정 작업 공간**을 제공합니다."
+    },
+    "alt:capcut:app:kdenlive.slides[0].alt": {
+      "h": "c66df5e9f252",
+      "t": "북극 노르웨이 여행 영상을 연 Kdenlive 화면"
+    },
+    "alt:capcut:app:kdenlive.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:kdenlive.slides[1].alt": {
+      "h": "7ecbd63bad8e",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 있는 Kdenlive 화면"
+    },
+    "alt:capcut:app:kdenlive.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:kdenlive.slides[2].alt": {
+      "h": "0cb422e6bed7",
+      "t": "Tears of Steel 장면에 자막이 있는 Kdenlive 화면"
+    },
+    "alt:capcut:app:kdenlive.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:app:kdenlive.slides[3].alt": {
+      "h": "7340080e8b15",
+      "t": "궤도에서 본 지구의 세로 영상이 있는 Kdenlive 화면"
+    },
+    "alt:capcut:app:kdenlive.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:app:kdenlive.rev.intro": {
+      "h": "cebaf860c058",
+      "t": "Kdenlive는 **화면을 맞추고 자막을 세심하게 다뤄야 하는 인터뷰**에 잘 맞습니다. Linux 앱 스토어 리뷰어 한 명은 이 앱으로 7년 동안 다큐멘터리를 만들었다고 합니다."
+    },
+    "alt:capcut:app:kdenlive.rev.good[0]": {
+      "h": "b3a8c24ecca2",
+      "t": "**장면 사이의 색감을 맞추세요.** 색상 휠이 스코프 옆에 있어 두 장면의 밝기와 색을 비교할 수 있습니다."
+    },
+    "alt:capcut:app:kdenlive.rev.good[1]": {
+      "h": "fe3d612ad76c",
+      "t": "**자막을 영상과 따로 관리하세요.** 타임라인에 자막 전용 트랙이 있어 각 줄의 시작과 끝을 오디오에 맞춰 확인할 수 있습니다."
+    },
+    "alt:capcut:app:kdenlive.rev.bad[0]": {
+      "h": "ca079046c38c",
+      "t": "**인터페이스는 배우는 데 시간이 좀 걸립니다.** 일부 Linux 앱 스토어 리뷰어는 Kdenlive가 처음에는 익히기 어렵다고 했지만, 한 사람은 튜토리얼 몇 개 뒤에 쉬워졌다고 했습니다."
+    },
+    "alt:capcut:app:kdenlive.rev.bad[1]": {
+      "h": "b58b9956e906",
+      "t": "**자동 자막을 쓰려면 추가 설정이 필요합니다.** Kdenlive에는 Python과 음성 모델이 필요합니다. Python 안내는 Windows와 Linux만 다룹니다."
+    },
+    "alt:capcut:app:kdenlive.rev.q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "iMovie 같은 기본 편집기보다 훨씬 강력하면서 압도적인 학습 곡선은 없습니다"
+    },
+    "alt:capcut:app:kdenlive.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:kdenlive.rev.q[1].text": {
+      "h": "78e1d259aba5",
+      "t": "가장 기본적인 효과를 더하기만 해도 미리보기 창에서 스크럽할 때와 일반 재생 중에 슬라이드쇼가 됩니다."
+    },
+    "alt:capcut:app:kdenlive.rev.q[1].source": {
+      "h": "1f1566a75043",
+      "t": "Hacker News, 2026, using Linux"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].q": {
+      "h": "49755a588cd4",
+      "t": "이미 자막이 있으면 Python이 필요한가요?"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].a": {
+      "h": "1edcc922f296",
+      "t": "**아니요.** 문구와 타이밍이 이미 SRT 파일에 있다면 가져와서 음성 변환을 건너뛰세요."
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].sources[0]": {
+      "h": "6bdfc10c4b8c",
+      "t": "Kdenlive 자막 가이드"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[0].sources[1]": {
+      "h": "e467b323d035",
+      "t": "음성 인식 설정"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].q": {
+      "h": "33f865516596",
+      "t": "FilmCraft를 쓰는 사람에게 러프 컷을 건넬 수 있나요?"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].a": {
+      "h": "7cb6d5cc5378",
+      "t": "**네, 러프 컷은 됩니다. 하지만 제목이나 색상은 아닙니다.** 시험한 짧은 Kdenlive 타임라인에서는 컷과 미디어 링크가 옮겨졌습니다.\n\n전환은 크로스페이드로 바뀌고, 제목은 비어 들어오고, 색상 조정은 잃었습니다."
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].sources[0]": {
+      "h": "43644d7c9469",
+      "t": "Kdenlive 타임라인 형식"
+    },
+    "alt:capcut:app:kdenlive.rev.qa[1].sources[1]": {
+      "h": "acde47d10de8",
+      "t": "FilmCraft 교환 형식"
+    },
+    "alt:capcut:app:shotcut.intro": {
+      "h": "8e26ed2be56b",
+      "t": "Shotcut은 별도의 가져오기 단계 없이 **바로 편집을 시작할 수 있는** 데스크톱 편집기입니다."
+    },
+    "alt:capcut:app:shotcut.slides[0].alt": {
+      "h": "550ce58f1ae5",
+      "t": "북극 노르웨이 여행 영상을 연 Shotcut 화면"
+    },
+    "alt:capcut:app:shotcut.slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:shotcut.slides[1].alt": {
+      "h": "97c5723802de",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 있는 Shotcut 화면"
+    },
+    "alt:capcut:app:shotcut.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:shotcut.slides[2].alt": {
+      "h": "34e31339520b",
+      "t": "Tears of Steel 장면에 자막이 있는 Shotcut 화면"
+    },
+    "alt:capcut:app:shotcut.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:app:shotcut.slides[3].alt": {
+      "h": "54503abec172",
+      "t": "궤도에서 본 지구의 세로 영상이 있는 Shotcut 화면"
+    },
+    "alt:capcut:app:shotcut.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:app:shotcut.rev.intro": {
+      "h": "13dc8854c551",
+      "t": "Shotcut은 **오래된 컴퓨터에서 기본 편집을 할 때** 적합합니다. 한 편집자는 2014년형 MacBook Pro에서 좋은 결과를 얻었다고 합니다."
+    },
+    "alt:capcut:app:shotcut.rev.good[0]": {
+      "h": "1b3b69037967",
+      "t": "**녹화한 음성으로 자막을 만드세요.** Speech to Text 창에서 음성 모델을 다운로드합니다. 저희는 사용해 보지 않았습니다."
+    },
+    "alt:capcut:app:shotcut.rev.good[1]": {
+      "h": "5d697b05cb9d",
+      "t": "**마음에 드는 설정을 다시 사용하세요.** 레이아웃과 필터 프리셋을 저장할 수 있습니다. Elements 패널에는 애니메이션 텍스트, 전환 효과, 그래픽이 있습니다."
+    },
+    "alt:capcut:app:shotcut.rev.bad[0]": {
+      "h": "f755877b031f",
+      "t": "**텍스트, 크기, 위치는 Filters 아래에 있습니다.** Linux 앱 스토어 리뷰어 한 사람은 필터를 익히는 데 시간이 걸린다고 말합니다."
+    },
+    "alt:capcut:app:shotcut.rev.bad[1]": {
+      "h": "a81fad1ff94a",
+      "t": "**재생이 끊길 수 있고 일부 사용자는 충돌을 겪습니다.** 한 리뷰어는 텍스트를 추가한 뒤 끊김을 봤고, 다른 리뷰어들은 멈춤이나 충돌을 보고했습니다."
+    },
+    "alt:capcut:app:shotcut.rev.q[0].text": {
+      "h": "b8489dee69fb",
+      "t": "제 2014 Macbook Pro에서 잘 동작했습니다"
+    },
+    "alt:capcut:app:shotcut.rev.q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:capcut:app:shotcut.rev.q[1].text": {
+      "h": "2db9ffb04aa8",
+      "t": "잦은 멈춤과 충돌!"
+    },
+    "alt:capcut:app:shotcut.rev.q[1].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux app store, May 2026"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].q": {
+      "h": "60bf492a1b56",
+      "t": "오래된 노트북에서 4K 클립을 편집할 수 있나요?"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].a": {
+      "h": "54a18a74ea3a",
+      "t": "**네, 프록시(클립의 작은 사본)를 사용하면 됩니다.** Shotcut은 프록시 편집을 지원하는데, 한 편집자는 4K 영상을 직접 편집하는 것이 느려서 프록시를 사용했습니다."
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].sources[0]": {
+      "h": "559875dfc3dc",
+      "t": "Shotcut 프록시 편집 도구"
+    },
+    "alt:capcut:app:shotcut.rev.qa[0].sources[1]": {
+      "h": "904e327def33",
+      "t": "편집자의 4K 사용 경험"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].q": {
+      "h": "959c033a5cb8",
+      "t": "어떤 자막 파일을 가져올 수 있나요?"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].a": {
+      "h": "7da358168c8d",
+      "t": "**SRT, VTT, ASS, SSA입니다.** CapCut에서 자막을 SRT로 내보낼 수 있다면 그 형식으로 저장하세요."
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].sources[0]": {
+      "h": "53e5ff34911d",
+      "t": "Shotcut 자막 형식"
+    },
+    "alt:capcut:app:shotcut.rev.qa[1].sources[1]": {
+      "h": "6d7fd91dca19",
+      "t": "CapCut 자막 내보내기"
+    },
+    "alt:capcut:app:filmcraft.intro": {
+      "h": "5411dc167fdf",
+      "t": "FilmCraft는 Premiere Pro와 비슷한 패널을 갖춘 무료 편집기입니다. **음성을 텍스트로 변환하지 않으므로** 자막 파일을 가져오거나 직접 입력하세요."
+    },
+    "alt:capcut:app:filmcraft.slides[0].alt": {
+      "h": "56b74a853c7b",
+      "t": "타임라인에 내장 Demo Project가 열린 FilmCraft입니다. 부드러운 와이프가 오른쪽에 속성이 열려 선택된 Neon_Loop 숏을 보여 주며, 비디오 트랙 V1과 오디오 트랙 A1에 걸쳐 오른쪽 가장자리에서 더 짧게 다듬어져 있습니다."
+    },
+    "alt:capcut:app:filmcraft.slides[0].clip.alt": {
+      "h": "56b74a853c7b",
+      "t": "타임라인에 내장 Demo Project가 열린 FilmCraft입니다. 부드러운 와이프가 오른쪽에 속성이 열려 선택된 Neon_Loop 숏을 보여 주며, 비디오 트랙 V1과 오디오 트랙 A1에 걸쳐 오른쪽 가장자리에서 더 짧게 다듬어져 있습니다."
+    },
+    "alt:capcut:app:filmcraft.slides[1].alt": {
+      "h": "3e57a138fa6b",
+      "t": "얼어붙은 폭포 옆에 색상 도구가 있는 FilmCraft 화면"
+    },
+    "alt:capcut:app:filmcraft.slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:app:filmcraft.slides[2].alt": {
+      "h": "85349a30a4f4",
+      "t": "Tears of Steel 장면에 자막이 있는 FilmCraft 화면"
+    },
+    "alt:capcut:app:filmcraft.slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:app:filmcraft.slides[3].alt": {
+      "h": "057e02de769e",
+      "t": "궤도에서 본 지구의 세로 영상이 있는 FilmCraft 화면"
+    },
+    "alt:capcut:app:filmcraft.slides[3].credit.text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:app:filmcraft.rev.intro": {
+      "h": "a74e6c379e1c",
+      "t": "FilmCraft는 **본인이 끝낼 짧은 비디오에 적합합니다.** 제작사는 여전히 알파라고 부르고, 다른 편집기의 타임라인은 깔끔하게 옮겨지지 않았습니다."
+    },
+    "alt:capcut:app:filmcraft.rev.good[0]": {
+      "h": "a168fb261309",
+      "t": "**타임라인을 따라 드래그하면 그림이 따라옵니다.** FilmCraft의 Mac 앱은 편집기 5개 중 가장 빨리 영상을 가져왔습니다. Concat만 프로젝트를 더 일찍 열었습니다. Get이 설치하는 웹 에디션은 아직 시간을 측정하지 않았습니다."
+    },
+    "alt:capcut:app:filmcraft.rev.bad[0]": {
+      "h": "0fc07982f6e3",
+      "t": "**다른 편집기의 타임라인은 클립이나 디테일을 잃습니다.** FilmCraft는 Premiere에서 내보낸 타임라인 열두 개 중 어느 것에서도 영상을 찾지 못했고, Kdenlive 타임라인은 제목이 비고 색상 조정이 누락되고 전환이 크로스페이드로 바뀐 채 열렸습니다."
+    },
+    "alt:capcut:app:filmcraft.rev.bad[1]": {
+      "h": "ae004949f293",
+      "t": "**자막 파일을 가져오거나 문구를 입력하세요.** FilmCraft에서는 자동 음성 변환이 꺼져 있습니다."
+    },
+    "alt:capcut:app:filmcraft.rev.bad[2]": {
+      "h": "34ca77209eed",
+      "t": "**XML 및 AAF 내보내기는 제목을 버릴 수 있습니다.** FilmCraft에서 어느 형식으로든 편집을 저장하고 거기서 다시 열었을 때 제목이 사라졌습니다."
+    },
+    "alt:capcut:app:filmcraft.rev.q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "영상 편집에 filmcraft를 쓰고 있는데 문제가 없었습니다."
+    },
+    "alt:capcut:app:filmcraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:filmcraft.rev.q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "Filmcraft가 Photocraft만큼 발전하지 않아 Davinci Resolve Studio를 계속 쓰고 있습니다"
+    },
+    "alt:capcut:app:filmcraft.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:capcut:app:filmcraft.rev.q[2].text": {
+      "h": "f9af7c0eca67",
+      "t": "하지만 아무리 애써도, 익숙해 보이는 Relink 대화상자가 있어도 FilmCraft가 미디어를 다시 연결하게 만들 수 없었습니다."
+    },
+    "alt:capcut:app:filmcraft.rev.q[2].source": {
+      "h": "256e33c60395",
+      "t": "ProVideo Coalition"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].q": {
+      "h": "4f0b88764812",
+      "t": "자막을 영상에 구워 넣을 수 있나요?"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].a": {
+      "h": "a5cf107bdce0",
+      "t": "**네.** MP4와 MOV로 내보낸 파일에서 수정된 자막을 확인했습니다.\n\n먼저 형식을 선택하세요. 형식을 바꾸면 미리보기에는 문구가 계속 보여도 Captions가 None으로 초기화될 수 있습니다."
+    },
+    "alt:capcut:app:filmcraft.rev.qa[0].sources[0]": {
+      "h": "af55c1df4285",
+      "t": "FilmCraft 자막 내보내기 결과"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].q": {
+      "h": "87eb82aee8e3",
+      "t": "Premiere Pro 프로젝트를 바로 열 수 있나요?"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].a": {
+      "h": "efd5a8daf776",
+      "t": "**아니요.** FilmCraft는 대신 XML, AAF, OpenTimelineIO 가져오기를 나열하지만, 시험한 것은 FilmCraft 자체가 내보낸 XML뿐입니다(다시 열면 제목이 빠졌습니다)."
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].sources[0]": {
+      "h": "c3fca236fe17",
+      "t": "FilmCraft 0.21.1 프로젝트 지원"
+    },
+    "alt:capcut:app:filmcraft.rev.qa[1].sources[1]": {
+      "h": "acde47d10de8",
+      "t": "FilmCraft 교환 형식"
+    },
+    "alt:capcut:out:concat.action": {
+      "h": "6ccb3a6371c3",
+      "t": "Concat 방문하기"
+    },
+    "alt:capcut:out:kdenlive.action": {
+      "h": "6c92b940bba1",
+      "t": "Kdenlive 방문하기"
+    },
+    "alt:capcut:out:shotcut.action": {
+      "h": "3dc0436583f9",
+      "t": "Shotcut 방문하기"
+    },
+    "alt:capcut:compat.heading": {
+      "h": "3dbb3ee8d4fa",
+      "t": "CapCut 프로젝트를 함께 가져갈 수 있나요?"
+    },
+    "alt:capcut:compat.body": {
+      "h": "447197bfceb8",
+      "t": "**CapCut 데스크톱 SRT 내보내기는 텍스트 오버레이와 가져온 캡션 일부를 제외할 수 있습니다.** 자동 캡션에 제공되는 곳에서는 내보낼 때 SRT를 선택하세요.\n\n**CapCut 음악 라이선스는 CapCut과 TikTok 밖에서의 재사용을 제한합니다.** Standard Sounds는 개인용, 비상업용으로 제한되고, Commercial Sounds는 YouTube를 포함해 다른 플랫폼에 별도 허가가 필요합니다."
+    },
+    "alt:capcut:compat.evidence": {
+      "h": "7f18f1a104d0",
+      "t": "CapCut에서 자막 저장하기"
+    },
+    "alt:capcut:compat.table.takeaway": {
+      "h": "7d7ce03cffe2",
+      "t": "Concat만 저희 CapCut 프로젝트를 열 수 있었습니다. 열 개 중 일곱 개는 확인한 모든 항목을 유지했습니다."
+    },
+    "alt:capcut:compat.table.caption": {
+      "h": "e5cecd7ddea4",
+      "t": "원본 미디어와 재사용 허가를 함께 갖춘 게시된 CapCut 프로젝트 10개를 찾지 못했습니다. 자체 합성 영상과 소리, 음악으로 CapCut 10.0.0에서 10개를 만들었습니다. Concat 0.2.14에서 열기 전에 파일과 확인 항목을 고정했습니다. 가운데 클립을 삭제하고 저장한 뒤 다시 열어도 10개 모두 열렸고 편집본이 그대로 유지됐습니다. 일곱 개는 모든 확인을 통과했습니다. 편집 가능한 제목 두 개는 더 작고 굵어졌고 Right Flick 전환은 하드 컷으로 바뀌었습니다. 프로젝트를 CapCut으로 되돌려 보내는 것은 테스트하지 않았습니다."
+    },
+    "alt:capcut:compat.table.col[0]": {
+      "h": "51c727f293eb",
+      "t": "CapCut 프로젝트"
+    },
+    "alt:capcut:compat.table.col[1]": {
+      "h": "f4cd6c706e1c",
+      "t": "자막 파일 (SRT)"
+    },
+    "alt:capcut:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "기대할 내용"
+    },
+    "alt:capcut:compat.table.row[0].c[0]": {
+      "h": "6ca5b8742a3f",
+      "t": "10개 중 7개 통과했습니다"
+    },
+    "alt:capcut:compat.table.row[0].c[1]": {
+      "h": "178a301c5690",
+      "t": "가져오고 타이밍을 다시 맞춥니다"
+    },
+    "alt:capcut:compat.table.row[0].c[2]": {
+      "h": "74dbb68ab807",
+      "t": "Open project를 선택하고 프로젝트 폴더 자체를 선택하세요. 간단한 컷은 클립이 순서대로 열린 채로 열릴 수 있습니다. **효과, 필터, 트랜지션, 스티커, 키프레임, 마스크는 빠집니다**. 편집 가능한 타임라인을 CapCut으로 다시 보내는 방법은 찾지 못했습니다."
+    },
+    "alt:capcut:compat.table.row[1].c[0]": {
+      "h": "fd163ded0805",
+      "t": "프로젝트를 열 수 없습니다"
+    },
+    "alt:capcut:compat.table.row[1].c[1]": {
+      "h": "6d9153095205",
+      "t": "SRT 가져오기 문서화됨"
+    },
+    "alt:capcut:compat.table.row[1].c[2]": {
+      "h": "e0d8b8ac3ba7",
+      "t": "Kdenlive는 CapCut 프로젝트를 타임라인으로 가져올 수 없습니다. 미완성 편집은 소스 클립에서 다시 만들어야 합니다."
+    },
+    "alt:capcut:compat.table.row[2].c[0]": {
+      "h": "492f6c0d727a",
+      "t": "CapCut 가져오기 안내 없음"
+    },
+    "alt:capcut:compat.table.row[2].c[1]": {
+      "h": "b2f63c7d230f",
+      "t": "SRT 지원"
+    },
+    "alt:capcut:compat.table.row[2].c[2]": {
+      "h": "9e2e03badabf",
+      "t": "CapCut 프로젝트를 직접 여는 문서화된 방법이 없습니다. 미완성 편집은 소스 영상에서 다시 만들어야 합니다."
+    },
+    "alt:capcut:compat.table.row[3].c[0]": {
+      "h": "4d2ada936312",
+      "t": "웹에서 열 수 없습니다"
+    },
+    "alt:capcut:compat.table.row[3].c[1]": {
+      "h": "ba107eee7c30",
+      "t": "SRT를 가져와 저장합니다"
+    },
+    "alt:capcut:compat.table.row[3].c[2]": {
+      "h": "d0ee23b9a7c8",
+      "t": "FilmCraft는 CapCut 프로젝트 파일을 열지 않지만, 캡션은 SRT로 여전히 가져올 수 있습니다."
+    },
+    "alt:capcut:cred[0].text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "alt:capcut:cred[1].text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "alt:capcut:cred[2].text": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "alt:capcut:cred[3].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:capcut:plans": {
+      "h": "cdde73486e94",
+      "t": "CapCut에는 무료 플랜이 있고, Pro 가격은 달라질 수 있습니다(2026년 12월 22일 방문 기준 월 17.99달러 또는 19.99달러, 연 149.99달러 또는 179.99달러)."
+    },
+    "orig:capcut:guideLink": {
+      "h": "672d3b79a336",
+      "t": "2027년 최고의 무료 CapCut 대안"
+    },
+    "orig:capcut:slides[0].alt": {
+      "h": "777d50d0b7cb",
+      "t": "미리 보기에 스케이트보더가 있고, 왼쪽에 클립, 오른쪽에 설정, 아래에 타임라인이 보이는 CapCut 데스크톱 편집기"
+    },
+    "orig:capcut:slides[1].alt": {
+      "h": "041fc09cbb96",
+      "t": "말하는 여성 위에 자막이 표시되고 오른쪽에 자막 목록이 확대된 CapCut"
+    },
+    "orig:capcut:ch[0].fit": {
+      "h": "766c3c92273a",
+      "t": "긴 녹화를 화질 저하 없이 자르려면"
+    },
+    "orig:capcut:ch[1].fit": {
+      "h": "6cc83702008b",
+      "t": "베타 버전을 사용해도 괜찮다면 데스크톱 브라우저에서 편집할 때"
+    },
+    "orig:capcut:ch[2].fit": {
+      "h": "fb2893e3e94f",
+      "t": "Linux에서 완전한 편집기를 사용하려면"
+    },
+    "orig:capcut:ch[3].fit": {
+      "h": "8766844a389f",
+      "t": "브라우저 편집기의 재작성 과정을 지켜보고 싶을 때. 이전에 작동하던 버전은 보관되어 있습니다"
+    },
+    "orig:capcut:ch[4].fit": {
+      "h": "e9fb167cfa5b",
+      "t": "Windows, Linux 또는 Intel Mac에서 사용하려면. 프로젝트 설명에 따르면 Apple silicon 빌드는 아직 작업이 필요합니다"
+    },
+    "orig:capcut:st:concat-correct-captions.heading": {
+      "h": "b065e0584a4c",
+      "t": "자막 수정 내용은 다시 열어도 유지되나요?"
+    },
+    "orig:capcut:st:concat-correct-captions.body": {
+      "h": "033ea6b9b12f",
+      "t": "Concat이 두 단어를 잘못 알아들었지만 Replace all로 둘 다 고쳤습니다. 한 줄을 확대하고 반투명 배경을 넣었습니다. **프로젝트를 다시 열었을 때도 두 변경 사항이 그대로 남아 있었습니다.** 별도로 내보낸 SRT 파일에도 수정한 단어와 타이밍이 반영됩니다."
+    },
+    "orig:capcut:st:concat-correct-captions.img[0].alt": {
+      "h": "01b75c0dab6b",
+      "t": "로켓 위의 어두운 반투명 띠에 더 큰 글씨로 표시된 수정 단어 “universe”"
+    },
+    "orig:capcut:st:concat-correct-captions.credit[0]": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "cmp:capcut:gridIntro": {
+      "h": "0f834f313683",
+      "t": "**Concat은 음성을 자막으로 바꾸며, 기기에서 자막을 수정할 수 있습니다.** FilmCraft에서는 SRT 파일 등을 사용해 직접 자막을 제공해야 합니다. 템플릿으로 시작한다면 CapCut의 전체 갤러리는 휴대폰에서 사용할 수 있습니다."
+    },
+    "cmp:capcut:takeaway": {
+      "h": "b8b6b30459e0",
+      "t": "**iPhone에서 편집하거나 휴대폰 템플릿을 중심으로 비디오를 만든다면 CapCut을 계속 사용하세요.** 유료 Pro 도구는 편집 중 추가할 수 있고 제거하거나 업그레이드하기 전까지 내보내기를 막습니다.\n\n**캡션 있는 숏폼에는 Concat으로 전환하세요.** 음성을 본인 기기에서 스타일 제목으로 바꿔 주지만, 아직 베타이고 릴리스 이력이 짧습니다.\n\n**색상이 샷 사이에서 맞아야 하는 인터뷰에는 Kdenlive를 선택하세요.** 리뷰어들은 처음에 학습 곡선이 있다고 말하고, 자동 캡션에는 Python과 음성 모델이 필요합니다.\n\n**오래된 노트북에서 기본 편집을 하려면 Shotcut을 선택하세요.** 일부 리뷰어는 텍스트 추가 뒤 끊김과 가끔 멈춤이나 충돌을 보고합니다.\n\n**Premiere Pro 레이아웃을 알고 짧은 비디오를 만든다면 FilmCraft를 선택하세요.** 다른 편집기의 타임라인에는 아직 기대하지 마세요. 클립과 제목이 사라질 수 있기 때문입니다."
+    },
+    "cmp:capcut:method": {
+      "h": "d23dab184c93",
+      "t": "이 비교에는 CapCut의 문서와 사용자 보고서를 사용했습니다. CapCut 사진은 Mac App Store 페이지에 있는 CapCut 자체 사진입니다.\n\n헤드라인은 잘라냈고 현재 버전과 대조하지는 않았습니다. Mac에서는 Concat 0.2.14, Kdenlive 26.12, Shotcut 26.11.15, 독립 FilmCraft 0.21.1 Mac 앱에서 동일한 프로젝트 세 개를 열었습니다.\n\n스크립트가 만들었고, Concat의 어시스턴트 연결과 FilmCraft의 커맨드라인 도구를 사용했습니다. 창에서 세로 프레임과 크로스페이드를 확인했습니다.\n\nConcat, Kdenlive, Shotcut, FilmCraft에 표시된 자막은 Tears of Steel에서 가져왔습니다. 음성 인식 정확도는 비교하지 않았습니다.\n\nMac에서 Concat 갤러리에는 \"아직 템플릿 없음\"이라고 표시됐고 프로젝트를 템플릿으로 저장할 수 있었습니다. Concat의 Adjust 패널에서 컬러 휠과 커브를 봤고 스코프는 찾지 못했습니다.\n\nKdenlive에서는 휠과 스코프를 모두 봤고, 노이즈 제거와 흔들림 보정 도구도 있었습니다. FilmCraft의 템플릿도 확인했고 Mac 앱에서 SRT 자막을 편집했습니다.\n\nLinux(Debian 13.7) 별도 확인에서는 Concat 0.2.14 창으로 합성 나레이션을 전사하고, 자막 가져오기와 내보내기, 크롭 애니메이션, 디졸브 추가, 세로 영상 내보내기를 했습니다. 나레이션에는 Hero 속도 커브를, 영상에는 Montage를 적용했습니다.\n\n파란 하늘에 컬러 키를 시도하고 노이즈 감소를 켰지만 오디오를 들을 수는 없었습니다. Concat은 Linux에서 템플릿 저장을 확인했습니다.\n\nMac의 Concat 0.2.14 베타에서는 앱의 스크립팅 인터페이스로 두 가지를 확인했습니다. 원본 프로젝트를 옮긴 뒤 다른 클립으로 템플릿 슬롯 하나를 채웠습니다. 새 프로젝트의 변경 사항은 재시작 후에도 유지됐고 템플릿과 원본은 그대로였습니다. 템플릿을 여러 컴퓨터 간에 공유하지는 않았습니다.\n\n4K 내보내기는 제목이나 효과 없이 6초 길이의 무음 H.264 클립이었습니다. 전체 150프레임이 3840 × 2160으로 디코딩됐습니다. 시작, 중간, 끝에서 워터마크를 확인했습니다.\n\nLinux에서는 움직이는 피망 위에 링을 배치했습니다. 피망이 움직이는 동안 링은 고정됐습니다.\n\n제목, 스티커, 마스크 컨트롤과 공개된 소스를 확인했습니다. 추적 기능이 자간을 바꿨습니다.\n\n수동 위치 키프레임을 찾았고 자동 피사체 추적은 없었습니다.\n\n호환성 점수는 12월 27일에 CapCut으로 만든 프로젝트 열 개만을 사용합니다. 이전에 진행한 설명은 뒤에 이어집니다.\n\npycapcut을 사용한 스크립트로 암호화되지 않은 CapCut 형식 프로젝트 하나를 생성했습니다. CapCut에서 열지는 않았습니다.\n\nLinux의 Concat에서는 프로젝트 폴더를 열고 제목 크기를 변경한 뒤 저장하고 편집을 다시 열었습니다. 편집 가능한 타임라인을 CapCut으로 다시 내보내는 방법은 찾지 못했습니다.\n\n별도 캡션 파일이 있는 MP4 하나를 시도했습니다. 암호화된 프로젝트는 시도하지 않았고 결과를 CapCut 원본과 비교하지도 않았습니다.\n\nMac의 Concat 0.2.14에서 CapCut 10.0.0 프로젝트 폴더를 열었습니다. 클립 세 개가 순서대로 나타났고 컷은 6초와 12초에 있었습니다.\n\n중간 클립을 삭제하고 저장했습니다. 그러자 18초 타임라인에 6초 간격이 남았습니다.\n\n편집 후 다시 열거나 CapCut으로 다시 보내는 것은 테스트하지 않았습니다.\n\n또한 Mac의 CapCut 10.0.0에서 6초짜리 프로젝트 세 개를 만들었습니다. Concat 0.2.14는 세 프로젝트 모두에서 클립 순서를 유지했고 컷은 1초와 3초에 있었습니다. 중간 클립을 삭제하고 저장하면 매번 2초 간격이 남았습니다. Concat은 각 프로젝트에서 오디오 디코딩 오류를 보고했습니다. 클립에는 오디오 트랙이 없었습니다.\n\nmacOS 26.6.2를 실행 중인 동일한 M4 Mac에서 Kdenlive 26.12.0과 FilmCraft 웹 에디션 0.21.1로 그 세 클립 프로젝트를 시도했습니다. 두 앱의 가져오기 기능을 확인했지만 CapCut 프로젝트 지원은 찾지 못했습니다.\n\n폴더도, 프로젝트 파일도, ZIP 복사본도 타임라인으로 열리지 않았습니다. Kdenlive는 프로젝트 파일을 길이가 없는 클립으로 빈에 넣었고, FilmCraft는 알 수 없는 형식이라며 거부했습니다. 두 앱 모두 영상 클립 자체는 열 수 있었습니다.\n\nMac에서 Mac에 저장한 프로젝트 하나와 Windows에 저장한 프로젝트 하나, CapCut 프로젝트 두 개를 Shotcut 26.11.15에서 시도했습니다. 파일 열기 창에서도 타임라인에 드롭해도 열리지 않았습니다.\n\nGet을 하면 FilmCraft 0.21.1 웹 에디션이 설치됩니다. macOS 26.6.2의 Chrome 159.0.8154.113에서 데스크톱 앱 외부에서 실행했습니다.\n\n또한 스크립트로 Premiere 타임라인 20개를 만들고 처음 12개를 Premiere Pro에서 내보낸 뒤 FilmCraft 웹 에디션과 Kdenlive에서 테스트했습니다. FilmCraft에서는 어느 것도 제대로 열리지 않았습니다. 타임라인은 열렸지만 클립이 계속 누락됐고, FilmCraft의 Locate 명령으로 찾아보아도 마찬가지였습니다.\n\nKdenlive에서는 각 타임라인이 열리자마자 Premiere 그림과 비교했습니다. 아홉 개는 이미 잘못 보여서 실패로 처리했고 Premiere에서 다시 열지 않았습니다.\n\n나머지에서는 Mac에서 Kdenlive 창으로 컷 하나를 옮기고 타임라인을 내보낸 뒤 Premiere에서 다시 열었습니다. 거기서 다른 변경 사항이 보이면 실패였습니다.\n\n파일 내부에서만 찾을 수 있는 차이는 세지 않았습니다. AI 모델이 그림을 비교했습니다.\n\nKdenlive 파일 세 개를 Premiere로 가져갔습니다. Kdenlive 파일의 클립 위치가 작동하지 않아서 만든 Mac에서도 마찬가지였고, Premiere에서 클립을 다시 지정해야 했습니다.\n\n그건 실패로 세지 않았습니다. 이는 Kdenlive 26.12.0에서 저희가 만든 타임라인 12개로 진행한 OpenTimelineIO 가져오기 및 내보내기였습니다.\n\nPremiere에서 내보낸 타임라인 12개 중 어느 것도 Kdenlive에서 작은 편집을 한 뒤 제대로 돌아오지 않았습니다. 아홉 개는 Kdenlive가 열 때 이미 잘못됐고, 나머지 세 개는 Premiere로 돌아가서야 실패로 드러났으며 샷이 더 작아져 있었습니다.\n\nFilmCraft에는 타임라인 교환에 0.5점을 줬습니다. Mac에서 스크립트로 진행한 확인에서는 직접 만든 8초 OpenTimelineIO 파일을 가져왔습니다.\n\nFilmCraft는 4초의 컷을 유지했지만 클립 두 개를 미리 불러와도 연결하지 못했습니다. 이 확인에서는 Premiere로의 왕복은 테스트하지 않았습니다.\n\nFilmCraft는 SRT 캡션을 가져와 별도 SRT 파일로 저장할 수 있습니다. 웹 에디션에서는 내보낸 MP4와 MOV에 캡션과 사운드가 모두 유지됐습니다.\n\nConcat, Kdenlive, Shotcut에서는 34.8초 여행 영상의 시작, 중간, 끝에서 워터마크를 확인했습니다. 또한 FilmCraft 커맨드라인 도구로 Kdenlive의 OpenTimelineIO 파일 하나를 열었고, 편집 내용을 XML과 AAF로 저장한 뒤 다시 열었습니다. Kdenlive 파일은 제목이 비어 있고 전환 세 개가 크로스페이드로 바뀌었으며 색상 조정은 없는 상태로 열렸고, XML과 AAF 파일을 다시 열면 제목이 사라졌습니다. 역방향은 아직 시도하지 않았습니다.\n\nFilmCraft 클립과 사진은 Mac 앱을 보여줍니다. 여기서는 무음 MP4와 MOV 내보내기에 캡션도 구웠습니다. 노이즈, 그린스크린, 속도 변경, 캡션 파일, 무료 720p 내보내기 확인은 웹 에디션 0.21.1을 사용했습니다. 거기서는 100%에서 25%로 8초 동안 느려지도록 설정한 클립이 미리보기와 내보낸 MOV에서 정상 속도로 재생됐습니다.\n\nCapCut, Shotcut, Kdenlive, FilmCraft의 시간은 이러한 기능 확인과는 별도로 측정했습니다. 다른 기능 관련 주장은 행에서 별도 확인을 설명하지 않는 한 링크된 문서를 출처로 합니다.\n\n개발 부문에서는 2025년 12월부터 2026년 11월까지 날짜가 있는 공개 릴리스가 있는 달을 셌습니다. Concat은 기록상 완전한 달이 세 개이고 FilmCraft는 한 개입니다.\n\nCapCut의 데스크톱 릴리스 날짜는 확인할 수 없었습니다. Kdenlive에는 코드 변경 차트가 없습니다. GitHub에서 읽은 공개 사본은 미러이기 때문입니다."
+    },
+    "cmp:capcut:row:captions.note": {
+      "h": "d6629a92457a",
+      "t": "CapCut은 자동 자막 기능을 안내하지만 일부 옵션에는 Pro가 필요하며 무료 요금제에서 자동 자막을 사용할 수 있는지는 확인하지 않았습니다. Concat은 기기에서 음성을 텍스트로 변환하고 자막을 수정할 수 있습니다. Shotcut은 음성 모델을 다운로드해 사용할 수 있습니다. Kdenlive에도 Python이 필요합니다. FilmCraft에서는 음성 인식 기능이 꺼져 있습니다."
+    },
+    "cmp:capcut:row:vertical.note": {
+      "h": "623341f0f064",
+      "t": "세로 프로젝트는 각 대안에서 열립니다. Concat은 프로젝트를 세로, 정사각형, 가로 사이에서 바꾸고 세로 영상을 내보냅니다."
+    },
+    "cmp:capcut:row:steady.note": {
+      "h": "48376cd79206",
+      "t": "FilmCraft의 흔들림 보정은 2차원으로만 보정합니다. Kdenlive에서 안정화 도구를 확인했지만 흔들림이 얼마나 줄었는지는 측정하지 않았습니다."
+    },
+    "cmp:capcut:row:noise.note": {
+      "h": "00b1488fad2d",
+      "t": "Concat은 Reduce noise로 음성을 정리하는 기능을 안내하지만 결과를 들어 볼 수는 없었습니다. Kdenlive에는 노이즈 제거 효과가 있습니다. FilmCraft의 DeNoise를 합성 음향에 적용하니 조용한 부분의 잡음이 줄었습니다. 실제 음성은 시험하지 않았습니다."
+    },
+    "cmp:capcut:row:cutout.note": {
+      "h": "10685e47af35",
+      "t": "Kdenlive에는 Python과 별도 다운로드가 필요합니다. Shotcut에서는 자동 오려내기 기능을 찾지 못했고, 해당 기능은 개발 예정입니다. FilmCraft에도 오려내기 기능이 없습니다."
+    },
+    "cmp:capcut:row:dissolves.note": {
+      "h": "103e2f3a1acd",
+      "t": "크로스페이드는 각 대안에서 열리고 내보내지며, 내보내기에서 장면이 섞입니다. CapCut은 이 효과를 디졸브로 설명합니다."
+    },
+    "cmp:capcut:row:watermark.note": {
+      "h": "1b5966b6c70f",
+      "t": "CapCut은 무료 4K 웹 내보내기에 워터마크가 있을 수 있다고 말합니다. Concat의 표준 내보내기와 6초 4K 클립, Kdenlive와 Shotcut의 데스크톱 내보내기, FilmCraft의 무료 720p 내보내기에서는 워터마크를 보지 못했습니다."
+    },
+    "cmp:capcut:row:templates.note": {
+      "h": "bceb87bc5e78",
+      "t": "CapCut은 휴대폰에서는 전체 갤러리를, 데스크톱에서는 공식 템플릿을 제공합니다. Concat은 빈 갤러리에서 시작합니다. 자신의 편집을 새 영상으로 재사용하면서도 제목과 디졸브는 계속 변경할 수 있습니다. Kdenlive는 재사용 가능한 제목을, Shotcut은 애니메이션 텍스트와 전환을, FilmCraft는 그래픽 템플릿을 제공합니다."
+    },
+    "cmp:capcut:row:phone.note": {
+      "h": "57bd40ce9a31",
+      "t": "Concat의 시스템 요구 사항에는 Android가 나와 있으며 iPhone 빌드는 0.2.12 이후 중단됐다고 안내합니다. Kdenlive, Shotcut, FilmCraft에서는 데스크톱 다운로드만 찾았습니다."
+    },
+    "cmp:capcut:row:keyframes.note": {
+      "h": "844f0c7989c1",
+      "t": "Concat은 장면이 재생되는 동안 사진 크롭을 바꾸기 위해 스케일과 수평 위치를 애니메이션화합니다."
+    },
+    "cmp:capcut:row:ramps.note": {
+      "h": "e8b5d4b673a2",
+      "t": "Concat의 Hero 속도 곡선은 내레이션을 줄이고 캡션을 함께 움직이는 반면, Montage 곡선은 클립을 줄이고 다음 클립 앞에 빈틈을 남길 수 있습니다. FilmCraft에서 클립을 점차 느리게 재생하도록 설정했을 때 정상 속도로 재생됐습니다."
+    },
+    "cmp:capcut:row:color.note": {
+      "h": "8dfaf41fe184",
+      "t": "Concat Adjust 패널에는 Lift, Gamma, Gain 휠이 있지만 스코프는 없습니다. CapCut은 휠을 문서화했고 스코프도 거기서 확인되지 않았습니다. Kdenlive에는 두 도구 모두 있습니다. Shotcut과 FilmCraft에는 스코프가 있고, 각 만든 쪽 문서에는 휠이 있습니다."
+    },
+    "cmp:capcut:row:tracking.note": {
+      "h": "e6e0e76ad4c3",
+      "t": "Concat의 Tracking은 글자 사이 간격을 조정합니다. 스티커, 제목 또는 마스크가 움직이는 피사체를 따라가게 하는 방법은 찾지 못했으므로 위치 키프레임을 사용하세요. FilmCraft에서는 마스크를 추적할 수 있지만 제목도 같은 경로를 따라가게 할 수 있는지는 확인하지 못했습니다."
+    },
+    "cmp:capcut:row:green.note": {
+      "h": "d1a7a4d7e549",
+      "t": "Concat 안내에는 그린 스크린 사용법이 나와 있습니다. 고르지 않은 파란 하늘에 색상 키를 적용했을 때 탑 주변에 잔상이 남았으며, 실제 그린 스크린은 시험하지 않았습니다. FilmCraft의 Ultra Key는 미리보기와 MOV 내보내기에서 그림 형태의 균일한 녹색 배경을 제거했습니다. 가장자리는 선명하게 유지됐고 부드러운 가장자리는 약간 색조가 남으며 좁아졌습니다. 머리카락과 고르지 않은 조명은 시험하지 않았습니다."
+    },
+    "cmp:capcut:row:tts.note": {
+      "h": "b60c41e04d46",
+      "t": "Kdenlive는 음성을 텍스트로 변환하지만, 설명서나 소스 코드에서는 그 반대 기능을 찾지 못했습니다."
+    },
+    "cmp:capcut:row:srt.note": {
+      "h": "b6dcfb8a3ce6",
+      "t": "CapCut은 데스크톱과 웹에서만 SRT 파일을 가져오고, FilmCraft는 캡션을 가져와 새 SRT 파일에 저장합니다. Concat은 SRT 파일을 가져와 리타임하고 내보내지만, 마지막 샷을 넘는 줄은 내보내기에서 검은 화면 위에 재생됩니다."
+    },
+    "cmp:capcut:row:exchange.note": {
+      "h": "8940106a78d7",
+      "t": "두 영상 도구의 제작자는 CapCut이 다른 편집기의 타임라인을 열거나 자체 타임라인을 내보낼 수 없다고 합니다. Concat은 저희 CapCut 프로젝트 열 개를 모두 열었지만 제목 두 개가 바뀌고 전환 하나가 사라졌습니다. Shotcut은 컷 목록을 내보내고 Kdenlive는 OpenTimelineIO를 열고 저장합니다. 저희 Premiere 타임라인 12개 중 Kdenlive나 FilmCraft를 거쳐 온전히 유지된 것은 하나도 없었습니다."
+    },
+    "cmp:capcut:fb[0].love": {
+      "h": "08c0783fff5e",
+      "t": "**모습과 무료로 얻는 것.** 한 사람은 자신이 써 본 어떤 영상 편집기보다 인터페이스가 좋다고 말합니다."
+    },
+    "cmp:capcut:fb[0].miss": {
+      "h": "24b453b9877e",
+      "t": "**컴퓨터에서 휴대폰 앱의 도구.** 한 사람은 데스크톱 앱에 그런 도구가 잔뜩 빠져 있다고 말합니다."
+    },
+    "cmp:capcut:fb[0].q[0].text": {
+      "h": "f0a39a9f37c4",
+      "t": "제 생각에 제가 써 본 영상 편집 소프트웨어 중 UI가 최고입니다"
+    },
+    "cmp:capcut:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[0].q[1].text": {
+      "h": "db5dbe4f8aa4",
+      "t": "지금까지는 CAPCUT 무료 버전으로 필요한 작업을 모두 할 수 있습니다."
+    },
+    "cmp:capcut:fb[0].q[1].source": {
+      "h": "6eaf113ba730",
+      "t": "Family Woodworking, 2024"
+    },
+    "cmp:capcut:fb[0].q[2].text": {
+      "h": "9dfb75f581eb",
+      "t": "CapCut 웹사이트는 별로고, 데스크톱 앱에는 모바일 앱에 있는 기능이 잔뜩 빠져 있습니다"
+    },
+    "cmp:capcut:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:capcut:fb[1].love": {
+      "h": "a0453c070f3f",
+      "t": "편집자 한 사람은 오래된 하드웨어에서 **Concat이 얼마나 가벼운지** 칭찬했습니다."
+    },
+    "cmp:capcut:fb[1].miss": {
+      "h": "533921031fb8",
+      "t": "같은 편집자는 소셜 영상용으로 **더 많은 애니메이션과 전환**을 원했습니다."
+    },
+    "cmp:capcut:fb[1].q[0].text": {
+      "h": "eca8f1422328",
+      "t": "아주 빠르고 가벼우며 오래된 하드웨어에서도 부드럽게 실행됩니다"
+    },
+    "cmp:capcut:fb[1].q[0].source": {
+      "h": "f911e414cf6b",
+      "t": "GitHub"
+    },
+    "cmp:capcut:fb[2].love": {
+      "h": "a18772e726d5",
+      "t": "사람들은 Kdenlive가 **성장할 여지**를 준다고 좋아합니다. 한 사람은 7년 동안 해마다 다큐 몇 편을 이걸로 만들었습니다."
+    },
+    "cmp:capcut:fb[2].miss": {
+      "h": "c2b6917d37e0",
+      "t": "일부 편집자는 효과를 넣으면 **충돌과 끊기는 재생**을 보고합니다. 한 사람은 마지막 충돌 이후 오래됐다고 말했습니다."
+    },
+    "cmp:capcut:fb[2].q[0].text": {
+      "h": "3743298fb2d2",
+      "t": "iMovie 같은 기본 편집기보다 훨씬 강력하면서 압도적인 학습 곡선은 없습니다"
+    },
+    "cmp:capcut:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[2].q[1].text": {
+      "h": "78e1d259aba5",
+      "t": "가장 기본적인 효과를 더하기만 해도 미리보기 창에서 스크럽할 때와 일반 재생 중에 슬라이드쇼가 됩니다."
+    },
+    "cmp:capcut:fb[2].q[1].source": {
+      "h": "1f1566a75043",
+      "t": "Hacker News, 2026, using Linux"
+    },
+    "cmp:capcut:fb[3].love": {
+      "h": "082c65c60cea",
+      "t": "일부 편집자는 **Shotcut이 오래된 노트북에서 잘 동작한다**고 보고합니다. 한 사람은 2014년 MacBook Pro를 썼습니다."
+    },
+    "cmp:capcut:fb[3].miss": {
+      "h": "0520ba070785",
+      "t": "사람들은 **더 순한 시작과 적은 충돌**을 원합니다. 리뷰어 한 사람은 튜토리얼 없이 Shotcut이 조금 복잡하다고 했고, 다른 한 사람은 잦은 멈춤을 보고했습니다."
+    },
+    "cmp:capcut:fb[3].q[0].text": {
+      "h": "b8489dee69fb",
+      "t": "제 2014 Macbook Pro에서 잘 동작했습니다"
+    },
+    "cmp:capcut:fb[3].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:capcut:fb[3].q[1].text": {
+      "h": "2db9ffb04aa8",
+      "t": "잦은 멈춤과 충돌!"
+    },
+    "cmp:capcut:fb[3].q[1].source": {
+      "h": "7d4eb243f324",
+      "t": "Linux app store, May 2026"
+    },
+    "cmp:capcut:fb[4].love": {
+      "h": "d9d86a00a138",
+      "t": "편집자 한 사람은 이걸로 영상을 편집해 **문제가 없었다**고 말합니다."
+    },
+    "cmp:capcut:fb[4].q[0].text": {
+      "h": "59e0fe01512f",
+      "t": "영상 편집에 filmcraft를 쓰고 있는데 문제가 없었습니다."
+    },
+    "cmp:capcut:fb[4].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[4].q[1].text": {
+      "h": "d68db876cfe1",
+      "t": "Filmcraft가 Photocraft만큼 발전하지 않아 Davinci Resolve Studio를 계속 쓰고 있습니다"
+    },
+    "cmp:capcut:fb[4].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:capcut:fb[4].q[2].text": {
+      "h": "f9af7c0eca67",
+      "t": "하지만 아무리 애써도, 익숙해 보이는 Relink 대화상자가 있어도 FilmCraft가 미디어를 다시 연결하게 만들 수 없었습니다."
+    },
+    "cmp:capcut:fb[4].q[2].source": {
+      "h": "256e33c60395",
+      "t": "ProVideo Coalition"
+    },
+    "cmp:capcut:trial.scope": {
+      "h": "074ed7b78c36",
+      "t": "작업 네 가지 중간 시간, CapCut, Shotcut, Kdenlive, FilmCraft 각각 세 라운드, Concat 다섯 라운드 · 2026년 12월 24일부터 26일"
+    },
+    "cmp:capcut:trial.summary": {
+      "h": "0a02d0a228d4",
+      "t": "**CapCut은 편집기 5개 중 샷 사이를 이동하고 완성 영상을 내보내는 데 가장 빨랐습니다.** 점프마다 10분의 1초가 훨씬 안 걸렸습니다. Kdenlive에서는 점프에 0.5초가 넘게 걸려 원하는 샷을 찾을 때 느낄 정도입니다.\n\nConcat은 프로젝트 열기가 가장 빨랐고, FilmCraft는 영상 가져오기가 가장 빨랐습니다. CapCut은 홈 화면에서 시작해 편집기를 만들어야 합니다. FilmCraft, Shotcut, Kdenlive는 빈 편집기가 열린 상태로 시작합니다. Concat은 홈 화면에서 시작해 프로젝트가 열릴 때 편집기를 만듭니다.\n\nKdenlive는 영상 가져오기가 가장 느렸으므로 프로젝트 시작 시 멈춤이 있을 수 있습니다."
+    },
+    "cmp:capcut:trial.method": {
+      "h": "af53889407d8",
+      "t": "2026년 12월 24일 · M4와 16 GB, macOS 26.6.2인 Mac mini에서 CapCut 10.0.0과 Shotcut 26.11.15를 테스트했습니다. AI 에이전트가 테스트를 설정하고 실행했습니다. 편집기 중 어느 것이 다음 클릭을 언제 받아들일지는 확인하지 않았습니다. 초당 25프레임 1080p 1분 클립 열 개를 생성해 사용했고 각각 자체 색상, 흰색 블록, 톤이 있었으며, 10분 WAV 사운드트랙도 더했습니다. 파일 11개, 총 661.68 MB. 각 앱에서 손으로 같은 편집을 만들었고 클립은 나란히 붙였으며 음악과 제목 하나를 넣었습니다. 첫 1분을 내보냈습니다. 라운드 세 개. CapCut이 라운드 1과 3에서 먼저 갔고 Shotcut이 라운드 2에서 먼저 갔습니다. 모든 작업 전에 프로젝트와 설정을 되돌리고 앱을 다시 시작했습니다. 앱 시작은 시간에 포함되지 않습니다. 각 시간은 클릭 사이 일시 정지 없이 앱 자체 대기를 합합니다. 열기에서는 최근 프로젝트 첫 클릭에서 시계가 시작됐습니다. 점프에서는 타임라인 클릭부터 미리 보기가 더 이상 변하지 않을 때까지 여덟 번 대기를 합합니다. 시계는 지켜본 영역에서 아무것도 더 이상 변하지 않을 때까지 돌아갔습니다. 내보내기에서는 완성된 파일 마지막 변경까지 돌아갔습니다. 두 미리 보기는 크기가 같았고 628 × 353 포인트, 전체 품질, 더 작은 대용 파일 없이 사용했습니다. CapCut은 로그인 없이 사용했습니다. 하드웨어 인코딩과 디코딩은 두 앱 모두 켜져 있었습니다. CapCut은 기본으로 켜져 있습니다. Shotcut에서는 둘 다 기본으로 꺼져 있어 켰습니다. 두 내보내기 모두 초당 25프레임 1080p H.264, 20 Mb/s 설정, 44.1 kHz 사운드였습니다. 오디오를 제외하고 비디오는 CapCut 내보내기 세 개 전체에서 평균 17.357에서 17.360 Mb/s, Shotcut 내보내기마다 19.001 Mb/s였습니다. 모든 파일의 길이, 그림, 사운드를 확인했지만 그림 품질은 비교하지 않았습니다. Shotcut 프로젝트 열기 더블 클릭에는 클릭 사이 60 ms가 포함됐습니다. 내보내기 설정을 미리 골랐는데, 이는 내보내기 패널을 미리 열어 Shotcut에 도움이 됐을 수 있습니다. CapCut에서는 내보내기 창 단축키로 시계가 시작됐고, Shotcut에서는 Export 탭 클릭으로 시작됐습니다. 제목은 각 앱 기본 스타일을 유지해 Shotcut에서 더 작고 낮습니다. Shotcut 프로젝트는 「Opening」 메시지가 사라지기 전에 나타났습니다. 메시지는 세 번의 시험 전체에서 4.53에서 5.03초를 더했습니다. CapCut에서는 가져온 썸네일의 플러스 기호가 55에서 67밀리초 동안 더 보였습니다. 두 변경을 모두 셈했습니다. 호버 플러스를 빼면 CapCut은 C가 됩니다. 가져오기에서는 파일 11개 목록이 멈출 때까지 파일 창을 측정했고, 첫 파일 클릭부터 선택될 때까지 측정했습니다. 파일 11개 모두 표시는 어느 앱에서도 측정하지 않았습니다. 두 가져오기 검사는 파일 행 11개만 지켜봅니다. CapCut에서는 첫 선택 후 한동안 창 모서리가 나중에 바뀌어, 이를 빼면 CapCut에 유리할 수 있습니다. 그 창 버튼 두 개, CapCut의 「Import」와 Shotcut의 「New Folder」는 목록이 나타난 뒤 조금 늦게 활성화됐습니다. 다음 단계에서 쓰지 않아 계산하지 않았습니다. Shotcut은 설정 중 비디오 프로젝트가 열린 채로 종료한 13번 모두 충돌했으므로, 두 앱 모두 시간 밖에서 종료 전에 프로젝트를 닫았습니다. 계산 라운드에서는 충돌이 없음을 감지했습니다. CapCut에서는 종료 중 충돌과 정상 종료를 Shotcut만큼 신뢰성 있게 구분할 수 없어 그곳에서 일부를 놓쳤을 수 있습니다. 가져오기 후 Shotcut 프로젝트는 손으로 저장해야 합니다. 이는 시간에 포함되지 않습니다. 내보내기 후 CapCut은 세로 버전으로 스스로 계속합니다. 이는 당사 파일이 완성된 뒤 시작되며 시간에 포함되지 않습니다. 내보내기 중 CapCut은 라운드 1, 2, 3에서 당사 단계 사이에 2.62초, 2.61초, 2.60초 백그라운드 작업을 했습니다. 그 시간은 점수 밖에 있습니다. 다른 작업이나 Shotcut에서는 측정하지 않았습니다. 전날 CapCut 10.0.0과 Shotcut 26.11.15를 실행했던 Mac mini에서 같은 프로젝트, 클립, 내보내기 설정으로 2026년 12월 25일 Kdenlive 26.12.0을 측정했습니다. 모든 작업을 세 번 수행했고 중간 시간이 기준입니다. 다른 앱처럼 작업당 0.1초가 무료이며 점프당 0.1초가 무료입니다. 가져오기에서는 Kdenlive 로딩 메모가 사라질 때까지 시계가 돌아갑니다. 클립은 최소 4.6초 전에 목록에 있었습니다. 그 메모와 여전히 움직이던 창 두 개가 없으면 가져오기는 4.0초, 내보내기는 8.6초가 걸리고 Kdenlive는 여전히 D를 받았을 것입니다. 사운드 웨이브도 세면 여전히 D를 받았을 것입니다. Kdenlive에서는 파일을 가져오려고 OK를 클릭했고 그 클릭이 포함됩니다. 파일 11개 모두 표시는 어떤 앱에서도 측정하지 않았습니다. Kdenlive는 계산 라운드에서 충돌하지 않았습니다. 무엇인가가 잠시 창을 가렸는지는 기록하지 않았습니다. 2026년 12월 26일 같은 Mac에서 같은 프로젝트, 클립, 내보내기 설정으로 세 라운드 FilmCraft 0.21.1 단독 Mac 앱을 측정했습니다. Get이 설치하는 웹판은 측정하지 않았습니다. FilmCraft를 데모 프로젝트 대신 빈 프로젝트로 시작하게 설정했고 기본값은 측정하지 않았습니다. FilmCraft 창은 1600 × 960 고정 크기이며 비디오 그림은 628 × 353 픽셀이었습니다. CapCut과 Shotcut에서는 1918 × 959 영역을 지켜 봤고 그림은 628 × 353이었습니다. Kdenlive 영역은 1920 × 960, 그림은 630 × 353이었습니다. Concat 창은 1400 × 900, 그림은 667 × 374였습니다. 이는 이 영역 중 가장 작았고, 더 작은 창이 앱을 더 빠르게 만드는지는 측정하지 않았습니다. FilmCraft 타임라인 썸네일은 열기에 측정된 0.27에서 0.29초 안에 클립별로 채워졌습니다. FilmCraft는 프로젝트가 열릴 때 사운드 웨이브를 표시하지 않았고, CapCut과 Shotcut은 표시했으며, Kdenlive는 나중에 그립니다. 기다리지 않았습니다. 프로젝트 열기를 Kdenlive 사운드 웨이브가 그려질 때까지 셌다면 최대 8.4초로 Kdenlive는 여전히 D를 받았을 것입니다. 2026년 12월 26일 같은 프로젝트와 클립으로 다섯 라운드 Concat 0.2.14를 측정했습니다. 처음 세 라운드 변동이 너무 커 두 라운드를 더 받았습니다. Concat의 첫 Open 라운드와 두 번째, 다섯 번째 Import 라운드를 제외했습니다. 거기서 타이머가 본 마지막 변경은 창 버튼이나 데스크톱 위젯에 있었으므로 그 시간들은 Concat이 끝난 때를 보여 주지 않습니다. 제외해도 등급은 바뀌지 않습니다. 가져오기, 점프, 내보내기만으로 점수 매기면 FilmCraft는 90.6, 기준선 90에 가까운 A, CapCut 85.7(B), Shotcut 42.8(D), Kdenlive 21.9(D), Concat 46.3(D)입니다."
+    },
+    "cmp:capcut:trial.pgn": {
+      "h": "766e661f29de",
+      "t": "CapCut은 홈 화면에서 프로젝트를 열고 그 시간에 편집기를 만듭니다. FilmCraft, Shotcut, Kdenlive는 이미 빈 편집기가 열려 있었습니다. Concat도 홈 화면에서 시작해 프로젝트가 열릴 때 편집기를 만듭니다. 열기 작업을 빼면 CapCut은 B를 받습니다. CapCut은 FilmCraft와 Concat이 합류하기 전에는 A였습니다. 점수가 각 작업에서 가장 빠른 앱과 각 앱을 비교하기 때문입니다. Shotcut의 열기 시간에는 프로젝트가 나타난 뒤에도 몇 초간 남아 있는 “Opening” 메시지가 포함됩니다. 그 메시지가 없으면 Shotcut은 23.9가 아니라 45.1을 받아 여전히 D입니다. 가져오기가 Concat의 등급을 결정합니다. “Imported 11 files” 알림은 클립이 나타난 뒤 약 5초간 남아 있었고, 그 대기 시간이 없으면 Concat은 C가 아니라 A를 받습니다. Scrub copies를 켜 두면(기본값) 가져오기에 더 오래 걸릴 수 있습니다. FilmCraft가 A에서 B로 떨어진 것은 전적으로 Concat이 5분의 1초 미만의 차이로 프로젝트를 더 빨리 열었기 때문입니다. Concat은 다른 편집기에서 본 영역보다 창이 더 작았습니다. 그 차이가 얼마나 도움이 됐는지는 알 수 없습니다. FilmCraft의 속도 등급은 Mac 앱에 적용됩니다. Get은 웹 에디션을 설치하므로 느낌이 다를 수 있습니다."
+    },
+    "cmp:capcut:trial.gn[CapCut]": {
+      "h": "8b8a41534929",
+      "t": "CapCut은 홈 화면에서 프로젝트를 열고 그 시간에 편집기를 만듭니다. FilmCraft, Shotcut, Kdenlive는 이미 빈 편집기가 열려 있었습니다. Concat도 홈 화면에서 시작해 프로젝트가 열릴 때 편집기를 만듭니다. 열기 작업이 없으면 CapCut은 B를 받았을 것입니다. FilmCraft와 Concat이 합류하기 전에는 CapCut이 A였는데, 점수가 각 작업에서 가장 빠른 앱과 각 앱을 비교하기 때문입니다."
+    },
+    "cmp:capcut:trial.gn[Shotcut]": {
+      "h": "523b18a73d2a",
+      "t": "Shotcut 열기 시간에는 프로젝트가 나타난 뒤에도 몇 초 동안 떠 있는 「Opening」 메시지가 포함됩니다. 그 메시지가 없으면 Shotcut은 23.9 대신 45.1점이 되지만 여전히 D입니다."
+    },
+    "cmp:capcut:trial.gn[FilmCraft]": {
+      "h": "f69831a95f7e",
+      "t": "FilmCraft의 속도 등급은 Mac 앱에 적용됩니다. Get은 웹 에디션을 설치하므로 느낌이 다를 수 있습니다. FilmCraft가 A에서 B로 떨어진 것은 전적으로 Concat이 5분의 1초 미만의 차이로 프로젝트를 더 빨리 열었기 때문입니다. Concat은 다른 편집기에서 본 영역보다 창이 더 작았습니다. 그 차이가 얼마나 도움이 됐는지는 알 수 없습니다."
+    },
+    "cmp:capcut:qa[0][0]": {
+      "h": "4fcf0d417f3d",
+      "t": "CapCut은 정말 무료인가요?"
+    },
+    "cmp:capcut:qa[0][1]": {
+      "h": "e5898efb8822",
+      "t": "**제한이 있는 무료 요금제가 있습니다.** 편집 중에는 Pro 효과를 사용해 볼 수 있지만, 내보낼 때는 효과를 제거하거나 업그레이드해야 합니다. 웹에서 무료로 4K 영상을 내보내면 워터마크가 표시될 수 있습니다."
+    },
+    "cmp:capcut:qa[0][2]": {
+      "h": "9870b2565a66",
+      "t": "CapCut Pro 안내"
+    },
+    "cmp:capcut:qa[1][0]": {
+      "h": "86169a3ecebd",
+      "t": "자막을 자동으로 만드는 대안은 무엇인가요?"
+    },
+    "cmp:capcut:qa[1][1]": {
+      "h": "159cd6432f5d",
+      "t": "**Concat과 Shotcut에서 가능합니다.** 음성 모델을 다운로드해야 합니다. 저희는 Concat에서만 사용해 봤습니다. Kdenlive에도 Python이 필요합니다.\n\nConcat에서는 타임라인에 문구를 배치하기 전에 자막 스타일을 선택할 수 있습니다. FilmCraft에서는 자막 파일을 가져오거나 자막을 직접 입력해야 합니다."
+    },
+    "cmp:capcut:qa[1][2]": {
+      "h": "d9aa5f00e4d7",
+      "t": "Concat의 자동 자막 안내"
+    },
+    "cmp:capcut:qa[2][0]": {
+      "h": "da23933a8ddc",
+      "t": "CapCut 프로젝트를 다른 편집기에서 열 수 있나요?"
+    },
+    "cmp:capcut:qa[2][1]": {
+      "h": "748c001bf254",
+      "t": "**Concat에서만 가능합니다.** 저희 프로젝트 열 개 중 일곱 개가 모든 확인을 통과했습니다. Open project를 선택하고 프로젝트 폴더 자체를 선택하세요.\n\n효과, 필터, 전환, 스티커, 키프레임, 마스크는 빠지고, 편집 가능한 타임라인을 되돌려 보내는 방법은 찾지 못했습니다."
+    },
+    "cmp:capcut:qa[2][2]": {
+      "h": "ca3f34db12d3",
+      "t": "Concat에서 가져오지 않는 항목"
+    },
+    "cmp:capcut:qa[3][0]": {
+      "h": "e9e76d0ed49e",
+      "t": "iPhone에서 쓸 수 있는 오픈 소스 CapCut이 있나요?"
+    },
+    "cmp:capcut:qa[3][1]": {
+      "h": "4fabaf0ed265",
+      "t": "**이 네 가지 중에는 없습니다.** Concat은 Android를 계속 지원하지만, 현재 이 앱들 중 iPhone용으로 다운로드할 수 있는 앱은 찾지 못했습니다.\n\nOpenReel에는 iPhone 앱이 표시되어 있지만, 휴대폰 앱의 코드가 공개되어 있는지는 확인하지 못했습니다. 사용해 보지도 않았습니다."
+    },
+    "cmp:capcut:qa[3][2]": {
+      "h": "4b5379839953",
+      "t": "iPhone용 OpenReel"
+    },
+    "cmp:capcut:qa[4][0]": {
+      "h": "6b6cffccbf8d",
+      "t": "CapCut 음악을 다른 곳에 올릴 영상에 사용할 수 있나요?"
+    },
+    "cmp:capcut:qa[4][1]": {
+      "h": "a1718799df4f",
+      "t": "**TikTok 밖의 상업용 비디오에 자유롭게는 안 됩니다.** CapCut의 미국 약관은 Standard Sounds를 개인용, 비상업용으로 제한합니다.\n\nCommercial Sounds 라이선스는 CapCut, TikTok, TikTok for Business를 다룹니다. YouTube를 포함해 다른 플랫폼은 별도 허가가 필요합니다."
+    },
+    "cmp:capcut:qa[4][2]": {
+      "h": "cd45bdd17c1f",
+      "t": "음악 및 기타 자료에 대한 CapCut 라이선스"
+    },
+    "gr:alternatives/capcut:CapCut:Compatibility.s": {
+      "h": "a1031b091935",
+      "t": "내보낸 영상과 자막 편집이 파일이 CapCut으로 돌아갔을 때 얼마나 유지되는지는 확인하지 못했습니다."
+    },
+    "gr:alternatives/capcut:CapCut:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "alt:capcut:orig.rev.good[2]": {
+      "h": "300120a24b03",
+      "t": "**내보내기가 빠르게 끝납니다.** CapCut은 Mac에서 1분짜리 영상을 5초 미만에 내보내 다른 편집기 4개보다 빨랐습니다."
+    },
+    "alt:capcut:app:filmcraft.rev.good[1]": {
+      "h": "28c1451b9a06",
+      "t": "**자막을 계속 편집할 수 있습니다.** 가져온 자막을 수정한 뒤 프로젝트를 다시 열어도 계속 편집할 수 있었습니다. 자막을 영상에 입히거나 별도의 자막 파일로 저장할 수 있습니다."
+    },
+    "cmp:capcut:fb[4].miss": {
+      "h": "a05ef1eaf7cc",
+      "t": "ProVideo Coalition 리뷰어는 **누락된 영상을 다시 연결하지 못했습니다**."
+    },
+    "cmp:capcut:trial.gn[Concat]": {
+      "h": "3f34f777681d",
+      "t": "가져오기가 Concat의 등급을 결정합니다. “Imported 11 files” 알림은 클립이 나타난 뒤 약 5초간 남아 있었고, 그 대기 시간이 없으면 Concat은 C가 아니라 A를 받습니다. Scrub copies를 켜 두면(기본값) 가져오기에 더 오래 걸릴 수 있습니다. FilmCraft가 A에서 B로 떨어진 것은 전적으로 Concat이 5분의 1초 미만의 차이로 프로젝트를 더 빨리 열었기 때문입니다. Concat은 다른 편집기에서 본 영역보다 창이 더 작았습니다. 그 차이가 얼마나 도움이 됐는지는 알 수 없습니다."
+    },
+    "cmp:capcut:speed[concat:CapCut]": {
+      "h": "f4769f50eb5e",
+      "t": "이 평가는 CapCut 비교에서 나온 것입니다. CapCut은 홈 화면에서 프로젝트를 열고 그 시간 동안 에디터를 구축합니다. FilmCraft, Shotcut, Kdenlive는 이미 빈 에디터가 열려 있었습니다. Concat도 홈 화면에서 시작하며 프로젝트가 열릴 때 에디터를 구축합니다. 열기 작업이 없었다면 CapCut은 B를 받았을 것입니다. FilmCraft와 Concat이 합류하기 전에는 CapCut이 A를 받았는데, 점수는 각 작업에서 가장 빠른 앱과 각 앱을 비교하기 때문입니다."
+    },
+    "cmp:capcut:speed[concat:Concat]": {
+      "h": "5c4e45d54d5e",
+      "t": "이 글자는 CapCut 비교에서 가져왔습니다. 가져오기가 Concat의 등급을 결정합니다. “Imported 11 files” 알림은 클립이 나타난 뒤 약 5초간 남아 있었고, 그 대기 시간이 없으면 Concat은 C가 아니라 A를 받습니다. Scrub copies를 켜 두면(기본값) 가져오기에 더 오래 걸릴 수 있습니다. FilmCraft가 A에서 B로 떨어진 것은 전적으로 Concat이 5분의 1초 미만의 차이로 프로젝트를 더 빨리 열었기 때문입니다. Concat은 다른 편집기에서 본 영역보다 창이 더 작았습니다. 그 차이가 얼마나 도움이 됐는지는 알 수 없습니다."
+    },
+    "cmp:capcut:trial.dn[Concat]": {
+      "h": "50a4a39b10b4",
+      "t": "저희가 제작사 소스에서 빌드한 Concat 0.2.14 시간을 쟀습니다. 클립 11개 모두 0.75초 이내에 나열됐고, 그 뒤 “Imported 11 files” 메시지가 사라졌습니다(Shotcut의 “Opening” 메시지와 Kdenlive의 로딩 안내도 함께 셌습니다). 기본값으로 켜져 있는 Scrub 사본을 껐습니다. Concat은 미리보기를 절반 품질로 엽니다. 열기, 가져오기, 내보내기에는 그 상태로 뒀고, 점프에서는 Full로 바꿨습니다(절반 품질에서도 미리보기 영역에 표시되는 것보다 많은 픽셀을 그립니다). 내보내기 속도를 35 Mbit/s로 설정했는데, 20으로는 모든 앱에 설정한 범위보다 낮은 파일이 나왔기 때문입니다. Concat은 48 kHz로 소리를 내보내고 이를 바꿀 설정이 없습니다."
+    }
+  }
+}

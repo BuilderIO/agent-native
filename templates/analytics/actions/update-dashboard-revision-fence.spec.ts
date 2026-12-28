@@ -1,3 +1,4 @@
+import { runWithRequestContext } from "@agent-native/core/server/request-context";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -94,7 +95,17 @@ vi.mock("../server/lib/dashboards-store", () => ({
       id: string,
       _ctx: unknown,
       mutate: (existing: any) => Promise<{ body: Record<string, unknown> }>,
+      _maxAttempts?: number,
+      guard: { expectedUpdatedAt?: string } = {},
     ) => {
+      if (guard.expectedUpdatedAt !== undefined) {
+        const existing = await read();
+        if (!existing || existing.updatedAt !== guard.expectedUpdatedAt) {
+          throw new mocks.DashboardConflictError(id);
+        }
+        const { body } = await mutate(existing);
+        return write(id, body, existing.updatedAt);
+      }
       for (let attempt = 0; attempt < 3; attempt++) {
         const existing = (await read())!;
         const { body } = await mutate(existing);
@@ -144,6 +155,10 @@ const dashboard = (...panels: Record<string, unknown>[]) => ({
   name: "Growth",
   panels,
 });
+const stored = () => {
+  if (!row) throw new Error("no dashboard is stored");
+  return row;
+};
 const panelIds = () =>
   (row!.config.panels as Array<{ id: string }>).map(({ id }) => id);
 
@@ -267,32 +282,102 @@ describe("update-dashboard saves that outlive their read", () => {
   });
 
   describe("ops", () => {
-    it("re-reads and reapplies the edit when another writer lands during verification", async () => {
-      save(dashboard(panel("a")));
-      mocks.resolvePanel.mockImplementationOnce(async () => {
-        save(concurrent());
-        return result(ROWS);
-      });
+    const retitleFirst = [
+      {
+        op: "set" as const,
+        path: "/panels/0/sql",
+        value: "SELECT week, app, n FROM t2",
+      },
+    ];
 
-      const saved: any = await updateDashboard.run(
-        {
-          dashboardId: "growth",
-          ops: [
+    it.each(["tool", "cli", "automation", "http", "frontend"] as const)(
+      "rejects unfenced %s pointer ops and points it at mutate-dashboard",
+      async (caller) => {
+        save(dashboard(panel("a")));
+        const before = structuredClone(row);
+
+        await expect(
+          updateDashboard.run(
+            { dashboardId: "growth", ops: retitleFirst },
+            { caller },
+          ),
+        ).rejects.toMatchObject({
+          errorCode: "expected_updated_at_required",
+          statusCode: 400,
+          message: expect.stringContaining("mutate-dashboard"),
+        });
+
+        expect(row).toEqual(before);
+      },
+    );
+
+    it.each(["tool", "cli", "automation", "http", "frontend"] as const)(
+      "does not reapply fenced %s pointer ops over a dashboard that changed",
+      async (caller) => {
+        save(dashboard(panel("a")));
+        const stale = stored().updatedAt;
+        save(dashboard(panel("inserted-elsewhere"), panel("a")));
+        const concurrentVersion = structuredClone(stored().config);
+
+        await expect(
+          updateDashboard.run(
             {
-              op: "set",
-              path: "/panels/0/sql",
-              value: "SELECT week, app, n FROM t2",
+              dashboardId: "growth",
+              ops: retitleFirst,
+              expectedUpdatedAt: stale,
             },
-          ],
-        },
-        agent,
-      );
+            { caller },
+          ),
+        ).rejects.toBeInstanceOf(mocks.DashboardConflictError);
 
-      expect(saved.verified).toBe(true);
-      expect(panelIds()).toEqual(["a", "added-elsewhere"]);
-      expect((row!.config.panels as Array<{ sql: string }>)[0].sql).toBe(
-        "SELECT week, app, n FROM t2",
-      );
+        expect(stored().config).toEqual(concurrentVersion);
+      },
+    );
+
+    it.each(["tool", "cli", "automation", "http", "frontend"] as const)(
+      "applies fenced %s pointer ops to the version they were read from",
+      async (caller) => {
+        save(dashboard(panel("a")));
+
+        const saved = await updateDashboard.run(
+          {
+            dashboardId: "growth",
+            ops: retitleFirst,
+            expectedUpdatedAt: stored().updatedAt,
+          },
+          { caller },
+        );
+
+        expect(saved).toMatchObject({
+          saved: true,
+          ...(["http", "frontend"].includes(caller) ? {} : { verified: true }),
+        });
+        expect((stored().config.panels as Array<{ sql: string }>)[0].sql).toBe(
+          "SELECT week, app, n FROM t2",
+        );
+      },
+    );
+
+    it("requires a revision even when an app-page request carries the frontend header", async () => {
+      save(dashboard(panel("a")));
+      const before = structuredClone(row);
+      await expect(
+        runWithRequestContext(
+          { appPageRequest: true, provenUiRequest: false },
+          () =>
+            updateDashboard.run(
+              { dashboardId: "growth", ops: retitleFirst },
+              {
+                caller: "frontend",
+                requestHeaders: new Headers({ "x-agent-native-frontend": "1" }),
+              },
+            ),
+        ),
+      ).rejects.toMatchObject({
+        errorCode: "expected_updated_at_required",
+        statusCode: 400,
+      });
+      expect(row).toEqual(before);
     });
   });
 

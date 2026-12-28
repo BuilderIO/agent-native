@@ -1,0 +1,872 @@
+{
+  "units": {
+    "rev:lightcraft:title": {
+      "h": "f6f6a28fad85",
+      "t": "LightCraft 评测：2027 年它能取代 Lightroom 吗？"
+    },
+    "rev:lightcraft:edition": {
+      "h": "28a5b0b0c715",
+      "t": "2026年12月评测 · Alpha"
+    },
+    "rev:lightcraft:intro": {
+      "h": "c7115694f7b2",
+      "t": "把一组照片从 Lightroom 迁出，不只是打开 RAW 文件。你还需要为客户保留**一致的色彩和原尺寸导出**。"
+    },
+    "rev:lightcraft:choice": {
+      "h": "6ee90657584b",
+      "t": "一款免费开源的 Adobe Lightroom 替代品"
+    },
+    "rev:lightcraft:reason": {
+      "h": "c6c20c43c0d7",
+      "t": "LightCraft 的使用方式与 Lightroom 很相似，照片保存在您自己的电脑上，而且完全免费。LightCraft 会估算许多相机拍摄的 RAW 照片色彩，因此照片效果可能与 Lightroom 不同。"
+    },
+    "rev:lightcraft:headline": {
+      "h": "254fb6981b14",
+      "t": "LightCraft 用起来和 Lightroom 相比怎么样？"
+    },
+    "rev:lightcraft:body": {
+      "h": "65e0fa09f81b",
+      "t": "在两个应用中，**胶片条都在照片下方，滑块都在右侧**。这款 Mac 应用仍处于 alpha 阶段，也没有云备份。"
+    },
+    "rev:lightcraft:result": {
+      "h": "62ba512381bd",
+      "t": "重启后，星级评定仍可能保留在导出的 JPEG 中（我们的保留了）。"
+    },
+    "rev:lightcraft:snag": {
+      "h": "8d114d55e9bf",
+      "t": "“挑选”（Pick）标记可能不会带入导出的 JPEG（我们的没有），因此发送精选集时请用星级。"
+    },
+    "rev:lightcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:lightcraft:tradeoff": {
+      "h": "2df9cd9e78b9",
+      "t": "**如果您需要在手机上编辑照片、同步云端或创建共享网页相册，请选择 Lightroom。**LightCraft 会将一次拍摄的照片保存在一台电脑上，因此您需要自行寻找分享方式。"
+    },
+    "rev:lightcraft:takeaway": {
+      "h": "03497e78f217",
+      "t": "**如果你能接受 alpha 阶段的限制和不同的 RAW 颜色，这款独立应用适合单台电脑编辑。** 我们已暂停 Get，因为这里提供的网页版在大 RAW 文件导出时崩溃。\n\n如果你在手机上编辑、分享网页相册，或需要多年前的成品编辑保持原样，就保留 Lightroom。"
+    },
+    "rev:lightcraft:feedback": {
+      "h": "463db13fb849",
+      "t": "一位用户觉得 LightCraft 的布局和 Lightroom 非常接近。另一位没能把照片调出满意的效果，还有一位对蒙版功能感到失望。"
+    },
+    "rev:lightcraft:desc": {
+      "h": "187905c3ab23",
+      "t": "LightCraft 的布局让人感觉很熟悉，和 Lightroom 类似。我们测试的网页版在导出大型 RAW 文件时崩溃了，因此目前已暂停 Get。"
+    },
+    "rev:lightcraft:v.intro": {
+      "h": "c7115694f7b2",
+      "t": "把一组照片从 Lightroom 迁出，不只是打开 RAW 文件。你还需要为客户保留**一致的色彩和原尺寸导出**。"
+    },
+    "rev:lightcraft:v.good[0]": {
+      "h": "ef3a42ccd28d",
+      "t": "**比较对焦效果时，无需丢失当前位置。** 在 Mac 上，放大一张照片时另一张也会同步放大，您还可以在同一视图中给选中的照片评分。"
+    },
+    "rev:lightcraft:v.good[1]": {
+      "h": "be4bb8375ee8",
+      "t": "**桌面应用支持 Lightroom 预设。** 需要单独 Adobe 颜色配置文件的预设可能看起来不同，或没有任何可见效果。"
+    },
+    "rev:lightcraft:v.good[2]": {
+      "h": "0eef2fcc1151",
+      "t": "**原始照片会保留在原处。**桌面应用会在您的电脑上单独保存编辑内容。"
+    },
+    "rev:lightcraft:v.bad[0]": {
+      "h": "f4f75632b461",
+      "t": "由于**导出大型 RAW 文件时应用会崩溃**，且没有任何提示，我们已暂停提供 Get。我们的编辑内容没有丢失，小批量导出也能正常进行。"
+    },
+    "rev:lightcraft:v.bad[1]": {
+      "h": "f92bfc77cfd8",
+      "t": "**RAW 颜色可能与 Lightroom 不一致。** LightCraft 对许多相机是根据内嵌 JPEG 估算颜色的，所以把滑块调到一致也可能得到不同的图片。"
+    },
+    "rev:lightcraft:v.bad[2]": {
+      "h": "a4ea315b07ea",
+      "t": "**自动蒙版可能溢出到背景，或漏掉主体。** Sky 和 Subject 没有用 AI 模型，只遵循简单规则（我们的测试把山体拉进了天空蒙版，还在中间选了一片柔和区域作为主体）。"
+    },
+    "rev:lightcraft:v.bad[3]": {
+      "h": "a2e26dd2b2e5",
+      "t": "**没有云图库，也没有手机应用。** 照片只存放在一台电脑上，没有在线备份，也不能共享网页相册。"
+    },
+    "rev:lightcraft:win.alt": {
+      "h": "413757304d04",
+      "t": "Mac 版 LightCraft 中一片日出时分、笼罩在薄雾中的紫色荒原，下方有缩略图，右侧是光线和颜色滑块"
+    },
+    "rev:lightcraft:slides[0].alt": {
+      "h": "413757304d04",
+      "t": "Mac 版 LightCraft 中，日出时分雾蒙蒙的紫色荒原，下方是缩略图，右侧是亮度和色彩滑块"
+    },
+    "rev:lightcraft:slides[1].alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft 中昏暗的水果与葡萄酒静物照片。一个明亮的椭圆从玻璃杯和切开的苹果移动到葡萄，然后再移回来。"
+    },
+    "rev:lightcraft:slides[2].alt": {
+      "h": "74cc23636793",
+      "t": "LightCraft 中并排的两张荒原日出照片，每张下方都有星级评分"
+    },
+    "rev:lightcraft:slides[3].alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft 中海边的白色灯塔、木房子和一棵被风吹弯的树。一个渐变从照片上方向下移动，从天空到栅栏逐渐变暗，然后再向上移动。"
+    },
+    "rev:lightcraft:slides[3].clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft 中海边的白色灯塔、木房子和一棵被风吹弯的树。一个渐变从照片上方向下移动，从天空到栅栏逐渐变暗，然后再向上移动。"
+    },
+    "rev:lightcraft:clip.alt": {
+      "h": "4b54470b166b",
+      "t": "LightCraft 的照片网格中有金鱼草、马特洪峰和海岸灯塔。马特洪峰照片放大显示在下方一排小图上方，随后返回网格视图。"
+    },
+    "rev:lightcraft:perf": {
+      "h": "31f6622c87a1",
+      "t": "**导出成片整套照片最快的是 Lightroom Classic，darktable 紧随其后。** RawTherapee 明显更慢，LightCraft 即便有其厂商发布版没有的崩溃修复，也可能需要数分钟。\n\n对于打开新文件夹，darktable 和 RawTherapee 感觉几乎瞬间完成，darktable 提亮一批照片最快。"
+    },
+    "rev:lightcraft:method[0][0]": {
+      "h": "dab94760f424",
+      "t": "我们使用了网页版和 Mac 应用，版本分别为 0.22.0 和 0.23.0。功能方面的评分针对桌面应用，因为我们只在网页版检查了部分功能。桌面版的目录支持来自文档说明。在 Mac 上，LightCraft 0.23.0 将一个合成的 XMP 预设应用到了 PNG 上。曝光提高到 +0.50，对比度提高到 +25。重置后恢复了原始设置。我们没有尝试 .lrtemplate 文件。预设配置文件方面的限制适用于 0.23.0。"
+    },
+    "rev:lightcraft:method[1][0]": {
+      "h": "0e307fce8693",
+      "t": "对于 LightCraft 0.23.0，开发者确认其支持 Adobe 列表中 1,446 款相机型号里的 557 款。"
+    },
+    "rev:lightcraft:method[2][0]": {
+      "h": "51d7f8fb1e13",
+      "t": "我们检查了0.23.0网页版里的目录导入和 RAW 导出。五张最高42兆像素的单独 RAW 照片都以全尺寸导出，而四张45到60兆像素的照片（来自 Nikon D850、Canon EOS R5、Fujifilm GFX 50R 和 Sony a7R IV）全部无提示崩溃。最高30兆像素的12张和20张照片组成的批次导出了，一批14张小照片两次都成功。带42兆像素照片的批次在8次中有6次崩溃。在20张大 RAW 照片的另一批测试中，五次尝试都没有生成文件（一次在 macOS 27.2 的 M4 Mac mini 可见窗口里跑，四次隐藏运行）。"
+    },
+    "rev:lightcraft:method[3][0]": {
+      "h": "ee21f6f4bf0b",
+      "t": "在 Mac 版 LightCraft 0.23.0 中，我们的 Canon RAW 照片可以打开。我们分别在 Lightroom 10.1 和 Mac 版 LightCraft 0.23.0 中对比照片并调暗天空。我们在两个应用中分别添加了渐变，因此两张图覆盖的区域略有不同。我们在 Lightroom 和 Mac 版 LightCraft 0.22.0 中检查了评分和标记。我们还试用了 LightCraft 网页版中的 Sky 和 Subject 功能。在网页版中，我们在湖景照片的天空上绘制渐变，并将 Exposure 设为 +2.34。在一张北极光 JPEG 照片上，我们将 Noise Reduction 设为 58。"
+    },
+    "rev:lightcraft:method[4][0]": {
+      "h": "5c54986fb86f",
+      "t": "对于星级评分，我们从 Mac 版 LightCraft 0.22.0 导出了一张 JPEG，并将 Metadata 设为 All。五颗星记录在其 EXIF 和 XMP 中。我们在这两种格式中都找不到 Pick 标记，也没有在 Lightroom 中打开这张 JPEG。 "
+    },
+    "rev:lightcraft:method[4][1]": {
+      "h": "6a91b2367555",
+      "t": "我们如何检查 JPEG"
+    },
+    "rev:lightcraft:cred[0].text": {
+      "h": "c85389da36bd",
+      "t": "对比图显示的是 Mac 版 LightCraft 应用。"
+    },
+    "rev:lightcraft:compat.heading": {
+      "h": "cdad062b6eab",
+      "t": "你的 RAW 照片在 LightCraft 中看起来会合适吗？"
+    },
+    "rev:lightcraft:compat.body": {
+      "h": "38ce5df6a32a",
+      "t": "**同样的滑块设置，让我们的 Canon RAW 照片看起来与 Lightroom 不同。** 想要客户颜色保持一致，可能需要重新编辑。\n\n有些 Nikon、Olympus 和 OM System 文件只能以嵌入 JPEG 预览打开，因此无法编辑完整的 RAW。"
+    },
+    "rev:lightcraft:compat.evidence": {
+      "h": "cf68d6ec810e",
+      "t": "支持的相机和 RAW 限制"
+    },
+    "rev:lightcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你提供的内容"
+    },
+    "rev:lightcraft:compat.table.takeaway": {
+      "h": "78c307cc3a3a",
+      "t": "下面的导出结果适用于这里提供的网页版，其中 **45 到 60 兆像素文件和 42 兆像素批次都崩溃了**。"
+    },
+    "rev:lightcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:lightcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期效果"
+    },
+    "rev:lightcraft:compat.table.row[0].c[0]": {
+      "h": "b4e0d6264cd6",
+      "t": "最大支持 42 MP 全尺寸导出"
+    },
+    "rev:lightcraft:compat.table.row[0].c[1]": {
+      "h": "787f34ef27d0",
+      "t": "最高42兆像素的单张 RAW 照片以全尺寸导出。**45到60兆像素的照片会无警告让应用崩溃**，不留下任何导出文件。"
+    },
+    "rev:lightcraft:compat.table.row[1].c[0]": {
+      "h": "ee28f82fe6a1",
+      "t": "包含 42 MP 照片的批次中，8 批有 6 批崩溃"
+    },
+    "rev:lightcraft:compat.table.row[1].c[1]": {
+      "h": "5c01d286fc9a",
+      "t": "较小的 RAW 批次（最高 30 兆像素）导出正常。**包含 42 兆像素或更大照片的批次会反复崩溃，一个文件都生不出来。**"
+    },
+    "rev:lightcraft:compat.table.row[2].c[0]": {
+      "h": "27df9d5775f1",
+      "t": "在 Mac 上应用了 XMP 预设"
+    },
+    "rev:lightcraft:compat.table.row[2].c[1]": {
+      "h": "1bb58279868e",
+      "t": "Mac 应用让照片变亮，并按照预设提高了对比度。网页版的预设选择器无法打开。LightCraft 无法读取 Adobe 的独立色彩配置文件文件，因此依赖这类文件的预设可能看起来不同，或者没有可见效果。"
+    },
+    "rev:lightcraft:story:compare-shots.heading": {
+      "h": "70a720a71b30",
+      "t": "我能比较相似照片之间的对焦吗？"
+    },
+    "rev:lightcraft:story:compare-shots.b[0].t[0]": {
+      "h": "ce2607e0c16a",
+      "t": "**在 LightCraft for Mac 里，两张照片会同步缩放**，Lightroom 里也是这样。你可以把同一细节并排比较，看哪一张更清晰。"
+    },
+    "rev:lightcraft:story:compare-shots.b[1].t[0]": {
+      "h": "11a978071d77",
+      "t": "LightCraft 能把相似照片分组，并找出模糊照片，但检测不出合影里闭着的眼睛。"
+    },
+    "rev:lightcraft:story:compare-shots.b[2].t[0]": {
+      "h": "d60a14f3101f",
+      "t": "**星标比旗标保留得更好。** 将元数据显示为“全部”时，导出的 JPEG 保留了全部 5 颗星，但丢失了精选旗标。"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[0]": {
+      "h": "4e5b46eb5a68",
+      "t": "标记一张照片可能会让两张都处于选中状态，所以导出前只选中你最喜欢的那一张。可选的 "
+    },
+    "rev:lightcraft:story:compare-shots.b[4].img[0].alt": {
+      "h": "5e2a3361dd84",
+      "t": "LightCraft 中并排显示的两张石南荒地日出照片，每张下方都有星级评分"
+    },
+    "rev:lightcraft:story:compare-shots.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:compare-shots.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:compare-shots.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.heading": {
+      "h": "d74ac2afb0f2",
+      "t": "可以在 LightCraft 中只修整照片的一部分吗？"
+    },
+    "rev:lightcraft:story:darken-the-sky.body": {
+      "h": "3a29d6beb192",
+      "t": "**你可以把天空调暗，而不让地面变暗。**红色覆盖层显示渐变淡出的位置，视频则展示了线性渐变如何加深海岸线的天空。\n\n天空和主体都遵循简单规则，不用 AI 模型，所以天空蒙版可能会溢到附近的山丘或建筑上（我们的就包含了部分山地）。\n\nLightroom 可以选中某个人的头发或皮肤。在 LightCraft 里，你得手动刷过这些区域，拍一整套照片下来要花不少时间。"
+    },
+    "rev:lightcraft:story:darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "t": "LightCraft 中的荒原照片，天空部分覆盖着红色蒙版，旁边显示蒙版工具面板"
+    },
+    "rev:lightcraft:story:darken-the-sky.img[1].alt": {
+      "h": "c90402500d4a",
+      "t": "Lightroom 中的荒原照片，天空部分覆盖着红色蒙版，旁边显示蒙版列表"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency, NASA, and J. Hester (Arizona State University)"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:lightcraft:story:darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:qa[0][0]": {
+      "h": "260144337a30",
+      "t": "开发者可以自动化导出照片吗？"
+    },
+    "rev:lightcraft:qa[0][1]": {
+      "h": "af62d87945e1",
+      "t": "**AI 助手可以通过 LightCraft 独立命令行应用中的 MCP 服务器处理并导出照片。**我们检查了代码，但没有运行服务器。"
+    },
+    "rev:lightcraft:qa[0][2]": {
+      "h": "9554575bfbf8",
+      "t": "MCP 服务器代码"
+    },
+    "rev:lightcraft:qa[1][0]": {
+      "h": "273396ee0d19",
+      "t": "LightCraft 真的免费吗？"
+    },
+    "rev:lightcraft:qa[1][1]": {
+      "h": "fc8d173b9dd9",
+      "t": "LightCraft 是开源软件，**无需订阅**。开发者提供可选套餐，用于制作 AI 图片和视频。"
+    },
+    "rev:lightcraft:qa[1][2]": {
+      "h": "88cc977aa506",
+      "t": "开发者收费的项目"
+    },
+    "rev:lightcraft:qa[2][0]": {
+      "h": "0da90bfa2112",
+      "t": "我可以将 Lightroom Classic 图库迁移到 LightCraft 吗？"
+    },
+    "rev:lightcraft:qa[2][1]": {
+      "h": "afc840f3ec3b",
+      "t": "**编辑效果可能有所不同**，智能收藏集会变成普通相册。桌面应用会读取您的目录而不对其进行更改，并导入评分、标记、关键词、收藏集和受支持的编辑内容。\n\n网页版没有导入目录的命令。"
+    },
+    "rev:lightcraft:qa[2][2]": {
+      "h": "3b2e358c1e54",
+      "t": "LightCraft 会从 Lightroom 导入哪些内容"
+    },
+    "rev:lightcraft:qa[3][0]": {
+      "h": "0589bb2990c8",
+      "t": "我的 Lightroom 预设能在 LightCraft 中使用吗？"
+    },
+    "rev:lightcraft:qa[3][1]": {
+      "h": "1fd20665fe0b",
+      "t": "**需要单独配置文件的预设可能不会产生明显效果。**桌面应用会读取 Lightroom 预设，并用自己的 Adobe Color 版本替代。\n\n在网页版中，点击 Import Profiles & Presets 后没有打开文件选择器。"
+    },
+    "rev:lightcraft:qa[3][2]": {
+      "h": "381faac36c0f",
+      "t": "关于预设的报告"
+    },
+    "rev:lightcraft:qa[4][0]": {
+      "h": "d52052b50dd4",
+      "t": "LightCraft 能替代 Pixelmator Pro 吗？"
+    },
+    "rev:lightcraft:qa[4][1]": {
+      "h": "a50e6099e421",
+      "t": "仅适用于照片整理和处理。**如果您要制作海报、拼贴或抠图，请继续使用 Pixelmator Pro**，因为 LightCraft 不支持图层和可编辑文本，而且会将 Photoshop 文件作为平面图片打开。"
+    },
+    "rev:lightcraft:qa[4][2]": {
+      "h": "ef16e4557728",
+      "t": "LightCraft 与 Pixelmator Pro 并列显示"
+    },
+    "rev:lightcraft:qa[5][0]": {
+      "h": "0c15338f88e1",
+      "t": "什么时候需要使用 Mac 版 LightCraft？"
+    },
+    "rev:lightcraft:qa[5][1]": {
+      "h": "ecbb3e7bbfdd",
+      "t": "**请使用 Mac 应用导入 Lightroom 目录。** 网页版应用无法导入目录，也无法选择预设文件，而且大型 RAW 文件导出时多次崩溃。\n\n并排日出对比图展示的是 Mac 应用。图库备份提示消息来自网页版应用。"
+    },
+    "rev:lightcraft:qa[5][2]": {
+      "h": "5f82c8293a8e",
+      "t": "Agent-Native 版本有何不同"
+    },
+    "rev:lightcraft:rep:fb[0].love": {
+      "h": "0c16ef8d9df6",
+      "t": "一位用户表示，**几乎不用学习就取得了不错的效果**。两位用户称赞 Lightroom 对高 ISO 照片的降噪效果。"
+    },
+    "rev:lightcraft:rep:fb[0].miss": {
+      "h": "db8a97c3252c",
+      "t": "**一次性付费。**一年只编辑几次照片的用户不喜欢按月付费。"
+    },
+    "rev:lightcraft:rep:fb[0].q[0].text": {
+      "h": "b0ecba5bd98c",
+      "t": "Lightroom 把我编辑一批照片所需的时间从好几个小时缩短到不到一小时，效果更好，而且几乎不需要学习。"
+    },
+    "rev:lightcraft:rep:fb[0].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News，2024"
+    },
+    "rev:lightcraft:rep:fb[0].q[1].text": {
+      "h": "f859e2c46213",
+      "t": "我以前经常用 RawTherapee，但后来换成了 Lightroom，因为它的降噪效果好得多。"
+    },
+    "rev:lightcraft:rep:fb[0].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:lightcraft:rep:fb[0].q[2].text": {
+      "h": "0be67c44b170",
+      "t": "我的使用场景是每两个月处理一次照片，用 lightroom 把它们修得更好。为此按月付费对我来说真的没什么道理。"
+    },
+    "rev:lightcraft:rep:fb[0].q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "rev:lightcraft:rep:fb[1].love": {
+      "h": "e974b207ec88",
+      "t": "**熟悉的色彩编辑控件。**一位尝试过色彩校正的用户发现，界面布局和 Lightroom 很相似。"
+    },
+    "rev:lightcraft:rep:fb[1].miss": {
+      "h": "66abe1a20342",
+      "t": "**RAW 文件色彩更出色，蒙版也更可靠。**"
+    },
+    "rev:lightcraft:rep:fb[1].q[0].text": {
+      "h": "3ed2dc50e334",
+      "t": "我试用了 Lightcraft（Lightroom 的替代品）来校正一些颜色。效果不错，界面和 Lightroom 很像。"
+    },
+    "rev:lightcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:lightcraft:rep:fb[1].q[1].text": {
+      "h": "d590a734211b",
+      "t": "用我熟悉的 Lightroom 工作流程，我还是没能把任何一张照片修得好看。感觉很廉价、未完成，几乎没法用"
+    },
+    "rev:lightcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:lightcraft:rep:fb[1].q[2].text": {
+      "h": "ffdb036ffaa3",
+      "t": "蒙版功能还有待改进：自动生成的背景蒙版远不如 Lightroom 成熟，而且部分选项需要连接 AI 服务，我没有这样做。"
+    },
+    "rev:lightcraft:rep:fb[1].q[2].source": {
+      "h": "66ed94fbf1cf",
+      "t": "Cameraderie，2026"
+    },
+    "orig:lightroom:plans": {
+      "h": "d91560664240",
+      "t": "Adobe 的美国年度套餐每月 **$11.99**，包含 Lightroom、Lightroom Classic 和 1 TB 云存储空间。\n\n手机应用可免费下载，也提供付费升级。价格核实于 2026年12月。"
+    },
+    "orig:lightroom:guideLink": {
+      "h": "ee8612879576",
+      "t": "比较免费的 Lightroom 替代品"
+    },
+    "orig:lightroom:win.alt": {
+      "h": "86a8ed973d5f",
+      "t": "日出时雾气笼罩的紫色石南荒原照片，右侧显示 Lightroom 的光线和颜色滑块"
+    },
+    "orig:lightroom:slides[0].alt": {
+      "h": "86a8ed973d5f",
+      "t": "日出时雾气笼罩的紫色石南荒原照片，右侧显示 Lightroom 的光线和颜色滑块"
+    },
+    "orig:lightroom:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:lightroom:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "欧洲航天局、NASA 和 J. Hester（亚利桑那州立大学）"
+    },
+    "orig:lightroom:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 和 Albert Zijlstra"
+    },
+    "orig:lightroom:slides[1].alt": {
+      "h": "727fb8fd4e74",
+      "t": "Lightroom 中并排显示的两张日出时石南荒原照片"
+    },
+    "orig:lightroom:slides[2].alt": {
+      "h": "c90402500d4a",
+      "t": "Lightroom 中的石南荒原照片，天空上覆盖红色蒙版，并显示蒙版列表"
+    },
+    "orig:lightroom:slides[3].alt": {
+      "h": "be6a8b6f0a13",
+      "t": "Lightroom 中的一组影棚人像网格，旁边显示辅助筛选控件"
+    },
+    "orig:lightroom:slides[4].alt": {
+      "h": "b702e4a10ff2",
+      "t": "同一张贝壳照片分别在桌面电脑、平板电脑和手机上的 Lightroom 中打开"
+    },
+    "orig:lightroom:ch[0].fit": {
+      "h": "e6437b3ed5f9",
+      "t": "适合整理大型照片收藏"
+    },
+    "orig:lightroom:perf.summary": {
+      "h": "63b2390185d8",
+      "t": "**Lightroom Classic 在交付环节节省的时间最多。** 将拍摄作品导出为全尺寸 JPEG，在 Lightroom Classic 中约需八秒，在 darktable 中约需两倍时间，在 RawTherapee 中则超过一分钟。\n\n即使使用了修复导出崩溃问题的补丁，LightCraft 仍耗时约六分半钟。开发者提供的版本没有这个补丁。\n\n整理照片时，darktable 和 RawTherapee 几乎立即显示照片，不过 RawTherapee 只是打开了文件夹。LightCraft 比 Lightroom Classic 更早显示完整的第一组缩略图，而 darktable 批量提亮照片的速度最快。"
+    },
+    "orig:lightroom:perf.scope": {
+      "h": "fc6d92ee8954",
+      "t": "20 张 RAW 照片的三项任务中位耗时 · 每项五轮 · 2026 年 12 月 24 日至 26 日"
+    },
+    "orig:lightroom:perf.method": {
+      "h": "9e2dc9962f03",
+      "t": "我们于 2026 年 12 月 25 日在三台同型号 Mac mini（M4，10 核，16 GB 内存，macOS 26.6.2）上计时测试了 darktable 5.8.0 和 Lightroom Classic 16.1，并于 2026 年 12 月 24 日测试了 RawTherapee 5.13。我们计时的是自制的 Agent-Native 网页版 LightCraft 0.23.0（发布于 Agent-Native Desktop 0.2.2233），其中包含我们修复大型 RAW 导出崩溃问题的补丁；LightCraft 官方版本不含此修复，本页的“获取”仍处于暂停状态。我们于 2026 年 12 月 26 日在第四台同型号 Mac mini 上，通过 Google Chrome 159.0.8154.113 运行该版本。在四台 Mac 上进行的标准速度检查中，处理器速度差异不超过 0.6%（单核 0.05%，多核 0.59%），磁盘写入差异不超过 8.0%，均在我们的处理器 5%、磁盘 25% 限值内。RawTherapee 使用了计时器的较早构建版本进行测试，规则相同。每个应用都使用同一组 20 张 RAW 照片，来自 Canon、Sony、Nikon 和 Fujifilm 相机。结果取中间值。四个应用都对每项任务进行了五次测试。JPEG 以质量 90、sRGB 格式保存。画面停止变化或最后一个文件完成时，计时停止。每项任务允许每个应用有十分之一秒的余量，不扣分。另一位检查者在看不到耗时的情况下检查了图片。"
+    },
+    "orig:lightroom:perf.limits": {
+      "h": "f98effd1bce4",
+      "t": "显示新照片的任务持续到全部 20 张缩略图加载完毕。RawTherapee 只是打开文件夹。darktable 和 Lightroom Classic 会将照片添加到图库。Lightroom Classic 不会自行打开文件夹，因此计时器将文件夹交给它时开始计时。这次交接计入其耗时。RawTherapee 从点击其文件夹时开始计时，darktable 则从点击“add to library...”时开始计时。交接耗时 0.05 秒。不计入交接的话，Lightroom Classic 得分为 32.3，仍然是 D。提亮任务是将 +1.00 粘贴到全部 20 张照片上，直到每张缩略图都显示新版本。darktable 显示提亮后的照片时数值为 1.70，因为它会自动为每张 RAW 照片加上 0.70。每轮开始前，我们清空 RawTherapee 保存的缩略图。每轮开始时，Lightroom Classic 和 darktable 的图库均为空。LightCraft 作为网页版本在 Google Chrome 159.0.8154.113 中运行，每轮都从按文件名排序的 Square Grid 空图库开始。我们将一张照片的曝光设为 +1.00，再将设置粘贴到全部 20 张照片上。导出的是全尺寸 sRGB JPEG，质量为 90，未应用锐化。我们关闭了 Lightroom Classic 和 darktable 中的工具提示，否则指针停在按钮上时就会显示提示。在 darktable 中，我们连续选择了八张照片，而非通常的五张，以便 20 张照片都能显示在屏幕上。各应用的 JPEG 质量刻度不同，因此质量 90 在四个应用中并非完全相同的设置。如果任何一台 Mac 的速度快或慢 5%，所有等级都不会改变。计时器设为在其他应用切换到前台时停止，但我们没有记录窗口是否曾被短暂遮挡。Lightroom Classic 的导入设置是在实际操作中检查的，并未在每一轮重新检查。"
+    },
+    "orig:lightroom:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每次测试记录"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.heading": {
+      "h": "a319afab01c1",
+      "t": "能只调暗天空而不影响花朵吗？"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.body": {
+      "h": "70aeb19b08d2",
+      "t": "**使用渐变蒙版，可以让调整在花朵上方逐渐淡出。**LightCraft for Mac 中的红色蒙版覆盖区域显示了天空将被调暗的范围。"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.img[0].alt": {
+      "h": "76a8fb44a96a",
+      "t": "LightCraft 中的石南荒原照片，天空上覆盖红色蒙版，旁边显示蒙版工具面板"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "欧洲航天局、NASA 和 J. Hester（亚利桑那州立大学）"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 和 Albert Zijlstra"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[9]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:lightroom:st:lightcraft-darken-the-sky.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "gr:reviews/lightcraft:Adobe Lightroom:Compatibility.s": {
+      "h": "fc6f02fe9c28",
+      "t": "我们尚未确认重新打开导出的原始照片时，Lightroom 是否会保留可编辑的调整。"
+    },
+    "gr:reviews/lightcraft:Adobe Lightroom:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "gr:reviews/lightcraft:LightCraft:Compatibility.s": {
+      "h": "bd28fdc496e0",
+      "t": "LightCraft 的文档说明，它可以读取 Lightroom 的部分编辑内容，但会以不同格式保存自己的编辑。我们尚未在 Lightroom 中测试其文件。"
+    },
+    "gr:reviews/lightcraft:LightCraft:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未测试"
+    },
+    "rev:lightcraft:note:open-raw-photos": {
+      "h": "02cd9cd55400",
+      "t": "LightCraft 支持大多数 Canon、Nikon、Sony、Fujifilm 和 Panasonic 文件。压缩的 Olympus 和 OM System 文件、Nikon High Efficiency 文件，以及部分未压缩的 Nikon 文件，只能以内嵌 JPEG 预览打开。在网页应用中，最高 42 兆像素的单张 RAW 导出正常，而我们试过的 45 到 60 兆像素单文件、以及包含 42 兆像素照片的批次，都反复崩溃（重新打开后编辑还在）。"
+    },
+    "rev:lightcraft:note:import-photos": {
+      "h": "6ea6b512e215",
+      "t": "两款应用都可以从文件夹或存储卡导入一次拍摄的照片。LightCraft 还可以直接为原位置的文件建立目录，但我们尚未检查这里提供的版本是否支持此功能。"
+    },
+    "rev:lightcraft:note:light-and-color": {
+      "h": "a813f4e38453",
+      "t": "两个应用都让你调整整张照片的曝光、对比度、高光、阴影和饱和度。"
+    },
+    "rev:lightcraft:note:white-balance": {
+      "h": "c6fa7e013311",
+      "t": "在 Lightroom 和 LightCraft 里，你可以改色温和色调，也可以用吸管选取中性点。"
+    },
+    "rev:lightcraft:note:hand-drawn-masks": {
+      "h": "c35e029dccf3",
+      "t": "Adobe Lightroom 和 LightCraft 都有画笔、用于天空的直线渐变和用于面部或光线的圆形渐变。"
+    },
+    "rev:lightcraft:note:straighten": {
+      "h": "57ee3a1355ad",
+      "t": "Adobe Lightroom 和 LightCraft 都有裁剪工具和用于校正倾斜墙面的滑块。LightCraft 的自动拉直功能有时无法正确处理真实建筑，因此您可能需要使用滑块。"
+    },
+    "rev:lightcraft:note:bring-lightroom-presets": {
+      "h": "3ab4c94a4e9a",
+      "t": "在 Mac 上，LightCraft 应用了 XMP 预设中的曝光和对比度。需要单独的 Adobe 色彩配置文件的预设可能看起来不同，或者没有可见效果。"
+    },
+    "rev:lightcraft:note:export-photo": {
+      "h": "7d77e010c5a8",
+      "t": "两个应用都能调整 JPEG 大小和质量。LightCraft 网页版能以全尺寸导出最高 42 兆像素的单张 RAW 照片，但我们试过的 45 到 60 兆像素单张导出会崩溃，包含 42 兆像素照片的批次也会反复崩溃。"
+    },
+    "rev:lightcraft:note:ratings-and-flags": {
+      "h": "79a58c93c374",
+      "t": "两款应用都可以给喜欢的照片评分，并标记不需要的照片。在 Mac 上，有些键盘快捷键有所不同。"
+    },
+    "rev:lightcraft:note:compare-two-photos": {
+      "h": "4b7eba78a390",
+      "t": "Lightroom 和 LightCraft for Mac 可以同步放大两张照片，以比较对焦情况。"
+    },
+    "rev:lightcraft:note:copy-edits": {
+      "h": "2da5529b7c31",
+      "t": "先调整一张照片，再将它的设置粘贴到其他照片上。"
+    },
+    "rev:lightcraft:note:albums": {
+      "h": "061598ee7f4e",
+      "t": "Adobe Lightroom 和 LightCraft 都可以根据评分或相机等规则，自动为您整理相册。"
+    },
+    "rev:lightcraft:note:find-by-date-or-keyword": {
+      "h": "4cfee1bc1658",
+      "t": "Lightroom 可以按日期、关键词或相机型号筛选。LightCraft 桌面版有 Keywords 和 By Date 视图，但我们尚未检查其网页版是否支持这些视图。"
+    },
+    "rev:lightcraft:note:clean-up-noise": {
+      "h": "fd2f3701f826",
+      "t": "LightCraft 桌面应用有一个开关，可清理大多数相机拍摄的 RAW 文件，但不支持 Fujifilm X-Trans 文件或 JPEG。除非您添加 AI 模型，否则它不会使用 AI 模型。Lightroom 和 LightCraft 也都有可手动调整的降噪滑块。"
+    },
+    "rev:lightcraft:note:remove-objects": {
+      "h": "f2ad300692c8",
+      "t": "LightCraft 会用照片附近的内容填补选定区域，适合清除灰尘和小瑕疵。Lightroom 还可以生成新细节来填补较大的区域。"
+    },
+    "rev:lightcraft:note:select-sky-or-subject": {
+      "h": "be04b07a384b",
+      "t": "对于大多数照片，LightCraft 的 Sky（天空）和 Subject（主体）按钮遵循简单规则，而不是使用 AI 模型，因此天空遮罩可能溢入附近的山丘或建筑（我们的把一部分山脉包了进去）。它的桌面应用也能选择你点击或描述的内容，但你要先自己获取并安装一个大型 AI 模型。"
+    },
+    "rev:lightcraft:note:select-parts-of-a-person": {
+      "h": "294d1931c6ab",
+      "t": "Lightroom 会识别每个人物，并让您选择要调整的对象。在 LightCraft 中，您需要手动刷选对应区域。"
+    },
+    "rev:lightcraft:note:merge-photos": {
+      "h": "638e41221ecf",
+      "t": "LightCraft 可以制作全景图并合并曝光以生成 HDR，但合并后的照片无法使用一键降噪功能。请改用降噪滑块。如果 JPEG 缺少曝光时间信息，合并结果会保留相机调整过的亮度。"
+    },
+    "rev:lightcraft:note:help-picking-the-best": {
+      "h": "27725dfbe3b7",
+      "t": "Adobe Lightroom 和 LightCraft 都可以将相似照片分组，并识别模糊照片。LightCraft 无法判断某人是否闭着眼睛。"
+    },
+    "rev:lightcraft:note:find-people": {
+      "h": "a2a542aac1ec",
+      "t": "LightCraft 桌面应用需要额外下载内容，才能识别人脸并建议姓名。"
+    },
+    "rev:lightcraft:note:move-a-classic-catalog": {
+      "h": "affd8b942756",
+      "t": "Lightroom 会保留智能收藏集、文件夹结构和编辑历史。LightCraft 桌面应用会将智能收藏集转换为普通相册，还可能改变已编辑照片的外观。这里提供的版本无法导入 Lightroom 目录。"
+    },
+    "rev:lightcraft:note:print-photos": {
+      "h": "6e04841ecbec",
+      "t": "通过 Adobe 购买后附带的 Lightroom Classic 可以直接打印。LightCraft 桌面应用可以排版并为您保存 PDF，供您打印。"
+    },
+    "rev:lightcraft:note:enlarge-with-ai": {
+      "h": "499cb6d39184",
+      "t": "Lightroom 的 Super Resolution 会将照片的宽度和高度各扩大一倍。LightCraft 没有对应功能。"
+    },
+    "rev:lightcraft:note:shoot-while-connected": {
+      "h": "b89e008311e9",
+      "t": "拍摄时，Lightroom 可以将每张照片直接保存到电脑。使用 LightCraft 时，您需要之后再导入存储卡中的照片。"
+    },
+    "rev:lightcraft:note:edit-video": {
+      "h": "1849e0c34124",
+      "t": "LightCraft 可以列出您的视频片段，但无法播放或编辑。"
+    },
+    "rev:lightcraft:note:use-without-an-account": {
+      "h": "547c215bb2a6",
+      "t": "免费试用一周后，Lightroom 需要 Adobe 方案。LightCraft 始终无需登录。"
+    },
+    "rev:lightcraft:note:linux": {
+      "h": "3b65c0f137cf",
+      "t": "Adobe Lightroom 和 LightCraft 都可以在 Mac 和 Windows 上运行。LightCraft 还有 Linux 版本。"
+    },
+    "rev:lightcraft:note:share-web-galleries": {
+      "h": "a84fe5fa8c22",
+      "t": "Lightroom 可以为朋友或客户生成相册链接。使用 LightCraft 时，您需要导出照片，再通过其他方式分享。"
+    },
+    "rev:lightcraft:note:cloud-sync": {
+      "h": "55f61caed9f2",
+      "t": "Lightroom 会将原始照片存储在线上，并在每台设备上显示。LightCraft 将照片库保存在一台电脑上，因此您需要自行备份。"
+    },
+    "rev:lightcraft:note:edit-on-a-phone": {
+      "h": "1d0009be8ba5",
+      "t": "Lightroom 有适用于 iPhone、iPad 和 Android 的应用。LightCraft 适用于电脑。"
+    },
+    "rev:lightcraft:slides[0].credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:slides[0].credit[1]": {
+      "h": "94d6a11f3fd4",
+      "t": "European Space Agency、NASA 和 J. Hester（Arizona State University）"
+    },
+    "rev:lightcraft:slides[0].credit[2]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 与 Albert Zijlstra"
+    },
+    "rev:lightcraft:slides[1].clip.alt": {
+      "h": "2b9bfa61bf7e",
+      "t": "LightCraft 中昏暗的水果与葡萄酒静物照片。一个明亮的椭圆从玻璃杯和切开的苹果移动到葡萄，然后再移回来。"
+    },
+    "rev:lightcraft:slides[4].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft 打开了其内置示例风景 LC01347。将 Exposure 滑块从 0.00 拖到 +2.34 会使图像变亮，并将直方图向右移动；双击该滑块则会将 Exposure 重置为 0.00。"
+    },
+    "rev:lightcraft:slides[4].clip.alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft 打开了其内置示例风景 LC01347。将 Exposure 滑块从 0.00 拖到 +2.34 会使图像变亮，并将直方图向右移动；双击该滑块则会将 Exposure 重置为 0.00。"
+    },
+    "rev:lightcraft:story:develop-and-export.heading": {
+      "h": "3f8e15c259bf",
+      "t": "我的 RAW 照片会和在 Lightroom 里看起来一样吗？"
+    },
+    "rev:lightcraft:story:develop-and-export.b[0].t[0]": {
+      "h": "13f81d2dbf93",
+      "t": "**LightCraft Mac 版让日出照片的色彩更冷，对比度也比 Lightroom 更低。** 两款应用都用了同一张 Canon RAW 照片，并设置了相同的曝光、高光、阴影和鲜艳度。"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[2]": {
+      "h": "3ea029f10eff",
+      "t": " mod 可以在相同缩放下在两张照片之间切换。"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "欧洲航天局、NASA 和 J. Hester（亚利桑那州立大学）"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:develop-and-export.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 和 Albert Zijlstra"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[9]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:develop-and-export.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.b[3].t[1]": {
+      "h": "b86bf4d55870",
+      "t": "Blink Compare"
+    },
+    "rev:lightcraft:story:compare-shots.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[4]": {
+      "h": "94d6a11f3fd4",
+      "t": "欧洲航天局、NASA 和 J. Hester（亚利桑那州立大学）"
+    },
+    "rev:lightcraft:story:compare-shots.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:compare-shots.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:compare-shots.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:lightcraft:story:compare-shots.credit[8]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA 和 Albert Zijlstra"
+    },
+    "rev:lightcraft:story:compare-shots.credit[9]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:lightcraft:story:compare-shots.credit[10]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:lightcraft:story:darken-the-sky.clip.alt": {
+      "h": "bc8fb765869e",
+      "t": "LightCraft 中海边的白色灯塔、木屋和被风吹斜的树。渐变从照片上方向下移动，将天空到栅栏的区域逐渐压暗，然后再向上移动。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[2].t[0]": {
+      "h": "a0224a293e79",
+      "t": "在网页编辑器中，请注意滑块上方的直方图。当 Exposure 增大时，波峰会向右移动，浅色的天空也会失去细节。双击滑块即可重置。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].alt": {
+      "h": "65235d029c93",
+      "t": "Mac 版 LightCraft 中，Exposure 为 0.5、Highlights 为 -60、Shadows 为 40、Vibrance 为 20 时的日出时分多雾的紫色石楠原"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[0].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW，相同滑杆"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].alt": {
+      "h": "23b3f0cebed3",
+      "t": "Adobe Lightroom 中，Exposure 为 +0.50、Highlights 为 -60、Shadows 为 +40、Vibrance 为 +20 时，相同的日出时分多雾的紫色石楠原"
+    },
+    "rev:lightcraft:story:develop-and-export.b[1].img[1].detail": {
+      "h": "b30a39a0b4c1",
+      "t": "Canon RAW，相同滑杆"
+    },
+    "rev:lightcraft:story:develop-and-export.b[4].t[0]": {
+      "h": "a61f77f18c09",
+      "t": "**在网页版中，导出大型 RAW 文件时应用可能会崩溃。** 我们单独导出的 5 张高达 42 megapixels 的照片都以全尺寸成功导出。4 张 45 到 60 megapixels 的照片全部导致应用崩溃，但重新打开后，编辑内容都还在。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[5].t[0]": {
+      "h": "9d234e6dc7d5",
+      "t": "高达 30 megapixels 的照片批量处理没有问题。但只要批次里有一张 42 megapixels 的照片，8 次导出里就有 6 次崩溃。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].detail": {
+      "h": "cedbb1899378",
+      "t": "示例风景照片的 Exposure 调整"
+    },
+    "rev:lightcraft:story:compare-shots.clip.alt": {
+      "h": "6dece53a1348",
+      "t": "LightCraft 并排显示黑白版本和彩色版本的 Matterhorn。Blink Compare 会在同一位置以全尺寸交替切换这两张图，然后恢复并排视图。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[3].img[0].alt": {
+      "h": "e0cd53414bd6",
+      "t": "LightCraft 打开内置的 LC01347 风景示例。将 Exposure 滑块从 0.00 拖到 +2.34，图像变亮，直方图向右移动；双击滑块后，Exposure 重置为 0.00。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[6].t[0]": {
+      "h": "94403a23cc6e",
+      "t": "**即使没有生成 JPEG，编辑结果也保留了下来。** 在另一项单独检查中，我们用 LightCraft 网页版 0.23.0 导入了一张 Canon RAW 文件，导出窗口一直开着，也没有显示任何错误信息。退出并重新打开 Chrome 后，曝光仍保持在 +1。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[7].t[0]": {
+      "h": "bd09e723f729",
+      "t": "通过“文件 → 备份图库”保存了一个包含原始照片及其曝光设置的 ZIP 文件。请在浏览器之外保留一份副本，以防浏览器存储被清除。"
+    },
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].alt": {
+      "h": "02b1c366b7a9",
+      "t": "LightCraft 确认已备份一张原始照片（27.7 MB），并提示我们将文件保存在安全的地方"
+    },
+    "rev:lightcraft:story:develop-and-export.b[8].img[0].detail": {
+      "h": "4ce2a4a515e5",
+      "t": "图库备份"
+    }
+  }
+}

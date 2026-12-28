@@ -75,7 +75,14 @@ const JEV_CREDENTIAL_KEYS = {
 type SettingsState =
   | { status: "loading" }
   | { status: "error"; retry: () => void }
-  | { status: "ready"; settings: BrainSettings };
+  | { status: "admin-error"; retry: () => void }
+  | {
+      status: "ready";
+      settings: BrainSettings;
+      isAdmin: boolean;
+      adminStatusError: boolean;
+      retryAdminStatus: () => void;
+    };
 
 /**
  * Brain's settings with every change saved as it's made: the cache updates
@@ -90,6 +97,9 @@ function useBrainSettingsState(): {
   const query = useActionQuery<SettingsResponse>(
     "get-brain-settings" as any,
     {} as any,
+  );
+  const adminQuery = useActionQuery<{ isAdmin: boolean }>(
+    "get-brain-admin-status" as never,
   );
   const mutation = useActionMutation<unknown, Partial<BrainSettings>>(
     "update-brain-settings" as any,
@@ -159,16 +169,33 @@ function useBrainSettingsState(): {
   );
 
   const refetch = query.refetch;
+  const refetchAdminStatus = adminQuery.refetch;
   const state = useMemo<SettingsState>(() => {
-    if (query.data) {
+    if (adminQuery.isError && typeof adminQuery.data?.isAdmin !== "boolean") {
+      return {
+        status: "admin-error",
+        retry: () => void refetchAdminStatus(),
+      };
+    }
+    if (query.data && typeof adminQuery.data?.isAdmin === "boolean") {
       return {
         status: "ready",
         settings: { ...defaultSettings, ...(query.data.settings ?? {}) },
+        isAdmin: adminQuery.data.isAdmin,
+        adminStatusError: adminQuery.isError,
+        retryAdminStatus: () => void refetchAdminStatus(),
       };
     }
     if (query.isError) return { status: "error", retry: () => void refetch() };
     return { status: "loading" };
-  }, [query.data, query.isError, refetch]);
+  }, [
+    adminQuery.data?.isAdmin,
+    adminQuery.isError,
+    query.data,
+    query.isError,
+    refetch,
+    refetchAdminStatus,
+  ]);
 
   return { state, save };
 }
@@ -205,6 +232,20 @@ function AreaFrame({
 }) {
   const t = useT();
   if (state.status === "loading") return <AreaSkeleton rows={rows} />;
+  if (state.status === "admin-error") {
+    return (
+      <SettingsGroup>
+        <SettingsRow
+          label={t("settings.area.adminStatusFailed")}
+          control={
+            <Button size="sm" variant="outline" onClick={state.retry}>
+              {t("settings.area.retry")}
+            </Button>
+          }
+        />
+      </SettingsGroup>
+    );
+  }
   if (state.status === "error") {
     return (
       <SettingsGroup>
@@ -219,7 +260,36 @@ function AreaFrame({
       </SettingsGroup>
     );
   }
-  return <div className="flex flex-col gap-8">{children(state.settings)}</div>;
+  return (
+    <div className="flex flex-col gap-8">
+      {state.adminStatusError ? (
+        <SettingsGroup>
+          <SettingsRow
+            label={t("settings.area.adminStatusFailed")}
+            control={
+              <Button
+                size="sm"
+                variant="outline"
+                onClick={state.retryAdminStatus}
+              >
+                {t("settings.area.retry")}
+              </Button>
+            }
+          />
+        </SettingsGroup>
+      ) : !state.isAdmin ? (
+        <p role="note" className="px-1 text-sm text-muted-foreground">
+          {t("settings.area.adminOnly")}
+        </p>
+      ) : null}
+      <fieldset
+        disabled={!state.isAdmin || state.adminStatusError}
+        className="m-0 flex min-w-0 flex-col gap-8 border-0 p-0"
+      >
+        {children(state.settings)}
+      </fieldset>
+    </div>
+  );
 }
 
 /** An input that saves on blur or Enter, and only when its value changed. */

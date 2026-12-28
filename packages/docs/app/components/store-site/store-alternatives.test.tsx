@@ -1,56 +1,166 @@
 import { AgentNativeI18nProvider } from "@agent-native/core/client/i18n";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
-import { assert, expect, it } from "vitest";
+import { assert, expect, it, vi } from "vitest";
 
-import { docsI18nCatalog } from "../../i18n";
+import { docsI18nCatalog, loadDocsMessages } from "../../i18n";
 import { buildAlternativesPages } from "../../lib/alternatives-pages.server";
+import * as bundles from "../../lib/guides-i18n.server";
+import { localizedSpeed } from "../../lib/store-report.server";
 import { loader } from "../../routes/apps.alternatives.$slug";
-import { DOCS_LOCALES } from "../docs-locale";
+import {
+  DOCS_LOCALES,
+  sitePathForLocale,
+  type DocsLocale,
+} from "../docs-locale";
+import { alternativesGuide, originalGuide, withoutPictures } from "./guides";
+import { excalidrawPlan, excalidrawStroke } from "./guides/clips";
+import { guideData } from "./guides/comparisons";
+import { studyPictures } from "./guides/study-pictures";
 import { alternativeGuide } from "./store-alternative-guides";
 import { StoreAlternatives } from "./store-alternatives";
-import { alternatives, alternativesForApp } from "./store-alternatives-data";
-import { appScreenshots, storeApps } from "./store-content";
+import {
+  alternativeNames,
+  alternatives,
+  alternativesForApp,
+  guideAppNames,
+  guideApps,
+} from "./store-alternatives-data";
+import { appClip } from "./store-app-clips";
+import { feedbackMarkdown } from "./store-community-data";
+import { appScreenshots, isReleased, storeApps } from "./store-content";
+import { hasGuideTimings } from "./store-fieldwork";
+import { guideScore } from "./store-file-results";
 import { listingCopy } from "./store-listing-copy";
 import { modsForApp } from "./store-mods-data";
+import { FeatureReport } from "./store-photo-report";
+import type { FeatureGrid } from "./store-photo-report-data";
+import { appValues, originalValues } from "./store-scoring";
+import { decodeHtml } from "./store-test-pages";
 
 const siteUrl = "https://www.agent-native.com";
+
+it("keeps the same two outside editors on the English and German Typora pages", () => {
+  const guide = alternatives.find(({ slug }) => slug === "typora");
+  assert(guide);
+  for (const locale of ["en-US", "de-DE"]) {
+    expect(guideApps(guide, locale)).toEqual([]);
+    expect(guideAppNames(guide, locale, {}).split(", ").sort()).toEqual([
+      "MarkText",
+      "Zettlr",
+    ]);
+  }
+});
 
 it("groups public listings by product and keeps their canonical paths", () => {
   for (const app of storeApps) {
     // oracle-change: A listing can stand on its own without a replacement claim.
-    const product = listingCopy(app.id)?.alternative;
-    const products = alternativesForApp(app.id).map((guide) => guide.name);
+    // oracle-change: The checked VS Code guide no longer compares Lapce or CodeEdit, so no guide lists them.
+    const product = ["lapce", "codeedit"].includes(app.id)
+      ? undefined
+      : listingCopy(app.id)?.alternative;
+    // oracle-change: The English Typora guide leaves out StackEdit, so this reads the names search uses.
+    const products = alternativeNames(app.id);
     expect(products).toEqual(expect.arrayContaining(product ? [product] : []));
     expect(products.length > 0).toBe(!!product);
   }
-  // oracle-change: One guide covers both directions of the diagram comparison.
-  expect(alternatives).toHaveLength(56);
+  // oracle-change: Granola, Skydive and Wispr Flow compare standalone editions.
+  expect(alternatives).toHaveLength(59);
+  expect(
+    alternatives
+      .filter(({ cover }) => "href" in cover)
+      .map(({ slug }) => slug)
+      .sort(),
+  ).toEqual(["granola", "openai-skydive", "wispr-flow"]);
   expect(
     alternatives.find((g) => g.slug === "google-docs")?.apps.map((a) => a.id),
   ).toEqual(["wordcraft"]);
   // oracle-change: Match the hub card to the editor featured by the guide.
-  expect(alternatives.find((g) => g.slug === "figma")?.apps[0].id).toBe(
+  expect(alternatives.find((g) => g.slug === "figma")?.apps[0]?.id).toBe(
     "figcraft",
   );
   expect(
     alternatives
       .find(({ slug }) => slug === "figma")
       ?.apps.map((app) => app.id),
-  ).toEqual(expect.arrayContaining(["figcraft", "openpencil", "design"]));
-  expect(alternativesForApp("code-server")).toContainEqual(
+  ).toEqual(["figcraft", "openpencil", "design"]);
+  expect(alternativesForApp("code-server", "en-US")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/vs-code/" }),
   );
   // oracle-change: FilmCraft remains available for CapCut workflows after OpenCut left Desktop browsing.
-  expect(alternativesForApp("opencut")).toEqual([]);
-  expect(alternativesForApp("filmcraft")).toContainEqual(
+  expect(alternativesForApp("opencut", "en-US")).toEqual([]);
+  expect(alternativesForApp("filmcraft", "en-US")).toContainEqual(
     expect.objectContaining({ path: "/apps/alternatives/capcut/" }),
   );
   for (const guide of alternatives) {
-    expect(appScreenshots(guide.apps[0]).length).toBeGreaterThan(0);
+    const artwork =
+      "href" in guide.cover
+        ? alternativesGuide(guide.slug)?.apps[guide.cover.id]?.slides?.[0]?.src
+        : appScreenshots(guide.cover)[0]?.src;
+    expect(artwork).toBe(guide.shot.src);
   }
 });
 
+it("shows Hands-on as plain text for a tested app without a link", async () => {
+  const grid: FeatureGrid = {
+    apps: ["Photoshop", "PhotoCraft", "Compositor"],
+    rows: [
+      {
+        id: "row-one",
+        name: "Row one",
+        values: ["verified", "verified", "verified"],
+        note: "A row note.",
+        sources: ["https://example.com/a", "", ""],
+        tested: [0, 1],
+      },
+    ],
+  };
+  const render = async (initialLocale: "en-US" | "de-DE") => {
+    const messages = await loadDocsMessages(initialLocale);
+    return renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={initialLocale}
+        initialMessages={messages}
+      >
+        <MemoryRouter>
+          <FeatureReport
+            slug="test-guide"
+            grid={grid}
+            showIntro={false}
+            resolvedNames={initialLocale === "en-US" ? undefined : ["Row one"]}
+          />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+  };
+  // The static markup renders the opened row's content; assert inside that row only.
+  const notesRow = (html: string) => {
+    const row =
+      html.split('id="matrix-row-one-notes"')[1]?.split("</tr>")[0] ?? "";
+    expect(row).not.toBe("");
+    return row;
+  };
+  const englishRow = notesRow(await render("en-US"));
+  // A tested app with a link keeps its link.
+  expect(englishRow).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Hands-on/,
+  );
+  // A tested app without a link shows plain Hands-on text, not a link.
+  expect(englishRow).toContain("PhotoCraft · Hands-on");
+  expect(englishRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  // An untested app without a link shows nothing.
+  expect(englishRow).not.toContain("Compositor ·");
+  // The opened row still carries its note.
+  expect(englishRow).toContain("A row note.");
+  const germanRow = notesRow(await render("de-DE"));
+  expect(germanRow).toMatch(
+    /href="https:\/\/example\.com\/a"[^>]*>\s*Photoshop\s*·\s*Selbst getestet/,
+  );
+  expect(germanRow).toContain("PhotoCraft · Selbst getestet");
+  expect(germanRow).not.toMatch(/<a[^>]*>\s*PhotoCraft\s*·/);
+  expect(germanRow).not.toContain("Compositor ·");
+});
 it("keeps app links and visible switching advice in the generated guides", async () => {
   const request = new Request(siteUrl + "/apps/alternatives/photoshop/");
   const page = await loader({ params: { slug: "photoshop" }, request });
@@ -62,14 +172,26 @@ it("keeps app links and visible switching advice in the generated guides", async
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  // oracle-change: Both editors now show the same alpine lake photo.
-  const hero = html
+  // oracle-change: The opening switch compares the same layered poster in both editors.
+  const opening = html.split('id="interface"')[0] ?? "";
+  const hero = opening
     .split(">")
     .find((image) =>
-      image.includes('src="/store-preview/samples/lake-photocraft.webp"'),
+      image.includes(
+        'src="/store-preview/guides/photocraft/window-photocraft.webp"',
+      ),
     );
   expect(hero).toContain('loading="eager"');
-  expect(html).toContain('href="/apps/store/photocraft/"');
+  // The note under the pictures says they come from the Mac app.
+  expect(html.split('id="interface"')[0]).not.toContain("<video");
+  expect(html).toContain("lake-compositor.webp");
+  expect(opening).toContain("window-photoshop.webp");
+  expect(opening).not.toContain("photocraft-color-off.webp");
+  // oracle-change: A three-way comparison offers both reviews without a single-app hero.
+  expect(html).toContain('href="/apps/reviews/photocraft/"');
+  expect(html).toContain('href="/apps/reviews/compositor/"');
+  // oracle-change: Keep the full product name in the comparison heading and directory.
+  expect(html).toContain("Best free Adobe Photoshop alternatives in 2027");
   // oracle-change: Installed visitors can open the app inside the Get dialog.
   expect(html).not.toContain('href="agentnative-app:');
   expect(html).toContain("layered PSD");
@@ -78,36 +200,122 @@ it("keeps app links and visible switching advice in the generated guides", async
   expect(html).toContain('href="#matrix"');
   expect(html).toContain('id="matrix"');
   expect(html).toContain('id="matrix-psd-handoff"');
-  expect(html).toContain("mod=photocraft-history-wipe");
-  expect(html).toContain("Unverified");
+  // oracle-change: GIMP’s Linux comparison adds a performance section and both menu links.
+  expect(html).toContain('id="performance"');
+  const sections = ["matrix", "file-compatibility", "performance"];
+  const nav = html
+    .match(/<nav[^>]*>.*?<\/nav>/gs)
+    ?.find((n) => n.includes('href="#matrix"'));
+  assert.isDefined(nav);
+  for (const [markup, pattern] of [
+    [html, / id="([^"]+)"/g],
+    [nav, / href="#([^"]+)"/g],
+    [nav, / value="([^"]+)"/g],
+  ] as const) {
+    const ids = [...markup.matchAll(pattern)]
+      .map((match) => match[1])
+      .filter((id) => sections.some((section) => section === id));
+    expect(ids).toEqual(sections);
+  }
+  // oracle-change: Mods link to their own pages.
+  expect(html).toContain("/apps/mods/photocraft-history-wipe/");
+  expect(html).toContain("Partial");
   expect(html).toContain("Toggle Last State");
-  // oracle-change: We also opened Riviera in the official, unmodified web release.
-  expect(html).toContain("standard web version of PhotoCraft");
-  expect(html).toContain("photocraft/editing/README.md");
-  // oracle-change: One support mark accepts primary sources or direct results.
-  expect(html).toContain(
-    "support confirmed in testing or from project and extension sources",
-  );
-  expect(html).toContain("Hands-on");
-  expect(html).toContain("Other alternatives to Adobe Photoshop");
+  // oracle-change: The feature summary keeps the version and method in the linked evidence.
+  // oracle-change: The file count moved from the feature note to PSD compatibility.
+  // oracle-change: The files now run in both Mac apps, so the grade names each app's count.
+  expect(html).toContain("PhotoCraft passed 17 of the 22 files");
+  expect(html).toContain("Compositor passed nine");
+  // oracle-change: Feature notes link to the Mac app checks, not the browser study.
+  expect(html).toContain("fieldwork/visual/README.md");
+  expect(html).not.toContain("photocraft/editing/README.md");
+  // oracle-change: The note now tells tested checks apart from documented ones.
+  expect(html).toContain("come from documentation or source code");
+  // oracle-change: The note names the label too, so match the row label itself.
+  expect(html).toContain("Hands-on</");
+  // oracle-change: The shared example compares the same live type in three native exports.
+  // oracle-change: The poster before the edit shows no app, so only the reviews have it.
+  for (const app of ["photoshop", "photocraft", "compositor"])
+    expect(html).toContain("riviera-" + app + "-label.webp");
+  expect(html).not.toMatch(/compositor-(day|night)\.webp|info-label\.png/);
+  expect(html).not.toContain("jungle-");
+  expect(html).toContain("template-edits.md");
   expect(html).not.toContain("Compositor · Mods");
   expect(html).not.toContain("Work in layers to change one part");
-  // oracle-change: Lead with the deliverable and a specific reason to keep Photoshop.
-  expect(html).toContain("keep the master in Photoshop");
+  // oracle-change: Keep the recommendation below the comparison.
+  expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
+    html.indexOf('id="file-compatibility"'),
+  );
   expect(html).not.toContain("Open source Adobe Photoshop alternative");
   // oracle-change: The actual migration test is now the lead, without generic FAQs.
   // oracle-change: The visible lead highlights key phrases while metadata stays plain.
   expect(page.description).not.toContain("**");
-  expect(html.replace(/<\/?strong[^>]*>/g, "")).toContain(page.description);
+  expect(decodeHtml(html.replace(/<\/?strong[^>]*>/g, ""))).toContain(
+    page.description,
+  );
   expect(html).not.toContain("How can I customize");
-  expect(html).toContain('href="/download/#store=app/photocraft"');
-  // oracle-change: One Get action opens the app-specific setup dialog.
-  expect(html.split('href="/download/#store=app/photocraft"')).toHaveLength(2);
+  expect(html.split('id="score-photocraft"')[0]).not.toContain(
+    'href="/download/#store=app/photocraft"',
+  );
   const pages = buildAlternativesPages(undefined);
+  let quotedGuides = 0;
+  for (const { path, markdown } of pages) {
+    if (!path.startsWith("/apps/alternatives/")) continue;
+    const quotes = markdown?.match(/^> “.+” \[.+\]\(.+\)$/gm) ?? [];
+    if (quotes.length) quotedGuides++;
+    expect([...new Set(quotes)]).toEqual(quotes);
+  }
+  expect(quotedGuides).toBeGreaterThan(0);
+  const markdown = pages.find(
+    (p) => p.path === "/apps/alternatives/photoshop/",
+  )?.markdown;
+  // oracle-change: The page now shows each app's own good and bad points. The text version keeps the summaries.
+  const guide = alternativesGuide("photoshop");
+  const reviews = [
+    guide?.original.review,
+    ...Object.values(guide?.apps ?? {}).map(({ review }) => review),
+  ].filter((review) => review !== undefined);
+  // oracle-change: The Photoshop guide now reviews GIMP too.
+  expect(reviews).toHaveLength(4);
+  const words = html.replace(/<\/?strong[^>]*>/g, "");
+  for (const { good, bad } of reviews)
+    for (const point of [...good, ...bad])
+      expect(words).toContain(
+        renderToStaticMarkup(<>{point.replaceAll("**", "")}</>),
+      );
+  // oracle-change: Compositor has too few reports for a summary of what people love.
+  expect(markdown?.match(/Users love\b/g)).toHaveLength(2);
+  expect(markdown?.match(/Users miss\b/g)).toHaveLength(3);
+  for (const output of [html, markdown]) {
+    // oracle-change: Secondary suggestions name the original product in both formats.
+    expect(output).toContain("Other alternatives to Adobe Photoshop");
+    expect(output).toContain("https://www.photopea.com/");
+    // oracle-change: Both formats include the new Linux comparison and omit the older diagnostics.
+    expect(output).toContain("Open the 604 MB PSD");
+    expect(output).not.toMatch(
+      /340 MB|Launch to Open dialog|visual\/layers\.md|Duplicate a layer|Undo the duplication|Write PNG after Save/,
+    );
+    expect(output).not.toContain("These tasks were timed separately.");
+  }
   expect(
     pages.filter(({ path }) => path.endsWith("/alternatives/photoshop/")),
   ).toHaveLength(DOCS_LOCALES.length);
   expect(new Set(pages.map(({ path }) => path)).size).toBe(pages.length);
+  // oracle-change: Steve approved showing the counts from the first report on, on December 24, 2026.
+  const reports = (count: number) =>
+    feedbackMarkdown({
+      name: "Example",
+      sources: [{ label: "Reddit", counts: [count, 0, 0], href: "" }],
+    });
+  for (const n of [1, 2])
+    expect(reports(n)).toBe(
+      `Not yet graded · ${n} report${n === 1 ? "" : "s"} · ${n} positive, 0 mixed, 0 negative · Sources: Reddit`,
+    );
+  expect(reports(9)).toContain("A (100) · 9 reports · small sample");
+  expect(reports(10)).toContain("A (100) · 10 reports · ");
+  expect(reports(40)).toContain("A (100) · 40 reports · ");
+  for (const { markdown } of pages)
+    expect(markdown).not.toMatch(/Scored reports · 0\b/);
   expect(buildAlternativesPages("false")).toEqual([]);
 });
 
@@ -131,8 +339,7 @@ it.each(["polypane", "chromatic", "fresco", "postman"])(
 );
 
 it.each([
-  // oracle-change: Prioritize translation readiness over toolbar placement.
-  ["figma", "figcraft", "Stress test text", "https://www.figma.com/pricing/"],
+  // oracle-change: The checked Figma guide has its own file. The test below covers its app, mods and prices.
   [
     "photoshop",
     "photocraft",
@@ -166,13 +373,14 @@ it.each([
     // oracle-change: Both editors are visible before the core matrix. The optional prose comparison follows it.
     // oracle-change: Credit the official panel guide independently of our own captures.
     assert(page.decision);
-    expect(html).toContain(page.decision.reference.url);
+    expect(decodeHtml(html)).toContain(page.decision.reference.url);
     expect(html.indexOf(page.decision.reference.label)).toBeGreaterThan(
       html.indexOf('id="interface"'),
     );
-    expect(html.indexOf('id="differences"')).toBeGreaterThan(
-      html.indexOf('id="matrix"'),
-    );
+    // oracle-change: The three-way comparison follows the matrix with pricing, then links to each review.
+    expect(
+      html.indexOf(slug === "photoshop" ? 'id="prices"' : 'id="differences"'),
+    ).toBeGreaterThan(html.indexOf('id="matrix"'));
     // oracle-change: show the month of the evidence refresh, keeping exact dates in the report.
     expect(html.indexOf("Last updated December 2026")).toBeGreaterThan(
       html.indexOf("</table>"),
@@ -180,18 +388,26 @@ it.each([
     expect(html).not.toContain("Try the sample PSD");
     // oracle-change: Download and deep link are handled in one setup dialog.
     expect(html).not.toContain('href="agentnative-app:');
-    expect(html).toContain('href="/download/#store=app/' + app + '"');
+    expect(html).toContain(
+      slug === "photoshop"
+        ? 'href="/apps/reviews/photocraft/"'
+        : 'href="/download/#store=app/' + app + '"',
+    );
     // oracle-change: Use the editor showing the same file readers can download.
-    expect(html).toContain('src="' + page.shot.src);
+    expect(html).toContain('src="' + page.shot?.src);
     for (const content of [html, markdown]) {
       expect(content).toContain(source);
       expect(content).toContain(mod);
-      expect(content).toContain("/download/#store=app/" + app);
+      expect(content).toContain(
+        slug === "photoshop"
+          ? "/apps/reviews/photocraft/"
+          : "/download/#store=app/" + app,
+      );
     }
   },
 );
 
-it("includes the editable drawing pairs in every language and keeps the PDF test in its English edition", () => {
+it("includes the editable drawing pairs in every translated edition and keeps the PDF test in its English edition", () => {
   const pages = buildAlternativesPages(undefined);
   const diagrams = pages.filter((p) =>
     p.path.endsWith("/alternatives/tldraw/"),
@@ -204,27 +420,86 @@ it("includes the editable drawing pairs in every language and keeps the PDF test
       "-palette.tldr",
       "-palette.excalidraw",
     ]) {
-      expect(page.markdown).toContain(
-        "/store-preview/samples/bug-triage" + suffix,
-      );
+      // oracle-change: The checked English guide links no sample drawings.
+      expect(
+        page.markdown?.includes("/store-preview/samples/bug-triage" + suffix),
+      ).toBe(page.path !== "/apps/alternatives/tldraw/");
     }
-    expect(page.markdown).toContain("Triage");
+    // oracle-change: Only the editions with the drawings name their title.
+    expect(page.markdown?.includes("Triage")).toBe(
+      page.path !== "/apps/alternatives/tldraw/",
+    );
   }
   expect(
     pages
       .filter((p) => p.markdown?.includes("fieldwork-ordered.pdf"))
       .map((p) => p.path),
-  ).toEqual(["/apps/alternatives/figma/"]);
+    // oracle-change: The checked Figma guide replaced that exercise, so no guide sends readers to the file.
+  ).toEqual([]);
+});
+
+// oracle-change: Lead with the two editors that open Figma files, regardless of scores.
+it("leads the Figma guide with FigCraft and OpenPencil before Agent-Native Design", async () => {
+  const path = "/apps/alternatives/figma/";
+  const page = await loader({
+    params: { slug: "figma" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Expected a comparison");
+  expect(page.items.map((item) => item.path)).toEqual([
+    "/apps/store/figcraft/",
+    "/apps/store/openpencil/",
+    "/apps/store/design/",
+  ]);
+  expect(
+    page.tasks.filter((t) => t.mod.app === "figcraft").map((t) => t.mod.id),
+  ).toEqual(modsForApp("figcraft").map((m) => m.id));
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  const markdown = buildAlternativesPages(undefined).find(
+    (entry) => entry.path === path,
+  )?.markdown;
+  expect(html.indexOf('id="prices"')).toBeGreaterThan(
+    html.indexOf('id="matrix"'),
+  );
+  expect(html).toContain('href="/download/#store=app/figcraft"');
+  expect(html).toContain("how much of that work comes with you?");
+  const section =
+    html.split('id="option-figcraft"')[1]?.split('id="option-openpencil"')[0] ??
+    "";
+  expect(section).toMatch(
+    /href="\/apps\/reviews\/figcraft\/"[^>]*border-solid|border-solid[^>]*href="\/apps\/reviews\/figcraft\/"/,
+  );
+  expect(section.indexOf("/download/#store=app/figcraft")).toBeGreaterThan(
+    section.indexOf("Read our FigCraft review"),
+  );
+  expect(markdown).toContain("/apps/store/figcraft/");
+  for (const content of [html, markdown])
+    expect(content).toContain("https://www.figma.com/pricing/");
+  for (const [id, name] of [
+    ["figcraft", "FigCraft"],
+    ["openpencil", "OpenPencil"],
+  ]) {
+    expect(html).toContain('href="/apps/reviews/' + id + '/"');
+    expect(html).toContain("Read our " + name + " review");
+    expect(markdown).toContain(
+      `[Read our ${name} review](${siteUrl}/apps/reviews/${id}/)`,
+    );
+  }
+  // Agent-Native Design has no review, so nothing links to one.
+  expect(html).not.toContain("Read our Agent-Native Design review");
+  expect(markdown).not.toContain("Read our Agent-Native Design review");
 });
 
 it.each([
   "photoshop",
-  "figma",
-  "acrobat",
-  "illustrator",
-  "word",
-  "lightroom",
-  "tldraw",
+  // oracle-change: Acrobat, Word, Lightroom, Figma and Illustrator now bring their own checked page files, without the old exercise.
+  // oracle-change: The checked tldraw guide has no exercise, which is tested below.
 ])(
   "puts the decision and sources before the %s exercise on both surfaces",
   async (slug) => {
@@ -250,11 +525,26 @@ it.each([
       (entry) => entry.path === path,
     )?.markdown;
     // oracle-change: Design guides now introduce the request inline beside the mod examples.
-    expect(html).toContain(page.decision ? choice.prompt : "<blockquote");
+    const shown = decodeHtml(html);
+    expect(shown).toContain(page.decision ? choice.prompt : "<blockquote");
     expect(markdown).toContain("> " + choice.prompt);
     expect(html).toContain(
       "/apps/mods/?app=" + page.items[0]?.path.split("/").at(-2),
     );
+    if (slug === "photoshop") {
+      // oracle-change: The PSD handoff section replaces the old two-editor summary.
+      for (const content of [shown, markdown]) {
+        assert.isDefined(content);
+        for (const term of [
+          "/apps/reviews/photocraft/",
+          "/apps/reviews/compositor/",
+          ...[...choice.voices, ...choice.sources].map(({ url }) => url),
+        ])
+          assert.include(content, term);
+        assert.notInclude(content, "Where they differ");
+      }
+      return;
+    }
     for (const [, left, right] of choice.rows) {
       for (const cell of [left, right]) {
         const parts = cell.split("**");
@@ -262,12 +552,12 @@ it.each([
         const phrase = parts.at(1);
         assert.isDefined(phrase);
         expect(phrase.trim()).toBeTruthy();
-        expect(html).toContain(">" + phrase + "</strong>");
+        expect(shown).toContain(">" + phrase + "</strong>");
         expect(markdown).toContain("**" + phrase + "**");
       }
     }
     expect(html).not.toContain("**");
-    for (const content of [html, markdown]) {
+    for (const content of [shown, markdown]) {
       if (!content) throw new Error("No comparison content");
       expect(content).toContain("Where they differ");
       for (const { url } of [...choice.voices, ...choice.sources])
@@ -280,14 +570,15 @@ it.each([
   },
 );
 
-it("shows the return trip and leads with Tidy diagram for Excalidraw", async () => {
+it("leaves out the old exercise and leads with Tidy diagram for Excalidraw", async () => {
   const slug = "tldraw";
   const page = await loader({
     params: { slug },
     request: new Request(siteUrl + "/apps/alternatives/tldraw/"),
   });
-  if (!("choice" in page) || !page.choice)
-    throw new Error("Missing comparison");
+  // oracle-change: The checked guide has no decision table or return trip, and still leads with Tidy diagram.
+  if (!("tasks" in page)) throw new Error("Missing comparison");
+  expect(page.choice).toBeUndefined();
   expect(page.tasks.at(0)?.mod.id).toBe("excalidraw-tidy-diagram");
   expect(page.tasks.map(({ mod }) => mod.id).sort()).toEqual(
     modsForApp("excalidraw")
@@ -301,7 +592,7 @@ it("shows the return trip and leads with Tidy diagram for Excalidraw", async () 
       </MemoryRouter>
     </AgentNativeI18nProvider>,
   );
-  expect(html).toContain("return-trip.webp");
+  expect(html).not.toContain("return-trip.webp");
   expect(html).toContain("Miro alternatives");
   expect(html).toContain("Lucidchart alternatives");
 });
@@ -321,7 +612,13 @@ it("names guide destinations and keeps app badges off directory links", async ()
   );
   expect(page.items).toHaveLength(alternatives.length);
   for (const guide of alternatives) {
-    const card = html.split('href="' + guide.path + '"')[1]?.split("</a>")[0];
+    // oracle-change: A card with a clip has its logo before the title's link, so
+    // read from the link before it to the link after it.
+    const parts = html.split('href="' + guide.path + '"');
+    const card = [
+      parts.at(0)?.split('href="').at(-1),
+      parts.at(1)?.split('href="').at(0),
+    ].join("");
     const name: string | undefined = page.items.find(
       ({ path }) => path === guide.path,
     )?.name;
@@ -331,8 +628,10 @@ it("names guide destinations and keeps app badges off directory links", async ()
     // oracle-change: A guide shows the named product’s mark, paired with the app only for direct comparisons.
     expect(card).toContain("/store-preview/brands/" + guide.slug + ".png");
   }
-  expect(html).toContain("FigCraft vs. Figma");
-  expect(html).toContain("PhotoCraft vs. Photoshop");
+  // oracle-change: Every English comparison now uses one title pattern.
+  expect(html).toContain("Best free Figma alternatives in 2027");
+  // oracle-change: Keep the full product name in the comparison heading and directory.
+  expect(html).toContain("Best free Adobe Photoshop alternatives in 2027");
 });
 
 it("lets readers compare Miro alternatives before offering either app", async () => {
@@ -354,21 +653,39 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   )?.markdown;
   assert.isDefined(markdown);
   for (const content of [html, markdown]) {
-    expect(content).toContain("Customize the source");
+    // oracle-change: The checked grid has its own rows, and names the feature this way.
+    expect(content).toContain("Turn Mermaid text into a diagram");
     // oracle-change: The comparison now leads directly into the products.
     expect(content).not.toContain("For a team retrospective");
     expect(content).not.toContain("Moving an existing board");
     // oracle-change: A single feature matrix replaces the duplicated prose table.
     expect(content).toContain("Feature comparison");
-    expect(content.indexOf("Feature comparison")).toBeLessThan(
-      content.indexOf("Our recommendation"),
+    // oracle-change: The verdict is now a question, also named in the page navigation.
+    // oracle-change: The page lead reworded this text.
+    const verdict = content.lastIndexOf("Should you switch?");
+    expect(content.indexOf("Feature comparison")).toBeLessThan(verdict);
+    // oracle-change: The guide cites Miro’s pricing page for plan limits.
+    expect(content).toContain("https://miro.com/pricing/");
+    // oracle-change: Only Miro’s help center says it has no offline mode, so the grid cites it.
+    expect(content).toContain(
+      "https://help.miro.com/hc/en-us/articles/360017731553-System-requirements",
     );
-    expect(content).toContain("https://help.miro.com/");
     for (const app of ["excalidraw", "mermaid"]) {
-      const get = content.indexOf("/download/#store=app/" + app);
-      // oracle-change: Compare first, then show each editor before migration and workshop advice.
-      expect(get).toBeGreaterThan(content.indexOf("Customize the source"));
-      expect(get).toBeLessThan(content.indexOf("Our recommendation"));
+      // oracle-change: The Markdown edition of a guide with its own file links each app's Store page.
+      const get =
+        content === html
+          ? html.indexOf("/download/#store=app/" + app)
+          : content.lastIndexOf(
+              "/apps/store/" + app + "/",
+              content.indexOf("## Pictures"),
+            );
+      // oracle-change: Each app's Get button now sits in its own section. The Markdown edition lists the apps before the comparison too.
+      expect(get).toBeGreaterThan(
+        content === html
+          ? html.indexOf('id="option-' + app + '"')
+          : content.indexOf("## Top alternatives"),
+      );
+      expect(get).toBeLessThan(verdict);
       expect(content).toContain("/apps/store/" + app + "/");
     }
   }
@@ -376,16 +693,35 @@ it("lets readers compare Miro alternatives before offering either app", async ()
   assert.isDefined(intro);
   expect(intro).toContain('href="#option-mermaid"');
   expect(intro.split("<h1")[0]).toContain("/store-preview/brands/miro.png");
-  expect(intro).not.toContain("Excalidraw for live sketching");
-  expect(html).toContain("Excalidraw for live sketching");
+  // oracle-change: The checked guide opens the Excalidraw section with its own words.
+  const words =
+    // oracle-change: The app’s own sentence is the only one above the good points.
+    alternativesGuide("miro")?.apps.excalidraw?.intro;
+  assert.isDefined(words);
+  // oracle-change: Compare the full introduction across the inline benefit highlight.
+  const plain = words.replaceAll("**", "");
+  const visible = (markup: string) =>
+    decodeHtml(markup.replace(/<\/?strong\b[^>]*>/g, ""));
+  expect(visible(intro)).not.toContain(plain);
+  expect(visible(html)).toContain(plain);
+  expect(html).toMatch(
+    /<strong[^>]*>join by link without signing up<\/strong>/,
+  );
   expect(intro).not.toContain("agentnative-app:");
-  // oracle-change: Both editors now appear before any install action.
-  for (const item of page.items) {
-    expect(intro).toContain(item.image);
-  }
+  // oracle-change: Excalidraw shows our own clips and no Store screenshot.
+  const apps:
+    | Partial<NonNullable<ReturnType<typeof alternativesGuide>>["apps"]>
+    | undefined = alternativesGuide("miro")?.apps;
+  expect(apps?.excalidraw?.slides?.map(({ src }) => src)).toEqual([
+    excalidrawPlan.poster,
+    excalidrawStroke.poster,
+  ]);
+  const first = apps?.mermaid?.slides?.at(0)?.src;
+  assert.isDefined(first);
+  expect(html).toContain(first);
 });
 
-it("shows only WordCraft above the Google Docs alternative heading", async () => {
+it("shows Google Docs above its alternatives heading", async () => {
   const slug = "google-docs";
   const path = "/apps/alternatives/google-docs/";
   const page = await loader({
@@ -402,15 +738,15 @@ it("shows only WordCraft above the Google Docs alternative heading", async () =>
   );
   const [opening, heading] = html.split("<h1");
   assert.isDefined(heading);
-  expect(opening).toContain("/store-preview/icons/wordcraft.png");
-  expect(opening).not.toContain("/store-preview/brands/google-docs.png");
+  // oracle-change: Each comparison opens with the product readers want to replace.
+  expect(opening).toContain("/store-preview/brands/google-docs.png");
   expect(heading.split("</h1>")[0]).toContain(
-    "A free, open-source alternative to Google Docs",
+    "Best free Google Docs alternatives in 2027",
   );
 });
 
 it.each(["capcut", "google-photos"])(
-  "offers Get in the introduction only for a single app on %s",
+  "offers Get in the introduction and in the section of a single app on %s",
   async (slug) => {
     const path = "/apps/alternatives/" + slug + "/";
     const page = await loader({
@@ -429,49 +765,195 @@ it.each(["capcut", "google-photos"])(
     expect(firstAction).toBeGreaterThan(0);
 
     const app = slug === "capcut" ? "FilmCraft" : "Immich";
-    expect(page.title).toContain(app);
     expect(page.title).toContain(
       slug === "capcut" ? "CapCut" : "Google Photos",
     );
-    const table = html.indexOf('role="table"');
-    // oracle-change: Readers now see the interface before the matrix and the verdict after feedback.
+    const table = html.indexOf('id="matrix"');
+    // oracle-change: The apps with their pictures come first now, then Features. The verdict comes after feedback.
     const gallery = html.indexOf('id="interface"');
     expect(gallery).toBeGreaterThan(firstAction);
     expect(table).toBeGreaterThan(gallery);
     expect(html.indexOf('id="recommendation"')).toBeGreaterThan(
       html.indexOf('id="reports"'),
     );
-    const perspective = page.reading?.perspective;
-    assert.isDefined(perspective);
     const markdown = buildAlternativesPages(undefined).find(
       (entry) => entry.path === path,
     )?.markdown;
     assert.isDefined(markdown);
-    expect(markdown).toContain(perspective.text);
-    assert.isDefined(perspective.source);
-    expect(html).toContain(perspective.source.url);
-    expect(markdown).toContain(perspective.source.url);
+    // oracle-change: Both guides bring their own recommendation and sources.
+    const guide = guideData(slug);
+    assert.isDefined(guide?.takeaway);
+    expect(markdown).toContain(guide.takeaway);
+    const url =
+      slug === "google-photos"
+        ? "https://docs.immich.app/features/command-line-interface"
+        : "https://www.capcut.com/help/export-videos-in-capcut";
+    expect(html).toContain(url);
+    expect(markdown).toContain(url);
 
     expect(page.description).not.toContain("x64");
     expect(html).not.toContain("**");
     const opening = html.split("<h1")[0];
-    // oracle-change: Only the app named above the subtitle gets a hero icon.
-    expect(opening).not.toContain("/store-preview/brands/");
-    expect(opening).toContain("/store-preview/icons/");
-    // oracle-change: CapCut readers see the optional Zoom clicks tool in the opening screenshot.
-    const heroSrc =
-      slug === "capcut"
-        ? "/store-preview/mods/filmcraft-zoom-clicks.webp"
-        : page.shot.src;
-    const hero = html.indexOf('src="' + heroSrc);
-    expect(firstAction).toBeLessThan(hero);
-    expect(hero).toBeLessThan(table);
-    expect(html.slice(hero, table).includes("optional Zoom clicks mod")).toBe(
-      slug === "capcut",
-    );
+    // oracle-change: Each comparison opens with the product readers want to replace.
+    expect(opening).toContain("/store-preview/brands/" + slug + ".png");
+    // oracle-change: The opening picture is the first picture of the guide's first app.
+    const id = slug === "capcut" ? "concat" : "immich";
+    const heroSrc = alternativesGuide(slug)?.apps[id]?.slides?.at(0)?.src;
+    // oracle-change: An app whose review has no pictures shows none above the grades.
+    const bare = withoutPictures(id);
+    const listing = storeApps.find((entry) => entry.id === id);
+    assert.isDefined(bare ? listing : heroSrc);
+    const listed = listing ? appScreenshots(listing).map(({ src }) => src) : [];
+    const hidden = bare ? [...listed, ...(heroSrc ? [heroSrc] : [])] : [];
+    const above = html.split("<table")[0];
+    for (const src of hidden) expect(above).not.toContain(src);
+    const hero = bare ? firstAction : html.indexOf('src="' + heroSrc);
+    expect(bare || firstAction < hero).toBe(true);
+    // oracle-change: The pictures come before the feature table.
+    expect(bare || hero < table).toBe(true);
+    expect(html.slice(gallery)).not.toContain("optional Zoom clicks mod");
+    // oracle-change: A single app has Get in its own section and beside its free price. The CapCut guide also links to it from “Make your own mod”.
     expect(
       html.split("/download/#store=app/" + app.toLowerCase()),
-    ).toHaveLength(2);
+    ).toHaveLength(slug === "capcut" ? 5 : 4);
+  },
+);
+
+it("keeps the CapCut and Shotcut speed grades together with the explanation in HTML and Markdown", async () => {
+  const pages = buildAlternativesPages(undefined);
+  const renderGuide = async (locale: DocsLocale) => {
+    const path = sitePathForLocale("/apps/alternatives/capcut/", locale);
+    const page = await loader({
+      request: new Request(siteUrl + path),
+      params: { slug: "capcut", locale },
+    });
+    if (!("title" in page)) throw new Error(path);
+    const messages = await loadDocsMessages(locale);
+    assert(messages);
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale={locale}
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const markdown = pages.find((entry) => entry.path === path)?.markdown;
+    assert(markdown);
+    const headers = decodeHtml(
+      html.match(/<thead>[\s\S]*?<\/thead>/)?.at(0) ?? "",
+    ).replace(/<[^>]+>/g, " ");
+    expect(headers).toContain(messages.col.features);
+    return {
+      page,
+      html,
+      markdown,
+      headers,
+      performance: messages.col.performance,
+    };
+  };
+  const hub = await loader({
+    params: {},
+    request: new Request(siteUrl + "/apps/alternatives/"),
+  });
+  if (!("title" in hub)) throw new Error("Missing comparisons");
+  const cards = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter>
+        <StoreAlternatives page={hub} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(cards).toContain("/apps/alternatives/capcut/");
+  expect(cards).not.toMatch(
+    /We timed opening|4\.94 seconds in Shotcut|CapCut · Performance/,
+  );
+  const en = await renderGuide("en-US");
+  expect(en.headers).toContain("Performance");
+  expect(en.markdown).toContain("Performance · C");
+  expect(en.markdown).toContain("Performance · D");
+  // oracle-change: The explanation is in “About these grades”, right under the table.
+  const introduction = en.html.slice(
+    en.html.indexOf("</table>"),
+    en.html.indexOf('id="interface"'),
+  );
+  // oracle-change: FilmCraft joined, so the notes say why CapCut has a C and what the message costs Shotcut.
+  for (const text of [introduction, en.markdown]) {
+    expect(text).toContain("Without the opening job, CapCut would get a B.");
+    expect(text).toContain(
+      "Shotcut would score 45.1 instead of 23.9, still a D.",
+    );
+    expect(text).toContain(
+      "FilmCraft’s speed grade applies to the Mac app. Get installs the web edition, so it may feel different.",
+    );
+  }
+  for (const locale of DOCS_LOCALES.filter((code) => code !== "en-US")) {
+    // oracle-change: Current paired translations show every letter with the shared explanation.
+    const { page, html, markdown, headers, performance } =
+      await renderGuide(locale);
+    expect(headers).toContain(performance);
+    const notice = page.fieldwork?.trial?.pairedGradeNotice;
+    assert(notice);
+    expect(decodeHtml(html).split(notice)).toHaveLength(2);
+    expect(notice).toContain("FilmCraft");
+    expect(notice).toContain("Get");
+    expect(page.translatedSpeedNotes).toEqual([]);
+    expect(page.originalScores?.performance).toBeCloseTo(57.65, 2);
+    expect(page.scores?.map((row) => row.performance)).toHaveLength(4);
+    for (const row of page.scores ?? [])
+      expect(row.performance).toBeTypeOf("number");
+    expect(markdown).not.toContain("## Grades");
+    expect(markdown).not.toContain(performance + " ·");
+    // oracle-change: The translated test now provides a destination for each grade link.
+    expect(html).toContain('href="#performance"');
+    expect(html).toContain('id="performance"');
+    expect(markdown).not.toMatch(/#performance|id="performance"/);
+    expect(markdown).not.toMatch(
+      /We timed opening|4\.94 s|43\.23|Performance · A/,
+    );
+    expect(html).toContain("4.94 s");
+    expect(html).not.toMatch(/We timed opening|43\.23|Performance · A/);
+  }
+});
+
+it.each(["missing notice", "stale notice", "stale note"])(
+  "hides the whole paired speed test with a %s",
+  async (problem) => {
+    const locale = "ja-JP";
+    const source = bundles.loadGuideI18n(locale, "comparison", "capcut");
+    assert(source);
+    const bundle = { ...source };
+    const key =
+      problem === "stale note"
+        ? "cmp:capcut:trial.gn[FilmCraft]"
+        : "cmp:capcut:trial.pgn";
+    assert(bundle[key]);
+    if (problem === "missing notice") delete bundle[key];
+    else bundle[key] = { ...bundle[key], h: "stale" };
+    const spy = vi.spyOn(bundles, "loadGuideI18n").mockReturnValueOnce(bundle);
+    try {
+      const path = sitePathForLocale("/apps/alternatives/capcut/", locale);
+      const page = await loader({
+        params: { slug: "capcut", locale },
+        request: new Request(siteUrl + path),
+      });
+      if (!("title" in page)) throw new Error(path);
+      expect(page.stage2).toBeTruthy();
+      expect(page.fieldwork?.trial).toBeUndefined();
+      expect(page.originalScores?.performance).toBeNull();
+      expect(page.scores?.map((row) => row.performance)).toEqual([
+        null,
+        null,
+        null,
+        null,
+      ]);
+      expect(page.translatedSpeedNotes).toEqual([]);
+    } finally {
+      spy.mockRestore();
+    }
   },
 );
 
@@ -485,7 +967,11 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
     "vs-code",
   ]) {
     const guide = alternativeGuide(slug);
-    const perspective = guide?.perspective?.heading ?? guide?.takeaway;
+    const perspective =
+      // oracle-change: A guide with its own file brings its own recommendation.
+      guideData(slug)?.takeaway ??
+      guide?.perspective?.heading ??
+      guide?.takeaway;
     assert.isDefined(perspective);
     const path = "/apps/alternatives/" + slug + "/";
     const variants = pages.filter((entry) => entry.path.endsWith(path));
@@ -499,6 +985,7 @@ it("keeps English editorial perspectives out of localized comparison guides", ()
 });
 
 it("gives every English comparison a table and sourced questions that start closed", async () => {
+  const pages = buildAlternativesPages(undefined);
   for (const { slug, path } of alternatives) {
     const page = await loader({
       params: { slug },
@@ -516,27 +1003,159 @@ it("gives every English comparison a table and sourced questions that start clos
     expect(html).not.toMatch(
       /What we tried|What people reported|At a glance|What did .*? keep in 20 /,
     );
-    const grades = html.match(/aria-label="Feature coverage grade"/g) ?? [];
-    expect(grades.length).toBeGreaterThanOrEqual(2);
-    expect(html.match(/href="#pricing"/g)).toHaveLength(grades.length);
-    // oracle-change: One disclosure serves every product. Named task times can appear on cards.
-    const cards =
-      html.split('aria-label="Feature grades"')[1]?.split("</section>")[0] ??
+    // A Features grade’s panel lists the features behind it.
+    expect(html).not.toMatch(/checked enough of [^<]*features to grade them/);
+    // oracle-change: Every guide opens with the same grade table, one row per product.
+    const table =
+      html.split('aria-label="Grades for each app"')[1]?.split("</table>")[0] ??
       "";
-    expect(cards.match(/<details/g)).toHaveLength(1);
-    expect(cards.match(/href="#customization"/g)).toHaveLength(grades.length);
-    expect(cards).not.toMatch(/href="#interface"|Median time|\d+ screenshots?/);
+    // oracle-change: Skydive presents its evidence in the feature grid without a grades table.
+    // oracle-change: The dictation trial has its own speed letters outside the main grade table.
+    const hasGrades = !["openai-skydive", "wispr-flow"].includes(slug);
+    expect(Boolean(table)).toBe(hasGrades);
+    expect(table.match(/scope="row"/g) ?? []).toHaveLength(
+      !hasGrades
+        ? 0
+        : 1 +
+            page.items.length +
+            (alternativesGuide(slug)?.outside?.length ?? 0),
+    );
+    // oracle-change: A column is left out until one of the alternatives has a grade in it. Features and Development always stay.
+    const grades = (page.scores ?? []).map((row) => appValues(guideScore(row)));
+    const graded = [
+      // oracle-change: One app with a score is enough for Overall, the original included.
+      [
+        "Overall",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ overall }) => overall !== null,
+        ),
+      ],
+      ["Features", true],
+      // oracle-change: Compatibility stays without a grade too, wherever the apps open files or projects.
+      [
+        "Compatibility",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[1]?.applies !== false,
+        ),
+      ],
+      ["Performance", grades.some(({ cells }) => cells[2]?.value != null)],
+      // oracle-change: User feedback shows only with a grade, the original’s included. The counts are further down.
+      [
+        "User feedback",
+        [originalValues(page.originalScores), ...grades].some(
+          ({ cells }) => cells[3]?.value != null,
+        ),
+      ],
+      ["Development", true],
+    ] as const;
+    expect(
+      graded.map(([column]) => [
+        column,
+        table.includes(">" + column + "</th>"),
+      ]),
+    ).toEqual(graded.map(([name, show]) => [name, hasGrades && show]));
+    const columns = graded.flatMap(([column, shown]) =>
+      hasGrades && shown ? [] : [column],
+    );
+    for (const column of columns)
+      expect(html).not.toMatch(new RegExp(" · " + column + " · [A-D] · "));
+    // Each Store app's own section can get it, even when the page has only one.
+    const group = alternatives.find((guide) => guide.slug === slug);
+    for (const { id, name } of group?.apps ?? []) {
+      const section = html
+        .split(`id="option-${id}"`)[1]
+        ?.split('id="option-')[0]
+        ?.split('id="matrix"')[0];
+      // oracle-change: A held app has no Get button until its fix ships.
+      expect(section).toContain(name);
+      expect([section].join("").includes("Get " + name)).toBe(isReleased(id));
+    }
+    expect(html).toContain('id="prices"');
+    expect(html.includes("returned to the diagram’s original position")).toBe(
+      slug === "miro",
+    );
+    if (slug === "photoshop") {
+      assert.include(html, "If you keep that plan for Lightroom");
+      assert.include(
+        html,
+        "https://www.adobe.com/products/photoshop/plans.html",
+      );
+    }
     for (const match of html.matchAll(/href="#([^"]+)"/g)) {
       expect(html).toContain('id="' + match[1] + '"');
     }
+    // oracle-change: The first app follows the grades and the page navigation, with nothing in between.
+    expect(html).toMatch(
+      /<\/nav><section id="interface"[^>]*><h2 [^>]*>[^<]*<\/h2><section id="option-/,
+    );
+    // oracle-change: The apps lead, and User feedback stays inside each app's section. Features and Compatibility follow the last one.
+    expect(html.indexOf('id="matrix"')).toBeGreaterThan(
+      html.lastIndexOf(' id="option-'),
+    );
+    // oracle-change: A workflow’s pictures are in the section of the app they show, never in one of their own.
+    expect(html).not.toMatch(/id="workflows"|>Workflows</);
+    const markdown = pages.find((entry) => entry.path === path)?.markdown;
+    expect(markdown).not.toContain("## What’s it like to use?");
+    if (slug === "granola") {
+      for (const source of [
+        "/issues/448",
+        "/issues/444",
+        "/discussions/1720",
+        "/issues/377",
+      ]) {
+        assert.include(html, source);
+        assert.include(markdown ?? "", source);
+      }
+      assert.include(html, "/apps/store/meetily/");
+      assert.include(html, "/download/#store=app/meetily");
+      assert.notInclude(html, "/apps/store/anarlog/");
+      assert.notInclude(html, "/apps/store/yogurt/");
+    }
+    const { placed } = studyPictures(slug, [
+      ...(group?.apps ?? []),
+      ...(alternativesGuide(slug)?.outside ?? []),
+    ]);
+    for (const [id, pictures] of placed)
+      for (const { src } of pictures) {
+        const section = html
+          .split(`id="option-${id}"`)[1]
+          ?.split(/id="(?:option-|matrix")/)[0];
+        expect(section).toContain(src);
+        expect(markdown).toContain(src);
+      }
+    // oracle-change: Untimed checks retain evidence without a performance anchor or score.
+    // oracle-change: A separate pair can have verified tasks even when the full matrix has no times.
+    const timed =
+      hasGuideTimings(page.fieldwork?.trial) ||
+      // oracle-change: The checked VS Code guide leaves out the old timings, like any other guide without a trial.
+      page.fieldwork?.additionalTrials?.some(hasGuideTimings) === true;
     const ids = [
       "interface",
+      ...(html.includes('id="reports"') ? ["reports"] : []),
       "matrix",
-      "reports",
+      ...(html.includes('id="file-compatibility"')
+        ? ["file-compatibility"]
+        : []),
+      // oracle-change: The dictation guide has timings without a Development section.
+      ...(timed ? ["performance"] : []),
+      // oracle-change: Every guide has public activity again, since Thunderbird joined the mail and calendar pages.
+      ...(hasGrades ? ["development", "customization"] : []),
+      ...(html.includes('id="editor-mods"') ? ["editor-mods"] : []),
       "recommendation",
       "questions",
     ];
-    if (page.fieldwork?.trial?.runs.length) ids.splice(2, 0, "performance");
+    expect(Boolean(page.scores?.length)).toBe(hasGrades);
+    for (const row of page.scores ?? []) {
+      expect(html.split('id="score-' + row.id + '"')).toHaveLength(2);
+    }
+    expect(html.includes('id="performance"')).toBe(timed);
+    expect(html).not.toMatch(
+      /href="#scoring" aria-label="[^"]+ · Performance"/,
+    );
+    expect(html).not.toMatch(/More tasks ·\s*·/);
+    expect(html).not.toMatch(/5\.59 seconds|1\.42 seconds/);
+    expect(table).not.toContain("#psd-reader");
+    expect(!timed && table.includes('href="#performance"')).toBe(false);
     let previous = -1;
     for (const id of ids) {
       const pos = html.indexOf('id="' + id + '"');
@@ -549,7 +1168,8 @@ it("gives every English comparison a table and sourced questions that start clos
     const section = tail.split("</section>")[0] ?? "";
     const items = section.match(/<details\b[\s\S]*?<\/details>/g) ?? [];
     // oracle-change: Each guide now includes at least five sourced questions.
-    expect(items.length).toBeGreaterThanOrEqual(5);
+    // oracle-change: The checked DataGrip guide answers four.
+    expect(items.length).toBeGreaterThanOrEqual(slug === "datagrip" ? 4 : 5);
     for (const item of items) {
       expect(item).not.toMatch(/<details[^>]*\bopen[ =>]/);
       expect(item).toMatch(/<summary[^>]*>[^<]+\?/);
@@ -558,7 +1178,7 @@ it("gives every English comparison a table and sourced questions that start clos
   }
 });
 
-it.each(["tinypng", "lucidchart", "outlook"])(
+it.each(["tinypng", "lucidchart", "miro", "outlook"])(
   "offers a full-size screenshot with a descriptive label on %s",
   async (slug) => {
     const path = "/apps/alternatives/" + slug + "/";
@@ -578,17 +1198,506 @@ it.each(["tinypng", "lucidchart", "outlook"])(
       html.matchAll(/<[i]mg\s[^>]*loading="eager"[^>]*>/g),
       (match) => match[0],
     );
-    expect(screenshots).toHaveLength(slug === "lucidchart" ? 3 : 1);
+    // oracle-change: Excalidraw and Squoosh show the cleared clips from their own sections, so the first app opens each guide.
+    // oracle-change: Thunderbird adds a third screenshot to the Outlook guide.
+    const count = { tinypng: 3, lucidchart: 3, miro: 2, outlook: 3 }[slug];
+    expect(screenshots).toHaveLength(count ?? 0);
+    // oracle-change: Excalidraw opens both guides with the first picture of its clip.
+    expect(Boolean(screenshots[0]?.includes("/excalidraw-clip"))).toBe(
+      slug === "miro" || slug === "lucidchart",
+    );
     for (const screenshot of screenshots) {
       const alt = screenshot.match(/alt="([^"]+)"/)?.[1];
       expect(alt).toBeTruthy();
       expect(page.items.map((item) => item.name)).not.toContain(alt);
     }
-    const src = screenshots.at(0)?.match(/src="([^"]+)"/)?.[1];
-    expect(html).toContain('href="' + src + '"');
-    expect(html.includes("199 kB")).toBe(slug === "tinypng");
-    expect(html.includes("sample inbox can’t send or receive mail")).toBe(
+    for (const screenshot of screenshots.slice(0, 1)) {
+      const src = screenshot.match(/src="([^"]+)"/)?.[1];
+      expect(html).toContain('href="' + src + '"');
+    }
+    // oracle-change: The checked TinyPNG guide replaced the old size-limit test, so its 199 kB result is gone.
+    expect(html).not.toContain("199 kB");
+    // oracle-change: The checked Outlook guide says this in its answer about the Store version.
+    expect(html.includes("can read mail you saved on this computer")).toBe(
       slug === "outlook",
     );
+  },
+);
+
+it("shows the same query in both apps in the DataGrip guide and Markdown", async () => {
+  const path = "/apps/alternatives/datagrip/";
+  const page = await loader({
+    request: new Request(siteUrl + path),
+    params: { slug: "datagrip" },
+  });
+  if (!("title" in page)) throw new Error("Missing DataGrip guide");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  // oracle-change: The checked guide shows its own pictures of the same two apps instead of the old CSV test.
+  const gallery = html.split('id="interface"')[1]?.split('id="matrix"')[0];
+  expect(gallery).toContain(
+    "/store-preview/guides/datagrip/query-datagrip.webp",
+  );
+  expect(gallery).toContain(
+    "/store-preview/guides/datagrip/query-dbeaver.webp",
+  );
+  // oracle-change: The checked guide leaves out the typed query, so both editions show the same query pictures.
+  expect(page.reading).toBeUndefined();
+  const markdown = buildAlternativesPages("true").find(
+    (item) => item.path === path,
+  )?.markdown;
+  expect(markdown).toContain("/guides/datagrip/query-datagrip.webp");
+  expect(markdown).toContain("/guides/datagrip/query-dbeaver.webp");
+});
+
+it("says which edition of Pixelmator Pro has the grade", async () => {
+  const path = "/apps/alternatives/pixelmator/";
+  const page = await loader({
+    params: { slug: "pixelmator" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Missing Pixelmator Pro guide");
+  const html = decodeHtml(
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter initialEntries={[path]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    ),
+  );
+  const markdown = buildAlternativesPages("true").find(
+    (item) => item.path === path,
+  )?.markdown;
+  const edition = "We graded version 5.0 of Pixelmator Pro";
+  expect(originalValues(page.originalScores).cells[0]?.value).not.toBeNull();
+  expect(html.split('id="interface"')[0]).toContain(edition);
+  expect(markdown).toContain(edition);
+  const timed =
+    "We timed Compositor 1.9.5. We haven’t timed 2.1.1, the version used for most checks on this page.";
+  expect(html.split('id="interface"')[0]).toContain(timed);
+  expect(markdown?.split("## Top alternatives")[0]).toContain(timed);
+});
+
+it("names the version we timed in the reader’s language", async () => {
+  const page = await loader({
+    params: { slug: "pixelmator", locale: "de-de" },
+    request: new Request(siteUrl + "/de-de/apps/alternatives/pixelmator/"),
+  });
+  if (!("title" in page)) throw new Error("Missing Pixelmator Pro guide");
+  const messages = await loadDocsMessages("de-DE");
+  if (!messages) throw new Error("Missing German catalog");
+  const html = decodeHtml(
+    renderToStaticMarkup(
+      <AgentNativeI18nProvider
+        catalog={docsI18nCatalog}
+        initialLocale="de-DE"
+        initialMessages={messages}
+      >
+        <MemoryRouter initialEntries={["/de-de/apps/alternatives/pixelmator/"]}>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    ),
+  );
+  expect(html).toContain(
+    "Wir haben die Geschwindigkeit von Compositor 1.9.5 gemessen.",
+  );
+});
+
+it("shows the alternatives first and the original app last", async () => {
+  const path = "/apps/alternatives/lightroom/";
+  const page = await loader({
+    params: { slug: "lightroom" },
+    request: new Request(siteUrl + path),
+  });
+  if (!("title" in page)) throw new Error("Missing Lightroom guide");
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={page} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  // The front picture is darktable’s first slide, so its clip plays there too.
+  expect(html.split("<table")[0]).toContain("<video");
+  const order = [
+    ...Object.keys(alternativesGuide("lightroom")?.apps ?? {}),
+    "original",
+  ].map((id) => "option-" + id);
+  expect(order.length).toBeGreaterThan(2);
+  const found = (text: string, pattern: RegExp) =>
+    [...text.matchAll(pattern)].map(([, id]) => id);
+  expect(found(html, / id="(option-[^"]+)"/g)).toEqual(order);
+  // The menu marks the app being read, so it follows the page.
+  const menu = html.split('popover="auto"')[1]?.split("</ul>")[0] ?? "";
+  expect(found(menu, /href="#(option-[^"]+)"/g)).toEqual(order);
+  // The table keeps the original first, to compare against.
+  const table = html.split("<tbody")[1]?.split("</tbody>")[0] ?? "";
+  expect(found(table, /href="#(option-[^"]+)"/g)[0]).toBe("option-original");
+  const markdown =
+    buildAlternativesPages("true").find((item) => item.path === path)
+      ?.markdown ?? "";
+  const products = markdown
+    .split("## Top alternatives")[1]
+    ?.split("\n## ")[0]
+    ?.match(/^### .+/gm);
+  expect(products).toHaveLength(order.length);
+  expect(products?.at(-1)).toContain("Lightroom");
+});
+
+it.each([
+  ["photoshop", "photocraft"],
+  ["premiere-pro", "filmcraft"],
+  ["final-cut-pro", "filmcraft"],
+  ["capcut", "filmcraft"],
+  ["powerpoint", "deckcraft"],
+])(
+  "keeps the %s guide’s %s window, which its text describes",
+  async (slug, id) => {
+    const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+    const page = await loader({ params: { slug }, request });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const poster = appClip({ id })?.poster;
+    assert.isDefined(poster);
+    expect(html).not.toContain(poster);
+  },
+);
+
+it.each([
+  ["after-effects", "effectcraft"],
+  ["after-effects", "hyperframes"],
+  ["solidworks", "solidcraft"],
+])(
+  "shows the clip at the top of the %s guide and in %s’s section",
+  async (slug, id) => {
+    const request = new Request(siteUrl + "/apps/alternatives/" + slug + "/");
+    const page = await loader({ params: { slug }, request });
+    if (!("title" in page)) throw new Error("Expected a comparison");
+    const html = renderToStaticMarkup(
+      <AgentNativeI18nProvider catalog={docsI18nCatalog} initialLocale="en-US">
+        <MemoryRouter>
+          <StoreAlternatives page={page} />
+        </MemoryRouter>
+      </AgentNativeI18nProvider>,
+    );
+    const poster = appClip({ id })?.poster;
+    assert.isDefined(poster);
+    expect(html.split("<table")[0]).toContain(poster);
+    const section = html.split(`id="option-${id}"`).at(1);
+    expect(section?.split("</section>")[0]).toContain(poster);
+  },
+);
+
+it.each([
+  [
+    "arc",
+    "Leistung (Brave Browser): Diese Bewertung ist ein Grenzfall. Mit einer ausgelassenen Runde liegt der Wert zwischen 49.5 und 50.3.",
+  ],
+  ["solidworks", "Wir haben SolidCraft 0.71.0 unter Windows gemessen."],
+  [
+    "lightroom",
+    "Wir haben die Geschwindigkeit von Lightroom Classic gemessen, der Desktop-App aus demselben Adobe-Abo.",
+  ],
+])(
+  "says what readers need to know about the speed grades on the German %s page",
+  async (slug, note) => {
+    const path = "/de-de/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug, locale: "de-de" },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error("Missing guide: " + slug);
+    const messages = await loadDocsMessages("de-DE");
+    if (!messages) throw new Error("Missing German catalog");
+    const html = decodeHtml(
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="de-DE"
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      ),
+    );
+    expect(html).toContain(note);
+  },
+);
+
+it.each([
+  ["photoshop", ["photocraft", "compositor"]],
+  ["capcut", ["filmcraft", "shotcut", "kdenlive"]],
+  ["premiere-pro", ["filmcraft"]],
+  ["final-cut-pro", ["filmcraft"]],
+] as const)(
+  "keeps %s speed grades with their translated limits",
+  async (slug, ids) => {
+    for (const locale of ["de-DE", "hi-IN"] as const) {
+      const path = sitePathForLocale(
+        "/apps/alternatives/" + slug + "/",
+        locale,
+      );
+      const page = await loader({
+        params: { slug, locale },
+        request: new Request(siteUrl + path),
+      });
+      if (!("title" in page)) throw new Error(path);
+      const messages = await loadDocsMessages(locale);
+      assert(messages);
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+      if (slug === "photoshop") {
+        const review = sitePathForLocale("/apps/reviews/photocraft/", locale);
+        assert(
+          html.includes('href="' + review + '#template-test"'),
+          "Keep the review language and section",
+        );
+        for (const section of ["matrix", "prices"]) {
+          const content = html
+            .split('id="' + section + '"')
+            .at(1)
+            ?.split("</section>")
+            .at(0);
+          assert(
+            content?.includes('href="' + review + '"'),
+            path + section + " missing " + review,
+          );
+        }
+      }
+      for (const id of ids) {
+        const row = page.scores?.find((item) => item.id === id);
+        assert(row, path + id);
+        const note = "performanceNote" in row ? row.performanceNote : undefined;
+        const translated =
+          typeof note === "string" &&
+          page.translatedSpeedNotes.some((text) => text.includes(note)) &&
+          decodeHtml(html).includes(note);
+        // oracle-change: Paired trials explain all rows together, including rows without an individual note.
+        const paired = page.fieldwork?.trial?.pairedGradeNotice;
+        // oracle-change: GIMP and PhotoCraft are now graded in the test with Photoshop itself, so no mismatch is left to explain beside them.
+        const direct =
+          page.fieldwork?.trial?.runs.some((run) => run.app === "PhotoCraft") &&
+          ["gimp", "photocraft"].includes(id);
+        expect(
+          row.performance === null ||
+            direct ||
+            translated ||
+            Boolean(paired && decodeHtml(html).includes(paired)),
+        ).toBe(true);
+        const headers = html.match(/<thead>[\s\S]*?<\/thead>/)?.[0] ?? "";
+        const column = [
+          ...headers.matchAll(/<th\b[^>]*>([\s\S]*?)<\/th>/g),
+        ].findIndex((match) => match.at(1)?.includes(messages.col.performance));
+        const cells = html
+          .split('id="score-' + id + '"')
+          .at(1)
+          ?.split("</tr>")
+          .at(0);
+        assert(cells || column === -1, path + id);
+        const cell = [
+          ...(cells ?? "").matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/g),
+        ];
+        const value = column > 0 ? cell.at(column - 1)?.at(1) : undefined;
+        expect(Boolean(value?.includes("<strong"))).toBe(
+          row.performance !== null,
+        );
+        expect(html).not.toContain("FilmCraft got its speed letter");
+      }
+    }
+  },
+);
+
+it("says what the original costs once, above the comparison's price cards", () => {
+  const plans = originalGuide("figma")?.plans;
+  assert(plans);
+  const markdown = buildAlternativesPages(undefined).find(
+    (entry) => entry.path === "/apps/alternatives/figma/",
+  )?.markdown;
+  assert.isDefined(markdown);
+  expect(markdown.split(plans)).toHaveLength(2);
+  expect(markdown).toContain(`## Price\n\n${plans}\n\n- [`);
+});
+
+it("keeps every Photoshop app and overall score when localized speed notes are unavailable", async () => {
+  const slug = "photoshop";
+  const locale = "ja-JP";
+  const path = sitePathForLocale("/apps/alternatives/photoshop/", locale);
+  const page = await loader({
+    params: { slug, locale },
+    request: new Request(siteUrl + path),
+  });
+  const en = await loader({
+    params: { slug },
+    request: new Request(siteUrl + "/apps/alternatives/photoshop/"),
+  });
+  assert("title" in page && "title" in en && en.scores);
+  const scores = en.scores.map((row) => localizedSpeed(row, true));
+  const messages = await loadDocsMessages(locale);
+  assert(messages);
+  const html = renderToStaticMarkup(
+    <AgentNativeI18nProvider
+      catalog={docsI18nCatalog}
+      initialLocale={locale}
+      initialMessages={messages}
+    >
+      <MemoryRouter initialEntries={[path]}>
+        <StoreAlternatives page={{ ...page, stage2: null, scores }} />
+      </MemoryRouter>
+    </AgentNativeI18nProvider>,
+  );
+  expect(html).toContain('id="score-gimp"');
+  const gimp = html.split('id="score-gimp"').at(1)?.split("</tr>").at(0);
+  expect(gimp).toContain("開く操作のみ");
+  expect(gimp).not.toContain("opening files only");
+  expect(html).not.toContain('href="#option-gimp"');
+  for (const original of en.scores) {
+    const row = scores.find((item) => item.id === original.id);
+    assert(row);
+    const product = appValues(guideScore(row));
+    const english = appValues(guideScore(original));
+    expect(product.overall).toBe(english.overall);
+    expect(product.measured).toBe(english.measured);
+    expect(product.cells.at(2)?.value).toBeNull();
+    expect(html).toContain('id="score-' + row.id + '"');
+  }
+});
+
+for (const { slug, names, sources } of [
+  {
+    slug: "openai-skydive",
+    names: ["Freefall", "Opensky", "DeskDive", "LocalDive"],
+    sources: [3443, 902, 365, 444].map((id) => "/issues/" + id),
+  },
+  {
+    slug: "wispr-flow",
+    names: ["Hex", "Handy", "OpenWhispr"],
+    sources: [
+      "/issues/4027",
+      ...[44899087, 48548002, 50898156, 47225335, 50052237].map(
+        (id) => "item?id=" + id,
+      ),
+    ],
+  },
+]) {
+  it.each(["en-US", "de-DE"] as const)(
+    "shows an ungraded " + slug + " grid with Get only for released apps in %s",
+    async (locale) => {
+      const path = "/apps/alternatives/" + slug + "/";
+      const page = await loader({
+        params: { slug, locale: locale.toLowerCase() },
+        request: new Request(siteUrl + path),
+      });
+      assert("title" in page);
+      expect(page.items).toEqual([]);
+      const html = renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale={locale}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={page} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+      expect(html).toContain("/store-preview/brands/" + slug + ".png");
+      for (const source of sources) expect(html).toContain(source);
+      expect(html).not.toContain('id="customization"');
+      for (const match of html.matchAll(/href="#([^"]+)"/g))
+        expect(html).toContain('id="' + match[1] + '"');
+      expect(html.includes("https://github.com/anomalyco/hex")).toBe(
+        slug === "wispr-flow",
+      );
+      for (const name of names) {
+        expect(html).toContain('id="option-' + name.toLowerCase() + '"');
+        const id = name.toLowerCase();
+        // oracle-change: Desktop 0.2.2305 makes OpenWhispr available through Get.
+        const listed = id === "hex" || id === "openwhispr";
+        expect(html.includes("/apps/store/" + id + "/")).toBe(listed);
+        expect(html.includes("/download/#store=app/" + id + '"')).toBe(listed);
+
+        expect(html).not.toContain('id="score-' + name.toLowerCase() + '"');
+      }
+    },
+  );
+}
+
+// oracle-change: The Midjourney page’s grades now come from one test, so it has no two-test notice.
+it.each(["conductor", "tableplus", "substance-3d-designer"])(
+  "links German %s grades to timings and translates the two-test notice",
+  async (slug) => {
+    const path = "/de-de/apps/alternatives/" + slug + "/";
+    const page = await loader({
+      params: { slug, locale: "de-de" },
+      request: new Request(siteUrl + path),
+    });
+    if (!("title" in page)) throw new Error(path);
+    const messages = await loadDocsMessages("de-DE");
+    assert(messages);
+    const renderPage = (data: typeof page) =>
+      renderToStaticMarkup(
+        <AgentNativeI18nProvider
+          catalog={docsI18nCatalog}
+          initialLocale="de-DE"
+          initialMessages={messages}
+        >
+          <MemoryRouter initialEntries={[path]}>
+            <StoreAlternatives page={data} />
+          </MemoryRouter>
+        </AgentNativeI18nProvider>,
+      );
+    const checkLinks = (html: string) => {
+      expect(html.includes('id="performance"')).toBe(true);
+      expect(html.split("<tbody")[1]?.split("</tbody>")[0]).toContain(
+        'href="#performance"',
+      );
+    };
+    const html = renderPage(page);
+    checkLinks(html);
+    expect(html.includes("Speed grades here come from two tests")).toBe(false);
+    expect(
+      html.includes(
+        page.separateTests?.linked
+          ? "war in zwei Tests dabei"
+          : "kommt in zwei Vergleichen vor",
+      ),
+    ).toBe(true);
+    if (slug === "midjourney") {
+      const fieldwork = page.fieldwork;
+      assert(fieldwork?.trial);
+      checkLinks(
+        renderPage({
+          ...page,
+          fieldwork: {
+            ...fieldwork,
+            trial: undefined,
+            additionalTrials: [fieldwork.trial],
+          },
+        }),
+      );
+    }
   },
 );

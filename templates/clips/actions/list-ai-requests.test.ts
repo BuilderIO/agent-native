@@ -32,8 +32,15 @@ vi.mock("@agent-native/core/server/request-context", () => ({
   getRequestUserEmail: () => "me@example.com",
 }));
 vi.mock("@agent-native/core/sharing", () => ({
-  accessFilter: (table: { ownerEmail: unknown }) =>
-    mocks.shared ? sql`true` : sql`${table.ownerEmail} = 'me@example.com'`,
+  accessFilter: (
+    table: { ownerEmail: unknown },
+    _shares: unknown,
+    _org: unknown,
+    role?: string,
+  ) =>
+    mocks.shared && role !== "editor"
+      ? sql`true`
+      : sql`${table.ownerEmail} = 'me@example.com'`,
 }));
 
 import { backgroundAgentTurnIdForReceipt } from "@agent-native/core/shared";
@@ -54,7 +61,7 @@ beforeEach(async () => {
   await client.query(`CREATE TABLE recordings (
     id TEXT PRIMARY KEY, owner_email TEXT NOT NULL, title TEXT NOT NULL,
     title_source TEXT NOT NULL, status TEXT NOT NULL, created_at TEXT NOT NULL,
-    expires_at TEXT, trashed_at TEXT
+    expires_at TEXT, trashed_at TEXT, edits_json TEXT NOT NULL DEFAULT '{}'
   )`);
   await client.query(`CREATE TABLE recording_transcripts (
     recording_id TEXT PRIMARY KEY, status TEXT NOT NULL,
@@ -88,6 +95,39 @@ describe("list-ai-requests title candidates", () => {
 });
 
 describe("list-ai-requests", () => {
+  it("rechecks previously queued transcript content on delivery", async () => {
+    mocks.shared = true;
+    await insertRecording("rec_shared", "Shared", "owner@example.com");
+    mocks.appState = [
+      {
+        key: "clips-workflow-rec_shared",
+        value: { requestedBy: "me@example.com" },
+      },
+      {
+        key: "clips-ai-request-rec_shared",
+        value: {
+          kind: "generate-workflow",
+          recordingId: "rec_shared",
+          transcriptText: "synthetic marker",
+        },
+      },
+    ];
+    expect(JSON.stringify(await listAiRequests.run({}))).toContain(
+      "synthetic marker",
+    );
+    await client.query("UPDATE recordings SET edits_json=$1", [
+      JSON.stringify({ trims: [], thumbnail: { kind: "frame", value: "0" } }),
+    ]);
+    expect(JSON.stringify(await listAiRequests.run({}))).toContain(
+      "synthetic marker",
+    );
+    await client.query("UPDATE recordings SET edits_json=$1", [
+      JSON.stringify({ trims: [{ startMs: 1, endMs: 2, excluded: true }] }),
+    ]);
+    expect(JSON.stringify(await listAiRequests.run({}))).not.toContain(
+      "synthetic marker",
+    );
+  });
   it("fills each accessible request's current title from its recording", async () => {
     await insertRecording("rec_mine", "Quarterly planning", "me@example.com");
     await insertRecording("rec_titled", "Live title", "me@example.com");

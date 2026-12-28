@@ -680,7 +680,10 @@ describe("database-scoped document properties", () => {
           databaseId: nextId("forged_database"),
         }),
       ),
-    ).rejects.toThrow(/not found/);
+    ).rejects.toMatchObject({
+      errorCode: "DATABASE_CONTEXT_NOT_FOUND",
+      statusCode: 404,
+    });
 
     const inaccessible = await createDatabase({ ownerEmail: COLLABORATOR });
     await expect(
@@ -690,7 +693,10 @@ describe("database-scoped document properties", () => {
           databaseId: inaccessible.databaseId,
         }),
       ),
-    ).rejects.toThrow();
+    ).rejects.toMatchObject({
+      errorCode: "DATABASE_CONTEXT_NOT_FOUND",
+      statusCode: 404,
+    });
   });
 
   it("keeps the requested membership separate from Page body hydration", async () => {
@@ -2625,7 +2631,10 @@ describe("content database soft-delete actions and reads", () => {
           databaseId: unrelated.databaseId,
         }),
       ),
-    ).rejects.toThrow("Document is not part of this database.");
+    ).rejects.toMatchObject({
+      errorCode: "DATABASE_CONTEXT_NOT_FOUND",
+      statusCode: 404,
+    });
     await expect(
       runWithRequestContext({ userEmail: COLLABORATOR }, () =>
         getDocumentAction.run({

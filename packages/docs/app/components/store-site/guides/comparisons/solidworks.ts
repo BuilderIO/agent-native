@@ -1,0 +1,357 @@
+import { solidworksTrial } from "../solidworks-performance";
+import type { GuideData } from "./types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const solidworks: GuideData = {
+  slug: "solidworks",
+  trial: solidworksTrial,
+  grid: {
+    apps: ["SOLIDWORKS", "SolidCraft", "FreeCAD"],
+    rows: [
+      {
+        id: "constrained-sketches",
+        name: "Sketches driven by dimensions",
+        values: ["verified", "verified", "verified"],
+        note: "In FreeCAD on Linux, changing the sketch width rebuilt the part.",
+        sources: [
+          "https://help.solidworks.com/2025/english/Solidworks/sldworks/c_FAQ_Sketch_Relations.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/sketching.md",
+          "https://wiki.freecad.org/Sketcher_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "solidworks-files",
+        name: "Part files (.SLDPRT)",
+        values: ["verified", "missing", "missing"],
+        note: "Neither app opened our native parts. SolidCraft excludes SLDASM assemblies too, and we didn’t try them in FreeCAD. Ask for STEP.",
+        sources: [
+          "https://help.solidworks.com/2026/english/solidworks/acadhelp/c_moving2d3d_types_files.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/step-import.md",
+          "https://wiki.freecad.org/Import_Export",
+        ],
+        tested: [2],
+      },
+      {
+        id: "assembly-motion",
+        name: "Assemblies with moving parts",
+        values: ["verified", "verified", "verified"],
+        note: "SOLIDWORKS calls the connections mates. SolidCraft’s assembly guide describes using joints to control how parts move. In FreeCAD on Linux we slid pins through a bracket.",
+        sources: [
+          "https://help.solidworks.com/2020/english/solidworks/sldworks/c_Mates_Overview_Assemblies.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/assemblies.md",
+          "https://wiki.freecad.org/Assembly_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "dimensioned-drawings",
+        name: "Dimensioned drawings",
+        values: ["verified", "verified", "verified"],
+        note: "SolidCraft documents drawing sheets with multiple views and dimensions. FreeCAD on Linux exported a dimensioned PDF. Our draft still needed hole callouts and pocket depth.",
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_Drawings_Overview_AcadHelp.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/features.md",
+          "https://wiki.freecad.org/TechDraw_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "step-files",
+        name: "STEP files",
+        values: ["verified", "verified", "verified"],
+        note: "SolidCraft’s file guide lists STEP import and export. The original sketches and mates stay behind. In FreeCAD on Linux, we could round edges on imported solids, though some colors changed.",
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/Sldworks/c_Step_Files.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+          "https://wiki.freecad.org/Import_Export",
+        ],
+        tested: [2],
+      },
+      {
+        id: "configurations",
+        name: "Several sizes of one part",
+        values: ["verified", "verified", "verified"],
+        note: "In FreeCAD on Linux we switched thicknesses by changing which spreadsheet cell the part used. FreeCAD also documents configuration tables.",
+        sources: [
+          "https://help.solidworks.com/2012/english/solidworks/sldworks/configurations_overview.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/parameters.md",
+          "https://wiki.freecad.org/Configuration_Tables",
+        ],
+        tested: [2],
+      },
+      {
+        id: "interference",
+        name: "Checks for parts that collide",
+        values: ["verified", "verified", "partial"],
+        note: "SolidCraft documents interference checks for solid parts; its STEP guide says those checks skip open surfaces. FreeCAD on Linux showed where two selected parts overlapped with Intersection.",
+        sources: [
+          "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_Interference_Detection.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/assemblies.md",
+          "https://wiki.freecad.org/Part_Common",
+        ],
+        tested: [2],
+      },
+      {
+        id: "threads",
+        name: "Threads",
+        values: ["verified", "verified", "verified"],
+        note: "In FreeCAD on Linux, choosing Threaded and Model Thread put the spiral into the geometry.",
+        sources: [
+          "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_thread_wizard.htm?id=23.6.39",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/features.md",
+          "https://wiki.freecad.org/PartDesign_Hole",
+        ],
+        tested: [2],
+      },
+      {
+        id: "flat-pattern",
+        name: "Sheet metal and flat patterns",
+        values: ["verified", "verified", "partial"],
+        note: "FreeCAD’s sheet metal tools are a free add-on called SheetMetal. On Linux, we had to install it separately.",
+        sources: [
+          "https://help.solidworks.com/2026/english/SolidWorks/sldworks/c_Exporting_to_DXF_or_DWG_Files.htm?format=P",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/sheet-metal.md",
+          "https://wiki.freecad.org/SheetMetal_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "exploded-views",
+        name: "Exploded views",
+        values: ["verified", "verified", "verified"],
+        note: "The saved exploded view in FreeCAD on Linux let us pull the pins out together after reopening the assembly with its source parts open.",
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_Exploded_Views_in_Assemblies.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/assemblies.md",
+          "https://wiki.freecad.org/Assembly_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "lofts-and-sweeps",
+        name: "Lofts and sweeps",
+        values: ["verified", "verified", "verified"],
+        note: "Blend between outlines, or carry one along a path.",
+        sources: [
+          "https://help.solidworks.com/2020/english/SolidWorks/acadhelp/c_feature_based_models.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/features.md",
+          "https://wiki.freecad.org/PartDesign_Workbench",
+        ],
+      },
+      {
+        id: "thickening",
+        name: "Turning a surface into a solid",
+        values: ["verified", "verified", "verified"],
+        note: "Add thickness to a surface to make a solid.",
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/t_thicken_feature.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/features.md",
+          "https://wiki.freecad.org/Part_Offset",
+        ],
+      },
+      {
+        id: "mesh-import",
+        name: "STL and OBJ models",
+        values: ["verified", "verified", "verified"],
+        note: "We could move the STL meshes we tried in FreeCAD on Linux. OBJ support comes from the file guides.",
+        sources: [
+          "https://help.solidworks.com/2026/English/SolidWorks/sldworks/t_importing_mesh_file.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+          "https://wiki.freecad.org/Import_Export",
+        ],
+        tested: [2],
+      },
+      {
+        id: "3mf-printing",
+        name: "3MF for 3D printing",
+        values: ["verified", "verified", "verified"],
+        note: "SolidCraft’s file guide lists 3MF export. In FreeCAD on Linux, we opened a 3MF and moved the mesh. We didn’t slice or print the model.",
+        sources: [
+          "https://help.solidworks.com/2025/english/solidworks/sldworks/t_exporting_3D_print_files.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+          "https://wiki.freecad.org/Import_Export",
+        ],
+        tested: [2],
+      },
+      {
+        id: "iges-files",
+        name: "IGES files",
+        values: ["verified", "verified", "verified"],
+        note: "Both IGES files we tried came into FreeCAD on Linux as faces. Those surfaces could move and survive a save, but they did not become solid parts.",
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/c_IGES_Files_igs_iges.htm?id=18.16.16",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+          "https://wiki.freecad.org/Import_Export",
+        ],
+        tested: [2],
+      },
+      {
+        id: "glb-export",
+        name: "GLB models for the web",
+        values: ["verified", "partial", "verified"],
+        note: "SolidCraft’s file guide says transparent parts and image textures can stop a GLB export.",
+        sources: [
+          "https://help.solidworks.com/2024/english/SolidWorks/sldworks/t_export_using_extended_reality.htm?id=18.14",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+          "https://wiki.freecad.org/Import_Export",
+        ],
+      },
+      {
+        id: "product-renders",
+        name: "Product renders",
+        values: ["partial", "verified", "partial"],
+        note: "SOLIDWORKS lists photorealistic rendering with Professional and Premium, not with Standard. SolidCraft documents a built-in Render workspace. FreeCAD’s Render add-on needs a separate rendering program.",
+        sources: [
+          "https://www.solidworks.com/how-to-buy/solidworks-design-plans-pricing",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/render-workspace.md",
+          "https://wiki.freecad.org/Render_Workbench",
+        ],
+      },
+      {
+        id: "machining",
+        name: "Machining tools",
+        values: ["verified", "missing", "verified"],
+        note: "SOLIDWORKS documents basic milling with a subscription. SolidCraft lists machining as planned. In FreeCAD on Linux we simulated both cuts and saved a program. We didn’t run a mill.",
+        sources: [
+          "https://help.solidworks.com/2023/English/WhatsNew/c_wn_cam.htm",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/ROADMAP.md",
+          "https://wiki.freecad.org/CAM_Workbench",
+        ],
+        tested: [2],
+      },
+      {
+        id: "ai-assistant",
+        name: "An AI assistant can build parts",
+        values: ["partial", "verified", "partial"],
+        note: "SOLIDWORKS documents adding holes from a description, but we couldn’t confirm a whole part from a prompt. SolidCraft documents connecting your own assistant in its desktop app, and users describe modeling with AI there. FreeCAD’s Robust MCP Bridge needs a separate server. We haven’t tried AI modeling in any of the three.",
+        sources: [
+          "https://blogs.solidworks.com/products/solidworks/ai-purpose-built-for-the-way-engineers-work-whats-new-in-solidworks-ai-r2026x-fd04/",
+          "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/agent-chat.md",
+          "https://github.com/spkane/freecad-addon-robust-mcp-server/blob/main/README.md",
+        ],
+      },
+    ],
+  },
+  gridIntro:
+    "**SolidCraft covers the basics of designing a part for 3D printing.** FreeCAD also lets you plan cuts for a mill.\n\nKeep the original SOLIDWORKS files if you need to edit sketches or assembly mates. A STEP copy leaves both behind.",
+  feedback: [
+    {
+      name: "SOLIDWORKS",
+      love: "A carefully built SOLIDWORKS model can follow a single change in a sketch.",
+      miss: "One user reports crashes, lost work and trouble keeping file versions straight.",
+      quotes: [
+        {
+          text: "Then you just change a value (sketch dimension or global constant), hit rebuild, and everything regenerates fairly reliably.",
+          emphasis: "everything regenerates fairly reliably",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=46792229",
+        },
+        {
+          text: "SolidWorks can be very handy if you need to flatten shapes for cutting with a CNC.",
+          emphasis: "flatten shapes for cutting with a CNC",
+          source: "Graphic Design Forum, March 14, 2026",
+          href: "https://www.graphicdesignforum.com/t/bim-vs-traditional-cad-which-is-better/34261/4",
+        },
+        {
+          text: "Solidworks is an extremely difficult CAD system to learn.",
+          emphasis: "extremely difficult CAD system to learn",
+          source: "Family Woodworking, March 13, 2026",
+          href: "https://familywoodworking.org/forums/index.php?threads/f-360-paid-version.47182/post-568761",
+        },
+      ],
+    },
+    {
+      name: "SolidCraft",
+      love: "One person used an AI assistant to turn a pencil sketch into a 3D model. Several designed parts to 3D print.",
+      miss: "One user who tried SolidCraft preferred FreeCAD after running into bugs and slowdowns.",
+      quotes: [
+        {
+          text: "I gave it a photo of a pencil sketch and a paragraph; a few minutes later I had a 3D model.",
+          emphasis: "a few minutes later I had a 3D model",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50420951",
+        },
+        {
+          text: "Editing stl files isn’t easy from most cad programs, but the convert options in solidcraft are the first that have made it somewhat easy.",
+          emphasis: "the first that have made it somewhat easy",
+          source: "Family Woodworking, November 29, 2026",
+          href: "https://familywoodworking.org/forums/index.php?threads/solidcraft.47694/post-573939",
+        },
+        {
+          text: "I've also tried out Solidcraft recently, it is impressive software but very slow and I keep running into bugs, so FreeCAD still wins for now.",
+          emphasis: "very slow and I keep running into bugs",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=50571969",
+        },
+      ],
+    },
+    {
+      name: "FreeCAD",
+      love: "Two users found that FreeCAD had become easier to use or more reliable for editing.",
+      miss: "One user prefers the way SOLIDWORKS works, and another describes crashes in FreeCAD.",
+      quotes: [
+        {
+          text: "It so far has suited all my needs as well as being significantly easier to use than the pre 1.0 versions.",
+          emphasis: "significantly easier to use",
+          source: "Hacker News, 2025",
+          href: "https://news.ycombinator.com/item?id=46341391",
+        },
+        {
+          text: "It now seems to be as robust in editing as solidworks or onshape is.. and is now quite usable.",
+          emphasis: "as robust in editing",
+          source: "Hacker News, 2025, on version 1.0",
+          href: "https://news.ycombinator.com/item?id=43174928",
+        },
+        {
+          text: "For [non-EDA] CAD, I use SolidWorks, as I find FreeCAD (and OpenSCAD) is not in the same quality and user-experience tier.",
+          emphasis: "not in the same quality and user-experience tier",
+          source: "Hacker News, 2026",
+          href: "https://news.ycombinator.com/item?id=47093023",
+        },
+        {
+          text: "Now, if the random crashing were fixed, that would make a real difference for me...",
+          emphasis: "random crashing",
+          source: "Hacker News, 2025, on version 1.0",
+          href: "https://news.ycombinator.com/item?id=46344879",
+        },
+      ],
+    },
+  ],
+  questions: [
+    [
+      "Can SolidCraft or FreeCAD open SLDPRT and SLDASM files?",
+      "Neither app opened our SLDPRT parts, so ask for a STEP copy while you still have SOLIDWORKS. SolidCraft excludes SLDASM and FreeCAD doesn’t list it, though we didn’t try opening an assembly in FreeCAD.",
+      "FreeCAD’s file formats",
+      "https://wiki.freecad.org/Import_Export",
+    ],
+    [
+      "Can I run desktop SOLIDWORKS on a Mac?",
+      "SOLIDWORKS lists Parallels as a way to run it under Windows. FreeCAD and SolidCraft both offer Mac apps. SolidCraft also runs in a browser.",
+      "SOLIDWORKS system requirements",
+      "https://www.solidworks.com/support/system-requirements",
+    ],
+    [
+      "Can SolidCraft keep my FreeCAD sketches editable?",
+      "SolidCraft’s file guide lists sketches, pads, pockets and other features it can read from FCStd files. Some parts come through as solids and sketches only, without full feature history.",
+      "SolidCraft’s file guide",
+      "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/files.md",
+    ],
+    [
+      "Can I make a sheet metal flat pattern for free?",
+      "Yes. We exported a DXF in FreeCAD on Linux after installing SheetMetal manually. SolidCraft’s guide also describes unfolding a part and exporting a DXF. We didn’t verify the bends on a physical part.",
+      "SolidCraft’s sheet metal guide",
+      "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/book/src/guide/sheet-metal.md",
+    ],
+    [
+      "Will an interference check catch every overlap in a STEP assembly?",
+      "**No.** SolidCraft’s STEP guide says interference checks skip open surfaces, so only closed solids are compared.",
+      "SolidCraft’s STEP import guide",
+      "https://github.com/tangency-labs/solidcraft/blob/v0.69.1/docs/step-import.md",
+    ],
+  ],
+  takeaway:
+    "**Stay with SOLIDWORKS if customers need an editable assembly back.** You can also change one sketch and carry that change through your existing designs.\n\n**Try SolidCraft for new parts you’ll 3D print.** It exports STL and 3MF for your slicer, though we haven’t tested either export.\n\n**Try FreeCAD if you want to model a part and plan the machining in one free desktop app.** Sheet metal needs the separate SheetMetal add-on and a Python dependency.",
+  method:
+    "We compared 19 features. Each counts for one point, or half for partial support. Source access counts under Customization. We used the maker’s documentation for SOLIDWORKS Design Standard and didn’t run it. We left turning sketches into solids out of the feature table, because we couldn’t try it in SOLIDWORKS.\n\nFor SolidCraft, we used the 0.69.1 documentation for features, supported file formats and the differences between the browser and desktop versions.\n\nIn our repeat check on Linux, neither FreeCAD 26.3.0 nor SolidCraft 0.73.0 opened any of the 10 verified SLDPRT parts. Both opened the STEP control file. We tested opening only, with built-in importers and no plugins.\n\nFreeCAD showed the robotic hand’s part names on Mac. The two STEP parts that lost colors were edited on Linux.\n\nAn AI agent worked in FreeCAD 26.3.0’s own window on Linux (Debian 13), and nine checks worked. It built and resized a carrier, modeled a thread, moved and separated pins, checked an overlap, made a drawing, switched thicknesses, simulated cuts and ran a stress analysis. Mesh warnings limit what the analysis tells us. SheetMetal earned partial credit because the add-on and a dependency required manual installation. Opening a SOLIDWORKS part failed.\n\nA script inside FreeCAD on Linux edited files, saved FCStd copies and reopened them in FreeCAD. It also read back exported STEP files. **17 of 20 files passed the geometry checks.** The agent repeated a subset in the app’s own window, reopening the FCStd copies in FreeCAD. **11 of 12 passed.** An imported motor had an invalid component, and two native FreeCAD files failed to rebuild after scripted edits. The motor mount also failed when the agent repeated it in the window. The other file also failed during migration, before an edit. The set included STEP, FCStd, IGES, STL, 3MF and DXF. IGES checks covered surfaces only. For STL and 3MF the agent moved meshes in the window and checked their geometry with a script. Together the checks in the window and the file checks cover 14 FreeCAD feature rows. We relied on documentation for OBJ import, AI, rendering, GLB export, lofts and sweeps, and thickening surfaces.\n\nSOLIDWORKS is the reference for its own format, so its Compatibility says Native. Overall leaves it out. We checked FreeCAD’s saved copies in FreeCAD itself. Those checks don’t tell us whether SOLIDWORKS would keep the edits.\n\nMost of the Linux app store reviews we counted for FreeCAD were positive. Most of the Hacker News comments were negative. Last updated December 2026.",
+};

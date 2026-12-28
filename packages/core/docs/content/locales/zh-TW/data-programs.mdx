@@ -6,7 +6,7 @@ search: "data program emit rows schema providerFetch dashboard panel program sou
 
 # 資料程式
 
-**資料程式（data program）**是一個具名、儲存、由 agent 撰寫的 JS 腳本，用來擷取、連接、篩選或彙整資料——透過 `providerFetch` / `providerFetchAll` / `providerSearchAll` 存取 provider API，透過 `appAction` 存取 app 資料，或存取以 Resources 為基礎的 workspace 檔案——並且恰好呼叫一次 `emit(rows, schema)` 來提交結果。結果會快取在 SQL 中，任何圖表/表格元件都能渲染它，依你選擇的策略更新，而不是每次頁面瀏覽都重新擷取。
+**資料程式（data program）** 是一個具名、儲存、由 agent 撰寫的 JS 腳本，用來擷取、連接、篩選或彙整資料——透過 `providerFetch` / `providerFetchAll` / `providerSearchAll` 存取 provider API，透過 `appAction` 存取 app 資料，或存取以 Resources 為基礎的 workspace 檔案——並且恰好呼叫一次 `emit(rows, schema)` 來提交結果。結果會快取在 SQL 中，任何圖表/表格元件都能渲染它，依你選擇的策略更新，而不是每次頁面瀏覽都重新擷取。
 
 只要 [`run-code`](/docs/actions-agent-tools#production-code-execution) 可用，它就會自動可用——不需要依 app 掛載或設定任何東西。如果你的 app 已啟用 run-code，`save-data-program`、`preview-data-program`、`run-data-program`、`list-data-programs`、`get-data-program` 與 `delete-data-program` 就已經是已註冊的 actions。
 
@@ -77,7 +77,6 @@ search: "data program emit rows schema providerFetch dashboard panel program sou
 | -------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
 | 標準彙總已有一流 action（預先建置的 `hubspot-deals` 篩選器、內建指標）                                   | 使用現有 action——不要把它包裝成程式                                      |
 | 你之後不會再看的一次性聊天問題                                                                           | 直接使用普通 `run-code` 或 `provider-api-request` 回答，不要保存任何東西 |
-| 擴充功能需要一個帶有自身 UI 的小型、按使用者互動的元件                                                   | [擴充功能](/docs/extensions)——資料程式沒有自己的 UI                      |
 | 群組需要任意屬性篩選、對自訂值的 IN 搜尋，或跨兩個 provider 的連接，**而且**有人會想用最新資料再次查看它 | 資料程式                                                                 |
 | dashboard 面板需要顯示這個連接／彙整結果，並依快取策略更新                                               | 綁定到 `"program"` 面板的資料程式                                        |
 
@@ -245,12 +244,12 @@ await appAction("save-data-program", {
 
 </Callout>
 
-- **僅限伺服器端。** 資料程式的程式碼只在伺服器上的 `executeSandboxCode` 內部執行。無論是儲存的原始碼，還是它所觸及的任何憑證，都不會傳送到瀏覽器或模型——只有提交的資料列／schema，以及精簡的執行中繼資料（列數、欄位、範例列）會被傳送。
+- **僅在伺服器端執行**。資料程式的程式碼只在伺服器的 `executeSandboxCode` 內執行。瀏覽器和模型都不會收到程式使用的認證資訊。兩者會收到輸出列、結構描述及簡短的執行中繼資料（列數、欄、範例列）。`get-data-program` 也會向有存取權的人傳回原始碼。
 - **憑證永遠是呼叫檢視者的，絕非程式原作者的。** 參見上文的[更新、TTL 與快取語意](#per-viewer-cache)，了解這為何也決定了快取金鑰。[與組織共享](#org-shared-runs)的執行也不例外：它只讀取了組織憑證，而且只提供給自己的執行會讀取相同憑證的檢視者。
-- **`allowPublic: false` 是硬性不變量，而非預設值。** 資料程式以與[擴充功能](/docs/extensions#security)相同的方式向共用註冊表註冊，且停用公開共用。公開的程式會讓任何已驗證使用者以自己的權杖執行任意儲存的程式碼——共用一個程式僅限於你的組織範圍內，且永遠只代表「團隊成員可查看其快取結果並觸發重新執行」，絕不代表「公眾網際網路可執行它」。
-- **變更與執行類的 actions 無法從沙箱化的擴充功能／iframe 橋接以工具形式呼叫。** `save-data-program`、`preview-data-program`、`run-data-program` 與 `delete-data-program` 皆為 `toolCallable: false`——只有 agent 或伺服器端的讀取路徑能呼叫它們，絕不能由開啟者工作階段下的擴充功能 iframe 呼叫。`list-data-programs` 與 `get-data-program` 為唯讀，並透過與其他任何 ownable 資源相同的共用輔助函式進行存取範圍限定。
+- **`allowPublic: false` 是不可變更的限制**。資料程式在[共用登錄表](/docs/sharing#hardening-flags)註冊時會停用公開共用。否則，任何通過驗證的使用者都能用自己的權杖執行任意已儲存的程式碼。共用範圍僅限組織內部。檢視者可以閱讀並重新執行程式，編輯者還能修改程式。
+- **沙盒中產生的 UI 無法將修改或執行動作當作工具呼叫**。`save-data-program`、`preview-data-program`、`run-data-program` 與 `delete-data-program` 皆為 `toolCallable: false`，只有代理或伺服器端讀取路徑可以呼叫，開啟者工作階段中產生的 UI 無權呼叫。`list-data-programs` 與 `get-data-program` 為唯讀，並透過與其他任何 ownable 資源相同的共用輔助函式進行存取範圍限定。
 - **程式的範圍限定於建立它的那個 app 內。** 向查詢傳入 `appId`，代表在共用資料庫部署中，某個 app 建立的程式無法從另一個 app 的 agent 聊天中執行，即使呼叫者在列層級（擁有者／組織／共用）原本對其擁有存取權。
-- **只綁定或查看你信任的程式。** 由於執行永遠使用檢視者自己的憑證，查看一個共用程式的結果，就完全等同於開啟他人的擴充功能——要信任的是程式碼本身，而不只是存取授權。
+- **只繫結或檢視可信任的程式**。程式一律使用檢視者的認證資訊執行，因此檢視共用結果就像執行別人撰寫的程式碼。除了存取權，也要確認程式碼本身值得信任。
 
 ## Risk Meeting 實作範例 {#risk-meeting-example}
 
@@ -354,7 +353,6 @@ emit(rows, [
 
 ## 相關文件 {#related}
 
-- [擴充功能](/docs/extensions) ——資料程式與之共享安全姿態與共用模型的沙箱化 mini-app 基礎元件，但擁有自己的 UI。
 - [`run-code`](/docs/actions-agent-tools#production-code-execution) ——資料程式所建構於其上的 `run-code` 慣例與沙箱全域物件（`providerFetch`、`appAction` 等）。
 - [共用與隱私](/docs/sharing) ——資料程式所使用的、僅限組織內部、絕不公開的共用模型。
 - [安全性](/docs/security) ——框架的憑證處理與存取範圍限定不變量。

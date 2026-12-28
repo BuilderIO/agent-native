@@ -1,11 +1,11 @@
 ---
 title: "服务器"
-description: "代理本机应用中的 Nitro 服务器层：它的用途、何时该使用自定义路由，以及各部分如何衔接。"
+description: "Agent-Native 应用中的 Nitro 服务器层：它的用途、何时该使用自定义路由，以及各部分如何衔接。"
 ---
 
 # 服务器
 
-`server/` 目录是代理本机应用的基础设施层。它负责启动任务、身份验证，以及 Actions 无法覆盖的 HTTP 表面。大多数产品行为都应该放在 [Actions](/docs/actions-overview) 中。服务器的作用是让这些 Actions 变得可用。
+`server/` 目录是 Agent-Native 应用的基础设施层。它负责启动任务、身份验证，以及 Actions 无法覆盖的 HTTP 表面。大多数产品行为都应该放在 [Actions](/docs/actions-overview) 中。服务器的作用是让这些 Actions 变得可用。
 
 <Diagram id="doc-block-server-overview-1" title="请求如何流经服务器" summary="调用方到达 Nitro 服务器后，大多数请求由 Actions 处理；中间件和路由覆盖 Actions 无法表达的情况。两条路径都可以查询数据库。">
 
@@ -83,7 +83,7 @@ description: "代理本机应用中的 Nitro 服务器层：它的用途、何�
 
 ## 服务器的定位 {#role}
 
-在传统的 Web 应用中，服务器是大多数逻辑所在之处：业务规则、数据访问和展示都发生在路由处理函数内部。代理本机应用的做法不同。逻辑放在 Actions 中，由代理和 UI 作为平等的一方共享。服务器的职责是协调：运行数据库迁移、配置身份验证、挂载 Agent 循环,以及处理 Actions 本身无法表达的少数 HTTP 相关事项。
+在传统的 Web 应用中，服务器是大多数逻辑所在之处：业务规则、数据访问和展示都发生在路由处理函数内部。Agent-Native 应用的做法不同。逻辑放在 Actions 中，由代理和 UI 作为平等的一方共享。服务器的职责是协调：运行数据库迁移、配置身份验证、挂载 Agent 循环,以及处理 Actions 本身无法表达的少数 HTTP 相关事项。
 
 <Diagram id="doc-block-server-overview-2" title="传统服务器 vs. Agent-Native">
 
@@ -190,7 +190,7 @@ description: "代理本机应用中的 Nitro 服务器层：它的用途、何�
 
 ## server/ 目录中有什么 {#server-directory}
 
-以下是每个代理本机应用都会自带的 `server/` 目录及其中的文件。每一项对应服务器层的一个具体部分：它做什么、什么时候该用它，以及它与框架其余部分如何连接。
+以下是每个 Agent-Native 应用都会自带的 `server/` 目录及其中的文件。每一项对应服务器层的一个具体部分：它做什么、什么时候该用它，以及它与框架其余部分如何连接。
 
 | 页面                                  | 涵盖内容                                                                   |
 | ------------------------------------- | -------------------------------------------------------------------------- |
@@ -201,7 +201,7 @@ description: "代理本机应用中的 Nitro 服务器层：它的用途、何�
 
 ## Nitro {#nitro}
 
-[Nitro](https://nitro.build) 是驱动代理本机 HTTP 层的服务器工具集。你在 `server/` 中配置的大部分内容都属于 Nitro：基于文件的路由、启动插件和中间件。
+[Nitro](https://nitro.build) 是驱动 Agent-Native HTTP 层的服务器工具集。你在 `server/` 中配置的大部分内容都属于 Nitro：基于文件的路由、启动插件和中间件。
 
 - **基于文件的路由**：文件名直接映射到 HTTP 方法和 URL 路径，无需注册。`server/routes/api/health.get.ts` 会自动变成 `GET /api/health`。更多细节参见[路由](/docs/server-routes)。
 - **插件**：在服务器启动时注册并加载一次的代码。框架辅助函数会初始化身份验证和 agent-chat；可选的应用自有数据库迁移在第一个请求到达时可能仍在运行。更多细节参见[插件](/docs/server-plugins)。

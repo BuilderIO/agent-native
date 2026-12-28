@@ -1,0 +1,19 @@
+Job,App,Version,Date,Round,Time ms
+Process 403 million server log lines (31.8 GB),Warp,0.2026.12.16.08.18.00,2026-12-23,1,368535.673709
+Process 403 million server log lines (31.8 GB),Warp,0.2026.12.16.08.18.00,2026-12-23,2,375818.929542
+Process 403 million server log lines (31.8 GB),Warp,0.2026.12.16.08.18.00,2026-12-23,3,359173.568209
+Process 403 million server log lines (31.8 GB),iTerm2,3.7.10,2026-12-25,1,576740.360833
+Process 403 million server log lines (31.8 GB),iTerm2,3.7.10,2026-12-25,2,574381.132208
+Process 403 million server log lines (31.8 GB),iTerm2,3.7.10,2026-12-25,3,577027.343125
+Process 67 million colored test result lines (6.8 GB),Warp,0.2026.12.16.08.18.00,2026-12-23,1,74647.554084
+Process 67 million colored test result lines (6.8 GB),Warp,0.2026.12.16.08.18.00,2026-12-23,2,75360.524709
+Process 67 million colored test result lines (6.8 GB),Warp,0.2026.12.16.08.18.00,2026-12-23,3,73886.16275
+Process 67 million colored test result lines (6.8 GB),iTerm2,3.7.10,2026-12-25,1,631630.201958
+Process 67 million colored test result lines (6.8 GB),iTerm2,3.7.10,2026-12-25,2,633956.699167
+Process 67 million colored test result lines (6.8 GB),iTerm2,3.7.10,2026-12-25,3,634813.124042
+Process 134 million lines of Japanese text (12.9 GB),Warp,0.2026.12.16.08.18.00,2026-12-23,1,131306.104917
+Process 134 million lines of Japanese text (12.9 GB),Warp,0.2026.12.16.08.18.00,2026-12-23,2,131877.0445
+Process 134 million lines of Japanese text (12.9 GB),Warp,0.2026.12.16.08.18.00,2026-12-23,3,130263.288417
+Process 134 million lines of Japanese text (12.9 GB),iTerm2,3.7.10,2026-12-25,1,2211248.838416
+Process 134 million lines of Japanese text (12.9 GB),iTerm2,3.7.10,2026-12-25,2,2239195.658208
+Process 134 million lines of Japanese text (12.9 GB),iTerm2,3.7.10,2026-12-25,3,2217072.903959

@@ -221,6 +221,7 @@ export interface ComposerRuntimeAdapters {
       options?: { source?: ComposerAgentEngineSource },
     ) => {
       missing: boolean;
+      setupHint?: boolean;
       state: ComposerAgentEngineState;
     };
     fetchAgentEngineConfiguredState?: (
@@ -287,6 +288,14 @@ export interface ComposerRuntimeAdapters {
       data?: { orgId?: string | null; role?: string | null } | null;
     };
     isMcpIntegrationAvailable?: () => boolean;
+    getIntegrationPromptPresets?: () => readonly {
+      name: string;
+      aliases: readonly string[];
+      keywords: readonly string[];
+      matchesHostname?: (hostname: string) => boolean;
+      personal: boolean;
+      workspace: boolean;
+    }[];
     useCreateMcpServer?: () => {
       mutateAsync: (input: any) => Promise<unknown>;
     };
@@ -344,6 +353,7 @@ const fallbackModels = {
   }),
   useAgentEngineConfigured: () => ({
     missing: false,
+    setupHint: false,
     state: "unknown" as const,
   }),
   fetchAgentEngineConfiguredState: async () => "unavailable" as const,

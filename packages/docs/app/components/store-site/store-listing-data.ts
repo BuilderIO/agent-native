@@ -2,6 +2,21 @@ import enUS from "../../i18n/en-US";
 import type { Listing } from "./store-listing-copy";
 
 export const listings: Readonly<Record<string, Listing | undefined>> = {
+  hex: {
+    alternative: "Wispr Flow",
+    overview: enUS.store.listing.hex.overview,
+    features: Object.values(enUS.store.listing.hex.features),
+  },
+  meetily: {
+    alternative: "Granola",
+    overview: enUS.store.listing.meetily.overview,
+    features: Object.values(enUS.store.listing.meetily.features),
+  },
+  openwhispr: {
+    alternative: "Wispr Flow",
+    overview: enUS.store.listing.openwhispr.overview,
+    features: Object.values(enUS.store.listing.openwhispr.features),
+  },
   opendesign: {
     overview: enUS.store.listing.opendesign.overview,
     features: Object.values(enUS.store.listing.opendesign.features),
@@ -46,11 +61,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   compositor: {
     alternative: "Adobe Photoshop",
     overview:
-      "Arrange images on a zoomable canvas on an Apple silicon Mac running macOS 26 or later. Recent files can appear in other copies of Compositor.",
+      "Make layered posters and covers on a zoomable canvas on an Apple silicon Mac with macOS 26 or later. Recent files can appear in other copies of Compositor.",
     features: [
-      "Compose images in layers",
-      "Zoom in for detail work",
-      "Keep the whole canvas in view with the built-in Navigator",
+      "Hide part of a layer with a mask",
+      "Zoom in close and find your place with the Navigator",
+      "Export a PNG to share",
     ],
   },
   helio: {
@@ -66,7 +81,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   immich: {
     alternative: "Google Photos",
     overview:
-      "Browse a private library of photos and videos on Linux x64. Immich keeps the library on this computer.",
+      "Organize photos and videos on one Linux computer with Docker and a 64-bit Intel or AMD processor. Choose the full server version for phone backups.",
     features: [
       "Browse photos on a timeline",
       "Group photos into albums",
@@ -96,7 +111,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   opendaw: {
     alternative: "Ableton Live",
     overview:
-      "Arrange audio and MIDI in a multitrack studio. The first build requires Node.js 23 or later and Rust nightly with the wasm32 target.",
+      "Arrange audio and MIDI in a multitrack studio. This first build is for developers who already have Node.js and a nightly Rust toolchain set up to build it.",
     features: [
       "Edit melodies in the piano roll",
       "Mix tracks with synthesizers and samplers",
@@ -149,7 +164,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mail: {
     alternative: "Superhuman",
     overview:
-      "Agent-Native Mail is an open-source alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
+      "Agent-Native Mail is a free alternative to Superhuman for reading conversations, replying and following up. Messages that need attention come to the front, so a busy inbox gets easier to clear.",
     features: [
       "Read conversations with replies kept beside their history",
       "Bring messages that need attention to the front",
@@ -161,7 +176,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   calendar: {
     alternative: "Google Calendar",
     overview:
-      "Agent-Native Calendar is an open-source alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
+      "Agent-Native Calendar is a free alternative to Google Calendar for planning your week and sharing your availability. See how meetings fit together, then let guests pick a slot from your bookable hours.",
     features: [
       "See your schedule and invitations in one place",
       "Find time that works with colleagues",
@@ -173,7 +188,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   appflowy: {
     alternative: "Notion",
     overview:
-      "AppFlowy is a free, open-source alternative to Notion for keeping notes, documents and databases on your own Mac. No account or server is required, so everything you write stays private on your computer.",
+      "AppFlowy is a free, open-source workspace for people who want Notion-style pages and project boards on their own computer. You can start without an account or a server.",
     features: [
       "Write notes and documents on your Mac",
       "Organize information in databases",
@@ -185,7 +200,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   memos: {
     alternative: "Apple Notes",
     overview:
-      "Memos is an open-source alternative to Apple Notes for capturing quick thoughts. Write a note in a line or two, tag it, and find it again later with search, all stored privately on your Mac.",
+      "Memos is a free, open-source notebook for quick notes, checklists and photos. Tags and search suit personal collections, while Apple Notes is a better fit for shared lists.",
     features: [
       "Capture a note in a line or two",
       "Tag notes with #topics",
@@ -197,7 +212,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "open-webui": {
     alternative: "ChatGPT",
     overview:
-      "Open WebUI lets you chat with a model on your Mac or connect to a provider. If you use a remote model, your messages go to that provider.",
+      "Open WebUI lets you chat with a model on your Mac or connect to a provider. If you use a remote model, your messages go to that provider. Its code is public, but a group of more than 50 people in any 30-day period has to keep its name and logo unless it gets written permission or buys a license.",
     features: [
       "Chat with a model you run yourself",
       "Connect a provider you already use",
@@ -232,9 +247,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   openslide: {
     alternative: "Pitch",
     overview:
-      "Open Slide is a free, open-source alternative to Pitch for building presentations as code. Write a slide as a React component or edit it on the canvas, then step through your deck in presentation mode.",
+      "Open Slide is a free, open-source presentation editor for new talks. Edit on the canvas here, or use the terminal edition to draft slides with a coding agent.",
     features: [
-      "Write a slide as a React component",
+      "Arrange text and shapes on a slide",
       "Edit slides directly on the canvas",
       "Rearrange the story of your deck",
       "Add speaker notes to any slide",
@@ -253,6 +268,16 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Pin three priorities or reschedule overdue tasks",
     ],
   },
+  "actual-budget": {
+    overview:
+      "Plan each month in a budget that stays on your computer. Import a YNAB file or start fresh. This edition works without an account and blocks bank connections and sync.",
+    features: [
+      "Plan each month with envelope budgeting",
+      "Import a budget from YNAB",
+      "See where your money goes in reports",
+      "Schedule bills and other regular payments",
+    ],
+  },
   stackedit: {
     alternative: "Typora",
     overview:
@@ -268,8 +293,8 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "Brave Browser is a free, open-source alternative to Google Chrome that blocks ads and trackers by default. Pages load without the clutter, and you can adjust protection for any individual site.",
     features: [
-      "Block ads and trackers by default",
-      "Adjust Shields for an individual site",
+      "Import bookmarks from Chrome",
+      "Choose which sites can use third-party cookies",
       "Ask Leo to summarize a long article",
       "Browse the web with a Chromium-based engine",
     ],
@@ -289,29 +314,29 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   pdfcraft: {
     alternative: "Adobe Acrobat",
     overview:
-      "PdfCraft is a free, open-source alternative to Adobe Acrobat for reviewing PDFs and assembling files to share. Mark up a draft or combine several documents into one packet without returning to the apps that made them.",
+      "PdfCraft is a free, open-source PDF editor for reviewing drafts and combining files. Use another tool to remove sensitive information because text can remain hidden in the file.",
     features: [
       "Read and review PDF documents",
       "Mark up a draft with comments",
       "Collect feedback beside the relevant passages",
       "Combine several documents into one packet",
-      "Install free mods or ask your agent for changes",
+      "Rotate sideways pages and delete blanks",
     ],
   },
   notecraft: {
     alternative: "Microsoft OneNote",
     overview:
-      "NoteCraft is a free, open-source alternative to Microsoft OneNote for keeping written notes, sketches and reference material together. Use this edition as a scratchpad. Edits last only until you close the tab.",
+      "NoteCraft is a free, open-source notebook for combining typed notes and sketches. Its movable text boxes feel familiar after OneNote, but keep a backup because notebook export can fail.",
     features: [
       "Keep notes, sketches and references on one page",
       "Place a diagram beside meeting notes",
-      "Edit as long as the tab stays open",
+      "Tag a paragraph or add a to-do",
     ],
   },
   wordcraft: {
     alternative: "Microsoft Word",
     overview:
-      "WordCraft is a free, open-source alternative to Microsoft Word for letters, essays, reports and longer documents. Familiar ribbon controls and Word document support make it easy to pick up an existing project.",
+      "WordCraft is a free, open-source word processor for solo writers who want Word’s familiar ribbon and tracked changes. You’ll need to exchange drafts to work with someone else.",
     features: [
       "Write letters, essays and reports",
       "Organize a draft into sections",
@@ -323,7 +348,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   gridcraft: {
     alternative: "Microsoft Excel",
     overview:
-      "GridCraft is a free, open-source alternative to Microsoft Excel for organizing data and calculating results. Build a budget or compare sales across months, with formulas and charts tied to the cells behind them.",
+      "GridCraft is a free, open-source spreadsheet editor for personal budgets and sales reports. It opens Excel workbooks with familiar tools for formulas and charts, but it can’t run Excel macros.",
     features: [
       "Organize data in a spreadsheet",
       "Calculate results with formulas",
@@ -335,19 +360,19 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   univer: {
     alternative: "Google Sheets",
     overview:
-      "Univer Sheets is a free, open-source alternative to Google Sheets with formulas, formatting, filters, sorting and comments. Each finished edit is saved on your Mac, though Excel file import and export are not included.",
+      "Univer Sheets is a free, open-source spreadsheet for lists and calculations you keep on one Mac. Formulas and filters are included, but Excel files and charts require paid tools.",
     features: [
       "Calculate with formulas",
       "Format cells to organize your data",
       "Filter and sort rows",
-      "Ask @Claude or @ChatGPT about a cell in a comment",
+      "Compare amounts with color bars",
       "Save each finished edit on your Mac",
     ],
   },
   deckcraft: {
     alternative: "Microsoft PowerPoint",
     overview:
-      "DeckCraft is a free, open-source alternative to Microsoft PowerPoint for building and delivering slide decks. Pitch an idea, teach a lesson or walk a team through results with slides that stay consistent.",
+      "DeckCraft is a free, open-source slide editor for talks and lessons. It opens PowerPoint decks, but check the layout before presenting if you use custom fonts.",
     features: [
       "Build slide decks for pitches and lessons",
       "Combine text, images and data in slides",
@@ -359,13 +384,13 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   mailcraft: {
     alternative: "Microsoft Outlook",
     overview:
-      "This offline demo of MailCraft lets you explore mail, appointments, contacts and tasks with sample messages. You can’t connect your Outlook inbox here.",
+      "On a Mac, Get builds the Mac edition of MailCraft on your computer. Elsewhere, Get opens the browser edition with sample mail, appointments, contacts and tasks, and mail saved as .eml or .mbox files to import. The browser edition can’t connect to a live Gmail or Outlook account.",
     features: [
       "Browse messages in a familiar folder and reading pane",
       "Keep appointments, contacts and tasks in one window",
       "Move through a busy inbox with a message list",
       "Keep the current conversation in view",
-      "Explore the layout with a sample inbox",
+      "Try the layout with sample mail, or import saved .eml and .mbox files",
     ],
   },
   mailspring: {
@@ -382,7 +407,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   "code-server": {
     alternative: "Visual Studio Code",
     overview:
-      "VS Code (OSS) uses code-server to open a local project in a private profile. Edit files, run terminal commands and review Git changes in the same window.",
+      "VS Code (OSS) opens inside Agent-Native with its own settings and extensions. Customize the open-source editor with mods, from vertical tabs to a new layout. Open a local folder, run commands and review Git changes in one window.",
     features: [
       "Browse project files in a familiar file tree",
       "Run commands in the built-in terminal",
@@ -394,7 +419,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   zed: {
     alternative: "Cursor",
     overview:
-      "Zed is a free, open-source alternative to Cursor for writing code in a fast, native editor. Built in Rust with GPU-accelerated rendering, it opens in its own window without touching your personal Zed settings.",
+      "Zed is a free, open-source alternative to Cursor, now called Grok Build, for writing code in a fast, native editor. Built in Rust with GPU-accelerated rendering, it opens in its own window without touching your personal Zed settings.",
     features: [
       "Edit code across files in multi-buffer views",
       "Use integrated Git and terminal support",
@@ -509,11 +534,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   posthog: {
     alternative: "Amplitude",
     overview:
-      "PostHog is a free, open-source alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account.",
+      "PostHog is a free alternative to Amplitude for seeing how people use your product through dashboards and funnels. It connects to your own PostHog Cloud project, so you need a PostHog account. Most of PostHog is open source. The enterprise features in Cloud aren’t.",
     features: [
-      "Review product usage on dashboards",
-      "Analyze funnels step by step",
-      "Explore session insights",
+      "Track active users over time",
+      "Compare trial signups by device",
+      "See which signup step loses the most people",
       "Connect to your own PostHog Cloud project",
       "Customize this window without changing your PostHog project",
     ],
@@ -579,7 +604,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   figcraft: {
     alternative: "Figma",
     overview:
-      "FigCraft is a free, open-source alternative to Figma for designing websites and apps. Lay out screens side by side, then turn them into a clickable prototype to test a journey like signing up before anyone writes code.",
+      "FigCraft is a free, open-source alternative to Figma for people designing websites and apps on their own. You can work offline and link screens into a clickable prototype, but a team that edits together live will need Figma.",
     features: [
       "Design websites and app screens",
       "Lay out screens side by side",
@@ -590,7 +615,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   photocraft: {
     alternative: "Adobe Photoshop",
     overview:
-      "PhotoCraft is a free, open-source alternative to Adobe Photoshop for editing photos, combining images and creating graphics. Layers let you change one part of the image while keeping the rest intact.",
+      "PhotoCraft is a free, open-source alternative to Photoshop for people who retouch photos or make posters. Layers keep text and artwork editable, but you’ll need Photoshop if you rely on its plug-ins.",
     features: [
       "Edit photos and touch up portraits",
       "Replace the sky in a landscape",
@@ -602,7 +627,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   openpencil: {
     alternative: "Figma",
     overview:
-      "OpenPencil is a free, open-source alternative to Figma for opening a Figma file, pulling a component apart and trying a different layout. It gives you frames, reusable components and design tokens on a local canvas.",
+      "OpenPencil is a free, open-source editor for quick changes to a local Figma file. You can try layouts with reusable components and design tokens, but you’ll need Figma for shared team libraries.",
     features: [
       "Open a Figma file on a local canvas",
       "Build with frames and reusable components",
@@ -626,19 +651,19 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   comfyui: {
     alternative: "Midjourney",
     overview:
-      "ComfyUI is an open-source alternative to Midjourney for building image workflows by joining nodes on a canvas. Your workflows and images stay in a private folder on your Mac, and you choose the model files that power them.",
+      "ComfyUI is an open-source tool for generating images and repeating edits across a series. Connect the steps on a canvas and supply your own models to work locally.",
     features: [
       "Build image workflows by joining nodes on a canvas",
       "Press Run on the starter workflow that needs no model",
       "Generate images from text with your own model files",
       "Edit photos with workflows you design",
-      "Keep workflows and images in a private folder on your Mac",
+      "See the result of each run on your Mac",
     ],
   },
   squoosh: {
     alternative: "TinyPNG",
     overview:
-      "Squoosh is a free, open-source alternative to TinyPNG for making image files smaller while you control how they look. Compare the original with the compressed result in one view, which helps when file size affects how fast a website loads.",
+      "Squoosh is a free, open-source browser tool for people who want smaller images without losing fine detail. Compare both copies before saving, one picture at a time.",
     features: [
       "Compress images while keeping control of quality",
       "Compare the original and compressed result side by side",
@@ -662,7 +687,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   svgedit: {
     alternative: "Adobe Illustrator",
     overview:
-      "SVG-Edit is a free, open-source alternative to Adobe Illustrator for drawing icons, diagrams and illustrations in your browser. It works directly with SVG, so your artwork stays sharp from a small toolbar icon to a large display.",
+      "SVG-Edit is a free, open-source browser editor for quick changes to SVG icons and diagrams. You can edit individual shapes or the code behind them and keep edges sharp at any size.",
     features: [
       "Draw icons, diagrams and illustrations in the browser",
       "Open an existing SVG graphic and keep editing",
@@ -684,7 +709,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   vectorcraft: {
     alternative: "Adobe Illustrator",
     overview:
-      "VectorCraft is a free, open-source alternative to Adobe Illustrator for drawing logos, icons, lettering and artwork that stays sharp at any size. Build each drawing from editable lines and shapes instead of individual pixels.",
+      "VectorCraft is a free, open-source drawing app for designers making logos, icons and lettering. Its editable curves stay sharp at any size, but check layered Illustrator files before handing them back.",
     features: [
       "Draw logos, icons and lettering from editable shapes",
       "Edit lines and shapes after you draw them",
@@ -694,12 +719,10 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   },
   lightcraft: {
     alternative: "Adobe Lightroom",
-    overview:
-      "LightCraft is a free, open-source alternative to Adobe Lightroom for organizing and developing photos from entire shoots. Your originals stay untouched, so you can try a look on a whole series and still fine-tune single photos.",
+    overview: enUS.store.listing.lightcraft.overview,
     features: [
       "Import a whole shoot into one collection",
       "Choose the strongest frames from a series",
-      "Develop RAW photos while preserving the originals",
       "Give a series a consistent look",
       "Fine-tune individual photos after applying a look",
     ],
@@ -707,7 +730,7 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   designcraft: {
     alternative: "Adobe InDesign",
     overview:
-      "DesignCraft is a free, open-source alternative to Adobe InDesign for laying out books, magazines and reports with many pages. Text flows through columns and onto the next page as your story changes length.",
+      "DesignCraft is a free, open-source alternative to InDesign for laying out books, magazines and reports. It works best when you can send a PDF and keep editing in DesignCraft.",
     features: [
       "Lay out books, magazines and reports",
       "Place text and images in precise page layouts",
@@ -721,27 +744,27 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview:
       "CADCraft is a free, open-source alternative to AutoCAD for drafting precise 2D drawings such as floor plans and technical details. Geometry is defined by dimensions and coordinates, so a drawing shows exactly how something should be built.",
     features: [
-      "Draft floor plans, technical details and measured layouts",
-      "Define geometry with exact dimensions and coordinates",
-      "Create precise 2D drawings for architecture and engineering",
+      "Place walls and holes by their coordinates",
+      "Snap lines to endpoints and intersections",
+      "Keep furniture on a separate layer",
       "Communicate how something should be built",
     ],
   },
   texturecraft: {
-    alternative: "Substance Painter",
+    alternative: "Substance 3D Painter",
     overview:
-      "TextureCraft is a free, open-source alternative to Substance Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
+      "TextureCraft is a free, open-source alternative to Substance 3D Painter for painting directly on 3D models. Make game props, characters and sets look real, from a polished edge to a scuffed panel.",
     features: [
-      "Paint directly on the surface of a 3D model",
-      "Texture game props, characters and digital sets",
-      "Show how light catches polished or scuffed surfaces",
-      "Start from a model and build up its look",
+      "Drop a material on a model to create a fill layer",
+      "Paint on the flat texture and see the stroke on the model",
+      "Adjust roughness to change how a surface catches light",
+      "Export color and roughness maps",
     ],
   },
   materialcraft: {
-    alternative: "Substance Designer",
+    alternative: "Substance 3D Designer",
     overview:
-      "MaterialCraft is a free, open-source alternative to Substance Designer for making digital materials such as wood, stone, fabric and metal. Change the recipe to get new variations without repainting the texture.",
+      "MaterialCraft is a free, open-source alternative to Substance 3D Designer for making digital materials such as wood, stone, fabric and metal. Change the recipe to get new variations without repainting the texture.",
     features: [
       "Build wood, stone, fabric and metal materials",
       "Connect patterns and effects into a surface",
@@ -751,15 +774,15 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     ],
   },
   solidcraft: {
-    alternative: "SolidWorks",
+    alternative: "SOLIDWORKS",
     overview:
-      "SolidCraft is a free, open-source alternative to SolidWorks for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
+      "SolidCraft is a free, open-source alternative to SOLIDWORKS for designing mechanical parts and objects you plan to build. The model remembers its design steps, so changing a dimension updates every feature that depends on it.",
     features: [
-      "Start from a measured drawing and make it a solid",
-      "Refine the shape of mechanical parts",
-      "Change a dimension and update dependent features",
-      "Design objects you plan to build",
-      "Keep the design steps stored in the model",
+      "Give a flat sketch thickness to make a solid",
+      "Round the corners of a mounting plate",
+      "Keep several sizes of one part in a single design",
+      "Inspect the inside of a part in a section view",
+      "Model the spiral of a screw thread",
     ],
   },
   fontcraft: {
@@ -810,9 +833,9 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
   soundcraft: {
     alternative: "Adobe Audition",
     overview:
-      "SoundCraft is a free, open-source alternative to Adobe Audition for recording and editing multitrack audio. Each voice and instrument stays on its own track, so you can revise one part without recording the rest again.",
+      "SoundCraft is a free, open-source alternative to Adobe Audition for mixing multitrack audio. Record your voice in another app, then import the take and balance it against the music on a separate track.",
     features: [
-      "Record a performance onto multiple tracks",
+      "Automate track volume as the mix plays",
       "Arrange recordings alongside software instruments",
       "Mix everything into a finished track",
       "Revise one part without re-recording the rest",

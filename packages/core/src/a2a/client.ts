@@ -791,7 +791,11 @@ export class A2AClient {
   }
 
   async sendAndWait(
-    message: Message,
+    message: Message & {
+      taskId?: string;
+      messageId?: string;
+      contextId?: string;
+    },
     opts?: {
       contextId?: string;
       metadata?: Record<string, unknown>;
@@ -805,28 +809,32 @@ export class A2AClient {
     const timeoutMs = opts?.timeoutMs ?? 5 * 60_000;
     const submissionDeadlineMs =
       Date.now() + (opts?.submissionTimeoutMs ?? timeoutMs);
-    const taskId =
-      "taskId" in message && typeof message.taskId === "string"
-        ? message.taskId
-        : undefined;
+    const { taskId } = message;
     const requestTimeoutMs =
       this.requestTimeoutMs ?? DEFAULT_A2A_POLL_REQUEST_TIMEOUT_MS;
+    const readTask = (id: string) =>
+      this.getTask(id, { requestTimeoutMs, deadlineMs: submissionDeadlineMs });
     let contextId = opts?.contextId;
+    let submitted: Task | undefined;
     if (taskId) {
-      const current = await this.getTask(taskId, {
-        requestTimeoutMs,
-        deadlineMs: submissionDeadlineMs,
-      });
-      if (current.id !== taskId || !canAnswerTask(current)) {
+      const current = await readTask(taskId);
+      const messageId =
+        message.messageId ?? opts?.idempotencyKey ?? randomUUID();
+      if (hasReply(current, messageId)) submitted = current;
+      if (
+        current.id !== taskId ||
+        typeof current.contextId !== "string" ||
+        !current.contextId.trim() ||
+        (!submitted && !canAnswerTask(current))
+      ) {
         throw new Error(
           "Reply not sent: the requested A2A task is not waiting for text input in a known context.",
         );
       }
       contextId = current.contextId;
-      const reply = { ...message, contextId, messageId: randomUUID() };
-      message = reply;
+      message = { ...message, contextId, messageId };
     }
-    const submitted = await this.send(message, {
+    submitted ??= await this.send(message, {
       contextId,
       metadata: opts?.metadata,
       idempotencyKey: opts?.idempotencyKey,
@@ -837,19 +845,21 @@ export class A2AClient {
       ),
       deadlineMs: submissionDeadlineMs,
     }).catch(async (error: unknown) => {
-      // A timed-out reply may already have advanced the task. Read it, never resend.
+      // A second input-required state may be a new question, not a failed send.
+      const timedOut = error instanceof Error && error.name === "AbortError";
       if (
         !taskId ||
-        !(error instanceof Error) ||
-        error.name !== "AbortError" ||
+        !message.messageId ||
+        (!timedOut && !isRetryableA2APollError(error)) ||
         Date.now() >= submissionDeadlineMs
       )
         throw error;
-      const current = await this.getTask(taskId, {
-        requestTimeoutMs,
-        deadlineMs: submissionDeadlineMs,
-      });
-      if (current.status.state === "input-required") throw error;
+      const current = await readTask(taskId);
+      if (
+        (!timedOut || current.status.state === "input-required") &&
+        !hasReply(current, message.messageId)
+      )
+        throw error;
       return current;
     });
     if (
@@ -860,6 +870,7 @@ export class A2AClient {
         "A2A reply returned a different task or context",
       );
     }
+    safelyNotifyA2AUpdate(opts?.onUpdate, submitted);
 
     const pollingDeadlineMs = opts?.submissionTimeoutMs
       ? Date.now() + timeoutMs
@@ -1715,6 +1726,18 @@ function normalizeA2ATaskResult(
   );
 }
 
+function hasReply(task: Task, messageId: string): boolean {
+  return (
+    task.history?.some(
+      (entry) =>
+        entry.role === "user" &&
+        (!("taskId" in entry) || entry.taskId === task.id) &&
+        "messageId" in entry &&
+        entry.messageId === messageId,
+    ) ?? false
+  );
+}
+
 export function canAnswerTask(task: unknown): boolean {
   if (!isRecord(task) || !isRecord(task.status)) return false;
   const { status, contextId } = task;
@@ -2086,7 +2109,8 @@ export async function callAgent(
   const useAsync = opts?.async ?? true;
   const replyTaskId = text.trim() ? opts?.taskId : undefined;
   const effectiveIdempotencyKey =
-    opts?.idempotencyKey ?? (opts?.taskId ? undefined : `auto:${randomUUID()}`);
+    opts?.idempotencyKey ??
+    (opts?.taskId && !replyTaskId ? undefined : `auto:${randomUUID()}`);
   const message: Message = {
     ...(replyTaskId ? { taskId: replyTaskId } : {}),
     role: "user",
@@ -2149,6 +2173,7 @@ export async function callAgent(
           metadata,
           idempotencyKey: effectiveIdempotencyKey,
         });
+        safelyNotifyA2AUpdate(opts?.onUpdate, task);
       }
 
       const responseMessage = task.status.message;

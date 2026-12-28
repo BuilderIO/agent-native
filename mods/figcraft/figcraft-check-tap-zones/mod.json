@@ -6,7 +6,7 @@
   "description": "Highlight undersized prototype hotspots and overlapping hit areas in Dev Mode.",
   "summary": "Audit tap target sizes and hit-area overlaps in Dev Mode.",
   "base": "7caa0f2a188a0ce83e7d50562dfff50d81705d20",
-  "version": 1,
+  "version": 2,
   "defaultOn": false,
   "icon": "assets/icon.svg",
   "promoTile": "assets/preview-1.webp",

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img" aria-labelledby="title">
+  <title id="title">Slide 2 after editing. West harbor replaces East harbor. B02 and Blue beacon stay the same.</title>
+  <rect width="560" height="300" rx="18" fill="#edf2fb"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="32" y="43" font-size="21" font-weight="600" fill="#364761">Slide 2</text>
+    <text x="524" y="43" text-anchor="end" font-size="21" fill="#364761">After editing</text>
+    <rect x="27" y="63" width="506" height="211" rx="10" fill="#faf9f6" stroke="#cad5e4"/>
+    <text x="58" y="110" font-size="22" font-weight="700" letter-spacing="2" fill="#245bd5">B02</text>
+    <rect x="49" y="130" width="318" height="67" rx="4" fill="#e5eefe" stroke="#245bd5" stroke-width="2"/>
+    <text x="58" y="178" font-size="43" font-weight="700" fill="#16223c">West harbor</text>
+    <text x="58" y="242" font-size="26" fill="#354660">Blue beacon</text>
+  </g>
+</svg>

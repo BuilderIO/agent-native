@@ -167,7 +167,7 @@ The player team may have its own copy of some of these. If so, consolidate on
 | -------------------- | ---------------------------------------- | ------------------------------------------------- |
 | `set-thumbnail`      | `thumbnailUrl` / `animatedThumbnailUrl` / `editsJson.thumbnail` | Three modes: upload / frame / gif |
 | `set-chapters`       | `chaptersJson`                           | Overwrites the chapter array                      |
-| `stitch-recordings`  | new `recordings` row                     | Client-side ffmpeg concat + upload + insert       |
+| `stitch-recordings`  | `editsJson.stitchedFrom` of the uploaded row | Records the sources of a stitched upload; refuses sources with pending redactions |
 | `set-recording-trims` | `editsJson.trims`                       | Replaces the list; needs `expectedRevision` from `recording.trimsRevision`, and returns `save_conflict` with the current trims if they moved |
 | `undo-edit`          | `editsJson.trims`                        | Pop the last excluded range (no redo)             |
 | `clear-edits`        | `editsJson`                              | Reset to defaults (chapters/thumbnailUrl kept)    |
@@ -219,13 +219,27 @@ plays N sources sequentially. Rationale:
 
 Flow from the UI:
 
-1. `stitch-manager.tsx` collects the ordered list of source recordings.
-2. `exportConcat()` fetches each `videoUrl` and concatenates with ffmpeg.wasm.
-3. We upload the resulting blob via `uploadFile()` (or fall back to a data
-   URL when no provider is configured — dev mode).
-4. We call `stitch-recordings` with the uploaded URL + total duration; the
-   action inserts a new `recordings` row with `status: "ready"` and
-   `editsJson.stitchedFrom` set to the source IDs for provenance.
+1. `stitch-manager.tsx` collects the ordered list of source recordings and
+   re-reads them with `list-recordings` (`includeMedia`), which returns each
+   source's `cuts` and `pendingRedactions`. A source with pending redactions is
+   refused.
+2. `exportConcat()` fetches each `videoUrl` and concatenates the kept ranges
+   (each source's persisted cuts removed) with ffmpeg.wasm. Its progress is the
+   output timeline and its encode budget scales with the combined length.
+3. `create-recording` (with `sizeBytes`) reserves the row and storage, then
+   `stitch-recordings` with that `recordingId` and no `videoUrl` validates the
+   ownership, organization, redaction state, current cuts and media revision, then writes
+   `editsJson.stitchedFrom`.
+4. `uploadBlobInChunks()` sends the blob in `UPLOAD_SLICE_BYTES` chunks to the
+   row's chunk URL; the final chunk finalizes it. A refused chunk or a
+   finalize that is waiting for storage fails the stitch, and the row is
+   aborted. The editor never reports success before the server has the video.
+
+The older `videoUrl` path of `stitch-recordings` (insert a ready row from an
+already-uploaded URL) accepts only sources without cuts. The dialog reads
+owner media and applies each source’s cuts exactly once. If any source is
+private, organization-only, password-protected or expiring, Clips creates a
+private recording. The owner can change sharing afterward.
 
 ### Waveform peak caching
 

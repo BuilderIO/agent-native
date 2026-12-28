@@ -58,14 +58,16 @@ it("copies executable lines without shell prompts and separately copies the skil
   expect(
     screen.getByRole("heading", { name: "Mod an app with your agent" }),
   ).toBeDefined();
-  expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/mod-cli/");
+  // oracle-change: the skills have their own docs page.
+  expect(screen.getByRole("link").getAttribute("href")).toBe("/docs/skills/");
+  expect(screen.getByRole("region").textContent).toContain(
+    "npx an-mod skills install",
+  );
   fireEvent.click(screen.getByRole("button", { name: "Copy code" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copied"),
   );
-  expect(clipboard).toHaveBeenCalledWith(
-    "npx skills add BuilderIO/agent-native@an-mod",
-  );
+  expect(clipboard).toHaveBeenCalledWith("npx an-mod skills install");
   fireEvent.click(screen.getByRole("button", { name: "Copy prompt" }));
   await waitFor(() =>
     expect(screen.getByRole("status").textContent).toContain("Copy failed"),
@@ -106,9 +108,7 @@ it("rotates only while visible and stops for hover, focus and copy", async () =>
   fireEvent.click(button("Copy code"));
   await tick(2000);
   expect(activeExample()).toContain("/an-mod opencode opencode-diff-bookmarks");
-  expect(copyText).toHaveBeenLastCalledWith(
-    "npx skills add BuilderIO/agent-native@an-mod",
-  );
+  expect(copyText).toHaveBeenLastCalledWith("npx an-mod skills install");
   await tick(7000);
   expect(activeExample()).toContain(
     "/an-mod excalidraw excalidraw-paste-table",
@@ -150,9 +150,7 @@ it("only suggests mods with a source patch for the requested app", async () => {
     const skill = `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`;
     expect(activeExample()).toContain(skill);
     fireEvent.click(button("Copy code"));
-    expect(copyText).toHaveBeenLastCalledWith(
-      "npx skills add BuilderIO/agent-native@an-mod",
-    );
+    expect(copyText).toHaveBeenLastCalledWith("npx an-mod skills install");
     expect(vi.mocked(copyText).mock.lastCall?.[0]).not.toContain("--repo");
     const listing = catalog.mods.find((entry) => entry.id === id);
     expect(listing).toMatchObject({ app: repo, source: { id } });

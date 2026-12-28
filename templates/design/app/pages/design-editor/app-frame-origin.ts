@@ -77,8 +77,11 @@ export function appFrameOriginFor({
 function placesChanged(
   changes: readonly PendingChange[],
   elements: Record<string, CapturedElement>,
-): { name: string; count: number }[] {
-  const places = new Map<string, { name: string; count: number }>();
+): { name: string; count: number; leftOut?: boolean }[] {
+  const places = new Map<
+    string,
+    { name: string; count: number; leftOut?: boolean }
+  >();
   for (const change of changes) {
     const place = places.get(change.nodeId);
     if (place) {
@@ -88,8 +91,12 @@ function placesChanged(
     const text = elements[change.nodeId]?.text?.trim();
     places.set(change.nodeId, {
       name:
-        text || `${change.anchor.file.split("/").pop()}:${change.anchor.line}`,
+        text ||
+        (change.anchor
+          ? `${change.anchor.file.split("/").pop()}:${change.anchor.line}`
+          : change.nodeId),
       count: 1,
+      ...(change.anchor ? {} : { leftOut: true }),
     });
   }
   return [...places.values()];

@@ -8,7 +8,7 @@ import { docsI18nCatalog } from "../../i18n";
 import { loader } from "../../routes/apps.alternatives.$slug";
 import { StoreAlternatives } from "./store-alternatives";
 
-it("switches one mod shelf between the four editors", async () => {
+it("switches one mod shelf between the two editors", async () => {
   const page = await loader({
     params: { slug: "vs-code" },
     request: new Request(
@@ -27,7 +27,8 @@ it("switches one mod shelf between the four editors", async () => {
     const controls = view
       .getByRole("group", { name: "Show mods by editor" })
       .querySelectorAll("button");
-    expect(controls.length).toBe(4);
+    // oracle-change: The checked guide compares VS Code (OSS) and Zed.
+    expect(controls.length).toBe(2);
     for (const control of controls) {
       fireEvent.click(control);
       expect(control.getAttribute("aria-pressed")).toBe("true");
@@ -70,9 +71,12 @@ it("opens each spreadsheet’s own mods from Customization and links to the crea
       expect(view.getByRole("heading", { name: "Mods for " + name }).id).toBe(
         "editor-mods",
       );
+      // oracle-change: Making a mod starts with Agent-Native instead of the docs.
       expect(
-        view.getByRole("link", { name: "make your own" }).getAttribute("href"),
-      ).toBe("/docs/mods/#make-your-own-mod");
+        view
+          .getByRole("link", { name: "Make your own mod" })
+          .getAttribute("href"),
+      ).toMatch(/^\/download\//);
     }
   } finally {
     view.unmount();

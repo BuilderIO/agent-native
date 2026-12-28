@@ -1,4 +1,5 @@
 export const DOCS_SLUG_REDIRECTS: Record<string, string> = {
+  index: "index",
   "core-philosophy": "key-concepts",
   frames: "agent-surfaces",
   "database-adapters": "deployment",
@@ -10,6 +11,11 @@ export const DOCS_SLUG_REDIRECTS: Record<string, string> = {
   secrets: "security",
   workspace: "agent-resources",
   faq: "what-is-agent-native",
+  extensions: "mods",
+  "mod-your-app": "mods",
+  "custom-frontends": "mods",
+  "mod-cli-install": "mod-cli-manage",
+  "mod-cli-stack": "mod-cli-manage",
   "visual-plans": "template-plan",
   "toolkit-app-adapters": "toolkit-ui",
   "toolkit-shell-hooks": "toolkit-ui",
@@ -45,6 +51,21 @@ export const DOCS_FRAGMENT_REDIRECTS: Record<string, Record<string, string>> = {
     "first-code": "#routes",
     tables: "#data-model",
     "admin-surfaces": "#routes",
+  },
+  "mod-your-app": {
+    requirements: "#your-own-app",
+    make: "#your-own-app",
+    save: "#your-own-app",
+    add: "#your-own-app",
+    undo: "#your-own-app",
+    update: "#your-own-app",
+    conflicts: "#your-own-app",
+    commands: "#your-own-app",
+  },
+  "custom-frontends": { "switch-back": "#custom-frontend" },
+  "mod-cli": {
+    skills: "/docs/skills#skills",
+    "other-skills": "/docs/skills#other-skills",
   },
   // /docs/other-platforms redirects here and the browser keeps its fragment.
   // Never map an id the deployment page itself renders.
@@ -121,6 +142,7 @@ export function resolveFragmentRedirect(
 ): string | undefined {
   const bare = hash.startsWith("#") ? hash.slice(1) : hash;
   if (!bare) return undefined;
+  if (slug === "index") return `/docs/getting-started#${bare}`;
   return DOCS_FRAGMENT_REDIRECTS[slug]?.[bare];
 }
 

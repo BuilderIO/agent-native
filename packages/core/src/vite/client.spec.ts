@@ -2880,7 +2880,7 @@ describe("agent-native app config", () => {
       await configPlugin.config({}, { command: "build", mode: "production" });
       expect(warn).toHaveBeenCalledOnce();
       expect(warn.mock.calls[0][0]).toContain(
-        "production configuration errors",
+        "https://www.agent-native.com/docs/deployment",
       );
     } finally {
       warn.mockRestore();

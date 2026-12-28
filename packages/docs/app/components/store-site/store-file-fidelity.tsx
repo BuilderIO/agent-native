@@ -1,25 +1,35 @@
-import { IconChevronDown, IconPhoto } from "@tabler/icons-react";
-import { Fragment, useEffect, useState } from "react";
+import { useOptionalLocale, useT } from "@agent-native/core/client/i18n";
+import { IconChevronDown } from "@tabler/icons-react";
+import { useEffect, useState } from "react";
 
-import designs from "../../../scripts/store-evidence/fig-files/summary.json";
-import psdEdits from "../../../scripts/store-evidence/psd-import/edits/results.json";
-import psds from "../../../scripts/store-evidence/psd-import/metrics.json";
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from "../ui/tooltip";
+import macApps from "../../../scripts/store-evidence/psd-import/mac-apps/results.json";
+import psds from "../../../scripts/store-evidence/psd-import/sources.json";
+import { localizeStoreHref } from "../docs-locale";
+import { benchmarkMethodology } from "./benchmark-pages";
+import type { Switching } from "./guides/switching";
+import type { Credit, FileCell, Inline } from "./guides/types";
+import { works } from "./guides/works";
 import { DataDate } from "./store-data-date";
 import { EditorLabel } from "./store-editor-label";
 import { Highlights } from "./store-highlights";
-import { performanceReading } from "./store-performance-reading";
 import { evidenceUrl } from "./store-photo-report-data";
+import { CreditLine, creditText } from "./store-picture-credit";
+import { SwitchingAnswer } from "./store-switching";
+
+function usePsdCopy() {
+  const i18n = useOptionalLocale();
+  const translate = useT();
+  const isLocalized = Boolean(i18n && i18n.locale !== "en-US");
+  const psdText = (key: string, params?: Record<string, string | number>) =>
+    isLocalized ? translate("psdFidelity." + key, params) : undefined;
+  return { locale: i18n?.locale, isLocalized, psdText };
+}
 
 export type FileView = {
   name: string;
   result: string;
   source: string;
+  credit?: Credit;
   sourceLabel?: string;
   anchor?: string;
   images: { label: string; src: string; editor?: string }[];
@@ -36,6 +46,7 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
   compact?: boolean;
   children: (file: T) => React.ReactNode;
 }) {
+  const { psdText } = usePsdCopy();
   const [selected, select] = useState(0);
   useEffect(() => {
     if (!files.some((item) => item.anchor)) return;
@@ -54,13 +65,14 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
   return (
     <div className="min-w-0">
       <div
+        hidden={files.length === 1}
         className={
           compact
-            ? "my-5 flex flex-wrap gap-2"
+            ? "my-5 flex flex-wrap gap-2 [&[hidden]]:hidden"
             : "my-5 grid max-w-3xl grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-3"
         }
         role="group"
-        aria-label={article.sample}
+        aria-label={psdText("sample") ?? article.sample}
       >
         {files.map((sample, i) => {
           const { name, anchor } = sample;
@@ -107,6 +119,7 @@ function SampleTabs<T extends Pick<FileView, "name" | "anchor">>({
 }
 
 export function FileGallery({ files }: { files: FileView[] }) {
+  const { psdText } = usePsdCopy();
   return (
     <SampleTabs
       compact
@@ -119,7 +132,11 @@ export function FileGallery({ files }: { files: FileView[] }) {
             {file.images.map(({ label, src, editor }, i) => (
               <figure
                 key={label}
-                className={i === 2 ? "m-0 col-span-2 md:col-span-1" : "m-0"}
+                className={
+                  i === 2
+                    ? "m-0 col-span-2 w-1/2 justify-self-center md:col-span-1 md:w-full"
+                    : "m-0 min-w-0"
+                }
               >
                 <a
                   href={src}
@@ -141,8 +158,15 @@ export function FileGallery({ files }: { files: FileView[] }) {
           </div>
           <div className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
             <span aria-live="polite">{file.result}</span>
+            {file.credit && (
+              <span className={creditText}>
+                <CreditLine credits={[file.credit]} />
+              </span>
+            )}
             <a className="underline! underline-offset-4" href={file.source}>
-              {file.sourceLabel ?? "View source file"}
+              {file.sourceLabel ??
+                psdText("viewSourceFile") ??
+                "View source file"}
             </a>
           </div>
         </>
@@ -151,372 +175,436 @@ export function FileGallery({ files }: { files: FileView[] }) {
   );
 }
 
-function MatchBar({
-  editor,
-  name,
-  labels,
-  counts,
-}: {
-  editor: string;
-  name: string;
-  labels: string[];
-  counts: number[];
-}) {
-  const total = counts.reduce((sum, count) => sum + count, 0);
-  const colors = ["bg-emerald-400", "bg-amber-300", "bg-rose-400"];
-  return (
-    <figure className="m-0 min-w-0">
-      <figcaption className="mb-2 text-sm">
-        <EditorLabel name={editor} label={name} />
-      </figcaption>
-      <div
-        aria-hidden
-        className="flex h-2.5 gap-0.5 overflow-hidden rounded-sm"
-      >
-        {counts.map((count, i) => (
-          <span
-            key={labels[i]}
-            className={colors[i]}
-            style={{ width: (100 * count) / total + "%" }}
-          />
-        ))}
-      </div>
-      <div className="mt-2 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--b-text-secondary)]">
-        {labels.map((label, i) => (
-          <span key={label} className="inline-flex items-center gap-1.5">
-            <span aria-hidden className={"size-2 rounded-sm " + colors[i]} />
-            <span className="text-[var(--b-text-primary)]">{counts[i]}</span>
-            {label}
-          </span>
-        ))}
-      </div>
-    </figure>
-  );
-}
-function FileDetails({
-  count,
+export function FileDetails({
+  summary,
   children,
 }: {
-  count: number;
+  summary: string;
   children: React.ReactNode;
 }) {
+  const { psdText } = usePsdCopy();
   return (
     <details className="group mt-6 border-y border-[var(--b-border-subtle)] text-sm leading-relaxed text-[var(--b-text-secondary)]">
       <summary className="flex cursor-pointer list-none flex-wrap items-center justify-between gap-2 py-4 [&::-webkit-details-marker]:hidden">
         <span className="inline-flex items-center gap-2 text-[var(--b-text-primary)]">
-          {article.seeAll} {count} {article.resultFiles}
+          {psdText("seeAll", { summary }) ?? article.seeAll + " " + summary}
           <IconChevronDown
             size={17}
             aria-hidden
             className="group-open:rotate-180"
           />
         </span>
-        <DataDate section="features" />
       </summary>
-      <div className="pb-5">{children}</div>
+      <div className="pb-5">
+        {children}
+        <DataDate section="features" />
+      </div>
     </details>
   );
 }
-const summit: FileView = {
-  anchor: "psd-summit",
-  name: "Mountain landscape", // i18n-ignore: English editorial edition only.
-  source: evidenceUrl.replace(
-    "/README.md",
-    "/psd-import/README.md#a-larger-file",
-  ),
-  sourceLabel: "Recreate this PSD",
+const omegaNebula: FileView & { sourceLabel: string } = {
+  anchor: "psd-m17",
+  name: "Omega Nebula", // i18n-ignore: English editorial edition only.
+  source: "https://esahubble.org/projects/fits_liberator/m17data/",
+  sourceLabel: "Download the Hubble project",
   result:
-    "Before the edit, the two PNGs differed by at most 2 levels out of 255 per color channel. The third image magnifies those differences.",
+    "Hiding the adjustment on the red exposure turned the warm dust clouds blue in both editors.",
+  credit: works.omegaNebula,
   images: [
+    { label: "Original", src: "/store-preview/samples/psd/m17-embedded.webp" },
     {
       editor: "Photoshop",
       label: "Photoshop",
-      src: "/store-preview/samples/psd/summit-photoshop.webp",
+      src: "/store-preview/samples/psd/m17-ps-off.webp",
     },
     {
       editor: "PhotoCraft",
-      label: "PhotoCraft",
-      src: "/store-preview/samples/psd/summit-photocraft.webp",
-    },
-    {
-      label: "Differences amplified 100×", // i18n-ignore: English editorial edition only.
-      src: "/store-preview/samples/psd/summit-diff.webp",
+      label: "PhotoCraft for Mac", // i18n-ignore: English editorial edition only.
+      src: "/store-preview/samples/psd/m17-pc-off.webp",
     },
   ],
 };
-function psdImages(id: string, difference = "Differences in coral") {
-  return ["Photoshop", "PhotoCraft", difference].map((label, i) => ({
-    ...(i < 2 ? { editor: label } : {}),
-    label,
-    src:
-      "/store-preview/samples/psd/" +
-      id +
-      "-" +
-      ["adobe", "web", "diff"][i] +
-      ".png",
-  }));
-}
-const editedFiles = psdEdits.map(({ id, source, edited }) => ({
-  name: id === "reeds" ? "Illuminated reeds" : "Retro interface",
-  anchor: "psd-" + id,
-  source,
-  sourceLabel: "Download original PSD",
-  result:
-    id === "reeds"
-      ? "We raised the lights layer from 32% to 60% opacity. No color channel differed by more than " +
-        edited.maxDelta +
-        "/255."
-      : "We hid the Screen Effects group. PhotoCraft reported a missing Fixedsys font.",
-  images: psdImages(
-    id,
-    edited.over8Percent.toLocaleString("en-US", { maximumFractionDigits: 2 }) +
-      "% of pixels over 8/255",
-  ),
-}));
-const examples = [
-  ["blend-and-clipping", "Blend modes"],
-  ["huesaturation_rgb", "Hue and saturation"],
-  ["patterns", "Patterns"],
-  ["clipping-mask", "Clipping mask"],
-  ["2layers", "Two layers"],
-] as const;
-const files = examples.map(([id, name]) => {
-  const sample = psds.find((row) => row.id === id);
-  if (sample?.over8Percent == null)
-    throw new Error(`Missing PSD comparison: ${id}`);
-  return {
-    name,
-    anchor: "psd-" + id,
-    source: sample.source,
-    result:
-      sample.changedPixels === 0
-        ? "Every pixel matched."
-        : sample.over8Percent.toLocaleString("en-US", {
-            maximumFractionDigits: 2,
-          }) +
-          "% of pixels differed by more than 8 levels out of 255." +
-          (id === "blend-and-clipping"
-            ? " Look at the lower-left square. Photoshop rendered it purple and PhotoCraft rendered it red."
-            : ""),
-    images: psdImages(id),
-  };
+export const psdExamples = [omegaNebula];
+
+const psdTolerance = 8;
+type MacResult = { maxDelta?: number; returned?: { maxDelta?: number } };
+/** The larger of two differences: in the app, and in Photoshop after saving. */
+const peakDifference = ({ maxDelta, returned }: MacResult) =>
+  maxDelta === undefined
+    ? undefined
+    : Math.max(maxDelta, returned?.maxDelta ?? 0);
+// Compositor’s copies weren’t saved when the file already looked wrong.
+const passesPsd = ({ maxDelta, returned }: MacResult) =>
+  maxDelta !== undefined &&
+  returned?.maxDelta !== undefined &&
+  Math.max(maxDelta, returned.maxDelta) <= psdTolerance;
+const countedPsds = macApps.filter(({ counted }) => counted);
+const gradePsds = (app: "photocraft" | "compositor") => ({
+  passed: countedPsds.filter((row) => passesPsd(row[app])).length,
+  total: countedPsds.length,
 });
-export const psdExamples = [...editedFiles, summit];
-function PsdExamples() {
-  const [expanded, setExpanded] = useState(false);
-  useEffect(() => {
-    function reveal() {
-      if (files.some((item) => location.hash === "#" + item.anchor))
-        setExpanded(true);
-    }
-    reveal();
-    window.addEventListener("hashchange", reveal);
-    return () => window.removeEventListener("hashchange", reveal);
-  }, []);
-  return (
-    <>
-      <FileGallery files={psdExamples} />
-      <details
-        open={expanded}
-        onToggle={(e) => setExpanded(e.currentTarget.open)}
-        className="mt-5"
-      >
-        <summary className="cursor-pointer text-sm font-medium">
-          {article.isolated}
-        </summary>
-        <FileGallery files={files} />
-      </details>
-    </>
-  );
-}
-export const comparedPsds = psds
-  .flatMap((file) => {
-    if (file.depth === 32 || file.id === "artboard") return [];
-    const { pixelCount, changedPixels, over8, over8Percent, maxDelta } = file;
-    if (
-      !pixelCount ||
-      ![changedPixels, over8, over8Percent, maxDelta].every(Number.isFinite)
-    ) {
-      throw new Error(`Incomplete PSD comparison: ${file.id}`);
-    }
-    return [
-      { ...file, pixelCount, changedPixels, over8, over8Percent, maxDelta },
-    ];
-  })
-  .sort((a, b) => a.maxDelta - b.maxDelta);
+export const psdGrade = gradePsds("photocraft");
+export const compositorPsdGrade = gradePsds("compositor");
+// i18n-ignore: English benchmark edition.
+export const compositorPsdDetail =
+  "Five of those nine came back less editable: a color adjustment was dropped, or Smart Objects, shapes or fill layers became plain pixels.";
+/** What the small samples show, now that they don’t count toward a grade. */
+// i18n-ignore: English benchmark edition.
+export const psdNote = `These ${psdGrade.total} small sample files don’t count toward a grade.`;
+/** How we counted the templates behind the line under the grades. */
+// i18n-ignore: English benchmark edition.
+export const templateMethod =
+  "We used free Photoshop templates from two design sites with PhotoCraft’s web edition, version 0.24.6, and Compositor 1.9.5. We compared how each template looked in the app and in Photoshop. Then we made one edit in the app, saved a PSD and compared it in Photoshop with the same edit made there. A script checked that each edit was there. Two AI reviewers compared the pictures without knowing which app made them. When they disagreed, a third one decided. We’d planned 20 templates, but only 19 passed our checks. One download was larger than our usual 100 MB limit. After others had dropped out, we raised the limit to 250 MB to include it. Main problems in the templates that failed in PhotoCraft: texture, shine or shading that was missing or flatter when the file opened (3). In all three, the saved copy looked right in Photoshop. Main problems in the templates that failed in Compositor: texture, light or shading that was missing or flatter (7) and clearly different colors (2).";
 
 function PixelBenchmark() {
-  const [limit, setLimit] = useState(8);
-  const pass = comparedPsds.filter((row) => row.maxDelta <= limit).length;
+  const { psdText } = usePsdCopy();
   return (
-    <figure id="psd-benchmark" className="mx-0 my-6 min-w-0 scroll-mt-36">
-      <figcaption className="flex flex-wrap items-center justify-between gap-3">
-        <span className="text-sm font-medium">{article.limit}</span>
-        <div
-          role="group"
-          aria-label={article.limit}
-          className="inline-flex gap-1 rounded-lg border border-[var(--b-border-default)] p-1 text-sm tabular-nums"
-        >
-          {[0, 1, 8, 16, 64].map((n) => (
-            <button
-              type="button"
-              key={n}
-              aria-pressed={n === limit}
-              onClick={() => setLimit(n)}
-              className="cursor-pointer rounded-md px-3 py-1.5 aria-pressed:bg-[var(--b-text-primary)] aria-pressed:text-[var(--b-bg-page)]"
-            >
-              {n === 0 ? article.exact : n}
-            </button>
-          ))}
-        </div>
+    <figure id="psd-benchmark" className="mx-0 my-6 max-w-3xl scroll-mt-36">
+      <figcaption className="mb-4 font-medium">
+        {psdText("breakdown") ?? article.breakdown}
       </figcaption>
-      <p
-        aria-live="polite"
-        className="mt-4 mb-3 text-sm text-[var(--b-text-secondary)]"
-      >
-        <strong className="inline-block whitespace-nowrap text-2xl font-medium tabular-nums text-[var(--b-text-primary)]">
-          {pass}/{comparedPsds.length}
-        </strong>{" "}
-        {limit === 0
-          ? article.pixelPerfect
-          : article.within.replace("{n}", String(limit))}
-      </p>
-      <div aria-hidden className="flex h-8 gap-0.5 sm:gap-1">
-        {comparedPsds.map(({ id, maxDelta }) => (
-          <span
-            key={id}
-            title={id + ".psd · " + maxDelta + "/255"}
-            className={
-              "flex-1 rounded-sm " +
-              (maxDelta === 0
-                ? "bg-emerald-500"
-                : maxDelta <= limit
-                  ? "bg-amber-400"
-                  : "bg-rose-500")
-            }
-          />
-        ))}
-      </div>
-      <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm">
+      <div className="grid gap-3">
         {[
-          [article.exact, exactCount, "bg-emerald-500"],
-          [article.accepted, pass - exactCount, "bg-amber-400"],
-          [article.outside, comparedPsds.length - pass, "bg-rose-500"],
-        ].map(([label, count, color]) => (
-          <span key={label} className="inline-flex items-center gap-1.5">
-            <span aria-hidden className={"size-2 rounded-sm " + color} />
-            {count} {label}
-          </span>
+          {
+            label: psdText("identical") ?? article.identical,
+            count: exactCount,
+            color: "bg-emerald-400",
+          },
+          {
+            label: psdText("accepted") ?? article.accepted,
+            count: psdGrade.passed - exactCount,
+            color: "bg-amber-300",
+          },
+          {
+            label: psdText("outside") ?? article.outside,
+            count: psdGrade.total - psdGrade.passed,
+            color: "bg-rose-400",
+          },
+        ].map(({ label, count, color }) => (
+          <div
+            className="grid grid-cols-[9rem_1fr_2ch] items-center gap-3 text-sm"
+            key={label}
+          >
+            <span>{label}</span>
+            <span
+              aria-hidden
+              className="h-2 overflow-hidden rounded-sm bg-[var(--b-border-subtle)]"
+            >
+              <span
+                className={"block h-full " + color}
+                style={{ width: (100 * count) / psdGrade.total + "%" }}
+              />
+            </span>
+            <strong className="text-end tabular-nums">{count}</strong>
+          </div>
         ))}
       </div>
-      <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        {article.tiles}
+      <p className="mt-4 mb-0 text-sm leading-relaxed text-[var(--b-text-secondary)]">
+        {psdText("uncounted") ?? article.uncounted}
       </p>
     </figure>
   );
 }
-const exactCount = comparedPsds.filter((row) => row.maxDelta === 0).length;
-const psdsByDifference = [...psds].sort(
-  (a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1),
-);
+const exactCount = countedPsds.filter(
+  ({ photocraft }) => passesPsd(photocraft) && peakDifference(photocraft) === 0,
+).length;
+const psdsByDifference = psds
+  .map((row) => {
+    const mac = macApps.find(({ id }) => id === row.id);
+    if (!mac) throw new Error("Missing Mac app result: " + row.id);
+    return { ...row, mac, over8Percent: mac.photocraft.over8Percent };
+  })
+  .sort((a, b) => (b.over8Percent ?? -1) - (a.over8Percent ?? -1));
 
-export function DecoderTiming() {
-  const reading = performanceReading("Compositor");
-  if (!reading) return null;
+function GradingLinks({ folder }: { folder: "psd-import" }) {
+  const { locale, psdText } = usePsdCopy();
   return (
-    <p
-      id="psd-reader"
-      className="mt-4 scroll-mt-36 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]"
-    >
+    <div className="mb-4 flex flex-wrap gap-x-6 gap-y-2">
       <a
-        href={evidenceUrl.replace(
-          "/README.md",
-          "/psd-import/compositor/README.md",
-        )}
         className="underline! underline-offset-4"
+        href={localizeStoreHref(
+          benchmarkMethodology.path + "#evidence",
+          locale,
+        )}
       >
-        {article.decoder}
-      </a>{" "}
-      <strong className="text-[var(--b-text-primary)] tabular-nums">
-        {reading.time}
-      </strong>{" "}
-      {article.decoderResults}
-    </p>
+        {psdText("gradeMethod") ?? article.gradeMethod}
+      </a>
+      <a
+        className="underline! underline-offset-4"
+        href={evidenceUrl.replace("/README.md", "/" + folder + "/compare.py")}
+      >
+        {psdText("compareCode") ?? article.compareCode}
+      </a>
+    </div>
   );
 }
 
+function PsdResult({ opened, ...result }: MacResult & { opened: boolean }) {
+  const { psdText } = usePsdCopy();
+  const difference = peakDifference(result);
+  if (difference === undefined)
+    return opened
+      ? (psdText("unscored") ?? article.unscored)
+      : (psdText("rejected") ?? article.rejected);
+  const passed = passesPsd(result);
+  return (
+    <>
+      <span
+        className={
+          passed
+            ? "text-emerald-300 light:text-emerald-800"
+            : "text-rose-300 light:text-rose-800"
+        }
+      >
+        {passed
+          ? (psdText("pass") ?? article.pass)
+          : (psdText("fail") ?? article.fail)}
+      </span>
+      <span className="block text-xs">{difference}</span>
+    </>
+  );
+}
+
+function localizeSwitching(
+  switching: Switching,
+  psdText: (
+    key: string,
+    params?: Record<string, string | number>,
+  ) => string | undefined,
+): Switching {
+  const translateCell = (cell: FileCell): FileCell => {
+    if (typeof cell !== "object") return cell;
+    const lookedRight = /^(\d+) of (\d+) looked right$/.exec(cell.text);
+    if (lookedRight) {
+      return {
+        ...cell,
+        text:
+          psdText("switchLookedRight", {
+            passed: Number(lookedRight[1]),
+            total: Number(lookedRight[2]),
+          }) ?? cell.text,
+      };
+    }
+    const map: Record<string, string> = {
+      "Kept, still editable": "switchKeptEditable",
+      "Kept, but less editable": "switchKeptLessEditable",
+      "Opened our small test file": "switchOpenedSmall",
+      "Didn’t open": "switchDidntOpen",
+    };
+    const key = map[cell.text];
+    return key ? { ...cell, text: psdText(key) ?? cell.text } : cell;
+  };
+  const rowMap: Record<string, string> = {
+    "Photoshop templates": "switchRowTemplates",
+    "Moving or hiding one layer in them": "switchRowLayer",
+    "32-bit PSDs": "switchRow32Bit",
+  };
+  const cols = switching.table.columns;
+  const appsText =
+    cols.length === 2
+      ? (psdText("switchOr", { a: cols[0] ?? "", b: cols[1] ?? "" }) ??
+        cols.join(" or "))
+      : cols.join(", ");
+  const translateNote = (parts: Inline[]): Inline[] =>
+    parts.map((part) => {
+      if (typeof part === "string") {
+        if (part.startsWith("**In PhotoCraft’s web edition (0.24.6)"))
+          return psdText("switchNoteWebSamples") ?? part;
+        if (
+          part.startsWith(
+            "**A file can look different in PhotoCraft and still look right back in Photoshop.**",
+          )
+        )
+          return psdText("switchNoteBackInPs") ?? part;
+        return part;
+      }
+      if (part.text === "Results")
+        return { ...part, text: psdText("switchNoteResultsLink") ?? part.text };
+      if (part.text === "Files back in Photoshop")
+        return {
+          ...part,
+          text: psdText("switchNoteBackInPsLink") ?? part.text,
+        };
+      return part;
+    });
+  return {
+    ...switching,
+    heading: psdText("switchHeading", { apps: appsText }) ?? switching.heading,
+    table: {
+      ...switching.table,
+      rowLabel: psdText("switchBring") ?? switching.table.rowLabel,
+      takeaway: psdText("switchLead") ?? switching.table.takeaway,
+      rows: switching.table.rows.map((row) => {
+        const key = rowMap[row.app];
+        return {
+          ...row,
+          app: (key && psdText(key)) || row.app,
+          cells: row.cells.map(translateCell),
+        };
+      }),
+    },
+    notes: switching.notes.map(translateNote),
+  };
+}
+
+/** `solo` is a review's own heading and introduction. */
 export function PsdFidelity({
-  studyHref,
-  study = false,
-}: { studyHref?: string; study?: boolean } = {}) {
+  solo,
+  switching,
+  score,
+}: {
+  solo?: { heading: string; body: string };
+  switching?: Switching | undefined;
+  score?: number | null | undefined;
+} = {}) {
+  const { isLocalized, psdText } = usePsdCopy();
+  const Heading = switching ? "h3" : "h2";
+  const localizedSwitching =
+    switching && isLocalized
+      ? localizeSwitching(switching, psdText)
+      : switching;
+  const localizedMethod = psdText("templateMethod") ?? templateMethod;
+  const examples: FileView[] = isLocalized
+    ? [
+        {
+          ...omegaNebula,
+          name: psdText("omegaName") ?? omegaNebula.name,
+          sourceLabel: psdText("omegaSourceLabel") ?? omegaNebula.sourceLabel,
+          result: psdText("omegaResultText") ?? omegaNebula.result,
+          images: omegaNebula.images.map((img) => ({
+            ...img,
+            label:
+              img.label === "Original"
+                ? (psdText("omegaOriginal") ?? img.label)
+                : img.label === "PhotoCraft for Mac"
+                  ? (psdText("omegaPhotoCraftMac") ?? img.label)
+                  : img.label,
+          })),
+        },
+      ]
+    : psdExamples;
+  const summaryText =
+    psdText("resultFiles", { count: psds.length }) ??
+    psds.length + " " + article.resultFiles;
   return (
     <section
       id="file-compatibility"
-      className={
-        study
-          ? "min-w-0 scroll-mt-32"
-          : "min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
-      }
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
     >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">
-        {study ? article.diagnostics : article.psdHeading}
-      </h2>
+      {localizedSwitching && (
+        <div className="mb-8 grid gap-4">
+          <SwitchingAnswer
+            switching={localizedSwitching}
+            score={score}
+            method={solo ? undefined : localizedMethod}
+          />
+        </div>
+      )}
+      <Heading
+        className={
+          "m-0 font-medium tracking-tight " +
+          (switching ? "text-xl" : "text-2xl")
+        }
+      >
+        {solo?.heading ?? psdText("psdHeading") ?? article.psdHeading}
+      </Heading>
+      {!solo && !switching && (
+        <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
+          {localizedMethod}
+        </p>
+      )}
       <p className="mt-3 mb-0 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        {article.comparison}
+        {solo ? (
+          <Highlights text={solo.body} />
+        ) : (
+          (psdText("comparison") ?? article.comparison)
+        )}
       </p>
-      <PsdExamples />
+      <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
+        <span>
+          {solo
+            ? (psdText("soloGrade", { total: psdGrade.total }) ??
+              article.soloGrade)
+            : (psdText("gradeLabel", { total: psdGrade.total }) ??
+              article.gradeLabel)}
+        </span>
+      </p>
       <PixelBenchmark />
+      {!solo && (
+        <p className="max-w-[72ch] leading-relaxed text-[var(--b-text-secondary)]">
+          {psdText("compositor") ?? article.compositor}
+        </p>
+      )}
+      <p className="mb-3 mt-6 max-w-[74ch] text-sm text-[var(--b-text-secondary)]">
+        {psdText("exampleScope") ?? article.exampleScope}
+      </p>
+      <FileGallery files={examples} />
       <p
         id="psd-handoff"
-        className="mt-5 max-w-[78ch] scroll-mt-36 text-sm leading-relaxed text-[var(--b-text-secondary)]"
+        className="mt-5 max-w-[72ch] scroll-mt-36 leading-relaxed text-[var(--b-text-secondary)]"
       >
-        <a
-          className="underline! underline-offset-4"
-          href={evidenceUrl.replace(
-            "/README.md",
-            "/psd-import/handoff/README.md",
-          )}
-        >
-          {article.roundTrip}
-        </a>{" "}
-        {article.reopen}{" "}
-        <a
-          className="underline! underline-offset-4"
-          href={evidenceUrl.replace(
-            "/README.md",
-            "/psd-import/edits/README.md",
-          )}
-        >
-          {article.layerEdits}
-        </a>{" "}
-        <a
-          className="underline! underline-offset-4"
-          href={evidenceUrl.replace(
-            "/README.md",
-            "/photocraft/editing/README.md#photoshop-handoff",
-          )}
-        >
-          {article.edits}
-        </a>
+        {solo
+          ? (psdText("soloHandoff") ?? article.soloHandoff)
+          : (psdText("existing") ?? article.existing)}
       </p>
-      {!study && <DecoderTiming />}
       <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 text-sm underline underline-offset-4">
-        {studyHref && <a href={studyHref}>{article.fullStudy}</a>}
-        <a download href="/store-preview/samples/psd/results.csv">
-          {article.csv}
-        </a>
-        <a href={evidenceUrl.replace("/README.md", "/psd-import/README.md")}>
-          {article.evidence}
+        <a
+          href={evidenceUrl.replace(
+            "/README.md",
+            "/psd-import/mac-apps/README.md",
+          )}
+        >
+          {psdText("handoff") ?? article.handoff}
         </a>
       </div>
-      <FileDetails count={psds.length}>
-        <p className="my-4 lg:max-w-[75%]">{article.psdMethod}</p>
-        <table className="w-full table-fixed text-left text-sm">
+      <FileDetails summary={summaryText}>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("sampleScope") ?? article.sampleScope}
+        </p>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("psdMethod") ?? article.psdMethod}
+        </p>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("exclusions") ?? article.exclusions}
+        </p>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("photoshopMisses") ?? article.photoshopMisses}
+        </p>
+        {!solo && (
+          <>
+            <p className="my-4 lg:max-w-[75%]">
+              {psdText("compositorCopies") ?? article.compositorCopies}
+            </p>
+            <p className="my-4 lg:max-w-[75%]">
+              {psdText("posterScope") ?? article.posterScope}
+            </p>
+          </>
+        )}
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("thresholdKey") ?? article.thresholdKey}
+        </p>
+        <p className="my-4 lg:max-w-[75%]">
+          {psdText("omegaResult") ?? article.omegaResult}
+        </p>
+        <GradingLinks folder="psd-import" />
+
+        <table className="w-full table-fixed text-left text-xs [overflow-wrap:anywhere] sm:text-sm">
           <thead>
             <tr>
-              <th className="w-[37%] font-medium">{article.psdFile}</th>
-              <th className="w-[24%] font-medium">Pixels</th>
-              <th className="text-right font-medium">{article.threshold}</th>
+              <th scope="col" className="w-[32%] font-medium">
+                {psdText("psdFile") ?? article.psdFile}
+              </th>
+              <th scope="col" className="text-right font-medium">
+                {psdText("threshold") ?? article.threshold}
+              </th>
+              <th scope="col" className="w-[22%] ps-2 text-right font-medium">
+                {psdText("psdGrade") ?? article.psdGrade}
+              </th>
+              {!solo && (
+                <th scope="col" className="w-[24%] ps-2 text-right font-medium">
+                  {psdText("compositorPsdGrade") ?? article.compositorPsdGrade}
+                </th>
+              )}
             </tr>
           </thead>
           <tbody>
@@ -532,9 +620,9 @@ export function PsdFidelity({
                   >
                     {row.id}
                   </a>
-                </td>
-                <td>
-                  {row.width} × {row.height}
+                  <span className="block text-xs tabular-nums">
+                    {row.width} × {row.height} px
+                  </span>
                 </td>
                 <td className="text-right tabular-nums">
                   {row.over8Percent !== undefined && (
@@ -548,333 +636,27 @@ export function PsdFidelity({
                       />
                     </span>
                   )}
-                  {row.changedPixels === 0
-                    ? "Exact"
+                  {row.mac.photocraft.maxDelta === 0
+                    ? (psdText("exact") ?? "Exact")
                     : row.over8Percent === undefined
                       ? row.depth === 8
-                        ? "Size differs"
-                        : row.depth + "-bit"
+                        ? (psdText("sizeDiffers") ?? "Size differs")
+                        : (psdText("bitDepth", { depth: row.depth }) ??
+                          row.depth + "-bit")
                       : row.over8Percent.toFixed(2) + "%"}
                 </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </FileDetails>
-    </section>
-  );
-}
-
-function designMatch(key: "figcraft" | "pencil") {
-  const values = designs
-    .map((row) => row[key])
-    .filter((v) => v !== null)
-    .sort((a, b) => a - b);
-  const median = values.at(Math.floor(values.length / 2));
-  if (median === undefined)
-    throw new Error(`Missing design comparisons: ${key}`);
-  return { values, match: (100 - median).toFixed(2) + "%" };
-}
-const editors = [
-  ["FigCraft", "figcraft"],
-  ["OpenPencil", "pencil"],
-] as const;
-
-const passLimit = 5;
-export const designGrades = editors.map(([app, key]) => {
-  const { values, match } = designMatch(key);
-  const passed = values.filter((delta) => delta <= passLimit).length;
-  const total = values.length;
-  return {
-    app,
-    values,
-    match,
-    passed,
-    total,
-    grade: Math.round((100 * passed) / total),
-  };
-});
-
-const designExamples = [
-  ["open-pencil-circle-text", "Curved logo"],
-  ["openfig-cli-medium-complex", "Shield"],
-  ["open-pencil-checkout", "Checkout"],
-  ["open-pencil-slots", "Components"],
-  ["open-pencil-demo", "Product tour"],
-  ["open-pencil-gold-preview", "Design system"],
-] as const;
-
-const designSamples = designExamples.map(([id, name]) => {
-  const sample = designs.find((row) => row.id === id);
-  if (!sample) throw new Error("Missing .fig example " + id);
-  const base = "/store-preview/samples/fig-files/" + id;
-  return {
-    name,
-    anchor: "fig-" + id,
-    source: sample.url,
-    preview: base + ".png",
-    renders: editors.map(([app, key]) => {
-      const delta = sample[key];
-      if (delta === null)
-        throw new Error("Missing preview measurement for " + id);
-      const prefix = base + "-" + app;
-      return {
-        app,
-        delta,
-        src: prefix + "-matched.png",
-        diff: prefix + "-diffs.png",
-      };
-    }),
-  };
-});
-
-function PixelDiff({
-  app,
-  delta,
-  diff,
-}: {
-  app: string;
-  delta: number;
-  diff?: string;
-}) {
-  const [open, setOpen] = useState(false);
-  const tone =
-    delta <= passLimit
-      ? "text-emerald-300 light:text-emerald-800"
-      : delta <= 10
-        ? "text-amber-200 light:text-amber-800"
-        : "text-rose-300 light:text-rose-800";
-  const label = delta.toFixed(2) + "% diff";
-  const view = app + " · " + article.amplified;
-  return (
-    <span className="ms-auto inline-flex items-center gap-1 text-xs">
-      {diff && (
-        <a
-          className="inline-flex min-h-9 min-w-9 items-center gap-0.5 whitespace-nowrap hover:underline! focus-visible:underline!"
-          href={diff}
-          title={view}
-          aria-label={view}
-        >
-          <IconPhoto size={15} aria-hidden />
-          {article.amplification}
-        </a>
-      )}
-      <Tooltip open={open} onOpenChange={setOpen}>
-        <TooltipTrigger
-          type="button"
-          className={
-            "min-h-9 cursor-help whitespace-nowrap rounded-sm font-medium tabular-nums underline decoration-dotted underline-offset-4 " +
-            tone
-          }
-          aria-label={app + " · " + label}
-          onClick={(event) => {
-            // Radix dismisses on click by default. Keep the explanation available on touch.
-            event.preventDefault();
-            setOpen(true);
-          }}
-        >
-          {label}
-        </TooltipTrigger>
-        <TooltipContent
-          collisionPadding={12}
-          className="max-w-[min(18rem,calc(100vw-24px))] p-3 leading-relaxed"
-        >
-          {delta + "% " + article.criterion}{" "}
-          {delta <= passLimit ? article.passed : article.failed}
-        </TooltipContent>
-      </Tooltip>
-    </span>
-  );
-}
-
-function DesignImage({
-  src,
-  alt,
-  children,
-}: {
-  src: string;
-  alt: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <figure className="m-0 col-span-2 min-w-0 md:col-span-1">
-      <a
-        href={src}
-        className="flex aspect-square max-h-72 items-center justify-center rounded-xl"
-      >
-        <img
-          decoding="async"
-          loading="lazy"
-          src={src}
-          alt={alt}
-          className="max-h-full max-w-full rounded-xl object-contain"
-        />
-      </a>
-      <figcaption className="mt-2 flex min-h-9 flex-wrap items-center justify-between gap-x-1 text-sm">
-        {children}
-      </figcaption>
-    </figure>
-  );
-}
-
-export function DesignGallery({ editor }: { editor?: string } = {}) {
-  const samples = editor
-    ? designSamples.map((file) => ({
-        ...file,
-        renders: file.renders.filter((r) => r.app === editor),
-      }))
-    : designSamples;
-  return (
-    <SampleTabs files={samples} thumbnail={(file) => file.preview}>
-      {(file) => (
-        <TooltipProvider delayDuration={150}>
-          <span className="sr-only" aria-live="polite" aria-atomic="true">
-            {file.name +
-              " · " +
-              file.renders
-                .map(
-                  ({ app, delta }) => app + " " + delta.toFixed(2) + "% diff",
-                )
-                .join(", ")}
-          </span>
-          <div
-            key={file.anchor}
-            className={
-              "grid grid-cols-4 gap-3 md:grid-cols-3 md:gap-6 " +
-              (editor
-                ? "max-md:[&>figure:last-child]:col-start-2"
-                : "max-md:[&>figure:first-child]:col-start-2")
-            }
-          >
-            <DesignImage
-              src={file.preview}
-              alt={file.name + " · " + article.reference}
-            >
-              <EditorLabel name="Figma" compact="inline" />
-              <a
-                className="ms-auto inline-flex min-h-9 items-center text-xs underline! underline-offset-4"
-                href={file.source}
-              >
-                {article.source}
-              </a>
-            </DesignImage>
-            {file.renders.map((render) => (
-              <Fragment key={render.app}>
-                <DesignImage
-                  src={render.src}
-                  alt={file.name + " · " + render.app}
-                >
-                  <EditorLabel name={render.app} compact="inline" />
-                  {!editor && <PixelDiff {...render} />}
-                </DesignImage>
-                {editor && (
-                  <DesignImage
-                    src={render.diff}
-                    alt={
-                      file.name + " · " + render.app + " · " + article.amplified
-                    }
-                  >
-                    <span>{article.diffCaption}</span>
-                    <PixelDiff app={render.app} delta={render.delta} />
-                  </DesignImage>
-                )}
-              </Fragment>
-            ))}
-          </div>
-        </TooltipProvider>
-      )}
-    </SampleTabs>
-  );
-}
-
-export function DesignMatchBars() {
-  return designGrades.map(({ app, values, match, passed }) => (
-    <MatchBar
-      key={app}
-      editor={app}
-      name={app + " · " + match + " median pixel match"}
-      labels={["≤5% diff", ">5–10% diff", ">10% diff"]}
-      counts={[
-        passed,
-        values.filter((x) => x > passLimit && x <= 10).length,
-        values.filter((x) => x > 10).length,
-      ]}
-    />
-  ));
-}
-export function DesignHandoff() {
-  return (
-    <p className="mt-5 max-w-[78ch] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-      {article.figSave}{" "}
-      <a
-        className="underline! underline-offset-4"
-        href={evidenceUrl.replace("/README.md", "/fig-handoff/README.md")}
-      >
-        {article.figSaveLink}
-      </a>
-    </p>
-  );
-}
-export function DesignFidelity() {
-  return (
-    <section
-      id="file-compatibility"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
-    >
-      <h2 className="m-0 text-2xl font-medium tracking-tight">
-        {article.figHeading}
-      </h2>
-      <p className="my-4 leading-relaxed text-[var(--b-text-secondary)] lg:max-w-[75%]">
-        <Highlights text="**Both importers opened all 25 files** in our command-line test. We compared 21 designs with their saved previews. Even a close match can hide a problem. Look at the lettering on the logo in FigCraft or the shield in OpenPencil." />
-      </p>
-      <div className="my-6 grid gap-5 lg:grid-cols-2 lg:gap-10">
-        <DesignMatchBars />
-      </div>
-      <DesignGallery />
-      <DesignHandoff />
-      <p className="mt-5 lg:max-w-[75%] text-sm leading-relaxed text-[var(--b-text-secondary)]">
-        {article.figMedian}
-      </p>
-      <FileDetails count={25}>
-        <p className="my-4 lg:max-w-[75%]">{article.figMethod}</p>
-        <table className="w-full table-fixed text-left text-sm">
-          <thead>
-            <tr>
-              <th className="w-[40%] font-medium">{article.figFile}</th>
-              <th className="text-right font-medium">
-                <EditorLabel compact name="FigCraft" />
-              </th>
-              <th className="text-right font-medium">
-                <EditorLabel compact name="OpenPencil" />
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            {designs.map((row) => (
-              <tr
-                key={row.id}
-                className="border-t border-[var(--b-border-subtle)]"
-              >
-                <td className="py-2 [overflow-wrap:anywhere]">
-                  <a className="underline underline-offset-4" href={row.url}>
-                    {row.id}
-                  </a>
+                <td className="ps-2 text-right tabular-nums">
+                  <PsdResult {...row.mac.photocraft} />
                 </td>
-                {[row.figcraft, row.pencil].map((v, i) => (
-                  <td key={i} className="text-right tabular-nums">
-                    {v == null ? "Unscored" : v.toFixed(2) + "%"}
+                {!solo && (
+                  <td className="ps-2 text-right tabular-nums">
+                    <PsdResult {...row.mac.compositor} />
                   </td>
-                ))}
+                )}
               </tr>
             ))}
           </tbody>
         </table>
-        <a
-          className="mt-4 inline-block underline underline-offset-4"
-          href={evidenceUrl.replace("/README.md", "/fig-files/README.md")}
-        >
-          {article.instructions}
-        </a>
       </FileDetails>
     </section>
   );
@@ -882,54 +664,60 @@ export function DesignFidelity() {
 
 // Editorial content for the English comparison edition.
 const article = {
-  isolated: "Layer and effect tests", // i18n-ignore: English benchmark edition.
   seeAll: "See all",
   resultFiles: "files and results",
-  psdHeading: "File compatibility · PSD",
-  diagnostics: "PSD compatibility",
-  limit: "Allowed difference per color channel (0–255)",
-  exact: "Exact",
-  accepted: "Within tolerance",
-  outside: "Over tolerance",
-  pixelPerfect: "files matched pixel for pixel.",
-  within: "files stayed within {n}/255 for every red, green and blue value.",
-  tiles:
-    "Each block is one file. Across the 22 exports, 0.86% of pixels differed by more than 8 levels. We tested the mountain, reeds and retro interface separately.",
-  fullStudy: "Read the full Photoshop benchmark",
-  csv: "Download all 26 results (CSV)",
-  roundTrip: "26/26 files reopened in Photoshop.",
-  reopen:
-    "We added a blank layer to each file in PhotoCraft. On the reeds and retro interface, Photoshop also reopened and reversed",
-  layerEdits: "both edits to existing layers.",
-  edits: "Text, masks and Smart Object results",
+  psdHeading: "PSD compatibility",
+  exampleScope:
+    "Compare the color of the dust clouds in this separate example, a layered photo of the Omega Nebula.",
+  gradeLabel:
+    "PhotoCraft passed 17 of the 22 files eligible for comparison. Compositor passed nine. " +
+    compositorPsdDetail +
+    " " +
+    psdNote,
+  // i18n-ignore: English review only.
+  soloGrade:
+    psdNote +
+    " One Hue/Saturation adjustment turned pink and green areas gray, even though most exports looked identical or nearly so.",
+  soloHandoff:
+    "All 26 PhotoCraft PSDs reopened in Photoshop with their layers. The only edit was an empty layer, so these results don’t cover changes to masks, text or filters.",
+  handoff: "How the two Mac apps compare",
+  existing:
+    "All 26 files saved in PhotoCraft reopened in Photoshop. The only edit was an empty layer. Patterns and Hue/Saturation adjustments could still shift colors.",
+  breakdown: "How closely did PhotoCraft match Photoshop?",
+  // i18n-ignore: English editorial edition only.
+  uncounted: "These results don’t cover 32-bit images or artboards.",
+  identical: "Identical",
+  accepted: "Small differences",
+  outside: "Larger differences",
+  psdGrade: "PhotoCraft · Max difference",
+  compositorPsdGrade: "Compositor · Max difference",
+  pass: "Pass",
+  fail: "Fail",
+  unscored: "Not compared",
+  rejected: "Rejected",
+  gradeMethod: "How we checked these files",
+  compareCode: "Pixel comparison code",
   comparison:
-    "Both apps opened 26 PSDs. We compared 22 exports. Three 32-bit files needed tone mapping and one artboard exported at different sizes. Exact requires identical pixels. The other settings allow color differences up to the selected limit in every pixel.",
-  decoder: "Compositor’s PSD reader",
-  decoderResults:
-    "per file. We timed five reads per file in memory and took the median time for each. We report the median across the 23 files that decoded. The reader rejected three 32-bit files. We didn’t time display or editing.",
+    "A PSD can look right and still be harder to edit. For a pass, the picture had to look right in both editors and keep an added layer when it returned to Photoshop.",
+  compositor:
+    "Compositor couldn’t open the three 32-bit files. It warned about most changes, skipped Brightness/Contrast, Exposure, Invert and Threshold layers and showed no visible effect for Curves.",
+  posterScope:
+    "In separate examples, Compositor 2.1.1 changed the nebula’s colors and clipped the city name, while 1.9.5 turned a poster headline into pixels on export. We used PhotoCraft’s Mac app for the city name, mask, cutout and brush comparisons.",
+  sampleScope:
+    "Each of the 26 open-source samples isolates one feature, so these results don’t tell us how large projects open. Our only edit in PhotoCraft 0.24.6 or Compositor 2.1.1 for Mac was an empty layer, so we didn’t test changes to masks, text or filters.",
+  exclusions:
+    "Three 32-bit files needed a different color comparison, and one artboard exported at different sizes. We excluded those four.",
+  photoshopMisses:
+    "In PhotoCraft, about one pixel in ten exceeded the limit on patterns and Hue/Saturation. The other three misses involved masks, clipping and blending.",
+  omegaResult:
+    "With the red exposure adjustment hidden, the Omega Nebula exports from Photoshop and PhotoCraft on Mac differed by at most six levels per color channel.",
+  thresholdKey:
+    "The number under Pass or Fail shows the larger color difference, either in the app or back in Photoshop after saving. These samples are separate from the artwork above.",
   psdMethod:
-    "These small files isolate individual features. Photoshop cropped the artboard to 916 × 984 pixels. PhotoCraft exported the full 1154 × 1061 canvas. We compared PNGs over white and black backgrounds. In the sample comparisons, coral marks pixels where any red, green or blue value differed by more than 8 on either background. The table and coral overlays always use the 8-level cutoff. The control above changes only the file counts. A match says nothing about whether layers stay editable.",
+    "We compared the red, green and blue values of every pixel on a scale of 0 to 255. The percentages below show how much of PhotoCraft’s export differed by more than eight levels in any channel.",
+  compositorCopies:
+    "Compositor 2.1.1 opened 23 of the same 26 files, skipping Brightness/Contrast, Exposure, Invert and Threshold layers and showing no effect for Curves. We didn’t save copies that already looked wrong.",
   psdFile: "Source PSD",
-  threshold: "Pixels over 8/255",
-  evidence: "Test files, code and results",
-  figSave: // i18n-ignore: English research edition.
-    "On one design system, FigCraft 0.20 reopened 57 of 2,334 layers after exporting to .fig. Calendar dates and upload controls disappeared. Its native save kept all 2,334 layers. OpenPencil 0.18’s .fig export preserved the text and layer counts in both editors. We didn’t reopen these copies in Figma.",
-  figSaveLink: "Save and reopen results", // i18n-ignore: English research edition.
-  figHeading: "Compatibility",
-  figMedian:
-    "The match is the median share of pixels within 16 levels out of 255 in each color channel. The bars group files by how many pixels fell outside that tolerance. Embedded previews can be out of date, and fonts and smoothing affect the result.",
-  figMethod:
-    "We counted pixels where any RGB channel differed by more than 16 out of 255. Smaller percentages mean a closer match to the saved preview. Three files lacked previews and one was blank. Both tools also opened a second empty file.",
-  figFile: "Source .fig",
-  instructions: "Download instructions, code and results",
+  threshold: "PhotoCraft · Area outside tolerance",
   sample: "Choose a sample file",
-  reference: "Figma preview embedded in the .fig file",
-  source: "Source .fig",
-  amplified: "View pixel differences amplified 4×",
-  diffCaption: "Differences ×4",
-  amplification: "4×",
-  criterion:
-    "of pixels differ from the preview embedded in the .fig file by more than 16 out of 255 in at least one RGB channel.",
-  passed: "Passed (5% or less).",
-  failed: "Failed (over 5%).",
 };

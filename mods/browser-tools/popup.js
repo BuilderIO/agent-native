@@ -160,7 +160,7 @@
       zen ? "Ask across tabs" : "Compare selected tabs",
       zen
         ? "Choose pages and edit exactly what goes to your assistant."
-        : "Check the sources and wording before sharing a question.",
+        : "Put the tabs you choose into one question, and check the sources and wording before you share it.",
       "ask my tabs",
     );
     if (zen || isEnabled("redesign")) {
@@ -202,7 +202,7 @@
       register(
         "history",
         "Find a past visit",
-        "Search a site within a date range from your keyboard.",
+        "Search your history for one site within a date range, from the keyboard.",
         "smart history",
       );
     }

@@ -35,4 +35,4 @@
    composerSources: {
      reference: "引用對話…",
      group: "對話",
-     authentication: "登入以新增引用。",
+     people: "人員",

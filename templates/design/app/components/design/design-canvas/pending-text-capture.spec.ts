@@ -317,6 +317,50 @@ describe("pending text capture", () => {
     expect(peekPendingTextCapture("board", "text-escaped")).toBe("board text");
   });
 
+  it("commits text that lands in a session reopened after the user left it", () => {
+    const begun = vi.fn(() => true);
+    register("board", begun);
+    const capture = armPendingTextCapture({ owner: "board" });
+    capture.bind("text-reopened");
+    beginPendingTextDelivery("board", "text-reopened", "Sta");
+
+    endPendingTextSession("board", "text-reopened");
+    acknowledgePendingTextInsert("board", "text-reopened", true);
+
+    expect(begun).toHaveBeenCalledExactlyOnceWith("text-reopened", {
+      commitImmediately: true,
+    });
+    expect(isPendingTextRequestLive("board", "text-reopened")).toBe(false);
+  });
+
+  it("asks for no second commit when the text landed with its commit", () => {
+    const begun = vi.fn(() => true);
+    register("board", begun);
+    const capture = armPendingTextCapture({ owner: "board" });
+    capture.bind("text-committed");
+    beginPendingTextDelivery("board", "text-committed", "Sta");
+    endPendingTextSession("board", "text-committed");
+    acknowledgePendingTextInsert("board", "text-committed", false);
+    begun.mockClear();
+
+    acknowledgePendingTextInsert("board", "text-committed", true);
+
+    expect(begun).not.toHaveBeenCalled();
+  });
+
+  it("leaves the session open when text lands before the user leaves", () => {
+    const begun = vi.fn(() => true);
+    register("board", begun);
+    const capture = armPendingTextCapture({ owner: "board" });
+    capture.bind("text-typing");
+    beginPendingTextDelivery("board", "text-typing", "Sta");
+
+    acknowledgePendingTextInsert("board", "text-typing", true);
+    endPendingTextSession("board", "text-typing");
+
+    expect(begun).not.toHaveBeenCalled();
+  });
+
   it("delivers text typed before the cap to an owner that registers after it, and intercepts nothing after the cap", () => {
     vi.useFakeTimers();
     const capture = armPendingTextCapture({ owner: "board" });

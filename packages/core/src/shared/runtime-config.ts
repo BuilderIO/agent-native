@@ -1,4 +1,5 @@
 import { isAuthDisabled } from "./auth-disabled.js";
+import { isPgliteUrl, isUsableDatabaseUrl } from "./database-address.js";
 
 /**
  * Stable code for "this deployed server is missing a setting it refuses to
@@ -162,12 +163,12 @@ function appEnvPrefix(
   env: Record<string, string | undefined>,
   appName?: string,
 ): string | undefined {
-  const raw = appName ?? valueOf(env, "APP_NAME");
-  const prefix = raw?.toUpperCase().replace(/-/g, "_");
-  return prefix && ENV_KEY_PATTERN.test(prefix) ? prefix : undefined;
+  const raw = appName?.trim() || valueOf(env, "APP_NAME");
+  return raw?.toUpperCase().replace(/-/g, "_");
 }
 
-function databaseEnvKeys(
+/** The variables that can hold the app's database, in the server's order. */
+export function databaseEnvKeys(
   env: Record<string, string | undefined>,
   appName?: string,
 ): string[] {
@@ -178,30 +179,16 @@ function databaseEnvKeys(
   return keys;
 }
 
-function configuredKey(
-  env: Record<string, string | undefined>,
-  keys: readonly string[],
-): string | undefined {
-  return keys.find((key) => valueOf(env, key));
-}
-
-function isLocalDatabaseUrl(url: string): boolean {
-  return (
-    url === "" ||
-    url.startsWith("file:") ||
-    url.startsWith("pglite:") ||
-    !url.includes("://")
-  );
-}
-
 function missingDatabaseUrlIssue(
   dbKeys: string[],
 ): Omit<RuntimeConfigIssue, "severity"> {
+  // A display name like "My App" makes a key that hosts can't store.
+  const names = dbKeys.filter((key) => ENV_KEY_PATTERN.test(key));
   return {
     code: "missing-database-url",
     title: "Production has no persistent database URL",
-    message: `Set ${dbKeys.join(", ")} to a persistent Postgres database. Local PGlite is development-only and is not safe for a serverless production deploy.`,
-    envKeys: dbKeys,
+    message: `Set ${names.join(", ")} to a persistent Postgres database. Local PGlite is development-only and is not safe for a serverless production deploy.`,
+    envKeys: names,
   };
 }
 
@@ -292,21 +279,21 @@ export function getRuntimeConfigReport(
   const issues: RuntimeConfigIssue[] = [];
 
   if (environment === "production") {
-    if (authEnabled) {
-      if (isAuthDisabled(env)) {
-        addIssue(
-          issues,
-          {
-            code: "auth-disabled-in-production",
-            title: "Authentication is disabled in production",
-            message:
-              "AUTH_DISABLED is enabled. Unset it for a public deployment. Auth is enabled by default, so AUTH_DISABLED=false does not need to be added.",
-            envKeys: ["AUTH_DISABLED"],
-          },
-          environment,
-        );
-      }
+    if ((authEnabled || phase === "build") && isAuthDisabled(env)) {
+      addIssue(
+        issues,
+        {
+          code: "auth-disabled-in-production",
+          title: "Authentication is disabled in production",
+          message:
+            "AUTH_DISABLED is enabled. Unset it for a public deployment. Auth is enabled by default, so AUTH_DISABLED=false does not need to be added.",
+          envKeys: ["AUTH_DISABLED"],
+        },
+        environment,
+      );
+    }
 
+    if (authEnabled) {
       const authSecret = valueOf(env, "BETTER_AUTH_SECRET");
       const workspaceSecret = valueOf(env, "A2A_SECRET");
       const hasAuthSecret = Boolean(authSecret);
@@ -394,12 +381,17 @@ export function getRuntimeConfigReport(
 
     if (databaseRequired && !serverAnswer) {
       const dbKeys = databaseEnvKeys(env, options.appName);
-      const dbKey = configuredKey(env, dbKeys);
-      const dbUrl = dbKey ? valueOf(env, dbKey) : undefined;
-      if (!dbUrl) {
+      const configured = dbKeys.flatMap((key) => {
+        const url = valueOf(env, key);
+        return url ? [{ key, url }] : [];
+      });
+      const used =
+        configured.find(({ url }) => isUsableDatabaseUrl(url)) ??
+        configured.at(0);
+      if (!used) {
         addIssue(issues, missingDatabaseUrlIssue(dbKeys), environment);
-      } else if (dbKey && isLocalDatabaseUrl(dbUrl)) {
-        addIssue(issues, localDatabaseIssue(dbKey), environment);
+      } else if (isPgliteUrl(used.url) || !isUsableDatabaseUrl(used.url)) {
+        addIssue(issues, localDatabaseIssue(used.key), environment);
       }
     }
   }

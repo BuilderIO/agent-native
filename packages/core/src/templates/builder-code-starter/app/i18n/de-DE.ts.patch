@@ -38,4 +38,4 @@
    composerSources: {
      reference: "Unterhaltung referenzieren…",
      group: "Unterhaltungen",
-     authentication: "Melde dich an, um eine Referenz hinzuzufügen.",
+     people: "Personen",

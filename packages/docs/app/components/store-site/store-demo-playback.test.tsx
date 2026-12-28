@@ -7,10 +7,19 @@ import {
   render,
   screen,
 } from "@testing-library/react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import {
+  assert,
+  afterEach,
+  beforeEach,
+  describe,
+  expect,
+  it,
+  vi,
+} from "vitest";
 
 import { useDemoSteps } from "./store-demo-kit";
 import { pickCentered, visibleShare, type Box } from "./store-demo-playback";
+import { StoreVideo } from "./store-video";
 
 const box = (top: number, height = 400): Box => ({
   left: 0,
@@ -228,4 +237,79 @@ describe("one playing demo per page", () => {
     await settle();
     expect(state("a")).toBe("live:0:running");
   });
+});
+
+it("hands Store card playback to the selected video, respects pause and releases it on unmount", async () => {
+  vi.stubGlobal(
+    "IntersectionObserver",
+    class {
+      constructor(
+        private readonly callback: (
+          entries: Partial<IntersectionObserverEntry>[],
+        ) => void,
+      ) {}
+      observe(target: Element) {
+        this.callback([{ target, isIntersecting: true, intersectionRatio: 1 }]);
+      }
+      disconnect() {}
+    },
+  );
+  vi.stubGlobal("fetch", async () => ({
+    ok: true,
+    blob: async () => new Blob(),
+  }));
+  vi.stubGlobal(
+    "URL",
+    class extends URL {
+      static override createObjectURL() {
+        return "blob:clip";
+      }
+      static override revokeObjectURL() {}
+    },
+  );
+  vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
+  const create = (id: string) => {
+    const { container, unmount } = render(
+      <StoreVideo
+        tile
+        clip={{ src: "/" + id + ".mp4", width: 640, height: 400 }}
+        poster="/still.webp"
+        alt={id}
+      />,
+    );
+    const video = container.querySelector("video");
+    const button = container.querySelector("button");
+    assert(video && button);
+    video.dataset.testid = id;
+    let paused = true;
+    Object.defineProperty(video, "paused", { get: () => paused });
+    video.pause = () => {
+      paused = true;
+    };
+    video.play = async () => {
+      paused = false;
+    };
+    video.load = vi.fn();
+    return { video, button, unmount };
+  };
+  layout({ a: 310, b: 680 });
+  const a = create("a");
+  const b = create("b");
+  try {
+    await settle(250);
+    expect([a.video.paused, b.video.paused]).toEqual([false, true]);
+    fireEvent.click(b.button);
+    await settle();
+    expect([a.video.paused, b.video.paused]).toEqual([true, false]);
+    fireEvent.click(b.button);
+    await scrollTo({ a: 620, b: 300 });
+    expect([a.video.paused, b.video.paused]).toEqual([true, true]);
+    b.unmount();
+    await settle();
+    expect(a.video.paused).toBe(false);
+  } finally {
+    a.unmount();
+    b.unmount();
+    vi.unstubAllGlobals();
+  }
 });

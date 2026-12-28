@@ -1,0 +1,888 @@
+{
+  "units": {
+    "alt:google-chrome:lead": {
+      "h": "2bc4fb88b4db",
+      "t": "Chrome जाना-पहचाना है और आपके Google Account से जुड़ा है। **क्या Brave या Zen आपकी ज़रूरी चीज़ें खोए बिना रोज़मर्रा की ब्राउज़िंग संभाल सकते हैं?**"
+    },
+    "alt:google-chrome:overview": {
+      "h": "4840743324a1",
+      "t": "Brave कहता है कि वह Chrome वाला ही एक्सटेंशन स्टोर इस्तेमाल करता है और शुरू से ही तीसरे पक्ष के विज्ञापन ब्लॉक करता है। **Zen हर प्रोजेक्ट को अपनी अलग जगह देता है, लेकिन इसके लिए Firefox ऐड-ऑन चाहिए।**"
+    },
+    "alt:google-chrome:orig.intro": {
+      "h": "95a404547daa",
+      "t": "**साइन इन करने पर Google का ब्राउज़र आपके बुकमार्क और पासवर्ड को सभी डिवाइस पर आसानी से उपलब्ध रखता है।**"
+    },
+    "alt:google-chrome:orig.good": {
+      "h": "76fe72907feb",
+      "t": "**आपके बुकमार्क और पासवर्ड आपके पीछे चल सकते हैं।** Google आपको खुले टैब और इतिहास भी सिंक करने देता है। आप टैब को किनारे भी रख सकते हैं या दो पेज बगल-बगल देख सकते हैं।"
+    },
+    "alt:google-chrome:orig.bad": {
+      "h": "58d1b70eb4e7",
+      "t": "**मूल uBlock Origin अब इसमें नहीं चलता।** Chrome स्वयं केवल सबसे घुसपैठिया विज्ञापन हटाता है, इसलिए बाक़ी के लिए आपको नया, अधिक सीमित प्रकार का ब्लॉकर चाहिए।"
+    },
+    "alt:google-chrome:orig.slides[0].alt": {
+      "h": "2957cef5e71a",
+      "t": "दो NASA पेज साथ साथ वाला Google Chrome, Zambezi River Delta के बगल में Lena Delta का हवाई दृश्य"
+    },
+    "alt:google-chrome:orig.rev.intro": {
+      "h": "8faca5ee22f0",
+      "t": "नए कंप्यूटर पर साइन इन करें, तो Google के साथ सेव किए गए बुकमार्क और पासवर्ड वापस पा सकते हैं। अगर आप सालों से Chrome इस्तेमाल कर रहे हैं, तो **इसे छोड़ना सिर्फ़ ब्राउज़र छोड़ने की बात नहीं, बल्कि उस हर चीज़ को छोड़ने की बात है जिसे वह आपके लिए याद रखता है**।"
+    },
+    "alt:google-chrome:orig.rev.good[0]": {
+      "h": "99f2bb2120f5",
+      "t": "**आप वहाँ से उठा सकते हैं जहाँ छोड़ा था।** Google कहता है कि Chrome बुकमार्क, पासवर्ड, भुगतान विवरण, एक्सटेंशन और सेटिंग्स आपके अकाउंट में सहेज सकता है। आप खुले टैब और इतिहास के लिए सिंकिंग भी चालू कर सकते हैं।"
+    },
+    "alt:google-chrome:orig.rev.good[1]": {
+      "h": "308a6ead3172",
+      "t": "**यह वह जगह है जहाँ लोग जाते हैं जब साइट कहीं और काम नहीं करती।** कुछ बताते हैं कि Firefox या Safari में साइट या वीडियो ने उन्हें परेशानी दी इसलिए Chrome खोला।"
+    },
+    "alt:google-chrome:orig.rev.good[2]": {
+      "h": "4c2fb3273f2b",
+      "t": "**काम और घर अलग रह सकते हैं।** Google कहता है कि प्रत्येक Chrome प्रोफ़ाइल के अपने बुकमार्क, पासवर्ड और इतिहास होते हैं। उन्हें अलग-अलग रंग दें ताकि आप उन्हें अलग बता सकें।"
+    },
+    "alt:google-chrome:orig.rev.bad[0]": {
+      "h": "91358afcda8e",
+      "t": "**मूल uBlock Origin अब नहीं चलता।** Google ने पुराने प्रकार के एक्सटेंशन को बंद कर दिया जिसे यह इस्तेमाल करता है। आप अभी भी uBlock Origin Lite स्थापित कर सकते हैं।"
+    },
+    "alt:google-chrome:orig.rev.bad[1]": {
+      "h": "182a51e8e87d",
+      "t": "**आपकी ब्राउज़िंग आपके खोज परिणामों को आकार दे सकती है।** Google कहता है कि जब आप इतिहास सिंक करते हैं और उसे अपने अकाउंट गतिविधि में सहेजते हैं तो ऐसा हो सकता है। आप उसे बंद कर सकते हैं।"
+    },
+    "alt:google-chrome:orig.rev.bad[2]": {
+      "h": "4e1dc444b2ac",
+      "t": "**लोग गर्मी, बैटरी और मेमोरी की शिकायत करते हैं।** एक ने छोड़ा क्योंकि यह उनके Mac को गर्म करता रहता था।"
+    },
+    "alt:google-chrome:orig.rev.q[0].text": {
+      "h": "663ef3a43d98",
+      "t": "Chrome उबाऊ और विश्वसनीय है जो सचमुच मैं चाहता हूँ।"
+    },
+    "alt:google-chrome:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[1].text": {
+      "h": "96488a04881a",
+      "t": "मैंने Safari छोड़कर Chrome पर स्विच किया, क्योंकि मैं Windows भी इस्तेमाल करता हूँ और सिंक सुविधाजनक है।"
+    },
+    "alt:google-chrome:orig.rev.q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "alt:google-chrome:orig.rev.q[2].text": {
+      "h": "bf203dce4a35",
+      "t": "उम्मीद करता हूँ नहीं, मैं uBlock Origin इस्तेमाल जारी रख सकूँ इसलिए Chrome से Edge पर गया।"
+    },
+    "alt:google-chrome:orig.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:orig.rev.q[3].text": {
+      "h": "a224e9333e61",
+      "t": "Chrome मेरे Mac को बहुत गर्म करता और आख़िर में धीमा कर देता, यह हमेशा बहुत बिजली खाते दिखता है।"
+    },
+    "alt:google-chrome:orig.rev.q[3].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "alt:google-chrome:orig.rev.link": {
+      "h": "6957414ff5eb",
+      "t": "Google Chrome देखें"
+    },
+    "alt:google-chrome:orig.rev.qa[0].q": {
+      "h": "6c0773e70e5f",
+      "t": "क्या uBlock Origin Lite मूल जितना अच्छा है?"
+    },
+    "alt:google-chrome:orig.rev.qa[0].a": {
+      "h": "27b184bac739",
+      "t": "**Lite अब भी विज्ञापन ब्लॉक करता है, लेकिन Chrome इस पर पाबंदी लगाता है कि वह कितने ब्लॉकिंग नियम इस्तेमाल कर सकता है।** अगर विज्ञापन फिर भी दिखें, तो ऐसा ब्राउज़र आज़माएँ जो मूल संस्करण चलाता हो।"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[0]": {
+      "h": "84c2c546dfb6",
+      "t": "पुराने एक्सटेंशन के लिए Google की समयरेखा"
+    },
+    "alt:google-chrome:orig.rev.qa[0].sources[1]": {
+      "h": "daf40f7e5f4f",
+      "t": "नए नियम क्या सीमित करते हैं इस पर Brave"
+    },
+    "alt:google-chrome:orig.rev.qa[1].q": {
+      "h": "298b38b6dabb",
+      "t": "क्या आप बिना Google अकाउंट के Chrome इस्तेमाल कर सकते हैं?"
+    },
+    "alt:google-chrome:orig.rev.qa[1].a": {
+      "h": "57b34f91a09e",
+      "t": "**हाँ, लेकिन तब आपके बुकमार्क और पासवर्ड उसी कंप्यूटर पर रहेंगे।** वे आपके फ़ोन या अगले लैपटॉप पर नहीं दिखेंगे।"
+    },
+    "alt:google-chrome:orig.rev.qa[1].sources[0]": {
+      "h": "b9bdeebef2fb",
+      "t": "Chrome में साइन इन करने पर Google"
+    },
+    "alt:google-chrome:orig.rev.qa[2].q": {
+      "h": "43f25155b0d5",
+      "t": "क्या आप Google को Chrome जो सिंक करता है पढ़ने से रोक सकते हैं?"
+    },
+    "alt:google-chrome:orig.rev.qa[2].a": {
+      "h": "e9c5d3d53a44",
+      "t": "**हाँ, ज़्यादातर जानकारी के लिए।** Chrome की सिंक सेटिंग में पासफ़्रेज़ जोड़ें, तो Google डेटा स्टोर करता है लेकिन उसे पढ़ नहीं सकता। Google Wallet के पेमेंट तरीके और पते इसमें शामिल नहीं हैं। आपको हर डिवाइस पर पासफ़्रेज़ डालना होगा और अब आप Google की वेबसाइट पर अपने पासवर्ड नहीं देख पाएँगे।"
+    },
+    "alt:google-chrome:orig.rev.qa[2].sources[0]": {
+      "h": "c16a62a15a1a",
+      "t": "सिंक पासफ़्रेज़ों पर Google"
+    },
+    "alt:google-chrome:app:brave.intro": {
+      "h": "d1e5ef2d2bad",
+      "t": "Brave कहता है कि Shields डिफ़ॉल्ट रूप से तीसरे पक्ष के विज्ञापन ब्लॉक करता है और आपको Chrome Web Store से एक्सटेंशन इंस्टॉल करने देता है।"
+    },
+    "alt:google-chrome:app:brave.good": {
+      "h": "3640c60a4ecd",
+      "t": "**आप Chrome Web Store का इस्तेमाल जारी रख सकते हैं।** Brave आपके बुकमार्क इंपोर्ट करता है और कहता है कि Shields डिफ़ॉल्ट रूप से थर्ड पार्टी विज्ञापनों और ट्रैकर्स को ब्लॉक करता है। इसकी सेटिंग में मूल uBlock Origin भी मिलता है।"
+    },
+    "alt:google-chrome:app:brave.bad": {
+      "h": "95e471f77542",
+      "t": "**Brave का अपना सिंक है।** यदि आप अपने टैब फ़ोन पर चाहते हैं, तो आपको वहाँ Brave भी चाहिए होगा। एक व्यक्ति यह भी बताता है कि वे अधिक बार देखते हैं कि वे इंसान हैं या नहीं, यह जाँचने के लिए कहा जाता है।"
+    },
+    "alt:google-chrome:app:brave.slides[0].alt": {
+      "h": "8d8b2c6a7a82",
+      "t": "स्थानीय शेड्यूल पेज पर Shields पैनल खुले के साथ Brave, जिसमें Shields चालू, 5 ट्रैकर्स, विज्ञापन और अधिक ब्लॉक, और विस्तारित उन्नत विकल्प दिख रहे हैं"
+    },
+    "alt:google-chrome:app:brave.slides[1].alt": {
+      "h": "8fd3b09a2b2a",
+      "t": "Brave, बाईं साइडबार में नीचे पाँच टैब, काल्पनिक पत्रिका Larkhollow Journal दिखाता हुआ, झील, पहाड़ चोटी और तटीय लाइटहाउस की फ़ोटोों के साथ"
+    },
+    "alt:google-chrome:app:brave.slides[2].alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave में काल्पनिक Harbor picnic नोट्स पेज। पेज रंगीन कार्डों से नीचे स्क्रॉल होता है, रुकता है, फिर ऊपर वापस स्क्रॉल होता है।"
+    },
+    "alt:google-chrome:app:brave.slides[3].alt": {
+      "h": "46833aaba8a3",
+      "t": "Brave, स्थानीय Larkhollow Journal पेज पर Shields उन्नत विकल्प खुले, ट्रैकर और विज्ञापनों, HTTPS अपग्रेड, स्क्रिप्ट, फ़िंगरप्रिंटिंग और तृतीय-पक्ष कुकीज़ के नियंत्रण दिखाता हुआ"
+    },
+    "alt:google-chrome:app:brave.rev.intro": {
+      "h": "8cfad36d2982",
+      "t": "**अगर आपने Chrome एक्सटेंशन के साथ अपना कामकाजी दिन तय किया है, तो Brave में आप वही स्टोर इस्तेमाल करते रह सकते हैं।** बड़ा बदलाव तब आता है जब आप फ़ोन उठाते हैं। आपका Google खाता Brave में खोले गए टैब नहीं लाएगा।"
+    },
+    "alt:google-chrome:app:brave.rev.good[0]": {
+      "h": "b9dd59ad6b1a",
+      "t": "**विज्ञापन ब्लॉक करने के लिए आपको एक्सटेंशन की ज़रूरत नहीं है।** Brave कहता है कि Shields पहले पेज से ही थर्ड पार्टी विज्ञापनों और ट्रैकर्स को ब्लॉक करता है। इससे आपके ब्राउज़र से कम बाहरी साइटें जुड़ पाती हैं, भले ही पेज देखने में वैसा ही लगे।"
+    },
+    "alt:google-chrome:app:brave.rev.good[1]": {
+      "h": "a085ee1c80b2",
+      "t": "**आप Chrome Web Store इस्तेमाल अभी भी कर सकते हैं।** Brave अपनी सेटिंग्स में मूल uBlock Origin भी देता है, इसलिए आप वह ब्लॉकर रख सकते हैं जिसे Chrome ने गिरा दिया।"
+    },
+    "alt:google-chrome:app:brave.rev.good[2]": {
+      "h": "10acadd89c19",
+      "t": "**आपका फ़ोन और कंप्यूटर बिना अकाउंट के मेल खा सकते हैं।** Brave कहता है कि आप उन्हें निजी कोड से जोड़कर बुकमार्क, पासवर्ड और खुले टैब साझा कर सकते हैं।"
+    },
+    "alt:google-chrome:app:brave.rev.bad[0]": {
+      "h": "51c5f9c28507",
+      "t": "**आपको फिर भी ब्राउज़र में ही विज्ञापन दिख सकते हैं।** एक व्यक्ति ने शुरुआत पेज पर विज्ञापनों की वजह से Brave छोड़ा।"
+    },
+    "alt:google-chrome:app:brave.rev.bad[1]": {
+      "h": "50c10015e92a",
+      "t": "**कुछ साइटें अतिरिक्त जाँच माँगती हैं।** एक व्यक्ति कहता है कि जिन साइटों पर वे बिना परेशानी जाते थे उन्होंने उनसे इंसान होने का प्रमाण माँगना शुरू कर दिया।"
+    },
+    "alt:google-chrome:app:brave.rev.bad[2]": {
+      "h": "9cac81773b86",
+      "t": "**सहेजे गए पासवर्ड Chrome से Brave में नहीं जाते हैं।** Brave से ज़रूरी साइटों में साइन इन कर सकने तक Chrome उपलब्ध रखें।"
+    },
+    "alt:google-chrome:app:brave.rev.q[0].text": {
+      "h": "a3b2b252438c",
+      "t": "तेज़, बैटरी पर हल्का चलता है, Brave इस्तेमाल करने के बाद से मैंने शून्य विज्ञापन देखे हैं। यह अंतर्निहित है आप इसके बारे में सोचते भी नहीं।"
+    },
+    "alt:google-chrome:app:brave.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].text": {
+      "h": "638b5c4d80ca",
+      "t": "Brave एकमात्र Chromium-आधारित ब्राउज़र है जिसके बारे में मैं जानता हूँ जो UBlock Origin के लिए Manifest V2 का समर्थन जारी रखता है, जो मेरे उपयोग-मामले के लिए महत्वपूर्ण है।"
+    },
+    "alt:google-chrome:app:brave.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].text": {
+      "h": "899461998427",
+      "t": "कई वेबसाइटें जो मुझे वे कैप्चा और Cloudflare सुरक्षा परतें नहीं दिखाती थीं अब नियमित आधार पर दिखने लग गई हैं।"
+    },
+    "alt:google-chrome:app:brave.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].text": {
+      "h": "a6ac9c4c3623",
+      "t": "जब उन्होंने स्प्लैश स्क्रीन में विज्ञापन भरने शुरू किए तो मैंने Brave इस्तेमाल बंद कर दिया।"
+    },
+    "alt:google-chrome:app:brave.rev.q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].q": {
+      "h": "c8001307a855",
+      "t": "क्या Brave YouTube विज्ञापन ब्लॉक करता है?"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].a": {
+      "h": "404454b41965",
+      "t": "**लोगों के अनुभव अलग-अलग हैं।** एक व्यक्ति ने सालों तक YouTube पर कोई विज्ञापन नहीं देखा। दूसरे ने बताया कि एक या दो दिन विज्ञापन दिखते रहे, और तीसरे को वीडियो शुरू होने के लिए कई सेकंड इंतज़ार करना पड़ा।"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[0]": {
+      "h": "d03373aeabcc",
+      "t": "Brave की अंतर्निहित सुविधाओं की सूची"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[1]": {
+      "h": "9794bb23ba74",
+      "t": "सालों तक कोई विज्ञापन नहीं"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[2]": {
+      "h": "252fbd3e30bb",
+      "t": "एक या दो दिन के विज्ञापन"
+    },
+    "alt:google-chrome:app:brave.rev.qa[0].sources[3]": {
+      "h": "31b6a0d4d340",
+      "t": "वीडियो की प्रतीक्षा करना"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].q": {
+      "h": "723e0211f35c",
+      "t": "क्या आप Brave इस्तेमाल करके क्रिप्टो को अनदेखा कर सकते हैं?"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].a": {
+      "h": "399c248e6a0e",
+      "t": "**हाँ। वॉलेट और रिवॉर्ड प्रोग्राम तब तक कुछ नहीं करते, जब तक आप उन्हें चालू न करें।** सालों से Brave इस्तेमाल कर रहे एक व्यक्ति का कहना है कि उन्होंने कभी क्रिप्टो लेन-देन नहीं किया और ये सुविधाएँ उनके काम में बाधा नहीं डालतीं।"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[0]": {
+      "h": "199eda0d8bcc",
+      "t": "Brave Rewards"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[1]": {
+      "h": "e8cc0813617a",
+      "t": "Brave Wallet"
+    },
+    "alt:google-chrome:app:brave.rev.qa[1].sources[2]": {
+      "h": "7ee23a2d8139",
+      "t": "लंबे समय का उपयोगकर्ता"
+    },
+    "alt:google-chrome:app:zen.intro": {
+      "h": "602aa5e9df87",
+      "t": "**Zen साइडबार में प्रोजेक्ट के हिसाब से टैब व्यवस्थित करता है**, लेकिन आपको अपने Chrome एक्सटेंशन के Firefox संस्करण चाहिए होंगे।"
+    },
+    "alt:google-chrome:app:zen.good": {
+      "h": "757960e1b2a1",
+      "t": "**प्रत्येक प्रोजेक्ट को अपने टैबों का सेट मिलता है।** आप एक विंडो में चार पेज तक रख सकते हैं या अपनी जगह खोए बिना लिंक झाँक सकते हैं।"
+    },
+    "alt:google-chrome:app:zen.bad": {
+      "h": "4a7092a58bff",
+      "t": "**Zen को Chrome एक्सटेंशन की जगह Firefox ऐड-ऑन चाहिए, और इसका कोई फ़ोन ऐप नहीं है।** Mac पर Zen 1.28b में एक सुरक्षित परीक्षण वीडियो चला। हमने Netflix नहीं आज़माया।"
+    },
+    "alt:google-chrome:app:zen.slides[0].alt": {
+      "h": "a5115b13e8f0",
+      "t": "Zen में बगल-बगल दो पेज, एक पूरी पृथ्वी की फ़ोटो के साथ और एक चंद्रमा के ऊपर पृथ्वी के साथ, और बाईं ओर साइडबार में टैब"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit[0]": {
+      "h": "0ab9772f2aab",
+      "t": "NASA/Apollo 17 crew"
+    },
+    "alt:google-chrome:app:zen.slides[0].credit[1]": {
+      "h": "23a3bd8b5611",
+      "t": "NASA/Bill Anders"
+    },
+    "alt:google-chrome:app:zen.rev.intro": {
+      "h": "6180040cb71b",
+      "t": "**Zen आपके टैब साइडबार में रखता है और हर प्रोजेक्ट को अलग वर्कस्पेस देता है।** छोटे-छोटे टैब की कतार में ढूँढ़े बिना आप काम से घर वाले वर्कस्पेस पर जा सकते हैं, लेकिन आपके काम के एक्सटेंशन के Firefox संस्करण चाहिए होंगे।"
+    },
+    "alt:google-chrome:app:zen.rev.good[0]": {
+      "h": "5ea761eeff76",
+      "t": "**यह भीड़भाड़ वाली टैब बार को थोड़ा क्रम देता है।** प्रत्येक प्रोजेक्ट को वर्कस्पेस दें और जिन टैबों को पिन करते हैं उन्हें फ़ोल्डरों में समूहित करें।"
+    },
+    "alt:google-chrome:app:zen.rev.good[1]": {
+      "h": "20b8f994decd",
+      "t": "**आप पूरा uBlock Origin रख सकते हैं।** Zen सेटअप के दौरान इसे स्थापित करने की पेशकश करता है। उपलब्ध होने पर यह पहले से चुना होता है, और आप मना कर सकते हैं।"
+    },
+    "alt:google-chrome:app:zen.rev.good[2]": {
+      "h": "5ad44f5c9c6e",
+      "t": "**आप अपनी जगह खोए बिना लिंक जाँच सकते हैं।** Glance उसे आपके चल रहे पेज पर खोलता है। उसे बंद करें, या टैब के रूप में रखें। चार पेज तक बगल-बगल भी बैठ सकते हैं।"
+    },
+    "alt:google-chrome:app:zen.rev.bad[0]": {
+      "h": "cc092ca14b0e",
+      "t": "**हमने Zen में खुद Netflix नहीं आज़माया।** Mac पर 1.28b में एक सुरक्षित परीक्षण वीडियो चला। Zen ने कहा था कि 1.27.1b में सुरक्षित वीडियो नहीं चलता था।"
+    },
+    "alt:google-chrome:app:zen.rev.bad[1]": {
+      "h": "21f735352c6d",
+      "t": "**कोई Zen फ़ोन ऐप नहीं है।** आप उसी Mozilla अकाउंट के साथ फ़ोन पर Firefox इस्तेमाल कर सकते हैं।"
+    },
+    "alt:google-chrome:app:zen.rev.bad[2]": {
+      "h": "fe236be93f16",
+      "t": "**Zen में इंटरैक्टिव साइट्स एक व्यक्ति के लिए ग़लत लग रही थीं, और Zen कभी-कभी दूसरे के लिए मेमोरी ख़त्म कर देता है।**"
+    },
+    "alt:google-chrome:app:zen.rev.q[0].text": {
+      "h": "ebf48108fc57",
+      "t": "Zen अब तक मेरा पसंदीदा ब्राउज़र अनुभव है, और मैं 1994 में Netscape से वेब इस्तेमाल कर रहा हूँ।"
+    },
+    "alt:google-chrome:app:zen.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].text": {
+      "h": "9dec1045ba05",
+      "t": "मैं सचमुच Zen पसंद करना चाहता हूँ लेकिन कभी-कभी यह मेरी सारी RAM खा जाता है।"
+    },
+    "alt:google-chrome:app:zen.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].q": {
+      "h": "0eb0e30561cb",
+      "t": "क्या आप Zen में दो Google अकाउंटों में साइन इन रह सकते हैं?"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].a": {
+      "h": "85ff4d62ffb9",
+      "t": "**हाँ।** Zen का कहना है कि आप हर खाते को अलग कंटेनर में रख सकते हैं, फिर हर वर्कस्पेस को एक कंटेनर दे सकते हैं। इन जगहों पर आपका इतिहास और एक्सटेंशन साझा रहते हैं।"
+    },
+    "alt:google-chrome:app:zen.rev.qa[0].sources[0]": {
+      "h": "e3894d4d4404",
+      "t": "वर्कस्पेस और कंटेनरों पर Zen"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].q": {
+      "h": "88767e86c71e",
+      "t": "क्या Zen बुकमार्क और पासवर्ड फ़ोन के साथ साझा कर सकता है?"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].a": {
+      "h": "76b92be3d53d",
+      "t": "**हाँ, Firefox के ज़रिए।** बुकमार्क, पासवर्ड और इतिहास साझा करने के लिए Zen और अपने फ़ोन पर Firefox, दोनों में एक ही Mozilla खाते से साइन इन करें।"
+    },
+    "alt:google-chrome:app:zen.rev.qa[1].sources[0]": {
+      "h": "ae0810ba8b9b",
+      "t": "Firefox सिंक पर Mozilla"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].q": {
+      "h": "272578751d53",
+      "t": "Zen के सुरक्षा अपडेट कहाँ से आते हैं?"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].a": {
+      "h": "83e3fdf74b22",
+      "t": "**Zen, Firefox से सुरक्षा सुधार लेता है।** ये सुधार पाने के लिए Zen को अप-टू-डेट रखें।"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[0]": {
+      "h": "57fe51d8efe8",
+      "t": "सुरक्षा पर Zen का FAQ"
+    },
+    "alt:google-chrome:app:zen.rev.qa[2].sources[1]": {
+      "h": "61f1cb5a313e",
+      "t": "Zen के रिलीज़ नोट्स"
+    },
+    "alt:google-chrome:app:firefox.intro": {
+      "h": "caaedaa06592",
+      "t": "**Firefox एक मुफ़्त, ओपन-सोर्स ब्राउज़र है जो Chrome के इंजन पर नहीं बना है।** यह Chrome Web Store के बजाय अपने ऐड-ऑन इस्तेमाल करता है।"
+    },
+    "alt:google-chrome:app:firefox.rev.intro": {
+      "h": "a5ff5e24741f",
+      "t": "**Firefox मुख्य विकल्प है जो Chrome का इंजन साझा नहीं करता।** इसके एक्सटेंशन Mozilla की अपनी ऐड-ऑन सूची से मिलते हैं, इसलिए बदलने के लिए आपको अपने इस्तेमाल के एक्सटेंशन का Firefox संस्करण ढूँढ़ना होगा।"
+    },
+    "alt:google-chrome:app:firefox.rev.good[0]": {
+      "h": "4aa1a7b218d4",
+      "t": "**आप अपने बुकमार्क, पासवर्ड और इतिहास ला सकते हैं।** स्विच करते समय Mozilla आयात उपकरण देता है।"
+    },
+    "alt:google-chrome:app:firefox.rev.good[1]": {
+      "h": "7a6f0fd524c6",
+      "t": "**कुछ भी सेट करने से पहले ट्रैकर ब्लॉक हो जाते हैं।** Mozilla कहता है कि ज्ञात ट्रैकर स्वचालित रूप से ब्लॉक होते हैं, और विज्ञापन ट्रैकर बिना किसी सेटअप के ब्लॉक होते हैं।"
+    },
+    "alt:google-chrome:app:firefox.rev.good[2]": {
+      "h": "84a5dfff4e37",
+      "t": "**आपका फ़ोन आपके कंप्यूटर से मेल खा सकता है।** Firefox के iPhone और Android ऐप हैं, और Mozilla कहता है कि टैब, पासवर्ड और बुकमार्क उपकरणों में सिंक होते हैं।"
+    },
+    "alt:google-chrome:app:firefox.rev.bad[0]": {
+      "h": "8db29ef4a950",
+      "t": "**Chrome एक्सटेंशन आगे नहीं आते।** Firefox अपने स्वयं के ऐड-ऑन इस्तेमाल करता है, इसलिए जिन एक्सटेंशन पर आप भरोसा करते हैं उनमें से प्रत्येक के लिए Firefox संस्करण खोजें।"
+    },
+    "alt:google-chrome:app:firefox.rev.bad[1]": {
+      "h": "3c3827938b0b",
+      "t": "**Firefox ट्रैकर ब्लॉक करता है, लेकिन आपको फिर भी विज्ञापन दिख सकते हैं।** Mozilla विज्ञापन ब्लॉक करने के लिए एक्सटेंशन की सिफ़ारिश करता है।"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].q": {
+      "h": "884463e04029",
+      "t": "Firefox उपकरणों के बीच कैसे सिंक करता है?"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].a": {
+      "h": "0d47c02aa4fc",
+      "t": "**प्रत्येक उपकरण पर एक ही Mozilla अकाउंट में साइन इन करें।** Firefox Sync डिफ़ॉल्ट रूप से आपके टैब, इतिहास और पासवर्ड एन्क्रिप्ट करता है।"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[0].sources[0]": {
+      "h": "1b5a7f9f6aa4",
+      "t": "Mozilla का Firefox पेज"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].q": {
+      "h": "588a2176bc22",
+      "t": "क्या Firefox बिना ऐड-ऑन के विज्ञापन ब्लॉक कर सकता है?"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].a": {
+      "h": "ae329d67abf5",
+      "t": "**यह विज्ञापन ट्रैकर स्वचालित रूप से ब्लॉक करता है।** Mozilla कहता है कि Firefox हज़ारों ज्ञात ट्रैकर और 2,000 से ज़्यादा विज्ञापन ट्रैकर बिना सेटअप के ब्लॉक करता है। विज्ञापनों के लिए स्वयं, Mozilla विज्ञापन-ब्लॉक एक्सटेंशन की ओर इशारा करता है।"
+    },
+    "alt:google-chrome:app:firefox.rev.qa[1].sources[0]": {
+      "h": "a5d5cd855742",
+      "t": "Firefox सुरक्षा सुविधाएँ"
+    },
+    "alt:google-chrome:out:firefox.action": {
+      "h": "5976df4254bd",
+      "t": "Firefox देखें"
+    },
+    "alt:google-chrome:compat.heading": {
+      "h": "f539879a4773",
+      "t": "क्या आप अपने बुकमार्क और पासवर्ड अपने साथ ले जा सकते हैं?"
+    },
+    "alt:google-chrome:compat.body": {
+      "h": "6a6cf975c11d",
+      "t": "**आप अपने Google पासवर्ड फ़ाइल में सहेज सकते हैं।** वह फ़ाइल खोलने वाला कोई भी उसे पढ़ सकता है, इसलिए काम पूरा होने पर उसे मिटा दें।"
+    },
+    "alt:google-chrome:compat.evidence": {
+      "h": "a732a82b4c33",
+      "t": "पासवर्ड एक्सपोर्ट करने के लिए Google के कदम"
+    },
+    "alt:google-chrome:compat.table.takeaway": {
+      "h": "ba98345ac5af",
+      "t": "**Brave, Zen और Firefox Chrome के बुकमार्क आयात करते हैं।** Zen और Firefox हमारा सहेजा हुआ परीक्षण पासवर्ड भी ले आए।"
+    },
+    "alt:google-chrome:compat.table.caption": {
+      "h": "08c088797943",
+      "t": "हम Zen में खुले टैब की पुष्टि नहीं कर पाए हैं।"
+    },
+    "alt:google-chrome:compat.table.col[0]": {
+      "h": "ef02b11f8d9e",
+      "t": "Chrome से बुकमार्क"
+    },
+    "alt:google-chrome:compat.table.col[1]": {
+      "h": "dd5caf2a733b",
+      "t": "टैब और पासवर्ड सिंक"
+    },
+    "alt:google-chrome:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "क्या उम्मीद करें"
+    },
+    "alt:google-chrome:compat.table.row[0].c[0]": {
+      "h": "3a2d1142e135",
+      "t": "Chrome बुकमार्क आयात करता है"
+    },
+    "alt:google-chrome:compat.table.row[0].c[1]": {
+      "h": "d942edc35eb7",
+      "t": "Brave के अपने सिंक के साथ"
+    },
+    "alt:google-chrome:compat.table.row[0].c[2]": {
+      "h": "cb65ec869c5b",
+      "t": "एक्सटेंशन उसी Chrome Web Store से मिलते हैं। फ़ोन पर अपने टैब देखने के लिए, **आपको वहाँ भी Brave चाहिए**।"
+    },
+    "alt:google-chrome:compat.table.row[1].c[0]": {
+      "h": "f4c748768db1",
+      "t": "बुकमार्क और इतिहास आयात करता है"
+    },
+    "alt:google-chrome:compat.table.row[1].c[1]": {
+      "h": "b644ef1eb122",
+      "t": "पासवर्ड, Mozilla अकाउंट के साथ। हमने खुले टैबों की पुष्टि नहीं की है।"
+    },
+    "alt:google-chrome:compat.table.row[1].c[2]": {
+      "h": "987c3b6daf69",
+      "t": "Chrome एक्सटेंशन के बजाय Firefox ऐड-ऑन चाहिए। कोई Zen फ़ोन ऐप नहीं है। आपके फ़ोन पर Firefox एक ही Mozilla अकाउंट से बुकमार्क, पासवर्ड और इतिहास साझा कर सकता है।"
+    },
+    "alt:google-chrome:compat.table.row[2].c[0]": {
+      "h": "b7b8cbbd09da",
+      "t": "बुकमार्क आयात करता है"
+    },
+    "alt:google-chrome:compat.table.row[2].c[1]": {
+      "h": "ef8d440c95cc",
+      "t": "Firefox सिंक के साथ"
+    },
+    "alt:google-chrome:compat.table.row[2].c[2]": {
+      "h": "dd945792e500",
+      "t": "Chrome एक्सटेंशन के बजाय Firefox ऐड-ऑन इस्तेमाल करता है।"
+    },
+    "alt:google-chrome:cred[0].text": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive, Library of Congress"
+    },
+    "alt:google-chrome:cred[1].text": {
+      "h": "6c5b14f942db",
+      "t": "हमारे दो सैंपल पेजों पर, Brave का Shields पैनल Harbor Ferries पर 5 आइटम ब्लॉक किए गए दिखाता है और Larkhollow Journal पर 0 दिखाता है।"
+    },
+    "orig:google-chrome:plans": {
+      "h": "97939fb1a9be",
+      "t": "Google Chrome कंप्यूटर और फ़ोन पर मुफ़्त है। इसकी कुछ Gemini सुविधाओं के लिए Google AI का सशुल्क प्लान चाहिए। दिसंबर 2026 में जाँचा गया।"
+    },
+    "orig:google-chrome:guideLink": {
+      "h": "0d57c3ca823d",
+      "t": "Google Chrome के बेहतरीन विकल्प"
+    },
+    "orig:google-chrome:slides[0].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome में ऊपर पाँच टैब दिख रहे हैं। उनमें से तीन नीले Winter trip टैब ग्रुप में हैं। स्क्रीन पर समुद्र किनारे के लाइटहाउस की तस्वीर वाला काल्पनिक Larkhollow Journal लेख खुला है"
+    },
+    "orig:google-chrome:perf.summary": {
+      "h": "a56643c261a0",
+      "t": "**Zen ने Chrome या Brave से कहीं तेज़ thumbnail का एक पेज बनाया**, और लंबा manual और बड़ी तालिका भी पहले पूरे किए। Chrome और Brave तीनों कामों में करीब रहे।"
+    },
+    "orig:google-chrome:perf.scope": {
+      "h": "57778abae4c2",
+      "t": "एक Mac mini पर तीन काम, हर काम के तीन राउंड।"
+    },
+    "orig:google-chrome:perf.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 दिसंबर, 2026 · हमने ये टेस्ट M4, 16 GB और macOS 26.6.2 वाले Mac mini पर किए। Chrome 159.0.8154.113, Brave 1.101.68 और Zen 1.27.1b ने इस Mac पर सेव किए गए हमारे टेस्ट पेज नए, साइन आउट किए हुए प्रोफ़ाइल में खोले। हर ब्राउज़र में एक सामान्य टैब इस्तेमाल किया गया। Zen की विंडो बाकी दोनों से छोटी थी, लेकिन टेस्ट किया गया हिस्सा तीनों में एक ही आकार का और पूरा दिखाई दे रहा था। हर काम से ठीक पहले और बाद में हमने जाँचा कि मापी गई विंडो के हिस्से पर कुछ भी ढका न हो। Mac पर सेव किए गए पेजों के लिए Zen अपने आप डेवलपर मोड चालू कर देता है। हमने अपने टेस्ट पेज के लिए इसे बंद किया। टेस्ट के दौरान शायद macOS का एक नोटिस स्क्रीन पर था। वह तीनों ब्राउज़र विंडो के बाहर था। हमने एक राउंड दोहराया, क्योंकि एक सॉफ़्टवेयर अपडेटर चल रहा था। तीनों ब्राउज़र में अपडेटर चल रहे हैं या नहीं, यह हमने एक ही तरीके से जाँचा। Chrome और Brave के लिए हमने यह भी जाँचा कि अपडेटर का अपना लॉग बदला या नहीं। Zen के लिए यह दूसरी जाँच उपलब्ध नहीं थी। हमने इन ब्राउज़रों का समय दो बार मापा। हमने सिर्फ़ दूसरी बार का नतीजा लिया, क्योंकि पहली बार Zen ने पेज छोटी विंडो में खोले थे और एक टिप ने पेज का हिस्सा ढक दिया था।"
+    },
+    "orig:google-chrome:perf.limits": {
+      "h": "c100211f37ed",
+      "t": "इन समयों में ब्राउज़र शुरू करना, वेबसाइट लोड करना या टैब बदलना शामिल नहीं है। एक राउंड Chrome के बाद रोक दिया गया, क्योंकि एक सॉफ़्टवेयर अपडेटर चल रहा था। हमने उसका समय नहीं गिना और पूरा राउंड दोहराया।"
+    },
+    "orig:google-chrome:perf.evidence": {
+      "h": "a6ed926ec758",
+      "t": "ब्राउज़रों के सभी समय देखें"
+    },
+    "orig:google-chrome:perf.short[037c963c4bac]": {
+      "h": "057e2f9a3e04",
+      "t": "मैन्युअल खोलें"
+    },
+    "orig:google-chrome:perf.short[fabe42ebd372]": {
+      "h": "b6543be924e4",
+      "t": "खोजें और क्रमबद्ध करें"
+    },
+    "orig:google-chrome:perf.short[0ef479e0d8e9]": {
+      "h": "cfcfb09e5a4e",
+      "t": "थंबनेल बनाएँ"
+    },
+    "cmp:google-chrome:gridIntro": {
+      "h": "6ad537f4eb1f",
+      "t": "Brave, Chrome के ज़्यादातर काम करता है और वह ब्लॉकिंग भी जोड़ता है जो Chrome में नहीं है। **जिस चीज़ की नकल वह नहीं कर सकता, वह Google Account है।**\n\nZen एक अलग तरह का ब्राउज़र है: टैब व्यवस्थित करने में अच्छा, लेकिन फ़ोन ऐप के बिना। Firefox में Mozilla के ऐड-ऑन और सिंक हैं, और उसका इंटरफ़ेस अलग है।"
+    },
+    "cmp:google-chrome:takeaway": {
+      "h": "b29f9b0d9abb",
+      "t": "**Chrome के साथ ही रहें** यदि आपके पासवर्ड, फोन और काम सब Google खाते से चलते हैं, या यदि कोई नियोक्ता आपका ब्राउज़र प्रबंधित करता है।\nयदि आप मुख्य रूप से विज्ञापन हटाना चाहते हैं तो Brave पर स्विच करें। **यह Chrome Web Store से एक्सटेंशन स्थापित करता है**, और उन साइटों की जाँच करते समय आप Chrome को स्थापित रख सकते हैं जिन पर आप निर्भर हैं।\nयदि आपकी असली समस्या बहुत सारे टैब हैं और आप मुख्य रूप से कंप्यूटर पर काम करते हैं तो Zen पर स्विच करें। Mac पर Zen 1.28b में कॉपी सुरक्षा वाले दो सार्वजनिक वीडियो चले। हमने उस संस्करण में सदस्यता सेवाओं का परीक्षण नहीं किया है।"
+    },
+    "cmp:google-chrome:method": {
+      "h": "bbb7fa4a7171",
+      "t": "आख़िरी बार अपडेट: दिसंबर 2026। फ़ीचर टेबल में Google Chrome, Brave, Zen और Firefox शामिल हैं। हमने इनके निर्माताओं की वेबसाइटें, दस्तावेज़, रिलीज़ नोट्स और सार्वजनिक कोड के साथ स्वतंत्र गाइड भी देखे। हमने Mac पर Zen 1.27.1b में प्रोफ़ाइल खुद जाँचीं। जहाँ हमें जवाब नहीं मिला, वहाँ हमने ऐसा साफ़ कहा है।\n\nइस पेज पर उपयोगकर्ता समीक्षाओं को छाँटने में Gemini मॉडल ने मदद की। इसे बनाने वाली कंपनी Google, Google Chrome भी बनाती है।\n\nGoogle Chrome, Google LLC का ट्रेडमार्क है। इस गाइड को Google ने किसी भी तरह से समर्थन नहीं दिया है और न ही इसका Google से कोई संबंध है।"
+    },
+    "cmp:google-chrome:row:chrome-web-store-extensions.note": {
+      "h": "6f17571866a4",
+      "t": "Zen: Firefox के ऐड-ऑन इस्तेमाल करता है। Firefox: अपने ऐड-ऑन, Chrome Web Store के नहीं।"
+    },
+    "cmp:google-chrome:row:google-account-passwords-bookmarks-and-tabs.note": {
+      "h": "8916ba8a621e",
+      "t": "Brave अपनी सेवा से सिंक करता है और Zen में Mozilla अकाउंट इस्तेमाल होता है। Firefox: इसके बजाय Mozilla अकाउंट से।"
+    },
+    "cmp:google-chrome:row:translate.note": {
+      "h": "b3b652cada9a",
+      "t": "Chrome, Brave, Zen और Firefox बिना ऐड-ऑन के पूरा पेज अनुवाद कर देते हैं। Firefox आपके डिवाइस पर अनुवाद करता है।"
+    },
+    "cmp:google-chrome:row:import-your-bookmarks.note": {
+      "h": "c9f248a01458",
+      "t": "Firefox अपने इंपोर्ट विज़ार्ड से Chrome के बुकमार्क इंपोर्ट करता है।"
+    },
+    "cmp:google-chrome:row:profiles.note": {
+      "h": "d036f9ee8e95",
+      "t": "Chrome में बुकमार्क, हिस्ट्री और साइन-इन अलग रहते हैं। Brave की हर प्रोफ़ाइल के बुकमार्क, हिस्ट्री और साइन-इन भी अलग रहते हैं। Firefox में हर प्रोफ़ाइल की अपनी प्रोफ़ाइल डायरेक्टरी होती है और उसका डेटा वहीं सहेजा जाता है। Zen में हर प्रोफ़ाइल के अपने बुकमार्क और हिस्ट्री थे। स्थानीय पेज पर बनाया गया नकली साइन-इन रीस्टार्ट के बाद भी हर प्रोफ़ाइल में अलग रहा। हमने Zen में असली साइटों पर साइन-इन या मेन्यू से प्रोफ़ाइल बदलने की जाँच नहीं की।"
+    },
+    "cmp:google-chrome:row:tab-groups.note": {
+      "h": "7557cabb23c6",
+      "t": "Chrome और Brave इन्हें टैब ग्रुप कहते हैं। Zen इन्हें फ़ोल्डर कहता है और उनमें रखे टैब पिन करता है। Firefox: नाम और रंग वाले ग्रुप पहले से मौजूद हैं।"
+    },
+    "cmp:google-chrome:row:reading-list.note": {
+      "h": "b42092409cf0",
+      "t": "Chrome और Brave में बाद में पढ़ने के लिए सहेजे गए पेजों की अलग रीडिंग लिस्ट होती है। Zen की गाइड में सिर्फ़ बुकमार्क हैं, अलग रीडिंग लिस्ट नहीं। Firefox में भी अलग रीडिंग लिस्ट नहीं है: इसकी Pocket सेवा 8 जुलाई, 2025 को बंद हो गई, इसलिए बुकमार्क इस्तेमाल करें।"
+    },
+    "cmp:google-chrome:row:ads-blocked-from-the-start.note": {
+      "h": "5f1c67b0ff00",
+      "t": "Google Chrome: सिर्फ़ बहुत दखल देने वाले विज्ञापन। Firefox: जाने-पहचाने ट्रैकर्स अपने आप ब्लॉक होते हैं, लेकिन विज्ञापनों को ब्लॉक करने के लिए ऐड-ऑन चाहिए। Zen सेटअप के दौरान मुफ़्त ऐड-ऑन uBlock Origin को पहले से चुनता है, अगर यह उपलब्ध हो। आप इसे न चुन सकते हैं।"
+    },
+    "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
+      "h": "e92e8e3bf971",
+      "t": "Mac पर Chrome, Brave 1.101.68 और Zen 1.28b में एक सुरक्षित परीक्षण वीडियो चला। Brave में पहले Widevine चालू करना पड़ा। हमने Netflix नहीं आज़माया। Google के अनुसार Firefox Browser Widevine को सपोर्ट करता है; हमने उसमें वीडियो नहीं चलाया।"
+    },
+    "cmp:google-chrome:row:private-windows.note": {
+      "h": "dd23d59fb0de",
+      "t": "Brave: वैकल्पिक Tor विंडो के साथ। Firefox: निजी विंडो बंद करने पर आपकी हिस्ट्री और ट्रैकिंग कुकीज़ मिट जाती हैं।"
+    },
+    "cmp:google-chrome:row:sync-between-computers.note": {
+      "h": "7bb1679eaa57",
+      "t": "Google Chrome: Google Account से। Brave: निजी सिंक कोड से। Zen: Mozilla अकाउंट से। Firefox: मुफ़्त Mozilla अकाउंट से; सिंक किया गया डेटा Mozilla के सर्वर पर एन्क्रिप्ट होता है।"
+    },
+    "cmp:google-chrome:row:vertical-tabs.note": {
+      "h": "6a5da51402ad",
+      "t": "Zen: यही एक लेआउट है। Firefox: साइडबार में।"
+    },
+    "cmp:google-chrome:row:two-pages-side-by-side.note": {
+      "h": "b55e363466e9",
+      "t": "Zen: चार तक। Firefox: Split View, Firefox 149 और उसके बाद के वर्शन में।"
+    },
+    "cmp:google-chrome:row:the-original-ublock-origin.note": {
+      "h": "6dd8dddb7a2c",
+      "t": "Brave: Brave की अपनी सेटिंग से। Zen सेटअप के दौरान पूरा uBlock Origin इंस्टॉल करने का विकल्प देता है। Firefox: Mozilla की ऐड-ऑन साइट से मूल uBlock Origin इंस्टॉल करें।"
+    },
+    "cmp:google-chrome:row:built-in-ai-assistant.note": {
+      "h": "3a73f8347b7c",
+      "t": "Google Chrome: Gemini। Brave: Leo। Zen, Firefox के साथ आने वाला चैटबॉट बंद कर देता है। Firefox: साइडबार में ChatGPT, Claude, Gemini या कोई दूसरा प्रदाता चुनें और सेटिंग में इसे बंद करें।"
+    },
+    "cmp:google-chrome:fb[0].love": {
+      "h": "0cb195343ca9",
+      "t": "**लोगों को पसंद है कि साइटें बस काम करें।** एक व्यक्ति पासवर्ड सिंक के लिए रहता है।"
+    },
+    "cmp:google-chrome:fb[0].miss": {
+      "h": "af47186501af",
+      "t": "**उनका विज्ञापन ब्लॉकर, और उनके कंप्यूटर पर हल्का छूना।**"
+    },
+    "cmp:google-chrome:fb[0].q[0].text": {
+      "h": "a49e9fcc2187",
+      "t": "आजकल मैं रहता हूँ क्योंकि मैं अपने पासवर्ड Google अकाउंट पर सिंक रखता हूँ"
+    },
+    "cmp:google-chrome:fb[0].q[0].source": {
+      "h": "26b65dbf458d",
+      "t": "Hacker News, 2019"
+    },
+    "cmp:google-chrome:fb[0].q[1].text": {
+      "h": "0c1e4e62baac",
+      "t": "मेरे Mac को बहुत गर्म करता था"
+    },
+    "cmp:google-chrome:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[0].q[2].text": {
+      "h": "4cba74d31537",
+      "t": "uBlock Origin इस्तेमाल जारी रख सकूँ इसलिए Chrome से Edge पर गया"
+    },
+    "cmp:google-chrome:fb[0].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[1].love": {
+      "h": "bb4208e0ae6f",
+      "t": "**बिना विज्ञापनों के पेज, और सेट करने को कुछ नहीं।**"
+    },
+    "cmp:google-chrome:fb[1].miss": {
+      "h": "4f904624edf9",
+      "t": "**सरल शुरुआत।** कुछ पहले अतिरिक्त चीज़ें बंद कर देते हैं।"
+    },
+    "cmp:google-chrome:fb[1].q[0].text": {
+      "h": "a17f0b91c4e0",
+      "t": "Brave इस्तेमाल करने के बाद से मैंने शून्य विज्ञापन देखे हैं। यह अंतर्निहित है आप इसके बारे में सोचते भी नहीं"
+    },
+    "cmp:google-chrome:fb[1].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[1].text": {
+      "h": "65ffb2954cfa",
+      "t": "Brave की अधिकांश स्वयं की सुविधाएँ बंद करने के बाद खुशी से इस्तेमाल कर रहे हैं"
+    },
+    "cmp:google-chrome:fb[1].q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-chrome:fb[1].q[2].text": {
+      "h": "9b7c9940f2b3",
+      "t": "crypto/wallets/coins/ads"
+    },
+    "cmp:google-chrome:fb[1].q[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "cmp:google-chrome:fb[2].love": {
+      "h": "f311c9fbca04",
+      "t": "**जिस तरह यह रखे टैबों को न रखे टैबों से अलग करता है।**"
+    },
+    "cmp:google-chrome:fb[2].miss": {
+      "h": "b842f5672d50",
+      "t": "**लोग ज़्यादा गति और बची हुई मेमोरी चाहते हैं।** कुछ को साइटें धीमी या अनुत्तरदायी लगती हैं। अन्य कहते हैं कि Zen बहुत RAM इस्तेमाल करता है।"
+    },
+    "cmp:google-chrome:fb[2].q[0].text": {
+      "h": "f7374a2c7852",
+      "t": "ताज़ी हवा का झोंका"
+    },
+    "cmp:google-chrome:fb[2].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:fb[2].q[1].text": {
+      "h": "2226ce403553",
+      "t": "मैं सचमुच Zen पसंद करना चाहता हूँ लेकिन कभी-कभी यह मेरी सारी RAM खा जाता है"
+    },
+    "cmp:google-chrome:fb[2].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:google-chrome:trial.summary": {
+      "h": "a56643c261a0",
+      "t": "**Zen ने Chrome या Brave से कहीं तेज़ thumbnail का एक पेज बनाया**, और लंबा manual और बड़ी तालिका भी पहले पूरे किए। Chrome और Brave तीनों कामों में करीब रहे।"
+    },
+    "cmp:google-chrome:trial.method": {
+      "h": "1bd078dc1e7d",
+      "t": "23 दिसंबर, 2026 · हमने ये टेस्ट M4, 16 GB और macOS 26.6.2 वाले Mac mini पर किए। Chrome 159.0.8154.113, Brave 1.101.68 और Zen 1.27.1b ने नए, साइन-आउट प्रोफ़ाइल में Mac पर सहेजे हमारे टेस्ट पेज खोले। हर ब्राउज़र में एक सामान्य टैब इस्तेमाल किया गया। Zen की विंडो बाकी दोनों से छोटी थी, लेकिन जिस हिस्से का हमने टेस्ट किया, वह तीनों में एक ही आकार का और पूरा दिखाई दे रहा था। हर टेस्ट से ठीक पहले और बाद में हमने देखा कि विंडो के जिस हिस्से को मापा, उस पर कुछ भी ढका न हो। Mac पर सहेजे पेजों के लिए Zen अपने आप डेवलपर मोड चालू कर देता है। हमने अपने टेस्ट पेज के लिए इसे बंद किया। टेस्ट के दौरान शायद macOS का एक नोटिस स्क्रीन पर था। वह तीनों ब्राउज़र विंडो के बाहर था। सॉफ़्टवेयर अपडेटर चलने की वजह से हमने एक राउंड दोहराया। हमने तीनों ब्राउज़र में अपडेटर चल रहा है या नहीं, यह एक ही तरीके से जाँचा। Chrome और Brave के लिए हमने यह भी देखा कि अपडेटर का अपना लॉग बदला या नहीं। Zen के लिए यह दूसरी जाँच उपलब्ध नहीं थी। हमने इन ब्राउज़रों का समय दो बार मापा। हमने सिर्फ़ दूसरी बार के नतीजे इस्तेमाल किए, क्योंकि पहली बार Zen ने पेज छोटी विंडो में खोले थे और एक टिप से पेज का कुछ हिस्सा ढक गया था।"
+    },
+    "cmp:google-chrome:trial.gn[Firefox]": {
+      "h": "f02ebe0442a4",
+      "t": "Firefox का ग्रेड Chrome और Zen के साथ दूसरे Mac परीक्षण को कवर करता है। Chrome, Brave और Zen अपने ग्रेड पहले परीक्षण से ही रखते हैं।"
+    },
+    "cmp:google-chrome:add[0].summary": {
+      "h": "d24f5d9e6cbf",
+      "t": "Firefox और Zen लगभग समान रूप से तेज़ थे। दोनों ने तीनों कार्य Chrome से पहले पूरे किए, और थंबनेल का एक पेज लगभग चार गुना तेज़ी से बनाया।"
+    },
+    "cmp:google-chrome:add[0].method": {
+      "h": "416c76bf3e2d",
+      "t": "December 27, 2026 · हमने एक Mac mini (M4, 10 cores, 16 GB of memory) पर नए साइन-आउट प्रोफ़ाइलों में Chrome 159.0.8154.113, Firefox 162.0.2 और Zen 1.28b चलाए। तीन राउंडों में हर ब्राउज़र एक बार पहले आया। एक स्क्रिप्ट ने हमारे स्थानीय परीक्षण पेज को हर ब्राउज़र में खोला और घड़ी चलते रहने के दौरान उसे अकेला छोड़ दिया। हमने हर परिणाम की तस्वीर जाँची। इन समयों में ब्राउज़र शुरू करना, वेबसाइटें लोड करना या टैब बदलना शामिल नहीं है।"
+    },
+    "cmp:google-chrome:qa[0][0]": {
+      "h": "72c3d3e5ab5c",
+      "t": "क्या मैं अपना सब कुछ साथ ला सकता हूँ?"
+    },
+    "cmp:google-chrome:qa[0][1]": {
+      "h": "2fd91b87cdad",
+      "t": "Brave के निर्माता कहते हैं कि यह Chrome से बुकमार्क इंपोर्ट करता है। Zen हमारे परीक्षण बुकमार्क, इतिहास और सहेजा हुआ पासवर्ड ले आया।\n\nअगर आप Zen चुनते हैं, तो फ़ैसला करने से पहले हर एक्सटेंशन का Firefox वाला वर्शन देखें। **सबसे पहले अपना पासवर्ड मैनेजर और काम के लिए इस्तेमाल होने वाला कोई भी साइन-इन टूल जाँचें**, क्योंकि ये आपको रोक सकते हैं।\n\nआप अपने Google Account में सहेजे पासवर्ड को फ़ाइल में भी रख सकते हैं। Chrome में Google Password Manager खोलें, फिर Settings पर जाएँ और Export Passwords के पास Download file चुनें। उस फ़ाइल को खोलने वाला कोई भी व्यक्ति उसे पढ़ सकता है, इसलिए काम पूरा होने पर उसे मिटा दें।\n\nफ़ोन को लोग अक्सर भूल जाते हैं। **अगर आप चाहते हैं कि बुकमार्क और टैब हर जगह एक जैसे रहें, तो दोनों डिवाइस पर एक ही ब्राउज़र इस्तेमाल करें।** Brave के निर्माता कहते हैं कि यह फ़ोन के साथ सिंक करता है। Zen का फ़ोन ऐप नहीं है, लेकिन इसके निर्माता कहते हैं कि यह मुफ़्त Mozilla अकाउंट से सिंक करता है। फ़ोन पर Firefox में भी वही अकाउंट इस्तेमाल किया जा सकता है।"
+    },
+    "cmp:google-chrome:qa[0][2]": {
+      "h": "a732a82b4c33",
+      "t": "पासवर्ड एक्सपोर्ट करने के लिए Google के निर्देश"
+    },
+    "cmp:google-chrome:qa[1][0]": {
+      "h": "6a41d0e53ad1",
+      "t": "इनकी कीमत कितनी है?"
+    },
+    "cmp:google-chrome:qa[1][1]": {
+      "h": "f8513743480a",
+      "t": "चारों ब्राउज़र मुफ़्त हैं। Brave कुछ वैकल्पिक अतिरिक्त सेवाएँ बेचता है, जिनमें $9.99 प्रति माह का VPN और एक बार के $59.99 में Brave Origin शामिल हैं (Linux पर मुफ़्त)। Chrome में Gemini के कुछ फ़ीचर इस्तेमाल करने के लिए सशुल्क Google AI प्लान चाहिए।"
+    },
+    "cmp:google-chrome:qa[1][2]": {
+      "h": "c2bca65324a6",
+      "t": "Brave Origin की कीमत"
+    },
+    "cmp:google-chrome:qa[2][0]": {
+      "h": "ac3d600c7673",
+      "t": "क्या मेरे Chrome एक्सटेंशन Brave में काम करेंगे?"
+    },
+    "cmp:google-chrome:qa[2][1]": {
+      "h": "2298e0c52814",
+      "t": "हाँ। Brave इन्हें Chrome Web Store से इंस्टॉल करता है और कहता है कि Chrome में काम करने वाला कोई भी एक्सटेंशन इसमें भी काम करता है।"
+    },
+    "cmp:google-chrome:qa[2][2]": {
+      "h": "148dd6e284c7",
+      "t": "Chrome के साथ Brave की तुलना"
+    },
+    "cmp:google-chrome:qa[3][0]": {
+      "h": "ebb188668dbc",
+      "t": "क्या मैं uBlock Origin इस्तेमाल कर सकता हूँ?"
+    },
+    "cmp:google-chrome:qa[3][1]": {
+      "h": "c819a1fc10c7",
+      "t": "Chrome में मूल uBlock Origin नहीं। Brave इसे अपनी एक्सटेंशन सेटिंग में देता है। Zen सेटअप के दौरान पूरा uBlock Origin इंस्टॉल करने का विकल्प देता है। Chrome इस्तेमाल करने वाले uBlock Origin Lite इंस्टॉल कर सकते हैं, जिसमें कम फ़ीचर हैं।"
+    },
+    "cmp:google-chrome:qa[3][2]": {
+      "h": "84c2c546dfb6",
+      "t": "पुराने एक्सटेंशन के बारे में Google की समय-सीमा"
+    },
+    "cmp:google-chrome:qa[4][0]": {
+      "h": "6e0ee5d7f708",
+      "t": "अगर कोई साइट Brave में काम न करे तो?"
+    },
+    "cmp:google-chrome:qa[4][1]": {
+      "h": "ecac08a66619",
+      "t": "एड्रेस बार में शेर के आइकन पर क्लिक करें और उस साइट के लिए Shields बंद कर दें। काम पूरा होने पर इन्हें फिर चालू कर दें।"
+    },
+    "cmp:google-chrome:qa[4][2]": {
+      "h": "a9fd1524e655",
+      "t": "Brave Shields कैसे काम करता है"
+    },
+    "cmp:google-chrome:qa[5][0]": {
+      "h": "7973b525d9b6",
+      "t": "क्या Brave, Chrome से ज़्यादा निजी है?"
+    },
+    "cmp:google-chrome:qa[5][1]": {
+      "h": "f0b4d24f83dc",
+      "t": "डिफ़ॉल्ट रूप से, हाँ। Brave कहता है कि Shields डिफ़ॉल्ट रूप से थर्ड पार्टी विज्ञापनों और ट्रैकर्स को ब्लॉक करता है और फ़िंगरप्रिंटिंग रोकने में मदद करता है। आपने जिस साइट पर साइन-इन किया है, वहाँ आपकी पहचान फिर भी दिखती है।"
+    },
+    "cmp:google-chrome:qa[5][2]": {
+      "h": "a9fd1524e655",
+      "t": "Brave Shields कैसे काम करता है"
+    },
+    "cmp:google-chrome:qa[6][0]": {
+      "h": "c14183e83482",
+      "t": "क्या मैं Chrome और Brave साथ इस्तेमाल कर सकता हूँ?"
+    },
+    "cmp:google-chrome:qa[6][1]": {
+      "h": "117dfe74c114",
+      "t": "हाँ। दोनों की प्रोफ़ाइल अलग रहती हैं, इसलिए एक को आज़माने से दूसरे में बदलाव नहीं होता।"
+    },
+    "cmp:google-chrome:qa[6][2]": {
+      "h": "148dd6e284c7",
+      "t": "Chrome के साथ Brave की तुलना"
+    },
+    "cmp:google-chrome:link[0]": {
+      "h": "797a6f7152ac",
+      "t": "Brave की सुविधा सूची"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "हमने परीक्षण नहीं किया है कि इन ब्राउज़रों के बीच बुकमार्क, पासवर्ड, एक्सटेंशन और सेटिंग्स कितनी अच्छी तरह जाते हैं।"
+    },
+    "gr:alternatives/google-chrome:Brave:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "हमने परीक्षण नहीं किया है कि इन ब्राउज़रों के बीच बुकमार्क, पासवर्ड, एक्सटेंशन और सेटिंग्स कितनी अच्छी तरह जाते हैं।"
+    },
+    "gr:alternatives/google-chrome:Google Chrome:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.s": {
+      "h": "c5973820b517",
+      "t": "हमने परीक्षण नहीं किया है कि इन ब्राउज़रों के बीच बुकमार्क, पासवर्ड, एक्सटेंशन और सेटिंग्स कितनी अच्छी तरह जाते हैं।"
+    },
+    "gr:alternatives/google-chrome:Zen:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "परीक्षण नहीं किया गया"
+    },
+    "alt:google-chrome:orig.slides[2].alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome, ऊपर पाँच टैब, जिनमें से तीन नीले Winter trip टैब समूह में, काल्पनिक Larkhollow Journal लेख दिखाता हुआ, तटीय लाइटहाउस फ़ोटो के साथ"
+    },
+    "alt:google-chrome:app:brave.slides[2].clip.alt": {
+      "h": "77c9ffa1c576",
+      "t": "Brave में काल्पनिक Harbor picnic नोट्स पेज। पेज रंगीन कार्डों से नीचे स्क्रॉल होता है, रुकता है, फिर ऊपर वापस स्क्रॉल होता है।"
+    },
+    "orig:google-chrome:win.alt": {
+      "h": "e9cbf3c155aa",
+      "t": "Google Chrome, ऊपर पाँच टैब, जिनमें से तीन नीले Winter trip टैब समूह में, काल्पनिक Larkhollow Journal लेख दिखाता हुआ, तटीय लाइटहाउस फ़ोटो के साथ"
+    },
+    "alt:google-chrome:orig.slides[1].alt": {
+      "h": "3bd08af3bb3b",
+      "t": "बाएँ साइडबार में टैबों वाला Google Chrome, NASA Earth Observatory पेज दिखाते हुए"
+    },
+    "alt:google-chrome:app:firefox.slides[0].alt": {
+      "h": "9e0136c0c178",
+      "t": "macOS पर Firefox, NASA के Earth पेज पर खुला हुआ, जिसके ऊपर Earth टैब और science.nasa.gov पता पट्टी दिख रही है, और अंतरिक्ष से ली गई पृथ्वी की तस्वीर के पास Earth, Your home. Our mission. शब्द लिखे हैं।"
+    },
+    "alt:google-chrome:app:firefox.slides[1].alt": {
+      "h": "d216d2dfcb2b",
+      "t": "macOS पर Firefox, NASA के Moon पृष्ठ पर Reader View में, Earth, Mars और Earth's Moon टैबों के साथ और उसके ऊपर science.nasa.gov एड्रेस बार, लेख Earth's Moon by Caela Barry के साथ, और बाईं ओर उसके Reader View नियंत्रण"
+    },
+    "alt:google-chrome:app:firefox.slides[2].alt": {
+      "h": "0110f1751c41",
+      "t": "macOS पर Firefox NASA के Apollo 11 पृष्ठ पर खुला है, जिसके ऊपर Apollo 11 टैब और nasa.gov एड्रेस बार है, मिशन तथ्यों के साथ और Moon पर खड़े किए गए U.S. flag की ओर देखते Buzz Aldrin की फ़ोटो के साथ"
+    },
+    "alt:google-chrome:app:zen.slides[1].alt": {
+      "h": "b1180a643652",
+      "t": "Zen सड़क के पेड़ों के बारे में एक लेख को तापमान चार्ट तक नीचे स्क्रॉल करता है, फिर ऊपर की ओर वापस लौटता है।"
+    },
+    "alt:google-chrome:app:zen.slides[1].clip.alt": {
+      "h": "b1180a643652",
+      "t": "Zen सड़क के पेड़ों के बारे में एक लेख को तापमान चार्ट तक नीचे स्क्रॉल करता है, फिर ऊपर की ओर वापस लौटता है।"
+    },
+    "cmp:google-chrome:add[1].summary": {
+      "h": "5a8a86ccb52d",
+      "t": "Linux पर, Firefox ने तीनों कामों में Zen से करीब मेल खाया। Brave और Chromium ने हर एक में ज़्यादा समय लिया। Chrome, Brave और Zen ऊपर अपने Mac grade बरकरार रखते हैं।"
+    },
+    "cmp:google-chrome:add[1].method": {
+      "h": "d0d8aef890d4",
+      "t": "26 दिसंबर, 2026 · हमने एक Linux मशीन (Ubuntu 24.04.5, 16 वर्चुअल CPU, 64 GB मेमोरी) पर Firefox 162.0.2, Brave 1.101.68, Zen 1.28b और Debian का Chromium 156.0.8078.159 चलाया। हर काम के लिए चार राउंड हुए और हर ब्राउज़र को एक बार पहले चलाया गया। हमने नए प्रोफ़ाइल में एक स्थानीय पेज पर वही तीन काम किए और उनका समय मापा। ब्राउज़र ने ग्राफ़िक्स कार्ड के बिना सॉफ़्टवेयर में पेज दिखाए। इसका असर हर ब्राउज़र पर अलग-अलग पड़ सकता है, इसलिए Linux के समय की तुलना Mac के समय से नहीं की जा सकती। Firefox ने थंबनेल 663 से 814 मिलीसेकंड में दिखाए।"
+    },
+    "cmp:google-chrome:trial.gn[Google Chrome]": {
+      "h": "55027f3a5202",
+      "t": "बहुत करीबी मामला। Chrome को हमारे पहले परीक्षण में 50.5 अंक मिले, जो C के लिए बस पर्याप्त थे। December 27 को दूसरे परीक्षण में उसे 49.8 अंक मिले, जो लाइन से बस थोड़ा नीचे है।"
+    }
+  }
+}

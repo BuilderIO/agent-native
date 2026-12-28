@@ -1188,6 +1188,15 @@ export async function seedXmlFragmentIfEmpty(
   );
 }
 
+interface SnapshotAdoptionOptions {
+  isCurrent?: () => Promise<boolean> | boolean;
+  body?: string;
+  requestSource?: string;
+  /** Runs before replacing an existing doc, outside a database transaction.
+   * A competing writer can force a retry, so side effects must be idempotent. */
+  beforeCommit?: (currentState: Uint8Array) => Promise<void>;
+}
+
 export type SnapshotAdoptionStatus =
   | "adopted"
   | "already-adopted"
@@ -1235,11 +1244,7 @@ export async function adoptSnapshotOnce(
   docId: string,
   adoptionUpdate: Uint8Array,
   revision: string,
-  options: {
-    isCurrent?: () => Promise<boolean> | boolean;
-    body?: string;
-    requestSource?: string;
-  } = {},
+  options: SnapshotAdoptionOptions = {},
 ): Promise<{
   status: SnapshotAdoptionStatus;
   state: Uint8Array;
@@ -1272,11 +1277,7 @@ async function adoptProposal(
   proposal: Y.Doc,
   adoptionUpdate: Uint8Array,
   revision: string,
-  options: {
-    isCurrent?: () => Promise<boolean> | boolean;
-    body?: string;
-    requestSource?: string;
-  },
+  options: SnapshotAdoptionOptions,
 ): Promise<{
   status: SnapshotAdoptionStatus;
   state: Uint8Array;
@@ -1310,6 +1311,9 @@ async function adoptProposal(
           // revision is then proposed against this one, which is in the doc.
           if (options.isCurrent && !(await options.isCurrent())) {
             return answer("stale");
+          }
+          if (stored && options.beforeCommit) {
+            await options.beforeCommit(stored.state);
           }
 
           const beforeVector = Y.encodeStateVector(committed);

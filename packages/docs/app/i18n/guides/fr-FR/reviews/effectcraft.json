@@ -1,0 +1,524 @@
+{
+  "units": {
+    "rev:effectcraft:title": {
+      "h": "f00c0aad9dc6",
+      "t": "Avis sur EffectCraft : une alternative gratuite à After Effects en 2027"
+    },
+    "rev:effectcraft:edition": {
+      "h": "8ee482a9aadc",
+      "t": "Décembre 2026 · Nous avons testé des fichiers de projet et des exports dans la version web 0.26.0, proposée par Get, ainsi que d’autres exports avec l’outil en ligne de commande pour Mac 0.27.0"
+    },
+    "rev:effectcraft:choice": {
+      "h": "ed08e203c1cf",
+      "t": "Une alternative gratuite et open-source à Adobe After Effects"
+    },
+    "rev:effectcraft:reason": {
+      "h": "0e67585aca10",
+      "t": "EffectCraft vous propose des calques, des images clés et un éditeur de graphiques, comme After Effects. Vos plug-ins ne vous suivent pas."
+    },
+    "rev:effectcraft:headline": {
+      "h": "c362a46d2d06",
+      "t": "Dans quelle mesure retrouverez-vous vos habitudes d’After Effects ?"
+    },
+    "rev:effectcraft:body": {
+      "h": "2fa7fce2edcb",
+      "t": "**Vous retrouverez vite vos repères.** Les calques et leur minutage se trouvent sous l'image, et le Graph Editor s'y ouvre aussi, comme dans After Effects."
+    },
+    "rev:effectcraft:result": {
+      "h": "2db2e975eea8",
+      "t": "**Il convient aux titres animés et aux graphismes en calques**, avec des images clés pour caler chaque calque."
+    },
+    "rev:effectcraft:snag": {
+      "h": "282c7fa5e1cd",
+      "t": "**Les longs rendus demandent beaucoup de mémoire.** Sans carte graphique, un film d'une minute a utilisé environ 8 GB au maximum, ce qui laisse peu de place pour d'autres applications sur un ordinateur portable de 8 GB."
+    },
+    "rev:effectcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "Fonctionnalités"
+    },
+    "rev:effectcraft:tradeoff": {
+      "h": "10effa68878b",
+      "t": "**Vous trouverez les outils nécessaires à la plupart des animations graphiques**, avec le suivi, l’incrustation, les caméras 3D, les expressions et des centaines d’effets.\n\n**En revanche, l’application ne peut pas exécuter les plug-ins ni les préréglages .ffx que vous avez accumulés.** Si votre style caractéristique repose sur l’un d’eux, vous devrez le recréer à la main."
+    },
+    "rev:effectcraft:takeaway": {
+      "h": "45c5a176c837",
+      "t": "**Choisissez EffectCraft si vous créez des visuels pour votre propre chaîne ou votre entreprise et que l’abonnement vous gêne.** Restez sur After Effects si vos clients vous envoient des projets, si un plug-in payant fait partie de votre style ou si un retard de livraison risque de vous faire perdre un client.\n\nLes projets ne peuvent pas être transférés vers After Effects sans risque. Les créateurs d’EffectCraft le qualifient eux-mêmes d’alpha et ne le recommandent pas encore pour les projets clients."
+    },
+    "rev:effectcraft:feedback": {
+      "h": "1ea277c3805d",
+      "t": "Une personne utilise EffectCraft sur un Mac trop ancien pour les versions récentes d’After Effects. Une autre a indiqué que chaque image consommait davantage de mémoire vidéo lors du rendu sur une carte graphique."
+    },
+    "rev:effectcraft:desc": {
+      "h": "b96f7f67fc11",
+      "t": "EffectCraft vous propose des calques, des images clés et un Éditeur de graphiques, gratuitement. Découvrez comment il gère les titres et les exports avec transparence."
+    },
+    "rev:effectcraft:v.intro": {
+      "h": "1b9e7a5416a8",
+      "t": "Un client souhaite modifier un mot dans un titre que vous avez animé l’an dernier. Si vous êtes passé à EffectCraft entre-temps, **qu’adviendra-t-il de cet ancien projet et de la vidéo à livrer demain ?**"
+    },
+    "rev:effectcraft:v.good[0]": {
+      "h": "0abf1fad152a",
+      "t": "**Vous pouvez façonner le mouvement d’un titre.** Easy Ease et un éditeur de graphiques vous permettent de régler l’accélération et le ralentissement d’un calque."
+    },
+    "rev:effectcraft:v.good[1]": {
+      "h": "4ff52c298d89",
+      "t": "**Vous pouvez l’utiliser quand After Effects n’est pas une option.** Il s’ouvre dans un navigateur et fonctionne sous Linux, même si une personne sous Linux a dû attendre après chaque glissement. Une autre personne l’a choisi parce que sa version de macOS est trop ancienne pour la dernière version d’After Effects."
+    },
+    "rev:effectcraft:v.good[2]": {
+      "h": "76bb61878aec",
+      "t": "**Un titre peut conserver son fond transparent.** Les exports ProRes 4444 depuis la ligne de commande peuvent rester transparents par-dessus un autre clip, même si nous ne l'avons pas essayé dans l'édition que Get installe."
+    },
+    "rev:effectcraft:v.bad[0]": {
+      "h": "fc09fcd6b6dc",
+      "t": "**L'export MP4 a échoué.** L'export H.264 a échoué à chaque essai dans l'édition que Get installe ; ProRes a fonctionné, même s'il crée des fichiers beaucoup plus gros."
+    },
+    "rev:effectcraft:v.bad[1]": {
+      "h": "a0649cde7dc2",
+      "t": "**Votre travail After Effects ne bascule pas proprement.** Relier les rushes et enregistrer a, dans nos projets, soit supprimé des calques vidéo, soit laissé des barres de couleur de retour dans After Effects, et les plugins After Effects et les presets .ffx ne fonctionnent pas."
+    },
+    "rev:effectcraft:v.bad[2]": {
+      "h": "cbbe80914aef",
+      "t": "**Les rendus longs demandent beaucoup de mémoire.** Une personne effectuant un rendu sur carte graphique a vu la mémoire vidéo grimper à chaque image."
+    },
+    "rev:effectcraft:slides[0].alt": {
+      "h": "0c3fd987c16f",
+      "t": "Un film sur la Norvège arctique ouvert dans EffectCraft, avec les réglages d'un effet de lueur à gauche, le titre au-dessus d'une rivière enneigée et les calques en bas"
+    },
+    "rev:effectcraft:method[0][0]": {
+      "h": "9312a55f2b27",
+      "t": "After Effects sert de référence pour son propre format : sa compatibilité indique donc « Format natif ». La note globale n’en tient pas compte."
+    },
+    "rev:effectcraft:method[1][0]": {
+      "h": "cb37f0c55a31",
+      "t": "Nous avons évalué uniquement l’ouverture, avec 16 petits projets de la collection py-aep de Fortiche. Nous avons comparé 40 compositions avec les données publiées."
+    },
+    "rev:effectcraft:method[2][0]": {
+      "h": "c0f9da4242a8",
+      "t": "À part, nous avons créé 20 projets différents dans After Effects à partir de clips vidéo publics. Ce ne sont pas des projets téléchargés auprès d’autres personnes."
+    },
+    "rev:effectcraft:method[3][0]": {
+      "h": "26d91618b749",
+      "t": "Dans la version web d’EffectCraft (0.26.0), les vidéos des projets que nous avons créés étaient manquantes jusqu’à ce que nous sélectionnions de nouveau chaque clip."
+    },
+    "rev:effectcraft:method[4][0]": {
+      "h": "96f34b50c9b6",
+      "t": "Pour vérifier la compatibilité des fichiers, nous avons ouvert chaque projet dans la version web d’EffectCraft (0.26.0), sélectionné de nouveau chaque clip manquant, modifié un titre et déplacé une image clé. Nous avons enregistré chaque projet, puis l’avons rouvert dans EffectCraft."
+    },
+    "rev:effectcraft:method[5][0]": {
+      "h": "f60ffa8c86d4",
+      "t": "Un calque vidéo manquant suffisait à faire échouer le projet. Nous avons ouvert 13 des 20 copies enregistrées dans After Effects, dont une qui avait perdu un calque vidéo."
+    },
+    "rev:effectcraft:method[6][0]": {
+      "h": "e230fab8ba58",
+      "t": "Nous n’avons pas ouvert les sept autres dans After Effects, car ils avaient déjà perdu des calques vidéo dans EffectCraft. Le titre et l’image clé déplacée sont restés modifiables dans les 13 autres."
+    },
+    "rev:effectcraft:method[7][0]": {
+      "h": "ae3d1ae40d70",
+      "t": "Deux modèles d’IA qui ne savaient pas quel fichier était lequel ont comparé les images des 12 projets qui avaient conservé leurs calques vidéo. Ils ont tous deux rejeté les 12 projets."
+    },
+    "rev:effectcraft:method[8][0]": {
+      "h": "0f6e2b4f6a73",
+      "t": "Nous avons d’abord ouvert les copies enregistrées depuis un dossier séparé. Nous avons ensuite rouvert ces 12 projets depuis le dossier contenant les projets d’origine, en laissant les clips à l’emplacement attendu par ces derniers."
+    },
+    "rev:effectcraft:method[9][0]": {
+      "h": "f6532cef9b9d",
+      "t": "After Effects affichait les mêmes barres de couleur. Lors d’un test séparé, After Effects a ouvert un simple projet d’exercice où l’image clé déplacée était toujours modifiable."
+    },
+    "rev:effectcraft:method[10][0]": {
+      "h": "de190d342c51",
+      "t": "Ce projet ne faisait pas partie des 20. Nous avons exécuté les mêmes 20 projets deux fois."
+    },
+    "rev:effectcraft:method[11][0]": {
+      "h": "52447f6d0c01",
+      "t": "Le nombre correspond au premier essai, où nous avons sélectionné de nouveau les clips manquants. Après ce résultat, nous avons relancé les projets sans toucher aux clips manquants."
+    },
+    "rev:effectcraft:method[12][0]": {
+      "h": "a48e0b3c19d8",
+      "t": "Nous avons vérifié les fonctionnalités d’EffectCraft à l’aide de sa documentation et de son code source. Nous avons essayé les exports H.264 dans la version web (0.26.0) sur des Mac mini M4, une fois manuellement sur macOS 26.6.2 et deux fois avec un script sur 27.0.1."
+    },
+    "rev:effectcraft:method[13][0]": {
+      "h": "0ba78dbd829a",
+      "t": "Nous avons exporté un titre ProRes 4444 de trois secondes avec l'outil en ligne de commande Mac 0.27.0. Nous avons vérifié une image par-dessus une vidéo dans FFmpeg. L'arrière-plan transparaissait à travers la barre semi-transparente et restait inchangé dans les zones claires. Le rendu d'un film 1080p d'une minute sur le CPU avec cet outil a utilisé environ 8 GB de mémoire au plus fort. Nous n'avons pas mesuré le rendu GPU dans l'application de bureau."
+    },
+    "rev:effectcraft:method[14][0]": {
+      "h": "8ae849f7b3ac",
+      "t": "Nous avons comparé des titres Arial dans la version web (0.26.0). La liste de ce qu’une copie After Effects laisse de côté est illustrée dans la version 0.27.0, et le titre superposé à une vidéo dans la version 0.26.0."
+    },
+    "rev:effectcraft:cred[0].text": {
+      "h": "5c411e9400f0",
+      "t": "Le graphique d’After Effects montre la taille d’une barre, pas sa vitesse."
+    },
+    "rev:effectcraft:compat.heading": {
+      "h": "a7fe1c43f976",
+      "t": "EffectCraft permet-il d’échanger des projets avec After Effects ?"
+    },
+    "rev:effectcraft:compat.body": {
+      "h": "6a8df2a0d3f7",
+      "t": "**Si After Effects affiche des barres de couleur, placer les clips dans le même dossier que le projet peut aider.** Cela a ramené la vidéo dans le seul projet que nous avons essayé.\n\nLes titres Arial peuvent sembler légèrement plus larges dans EffectCraft que dans After Effects, mais les fichiers enregistrés ont conservé Arial."
+    },
+    "rev:effectcraft:compat.evidence": {
+      "h": "115f27adba93",
+      "t": "Découvrez ce qu’EffectCraft peut lire dans un projet After Effects"
+    },
+    "rev:effectcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Ce que vous apportez"
+    },
+    "rev:effectcraft:compat.table.takeaway": {
+      "h": "672ba400674e",
+      "t": "Relier à nouveau les clips manquants et enregistrer a cassé la vidéo dans nos 20 projets ; laisser les clips manquants tranquilles pour une modification limitée aux titres a conservé la vidéo intacte."
+    },
+    "rev:effectcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Résultat"
+    },
+    "rev:effectcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "À quoi vous attendre"
+    },
+    "rev:effectcraft:compat.table.row[0].c[0]": {
+      "h": "0d18483eb9e5",
+      "t": "13 sur 16 correspondaient à l’ouverture"
+    },
+    "rev:effectcraft:compat.table.row[0].c[1]": {
+      "h": "f491cc06b8bf",
+      "t": "Les 16 projets se sont tous ouverts, mais aucun n’utilisait de séquences externes. Trois avaient des réglages différents pour les compositions imbriquées, la résolution de prévisualisation ou la taille et la durée de la composition."
+    },
+    "rev:effectcraft:compat.table.row[1].c[0]": {
+      "h": "4093d35c32c3",
+      "t": "0 sur 20 intacts"
+    },
+    "rev:effectcraft:compat.table.row[1].c[1]": {
+      "h": "023d1263f8f5",
+      "t": "Les clips manquants doivent être choisis à nouveau avant l'enregistrement. **Huit de nos 20 projets ont perdu des calques vidéo à l'enregistrement.**"
+    },
+    "rev:effectcraft:compat.table.row[2].c[0]": {
+      "h": "4313794497c3",
+      "t": "Aucune vidéo visible sur 12"
+    },
+    "rev:effectcraft:compat.table.row[2].c[1]": {
+      "h": "aeff5fdca0ec",
+      "t": "Dans les 12 projets qui avaient conservé leurs calques vidéo, After Effects affichait **des barres de couleur à la place de la vidéo**."
+    },
+    "rev:effectcraft:compat.table.row[3].c[0]": {
+      "h": "75ec63744b00",
+      "t": "Les vidéos s’affichent dans les 20 projets"
+    },
+    "rev:effectcraft:compat.table.row[3].c[1]": {
+      "h": "ff207f7f90d0",
+      "t": "Une petite modification de titre ou d'image clé peut conserver les rushes intacts si vous sautez le nouvel adressage. Ouvrez la copie enregistrée sur l'ordinateur où After Effects retrouve les clips d'origine."
+    },
+    "rev:effectcraft:story:back-to-after-effects.heading": {
+      "h": "e8a107d3c96a",
+      "t": "Peut-on renvoyer un projet dans After Effects ?"
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[0].t[0]": {
+      "h": "430fc638e5a2",
+      "t": "**Pas en toute sécurité s'il contient de la vidéo.** Reconnecter les clips manquants et enregistrer a, dans nos projets, soit supprimé des calques vidéo, soit laissé After Effects afficher des barres de couleur."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[1].t[0]": {
+      "h": "ca3f97f08ded",
+      "t": "**Une petite modification de titre est plus sûre.** Lorsque nous n'avons modifié qu'un titre et une image clé en laissant les clips manquants tranquilles, After Effects a continué d'afficher toutes les vidéos."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[2].t[0]": {
+      "h": "e957ecb57ac7",
+      "t": "**EffectCraft indique ce que la copie omettra ou modifiera avant l'export.** Pour ce film, il a nommé deux effets et 12 calques de texte."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[3].t[0]": {
+      "h": "9f419f3f1b5a",
+      "t": "Si vos clients attendent le projet en retour, restez sur After Effects, car il ouvre ses propres fichiers sans cette conversion."
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:effectcraft:story:back-to-after-effects.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:effectcraft:story:easing.heading": {
+      "h": "e509622b9e6b",
+      "t": "Puis-je contrôler la façon dont un titre accélère et ralentit ?"
+    },
+    "rev:effectcraft:story:easing.b[0].t[0]": {
+      "h": "8aa2ac5476ff",
+      "t": "Comme dans After Effects, les images clés définissent le timing de chaque calque. **Le Graph Editor vous permet de façonner la vitesse entre les images clés.**"
+    },
+    "rev:effectcraft:story:easing.b[1].t[0]": {
+      "h": "b0422403cf0c",
+      "t": "La courbe indique la vitesse de déplacement à chaque instant. Un pic correspond à la vitesse maximale, et les extrémités plates indiquent le début et l’arrêt du mouvement."
+    },
+    "rev:effectcraft:story:easing.b[2].t[0]": {
+      "h": "e6d455fdbae8",
+      "t": "Easy Ease adoucit le début et la fin sans vous obliger à modifier la courbe. Il y a aussi "
+    },
+    "rev:effectcraft:story:easing.b[2].t[1]": {
+      "h": "dded7da95de0",
+      "t": "le flou de mouvement et des expressions comme wiggle"
+    },
+    "rev:effectcraft:story:easing.b[2].t[2]": {
+      "h": "416698cad83e",
+      "t": ", qui déplacent un calque sans images clés."
+    },
+    "rev:effectcraft:story:easing.b[3].img[0].alt": {
+      "h": "1399b6f9e073",
+      "t": "EffectCraft 0.26.0 affichant l’animation Signal Sweep, avec le graphique de vitesse et les poignées de vélocité ouverts sous la timeline"
+    },
+    "rev:effectcraft:story:easing.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Source : "
+    },
+    "rev:effectcraft:story:easing.credit[1]": {
+      "h": "09f982d71046",
+      "t": "ce qu’EffectCraft prend en charge"
+    },
+    "rev:effectcraft:story:easing.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:effectcraft:story:three-d.heading": {
+      "h": "c6e60245bb69",
+      "t": "Peut-on créer une scène 3D dans EffectCraft ?"
+    },
+    "rev:effectcraft:story:three-d.b[0].t[0]": {
+      "h": "6ca95c25f6ab",
+      "t": "**Oui, et il existe une scène d'exemple pour démarrer.** Un titre se tient parmi des panneaux plats, et les lumières leur font toutes projeter des ombres. La caméra, les lumières et chaque panneau ont leur propre ligne dans la timeline."
+    },
+    "rev:effectcraft:story:three-d.b[1].t[0]": {
+      "h": "7beaadba0fb6",
+      "t": "Nous n'avons exploré que la scène d'exemple et n'avons pas construit de scène 3D à partir de zéro."
+    },
+    "rev:effectcraft:story:three-d.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Source : "
+    },
+    "rev:effectcraft:story:three-d.credit[1]": {
+      "h": "09f982d71046",
+      "t": "ce qu’EffectCraft prend en charge"
+    },
+    "rev:effectcraft:story:three-d.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:effectcraft:story:three-d.clip.alt": {
+      "h": "66b20a9d0c49",
+      "t": "Exemple 3D Showcase d’EffectCraft, avec la caméra, les lumières et les cartes répertoriées dans la timeline. Le titre, Classic 3D, est incliné de quinze degrés autour de son axe X, puis revient à sa position initiale."
+    },
+    "rev:effectcraft:story:title-over-video.heading": {
+      "h": "138f393e6ce2",
+      "t": "Peut-on placer un titre sur sa propre vidéo ?"
+    },
+    "rev:effectcraft:story:title-over-video.b[0].t[0]": {
+      "h": "9b55abe55f38",
+      "t": "**Un titre sur un calque au-dessus de votre clip apparaît sur la vidéo.**"
+    },
+    "rev:effectcraft:story:title-over-video.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Source : "
+    },
+    "rev:effectcraft:story:title-over-video.credit[1]": {
+      "h": "09f982d71046",
+      "t": "ce qu’EffectCraft prend en charge"
+    },
+    "rev:effectcraft:story:title-over-video.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:effectcraft:qa[0][0]": {
+      "h": "fa94a144e1ea",
+      "t": "EffectCraft est-il vraiment gratuit ?"
+    },
+    "rev:effectcraft:qa[0][1]": {
+      "h": "a93a2694ef80",
+      "t": "**Oui.** EffectCraft est open source.\n\nSes créateurs la décrivent comme une version alpha et ne la recommandent pas encore pour du travail client ou des délais serrés."
+    },
+    "rev:effectcraft:qa[0][2]": {
+      "h": "c908845869b0",
+      "t": "Licence d’EffectCraft"
+    },
+    "rev:effectcraft:qa[1][0]": {
+      "h": "bd4ba3867dec",
+      "t": "EffectCraft fonctionne-t-il dans un navigateur ?"
+    },
+    "rev:effectcraft:qa[1][1]": {
+      "h": "7123e8b8105d",
+      "t": "**Oui. L'édition navigateur est celle que Get installe.** L'export MP4 H.264 a échoué à chaque essai, tandis que ProRes a fonctionné."
+    },
+    "rev:effectcraft:qa[1][2]": {
+      "h": "0b40b9281ccb",
+      "t": "À propos de la version navigateur"
+    },
+    "rev:effectcraft:qa[2][0]": {
+      "h": "2f7290db994a",
+      "t": "Mes expressions After Effects fonctionneront-elles toujours ?"
+    },
+    "rev:effectcraft:qa[2][1]": {
+      "h": "0ef1af72ed22",
+      "t": "**Beaucoup devraient fonctionner, même si certains peuvent casser un calque.** EffectCraft exécute des expressions JavaScript telles que wiggle et loopOut.\n\nLe premier wiggle d'un évaluateur a cassé un calque ; EffectCraft l'a signalé, et il a dû le réécrire."
+    },
+    "rev:effectcraft:qa[2][2]": {
+      "h": "ba94591c8442",
+      "t": "Ce qu’EffectCraft prend en charge"
+    },
+    "rev:effectcraft:qa[3][0]": {
+      "h": "863dfa20e4c8",
+      "t": "Comment repérer les vides dans une composition ?"
+    },
+    "rev:effectcraft:qa[3][1]": {
+      "h": "86ceeed69bae",
+      "t": "**Ajoutez le mod Find gaps à EffectCraft.** Il vous amène aux images de votre zone de travail où aucun calque n’est activé, ce qui est plus pratique que de parcourir la timeline à la recherche d’un flash noir.\n\nIl n’analyse pas l’image elle-même. Il peut donc manquer un calque noir ou entièrement transparent. Un deuxième mod, Find busy frames, indique les endroits où trop de calques se chevauchent."
+    },
+    "rev:effectcraft:qa[3][2]": {
+      "h": "d5c038e7fce2",
+      "t": "Mods pour EffectCraft"
+    },
+    "rev:effectcraft:note:open-aep": {
+      "h": "cf5c279164f6",
+      "t": "EffectCraft lit les projets .aep et .aepx et signale ce qu’il ne peut pas prendre en charge avant de les ouvrir."
+    },
+    "rev:effectcraft:note:tracking": {
+      "h": "22fd05ffe4c1",
+      "t": "EffectCraft peut appliquer un mouvement suivi à un calque."
+    },
+    "rev:effectcraft:note:titles": {
+      "h": "2b7cb76bcb5d",
+      "t": "EffectCraft anime les calques de texte sur une timeline."
+    },
+    "rev:effectcraft:note:easing": {
+      "h": "6d859693366f",
+      "t": "EffectCraft propose Easy Ease et un Graph Editor pour façonner la vitesse d’un mouvement."
+    },
+    "rev:effectcraft:note:expressions": {
+      "h": "16aa64fab317",
+      "t": "EffectCraft prend en charge des expressions JavaScript telles que wiggle et loopOut, même si le premier wiggle d'un évaluateur a cassé un calque et a dû être réécrit."
+    },
+    "rev:effectcraft:note:cameras": {
+      "h": "8bc8aa9156c8",
+      "t": "EffectCraft propose des caméras et des lumières pour les calques 3D."
+    },
+    "rev:effectcraft:note:keying": {
+      "h": "0b6726b88c49",
+      "t": "EffectCraft inclut un incrustateur sur fond vert."
+    },
+    "rev:effectcraft:note:mp4": {
+      "h": "0744239f19e8",
+      "t": "L'export MP4 H.264 a échoué à chaque essai dans l'édition que Get installe."
+    },
+    "rev:effectcraft:note:mattes": {
+      "h": "6509470e55db",
+      "t": "Utilisez un cache de piste pour contrôler les parties visibles d’un autre calque."
+    },
+    "rev:effectcraft:note:nesting": {
+      "h": "91942df08b69",
+      "t": "Vous pouvez placer une composition à l’intérieur d’une autre."
+    },
+    "rev:effectcraft:note:motion-blur": {
+      "h": "1da29ea59a82",
+      "t": "EffectCraft peut flouter les calques en mouvement."
+    },
+    "rev:effectcraft:note:presets": {
+      "h": "1a22af13804d",
+      "t": "EffectCraft propose 76 préréglages. L’application ne peut pas charger les préréglages After Effects .ffx."
+    },
+    "rev:effectcraft:note:plug-ins": {
+      "h": "e0e7c0d8a133",
+      "t": "EffectCraft ne peut pas exécuter les plug-ins After Effects. Effectuez le rendu du plan dans After Effects, puis importez-le comme métrage."
+    },
+    "orig:after-effects:plans": {
+      "h": "ec0baf99de51",
+      "t": "After Effects est inclus dans un abonnement Adobe, seul ou avec les autres applications Adobe. Vous ne pouvez pas l’acheter à l’unité. La page des offres d’Adobe affiche le prix actuel."
+    },
+    "orig:after-effects:guideLink": {
+      "h": "53728662e3b4",
+      "t": "Voir toutes les alternatives à After Effects"
+    },
+    "orig:after-effects:slides[0].alt": {
+      "h": "b400c4a775a5",
+      "t": "Un film sur la Norvège arctique ouvert dans After Effects, avec les commandes d’effets à gauche, le titre au-dessus d’une rivière enneigée et les calques en bas"
+    },
+    "orig:after-effects:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:after-effects:slides[1].alt": {
+      "h": "8e04af012eb0",
+      "t": "Un graphique des heures de lumière du jour dans After Effects, avec l’Éditeur de graphiques ouvert en dessous"
+    },
+    "rev:effectcraft:note:keyframes": {
+      "h": "061fa94db4cd",
+      "t": "Les deux peuvent animer par images clés la position, l'échelle, la rotation et l'opacité."
+    },
+    "rev:effectcraft:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:effectcraft:slides[1].alt": {
+      "h": "d80aa2aa22d1",
+      "t": "Augmentation de la taille d'un calque de titre fictif Harbor Nights dans EffectCraft, de 72px à 92px."
+    },
+    "rev:effectcraft:slides[1].clip.alt": {
+      "h": "d80aa2aa22d1",
+      "t": "Augmentation de la taille d'un calque de titre fictif Harbor Nights dans EffectCraft, de 72px à 92px."
+    },
+    "rev:effectcraft:perf": {
+      "h": "96d503c6ebb0",
+      "t": "**Attendez-vous à des rendus beaucoup plus lents dans EffectCraft.** Le rendu prenait environ dix fois plus de temps qu'After Effects, tandis que construire et parcourir les aperçus restait plus proche.\n\nCes chronométrages utilisaient une seule animation de formes, les projets avec vidéo, texte ou effets peuvent donc se comporter différemment."
+    },
+    "rev:effectcraft:story:back-to-after-effects.b[4].img[0].alt": {
+      "h": "183b8faec48e",
+      "t": "Liste d'EffectCraft indiquant ce qu'une copie After Effects du projet va omettre ou modifier"
+    },
+    "orig:after-effects:perf.summary": {
+      "h": "14f9768ed222",
+      "t": "**Attendez-vous à une longue attente lors du rendu dans EffectCraft.** Douze secondes de vidéo 1080p lui ont pris environ 91 secondes, contre moins de neuf dans After Effects.\n\nLes prévisualisations sont plus proches. Préparer 300 images pour une lecture fluide a pris environ 13 secondes contre neuf, et afficher huit images en pleine résolution a pris environ trois secondes contre une.\n\nNous avons chronométré l'édition web d'EffectCraft dans Chrome avec un projet composé de rectangles en mouvement, un projet avec de la vidéo, du texte ou des effets peut donc se comporter différemment."
+    },
+    "orig:after-effects:perf.scope": {
+      "h": "b8e3637e53ec",
+      "t": "Temps médians pour trois tâches sur un projet de 69 calques, trois passages chacun · 26 décembre 2026"
+    },
+    "orig:after-effects:perf.method": {
+      "h": "423edd949c0d",
+      "t": "Le 26 décembre 2026, nous avons chronométré Adobe After Effects 27.0.1 et l'édition web d'EffectCraft 0.26.0 dans Chrome 159.0.8154.113, sur le même Mac doté d'une puce M4, de 16 Go de mémoire et de macOS 26.6.2. Chaque application a effectué trois passages, et le temps médian est retenu. Les deux ont ouvert le même projet : 69 calques répartis dans cinq compositions, avec 2 400 rectangles qui se déplacent, s'estompent et se fondent les uns dans les autres, en 1 920 par 1 080 pixels à 25 images par seconde. La première tâche prépare les 300 images pour une lecture fluide, de l'activation de Cache Frames When Idle jusqu'à ce que la barre de prévisualisation cesse de changer. La deuxième affiche huit images en pleine résolution et additionne les huit attentes. La troisième effectue le rendu de 12 secondes de vidéo 1080p en ProRes 422 HQ, du clic sur Render jusqu'à l'achèvement du fichier vidéo. Les deux applications attendent avant de remplir la prévisualisation, 2 secondes dans After Effects (le minimum accepté) et 1 seconde dans EffectCraft, et ces attentes sont incluses dans les temps de la première tâche. Chaque application bénéficie d'un dixième de seconde par tâche sans déduction, huit dixièmes pour les huit images, et une tâche ne compte que si au moins une application a eu besoin d'une seconde ou plus."
+    },
+    "orig:after-effects:perf.limits": {
+      "h": "cedf5499f30a",
+      "t": "Nous avons testé un projet composé uniquement de rectangles. Il ne contient ni flou, ni texte, ni clips vidéo, ni images, ni masques, ni 3D ni effets, le résultat ne dit donc rien à leur sujet. Nous avons chronométré l'édition web d'EffectCraft dans Chrome, et non une application sur Mac. Nous n'avons pas comparé la qualité d'image. After Effects n'indique pas comment il encode la vidéo, nous ne pouvons donc pas dire pourquoi le rendu a pris plus de temps."
+    },
+    "orig:after-effects:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré, et chaque passage"
+    },
+    "hl:effectcraft[0].text": {
+      "h": "c4a16d672246",
+      "t": "EffectCraft a changé la donne pour ceux d'entre nous qui travaillent sur d'anciennes versions de macOS et ne peuvent pas exécuter les versions plus récentes d'After Effects."
+    },
+    "hl:effectcraft[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "hl:effectcraft[1].text": {
+      "h": "f97aabf4c088",
+      "t": "Lors du rendu avec le GPU, l'utilisation de la VRAM augmente à chaque image rendue et n'est pas libérée."
+    },
+    "hl:effectcraft[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "rev:effectcraft:story:title-over-video.b[1].t[0]": {
+      "h": "b14f790e3c67",
+      "t": "**Pour ajouter le titre dans un autre éditeur vidéo, enregistrez-le en ProRes 4444**, qui conserve l’arrière-plan transparent."
+    },
+    "rev:effectcraft:story:title-over-video.b[2].t[0]": {
+      "h": "ab5ba9efe2f5",
+      "t": "La vidéo en dessous transparaissait à travers une barre translucide dans notre titre. Nous avons exporté depuis la ligne de commande et combiné les clips dans FFmpeg. Nous n'avons pas essayé cela dans l'édition que vous installez avec Get."
+    },
+    "rev:effectcraft:story:title-over-video.clip.alt": {
+      "h": "03702415ce75",
+      "t": "Un film sur la Norvège arctique ouvert dans EffectCraft. Les mots Norvège arctique apparaissent lettre par lettre au-dessus d'une rivière enneigée, une ligne plus petite apparaît en fondu en dessous, puis la tête de lecture revient au début."
+    }
+  }
+}

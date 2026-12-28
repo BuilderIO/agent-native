@@ -3,33 +3,20 @@ import { randomUUID } from "node:crypto";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { createTestPglite } from "../a2a/test-pglite.js";
-import type { DbExec } from "../db/client.js";
+import { useMigratedPglite } from "../db/migrated-pglite.harness.js";
 import type { A2AConfig, Message } from "./types.js";
 
 let pglite: Awaited<ReturnType<typeof createTestPglite>>;
 
-const dbExec: DbExec = {
-  get transaction() {
-    return pglite.transaction;
-  },
-  async execute(sql) {
-    const rawSql = typeof sql === "string" ? sql : sql.sql;
-    const args = typeof sql === "string" ? [] : sql.args || [];
-    const bound = args.map((a) => (a === undefined ? null : a));
-    const result = await pglite.query(rawSql, bound);
-    return {
-      rows: Array.from(result.rows ?? []),
-      rowsAffected: result.affectedRows ?? result.rowCount ?? 0,
-    };
-  },
-};
+const migratedSchema = useMigratedPglite();
 
-vi.mock("../db/client.js", () => ({
-  getEnclosingTransactionDbExec: () => undefined,
-  getDbExec: () => dbExec,
-  getScopedTransactionDbExec: () => undefined,
-  isProductionServerlessFunctionRuntime: () => false,
-}));
+vi.mock("../db/client.js", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("../db/client.js")>();
+  return {
+    ...actual,
+    getDbExec: () => actual.getScopedDbExec() ?? pglite,
+  };
+});
 
 function makeMessage(text: string, role: "user" | "agent" = "user"): Message {
   return { role, parts: [{ type: "text", text }] };
@@ -63,7 +50,7 @@ async function withTaskExecutionFence<T>(
 
 describe("task-store lifecycle (real pglite)", () => {
   beforeEach(async () => {
-    pglite = await createTestPglite({ reuseEmptyBootstrap: true });
+    pglite = await createTestPglite({ loadDataDir: migratedSchema() });
     vi.resetModules();
   });
 
@@ -95,6 +82,11 @@ describe("task-store lifecycle (real pglite)", () => {
             return {
               taskState: "input-required",
               message: makeMessage("Which color?", "agent"),
+            };
+          if (calls.length === 2)
+            return {
+              taskState: "input-required",
+              message: makeMessage("Which size?", "agent"),
             };
           return { message: { role: "agent", parts: message.parts } };
         },
@@ -136,21 +128,37 @@ describe("task-store lifecycle (real pglite)", () => {
       expect(result.result).toMatchObject({
         id: taskId,
         contextId: "ctx",
-        status: { state: asyncReply ? "working" : "completed" },
+        status: { state: asyncReply ? "working" : "input-required" },
+      });
+      if (asyncReply) await processA2ATaskFromQueue(taskId, config);
+      expect((await send(reply)).result).toMatchObject({
+        id: taskId,
+        status: {
+          state: "input-required",
+          message: makeMessage("Which size?", "agent"),
+        },
       });
       expect(dispatch).toHaveBeenCalledTimes(asyncReply ? 1 : 0);
-      if (asyncReply) await processA2ATaskFromQueue(taskId, config);
-      expect(await getTask(taskId)).toMatchObject({
-        status: { state: "completed", message: makeMessage("blue", "agent") },
-      });
-      expect((await send(reply)).error).toBeDefined();
       expect(calls).toEqual([taskId, taskId]);
+      const size = {
+        ...reply,
+        ...makeMessage("large"),
+        messageId: randomUUID(),
+      };
+      await send(size);
+      if (asyncReply) await processA2ATaskFromQueue(taskId, config);
+      expect((await send(size)).result).toMatchObject({
+        status: { state: "completed", message: makeMessage("large", "agent") },
+      });
+      expect(calls).toEqual([taskId, taskId, taskId]);
       expect(await listTasks("ctx")).toHaveLength(1);
       expect((await getTask(taskId))?.history).toEqual([
         makeMessage("Choose a color"),
         makeMessage("Which color?", "agent"),
         reply,
-        makeMessage("blue", "agent"),
+        makeMessage("Which size?", "agent"),
+        size,
+        makeMessage("large", "agent"),
       ]);
     },
   );
@@ -176,7 +184,7 @@ describe("task-store lifecycle (real pglite)", () => {
     const minute = 60_000;
     const now = Date.now();
     const beforePause = now - 31 * minute;
-    await dbExec.execute({
+    await pglite.execute({
       sql: "UPDATE a2a_tasks SET created_at = ?, updated_at = ? WHERE id = ?",
       args: [beforePause, beforePause, id],
     });
@@ -231,7 +239,7 @@ describe("task-store lifecycle (real pglite)", () => {
       // handleGet/handleCancel IDOR check. ensureTable has run via createTask.
       const { createTask, getTaskOwner } = await loadStore();
       const task = await createTask(makeMessage("hi"));
-      await dbExec.execute({
+      await pglite.execute({
         sql: `UPDATE a2a_tasks SET owner_email = ? WHERE id = ?`,
         args: ["", task.id],
       });
@@ -577,7 +585,7 @@ describe("task-store lifecycle (real pglite)", () => {
         status: { state: "completed" },
         artifacts: [artifact],
       });
-      const { rows } = await dbExec.execute({
+      const { rows } = await pglite.execute({
         sql: `SELECT artifacts FROM a2a_tasks WHERE id = ?`,
         args: [task.id],
       });
@@ -656,7 +664,7 @@ describe("task-store lifecycle (real pglite)", () => {
       ).rejects.toMatchObject({
         name: "A2APersistencePayloadError",
       });
-      const { rows } = await dbExec.execute({
+      const { rows } = await pglite.execute({
         sql: `SELECT id FROM a2a_approvals WHERE task_id = ?`,
         args: [task.id],
       });
@@ -774,7 +782,7 @@ describe("task-store lifecycle (real pglite)", () => {
       expect(
         await getA2AApprovalForOwner(approval.id, "owner@example.com"),
       ).toMatchObject({ status: "failed", result: failureText });
-      const { rows } = await dbExec.execute({
+      const { rows } = await pglite.execute({
         sql: `SELECT history, status_message FROM a2a_tasks WHERE id = ?`,
         args: [task.id],
       });
@@ -897,7 +905,7 @@ describe("task-store lifecycle (real pglite)", () => {
           }),
         ),
       ).rejects.toMatchObject({ code: "stale_execution_fence" });
-      const { rows } = await dbExec.execute({
+      const { rows } = await pglite.execute({
         sql: `SELECT id FROM a2a_approvals WHERE task_id = ?`,
         args: [task.id],
       });
@@ -1382,7 +1390,7 @@ describe("task-store lifecycle (real pglite)", () => {
       const { createTask, failStuckQueuedA2ATask, getTask } = await loadStore();
       const old = await createTask(makeMessage("old"));
       const fresh = await createTask(makeMessage("fresh"));
-      await dbExec.execute({
+      await pglite.execute({
         sql: `UPDATE a2a_tasks SET created_at = ? WHERE id = ?`,
         args: [Date.now() - 120_000, old.id],
       });
@@ -1406,7 +1414,7 @@ describe("task-store lifecycle (real pglite)", () => {
         getTask,
       } = await loadStore();
       const task = await createTask(makeMessage("go"));
-      await dbExec.execute({
+      await pglite.execute({
         sql: `UPDATE a2a_tasks SET created_at = ? WHERE id = ?`,
         args: [Date.now() - 120_000, task.id],
       });
@@ -1458,15 +1466,15 @@ describe("task-store lifecycle (real pglite)", () => {
       const middle = await createTask(makeMessage("b"));
       const newest = await createTask(makeMessage("c"));
 
-      await dbExec.execute({
+      await pglite.execute({
         sql: `UPDATE a2a_tasks SET created_at = ? WHERE id = ?`,
         args: [1000, oldest.id],
       });
-      await dbExec.execute({
+      await pglite.execute({
         sql: `UPDATE a2a_tasks SET created_at = ? WHERE id = ?`,
         args: [2000, middle.id],
       });
-      await dbExec.execute({
+      await pglite.execute({
         sql: `UPDATE a2a_tasks SET created_at = ? WHERE id = ?`,
         args: [3000, newest.id],
       });

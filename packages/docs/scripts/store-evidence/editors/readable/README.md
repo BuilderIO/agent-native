@@ -11,6 +11,8 @@ December 19, 2026 · Apple M2 Pro · macOS 26.5.2 (25F84) · arm64
 | Lapce (L)    | 0.4.6   | 2378.3464–2428.9471      |
 | Zed (Z)      | 0.174.6 | 3862.933–3919.598        |
 
+These launches don’t earn a speed grade. The [visible edit test](../m2/README.md) used the same four versions with an already open repository lockfile of the same size and line count.
+
 ## Recreate the file
 
 Run this Python in an empty temporary folder. It matches the size and line count of the earlier editing workload, with synthetic package names and different parsing complexity.

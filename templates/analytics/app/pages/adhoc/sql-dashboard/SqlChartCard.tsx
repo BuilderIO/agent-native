@@ -11,6 +11,10 @@ import type {
 } from "@agent-native/toolkit/dashboard/sql-dashboard-types";
 import { useDraggable } from "@dnd-kit/core";
 import { dataNoteInRange, type DataNote } from "@shared/data-notes";
+import {
+  GOOGLE_SHEETS_CONNECT_PATH,
+  GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE,
+} from "@shared/google-sheets-export";
 import { isKeyDateChartType } from "@shared/key-dates";
 import {
   IconGripVertical,
@@ -40,6 +44,7 @@ import {
   useState,
   type CSSProperties,
 } from "react";
+import { useNavigate } from "react-router";
 import { toast } from "sonner";
 
 import { isPendingAnnotation } from "@/components/dashboard/annotation-mutations";
@@ -230,6 +235,7 @@ export function SqlChartCard({
   onTimeRangeOverrideChange,
 }: SqlChartCardProps) {
   const t = useT();
+  const navigate = useNavigate();
   const panelDataNotes = usePanelDataNotes(panel);
   const dataNoteActions = useDataNoteActions();
   const timeChart = isKeyDateChartType(panel.chartType);
@@ -473,13 +479,28 @@ export function SqlChartCard({
         toast.success(t("sqlDashboard.googleSheetsExported"));
       }
     } catch (error) {
+      const failure = error as {
+        errorCode?: unknown;
+        details?: { reason?: unknown };
+      } | null;
+      if (failure?.errorCode === GOOGLE_SHEETS_NOT_CONNECTED_ERROR_CODE) {
+        toast.info(
+          t(
+            failure.details?.reason === "reauthorize"
+              ? "sqlDashboard.googleSheetsReconnectRequired"
+              : "sqlDashboard.googleSheetsConnectRequired",
+          ),
+        );
+        void navigate(GOOGLE_SHEETS_CONNECT_PATH);
+        return;
+      }
       toast.error(
         t("sqlDashboard.googleSheetsExportFailed", {
           message: error instanceof Error ? error.message : String(error),
         }),
       );
     }
-  }, [dashboardId, exportToGoogleSheets, filters, panel, t]);
+  }, [dashboardId, exportToGoogleSheets, filters, navigate, panel, t]);
 
   const handlePromoteCustomBlock = useCallback(() => {
     const extensionId = panel.config?.extensionId;

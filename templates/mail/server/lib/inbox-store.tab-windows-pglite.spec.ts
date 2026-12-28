@@ -413,4 +413,94 @@ describe("inbox tab windows match the in-memory partition in PGlite", () => {
       exec.execute = originalExecute as typeof exec.execute;
     }
   }, 60_000);
+
+  it("skips inactive-tab previews when previewLimit is 0 while keeping exact tab counts and page rows in one statement", async () => {
+    vi.stubEnv("DATABASE_URL", "pglite:memory");
+    const [
+      { default: initializeMailDb },
+      { getDb, schema },
+      store,
+      tabs,
+      core,
+    ] = await Promise.all([
+      import("../plugins/db.js"),
+      import("../db/index.js"),
+      import("./inbox-store.js"),
+      import("./inbox-tabs-server.js"),
+      import("@agent-native/core/db"),
+    ]);
+    await initializeMailDb({});
+    await getDb().insert(schema.mailInboxThreads).values(syntheticRows(120));
+
+    const resolved = tabs.resolveInboxTabs(
+      {
+        pinnedLabels: [],
+        savedFilters: [],
+        labelAliases: {},
+        combineInbox: false,
+        showAllTab: true,
+      },
+      new Map(),
+    );
+    const memberRows = await store.readInboxThreads(OWNER, {
+      accountEmails: ACCOUNTS,
+    });
+    const byTab = tabs.partitionInboxItems(
+      memberRows.map((row) => store.inboxRowToItem(row, undefined)),
+      resolved,
+    );
+
+    const exec = core.getDbExec();
+    const originalExecute = exec.execute.bind(exec);
+    let statements = 0;
+    let returnedRows = 0;
+    exec.execute = (async (query: { sql: string; args: unknown[] }) => {
+      statements += 1;
+      const result = await originalExecute(query);
+      returnedRows += result.rows.length;
+      return result;
+    }) as typeof exec.execute;
+
+    try {
+      const allPage = await store.readInboxTabWindows({
+        ownerEmail: OWNER,
+        accountEmails: ACCOUNTS,
+        tabs: resolved,
+        pageTabId: "__inbox_all__",
+        pageOffset: 0,
+        pageLimit: 10,
+        previewLimit: 0,
+      });
+      expect(statements).toBe(1);
+      expect(returnedRows).toBe(10);
+      expect(allPage.previews.size).toBe(0);
+      expect(allPage.page.map((r) => r.threadId)).toEqual(
+        (byTab.get("__inbox_all__") ?? []).slice(0, 10).map((r) => r.threadId),
+      );
+      for (const tab of resolved) {
+        const expected = byTab.get(tab.id) ?? [];
+        expect(allPage.counts.get(tab.id)).toEqual({
+          total: expected.length,
+          unread: expected.filter((item) => item.unreadCount > 0).length,
+        });
+      }
+
+      // Past-end offset still preserves exact counts across all tabs.
+      const pastEnd = await store.readInboxTabWindows({
+        ownerEmail: OWNER,
+        accountEmails: ACCOUNTS,
+        tabs: resolved,
+        pageTabId: "__inbox_all__",
+        pageOffset: 500,
+        pageLimit: 10,
+        previewLimit: 0,
+      });
+      expect(pastEnd.page).toEqual([]);
+      expect(pastEnd.counts.get("__inbox_all__")?.total).toBe(
+        (byTab.get("__inbox_all__") ?? []).length,
+      );
+    } finally {
+      exec.execute = originalExecute as typeof exec.execute;
+    }
+  }, 60_000);
 });

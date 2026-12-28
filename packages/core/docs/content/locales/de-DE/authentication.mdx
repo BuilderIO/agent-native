@@ -12,7 +12,7 @@ Agent-Native Apps verwenden [Better Auth](https://better-auth.com) für die Auth
 Auth wird automatisch über `autoMountAuth(app)` im Authentifizierungsserver-Plugin konfiguriert. Es gibt drei Modi:
 
 - **Standard:** Magic-Link zuerst in Better Auth, wenn ausgehende E-Mails bereit sind, mit E-Mail/Passwort als Fallback und sozialen Anbietern. Mit `AUTH_MAGIC_LINK=0` wird der Fallback erzwungen.
-- **Remote MCP OAuth:** Standard OAuth 2.1 für MCP-Hosts wie Claude-Code und ChatGPT-Anschlüsse.
+- **Remote MCP OAuth:** Standard OAuth 2.1 für MCP-Hosts wie Claude Code und ChatGPT-Anschlüsse.
 - **Benutzerdefiniert:** Bringen Sie Ihre eigene Authentifizierung über den `getSession`-Rückruf mit.
 
 <Diagram id="doc-block-1hpxy2j" title="Drei Wege rein, eine Sitzung" summary={"Browserbesucher, MCP-Hosts und benutzerdefinierte Anbieter werden alle in dieselbe AuthSession aufgelöst, die das Downstream-Scoping liest."}>

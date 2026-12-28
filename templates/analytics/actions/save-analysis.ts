@@ -3,6 +3,7 @@ import {
   defineAction,
   embedApp,
 } from "@agent-native/core";
+import { fail } from "@agent-native/core/action";
 import {
   getRequestRunContext,
   getRequestUserEmail,
@@ -48,22 +49,10 @@ function hasStructuredEvidence(
   return !!value && typeof value === "object" && Object.keys(value).length > 0;
 }
 
-function stopWithoutEvidence(): never {
-  throw new AgentActionStopError(
-    "I couldn't save this analysis because it did not include structured evidence from a real data-source action in this turn. Evidence can be table rows, call/message records, transcript excerpts, coded themes, sentiment labels, or provider error details. I stopped rather than risk saving fabricated analytics results.",
-    {
-      errorCode: "analysis_missing_data_evidence",
-      toolResult: JSON.stringify(
-        {
-          error: "analysis_missing_data_evidence",
-          message:
-            "save-analysis requires resultData with raw query results, row samples, aggregate metrics, call/message IDs, transcript/message excerpts, coded theme counts, sentiment labels, or explicit provider error details from real data-source actions.",
-          stopped: true,
-        },
-        null,
-        2,
-      ),
-    },
+function failWithoutEvidence(): never {
+  fail(
+    "save-analysis did not save because this turn lacks structured evidence from a successful data-source action. Do not retry with invented or placeholder evidence. Share only findings supported by the results already collected, or run a real source query and retry with compact resultData; if no source can answer, explain that limitation without reporting unsupported claims.",
+    { errorCode: "analysis_missing_data_evidence" },
   );
 }
 
@@ -195,7 +184,7 @@ export default defineAction({
       !hasStructuredEvidence(args.resultData) ||
       (runCtx && !hasDataQueryAttempt(runCtx.toolResults))
     ) {
-      stopWithoutEvidence();
+      failWithoutEvidence();
     }
     assertCompactAnalysisPayload(args);
     const { orgId, email } = resolveScope();

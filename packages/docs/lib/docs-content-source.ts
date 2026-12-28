@@ -1,5 +1,5 @@
 import { readFile, readdir } from "node:fs/promises";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 
 import { readPublicJsonAsset } from "../actions/public-assets";
 import {
@@ -10,6 +10,14 @@ import {
 
 const LOCAL_DOCS_ROOT = join(import.meta.dirname, "../../core/docs/content");
 const GENERATED_DOCS_ASSET = "docs-source-index.json";
+const BUNDLED_DOC_SOURCES =
+  typeof import.meta.glob === "function"
+    ? import.meta.glob<string>("../../core/docs/content/*.{md,mdx}", {
+        eager: true,
+        query: "?raw",
+        import: "default",
+      })
+    : {};
 
 interface DocSourceAsset {
   filename: string;
@@ -72,6 +80,14 @@ async function loadDocSources(): Promise<DocSource[]> {
   const generated =
     await readPublicJsonAsset<DocSourceAsset[]>(GENERATED_DOCS_ASSET);
   if (Array.isArray(generated)) return buildDocSources(generated);
+  if (Object.keys(BUNDLED_DOC_SOURCES).length > 0) {
+    return buildDocSources(
+      Object.entries(BUNDLED_DOC_SOURCES).map(([path, content]) => ({
+        filename: basename(path),
+        content,
+      })),
+    );
+  }
   return loadLocalDocSources();
 }
 

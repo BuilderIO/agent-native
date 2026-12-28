@@ -1,3 +1,4 @@
+import { posterWindows } from "./guides/photocraft-poster";
 import { creativeChoices } from "./store-creative-choices";
 import { documentChoices } from "./store-document-choices";
 
@@ -12,25 +13,23 @@ export type EditorChoice = {
   sources: readonly { label: string; url: string }[];
 };
 
+export const photoshopTitle = "Best free Adobe Photoshop alternatives in 2027";
+
 const choices: Partial<Record<string, EditorChoice>> = {
   ...creativeChoices,
   ...documentChoices,
   photoshop: {
-    artwork: {
-      src: "/store-preview/samples/lake-photocraft.webp",
-      width: 1560,
-      height: 1020,
-    },
-    title: "PhotoCraft vs. Photoshop", // i18n-ignore: English editorial edition only.
-    lead: "PhotoCraft is a free, open-source alternative to Photoshop. It opened **all 26 PSDs**. Of 22 comparable exports, **12 matched exactly** and five more were within 8 levels per color channel. For an editable handoff, check fonts and Smart Objects before you switch.",
+    artwork: posterWindows[0],
+    title: photoshopTitle, // i18n-ignore: English editorial edition only.
+    lead: "Can you hand a client an editable **Adobe Photoshop** file without paying for Photoshop? Two free, open-source editors, **PhotoCraft** and **Compositor**, take different approaches to keeping text, masks and colors intact.",
     prompt:
       "When I export a JPEG, warn me if I’ve left a layer named Proof visible.",
     columns: ["PhotoCraft", "Photoshop"],
     rows: [
       [
         "PSD compatibility",
-        "**All 26 PSDs reopened in Photoshop** after we added a blank layer in PhotoCraft. Some patterns looked different while we worked in PhotoCraft.",
-        "After replacing a missing font, we could **edit the text we added in PhotoCraft**. If a client needs to adjust layer effects, keep the master in Photoshop.",
+        "**A PSD can reopen with different colors.** All 26 small files reopened in Photoshop after one empty layer was added in PhotoCraft. Some patterns and color adjustments looked different. Changes to masks, text and filters weren’t part of this check.",
+        "The city name changed in PhotoCraft’s Mac app could **still be edited in Photoshop**. If a client needs to adjust layer effects, keep the master in Photoshop.",
       ],
       [
         "Reusable designs",
@@ -49,11 +48,6 @@ const choices: Partial<Record<string, EditorChoice>> = {
       ],
     ],
     voices: [
-      {
-        label: "A designer making a video title card", // i18n-ignore: English editorial edition only.
-        body: "A designer on deadline built a textured background in PhotoCraft. The familiar tools helped, but selecting the artwork took several clicks with the Magic Wand. The designer also missed separate color controls for the bevel.",
-        url: "https://www.reddit.com/r/graphic_design/comments/1xaeofd/real_world_experience_an_deep_dive_on_artcrafts/",
-      },
       {
         label: "A business card mockup in both editors", // i18n-ignore: English editorial edition only.
         body: "In Polygonus’s test, Photoshop CC 2015 could still edit the type and Smart Objects after PhotoCraft saved the file. Editing the text inside PhotoCraft 0.23.1 reset its styling.",
@@ -101,13 +95,13 @@ const choices: Partial<Record<string, EditorChoice>> = {
       ],
       [
         "Sharing the result",
-        "Start an **end-to-end encrypted session** on excalidraw.com. For a project README, export an SVG with the drawing embedded so you can edit it again.",
+        "Choose **Export to Link** for a fixed copy. Send a new link after revisions. Start a live session when everyone should edit together.",
         "**Share a read-only link** when you want people to explore a large board without moving objects. Keep a .tldr copy for a separate version.",
       ],
       [
         "Moving an existing drawing",
         "**Keep the .excalidraw original**. A copy in tldraw won’t preserve every detail you need to edit the drawing back in Excalidraw.",
-        "Our pasted diagram kept its labels and connectors, but **three fills became the same gray**. You can download both versions below.",
+        "Our pasted diagram kept its labels and connectors, but **three fills became the same gray**.",
       ],
       [
         "Building a whiteboard into an app",
@@ -115,13 +109,7 @@ const choices: Partial<Record<string, EditorChoice>> = {
         "The SDK lets you define custom shapes and synchronize a shared document. **Production use requires a license key**. This applies to developers embedding the editor.",
       ],
     ],
-    voices: [
-      {
-        label: "How one Obsidian user shares complex diagrams", // i18n-ignore: English editorial edition only.
-        body: "One contributor switched to tldraw to share snapshots of multipage diagrams. A screenshot worked well for a small sketch, but teammates needed to navigate larger drawings themselves. Try opening your shared board as a viewer before sending it.",
-        url: "https://www.reddit.com/r/ObsidianMD/comments/1b4k5l7/tldraw_vs_excalidraw_are_they_both_similar/",
-      },
-    ],
+    voices: [],
     sources: [
       {
         label: "Excalidraw app and component features", // i18n-ignore: English editorial edition only.

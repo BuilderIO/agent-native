@@ -19,7 +19,7 @@ let dispatchAccess: AppRoles<"admin", "administer"> | undefined;
 
 function getDispatchAccess(): AppRoles<"admin", "administer"> {
   return (dispatchAccess ??= defineAppRoles(dispatchAccessDescriptor, {
-    allowOrgAdmins: true,
+    allowOrgAdmins: dispatchAccessDescriptor.orgAdminsHaveAccess,
   }));
 }
 
@@ -76,6 +76,22 @@ export async function authorizeDispatchAdmin(
     userEmail: membership.email,
     orgId: membership.orgId,
   });
+}
+
+/**
+ * Whether the caller passes `authorizeDispatchAdmin`. Only a refusal reads as
+ * false; a failed membership lookup still throws.
+ */
+export async function isDispatchAdmin(
+  ctx?: ActionRunContext,
+): Promise<boolean> {
+  try {
+    await authorizeDispatchAdmin(undefined, ctx);
+    return true;
+  } catch (error) {
+    if (error instanceof ForbiddenError) return false;
+    throw error;
+  }
 }
 
 /** Organization owners and admins only; Dispatch admin roles do not count. */

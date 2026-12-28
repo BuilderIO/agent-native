@@ -99,6 +99,7 @@ import {
   useState,
   useContext,
   useCallback,
+  type ComponentProps,
   type ComponentType,
   type CSSProperties,
   type ReactNode,
@@ -166,6 +167,7 @@ import {
   parsePersistedChatFirstPane,
 } from "../../shared/chat-first-pane";
 import { AppIcon } from "../app-icon";
+import { useBuilderWorkspaceUrl } from "../build-in-builder";
 import {
   AgentChatSurface,
   ChatFirstAgentsPane,
@@ -894,14 +896,38 @@ function DispatchChatFirstNav({
         />
       }
       account={
-        <OrgSwitcher
+        <DispatchOrgSwitcher
           compact
-          reserveSpace
-          currentAppId="dispatch"
           utilityLinks={utilityLinks}
           className="dispatch-side-account"
         />
       }
+    />
+  );
+}
+
+/**
+ * A Builder-managed workspace's organization is managed in Builder, so its
+ * account menu offers no second organization to create.
+ */
+function DispatchOrgSwitcher({
+  compact,
+  className,
+  utilityLinks,
+}: {
+  compact: boolean;
+  className: string;
+  utilityLinks: ComponentProps<typeof OrgSwitcher>["utilityLinks"] | undefined;
+}) {
+  const builderWorkspaceUrl = useBuilderWorkspaceUrl();
+  return (
+    <OrgSwitcher
+      compact={compact}
+      reserveSpace
+      currentAppId="dispatch"
+      className={className}
+      hideCreateOrganization={Boolean(builderWorkspaceUrl)}
+      {...(utilityLinks ? { utilityLinks } : {})}
     />
   );
 }
@@ -1189,10 +1215,8 @@ function DispatchStandardNav({
           collapsible={false}
           feedback={feedbackButton}
           orgSwitcher={
-            <OrgSwitcher
+            <DispatchOrgSwitcher
               compact={collapsed}
-              reserveSpace
-              currentAppId="dispatch"
               utilityLinks={extensions?.utilityLinks}
               className={cn(
                 "!bg-transparent !text-foreground hover:!bg-accent/60 hover:!text-foreground",
@@ -1873,7 +1897,12 @@ function DispatchLayout({
           );
           if (resolution.status !== "ready") return false;
           setChatColumnHidden(false);
-          openChatFirstPane(resolution.target, "side", false, true);
+          openChatFirstPane(
+            resolution.target,
+            chatFirstHasActiveChat ? "side" : "main",
+            false,
+            true,
+          );
           return true;
         }
       : null;

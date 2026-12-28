@@ -1,0 +1,19 @@
+app,task,round,ms
+Adobe InDesign,Open a 112-page book,1,11635.7
+Adobe InDesign,Open a 112-page book,2,11296.9
+Adobe InDesign,Open a 112-page book,3,11390.4
+Adobe InDesign,Replace a word in 52 places,1,1161.8
+Adobe InDesign,Replace a word in 52 places,2,1194.0
+Adobe InDesign,Replace a word in 52 places,3,1178.0
+Adobe InDesign,Export all 112 pages as one PDF,1,14602.1
+Adobe InDesign,Export all 112 pages as one PDF,2,14650.3
+Adobe InDesign,Export all 112 pages as one PDF,3,14591.8
+DesignCraft,Open a 112-page book,1,4239.3
+DesignCraft,Open a 112-page book,2,4142.6
+DesignCraft,Open a 112-page book,3,4209.4
+DesignCraft,Replace a word in 52 places,1,605.9
+DesignCraft,Replace a word in 52 places,2,630.1
+DesignCraft,Replace a word in 52 places,3,624.7
+DesignCraft,Export all 112 pages as one PDF,1,2502.1
+DesignCraft,Export all 112 pages as one PDF,2,2488.7
+DesignCraft,Export all 112 pages as one PDF,3,2472.8

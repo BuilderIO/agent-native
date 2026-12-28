@@ -1,4 +1,4 @@
-import { defineAction } from "@agent-native/core/action";
+import { defineAction, isActionContractError } from "@agent-native/core/action";
 import { discoverAgents } from "@agent-native/core/server/agent-discovery";
 import { z } from "zod";
 
@@ -41,7 +41,7 @@ export default defineAction({
         `Unknown app(s): ${unknown.join(", ")}. Use list-mcp-app-access to see available app IDs.`,
       );
     }
-    await setDispatchMcpAppAccessSettings({
+    const saved = await setDispatchMcpAppAccessSettings({
       mode: args.mode,
       selectedAppIds,
     });
@@ -56,6 +56,20 @@ export default defineAction({
       metadata: { mode: args.mode, selectedAppIds },
     }).catch(() => {});
 
-    return listMcpAppAccess.run({});
+    try {
+      return await listMcpAppAccess.run({});
+    } catch (error) {
+      // Settings are committed. Only the read of the updated app list failed.
+      if (
+        isActionContractError(error) &&
+        ((error.statusCode === 503 &&
+          error.errorCode === "workspace_app_access_unavailable") ||
+          (error.statusCode === 500 &&
+            error.errorCode === "workspace_app_access_record_failed"))
+      ) {
+        return { ...saved, listingError: error.errorCode };
+      }
+      throw error;
+    }
   },
 });

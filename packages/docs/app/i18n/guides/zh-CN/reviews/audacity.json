@@ -1,0 +1,512 @@
+{
+  "units": {
+    "rev:audacity:title": {
+      "h": "b0f10a1ea5a8",
+      "t": "Audacity 评测：2027 年，它是 Audition 的好用免费替代品吗？"
+    },
+    "rev:audacity:edition": {
+      "h": "c93231461f5f",
+      "t": "2026 年 12 月 · 适用于 Mac、Windows 和 Linux 的 Audacity 4.0.2 · Agent-Native 版本需要搭载 Apple 芯片的 Mac"
+    },
+    "rev:audacity:choice": {
+      "h": "353f43e2f029",
+      "t": "一款用于人声录制的免费 Adobe Audition 替代品"
+    },
+    "rev:audacity:reason": {
+      "h": "08e58e9932a6",
+      "t": "Audacity 可以免费录音、清理持续噪音并导出 MP3。用版本 4 打开 Audacity 3 项目会将其转换为版本 3 无法读取的格式。"
+    },
+    "rev:audacity:headline": {
+      "h": "f39783fc2043",
+      "t": "Audacity 和 Adobe Audition 用起来有什么不同？"
+    },
+    "rev:audacity:body": {
+      "h": "c3cc7bcd0c12",
+      "t": "**播客、配音和访谈的日常工作都能继续完成。** 您可以录制人声、降低持续噪声、直接在音频片段上把背景音乐调低到旁白之下，然后导出 MP3。\n\n最大的变化是没有混音器窗口。4 版的外观也焕然一新，有人不太习惯它的波形颜色。"
+    },
+    "rev:audacity:result": {
+      "h": "98a7d24480ca",
+      "t": "**您可以在频谱图中找到并选中多出来的音调**，两款应用都可以。Audacity 还有一个删除它的工具，我们没有试过；如果噪声和人声处于同一音高，仍可能影响某个词的听感。"
+    },
+    "rev:audacity:snag": {
+      "h": "b436585880d7",
+      "t": "**版本 4 会将旧项目转换为副本，而版本 3 无法打开这个副本。**如果需要与版本 3 用户共享项目，请先完成项目，再升级到版本 4。"
+    },
+    "rev:audacity:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:audacity:tradeoff": {
+      "h": "5c1cbc4aa77f",
+      "t": "**Audacity 能覆盖大多数配音工作所需的清理和剪辑。** 对于大批量或复杂的混音，Audition 仍然是更好的选择。它可以对一个文件夹中的文件运行同一套效果，而 Audacity 4 还没有宏功能。"
+    },
+    "rev:audacity:takeaway": {
+      "h": "838cc056b329",
+      "t": "**如果你录制的是人声，并且不再想为 Audition 付费，可以选择 Audacity。**\n\n**如果你按文件夹批量处理文件**，在完整混音器里用很多轨道拼成长节目，或者需要和用 Audition 的人交换会话，请继续使用 Audition。\n\n**已经在 Audacity 3 里用得顺手？不用着急。** 版本 4.1 即将推出，并会带回宏功能，不过你自己的宏需要重新搭建。"
+    },
+    "rev:audacity:desc": {
+      "h": "b4d2ab3e24c3",
+      "t": "Audacity 适合录制和清理语音、想省下订阅费用的人。如果您按文件夹批量处理文件或需要交换项目，请继续使用 Audition。"
+    },
+    "rev:audacity:v.intro": {
+      "h": "1e6f2b06dabb",
+      "t": "Audacity 能处理粗糙的人声录音，压低背后的风扇声，再导出 MP3。如果你每月都在为 Audition 付费，**它能处理你最长的节目和噪声最大的录音吗？**"
+    },
+    "rev:audacity:v.good[0]": {
+      "h": "90dc46e799c5",
+      "t": "**您可以降低持续不断的噪声。**单独给 Audacity 几秒钟的风扇声或磁带底噪作为样本，它就能用这个样本清理录音的其余部分。"
+    },
+    "rev:audacity:v.good[1]": {
+      "h": "a6c35ac35fd2",
+      "t": "**和您一起工作的人都能使用它。**Audacity 在 Windows、Mac 和 Linux 上免费，因此联合主持人或整个班级都能使用同一款软件，无需任何人付费购买 Audition。"
+    },
+    "rev:audacity:v.good[2]": {
+      "h": "a764b85d6916",
+      "t": "**您可以一起移动多个音频片段。** 访谈音频和下面的背景音乐需要同时调整位置时，这样会更方便。"
+    },
+    "rev:audacity:v.bad[0]": {
+      "h": "c24ce05a8549",
+      "t": "**版本 4 目前缺少一些工具。**它没有宏，无法对多个文件重复应用同一组效果，也没有时间轨道或 MIDI 轨道。如果您依赖这些功能，请继续使用版本 3。"
+    },
+    "rev:audacity:v.bad[1]": {
+      "h": "e6c2a39b371a",
+      "t": "**它没有混音器窗口。**每条音轨都有自己的音量和效果。采访节目用这些功能足够了，但如果节目有二十条音轨，Audition 会更合适。"
+    },
+    "rev:audacity:v.bad[2]": {
+      "h": "d741e5c33f6d",
+      "t": "**仍然有人报告崩溃和工作丢失。** Audacity 会在录音时保存，但版本 4.0 还没有自动崩溃恢复功能。"
+    },
+    "rev:audacity:win.alt": {
+      "h": "8b090cb3aba5",
+      "t": "在 Audacity 4 中制作的旁白节目，每条音轨都用不同颜色表示旁白、主题音乐、背景音乐和片尾音乐"
+    },
+    "rev:audacity:slides[0].alt": {
+      "h": "8b090cb3aba5",
+      "t": "Audacity 4 中的一期解说节目，旁白、主题、衬底和结尾音乐各有不同颜色的轨道"
+    },
+    "rev:audacity:perf": {
+      "h": "cdf73527ec31",
+      "t": "**长录音准备导出时，Audition 和 Audacity 的等待时间更短。** 对一段半小时的录音做限幅并保存，两个应用都只需几秒，而 SoundCraft 接近一分钟，每次重新导出你都会感觉到这段等待。\n\n打开长录音和混 12 条短轨道在三个应用里都足够快，不会成为决定因素。其他编辑操作和效果没有计时。"
+    },
+    "rev:audacity:method[0][0]": {
+      "h": "e5e4098b2a26",
+      "t": "这 20 段录音是一个用于声音识别研究的公开资料集中的 5 秒片段。我们编辑的 20 段录音在 Audition 中打开时，编辑内容都完好保留。"
+    },
+    "rev:audacity:method[1][0]": {
+      "h": "067ea157bd8a",
+      "t": "在 Linux 上，我们使用 Audacity 4.0.2 将 20 段 5 秒单声道录音中各自的 1 秒调低 3 dB，然后在 Audition 中打开 WAV 副本。"
+    },
+    "rev:audacity:method[2][0]": {
+      "h": "09466659e4b0",
+      "t": "在 Audition 中，我们对同样的 20 段录音做了相同的更改：将其中 1 秒的音量调低 3 dB，保存为 WAV，然后关闭并重新打开。20 段中有 20 段都正确恢复了。"
+    },
+    "rev:audacity:method[3][0]": {
+      "h": "902de8782583",
+      "t": "所有文件中，编辑的那一秒以外都没有变化；20 段录音的编辑幅度也都测得 3 dB。这只测试了短单声道录音中的一种编辑方式，不能说明多轨工程、效果、立体声或长文件的情况。"
+    },
+    "rev:audacity:method[4][0]": {
+      "h": "660ce7e08ff0",
+      "t": "AI 模型评估的是波形图片，不是声音，也没有人试听这些文件。有一个文件得到了三票中的两票，判定为通过。Audacity 添加的微弱噪声，没有出现在用 SoundCraft 以相同方式编辑的副本中。"
+    },
+    "rev:audacity:method[5][0]": {
+      "h": "2bd18b8e6589",
+      "t": "降噪、消音和哔声图片显示的是 Mac 版 Audacity 4.0.2。我们消音的句子由计算机语音朗读。"
+    },
+    "rev:audacity:cred[0].text": {
+      "h": "cba01306d651",
+      "t": "Karol J. Piczak"
+    },
+    "rev:audacity:cred[1].text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:compat.heading": {
+      "h": "a411f62c892d",
+      "t": "我可以在 Audacity 中打开 Audition 项目吗？"
+    },
+    "rev:audacity:compat.body": {
+      "h": "4141d830a1a1",
+      "t": "**将导出的 Audition 音轨放到新建的 Audacity 工程开头**，即可对齐它们。"
+    },
+    "rev:audacity:compat.evidence": {
+      "h": "0318f19e95bb",
+      "t": "Audacity 3 和 4 有哪些变化"
+    },
+    "rev:audacity:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "导入内容"
+    },
+    "rev:audacity:compat.table.takeaway": {
+      "h": "84e55644796e",
+      "t": "**Audition 里的剪辑和效果在 Audacity 里无法继续编辑。** 迁移项目需要把每条轨道导出为音频，而编辑过的 WAV 文件在 Audition 里能完整还原。"
+    },
+    "rev:audacity:compat.table.caption": {
+      "h": "2f5f09137923",
+      "t": "此结果涵盖短单声道 WAV 文件在 Audition 波形显示中的样子。我们没有比较声音。"
+    },
+    "rev:audacity:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "结果"
+    },
+    "rev:audacity:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "预期情况"
+    },
+    "rev:audacity:compat.table.row[0].c[0]": {
+      "h": "1229dbd0e5c8",
+      "t": "未列出会话导入"
+    },
+    "rev:audacity:compat.table.row[0].c[1]": {
+      "h": "c1a19f335808",
+      "t": "我们没有测试从 Audition 进行的这类迁移；请将每条音轨分别导出为音频文件。"
+    },
+    "rev:audacity:compat.table.row[1].c[0]": {
+      "h": "38fb0906fed7",
+      "t": "20 个中 20 个通过"
+    },
+    "rev:audacity:compat.table.row[1].c[1]": {
+      "h": "ea7b2842e030",
+      "t": "简短的单声道 WAV 修改在 Audition 中完整返回，不过 Audacity 也可能在编辑部分之外添加几乎听不见的噪声，在 Audition 的常规视图中看不出来。"
+    },
+    "rev:audacity:compat.table.row[2].c[0]": {
+      "h": "95437deb43c9",
+      "t": "可在 4 中打开（单向）"
+    },
+    "rev:audacity:compat.table.row[2].c[1]": {
+      "h": "b0dc74202022",
+      "t": "版本 4 会创建**版本 3 无法打开的副本**，目前还没有时间轨道或 MIDI 轨道。"
+    },
+    "rev:audacity:story:steady-noise.heading": {
+      "h": "2b7a91685078",
+      "t": "Audacity 能清理有噪声的录音吗？"
+    },
+    "rev:audacity:story:steady-noise.b[0].t[0]": {
+      "h": "0f2f4a381704",
+      "t": "**可以，只要噪声是持续不断的，比如风扇声或嗡嗡声。**它会从没人说话的一段录音中识别噪声，然后从其余部分中去除。"
+    },
+    "rev:audacity:story:steady-noise.b[1].t[0]": {
+      "h": "fc578c20b71c",
+      "t": "您可以试听即将去除的声音，这样就能留意它是否影响了人声。"
+    },
+    "rev:audacity:story:steady-noise.b[2].img[0].alt": {
+      "h": "7394e107a6a3",
+      "t": "Audacity 中的降噪窗口，有一个学习噪声的按钮，以及控制去除程度的滑杆"
+    },
+    "rev:audacity:story:steady-noise.b[3].t[0]": {
+      "h": "b259b02e4d25",
+      "t": "**Audition 的处理方式相同。**我们没有比较两款应用的降噪听感。"
+    },
+    "rev:audacity:story:steady-noise.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "来源："
+    },
+    "rev:audacity:story:steady-noise.credit[1]": {
+      "h": "8c9e082c6527",
+      "t": "Audacity 中降噪的工作原理"
+    },
+    "rev:audacity:story:steady-noise.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:audacity:story:voice-and-music.heading": {
+      "h": "d5ed35a14027",
+      "t": "可以在 Audacity 中把人声和音乐混在一起吗？"
+    },
+    "rev:audacity:story:voice-and-music.b[0].t[0]": {
+      "h": "4fb50cf8d305",
+      "t": "我们的播客有四条用颜色区分的音轨。旁白、开场主题、背景音乐和结尾音乐各有自己的音量控制。"
+    },
+    "rev:audacity:story:voice-and-music.b[1].t[0]": {
+      "h": "0cd1f8e9545e",
+      "t": "**您可以直接在片段上调低人声下方的音乐音量**，等说话结束后再调高。"
+    },
+    "rev:audacity:story:voice-and-music.b[2].t[0]": {
+      "h": "a0836f6477b9",
+      "t": "没有混音器窗口，所以您要逐条音轨设置音量和效果。对于访谈节目这没有问题。对于有二十条音轨的节目，Audition 更容易管理。"
+    },
+    "rev:audacity:story:beep.heading": {
+      "h": "006c1ef7bb7c",
+      "t": "叠在人声上的哔声我能去掉吗？"
+    },
+    "rev:audacity:story:beep.b[0].t[0]": {
+      "h": "09823281cf50",
+      "t": "**你可以按音高而非仅按时间选择声音**，这样一个杂音不必让你失去整个片段。Audacity 和 Audition 都能以这种方式框选音调。"
+    },
+    "rev:audacity:story:beep.b[1].img[0].alt": {
+      "h": "1fdfc29859d5",
+      "t": "Audacity 频谱图中显示为亮色条的五个提示音，其中第三个已选中"
+    },
+    "rev:audacity:story:beep.b[2].t[0]": {
+      "h": "5b074918b93b",
+      "t": "Audacity 的"
+    },
+    "rev:audacity:story:beep.b[2].t[1]": {
+      "h": "fc9376b4c24b",
+      "t": "Spectral Delete tool"
+    },
+    "rev:audacity:story:beep.b[2].t[2]": {
+      "h": "d73e29d3f32e",
+      "t": " 会移除声音。我们尚未尝试该步骤。如果哔声在同一音高覆盖了单词的一部分，你可能也会丢失单词的一部分。"
+    },
+    "rev:audacity:story:sibilance.heading": {
+      "h": "168d5913a953",
+      "t": "Audacity 能减轻刺耳的 S 音吗？"
+    },
+    "rev:audacity:story:sibilance.body": {
+      "h": "4676454d2783",
+      "t": "**可以，使用 Apps & Mods 里的 Tame sibilance mod。** 有些声音和麦克风会让每个 S 音都带嘶声。\n\n这个 mod 只在高频尖锐峰值出现时才降低它，其余人声保持不变。\n\n**它默认是满强度，如这里所示，所以应用前请先调低 Reduction。** 这个 mod 运行于 Agent-Native 版 Audacity，需要 Apple silicon Mac，且只能打开它自己文件夹里的文件。\n\nAudition 开箱即带 de-esser。"
+    },
+    "rev:audacity:story:sibilance.img[0].alt": {
+      "h": "dcc78f07e86d",
+      "t": "Audacity 中的 Tame sibilance，起始频率设为 5,500 赫兹"
+    },
+    "rev:audacity:qa[0][0]": {
+      "h": "d8e5203dcac8",
+      "t": "Audacity 能用麦克风或旧磁带录音吗？"
+    },
+    "rev:audacity:qa[0][1]": {
+      "h": "404995e1d72c",
+      "t": "**可以。**Audacity 可以从电脑识别到的任何麦克风录音；您也可以通过电脑的音频输入接口或 USB 音频适配器将磁带数字化。\n\n如需录音，请从 Audacity 自己的网站下载；我们没有检查 Agent-Native 版本的麦克风录音功能。"
+    },
+    "rev:audacity:qa[0][2]": {
+      "h": "8331dfc80bcb",
+      "t": "在 Audacity 中录音"
+    },
+    "rev:audacity:qa[1][0]": {
+      "h": "40b851694f6a",
+      "t": "Audacity 能确保我的录音安全吗？"
+    },
+    "rev:audacity:qa[1][1]": {
+      "h": "82b3fdd3791a",
+      "t": "**自动保存回来了，但崩溃恢复还没有。** 版本 4.0.2 恢复了录音时的自动保存。\n\n崩溃后的自动恢复目前只在 4.1 的测试版里，用户仍在版本 4.0 里报告崩溃和工作丢失。"
+    },
+    "rev:audacity:qa[1][2]": {
+      "h": "f0eed38ad345",
+      "t": "Audacity 4.0.2 修复了什么"
+    },
+    "rev:audacity:qa[2][0]": {
+      "h": "50f357c2d947",
+      "t": "Audacity 能在不改变声音的情况下调整速度吗？"
+    },
+    "rev:audacity:qa[2][1]": {
+      "h": "1b561436478c",
+      "t": "**可以。**您可以在时间线上拉伸片段，也可以输入准确的速度百分比，同时单独保持音高不变。\n\nAudacity 4.0 不能仅为了试听而加快文件播放速度；这个功能会在 4.1 中恢复。"
+    },
+    "rev:audacity:qa[2][2]": {
+      "h": "2cc0389905a9",
+      "t": "在 Audacity 中调整速度"
+    },
+    "rev:audacity:qa[3][0]": {
+      "h": "982c58570e66",
+      "t": "我该从“应用和模组”获取 Audacity，还是从官网获取？"
+    },
+    "rev:audacity:qa[3][1]": {
+      "h": "1bc2e51e3830",
+      "t": "**如果您想录音**、录音文件已经在电脑上、使用 Windows 或 Linux，或想添加自己的插件，请从 Audacity 自己的网站下载。Agent-Native 版本适用于搭载 Apple 芯片的 Mac，并附带我们的模组。\n\n它与 Mac 的其他部分隔离，因此无法打开自身文件夹以外的文件、加载外部插件或保存到云端。我们没有检查它的录音功能。"
+    },
+    "rev:audacity:qa[3][2]": {
+      "h": "5d4d69fa9cf3",
+      "t": "Agent-Native 版本的 Audacity 有何不同"
+    },
+    "rev:audacity:rep:fb[0].love": {
+      "h": "686083ab779e",
+      "t": "**一位编辑仍会转用 Audition 来修复受损录音。**"
+    },
+    "rev:audacity:rep:fb[0].miss": {
+      "h": "dd9aa0857f6e",
+      "t": "**一位前测试版用户对订阅提出了质疑。**2022 年时，他们仍在使用 CS6。"
+    },
+    "rev:audacity:rep:fb[0].q[0].text": {
+      "h": "31f0963e126d",
+      "t": "Audition 比 audacity 好用得多，但我做的声音工作远远没到需要每年花几百美元订阅的程度。"
+    },
+    "rev:audacity:rep:fb[0].q[0].source": {
+      "h": "6e6c66a79c4a",
+      "t": "Hacker News，2023 年 12 月 18 日"
+    },
+    "rev:audacity:rep:fb[1].love": {
+      "h": "1d65dd1526f7",
+      "t": "**大家喜欢它剪辑起来很快。**一位用户会在大型软件中导出内容后，用 Audacity 做简单剪辑。另一位用户处理语音片段时更喜欢 Audacity，而不是 REAPER。"
+    },
+    "rev:audacity:rep:fb[1].miss": {
+      "h": "39afb5870ee7",
+      "t": "**他们怀念的是曾经可以放心使用它。** 有些人反馈录音丢失；第 4 版也让一些原本喜欢第 3 版的用户感到失望。还有人一直觉得 Audacity 不太好用。"
+    },
+    "rev:audacity:rep:fb[1].q[0].text": {
+      "h": "9c8adfd7bd9b",
+      "t": "后来我用 Audacity 把糟糕的录音处理成了还算能用的音效，用在我制作的视频游戏里。"
+    },
+    "rev:audacity:rep:fb[1].q[0].source": {
+      "h": "2838749a0961",
+      "t": "Hacker News，2024 年 11 月 27 日"
+    },
+    "rev:audacity:note:noise-reduction": {
+      "h": "df9015402b71",
+      "t": "两款应用都会先从安静片段中学习噪声，再将其从其余部分去除。"
+    },
+    "rev:audacity:note:spectral-selection": {
+      "h": "e077ecc753dc",
+      "t": "两个应用都能按时间和频率选择一声蜂鸣；我们尚未尝试将其去除。"
+    },
+    "rev:audacity:note:multitrack": {
+      "h": "46915439c07f",
+      "t": "Audacity 4 没有混音器窗口。每条音轨都有自己的音量和效果设置。"
+    },
+    "rev:audacity:note:recording": {
+      "h": "630d5f8f5fc5",
+      "t": "标准版应用可以使用麦克风录音。我们没有检查 Agent-Native 版本的录音功能。"
+    },
+    "rev:audacity:note:wav-mix": {
+      "h": "5068b08859e7",
+      "t": "如果单声道录制了一个人声，请在 Audacity 的导出设置中选择单声道。"
+    },
+    "rev:audacity:note:omf": {
+      "h": "533742888d89",
+      "t": "Audacity 也可以将每条音轨分别导出为音频文件，但剪辑和淡入淡出将无法继续编辑。"
+    },
+    "rev:audacity:note:macros": {
+      "h": "ce1777d34ffa",
+      "t": "Audacity 3 将这些功能称为宏。它们已在 Audacity 4.1 测试版中回归。"
+    },
+    "rev:audacity:note:sibilance": {
+      "h": "9c22ea2c0dfe",
+      "t": "Audition 内置去齿音功能。Audacity 可通过 Tame sibilance 模组获得此功能。"
+    },
+    "orig:audition:plans": {
+      "h": "9153fc28e867",
+      "t": "Audition 随 Adobe 订阅提供，可单独订阅，也可与 Adobe 的其他应用一起订阅。无法一次性买断。当前价格请查看 Adobe 官方套餐页面。"
+    },
+    "orig:audition:guideLink": {
+      "h": "6fdfaea49b33",
+      "t": "查看所有 Audition 替代品"
+    },
+    "orig:audition:slides[0].alt": {
+      "h": "f395cf94894f",
+      "t": "Audition 多轨视图中的旁白节目：一条音轨放置人声片段，另外三条放置音乐"
+    },
+    "orig:audition:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:slides[1].alt": {
+      "h": "a2ab6a725072",
+      "t": "Audition 中人声录音的频谱视图，选中了两条亮色频谱条中的一条"
+    },
+    "orig:audition:slides[2].alt": {
+      "h": "1a4209a4241d",
+      "t": "节目播放时 Audition 的混音器：旁白音量表较高，音乐音量较低"
+    },
+    "orig:audition:slides[2].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:perf.summary": {
+      "h": "66a9a48f2774",
+      "t": "**长录音准备导出时，Audition 和 Audacity 等待的时间更短。** 为一段半小时的录音控制峰值并保存，在这两款应用中都花了约 7 秒，在 SoundCraft 中则约为 49 秒。每次重新导出时，这段等待都会很明显。\n\n在三款应用中打开长录音并混合十几条短音轨都只花了几秒，因此这不会影响选择。这些是我们计时的全部操作。"
+    },
+    "orig:audition:perf.scope": {
+      "h": "171f83ad8584",
+      "t": "三个任务的中位耗时：一个半小时录音和十二条短音轨，每项测试五轮 · 2026 年 12 月 25–26 日"
+    },
+    "orig:audition:perf.method": {
+      "h": "5d050d6866f1",
+      "t": "我们在三台同型号 Mac mini（M4、16 GB 内存、macOS 26.6.2）上对应用计时，分别为 Adobe Audition 27.0.1、Audacity 4.0.2 和 Chrome 中的 SoundCraft 0.21.0，每台机器运行一款应用。每款应用都将每项任务执行 5 次，取中间值。主图使用计时器对三款应用采用的相同结束标准：画面停止变化或文件处理完成时停止。每款应用每项任务有 0.1 秒的宽限时间；只有至少一款应用耗时 1 秒或更长的任务才会计入。我们将应用每项任务的等待时间相加。打开任务从第一次点击 File 菜单开始，直到完整波形显示，并对两次点击作出响应。限幅任务从选中整段录音开始，经过限幅器和导出窗口，直到新 WAV 文件完全写入。混音任务从第一次点击 File 菜单开始，直到新文件完全写入。导入和对齐音轨不计入时间，输入文字或移动指针所花的时间也不计入。录音为一个 30 分钟、518 MB、48 kHz、24-bit 的立体声 WAV 文件。混音使用 12 个立体声 WAV 文件，每个文件 35 MB。"
+    },
+    "orig:audition:perf.limits": {
+      "h": "721341ea8c79",
+      "t": "Audition 和 Audacity 在限幅任务上的耗时相差不到 0.03 秒（6.93 秒和 6.95 秒），因此我们不把其中一款评为更快。如果任何一台机器快或慢 5%，Audacity 的得分会在 87.2（B）至 95.9（A）之间变化；Audition 仍为 A（92.1 至 100），SoundCraft 仍为 D（39.2 至 47.4）。三款应用都事先将限幅器设为 −6 dB。SoundCraft 将录音导入空白会话；Audition 和 Audacity 则直接打开录音。评分前，SoundCraft 的限幅和混音任务各加 0.11 秒。它的进度标记会在保存窗口出现前略早结束，而我们的计时器会监测该标记。表格显示测得的耗时。SoundCraft 的 D 主要来自限幅任务。去掉这项任务，它的得分会是 75.5，即 B。"
+    },
+    "orig:audition:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每轮测试结果"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.heading": {
+      "h": "af2f04872760",
+      "t": "怎样让音乐音量低于旁白？"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.body": {
+      "h": "fcaee2a2cf0f",
+      "t": "白线表示旁白播放时音乐音量降低的位置。**在 SoundCraft 中移动一个控制点即可调整淡入淡出。**"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.img[0].alt": {
+      "h": "2cbea8efae76",
+      "t": "SoundCraft 中两条音乐音轨的音量线在旁白下方降低"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[0]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:audition:st:soundcraft-music-under-voice.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:audacity:note:cut-clips": {
+      "h": "578a71944aa8",
+      "t": "两者都可以剪切、修剪录音片段并移动它们。"
+    },
+    "rev:audacity:note:fades": {
+      "h": "c51bcfdc5946",
+      "t": "两者都能让片段淡入淡出，也能在两个片段的衔接处添加交叉淡化。"
+    },
+    "rev:audacity:note:loudness": {
+      "h": "4ead3e5f8da2",
+      "t": "Audition 可以一次调整多个片段的响度，使其一致。Audacity 会把你选中的音频调整到同一个响度目标，因此需要逐个匹配片段。"
+    },
+    "rev:audacity:slides[0].credit.text": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:audacity:story:bleep-word.heading": {
+      "h": "1bbc2b968903",
+      "t": "你能在 Audacity 中消音某个词吗？"
+    },
+    "rev:audacity:story:bleep-word.b[0].t[0]": {
+      "h": "451a5079b4af",
+      "t": "选中要替换的单词，选择 Generate > Tone。**哔声会替换这个单词，而不会让句子的其余部分移位。**"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].alt": {
+      "h": "72d1c16e4be1",
+      "t": "Audacity 4 中一句口语句子的波形，其中单词 audio 已被选中"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[0].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].alt": {
+      "h": "0de747a306ca",
+      "t": "同一句话，原来单词处被一块实心音调块取代，两侧语音不变"
+    },
+    "rev:audacity:story:bleep-word.b[1].img[1].detail": {
+      "h": "cf21dbcf13fc",
+      "t": "Audacity"
+    },
+    "rev:audacity:story:bleep-word.b[2].t[0]": {
+      "h": "354e9734b423",
+      "t": "**振幅为 0.8 时，哔声会比周围的人声更高**，所以降低振幅能让它更接近人声音量。用 Undo 可以恢复那个词。"
+    },
+    "hl:audacity[0].text": {
+      "h": "fabc83c8c527",
+      "t": "我大多数事情都用 REAPER，但 audacity 在录制语音片段方面找到了一个不错的小众用途，因为它就是更省事。"
+    },
+    "hl:audacity[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "hl:audacity[1].text": {
+      "h": "8dd1f6ff3722",
+      "t": "我对 Audacity 4.0 极其失望，并已决定停用这个版本，因为它的众多问题让即使是基础音频编辑也变得不必要地困难。"
+    },
+    "hl:audacity[1].source": {
+      "h": "0a1dccdc95a6",
+      "t": "Audacity Forum，2026"
+    },
+    "rev:audacity:story:steady-noise.clip.alt": {
+      "h": "bea95ea1f310",
+      "t": "Mac 版 Audacity 4.0.2 里有一条生成的播客片头音轨，含恒定 60 Hz 嗡嗡声和虚构旁白，选中只有嗡嗡声的开头、获取其噪声配置文件并应用 Noise Reduction 后，嗡嗡声带变细而旁白保持完整，然后撤销恢复粗嗡嗡波形"
+    }
+  }
+}

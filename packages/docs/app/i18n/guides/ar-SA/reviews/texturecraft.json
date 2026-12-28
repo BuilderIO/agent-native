@@ -1,0 +1,504 @@
+{
+  "units": {
+    "rev:texturecraft:title": {
+      "h": "145ab31f4747",
+      "t": "مراجعة TextureCraft: تطبيق مجاني لطلاء النماذج 3D، مقارنةً بـ Substance 3D Painter"
+    },
+    "rev:texturecraft:edition": {
+      "h": "72f2560678de",
+      "t": "تمت المراجعة في ديسمبر 2026"
+    },
+    "rev:texturecraft:choice": {
+      "h": "40c954afcaeb",
+      "t": "بديل مجاني ومفتوح المصدر لـ Substance 3D Painter"
+    },
+    "rev:texturecraft:reason": {
+      "h": "ec53f7a9a47a",
+      "t": "يضع TextureCraft أدوات طلاء مُجسّم جديد في أماكن مألوفة. **المشاريع التي تحتاج إلى طبقات Painter الأصلية تبقى في Painter.**"
+    },
+    "rev:texturecraft:headline": {
+      "h": "f276cd696e68",
+      "t": "ما المألوف في TextureCraft؟"
+    },
+    "rev:texturecraft:body": {
+      "h": "997a3eb8de80",
+      "t": "**سيتعرّف مستخدمو Painter على مجموعة الطبقات والخامة المسطّحة بجانب النموذج.** اسحب خامة إلى النموذج لإنشاء طبقة تعبئة، ثم أضف قناعًا إليها ليقتصر تطبيقها على الجلد في جسم الكاميرا."
+    },
+    "rev:texturecraft:result": {
+      "h": "f1908e291071",
+      "t": "يمكنك استيراد ملفات OBJ و FBX و glTF و USD. إذا لم يُفتح ملف OBJ مباشرة، أنشئ مشروعا جديدا أولا وأحضر الشبكة هناك."
+    },
+    "rev:texturecraft:snag": {
+      "h": "227a9bbe7693",
+      "t": "في متصفح على الكمبيوتر، تفقد دعم ضغط القلم ولا يمكنك ضبط الخامات المرتبطة من MaterialCraft، وهو تطبيق منفصل لإنشاء الخامات."
+    },
+    "rev:texturecraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:texturecraft:tradeoff": {
+      "h": "2b5400329cd4",
+      "t": "**احتفظ بـ Painter إذا كان فريقك يتشارك مشاريع SPP أو خامات SBSAR قابلة للتعديل من Designer.** يستخدم TextureCraft تنسيقًا خاصًا به للمشاريع.\n\nيدعم Painter أيضًا إعدادات الألوان OpenColorIO. يعرض TextureCraft هذا الإعداد لكنه يتركه معطّلًا."
+    },
+    "rev:texturecraft:takeaway": {
+      "h": "381a432c19be",
+      "t": "**يناسب TextureCraft الدعائم الجديدة** عندما تريد طبقات وأقنعة مألوفة مجانًا. ما يزال في مرحلة ألفا وقد يتغير تنسيق مشروعه، لذا فإن القوام الجاهز أكثر أمانًا من الاعتماد على المشاريع المحفوظة وحدها.\n\n**ابقَ مع Painter** إذا كان فريقك يتبادل ملفات SPP، أو يضبط مواد SBSAR، أو يعتمد على OpenColorIO. لا يمكن لمجلد من الصور المصدرة أن يمنحك عناصر التحكم في التحرير تلك."
+    },
+    "rev:texturecraft:feedback": {
+      "h": "be52d520875c",
+      "t": "تحقّقنا من الميزات الـ16 نفسها في Painter وTextureCraft."
+    },
+    "rev:texturecraft:desc": {
+      "h": "309897ed5dec",
+      "t": "TextureCraft تطبيق مجاني مفتوح المصدر لطلاء النماذج 3D، ويستخدم تخطيطًا مشابهًا لـ Painter: المواد على اليسار، والنموذج في الوسط، والطبقات على اليمين. لا يدعم قراءة ملفات SPP، لذلك تبقى مشاريع Painter المشتركة في Painter."
+    },
+    "rev:texturecraft:v.intro": {
+      "h": "8b9ecab6fb71",
+      "t": "عندما تكون في منتصف تلوين نموذج في Painter، يعتمد الانتقال إلى TextureCraft على **إبقاء طبقاتك وأقنعتك قابلة للتحرير**."
+    },
+    "rev:texturecraft:v.good[0]": {
+      "h": "b3e6ff7d76fc",
+      "t": "**يمكنك مراجعة الرسم أثناء العمل عليه.** على Mac، تظهر ضربة الفرشاة على الخامة المسطحة على النموذج 3D، ما يساعدك على ملاحظة أي علامة في غير موضعها مبكرًا."
+    },
+    "rev:texturecraft:v.good[1]": {
+      "h": "37232721d4f2",
+      "t": "**يمكنك بناء تشطيب دون فرشاة.** كدّس طبقات التعبئة والأقنعة وتآكل الحواف للجمع بين الجلد والمعدن والزجاج عبر نموذج واحد."
+    },
+    "rev:texturecraft:v.good[2]": {
+      "h": "692ef45ae19b",
+      "t": "**جرّبه في متصفح أولًا.** هذا هو الإصدار الذي يثبّته Get، كما أن تطبيقات سطح المكتب المنفصلة مجانية أيضًا."
+    },
+    "rev:texturecraft:v.bad[0]": {
+      "h": "fae53cf9af98",
+      "t": "**واجهت إصدارات Windows السابقة أعطالًا عند بدء التشغيل.** أبلغ مستخدم Windows عن أعطال عند الإطلاق قبل أن يعطل صانعوه فحص ذاكرة اشتبهوا فيه."
+    },
+    "rev:texturecraft:v.bad[1]": {
+      "h": "fe9a2c1131f3",
+      "t": "**احتفظ بـ Painter لمكتبة المواد لديك.** لم نعثر على طريقة موثّقة لاستيراد مواد SBSAR القابلة للتعديل من Adobe."
+    },
+    "rev:texturecraft:v.bad[2]": {
+      "h": "ffa4b1b6c58d",
+      "t": "**قد تتغير ملفات مشاريعها نفسها.** يسمي صانعو TextureCraft إصدارًا ألفا ولم يحسموا التنسيق بعد، لذا لا يُضمن بقاء المشاريع المحفوظة قابلة للقراءة."
+    },
+    "rev:texturecraft:win.alt": {
+      "h": "5c4487945461",
+      "t": "تلفاز محمول بلون كريمي من فترة 1970 مع زهرة مرسومة بأقلام التلوين على جانبه في TextureCraft، مع المواد على اليسار، والملمس المسطح بجانب النموذج، والطبقات على اليمين"
+    },
+    "rev:texturecraft:slides[0].alt": {
+      "h": "41cca8e36994",
+      "t": "كاميرا قديمة بحزام بلون أسمر في TextureCraft، مع المواد على اليسار والتصميم المسطّح بجانبها والطبقات على اليمين"
+    },
+    "rev:texturecraft:slides[1].alt": {
+      "h": "09740b4b8341",
+      "t": "تلفاز محمول في TextureCraft، مع النسيج المسطّح بجانبه وطبقات الألوان الشمعية على اليمين"
+    },
+    "rev:texturecraft:slides[1].credit.text": {
+      "h": "12211d47e29b",
+      "t": "إصدار مبكر"
+    },
+    "rev:texturecraft:slides[2].alt": {
+      "h": "f7250b8b33c7",
+      "t": "كاميرا قديمة بجلد أسود ومعدن ساتاني وحزام بلون أسمر، معروضة في TextureCraft"
+    },
+    "rev:texturecraft:slides[3].alt": {
+      "h": "f601e8827112",
+      "t": "الكاميرا باللون الرمادي في وضع الخَبز في TextureCraft، مع قائمة بالخرائط المراد خبزها على اليسار"
+    },
+    "rev:texturecraft:perf": {
+      "h": "5e9fccb99d23",
+      "t": "**أنشأ TextureCraft المشروع وخبز خرائطه أسرع من Substance 3D Painter.** وصدّر Painter الخامات في نحو نصف الوقت."
+    },
+    "rev:texturecraft:method[0][0]": {
+      "h": "243ac3c9dad7",
+      "t": "استخدمنا أداة سطر الأوامر في TextureCraft 0.7.4 للطبقات والأقنعة، وإظهار الاهتراء على الحواف، وإنشاء الخرائط والعرض، ثم فتحنا الكاميرا المكتملة على Mac. كما طَلَينا الخامات وصدّرناها في TextureCraft 0.7.3 على Mac."
+    },
+    "rev:texturecraft:method[1][0]": {
+      "h": "d1ff3c8f1c49",
+      "t": "اعتمدنا على وثائق المطوّرين وملاحظات الإصدارات والشفرة البرمجية المتاحة للعامة في بقية الصفوف. واستقينا ميزات Painter من وثائق Adobe."
+    },
+    "rev:texturecraft:method[2][0]": {
+      "h": "bac15365b421",
+      "t": "تحقّقنا من الحل البديل لملف OBJ باستخدام TextureCraft 0.7.3 على Mac. وتوضح ملاحظات الإصدار أيضًا إضافة دعم ضغط القلم على Mac وLinux وإزالة فحص الذاكرة بعد الإبلاغ عن مشكلات بدء التشغيل في Windows 11 مع الإصدارات من 0.7.0 إلى 0.7.2."
+    },
+    "rev:texturecraft:method[3][0]": {
+      "h": "de84388b8ce4",
+      "t": "يوفر TextureCraft تطبيقات سطح المكتب لأنظمة Windows وMac وLinux. يثبّت Get إصدار الويب 0.7.3."
+    },
+    "rev:texturecraft:method[4][0]": {
+      "h": "4bf5e47f4a84",
+      "t": "يمنح الدعم الكامل نقطة واحدة، والدعم الجزئي نصف نقطة."
+    },
+    "rev:texturecraft:method[5][0]": {
+      "h": "bfa52d29b6c8",
+      "t": "نحتسب الميزات غير المعروفة على أنها غير متوفرة، ثم نعيد الحساب بعد استبعاد صفوفها. نعرض النتيجة الأقل فقط إذا بقي التقدير الحرفي كما هو، ولم تتجاوز الصفوف غير المعروفة خُمس الصفوف."
+    },
+    "rev:texturecraft:method[6][0]": {
+      "h": "c0806870e001",
+      "t": "SPP هو تنسيق Painter الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي. واختبرنا فتح 12 مشروعًا منشورًا باستخدام أداة سطر الأوامر في TextureCraft 0.7.3 على Linux."
+    },
+    "rev:texturecraft:method[7][0]": {
+      "h": "a8350b2e33b7",
+      "t": "رفض فتح الملفات الـ12 كلها. ولم نكرر الاختبار في إصدار الويب."
+    },
+    "rev:texturecraft:method[8][0]": {
+      "h": "5ed7b232e02d",
+      "t": "قِسنا TextureCraft 0.7.4 مقابل Substance 3D Painter 12.2.1 على جهاز Mac. وقارنه اختبار منفصل على Linux ببطاقة رسوميات NVIDIA L4 مع ArmorPaint 1.1 وMaterial Maker 1.8."
+    },
+    "rev:texturecraft:method[9][0]": {
+      "h": "c14723ffe982",
+      "t": "توضح تقارير الأخطاء المشكلات، ولا تدخل في تقييمات آراء المستخدمين."
+    },
+    "rev:texturecraft:method[10][0]": {
+      "h": "a96c44f58e56",
+      "t": "أدوات الملفات والطلاء في TextureCraft"
+    },
+    "rev:texturecraft:method[10][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[10][2]": {
+      "h": "8844d422da79",
+      "t": "ملاحظات من تجربة Mac"
+    },
+    "rev:texturecraft:method[11][0]": {
+      "h": "08a3b064d07d",
+      "t": "تقرير عن بدء التشغيل على Windows"
+    },
+    "rev:texturecraft:method[11][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[11][2]": {
+      "h": "19ddcb305953",
+      "t": "تغيير فحص الذاكرة"
+    },
+    "rev:texturecraft:method[12][0]": {
+      "h": "696150ce3978",
+      "t": "Painter على Steam"
+    },
+    "rev:texturecraft:method[12][1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:texturecraft:method[12][2]": {
+      "h": "06bd8b8a2706",
+      "t": "معلمات خامات Designer"
+    },
+    "rev:texturecraft:compat.heading": {
+      "h": "5a27550d98da",
+      "t": "هل يمكنني مواصلة العمل على مشاريع Painter؟"
+    },
+    "rev:texturecraft:compat.body": {
+      "h": "25b5dbe24206",
+      "t": "**إذا كنت تحتاج فقط إلى السطح النهائي**، فصدّر خرائط النسيج من Painter واحتفظ بالنموذج مع تخطيط UV الأصلي."
+    },
+    "rev:texturecraft:compat.evidence": {
+      "h": "9f453c05f347",
+      "t": "خريطة طريق TextureCraft عند إصدار 0.7.3"
+    },
+    "rev:texturecraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي ستحتاج إليه"
+    },
+    "rev:texturecraft:compat.table.takeaway": {
+      "h": "a64be09705f8",
+      "t": "احتفظ بملف SPP ونسخة من Painter لأي شيء يحتاج إلى طبقاته الأصلية."
+    },
+    "rev:texturecraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:texturecraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما الذي تتوقعه"
+    },
+    "rev:texturecraft:compat.table.row[0].c[0]": {
+      "h": "3c5314eaae64",
+      "t": "لا يقرأ ملفات SPP"
+    },
+    "rev:texturecraft:compat.table.row[0].c[1]": {
+      "h": "76cd9c25ff23",
+      "t": "**رُفضت مشاريع Painter الـ 12 كلها**، وتقول خارطة طريق TextureCraft إنه لا قارئ SPP لديه."
+    },
+    "rev:texturecraft:compat.table.row[1].c[0]": {
+      "h": "7a312ff52de6",
+      "t": "طبقة تعبئة واحدة، بحسب مطوّريه"
+    },
+    "rev:texturecraft:compat.table.row[1].c[1]": {
+      "h": "6b41d2e04749",
+      "t": "يذكر TextureCraft أن مجلد الخرائط يتحول إلى طبقة تعبئة واحدة **من دون الأقنعة أو الطبقات الفردية**. لم نجرّب ذلك باستخدام ملف مُصدّر من Painter."
+    },
+    "rev:texturecraft:compat.table.row[2].c[0]": {
+      "h": "a8d1bd49f3ba",
+      "t": "يعمل عبر New Project"
+    },
+    "rev:texturecraft:compat.table.row[2].c[1]": {
+      "h": "f6287c18273d",
+      "t": "ابدأ من File > New Project بدلا من ذلك، فقد فتح ملف OBJ رفضه الفتح المباشر."
+    },
+    "rev:texturecraft:story:wear-and-scratches.heading": {
+      "h": "448612f0d0e3",
+      "t": "هل يمكنني إظهار الاهتراء على حواف الطلاء؟"
+    },
+    "rev:texturecraft:story:wear-and-scratches.body": {
+      "h": "b626e4e18214",
+      "t": "**يمكن لمولد تآكل الحواف كشف المعدن تحت الطلاء دون أن تتعقب كل حافة.** هنا يكشف النيكل اللامع على طول حواف العدسة بعد خبز خرائط السطح.\n\nاخبز النموذج أولا وتحقق من الخبز مرة أخرى إذا تغير النموذج. ابحث عن ساعة بجانب الخرائط التي تحتاج تحديثا.\n\nتستخدم أداة Metal Edge Wear من Adobe أيضا خرائط مخبوزة لتحديد الحواف."
+    },
+    "rev:texturecraft:story:wear-and-scratches.img[0].alt": {
+      "h": "eade9216d864",
+      "t": "كاميرا يظهر معدن لامع على طول حواف عدستها وجلد أسود أسفل الجزء العلوي المعدني، معروضة في TextureCraft"
+    },
+    "rev:texturecraft:story:wear-and-scratches.img[1].alt": {
+      "h": "f601e8827112",
+      "t": "الكاميرا باللون الرمادي في وضع الخَبز في TextureCraft، مع قائمة بالخرائط المراد خبزها على اليسار"
+    },
+    "rev:texturecraft:story:painting-by-hand.heading": {
+      "h": "85e76f3bda2a",
+      "t": "هل يمكنني الطلاء يدويًا على النموذج؟"
+    },
+    "rev:texturecraft:story:painting-by-hand.body": {
+      "h": "8d4f7e8152d0",
+      "t": "**جيد لوضع العلامات على القوام المسطح، رغم أننا لم نختبر لوح قلم.** يمكنك الرسم على القوام المسطح ورؤية أين تهبط الضربة على النموذج. ويعمل ذلك بالعكس أيضاً. هذه الضربة على الكرة تظهر على قوامها المسطح.\n\nانتقلت علامة رسمناها على القوام المسطح إلى خرائط اللون والخشونة المصدرة. يصف TextureCraft أيضًا الرسم عبر اللحامات مباشرة على النموذج دون وضع علامة على الظهر.\n\n**دعم القلم أحدث من دعم Painter.** تصف ملاحظات إصدار TextureCraft دعم الضغط على Mac و Linux، لكن دليله يستبعده في متصفحات سطح المكتب.\n\nيقول أحد الأشخاص إنه من الصعب تغيير حجم الفرشاة بقلم دون تغيير الصلابة أيضًا. توثق Adobe الضغط للحجم والتدفق في Painter.\n\nلم نختبر لوحًا في أي من التطبيقين."
+    },
+    "rev:texturecraft:story:game-textures.heading": {
+      "h": "41bedfd6f5cf",
+      "t": "هل يمكنني تقدير مقدار الذاكرة التي تحتاج إليها خامات لعبتي؟"
+    },
+    "rev:texturecraft:story:game-textures.body": {
+      "h": "17b11911e080",
+      "t": "**تقدّر إضافة Budget maps المجانية الذاكرة اللازمة لقوام مشروعك.** في الصورة الثابتة، يؤدي تقليص العرض والارتفاع إلى النصف إلى خفض التقدير من 9.33 MB إلى 2.33 MB.\n\nهناك طريقة أخرى لخفض استخدام الذاكرة. بالنسبة إلى المزهرية والقاعدة في المقطع، يؤدي اختيار تنسيقات مضغوطة وإيقاف مستويات mip إلى خفض التقدير من 29.33 MB إلى 7 MB.\n\nيُدرج TextureCraft إعدادات تصدير مسبقة لـ Unreal وUnity وGodot وRoblox. يُدرج Adobe كلًا من Unreal وUnity وRoblox لـ Painter.\n\nيصف كلا المنتجين قوالب مخصصة للاستوديوهات التي تحزم الخرائط بطرق مختلفة. لم نجرّب عمليات التصدير في محرك ألعاب."
+    },
+    "rev:texturecraft:story:game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "نافذة Budget maps في TextureCraft، تعرض 9.33 MB بالدقة الكاملة و2.33 MB عند النصف"
+    },
+    "rev:texturecraft:story:game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "إضافة Budget maps"
+    },
+    "rev:texturecraft:qa[0][0]": {
+      "h": "1ecfb34a766b",
+      "t": "هل TextureCraft مجاني فعلًا؟"
+    },
+    "rev:texturecraft:qa[0][1]": {
+      "h": "fffcc31435ce",
+      "t": "**نعم.** TextureCraft مجاني بموجب ترخيص MIT أو Apache 2.0. تعرض Adobe برنامج Painter ضمن مجموعة Substance 3D Collection بسعر US$59.99 شهريًا في الولايات المتحدة. تعرض Steam خطة Indie بسعر US$24.99 شهريًا، أو Painter 2026 بسعر US$199.99 دفعة واحدة، مع تحديثات الميزات حتى مارس 2027."
+    },
+    "rev:texturecraft:qa[0][2]": {
+      "h": "e87b5411b676",
+      "t": "أسعار Substance 3D من Adobe"
+    },
+    "rev:texturecraft:qa[1][0]": {
+      "h": "19936b79df4d",
+      "t": "هل سأفقد عملي إذا تعطّل TextureCraft؟"
+    },
+    "rev:texturecraft:qa[1][1]": {
+      "h": "b79823352f52",
+      "t": "**لم يُتحقق من استرداد الأعطال هنا.** خيارات الاسترداد الموصوفة في ملاحظات إصدار 0.7.4 أحدث من الإصدار الذي يثبته Get، ولم نختبرها."
+    },
+    "rev:texturecraft:qa[1][2]": {
+      "h": "66c7115e5999",
+      "t": "ملاحظات إصدار TextureCraft 0.7.4"
+    },
+    "rev:texturecraft:qa[2][0]": {
+      "h": "244a478a1cce",
+      "t": "هل يمكنني استخدام خامات SBSAR في TextureCraft؟"
+    },
+    "rev:texturecraft:qa[2][1]": {
+      "h": "21b99970d6bf",
+      "t": "**احتفظ بـ Painter لملفات SBSAR القابلة للتعديل.** لا يدرج TextureCraft أداة لاستيراد SBSAR. ويؤدي تصدير الخامة كصور إلى فقدان عناصر التحكم فيها. على سطح المكتب، يمكن للخامات المُنشأة في MaterialCraft الاحتفاظ بعناصر التحكم إذا ثبّت التطبيقين معًا."
+    },
+    "rev:texturecraft:qa[2][2]": {
+      "h": "597551e7dbe3",
+      "t": "ما الذي يمكن لـ TextureCraft استيراده"
+    },
+    "rev:texturecraft:qa[3][0]": {
+      "h": "49786061029a",
+      "t": "هل يمكن لـ Claude أو وكيل ذكاء اصطناعي آخر تنفيذ تركيب الخامات؟"
+    },
+    "rev:texturecraft:qa[3][1]": {
+      "h": "5a4baeff5bc3",
+      "t": "**يمكن للوكيل خبز الخرائط وإضافة الطبقات والرسم والتصدير.** أنشأنا نسيج الكاميرا من دون وكيل، لذا لم نتحقق من مدى كفاءته في هذه المهمة. وتوثّق Adobe استخدام نصوص Python البرمجية في Painter."
+    },
+    "rev:texturecraft:qa[3][2]": {
+      "h": "ad745ab45ae5",
+      "t": "كيف تتحكم الوكلاء في TextureCraft"
+    },
+    "rev:texturecraft:qa[4][0]": {
+      "h": "cc8d6c6bd641",
+      "t": "ما حجم مشاريع TextureCraft؟"
+    },
+    "rev:texturecraft:qa[4][1]": {
+      "h": "e0427018979e",
+      "t": "**قد تتجاوز ملفات المشاريع 1 GB.** أبلغ أحد المستخدمين عن مشروع به أربع بلاطات قوام كبيرة وطبقتان تتجاوز 1 GB في TextureCraft 0.3، ولم نقس أحجام المشاريع في الإصدار الحالي."
+    },
+    "rev:texturecraft:qa[4][2]": {
+      "h": "0fe293652dc2",
+      "t": "تقرير عن حجم الملف"
+    },
+    "rev:texturecraft:rep:fb[0].miss": {
+      "h": "370b2c93eeca",
+      "t": "**مشكلات بدء التشغيل والتحكم بالفرشاة.** لم يتمكن أحد مستخدمي Windows من تشغيل ثلاثة إصدارات أقدم. ويقول مستخدم آخر إنه من الصعب تغيير حجم الفرشاة بالقلم من دون تغيير الصلابة أيضًا."
+    },
+    "rev:texturecraft:rep:fb[0].q[0].text": {
+      "h": "6344b8813616",
+      "t": "يُغلق TextureCraft 0.7.0 و0.7.1 و0.7.2 عند بدء التشغيل على جهازي الذي يعمل بنظام Windows 11"
+    },
+    "rev:texturecraft:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub، 2026"
+    },
+    "rev:texturecraft:rep:fb[0].q[1].text": {
+      "h": "c62e421b1932",
+      "t": "يصعب على مستخدمي القلم السحب أفقيًا تمامًا."
+    },
+    "rev:texturecraft:rep:fb[0].q[1].source": {
+      "h": "f299d3f19df5",
+      "t": "GitHub، 2026، عن تغيير حجم الفرشاة"
+    },
+    "rev:texturecraft:rep:fb[1].q[0].text": {
+      "h": "7f88a0703c18",
+      "t": "مع 16GB، قد تنفد ذاكرة VRAM لدي بسهولة وأواجه تباطؤًا ملحوظًا عند العمل على مجموعات متعددة من الخامات بدقة 4K في Substance Painter."
+    },
+    "rev:texturecraft:rep:fb[1].q[0].source": {
+      "h": "99221d419390",
+      "t": "Hacker News، 21 سبتمبر 2022"
+    },
+    "rev:texturecraft:note:painter-projects": {
+      "h": "d1b838a2e1d6",
+      "t": "تذكر خارطة طريق TextureCraft للإصدار 0.6.1 أنه لا يقرأ ملفات Painter ذات الامتداد .spp."
+    },
+    "rev:texturecraft:note:studio-color": {
+      "h": "77641f7e8ca7",
+      "t": "يعرض TextureCraft إعداد OpenColorIO، لكنه لا يتيح استخدامه."
+    },
+    "rev:texturecraft:note:pen-pressure": {
+      "h": "7da4e484ef4f",
+      "t": "توضّح Adobe دعم حساسية الضغط لحجم الفرشاة والتدفق. في TextureCraft، لا تدعم متصفحات سطح المكتب حساسية ضغط القلم. وتدعمها تطبيقات Mac وLinux. لم نجرّب قلمًا."
+    },
+    "rev:texturecraft:note:alembic-models": {
+      "h": "3b125d0159bb",
+      "t": "توثّق Adobe استيراد شبكات Alembic. يستورد Painter وTextureCraft إطارًا واحدًا. ولا يدعم TextureCraft ملفات HDF5 الأقدم. ولا نعرف ما إذا كان Painter يفتح ذلك التنسيق الأقدم."
+    },
+    "rev:texturecraft:note:layer-masks": {
+      "h": "f19002f3abb6",
+      "t": "استخدم قناعًا لحصر تأثير الطبقة في جزء من النموذج. في كاميرتنا، أبقى القناع الجلد أسفل الجزء العلوي المعدني."
+    },
+    "rev:texturecraft:note:smart-materials": {
+      "h": "e1d40e0a39e8",
+      "t": "يوفّر Painter أداة Metal Edge Wear. وفي TextureCraft، أظهر قناع تآكل الحواف النيكل حول العدسة."
+    },
+    "rev:texturecraft:note:mesh-map-baking": {
+      "h": "e150e6dfa3c8",
+      "t": "يسجّل الخَبز تفاصيل مثل انحناء السطح، كي يتبع القناع حوافه. خبزنا الكاميرا قبل إضافة التآكل إلى الحواف."
+    },
+    "rev:texturecraft:note:export-presets": {
+      "h": "849cce6a2f13",
+      "t": "يسرد Painter وTextureCraft إعدادات مسبقة لـ Unreal وUnity وRoblox. ويسرد TextureCraft أيضًا Godot 4."
+    },
+    "rev:texturecraft:note:udim-tiles": {
+      "h": "4dd1054365d6",
+      "t": "يتيح لك Painter وTextureCraft ضبط الدقة لكل رقعة UV على حدة."
+    },
+    "rev:texturecraft:note:auto-unwrap": {
+      "h": "9380e2179ee3",
+      "t": "ينشئ TextureCraft تخطيطًا مسطّحًا إذا لم يكن للنموذج تخطيط. وتوثّق Adobe أيضًا فك الالتفاف التلقائي."
+    },
+    "rev:texturecraft:note:path-tracing": {
+      "h": "28f42a67b5f6",
+      "t": "توثّق Adobe محرّك التصيير Iray. وصيّرت أداة سطر الأوامر في TextureCraft الكاميرا."
+    },
+    "rev:texturecraft:note:channel-blending": {
+      "h": "674049e8496f",
+      "t": "يتيح لك Painter وTextureCraft مزج اللون والخشونة والارتفاع كلًّا على حدة."
+    },
+    "rev:texturecraft:note:island-fill": {
+      "h": "9aadbfb2be58",
+      "t": "املأ جزيرة UV واحدة، مثل لوحة من سترة، من دون الرسم على القطع المجاورة."
+    },
+    "rev:texturecraft:note:warp-projection": {
+      "h": "4e619df7e002",
+      "t": "مفيد للشعارات والملصقات على الأجزاء المنحنية."
+    },
+    "rev:texturecraft:note:camera-rotation": {
+      "h": "fc642fb29cf1",
+      "t": "يتيح لك Painter وTextureCraft التبديل بين الدوران الحر وكاميرا تبقى مستوية."
+    },
+    "rev:texturecraft:note:flat-view": {
+      "h": "080d7c8492a8",
+      "t": "يتيح لك Painter وTextureCraft تدوير التخطيط المسطح وتحريكه وتكبيره."
+    },
+    "orig:substance-3d-painter:plans": {
+      "h": "59000196b8ee",
+      "t": "تبيع Adobe تطبيق Painter ضمن مجموعة Substance 3D بسعر $59.99 شهريًا.\n\nعلى Steam، تبلغ تكلفة خطة Indie التي تضم Designer وPainter مبلغ $24.99 شهريًا، أو يمكنك **شراء إصدار 2026 نهائيًا مقابل $199.99**، مع تحديثات حتى مارس 2027. تم التحقق في ديسمبر 2026."
+    },
+    "orig:substance-3d-painter:guideLink": {
+      "h": "947f38614ceb",
+      "t": "اطّلع على كل بدائل Substance 3D Painter"
+    },
+    "orig:substance-3d-painter:slides[0].alt": {
+      "h": "8bfe4d6e26df",
+      "t": "آلة طلاء خضراء مع أوعية ألوان في Substance 3D Painter، والمواد على اليسار والطبقات على اليمين"
+    },
+    "orig:substance-3d-painter:perf.summary": {
+      "h": "5e9fccb99d23",
+      "t": "**أنشأ TextureCraft المشروع وخبز خرائطه أسرع من Substance 3D Painter.** وصدّر Painter الخامات في نحو نصف الوقت."
+    },
+    "orig:substance-3d-painter:perf.scope": {
+      "h": "9da785302ae0",
+      "t": "الأوقات الوسيطة لثلاث مهام على جهاز Mac بشريحة M4 · 27 ديسمبر 2026"
+    },
+    "orig:substance-3d-painter:perf.method": {
+      "h": "800792e1d407",
+      "t": "شغّلنا في 27 ديسمبر 2026 تطبيقي Mac ‏Substance 3D Painter 12.2.1 وTextureCraft 0.7.4 على جهاز Mac mini واحد بشريحة Apple M4 وذاكرة 16 GB ونظام macOS 26.6.2. صنعنا كرة اختبار بثلاث مجموعات خامات. للنموذج منخفض التفاصيل 12,288 وجهًا وللنموذج عالي التفاصيل 589,824. كانت المهام: إنشاء مشروع بدقة 4,096 بكسل من النموذج منخفض التفاصيل، وخبز خرائط العموديات والإطباق المحيط والانحناء للمجموعات الثلاث بدقة 4,096 بكسل دون تنعيم الحواف، وتصدير 18 ملف PNG بدقة 4,096 بكسل وبعمق 8 بت. أغلقنا كل تطبيق وأعدنا فتحه قبل كل مهمة. يبدأ التوقيت بالضغطة التي تبدأ المهمة وينتهي عند آخر تغيير على الشاشة، أما في التصدير فعند كتابة آخر ملف وإظهار التطبيق أنه انتهى، أيهما أبعد. تبادل التطبيقان البدء، واعتمدنا الزمن الأوسط لكل مهمة. جرى الخبز في ثلاث جولات، والمهمتان الأخريان في خمس، لأن أزمنة Painter تباينت بأكثر من 15%. يحصل كل تطبيق على عُشر ثانية لكل مهمة دون خصم."
+    },
+    "orig:substance-3d-painter:perf.limits": {
+      "h": "11dacb1b5d72",
+      "t": "خبز Painter على المعالج لأنه لا يوفر الخبز على شريحة الرسوميات في هذا الجهاز. وخبز TextureCraft على شريحة الرسوميات. استغرق أول مشروع في TextureCraft نحو 3 ثوانٍ لأنه يجهّز مظللات الرسوميات مرة واحدة. الأوقات هنا للمشاريع اللاحقة، ولم نقس الاستخدام الأول لـ Painter. وكانت ملفات TextureCraft الـ 18 أكبر بنسبة 26% في المجموع لأنه يملأ أيضًا المناطق الفارغة في بعض الخرائط. قيس ArmorPaint وMaterial Maker على Linux، وPainter وTextureCraft على Mac."
+    },
+    "orig:substance-3d-painter:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "كيف قسنا الزمن، وكل جولة"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.heading": {
+      "h": "6e599e62a901",
+      "t": "كم توفر الذاكرة باستخدام نسيج أصغر؟"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.body": {
+      "h": "e510d976fc7b",
+      "t": "**يقل التقدير بثلاثة أرباع عند تنصيف كلا البعدين** في مثال TextureCraft هذا. تقدّر تعديلات Budget maps ذاكرة الأنسجة، لا ذاكرة المشهد بالكامل. لم نتحقق من التصدير في محرك ألعاب."
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.img[0].alt": {
+      "h": "10cdc99166a1",
+      "t": "نافذة Budget maps في TextureCraft، تعرض 9.33 MB بالدقة الكاملة و2.33 MB عند نصف الدقة"
+    },
+    "orig:substance-3d-painter:st:texturecraft-game-textures.credit[0]": {
+      "h": "82c8403c4507",
+      "t": "تعديل Budget maps"
+    },
+    "gr:reviews/texturecraft:Substance 3D Painter:Performance.s": {
+      "h": "bcda0781e9ec",
+      "t": "لم نقس وقت Substance 3D Painter. فهو يتطلب تسجيل الدخول إلى Adobe، لذا لم نشمله في اختبار Linux."
+    },
+    "gr:reviews/texturecraft:Substance 3D Painter:Performance.st": {
+      "h": "51e3a01219f2",
+      "t": "لم يُختبر"
+    },
+    "gr:reviews/texturecraft:TextureCraft:User feedback.s": {
+      "h": "0d3b020daca1",
+      "t": "مراجعتان عموميتان فقط حتى الآن."
+    },
+    "gr:reviews/texturecraft:TextureCraft:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "عدد التقارير قليل جدًا"
+    },
+    "rev:texturecraft:story:painting-by-hand.clip.alt": {
+      "h": "2089e8acb3db",
+      "t": "تطبيق TextureCraft يعرض كرة بيضاء سادة على اليسار وقوامها المسطح الفارغ على اليمين. يرسم المؤشر ضربة عريضة باللون الأحمر الداكن عبر الكرة، وتظهر أيضاً على القوام المسطح، ثم يتم التراجع عن الضربة."
+    },
+    "rev:texturecraft:story:game-textures.clip.alt": {
+      "h": "5ed29f06f67e",
+      "t": "في TextureCraft، يعرض Budget maps مقدار الذاكرة التي تحتاجها قوام مزهرية طوبية وقاعدتها. يؤدي اختيار تنسيقات مضغوطة دون مستويات mip إلى خفض الإجمالي من 29.33 MB إلى 7 MB. ثم تُغلق النافذة."
+    }
+  }
+}

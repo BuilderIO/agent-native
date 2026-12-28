@@ -20,6 +20,7 @@ export const DOCS_LOCALES = [
   "ar-SA",
 ] as const;
 export type DocsLocale = (typeof DOCS_LOCALES)[number];
+export const DOCS_HOME_SLUG = "index";
 export const DOCS_LOCALE_METADATA = LOCALE_METADATA;
 export { localeDirection };
 
@@ -72,11 +73,22 @@ export function routeLocaleFromPathname(
 
 // Use-case pages and articles are English unless one has a translation; any
 // other locale-prefixed URL 301s to the English path, so nothing may offer a
-// switch to it (see usePageLocales for the translated ones).
+// switch to it (see usePageLocales for the translated ones). Reviews are
+// English until one is translated; their localized addresses temporarily
+// redirect to the English review, so nothing may offer a switch to them
+// either. The benchmark pages exist in English only and have no localized
+// address at all.
 export function isSiteContentPathname(pathname: string) {
   const segments = pathSegments(pathname);
-  const root = docsLocaleFromSegment(segments[0]) ? segments[1] : segments[0];
-  return root === "articles" || root === "use-cases";
+  const rest = docsLocaleFromSegment(segments[0])
+    ? segments.slice(1)
+    : segments;
+  return (
+    rest[0] === "articles" ||
+    rest[0] === "use-cases" ||
+    rest[0] === "oss-benchmarks" ||
+    (rest[0] === "apps" && rest[1] === "reviews")
+  );
 }
 
 export function docsLocaleFromPathname(
@@ -91,14 +103,14 @@ export function docsSlugFromPathname(pathname: string): string | undefined {
   const prefixLocale = docsLocaleFromSegment(segments[0]);
   const docsIndex = prefixLocale ? 1 : 0;
   if (segments[docsIndex] !== "docs") return undefined;
-  if (segments.length === docsIndex + 1) return "getting-started";
+  if (segments.length === docsIndex + 1) return DOCS_HOME_SLUG;
 
   if (!prefixLocale) {
     const legacyLocale = docsLocaleFromSegment(segments[1]);
-    if (legacyLocale) return segments[2] ?? "getting-started";
+    if (legacyLocale) return segments[2] ?? DOCS_HOME_SLUG;
   }
 
-  return segments[docsIndex + 1] ?? "getting-started";
+  return segments[docsIndex + 1] ?? DOCS_HOME_SLUG;
 }
 
 export function isDocsPath(pathname: string) {
@@ -112,7 +124,7 @@ export function docsPathForSlug(
   const base = docsBasePath(
     docsLocaleFromSegment(locale) ?? DEFAULT_DOCS_LOCALE,
   );
-  return slug === "getting-started" ? `${base}/` : `${base}/${slug}/`;
+  return slug === DOCS_HOME_SLUG ? `${base}/` : `${base}/${slug}/`;
 }
 
 export function docsMarkdownPathForSlug(
@@ -159,6 +171,13 @@ export function sitePathForLocale(
   return unprefixedPath === "/"
     ? `/${localeSegment(docsLocale)}/`
     : `/${localeSegment(docsLocale)}${unprefixedPath}`;
+}
+
+/** Localize Store destinations without rewriting queries, fragments or external URLs. */
+export function localizeStoreHref(href: string, locale: unknown) {
+  return href.replace(/^\/apps\/[^?#]*/, (path) =>
+    sitePathForLocale(path, locale),
+  );
 }
 
 export function localizeDocsHref(href: string, locale: DocsLocale): string {

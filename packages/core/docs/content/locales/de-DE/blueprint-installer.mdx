@@ -8,7 +8,7 @@ description: "agent-native add druckt ein kuratiertes Markdown-Integrationsrezep
 > **Für wen ist das gedacht:** Hostautoren und Integratoren, die einen Anbieter, einen Kanal hinzufügen
 > Sandbox-Backend oder Aktion an ein Repo durch Weiterleiten eines Rezepts an den Codierungsagenten.
 
-`agent-native add` ist **kein** dummer Gerüstbauer, der Dateien für Sie schreibt. Es gibt einen kuratierten Markdown-_Integrationsentwurf_ an stdout aus. Sie leiten diesen Entwurf an Ihren eigenen Codierungsagenten weiter (Claude-Code, Codex, …), der die Änderungen mit vollständigem Kontext auf das Live-Repository anwendet.
+`agent-native add` ist **kein** einfacher Codegenerator, der Dateien für Sie schreibt. Es gibt einen kuratierten Markdown-_Integrationsentwurf_ an stdout aus. Sie leiten diesen Entwurf an Ihren eigenen Codierungsagenten weiter (Claude Code, Codex, …), der die Änderungen mit vollständigem Kontext auf das Live-Repository anwendet.
 
 Dies passt zum Hausstil „Agent wendet Änderungen an, Dateisystem zuerst“: Das Framework liefert das Rezept (die zu berührenden kanonischen Dateien, die zu beachtenden Regeln, den Überprüfungsschritt), und der Codierungsagent übernimmt die Bearbeitung.
 

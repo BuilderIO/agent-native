@@ -1,0 +1,14 @@
+diff --git a/crates/ui-egui/src/panels.rs b/crates/ui-egui/src/panels.rs
+--- a/crates/ui-egui/src/panels.rs
++++ b/crates/ui-egui/src/panels.rs
+@@ -120,7 +120,9 @@ pub fn toast(app: &mut LightcraftApp, ctx: &egui::Context) {
+     let painter = ctx.layer_painter(egui::LayerId::new(egui::Order::Foreground, toast_id()));
+     // long messages (a save warning, the web build's notices) wrap within the canvas
+     let wrap = (canvas.width() - 80.0).clamp(200.0, 720.0);
+-    let (background, foreground) = label.map(crate::theme::label_toast_colors).unwrap_or((egui::Color32::from_black_alpha(200), t.text));
++    // The default toast has a dark backing in both themes, even over a bright photo.
++    let (background, foreground) =
++        label.map(crate::theme::label_toast_colors).unwrap_or((egui::Color32::from_black_alpha(200), egui::Color32::WHITE));
+     let foreground = foreground.gamma_multiply(fade);
+     let galley = painter.layout(text.clone(), t.font(14.0), foreground, wrap);
+     let size = vec2(galley.size().x + 40.0, (galley.size().y + 22.0).max(40.0));

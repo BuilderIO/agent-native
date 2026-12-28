@@ -1,11 +1,11 @@
 ---
 title: "Visão geral"
-description: "Os diretórios app/ e public/: onde você constrói a exibição de um aplicativo nativo do agente, e as APIs de navegador que ele usa para se manter sincronizado com o agente."
+description: "Os diretórios app/ e public/: onde você constrói a exibição de um aplicativo Agent-Native, e as APIs de navegador que ele usa para se manter sincronizado com o agente."
 ---
 
 # Visão geral
 
-`app/` é onde você constrói a exibição real de um aplicativo nativo do agente: páginas, layout, componentes, estilos. `public/` armazena os ativos estáticos servidos junto com ela — ícones, manifesto, elementos de marca. Este é um aplicativo React Router v8 típico, não uma superfície exclusiva para agentes, e é onde a maior parte do tempo de desenvolvimento é gasto.
+`app/` é onde você constrói a exibição real de um aplicativo Agent-Native: páginas, layout, componentes, estilos. `public/` armazena os ativos estáticos servidos junto com ela — ícones, manifesto, elementos de marca. Este é um aplicativo React Router v8 típico, não uma superfície exclusiva para agentes, e é onde a maior parte do tempo de desenvolvimento é gasto.
 
 A única diferença arquitetural em relação a um front-end típico: esta camada não tem seu próprio backend-for-frontend. Ela lê e grava dados através das mesmas actions que o agente chama, então qualquer coisa conectada aqui é automaticamente algo que o agente também pode fazer.
 

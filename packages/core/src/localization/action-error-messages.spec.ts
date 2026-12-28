@@ -13,13 +13,13 @@ it("provides nonempty failure, read failure and retry copy for every supported l
     [...SUPPORTED_LOCALES].sort(),
   );
   for (const locale of SUPPORTED_LOCALES) {
-    const messages = ACTION_ERROR_MESSAGES[locale];
+    const { codes, ...messages } = ACTION_ERROR_MESSAGES[locale];
     expect(Object.keys(messages).sort()).toEqual([
       "failed",
       "loadFailed",
       "retry",
     ]);
-    for (const value of Object.values(messages)) {
+    for (const value of [...Object.values(messages), ...Object.values(codes)]) {
       expect(value.trim()).not.toBe("");
       expect(value).not.toMatch(/Action [\w.-]+ (failed|timed out)/);
     }

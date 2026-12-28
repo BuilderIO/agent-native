@@ -1,0 +1,572 @@
+{
+  "units": {
+    "rev:t3:title": {
+      "h": "4f80f0266eed",
+      "t": "T3 Code 評測 2027：能取代 Conductor 嗎？"
+    },
+    "rev:t3:edition": {
+      "h": "0302aa551754",
+      "t": "檢查日期：2026 年 12 月 · T3 Code 0.1.17 (Beta) · Mac、Windows 和 Linux"
+    },
+    "rev:t3:intro": {
+      "h": "1241838f7065",
+      "t": "T3 Code 是 coding agent 的免費收件匣，也有手機 App，讓您不在電腦旁時也能查看進度。**合上筆電後，工作要怎麼繼續？**"
+    },
+    "rev:t3:choice": {
+      "h": "1bacb52c602f",
+      "t": "Conductor 的免費開源替代方案"
+    },
+    "rev:t3:reason": {
+      "h": "2a7e1fa2f515",
+      "t": "T3 Code 讓你在工作進行中更換代理，也能用手機接續處理。**支援 Mac、Windows 和 Linux，並提供 iPhone 和 Android App。**"
+    },
+    "rev:t3:headline": {
+      "h": "7b1b8e52b301",
+      "t": "T3 Code 和 Conductor 比起來如何？"
+    },
+    "rev:t3:body": {
+      "h": "509b4d024dbe",
+      "t": "**T3 Code 以對話為主。** 你可以視需要開啟變更的檔案、終端機或瀏覽器。Conductor 則為每項工作提供一個工作區，並在聊天旁顯示變更和提取請求。"
+    },
+    "rev:t3:result": {
+      "h": "fc2186b1f6ae",
+      "t": "如果你常同時執行多個代理，T3 Code 的清單能讓你不用逐一查看。需要你處理的項目會排在最上方。"
+    },
+    "rev:t3:snag": {
+      "h": "ee1c39665ce0",
+      "t": "如果看不到提交和提取要求按鈕，可以在 Settings 中開啟。"
+    },
+    "rev:t3:comparison": {
+      "h": "534db43a5b9c",
+      "t": "功能：T3 Code 能取代 Conductor 嗎？"
+    },
+    "rev:t3:tradeoff": {
+      "h": "62567624e480",
+      "t": "兩款 App 都能讓你並行執行代理、檢查修改內容並合併提取請求。**你會少了 Conductor Cloud。** 如果你想在工作執行期間闔上筆電，就得在另一台保持開機的電腦或伺服器上執行 T3 Code。"
+    },
+    "rev:t3:takeaway": {
+      "h": "c511634880e0",
+      "t": "**如果您使用 Windows 或 Linux、使用 Android 手機，或想要一款可以自行修改的開源 App，請改用 T3 Code。**\n\n**如果您想讓代理程式在雲端執行，不必照看電腦，或喜歡有人幫您整理合併前的最後步驟，請繼續使用 Conductor。**\n\n兩款 App 在自己的電腦上都免費，您可以先試用 T3 Code 一週再決定。\n\n我們製作的 Agent-Native Desktop 是以 T3 Code 為基礎打造。"
+    },
+    "rev:t3:activity": {
+      "h": "f49a95f4f536",
+      "t": "**T3 Code 在 2026 年 4 月至 11 月的每個完整月份都發布了更新。** 它於 3 月首次推出。Conductor 在檢查的十二個月份中都有發布更新。"
+    },
+    "rev:t3:desc": {
+      "h": "c4ed7ec60673",
+      "t": "T3 Code 將您的程式開發代理程式集中在一個收件匣中。您可以用手機追蹤它們的工作，但電腦必須保持開機。"
+    },
+    "rev:t3:v.intro": {
+      "h": "da4f8a69ed6b",
+      "t": "**當多個程式設計代理人同時運作時，您如何分辨哪一個需要回覆？**忙碌中的對話會先退居幕後，等代理人完成工作或有問題時再回來。如果您是從 Conductor 轉移過來的，請先確認每個代理人會在哪裡編輯檔案。\n\n除非您另外選擇獨立的複本，否則 T3 Code 會在您現有的專案中啟動。"
+    },
+    "rev:t3:v.good[0]": {
+      "h": "724062b9a155",
+      "t": "**您可以在工作進行到一半時切換 agent。**T3 Code 表示，您可以先用 Claude Code 開始，再把對話交給 Codex。長對話會縮短，附件則不會保留，因此請把下一個 agent 需要的檔案重新傳送。"
+    },
+    "rev:t3:v.good[1]": {
+      "h": "834059bf8d71",
+      "t": "**您可以用手機回覆代理程式。**使用 iPhone 或 Android 手機時，您可以開始工作、查看變更，並核准代理程式的下一步。\n\nConductor 需要 Mac，手機 App 也只支援 iPhone。"
+    },
+    "rev:t3:v.good[2]": {
+      "h": "b01cd19ac5f2",
+      "t": "**桌面 App 免費且開源。**代理程式訂閱費另計。T3 Connect 可讓您免費連接最多三台電腦。\n\n若要連接更多電腦，可以付費使用 T3 Chat，或自行設定連線。"
+    },
+    "rev:t3:v.bad[0]": {
+      "h": "8a7aa078e3ae",
+      "t": "**電腦關機時，代理也會停止。** T3 Code 沒有代管版本，因此想讓工作整晚持續進行，就得讓一台電腦保持開機。Conductor Cloud 在你闔上筆電後仍會繼續執行，但需要付費方案。"
+    },
+    "rev:t3:v.bad[1]": {
+      "h": "62b7d9d91af6",
+      "t": "**目前仍是 Beta 版。** 有人短暫試用後就放棄，覺得它「bug 太多」。另一位從 Conductor 轉來的使用者，仍會另外開啟編輯器，「只為了跳到定義」。"
+    },
+    "rev:t3:v.bad[2]": {
+      "h": "8608f8e63cf2",
+      "t": "**預設情況下，兩個代理可能會編輯相同檔案。** 選擇 New worktree，讓工作使用自己的專案副本。如果你希望代理在修改前先詢問，請選擇 Supervised。"
+    },
+    "rev:t3:win.alt": {
+      "h": "621d21b9375e",
+      "t": "T3 Code 左側顯示對話清單，其中一項請求正由 Claude、Codex、Muse 和 Gemini 處理"
+    },
+    "rev:t3:method[0][0]": {
+      "h": "dcf4754a71c4",
+      "t": "Conductor 的雲端工作只計一半分數，因為至少需要 Pro 方案。"
+    },
+    "rev:t3:method[1][0]": {
+      "h": "fbb3e46596af",
+      "t": "我們在 2026 年 12 月比較了 T3 Code 0.1.17 (Beta) 和 Conductor 0.107.2。本文對兩款 App 的介紹，根據開發團隊的文件和使用者的經驗整理而成。\n\n這次評測拍攝了 T3 Code 訊息框的圖片，並與 Conductor 比較計時。我們另外用腳本測試它如何從編輯失敗中復原，測試內容刊載於方法頁面，不列入本次評測。\n\n我們在速度測試中使用了免費的 Conductor 帳戶。12 月 27 日，我們也在全新的設定檔中測試了 T3 Code 的紀錄匯入。匯入的 Codex 對話記住了切換前的一個暗號詞。我們沒有測試來自 Conductor 的 Claude Code 對話。"
+    },
+    "rev:t3:method[2][0]": {
+      "h": "96369fcfc48f",
+      "t": "我們比較的是管理工作的 App，沒有評分你連接的代理所寫的程式碼。"
+    },
+    "rev:t3:method[3][0]": {
+      "h": "5983a6ff6e29",
+      "t": "評估開發時，我們檢查了 2025 年 12 月至 2026 年 11 月間有日期的版本更新。只計算每款 App 首次發布後的完整月份。"
+    },
+    "rev:t3:method[4][0]": {
+      "h": "5b5f1a15c9da",
+      "t": "這篇評測由 Claude 模型撰寫、GPT 模型編輯，並由 Gemini 和 Muse 模型協助整理使用者評論。Conductor 現已加入 Meta，Meta 也開發 Muse；Anthropic、Google 和 OpenAI 也各自推出了執行程式設計代理的 App。"
+    },
+    "rev:t3:compat.heading": {
+      "h": "68ac01788bf8",
+      "t": "可以把 Conductor 專案帶到 T3 Code 嗎？"
+    },
+    "rev:t3:compat.body": {
+      "h": "a9198d8602fd",
+      "t": "**繼續匯入的 Codex 對話前，請先結束 Conductor。** 當 Conductor 仍開啟時，Codex 不會接受我們的下一則訊息。如果你從電腦匯入 Claude Code 或 Codex 對話，請重新傳送附件給代理。"
+    },
+    "rev:t3:compat.evidence": {
+      "h": "20949017b7d1",
+      "t": "T3 Code 可以匯入的內容"
+    },
+    "rev:t3:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你要帶過來的內容"
+    },
+    "rev:t3:compat.table.takeaway": {
+      "h": "d564853d1c9f",
+      "t": "**將變更儲存到分支，然後在 T3 Code 中開啟同一個專案。**"
+    },
+    "rev:t3:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:t3:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "預期結果"
+    },
+    "rev:t3:compat.table.row[0].c[0]": {
+      "h": "2b4c8c6d38db",
+      "t": "可用"
+    },
+    "rev:t3:compat.table.row[0].c[1]": {
+      "h": "a3fb5d2053a4",
+      "t": "兩款 App 都支援一般的 Git 儲存庫，因此同一個專案可以在 T3 Code 中開啟。"
+    },
+    "rev:t3:compat.table.row[1].c[0]": {
+      "h": "cbed30e90338",
+      "t": "可匯入，不含附件"
+    },
+    "rev:t3:compat.table.row[1].c[1]": {
+      "h": "53ff9d8df9f6",
+      "t": "**T3 Code 表示，您可以從電腦匯入這些檔案。**"
+    },
+    "rev:t3:compat.table.row[2].c[0]": {
+      "h": "deb0147a950c",
+      "t": "部分支援"
+    },
+    "rev:t3:compat.table.row[2].c[1]": {
+      "h": "73950edccff2",
+      "t": "我們匯入了一段未完成的 Codex 對話。結束 Conductor 後，我們就能在 T3 Code 中繼續這段對話。提示詞、回覆、模型、資料夾和分支都保留了下來。執行中的指令、中斷狀態以及 High 推理強度設定沒有保留。T3 Code 將 Conductor 的隱藏指示顯示為我們自己的訊息，並將它用作對話標題。"
+    },
+    "rev:t3:story:copies.heading": {
+      "h": "a063779bf693",
+      "t": "T3 Code 能讓每項工作都使用自己的專案副本嗎？"
+    },
+    "rev:t3:story:copies.b[0].t[0]": {
+      "h": "9f859d440d0a",
+      "t": "**選擇「新增工作樹」，讓每項任務都有自己的複本。**Conductor 會自動這樣做。"
+    },
+    "rev:t3:story:copies.b[1].t[0]": {
+      "h": "22e858933566",
+      "t": "**目前的檢出版本會共用您正在編輯的檔案。**這是預設值，所以兩個代理可能改動同樣的檔案。開始第二項任務前，請切換訊息框下方的設定，或把「新增工作樹」設為專案預設值。"
+    },
+    "rev:t3:story:copies.b[2].img[0].alt": {
+      "h": "78e54a997079",
+      "t": "T3 Code 的 checkout 選擇器已在訊息框下方開啟，顯示 Current checkout 與 New worktree。"
+    },
+    "rev:t3:story:copies.b[3].t[0]": {
+      "h": "609e667eaa69",
+      "t": "完成的副本會留在您的磁碟上，除非您開啟清理功能。開啟後，T3 Code 可以在合併後，或經過您指定的天數後，刪除這些副本。"
+    },
+    "rev:t3:story:copies.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:t3:story:copies.credit[1]": {
+      "h": "10e458cb9b68",
+      "t": "T3 Code 中的 Worktrees"
+    },
+    "rev:t3:story:copies.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:copies.credit[3]": {
+      "h": "755df38520ad",
+      "t": "T3 Code 中的清理功能"
+    },
+    "rev:t3:story:copies.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "、"
+    },
+    "rev:t3:story:copies.credit[5]": {
+      "h": "c13b172d3126",
+      "t": "Conductor 中的 Worktrees"
+    },
+    "rev:t3:story:copies.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:story:several-models.heading": {
+      "h": "a938bddeffbe",
+      "t": "可以把一個請求送給多個模型嗎？"
+    },
+    "rev:t3:story:several-models.b[0].t[0]": {
+      "h": "8dc809536d65",
+      "t": "**每個模型都會收到相同的提示詞和專案的獨立複本。**在 Git 專案中，開啟一個執行緒，然後在模型選擇器中按住 Shift 點擊多個模型。它們的答案會出現在各自獨立的執行緒中，供您比對。"
+    },
+    "rev:t3:story:several-models.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:t3:story:several-models.credit[1]": {
+      "h": "10e458cb9b68",
+      "t": "T3 Code 中的 Worktrees"
+    },
+    "rev:t3:story:several-models.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:story:phone.heading": {
+      "h": "56f784c4f2fa",
+      "t": "可以在 T3 Code 用手機接續處理嗎？"
+    },
+    "rev:t3:story:phone.b[0].t[0]": {
+      "h": "d77ca33808fb",
+      "t": "**只要電腦保持開機，手機就能當作遙控器使用。**您外出時可以開始工作、查看變更，並核准 agent 的下一步，但工作仍會在您的電腦上執行。"
+    },
+    "rev:t3:story:phone.b[1].t[0]": {
+      "h": "a50cbb23cf82",
+      "t": "與 Conductor 的手機 App 不同，T3 Code 同時支援 Android 和 iPhone。"
+    },
+    "rev:t3:story:phone.b[2].img[0].alt": {
+      "h": "180a86b41af2",
+      "t": "電腦和 iPhone 上的 T3 Code，畫面中代理程式正在請求執行指令的權限"
+    },
+    "rev:t3:story:phone.b[3].t[0]": {
+      "h": "832616dcd9f1",
+      "t": "在手機和電腦上使用同一個帳戶登入後，T3 Connect 就會將兩者連接起來。您可以免費連接最多三台電腦，手機不列入計算。"
+    },
+    "rev:t3:story:phone.b[4].t[0]": {
+      "h": "42fdee5514fb",
+      "t": "**關閉最後一個桌面視窗會中斷連線**，除非您已設定背景服務。請讓電腦保持喚醒。"
+    },
+    "rev:t3:story:phone.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:t3:story:phone.credit[1]": {
+      "h": "e9f383f3aa19",
+      "t": "T3 Code 如何連接您的裝置"
+    },
+    "rev:t3:story:phone.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:phone.credit[3]": {
+      "h": "78a515d757a3",
+      "t": "在 Conductor 中遠端控制"
+    },
+    "rev:t3:story:phone.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:phone.credit[5]": {
+      "h": "9dae41340181",
+      "t": "T3 Code 提供的圖片"
+    },
+    "rev:t3:story:phone.credit[6]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:story:finish.heading": {
+      "h": "6b6b7b9b006b",
+      "t": "T3 Code 能把一項工作一路完成到合併嗎？"
+    },
+    "rev:t3:story:finish.b[0].t[0]": {
+      "h": "e815aca22616",
+      "t": "**可以。您可以在變更的程式碼行上留言、將留言傳回給 agent，接著直接在 T3 Code 中開啟並合併 pull request。**"
+    },
+    "rev:t3:story:finish.b[1].t[0]": {
+      "h": "f917098b8b31",
+      "t": "**Conductor 更容易讓您掌握還有哪些工作待完成。**它的 Checks 分頁會將失敗的測試、尚未處理的留言和您自己的待辦事項列在同一份清單中。T3 Code 也會顯示檢查結果和留言，但我們沒有找到類似的整合清單。"
+    },
+    "rev:t3:story:finish.b[2].img[0].alt": {
+      "h": "9bc9d5d0ab68",
+      "t": "T3 Code 中已完成的請求，以及已開啟提交按鈕的面板，顯示新增了 71 行"
+    },
+    "rev:t3:story:finish.b[3].img[0].alt": {
+      "h": "1bc6a44ea5d9",
+      "t": "Conductor 畫面左側是工作區，中間是聊天，右側則是在綠色 Merge 按鈕下方顯示已變更的檔案"
+    },
+    "rev:t3:story:finish.b[4].t[0]": {
+      "h": "7618080cc480",
+      "t": "如果您的團隊不使用 GitHub，T3 Code 也列出 GitLab、Bitbucket 和 Azure DevOps。Conductor 支援您 Mac 上的其他 Git 主機，但 Conductor Cloud 需要使用 GitHub。"
+    },
+    "rev:t3:story:finish.credit[0]": {
+      "h": "949b2bad4e06",
+      "t": "來源："
+    },
+    "rev:t3:story:finish.credit[1]": {
+      "h": "ed2461726507",
+      "t": "T3 Code 中的提取要求"
+    },
+    "rev:t3:story:finish.credit[2]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[3]": {
+      "h": "d205f8fa619b",
+      "t": "在 T3 Code 中留言回饋變更"
+    },
+    "rev:t3:story:finish.credit[4]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[5]": {
+      "h": "97906f71a880",
+      "t": "Conductor 的「Checks」分頁"
+    },
+    "rev:t3:story:finish.credit[6]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[7]": {
+      "h": "ae1a235472f8",
+      "t": "Conductor Cloud 支援哪些代管服務"
+    },
+    "rev:t3:story:finish.credit[8]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[9]": {
+      "h": "9dae41340181",
+      "t": "T3 Code 提供的圖片"
+    },
+    "rev:t3:story:finish.credit[10]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "rev:t3:story:finish.credit[11]": {
+      "h": "13f42149e3f4",
+      "t": "Conductor 提供的圖片"
+    },
+    "rev:t3:story:finish.credit[12]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:t3:qa[0][0]": {
+      "h": "b1681636949c",
+      "t": "我可以在 T3 Code 使用自己的 Claude 或 ChatGPT 方案嗎？"
+    },
+    "rev:t3:qa[0][1]": {
+      "h": "ef66ee25211e",
+      "t": "**可以。**T3 Code 使用您現有的 Claude Code 或 Codex 登入帳號。如果您需要安裝其中一項工具，可以從歡迎頁面進行安裝。"
+    },
+    "rev:t3:qa[0][2]": {
+      "h": "67ebf41b2037",
+      "t": "如何安裝 T3 Code"
+    },
+    "rev:t3:qa[1][0]": {
+      "h": "395d47e8cc3e",
+      "t": "Conductor 要關閉了嗎？"
+    },
+    "rev:t3:qa[1][1]": {
+      "h": "b68f6cad68cd",
+      "t": "**沒有。**2026 年 11 月，它表示將加入 Meta，並關閉雲端服務。11 月 13 日，它宣布「Conductor 不會關閉」。\n\n其網站上的舊版頁面仍寫著雲端服務將會關閉。"
+    },
+    "rev:t3:qa[1][2]": {
+      "h": "47c53690c5c3",
+      "t": "Conductor 的更新紀錄"
+    },
+    "rev:t3:qa[2][0]": {
+      "h": "2148091fe0e5",
+      "t": "我的程式碼會傳到 T3 Code 的伺服器嗎？"
+    },
+    "rev:t3:qa[2][1]": {
+      "h": "d2d691739a6c",
+      "t": "**根據開發者的說明，您的程式碼和提示會直接傳送給您選擇的服務商。**T3 Code 也會傳送使用情況資料，例如您選擇的模型。若要在我們檢查的桌面版本中關閉這些回報，請在環境中設定 DO_NOT_TRACK=1，然後重新啟動應用程式。"
+    },
+    "rev:t3:qa[2][2]": {
+      "h": "a0abe6710f61",
+      "t": "T3 Code 收集的資料"
+    },
+    "rev:t3:qa[3][0]": {
+      "h": "c0c1423f0f62",
+      "t": "T3 Code 變更內容前會先詢問我嗎？"
+    },
+    "rev:t3:qa[3][1]": {
+      "h": "aaa686c44e79",
+      "t": "**查看訊息框下方的設定。**T3 Code 的預設設定是 Full access，代理程式可以編輯檔案和執行指令，不必先徵求同意。選擇 Supervised，代理程式在編輯檔案或執行指令前就會先詢問。\n\n專案或您的雇主可以變更適用的設定。"
+    },
+    "rev:t3:qa[3][2]": {
+      "h": "bce916778ee6",
+      "t": "T3 Code 的權限模式"
+    },
+    "orig:conductor:plans": {
+      "h": "0303a8e2d78a",
+      "t": "Conductor 在 Mac 上可免費使用，每個代理都能搭配您自己的方案或金鑰。Conductor Cloud 需要付費方案，公開頁面上沒有列出價格。查詢日期：2026 年 12 月。"
+    },
+    "orig:conductor:guideLink": {
+      "h": "831673cefb61",
+      "t": "查看 Conductor 的替代方案"
+    },
+    "orig:conductor:slides[0].alt": {
+      "h": "dcda10e11e49",
+      "t": "Conductor 視窗顯示工作區清單、聊天中的已完成請求，以及綠色的「Ready to merge」列"
+    },
+    "orig:conductor:slides[1].alt": {
+      "h": "9a1f49a1b538",
+      "t": "Conductor 中開啟的結帳頁面設計，其中一個步驟有留言，旁邊有可發佈連結的面板"
+    },
+    "orig:conductor:ch[0].fit": {
+      "h": "c57693552bcf",
+      "t": "另一款可同時執行多個程式設計代理的開源應用程式"
+    },
+    "orig:conductor:ch[1].fit": {
+      "h": "be7a20e10f79",
+      "t": "在 Mac 終端機中使用直向分頁執行代理"
+    },
+    "orig:conductor:ch[2].fit": {
+      "h": "b95d019c7781",
+      "t": "不離開終端機也能管理多個代理"
+    },
+    "gr:reviews/t3:Conductor:Compatibility.s": {
+      "h": "997f8e6be7d5",
+      "t": "沒有 Conductor 帳號，我們無法確認哪些指示、過去的工作階段和設定會保留下來。"
+    },
+    "gr:reviews/t3:Conductor:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未測試"
+    },
+    "rev:t3:note:several-agents": {
+      "h": "cd5186cb4278",
+      "t": "Conductor 內建代理程式。T3 Code 可以代您安裝 Claude Code 和 Codex。您需要自行加入 OpenCode。"
+    },
+    "rev:t3:note:comment-lines": {
+      "h": "631d91d4caa9",
+      "t": "留言會回傳給代理程式，作為指示。"
+    },
+    "rev:t3:note:agent-finished": {
+      "h": "e304b03f7373",
+      "t": "T3 Code 會把正在執行的執行緒歸在 Working 區段，完成、失敗或需要輸入時再還給你。在本地工作區中，Conductor 也會在代理完成時傳送完成通知。"
+    },
+    "rev:t3:note:pull-requests": {
+      "h": "c238091bfb46",
+      "t": "Conductor 新增了 Checks 頁面，顯示還有哪些事項會阻礙合併。在 T3 Code 中，您可以針對修改過的程式碼行留言、將留言傳回給代理程式，然後直接在 T3 Code 中開啟並合併提取要求。"
+    },
+    "rev:t3:note:setup-scripts": {
+      "h": "425230d405b4",
+      "t": "兩者都能在建立新副本時執行設定指令碼。代理程式建立副本時，T3 Code 會略過這個指令碼，除非該代理程式有 Full access 權限。"
+    },
+    "rev:t3:note:several-repositories": {
+      "h": "d298e8e23c21",
+      "t": "Conductor 已於 2026 年 12 月為所有人開啟這項功能，可在您的 Mac 上工作。T3 Code 能在一項工作中處理多個程式碼庫。"
+    },
+    "rev:t3:note:shared-chat": {
+      "h": "b7b383e374b0",
+      "t": "Conductor 允許 Pro 使用者分享工作區。若要即時共同工作，需要 Team 方案，而且目前僅限受邀使用。在 T3 Code 中，訪客可以提議訊息，由您核准。"
+    },
+    "rev:t3:note:laptop-closed": {
+      "h": "71cfffa3cb6f",
+      "t": "Conductor Cloud 需要付費的 Pro、Team 或 Enterprise 方案。T3 Code 需要另一台持續開機的裝置。"
+    },
+    "rev:t3:note:windows-linux": {
+      "h": "a35cff461e9b",
+      "t": "Conductor 是 Mac 應用程式。T3 Code 可在 Mac、Windows 和 Linux 上執行。"
+    },
+    "rev:t3:note:phone": {
+      "h": "734b7e2be44a",
+      "t": "Conductor 有 iPhone 應用程式。T3 Code 有 iPhone 和 Android 應用程式。"
+    },
+    "rev:t3:note:separate-copies": {
+      "h": "7b75ac71a83c",
+      "t": "在 T3 Code 中，您可以為每個工作階段選擇個別副本，或將它設為預設值。Conductor 會自動為每項工作建立專屬副本。"
+    },
+    "hl:t3[0].text": {
+      "h": "ec8c8ff8e9eb",
+      "t": "我愛 T3 code。運作方式像收件匣歸零一樣，會隱藏執行中的執行緒，直到 Claude 需要輸入或完成為止。"
+    },
+    "hl:t3[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[1].text": {
+      "h": "fcbe264e277e",
+      "t": "我把它裝在筆電上，從手機設定了 t3 connect 隧道，就能隨時隨地在筆電上執行多個代理／執行緒。"
+    },
+    "hl:t3[1].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:t3[2].text": {
+      "h": "a9564cbd662d",
+      "t": "我短暫試過 T3 code，但發現它錯誤太多，而且缺少我在 Claude Code Desktop 中懷念的功能。"
+    },
+    "hl:t3[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:t3[3].text": {
+      "h": "a33bbf0b2190",
+      "t": "我已從 T3Code 遷出，它技術上非常先進且精緻，但整個以執行緒／PR 為基礎的工作流程不太適合我，我一直在跟它搏鬥"
+    },
+    "hl:t3[3].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "rev:t3:perf": {
+      "h": "e8df90b67aa8",
+      "t": "Conductor 重新開啟應用程式與複製專案較快完成。T3 Code 在終端機顯示超大檔案則快得多。"
+    },
+    "rev:t3:perfText.summary": {
+      "h": "e8df90b67aa8",
+      "t": "Conductor 重新開啟應用程式與複製專案較快完成。T3 Code 在終端機顯示超大檔案則快得多。"
+    },
+    "rev:t3:perfText.scope": {
+      "h": "d2a466439f03",
+      "t": "每項作業五輪 · Mac · 2026 年 12 月 27 日"
+    },
+    "rev:t3:perfText.method": {
+      "h": "8eedb6aff191",
+      "t": "我們在一台配備 16 GB 記憶體、執行 macOS 27.0.1 的 M4 Mac 上使用 T3 Code Beta 0.1.17 與 Conductor 0.107.2，兩者輪流先測。我們以每秒 60 格錄下螢幕，每項工作從一次按鍵或點按開始計時，到應用程式視窗最後一次變化為止。檔案工作中，我們輸入一個顯示 22 MB、1,000,000 行檔案的指令，從按下 Return 計時到最後一行與新的提示符號出現。重新開啟工作中，我們結束兩個應用程式，從點按 Dock 圖示計時到最新專案的空白對話畫好。複製工作中，我們從同一台 Mac 上的 Git 伺服器複製一個含 21,501 個檔案的專案，計時到新專案的空白對話畫好。每一輪都會讓每個應用程式多一個專案。在 T3 Code 中，重新開啟與複製以分支名稱出現作為結束。T3 Code 的終端機是底部的寬面板，Conductor 的終端機是側邊較窄的面板。加入專案資料夾與開啟變更清單在兩個應用程式都不到一秒，因此兩者都不計分。"
+    },
+    "rev:t3:perfText.limits": {
+      "h": "81d674f95f3a",
+      "t": "我們只計時 Mac 上的作業，沒有計時 AI 回應。"
+    },
+    "rev:t3:perfText.evidence": {
+      "h": "79dae7b411bf",
+      "t": "我們如何為這兩款應用程式與每一輪計時"
+    },
+    "orig:conductor:perf.summary": {
+      "h": "e8df90b67aa8",
+      "t": "Conductor 重新開啟應用程式與複製專案較快完成。T3 Code 在終端機顯示超大檔案則快得多。"
+    },
+    "orig:conductor:perf.method": {
+      "h": "8eedb6aff191",
+      "t": "我們在一台配備 16 GB 記憶體、執行 macOS 27.0.1 的 M4 Mac 上使用 T3 Code Beta 0.1.17 與 Conductor 0.107.2，兩者輪流先測。我們以每秒 60 格錄下螢幕，每項工作從一次按鍵或點按開始計時，到應用程式視窗最後一次變化為止。檔案工作中，我們輸入一個顯示 22 MB、1,000,000 行檔案的指令，從按下 Return 計時到最後一行與新的提示符號出現。重新開啟工作中，我們結束兩個應用程式，從點按 Dock 圖示計時到最新專案的空白對話畫好。複製工作中，我們從同一台 Mac 上的 Git 伺服器複製一個含 21,501 個檔案的專案，計時到新專案的空白對話畫好。每一輪都會讓每個應用程式多一個專案。在 T3 Code 中，重新開啟與複製以分支名稱出現作為結束。T3 Code 的終端機是底部的寬面板，Conductor 的終端機是側邊較窄的面板。加入專案資料夾與開啟變更清單在兩個應用程式都不到一秒，因此兩者都不計分。"
+    },
+    "orig:conductor:perf.limits": {
+      "h": "81d674f95f3a",
+      "t": "我們只計時 Mac 上的作業，沒有計時 AI 回應。"
+    },
+    "orig:conductor:perf.evidence": {
+      "h": "79dae7b411bf",
+      "t": "我們如何為這兩款應用程式與每一輪計時"
+    },
+    "rev:t3:story:copies.clip.alt": {
+      "h": "d585a4b8417b",
+      "t": "Linux 版 T3 Code 0.1.17 測試版裡有一個虛構的 Fieldnotes 儲存庫，開啟編輯器下方的檢出選擇器會反白 New worktree，然後選擇 Current checkout 即恢復初始草稿且不建立任何工作樹"
+    },
+    "rev:t3:story:several-models.b[1].img[0].alt": {
+      "h": "e404b3d50368",
+      "t": "乾淨的 Fieldnotes Git 儲存庫中的 T3 Code，模型選擇器開啟並顯示 Flint 1.1 Free 和 Muse Ember 1.1 Free 均已選取，兩者都列在空白輸入框中，且 New worktree from main 已自動選取，未傳送任何提示"
+    },
+    "rev:t3:story:several-models.b[1].img[0].detail": {
+      "h": "8ab35adb3477",
+      "t": "多模型選擇器"
+    }
+  }
+}

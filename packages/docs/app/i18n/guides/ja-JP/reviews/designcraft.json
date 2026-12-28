@@ -1,0 +1,516 @@
+{
+  "units": {
+    "rev:designcraft:title": {
+      "h": "b4bad9f40f62",
+      "t": "DesignCraft レビュー: 2027年にInDesignの代わりになりますか？"
+    },
+    "rev:designcraft:edition": {
+      "h": "418c0de89d39",
+      "t": "2026年12月レビュー · プレアルファ版"
+    },
+    "rev:designcraft:intro": {
+      "h": "ec7c8b677616",
+      "t": "雑誌の記事が最終段の幅にぴったり収まっています。別のデザイナーがInDesignでレイアウトを開き直しても、**記事全体がきちんと収まるでしょうか**？"
+    },
+    "rev:designcraft:choice": {
+      "h": "478375e0146a",
+      "t": "Adobe InDesignの無料オープンソース代替アプリ"
+    },
+    "rev:designcraft:reason": {
+      "h": "4b2c2da0caf1",
+      "t": "DesignCraft なら、Adobe のサブスクリプションなしで記事をレイアウトし、スタイルを再利用して、PDF を書き出せます。"
+    },
+    "rev:designcraft:headline": {
+      "h": "b0c5c29e99f0",
+      "t": "DesignCraftの使い心地はInDesignと比べてどうですか？"
+    },
+    "rev:designcraft:body": {
+      "h": "458e4c2b1212",
+      "t": "InDesign をお使いなら、**テキストボックスと段落スタイルはなじみ深いと感じるでしょう**。各カラムに枠を描き、見開き全体で書体を統一するためにスタイルを適用してください。"
+    },
+    "rev:designcraft:result": {
+      "h": "1e8e2ea27b8c",
+      "t": "フレームをリンクすると、後からの編集がそのまま見開きの次のカラムに流れる。"
+    },
+    "rev:designcraft:snag": {
+      "h": "7bf8a991be11",
+      "t": "ページ数が決まっている本では、枠を手動でリンクしてください。DesignCraft が自動で追加するページは削除しにくいことがあります。"
+    },
+    "rev:designcraft:comparison": {
+      "h": "5697d03daef4",
+      "t": "機能"
+    },
+    "rev:designcraft:tradeoff": {
+      "h": "4786679cf323",
+      "t": "**InDesign はチームでのレビューに向いています。** 共有リンクで全員のコメントを集め、複数の章をまたいで1つの索引を作成できます。"
+    },
+    "rev:designcraft:takeaway": {
+      "h": "9f6007559920",
+      "t": "**レイアウトを自分で管理し、PDF を納品するなら DesignCraft を選びましょう。** 文字組みを再利用し、各号をすばやく校正できる定期刊行のニュースレターに特に便利です。\n\n**複数人で制作するなら InDesign を使い続けましょう。** 引き継ぎ後のレイアウト修正を避けられ、チームで同じドキュメントをリンクから確認できます。"
+    },
+    "rev:designcraft:activity": {
+      "h": "5706bcdf48a9",
+      "t": "DesignCraft は11月にアップデートをリリースしました。**Aの後で丸1か月経ってからのリリースは今回だけです**。今後も毎月アップデートが続くかどうかは、まだわかりません。"
+    },
+    "rev:designcraft:desc": {
+      "h": "c748801126dc",
+      "t": "DesignCraft は、ニュースレター、雑誌、本の制作に使える無料の InDesign 代替アプリです。PDF の公開には適していますが、編集可能なレイアウトの共有は難しくなります。"
+    },
+    "rev:designcraft:v.intro": {
+      "h": "ec7c8b677616",
+      "t": "雑誌の記事が最終段の幅にぴったり収まっています。別のデザイナーがInDesignでレイアウトを開き直しても、**記事全体がきちんと収まるでしょうか**？"
+    },
+    "rev:designcraft:v.good[0]": {
+      "h": "7db000aded2b",
+      "t": "**号全体のデザインをまとめて変更できます。** 見出しスタイルを一度変更すると、そのスタイルを使うすべての見出しに反映されます。"
+    },
+    "rev:designcraft:v.good[1]": {
+      "h": "7e91c5f0f858",
+      "t": "**段組みを作り直さずに画像を移動できます。** 文字が画像の周りに回り込み、連結された次のフレームへ流れます。"
+    },
+    "rev:designcraft:v.good[2]": {
+      "h": "86817d50c88d",
+      "t": "**PDF をすばやく書き出せます。** 修正後、本全体を数秒でもう一度校正用に書き出せました。"
+    },
+    "rev:designcraft:v.bad[0]": {
+      "h": "cff3d08c10e3",
+      "t": "**読み込んだテキストが消えることがあります。** フォントが見つからないと見出しが消え、DesignCraft は警告なしに後注を省略しました。"
+    },
+    "rev:designcraft:v.bad[1]": {
+      "h": "84dac5a861e2",
+      "t": "**InDesign への引き継ぎは不安定です。** 16 件中、InDesign でレイアウトが保たれたのは 5 件だけでした。"
+    },
+    "rev:designcraft:v.bad[2]": {
+      "h": "e1a97b05c534",
+      "t": "**青のグラデーションは PDF/X-1a でバンディングが出ることがあります。** あるユーザーが、PDF/X-1a に書き出した青のグラデーションに灰色や茶色の帯が出たと報告しました。"
+    },
+    "rev:designcraft:win.alt": {
+      "h": "628393c9275c",
+      "t": "DesignCraft の雑誌2ページ見開き「Notes on the Grid」。リンクされたテキストカラム、プルクォート、右側の Text Frame 設定が表示されている"
+    },
+    "rev:designcraft:slides[0].alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraftのサンプル雑誌の表紙。「ページ」パネルを開くと見開きの記事に切り替わり、もう一度表紙に戻ります。"
+    },
+    "rev:designcraft:slides[0].clip.alt": {
+      "h": "7107a9ec2b5b",
+      "t": "DesignCraftのサンプル雑誌の表紙。「ページ」パネルを開くと見開きの記事に切り替わり、もう一度表紙に戻ります。"
+    },
+    "rev:designcraft:perf": {
+      "h": "0629665e660a",
+      "t": "**校正を送るときに DesignCraft が最も時間を節約します。** 全書 PDF のエクスポートは InDesign より約 6 倍速いと感じられました。\n\nDesignCraft は長い書籍を開くのも明らかに速く、書籍全体の検索と置換はどちらでも速く感じられました。"
+    },
+    "rev:designcraft:method[0][0]": {
+      "h": "334dc1d7d2fa",
+      "t": "Web 用 DesignCraft 0.22.0 を使用しました。これはここで利用可能なバージョンです。.indd のインポートと PDF/X は別コマンドラインツール 0.23.0 で確認しました。.indd ファイル 4 件すべてがここで開きましたが、各ファイルでテキストが失われました。元のフォントがない場合、1 件のチラシでは 24 か所でテキストが収まらなくなり、元のフォントと画像があっても、28 ページの小冊子では 3 フレームでテキストが切り取られました。"
+    },
+    "rev:designcraft:method[1][0]": {
+      "h": "efc4a616a151",
+      "t": "InDesignは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。"
+    },
+    "rev:designcraft:method[2][0]": {
+      "h": "c77a78296f3b",
+      "t": "20 個の IDML レイアウトのうち、16 個を比較できました。3 個は公平な比較ができず、1 個はテスト前に除外しました。\n\nDesignCraft でテキストを一度変更し、レイアウトを IDML として保存してから、スクリプトで InDesign に再度読み込みました。予定していた編集だけを反映した状態で、書き出した各ページを InDesign で再度開いたコピーと比較しました。\n\n自動比較と 2 つの AI モデルを使いました。意見が分かれた場合は、3 つ目の読み取り結果で判断しました。そのうち 2 回は、最初の 2 つのうちの 1 つと同じモデルを使いました。\n\n5 個のレイアウトが合格し、そのうち 4 個は同じプロジェクトのものでした。リンクされた画像を含む 9 個のレイアウトは、どれも合格しませんでした。ただし、画像が原因とは限りません。\n\n3 個のレイアウトでは色が変わり、カラープロファイルも失われましたが、原因は特定できませんでした。2 個では先頭ページが失われ、別の 2 個では改行位置が変わりました。\n\nほかのレイアウトでは、イタリック体や段落の間隔が失われたり、フレームや画像の位置がずれたりしました。1 個は、2 回とも InDesign がクラッシュしました。"
+    },
+    "rev:designcraft:compat.heading": {
+      "h": "784d5bc876a8",
+      "t": "DesignCraftのデータをInDesignに戻せますか？"
+    },
+    "rev:designcraft:compat.body": {
+      "h": "298c21f2cac9",
+      "t": "**編集可能なコピーは送れますが、InDesign の .indd ファイルは保存できません。** DesignCraft は InDesign が開ける IDML をエクスポートします。\n\nレイアウトが正確に一致する必要がある場合は InDesign で編集を続けてください。色値は同じままでも、戻すと色がずれることがあります。"
+    },
+    "rev:designcraft:compat.evidence": {
+      "h": "c42683ae1a25",
+      "t": "DesignCraftで開けるファイルと保存できるファイル"
+    },
+    "rev:designcraft:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "用意するもの"
+    },
+    "rev:designcraft:compat.table.takeaway": {
+      "h": "e4614c12c0bf",
+      "t": "**IDML レイアウト16件中、InDesign で一致して戻ってきたのは5件のみで**、リンク画像のある9件はいずれも合格しませんでした。"
+    },
+    "rev:designcraft:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:designcraft:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "予想されること"
+    },
+    "rev:designcraft:compat.table.row[0].c[0]": {
+      "h": "531194bf8355",
+      "t": "16件中5件が合格"
+    },
+    "rev:designcraft:compat.table.row[0].c[1]": {
+      "h": "85d422b015cb",
+      "t": "色がずれ、改行が移動し、**2 つのレイアウトで最初のページが失われ**、エクスポートファイル 1 件は開いたときに InDesign をクラッシュさせました。"
+    },
+    "rev:designcraft:compat.table.row[1].c[0]": {
+      "h": "0855ed41239f",
+      "t": "9件中0件が合格"
+    },
+    "rev:designcraft:compat.table.row[1].c[1]": {
+      "h": "38700158ac15",
+      "t": "画像のフォルダを指定すると不足していた画像は復元されましたが、DesignCraft は画像をファイルに埋め込みました。EPS 画像は見つからないままでした。"
+    },
+    "rev:designcraft:story:missing-text.heading": {
+      "h": "3a30a1b7efc0",
+      "t": "絵を移動すると、テキストはどのように折り返されますか？"
+    },
+    "rev:designcraft:story:missing-text.b[0].t[0]": {
+      "h": "4ef76f12a95b",
+      "t": "**絵を移動すると、カラムのレイアウトが再調整されます。** 絵が移動した側では行が短くなり、絵が去った側の空白を埋めます。"
+    },
+    "rev:designcraft:story:missing-text.b[1].t[0]": {
+      "h": "84f6295b13d9",
+      "t": "フレームを連結しておけば、ページ間で段落を切り貼りする必要がありません。上部に1行追加すると、増えたテキストがそのまま次のフレームに流れました。"
+    },
+    "rev:designcraft:story:missing-text.b[2].t[0]": {
+      "h": "dbd69370202f",
+      "t": "ページ数が固定されている場合、記事は最後のフレームの終わりでもスペースが足りなくなることがあり、結末が切り取られてしまいます。"
+    },
+    "rev:designcraft:story:missing-text.clip.alt": {
+      "h": "045617fba3c2",
+      "t": "DesignCraftで作成した「Ripe at last」という雑誌ページ。ポインターで果物の絵をページの左から右へ、また戻すと、テキストの段組みが画像の周りに移動します。"
+    },
+    "rev:designcraft:story:open-indd.heading": {
+      "h": "3b32a0a83f3f",
+      "t": "古いInDesignのレイアウトを再利用できますか？"
+    },
+    "rev:designcraft:story:open-indd.b[0].t[0]": {
+      "h": "deb83454920a",
+      "t": "DesignCraft の別途提供されているインポートツールで試した .indd ファイル 4 件すべてを開けました。**すべてのファイルでテキストが失われました。**"
+    },
+    "rev:designcraft:story:open-indd.b[1].t[0]": {
+      "h": "3674253b0053",
+      "t": "フォントが不足すると広範囲のテキストのはみ出しが発生することがあり、元のフォントと画像がインストール済みでも、フレームがテキストを切り取ってしまうことがあります。下では、フォントがない状態で IDML の小冊子を開くと、目次行すべてがピンクに置き換えられ、78 件のエラーが報告されます。"
+    },
+    "rev:designcraft:story:open-indd.b[3].t[0]": {
+      "h": "9d65bd36ba64",
+      "t": "DesignCraft は警告なしに脚注も削除します。また、.indd 形式で保存し直すことはできません。"
+    },
+    "rev:designcraft:story:styles.heading": {
+      "h": "aba0aba645bb",
+      "t": "ニュースレターの見出しをすべて一度に変更できますか？"
+    },
+    "rev:designcraft:story:styles.b[0].t[0]": {
+      "h": "9d5b1fd76de7",
+      "t": "**出版物全体のスタイルを変更しながら、個別の例外も設定できます。** ニュースレターなら、段落スタイルを編集して、すべてのセクション見出しのデザインを変更できます。"
+    },
+    "rev:designcraft:story:styles.b[1].img[0].alt": {
+      "h": "3cacb94206b7",
+      "t": "DesignCraftの2段組みのフィールドノートレイアウト。ページの横に「段落スタイル」パネルが表示されています。"
+    },
+    "rev:designcraft:story:styles.b[2].t[0]": {
+      "h": "88cc53ab067f",
+      "t": "文字スタイルを使うと、さらに細かく調整できます。段落全体を変えずに、名前や引用を目立たせられます。"
+    },
+    "rev:designcraft:story:styles.b[3].t[0]": {
+      "h": "8ee2b0feb381",
+      "t": "繰り返し使うロゴやページ番号は、親ページに配置しましょう。一度移動すれば、そのレイアウトを使うすべてのページに変更が反映されます。"
+    },
+    "rev:designcraft:story:styles.b[4].t[0]": {
+      "h": "042e18c28564",
+      "t": "見出しスタイルを大きくすると、テキストがフレームから押し出されたり、画像の横のスペースが減ったりすることがあります。"
+    },
+    "rev:designcraft:story:data-merge.heading": {
+      "h": "8c3287592cb2",
+      "t": "DesignCraftで宛名入りの印刷物を作れますか？"
+    },
+    "rev:designcraft:story:data-merge.b[0].t[0]": {
+      "h": "6fdd31700910",
+      "t": "**宛名を差し込んだ手紙や招待状を作るなら、InDesign を使い続けてください。** DesignCraft の Data Merge で住所録を選択できなかったため、個別の印刷物を作成できませんでした。"
+    },
+    "rev:designcraft:story:data-merge.b[1].t[0]": {
+      "h": "699983f561d9",
+      "t": "DesignCraft 専用のデスクトップアプリには CSV インポートが記載されていますが、メールが最後まで完了するかどうかは確認していません。"
+    },
+    "rev:designcraft:story:print-pdf.heading": {
+      "h": "2304fc9fe75e",
+      "t": "DesignCraftで印刷所向けのPDFを作れますか？"
+    },
+    "rev:designcraft:story:print-pdf.b[0].t[0]": {
+      "h": "33eab6c21876",
+      "t": "**はい、ただし PDF/X-1a または PDF/X-4 を自分で選択する必要があります。** Commercial Printing プリセットは、PDF/X 規格を自動では選びません。"
+    },
+    "rev:designcraft:story:print-pdf.b[1].t[0]": {
+      "h": "46d16c132f37",
+      "t": "レイアウトに配置された PDF や RGB カラーがあると、PDF/X-4 チェックに合格しないことがあります。PDF/X-1a は RGB を自動で変換しますが、青のグラデーションに灰色や茶色の帯が出たと報告したユーザーがいます。"
+    },
+    "rev:designcraft:qa[0][0]": {
+      "h": "64a65ac7793f",
+      "t": "ページレイアウトを自動化できますか？"
+    },
+    "rev:designcraft:qa[0][1]": {
+      "h": "5b883445726f",
+      "t": "DesignCraft の MCP サーバーを使うと、AI アシスタントが別個のコマンドラインツールを通じて画像の配置、テキストフレームのレイアウト、スタイルの適用を行えます。コードでこれらのコマンドを確認しました。"
+    },
+    "rev:designcraft:qa[0][2]": {
+      "h": "9554575bfbf8",
+      "t": "MCP サーバーのコード"
+    },
+    "rev:designcraft:qa[1][0]": {
+      "h": "37ae24ec1512",
+      "t": "DesignCraft は本当に無料ですか？"
+    },
+    "rev:designcraft:qa[1][1]": {
+      "h": "21ff264932a4",
+      "t": "**サブスクリプションもライセンスサーバーもありません。**DesignCraft はオープンソースで、利用状況の追跡は報告されていません。"
+    },
+    "rev:designcraft:qa[1][2]": {
+      "h": "a77f23e794ec",
+      "t": "DesignCraft による概要"
+    },
+    "rev:designcraft:qa[2][0]": {
+      "h": "0abc94c1beec",
+      "t": "DesignCraft は有料の印刷物の制作に使えますか？"
+    },
+    "rev:designcraft:qa[2][1]": {
+      "h": "50d02b6d8402",
+      "t": "**DesignCraft は依然として pre-alpha です。** IDML の受け渡し16件中、無傷で戻ってきたのは5件のみで、RGB カラーは PDF/X-4 チェックに合格しないことがあり、PDF/X-1a にはグラデーションのバンディングに関する報告済みのバグがあります。"
+    },
+    "rev:designcraft:qa[2][2]": {
+      "h": "f7b8528380d0",
+      "t": "DesignCraft にまだない機能"
+    },
+    "rev:designcraft:qa[3][0]": {
+      "h": "73dbcaad558e",
+      "t": "InDesign を解約した後でも、古いレイアウトを DesignCraft で開けますか？"
+    },
+    "rev:designcraft:qa[3][1]": {
+      "h": "9059bda8f7ab",
+      "t": "**私たちがインポートした .indd ファイルはすべてテキストを失っており**、DesignCraft は警告なしに脚注を削除します。専用のインポートツールは、InDesign をインストールしなくても .indd を読み込めますが、ここで利用できるバージョンでは .indd インポートは試していません。"
+    },
+    "rev:designcraft:qa[3][2]": {
+      "h": "6e8cc8039d9e",
+      "t": "後注に関する公開レポート"
+    },
+    "rev:designcraft:qa[4][0]": {
+      "h": "94ecafe95f5b",
+      "t": "DesignCraft でフォントの見た目がおかしいのはなぜですか？"
+    },
+    "rev:designcraft:qa[4][1]": {
+      "h": "bb078ffc8e8c",
+      "t": "**元のフォントがない場合、DesignCraft は別のフォントに置き換えます。**元のフォントをインストールして「Type」メニューから「Reload Fonts」を選ぶか、レイアウトと「Document fonts」フォルダを一緒に置いてください。"
+    },
+    "rev:designcraft:qa[4][2]": {
+      "h": "239a2504a9b7",
+      "t": "DesignCraft のフォントに関する説明"
+    },
+    "rev:designcraft:qa[5][0]": {
+      "h": "3dd542d794b6",
+      "t": "DesignCraft は作業を確実に保存できますか？"
+    },
+    "rev:designcraft:qa[5][1]": {
+      "h": "02940ffc857e",
+      "t": "**ここで利用できるアプリでは、未保存の編集が失われます**。また、あるユーザーは、開くことはできたが保存できなかった長いドキュメントを報告しました。"
+    },
+    "rev:designcraft:qa[5][2]": {
+      "h": "039cf9db6f6d",
+      "t": "保存に関する公開レポート"
+    },
+    "rev:designcraft:qa[6][0]": {
+      "h": "60ba024c1323",
+      "t": "DesignCraft で入力可能な PDF フォームを作れますか？"
+    },
+    "rev:designcraft:qa[6][1]": {
+      "h": "6e1cf96c0bfa",
+      "t": "**入力可能なフィールド、チェックボックス、署名には通常の PDF として書き出してください。**PDF/X ファイルはインタラクティブフォームに対応していません。"
+    },
+    "rev:designcraft:qa[6][2]": {
+      "h": "b43547e8d22e",
+      "t": "DesignCraft のフォームでできること"
+    },
+    "rev:designcraft:rep:fb[0].love": {
+      "h": "c5a385924212",
+      "t": "**長いドキュメントを扱いやすく、文字をきれいに仕上げられます。**"
+    },
+    "rev:designcraft:rep:fb[0].miss": {
+      "h": "8bae6f3e7976",
+      "t": "**たまに使うなら手頃な価格で、クラッシュも少なめです。** InDesign のファイルは残っているものの、もう開けないという人もいます。"
+    },
+    "rev:designcraft:rep:fb[0].q[0].text": {
+      "h": "a89db33bc6bc",
+      "t": "InDesign で作ったドキュメントは、すべて失われたも同然です。ファイルは残っていますが、独自仕様のソフトウェアに閉じ込められていて、使いたくても使えません。"
+    },
+    "rev:designcraft:rep:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News、2022年"
+    },
+    "rev:designcraft:rep:fb[1].love": {
+      "h": "bd15b7facfe4",
+      "t": "**シンプルなレイアウトや入力可能な PDF フォームを作る**のに、料金がかかりません。"
+    },
+    "rev:designcraft:rep:fb[1].miss": {
+      "h": "91775cefc540",
+      "t": "**編集がよりスムーズに。** 画像やテキストを追加しているとアプリがフリーズし、フレームを動かしにくかったというユーザーの報告があります。"
+    },
+    "rev:designcraft:rep:fb[1].q[0].text": {
+      "h": "6df9d67b3deb",
+      "t": "いくつかの用途で使っています。主に DesignCraft で入力可能な PDF フォームを作っています。なかなか良さそうです。"
+    },
+    "rev:designcraft:rep:fb[1].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:designcraft:rep:fb[1].q[1].text": {
+      "h": "9f93630ba923",
+      "t": "DesignCraft はポータブルアプリでもあります。問題なく動き、動作もとても良いです。"
+    },
+    "rev:designcraft:rep:fb[1].q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "rev:designcraft:rep:fb[1].q[2].text": {
+      "h": "a69311b34876",
+      "t": "画像やテキストを挿入するとアプリが固まり始め、ボックスの移動は文字どおり不可能です。"
+    },
+    "rev:designcraft:rep:fb[1].q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub、2026年"
+    },
+    "rev:designcraft:note:open-and-save-idml": {
+      "h": "8e38faccae10",
+      "t": "両アプリとも IDML を介してレイアウトをやり取りできますが、DesignCraft はインポート時に警告なしに脚注を削除します。"
+    },
+    "rev:designcraft:note:text-that-flows-from-frame-to-frame": {
+      "h": "f57cbb111a2b",
+      "t": "どちらのアプリも、リンクされたフレーム間でテキストを引き継げます。ページが増えないよう、DesignCraft では手動でリンクしてください。"
+    },
+    "rev:designcraft:note:pdf-x-files-for-printers": {
+      "h": "8e73f9c8eaba",
+      "t": "DesignCraft は PDF/X-4 ファイル内の RGB カラーを知らせることができます。また、あるユーザーは PDF/X-1a の青のグラデーションでバンディングが出たと報告しました。"
+    },
+    "orig:indesign:plans": {
+      "h": "bc85f6774933",
+      "t": "**InDesign の料金は、米国の年額プランで月額 $22.99** です。7日間の無料トライアルがあります。2026年12月確認。"
+    },
+    "orig:indesign:guideLink": {
+      "h": "310f59afe455",
+      "t": "無料の InDesign 代替アプリを比較"
+    },
+    "orig:indesign:win.alt": {
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027。左ページにはSão Paulo Cathedralの写真があり、右ページでは見出しフレームが選択された状態で、その下に2カラムのテキストが配置されています"
+    },
+    "orig:indesign:slides[0].alt": {
+      "h": "6faf8f5d7eb1",
+      "t": "Adobe InDesign 2027。左ページにはSão Paulo Cathedralの写真があり、右ページでは見出しフレームが選択された状態で、その下に2カラムのテキストが配置されています"
+    },
+    "orig:indesign:perf.summary": {
+      "h": "4d4e7318c253",
+      "t": "**校正用のデータを送るとき、DesignCraft が最も時間を節約できます。** 本全体のPDFを約2.5秒で書き出せました。InDesignでは15秒近くかかりました。\n\nDesignCraft は IDML ファイルもより速く開きました。一方、細かな修正では差は小さく、どちらのアプリも本全体の単語置換に約1秒かかりました。"
+    },
+    "orig:indesign:perf.scope": {
+      "h": "0b066cf2a6d9",
+      "t": "112ページの本を使った3つの作業の中央値。各3回実施 · 2026年12月25日"
+    },
+    "orig:indesign:perf.method": {
+      "h": "fc63c01952b8",
+      "t": "2026年12月25日に、同じモデル（M4、10コア、メモリ 16 GB、macOS 26.6.2）の Mac mini を各アプリ専用に1台ずつ用意し、時間を計測しました。使用したのは Adobe InDesign 2027（22.0.1.10）と、空のプロファイルを使った Google Chrome 159 上の DesignCraft 0.22.0 です。各アプリでそれぞれの作業を3回行い、中央値を採用しました。画面の変化が止まるか、ファイルが完成した時点で計測を終了します。各作業には0.1秒の猶予を設け、減点なしとしました。また、少なくとも一方のアプリで1秒以上かかった作業のみを集計しています。対象の本は、画像を内包した 69.8 MB の IDML ファイルです。28ページの小冊子を4回繰り返して作成しました。開く時間は、「File」>「Open」を最初にクリックしてから、最初のページが表示されるまでを計測しています。置換時間は、「Edit」>「Find/Change」を最初にクリックしてから、アプリが52件の置換を報告し、ウィンドウが閉じてページの変化が止まるまでを計測しています。書き出し時間は、「File」>「Export」を最初にクリックしてから、置換後の単語を含む本の PDF が完全に書き出されるまでを計測しています。アプリの起動時間は計測していません。"
+    },
+    "orig:indesign:perf.limits": {
+      "h": "69bd6285f33d",
+      "t": "InDesign では追加のクリックが2回必要で、計測時間に含まれています。置換後の「OK」（約0.24秒）と、「Check Document」ウィンドウ内の「Continue to Export」（約0.9秒）です。これらを除いても InDesign のスコアは38.1で、評価はDのままです。アプリは2台の Mac で動作させました。どちらかのアプリの計測時間を5%速く、または遅くしても、評価は変わりません。すべての PDF を確認しました。112ページあり、置換後のラベル52件、テキスト、フォント、画像をすべて確認しています。画像は圧縮しましたが、サイズは小さくしていません。PDF にタグは付けていません。計測開始前に、どちらのアプリでも28ページのファイルを一度開いていました。"
+    },
+    "orig:indesign:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全試行の記録"
+    },
+    "gr:reviews/designcraft:DesignCraft:Compatibility.s": {
+      "h": "229be0e49e38",
+      "t": "16件のレイアウトで明確な結果が得られました。"
+    },
+    "gr:reviews/designcraft:DesignCraft:Compatibility.st": {
+      "h": "f83d298e6751",
+      "t": "評価対象外"
+    },
+    "rev:designcraft:note:open-indd-files": {
+      "h": "7525bfb6deb9",
+      "t": "DesignCraftはInDesignファイルを開くときに変換し、脚注を通知なく削除します。開いた4つのファイルすべてでテキストが欠落し、3つではフォントも不足していました。"
+    },
+    "rev:designcraft:note:paragraph-and-character-styles": {
+      "h": "177a87bb8e9f",
+      "t": "DesignCraftでスタイルを変更すると、そのスタイルを使っているテキストも更新されます。どちらのアプリも、すべての価格など、パターンに一致するテキストの書式設定に対応しています。"
+    },
+    "rev:designcraft:note:parent-pages": {
+      "h": "b1519ff20cb7",
+      "t": "ページ番号や繰り返し表示するアートワークを親ページに配置すると、その親ページを使うすべてのページを更新できます。"
+    },
+    "rev:designcraft:note:tables": {
+      "h": "15204838629a",
+      "t": "DesignCraft はヘッダー、結合セル、複数ページにまたがる表に対応しています。InDesign にある表のオプションの一部はありません。"
+    },
+    "rev:designcraft:note:warnings-before-you-print-and-packaging": {
+      "h": "5c7571b74a89",
+      "t": "InDesign と DesignCraft では、見つからないフォントや画像、枠に収まらないテキストを確認でき、必要なファイルを1つのフォルダにまとめられます。"
+    },
+    "rev:designcraft:note:spelling-and-hyphenation-in-many-languages": {
+      "h": "9597bfdcee49",
+      "t": "DesignCraft には英語のスペルチェック辞書があります。他の言語では辞書をインストールする必要があり、ハイフネーションに対応する言語は約20言語です。"
+    },
+    "rev:designcraft:note:save-indd-files": {
+      "h": "e6f4e02bf599",
+      "t": "DesignCraft では .indd ファイルを保存できません。レイアウトを InDesign に戻すには、IDML 形式で書き出します。"
+    },
+    "rev:designcraft:note:share-a-link-for-comments": {
+      "h": "8c728da17c1f",
+      "t": "InDesign ではウェブリンクからコメントを集められます。DesignCraft では PDF を送ります。"
+    },
+    "rev:designcraft:note:see-each-ink-before-printing": {
+      "h": "04fca9f73b20",
+      "t": "どちらのアプリでも、特色を含めてインクを1色ずつプレビューできます。"
+    },
+    "rev:designcraft:note:epub-books": {
+      "h": "71465deef666",
+      "t": "両アプリとも EPUB を書き出せます。DesignCraft では、見出しを h1 とマークし、Split Document を有効にして書き出しタグで分割すると、両章が目次に表示されました。DesignCraft では、固定ページはライブテキストではなく画像として書き出されます。"
+    },
+    "rev:designcraft:note:contents-indexes-and-multi-file-books": {
+      "h": "047787fbad0d",
+      "t": "DesignCraft では章をまとめて1冊の本にし、目次を作成できます。本全体を通した1つの索引は作成できません。"
+    },
+    "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
+      "h": "a2c6ce0a77f2",
+      "t": "どちらのアプリもこの機能を「Data Merge」と呼びます。ここではスプレッドシートを選べないため、宛名印刷には InDesign か DesignCraft の別のデスクトップアプリを使います。"
+    },
+    "rev:designcraft:note:indesign-plug-ins-and-scripts": {
+      "h": "2b589968304b",
+      "t": "DesignCraft は独自のスクリプトと AI アシスタントに対応しています。InDesign のプラグインやスクリプトは動作しません。"
+    },
+    "rev:designcraft:slides[1].alt": {
+      "h": "c6adb9d38739",
+      "t": "DesignCraft の Coastal light 雑誌ページで、灯台の写真とカラム全体に配置されたテキストフレームの輪郭が表示され、右側には Paragraph Styles パネルが表示されています。"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].alt": {
+      "h": "368f705d1c5a",
+      "t": "InDesign から書き出した Connected Interaction Kit の小冊子 PDF の 3 ページ目。赤い Tutorial ラベルと右揃えのページ番号を持つ等幅フォントの目次一覧が表示されている"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[0].detail": {
+      "h": "0914b6881cb0",
+      "t": "InDesign PDF"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].alt": {
+      "h": "4dde3803a559",
+      "t": "同じ小冊子の IDML ファイルを DesignCraft で開いた様子。不足フォントのために目次行すべてがピンクに色付けされ、サンセリフ体に置き換わってページ番号が右フレーム端に押し付けられ、ステータスバーには 78 件のエラーが表示されている"
+    },
+    "rev:designcraft:story:open-indd.b[2].img[1].detail": {
+      "h": "d76b6a096814",
+      "t": "IDML インポート"
+    },
+    "rev:designcraft:story:open-indd.b[4].t[0]": {
+      "h": "0e238a86cb4d",
+      "t": "このページのアプリを使う場合は、IDML のコピーも依頼してください。ここで検証したのはその形式です。"
+    },
+    "rev:designcraft:story:print-pdf.clip.alt": {
+      "h": "9306a3a3c589",
+      "t": "DesignCraft ウェブアプリのエクスポートダイアログで Commercial Printing プリセットの PDF/X Standard が最初は None に設定されており、PDF/X-4 を選択すると Preset ラベルが Custom に変わり、キャンセルでダイアログが閉じてエクスポートされません"
+    },
+    "rev:designcraft:story:data-merge.clip.alt": {
+      "h": "ba6a834fcc8f",
+      "t": "DesignCraft ウェブ版で Window、Utilities、Data Merge を開くと No data source と表示され、Select Data Source をクリックしてもファイル選択ダイアログは開かず、Pass csv, rows, or bytes from the control channel というメッセージが表示され、パネルを閉じると招待状レイアウトに戻ります"
+    }
+  }
+}

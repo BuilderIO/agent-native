@@ -27,6 +27,11 @@ const dbState = vi.hoisted(() => ({
   },
 }));
 
+const orgMemberRows = vi.hoisted(() => ({
+  rows: [] as { email: string; role: string; joinedAt: number }[],
+  whereConditions: [] as unknown[],
+}));
+
 const updateSet = vi.hoisted(() => vi.fn());
 const updateWhere = vi.hoisted(() => vi.fn());
 const updateReturning = vi.hoisted(() => vi.fn());
@@ -82,7 +87,11 @@ vi.mock("../db/index.js", () => ({
   getDb: () => ({
     select: (selection?: Record<string, unknown>) => ({
       from: () => ({
-        where: () => ({
+        where: (condition: unknown) => ({
+          orderBy: async () => {
+            orgMemberRows.whereConditions.push(condition);
+            return orgMemberRows.rows;
+          },
           limit: async () =>
             selection && "email" in selection
               ? [{ email: "owner@example.com" }]
@@ -101,6 +110,7 @@ vi.mock("../db/index.js", () => ({
       sendClaimId: "queuedEmailDrafts.sendClaimId",
       sendClaimedAt: "queuedEmailDrafts.sendClaimedAt",
       status: "queuedEmailDrafts.status",
+      updatedAt: "queuedEmailDrafts.updatedAt",
     },
   },
 }));
@@ -112,7 +122,7 @@ updateSet.mockImplementation((values: Record<string, unknown>) => ({
         dbState.draft.sendClaimId = values.sendClaimId as string;
         dbState.draft.sendClaimedAt = values.sendClaimedAt as number;
         dbState.draft.updatedAt = values.updatedAt as number;
-        return [{ sendClaimId: dbState.draft.sendClaimId }];
+        return [{ ...dbState.draft }];
       }
       return [];
     }),
@@ -147,6 +157,21 @@ describe("queued draft send claims", () => {
     expect(dbState.draft.status).toBe("queued");
   });
 
+  it("claims only the version that was approved", async () => {
+    const { claimQueuedDraftForSending } = await import("./queued-drafts.js");
+    updateReturning.mockResolvedValueOnce([]);
+    updateWhere.mockReturnValueOnce({ returning: updateReturning });
+
+    await expect(claimQueuedDraftForSending("qd_1", 100)).resolves.toEqual({
+      claimed: false,
+      reason: "changed",
+    });
+    expect(updateWhere.mock.calls[0]?.flat()).toContainEqual({
+      column: "queuedEmailDrafts.updatedAt",
+      value: 100,
+    });
+  });
+
   it("reports an active claim as already sending", async () => {
     const { claimQueuedDraftForSending } = await import("./queued-drafts.js");
 
@@ -154,6 +179,75 @@ describe("queued draft send claims", () => {
     const second = await claimQueuedDraftForSending("qd_1");
 
     expect(second).toEqual({ claimed: false, reason: "sending" });
+  });
+});
+
+describe("resolveOrgMemberEmail", () => {
+  const member = (email: string) => ({
+    email,
+    role: "member",
+    joinedAt: 1,
+  });
+
+  beforeEach(() => {
+    orgMemberRows.whereConditions = [];
+    orgMemberRows.rows = [
+      member("sam.one@example.com"),
+      member("sam.two@example.com"),
+      member("unrelated.person@example.com"),
+    ];
+  });
+
+  it("lists only candidate matches when a prefix is ambiguous", async () => {
+    const { resolveOrgMemberEmail } = await import("./queued-drafts.js");
+
+    const error = await resolveOrgMemberEmail("org_1", "sam").catch(
+      (e: Error) => e,
+    );
+
+    expect(error).toBeInstanceOf(Error);
+    const message = (error as Error).message;
+    expect(message).toContain("More than one organization member matches");
+    expect(message).toContain("sam.one@example.com");
+    expect(message).toContain("sam.two@example.com");
+    expect(message).not.toContain("unrelated.person@example.com");
+  });
+
+  it("does not disclose member emails when nothing matches", async () => {
+    const { resolveOrgMemberEmail } = await import("./queued-drafts.js");
+
+    const error = await resolveOrgMemberEmail("org_1", "nobody").catch(
+      (e: Error) => e,
+    );
+
+    expect(error).toBeInstanceOf(Error);
+    const message = (error as Error).message;
+    expect(message).toContain("No organization member found");
+    expect(message).not.toContain("sam.one@example.com");
+    expect(message).not.toContain("sam.two@example.com");
+    expect(message).not.toContain("unrelated.person@example.com");
+  });
+
+  it("prefers an exact email over other prefix matches", async () => {
+    orgMemberRows.rows = [
+      member("sam@example.com"),
+      member("sam@example.com.au"),
+    ];
+    const { resolveOrgMemberEmail } = await import("./queued-drafts.js");
+
+    await expect(
+      resolveOrgMemberEmail("org_1", "Sam@Example.com"),
+    ).resolves.toBe("sam@example.com");
+  });
+
+  it("scopes the member lookup to the supplied organization", async () => {
+    const { resolveOrgMemberEmail } = await import("./queued-drafts.js");
+
+    await resolveOrgMemberEmail("org_9", "sam.one@example.com");
+
+    expect(orgMemberRows.whereConditions).toEqual([
+      { column: "orgMembers.orgId", value: "org_9" },
+    ]);
   });
 });
 

@@ -5,13 +5,13 @@ description: "Compartilhamento familiar e consistente, integrado ao framework. C
 
 # Compartilhamento e privacidade
 
-Cada recurso que um usuário cria em um aplicativo nativo do agente — um documento, um painel, um design, uma apresentação, uma gravação de tela, uma transcrição de reunião, um formulário, um link de reserva — é **privado para o criador por padrão**. Outras pessoas só o veem quando o criador o compartilha explicitamente ou altera sua visibilidade para `org` ou `public`.
+Cada recurso que um usuário cria em um aplicativo Agent-Native — um documento, um painel, um design, uma apresentação, uma gravação de tela, uma transcrição de reunião, um formulário, um link de reserva — é **privado para o criador por padrão**. Outras pessoas só o veem quando o criador o compartilha explicitamente ou altera sua visibilidade para `org` ou `public`.
 
 É um único modelo de compartilhamento familiar em todos os lugares: o mesmo botão, a mesma caixa de diálogo, o mesmo modelo de visibilidade em três níveis e as mesmas concessões por usuário e organização, em todos os modelos e sem reinvenção por aplicativo.
 
 ## Por que um modelo {#why}
 
-A maioria das estruturas de aplicativos torna o compartilhamento um projeto por recurso. O resultado: cada superfície semelhante a um documento termina com sua própria caixa de diálogo de compartilhamento, seu próprio esquema de permissões, seus próprios bugs de verificação de acesso. No agente nativo, o compartilhamento é uma **estrutura primitiva**. As colunas de esquema, os auxiliares de verificação de acesso, o popover de compartilhamento e o compartilhamento que pode ser chamado pelo agente actions são fornecidos com o núcleo. Um novo modelo obtém a história completa de compartilhamento adicionando duas colunas e uma linha de registro.
+A maioria das estruturas de aplicativos torna o compartilhamento um projeto por recurso. O resultado: cada superfície semelhante a um documento termina com sua própria caixa de diálogo de compartilhamento, seu próprio esquema de permissões, seus próprios bugs de verificação de acesso. No Agent-Native, o compartilhamento é uma **estrutura primitiva**. As colunas de esquema, os auxiliares de verificação de acesso, o popover de compartilhamento e o compartilhamento que pode ser chamado pelo agente actions são fornecidos com o núcleo. Um novo modelo obtém a história completa de compartilhamento adicionando duas colunas e uma linha de registro.
 
 Isso também significa que o agente nunca precisará aprender um novo modelo de compartilhamento por aplicativo. Diga ao agente "compartilhe isso com Alice como editora" em qualquer modelo e a mesma ação `share-resource` será acionada.
 
@@ -102,7 +102,6 @@ Todo modelo que armazena trabalhos de autoria do usuário usa esse modelo. Concr
 - **Formulários** — definições de formulário
 - **Calendário** — links para eventos e reservas
 - **Analytics** — dashboards, saved analyses, and tokenized session replays
-- **Extensões** — miniaplicativos em sandbox (consulte [Extensions](/docs/extensions#sharing))
 
 Cada um deles usa o mesmo auxiliar de esquema `ownableColumns()`, a mesma ação `share-resource` e o mesmo `<ShareButton>` UI. Mude de um modelo para outro e a caixa de diálogo de compartilhamento parecerá idêntica.
 
@@ -111,7 +110,7 @@ Cada um deles usa o mesmo auxiliar de esquema `ownableColumns()`, a mesma ação
 Algumas áreas estão intencionalmente fora do sistema de compartilhamento:
 
 - **Aplicativos de dados pessoais** como o Mail — com escopo definido pelo usuário por design. Não existe o conceito de "compartilhar minha caixa de entrada".
-- **Aplicativos externos de fonte de verdade** — o controle de acesso reside no sistema upstream, não no aplicativo nativo do agente.
+- **Aplicativos externos de fonte de verdade** — o controle de acesso reside no sistema upstream, não no aplicativo Agent-Native.
 - **URLs públicos anônimos** — slugs de publicação de formulário e slugs de link de reserva que expõem um URL a usuários desconectados são um eixo separado. Eles vivem ao lado do sistema de compartilhamento, e não em cima dele.
 
 ## O compartilhamento UI {#share-ui}
@@ -337,20 +336,20 @@ Depois disso, as consultas de lista/leitura passam por `accessFilter()` e escrev
 
 ```ts
 registerShareableResource({
-  type: "extension",
-  resourceTable: schema.extensions,
-  sharesTable: schema.extensionShares,
+  type: "data_program",
+  resourceTable: schema.dataPrograms,
+  sharesTable: schema.dataProgramShares,
   // ...
   allowPublic: false, // Reject set-resource-visibility → "public"
   requireOrgMemberForUserShares: true, // Reject user grants to non-org emails
 });
 ```
 
-`allowPublic: false` evita que qualquer chamador — agente ou UI — defina a visibilidade do recurso como `public`. `requireOrgMemberForUserShares: true` rejeita concessões de usuários individuais para endereços de e-mail fora da organização do proprietário do recurso. As extensões definem ambos: o HTML de uma extensão é executado dentro de um iframe que chama actions e DB como o _visualizador_, portanto, o acesso público seria um código arbitrário com as credenciais do visualizador.
+Com `allowPublic: false`, nem o agente nem a UI podem definir a visibilidade do recurso como `public`. `requireOrgMemberForUserShares: true` impede a concessão de acesso individual a endereços de e-mail de fora da organização do proprietário do recurso. Os [programas de dados](/docs/data-programs) usam as duas opções. O código é executado com as credenciais de _quem visualiza o programa_. O acesso público permitiria que qualquer pessoa o executasse com a própria identidade.
 
 <Callout id="doc-block-1ehh444" tone="risk">
 
-For resources that execute code or carry elevated trust (like extensions), set `allowPublic: false` and `requireOrgMemberForUserShares: true`. Otherwise a public share becomes arbitrary code running with the _viewer's_ credentials.
+Para recursos que executam código ou exigem confiança elevada, como programas de dados, defina `allowPublic: false` e `requireOrgMemberForUserShares: true`. Caso contrário, o compartilhamento público permite executar código arbitrário com as credenciais de _quem visualiza o recurso_.
 
 </Callout>
 
@@ -364,7 +363,6 @@ O compartilhamento depende do modelo mais amplo de escopo de dados da estrutura:
 
 - [**Segurança — Escopo de dados**](/docs/security#data-scoping) — o modelo de filtro de acesso e propriedade no qual o compartilhamento se baseia
 - [**Autenticação**](/docs/authentication) — sessões, organizações e como a identidade flui para o contexto da solicitação
-- [**Extensões**](/docs/extensions#sharing) — compartilhamento na superfície de miniaplicativos em sandbox
 - [**Criação de modelos**](/docs/creating-templates) — conexão de `ownableColumns` ao esquema de um novo modelo
 
 ## Histórico de chats compartilhados

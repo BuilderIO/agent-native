@@ -5,6 +5,8 @@ import {
   clampToViewport,
   initialBubblePosition,
   snapToCorner,
+  positionAtCorner,
+  type Corner,
   type BubblePosition,
 } from "./camera-positioner";
 
@@ -20,6 +22,7 @@ export interface CameraBubbleProps {
   stream: MediaStream | null;
   size?: CameraBubbleSize;
   onSizeChange?: (size: CameraBubbleSize) => void;
+  onCornerChange: (corner: Corner) => void;
   hidden?: boolean;
 }
 
@@ -27,6 +30,7 @@ export function CameraBubble({
   stream,
   size = "md",
   onSizeChange,
+  onCornerChange,
   hidden,
 }: CameraBubbleProps) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -41,6 +45,10 @@ export function CameraBubble({
           height: window.innerHeight,
         }),
   );
+  useLayoutEffect(() => {
+    onCornerChange(pos.corner);
+  }, [onCornerChange, pos.corner]);
+
   const [dragging, setDragging] = useState(false);
   const dragOffsetRef = useRef({ dx: 0, dy: 0 });
 
@@ -68,7 +76,7 @@ export function CameraBubble({
   useEffect(() => {
     function handleResize() {
       setPos((p) =>
-        snapToCorner(p.left, p.top, sizePx, {
+        positionAtCorner(p.corner, sizePx, {
           width: window.innerWidth,
           height: window.innerHeight,
         }),

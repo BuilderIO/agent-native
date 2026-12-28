@@ -1,0 +1,444 @@
+{
+  "units": {
+    "rev:openslide:title": {
+      "h": "50a9bd47b89c",
+      "t": "Open Slide 評測：2027 年能取代 PowerPoint 嗎？"
+    },
+    "rev:openslide:edition": {
+      "h": "72f2560678de",
+      "t": "2026 年 12 月評測"
+    },
+    "rev:openslide:choice": {
+      "h": "8bec53e1ea3f",
+      "t": "適合製作新簡報的免費 Microsoft PowerPoint 替代方案"
+    },
+    "rev:openslide:reason": {
+      "h": "cd1273e8ffd4",
+      "t": "**從頭開始製作寬螢幕簡報。** 您可以在 Agent-Native 中手動編輯，也可以在終端機中使用 Claude Code 或 Codex 草擬投影片。"
+    },
+    "rev:openslide:headline": {
+      "h": "3296141e3976",
+      "t": "和 PowerPoint 相比如何？"
+    },
+    "rev:openslide:body": {
+      "h": "56988f9393c1",
+      "t": "**您可以像在 PowerPoint 中一樣編輯投影片上的文字，但開始製作簡報的方式不同。**在 Agent-Native 中，您可以手動編輯範例簡報；終端機版則會將瀏覽器與 Claude Code 或 Codex 搭配使用。"
+    },
+    "rev:openslide:result": {
+      "h": "e9b68e959122",
+      "t": "終端機版會在瀏覽器中執行，並將簡報存放在電腦上的資料夾。"
+    },
+    "rev:openslide:snag": {
+      "h": "3785466cffa0",
+      "t": "若要使用附有代理程式面板的版本，請安裝 Node.js，並在工作期間保持終端機視窗開啟。"
+    },
+    "rev:openslide:comparison": {
+      "h": "c3cfb8ca5ffb",
+      "t": "可以取代 PowerPoint 嗎？"
+    },
+    "rev:openslide:tradeoff": {
+      "h": "865c07c10760",
+      "t": "**先用團隊需要編輯的檔案開始。** 開發人員可以使用程式設計代理修改 Open Slide 的原始檔。若同事要帶入現有的 PowerPoint 簡報，就需要能開啟該檔案的應用程式。\n\nOpen Slide 提供轉場效果和簡報者檢視畫面。在終端機版本中，留言是用來指示代理，而不是和同事展開討論。"
+    },
+    "rev:openslide:takeaway": {
+      "h": "4dd18e569217",
+      "t": "**選擇 Agent-Native 版本**，從範本簡報開始，自己動手修改。**選擇終端機版本**，讓 Claude Code 或 Codex 寫出第一稿。\n\n如果你大部分工作都從 PPTX 檔案開始，就保留 PowerPoint。如果你的客戶需要更新圖表中的數字，就在 PowerPoint 中建立。我們匯出的圖表是一張圖片。"
+    },
+    "rev:openslide:feedback": {
+      "h": "dc19383ff66c",
+      "t": "Open Slide 的等級涵蓋功能、相容性和開發情況。功能等級會對有局限或需要 mod 才能完成的任務給予部分分數。用於跳過投影片和列印講義的 mods 在 Agent-Native 版本中可以運作。我們在 Open Slide 2.6.0 的原始碼中沒有找到 PowerPoint 匯入功能。我們在 Agent-Native 版本中嘗試匯入一個 PowerPoint 檔案。我們也在 Agent-Native 版本的一個本地建置中，把一則註解釘到我們自己的範例投影片上。該版本的其他細節來自其原始碼。我們將其他功能與開發者的文件和 Open Slide 的程式碼進行了核對。Claude Code 採用了 Open Slide 2.6.0 配合 CLI 2.0.1 所安裝的投影片撰寫指南。我們將匯出的 PowerPoint 檔案與三張投影片的測試分開檢查。我們沒有使用內建的 agent 面板。就開發情況而言，我們計算的是過去 12 個完整月份中有發佈日期版本的那幾個月；對於較新的應用程式，計算從推出後的第一個完整月份開始。引言來自 Open Slide 的公開議題清單，那是東西壞掉時人們會去的地方，且不影響等級。"
+    },
+    "rev:openslide:desc": {
+      "h": "6b440dc88cfa",
+      "t": "Open Slide 可讓您直接在 Agent-Native 手動製作新的寬螢幕簡報，也可以在終端機透過 Claude Code 和 Codex 製作，不支援匯入現有的 PowerPoint (.pptx) 檔案。"
+    },
+    "rev:openslide:v.intro": {
+      "h": "8f10aa00870d",
+      "t": "您已完成投影片，但同事需要在演講前更新內容。**他們在 PowerPoint 中能編輯多少內容？**"
+    },
+    "rev:openslide:v.good[0]": {
+      "h": "776978049b7c",
+      "t": "**一次交代代理多項修改。** 在終端機版本中，您可以在簡報中想請 Claude Code 或 Codex 修改的各個部分旁釘選備註。"
+    },
+    "rev:openslide:v.good[1]": {
+      "h": "d259c3aa8339",
+      "t": "**您可以在 Agent-Native 中手動製作投影片。** 自行新增投影片、文字方塊和圖形。"
+    },
+    "rev:openslide:v.good[2]": {
+      "h": "95191bf3b1fe",
+      "t": "**觀眾不需要安裝 Open Slide。**您可以匯出獨立網頁或 PDF。請用 Chrome 製作 PDF，Safari 無法製作。"
+    },
+    "rev:openslide:v.bad[0]": {
+      "h": "d4f767ab77d7",
+      "t": "**您需要重新製作舊簡報。**我們在原始碼中沒有找到 PowerPoint 匯入功能，而且 Open Slide 只能製作寬螢幕投影片。"
+    },
+    "rev:openslide:v.bad[1]": {
+      "h": "4dc9fca462b5",
+      "t": "**在終端機版中，您的代理可以新增投影片、文字方塊和圖形。**您也可以手動複製和編輯現有投影片。"
+    },
+    "rev:openslide:v.bad[2]": {
+      "h": "abbb16a7f1f2",
+      "t": "**在 PowerPoint 中，表格可能很難更新。** 我們的表格變成各自獨立的方框，圖表則變成圖片。還有兩位使用者回報動畫遺失。"
+    },
+    "rev:openslide:v.bad[3]": {
+      "h": "749208a8f112",
+      "t": "**與代理合作時，請保持終端機開啟。** 這種設定需要 Node.js。Agent-Native 可讓您在本機編輯，無須使用代理面板。"
+    },
+    "rev:openslide:method[0][0]": {
+      "h": "8abc2355bd0b",
+      "t": "PowerPoint 是自身格式的基準，因此相容性顯示為「原生格式」。整體評分不計入這一項。"
+    },
+    "rev:openslide:method[1][0]": {
+      "h": "89b8ea548bc2",
+      "t": "2026 年 12 月 23 日，我們在 PowerPoint for Mac 16.118 中試用了巨集、變更字型和列印講義。12 月 24 日，我們在其中加入圖片和圖表。Google 與 PowerPoint 的比較資料確認，使用者可以在 SharePoint 或 OneDrive 上共同編輯簡報。我們沒有親自嘗試。"
+    },
+    "rev:openslide:method[2][0]": {
+      "h": "1bb809cb436c",
+      "t": "我們找不到將 PowerPoint 檔案匯入 Open Slide 的方法，因此相容性給了零分，整體評價為 C。反方向，我們在 Chrome 中從 Agent-Native 版的 Open Slide 2.6.0 匯出三張文字投影片，並在 PowerPoint for Mac 16.118 中檢查文字順序與換行。我們沒有測試僅含圖片的匯出。另外，一份包含六張投影片的簡報，來自 Open Slide core 2.6.0 與 CLI 2.0.1，在 PowerPoint for Mac 16.118 中開啟時沒有出現修復提示。我們沒有檢查 Windows、動畫或影片。"
+    },
+    "rev:openslide:method[3][0]": {
+      "h": "d122444353f7",
+      "t": "Homebrew 列出的 PowerPoint for Mac 新版本，涵蓋我們檢查的 12 個月份。"
+    },
+    "rev:openslide:cred[0].text": {
+      "h": "71ad4aae471b",
+      "t": "代理程式面板圖片：Open Slide 的較早版本。"
+    },
+    "rev:openslide:compat.heading": {
+      "h": "af043b30909a",
+      "t": "可以重複使用 PowerPoint 簡報嗎？"
+    },
+    "rev:openslide:compat.body": {
+      "h": "530038ffb7b9",
+      "t": "**若觀眾不需要編輯，請將完成的簡報分享為網頁或 PDF。** 請使用 Chrome 製作 PDF，因為 Safari 無法建立 PDF。"
+    },
+    "rev:openslide:compat.evidence": {
+      "h": "a843832c4bfe",
+      "t": "Open Slide 如何載入簡報"
+    },
+    "rev:openslide:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "您提供的內容"
+    },
+    "rev:openslide:compat.table.takeaway": {
+      "h": "d22e27fa011c",
+      "t": "**現有簡報請繼續使用 PowerPoint。** 如果您把新的 Open Slide 簡報以 PPTX 檔傳送出去，分享前請檢查表格和動畫。"
+    },
+    "rev:openslide:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:openslide:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用須知"
+    },
+    "rev:openslide:compat.table.row[0].c[0]": {
+      "h": "2c7cd0d9c0e1",
+      "t": "找不到匯入工具"
+    },
+    "rev:openslide:compat.table.row[0].c[1]": {
+      "h": "15a768b2b2fd",
+      "t": "**Open Slide 無法匯入 PowerPoint 簡報。** 將簡報拖進去只會下載一份副本，不會新增任何投影片，所以請預先規劃重建現有的投影片。"
+    },
+    "rev:openslide:compat.table.row[1].c[0]": {
+      "h": "530d8345da7d",
+      "t": "表格會拆成多個方塊"
+    },
+    "rev:openslide:compat.table.row[1].c[1]": {
+      "h": "d654d5b27967",
+      "t": "**文字和圖形仍可編輯，但表格和圖表不行。** 我們的六頁簡報在 PowerPoint for Mac 16.118 中開啟時沒有修復警告，演講者備忘稿也在。表格變成分開的方塊和線條，圖表變成圖片，Mac 上沒有的標題字型顯示為一般字型。我們沒有測試動畫。"
+    },
+    "rev:openslide:story:agent.heading": {
+      "h": "30bb2b0d3bce",
+      "t": "有多少設計工作可以交給 AI？"
+    },
+    "rev:openslide:story:agent.body": {
+      "h": "239c182c28a8",
+      "t": "**Claude Code 寫出的六張投影片都能在 Open Slide 中開啟。** 第一稿隱藏了項目符號和清單編號，所以我們調整了一次樣式，把它們帶回來。\n\n六張投影片在 PowerPoint for Mac 中都保留了講者備註。標題看起來不同，是因為 PowerPoint 用其他字型取代了缺失的 Fraunces。\n\n我們在終端機中使用了 Open Slide 的寫作指南。圖片顯示的是較早版本內建的 agent 面板，我們並未測試該版本。"
+    },
+    "rev:openslide:story:agent.img[0].alt": {
+      "h": "92b2ce864315",
+      "t": "Open Slide 的代理程式面板，Claude Code 正在執行讓封面感覺更溫暖的要求"
+    },
+    "rev:openslide:story:agent.credit[0]": {
+      "h": "216317a2a829",
+      "t": "Open Slide 的代理程式如何運作"
+    },
+    "rev:openslide:story:agent.credit[1]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:openslide:story:agent.credit[2]": {
+      "h": "153f2b08e66b",
+      "t": "代理程式如何檢查投影片"
+    },
+    "rev:openslide:story:speaker-notes.heading": {
+      "h": "0a84b1c43d1e",
+      "t": "我能把重點提示留在簡報投影片之外嗎？"
+    },
+    "rev:openslide:story:speaker-notes.b[0].t[0]": {
+      "h": "6c2fef0cdd41",
+      "t": "**發表人檢視可以讓你閱讀演講者備註，而不必把備註放在投影片上。** 之後若要分享這份簡報，請把日期等重要資訊留在投影片上，讓讀者不用你在場也能找到。"
+    },
+    "rev:openslide:story:speaker-notes.b[1].t[0]": {
+      "h": "df7de34b7461",
+      "t": "一位發表人回報，離開全螢幕會讓演講結束。他建議在視窗中開啟發表人模式，以便進行視訊通話。"
+    },
+    "rev:openslide:story:speaker-notes.credit[0]": {
+      "h": "9dcdafe8fa18",
+      "t": "簡報者的回報"
+    },
+    "rev:openslide:story:speaker-notes.clip.alt": {
+      "h": "58423fb03528",
+      "t": "Open Slide 搭配內建的 Product Launch Brief 範例簡報。開啟 Notes 列會顯示第 1 張投影片的講者備註，在末尾加上 Ship Feb 18.，移除這段文字，再關閉 Notes 面板。"
+    },
+    "rev:openslide:story:pin-a-comment.heading": {
+      "h": "d4c27ef368b4",
+      "t": "團隊可以一起審閱簡報嗎？"
+    },
+    "rev:openslide:story:pin-a-comment.body": {
+      "h": "658dd03f8ddf",
+      "t": "**Open Slide 更適合輪流修改，不太適合多人同時編輯。** 您可以在想修改的文字旁釘選留言，但在 Agent-Native 中，留言只會留在您的電腦上。\n\n如果所有人都需要同時編輯簡報，請選擇 Google Slides。在 Open Slide 的終端機版本中，程式設計代理可以一次處理多則釘選留言。"
+    },
+    "rev:openslide:story:pin-a-comment.img[0].alt": {
+      "h": "7547d97f1714",
+      "t": "我們在 Open Slide 的 Coast walk 投影片標題旁釘選了「Add the meeting point」留言"
+    },
+    "rev:openslide:story:pin-a-comment.credit[0]": {
+      "h": "3d804dca5c21",
+      "t": "Carol M. Highsmith Archive，美國國會圖書館"
+    },
+    "rev:openslide:story:share-the-deck.heading": {
+      "h": "ad0d45fdb6ed",
+      "t": "客戶在匯出後能檢視或編輯什麼內容？"
+    },
+    "rev:openslide:story:share-the-deck.b[0].t[0]": {
+      "h": "9590f466e7f8",
+      "t": "**若要讓對方檢視，請傳送網頁或 PDF。**Open Slide 的指南建議使用 Chrome 製作 PDF，因為 Safari 無法製作。"
+    },
+    "rev:openslide:story:share-the-deck.b[1].t[0]": {
+      "h": "ec29c23c4833",
+      "t": "**你的客戶可以在 PowerPoint for Mac 中編輯文字和形狀。** 我們儲存並重新開啟那份六張投影片的簡報後，兩者的變更都還在。"
+    },
+    "rev:openslide:qa[0][0]": {
+      "h": "f3e9b810e3f7",
+      "t": "可以匯出可編輯的 PowerPoint 投影片嗎？"
+    },
+    "rev:openslide:qa[0][1]": {
+      "h": "9b637c5b12e4",
+      "t": "**是的，文字和形狀可以。** 在 PowerPoint for Mac 中，表格被拆成可編輯的方框，圖表則變成圖片。兩位使用者回報匯出時動畫遺失。我們自己沒有檢查動畫。"
+    },
+    "rev:openslide:qa[0][2]": {
+      "h": "b4533821b7d8",
+      "t": "Open Slide 的 PowerPoint 匯出功能"
+    },
+    "rev:openslide:qa[1][0]": {
+      "h": "c91506c3a2e3",
+      "t": "可以在視訊通話中簡報嗎？"
+    },
+    "rev:openslide:qa[1][1]": {
+      "h": "024191ff9c27",
+      "t": "**請先彩排。**一位簡報者表示，離開全螢幕會結束簡報。他們建議在視窗中啟動簡報者模式。"
+    },
+    "rev:openslide:qa[1][2]": {
+      "h": "9dcdafe8fa18",
+      "t": "簡報者的報告"
+    },
+    "rev:openslide:qa[2][0]": {
+      "h": "b49808f54dce",
+      "t": "使用 Open Slide 需要懂寫程式嗎？"
+    },
+    "rev:openslide:qa[2][1]": {
+      "h": "963c5e3909d7",
+      "t": "**不需要。** 在終端機版本中，您的代理程式會根據一般文字提示製作投影片，您也可以直接編輯投影片文字。"
+    },
+    "rev:openslide:qa[2][2]": {
+      "h": "eaeb8de864a7",
+      "t": "如何開始使用 Open Slide"
+    },
+    "rev:openslide:qa[3][0]": {
+      "h": "ab4cb29196f8",
+      "t": "不使用 AI 也能用 Open Slide 嗎？"
+    },
+    "rev:openslide:qa[3][1]": {
+      "h": "792c10bd85b1",
+      "t": "**可以。** 在終端機版本中，您可以複製並編輯現有投影片；Agent-Native 版本則提供手動工具，可新增頁面、文字和圖形。"
+    },
+    "rev:openslide:qa[3][2]": {
+      "h": "866146a28cac",
+      "t": "Open Slide 包含哪些內容"
+    },
+    "rev:openslide:qa[4][0]": {
+      "h": "03e9132208be",
+      "t": "有不用終端機的 Open Slide 應用程式嗎？"
+    },
+    "rev:openslide:qa[4][1]": {
+      "h": "4ff96507b703",
+      "t": "**有。** Agent-Native 版本會在本機開啟，內含範例簡報、手動編輯功能和留言串，且不會顯示代理程式面板。"
+    },
+    "rev:openslide:qa[4][2]": {
+      "h": "02da13d7fd2f",
+      "t": "Agent-Native 版本的運作方式"
+    },
+    "rev:openslide:qa[5][0]": {
+      "h": "10661b8e3939",
+      "t": "可以將 Open Slide 簡報分享成網頁嗎？"
+    },
+    "rev:openslide:qa[5][1]": {
+      "h": "5875fe00612f",
+      "t": "**可以。** 它會建立一個小型網站，您可以放到任何一般網頁主機上，也可以匯出 PDF。匯出 PDF 請使用 Chrome，因為 Safari 無法製作。"
+    },
+    "rev:openslide:qa[5][2]": {
+      "h": "df9e0051ef43",
+      "t": "Open Slide 的匯出功能"
+    },
+    "rev:openslide:rep:fb[0].love": {
+      "h": "bcd3c91d6236",
+      "t": "有位使用者喜歡**匯出投影片的外觀**，但覺得表格不太好編輯。"
+    },
+    "rev:openslide:rep:fb[0].miss": {
+      "h": "f0aaa3e7553f",
+      "t": "使用者希望**匯出 PowerPoint 時能保留表格和動畫**，也希望視訊通話時的控制更穩定。我們引用的回報來自 Open Slide 的公開問題清單，使用者會在功能出問題時到那裡回報。"
+    },
+    "rev:openslide:rep:fb[0].q[0].text": {
+      "h": "00f1420728a2",
+      "t": "您好，感謝您提供這麼棒的投影片框架。"
+    },
+    "rev:openslide:rep:fb[0].q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:openslide:rep:fb[0].q[1].text": {
+      "h": "e21e7cbe98aa",
+      "t": "目前匯出的視覺效果不錯，只是在產生 .pptx 後，表格變得不容易編輯"
+    },
+    "rev:openslide:rep:fb[0].q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "rev:openslide:rep:fb[0].q[2].text": {
+      "h": "831432535b50",
+      "t": "下載 PPTX 後，這些內容全都不見了"
+    },
+    "rev:openslide:rep:fb[0].q[2].source": {
+      "h": "059b5760536b",
+      "t": "GitHub，2026，談轉場和動畫"
+    },
+    "rev:openslide:note:editable-pptx-files": {
+      "h": "6b558a6914f2",
+      "t": "我們在 Open Slide 的程式碼中沒有找到 PowerPoint 匯入功能，不過版本資訊提到可以匯出可編輯的 PowerPoint 檔案。"
+    },
+    "rev:openslide:note:live-editing": {
+      "h": "7333c09c708b",
+      "t": "使用 Open Slide，輪流處理檔案。"
+    },
+    "rev:openslide:note:macro-decks": {
+      "h": "c0cfa9d0553d",
+      "t": "我們在 Open Slide 的程式碼中沒有找到 PowerPoint 匯入功能。"
+    },
+    "rev:openslide:note:slide-layouts": {
+      "h": "bfc290c2f639",
+      "t": "Open Slide 使用主題，而不是含有預留位置的版面配置。"
+    },
+    "rev:openslide:note:presenter-view": {
+      "h": "27b1d2067dca",
+      "t": "Open Slide 的簡報者檢視畫面包含講者備忘稿。"
+    },
+    "rev:openslide:note:pdf-export": {
+      "h": "8e3422bd529c",
+      "t": "Open Slide 無法從 Safari 匯出 PDF。"
+    },
+    "rev:openslide:note:hidden-slides": {
+      "h": "0f577f96ba3b",
+      "t": "Skip slides 模組可為 Open Slide 簡報製作精簡版，適用於 Agent-Native 版本。"
+    },
+    "rev:openslide:note:print-handouts": {
+      "h": "a2f5eb47aaef",
+      "t": "Print handouts 模組會新增一頁，並留出做筆記的空間，適用於 Agent-Native 版本。"
+    },
+    "rev:openslide:note:slide-comments": {
+      "h": "0d6a9cb29dfc",
+      "t": "在終端機版本中，留言是給代理程式的指示。Agent-Native 版本的程式碼顯示，本機留言可以收到回覆。"
+    },
+    "rev:openslide:note:slide-transitions": {
+      "h": "37d9277aacfa",
+      "t": "將 Open Slide 匯出成 PowerPoint 時，轉場效果不會保留。"
+    },
+    "rev:openslide:note:font-replacement": {
+      "h": "174bb0b9effd",
+      "t": "Open Slide 的 Design 面板會變更投影片上的字型，讓整份簡報使用一致的字型。"
+    },
+    "orig:powerpoint:plans": {
+      "h": "5a9830b3be3d",
+      "t": "Microsoft 365 Personal 包含桌面版 PowerPoint，月費 $9.99，年費 $99.99。**PowerPoint 網頁版免費。**查詢時間：2026 年 12 月。"
+    },
+    "orig:powerpoint:guideLink": {
+      "h": "e8e7e11f0674",
+      "t": "比較 PowerPoint 替代方案"
+    },
+    "orig:powerpoint:win.alt": {
+      "h": "b7723ea2a5a1",
+      "t": "在 Mac 版 PowerPoint 中開啟的 NASA 星系投影片，上方有功能區，左側有縮圖"
+    },
+    "orig:powerpoint:slides[0].alt": {
+      "h": "5e31bd86f758",
+      "t": "NASA 演講中的星系投影片，顯示於 Mac 版 PowerPoint；上方有功能區，左側有縮圖，下方有備忘稿。"
+    },
+    "orig:powerpoint:slides[1].alt": {
+      "h": "f3082d8f3f45",
+      "t": "在 Mac 版 PowerPoint 中開啟的 NASA 演講封面。"
+    },
+    "orig:powerpoint:slides[2].alt": {
+      "h": "38fa750a84e7",
+      "t": "在 Mac 版 PowerPoint 中選取星系投影片的標題，功能區顯示其字型。"
+    },
+    "orig:powerpoint:slides[3].alt": {
+      "h": "236c9d34aea2",
+      "t": "在 Mac 版 PowerPoint 中以網格檢視 NASA 簡報的全部 31 張投影片。"
+    },
+    "orig:powerpoint:slides[4].alt": {
+      "h": "9a03c3f63006",
+      "t": "Mac 版 PowerPoint 的 Transitions 索引標籤，星系投影片選用了 Fade。"
+    },
+    "orig:powerpoint:ch[0].fit": {
+      "h": "32201c4810e2",
+      "t": "適合需要能開啟 PowerPoint 檔案的完整免費辦公套件"
+    },
+    "orig:powerpoint:ch[1].fit": {
+      "h": "42f8dbcb7451",
+      "t": "適合在 Mac、iPhone 或 iPad 上製作精緻簡報"
+    },
+    "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
+      "h": "686c96351453",
+      "t": "我們只計時在 PowerPoint 與 Open Slide 之間切換投影片的時間，速度太快而無法評級。PowerPoint 的速度評級請參閱我們的 [PowerPoint 比較](/apps/alternatives/powerpoint/#performance)。"
+    },
+    "gr:reviews/openslide:Microsoft PowerPoint:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "未評分"
+    },
+    "rev:openslide:note:pictures-and-charts": {
+      "h": "01968992bd0f",
+      "t": "在 Mac 版 PowerPoint 中，我們加入了一張圖片和一個數字變更時會更新的圖表。Open Slide 的終端機版本可以加入圖片，但 Agent-Native 版本已關閉圖片插入功能。圖表需要撰寫程式碼。"
+    },
+    "rev:openslide:note:themes": {
+      "h": "3adbf43a992f",
+      "t": "PowerPoint 的佈景主題和投影片母片可設定色彩、字型和版面配置。在 Open Slide 的終端機版本中，代理程式可以將指定佈景主題的字型和色彩套用到整份簡報。"
+    },
+    "rev:openslide:note:shapes": {
+      "h": "3d23ccaa31f6",
+      "t": "PowerPoint 可讓您在圖案內輸入文字，並控制圖案的對齊方式和順序。Open Slide 可對齊並堆疊矩形、圓角矩形、橢圓形和線條。我們無法確認是否能在圖案內輸入文字。"
+    },
+    "rev:openslide:note:tables": {
+      "h": "612bb79aef77",
+      "t": "PowerPoint 可插入可編輯的表格。Open Slide 沒有新增表格的按鈕，但您或程式設計代理程式可以在投影片程式碼中撰寫表格。"
+    },
+    "rev:openslide:story:share-the-deck.b[3].t[0]": {
+      "h": "fa2dc0047e21",
+      "t": "**表格變成了各自獨立的方框。** 你可以逐一編輯每個方框。圖表是一張圖片，所以你無法在 PowerPoint 中更改其數字。"
+    },
+    "rev:openslide:story:share-the-deck.b[2].img[0].alt": {
+      "h": "1b6b90bba488",
+      "t": "Open Slide 匯出的簡報，在 PowerPoint 中開啟，並選取其 SCIENCE 文字方塊以進行編輯"
+    }
+  }
+}

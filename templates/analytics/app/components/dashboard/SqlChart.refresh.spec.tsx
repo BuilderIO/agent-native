@@ -1,5 +1,6 @@
 // @vitest-environment happy-dom
 
+import { SqlQueryRefusalError } from "@shared/sql-query-contract";
 import { act, type ReactNode } from "react";
 import { createRoot, type Root } from "react-dom/client";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -142,6 +143,38 @@ describe("SqlChart refresh feedback", () => {
     container.querySelector("[data-dashboard-report-updating]");
   const loadingSkeleton = () =>
     container.querySelector('[data-dashboard-report-loading="true"]');
+
+  it("shows localized guidance for invalid panel SQL", async () => {
+    mocks.query.data = { rows: [] };
+    mocks.query.error = Object.assign(
+      new Error("Action query-dashboard-panel failed: Internal server error"),
+      { errorCode: "invalid_panel_sql" },
+    );
+
+    await act(async () => {
+      root.render(<SqlChart panel={metricPanel} />);
+    });
+
+    expect(container.querySelector('[role="alert"] p')?.textContent).toBe(
+      "common.invalidPanelSql",
+    );
+  });
+
+  it("shows why a panel's SQL was rejected", async () => {
+    mocks.query.data = { rows: [] };
+    mocks.query.error = new SqlQueryRefusalError({
+      error: "panel_sql_rejected",
+      message: "Add a start date on event_date.",
+    });
+
+    await act(async () => {
+      root.render(<SqlChart panel={metricPanel} />);
+    });
+
+    expect(container.querySelector('[role="alert"] p')?.textContent).toBe(
+      "Add a start date on event_date.",
+    );
+  });
 
   it("keeps the last rows visible with a compact notice while the same query refreshes", async () => {
     await act(async () => {

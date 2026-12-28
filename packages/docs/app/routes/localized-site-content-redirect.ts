@@ -6,6 +6,7 @@ export function redirectLocalizedSiteContent(
   request: Request,
   locale: unknown,
   pathname: string,
+  status: 301 | 302 = 301,
 ) {
   if (!docsLocaleFromSegment(locale)) throw new Response(null, { status: 404 });
   if (!pathname.startsWith("/") || pathname.startsWith("//")) {
@@ -13,5 +14,5 @@ export function redirectLocalizedSiteContent(
       "Localized site content redirects require a root-relative path",
     );
   }
-  return redirect(`${pathname}${new URL(request.url).search}`, 301);
+  return redirect(`${pathname}${new URL(request.url).search}`, status);
 }

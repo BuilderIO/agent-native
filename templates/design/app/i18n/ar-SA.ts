@@ -1127,6 +1127,8 @@ export default {
     outsideSelection_other: "غيّر الوكيل {{count}} ملف خارج تحديدك",
   },
   designEditor: {
+    outOfDate: "قديم",
+    reload: "إعادة التحميل",
     standaloneHtmlDescription:
       "ملف HTML واحد؛ قد تتطلب الموارد الخارجية اتصالاً بالإنترنت.",
     livePreview: {
@@ -1748,6 +1750,7 @@ export default {
       copyOf: "نسخة من {{route}}",
       made: "تاريخ الإنشاء",
       differs: "الاختلافات عن النسخة المباشرة",
+      leftOut: "مستبعد: لا يوجد موقع مصدر",
       frames_zero: "{{count}} إطار",
       frames_one: "{{count}} إطار",
       frames_two: "{{count}} إطاران",
@@ -2304,6 +2307,15 @@ export default {
       "agent-structural-edit": "يلزم الوكيل لتحريك البنية",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "تعذرت إعادة التحميل: لقد حذفت عناصر في هذه الشاشة، لذا تبقى تعديلاتك كما هي.",
+      reloadBlockedByLocalDuplicate:
+        "تعذرت إعادة التحميل: لقد كررت عناصر أو أضفتها في هذه الشاشة، لذا تبقى تعديلاتك كما هي.",
+      reloadBlockedByPageConflict:
+        "تعذرت إعادة التحميل: لقد عدّلت أنت والتغيير الأحدث محتوى على مستوى الصفحة، مثل الأنماط، لذا تبقى تعديلاتك كما هي.",
+      reloadNeedsManualMerge:
+        "تعذّر إعادة التحميل: التغيير الأحدث يضيف عناصر أو يحذفها، لذا تبقى تعديلاتك كما هي.",
+      reloadReplacedAgentChanges: "استبدل تعديلك تغيير الوكيل في: {{elements}}",
       codingHandoffError: "تعذر إنشاء تسليم الترميز",
       unknownCollaborator: "متعاون",
       supersededVisualEditSuggestion:
@@ -2499,6 +2511,7 @@ export default {
     screens: "الإطارات",
     pages: "الصفحات",
     components: "المكوّنات",
+    noComponents: "لا توجد مكوّنات",
     resizeScreens: "تغيير حجم قسم الصفحات",
     thumbnail: "الصورة المصغرة",
     addScreen: "إضافة صفحة",
@@ -3471,6 +3484,8 @@ export default {
     banner: {
       starting: "جارٍ تشغيل تطبيقك…",
       buildFailed: "تعذّر إنشاء تطبيقك",
+      buildTimedOut:
+        "لم يصل ردّ من التطبيق. قد تُطبَّق التغييرات لاحقًا؛ تحقّق من الإطار المباشر قبل البناء مرة أخرى",
       retry: "إعادة المحاولة",
     },
     setup: {

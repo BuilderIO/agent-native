@@ -1,6 +1,6 @@
 # dbdiagram.io · Community feedback
 
-Developers liked sketching a schema in DBML and sharing it as documentation. Support threads dominated this sample. A recurring frustration was having to rearrange tables after losing a saved layout.
+Developers liked sketching schemas in DBML and revising them in team meetings. Several people in the support forum had to rearrange tables after losing a saved layout.
 
 [How we selected reports](README.md#community-feedback)
 
@@ -16,6 +16,7 @@ Developers liked sketching a schema in DBML and sharing it as documentation. Sup
 | 2026-06-01 | [dbdiagram Community](https://community.dbdiagram.io/t/diagram-isnt-displaying-even-though-the-code-seems-fine/5775/1)           | Negative   | Could not restore a diagram after DBML changes even in another browser.          |
 | 2026-04-15 | [dbdiagram Community](https://community.dbdiagram.io/t/support-for-relationship-labels-in-dbml-dbdiagram/5672/1)                 | Mixed      | Enjoys the switch from Mermaid but misses labels on relationships.               |
 | 2025-04-29 | [Hacker News](https://news.ycombinator.com/item?id=43827863)                                                                     | Positive   | Enjoyed learning DBML in the editor.                                             |
+| 2025-04-27 | [Hacker News](https://news.ycombinator.com/item?id=43812690)                                                                     | Positive   | Sketched schemas with teammates and revised them during design meetings.         |
 | 2024-08-28 | [Hacker News](https://news.ycombinator.com/item?id=41375530)                                                                     | Positive   | Uses it to document every schema.                                                |
 | 2024-04-23 | [dbdiagram Community](https://community.dbdiagram.io/t/how-to-keep-my-table-position-when-import-another-computer/3152/1)        | Negative   | Lost manually chosen table positions when transferring an ERD between computers. |
 | 2023-12-05 | [Hacker News](https://news.ycombinator.com/item?id=38528314)                                                                     | Negative   | Reports sluggishness and unexpected diagram rearrangement on a project.          |
@@ -23,6 +24,8 @@ Developers liked sketching a schema in DBML and sharing it as documentation. Sup
 | 2023-08-02 | [dbdiagram Community](https://community.dbdiagram.io/t/allow-custom-attributes/2370/1)                                           | Negative   | Adding a pattern attribute broke a schema used to map a Xano database.           |
 | 2022-11-28 | [dbdiagram Community](https://community.dbdiagram.io/t/does-dbdiagram-offer-a-student-license/1834/1)                            | Positive   | Enjoys using the editor for student ER diagrams.                                 |
 | 2022-05-04 | [Hacker News](https://news.ycombinator.com/item?id=31257874)                                                                     | Negative   | Switched to another tool after problems with a SQL dump.                         |
+| 2022-05-04 | [Hacker News](https://news.ycombinator.com/item?id=31257515)                                                                     | Positive   | Used a Prisma generator successfully on three projects.                          |
 | 2019-09-04 | [Hacker News](https://news.ycombinator.com/item?id=20880851)                                                                     | Positive   | Likes the connected database view.                                               |
 | 2019-08-20 | [dbdiagram Community](https://community.dbdiagram.io/t/auto-arrange-automatically/260/1)                                         | Negative   | Saw tables rearrange at every login.                                             |
 | 2019-04-07 | [Hacker News](https://news.ycombinator.com/item?id=19596570)                                                                     | Positive   | Prefers it for rough schema sketches.                                            |
+| 2018-09-26 | [Hacker News](https://news.ycombinator.com/item?id=18073340)                                                                     | Negative   | Reported a display problem in Safari.                                            |

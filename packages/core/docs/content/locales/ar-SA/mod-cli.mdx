@@ -1,65 +1,40 @@
 ---
-title: "واجهة سطر الأوامر للMods ومهارات الوكيل"
-description: "تمنحك واجهة سطر الأوامر للMods نسخة محلية من تطبيق مفتوح المصدر. أضف ميزة على فرع Git من الطرفية أو باستخدام وكيل برمجة."
+title: "البدء السريع مع CLI"
+description: "أضف Mod إلى تطبيق مفتوح المصدر من الطرفية بأمر واحد."
 ---
 
-# واجهة سطر الأوامر للMods ومهارات الوكيل
+# البدء السريع مع CLI {#mod-cli}
 
-## إعداد مهارات الوكيل {#skills}
+أضف Mod إلى تطبيق مفتوح المصدر من الطرفية. تستخدم وكيل برمجة؟ تشغّل [Skills](/docs/skills/) هذا عنك.
 
-شغّل هذا الأمر مرة واحدة في المشروع واختر وكيل البرمجة.
+تحتاج إلى [Node.js](https://nodejs.org/) 22.18 أو أحدث و[Git](https://git-scm.com/) مضبوطاً باسمك وبريدك.
 
-```bash
-npx skills add BuilderIO/agent-native@an-mod
-```
-
-أدخل أحد الأمرين في المحادثة. ينزّل الوكيل الإصدار المحدد ويطبّق التعديل على فرع Git مستقل ثم يشغّل التطبيق. شغّل فقط التعليمات البرمجية التي تثق بها.
-
-```text
-/an-mod t3-code simple-sidebar
-/an-mod opencode opencode-diff-bookmarks
-```
-
-## إعداد واجهة سطر الأوامر {#setup}
-
-Node.js ≥ 22.18 · Git · T3 Code (Node.js 26.14.0, pnpm 12.26.0) · OpenCode (Bun 1.4.4)
+## أضف Mod وافتح التطبيق {#paste-table}
 
 ```bash
-npx an-mod@latest t3-code simple-sidebar
+npx an-mod@latest excalidraw excalidraw-paste-table
 ```
 
-استخدم `--plan` لمعاينة التغييرات و`--dir <parent>` لاختيار المجلد الأب و`--foreground` للانتظار حتى إغلاق التطبيق.
+اضغط **Enter** لتثبيت نسخة جديدة. يفتح متصفحك Excalidraw مع Mod. لتتمكن من إيقافه بـ **Ctrl+C**، أضف `--foreground`.
 
-## تجربة Paste table {#paste-table}
+![جدول ملصق على لوحة Excalidraw عن رحلة على ساحل أوريغون.](/store-preview/mods/excalidraw-paste-table-result.webp)
 
-Excalidraw · Node.js 22.18+ (22.x) · Yarn Classic 1.22.22
-
-راجع [مصدر Excalidraw](https://github.com/excalidraw/excalidraw) قبل تشغيل نصوصه البرمجية.
+## ابحث عن Mod آخر {#find}
 
 ```bash
-npx an-mod install excalidraw
-npx an-mod find "paste table"
-npx an-mod add excalidraw-paste-table --plan
+npx an-mod@latest find "dark mode"
 ```
 
-تحقق من الهدف والملفات والأساس في الخطة. عندما تطابق ما تريد طبق التصحيح وشغل النتيجة.
+## أزِله {#remove}
 
 ```bash
-npx an-mod add excalidraw-paste-table
-npx an-mod open excalidraw
+npx an-mod@latest remove excalidraw-paste-table --repo excalidraw
 ```
 
-انسخ صفي خلايا والصقهما على لوحة الرسم واختر **Table**. حرر خلية للتحقق من عمل الجدول. للتراجع عن آخر تغيير شغل `npx an-mod rollback --repo excalidraw`.
+للمزيد، راجع [إدارة التطبيقات وMods](/docs/mod-cli-manage/) أو [مرجع CLI](/docs/mod-cli-reference/).
 
-## مهارات أخرى
+## عند حدوث مشكلة {#if-something-goes-wrong}
 
-```bash
-npx an-mod skills install
-```
-
-| جرّب في المحادثة                                                   | ما يفعله الوكيل                                                          |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------ |
-| [`/an-install excalidraw`](/docs/mod-cli-install/)                 | يُعدّ نسخة قابلة للتعديل من Excalidraw ويعرض مسارها.                     |
-| [`/an-mod-search paste table`](/docs/mod-cli-stack/)               | يبحث عن Paste table ويتحقق من توفر رقعة للشيفرة المصدرية.                |
-| [`/an-mod-add excalidraw-paste-table`](/docs/mod-cli-stack/#stack) | يطبّق الرقعة على فرع منفصل ويعرض الفروق.                                 |
-| [`/an-mod-publish my-mod`](/docs/mod-cli-publish/)                 | يحزم التغييرات باسم `my-mod` ويعرض الوجهة. يتطلب الدفع إذنًا صريحًا منك. |
+- `an-mod requires Node.js 22.18.0 or newer.` حدّث Node.js ثم شغّل الأمر من جديد.
+- تحتاج بعض التطبيقات إلى أدوات إضافية. يحتاج Ghostty إلى Xcode وZig، ويحتاج PhotoCraft إلى Rust.
+- على Windows، يحتاج Excalidraw أيضاً إلى Node.js 22 وYarn 1.22.22.

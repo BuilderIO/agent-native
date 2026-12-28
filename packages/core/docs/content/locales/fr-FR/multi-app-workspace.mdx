@@ -1,6 +1,6 @@
 ---
 title: "Espaces de travail multi-applications"
-description: "Hébergez de nombreuses applications natives d'agent dans un seul monorepo avec authentification partagée, RBAC, instructions, skills, composants et informations d'identification."
+description: "Hébergez de nombreuses applications Agent-Native dans un seul monorepo avec authentification partagée, RBAC, instructions, skills, composants et informations d'identification."
 ---
 
 # Espaces de travail multi-applications
@@ -15,7 +15,7 @@ Lorsque le vibe-coding d'un outil interne prend un après-midi, vous ne vous arr
 
 À ce stade, chaque application possède son propre `AGENTS.md`, son propre plugin d'authentification, son propre composant de mise en page copié-collé, son propre jeton Slack codé en dur, sa propre idée de ce qu'est une « organisation ». Un changement de règle de conformité signifie dix PR. La rotation d’une clé API signifie dix redéploiements. Une actualisation de la marque signifie que dix en-têtes différents ne sont pas synchronisés. Ce qui a facilité leur construction rend désormais leur gestion difficile.
 
-Le modèle **espace de travail multi-applications** est la façon dont l'agent natif résout ce problème. Vous hébergez toutes vos applications dans un seul monorepo aux côtés d'un package `packages/shared` privé. Le framework possède les valeurs par défaut communes ; `packages/shared` concerne uniquement le code, les instructions, le skills, les composants ou les remplacements de plugins véritablement personnalisés pour votre espace de travail. Chaque application se réduit à une poignée d'écrans et de actions qui la rendent unique.
+Le modèle **espace de travail multi-applications** est la façon dont Agent-Native résout ce problème. Vous hébergez toutes vos applications dans un seul monorepo aux côtés d'un package `packages/shared` privé. Le framework possède les valeurs par défaut communes ; `packages/shared` concerne uniquement le code, les instructions, le skills, les composants ou les remplacements de plugins véritablement personnalisés pour votre espace de travail. Chaque application se réduit à une poignée d'écrans et de actions qui la rendent unique.
 
 ## Ce qui est partagé {#what-gets-shared}
 
@@ -39,7 +39,7 @@ Cette même limite s'applique lorsque votre application souhaite utiliser une au
 
 ## Démarrer {#getting-started}
 
-L'espace de travail est la forme par défaut d'un projet natif d'agent. Échafaudez-en un avec :
+L'espace de travail est la forme par défaut d'un projet Agent-Native. Échafaudez-en un avec :
 
 ```bash
 npx --yes @agent-native/core@latest create my-company-platform
@@ -138,7 +138,7 @@ C'est tout. La nouvelle application contient les mêmes instructions de connexio
 
 ## Ce que vous remplacez où {#layering}
 
-Les applications natives d'agent au sein d'un espace de travail résolvent les comportements transversaux à trois endroits, dans cet ordre :
+Les applications Agent-Native au sein d'un espace de travail résolvent les comportements transversaux à trois endroits, dans cet ordre :
 
 1. **Application locale** — fichiers dans `apps/<name>/` (priorité la plus élevée)
 2. **Espace de travail partagé** : fichiers dans `packages/shared/` (la couche intermédiaire partagée)
@@ -226,7 +226,7 @@ Les ressources de répartition sont limitées à **Toutes les applications** (ch
 
 ## Authentification et RBAC {#auth-and-rbac}
 
-Chaque application native d'agent est déjà livrée avec [Better Auth](/docs/authentication) ainsi que le système d'organisation intégré au framework. Dans un espace de travail, vous obtenez cela gratuitement dans chaque application, soutenue par la même base de données. Pour le modèle multi-tenant complet (organisations, rôles, isolation des données), voir [Multi-Tenancy](/docs/multi-tenancy).
+Chaque application Agent-Native est déjà livrée avec [Better Auth](/docs/authentication) ainsi que le système d'organisation intégré au framework. Dans un espace de travail, vous obtenez cela gratuitement dans chaque application, soutenue par la même base de données. Pour le modèle multi-tenant complet (organisations, rôles, isolation des données), voir [Multi-Tenancy](/docs/multi-tenancy).
 
 Pour les règles spécifiques à l'entreprise (domaines de liste verte, application de SSO, vérifications de rôles supplémentaires), exportez un `authPlugin` à partir de `packages/shared/src/server/index.ts`. Chaque application de l'espace de travail applique désormais ces règles.
 

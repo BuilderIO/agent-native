@@ -1,0 +1,2266 @@
+diff --git a/build/lib/i18n.resources.json b/build/lib/i18n.resources.json
+index 8238d841..bbd812d0 100644
+--- a/build/lib/i18n.resources.json
++++ b/build/lib/i18n.resources.json
+@@ -82,6 +82,10 @@
+ 			"name": "vs/workbench/contrib/namedLayouts",
+ 			"project": "vscode-workbench"
+ 		},
++		{
++			"name": "vs/workbench/contrib/editorCanvas",
++			"project": "vscode-workbench"
++		},
+ 		{
+ 			"name": "vs/workbench/contrib/emmet",
+ 			"project": "vscode-workbench"
+diff --git a/src/vs/base/browser/dom.ts b/src/vs/base/browser/dom.ts
+index b046e044..df0131e2 100644
+--- a/src/vs/base/browser/dom.ts
++++ b/src/vs/base/browser/dom.ts
+@@ -867,6 +867,27 @@ export function getDomNodePagePosition(domNode: HTMLElement): IDomNodePagePositi
+ 	};
+ }
+ 
++const transformedFrames = new WeakMap<HTMLElement, () => { readonly left: number; readonly top: number; readonly scale: number }>();
++
++/**
++ * Declares that an element moves and scales what is inside it. Children with a
++ * `fixed` position are then placed relative to this element, not the page.
++ */
++export function setTransformedFrame(element: HTMLElement, frame: () => { readonly left: number; readonly top: number; readonly scale: number }): void {
++	transformedFrames.set(element, frame);
++}
++
++/** Where the frame a `fixed` child of this node is placed in starts on the page, and its scale. */
++export function getFixedPositionFrame(domNode: HTMLElement): { readonly left: number; readonly top: number; readonly scale: number } {
++	for (let element: HTMLElement | null = domNode; element; element = element.parentElement) {
++		const frame = transformedFrames.get(element);
++		if (frame) {
++			return frame();
++		}
++	}
++	return { left: 0, top: 0, scale: 1 };
++}
++
+ /**
+  * Returns the effective zoom on a given element before window zoom level is applied
+  */
+diff --git a/src/vs/base/browser/ui/grid/grid.ts b/src/vs/base/browser/ui/grid/grid.ts
+index 2a04fe83..da11643f 100644
+--- a/src/vs/base/browser/ui/grid/grid.ts
++++ b/src/vs/base/browser/ui/grid/grid.ts
+@@ -174,6 +174,29 @@ function indexInParent(element: HTMLElement): number {
+ 	return index;
+ }
+ 
++const lentViews = new WeakMap<HTMLElement, { readonly home: HTMLElement; readonly host: HTMLElement }>();
++
++/**
++ * Remembers where a view's element belongs in the grid while it is shown in
++ * another host, so that views can still be added, moved and removed.
++ */
++export function lendGridView(element: HTMLElement, host: HTMLElement): void {
++	const home = element.parentElement;
++	if (home && home !== host) {
++		lentViews.set(element, { home, host });
++	}
++	host.appendChild(element);
++}
++
++/** Puts a view's element back in the grid, unless the grid already took it back. */
++export function returnGridView(element: HTMLElement): void {
++	const lent = lentViews.get(element);
++	if (lent && element.parentElement === lent.host) {
++		lent.home.appendChild(element);
++	}
++	lentViews.delete(element);
++}
++
+ /**
+  * Find the grid location of a specific DOM element by traversing the parent
+  * chain and finding each child index on the way.
+@@ -181,7 +204,8 @@ function indexInParent(element: HTMLElement): number {
+  * This will break as soon as DOM structures of the Splitview or Gridview change.
+  */
+ function getGridLocation(element: HTMLElement): GridLocation {
+-	const parentElement = element.parentElement;
++	const lent = lentViews.get(element);
++	const parentElement = lent && element.parentElement === lent.host ? lent.home : element.parentElement;
+ 
+ 	if (!parentElement) {
+ 		throw new Error('Invalid grid element');
+diff --git a/src/vs/editor/browser/viewParts/contentWidgets/contentWidgets.ts b/src/vs/editor/browser/viewParts/contentWidgets/contentWidgets.ts
+index 95773f20..e558c875 100644
+--- a/src/vs/editor/browser/viewParts/contentWidgets/contentWidgets.ts
++++ b/src/vs/editor/browser/viewParts/contentWidgets/contentWidgets.ts
+@@ -373,8 +373,12 @@ class Widget {
+ 	}
+ 
+ 	private _layoutBoxInPage(anchor: AnchorCoordinate, width: number, height: number, ctx: RenderingContext): IBoxLayoutResult | null {
+-		const aboveTop = anchor.top - height;
+-		const belowTop = anchor.top + anchor.height;
++		const frame = dom.getFixedPositionFrame(this._viewDomNode.domNode);
++		const { scale } = frame;
++		width *= scale;
++		height *= scale;
++		const aboveTop = anchor.top * scale - height;
++		const belowTop = (anchor.top + anchor.height) * scale;
+ 
+ 		const domNodePosition = dom.getDomNodePagePosition(this._viewDomNode.domNode);
+ 		const elDocument = this._viewDomNode.domNode.ownerDocument;
+@@ -383,7 +387,7 @@ class Widget {
+ 		const absoluteBelowTop = domNodePosition.top + belowTop - (elWindow?.scrollY ?? 0);
+ 
+ 		const windowSize = dom.getClientArea(elDocument.body);
+-		const [left, absoluteAboveLeft] = this._layoutHorizontalSegmentInPage(windowSize, domNodePosition, anchor.left - ctx.scrollLeft + this._contentLeft, width);
++		const [left, absoluteAboveLeft] = this._layoutHorizontalSegmentInPage(windowSize, domNodePosition, (anchor.left - ctx.scrollLeft + this._contentLeft) * scale, width);
+ 
+ 		// Leave some clearance to the top/bottom
+ 		const TOP_PADDING = 22;
+@@ -395,14 +399,14 @@ class Widget {
+ 		if (this._fixedOverflowWidgets) {
+ 			return {
+ 				fitsAbove,
+-				aboveTop: Math.max(absoluteAboveTop, TOP_PADDING),
++				aboveTop: (Math.max(absoluteAboveTop, TOP_PADDING) - frame.top) / scale,
+ 				fitsBelow,
+-				belowTop: absoluteBelowTop,
+-				left: absoluteAboveLeft
++				belowTop: (absoluteBelowTop - frame.top) / scale,
++				left: (absoluteAboveLeft - frame.left) / scale
+ 			};
+ 		}
+ 
+-		return { fitsAbove, aboveTop, fitsBelow, belowTop, left };
++		return { fitsAbove, aboveTop: aboveTop / scale, fitsBelow, belowTop: belowTop / scale, left: left / scale };
+ 	}
+ 
+ 	private _prepareRenderWidgetAtExactPositionOverflowing(topLeft: Coordinate): Coordinate {
+@@ -480,8 +484,9 @@ class Widget {
+ 			} else {
+ 				const domNode = this.domNode.domNode;
+ 				const clientRect = domNode.getBoundingClientRect();
+-				this._cachedDomNodeOffsetWidth = Math.round(clientRect.width);
+-				this._cachedDomNodeOffsetHeight = Math.round(clientRect.height);
++				const { scale } = dom.getFixedPositionFrame(domNode);
++				this._cachedDomNodeOffsetWidth = Math.round(clientRect.width / scale);
++				this._cachedDomNodeOffsetHeight = Math.round(clientRect.height / scale);
+ 			}
+ 		}
+ 
+diff --git a/src/vs/editor/browser/viewParts/overlayWidgets/overlayWidgets.ts b/src/vs/editor/browser/viewParts/overlayWidgets/overlayWidgets.ts
+index 4e919762..4323cdae 100644
+--- a/src/vs/editor/browser/viewParts/overlayWidgets/overlayWidgets.ts
++++ b/src/vs/editor/browser/viewParts/overlayWidgets/overlayWidgets.ts
+@@ -207,10 +207,11 @@ export class ViewOverlayWidgets extends ViewPart {
+ 			const { top, left } = widgetData.preference;
+ 			const fixedOverflowWidgets = this._context.configuration.options.get(EditorOption.fixedOverflowWidgets);
+ 			if (fixedOverflowWidgets && this._widgetCanOverflow(widgetData.widget)) {
+-				// top, left are computed relative to the editor and we need them relative to the page
++				// Only the editor origin is in page pixels. The offsets are already in editor units.
+ 				const editorBoundingBox = this._viewDomNodeRect;
+-				domNode.setTop(top + editorBoundingBox.top);
+-				domNode.setLeft(left + editorBoundingBox.left);
++				const frame = dom.getFixedPositionFrame(this._viewDomNode.domNode);
++				domNode.setTop(top + (editorBoundingBox.top - frame.top) / frame.scale);
++				domNode.setLeft(left + (editorBoundingBox.left - frame.left) / frame.scale);
+ 				domNode.setPosition('fixed');
+ 
+ 			} else {
+diff --git a/src/vs/editor/contrib/hover/browser/glyphHoverWidget.ts b/src/vs/editor/contrib/hover/browser/glyphHoverWidget.ts
+index 5972883b..820a4ccf 100644
+--- a/src/vs/editor/contrib/hover/browser/glyphHoverWidget.ts
++++ b/src/vs/editor/contrib/hover/browser/glyphHoverWidget.ts
+@@ -188,9 +188,10 @@ export class GlyphHoverWidget extends Disposable implements IOverlayWidget, IHov
+ 			const editorDomNode = this._editor.getDomNode();
+ 			if (editorDomNode) {
+ 				const editorRect = dom.getDomNodePagePosition(editorDomNode);
++				const frame = dom.getFixedPositionFrame(editorDomNode);
+ 				this._hover.containerDomNode.style.position = 'fixed';
+-				this._hover.containerDomNode.style.left = `${editorRect.left + left}px`;
+-				this._hover.containerDomNode.style.top = `${editorRect.top + constrainedTop}px`;
++				this._hover.containerDomNode.style.left = `${(editorRect.left - frame.left) / frame.scale + left}px`;
++				this._hover.containerDomNode.style.top = `${(editorRect.top - frame.top) / frame.scale + constrainedTop}px`;
+ 			}
+ 		} else {
+ 			// Use absolute positioning relative to the editor
+diff --git a/src/vs/editor/contrib/suggest/browser/suggestWidgetDetails.ts b/src/vs/editor/contrib/suggest/browser/suggestWidgetDetails.ts
+index 0ed03342..ce10c8e6 100644
+--- a/src/vs/editor/contrib/suggest/browser/suggestWidgetDetails.ts
++++ b/src/vs/editor/contrib/suggest/browser/suggestWidgetDetails.ts
+@@ -383,7 +383,11 @@ export class SuggestDetailsOverlay implements IOverlayWidget {
+ 	}
+ 
+ 	_placeAtAnchor(anchorBox: dom.IDomNodePagePosition, size: dom.Dimension, preferAlignAtTop: boolean) {
+-		const bodyBox = dom.getClientArea(this.getDomNode().ownerDocument.body);
++		const editorDomNode = this._editor.getDomNode();
++		const { scale } = dom.getFixedPositionFrame(editorDomNode ?? this.getDomNode());
++		const viewport = dom.getClientArea(this.getDomNode().ownerDocument.body);
++		const bodyBox = { width: viewport.width / scale, height: viewport.height / scale };
++		anchorBox = { top: anchorBox.top / scale, left: anchorBox.left / scale, width: anchorBox.width / scale, height: anchorBox.height / scale };
+ 
+ 		const info = this.widget.getLayoutInfo();
+ 
+@@ -464,12 +468,11 @@ export class SuggestDetailsOverlay implements IOverlayWidget {
+ 		} else if (!alignAtTop && height > anchorBox.height) {
+ 			top = bottom - height;
+ 		}
+-		const editorDomNode = this._editor.getDomNode();
+ 		if (editorDomNode) {
+ 			// get bounding rectangle of the suggest widget relative to the editor
+ 			const editorBoundingBox = editorDomNode.getBoundingClientRect();
+-			top -= editorBoundingBox.top;
+-			left -= editorBoundingBox.left;
++			top -= editorBoundingBox.top / scale;
++			left -= editorBoundingBox.left / scale;
+ 		}
+ 		this._applyTopLeft({ left, top });
+ 
+diff --git a/src/vs/workbench/browser/parts/editor/editorGroupView.ts b/src/vs/workbench/browser/parts/editor/editorGroupView.ts
+index f3ff5ddd..8c806acb 100644
+--- a/src/vs/workbench/browser/parts/editor/editorGroupView.ts
++++ b/src/vs/workbench/browser/parts/editor/editorGroupView.ts
+@@ -1221,6 +1221,13 @@ export class EditorGroupView extends Themable implements IEditorGroupView {
+ 		}
+ 	}
+ 
++	/** Restore a temporary pin without replacing another preview or unpinning a modified file. */
++	restorePreview(editor: EditorInput): void {
++		if (!this.previewEditor && !editor.isDirty() && !this.isSticky(editor) && this.model.unpin(editor)) {
++			this.titleControl.pinEditor(editor);
++		}
++	}
++
+ 	stickEditor(candidate: EditorInput | undefined = this.activeEditor || undefined): void {
+ 		this.doStickEditor(candidate, true);
+ 	}
+@@ -1520,13 +1527,22 @@ export class EditorGroupView extends Themable implements IEditorGroupView {
+ 		// Update the title control all at once with all editors
+ 		// in source and target if the title update was skipped
+ 		if (internalOptions.skipTitleUpdate) {
+-			target.titleControl.openEditors(Array.from(movedEditors));
+-			this.titleControl.closeEditors(Array.from(movedEditors));
++			target.updateMovedTabs(Array.from(movedEditors), 'opened');
++			this.updateMovedTabs(Array.from(movedEditors), 'closed');
+ 		}
+ 
+ 		return !moveFailed;
+ 	}
+ 
++	/** Finish a batch of moves performed with skipTitleUpdate, including moves to different groups. */
++	updateMovedTabs(editors: EditorInput[], direction: 'opened' | 'closed'): void {
++		if (direction === 'opened') {
++			this.titleControl.openEditors(editors);
++		} else {
++			this.titleControl.closeEditors(editors);
++		}
++	}
++
+ 	moveEditor(editor: EditorInput, target: EditorGroupView, options?: IEditorOptions, internalOptions?: IInternalMoveCopyOptions): boolean {
+ 
+ 		// Move within same group
+@@ -2328,8 +2344,8 @@ export class EditorGroupView extends Themable implements IEditorGroupView {
+ 
+ 	readonly element: HTMLElement = $('div');
+ 
+-	get minimumWidth(): number { return this.editorPane.minimumWidth; }
+-	get minimumHeight(): number { return this.editorPane.minimumHeight; }
++	get minimumWidth(): number { return this.canvasSize ? 0 : this.editorPane.minimumWidth; }
++	get minimumHeight(): number { return this.canvasSize ? 0 : this.editorPane.minimumHeight; }
+ 	get maximumWidth(): number { return this.editorPane.maximumWidth; }
+ 	get maximumHeight(): number { return this.editorPane.maximumHeight; }
+ 
+@@ -2346,8 +2362,19 @@ export class EditorGroupView extends Themable implements IEditorGroupView {
+ 	private _onDidChange = this._register(new Relay<{ width: number; height: number } | undefined>());
+ 	readonly onDidChange = this._onDidChange.event;
+ 
+-	layout(width: number, height: number, top: number, left: number): void {
++	/** The size of the group while it is a card on the canvas, whatever the grid gives it */
++	canvasSize: { readonly width: number; readonly height: number } | undefined;
++
++	layout(width: number, height: number, top: number, left: number, relayout = false): void {
+ 		this.lastLayout = { width, height, top, left };
++		if (this.canvasSize) {
++			// Grid splits change the return location, but only an explicit
++			// relayout (card resize or editor change) affects the live card.
++			if (!relayout) {
++				return;
++			}
++			({ width, height } = this.canvasSize);
++		}
+ 		this.element.classList.toggle('max-height-478px', height <= 478);
+ 
+ 		const contentWidth = Math.max(0, width - this._contentLeftInset - this._contentRightInset);
+@@ -2411,7 +2438,7 @@ export class EditorGroupView extends Themable implements IEditorGroupView {
+ 	relayout(): void {
+ 		if (this.lastLayout) {
+ 			const { width, height, top, left } = this.lastLayout;
+-			this.layout(width, height, top, left);
++			this.layout(width, height, top, left, true);
+ 			this._onDidRelayout.fire();
+ 		}
+ 	}
+diff --git a/src/vs/workbench/browser/parts/editor/editorPart.ts b/src/vs/workbench/browser/parts/editor/editorPart.ts
+index 62c919d8..be16e738 100644
+--- a/src/vs/workbench/browser/parts/editor/editorPart.ts
++++ b/src/vs/workbench/browser/parts/editor/editorPart.ts
+@@ -1647,6 +1647,15 @@ export class EditorPart extends Part<IEditorPartMemento> implements IEditorPart,
+ 		this._onDidLayout.fire(dimension);
+ 	}
+ 
++	private preservedGridState: IEditorPartUIState | undefined;
++
++	/** Keep temporary groups out of idle and window-blur saves. */
++	preserveGridState(): IDisposable {
++		const state = this.createState();
++		this.preservedGridState = { ...state, mostRecentActiveGroups: state.mostRecentActiveGroups.slice() };
++		return toDisposable(() => this.preservedGridState = undefined);
++	}
++
+ 	protected override saveState(): void {
+ 
+ 		// Persist grid UI state
+@@ -1654,7 +1663,7 @@ export class EditorPart extends Part<IEditorPartMemento> implements IEditorPart,
+ 			if (this.isEmpty) {
+ 				delete this.workspaceMemento[EditorPart.EDITOR_PART_UI_STATE_STORAGE_KEY];
+ 			} else {
+-				this.workspaceMemento[EditorPart.EDITOR_PART_UI_STATE_STORAGE_KEY] = this.createState();
++				this.workspaceMemento[EditorPart.EDITOR_PART_UI_STATE_STORAGE_KEY] = this.preservedGridState ?? this.createState();
+ 			}
+ 		}
+ 
+diff --git a/src/vs/workbench/browser/parts/editor/editorWithViewState.ts b/src/vs/workbench/browser/parts/editor/editorWithViewState.ts
+index b8dae63d..f4f00394 100644
+--- a/src/vs/workbench/browser/parts/editor/editorWithViewState.ts
++++ b/src/vs/workbench/browser/parts/editor/editorWithViewState.ts
+@@ -18,6 +18,9 @@ import { IExtUri } from '../../../../base/common/resources.js';
+ import { DisposableMap, IDisposable, MutableDisposable } from '../../../../base/common/lifecycle.js';
+ import { EditorInput } from '../../../common/editor/editorInput.js';
+ 
++/** A temporary editor group can use the original group's view state for the duration of a move. */
++export const editorViewStateGroups = new WeakMap<IEditorGroup, IEditorGroup>();
++
+ /**
+  * Base class of editors that want to store and restore view state.
+  */
+@@ -164,7 +167,7 @@ export abstract class AbstractEditorWithViewState<T extends object> extends Edit
+ 			return;
+ 		}
+ 
+-		this.viewState.saveEditorState(this.group, resource, editorViewState);
++		this.viewState.saveEditorState(editorViewStateGroups.get(this.group) ?? this.group, resource, editorViewState);
+ 	}
+ 
+ 	protected loadEditorViewState(input: EditorInput | undefined, context?: IEditorOpenContext): T | undefined {
+@@ -185,7 +188,7 @@ export abstract class AbstractEditorWithViewState<T extends object> extends Edit
+ 			return; // need a resource for finding view state
+ 		}
+ 
+-		return this.viewState.loadEditorState(this.group, resource);
++		return this.viewState.loadEditorState(editorViewStateGroups.get(this.group) ?? this.group, resource);
+ 	}
+ 
+ 	protected moveEditorViewState(source: URI, target: URI, comparer: IExtUri): void {
+diff --git a/src/vs/workbench/browser/parts/editor/multiEditorTabsControl.ts b/src/vs/workbench/browser/parts/editor/multiEditorTabsControl.ts
+index 8351c9a2..9dc431ed 100644
+--- a/src/vs/workbench/browser/parts/editor/multiEditorTabsControl.ts
++++ b/src/vs/workbench/browser/parts/editor/multiEditorTabsControl.ts
+@@ -92,6 +92,8 @@ interface IScheduledMultiEditorTabsControlLayout extends IDisposable {
+ 	options?: IMultiEditorTabsControlLayoutOptions;
+ }
+ 
++export const pendingCanvasTabMoves = new WeakSet<IEditorGroupView>();
++
+ export class MultiEditorTabsControl extends EditorTabsControl {
+ 
+ 	private static readonly SCROLLBAR_SIZES = {
+@@ -2126,6 +2128,12 @@ export class MultiEditorTabsControl extends EditorTabsControl {
+ 	}
+ 
+ 	private doLayoutTabs(dimensions: IEditorTitleControlDimensions, options?: IMultiEditorTabsControlLayoutOptions): void {
++		// A batched move can update the model before the tab strip. Keep the
++		// existing terminal gutter until the title control receives the batch.
++		if (pendingCanvasTabMoves.has(this.groupView) && this.tabActionBars.length !== this.tabsModel.count) {
++			return;
++		}
++
+ 		const connected = Boolean(this.parent.closest(CONNECTED_EDITOR_TABS_SELECTOR));
+ 		const firstVisibleTabBar = Array.from(this.parent.children)
+ 			.filter(isHTMLElement)
+diff --git a/src/vs/workbench/contrib/editorCanvas/browser/editorCanvas.contribution.ts b/src/vs/workbench/contrib/editorCanvas/browser/editorCanvas.contribution.ts
+new file mode 100644
+index 00000000..6e206fb5
+--- /dev/null
++++ b/src/vs/workbench/contrib/editorCanvas/browser/editorCanvas.contribution.ts
+@@ -0,0 +1,92 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import './media/editorCanvas.css';
++import { KeyCode, KeyMod } from '../../../../base/common/keyCodes.js';
++import { Codicon } from '../../../../base/common/codicons.js';
++import { EditorContextKeys } from '../../../../editor/common/editorContextKeys.js';
++import { CONTEXT_FIND_WIDGET_FOCUSED, CONTEXT_FIND_WIDGET_NOT_VISIBLE } from '../../../../editor/contrib/find/browser/findModel.js';
++import { Context as SuggestContext } from '../../../../editor/contrib/suggest/browser/suggest.js';
++import { localize2 } from '../../../../nls.js';
++import { Action2, MenuId, registerAction2 } from '../../../../platform/actions/common/actions.js';
++import { ContextKeyExpr } from '../../../../platform/contextkey/common/contextkey.js';
++import { InstantiationType, registerSingleton } from '../../../../platform/instantiation/common/extensions.js';
++import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
++import { KeybindingWeight } from '../../../../platform/keybinding/common/keybindingsRegistry.js';
++import { TerminalContextKeys } from '../../terminal/common/terminalContextKey.js';
++import { EditorCanvasActiveContext, EditorCanvasService, IEditorCanvasService } from './editorCanvas.js';
++
++registerSingleton(IEditorCanvasService, EditorCanvasService, InstantiationType.Delayed);
++
++registerAction2(class extends Action2 {
++	constructor() {
++		super({
++			id: 'workbench.action.toggleEditorCanvas',
++			title: localize2('toggleEditorCanvas', "Toggle Canvas"),
++			category: localize2('view', "View"),
++			icon: Codicon.layout,
++			f1: true,
++			toggled: EditorCanvasActiveContext,
++			keybinding: [{
++				weight: KeybindingWeight.WorkbenchContrib,
++				primary: KeyMod.CtrlCmd | KeyMod.Alt | KeyCode.Space,
++				mac: { primary: 0 },
++				when: ContextKeyExpr.and(SuggestContext.Visible.negate(), TerminalContextKeys.notFocus, TerminalContextKeys.suggestWidgetVisible.negate())
++			}, {
++				weight: KeybindingWeight.WorkbenchContrib,
++				mac: { primary: KeyMod.WinCtrl | KeyMod.CtrlCmd | KeyCode.KeyM }
++			}],
++			menu: { id: MenuId.MenubarAppearanceMenu, group: '1_toggle_view', order: 9 }
++		});
++	}
++	run(accessor: ServicesAccessor): Promise<void> {
++		return accessor.get(IEditorCanvasService).toggle();
++	}
++});
++
++registerAction2(class extends Action2 {
++	constructor() {
++		super({
++			id: 'workbench.action.editorCanvas.fit',
++			title: localize2('fitEditorCanvas', "Show All Files on Canvas"),
++			category: localize2('view', "View"),
++			f1: true,
++			precondition: EditorCanvasActiveContext,
++			keybinding: {
++				weight: KeybindingWeight.WorkbenchContrib + 1,
++				primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.Digit1,
++				// Replace One also works with focus back in the editor while Find is visible.
++				when: ContextKeyExpr.and(CONTEXT_FIND_WIDGET_FOCUSED.negate(), ContextKeyExpr.or(CONTEXT_FIND_WIDGET_NOT_VISIBLE, EditorContextKeys.focus.negate()))
++			}
++		});
++	}
++	run(accessor: ServicesAccessor): void {
++		accessor.get(IEditorCanvasService).fit();
++	}
++});
++
++registerAction2(class extends Action2 {
++	constructor() {
++		super({
++			id: 'workbench.action.editorCanvas.focusActive',
++			title: localize2('focusActiveEditorCanvas', "Zoom to Active Editor on Canvas"),
++			category: localize2('view', "View"),
++			f1: true,
++			precondition: EditorCanvasActiveContext,
++			keybinding: [{
++				weight: KeybindingWeight.WorkbenchContrib + 1,
++				primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.Digit2,
++				mac: { primary: 0 },
++				when: TerminalContextKeys.notFocus
++			}, {
++				weight: KeybindingWeight.WorkbenchContrib + 1,
++				mac: { primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.Digit2 }
++			}]
++		});
++	}
++	run(accessor: ServicesAccessor): void {
++		accessor.get(IEditorCanvasService).focusActive();
++	}
++});
+diff --git a/src/vs/workbench/contrib/editorCanvas/browser/editorCanvas.ts b/src/vs/workbench/contrib/editorCanvas/browser/editorCanvas.ts
+new file mode 100644
+index 00000000..a05ce48c
+--- /dev/null
++++ b/src/vs/workbench/contrib/editorCanvas/browser/editorCanvas.ts
+@@ -0,0 +1,976 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { $, addDisposableListener, append, EventType, getWindow, isHTMLElement, setTransformedFrame } from '../../../../base/browser/dom.js';
++import { lendGridView, returnGridView } from '../../../../base/browser/ui/grid/grid.js';
++import { raceTimeout, RunOnceScheduler, Sequencer, timeout } from '../../../../base/common/async.js';
++import { Event } from '../../../../base/common/event.js';
++import { Disposable, DisposableMap, DisposableStore, MutableDisposable } from '../../../../base/common/lifecycle.js';
++import { ICodeEditor, isCodeEditor, isDiffEditor } from '../../../../editor/browser/editorBrowser.js';
++import { EditorOption } from '../../../../editor/common/config/editorOptions.js';
++import { ITextModel } from '../../../../editor/common/model.js';
++import { localize } from '../../../../nls.js';
++import { IAccessibilityService } from '../../../../platform/accessibility/common/accessibility.js';
++import { IContextKey, IContextKeyService, RawContextKey } from '../../../../platform/contextkey/common/contextkey.js';
++import { EditorActivation } from '../../../../platform/editor/common/editor.js';
++import { createDecorator } from '../../../../platform/instantiation/common/instantiation.js';
++import { EditorGroupView } from '../../../browser/parts/editor/editorGroupView.js';
++import { EditorPart } from '../../../browser/parts/editor/editorPart.js';
++import { editorViewStateGroups } from '../../../browser/parts/editor/editorWithViewState.js';
++import { pendingCanvasTabMoves } from '../../../browser/parts/editor/multiEditorTabsControl.js';
++import { EditorInputCapabilities } from '../../../common/editor.js';
++import { DiffEditorInput } from '../../../common/editor/diffEditorInput.js';
++import { EditorInput } from '../../../common/editor/editorInput.js';
++import { AbstractTextResourceEditorInput } from '../../../common/editor/textResourceEditorInput.js';
++import { GroupDirection, IEditorGroup, IEditorGroupsService, IEditorPart } from '../../../services/editor/common/editorGroupsService.js';
++import { ILifecycleService } from '../../../services/lifecycle/common/lifecycle.js';
++import { canvasColumns, canvasFlight, canvasReferences, canvasStackBend, canvasTakeoffScale, GAP_X, GAP_Y, ICanvasRect as IRect, ICanvasReference } from '../common/editorCanvasLayout.js';
++
++export const EditorCanvasActiveContext = new RawContextKey<boolean>('editorCanvasActive', false, localize('editorCanvasActive', "Whether open files are shown on the canvas"));
++
++export const IEditorCanvasService = createDecorator<IEditorCanvasService>('editorCanvasService');
++
++export interface IEditorCanvasService {
++	readonly _serviceBrand: undefined;
++	toggle(): Promise<void>;
++	fit(): void;
++	focusActive(): void;
++}
++
++/** Webviews, notebooks and terminals own surfaces outside the text editor. Leave them in their original group. */
++function isCanvasInput(input: EditorInput): boolean {
++	return input instanceof AbstractTextResourceEditorInput || input instanceof DiffEditorInput;
++}
++
++const MIN_SCALE = 0.02;
++const MAX_SCALE = 1.6;
++const EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
++
++/** A real editor group shown as a card on the canvas */
++class CanvasCard extends Disposable {
++
++	readonly element = $('.editor-canvas-card');
++	readonly label = append(this.element, $('.editor-canvas-card-label'));
++	readonly host = append(this.element, $('.editor-canvas-card-host'));
++	readonly shield = append(this.element, $('.editor-canvas-card-shield'));
++	readonly resizer = append(this.element, $('.editor-canvas-card-resizer'));
++
++	constructor(readonly group: EditorGroupView, public rect: IRect) {
++		super();
++		this.adopt();
++		this.apply();
++		this._register({ dispose: () => this.element.remove() });
++	}
++
++	/** Moves the group's element onto the card. The grid can take it back when groups come and go. */
++	adopt(): void {
++		if (this.group.element.parentElement !== this.host) {
++			lendGridView(this.group.element, this.host);
++		}
++	}
++
++	apply(keepLayout = false): void {
++		this.element.style.left = `${this.rect.x}px`;
++		this.element.style.top = `${this.rect.y}px`;
++		if (keepLayout || (this.element.style.width && this.group.canvasSize?.width === this.rect.width && this.group.canvasSize.height === this.rect.height)) {
++			return;
++		}
++		this.element.style.width = `${this.rect.width}px`;
++		this.element.style.height = `${this.rect.height}px`;
++		this.group.canvasSize = { width: this.rect.width, height: this.rect.height };
++		this.group.relayout();
++	}
++
++	release(): void {
++		this.group.canvasSize = undefined;
++		returnGridView(this.group.element);
++	}
++}
++
++export class EditorCanvasService extends Disposable implements IEditorCanvasService {
++
++	declare readonly _serviceBrand: undefined;
++
++	private readonly session = this._register(new MutableDisposable<EditorCanvas>());
++	private readonly activeContext: IContextKey<boolean>;
++	private readonly transitions = new Sequencer();
++
++	constructor(
++		@IEditorGroupsService private readonly editorGroupsService: IEditorGroupsService,
++		@IAccessibilityService private readonly accessibilityService: IAccessibilityService,
++		@ILifecycleService lifecycleService: ILifecycleService,
++		@IContextKeyService contextKeyService: IContextKeyService
++	) {
++		super();
++		this.activeContext = EditorCanvasActiveContext.bindTo(contextKeyService);
++		this._register(lifecycleService.onBeforeShutdown(() => this.restoreBeforeShutdown()));
++	}
++
++	toggle(): Promise<void> {
++		return this.transitions.queue(async () => {
++			if (this.session.value) {
++				return this.close(undefined);
++			}
++
++			const part = this.editorGroupsService.getPart(this.editorGroupsService.activeGroup);
++			if (part !== this.editorGroupsService.mainPart || !part.groups.some(group => group.editors.some(isCanvasInput))) {
++				return;
++			}
++			const canvas = new EditorCanvas(part, !this.accessibilityService.isMotionReduced(), group => this.transitions.queue(() => this.close(group)));
++			canvas.registerUnload(() => this.restoreBeforeShutdown());
++			this.session.value = canvas;
++			this.activeContext.set(true);
++			try {
++				await canvas.open();
++			} catch (error) {
++				await this.close(undefined, true);
++				throw error;
++			}
++		});
++	}
++
++	private restoreBeforeShutdown(): void {
++		// Browsers flush layout synchronously on beforeunload, before workbench shutdown.
++		if (this.session.value) {
++			void this.close(undefined, true);
++		}
++	}
++
++	private async close(group: IEditorGroup | undefined, immediate = false): Promise<void> {
++		const canvas = this.session.value;
++		await canvas?.close(group, immediate);
++		if (canvas === this.session.value) {
++			this.session.clear();
++			this.activeContext.set(false);
++		}
++	}
++
++	focusActive(): void {
++		this.session.value?.focusActive();
++	}
++
++	fit(): void {
++		this.session.value?.fit(true);
++	}
++}
++
++class EditorCanvas extends Disposable {
++
++	private readonly root = $('.editor-canvas');
++	private readonly world = append(this.root, $('.editor-canvas-world'));
++	private readonly wires = getWindow(this.root).document.createElementNS('http://www.w3.org/2000/svg', 'svg');
++	private readonly zoomLabel: HTMLElement;
++
++	private readonly cards = this._register(new DisposableMap<number, CanvasCard>());
++	private readonly groupListeners = this._register(new DisposableMap<number>());
++	private readonly homes = new Map<IEditorGroup, { editors: EditorInput[]; preview: EditorInput | null; size: IRect }>();
++	private readonly pendingTabs = new Map<EditorGroupView, EditorInput[]>();
++	private readonly temporary = new WeakMap<IEditorGroup, IEditorGroup>();
++	private readonly drag = this._register(new MutableDisposable<DisposableStore>());
++	private readonly wireScheduler = this._register(new RunOnceScheduler(() => this.drawWires(), 60));
++
++	private zoomAnimation: Animation | undefined;
++	private scale = 1;
++	private x = 0;
++	private y = 0;
++	private topmost = 5;
++	private fitted = true;
++	private restored = false;
++	private readonly savedLayout = this._register(new MutableDisposable());
++	private closing = false;
++
++	private readonly container: HTMLElement;
++
++	constructor(
++		private readonly part: IEditorPart,
++		private readonly animate: boolean,
++		private readonly exit: (group: IEditorGroup) => Promise<void>
++	) {
++		super();
++
++		const element = (this.part.activeGroup as EditorGroupView).element;
++		this.container = element.closest<HTMLElement>('.content') ?? element.parentElement!;
++
++		this.root.setAttribute('role', 'region');
++		this.root.setAttribute('aria-label', localize('editorCanvas', "Editor Canvas"));
++		this.wires.setAttribute('aria-hidden', 'true');
++		this.wires.classList.add('editor-canvas-wires');
++		this.world.appendChild(this.wires);
++		setTransformedFrame(this.world, () => {
++			const { left, top, width } = this.world.getBoundingClientRect();
++			return { left, top, scale: width || this.scale };
++		});
++
++		const controls = append(this.root, $('.editor-canvas-controls'));
++		const button = (label: string, title: string, run: () => void) => {
++			const node = append(controls, $<HTMLButtonElement>('button', { type: 'button', title, 'aria-label': title }, label));
++			this._register(addDisposableListener(node, EventType.CLICK, run));
++			return node;
++		};
++		button('−', localize('zoomOut', "Zoom Out"), () => this.zoomBy(1 / 1.25));
++		this.zoomLabel = button('100%', localize('showAll', "Show All Files"), () => this.fit(true));
++		button('+', localize('zoomIn', "Zoom In"), () => this.zoomBy(1.25));
++
++		this._register(addDisposableListener(this.root, EventType.WHEEL, e => this.onWheel(e), { capture: true, passive: false }));
++		this._register(addDisposableListener(this.root, EventType.POINTER_DOWN, e => this.onPointerDown(e), true));
++		this._register(addDisposableListener(this.root, EventType.DRAG_START, e => {
++			if (isHTMLElement(e.target) && e.target.closest('.title')) {
++				e.preventDefault();
++				e.stopPropagation();
++			}
++		}, true));
++		this._register({ dispose: () => {
++			for (const view of this.pendingTabs.keys()) {
++				pendingCanvasTabMoves.delete(view);
++			}
++			this.root.remove();
++		} });
++	}
++
++	registerUnload(restore: () => void): void {
++		this._register(addDisposableListener(getWindow(this.container), EventType.BEFORE_UNLOAD, restore, true));
++	}
++
++	// --- Opening and closing
++
++	async open(): Promise<void> {
++		const active = this.part.activeGroup;
++		const bounds = this.container.getBoundingClientRect();
++		const origins = new Map<IEditorGroup, IRect>();
++		const tabs = new Map<IEditorGroup, IRect[]>();
++		for (const group of this.part.groups) {
++			const element = (group as EditorGroupView).element;
++			const rect = element.getBoundingClientRect();
++			const size = { x: rect.left - bounds.left, y: rect.top - bounds.top, ...this.part.getSize(group) };
++			this.homes.set(group, { editors: group.editors.slice(), preview: group.previewEditor, size });
++			// Read the real strip before moving any input, including sticky and wrapped tabs.
++			// oxlint-disable-next-line eslint-js/no-restricted-syntax -- The workbench owns the tab elements and exposes no per-tab layout API.
++			const strip = Array.from(element.querySelectorAll(':scope > .title .tabs-container > .tab'), tab => {
++				const { left, top, width, height } = tab.getBoundingClientRect();
++				return { x: Math.max(size.x, Math.min(left - bounds.left, size.x + size.width - width)), y: top - bounds.top, width, height };
++			});
++			const fallback = { x: size.x, y: size.y, width: Math.min(size.width, 100), height: 32 };
++			tabs.set(group, group.editors.map((_, index) => strip[index] ?? fallback));
++			const index = group.activeEditor ? group.editors.indexOf(group.activeEditor) : -1;
++			origins.set(group, group === active ? size : strip[index] ?? fallback);
++		}
++
++		this.savedLayout.value = (this.part as EditorPart).preserveGridState();
++		this.container.appendChild(this.root);
++		this.container.classList.add('has-editor-canvas');
++		this.root.classList.add('preparing');
++		for (const [group, { size }] of this.homes) {
++			this.addCard(group, size).element.classList.add('front');
++		}
++		this._register(this.part.onDidRemoveGroup(group => {
++			editorViewStateGroups.delete(group);
++			this.cards.deleteAndDispose(group.id);
++			this.groupListeners.deleteAndDispose(group.id);
++			if (!this.closing) {
++				this.readopt();
++				this.wireScheduler.schedule();
++			}
++		}));
++		this._register(this.part.onDidMoveGroup(() => this.readopt()));
++		this._register(this.part.onDidChangeActiveGroup(() => this.updateActive()));
++
++		// Move the live strip and editor as one compositor layer before constructing
++		// any other groups. Never shrink past the largest possible fitted scale.
++		const current = this.cards.get(active.id);
++		const count = active.editors.filter(isCanvasInput).length;
++		const scale = canvasTakeoffScale(count, bounds.width, bounds.height);
++		let takeoff: Animation | undefined;
++		if (this.animate && current && this.homes.size === 1 && scale < 1) {
++			takeoff = current.element.animate([
++				{ transform: 'none' },
++				{ transform: `translate(${(1 - scale) * 10}%, ${(1 - scale) * 50}%) scale(${scale})` }
++			], { duration: 620, easing: 'ease-out', fill: 'forwards' });
++			await this.paintMotion(takeoff);
++		}
++
++		// Creating a group also constructs its editor, menus and contributions. Give the
++		// workbench a chance to paint between groups, with the active editor still in place.
++		const shown: Promise<unknown>[] = [];
++		for (const [group, { editors, preview }] of this.homes) {
++			if (preview) {
++				group.pinEditor(preview);
++			}
++			for (const [index, editor] of editors.entries()) {
++				if (this.closing) {
++					return;
++				}
++				if (editor === group.activeEditor || !group.contains(editor) || !isCanvasInput(editor)) {
++					continue;
++				}
++				const target = this.moveToCard(group, editor, true);
++				if (target) {
++					origins.set(target, tabs.get(group)![index]);
++					this.readopt();
++					shown.push(Event.toPromise(Event.any(target.onDidActiveEditorChange, target.onWillDispose)));
++					await timeout(0);
++				}
++			}
++		}
++		await raceTimeout(Promise.all(shown), 500);
++		if (this.closing) {
++			return;
++		}
++		for (const group of this.part.groups) {
++			if (!this.cards.has(group.id)) {
++				this.addCard(group, { x: 0, y: 0, width: 640, height: 480 });
++			}
++		}
++		this.readopt();
++		let initialScale = 1;
++		if (current && takeoff) {
++			const rect = current.element.getBoundingClientRect();
++			initialScale = rect.width / current.rect.width;
++			// Continue from the actual in-flight transform, including the tab origins.
++			for (const [group, origin] of origins) {
++				const x = rect.left - bounds.left + (origin.x - current.rect.x) * initialScale;
++				const y = rect.top - bounds.top + (origin.y - current.rect.y) * initialScale;
++				const ratio = group === active ? 1 : initialScale;
++				origins.set(group, { x, y, width: origin.width * ratio, height: origin.height * ratio });
++			}
++			takeoff.cancel();
++		}
++		this.flushTabs('closed');
++		this.arrange(this.animate ? active : undefined);
++		if (this.cards.has(active.id)) {
++			this.part.activateGroup(active);
++		}
++		this.updateActive();
++		this._register(this.part.onDidAddGroup(group => {
++			if (!this.closing) {
++				this.addCard(group, this.besideActive());
++				this.readopt();
++			}
++		}));
++		const resize = this._register(new RunOnceScheduler(() => {
++			if (!this.closing && this.fitted && this.root.classList.contains('ready')) {
++				this.arrange();
++				this.fit(false);
++				this.drawWires();
++			}
++		}, 80));
++		this._register(this.part.onDidLayout(() => resize.schedule()));
++
++		const initialWidth = this.root.clientWidth, initialHeight = this.root.clientHeight;
++		this.fit(false);
++		this.root.classList.remove('preparing');
++		for (const card of this.cards.values()) {
++			card.element.classList.toggle('front', this.animate && card.group === active);
++		}
++		if (this.animate) {
++			await Promise.all([...this.cards.values()].map(card => {
++				const origin = origins.get(card.group);
++				if (!origin) {
++					return;
++				}
++				return this.flyFromTab(card, origin, card.group === active, initialScale);
++			}));
++		}
++		if (!this.closing) {
++			if (initialWidth !== this.root.clientWidth || initialHeight !== this.root.clientHeight) {
++				this.arrange();
++				this.fit(false);
++			}
++			this.drawWires();
++			this.root.classList.add('ready');
++			this.part.activeGroup.focus();
++		}
++	}
++
++	private moveToCard(group: IEditorGroup, editor: EditorInput, preserveFocus: boolean): IEditorGroup | undefined {
++		const target = this.part.addGroup(group, GroupDirection.RIGHT);
++		const home = this.temporary.get(group) ?? group;
++		this.temporary.set(target, home);
++		(target as EditorGroupView).canvasSize ??= { width: 640, height: 480 };
++		editorViewStateGroups.set(target, home);
++		const options = { preserveFocus, activation: preserveFocus ? EditorActivation.PRESERVE : EditorActivation.ACTIVATE };
++		const moved = preserveFocus
++			? (group as EditorGroupView).moveEditor(editor, target as EditorGroupView, options, { skipTitleUpdate: true })
++			: group.moveEditor(editor, target, options);
++		if (!moved) {
++			this.part.removeGroup(target);
++			return undefined;
++		}
++		if (preserveFocus) {
++			this.deferTab(group, editor);
++			(target as EditorGroupView).updateMovedTabs([editor], 'opened');
++		}
++		return target;
++	}
++
++	private deferTab(group: IEditorGroup, editor: EditorInput): void {
++		const view = group as EditorGroupView;
++		const editors = this.pendingTabs.get(view) ?? [];
++		editors.push(editor);
++		this.pendingTabs.set(view, editors);
++		pendingCanvasTabMoves.add(view);
++	}
++
++	private flushTabs(direction: 'opened' | 'closed'): void {
++		for (const [view, editors] of this.pendingTabs) {
++			pendingCanvasTabMoves.delete(view);
++			if (!view.disposed) {
++				view.updateMovedTabs(editors, direction);
++			}
++		}
++		this.pendingTabs.clear();
++	}
++
++	async close(target: IEditorGroup | undefined, immediate = false): Promise<void> {
++		if (!this.closing) {
++			this.flushTabs('closed');
++		}
++		this.closing = true;
++		const group = target ?? this.part.activeGroup;
++		const card = this.cards.get(group.id);
++		const home = this.destination(group);
++		const bounds = this.container.getBoundingClientRect();
++		const { x, y, width, height } = (this.homes.size > 1 && this.homes.get(home)?.size) || { x: 0, y: 0, width: bounds.width, height: bounds.height };
++		this.root.classList.remove('ready');
++		let landing: Promise<void> | undefined;
++		card?.element.classList.add('front');
++		if (card && this.animate && !immediate) {
++			card.element.style.zIndex = String(++this.topmost);
++			this.root.classList.add('leaving');
++			const start = card.rect;
++			card.rect = { ...start, width, height };
++			const duration = 340;
++			const resize = card.element.animate([
++				{ width: `${start.width}px`, height: `${start.height}px` },
++				{ width: `${width}px`, height: `${height}px`, borderRadius: '0px' }
++			], { duration, easing: EASE, fill: 'forwards' });
++			this.setView({ scale: 1, x: x - start.x, y: y - start.y }, true, duration);
++			landing = this.finishAnimation(resize);
++			await this.paintMotion(resize);
++			if (!this.restored) {
++				card.apply();
++			}
++		}
++		if (this.restored) {
++			return;
++		}
++
++		const activeEditor = group.activeEditor;
++		const viewState = group.activeEditorPane?.getViewState();
++		// Two splits can share the same input. Only the temporary group identifies its
++		// destination. Move the focused editor last so it stays visible during cleanup.
++		const moves = this.part.groups.flatMap(from => {
++			const to = this.destination(from);
++			return from === to ? [] : from.editors.map(editor => ({ from, to, editor }));
++		});
++		moves.sort((a, b) => Number(a.from === group) - Number(b.from === group));
++		for (const { from, to, editor } of moves) {
++			// The returning card must remain mounted through its last frame.
++			if (from === group && landing) {
++				await landing;
++				landing = undefined;
++			}
++			if (this.restored) {
++				return;
++			}
++			if (this.part.getGroup(from.id) && this.part.getGroup(to.id) && from.contains(editor)) {
++				editorViewStateGroups.set(from, to);
++				const original = this.homes.get(this.temporary.get(from) ?? from)?.editors ?? [];
++				const rank = original.indexOf(editor);
++				// Closed cards leave holes, so insert before the next surviving tab.
++				const next = rank < 0 ? -1 : to.editors.findIndex(other => original.indexOf(other) < 0 || original.indexOf(other) > rank);
++				const options = { index: next < 0 ? to.count : next, preserveFocus: true, inactive: true, activation: EditorActivation.PRESERVE };
++				// Let the destination finish rendering behind the live card before the last
++				// move disposes it. Never duplicate an input that only permits one owner.
++				if (!immediate && from === group && editor === activeEditor && !editor.hasCapability(EditorInputCapabilities.Singleton)) {
++					await to.openEditor(editor, { ...options, inactive: false, sticky: from.isSticky(editor), pinned: true, viewState });
++					if (this.restored) {
++						return;
++					}
++				}
++				if (to === group && from.count === 1) {
++					if ((from as EditorGroupView).moveEditor(editor, to as EditorGroupView, options, { skipTitleUpdate: true })) {
++						this.deferTab(to, editor);
++					}
++				} else {
++					from.moveEditor(editor, to, options);
++				}
++				if (from.isEmpty && this.part.getGroup(from.id)) {
++					this.part.removeGroup(from);
++				}
++				if (!immediate && from !== group) {
++					await timeout(0);
++				}
++			}
++		}
++		if (landing) {
++			await landing;
++		}
++		if (this.restored) {
++			return;
++		}
++		this.flushTabs('opened');
++		this.restored = true;
++		for (const card of this.cards.values()) {
++			card.release();
++			editorViewStateGroups.delete(card.group);
++		}
++		for (const [group, { size, preview }] of this.homes) {
++			if (this.part.getGroup(group.id)) {
++				if (this.homes.size > 1) {
++					this.part.setSize(group, size);
++				}
++				if (preview && group.contains(preview) && this.part.partOptions.enablePreview) {
++					(group as EditorGroupView).restorePreview(preview);
++				}
++			}
++		}
++		this.part.groups.forEach(candidate => (candidate as EditorGroupView).relayout());
++		this.savedLayout.clear();
++		this.container.classList.remove('has-editor-canvas');
++		this.root.remove();
++		if (activeEditor && this.part.getGroup(home.id) && home.contains(activeEditor)) {
++			await home.openEditor(activeEditor, { viewState, preserveFocus: immediate });
++		}
++		if (!immediate) {
++			this.part.activeGroup.focus();
++		}
++	}
++
++	private destination(group: IEditorGroup): IEditorGroup {
++		const home = this.temporary.get(group);
++		if (!home) {
++			return group;
++		}
++		// Closing the card that owned the original group must not merge a split into an unrelated one.
++		return this.part.getGroup(home.id) ?? this.part.groups.find(candidate => this.temporary.get(candidate) === home) ?? group;
++	}
++
++	private async flyFromTab(card: CanvasCard, origin: IRect, front: boolean, initialScale: number): Promise<void> {
++		const { x, y, scale } = canvasFlight(origin, card.rect, { x: this.x, y: this.y, scale: this.scale }, front, initialScale);
++		const transform = `translate(${x}px, ${y}px) scale(${scale})`;
++		const inset = (1 - scale) / 2;
++		// Native-size text at takeoff. Animate the clipping box separately from the
++		// uniform zoom, keeping the original editor layout until it reaches its slot.
++		const animation = front ? card.element.animate([
++			{ transform, width: `${origin.width}px`, height: `${origin.height}px`, borderRadius: '0px' },
++			{ transform: 'none', width: `${card.rect.width}px`, height: `${card.rect.height}px` }
++		], { duration: 300, easing: EASE, fill: 'backwards' }) : card.element.animate([
++			{ transform, opacity: 0, easing: 'ease-out' },
++			// Thumbnails travel together and grow at 312 ms, after the active editor lands.
++			{ transform: `translate(${card.rect.width * inset}px, ${card.rect.height * inset}px) scale(${scale})`, opacity: 1, offset: 0.6, easing: EASE },
++			{ transform: 'none', opacity: 1 }
++		], { duration: 420, delay: 60, fill: 'backwards' });
++		await this.finishAnimation(animation);
++		if (front && !this.closing && this.cards.has(card.group.id)) {
++			card.apply();
++			card.element.classList.remove('front');
++		}
++	}
++
++	private async paintMotion(animation: Animation): Promise<void> {
++		const window = getWindow(this.root);
++		// Start on the current timeline tick. Let the browser present the next
++		// frame before any group construction or destruction can block paint.
++		const now = window.document.timeline.currentTime;
++		if (now !== null) {
++			animation.startTime = now;
++			if (this.zoomAnimation) {
++				this.zoomAnimation.startTime = now;
++			}
++		}
++		await new Promise<void>(resolve => window.requestAnimationFrame(() => resolve()));
++		await timeout(0);
++	}
++
++	private async finishAnimation(animation: Animation): Promise<void> {
++		try {
++			await animation.finished;
++		} catch (error) {
++			if (!(error instanceof DOMException && error.name === 'AbortError')) {
++				throw error;
++			}
++		}
++	}
++
++	private async flyBeside(card: CanvasCard, start: IRect): Promise<void> {
++		card.element.classList.add('front');
++		const animation = card.element.animate([
++			{ transform: `translate(${start.x - card.rect.x}px, ${start.y - card.rect.y}px)`, borderRadius: '0px' },
++			{ transform: 'none' }
++		], { duration: 720, easing: EASE });
++		await this.finishAnimation(animation);
++		card.element.classList.remove('front');
++	}
++
++	// --- Cards
++
++	private addCard(group: IEditorGroup, rect: IRect): CanvasCard {
++		const card = new CanvasCard(group as EditorGroupView, rect);
++		this.cards.set(group.id, card);
++		this.world.appendChild(card.element);
++
++		const store = new DisposableStore();
++		store.add(group.onDidActiveEditorChange(() => { this.updateLabel(card); this.wireScheduler.schedule(); }));
++		store.add(group.onDidActiveEditorChange(({ editor }) => {
++			if (editor) {
++				queueMicrotask(() => {
++					if (group.activeEditor === editor) {
++						this.splitNewEditor(group, editor);
++					}
++				});
++			}
++		}));
++		store.add(addDisposableListener(card.shield, EventType.DBLCLICK, () => this.focusCard(card)));
++		store.add(addDisposableListener(card.label, EventType.DBLCLICK, () => this.exit(card.group)));
++		const scroll = store.add(new DisposableStore());
++		const followScroll = () => {
++			scroll.clear();
++			const editor = this.editorOf(group);
++			if (editor) {
++				scroll.add(editor.onDidScrollChange(() => this.wireScheduler.schedule(0)));
++				scroll.add(editor.onDidChangeModelContent(() => this.wireScheduler.schedule()));
++			}
++		};
++		store.add(group.onDidActiveEditorChange(followScroll));
++		followScroll();
++		this.groupListeners.set(group.id, store);
++		this.updateLabel(card);
++		return card;
++	}
++
++	private readopt(): void {
++		if (!this.closing) {
++			for (const card of this.cards.values()) {
++				card.adopt();
++			}
++		}
++	}
++
++	/** Wait for the pane to apply the requested selection before transferring its view state. */
++	private splitNewEditor(group: IEditorGroup, editor: EditorInput): void {
++		if (this.closing || !this.root.classList.contains('ready') || group.count < 2 || !isCanvasInput(editor)) {
++			return;
++		}
++		const from = this.cards.get(group.id);
++		if (!from || this.homes.get(group)?.editors.includes(editor)) {
++			return;
++		}
++		const target = this.moveToCard(group, editor, false);
++		const card = target && this.cards.get(target.id);
++		if (card) {
++			if (this.animate) {
++				void this.flyBeside(card, from.rect);
++			}
++			this.reveal([from, card]);
++			this.part.activateGroup(card.group).focus();
++			this.wireScheduler.schedule();
++		}
++	}
++
++	private besideActive(): IRect {
++		const card = this.cards.get(this.part.activeGroup.id);
++		return card ? this.freeSpotBeside(card.rect) : { x: 0, y: 0, width: 640, height: 480 };
++	}
++
++	private freeSpotBeside(from: IRect): IRect {
++		const rect = { ...from, x: from.x + from.width + GAP_X };
++		// Insert a column when the caller already has neighbours. Stacking below them
++		// would zoom both files out of reading range when following a definition.
++		const right = [...this.cards.values()].filter(card => card.rect.x > from.x);
++		const next = Math.min(...right.map(card => card.rect.x));
++		const shift = rect.x + rect.width + GAP_X - next;
++		if (shift > 0 && right.some(({ rect: other }) => other.x < rect.x + rect.width && other.x + other.width > rect.x && other.y < rect.y + rect.height && other.y + other.height > rect.y)) {
++			for (const card of right) {
++				card.rect.x += shift;
++				card.apply();
++			}
++		}
++		return rect;
++	}
++
++	private updateLabel(card: CanvasCard): void {
++		const editor = card.group.activeEditor;
++		card.label.textContent = editor?.getName() ?? '';
++		card.element.setAttribute('role', 'group');
++		card.element.setAttribute('aria-label', editor?.getName() ?? card.group.label);
++	}
++
++	private updateActive(): void {
++		const active = this.part.activeGroup;
++		for (const card of this.cards.values()) {
++			card.element.classList.toggle('active', card.group === active);
++		}
++		const card = this.cards.get(active.id);
++		if (card && this.root.classList.contains('ready') && !this.closing) {
++			card.element.style.zIndex = String(++this.topmost);
++			const { x, y, width, height } = card.rect;
++			if (this.x + (x + width) * this.scale <= 0 || this.y + (y + height) * this.scale <= 0 ||
++				this.x + x * this.scale >= this.root.clientWidth || this.y + y * this.scale >= this.root.clientHeight) {
++				this.setView(this.fitView([card]), true);
++			}
++		}
++	}
++
++	// --- Links between files
++
++	private editorOf(group: IEditorGroup): ICodeEditor | undefined {
++		const control = group.activeEditorPane?.getControl();
++		return isCodeEditor(control) ? control : isDiffEditor(control) ? control.getModifiedEditor() : undefined;
++	}
++
++	private readonly references = new WeakMap<ITextModel, { version: number; refs: ICanvasReference[] }>();
++
++	private links(): [CanvasCard, CanvasCard, number][] {
++		const byResource = new Map<string, CanvasCard>();
++		for (const card of this.cards.values()) {
++			const resource = this.editorOf(card.group)?.getModel()?.uri;
++			if (resource) {
++				byResource.set(resource.toString(), card);
++			}
++		}
++		const result: [CanvasCard, CanvasCard, number][] = [];
++		for (const card of this.cards.values()) {
++			const model = this.editorOf(card.group)?.getModel();
++			if (!model || model.getValueLength() > 1024 * 1024) {
++				continue;
++			}
++			let entry = this.references.get(model);
++			if (entry?.version !== model.getVersionId()) {
++				entry = { version: model.getVersionId(), refs: canvasReferences(model.uri.path, model.getValue()) };
++				this.references.set(model, entry);
++			}
++			const seen = new Set<CanvasCard>();
++			for (const { offset, paths } of entry.refs) {
++				for (const path of paths) {
++					const target = byResource.get(model.uri.with({ path }).toString());
++					if (target) {
++						if (target !== card && !seen.has(target)) {
++							seen.add(target);
++							result.push([card, target, model.getPositionAt(offset).lineNumber]);
++						}
++						break;
++					}
++				}
++			}
++		}
++		return result;
++	}
++
++	/** How far down its card a line is, kept inside the card when it is scrolled away */
++	private offsetOfLine(card: CanvasCard, line: number): number {
++		const editor = this.editorOf(card.group);
++		const node = editor?.getDomNode();
++		if (!editor || !node) {
++			return 17;
++		}
++		const header = (node.getBoundingClientRect().top - card.element.getBoundingClientRect().top) / this.scale;
++		const offset = editor.getTopForLineNumber(line) - editor.getScrollTop() + 9;
++		return Math.max(17, Math.min(card.rect.height - 12, header + Math.max(-20, offset)));
++	}
++
++	private drawWires(): void {
++		if (this.closing) {
++			return;
++		}
++		const doc = getWindow(this.root).document;
++		const fragment = doc.createDocumentFragment();
++		const create = (name: string, attributes: Record<string, string>) => {
++			const node = doc.createElementNS('http://www.w3.org/2000/svg', name);
++			for (const key in attributes) {
++				node.setAttribute(key, attributes[key]);
++			}
++			return node;
++		};
++		for (const [from, to, line] of this.links()) {
++			const a = from.rect, b = to.rect;
++			const forward = b.x >= a.x + a.width - 10;
++			const stacked = a.x === b.x;
++			const vertical = !forward && !stacked;
++			const x1 = vertical ? a.x + a.width / 2 : forward ? a.x + a.width : a.x;
++			const y1 = vertical ? (b.y > a.y ? a.y + a.height : a.y) : a.y + this.offsetOfLine(from, line);
++			const x2 = vertical ? b.x + b.width / 2 : b.x;
++			const y2 = vertical ? (b.y > a.y ? b.y : b.y + b.height) : b.y + 17;
++			const bend = stacked ? -canvasStackBend(y2 - y1, this.scale) : forward ? Math.max(70, (x2 - x1) / 2) : 0;
++			const bendY = vertical ? (y2 - y1) / 2 : 0;
++			const wire = create('path', { d: `M ${x1} ${y1} C ${x1 + bend} ${y1 + bendY}, ${stacked ? x2 + bend : x2 - bend} ${y2 - bendY}, ${x2} ${y2}`, class: 'wire', pathLength: '1' });
++			fragment.append(wire, create('circle', { cx: String(x2), cy: String(y2), r: '7', class: 'wire-end' }));
++		}
++		this.wires.replaceChildren(fragment);
++	}
++
++	/** Places importing files on the left and the files they use to the right */
++	private arrange(keepLayout?: IEditorGroup): void {
++		const cards = [...this.cards.values()];
++		const size = (card: CanvasCard) => {
++			const editor = this.editorOf(card.group);
++			const model = editor?.getModel();
++			if (!editor || !model) {
++				return { width: 640, height: 460 };
++			}
++			// Just large enough for the code, so that more of it fits on screen
++			let longest = 0;
++			for (let line = 1; line <= Math.min(model.getLineCount(), 200); line++) {
++				longest = Math.max(longest, model.getLineMaxColumn(line));
++			}
++			const { typicalHalfwidthCharacterWidth, lineHeight } = editor.getOption(EditorOption.fontInfo);
++			return {
++				width: Math.min(640, Math.max(400, longest * typicalHalfwidthCharacterWidth + 100)),
++				height: Math.min(760, Math.max(260, model.getLineCount() * lineHeight + 84))
++			};
++		};
++		const sizes = new Map(cards.map(card => [card, size(card)]));
++		const filled = canvasColumns(sizes, this.links(), { width: Math.max(1, this.root.clientWidth - 80), height: Math.max(1, this.root.clientHeight - 110) });
++		const heights = filled.map(column => column.reduce((sum, card) => sum + sizes.get(card)!.height + GAP_Y, -GAP_Y));
++		const tallest = Math.max(...heights);
++		let x = 0;
++		filled.forEach((column, index) => {
++			let y = (tallest - heights[index]) / 2;
++			for (const card of column) {
++				const { width, height } = sizes.get(card)!;
++				card.rect = { x, y, width, height };
++				card.apply(card.group === keepLayout);
++				y += height + GAP_Y;
++			}
++			x += Math.max(...column.map(card => card.rect.width)) + GAP_X;
++		});
++	}
++
++	// --- Moving around
++
++	private bounds(cards: Iterable<CanvasCard>): IRect {
++		const rects = [...cards].map(card => card.rect);
++		const x = Math.min(...rects.map(rect => rect.x)), y = Math.min(...rects.map(rect => rect.y));
++		return { x, y, width: Math.max(...rects.map(rect => rect.x + rect.width)) - x, height: Math.max(...rects.map(rect => rect.y + rect.height)) - y };
++	}
++
++	private fitView(cards: Iterable<CanvasCard> = this.cards.values(), max = 1): { scale: number; x: number; y: number } {
++		const { width, height } = this.container.getBoundingClientRect();
++		const box = this.bounds(cards);
++		const scale = Math.max(MIN_SCALE, Math.min(max, (width - 80) / box.width, (height - 110) / box.height));
++		return { scale, x: (width - box.width * scale) / 2 - box.x * scale, y: (height - box.height * scale) / 2 - box.y * scale + 10 };
++	}
++
++	fit(animate: boolean): void {
++		if (this.cards.size) {
++			this.setView(this.fitView(), animate);
++			this.fitted = true;
++		}
++	}
++
++	focusActive(): void {
++		const card = this.cards.get(this.part.activeGroup.id);
++		if (card) {
++			this.focusCard(card);
++		}
++	}
++
++	private focusCard(card: CanvasCard): void {
++		this.setView(this.fitView([card], 1), true);
++		this.part.activateGroup(card.group).focus();
++	}
++
++	private reveal(cards: CanvasCard[]): void {
++		this.setView(this.fitView(cards, Math.max(this.scale, 0.75)), true);
++	}
++
++	private zoomBy(factor: number): void {
++		const { width, height } = this.container.getBoundingClientRect();
++		this.zoomAt(width / 2, height / 2, factor, true);
++	}
++
++	private zoomAt(px: number, py: number, factor: number, animate: boolean): void {
++		const scale = Math.min(MAX_SCALE, Math.max(MIN_SCALE, this.scale * factor));
++		const ratio = scale / this.scale;
++		this.setView({ scale, x: px - (px - this.x) * ratio, y: py - (py - this.y) * ratio }, animate, 200);
++	}
++
++	private setView(view: { scale: number; x: number; y: number }, animate: boolean, duration = 520): void {
++		this.fitted = false;
++		// A computed style read can force all editor layouts during shutdown.
++		// Only an interrupted zoom differs from the last inline transform.
++		const before = animate && this.animate
++			? (this.zoomAnimation?.playState === 'running' ? getWindow(this.root).getComputedStyle(this.world).transform : this.world.style.transform || 'none')
++			: undefined;
++		this.scale = view.scale;
++		this.x = view.x;
++		this.y = view.y;
++		const transform = `translate(${view.x}px, ${view.y}px) scale(${view.scale})`;
++		this.zoomAnimation?.cancel();
++		this.world.style.transform = transform;
++		this.zoomAnimation = before ? this.world.animate([{ transform: before }, { transform }], { duration, easing: EASE }) : undefined;
++		// Panning only moves the world and the dots. Avoid invalidating inherited
++		// custom properties in every live editor or rebuilding the zoom controls.
++		this.root.style.backgroundPosition = `${view.x}px ${view.y}px`;
++		const scale = String(view.scale);
++		if (this.root.style.getPropertyValue('--canvas-scale') === scale) {
++			return;
++		}
++		this.root.style.setProperty('--canvas-scale', scale);
++		this.root.classList.toggle('far', view.scale < 0.6);
++		this.zoomLabel.textContent = `${Math.round(view.scale * 100)}%`;
++		this.zoomLabel.setAttribute('aria-label', localize('canvasZoom', "Show All Files, {0}%", Math.round(view.scale * 100)));
++	}
++
++	private onWheel(e: WheelEvent): void {
++		if (this.closing || !this.root.classList.contains('ready')) {
++			return;
++		}
++		const rect = this.root.getBoundingClientRect();
++		if (e.ctrlKey || e.metaKey) {
++			e.preventDefault();
++			e.stopPropagation();
++			this.zoomAt(e.clientX - rect.left, e.clientY - rect.top, Math.exp(-e.deltaY * (e.deltaMode ? 0.05 : 0.01)), false);
++			return;
++		}
++		// The file you are working in scrolls. Everything else moves the canvas.
++		const inActive = isHTMLElement(e.target) && !!e.target.closest('.editor-canvas-card.active');
++		if (inActive && this.scale >= 0.6) {
++			return;
++		}
++		e.preventDefault();
++		e.stopPropagation();
++		const step = e.deltaMode ? 40 : 1;
++		this.setView({ scale: this.scale, x: this.x - e.deltaX * step, y: this.y - e.deltaY * step }, false);
++	}
++
++	private onPointerDown(e: PointerEvent): void {
++		if (this.closing || !this.root.classList.contains('ready') || e.button !== 0 || !isHTMLElement(e.target) || e.target.closest('.editor-canvas-controls, .action-item, .monaco-breadcrumbs')) {
++			return;
++		}
++		const element = e.target.closest('.editor-canvas-card');
++		const card = [...this.cards.values()].find(candidate => candidate.element === element);
++		const resizing = e.target === card?.resizer;
++		const onHandle = resizing || e.target === card?.label || e.target === card?.shield || !!e.target.closest('.title');
++		if (card && !onHandle) {
++			return; // typing and selecting in the real editor
++		}
++		if (card) {
++			this.part.activateGroup(card.group);
++			card.element.style.zIndex = String(++this.topmost);
++		}
++
++		const startX = e.clientX, startY = e.clientY;
++		const rect = card ? { ...card.rect } : undefined;
++		const view = { x: this.x, y: this.y };
++		const window = getWindow(this.root);
++		const drag = this.drag.value = new DisposableStore();
++		drag.add(addDisposableListener(window, EventType.POINTER_MOVE, move => {
++			const dx = move.clientX - startX, dy = move.clientY - startY;
++			if (card && rect) {
++				card.rect = resizing
++					? { ...rect, width: Math.max(280, rect.width + dx / this.scale), height: Math.max(160, rect.height + dy / this.scale) }
++					: { ...rect, x: rect.x + dx / this.scale, y: rect.y + dy / this.scale };
++				this.fitted = false;
++				card.apply();
++				this.drawWires();
++			} else {
++				this.setView({ scale: this.scale, x: view.x + dx, y: view.y + dy }, false);
++			}
++		}));
++		for (const event of [EventType.POINTER_UP, 'pointercancel', EventType.BLUR]) {
++			drag.add(addDisposableListener(window, event, () => this.drag.clear()));
++		}
++	}
++}
+diff --git a/src/vs/workbench/contrib/editorCanvas/browser/media/editorCanvas.css b/src/vs/workbench/contrib/editorCanvas/browser/media/editorCanvas.css
+new file mode 100644
+index 00000000..7ca124e8
+--- /dev/null
++++ b/src/vs/workbench/contrib/editorCanvas/browser/media/editorCanvas.css
+@@ -0,0 +1,209 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++.has-editor-canvas {
++	/* Anchor the absolute canvas to the content box inside floating panel gutters. */
++	position: relative;
++}
++
++.has-editor-canvas > :not(.editor-canvas) {
++	visibility: hidden;
++}
++
++.editor-canvas {
++	position: absolute;
++	inset: 0;
++	z-index: 5;
++	overflow: clip;
++	visibility: visible;
++	touch-action: none;
++	background-color: var(--vscode-editorGroupHeader-tabsBackground, var(--vscode-editor-background));
++	background-image: radial-gradient(circle at center, color-mix(in srgb, var(--vscode-foreground) 16%, transparent) 1px, transparent 1.4px);
++	background-size: max(calc(28px * var(--canvas-scale, 1)), 14px) max(calc(28px * var(--canvas-scale, 1)), 14px);
++}
++
++.editor-canvas-world {
++	/* A one-pixel reference gives floating widgets the live scale during a zoom. */
++	width: 1px;
++	height: 1px;
++	position: absolute;
++	top: 0;
++	left: 0;
++	transform-origin: 0 0;
++}
++
++.editor-canvas-card {
++	position: absolute;
++	transform-origin: 0 0;
++	border-radius: 10px;
++	box-shadow: 0 0 0 1px color-mix(in srgb, var(--vscode-foreground) 14%, transparent), 0 18px 50px var(--vscode-widget-shadow);
++}
++
++.editor-canvas-card.active {
++	z-index: 5;
++	box-shadow: 0 0 0 calc(1.5px / var(--canvas-scale, 1)) var(--vscode-focusBorder), 0 22px 60px var(--vscode-widget-shadow);
++}
++
++.editor-canvas-card.front {
++	z-index: 10;
++}
++
++.editor-canvas-card-host {
++	position: absolute;
++	inset: 0;
++	overflow: clip;
++	border-radius: inherit;
++	background: var(--vscode-editor-background);
++}
++
++.editor-canvas-card-host > .editor-group-container {
++	width: 100%;
++	height: 100%;
++}
++
++/* The name keeps its size on screen, however far you zoom out */
++.editor-canvas-card-label {
++	position: absolute;
++	bottom: 100%;
++	left: 0;
++	padding: 0 2px 7px;
++	transform-origin: 0 100%;
++	transform: scale(min(4, calc(1 / var(--canvas-scale, 1))));
++	max-width: calc(100% * max(0.25, var(--canvas-scale, 1)));
++	overflow: hidden;
++	text-overflow: ellipsis;
++	font-size: 12px;
++	font-weight: 500;
++	line-height: 16px;
++	white-space: nowrap;
++	color: var(--vscode-descriptionForeground);
++	cursor: grab;
++}
++
++/* Keep the label and its gap within the space between adjacent rows. */
++.editor-canvas.far .editor-canvas-card-label {
++	font-size: 19px;
++	font-weight: 600;
++	line-height: 23px;
++	/* The world has 90px between rows. Leave room for both the title and
++	 * its baseline gap even at the 3.25x counter-scale. Mask wires behind it. */
++	padding-bottom: clamp(3px, calc(90px * var(--canvas-scale) - 25px), 6px);
++	background-color: var(--vscode-editorGroupHeader-tabsBackground, var(--vscode-editor-background));
++	background-clip: content-box;
++	transform: scale(min(3.25, calc(1 / var(--canvas-scale))));
++	max-width: calc(100% * max(0.308, var(--canvas-scale)));
++	color: var(--vscode-foreground);
++}
++
++.editor-canvas-card.active > .editor-canvas-card-label {
++	color: var(--vscode-foreground);
++}
++
++.editor-canvas-card-shield {
++	display: none;
++	position: absolute;
++	inset: 0;
++	cursor: grab;
++}
++
++.editor-canvas.far .editor-canvas-card-shield {
++	display: block;
++}
++
++.editor-canvas-card-resizer {
++	position: absolute;
++	right: -6px;
++	bottom: -6px;
++	width: 18px;
++	height: 18px;
++	cursor: nwse-resize;
++}
++
++.editor-canvas-wires {
++	position: absolute;
++	top: 0;
++	left: 0;
++	width: 1px;
++	height: 1px;
++	overflow: visible;
++	pointer-events: none;
++}
++
++.editor-canvas-wires .wire {
++	fill: none;
++	stroke: var(--vscode-focusBorder);
++	stroke-width: calc(2.25px / var(--canvas-scale, 1));
++	stroke-dasharray: 1;
++	stroke-dashoffset: 0;
++	opacity: 0.9;
++}
++
++.editor-canvas-wires .wire-end {
++	fill: var(--vscode-focusBorder);
++}
++
++.editor-canvas:not(.ready) .wire,
++.editor-canvas:not(.ready) .wire-end {
++	opacity: 0;
++}
++
++.editor-canvas-controls {
++	position: absolute;
++	right: 14px;
++	bottom: 14px;
++	z-index: 20;
++	display: flex;
++	padding: 3px;
++	border-radius: 8px;
++	background: var(--vscode-editorWidget-background);
++	box-shadow: 0 0 0 1px var(--vscode-editorWidget-border, transparent), 0 6px 20px var(--vscode-widget-shadow);
++}
++
++.editor-canvas-controls button {
++	min-width: 28px;
++	height: 24px;
++	border: 0;
++	border-radius: 5px;
++	background: transparent;
++	color: var(--vscode-editorWidget-foreground, var(--vscode-foreground));
++	font: inherit;
++	font-size: 12px;
++	font-variant-numeric: tabular-nums;
++	cursor: pointer;
++}
++
++.editor-canvas-controls button:nth-child(2) {
++	min-width: 48px;
++}
++
++.editor-canvas-controls button:hover {
++	background: var(--vscode-toolbar-hoverBackground);
++}
++
++.editor-canvas.preparing .editor-canvas-card {
++	border-radius: 0;
++	box-shadow: none;
++}
++
++.editor-canvas.leaving .editor-canvas-card:not(.front) {
++	opacity: 0;
++	transition: opacity 100ms ease-out;
++}
++
++.editor-canvas.preparing .editor-canvas-card:not(.front),
++.editor-canvas:not(.ready) .editor-canvas-card-label,
++.editor-canvas:not(.ready) .editor-canvas-controls {
++	visibility: hidden;
++}
++
++.editor-canvas-controls button:focus-visible {
++	outline: 1px solid var(--vscode-focusBorder);
++	outline-offset: -1px;
++}
++
++.editor-canvas-card:not(.active),
++.editor-canvas-controls {
++	outline: 1px solid var(--vscode-contrastBorder, transparent);
++}
+diff --git a/src/vs/workbench/contrib/editorCanvas/common/editorCanvasLayout.ts b/src/vs/workbench/contrib/editorCanvas/common/editorCanvasLayout.ts
+new file mode 100644
+index 00000000..84c151c2
+--- /dev/null
++++ b/src/vs/workbench/contrib/editorCanvas/common/editorCanvasLayout.ts
+@@ -0,0 +1,144 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import { posix } from '../../../../base/common/path.js';
++
++export const GAP_X = 150;
++export const GAP_Y = 90;
++
++export interface ICanvasSize { width: number; height: number }
++export interface ICanvasRect extends ICanvasSize { x: number; y: number }
++
++/** Even the tightest grid needs a row for every column it cannot fit.
++ * Bound the initial zoom before editor models and import links are available.
++ */
++export function canvasTakeoffScale(count: number, width: number, height: number): number {
++	let largest = 0;
++	for (let columns = 1; columns <= count; columns++) {
++		const rows = Math.ceil(count / columns);
++		largest = Math.max(largest, Math.min((width - 80) / (columns * (400 + GAP_X) - GAP_X), (height - 110) / (rows * (260 + GAP_Y) - GAP_Y)));
++	}
++	return Math.min(1, Math.max(0.8, largest));
++}
++
++/** Convert the original editor or tab from viewport pixels into the fitted world's coordinates.
++ * The editor starts at native text size. Other files travel as thumbnails inside their tab bounds.
++ */
++export function canvasFlight(origin: ICanvasRect, card: ICanvasRect, view: { x: number; y: number; scale: number }, active: boolean, initialScale = 1) {
++	const scale = active ? initialScale / view.scale : Math.min(1, origin.width / (card.width * view.scale), origin.height / (card.height * view.scale));
++	const dx = active ? 0 : (origin.width / view.scale - card.width * scale) / 2;
++	const dy = active ? 0 : (origin.height / view.scale - card.height * scale) / 2;
++	return {
++		x: (origin.x - view.x) / view.scale + dx - card.x,
++		y: (origin.y - view.y) / view.scale + dy - card.y,
++		scale
++	};
++}
++
++/** A vertical stack needs a clear lane outside the intervening cards.
++ * A cubic with equal control offsets reaches three quarters of the offset.
++ * Keep it within both the column gap and the 40px fitted margin.
++ */
++export function canvasStackBend(distance: number, scale: number): number {
++	return Math.min(GAP_X, 44 / scale, 42 + Math.abs(distance) / 20);
++}
++
++export interface ICanvasReference { offset: number; paths: string[] }
++
++/** Resolve only literal, file-relative references. Never read unopened files or guess a package root. */
++export function canvasReferences(path: string, text: string): ICanvasReference[] {
++	const directory = posix.dirname(path);
++	const result: ICanvasReference[] = [];
++	const extension = posix.extname(path).toLowerCase();
++	if (extension === '.py') {
++		for (const match of text.matchAll(/^[ \t]*from\s+(\.+)([\w.]+)\s+import\b/gm)) {
++			const base = posix.join(directory, '../'.repeat(match[1].length - 1), match[2].replaceAll('.', '/'));
++			result.push({ offset: match.index, paths: [base + '.py', base + '/__init__.py'] });
++		}
++		return result;
++	}
++
++	const script = /^\.[cm]?[jt]sx?$/.test(extension);
++	const pattern = script ? /(?:\bfrom\s*|\bimport\s*\(?\s*|\brequire\(\s*)(['"])(\.\.?\/[^'"\n]+)\1/g
++		: /^(?:\.css|\.scss|\.less)$/.test(extension) ? /@import\s*(?:url\(\s*)?(['"])([^'"\n]+)\1/g
++		: /^\.html?$/.test(extension) ? /\b(?:src|href)\s*=\s*(['"])([^'"\n]+)\1/gi
++		: /^\.(?:c|cc|cpp|h|hpp)$/.test(extension) ? /^[ \t]*#\s*include\s*(")([^"\n]+)"/gm
++		: undefined;
++	if (pattern) {
++		for (const match of text.matchAll(pattern)) {
++			const relative = match[2].split(/[?#]/, 1)[0];
++			if (!relative || relative.startsWith('/') || relative.includes(':')) {
++				continue;
++			}
++			const base = posix.join(directory, relative);
++			const paths = [base];
++			if (script) {
++				const stem = base.replace(/\.[cm]?jsx?$/, '');
++				for (const suffix of ['.ts', '.tsx', '.js', '.jsx', '.mts', '.cts', '.mjs', '.cjs', '.css', '.json', '/index.ts', '/index.tsx', '/index.js']) {
++					paths.push(stem + suffix);
++				}
++			}
++			result.push({ offset: match.index, paths });
++		}
++	}
++	return result;
++}
++
++/** Keep import chains together when they fit. For long chains, fans and portrait windows,
++ * compare balanced arrangements at the actual viewport size instead of assuming a wide grid.
++ */
++export function canvasColumns<T>(sizes: ReadonlyMap<T, ICanvasSize>, links: readonly [T, T, number][], viewport: ICanvasSize): T[][] {
++	const incoming = new Map([...sizes.keys()].map(card => [card, 0]));
++	const children = new Map<T, T[]>();
++	for (const [from, to] of links) {
++		const targets = children.get(from) ?? [];
++		targets.push(to);
++		children.set(from, targets);
++		incoming.set(to, incoming.get(to)! + 1);
++	}
++
++	const depth = new Map<T, number>();
++	const queue = [...sizes.keys()].filter(card => !incoming.get(card));
++	for (const card of queue) {
++		for (const target of children.get(card) ?? []) {
++			depth.set(target, Math.max(depth.get(target) ?? 0, (depth.get(card) ?? 0) + 1));
++			const remaining = incoming.get(target)! - 1;
++			incoming.set(target, remaining);
++			if (!remaining) {
++				queue.push(target);
++			}
++		}
++	}
++
++	const ordered = [...sizes.keys()].sort((a, b) => (depth.get(a) ?? 0) - (depth.get(b) ?? 0));
++	const levels: T[][] = [];
++	for (const card of ordered) {
++		(levels[depth.get(card) ?? 0] ??= []).push(card);
++	}
++	const fit = (columns: T[][]) => {
++		let width = -GAP_X;
++		let height = 0;
++		for (const column of columns) {
++			width += Math.max(...column.map(card => sizes.get(card)!.width)) + GAP_X;
++			height = Math.max(height, column.reduce((sum, card) => sum + sizes.get(card)!.height + GAP_Y, -GAP_Y));
++		}
++		return Math.min(viewport.width / width, viewport.height / height);
++	};
++
++	let best = levels;
++	let score = fit(levels) * (links.length ? 1.2 : 1);
++	for (let count = 1; count <= ordered.length; count++) {
++		const columns: T[][] = [];
++		for (let i = 0; i < count; i++) {
++			columns.push(ordered.slice(Math.floor(i * ordered.length / count), Math.floor((i + 1) * ordered.length / count)));
++		}
++		const candidate = fit(columns);
++		if (candidate > score) {
++			best = columns;
++			score = candidate;
++		}
++	}
++	return best;
++}
+diff --git a/src/vs/workbench/contrib/editorCanvas/test/browser/editorCanvas.test.ts b/src/vs/workbench/contrib/editorCanvas/test/browser/editorCanvas.test.ts
+new file mode 100644
+index 00000000..f562fb5d
+--- /dev/null
++++ b/src/vs/workbench/contrib/editorCanvas/test/browser/editorCanvas.test.ts
+@@ -0,0 +1,194 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { KeyCodeChord } from '../../../../../base/common/keybindings.js';
++import { KeyCode } from '../../../../../base/common/keyCodes.js';
++import { DisposableStore } from '../../../../../base/common/lifecycle.js';
++import { OperatingSystem } from '../../../../../base/common/platform.js';
++import { URI } from '../../../../../base/common/uri.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { Context } from '../../../../../platform/contextkey/browser/contextKeyService.js';
++import { KeybindingsRegistry } from '../../../../../platform/keybinding/common/keybindingsRegistry.js';
++import { IEditorGroupsService, GroupDirection } from '../../../../services/editor/common/editorGroupsService.js';
++import { createEditorPart, registerTestFileEditor, workbenchInstantiationService, workbenchTeardown } from '../../../../test/browser/workbenchTestServices.js';
++import { FileEditorInput } from '../../../files/browser/editors/fileEditorInput.js';
++import '../../browser/editorCanvas.contribution.js';
++import { EditorCanvasService } from '../../browser/editorCanvas.js';
++import { GAP_Y } from '../../common/editorCanvasLayout.js';
++
++suite('Editor Canvas', () => {
++	const disposables = new DisposableStore();
++	teardown(() => disposables.clear());
++	ensureNoDisposablesAreLeakedInTestSuite();
++
++	test('toggles with Control+Command+M on macOS and Ctrl+Alt+Space on Windows and Linux', () => {
++		const chords = (os: OperatingSystem) => KeybindingsRegistry.getDefaultKeybindingsForOS(os)
++			.filter(item => item.command === 'workbench.action.toggleEditorCanvas')
++			.map(item => item.keybinding?.chords);
++
++		assert.deepStrictEqual(chords(OperatingSystem.Macintosh), [[new KeyCodeChord(true, false, false, true, KeyCode.KeyM)]]);
++		for (const os of [OperatingSystem.Windows, OperatingSystem.Linux]) {
++			assert.deepStrictEqual(chords(os), [[new KeyCodeChord(true, false, true, false, KeyCode.Space)]]);
++		}
++	});
++
++	function enabled(os: OperatingSystem, command: string, ...keys: string[]): boolean {
++		const context = new Context(1, null);
++		for (const key of keys) {
++			context.setValue(key, true);
++		}
++		const bindings = KeybindingsRegistry.getDefaultKeybindingsForOS(os).filter(item => item.command === 'workbench.action.' + command);
++		assert.strictEqual(bindings.length, 1);
++		return bindings[0].when?.evaluate(context) ?? true;
++	}
++
++	for (const key of ['suggestWidgetVisible', 'terminalSuggestWidgetVisible']) {
++		test(`Ctrl+Alt+Space leaves suggestion focus to ${key}`, () => {
++			for (const os of [OperatingSystem.Windows, OperatingSystem.Linux]) {
++				assert.strictEqual(enabled(os, 'toggleEditorCanvas'), true);
++				assert.strictEqual(enabled(os, 'toggleEditorCanvas', key), false);
++			}
++			assert.strictEqual(enabled(OperatingSystem.Macintosh, 'toggleEditorCanvas', key), true);
++		});
++	}
++
++	test('Replace One keeps Ctrl/Cmd+Shift+1 while Find or its editor has focus', () => {
++		for (const os of [OperatingSystem.Windows, OperatingSystem.Linux, OperatingSystem.Macintosh]) {
++			const fit = (...keys: string[]) => enabled(os, 'editorCanvas.fit', 'editorCanvasActive', ...keys);
++			assert.strictEqual(enabled(os, 'editorCanvas.fit'), false);
++			assert.strictEqual(fit('editorFocus'), true);
++			assert.strictEqual(fit('findWidgetVisible', 'findWidgetFocused'), false);
++			assert.strictEqual(fit('findWidgetVisible', 'editorFocus'), false);
++		}
++	});
++
++	test('terminal keeps Ctrl+Shift+2 while Command+Shift+2 still zooms on Mac', () => {
++		for (const os of [OperatingSystem.Windows, OperatingSystem.Linux, OperatingSystem.Macintosh]) {
++			assert.strictEqual(enabled(os, 'editorCanvas.focusActive'), false);
++			assert.strictEqual(enabled(os, 'editorCanvas.focusActive', 'editorCanvasActive'), true);
++			assert.strictEqual(enabled(os, 'editorCanvas.focusActive', 'editorCanvasActive', 'terminalFocus'), os === OperatingSystem.Macintosh);
++			assert.strictEqual(enabled(os, 'toggleEditorCanvas', 'terminalFocus'), os === OperatingSystem.Macintosh);
++		}
++	});
++
++	test('canvas uses the editor content origin inside floating panel gutters', async () => {
++		const services = workbenchInstantiationService(undefined, disposables);
++		disposables.add(registerTestFileEditor());
++		const part = await createEditorPart(services, disposables);
++		services.stub(IEditorGroupsService, part);
++		const canvas = disposables.add(services.createInstance(EditorCanvasService));
++		const group = part.activeGroup;
++		const input = disposables.add(services.createInstance(FileEditorInput, URI.file('/canvas/main.ts'), undefined, undefined, undefined, undefined, undefined, undefined));
++		const content = group.element.closest<HTMLElement>('.content')!;
++		const host = content.parentElement!;
++		const frame = document.body.appendChild(document.createElement('div'));
++		frame.style.cssText = 'position: absolute; inset: 0; padding: 1px 5px;';
++		frame.appendChild(host);
++		try {
++			await group.openEditor(input, { pinned: true });
++			const before = content.getBoundingClientRect();
++			await canvas.toggle();
++			const root = group.element.closest('.editor-canvas')!;
++			assert.strictEqual(root.getBoundingClientRect().left, before.left);
++			assert.strictEqual(root.getBoundingClientRect().top, before.top);
++			await canvas.toggle();
++			assert.strictEqual(group.activeEditor, input);
++		} finally {
++			frame.remove();
++			await workbenchTeardown(services);
++		}
++	});
++
++	test('overview labels stay inside the row gap even below 30 percent', () => {
++		const root = document.body.appendChild(document.createElement('div'));
++		root.className = 'editor-canvas far ready';
++		try {
++			const label = root.appendChild(document.createElement('div'));
++			label.className = 'editor-canvas-card-label';
++			label.textContent = 'forecast.ts';
++			for (const scale of [0.02, 0.19, 0.28, 0.3, 0.31, 0.34, 0.54]) {
++				root.style.setProperty('--canvas-scale', String(scale));
++				const height = label.getBoundingClientRect().height;
++				assert.ok(height > 0 && height < GAP_Y, `Label height ${height} at scale ${scale}`);
++			}
++		} finally {
++			root.remove();
++		}
++	});
++
++	test('saving during a canvas session preserves the permanent grid', async () => {
++		const services = workbenchInstantiationService(undefined, disposables);
++		disposables.add(registerTestFileEditor());
++		const part = await createEditorPart(services, disposables);
++		services.stub(IEditorGroupsService, part);
++		const canvas = disposables.add(services.createInstance(EditorCanvasService));
++		try {
++			for (const name of ['a.ts', 'b.ts']) {
++				const input = disposables.add(services.createInstance(FileEditorInput, URI.file('/canvas/' + name), undefined, undefined, undefined, undefined, undefined, undefined));
++				await part.activeGroup.openEditor(input, { pinned: true });
++			}
++			await canvas.toggle();
++			assert.strictEqual(part.count, 2);
++			const savedCount = () => {
++				// oxlint-disable-next-line local/code-no-bracket-notation-for-identifiers -- Inspect the protected persistence hook without replacing the live part.
++				const root = part['loadState']()?.serializedGrid.root;
++				return root?.type === 'branch' ? root.data.length : 0;
++			};
++			part.testSaveState();
++			assert.strictEqual(savedCount(), 1);
++			await canvas.toggle();
++			part.addGroup(part.activeGroup, GroupDirection.RIGHT);
++			part.testSaveState();
++			assert.strictEqual(savedCount(), 2);
++		} finally {
++			part.clearState();
++			await workbenchTeardown(services);
++		}
++	});
++
++	test('round trips shared inputs, tab order, preview and sticky state in locked splits', async () => {
++		const instantiationService = workbenchInstantiationService(undefined, disposables);
++		disposables.add(registerTestFileEditor());
++		const part = await createEditorPart(instantiationService, disposables);
++		instantiationService.stub(IEditorGroupsService, part);
++		const canvas = disposables.add(instantiationService.createInstance(EditorCanvasService));
++		const file = (name: string) => disposables.add(instantiationService.createInstance(FileEditorInput, URI.file('/canvas/' + name), undefined, undefined, undefined, undefined, undefined, undefined));
++		const a = file('a.ts'), b = file('b.ts'), shared = file('shared.ts');
++		const left = part.activeGroup;
++		await left.openEditor(a, { sticky: true });
++		await left.openEditor(b, { pinned: false });
++		await left.openEditor(shared, { pinned: true });
++		const right = part.addGroup(left, GroupDirection.RIGHT);
++		await right.openEditor(shared, { pinned: true });
++		right.lock(true);
++
++		const tabCount = () => left.element.querySelectorAll(':scope > .title .tabs-container > .tab').length;
++		const counts: number[] = [];
++		disposables.add(part.onDidAddGroup(() => counts.push(tabCount())));
++		try {
++			for (let i = 0; i < 3; i++) {
++				counts.length = 0;
++				await canvas.toggle();
++				assert.deepStrictEqual(counts, [3, 3], 'keep the complete original tab strip until the canvas takes over');
++				assert.strictEqual(tabCount(), 1);
++				assert.strictEqual(part.count, 4);
++				assert.ok(part.groups.every(group => group.count === 1));
++				await canvas.toggle();
++				assert.strictEqual(part.count, 2);
++				assert.strictEqual(tabCount(), 3);
++				assert.deepStrictEqual(left.editors.map(editor => editor.getName()), ['a.ts', 'b.ts', 'shared.ts']);
++				assert.strictEqual(left.previewEditor, b);
++				assert.ok(left.isSticky(a));
++				assert.strictEqual(left.activeEditor, shared);
++				assert.strictEqual(right.activeEditor, shared);
++				assert.strictEqual(part.activeGroup, right);
++				assert.ok(right.isLocked);
++			}
++		} finally {
++			await workbenchTeardown(instantiationService);
++		}
++	});
++});
+diff --git a/src/vs/workbench/contrib/editorCanvas/test/browser/editorCanvasWidgets.test.ts b/src/vs/workbench/contrib/editorCanvas/test/browser/editorCanvasWidgets.test.ts
+new file mode 100644
+index 00000000..b917960d
+--- /dev/null
++++ b/src/vs/workbench/contrib/editorCanvas/test/browser/editorCanvasWidgets.test.ts
+@@ -0,0 +1,86 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import * as dom from '../../../../../base/browser/dom.js';
++import { mainWindow } from '../../../../../base/browser/window.js';
++import { toDisposable } from '../../../../../base/common/lifecycle.js';
++import { mock } from '../../../../../base/test/common/mock.js';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { ContentWidgetPositionPreference } from '../../../../../editor/browser/editorBrowser.js';
++import { CodeEditorWidget } from '../../../../../editor/browser/widget/codeEditor/codeEditorWidget.js';
++import { SuggestDetailsOverlay, SuggestDetailsWidget } from '../../../../../editor/contrib/suggest/browser/suggestWidgetDetails.js';
++import { createCodeEditorServices } from '../../../../../editor/test/browser/testCodeEditor.js';
++import { createTextModel } from '../../../../../editor/test/common/testTextModel.js';
++import { IMarkdownRendererService } from '../../../../../platform/markdown/browser/markdownRenderer.js';
++import { IThemeService } from '../../../../../platform/theme/common/themeService.js';
++
++suite('Editor Canvas widgets', () => {
++	const store = ensureNoDisposablesAreLeakedInTestSuite();
++
++	function createEditor(scale: number) {
++		const frame = dom.append(mainWindow.document.body, dom.$('div'));
++		store.add(toDisposable(() => frame.remove()));
++		frame.style.cssText = `position:fixed; left:30px; top:20px; padding:20px; transform-origin:0 0; transform:scale(${scale})`;
++		dom.setTransformedFrame(frame, () => ({ left: 30, top: 20, scale }));
++		const services = createCodeEditorServices(store);
++		const editor = store.add(services.createInstance(CodeEditorWidget, dom.append(frame, dom.$('div')), {
++			lineHeight: 20, fixedOverflowWidgets: true, minimap: { enabled: false }
++		}, { contributions: [] }));
++		editor.setModel(store.add(createTextModel('line\n'.repeat(10))));
++		editor.layout({ width: 400, height: 240 });
++		editor.render(true);
++		return { editor, services, frame };
++	}
++
++	function near(actual: number, expected: number): void {
++		assert.ok(Math.abs(actual - expected) < 1, `expected ${expected}px, got ${actual}px`);
++	}
++
++	for (const scale of [0.7, 1, 1.4]) {
++		test(`measured content widget touches the line above which it opens at ${scale}`, () => {
++			const { editor } = createEditor(scale);
++			const node = dom.$('div');
++			dom.size(node, 100, 40);
++			editor.addContentWidget({
++				getId: () => 'test.measured', getDomNode: () => node, allowEditorOverflow: true,
++				beforeRender: () => null,
++				getPosition: () => ({ position: { lineNumber: 6, column: 1 }, preference: [ContentWidgetPositionPreference.ABOVE] })
++			});
++			editor.render(true);
++			near(node.getBoundingClientRect().bottom, editor.getDomNode()!.getBoundingClientRect().top + editor.getTopForLineNumber(6) * scale);
++		});
++
++		test(`fixed overlay preserves editor offsets at ${scale}`, () => {
++			const { editor } = createEditor(scale);
++			const node = dom.$('div');
++			editor.addOverlayWidget({
++				getId: () => 'test.fixed', getDomNode: () => node, allowEditorOverflow: true,
++				getPosition: () => ({ preference: { top: 80, left: 100 } })
++			});
++			editor.render(true);
++			const origin = editor.getDomNode()!.getBoundingClientRect();
++			const rect = node.getBoundingClientRect();
++			near(rect.top - origin.top, 80 * scale);
++			near(rect.left - origin.left, 100 * scale);
++		});
++
++		test(`suggestion details fit against the left edge of a right-aligned list at ${scale}`, () => {
++			const { editor, services, frame } = createEditor(scale);
++			const widget = store.add(new SuggestDetailsWidget(editor, services.get(IThemeService), new class extends mock<IMarkdownRendererService>() { }));
++			const details = store.add(new SuggestDetailsOverlay(widget, editor));
++			const list = dom.append(frame, dom.$('div'));
++			list.style.cssText = `position:absolute; top:80px; left:${(mainWindow.innerWidth - 30) / scale - 120}px; width:100px; height:120px`;
++			widget.layout(220, 80);
++			details.show();
++			details.placeAtAnchor(list, true);
++			editor.render(true);
++			const rect = details.getDomNode().getBoundingClientRect();
++			const anchor = list.getBoundingClientRect();
++			near(rect.top, anchor.top);
++			near(rect.right, anchor.left - widget.getLayoutInfo().borderWidth * scale);
++		});
++	}
++});
+diff --git a/src/vs/workbench/contrib/editorCanvas/test/common/editorCanvasLayout.test.ts b/src/vs/workbench/contrib/editorCanvas/test/common/editorCanvasLayout.test.ts
+new file mode 100644
+index 00000000..8f9944ea
+--- /dev/null
++++ b/src/vs/workbench/contrib/editorCanvas/test/common/editorCanvasLayout.test.ts
+@@ -0,0 +1,98 @@
++/*---------------------------------------------------------------------------------------------
++ *  Copyright (c) Microsoft Corporation. All rights reserved.
++ *  Licensed under the MIT License. See License.txt in the project root for license information.
++ *--------------------------------------------------------------------------------------------*/
++
++import assert from 'assert';
++import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
++import { canvasColumns, canvasFlight, canvasReferences, canvasStackBend, canvasTakeoffScale } from '../../common/editorCanvasLayout.js';
++
++suite('Editor Canvas layout', () => {
++	ensureNoDisposablesAreLeakedInTestSuite();
++
++	test('stacked links clear intervening cards within the fitted side margin', () => {
++		assert.ok(canvasStackBend(1500, 0.25) > canvasStackBend(400, 0.25));
++		for (const scale of [0.15, 0.3, 0.7, 1]) {
++			const bend = canvasStackBend(-5000, scale);
++			assert.ok(bend > 0 && bend * 0.75 * scale < 40);
++			assert.strictEqual(bend, canvasStackBend(5000, scale));
++		}
++	});
++
++	test('the first frame preserves the editor origin and native text scale independently of card width', () => {
++		const editor = { x: 81, y: 42, width: 1440, height: 810 };
++		const view = { x: 40, y: 62, scale: 0.375 };
++		for (const width of [400, 640, 1600]) {
++			const card = { x: 700, y: 250, width, height: 480 };
++			const start = canvasFlight(editor, card, view, true);
++			assert.strictEqual(start.scale * view.scale, 1);
++			assert.ok(Math.abs(view.x + (card.x + start.x) * view.scale - editor.x) < 0.001);
++			assert.ok(Math.abs(view.y + (card.y + start.y) * view.scale - editor.y) < 0.001);
++		}
++	});
++
++	test('takeoff cannot undershoot a fitted grid or restart the zoom at handoff', () => {
++		assert.strictEqual(canvasTakeoffScale(1, 1280, 800), 1);
++		const initial = canvasTakeoffScale(5, 1222, 731);
++		assert.ok(initial < 1);
++		for (const scale of [0.3, 0.54, 0.75]) {
++			const view = { x: 40, y: 95, scale };
++			const card = { x: 32, y: 71, width: 500, height: 350 };
++			const origin = { x: 23, y: 67, width: 1222, height: 731 };
++			const flight = canvasFlight(origin, card, view, true, initial);
++			assert.ok(Math.abs(flight.scale * scale - initial) < 0.001);
++			assert.ok(Math.abs((card.x + flight.x) * scale + view.x - origin.x) < 0.001);
++			assert.ok(Math.abs((card.y + flight.y) * scale + view.y - origin.y) < 0.001);
++		}
++	});
++
++	test('background thumbnails start inside their own tabs and never exceed their final size', () => {
++		const card = { x: 300, y: 600, width: 640, height: 480 };
++		for (const scale of [0.02, 0.4, 1]) {
++			const view = { x: 30, y: 50, scale };
++			for (const x of [0, 130, 260]) {
++				const tab = { x, y: 35, width: 130, height: 32 };
++				const start = canvasFlight(tab, card, view, false);
++				assert.ok(start.scale > 0 && start.scale <= 1);
++				const left = view.x + (card.x + start.x) * scale;
++				const top = view.y + (card.y + start.y) * scale;
++				assert.ok(left >= tab.x - 0.001 && left + card.width * start.scale * scale <= tab.x + tab.width + 0.001);
++				assert.ok(top >= tab.y - 0.001 && top + card.height * start.scale * scale <= tab.y + tab.height + 0.001);
++			}
++		}
++	});
++
++	test('links relative modules, including JavaScript specifiers in TypeScript, without guessing packages', () => {
++		const text = `import x from 'x';\nexport { y } from '../y.js';\nconst lazy = import('./lazy');`;
++		const refs = canvasReferences('/src/lib/app.ts', text);
++		assert.strictEqual(refs.length, 2);
++		assert.strictEqual(refs[0].offset, text.indexOf(`from '..`));
++		assert.ok(refs[0].paths.includes('/src/y.ts'));
++		assert.ok(refs[1].paths.includes('/src/lib/lazy/index.ts'));
++	});
++
++	test('resolves only local references in markup, stylesheets, Python and C++', () => {
++		assert.deepStrictEqual(canvasReferences('/src/a.html', '<a href="https://example.com"><img src="b.png?v=1">').map(ref => ref.paths), [['/src/b.png']]);
++		assert.deepStrictEqual(canvasReferences('/src/a.css', '@import url("./colors.css");')[0].paths, ['/src/colors.css']);
++		assert.deepStrictEqual(canvasReferences('/src/pkg/a.py', 'from ..helpers.b import c')[0].paths, ['/src/helpers/b.py', '/src/helpers/b/__init__.py']);
++		assert.deepStrictEqual(canvasReferences('/src/a.cpp', '#include <vector>\n#include "b.h"').map(ref => ref.paths), [['/src/b.h']]);
++		assert.deepStrictEqual(canvasReferences('/src/a.txt', 'import "./b"'), []);
++	});
++
++	test('fits a chain into a portrait window and keeps the importer first', () => {
++		const sizes = new Map([1, 2, 3].map(id => [id, { width: 480, height: 320 }]));
++		const links: [number, number, number][] = [[3, 2, 1], [2, 1, 1]];
++		assert.deepStrictEqual(canvasColumns(sizes, links, { width: 1600, height: 360 }), [[3], [2], [1]]);
++		assert.deepStrictEqual(canvasColumns(sizes, links, { width: 400, height: 1200 }), [[3, 2, 1]]);
++	});
++
++	test('a cycle and a large fan of imports cannot force a single unbounded column', () => {
++		const ids = Array.from({ length: 60 }, (_, i) => i);
++		const sizes = new Map(ids.map(id => [id, { width: 480, height: 480 }]));
++		const links: [number, number, number][] = ids.slice(1).map(id => [0, id, 1]);
++		links.push([1, 0, 1]);
++		const columns = canvasColumns(sizes, links, { width: 1200, height: 800 });
++		assert.deepStrictEqual(columns.flat().sort((a, b) => a - b), ids);
++		assert.ok(columns.length > 4 && columns.length < 15);
++	});
++});
+diff --git a/src/vs/workbench/test/browser/parts/editor/multiEditorTabsControl.test.ts b/src/vs/workbench/test/browser/parts/editor/multiEditorTabsControl.test.ts
+index e4fc119b..5a2ce46f 100644
+--- a/src/vs/workbench/test/browser/parts/editor/multiEditorTabsControl.test.ts
++++ b/src/vs/workbench/test/browser/parts/editor/multiEditorTabsControl.test.ts
+@@ -269,6 +269,17 @@ suite('MultiEditorTabsControl', () => {
+ 		await timeout(0);
+ 	}
+ 
++	test('Editor Canvas leaves ordinary tab layout enabled while the tab strip catches up', async () => {
++		const group = connectedGroup();
++		await layoutConnectedGroup(group, 600);
++		const first = container.querySelector('.tabs-container > .tab')!;
++		assert.strictEqual(first.classList.contains('last-tab'), false);
++
++		model.closeEditor(model.getEditorByIndex(1)!);
++		await layoutConnectedGroup(group, 600);
++		assert.strictEqual(first.classList.contains('last-tab'), true);
++	});
++
+ 	test('a tab dragged out of the window moves its editor, while an inactive editor of the group that cannot go stays', async () => {
+ 		(model.getEditorByIndex(1) as TestFileEditorInput).setMoveDisabled('Cannot leave');
+ 
+diff --git a/src/vs/workbench/workbench.common.main.ts b/src/vs/workbench/workbench.common.main.ts
+index 9eaae1fd..f07670c5 100644
+--- a/src/vs/workbench/workbench.common.main.ts
++++ b/src/vs/workbench/workbench.common.main.ts
+@@ -334,6 +334,9 @@ import './contrib/multiDiffEditor/browser/multiDiffEditor.contribution.js';
+ // Named Layouts
+ import './contrib/namedLayouts/browser/namedLayouts.contribution.js';
+ 
++// Canvas
++import './contrib/editorCanvas/browser/editorCanvas.contribution.js';
++
+ // Commands
+ import './contrib/commands/common/commands.contribution.js';
+ 

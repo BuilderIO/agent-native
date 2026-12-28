@@ -456,30 +456,7 @@ DOM/코드 레이어가 있습니다.
 맞춰 조정됩니다. 기기 프레임과 크기를 조정한 화면은 같은 문서를 다른
 너비에서 미리 보여 줍니다.
 
-## 편집기 확장
-
-편집기에는 **Tweaks** 뒤에 **Extensions** 검사기 탭이 있습니다. Design
-전용 플러그인 레인처럼 동작합니다. 사용자는 **+ Extension**을 클릭해
-에이전트에게 확장을 만들어 달라고 요청하거나, `design.editor.inspector`
-슬롯을 선언한 확장을 설치할 수 있으며, 이때 쓰이는 것은 Design 전용
-액션이 아니라 프레임워크의 `create-extension`, `add-extension-slot-target`,
-`install-extension` 액션입니다.
-
-Design 확장은 표준 확장 샌드박스를 통해 아트보드 옆에 인라인으로
-렌더링됩니다. 호스트는 현재 `designId`, 활성 파일, 화면 목록, 선택된 화면
-id, 선택된 요소 메타데이터, 보기 모드, 줌, 활성 도구, 조정 값을
-`window.slotContext`와 `window.onSlotContext(...)` 업데이트로 전달합니다.
-이를 통해 확장은 현재 선택 항목에 대한 정보를 보여주거나, 스타일 컨트롤을
-제공하거나, 열려 있는 디자인 주변의 간결한 워크플로를 만들 수 있습니다.
-
-결정적인 작업에는 확장이 확장 브리지를 통해 앱 액션을 호출할 수 있습니다.
-AI 기반 변경에는 선택된 요소의 selector/source id와 요청한 변경 내용을
-담아 확장이 `agentNative.chat.send(...)`를 호출하게 하세요. 에이전트는
-먼저 `view-screen`을 호출한 다음, 요소의 스타일·클래스·텍스트·이동
-변경에는 `apply-visual-edit`를, 아트보드 배치 변경에는 `canvasFrames`와
-함께 `update-design` / `generate-design`을 사용해야 합니다. 샌드박스,
-영속 상태, 브리지 API는 [확장](/docs/extensions#capabilities) 문서를
-참고하세요.
+에이전트는 디자인을 편집할 때 먼저 `view-screen`을 호출해 현재 선택 영역을 읽습니다. `apply-visual-edit`는 요소의 텍스트, 스타일, 클래스 또는 위치를 변경합니다. `update-design`은 `canvasFrames`에 `dataOperations`를 적용해 기존 화면을 이동합니다. `generate-design`은 `canvasFrames`를 받아 새 화면을 배치합니다.
 
 ## 라우트 참조
 
@@ -519,7 +496,7 @@ AI 기반 변경에는 선택된 요소의 selector/source id와 요청한 변�
 />
 
 `templates/design/app/routes/` 아래의 다른 라우트: `examples.tsx`,
-`extensions.tsx`와 그 하위 라우트, `observability.tsx`, 그리고
+`observability.tsx`, 그리고
 `settings.tsx`와 `team.tsx`.
 
 ## 맞춤 설정
@@ -545,4 +522,3 @@ Design은 완전하고 복제 가능한 템플릿입니다. 실용적인 확장 
 - [**다중 앱 작업 공간 속 Design**](/docs/template-design-integrations) — 이 액션들이 다른 앱과 외부 에이전트에 어떻게 노출되는지
 - [**액션**](/docs/actions-overview) — 이 템플릿이 기반으로 하는 액션 시스템
 - [**공유**](/docs/sharing) — `design_shares`가 사용하는 공유 부여 모델
-- [**확장**](/docs/extensions) — 편집기의 확장 슬롯 뒤에 있는 샌드박스와 브리지 API

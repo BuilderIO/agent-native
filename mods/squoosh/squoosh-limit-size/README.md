@@ -1,6 +1,6 @@
 # Limit size
 
-Fit a JPEG under 200 KB without guessing at the quality slider.
+Fit a JPEG under a size limit, such as 50 KB, without guessing at the quality slider.
 
 ## Source and adaptation
 

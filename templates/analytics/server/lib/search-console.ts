@@ -21,6 +21,8 @@ export type SearchAnalyticsRequest = {
   startDate: string;
   endDate: string;
   dimensions: string[];
+  /** Only AI Overviews and AI Mode; leave out for all Web search traffic. */
+  scope?: "generativeAi";
   /** RE2 pattern the page URL must match. */
   pageRegex?: string;
   maxRows: number;
@@ -61,6 +63,7 @@ export async function querySearchAnalytics(
         endDate: request.endDate,
         dimensions: request.dimensions,
         type: "web",
+        ...(request.scope ? { scope: request.scope } : {}),
         dataState: "final",
         rowLimit: PAGE_SIZE,
         startRow,

@@ -1056,6 +1056,8 @@ export default {
       "The agent changed {{count}} files outside your selection",
   },
   designEditor: {
+    outOfDate: "Out of date",
+    reload: "Reload",
     standaloneHtmlDescription:
       "One HTML file; external assets may require a connection.",
     livePreview: {
@@ -1680,6 +1682,7 @@ export default {
       copyOf: "Copy of {{route}}",
       made: "Made",
       differs: "Differs from live",
+      leftOut: "Left out: no source location",
       frames_one: "{{count}} frame",
       frames_other: "{{count}} frames",
     },
@@ -2225,6 +2228,16 @@ export default {
       "agent-structural-edit": "Agent needed for structural move",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "Can't reload: you deleted elements on this screen, so your edits stay as they are.",
+      reloadBlockedByLocalDuplicate:
+        "Can't reload: you duplicated or added elements on this screen, so your edits stay as they are.",
+      reloadBlockedByPageConflict:
+        "Can't reload: you and the newer change both edited page-wide content, such as styles, so your edits stay as they are.",
+      reloadNeedsManualMerge:
+        "Can't reload: the newer change adds or removes elements, so your edits stay as they are.",
+      reloadReplacedAgentChanges:
+        "Your edit replaced the agent's change to: {{elements}}",
       codingHandoffError: "Could not create agent handoff",
       unknownCollaborator: "a collaborator",
       supersededVisualEditSuggestion:
@@ -2412,6 +2425,7 @@ export default {
     screens: "Frames",
     pages: "Pages",
     components: "Components",
+    noComponents: "No components",
     resizeScreens: "Resize pages section",
     thumbnail: "Thumbnail",
     addScreen: "Add page",
@@ -3353,6 +3367,8 @@ export default {
     banner: {
       starting: "Starting your app…",
       buildFailed: "Couldn't build your app",
+      buildTimedOut:
+        "No answer from the app. It may still land; check the live frame before building again",
       retry: "Retry",
     },
     setup: {

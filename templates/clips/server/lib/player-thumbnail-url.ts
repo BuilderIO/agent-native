@@ -1,10 +1,12 @@
 import { isImageRecording } from "../../shared/recording-kind.js";
+import { viewerCuts } from "./viewer-cuts.js";
 
 export type PlayerThumbnailRecording = {
   id: string;
   thumbnailUrl?: string | null;
   animatedThumbnailUrl?: string | null;
   baseImageUrl?: string | null;
+  editsJson?: string | null;
   /** When the stored image last changed. */
   mediaUpdatedAt?: string | null;
 };
@@ -58,9 +60,32 @@ export function resolvePlayerThumbnailUrl(
  * redaction hold, never as the raw storage URL.
  */
 export function listingThumbnailUrl(
-  recording: PlayerThumbnailRecording & { kind?: string | null },
+  recording: PlayerThumbnailRecording & {
+    ownerEmail: string;
+    kind?: string | null;
+  },
 ): string | null {
-  return isImageRecording(recording)
+  return isImageRecording(recording) ||
+    viewerCuts(recording.editsJson, recording.ownerEmail) !== "original"
     ? resolvePlayerThumbnailUrl(recording)
     : (recording.thumbnailUrl ?? null);
+}
+
+/** Keep embed metadata independent of the viewer's session. */
+export function embedThumbnails(
+  recording: PlayerThumbnailRecording & { ownerEmail: string },
+) {
+  if (viewerCuts(recording.editsJson, recording.ownerEmail) === "original")
+    return {
+      thumbnailUrl: recording.thumbnailUrl ?? null,
+      animatedThumbnailUrl: recording.animatedThumbnailUrl ?? null,
+    };
+  const source = {
+    ...recording,
+    thumbnailUrl: localRecordingThumbnailRoute(recording.id),
+  };
+  return {
+    thumbnailUrl: resolvePlayerThumbnailUrl(source),
+    animatedThumbnailUrl: resolvePlayerThumbnailUrl(source, { animated: true }),
+  };
 }

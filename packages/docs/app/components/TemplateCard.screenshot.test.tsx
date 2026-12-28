@@ -47,15 +47,31 @@ describe("TemplateCard screenshots", () => {
     expect(images).toHaveLength(2);
     expect(images[0]?.getAttribute("src")).toBe(template!.screenshot.dark);
     expect(images[1]?.getAttribute("src")).toBe(template!.screenshot.light);
-    expect(images[1]?.getAttribute("alt")).toBe("");
+    // oracle-change: The two Clips examples show different parts of the app.
+    expect(images[0]?.alt).toBe(
+      docsI18nCatalog.messages.store.clipsChaptersAlt,
+    );
+    expect(images[1]?.alt).toBe(docsI18nCatalog.messages.store.clipsLoopAlt);
+    expect(images.map(({ width, height }) => [width, height])).toEqual([
+      [1184, 740],
+      [1216, 760],
+    ]);
   });
 
   it("has dark and light screenshots for every app in the catalog", () => {
-    for (const template of templates) {
-      expect(template.screenshot.dark).toMatch(/^\/app-hero-screenshots\//);
-      expect(template.screenshot.light).toMatch(/^\/app-hero-screenshots\//);
-      expect(TEMPLATE_SCREENSHOTS[template.slug]).toEqual(template.screenshot);
+    const clips = templates.find((template) => template.slug === "clips");
+    expect(clips?.screenshot).toEqual({
+      dark: "/store-preview/mods/clips-copy-chapters.webp",
+      light: "/store-preview/mods/clips-loop-selection.webp",
+    });
+    for (const { screenshot } of templates.filter(
+      (template) => template !== clips,
+    )) {
+      expect(screenshot.dark).toMatch(/^\/app-hero-screenshots\//);
+      expect(screenshot.light).toMatch(/^\/app-hero-screenshots\//);
     }
+    for (const { slug, screenshot } of templates)
+      expect(TEMPLATE_SCREENSHOTS[slug]).toEqual(screenshot);
   });
 });
 
@@ -93,10 +109,14 @@ describe("TemplateCard cutover", () => {
         Array.from(container.querySelectorAll("img"), (image) =>
           image.getAttribute("src"),
         ),
-      ).toEqual([
-        `/app-launch-screenshots/${slug}-dark.webp`,
-        `/app-launch-screenshots/${slug}-light.webp`,
-      ]);
+      ).toEqual(
+        slug === "clips"
+          ? [TEMPLATE_SCREENSHOTS.clips.dark, TEMPLATE_SCREENSHOTS.clips.light]
+          : [
+              `/app-launch-screenshots/${slug}-dark.webp`,
+              `/app-launch-screenshots/${slug}-light.webp`,
+            ],
+      );
     },
   );
 });

@@ -9,7 +9,7 @@ export interface GoogleSheetExportInput {
   chartType: string | null;
   rows: Record<string, unknown>[];
   schema: { name: string; type: string }[];
-  bytesProcessed?: number;
+  bytesProcessed?: number | undefined;
 }
 
 export interface GoogleSheetExportResult {

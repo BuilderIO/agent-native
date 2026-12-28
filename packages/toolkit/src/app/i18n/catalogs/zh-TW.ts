@@ -590,6 +590,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.fileTooLarge": "此檔案超過 {{size}} MB 的上傳大小限制。",
   "composer.sessionExpired": "工作階段已逾期。請重新登入，然後再傳送訊息。",
   "composer.unsupportedFileType": "不支援此檔案類型。",
+  "composer.uploadBuilderReconnect":
+    "您的 Builder.io 連線需要重新建立。請在設定中重新連接 Builder，然後再試一次。",
   "composer.uploadUnavailable": "目前無法上傳檔案。請稍後再試。",
   "composer.uploadOffline": "上傳無法連線至伺服器。請檢查網路連線後再試一次。",
   "composer.submissionNotReady": "聊天尚未準備好傳送。請稍候片刻再傳送。",
@@ -722,6 +724,8 @@ const messages: ToolkitAgentChatTranslation = {
     "由於先前的嘗試可能已經儲存了變更，而我無法確認結果，因此我在再次執行寫入操作前停止了。請先檢查已儲存的內容，再重試。",
   "errorMessages.runUnverified":
     "此對話已無法追蹤代理，它可能仍在執行。請重新載入以查看進度。",
+  "errorMessages.credentialStoreLookupFailed":
+    "無法讀取您儲存的連線。如果問題仍然存在，請重新連線。",
   "errorMessages.runSignedOut":
     "您已登出，因此此對話無法追蹤代理。請重新登入，然後重新載入。",
   "errorMessages.malformedRequestAttachment":
@@ -729,7 +733,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "模型供應商無法讀取此附件。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",
   "errorMessages.noProviderConnected":
-    "尚未連線 LLM 供應商。開啟設定 > 代理 > AI 供應商，然後連線 Builder.io 或新增供應商金鑰。",
+    "尚未連線 LLM 供應商。開啟設定 > 代理 > 模型，然後連線 Builder.io 或新增供應商金鑰。",
   "errorMessages.openBuilderSpaceSettings": "開啟 Builder 空間設定",
   "errorMessages.providerAuthentication":
     "模型供應商拒絕了已儲存的 API 金鑰。請在設定 → 整合 → API 金鑰中更新金鑰，然後重試。",
@@ -1151,6 +1155,14 @@ const messages: ToolkitAgentChatTranslation = {
   "message.regenerate": "重新產生回應",
   "message.restoreFailed": "還原失敗（{{status}}）。",
   "message.restoreQuestion": "要還原到這裡嗎？",
+  "message.revertChanged": "將變更",
+  "message.revertAdded": "將恢復",
+  "message.revertRemoved": "將移除",
+  "message.revertBoard": "畫布將會變更",
+  "message.revertSettings": "設計設定將會變更",
+  "message.revertByAgent": "代理編輯",
+  "message.revertByUser": "手動編輯",
+  "message.revertPreviewFailed": "無法列出變更。",
   "message.revertQuestion": "要還原到這裡嗎？之後所做的變更將會遺失。",
   "message.restoreRequestFailed": "還原要求失敗。",
   "message.historyUnavailable": "無法載入變更歷史。",
@@ -1236,6 +1248,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "正在設定 Builder.io",
   "recovery.copyDebug": "複製偵錯資訊",
   "recovery.copyFailed": "複製失敗",
+  "recovery.leaseLost":
+    "伺服器無法繼續追蹤代理程式的執行狀態，因此已停止執行。未儲存的輸出可能已遺失。",
+  "recovery.leaseAttachmentUnavailable":
+    "原始訊息中的檔案無法使用。請將該檔案附加到新訊息以繼續。",
   "recovery.continueUnavailable": "此執行已無法繼續。傳送訊息以繼續。",
   "errorMessages.invalidAttachmentNamed":
     "模型供應商無法讀取 {{name}}。圖片請使用較小的 PNG、JPEG、GIF 或 WebP；文件請使用支援的格式，或貼上相關文字。如果這是 URL，請確認它可公開存取且尚未過期，然後重新附加。",

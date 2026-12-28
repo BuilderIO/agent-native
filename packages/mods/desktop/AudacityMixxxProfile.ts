@@ -27,7 +27,7 @@ interface MusicApp extends Pick<
   | "executableName"
   | "teamId"
 > {
-  readonly id: "audacity" | "mixxx";
+  readonly id: "anarlog" | "audacity" | "meetily" | "mixxx";
   readonly url: string;
   readonly mod?: NativeExternalModSpec;
   readonly launch: (
@@ -107,6 +107,8 @@ export function musicManifest(app: MusicApp): NativeExternalManifest {
     async syncProfile(profile, enabled, state) {
       if (mod) await preferences.prepare(profile);
       else await prepareMusicHome(profile);
+      if (app.id === "anarlog")
+        await privateDirectory(NodePath.join(profile, "Downloads"));
       await Promise.all(
         ["Music", "plugins", "settings"].map((name) =>
           privateDirectory(NodePath.join(profile, name)),
@@ -124,7 +126,14 @@ export function musicManifest(app: MusicApp): NativeExternalManifest {
       );
       const plugins = NodePath.join(profile, "plugins");
       return {
-        sandboxProfile: sandbox(profile, app.bundleName),
+        sandboxProfile:
+          sandbox(profile, app.bundleName) +
+          (app.id === "anarlog"
+            ? `
+(deny network-inbound (local ip "*:*"))
+(allow file-read-data (literal "/private/var/db/eligibilityd/eligibility.plist"))
+(allow user-preference-read (preference-domain "kcfpreferencesanyapplication"))`
+            : ""),
         args: custom.args,
         env: {
           ...musicHomeEnv(profile),

@@ -1,3 +1,5 @@
+import fs from "node:fs";
+
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 const mockReadDevActionDiscoveryFile = vi.hoisted(() => vi.fn());
@@ -20,6 +22,9 @@ const mockIsValidDevActionHandoffUrl = vi.hoisted(() =>
       value.startsWith("/_agent-native/embed/start?"),
   ),
 );
+const mockIsForwardedDevDbScript = vi.hoisted(() =>
+  vi.fn((_name: string, _args: readonly string[]) => false),
+);
 
 vi.mock("../db/client.js", () => ({
   getEnclosingTransactionDbExec: () => undefined,
@@ -41,6 +46,8 @@ vi.mock("../server/dev-action-bridge.js", () => ({
         : undefined,
   isValidDevActionHandoffUrl: (...args: unknown[]) =>
     mockIsValidDevActionHandoffUrl(...args),
+  isForwardedDevDbScript: (...args: [string, readonly string[]]) =>
+    mockIsForwardedDevDbScript(...args),
   hashDatabaseKey: (...args: unknown[]) => mockHashDatabaseKey(...args),
   readDevActionDiscoveryFile: (...args: unknown[]) =>
     mockReadDevActionDiscoveryFile(...args),
@@ -97,6 +104,7 @@ describe("tryForwardToDevServer", () => {
       .mockReset()
       .mockImplementation((url: string) => `hash:${url}`);
     mockIsValidDevActionHandoffUrl.mockClear();
+    mockIsForwardedDevDbScript.mockReset().mockReturnValue(false);
     delete process.env.AGENT_USER_EMAIL;
     delete process.env.AGENT_ORG_ID;
     delete process.env.AGENT_ORG_SCOPE;
@@ -108,7 +116,132 @@ describe("tryForwardToDevServer", () => {
 
   afterEach(() => {
     global.fetch = originalFetch;
+    vi.unstubAllEnvs();
     vi.restoreAllMocks();
+  });
+
+  it.each(["actions", "scripts"])(
+    "leaves a local %s override for a forwarded db script in the CLI",
+    async (directory) => {
+      mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+      mockIsProcessAlive.mockReturnValue(true);
+      mockIsForwardedDevDbScript.mockReturnValue(true);
+      const exists = vi
+        .spyOn(fs, "existsSync")
+        .mockImplementation((candidate) =>
+          String(candidate).endsWith(`${directory}/db-exec.ts`),
+        );
+
+      await tryForwardToDevServer("db-exec", ["--sql", "select 1"]);
+
+      expect(exists).toHaveBeenCalledWith(
+        expect.stringMatching(new RegExp(`${directory}/db-exec\\.ts$`)),
+      );
+      expect(fetchMock).not.toHaveBeenCalled();
+    },
+  );
+
+  it("leaves db-reset-dev-owner local when the caller runs in production", async () => {
+    mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+    mockIsProcessAlive.mockReturnValue(true);
+    mockIsForwardedDevDbScript.mockReturnValue(true);
+    vi.stubEnv("NODE_ENV", "production");
+
+    await tryForwardToDevServer("db-reset-dev-owner", [
+      "--to",
+      "owner@example.test",
+    ]);
+
+    expect(fetchMock).not.toHaveBeenCalled();
+  });
+
+  it("forwards db script argv and exits with the server's exit code", async () => {
+    mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+    mockIsProcessAlive.mockReturnValue(true);
+    mockIsForwardedDevDbScript.mockReturnValue(true);
+    fetchMock.mockResolvedValue({
+      status: 200,
+      json: async () => ({ ok: true, result: "denied", exitCode: 1 }),
+    });
+    const exit = mockExit();
+    const logSpy = vi.spyOn(console, "log").mockImplementation(() => {});
+
+    await expect(
+      tryForwardToDevServer("db-check-scoping", ["--format", "json"]),
+    ).rejects.toThrow("process.exit(1)");
+
+    const requestBody = fetchMock.mock.calls[0]?.[1]?.body;
+    expect(JSON.parse(String(requestBody))).toEqual({
+      name: "db-check-scoping",
+      input: { format: "json" },
+      cliArgs: ["--format", "json"],
+    });
+    expect(logSpy).toHaveBeenCalledWith("denied");
+    expect(exit).toHaveBeenCalledWith(1);
+  });
+
+  it.each([0, 1, 255])(
+    "exits with the forwarded server exit code %i",
+    async (exitCode) => {
+      mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+      mockIsProcessAlive.mockReturnValue(true);
+      fetchMock.mockResolvedValue({
+        status: 200,
+        json: async () => ({ ok: true, result: "done", exitCode }),
+      });
+      const exit = mockExit();
+      vi.spyOn(console, "log").mockImplementation(() => {});
+
+      await expect(tryForwardToDevServer("do-thing", [])).rejects.toThrow(
+        `process.exit(${exitCode})`,
+      );
+      expect(exit).toHaveBeenCalledWith(exitCode);
+    },
+  );
+
+  it.each([-1, 256, 1.5, true])(
+    "rejects an out-of-range or non-integer exit code %j",
+    async (exitCode) => {
+      mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+      mockIsProcessAlive.mockReturnValue(true);
+      fetchMock.mockResolvedValue({
+        status: 200,
+        json: async () => ({ ok: true, result: "done", exitCode }),
+      });
+      const exit = mockExit();
+      vi.spyOn(console, "log").mockImplementation(() => {});
+      const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+      await expect(tryForwardToDevServer("do-thing", [])).rejects.toThrow(
+        "process.exit(1)",
+      );
+      expect(errorSpy).toHaveBeenCalledWith(
+        'Action "do-thing" failed:',
+        "Invalid exit code from dev server.",
+      );
+      expect(exit).toHaveBeenCalledWith(1);
+    },
+  );
+
+  it("refuses an invalid exit code from the dev server instead of reporting success", async () => {
+    mockReadDevActionDiscoveryFile.mockReturnValue(liveDiscovery());
+    mockIsProcessAlive.mockReturnValue(true);
+    fetchMock.mockResolvedValue({
+      status: 200,
+      json: async () => ({ ok: true, result: "done", exitCode: "0" }),
+    });
+    const exit = mockExit();
+    vi.spyOn(console, "log").mockImplementation(() => {});
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    await expect(tryForwardToDevServer("do-thing", [])).rejects.toThrow(
+      "process.exit(1)",
+    );
+    expect(errorSpy).toHaveBeenCalledWith(
+      'Action "do-thing" failed:',
+      "Invalid exit code from dev server.",
+    );
+    expect(exit).toHaveBeenCalledWith(1);
   });
 
   it("runs in-process when there is no discovery file", async () => {

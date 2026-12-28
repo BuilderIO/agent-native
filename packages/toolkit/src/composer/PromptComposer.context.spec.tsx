@@ -2129,6 +2129,7 @@ describe("controlled composer context", () => {
                 }),
                 fetchAgentEngineConfiguredState: fetchReadiness,
                 BuilderSetupCard: () => <div data-testid="provider-setup" />,
+                ProviderSettingsLink: () => <a href="/settings/model">Model</a>,
               },
             }}
           >
@@ -2174,6 +2175,14 @@ describe("controlled composer context", () => {
         await new Promise((resolve) => setTimeout(resolve, 0));
       });
 
+      const settingsLinks = () =>
+        [
+          ...container.querySelectorAll<HTMLAnchorElement>(
+            '[data-notice="provider-status-unavailable"] a[href="/settings/model"]',
+          ),
+        ].map((link) => link.textContent);
+      const expectedLinks = resultingState === "unavailable" ? ["Model"] : [];
+      expect(settingsLinks()).toEqual(expectedLinks);
       if (resultingState === "configured") {
         expect(onSubmit).toHaveBeenCalledOnce();
         expect(onSubmit.mock.calls[0]?.[0]).toBe(
@@ -2216,6 +2225,8 @@ describe("controlled composer context", () => {
         );
         dispatch.mockRestore();
       }
+
+      expect(settingsLinks()).toEqual(expectedLinks);
     },
   );
 

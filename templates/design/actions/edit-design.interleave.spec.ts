@@ -128,7 +128,7 @@ describe("edit-design conflict retry", () => {
       .mockResolvedValueOnce({ content: concurrent, versionHash: "h1" });
     mocks.writeInlineSourceFile
       .mockRejectedValueOnce(new SourceWorkspaceEditConflictError())
-      .mockResolvedValueOnce({ changed: true });
+      .mockResolvedValueOnce({ changed: true, skipped: [] });
 
     const result = await action.run({
       designId: "design_1",
@@ -224,6 +224,7 @@ describe("edit-design conflict retry", () => {
       .mockResolvedValueOnce({
         versionHash: "h2",
         changed: true,
+        skipped: [],
         updatedAt: "2026-07-25T00:00:00.000Z",
       });
 
@@ -264,6 +265,7 @@ describe("edit-design conflict retry", () => {
       .mockResolvedValueOnce({
         versionHash: "h2",
         changed: true,
+        skipped: [],
         updatedAt: "2026-10-26T00:00:00.000Z",
       });
 
@@ -597,6 +599,7 @@ describe("edit-design conflict retry", () => {
     mocks.writeInlineSourceFile.mockResolvedValue({
       versionHash: "h1",
       changed: true,
+      skipped: [],
       updatedAt: "2026-10-26T00:00:00.000Z",
     });
 
@@ -659,6 +662,7 @@ describe("edit-design conflict retry", () => {
     mocks.writeInlineSourceFile.mockResolvedValue({
       versionHash: "h1",
       changed: true,
+      skipped: [],
       updatedAt: "2026-10-26T00:00:00.000Z",
     });
 

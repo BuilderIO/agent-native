@@ -3,6 +3,7 @@ import { useT } from "@agent-native/core/client/i18n";
 import { isMcpAppWidgetEmbed } from "@agent-native/core/client/mcp-app-host";
 import { recordingEmbedProvider } from "@shared/embed-provider";
 import { isImageRecording } from "@shared/recording-kind";
+import { useQueryClient } from "@tanstack/react-query";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   useLocation,
@@ -20,6 +21,7 @@ import { Skeleton } from "@/components/ui/skeleton";
 import { useViewTracking } from "@/hooks/use-view-tracking";
 import { withMediaVersion } from "@/lib/media-url";
 import { parsePlaybackSpeed } from "@/lib/playback-speed";
+import { primeRecordingPlayerDataFromBootstrap } from "@/lib/recording-player-bootstrap";
 import { parseTimeParam, resolveStartMs } from "@/lib/time-param";
 
 import { clipsSharePageTitle } from "../../shared/share-meta";
@@ -33,6 +35,7 @@ export default function PlayerPieceRoute() {
   const { search } = useLocation();
   const navigate = useNavigate();
   const playerRef = useRef<VideoPlayerHandle | null>(null);
+  const queryClient = useQueryClient();
   const { isLoading: sessionLoading } = useSession();
   const startMs = useMemo(
     () => parseTimeParam(searchParams.get("t")),
@@ -46,11 +49,14 @@ export default function PlayerPieceRoute() {
     });
   }, [navigate, recordingId, search]);
 
+  primeRecordingPlayerDataFromBootstrap(queryClient, recordingId);
+
   const playerDataQ = useActionQuery(
     "get-recording-player-data",
     { recordingId: recordingId ?? "" },
     {
-      enabled: !!recordingId && !sessionLoading,
+      enabled: !!recordingId,
+      priority: "high",
       retry: false,
       refetchInterval: (q) => {
         const rec = q.state.data?.recording;
@@ -91,7 +97,7 @@ export default function PlayerPieceRoute() {
     trackOpenWithoutVideo: embedProvider !== null,
   });
 
-  if (sessionLoading || playerDataQ.isLoading) {
+  if (!recording && (sessionLoading || playerDataQ.isLoading)) {
     return (
       // guard:allow-raw-color — the chat player uses the black media backdrop
       <div className="fixed inset-0 h-dvh w-dvw overflow-hidden bg-black">

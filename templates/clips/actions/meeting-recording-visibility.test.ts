@@ -158,6 +158,7 @@ describe("meeting-linked recording visibility with real sharing", () => {
       title: "Fake Clip title",
       status: "ready",
       durationMs: 4000,
+      editsJson: "{}",
       videoUrl: "https://example.test/fake-private-media.webm",
       password: null,
       expiresAt: null,
@@ -281,6 +282,81 @@ describe("meeting-linked recording visibility with real sharing", () => {
       });
     },
   );
+  const trims = [{ startMs: 100, endMs: 200, excluded: true }];
+  it.each([
+    JSON.stringify({ trims }),
+    JSON.stringify({ trims, viewerCopyId: "revision" }),
+    "{",
+    '{"trims":[{}]}',
+    '{"version":2}',
+    '{"viewerCopyId":"stale"}',
+  ])(
+    "withholds the linked source transcript for edits %s",
+    async (editsJson) => {
+      await grantRecording();
+      await db.update(schema.recordings).set({ editsJson });
+      await db.update(schema.meetings).set({
+        visibility: "public",
+        shareTranscript: true,
+      });
+      await db.update(schema.meetingShares).set({ role: "editor" });
+      expect(await publicMeeting({} as never)).toMatchObject({
+        meeting: { transcript: null },
+      });
+      await asUser(viewerEmail, async () => {
+        expect(await getMeeting.run({ id: "fake-meeting" })).toMatchObject({
+          transcript: null,
+        });
+        expect(JSON.parse(await viewScreen.run({}))).toMatchObject({
+          meeting: { transcriptSnippet: null },
+        });
+        expect(
+          await searchMeetings.run({
+            query: "private transcript",
+            limit: 1,
+            includeTrashed: false,
+          }),
+        ).toMatchObject({ meetings: [], hasMore: false });
+        expect(
+          await searchMeetings.run({
+            query: "Independent meeting",
+            limit: 1,
+            includeTrashed: false,
+          }),
+        ).toMatchObject({ meetings: [{ id: "fake-meeting" }] });
+      });
+    },
+  );
+  it.each(["owner", "editor", "uncut viewer"])(
+    "retains linked transcript reads and search for a recording %s",
+    async (role) => {
+      await grantRecording();
+      if (role === "editor")
+        await db.update(schema.recordingShares).set({ role: "editor" });
+      await db.update(schema.recordings).set({
+        editsJson: JSON.stringify({
+          trims:
+            role === "uncut viewer"
+              ? [{ startMs: 100, endMs: 100, excluded: false }]
+              : trims,
+        }),
+      });
+      await asUser(role === "owner" ? ownerEmail : viewerEmail, async () => {
+        expect(await getMeeting.run({ id: "fake-meeting" })).toMatchObject({
+          transcript: { fullText: "Fake private transcript" },
+        });
+        expect(
+          await searchMeetings.run({
+            query: "private transcript",
+            limit: 1,
+            includeTrashed: false,
+          }),
+        ).toMatchObject({
+          meetings: [{ id: "fake-meeting", matchType: "transcript" }],
+        });
+      });
+    },
+  );
   it("filters inaccessible transcript matches before pagination", async () => {
     await db.insert(schema.meetings).values({
       id: "fake-readable-meeting",
@@ -358,9 +434,19 @@ describe("meeting-linked recording visibility with real sharing", () => {
               params: { meetingId: "fake-meeting" },
               url: new URL("https://example.test/share/meeting/fake-meeting"),
             } as never);
-      expect(result).toMatchObject({
+      const payload = {
         meeting: { transcript: { fullText: "Fake private transcript" } },
-      });
+      };
+      expect(result).toMatchObject(
+        surface === "api"
+          ? payload
+          : {
+              data: payload,
+              init: {
+                headers: { "Cache-Control": "private, max-age=0, no-store" },
+              },
+            },
+      );
     },
   );
   it("requires a recording grant when reusing an existing meeting recording", async () => {

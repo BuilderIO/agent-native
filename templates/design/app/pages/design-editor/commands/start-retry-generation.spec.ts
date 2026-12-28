@@ -1,3 +1,4 @@
+import { DESIGN_MUTATION_REQUIRED_DIRECTIVE } from "@shared/mutation-turn";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 
 const mocks = vi.hoisted(() => ({
@@ -28,6 +29,15 @@ vi.mock("@/pages/design-editor/generation-prompt-directives", () => ({
   imageAttachmentsFromUploadedFiles: vi.fn(() => []),
 }));
 
+import {
+  ATTACHMENT_ONLY_DIRECTIVE,
+  ATTACHMENT_ONLY_MESSAGE,
+} from "@/lib/attachment-only-generation";
+import {
+  designGenerationDirectives,
+  designTemplateRefinementDirectives,
+} from "@/pages/design-editor/generation-prompt-directives";
+
 import { runStartRetryGeneration } from "./start-retry-generation";
 
 function createArgs(
@@ -45,6 +55,7 @@ function createArgs(
     id: "design-1",
     previousRunTabId: null,
     retryInFlightRef: { current: false },
+    shouldContinueRetry: () => true,
     trackActiveRun: vi.fn(),
     setGenerationChatTabId: vi.fn(),
     setGenerationIssue: vi.fn(),
@@ -157,6 +168,33 @@ describe("runStartRetryGeneration auto retry", () => {
     expect(args.setRetryablePrompt).not.toHaveBeenCalled();
   });
 
+  it("does not resume an auto-retry after intake questions appear during the status lookup", async () => {
+    let finishRead: (value: {
+      ok: true;
+      status: string;
+      active: boolean;
+    }) => void = () => {};
+    let questionsVisible = false;
+    mocks.readAgentRunStatus.mockReturnValueOnce(
+      new Promise((resolve) => {
+        finishRead = resolve;
+      }),
+    );
+    const args = createArgs({
+      previousRunTabId: "question-tab",
+      shouldContinueRetry: () => !questionsVisible,
+    });
+
+    const retry = runStartRetryGeneration(args, promptState, 2, "auto");
+    questionsVisible = true;
+    finishRead({ ok: true, status: "idle", active: false });
+    await retry;
+
+    expect(args.agentSubmit).not.toHaveBeenCalled();
+    expect(mocks.patchPendingGeneration).not.toHaveBeenCalled();
+    expect(args.setHasPendingGeneration).not.toHaveBeenCalled();
+  });
+
   it("does not submit when the server will not reveal the previous thread", async () => {
     mocks.readAgentRunStatus.mockResolvedValue({
       ok: true,
@@ -251,5 +289,86 @@ describe("runStartRetryGeneration auto retry", () => {
     expect(JSON.stringify(vi.mocked(args.agentSubmit).mock.calls)).toContain(
       "place-figma-frames",
     );
+  });
+});
+
+describe("runStartRetryGeneration attachment-only retry", () => {
+  const files = [
+    {
+      path: "prompt.txt",
+      originalName: "prompt.txt",
+      filename: "prompt.txt",
+      type: "text/plain",
+      size: 12,
+    },
+  ];
+
+  beforeEach(() => vi.clearAllMocks());
+
+  // oracle-change: a retried task needs the generation rules it would get when typed; the turn is still not forced to change the design
+  it("resubmits the shared attachment-only message without a design request", async () => {
+    vi.mocked(designGenerationDirectives).mockReturnValueOnce([
+      "Follow the design generation rules.",
+      DESIGN_MUTATION_REQUIRED_DIRECTIVE,
+    ]);
+    const args = createArgs();
+
+    await runStartRetryGeneration(
+      args,
+      { prompt: ATTACHMENT_ONLY_MESSAGE, files },
+      2,
+      "manual",
+    );
+
+    const [message, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
+    expect(message).toBe(ATTACHMENT_ONLY_MESSAGE);
+    expect(context).not.toContain("User request:");
+    expect(context).not.toContain("wants to fill it with design files");
+    expect(context).toContain(ATTACHMENT_ONLY_DIRECTIVE);
+    expect(context).toContain("Follow the design generation rules.");
+    expect(context).not.toContain(DESIGN_MUTATION_REQUIRED_DIRECTIVE);
+    expect(
+      vi.mocked(designGenerationDirectives).mock.calls[0]?.slice(0, 3),
+    ).toEqual(["design-1", 0, ""]);
+    for (const [, patch] of mocks.patchPendingGeneration.mock.calls) {
+      expect(patch).toHaveProperty("prompt", ATTACHMENT_ONLY_MESSAGE);
+    }
+  });
+
+  it("keeps the template rules when a template copy was started from a file alone", async () => {
+    vi.mocked(designTemplateRefinementDirectives).mockReturnValueOnce([
+      "Keep the template's locked layers.",
+    ]);
+    const args = createArgs();
+
+    await runStartRetryGeneration(
+      args,
+      { prompt: ATTACHMENT_ONLY_MESSAGE, files, templateId: "template-1" },
+      2,
+      "manual",
+    );
+
+    const [, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
+    expect(context).toContain(ATTACHMENT_ONLY_DIRECTIVE);
+    expect(context).toContain("Keep the template's locked layers.");
+  });
+
+  it("keeps typed text as the request when a file is attached", async () => {
+    const args = createArgs();
+
+    await runStartRetryGeneration(
+      args,
+      { prompt: "Make a pricing page", files },
+      2,
+      "manual",
+    );
+
+    const [message, context] = vi.mocked(args.agentSubmit).mock.calls[0] ?? [];
+    expect(message).toBe("Make a pricing page");
+    expect(context).toContain('User request: "Make a pricing page"');
+    expect(context).not.toContain(ATTACHMENT_ONLY_DIRECTIVE);
+    expect(
+      vi.mocked(designGenerationDirectives).mock.calls[0]?.slice(0, 3),
+    ).toEqual(["design-1", 0, "Make a pricing page"]);
   });
 });

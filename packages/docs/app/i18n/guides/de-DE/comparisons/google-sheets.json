@@ -1,0 +1,844 @@
+{
+  "units": {
+    "alt:google-sheets:lead": {
+      "h": "bf543fae3f5d",
+      "t": "Ihr Team nutzt ein gemeinsames Budget, das Preise aus einer anderen Tabelle übernimmt. Wenn Sie es von Google Sheets weg verlagern, **werden die Zahlen dann weiterhin für alle aktualisiert**?"
+    },
+    "alt:google-sheets:overview": {
+      "h": "a2ccc71a5d70",
+      "t": "GridCraft eignet sich für Tabellen, die nur Sie verwenden und als Excel-Dateien auf Ihrem Computer speichern. **Univer Sheets ist für Entwickler gedacht, die eine Tabelle in ihre eigene App einbinden möchten.** LibreOffice Calc ist die kostenlose Tabellenkalkulation der LibreOffice-Suite und eignet sich für Excel-Dateien, die Sie selbst verwalten."
+    },
+    "alt:google-sheets:orig.intro": {
+      "h": "eba7c53ae658",
+      "t": "Die Tabellenkalkulation von Google, die **ein ganzes Team über einen Link öffnen kann**."
+    },
+    "alt:google-sheets:orig.rev.intro": {
+      "h": "81dacae71d41",
+      "t": "Google Sheets wird in einem Browser-Tab geöffnet und speichert Ihre Eingaben automatisch. **Sie müssen nichts installieren und keine Datei per E-Mail verschicken**."
+    },
+    "alt:google-sheets:orig.rev.good[0]": {
+      "h": "db812a1cccf4",
+      "t": "**Beim Teilen sind die kostenlosen Alternativen weit abgeschlagen.** Über einen Link legen Sie fest, wer bearbeiten, kommentieren oder nur ansehen darf. Alle sehen Änderungen direkt bei der Eingabe. Keine der drei Apps bietet das kostenlos."
+    },
+    "alt:google-sheets:orig.rev.good[1]": {
+      "h": "203c40d5eeee",
+      "t": "**Fehler lassen sich leicht rückgängig machen.** Der Versionsverlauf bewahrt frühere Kopien der Tabelle auf. So können Sie nach einer fehlerhaften Änderung die Zahlen von letzter Woche wiederherstellen."
+    },
+    "alt:google-sheets:orig.rev.good[2]": {
+      "h": "d4ef326f28f5",
+      "t": "**Für die private Nutzung ist es kostenlos**, daher punkten die Apps hier nicht mit ihrem Preis."
+    },
+    "alt:google-sheets:orig.rev.bad[0]": {
+      "h": "3c367d8917e0",
+      "t": "**Große Tabellen mit Verknüpfungen können langsam werden.** Eine Person bemerkte Verzögerungen, als Formeln Daten aus Dutzenden anderen Tabellen abriefen."
+    },
+    "alt:google-sheets:orig.rev.bad[1]": {
+      "h": "62a1954c8206",
+      "t": "**Die App ist für die Online-Nutzung gedacht.** Die Offline-Bearbeitung funktioniert erst nach einer gewissen Einrichtung in Chrome oder Microsoft Edge und nicht in einem privaten Fenster."
+    },
+    "alt:google-sheets:orig.rev.bad[2]": {
+      "h": "7031a30daed6",
+      "t": "**Manche KI-Funktionen kosten extra.** Google behält einige Gemini-Werkzeuge kostenpflichtigen Tarifen vor."
+    },
+    "alt:google-sheets:orig.rev.q[0].text": {
+      "h": "622cc9b97037",
+      "t": "… Google Sheets ist so viel einfacher, wenn mehrere Personen mit den Daten arbeiten. Es funktioniert einfach, jedes Mal problemlos."
+    },
+    "alt:google-sheets:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-sheets:orig.rev.q[1].text": {
+      "h": "1b36db71900d",
+      "t": "Es funktioniert einfach: Es gibt keinen Aufwand. Ich muss nichts installieren, nichts speichern und mir keine Gedanken über das Format machen. Es ist immer da und speichert automatisch."
+    },
+    "alt:google-sheets:orig.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-sheets:orig.rev.q[2].text": {
+      "h": "d1c4917eefab",
+      "t": "Mein aktuelles Problem mit Google Sheets ist, dass es sehr langsam wird, wenn ich versuche, Daten aus Dutzenden Tabellen mit mehreren IMPORTRANGE-Formeln in eine einzige zu laden."
+    },
+    "alt:google-sheets:orig.rev.q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:google-sheets:orig.rev.q[3].text": {
+      "h": "99603247f12a",
+      "t": "Ich fand es schon immer unglaublich, wie schlecht Gemini mit Google Sheets umgeht. Die Tabellen in Claude zu kopieren, dort zu bearbeiten und wieder zurückzukopieren funktioniert tatsächlich besser."
+    },
+    "alt:google-sheets:orig.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-sheets:orig.rev.link": {
+      "h": "79bf9d021938",
+      "t": "Google Sheets besuchen"
+    },
+    "alt:google-sheets:orig.rev.qa[0].q": {
+      "h": "0594843ef96d",
+      "t": "Warum ist mein Google Sheet so langsam?"
+    },
+    "alt:google-sheets:orig.rev.qa[0].a": {
+      "h": "c3394c7a33f7",
+      "t": "Große Blätter können langsamer werden, besonders wenn Formeln wie IMPORTRANGE Daten aus anderen Dateien holen."
+    },
+    "alt:google-sheets:orig.rev.qa[0].sources[0]": {
+      "h": "fd60df0b216e",
+      "t": "So funktioniert IMPORTRANGE"
+    },
+    "alt:google-sheets:orig.rev.qa[1].q": {
+      "h": "c4f6c3a75e8e",
+      "t": "Kann man Google Sheets ohne Internet nutzen?"
+    },
+    "alt:google-sheets:orig.rev.qa[1].a": {
+      "h": "b8f9c8c527fb",
+      "t": "Ja, in Chrome oder Microsoft Edge. Installieren Sie die Erweiterung Google Docs Offline und aktivieren Sie den Offlinezugriff, solange Sie noch verbunden sind."
+    },
+    "alt:google-sheets:orig.rev.qa[1].sources[0]": {
+      "h": "805964ac33e5",
+      "t": "Google zur Offline-Arbeit"
+    },
+    "alt:google-sheets:orig.rev.qa[2].q": {
+      "h": "8393efe59c58",
+      "t": "Verwendet Google Inhalte aus Ihren Tabellen?"
+    },
+    "alt:google-sheets:orig.rev.qa[2].a": {
+      "h": "4793a44db1c9",
+      "t": "Google gibt an, Dateien zur Bereitstellung von Diensten wie der Suche und Virenprüfungen zu verarbeiten und Tabelleninhalte nicht für Werbung zu verwenden."
+    },
+    "alt:google-sheets:orig.rev.qa[2].sources[0]": {
+      "h": "b3233ae5d019",
+      "t": "Google zum Datenschutz in Docs und Sheets"
+    },
+    "alt:google-sheets:app:gridcraft.intro": {
+      "h": "24774b22775a",
+      "t": "GridCraft ist ein kostenloser Editor für persönliche Tabellen. Beim Speichern wird eine Excel-Datei heruntergeladen, daher **werden Ihre Änderungen nicht in der ursprünglichen Google-Tabelle übernommen**."
+    },
+    "alt:google-sheets:app:gridcraft.slides[0].alt": {
+      "h": "ba253aa2f50e",
+      "t": "GridCraft-Webversion mit einer erfundenen Tabelle zu monatlichen Besuchen und Verkäufen. Der Wert in Zelle B2 ändert sich von 120 auf 165 und dann zurück auf 120."
+    },
+    "alt:google-sheets:app:gridcraft.slides[0].clip.alt": {
+      "h": "ba253aa2f50e",
+      "t": "GridCraft-Webversion mit einer erfundenen Tabelle zu monatlichen Besuchen und Verkäufen. Der Wert in Zelle B2 ändert sich von 120 auf 165 und dann zurück auf 120."
+    },
+    "alt:google-sheets:app:gridcraft.slides[1].alt": {
+      "h": "a1c2fdb507c4",
+      "t": "GridCraft-Webversion mit einer erfundenen Tabelle mit den Spalten Month und Trips. Die Zellen A1 und B1 sind ausgewählt. Über Fill Color wird Gelb gewählt, um die Kopfzeile hervorzuheben. Anschließend wird No Fill gewählt, um die Füllung zu entfernen."
+    },
+    "alt:google-sheets:app:gridcraft.slides[1].clip.alt": {
+      "h": "a1c2fdb507c4",
+      "t": "GridCraft-Webversion mit einer erfundenen Tabelle mit den Spalten Month und Trips. Die Zellen A1 und B1 sind ausgewählt. Über Fill Color wird Gelb gewählt, um die Kopfzeile hervorzuheben. Anschließend wird No Fill gewählt, um die Füllung zu entfernen."
+    },
+    "alt:google-sheets:app:gridcraft.slides[2].alt": {
+      "h": "df5936c929c4",
+      "t": "GridCraft mit einer Tabelle der Vogelzahlen an acht Orten und einer Summe am Ende jeder Zeile"
+    },
+    "alt:google-sheets:app:gridcraft.slides[3].alt": {
+      "h": "84fff51e4b12",
+      "t": "Eine PivotTable in der GridCraft-Webversion mit erfundenen Verkaufszahlen für vier Regionen. Month wird von Rows zu Columns verschoben. Dadurch wird aus der langen Liste eine kleine Tabelle mit einer Spalte pro Monat. Anschließend wird Month zurückverschoben."
+    },
+    "alt:google-sheets:app:gridcraft.slides[3].clip.alt": {
+      "h": "84fff51e4b12",
+      "t": "Eine PivotTable in der GridCraft-Webversion mit erfundenen Verkaufszahlen für vier Regionen. Month wird von Rows zu Columns verschoben. Dadurch wird aus der langen Liste eine kleine Tabelle mit einer Spalte pro Monat. Anschließend wird Month zurückverschoben."
+    },
+    "alt:google-sheets:app:gridcraft.rev.intro": {
+      "h": "f570d5da2478",
+      "t": "**GridCraft kann ohne Warnung eine falsche Gesamtsumme geben.** Wir sahen das nach einer automatisierten Bearbeitung an einer Arbeitsmappe, die nach einem Sheets-Download modelliert war."
+    },
+    "alt:google-sheets:app:gridcraft.rev.good[0]": {
+      "h": "fda31650e140",
+      "t": "**Ihre Dateien bleiben bei Ihnen.** Es sind ganz normale Excel-Dateien auf Ihrem Computer. Sie können sie kopieren, sichern oder in Excel öffnen, ohne dass ein Konto nötig ist."
+    },
+    "alt:google-sheets:app:gridcraft.rev.good[1]": {
+      "h": "2b4c10a74e00",
+      "t": "**Einfache Summen können sich weiterhin aktualisieren.** SUM und ein FILTER mit einer Bedingung gaben die richtigen Antworten."
+    },
+    "alt:google-sheets:app:gridcraft.rev.good[2]": {
+      "h": "625e433366c9",
+      "t": "**Gruppiere Verkäufe nach Region oder Monat** mit einer PivotTable. In der gesonderten Mac-App von GridCraft stimmten die Summen mit denen von Excel überein."
+    },
+    "alt:google-sheets:app:gridcraft.rev.bad[0]": {
+      "h": "282de1a276af",
+      "t": "**Formelfehler können unbemerkt bleiben.** QUERY kann ein altes Ergebnis zeigen, und ein FILTER mit zwei Bedingungen gab ohne Warnung eine falsche Summe aus."
+    },
+    "alt:google-sheets:app:gridcraft.rev.bad[1]": {
+      "h": "12fe87781ebc",
+      "t": "**Die App ist für jeweils eine Person gedacht.** Über Save wird eine Kopie heruntergeladen. Wer den ursprünglichen Google-Sheets-Link nutzt, sieht Ihre Änderungen daher nicht. Die Kopien zweier Personen müssen von Hand zusammengeführt werden."
+    },
+    "alt:google-sheets:app:gridcraft.rev.bad[2]": {
+      "h": "aaca862dc3ed",
+      "t": "**Es gibt keinen Versionsverlauf**, um einen früheren Entwurf wiederherzustellen."
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[0].text": {
+      "h": "783e323325be",
+      "t": "Sehr schnelle App, viel besser als LibreOffice"
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[0].source": {
+      "h": "3b4cf2f27654",
+      "t": "Bewertungen im Linux App Store, 2026"
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[1].text": {
+      "h": "085a1b87fbdc",
+      "t": "Ich kann die Datei nicht speichern. Ich habe „Save as“ ausprobiert und sie dann auf meinem Desktop gespeichert, aber es funktioniert immer noch überhaupt nicht."
+    },
+    "alt:google-sheets:app:gridcraft.rev.q[1].source": {
+      "h": "b614fb25ce7a",
+      "t": "GitHub, 2026, zu einer CSV-Datei"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].q": {
+      "h": "ec48e940ec41",
+      "t": "Werden Google-Formeln weiterhin aktualisiert?"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].a": {
+      "h": "c7500170d9b3",
+      "t": "**Manche Formeln können alte Ergebnisse zeigen.** QUERY behielt seine alte Antwort, nachdem sich ein Wert geändert hatte, und GridCraft warnt, dass IMPORTRANGE dasselbe tun kann.\n\nEin FILTER mit zwei Bedingungen gab ohne Warnung eine falsche Gesamtsumme. SORT gab einen Fehler zurück, als von hoch nach niedrig sortiert wurde."
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].sources[0]": {
+      "h": "db25513e64c1",
+      "t": "GridCraft zu Dateien aus Google Sheets"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[0].sources[1]": {
+      "h": "699a12afd398",
+      "t": "Der Bericht zur fehlenden Warnung"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].q": {
+      "h": "854a1481617d",
+      "t": "Wie übertragen Sie ein Google Sheet zu GridCraft?"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].a": {
+      "h": "ad9489a24219",
+      "t": "In Google Sheets wähle File, dann Download, dann Microsoft Excel, und öffne diese Datei in GridCraft. Ein Windows-Nutzer meldete fehlende Formeln."
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].sources[0]": {
+      "h": "6f15281d3e63",
+      "t": "Google zum Herunterladen einer Tabelle"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[1].sources[1]": {
+      "h": "a4228fd0a8ac",
+      "t": "Der Bericht aus Windows"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].q": {
+      "h": "de2158d0ca55",
+      "t": "Kann GridCraft meine Google-Sheets-Makros ausführen?"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].a": {
+      "h": "342781ff02dd",
+      "t": "**Sie müssen die Makros erneut aufzeichnen.** Google Sheets verwendet Apps Script, das auf den Servern von Google ausgeführt wird. GridCraft kann eigene Makros aufzeichnen und wiedergeben."
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].sources[0]": {
+      "h": "abd1ee685fdb",
+      "t": "Google zu Makros in Sheets"
+    },
+    "alt:google-sheets:app:gridcraft.rev.qa[2].sources[1]": {
+      "h": "bbb141de89df",
+      "t": "Was GridCraft bisher bietet"
+    },
+    "alt:google-sheets:app:univer.intro": {
+      "h": "27ab83091e8e",
+      "t": "Univer Sheets ist eine kostenlose Open-Source-Tabellenkalkulation für Entwickler, die eine Web-App erstellen. **Live-Bearbeitung kostet extra.**"
+    },
+    "alt:google-sheets:app:univer.slides[0].alt": {
+      "h": "351d46e28291",
+      "t": "Univer Sheets mit einer Tabelle zu Vogelzählungen an acht Orten und einer Formel, die die Werte jeder Zeile addiert"
+    },
+    "alt:google-sheets:app:univer.slides[0].caption": {
+      "h": "69e01ea5424c",
+      "t": "Die Version in Apps & Mods sieht etwas anders aus."
+    },
+    "alt:google-sheets:app:univer.rev.intro": {
+      "h": "4367fe1ce137",
+      "t": "Univer Sheets ist **vor allem ein Baustein für Entwickler**. Die meisten Funktionen, die einem Team bei Google Sheets fehlen würden, gibt es in der kostenpflichtigen Version."
+    },
+    "alt:google-sheets:app:univer.rev.good[0]": {
+      "h": "587e3f31524f",
+      "t": "**Entwickler können es an ihr Produkt anpassen.** Sie können ein Plugin schreiben, den Quellcode ändern oder einen Mod hinzufügen, eine kleine Erweiterung aus Apps & Mods."
+    },
+    "alt:google-sheets:app:univer.rev.good[1]": {
+      "h": "8aa5663faeca",
+      "t": "**Die alltäglichen Werkzeuge sind kostenlos.** Univer führt Formeln, Sortieren, Filtern und Kommentare in der kostenlosen Version auf. Der Mod Quick pivot erstellt einmalig eine Zusammenfassung nach Gruppen. Wenn sich die Zahlen ändern, müssen Sie sie erneut ausführen."
+    },
+    "alt:google-sheets:app:univer.rev.bad[0]": {
+      "h": "46d75debe6cf",
+      "t": "**Gemeinsames Arbeiten kostet Geld.** Live-Bearbeitung und Versionsverlauf gibt es nur in der kostenpflichtigen Version, die ab $99 pro Monat kostet. Damit ist Univer kein kostenloser Ersatz für ein gemeinsam genutztes Google Sheet."
+    },
+    "alt:google-sheets:app:univer.rev.bad[1]": {
+      "h": "c3fe0a9c1429",
+      "t": "**Für Downloads aus Google Sheets brauchen Sie die kostenpflichtige Version.** Univer führt den Import und Export von Excel-Dateien bei einem fertigen Produkt als kostenpflichtige Funktionen auf. Ein aus Google heruntergeladenes Sheet ist eine Excel-Datei."
+    },
+    "alt:google-sheets:app:univer.rev.bad[2]": {
+      "h": "b32a94276b60",
+      "t": "**Die Einrichtung kann Geduld erfordern.** Ein Entwickler fand die Nutzung schwierig und wünschte sich eine bessere Dokumentation."
+    },
+    "alt:google-sheets:app:univer.rev.q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "Meine Erfahrung damit: Das Tool ist sehr leistungsfähig, aber wegen des erforderlichen Boilerplate-Codes, der unzureichenden Dokumentation und der Ausrichtung auf den chinesischen Markt recht schwierig zu nutzen."
+    },
+    "alt:google-sheets:app:univer.rev.q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].q": {
+      "h": "f56bb0aae2ea",
+      "t": "Kann man mit Univer ein eigenes Google Sheets hosten?"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].a": {
+      "h": "3f69dc555d25",
+      "t": "Teilweise. Die Open-Source-Version bietet die Tabellenkalkulation selbst. Für Live-Bearbeitung und Versionsverlauf brauchen Sie die kostenpflichtige Version und deren Server. Konten, Speicher und Freigabe müssen Sie selbst einrichten."
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].sources[0]": {
+      "h": "72ec454057a4",
+      "t": "Preise von Univer"
+    },
+    "alt:google-sheets:app:univer.rev.qa[0].sources[1]": {
+      "h": "ba6c9b76c43c",
+      "t": "Univer zum Versionsverlauf"
+    },
+    "alt:google-sheets:app:univer.rev.qa[1].q": {
+      "h": "c176a570fd11",
+      "t": "Kann man Univer Sheets ohne Programmieren nutzen?"
+    },
+    "alt:google-sheets:app:univer.rev.qa[1].a": {
+      "h": "a8ea7b1c111a",
+      "t": "Ja. Die Agent-Native-Version öffnet sich als normale App und speichert jede Änderung auf Ihrem Mac. Sie eignet sich für Tabellen, die Sie von Grund auf neu erstellen."
+    },
+    "alt:google-sheets:app:univer.rev.qa[1].sources[0]": {
+      "h": "c3b9c15d1592",
+      "t": "Univer Sheets in Apps & Mods"
+    },
+    "alt:google-sheets:app:univer.rev.qa[2].q": {
+      "h": "3d8b3133a460",
+      "t": "Kann man die Live-Bearbeitung von Univer vor dem Bezahlen ausprobieren?"
+    },
+    "alt:google-sheets:app:univer.rev.qa[2].a": {
+      "h": "209f0261b926",
+      "t": "Ja. Während der Entwicklung können Sie bis zu drei Live-Bearbeitungsverbindungen testen und monatlich zehn Dateien ohne Wasserzeichen exportieren. Sobald Ihr Produkt live ist, benötigen Sie für die Nutzung eine Lizenz."
+    },
+    "alt:google-sheets:app:univer.rev.qa[2].sources[0]": {
+      "h": "72ec454057a4",
+      "t": "Preise von Univer"
+    },
+    "alt:google-sheets:app:libreoffice.intro": {
+      "h": "81978b3ad30a",
+      "t": "LibreOffice Calc ist eine kostenlose Tabellenkalkulations-App, die Excel-Dateien auf deinem Computer öffnet.\n\n**Die Datei- und Geschwindigkeitsbewertungen von Calc stammen aus Excel-Arbeitsmappen.** Wir haben einen Google-Sheets-Download in Calc noch nicht ausprobiert."
+    },
+    "alt:google-sheets:app:libreoffice.slides[0].alt": {
+      "h": "2f79dc43ed50",
+      "t": "Eine Project Planner-Datei in LibreOffice Calc geöffnet"
+    },
+    "alt:google-sheets:app:libreoffice.rev.intro": {
+      "h": "158f44c30805",
+      "t": "Calc bietet Ihnen Formeln, Pivot-Tabellen und Druckeinstellungen in einer kostenlosen Tabellenkalkulation. Für die Zusammenarbeit brauchen Sie eine andere Lösung, denn die heruntergeladene Kopie folgt dem Google-Link nicht mehr."
+    },
+    "alt:google-sheets:app:libreoffice.rev.good[0]": {
+      "h": "01e1eed9c122",
+      "t": "**Sie erhalten kostenlos ein komplettes Office-Paket** mit Textverarbeitung und Präsentationen neben der Tabellenkalkulation."
+    },
+    "alt:google-sheets:app:libreoffice.rev.good[1]": {
+      "h": "f3dcb99f8d02",
+      "t": "**Die alltäglichen Aufgaben sind abgedeckt.** Die Dokumentation von LibreOffice beschreibt Formeln, Sortieren und Filtern, fixierte Bereiche, bedingte Formatierung, Pivot-Tabellen und Druckoptionen."
+    },
+    "alt:google-sheets:app:libreoffice.rev.good[2]": {
+      "h": "63adc12b2140",
+      "t": "**Eine Teilenummer kann als Text bleiben.** Calc behielt 1-2, statt sie in ein Datum zu verwandeln."
+    },
+    "alt:google-sheets:app:libreoffice.rev.bad[0]": {
+      "h": "7f05c9cc08c8",
+      "t": "**Einen gemeinsamen Link wie bei Google Sheets gibt es nicht.** Mehrere Personen können eine freigegebene Datei bearbeiten, aber ihre Änderungen werden erst beim Speichern zusammengeführt. Wer den Google-Link nutzt, sieht Ihre Kopie nicht."
+    },
+    "alt:google-sheets:app:libreoffice.rev.bad[1]": {
+      "h": "9bcfdba6e3a8",
+      "t": "**Führende Nullen können verschwinden.** Calc verwandelte den Produktcode 00123 in 123, sobald wir ihn eingaben."
+    },
+    "alt:google-sheets:app:libreoffice.rev.bad[2]": {
+      "h": "fd7ea7d033de",
+      "t": "**Auf Ihrem Smartphone gibt es eine Ansicht, keinen vollwertigen Editor.** Die Android-App von LibreOffice dient hauptsächlich zum Anzeigen. Collabora Office, das auf LibreOffice basiert, kann jedoch auf iPhone und Android Dateien bearbeiten."
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[0].text": {
+      "h": "998091e9d976",
+      "t": "Für meinen Anwendungsfall, hauptsächlich wissenschaftliche Aufgaben, funktioniert es hervorragend. Calc gefällt mir besser, weil ich mich nie an die Menüleiste gewöhnen konnte. Außerdem ist es viel schneller."
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[1].text": {
+      "h": "9b58861202fe",
+      "t": "Calc ist eine abgespeckte Version von Excel: Bei vielen Datenzeilen war es langsam und stürzte häufig ab. Office läuft überraschend stabil."
+    },
+    "alt:google-sheets:app:libreoffice.rev.q[1].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].q": {
+      "h": "fab940d9b765",
+      "t": "Wie überträgt man ein Google Sheet nach LibreOffice Calc?"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].a": {
+      "h": "5819adf6c85b",
+      "t": "In Google Sheets wähle File, dann Download, dann Microsoft Excel, und öffne diese Datei in Calc. Freigeben, Versionsverlauf und Apps Script bleiben beim Google-Original."
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].sources[0]": {
+      "h": "6f15281d3e63",
+      "t": "Google zum Herunterladen eines Sheets"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[0].sources[1]": {
+      "h": "b7a72b8b24d8",
+      "t": "LibreOffice zu Microsoft-Office-Dateien"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].q": {
+      "h": "ee95a707fd09",
+      "t": "Kann LibreOffice Calc meine Google-Sheets-Makros ausführen?"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].a": {
+      "h": "607c8aeb0419",
+      "t": "**Nein.** Google-Sheets-Makros verwenden Apps Script, das auf den Servern von Google ausgeführt wird. Sie müssen die Automatisierung in Calc neu erstellen."
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].sources[0]": {
+      "h": "abd1ee685fdb",
+      "t": "Google zu Makros in Sheets"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[1].sources[1]": {
+      "h": "b7a72b8b24d8",
+      "t": "LibreOffice zu Microsoft-Office-Dateien"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[2].q": {
+      "h": "086656bdeeac",
+      "t": "Ändert Calc meine Codes in Datumsangaben?"
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[2].a": {
+      "h": "3414eaccc52c",
+      "t": "In unserem Excel-Vergleich behielt Calc sowohl MAR1 als auch 1-2 als Text bei."
+    },
+    "alt:google-sheets:app:libreoffice.rev.qa[2].sources[0]": {
+      "h": "978b58c6b1a9",
+      "t": "Unser Excel-Vergleich"
+    },
+    "alt:google-sheets:out:libreoffice.action": {
+      "h": "d3a99680ea77",
+      "t": "LibreOffice Calc besuchen"
+    },
+    "alt:google-sheets:compat.heading": {
+      "h": "e718b63697f7",
+      "t": "Was bleibt nach dem Herunterladen erhalten?"
+    },
+    "alt:google-sheets:compat.body": {
+      "h": "7f1d2fbf3820",
+      "t": "Ein Excel-Download lässt **Freigeben, Versionsverlauf und Apps-Script-Makros** bei Google. Die Dateibewertungen stammen aus Excel-Arbeitsmappen und sagen dir nicht, ob sich Google-Sheets-Formeln weiterhin aktualisieren werden."
+    },
+    "alt:google-sheets:compat.evidence": {
+      "h": "6f15281d3e63",
+      "t": "Google zum Herunterladen eines Sheets"
+    },
+    "alt:google-sheets:compat.table.takeaway": {
+      "h": "a639e637aa41",
+      "t": "**Ein Download kann alte Summen zeigen**, selbst nachdem sich die Zahlen ändern."
+    },
+    "alt:google-sheets:compat.table.caption": {
+      "h": "9b20742fdf80",
+      "t": "Keine der beiden Dateinoten misst einen Google-Sheets-Download: Die Note von GridCraft deckt das Öffnen von 10 veröffentlichten Excel-Arbeitsmappen ab (8 bestanden), und die von Calc deckt 20 Excel-Arbeitsmappen ab (7 bestanden)."
+    },
+    "alt:google-sheets:compat.table.col[0]": {
+      "h": "c17f995c71bf",
+      "t": "Excel-Download"
+    },
+    "alt:google-sheets:compat.table.col[1]": {
+      "h": "d716f23d6e37",
+      "t": "Live-Freigabe"
+    },
+    "alt:google-sheets:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "alt:google-sheets:compat.table.row[0].c[0]": {
+      "h": "148c3ce87399",
+      "t": "Wird geöffnet, einige Formeln sind eingefroren"
+    },
+    "alt:google-sheets:compat.table.row[0].c[1]": {
+      "h": "ad744f13a564",
+      "t": "Keine Live-Bearbeitung"
+    },
+    "alt:google-sheets:compat.table.row[0].c[2]": {
+      "h": "19a5387d07f9",
+      "t": "**Manche Google-Sheets-Formeln gaben falsche oder veraltete Antworten.** QUERY, ARRAYFORMULA und SPLIT behielten alte Ergebnisse, nachdem sich ein Wert geändert hatte.\n\nEin FILTER mit zwei Bedingungen gab ohne Warnung eine falsche Gesamtsumme. SORT gab einen Fehler zurück, als von hoch nach niedrig sortiert wurde."
+    },
+    "alt:google-sheets:compat.table.row[1].c[0]": {
+      "h": "f743ef6fa94d",
+      "t": "Nicht in der kostenlosen Version enthalten"
+    },
+    "alt:google-sheets:compat.table.row[1].c[1]": {
+      "h": "aca08c5b4a2b",
+      "t": "Nur in der kostenpflichtigen Version"
+    },
+    "alt:google-sheets:compat.table.row[1].c[2]": {
+      "h": "5799094b21a9",
+      "t": "Das Öffnen und Speichern von Excel-Dateien ist eine kostenpflichtige Funktion. Die kostenlose Version eignet sich für Tabellen, die Sie von Grund auf neu erstellen."
+    },
+    "alt:google-sheets:compat.table.row[2].c[0]": {
+      "h": "de9d9033ba32",
+      "t": "Nur Excel-Dateien"
+    },
+    "alt:google-sheets:compat.table.row[2].c[1]": {
+      "h": "5a37c219931c",
+      "t": "Geteilte Datei, Änderungen gespeichert"
+    },
+    "alt:google-sheets:compat.table.row[2].c[2]": {
+      "h": "843c443beda2",
+      "t": "Laden Sie Ihre Tabelle in Google Sheets als Microsoft-Excel-Datei herunter und öffnen Sie dann die .xlsx-Datei in Calc. **Freigabe, Versionsverlauf und Apps Script bleiben beim Google-Original**, prüfen Sie daher die Summen und eine gespeicherte Kopie."
+    },
+    "alt:google-sheets:cred[0].text": {
+      "h": "ca0584aff9a2",
+      "t": "Excel-Vorlage: Microsoft"
+    },
+    "orig:google-sheets:plans": {
+      "h": "23ff96ea8310",
+      "t": "**Sie zahlen zu Hause nichts für Google Sheets.**"
+    },
+    "orig:google-sheets:guideLink": {
+      "h": "d828e1b292c5",
+      "t": "Alternativen zu Google Sheets vergleichen"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.heading": {
+      "h": "80d3ab605b17",
+      "t": "Kann ich einer Preisabfrage vertrauen?"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.body": {
+      "h": "198a73b98834",
+      "t": "**GridCraft und Excel gaben denselben Preis mit XLOOKUP zurück** auf einer kleinen Liste in ihren Mac-Apps."
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[0].alt": {
+      "h": "c5526e476491",
+      "t": "Eine XLOOKUP-Formel in GridCraft, die den Preis für eine Monitorhalterung in einer kurzen Liste findet"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.img[1].alt": {
+      "h": "6f2d0662ca73",
+      "t": "Dieselbe XLOOKUP-Formel in Microsoft Excel mit demselben Ergebnis"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[0]": {
+      "h": "c707ee4ecc24",
+      "t": "Quelle: "
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[1]": {
+      "h": "1172f0e1e957",
+      "t": "GridCrafts Funktionsliste"
+    },
+    "orig:google-sheets:st:gridcraft-formulas.credit[2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "cmp:google-sheets:gridIntro": {
+      "h": "2cca75cea4c7",
+      "t": "Alle vier Apps unterstützen Formeln, Sortieren und Filtern. Wenn Sie zusammenarbeiten, **zeigt Google Sheets Änderungen während der Eingabe an.** LibreOffice Calc führt Bearbeitungen zusammen, wenn Sie eine gemeinsame Datei speichern."
+    },
+    "cmp:google-sheets:takeaway": {
+      "h": "885b0f8cd1ff",
+      "t": "**Probiere GridCraft oder LibreOffice Calc für eine persönliche Tabelle** auf deinem eigenen Rechner aus. **Bleibe bei Google Sheets für geteilte Links, Berechtigungen und den Versionsverlauf.**\n\nLass ein gemeinsames Budget in Sheets, wenn es auf IMPORTRANGE angewiesen ist, um Preise oder Summen aus einer anderen Datei zu aktualisieren."
+    },
+    "cmp:google-sheets:method": {
+      "h": "3d553790d59d",
+      "t": "Das Bild von Univer Sheets zeigt unsere Testseite; die Version in Apps & Mods sieht ein wenig anders aus. Die Versionshinweise von Google sagen nicht immer, wann ein Update alle erreicht hat, sodass wir ein volles Jahr an Veröffentlichungsdaten für Google Sheets nicht bestätigen konnten.\n\nFür den Druck in Google Sheets haben wir Googles Hilfe und den Leitfaden von Spreadsheet Point vom 27. Februar 2021 gelesen. Wir haben beide Quellen am 26. Dezember 2026 geprüft. Wir haben eine PivotTable in der Mac-App von GridCraft erstellt. Wir haben Formeln mit dem Befehlszeilenwerkzeug von GridCraft geprüft. Wir haben Formeln, Sortieren und Filtern in Univer Sheets 1.6.3 mit einem Skript in einem Browser geprüft. Am 24. Dezember 2026 haben wir Daten, Währung, Farben und Rahmen in der Edition formatiert, die Get installiert. In Chrome konnte GridCraft eine Auswahl drucken, das Querformat nutzen und ein Blatt auf eine Seite passen. In Agent-Native öffnete sich das PDF in der Vorschau, aber Text, der sich in eine leere Spalte erstreckte, konnte abgeschnitten werden. Andere Funktionen stammen aus der Dokumentation. Univer führt den Excel-Import und -Export als kostenpflichtige Funktionen. Die Bewertung ist der Anteil der Liste, den eine App abdeckt, wobei teilweise Unterstützung oder Unterstützung durch einen Mod als Hälfte zählt. A ist 90 oder mehr, B ist 75 oder mehr, C ist 50 oder mehr. Die Funktionsbewertung von Univer Sheets ging von einem D zu einem C, weil wir nun einen halben Punkt für Funktionen geben, die ihr Hersteller in der kostenpflichtigen kommerziellen Version verkauft. Die kostenlose Version änderte sich nicht.\n\nGridCraft erschien erstmals im Oktober 2026. Seine Entwicklungsbewertung deckt einen vollen Monat ab.\n\nWir haben Univer Sheets 1.6.3 aus den kostenlosen Paketen seines Herstellers zusammengebaut und jedes Menü geöffnet. Nichts davon öffnet oder speichert eine Excel-Datei, auch keine aus Google Sheets heruntergeladene. Wir prüften in zwei Durchläufen, weil der erste vier kleine Pfeile verpasste. Wir haben keine Tastenkürzel, Seitenbereiche oder das Fallenlassen einer Datei auf das Blatt ausprobiert. Die Version, die du mit Get installierst, hat vier weitere kostenlose Teile. Wir haben in dieser keine Excel-Dateien ausprobiert, aber wir haben den Code durchsucht, den sein Hersteller für dieselbe Version veröffentlicht, und fanden keinen Weg, Excel-Dateien dort zu öffnen oder zu speichern.\n\nDie Kompatibilitäts- und Geschwindigkeitsbewertungen von LibreOffice Calc stammen aus unserem Excel-Vergleich. Ein Skript bearbeitete und speicherte 20 veröffentlichte Excel-Arbeitsmappen in Calc. Sieben sahen in Calc und erneut in Excel mit intakter Bearbeitung richtig aus. Wir haben Calc gegen Excel und GridCraft an einer Arbeitsmappe mit 120,000 Zeilen zeitlich gemessen. Wir haben Google Sheets nicht zeitlich gemessen und keinen Google-Sheets-Download in Calc getestet.\n\nFür die Öffnungsbewertung von GridCraft wählten wir vor dem Testen 10 veröffentlichte Excel-Arbeitsmappen anderer Menschen. Acht öffneten sich mit den richtigen Blattnamen und Zelleninhalten.\n\nWir benutzten das Befehlszeilenwerkzeug von GridCraft 0.20.0 unter Linux ohne Anmeldung. Es teilt sich Engine und Datei-Reader mit der Web-Edition, die Get installiert.\n\nWir verglichen angezeigte Werte, mit Berücksichtigung von Währungs-, Prozent-, Datums- und Buchhaltungsformaten, und berechneten Formeln mit der eigenen Prüfung des Werkzeugs neu. Wir übersprangen Formeln, die auf dem heutigen Datum oder Zufallszahlen basieren, weil ihre Ergebnisse sich jedes Mal ändern können.\n\nPersonal Scorecard unterschied sich in Hunderten von Zellen. Interactive Dashboard zeigte #REF! in sieben Formelzellen.\n\nWir verglichen keine Diagramme, Bilder, Farben oder Seitenlayouts. Wir testeten das Zurückspeichern nach Google Sheets nicht, weil das ein Google-Konto erfordert.\n\nFür die Formelprüfung erstellten wir eine kleine Arbeitsmappe mit Formeln, die so gespeichert sind, wie Google Sheets sie in einem Excel-Download speichert. Wir benutzten das Befehlszeilenwerkzeug von GridCraft, um die Arbeitsmappe zu öffnen, eine Zahl zu ändern und sie zu speichern. SUM und ein FILTER mit einer Bedingung gaben die neue Antwort. QUERY und ARRAYFORMULA hätten sich ebenfalls ändern sollen, behielten aber ihre alte. In einer zweiten Datei behielt SPLIT seine alte Antwort, ein FILTER mit zwei Bedingungen gab eine falsche Gesamtsumme, und SORT von hoch nach niedrig zeigte einen Fehler. GridCraft gab keine Warnung zu den eingefrorenen Formeln oder der falschen Gesamtsumme. Wir haben ein live IMPORTRANGE nicht getestet. In der Dokumentation von GridCraft steht, Formeln wie diese behalten ihren gespeicherten Wert. Ein Bericht über die fehlende Warnung wurde am 17. Dezember 2026 geschlossen, nachdem Version 0.20.0 erschienen war, sodass eine spätere Version dich informieren kann.\n\nWir zählen den Anteil voller Monate mit einer datierten App-Veröffentlichung bis zu den letzten 12 Monaten. Wenn fehlende Monate den Buchstaben ändern könnten, lassen wir die Bewertung leer. Eine App mit weniger als sechs vollen Monaten braucht außerdem zwei öffentliche Updates nach ihrer ersten Veröffentlichung, mindestens zwei Wochen auseinander. Univer Sheets wird über das Projekt gezählt, zu dem es gehört. Die Diagramme zeigen Änderungen am Code und beeinflussen die Bewertung nicht.\n\nDie Quellen für das Nutzerfeedback jeder App sind bei ihren Berichten aufgeführt. Die Bewertung ist der Anteil, der positiv ist, wobei gemischte Berichte als Hälfte zählen. Wir zählen keine Bewertungen der iPhone- und iPad-App von Google Sheets. Menschen nutzen GitHub, um Probleme zu melden, sodass das, was sie dort sagen, unter den Zitaten erscheinen kann, aber niemals für eine Bewertung zählt.\n\nEin Gemini-Modell half dabei, die Nutzerbewertungen auf dieser Seite zu sortieren. Sein Hersteller, Google, stellt auch Google Sheets her.\n\nGoogle Sheets ist eine Marke von Google LLC. Diese Anleitung wird in keiner Weise von Google unterstützt oder ist mit Google verbunden."
+    },
+    "cmp:google-sheets:row:cell-formulas.note": {
+      "h": "df76749627bd",
+      "t": "Alle vier bieten Tabellenkalkulationsformeln. Funktionen wie QUERY und GOOGLETRANSLATE gehören zu Google Sheets. GridCraft bietet FILTER und SORT. Im Befehlszeilen-Tool lieferten einige Formeln, die für Google Sheets geschrieben wurden, jedoch ein falsches Ergebnis oder einen Fehler. Neun Formeln aus einer kurzen Liste lieferten in Univer Sheets die richtigen Ergebnisse."
+    },
+    "cmp:google-sheets:row:format-cells.note": {
+      "h": "843f7e2c703d",
+      "t": "Alle vier können Zahlen, Datumsangaben und Währungen formatieren sowie Zellfarben und Rahmen festlegen."
+    },
+    "cmp:google-sheets:row:freeze-panes.note": {
+      "h": "ae35ff6032e2",
+      "t": "Alle vier frieren beim Scrollen die Kopfzeile und die erste Spalte ein. In Google Sheets können Sie über das Menü View bis zur aktuellen Zeile einfrieren."
+    },
+    "cmp:google-sheets:row:several-sheets.note": {
+      "h": "93f67666d056",
+      "t": "In allen vier Apps kann sich eine Formel auf eine Zelle in einem anderen Tabellenblatt beziehen. Ein Übersichtsblatt kann zum Beispiel die Verkäufe aus einem Januar-Blatt addieren."
+    },
+    "cmp:google-sheets:row:sorting-and-filtering.note": {
+      "h": "5241574af388",
+      "t": "Google Sheets bietet außerdem Filteransichten. Damit können Sie eine Liste eingrenzen, ohne die Ansicht Ihrer Teammitglieder zu ändern. Heben Sie in GridCraft den Filter auf, bevor Sie Zeilen löschen. In Univer Sheets blieben ausgeblendete Zeilen beim Löschen gefilterter Zeilen erhalten."
+    },
+    "cmp:google-sheets:row:conditional-formatting.note": {
+      "h": "a8416b2bb18b",
+      "t": "Alle vier können die Hintergrundfarbe einer Zelle ändern, wenn ihr Wert eine von Ihnen festgelegte Zahl überschreitet."
+    },
+    "cmp:google-sheets:row:charts.note": {
+      "h": "b2d11b410bec",
+      "t": "Einfache Diagramme funktionieren in GridCraft. Laut Dokumentation lassen sich keine Fehlerbalken hinzufügen. Diagramme gibt es in Univer Sheets nur in der kostenpflichtigen kommerziellen Version. Calc erstellt einfache Diagramme, aber ein Pareto-Diagramm blieb in unserem Excel-Dateitest leer."
+    },
+    "cmp:google-sheets:row:pivots.note": {
+      "h": "7c9c78c7df82",
+      "t": "Eine PivotTable fasst eine lange Liste nach Gruppen zusammen. Eine einfache PivotTable in der Mac-App von GridCraft lieferte die richtigen Summen. GridCraft unterstützt keine berechneten Elemente. In Univer Sheets lässt sich mit dem Mod Quick pivot eine einmalige Zusammenfassung erstellen."
+    },
+    "cmp:google-sheets:row:excel-files.note": {
+      "h": "80d034172cac",
+      "t": "Google Sheets kann eine Excel-Datei in Drive bearbeiten und im selben Format speichern. Der Anbieter von Univer verkauft den Import und Export von Excel-Dateien nur in der kostenpflichtigen kommerziellen Version."
+    },
+    "cmp:google-sheets:row:live-coauthoring.note": {
+      "h": "e106b8dbde76",
+      "t": "Google Sheets zeigt Änderungen an, während Personen tippen. In Univer Sheets ist das nur in der kostenpflichtigen kommerziellen Version möglich. In Calc können Personen gemeinsam eine geteilte Datei bearbeiten. Ihre Änderungen werden beim Speichern zusammengeführt."
+    },
+    "cmp:google-sheets:row:print-sheet.note": {
+      "h": "10c1f0ec49ae",
+      "t": "Wählen Sie in Google Sheets „Aktuelles Blatt“, stellen Sie die Ausrichtung ein und wählen Sie Skalieren → An Seite anpassen, um das ganze Blatt auf einer Seite zu drucken. GridCraft führt Druckbereich, Ausrichtung und Skalierung auf. GridCraft kann Text abschneiden, der in eine leere Nachbarspalte ragt. Verbreitern Sie zuerst die Spalte mit dem Text. In Agent-Native öffnet Drucken eine PDF. Drucken Sie sie aus Ihrem PDF-Betrachter. Univer Sheets hat Drucken nur in seiner kostenpflichtigen Version."
+    },
+    "cmp:google-sheets:row:cell-comments.note": {
+      "h": "138fa1b0f77d",
+      "t": "In Calc können Sie einer Zelle einen Kommentar hinzufügen. Antworten konnten wir nur in Google Sheets, GridCraft und Univer Sheets bestätigen. In Google Sheets sehen Ihre Teammitglieder den Kommentar sofort. In GridCraft bleibt er in der Datei, bis Sie sie an jemanden senden."
+    },
+    "cmp:google-sheets:row:version-history.note": {
+      "h": "42a8a6426b9c",
+      "t": "In Google Sheets können Sie frühere Versionen öffnen und wiederherstellen. In Univer Sheets ist das nur in der kostenpflichtigen kommerziellen Version möglich. Speichern Sie in GridCraft zwischendurch Kopien. Wählen Sie in Calc File > Versions, um eine Version zu speichern, die Sie später wieder öffnen können. Diese Versionen müssen Sie selbst speichern."
+    },
+    "cmp:google-sheets:row:data-from-another-spreadsheet.note": {
+      "h": "93039c63bc18",
+      "t": "Google Sheets erledigt das mit IMPORTRANGE. Die Daten werden aktualisiert, solange das Tabellenblatt geöffnet ist. GridCraft kann das nicht, und eine Datei aus Google behält den letzten Wert. In Univer Sheets können Entwickler zwei Tabellen gleichzeitig laden und sie mit einer Formel verknüpfen. Calc kann einen benannten Bereich aus einer anderen Arbeitsmappe in einem von Ihnen festgelegten Intervall neu laden."
+    },
+    "cmp:google-sheets:row:macros-and-scripts.note": {
+      "h": "a48fba443a4d",
+      "t": "Google Sheets kann ein Makro aufzeichnen oder ein selbst geschriebenes Skript ausführen. Laut Dokumentation kann GridCraft eigene Makros aufzeichnen und wiedergeben, aber keine Skripte von Google ausführen. Univer Sheets hat weder einen Rekorder noch einen Skripteditor. Entwickler können die App jedoch mit Code steuern. Calc zeichnet eigene Makros auf, kann aber Google Apps Script nicht ausführen."
+    },
+    "cmp:google-sheets:row:phone-app.note": {
+      "h": "71021a9f5608",
+      "t": "Google Sheets bietet Apps für iPhone, iPad und Android, auch wenn eine Person die Nutzung auf dem Smartphone als mühsam empfand. LibreOffice Viewer für Android bietet experimentelle Bearbeitung. GridCraft und Univer Sheets haben keine Smartphone-App."
+    },
+    "cmp:google-sheets:fb[0].love": {
+      "h": "7fe0e958c8b5",
+      "t": "**Nutzer schätzen es, Tabellen mit anderen zu teilen**. Manche verwenden es für Aufgaben, Budgets oder Reisepläne. Eine Person findet es gut, dass nichts installiert oder von Hand gespeichert werden muss."
+    },
+    "cmp:google-sheets:fb[0].miss": {
+      "h": "55e17c98e66e",
+      "t": "Nutzer berichten von **Verlangsamungen bei großen Tabellen**, Abstürzen, Grenzen bei der Automatisierung und Fehlern von Gemini."
+    },
+    "cmp:google-sheets:fb[0].q[0].text": {
+      "h": "622cc9b97037",
+      "t": "… google sheets ist so viel einfacher, wenn mehr als eine Person mit den Daten arbeitet. Es funktioniert einfach, jedes Mal und ohne Aufwand."
+    },
+    "cmp:google-sheets:fb[0].q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:google-sheets:fb[1].love": {
+      "h": "32d238c7d804",
+      "t": "Dass es **alltägliche Tabellen abdeckt**. Manche nennen es auch schnell."
+    },
+    "cmp:google-sheets:fb[1].miss": {
+      "h": "b51d4b6c3c27",
+      "t": "**Excel-Funktionen, die noch fehlen**, und Schriftarten, die nicht in der Liste auftauchen. Manche berichten, dass große Dateien verzögert reagieren oder das Fenster einfrieren lassen. Eine Person verlor Arbeit."
+    },
+    "cmp:google-sheets:fb[1].q[0].text": {
+      "h": "783e323325be",
+      "t": "Sehr schnelle App, viel besser als LibreOffice"
+    },
+    "cmp:google-sheets:fb[1].q[0].source": {
+      "h": "3b4cf2f27654",
+      "t": "Bewertungen im Linux App Store, 2026"
+    },
+    "cmp:google-sheets:fb[2].love": {
+      "h": "885598f6cf7b",
+      "t": "Ein Entwickler, der damit arbeitet, nennt es **sehr leistungsstark**."
+    },
+    "cmp:google-sheets:fb[2].miss": {
+      "h": "89e671744d23",
+      "t": "Derselbe Entwickler fand die Bedienung schwierig und wünschte sich eine **bessere Dokumentation**."
+    },
+    "cmp:google-sheets:fb[2].q[0].text": {
+      "h": "9e7f746b9979",
+      "t": "Meine Erfahrung damit: Es ist sehr leistungsstark, aber wegen des vielen Boilerplate-Codes, der unzureichenden Dokumentation und der offenbar hauptsächlich auf den chinesischen Markt ausgerichteten Entwicklung recht schwierig zu bedienen."
+    },
+    "cmp:google-sheets:fb[2].q[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:google-sheets:fb[3].love": {
+      "h": "c70f50853441",
+      "t": "Nutzer verwenden Calc für **alltägliche Tabellen** und sagen, dass es ihre Excel-Dateien öffnet."
+    },
+    "cmp:google-sheets:fb[3].miss": {
+      "h": "e6f821656e13",
+      "t": "Manche vermissen **Excel-Funktionen**. Eine Person berichtete von Verlangsamungen und Abstürzen bei großen Tabellen."
+    },
+    "cmp:google-sheets:trial.scope": {
+      "h": "beb1853941bc",
+      "t": "Fünf Runden für die Neuberechnung und drei für das Einfügen und Sortieren · Mac · 27. Dezember 2026"
+    },
+    "cmp:google-sheets:trial.metric": {
+      "h": "ab11486f7217",
+      "t": "Neuberechnung, Einfügen und Sortieren einer Arbeitsmappe mit 120.000 Zeilen"
+    },
+    "cmp:google-sheets:trial.summary": {
+      "h": "25c5404c279f",
+      "t": "**GridCraft berechnete 120,000 Zeilen in etwa einem Drittel der Zeit neu, die Google Sheets brauchte.** Google Sheets war beim Umordnen von Daten schneller. Es sortierte die Arbeitsmappe in weniger als der Hälfte der Zeit und fügte 60,000 Zeilen etwa eine Sekunde früher ein."
+    },
+    "cmp:google-sheets:trial.method": {
+      "h": "d618e60d8468",
+      "t": "27. Dezember 2026 · Wir haben in beiden Apps dieselbe Excel-Arbeitsmappe mit 120.000 Zeilen, 12 Spalten und Formeln in fünf davon verwendet. Google Sheets öffnete sie als Excel-Datei, ohne sie in sein eigenes Format zu konvertieren. Ein Blatt im Format von Google haben wir nicht getestet. Beide Apps liefen in Chrome 159.0.8154.113 auf einem Mac mit einem M4-Chip, 16 GB Arbeitsspeicher und macOS 26.6.2. Google Sheets arbeitete online. GridCraft web 0.20.0 lief von einer Kopie auf diesem Mac.\n\nFür die Neuberechnung haben wir einen Wechselkurs geändert. Wir haben 60.000 Zeilen in ein neues Blatt eingefügt und alle 120.000 nach drei Spalten sortiert. In Google Sheets haben wir Klicks und Tasten verwendet, aber ein Skript gab GridCraft seine Befehle direkt, daher lassen die Zeiten von GridCraft die Menüs außen vor. Wir haben bei der letzten großen Änderung in den Zellen gestoppt und jedes Ergebnis geprüft.\n\nFür jede Aufgabe haben wir die mittlere Zeit verwendet. Google Sheets ging in den Runden 1, 3 und 4 zuerst, GridCraft in den Runden 2 und 5. Wir haben zwei Runden für die Neuberechnung hinzugefügt, weil Googles erste drei Zeiten zwischen 5,6 und 12,4 Sekunden lagen. Wir wissen nicht, warum eine 12,4 brauchte. Googles Zeiten umfassen seine Server und unsere Verbindung, die nach Runde 3 etwa 800 Mbps maß.\n\nGoogle Sheets sortierte einmal nach den falschen Spalten, weil unsere Einrichtung fehlgeschlagen war, daher haben wir diese Zeit ausgelassen und die Sortierung wiederholt. Wir planten, auch einen Filter zu testen, aber er schlug in der Praxis zweimal fehl, und stattdessen haben wir das Einfügen getestet. Mit einer Arbeitsmappe mit 30.000 Zeilen war GridCraft in unter einer Sekunde fertig, also haben wir die größere gewählt."
+    },
+    "cmp:google-sheets:add[0].scope": {
+      "h": "309a8d33f8ff",
+      "t": "Vier gemessene Durchläufe mit drei Aufgaben auf 25,000 Zeilen · Linux · 26. Dezember 2026"
+    },
+    "cmp:google-sheets:add[0].summary": {
+      "h": "33b7c0eb1201",
+      "t": "**GridCraft war unter Linux schneller beim Einfügen großer Tabellen, beim Ausfüllen einer Spalte und beim Neuberechnen.** Die längste Wartezeit war das Einfügen von 25,000 Zeilen in Univer Sheets, etwa zwei Sekunden gegenüber unter einer Sekunde in GridCraft."
+    },
+    "cmp:google-sheets:add[0].method": {
+      "h": "1b0d2d313a42",
+      "t": "Am 26. Dezember 2026 haben wir Univer Sheets 1.7.0 und GridCraft 0.20.0 in Chrome for Testing 159.0.8154.112 auf demselben Linux-Rechner (8 Kerne, 32 GB Arbeitsspeicher) gemessen, jeweils eine App nach der anderen in einem sichtbaren Browserfenster mit einem neuen leeren Profil. Beide Apps liefen in Chrome mit deaktivierter Sandbox, sodass ein normaler Linux-Desktop andere Zeiten liefern kann. Jede App führte jede Aufgabe viermal aus, abwechselnd zwischen den Apps. Beim Einfügen wurden 25.000 Textzeilen in ein leeres Blatt eingefügt. Beim Ausfüllen nach unten wurde die Formel =D2*E2*$H$1 mit Strg+D von Zeile 2 bis Zeile 25.001 kopiert. Beim Neuberechnen wurde ein Wert geändert und gewartet, bis sich drei verkettete Formelspalten über alle 25.000 Zeilen eingependelt hatten. Wir haben jedes Ergebnis gegen separat berechnete Werte geprüft, einschließlich der letzten Zeile jeder Aufgabe. Die Uhr lief vom Einfügen oder Tastendruck bis zur letzten Änderung auf dem Bildschirm. Wir machten alle 300 ms einen Screenshot und stoppten beim ersten Screenshot eines Bildschirms, der dann 3 Sekunden lang unverändert blieb, und diese 3 Sekunden haben wir nicht mitgezählt. Ein Screenshot dauerte bis zu 51 ms, sodass eine Zeit bis zu etwa 351 ms zu lang sein kann. Jede App bekommt eine Zehntelsekunde pro Aufgabe ohne Abzug, und eine Aufgabe zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte, wenn ein beliebiger Durchgang weggelassen wird. Wir wählten Ausfüllen nach unten, nachdem Probeläufe bereits gezeigt hatten, dass es in Univer Sheets langsam ist. Sortieren dauerte bei dieser Größe in beiden Apps unter einer Sekunde, und diese Edition von Univer Sheets hat kein Suchen und Ersetzen, daher zählt keines von beiden. GridCraft schloss das Einfügen von 120.000 Zeilen in unserem Test nicht ab, während Univer Sheets alle 120.000 Zeilen korrekt einfügte. Das Ende einer Aufgabe ist das, was auf dem Bildschirm sichtbar ist. Alle vier Durchgänge zählten bei jeder Aufgabe. Keiner dieser Durchgänge wurde verworfen."
+    },
+    "cmp:google-sheets:add[0].gn[Univer Sheets]": {
+      "h": "6eeb29678036",
+      "t": "Diese Note ist knapp. Unser Timer kann bis zu etwa 0.35 Sekunden zu spät stoppen. Je nachdem, welche Zeiten davon betroffen waren, könnte Univer Sheets eine D bekommen. Oder die Neuberechnung könnte zu schnell sein, um zu zählen, und dann gäbe es keine Geschwindigkeitsnote."
+    },
+    "cmp:google-sheets:add[0].gn[GridCraft]": {
+      "h": "b66b925c982c",
+      "t": "GridCraft behält auf dieser Seite die Geschwindigkeitsnote aus dem Vergleich mit Excel. In diesem Linux-Test war es bei allen drei Aufgaben schneller. Die eigenen Zeiten beim Einfügen und Ausfüllen nach unten schwankten um mehr als 20%."
+    },
+    "cmp:google-sheets:qa[0][0]": {
+      "h": "675c8ccc8491",
+      "t": "Was ist die beste kostenlose Alternative zu Google Sheets?"
+    },
+    "cmp:google-sheets:qa[0][1]": {
+      "h": "2f178ca04764",
+      "t": "**GridCraft eignet sich für Einzelarbeit**, auch wenn Tabellenkalkulationen ihr Aussehen ändern können. Google Sheets ist für Teams bereits kostenlos.\n\nUniver Sheets lässt Entwickler eine Tabellenkalkulation in ihre eigene App einbauen."
+    },
+    "cmp:google-sheets:qa[0][2]": {
+      "h": "bebed331b4f3",
+      "t": "GridCraft herunterladen"
+    },
+    "cmp:google-sheets:qa[1][0]": {
+      "h": "effda9384632",
+      "t": "Was geht verloren, wenn ich eine Tabelle übertrage?"
+    },
+    "cmp:google-sheets:qa[1][1]": {
+      "h": "a5bb8ba13f2e",
+      "t": "**Freigabe, frühere Versionen und Apps Script bleiben beim Original.** Google-spezifische Formeln können veraltete Ergebnisse behalten, und einige FILTER- und SORT-Formeln schlugen in GridCraft fehl."
+    },
+    "cmp:google-sheets:qa[1][2]": {
+      "h": "f91b5c4b7c07",
+      "t": "So lädt Google Sheets eine Datei herunter"
+    },
+    "cmp:google-sheets:qa[2][0]": {
+      "h": "eb05006f0fec",
+      "t": "Wird eine langsame Google-Tabelle in GridCraft schneller?"
+    },
+    "cmp:google-sheets:qa[2][1]": {
+      "h": "bf62fe836ee7",
+      "t": "**GridCrafts Web-Editor berechnete eine große Excel-Arbeitsmappe fast dreimal so schnell neu wie Google Sheets.** Google Sheets war beim Einfügen und Sortieren schneller. Einige Nutzer berichten von Verzögerungen oder Einfrierungen mit großen Dateien in GridCraft.\n\nLade eine Excel-Kopie herunter und prüfe die Summen sowie die Wartezeit."
+    },
+    "cmp:google-sheets:qa[2][2]": {
+      "h": "bebed331b4f3",
+      "t": "GridCraft herunterladen"
+    },
+    "cmp:google-sheets:qa[3][0]": {
+      "h": "a9380d459423",
+      "t": "Kann ein Team in GridCraft gemeinsam arbeiten?"
+    },
+    "cmp:google-sheets:qa[3][1]": {
+      "h": "b4002a42570e",
+      "t": "**Nein.** Eine Person arbeitet jeweils an einer Datei, und es gibt keinen geteilten Link."
+    },
+    "cmp:google-sheets:qa[3][2]": {
+      "h": "e51a74eb9261",
+      "t": "Was GridCraft noch nicht kann"
+    },
+    "cmp:google-sheets:qa[4][0]": {
+      "h": "80c8d3a00441",
+      "t": "Wann ist Excel die bessere Wahl?"
+    },
+    "cmp:google-sheets:qa[4][1]": {
+      "h": "0415ba5abade",
+      "t": "**Wenn du Live-Bearbeitung außerhalb von Google brauchst.** Excel im Web ist kostenlos und lässt mehrere Personen gleichzeitig in der Microsoft-Cloud bearbeiten, während die Desktop-App Geld kostet."
+    },
+    "cmp:google-sheets:qa[4][2]": {
+      "h": "66c77e2f27a5",
+      "t": "Excel-Alternativen vergleichen"
+    },
+    "cmp:google-sheets:qa[5][0]": {
+      "h": "a992f1039602",
+      "t": "Auf welchen Computern laufen sie?"
+    },
+    "cmp:google-sheets:qa[5][1]": {
+      "h": "34e24b6dc561",
+      "t": "**Google Sheets läuft in jedem modernen Browser und auf Smartphones**, während Calc und GridCraft Desktop-Apps für Windows, Mac und Linux anbieten.\n\nUniver Sheets läuft im Browser; Agent-Native bietet Univer auf dem Mac an und installiert den Web-Editor von GridCraft."
+    },
+    "cmp:google-sheets:qa[5][2]": {
+      "h": "c17c11ee8f82",
+      "t": "Univer Sheets herunterladen"
+    },
+    "cmp:google-sheets:link[0]": {
+      "h": "2994089e97ee",
+      "t": "Google Sheets: Druckbereich und Ausrichtung"
+    },
+    "cmp:google-sheets:link[1]": {
+      "h": "f50a1f14f39f",
+      "t": "Google Sheets: Blattoperationen"
+    },
+    "cmp:google-sheets:link[2]": {
+      "h": "1425f7cd4ac3",
+      "t": "Google Sheets: Formelanleitungen"
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Compatibility.s": {
+      "h": "a3729e13b5f4",
+      "t": "Wir haben den Dateitest nicht wiederholt, weil wir nicht überprüfen konnten, ob unser Skript ausschließlich unsere eigenen Dateien aus Google Drive entfernen würde."
+    },
+    "gr:alternatives/google-sheets:Google Sheets:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "cmp:google-sheets:link[3]": {
+      "h": "618c6229acd1",
+      "t": "Univer Sheets: Befehl „Auswahl einfrieren“"
+    },
+    "cmp:google-sheets:speed[LibreOffice Calc]": {
+      "h": "e29dee6f9cab",
+      "t": "Die Geschwindigkeitsnote von LibreOffice Calc stammt aus unserem Test gegen Excel. Google Sheets war in diesem Test nicht dabei."
+    },
+    "cmp:google-sheets:speed[GridCraft]": {
+      "h": "b8c93be711a4",
+      "t": "Die Geschwindigkeitsnote von GridCraft stammt aus unserem Test gegen Excel. In unserem separaten Test gegen Google Sheets erhielt seine Web-Edition ein C. Diese Note gilt für die Mac-App von GridCraft. Die Web-Edition, die Get installiert, erhielt im Vergleich mit Excel für Mac ebenfalls ein D."
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].alt": {
+      "h": "39ac72f3ca9c",
+      "t": "LibreOffice Calc-Pivottabelle: Summe von Margin nach Region für jedes Produkt in unserer Margin-Arbeitsmappe"
+    },
+    "alt:google-sheets:app:libreoffice.slides[1].caption": {
+      "h": "cf678f42ba60",
+      "t": "Eine Calc-Pivottabelle: Marge nach Region für jedes Produkt."
+    },
+    "alt:google-sheets:cred[1].text": {
+      "h": "ebe1e68e44c5",
+      "t": "Bild der Pivottabelle in LibreOffice Calc: die Pivottabelle unserer Test-Arbeitsmappe in Calc, Dezember 2026, zugeschnitten auf das Calc-Fenster aus einem größeren Screenshot."
+    },
+    "cmp:google-sheets:add[1].scope": {
+      "h": "ffbc84a1a7a4",
+      "t": "Drei zeitlich gemessene Runden mit fünf Aufgaben auf 25.000 Zeilen · Linux · 27. Dezember 2026"
+    },
+    "cmp:google-sheets:add[1].summary": {
+      "h": "cbbb383652b7",
+      "t": "**LibreOffice Calc beendete jede Aufgabe früher als Univer Sheets unter Linux.** Der Unterschied war am leichtesten zu sehen beim Einfügen von 25,000 Zeilen. Calc brauchte deutlich unter einer Sekunde und Univer Sheets etwa zwei. Füllen und Neuberechnen waren in Calc nahezu sofort. Sortieren und Filtern dauerten in beiden Apps eine fünftel Sekunde oder weniger."
+    },
+    "cmp:google-sheets:add[1].method": {
+      "h": "41f9178d156d",
+      "t": "Am 27. Dezember 2026 haben wir Univer Sheets 1.7.0 (die kostenlose Edition, lokal ausgeliefert) und LibreOffice Calc 24.2.7.2 auf demselben Linux-Computer (16 Kerne) gemessen, jeweils eine App nach der anderen in einem sichtbaren Fenster, wobei wir abwechselnd die Reihenfolge geändert haben, welche App zuerst startete. Beim Einfügen kamen dieselben 25.000 Textzeilen in ein leeres Blatt. Beim Ausfüllen wurde =D2*E2*$H$1 von Zeile 2 bis Zeile 25.001 kopiert. Beim Neuberechnen haben wir H1 von 2 auf 3 geändert und auf drei verkettete Formelspalten in allen Zeilen gewartet. Beim Sortieren wurde die Tabelle nach Menge aufsteigend sortiert. Beim Filtern blieben nur Zeilen mit West (6.445 von 25.000). Für Ausfüllen und Neuberechnen waren die letzten Zeilen auf dem Bildschirm, als die Aufgabe begann, daher zeigt das Ende die fertiggestellte letzte Zeile. Eine ffmpeg-Bildschirmaufnahme mit 30 Frames pro Sekunde deckte beide Apps ab. Die Uhr startete bei dem Frame, in dem der Zeiger seine Warteposition in der unteren rechten Ecke verließ, abgelesen aus der Aufnahme selbst. Sie lief vom Einfügen, Tastenschlag oder letzten Klick, bis der Zellenbereich erstmals seinem endgültigen Bild entsprach und bis zum Ende der Aufnahme unverändert blieb, mindestens 2 Sekunden später (Symbolleisten, Formelleiste und Statusleiste zählen nicht). Wir haben die Toleranz für die Übereinstimmung unterhalb der Änderung durch eine getippte Ziffer festgelegt, nachdem wir geprüft hatten, dass eine einzelne Ziffer in beiden Apps registriert wird und ein stehendes Bild gar nichts registriert. Die Zeiten sind auf etwa 33 ms genau, ein Frame. Das Fenster für den Textimport von Calc wurde angeklickt, sobald es erschien, wobei seine Tab-Einstellungen unverändert blieben. Jede App erhält ein Zehntel Sekunde pro Aufgabe ohne Abzug, und eine Aufgabe zählt nur, wenn der Median mindestens einer App eine Sekunde oder mehr betrug, sodass Sortieren und Filtern, beide unter einer Sekunde, nicht zur Bewertung zählen. Wir haben Einfügen, Ausfüllen und Neuberechnen ausgewählt, weil wir die Zeiten von Univer Sheets dafür aus dem Test vom 26. Dezember oben kannten. Eine frühere Analyse derselben Aufnahmen startete die Uhr etwa eine Sekunde zu früh, ausgelöst durch ein schwaches Flackern in den ersten Frames, was jeder Aufgabe in beiden Apps etwa eine Sekunde hinzufügte. Die Zeiten hier wurden korrigiert, indem der Startframe in den Aufnahmen erneut abgelesen wurde; nichts wurde neu gemessen. Ein noch früherer Versuch am selben Tag wurde vor diesen Runden verworfen, weil sein Screenshot-Timer veraltete Frames wiederverwendete, daher werden seine Zeiten nirgendwo gezählt. Wir haben jedes Ergebnis mit getrennt ermittelten Werten geprüft, einschließlich der letzten Zeile, und die Endbilder blind abgelesen, bevor wir sie decodiert haben. Alle drei Runden zählten bei jeder Aufgabe. Keine wurde verworfen."
+    },
+    "cmp:google-sheets:add[1].gn[Univer Sheets]": {
+      "h": "6173d0810b84",
+      "t": "Diese Linux-Bewertung steht neben der Bewertung vom 26. Dezember gegen GridCraft. Beide Tests verwendeten dieselben 25.000 Zeilen, und die drei gemeinsamen Aufgaben wurden ausgewählt, weil wir die Zeiten von Univer Sheets dafür aus jenem früheren Test kannten."
+    },
+    "cmp:google-sheets:add[1].gn[LibreOffice Calc]": {
+      "h": "d63d3652a64d",
+      "t": "LibreOffice Calc behält die Geschwindigkeitsbewertung, die es im Mac-Test auf dieser Seite erhalten hat. In diesem Linux-Test war es bei jeder Aufgabe zuerst fertig."
+    },
+    "cmp:google-sheets:trial.gn[Google Sheets]": {
+      "h": "d68b9cace21f",
+      "t": "Diese Note deckt das Neuberechnen, Einfügen und Sortieren einer Excel-Arbeitsmappe mit 120,000 Zeilen in Chrome ab. Google Sheets lief online und GridCrafts Web-Edition lief lokal auf dem Mac."
+    },
+    "cmp:google-sheets:trial.gn[GridCraft]": {
+      "h": "fa0fed175886",
+      "t": "Die Web-Edition von GridCraft erhielt in diesem Test gegen Google Sheets ein C. Die Tabelle zeigt die Note der Mac-App aus unserem Excel-Test."
+    }
+  }
+}

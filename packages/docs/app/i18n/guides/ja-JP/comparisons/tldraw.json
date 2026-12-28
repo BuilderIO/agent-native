@@ -1,0 +1,732 @@
+{
+  "units": {
+    "alt:tldraw:lead": {
+      "h": "025064249516",
+      "t": "簡単なスケッチも、図やメモが何ページにもわたるプロジェクトに発展することがあります。tldraw から乗り換える場合、**図をまとめて保管しながら編集も続けられるでしょうか？**"
+    },
+    "alt:tldraw:overview": {
+      "h": "a6300ff9a55c",
+      "t": "tldraw では1つの図に複数のページをまとめられます。Excalidraw では、入力したフローチャートを動かせるボックスに変換できます。AFFiNE なら、図と文章のメモを1つのドキュメントにまとめられます。"
+    },
+    "alt:tldraw:orig.intro": {
+      "h": "50f6878bda0a",
+      "t": "tldraw は、**1つの図に複数のページをまとめられる**無料のホワイトボードです。"
+    },
+    "alt:tldraw:orig.rev.intro": {
+      "h": "835201cfcd0e",
+      "t": "**サインインする前に描き始められます**。"
+    },
+    "alt:tldraw:orig.rev.good[0]": {
+      "h": "4b89ddd2d39c",
+      "t": "**各アイデアにページを付けられます。** 引き直すためにズームアウトして探すことなく、代替案を同じファイルで並べて保持できます。"
+    },
+    "alt:tldraw:orig.rev.good[1]": {
+      "h": "50daa5523f37",
+      "t": "**無料アカウントでコメントが追加されます。** tldraw はボードライブラリと、後の編集を反映する閲覧専用リンクも挙げています。Excalidraw はそれらの機能を Plus のために取っておきます。"
+    },
+    "alt:tldraw:orig.rev.good[2]": {
+      "h": "4fcfc0a01b74",
+      "t": "**オフラインの選択肢があります。** tldraw は無料デスクトップアプリがアカウントなしでコンピューター上のファイルで動作すると言っています。"
+    },
+    "alt:tldraw:orig.rev.bad[0]": {
+      "h": "3b79214ff58e",
+      "t": "**ブラウザーに保存した描画は、サインアップ時に消えることがあります。** tldrawのクラウドサービスに登録したときにブラウザーストレージのファイルを失ったとユーザーが1人報告しています。"
+    },
+    "alt:tldraw:orig.rev.bad[1]": {
+      "h": "e1fdcdef8923",
+      "t": "**再訪したいボードはブックマークしてください。** ブックマークを忘れたプロジェクトをブラウザーの履歴から探さなければならなかったユーザーもいます。"
+    },
+    "alt:tldraw:orig.rev.bad[2]": {
+      "h": "7cc62d31d043",
+      "t": "**決まったパレットから選びます。** 図に会社の正確な色が必要な場合、Excalidraw ではカラーコードを入力できます。"
+    },
+    "alt:tldraw:orig.rev.q[0].text": {
+      "h": "f0eec77a2590",
+      "t": "ほぼ手描きのような、気軽でこうしたスケッチに親しみやすい雰囲気が気に入っています。"
+    },
+    "alt:tldraw:orig.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:orig.rev.q[1].text": {
+      "h": "ee487a0c4d23",
+      "t": "ずっとホワイトボードとして tldraw の幸せなユーザーです。"
+    },
+    "alt:tldraw:orig.rev.q[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:orig.rev.q[2].text": {
+      "h": "779c6672fcaa",
+      "t": "ちょうど tldraw クラウドに登録したら、ブラウザー保存領域のファイルがすべて失われました :("
+    },
+    "alt:tldraw:orig.rev.q[2].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:tldraw:orig.rev.q[3].text": {
+      "h": "0744e769ea8c",
+      "t": "tldraw が大好きですが、正直に言うと、ブックマークを忘れたプロジェクトを見つけるためにウェブ履歴を何度もたどらなければなりませんでした"
+    },
+    "alt:tldraw:orig.rev.q[3].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "alt:tldraw:orig.rev.link": {
+      "h": "dc56654633db",
+      "t": "tldraw を見る"
+    },
+    "alt:tldraw:orig.rev.qa[0].q": {
+      "h": "addb51ebd9cc",
+      "t": "tldraw はオフラインで動作しますか？"
+    },
+    "alt:tldraw:orig.rev.qa[0].a": {
+      "h": "5a64c01432df",
+      "t": "tldraw は無料デスクトップアプリがオフラインで動作すると言っています。Wi-Fi から離れる場合は、出かける前にローカルファイルを保存してください。"
+    },
+    "alt:tldraw:orig.rev.qa[0].sources[0]": {
+      "h": "e385447d0b7b",
+      "t": "tldraw のデスクトップアプリについて"
+    },
+    "alt:tldraw:orig.rev.qa[1].q": {
+      "h": "9b52180f2f9a",
+      "t": "tldraw ボードを PDF として保存できますか？"
+    },
+    "alt:tldraw:orig.rev.qa[1].a": {
+      "h": "f5408c0d4e66",
+      "t": "ウェブのエクスポートメニューは SVG と PNG を提供します。tldraw のコードには Print コマンドも記載されているので、コンピューターの印刷ダイアログで「PDF に保存」を探してください。"
+    },
+    "alt:tldraw:orig.rev.qa[1].sources[0]": {
+      "h": "f82070cd082a",
+      "t": "PDF エクスポートの要望"
+    },
+    "alt:tldraw:orig.rev.qa[1].sources[1]": {
+      "h": "f7d081773831",
+      "t": "tldraw のコマンド一覧"
+    },
+    "alt:tldraw:orig.rev.qa[2].q": {
+      "h": "2893b822461d",
+      "t": "チームは tldraw をプライベートに実行できますか？"
+    },
+    "alt:tldraw:orig.rev.qa[2].a": {
+      "h": "428f9de74adf",
+      "t": "tldraw はチームが自分のネットワークで実行するサーバーを説明しています。その発表では初期リリースと呼んでおり、無料ライセンスキーには90日間の有効期間があります。"
+    },
+    "alt:tldraw:orig.rev.qa[2].sources[0]": {
+      "h": "e385447d0b7b",
+      "t": "tldraw のデスクトップアプリについて"
+    },
+    "alt:tldraw:app:excalidraw.intro": {
+      "h": "2046a2ea3447",
+      "t": "Excalidraw は、**アカウントなしで一緒にスケッチできる**無料のホワイトボードです。Excalidraw では tldraw のファイルを開けないため、既存のボードは tldraw に残しておきましょう。"
+    },
+    "alt:tldraw:app:excalidraw.slides[0].alt": {
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
+    },
+    "alt:tldraw:app:excalidraw.slides[0].clip.alt": {
+      "h": "b73d1aee06a2",
+      "t": "Excalidraw の共有リンク用アクセス フローチャートです。「Has access?」のひし形を下にドラッグすると、結ばれた 3 本の矢印も一緒に移動します。その後、元に戻します。"
+    },
+    "alt:tldraw:app:excalidraw.slides[1].alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
+    },
+    "alt:tldraw:app:excalidraw.slides[1].clip.alt": {
+      "h": "e49c9b436257",
+      "t": "Excalidrawで矢印で結ばれた、ラベル付きコンポーネントボックスが2つ（Share dialog と Access check）あります。両方を選択して落ち着いた青の16進数カラーを入力すると、両方の枠線とラベルが青に更新され、取り消すとチャコール色に戻ります。"
+    },
+    "alt:tldraw:app:excalidraw.rev.good[0]": {
+      "h": "f05d36298e70",
+      "t": "**矢印をつなぎ直さずにフローチャートを並べ替えられます。** ボックスを新しい位置へドラッグすると、それに付随する矢印も追随します。"
+    },
+    "alt:tldraw:app:excalidraw.rev.good[1]": {
+      "h": "0dba0d971e21",
+      "t": "**Excalidraw によると、進行中のセッションは読み込めません。** ライブ描画はエンドツーエンドで暗号化されています。"
+    },
+    "alt:tldraw:app:excalidraw.rev.good[2]": {
+      "h": "04f7560f0f6c",
+      "t": "**エディターを自分の製品に組み込めます。** Excalidraw は MIT ライセンスです。tldraw では、趣味のプロジェクトを含む公開中の製品にライセンスキーが必要です。"
+    },
+    "alt:tldraw:app:excalidraw.rev.bad[0]": {
+      "h": "d125917e234c",
+      "t": "**Excalidraw の無料版では、ページ機能がなく、1つの描画だけを保存できます。** Plus ではボードの保存一覧が使えます。無料版では、自分でファイルを保存する必要があります。"
+    },
+    "alt:tldraw:app:excalidraw.rev.bad[1]": {
+      "h": "e859a667a420",
+      "t": "**ラベルの書式設定機能は限られています。** tldraw ではラベル内の太字、リスト、リンクに対応していますが、Excalidraw では単語単位で太字にできません。"
+    },
+    "alt:tldraw:app:excalidraw.rev.bad[2]": {
+      "h": "2973a36b12ab",
+      "t": "**既存のボードはtldrawで編集し続けてください。** tldrawボードをExcalidrawに貼り付けるとボックスと矢印が落ちて、プレーンテキストだけが残ります。"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[0].text": {
+      "h": "17507e468d6e",
+      "t": "私はデジタルホワイトボードをいろいろ切り替えて使っていますが、手早く使うなら Excalidraw を選ぶことがよくあります。"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[0].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk、2025年"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[1].text": {
+      "h": "08e95faf9251",
+      "t": "Excalidraw のラフなスタイルは、気軽なアイデアを表現するのに役立ちます…"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[2].text": {
+      "h": "e085521c5322",
+      "t": "…ラフな見た目で、デザインが完成図ではなく素案だと伝わります。非公開で、すぐに読み込めます。"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[3].text": {
+      "h": "027e19b8d80d",
+      "t": "タブを閉じて開き直したら、描画が残っていました。おそらく localStorage に保存されていたのでしょう。"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[4].text": {
+      "h": "9eb09db14953",
+      "t": "Excalidraw で複数のシーンを管理しやすくなればよかったです。"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[4].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].q": {
+      "h": "74e589479b2d",
+      "t": "人々が見るだけの Excalidraw リンクを送れますか？"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].a": {
+      "h": "83e001086a5d",
+      "t": "Excalidraw は無料エディターに読み取り専用リンクを挙げています。そのプランでは、ライブの閲覧専用リンクは Plus に置かれています。"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw のプロジェクトページ"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[0].sources[1]": {
+      "h": "6ee2e474d15e",
+      "t": "Excalidraw のプラン"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[1].q": {
+      "h": "936225417d81",
+      "t": "Excalidraw から送る PNG を編集し続けられますか？"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[1].a": {
+      "h": "655fda9cebb8",
+      "t": "PNGメニューには「Include drawing data」があります。書き出したPNGを編集用に再オープンできるかどうかは確認していません。"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[1].sources[0]": {
+      "h": "9303c16b6f7a",
+      "t": "Excalidraw ユーザーが PNG を編集可能に保持する方法"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[2].q": {
+      "h": "f0f21260894f",
+      "t": "Excalidraw はオフラインで動作しますか？"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[2].a": {
+      "h": "e816b40ba06d",
+      "t": "Excalidraw のプロジェクトページには、ウェブアプリのオフライン対応が記載されています。"
+    },
+    "alt:tldraw:app:excalidraw.rev.qa[2].sources[0]": {
+      "h": "12da60ed7771",
+      "t": "Excalidraw のプロジェクトページ"
+    },
+    "alt:tldraw:app:affine.intro": {
+      "h": "e153fab74eff",
+      "t": "AFFiNE なら、**メモとスケッチをまとめて保管**できます。無料で、同じドキュメントをページとホワイトボードに切り替えられます。"
+    },
+    "alt:tldraw:app:affine.slides[0].alt": {
+      "h": "ac91f1570ec6",
+      "t": "Spring launch plan というボードと、色付きのメモ3件、チェックリスト、古いバスの写真、矢印でつながれた箱3つがある AFFiNE"
+    },
+    "alt:tldraw:app:affine.rev.intro": {
+      "h": "e6566cca1a7b",
+      "t": "AFFiNE では、ページと並べて使える Edgeless ホワイトボードがワークスペースに用意されており、フレーム、矢印、メモを追加できます。"
+    },
+    "alt:tldraw:app:affine.rev.good[0]": {
+      "h": "f7c63bf087c6",
+      "t": "**メモとスケッチが1つのドキュメントを共有します。** ページをホワイトボードに変えたり戻したりできるので、計画と描画が一緒に残ります。"
+    },
+    "alt:tldraw:app:affine.rev.good[1]": {
+      "h": "dabe79175c1e",
+      "t": "**ボードはワークスペース一覧にあります。** コンピューターに残すこともでき、無料クラウドワークスペースでは最大3人がライブで一緒に描けます。"
+    },
+    "alt:tldraw:app:affine.rev.good[2]": {
+      "h": "273dbbcc39c7",
+      "t": "**自分のサーバーで運用でき**、10人まで無料で使えます。ホワイトボードエディターはMITライセンスですが、サーバーとデスクトップ版の一部にはAFFiNE独自のライセンスが適用されます。"
+    },
+    "alt:tldraw:app:affine.rev.bad[0]": {
+      "h": "765cebefc06c",
+      "t": "**ゲストは描くためにアカウントが必要です。** メールで招待します。リンクだけでは人々は見ることしかできません。"
+    },
+    "alt:tldraw:app:affine.rev.bad[1]": {
+      "h": "679a4b6c4935",
+      "t": "**AI は有料アドオンです。** ドキュメントとホワイトボード向け AFFiNE AI は年払いで月額 $8.90 です。"
+    },
+    "alt:tldraw:app:affine.rev.bad[2]": {
+      "h": "d61912a7faf6",
+      "t": "**形状ライブラリではなくテンプレートです。** AFFiNE は複製できる既製のボードテンプレートを提供します。Excalidraw には人々が共有する形状セットの公開ライブラリがあります。"
+    },
+    "alt:tldraw:app:affine.rev.qa[0].q": {
+      "h": "9af579f75e1d",
+      "t": "人々はリンクから私の AFFiNE ボードに描けますか？"
+    },
+    "alt:tldraw:app:affine.rev.qa[0].a": {
+      "h": "17913bd9faa9",
+      "t": "メール招待でワークスペースに参加しないと使えません。ログアウト中でも、リンクを知っている人なら共有ページを閲覧できます。"
+    },
+    "alt:tldraw:app:affine.rev.qa[0].sources[0]": {
+      "h": "2a68f7d87267",
+      "t": "AFFiNE ワークスペースの仕組み"
+    },
+    "alt:tldraw:app:affine.rev.qa[0].sources[1]": {
+      "h": "5370a8f8b0a5",
+      "t": "ログアウト時のリンク閲覧に関する AFFiNE の課題トラッカー"
+    },
+    "alt:tldraw:app:affine.rev.qa[1].q": {
+      "h": "5c5c9dfab3a3",
+      "t": "AFFiNE はオフラインで動作しますか？"
+    },
+    "alt:tldraw:app:affine.rev.qa[1].a": {
+      "h": "be0a5998d3f0",
+      "t": "開発者はデスクトップクライアントをオフライン対応と説明しており、データはデバイスに保存されます。"
+    },
+    "alt:tldraw:app:affine.rev.qa[1].sources[0]": {
+      "h": "ee0dbfc81e94",
+      "t": "AFFiNE のダウンロードページ"
+    },
+    "alt:tldraw:app:affine.rev.qa[2].q": {
+      "h": "82d375a32295",
+      "t": "AFFiNE ボードを PDF として保存できますか？"
+    },
+    "alt:tldraw:app:affine.rev.qa[2].a": {
+      "h": "b6ecb1f642d9",
+      "t": "はい。エディターはボードの PDF を保存します。そのページにはキャンバスの画像があり、編集可能な形状は含まれません。"
+    },
+    "alt:tldraw:app:affine.rev.qa[2].sources[0]": {
+      "h": "48bf83365c4b",
+      "t": "AFFiNE エディターのボード・エクスポートコード"
+    },
+    "alt:tldraw:out:affine.action": {
+      "h": "0256ce89ef2d",
+      "t": "AFFiNE を見る"
+    },
+    "alt:tldraw:compat.heading": {
+      "h": "27bbd76b196d",
+      "t": "編集できるボードを Excalidraw に貼り付けられますか？"
+    },
+    "alt:tldraw:compat.body": {
+      "h": "e886ac5b8920",
+      "t": "**ボードを見るだけなら、画像を送ってください。** tldraw のウェブ・エクスポートメニューは SVG と PNG を提供します。"
+    },
+    "alt:tldraw:compat.evidence": {
+      "h": "42d3663ae8ec",
+      "t": "ホワイトボードの移行を評価する方法"
+    },
+    "alt:tldraw:compat.table.takeaway": {
+      "h": "69caedb89591",
+      "t": "**元のボードはtldrawで引き続き編集しましょう**。どちらの代替アプリもtldrawファイルを開けません。"
+    },
+    "alt:tldraw:compat.table.col[0]": {
+      "h": "3fe4b3f5d587",
+      "t": "貼り付けたボード"
+    },
+    "alt:tldraw:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "期待できること"
+    },
+    "alt:tldraw:compat.table.row[0].c[0]": {
+      "h": "c5538b5aacb6",
+      "t": "形状が失われます"
+    },
+    "alt:tldraw:compat.table.row[0].c[1]": {
+      "h": "7fde2178a9a5",
+      "t": "tldrawボードを貼り付けても、**プレーンテキストだけが引き継がれます**（貼り付けたボード20件のうち図形を保持したものはありませんでした）。Excalidrawでボックスと矢印を描き直す必要があります。"
+    },
+    "alt:tldraw:compat.table.row[1].c[0]": {
+      "h": "44c23fb4e5a7",
+      "t": "tldraw のファイルは開けません"
+    },
+    "alt:tldraw:compat.table.row[1].c[1]": {
+      "h": "a90d9dc71baf",
+      "t": "AFFiNEのImportメニューには**tldrawがありません**し、.tldrファイルをそのMarkdownインポーターに渡してもドキュメントは作成されませんでした。"
+    },
+    "orig:tldraw:plans": {
+      "h": "50dac0b4cb0e",
+      "t": "tldraw では、ウェブ版とデスクトップ版のホワイトボードが**無料**と案内されています。無料アカウントでは、コメント機能と保存したボードの一覧も使えます。ツールキットを実際の製品で使う開発者にはライセンスが必要です。2026年12月に確認。"
+    },
+    "orig:tldraw:guideLink": {
+      "h": "c5fb3f25f142",
+      "t": "tldraw の代替アプリを比較"
+    },
+    "orig:tldraw:perf.summary": {
+      "h": "e82f50511ed2",
+      "t": "**tldrawとExcalidrawはいずれも瞬時に感じられました**。すべての作業を3分の1秒以下で終えましたが、Excalidrawの方が元に戻す処理が速く、1段階上の評価になりました。AFFiNEは同じボードで明らかに遅れ、編集ごとに数秒かかりました。"
+    },
+    "orig:tldraw:perf.scope": {
+      "h": "d647cce2abdc",
+      "t": "3ラウンドの中央値 · 2026年12月26日"
+    },
+    "orig:tldraw:perf.method": {
+      "h": "52fbec5c8f89",
+      "t": "公開されているウェブアプリを、1台のMac（Apple M4、16 GB、macOS 27.2.1）のChrome 159.0.8154.113で開きました。サインアウトしたままで、各タブは読み込み後にオフラインにしました。各エディターで同じ小さな画像560枚を1つのボードに並べ、AFFiNEではEdgelessを使用しました。先に実行するアプリをローテーションしながら3回行い、中央の時間を取りました。"
+    },
+    "orig:tldraw:perf.limits": {
+      "h": "af0b41ea4009",
+      "t": "各ショートカットやドラッグは、ボード全体に結果が表示され、再び操作できるようになるまでを測りました。すべての画像は色のパターンで確認しました。各作業で最も速いアプリから0.10秒以内に終わった場合に満点としました。ボードが小さい場合は、3つとも同じように感じるかもしれません。サイトの読み込み、手描き、共同作業は測っていません。"
+    },
+    "orig:tldraw:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "計測方法と全測定結果"
+    },
+    "orig:tldraw:perf.short[21baa1cbaa90]": {
+      "h": "c3bb856d1407",
+      "t": "座席表を開く"
+    },
+    "orig:tldraw:perf.short[2d9dba2ae46c]": {
+      "h": "e0a96b785ba2",
+      "t": "座席を移動する"
+    },
+    "orig:tldraw:perf.short[1743c037e0b3]": {
+      "h": "f99e7d13c81a",
+      "t": "移動を元に戻す"
+    },
+    "cmp:tldraw:gridIntro": {
+      "h": "b4678ce52176",
+      "t": "**1つの図に複数のページをまとめるなら、tldrawを使いましょう。** Excalidrawでは入力したフローチャートが動かせるボックスに変わり、AFFiNEでは書式付きのメモをボードと一緒に管理できます。"
+    },
+    "cmp:tldraw:takeaway": {
+      "h": "614fd8031d97",
+      "t": "**アカウントなしですぐに人と一緒に描いたり、自分の製品にホワイトボードを追加したり、鉛筆で描いたような見た目にしたりするなら、Excalidrawに切り替えましょう。**\n\n**ボードをメモと一緒に管理したい場合**や、自分のサーバーでワークスペースを運用したい場合はAFFiNEを選びましょう（10人まで無料）。AI機能は有料オプションで、ゲストが描画するにはアカウントが必要です。\n\n**ボードをページごとに分けて使う場合**、閲覧専用のライブリンクが必要な場合、または既存のtldrawボードを引き続き編集する必要がある場合は、tldrawを使い続けましょう。無料なので、乗り換えて節約できる料金はありません。"
+    },
+    "cmp:tldraw:method": {
+      "h": "9a9ec0a72c43",
+      "t": "Excalidraw を、tldraw のボードを用いてテストしました。tldrawは自身の形式の基準となるため、互換性は「ネイティブ形式」と表示します。総合評価には含めません。AFFiNE の Import 一覧には Markdown、HTML、Notion、Obsidian、Bear、OneNote、Docx、Snapshot がありますが、tldraw の項目はありません。ローカルワークスペースで .tldr ボードファイルを Markdown インポートに渡しても、「No file selected」と表示されて失敗し、新しいドキュメントは作成されませんでした。\n\n2026年12月23日に、サインインせずにブラウザで tldraw を使用しました。ラベル付きのボックスを3つ保存し、SVG として書き出しました。メニューには PNG もありました。\n\n使用したのは Excalidraw 0.18.1 で、Get が土台にしているバージョンです。Open コマンドは、試した元の tldraw ボードを拒否したため、公開されている図から tldraw で20枚のボードを再作成し、それらを Excalidraw にコピーして貼り付けました。ボード18については、元のボードを tldraw で作成できなかったため、あらかじめ用意しておいた予備を使用しました。20枚すべてを Excalidraw で保存し、再び開きました。そのうち19枚を tldraw に貼り戻し、そこで確認しました。ボード11については、すでに Excalidraw で図形が失われていたため、メニューがその手順を妨げました。Excalidraw は tldraw ファイルを開くことができません。Excalidraw の Features グレードは C から B に上がりました。というのも、コメント、保存されたボードの一覧、PDF エクスポートについて半点ずつ与えるようになったためです。これらは開発元が Plus で販売しています。AI 描画は満点から半点に下がりました。無料版では1日に10リクエストまでしかできないためです。無料版自体は変わっていません。\n\n引用には元の投稿へのリンクが付いています。価格、ライセンス条件、テストしていない機能（tldraw のリッチテキストラベルやライセンスルールを含みます）については、各開発元のページやドキュメントに基づいています。\n\nAFFiNE については、画像にあるボード（Mac の AFFiNE 0.27.4）を実際に作成し、矢印が追従するかどうかを見るためにボックスを移動しただけです。それ以外はすべて、開発元のドキュメント、コード、価格ページ、課題トラッカーに基づき、2026年12月24日に確認したものです。"
+    },
+    "cmp:tldraw:row:arrows.note": {
+      "h": "5461f54aa2b5",
+      "t": "tldraw のガイドは、形状に矢印を付ける方法を説明しています。Excalidraw では箱を移動すると矢印がついてきます。AFFiNE でも、移動した箱に矢印がついてきました。"
+    },
+    "cmp:tldraw:row:sticky-notes.note": {
+      "h": "36d39014d835",
+      "t": "3つすべてに付箋ツールがあります。"
+    },
+    "cmp:tldraw:row:rich-text.note": {
+      "h": "c0a741a54e6a",
+      "t": "Excalidraw の未対応の要望です。Highlight words mod はいくつかの単語を黄色にできます。AFFiNE のテキストは太字、リスト、リンクに対応します。"
+    },
+    "cmp:tldraw:row:frames.note": {
+      "h": "0401c20d61d3",
+      "t": "フレームはキャンバスの一部をまとめるので、単独で移動したりエクスポートしたりできます。AFFiNE にもフレームがあります。"
+    },
+    "cmp:tldraw:row:images.note": {
+      "h": "8b07c875ca04",
+      "t": "3つのキャンバスのいずれにも画像をドロップできます。"
+    },
+    "cmp:tldraw:row:live.note": {
+      "h": "11e71fd3d1fa",
+      "t": "tldraw と Excalidraw ではゲストにアカウントは不要です。AFFiNE では、最大3人が無料クラウドワークスペースでライブで一緒に描け、各人にアカウントが必要です。"
+    },
+    "cmp:tldraw:row:export-image.note": {
+      "h": "c7729b1f05f9",
+      "t": "tldraw は SVG を保存し、Excalidraw は PNG と SVG を提供し、AFFiNE のエディター・エクスポートはボードの PNG を保存します。"
+    },
+    "cmp:tldraw:row:pen.note": {
+      "h": "f10ef5e343f2",
+      "t": "Excalidraw のコードには、フリーハンドライン向けの圧力設定が含まれます。AFFiNE のコードにも含まれます。"
+    },
+    "cmp:tldraw:row:pages.note": {
+      "h": "a85eb498aa17",
+      "t": "Excalidraw の未対応の要望です。代わりにトピックごとにフレームを使い、Present frames mod でそれらを順に進めてください。AFFiNE は1つのボードファイル内のページではなく、1つのワークスペースに複数のドキュメントを保持します。"
+    },
+    "cmp:tldraw:row:any-color.note": {
+      "h": "3231367c0299",
+      "t": "tldraw には決まったパレットがあります。Excalidraw はカラーコードを受け付けます。AFFiNE の形状の色ピッカーはカスタムカラーを受け付けます。"
+    },
+    "cmp:tldraw:row:libraries.note": {
+      "h": "5075e104ca54",
+      "t": "Excalidraw には利用者が作った大きな公開コレクションがあります。tldraw は独自のものをまだ作っているところです。AFFiNE は形状セットの公開ライブラリではなく、複製できる既製のボードテンプレートを提供します。"
+    },
+    "cmp:tldraw:row:comments.note": {
+      "h": "3526f0ba689e",
+      "t": "Excalidraw はコメントを Plus 向けに保持します。AFFiNE ではまず同期をオンにしてください。"
+    },
+    "cmp:tldraw:row:view-only.note": {
+      "h": "e27b68c11c6a",
+      "t": "tldraw の閲覧専用リンクは後の編集を反映します。無料の Excalidraw は固定コピーを送ります。AFFiNE ではリンクを持つ人は誰でもログアウト中に共有ページを見られます。"
+    },
+    "cmp:tldraw:row:board-list.note": {
+      "h": "c8d1d103b5e2",
+      "t": "無料の Excalidraw はブラウザーに描画を1つ保持します。Plus では無制限の描画とフォルダーが追加されます。AFFiNE はデバイス上またはクラウドのワークスペースにドキュメントとボードを一覧表示します。"
+    },
+    "cmp:tldraw:row:export-pdf.note": {
+      "h": "96bbcf9c0a7a",
+      "t": "tldraw の未対応の要望です。Excalidraw は Plus 向けに保持します。AFFiNE は PDF を保存しますが、そのページにはボードの画像があり、編集可能な形状は含まれません。"
+    },
+    "cmp:tldraw:row:mermaid.note": {
+      "h": "d45491b9c4ad",
+      "t": "Mermaid テキストを tldraw または Excalidraw に貼り付けて結果を編集してください。AFFiNE はコードブロックに Mermaid プレビューを表示しますが、移動できる箱は表示しません。"
+    },
+    "cmp:tldraw:row:videos.note": {
+      "h": "910a17f132c5",
+      "t": "Excalidraw の未対応の要望です。AFFiNE はキャンバス上で小さな動画ファイルを再生します。"
+    },
+    "cmp:tldraw:row:web-embeds.note": {
+      "h": "38eb23096e4d",
+      "t": "3つすべてが、対応サイトからのリンクをライブウィンドウに変えます。AFFiNE は YouTube や Figma などのウェブページも埋め込みます。"
+    },
+    "cmp:tldraw:row:ai.note": {
+      "h": "570248a9ef91",
+      "t": "Excalidraw にはこれが組み込まれており、1日10件の無料リクエストがあります。Plus ではさらに多くが許可されます。tldraw は ChatGPT など、自分の AI アプリを介して行います。AFFiNE AI はドキュメントとホワイトボード向けの有料アドオンです。"
+    },
+    "cmp:tldraw:row:agents.note": {
+      "h": "c08732215459",
+      "t": "エージェントは無料で tldraw ボードを開いて編集できます。Excalidraw の無料接続は新しい描画を作り、保存したものに届くには Plus が必要です。AFFiNE では AI エージェントがキャンバスにブロックを作れますが、配置場所はまだ選べません。"
+    },
+    "cmp:tldraw:row:encrypted.note": {
+      "h": "0452cecfe56b",
+      "t": "Excalidraw はライブセッションをエンドツーエンドで暗号化します。tldraw はウェブサイトについてはこれを約束していませんが、デスクトップアプリはファイルを自分のコンピューターに保持します。AFFiNE では、コンピューター上のファイルの暗号化はまだ未対応の要望です。"
+    },
+    "cmp:tldraw:row:offline.note": {
+      "h": "592a12497da3",
+      "t": "オフライン作業には、tldraw はデスクトップアプリを提供します。Excalidraw の開発者はウェブアプリがオフラインで動作すると言っています。AFFiNE のデスクトップアプリはデバイス上のファイルでオフラインでも動作します。"
+    },
+    "cmp:tldraw:row:no-account.note": {
+      "h": "e34bd903ad9c",
+      "t": "tldraw と Excalidraw は空のキャンバスに直接開きます。AFFiNE の無料デスクトップアプリはアカウントなしでローカルワークスペースに描きます。そのウェブアプリはサインインを求めます。"
+    },
+    "cmp:tldraw:row:live-no-account.note": {
+      "h": "a6f6eca9dd47",
+      "t": "tldraw のウェブサイトでは所有者がサインインする必要があります。そのデスクトップアプリはアカウントなしで同じネットワークの人々と共有できます。AFFiNE では、人々はメールでクラウドワークスペースに参加し、アカウントが必要です。"
+    },
+    "cmp:tldraw:row:self-host.note": {
+      "h": "6b0a2edbaa90",
+      "t": "tldraw のサーバーにはライブ描画が含まれますが、90日キーの初期プレビューです。Excalidraw のサーバーは永久に無料ですが、ライブ描画は省かれています。AFFiNE のサーバーは自分でインストールする別エディションです。最大10人まで無料です。"
+    },
+    "cmp:tldraw:row:in-product.note": {
+      "h": "ccb39b2c8e6d",
+      "t": "Excalidraw はどの製品でも無料です。tldraw は製品がライブになったらライセンスが必要ですが、非商用プロジェクトには無料ライセンスを発行する場合があります。AFFiNE のエディターは MIT ライセンスですが、そのサーバーコードとデスクトップのネイティブコードの一部は AFFiNE 独自のライセンスを使用します。"
+    },
+    "cmp:tldraw:fb[0].love": {
+      "h": "e9007bba8160",
+      "t": "**人々は tldraw でどれだけ早く描き始められるか気に入っています**。ペンでどれだけうまく動作するかも気に入っています。コーディングエージェントとキャンバスを共有することを説明する人も2人います。"
+    },
+    "cmp:tldraw:fb[0].miss": {
+      "h": "5fb1c0581b84",
+      "t": "**古い仕事を見つけて保持することが痛いところです。** アカウントを作ったばかりの人を含め、ボードを失った人もいます。"
+    },
+    "cmp:tldraw:fb[0].q[0].text": {
+      "h": "f0eec77a2590",
+      "t": "ほぼ手描きのような、気軽でこうしたスケッチに親しみやすい雰囲気が気に入っています。"
+    },
+    "cmp:tldraw:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:tldraw:fb[0].q[1].text": {
+      "h": "799805cf69d4",
+      "t": "優れたペンとタッチのサポートです。"
+    },
+    "cmp:tldraw:fb[0].q[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "cmp:tldraw:fb[0].q[2].text": {
+      "h": "a345b61d8c0b",
+      "t": "tldraw が大好きですが、正直に言うと、ブックマークを忘れたプロジェクトを見つけるためにウェブ履歴を何度もたどらなければなりませんでした"
+    },
+    "cmp:tldraw:fb[0].q[2].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "cmp:tldraw:fb[0].q[3].text": {
+      "h": "b09ae8c9ab0f",
+      "t": "tldraw はなぜますます一元化され、特別なライセンスが必要になっているのでしょうか..."
+    },
+    "cmp:tldraw:fb[0].q[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "cmp:tldraw:fb[1].love": {
+      "h": "bf2f8768eace",
+      "t": "**人々は Excalidraw で考えることがどれだけ少ないか気に入っています。** スケッチ風スタイルを気に入る人もいます。"
+    },
+    "cmp:tldraw:fb[1].miss": {
+      "h": "33e93e1c0687",
+      "t": "**それを超えてしまう人もいます。** 描画の追跡に苦労する人もいます。見た目が顧客にはカジュアルすぎると感じて draw.io に切り替えた人もいます。"
+    },
+    "cmp:tldraw:fb[1].q[0].text": {
+      "h": "17507e468d6e",
+      "t": "デジタルボードをいろいろ使い分けていますが、さっと使うときはExcalidrawを選ぶことがよくあります。"
+    },
+    "cmp:tldraw:fb[1].q[0].source": {
+      "h": "cd83a769da65",
+      "t": "TidBITS Talk、2025年"
+    },
+    "cmp:tldraw:fb[1].q[1].text": {
+      "h": "60cde23deafd",
+      "t": "ツールが少なく、初期設定の色も、図をスケッチしたいときにちょうどいいです"
+    },
+    "cmp:tldraw:fb[1].q[1].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:tldraw:fb[1].q[2].text": {
+      "h": "0cf117bb5964",
+      "t": "excalidrawをよく使っていますが、複数の図を管理するのは大変です。"
+    },
+    "cmp:tldraw:fb[1].q[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "cmp:tldraw:trial.scope": {
+      "h": "d647cce2abdc",
+      "t": "3ラウンドの中央値 · 2026年12月26日"
+    },
+    "cmp:tldraw:trial.summary": {
+      "h": "e82f50511ed2",
+      "t": "**tldrawとExcalidrawはいずれも瞬時に感じられました**。すべての作業を3分の1秒以下で終えましたが、Excalidrawの方が元に戻す処理が速く、1段階上の評価になりました。AFFiNEは同じボードで明らかに遅れ、編集ごとに数秒かかりました。"
+    },
+    "cmp:tldraw:trial.method": {
+      "h": "3db64b5809f0",
+      "t": "公開されているウェブアプリを、1台のMac（Apple M4、16 GB、macOS 27.2.1）のChrome 159.0.8154.113で開きました。サインアウトしたままで、各タブは読み込み後にオフラインにしました。各エディターで同じ小さな画像560枚を1つのボードに並べ、AFFiNEではEdgelessを使用しました。先に実行するアプリをローテーションしながら3回行い、中央の時間を取りました。各ショートカットやドラッグは、ボード全体に結果が表示され、再び操作できるようになるまでを測りました。すべての画像は色のパターンで確認しました。各作業で最も速いアプリから0.10秒以内に終わった場合に満点としました。ボードが小さい場合は、3つとも同じように感じるかもしれません。サイトの読み込み、手描き、共同作業は測っていません。"
+    },
+    "cmp:tldraw:trial.gn[tldraw]": {
+      "h": "7ba1c703a94c",
+      "t": "この評価は、読み込み後にオフラインになったウェブアプリで、画像560枚のボード1つを使ったテストによるものです。"
+    },
+    "cmp:tldraw:trial.gn[Excalidraw]": {
+      "h": "1fa614ade781",
+      "t": "この評価は、読み込み後にオフラインになったウェブアプリで、画像560枚のボード1つを使ったテストによるものです。ランキングには座席表テストの結果を使用しています。"
+    },
+    "cmp:tldraw:qa[0][0]": {
+      "h": "50ba8c8cc116",
+      "t": "tldraw はオープンソースですか？"
+    },
+    "cmp:tldraw:qa[0][1]": {
+      "h": "e93e45fe0fed",
+      "t": "**tldraw のコードは読めますが、ライセンスには制限があります。**製品で公開して使うには、トライアル、商用、または趣味用のライセンスが必要です。Excalidraw の MIT ライセンスにはそのような条件はありません。ホワイトボードエディターを含む AFFiNE の大部分は MIT ライセンスですが、サーバーコードと一部のネイティブデスクトップコードには AFFiNE 独自のライセンスが適用されます。"
+    },
+    "cmp:tldraw:qa[0][2]": {
+      "h": "6b93c651a69c",
+      "t": "tldraw のライセンス"
+    },
+    "cmp:tldraw:qa[1][0]": {
+      "h": "75c216690f94",
+      "t": "tldraw を使うにはアカウントが必要ですか？"
+    },
+    "cmp:tldraw:qa[1][1]": {
+      "h": "67219b81d50e",
+      "t": "**描画や画像の保存には必要ありません。**tldraw のウェブサイトから共有したり、ボードを一覧に保存したりするには無料アカウントが必要です。アカウントを作成する前に、ログアウト状態で作業した内容をファイルに保存しましょう。ブラウザに保存したボードは、アカウント作成の途中で失われることがあります。"
+    },
+    "cmp:tldraw:qa[1][2]": {
+      "h": "24c136df5eac",
+      "t": "tldraw のアカウントでできること"
+    },
+    "cmp:tldraw:qa[2][0]": {
+      "h": "54db775e68f0",
+      "t": "Excalidraw にページはありますか？"
+    },
+    "cmp:tldraw:qa[2][1]": {
+      "h": "6c024f8f124e",
+      "t": "**ありません。**大きなキャンバスに、トピックごとのフレームを配置しましょう。Present frames mod を使うと、矢印キーでフレームを順に表示できます。Plus では、図をフォルダに分けて保存できます。"
+    },
+    "cmp:tldraw:qa[2][2]": {
+      "h": "4f55d1f7d8a8",
+      "t": "Present frames mod を入手"
+    },
+    "cmp:tldraw:qa[3][0]": {
+      "h": "8b46af7158ca",
+      "t": "Excalidraw の図はどこに保存されますか？"
+    },
+    "cmp:tldraw:qa[3][1]": {
+      "h": "84519a99cac7",
+      "t": "**ブラウザ内に、1つずつ保存されます。**ブラウザを消去すると図も消えることがあるため、残したいものはファイルに保存しましょう。Plus ではフォルダとクラウドストレージを利用でき、料金は1人あたり月額 $7、年払いなら月額 $6 です。"
+    },
+    "cmp:tldraw:qa[3][2]": {
+      "h": "77bbd3450517",
+      "t": "Excalidraw Plus に含まれる機能"
+    },
+    "cmp:tldraw:qa[4][0]": {
+      "h": "3bf3539ef26a",
+      "t": "tldraw を使い続けるのはどんな人ですか？"
+    },
+    "cmp:tldraw:qa[4][1]": {
+      "h": "abf4ca940480",
+      "t": "**既存のボードを引き続き編集する必要がある場合、ページを分けて使いたい場合、または閲覧専用のライブリンクを送りたい場合は、使い続けましょう。** tldrawは無料なので、乗り換えて節約できる料金はありません。\n\nアカウントなしで描きたい場合、好きな色を使いたい場合、自分の製品にホワイトボードを埋め込みたい場合はExcalidrawに切り替えましょう。自分で運用できるワークスペースでボードをメモと一緒に管理するなら、10人まで無料のAFFiNEを選びましょう。"
+    },
+    "cmp:tldraw:qa[4][2]": {
+      "h": "bcd0c7cc2a19",
+      "t": "Excalidraw を開く"
+    },
+    "cmp:tldraw:qa[5][0]": {
+      "h": "6976940868c9",
+      "t": "AFFiNE にはアカウントが必要ですか？"
+    },
+    "cmp:tldraw:qa[5][1]": {
+      "h": "c70f78f2d233",
+      "t": "**ローカルでの描画には必要ありません。**AFFiNE のデスクトップアプリでは、デバイス上にローカルのワークスペースが保存されます。クラウドワークスペースで一緒に描くには、無料アカウントとメールでの招待が必要です。"
+    },
+    "cmp:tldraw:qa[5][2]": {
+      "h": "2a68f7d87267",
+      "t": "AFFiNE のワークスペースの使い方"
+    },
+    "gr:alternatives/tldraw:tldraw:Compatibility.s": {
+      "h": "d5deac8cfaf7",
+      "t": "tldraw 自身のボードを使って Excalidraw をテストしましたが、それらで tldraw 自体を評価したわけではありません。"
+    },
+    "gr:alternatives/tldraw:tldraw:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "未テスト"
+    },
+    "alt:tldraw:orig.slides[0].alt": {
+      "h": "5a64374f2537",
+      "t": "「When a flight runs late」というタイトルの tldraw ホワイトボード。Operations、Crew、Passengers のスイムレーン、接続されたフローチャートのボックス、右側のスタイルパレット、下部の描画ツールが表示されています"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[5].text": {
+      "h": "9e1a29021a2f",
+      "t": "ええ、しばらく Excalidraw を使っていましたが、ラフな見た目に慣れてしまうと、本当に基本的な描画アプリです。"
+    },
+    "alt:tldraw:app:excalidraw.rev.q[5].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News、2024年"
+    },
+    "cmp:tldraw:fb[1].q[3].text": {
+      "h": "80c2dff53313",
+      "t": "見た目もかなりプロらしさに欠けるので、顧客向けの図を作るとなると、ツールが分散してしまいます。"
+    },
+    "cmp:tldraw:fb[1].q[3].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News、2026年"
+    },
+    "orig:tldraw:perf.short[112758cfd72b]": {
+      "h": "d1abb4983b9a",
+      "t": "画像を復元"
+    },
+    "orig:tldraw:perf.short[e464dca2128f]": {
+      "h": "1b01e2df47cb",
+      "t": "画像を移動"
+    },
+    "orig:tldraw:perf.short[d138e6af4b93]": {
+      "h": "b528e6d6f683",
+      "t": "画像をグループ化"
+    },
+    "cmp:tldraw:trial.gn[AFFiNE]": {
+      "h": "7ba1c703a94c",
+      "t": "この評価は、読み込み後にオフラインになったウェブアプリで、画像560枚のボード1つを使ったテストによるものです。"
+    },
+    "alt:tldraw:app:affine.slides[1].alt": {
+      "h": "abc038f33861",
+      "t": "AFFiNE の「Spring catalogue plan」というページ。チェックリスト、小さな価格表、古いバスの写真があります"
+    }
+  }
+}

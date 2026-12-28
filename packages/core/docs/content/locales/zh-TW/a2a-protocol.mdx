@@ -649,7 +649,7 @@ const reply2 = await callAgent(url, "Quick lookup", { async: false });
 
 ## 無伺服器陷阱 {#serverless}
 
-**永遠不要依賴“一勞永逸”的 `Promise` 超過回應的壽命。**無伺服器函式（Netlify、Vercel、AWS Lambda、Cloud Run）會在回應內文重新整理時凍結 - 有時甚至在未等待的 `fetch(...)` 的 TCP 握手完成之前。在 Node 上本機工作的模式將默默地放棄正式環境中的工作。
+**永遠不要依賴“一勞永逸”的 `Promise` 超過回應的壽命。** 無伺服器函式（Netlify、Vercel、AWS Lambda、Cloud Run）會在回應內文重新整理時凍結 - 有時甚至在未等待的 `fetch(...)` 的 TCP 握手完成之前。在 Node 上本機工作的模式將默默地放棄正式環境中的工作。
 
 A2A 非同步調度和 [integration webhook queue](/docs/messaging) 使用的框架模式是：
 

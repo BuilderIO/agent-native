@@ -662,6 +662,8 @@ export default {
       'This dashboard is empty. Tell the AI assistant what charts and data you want to see here — for example, "show me signups by attribution source over the last 90 days" — and it will populate this dashboard for you.',
     editSqlQuery: "Edit SQL Query",
     chartUnavailable: "Chart unavailable",
+    invalidPanelSql:
+      "This panel's SQL is invalid for the selected data source. Check column types and supported functions.",
     failedToDecodePanel: "Failed to decode panel",
     untitledAnalysis: "Untitled analysis",
     untitledDashboard: "Untitled dashboard",
@@ -1058,6 +1060,9 @@ export default {
     exportingToGoogleSheets: "Exporting to Google Sheets...",
     googleSheetsExported: "Exported to Google Sheets",
     openGoogleSheet: "Open sheet",
+    googleSheetsConnectRequired: "Connect Google Sheets to export this panel.",
+    googleSheetsReconnectRequired:
+      "Reconnect Google Sheets to export this panel.",
     googleSheetsExportFailed: "Couldn't export to Google Sheets: {{message}}",
     viewSql: "View SQL",
     dragToReorder: "Drag to reorder",

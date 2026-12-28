@@ -21,6 +21,7 @@ import { cn } from "@/lib/utils";
 
 import { usePlanImageUpload } from "../../hooks/use-plan-image-upload";
 import { PlanImageNode } from "./PlanImageNode";
+import { PlanMarkdownReader } from "./PlanMarkdownReader";
 
 const PLAN_EDITOR_FEATURES = { image: false } as const;
 const SAVE_DEBOUNCE_MS = 700;
@@ -243,6 +244,9 @@ export function PlanMarkdownEditor({
           collabEnabled && editable ? requestInitialSeed : undefined
         }
         onInitialSeedError={onInitialSeedError}
+        seedFallback={
+          <PlanMarkdownReader markdown={markdown} className={className} />
+        }
         awareness={collabEnabled ? awareness : null}
         user={collabEnabled ? collabUser : null}
       />

@@ -1,0 +1,592 @@
+{
+  "units": {
+    "alt:superhuman:lead": {
+      "h": "284c73ca7bec",
+      "t": "Superhuman을 사용하면 받은편지함을 나눈 뒤 키보드로 처리할 수 있습니다. **그런 루틴 중 얼마를 컴퓨터나 브라우저에서 무료로 유지할 수 있을까요?**"
+    },
+    "alt:superhuman:overview": {
+      "h": "7bedda53f455",
+      "t": "Thunderbird는 Gmail과 Microsoft 365 모두에서 사용할 수 있는 무료 데스크톱 받은편지함입니다. Agent-Native Mail은 Gmail용 경량 웹 옵션으로, 아직 알파 버전입니다.\n\nSuperhuman의 읽음 확인이나 키보드 작업 방식을 이용하고 있다면 먼저 해당 기능을 확인하세요."
+    },
+    "alt:superhuman:orig.intro": {
+      "h": "189006bc313d",
+      "t": "Superhuman은 Gmail과 Microsoft 365용 유료 메일 앱으로, **키보드로 받은 편지함을 정리할 수 있도록 만들어졌습니다.**"
+    },
+    "alt:superhuman:orig.rev.intro": {
+      "h": "105024bfa0fc",
+      "t": "**Superhuman은 키보드만으로 메일을 처리하고 싶은 사람을 위해 만들어졌으며**, 가격 때문에 이용을 포기하는 사람도 있습니다."
+    },
+    "alt:superhuman:orig.rev.good[0]": {
+      "h": "27fd5a408b65",
+      "t": "**마우스가 거의 필요 없습니다.** 거의 모든 기능에 단축키가 있습니다. 한 사람은 그렇게 “모든 것”을 하는 것이 엄청난 차이를 만든다고 말합니다."
+    },
+    "alt:superhuman:orig.rev.good[1]": {
+      "h": "aa2d5fdf6082",
+      "t": "**메일을 묶음으로 처리할 수 있습니다.** 메일을 그룹으로 나눈 뒤, 필요한 날까지 메시지를 보내 두세요."
+    },
+    "alt:superhuman:orig.rev.good[2]": {
+      "h": "fc95f169d548",
+      "t": "**Microsoft 365에서도 동작합니다.** Gmail뿐 아니라 Microsoft 365 업무 계정으로도 Superhuman을 쓸 수 있습니다."
+    },
+    "alt:superhuman:orig.rev.bad[0]": {
+      "h": "1dd6527703c1",
+      "t": "**이메일에 지불하기엔 비쌉니다.** Starter는 월 $30이며, 연간으로 내면 $25이고, 무료 요금제는 없습니다. Business는 인당 월 $40(연간 청구 시 월 $33)에 자동 초안과 메일에 대한 답변 기능을 더합니다."
+    },
+    "alt:superhuman:orig.rev.bad[1]": {
+      "h": "8701725bc8b0",
+      "t": "**그래도 사서함은 필요합니다.** Superhuman은 Gmail이나 Microsoft 365에 연결됩니다. 사서함에 요금을 낸다면 그 청구서는 계속 유지됩니다."
+    },
+    "alt:superhuman:orig.rev.q[0].text": {
+      "h": "646e61858812",
+      "t": "키보드로 모든 것을 하고 빠르고 반응이 빨라서 정말 엄청난 차이를 만듭니다."
+    },
+    "alt:superhuman:orig.rev.q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "alt:superhuman:orig.rev.q[1].text": {
+      "h": "172fb59e3597",
+      "t": "결국 가격 때문에 그만뒀습니다."
+    },
+    "alt:superhuman:orig.rev.q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "alt:superhuman:orig.rev.qa[0].q": {
+      "h": "fe5191f3541f",
+      "t": "연결 없이 Superhuman을 믿고 쓸 수 있나요?"
+    },
+    "alt:superhuman:orig.rev.qa[0].a": {
+      "h": "8cc857008fb5",
+      "t": "**이론상으로는 그렇습니다.** Starter를 포함한 모든 요금제에 오프라인 지원이 기재되어 있습니다. 저희는 아직 시험해 보지 않았으니, 긴 비행 전에 직접 확인하세요."
+    },
+    "alt:superhuman:orig.rev.qa[0].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman 요금제"
+    },
+    "alt:superhuman:orig.rev.qa[1].q": {
+      "h": "9b1caf4a8f80",
+      "t": "Superhuman에서는 캘린더를 얼마나 쓸 수 있나요?"
+    },
+    "alt:superhuman:orig.rev.qa[1].a": {
+      "h": "30ec780f7c9c",
+      "t": "**기본 기능이 메일 바로 옆에 있습니다.** 하루나 일주일 일정을 보고, 일정을 만들고, 예약 링크를 공유할 수 있으며, 일정은 Google이나 Microsoft 캘린더에 그대로 남습니다."
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[0]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman 요금제"
+    },
+    "alt:superhuman:orig.rev.qa[1].sources[1]": {
+      "h": "a60452741c15",
+      "t": "Superhuman 웹사이트"
+    },
+    "alt:superhuman:app:thunderbird.intro": {
+      "h": "12ef13b151f9",
+      "t": "Thunderbird는 Mozilla의 무료 데스크톱 메일 앱으로, **Gmail 및 Microsoft 365와 연동되고 오프라인에서도 사본을 보관합니다**. 클립에서는 Quick Filter에 Order가 이미 입력되어 가상 메시지 24개가 선택되어 있고, Tag 1 Important를 수동으로 적용하면 선택한 행이 빨간색으로 바뀝니다. 이후 Remove All Tags를 적용하면 선택 항목의 모든 태그가 제거됩니다. 이는 자동 규칙이 아닌 정렬 보조 기능입니다."
+    },
+    "alt:superhuman:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "왼쪽에 폴더, 가운데에 주문 목록, 오른쪽에 열린 주문 하나가 보이는 Thunderbird 화면"
+    },
+    "alt:superhuman:app:thunderbird.slides[1].alt": {
+      "h": "6a76a8f6b778",
+      "t": "주문 관련 메시지를 폴더로 이동하고 태그를 지정하도록 설정된 Thunderbird 필터 규칙 창"
+    },
+    "alt:superhuman:app:thunderbird.rev.intro": {
+      "h": "9a3223202e86",
+      "t": "**Thunderbird는 필터와 저장된 검색을 사용해 Superhuman의 분할 화면을 재현할 수 있지만**, 키보드 중심의 작업 방식까지 구현하지는 못합니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.good[0]": {
+      "h": "7b287587ee2a",
+      "t": "**앱에 월 요금이 없습니다.** 오픈 소스이며 무료로, Gmail과 Microsoft 365 계정 모두에 쓸 수 있습니다. 사서함 요금이 있다면 지금처럼 그대로 유지됩니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.good[1]": {
+      "h": "5b71e71fa317",
+      "t": "**여러 계정을 한 목록에 담습니다.** 통합 폴더가 계정을 한데 모으고, 저장된 검색 폴더가 메일을 특정 발신자나 프로젝트 같은 그룹으로 다시 나눕니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.good[2]": {
+      "h": "db14f1077d6b",
+      "t": "**연결 없이도 동작합니다.** Thunderbird는 메일 사본을 컴퓨터에 보관해 오프라인으로 시작할 수 있고, 그사이 작성한 메시지는 보내질 때까지 기다립니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[0]": {
+      "h": "64e5d1179756",
+      "t": "**키보드를 중심으로 설계되지 않았습니다.** 필터 바 버튼을 포함해 단축키는 있지만, 마우스 없이 메일을 정리하는 방식이 Thunderbird의 중심 루틴은 아닙니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[1]": {
+      "h": "630932afc2f6",
+      "t": "**나중에 보내기는 시계가 아닙니다.** 나중에 보내기 버튼은 지금 보내지 않고 나중에 보내도록 메시지를 저장합니다. 내장 앱에서는 시간을 지정해 보내는 옵션을 찾지 못했습니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.bad[2]": {
+      "h": "f84c8cf8c056",
+      "t": "**설정 과정에서 Exchange와 Office 365 서버를 찾는다.** 고용주가 다른 메일 앱을 여전히 허용해야 할 수도 있다."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].q": {
+      "h": "a9591a1709d5",
+      "t": "Thunderbird가 Superhuman의 읽음 확인을 대신할 수 있나요?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].a": {
+      "h": "7188a8526b6e",
+      "t": "**아니요.** 반송 확인을 요청할 수는 있지만, 상대방의 메일 앱이 응답할지를 결정합니다. 자동 열람 추적이 아니며, 확인서는 차단되거나 늦게 도착할 수 있습니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "1258b6cbfa51",
+      "t": "Thunderbird 읽음 확인 설정"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].q": {
+      "h": "59a5612d5fb3",
+      "t": "Thunderbird가 Superhuman의 루틴에 얼마나 가까워질 수 있나요?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].a": {
+      "h": "0bc07fff45ad",
+      "t": "**정렬에서는 가깝고 속도에서는 거리가 있습니다.** 메일이 도착하면 실행되는 필터, 태그, 저장된 검색 폴더로 받은편지함을 특정 발신자나 프로젝트 같은 그룹으로 나눌 수 있습니다. 단축키는 있지만 마우스 없이 메일을 정리하는 것이 중심이 아니고, 나중에 보내기는 시간을 고르지 못하게 메시지를 보류합니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "79cbfeeb41e4",
+      "t": "Thunderbird 전송 문자열"
+    },
+    "alt:superhuman:app:mail.intro": {
+      "h": "217cdd62994e",
+      "t": "저희는 무료 **키보드 중심 Gmail 웹 받은편지함**인 Agent-Native Mail을 만들고 있습니다. 아직 알파 버전입니다."
+    },
+    "alt:superhuman:app:mail.slides[0].alt": {
+      "h": "daa98b2d53f5",
+      "t": "All, Important, Other, Studio 탭 아래에 High, Medium, Low로 나눈 메시지가 보이는 Agent-Native Mail 받은편지함"
+    },
+    "alt:superhuman:app:mail.slides[0].caption": {
+      "h": "614b529a73ab",
+      "t": "Priority Inbox 모드를 적용한 화면입니다."
+    },
+    "alt:superhuman:app:mail.slides[1].alt": {
+      "h": "5ef1fd45a529",
+      "t": "답글이 다루지 못한 내용을 Unanswered questions 모드가 지적하는 Agent-Native Mail의 답장 화면"
+    },
+    "alt:superhuman:app:mail.slides[1].caption": {
+      "h": "2c4be0a54110",
+      "t": "Unanswered questions 모드를 적용한 화면입니다."
+    },
+    "alt:superhuman:app:mail.rev.intro": {
+      "h": "15a77e4ffec6",
+      "t": "이 글은 구형 오픈 소스 버전과 별개인 최신 웹 앱을 다룹니다. **Superhuman과 함께 써 볼 수 있는 초기 알파 버전이며, 아직 대체 앱으로 쓰기에는 이릅니다**."
+    },
+    "alt:superhuman:app:mail.rev.good[0]": {
+      "h": "83b5e77c3bf5",
+      "t": "**Superhuman과 함께 사용해 볼 수 있습니다.** 둘 다 Gmail에 연결되고, Agent-Native Mail은 여러 Gmail 계정을 하나의 받은편지함에 모아 주므로 처음부터 하나만 선택하지 않아도 됩니다."
+    },
+    "alt:superhuman:app:mail.rev.good[1]": {
+      "h": "7dbd81848516",
+      "t": "**키보드로 메일을 분류할 수 있습니다.** 코드에서 J와 K 또는 화살표 키로 대화 사이를 이동하고, E로 보관하며, R로 답장하도록 설정되어 있습니다."
+    },
+    "alt:superhuman:app:mail.rev.bad[0]": {
+      "h": "430aa631c26a",
+      "t": "**Agent-Native Mail은 Gmail에만 연결된다.** Microsoft 365 메일은 Thunderbird나 Superhuman이 필요하다."
+    },
+    "alt:superhuman:app:mail.rev.bad[1]": {
+      "h": "d885432ae24e",
+      "t": "**아직 휴대폰 앱이나 오프라인 모드는 없습니다.** 브라우저나 Agent-Native 데스크톱 앱에서 실행되므로 휴대폰에서는 Gmail을 사용하고, 인터넷 연결이 필요하다고 생각하시면 됩니다."
+    },
+    "alt:superhuman:app:mail.rev.qa[0].q": {
+      "h": "ad7f635373a6",
+      "t": "Superhuman의 어떤 키보드 단축키를 Agent-Native Mail에서도 사용할 수 있나요?"
+    },
+    "alt:superhuman:app:mail.rev.qa[0].a": {
+      "h": "31593a7d550f",
+      "t": "**주요 메일 분류 단축키는 코드에 설정되어 있습니다.** J와 K 또는 화살표 키로 대화 사이를 이동하고, Enter 또는 O로 대화를 열며, E로 보관하고, D 또는 #로 휴지통으로 이동하며, R 또는 A로 답장합니다. 전체 받은편지함 작업을 시간 측정하거나 테스트하지는 않았습니다."
+    },
+    "alt:superhuman:app:mail.rev.qa[0].sources[0]": {
+      "h": "9916d52eebfb",
+      "t": "Agent-Native Mail의 받은편지함 키보드 단축키"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].q": {
+      "h": "cadf76dfde00",
+      "t": "Superhuman에서 무엇을 다시 설정해야 하나요?"
+    },
+    "alt:superhuman:app:mail.rev.qa[1].a": {
+      "h": "a5997610707c",
+      "t": "**알림과 스니펫을 다시 설정해야 할 수도 있습니다.** 이 항목들이 이전되는지는 확인하지 못했습니다. 자주 쓰는 스니펫은 문서에 저장하고, 구독을 취소하기 전에 알림이 Superhuman에서 끝나도록 하세요."
+    },
+    "alt:superhuman:app:mail.rev.qa[1].sources[0]": {
+      "h": "a60452741c15",
+      "t": "Superhuman 웹사이트"
+    },
+    "alt:superhuman:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "Thunderbird 방문하기"
+    },
+    "alt:superhuman:cred[0].text": {
+      "h": "25c23df5bcad",
+      "t": "Agent-Native Mail 이미지: Priority Inbox 및 Unanswered questions 모드를 적용한 화면입니다."
+    },
+    "orig:superhuman:plans": {
+      "h": "67c6243162de",
+      "t": "Superhuman Mail에는 무료 요금제가 없습니다. Starter는 1인당 월 $30이며, 연간 결제 시 월 $25입니다. Business는 월 $40, 연간 결제 시 월 $33이며 자동 초안 작성과 메일에 관한 질문 기능이 추가됩니다. 미국 가격이며 2026년 12월에 확인했습니다."
+    },
+    "orig:superhuman:guideLink": {
+      "h": "0328d2c06969",
+      "t": "무료 Superhuman 대안 보기"
+    },
+    "orig:superhuman:ifLink": {
+      "h": "3f5d8ef625c5",
+      "t": "Superhuman 공식 사이트에서 보기"
+    },
+    "orig:superhuman:ch[0].fit": {
+      "h": "8c4d212958f7",
+      "t": "AI 중심의 받은편지함을 원한다면"
+    },
+    "orig:superhuman:ch[1].fit": {
+      "h": "4cd3b22c46fe",
+      "t": "Mac용으로 만든 빠른 Gmail 앱을 원한다면"
+    },
+    "cmp:superhuman:takeaway": {
+      "h": "5a5a0b266405",
+      "t": "무료 데스크톱 앱으로 오프라인에서도 사용하고 싶거나, 여러 계정을 하나의 받은편지함에 모으고 싶거나, Microsoft 365에 연결해야 한다면 **먼저 Thunderbird를 사용해 보세요**.\n\nGmail을 사용하며 월 이용료 없이 브라우저에서 키보드 메일 분류, 분할 탭, 나중에 알림, AI 요약 기능을 원한다면 **현재 앱과 함께 Agent-Native Mail을 사용해 보세요**.\n\n속도, 후속 알림, 읽음 확인, iPhone 지원이나 오프라인 지원을 한곳에서 이용하고 있다면 **Superhuman을 계속 사용하세요**."
+    },
+    "cmp:superhuman:method": {
+      "h": "f25d25f33cbf",
+      "t": "Superhuman 답변은 플랜과 도움말 페이지, 커뮤니티 포럼을 근거로 하며 저희는 사용하지 않았습니다. 이 페이지는 더 새로운 Agent-Native Mail 웹 앱을 다룹니다. templates/mail 공개 코드와 Apps & Mods 등록 정보, 게시된 모드 사진을 확인했습니다. 확인하지 못한 내용은 unknown으로 표시합니다. unknown 항목이 등급을 바꿀 수 있는 동안에는 앱 기능 등급을 매기지 않습니다. 저희가 Agent-Native Mail을 만듭니다. Thunderbird 답변은 공개 코드와 릴리스 날짜를 근거로 합니다. 사진을 위해 Linux에서 가상 메일과 일정으로 Thunderbird 장기 릴리스 153.9를 열었습니다. 계정을 연결하거나 기능을 테스트하지 않았습니다. 각 앱 사용자 피드백 출처는 리포트와 함께 나열됩니다. 사용자 피드백 등급에는 리포트 3건이 필요합니다. 여기서 호환성은 저장된 메일 파일(.eml 및 .mbox)을 여는 것을 의미합니다. 세 앱 모두 같은 Gmail 사서함으로 작업할 수 있으므로 메일을 파일로 보관할 때만 중요합니다. Superhuman에서 확인할 수 없어 메일 검색과 파일 첨부는 기능표에서 제외했습니다."
+    },
+    "cmp:superhuman:row:accounts.note": {
+      "h": "0e247720e8b3",
+      "t": "Thunderbird의 통합 폴더 모드는 계정을 하나의 목록으로 모읍니다. Agent-Native Mail은 여러 Gmail 계정을 하나의 받은편지함으로 합칩니다. Superhuman에서도 여러 계정을 사용할 수 있지만, 2025년 11월 커뮤니티 담당자는 통합 받은편지함을 만들 계획이 없다고 밝혔습니다."
+    },
+    "cmp:superhuman:row:split.note": {
+      "h": "b1189f6c0d58",
+      "t": "Agent-Native Mail에는 직접 탭을 만드는 분할 추가 버튼이 있습니다. Thunderbird에는 자동 그룹이 없습니다. 저장된 검색 폴더와 태그로 메일을 직접 설정한 그룹으로 나눕니다."
+    },
+    "cmp:superhuman:row:keyboard.note": {
+      "h": "3bb5bf5e9eba",
+      "t": "Agent-Native Mail의 코드에서는 J와 K 또는 화살표 키로 대화 사이를 이동하고, E로 보관하고, R로 답장하며, Enter로 대화를 열도록 설정되어 있습니다. Thunderbird에는 필터 바 버튼을 포함한 단축키가 있지만, 키보드만으로 메일을 정리하는 방식에 중점을 둔 앱은 아닙니다."
+    },
+    "cmp:superhuman:row:snooze.note": {
+      "h": "061e96ec6ff6",
+      "t": "Agent-Native Mail에서는 원하는 시간까지 메시지를 다시 알림으로 미룰 수 있습니다. Thunderbird에서는 메시지를 다시 알림으로 미루는 기능을 찾지 못했습니다. 메시지를 보관하거나 읽지 않은 상태로 둘 수 있습니다."
+    },
+    "cmp:superhuman:row:send-later.note": {
+      "h": "d8a388072f77",
+      "t": "Agent-Native Mail에서는 원하는 시간에 나중에 보내도록 설정할 수 있습니다. Thunderbird의 Send Later는 메시지를 바로 보내지 않고 나중에 보내도록 저장합니다. 기본 앱에서는 원하는 시간을 직접 지정하는 옵션을 찾지 못했습니다."
+    },
+    "cmp:superhuman:row:reminders.note": {
+      "h": "ff09c291376b",
+      "t": "Agent-Native Mail에서는 답장이 없을 때 알려 주는 옵션을 찾지 못했습니다. Thunderbird에서도 답장이 없을 때 알려 주는 옵션은 찾지 못했습니다. Thunderbird의 알림은 일정 이벤트와 작성 중 첨부 파일을 빠뜨렸을 때를 위한 기능입니다."
+    },
+    "cmp:superhuman:row:auto-archive.note": {
+      "h": "eff7fbe248e8",
+      "t": "Agent-Native Mail은 쉬운 말로 설명한 규칙에 따라 메일을 자동으로 정리하며, 보관도 할 수 있습니다. Thunderbird의 필터는 새 메일이 도착하면 폴더에 정리할 수 있습니다."
+    },
+    "cmp:superhuman:row:offline.note": {
+      "h": "a7a45087d3d6",
+      "t": "Agent-Native Mail은 인터넷 연결이 필요합니다. 오프라인 모드는 찾지 못했습니다. Thunderbird는 오프라인으로 실행할 수 있으며 메일 사본을 컴퓨터에 보관합니다."
+    },
+    "cmp:superhuman:row:snippets.note": {
+      "h": "2c81428c9b84",
+      "t": "Agent-Native Mail에는 어떤 답장에든 넣을 수 있는 문구 조각이 있습니다. Thunderbird에서는 메시지를 서식 파일로 저장하고 해당 서식 파일로 답장할 수 있습니다. 이 방식은 전체 메시지를 재사용하는 것으로, 답장에 넣는 문구 조각과는 다릅니다."
+    },
+    "cmp:superhuman:row:block.note": {
+      "h": "d1c367153eb5",
+      "t": "Agent-Native Mail은 메일링 리스트에 수신 거부 버튼을 표시합니다. 발신자를 차단하는 방법은 찾지 못했습니다. Thunderbird는 메일링 리스트에 Unsubscribe 버튼을 표시합니다. 발신자를 차단하려면 직접 필터 규칙을 만들어야 합니다."
+    },
+    "cmp:superhuman:row:summaries.note": {
+      "h": "40647820c090",
+      "t": "Agent-Native Mail은 요청하면 대화를 요약합니다. Thunderbird에서는 기본 제공되는 텍스트 요약을 찾지 못했습니다. Message Summary 창에는 선택한 메시지 목록만 표시됩니다."
+    },
+    "cmp:superhuman:row:ask.note": {
+      "h": "7ce8991b9d63",
+      "t": "Superhuman에서는 Business 요금제가 필요합니다. Agent-Native Mail에서는 에이전트에게 메일에 관해 질문할 수 있습니다. Thunderbird에서는 메일에 관해 질문하는 기본 기능을 찾지 못했습니다."
+    },
+    "cmp:superhuman:row:auto-drafts.note": {
+      "h": "7e43d55deaff",
+      "t": "Superhuman에서는 Business 요금제가 필요합니다. Agent-Native Mail에서는 에이전트에게 요청해 답장 초안을 작성할 수 있습니다. 메시지를 열기 전에 대기하는 초안은 찾지 못했습니다. Thunderbird에서는 요청하기 전에 답장을 작성해 두는 기본 기능을 찾지 못했습니다."
+    },
+    "cmp:superhuman:row:opens.note": {
+      "h": "0ed05ab655b4",
+      "t": "Agent-Native Mail은 추적을 켜면 보낸 메일의 열람과 링크 클릭을 추적할 수 있으며, 기본 설정은 꺼짐입니다. Thunderbird는 모든 메시지에 수신 확인을 요청할 수 있지만, 상대방의 메일 앱이 확인을 보내야 받을 수 있습니다."
+    },
+    "cmp:superhuman:row:share.note": {
+      "h": "9c36a83e6bd3",
+      "t": "Agent-Native Mail에서는 대화 링크를 복사할 수 있습니다. 대화에 댓글을 다는 기능은 찾지 못했습니다. Thunderbird에서는 메시지 링크를 복사할 수 있지만, 웹페이지가 아니라 메일 앱에서 열리며 댓글을 달 수도 없습니다."
+    },
+    "cmp:superhuman:row:gmail.note": {
+      "h": "78e7cd649e9a",
+      "t": "저희 Mail 페이지에는 Gmail 계정을 계속 쓸 수 있다고 나와 있습니다. Thunderbird는 Gmail 계정에 연결해 “All Mail” 폴더를 표시합니다."
+    },
+    "cmp:superhuman:row:m365.note": {
+      "h": "7f61741686d3",
+      "t": "Superhuman은 Gmail과 Microsoft 365와 연동됩니다. 2026년 12월 23일에 라이브된 Agent-Native Mail 버전은 Gmail에만 연결됩니다. Thunderbird에서는 Microsoft 365 계정을 설정할 수 있습니다. 보내기가 동작하는지는 확인하지 못했으니, 업무에 의존하기 전에 확인하세요."
+    },
+    "cmp:superhuman:row:phone.note": {
+      "h": "dad18b11c980",
+      "t": "Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 개발 중입니다. Superhuman에는 iPhone 및 Android 앱이 있습니다. Agent-Native Mail에는 자체 휴대폰 앱이 없습니다."
+    },
+    "cmp:superhuman:row:desktop.note": {
+      "h": "1353227579f4",
+      "t": "Superhuman에는 Mac 및 Windows용 데스크톱 앱이 있습니다. Agent-Native Mail은 단독 앱이 아니라 Agent-Native 데스크톱 앱 안에서 열립니다. Thunderbird는 Windows, Mac 및 Linux용 데스크톱 앱입니다."
+    },
+    "cmp:superhuman:fb[0].love": {
+      "h": "2c20957ad3dc",
+      "t": "**속도와 단축키.** 한 사람은 반응이 빠른 앱에서 키보드로 “모든 것”을 하는 것이 엄청난 차이를 만든다고 말합니다."
+    },
+    "cmp:superhuman:fb[0].miss": {
+      "h": "0f3f8d429b6d",
+      "t": "**더 정당화하기 쉬운 가격.** 한 사람은 비용 때문에 사용을 그만뒀습니다."
+    },
+    "cmp:superhuman:fb[0].q[0].text": {
+      "h": "646e61858812",
+      "t": "키보드로 모든 것을 하고 빠르고 반응이 빨라서 정말 엄청난 차이를 만듭니다."
+    },
+    "cmp:superhuman:fb[0].q[0].source": {
+      "h": "33361c4b5831",
+      "t": "Hacker News, 2020"
+    },
+    "cmp:superhuman:fb[0].q[1].text": {
+      "h": "172fb59e3597",
+      "t": "결국 가격 때문에 그만뒀습니다."
+    },
+    "cmp:superhuman:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "cmp:superhuman:qa[0][0]": {
+      "h": "84d452a540b7",
+      "t": "Agent-Native Mail은 Outlook과 호환되나요?"
+    },
+    "cmp:superhuman:qa[0][1]": {
+      "h": "d13699ce59cd",
+      "t": "**Agent-Native Mail은 호환되지 않습니다.** 2026년 12월 23일 기준으로 제공되는 버전은 Gmail에만 연결됩니다. Superhuman은 Gmail 및 Microsoft 365와 호환됩니다."
+    },
+    "cmp:superhuman:qa[0][2]": {
+      "h": "45887a1455a6",
+      "t": "Superhuman에서 지원하는 계정"
+    },
+    "cmp:superhuman:qa[1][0]": {
+      "h": "a3ac1dba6d5c",
+      "t": "Superhuman의 분할 설정도 가져올 수 있나요?"
+    },
+    "cmp:superhuman:qa[1][1]": {
+      "h": "26a9aeb93e11",
+      "t": "**가져올 수 있다고 기대하지 마세요.** 분할 설정을 가져올 수 있는지 확인하지 못했으므로, 필요한 설정을 다시 만들 수 있는지 확인하세요."
+    },
+    "cmp:superhuman:qa[1][2]": {
+      "h": "93e599cd1fc2",
+      "t": "Agent-Native Mail 사용해 보기"
+    },
+    "cmp:superhuman:qa[2][0]": {
+      "h": "bfe278910fb0",
+      "t": "Agent-Native Mail은 내 메일로 무엇을 할 수 있나요?"
+    },
+    "cmp:superhuman:qa[2][1]": {
+      "h": "e72fc09633b2",
+      "t": "**개인정보 처리방침에 따르면, 권한을 허용하면 Mail 앱이 메시지와 첨부 파일을 읽고, 작성한 메일을 보내며, 라벨과 Gmail 설정을 변경할 수 있습니다.** 어느 버전을 뜻하는지는 설명되어 있지 않습니다. 해당 정보는 판매하거나 광고에 사용하거나 범용 AI 모델을 학습시키는 데 사용하지 않는다고 명시되어 있습니다."
+    },
+    "cmp:superhuman:qa[2][2]": {
+      "h": "3b497187f026",
+      "t": "Agent-Native의 Google 데이터 처리 방식"
+    },
+    "cmp:superhuman:qa[3][0]": {
+      "h": "d7bb95013f41",
+      "t": "결정할 때까지 여러 앱을 함께 사용할 수 있나요?"
+    },
+    "cmp:superhuman:qa[3][1]": {
+      "h": "5c307f636cf8",
+      "t": "**세 앱 모두 Gmail과 호환됩니다.** Thunderbird와 Agent-Native Mail 중 어느 쪽이 맞는지 결정하는 동안 Superhuman을 계속 사용할 수 있습니다."
+    },
+    "cmp:superhuman:qa[3][2]": {
+      "h": "c3f1f667bef6",
+      "t": "Superhuman 요금제"
+    },
+    "cmp:superhuman:qa[4][0]": {
+      "h": "2f49dcf829f0",
+      "t": "읽음 확인 때문에 Superhuman을 계속 사용해야 할까요?"
+    },
+    "cmp:superhuman:qa[4][1]": {
+      "h": "8c5163393738",
+      "t": "**읽음 확인에 의존한다면 계속 사용하세요.** Agent-Native Mail에는 열람 추적 설정이 있습니다. 기본적으로 꺼져 있으며, 저희는 사용해 보지 않았습니다. 읽음 확인은 참고 정보로만 여기세요. 상대방이 추적을 차단할 수 있기 때문입니다."
+    },
+    "cmp:superhuman:qa[4][2]": {
+      "h": "7f83424b52ad",
+      "t": "Superhuman의 읽음 상태 작동 방식"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "세 앱 모두 같은 사서함을 엽니다. 규칙, 서명, 설정이 얼마나 잘 넘어오는지는 시험하지 않았습니다."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.s": {
+      "h": "c0d3a6489d68",
+      "t": "Agent-Native Desktop의 Mail 앱에 대한 완전한 출시 이력을 확인할 수 없었습니다."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.s": {
+      "h": "417492ac68fd",
+      "t": "확인한 기능 19개 중 14개를 Agent-Native Mail에서 확인할 수 없었습니다."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Features.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.s": {
+      "h": "7ae7c8e39760",
+      "t": "Agent-Native Mail의 기능이나 개발을 평가할 수 없어 종합 등급이 없습니다."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:Overall.st": {
+      "h": "6cd49c0652e4",
+      "t": "아직 시험할 수 없음"
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.s": {
+      "h": "bbe21f821464",
+      "t": "아직 공개 리뷰가 없습니다."
+    },
+    "gr:alternatives/superhuman:Agent-Native Mail:User feedback.st": {
+      "h": "a1854e1350e4",
+      "t": "보고서가 너무 적음"
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.s": {
+      "h": "c5858f312fc8",
+      "t": "세 앱 모두 같은 사서함을 엽니다. 규칙, 서명, 설정이 얼마나 잘 넘어오는지는 시험하지 않았습니다."
+    },
+    "gr:alternatives/superhuman:Superhuman:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "시험하지 않음"
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.s": {
+      "h": "9a0fc1a73be1",
+      "t": "2026년 4월과 7월에 날짜가 찍힌 Mail 업데이트는 찾았지만, 데스크톱 출시 1년 전체는 확인할 수 없었습니다."
+    },
+    "gr:alternatives/superhuman:Superhuman:Development.st": {
+      "h": "5f1009f86533",
+      "t": "공개 기록 없음"
+    },
+    "alt:superhuman:orig.rev.bad[2]": {
+      "h": "74ab3110e383",
+      "t": "**계정 간 통합 받은편지함이 없습니다.** Superhuman은 여러 Gmail 및 Microsoft 365 계정을 연결할 수 있지만, 커뮤니티 책임자는 여러 계정을 하나의 받은편지함으로 합칠 계획이 없다고 밝혔습니다."
+    },
+    "alt:superhuman:orig.rev.qa[2].q": {
+      "h": "f89b29ea6d0e",
+      "t": "Superhuman에서 모든 계정을 하나의 받은편지함에 모을 수 있나요?"
+    },
+    "alt:superhuman:orig.rev.qa[2].a": {
+      "h": "b5159ceb4327",
+      "t": "**아니요.** 여러 Gmail 및 Microsoft 365 계정을 연결하고 계정 간 전환은 할 수 있지만, 2025년 11월 Superhuman의 커뮤니티 책임자는 통합 받은편지함을 만들 계획이 없다고 밝혔습니다."
+    },
+    "alt:superhuman:orig.rev.qa[2].sources[0]": {
+      "h": "d2c7840ab219",
+      "t": "Superhuman 커뮤니티 게시물"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].q": {
+      "h": "da82daccc101",
+      "t": "Thunderbird에는 휴대폰 앱과 나중에 알림 기능이 있나요?"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].a": {
+      "h": "aff3b3b475b9",
+      "t": "**Android만 지원하며, 기본 나중에 알림 기능은 없습니다.** Thunderbird는 Android 앱을 제공하지만 iPhone 앱은 아직 개발 중이며, 데스크톱 앱에서는 나중에 알림 옵션을 찾지 못했습니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].sources[0]": {
+      "h": "dcdc70122bc4",
+      "t": "Android용 Thunderbird"
+    },
+    "alt:superhuman:app:thunderbird.rev.qa[2].sources[1]": {
+      "h": "ca4f2e150297",
+      "t": "Thunderbird 데스크톱 앱의 문자열"
+    },
+    "alt:superhuman:app:mail.rev.good[2]": {
+      "h": "f3cab14ac746",
+      "t": "**맞춤형 분할 탭, 나중에 알림, 예약 발송, 스니펫 기능이 기본 제공됩니다.** 쉬운 영어 규칙으로 메일을 분류할 수도 있고, 에이전트에게 긴 대화 요약이나 계정 간 검색을 요청할 수도 있습니다."
+    },
+    "alt:superhuman:app:mail.rev.bad[2]": {
+      "h": "bd494a12f4db",
+      "t": "**연결을 해제해도 저장된 데이터는 삭제되지 않습니다.** 개인정보 처리방침에 따르면 데이터 삭제를 요청하려면 직접 문의해야 합니다."
+    },
+    "alt:superhuman:app:mail.rev.qa[0].sources[1]": {
+      "h": "86c4f9d77339",
+      "t": "Agent-Native Mail의 대화 키보드 단축키"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].q": {
+      "h": "d569ae34160a",
+      "t": "나중에 Gmail 접근 권한을 차단할 수 있나요?"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].a": {
+      "h": "6c1883b90430",
+      "t": "**네. 하지만 권한만 해제해도 데이터가 삭제되지는 않습니다.** Google 계정에서 연결된 앱 목록을 찾아 Agent-Native Mail의 접근 권한을 해제하면 메일을 읽지 못하게 할 수 있습니다. 개인정보 처리방침에 설명된 대로 저장된 데이터는 삭제를 요청할 때까지 남아 있습니다."
+    },
+    "alt:superhuman:app:mail.rev.qa[2].sources[0]": {
+      "h": "8eef8af50958",
+      "t": "Google 도움말 페이지"
+    },
+    "alt:superhuman:app:mail.rev.qa[2].sources[1]": {
+      "h": "59ff769a3501",
+      "t": "Agent-Native 개인정보 처리방침"
+    },
+    "cmp:superhuman:gridIntro": {
+      "h": "b1d2e20a8d78",
+      "t": "Superhuman은 Gmail, Microsoft 365, 모바일 전반에서 **가장 빠른 키보드 작업 방식, 후속 알림, 기본 오프라인 지원**을 제공합니다.\n\nAgent-Native Mail은 브라우저에서 Gmail용 키보드 메일 분류, 분할 탭, 나중에 알림, 예약 발송, AI 요약 기능을 제공하며, Thunderbird는 월 이용료 없이 무료 데스크톱 오프라인 메일과 Microsoft 365 설정을 지원합니다."
+    },
+    "cmp:superhuman:qa[5][0]": {
+      "h": "131b2a04d69b",
+      "t": "여러 계정을 하나의 받은편지함에 모아 주는 앱은 무엇인가요?"
+    },
+    "cmp:superhuman:qa[5][1]": {
+      "h": "6a513ce5f443",
+      "t": "**Thunderbird와 Agent-Native Mail 모두 가능합니다.** Thunderbird의 통합 폴더는 여러 계정을 하나의 목록으로 모아 주며, Agent-Native Mail은 여러 Gmail 계정을 합쳐 줍니다. Superhuman도 여러 계정을 연결할 수 있지만, 커뮤니티 책임자는 통합 받은편지함을 만들 계획이 없다고 밝혔습니다."
+    },
+    "cmp:superhuman:qa[5][2]": {
+      "h": "d2c7840ab219",
+      "t": "Superhuman 커뮤니티 게시물"
+    },
+    "cmp:superhuman:speed[Thunderbird]": {
+      "h": "fdde67ce4255",
+      "t": "Thunderbird는 MailCraft와의 테스트에서 속도 등급을 받았습니다. Superhuman은 그 테스트에 포함되지 않았습니다. Linux 비교에서는 가상의 메시지 100,000개로 만든 로컬 폴더를 사용했습니다. 시간을 측정한 것은 MailCraft 데스크톱 앱이며, 브라우저판이나 Mac판이 아닙니다. Thunderbird의 검색은 Quick Filter였습니다. 첫 결과까지만 측정해도 Thunderbird는 여전히 D 등급을 받습니다."
+    },
+    "alt:superhuman:app:thunderbird.rev.clip.alt": {
+      "h": "95b97ee8b730",
+      "t": "가상의 Orders 폴더가 열린 Thunderbird. Quick Filter에 Order가 이미 입력되어 있고 메시지 24개가 선택되어 있습니다. Tag 1 Important를 적용하면 선택한 행이 빨간색으로 바뀌고, 이후 Remove All Tags가 선택 항목의 모든 태그를 제거해 파란 행을 복원합니다."
+    },
+    "alt:superhuman:cred[1].text": {
+      "h": "661dff04b06f",
+      "t": "Thunderbird 클립: 가상의 Orders 폴더를 녹화한 영상입니다. 실제 메시지는 없습니다."
+    },
+    "orig:superhuman:perf.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman은 새 메일을 읽는 데 더 빨랐습니다. 받은편지함과 개별 메시지 모두 1초 미만에 열렸습니다. Agent-Native Mail은 오래된 메일을 찾는 데 더 빨랐고, 검색 7개를 3분의 1 미만의 시간에 마쳤습니다."
+    },
+    "orig:superhuman:perf.scope": {
+      "h": "67559622f850",
+      "t": "받은편지함 5라운드, 나머지 작업마다 3라운드 · Mac · 2026년 12월 27일"
+    },
+    "orig:superhuman:perf.method": {
+      "h": "c733822262d3",
+      "t": "동일한 M4 Mac에서 Chrome 159로 같은 메일함을 열었고, Superhuman 공식 확장 프로그램과 Agent-Native Mail의 호스트 버전을 사용했습니다. 어느 앱을 먼저 실행할지는 번갈아 정했습니다. 로그인한 새 탭에서 링크를 여는 경우부터, 받은편지함 행 10개를 읽을 수 있게 되거나 메시지의 제목과 첫 줄을 볼 수 있게 될 때까지 시간을 측정했습니다. 서로 다른 제목으로 7차례 검색할 때는 타이핑과 멈춤 시간은 제외하고, Return 키를 누른 순간부터 일치하는 행이 보일 때까지의 대기 시간을 모두 합산했습니다."
+    },
+    "orig:superhuman:perf.limits": {
+      "h": "8c909c28e4e9",
+      "t": "시간에는 네트워크와 서버 지연이 포함되어 있습니다. Chrome이 캐시된 데이터를 재사용했을 수 있습니다. Mail의 받은편지함 시간은 22% 차이가 나서 두 앱 모두 라운드를 2개 더 추가했습니다. Mail은 50.53점을 받아 C 등급 기준인 50점을 간신히 넘었습니다. 라운드 하나씩 제외하면 Mail은 50.6점에서 50.9점, Superhuman은 85.3점에서 86.0점이 되었지만 어느 등급 문자도 바뀌지 않았습니다."
+    },
+    "orig:superhuman:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "두 앱과 모든 라운드의 측정 방법"
+    },
+    "cmp:superhuman:trial.scope": {
+      "h": "67559622f850",
+      "t": "받은편지함 5라운드, 나머지 작업마다 3라운드 · Mac · 2026년 12월 27일"
+    },
+    "cmp:superhuman:trial.summary": {
+      "h": "af0cc9dc2748",
+      "t": "Superhuman은 새 메일을 읽는 데 더 빨랐습니다. 받은편지함과 개별 메시지 모두 1초 미만에 열렸습니다. Agent-Native Mail은 오래된 메일을 찾는 데 더 빨랐고, 검색 7개를 3분의 1 미만의 시간에 마쳤습니다."
+    },
+    "cmp:superhuman:trial.method": {
+      "h": "f295aaed30b8",
+      "t": "동일한 M4 Mac에서 Chrome 159로 같은 메일함을 열었고, Superhuman 공식 확장 프로그램과 Agent-Native Mail의 호스트 버전을 사용했습니다. 어느 앱을 먼저 실행할지는 번갈아 정했습니다. 로그인한 새 탭에서 링크를 여는 경우부터, 받은편지함 행 10개를 읽을 수 있게 되거나 메시지의 제목과 첫 줄을 볼 수 있게 될 때까지 시간을 측정했습니다. 서로 다른 제목으로 7차례 검색할 때는 타이핑과 멈춤 시간은 제외하고, Return 키를 누른 순간부터 일치하는 행이 보일 때까지의 대기 시간을 모두 합산했습니다. 시간에는 네트워크와 서버 지연이 포함되어 있습니다. Chrome이 캐시된 데이터를 재사용했을 수 있습니다. Mail의 받은편지함 시간은 22% 차이가 나서 두 앱 모두 라운드를 2개 더 추가했습니다. Mail은 50.53점을 받아 C 등급 기준인 50점을 간신히 넘었습니다. 라운드 하나씩 제외하면 Mail은 50.6점에서 50.9점, Superhuman은 85.3점에서 86.0점이 되었지만 어느 등급 문자도 바뀌지 않았습니다."
+    },
+    "cmp:superhuman:trial.gn[Superhuman]": {
+      "h": "0ccc21129731",
+      "t": "Superhuman은 Agent-Native Mail보다 받은편지함과 메시지를 더 빨리 열었습니다."
+    },
+    "cmp:superhuman:trial.gn[Agent-Native Mail]": {
+      "h": "267f5b8057eb",
+      "t": "Mail의 강점은 검색이었습니다. C 등급은 D에 가까웠지만, 어떤 라운드를 빼도 C를 유지했습니다."
+    }
+  }
+}

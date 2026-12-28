@@ -1,0 +1,556 @@
+{
+  "units": {
+    "rev:comfyui:title": {
+      "h": "c9663aed10f9",
+      "t": "ComfyUI im Test: Lohnt sich der Wechsel von Midjourney im Jahr 2027?"
+    },
+    "rev:comfyui:edition": {
+      "h": "72f2560678de",
+      "t": "Geprüft im Dezember 2026"
+    },
+    "rev:comfyui:intro": {
+      "h": "ccdaec4f225b",
+      "t": "Sobald das erste Produktfoto passt, wie viel Aufwand ist nötig, um **dieselbe Bearbeitung auf einen ganzen Katalog anzuwenden**? Und reicht die Leistung Ihrer Hardware aus, wenn Sie die KI-Modelle selbst bereitstellen?"
+    },
+    "rev:comfyui:choice": {
+      "h": "b6bd1cca745d",
+      "t": "Eine kostenlose Midjourney-Alternative für lokale KI-Bildgenerierung"
+    },
+    "rev:comfyui:reason": {
+      "h": "b20976d8dff9",
+      "t": "Wenn Ihr Shop jede Woche neue Produktfotos bekommt, lohnt es sich, die Bearbeitung einmal einzurichten und das Rezept aufzubewahren."
+    },
+    "rev:comfyui:headline": {
+      "h": "6c20ad522ba6",
+      "t": "Wie fühlt sich die Arbeit mit ComfyUI im Vergleich zu Midjourney an?"
+    },
+    "rev:comfyui:body": {
+      "h": "47b5cd1c1ec2",
+      "t": "**Beginnen Sie mit einer Vorlage, wenn Sie es gewohnt sind, einen Prompt in Midjourney einzugeben.** In ComfyUI übernimmt jede Box einen Teil der Arbeit. Die Linien zeigen, wie das Ergebnis von einem Schritt zum nächsten gelangt."
+    },
+    "rev:comfyui:result": {
+      "h": "2a67f1241d3a",
+      "t": "Wenn eine ComfyUI-PNG-Datei das Rezept bereits enthält, können Sie dort weitermachen, wo Sie aufgehört haben. Ziehen Sie das Bild auf die Arbeitsfläche. Die Schritte werden wieder angezeigt und lassen sich bearbeiten."
+    },
+    "rev:comfyui:snag": {
+      "h": "3b5ca6810b92",
+      "t": "Das Einstiegsbeispiel hier kommt ohne Modell aus. Um aus Text Bilder zu erstellen, müssen Sie die Modelldateien bereitstellen."
+    },
+    "rev:comfyui:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:comfyui:tradeoff": {
+      "h": "39d0fff0b3db",
+      "t": "**In ComfyUI wählen Sie das Modell** passend zur Aufgabe, egal ob Sie einen Comic zeichnen, ein Foto vergrößern oder ein Video erstellen. In Midjourney können Sie mit wenigen Worten loslegen und den Stil durch das Bewerten von Bildern steuern."
+    },
+    "rev:comfyui:takeaway": {
+      "h": "6f20fcc29a38",
+      "t": "**Wähle ComfyUI, wenn du dieselben Bearbeitungen über einen Katalog hinweg wiederholst** oder Kundenbilder auf deinem Computer behalten musst. Gespeicherte Workflows lassen dich dieselben Schritte für jede Aufnahme wiederverwenden.\n\n**Behalte Midjourney, wenn du lieber Ideen aus einem Prompt erkundest, als Modelle zu wählen.** Lokale Erstellung braucht Apple Silicon und genug Speicher (16 GB auf einem Mac empfohlen) statt Midjourneys Basic-Plan für $10 monatlich.\n\nWenn du lokale Erstellung mit einem einfacheren Formular und einem geführten Startmodell willst, ist InvokeAI eine weitere kostenlose Option."
+    },
+    "rev:comfyui:feedback": {
+      "h": "cc2c8a9399ec",
+      "t": "Nutzer schätzen, dass sie ein Rezept speichern und beim nächsten Mal einen einzelnen Schritt ändern können. Die größten Hürden sind, zu lernen, wie die Boxen zusammenhängen, und ein Modell zu finden, das der eigene Computer bewältigt."
+    },
+    "rev:comfyui:desc": {
+      "h": "2826c3fec3ce",
+      "t": "Mit ComfyUI können Sie die Schritte hinter einem Bild speichern und kostenlos wiederverwenden. Lohnt sich der zusätzliche Einrichtungsaufwand, wenn Sie in Midjourney einfach mit einem Satz loslegen können?"
+    },
+    "rev:comfyui:v.intro": {
+      "h": "ccdaec4f225b",
+      "t": "Sobald das erste Produktfoto passt, wie viel Aufwand ist nötig, um **dieselbe Bearbeitung auf einen ganzen Katalog anzuwenden**? Und reicht die Leistung Ihrer Hardware aus, wenn Sie die KI-Modelle selbst bereitstellen?"
+    },
+    "rev:comfyui:v.good[0]": {
+      "h": "4b194688b196",
+      "t": "**Sie können Ihren eigenen Stil einbringen.** Eine Person hat einen Comic mit einem Modell erstellt, das mit eigenen Zeichnungen trainiert wurde."
+    },
+    "rev:comfyui:v.good[1]": {
+      "h": "627b0f3b093d",
+      "t": "**Verwende einen Workflow für einen ganzen Katalog.** Lege den Bildausschnitt oder die Größe einmal fest, exportiere den Workflow als JSON und automatisiere den Rest über die API von ComfyUI."
+    },
+    "rev:comfyui:v.good[2]": {
+      "h": "f87462f29c2e",
+      "t": "**Eine PNG-Datei kann die Schritte enthalten, mit denen ein Bild erstellt wurde.** Bewahren Sie sie für eine Teamkollegin oder einen Teamkollegen auf oder entfernen Sie sie aus der geteilten Kopie, wenn die Einstellungen privat bleiben sollen."
+    },
+    "rev:comfyui:v.good[3]": {
+      "h": "f3b7fc162a30",
+      "t": "**Sie können offline arbeiten.** Laden Sie das Modell und die Quelldateien herunter, bevor Sie das Studio verlassen."
+    },
+    "rev:comfyui:v.bad[0]": {
+      "h": "d3b1bde01f7d",
+      "t": "**Auch Vorlagen müssen eingerichtet werden.** Fehlt ein Modell, müssen Sie möglicherweise mehrere Gigabyte herunterladen."
+    },
+    "rev:comfyui:v.bad[1]": {
+      "h": "d756bc87f239",
+      "t": "**Videoerstellung verlangt viel Grafikspeicher.** Ein Nutzer lief schon beim Laden eines Videos der Grafikspeicher aus, und ein anderer brauchte über eine Stunde für neun Sekunden auf einem 64 GB MacBook Pro."
+    },
+    "rev:comfyui:v.bad[2]": {
+      "h": "3958e9d000aa",
+      "t": "**Comfy Cloud kostet extra.** Vergleichen Sie den Preis mit Ihrem Midjourney-Abo, wenn Ihr Computer die Aufgabe nicht bewältigt."
+    },
+    "rev:comfyui:v.bad[3]": {
+      "h": "2c0bb1fc0a3d",
+      "t": "**Vermeiden Sie Updates kurz vor einem Abgabetermin.** Ein Windows-Nutzer berichtete nach einem ComfyUI-Update von Problemen."
+    },
+    "rev:comfyui:win.alt": {
+      "h": "681f53b233c3",
+      "t": "ComfyUIs Schritt zum Ändern der Größe neben dem kleineren Schmetterlingsfoto"
+    },
+    "rev:comfyui:perf": {
+      "h": "ed718ef2f046",
+      "t": "Midjourney war bei allen drei Bildaufgaben weit früher fertig als ComfyUI auf einem Mac mit 16 GB."
+    },
+    "rev:comfyui:method[0][0]": {
+      "h": "d6e2ecdb1236",
+      "t": "Wir prüften den Hardwarevergleich von ClickUp und die Anleitung von Zapier zur Web-App von Midjourney am 26. Dezember 2026. Wir testeten keine einzelnen Browser oder Betriebssysteme."
+    },
+    "rev:comfyui:method[1][0]": {
+      "h": "b546599e090a",
+      "t": "Wir haben die Dokumentation beider Apps geprüft und Erfahrungsberichte gelesen. Get installiert eine veränderte Kopie von ComfyUI 0.49.0, die wir nicht getestet haben."
+    },
+    "rev:comfyui:method[2][0]": {
+      "h": "95f82dfacd40",
+      "t": "Einen Midjourney-Basic-Tarif haben wir nur für den Geschwindigkeitstest genutzt. Wir haben nicht getestet, wie genau die Apps einer Eingabeaufforderung oder einem Referenzbild folgen."
+    },
+    "rev:comfyui:cred[0].text": {
+      "h": "227230db2e38",
+      "t": "ComfyUI-Bilder: Die Schmetterlingsschritte ändern die Größe eines echten Fotos ohne KI-Modell, und der Wüstenbus wurde lokal mit SD 1.5 Inpainting in ComfyUI neu bemalt."
+    },
+    "rev:comfyui:cred[1].text": {
+      "h": "40214e142360",
+      "t": "Midjourney-Bilder: mit einer älteren Version erstellt."
+    },
+    "rev:comfyui:compat.heading": {
+      "h": "3e65077d8f98",
+      "t": "Können Sie Ihre Midjourney-Bilder in ComfyUI verwenden?"
+    },
+    "rev:comfyui:compat.body": {
+      "h": "e614bec6cb67",
+      "t": "**Bewahren Sie neben den PNG-Dateien auch Ihre Originalfotos und Modelldateien auf**, falls Sie einen Auftrag später wieder öffnen möchten."
+    },
+    "rev:comfyui:compat.evidence": {
+      "h": "b1764008c2b5",
+      "t": "So speichert ComfyUI einen Workflow"
+    },
+    "rev:comfyui:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie mitbringen"
+    },
+    "rev:comfyui:compat.table.takeaway": {
+      "h": "23d22eb97984",
+      "t": "Sie können fertige Midjourney-Downloads in ComfyUI bearbeiten. Die Schritte müssen Sie jedoch selbst zusammenstellen und die verwendeten KI-Modelle bereitstellen."
+    },
+    "rev:comfyui:compat.table.caption": {
+      "h": "779ceabd7811",
+      "t": "Wir haben diese Dateioptionen weder in der hier angebotenen Version noch in Midjourney ausprobiert."
+    },
+    "rev:comfyui:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:comfyui:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:comfyui:compat.table.row[0].c[0]": {
+      "h": "86c160bdf4fb",
+      "t": "Nur das fertige Bild"
+    },
+    "rev:comfyui:compat.table.row[0].c[1]": {
+      "h": "b1f76a2dfc20",
+      "t": "Sie können eine neue Bearbeitung mit einem Midjourney-Download beginnen, aber er enthält **keinen ComfyUI-Workflow zum erneuten Öffnen**."
+    },
+    "rev:comfyui:compat.table.row[1].c[0]": {
+      "h": "3920b9304ed7",
+      "t": "Von ComfyUI dokumentiert"
+    },
+    "rev:comfyui:compat.table.row[1].c[1]": {
+      "h": "68c678714451",
+      "t": "Wenn Sie eine Workflow-PNG-Datei auf die Arbeitsfläche ziehen, werden die Schritte wiederhergestellt, sofern Sie noch die Originalfotos, Modelle und Add-ons haben."
+    },
+    "rev:comfyui:compat.table.row[2].c[0]": {
+      "h": "87ab7dffe537",
+      "t": "Nicht enthalten"
+    },
+    "rev:comfyui:compat.table.row[2].c[1]": {
+      "h": "a74482c49fc1",
+      "t": "Sie können das Beispiel ohne Modell ausführen. Stellen Sie Modelldateien bereit, um ein Bild anhand einer Beschreibung zu erstellen."
+    },
+    "rev:comfyui:story:boxes.heading": {
+      "h": "7e5a60af8668",
+      "t": "Kannst du einen Schritt ändern, ohne den Workflow neu aufzubauen?"
+    },
+    "rev:comfyui:story:boxes.b[0].t[0]": {
+      "h": "66d22fe78835",
+      "t": "**Sobald Sie wissen, welche Box dafür zuständig ist, lässt sich ein einzelner Schritt leicht ändern.** In diesem dreistufigen Workflow können Sie die Größe des Schmetterlingsfotos in der mittleren Box ändern und dieselbe Eingabe und Vorschau beibehalten."
+    },
+    "rev:comfyui:story:boxes.b[1].img[0].alt": {
+      "h": "055b97a5afbb",
+      "t": "Drei verbundene Boxen in ComfyUI: Sie öffnen ein Schmetterlingsfoto, ändern seine Größe und zeigen das Ergebnis"
+    },
+    "rev:comfyui:story:boxes.b[2].t[0]": {
+      "h": "3aad716c140f",
+      "t": "Sobald ein Graph funktioniert, "
+    },
+    "rev:comfyui:story:recipe-in-picture.heading": {
+      "h": "f349388f5150",
+      "t": "Können Sie einen alten Workflow erneut öffnen?"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[0].t[0]": {
+      "h": "58f98eee4cde",
+      "t": "**Ja, ziehst du eine ComfyUI-PNG-Datei auf die Arbeitsfläche, wird ihr Workflow wiederhergestellt**, sofern die Metadaten noch in der Datei enthalten sind. Ein Nutzer berichtete, ein vollständiges Layout einfach dadurch geladen zu haben, dass er einen Screenshot aus der Dokumentation in den Editor zog. Wir haben eine gespeicherte PNG-Datei auf eine leere Arbeitsfläche fallen lassen, und alle sechs Boxen kamen mit ihren Einstellungen zurück, die Ergebnisboxen blieben leer, bis Run ausgeführt wurde."
+    },
+    "rev:comfyui:story:many-pictures.heading": {
+      "h": "f3d97cefe0d2",
+      "t": "Kannst du dieselbe Bearbeitung auf einen ganzen Fotoordner anwenden?"
+    },
+    "rev:comfyui:story:many-pictures.b[0].t[0]": {
+      "h": "104e53dfc943",
+      "t": "**Stapel-Bearbeitungen erfordern etwas Programmierung.** Exportiere den Workflow als JSON und verwende dann die API von ComfyUI, um ihn auf jedes Foto auszuführen. Die Bedingungen von Midjourney schließen automatisierte Eingaben aus."
+    },
+    "rev:comfyui:story:one-area.heading": {
+      "h": "16053d6d4ad9",
+      "t": "Können Sie nur einen Teil eines Bildes ändern?"
+    },
+    "rev:comfyui:story:one-area.b[0].t[0]": {
+      "h": "bb38ba640344",
+      "t": "**Malen Sie eine Maske über den Teil, den Sie ersetzen möchten.** Im Foto unten haben wir den verrosteten Bus maskiert. ComfyUI malte ihn rostrot neu und ließ Himmel, Berg und Wüste unverändert."
+    },
+    "rev:comfyui:qa[0][0]": {
+      "h": "303b751dadc9",
+      "t": "Ist ComfyUI wirklich kostenlos?"
+    },
+    "rev:comfyui:qa[0][1]": {
+      "h": "33889eb5d28e",
+      "t": "**Auf Ihrem eigenen Computer ist es kostenlos.** Wenn Sie lieber die Computer von Comfy Cloud nutzen möchten, zahlen Sie dafür separat."
+    },
+    "rev:comfyui:qa[0][2]": {
+      "h": "ed9c9e88c8b4",
+      "t": "Preise von ComfyUI"
+    },
+    "rev:comfyui:qa[1][0]": {
+      "h": "6bd2f366ba1a",
+      "t": "Läuft es auf meinem Mac?"
+    },
+    "rev:comfyui:qa[1][1]": {
+      "h": "5ea1d3384f2a",
+      "t": "ComfyUI Desktop erfordert **einen Apple-Chip und mindestens 8 GB Arbeitsspeicher**. Die Entwickler empfehlen 16 GB, und größere Modelle benötigen möglicherweise mehr."
+    },
+    "rev:comfyui:qa[1][2]": {
+      "h": "05c577e08e31",
+      "t": "Anforderungen von ComfyUI Desktop"
+    },
+    "rev:comfyui:qa[2][0]": {
+      "h": "4dac99745696",
+      "t": "Muss ich immer die Arbeitsfläche mit den Kästchen verwenden?"
+    },
+    "rev:comfyui:qa[2][1]": {
+      "h": "039c0262d35f",
+      "t": "**Mit dem App-Modus können Sie aus einem fertigen Workflow ein Formular machen.** Sie können den Text ändern, ohne die Kästchen selbst verbinden zu müssen."
+    },
+    "rev:comfyui:qa[2][2]": {
+      "h": "d54081f1225f",
+      "t": "App Mode"
+    },
+    "rev:comfyui:qa[3][0]": {
+      "h": "1e736a5be3d0",
+      "t": "Kann ich Kundenbilder in ComfyUI auf meinem Computer behalten?"
+    },
+    "rev:comfyui:qa[3][1]": {
+      "h": "92316e1ca01a",
+      "t": "**Mit einem lokalen Modell können Sie offline arbeiten.** Wenn Sie ein Cloud-Modell auswählen, werden Ihre Inhalte an einen Server gesendet."
+    },
+    "rev:comfyui:qa[3][2]": {
+      "h": "5c1a48900cec",
+      "t": "So funktioniert ComfyUI offline"
+    },
+    "orig:midjourney:plans": {
+      "h": "668ed49c7626",
+      "t": "Der Basic-Tarif von Midjourney kostet $10 pro Monat oder $96 bei jährlicher Zahlung."
+    },
+    "orig:midjourney:guideLink": {
+      "h": "5f2883569e1d",
+      "t": "Die kostenlose Alternative zu Midjourney im Vergleich"
+    },
+    "orig:midjourney:win.alt": {
+      "h": "af96648210ff",
+      "t": "Fertiges Midjourney-Bild einer Stadt am Fluss mit Glaskuppeln und Hängegärten"
+    },
+    "orig:midjourney:slides[0].alt": {
+      "h": "af96648210ff",
+      "t": "Fertiges Midjourney-Bild einer Stadt am Fluss mit Glaskuppeln und Hängegärten"
+    },
+    "orig:midjourney:slides[1].alt": {
+      "h": "451d1f1fb3a1",
+      "t": "Fertiges Midjourney-Bild einer Burg auf einem bewaldeten Hügel bei Sonnenuntergang"
+    },
+    "orig:midjourney:slides[1].caption": {
+      "h": "537b4c6184e4",
+      "t": "Mit einer älteren Version erstellt."
+    },
+    "orig:midjourney:slides[1].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "orig:midjourney:slides[2].alt": {
+      "h": "7beeb6c870b6",
+      "t": "Fertiges Midjourney-Bild eines flauschigen weißen Bärenjungen im Schnee"
+    },
+    "orig:midjourney:slides[2].caption": {
+      "h": "537b4c6184e4",
+      "t": "Mit einer älteren Version erstellt."
+    },
+    "orig:midjourney:slides[2].credit.text": {
+      "h": "7a88fc80f62f",
+      "t": "Chikorita"
+    },
+    "orig:midjourney:perf.summary": {
+      "h": "ed718ef2f046",
+      "t": "Midjourney war bei allen drei Bildaufgaben weit früher fertig als ComfyUI auf einem Mac mit 16 GB."
+    },
+    "orig:midjourney:perf.scope": {
+      "h": "c7bbff7041ca",
+      "t": "Medianzeiten für drei Aufgaben mit jeweils drei Durchläufen · 27. Dezember 2026"
+    },
+    "orig:midjourney:perf.method": {
+      "h": "6d9cf454bac7",
+      "t": "Am 27. Dezember 2026 haben wir die Website von Midjourney im monatlichen Basic-Tarif (V7, Fast-Modus, quadratisch, Standard, Personalisierung aus) und ComfyUI 0.50.0 mit SDXL Base 1.0 auf einem Mac mit M4 und 16 GB Arbeitsspeicher gemessen. ComfyUI hat auf diesem Mac gerechnet, Midjourney auf seinen eigenen Servern über unsere Internetverbindung. Jede Aufgabe war eine Anfrage, die vier Bilder erzeugte, und wir haben sie dreimal ausgeführt. Gemessen haben wir vom Absenden der Anfrage, bis alle vier fertigen Bilder zu sehen waren und die Fortschrittsanzeige verschwunden war, einschließlich Wartezeit in einer Warteschlange. Die Bilder von ComfyUI waren 1024 × 1024 groß. Prompts schreiben, Remix wählen, die Maske malen und die Schritte laden geschah, bevor die Uhr lief. Die beiden Apps ändern einen Teil eines Bildes auf unterschiedliche Weise. Midjourney erzeugte das Bild mit Remix Strong aus einem neuen Prompt neu, während ComfyUI einen Bereich neu malte, den wir übermalt hatten. Bei Midjourney startete die Uhr beim ersten Zeichen auf dem Bildschirm, dass die Anfrage angekommen war, bei ComfyUI beim Klick auf Run. Bei einer Bearbeitung in Midjourney erschien das letzte Bild in der Seitenleiste, bevor wir alle vier in voller Größe sehen konnten, und wir haben diesen früheren Zeitpunkt verwendet."
+    },
+    "orig:midjourney:perf.limits": {
+      "h": "1a12ba2c6f6d",
+      "t": "Gemessen wird die Zeit, nicht die Bildqualität oder die Reaktion der Bedienelemente. Andere Computer ergeben bei ComfyUI andere Zeiten."
+    },
+    "orig:midjourney:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir die Zeiten gemessen und alle Durchläufe durchgeführt"
+    },
+    "gr:reviews/comfyui:ComfyUI:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "t": "Ein fertiges Midjourney-Bild enthält keinen ComfyUI-Workflow. Wir haben nicht getestet, wie gut sich Prompts und Referenzbilder übertragen lassen."
+    },
+    "gr:reviews/comfyui:ComfyUI:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "gr:reviews/comfyui:Midjourney:Compatibility.s": {
+      "h": "ddde4f8d3b4a",
+      "t": "Ein fertiges Midjourney-Bild enthält keinen ComfyUI-Workflow. Wir haben nicht getestet, wie gut sich Prompts und Referenzbilder übertragen lassen."
+    },
+    "gr:reviews/comfyui:Midjourney:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "Nicht getestet"
+    },
+    "rev:comfyui:story:boxes.b[2].t[1]": {
+      "h": "d54081f1225f",
+      "t": "App Mode"
+    },
+    "rev:comfyui:story:boxes.b[2].t[2]": {
+      "h": "9a8fae22b510",
+      "t": " kann daraus ein einfaches Formular machen, sodass du Prompts oder Abmessungen ändern kannst, ohne die Kästchen anzufassen. In Agent-Native hebt das optionale Mod Trace inputs alle vorgelagerten Nodes hervor, die in ein Ergebnis einfließen. Compare workflows zeigt Schritt für Schritt die Unterschiede bei Seed, Schritten, Sampler und Eingangsverknüpfungen im Vergleich zu einer gespeicherten JSON-Datei."
+    },
+    "rev:comfyui:story:boxes.b[3].t[0]": {
+      "h": "9cf53fde9ae0",
+      "t": "Dieses kleine Beispiel ändert nur die Größe eines Fotos und benötigt daher kein KI-Modell. Ein Bild aus Text zu erstellen, erfordert mehr Kästchen und eine mehrere Gigabyte große Modelldatei."
+    },
+    "rev:comfyui:story:recipe-in-picture.b[2].t[0]": {
+      "h": "8361b08206f8",
+      "t": "Das gespeicherte PNG speichert nur den Workflow-Graphen, nicht das Quellfoto, die Modelle oder Add-ons, auf die er verweist. Entfernen Sie die Metadaten aus geteilten Kopien, wenn Ihre Prompts und Einstellungen privat bleiben sollen."
+    },
+    "rev:comfyui:story:many-pictures.b[1].t[0]": {
+      "h": "5c7d183062a4",
+      "t": "Einen Katalog von Produktfotos zu verkleinern ist unkompliziert. Das Zuschneiden braucht mehr Sorgfalt. Derselbe quadratische Zuschnitt, der ein Paar Schuhe gut rahmt, kann einer Handtasche die Henkel abschneiden."
+    },
+    "rev:comfyui:story:hardware.heading": {
+      "h": "404f2dcdad1a",
+      "t": "Welche Hardware benötigst du für Bilder oder Videos?"
+    },
+    "rev:comfyui:story:hardware.b[0].t[0]": {
+      "h": "c24f4e9bb00c",
+      "t": "**Vier Bilder hintereinander zu generieren kann auf einem 16-GB-Mac über sechs Minuten dauern.** ComfyUI Desktop braucht Apple silicon und mindestens 8 GB Speicher, empfohlen sind 16 GB, und größere Modelle brauchen mehr."
+    },
+    "rev:comfyui:story:hardware.b[1].t[0]": {
+      "h": "e6dc783d4f7c",
+      "t": "Nutzerberichte zeigen große Unterschiede zwischen den Geräten: Ein aufwendiger Workflow ließ ein MacBook Pro mit 24 GB über sechs Minuten lang einfrieren, und ein neunsekündiges Video dauerte auf einem MacBook Pro mit 64 GB über eine Stunde. Dedizierte NVIDIA-Grafikkarten sind deutlich schneller. Ein Nutzer verkürzte die Generierung von etwa sechs Sekunden auf einem Mac Studio auf unter eine Sekunde mit einer RTX 3080 Ti."
+    },
+    "rev:comfyui:story:hardware.b[2].t[0]": {
+      "h": "82c28d957ee4",
+      "t": "AMD- und Intel-Grafikkarten können funktionieren, doch mehrere Nutzer berichteten, dass zusätzliche Einrichtung oder Umgehungslösungen nötig waren. Wenn dein Computer ins Stocken gerät, bietet Comfy Cloud kostenpflichtige Hardware aus der Ferne an. Midjourney führt die Generierung auf den eigenen Servern aus."
+    },
+    "rev:comfyui:qa[4][0]": {
+      "h": "a2cc57c2ceba",
+      "t": "Darf ich mit ComfyUI erstellte Bilder verkaufen?"
+    },
+    "rev:comfyui:qa[4][1]": {
+      "h": "9935db80380f",
+      "t": "**ComfyUI selbst ist Open Source, also entscheidet die Lizenz des Modells.** Manche offenen Modelle schränken die kommerzielle Nutzung ein, und Midjourney legt seine kommerziellen Regeln in seinen Nutzungsbedingungen fest."
+    },
+    "rev:comfyui:qa[4][2]": {
+      "h": "ffbc3679a780",
+      "t": "Nutzungsbedingungen von Midjourney"
+    },
+    "rev:comfyui:qa[5][0]": {
+      "h": "7a92a4a83608",
+      "t": "Kann ich Tools hinzufügen, damit sich umfangreiche Workflows leichter nachvollziehen lassen?"
+    },
+    "rev:comfyui:qa[5][1]": {
+      "h": "e8399c6a0b52",
+      "t": "**Trace inputs und Compare workflows kannst du direkt als Mods verwenden.** Trace inputs hebt alle Nodes hervor, die in ein Ergebnis einfließen. Compare workflows zeigt Schritt für Schritt die Unterschiede zu einer gespeicherten JSON-Datei."
+    },
+    "rev:comfyui:qa[5][2]": {
+      "h": "545a1701f224",
+      "t": "Was Mods sind"
+    },
+    "rev:comfyui:note:pictures-from-a-description": {
+      "h": "1c94e5ce1bc0",
+      "t": "Midjourney fügt automatisch einen eigenen Stil hinzu. In ComfyUI hängt der Look von der Modelldatei ab, die du auswählst."
+    },
+    "rev:comfyui:note:change-one-part-of-a-picture": {
+      "h": "808e14530b02",
+      "t": "Lösche einen Bereich im Editor von Midjourney oder male in ComfyUI eine Maske und verbinde sie mit einem Inpainting-Schritt."
+    },
+    "rev:comfyui:note:follow-a-reference-picture": {
+      "h": "24a8e82a8958",
+      "t": "Midjourney nutzt ein Referenzbild als Inspiration. Mit dem passenden Modell kann ComfyUI auch dessen Kontur, Tiefe oder Pose übernehmen."
+    },
+    "rev:comfyui:note:make-a-picture-larger": {
+      "h": "29bd9053d922",
+      "t": "Midjourney bietet kreatives Hochskalieren. ComfyUI kann die Größe einfach ändern oder ein Vergrößerungsmodell ausführen."
+    },
+    "rev:comfyui:note:browse-other-people-s-pictures-for-ideas": {
+      "h": "b3c867b20f90",
+      "t": "Auf der Explore-Seite von Midjourney siehst du Bilder, Videos und Prompts anderer Nutzer. ComfyUI bietet stattdessen eine Übersicht mit fertigen Workflow-Vorlagen statt einer öffentlichen Galerie."
+    },
+    "rev:comfyui:note:works-without-setting-up-a-model": {
+      "h": "a6be972e5da2",
+      "t": "Midjourney funktioniert sofort online. Die Vorlagen in ComfyUI zeigen fehlende Modelle an und können sie herunterladen. Rechne dabei mit Downloads von mehreren Gigabyte."
+    },
+    "rev:comfyui:note:keep-pictures-private": {
+      "h": "f0d130812d8c",
+      "t": "Erstellungen in Midjourney sind standardmäßig öffentlich. Für den Stealth-Modus brauchst du den Pro- oder Mega-Tarif. ComfyUI speichert Bilder auf deinem Computer, sofern du dich nicht für ein Cloud-Modell entscheidest."
+    },
+    "rev:comfyui:note:short-videos": {
+      "h": "1a02740db4cf",
+      "t": "Jeder Midjourney-Tarif kann aus einem Ausgangsbild ein 5-Sekunden-Video erstellen und es verlängern. In ComfyUI hängt die Clip-Länge vom Modell und Ihrem Arbeitsspeicher ab."
+    },
+    "rev:comfyui:note:learns-your-taste": {
+      "h": "4d2a53e2c846",
+      "t": "Midjourney erstellt einen Stil anhand von Bildern, die du bewertest. In ComfyUI kannst du eine kleine Stil-Datei namens LoRA hinzufügen."
+    },
+    "rev:comfyui:note:choose-your-model": {
+      "h": "ade20afc76b6",
+      "t": "Midjourney bietet eigene Modellversionen. ComfyUI führt viele offene Modellfamilien und optionale gehostete Modelle aus."
+    },
+    "rev:comfyui:note:reopen-the-steps-behind-a-picture": {
+      "h": "f141d9bf271d",
+      "t": "Ziehe eine ComfyUI-PNG-Datei mit gespeichertem Workflow auf die Arbeitsfläche, um die Schritte wieder zu öffnen. In Midjourney kannst du die Wörter und die Seed-Nummer wiederverwenden."
+    },
+    "rev:comfyui:note:run-a-job-on-many-files-by-itself": {
+      "h": "3b348a911456",
+      "t": "ComfyUI-Workflows lassen sich als JSON exportieren und über die API automatisieren. Die Nutzungsbedingungen von Midjourney erlauben keine automatisierte Eingabe."
+    },
+    "rev:comfyui:note:works-on-any-computer": {
+      "h": "c835fe7728a7",
+      "t": "Midjourney erstellt Bilder auf seinen Servern, sodass Sie einen Webbrowser ohne leistungsstarke Grafikkarte verwenden können. ComfyUI Desktop erfordert einen Apple-Chip und mindestens 8 GB Speicher auf einem Mac, mit 16 GB empfohlen."
+    },
+    "rev:comfyui:note:work-offline": {
+      "h": "1e13dad68915",
+      "t": "Wenn die Modelle auf deinen Computer heruntergeladen sind, funktioniert ComfyUI offline. Midjourney erstellt Bilder auf den eigenen Servern und benötigt eine Internetverbindung."
+    },
+    "hl:comfyui[0].text": {
+      "h": "de0458251f0c",
+      "t": "Ich benutzte kürzlich ComfyUI, und die Dokumentation sagte mir, ich solle einen Screenshot einer Knotenkonfiguration ziehen, um sie zu laden. Ich war ungläubig, aber es funktionierte."
+    },
+    "hl:comfyui[0].source": {
+      "h": "1a76160646cb",
+      "t": "Hacker News, 2024"
+    },
+    "hl:comfyui[1].text": {
+      "h": "f872d1a0c12f",
+      "t": "… Ich fand es eine nette Oberfläche, sobald man sich daran gewöhnt hat. Kopieren Sie einen Workflow zum Einstieg, wenn Sie verloren sind."
+    },
+    "hl:comfyui[1].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[2].text": {
+      "h": "2dda1759d981",
+      "t": "Ich liebe es, Flux2 lokal über ComfyUI auszuführen."
+    },
+    "hl:comfyui[2].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:comfyui[3].text": {
+      "h": "e4091a16e312",
+      "t": "In ComfyUI mit dem Standard-z-image-Workflow dauerte die Generierung eines einzelnen Bildes einfach 399 Sekunden, während denen der Computer einfrierte und meine AirPods den Ton verloren."
+    },
+    "hl:comfyui[3].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "hl:comfyui[4].text": {
+      "h": "a647514b3392",
+      "t": "Ich bin auf einem reinen AMD-System mit einer 9070 (nicht XT) und kämpfe seit Wochen mit Comfy UI…"
+    },
+    "hl:comfyui[4].source": {
+      "h": "7067f92c033f",
+      "t": "Level1Techs, 2025"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[1].img[0].alt": {
+      "h": "048c287a5fac",
+      "t": "ComfyUI nach dem Ablegen der gespeicherten Schmetterlings-PNG-Datei: sechs wiederhergestellte Boxen mit ihren Einstellungen und leere Ergebnisboxen bis Run"
+    },
+    "rev:comfyui:story:recipe-in-picture.b[3].t[0]": {
+      "h": "99d424e17670",
+      "t": "Du kannst einen Workflow auch als JSON exportieren, um ihn zu teilen oder Änderungen zu verfolgen."
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].alt": {
+      "h": "17276ae61d61",
+      "t": "Original-Wüstenfoto eines rostigen Busses vor einem Berg unter klarem Himmel, vor der Bearbeitung"
+    },
+    "rev:comfyui:story:one-area.b[1].img[0].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].alt": {
+      "h": "e1aaf859110d",
+      "t": "Dasselbe Wüstenfoto nach ComfyUI-Inpainting, bei dem nur der maskierte Bus als intakter rostrot gefärbter Bus neu bemalt wurde, während Himmel, Berg und Wüste unverändert blieben"
+    },
+    "rev:comfyui:story:one-area.b[1].img[1].detail": {
+      "h": "a96e259b0769",
+      "t": "ComfyUI"
+    },
+    "rev:comfyui:story:one-area.b[2].img[0].alt": {
+      "h": "15e1cf823d6e",
+      "t": "Live-ComfyUI-Canvas mit allen acht verdrahteten Feldern des Workflows zum Inpainting des maskierten Busses, vom Laden des Fotos und des Checkpoints über den Sampler bis zur Vorschau des gespeicherten Ergebnisses"
+    },
+    "rev:comfyui:story:one-area.b[3].t[0]": {
+      "h": "6b67c10d7bb6",
+      "t": "Der obige Workflow verwendet SD 1.5 Inpainting auf Ihrem eigenen Computer. Für mehr Kontrolle über die Form einer Ersetzung kann ein Kontrollmodell einer Umrisslinie oder Pose folgen. Diesen zusätzlichen Schritt haben wir nicht ausprobiert."
+    },
+    "rev:comfyui:story:recipe-in-picture.clip.alt": {
+      "h": "6e692895487e",
+      "t": "Die leere ComfyUI-Zeichenfläche, bei der das Ablegen einer gespeicherten Workflow-PNG vier verbundene Knoten (Load Image, Upscale Image, Sharpen Image und Preview Image) mit ihren Einstellungen und einer leeren Vorschau wiederherstellt, und das Leeren des Workflows dann zur leeren Zeichenfläche zurückkehrt"
+    },
+    "rev:comfyui:story:boxes.clip.alt": {
+      "h": "aa85733958a4",
+      "t": "ComfyUI 0.50.0 Frontend 1.62.4 auf CPU-Loopback mit einem synthetischen Gartenbild-Workflow, bei dem das Scrubben der mittleren Upscale-Image-Box von 512 auf 1024 und ihr Ziehen nach rechts und zurück die Verbindungen intakt hält und das erneute Tippen von 512 dann den Ausgangs-Workflow wiederherstellt"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].alt": {
+      "h": "5931a4b655de",
+      "t": "Vier synthetische Produktfotos (blauer Becher, bernsteinfarbene Lampe, salbeigrüne Schüssel und Tonvase) in 1200x900 vor dem Skalieren auf einem 2x2-Kontaktbogen"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[0].detail": {
+      "h": "f9da0e72d683",
+      "t": "Originale 1200x900"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].alt": {
+      "h": "79e886d4b40c",
+      "t": "Dieselben vier synthetischen Produktfotos in 600x450 nach Ausführung des ComfyUI lokalen API-Batch-Skalierungsworkflows mit LoadImage-, ImageScale- und SaveImage-Knoten ohne Modell-Download auf einem 2x2-Kontaktbogen"
+    },
+    "rev:comfyui:story:many-pictures.b[2].img[1].detail": {
+      "h": "3fb0cf8301a2",
+      "t": "ComfyUI API 600x450"
+    }
+  }
+}

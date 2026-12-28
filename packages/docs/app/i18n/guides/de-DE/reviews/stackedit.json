@@ -1,0 +1,500 @@
+{
+  "units": {
+    "rev:stackedit:title": {
+      "h": "25fd8f39916d",
+      "t": "StackEdit im Test: Ist es 2027 noch eine gute kostenlose Typora-Alternative?"
+    },
+    "rev:stackedit:edition": {
+      "h": "2d35eb034f06",
+      "t": "Im Dezember 2026 im Web getestet, ohne Anmeldung"
+    },
+    "rev:stackedit:intro": {
+      "h": "fb34884a3b31",
+      "t": "StackEdit ist ein kostenloser Markdown-Editor im Browser für kurze Texte, die Sie in einem Tab fertigstellen können. Sie schreiben links, während **sich die fertige Seite daneben aufbaut**, sodass Sie Fehler leicht erkennen."
+    },
+    "rev:stackedit:choice": {
+      "h": "e1d290ea0a7f",
+      "t": "Eine kostenlose Open-Source-Alternative zu Typora"
+    },
+    "rev:stackedit:reason": {
+      "h": "954caae38173",
+      "t": "StackEdit lässt sich ohne Installation und ohne Konto im Browser öffnen. Lange Manuskripte und Dateien mit daneben gespeicherten Bildern lassen sich dort schlechter verwalten."
+    },
+    "rev:stackedit:headline": {
+      "h": "2b6be2dbab7a",
+      "t": "Wie fühlt sich StackEdit im Vergleich zu Typora an?"
+    },
+    "rev:stackedit:body": {
+      "h": "54bcd56c6e23",
+      "t": "Typora verwandelt Markdown beim Tippen in Formatierung. In StackEdit **scrollen dein Markdown und die fertige Seite nebeneinander.**\n\nDas macht es einfacher, ein fehlendes Symbol zu entdecken. Wenn du die Symbole beim Schreiben lieber ausblenden möchtest, fühlt sich Typora ruhiger an."
+    },
+    "rev:stackedit:result": {
+      "h": "7c8b963a05e9",
+      "t": "StackEdit öffnet sich in einem Browser-Tab und ist sofort einsatzbereit."
+    },
+    "rev:stackedit:snag": {
+      "h": "b132bcf6a784",
+      "t": "Wenn Sie eine Markdown-Datei importieren, werden daneben gespeicherte Bilder nicht mit übernommen."
+    },
+    "rev:stackedit:comparison": {
+      "h": "5697d03daef4",
+      "t": "Funktionen"
+    },
+    "rev:stackedit:tradeoff": {
+      "h": "0e4a560b871e",
+      "t": "**Für eine Tabelle, die Sie häufig bearbeiten, ist Typora einfacher.** In Typora bearbeiten Sie die Zellen direkt.\n\nStackEdit kann eine leere Tabelle einfügen. Zum Ausfüllen tippen Sie jedoch zwischen die senkrechten Striche."
+    },
+    "rev:stackedit:takeaway": {
+      "h": "e3b920b06e9e",
+      "t": "**Wählen Sie StackEdit für kurze Texte, die Sie andernorts speichern**, etwa eine README, einen Blogbeitrag oder eine Seite mit Formeln. Bleiben Sie bei Typora, wenn Sie Bilder neben Ihren Dateien aufbewahren oder an langen Manuskripten arbeiten."
+    },
+    "rev:stackedit:desc": {
+      "h": "027ceffe2e52",
+      "t": "StackEdit ist ein kostenloser Markdown-Editor im Browser. Ihr Text und die fertige Seite werden nebeneinander angezeigt. Bei langen Dokumenten und Bildern, die neben dem Text gespeichert sind, liegt Typora vorn."
+    },
+    "rev:stackedit:v.intro": {
+      "h": "a6c048cc66d8",
+      "t": "**Bei einem langen Text solltest du den letzten Absatz prüfen.** StackEdit ist ein Markdown-Editor, der im Browser läuft, mit der fertigen Seite neben deinem Text. Für einen schnellen Beitrag ist das praktisch."
+    },
+    "rev:stackedit:v.good[0]": {
+      "h": "e3017edfc008",
+      "t": "**Sie sehen Ihren Text und die fertige Seite nebeneinander.** Die Vorschau wird beim Tippen aktualisiert, und beide Seiten scrollen gemeinsam. So fallen Fehler leicht auf."
+    },
+    "rev:stackedit:v.good[1]": {
+      "h": "23e5dcf5ea30",
+      "t": "**Sie müssen nichts installieren und können ohne Konto loslegen.** Markdown oder eine Webseite zu schreiben und zu speichern ist kostenlos. Zum Speichern als PDF oder Word benötigen Sie eine Google-Anmeldung und eine Förderung ab $5 für drei Monate. Typora kostet einmalig $14.99."
+    },
+    "rev:stackedit:v.good[2]": {
+      "h": "c3d856f87c30",
+      "t": "**Sie können Formeln neben Ihrem Text schreiben.** Die Mathematik-Erweiterung von StackEdit wandelt LaTeX-Befehle in der Vorschau in Formeln um."
+    },
+    "rev:stackedit:v.bad[0]": {
+      "h": "0092a1f5e47d",
+      "t": "**Bei langen Dateien kann das Ende verloren gehen.** Dokumente sind auf 250,000 Zeichen begrenzt. Prüfen Sie daher den letzten Absatz, bevor Sie das Original ersetzen. Auch eine gespeicherte Kopie bringt den fehlenden Text nicht zurück."
+    },
+    "rev:stackedit:v.bad[1]": {
+      "h": "9bb4c85a5a28",
+      "t": "**Diagramme, Formeln und manche Links können falsch dargestellt werden.** Vergleichen Sie jede Datei mit dem Original, bevor Sie sich auf die Kopie verlassen."
+    },
+    "rev:stackedit:v.bad[2]": {
+      "h": "5b57120b5dca",
+      "t": "**Verlassen Sie sich nicht auf eine schnelle Behebung.** StackEdit veröffentlichte von Dezember 2025 bis November 2026 keine Releases. Nutzer meldeten 2025 verlorene Notizen und 2026 doppelte Buchstaben sowie fehlende Leerzeichen."
+    },
+    "rev:stackedit:v.bad[3]": {
+      "h": "9f429f15a3c5",
+      "t": "**Google hat einigen Nutzern den Zugriff auf Drive blockiert.** Das Synchronisieren Ihrer Notizen hängt davon ab, dass dieser Zugriff offen bleibt."
+    },
+    "rev:stackedit:method[0][0]": {
+      "h": "f81823856a7f",
+      "t": "Ein Skript schickte Markdown-Dateien durch die bei stackedit.io gehostete Version im Dezember 2026, in einem automatisierten Browser ohne sichtbares Fenster, auf einem Mac. Wir wissen nicht, welche Versionsnummer die Website ausführte. Drei Exporte, die in einem sichtbaren Browserfenster wiederholt wurden, stimmten Byte für Byte mit den skriptgesteuerten Kopien überein. Die Note von StackEdit umfasst 20 öffentliche Dateien aus Open-Source-Projekten. Das ist nicht dieselbe Menge, die wir für MarkText, Zettlr und Typora verwendet haben. Ihre Zählungen stammen aus 18 dieser Dateien, ohne die zwei, die wir später hinzufügten. Die zwei ersetzten chinesische und arabische Übersetzungen einer anderen Datei, eine Einführung in Vue, und wurden ausgewählt, ohne Ergebnisse zu kennen. Eine der 20 ist nur ein kurzes Fußnotenbeispiel. Eine Datei bestand, wenn die Leseansicht von StackEdit sie korrekt zeigte, die gespeicherte Kopie unsere Bearbeitung und keine andere Änderung an dem hatte, was die Seite sagt oder zeigt, und diese Kopie in Typora 1.14.18 so gut aussah wie das Original dort. In StackEdit zählten wir sichtbare Fehler wie fehlenden oder falschen Text, Tabellen, Links und Code, selbst wenn Typora dieselben zeigt. Wir zählten Dinge wie Unterschiede bei Schriften, Farben oder Abständen nicht, ebensowenig Bilder, die nicht mit der Datei geliefert wurden oder online nicht laden konnten, Bildeinstellungen wie {width=200px} oder website-spezifische Zeichen wie ::: boxen, die GitHub ebenfalls als bloßen Text zeigt. Zwei verschiedene KI-Modelle bewerteten Bilder jeder Datei. Wo sie sich uneinig waren, entschied ein drittes Modell oder unsere schriftlichen Regeln. Bei den meisten Dateien verglichen die Modelle außerdem den gespeicherten Text mit dem Original. Für zwei sehr lange Dateien enthalten unsere Aufzeichnungen keine KI-Lektüre der eigenen Ansicht von StackEdit oder eine vollständige Textprüfung. Für die gespeicherten Kopien in Typora sahen zwei Modelle Bilder von fünf Stellen und keine Textdateien, und beide scheiterten, weil StackEdit sie nach 250,000 Zeichen abschnitt. Die zwei hinzugefügten Dateien behandelten wir anders. Wir änderten je ein Wort, während die anderen 18 zusätzliche Wörter in einer Überschrift erhielten. Für diese zwei blockierten wir das Netzwerk, sobald StackEdit geladen hatte, sodass Bilder aus dem Web dort nicht erscheinen konnten. In Typora wurde das Netzwerk nicht blockiert, also öffneten wir Ansichtskopien sowohl der ursprünglichen als auch der gespeicherten Datei mit gleichermaßen ersetzten Bildadressen. Für diese zwei Dateien stammten die zwei Modelle, die die gespeicherten Kopien mit den Originalen in Typora verglichen, von derselben Firma. Sie hatten alle Bilder und den Text beider Versionen. Wir legten einige Details unserer Bewertungsregeln fest, nachdem wir frühe Ergebnisse gesehen hatten. Probleme, die Typora teilt, wurden beim ersten Durchgang verfehlt, also prüften wir die Dateien erneut. Für die Zählung von Typora verwendeten wir nur die 18 älteren Dateien, mit einer Überschriftenänderung, die in der kostenlosen Testversion von Typora 1.14.18 gespeichert und erneut geöffnet wurde."
+    },
+    "rev:stackedit:method[1][0]": {
+      "h": "df7484b42ae0",
+      "t": "Am 23. Dezember prüften wir zwei der 18 älteren Dateien erneut in StackEdits Leseansicht, in einem Chrome-Fenster auf einem Mac ohne Anmeldung. Für die Funktionstabelle verwendeten wir den öffentlichen Code, die Website und den Issue-Tracker von StackEdit. Wir haben nicht überprüft, ob die Website genau diesen Code ausführt."
+    },
+    "rev:stackedit:compat.heading": {
+      "h": "0ced9c5dd9da",
+      "t": "Kann StackEdit meine Typora-Dateien öffnen?"
+    },
+    "rev:stackedit:compat.evidence": {
+      "h": "7df42c3badc3",
+      "t": "Das Import- und Exportmenü von StackEdit"
+    },
+    "rev:stackedit:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "Was Sie mitbringen"
+    },
+    "rev:stackedit:compat.table.takeaway": {
+      "h": "ca06fc58c727",
+      "t": "**Lange Dateien werden bei 250,000 Zeichen abgeschnitten, und Bilder neben einer Datei werden nicht mitgenommen.**"
+    },
+    "rev:stackedit:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "Ergebnis"
+    },
+    "rev:stackedit:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "Was Sie erwartet"
+    },
+    "rev:stackedit:compat.table.row[0].c[0]": {
+      "h": "ce9f1a9cf898",
+      "t": "11 von 20 bestanden"
+    },
+    "rev:stackedit:compat.table.row[0].c[1]": {
+      "h": "dc4c77a184ed",
+      "t": "Für eine gute Bewertung musste dieselbe Bearbeitung beim Export und erneuten Öffnen erhalten bleiben. Außerdem musste die gespeicherte Kopie in Typora mindestens so gut aussehen wie das Original."
+    },
+    "rev:stackedit:compat.table.row[1].c[0]": {
+      "h": "50848386a3ec",
+      "t": "Bei 250,000 Zeichen abgeschnitten"
+    },
+    "rev:stackedit:compat.table.row[1].c[1]": {
+      "h": "6f3d66e28686",
+      "t": "Lange Dateien behalten im abgemeldeten Zustand nur die ersten 250,000 Zeichen, sodass das Ende einer langen Datei schlicht fehlt."
+    },
+    "rev:stackedit:compat.table.row[2].c[0]": {
+      "h": "3a574e3ebd11",
+      "t": "Bilder werden nicht mit übernommen"
+    },
+    "rev:stackedit:compat.table.row[2].c[1]": {
+      "h": "8f350f922e02",
+      "t": "StackEdit importiert eine Markdown-Datei nach der anderen, sodass Bilder, die daneben gespeichert sind, zurückbleiben und nichts zeigen."
+    },
+    "rev:stackedit:compat.table.row[3].c[0]": {
+      "h": "99b932b3068a",
+      "t": "Mehrere Fehler in den Testdateien"
+    },
+    "rev:stackedit:compat.table.row[3].c[1]": {
+      "h": "9fe1547c15f0",
+      "t": "**Mermaid-Diagramme können als reiner Code herauskommen**, eine Formel kann durch eine Fehlermeldung ersetzt werden, und ein GitHub-Hinweis-Kasten kann sein rohes Zeichen zeigen. (c) kann zu © werden und zwei Punkte können zu drei werden. Manche HTML-Links können wie Klartext aussehen, und ein Schaltflächenbeispiel kann fehlen."
+    },
+    "rev:stackedit:compat.table.row[4].c[0]": {
+      "h": "c72e877439d8",
+      "t": "Kostenlos als Markdown oder Webseite"
+    },
+    "rev:stackedit:compat.table.row[4].c[1]": {
+      "h": "6c773219f27f",
+      "t": "Für PDF oder Word sind eine Google-Anmeldung und eine Sponsoring-Zahlung nötig, ab $5 für drei Monate. Nutzer haben berichtet, dass Google den Zugriff auf Drive blockiert. Prüfen Sie deshalb, ob sich Backup-Kopien öffnen lassen."
+    },
+    "rev:stackedit:story:preview-while-you-write.heading": {
+      "h": "622c5fae5fb7",
+      "t": "Sehen Sie beim Schreiben die fertige Seite?"
+    },
+    "rev:stackedit:story:preview-while-you-write.b[0].t[0]": {
+      "h": "6be08438c2e0",
+      "t": "**Ja, und beide Bereiche scrollen gemeinsam.** Sie tippen links Markdown, während rechts die fertige Seite aktualisiert wird."
+    },
+    "rev:stackedit:story:preview-in-stackedit.heading": {
+      "h": "39f7958433c2",
+      "t": "Überstehen Bilder und Diagramme einen Import?"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[0].t[0]": {
+      "h": "4672a1306015",
+      "t": "**Neben Ihrer Markdown-Datei gespeicherte Bilder bleiben zurück.** StackEdit importiert eine Datei nach der anderen."
+    },
+    "rev:stackedit:story:math-in-stackedit.heading": {
+      "h": "0aad27820f4c",
+      "t": "Kann StackEdit mathematische Formeln anzeigen?"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[0].t[0]": {
+      "h": "8d7283e9dd2b",
+      "t": "**StackEdit zeigt LaTeX in der Vorschau, während Sie tippen**, sowohl innerhalb eines Satzes als auch auf einer eigenen Zeile."
+    },
+    "rev:stackedit:story:sync-in-stackedit.heading": {
+      "h": "8970c63d5362",
+      "t": "Synchronisiert StackEdit mit Google Drive oder Dropbox?"
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[0].t[0]": {
+      "h": "5b7eb4cce2d8",
+      "t": "**Das Synchronisierungsmenü bietet Google Drive und Dropbox**, zusammen mit GitHub und GitLab. Wir haben kein Konto verbunden und keinen Transfer getestet."
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.heading": {
+      "h": "f8e735afc0d8",
+      "t": "Was sollte ich speichern, bevor ich den Computer wechsle?"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[0].t[0]": {
+      "h": "99f184b744ee",
+      "t": "Der öffentliche Code von StackEdit setzt **ein Limit von 250,000 Zeichen pro Dokument.** Vergleichen Sie bei langen Entwürfen den letzten Absatz mit dem Original, bevor Sie ihn ersetzen."
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.b[1].t[0]": {
+      "h": "e66f7b94a461",
+      "t": "StackEdit speichert Notizen im Browser, in dem Sie sie geschrieben haben. Speichern Sie eine Markdown-Kopie an einem anderen Ort, bevor Sie Browserdaten löschen oder den Computer wechseln."
+    },
+    "rev:stackedit:qa[0][0]": {
+      "h": "2fe508e79a04",
+      "t": "Ist StackEdit kostenlos?"
+    },
+    "rev:stackedit:qa[0][1]": {
+      "h": "8a66c60458ba",
+      "t": "Ja, und es ist Open Source. Um direkt aus StackEdit als PDF oder Word zu speichern, benötigen Sie eine Sponsoring-Zahlung von $5 für drei Monate oder $15 pro Jahr sowie eine Google-Anmeldung. Das Speichern als Markdown oder Webseite ist kostenlos."
+    },
+    "rev:stackedit:qa[0][2]": {
+      "h": "5f9f678b75b9",
+      "t": "StackEdit auf GitHub"
+    },
+    "rev:stackedit:qa[1][0]": {
+      "h": "42b4baa8f301",
+      "t": "Gab es kürzlich eine neue StackEdit-Version?"
+    },
+    "rev:stackedit:qa[1][1]": {
+      "h": "88854d3cc132",
+      "t": "Der öffentliche Versionsverlauf von StackEdit zeigt keine Veröffentlichungen von Dezember 2025 bis November 2026. Wenn Sie ein Fehler stört, prüfen Sie, ob Sie ihn umgehen können, bevor Sie Ihre Notizen verschieben."
+    },
+    "rev:stackedit:qa[1][2]": {
+      "h": "cb48ac38eb5f",
+      "t": "Die Versionen von StackEdit"
+    },
+    "rev:stackedit:qa[2][0]": {
+      "h": "f76238eb735c",
+      "t": "Wo speichert StackEdit meine Dokumente?"
+    },
+    "rev:stackedit:qa[2][1]": {
+      "h": "6ee928a47314",
+      "t": "StackEdit speichert Ihre Dokumente im Browser, in dem Sie sie geschrieben haben. Speichern Sie jedes als Markdown-Datei oder synchronisieren Sie es an einen anderen Ort, bevor Sie die Daten dieses Browsers löschen."
+    },
+    "rev:stackedit:qa[2][2]": {
+      "h": "7579ce99e61b",
+      "t": "StackEdits eigene Begrüßungsseite"
+    },
+    "rev:stackedit:qa[3][0]": {
+      "h": "272f494ade03",
+      "t": "Funktioniert StackEdit offline?"
+    },
+    "rev:stackedit:qa[3][1]": {
+      "h": "0f3bfeac0e56",
+      "t": "Auf der Website von StackEdit steht, dass Sie offline schreiben können. Speichern Sie eine Markdown-Kopie, bevor Sie die Browserdaten löschen."
+    },
+    "rev:stackedit:qa[3][2]": {
+      "h": "2259dd0cb22f",
+      "t": "Website von StackEdit"
+    },
+    "rev:stackedit:qa[4][0]": {
+      "h": "20d4385b28c6",
+      "t": "Was ist an der Agent-Native-Version von StackEdit anders?"
+    },
+    "rev:stackedit:qa[4][1]": {
+      "h": "3c80ccfa67cb",
+      "t": "Mit zwei optionalen Erweiterungen, sogenannten Mods, können Sie Tabellenzellen einfügen und defekte Links zu Überschriften finden."
+    },
+    "rev:stackedit:qa[4][2]": {
+      "h": "8a2df1622564",
+      "t": "StackEdit in Apps & Mods"
+    },
+    "rev:stackedit:rep:fb[0].love": {
+      "h": "1cbacec22f66",
+      "t": "**Eine Person schätzt es, die fertige Seite neben ihrem Text in StackEdit zu sehen**. Andere mögen die einfache Bedienung. Einige nutzen es für Mathematik oder um ihre Notizen mit Google Drive oder GitHub abzugleichen."
+    },
+    "rev:stackedit:rep:fb[0].miss": {
+      "h": "3e99bf824131",
+      "t": "**Einige Schreibende hatten Probleme, ihre Notizen zu synchronisieren.** Sie berichteten von gesperrtem Zugriff auf Google Drive oder Text, der an der falschen Stelle erschien."
+    },
+    "rev:stackedit:rep:fb[0].q[0].text": {
+      "h": "c9338d31988f",
+      "t": "StackEdit ist inzwischen mein einziges Werkzeug zum Schreiben von Markdown-Notizen. Es ist eine großartige, kostenlose kleine PWA, die alles einfach hält und ihren Zweck erfüllt."
+    },
+    "rev:stackedit:rep:fb[0].q[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "rev:stackedit:rep:fb[0].q[1].text": {
+      "h": "5fefdfcb1791",
+      "t": "browserbasiert, einfach zu bedienen und leicht mit Git-Repositories zu synchronisieren."
+    },
+    "rev:stackedit:rep:fb[0].q[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:stackedit:rep:fb[0].q[2].text": {
+      "h": "e7801b840331",
+      "t": "Ich habe aufgehört, es zu nutzen, weil es beim Bearbeiten auf dem Smartphone Fehler gab. Und im Grunde wurde es in den letzten 2 Jahren nicht mehr weiterentwickelt"
+    },
+    "rev:stackedit:rep:fb[0].q[2].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "rev:stackedit:rep:fb[0].q[3].text": {
+      "h": "7c8bc8eb00d4",
+      "t": "Neuer Text, den ich schreibe, wird immer an unpassenden Stellen eingefügt."
+    },
+    "rev:stackedit:rep:fb[0].q[3].source": {
+      "h": "816df8a68d4a",
+      "t": "GitHub, 2025"
+    },
+    "orig:typora:plans": {
+      "h": "fd15f2ce8c29",
+      "t": "Typora kostet einmalig $14.99 zuzüglich Steuern, für eine Person auf drei Geräten. Sie können es 15 Tage kostenlos nutzen. Stand: Dezember 2026."
+    },
+    "orig:typora:guideLink": {
+      "h": "f38709af67de",
+      "t": "Alternativen zu Typora ansehen"
+    },
+    "orig:typora:slides[0].alt": {
+      "h": "4a71db8827be",
+      "t": "Typora mit einem Ausstellungsplan mit dem Titel Thirty-six Views of Mount Fuji, Hokusais Great Wave und einer Checkliste"
+    },
+    "orig:typora:slides[1].alt": {
+      "h": "06e5a5b4f8db",
+      "t": "Typora mit einer Tabelle mit acht Druckgrafiken von Hokusai, ihren Größen, Räumen und ihrem Status"
+    },
+    "orig:typora:slides[2].alt": {
+      "h": "962357b188f1",
+      "t": "Typora mit Hokusais Red Fuji über dem zugehörigen Wandtext und einer nummerierten Raumliste"
+    },
+    "orig:typora:slides[3].alt": {
+      "h": "b1a86566b33c",
+      "t": "Typora mit passenden Dateien in der Seitenleiste und dem hervorgehobenen Suchbegriff im geöffneten Dokument"
+    },
+    "orig:typora:ch[0].fit": {
+      "h": "0334991a353c",
+      "t": "für verknüpfte Notizen, wenn Ihnen Open Source nicht wichtig ist"
+    },
+    "orig:typora:perf.summary": {
+      "h": "5ab8e4f8a2d6",
+      "t": "Auf einem Mac **schnitt Zettlr fast ein ganzes Buch weit schneller aus und speicherte es als MarkText oder Typora.** MarkText speicherte das Buch am schnellsten als PDF, und Typora und Zettlr öffneten es viel schneller als MarkText."
+    },
+    "orig:typora:perf.scope": {
+      "h": "62894fef3e9e",
+      "t": "MarkText, Typora und Zettlr auf einem Mac · 27. Dezember 2026"
+    },
+    "orig:typora:perf.method": {
+      "h": "7bcea81ae536",
+      "t": "Diesen Test haben wir am 27. Dezember 2026 auf einem Mac mini mit Apple-M4-Chip und 16 GB Arbeitsspeicher unter macOS 26.6.2 durchgeführt. Die Versionen waren MarkText 0.24.0, Typora 1.14.18 und Zettlr 4.11.1. Alle drei nutzten dasselbe Markdown-Buch, den Text von Moby-Dick mit zwei zusätzlichen Zeilen, 1,828,228 Bytes; die Kopie zum Ausschneiden hatte außerdem eine letzte Zeile „End“. MarkText und Typora wurden zuerst gemessen, mit vier Durchgängen Ausschneiden und PDF-Export und drei Durchgängen Öffnen. Zettlr lief später am Abend drei Durchgänge, nachdem ein erneuter Lauf von Typora höchstens 3 % von seinen früheren Zeiten abwich. Für jede Aufgabe zählt die mittlere Zeit. Beim Ausschneiden wird alles außer der Zeile „End“ markiert, ausgeschnitten und gespeichert. Die Uhr startet bei Befehl-X, Befehl-S folgt etwa 0.3 s später. Jede Ausschneidezeit ist der Mittelwert zwischen der Zeit, bis die gespeicherte Datei nur noch diese Zeile enthielt, und derselben Zeit ohne diese Pause. Sie ist also ungefähr: Bei Zettlr sind es etwa 0.2 s, irgendwo zwischen 0.04 und 0.37 s, und die Notenstufen bleiben an beiden Enden gleich. Für PDF nutzt jede App ihren eigenen Export, Zettlr das Profil „Simple PDF“; die Zeit in einem Speicherfenster zählt nicht mit. Alle drei PDFs verwenden A4, sind aber unterschiedlich gesetzt: 592 Seiten bei MarkText, 362 bei Typora und 453 bei Zettlr. Das Öffnen läuft vom Befehl, der die Datei öffnet, bis Titel und erster Absatz stehen bleiben, und kann bis zu 0.1 s zu kurz angezeigt sein. Etwa fünf Sekunden später haben wir geprüft, dass das Ende des Buchs geladen war. Jede Aufgabe erhält eine Zehntelsekunde ohne Abzug und zählt nur, wenn mindestens eine App eine Sekunde oder länger brauchte."
+    },
+    "orig:typora:perf.limits": {
+      "h": "dc72a8f1717e",
+      "t": "Dies umfasst ein langes Markdown-Buch aus reinem Text auf einem Mac in den drei genannten Versionen. Bücher mit vielen Bildern oder LaTeX-PDFs können andere Ergebnisse liefern."
+    },
+    "orig:typora:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, alle Durchläufe"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.heading": {
+      "h": "76e6ee85709f",
+      "t": "Können Sie mehrere Kapitel als ein Dokument exportieren?"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.body": {
+      "h": "48e3a5b75606",
+      "t": "**Mit Zettlr können Sie die Kapitel und ihre Reihenfolge auswählen.** Notizen können im selben Ordner bleiben, ohne im Export zu erscheinen. Wenn Sie ein Kapitel hinzufügen oder umbenennen, müssen Sie die Liste manuell aktualisieren. Die Anfrage für diese Funktion in Typora ist noch offen."
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.img[0].alt": {
+      "h": "6b5b7b1870dd",
+      "t": "Zettlr in der Vorschau mit vier Kapiteln links und dem Inhaltsverzeichnis des geöffneten Kapitels rechts"
+    },
+    "orig:typora:st:zettlr-chapters-in-zettlr.credit[0]": {
+      "h": "fe8e421e0918",
+      "t": "So richten Sie ein Projekt in Zettlr ein"
+    },
+    "rev:stackedit:speed": {
+      "h": "431cf2d0bd13",
+      "t": "Die Geschwindigkeitsnote von StackEdit vergleicht es mit Zettlr auf einem Mac. Typora war nicht in diesem Test."
+    },
+    "rev:stackedit:perf": {
+      "h": "97222351252a",
+      "t": "**Zettlr beendete alle drei Bearbeitungen jeweils in weniger als einer halben Sekunde.** Der größte Unterschied kam beim Ersetzen eines Wortes an 5,881 Stellen. StackEdit brauchte fast drei Sekunden, um Text und formatierte Vorschau daneben zu aktualisieren. Das Rückgängigmachen der Änderung dauerte weitere zwei Sekunden."
+    },
+    "rev:stackedit:perfText.summary": {
+      "h": "97222351252a",
+      "t": "**Zettlr beendete alle drei Bearbeitungen jeweils in weniger als einer halben Sekunde.** Der größte Unterschied kam beim Ersetzen eines Wortes an 5,881 Stellen. StackEdit brauchte fast drei Sekunden, um Text und formatierte Vorschau daneben zu aktualisieren. Das Rückgängigmachen der Änderung dauerte weitere zwei Sekunden."
+    },
+    "rev:stackedit:perfText.scope": {
+      "h": "431cf2d0bd13",
+      "t": "Die Geschwindigkeitsnote von StackEdit vergleicht es mit Zettlr auf einem Mac. Typora war nicht in diesem Test."
+    },
+    "rev:stackedit:perfText.method": {
+      "h": "31e2169a89e2",
+      "t": "Am 26. Dezember 2026 führten wir StackEdit in Chrome und Zettlr 4.11.1 als Desktop-App auf demselben Mac aus. Wir luden StackEdit im abgemeldeten Zustand und gingen vor dem Bearbeiten offline. Ein Skript fügte dasselbe Markdown-Dokument in jeden leeren Editor ein. Wir ersetzten jedes Vorkommen von Draft durch Final und machten diese Änderung dann rückgängig. Wir maßen jede Bearbeitung, bis der formatierte Text fertig aktualisiert war, und überprüften danach das gesamte Dokument. Wir führten drei Durchgänge durch und wechselten ab, welcher Editor zuerst startete. Die mittlere Zeit zählt."
+    },
+    "rev:stackedit:perfText.limits": {
+      "h": "a37d3f89f2ff",
+      "t": "Wir haben ein Dokument mit 250.000 Zeichen und 294 Tabellen getestet. Kürzere Notizen können sich anders anfühlen."
+    },
+    "rev:stackedit:perfText.evidence": {
+      "h": "3cb9c51f4618",
+      "t": "Wie wir die Bearbeitungen gemessen und die Ergebnisse überprüft haben"
+    },
+    "hl:stackedit[0].text": {
+      "h": "c9338d31988f",
+      "t": "StackEdit hat mein gesamtes Schreiben von Markdown-Notizen vollständig übernommen. Es ist eine fabelhafte kostenlose kleine PWA, die die Dinge einfach hält und ihren Zweck erfüllt."
+    },
+    "hl:stackedit[0].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News, 2022"
+    },
+    "hl:stackedit[1].text": {
+      "h": "6275e1b5d7a0",
+      "t": "…browserbasiert, einfach zu bedienen und leicht mit Git-Repos zu synchronisieren. Ich mache Sitzungsnotizen für meine D&D-Gruppe und sie werden automatisch in GitHub Pages umgewandelt."
+    },
+    "hl:stackedit[1].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:stackedit[2].text": {
+      "h": "50d8bf44ac50",
+      "t": "Ich liebe StackEdit, synchronisiert mit Google Drive und unterstützt Markdown, mehrere Ordner sowie Ordner in Ordnern."
+    },
+    "hl:stackedit[2].source": {
+      "h": "79d55aa63f58",
+      "t": "Hacker News, 2018"
+    },
+    "hl:stackedit[3].text": {
+      "h": "e074792642c6",
+      "t": "…habe aufgehört, es zu verwenden, wegen Fehlern beim Bearbeiten auf dem Handy. Und es ist im Grunde seit den letzten 2 Jahren aufgegeben…"
+    },
+    "hl:stackedit[3].source": {
+      "h": "e8a31ec03d5c",
+      "t": "Hacker News, 2021"
+    },
+    "hl:stackedit[4].text": {
+      "h": "80495703bae9",
+      "t": "Wird nicht mehr weiterentwickelt, ich bin auf viele Fehler gestoßen."
+    },
+    "hl:stackedit[4].source": {
+      "h": "449545b8d69d",
+      "t": "Hacker News, 2017"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[3].t[0]": {
+      "h": "2a24303e42b9",
+      "t": "Der Import einer vorhandenen Datei ergab ein anderes Ergebnis. Alle vier Mermaid-Diagramme darin erschienen als Code."
+    },
+    "rev:stackedit:story:preview-while-you-write.b[1].img[0].alt": {
+      "h": "b5ec70e6da8d",
+      "t": "StackEdit mit unseren fiktiven Dachgarten-Notizen in Markdown links und der formatierten Seite rechts, mit denselben Überschriften, derselben Aufzählungsliste und derselben Pflanztabelle"
+    },
+    "rev:stackedit:story:preview-while-you-write.credit[0]": {
+      "h": "c02af16aea52",
+      "t": "StackEdit, gehosteter Web-Editor unter Linux, nicht angemeldet, 27. Dezember 2026. Unsere fiktiven Dachgarten-Notizen; kein Konto verknüpft."
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[1].img[0].alt": {
+      "h": "feca3792df29",
+      "t": "StackEdit zeigt unsere fiktiven Notizen zur Sämlingspflege, mit einem einfachen Mermaid-Diagramm, das in der Vorschau neben seiner Markdown-Quelle als Verzweigungsdiagramm dargestellt wird"
+    },
+    "rev:stackedit:story:preview-in-stackedit.b[2].t[0]": {
+      "h": "0e8184dbaadc",
+      "t": "Dieses Mermaid-Diagramm erschien in der Vorschau, als wir seinen Code direkt in StackEdit schrieben."
+    },
+    "rev:stackedit:story:preview-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit, gehosteter Web-Editor unter Linux, nicht angemeldet, 27. Dezember 2026. Unsere fiktiven Notizen; kein Konto verknüpft."
+    },
+    "rev:stackedit:story:math-in-stackedit.b[1].img[0].alt": {
+      "h": "2b7bf7d37af9",
+      "t": "StackEdit zeigt unsere fiktiven Gartenmessungen, mit LaTeX-Formeln im Inline- und Blockformat, die in der Vorschau neben ihrer Markdown-Quelle dargestellt werden"
+    },
+    "rev:stackedit:story:math-in-stackedit.b[2].t[0]": {
+      "h": "580754cc258e",
+      "t": "Eine Formel kann durch eine Fehlermeldung ersetzt werden. Ein Nutzer berichtete außerdem, dass ein in einer Gleichung definiertes Kürzel in der nächsten nicht funktionierte."
+    },
+    "rev:stackedit:story:math-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit, gehosteter Web-Editor unter Linux, nicht angemeldet, 27. Dezember 2026. Unsere fiktiven Notizen; kein Konto verknüpft."
+    },
+    "rev:stackedit:story:sync-in-stackedit.credit[0]": {
+      "h": "37c41163c42a",
+      "t": "StackEdit, gehosteter Web-Editor unter Linux, nicht angemeldet, 27. Dezember 2026. Unsere fiktiven Notizen; kein Konto verknüpft."
+    },
+    "rev:stackedit:story:sync-in-stackedit.b[1].t[0]": {
+      "h": "774eb8a9c9c5",
+      "t": "Manche Nutzer berichteten, Google habe den Zugriff von StackEdit auf ihre Drive blockiert."
+    },
+    "rev:stackedit:story:preview-while-you-write.clip.alt": {
+      "h": "cdc0c70fc7c2",
+      "t": "Ein fiktives Trail-Workshop-Briefing in StackEdit. Das Tippen einer Checklist-Überschrift und einer fettgedruckten abgehakten Aufgabe in Markdown links rendert die formatierte Überschrift und das abgehakte Kästchen live rechts und stellt dann den Ausgangszustand wieder her."
+    },
+    "rev:stackedit:story:math-in-stackedit.clip.alt": {
+      "h": "bd0e52efa895",
+      "t": "Der geteilte StackEdit-Editor, bei dem die Eingabe eines Display-Math-Blocks mit v = lambda f im Markdown-Bereich die KaTeX-Gleichung in der Live-Vorschau rendert und das Löschen des Blocks dann die Ausgangsnotiz wiederherstellt"
+    },
+    "rev:stackedit:story:preview-in-stackedit.clip.alt": {
+      "h": "77e3134a00a4",
+      "t": "Die geteilte StackEdit-Ansicht mit einer fiktiven Seedling-care-Markdown-Notiz links und ihrer Vorschau rechts, bei der die Eingabe eines Mermaid-Flussdiagrammblocks ein Diagramm Seed, Sprout, Repot live in der Vorschau rendert und das Entfernen des Blocks dann die ursprüngliche Notiz wiederherstellt"
+    },
+    "rev:stackedit:story:keeping-notes-safe-in-stackedit.clip.alt": {
+      "h": "aa379462c2d8",
+      "t": "Der geteilte StackEdit-Editor mit einer fiktiven Autumn-Trip-Notes-Markdown-Notiz, bei dem das Öffnen von Import and Export Export as Markdown in der Leiste hervorgehoben zeigt und das Schließen der Leiste dann zum geteilten Editor zurückkehrt"
+    },
+    "rev:stackedit:story:sync-in-stackedit.clip.alt": {
+      "h": "358e406c31ae",
+      "t": "Der StackEdit-Webeditor abgemeldet mit einer fiktiven Autumn-Trip-Notes-Markdown-Notiz, bei dem das Öffnen von Synchronize aus dem Seitenmenü die Konto-Links Dropbox, GitHub, GitLab und Google Drive ohne verbundenes Konto auflistet und das Schließen dann zur Notiz zurückkehrt"
+    }
+  }
+}

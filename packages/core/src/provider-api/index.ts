@@ -40,6 +40,8 @@ import {
   resolveOAuthTokenBundleAccess,
   saveOAuthTokens,
 } from "../oauth-tokens/index.js";
+import type { SecretScope } from "../secrets/register.js";
+import { keyAddressPolicy } from "../secrets/substitution.js";
 import { resolveSecret } from "../server/credential-provider.js";
 import { resolveGoogleProviderCredentialCandidates } from "../server/google-oauth-credentials.js";
 import { verificationAccessToken } from "../server/google-verification.js";
@@ -69,6 +71,7 @@ import type {
   CustomProviderConfig,
   CustomProviderAuthKind,
 } from "./custom-registry.js";
+import { customProviderKeyNames } from "./custom-registry.js";
 import { noteProviderWriteDispatch } from "./provider-dispatch.js";
 import {
   createProviderQuotaIdentity,
@@ -117,6 +120,7 @@ export {
   validateCustomBaseUrl,
   assertCanMutateCustomProviderScope,
   CustomProviderAuthError,
+  customProviderKeyNames,
 } from "./custom-registry.js";
 import { setBodyValueAtPath } from "./request-body.js";
 
@@ -1667,8 +1671,15 @@ const PROVIDER_CONFIGS: Record<ProviderApiId, ProviderApiConfig> = {
     credentialKeys: ["NOTION_API_KEY"],
     docsUrls: ["https://developers.notion.com/reference/intro"],
     defaultHeaders: { "Notion-Version": "2026-03-11" },
-    templateUses: ["analytics", "brain", "content", "dispatch"],
-    examples: [{ label: "Search", method: "POST", path: "/search", body: {} }],
+    templateUses: ["analytics", "brain", "content", "dispatch", "slides"],
+    examples: [
+      { label: "Search", method: "POST", path: "/search", body: {} },
+      {
+        label: "Read page markdown",
+        method: "GET",
+        path: "/pages/{page_id}/markdown",
+      },
+    ],
     notes: [
       "The name GET /users/me returns is the label whoever minted the token typed into Notion, so it often names an unrelated product or team. Call it the Notion-side integration label and never restate it as the workspace, app, or product the user is currently in.",
     ],
@@ -2083,7 +2094,7 @@ export async function listRegisteredCustomProviderCapabilities(
       )
     )
       continue;
-    const keys = extractCredentialKeysFromCustomAuth(provider.auth);
+    const keys = customProviderKeyNames(provider.auth);
     const credentials = await Promise.all(
       keys.map((key) =>
         (runtime.resolveCredential ?? defaultProviderApiCredentialResolver)({
@@ -3660,6 +3671,7 @@ async function executeCustomProviderApiRequest(
       credential,
       credential.key,
     );
+    await assertCustomProviderAddress(customConfig, credential, url);
   }
 
   const extraHeaders = args.headers ?? {};
@@ -3903,6 +3915,52 @@ async function executeCustomProviderApiRequest(
   };
 }
 
+/**
+ * A key goes to an address its own settings allow. A key without address
+ * settings goes only to an address a person approved for this provider. An
+ * https provider's keys never go out over plain http, on any allowed host.
+ */
+async function assertCustomProviderAddress(
+  customConfig: CustomProviderConfig,
+  credential: Omit<ProviderApiResolvedCredential, "value">,
+  url: URL,
+): Promise<void> {
+  if (
+    url.protocol !== "https:" &&
+    new URL(customConfig.baseUrl).protocol === "https:"
+  ) {
+    fail(
+      `The key "${credential.key}" is only sent to "${customConfig.label}" over https, and this request goes to ${url.origin}. Change the request to an https address.`,
+      { errorCode: "key_needs_https", statusCode: 403 },
+    );
+  }
+  const policy = await keyAddressPolicy(
+    {
+      name: credential.key,
+      // The ownership check has already refused every other scope.
+      scope: credential.scope as SecretScope,
+      scopeId: credential.scopeId ?? "",
+    },
+    url.href,
+  );
+  if (policy === "allowed") return;
+  if (policy === "refused") {
+    const howToAllow =
+      url.protocol === "https:"
+        ? `add ${url.origin} to that key's allowed addresses in Settings, or clear that list`
+        : "change this provider to an https address and add that to the key's allowed addresses in Settings, or clear that list";
+    fail(
+      `The key "${credential.key}" can't be sent to ${url.origin}, because its allowed addresses don't include it. To allow it, ${howToAllow}.`,
+      { errorCode: "key_address_not_allowed", statusCode: 403 },
+    );
+  }
+  if (customConfig.addressApproved) return;
+  fail(
+    `Nobody has approved sending the key "${credential.key}" to ${url.origin}. Read this provider with provider-api-register (operation "get", id "${customConfig.id}", scope "${customConfig.scope}"), then save the same settings again with operation "upsert", which asks for that approval.${customConfig.scope === "org" ? " An organization owner or admin has to do this." : ""}`,
+    { errorCode: "provider_address_approval_required", statusCode: 403 },
+  );
+}
+
 async function resolveCustomAuth(
   customConfig: CustomProviderConfig,
   runtime: ProviderApiRuntimeOptions,
@@ -4026,7 +4084,7 @@ function customProviderToCatalogEntry(config: CustomProviderConfig) {
     defaultBaseUrl: config.baseUrl,
     baseUrlCredentialKey: null,
     auth: describeCustomAuth(config.auth),
-    credentialKeys: extractCredentialKeysFromCustomAuth(config.auth),
+    credentialKeys: customProviderKeyNames(config.auth),
     docsUrls: config.docsUrls,
     specUrls: [] as string[],
     allowedHostSuffixes: config.allowedHostSuffixes,
@@ -4038,19 +4096,6 @@ function customProviderToCatalogEntry(config: CustomProviderConfig) {
     templateUses: [] as string[],
     custom: true,
   };
-}
-
-function extractCredentialKeysFromCustomAuth(
-  auth: CustomProviderAuthKind,
-): string[] {
-  if (auth.type === "bearer") return [auth.credentialKey];
-  if (auth.type === "basic") {
-    return auth.usernameKey === auth.passwordKey
-      ? [auth.usernameKey]
-      : [auth.usernameKey, auth.passwordKey];
-  }
-  if (auth.type === "api-key-header") return [auth.credentialKey];
-  return [];
 }
 
 async function listProviderApiCatalogWithCustom(

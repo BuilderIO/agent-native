@@ -1,0 +1,29 @@
+graph ER {
+  rankdir=LR;
+  node [fontname="Helvetica", fontsize=11];
+  User [shape=box, style=filled, fillcolor="#67a9ff", label="User"];
+  Schedules [shape=box, style=filled, fillcolor="#67a9ff", label="Schedules"];
+  Schedule_history [shape=box, style=filled, fillcolor="#67a9ff", label="Schedule history"];
+  Creates [shape=diamond, label="Creates"];
+  Has [shape=diamond, label="Has"];
+  u_name [shape=ellipse, style=filled, fillcolor="#67a9ff", label="User name"];
+  u_pass [shape=ellipse, style=filled, fillcolor="#67a9ff", label="Password"];
+  s_id [shape=ellipse, style=filled, fillcolor="#67a9ff", label="ID"];
+  s_desc [shape=ellipse, style=filled, fillcolor="#67a9ff", label="Description"];
+  s_stat [shape=ellipse, style=filled, fillcolor="#67a9ff", label="Status"];
+  s_date [shape=ellipse, style=filled, fillcolor="#67a9ff", label="Target date"];
+  h_desc [shape=ellipse, style=filled, fillcolor="#67a9ff", label="Description"];
+  h_upd [shape=ellipse, style=filled, fillcolor="#67a9ff", label="Update"];
+  h_time [shape=ellipse, style=filled, fillcolor="#67a9ff", label="Time"];
+  u_name -- User;
+  u_pass -- User;
+  User -- Creates -- Schedules;
+  Schedules -- s_id;
+  Schedules -- s_desc;
+  Schedules -- s_stat;
+  Schedules -- s_date;
+  Schedules -- Has -- Schedule_history;
+  Schedule_history -- h_desc;
+  Schedule_history -- h_upd;
+  Schedule_history -- h_time;
+}

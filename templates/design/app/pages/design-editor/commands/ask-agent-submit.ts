@@ -23,6 +23,7 @@ export interface AskAgentSubmitArgs {
   designTitle: string | undefined;
   activeFile: DesignFile | undefined;
   layers: readonly AskAgentSubmitLayer[];
+  instruction?: string;
 }
 
 export interface AskAgentImageRequest {
@@ -37,7 +38,13 @@ export interface AskAgentSubmission {
 }
 
 export function askAgentSubmitContext(
-  { designId, designTitle, activeFile, layers }: AskAgentSubmitArgs,
+  {
+    designId,
+    designTitle,
+    activeFile,
+    layers,
+    instruction,
+  }: AskAgentSubmitArgs,
   stagedContext: string,
   image?: AskAgentImageRequest,
 ): string {
@@ -56,6 +63,7 @@ export function askAgentSubmitContext(
         ].join("\n")
       : "No layers are selected.",
     image ? imageRequestContext(image) : "",
+    instruction ?? "",
     stagedContext,
   ]
     .filter(Boolean)

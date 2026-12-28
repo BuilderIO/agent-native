@@ -1,3 +1,4 @@
+import { sharedEntry } from "./guides/comparisons";
 import type { FeatureGrid } from "./store-photo-report-data";
 const groups: Partial<Record<string, FeatureGrid>> = {
   miro: {
@@ -17,9 +18,9 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       {
         name: "Live collaboration", // i18n-ignore: English editorial edition only.
         values: ["verified", "verified", "missing"],
-        note: "Miro and hosted Excalidraw support simultaneous edits. Self-hosted Excalidraw needs a separate collaboration server. A Mermaid Live Editor link opens a separate copy.",
+        note: "Miro and hosted Excalidraw support live editing. On a regular Miro Free board, visitors with a public link can only view. Visitor editing requires a paid or Education plan. A Mermaid Live Editor link opens a separate copy.",
         sources: [
-          "https://miro.com/whiteboard/",
+          "https://help.miro.com/hc/en-us/articles/360012524559-Collaboration-with-Visitors",
           "https://github.com/excalidraw/excalidraw",
           "https://github.com/mermaid-js/mermaid-live-editor",
         ],
@@ -27,7 +28,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       },
       {
         name: "Timed voting", // i18n-ignore: English editorial edition only.
-        values: ["verified", "missing", "missing"],
+        values: ["partial", "missing", "missing"],
         note: "Miro includes voting on Starter, Business, Enterprise and Education plans. Drawing dots in Excalidraw won’t give you a timed poll.",
         sources: [
           "https://help.miro.com/hc/en-us/articles/360017572274-Voting",
@@ -61,7 +62,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       },
       {
         name: "SVG export", // i18n-ignore: English editorial edition only.
-        values: ["verified", "verified", "verified"],
+        values: ["partial", "verified", "verified"],
         note: "Miro offers SVG on Starter, Business, Enterprise and Education plans. Both open-source libraries exported SVG in our test.",
         sources: [
           "https://help.miro.com/hc/en-us/articles/360017572754-How-to-export-your-board",
@@ -72,7 +73,7 @@ const groups: Partial<Record<string, FeatureGrid>> = {
       },
       {
         name: "Editable backups", // i18n-ignore: English editorial edition only.
-        values: ["verified", "verified", "verified"],
+        values: ["partial", "verified", "verified"],
         note: "Miro limits board backups to eligible roles such as owners and co-owners on paid and Education plans. Save an .excalidraw file or keep the Mermaid text in version control.",
         sources: [
           "https://help.miro.com/hc/en-us/articles/360017572774-How-to-save-board-backup",
@@ -229,5 +230,5 @@ const groups: Partial<Record<string, FeatureGrid>> = {
   },
 };
 export function groupReport(slug: string) {
-  return groups[slug];
+  return sharedEntry(groups, slug);
 }

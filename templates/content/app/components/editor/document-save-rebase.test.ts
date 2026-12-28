@@ -92,6 +92,41 @@ describe("document save ownership after a rejected CAS", () => {
     expect(onMerge).not.toHaveBeenCalled();
   });
 
+  it("reports a replayed displaced browserSaveAttempt even without bodyIntentOutcome", async () => {
+    const confirm = vi.fn();
+    const kept = {
+      ...winner,
+      browserSaveAttempt: {
+        attemptId: "attempt-displaced",
+        result: "displaced-preserved",
+        revision: winner.revision,
+        updatedAt: winner.updatedAt,
+        displacedCheckpointId: "typing-version",
+      },
+    } as Document;
+    const persist = vi.fn().mockResolvedValue(kept);
+
+    await expect(
+      saveDocumentWithRebase({
+        base,
+        content: draft,
+        persist,
+        owner: {
+          version: 1,
+          current: () => ({ version: 1, content: draft }),
+          canPreferLive: () => true,
+          confirm,
+        },
+      }),
+    ).resolves.toEqual({
+      status: "displaced-preserved",
+      document: kept,
+      localDraft: draft,
+      checkpointId: "typing-version",
+    });
+    expect(confirm).not.toHaveBeenCalled();
+  });
+
   it("leaves a set-aside answer to the newer save when the editor has moved on", async () => {
     const confirm = vi.fn();
     const kept = {

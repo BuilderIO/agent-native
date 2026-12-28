@@ -1,6 +1,6 @@
 {
   "name": "an-mod",
-  "version": "0.2.0",
+  "version": "0.2.7",
   "description": "Find and apply source mods on a separate Git branch",
   "license": "MIT",
   "repository": {
@@ -9,6 +9,7 @@
     "directory": "packages/an-mod"
   },
   "bin": {
+    "an": "./cli.js",
     "an-mod": "./cli.js"
   },
   "files": [

@@ -688,6 +688,7 @@ export default defineAction({
 
       await mutateDesignData({
         designId,
+        lockBoardForPlacement: true,
         mutate: (current) => {
           const existingFrames = parseCanvasFrameGeometryById(
             current.canvasFrames,

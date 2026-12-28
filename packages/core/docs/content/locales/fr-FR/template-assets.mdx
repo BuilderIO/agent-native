@@ -5,7 +5,7 @@ description: "Un gestionnaire d'actifs numériques natif et un service de géné
 
 # Actifs
 
-Assets est un espace de travail natif pour les agents permettant de créer et de gérer des médias cohérents avec la marque, en particulier lorsque les modèles d'image ou de vidéo offrent un avantage évident. Il organise les téléchargements et les résultats générés dans des bibliothèques et des dossiers, permet aux équipes de collecter des références approuvées de produits, de logos, d'images pour les réseaux sociaux, de scènes photoréalistes et d'autres médias à utiliser dans une composition Design ou ailleurs, puis achemine la génération via le chat de l'agent afin que chaque élément puisse être examiné et affiné.
+Assets est un espace de travail Agent-Native permettant de créer et de gérer des médias cohérents avec la marque, en particulier lorsque les modèles d'image ou de vidéo offrent un avantage évident. Il organise les téléchargements et les résultats générés dans des bibliothèques et des dossiers, permet aux équipes de collecter des références approuvées de produits, de logos, d'images pour les réseaux sociaux, de scènes photoréalistes et d'autres médias à utiliser dans une composition Design ou ailleurs, puis achemine la génération via le chat de l'agent afin que chaque élément puisse être examiné et affiné.
 
 <WireframeBlock id="doc-block-1119ncv">
   <Screen
@@ -143,7 +143,7 @@ Générez et sélectionnez des médias de marque sans quitter le code Codex, Cla
 1. **Installer une fois.** Cela ajoute les instructions de compétence et enregistre le connecteur MCP hébergé ensemble :
 
    ```bash
-   npx @agent-native/core@latest skills ajouter des actifs # alias : génération d'images
+   npx @agent-native/core@latest skills add assets # alias : image-generation
    ```
 
    Le client par défaut est `codex` ; ajoutez `--client claude-code` ou `--client all` pour les autres.
@@ -151,7 +151,7 @@ Générez et sélectionnez des médias de marque sans quitter le code Codex, Cla
    Skills CLI, utilisez :
 
    ```bash
-   npx skills@dernier ajout d'actifs BuilderIO/agent-native --skill
+   npx skills@latest add BuilderIO/agent-native --skill assets
    ```
 
    Le Vercel/open Skills CLI installe uniquement le fichier d'instructions ; ce n'est pas le cas
@@ -159,9 +159,9 @@ Générez et sélectionnez des médias de marque sans quitter le code Codex, Cla
    la configuration en une seule commande.
 
 2. **Demandez des images.** Dans le chat de votre agent : "Générez trois options de héros de blog à partir des photos du produit Acme." L'agent ouvre le sélecteur avec des images candidates que vous pouvez régénérer, réajuster (invite, aspect, nombre) et parmi lesquelles choisir.
-3. **Pick.** Dans les hôtes en ligne (ChatGPT, Claude.ai, discussion principale du bureau Claude), le sélecteur s'affiche directement dans le chat : cliquez sur un candidat et le choix revient automatiquement. Sur les hôtes CLI/lien uniquement (Codex, Code Claude, onglet "Code" du bureau Claude), vous obtenez un lien **"Ouvrir dans les actifs →"** ; ouvrez-le, sélectionnez-le dans le navigateur, puis collez le résumé du transfert copié dans votre chat — ou dites simplement « utiliser l'image A ».
+3. **Pick.** Dans les hôtes en ligne (ChatGPT, Claude.ai, discussion principale de Claude Desktop), le sélecteur s'affiche directement dans le chat : cliquez sur un candidat et le choix revient automatiquement. Sur les hôtes CLI/lien uniquement (Codex, Claude Code, onglet "Code" de Claude Desktop), vous obtenez un lien **"Ouvrir dans les actifs →"** ; ouvrez-le, sélectionnez-le dans le navigateur, puis collez le résumé du transfert copié dans votre chat — ou dites simplement « utiliser l'image A ».
 
-   ```texte
+   ```text
    Recollez cette sélection dans votre chat afin que l'agent puisse l'utiliser.
 
    Image des éléments sélectionnés pour l'étape suivante : <label>
@@ -535,7 +535,7 @@ liens lorsque les applications MCP en ligne ne sont pas disponibles.
 
 L'adaptateur Marketplace Claude contient un `.claude-plugin/marketplace.json`
 catalogue et plugin `agent-native-assets` avec `skills/assets/SKILL.md` plus
-le `.mcp.json` hébergé. Dans le code Claude interactif, le même flux est disponible
+le `.mcp.json` hébergé. Dans Claude Code interactif, le même flux est disponible
 comme `/plugin marketplace add ./dist/assets-skill/adapters/claude-marketplace`,
 `/plugin install agent-native-assets@agent-native-apps`, `/reload-plugins` et
 `/mcp` pour l'authentification MCP.

@@ -293,6 +293,9 @@ export { createDevScriptRegistry } from "../scripts/dev/index.js";
 
 export {
   createPollHandler,
+  registerChangeDeliveryAccess,
+  invalidateCollabAccessCache,
+  type ChangeDeliveryAccessResolver,
   recordChange,
   prepareTransactionalChange,
   getVersion,
@@ -905,6 +908,7 @@ export {
   ensureBuilderProject,
   findBuilderProjectForRepo,
   getBuilderBranchProjectId,
+  isBuilderApiTimeoutError,
   isBuilderBranchingEnabled,
   registerBuilderBranchProject,
   requestBuilderBrowserConnection,

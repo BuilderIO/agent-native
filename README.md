@@ -1,10 +1,10 @@
 # Apps that adapt to every person.
 
-[![Get FigCraft from the Store, ask Claude to add an Export PNG button, then install Classic Layout from Mods.](.github/readme/customize.gif)](https://www.agent-native.com/?utm_source=github&utm_medium=referral&utm_content=readme)
+[![Get FigCraft from Apps & Mods, ask Claude to add an Export PNG button, then install Classic Layout from Mods.](.github/readme/customize.gif)](https://www.agent-native.com/?utm_source=github&utm_medium=referral&utm_content=readme)
 
-Pick a free, open-source app from the **Agent-Native** Store. Make it yours by telling your agent what to change or installing mods from the community.
+Start with a free, open-source app. Tell your agent what you want to change, or install a ready-made mod. Built something useful? Share just that change so someone else can add it to their copy.
 
-**[Download for Mac](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme)** · [Browse apps](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse mods](https://www.agent-native.com/apps/?tab=mods&utm_source=github&utm_medium=referral&utm_content=readme) · [Windows and Linux waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms)
+**[Download for Mac](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme)** · [Browse apps](https://www.agent-native.com/apps/?utm_source=github&utm_medium=referral&utm_content=readme) · [Browse mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [Windows and Linux waitlist](https://www.agent-native.com/download/?utm_source=github&utm_medium=referral&utm_content=readme#platforms)
 
 ## Describe a change. See it happen.
 
@@ -18,18 +18,18 @@ Source editing is in preview on Apple silicon Macs. [Get started with desktop ap
 
 ## Install mods from others
 
-A mod is a change you can add to an app. Choose **Explore without AI** to try one without connecting an AI account.
+A mod adds a feature to your copy of an app. You can combine mods, remove them independently, or share a change you made without sharing your whole app.
 
 | App | Mod | What changes |
 | --- | --- | --- |
-| FigCraft | [Classic Layout](https://www.agent-native.com/apps/?tab=mods&mod=figcraft-classic-tools&utm_source=github&utm_medium=referral&utm_content=readme) | Move labeled tools above the canvas. |
-| Excalidraw | [Code Window](https://www.agent-native.com/apps/?tab=mods&mod=excalidraw-code-window&utm_source=github&utm_medium=referral&utm_content=readme) | Put editable code right beside your diagram. |
-| T3 Code | [Simple Sidebar](https://www.agent-native.com/apps/?tab=mods&mod=simple-sidebar&utm_source=github&utm_medium=referral&utm_content=readme) | Keep each chat on one line and pin favorites. |
-| T3 Code | [Inbox](https://www.agent-native.com/apps/?tab=mods&mod=inbox&utm_source=github&utm_medium=referral&utm_content=readme) | See which chats need an answer or approval. |
+| FigCraft | [Classic Layout](https://www.agent-native.com/apps/mods/figcraft-classic-tools/?utm_source=github&utm_medium=referral&utm_content=readme) | Move labeled tools above the canvas. |
+| Excalidraw | [Code Window](https://www.agent-native.com/apps/mods/excalidraw-code-window/?utm_source=github&utm_medium=referral&utm_content=readme) | Put editable code right beside your diagram. |
+| T3 Code | [Simple Sidebar](https://www.agent-native.com/apps/mods/simple-sidebar/?utm_source=github&utm_medium=referral&utm_content=readme) | Keep each chat on one line and pin favorites. |
+| T3 Code | [Inbox](https://www.agent-native.com/apps/mods/inbox/?utm_source=github&utm_medium=referral&utm_content=readme) | See which chats need an answer or approval. |
 
-You can combine mods. Try **Simple Sidebar** and **Inbox** together in T3 Code, then remove either one independently.
+Made a change worth sharing? Ask your agent to package it. Check the files, then send a ZIP or publish the mod on GitHub.
 
-[See all mods](https://www.agent-native.com/apps/?tab=mods&utm_source=github&utm_medium=referral&utm_content=readme) · [How to install and undo mods](https://www.agent-native.com/docs/mods/?utm_source=github&utm_medium=referral&utm_content=readme)
+[See all mods](https://www.agent-native.com/apps/mods/?utm_source=github&utm_medium=referral&utm_content=readme) · [How to install and undo mods](https://www.agent-native.com/docs/mods/?utm_source=github&utm_medium=referral&utm_content=readme#install-a-mod) · [Share a change](packages/mods/README.md#share-your-changes)
 
 ## One agent across your apps
 

@@ -1,0 +1,724 @@
+{
+  "units": {
+    "rev:shotcut:title": {
+      "h": "08130b5eef15",
+      "t": "مراجعة Shotcut: هل هو بديل مجاني جيد لـ Premiere Pro في 2027؟"
+    },
+    "rev:shotcut:edition": {
+      "h": "0ba18a4c5696",
+      "t": "ديسمبر 2026 · Shotcut 26.11.15 لأجهزة Mac وWindows وLinux"
+    },
+    "rev:shotcut:choice": {
+      "h": "57d26b7f4a24",
+      "t": "بديل مجاني لبرنامج Adobe Premiere Pro للمونتاج البسيط"
+    },
+    "rev:shotcut:reason": {
+      "h": "7c4714ca791b",
+      "t": "يوفر Shotcut القص والعناوين والترجمة النصية وتصحيح الألوان من دون اشتراك. ويناسب من ينهون فيديوهاتهم بأنفسهم ولا يتبادلون المشاريع مع محررين آخرين."
+    },
+    "rev:shotcut:headline": {
+      "h": "b04ac5300da7",
+      "t": "كيف تبدو تجربة Shotcut بعد Premiere Pro؟"
+    },
+    "rev:shotcut:body": {
+      "h": "226438a402f3",
+      "t": "**ستعرف كيف تتعامل مع الخط الزمني، لكنك ستفتقد بعض الأدوات المحيطة به.** يضم Shotcut مسارات متراكبة، وأدوات لقص المقاطع، وعلامات، وكثيرًا من الاختصارات المعتادة، ومنها J وK وL للتشغيل، وI وO لتحديد مقطع.\n\n**يستخدم Shotcut الفلاتر لكل شيء، من التكبير إلى تصحيح الألوان وتنقية الصوت.** يمكن إضافة العنوان كفلتر على مقطع أو كمقطع نصي مستقل، كما توجد مكتبة صغيرة تضم بعض النصوص المتحركة."
+    },
+    "rev:shotcut:result": {
+      "h": "50e96b11338b",
+      "t": "**ترى صورة واحدة في كل مرة.** يمكن لـ Premiere Pro عرض المقطع الأصلي والمونتاج النهائي جنباً إلى جنب، لكن في Shotcut تبدل بينهما. يمكنك حفظ تخطيط مساحة العمل الخاص بك."
+    },
+    "rev:shotcut:snag": {
+      "h": "77bbf34ac876",
+      "t": "**لا تتوفر بعد أدوات الانزلاق والتحريك**, لذا فإن تغيير الجزء الذي يُعرض من اللقطة من دون تحريكها يتطلب خطوات إضافية. ما زال بإمكانك سحب نقطة القطع بين مقطعين وإغلاق الفجوة أثناء التشذيب."
+    },
+    "rev:shotcut:comparison": {
+      "h": "5697d03daef4",
+      "t": "الميزات"
+    },
+    "rev:shotcut:tradeoff": {
+      "h": "3e37bb81e3d0",
+      "t": "**على الورق، يغطي Shotcut معظم احتياجات التحرير البسيط:** العناوين التوضيحية، وعجلات الألوان، وتثبيت اللقطات المهتزة، والتكبير المتحرك، ومقاييس مستوى الصوت.\n\n**تظهر نواقصه في المشاريع الأكبر.** لا يدعم تحرير اللقطات متعددة الكاميرات، ولا يمكنه عزل شخص من دون شاشة خضراء، كما أنه لا يتضمن منحنيات ألوان حتى الآن."
+    },
+    "rev:shotcut:takeaway": {
+      "h": "ba9e5ec25420",
+      "t": "**اختر Shotcut إذا كنت تصنع مقاطع الفيديو الخاصة بك من البداية حتى النهاية.** يناسب البرامج التعليمية ومقاطع المتحدثين والمشاريع المدرسية والأفلام العائلية.\n\n**ابقَ مع Premiere Pro إذا أرسل إليك أشخاص آخرون مشاريع**، أو إذا كنت تصور بكاميرات متعددة، أو إذا جاءت عناوينك ورسوماتك من After Effects.\n\n**ابقَ مع Final Cut Pro إذا كنت تعتمد على خطه الزمني المغناطيسي**، أو على تعدد الكاميرات لديه أو البحث في اللقطات."
+    },
+    "rev:shotcut:feedback": {
+      "h": "ea11937c59c3",
+      "t": "تأتي معظم آراء المستخدمين عن Shotcut من مراجعات متاجر تطبيقات Linux وHacker News."
+    },
+    "rev:shotcut:desc": {
+      "h": "259eb7171a8b",
+      "t": "يناسب Shotcut من يصنعون شروحاتهم ومقاطعهم أمام الكاميرا وأفلام العائلة بأنفسهم. احتفظ بـ Premiere Pro إذا كان الآخرون يرسلون إليك مشاريعه أو كنت تستخدم عدة كاميرات."
+    },
+    "rev:shotcut:v.intro": {
+      "h": "7bb33b293200",
+      "t": "في Shotcut، تفتح مقطعًا وتبدأ القص من دون خطوة استيراد. لكنه لا يتضمن بعض ميزات Premiere Pro، لذا **هل ستفتقد أيًا منها** في مشروع طويل أو مقابلة بكاميرتين؟"
+    },
+    "rev:shotcut:v.good[0]": {
+      "h": "8c483f2b854d",
+      "t": "**يمكنك فتح مقطع والبدء في القص.** لا توجد خطوة استيراد، ويمكنك مزج أحجام ومعدلات إطارات مختلفة على خط زمني واحد."
+    },
+    "rev:shotcut:v.good[1]": {
+      "h": "0943825772d4",
+      "t": "**التسميات التوضيحية متاحة.** يستطيع Shotcut الاستماع إلى الفيديو وكتابتها على جهازك، بعد تنزيل ملف الكلام. لم نجرّب هذه الميزة."
+    },
+    "rev:shotcut:v.good[2]": {
+      "h": "4b09ac536225",
+      "t": "**يمكنه خفض مستوى الموسيقى أثناء وجود صوت متحدث.** وتقترح أداة أخرى مستوى لكل مسار. لم نجرّب أيًا منهما."
+    },
+    "rev:shotcut:v.bad[0]": {
+      "h": "7570191ac221",
+      "t": "**لن تُفتح مشاريع Premiere Pro الخاصة بك.** لم نجد أيضًا طريقة لاستيراد خط زمني قابل للتحرير من Premiere."
+    },
+    "rev:shotcut:v.bad[1]": {
+      "h": "d04e4ebbcf7e",
+      "t": "**أغلق مشروعك قبل الإنهاء.** تعطل Shotcut في المرات الـ 14 كلها التي أنهينا فيها بينما كان مشروع مفتوحًا، رغم بقاء عملنا المحفوظ سليمًا، ولم يتعطل أبدًا في 11 محاولة عندما أغلقناه أولًا. أفاد آخرون بكل شيء من حالات تجمد متكررة إلى عدم وجود مشكلة على الإطلاق."
+    },
+    "rev:shotcut:v.bad[2]": {
+      "h": "2b4b56e0d496",
+      "t": "**قد يكون اليوم الأول مربكًا.** فالنص والحجم والموضع واللون كلها فلاتر، لذا عليك أن تعرف ما الذي تبحث عنه، وقد اقترح أحد المراجعين البحث عن شرح للمهمة التي تريد إنجازها. كما أن مكتبة العناوين الجاهزة صغيرة."
+    },
+    "rev:shotcut:win.alt": {
+      "h": "63db6670c378",
+      "t": "فيلم سفر مفتوح في Shotcut، مع فلتر تباين على اليسار، ومضيق بحري ثلجي يحمل عنوان Arctic Norway في نافذة المعاينة، وعناوين ولقطات وموسيقى في المخطط الزمني"
+    },
+    "rev:shotcut:slides[0].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut مع أدوات ألوانه بجانب شلال متجمد"
+    },
+    "rev:shotcut:slides[1].alt": {
+      "h": "63db6670c378",
+      "t": "فيلم سفر مفتوح في Shotcut، مع فلتر تباين على اليسار، ومضيق بحري ثلجي يحمل عنوان Arctic Norway في نافذة المعاينة، وعناوين ولقطات وموسيقى في المخطط الزمني"
+    },
+    "rev:shotcut:method[0][0]": {
+      "h": "64da1e50a5d2",
+      "t": "Premiere Pro هو المرجع لتنسيقه الخاص، لذا يظهر في خانة التوافق «تنسيق أصلي». ولا يدخل التوافق في التقييم الإجمالي."
+    },
+    "rev:shotcut:method[1][0]": {
+      "h": "4ca5efd418ee",
+      "t": "فتحنا ثلاثة مشاريع جاهزة في نافذة Shotcut على Mac ونظرنا في قوائمها وأدواتها ومرشحاتها. لم نحرر فيلما كاملا فيها يدويا. جرّبنا ثلاثة مشاريع Premiere عامة وملفا واحدا في كل من الصيغ الأربع الأخرى في Shotcut 26.11.15 على Linux، وملف Final Cut Pro 7 XML مرة أخرى على Windows. يرفض Open File ذلك الملف، لأن "
+    },
+    "rev:shotcut:method[1][1]": {
+      "h": "641fff4fb3e5",
+      "t": "كود Shotcut لا يقبل إلا نوع XML الخاص به"
+    },
+    "rev:shotcut:method[1][2]": {
+      "h": "4496f9c133bd",
+      "t": ". أما بقية المعلومات فمصدرها "
+    },
+    "rev:shotcut:method[1][3]": {
+      "h": "d4e98119529f",
+      "t": "قائمة ميزات"
+    },
+    "rev:shotcut:method[1][4]": {
+      "h": "c2720bc27ac2",
+      "t": "Shotcut ووثائقه و"
+    },
+    "rev:shotcut:method[1][5]": {
+      "h": "3405b749b256",
+      "t": "خارطة طريقه"
+    },
+    "rev:shotcut:method[1][6]": {
+      "h": "111310c76948",
+      "t": ". ويشمل ذلك الترجمة النصية وخفض الموسيقى تلقائيًا ومساعد مزج الصوت وإعادة التأطير وقائمة نقاط القص، ولم نشغّل أيًا منها بأنفسنا. شغّلنا Motion Tracker على مقطع واحد، لكننا لم نضف إليه أي نص."
+    },
+    "rev:shotcut:method[2][0]": {
+      "h": "00a4cfb6d8ee",
+      "t": "على جهازي Mac، تعطّل Shotcut 26.11.15 في كل مرات الإغلاق الـ14 عندما كان المشروع مفتوحًا، ولم يتعطّل في أي من المحاولات الـ11 بعد إغلاق المشروع أولًا."
+    },
+    "rev:shotcut:method[3][0]": {
+      "h": "8e452fd88f67",
+      "t": "استغرق تصدير فيلم مدته خمس دقائق 186 ثانية في Shotcut على جهاز Mac، و43 ثانية في Final Cut Pro."
+    },
+    "rev:shotcut:method[4][0]": {
+      "h": "021207e96ebb",
+      "t": "رأينا النطاقات اللونية وأدوات التحكم بمستوى صوت المسار في Shotcut على جهاز Mac. وتحققنا من عجلات الألوان في الوثائق."
+    },
+    "rev:shotcut:method[5][0]": {
+      "h": "4c2bb922327b",
+      "t": "حسبنا أوقات التصدير في Shotcut 26.11.15 وFinal Cut Pro 13.0.1 على جهاز MacBook Pro بشريحة M5 Pro واحد في ديسمبر 2026، بثلاث جولات لكل منهما. جهّزنا مشاريع الاختبار مسبقًا. هذه المشاريع مخصصة لاختبار السرعة فقط، ولا توضّح مدى سهولة نقل الملفات بين التطبيقات. "
+    },
+    "rev:shotcut:method[5][1]": {
+      "h": "1052a52cad97",
+      "t": "اطّلع على طريقة قياسنا للوقت"
+    },
+    "rev:shotcut:method[5][2]": {
+      "h": "cdb4ee2aea69",
+      "t": "."
+    },
+    "rev:shotcut:method[6][0]": {
+      "h": "2a7b3520d615",
+      "t": "تستند تقارير تعطل البرنامج للآخرين إلى منشورات ومراجعات عامة. وتتناول إحدى مجموعاتها Linux فقط، لذا قد يبدو Linux أسوأ مما هو عليه."
+    },
+    "rev:shotcut:method[7][0]": {
+      "h": "f5f2ee11f499",
+      "t": "في Premiere Pro 27.0.1، أنشأنا ترجمة نصية من الكلام، واستوردنا ملف ترجمة نصية وصدّرناه، واستخدمنا عجلات الألوان، وضبطنا إطارًا رئيسيًا لحجم مقطع، وعزلنا شخصًا في إطار واحد. عثرنا على أدواته لتحرير الكاميرات المتعددة، والقص، والتداخل، والملفات الوكيلة، والتثبيت، ومستوى الصوت، ومزج التسجيل، لكننا لم نشغّلها."
+    },
+    "rev:shotcut:method[8][0]": {
+      "h": "6deb5600c304",
+      "t": "يرتبط كل صف بمصدر عام، ومعظم المصادر من Adobe أو Frame.io، وهي مملوكة لـAdobe."
+    },
+    "rev:shotcut:compat.heading": {
+      "h": "2c3e66bee86d",
+      "t": "هل يمكنني نقل مشاريعي من Premiere Pro؟"
+    },
+    "rev:shotcut:compat.body": {
+      "h": "e28078bf4b1c",
+      "t": "**لا يحتوي مشروع Shotcut على لقطاتك.** يشير فقط إلى مقاطعك، لذا فإن نقل المشروع وحده يتركها خلفك."
+    },
+    "rev:shotcut:compat.evidence": {
+      "h": "4c5aaa3915f7",
+      "t": "أنواع الملفات التي يتعرف عليها محرّك الفيديو في Shotcut"
+    },
+    "rev:shotcut:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "ما الذي تنقله معك"
+    },
+    "rev:shotcut:compat.table.takeaway": {
+      "h": "4d0fe2c2592b",
+      "t": "**تأتي لقطاتك ومقاطع الفيديو المنتهية معك، لكن تعديلاتك لا تأتي.** لم يُفتح أي من المشاريع أو الخطوط الزمنية التي جرّبناها كتعديل."
+    },
+    "rev:shotcut:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "النتيجة"
+    },
+    "rev:shotcut:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "ما المتوقع"
+    },
+    "rev:shotcut:compat.table.row[0].c[0]": {
+      "h": "4beec00edd4a",
+      "t": "غير مدعوم على Linux"
+    },
+    "rev:shotcut:compat.table.row[0].c[1]": {
+      "h": "e833d8d96bd6",
+      "t": "ليس لدى Shotcut طريقة لاستيرادها، ولم يُفتح أي من المشاريع النموذجية الثلاثة التي جرّبناها."
+    },
+    "rev:shotcut:compat.table.row[1].c[0]": {
+      "h": "e348a0880736",
+      "t": "لم يُفتح أي منها كمشروع قابل للتحرير"
+    },
+    "rev:shotcut:compat.table.row[1].c[1]": {
+      "h": "3f3d49b030de",
+      "t": "لم يُفتح أي منها كتعديل عندما جرّبنا واحدًا من كل نوع. من المخطط استيراد EDL و OpenTimelineIO، لذا في الوقت الحالي **تنتقل اللقطات ومقاطع الفيديو المنتهية فقط**."
+    },
+    "rev:shotcut:compat.table.row[2].c[0]": {
+      "h": "afc2e6af09e6",
+      "t": "القطع من مسار فيديو واحد"
+    },
+    "rev:shotcut:compat.table.row[2].c[1]": {
+      "h": "dc7132f6f40c",
+      "t": "ينبغي أن يتمكن Premiere من قراءته، مع حدود. يغطي مسار فيديو واحدًا و**يترك عادة العناوين والتأثيرات والألوان وتغييرات السرعة خارجًا**. لم نجرّب واحدًا في Premiere."
+    },
+    "rev:shotcut:story:sound.heading": {
+      "h": "d93f9b830cfd",
+      "t": "كيف توازن الموسيقى والحوار في Shotcut؟"
+    },
+    "rev:shotcut:story:sound.b[0].t[0]": {
+      "h": "7e7099199809",
+      "t": "**يحتوي كل مسار على شريط تمرير لمستوى الصوت، ويمكنك تعيين تغييرات مستوى الصوت نقطة بنقطة.** لم نجد طريقة لتسجيل حركات المخفت أثناء التشغيل، وهو ما يمكن لـ Premiere Pro فعله."
+    },
+    "rev:shotcut:story:sound.b[1].t[0]": {
+      "h": "aa5fbf3005b0",
+      "t": "يمكن للخفض التلقائي خفض الموسيقى كلما ارتفع صوت مسار أعلاه، ويقترح Audio Mixing Assistant المستويات. ولم نجرب أيّا منهما، وللإصلاحات المفصلة يرسلك صانعو Shotcut إلى Audacity، محرر صوت مجاني."
+    },
+    "rev:shotcut:story:sound.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:sound.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:sound.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:sound.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:sound.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:sound.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:sound.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:vertical.heading": {
+      "h": "042781ff62a6",
+      "t": "هل يمكن لـ Shotcut بناء فيديو عمودي لـ TikTok أو Reels؟"
+    },
+    "rev:shotcut:story:vertical.b[0].t[0]": {
+      "h": "dcdc7e16a141",
+      "t": "في مشروع عمودي، تكبّر كل لقطة عريضة حتى تملأ الإطار. **لن يجد Shotcut الموضوع نيابة عنك**، لذا تضع كل لقطة بنفسك."
+    },
+    "rev:shotcut:story:vertical.b[1].t[0]": {
+      "h": "ea6253596a99",
+      "t": "للاحتفاظ بتحرير عريض واحد والاقتصاص عند التصدير، "
+    },
+    "rev:shotcut:story:vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "وكالة الفضاء الأوروبية"
+    },
+    "rev:shotcut:story:vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "rev:shotcut:story:vertical.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:vertical.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:vertical.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:tracking.heading": {
+      "h": "e7f06b937e1a",
+      "t": "هل يمكن لـ Shotcut تتبع موضوع متحرك؟"
+    },
+    "rev:shotcut:story:tracking.b[0].t[0]": {
+      "h": "3aaff895b887",
+      "t": "رسمنا مربعًا حول كوخ أحمر. **تتبع Motion Tracker الكوخ عبر المقطع.** "
+    },
+    "rev:shotcut:story:tracking.b[0].t[1]": {
+      "h": "a03a7b49345b",
+      "t": "دليل Motion Tracker في Shotcut"
+    },
+    "rev:shotcut:story:tracking.b[0].t[2]": {
+      "h": "a58e32c020bf",
+      "t": " يُظهر كيف يمكن للنص أو القناع أو الصورة تتبع الحركة نفسها. ولم نجرب إرفاق نص."
+    },
+    "rev:shotcut:story:tracking.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:tracking.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:tracking.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:tracking.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:tracking.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:tracking.credit[5]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:tracking.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:qa[0][0]": {
+      "h": "36710c02810f",
+      "t": "هل يستطيع Shotcut إضافة التسميات التوضيحية تلقائيًا؟"
+    },
+    "rev:shotcut:qa[0][1]": {
+      "h": "6f27aee8beec",
+      "t": "**نعم.** افتح Subtitles على الخط الزمني واختر Speech to Text، حيث يمكنك أيضًا الحصول على نموذج الكلام الذي يحتاج إليه. لم نجرب ذلك.\n\nيمكنك أيضًا إحضار ملف تسميات توضيحية لديك بالفعل."
+    },
+    "rev:shotcut:qa[0][2]": {
+      "h": "c119e77abbfc",
+      "t": "تنزيل نموذج التعرّف على الكلام في Shotcut"
+    },
+    "rev:shotcut:qa[1][0]": {
+      "h": "18fb1c770ef3",
+      "t": "هل Shotcut مجاني حقًا، حتى للأعمال المدفوعة؟"
+    },
+    "rev:shotcut:qa[1][1]": {
+      "h": "ba8c0ad2b6d7",
+      "t": "**نعم.** Shotcut مفتوح المصدر، ويمكنك استخدامه لأي غرض، بما في ذلك الأعمال التجارية.\n\nلا يحتاج إلى الاتصال بالإنترنت للتفعيل أو للتحقق من الاشتراك. تبلغ تكلفة Premiere Pro ‏$22.99 شهريًا في الولايات المتحدة ضمن خطة سنوية."
+    },
+    "rev:shotcut:qa[1][2]": {
+      "h": "6b611943bdc2",
+      "t": "إجابات Shotcut عن التكلفة والخصوصية"
+    },
+    "rev:shotcut:qa[2][0]": {
+      "h": "4654f12b1f00",
+      "t": "ما مواصفات الكمبيوتر التي يحتاج إليها Shotcut؟"
+    },
+    "rev:shotcut:qa[2][1]": {
+      "h": "c79607120fa7",
+      "t": "**لفيديو HD، تحتاج إلى ذاكرة بسعة 8 GB على الأقل وأربعة أنوية للمعالج.** أما فيديو 4K فيحتاج إلى 16 GB وثماني أنوية.\n\nيعمل Shotcut على Windows 10 أو 11، وmacOS 12 أو أحدث، ومعظم الإصدارات الحديثة من Linux. إذا كان جهاز Mac لديك عالقًا على macOS 11، فاحصل على الإصدار 24.11.17 بدلًا من ذلك."
+    },
+    "rev:shotcut:qa[2][2]": {
+      "h": "80b6866caafe",
+      "t": "متطلبات النظام لتشغيل Shotcut"
+    },
+    "rev:shotcut:qa[3][0]": {
+      "h": "d3f99a8bb822",
+      "t": "هل أختار Shotcut أم Kdenlive؟"
+    },
+    "rev:shotcut:qa[3][1]": {
+      "h": "87952f318931",
+      "t": "**ابدأ باستخدام Shotcut إذا كانت فيديوهاتك قصيرة وبسيطة.** إذا كنت تصوّر بعدة كاميرات، فجرّب Kdenlive، مع أننا لم نجرّب تبديل الزوايا فيه.\n\nيستطيع Kdenlive أيضًا تبادل الخطوط الزمنية مع محررات أخرى، لكن لم يعد أي من ملفاتنا سليمًا بعد التبادل. يرى أحد الأشخاص الذين استخدموا كليهما أن Shotcut أبسط وأن Kdenlive مجهز بميزات أكثر، ويقترح تجربة كل منهما."
+    },
+    "rev:shotcut:qa[3][2]": {
+      "h": "cdc0bed39dda",
+      "t": "شخص استخدم Premiere Pro وKdenlive وShotcut"
+    },
+    "rev:shotcut:qa[4][0]": {
+      "h": "bc682c11b79e",
+      "t": "هل Shotcut بديل جيد لـ Final Cut Pro؟"
+    },
+    "rev:shotcut:qa[4][1]": {
+      "h": "73a9dd1fd3b0",
+      "t": "**للمقاطع البسيطة، نعم**، ويعمل على Windows و Linux أيضًا. ستفقد الخط الزمني المغناطيسي وتعدد الكاميرات والبحث في لقطاتك بحسب محتواها وقص شخص دون شاشة خضراء.\n\nيمكن لـ Final Cut Pro أيضًا إعادة تأطير لقطة واسعة للهاتف من تلقاء نفسه. استغرق تصدير فيلم من خمس دقائق نحو أربعة أضعاف الوقت في Shotcut على جهاز Mac الخاص بنا.\n\nلم يُفتح ملف Final Cut Pro XML الوحيد الذي جرّبناه كتعديل."
+    },
+    "rev:shotcut:qa[4][2]": {
+      "h": "c22c6c95fb7f",
+      "t": "ما الذي يتضمنه Shotcut"
+    },
+    "rev:shotcut:qa[5][0]": {
+      "h": "c5e44f354d35",
+      "t": "هل تثبيت Shotcut آمن؟"
+    },
+    "rev:shotcut:qa[5][1]": {
+      "h": "2c7aea745c59",
+      "t": "**نزّله من shotcut.org واحرص على تحديثه.** أصلح الإصدار 26.9 مشكلات أمنية في طريقة تنزيل Shotcut للملفات، ويوصي مطوّروه الجميع بالترقية.\n\nويقولون أيضًا إن Shotcut لا يجمع أي معلومات شخصية ولا يتتبع كيفية استخدامك له. يتبع إصدار Microsoft Store شروط خصوصية Microsoft."
+    },
+    "rev:shotcut:qa[5][2]": {
+      "h": "1b661dd1d6e4",
+      "t": "إشعار الأمان للإصدار 26.9"
+    },
+    "rev:shotcut:note:prproj": {
+      "h": "caf5c7f779e4",
+      "t": "لم يفتح أي من مشاريع Premiere Pro الثلاثة التي جرّبناها على Linux في Shotcut، إذ لا توجد فيه طريقة لاستيرادها."
+    },
+    "rev:shotcut:note:exchange": {
+      "h": "a0ecbaa034b5",
+      "t": "يمكن لـ Shotcut تصدير قائمة أساسية بالمقاطع بصيغة EDL. لم تُفتح ملفات EDL وOpenTimelineIO وملفا XML اللذان جرّبناهما على Linux كمشاريع تحرير."
+    },
+    "rev:shotcut:note:captions": {
+      "h": "b885decef711",
+      "t": "حوّل Premiere Pro الكلام إلى نص، مع الحاجة إلى بعض التصحيحات. يستطيع Shotcut ذلك أيضًا بعد تنزيل نموذج كلام من التطبيق. لم نجرّب ذلك."
+    },
+    "rev:shotcut:note:steady": {
+      "h": "93e18ff0c5af",
+      "t": "يحتوي Shotcut على مرشح لتثبيت الصورة. لم نختبره مع لقطات مهزوزة."
+    },
+    "rev:shotcut:note:cutout": {
+      "h": "fa3b3f963914",
+      "t": "حدّد Premiere Pro إطار شخص في لقطة واحدة. لم نختبر التتبع. ولم نعثر في Shotcut على مرشح تلقائي لإزالة الخلفية حول الشخص."
+    },
+    "rev:shotcut:note:mixer": {
+      "h": "99f0c2390e80",
+      "t": "يحتوي Shotcut على شريط تمرير لمستوى صوت كل مسار، ويمكنك ضبط تغييرات الصوت نقطةً بنقطة. لم نجد طريقة لتسجيل حركات خافت الصوت."
+    },
+    "rev:shotcut:note:loudness": {
+      "h": "cc2625e82048",
+      "t": "يحتوي كلا التطبيقين على مقاييس لارتفاع الصوت. لم نقس مستوى مزج في أي منهما."
+    },
+    "rev:shotcut:note:srt": {
+      "h": "0f30b70d8905",
+      "t": "استوردنا وصدّرنا ملفات SRT في Premiere Pro. يدعمها Shotcut أيضًا، لكننا لم نجرّب ذلك فيه."
+    },
+    "orig:premiere-pro:plans": {
+      "h": "f4c5c7565026",
+      "t": "تبلغ تكلفة Premiere Pro ‏$22.99 شهريًا في الولايات المتحدة ضمن خطة سنوية تُحاسَب شهريًا. تم التحقق في ديسمبر 2026."
+    },
+    "orig:premiere-pro:guideLink": {
+      "h": "ed6a983614e9",
+      "t": "أفضل البدائل المجانية لـ Premiere Pro في 2027"
+    },
+    "orig:premiere-pro:slides[0].alt": {
+      "h": "7618132e1906",
+      "t": "Premiere Pro مفتوح على فيلم السفر في القطب الشمالي بالنرويج"
+    },
+    "orig:premiere-pro:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[1].alt": {
+      "h": "1693b5ce7883",
+      "t": "Premiere Pro مع أدوات الألوان بجانب شلال متجمّد"
+    },
+    "orig:premiere-pro:slides[1].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[2].alt": {
+      "h": "2a7e28e7e66e",
+      "t": "Premiere Pro مع تسميات توضيحية على مشهد من Tears of Steel"
+    },
+    "orig:premiere-pro:slides[2].credit.text": {
+      "h": "1e549c5316aa",
+      "t": "(CC) Blender Foundation"
+    },
+    "orig:premiere-pro:slides[3].alt": {
+      "h": "3326713c8e62",
+      "t": "Premiere Pro مع خلاط الصوت مفتوحًا"
+    },
+    "orig:premiere-pro:slides[3].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "orig:premiere-pro:slides[3].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "orig:premiere-pro:ch[0].fit": {
+      "h": "fb2893e3e94f",
+      "t": "للحصول على محرّر كامل على Linux"
+    },
+    "orig:premiere-pro:ch[1].fit": {
+      "h": "766c3c92273a",
+      "t": "لقص التسجيلات الطويلة دون فقدان الجودة"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.heading": {
+      "h": "228118e75f65",
+      "t": "هل سيتّسع العنوان والموضوع معًا على شاشة الهاتف؟"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.body": {
+      "h": "91355b06c92b",
+      "t": "**يؤدي ملء إطار عمودي بلقطة عريضة إلى قص نحو ثلثي عرضها.** في FilmCraft، توضح مساحة العمل Vertical ما إذا كان العنوان ما زال ملائمًا. يصف المطورون إعادة التأطير التلقائية بأنها تقريبية، لذا تحقق من بقاء العنصر ظاهرًا طوال المقطع."
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.img[0].alt": {
+      "h": "f67b3716fdb5",
+      "t": "فيديو عمودي للشفق القطبي في FilmCraft مع عنوان من ثلاثة أسطر"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[0]": {
+      "h": "8c91b740e64f",
+      "t": "European Space Agency"
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:premiere-pro:st:filmcraft-vertical.credit[2]": {
+      "h": "19a208e5c570",
+      "t": "CC BY-SA 3.0 IGO"
+    },
+    "gr:reviews/shotcut:Shotcut:Performance.s": {
+      "h": "cb8df975949b",
+      "t": "قيّمنا سرعة Shotcut في [مقارنة CapCut](/apps/alternatives/capcut/#performance)."
+    },
+    "gr:reviews/shotcut:Shotcut:Performance.st": {
+      "h": "f83d298e6751",
+      "t": "لم يُقيّم"
+    },
+    "hl:shotcut[0].text": {
+      "h": "977b5d63b7e2",
+      "t": "لم يكن مستقراً تماماً فحسب، بل كان تجربة مونتاج ممتازة بدقة 1080p60fps."
+    },
+    "hl:shotcut[0].source": {
+      "h": "1ec0851f71cc",
+      "t": "متجر تطبيقات Linux، أبريل 2026"
+    },
+    "hl:shotcut[1].text": {
+      "h": "8141cd6a6215",
+      "t": "عندما تحاول تشغيل مقطع يحتوي على نص أو تأثير، يصبح ضبابياً، ويتشوه الصوت، ويتقطع مما يجعل التشغيل أمراً شاقاً."
+    },
+    "hl:shotcut[1].source": {
+      "h": "1ec0851f71cc",
+      "t": "متجر تطبيقات Linux، أبريل 2026"
+    },
+    "hl:shotcut[2].text": {
+      "h": "934da52ea031",
+      "t": "عمل Shotcut بشكل جيد على جهاز Macbook Pro 2014 الخاص بي"
+    },
+    "hl:shotcut[2].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News، 2022"
+    },
+    "hl:shotcut[3].text": {
+      "h": "2db9ffb04aa8",
+      "t": "تجمد وتعطل متكرر!"
+    },
+    "hl:shotcut[3].source": {
+      "h": "7d4eb243f324",
+      "t": "متجر تطبيقات Linux، مايو 2026"
+    },
+    "rev:shotcut:slides[0].credit.text": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:slides[1].credit[1]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:timeline-and-filters.heading": {
+      "h": "e987b2d110c9",
+      "t": "هل يستطيع Shotcut التعامل مع فيلم متعدد المسارات من التحرير إلى التصدير؟"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[0].t[0]": {
+      "h": "c52e8f158226",
+      "t": "تتسع العناوين والتلاشيات واللون والموسيقى كلها على خط زمني واحد. **استغرق فيلمنا الذي يبلغ خمس دقائق نحو أربعة أضعاف وقت التصدير في Final Cut Pro** على جهاز Mac نفسه."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[1].t[0]": {
+      "h": "c2a9603cd6d0",
+      "t": "تكون ترميزات وفك ترميز الأجهزة مطفأة حتى تشغلها. ولم نحرر فيلما كاملا يدويا، وأبلغ أحد المراجعين عن تقطّع عند تشغيل مقطع بنص أو تأثير."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[2].t[0]": {
+      "h": "a39803040115",
+      "t": "**أدى الإنهاء مع مشروع مفتوح إلى تعطل Shotcut في المرات الـ14 كلها.** تجنّب إغلاق المشروع أولا ذلك في المحاولات الـ11 كلها، وكان عملنا المحفوظ سليما."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[3].t[0]": {
+      "h": "347cb643c17c",
+      "t": "تُحتفظ بالنسخ القديمة مرة واحدة يوميا فقط ما لم تغيّر Backup إلى Hourly. ويقدم Shotcut أيضا نسخة استرداد بعد التعطل، رغم أننا لم نختبرها على تحرير طويل."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[4].t[0]": {
+      "h": "93ff046ed8e2",
+      "t": "**لا يوجد مبدّل multicam.** يمكن لـ Shotcut محاذاة كاميرتين بصوتهما، لكنك تقصّ بين الزوايا يدويا على مسارات منفصلة."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[0].detail": {
+      "h": "ef3b3c1f02fc",
+      "t": "مساحة عمل اللون مع نطاقات الفيديو"
+    },
+    "rev:shotcut:story:tracking.b[2].t[0]": {
+      "h": "cc6c15785bfb",
+      "t": "يؤدي تحميل المسار مرة أخرى إلى مسح أي تعديلات أجريتها يدويا."
+    },
+    "rev:shotcut:story:sound.b[2].img[0].detail": {
+      "h": "5386f6cc5bc6",
+      "t": "مرشح Gain / Volume عند -6.0 dB ومقياس الذروة"
+    },
+    "rev:shotcut:story:vertical.b[1].t[2]": {
+      "h": "65e72108e219",
+      "t": " ينزلق قصّ عمودي فوق الفيديو النهائي. ويبقى بحجم واحد طوال الوقت ولا يتوفر في وضع Linear 10-bit GPU/CPU، ولم نجربه."
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[0].alt": {
+      "h": "97c5723802de",
+      "t": "Shotcut مع أدوات ألوانه بجانب شلال متجمد"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[0]": {
+      "h": "4af16dbcf78f",
+      "t": "anotherview"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[2]": {
+      "h": "afce57636292",
+      "t": "CC BY 3.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[4]": {
+      "h": "ccb21f20e016",
+      "t": "Kevin MacLeod"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[5]": {
+      "h": "d03502c43d74",
+      "t": "، "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[6]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].alt": {
+      "h": "cd38245cf916",
+      "t": "Motion Tracker في Shotcut، مع مربع أخضر فوق كوخ أحمر بجانب جدول تغطيه الثلوج"
+    },
+    "rev:shotcut:story:tracking.b[1].img[0].detail": {
+      "h": "814eec7ed5f4",
+      "t": "المربع الأخضر يتتبع الكوخ"
+    },
+    "rev:shotcut:story:sound.b[2].img[0].alt": {
+      "h": "9f6597e076d9",
+      "t": "Shotcut مع فتح تخطيط الصوت"
+    },
+    "rev:shotcut:story:sound.b[2].img[1].alt": {
+      "h": "0ce9358f78a0",
+      "t": "Premiere Pro مع فتح مزج المسارات وأدوات خفض مستوى الموسيقى"
+    },
+    "rev:shotcut:story:sound.b[2].img[1].detail": {
+      "h": "2b3a31b51cd8",
+      "t": "مزج المسارات، مع أدوات خفض مستوى الصوت على اليمين"
+    },
+    "rev:shotcut:story:vertical.b[1].t[1]": {
+      "h": "a955f76c37cf",
+      "t": "فلتر إعادة التأطير في Shotcut"
+    },
+    "rev:shotcut:story:vertical.b[2].img[0].alt": {
+      "h": "adc9f8c7b5fb",
+      "t": "فيديو طويل لشفق قطبي في Shotcut، مع عبارة This is what aurora looks like from above"
+    },
+    "rev:shotcut:story:vertical.b[2].img[0].detail": {
+      "h": "0d676b1c21f4",
+      "t": "مشروع عمودي، مع مقطع عريض مكبّر ليملأه"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].alt": {
+      "h": "74c42656f29b",
+      "t": "Shotcut 26.11.15 على نظام macOS يعرض بطاقة عنوان لخط ساحلي على الخط الزمني وتصديرا مكتملا تم التحقق منه في لوحة Jobs"
+    },
+    "rev:shotcut:story:timeline-and-filters.b[5].img[1].detail": {
+      "h": "e4e678b07706",
+      "t": "مثال تصدير منفصل"
+    },
+    "rev:shotcut:slides[2].alt": {
+      "h": "a9a5ccad8bec",
+      "t": "مشروع Shotcut عمودي بأبعاد 720 × 1280 يعرض لقطات الشفق القطبي من NASA مع عنوان NORTHERN LIGHTS. التمرير إلى الأمام يمر عبر دوامة الشفق الأخضر، ثم التمرير إلى الخلف يعود إلى البداية."
+    },
+    "rev:shotcut:slides[2].clip.alt": {
+      "h": "a9a5ccad8bec",
+      "t": "مشروع Shotcut عمودي بأبعاد 720 × 1280 يعرض لقطات الشفق القطبي من NASA مع عنوان NORTHERN LIGHTS. التمرير إلى الأمام يمر عبر دوامة الشفق الأخضر، ثم التمرير إلى الخلف يعود إلى البداية."
+    },
+    "rev:shotcut:slides[3].alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 مع مربع Motion Tracker الأخضر وهو يتتبع راكب أمواج يركب موجة متجهًا إلى اليمين عبر المعاينة، ثم يعود خطوة إلى البداية."
+    },
+    "rev:shotcut:slides[3].credit.text": {
+      "h": "25bea06a106f",
+      "t": "Maoileann"
+    },
+    "rev:shotcut:slides[3].clip.alt": {
+      "h": "f6c47879bae9",
+      "t": "Shotcut 26.11.15 مع مربع Motion Tracker الأخضر وهو يتتبع راكب أمواج يركب موجة متجهًا إلى اليمين عبر المعاينة، ثم يعود خطوة إلى البداية."
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[8]": {
+      "h": "d60ddb743af1",
+      "t": "Joe Mabel"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[10]": {
+      "h": "47f00cd36f1a",
+      "t": "CC BY-SA 4.0"
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[7]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "rev:shotcut:story:timeline-and-filters.credit[9]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut في مشروع عمودي 9:16 مع مقطع بالون عريض على الخط الزمني حيث يؤدي تغيير Position X في Size, Position & Rotate من -545 إلى -260 إلى توسيط البالون داخل الإطار العمودي، ثم تعيد استعادة -545 التأطير الأصلي"
+    }
+  }
+}

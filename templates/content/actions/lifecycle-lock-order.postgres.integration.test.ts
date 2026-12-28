@@ -598,6 +598,91 @@ async function raceSaveThroughPage<T>(args: {
   };
 }
 
+/**
+ * Runs an agent's edit against a browser save of the same page that has
+ * locked its membership but not committed. The edit starts from the body the
+ * save is about to replace, as an agent's read just before the save would.
+ */
+async function raceEditAgainstSave(args: {
+  body: string;
+  saved: string;
+  find: string;
+  replace: string;
+}) {
+  const seed = await seedCollection();
+  const id = seed.ids.row;
+  await getDb()
+    .update(schema.documents)
+    .set({ content: args.body })
+    .where(eq(schema.documents.id, id));
+  const baseRevision = documentRevisionToken(0, args.body);
+  const gate = await holdRow({ label: "row page", kind: "page", id });
+  const settled = { save: false, edit: false };
+  const runs: Promise<unknown>[] = [];
+  const start = <T>(name: keyof typeof settled, run: () => Promise<T>) => {
+    const outcome = asOwner(run).then(
+      (value) => ({ value, error: undefined as unknown }),
+      (error: unknown) => ({ value: undefined, error }),
+    );
+    void outcome.then(() => {
+      settled[name] = true;
+    });
+    runs.push(outcome);
+    return outcome;
+  };
+  try {
+    const save = start("save", () =>
+      updateDocument.run(
+        {
+          id,
+          content: args.saved,
+          baseUpdatedAt: STAMP,
+          baseRevision,
+          authoredBaseRevision: baseRevision,
+          authoredBaseContent: args.body,
+          authoredCandidateContent: args.saved,
+          editorSessionId: `${seed.key}-tab`,
+          editorEditGeneration: 1,
+          editorSnapshotTitle: "Row",
+          editorSnapshotContent: args.saved,
+          browserSaveAttemptId: `${seed.key}-save`,
+          historySessionId: `${seed.key}-history`,
+        },
+        { caller: "frontend", userEmail: OWNER },
+      ),
+    );
+    expect(await waitUntilBlockedBy(gate.pid, () => settled.save)).toBe(true);
+    const [saving] = rowsOf(
+      await getDb().execute(
+        sql`SELECT pid FROM pg_stat_activity WHERE datname = current_database() AND ${gate.pid} = ANY(pg_blocking_pids(pid))`,
+      ),
+    );
+    const edit = start("edit", () =>
+      editDocument.run(
+        {
+          id,
+          baseRevision,
+          idempotencyKey: `${seed.key}-edit`,
+          find: args.find,
+          replace: args.replace,
+        },
+        agent,
+      ),
+    );
+    expect(
+      await waitUntilBlockedBy(Number(saving.pid), () => settled.edit),
+    ).toBe(true);
+    gate.release();
+    await gate.done;
+    const [saved, edited] = await Promise.all([save, edit]);
+    return { saved, edited, page: await readPage(id) };
+  } finally {
+    gate.release();
+    await gate.done;
+    await Promise.all(runs);
+  }
+}
+
 let fixtureSequence = 0;
 function fixtureKey() {
   fixtureSequence += 1;
@@ -2640,6 +2725,77 @@ describe.skipIf(!POSTGRES_URL)(
         });
         expect(report.violations).toEqual([]);
         expect(report.waitedOn).toEqual(["row membership", "row page"]);
+      });
+    });
+
+    describe("an agent's edit that waits for a browser save", () => {
+      const body = "Alpha one. Alpha two.\nBravo paragraph";
+
+      it.each([
+        {
+          change: "typed in another paragraph",
+          saved: "Alpha one. Alpha two.\nBravo paragraph typed on",
+          content: "Alpha agent. Alpha two.\nBravo paragraph typed on",
+        },
+        {
+          change: "deleted a sentence in another paragraph",
+          body: "Alpha one. Alpha two.\nBravo one. Bravo two.",
+          saved: "Alpha one. Alpha two.\nBravo one.",
+          content: "Alpha agent. Alpha two.\nBravo one.",
+        },
+        {
+          change: "only formatted another paragraph",
+          saved: "Alpha one. Alpha two.\n**Bravo** paragraph",
+          content: "Alpha agent. Alpha two.\n**Bravo** paragraph",
+        },
+      ])("lands beside a save that $change", async (row) => {
+        const { saved, edited, page } = await raceEditAgainstSave({
+          body: row.body ?? body,
+          saved: row.saved,
+          find: "Alpha one",
+          replace: "Alpha agent",
+        });
+        expect(saved.error).toBeUndefined();
+        expect(edited.error).toBeUndefined();
+        expect(edited.value).toMatchObject({
+          applied: 1,
+          receipt: {
+            outcome: "applied",
+            bodyRevision: { before: 1, after: 2 },
+          },
+        });
+        expect(page.content).toBe(row.content);
+      });
+
+      it.each([
+        {
+          change: "changed the same words",
+          saved: "Alpha person. Alpha two.\nBravo paragraph",
+        },
+        {
+          change: "deleted the sentence it edits",
+          saved: "Alpha two.\nBravo paragraph",
+        },
+        {
+          change: "deleted the paragraph it edits",
+          saved: "Bravo paragraph",
+        },
+        {
+          change: "moved the paragraph it edits",
+          saved: "Bravo paragraph\nAlpha one. Alpha two.",
+        },
+      ])("is refused by a save that $change", async (row) => {
+        const { saved, edited, page } = await raceEditAgainstSave({
+          body,
+          saved: row.saved,
+          find: "Alpha one",
+          replace: "Alpha agent",
+        });
+        expect(saved.error).toBeUndefined();
+        expect(edited.error).toMatchObject({
+          errorCode: "STALE_BASE_REVISION",
+        });
+        expect(page.content).toBe(row.saved);
       });
     });
 

@@ -1,0 +1,21 @@
+app,task,round,ms
+TablePlus,Run a join,1,4799
+TablePlus,Run a join,2,5096
+TablePlus,Run a join,3,4981
+TablePlus,Run a join,4,6347
+TablePlus,Run a join,5,5014
+TablePlus,"Load 50,000 rows",1,3804
+TablePlus,"Load 50,000 rows",2,3875
+TablePlus,"Load 50,000 rows",3,3832
+TablePlus,Export to CSV,1,23214
+TablePlus,Export to CSV,2,23137
+TablePlus,Export to CSV,3,23210
+DbGate,Run a join,1,6017
+DbGate,Run a join,2,4917
+DbGate,Run a join,3,4826
+DbGate,"Load 50,000 rows",1,4268
+DbGate,"Load 50,000 rows",2,4266
+DbGate,"Load 50,000 rows",3,4319
+DbGate,Export to CSV,1,7780
+DbGate,Export to CSV,2,7698
+DbGate,Export to CSV,3,7738

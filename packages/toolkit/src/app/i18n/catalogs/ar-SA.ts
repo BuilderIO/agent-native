@@ -613,6 +613,8 @@ const messages: ToolkitAgentChatTranslation = {
   "composer.sessionExpired":
     "انتهت صلاحية جلستك. سجّل الدخول مرة أخرى، ثم أرسل رسالتك.",
   "composer.unsupportedFileType": "نوع الملف هذا غير مدعوم.",
+  "composer.uploadBuilderReconnect":
+    "يجب إعادة ربط اتصال Builder.io. أعد ربط Builder في الإعدادات، ثم حاول مرة أخرى.",
   "composer.uploadUnavailable":
     "رفع الملفات غير متاح الآن. حاول مرة أخرى بعد قليل.",
   "composer.uploadOffline":
@@ -767,6 +769,8 @@ const messages: ToolkitAgentChatTranslation = {
     "توقفت قبل تكرار إجراء الكتابة لأن محاولة سابقة ربما حفظت تغييرات بالفعل ولم أتمكن من تأكيد النتيجة. تحقق مما تم حفظه قبل إعادة المحاولة.",
   "errorMessages.runUnverified":
     "فقدت هذه المحادثة تتبّع الوكيل، وقد يكون لا يزال قيد التشغيل. أعد التحميل لرؤية تقدّمه.",
+  "errorMessages.credentialStoreLookupFailed":
+    "تعذّرت قراءة الاتصالات المحفوظة لديك. أعد ربط الاتصال إذا استمرت المشكلة.",
   "errorMessages.runSignedOut":
     "لقد سجّلت الخروج، لذا لا يمكن لهذه المحادثة متابعة الوكيل. سجّل الدخول مجددًا، ثم أعد التحميل.",
   "errorMessages.malformedRequestAttachment":
@@ -774,7 +778,7 @@ const messages: ToolkitAgentChatTranslation = {
   "errorMessages.invalidAttachment":
     "تعذّر على مزوّد النموذج قراءة هذا المرفق. للصور، استخدم صورة أصغر بصيغة PNG أو JPEG أو GIF أو WebP؛ وللمستندات، استخدم تنسيقًا مدعومًا أو الصق النص ذي الصلة. إذا كان المرفق رابطًا، فتأكد من إمكانية الوصول إليه علنًا ومن عدم انتهاء صلاحيته، ثم أرفقه مجددًا.",
   "errorMessages.noProviderConnected":
-    "لا يوجد موفّر LLM متصل. افتح الإعدادات > الوكيل > موفّرو الذكاء الاصطناعي، ثم اربط Builder.io أو أضف مفتاح موفّر.",
+    "لا يوجد موفّر LLM متصل. افتح الإعدادات > الوكيل > النموذج، ثم اربط Builder.io أو أضف مفتاح موفّر.",
   "errorMessages.openBuilderSpaceSettings": "فتح إعدادات مساحة Builder",
   "errorMessages.providerAuthentication":
     "رفض مزوّد النموذج مفتاح API المحفوظ. حدّث المفتاح من الإعدادات ← عمليات التكامل ← مفاتيح API، ثم أعد المحاولة.",
@@ -1237,6 +1241,14 @@ const messages: ToolkitAgentChatTranslation = {
   "message.regenerate": "إعادة إنشاء الرد",
   "message.restoreFailed": "فشلت الاستعادة ({{status}}).",
   "message.restoreQuestion": "هل تريد الاستعادة إلى هنا؟",
+  "message.revertChanged": "ستتغير",
+  "message.revertAdded": "ستعود",
+  "message.revertRemoved": "ستتم إزالتها",
+  "message.revertBoard": "ستتغير اللوحة",
+  "message.revertSettings": "ستتغير إعدادات التصميم",
+  "message.revertByAgent": "تعديل الوكيل",
+  "message.revertByUser": "تعديل يدوي",
+  "message.revertPreviewFailed": "تعذّر عرض قائمة التغييرات.",
   "message.revertQuestion":
     "هل تريد الرجوع إلى هذه النقطة؟ ستفقد التغييرات التي أُجريت بعدها.",
   "message.restoreRequestFailed": "فشل طلب الاستعادة.",
@@ -1323,6 +1335,10 @@ const messages: ToolkitAgentChatTranslation = {
   "recovery.connectingBuilder": "جارٍ إعداد Builder.io",
   "recovery.copyDebug": "نسخ معلومات التصحيح",
   "recovery.copyFailed": "فشل النسخ",
+  "recovery.leaseLost":
+    "توقف تشغيل الوكيل لأن الخادم لم يعد قادرًا على تتبعه. قد تكون بعض النتائج غير المحفوظة مفقودة.",
+  "recovery.leaseAttachmentUnavailable":
+    "أحد ملفات الرسالة الأصلية غير متاح. أرفقه برسالة جديدة للمتابعة.",
   "recovery.continueUnavailable":
     "لم يعد بالإمكان متابعة هذا التشغيل. أرسل رسالة للمتابعة.",
   "errorMessages.invalidAttachmentNamed":

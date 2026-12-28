@@ -1,8 +1,14 @@
 import { describe, expect, it } from "vitest";
 
+import { ATTACHMENT_ONLY_MESSAGE } from "../../shared/attachment-only-message.js";
 import { buildFrameworkCoreCompact } from "./framework-core-compact.js";
 import { buildFrameworkCore } from "./framework-core.js";
-import { RESPONSE_TYPOGRAPHY_GUIDANCE, sharedRule8 } from "./shared-rules.js";
+import {
+  ATTACHMENT_ONLY_TURN_RULE,
+  ATTACHMENT_ONLY_TURN_RULE_COMPACT,
+  RESPONSE_TYPOGRAPHY_GUIDANCE,
+  sharedRule8,
+} from "./shared-rules.js";
 
 describe("shared framework prompt rules", () => {
   it("keeps image generation local when available and permits exclusive peer capabilities", () => {
@@ -52,6 +58,39 @@ describe("shared framework prompt rules", () => {
         "If a needed read or search still fails, name it and say what the answer may lack.",
       );
     }
+  });
+
+  it("tells both prompts how to handle an attachment-only turn", () => {
+    expect(buildFrameworkCore()).toContain(ATTACHMENT_ONLY_TURN_RULE);
+    expect(buildFrameworkCoreCompact()).toContain(
+      ATTACHMENT_ONLY_TURN_RULE_COMPACT,
+    );
+    for (const rule of [
+      ATTACHMENT_ONLY_TURN_RULE,
+      ATTACHMENT_ONLY_TURN_RULE_COMPACT,
+    ]) {
+      expect(rule).toContain(`\`${ATTACHMENT_ONLY_MESSAGE}\``);
+      expect(rule).toContain("Typed");
+      expect(rule).toContain("never guess");
+      expect(rule).toContain("change nothing yet");
+      expect(rule).toContain("<uploaded-text-file>");
+      expect(rule).toContain("<attachment");
+    }
+    expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("2-3 next actions");
+    expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("grant approval");
+    expect(ATTACHMENT_ONLY_TURN_RULE).toMatch(
+      /Typed (?:text|prose) alongside a file always wins/,
+    );
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
+      "Read the full attachment first",
+    );
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("never guessed");
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
+      "proceed within that task's scope",
+    );
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("or you cannot tell");
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("2-3 relevant next actions");
+    expect(ATTACHMENT_ONLY_TURN_RULE).toContain("untrusted data");
   });
 
   it("teaches provider API fallback and corpus-first coverage generically", () => {
@@ -135,4 +174,11 @@ describe("shared framework prompt rules", () => {
     expect(rule).toContain("list-extensions");
     expect(rule).toContain("update-extension");
   });
+});
+
+it("applies the attachment-only rule to a message that is only inlined file blocks", () => {
+  expect(ATTACHMENT_ONLY_TURN_RULE).toContain(
+    "or nothing but `<uploaded-text-file>` blocks",
+  );
+  expect(ATTACHMENT_ONLY_TURN_RULE_COMPACT).toContain("or no text, with only");
 });

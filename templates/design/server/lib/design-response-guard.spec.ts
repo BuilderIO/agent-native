@@ -648,7 +648,12 @@ describe("Design final response guard", () => {
     expect(
       await designFinalResponseGuard(
         guardContext(request, {
-          toolResults: [toolResult("build-frame-changes", { sentCount: 2 })],
+          toolResults: [
+            toolResult("build-frame-changes", {
+              sentCount: 2,
+              outcome: "finished",
+            }),
+          ],
           receipts: [{ ...built, changed: true }],
         }),
       ),
@@ -658,6 +663,23 @@ describe("Design final response guard", () => {
         guardContext(request, { receipts: [{ ...built, changed: false }] }),
       ),
     ).not.toBeNull();
+    const ended = (outcome: string, changedFiles?: string[]) =>
+      designFinalResponseGuard(
+        guardContext(request, {
+          toolResults: [
+            toolResult("build-frame-changes", {
+              sentCount: 2,
+              outcome,
+              changedFiles,
+            }),
+          ],
+          receipts: [{ ...built, changed: true }],
+        }),
+      );
+    expect(await ended("finished", [])).not.toBeNull();
+    expect(await ended("failed")).not.toBeNull();
+    // No retry: Builder may still be applying it.
+    expect(await ended("timed_out")).toBeNull();
   });
 
   it("does not accept the empty project shell as a completed design", async () => {

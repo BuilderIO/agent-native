@@ -1,0 +1,720 @@
+diff --git a/crates/ui-egui/src/app.rs b/crates/ui-egui/src/app.rs
+index 845f591..845b5e0 100644
+--- a/crates/ui-egui/src/app.rs
++++ b/crates/ui-egui/src/app.rs
+@@ -41,6 +41,7 @@ impl SlideApp {
+     /// synthetic input, and timing fields.
+     pub fn new(session: Session, mut services: Services) -> Self {
+         let audio_out = services.audio_out.take();
++        let initial_doc = session.active().map(|d| d.uid);
+         SlideApp {
+             last_fill: serde_json::json!("accent1"),
+             last_outline: serde_json::json!("tx1"),
+@@ -60,6 +61,8 @@ impl SlideApp {
+             status: None,
+             opening: None,
+             toast: None,
++            hidden_unsaved_notice: None,
++            last_active_doc: initial_doc,
+             fonts_noted: Default::default(),
+             perf: Perf { frame_ms: 0.0, render_ms: 0.0, fps: 0.0 },
+             synthetic: vec![],
+diff --git a/crates/ui-egui/src/app/commands.rs b/crates/ui-egui/src/app/commands.rs
+index e5c43af..41c5e27 100644
+--- a/crates/ui-egui/src/app/commands.rs
++++ b/crates/ui-egui/src/app/commands.rs
+@@ -18,6 +18,7 @@ impl SlideApp {
+     /// Run a command by id (UI commands here, everything else in the engine). Errors show in the
+     /// status bar and are returned.
+     pub fn run(&mut self, id: &str, params: Value) -> Result<Value, String> {
++        let prev_doc = self.session.active().map(|d| d.uid);
+         let r = if UI_COMMANDS.iter().any(|c| c.0 == id) {
+             self.run_ui(id, &params)
+         } else if id == "file.save" && self.services.host_save.is_some() && params.get("path").is_none() {
+@@ -40,6 +41,9 @@ impl SlideApp {
+             Err(e) => self.set_status(e.clone()),
+         }
+         self.drain_requests();
++        if r.is_ok() {
++            self.note_hidden_unsaved_presentation(prev_doc);
++        }
+         r
+     }
+ 
+diff --git a/crates/ui-egui/src/app/files.rs b/crates/ui-egui/src/app/files.rs
+index 5d2d49d..808e1e7 100644
+--- a/crates/ui-egui/src/app/files.rs
++++ b/crates/ui-egui/src/app/files.rs
+@@ -310,8 +310,10 @@ impl SlideApp {
+     }
+ 
+     pub fn open_path(&mut self, path: &str) -> Result<(), String> {
++        let prev_doc = self.session.active().map(|d| d.uid);
+         self.session.execute("file.open", &json!({"path": path})).map_err(|e| e.to_string())?;
+         self.note_recent(path);
++        self.note_hidden_unsaved_presentation(prev_doc);
+         Ok(())
+     }
+ 
+@@ -552,6 +554,7 @@ impl SlideApp {
+     /// with ([`Self::start_for_host`]), if that one is still open, untitled and unchanged; later
+     /// files open beside the others.
+     pub fn open_from_host(&mut self, name: Option<&str>, bytes: &[u8]) {
++        let prev_doc = self.session.active().map(|d| d.uid);
+         let blank = self.host_start.filter(|&uid| self.session.documents().iter().any(|d| d.uid == uid && d.path.is_none() && !d.is_dirty()));
+         let before = self.session.documents().len();
+         let shown = name.unwrap_or("Presentation");
+@@ -579,6 +582,7 @@ impl SlideApp {
+                 self.session.set_active(i);
+             }
+         }
++        self.note_hidden_unsaved_presentation(prev_doc);
+     }
+ 
+     /// Host mode (`?host=parent`) starts with an empty presentation instead of the sample, for
+@@ -708,6 +712,7 @@ impl SlideApp {
+         } else {
+             json!({"name": name, "data": deckcraft_engine::cmd::base64_encode(bytes)})
+         };
++        let prev_doc = self.session.active().map(|d| d.uid);
+         let result = if cmd == "file.openBytes" || self.viewing_target(&req.target) {
+             self.session.execute(cmd, &params).map(|_| ()).map_err(|e| e.to_string())
+         } else {
+@@ -716,11 +721,98 @@ impl SlideApp {
+         match result {
+             Err(e) if cmd == "file.openBytes" => self.notify(e),
+             Err(e) => self.set_status(e),
+-            Ok(()) => {}
++            Ok(()) => {
++                if cmd == "file.openBytes" {
++                    self.note_hidden_unsaved_presentation(prev_doc);
++                }
++            }
+         }
+         self.drain_requests();
+     }
+ 
++    /// Record the persistent notice when opening or creating a presentation hides an unsaved one.
++    pub(crate) fn note_hidden_unsaved_presentation(&mut self, prev_doc: Option<u64>) {
++        let active_doc = self.session.active().map(|d| d.uid);
++        self.last_active_doc = active_doc;
++        if let Some(prev_uid) = prev_doc
++            && active_doc != Some(prev_uid)
++            && self.session.documents().iter().any(|d| d.uid == prev_uid && d.is_dirty())
++        {
++            self.hidden_unsaved_notice = self.build_hidden_unsaved_notice(prev_uid);
++            return;
++        }
++        self.sync_hidden_unsaved_notice();
++    }
++
++    /// Catch-all reconciliation whenever the active document changed through any route.
++    pub(crate) fn reconcile_active_doc_notice(&mut self) {
++        let prev = self.last_active_doc;
++        let active = self.session.active().map(|d| d.uid);
++        if prev != active {
++            self.note_hidden_unsaved_presentation(prev);
++        } else {
++            self.sync_hidden_unsaved_notice();
++        }
++    }
++
++    /// Keep the hidden-unsaved notice consistent after switching, saving, or closing a deck.
++    pub(crate) fn sync_hidden_unsaved_notice(&mut self) {
++        let Some(target) = self.hidden_unsaved_notice.as_ref().map(|n| n.target_doc) else {
++            return;
++        };
++        if self.session.active().map(|d| d.uid) == Some(target) {
++            self.hidden_unsaved_notice = None;
++            return;
++        }
++        self.hidden_unsaved_notice = self.build_hidden_unsaved_notice(target);
++    }
++
++    fn build_hidden_unsaved_notice(&self, target_doc: u64) -> Option<crate::toast::HiddenUnsavedNotice> {
++        let active_doc = self.session.active().map(|d| d.uid);
++        let target = self.session.documents().iter().find(|d| d.uid == target_doc && d.is_dirty() && Some(d.uid) != active_doc)?;
++        let others = self
++            .session
++            .documents()
++            .iter()
++            .filter(|d| d.is_dirty() && Some(d.uid) != active_doc && d.uid != target_doc)
++            .count();
++        let title = target.title();
++        let suffix = match others {
++            0 => " is still open and has unsaved changes.".to_string(),
++            1 => " and 1 other presentation are still open with unsaved changes.".to_string(),
++            n => format!(" and {n} other presentations are still open with unsaved changes."),
++        };
++        let text = format!("{title}{suffix}");
++        Some(crate::toast::HiddenUnsavedNotice { target_doc, title, suffix, text })
++    }
++
++    /// Switch back to the presentation named in the hidden-unsaved notice.
++    pub fn show_hidden_unsaved(&mut self) -> bool {
++        let Some(notice) = self.hidden_unsaved_notice.take() else {
++            return false;
++        };
++        let Some(idx) = self.session.documents().iter().position(|d| d.uid == notice.target_doc) else {
++            return false;
++        };
++        self.switch_presentation(idx);
++        true
++    }
++
++    /// Dismiss the hidden-unsaved notice without closing any presentation.
++    pub fn dismiss_hidden_unsaved(&mut self) {
++        self.hidden_unsaved_notice = None;
++    }
++
++    /// Switch to an open presentation by index (used by View › Switch Windows and Show).
++    pub fn switch_presentation(&mut self, index: usize) {
++        if index < self.session.documents().len() {
++            self.session.set_active(index);
++            self.last_active_doc = self.session.active().map(|d| d.uid);
++            self.backstage = None;
++            self.sync_hidden_unsaved_notice();
++        }
++    }
++
+     /// Run `cmd` on the document and slide captured for the request, then put the view back
+     /// if the user has since moved. A missing document or slide cancels the file.
+     fn execute_on_target(&mut self, target: &FileTarget, name: &str, cmd: &str, params: &Value) -> Result<(), String> {
+@@ -872,3 +964,218 @@ mod print_preview_tests {
+         std::fs::remove_dir(base).unwrap();
+     }
+ }
++
++#[cfg(test)]
++mod hidden_unsaved_tests {
++    #![allow(clippy::unwrap_used, clippy::expect_used)]
++    use egui::{Event, Modifiers, PointerButton, Rect, pos2, vec2};
++    use serde_json::json;
++
++    use crate::services::{Inbox, InboxEvent, InboxFile, Services};
++    use crate::{Session, SlideApp};
++
++    fn test_app() -> (SlideApp, Inbox) {
++        let inbox: Inbox = Inbox::default();
++        let services = Services { inbox: Some(inbox.clone()), ..Default::default() };
++        let session = Session::with_new();
++        (SlideApp::new(session, services), inbox)
++    }
++
++    fn blank_deck_bytes() -> Vec<u8> {
++        let mut s = Session::with_new();
++        let res = s.execute("file.saveBytes", &json!({"format": "deckcraft"})).unwrap();
++        let b64 = res.get("data").and_then(|v| v.as_str()).unwrap();
++        deckcraft_engine::cmd::base64_decode(b64).unwrap()
++    }
++
++    fn blank_deck_b64() -> String {
++        let mut s = Session::with_new();
++        let res = s.execute("file.saveBytes", &json!({"format": "deckcraft"})).unwrap();
++        res.get("data").and_then(|v| v.as_str()).unwrap().to_string()
++    }
++
++    fn dirty_active(app: &mut SlideApp) {
++        app.run("slide.new", json!({})).unwrap();
++        assert!(app.session.active().unwrap().is_dirty());
++    }
++
++    fn raw_with_width(width: f32) -> egui::RawInput {
++        egui::RawInput { screen_rect: Some(Rect::from_min_size(pos2(0.0, 0.0), vec2(width, 600.0))), ..Default::default() }
++    }
++
++    fn ui_pass(ctx: &egui::Context, raw: egui::RawInput, f: impl FnMut(&mut egui::Ui)) {
++        let mut out = ctx.run_ui(raw, f);
++        out.textures_delta.clear();
++    }
++
++    #[test]
++    fn open_over_dirty_presentation_shows_bar_and_show_switches_back() {
++        let (mut app, _) = test_app();
++        dirty_active(&mut app);
++        let first_uid = app.session.active().unwrap().uid;
++        let first_title = app.session.active().unwrap().title();
++
++        app.run("file.openBytes", json!({"name": "Incoming.deckcraft", "data": blank_deck_b64()})).unwrap();
++        let second_uid = app.session.active().unwrap().uid;
++        assert_ne!(first_uid, second_uid);
++
++        let notice = app.hidden_unsaved_notice.as_ref().expect("hidden unsaved notice");
++        assert_eq!(notice.target_doc, first_uid);
++        assert_eq!(notice.text, format!("{first_title} is still open and has unsaved changes."));
++
++        assert!(app.show_hidden_unsaved());
++        assert_eq!(app.session.active().unwrap().uid, first_uid);
++        assert!(app.hidden_unsaved_notice.is_none());
++    }
++
++    #[test]
++    fn new_and_template_over_dirty_presentation_show_bar() {
++        let (mut app, _) = test_app();
++        dirty_active(&mut app);
++        let p1 = app.session.active().unwrap().uid;
++        let p1_title = app.session.active().unwrap().title();
++
++        app.run("file.new", json!({})).unwrap();
++        let notice = app.hidden_unsaved_notice.as_ref().expect("notice after file.new");
++        assert_eq!(notice.target_doc, p1);
++        assert_eq!(notice.text, format!("{p1_title} is still open and has unsaved changes."));
++
++        // Dirty second presentation, then open a starter template.
++        dirty_active(&mut app);
++        let p2 = app.session.active().unwrap().uid;
++        let p2_title = app.session.active().unwrap().title();
++        let templates = app.run("file.templates", json!({})).unwrap();
++        let first_tpl = templates["templates"][0]["name"].as_str().unwrap().to_string();
++        app.run("file.new", json!({"template": first_tpl})).unwrap();
++
++        let notice2 = app.hidden_unsaved_notice.as_ref().expect("notice after template");
++        assert_eq!(notice2.target_doc, p2);
++        assert_eq!(notice2.text, format!("{p2_title} and 1 other presentation are still open with unsaved changes."));
++    }
++
++    #[test]
++    fn dropped_file_over_dirty_presentation_shows_bar() {
++        let (mut app, inbox) = test_app();
++        dirty_active(&mut app);
++        let first_uid = app.session.active().unwrap().uid;
++        let first_title = app.session.active().unwrap().title();
++
++        let id = app.begin_external_file("infer");
++        inbox.lock().unwrap().push(InboxEvent::File(InboxFile { id, name: "Dropped.deckcraft".into(), bytes: blank_deck_bytes() }));
++        app.drain_inbox();
++
++        let notice = app.hidden_unsaved_notice.as_ref().expect("notice after drop");
++        assert_eq!(notice.target_doc, first_uid);
++        assert_eq!(notice.text, format!("{first_title} is still open and has unsaved changes."));
++    }
++
++    #[test]
++    fn untouched_blank_never_shows_bar_and_dismiss_leaves_deck_reachable() {
++        let (mut app, _) = test_app();
++        assert!(!app.session.active().unwrap().is_dirty());
++        app.run("file.new", json!({})).unwrap();
++        assert!(app.hidden_unsaved_notice.is_none(), "clean blank deck must not trigger notice");
++
++        dirty_active(&mut app);
++        let dirty_uid = app.session.active().unwrap().uid;
++        app.run("file.new", json!({})).unwrap();
++        assert!(app.hidden_unsaved_notice.is_some());
++
++        app.dismiss_hidden_unsaved();
++        assert!(app.hidden_unsaved_notice.is_none());
++
++        // Still open and dirty in session.documents() (reachable via View > Switch Windows).
++        let idx = app.session.documents().iter().position(|d| d.uid == dirty_uid).expect("still open");
++        assert!(app.session.documents()[idx].is_dirty());
++        app.switch_presentation(idx);
++        assert_eq!(app.session.active().unwrap().uid, dirty_uid);
++    }
++
++    #[test]
++    fn long_filename_at_420px_keeps_show_and_dismiss_visible_shortens_name_and_clicks_show() {
++        let (mut app, _) = test_app();
++        let long_stem = "Quarterly_Board_Review_Executive_Strategy_Presentation_2026_".repeat(3)[..120].to_string();
++        assert_eq!(long_stem.chars().count(), 120);
++        let long_name = format!("{long_stem}.deckcraft");
++        app.run("file.openBytes", json!({"name": &long_name, "data": blank_deck_b64()})).unwrap();
++        dirty_active(&mut app);
++        let long_uid = app.session.active().unwrap().uid;
++
++        app.run("file.new", json!({})).unwrap();
++        assert_ne!(app.session.active().unwrap().uid, long_uid);
++
++        let ctx = egui::Context::default();
++        let mut metrics = None;
++        ui_pass(&ctx, raw_with_width(420.0), |ui| {
++            metrics = crate::toast::hidden_unsaved_notice_bar_for_test(&mut app, ui);
++        });
++        let m = metrics.expect("hidden unsaved bar rendered");
++        assert!(m.bar_rect.width() <= 420.5 && m.text_rect.right() <= m.show_rect.left() + 1.0, "text overlaps Show: text={:?} show={:?}", m.text_rect, m.show_rect);
++        assert!(m.show_rect.left() >= 0.0 && m.show_rect.right() <= 420.0, "Show out of 420px bounds: {:?}", m.show_rect);
++        assert!(
++            m.dismiss_rect.left() >= m.show_rect.right() && m.dismiss_rect.right() <= 420.0,
++            "Dismiss overlaps Show or leaves 420px bounds: show={:?} dismiss={:?}",
++            m.show_rect,
++            m.dismiss_rect,
++        );
++        assert!(m.displayed_text.contains('…'), "expected shortened name with ellipsis, got {:?}", m.displayed_text);
++        assert!(
++            m.displayed_text.ends_with(" is still open and has unsaved changes."),
++            "suffix should stay readable, got {:?}",
++            m.displayed_text,
++        );
++        assert_eq!(m.full_text, format!("{long_stem} is still open and has unsaved changes."));
++
++        let click_pos = m.show_rect.center();
++        let mut click = raw_with_width(420.0);
++        click.events.push(Event::PointerMoved(click_pos));
++        click.events.push(Event::PointerButton { pos: click_pos, button: PointerButton::Primary, pressed: true, modifiers: Modifiers::NONE });
++        click.events.push(Event::PointerButton { pos: click_pos, button: PointerButton::Primary, pressed: false, modifiers: Modifiers::NONE });
++        ui_pass(&ctx, click, |ui| {
++            let _ = crate::toast::hidden_unsaved_notice_bar_for_test(&mut app, ui);
++        });
++        assert_eq!(app.session.active().unwrap().uid, long_uid);
++        assert!(app.hidden_unsaved_notice.is_none());
++    }
++
++    #[test]
++    fn canvas_cmd_n_and_file_tab_shortcut_key_events_show_hidden_unsaved_bar() {
++        let (mut app, _) = test_app();
++        dirty_active(&mut app);
++        let p1_uid = app.session.active().unwrap().uid;
++        let p1_title = app.session.active().unwrap().title();
++
++        let ctx = egui::Context::default();
++        let send_key = |app: &mut SlideApp, key: egui::Key, modifiers: Modifiers| {
++            let mut raw = raw_with_width(1200.0);
++            raw.events.push(Event::Key { key, physical_key: Some(key), pressed: true, repeat: false, modifiers });
++            ui_pass(&ctx, raw, |ui| {
++                let c = ui.ctx().clone();
++                app.sync_backstage();
++                app.keyboard(&c);
++                app.sync_backstage();
++            });
++        };
++
++        // 1. Canvas focused: Cmd+N goes through Session::key and must show the hidden-unsaved bar.
++        send_key(&mut app, egui::Key::N, Modifiers::COMMAND);
++        let p2_uid = app.session.active().unwrap().uid;
++        assert_ne!(p2_uid, p1_uid, "Cmd+N on canvas must open a new presentation");
++        let n1 = app.hidden_unsaved_notice.as_ref().expect("Cmd+N on canvas must show hidden-unsaved bar");
++        assert_eq!(n1.target_doc, p1_uid);
++        assert_eq!(n1.text, format!("{p1_title} is still open and has unsaved changes."));
++
++        // 2. Dirty Presentation 2, open the File tab via Alt+F, then press Cmd+N on the File tab.
++        dirty_active(&mut app);
++        let p2_title = app.session.active().unwrap().title();
++        send_key(&mut app, egui::Key::F, Modifiers::ALT);
++        assert!(app.backstage.is_some(), "Alt+F must open the File tab");
++        send_key(&mut app, egui::Key::N, Modifiers::COMMAND);
++        let p3_uid = app.session.active().unwrap().uid;
++        assert_ne!(p3_uid, p2_uid, "Cmd+N on File tab must open a new presentation");
++        assert!(app.backstage.is_none(), "opening a presentation closes Backstage");
++        let n2 = app.hidden_unsaved_notice.as_ref().expect("Cmd+N on File tab must show hidden-unsaved bar");
++        assert_eq!(n2.target_doc, p2_uid);
++        assert_eq!(n2.text, format!("{p2_title} and 1 other presentation are still open with unsaved changes."));
++    }
++}
+diff --git a/crates/ui-egui/src/app/keys.rs b/crates/ui-egui/src/app/keys.rs
+index 4c2769e..bbc135d 100644
+--- a/crates/ui-egui/src/app/keys.rs
++++ b/crates/ui-egui/src/app/keys.rs
+@@ -25,6 +25,7 @@ impl SlideApp {
+         let start_screen = self.session.active().is_none();
+         for e in events {
+             if let egui::Event::Key { key, pressed: true, modifiers, .. } = e {
++                let prev_doc = self.session.active().map(|d| d.uid);
+                 let mods = Mods { shift: modifiers.shift, alt: modifiers.alt, cmd: modifiers.command || modifiers.ctrl };
+                 let handled = backstage::key(self, key, mods)
+                     // With no presentation the File home only owns the shortcuts that create or
+@@ -34,16 +35,14 @@ impl SlideApp {
+                     || (mods.cmd || mods.alt)
+                         && (!start_screen || Self::start_screen_shortcut(key, mods))
+                         && menus::ui_shortcut(self, key, mods);
+-                if handled {
+-                    continue;
+-                }
+-                // Engine shortcuts that don't touch the hidden slide (Ctrl+N).
+-                if mods.cmd
++                if !handled
++                    && mods.cmd
+                     && matches!(key, egui::Key::N)
+                     && let Err(e) = self.session.key(key_name(key), mods)
+                 {
+                     self.set_status(e.to_string());
+                 }
++                self.note_hidden_unsaved_presentation(prev_doc);
+             }
+         }
+     }
+@@ -174,8 +173,10 @@ impl SlideApp {
+                         self.anim_preview = None;
+                         continue;
+                     }
++                    let prev_doc = self.session.active().map(|d| d.uid);
+                     let mods = Mods { shift: modifiers.shift, alt: modifiers.alt, cmd: modifiers.command || modifiers.ctrl };
+                     if !self.session.tool.drawing_freeform() && menus::ui_shortcut(self, key, mods) {
++                        self.note_hidden_unsaved_presentation(prev_doc);
+                         continue;
+                     }
+                     let name = key_name(key);
+@@ -187,6 +188,7 @@ impl SlideApp {
+                     if self.session.active().map(|d| d.revision) != revision {
+                         self.note_application_edit(ctx);
+                     }
++                    self.note_hidden_unsaved_presentation(prev_doc);
+                 }
+                 _ => {}
+             }
+diff --git a/crates/ui-egui/src/lib.rs b/crates/ui-egui/src/lib.rs
+index f866144..87c3af7 100644
+--- a/crates/ui-egui/src/lib.rs
++++ b/crates/ui-egui/src/lib.rs
+@@ -246,6 +246,10 @@ pub struct SlideApp {
+     pub opening: Option<opening::Opening>,
+     /// A brief notice over the bottom of the window (missing fonts on opening a file).
+     pub toast: Option<toast::Toast>,
++    /// Persistent bar when opening/creating a presentation leaves an unsaved one open behind it.
++    pub hidden_unsaved_notice: Option<toast::HiddenUnsavedNotice>,
++    /// Last active document uid observed, so any route that switches active docs updates the bar.
++    last_active_doc: Option<u64>,
+     /// Documents (by uid) whose missing fonts have been mentioned.
+     fonts_noted: std::collections::HashSet<u64>,
+     pub perf: Perf,
+diff --git a/crates/ui-egui/src/opening.rs b/crates/ui-egui/src/opening.rs
+index e40b8e0..c951036 100644
+--- a/crates/ui-egui/src/opening.rs
++++ b/crates/ui-egui/src/opening.rs
+@@ -85,10 +85,14 @@ impl SlideApp {
+         let Some(o) = self.opening.take() else { return };
+         match r {
+             Ok(f) => {
++                let prev_doc = self.session.active().map(|d| d.uid);
+                 // Into the session through the command path, like file.open: journaled and guarded.
+                 let token = self.session.stage_loaded(f);
+                 match self.session.execute("file.adopt", &serde_json::json!({"path": o.path, "token": token})) {
+-                    Ok(_) => self.note_recent(&o.path),
++                    Ok(_) => {
++                        self.note_recent(&o.path);
++                        self.note_hidden_unsaved_presentation(prev_doc);
++                    }
+                     Err(e) => self.notify(e.to_string()),
+                 }
+             }
+diff --git a/crates/ui-egui/src/ribbon.rs b/crates/ui-egui/src/ribbon.rs
+index 90a3869..a63d0e9 100644
+--- a/crates/ui-egui/src/ribbon.rs
++++ b/crates/ui-egui/src/ribbon.rs
+@@ -280,6 +280,8 @@ pub fn show(app: &mut SlideApp, ui: &mut Ui) {
+             ui.ctx().request_repaint();
+         }
+     });
++    app.reconcile_active_doc_notice();
++    crate::toast::hidden_unsaved_notice_bar(app, ui);
+ }
+ 
+ fn spare_room_id(tab: &str) -> egui::Id {
+diff --git a/crates/ui-egui/src/ribbon/view.rs b/crates/ui-egui/src/ribbon/view.rs
+index c67f1c8..cdd5b99 100644
+--- a/crates/ui-egui/src/ribbon/view.rs
++++ b/crates/ui-egui/src/ribbon/view.rs
+@@ -83,6 +83,33 @@ pub(super) fn view(app: &mut SlideApp, ui: &mut Ui) {
+         if resp.on_hover_text("Open another window on this presentation").clicked() {
+             let _ = app.run("view.newWindow", json!({}));
+         }
++        let open: Vec<(usize, String, bool, bool)> = app
++            .session
++            .documents()
++            .iter()
++            .enumerate()
++            .map(|(i, d)| (i, d.title(), d.is_dirty(), app.session.active_index() == Some(i)))
++            .collect();
++        let switch = big_button(ui, Icon::NewWindow, "Switch\nWindows", !open.is_empty());
++        let _ = switch.clone().on_hover_text("Switch to another open presentation");
++        let mut switch_to = None;
++        egui::Popup::menu(&switch).show(|ui| {
++            for (i, title, dirty, active) in &open {
++                let label = match (*active, *dirty) {
++                    (true, true) => format!("✓ {title} •"),
++                    (true, false) => format!("✓ {title}"),
++                    (false, true) => format!("  {title} •"),
++                    (false, false) => format!("  {title}"),
++                };
++                if ui.selectable_label(*active, label).clicked() {
++                    switch_to = Some(*i);
++                    ui.close();
++                }
++            }
++        });
++        if let Some(i) = switch_to {
++            app.switch_presentation(i);
++        }
+     });
+     group(ui, |ui| {
+         let gs = app.ui.grayscale;
+diff --git a/crates/ui-egui/src/toast.rs b/crates/ui-egui/src/toast.rs
+index 896f904..5d8473f 100644
+--- a/crates/ui-egui/src/toast.rs
++++ b/crates/ui-egui/src/toast.rs
+@@ -1,7 +1,7 @@
+ //! Brief notices over the window's bottom edge: shown once, gone after a few seconds or when
+ //! closed. Used to say a presentation's fonts aren't installed when it is first opened.
+ 
+-use egui::{Align2, CornerRadius, Margin, Stroke, vec2};
++use egui::{Align, Align2, Color32, CornerRadius, FontId, Layout, Margin, Rect, Sense, Stroke, vec2};
+ 
+ use crate::SlideApp;
+ use crate::icons::{self, Icon};
+@@ -15,6 +15,168 @@ pub struct Toast {
+     pub at: f64,
+ }
+ 
++/// Persistent notice shown below the ribbon when opening or creating a presentation leaves one or
++/// more unsaved presentations open behind it.
++#[derive(Clone, Debug, PartialEq, Eq)]
++pub struct HiddenUnsavedNotice {
++    /// Document uid of the most recently hidden unsaved presentation (opened by "Show").
++    pub target_doc: u64,
++    /// The hidden presentation's title (shortened with "…" when the bar is narrow).
++    pub title: String,
++    /// Sentence suffix after the title.
++    pub suffix: String,
++    /// The full unshortened sentence (also shown on hover).
++    pub text: String,
++}
++
++#[allow(dead_code)]
++#[derive(Clone, Debug)]
++pub(crate) struct HiddenUnsavedBarMetrics {
++    pub bar_rect: Rect,
++    pub show_rect: Rect,
++    pub dismiss_rect: Rect,
++    pub text_rect: Rect,
++    pub displayed_text: String,
++    pub full_text: String,
++}
++
++#[allow(dead_code)]
++struct HiddenUnsavedBarInner {
++    show_rect: Rect,
++    dismiss_rect: Rect,
++    text_rect: Rect,
++    displayed_text: String,
++    full_text: String,
++}
++
++fn shorten_hidden_unsaved_text(
++    painter: &egui::Painter,
++    font: &FontId,
++    color: Color32,
++    title: &str,
++    suffix: &str,
++    max_width: f32,
++) -> String {
++    let full = format!("{title}{suffix}");
++    let measure = |s: &str| painter.layout_no_wrap(s.to_owned(), font.clone(), color).rect.width();
++    if max_width <= 0.0 || measure(&full) <= max_width {
++        return full;
++    }
++    let chars: Vec<char> = title.chars().collect();
++    if chars.is_empty() {
++        return full;
++    }
++    let mut lo = 0usize;
++    let mut hi = chars.len();
++    while lo < hi {
++        let mid = lo + (hi - lo).div_ceil(2);
++        let prefix: String = chars[..mid].iter().collect();
++        let candidate = format!("{prefix}…{suffix}");
++        if measure(&candidate) <= max_width {
++            lo = mid;
++        } else {
++            hi = mid - 1;
++        }
++    }
++    let kept: String = chars[..lo.max(1)].iter().collect();
++    format!("{kept}…{suffix}")
++}
++
++/// Persistent dismissible bar below the ribbon when another presentation is still open with unsaved
++/// changes. Lays out Show and Close first so narrow side panels never push Show out of sight,
++/// shortens the presentation name with "…", and shows the full sentence on hover.
++pub fn hidden_unsaved_notice_bar(app: &mut SlideApp, ui: &mut egui::Ui) {
++    let _ = hidden_unsaved_notice_bar_inner(app, ui);
++}
++
++#[cfg(test)]
++pub(crate) fn hidden_unsaved_notice_bar_for_test(app: &mut SlideApp, ui: &mut egui::Ui) -> Option<HiddenUnsavedBarMetrics> {
++    hidden_unsaved_notice_bar_inner(app, ui)
++}
++
++fn hidden_unsaved_notice_bar_inner(app: &mut SlideApp, ui: &mut egui::Ui) -> Option<HiddenUnsavedBarMetrics> {
++    let notice = app.hidden_unsaved_notice.clone()?;
++    let t = Tokens::get(ui.ctx());
++    let bg = if t.dark { Color32::from_rgb(0x28, 0x33, 0x42) } else { Color32::from_rgb(0xEC, 0xF3, 0xFD) };
++    let accent = if t.dark { Color32::from_rgb(0x6C, 0xA4, 0xF5) } else { icons::BLUE };
++    let border = if t.dark { Color32::from_rgb(0x3B, 0x4D, 0x66) } else { Color32::from_rgb(0xC6, 0xDA, 0xF7) };
++    let mut show = false;
++    let mut dismiss = false;
++    let mut inner: Option<HiddenUnsavedBarInner> = None;
++
++    let panel_resp = egui::Panel::top("hidden_unsaved_notice_bar")
++        .exact_size(32.0)
++        .frame(egui::Frame::NONE.fill(bg).inner_margin(Margin::symmetric(12, 0)))
++        .show(ui, |ui| {
++            let rect = ui.max_rect();
++            ui.painter().hline(rect.x_range(), rect.bottom(), Stroke::new(1.0, border));
++            ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
++                ui.spacing_mut().item_spacing.x = 8.0;
++                // Reserve Close and Show first so narrow widths never push Show off-screen.
++                let (close_rect, close_resp) = ui.allocate_exact_size(vec2(22.0, 22.0), Sense::click());
++                close_resp.widget_info(|| egui::WidgetInfo::labeled(egui::Role::Button, true, "Dismiss"));
++                if close_resp.hovered() {
++                    ui.painter().rect_filled(close_rect, CornerRadius::same(4), t.hover);
++                }
++                icons::paint(ui.painter(), close_rect.shrink(4.0), Icon::Close, t.text_dim, false);
++                if close_resp.on_hover_text("Dismiss").clicked() {
++                    dismiss = true;
++                }
++
++                let show_btn = egui::Button::new(egui::RichText::new("Show").font(theme::font(12.0)).color(t.text))
++                    .fill(t.card)
++                    .stroke(Stroke::new(1.0, t.border))
++                    .corner_radius(CornerRadius::same(4));
++                let show_resp = ui.add(show_btn);
++                if show_resp.clicked() {
++                    show = true;
++                }
++
++                // Remaining left width holds the info icon + shortened notice text (full sentence on hover).
++                ui.with_layout(Layout::left_to_right(Align::Center), |ui| {
++                    ui.spacing_mut().item_spacing.x = 8.0;
++                    let (icon_rect, _) = ui.allocate_exact_size(vec2(16.0, 16.0), Sense::hover());
++                    icons::paint(ui.painter(), icon_rect, Icon::Info, accent, false);
++                    let font = theme::font(12.5);
++                    let avail = ui.available_width().max(0.0);
++                    let displayed = shorten_hidden_unsaved_text(ui.painter(), &font, t.text, &notice.title, &notice.suffix, avail);
++                    let label_resp = ui
++                        .add(egui::Label::new(egui::RichText::new(&displayed).font(font).color(t.text)).truncate())
++                        .on_hover_text(&notice.text);
++                    inner = Some(HiddenUnsavedBarInner {
++                        show_rect: show_resp.rect,
++                        dismiss_rect: close_rect,
++                        text_rect: label_resp.rect,
++                        displayed_text: displayed,
++                        full_text: notice.text.clone(),
++                    });
++                });
++            });
++        });
++
++    if show {
++        app.show_hidden_unsaved();
++    } else if dismiss {
++        app.dismiss_hidden_unsaved();
++    }
++    #[cfg(test)]
++    {
++        inner.map(|i| HiddenUnsavedBarMetrics {
++            bar_rect: panel_resp.response.rect,
++            show_rect: i.show_rect,
++            dismiss_rect: i.dismiss_rect,
++            text_rect: i.text_rect,
++            displayed_text: i.displayed_text,
++            full_text: i.full_text,
++        })
++    }
++    #[cfg(not(test))]
++    {
++        let _ = (panel_resp, inner);
++        None
++    }
++}
++
+ /// The notice for fonts a presentation uses that aren't installed, or `None` when all are.
+ pub fn missing_fonts_message(fonts: &[String]) -> Option<String> {
+     let names = match fonts {

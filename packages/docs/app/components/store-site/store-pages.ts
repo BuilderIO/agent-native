@@ -4,35 +4,68 @@ import {
   sitePathForLocale,
   type DocsLocale,
 } from "../docs-locale";
+import { reviewFor } from "./guides";
+import { creditText, fullCreditsMarkdown } from "./guides/markdown";
+import { pictureCredit } from "./guides/picture-credits";
+import { fullModCredits } from "./guides/works";
 import { alternativesForApp } from "./store-alternatives-data";
 import { appDescriptions, appHighlights } from "./store-app-descriptions";
 import {
-  type App,
   apps,
   appGroups,
   appsInGroup,
   isLinuxOnly,
+  isPaused,
+  isReleased,
   storeApps,
+  withdrawnMods,
 } from "./store-content";
 import { storeDownloadHash } from "./store-destination";
+import { stripHighlights } from "./store-highlights";
+import { notPlainlyOpenSource } from "./store-license";
 import { listingCopy, listingText } from "./store-listing-copy";
+import { modBenefits } from "./store-mod-benefits";
 import {
   hasPublicModPage,
   isModIndexable,
   modDetail,
 } from "./store-mod-details";
-import { modExample } from "./store-mod-examples";
+import { exerciseSample, modExample, stepsSample } from "./store-mod-examples";
+import {
+  type HostApp,
+  installCommand,
+  needsTerminal,
+  publicHost,
+  unlistedHosts,
+} from "./store-mod-hosts";
+import { listingModIntro } from "./store-mod-ideas";
+import { modsInOrder } from "./store-mod-order";
 import { modName, modSummary } from "./store-mods-copy";
-import { mods, modsForApp, type Mod } from "./store-mods-data";
+import {
+  isReleasedMod,
+  mods,
+  modsForApp,
+  modVideo,
+  type Mod,
+} from "./store-mods-data";
+import { labels } from "./store-photo-report-data";
+import { reviewLinkLabel } from "./store-review-data";
+import {
+  reviewSampleCopy,
+  reviewSampleMarkdown,
+  reviewSample,
+} from "./store-review-samples";
 import type { useStorePath } from "./store-site-flag";
+
+export const modsIntroId = "what-are-mods";
 
 export function modsHubPage(
   messages: Pick<typeof enUS, "guides" | "store"> = enUS,
 ) {
   return {
     path: "/apps/mods/",
-    title: messages.guides.mods + " · Agent-Native",
-    description: messages.store.modsDescription,
+    title: messages.store.modsWhat.title + " · Agent-Native",
+    description: messages.store.modsWhat.body,
   };
 }
 export const modsHub = modsHubPage();
@@ -47,20 +80,36 @@ export function storeModPath(mod: Mod) {
 }
 
 export function storeModPage(mod: Mod, copy = enUS.store) {
-  const app = storeApps.find((entry) => entry.id === mod.app);
+  const app = publicHost(mod.app);
   const detail = modDetail(mod, copy);
-  if (!app || !detail)
-    throw new Error("Missing Store mod detail for " + mod.id);
+  if (!app) throw new Error("Missing Store page for " + mod.id);
   const names: Partial<Record<Mod["id"], string>> = copy.modNames;
-  const name = names[mod.id] ?? modName(mod.id);
-  const task = "id" in detail ? detail.task : name;
+  const name = stripHighlights(names[mod.id] ?? modName(mod.id));
+  const task = stripHighlights(detail && "id" in detail ? detail.task : name);
   const subject = task === name ? name : name + ": " + task;
   const title = subject.includes(app.name)
     ? subject
     : subject + " · " + app.name;
   const summaries: Partial<Record<Mod["id"], string>> = copy.modSummaries;
-  const description = summaries[mod.id] ?? modSummary(mod.id);
+  const description = stripHighlights(summaries[mod.id] ?? modSummary(mod.id));
   return { path: storeModPath(mod), title, description, name, app, detail };
+}
+
+// English app reviews take precedence over the main comparison. Keep other
+// comparisons in the related section, without repeating the primary link.
+export function listingGuides(appId: string, locale: string) {
+  const guides = alternativesForApp(appId, locale);
+  const review = locale === "en-US" ? reviewFor(appId) : undefined;
+  const alternative = listingCopy(appId)?.alternative;
+  const comparisonGuide = guides.find((guide) => guide.name === alternative);
+  return {
+    review,
+    comparisonGuide,
+    readingPath: review?.path ?? comparisonGuide?.path,
+    relatedGuides: review
+      ? guides
+      : guides.filter((guide) => guide !== comparisonGuide),
+  };
 }
 
 function comparisonLink(
@@ -79,33 +128,70 @@ function comparisonLink(
 
 function modMarkdown(
   mod: Mod,
-  { app, detail, name }: ReturnType<typeof storeModPage>,
-  messages: Pick<typeof enUS, "store" | "alternatives">,
+  { app, name }: ReturnType<typeof storeModPage>,
+  detail: NonNullable<ReturnType<typeof modDetail>>,
+  messages: Pick<typeof enUS, "store" | "alternatives" | "templateLanding">,
   locale: DocsLocale,
 ) {
+  const benefits = modBenefits(mod.id, locale);
   const example = modExample(mod.id, locale);
+  const sample = stepsSample(mod.id);
+  const exercise = example && exerciseSample(example);
   const path = (href: string) => sitePathForLocale(href, locale);
+  const command = installCommand(mod);
+  const intro = ("id" in detail && detail.intro) || example?.intro;
+  const host = storeApps.some((entry) => entry.id === app.id)
+    ? `[${app.name}](${path(storeAppPage(app).path)})`
+    : app.name;
   const sister = "id" in detail ? detail.sister : undefined;
   const sibling = sister && storeApps.find((entry) => entry.id === sister.app);
   const summaries: Partial<Record<Mod["id"], string>> =
     messages.store.modSummaries;
+  // A clip that plays alone takes the place of the older pictures here too.
+  const clip = modVideo(mod);
+  const still = clip?.alone;
+  const credited = (picture: string) => {
+    const src = picture.split("?")[0] ?? "";
+    return (
+      creditText(src, messages) +
+      (pictureCredit(src)?.credits.some(({ license }) => license)
+        ? " · " +
+          fullCreditsMarkdown(
+            messages.templateLanding.assets.imageCredits,
+            fullModCredits,
+          )
+        : "")
+    );
+  };
   const alt =
     "id" in detail ? detail.alt : messages.store.modImages[detail.key].after;
   return [
     "# " + name,
     "",
-    messages.store.modDetail.host.replace(
-      "{{app}}",
-      `[${app.name}](${path(storeAppPage(app).path)})`,
-    ),
+    messages.store.modDetail.host.replace("{{app}}", host),
+    ...(withdrawnMods.has(mod.id)
+      ? ["", messages.store.modDetail.unavailable.replace("{{name}}", name)]
+      : []),
+    ...(isPaused(mod.app) ? ["", messages.store.getPaused] : []),
     "",
-    "## " +
-      ("id" in detail
-        ? detail.task
-        : (summaries[mod.id] ?? modSummary(mod.id))),
-    ...(example ? ["", example.intro] : []),
-    "",
-    detail.workflow,
+    ...(benefits
+      ? [
+          benefits.intro,
+          "",
+          ...benefits.points.map((point) => "- " + point),
+          "",
+          benefits.howTo,
+        ]
+      : [
+          "## " +
+            ("id" in detail
+              ? detail.task
+              : (summaries[mod.id] ?? modSummary(mod.id))),
+          ...(intro ? ["", intro] : []),
+          "",
+          detail.workflow,
+        ]),
+    ...(sample ? ["", "~~~" + (example?.language ?? ""), sample, "~~~"] : []),
     ...(mod.app === "univer" ? ["", messages.store.univerLimit] : []),
     "",
     ...(example
@@ -114,8 +200,8 @@ function modMarkdown(
           "",
           example.example,
           "",
-          ...(example.sample
-            ? ["~~~" + (example.language ?? "tsv"), example.sample, "~~~", ""]
+          ...(exercise
+            ? ["~~~" + (example.language ?? "tsv"), exercise, "~~~", ""]
             : []),
         ]
       : []),
@@ -127,21 +213,41 @@ function modMarkdown(
           "",
         ]
       : []),
-    `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
-    "",
-    ...("id" in detail && detail.before
-      ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
-      : []),
-    ...(!("id" in detail)
+    ...(isReleasedMod(mod) && !needsTerminal(mod)
       ? [
-          `![${messages.store.modImages[detail.key].before}](${detail.before})`,
+          `[${messages.store.modDetail.get}](${path("/download/") + storeDownloadHash({ type: "mod", id: mod.id })})`,
           "",
         ]
       : []),
-    `![${alt}](${detail.screenshot})`,
-    ...("id" in detail && detail.secondary
-      ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
+    ...(command
+      ? [
+          "~~~sh\n" +
+            command +
+            "\n~~~" +
+            ("id" in detail && detail.requires ? "\n\n" + detail.requires : ""),
+          "",
+        ]
       : []),
+    ...(still
+      ? [
+          `![${locale === "en-US" ? still.alt : name}](${still.poster})` +
+            credited(clip.src),
+        ]
+      : [
+          ...("id" in detail && detail.before
+            ? [`![${detail.before.alt}](${detail.before.screenshot})`, ""]
+            : []),
+          ...(!("id" in detail)
+            ? [
+                `![${messages.store.modImages[detail.key].before}](${detail.before})`,
+                "",
+              ]
+            : []),
+          `![${alt}](${detail.screenshot})` + credited(detail.screenshot),
+          ...("id" in detail && detail.secondary
+            ? ["", `![${detail.secondary.alt}](${detail.secondary.screenshot})`]
+            : []),
+        ]),
     ...("id" in detail && detail.discussion
       ? ["", `[${detail.discussion.label}](${detail.discussion.url})`]
       : []),
@@ -152,51 +258,50 @@ function modMarkdown(
         ]
       : []),
     "",
-    `[${app.name}](${path(storeAppPage(app).path)}) · [${messages.store.seeAllMods}](${path(modsHub.path)})`,
+    `${host} · [${messages.store.seeAllMods}](${path(modsHub.path)})`,
     "",
   ].join("\n");
 }
 
 export function modHref(path: ReturnType<typeof useStorePath>, mod: Mod) {
-  return publicMod(mod.id)
-    ? path(storeModPath(mod))
-    : path("/apps", "?tab=mods&mod=" + mod.id);
+  return path(publicMod(mod.id) ? storeModPath(mod) : modsHub.path);
 }
 
-// Keep the Store selection for mods without a standalone page.
+/** Where an old address for a mod or the Mods list lives now. */
 export function storeSharePath(url: URL) {
   const params = url.searchParams;
-  if (params.get("tab") !== "mods") return;
-  if (params.has("mod")) {
-    const selected = publicMod(params.get("mod"));
-    if (selected)
-      return sitePathForLocale(
-        storeModPath(selected),
-        routeLocaleFromPathname(url.pathname),
-      );
-    return;
-  }
-  const hub = sitePathForLocale(
-    modsHub.path,
-    routeLocaleFromPathname(url.pathname),
-  );
+  const locale = routeLocaleFromPathname(url.pathname);
+  const onHub = /\/apps\/mods\/?$/.test(url.pathname);
+  if (!onHub && params.get("tab") !== "mods") return;
+  const selected = publicMod(params.get("mod"));
+  if (selected) return sitePathForLocale(storeModPath(selected), locale);
+  // The hub ignores an unknown mod. Netlify can copy the query onto a redirect,
+  // so sending the hub to itself would never end.
+  if (onHub) return;
+  const hub = sitePathForLocale(modsHub.path, locale);
   const filters = new URLSearchParams();
-  for (const key of ["app", "q"]) {
+  for (const key of ["app", "q", "category"]) {
     const value = params.get(key);
     if (value !== null) filters.set(key, value);
   }
   return filters.size ? hub + "?" + filters : hub;
 }
 
-export function storeAppPage(app: App, copy = enUS.store) {
+export function storeAppPage(
+  app: Pick<HostApp, "id" | "name">,
+  copy = enUS.store,
+) {
+  const listed = storeApps.some((entry) => entry.id === app.id);
   const { comparison, description } = listingText(app.id, copy);
   return {
     path: sitePathForLocale("/apps/store/" + app.id),
-    title: app.name.startsWith("Agent-Native ")
-      ? app.name
-      : [app.name, comparison, "Agent-Native"].filter(Boolean).join(" · "),
-    description,
-    listed: storeApps.some((entry) => entry.id === app.id),
+    title: stripHighlights(
+      app.name.startsWith("Agent-Native ")
+        ? app.name
+        : [app.name, comparison, "Agent-Native"].filter(Boolean).join(" · "),
+    ),
+    description: listed ? stripHighlights(description) : app.name,
+    listed,
   };
 }
 
@@ -215,7 +320,14 @@ export function appsMarkdown() {
         const page = storeAppPage(app);
         return [
           `- [${app.name}](${page.path}) · ${page.description}`,
-          ...alternativesForApp(app.id).map((guide) => comparisonLink(guide)),
+          ...alternativesForApp(app.id, "en-US").map((guide) =>
+            comparisonLink(
+              guide,
+              notPlainlyOpenSource.has(app.id)
+                ? enUS.alternatives.linkTitle
+                : undefined,
+            ),
+          ),
         ].join(" · ");
       }),
       "",
@@ -225,17 +337,18 @@ export function appsMarkdown() {
 
 export function buildModPages(
   locale: DocsLocale,
-  messages: Pick<typeof enUS, "store" | "alternatives">,
+  messages: Pick<typeof enUS, "store" | "alternatives" | "templateLanding">,
 ) {
   return mods
     .filter((mod) => publicMod(mod.id) && isModIndexable(mod))
-    .map((mod) => {
+    .flatMap((mod) => {
       const page = storeModPage(mod, messages.store);
+      if (!page.detail) return [];
       return {
         path: sitePathForLocale(page.path, locale),
         title: page.title,
         description: page.description,
-        markdown: modMarkdown(mod, page, messages, locale),
+        markdown: modMarkdown(mod, page, page.detail, messages, locale),
       };
     });
 }
@@ -248,12 +361,25 @@ export function buildStorePages(storeFlag: string | undefined) {
     const label = isModIndexable(mod)
       ? `[${name}](${storeModPath(mod)})`
       : name;
-    return "- " + label + " · " + modSummary(mod.id);
+    return (
+      "- " +
+      label +
+      " · " +
+      modSummary(mod.id) +
+      (withdrawnMods.has(mod.id)
+        ? " · " + enUS.store.modDetail.unavailable.replace("{{name}}", name)
+        : "")
+    );
   }
   const pages = storeApps.map((app) => {
     const related = modsForApp(app.id);
     const listing = listingCopy(app.id);
+    const { review, readingPath, relatedGuides } = listingGuides(
+      app.id,
+      "en-US",
+    );
     const { path, title, description } = storeAppPage(app);
+    const sample = review && reviewSample(review);
     return {
       path,
       title,
@@ -270,14 +396,47 @@ export function buildStorePages(storeFlag: string | undefined) {
           (feature) => "- " + feature,
         ),
         "",
-        ...(related.length
-          ? ["## " + enUS.guides.mods, "", ...related.map(modBullet), ""]
+        ...(readingPath
+          ? [
+              "[" +
+                (review
+                  ? sample
+                    ? reviewSampleCopy.more(sample.apps[0])
+                    : reviewLinkLabel(app.name)
+                  : enUS.store.fullComparison) +
+                "](" +
+                readingPath +
+                ")",
+              "",
+            ]
           : []),
-        ...alternativesForApp(app.id).map(
-          (guide) => "- " + comparisonLink(guide),
+        ...(sample ? reviewSampleMarkdown(sample, labels, review.path) : []),
+        ...(related.length
+          ? [
+              "## " + enUS.guides.mods,
+              "",
+              listingModIntro(app.id, app.name, enUS.store.getPaused),
+              "",
+              ...modsInOrder(related).map(modBullet),
+              "",
+            ]
+          : []),
+        ...relatedGuides.map(
+          (guide) =>
+            "- " +
+            comparisonLink(
+              guide,
+              notPlainlyOpenSource.has(app.id)
+                ? enUS.alternatives.linkTitle
+                : undefined,
+            ),
         ),
         ...(app.source ? [`- [${enUS.store.source}](${app.source})`] : []),
-        `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
+        ...(isReleased(app.id)
+          ? [
+              `- [${isLinuxOnly(app.id) ? enUS.downloadPage.platforms.linux.primary : enUS.store.download}](/download/${storeDownloadHash({ type: "app", id: app.id })})`,
+            ]
+          : []),
         `- [${enUS.store.all}](/apps/)`,
         "",
       ].join("\n"),
@@ -289,15 +448,23 @@ export function buildStorePages(storeFlag: string | undefined) {
     {
       ...modsHub,
       markdown: [
-        "# " + enUS.guides.mods,
+        "# " + enUS.store.modsWhat.title,
         "",
         modsHub.description,
         "",
-        ...apps.flatMap((app) => {
+        enUS.store.modsWhat.developers +
+          " [" +
+          enUS.store.modsWhat.guide +
+          "](/docs/mods/)",
+        "",
+        ...[...apps, ...unlistedHosts].flatMap((app) => {
           const list = modsForApp(app.id);
           if (!list.length) return [];
           return [
-            "## [" + app.name + "](" + storeAppPage(app).path + ")",
+            "## " +
+              (unlistedHosts.some((host) => host.id === app.id)
+                ? app.name
+                : "[" + app.name + "](" + storeAppPage(app).path + ")"),
             "",
             ...list.map(modBullet),
             "",

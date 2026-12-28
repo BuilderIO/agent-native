@@ -280,7 +280,7 @@ await setClientAppState(
 
 <Callout id="doc-block-acjigx" tone="info">
 
-**保持 `navigation` 和 `selection` 小。**商店 ID 加上短標籤，而不是整個紀錄。 `view-screen` 根據需要取得事實來源，因此陳舊或龐大的狀態永遠不會到達代理。
+**保持 `navigation` 和 `selection` 小。** 商店 ID 加上短標籤，而不是整個紀錄。 `view-screen` 根據需要取得事實來源，因此陳舊或龐大的狀態永遠不會到達代理。
 
 </Callout>
 
@@ -377,8 +377,8 @@ export const navigate = createNavigateAction();
 
 `useNavigationState` 是 **您的應用程式的鉤子，而不是框架匯入。** 每個範本都在 `app/hooks/use-navigation-state.ts` 上發布一個，並從應用程式 shell (`root.tsx`) 呼叫它一次。這是連線兩個方向導覽的單一位置：
 
-- **出站（UI→代理）：**每當路由改變時寫入`navigation`金鑰，因此代理始終知道目前檢視。
-- **入站（代理 → UI）：**輪詢 `navigate` 指令、執行導覽並刪除指令。
+- **出站（UI→代理）**：每當路由改變時寫入`navigation`金鑰，因此代理始終知道目前檢視。
+- **入站（代理 → UI）**：輪詢 `navigate` 指令、執行導覽並刪除指令。
 
 它很短，因為它是真實框架原語 `useAgentRouteState`（從 `@agent-native/core/client` 匯出）的薄包裝。您提供兩個特定於應用程式的功能，框架將完成其餘的工作：
 

@@ -4,6 +4,14 @@ import * as NodeCrypto from "node:crypto";
 import * as NodeFSP from "node:fs/promises";
 import * as NodePath from "node:path";
 
+import {
+  changesBetween,
+  doesOnly,
+  madeFrom,
+  separateLines,
+  unclearPlace,
+  type FileChange,
+} from "./place.ts";
 import { sourceModKey, type SourceModPackage } from "./SourceModPackage.ts";
 import { patchMismatch, type ReviewedChange } from "./transaction.ts";
 // Never substitute model output for a catalog payload in the trust check. A receipt
@@ -12,11 +20,17 @@ export interface AdaptedMod {
   id: string;
   patch: string;
   draftPatch?: string;
+  /** Reversing only the agent contribution leaves the person's earlier edits. */
+  draftRemoval?: FileChange[];
   /** A grouped Undo reverses the whole install without touching existing draft edits. */
   combinedDraftPatch?: string;
   standalone?: string;
+  /** The original contribution, before Keep adjusted the surrounding lines. */
+  installedPatch?: string;
   version?: string;
   members?: AdaptedMod[];
+  /** What taking it out changes, when it isn't in the source the way it was published. */
+  removal?: FileChange[];
 }
 export async function readAdapted(dir?: string): Promise<AdaptedMod[]> {
   if (!dir) return [];
@@ -60,6 +74,7 @@ export async function carryAdapted(
         if (without)
           kept.push({
             ...mod,
+            installedPatch: mod.installedPatch ?? mod.patch,
             patch: await repo.patch(without, tree),
             standalone: mod.standalone ?? mod.patch,
           });
@@ -184,6 +199,28 @@ export async function mergeIndependent(
     return merged;
 }
 
+// Mods over each other only come out from the top, so go round until none is left.
+async function withoutMods(
+  repo: Index,
+  tree: string,
+  mods: readonly AdaptedMod[],
+) {
+  let left = [...mods];
+  while (left.length) {
+    const stuck: AdaptedMod[] = [];
+    for (const mod of left.toReversed()) {
+      let next: string | undefined;
+      for (const patch of new Set([mod.patch, mod.standalone ?? mod.patch]))
+        next ??= await applyTo(repo, tree, patch, true).catch(patchMismatch);
+      if (next) tree = next;
+      else stuck.unshift(mod);
+    }
+    if (stuck.length === left.length) return;
+    left = stuck;
+  }
+  return tree;
+}
+
 async function onBase(
   repo: Index,
   base: string,
@@ -193,6 +230,56 @@ async function onBase(
   const direct = await applyTo(repo, current, patch).catch(patchMismatch);
   if (direct) return direct;
   return mergeChange(repo, base, current, await applyTo(repo, base, patch));
+}
+
+// After a collision the earlier receipt describes how to take that mod out of
+// the combination. Replay receipts that apply directly first (handling reordered
+// or legacy receipt order), falling back to standalone patches on base.
+// Only a byte-identical tree proves there are no other edits.
+async function replayReceipts(
+  repo: Index,
+  base: string,
+  mods: readonly AdaptedMod[],
+) {
+  if (mods.some((mod) => mod.draftPatch)) return;
+  let tree = base;
+  let left = [...mods];
+  while (left.length) {
+    let progressed = false;
+    const stuck: AdaptedMod[] = [];
+    for (const mod of left) {
+      const next = await applyTo(
+        repo,
+        tree,
+        mod.installedPatch ?? mod.patch,
+      ).catch(patchMismatch);
+      if (next) {
+        tree = next;
+        progressed = true;
+      } else {
+        stuck.push(mod);
+      }
+    }
+    if (progressed) {
+      left = stuck;
+      continue;
+    }
+    let advanced: AdaptedMod | undefined;
+    for (const mod of stuck) {
+      if (!mod.standalone) continue;
+      const next = await onBase(repo, base, tree, mod.standalone).catch(
+        patchMismatch,
+      );
+      if (next) {
+        tree = next;
+        advanced = mod;
+        break;
+      }
+    }
+    if (!advanced) return;
+    left = stuck.filter((mod) => mod !== advanced);
+  }
+  return tree;
 }
 
 // Each receipt describes the difference between this edition with and without
@@ -217,6 +304,8 @@ export function createModComposer<App extends string>({
     modId: string;
     message: string;
     cause: unknown;
+    /** The place isn't certain. An agent must not retry this on its own. */
+    unclearPlace?: boolean;
   }) => Error;
   extractPatchFiles: (app: App, patch: string) => readonly string[] | undefined;
 }) {
@@ -241,10 +330,112 @@ export function createModComposer<App extends string>({
       const updating = change.operation === "update";
       const source = item.replacement?.patch ?? item.patch;
       try {
-        const without =
-          removing || updating
-            ? await applyTo(repo, before, old?.patch ?? item.patch, true)
-            : before;
+        const uncertain = () =>
+          conflict({
+            modId: id,
+            message: unclearPlace(name, removing ? "remove" : "update"),
+            cause: undefined,
+            unclearPlace: true,
+          });
+        const publishedOf = (mod: AdaptedMod) => mod.standalone ?? mod.patch;
+        // The original with these mods, added the way an install adds them.
+        const published = async (list: string[]) => {
+          let tree: string | undefined = base;
+          for (const patch of list)
+            tree &&= await onBase(repo, base, tree, patch).catch(patchMismatch);
+          return tree;
+        };
+        // The build patch may include an earlier draft. Never subtract that
+        // entire patch when constructing the replacement edition.
+        const contribution = updating && old?.draftPatch;
+        if (contribution && !old.draftRemoval && !addition) throw uncertain();
+        const grouped =
+          old &&
+          mods.length > 1 &&
+          mods.some((mod) => mod.standalone) &&
+          !mods.some((mod) => mod.draftPatch);
+        const replayed =
+          (removing || updating) && grouped
+            ? await replayReceipts(repo, base, mods).catch(patchMismatch)
+            : undefined;
+        let combined = replayed === before;
+        const remove = async () => {
+          // The inverse of an earlier contribution can strand part of a later
+          // one. Start from the remaining mods and carry the personal delta over.
+          if (removing && grouped) {
+            if (!replayed) throw uncertain();
+            const rest = mods.filter((mod) => mod !== old);
+            const remaining = await replayReceipts(repo, base, rest).catch(
+              patchMismatch,
+            );
+            if (!remaining || remaining === replayed) throw uncertain();
+            // Shared deletions can leave a sibling's partial receipt able to apply
+            // onto stock without its shared deletion. When the remaining mods have
+            // a published combination, replay must match it.
+            const expected = await published(rest.map(publishedOf));
+            if (expected && remaining !== expected) throw uncertain();
+            if (combined) return remaining;
+            const kept = await mergeIndependent(
+              repo,
+              replayed,
+              before,
+              remaining,
+            );
+            if (
+              !kept ||
+              !(await doesOnly(
+                repo,
+                before,
+                kept,
+                await changesBetween(repo, replayed, remaining),
+                replayed,
+              ))
+            )
+              throw uncertain();
+            combined = true;
+            return kept;
+          }
+          const patch = contribution || (old?.patch ?? item.patch);
+          const direct = await applyTo(repo, before, patch, true).catch(
+            patchMismatch,
+          );
+          if (direct) return direct;
+          if (
+            removing &&
+            !old?.draftPatch &&
+            !old?.standalone &&
+            mods.length <= 1
+          ) {
+            const installed = await applyTo(repo, base, item.patch).catch(
+              patchMismatch,
+            );
+            if (installed) {
+              const separated = await separateLines(
+                repo,
+                installed,
+                before,
+                base,
+              );
+              if (separated) {
+                combined = true;
+                return separated;
+              }
+              const result = await mergeIndependent(
+                repo,
+                installed,
+                before,
+                base,
+              );
+              if (result) return result;
+            }
+          }
+          throw conflict({
+            modId: id,
+            message: `${name} conflicts with existing changes.`,
+            cause: undefined,
+          });
+        };
+        const without = removing || updating ? await remove() : before;
         const after = removing
           ? without
           : addition
@@ -254,6 +445,93 @@ export function createModComposer<App extends string>({
         if (!delta) throw reviewedBlock("no-change");
         if (updating && /^deleted file mode /m.test(delta))
           throw reviewedBlock("deletion-prevented");
+        if (removing || updating) {
+          const only = async (
+            from: string,
+            to: string,
+            present: string[],
+            target: string[],
+            receipt?: AdaptedMod["removal"],
+          ) => {
+            const [one, two] = [
+              await published(present),
+              await published(target),
+            ];
+            // An agent combined these mods, so there is no published form of them all.
+            if (!one || !two)
+              return doesOnly(repo, from, to, receipt ?? [], clean);
+            // Shared deletions can reverse cleanly but restore a line another mod
+            // still deletes. Check the remaining mods before trusting a receipt.
+            if (await doesOnly(repo, from, to, [], [[from, one]]))
+              return doesOnly(repo, from, to, [], [[to, two]]);
+            const changes = await changesBetween(repo, one, two);
+            return (
+              (await doesOnly(repo, from, to, changes)) ||
+              (!!receipt && (await doesOnly(repo, from, to, receipt)))
+            );
+          };
+          // When the original is left without the mods, only they changed a file.
+          const stripped = await withoutMods(
+            repo,
+            before,
+            old ? mods : [...mods, { id, patch: item.patch }],
+          );
+          const clean: [string, string][] = stripped ? [[stripped, base]] : [];
+          const certain = async () => {
+            // An agent's update was made for exactly this source, or its place isn't certain.
+            if (addition && !(await madeFrom(repo, before, addition.patch)))
+              return false;
+            if (contribution) {
+              // An older receipt needs a replacement approved against this exact draft.
+              if (!old.draftRemoval) return !!addition;
+              if (!(await doesOnly(repo, before, without, old.draftRemoval)))
+                return false;
+              if (addition) return true; // Approved against this exact draft.
+              const replacement = await applyTo(repo, base, source);
+              return doesOnly(
+                repo,
+                without,
+                after,
+                await changesBetween(repo, base, replacement),
+              );
+            }
+            const others = mods.filter((mod) => mod !== old).map(publishedOf);
+            const all = old ? mods.map(publishedOf) : [...others, item.patch];
+            const whole = updating && !addition;
+            if (whole && (await only(before, after, all, [...others, source])))
+              return true;
+            // Older receipts lack removal context. Compare the full-index diff
+            // including the original and resulting blob IDs for every touched
+            // file. Desktop still checks any live draft reversal separately.
+            if (
+              removing &&
+              (old?.draftPatch || old?.standalone) &&
+              !old.removal &&
+              old.patch === (await repo.patch(without, before))
+            )
+              return true;
+            const out = await only(before, without, all, others, old?.removal);
+            if (!out || !whole) return out;
+            return only(without, after, others, [...others, source]);
+          };
+          if (!combined && !(await certain())) {
+            if (
+              !removing ||
+              old?.draftPatch ||
+              old?.standalone ||
+              mods.length > 1
+            )
+              throw uncertain();
+            const installed = await applyTo(repo, base, item.patch).catch(
+              patchMismatch,
+            );
+            if (
+              !installed ||
+              (await separateLines(repo, installed, before, base)) !== without
+            )
+              throw uncertain();
+          }
+        }
         for (const [index, mod] of mods.entries()) {
           if (
             mod === old ||
@@ -281,6 +559,7 @@ export function createModComposer<App extends string>({
               modId: id,
               message: "These changes cannot be separated safely.",
               cause: undefined,
+              ...((removing || updating) && { unclearPlace: true }),
             });
           mods[index] = {
             ...mod,
@@ -292,15 +571,36 @@ export function createModComposer<App extends string>({
         if (!removing) {
           const patch =
             without === before ? delta : await repo.patch(without, after);
-          if (addition?.members) mods.push(...addition.members);
+          if (addition?.members)
+            for (const mod of addition.members) {
+              const absent = await applyTo(repo, after, mod.patch, true);
+              const removal = await changesBetween(repo, after, absent);
+              mods.push({
+                ...mod,
+                removal,
+                ...(mod.draftPatch ? { draftRemoval: removal } : {}),
+              });
+            }
           else
             mods.push({
               id,
               patch,
               ...(addition?.draftPatch
-                ? { draftPatch: addition.draftPatch }
+                ? {
+                    draftPatch: addition.draftPatch,
+                    draftRemoval: await changesBetween(
+                      repo,
+                      after,
+                      await applyTo(repo, after, addition.draftPatch, true),
+                    ),
+                  }
                 : {}),
-              ...(patch !== source ? { standalone: source } : {}),
+              ...(patch !== source
+                ? {
+                    standalone: source,
+                    removal: await changesBetween(repo, after, without),
+                  }
+                : {}),
               version: NodeCrypto.hash("sha256", source),
             });
         }
@@ -324,6 +624,7 @@ export function createModComposer<App extends string>({
       mods,
       change: {
         ...change,
+        exact: true,
         operation:
           change.operation === "update"
             ? ("install" as const)

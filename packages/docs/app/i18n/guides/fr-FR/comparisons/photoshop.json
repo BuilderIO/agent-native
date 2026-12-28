@@ -1,0 +1,764 @@
+{
+  "units": {
+    "alt:photoshop:lead": {
+      "h": "0a3645beb1e9",
+      "t": "Votre client veut modifier un seul mot sur une affiche. **Le texte, les effets et les calques resteront-ils modifiables** quand vous renverrez le PSD dans Photoshop ?"
+    },
+    "alt:photoshop:overview": {
+      "h": "18b1729dff6a",
+      "t": "Photoshop garde l’avantage pour les plug-ins, les actions et les détourages précis de cheveux. Avant de changer d’outil, essayez de remplacer un logo ou de modifier un titre dans un PSD que vous avez renvoyé."
+    },
+    "alt:photoshop:heroNote": {
+      "h": "43ed2e771b1c",
+      "t": "Les exemples d’affiche, de pinceau, de détourage et de masque utilisent PhotoCraft pour Mac. La version disponible ici s’exécute dans un navigateur."
+    },
+    "alt:photoshop:orig.intro": {
+      "h": "e8f4bdf7e411",
+      "t": "Il vaut la peine de garder Photoshop si **vos clients attendent des fichiers avec calques et des objets dynamiques qu’ils peuvent encore modifier**."
+    },
+    "alt:photoshop:orig.rev.intro": {
+      "h": "bf6e44c734db",
+      "t": "Si un client vous envoie un design avec des calques et veut le récupérer prêt à modifier, **Photoshop laisse le plus de possibilités**. La question est de savoir si vous en utilisez assez pour continuer à payer chaque mois."
+    },
+    "alt:photoshop:orig.rev.good[0]": {
+      "h": "87490c9bb42e",
+      "t": "**Photoshop a pris l’avantage pour les détourages et les retouches difficiles.** En un clic, les plumes fines du hibou ont été préservées, et le Remplissage d’après le contenu a remplacé un bus par un désert plutôt convaincant."
+    },
+    "alt:photoshop:orig.rev.good[1]": {
+      "h": "dff7aa05b745",
+      "t": "**Vos PSD conservent tous les éléments modifiables.** Le texte, les calques de réglage et les objets dynamiques (des illustrations que vous pouvez remplacer à un seul endroit) le restent aussi. Vous pouvez donc changer un logo sur une série de maquettes en une seule fois."
+    },
+    "alt:photoshop:orig.rev.good[2]": {
+      "h": "975d920935f8",
+      "t": "**Il prend en charge vos plug-ins et vos actions.** Les panneaux de Photoshop ne se chargent pas dans PhotoCraft, et une action peut s’arrêter à une étape qu’il ne prend pas en charge."
+    },
+    "alt:photoshop:orig.rev.good[3]": {
+      "h": "85caa0312201",
+      "t": "**Un petit pinceau suit un trait rapide.** Les boucles serrées sont sorties lisses dans Photoshop et anguleuses dans PhotoCraft pour Mac."
+    },
+    "alt:photoshop:orig.rev.bad[0]": {
+      "h": "3464952d9f89",
+      "t": "**Un forfait annuel aux États-Unis coûte 22.99 $ par mois pour Photoshop seul ou 19.99 $ avec Lightroom.** Si vous résiliez tôt, des frais peuvent quand même vous être facturés."
+    },
+    "alt:photoshop:orig.rev.bad[1]": {
+      "h": "288f1f17e3d5",
+      "t": "**Un plantage peut vous faire perdre du travail.** Photoshop essaie de récupérer votre fichier, mais vous pouvez perdre les modifications apportées depuis la dernière copie de récupération."
+    },
+    "alt:photoshop:orig.rev.bad[2]": {
+      "h": "e056d517cf82",
+      "t": "**Une modification simple peut nécessiter beaucoup de menus.** Si vous ajoutez surtout des légendes et ajustez les couleurs, Compositor laisse plus de place à votre image."
+    },
+    "alt:photoshop:orig.rev.q[0].text": {
+      "h": "443a3fdd20df",
+      "t": "J’en ai vraiment assez de débourser $90/month pour Photoshop, Illustrator et Acrobat..."
+    },
+    "alt:photoshop:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:photoshop:orig.rev.link": {
+      "h": "31dbf74a4463",
+      "t": "Visiter Adobe Photoshop"
+    },
+    "alt:photoshop:orig.rev.qa[0].q": {
+      "h": "d573db15624a",
+      "t": "Y a-t-il des frais pour résilier Photoshop avant la fin ?"
+    },
+    "alt:photoshop:orig.rev.qa[0].a": {
+      "h": "19f1596c839d",
+      "t": "Pour un abonnement annuel US payé par mensualités, Adobe indique qu'une résiliation après 14 jours peut coûter la moitié du solde restant. Avec trois mois restants à $22.99, cela fait environ $34.\n\nLes conditions varient en Californie et hors des États-Unis."
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[0]": {
+      "h": "ad19cc3e52b1",
+      "t": "FAQ d’Adobe Acrobat sur les frais de résiliation"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[1]": {
+      "h": "e994f11fa3eb",
+      "t": "Conditions d’abonnement d’Adobe"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[2]": {
+      "h": "69c4aa8868ec",
+      "t": "Formules et prix de Photoshop"
+    },
+    "alt:photoshop:orig.rev.qa[1].q": {
+      "h": "03920927574b",
+      "t": "Peut-on encore acheter Photoshop en un seul paiement ?"
+    },
+    "alt:photoshop:orig.rev.qa[1].a": {
+      "h": "2510b167673e",
+      "t": "Photoshop nécessite un abonnement. Photoshop Elements, plus simple, s’achète en un seul paiement, mais l’éditeur cesse de s’ouvrir à l’expiration de la licence de trois ans."
+    },
+    "alt:photoshop:orig.rev.qa[1].sources[0]": {
+      "h": "1c61dbee8aaa",
+      "t": "Questions d’Adobe sur Photoshop Elements"
+    },
+    "alt:photoshop:orig.rev.qa[2].q": {
+      "h": "70b0ccf75d0f",
+      "t": "Peut-on désactiver les fonctionnalités d’IA dans Photoshop ?"
+    },
+    "alt:photoshop:orig.rev.qa[2].a": {
+      "h": "27d3b85262a6",
+      "t": "À partir de la version 28.1, décochez Enable Generative AI features sous Generative AI dans Settings sur Mac ou Preferences sur Windows. Les outils d’Adobe, comme Generative Fill, restent visibles mais sont désactivés, et les plug-ins d’IA installés continuent de fonctionner."
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[0]": {
+      "h": "2138844a4a51",
+      "t": "Instructions d’Adobe"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[1]": {
+      "h": "c9203324ae2c",
+      "t": "Ce qu’Adobe désactive"
+    },
+    "alt:photoshop:orig.rev.qa[3].q": {
+      "h": "71f440ecfc79",
+      "t": "Peut-on récupérer son travail après un plantage de Photoshop ?"
+    },
+    "alt:photoshop:orig.rev.qa[3].a": {
+      "h": "c34468e47832",
+      "t": "Photoshop enregistre normalement une copie de récupération toutes les dix minutes et essaie de l’ouvrir au redémarrage. Des modifications plus récentes peuvent donc disparaître. Pour réduire cet intervalle, réglez-le sur cinq minutes sous File Handling dans Settings sur Mac ou Preferences sur Windows."
+    },
+    "alt:photoshop:orig.rev.qa[3].sources[0]": {
+      "h": "e587154e1d3d",
+      "t": "Conseils d’Adobe pour éviter de perdre son travail"
+    },
+    "alt:photoshop:app:photocraft.intro": {
+      "h": "3b4759adf4e5",
+      "t": "**PhotoCraft est celui qui se rapproche le plus de Photoshop** et fonctionne hors ligne sans compte, mais cette première version ne peut pas exécuter les plug-ins Photoshop. Les développeurs peuvent inspecter les fichiers et exporter les calques via MCP à l'aide de l'application en ligne de commande distincte de PhotoCraft."
+    },
+    "alt:photoshop:app:photocraft.rev.intro": {
+      "h": "07b029a11683",
+      "t": "**Les utilisateurs de Photoshop reconnaîtront les panneaux et les raccourcis.** PhotoCraft fonctionne hors ligne sur Mac, Windows et Linux, sans compte ni abonnement."
+    },
+    "alt:photoshop:app:photocraft.rev.good[0]": {
+      "h": "d1fd0585de0d",
+      "t": "**Un collègue peut poursuivre le travail dans Photoshop.** Le nouveau nom de ville sur l’affiche est resté modifiable dans le PSD et a conservé sa police, sa taille et son espacement."
+    },
+    "alt:photoshop:app:photocraft.rev.good[1]": {
+      "h": "ec282e19a838",
+      "t": "**Mélangez deux photos sans détourer l’une d’elles.** Le mode de fusion Screen laisse apparaître le phare et la côte à travers la photo de montagne, jusqu’à ce que vous reveniez à Normal."
+    },
+    "alt:photoshop:app:photocraft.rev.good[2]": {
+      "h": "7158940a9d58",
+      "t": "**Vous pouvez affiner un détour ultérieurement.** Le masque est resté modifiable après l’enregistrement et la réouverture du projet."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "564d5af29c83",
+      "t": "**Les utilisateurs signalent des plantages et des menus lents.** Une personne a attendu plusieurs secondes pour que les menus s'ouvrent."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
+      "h": "e6a11a6da05d",
+      "t": "**Les courbes rapides peuvent paraître anguleuses dans l’application Mac.** Un petit pinceau dur a laissé des angles dans les boucles serrées. Un trait rapide à la souris dans l’édition web paraissait lisse."
+    },
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
+      "h": "a2f1520a5e0c",
+      "t": "**Prévoyez de finir les bords fins à la main.** PhotoCraft a laissé une grande partie du fond autour des plumes de notre hibou, là où Photoshop a fait un détourage net."
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].text": {
+      "h": "0d2117d7eff4",
+      "t": "…J’ai téléchargé PhotoCraft… et je ne suis pas revenu en arrière."
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].text": {
+      "h": "eae2c4cc403a",
+      "t": "J’ai ouvert le programme, et il ressemble beaucoup à celui que je connais et que j’aime. Mais les bogues le rendent inutilisable."
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft est très instable et se ferme de manière inattendue pendant que je travaille. Cela arrive surtout lorsque je sélectionne deux calques et que je les fusionne."
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].text": {
+      "h": "1ccc861e6edf",
+      "t": "Le comportement des pinceaux les rend impossibles à utiliser. C’est essentiel dans mon flux de travail."
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:photocraft.rev.clip.alt": {
+      "h": "a4eb6e095a81",
+      "t": "Photo du Matterhorn superposée à la côte de Heceta Head dans PhotoCraft. En choisissant Screen dans le menu du mode de fusion, la côte et le phare apparaissent à travers l’image. Le calque repasse ensuite en mode Normal."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].q": {
+      "h": "1f1d973f2113",
+      "t": "Puis-je importer mes pinceaux Photoshop dans PhotoCraft ?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].a": {
+      "h": "5c76dab52ed7",
+      "t": "Vous pouvez charger un fichier ABR avec Import Brushes dans le panneau Brushes. Nous n’avons pas comparé les pinceaux importés à leurs originaux dans Photoshop."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
+      "h": "5d1da77c6790",
+      "t": "Notes de PhotoCraft sur les formats de fichiers"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[1]": {
+      "h": "8e3a53d371c7",
+      "t": "Sa liste de fonctionnalités"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].q": {
+      "h": "8d86dbc7897c",
+      "t": "PhotoCraft fonctionne-t-il avec une tablette graphique ?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].a": {
+      "h": "a84325712bf8",
+      "t": "Nous n'avons pas essayé de tablette, mais PhotoCraft annonce la prise en charge de la pression sur Mac, Windows et Linux. Sous Windows, l'inclinaison requiert une tablette compatible et l'activation de WinTab.\n\nUn utilisateur Windows a signalé des sauts brusques de pression, et un autre rapport décrit des boutons de tablette défaillants dans la version 0.24.6."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
+      "h": "73501bcb3d0f",
+      "t": "Prise en charge des tablettes par PhotoCraft"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[1]": {
+      "h": "a5c8e90d6fb1",
+      "t": "Le signalement sur la pression sous Windows"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[2]": {
+      "h": "751a7a3e5fd3",
+      "t": "Le signalement sur les boutons"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].q": {
+      "h": "4755ed95d737",
+      "t": "PhotoCraft propose-t-il un remplissage génératif ?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].a": {
+      "h": "577fc1d3d810",
+      "t": "PhotoCraft ne propose pas de Remplissage génératif intégré. La version bêta gratuite d’OpenFill indique pouvoir remplir une sélection à partir d’une instruction, avec une carte graphique récente ou un Mac avec puce Apple.\n\nSon option cloud payante envoie une copie de votre image au service. Nous ne l’avons pas essayée, et sa documentation ne couvre PhotoCraft que jusqu’à la version 0.23."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].sources[0]": {
+      "h": "bddc34516569",
+      "t": "OpenFill sur GitHub"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].q": {
+      "h": "64604fc016a5",
+      "t": "PhotoCraft fonctionne-t-il sur un ancien Mac ou sous Linux ?"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].a": {
+      "h": "cdd2203d2547",
+      "t": "PhotoCraft propose Flatpak et AppImage pour Linux et prend en charge les Mac avec puce Apple et les Mac Intel. Plusieurs personnes utilisant d’anciens Mac Intel modifiés pour exécuter macOS 15 n’ont pas pu lancer l’application Mac, y compris la version 0.24.6."
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
+      "h": "0d5e57808362",
+      "t": "Téléchargements de PhotoCraft"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[1]": {
+      "h": "fac47862c478",
+      "t": "Les témoignages concernant les anciens Mac"
+    },
+    "alt:photoshop:app:compositor.intro": {
+      "h": "a649f71f5243",
+      "t": "**Compositor offre plus de place à la zone de travail** sur les Mac avec puce Apple fonctionnant sous macOS 26 ou une version ultérieure. Sa connexion MCP facultative permet à un assistant IA de modifier le projet ouvert."
+    },
+    "alt:photoshop:app:compositor.rev.intro": {
+      "h": "3d6919f9744d",
+      "t": "Compositor est gratuit et entretenu par une seule personne."
+    },
+    "alt:photoshop:app:compositor.rev.good[0]": {
+      "h": "dc762a0ab207",
+      "t": "**Avec moins de panneaux, l’image a plus de place.** De nombreux raccourcis Photoshop fonctionnent aussi, et ⌘F permet de trouver des outils et des commandes par leur nom."
+    },
+    "alt:photoshop:app:compositor.rev.good[1]": {
+      "h": "54e7add5fa14",
+      "t": "**Compositor a laissé moins de fond autour des plumes du hibou que PhotoCraft.** Les bords nécessitaient encore un léger nettoyage."
+    },
+    "alt:photoshop:app:compositor.rev.good[2]": {
+      "h": "ab9ce86acfee",
+      "t": "**Les demandes sont bien prises en compte.** La fonction Trim et l’exportation PSD avec calques ont toutes deux été demandées sur GitHub et sont maintenant disponibles dans l’application."
+    },
+    "alt:photoshop:app:compositor.rev.bad[0]": {
+      "h": "895d4bb4c4cb",
+      "t": "**Les couleurs peuvent changer et des lettres peuvent disparaître.** Les ombres vertes sont devenues jaunes dans la photo Hubble, et un nom de ville a perdu sa dernière lettre à l’écran comme dans l’image exportée."
+    },
+    "alt:photoshop:app:compositor.rev.bad[1]": {
+      "h": "afaa7de36f15",
+      "t": "**Un export PSD peut vous obliger à retaper un titre.** Compositor peut supprimer des réglages et transformer des formes ou du texte en pixels."
+    },
+    "alt:photoshop:app:compositor.rev.bad[2]": {
+      "h": "7f47506fb417",
+      "t": "**Il ne s’ouvrira pas sur tous les Mac.** Il faut une puce Apple et macOS 26 ou version ultérieure. Des personnes sous macOS 15 ont été prises au dépourvu."
+    },
+    "alt:photoshop:app:compositor.rev.q[0].text": {
+      "h": "946d81c4af0e",
+      "t": "J’apprécie particulièrement l’expérience native sur Apple Silicon, le flux de travail non destructif, la retouche par calques et l’approche générale proche de Photoshop."
+    },
+    "alt:photoshop:app:compositor.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].text": {
+      "h": "9671133bbd36",
+      "t": "Il semble que le développeur ait spécifiquement décidé de ne pas prendre en charge Sequoia OS 15.x. Compositor ne fonctionne donc pas sur mon iMac M1 pour le moment, même s’il s’agit d’un binaire Universal."
+    },
+    "alt:photoshop:app:compositor.rev.q[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].text": {
+      "h": "b833b3b6eb19",
+      "t": "Je continue à l’essayer (car il démarre vite et son interface est épurée), mais je finis toujours par rencontrer des problèmes dans mes flux de travail."
+    },
+    "alt:photoshop:app:compositor.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub, 2026"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].q": {
+      "h": "8c1c6b9ec678",
+      "t": "Existe-t-il une version de Compositor pour Windows ?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].a": {
+      "h": "a1db15b5b9e5",
+      "t": "**Il n’existe que des versions non officielles pour Windows et Linux.** L’auteur de Compositor ne les a ni examinées ni prises en charge. PhotoCraft est donc plus facile à utiliser en dehors du Mac."
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].sources[0]": {
+      "h": "f3026040e2f6",
+      "t": "Compositor sur d’autres plateformes"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].q": {
+      "h": "51c1c3cf21e9",
+      "t": "Compositor ouvrira-t-il tous mes PSD ?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].a": {
+      "h": "834b3b982978",
+      "t": "Compositor 2.1.1 a refusé nos PSD 32 bits et aplati les objets dynamiques dans les deux petits exemples qui en contenaient. Lisez les avertissements d’importation avant de travailler sur une copie.\n\nLe code accepte les fichiers RGB ou CMJN en 8 bits et 16 bits, mais refuse les niveaux de gris. Le README n’indique toujours que la prise en charge du RGB 8 bits."
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
+      "h": "c847bd470969",
+      "t": "Ce que Compositor importe"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[1]": {
+      "h": "f24eb01fbce4",
+      "t": "Le code qui lit les PSD"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[2]": {
+      "h": "c4d992d36b72",
+      "t": "Nos tests de PSD"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].q": {
+      "h": "1a6359da26cd",
+      "t": "Compositor peut-il retoucher les photos RAW ?"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].a": {
+      "h": "99bb4fd439cf",
+      "t": "Compositor documente une étape de développement RAW et un filtre Camera Raw pour corriger la lumière, les couleurs, les détails et l’objectif. Nous ne l’avons pas essayé."
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
+      "h": "699856419c03",
+      "t": "Ouvrir des photos RAW"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[1]": {
+      "h": "f27e3c08f750",
+      "t": "Le filtre Camera Raw"
+    },
+    "alt:photoshop:app:gimp.intro": {
+      "h": "2842aeb3b1bf",
+      "t": "GIMP est un éditeur photo gratuit pour les personnes qui souhaitent **personnaliser des filtres ou automatiser un lot d'images**. Nos résultats couvrent GIMP 3.2.2 sous Linux uniquement."
+    },
+    "alt:photoshop:app:gimp.rev.intro": {
+      "h": "e0ad8b205087",
+      "t": "**Laissez-vous le temps d'apprendre GIMP** si vous êtes habitué à Photoshop."
+    },
+    "alt:photoshop:app:gimp.rev.good[0]": {
+      "h": "a6ffc6975edc",
+      "t": "**Aucun abonnement n’est nécessaire.** Ce projet communautaire est gratuit sous licence GPL et propose des versions pour Linux, Windows et Mac."
+    },
+    "alt:photoshop:app:gimp.rev.good[1]": {
+      "h": "bd4b11e0bd17",
+      "t": "**Enregistrez dans le format propre de GIMP pour continuer à modifier les masques et les filtres.** Après la réouverture du fichier, vous pouvez toujours peindre sur le masque ou masquer, réordonner et régler les filtres."
+    },
+    "alt:photoshop:app:gimp.rev.good[2]": {
+      "h": "1f8640b2f3bf",
+      "t": "**Convertissez plusieurs images à la fois avec un script.** GIMP prend également en charge les plug-ins."
+    },
+    "alt:photoshop:app:gimp.rev.bad[0]": {
+      "h": "139febadc106",
+      "t": "**Attendez-vous à devoir réapprendre certaines retouches courantes.** Après des années d’utilisation, une personne habituée à Photoshop trouvait encore les tâches de base difficiles dans GIMP."
+    },
+    "alt:photoshop:app:gimp.rev.bad[1]": {
+      "h": "cb77a23a6ae9",
+      "t": "**L'automatisation Photoshop reste une question ouverte.** Nous n'avons pas pu tester les actions ou les panneaux Photoshop dans GIMP."
+    },
+    "alt:photoshop:app:gimp.rev.bad[2]": {
+      "h": "b05f65a36245",
+      "t": "**Le texte est devenu des pixels et le calque Courbes est revenu vide.** Les autres calques et le masque ont survécu à l’importation comme à l’exportation dans ce PSD."
+    },
+    "alt:photoshop:app:gimp.rev.q[0].text": {
+      "h": "17c19626ff0b",
+      "t": "Les années passent, et certaines choses simples qui ne posent aucun problème dans Photoshop restent un cauchemar à faire dans GIMP."
+    },
+    "alt:photoshop:app:gimp.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].q": {
+      "h": "2d0cb3a68e30",
+      "t": "Puis-je utiliser un script dans GIMP pour traiter des fichiers par lots au lieu de les faire un par un ?"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].a": {
+      "h": "9f70db577e9b",
+      "t": "**Oui, avec un script.** Sous Linux, un court script Python a converti trois grands fichiers PNG en fichiers JPEG plus légers en une seule fois. Nous n’avons trouvé aucun élément de menu intégré pour la conversion par lot. Prévoyez donc d’écrire ou de trouver un script."
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
+      "h": "6b43dccbb671",
+      "t": "Les métadonnées du projet GIMP"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].q": {
+      "h": "06cfdd3f7beb",
+      "t": "GIMP est-il toujours mis à jour ou s’agit-il d’un ancien logiciel ?"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].a": {
+      "h": "274b02455f97",
+      "t": "**GIMP reçoit toujours des mises à jour.** La série 3.2 en 2026 a inclus des correctifs pour Mac et Windows."
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
+      "h": "cf313684d75f",
+      "t": "La liste des versions de GIMP"
+    },
+    "alt:photoshop:out:gimp.action": {
+      "h": "741ba3f8fe80",
+      "t": "Visiter GIMP"
+    },
+    "alt:photoshop:cred[0].text": {
+      "h": "4c5ca9c8d695",
+      "t": "Image de PhotoCraft : la version web."
+    },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "Le forfait Photographie d’Adobe comprend Photoshop et Lightroom pour **$19.99 par mois** aux États-Unis, avec une facturation mensuelle et un engagement annuel.\n\nSi vous gardez ce forfait pour Lightroom, passer à un autre éditeur photo ne vous fera rien économiser. Prix vérifiés en décembre 2026."
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "Comparer les alternatives gratuites à Photoshop"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "La même photo d’un lac alpin ouverte dans Photoshop"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Un coucher de soleil dans Photoshop avec les propriétés de Curves ouvertes"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Affiche Riviera avec les mêmes calques dans Photoshop"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "pour modifier des images dans un navigateur sans rien installer"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "pour le dessin et la peinture numérique"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "ac10cb3106e2",
+      "t": "**Photoshop a été le plus rapide sur les trois tâches** lors d'un test sur Mac contre GIMP et PhotoCraft. Dans un autre test avec un fichier plus volumineux, Compositor a exporté un PNG en environ la moitié du temps de PhotoCraft."
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "1f70bee3c045",
+      "t": "Deux tests sur Mac et un test sous Linux, avec trois tâches chacun · 26 et 27 décembre 2026"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "16e4afc8b87e",
+      "t": "Nous avons exécuté Compositor 1.9.5 (build 91) comme application Mac et PhotoCraft 0.24.6 pour le web dans Google Chrome 159.0.8154.113 sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2, écran 1920 × 1080). Les deux applications tournaient hors ligne. Nous n’avons pas chronométré Compositor 2.1.1, la version utilisée pour certains contrôles de fonctionnalités sur cette page. Nous avons utilisé un fichier synthétique non compressé de 8192 × 6144 RGB PSD (604 MB) avec trois calques raster opaques en 8-bit. Nous avons ramené la fenêtre Folder au même état de départ avant chaque série PhotoCraft. Le 26 décembre 2026, chaque application a exporté les deux fichiers trois fois dans des sessions séparées. Le 27 décembre, les applications ont ouvert le fichier en premier à tour de rôle sur cinq séries sur le même Mac. Le temps médian est retenu pour chaque tâche. L’ouverture était chronométrée de la confirmation du fichier dans le sélecteur jusqu’au dernier changement visible, y compris l’invite de mémoire de PhotoCraft, plus la réponse à un clic sur le calque central. Le temps de PhotoCraft inclut le contour qui clignote autour du calque sélectionné. Même sans ce clignotement, l’ouverture prend environ trois secondes et PhotoCraft obtient toujours un C. L’export PNG et l’enregistrement du PSD en couches étaient chronométrés de la commande jusqu’à la dernière modification du fichier, hors saisie du chemin et vérification de stabilité de cinq secondes. Nous avons examiné nous-mêmes chaque image terminée avant de consulter les temps et vérifié chaque pixel du PNG, de l’aperçu PSD et des trois calques. Il s’agissait de simples calques d’image, donc le test ne dit rien sur la conservation de la modifiabilité du texte, des masques ou des effets. Nous avons chronométré Photoshop dans un test séparé avec GIMP et PhotoCraft, présenté ci-dessous."
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "3c5549e0e04b",
+      "t": "Un script a exécuté les tâches de Photoshop, donc ses temps ne tiennent pas compte des menus et des boîtes de dialogue. Nous n'avons pas chronométré Photoshop face à Compositor. Les fichiers ne contenaient que de simples calques d'image."
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "Comment nous avons chronométré les tâches et chaque essai"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "Les couleurs sont-elles fidèles ?"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "Les trois applications Mac ont conservé les 12 calques de cette photo de Hubble. Deux seulement ont préservé ses couleurs. Photoshop a reproduit l’original à l’identique, et la version de PhotoCraft était presque impossible à distinguer. Compositor a rendu la nébuleuse jaune. Chaque pixel de son PNG avait une valeur de bleu égale à zéro."
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Nuages verts et dorés dans la nébuleuse de la Trompe, identiques à l’original dans Photoshop"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "Les mêmes ombres vertes et les mêmes reflets dorés dans PhotoCraft"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Les nuages et les ombres deviennent jaunes dans Compositor"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "Voir les deux tests de couleur"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "Peut-on continuer à modifier un modèle Photoshop ?"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "Une affiche de voyage devrait être facile à réutiliser. Changez de ville, gardez le design. Quand nous avons remplacé Nice par Lyon dans les applications Mac, Photoshop et PhotoCraft ont exporté le nom complet. Le PNG de Compositor s’est arrêté à LYO."
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "Une police manquante peut aussi modifier une mise en page dans Photoshop. Ici, Arial Bold était installée sur le même Mac pour les trois applications. Le PSD de PhotoCraft a conservé le nom modifiable dans Photoshop. Compositor 1.9.5 l’a transformé en image, avec la lettre manquante."
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Affiche de voyage Riviera avec NICE au-dessus de la date, sous les collines et le soleil couchant"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "Télécharger l’affiche modifiable (PSD)"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "LYON centré au-dessus de la date dans Photoshop"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "Les quatre lettres de LYON au-dessus de la date dans PhotoCraft"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Seul LYO apparaît au-dessus de la date dans Compositor"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "Comparer la typographie originale et les exports"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "Calques et objets dynamiques"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "Si votre client doit remplacer une photo de produit la semaine prochaine, un objet dynamique permet de conserver l’illustration d’origine dans la mise en page. Dans les deux petits fichiers d’exemple avec des objets dynamiques, PhotoCraft les a conservés sous cette forme. Compositor les a transformés en calques d’image ordinaires. Vous pouvez toujours déplacer les images, mais vous perdez le lien avec les originaux."
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "Voir les résultats des fichiers"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "Quel détourage préserve les fines plumes ?"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop a conservé d’un seul clic les plumes vaporeuses autour du visage du hibou. **PhotoCraft a laissé une grande partie de l’arrière-plan en place.** Dessiner un cadre autour du hibou a aidé, mais a coupé les plumes fines. Compositor a retiré presque tout l’arrière-plan, en laissant un fin bord et une tache entre les plumes des oreilles. Il s’agit des applications Mac PhotoCraft 0.24.6 et Compositor 2.1.1."
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "Un hibou détouré proprement dans Photoshop, avec son masque de fusion affiché dans le panneau Properties"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "Le même hibou dans PhotoCraft après un clic, avec la majeure partie de l’arrière-plan encore présente"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "Le hibou dans PhotoCraft après avoir dessiné un cadre autour de lui, avec de l’arrière-plan derrière la tête et entre les oreilles"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "Le même hibou détouré dans Compositor, avec une tache d’arrière-plan entre les plumes de l’oreille gauche"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "Quel travail reste-t-il après la suppression d’un grand objet ?"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "6b345e7be323",
+      "t": "**La colline derrière le bus trahissait le montage** dans les deux apps gratuites. Compositor a coupé la colline net et a bavé le ciel, tandis que PhotoCraft répétait des zones de rocher et laissait un contour.\n\nLe désert de Photoshop semblait pour l’essentiel crédible. Les trois apps Mac ont supprimé proprement de petites étoiles brillantes sur un fond doux."
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "Un bus abandonné dans le désert, entouré avec le lasso dans Compositor"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Le bus remplacé par le sol désertique dans Photoshop"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Le bus remplacé par le sol désertique dans Compositor, avec une colline coupée net et une zone de ciel pâle et brouillée"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "Le bus recouvert de roches grossières et répétées dans PhotoCraft"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "cmp:photoshop:trial.summary": {
+      "h": "30db4e5f5a13",
+      "t": "**Compositor a ouvert un PSD de 604 MB et exporté un PNG pleine taille en environ la moitié du temps** que PhotoCraft a mis sur le même Mac. Il a aussi enregistré un PSD en couches plus rapidement, d’environ un tiers de seconde."
+    },
+    "cmp:photoshop:trial.method": {
+      "h": "16e4afc8b87e",
+      "t": "Nous avons exécuté Compositor 1.9.5 (build 91) comme application Mac et PhotoCraft 0.24.6 pour le web dans Google Chrome 159.0.8154.113 sur le même Mac mini (M4, 10 cœurs, 16 GB de mémoire, macOS 26.6.2, écran 1920 × 1080). Les deux applications tournaient hors ligne. Nous n’avons pas chronométré Compositor 2.1.1, la version utilisée pour certains contrôles de fonctionnalités sur cette page. Nous avons utilisé un fichier synthétique non compressé de 8192 × 6144 RGB PSD (604 MB) avec trois calques raster opaques en 8-bit. Nous avons ramené la fenêtre Folder au même état de départ avant chaque série PhotoCraft. Le 26 décembre 2026, chaque application a exporté les deux fichiers trois fois dans des sessions séparées. Le 27 décembre, les applications ont ouvert le fichier en premier à tour de rôle sur cinq séries sur le même Mac. Le temps médian est retenu pour chaque tâche. L’ouverture était chronométrée de la confirmation du fichier dans le sélecteur jusqu’au dernier changement visible, y compris l’invite de mémoire de PhotoCraft, plus la réponse à un clic sur le calque central. Le temps de PhotoCraft inclut le contour qui clignote autour du calque sélectionné. Même sans ce clignotement, l’ouverture prend environ trois secondes et PhotoCraft obtient toujours un C. L’export PNG et l’enregistrement du PSD en couches étaient chronométrés de la commande jusqu’à la dernière modification du fichier, hors saisie du chemin et vérification de stabilité de cinq secondes. Nous avons examiné nous-mêmes chaque image terminée avant de consulter les temps et vérifié chaque pixel du PNG, de l’aperçu PSD et des trois calques. Il s’agissait de simples calques d’image, donc le test ne dit rien sur la conservation de la modifiabilité du texte, des masques ou des effets. Nous avons chronométré Photoshop dans un test séparé avec GIMP et PhotoCraft, présenté ci-dessous."
+    },
+    "cmp:photoshop:trial.metric": {
+      "h": "684529e354f6",
+      "t": "Compositor et PhotoCraft sur Mac"
+    },
+    "cmp:photoshop:trial.gn[Compositor]": {
+      "h": "45144e553b05",
+      "t": "Ces résultats sur Mac comparent Compositor et PhotoCraft dans un navigateur. Photoshop ne faisait pas partie de ce test."
+    },
+    "cmp:photoshop:trial.gn[PhotoCraft]": {
+      "h": "45144e553b05",
+      "t": "Ces résultats sur Mac comparent Compositor et PhotoCraft dans un navigateur. Photoshop ne faisait pas partie de ce test."
+    },
+    "cmp:photoshop:add[0].metric": {
+      "h": "c97e9d7f75cd",
+      "t": "GIMP et PhotoCraft sur Linux"
+    },
+    "cmp:photoshop:add[0].summary": {
+      "h": "7994cc12ea75",
+      "t": "**GIMP a été plus rapide sur les trois tâches sous Linux.** Le plus gros gain est venu de l’écriture d’un PSD en calques, qui a pris environ la moitié du temps de PhotoCraft.\n\nLes deux ont conservé l’image en PNG et en PSD. Les calques étaient de simples images, donc nous ne pouvons pas dire si le texte ou les effets resteraient modifiables."
+    },
+    "cmp:photoshop:add[0].method": {
+      "h": "e227e061788d",
+      "t": "Le 26 décembre 2026, nous avons exécuté GIMP 3.2.2 et PhotoCraft 0.24.6 pour le web dans Chromium 156.0.8078.159 sur un ordinateur Linux avec une NVIDIA L4. Chaque pixel correspondait dans le PNG, l'aperçu du PSD et les trois calques raster. Après deux essais d'entraînement pour chacun, nous avons alterné l'ordre des applications en trois manches et pris le temps médian pour chaque tâche. Nous avons mesuré l'ouverture du bouton Ouvrir jusqu'au dernier redessin, y compris l'invite mémoire de PhotoCraft. Nous avons mesuré chaque exportation de la commande à la dernière modification du fichier, y compris les boîtes de dialogue. GIMP a signalé que son chargeur d'images Glycin fonctionnait sans son propre sandbox pendant l'exportation. Cela a pu faire gagner du temps à GIMP. Les deux applications fonctionnaient hors ligne."
+    },
+    "cmp:photoshop:add[0].gn[GIMP]": {
+      "h": "42243116a031",
+      "t": "Les résultats Linux de GIMP le comparent à l'édition web de PhotoCraft. Photoshop ne faisait pas partie de ce test."
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "t": "Puis-je renvoyer un PSD PhotoCraft à quelqu'un qui utilise Photoshop ?"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "t": "**Oui, pour la révision que nous avons essayée.** Dans l'application Mac de PhotoCraft, nous avons modifié le nom de la ville sur une affiche et enregistré un PSD. Photoshop pouvait toujours modifier le texte. Si votre client doit remplacer une photo à l'intérieur d'un objet dynamique, essayez-le séparément avant de vous engager dans le changement."
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "t": "Lire notre avis sur PhotoCraft"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "t": "Existe-t-il un éditeur gratuit qui fait tout ce que fait Photoshop ?"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "t": "**Ni PhotoCraft ni Compositor ne couvrent tous les flux de travail de Photoshop.** Par exemple, PhotoCraft ne peut pas exécuter les panneaux UXP de Photoshop, et Compositor transforme les objets dynamiques importés en pixels. Si vous dépendez d'un plugin particulier ou d'une maquette réutilisable, c'est la première chose à vérifier."
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "t": "Comparer les fonctions d'édition"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "t": "Puis-je continuer à modifier un titre Compositor dans Photoshop ?"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "t": "**Conservez le projet .comp pour les révisions futures.** Compositor exporte le texte sous forme de pixels dans un PSD. Si quelqu'un de votre équipe doit réécrire le titre dans Photoshop, conservez une version Photoshop avec un calque de texte modifiable."
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "t": "Lire notre avis sur Compositor"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "t": "Pourquoi mon PSD a-t-il un aspect différent alors que tous les calques sont toujours là ?"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "t": "L'éditeur peut conserver un calque tout en **affichant ses effets différemment**. Nous l'avons constaté avec les motifs et les ajustements de couleur. Comparez un PNG exporté à l'original avant d'aplatir un fichier ou de l'envoyer à l'impression."
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "t": "Examiner les différences de pixels"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "t": "Puis-je réutiliser mes actions Photoshop dans PhotoCraft ?"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "t": "**Certaines actions nécessitent des modifications.** PhotoCraft s'arrête à une étape qu'il ne peut pas exécuter et nomme cette étape. Essayez votre action sur une copie d'une photo avant de l'appliquer à une série entière."
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "t": "Vérifier la prise en charge des actions"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "GIMP avec une affiche synthétique de Saturne sur la zone de travail, Saturne et ses anneaux sur des montagnes violettes, et dix calques nommés, dont Saturne, Anneaux de glace et Ciel crépusculaire, dans le panneau Calques à droite"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "GIMP avec la boîte de dialogue Hue-Saturation ouverte en aperçu divisé sur l’affiche Saturne, montrant un décalage de teinte violet à gauche par rapport aux couleurs d’origine à droite, avec le calque Saturne sélectionné dans le panneau des calques"
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "52aee6d3cce0",
+      "t": "Trois à cinq séries sur un seul Mac · 27 décembre 2026"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "d2a037382066",
+      "t": "Photoshop, GIMP et PhotoCraft sur Mac"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "9c70f861e1d1",
+      "t": "**Photoshop a été le plus rapide sur les trois tâches.** Photoshop a exporté le PNG en moins de la moitié du temps de l’une ou l’autre application gratuite. GIMP et l’édition web de PhotoCraft ont ouvert le PSD à peu près aussi vite. PhotoCraft a été plus rapide pour le redimensionner, tandis que GIMP a été plus rapide pour l’exporter."
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "98f7df8949f2",
+      "t": "Le 27 décembre 2026, nous avons exécuté Photoshop 2027 (28.1.0), GIMP 3.2.8 et PhotoCraft 0.24.6 pour le web dans Google Chrome 159.0.8154.113 sur un seul Mac mini M4 doté de 16 Go de mémoire et de macOS 26.6.2. Les trois applications ont utilisé le même PSD de 7 680 × 5 760 avec deux calques. Après entraînement, nous avons effectué trois séries de toutes les tâches, puis deux autres de l'export PNG et du redimensionnement, car certains de ces temps variaient de plus de 15 %. Nous avons changé l'ordre à chaque fois, et le temps médian compte pour chaque tâche. Nous avons chronométré l'ouverture de la remise du fichier jusqu'à l'apparition de l'image. Pour PhotoCraft, cela inclut son avertissement mémoire. Un script a confirmé l'avertissement, et environ 0,43 seconde de chaque ouverture correspondait à l'attente de notre chronomètre pour le faire. Le chronomètre du PNG s'est arrêté à la dernière modification du fichier. Nous avions prévu de chronométrer le PNG de Photoshop jusqu'au retour de son script (médiane de 1,15 seconde). Après avoir vu les résultats, nous sommes passés au fichier terminé (0,59 seconde), car c'est ainsi que nous avons chronométré GIMP et PhotoCraft. Ses temps d'ouverture et de redimensionnement se terminent lorsque le script retourne après avoir dit à Photoshop de redessiner, et nous n'avons pas vérifié à l'écran que l'image était apparue à ce moment-là. GIMP et PhotoCraft se terminent lorsque l'image a cessé de changer. Un script Photoshop vide prenait environ 0,08 seconde, que nous avons laissé dans ses temps. Les redimensionnements de GIMP allaient de 3,14 à 3,65 secondes, avec une médiane de 3,20, et nous ne savons pas pourquoi ils variaient autant. Avec le chronométrage PNG d'origine, Photoshop a obtenu 100, GIMP 67,18 et PhotoCraft 66,76. Les trois notes en lettres sont restées les mêmes. Chaque PNG correspondait à l'original pixel pour pixel, et chaque image redimensionnée a conservé ses deux calques à 3 840 × 2 880."
+    },
+    "cmp:photoshop:add[1].gn[Photoshop]": {
+      "h": "fc15f681802e",
+      "t": "Un script a exécuté les tâches de Photoshop, donc ses temps ne tiennent pas compte des menus et des boîtes de dialogue. Nous avons exécuté GIMP et PhotoCraft au clavier et à la souris."
+    }
+  }
+}

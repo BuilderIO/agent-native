@@ -200,6 +200,7 @@ export interface WorkspaceProviderOAuthFlow {
    */
   suiteProviders?: GoogleSuiteProviderId[];
   targetAccountEmail?: string;
+  personalTarget?: { connectionId: string; accountId: string };
   /** This flow re-asks Google for access a previous consent left unticked. */
   consentRetry?: true;
   returnUrl?: string;
@@ -220,6 +221,7 @@ function isWorkspaceProviderOAuthFlow(
   value: unknown,
 ): value is WorkspaceProviderOAuthFlow {
   const flow = record(value);
+  const target = record(flow?.personalTarget);
   return Boolean(
     flow &&
     typeof flow.provider === "string" &&
@@ -251,6 +253,9 @@ function isWorkspaceProviderOAuthFlow(
     (flow.suiteProviders === undefined ||
       (Array.isArray(flow.suiteProviders) &&
         flow.suiteProviders.every(isGoogleSuiteProviderId))) &&
+    (flow.personalTarget === undefined ||
+      (typeof target?.connectionId === "string" &&
+        typeof target.accountId === "string")) &&
     (flow.targetAccountEmail === undefined ||
       isTargetAccountEmail(flow.targetAccountEmail)) &&
     (flow.consentRetry === undefined || flow.consentRetry === true) &&
@@ -596,6 +601,45 @@ export async function handleWorkspaceProviderOAuthStart(
           );
         }
       }
+      // Extra permissions protect the same account's other apps. Keep them
+      // out of the flow's app grant and off untargeted authorization URLs.
+      let consentOptions = optionalScopes;
+      const targetId = text(query.targetConnectionId);
+      if (targetId && isPersonalProviderOAuth(providerId)) {
+        const accounts = await listWorkspaceConnections({
+          provider: providerId,
+        });
+        const target = accounts.find((account) => account.id === targetId);
+        if (
+          !target?.accountId ||
+          !ownsPersonalTarget(target, providerId, session.email, orgId)
+        )
+          return oauthFlowFailure(
+            event,
+            403,
+            "This account is unavailable for reconnection.",
+          );
+        const grant = await getWorkspaceConnectionGrant(target.id, appId);
+        if (
+          !getWorkspaceConnectionAppAccess(target, appId, grant ? [grant] : [])
+            .available
+        )
+          return oauthFlowFailure(
+            event,
+            403,
+            "Grant this app access before reconnecting this account.",
+          );
+        flow.personalTarget = {
+          connectionId: target.id,
+          accountId: target.accountId,
+        };
+        consentOptions = mergeWorkspaceOAuthValues(
+          optionalScopes ?? [],
+          target.scopes.filter((scope) =>
+            provider.oauth.scopes.includes(scope),
+          ),
+        );
+      }
       setCookie(
         event,
         flowCookieName(providerId, flowId),
@@ -622,11 +666,11 @@ export async function handleWorkspaceProviderOAuthStart(
         ...(suiteProviders
           ? { suiteScopes: googleSuiteScopes(suiteProviders) }
           : {}),
-        ...(requestedScopes || optionalScopes
+        ...(requestedScopes || consentOptions
           ? {
               requestedScopes:
                 requestedScopes ?? defaultAuthorizationScopes(provider),
-              optionalScopes,
+              optionalScopes: consentOptions,
             }
           : {}),
         ...(providerId === "sigma"
@@ -864,8 +908,24 @@ export async function handleWorkspaceProviderOAuthCallback(
             ? JSON.stringify([orgId, identity.accountId])
             : identity.accountId,
         );
+        if (
+          personalGrant &&
+          flow.personalTarget &&
+          flow.personalTarget.accountId !== accountId
+        ) {
+          return oauthErrorPage(
+            `You selected a different ${provider.label} account. Your previous connection has not been changed.`,
+            409,
+            {
+              backHref: personalConsentUrl(event, flow),
+              backLabel: "Connect a different account",
+            },
+          );
+        }
         const existing = existingConnections.find(
           (connection) =>
+            (!flow.personalTarget ||
+              connection.id === flow.personalTarget.connectionId) &&
             connection.accountId === accountId &&
             (flow.scope === "user"
               ? connection.allowedUsers.some(
@@ -880,6 +940,16 @@ export async function handleWorkspaceProviderOAuthCallback(
                       allowedApp.toLowerCase() === flow.appId.toLowerCase(),
                   )),
         );
+        if (
+          flow.personalTarget &&
+          (!existing ||
+            !ownsPersonalTarget(existing, providerId, session.email, orgId))
+        )
+          return oauthFlowFailure(
+            event,
+            403,
+            "This account is unavailable for reconnection.",
+          );
         const existingGrant =
           personalGrant && existing
             ? await getWorkspaceConnectionGrant(existing.id, flow.appId)
@@ -897,6 +967,26 @@ export async function handleWorkspaceProviderOAuthCallback(
             event,
             403,
             "Grant this app access before reconnecting this account.",
+          );
+        }
+        // A plain connect can land on a shared account. Ask once for that
+        // account's prior permissions before replacing its saved token.
+        if (
+          personalGrant &&
+          existing &&
+          !flow.personalTarget &&
+          existing.scopes.some(
+            (scope) =>
+              provider.oauth.scopes.includes(scope) &&
+              !personalGrant.held.includes(scope),
+          )
+        ) {
+          return queryEchoSafeRedirect(
+            event,
+            redirectWithStagedCookies(
+              event,
+              personalConsentUrl(event, flow, existing.id),
+            ),
           );
         }
         try {
@@ -964,6 +1054,19 @@ export async function handleWorkspaceProviderOAuthCallback(
               }
             : {}),
         };
+        // Only retain permissions that the new token still holds for this
+        // exact account. Other apps' grants must not widen this app's grant.
+        const accountScopes =
+          personalGrant && existing
+            ? mergeWorkspaceOAuthValues(
+                scopes,
+                personalGrant.held.filter(
+                  (scope) =>
+                    existing.scopes.includes(scope) &&
+                    provider.oauth.scopes.includes(scope),
+                ),
+              )
+            : scopes;
         const connection = await upsertWorkspaceConnection({
           ...(existing ? { id: existing.id } : {}),
           provider: providerId,
@@ -971,7 +1074,7 @@ export async function handleWorkspaceProviderOAuthCallback(
           accountId,
           accountLabel: identity.label,
           status: googleGrant?.missingRequired ? "needs_reauth" : "connected",
-          scopes,
+          scopes: accountScopes,
           allowedApps:
             providerId === "sigma"
               ? preserveSigmaWorkspaceOAuthAppAccess(
@@ -2282,9 +2385,49 @@ function isPersonalProviderOAuth(
 function defaultAuthorizationScopes(provider: WorkspaceConnectionProvider) {
   if (provider.id === "slack") return SLACK_PUBLIC_HISTORY_OAUTH_SCOPES;
   const scopes = provider.oauth?.scopes ?? [];
+  // Recording integrations must not request meeting creation by default.
+  if (provider.id === "zoom")
+    return scopes.filter((scope) => scope !== "meeting:write:meeting");
   return provider.id === "bigquery"
     ? (provider.oauth?.requiredScopes ?? scopes)
     : scopes;
+}
+
+function ownsPersonalTarget(
+  account: Awaited<ReturnType<typeof listWorkspaceConnections>>[number],
+  provider: string,
+  email: string,
+  orgId: string,
+) {
+  return (
+    account.provider === provider &&
+    account.orgId === orgId &&
+    account.status !== "disabled" &&
+    account.config.personalProviderOAuth === true &&
+    account.config.workspaceConnectionScope === "user" &&
+    account.ownerEmail.toLowerCase() === email.toLowerCase() &&
+    account.allowedUsers.some(
+      (user) => user.toLowerCase() === email.toLowerCase(),
+    )
+  );
+}
+
+function personalConsentUrl(
+  event: H3Event,
+  flow: WorkspaceProviderOAuthFlow,
+  targetConnectionId?: string,
+) {
+  const params = new URLSearchParams({ appId: flow.appId, scope: "user" });
+  if (targetConnectionId) params.set("targetConnectionId", targetConnectionId);
+  if (flow.requestedScopes?.length)
+    params.set("requestedScopes", flow.requestedScopes.join(" "));
+  if (flow.optionalScopes?.length)
+    params.set("optionalScopes", flow.optionalScopes.join(" "));
+  if (flow.returnUrl) params.set("return", flow.returnUrl);
+  return getAppUrl(
+    event,
+    `${workspaceProviderOAuthPath(flow.provider, "start")}?${params}`,
+  );
 }
 
 function resolvePersonalGrant(
@@ -2302,6 +2445,7 @@ function resolvePersonalGrant(
     flow.optionalScopes ?? [],
   );
   return {
+    held,
     scopes: held.filter((scope) => allowed.includes(scope)),
     missingRequired: required.some((scope) => !held.includes(scope)),
   };

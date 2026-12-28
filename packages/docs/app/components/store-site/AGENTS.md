@@ -1,6 +1,18 @@
 # Website Store
 
-Use the latest Desktop Store as the reference when changing listings, artwork or navigation. The website builds independently of the desktop checkout.
+The website and Desktop's Apps & Mods show the same catalog and should look and work alike. The website builds independently of the desktop checkout.
+
+## One template per page type
+
+The mods list, mod page, app page, review and comparison page each have one shared template.
+
+- Fix the template, so every page of that type changes. When two pages disagree, the latest product feedback decides, not the newest page.
+- A page with less to show leaves parts out. It doesn't get its own layout, picture size or button.
+- Before adding a condition on an app or mod ID, put the difference in that app's data. If it has to be a condition, say why beside it and when it can go.
+- Comparison pages start with the alternatives, at least two of them, and end with the original app. Tables keep the original first.
+- Installed copies of Desktop don't read this site. Changes in `packages/mods` and `mods/` reach it with a new pin in Desktop's `agent-native/mods/revision` and an app release. Clips, pictures and layouts kept in this directory need a matching Desktop change, so hand those over when they merge.
+
+## Listings and links
 
 - Compare Discover, Apps and Mods with Desktop’s launcher. Check the apps actually offered on a clean installation before adding anything from the gallery. Match collection order, featured picks, visibility rules and public link slugs. Keep T3 Code browsable on the web. Installed state belongs to Desktop.
 - In this directory, update the browse groups in `store-content.ts` and mod entries in `store-mods-data.ts`. Keep old app detail URLs working. Refresh the star snapshot with the catalog. Check the homepage shelves too.
@@ -9,8 +21,48 @@ Use the latest Desktop Store as the reference when changing listings, artwork or
 
 ## Reviewing comparisons
 
-Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side, then show an example that makes the difference visible. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
+Read the whole rendered article at desktop and phone widths. From the opening alone, can a newcomer explain the choice and why each tool might suit them? Introduce the problem before recommending anything. Compare the same everyday tasks side by side. Say how good each app is at the job, compared with the app the reader knows, and who should care. Use an example only to back that judgment. Put setup details, exceptions and FAQs where the reader needs them. Keep consequential limits near the decision they affect.
 
 Check claims against primary sources and real use. Translate test findings into consequences for readers. Keep test procedures in the evidence. Read just the headings and highlighted phrases in order, then read the transitions aloud. Compare against a strong independent article and identify what this one helps a reader decide more easily. Revise the weakest part and inspect the full page again, including other guides that share the layout.
 
-Give readers a reason to trust a recommendation. Where a feature table leaves a hard choice, walk through one familiar situation and explain what would change your pick. Distinguish a recommendation from a firsthand observation. Credit outside experiences directly. Skip the extra paragraph when the example or table already does that job.
+Give readers a reason to trust a recommendation. Distinguish a recommendation from a firsthand observation. Credit outside experiences directly. Skip the extra paragraph when the example or table already does that job.
+
+## Writing and pictures
+
+These apply when writing or checking listings, mods, reviews, comparisons, rankings and their Markdown versions. Read the whole page as a buyer before calling it finished.
+
+- Open reviews and comparisons with a teaser. Name the work the reader wants to do and highlight the question or tradeoff that makes the choice interesting. Save the answer and recommendation for the body and verdict. Keep the subtitle from giving away the answer, too. On listings, say what the app or mod does and who it suits. One unusual example or a lone warning isn’t an introduction.
+- Start the section that compares how two apps feel with what will be familiar coming from the original. Save single shortcuts and settings for the details.
+- When a review covers a free alternative to a specific product, name that product in the search title and H1. Use the full name a reader would search for and save individual controls for the body.
+- Keep titles, subtitles, headings and summaries short, clear and consistent. Don’t list operating systems in them. If a platform limit changes the choice, explain it in the text.
+- In performance text, say what feels fast or slow and what that means for someone’s work. Keep file sizes, page counts, rounds and machines in the timings or method. Say so when an app was slower, failed or wasn’t timed.
+- Call an app by its name. Mention a version, edition or platform only where it changes what the reader should choose, and record the rest in the method. Never let a result from one edition pass for another’s.
+- Cover the range of work a heading promises, not one button or one scripted action. Narrow the heading if you’ve only checked one part.
+- Keep sample sizes, exclusions and test conditions in the tables or method. In the text, give the result and what to do about it.
+- Aim for two sentences or fewer in a paragraph. Never drop a limit, failure or safety warning to get there.
+- Put the key takeaway in white with `**…**`, once in the opening text and once in each section. In the intro highlight the stakes. Elsewhere mark the specific conclusion a reader should remember, usually a short sentence or phrase, and never a whole paragraph, a label or metadata. Read alone, the marked phrases should give a fair summary, limits included. Use the marks only where the page renders them with `Highlights`; elsewhere the asterisks show.
+- Write performance openings around what felt quick or slow, compared with which app, and where the difference mattered. Name any major competitor missing from the timings.
+- Keep grade rows to labels and grades. Keep report counts with user feedback and file counts and edition notes in the details. Check that a full row fits on desktop and groups cleanly on phones.
+- In user feedback, keep each quote exact. Set `emphasis` to a short verbatim phrase that carries the point, including any necessary qualifier. Keep source links secondary. Prefer distinct firsthand voices from different sites and discussions when they support the same takeaway. Never pad a sample for variety.
+- In “What to expect” cells, use occasional `**…**` for a consequential limit or next step.
+- Back every comparison with a specific difference you checked. If the original is the safer choice, name the feature that makes it so.
+- On apps used by designers and developers, cover developer handoff. Say what each side offers, including MCP where it matters.
+- Prefer what we saw by using the app or reading its code to “according to its docs”. Keep the attribution until someone has checked, and never present a claim from the docs as something we tested.
+- A picture or clip must show what its heading and text claim, at a size people can read on the page. Use a clip for motion and a still for a result.
+- Use polished, realistic examples instead of test files.
+- For before-and-after videos across mods, listings and guides, hold the original view, then reveal the result with a smooth left-to-right wipe (about 0.65 seconds). Hold the result longer. Match the canvas, zoom and theme, keep the menus closed and check readability at card and page sizes. Show real motion when the action itself teaches the reader something.
+- Keep questions and answers on the left and illustrations on the right throughout desktop reviews. On phones, stack the answer before its visual.
+- Spread illustrated sections among the text-only ones where the order still makes sense, such as first and third of five. Keep a sequence that builds on itself, and keep each picture with the text it supports.
+- Leave out notes that don’t help a reader decide, such as which build a picture came from. Keep warnings, sources, dates and required credits. If a picture shows something a mod adds, name the mod where you describe that feature.
+- Fix a missing icon in the shared data and an uneven layout in the shared component. Check the layout with full, partial and missing data, such as when only one app has user quotes.
+
+
+## Choosing what to show
+
+- On the Store, keep category filters with their results. Open a listing with its icon, name, purpose, available action and gallery. Give the reader a concrete reason to try it before listing features and related mods. Show the host and the actual change on a mod page. Keep Get off retired items.
+- Show both apps at the top when you have real, useful views. The gallery below can have fewer columns. Compare the same task at the same scale. Use a different view in the opening, the gallery, each workflow and the mod examples. Check visible frames as well as filenames.
+- Keep the owl cutout and layered space poster for photo editors. Retire the brush loops and waves. Prefer the same sales workbook, newsletter, captioned film or code project on both sides of a comparison. Choose a legible work diagram for a whiteboard.
+- Record at about 1280 pixels wide for a half-page example. Frame the changing area closely enough to read at 390 pixels. Start still, make one change and hold the result. Use a matching poster and a smooth return. Prefer four to eight seconds when the task fits. Preserve pause, reduced motion and data saving. Keep text and side-by-side results still. Put playback details in the controls or folded evidence, and keep required credit.
+- Show one useful, available mod early when a recording demonstrates it. Make it clear what the mod adds. Keep other choices discoverable without repeating the clip.
+- Give measurements their actual weight and explain missing evidence in the grade details. A measured zero and a missing observation are different. Use the shared calculator for rankings, reviews and text exports. Keep evidence dates and sources with the evidence.
+- After a template change, check every affected page for the same defect. Inspect examples on a phone and desktop, including pages with little evidence. Check the visible result, the text version and translated pages. Update tests that preserve superseded behavior.

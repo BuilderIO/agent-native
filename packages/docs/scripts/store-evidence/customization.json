@@ -35,19 +35,24 @@
     "url": "https://developer.adobe.com/lightroom-classic/"
   },
   "Agent-Native Calendar": {
-    "level": "source",
-    "note": "Edit the calendar source to change how guests choose available times on public booking pages.",
-    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/calendar"
+    "level": "extensions",
+    "note": "Add a mod, such as Focus Blocks or Conflict Preview, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=calendar"
   },
   "Agent-Native Clips": {
     "level": "source",
     "note": "Modify the recorder’s source to change how recordings are titled, summarized and indexed for search.",
     "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/clips"
   },
-  "Agent-Native Mail": {
+  "Agent-Native Design": {
     "level": "source",
-    "note": "Edit the Gmail client’s source to change inbox navigation or keyboard shortcuts.",
-    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/mail"
+    "note": "Edit the design editor’s source to change how it exports a design as a web page, picture or PDF.",
+    "url": "https://github.com/BuilderIO/agent-native/tree/main/templates/design"
+  },
+  "Agent-Native Mail": {
+    "level": "extensions",
+    "note": "Add a mod, such as Priority Inbox or Split Reading Pane, or have your agent make one.",
+    "url": "https://www.agent-native.com/apps/mods/?app=mail"
   },
   "Amplitude": {
     "level": "extensions",
@@ -66,8 +71,13 @@
   },
   "Arc": {
     "level": "extensions",
-    "note": "On Mac, write Boosts with CSS and JavaScript to change how individual websites look and behave.",
+    "note": "On Mac, Arc let you write Boosts with CSS and JavaScript to change how individual websites looked and behaved.",
     "url": "https://resources.arc.net/hc/en-us/articles/20498417809815-Arc-for-macOS-2022-Release-Notes"
+  },
+  "ArmorPaint": {
+    "level": "source",
+    "note": "ArmorPaint’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/armory3d/armory"
   },
   "Audacity": {
     "level": "source",
@@ -89,6 +99,11 @@
     "note": "Edit the Rust source to change drafting commands or how the Properties palette displays object attributes.",
     "url": "https://github.com/storytold/cadcraft"
   },
+  "Cap": {
+    "level": "source",
+    "note": "Self-host the web app and API with Docker Compose, or point the desktop app at your own Cap server from its settings.",
+    "url": "https://cap.so/docs/self-hosting"
+  },
   "CapCut": {
     "level": "settings",
     "note": "Adjust the editor layout, change the interface language or enable keyboard shortcuts.",
@@ -108,6 +123,11 @@
     "level": "source",
     "note": "Edit the macOS app’s source to customize the preferences interface or change how the editor handles snippets.",
     "url": "https://github.com/CodeEditApp/CodeEdit"
+  },
+  "Codex CLI": {
+    "level": "source",
+    "note": "Codex CLI’s code is public, so you can change it and build your own copy. You can also add plugins and skills.",
+    "url": "https://github.com/openai/codex"
   },
   "ComfyUI": {
     "level": "source",
@@ -149,6 +169,11 @@
     "note": "Edit the layout engine to change how text flows between linked frames.",
     "url": "https://github.com/storytold/designcraft"
   },
+  "draw.io": {
+    "level": "source",
+    "note": "The editor source is open, so you can change it and run your own copy.",
+    "url": "https://github.com/jgraph/drawio"
+  },
   "Dropbox": {
     "level": "extensions",
     "note": "Use the Dropbox API to automate file sharing and create file requests.",
@@ -158,6 +183,16 @@
     "level": "source",
     "note": "Modify the compositor to add a layer effect or change how keyframes animate it.",
     "url": "https://github.com/storytold/effectcraft"
+  },
+  "Emdash": {
+    "level": "source",
+    "note": "Emdash’s code is public, so you can change it. You can also add agents and integrations as plug-ins.",
+    "url": "https://github.com/generalaction/emdash/tree/v1.2.24/packages/plugins"
+  },
+  "Ente Photos": {
+    "level": "source",
+    "note": "Modify the app or server source, or run the same server on your own machine.",
+    "url": "https://github.com/ente/ente"
   },
   "Excalidraw": {
     "level": "source",
@@ -189,10 +224,25 @@
     "note": "Use a Finder Sync extension to add status badges and contextual menus to files in monitored folders.",
     "url": "https://developer.apple.com/library/archive/documentation/General/Conceptual/ExtensibilityPG/Finder.html"
   },
+  "FreeCAD": {
+    "level": "source",
+    "note": "FreeCAD’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/FreeCAD/FreeCAD"
+  },
+  "Gemini": {
+    "level": "settings",
+    "note": "If you’re over 18 and signed in to a personal Google Account, you can save instructions as skills and reuse them in Gemini chats.",
+    "url": "https://support.google.com/gemini/answer/18560919"
+  },
   "Ghostty": {
     "level": "source",
     "note": "Modify the native macOS interface to change how terminal tabs and splits work.",
     "url": "https://github.com/ghostty-org/ghostty"
+  },
+  "GIMP": {
+    "level": "source",
+    "note": "GIMP’s code is public, so you can change it and build your own copy. Plug-ins and scripts can add features without that.",
+    "url": "https://github.com/GNOME/gimp"
   },
   "Gmail": {
     "level": "extensions",
@@ -224,6 +274,11 @@
     "note": "Write custom spreadsheet functions in Apps Script and call them from cells like built-in formulas.",
     "url": "https://developers.google.com/apps-script/guides/sheets"
   },
+  "Google Slides": {
+    "level": "extensions",
+    "note": "Add-ons and Apps Script can add features. They need a Google Slides copy of your deck, not the PowerPoint file.",
+    "url": "https://support.google.com/docs/answer/6055139?hl=en"
+  },
   "Graphviz Online": {
     "level": "source",
     "note": "Edit the HTML and CSS to rearrange the DOT editor and diagram preview.",
@@ -239,6 +294,11 @@
     "note": "Change the sequencer’s source to experiment with custom scales and microtonal tuning.",
     "url": "https://github.com/helio-fm/helio-sequencer"
   },
+  "Hermes Agent": {
+    "level": "source",
+    "note": "Edit Hermes Agent’s source to change how it works, or add your own skills and plugins.",
+    "url": "https://github.com/NousResearch/hermes-agent"
+  },
   "HyperFrames": {
     "level": "source",
     "note": "Edit the video editor’s source or build animated captions and graphics with HTML, CSS and JavaScript.",
@@ -249,20 +309,50 @@
     "note": "Modify the web gallery or change how the self-hosted server processes uploaded photos.",
     "url": "https://github.com/immich-app/immich"
   },
+  "Inkscape": {
+    "level": "source",
+    "note": "Inkscape’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/inkscape/inkscape"
+  },
+  "InvokeAI": {
+    "level": "source",
+    "note": "Change the app’s own code, or add your own steps to workflows.",
+    "url": "https://github.com/invoke-ai/InvokeAI"
+  },
+  "iTerm2": {
+    "level": "source",
+    "note": "iTerm2’s code is public, so you can change it and build your own copy. Its settings cover profiles, keys and colors.",
+    "url": "https://github.com/gnachman/iTerm2"
+  },
+  "Jan": {
+    "level": "source",
+    "note": "Modify the Apache-2.0 source, or change assistants, model settings and connected tools in the app.",
+    "url": "https://github.com/janhq/jan"
+  },
+  "Kdenlive": {
+    "level": "source",
+    "note": "Kdenlive’s code is public, so you can change it and build your own copy.",
+    "url": "https://invent.kde.org/multimedia/kdenlive"
+  },
   "Lapce": {
     "level": "source",
     "note": "Edit the Rust source to change how the code editor draws text or handles commands.",
     "url": "https://github.com/lapce/lapce"
+  },
+  "LibreCAD": {
+    "level": "source",
+    "note": "LibreCAD’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/LibreCAD/LibreCAD"
   },
   "LightCraft": {
     "level": "source",
     "note": "Modify the raw processing code to change how exposure and shadow adjustments affect photos.",
     "url": "https://github.com/storytold/lightcraft"
   },
-  "Loom": {
-    "level": "extensions",
-    "note": "Connect Loom’s recording SDK to a button on your website so visitors can record without leaving the page.",
-    "url": "https://dev.loom.com/docs/record-sdk/sdk-standard"
+  "LilyPond and Frescobaldi": {
+    "level": "source",
+    "note": "The code of both is public, so you can change it and build your own copy. LilyPond can also be extended with small scripts.",
+    "url": "https://github.com/lilypond/lilypond/blob/v2.26.0/README.md"
   },
   "Lucidchart": {
     "level": "extensions",
@@ -283,6 +373,16 @@
     "level": "source",
     "note": "Extend the material editor’s node graph with a new procedural texture generator.",
     "url": "https://github.com/storytold/materialcraft"
+  },
+  "Material Maker": {
+    "level": "source",
+    "note": "Material Maker is open source under the MIT license, so you can change the code.",
+    "url": "https://github.com/RodZill4/material-maker"
+  },
+  "MAZANOKE": {
+    "level": "source",
+    "note": "MAZANOKE’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/civilblur/mazanoke"
   },
   "Memos": {
     "level": "source",
@@ -329,10 +429,20 @@
     "note": "Use Miro’s Web SDK to create sticky notes on a board from your own app.",
     "url": "https://developers.miro.com/docs/task-1-create-your-first-board-item-with-the-web-sdk"
   },
+  "muCommander": {
+    "level": "source",
+    "note": "muCommander’s code is public, so you can change it and build your own copy. Its settings change toolbars, themes and shortcuts.",
+    "url": "https://github.com/mucommander/mucommander"
+  },
   "MuseScore Studio": {
     "level": "source",
     "note": "Modify the desktop editor’s source to change how it lays out musical notation.",
     "url": "https://github.com/musescore/MuseScore"
+  },
+  "Nextcloud": {
+    "level": "source",
+    "note": "Change the open-source server or desktop code, or add apps from the Nextcloud app store.",
+    "url": "https://github.com/nextcloud/server"
   },
   "NoteCraft": {
     "level": "source",
@@ -409,10 +519,25 @@
     "note": "Build a UXP plugin to automate edits on a Premiere timeline.",
     "url": "https://developer.adobe.com/premiere-pro/uxp/"
   },
+  "QCAD Community": {
+    "level": "source",
+    "note": "The Community edition’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/qcad/qcad"
+  },
   "RustyFiles": {
     "level": "source",
     "note": "Edit the file manager’s source to customize folder navigation or file previews.",
     "url": "https://github.com/gelenmedya/rustyfiles"
+  },
+  "Scribus": {
+    "level": "source",
+    "note": "Scribus’s code is public under the GPL, so you can change it and build your own copy. It also has Python scripting.",
+    "url": "https://github.com/scribusproject/scribus/tree/ee8a92217bca87f25f70949d93923df0b59c0365"
+  },
+  "Shotcut": {
+    "level": "source",
+    "note": "Shotcut’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/mltframework/shotcut"
   },
   "SVG-Edit": {
     "level": "source",
@@ -429,7 +554,7 @@
     "note": "Edit the CAD source to change how parameter edits rebuild a model.",
     "url": "https://github.com/tangency-labs/solidcraft"
   },
-  "SolidWorks": {
+  "SOLIDWORKS": {
     "level": "extensions",
     "note": "Record a sequence of modeling commands as a macro and replay it on another part.",
     "url": "https://help.solidworks.com/2025/english/SolidWorks/sldworks/c_recording_playing_macros.htm"
@@ -449,12 +574,12 @@
     "note": "Change the editor source to customize how Markdown appears in the live preview.",
     "url": "https://github.com/benweet/stackedit"
   },
-  "Substance Designer": {
+  "Substance 3D Designer": {
     "level": "extensions",
     "note": "Write and test Python scripts in Designer’s built-in editor and inspect the results in its console.",
     "url": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/scripting/python-editor"
   },
-  "Substance Painter": {
+  "Substance 3D Painter": {
     "level": "extensions",
     "note": "Write a Python plugin that exports texture channels using your preferred preset.",
     "url": "https://adobedocs.github.io/painter-python-api/guides/creating-python-plugin/"
@@ -544,6 +669,11 @@
     "note": "Build a custom browser from source to change the layout of vertical tabs.",
     "url": "https://github.com/zen-browser/desktop"
   },
+  "Firefox": {
+    "level": "source",
+    "note": "Firefox’s code is open source, so you can change it and build your own copy.",
+    "url": "https://github.com/mozilla-firefox/firefox"
+  },
   "dbdiagram.io": {
     "level": "extensions",
     "note": "On a paid plan, use the API to update diagrams from schema changes and generate embed links.",
@@ -563,5 +693,110 @@
     "level": "source",
     "note": "Modify the whiteboard interface in the tldraw.com client and test it locally with the sync service.",
     "url": "https://github.com/tldraw/tldraw/tree/main/apps/dotcom"
+  },
+  "LibreOffice Calc": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "GenOffice Sheets": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "AFFiNE": {
+    "level": "source",
+    "note": "Edit the MIT-licensed community edition to change how pages and whiteboards work, then host your own build.",
+    "url": "https://github.com/toeverything/AFFiNE"
+  },
+  "MarkText": {
+    "level": "source",
+    "note": "Pick a theme, or change the code. MarkText is open source.",
+    "url": "https://github.com/marktext/marktext"
+  },
+  "Zettlr": {
+    "level": "source",
+    "note": "Write your own CSS and reusable snippets, or change the code. Zettlr is open source.",
+    "url": "https://github.com/Zettlr/Zettlr"
+  },
+  "Vikunja": {
+    "level": "source",
+    "note": "Edit the web app or the server to change how tasks and projects behave, then host your own build.",
+    "url": "https://github.com/go-vikunja/vikunja"
+  },
+  "LibreOffice Writer": {
+    "level": "source",
+    "note": "LibreOffice is open source. You can also install extensions from its site or write your own macros.",
+    "url": "https://extensions.libreoffice.org/"
+  },
+  "ONLYOFFICE Document Editor": {
+    "level": "source",
+    "note": "ONLYOFFICE is open source, so you can change the code.",
+    "url": "https://github.com/ONLYOFFICE/DesktopEditors"
+  },
+  "GenOffice Docs": {
+    "level": "source",
+    "note": "GenOffice is open source, so you can change the code.",
+    "url": "https://github.com/genspark-ai/genoffice"
+  },
+  "Concat": {
+    "level": "source",
+    "note": "Concat’s code is public, so you can change it and build your own copy.",
+    "url": "https://github.com/jub0t/Concat"
+  },
+  "DbGate": {
+    "level": "source",
+    "note": "Install DbGate plug-ins for more database drivers and file formats, or modify the GPL-3.0 source.",
+    "url": "https://github.com/dbgate/dbgate/blob/v7.4.0/README.md"
+  },
+  "ChartDB": {
+    "level": "source",
+    "note": "ChartDB’s code is public, so you can change it and run your own copy.",
+    "url": "https://github.com/chartdb/chartdb"
+  },
+  "darktable": {
+    "level": "source",
+    "note": "darktable’s code is public, so you can change it and build your own copy. You can also add small tools with scripts.",
+    "url": "https://github.com/darktable-org/darktable"
+  },
+  "RawTherapee": {
+    "level": "source",
+    "note": "RawTherapee’s code is public, so you can change it and build your own copy.",
+    "url": "https://raw.githubusercontent.com/rawtherapee/RawTherapee/dev/README.md"
+  },
+  "Umami": {
+    "level": "source",
+    "note": "Umami’s code is public, so you can change it and run your own copy.",
+    "url": "https://github.com/umami-software/umami"
+  },
+  "Thunderbird": {
+    "level": "source",
+    "note": "Thunderbird’s code is public, so you can change it and build your own copy. Add-ons can add features without that.",
+    "url": "https://github.com/thunderbird/thunderbird-desktop"
+  },
+  "Meetily": {
+    "level": "settings",
+    "note": "Choose which AI writes the summary: the built-in one, Ollama, Claude, Groq, OpenRouter or your own OpenAI-compatible server.",
+    "url": "https://github.com/Zackriya-Solutions/meetily/blob/v0.5.1/README.md"
+  },
+  "Anarlog": {
+    "level": "settings",
+    "note": "Choose the transcription model and the summary model separately, on your computer or online.",
+    "url": "https://docs.anarlog.so/models-and-providers"
+  },
+  "Yogurt": {
+    "level": "settings",
+    "note": "Turn on AI apps in Settings to let another assistant read your meetings. It’s off by default, and a second setting lets the assistant make changes.",
+    "url": "https://github.com/FrigadeHQ/yogurt/blob/v0.3.126/README.md"
+  },
+  "Google Drive": {
+    "level": "extensions",
+    "note": "Use the Google Drive API to automate file uploads and sharing.",
+    "url": "https://developers.google.com/workspace/drive/api/guides/about-sdk"
+  },
+  "Loom": {
+    "level": "settings",
+    "note": "Connect Loom to tools such as Slack and Jira through its integrations.",
+    "url": "https://www.loom.com/integrations"
   }
 }

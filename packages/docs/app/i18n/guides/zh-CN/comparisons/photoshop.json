@@ -1,0 +1,764 @@
+{
+  "units": {
+    "alt:photoshop:lead": {
+      "h": "0a3645beb1e9",
+      "t": "客户只想改海报上的一个词。把 PSD 发回 Photoshop 后，**文字、效果和图层还能编辑吗**？"
+    },
+    "alt:photoshop:overview": {
+      "h": "18b1729dff6a",
+      "t": "在插件、动作和精细的发丝选区方面，Photoshop 仍有优势。切换前，可以试着替换一个您曾发给客户的 PSD 中的徽标，或编辑其中的标题。"
+    },
+    "alt:photoshop:heroNote": {
+      "h": "43ed2e771b1c",
+      "t": "海报、画笔、抠图和蒙版示例使用的是 Mac 版 PhotoCraft。这里提供的版本在浏览器中运行。"
+    },
+    "alt:photoshop:orig.intro": {
+      "h": "e8f4bdf7e411",
+      "t": "如果**客户希望收到仍可编辑智能对象的分层文件**，保留 Photoshop 值得考虑。"
+    },
+    "alt:photoshop:orig.rev.intro": {
+      "h": "bf6e44c734db",
+      "t": "如果客户发来分层设计，并希望您交回可直接编辑的文件，**Photoshop 能保留最多的编辑选项**。关键是，您是否经常用到这些功能，值得每月继续付费。"
+    },
+    "alt:photoshop:orig.rev.good[0]": {
+      "h": "87490c9bb42e",
+      "t": "**Photoshop 在复杂抠图和修复方面更胜一筹。**点击一次就保留了猫头鹰轻柔细碎的羽毛；内容识别填充则用看起来大致自然的沙漠替换了一辆巴士。"
+    },
+    "alt:photoshop:orig.rev.good[1]": {
+      "h": "dff7aa05b745",
+      "t": "**您的 PSD 会保留所有可编辑内容。**文字、调整图层和智能对象（可在一个位置替换的图稿）都能继续编辑，因此在一组样机中更新徽标可能只需改一次。"
+    },
+    "alt:photoshop:orig.rev.good[2]": {
+      "h": "975d920935f8",
+      "t": "**它可以运行您的插件和动作。**Photoshop 的面板无法在 PhotoCraft 中加载；如果某个动作包含 PhotoCraft 不支持的步骤，也可能会在那里停住。"
+    },
+    "alt:photoshop:orig.rev.good[3]": {
+      "h": "85caa0312201",
+      "t": "**小画笔快速描线。** 紧密的圈形在 Photoshop 里画得很顺滑，在 PhotoCraft for Mac 里则有棱角。"
+    },
+    "alt:photoshop:orig.rev.bad[0]": {
+      "h": "3464952d9f89",
+      "t": "**美国年付方案中，Photoshop 单应用每月 $22.99，搭配 Lightroom 则每月 $19.99。**提前取消可能仍需支付费用。"
+    },
+    "alt:photoshop:orig.rev.bad[1]": {
+      "h": "288f1f17e3d5",
+      "t": "**崩溃可能导致工作丢失。**Photoshop 会尝试恢复文件，但上次恢复副本之后的修改可能会丢失。"
+    },
+    "alt:photoshop:orig.rev.bad[2]": {
+      "h": "e056d517cf82",
+      "t": "**简单编辑也可能要点开很多菜单。**如果您主要是添加说明文字和调整颜色，Compositor 能让图片有更多展示空间。"
+    },
+    "alt:photoshop:orig.rev.q[0].text": {
+      "h": "443a3fdd20df",
+      "t": "我真的受够了每月花 $90 订阅 Photoshop、Illustrator 和 Acrobat……"
+    },
+    "alt:photoshop:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:photoshop:orig.rev.link": {
+      "h": "31dbf74a4463",
+      "t": "访问 Adobe Photoshop"
+    },
+    "alt:photoshop:orig.rev.qa[0].q": {
+      "h": "d573db15624a",
+      "t": "提前取消 Photoshop 需要付费吗？"
+    },
+    "alt:photoshop:orig.rev.qa[0].a": {
+      "h": "19f1596c839d",
+      "t": "在美国按月付费的年付套餐中，Adobe 表示在 14 天后取消可能要支付剩余余额的一半。还剩三个月、每次 $22.99 的情况下，大约是 $34。\n\n加州和美国以外的条款会有所不同。"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[0]": {
+      "h": "ad19cc3e52b1",
+      "t": "Adobe 关于取消费用的 Acrobat 常见问题"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[1]": {
+      "h": "e994f11fa3eb",
+      "t": "Adobe 订阅条款"
+    },
+    "alt:photoshop:orig.rev.qa[0].sources[2]": {
+      "h": "69c4aa8868ec",
+      "t": "Photoshop 方案和价格"
+    },
+    "alt:photoshop:orig.rev.qa[1].q": {
+      "h": "03920927574b",
+      "t": "还能一次性购买 Photoshop 吗？"
+    },
+    "alt:photoshop:orig.rev.qa[1].a": {
+      "h": "2510b167673e",
+      "t": "Photoshop 需要订阅。价格更低的 Photoshop Elements 可以一次性付款购买，但三年许可证到期后，编辑器将无法打开。"
+    },
+    "alt:photoshop:orig.rev.qa[1].sources[0]": {
+      "h": "1c61dbee8aaa",
+      "t": "Adobe 关于 Photoshop Elements 的常见问题"
+    },
+    "alt:photoshop:orig.rev.qa[2].q": {
+      "h": "70b0ccf75d0f",
+      "t": "可以关闭 Photoshop 中的 AI 功能吗？"
+    },
+    "alt:photoshop:orig.rev.qa[2].a": {
+      "h": "27d3b85262a6",
+      "t": "从 28.1 版本开始，在 Mac 的“设置”或 Windows 的“首选项”中，找到 Generative AI 下的 Enable Generative AI features 并取消勾选。Generative Fill 等 Adobe 工具仍会显示，但处于禁用状态；已安装的 AI 插件仍可使用。"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[0]": {
+      "h": "2138844a4a51",
+      "t": "Adobe 提供的操作步骤"
+    },
+    "alt:photoshop:orig.rev.qa[2].sources[1]": {
+      "h": "c9203324ae2c",
+      "t": "Adobe 关于关闭功能的说明"
+    },
+    "alt:photoshop:orig.rev.qa[3].q": {
+      "h": "71f440ecfc79",
+      "t": "Photoshop 崩溃后还能找回作品吗？"
+    },
+    "alt:photoshop:orig.rev.qa[3].a": {
+      "h": "c34468e47832",
+      "t": "Photoshop 通常每十分钟保存一次恢复副本，并在重新启动时尝试打开它，因此之后的修改仍可能丢失。若想缩短间隔，请在 Mac 的“设置”或 Windows 的“首选项”中打开 File Handling，将间隔设为五分钟。"
+    },
+    "alt:photoshop:orig.rev.qa[3].sources[0]": {
+      "h": "e587154e1d3d",
+      "t": "Adobe 关于防止作品丢失的说明"
+    },
+    "alt:photoshop:app:photocraft.intro": {
+      "h": "3b4759adf4e5",
+      "t": "**PhotoCraft 的体验最接近 Photoshop**，支持离线使用且无需账号，但这一早期版本无法运行 Photoshop 插件。开发者可以使用 PhotoCraft 独立的命令行应用通过 MCP 检查文件并导出图层。"
+    },
+    "alt:photoshop:app:photocraft.rev.intro": {
+      "h": "07b029a11683",
+      "t": "**Photoshop 用户会熟悉这些面板和快捷键。** PhotoCraft 可在 Mac、Windows 和 Linux 上离线使用，无需账号或订阅。"
+    },
+    "alt:photoshop:app:photocraft.rev.good[0]": {
+      "h": "d1fd0585de0d",
+      "t": "**队友可以在 Photoshop 中继续操作。** 海报上的新城市名称在 PSD 中仍可编辑，并保留了字体、字号和间距。"
+    },
+    "alt:photoshop:app:photocraft.rev.good[1]": {
+      "h": "ec282e19a838",
+      "t": "**无需抠出任一张照片，就能将两张照片融合在一起。**“滤色”混合模式可以让灯塔和海岸透过山景照片显示出来，直到您切换回“正常”。"
+    },
+    "alt:photoshop:app:photocraft.rev.good[2]": {
+      "h": "7158940a9d58",
+      "t": "**之后仍可优化抠图。** 保存并重新打开项目后，蒙版仍可编辑。"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[0]": {
+      "h": "564d5af29c83",
+      "t": "**用户报告了崩溃和菜单缓慢的问题。** 一位用户等待了几秒钟菜单才打开。"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[1]": {
+      "h": "e6a11a6da05d",
+      "t": "**快速曲线在 Mac 应用里可能有棱角。** 小号硬边画笔在紧密的圈形里留下了拐角。用鼠标在网页版里快速描线则很顺滑。"
+    },
+    "alt:photoshop:app:photocraft.rev.bad[2]": {
+      "h": "a2f1520a5e0c",
+      "t": "**细边只能自己手工收尾。** PhotoCraft 在我们猫头鹰的羽毛周围留下了很多背景，Photoshop 则抠得很干净。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].text": {
+      "h": "0d2117d7eff4",
+      "t": "……我下载了 PhotoCraft……之后就没再回头。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].text": {
+      "h": "eae2c4cc403a",
+      "t": "我打开了这个程序，它和我熟悉并喜欢的那个程序非常像。不过，里面的错误多到无法使用。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].text": {
+      "h": "69e480d7fc33",
+      "t": "PhotoCraft 很不稳定，我工作时它会意外关闭。最常发生在我选中两个图层并将它们合并时。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].text": {
+      "h": "1ccc861e6edf",
+      "t": "画笔的表现让人根本没法用。这对我的工作流程至关重要。"
+    },
+    "alt:photoshop:app:photocraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:photoshop:app:photocraft.rev.clip.alt": {
+      "h": "a4eb6e095a81",
+      "t": "在 PhotoCraft 中，将马特洪峰照片叠加在赫塞塔角海岸照片上。在混合模式菜单中选择 Screen，海岸和灯塔就会透出来，然后将图层恢复为 Normal。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].q": {
+      "h": "1f1d973f2113",
+      "t": "可以把 Photoshop 画笔导入 PhotoCraft 吗？"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].a": {
+      "h": "5c76dab52ed7",
+      "t": "你可以在 Brushes 面板中通过 Import Brushes 载入 ABR 文件。我们还没把导入的画笔与 Photoshop 原版画笔做对比。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[0]": {
+      "h": "5d1da77c6790",
+      "t": "PhotoCraft 的文件格式说明"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[0].sources[1]": {
+      "h": "8e3a53d371c7",
+      "t": "它的功能清单"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].q": {
+      "h": "8d86dbc7897c",
+      "t": "PhotoCraft 支持绘图板吗？"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].a": {
+      "h": "a84325712bf8",
+      "t": "我们还没有试过平板，但 PhotoCraft 声称在 Mac、Windows 和 Linux 上支持压感。在 Windows 上，倾斜需要兼容的平板并启用 WinTab。\n\n一位 Windows 用户报告压感突然跳变，另一份报告称 0.24.6 版本中平板按键失效。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[0]": {
+      "h": "73501bcb3d0f",
+      "t": "PhotoCraft 的绘图板支持说明"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[1]": {
+      "h": "a5c8e90d6fb1",
+      "t": "关于 Windows 压感问题的反馈"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[1].sources[2]": {
+      "h": "751a7a3e5fd3",
+      "t": "关于按键问题的反馈"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].q": {
+      "h": "4755ed95d737",
+      "t": "PhotoCraft 有 Generative Fill 吗？"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].a": {
+      "h": "577fc1d3d810",
+      "t": "PhotoCraft 没有内置 Generative Fill。免费的 OpenFill 测试版说明，它可以在较新的显卡或 Apple 芯片 Mac 上，根据提示词填充选区。\n\n其付费云端选项会将图片副本发送到该服务。我们还没有试用过；其说明仅涵盖 PhotoCraft 至 0.23 版本。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[2].sources[0]": {
+      "h": "bddc34516569",
+      "t": "GitHub 上的 OpenFill"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].q": {
+      "h": "64604fc016a5",
+      "t": "PhotoCraft 能在较旧的 Mac 或 Linux 上运行吗？"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].a": {
+      "h": "cdd2203d2547",
+      "t": "PhotoCraft 为 Linux 提供 Flatpak 和 AppImage，也支持 Apple 芯片和 Intel Mac。几位将旧款 Intel Mac 打补丁升级到 macOS 15 的用户无法启动 Mac 应用，包括 0.24.6 版本。"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[0]": {
+      "h": "0d5e57808362",
+      "t": "PhotoCraft 的下载"
+    },
+    "alt:photoshop:app:photocraft.rev.qa[3].sources[1]": {
+      "h": "fac47862c478",
+      "t": "旧款 Mac 用户的反馈"
+    },
+    "alt:photoshop:app:compositor.intro": {
+      "h": "a649f71f5243",
+      "t": "在运行 macOS 26 或更高版本的 Apple 芯片 Mac 上，**Compositor 为画布留出了更多空间**。它可选的 MCP 连接能让 AI 助手编辑已打开的项目。"
+    },
+    "alt:photoshop:app:compositor.rev.intro": {
+      "h": "3d6919f9744d",
+      "t": "Compositor 免费，由一人维护。"
+    },
+    "alt:photoshop:app:compositor.rev.good[0]": {
+      "h": "dc762a0ab207",
+      "t": "**面板更少，图片显示空间更大。**许多 Photoshop 快捷键也能用，按 ⌘F 可按名称查找工具和命令。"
+    },
+    "alt:photoshop:app:compositor.rev.good[1]": {
+      "h": "54e7add5fa14",
+      "t": "**Compositor 在猫头鹰羽毛周围留下的背景比 PhotoCraft 更少。** 边缘仍需要稍加清理。"
+    },
+    "alt:photoshop:app:compositor.rev.good[2]": {
+      "h": "ab9ce86acfee",
+      "t": "**用户的请求确实会落实。** GitHub 上有人提出了修剪和分层 PSD 导出需求，这两项功能现在都已加入应用。"
+    },
+    "alt:photoshop:app:compositor.rev.bad[0]": {
+      "h": "895d4bb4c4cb",
+      "t": "**颜色可能偏移，字母可能消失。** 哈勃照片中的绿色阴影变成了黄色，城市名称在屏幕上和导出图片中都丢失了最后一个字母。"
+    },
+    "alt:photoshop:app:compositor.rev.bad[1]": {
+      "h": "afaa7de36f15",
+      "t": "**导出 PSD 后，标题可能需要重新输入。** Compositor 可能会丢弃调整，并把图形或文字变成像素。"
+    },
+    "alt:photoshop:app:compositor.rev.bad[2]": {
+      "h": "7f47506fb417",
+      "t": "**它无法在所有 Mac 上打开。** 你需要 Apple 芯片和 macOS 26 或更高版本；使用 macOS 15 的用户就遇到过无法打开的情况。"
+    },
+    "alt:photoshop:app:compositor.rev.q[0].text": {
+      "h": "946d81c4af0e",
+      "t": "我尤其喜欢它在 Apple Silicon 上的原生体验、非破坏性工作流程、基于图层的编辑方式，以及整体上类似 Photoshop 的设计。"
+    },
+    "alt:photoshop:app:compositor.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].text": {
+      "h": "9671133bbd36",
+      "t": "开发者似乎明确决定不支持 Sequoia OS 15.x，所以 Compositor 目前无法在我的 M1 iMac 上运行，尽管它是 Universal 二进制文件。"
+    },
+    "alt:photoshop:app:compositor.rev.q[1].source": {
+      "h": "91939820d0f7",
+      "t": "OSXDaily，2026"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].text": {
+      "h": "b833b3b6eb19",
+      "t": "我一直在试用它（因为启动快，界面也清爽），但总会遇到工作流程上的问题。"
+    },
+    "alt:photoshop:app:compositor.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].q": {
+      "h": "8c1c6b9ec678",
+      "t": "Compositor 有 Windows 版吗？"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].a": {
+      "h": "a1db15b5b9e5",
+      "t": "**Windows 和 Linux 上只有非官方版本。** Compositor 的作者没有审核或支持这些版本，因此在 Mac 以外的平台上，PhotoCraft 更容易上手。"
+    },
+    "alt:photoshop:app:compositor.rev.qa[0].sources[0]": {
+      "h": "f3026040e2f6",
+      "t": "其他平台上的 Compositor"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].q": {
+      "h": "51c1c3cf21e9",
+      "t": "Compositor 能打开我所有的 PSD 文件吗？"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].a": {
+      "h": "834b3b982978",
+      "t": "Compositor 2.1.1 无法打开我们的 32 位 PSD 文件；在两个包含智能对象的小样本中，智能对象都被合并了。请先阅读导入警告，并在副本上操作。\n\n代码支持 8 位和 16 位 RGB 或 CMYK 文件，但不支持灰度文件。README 仍只列出 8 位 RGB。"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[0]": {
+      "h": "c847bd470969",
+      "t": "Compositor 支持导入的内容"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[1]": {
+      "h": "f24eb01fbce4",
+      "t": "读取 PSD 文件的代码"
+    },
+    "alt:photoshop:app:compositor.rev.qa[1].sources[2]": {
+      "h": "c4d992d36b72",
+      "t": "我们的 PSD 测试"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].q": {
+      "h": "1a6359da26cd",
+      "t": "Compositor 能编辑 RAW 照片吗？"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].a": {
+      "h": "99bb4fd439cf",
+      "t": "Compositor 的文档介绍了 RAW 照片处理步骤和 Camera Raw 滤镜，可用于调整光线、颜色、细节和镜头校正。我们还没有试用过。"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[0]": {
+      "h": "699856419c03",
+      "t": "打开 RAW 照片"
+    },
+    "alt:photoshop:app:compositor.rev.qa[2].sources[1]": {
+      "h": "f27e3c08f750",
+      "t": "Camera Raw 滤镜"
+    },
+    "alt:photoshop:app:gimp.intro": {
+      "h": "2842aeb3b1bf",
+      "t": "GIMP 是一款免费的照片编辑器，适合希望**自定义滤镜或批量自动处理图片**的用户。我们的测试结果仅涵盖 Linux 上的 GIMP 3.2.2。"
+    },
+    "alt:photoshop:app:gimp.rev.intro": {
+      "h": "e0ad8b205087",
+      "t": "如果你习惯了 Photoshop，**请给自己留出时间去适应 GIMP**。"
+    },
+    "alt:photoshop:app:gimp.rev.good[0]": {
+      "h": "a6ffc6975edc",
+      "t": "**无需订阅。** 这个社区项目采用 GPL 许可，免费提供 Linux、Windows 和 Mac 版本。"
+    },
+    "alt:photoshop:app:gimp.rev.good[1]": {
+      "h": "bd4b11e0bd17",
+      "t": "**保存为 GIMP 自有格式可继续编辑蒙版和滤镜。** 重新打开文件后，仍可在蒙版上绘制，也可隐藏、重新排序和调整滤镜。"
+    },
+    "alt:photoshop:app:gimp.rev.good[2]": {
+      "h": "1f8640b2f3bf",
+      "t": "**使用脚本一次转换多张图片。** GIMP 也支持插件。"
+    },
+    "alt:photoshop:app:gimp.rev.bad[0]": {
+      "h": "139febadc106",
+      "t": "**熟悉的编辑操作可能需要重新学习。** 一位 Photoshop 用户使用 GIMP 多年后，仍觉得一些基本操作很难完成。"
+    },
+    "alt:photoshop:app:gimp.rev.bad[1]": {
+      "h": "cb77a23a6ae9",
+      "t": "**Photoshop 自动化情况不明。** 我们无法在 GIMP 中测试 Photoshop 动作或面板。"
+    },
+    "alt:photoshop:app:gimp.rev.bad[2]": {
+      "h": "b05f65a36245",
+      "t": "**文本变成了像素，Curves 图层恢复后为空。** 在这个 PSD 中，其他图层和蒙版在导入和导出后都保留完好。"
+    },
+    "alt:photoshop:app:gimp.rev.q[0].text": {
+      "h": "17c19626ff0b",
+      "t": "这么多年过去了，在 Photoshop 里轻而易举的一些简单操作，在 GIMP 里做起来仍然很痛苦。"
+    },
+    "alt:photoshop:app:gimp.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News，2025"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].q": {
+      "h": "2d0cb3a68e30",
+      "t": "我可以用脚本批量处理 GIMP 任务，而不用手动逐个处理文件吗？"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].a": {
+      "h": "9f70db577e9b",
+      "t": "**可以，使用脚本即可。** 在 Linux 上，一个简短的 Python 脚本一次运行就将三张大型 PNG 转换成了较小的 JPEG。我们没有找到内置的批量转换菜单项，因此您可能需要编写或寻找脚本。"
+    },
+    "alt:photoshop:app:gimp.rev.qa[0].sources[0]": {
+      "h": "6b43dccbb671",
+      "t": "GIMP 的项目元数据"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].q": {
+      "h": "06cfdd3f7beb",
+      "t": "GIMP 还在更新吗，还是已经是过时软件？"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].a": {
+      "h": "274b02455f97",
+      "t": "**GIMP 仍在持续更新。** 2026 年的 3.2 系列包含针对 Mac 和 Windows 的修复。"
+    },
+    "alt:photoshop:app:gimp.rev.qa[1].sources[0]": {
+      "h": "cf313684d75f",
+      "t": "GIMP 的版本发布列表"
+    },
+    "alt:photoshop:out:gimp.action": {
+      "h": "741ba3f8fe80",
+      "t": "访问 GIMP"
+    },
+    "alt:photoshop:cred[0].text": {
+      "h": "4c5ca9c8d695",
+      "t": "PhotoCraft 图片：网页版。"
+    },
+    "orig:photoshop:plans": {
+      "h": "203c94b75c74",
+      "t": "Adobe 摄影计划包含 Photoshop 和 Lightroom，在美国**每月 $19.99**，按月付费，但需承诺订阅一年。\n\n如果您为了 Lightroom 保留这项计划，换用其他照片编辑器并不能省钱。价格核实于 2026 年 12 月。"
+    },
+    "orig:photoshop:guideLink": {
+      "h": "90710b6964b9",
+      "t": "比较免费的 Photoshop 替代品"
+    },
+    "orig:photoshop:win.alt": {
+      "h": "ce13a8615411",
+      "t": "Photoshop 中打开了同一张高山湖泊照片"
+    },
+    "orig:photoshop:slides[0].alt": {
+      "h": "c865fd963fca",
+      "t": "Photoshop 中显示“曲线”属性的日落图像"
+    },
+    "orig:photoshop:slides[1].alt": {
+      "h": "d1c30dc7eaee",
+      "t": "Photoshop 中图层相同的 Riviera 海报"
+    },
+    "orig:photoshop:ch[0].fit": {
+      "h": "3ef03d63a654",
+      "t": "适合无需安装、直接在浏览器中编辑"
+    },
+    "orig:photoshop:ch[1].fit": {
+      "h": "71358098e51e",
+      "t": "适合绘画和数字绘画"
+    },
+    "orig:photoshop:perf.summary": {
+      "h": "ac10cb3106e2",
+      "t": "**Photoshop 在三项任务中都最快**，这是在 Mac 上与 GIMP 和 PhotoCraft 进行测试得出的结果。在另一项使用更大文件的单独测试中，Compositor 导出一张 PNG 的时间约为 PhotoCraft 所用时间的一半。"
+    },
+    "orig:photoshop:perf.scope": {
+      "h": "1f70bee3c045",
+      "t": "两次 Mac 测试和一次 Linux 测试，每次包含三项任务 · 2026 年 12 月 26 日和 27 日"
+    },
+    "orig:photoshop:perf.method": {
+      "h": "16e4afc8b87e",
+      "t": "我们在同一台 Mac mini (M4, 10 核, 16 GB 内存, macOS 26.6.2, 1920 × 1080 显示器) 上运行了 Mac 版 Compositor 1.9.5 (build 91)，以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。两款应用均离线运行。我们尚未对本页部分功能核查所用的版本 Compositor 2.1.1 进行计时。我们使用了一个合成的未压缩 8192 × 6144 RGB PSD (604 MB)，其中包含三个不透明的 8-bit 光栅图层。在每轮 PhotoCraft 测试开始前，我们都将“文件夹”窗口恢复到相同的初始状态。2026 年 12 月 26 日，两款应用分别在独立会话中各导出两份文件三次。12 月 27 日，两款应用在同一台 Mac 上轮流率先打开文件，共进行五轮。每项任务均以中间值时间作为最终计时。打开时间从在文件选择器中确认文件开始，到最后一次可见变化结束，其中包括 PhotoCraft 的内存提示，以及点击中间图层后的响应时间。PhotoCraft 的计时还包括所选图层周围闪烁的轮廓。即使不计闪烁，打开耗时仍约为三秒，PhotoCraft 的评级依然为 C。PNG 导出和分层 PSD 保存的计时从发出命令开始，到文件最后一次变化结束，不包括输入路径和五秒稳定性检查。我们在查看计时结果之前亲自检查了每张成品图片，并逐像素核验了 PNG、PSD 预览以及全部三个图层的每一个像素。由于这些都是简单的图像图层，本次测试无法说明文本、蒙版或效果是否仍可编辑。我们在另一项单独测试中对 Photoshop 与 GIMP 和 PhotoCraft 进行了计时，结果见下文。"
+    },
+    "orig:photoshop:perf.limits": {
+      "h": "3c5549e0e04b",
+      "t": "Photoshop 的任务由脚本运行，因此其耗时不包括菜单和对话框。我们尚未对 Photoshop 与 Compositor 进行计时对比。这些文件只有简单的图像图层。"
+    },
+    "orig:photoshop:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "计时方法和每轮测试详情"
+    },
+    "orig:photoshop:st:color-adjustments.heading": {
+      "h": "f2a2fbd8c342",
+      "t": "颜色匹配得怎么样？"
+    },
+    "orig:photoshop:st:color-adjustments.body": {
+      "h": "243d3aee113a",
+      "t": "三款 Mac 应用都保留了这张哈勃照片中的 12 个图层，但只有两款保留了原始颜色。Photoshop 与原图完全一致，PhotoCraft 的版本也几乎看不出区别。Compositor 则把星云变成了黄色。它导出的 PNG 中，每个像素的蓝色值都是零。"
+    },
+    "orig:photoshop:st:color-adjustments.img[0].alt": {
+      "h": "4160f92ef9db",
+      "t": "Bug 星云中的绿色与金色云团，在 Photoshop 中与原图完全一致"
+    },
+    "orig:photoshop:st:color-adjustments.img[1].alt": {
+      "h": "631eef3baa62",
+      "t": "PhotoCraft 中相同的绿色阴影和金色高光"
+    },
+    "orig:photoshop:st:color-adjustments.img[2].alt": {
+      "h": "de6abc3108b5",
+      "t": "Compositor 中的云团和阴影变成黄色"
+    },
+    "orig:photoshop:st:color-adjustments.credit[0]": {
+      "h": "8addad66a108",
+      "t": "ESA/NASA & Albert Zijlstra"
+    },
+    "orig:photoshop:st:color-adjustments.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:color-adjustments.credit[2]": {
+      "h": "c46701fbec13",
+      "t": "CC BY 4.0"
+    },
+    "orig:photoshop:st:color-adjustments.credit[3]": {
+      "h": "a137f17a19a0",
+      "t": " · "
+    },
+    "orig:photoshop:st:color-adjustments.credit[4]": {
+      "h": "cbabd1039ec1",
+      "t": "查看两项颜色测试"
+    },
+    "orig:photoshop:st:template-test.heading": {
+      "h": "dfe3d4091716",
+      "t": "还能继续编辑 Photoshop 模板吗？"
+    },
+    "orig:photoshop:st:template-test.result": {
+      "h": "6fff6310df98",
+      "t": "旅行海报应该很容易重复使用：换个城市，保留原设计。我们在 Mac 应用中把 Nice 改成 Lyon 后，Photoshop 和 PhotoCraft 都导出了完整的城市名。Compositor 导出的 PNG 中，城市名只剩 LYO。"
+    },
+    "orig:photoshop:st:template-test.advice": {
+      "h": "22064e80ec57",
+      "t": "缺少字体也可能改变 Photoshop 中的版式。本例中，三款应用使用的同一台 Mac 都安装了 Arial Bold。PhotoCraft 的 PSD 在 Photoshop 中仍可编辑城市名。Compositor 1.9.5 则把它转成了图像，连缺失的字母也一并保留。"
+    },
+    "orig:photoshop:st:template-test.orig.alt": {
+      "h": "ad2bb494efdc",
+      "t": "Riviera 旅行海报，日期上方、山丘和落日下方印有 NICE"
+    },
+    "orig:photoshop:st:template-test.orig.action": {
+      "h": "4443c58fb68b",
+      "t": "下载可编辑的海报（PSD）"
+    },
+    "orig:photoshop:st:template-test.img[0].alt": {
+      "h": "2afc0e33e412",
+      "t": "Photoshop 中，日期上方居中显示 LYON"
+    },
+    "orig:photoshop:st:template-test.img[1].alt": {
+      "h": "3ecce98b98d2",
+      "t": "PhotoCraft 中，日期上方显示完整的 LYON 四个字母"
+    },
+    "orig:photoshop:st:template-test.img[2].alt": {
+      "h": "48f79c476fc3",
+      "t": "Compositor 中，日期上方只显示 LYO"
+    },
+    "orig:photoshop:st:template-test.evidence": {
+      "h": "d53a6ff03d85",
+      "t": "比较原始文字和导出结果"
+    },
+    "orig:photoshop:st:template-test.more.heading": {
+      "h": "c3d7482e50fc",
+      "t": "图层和智能对象"
+    },
+    "orig:photoshop:st:template-test.more.body": {
+      "h": "3e9044607bf5",
+      "t": "如果客户下周要更换产品图，智能对象可以在版面中保留原始素材。在两个包含智能对象的小型示例文件中，PhotoCraft 将其保留为智能对象。Compositor 则把它们转换成普通图像图层。您仍然可以移动图片，但会失去与原始素材的链接。"
+    },
+    "orig:photoshop:st:template-test.more.label": {
+      "h": "1108df32796c",
+      "t": "查看文件测试结果"
+    },
+    "orig:photoshop:st:photocraft-cutouts.heading": {
+      "h": "1c299a007716",
+      "t": "哪款抠图能保留细小的羽毛？"
+    },
+    "orig:photoshop:st:photocraft-cutouts.body": {
+      "h": "4b2e1b0799e5",
+      "t": "Photoshop 只需点击一次，就保留了猫头鹰脸部周围轻柔细软的羽毛。**PhotoCraft 保留了大部分背景。**在猫头鹰周围框选有所帮助，但会裁掉细小的羽毛。Compositor 几乎移除了全部背景，只留下细细的边缘和耳羽之间的一块背景。这些都是 Mac 应用，分别为 PhotoCraft 0.24.6 和 Compositor 2.1.1。"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[0].alt": {
+      "h": "16c3c03b2ac5",
+      "t": "在 Photoshop 中干净抠出的猫头鹰，属性面板中显示其图层蒙版"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[1].alt": {
+      "h": "1f98bc2940c9",
+      "t": "在 PhotoCraft 中点击一次后的同一只猫头鹰，大部分背景仍未移除"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[2].alt": {
+      "h": "69afae2c877d",
+      "t": "在 PhotoCraft 中框选后的猫头鹰，头部后方和两耳之间仍留有背景"
+    },
+    "orig:photoshop:st:photocraft-cutouts.img[3].alt": {
+      "h": "ba36f201fc67",
+      "t": "在 Compositor 中抠出的同一只猫头鹰，左耳羽毛之间仍留有一块背景"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[0]": {
+      "h": "a27a4e22587f",
+      "t": "indygnome"
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[1]": {
+      "h": "d03502c43d74",
+      "t": ", "
+    },
+    "orig:photoshop:st:photocraft-cutouts.credit[2]": {
+      "h": "9228def1f653",
+      "t": "CC BY 2.0"
+    },
+    "orig:photoshop:st:compositor-removing-objects.heading": {
+      "h": "d0fdfa8b5a31",
+      "t": "移除大型物体后，还需要处理多少？"
+    },
+    "orig:photoshop:st:compositor-removing-objects.body": {
+      "h": "6b345e7be323",
+      "t": "**公交车后面的山坡暴露了这两款免费应用的编辑痕迹**。Compositor 把山坡切得界线分明，还把天空涂抹得模糊一片，而 PhotoCraft 则重复粘贴了岩石纹理，并留下了轮廓。\n\nPhotoshop 的沙漠画面看起来大体可信。三款 Mac 应用在柔和背景上都能干净地去除小亮星点。"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[0].alt": {
+      "h": "04a1b65e6e11",
+      "t": "沙漠中的废弃巴士，在 Compositor 中用套索工具勾勒出轮廓"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[1].alt": {
+      "h": "f99ab609f39c",
+      "t": "Photoshop 中，巴士被替换为沙地"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[2].alt": {
+      "h": "a534ea626cee",
+      "t": "Compositor 中，巴士被替换为沙地，但山坡被生硬截断，天空还留下了一块浅色涂抹痕迹"
+    },
+    "orig:photoshop:st:compositor-removing-objects.img[3].alt": {
+      "h": "005e74d618b4",
+      "t": "PhotoCraft 中，巴士被粗糙且重复的岩石纹理覆盖"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[0]": {
+      "h": "3198150cc692",
+      "t": "Pablo Garcia Saldaña"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[1]": {
+      "h": "d03502c43d74",
+      "t": "，"
+    },
+    "orig:photoshop:st:compositor-removing-objects.credit[2]": {
+      "h": "5ff11ab00565",
+      "t": "CC0 1.0"
+    },
+    "cmp:photoshop:trial.summary": {
+      "h": "30db4e5f5a13",
+      "t": "**Compositor 在同一台 Mac 上打开一个 604 MB PSD 并导出全尺寸 PNG 的耗时，约为 PhotoCraft 的一半**。它保存分层 PSD 的速度也更快，约快三分之一秒。"
+    },
+    "cmp:photoshop:trial.method": {
+      "h": "16e4afc8b87e",
+      "t": "我们在同一台 Mac mini (M4, 10 核, 16 GB 内存, macOS 26.6.2, 1920 × 1080 显示器) 上运行了 Mac 版 Compositor 1.9.5 (build 91)，以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。两款应用均离线运行。我们尚未对本页部分功能核查所用的版本 Compositor 2.1.1 进行计时。我们使用了一个合成的未压缩 8192 × 6144 RGB PSD (604 MB)，其中包含三个不透明的 8-bit 光栅图层。在每轮 PhotoCraft 测试开始前，我们都将“文件夹”窗口恢复到相同的初始状态。2026 年 12 月 26 日，两款应用分别在独立会话中各导出两份文件三次。12 月 27 日，两款应用在同一台 Mac 上轮流率先打开文件，共进行五轮。每项任务均以中间值时间作为最终计时。打开时间从在文件选择器中确认文件开始，到最后一次可见变化结束，其中包括 PhotoCraft 的内存提示，以及点击中间图层后的响应时间。PhotoCraft 的计时还包括所选图层周围闪烁的轮廓。即使不计闪烁，打开耗时仍约为三秒，PhotoCraft 的评级依然为 C。PNG 导出和分层 PSD 保存的计时从发出命令开始，到文件最后一次变化结束，不包括输入路径和五秒稳定性检查。我们在查看计时结果之前亲自检查了每张成品图片，并逐像素核验了 PNG、PSD 预览以及全部三个图层的每一个像素。由于这些都是简单的图像图层，本次测试无法说明文本、蒙版或效果是否仍可编辑。我们在另一项单独测试中对 Photoshop 与 GIMP 和 PhotoCraft 进行了计时，结果见下文。"
+    },
+    "cmp:photoshop:trial.metric": {
+      "h": "684529e354f6",
+      "t": "Mac 上 Compositor 与 PhotoCraft"
+    },
+    "cmp:photoshop:trial.gn[Compositor]": {
+      "h": "45144e553b05",
+      "t": "这些 Mac 结果是浏览器里 Compositor 和 PhotoCraft 的对比。Photoshop 没有参加这次测试。"
+    },
+    "cmp:photoshop:trial.gn[PhotoCraft]": {
+      "h": "45144e553b05",
+      "t": "这些 Mac 结果是浏览器里 Compositor 和 PhotoCraft 的对比。Photoshop 没有参加这次测试。"
+    },
+    "cmp:photoshop:add[0].metric": {
+      "h": "c97e9d7f75cd",
+      "t": "Linux 上 GIMP 与 PhotoCraft"
+    },
+    "cmp:photoshop:add[0].summary": {
+      "h": "7994cc12ea75",
+      "t": "**GIMP 在 Linux 的三项工作中都更快。** 差距最大的是写出分层 PSD，用时大约是 PhotoCraft 的一半。\n\n两款在 PNG 和 PSD 里都保住了画面。图层只是简单的图片，所以我们还不能确定文字或效果是否仍可编辑。"
+    },
+    "cmp:photoshop:add[0].method": {
+      "h": "e227e061788d",
+      "t": "2026 年 12 月 26 日，我们在一台配备 NVIDIA L4 的 Linux 电脑上，通过 Chromium 156.0.8078.159 运行了 GIMP 3.2.2 和网页版 PhotoCraft 0.24.6。PNG、PSD 预览图和三个栅格图层中的每个像素都完全一致。每款应用各练习两轮后，我们在三轮测试中交替决定哪款应用先运行，并取每项任务的中间时间。打开过程的计时从点击 Open 按钮开始，到最后一次重绘结束，包括 PhotoCraft 的内存提示。每次导出的计时从发出命令开始，到文件最后一次更改结束，包括对话框。GIMP 报告称，其 Glycin 图像加载器在导出时未使用自身沙箱运行。这可能为 GIMP 节省了一些时间。两款应用均离线运行。"
+    },
+    "cmp:photoshop:add[0].gn[GIMP]": {
+      "h": "42243116a031",
+      "t": "GIMP 在 Linux 上的结果是将它与 PhotoCraft 的网页版进行比较。Photoshop 未包含在此次测试中。"
+    },
+    "cmp:photoshop:qa[0][0]": {
+      "h": "3000c23fa363",
+      "t": "我可以将 PhotoCraft 的 PSD 文件发送给正在使用 Photoshop 的人吗？"
+    },
+    "cmp:photoshop:qa[0][1]": {
+      "h": "3e98d5f3e3e2",
+      "t": "**可以，至少我们测试的那个版本可以。** 在 PhotoCraft 的 Mac 应用中，我们修改了海报上的城市名称并保存为 PSD。Photoshop 仍能编辑其中的文本。如果你的客户需要在智能对象中替换图片，请在决定切换之前单独测试一下。"
+    },
+    "cmp:photoshop:qa[0][2]": {
+      "h": "c4a99c2c2b9e",
+      "t": "阅读我们的 PhotoCraft 评测"
+    },
+    "cmp:photoshop:qa[1][0]": {
+      "h": "e24fd204a32f",
+      "t": "有没有一款免费编辑器能做到 Photoshop 的所有功能？"
+    },
+    "cmp:photoshop:qa[1][1]": {
+      "h": "8c99ad23a86c",
+      "t": "**PhotoCraft 和 Compositor 都无法覆盖 Photoshop 的全部工作流程。** 例如，PhotoCraft 无法运行 Photoshop 的 UXP 面板，而 Compositor 会将导入的智能对象转为像素。如果你的工作依赖某个特定插件或可复用的模型图，这应该是你首先要检查的事项。"
+    },
+    "cmp:photoshop:qa[1][2]": {
+      "h": "4ed20bc1fbf3",
+      "t": "比较编辑功能"
+    },
+    "cmp:photoshop:qa[2][0]": {
+      "h": "7319fab13192",
+      "t": "我还能在 Photoshop 中继续编辑 Compositor 的标题吗？"
+    },
+    "cmp:photoshop:qa[2][1]": {
+      "h": "4e6d406cc7bd",
+      "t": "**请保存 .comp 项目，以便日后修改。** Compositor 在 PSD 中导出的文字是像素图。如果团队有人需要在 Photoshop 中重写标题，请保留一个带有可编辑文本图层的 Photoshop 版本。"
+    },
+    "cmp:photoshop:qa[2][2]": {
+      "h": "6e400aba60d1",
+      "t": "阅读我们的 Compositor 评测"
+    },
+    "cmp:photoshop:qa[3][0]": {
+      "h": "4bb262245762",
+      "t": "为什么我的 PSD 看起来不一样，但所有图层都还在？"
+    },
+    "cmp:photoshop:qa[3][1]": {
+      "h": "4c79f5279d5d",
+      "t": "编辑器可以保留图层，但**绘制特效的方式不同**。我们发现图案和色彩调整就存在这种情况。在拼合文件或送去印刷之前，请将导出的 PNG 与原文件进行比较。"
+    },
+    "cmp:photoshop:qa[3][2]": {
+      "h": "3d0b3e78297c",
+      "t": "检查像素差异"
+    },
+    "cmp:photoshop:qa[4][0]": {
+      "h": "65dfaedfe3ba",
+      "t": "我可以在 PhotoCraft 中重复使用我的 Photoshop 动作吗？"
+    },
+    "cmp:photoshop:qa[4][1]": {
+      "h": "ad973a4f6d36",
+      "t": "**某些动作需要修改。** PhotoCraft 遇到无法运行的步骤时会停下来，并指明该步骤。在将其应用于整个拍摄系列之前，请先在一张照片的副本上试用你的动作。"
+    },
+    "cmp:photoshop:qa[4][2]": {
+      "h": "5e500dbb9da0",
+      "t": "查看动作支持情况"
+    },
+    "alt:photoshop:app:gimp.slides[0].alt": {
+      "h": "b370fe21389b",
+      "t": "GIMP 画布上是一张合成的土星海报，土星及其光环悬在紫色山峦之上，右侧图层面板中有十个命名图层，包括 Saturn、Ice rings 和 Twilight sky"
+    },
+    "alt:photoshop:app:gimp.slides[1].alt": {
+      "h": "af63a172b226",
+      "t": "GIMP 在 Saturn 海报上以分屏预览形式打开 Hue-Saturation 对话框，左侧显示紫色的色相偏移，与右侧的原始颜色形成对比，图层面板中选中了 Saturn 图层"
+    },
+    "cmp:photoshop:add[1].scope": {
+      "h": "52aee6d3cce0",
+      "t": "在一台 Mac 上进行了三到五轮 · 2026 年 12 月 27 日"
+    },
+    "cmp:photoshop:add[1].metric": {
+      "h": "d2a037382066",
+      "t": "Mac 上的 Photoshop、GIMP 和 PhotoCraft"
+    },
+    "cmp:photoshop:add[1].summary": {
+      "h": "9c70f861e1d1",
+      "t": "**Photoshop 在三项任务中都是最快的。** Photoshop 导出 PNG 的用时不到两款免费应用的一半。GIMP 和 PhotoCraft 网页版打开 PSD 的速度大致相同。PhotoCraft 缩放速度更快，GIMP 导出速度更快。"
+    },
+    "cmp:photoshop:add[1].method": {
+      "h": "98f7df8949f2",
+      "t": "2026 年 12 月 27 日，我们在一台 M4 Mac mini（16 GB 内存，macOS 26.6.2）上运行了 Photoshop 2027（28.1.0）、GIMP 3.2.8，以及在 Google Chrome 159.0.8154.113 中运行的网页版 PhotoCraft 0.24.6。三款应用使用同一个 7,680 × 5,760 PSD，该文件有两个图层。练习之后，我们运行了全部任务三轮，然后又针对 PNG 导出和调整大小多运行了两轮，因为其中有些耗时相差超过 15%。我们每次都变换顺序，每项任务取中间值。我们将打开耗时定为从交付文件到图片出现为止的时间。对 PhotoCraft 而言，这包括其内存警告。一个脚本确认了该警告，每次打开时约有 0.43 秒是我们的计时器在等待确认。PNG 计时在文件最后一次变化时停止。我们原本计划将 Photoshop 的 PNG 计时到其脚本返回时为止（中位时间为 1.15 秒）。看到结果后，我们改用文件完成时为止的时间（0.59 秒），因为我们就是这样为 GIMP 和 PhotoCraft 计时的。其打开和调整大小耗时在脚本返回时结束，也就是在告知 Photoshop 重绘之后返回时，我们没有在屏幕上核对图片是否已经在那时出现。GIMP 和 PhotoCraft 的耗时则在图片停止变化时结束。一个空的 Photoshop 脚本耗时约 0.08 秒，我们将其保留在 Photoshop 的耗时中。GIMP 的调整大小耗时在 3.14 至 3.65 秒之间，中位时间为 3.20 秒，我们不知道为什么会相差这么大。按原始的 PNG 计时方式，Photoshop 得分为 100，GIMP 为 67.18，PhotoCraft 为 66.76。三款应用的字母评级都保持不变。每个 PNG 都与原图逐像素一致，每张调整大小后的图片都保留了两个图层，尺寸为 3,840 × 2,880。"
+    },
+    "cmp:photoshop:add[1].gn[Photoshop]": {
+      "h": "fc15f681802e",
+      "t": "Photoshop 的任务由脚本运行，因此其耗时不包括菜单和对话框。我们通过键盘和鼠标运行了 GIMP 和 PhotoCraft。"
+    }
+  }
+}

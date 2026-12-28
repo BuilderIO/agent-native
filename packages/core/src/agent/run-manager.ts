@@ -63,6 +63,7 @@ import {
   markRunAbortedAtSafeBoundary,
   markRunThreadProjectionPending,
   getRunAbortState,
+  isExecutionLeaseRevokedByAbort,
   getRunStatus,
   getRunEventsSince,
   getCurrentTurnRunEventsForThread,
@@ -822,6 +823,7 @@ function emitRunTerminalTrackingEvent(args: {
     recordAgentRun({
       status: args.status,
       terminalReason: args.terminalReason,
+      errorCode: args.errorCode,
       requestModel: args.model,
       providerName: args.engineName,
       supportedModels: args.engineName
@@ -1165,6 +1167,36 @@ export function startRun(
       fenceOptions?.outlivesStop ? { ...fence, outlivesStop: true } : fence,
       work,
     );
+  };
+
+  const lostOwnFenceToDurableAbort = async (
+    error: unknown,
+  ): Promise<boolean> => {
+    if (!(error instanceof StaleExecutionFenceError)) return false;
+    const fence = await executionFencePromise;
+    if (
+      fence === undefined ||
+      error.fence.threadId !== fence.threadId ||
+      error.fence.turnId !== fence.turnId ||
+      error.fence.runId !== fence.runId ||
+      error.fence.generation !== fence.generation
+    ) {
+      return false;
+    }
+    try {
+      return await isExecutionLeaseRevokedByAbort(fence);
+    } catch (confirmationError) {
+      captureError(safeRunError(confirmationError), {
+        route: "/_agent-native/agent-chat",
+        aiTraceId: runId,
+        tags: {
+          source: "agent-run-manager",
+          phase: "execution-lease-abort-confirmation",
+        },
+        extra: { runId, threadId, turnId: run.turnId },
+      });
+      return false;
+    }
   };
 
   let persistenceChain: Promise<void> = Promise.resolve();
@@ -2456,6 +2488,9 @@ export function startRun(
         type: "error",
         error: errorMessage,
         ...(errorCode ? { errorCode } : {}),
+        ...(errorCode === RUN_BUDGET_EXHAUSTED_ERROR_CODE
+          ? { recoverable: true }
+          : {}),
         ...(details ? { details } : {}),
         ...(err instanceof EngineError && err.upgradeUrl
           ? { upgradeUrl: err.upgradeUrl }
@@ -2920,9 +2955,15 @@ export function startRun(
               terminalPersistenceEstablished =
                 await abortRunAfterExecutionLeaseClaimFailure(runId, reason);
             } else {
-              terminalPersistenceEstablished =
-                (await withWorkerFence(() => markRunAborted(runId, reason))) ||
-                (await reconcileTerminalRun());
+              try {
+                terminalPersistenceEstablished =
+                  (await withWorkerFence(() =>
+                    markRunAborted(runId, reason),
+                  )) || (await reconcileTerminalRun());
+              } catch (error) {
+                if (!(await lostOwnFenceToDurableAbort(error))) throw error;
+                terminalPersistenceEstablished = true;
+              }
             }
           } catch (error) {
             terminalPersistenceEstablished = false;
@@ -3102,7 +3143,13 @@ export function startRun(
       if (options?.executionLease && !executionLeaseClaimFailed) {
         try {
           const fence = await executionFencePromise;
-          if (fence) await releaseTurnExecutionLease(fence);
+          if (fence) {
+            try {
+              await releaseTurnExecutionLease(fence);
+            } catch (error) {
+              if (!(await lostOwnFenceToDurableAbort(error))) throw error;
+            }
+          }
         } catch (error) {
           captureError(safeRunError(error), {
             route: "/_agent-native/agent-chat",

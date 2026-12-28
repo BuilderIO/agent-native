@@ -1,10 +1,15 @@
-import { IconChevronDown } from "@tabler/icons-react";
+import { useOptionalLocale } from "@agent-native/core/client/i18n";
 
+import { localizeStoreHref } from "../docs-locale";
+import { reviewFor } from "./guides";
+import { guideData } from "./guides/comparisons";
 import { Highlights } from "./store-highlights";
 import { evidenceUrl } from "./store-photo-report-data";
+import { GuideQuestion, QuestionColumns } from "./store-question-columns";
 import { appsQuestions } from "./store-questions-apps";
 import { artsQuestions } from "./store-questions-arts";
 import { docsQuestions } from "./store-questions-docs";
+import { reviewLinkLabel } from "./store-review-data";
 
 export type Question = [
   question: string,
@@ -12,14 +17,14 @@ export type Question = [
   label: string,
   href: string,
 ];
-export const questions: Partial<Record<string, Question[]>> = {
+const questions: Partial<Record<string, Question[]>> = {
   ...appsQuestions,
   ...artsQuestions,
   ...docsQuestions,
   word: [
     [
       "Can I send a WordCraft document to someone who uses Word?",
-      "**Save a DOCX for editing and a PDF for reference.** Your recipient can compare the two if a missing font moves a heading or changes where a page ends.",
+      "**Send a test copy first.** WordCraft saves .docx files, but we haven’t finished testing them in Word. If your reader only needs a PDF, try the Mac app. In our test, it exported a short document to PDF. In the web edition, exporting to PDF did nothing, though saving as .docx worked.",
       "WordCraft’s supported formats",
       "https://github.com/storytold/wordcraft/blob/261c6192c03d90fe6de6ca2ccd4beae37f865159/README.md",
     ],
@@ -51,7 +56,7 @@ export const questions: Partial<Record<string, Question[]>> = {
   acrobat: [
     [
       "Can I correct a scanned invoice in PdfCraft?",
-      "**You can correct what search finds.** OCR Verify fixes the text behind the scan. To change the number a customer sees, edit the source invoice and generate a new PDF, or use a scan editor such as Acrobat Pro.",
+      "In OCR Verify, **Searchable Image (Exact)** keeps the scan and puts corrected text behind it. **Editable text** creates a separate PDF with visible text. To change the amount on the original invoice, correct the source document and generate a new PDF.",
       "See how the sample scan works",
       "#sample-files",
     ],
@@ -68,46 +73,88 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix-combine-pdfs",
     ],
     [
+      "Can two identical-looking pages have different search results?",
+      "**Yes. A page that looks identical can have a corrected invoice number in its search layer.** PdfCraft’s Find duplicate pages mod compares how pages look, so check the text before deleting a copy.",
+      "How PdfCraft compares pages",
+      "https://www.agent-native.com/apps/mods/pdfcraft-find-duplicates/",
+    ],
+    [
+      "How do I remove the wrong copy in Acrobat?",
+      "**Save the merged PDF under a new name first.** In Acrobat Standard or Pro, choose All tools → Organize pages. Select the unwanted thumbnail, choose Delete pages and confirm with OK. Save and reopen the file to check the remaining page. This requires editing permission.",
+      "Remove pages in Acrobat",
+      "https://helpx.adobe.com/acrobat/desktop/edit-documents/organize-pages/delete-pages.html",
+    ],
+    [
       "Do I need Acrobat for a timestamped signature?",
-      "If the recipient requires a **trusted server timestamp**, keep Acrobat for that step. PdfCraft can sign a document but cannot request that timestamp.",
+      "If the recipient requires a **trusted server timestamp**, keep Acrobat for that step and configure a timestamp server. Adding a visible signature or typing a date in PdfCraft won’t meet that requirement.",
       "Signature support",
       "#matrix-trusted-timestamps",
     ],
     [
-      "Can I make a whole folder of scans searchable?",
-      "**PdfCraft handles folders in batches.** Try a few representative pages first, then check that searching for a known invoice number finds the right page.",
-      "Batch recognition",
-      "#matrix-searchable-scans",
+      "Can I make several scanned PDFs searchable at once?",
+      "Choose **Scan & OCR → Recognize text → In multiple files** and select the PDFs. Give each file a unique name first. If two files have the same name, PdfCraft stops the whole batch before it starts.",
+      "How PdfCraft checks file names",
+      "https://github.com/storytold/pdfcraft/blob/1955e5635f37405e001a086eb00f06762d3296a7/crates/ui-egui/src/workflows/ocr_ui.rs#L753-L763",
     ],
   ],
   "google-photos": [
     [
+      "Why did a photo move to a different day after import?",
+      "**Check a photo whose date you changed in Google Photos.** Compare the date and time zone there with the imported copy. The file may still contain the original capture time. Immich’s regular uploader skips the extra details in Google Takeout’s JSON files.",
+      "Google’s illustrated example of changing dates on the web (2016)",
+      "https://blog.google/products-and-platforms/products/photos/google-photos-one-year-200-million/",
+    ],
+    [
+      "Why is the Duplicates page empty after I upload a burst?",
+      "**Immich checks for identical files during upload.** Finding similar shots takes machine learning, which the Agent-Native version disables. Rank sharpness sorts existing groups by edge contrast. To compare a burst, select two frames and use the optional Compare details mod.",
+      "How Immich decides when to look for similar photos",
+      "https://github.com/immich-app/immich/blob/3cda48cf1587ab1d7bece6a52418bc78b4f98789/server/src/utils/misc.ts#L94-L102",
+    ],
+    [
+      "How can I compare two similar shots in Immich?",
+      "With the optional **Compare details** mod enabled, select two still photos in Photos and choose Compare details from the menu. Scroll over a detail to zoom both pictures together. Drag to pan and double-click either picture to reset both views. We checked these controls in a simulated viewer.",
+      "What we checked in the photo viewer",
+      evidenceUrl.replace("/README.md", "/fieldwork/visual/compare-details.md"),
+    ],
+    [
       "Can I try Immich without moving my photo folders?",
-      "**Add an external library** on your Immich server. It scans the folders where you already keep the originals. Start with one folder and mount it read-only if you want to prevent changes to those files.",
+      "**Upload copies of a few pictures to the Agent-Native version.** To browse folders in place, you need a separate Immich server with the folders mounted as an external library.",
       "Immich’s external library guide",
       "https://docs.immich.app/features/libraries/",
     ],
     [
+      "Are my Google Photos Locked Folder pictures backed up?",
+      "**Check Locked Folder backup separately** before you erase an old phone. A photo without a backup may exist only on that device. Edited copies and copies saved by other people stay outside the folder when you move the original.",
+      "Check Locked Folder backup in Google Photos",
+      "https://support.google.com/photos/answer/10694388?hl=en",
+    ],
+    [
+      "Will my photo reappear in its albums when I move it out of Locked Folder?",
+      "**Immich removes the photo from every album when you move it to Locked Folder.** Note the album names first. If you move the photo back to the timeline, add it to those albums again.",
+      "How Immich handles albums when you lock a photo",
+      "https://github.com/immich-app/immich/blob/3cda48cf1587ab1d7bece6a52418bc78b4f98789/server/src/services/asset.service.ts#L171-L177",
+    ],
+    [
       "Can I back up just my camera roll?",
-      "**Choose which albums to upload** in the Immich mobile app. Take a new photo and confirm it appears on your server before enabling uploads for the rest of your library.",
+      "**The Agent-Native version is local to your computer.** With a separate server that your phone can reach, you can select just the camera roll in the Immich mobile app.",
       "Set up mobile backup",
       "https://docs.immich.app/features/mobile-backup/",
     ],
     [
       "Can I share a trip album without leaving the link open forever?",
-      "**Set an expiry date** on the Immich link. You can also add a password if only invited guests should see the photos.",
+      "**A link from the Agent-Native version of Immich won’t open on a friend’s device.** On a separate Immich server that guests can reach, set an expiration date and a password.",
       "Sharing controls",
       "#matrix-share-by-link",
     ],
     [
-      "Why can’t I find photos by describing them yet?",
-      "**Immich needs a search model and an index.** Let the server finish processing the library before judging the results of a search like “dog on a beach”.",
+      "Can I search for “dog on a beach”?",
+      "**The Agent-Native version has machine learning turned off.** Waiting for indexing won’t enable descriptive search. For that feature, use an Immich server with machine learning enabled.",
       "Descriptive search",
       "#matrix-search-by-description",
     ],
     [
       "Can I automatically share just the photos of my child?",
-      "Google Photos offers **partner sharing by person**. Immich’s partner sharing is library-wide, so use a separate album when you want to limit what someone sees.",
+      "Google Photos offers **partner sharing by person** where face grouping is available. The Agent-Native version can’t share with another device. On a separate Immich server, use a selected album to limit which photos someone can see.",
       "Partner sharing",
       "#matrix-partner-sharing",
     ],
@@ -127,13 +174,13 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I deliver an MP4 from FilmCraft?",
-      "**Keep CapCut for an H.264 deadline.** FilmCraft 0.21.1 failed all three stock web exports in our published test. MOV worked. The successful MP4 came from a modified build.",
+      "**Export a short MP4 before editing the full recording.** Choose a section with a zoom and a caption. Play it on the device your audience uses and check that the text stays legible as the picture moves. If export fails, try MOV.",
       "Export results",
       "#matrix-h264-mp4-export",
     ],
     [
       "Will FilmCraft generate captions automatically?",
-      "**Check your desktop build first.** Speech recognition requires a compatible build and a downloaded model. Editing existing captions doesn’t test transcription.",
+      "**The Agent-Native version can’t generate captions from speech.** Import an SRT file or type the lines on the timeline. Some standalone FilmCraft builds can transcribe audio after you download a speech model.",
       "Automatic captions",
       "#matrix-automatic-captions",
     ],
@@ -146,8 +193,8 @@ export const questions: Partial<Record<string, Question[]>> = {
   ],
   lightroom: [
     [
-      "Will importing my Lightroom catalog move my photos?",
-      "**Your originals stay where they are.** Choose Create a new library when you import the Classic catalog in LightCraft. Ratings and flags carry over, but Smart Collections become regular albums. New photos won’t join those albums automatically.",
+      "Can I bring my Lightroom Classic catalog into the Agent-Native version?",
+      "**The Agent-Native version imports photos directly.** To import a .lrcat file, open standalone LightCraft on your desktop and choose File → Import Lightroom Catalog. Create a new library and check a collection you know well. The original photos stay in place.",
       "LightCraft’s catalog import guide",
       "https://github.com/storytold/lightcraft/blob/84fad67b66816941bd8b35adf86f60ec5155413c/docs/lightroom-catalog-import.md",
     ],
@@ -179,7 +226,7 @@ export const questions: Partial<Record<string, Question[]>> = {
   illustrator: [
     [
       "Can I open an Illustrator file in VectorCraft?",
-      "**Yes, if the .ai file contains a PDF-compatible copy.** If it won’t open, ask the designer to save it again with Create PDF Compatible File enabled. Keep the original for revisions that depend on live effects.",
+      "**Try opening the entire .ai file with layers and editing data enabled.** VectorCraft can sometimes read the original objects even without a PDF copy. If that fails, ask the designer to save a copy with Create PDF Compatible File enabled. Keep the original for live effects.",
       "Adobe’s save options",
       "https://helpx.adobe.com/illustrator/desktop/save-and-export/export-files-to-different-formats/save-artwork-in-illustrator-ai-format.html",
     ],
@@ -229,7 +276,7 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Can I update a diagram without sending a new link?",
-      "**Publish a revised snapshot in tldraw.** Readers can use the same address for the new version while you keep the working board separate.",
+      "**Publish a revised snapshot in tldraw.** Readers can keep the same address. In free Excalidraw, use Export to Link again and send the new address. The old link still opens the earlier version.",
       "Read-only links",
       "#matrix-read-only-sharing",
     ],
@@ -240,12 +287,76 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix-connected-arrows",
     ],
   ],
+  photocraft: [
+    [
+      "Can a developer export individual layers automatically?",
+      "PhotoCraft’s separate command-line app has an MCP server that lets an AI assistant inspect a document and export its layers. We checked the code without running the server.",
+      "MCP server code",
+      "https://github.com/storytold/photocraft/blob/3d66f4ef4448acd3ff969884df052d4b8cacf2f7/crates/automation/tests/it/mcp.rs",
+    ],
+    [
+      "Can I send a PhotoCraft file to someone who uses Photoshop?",
+      "**Send a PSD and a reference image.** The PSD gives your colleague editable layers, while a PNG helps them spot a shifted headline or a color change.",
+      "See the travel poster",
+      "#template-test",
+    ],
+    [
+      "Can I keep using my Photoshop plug-ins?",
+      "**Photoshop plug-ins won’t load in PhotoCraft.** If you depend on one for retouching or batch exports, check whether PhotoCraft has an equivalent tool before switching.",
+      "Compare the tools",
+      "#matrix",
+    ],
+    [
+      "Can I change a mask after reopening a project?",
+      "**Yes, we reopened a saved project on the Mac and painted on the same mask.** Reopen the project if the canvas looks out of date.",
+      "See how the editors compare",
+      "#interface",
+    ],
+    [
+      "Can PhotoCraft remove a background?",
+      "In PhotoCraft’s Mac app, one click left much of the background around our owl. Drawing a box helped, but we still had to clean up the edges.",
+      "Compare the cutouts",
+      "#cutouts",
+    ],
+    [
+      "Can I swap the picture inside a Smart Object?",
+      "**Yes, one swap on the Mac updated both copies in our poster and kept the mask and blur.** Keep Photoshop for warped pictures such as waving flags, because PhotoCraft can flatten the replacement without warning.",
+      "See how the features compare",
+      "#matrix",
+    ],
+  ],
+  compositor: [
+    [
+      "Which format should I use for a design I’ll update?",
+      "**Keep the Compositor project.** A PSD export can turn a headline into a picture, so a designer in Photoshop may have to typeset it again.",
+      "Compare the lettering",
+      "#template-test",
+    ],
+    [
+      "Why did the colors change when I imported a PSD?",
+      "**An adjustment layer can behave differently in another editor.** Our Hubble image kept all its layers, yet the colors shifted as soon as we opened it. Check your design against a reference export from Photoshop.",
+      "Compare the colors",
+      "#color-adjustments",
+    ],
+    [
+      "Can Compositor open a Photoshop file on a Mac?",
+      "**Use Import for a PSD.** Compositor brought in all five layers of the original travel poster, but more complex designs lost adjustment layers and editable Smart Objects.",
+      "See the imported poster",
+      "#interface",
+    ],
+    [
+      "Do I need a new Mac for Compositor?",
+      "**You need Apple silicon and macOS 26 or later.** That rules out Intel Macs, even if an older version of Photoshop still runs on yours.",
+      "Check the app requirements",
+      "/apps/store/compositor/",
+    ],
+  ],
   photoshop: [
     [
       "Can I send a PhotoCraft PSD back to someone using Photoshop?",
-      "**Test a copy with the edits your client needs.** Photoshop reopened all 26 PSDs after we added a blank layer in PhotoCraft. We left the artwork untouched. PhotoCraft exported a purple square as red in one PNG, but Photoshop rendered the returned PSD exactly as before.",
-      "See the blend mode example",
-      "#psd-blend-and-clipping",
+      "**Yes, for the revision we tried.** In PhotoCraft’s Mac app, we changed the city name on a poster and saved a PSD. Photoshop could still edit the text. If your client needs to replace a photo inside a Smart Object, try that separately before committing to the switch.",
+      reviewLinkLabel("PhotoCraft"),
+      "/apps/reviews/photocraft/#template-test",
     ],
     [
       "Is there a free editor that does everything Photoshop does?",
@@ -254,10 +365,10 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix",
     ],
     [
-      "How long did a large edit take in PhotoCraft?",
-      "PhotoCraft took **5.59 seconds** to open an 11-layer photo, invert a layer and save a PNG. The Photoshop script took 1.42 seconds on the same Mac. The browser test includes waiting for a visible change. The desktop script doesn’t measure that wait.",
-      "See timings and test conditions",
-      "#performance",
+      "Can I keep editing a Compositor headline in Photoshop?",
+      "**Save the .comp project for future revisions.** Compositor exports type as pixels in a PSD. If someone on your team needs to rewrite the headline in Photoshop, keep a Photoshop version with an editable text layer.",
+      reviewLinkLabel("Compositor"),
+      "/apps/reviews/compositor/",
     ],
     [
       "Why does my PSD look different if all the layers are still there?",
@@ -272,50 +383,18 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix-actions",
     ],
   ],
-  figma: [
-    [
-      "Can I open my Figma files in FigCraft or OpenPencil?",
-      "**Both importers read all 25 local .fig files we tried.** Check the details before moving a project. FigCraft straightened curved lettering and OpenPencil lost part of a shield. In a separate browser test, FigCraft couldn’t open a large design kit and OpenPencil timed out.",
-      "Compare the imported designs",
-      "#file-compatibility",
-    ],
-    [
-      "Will my components still work if I go back to Figma?",
-      "In our FigCraft button set, **both buttons stayed linked to the main component**. Moving its label in Figma moved the text on both buttons, and the red Cancel button kept its own styling. That small example leaves shared team libraries untested.",
-      "See the component test",
-      "#matrix-fig",
-    ],
-    [
-      "How do I export a Figma design as one PDF?",
-      "In Figma, put each page in its own top-level frame, then choose **File → Export frames to PDF**. Figma reads the frames from the top left, so check the order before sending it. If you only need some frames, copy those to a separate page first.",
-      "Figma’s export guide",
-      "https://www.figma.com/blog/our-path-to-creating-the-highest-quality-pdf-exporter/",
-    ],
-    [
-      "Can a developer change the text in my exported SVG?",
-      "**Only if the letters are still text.** Figma kept our labels editable with Outline text switched off. In FigCraft, turn off text outlines before exporting. OpenPencil kept the text, but some spacing changed.",
-      "See the SVG export settings",
-      evidenceUrl.replace("/README.md", "/storefront/README.md"),
-    ],
-    [
-      "Does FigCraft keep auto layout when I reopen a design?",
-      "**Yes, in the native file we tried.** We widened one button after reopening the file. The frame grew and the adjacent button moved with it. If you share a component library, test the links between files separately.",
-      "Check the layout test",
-      "#matrix-layout",
-    ],
-  ],
   miro: [
     [
-      "Can I use Excalidraw offline?",
-      "**Yes.** Open Excalidraw while you’re online so the browser can cache it. Save a copy as an .excalidraw file if you want to move the drawing to another device. You’ll need a connection to work together live.",
-      "Excalidraw’s offline features",
-      "https://github.com/excalidraw/excalidraw#excalidrawcom",
+      "Can we sketch together in Miro without creating accounts?",
+      "**Yes, on a temporary Miro Lite board.** Anyone with the link can edit it. The board lasts up to 24 hours, so export a PDF or JPG before the workshop ends. Sign up to keep editing the board later.",
+      "Miro Lite sharing and storage limits",
+      "https://miro.com/online-whiteboard/",
     ],
     [
-      "Can my team edit the same board if we host Excalidraw ourselves?",
-      "**Yes, with a separate collaboration server.** Hosting the drawing editor alone gives everyone a place to draw, but it won’t put you in the same live session. The hosted version of Excalidraw includes shared rooms.",
-      "Compare live editing options",
-      "#matrix-live-collaboration",
+      "Can I use Excalidraw offline?",
+      "**Yes.** Open Excalidraw while you’re online so the browser can cache it. Save a copy as an .excalidraw file if you want to move the drawing to another device. Live editing needs a connection. Excalidraw’s hosted app includes shared rooms. If you host it yourself, you’ll also need a collaboration server.",
+      "Excalidraw’s offline features",
+      "https://github.com/excalidraw/excalidraw#excalidrawcom",
     ],
     [
       "Can I edit a flowchart visually and keep the Mermaid code in sync?",
@@ -330,16 +409,16 @@ export const questions: Partial<Record<string, Question[]>> = {
       "#matrix-timed-voting",
     ],
     [
-      "Which file should I share so someone else can edit my diagram?",
-      "Send **the .excalidraw file or the Mermaid source**. A screenshot is fine for a slide, but it won’t let a teammate change a label or reconnect an arrow.",
-      "Compare editable backups",
-      "#matrix-editable-backups",
+      "How can I share a diagram without changing the original?",
+      "**Choose Export to Link in free Excalidraw.** Guests can edit their own copies. A live room lets everyone edit together. Turning on View mode only changes your own view. For an editable file, send the .excalidraw drawing or the Mermaid source.",
+      "Excalidraw’s sharing options",
+      "https://github.com/excalidraw/excalidraw/blob/9743fa54f920249a594305c9306e8204b6dbeaf7/excalidraw-app/share/ShareDialog.tsx#L174-L225",
     ],
   ],
   "vs-code": [
     [
       "Can I keep my VS Code extensions if I switch?",
-      "**Check the extensions you rely on individually.** The browser version here uses code-server, which gets extensions from Open VSX. You can install Vim there, but Microsoft’s Live Share isn’t listed. Zed and Lapce have their own catalogs.",
+      "**Check the extensions you rely on individually.** VS Code (OSS) gets extensions from Open VSX. You can install Vim there, but Microsoft’s Live Share isn’t listed. Zed and Lapce have their own catalogs.",
       "Compare extension support",
       "#matrix-extensions",
     ],
@@ -357,7 +436,7 @@ export const questions: Partial<Record<string, Question[]>> = {
     ],
     [
       "Is the open-source version the same as the VS Code I download from Microsoft?",
-      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The browser edition here runs through code-server, so the extension catalog and remote workflow differ.",
+      "**They share an editor core.** Microsoft adds proprietary parts to its distribution. The Agent-Native version uses code-server, so the extension catalog and remote workflow differ.",
       "See what you can customize",
       "#matrix-customize-the-source",
     ],
@@ -370,43 +449,56 @@ export const questions: Partial<Record<string, Question[]>> = {
   ],
 };
 
-export function ComparisonQuestions({ slug }: { slug: string }) {
-  const items = questions[slug];
+export function questionsFor(slug: string) {
+  return (
+    guideData(slug)?.questions ?? reviewFor(slug)?.questions ?? questions[slug]
+  );
+}
+
+export function ComparisonQuestions({
+  slug,
+  items: override,
+  filesLive = true,
+  heading,
+}: {
+  slug: string;
+  items?: Question[] | undefined;
+  filesLive?: boolean;
+  heading?: string | undefined;
+}) {
+  const locale = useOptionalLocale()?.locale;
+  const items = override ?? questionsFor(slug);
   if (!items) return null;
   return (
     <section
       id="questions"
-      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-8"
+      className="min-w-0 scroll-mt-32 border-t border-[var(--b-border-subtle)] pt-10 md:pt-12"
     >
-      <h2 className="m-0 mb-4 text-2xl font-medium tracking-tight">
-        {article.faqHeading}
+      <h2 className="m-0 mb-5 text-2xl font-medium tracking-tight">
+        {heading ?? article.faqHeading}
       </h2>
-      {items.map(([question, answer, label, href]) => (
-        <details
-          key={question}
-          className="group border-b border-[var(--b-border-subtle)]"
-        >
-          <summary className="flex cursor-pointer list-none items-center justify-between gap-5 py-5 text-lg leading-snug [&::-webkit-details-marker]:hidden">
-            {question}
-            <IconChevronDown
-              size={18}
-              aria-hidden
-              className="shrink-0 group-open:rotate-180"
-            />
-          </summary>
-          <div className="lg:max-w-[75%] pb-6 leading-relaxed text-[var(--b-text-secondary)]">
-            <p className="m-0 mb-3">
-              <Highlights text={answer} />
-            </p>
-            <a
-              className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
-              href={href}
-            >
-              {label}
-            </a>
-          </div>
-        </details>
-      ))}
+      <QuestionColumns
+        className="lg:grid-cols-2"
+        items={items.map(([question, answer, label, href]) => (
+          <GuideQuestion key={question} question={question}>
+            <div className="pb-6 leading-relaxed text-[var(--b-text-secondary)]">
+              {answer.split("\n\n").map((paragraph) => (
+                <p key={paragraph} className="m-0 mb-3">
+                  <Highlights text={paragraph} />
+                </p>
+              ))}
+              {(href !== "#file-compatibility" || filesLive) && (
+                <a
+                  className="text-sm underline underline-offset-4 hover:text-[var(--b-text-primary)]"
+                  href={localizeStoreHref(href, locale)}
+                >
+                  {label}
+                </a>
+              )}
+            </div>
+          </GuideQuestion>
+        ))}
+      />
     </section>
   );
 }

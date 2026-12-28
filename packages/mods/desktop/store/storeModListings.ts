@@ -24,7 +24,107 @@ interface LocalWebModListing {
   readonly summary: string;
 }
 
+export const anarlogToolListings = [
+  {
+    appId: "anarlog",
+    id: "check-summary-details",
+    name: msg("Check summary details"),
+    summary: msg(
+      "Compare names, dates and amounts with related lines from the transcript.",
+    ),
+  },
+  {
+    appId: "anarlog",
+    id: "find-missed-notes",
+    name: msg("Find missed notes"),
+    summary: msg(
+      "See which lines in your memo have little in common with the summary.",
+    ),
+  },
+] as const;
+
+export const hexToolListings = [
+  {
+    appId: "hex",
+    id: "batch-transcription",
+    name: msg("Batch transcription"),
+    summary: msg(
+      "Transcribe several recordings locally and save them together as one text file.",
+    ),
+  },
+  {
+    appId: "hex",
+    id: "document-vocabulary",
+    name: msg("Vocabulary from writing"),
+    summary: msg(
+      "Find names and acronyms in pasted text, then add the ones you choose to Hex.",
+    ),
+  },
+] as const;
+
+export const handyToolListings = [
+  {
+    appId: "handy",
+    id: "spoken-formatting",
+    name: msg("Spoken formatting"),
+    summary: msg(
+      "Turn spoken line and paragraph commands into breaks in selected Handy transcript text.",
+    ),
+  },
+  {
+    appId: "handy",
+    id: "voice-snippets",
+    name: msg("Voice snippets"),
+    summary: msg(
+      "Expand a selected phrase from a Handy transcript into reusable text for this session.",
+    ),
+  },
+] as const;
+
+export const meetilyToolListings = [
+  {
+    appId: "meetily",
+    id: "correct-transcript",
+    name: msg("Correct transcript"),
+    summary: msg(
+      "Fix one or all occurrences of a name in a local transcript copy.",
+    ),
+  },
+  {
+    appId: "meetily",
+    id: "label-speakers",
+    name: msg("Label speakers"),
+    summary: msg(
+      "Select one speaker’s words and add their name to a local transcript copy.",
+    ),
+  },
+] as const;
+
+export const openWhisprToolListings = [
+  {
+    appId: "openwhispr",
+    id: "transcript-corrections",
+    name: msg("Fix transcript terms"),
+    summary: msg(
+      "Correct repeated names and phrases in a TXT transcript and save a new copy.",
+    ),
+  },
+  {
+    appId: "openwhispr",
+    id: "caption-check",
+    name: msg("Check captions"),
+    summary: msg(
+      "Check captions and save WebVTT. SRT times can be inaccurate. The tool preserves them.",
+    ),
+  },
+] as const;
+
 export const nativeToolListings = [
+  ...anarlogToolListings,
+  ...hexToolListings,
+  ...handyToolListings,
+  ...meetilyToolListings,
+  ...openWhisprToolListings,
   {
     appId: "bruno",
     id: "check-import",
@@ -107,7 +207,7 @@ export const immichModListings = [
     promoId: "immich-compare-details",
     name: msg("Compare details"),
     summary: msg(
-      "Zoom into the same face in two photos at once and pick the better expression.",
+      "Zoom and pan two photos together to compare the same spot side by side.",
     ),
   },
 ] as const;
@@ -163,7 +263,9 @@ export const staticEditorListings = [
     appId: "mermaid",
     promoId: "mermaid-number-edges",
     name: msg("Number edges"),
-    summary: msg("See linkStyle numbers and jump from an edge to its code."),
+    summary: msg(
+      "Click the number beside a flowchart arrow to jump to its line of code.",
+    ),
     search: "linkStyle edge numbers indices chain jump connector arrows",
   },
 ] as const;
@@ -194,7 +296,9 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     appId: "openclaw",
     promoId: "openclaw-prompt-preflight",
     name: msg("Check before sending"),
-    summary: msg("Spot a risky action in your prompt before it runs."),
+    summary: msg(
+      "Review warnings about risky commands in your prompt before you send it.",
+    ),
   },
   {
     id: "session-brief-export",
@@ -202,7 +306,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "openclaw-session-brief-export",
     name: msg("Copy a handoff"),
     summary: msg(
-      "Take a clean summary of this session into another workspace.",
+      "Copy excerpts from your first request and latest messages into an editable handoff.",
     ),
   },
   {
@@ -326,7 +430,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "chrome-devtools-quick-ports",
     name: msg("Quick Dev Server Presets"),
     summary: msg(
-      "Fill common localhost ports (Vite, Next.js, Astro, Storybook) in one click without scanning.",
+      "Fill in the localhost address for Vite, Next.js, Astro or Storybook in one click. It doesn’t scan your ports.",
     ),
   },
   {
@@ -335,7 +439,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "storybook-story-jump",
     name: msg("Quick Story Jump"),
     summary: msg(
-      "Jump straight to any story from your local Storybook index directly from the top bar.",
+      "Pick any story from the top bar to open it in your local Storybook.",
     ),
   },
   {
@@ -343,7 +447,9 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     appId: "storybook",
     promoId: "storybook-viewport-bar",
     name: msg("Responsive Viewport Bar"),
-    summary: msg("Check whether a story spills past the selected width."),
+    summary: msg(
+      "Check whether a story fits on mobile, tablet and full-width screens.",
+    ),
   },
   {
     id: "select-matching-paint",
@@ -351,7 +457,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "svgedit-select-matching-paint",
     name: msg("Select matching paint"),
     summary: msg(
-      "Select unlocked visible shapes with the same solid fill or stroke without touching gradients or inherited styles.",
+      "Select visible, unlocked shapes with the same fill or outline color.",
     ),
   },
   {
@@ -369,7 +475,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "graphviz-trace-branch",
     name: msg("Trace branch"),
     summary: msg(
-      "Right-click any rendered node to dim unreachable nodes without rewriting your DOT source. Press Escape to clear.",
+      "See which nodes a chosen node can never reach, without rewriting your DOT source.",
     ),
   },
   {
@@ -377,9 +483,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     appId: "graphviz",
     promoId: "graphviz-shortest-route",
     name: msg("Shortest route"),
-    summary: msg(
-      "Right-click a start node and pick a destination to highlight the fewest directed edges between them. Press Escape to clear.",
-    ),
+    summary: msg("See the route with the fewest edges between two nodes."),
   },
   {
     id: "create-patch",
@@ -387,7 +491,7 @@ export const localWebModListings: readonly LocalWebModListing[] = [
     promoId: "jsoncrack-create-patch",
     name: msg("Create patch"),
     summary: msg(
-      "Open Tools to generate and export an RFC 6902 JSON Patch edit list against pasted JSON.",
+      "Compare two versions of your JSON and copy or download the changes as a patch.",
     ),
   },
   {

@@ -1,0 +1,596 @@
+{
+  "units": {
+    "rev:syncthing:title": {
+      "h": "53ad3dae8d7f",
+      "t": "Syncthing 評測 2027：它能取代 Dropbox 嗎？"
+    },
+    "rev:syncthing:edition": {
+      "h": "ff2bd041bfde",
+      "t": "Mac 版 Syncthing 2.2.0 · 2026 年 12 月"
+    },
+    "rev:syncthing:intro": {
+      "h": "3b52e28264f3",
+      "t": "Syncthing 會讓您自己的電腦彼此直接同步資料夾。這完全免費，除非**所有電腦都關機時，您需要某個檔案**。"
+    },
+    "rev:syncthing:choice": {
+      "h": "b4d00f71b4cd",
+      "t": "讓您自己的裝置保持同步的免費 Dropbox 替代方案"
+    },
+    "rev:syncthing:reason": {
+      "h": "e5d1895110cd",
+      "t": "Syncthing 可在你自己的電腦之間同步資料夾。和 Dropbox 不同，它不會提供可傳給客戶的連結。"
+    },
+    "rev:syncthing:headline": {
+      "h": "3afab08713c8",
+      "t": "如何分享資料夾？"
+    },
+    "rev:syncthing:body": {
+      "h": "d82b4fb1afb4",
+      "t": "**先從您想連線的兩台電腦開始。**在每台電腦上加入另一台的裝置 ID，從其中一台分享資料夾，再到另一台接受分享並選擇儲存位置。\n\n如果您需要把檔案傳給客戶，Dropbox 會更簡單。在 Mac 上，您可以從 Finder 複製連結，客戶則能用瀏覽器開啟。"
+    },
+    "rev:syncthing:result": {
+      "h": "a1cc10315503",
+      "t": "**刪除會像編輯一樣同步。**如果你在一台電腦刪除照片，另一台上的照片也可能消失。請另外保留備份。"
+    },
+    "rev:syncthing:snag": {
+      "h": "3e5279b5fec8",
+      "t": "對只想閱讀 PDF 的人來說，配對裝置的步驟太多了。"
+    },
+    "rev:syncthing:comparison": {
+      "h": "5697d03daef4",
+      "t": "功能"
+    },
+    "rev:syncthing:tradeoff": {
+      "h": "ea5133fb198f",
+      "t": "**Syncthing 讓您決定每個資料夾要存在哪些裝置上**，以及哪些裝置可以傳回變更。所有電腦都關機時，沒有線上副本可供使用，也沒有連結可以傳給其他人。"
+    },
+    "rev:syncthing:takeaway": {
+      "h": "fe1b3b04cb18",
+      "t": "**如果您主要在自己的電腦之間傳送檔案，而且這些電腦常同時連線，就改用 Syncthing。** 如果它們很少同時連線，可以用家用伺服器替您保存最新副本。\n\n如果需要購買家用伺服器，也要把費用算進去。\n\n**如果您會傳送連結給客戶、在借來的電腦上開啟檔案，或需要僅限線上的資料夾來節省磁碟空間，就繼續使用 Dropbox。**\n\n切換前，先試試您已設為離線可用的一個資料夾。請另外保留備份，並在接收變更的裝置上開啟版本控制。"
+    },
+    "rev:syncthing:desc": {
+      "h": "31d0817689bc",
+      "t": "Syncthing 可免費同步你自己裝置之間的資料夾。兩台裝置必須同時上線，而且沒有 Dropbox 那種可傳給客戶的連結。"
+    },
+    "rev:syncthing:v.intro": {
+      "h": "1b65cbd99867",
+      "t": "**您能否離開 Dropbox，同時在電腦關機時依然存取您的檔案？**如果客戶需要在瀏覽器中開啟連結，請保留 Dropbox。"
+    },
+    "rev:syncthing:v.good[0]": {
+      "h": "c803e199c7c8",
+      "t": "**您的檔案會留在本機。**每台裝置都保有自己的副本。您可以離線編輯檔案，之後再同步。"
+    },
+    "rev:syncthing:v.good[1]": {
+      "h": "177d6f42a3b1",
+      "t": "**儲存空間由你提供。**Syncthing 免費使用，也不需要帳號。容量上限取決於你的磁碟空間；Syncthing 表示檔案在傳輸途中會加密。"
+    },
+    "rev:syncthing:v.good[2]": {
+      "h": "dd35edaf9d13",
+      "t": "**家用伺服器可以保留最新副本。**有位使用者分享，他透過一台中央電腦同步檔案，並用它備份檔案。"
+    },
+    "rev:syncthing:v.good[3]": {
+      "h": "d75968137976",
+      "t": "**您可以決定要同步哪些編輯內容。**您可以將資料夾設為只接收變更，不傳回任何內容。"
+    },
+    "rev:syncthing:v.bad[0]": {
+      "h": "ed917a53064d",
+      "t": "**只有兩台電腦時，同步時機很重要。**如果你在桌面電腦收到變更前就合上筆電，這些變更得等到兩台電腦再次同時上線才能同步。"
+    },
+    "rev:syncthing:v.bad[1]": {
+      "h": "4c90331681fa",
+      "t": "**客戶需要配對裝置。**Syncthing 會與你核准的裝置分享資料夾。Dropbox 表示，客戶不必註冊帳號就能開啟唯讀連結。"
+    },
+    "rev:syncthing:v.bad[2]": {
+      "h": "b702bc69e452",
+      "t": "**刪除也會同步到其他裝置。**請事先為想保護的每個資料夾開啟檔案版本管理。接收刪除指令的裝置就能保留一份可復原的副本。"
+    },
+    "rev:syncthing:v.bad[3]": {
+      "h": "800d3495ec99",
+      "t": "**處理衝突編輯很費工。**兩台裝置同步前都修改同一則筆記，你可能會得到兩份副本，需要手動整理。"
+    },
+    "rev:syncthing:slides[0].alt": {
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 資料夾卡片展開顯示詳細資訊，然後收合回去。"
+    },
+    "rev:syncthing:slides[0].clip.alt": {
+      "h": "fc11a7c35c5c",
+      "t": "Studio Mac 上的 Syncthing 2.2.0。Studio Archive 資料夾卡片展開顯示詳細資訊，然後收合回去。"
+    },
+    "rev:syncthing:slides[1].alt": {
+      "h": "8551677208a8",
+      "t": "Syncthing 中的 Earth from Above，已分享給 Laptop，狀態標示為 Up to Date"
+    },
+    "rev:syncthing:slides[2].alt": {
+      "h": "15e4ee61c4f6",
+      "t": "Earth from Above 資料夾的 Ignore Patterns，/Archive 和 *.tmp 分別列在不同的行"
+    },
+    "rev:syncthing:perf": {
+      "h": "5ffed6bd6b3f",
+      "t": "Syncthing 在 400 個小檔案方面最快。Dropbox 在一個大型檔案和該檔案的一次編輯方面最快。Google Drive 在三項工作中都是最慢的。由於先前的測試只把 Syncthing 與 Nextcloud 比較，而這次是與 Dropbox 和 Google Drive 比較，Syncthing 從 A (100) 降到 B (76.6)。"
+    },
+    "rev:syncthing:method[0][0]": {
+      "h": "c5e06adece35",
+      "t": "我們移除了 Dropbox 的「開發」評分，因為無法確認它的檔案同步應用程式是在 7 月、8 月還是 9 月更新。"
+    },
+    "rev:syncthing:method[1][0]": {
+      "h": "9f750f89f4b3",
+      "t": "我們使用指令碼，在一台 Mac 上設定兩個 Syncthing 2.2.0 本機副本。我們檢查了三個共享資料夾其中一個的忽略規則。\n\nSyncthing 各列出了一個字幕檔和已刪除 JPEG 的版本。我們沒有還原任何一個檔案。\n\n功能表格參考 Syncthing 說明文件，以及 Dropbox 的說明與價格頁面。"
+    },
+    "rev:syncthing:method[2][0]": {
+      "h": "6dc611a2e4d9",
+      "t": "Syncthing 說明如何"
+    },
+    "rev:syncthing:method[2][1]": {
+      "h": "01b481217c63",
+      "t": "配對裝置並分享資料夾"
+    },
+    "rev:syncthing:method[2][2]": {
+      "h": "2bac7607784b",
+      "t": "，以及如何"
+    },
+    "rev:syncthing:method[2][3]": {
+      "h": "8037dcf9117f",
+      "t": "限制哪些裝置可以傳送變更"
+    },
+    "rev:syncthing:method[2][4]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:syncthing:method[3][0]": {
+      "h": "0f1f9452b2aa",
+      "t": "查看 Syncthing 如何處理"
+    },
+    "rev:syncthing:method[3][1]": {
+      "h": "44313c5a973b",
+      "t": "衝突編輯"
+    },
+    "rev:syncthing:method[3][2]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:syncthing:method[3][3]": {
+      "h": "eab85c969601",
+      "t": "舊版本"
+    },
+    "rev:syncthing:method[3][4]": {
+      "h": "b02d69de2314",
+      "t": "，以及 Dropbox 如何處理"
+    },
+    "rev:syncthing:method[3][5]": {
+      "h": "3784a10c4006",
+      "t": "衝突副本"
+    },
+    "rev:syncthing:method[3][6]": {
+      "h": "6201111b83a0",
+      "t": "和"
+    },
+    "rev:syncthing:method[3][7]": {
+      "h": "6ac2bb81735c",
+      "t": "已刪除的檔案"
+    },
+    "rev:syncthing:method[3][8]": {
+      "h": "cdb4ee2aea69",
+      "t": "。"
+    },
+    "rev:syncthing:method[4][0]": {
+      "h": "1a163a33a171",
+      "t": "圖片：圖中顯示同一台 Mac 上的兩個 Syncthing 副本，名稱分別是 Studio（列為 Studio Mac）和 Laptop。我們在 Studio Mac 的一個資料夾設定了忽略規則；Archive 子資料夾和一個 .tmp 檔案仍留在該副本中。\n\nCaptions.txt 的三筆記錄涵蓋第一次同步和之後兩次編輯。我們沒有還原任何一個檔案。\n\n我們在 Laptop 的僅接收資料夾中新增了一份草稿；草稿新增 11 秒後，Studio 上已看不到它。"
+    },
+    "rev:syncthing:compat.heading": {
+      "h": "65663ba70e12",
+      "t": "從 Dropbox 搬移資料夾"
+    },
+    "rev:syncthing:compat.body": {
+      "h": "6e66cb422ff7",
+      "t": "**先讓檔案可供離線使用。**在 Mac 上的 Dropbox 中選擇 “Make available offline”，並等到下載完成後再複製資料夾。"
+    },
+    "rev:syncthing:compat.evidence": {
+      "h": "3b763526f426",
+      "t": "Dropbox 的離線存取"
+    },
+    "rev:syncthing:compat.table.rowLabel": {
+      "h": "910d55dffc5e",
+      "t": "你會帶走什麼"
+    },
+    "rev:syncthing:compat.table.takeaway": {
+      "h": "f718778a9e38",
+      "t": "**先從 Dropbox 複製一個資料夾出來，用 Syncthing 試一週**再取消任何服務。"
+    },
+    "rev:syncthing:compat.table.col[0]": {
+      "h": "6e7d50e84f47",
+      "t": "結果"
+    },
+    "rev:syncthing:compat.table.col[1]": {
+      "h": "7ef84dcd839c",
+      "t": "使用預期"
+    },
+    "rev:syncthing:compat.table.row[0].c[0]": {
+      "h": "8b40439cd234",
+      "t": "先複製出來"
+    },
+    "rev:syncthing:compat.table.row[0].c[1]": {
+      "h": "df5b8180a23b",
+      "t": "將資料夾複製到 Dropbox 以外的位置，再用 Syncthing 在兩台電腦之間分享該副本。"
+    },
+    "rev:syncthing:compat.table.row[1].c[0]": {
+      "h": "b574266f7183",
+      "t": "編輯內容和刪除都已同步"
+    },
+    "rev:syncthing:compat.table.row[1].c[1]": {
+      "h": "0deb146c1810",
+      "t": "圖片說明的編輯和一張已刪除的 JPEG 都傳到了另一份副本。不同的電腦沒有測試。"
+    },
+    "rev:syncthing:compat.table.row[2].c[0]": {
+      "h": "7bba6ab20633",
+      "t": "另一份副本沒有收到"
+    },
+    "rev:syncthing:compat.table.row[2].c[1]": {
+      "h": "f5772b500b39",
+      "t": "唯讀接收資料夾可以接收變更，而不會把本機編輯傳回去。**十一秒後，另一份副本中仍缺少一份新草稿。**"
+    },
+    "rev:syncthing:compat.table.row[3].c[0]": {
+      "h": "8f39e7d7882e",
+      "t": "請事先開啟版本管理"
+    },
+    "rev:syncthing:compat.table.row[3].c[1]": {
+      "h": "8716b1f83940",
+      "t": "請在接收裝置上為每個資料夾開啟版本控制。它不會儲存自己的刪除記錄。\n\nSyncthing 列出了已刪除 JPEG 的較舊副本，但**沒有嘗試還原**。"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.heading": {
+      "h": "4bb78a869825",
+      "t": "筆電進入睡眠時，還能保持同步嗎？"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[0].t[0]": {
+      "h": "a9cfccb01743",
+      "t": "**直接傳輸需要兩台電腦同時在線。** 若你在桌上型電腦上編輯照片時筆電正在休眠，請讓桌上型電腦保持開機，直到筆電能取得那張照片。"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].alt": {
+      "h": "23cef250380d",
+      "t": "Studio Mac 的最近變更，包括 Captions.txt 的三筆紀錄，以及 Red Dunes.jpg 的刪除紀錄"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[1].img[0].detail": {
+      "h": "6ae9280b1d31",
+      "t": "同一台 Mac 上的兩份副本"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[2].t[0]": {
+      "h": "3873550876b2",
+      "t": "一位 Syncthing 使用者在 Hacker News 上分享，他會讓家用伺服器持續在線。只要伺服器一直開著並保留一份副本，桌機和筆電就能在不同時間連上它。"
+    },
+    "rev:syncthing:story:can-it-keep-up-when-my-laptop-is-asleep.b[3].t[0]": {
+      "h": "80e96d1b1d54",
+      "t": "Dropbox 表示，檔案上傳後，即使您關機，雲端上的副本仍可使用。您不必讓家裡的伺服器持續運作。"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.heading": {
+      "h": "eba8e955e3dd",
+      "t": "兩個人可以一起編輯同一個檔案嗎？"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[0].t[0]": {
+      "h": "1833ae3ab871",
+      "t": "**Syncthing 不適合多人一起編輯同一份文件。** 你們都可以編輯檔案，但可能得自行合併變更。"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[1].t[0]": {
+      "h": "15c863350f72",
+      "t": "**兩份副本在同步前若都有變更，兩份都會保留。**請在其中一個檔名中尋找「sync-conflict」，並與另一份副本比較。"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[2].t[0]": {
+      "h": "49256621b149",
+      "t": "一位 Obsidian 使用者分享了手動整理衝突筆記的經驗。Dropbox 也提到兩人離線編輯時會遇到相同問題：需要整理一份衝突副本。"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.heading": {
+      "h": "391dee7211d4",
+      "t": "可以還原刪除的檔案嗎？"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[0].t[0]": {
+      "h": "c97792800b34",
+      "t": "**只有事先啟用版本管理才可以。**裝置收到變更時，就能儲存舊版本。每台裝置的每個資料夾預設都會關閉此功能。"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].alt": {
+      "h": "2fbe9c9337c7",
+      "t": "階梯式檔案版本管理，最長保留 365 天，清理間隔為 3,600 秒"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[0].detail": {
+      "h": "ef28077ef1c2",
+      "t": "版本管理設定"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].alt": {
+      "h": "6da58a4c07b0",
+      "t": "「還原版本」列出 Captions.txt 和 Red Dunes.jpg，兩者皆未選取"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[1].img[1].detail": {
+      "h": "65c9d45b4d4d",
+      "t": "還原版本"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[2].t[0]": {
+      "h": "e1a8a89a5dca",
+      "t": "如果您在桌面電腦上刪除照片，可以到筆電上找找看。如果刪除通知送達時，筆電已開啟版本控制，筆電就能保留這張照片。"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[3].t[0]": {
+      "h": "82c9eba88705",
+      "t": "桌面電腦不會保留自己刪除的檔案副本。"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.b[4].t[0]": {
+      "h": "a3759f5b1e4e",
+      "t": "Dropbox 表示，其免費 Basic 方案會自動保留已刪除的檔案 30 天。"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.heading": {
+      "h": "547ab142d584",
+      "t": "可以阻止某份副本把變更傳回去嗎？"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[0].t[0]": {
+      "h": "3fcd7c02434e",
+      "t": "唯接收資料夾會接受其他電腦的更新，但把你的編輯保留在本機。我們在同一台 Mac 上執行的兩份副本之一加入了一份草稿。11 秒後，另一份副本仍沒有這份草稿。"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[1].img[0].alt": {
+      "h": "7c3dbcdda673",
+      "t": "「Earth from Above」設為僅接收模式，本機新增一個項目，並列出 Studio Mac 為另一台裝置"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[2].t[0]": {
+      "h": "05aa4d718b6f",
+      "t": "Syncthing 將這份草稿標示為本機新增項目。"
+    },
+    "rev:syncthing:story:can-i-stop-one-copy-from-sending-changes-back.b[3].t[0]": {
+      "h": "86695a0ef4fb",
+      "t": "**僅接收的資料夾仍會收到刪除變更。** 在傳送端裝置刪除檔案後，僅接收的副本也會一併消失。請另外保留備份。"
+    },
+    "rev:syncthing:qa[0][0]": {
+      "h": "db3231532e68",
+      "t": "Syncthing 安全嗎？"
+    },
+    "rev:syncthing:qa[0][1]": {
+      "h": "aaa1dc215a3c",
+      "t": "**Syncthing 表示，配對裝置之間的傳輸會經過加密。**檔案仍存放在各台電腦上，因此任何能在電腦上開啟資料夾的人都能讀取。"
+    },
+    "rev:syncthing:qa[0][2]": {
+      "h": "9744de5953a8",
+      "t": "Syncthing"
+    },
+    "rev:syncthing:qa[1][0]": {
+      "h": "348790117739",
+      "t": "可以在手機上使用嗎？"
+    },
+    "rev:syncthing:qa[1][1]": {
+      "h": "279cde65ed54",
+      "t": "**Syncthing 列出了適用於 Android 和 iPhone 的社群應用程式，但這裡沒有測試。** 我們沒有嘗試手機同步，所以那些應用程式的行為可能和桌面版不同。"
+    },
+    "rev:syncthing:qa[1][2]": {
+      "h": "73efabd370a7",
+      "t": "Syncthing 列出的社群應用程式"
+    },
+    "rev:syncthing:qa[2][0]": {
+      "h": "3e18d7a314fd",
+      "t": "可以讓某些資料夾不要出現在筆電上嗎？"
+    },
+    "rev:syncthing:qa[2][1]": {
+      "h": "86df826f4ddc",
+      "t": "**可以。不要與它分享那些資料夾。**或者新增規則，指定要略過的檔案。"
+    },
+    "rev:syncthing:qa[2][2]": {
+      "h": "05d6dd4e5d1f",
+      "t": "忽略檔案的規則"
+    },
+    "rev:syncthing:qa[3][0]": {
+      "h": "f6fb4c5ca7a1",
+      "t": "離家時也能使用嗎？"
+    },
+    "rev:syncthing:qa[3][1]": {
+      "h": "05372d7da917",
+      "t": "**可以，透過中繼轉送。**Syncthing 表示，裝置無法直接連線時，中繼伺服器可以轉送加密檔案。兩台裝置仍然都必須連線。"
+    },
+    "rev:syncthing:qa[3][2]": {
+      "h": "41f695662a61",
+      "t": "Syncthing 常見問題"
+    },
+    "rev:syncthing:qa[4][0]": {
+      "h": "83e3969b8a95",
+      "t": "Syncthing 可以取代我的備份嗎？"
+    },
+    "rev:syncthing:qa[4][1]": {
+      "h": "4ebae3ea625e",
+      "t": "**不會。**刪除檔案也可能會將它從其他裝置移除。即使啟用了檔案版本管理，也請另外保留備份。"
+    },
+    "rev:syncthing:qa[4][2]": {
+      "h": "84063d79ca79",
+      "t": "Syncthing 對備份的建議"
+    },
+    "rev:syncthing:rep:fb[0].love": {
+      "h": "65124ba5fdb7",
+      "t": "**一位使用者表示，多年來使用都很順利。** 另一位則覺得同步很簡單。"
+    },
+    "rev:syncthing:rep:fb[0].miss": {
+      "h": "7e45d1e6c0f9",
+      "t": "**一台持續開機的裝置**，以及在同一份筆記的編輯內容發生衝突時，減少整理工作。"
+    },
+    "rev:syncthing:rep:fb[0].q[0].text": {
+      "h": "5b85fea21cf1",
+      "t": "我從來沒有遇過任何問題，這樣的設定我已經用了很多年"
+    },
+    "rev:syncthing:rep:fb[0].q[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News，2026"
+    },
+    "rev:syncthing:rep:fb[0].q[1].text": {
+      "h": "eb4094cf91db",
+      "t": "幾乎完全不用費心"
+    },
+    "rev:syncthing:rep:fb[0].q[1].source": {
+      "h": "a19bd6d1c9ee",
+      "t": "Hacker News，2022"
+    },
+    "rev:syncthing:rep:fb[0].q[2].text": {
+      "h": "52e690852c57",
+      "t": "至少要有兩台電腦開著才能同步，不過如果你有家用伺服器，就不是問題"
+    },
+    "rev:syncthing:rep:fb[0].q[2].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "rev:syncthing:rep:fb[0].q[3].text": {
+      "h": "7abda04219a6",
+      "t": "我常遇到衝突，通常就手動處理"
+    },
+    "rev:syncthing:rep:fb[0].q[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News，2023"
+    },
+    "orig:dropbox:plans": {
+      "h": "6330249a3be0",
+      "t": "Dropbox 的 Basic 方案提供 2 GB 免費空間。單人使用的 Plus 方案提供 2 TB，按月付款的美國定價為每月 $11.99，按年計費則為每月 $9.99。價格查詢於 2026 年 12 月。"
+    },
+    "orig:dropbox:guideLink": {
+      "h": "890f04dc57b5",
+      "t": "Dropbox 的最佳替代方案"
+    },
+    "orig:dropbox:slides[0].alt": {
+      "h": "45f1fd908c96",
+      "t": "網頁瀏覽器中的 Dropbox 資料夾，內有團隊資料夾、一張粉紅色朱槿照片和一個 PDF"
+    },
+    "orig:dropbox:slides[1].alt": {
+      "h": "57d991258527",
+      "t": "Mac 上的 Dropbox，將資料夾移至線上以釋出空間"
+    },
+    "orig:dropbox:slides[2].alt": {
+      "h": "37a937173a7d",
+      "t": "Dropbox，透過按右鍵分享"
+    },
+    "orig:dropbox:slides[3].alt": {
+      "h": "efb9fa6cf311",
+      "t": "Dropbox，還原已刪除的檔案"
+    },
+    "orig:dropbox:perf.summary": {
+      "h": "29ef619ed14d",
+      "t": "Syncthing 約 12 秒就將 400 個小檔案同步到第二個資料夾，Nextcloud 則花了 44 秒。新增一個 1 GiB 檔案，Syncthing 約花 16 秒，Nextcloud 則花了 42 秒。\n\n只修改該檔案中間的 8 MiB，花的時間幾乎和傳送整個檔案一樣久。Syncthing 花了 16 秒，Nextcloud 花了 41 秒。"
+    },
+    "orig:dropbox:perf.scope": {
+      "h": "b2dbdd7905a0",
+      "t": "第二個資料夾取得完整副本所需時間的中位數，測試五輪 · 2026 年 12 月 26 日"
+    },
+    "orig:dropbox:perf.method": {
+      "h": "0a12eddb47e3",
+      "t": "我們測量 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7 的同步時間，從將檔案放進一個資料夾開始，到第二台桌面電腦取得完整副本為止。我們用檢查碼檢查每個檔案兩次。兩端都在同一台 Linux 電腦上執行，每端配置六個邏輯 CPU 和 24 GiB 記憶體。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 共用接收端的資源額度。"
+    },
+    "orig:dropbox:perf.limits": {
+      "h": "e13a6acecb0d",
+      "t": "我們交替安排兩個應用程式的執行順序，並改變每次工作前的等待時間。Syncthing 使用直接連線，關閉全域探索、中繼、NAT 穿透、使用情況報告和當機報告。我們保留原本的檢查間隔。Syncthing 會等待 10 秒，將本機變更合併處理。Nextcloud Desktop 預設每 30 秒檢查一次伺服器是否有變更。若變更剛好發生在下次檢查前，就會比剛檢查完才發生的變更更快送達。"
+    },
+    "orig:dropbox:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "測試方式與每次執行結果"
+    },
+    "orig:dropbox:perf.note": {
+      "h": "76a68dc7e25e",
+      "t": "五輪測試中，Syncthing 傳送 400 個檔案花了 12.0 到 13.9 秒，Nextcloud 則花了 32.4 到 55.8 秒。Syncthing 傳送 1 GiB 檔案花了 15.6 到 18.4 秒，Nextcloud 則花了 30.1 到 54.1 秒。編輯後，Syncthing 花了 15.94 到 15.96 秒，Nextcloud 則花了 28.6 到 52.6 秒。"
+    },
+    "orig:dropbox:perf.short[3520c80bba8b]": {
+      "h": "715146fe9aae",
+      "t": "400 個檔案"
+    },
+    "orig:dropbox:perf.short[2701d953871b]": {
+      "h": "2f609980e4a6",
+      "t": "1 GiB 檔案"
+    },
+    "orig:dropbox:perf.short[56fe05ee2cbb]": {
+      "h": "7a0e9c553655",
+      "t": "8 MiB 編輯"
+    },
+    "gr:reviews/syncthing:Dropbox:Compatibility.s": {
+      "h": "5fce415a8fff",
+      "t": "兩者都會同步您現有的檔案。我們尚未測試共用連結、舊版本和設定能否順利同步。"
+    },
+    "gr:reviews/syncthing:Dropbox:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "gr:reviews/syncthing:Dropbox:Development.s": {
+      "h": "f04d0fbcb79c",
+      "t": "Dropbox 的版本資訊也包含網站和管理工具的變更，因此我們無法確認其桌面同步應用程式一整年的更新情況。"
+    },
+    "gr:reviews/syncthing:Dropbox:Development.st": {
+      "h": "5f1009f86533",
+      "t": "沒有公開紀錄"
+    },
+    "gr:reviews/syncthing:Syncthing:Compatibility.s": {
+      "h": "5fce415a8fff",
+      "t": "兩者都會同步您現有的檔案。我們尚未測試共用連結、舊版本和設定能否順利同步。"
+    },
+    "gr:reviews/syncthing:Syncthing:Compatibility.st": {
+      "h": "51e3a01219f2",
+      "t": "尚未測試"
+    },
+    "rev:syncthing:note:earlier-versions-and-deleted-files": {
+      "h": "152a221262d5",
+      "t": "Dropbox：Basic 方案可保留 30 天。Syncthing：您需要自行啟用，而且只會儲存來自其他裝置的變更。"
+    },
+    "rev:syncthing:note:share-without-letting-others-make-changes": {
+      "h": "749095de3b43",
+      "t": "Dropbox：資料夾連結可以設為唯讀，供人檢視和下載。Syncthing：將資料夾設為 Send Only，可避免配對裝置的變更寫入您的副本。"
+    },
+    "rev:syncthing:note:choose-what-each-computer-keeps": {
+      "h": "ab2bbb07a970",
+      "t": "Syncthing：可以使用規則清單。"
+    },
+    "rev:syncthing:note:iphone-and-ipad-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：由其他開發者製作。"
+    },
+    "rev:syncthing:note:android-app": {
+      "h": "4b1ea773c765",
+      "t": "Syncthing：由其他開發者製作。"
+    },
+    "rev:syncthing:note:straight-across-your-home-or-office-network": {
+      "h": "9e2ed45cedcc",
+      "t": "Dropbox：Dropbox 建議的 Mac 版本沒有此功能。Syncthing：電腦會直接彼此同步。"
+    },
+    "hl:syncthing[0].text": {
+      "h": "891960efcdfa",
+      "t": "以我的用法來說，它是 Dropbox 用法的 1:1 取代：一目錄的檔案在不同機器之間持續同步，並有一個持久的中央副本定期快照備份。"
+    },
+    "hl:syncthing[0].source": {
+      "h": "dd17cd69c905",
+      "t": "Hacker News, 2026"
+    },
+    "hl:syncthing[1].text": {
+      "h": "e4ed1cfd4df6",
+      "t": "我其實從 Dropbox 移到 Syncthing，因為我發現 Syncthing 更可靠，Dropbox 有時即使在我的桌面裝置之間也會產生假衝突。"
+    },
+    "hl:syncthing[1].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[2].text": {
+      "h": "8f229ad07d1b",
+      "t": "我愛 syncthing，我用它超過一年把所有工作備份到我的伺服器，從來沒有問題。除了我試著在那台蠢 iPad 上執行時"
+    },
+    "hl:syncthing[2].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "hl:syncthing[3].text": {
+      "h": "b432264ff3c4",
+      "t": "我在 SyncThing 得到的同步衝突比在 iCloud Drive 多得多。"
+    },
+    "hl:syncthing[3].source": {
+      "h": "6c28bd25fb65",
+      "t": "Hacker News, 2023"
+    },
+    "hl:syncthing[4].text": {
+      "h": "a2bfc878b2e4",
+      "t": "我幾年前因為 Syncthing 設定不良，遺失了我的 FFVI 和 Symphony of the Night 存檔，心裡真的還沒能從那件事恢復過來"
+    },
+    "hl:syncthing[4].source": {
+      "h": "642d35380ece",
+      "t": "Bluesky, 2026"
+    },
+    "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
+      "h": "4bee27557942",
+      "t": "Syncthing 主頁列出一個虛構的 Studio drafts 資料夾，開啟 Edit 和 File Versioning 標籤頁並選擇 Simple File Versioning 後，會顯示其 Keep Versions 選項，然後關閉即恢復主頁"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
+      "h": "115e5197ac66",
+      "t": "Workshop Notes 資料夾中的 Syncthing 最近變更同時列出了 Desk Mac 的 meeting-notes.md 和衝突副本 meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md（來自 Studio Laptop）"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
+      "h": "d053d72a81a0",
+      "t": "最近的變更"
+    }
+  }
+}

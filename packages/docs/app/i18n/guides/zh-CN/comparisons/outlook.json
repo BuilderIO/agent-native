@@ -1,0 +1,636 @@
+{
+  "units": {
+    "alt:outlook:lead": {
+      "h": "53a5b4d4851f",
+      "t": "**考虑弃用 Outlook：Thunderbird 或 MailCraft 能处理您的工作邮件和旧 Outlook 存档吗？** Thunderbird 是一款免费的邮件和日历应用，可同时管理多个账户。MailCraft 重现了经典 Outlook 的文件夹、阅读窗格和功能区。"
+    },
+    "alt:outlook:overview": {
+      "h": "2087a004f490",
+      "t": "Thunderbird 和 MailCraft 都能在同一款应用中管理邮件和日历，也都不收月费，但两者的出发点截然不同。Thunderbird 可以在同一列表中显示 Gmail、Outlook.com 和 Microsoft 365 工作帐户的邮件，也能显示 Google 日历。\n\nMailCraft 还原了经典 Outlook 的布局，并可通过命令行导入旧的 .pst 存档。"
+    },
+    "alt:outlook:orig.intro": {
+      "h": "5aa73f64427a",
+      "t": "Outlook 是微软的邮件和日历应用，联系人和任务也在同一个地方。"
+    },
+    "alt:outlook:orig.slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Microsoft Outlook 的邮件列表设置，选中 Focused 和 Other"
+    },
+    "alt:outlook:orig.rev.intro": {
+      "h": "fad958f13a8d",
+      "t": "**如果您每天都要处理会议邀请，Outlook 很难被超越**，但它的搜索和同步功能常被用户吐槽。"
+    },
+    "alt:outlook:orig.rev.good[0]": {
+      "h": "3f45788e8955",
+      "t": "**邮件和日历住在一起。** 邀请到了，你能看到那天还有什么，并回复它。一人只为这点就把手机换过来，不想回去。"
+    },
+    "alt:outlook:orig.rev.good[1]": {
+      "h": "d8805bbcd987",
+      "t": "**能把重要邮件和其余分开。** Focused Inbox 把消息分成 Focused 和 Other 两组。"
+    },
+    "alt:outlook:orig.rev.good[2]": {
+      "h": "16263b905c63",
+      "t": "**一次点击能做几件事。** Outlook 的 Quick Steps 让你把重复动作分组。"
+    },
+    "alt:outlook:orig.rev.bad[0]": {
+      "h": "6b94400b4db1",
+      "t": "**重要邮件可能看不见。** 如果你用 Focused Inbox 又找不到一封信，假设它没来前先去 Other 里找。"
+    },
+    "alt:outlook:orig.rev.bad[1]": {
+      "h": "fad4c4327081",
+      "t": "**找旧邮件可能很费劲。** 人们说搜索漏掉了他们知道在那的信。"
+    },
+    "alt:outlook:orig.rev.bad[2]": {
+      "h": "628f8eb937b4",
+      "t": "**邮件可能停收。** 一些评论者描述登录或同步出问题。如果一封信好像不见了，重装 Outlook 前先在网页上检查收件箱。"
+    },
+    "alt:outlook:orig.rev.q[0].text": {
+      "h": "54579989defb",
+      "t": "我讨厌邮件和日历应用分开，所以手机上从 Apple Mail+Calendar 换到了 Outlook iOS 应用。用了几年了。不敢想回去。"
+    },
+    "alt:outlook:orig.rev.q[0].source": {
+      "h": "c129f189b2ed",
+      "t": "Hacker News, 2025"
+    },
+    "alt:outlook:orig.rev.qa[0].q": {
+      "h": "8eb3b91ff7f8",
+      "t": "离开 Outlook 会失去什么？"
+    },
+    "alt:outlook:orig.rev.qa[0].a": {
+      "h": "36ee908fa74d",
+      "t": "**主要是省点击的快捷方式。** MailCraft 没有 Quick Steps，所以一次点击的工作变几下，我们在 Thunderbird 里也没找到一次点击的对应物。MailCraft 没有自动 Focused Inbox，Thunderbird 靠你自己设的过滤器。切换前先试几天手动做这些活。"
+    },
+    "alt:outlook:orig.rev.qa[0].sources[0]": {
+      "h": "33c0973e5020",
+      "t": "MailCraft 缺失功能列表"
+    },
+    "alt:outlook:orig.rev.qa[1].q": {
+      "h": "220ada3e8f8a",
+      "t": "试别的东西时能保留 Outlook 吗？"
+    },
+    "alt:outlook:orig.rev.qa[1].a": {
+      "h": "0a6952d14d8b",
+      "t": "**可以，这是最安全的切换方式。** 存在服务器上的邮件，如 Microsoft 365 和 Gmail 里的，会同时出现在 Outlook 和 MailCraft 桌面应用里。两个一起跑一阵再决定。"
+    },
+    "alt:outlook:orig.rev.qa[1].sources[0]": {
+      "h": "d6d8def42958",
+      "t": "MailCraft 文档"
+    },
+    "alt:outlook:app:thunderbird.intro": {
+      "h": "fa5071c146c4",
+      "t": "Thunderbird 是面向 Windows、Mac 和 Linux 的免费开源邮件和日历应用。它的日历能显示 Google Calendar 和其他服务的日历。"
+    },
+    "alt:outlook:app:thunderbird.slides[0].alt": {
+      "h": "1e0045b3a19c",
+      "t": "Thunderbird 左边文件夹、中间订单列表、右边打开一单"
+    },
+    "alt:outlook:app:thunderbird.slides[1].alt": {
+      "h": "b7021eff9ee4",
+      "t": "Thunderbird 日历里三日历三色事件的一个工作周"
+    },
+    "alt:outlook:app:thunderbird.slides[2].alt": {
+      "h": "6a76a8f6b778",
+      "t": "Thunderbird 的过滤规则窗口，设为把订单消息移到文件夹并打标签"
+    },
+    "alt:outlook:app:thunderbird.rev.intro": {
+      "h": "9d8860d6fcd4",
+      "t": "**如果您要同时管理多个账户和 Google 日历，Thunderbird 很适合您**，但它不会帮您整理邮件。"
+    },
+    "alt:outlook:app:thunderbird.rev.good[0]": {
+      "h": "4591fcb5ae5c",
+      "t": "**一个列表能装几个账户。** Unified Folders 能在一个列表里显示每个收件箱，包括 Gmail 和工作邮件。"
+    },
+    "alt:outlook:app:thunderbird.rev.good[1]": {
+      "h": "b478e7750088",
+      "t": "**日历邀请通过邮件工作。** Thunderbird 能在你建事件时给来宾发邮件，并把别人发你的邀请存到同步日历。"
+    },
+    "alt:outlook:app:thunderbird.rev.good[2]": {
+      "h": "6da2edd35cba",
+      "t": "**不要钱，也不用新账户。** 应用免费。你只需要你已有的邮件和日历账户。"
+    },
+    "alt:outlook:app:thunderbird.rev.bad[0]": {
+      "h": "5f2e3978ec6f",
+      "t": "**旧的 .pst 文件还不够。** Thunderbird 只能通过 Outlook 本身，在同一台 Windows 计算机上导入 Outlook 邮件。单独一个 .pst 文件什么都带不进来。"
+    },
+    "alt:outlook:app:thunderbird.rev.bad[1]": {
+      "h": "962853f86be7",
+      "t": "**整理邮件靠你自己。** Thunderbird 有你自己设的过滤器。我们没找到像 Outlook 那样的自动 Focused Inbox，也没找到消息的 snooze 功能。"
+    },
+    "alt:outlook:app:thunderbird.rev.bad[2]": {
+      "h": "88730fbb1d46",
+      "t": "**手机仍需帮忙。** Thunderbird 有 Android 应用，但 iPhone 应用还在建。手机日历提醒在另一个应用里也留着。"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].q": {
+      "h": "0fef4cea4ca8",
+      "t": "Thunderbird 处理你的日历怎么样？"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].a": {
+      "h": "139bec9675e9",
+      "t": "**如果你用 Google Calendar，很合适。** Thunderbird 能在它自己的日历里显示和改你的 Google 事件，事件仍留在 Google Calendar。邀请方面，建事件时能给来宾发邮件。"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[0].sources[0]": {
+      "h": "8895db7ff26f",
+      "t": "Thunderbird 关于 Google 日历的代码"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].q": {
+      "h": "003db7a26a85",
+      "t": "Thunderbird 能配合你的工作账户吗？"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].a": {
+      "h": "ac55992dcec8",
+      "t": "**能，只要雇主允许另一个邮件应用。** Thunderbird 能设置 Microsoft 365 工作账户，把它们和 Gmail、Outlook.com 并排在一个列表。能收不等于能发，所以依赖前先发封测试邮件。"
+    },
+    "alt:outlook:app:thunderbird.rev.qa[1].sources[0]": {
+      "h": "4c12479b4fe9",
+      "t": "Thunderbird Microsoft 365 账户设置"
+    },
+    "alt:outlook:app:mailcraft.intro": {
+      "h": "d6cc6cbf9cca",
+      "t": "MailCraft 是一款免费的开源邮件和日历应用。你可以在 Apps & Mods 中体验它经典的 Outlook 布局。在 Mac 上，Get 会构建 Mac 版。\n\n如需连接你自己的邮箱，请从 MailCraft 下载桌面应用并自行核查；我们尚未在 Mac 版中测试过真实账户。"
+    },
+    "alt:outlook:app:mailcraft.slides[0].alt": {
+      "h": "8fab026ebd3d",
+      "t": "MailCraft 示例收件箱，顶部功能区、左侧文件夹、右侧打开一封信"
+    },
+    "alt:outlook:app:mailcraft.slides[1].alt": {
+      "h": "13aea84086d6",
+      "t": "MailCraft 导入窗口，旧 Outlook 文件内容去向的选择"
+    },
+    "alt:outlook:app:mailcraft.slides[1].caption": {
+      "h": "36741f4190dd",
+      "t": "要导入你自己的 .pst 文件，请使用桌面应用的命令行工具。"
+    },
+    "alt:outlook:app:mailcraft.slides[2].alt": {
+      "h": "574a3d03d394",
+      "t": "MailCraft 日历里一周虚构会议"
+    },
+    "alt:outlook:app:mailcraft.slides[3].alt": {
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 内置的演示收件箱正在滚动浏览。录屏已加速，并显示了指针。"
+    },
+    "alt:outlook:app:mailcraft.slides[3].caption": {
+      "h": "6af48e7875d6",
+      "t": "这是内置演示收件箱，不是真实邮箱。"
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.alt": {
+      "h": "fbf4ec8f5918",
+      "t": "MailCraft 0.17.1 内置的演示收件箱正在滚动浏览。录屏已加速，并显示了指针。"
+    },
+    "alt:outlook:app:mailcraft.slides[3].clip.caption": {
+      "h": "6af48e7875d6",
+      "t": "这是内置演示收件箱，不是真实邮箱。"
+    },
+    "alt:outlook:app:mailcraft.rev.intro": {
+      "h": "4f03bf836402",
+      "t": "**如果您怀念经典版 Outlook，可以试试 MailCraft**，关键要看您的工作单位是否允许它登录。"
+    },
+    "alt:outlook:app:mailcraft.rev.good[0]": {
+      "h": "14e719f90b41",
+      "t": "**它能导入旧的 Outlook 存档。** 它的命令行工具从一个测试 .pst 文件中导入了邮件。Mac 版的导入窗口什么也没导入。"
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "f5efc8799459",
+      "t": "**您可以在桌面应用中安排会议。** MailCraft 表示，使用 Microsoft 365 工作帐户时，您可以发送和回复邀请、查看同事的空闲时间，还可以添加 Teams 链接。"
+    },
+    "alt:outlook:app:mailcraft.rev.good[2]": {
+      "h": "6f341c10bade",
+      "t": "**这是逃离新 Outlook 的路。** 它保留经典布局，不要钱，在 Windows、Mac 和 Linux 运行。"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[0]": {
+      "h": "d99ad76daa3e",
+      "t": "**你的公司可能不让进。** 一人的工作账户拒绝了它，因为雇主不允许外部应用。先问 IT 团队。"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[1]": {
+      "h": "8317456cf415",
+      "t": "**有些 Outlook.com 账户会让发出的邮件卡在发件箱中。** MailCraft 的开发商对此发出了警告。"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[2]": {
+      "h": "5c948ee38f15",
+      "t": "**有些日常工具缺失。** 没有 snooze 按钮、Quick Steps 或 Focused Inbox，也不能把你的邮件存回 .pst。"
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].text": {
+      "h": "330ad7bd855a",
+      "t": "今天早上，Outlook 卡在“Trying to connect”，而 MailCraft 连上了，毫无问题地工作。"
+    },
+    "alt:outlook:app:mailcraft.rev.q[0].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].text": {
+      "h": "89e4395288e0",
+      "t": "我组织的 Microsoft 365 租户不允许自定义（第三方）应用，所以我无法用工作账户登录 MailCraft。"
+    },
+    "alt:outlook:app:mailcraft.rev.q[1].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].text": {
+      "h": "240a868c25a5",
+      "t": "在几个不同邮箱账户上当用户用了一阵，我真的被它的性能、干净界面和整体思路打动了。"
+    },
+    "alt:outlook:app:mailcraft.rev.q[2].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].text": {
+      "h": "5664ff7ef715",
+      "t": "我想在 MailCraft 里配置我所有的 pop3 账户（我只有 pop3），但好像不可能。"
+    },
+    "alt:outlook:app:mailcraft.rev.q[3].source": {
+      "h": "8bdfbd742036",
+      "t": "GitHub，2026"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].q": {
+      "h": "cc6fd15eb4b5",
+      "t": "MailCraft 是放旧 Outlook 档案的好家吗？"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].a": {
+      "h": "0af5c6114783",
+      "t": "**可以，但请当作单向迁移。** 它的命令行工具会把 .pst 邮件作为单独副本导入（我们测试 0.19.0 时，Mac 版导入窗口什么也没导入）：之后在 Outlook 中的改动不会同步，MailCraft 也无法再存回 .pst，所以请保留原文件。"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[0].sources[0]": {
+      "h": "d6d8def42958",
+      "t": "MailCraft 文档"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].q": {
+      "h": "4f621a806852",
+      "t": "MailCraft 离开办公桌怎么样？"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].a": {
+      "h": "62b1c239351c",
+      "t": "**提醒功能不如 Outlook 完善。** MailCraft 只有一款面向 Microsoft 帐户的 Android 应用，没有 iPhone 应用，在 iPhone 上您需要使用内置的“邮件”应用；在电脑上，只有 MailCraft 正在运行时才会显示会议提醒（有一项设置可以让它在后台持续运行），所以如果您不能错过会议，请尽量保留手机日历提醒。"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[0]": {
+      "h": "176d1e0b20f8",
+      "t": "Google Play 上的 MailCraft"
+    },
+    "alt:outlook:app:mailcraft.rev.qa[1].sources[1]": {
+      "h": "d6d8def42958",
+      "t": "MailCraft 文档"
+    },
+    "alt:outlook:out:thunderbird.action": {
+      "h": "1f8ceab721eb",
+      "t": "访问 Thunderbird"
+    },
+    "alt:outlook:compat.heading": {
+      "h": "4ab6841756c0",
+      "t": "能搬你的 Outlook 邮件和档案吗？"
+    },
+    "alt:outlook:compat.body": {
+      "h": "f97f33c357be",
+      "t": "**服务器上的邮件自己搬。** 你连个 Microsoft 365 或 Gmail 账户，那些邮件会自己下来，所以 .pst 文件只对存你电脑上的邮件重要。"
+    },
+    "alt:outlook:compat.evidence": {
+      "h": "d6d8def42958",
+      "t": "MailCraft 文档"
+    },
+    "alt:outlook:compat.table.takeaway": {
+      "h": "a0d211dc77de",
+      "t": "**旧的 .pst 存档必须在 Windows 上用 Outlook 本身才能迁移。**"
+    },
+    "alt:outlook:compat.table.caption": {
+      "h": "538a287fec54",
+      "t": "在 Mac 上，MailCraft 0.19.0 的命令行工具导入了一个测试 .pst；导入窗口什么也没导入。浏览器版打开的是示例收件箱。"
+    },
+    "alt:outlook:compat.table.col[0]": {
+      "h": "8afea86dc948",
+      "t": "旧 .pst 档案"
+    },
+    "alt:outlook:compat.table.col[1]": {
+      "h": "aeaab58fd2a7",
+      "t": "服务器邮件（Microsoft 365 / Gmail）"
+    },
+    "alt:outlook:compat.table.col[2]": {
+      "h": "7ef84dcd839c",
+      "t": "预期效果"
+    },
+    "alt:outlook:compat.table.row[0].c[0]": {
+      "h": "5a94064aabc7",
+      "t": "只能通过同一台 Windows 电脑上的 Outlook"
+    },
+    "alt:outlook:compat.table.row[0].c[1]": {
+      "h": "9d09144691ef",
+      "t": "几账户一个列表"
+    },
+    "alt:outlook:compat.table.row[0].c[2]": {
+      "h": "3f3cfca446d9",
+      "t": "您的雇主可能仍需允许您使用其他邮件应用，而且**工作账户必须能够发送邮件，不能只能接收**。"
+    },
+    "alt:outlook:compat.table.row[1].c[0]": {
+      "h": "1a8478716764",
+      "t": "据开发者称，桌面版支持"
+    },
+    "alt:outlook:compat.table.row[1].c[1]": {
+      "h": "bfcc14cf4248",
+      "t": "桌面应用能显示同一服务器邮件（文档所称）"
+    },
+    "alt:outlook:compat.table.row[1].c[2]": {
+      "h": "5b14ef28e912",
+      "t": "导入的 .pst 文件是单独的副本，因此**之后的更改不会同步过去**。快速步骤没有对应功能。"
+    },
+    "alt:outlook:cred[0].text": {
+      "h": "4b34b9f76eec",
+      "t": "MailCraft 图片：导入 .pst 文件需要使用桌面应用。"
+    },
+    "orig:outlook:plans": {
+      "h": "82727664e8c6",
+      "t": "Outlook for Mac 个人使用免费。Microsoft 提供付费的无广告电子邮件服务。Microsoft 365 Personal 包含 Word 和 Excel，在美国的价格为每月 $9.99 或每年 $99.99。价格核实于 2026 年 12 月。"
+    },
+    "orig:outlook:guideLink": {
+      "h": "e4093939fba2",
+      "t": "查看免费的 Outlook 替代品"
+    },
+    "orig:outlook:slides[0].alt": {
+      "h": "430be78d7f48",
+      "t": "Microsoft Outlook 的邮件列表设置，已选中“重点”和“其他”"
+    },
+    "orig:outlook:ch[0].fit": {
+      "h": "943d52a602bf",
+      "t": "适合使用自己的手机应用处理邮件和日历"
+    },
+    "orig:outlook:ch[1].fit": {
+      "h": "1c1c61bbc167",
+      "t": "适合将小型公司的邮件从 Microsoft 迁出"
+    },
+    "orig:outlook:perf.summary": {
+      "h": "91c11f47c8db",
+      "t": "Outlook 启动后更快显示收件箱。Thunderbird 查找邮件更快，打开七封已下载邮件所需时间约为 Outlook 的四分之一。"
+    },
+    "orig:outlook:perf.scope": {
+      "h": "d65fa2873ae4",
+      "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月27日"
+    },
+    "orig:outlook:perf.method": {
+      "h": "3c349ab9ca09",
+      "t": "两款应用都使用我们自己本地服务器上的虚构邮件。我们在退出应用后重新启动，并以收件箱行可读时停止计时。在 Archive 中，我们搜索了七封已知邮件并打开了七封邮件。我们累加每项任务的等待时间，不计算操作之间的停顿。Thunderbird 的快速筛选会在输入文本时即时搜索，因此我们在粘贴搜索内容时启动计时。在 Outlook 中，我们按 Return 开始每次搜索。"
+    },
+    "orig:outlook:perf.limits": {
+      "h": "5d7e0305acb2",
+      "t": "对于启动和搜索，我们使用首个可读画面。对于每封邮件，我们从点击开始计时，直到阅读窗格停止变化。两款应用都已下载该文件夹。它们对邮件的排序方式不同，因此邮件格式和大小相同，但内容不同。远程服务器可能会改变计时结果。Outlook 得分 74.78，略低于 B 级所需的 75 分。每次去掉一轮后得分介于 74.65 到 75.59 之间，为 C 级或 B 级。"
+    },
+    "orig:outlook:perf.evidence": {
+      "h": "376ee62811ea",
+      "t": "我们如何为两款应用和每一轮测试计时"
+    },
+    "cmp:outlook:takeaway": {
+      "h": "eeff121fd906",
+      "t": "如果您想用一款免费应用管理多个帐户的邮件和日历，**可以先试试 Thunderbird**。\n\n如果您怀念经典 Outlook，**可以试试 MailCraft 桌面应用**，并在试用期间继续保留 Outlook。旧的 .pst 文件要用它的命令行工具处理。\n\n如果雇主不允许使用其他邮件应用，请继续使用 Outlook。"
+    },
+    "cmp:outlook:method": {
+      "h": "b18ffec51245",
+      "t": "我们将 Microsoft 的帮助页面与 MailCraft 的文档、发行说明和已知缺口列表进行了比较。针对 Outlook for Mac 16.118，我们检查了应用文件中的英文菜单命令和帐户选项。我们未连接邮箱、发送消息或预订会议室。在浏览器版 0.17.1 中，我们选择了 .pst 导入命令。MailCraft 表示浏览器无法导入该文件。我们未选择文件，也未连接帐户。对于登录、发送邮件和安排会议，我们依赖文档和用户报告。Thunderbird 的答复来自其制作者在当前稳定版本中的代码。为配图，我们在 Linux 上使用虚构的邮件和日程事件打开了 Thunderbird 153.9，即其长期版本。我们未在其中连接帐户或测试其功能。我们在 Linux 上分别对两个免费应用计时。功能对比不包括搜索邮件或附加文件。"
+    },
+    "cmp:outlook:row:all-inboxes.note": {
+      "h": "4d8516cdd836",
+      "t": "Windows 新 Outlook 2026 年末才有了这个。MailCraft 里叫 All Inboxes。Thunderbird 的 Unified Folders 模式把账户聚在一个列表。"
+    },
+    "cmp:outlook:row:focused.note": {
+      "h": "52a3e5d19a26",
+      "t": "Outlook 称之为 Focused Inbox。我们无法确认哪些账户有。MailCraft 能显示 Gmail 自己的分组，如 Promotions，但仅 Gmail 账户。我们在 Thunderbird 里没找到这样的自动分类。你可以用自己设的过滤器整理邮件。"
+    },
+    "cmp:outlook:row:invites.note": {
+      "h": "e888fc8a126b",
+      "t": "MailCraft 用 Microsoft 365 工作账户发送邀请并跟踪回复。Exchange 服务器是预览版，Outlook.com 账户的邀请可能到不了，也不会从存你电脑上的日历发它们。Thunderbird 在你建事件时给来宾发邮件，并保存别人发你的邀请。"
+    },
+    "cmp:outlook:row:rules.note": {
+      "h": "9d4296505ed4",
+      "t": "在 MailCraft 里，微软账户的规则在微软服务器能跑时留在服务器。别的在你电脑上跑，所以开着应用。Thunderbird 的消息过滤器能在新邮件到达时跑。"
+    },
+    "cmp:outlook:row:snooze.note": {
+      "h": "7054bfec02b8",
+      "t": "在 Mac 上，Outlook 可以在您指定的时间将邮件移回收件箱。MailCraft 目前还没有稍后提醒按钮，不过您可以为邮件设置提醒。我们没有在 Thunderbird 中找到邮件稍后提醒功能。您可以将邮件归档，或将其保留为未读。"
+    },
+    "cmp:outlook:row:send-later.note": {
+      "h": "8b78d209106a",
+      "t": "Outlook for Mac 将此功能称为 Schedule Send。MailCraft 会把邮件留在你的电脑上，直到发送时间到。如果届时应用已关闭，邮件就会延迟发，到你下次打开 MailCraft 时才会发出。Thunderbird 的 Send Later 会把邮件保存起来稍后发送，而不是立即发送。我们在这里的浏览器版中没有找到可自选时间的选项。"
+    },
+    "cmp:outlook:row:other-mail.note": {
+      "h": "cdab5eab1b26",
+      "t": "MailCraft 兼容 Gmail、Yahoo 和其他用 IMAP（邮件应用常用标准）的邮件。你在那里写的草稿留在那台电脑，在手机找不到。Thunderbird 也兼容 Gmail 和其他用 IMAP 的邮件。"
+    },
+    "cmp:outlook:row:google-calendar.note": {
+      "h": "ade9a0f62e4c",
+      "t": "Outlook for Mac 可以同步 Google 日历。在 Windows 上，Google 的同步工具需要 Workspace 帐户。MailCraft 只能通过网页链接显示 Google 日历，因此您无法在 MailCraft 中更改日历内容。Thunderbird 无需加载项即可显示和更改 Google 日程。这些日程仍保存在 Google 日历中。"
+    },
+    "cmp:outlook:row:shared.note": {
+      "h": "4d4bced7ed9e",
+      "t": "如果您有权限，Outlook for Mac 可以打开共享邮箱。在 MailCraft 中，您需要使用工作或学校帐户才能这样做。目前它支持 Microsoft 365，但还不支持 Exchange 服务器。Thunderbird 可以显示邮件服务器授权您访问的共享文件夹。是否包含共享邮箱，取决于服务器。"
+    },
+    "cmp:outlook:row:rooms.note": {
+      "h": "16bb2cc8ee28",
+      "t": "Outlook 的“会议室查找器”会使用组织的会议室列表。MailCraft 可以显示人员的空闲时间，但不能显示会议室。在 Thunderbird 中，您可以将会议室添加为受邀者，但没有可供浏览和预订的会议室列表。"
+    },
+    "cmp:outlook:row:encrypted.note": {
+      "h": "4f7d24d4c88d",
+      "t": "Outlook for Mac 支持使用证书进行 S/MIME 加密。MailCraft 桌面应用可以对邮件进行签名和加密，但目前无法打开或保存加密邮件中的附件。Thunderbird 可以对邮件进行签名和加密，但您需要先设置自己的密钥或证书。"
+    },
+    "cmp:outlook:row:pst.note": {
+      "h": "177d6e9597c2",
+      "t": "Outlook for Mac 为 Windows 的 .pst 存档提供了导入命令。我们测试时，MailCraft 0.19.0 的 Mac 版导入窗口什么也没导入。它的命令行工具导入了邮件。MailCraft 无法保存 .pst。这里的浏览器版无法导入。Thunderbird 通过同一台 Windows 电脑上的 Outlook 本身导入。仅凭一个 .pst 文件是不够的。"
+    },
+    "cmp:outlook:row:m365.note": {
+      "h": "0a52dcf350be",
+      "t": "MailCraft 的桌面应用可以连接该账户，不过你的公司可能需要先批准。浏览器版无法连接。你可以在 Thunderbird 中设置 Microsoft 365 账户。我们尚未确认发送功能是否正常，所以在把它用于工作之前，请先核查这一点。"
+    },
+    "cmp:outlook:row:outlook-com.note": {
+      "h": "789c74f2058f",
+      "t": "MailCraft 可以接收这类邮件。对于许多较新的账户，Microsoft 已经关闭了从其他应用发送的功能，因此邮件会滞留在发件箱中。你发出的会议邀请和回复可能无法送达。Thunderbird 可以用 Microsoft 登录方式登录 Outlook.com 和 Hotmail 账户。"
+    },
+    "cmp:outlook:row:phone.note": {
+      "h": "135640f155b4",
+      "t": "MailCraft 有仅微软账户的 Android 应用，iPhone 版什么也没有。Thunderbird 有 Android 应用，但 iPhone 应用还在建。手机提醒在另一个应用里也留着。"
+    },
+    "cmp:outlook:row:linux.note": {
+      "h": "688002d5e2b0",
+      "t": "在 Linux 上，请使用浏览器版 Outlook。非官方 Linux 应用只是对网页版的封装。MailCraft 有自己的 Linux 应用。Thunderbird 也有 Linux 应用，并且还支持 Windows 和 Mac。"
+    },
+    "cmp:outlook:fb[0].love": {
+      "h": "9cf1cdc45f87",
+      "t": "**邮件和日历在一处。** 有人只为这个在手机换到 Outlook，不敢想回去。"
+    },
+    "cmp:outlook:fb[0].miss": {
+      "h": "c176f863f5c7",
+      "t": "**能信得过的邮件和搜索。** 有人让新 Outlook 和一些账户同步不了。另一人说打确切的词搜索也找不到消息。"
+    },
+    "cmp:outlook:fb[0].q[0].text": {
+      "h": "54579989defb",
+      "t": "我讨厌邮件和日历应用分开，所以手机上从 Apple Mail+Calendar 换到了 Outlook iOS 应用。用了几年了。不敢想回去。"
+    },
+    "cmp:outlook:fb[0].q[0].source": {
+      "h": "27d663b72438",
+      "t": "Hacker News, 2025 年 10 月"
+    },
+    "cmp:outlook:fb[0].q[1].text": {
+      "h": "5976ec85d59c",
+      "t": "我甚至没法让新 Outlook 和一些邮箱账户同步。"
+    },
+    "cmp:outlook:fb[0].q[1].source": {
+      "h": "65fb754378fe",
+      "t": "Hacker News, 2026 年 6 月"
+    },
+    "cmp:outlook:fb[0].q[2].text": {
+      "h": "b12e40d4141e",
+      "t": "我在工作有专业 Microsoft Copilot 订阅，就为了能搜 Outlook 和 Teams，因为原生搜索在搜消息里确切的字符串、或用发件人收件人等过滤时都找不出来。"
+    },
+    "cmp:outlook:fb[0].q[2].source": {
+      "h": "648ef51ac3d6",
+      "t": "Hacker News, 2026 年 11 月"
+    },
+    "cmp:outlook:fb[1].love": {
+      "h": "ec9e631c5ecb",
+      "t": "**Outlook 连不上时它能连。** 有人某个早上 Outlook 连不上时，MailCraft 能工作。"
+    },
+    "cmp:outlook:fb[1].miss": {
+      "h": "db02b35b8f65",
+      "t": "**工作帐户登录问题。** 有人无法登录，因为所在单位禁止在 Microsoft 365 中使用第三方应用。\n\n大多数报告来自 MailCraft 自己的问题跟踪平台，人们通常会在遇到故障时前往那里，因此这些报告反映的是可能出现的问题，而非问题发生的频率。"
+    },
+    "cmp:outlook:fb[1].q[0].text": {
+      "h": "4e6741bf202f",
+      "t": "今天早上，Outlook 卡在“Trying to connect”，而 MailCraft 连上了，毫无问题地工作。阻止我们切换的一个功能是缺少 KnowBe4 Phish Alert Button (PAB) 支持。"
+    },
+    "cmp:outlook:fb[1].q[0].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub，2026 年 12 月"
+    },
+    "cmp:outlook:fb[1].q[1].text": {
+      "h": "89e4395288e0",
+      "t": "我组织的 Microsoft 365 租户不允许自定义（第三方）应用，所以我无法用工作账户登录 MailCraft。"
+    },
+    "cmp:outlook:fb[1].q[1].source": {
+      "h": "ffeace8ab3c9",
+      "t": "GitHub，2026 年 12 月"
+    },
+    "cmp:outlook:trial.scope": {
+      "h": "d65fa2873ae4",
+      "t": "每项任务三轮测试的中间时间 · Mac · 2026年12月27日"
+    },
+    "cmp:outlook:trial.summary": {
+      "h": "91c11f47c8db",
+      "t": "Outlook 启动后更快显示收件箱。Thunderbird 查找邮件更快，打开七封已下载邮件所需时间约为 Outlook 的四分之一。"
+    },
+    "cmp:outlook:trial.method": {
+      "h": "58beb7fcb197",
+      "t": "两款应用都使用我们自己本地服务器上的虚构邮件。我们在退出应用后重新启动，并以收件箱行可读时停止计时。在 Archive 中，我们搜索了七封已知邮件并打开了七封邮件。我们累加每项任务的等待时间，不计算操作之间的停顿。Thunderbird 的快速筛选会在输入文本时即时搜索，因此我们在粘贴搜索内容时启动计时。在 Outlook 中，我们按 Return 开始每次搜索。对于启动和搜索，我们使用首个可读画面。对于每封邮件，我们从点击开始计时，直到阅读窗格停止变化。两款应用都已下载该文件夹。它们对邮件的排序方式不同，因此邮件格式和大小相同，但内容不同。远程服务器可能会改变计时结果。Outlook 得分 74.78，略低于 B 级所需的 75 分。每次去掉一轮后得分介于 74.65 到 75.59 之间，为 C 级或 B 级。"
+    },
+    "cmp:outlook:trial.gn[MailCraft]": {
+      "h": "bd3a58ec52b9",
+      "t": "Linux 对比使用了包含 100,000 封虚构邮件的本地文件夹。计时对象是 MailCraft 的桌面应用，而非浏览器版或 Mac 版。Thunderbird 的搜索使用的是其快速筛选。即使只计时到首次出现结果，Thunderbird 仍会得到 D。"
+    },
+    "cmp:outlook:trial.gn[Thunderbird]": {
+      "h": "36e75e5e846e",
+      "t": "Thunderbird 在 Mac 上与 Outlook 对比时通过打开和搜索邮件获得了 A 级。它在 Linux 上与 MailCraft 对比时（使用 100,000 封邮件）获得了 D 级。"
+    },
+    "cmp:outlook:qa[0][0]": {
+      "h": "acba0bea31ee",
+      "t": "MailCraft 能与我的工作帐户配合使用吗？"
+    },
+    "cmp:outlook:qa[0][1]": {
+      "h": "08b4fff05488",
+      "t": "**桌面应用可能可以。** 在安排其他事情之前，请先尝试登录。有些公司会禁止使用未经批准的邮件应用，需要管理员允许 MailCraft。如果公司不允许，MailCraft 中没有任何设置可以绕过这一限制。"
+    },
+    "cmp:outlook:qa[0][2]": {
+      "h": "e0fe5948aef3",
+      "t": "MailCraft 帐户设置"
+    },
+    "cmp:outlook:qa[1][0]": {
+      "h": "a6394bee67df",
+      "t": "我可以把旧 Outlook 邮件带到 MailCraft 吗？"
+    },
+    "cmp:outlook:qa[1][1]": {
+      "h": "b94c2ec060cb",
+      "t": "**测试中只能通过命令行。** MailCraft 0.19.0 的 Mac 版导入窗口什么也没导入。它的命令行工具导入了邮件。"
+    },
+    "cmp:outlook:qa[1][2]": {
+      "h": "050e37712135",
+      "t": "MailCraft 可以导入的内容"
+    },
+    "cmp:outlook:qa[2][0]": {
+      "h": "63d0a051756a",
+      "t": "如果我不再使用 Outlook，邮件还会继续按规则整理吗？"
+    },
+    "cmp:outlook:qa[2][1]": {
+      "h": "730d53d7ff86",
+      "t": "**服务器规则会继续运行。** 在 Windows 经典版 Outlook 中标记为“仅在此计算机上”的规则依赖该应用。停止使用前，请检查任何会将邮件移入本地文件夹的规则。"
+    },
+    "cmp:outlook:qa[2][2]": {
+      "h": "385200905e9c",
+      "t": "Microsoft 关于客户端规则和服务器规则的指南"
+    },
+    "cmp:outlook:qa[3][0]": {
+      "h": "6e4218424472",
+      "t": "Agent-Native 版 MailCraft 能与我的电子邮件配合使用吗？"
+    },
+    "cmp:outlook:qa[3][1]": {
+      "h": "4108cf6a0478",
+      "t": "**它会打开示例邮件，还能读取你保存在这台电脑上的邮件。** 你可以导入本地的 .eml 或 .mbox 文件在这里阅读。它无法连接实时收件箱、发送或接收邮件，也无法打开 .pst 文件。在 Mac 上，Get 会构建 Mac 版；我们尚未在其中测试过真实账户，所以如需使用实时账户，请自行下载免费的桌面应用核查。"
+    },
+    "cmp:outlook:qa[3][2]": {
+      "h": "b41f2610de6c",
+      "t": "下载 MailCraft"
+    },
+    "cmp:outlook:qa[4][0]": {
+      "h": "54c5834f98b2",
+      "t": "我可以用 Thunderbird 替代 Outlook 吗？"
+    },
+    "cmp:outlook:qa[4][1]": {
+      "h": "fe049be25bc4",
+      "t": "**可以，用于邮件和同步日历。** 您可以在同一款应用中设置 Gmail、Outlook.com 和 Microsoft 365 工作帐户。要导入旧的 .pst 文件，仍需在 Windows 上使用 Outlook 本身。"
+    },
+    "cmp:outlook:qa[4][2]": {
+      "h": "4c12479b4fe9",
+      "t": "Thunderbird 的 Microsoft 365 帐户设置"
+    },
+    "cmp:outlook:qa[5][0]": {
+      "h": "a86cbbc322da",
+      "t": "弃用 Outlook 会删除我的邮件吗？"
+    },
+    "cmp:outlook:qa[5][1]": {
+      "h": "a4fd5dbd7ad7",
+      "t": "**只有在 MailCraft 显示了相同邮件之后，才能删除 Outlook。** 只存放在你计算机上的任何内容在其他地方都不存在。"
+    },
+    "cmp:outlook:qa[5][2]": {
+      "h": "e0fe5948aef3",
+      "t": "MailCraft 帐户设置"
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.s": {
+      "h": "fe143b860de8",
+      "t": "我们尚未测试这项内容，因为我们没有 10 份获准使用的其他人撰写的 Outlook 草稿。"
+    },
+    "gr:alternatives/outlook:MailCraft:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.s": {
+      "h": "fe143b860de8",
+      "t": "我们尚未测试这项内容，因为我们没有 10 份获准使用的其他人撰写的 Outlook 草稿。"
+    },
+    "gr:alternatives/outlook:Microsoft Outlook:Compatibility.st": {
+      "h": "6cd49c0652e4",
+      "t": "暂时无法测试"
+    },
+    "cmp:outlook:trial.gn[Microsoft Outlook]": {
+      "h": "049c97ae1fff",
+      "t": "Outlook 打开收件箱更快，但打开七封邮件所需时间接近四倍。其 C 级接近 B 级。"
+    },
+    "cmp:outlook:add[0].summary": {
+      "h": "e1f036f85e93",
+      "t": "**在包含 100,000 封邮件的文件夹中，MailCraft 的桌面应用在三项任务上都更快。** 在该文件夹中，排序和查找邮件用时不到一秒，而 Thunderbird 需要数秒。\n\nThunderbird 的列表在首次显示结果后仍可能持续变化一秒以上。在普通邮箱中，这一差距可能较小。Outlook 没有参加此次 Linux 对比。"
+    },
+    "cmp:outlook:add[0].method": {
+      "h": "bd512314de26",
+      "t": "2026年12月26日，我们在同一台 Linux 虚拟机上运行 MailCraft 0.19.0 和 Thunderbird 162.0（8 个处理器核心，Ubuntu 24.04，无物理显示器）。两者都使用相同的 100,000 封虚构邮件，没有账户或邮件服务器。我们计时的是 MailCraft 的桌面应用，而非浏览器版或 Mac 版。每款应用每项任务都运行三次并轮流进行，取中间时间。每项任务每款应用有十分之一秒的宽限，不扣分。MailCraft 自己导入了这些邮件。对于 Thunderbird，我们将邮件文件放入一个空订阅源条目所属的本地文件夹。其完整搜索不涵盖此类文件夹，因此我们使用搜索当前打开文件夹的快速筛选。每次计时从最后一次点击或粘贴开始，直到邮件列表停止变化。我们在看到一次 Thunderbird 计时后才加入这一规则。仅计时到首次出现结果时，评级相同。我们依据每 0.05 秒拍摄的画面进行测量，因此 MailCraft 打开文件夹用时 0.05 秒仅表示它在下一张画面拍摄前已准备好。这些 Linux 结果不涵盖 Mac 或 Windows、实际账户或下载邮件。"
+    },
+    "cmp:outlook:add[0].gn[MailCraft]": {
+      "h": "bd3a58ec52b9",
+      "t": "Linux 对比使用了包含 100,000 封虚构邮件的本地文件夹。计时对象是 MailCraft 的桌面应用，而非浏览器版或 Mac 版。Thunderbird 的搜索使用的是其快速筛选。即使只计时到首次出现结果，Thunderbird 仍会得到 D。"
+    },
+    "cmp:outlook:add[0].gn[Thunderbird]": {
+      "h": "bd3a58ec52b9",
+      "t": "Linux 对比使用了包含 100,000 封虚构邮件的本地文件夹。计时对象是 MailCraft 的桌面应用，而非浏览器版或 Mac 版。Thunderbird 的搜索使用的是其快速筛选。即使只计时到首次出现结果，Thunderbird 仍会得到 D。"
+    },
+    "cmp:outlook:add[0].scope": {
+      "h": "6c442352092a",
+      "t": "邮件列表停止变化前的中位用时，每项各测三轮 · 2026 年 12 月 26 日"
+    }
+  }
+}

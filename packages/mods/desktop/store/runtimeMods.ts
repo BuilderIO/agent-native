@@ -4,6 +4,7 @@ type ModDescriptor = {
     | "agent-mentions"
     | "independent-theme"
     | "color-variants"
+    | "photo-fill"
     | "photo-copy";
   readonly kind: "runtime-asset";
   readonly defaultOn: boolean;
@@ -34,6 +35,13 @@ export function createRuntimeMods(matchesTheme: (appId: string) => boolean) {
       defaultOn: false,
       inverted: false,
       supports: (appId) => appId === "figcraft",
+    },
+    photoFill: {
+      id: "photo-fill",
+      kind: "runtime-asset",
+      defaultOn: false,
+      inverted: false,
+      supports: (appId) => appId === "photocraft",
     },
     photoCopy: {
       id: "photo-copy",

@@ -1,0 +1,111 @@
+import type { OriginalGuide } from "../types";
+
+// i18n-raw-literal-disable-file: Guide copy is published in English only.
+export const excel: OriginalGuide = {
+  slug: "excel",
+  name: "Microsoft Excel",
+  icon: "/store-preview/brands/excel.png",
+  window: {
+    src: "/store-preview/guides/excel/excel-dashboard.webp",
+    width: 1600,
+    height: 1000,
+    alt: "A sales dashboard with three charts and data bars open in Microsoft Excel",
+  },
+  slides: [
+    {
+      src: "/store-preview/guides/excel/dash-excel.webp",
+      alt: "Microsoft’s Project Planner template open in Microsoft Excel",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/store-preview/guides/gridcraft/formula-excel.webp",
+      alt: "XLOOKUP finds the $95 price of a monitor arm in Excel.",
+      width: 2000,
+      height: 780,
+    },
+  ],
+  plans:
+    "Microsoft 365 Personal costs $9.99 a month, or $99.99 a year. **Excel on the web is free.** Checked December 2026.",
+  choices: [],
+  guideLink: "Compare Excel alternatives",
+  performance: {
+    summary:
+      "**GridCraft and Calc sorted a large workbook much faster than Excel.** Calc also recalculated and filtered fastest.\n\nExcel saved the workbook and refreshed a PivotTable fastest.",
+    scope: "We timed Excel, LibreOffice Calc and GridCraft on the same M4 Max.",
+    method:
+      "Five jobs count toward the grade: recalculating, filtering, sorting, refreshing a PivotTable and saving. For each job we take the middle result of at least three runs and compare it with the fastest app’s. We skip jobs that take every app less than a second and give full credit to any app within a tenth of a second of the fastest, counting only the extra wait beyond that. We chose the rule about small differences after these runs. Without it, Excel would get a D and LibreOffice Calc a C. GridCraft would still get a D. We average the five ratios with a geometric mean, and the score is 100 divided by that. So a low score means slower than the fastest app here, not slow to use. We also timed starting each app and opening the workbook, but those times don’t count toward the grade, because each app opened at its own window size. For the other five jobs, all windows were the same size. Until December 23, the opening times did count. Leaving them out changed Excel’s score from 63.9 to 58.4, GridCraft’s from 34.3 to 29.0 and LibreOffice Calc’s from 75.7 to 77.0. No letter changed. Scripts gave every command: to Excel through AppleScript from another program, to LibreOffice Calc through a macro running inside it, and to GridCraft through its own control port. Each route has its own delay, so we timed a command that only selects a cell and subtracted it: 0.07 seconds for Excel, 0.05 for LibreOffice Calc and 0.04 for GridCraft. For saving, we subtracted the time until that command returned: 0.03 seconds for Excel and almost nothing for the other two. We also changed the rate by typing it. In every app, the median was within 12% of the script’s. We didn’t check the other jobs that way.",
+    limits:
+      "Every app was closed before it was timed starting up and opening the workbook. That job ends when the first screen of cells is complete and the app can answer a question about the last row. The PivotTable ends when the finished table is on screen. We used saved pictures for both, because Excel’s scrollbar and macOS notifications kept changing the screen after the work was done. The comparison ignores differences too faint to see, the strip where Excel’s scrollbar appears and the part of the screen where notifications appear. Recalculating, filtering and sorting end at the last change in the cells. Saving ends when the command has returned and the file has stopped changing. Starting and opening has four runs and the PivotTable three, all in the evening. The other jobs have five: four in the afternoon and one in the evening. Some times varied a lot. Excel recalculated in 0.48 seconds at best and 0.85 at worst. LibreOffice Calc gets its B by about two points, and no grade changes when we leave out any single round. We tested one very large workbook on one Mac, so smaller files may show little difference. Excel ran with AutoSave off and Adobe’s Acrobat add-in loaded, and we didn’t measure whether the add-in slows it down. We tested file compatibility with a newer LibreOffice, 26.8.4. We checked the front app before and after each step, not in between.",
+    evidence: "Test details and measurements",
+    shortLabels: {
+      "Start the app and open a large workbook (not graded)":
+        "Start and open (not graded)",
+      "Recalculate after changing one rate": "Recalculate",
+      "Filter to one region": "Filter",
+      "Sort by three columns": "Sort",
+      "Refresh a PivotTable": "PivotTable",
+      "Save the workbook": "Save",
+    },
+  },
+  studies: [
+    {
+      kind: "images",
+      id: "project-planner",
+      heading: "Will your Excel workbook look the same?",
+      body: "**Progress bars can change or disappear.** In Microsoft’s Project Planner, Calc kept the progress bars but filled in the striped ones.\n\nGenOffice Sheets kept the numbers but lost every bar, and the period selector turned black. Most copies saved with its command-line tool looked right in Excel.",
+      images: [
+        {
+          label: "GenOffice Sheets",
+          src: "/store-preview/guides/excel/dash-genoffice.webp",
+          alt: "The same file in GenOffice Sheets, with the task numbers but no bars, and a black box where the period should be",
+          width: 1600,
+          height: 1000,
+        },
+      ],
+      credit: ["Template: Microsoft"],
+    },
+    {
+      kind: "images",
+      id: "sales-dashboard",
+      heading: "Will your charts still be right?",
+      body: "**The dashboard kept its bar, line and pie charts in GenOffice Sheets.** The shading behind totals survived too, but the tiny trend lines went flat, hiding each region’s progress.\n\n**Less common charts need a closer look.** A Pareto chart stayed blank in Calc and GenOffice Sheets, and a funnel chart came out slanted in Calc.\n\nGridCraft says you can’t add error bars or set where an axis starts and ends.",
+      images: [],
+      credit: [
+        "Sources: ",
+        {
+          text: "what GenOffice Sheets supports",
+          href: "https://github.com/genspark-ai/genoffice/blob/main/apps/sheets/docs/compatibility.md",
+        },
+        " and ",
+        {
+          text: "GridCraft’s chart documentation",
+          href: "https://github.com/storytold/gridcraft/blob/v0.20.0/docs/chart-parity.md",
+        },
+      ],
+    },
+    {
+      kind: "images",
+      id: "pivottable-totals",
+      heading: "Can you still make a PivotTable?",
+      body: "**GridCraft matched Excel’s sales totals by region and month on Mac.** The picture shows the web editor that Get installs.\n\nExcel grouped the dates automatically. In GridCraft, move the date to Columns and choose Group by Months.\n\nOur Mac PivotTable kept the numbers in Excel but **lost its dollar signs**.\n\nCalc refreshed our PivotTable. On December 22, GenOffice Sheets refused to refresh it because the 120,000-row workbook was too large to load in full.\n\nUniver’s free Quick pivot mod makes a one-time summary.",
+      pairs: true,
+      images: [
+        {
+          label: "Microsoft Excel",
+          src: "/store-preview/guides/gridcraft/pivot-excel.webp",
+          alt: "A PivotTable in Excel adding up sales by region and month, with a grand total of $147,567",
+          width: 2660,
+          height: 1800,
+        },
+        {
+          label: "GridCraft",
+          src: "/store-preview/guides/gridcraft/pivot-gridcraft.webp?v=71e189e418",
+          alt: "The same PivotTable in GridCraft’s web version, with the same grand total of $147,567",
+          width: 1440,
+          height: 900,
+        },
+      ],
+    },
+  ],
+};

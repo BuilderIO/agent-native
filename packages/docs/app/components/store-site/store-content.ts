@@ -1,3 +1,7 @@
+import {
+  featuredAppIds,
+  secondaryFeaturedAppIds,
+} from "../../../../mods/desktop/store/storeTiers";
 export type App = {
   id: string;
   name: string;
@@ -5,6 +9,7 @@ export type App = {
   aliases?: string[];
   source: string;
   url: string;
+  publisherDownload?: string;
   version?: string;
   icon: string;
 };
@@ -19,9 +24,12 @@ export const firstPartyNames = {
   clips: "Agent-Native Clips",
 } as const;
 
+export const meetilyName = "Meetily Community";
+
 export const apps: App[] = [
   {
     id: "opendesign",
+    publisherDownload: "https://github.com/nexu-io/open-design/releases/latest",
     name: "OpenDesign",
     category: "Design",
     source: "https://github.com/nexu-io/open-design",
@@ -40,6 +48,7 @@ export const apps: App[] = [
   },
   {
     id: "presenton",
+    publisherDownload: "https://github.com/presenton/presenton/releases/latest",
     name: "Presenton",
     category: "Presentations",
     source: "https://github.com/presenton/presenton",
@@ -48,7 +57,36 @@ export const apps: App[] = [
     icon: "presenton.png",
   },
   {
+    id: "hex",
+    name: "Hex",
+    category: "Audio",
+    aliases: ["dictation", "speech to text"],
+    source: "https://github.com/anomalyco/hex",
+    url: "",
+    version: "3.9.1",
+    icon: "hex.svg",
+  },
+  {
+    id: "meetily",
+    name: meetilyName,
+    category: "Audio",
+    source: "https://github.com/Zackriya-Solutions/meetily",
+    url: "",
+    version: "0.5.1",
+    icon: "meetily.png",
+  },
+  {
+    id: "openwhispr",
+    name: "OpenWhispr",
+    category: "Audio",
+    source: "https://github.com/OpenWhispr/openwhispr",
+    url: "",
+    version: "1.12.8",
+    icon: "openwhispr.svg",
+  },
+  {
     id: "audacity",
+    publisherDownload: "https://www.audacityteam.org/download/",
     name: "Audacity",
     category: "Audio",
     source: "https://github.com/audacity/audacity",
@@ -66,6 +104,7 @@ export const apps: App[] = [
   },
   {
     id: "codeedit",
+    publisherDownload: "https://www.codeedit.app/download",
     name: "CodeEdit",
     category: "Developer tools",
     source: "https://github.com/CodeEditApp/CodeEdit",
@@ -75,6 +114,8 @@ export const apps: App[] = [
   },
   {
     id: "compositor",
+    publisherDownload:
+      "https://github.com/robbietilton/Compositor/releases/latest",
     name: "Compositor",
     category: "Design",
     source: "https://github.com/robbietilton/Compositor",
@@ -84,6 +125,7 @@ export const apps: App[] = [
   },
   {
     id: "helio",
+    publisherDownload: "https://helio.fm/",
     name: "Helio",
     category: "Audio",
     source: "https://github.com/helio-fm/helio-sequencer",
@@ -110,6 +152,7 @@ export const apps: App[] = [
   },
   {
     id: "musescore",
+    publisherDownload: "https://musescore.org/en/download",
     name: "MuseScore Studio", // i18n-ignore: upstream product name
     category: "Audio",
     source: "https://github.com/musescore/MuseScore",
@@ -128,6 +171,8 @@ export const apps: App[] = [
   },
   {
     id: "rustyfiles",
+    publisherDownload:
+      "https://github.com/gelenmedya/rustyfiles/releases/latest",
     name: "RustyFiles",
     category: "Productivity",
     source: "https://github.com/gelenmedya/rustyfiles",
@@ -179,6 +224,7 @@ export const apps: App[] = [
   },
   {
     id: "dbeaver",
+    publisherDownload: "https://dbeaver.io/download/",
     name: "DBeaver",
     source: "https://github.com/dbeaver/dbeaver",
     category: "Data",
@@ -187,6 +233,7 @@ export const apps: App[] = [
   },
   {
     id: "appflowy",
+    publisherDownload: "https://appflowy.com/download",
     name: "AppFlowy",
     source: "https://github.com/AppFlowy-IO/AppFlowy",
     category: "Productivity",
@@ -203,6 +250,7 @@ export const apps: App[] = [
   },
   {
     id: "t3",
+    publisherDownload: "https://t3.codes/",
     name: "T3 Code", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/pingdotgg/t3code",
@@ -211,6 +259,7 @@ export const apps: App[] = [
   },
   {
     id: "opencode",
+    publisherDownload: "https://opencode.ai/product",
     name: "OpenCode", // i18n-ignore: upstream product name
     category: "Development",
     source: "https://github.com/anomalyco/opencode",
@@ -235,11 +284,20 @@ export const apps: App[] = [
   },
   {
     id: "super-productivity",
+    publisherDownload: "https://super-productivity.com/download/",
     name: "Super Productivity", // i18n-ignore: upstream product name
     category: "Productivity",
     source: "https://github.com/super-productivity/super-productivity",
     url: "https://app.super-productivity.com/",
     icon: "super-productivity.png",
+  },
+  {
+    id: "actual-budget",
+    name: "Actual Budget", // i18n-ignore: upstream product name
+    category: "Finance",
+    source: "https://github.com/actualbudget/actual",
+    url: "https://actualbudget.org/",
+    icon: "actual-budget.png",
   },
   {
     id: "readest",
@@ -267,6 +325,7 @@ export const apps: App[] = [
   },
   {
     id: "figcraft",
+    publisherDownload: "https://github.com/storytold/figcraft/releases/latest",
     name: "FigCraft",
     category: "Design",
     source: "https://github.com/storytold/figcraft",
@@ -276,6 +335,8 @@ export const apps: App[] = [
   },
   {
     id: "photocraft",
+    publisherDownload:
+      "https://github.com/storytold/photocraft/releases/latest",
     name: "PhotoCraft",
     category: "Photography",
     source: "https://github.com/storytold/photocraft",
@@ -285,6 +346,8 @@ export const apps: App[] = [
   },
   {
     id: "vectorcraft",
+    publisherDownload:
+      "https://github.com/storytold/vectorcraft/releases/latest",
     name: "VectorCraft",
     category: "Design",
     source: "https://github.com/storytold/vectorcraft",
@@ -294,6 +357,7 @@ export const apps: App[] = [
   },
   {
     id: "filmcraft",
+    publisherDownload: "https://github.com/storytold/filmcraft/releases/latest",
     name: "FilmCraft",
     category: "Video",
     source: "https://github.com/storytold/filmcraft",
@@ -303,6 +367,8 @@ export const apps: App[] = [
   },
   {
     id: "lightcraft",
+    publisherDownload:
+      "https://github.com/storytold/lightcraft/releases/latest",
     name: "LightCraft",
     category: "Photography",
     source: "https://github.com/storytold/lightcraft",
@@ -312,6 +378,7 @@ export const apps: App[] = [
   },
   {
     id: "pdfcraft",
+    publisherDownload: "https://github.com/storytold/pdfcraft/releases/latest",
     name: "PdfCraft",
     category: "Productivity",
     source: "https://github.com/storytold/pdfcraft",
@@ -321,6 +388,8 @@ export const apps: App[] = [
   },
   {
     id: "effectcraft",
+    publisherDownload:
+      "https://github.com/storytold/effectcraft/releases/latest",
     name: "EffectCraft",
     category: "Video",
     source: "https://github.com/storytold/effectcraft",
@@ -330,6 +399,8 @@ export const apps: App[] = [
   },
   {
     id: "designcraft",
+    publisherDownload:
+      "https://github.com/storytold/designcraft/releases/latest",
     name: "DesignCraft",
     category: "Design",
     source: "https://github.com/storytold/designcraft",
@@ -339,6 +410,7 @@ export const apps: App[] = [
   },
   {
     id: "wordcraft",
+    publisherDownload: "https://github.com/storytold/wordcraft/releases/latest",
     name: "WordCraft",
     category: "Productivity",
     source: "https://github.com/storytold/wordcraft",
@@ -348,6 +420,8 @@ export const apps: App[] = [
   },
   {
     id: "soundcraft",
+    publisherDownload:
+      "https://github.com/storytold/soundcraft/releases/latest",
     name: "SoundCraft",
     category: "Audio",
     source: "https://github.com/storytold/soundcraft",
@@ -357,6 +431,7 @@ export const apps: App[] = [
   },
   {
     id: "deckcraft",
+    publisherDownload: "https://github.com/storytold/deckcraft/releases/latest",
     name: "DeckCraft",
     category: "Productivity",
     source: "https://github.com/storytold/deckcraft",
@@ -366,6 +441,7 @@ export const apps: App[] = [
   },
   {
     id: "cadcraft",
+    publisherDownload: "https://github.com/storytold/cadcraft/releases/latest",
     name: "CADCraft",
     category: "Design",
     source: "https://github.com/storytold/cadcraft",
@@ -375,6 +451,7 @@ export const apps: App[] = [
   },
   {
     id: "gridcraft",
+    publisherDownload: "https://github.com/storytold/gridcraft/releases/latest",
     name: "GridCraft",
     category: "Data",
     source: "https://github.com/storytold/gridcraft",
@@ -384,6 +461,8 @@ export const apps: App[] = [
   },
   {
     id: "texturecraft",
+    publisherDownload:
+      "https://github.com/storytold/texturecraft/releases/latest",
     name: "TextureCraft",
     category: "3D",
     source: "https://github.com/storytold/texturecraft",
@@ -393,6 +472,8 @@ export const apps: App[] = [
   },
   {
     id: "materialcraft",
+    publisherDownload:
+      "https://github.com/storytold/materialcraft/releases/latest",
     name: "MaterialCraft",
     category: "3D",
     source: "https://github.com/storytold/materialcraft",
@@ -411,15 +492,18 @@ export const apps: App[] = [
   },
   {
     id: "notecraft",
+    publisherDownload:
+      "https://github.com/AlienTechSoftware/notecraft/releases/latest",
     name: "NoteCraft",
     category: "Productivity",
     source: "https://github.com/AlienTechSoftware/notecraft",
     url: "",
-    version: "0.0.34",
+    version: "0.0.42",
     icon: "notecraft.svg",
   },
   {
     id: "mailcraft",
+    publisherDownload: "https://github.com/UCSLabs/mailcraft/releases/latest",
     name: "MailCraft",
     category: "Communication",
     source: "https://github.com/UCSLabs/mailcraft",
@@ -541,6 +625,7 @@ export const apps: App[] = [
   },
   {
     id: "zen",
+    publisherDownload: "https://zen-browser.app/download/",
     name: "Zen Browser", // i18n-ignore: upstream product name
     category: "Productivity",
     source: "https://github.com/zen-browser/desktop",
@@ -549,6 +634,7 @@ export const apps: App[] = [
   },
   {
     id: "syncthing",
+    publisherDownload: "https://syncthing.net/downloads/",
     name: "Syncthing",
     category: "Productivity",
     source: "https://github.com/syncthing/syncthing",
@@ -565,6 +651,7 @@ export const apps: App[] = [
   },
   {
     id: "brave",
+    publisherDownload: "https://brave.com/download/",
     name: "Brave Browser", // i18n-ignore: upstream product name
     category: "Productivity",
     source: "https://github.com/brave/brave-browser",
@@ -598,6 +685,7 @@ export const apps: App[] = [
   },
   {
     id: "zed",
+    publisherDownload: "https://zed.dev/download",
     name: "Zed",
     category: "Development",
     source: "https://github.com/zed-industries/zed",
@@ -606,6 +694,7 @@ export const apps: App[] = [
   },
   {
     id: "ghostty",
+    publisherDownload: "https://ghostty.org/download",
     name: "Ghostty",
     category: "Development",
     source: "https://github.com/ghostty-org/ghostty",
@@ -638,6 +727,8 @@ export const apps: App[] = [
   },
   {
     id: "openpencil",
+    publisherDownload:
+      "https://github.com/open-pencil/open-pencil/releases/latest",
     name: "OpenPencil",
     category: "Design",
     source: "https://github.com/open-pencil/open-pencil",
@@ -654,6 +745,7 @@ export const apps: App[] = [
   },
   {
     id: "comfyui",
+    publisherDownload: "https://comfy.org/download",
     name: "ComfyUI",
     category: "Design",
     source: "https://github.com/Comfy-Org/ComfyUI",
@@ -680,20 +772,18 @@ export const apps: App[] = [
 
 // Pixel size of each screenshot under /store-preview/apps, in order: the first
 // is {id}.webp, the rest {id}-2.webp and so on, so every image can reserve its
-// space before it loads. Apps without an entry have no screenshot.
+// space before it loads. Apps without an entry here or in guideShots have no
+// screenshot.
 // Replaced images keep their public paths. A content revision refreshes CDN and browser caches.
 type Shot = readonly [width: number, height: number, revision?: string];
 const shotSizes: Partial<Record<string, readonly Shot[]>> = {
+  "actual-budget": [[2880, 1800]],
   anicraft: [
     [1600, 940],
     [1600, 940],
     [1600, 940],
   ],
-  appflowy: [[1248, 756]],
-  audacity: [
-    [1600, 1000],
-    [1600, 1000],
-  ],
+  appflowy: [[1920, 960, "bffc6d60f579"]],
   brave: [
     [1600, 1045],
     [1600, 999],
@@ -703,46 +793,27 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1600, 1000],
     [1600, 1000],
   ],
-  calendar: [
-    [1200, 750],
-    [1200, 750],
-  ],
+  calendar: [[1860, 1215, "ceffec48c080"]],
   "chrome-devtools": [
     [1280, 800],
     [1440, 900],
   ],
-  clips: [
-    [1200, 750],
-    [1200, 750],
-  ],
-  "code-server": [
-    [1519, 988],
-    [1519, 988],
-  ],
+  "code-server": [[2880, 1800]],
   codeedit: [
     [1280, 800],
     [1440, 900],
   ],
   comfyui: [
-    [1200, 952],
-    [2640, 1384],
+    [2880, 1800],
+    [2880, 1800],
   ],
-  compositor: [
-    [1280, 800],
-    [1440, 900],
-  ],
-  dbeaver: [[1600, 1034]],
-  deckcraft: [
-    [1600, 1000],
-    [1440, 900],
-    [1600, 1000],
-  ],
+  dbeaver: [[2880, 1800, "0d06dbc19cd9"]],
   design: [
     [1200, 750],
     [1200, 750],
   ],
   designcraft: [[1600, 1000]],
-  drawdb: [[1918, 911]],
+  drawdb: [[1918, 911, "28fd662774fd"]],
   effectcraft: [
     [2400, 1457],
     [2400, 1457],
@@ -766,13 +837,9 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2360, 1584],
     [2360, 1584],
   ],
-  ghostty: [
-    [1720, 996],
-    [1588, 996],
-  ],
   graphviz: [
-    [2880, 1800],
-    [2880, 1800],
+    [2880, 1800, "8cbc800a2598"],
+    [2880, 1800, "75b6077aa065"],
   ],
   gridcraft: [
     [2000, 1250],
@@ -788,31 +855,27 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1280, 800],
   ],
   immich: [
-    [960, 600],
-    [1180, 737],
+    [2880, 1800, "fa76fa589052"],
+    [2880, 1800, "4cdb1fadf4fc"],
+    [2880, 1800, "ceb7399d2be9"],
   ],
   jsoncrack: [
     [2880, 1800],
     [2560, 1600],
   ],
   jspaint: [
-    [2020, 1380],
+    [2880, 1800, "f687df342a9e"],
     [888, 555],
   ],
   lapce: [[2176, 1482]],
-  lightcraft: [
-    [3200, 2000],
-    [3200, 2000],
-    [3200, 2000],
-  ],
   loopcraft: [
     [1920, 1080],
     [1920, 1080],
     [1920, 1080],
   ],
   mail: [
-    [1200, 750],
-    [1200, 750],
+    [992, 620, "priority"],
+    [1440, 900, "questions"],
   ],
   mailcraft: [
     [2880, 1800],
@@ -831,18 +894,10 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
   ],
   memos: [[1448, 1086]],
   mermaid: [
-    [2880, 1800],
-    [2880, 1800],
+    [2880, 1800, "45436e167cdf"],
+    [2880, 1800, "f7006a73aa4a"],
   ],
-  musescore: [
-    [1600, 1000],
-    [1600, 1000],
-  ],
-  notecraft: [
-    [1440, 900],
-    [1440, 900],
-    [1440, 900],
-  ],
+  musescore: [[1920, 960, "eb82334ccf3a"]],
   "open-webui": [[2176, 1360]],
   openclaw: [[2176, 1360, "8bd6b863db1b"]],
   opencode: [
@@ -884,10 +939,7 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1850, 1070],
     [1132, 1274],
   ],
-  plannotator: [
-    [1996, 1252],
-    [2000, 1250],
-  ],
+  plannotator: [[2000, 1250, "bf6f88170dfa"]],
   posthog: [[1644, 1164]],
   readest: [[1440, 930]],
   presenton: [
@@ -949,7 +1001,6 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [2880, 1800],
   ],
   worldmonitor: [[2880, 1800]],
-  zed: [[1700, 1067]],
   zen: [
     [2176, 1360, "e75162ffd283"],
     [1280, 859],
@@ -959,9 +1010,163 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
 
 export type Screenshot = { src: string; width: number; height: number };
 
+// Listing pictures kept with our guides and samples instead of under
+// /store-preview/apps. A version sets apart one whose credit is filed for the
+// Store, because our guides credit the same file themselves.
+const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
+  hex: [
+    {
+      src: "/store-preview/guides/wispr-flow/hex-dictation-clip.webp?v=cde852495f",
+      width: 1280,
+      height: 800,
+    },
+    {
+      src: "/store-preview/guides/wispr-flow/hex-settings.webp",
+      width: 1960,
+      height: 1472,
+    },
+  ],
+  meetily: [
+    {
+      src: "/store-preview/guides/granola/meetily-summary.webp",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/granola/meetily-recording.webp",
+      width: 2000,
+      height: 1250,
+    },
+  ],
+  openwhispr: [
+    {
+      src: "/store-preview/guides/wispr-flow/openwhispr-dictation-clip.webp?v=5db42d3536",
+      width: 1280,
+      height: 800,
+    },
+    {
+      src: "/store-preview/guides/wispr-flow/openwhispr-settings.webp",
+      width: 2560,
+      height: 1600,
+    },
+  ],
+  audacity: [
+    {
+      src: "/store-preview/guides/audacity/main-audacity.webp?v=f310e5045c90",
+      width: 2200,
+      height: 1380,
+    },
+  ],
+  compositor: [
+    {
+      src: "/store-preview/samples/riviera-compositor.webp",
+      width: 1440,
+      height: 960,
+    },
+    {
+      src: "/store-preview/samples/lake-compositor.webp",
+      width: 1300,
+      height: 816,
+    },
+  ],
+  deckcraft: [
+    {
+      src: "/store-preview/guides/powerpoint/edit-deckcraft.webp?v=1f86b9dfa22e",
+      width: 2000,
+      height: 1250,
+    },
+    {
+      src: "/store-preview/guides/powerpoint/sorter-deckcraft.webp?v=d5dace78210d",
+      width: 2000,
+      height: 1250,
+    },
+  ],
+  ghostty: [
+    {
+      src: "/store-preview/guides/warp/ghostty-splits.webp",
+      width: 2600,
+      height: 1600,
+    },
+    {
+      src: "/store-preview/guides/warp/ghostty-search.webp",
+      width: 2236,
+      height: 1584,
+    },
+  ],
+  lightcraft: [
+    {
+      src: "/store-preview/apps/lightcraft-nofilmstrip.webp",
+      width: 3200,
+      height: 1610,
+    },
+    {
+      src: "/store-preview/apps/lightcraft-3-nofilmstrip.webp",
+      width: 3200,
+      height: 1610,
+    },
+  ],
+  notecraft: [
+    {
+      src: "/store-preview/guides/onenote/page-notecraft.webp?v=2414b1994c24",
+      width: 1920,
+      height: 1200,
+    },
+    {
+      src: "/store-preview/guides/onenote/checklist-notecraft.webp?v=26984aea91b4",
+      width: 1920,
+      height: 1200,
+    },
+  ],
+  zed: [
+    {
+      src: "/store-preview/guides/cursor/d-zed-main.webp",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/store-preview/guides/cursor/d-zed-git.webp",
+      width: 1600,
+      height: 1000,
+    },
+    {
+      src: "/store-preview/guides/cursor/c-zed-agent.webp",
+      width: 1920,
+      height: 1199,
+    },
+  ],
+};
+
+export const clipsPreviews = [
+  {
+    src: "/store-preview/mods/clips-copy-chapters.webp",
+    width: 1184,
+    height: 740,
+  },
+  {
+    src: "/store-preview/mods/clips-loop-selection.webp",
+    width: 1216,
+    height: 760,
+  },
+] as const;
+
+// Files that aren't named after their app.
+const shotNames: Partial<Record<string, string>> = {
+  comfyui: "comfyui-butterfly",
+};
+
+/** Listing pictures copied from a guide, by the guide file’s name, so no gallery shows both. */
+export const listingCopies: Partial<Record<string, string>> = {
+  audacity: "main-audacity.webp",
+  dbeaver: "query-dbeaver.webp",
+  deckcraft: "edit-deckcraft.webp",
+  notecraft: "page-notecraft.webp",
+};
 export function appScreenshots(app: App): Screenshot[] {
+  if (app.id === "clips") return [...clipsPreviews];
+  const fromGuides = guideShots[app.id];
+  if (fromGuides) return [...fromGuides];
   return (shotSizes[app.id] ?? []).map(([width, height, revision], index) => ({
-    src: `/store-preview/apps/${app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
+    src: `/store-preview/apps/${shotNames[app.id] ?? app.id}${index ? "-" + (index + 1) : ""}.webp${revision ? "?v=" + revision : ""}`,
     width,
     height,
   }));
@@ -1014,6 +1219,9 @@ export const appGroups = [
     ids: [
       "opendaw",
       "musescore",
+      "hex",
+      "meetily",
+      "openwhispr",
       "helio",
       "audacity",
       "hyperframes",
@@ -1048,7 +1256,10 @@ export const appGroups = [
     ids: ["zen", "brave", "rustyfiles", "syncthing", "open-webui"],
   },
   { id: "communication", ids: ["mail", "mailcraft", "clips"] },
-  { id: "productivity", ids: ["calendar", "super-productivity"] },
+  {
+    id: "productivity",
+    ids: ["calendar", "super-productivity", "actual-budget"],
+  },
 ] as const;
 export type AppGroupId = (typeof appGroups)[number]["id"];
 function appsById(ids: readonly string[]) {
@@ -1058,11 +1269,12 @@ export function appsInGroup(id: AppGroupId) {
   return appsById(appGroups.find((g) => g.id === id)?.ids ?? []);
 }
 export const storeApps = appGroups.flatMap((g) => appsInGroup(g.id));
-export function groupForApp(app: App) {
-  return (
-    appGroups.find((group) => group.ids.some((id) => id === app.id))?.id ??
-    "creative"
+export function groupForApp(app: App): AppGroupId {
+  const listed = appGroups.find((group) =>
+    group.ids.some((id) => id === app.id),
   );
+  if (listed) return listed.id;
+  return app.category === "Communication" ? "communication" : "creative";
 }
 const compactOnly = new Set([
   "musescore",
@@ -1075,47 +1287,49 @@ export function supportsLargeCards(appId: string) {
   return !compactOnly.has(appId);
 }
 
+// Keep the package pinned for existing installs, but stop offering it on the site and in Desktop.
+export const withdrawnMods = new Set(["figcraft-explode-layers"]);
+
+// Only Get and mod installs pause while a fix is on its way. Cards, pages and pictures
+// stay. Remove an ID once a Desktop release installs the fixed version.
+const paused = new Map([["lightcraft", "store.getPaused"]]);
+export const isPaused = (id: string) => paused.has(id);
+export const pauseReason = (id: string) => paused.get(id);
+export const englishTextExplainsPause = (id: string) =>
+  id === "lightcraft" && isPaused(id);
+export const isListed = (id: string) => !withdrawnMods.has(id);
+export const isReleased = (id: string) => isListed(id) && !paused.has(id);
+
+// Never drawn for a large or featured card. Its own page keeps its pictures.
+const rowOnly = new Set(["jspaint"]);
+
 // A branded app can show artwork on its own page, but stays a row in discovery.
 export function canPromote(appId: string) {
-  return !Object.hasOwn(firstPartyNames, appId) && supportsLargeCards(appId);
+  return (
+    !Object.hasOwn(firstPartyNames, appId) &&
+    !rowOnly.has(appId) &&
+    supportsLargeCards(appId)
+  );
 }
 export function eligibleApp(app: App) {
-  return canPromote(app.id) && appScreenshots(app).length > 0;
+  return (
+    isListed(app.id) && canPromote(app.id) && appScreenshots(app).length > 0
+  );
 }
 
 // Keep compact rows and related links in editorial order, independent of
 // which eight apps lead the prerendered carousel.
 export const homeCatalog = appsById([
-  "excalidraw",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "zen",
-  "openpencil",
-  "ghostty",
-  "zed",
-  "comfyui",
-  "filmcraft",
-  "t3",
-  "appflowy",
-  "squoosh",
-  "opencode",
-  "immich",
-  "posthog",
-  "dbeaver",
-  "drawdb",
-  "brave",
+  ...featuredAppIds,
+  ...secondaryFeaturedAppIds,
 ]).filter(eligibleApp);
 
-export const featuredApps = appsById([
-  "excalidraw",
-  "photocraft",
-  "hyperframes",
-  "figcraft",
-  "t3",
-  "appflowy",
-  "opencode",
-  "drawdb",
+export const featuredApps = appsById([...featuredAppIds]).filter((app) =>
+  homeCatalog.includes(app),
+);
+
+export const secondaryFeaturedApps = appsById([
+  ...secondaryFeaturedAppIds,
 ]).filter((app) => homeCatalog.includes(app));
 
 export const homeRows = homeCatalog.filter(

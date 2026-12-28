@@ -178,6 +178,17 @@ export const actionExecutionStorage = ActionExecutionStorage
   ? new ActionExecutionStorage<ActionExecutionState>()
   : undefined;
 
+export function throwIfCurrentActionAborted(): void {
+  for (
+    let frame = actionExecutionStorage?.getStore()?.frame;
+    frame;
+    frame = frame.parent
+  ) {
+    if (frame.context?.signalSource === "http-request") continue;
+    frame.context?.signal?.throwIfAborted();
+  }
+}
+
 /** The frame whose writes are not observed, for the work that runs inside it. */
 const unobservedFrame = ActionExecutionStorage
   ? new ActionExecutionStorage<ActionExecutionFrame>()

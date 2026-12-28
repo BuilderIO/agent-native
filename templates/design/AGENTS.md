@@ -34,14 +34,14 @@ Use `pnpm action docs-search --query "<topic>"` or `pnpm action docs-search --sl
 | `place-figma-frames` / `delete-file` | Figma refs; delete a screen |
 | `archive-design` / `restore-design-from-archive` | Archive/restore |
 | `create-design-from-template` / `get-design-snapshot` / `get-design-template` | Copy; inspect |
-| `open-visual-edit` / `get-visual-edit-collaboration` / `update-visual-edit-collaboration` / `update-visual-edit-preview` | Localhost screens; share; preview |
-| `add-localhost-screens` / `update-screen-source` / `capture-screen-to-canvas` / `add-session-replay-screenshots-to-board` | Add screens; source; capture; replay captures |
+| `open-visual-edit` / `get-visual-edit-collaboration` / `update-visual-edit-collaboration` / `update-visual-edit-preview` | Localhost; share; preview |
+| `add-localhost-screens` / `update-screen-source` / `capture-screen-to-canvas` / `add-session-replay-screenshots-to-board` | Add screens; source; capture; replays |
 | `stage-journey-canvas-frames` / `discard-journey-canvas-frame-import` / `create-journey-canvas` | Storyboards |
-| `edit-design` / `apply-visual-edit` / `clear-edits` | Adapt; layer edits; discard |
+| `edit-design` / `apply-visual-edit` / `clear-edits` / `list-frame-changes` | Adapt; layer edits; discard; unbuilt changes. `skipped`: user-kept |
 | `move-design-element` / `get-view-settings` / `update-view-settings` | Move layer between screens; view toggles |
 | `create-design` / `generate-design` / `present-design-variants` | Start; generate; 2–5 variants |
 | `view-screen` / `navigate` | Read screen / move UI |
-| `start-design-spotlight` / `stop-design-spotlight` / `get-design-spotlight` / `respond-design-spotlight` / `request-design-spotlight-takeover` / `respond-design-spotlight-takeover` | Spotlight me; viewers accept or deny; takeover |
+| `start-design-spotlight` / `stop-design-spotlight` / `get-design-spotlight` / `respond-design-spotlight` / `request-design-spotlight-takeover` / `respond-design-spotlight-takeover` | Spotlight; accept/deny; takeover |
 | `record-design-view` / `list-design-viewers` | Who opened a design |
 | `get-shader` / `edit-native-shader` / `get-native-shader-approvals` | Effects |
 | `prepare-native-scene-export` / `get-native-render-contexts` / `request-native-local-export` / `get-native-local-export` | Native PNG |

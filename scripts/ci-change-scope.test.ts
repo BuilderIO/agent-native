@@ -1175,6 +1175,8 @@ test("checks the Builder Code starter scaffold for core and Chat changes", () =>
     "packages/core/src/cli/workspacify.ts",
     "packages/core/src/agent/engine/ai-sdk-engine.ts",
     "packages/core/src/shared/workspace-app-id.ts",
+    "packages/core/src/vite/action-types-plugin.ts",
+    "packages/core/tsconfig.base.json",
   ]) {
     const scope = classifyChangedPaths([path]);
     assert.equal(scope.checks.scaffold, true, path);
@@ -3902,6 +3904,21 @@ test("selects the Content two-tab convergence lane for its runtime dependencies"
     "templates/content/e2e/server-identity.ts",
     "templates/content/e2e/stored-form/editor-mounts-once.spec.ts",
     "templates/content/acceptance/known-loss.ts",
+    "templates/content/actions/_blocks-field-identity.ts",
+    "templates/content/actions/_database-membership-lock.ts",
+    "templates/content/actions/_document-edit-mutation.ts",
+    "templates/content/actions/_document-save-locks.ts",
+    "templates/content/actions/_row-lock-order.ts",
+    "templates/content/server/lib/document-body-intents.ts",
+    "templates/content/server/lib/document-body-revision.ts",
+    "templates/content/server/lib/document-body-steps.ts",
+    "templates/content/server/lib/document-history.ts",
+    "templates/content/server/lib/document-revision.ts",
+    "templates/content/server/lib/document-updated-at.ts",
+    "templates/content/server/lib/live-body-writer.ts",
+    "templates/content/server/live-copy/write.ts",
+    "templates/content/shared/document-intent-order.ts",
+    "templates/content/shared/document-text-edits.ts",
     "templates/content/actions/get-trashed-document.ts",
     "templates/content/actions/list-comments.ts",
     "templates/content/actions/list-document-history.ts",
@@ -3972,6 +3989,7 @@ test("selects the Content two-tab convergence lane for its runtime dependencies"
     "templates/content/app/i18n-data.ts",
     "templates/content/app/routes/settings.tsx",
     "templates/content/server/lib/slack-notifications.ts",
+    "templates/content/server/live-copy/live-copy.test.ts",
     "templates/content/e2e/sidebar-delete.spec.ts",
     "templates/content/evals/editing.eval.ts",
     "templates/content/docs/product/capabilities/content.author.document-editor.md",
@@ -4099,6 +4117,36 @@ test("scopes Content DB tests to Content and shared database runtime changes", (
   const dependencyChange = classifyChangedPaths(["pnpm-lock.yaml"]);
   assert.equal(dependencyChange.full, true);
   assert.equal(dependencyChange.checks.content_db, true);
+});
+
+test("only edits to existing Core unit specs can omit downstream workspaces", () => {
+  const specs = [
+    "packages/core/src/secrets/storage.spec.ts",
+    "packages/core/src/a2a/task-store.lifecycle.spec.ts",
+  ];
+  const classifyEdits = (paths: string[]) =>
+    classifyChangedPaths(paths, [], process.cwd(), [], [], {
+      regularEditsWithChangesetsOnly: true,
+    });
+  const edited = classifyEdits(specs);
+  const unverified = classifyChangedPaths(specs);
+  assert.deepEqual(edited.testWorkspaceFilters, ["{packages/core}"]);
+  assert.deepEqual(edited.workspaceFilters, ["{packages/core}..."]);
+  assert.deepEqual(edited.checks, unverified.checks);
+  assert.equal(edited.checks.fast_tests, true);
+  assert.ok(unverified.testWorkspaceFilters.includes("...{packages/core}"));
+
+  for (const other of [
+    "packages/core/src/secrets/storage.ts",
+    "packages/core/src/db/migrated-pglite.harness.ts",
+    "packages/core/src/server/embedded.integration.spec.ts",
+    "packages/core/src/templates/starter/index.spec.ts",
+    "templates/chat/app/client.spec.tsx",
+  ]) {
+    const mixed = classifyEdits([...specs, other]);
+    assert.ok(mixed.testWorkspaceFilters.includes("...{packages/core}"), other);
+    assert.ok(mixed.workspaceFilters.includes("...{packages/core}..."), other);
+  }
 });
 
 test("runs shared coverage when core changes", () => {
@@ -4576,6 +4624,7 @@ test("still runs changed root script tests when the change set is full", () => {
     ".github/workflows/ci.yml",
     "scripts/ci-run-script-tests.ts",
     "scripts/package-release-workflow.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/guard-no-unbounded-table-reads.mjs",
   ]);
   assert.equal(scope.full, true);
@@ -4584,6 +4633,7 @@ test("still runs changed root script tests when the change set is full", () => {
     "scripts/ci-run-script-tests.test.ts",
     "scripts/feedback-fix-proof.test.ts",
     "scripts/guard-no-unbounded-table-reads.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
 });
@@ -4600,8 +4650,18 @@ test("selects the release workflow test when the publish workflow changes", () =
   const scope = classifyChangedPaths([".github/workflows/auto-publish.yml"]);
 
   assert.deepEqual(scope.scriptTests, [
+    "scripts/auto-publish-build-options.test.ts",
+    "scripts/auto-publish-build-step.test.ts",
+    "scripts/nightly-publish-build.test.ts",
+    "scripts/package-release-nightly-timeout.test.ts",
     "scripts/package-release-workflow.test.ts",
   ]);
+});
+
+test("selects the workspace build test when the workspace build script changes", () => {
+  const scope = classifyChangedPaths(["scripts/ci-build-workspaces.ts"]);
+
+  assert.deepEqual(scope.scriptTests, ["scripts/ci-build-workspaces.test.ts"]);
 });
 
 test("scopes qa_static_apps to changed template slugs for template-only edits", () => {
@@ -5013,11 +5073,16 @@ test(
         "scripts/design-e2e-regression-pins.test.ts",
         "scripts/guard-no-unbounded-table-reads.test.ts",
         "scripts/deploy-alerts-workflow.test.ts",
+        "scripts/auto-publish-build-options.test.ts",
+        "scripts/auto-publish-build-step.test.ts",
+        "scripts/nightly-publish-build.test.ts",
         "scripts/package-release-workflow.test.ts",
+        "scripts/package-release-nightly-timeout.test.ts",
         "scripts/feedback-fix-proof.test.ts",
         "scripts/qa-deploy-paths-lib.ts",
         "scripts/design-e2e-regression-pins.ts",
         "scripts/design-e2e-spec-selection.ts",
+        ".github/workflows/auto-publish.yml",
         ".github/workflows/ci.yml",
         ".github/workflows/slides-authoring-nightly.yml",
         ".github/workflows/slides-authoring-image.yml",

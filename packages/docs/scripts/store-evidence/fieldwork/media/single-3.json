@@ -3,14 +3,6 @@
   "id": "3",
   "browser": "156.0.8078.4",
   "date": "2026-12-20T01:13:25.925Z",
-  "ms": {
-    "ready": 739.2357079999999,
-    "import": 2409.2141250000004,
-    "open": 325.48904200000015,
-    "caption": 177.2417919999998,
-    "mp4": 5774.382124999999,
-    "mov": 4345.800541999999
-  },
   "import": {
     "errors": [],
     "items": [900011],
@@ -25,7 +17,6 @@
   "edit": null,
   "mp4": {
     "done": 96,
-    "etaSeconds": null,
     "finished": true,
     "id": 1,
     "label": "Export Palette.mp4",
@@ -35,16 +26,13 @@
       "bytes": 1093930,
       "encoder": "software",
       "frames": 96,
-      "path": "/exports/Palette.mp4",
-      "render_fps": 17.391934490380088,
-      "seconds": 5.5198
+      "path": "/exports/Palette.mp4"
     },
-    "status": "Done in 5.5s",
+    "status": "Done",
     "total": 96
   },
   "mov": {
     "done": 96,
-    "etaSeconds": null,
     "finished": true,
     "id": 2,
     "label": "Export Palette.mov",
@@ -54,11 +42,9 @@
       "bytes": 2038865,
       "encoder": "software",
       "frames": 96,
-      "path": "/exports/Palette.mov",
-      "render_fps": 23.42606149341142,
-      "seconds": 4.098
+      "path": "/exports/Palette.mov"
     },
-    "status": "Done in 4.1s",
+    "status": "Done",
     "total": 96
   }
 }

@@ -1140,6 +1140,8 @@ export default {
       "El agente cambió {{count}} archivos fuera de tu selección",
   },
   designEditor: {
+    outOfDate: "Desactualizado",
+    reload: "Recargar",
     standaloneHtmlDescription:
       "Un archivo HTML; los recursos externos pueden requerir conexión.",
     livePreview: {
@@ -1773,6 +1775,7 @@ export default {
       copyOf: "Copia de {{route}}",
       made: "Creada",
       differs: "Diferencias con la versión en vivo",
+      leftOut: "Omitido: sin ubicación de origen",
       frames_one: "{{count}} marco",
       frames_many: "{{count}} marcos",
       frames_other: "{{count}} marcos",
@@ -2332,6 +2335,16 @@ export default {
       "agent-structural-edit": "Agente necesario para mover estructura",
     },
     toasts: {
+      reloadBlockedByLocalDelete:
+        "No se puede recargar: has eliminado elementos en esta pantalla, así que tus cambios se quedan como están.",
+      reloadBlockedByLocalDuplicate:
+        "No se puede recargar: has duplicado o añadido elementos en esta pantalla, así que tus cambios se quedan como están.",
+      reloadBlockedByPageConflict:
+        "No se puede recargar: tanto tú como el cambio más reciente habéis editado contenido de toda la página, como los estilos, así que tus cambios se quedan como están.",
+      reloadNeedsManualMerge:
+        "No se puede recargar: el cambio más reciente agrega o quita elementos, así que tus ediciones se mantienen.",
+      reloadReplacedAgentChanges:
+        "Tu edición reemplazó el cambio del agente en: {{elements}}",
       codingHandoffError: "No se pudo crear la entrega para código",
       unknownCollaborator: "un colaborador",
       supersededVisualEditSuggestion:
@@ -2528,6 +2541,7 @@ export default {
     screens: "Marcos",
     pages: "Páginas",
     components: "Componentes",
+    noComponents: "No hay componentes",
     resizeScreens: "Cambiar el tamaño de la sección de páginas",
     thumbnail: "Miniatura",
     addScreen: "Añadir página",
@@ -3486,6 +3500,8 @@ export default {
     banner: {
       starting: "Iniciando tu app…",
       buildFailed: "No se pudo crear tu app",
+      buildTimedOut:
+        "No hubo respuesta de la app. Puede que aún se apliquen los cambios; revisa el marco en vivo antes de volver a crear",
       retry: "Reintentar",
     },
     setup: {

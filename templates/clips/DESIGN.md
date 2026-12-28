@@ -52,6 +52,10 @@ replies, and the composer form one conversation surface instead of competing
 with reaction controls. The right rail is reserved for contextual inspection:
 transcript, agent, insights, and settings.
 
+## Space names
+
+Should organization space names be unique, or may an organization intentionally have multiple spaces with the same name? Recommended default: unique after trimming whitespace and ignoring case, so each space remains distinguishable.
+
 ## Progressive disclosure
 
 The viewer presents jobs, not inventories. Human sharing and agent continuity
