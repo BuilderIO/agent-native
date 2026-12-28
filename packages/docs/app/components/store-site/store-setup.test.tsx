@@ -437,7 +437,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
   // oracle-change: Desktop 0.2.2233 opens Smooth brush v2 directly.
   expect(kinds.mod).toContain("photocraft-keep-the-warp");
   expect(kinds.mod).toContain("photocraft-smooth-brush");
-  expect(kinds.mod).not.toContain("figcraft-explode-layers");
+  // oracle-change: Desktop 0.2.2527 opens Explode layers directly.
+  expect(kinds.mod).toContain("figcraft-explode-layers");
   expect(kinds.mod).toEqual(
     expect.arrayContaining([
       "notecraft-show-backlinks",
@@ -450,7 +451,8 @@ it("gives every released mod the way into Desktop that fits it", () => {
       Object.entries(kinds).map(([kind, ids]) => [kind, ids.length]),
     ),
   ).toEqual({
-    mod: 168,
+    // oracle-change: Explode layers now opens its own Desktop page.
+    mod: 169,
     // oracle-change: both Kdenlive mods open the app listing.
     app: 23,
     search: 6,
