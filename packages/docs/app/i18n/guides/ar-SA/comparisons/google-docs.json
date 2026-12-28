@@ -1068,6 +1068,10 @@
       "h": "5ba4459debe5",
       "t": "تشمل هذه الدرجة استبدال كلمة 3,599 مرة والتراجع عن ذلك وحفظ ملف Word. عمل Google Docs عبر الإنترنت في Chrome، وعمل WordCraft وLibreOffice Writer على Mac."
     },
+    "cmp:google-docs:add[0].metric": {
+      "h": "acab26212937",
+      "t": "الاستبدال والتراجع والحفظ في مستندات Google وثلاثة تطبيقات سطح مكتب"
+    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "الوسيط من ثلاث جولات لكل مهمة · Mac · 27 ديسمبر 2026"

@@ -1068,6 +1068,10 @@
       "h": "5ba4459debe5",
       "t": "이 등급은 단어 3,599번 바꾸기, 실행 취소, Word 파일 저장을 다룹니다. Google Docs는 Chrome에서 온라인으로, WordCraft와 LibreOffice Writer는 Mac에서 실행했습니다."
     },
+    "cmp:google-docs:add[0].metric": {
+      "h": "acab26212937",
+      "t": "Google Docs와 데스크톱 앱 3개에서 바꾸기, 실행 취소 및 저장"
+    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "작업별 3회 측정의 중앙값 · Mac · 2026년 12월 27일"

@@ -1068,6 +1068,10 @@
       "h": "5ba4459debe5",
       "t": "此评分涵盖把一个词替换 3,599 次、撤销和保存 Word 文件。Google Docs 在 Chrome 中在线运行，WordCraft 和 LibreOffice Writer 在 Mac 上运行。"
     },
+    "cmp:google-docs:add[0].metric": {
+      "h": "acab26212937",
+      "t": "在 Google 文档和三款桌面应用中替换、撤销和保存"
+    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"

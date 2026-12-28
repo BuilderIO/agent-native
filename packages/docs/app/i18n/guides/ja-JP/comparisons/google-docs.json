@@ -1068,6 +1068,10 @@
       "h": "5ba4459debe5",
       "t": "この評価の対象は、単語を3,599回置き換える作業、元に戻す操作、Word ファイルの保存です。Google Docs は Chrome でオンライン動作し、WordCraft と LibreOffice Writer は Mac 上で実行しました。"
     },
+    "cmp:google-docs:add[0].metric": {
+      "h": "acab26212937",
+      "t": "Google ドキュメントと3つのデスクトップアプリでの置換、元に戻す操作、保存"
+    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "各作業3回の中央値 · Mac · 2026年12月27日"

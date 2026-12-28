@@ -1068,6 +1068,10 @@
       "h": "5ba4459debe5",
       "t": "Cette note couvre le remplacement d’un mot 3,599 fois, son annulation et l’enregistrement d’un fichier Word. Google Docs travaillait en ligne dans Chrome, et WordCraft et LibreOffice Writer tournaient sur le Mac."
     },
+    "cmp:google-docs:add[0].metric": {
+      "h": "acab26212937",
+      "t": "Remplacer, annuler et enregistrer dans Google Docs et trois applications de bureau"
+    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "Médiane de trois séries par tâche · Mac · 27 décembre 2026"

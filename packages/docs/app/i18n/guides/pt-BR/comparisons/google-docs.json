@@ -1068,6 +1068,10 @@
       "h": "5ba4459debe5",
       "t": "Esta nota abrange substituir uma palavra 3,599 vezes, desfazer e salvar um arquivo Word. O Google Docs trabalhou online no Chrome, e o WordCraft e o LibreOffice Writer rodaram no Mac."
     },
+    "cmp:google-docs:add[0].metric": {
+      "h": "acab26212937",
+      "t": "Substituir, desfazer e salvar no Documentos Google e em três aplicativos para computador"
+    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "Mediana de três rodadas por tarefa · Mac · 27 de dezembro de 2026"

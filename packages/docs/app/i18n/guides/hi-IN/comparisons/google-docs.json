@@ -1068,6 +1068,10 @@
       "h": "5ba4459debe5",
       "t": "इस ग्रेड में एक शब्द 3,599 बार बदलना, उसे पूर्ववत करना और Word फ़ाइल सहेजना शामिल है। Google Docs Chrome में ऑनलाइन चला, और WordCraft व LibreOffice Writer Mac पर।"
     },
+    "cmp:google-docs:add[0].metric": {
+      "h": "acab26212937",
+      "t": "Google Docs और तीन डेस्कटॉप ऐप में टेक्स्ट बदलना, बदलाव वापस लेना और सेव करना"
+    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "हर काम के तीन दौर का माध्यिका मान · Mac · 27 दिसंबर 2026"

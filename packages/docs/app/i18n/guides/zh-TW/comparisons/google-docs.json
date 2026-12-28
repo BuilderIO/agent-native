@@ -1068,6 +1068,10 @@
       "h": "5ba4459debe5",
       "t": "此評級涵蓋把一個詞取代 3,599 次、復原和儲存 Word 檔案。Google Docs 在 Chrome 中線上執行，WordCraft 和 LibreOffice Writer 在 Mac 上執行。"
     },
+    "cmp:google-docs:add[0].metric": {
+      "h": "acab26212937",
+      "t": "在 Google 文件和三款桌面應用程式中取代、復原和儲存"
+    },
     "cmp:google-docs:add[0].scope": {
       "h": "d63962c323e7",
       "t": "每項工作三輪的中位數 · Mac · 2026年12月27日"
