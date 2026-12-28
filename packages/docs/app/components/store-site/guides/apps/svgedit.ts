@@ -1,4 +1,4 @@
-import { clipSlide, svgeditCampground } from "../clips";
+import { clipSlide, svgeditCampground, svgeditUngroupCurves } from "../clips";
 import { illustratorPerformance } from "../illustrator-performance";
 import type { AppGuide } from "../types";
 
@@ -179,6 +179,7 @@ export const svgedit: AppGuide = {
           ],
         },
       ],
+      clip: svgeditUngroupCurves,
     },
     {
       kind: "images",
