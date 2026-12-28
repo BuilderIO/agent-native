@@ -3550,3 +3550,7 @@ guides/excalidraw/excalidraw-many-drawings.webp
 guides/open-webui/open-webui-documents.mp4
 guides/open-webui/open-webui-documents.webp
   Open WebUI v0.14.3 on loopback with a synthetic garden-handbook.md document attached once; the rendered preview opens beside the composer.
+
+guides/code-server/code-server-open-files.mp4
+guides/code-server/code-server-open-files.webp
+  code-server 4.151.0 on loopback with a synthetic shop-app workspace of six open files; Quick Open filters to the two .test files.
