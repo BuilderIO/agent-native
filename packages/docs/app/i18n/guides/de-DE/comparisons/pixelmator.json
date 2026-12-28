@@ -749,8 +749,32 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "d555a19bb504",
-      "t": "Wir haben das Öffnen, den PNG-Export und das Speichern als PSD gegen Compositor auf einem M4 Mac mit einer 604 MB großen PSD mit mehreren Ebenen gemessen. PhotoCraft konnte die größere Datei, die wir für Pixelmator Pro verwendet haben, nicht öffnen, sodass wir sie nicht direkt gegeneinander gemessen haben."
+      "h": "5b934bb12fde",
+      "t": "Wir maßen das Öffnen, den PNG-Export und das Speichern der PSD im Vergleich zu Compositor auf einem M4 Mac mit einer 604 MB großen PSD mit Ebenen. PhotoCraft konnte die größere Datei im Haupttest von Pixelmator Pro nicht öffnen."
+    },
+    "cmp:pixelmator:add[0].scope": {
+      "h": "d29af73a8ecd",
+      "t": "Drei Runden auf einem M5 Mac · 27. Dezember 2026"
+    },
+    "cmp:pixelmator:add[0].summary": {
+      "h": "fc19d0952dd4",
+      "t": "PhotoCraft exportierte das vollständige PNG am schnellsten. Compositor speicherte die PSD mit Ebenen am schnellsten. Diese Ergebnisse sind getrennt von den Hauptbewertungen zu betrachten."
+    },
+    "cmp:pixelmator:add[0].method": {
+      "h": "57e32749c31c",
+      "t": "Wir öffneten dieselbe PSD mit drei Ebenen auf einem M5 Mac mit 48 GB Arbeitsspeicher und macOS 27.2. Zum Öffnen gehörte auch, eine weitere Ebene auszuwählen und die Speicherabfrage von PhotoCraft zu bestätigen. Wir zählten die Arbeit vom Speicherdialog bis zur letzten Dateiänderung. Alle neun gespeicherten PSDs ließen sich mit ihren drei benannten Ebenen erneut öffnen."
+    },
+    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
+      "h": "3fae2434e436",
+      "t": "Diese Note hängt davon ab, was wir zählen. Pixelmator Pro und PhotoCraft arbeiteten weiter, während das Speicherfenster geöffnet war, und wir zählen diese Arbeit mit. Ohne sie würde Pixelmator Pro ein A (100) erhalten und Compositor (74.5) und PhotoCraft (73.9) ein C. Wir wissen nicht, wie viel von dieser Arbeit jemand abwarten müsste."
+    },
+    "cmp:pixelmator:add[0].gn[Compositor]": {
+      "h": "3fae2434e436",
+      "t": "Diese Note hängt davon ab, was wir zählen. Pixelmator Pro und PhotoCraft arbeiteten weiter, während das Speicherfenster geöffnet war, und wir zählen diese Arbeit mit. Ohne sie würde Pixelmator Pro ein A (100) erhalten und Compositor (74.5) und PhotoCraft (73.9) ein C. Wir wissen nicht, wie viel von dieser Arbeit jemand abwarten müsste."
+    },
+    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
+      "h": "3fae2434e436",
+      "t": "Diese Note hängt davon ab, was wir zählen. Pixelmator Pro und PhotoCraft arbeiteten weiter, während das Speicherfenster geöffnet war, und wir zählen diese Arbeit mit. Ohne sie würde Pixelmator Pro ein A (100) erhalten und Compositor (74.5) und PhotoCraft (73.9) ein C. Wir wissen nicht, wie viel von dieser Arbeit jemand abwarten müsste."
     }
   }
 }

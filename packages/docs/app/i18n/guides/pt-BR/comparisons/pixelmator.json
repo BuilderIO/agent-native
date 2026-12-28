@@ -749,8 +749,32 @@
       "t": "GitHub, 2026"
     },
     "cmp:pixelmator:speed[PhotoCraft]": {
-      "h": "d555a19bb504",
-      "t": "Cronometramos a abertura, a exportação PNG e o salvamento em PSD contra o Compositor em um Mac M4 com um PSD em camadas de 604 MB. O PhotoCraft não conseguiu abrir o arquivo maior que usamos para o Pixelmator Pro, então não os cronometramos diretamente."
+      "h": "5b934bb12fde",
+      "t": "Cronometramos a abertura, a exportação em PNG e o salvamento em PSD em comparação com o Compositor em um M4 Mac com um PSD em camadas de 604 MB. O PhotoCraft não conseguiu abrir o arquivo maior no teste principal do Pixelmator Pro."
+    },
+    "cmp:pixelmator:add[0].scope": {
+      "h": "d29af73a8ecd",
+      "t": "Três rodadas em um M5 Mac · 27 de dezembro de 2026"
+    },
+    "cmp:pixelmator:add[0].summary": {
+      "h": "fc19d0952dd4",
+      "t": "O PhotoCraft exportou o PNG completo mais rápido. O Compositor salvou o PSD em camadas mais rápido. Esses resultados são separados das notas principais."
+    },
+    "cmp:pixelmator:add[0].method": {
+      "h": "57e32749c31c",
+      "t": "Abrimos o mesmo PSD de três camadas em um M5 Mac com 48 GB de memória e macOS 27.2. A abertura incluiu selecionar outra camada e confirmar o aviso de memória do PhotoCraft. Contamos o trabalho durante a caixa de diálogo de salvamento até a última alteração no arquivo. Todos os nove PSDs salvos foram reabertos com suas três camadas nomeadas."
+    },
+    "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
+      "h": "3fae2434e436",
+      "t": "Essa nota depende do que contamos. O Pixelmator Pro e o PhotoCraft continuaram trabalhando enquanto a janela de salvamento estava aberta, e contamos esse trabalho. Sem ele, o Pixelmator Pro teria um A (100), e o Compositor (74.5) e o PhotoCraft (73.9) um C. Não sabemos quanto desse trabalho uma pessoa teria que esperar."
+    },
+    "cmp:pixelmator:add[0].gn[Compositor]": {
+      "h": "3fae2434e436",
+      "t": "Essa nota depende do que contamos. O Pixelmator Pro e o PhotoCraft continuaram trabalhando enquanto a janela de salvamento estava aberta, e contamos esse trabalho. Sem ele, o Pixelmator Pro teria um A (100), e o Compositor (74.5) e o PhotoCraft (73.9) um C. Não sabemos quanto desse trabalho uma pessoa teria que esperar."
+    },
+    "cmp:pixelmator:add[0].gn[PhotoCraft]": {
+      "h": "3fae2434e436",
+      "t": "Essa nota depende do que contamos. O Pixelmator Pro e o PhotoCraft continuaram trabalhando enquanto a janela de salvamento estava aberta, e contamos esse trabalho. Sem ele, o Pixelmator Pro teria um A (100), e o Compositor (74.5) e o PhotoCraft (73.9) um C. Não sabemos quanto desse trabalho uma pessoa teria que esperar."
     }
   }
 }

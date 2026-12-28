@@ -409,8 +409,8 @@
       "t": "Mac、iPhone、iPad で洗練されたプレゼンを作りたい方に"
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.s": {
-      "h": "c4ac2c64c60a",
-      "t": "PowerPoint の試用では、3つの作業のうち2つは短時間で終わったため、所要時間を正確に計測できませんでした。"
+      "h": "686c96351453",
+      "t": "計測したのは PowerPoint と Open Slide でスライド間を移動する作業のみで、速すぎて評価できませんでした。PowerPoint の速度評価は [PowerPoint との比較](/apps/alternatives/powerpoint/#performance) に掲載しています。"
     },
     "gr:reviews/openslide:Microsoft PowerPoint:Performance.st": {
       "h": "f83d298e6751",
