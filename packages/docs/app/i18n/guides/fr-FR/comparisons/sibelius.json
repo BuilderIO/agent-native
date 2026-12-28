@@ -629,8 +629,8 @@
       "t": "La partition du Quatuor à cordes en sol avec quatre portées dans MuseScore Studio. La tête de lecture bleue traverse les mesures, puis revient au début."
     },
     "cmp:sibelius:trial.gn[Sibelius First]": {
-      "h": "45ceb3d59c63",
-      "t": "La note de Sibelius couvre l'édition Mac gratuite, Sibelius First. MuseScore Studio conserve sa note issue du test Linux séparé."
+      "h": "c414e3efaa1b",
+      "t": "La note de Sibelius concerne la version gratuite pour Mac, Sibelius First. La note de MuseScore Studio sur cette page vient du même test sur Mac."
     },
     "cmp:sibelius:add[0].scope": {
       "h": "2d40577dd474",
@@ -641,12 +641,12 @@
       "t": "Édition d'une partition de 1,920 mesures sur un Mac"
     },
     "cmp:sibelius:add[0].summary": {
-      "h": "7db1ff5aca62",
-      "t": "MuseScore Studio a ouvert la partition en 1.94 secondes, contre 10.01 pour Sibelius First. Sibelius First l'a transposée en 2.52 secondes, contre 25.92 pour MuseScore Studio."
+      "h": "32d36bef2879",
+      "t": "MuseScore Studio a vite ouvert la longue partition et collé toutes ses notes, mais il a été lent pour la transposer et ajouter des staccatos. Sibelius First a été rapide pour transposer et ajouter des staccatos, mais lent pour ouvrir la partition et coller."
     },
     "cmp:sibelius:add[0].method": {
-      "h": "21a437174394",
-      "t": "Nous avons testé Sibelius First 26.11 gratuit et MuseScore Studio 4.7.8 sur un même Mac M4, en alternant l'ordre de passage. Nous avons chronométré chaque tâche jusqu'au dernier changement visible et vérifié la partition terminée. Notre partition MusicXML à quatre portées comportait 1,920 mesures et 61,440 notes, bien plus longue que la plupart des partitions. Les écarts seront généralement plus faibles sur des pièces plus courtes. Nous n'avons pas chronométré l'édition complète de Sibelius. En pratique, MuseScore a collé les notes en 2.2 secondes. Sibelius First travaillait encore au bout de 5.5 minutes lorsque nous l'avons arrêté. Nous avons remplacé le collage par l'ajout d'un staccato à chaque note. Aucune des deux notes n'inclut le collage, ce qui avantage Sibelius First."
+      "h": "494862a38060",
+      "t": "Nous avons testé la version gratuite Sibelius First 26.11 et MuseScore Studio 4.7.8 sur un même Mac M4. Nous avons chronométré chaque tâche jusqu’au dernier changement visible et vérifié le résultat à l’écran. Notre partition MusicXML à quatre portées comptait 1,920 mesures et 61,440 notes, bien plus que la plupart des partitions. Les écarts sont généralement plus faibles sur des pièces plus courtes. Nous n’avons pas chronométré la version complète de Sibelius. Pour chronométrer le collage, nous avons transposé la partition puis recollé les notes d’origine par-dessus. Dans MuseScore, le collage commençait à la deuxième note. Pour les autres tâches, l’app qui passait en premier alternait. Pour le collage, l’alternance n’a pas été stricte, car nous avons dû refaire certains essais de Sibelius First après des pannes de notre dispositif de test."
     }
   }
 }
