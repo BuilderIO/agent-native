@@ -463,6 +463,10 @@
     "rev:vectorcraft:story:logo.clip.alt": {
       "h": "43334330dc47",
       "t": "Summit.svg no VectorCraft, com camadas de cumes de montanhas e um sol alinhado ao ponto médio do alvo, mantendo os caminhos vetoriais individuais no painel Layers."
+    },
+    "rev:vectorcraft:story:print-and-type.clip.alt": {
+      "h": "14dc8d77b324",
+      "t": "VectorCraft 0.25.3 mostrando um pôster CMYK multicolorido com Separations Preview aberto, onde desligar as placas Magenta, Yellow e Black deixa apenas Cyan ativa e renderiza a densidade monocromática da placa na tela, e religar as quatro placas restaura a cor completa"
     }
   }
 }

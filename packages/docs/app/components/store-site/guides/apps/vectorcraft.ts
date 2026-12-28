@@ -1,4 +1,8 @@
-import { clipSlide, vectorcraftLogoClip } from "../clips";
+import {
+  clipSlide,
+  vectorcraftLogoClip,
+  vectorcraftPrintAndType,
+} from "../clips";
 import { illustratorPerformance } from "../illustrator-performance";
 import type { AppGuide } from "../types";
 import { works } from "../works";
@@ -247,6 +251,7 @@ export const vectorcraft: AppGuide = {
           ],
         },
       ],
+      clip: vectorcraftPrintAndType,
     },
   ],
   questions: [
