@@ -181,8 +181,8 @@
       "t": "**迁移 Premiere 剪辑项目后需要修复问题。**Kdenlive 无法打开我们的 Premiere 项目；导出的时间线也有标题缺失或画面大小改变的情况，因此更适合制作新项目。"
     },
     "alt:premiere-pro:app:kdenlive.rev.bad[1]": {
-      "h": "1fd138027b46",
-      "t": "**语音转文字需要一些设置，在 Mac 上尤其如此。** Kdenlive 需要 Python 和语音模型。Windows 和 Linux 有 Python 安装说明，但 Mac 没有。"
+      "h": "b25568f30107",
+      "t": "**语音转文字需要先做配置。** Kdenlive 需要 Python 3 和语音模型。"
     },
     "alt:premiere-pro:app:kdenlive.rev.q[0].text": {
       "h": "c94c2a300795",
@@ -229,8 +229,8 @@
       "t": "我能在 Kdenlive 中单独抠出一个人吗？"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].a": {
-      "h": "d8cccf878af9",
-      "t": "**可以，使用 Object Mask 即可。** 选中主体后，Kdenlive 会生成蒙版。此功能需要 Python 和单独下载。\n\n我们还没有试用。"
+      "h": "0eb56cb4a6a6",
+      "t": "**可以，使用 Object Mask。**点击主体或在其周围画框即可。此功能需要 Python 3 和物体检测模型。\n\n我们未在 Mac 上验证成品抠像效果。"
     },
     "alt:premiere-pro:app:kdenlive.rev.qa[1].sources[0]": {
       "h": "6b02179939c2",
@@ -649,12 +649,12 @@
       "t": "我们没有在 Shotcut 中找到多机位工具。该功能已列入计划。"
     },
     "cmp:premiere-pro:row:captions.note": {
-      "h": "c31de8c45bf2",
-      "t": "Premiere 可以转录语音，但有些词需要修正。Kdenlive 需要 Python 和语音模型，而且没有 Mac 版 Python 安装说明。Shotcut 可在应用内下载模型。FilmCraft 需要您手动输入文字，不过后续测试版本增加了自动字幕功能。"
+      "h": "9eedc175fe02",
+      "t": "Premiere 可以转录语音，但有些词需要修正。Kdenlive 需要 Python 3 和语音模型。Shotcut 可在应用内下载模型。FilmCraft 需要您手动输入文字，不过后续测试版本增加了自动字幕功能。"
     },
     "cmp:premiere-pro:row:cutout.note": {
-      "h": "51d59f75b12e",
-      "t": "Premiere 的 Object Mask 能在单帧中勾勒出人物。我们没有测试它能否在整个镜头中跟踪人物。Kdenlive 的 Object Mask 需要 Python 和单独下载。FilmCraft 没有这类工具。我们没有在 Shotcut 中找到自动抠像滤镜。"
+      "h": "45491f7a11fe",
+      "t": "Premiere 的 Object Mask 能在单帧中勾勒出人物。我们没有测试它能否在整个镜头中跟踪人物。Kdenlive 需要 Python 3 和物体检测模型。FilmCraft 没有这类工具。我们没有在 Shotcut 中找到自动抠像滤镜。"
     },
     "cmp:premiere-pro:row:steady.note": {
       "h": "2002347433a4",
