@@ -715,6 +715,10 @@
     "rev:shotcut:story:timeline-and-filters.credit[9]": {
       "h": "d03502c43d74",
       "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut 的 9:16 竖屏项目时间线上有一条宽幅气球片段，把 Size, Position & Rotate 里的 Position X 从 -545 改为 -260 会让气球居中于竖框内，然后恢复为 -545 回到初始构图"
     }
   }
 }

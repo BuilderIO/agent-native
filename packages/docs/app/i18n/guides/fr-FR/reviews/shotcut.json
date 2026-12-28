@@ -715,6 +715,10 @@
     "rev:shotcut:story:timeline-and-filters.credit[9]": {
       "h": "d03502c43d74",
       "t": ", "
+    },
+    "rev:shotcut:story:vertical.clip.alt": {
+      "h": "b9e4517790a9",
+      "t": "Shotcut dans un projet vertical 9:16 avec un clip large de ballon sur la timeline où changer Position X de Size, Position & Rotate de -545 à -260 centre le ballon dans le cadre vertical, puis restaurer -545 ramène au cadrage initial"
     }
   }
 }

@@ -1,4 +1,9 @@
-import { clipSlide, shotcutTracking, shotcutVertical } from "../clips";
+import {
+  clipSlide,
+  shotcutTracking,
+  shotcutVertical,
+  shotcutVerticalReframe,
+} from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
 
@@ -337,6 +342,7 @@ export const shotcut: AppGuide = {
           ],
         },
       ],
+      clip: shotcutVerticalReframe,
       credit: [...creditParts([works.earth, works.macleod])],
     },
   ],

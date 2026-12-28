@@ -3442,3 +3442,7 @@ guides/stackedit/stackedit-math-in-stackedit.webp
 guides/openpencil/openpencil-edit-text.mp4
 guides/openpencil/openpencil-edit-text.webp
   OpenPencil web demo, signed out, editing the fictional tour card title; captured frame by frame and sped up.
+
+guides/shotcut/shotcut-vertical-reframe.mp4
+guides/shotcut/shotcut-vertical-reframe.webp
+  Shotcut 26.11.15 on Linux with an original synthetic wide balloon clip in a Vertical HD project; Size, Position & Rotate recenters the balloon. Captured frame by frame and sped up.
