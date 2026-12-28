@@ -9,8 +9,8 @@
       "t": "**Outlook** convient quand réunions et Quick Steps mènent votre journée. **Thunderbird** est gratuit entre comptes, courrier trié par vous. **MailCraft** convient à l'Outlook classique, une fois l'informatique d'accord et l'envoi testé."
     },
     "alt:outlook:overview": {
-      "h": "82661b992182",
-      "t": "Thunderbird et MailCraft réunissent la messagerie et le calendrier sans abonnement mensuel, mais ils abordent les choses de façon opposée. Thunderbird peut afficher dans une seule liste les messages de Gmail, Outlook.com et des comptes professionnels Microsoft 365, ainsi que les calendriers Google.\n\nMailCraft reprend la disposition d’Outlook classique. Sa version du Store a rejeté notre archive .pst de test."
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird et MailCraft réunissent la messagerie et le calendrier sans abonnement mensuel, mais ils abordent les choses de façon opposée. Thunderbird peut afficher dans une seule liste les messages de Gmail, Outlook.com et des comptes professionnels Microsoft 365, ainsi que les calendriers Google.\n\nMailCraft reprend la disposition d’Outlook classique. La version dans Agent-Native a rejeté notre archive .pst de test."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -329,12 +329,16 @@
       "t": "L’outil distinct en ligne de commande importe une copie. **Les modifications ultérieures ne seront pas répercutées.** Il n’existe pas d’équivalent aux étapes rapides."
     },
     "alt:outlook:cred[0].text": {
+      "h": "fcaa0e750873",
+      "t": "Image d’Outlook : nous avons supprimé les adresses e-mail et les avatars de la boîte de réception d’exemple."
+    },
+    "alt:outlook:cred[1].text": {
       "h": "0f2cf04c5929",
       "t": "Illustration de MailCraft : la fenêtre d’import a rejeté notre .pst de test."
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "Outlook pour Mac avec la boîte de réception à gauche et le calendrier à droite"
+      "h": "22cbbb62a7c9",
+      "t": "Outlook pour Mac affichant la boîte de réception de Northpier Ferry avec un message sur les traversées de printemps ouvert à droite."
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",

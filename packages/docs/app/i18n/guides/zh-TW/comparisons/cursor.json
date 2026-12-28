@@ -409,8 +409,8 @@
       "t": "Zed 有自己的目錄，而且擴充功能無法新增自訂面板，因此**有些 VS Code 擴充功能完全無法在 Zed 重現**。"
     },
     "orig:cursor:win.alt": {
-      "h": "c3ff6df73305",
-      "t": "Cursor 在專案檔案旁顯示購物車的 JavaScript 程式碼"
+      "h": "cd7f3fdbe4fc",
+      "t": "Cursor 顯示 cart.js 和 index.js 的 Git 變更，以及終端機中通過的測試。"
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",

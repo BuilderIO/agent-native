@@ -497,8 +497,8 @@
       "t": "如果文件归你所有，流式传输的文件仍会占用 Google 存储空间。删除的文件会在回收站中保留 30 天，之后将永久删除。请在此之前从回收站恢复。**下载 ZIP 中的全部 17 个文件都保留了原来的名称、位置和内容。**"
     },
     "orig:dropbox:win.alt": {
-      "h": "09adb6282a4f",
-      "t": "Dropbox 搜索结果中显示 Packing list.csv"
+      "h": "19362bbb2618",
+      "t": "Dropbox 以列表视图显示 Garden Club 文件夹中的十个文件。"
     },
     "orig:dropbox:plans": {
       "h": "6330249a3be0",

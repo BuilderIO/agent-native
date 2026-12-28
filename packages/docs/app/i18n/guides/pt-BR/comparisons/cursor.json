@@ -409,8 +409,8 @@
       "t": "O catálogo do Zed é próprio, e as extensões não podem adicionar painéis personalizados. Por isso, **algumas extensões do VS Code não podem ser recriadas nele**."
     },
     "orig:cursor:win.alt": {
-      "h": "c3ff6df73305",
-      "t": "Cursor com o código JavaScript de um carrinho de compras ao lado dos arquivos do projeto"
+      "h": "cd7f3fdbe4fc",
+      "t": "Cursor mostrando alterações do Git em cart.js e index.js e um teste aprovado no terminal."
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",

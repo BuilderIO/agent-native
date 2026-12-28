@@ -501,8 +501,8 @@
       "t": "IDML 是在兩者之間搬移版面的交換格式。DesignCraft 開發者表示來回一趟還沒在真實檔案證明，DesignCraft 開啟 IDML 檔案時會略去尾註。Scribus 匯入 IDML，無法存回 IDML。"
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "08fc44c3722a",
-      "t": "DesignCraft 能把章節合併成書並製作一份目錄。它無法跨全書建立一份索引。Scribus 能建目錄，但穩定版資料表沒有索引。我們在它的資料表裡找不到多檔案書籍同步。"
+      "h": "1c79bb1ff228",
+      "t": "在 Agent-Native 中的 DesignCraft 0.22.0 裡，我們無法將文件合併成一本書。New Book 提示需要檔案系統，而 Open 沒有顯示檔案選擇器。Scribus 能建目錄，但穩定版資料表沒有索引。我們在它的資料表裡找不到多檔案書籍同步。"
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",

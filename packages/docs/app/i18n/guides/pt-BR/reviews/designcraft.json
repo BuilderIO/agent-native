@@ -473,8 +473,8 @@
       "t": "Os dois apps exportam EPUB. No DesignCraft, os dois capítulos apareceram no sumário assim que marcamos os títulos como h1, ativamos Split Document e dividimos pelas tags de exportação. No DesignCraft, páginas fixas são exportadas como imagens em vez de texto vivo."
     },
     "rev:designcraft:note:contents-indexes-and-multi-file-books": {
-      "h": "047787fbad0d",
-      "t": "O DesignCraft pode juntar capítulos em um livro e criar um único sumário. Não é possível criar um índice único para o livro inteiro."
+      "h": "7d9b27fa8770",
+      "t": "No DesignCraft 0.22.0 no Agent-Native, não conseguimos combinar documentos em um livro. New Book informou que precisava de um sistema de arquivos, e Open não mostrou nenhum seletor de arquivos."
     },
     "rev:designcraft:note:personalized-copies-from-a-spreadsheet": {
       "h": "45e21744db44",

@@ -409,8 +409,8 @@
       "t": "Zed는 자체 카탈로그를 사용하고 확장 프로그램으로 맞춤 패널을 추가할 수 없어서, **일부 VS Code 확장 프로그램은 Zed에서 전혀 구현할 수 없습니다**."
     },
     "orig:cursor:win.alt": {
-      "h": "c3ff6df73305",
-      "t": "프로젝트 파일 옆에 장바구니의 JavaScript 코드를 표시한 Cursor"
+      "h": "cd7f3fdbe4fc",
+      "t": "cart.js와 index.js의 Git 변경 사항과 터미널에서 통과한 테스트를 표시한 Cursor."
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",

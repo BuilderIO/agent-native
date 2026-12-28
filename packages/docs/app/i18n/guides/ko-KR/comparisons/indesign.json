@@ -501,8 +501,8 @@
       "t": "IDML은 레이아웃을 둘 사이 옮기는 교환 형식입니다. DesignCraft 제작자는 복귀가 실제 파일에서 증명되지 않았다고 말하고 DesignCraft는 IDML 파일을 열 때 각주를 버립니다. Scribus는 IDML을 가져옵니다. IDML을 되돌려 저장하지 못합니다."
     },
     "cmp:indesign:row:contents-indexes-and-multi-file-books.note": {
-      "h": "08fc44c3722a",
-      "t": "DesignCraft는 챕터를 책으로 합치고 목차 하나를 만들 수 있습니다. 책 전체에 인덱스 하나를 만들 수는 없습니다. Scribus 목차를 만들지만 안정 데이터 시트는 인덱스를 제시하지 않습니다. 데이터 시트에서는 다중 파일 책 동기화를 찾지 못했습니다."
+      "h": "1c79bb1ff228",
+      "t": "Agent-Native의 DesignCraft 0.22.0에서는 문서를 하나의 책으로 합칠 수 없었습니다. New Book에서는 파일 시스템이 필요하다고 표시되었고, Open에서는 파일 선택기가 나타나지 않았습니다. Scribus 목차를 만들지만 안정 데이터 시트는 인덱스를 제시하지 않습니다. 데이터 시트에서는 다중 파일 책 동기화를 찾지 못했습니다."
     },
     "cmp:indesign:row:personalized-copies-from-a-spreadsheet.note": {
       "h": "ef9ff45b8f01",

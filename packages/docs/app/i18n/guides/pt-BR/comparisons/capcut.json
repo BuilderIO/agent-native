@@ -765,16 +765,16 @@
       "t": "O painel Adjust do Concat tem rodas Lift, Gamma e Gain, mas sem escopos. O CapCut documenta rodas, sem escopos confirmados lá também. O Kdenlive tem as duas ferramentas. Shotcut e FilmCraft têm escopos, com rodas na documentação de cada criador."
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "O Tracking do Concat altera o espaço entre as letras. Não encontramos uma forma de fazer um adesivo, título ou máscara acompanhar um assunto em movimento, então use quadros-chave de posição. O FilmCraft consegue rastrear uma máscara, mas não confirmamos se um título pode seguir o mesmo caminho."
+      "h": "306ef9ec6fb7",
+      "t": "No CapCut para Mac, um adesivo acompanhou um objeto em movimento, mas exportar o vídeo exigiu o Pro. O Tracking do Concat altera o espaço entre as letras. Não encontramos uma forma de fazer um adesivo, título ou máscara acompanhar um assunto em movimento, então use quadros-chave de posição. O FilmCraft consegue rastrear uma máscara, mas não confirmamos se um título pode seguir o mesmo caminho."
     },
     "cmp:capcut:row:green.note": {
       "h": "c95b1763d4c8",
       "t": "O CapCut removeu um fundo verde em uma exportação gratuita no Mac. O guia do Concat explica como usar telas verdes; o color key deixou rastros ao redor das torres em um céu azul irregular, e ainda não testamos uma tela verde de verdade. O Ultra Key do FilmCraft removeu um fundo verde uniforme de uma forma desenhada na prévia e na exportação MOV, manteve a borda nítida e estreitou a borda suave com uma leve tonalidade. Ainda não testamos cabelo nem iluminação irregular."
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "O Kdenlive transforma fala em texto, mas não encontramos no manual nem no código-fonte uma ferramenta para fazer o contrário."
+      "h": "681320c4604e",
+      "t": "O CapCut para Mac exportou a fala gerada gratuitamente. Não avaliamos a qualidade da voz. O Kdenlive transforma fala em texto, mas não encontramos no manual nem no código-fonte uma ferramenta para fazer o contrário."
     },
     "cmp:capcut:row:srt.note": {
       "h": "503d97324285",

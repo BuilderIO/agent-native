@@ -9,8 +9,8 @@
       "t": "**Outlook**은 회의와 Quick Steps가 하루를 이끌 때 맞습니다. **Thunderbird**는 계정 전반에 무료이며 메일은 직접 정리합니다. **MailCraft**는 클래식 Outlook에 맞고, IT 승인과 보내기 테스트 통과 후입니다."
     },
     "alt:outlook:overview": {
-      "h": "82661b992182",
-      "t": "Thunderbird와 MailCraft는 모두 월 요금 없이 메일과 캘린더를 함께 관리할 수 있지만, 출발점은 서로 다릅니다. Thunderbird에서는 Gmail, Outlook.com, Microsoft 365 회사 계정의 메일을 한 목록에서 볼 수 있고 Google 캘린더도 표시할 수 있습니다.\n\nMailCraft는 클래식 Outlook 레이아웃을 재현합니다. 스토어 버전은 테스트용 .pst 보관 파일을 거부했습니다."
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird와 MailCraft는 모두 월 요금 없이 메일과 캘린더를 함께 관리할 수 있지만, 출발점은 서로 다릅니다. Thunderbird에서는 Gmail, Outlook.com, Microsoft 365 회사 계정의 메일을 한 목록에서 볼 수 있고 Google 캘린더도 표시할 수 있습니다.\n\nMailCraft는 클래식 Outlook 레이아웃을 재현합니다. Agent-Native의 버전은 테스트용 .pst 보관 파일을 거부했습니다."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -329,12 +329,16 @@
       "t": "별도의 명령줄 도구는 복사본을 가져옵니다. **나중에 변경한 내용은 반영되지 않습니다.** Quick Steps에 해당하는 기능도 없습니다."
     },
     "alt:outlook:cred[0].text": {
+      "h": "fcaa0e750873",
+      "t": "Outlook 이미지: 샘플 받은 편지함에서 이메일 주소와 아바타를 제거했습니다."
+    },
+    "alt:outlook:cred[1].text": {
       "h": "0f2cf04c5929",
       "t": "MailCraft 이미지: 가져오기 창이 테스트용 .pst 파일을 거부했습니다."
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "왼쪽에 받은 편지함, 오른쪽에 일정이 표시된 Mac용 Outlook"
+      "h": "22cbbb62a7c9",
+      "t": "Northpier Ferry 받은 편지함과 오른쪽에 열린 봄 운항 관련 메시지를 표시한 Mac용 Outlook."
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",

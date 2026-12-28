@@ -485,12 +485,12 @@
       "t": "O CapCut pediu o Pro para exportar vídeo estabilizado no Mac. Não testamos a estabilização do Concat com vídeos gravados à mão."
     },
     "rev:concat:note:tracking": {
-      "h": "854e537594cb",
-      "t": "A configuração Tracking do Concat só altera o espaçamento entre letras. Não encontramos rastreamento de movimento automático para adesivos, títulos ou máscaras, então use quadros-chave de posição."
+      "h": "389b8b944e50",
+      "t": "O CapCut exigiu o Pro para exportar um vídeo com um adesivo rastreando um objeto em movimento. A configuração Tracking do Concat só altera o espaçamento entre letras. Não encontramos rastreamento de movimento automático para adesivos, títulos ou máscaras, então use quadros-chave de posição."
     },
     "rev:concat:note:tts": {
-      "h": "862958584899",
-      "t": "Os dois têm conversão de texto em fala. Não testamos o recurso em nenhum dos aplicativos."
+      "h": "8028caab58af",
+      "t": "O CapCut para Mac exportou a fala gerada gratuitamente. Não avaliamos a qualidade da voz nem testamos a conversão de texto em fala no Concat."
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",

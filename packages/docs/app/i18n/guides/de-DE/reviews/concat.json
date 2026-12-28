@@ -485,12 +485,12 @@
       "t": "CapCut verlangte Pro, um stabilisiertes Video auf dem Mac zu exportieren. Die Stabilisierung von Concat haben wir mit Aufnahmen aus der Hand nicht getestet."
     },
     "rev:concat:note:tracking": {
-      "h": "854e537594cb",
-      "t": "Die Tracking-Einstellung von Concat ändert nur den Zeichenabstand. Eine automatische Bewegungsverfolgung für Sticker, Titel oder Masken haben wir nicht gefunden. Verwenden Sie stattdessen Positions-Keyframes."
+      "h": "389b8b944e50",
+      "t": "CapCut erforderte Pro, um ein Video mit einem Sticker zu exportieren, der einem bewegten Objekt folgt. Die Tracking-Einstellung von Concat ändert nur den Zeichenabstand. Eine automatische Bewegungsverfolgung für Sticker, Titel oder Masken haben wir nicht gefunden. Verwenden Sie stattdessen Positions-Keyframes."
     },
     "rev:concat:note:tts": {
-      "h": "862958584899",
-      "t": "Beide bieten Text-to-Speech. In keiner der beiden Apps haben wir es ausprobiert."
+      "h": "8028caab58af",
+      "t": "CapCut für Mac hat generierte Sprache kostenlos exportiert. Wir haben die Stimmqualität nicht bewertet und Text-to-Speech in Concat nicht ausprobiert."
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",

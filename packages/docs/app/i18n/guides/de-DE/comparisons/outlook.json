@@ -9,8 +9,8 @@
       "t": "**Outlook** passt, wenn Besprechungen und Quick Steps Ihren Tag führen. **Thunderbird** ist kontenübergreifend kostenlos, mit von Ihnen sortierter Post. **MailCraft** passt zu klassischem Outlook, sobald IT zustimmt und Senden getestet ist."
     },
     "alt:outlook:overview": {
-      "h": "82661b992182",
-      "t": "Thunderbird und MailCraft vereinen E-Mail und Kalender ohne monatliche Kosten, gehen die Sache aber ganz unterschiedlich an. Thunderbird kann E-Mails aus Gmail, Outlook.com und geschäftlichen Microsoft 365-Konten in einer Liste anzeigen. Auch Google-Kalender lassen sich anzeigen.\n\nMailCraft bildet das klassische Outlook-Layout nach. Die Store-Version hat unser .pst-Testarchiv abgelehnt."
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird und MailCraft vereinen E-Mail und Kalender ohne monatliche Kosten, gehen die Sache aber ganz unterschiedlich an. Thunderbird kann E-Mails aus Gmail, Outlook.com und geschäftlichen Microsoft 365-Konten in einer Liste anzeigen. Auch Google-Kalender lassen sich anzeigen.\n\nMailCraft bildet das klassische Outlook-Layout nach. Die Version in Agent-Native hat unser .pst-Testarchiv abgelehnt."
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -329,12 +329,16 @@
       "t": "Das separate Befehlszeilenwerkzeug importiert eine Kopie. **Spätere Änderungen werden nicht übernommen.** Für Quick Steps gibt es kein entsprechendes Pendant."
     },
     "alt:outlook:cred[0].text": {
+      "h": "fcaa0e750873",
+      "t": "Outlook-Bild: Wir haben E-Mail-Adressen und Avatare aus dem Beispiel-Posteingang entfernt."
+    },
+    "alt:outlook:cred[1].text": {
       "h": "0f2cf04c5929",
       "t": "MailCraft-Bild: Das Importfenster hat unsere .pst-Testdatei abgelehnt."
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "Outlook für Mac mit dem Posteingang links und dem Kalender rechts"
+      "h": "22cbbb62a7c9",
+      "t": "Outlook für Mac zeigt den Posteingang von Northpier Ferry mit einer rechts geöffneten Nachricht über Frühlingsüberfahrten."
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",

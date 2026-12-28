@@ -409,8 +409,8 @@
       "t": "Zed のカタログは独自のもので、拡張機能からカスタムパネルを追加できません。そのため、**一部の VS Code 拡張機能は Zed では再現できません**。"
     },
     "orig:cursor:win.alt": {
-      "h": "c3ff6df73305",
-      "t": "Cursor でプロジェクトファイルの横に表示した買い物かごの JavaScript コード"
+      "h": "cd7f3fdbe4fc",
+      "t": "Cursor で cart.js と index.js の Git 変更と、ターミナルでパスしたテストを表示している画面。"
     },
     "orig:cursor:plans": {
       "h": "40f902672f8b",

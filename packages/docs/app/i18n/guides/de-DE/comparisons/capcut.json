@@ -765,16 +765,16 @@
       "t": "Concats Adjust-Panel hat Lift-, Gamma- und Gain-Räder, aber keine Scopes. CapCut dokumentiert Räder, Scopes sind dort ebenfalls nicht bestätigt. Kdenlive hat beide Tools. Shotcut und FilmCraft haben Scopes, mit Rädern laut Dokumentation der jeweiligen Entwickler."
     },
     "cmp:capcut:row:tracking.note": {
-      "h": "e6e0e76ad4c3",
-      "t": "„Tracking“ in Concat ändert den Abstand zwischen Buchstaben. Wir haben keine Möglichkeit gefunden, einen Sticker, Titel oder eine Maske einem bewegten Motiv folgen zu lassen. Verwenden Sie dafür Positions-Keyframes. FilmCraft kann eine Maske verfolgen, aber wir konnten nicht bestätigen, dass ein Titel derselben Bewegung folgen kann."
+      "h": "306ef9ec6fb7",
+      "t": "In CapCut für Mac folgte ein Sticker einem bewegten Objekt, aber zum Exportieren des Videos war Pro erforderlich. „Tracking“ in Concat ändert den Abstand zwischen Buchstaben. Wir haben keine Möglichkeit gefunden, einen Sticker, Titel oder eine Maske einem bewegten Motiv folgen zu lassen. Verwenden Sie dafür Positions-Keyframes. FilmCraft kann eine Maske verfolgen, aber wir konnten nicht bestätigen, dass ein Titel derselben Bewegung folgen kann."
     },
     "cmp:capcut:row:green.note": {
       "h": "c95b1763d4c8",
       "t": "CapCut entfernte einen grünen Hintergrund in einem kostenlosen Mac-Export. Die Anleitung von Concat behandelt Greenscreens. Der Farbschlüssel hinterließ bei ungleichmäßig blauem Himmel Streifen um Türme; einen Greenscreen selbst haben wir dort nicht ausprobiert. Mit „Ultra Key“ in FilmCraft ließ sich im Vorschaubild und im MOV-Export ein einfarbiger grüner Hintergrund aus einer gezeichneten Form entfernen. Die scharfe Kante blieb intakt, die weiche Kante wurde mit leichter Tönung schmaler. Haare und ungleichmäßige Beleuchtung wurden nicht getestet."
     },
     "cmp:capcut:row:tts.note": {
-      "h": "b60c41e04d46",
-      "t": "Kdenlive wandelt Sprache in Text um, aber wir fanden weder im Handbuch noch im Quellcode ein Werkzeug für die umgekehrte Umwandlung."
+      "h": "681320c4604e",
+      "t": "CapCut für Mac hat die generierte Sprache kostenlos exportiert. Die Stimmqualität haben wir nicht bewertet. Kdenlive wandelt Sprache in Text um, aber wir fanden weder im Handbuch noch im Quellcode ein Werkzeug für die umgekehrte Umwandlung."
     },
     "cmp:capcut:row:srt.note": {
       "h": "503d97324285",

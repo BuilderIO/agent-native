@@ -9,8 +9,8 @@
       "t": "**Outlook** 适合会议和 Quick Steps 主宰工作日的情形。**Thunderbird** 跨账户免费，邮件由你整理。**MailCraft** 适合经典 Outlook，须 IT 允许且发送测试通过。"
     },
     "alt:outlook:overview": {
-      "h": "82661b992182",
-      "t": "Thunderbird 和 MailCraft 都能在同一款应用中管理邮件和日历，也都不收月费，但两者的出发点截然不同。Thunderbird 可以在同一列表中显示 Gmail、Outlook.com 和 Microsoft 365 工作帐户的邮件，也能显示 Google 日历。\n\nMailCraft 还原了经典 Outlook 的布局。其商店版拒绝了我们的测试 .pst 存档。"
+      "h": "14a1bc71fb17",
+      "t": "Thunderbird 和 MailCraft 都能在同一款应用中管理邮件和日历，也都不收月费，但两者的出发点截然不同。Thunderbird 可以在同一列表中显示 Gmail、Outlook.com 和 Microsoft 365 工作帐户的邮件，也能显示 Google 日历。\n\nMailCraft 还原了经典 Outlook 的布局。Agent-Native 中的版本拒绝了我们的测试 .pst 存档。"
     },
     "alt:outlook:orig.intro": {
       "h": "5aa73f64427a",
@@ -329,12 +329,16 @@
       "t": "单独的命令行工具导入的是副本。**之后的更改不会同步过去。** 快速步骤没有对应功能。"
     },
     "alt:outlook:cred[0].text": {
+      "h": "fcaa0e750873",
+      "t": "Outlook 图片：我们已从示例收件箱中移除了电子邮件地址和头像。"
+    },
+    "alt:outlook:cred[1].text": {
       "h": "0f2cf04c5929",
       "t": "MailCraft 图片：导入窗口拒绝了我们的测试 .pst 文件。"
     },
     "orig:outlook:win.alt": {
-      "h": "32113473c534",
-      "t": "Mac 版 Outlook 左侧是收件箱，右侧是日历"
+      "h": "22cbbb62a7c9",
+      "t": "Mac 版 Outlook 显示 Northpier Ferry 收件箱，右侧打开了一封关于春季航次的邮件。"
     },
     "orig:outlook:plans": {
       "h": "82727664e8c6",
