@@ -117,8 +117,8 @@
       "t": "La plupart des lignes du tableau des fonctionnalités viennent du manuel de Kdenlive 26.12 et des pages d’Adobe ou de Frame.io. Chacune renvoie à sa source. Nous n’avons pas passé de longues journées à monter dans Kdenlive. Nous avons ouvert des courts métrages terminés, déplacé des coupes individuelles et vu les roues chromatiques et les oscilloscopes, la piste de sous-titres et des timelines terminées sur un Mac."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "d3bf76bfcdb5",
-      "t": "Nous avons activé Object Mask dans Kdenlive 26.12.0 sur Mac. L’installateur du modèle s’est arrêté sur « opencv-python required ». Réessayer n’a pas terminé l’installation. Nous n’avons essayé ni le sous-titrage vocal ni les sauvegardes. Dans un projet distinct de six secondes, nous avons cliqué entre deux angles pendant la lecture avec Multicam Tool. Nous avons vérifié les coupes dans la timeline enregistrée et comparé des images du MP4 1280 × 720 exporté. Nous n’avons testé ni les touches numériques ni l’alignement automatique. Nous avons prévu 20 timelines différentes à partir de clips vidéo publics et les avons construites par script."
+      "h": "bb287d508d82",
+      "t": "Nous avons activé Object Mask dans Kdenlive 26.12.0 sur Mac. L’installateur du modèle s’est arrêté sur « opencv-python required ». Réessayer n’a pas terminé l’installation. Nous n’avons pas essayé le sous-titrage vocal. Pour vérifier la sauvegarde, nous avons enregistré un projet avec un clip, ajouté un second clip sur une autre piste et enregistré à nouveau. La sauvegarde correspondait octet par octet au premier enregistrement. Son ouverture a laissé le second fichier intact sur le disque. Dans un projet distinct de six secondes, nous avons cliqué entre deux angles pendant la lecture avec Multicam Tool. Nous avons vérifié les coupes dans la timeline enregistrée et comparé des images du MP4 1280 × 720 exporté. Nous n’avons testé ni les touches numériques ni l’alignement automatique. Nous avons prévu 20 timelines différentes à partir de clips vidéo publics et les avons construites par script."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -305,8 +305,8 @@
       "t": "Que puis-je récupérer si un montage tourne mal ?"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "eef5cc9bb56e",
-      "t": "**Kdenlive crée une sauvegarde à chaque enregistrement.** File > Open Backup File permet d’accéder aux versions antérieures de la dernière heure, du dernier jour et de la dernière semaine."
+      "h": "c99d6be95f71",
+      "t": "**Choisissez File > Open Backup File pour revenir à un montage antérieur.** Dans Kdenlive 26.12.0 pour Mac, nous avons ouvert la version d’avant l’ajout d’un second clip. La version la plus récente est restée sur le disque avec les deux clips intacts."
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",

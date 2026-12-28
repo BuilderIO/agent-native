@@ -117,8 +117,8 @@
       "t": "功能表中的大多數項目來自 Kdenlive 26.12 使用手冊，以及 Adobe 或 Frame.io 的網頁，每項都附有來源連結。我們沒有長時間使用 Kdenlive 剪輯。我們在 Mac 上開啟過完成的短片、移動過個別剪輯，也看過色輪、示波器、字幕軌和完成的時間軸。"
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "d3bf76bfcdb5",
-      "t": "我們在 Mac 上的 Kdenlive 26.12.0 中開啟了 Object Mask。模型安裝程式停在「opencv-python required」，重試也未能完成安裝。我們沒有試過語音字幕或備份。在另一個六秒的獨立專案中，我們使用 Multicam Tool 在播放期間點擊切換兩個機位。我們檢查了已儲存時間軸中的切點，並比對了匯出的 1280 × 720 MP4 影格。我們沒有測試數字鍵或自動對齊。我們以公開影片片段規劃了 20 條不同的時間軸，並以腳本建立。"
+      "h": "bb287d508d82",
+      "t": "我們在 Mac 上的 Kdenlive 26.12.0 中開啟了 Object Mask。模型安裝程式停在「opencv-python required」，重試也未能完成安裝。我們沒有試過語音字幕。為了檢查備份，我們先儲存包含一個片段的專案，在另一條軌道加入第二個片段後再儲存一次。備份檔與第一次儲存逐位元組一致，開啟它時磁碟上的第二個檔案保持不變。在另一個六秒的獨立專案中，我們使用 Multicam Tool 在播放期間點擊切換兩個機位。我們檢查了已儲存時間軸中的切點，並比對了匯出的 1280 × 720 MP4 影格。我們沒有測試數字鍵或自動對齊。我們以公開影片片段規劃了 20 條不同的時間軸，並以腳本建立。"
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -305,8 +305,8 @@
       "t": "剪輯出錯時，我能復原什麼？"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[0].t[0]": {
-      "h": "eef5cc9bb56e",
-      "t": "**Kdenlive 每次儲存時都會建立備份。** 使用「File > Open Backup File」，可存取過去一小時、一天和一週內的較早版本。"
+      "h": "c99d6be95f71",
+      "t": "**選擇 File > Open Backup File 可回到較早的剪輯版本。** 在 Mac 版 Kdenlive 26.12.0 中，我們開啟了加入第二個片段之前的版本。較新版本仍完整保留在磁碟上，兩個片段都完好無缺。"
     },
     "rev:kdenlive:story:can-you-trust-kdenlive-with-an-important-project.b[1].t[0]": {
       "h": "421f209ff600",
