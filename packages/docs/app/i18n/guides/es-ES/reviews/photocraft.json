@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "La Nebulosa del Bicho en PhotoCraft con el ajuste rojo oculto"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "La foto del faro de Heceta Head en PhotoCraft. El deslizador de Brightness de Color & Tone se arrastra de 0% a +69% y luego de vuelta a 0%."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Un cartel espacial con capas abierto en PhotoCraft y el panel Capas a la vista"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**Texto, Levels y Curves se veían bien en nuestras pequeñas muestras en Mac.** Las máscaras, los patrones, Hue/Saturation y el recorte con modos de fusión mostraron diferencias.\n\n**Un PSD grande puede superar el límite de memoria de la aplicación web.** PhotoCraft abrió nuestro archivo de 604 MB, pero rechazó uno de 708 MB. Estimó que solo los píxeles necesitaban 2,84 GB de memoria, por encima de su límite de 2,15 GB."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "Una foto de montaña abierta en el panel de capas de PhotoCraft."
     }
   }
 }

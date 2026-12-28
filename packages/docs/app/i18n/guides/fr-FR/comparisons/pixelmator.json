@@ -252,18 +252,6 @@
       "h": "53397f438d10",
       "t": "**Les utilisateurs signalent des plantages dans PhotoCraft, encore en alpha précoce.** Les détourages nécessitaient un nettoyage sur le Mac, et il n’y a pas d’outil d’agrandissement IA."
     },
-    "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
-    },
-    "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "La photo du phare de Heceta Head dans PhotoCraft. Le curseur Luminosité de Couleur et ton est glissé de 0 % à +69 %, puis ramené à 0 %."
-    },
-    "alt:pixelmator:app:photocraft.slides[1].alt": {
-      "h": "69afae2c877d",
-      "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour d’elle : l’arrière-plan reste autour de la tête et entre les aigrettes"
-    },
     "alt:pixelmator:app:photocraft.rev.intro": {
       "h": "f50ad89adb4b",
       "t": "**Les panneaux de PhotoCraft vous sembleront familiers si vous utilisez Photoshop.** Les retouches d’affiches et les détourages ont été vérifiés dans l’application Mac, tandis que Get installe la version web."
@@ -779,6 +767,10 @@
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
       "h": "272e81a301ff",
       "t": "Les temps incluent le travail effectué par les applications pendant que la fenêtre d’enregistrement était ouverte."
+    },
+    "alt:pixelmator:app:photocraft.slides[0].alt": {
+      "h": "69afae2c877d",
+      "t": "La chouette dans PhotoCraft après avoir tracé un rectangle autour d’elle : l’arrière-plan reste autour de la tête et entre les aigrettes"
     }
   }
 }

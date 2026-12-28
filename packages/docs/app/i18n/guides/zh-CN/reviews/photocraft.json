@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "PhotoCraft 中隐藏了红色调整效果的 Bug Nebula"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft 中的 Heceta Head 灯塔照片。Color & Tone Brightness 亮度滑块从 0% 拖到 +69%，然后又拖回 0%。"
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "PhotoCraft 中打开的分层太空海报，图层面板清晰可见"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**Text、Levels 和 Curves 在我们的少量 Mac 样本中看起来没问题。** 蒙版、图案、Hue/Saturation，以及带混合模式的剪切都出现了差异。\n\n**大型 PSD 可能会超出网页应用的内存上限。** PhotoCraft 打开了我们的 604 MB 文件，但拒绝了 708 MB 文件。它估算仅像素就需要 2.84 GB 内存，超过了 2.15 GB 的上限。"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "一张山峰照片在 PhotoCraft 的图层面板中打开。"
     }
   }
 }

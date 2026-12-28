@@ -85,8 +85,8 @@
       "t": "**貼上的表格列和匯出的圖片可能會損壞。** 貼入表格的以 Tab 分隔文字會讓各列塌陷成單一儲存格，而匯出的網頁會連結到我們自己電腦上的圖片。"
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText 使用深色主題，三個檔案在分頁中開啟，Passage report 頁面旁邊是它的目錄"
+      "h": "5b8c70b63fd4",
+      "t": "使用 Nord 主題的 MarkText，在分頁中開啟三個檔案，Passage 報告頁面位於其目錄旁"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",

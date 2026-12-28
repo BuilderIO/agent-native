@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "A Nebulosa Bug no PhotoCraft com o ajuste vermelho oculto"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "A foto do farol Heceta Head no PhotoCraft. O controle deslizante Brilho em Cor e Tom é arrastado de 0% para +69% e depois de volta para 0%."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "A foto do farol Heceta Head no PhotoCraft. O controle deslizante Brilho em Cor e Tom é arrastado de 0% para +69% e depois de volta para 0%."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "Um cartaz espacial em camadas aberto no PhotoCraft com o painel Camadas visível"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**Texto, Níveis e Curvas pareceram corretos em nossas pequenas amostras no Mac.** Máscaras, padrões, Matiz/Saturação e clipping com modos de mesclagem apresentaram diferenças.\n\n**Um PSD grande pode exceder o limite de memória do aplicativo web.** O PhotoCraft abriu nosso arquivo de 604 MB, mas recusou um de 708 MB. Ele estimou que apenas os pixels precisavam de 2,84 GB de memória, acima do limite de 2,15 GB."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "Uma foto de montanha aberta no painel de camadas do PhotoCraft."
     }
   }
 }

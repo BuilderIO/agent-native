@@ -88,18 +88,6 @@
       "h": "1c11885b5099",
       "t": "Compositor 中開啟的高山湖泊照片，畫面可見工具列和「圖層」面板"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "匯入 Compositor 的 Riviera 旅行海報，包含五個獨立圖層"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "五個圖層都維持獨立。"
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor 中的太陽已移到 Riviera 海岸線後方左側"
-    },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
       "t": "在同一台 Mac 上，**Compositor 開啟大型 Photoshop 檔案並匯出全尺寸 PNG 的速度遠快於 PhotoCraft。** 儲存分層 PSD 也略快一些。"
@@ -695,6 +683,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Mac 版 Compositor 1.9.5 裡有一張合成圖層海報，由海天與沙地漸變、太陽圓盤和 WORKSHOP 標題文字層組成，雙擊標題輸入 ATELIER 會編輯畫布上的詞而圖層名仍為 WORKSHOP，然後復原即恢復 WORKSHOP"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "Riviera 海報在 Compositor 中開啟，包含五個獨立圖層。"
     }
   }
 }

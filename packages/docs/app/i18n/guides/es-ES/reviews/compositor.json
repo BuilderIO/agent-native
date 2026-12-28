@@ -88,18 +88,6 @@
       "h": "1c11885b5099",
       "t": "La foto de un lago alpino abierta en Compositor, con la barra de herramientas y el panel Layers a la vista"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "Cartel de viaje de Riviera importado en Compositor con cinco capas separadas"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "Las cinco capas siguen separadas."
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositor con el sol desplazado a la izquierda, detrás de la costa de Riviera"
-    },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
       "t": "En el mismo Mac, **Compositor abrió un archivo grande de Photoshop y exportó un PNG a tamaño completo mucho antes que PhotoCraft.** También guardó un PSD con capas un poco más rápido."
@@ -695,6 +683,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Compositor 1.9.5 para Mac con un póster sintético en capas de degradado de mar y arena, disco solar y capas de texto de titular WORKSHOP donde hacer doble clic en el titular y escribir ATELIER edita la palabra del lienzo mientras el nombre de la capa sigue siendo WORKSHOP, y luego deshacer restaura WORKSHOP"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "El póster de Riviera se abre en Compositor con cinco capas separadas."
     }
   }
 }

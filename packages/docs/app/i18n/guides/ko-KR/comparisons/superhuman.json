@@ -557,8 +557,8 @@
       "t": "Thunderbird 클립: 가상의 Orders 폴더를 녹화한 영상입니다. 실제 메시지는 없습니다."
     },
     "orig:superhuman:perf.summary": {
-      "h": "d434eddb4993",
-      "t": "Superhuman은 새 메일을 읽는 데 더 빨랐습니다. 받은편지함과 개별 메시지 모두 1초 미만에 열렸습니다. 두 앱이 이미 열려 있는 상태에서 Agent-Native Mail은 오래된 메일을 더 빠르게 찾았고, 제목 검색 7개를 3분의 1 미만의 시간에 마쳤습니다."
+      "h": "f21b9b208a40",
+      "t": "Superhuman은 받은편지함과 개별 메시지를 더 빠르게 열었습니다. 두 앱이 이미 열려 있는 상태에서 Agent-Native Mail은 오래된 메일을 더 빠르게 찾았습니다."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -581,8 +581,8 @@
       "t": "받은편지함 5라운드, 나머지 작업마다 3라운드 · Mac · 2026년 12월 27일"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "d434eddb4993",
-      "t": "Superhuman은 새 메일을 읽는 데 더 빨랐습니다. 받은편지함과 개별 메시지 모두 1초 미만에 열렸습니다. 두 앱이 이미 열려 있는 상태에서 Agent-Native Mail은 오래된 메일을 더 빠르게 찾았고, 제목 검색 7개를 3분의 1 미만의 시간에 마쳤습니다."
+      "h": "f21b9b208a40",
+      "t": "Superhuman은 받은편지함과 개별 메시지를 더 빠르게 열었습니다. 두 앱이 이미 열려 있는 상태에서 Agent-Native Mail은 오래된 메일을 더 빠르게 찾았습니다."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",

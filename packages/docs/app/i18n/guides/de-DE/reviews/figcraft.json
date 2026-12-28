@@ -84,22 +84,6 @@
       "h": "ec6d063601b2",
       "t": "**Figmas Plugins laufen nicht.** FigCraft hat nur sein eigenes kleines Plugin-System."
     },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "Eine Reiseseite in FigCraft mit einer Titelkarte und sechs Reisekarten. Die Seite wird schmaler, die Karten ordnen sich in weniger Spalten an, dann wird die Seite wieder breiter."
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "Eine Reiseseite in FigCraft mit einer Titelkarte und sechs Reisekarten. Die Seite wird schmaler, die Karten ordnen sich in weniger Spalten an, dann wird die Seite wieder breiter."
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "2ee0c68984a5",
-      "t": "Ein Bildschirm einer Kaffee-App in FigCrafts Entwickleransicht. Rechts sind Größe, Position, Eckenradius, Farbe und CSS der ausgewählten Schaltfläche zu sehen"
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "Der Bildschirm „Pot of House Filter“ in FigCrafts Prototyp-Player"
-    },
     "rev:figcraft:perf": {
       "h": "7283a8976deb",
       "t": "**FigCraft blieb bei allen drei Aufgaben flott.** OpenPencil war langsam beim Duplizieren vieler Formen, und Agent-Native Design (das wir entwickeln) stockte beim Einfügen einer großen Zeichnung am längsten.\n\nDas Exportieren eines Bilds fühlte sich bei allen dreien schnell an, wobei Design etwas langsamer war."
@@ -204,45 +188,25 @@
       "h": "dbb8e79acb58",
       "t": "**FigCraft kann ein Raster beim Vergrößern und Verkleinern der Seite neu anordnen.** Ist der Umbruch aktiviert, rücken die ersten beiden Reisen unter den Titel, wenn das Layout von vier auf zwei Spalten wechselt."
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "Eine Reiseseite in FigCraft mit einer Titelkarte und sechs Reisekarten. Die Seite wird schmaler, die Karten ordnen sich in weniger Spalten an, dann wird die Seite wieder breiter."
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "Können Sie eine Schaltfläche überall aktualisieren, wo sie vorkommt?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "65c1681bbb73",
-      "t": "**Eine einzige Schaltflächenänderung aktualisierte alle vier Produktkarten.** Jede Kopie musste nicht separat neu eingefärbt werden."
+      "h": "c8e9544df599",
+      "t": "**Ändern Sie die Farbe des Haupt-Buttons, und die verknüpften Kopien aktualisieren sich gemeinsam.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
       "t": "FigCraft hält diese Kopien nur innerhalb einer Datei synchron. Die Team-Bibliotheken von Figma lassen dich die Änderung in andere Dateien veröffentlichen."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "Vier Produkte in FigCraft, jeweils mit einer weißen Schaltfläche „In die Einkaufstasche“ und der darunter ausgewählten Hauptschaltfläche"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "Dieselben vier Produkte, nachdem die Hauptschaltfläche orange wird. Nun sind auch alle vier Schaltflächen „In die Einkaufstasche“ orange."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "Was können Sie an eine Entwicklerin oder einen Entwickler übergeben?"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**Entwickler, die eine FigCraft-Datei öffnen, können CSS direkt aus dem Design kopieren.** Für die Bestellschaltfläche der Kaffee-App zeigt das Bedienfeld die genaue Größe, den Eckenradius und die Hintergrundfarbe."
+      "h": "b634a02b1643",
+      "t": "**Wählen Sie eine Ebene in FigCraft aus, um ihre Größe zu sehen und ihr CSS zu kopieren.**"
     },
     "rev:figcraft:story:developer-handoff.b[1].t[0]": {
       "h": "4a212e5d1ca3",
@@ -256,22 +220,6 @@
       "h": "3293d4be8042",
       "t": "Für die Prüfung von Ebenen und das Erstellen von Screenshots braucht FigCraft eine separate MCP-Einrichtung."
     },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "Die Schaltfläche „Add to order“ der Kaffee-App ist in FigCraft ausgewählt und 220 × 48 Pixel groß."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "Ausgewählte Schaltfläche"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "Das CSS von FigCraft zeigt dieselbe Größe von 220 × 48, einen Eckenradius von 24 Pixeln und die Hintergrundfarbe #B5652B."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "CSS für die Schaltfläche"
-    },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
       "t": "Können Sie einen Ablauf prototypisieren, bevor Sie ihn umsetzen?"
@@ -283,14 +231,6 @@
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
       "h": "ce4c15f2f85d",
       "t": "Für einen Prototyp, den Sie an jemand anderen senden, ist es die schwächere Wahl. Bleiben Sie bei Figma, wenn ein Kunde Overlays öffnen oder innerhalb eines Bildschirmbereichs scrollen muss. FigCraft 0.21.0 lässt ihn im Web-Export einen ganzen hohen Bildschirm scrollen."
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "Drei Bildschirme einer Kaffee-App in FigCraft, mit Pfeilen von der Schaltfläche „Bestellen“ zum Artikelbildschirm und von „Zur Bestellung hinzufügen“ zum Warenkorb"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -547,6 +487,14 @@
     "rev:figcraft:method[6][2]": {
       "h": "83cda36670ac",
       "t": ". Wir haben diese Funktionen nicht ausprobiert."
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "Sechs Reisekarten brechen in weniger Spalten um, während die Seite in FigCraft schmaler wird."
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "Sechs Reisekarten brechen in weniger Spalten um, während die Seite in FigCraft schmaler wird."
     }
   }
 }

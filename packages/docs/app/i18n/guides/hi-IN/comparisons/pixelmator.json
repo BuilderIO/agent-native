@@ -252,18 +252,6 @@
       "h": "53397f438d10",
       "t": "**उपयोगकर्ता PhotoCraft में क्रैश की सूचना देते हैं, जो अभी शुरुआती अल्फा में है।** Mac पर कटआउट के लिए सफ़ाई की ज़रूरत पड़ी, और AI बड़ा करने का कोई टूल नहीं है।"
     },
-    "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft में Heceta Head लाइटहाउस फ़ोटो। Color & Tone Brightness स्लाइडर को 0% से +69% तक खींचा जाता है, फिर वापस 0% पर लाया जाता है।"
-    },
-    "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft में Heceta Head लाइटहाउस फ़ोटो। Color & Tone Brightness स्लाइडर को 0% से +69% तक खींचा जाता है, फिर वापस 0% पर लाया जाता है।"
-    },
-    "alt:pixelmator:app:photocraft.slides[1].alt": {
-      "h": "69afae2c877d",
-      "t": "PhotoCraft में उल्लू के चारों ओर बॉक्स बनाने के बाद की तस्वीर। सिर के पीछे और कानों के बीच बैकग्राउंड बचा हुआ है"
-    },
     "alt:pixelmator:app:photocraft.rev.intro": {
       "h": "f50ad89adb4b",
       "t": "**अगर आप Photoshop इस्तेमाल करते हैं, तो PhotoCraft के पैनल जाने-पहचाने लगेंगे।** पोस्टर एडिट और कटआउट Mac ऐप में जाँचे गए, जबकि Get से वेब संस्करण इंस्टॉल होता है।"
@@ -779,6 +767,10 @@
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
       "h": "272e81a301ff",
       "t": "समय में वह काम शामिल है जो ऐप ने सहेजने वाली विंडो खुली रहने के दौरान किया।"
+    },
+    "alt:pixelmator:app:photocraft.slides[0].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraft में उल्लू के चारों ओर बॉक्स बनाने के बाद की तस्वीर। सिर के पीछे और कानों के बीच बैकग्राउंड बचा हुआ है"
     }
   }
 }

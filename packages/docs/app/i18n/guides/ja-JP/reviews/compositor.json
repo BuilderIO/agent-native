@@ -88,18 +88,6 @@
       "h": "1c11885b5099",
       "t": "ツールバーとレイヤーパネルを表示したCompositorで、アルプスの湖の写真を開いた画面"
     },
-    "rev:compositor:slides[0].alt": {
-      "h": "19bc19607a9e",
-      "t": "5つのレイヤーに分かれたリヴィエラの旅行ポスターをCompositorに読み込んだ画面"
-    },
-    "rev:compositor:slides[0].caption": {
-      "h": "28c782d58d63",
-      "t": "5つのレイヤーはすべて分かれたままです。"
-    },
-    "rev:compositor:slides[1].alt": {
-      "h": "ec5903d2b3a0",
-      "t": "Compositorで太陽をリヴィエラの海岸線の背後、左側に移動した画面"
-    },
     "rev:compositor:perf": {
       "h": "83e45d2b5490",
       "t": "同じ Mac で、**Compositor は大きな Photoshop ファイルを開き、フルサイズの PNG を PhotoCraft よりはるかに早く書き出しました。** レイヤー付き PSD の保存も少し速かったです。"
@@ -695,6 +683,10 @@
     "rev:compositor:story:daily-editing.clip.alt": {
       "h": "131851b927e3",
       "t": "Mac 用 Compositor 1.9.5 で海と砂のグラデーション、太陽円盤、WORKSHOP 見出しテキストレイヤーからなる合成レイヤーポスターを表示し、見出しをダブルクリックして ATELIER と入力するとレイヤー名が WORKSHOP のままキャンバスの単語が編集され、元に戻すと WORKSHOP に復元されます"
+    },
+    "rev:compositor:slides[0].alt": {
+      "h": "f525db79a677",
+      "t": "RivieraのポスターがCompositorで5つの個別レイヤーとして開く。"
     }
   }
 }

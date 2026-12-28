@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "빨간색 조정 레이어를 숨긴 PhotoCraft의 Bug Nebula"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft의 Heceta Head 등대 사진입니다. 색상 및 톤(Color & Tone)의 밝기(Brightness) 슬라이더가 0%에서 +69%까지 드래그된 뒤 0%로 돌아갑니다."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft의 Heceta Head 등대 사진입니다. 색상 및 톤(Color & Tone)의 밝기(Brightness) 슬라이더가 0%에서 +69%까지 드래그된 뒤 0%로 돌아갑니다."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "레이어 패널을 표시한 채 PhotoCraft에서 연 우주 포스터"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**Text, Levels and Curves는 Mac에서 테스트한 작은 샘플에서는 제대로 보였습니다.** Masks, patterns, Hue/Saturation와 블렌드 모드를 결합한 clipping에서는 차이가 나타났습니다.\n\n**대용량 PSD는 웹 앱의 메모리 한도를 초과할 수 있습니다.** PhotoCraft는 604 MB 파일을 열었지만 708 MB 파일은 거부했습니다. 픽셀만으로 2.84 GB의 메모리가 필요하다고 추정해 2.15 GB 한도를 넘었습니다."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "PhotoCraft의 Layers 패널에 열려 있는 산 사진."
     }
   }
 }

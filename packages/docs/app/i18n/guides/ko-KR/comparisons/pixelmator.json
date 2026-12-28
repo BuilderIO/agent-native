@@ -252,18 +252,6 @@
       "h": "53397f438d10",
       "t": "**초기 알파 단계인 PhotoCraft에서 충돌이 발생한다는 보고가 있습니다.** Mac에서는 오려내기에 정리가 필요했고, AI 확대 도구는 없습니다."
     },
-    "alt:pixelmator:app:photocraft.slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft의 Heceta Head 등대 사진입니다. 색상 및 톤(Color & Tone)의 밝기(Brightness) 슬라이더가 0%에서 +69%까지 드래그된 뒤 0%로 돌아갑니다."
-    },
-    "alt:pixelmator:app:photocraft.slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft의 Heceta Head 등대 사진입니다. 색상 및 톤(Color & Tone)의 밝기(Brightness) 슬라이더가 0%에서 +69%까지 드래그된 뒤 0%로 돌아갑니다."
-    },
-    "alt:pixelmator:app:photocraft.slides[1].alt": {
-      "h": "69afae2c877d",
-      "t": "PhotoCraftでフクロウの周りに枠を描いた後の画像。頭の後ろと耳の間に背景が残っています"
-    },
     "alt:pixelmator:app:photocraft.rev.intro": {
       "h": "f50ad89adb4b",
       "t": "**Photoshop을 사용한다면 PhotoCraft의 패널이 익숙하게 느껴질 것입니다.** Mac 앱에서 포스터 편집과 누끼 따기를 확인했고, Get을 선택하면 웹 버전이 설치됩니다."
@@ -779,6 +767,10 @@
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
       "h": "272e81a301ff",
       "t": "측정 시간에는 저장 창이 열려 있는 동안 앱이 수행한 작업이 포함됩니다."
+    },
+    "alt:pixelmator:app:photocraft.slides[0].alt": {
+      "h": "69afae2c877d",
+      "t": "PhotoCraftでフクロウの周りに枠を描いた後の画像。頭の後ろと耳の間に背景が残っています"
     }
   }
 }

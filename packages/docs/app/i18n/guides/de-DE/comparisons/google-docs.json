@@ -1041,8 +1041,8 @@
       "t": "Bearbeiten und Speichern einer Word-Datei mit 116,000 Wörtern"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "9cf69fc83d02",
-      "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort 3,599 Mal, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Das Einfügen haben wir ausgelassen, weil der Text in der von den Entwicklern veröffentlichten Web-Edition von WordCraft nicht erschien. In der Version, die Get installiert, wurden einfacher und formatierter Text mit Command-V wie vorgesehen eingefügt."
+      "h": "208f3442d3c6",
+      "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort in einem langen Dokument, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Das Einfügen haben wir ausgelassen, weil der Text in der von den Entwicklern veröffentlichten Web-Edition von WordCraft nicht erschien. In der Version, die Get installiert, wurden einfacher und formatierter Text mit Command-V wie vorgesehen eingefügt."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "Ein Newsletter mit einem breiten Nebelfoto in WordCraft"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**WordCraft und LibreOffice Writer ersetzten auf dem Mac ein Wort in einem langen Dokument, machten es rückgängig und speicherten eine Word-Datei schneller als Google Docs.** LibreOffice Writer war beim Ersetzen und Speichern am schnellsten, WordCraft beim Rückgängigmachen. Das Einfügen haben wir ausgelassen, weil der Text in der von den Entwicklern veröffentlichten Web-Edition von WordCraft nicht erschien. In der Version, die Get installiert, wurden einfacher und formatierter Text mit Command-V wie vorgesehen eingefügt."
     }
   }
 }

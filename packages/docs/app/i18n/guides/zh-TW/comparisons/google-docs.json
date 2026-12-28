@@ -1041,8 +1041,8 @@
       "t": "編輯並儲存一個 116,000 字詞的 Word 檔案"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "9cf69fc83d02",
-      "t": "**在 Mac 上，把一個詞取代 3,599 次、復原、儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上純文字與含格式文字都能正常運作。"
+      "h": "208f3442d3c6",
+      "t": "**在 Mac 上，在一份長文件中取代一個詞、復原並儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上純文字與含格式文字都能正常運作。"
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "WordCraft 中一份帶寬幅星雲照片的電子報"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**在 Mac 上，在一份長文件中取代一個詞、復原並儲存 Word 檔案，WordCraft 和 LibreOffice Writer 都比 Google Docs 快。**取代和儲存以 LibreOffice Writer 最快，復原以 WordCraft 最快。我們排除了貼上測試，因為在開發者發布的 WordCraft 網頁版中，文字沒有顯示。在透過 Get 安裝的版本中，用 Command-V 貼上純文字與含格式文字都能正常運作。"
     }
   }
 }

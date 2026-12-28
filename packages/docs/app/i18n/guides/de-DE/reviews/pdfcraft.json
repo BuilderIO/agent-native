@@ -96,10 +96,6 @@
       "h": "9d671fbf382f",
       "t": "Reiseführerseiten in PdfCraft, mit Werkzeugen links und einer ausgewählten Seite zwischen den Miniaturansichten in der Mitte"
     },
-    "rev:pdfcraft:slides[0].alt": {
-      "h": "9998b5e8c7fc",
-      "t": "NASAs Earth at Night geöffnet in PdfCraft, mit einer Werkzeugliste links, Doppelseiten in der Mitte und Lesezeichen rechts"
-    },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
       "t": "**PdfCraft speicherte separate Auszüge und kombinierte Dateien schneller als Acrobat.** Den Unterschied spüren Sie beim Zusammenstellen mehrerer Pakete."
@@ -552,10 +548,6 @@
       "h": "a7d10919ffe7",
       "t": "PdfCraft kann keinen Zeitstempelserver abfragen, um zu bestätigen, wann du unterschrieben hast."
     },
-    "rev:pdfcraft:slides[0].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
     "rev:pdfcraft:method[6][0]": {
       "h": "1d3c5e437ff2",
       "t": "Wir probierten PdfCraft 0.23.2 für Mac und Acrobat Pro 26.003.22210 für Mac aus. Wir nutzten das Befehlszeilenwerkzeug von PdfCraft auf einem Mac für Textbearbeitungen, Formulare, Signaturen, Kommentare und das Lesen von Scans, als separate Prüfungen, die nicht Teil der Dateizählung sind. Wir testeten die Schwärzung in beiden Mac-Apps und mit dem Befehlszeilenwerkzeug von PdfCraft. Weitere Funktionen stammen aus der Dokumentation der Hersteller. Probleme auf der öffentlichen Issue-Liste von PdfCraft beeinflussen keine Bewertung.\n\nIn der über Agent-Native Desktop 0.2.2458 installierten Version von PdfCraft markierten wir ein Wort und wählten im Menü … den Befehl „Apply“. Beim Speichern vor dem Klick auf „Apply“ blieb das Wort ohne Warnung im PDF. Nach dem Klick ergab die Suche in der gespeicherten Kopie keine Treffer."
@@ -584,37 +576,45 @@
       "h": "b0fa578969d2",
       "t": "**Das Kommandozeilenwerkzeug überschreibt standardmäßig dein Original.** Übergib einen neuen Dateinamen, wenn du die Quell-PDF unberührt lassen willst."
     },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
+    "rev:pdfcraft:slides[0].alt": {
+      "h": "e8b1cfe82566",
+      "t": "NASAs Earth at Night in PdfCraft, mit Lesezeichen neben der Doppelseite."
     },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "4636059a8485",
-      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
-    },
-    "rev:pdfcraft:slides[2].caption": {
-      "h": "0f07397b7d54",
-      "t": "Die Seite ist erfunden."
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "4636059a8485",
-      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
-    },
-    "rev:pdfcraft:slides[2].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "Die Seite ist erfunden."
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "05f1fb7959f0",
-      "t": "Seitenminiaturen in PdfCraft für Mac mit einer ausgewählten Seite über den Ätna."
-    },
-    "rev:pdfcraft:slides[3].credit.text": {
+    "rev:pdfcraft:slides[0].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "dd03f82d80a5",
+      "t": "Auswählen einer Seite über den Ätna im Seiten-Organizer von PdfCraft."
+    },
+    "rev:pdfcraft:slides[1].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "PdfCrafts Ansicht Seiten organisieren mit einem erfundenen zweiseitigen PDF. Ein Klick auf das Vorschaubild von Seite 2 wählt sie aus und ändert Ausgewählte Seiten von 1 auf 2, dann wählt ein Klick auf Seite 1 wieder diese Seite aus."
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "PdfCrafts Ansicht Textkorrektur mit einer erfundenen Seite, die nur ein Bild ist. Das Ausführen von OCR liest die Zeile Harbor ferry at nine und zeichnet einen Rahmen um jedes der vier Wörter."
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "Die Seite ist erfunden."
     },
     "rev:pdfcraft:slides[4].alt": {
       "h": "a813b78ade76",

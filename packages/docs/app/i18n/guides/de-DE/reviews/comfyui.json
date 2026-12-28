@@ -529,8 +529,8 @@
       "t": "Der obige Workflow verwendet SD 1.5 Inpainting auf Ihrem eigenen Computer. Für mehr Kontrolle über die Form einer Ersetzung kann ein Kontrollmodell einer Umrisslinie oder Pose folgen. Diesen zusätzlichen Schritt haben wir nicht ausprobiert."
     },
     "rev:comfyui:story:recipe-in-picture.clip.alt": {
-      "h": "6e692895487e",
-      "t": "Die leere ComfyUI-Zeichenfläche, bei der das Ablegen einer gespeicherten Workflow-PNG vier verbundene Knoten (Load Image, Upscale Image, Sharpen Image und Preview Image) mit ihren Einstellungen und einer leeren Vorschau wiederherstellt, und das Leeren des Workflows dann zur leeren Zeichenfläche zurückkehrt"
+      "h": "c53bbd0591a6",
+      "t": "Vier verbundene Nodes erscheinen auf der ComfyUI-Canvas, dann leert sich die Canvas."
     },
     "rev:comfyui:story:boxes.clip.alt": {
       "h": "5f9785cc6a28",

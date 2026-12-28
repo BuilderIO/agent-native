@@ -85,8 +85,8 @@
       "t": "**Les lignes de tableau collées et les images exportées peuvent se casser.** Du texte séparé par des tabulations collé dans un tableau réduisait les lignes à une seule cellule, et une page web exportée pointait vers une image sur notre propre ordinateur."
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText avec un thème sombre, trois fichiers ouverts dans des onglets et la page Passage report à côté de sa table des matières"
+      "h": "5b8c70b63fd4",
+      "t": "MarkText utilisant le thème Nord avec trois fichiers ouverts dans des onglets et la page du rapport Passage à côté de sa table des matières"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",

@@ -84,22 +84,6 @@
       "h": "ec6d063601b2",
       "t": "**Los complementos de Figma no funcionarán.** FigCraft solo tiene un pequeño sistema propio de complementos."
     },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "Una página de viajes en FigCraft con una tarjeta de título y seis tarjetas de viaje. La página se estrecha, las tarjetas se reorganizan en menos columnas y, después, la página vuelve a ensancharse."
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "Una página de viajes en FigCraft con una tarjeta de título y seis tarjetas de viaje. La página se estrecha, las tarjetas se reorganizan en menos columnas y, después, la página vuelve a ensancharse."
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "2ee0c68984a5",
-      "t": "Pantalla de una app de café en la vista para desarrolladores de FigCraft, con el tamaño, la posición, el radio de las esquinas, el color y el CSS del botón seleccionado en el panel derecho"
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "La pantalla del producto, Pot of House Filter, abierta en el reproductor de prototipos de FigCraft"
-    },
     "rev:figcraft:perf": {
       "h": "7283a8976deb",
       "t": "**FigCraft se mantuvo rápido en las tres tareas.** OpenPencil fue lento al duplicar muchas formas, y Agent-Native Design (que es nuestro) se quedó más tiempo congelado al pegar un dibujo grande.\n\nExportar una imagen se sintió rápido en los tres, aunque Design fue más lento."
@@ -204,45 +188,25 @@
       "h": "dbb8e79acb58",
       "t": "**FigCraft puede reorganizar una cuadrícula al cambiar el tamaño de la página.** Con el ajuste de texto activado, los dos primeros viajes pasan debajo del título cuando el diseño cambia de cuatro columnas a dos."
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "Una página de viajes en FigCraft con una tarjeta de título y seis tarjetas de viajes. La página se estrecha y las tarjetas se reorganizan en menos columnas; después, la página vuelve a ensancharse."
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "¿Puede actualizar un botón en todos los sitios donde aparece?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "65c1681bbb73",
-      "t": "**Una sola edición del botón actualizó las cuatro tarjetas de producto.** No hubo que volver a colorear cada copia por separado."
+      "h": "c8e9544df599",
+      "t": "**Cambia el color del botón principal y las copias vinculadas se actualizan juntas.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
       "t": "FigCraft mantiene esas copias sincronizadas solo dentro de un archivo. Las bibliotecas de equipo de Figma te permiten publicar el cambio en otros archivos."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "Cuatro productos en FigCraft, cada uno con un botón blanco «Add to bag», y el botón principal seleccionado debajo"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "Los mismos cuatro productos después de que el botón principal se vuelve naranja; los cuatro botones «Add to bag» también son naranjas"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "¿Qué puedes entregar a un desarrollador?"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**Quien abra el archivo de FigCraft para desarrollarlo puede copiar el CSS directamente del diseño.** Para el botón de pedido de la app de café, el panel muestra el tamaño exacto, el radio de las esquinas y el color de fondo."
+      "h": "b634a02b1643",
+      "t": "**Selecciona una capa en FigCraft para ver su tamaño y copiar su CSS.**"
     },
     "rev:figcraft:story:developer-handoff.b[1].t[0]": {
       "h": "4a212e5d1ca3",
@@ -256,22 +220,6 @@
       "h": "3293d4be8042",
       "t": "FigCraft necesita una configuración de MCP aparte para inspeccionar capas y hacer capturas de pantalla."
     },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "Botón Add to order de la app de café seleccionado en FigCraft, con un tamaño de 220 × 48 píxeles."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "Botón seleccionado"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "El CSS de FigCraft muestra el mismo tamaño de 220 × 48, un radio de las esquinas de 24 píxeles y el color de fondo #B5652B."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "CSS del botón"
-    },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
       "t": "¿Puedes crear un prototipo de un flujo antes de desarrollarlo?"
@@ -283,14 +231,6 @@
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
       "h": "ce4c15f2f85d",
       "t": "Es una opción más floja para un prototipo que envías a otra persona. Quédate con Figma si un cliente necesita abrir superposiciones o desplazarse dentro de una parte de la pantalla. FigCraft 0.21.0 les permite desplazar una pantalla alta completa en la exportación web."
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "Tres pantallas de una app de café en FigCraft, con flechas desde el botón «Order» hasta la pantalla del artículo y desde «Add to order» hasta el carrito"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -547,6 +487,14 @@
     "rev:figcraft:method[6][2]": {
       "h": "83cda36670ac",
       "t": ". No los hemos probado."
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "Seis tarjetas de viaje se reorganizan en menos columnas a medida que la página se estrecha en FigCraft."
     }
   }
 }

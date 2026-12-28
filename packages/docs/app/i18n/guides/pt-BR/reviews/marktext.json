@@ -85,8 +85,8 @@
       "t": "**Linhas de tabela coladas e imagens exportadas podem quebrar.** Texto separado por tabulação colado em uma tabela colapsou linhas em uma única célula, e uma página web exportada apontou para uma imagem no nosso próprio computador."
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText em um tema escuro, com três arquivos abertos em abas e a página Passage report ao lado de seu sumário"
+      "h": "5b8c70b63fd4",
+      "t": "MarkText usando o tema Nord com três arquivos abertos em abas e a página do relatório Passage ao lado do sumário"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",

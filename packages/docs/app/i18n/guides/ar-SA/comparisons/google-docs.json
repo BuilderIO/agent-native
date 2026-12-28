@@ -1041,8 +1041,8 @@
       "t": "تحرير ملف Word من 116,000 كلمة وحفظه"
     },
     "cmp:google-docs:trial.summary": {
-      "h": "9cf69fc83d02",
-      "t": "**استبدل WordCraft وLibreOffice Writer كلمة 3,599 مرة وتراجعا عن ذلك وحفظا ملف Word أسرع من Google Docs على Mac.** وكان LibreOffice Writer الأسرع في الاستبدال والحفظ، وWordCraft في التراجع. استبعدنا اللصق لأن النص لم يظهر في إصدار الويب من WordCraft الذي ينشره مطوّروه. وفي الإصدار الذي يثبته Get، لُصق النص العادي والمنسّق باستخدام Command-V كما ينبغي."
+      "h": "208f3442d3c6",
+      "t": "**استبدل WordCraft وLibreOffice Writer كلمة في جميع أنحاء مستند طويل وتراجعا عن ذلك وحفظا ملف Word أسرع من Google Docs على Mac.** وكان LibreOffice Writer الأسرع في الاستبدال والحفظ، وWordCraft في التراجع. استبعدنا اللصق لأن النص لم يظهر في إصدار الويب من WordCraft الذي ينشره مطوّروه. وفي الإصدار الذي يثبته Get، لُصق النص العادي والمنسّق باستخدام Command-V كما ينبغي."
     },
     "cmp:google-docs:trial.method": {
       "h": "4afb1eaa7405",
@@ -1083,6 +1083,10 @@
     "alt:google-docs:app:wordcraft.slides[5].alt": {
       "h": "564dd1dd5b34",
       "t": "نشرة إخبارية بصورة سديم واسعة في WordCraft"
+    },
+    "orig:google-docs:perf.summary": {
+      "h": "208f3442d3c6",
+      "t": "**استبدل WordCraft وLibreOffice Writer كلمة في جميع أنحاء مستند طويل وتراجعا عن ذلك وحفظا ملف Word أسرع من Google Docs على Mac.** وكان LibreOffice Writer الأسرع في الاستبدال والحفظ، وWordCraft في التراجع. استبعدنا اللصق لأن النص لم يظهر في إصدار الويب من WordCraft الذي ينشره مطوّروه. وفي الإصدار الذي يثبته Get، لُصق النص العادي والمنسّق باستخدام Command-V كما ينبغي."
     }
   }
 }

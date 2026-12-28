@@ -85,8 +85,8 @@
       "t": "**Eingefügte Tabellenzeilen und exportierte Bilder können brechen.** In eine Tabelle eingefügter tabulatorgetrennter Text ließ Zeilen zu einer einzigen Zelle zusammenfallen, und eine exportierte Webseite verlinkte auf ein Bild auf unserem eigenen Computer."
     },
     "rev:marktext:win.alt": {
-      "h": "47c83d55badd",
-      "t": "MarkText in einem dunklen Theme mit drei in Tabs geöffneten Dateien und der Seite Passage report neben ihrem Inhaltsverzeichnis"
+      "h": "5b8c70b63fd4",
+      "t": "MarkText mit dem Nord-Theme mit drei in Tabs geöffneten Dateien und der Passage-Berichtsseite neben ihrem Inhaltsverzeichnis"
     },
     "rev:marktext:slides[0].alt": {
       "h": "3fc4f2029929",

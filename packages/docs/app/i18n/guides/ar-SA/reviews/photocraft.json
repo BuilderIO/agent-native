@@ -52,14 +52,6 @@
       "h": "df83bf45bd30",
       "t": "سديم الحشرة في PhotoCraft مع إخفاء تعديل اللون الأحمر"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "صورة منارة Heceta Head في PhotoCraft. يُسحب منزلق السطوع Brightness في Color & Tone من 0% إلى +69%، ثم يعود إلى 0%."
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "صورة منارة Heceta Head في PhotoCraft. يُسحب منزلق السطوع Brightness في Color & Tone من 0% إلى +69%، ثم يعود إلى 0%."
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "ملصق فضائي متعدد الطبقات مفتوح في PhotoCraft مع ظهور لوحة Layers"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**بدت أدوات Text و Levels و Curves مناسبة في عينات Mac الصغيرة لدينا.** أظهرت الأقنعة والأنماط Hue/Saturation والقص مع أوضاع المزج اختلافات.\n\n**قد يتجاوز ملف PSD الكبير حد الذاكرة في تطبيق الويب.** فتح PhotoCraft ملفنا بحجم 604 MB لكنه رفض ملفاً بحجم 708 MB. قدّر أن وحدات البكسل وحدها تحتاج إلى 2.84 GB من الذاكرة، وهو ما يتجاوز حده البالغ 2.15 GB."
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "صورة جبل مفتوحة في لوحة Layers في PhotoCraft."
     }
   }
 }

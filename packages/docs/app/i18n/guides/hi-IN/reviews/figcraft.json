@@ -84,22 +84,6 @@
       "h": "ec6d063601b2",
       "t": "**Figma के प्लगइन नहीं चलेंगे।** FigCraft के पास केवल अपनी छोटी प्लगइन प्रणाली है।"
     },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft में एक ट्रैवल पेज, जिसमें टाइटल कार्ड और छह ट्रिप कार्ड हैं। पेज संकरा होता है, कार्ड कम कॉलम में लिपट जाते हैं, फिर पेज दोबारा चौड़ा होता है।"
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft में एक ट्रैवल पेज, जिसमें टाइटल कार्ड और छह ट्रिप कार्ड हैं। पेज संकरा होता है, कार्ड कम कॉलम में लिपट जाते हैं, फिर पेज दोबारा चौड़ा होता है।"
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "2ee0c68984a5",
-      "t": "FigCraft के डेवलपर व्यू में कॉफ़ी ऐप की स्क्रीन। दाईं ओर के पैनल में चुने गए बटन का आकार, स्थिति, कोने की त्रिज्या, रंग और CSS दिखते हैं"
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "FigCraft के प्रोटोटाइप प्लेयर में खुली हुई आइटम स्क्रीन, Pot of House Filter"
-    },
     "rev:figcraft:perf": {
       "h": "7283a8976deb",
       "t": "**FigCraft तीनों कामों में तेज़ बना रहा।** कई आकृतियाँ डुप्लिकेट करने में OpenPencil धीमा था, और बड़ा ड्रॉइंग पेस्ट करते समय सबसे ज़्यादा देर रुका Agent-Native Design (जिसे हम बनाते हैं)।\n\nतस्वीर निर्यात करना तीनों में तेज़ लगा, हालाँकि Design थोड़ा धीमा था।"
@@ -204,45 +188,25 @@
       "h": "dbb8e79acb58",
       "t": "**पेज का आकार बदलने पर FigCraft ग्रिड को फिर से व्यवस्थित कर सकता है।** रैपिंग चालू होने पर, लेआउट चार कॉलम से दो कॉलम में जाते ही पहले दो ट्रिप शीर्षक के नीचे आ जाते हैं।"
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft में एक ट्रैवल पेज, जिसमें शीर्षक कार्ड और छह ट्रिप कार्ड हैं। पेज की चौड़ाई घटती है, कार्ड कम कॉलम में लिपट जाते हैं, फिर पेज की चौड़ाई दोबारा बढ़ जाती है।"
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "क्या आप किसी बटन को हर उस जगह अपडेट कर सकते हैं जहाँ वह दिखता है?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "65c1681bbb73",
-      "t": "**एक बटन संपादन ने चारों उत्पाद कार्ड अपडेट कर दिए।** हर प्रति को अलग से फिर रंगने की ज़रूरत नहीं पड़ी।"
+      "h": "c8e9544df599",
+      "t": "**मुख्य बटन का रंग बदलें और लिंक की गई प्रतियां एक साथ अपडेट होती हैं।**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
       "t": "FigCraft उन प्रतियों को केवल एक फ़ाइल के भीतर सिंक में रखता है। Figma की टीम लाइब्रेरी आपको बदलाव को अन्य फ़ाइलों में प्रकाशित करने देती हैं।"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "FigCraft में चार प्रोडक्ट, हर एक पर सफ़ेद Add to bag बटन, और उनके नीचे चुना हुआ मुख्य बटन"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "वही चार प्रोडक्ट, मुख्य बटन के नारंगी होने के बाद। अब चारों Add to bag बटन भी नारंगी हैं"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "डेवलपर को काम सौंपते समय आप क्या दे सकते हैं?"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**FigCraft फ़ाइल खोलने वाला डेवलपर डिज़ाइन से सीधे CSS कॉपी कर सकता है।** कॉफ़ी ऐप के ऑर्डर बटन के लिए पैनल में सटीक आकार, कोने का रेडियस और बैकग्राउंड रंग दिखता है।"
+      "h": "b634a02b1643",
+      "t": "**FigCraft में उसका आकार देखने और उसका CSS कॉपी करने के लिए एक लेयर चुनें।**"
     },
     "rev:figcraft:story:developer-handoff.b[1].t[0]": {
       "h": "4a212e5d1ca3",
@@ -256,22 +220,6 @@
       "h": "3293d4be8042",
       "t": "लेयर देखने और स्क्रीनशॉट लेने के लिए FigCraft में अलग MCP सेटअप की ज़रूरत होती है।"
     },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "FigCraft में कॉफ़ी ऐप का Add to order बटन चुना हुआ है, जिसका आकार 220 × 48 पिक्सेल है।"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "चुना हुआ बटन"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "FigCraft का CSS वही 220 × 48 आकार, 24-पिक्सेल कोने का रेडियस और #B5652B बैकग्राउंड रंग दिखाता है।"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "बटन के लिए CSS"
-    },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
       "t": "क्या बनाने से पहले किसी फ़्लो का प्रोटोटाइप बना सकते हैं?"
@@ -283,14 +231,6 @@
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
       "h": "ce4c15f2f85d",
       "t": "किसी और को भेजने वाले प्रोटोटाइप के लिए यह कमज़ोर विकल्प है। यदि किसी क्लाइंट को ओवरले खोलना या स्क्रीन के किसी हिस्से के भीतर स्क्रॉल करना हो तो Figma के साथ बने रहें। FigCraft 0.21.0 वेब एक्सपोर्ट में उन्हें पूरी लंबी स्क्रीन स्क्रॉल करने देता है।"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "FigCraft में कॉफ़ी ऐप की तीन स्क्रीन, जिनमें Order बटन से आइटम स्क्रीन तक और Add to order से कार्ट तक तीर बने हैं"
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -547,6 +487,14 @@
     "rev:figcraft:method[6][2]": {
       "h": "83cda36670ac",
       "t": "से है। हमने इन्हें आज़माया नहीं है।"
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "FigCraft में पेज संकरा होने पर छह ट्रैवल कार्ड कम कॉलम में सिमट जाते हैं."
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "FigCraft में पेज संकरा होने पर छह ट्रैवल कार्ड कम कॉलम में सिमट जाते हैं."
     }
   }
 }

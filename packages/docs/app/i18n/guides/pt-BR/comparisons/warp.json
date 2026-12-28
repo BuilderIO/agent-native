@@ -132,22 +132,6 @@
       "h": "b8b74190ed00",
       "t": "O Ghostty é um terminal gratuito e de código aberto que **abre direto no shell, sem conta nem elementos de IA**."
     },
-    "alt:warp:app:ghostty.slides[0].alt": {
-      "h": "3bcf96409152",
-      "t": "Ghostty com uma caixa de pesquisa para reftable, uma de quatro correspondências destacada em laranja e o resto em amarelo"
-    },
-    "alt:warp:app:ghostty.slides[1].alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty com uma lista de arquivos do projeto e três verificações aprovadas. A janela se divide em duas, o git status é executado na direita, o divisor alarga e volta, e então o painel direito fecha."
-    },
-    "alt:warp:app:ghostty.slides[2].alt": {
-      "h": "655e7d347a56",
-      "t": "Paleta de comandos do Ghostty aberta sobre um registro do Git, com split digitado e quatro ações correspondentes"
-    },
-    "alt:warp:app:ghostty.slides[3].alt": {
-      "h": "eda3fc157508",
-      "t": "Uma janela do Ghostty com um registro do Git à esquerda, uma lista de arquivos alterados no canto superior direito e o git status abaixo dela"
-    },
     "alt:warp:app:ghostty.rev.intro": {
       "h": "5c0c3578998d",
       "t": "**O Ghostty é a melhor opção se você quer que o terminal não atrapalhe**, desde que não se importe em editar um arquivo de texto para ajustar as configurações."
@@ -724,9 +708,13 @@
       "h": "3de26845a16d",
       "t": "Lobsters, 2026"
     },
-    "alt:warp:app:ghostty.slides[1].clip.alt": {
-      "h": "9d542298efef",
-      "t": "Ghostty com uma lista de arquivos do projeto e três verificações aprovadas. A janela se divide em duas, o git status é executado na direita, o divisor alarga e volta, e então o painel direito fecha."
+    "alt:warp:app:ghostty.slides[0].alt": {
+      "h": "15a80b0093c3",
+      "t": "Ghostty mostra o log do Git ao lado dos arquivos alterados e do git status."
+    },
+    "alt:warp:app:ghostty.slides[1].alt": {
+      "h": "2cca66c00fca",
+      "t": "Pesquisando por split na paleta de comandos do Ghostty."
     }
   }
 }

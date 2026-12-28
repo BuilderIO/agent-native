@@ -84,22 +84,6 @@
       "h": "ec6d063601b2",
       "t": "**Figma 플러그인은 실행되지 않습니다.** FigCraft에는 자체 소규모 플러그인 시스템만 있습니다."
     },
-    "rev:figcraft:slides[0].alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft로 만든 여행 페이지에 제목 카드와 여행 카드 6개가 있습니다. 페이지가 좁아지면 카드가 더 적은 열로 재배치되고, 페이지가 다시 넓어집니다."
-    },
-    "rev:figcraft:slides[0].clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "FigCraft로 만든 여행 페이지에 제목 카드와 여행 카드 6개가 있습니다. 페이지가 좁아지면 카드가 더 적은 열로 재배치되고, 페이지가 다시 넓어집니다."
-    },
-    "rev:figcraft:slides[1].alt": {
-      "h": "2ee0c68984a5",
-      "t": "FigCraft 개발자 보기의 커피 앱 화면. 선택한 버튼의 크기, 위치, 모서리 반경, 색상, CSS가 오른쪽 패널에 표시되어 있습니다."
-    },
-    "rev:figcraft:slides[2].alt": {
-      "h": "d2cd4e4e2472",
-      "t": "FigCraft 프로토타입 플레이어에서 열린 상품 화면 Pot of House Filter"
-    },
     "rev:figcraft:perf": {
       "h": "7283a8976deb",
       "t": "**FigCraft는 세 작업 모두에서 빠르게 동작했습니다.** 많은 도형을 복제하는 작업은 OpenPencil이 느렸고, 큰 도면을 붙여넣을 때 가장 오래 멈춘 것은 Agent-Native Design(당사 제품)이었습니다.\n\n그림 내보내기는 세 앱 모두 빠르게 느껴졌지만 Design이 더 느렸습니다."
@@ -204,45 +188,25 @@
       "h": "dbb8e79acb58",
       "t": "**페이지 크기를 조정하면 FigCraft가 그리드를 재배치할 수 있습니다.** 줄 바꿈을 켜면 4열에서 2열로 바뀔 때 처음 두 여행 카드가 제목 아래로 이동합니다."
     },
-    "rev:figcraft:story:trip-card-layout.clip.alt": {
-      "h": "02ce8ded400f",
-      "t": "제목 카드와 여행 카드 6개가 있는 FigCraft 여행 페이지입니다. 페이지가 좁아지면 카드가 줄 바꿈되어 열 수가 줄고, 다시 넓어집니다."
-    },
     "rev:figcraft:story:change-every-button.heading": {
       "h": "49eaa7fd47d4",
       "t": "버튼을 모든 위치에서 한꺼번에 업데이트할 수 있나요?"
     },
     "rev:figcraft:story:change-every-button.b[0].t[0]": {
-      "h": "65c1681bbb73",
-      "t": "**버튼 하나를 편집하니 제품 카드 네 개가 모두 업데이트됐습니다.** 각 복사본을 따로 다시 색칠할 필요가 없었습니다."
+      "h": "c8e9544df599",
+      "t": "**메인 버튼의 색상을 변경하면 연결된 사본이 함께 업데이트됩니다.**"
     },
     "rev:figcraft:story:change-every-button.b[1].t[0]": {
       "h": "7d92cff03ded",
       "t": "FigCraft는 그런 복사본들을 한 파일 안에서만 동기화 상태로 유지합니다. Figma의 팀 라이브러리를 사용하면 다른 파일에도 변경 사항을 게시할 수 있습니다."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].alt": {
-      "h": "e6c6596ce800",
-      "t": "FigCraft의 제품 4개. 각각 흰색 Add to bag 버튼이 있고, 아래쪽에는 기본 버튼이 선택되어 있습니다."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].alt": {
-      "h": "eb8d289f553c",
-      "t": "기본 버튼을 주황색으로 바꾼 뒤의 같은 제품 4개입니다. Add to bag 버튼도 모두 주황색으로 바뀌었습니다."
-    },
-    "rev:figcraft:story:change-every-button.b[2].img[1].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:story:developer-handoff.heading": {
       "h": "4b29f2a551a9",
       "t": "개발자에게 무엇을 전달할 수 있나요?"
     },
     "rev:figcraft:story:developer-handoff.b[0].t[0]": {
-      "h": "e353359991a2",
-      "t": "**FigCraft 파일을 여는 개발자는 디자인에서 CSS를 바로 복사할 수 있습니다.** 커피 앱의 주문 버튼을 선택하면 패널에서 정확한 크기, 모서리 반경, 배경색을 확인할 수 있습니다."
+      "h": "b634a02b1643",
+      "t": "**FigCraft에서 레이어를 선택하여 크기를 확인하고 CSS를 복사하세요.**"
     },
     "rev:figcraft:story:developer-handoff.b[1].t[0]": {
       "h": "4a212e5d1ca3",
@@ -256,22 +220,6 @@
       "h": "3293d4be8042",
       "t": "레이어를 확인하고 스크린샷을 찍으려면 FigCraft에 별도의 MCP 설정이 필요합니다."
     },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].alt": {
-      "h": "d633249deb5b",
-      "t": "FigCraft에서 커피 앱의 Add to order 버튼이 선택되어 있고, 크기는 220 × 48픽셀입니다."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[0].detail": {
-      "h": "c82c8f460fdd",
-      "t": "선택한 버튼"
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].alt": {
-      "h": "28168c36487c",
-      "t": "FigCraft의 CSS에는 같은 220 × 48 크기, 24픽셀 모서리 반경, 배경색 #B5652B가 표시됩니다."
-    },
-    "rev:figcraft:story:developer-handoff.b[4].img[1].detail": {
-      "h": "575910622bd9",
-      "t": "버튼 CSS"
-    },
     "rev:figcraft:story:clickable-prototype.heading": {
       "h": "356a369d6429",
       "t": "만들기 전에 화면 흐름을 시제품으로 확인할 수 있나요?"
@@ -283,14 +231,6 @@
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
       "h": "ce4c15f2f85d",
       "t": "다른 사람에게 보낼 프로토타입으로는 아쉬운 선택입니다. 클라이언트가 오버레이를 열거나 화면 일부를 스크롤해야 한다면 Figma를 유지하세요. FigCraft 0.21.0은 웹 내보내기에서 긴 화면 전체 스크롤은 지원합니다."
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
-      "h": "95a2a1fef4e8",
-      "t": "FigCraft의 커피 앱 화면 3개. Order 버튼에서 메뉴 화면으로, Add to order 버튼에서 장바구니로 화살표가 연결되어 있습니다."
-    },
-    "rev:figcraft:story:clickable-prototype.b[2].img[0].detail": {
-      "h": "053f8cfe2a5f",
-      "t": "FigCraft"
     },
     "rev:figcraft:qa[0][0]": {
       "h": "36fc78355bbf",
@@ -547,6 +487,14 @@
     "rev:figcraft:method[6][2]": {
       "h": "83cda36670ac",
       "t": "를 바탕으로 작성했습니다. 직접 사용해 보지는 않았습니다."
+    },
+    "rev:figcraft:slides[0].alt": {
+      "h": "0872cc2da6cf",
+      "t": "FigCraft에서 페이지 너비가 좁아짐에 따라 6개의 여행 카드가 더 적은 열로 자동 정렬되는 모습."
+    },
+    "rev:figcraft:slides[0].clip.alt": {
+      "h": "0872cc2da6cf",
+      "t": "FigCraft에서 페이지 너비가 좁아짐에 따라 6개의 여행 카드가 더 적은 열로 자동 정렬되는 모습."
     }
   }
 }

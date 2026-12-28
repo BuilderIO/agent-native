@@ -88,14 +88,6 @@
       "h": "df83bf45bd30",
       "t": "PhotoCraft में Bug Nebula, लाल एडजस्टमेंट छिपा हुआ"
     },
-    "rev:photocraft:slides[0].alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft में Heceta Head लाइटहाउस फ़ोटो। Color & Tone Brightness स्लाइडर को 0% से +69% तक खींचा जाता है, फिर वापस 0% पर लाया जाता है।"
-    },
-    "rev:photocraft:slides[0].clip.alt": {
-      "h": "c9601c587c8c",
-      "t": "PhotoCraft में Heceta Head लाइटहाउस फ़ोटो। Color & Tone Brightness स्लाइडर को 0% से +69% तक खींचा जाता है, फिर वापस 0% पर लाया जाता है।"
-    },
     "rev:photocraft:pw[0].alt": {
       "h": "cb4479621696",
       "t": "PhotoCraft में खुला लेयर वाला अंतरिक्ष पोस्टर, Layers पैनल दिख रहा है"
@@ -751,6 +743,10 @@
     "rev:photocraft:compat.sampleDetails": {
       "h": "b8acfac569b9",
       "t": "**हमारे छोटे Mac नमूनों में Text, Levels और Curves सही लग रहे थे।** Masks, patterns, Hue/Saturation और blend modes के साथ clipping में अंतर दिखा।\n\n**कोई बड़ी PSD फ़ाइल वेब ऐप की मेमोरी सीमा को पार कर सकती है।** PhotoCraft ने हमारी 604 MB की फ़ाइल खोल ली, लेकिन 708 MB की फ़ाइल को अस्वीकार कर दिया। उसने अनुमान लगाया कि अकेले पिक्सेल को 2.84 GB मेमोरी चाहिए, जो उसकी 2.15 GB सीमा से अधिक है।"
+    },
+    "rev:photocraft:slides[0].alt": {
+      "h": "b79972337e75",
+      "t": "PhotoCraft के Layers पैनल में खुली हुई पहाड़ की एक तस्वीर."
     }
   }
 }

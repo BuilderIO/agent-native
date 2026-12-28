@@ -557,8 +557,8 @@
       "t": "Clip de Thunderbird: nuestra grabación de una carpeta inventada llamada Orders, sin mensajes reales."
     },
     "orig:superhuman:perf.summary": {
-      "h": "d434eddb4993",
-      "t": "Superhuman fue más rápido para leer correo nuevo. Tanto la bandeja de entrada como un mensaje individual se abrieron en menos de un segundo. Con ambas aplicaciones ya abiertas, Agent-Native Mail encontró correo antiguo más rápido, terminando siete búsquedas por asunto en menos de un tercio del tiempo."
+      "h": "f21b9b208a40",
+      "t": "Superhuman abrió la bandeja de entrada y los mensajes individuales más rápido. Con ambas aplicaciones ya abiertas, Agent-Native Mail encontró mensajes antiguos más rápido."
     },
     "orig:superhuman:perf.scope": {
       "h": "67559622f850",
@@ -581,8 +581,8 @@
       "t": "Cinco rondas para la bandeja de entrada y tres para cada una de las demás tareas · Mac · 27 de diciembre de 2026"
     },
     "cmp:superhuman:trial.summary": {
-      "h": "d434eddb4993",
-      "t": "Superhuman fue más rápido para leer correo nuevo. Tanto la bandeja de entrada como un mensaje individual se abrieron en menos de un segundo. Con ambas aplicaciones ya abiertas, Agent-Native Mail encontró correo antiguo más rápido, terminando siete búsquedas por asunto en menos de un tercio del tiempo."
+      "h": "f21b9b208a40",
+      "t": "Superhuman abrió la bandeja de entrada y los mensajes individuales más rápido. Con ambas aplicaciones ya abiertas, Agent-Native Mail encontró mensajes antiguos más rápido."
     },
     "cmp:superhuman:trial.method": {
       "h": "f295aaed30b8",

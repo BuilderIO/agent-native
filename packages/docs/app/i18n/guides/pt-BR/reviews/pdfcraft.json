@@ -96,10 +96,6 @@
       "h": "9d671fbf382f",
       "t": "Páginas de um guia de viagem no PdfCraft, com ferramentas à esquerda e uma página selecionada entre miniaturas no centro"
     },
-    "rev:pdfcraft:slides[0].alt": {
-      "h": "9998b5e8c7fc",
-      "t": "Earth at Night da NASA aberto no PdfCraft, com uma lista de ferramentas à esquerda, páginas duplas no meio e marcadores à direita"
-    },
     "rev:pdfcraft:perf": {
       "h": "8680d21d4302",
       "t": "**O PdfCraft salvou trechos separados e arquivos combinados mais rápido que o Acrobat.** Você percebe a diferença ao montar vários pacotes."
@@ -552,10 +548,6 @@
       "h": "a7d10919ffe7",
       "t": "O PdfCraft não consegue consultar um servidor de carimbo de data/hora para verificar quando você assinou."
     },
-    "rev:pdfcraft:slides[0].credit.text": {
-      "h": "06552eff6885",
-      "t": "NASA"
-    },
     "rev:pdfcraft:method[6][0]": {
       "h": "1d3c5e437ff2",
       "t": "Experimentamos o PdfCraft 0.23.2 para Mac e o Acrobat Pro 26.003.22210 para Mac. Usamos a ferramenta de linha de comando do PdfCraft em um Mac para edições de texto, formulários, assinaturas, comentários e leitura de digitalizações, como verificações separadas que não fazem parte da contagem de arquivos. Testamos a redação nos dois apps para Mac e com a ferramenta de linha de comando do PdfCraft. Outros recursos vêm da documentação dos criadores. Problemas na lista pública de problemas do PdfCraft não afetam uma nota.\n\nNo PdfCraft instalado pelo Agent-Native Desktop 0.2.2458, marcamos uma palavra e escolhemos “Apply” no menu … Ao salvar antes de clicar em “Apply”, a palavra ficou no PDF sem nenhum aviso. Depois do clique, a busca na cópia salva não encontrou a palavra."
@@ -584,37 +576,45 @@
       "h": "b0fa578969d2",
       "t": "**A ferramenta de linha de comando sobrescreve seu original por padrão.** Informe um novo nome de arquivo se quiser deixar o PDF-fonte intacto."
     },
-    "rev:pdfcraft:slides[1].alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
+    "rev:pdfcraft:slides[0].alt": {
+      "h": "e8b1cfe82566",
+      "t": "Earth at Night da NASA no PdfCraft, com marcadores ao lado da visualização em página dupla."
     },
-    "rev:pdfcraft:slides[1].clip.alt": {
-      "h": "6454c9a4c2ff",
-      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
-    },
-    "rev:pdfcraft:slides[2].alt": {
-      "h": "4636059a8485",
-      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
-    },
-    "rev:pdfcraft:slides[2].caption": {
-      "h": "0f07397b7d54",
-      "t": "A página é fictícia."
-    },
-    "rev:pdfcraft:slides[2].clip.alt": {
-      "h": "4636059a8485",
-      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
-    },
-    "rev:pdfcraft:slides[2].clip.caption": {
-      "h": "0f07397b7d54",
-      "t": "A página é fictícia."
-    },
-    "rev:pdfcraft:slides[3].alt": {
-      "h": "05f1fb7959f0",
-      "t": "Miniaturas de páginas no PdfCraft para Mac, com uma página sobre o Monte Etna selecionada."
-    },
-    "rev:pdfcraft:slides[3].credit.text": {
+    "rev:pdfcraft:slides[0].credit.text": {
       "h": "06552eff6885",
       "t": "NASA"
+    },
+    "rev:pdfcraft:slides[1].alt": {
+      "h": "dd03f82d80a5",
+      "t": "Selecionando uma página sobre o Monte Etna no organizador de páginas do PdfCraft."
+    },
+    "rev:pdfcraft:slides[1].credit.text": {
+      "h": "06552eff6885",
+      "t": "NASA"
+    },
+    "rev:pdfcraft:slides[2].alt": {
+      "h": "6454c9a4c2ff",
+      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
+    },
+    "rev:pdfcraft:slides[2].clip.alt": {
+      "h": "6454c9a4c2ff",
+      "t": "Visualização Organize pages do PdfCraft com um PDF fictício de duas páginas. Clicar na miniatura da página 2 a seleciona e altera Pages selected de 1 para 2; depois, clicar na página 1 seleciona essa página novamente."
+    },
+    "rev:pdfcraft:slides[3].alt": {
+      "h": "4636059a8485",
+      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
+    },
+    "rev:pdfcraft:slides[3].caption": {
+      "h": "0f07397b7d54",
+      "t": "A página é fictícia."
+    },
+    "rev:pdfcraft:slides[3].clip.alt": {
+      "h": "4636059a8485",
+      "t": "Visualização de correção de texto do PdfCraft com uma página fictícia que é apenas uma imagem. Executar o OCR lê a linha Harbor ferry at nine e desenha uma caixa ao redor de cada uma das quatro palavras."
+    },
+    "rev:pdfcraft:slides[3].clip.caption": {
+      "h": "0f07397b7d54",
+      "t": "A página é fictícia."
     },
     "rev:pdfcraft:slides[4].alt": {
       "h": "a813b78ade76",
