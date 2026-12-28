@@ -1317,8 +1317,6 @@ const messages = {
     photocraftIntro:
       "使用圖層和遮色片編輯相片。透過 Agent-Native 為 PhotoCraft 加入可拖曳的分隔線，拖曳分隔線就能比對編輯後的相片和先前的版本。",
     modDetail: {
-      modRequest: "可以對代理程式說：「幫我在 {{app}} 加入 {{mod}} 模組。」",
-      customizeQuestion: "我可以自訂這個應用程式嗎？",
       about: "關於 {{app}}",
       more: "更多 {{app}} 模組",
       alternativeInfo:
@@ -4620,13 +4618,11 @@ const messages = {
     seeAllMods: "查看所有模組",
     whatAreMods: "什麼是模組？",
     modIntroTarget:
-      "在 Agent-Native 桌面應用程式中，你可以請 AI 為 {{name}} 進行修改。若要使用現有的模組，請開啟下方任一模組並在其頁面取得。兩者都需要將 AI 帳戶連接到應用程式。",
-    modIntroExisting:
-      "開啟下方任一模組，並在 Agent-Native 桌面應用程式中取得。你需要將 AI 帳戶連接到應用程式。",
-    modIntroPaused:
-      "模組會在已連接 AI 帳戶的 Agent-Native 桌面應用程式中執行。",
+      "告訴 Agent-Native 你想在 {{name}} 中**新增或變更什麼**，它就會為你建立模組。你也可以**安裝下方的社群模組**。",
+    modIntroExisting: "在 Agent-Native 中使用社群模組**新增功能**。",
+    modIntroPaused: "模組在 Agent-Native 中執行。",
     modIntroUnavailable:
-      "在已連接 AI 帳戶的 Agent-Native 桌面應用程式中，你可以請 AI 為 {{name}} 進行修改。下方的模組尚未開放安裝。",
+      "告訴 Agent-Native 你想為 {{name}} **新增哪些功能**。下方的模組尚無法安裝。",
   },
   guideSections: {
     downloadMeasurements: "下載 {{count}} 筆測量資料（CSV）",

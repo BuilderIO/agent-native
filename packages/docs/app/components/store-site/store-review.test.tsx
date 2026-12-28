@@ -25,6 +25,7 @@ import { questionsFor } from "./store-comparison-questions";
 import { prices } from "./store-comparison-sources";
 import { isPaused, isReleased, storeApps } from "./store-content";
 import { Prices } from "./store-guide-parts";
+import { stripHighlights } from "./store-highlights";
 import { modIntro } from "./store-mod-ideas";
 import { offersMods } from "./store-mods-data";
 import { listingGuides } from "./store-pages";
@@ -192,7 +193,9 @@ it.each(reviews)(
     const expectedModIntro = modIntro(review.id, review.name);
     const modText = mods && decodeHtml(mods.replace(/<[^>]+>/g, ""));
     expect(Boolean(expectedModIntro)).toBe(hasMods);
-    expect(modText?.includes(expectedModIntro) ?? false).toBe(hasMods);
+    expect(modText?.includes(stripHighlights(expectedModIntro)) ?? false).toBe(
+      hasMods,
+    );
     const md = pages.find((r) => r.path === review.path)?.markdown;
     const { verdict } = review;
     for (const output of [html, md])

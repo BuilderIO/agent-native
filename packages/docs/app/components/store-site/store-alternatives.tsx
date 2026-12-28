@@ -1937,26 +1937,26 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
                 ))}
               </div>
             )}
-            {page.locale === "en-US" && (
-              <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
-                <Highlights text={modIntro(app.id, app.name)} />{" "}
-                <Link
-                  className="text-[var(--b-text-primary)] underline! underline-offset-4"
-                  to={path(modGuide.about.path) + modGuide.about.hash}
-                >
-                  {modGuide.name}
-                </Link>
-                {decision && prompt && (
-                  <>
-                    {" "}
-                    {modGuide.example}{" "}
-                    <span className="select-all text-[var(--b-text-primary)]">
-                      “{prompt}”
-                    </span>
-                  </>
-                )}
-              </p>
-            )}
+            <p className="m-0 max-w-[88ch] leading-relaxed text-[var(--b-text-secondary)]">
+              <Highlights text={modIntro(app.id, app.name, t)} />{" "}
+              <Link
+                className="text-[var(--b-text-primary)] underline! underline-offset-4"
+                to={path(modGuide.about.path) + modGuide.about.hash}
+              >
+                {page.locale === "en-US"
+                  ? modGuide.name
+                  : t("reviewMods.whatAreMods")}
+              </Link>
+              {page.locale === "en-US" && decision && prompt && (
+                <>
+                  {" "}
+                  {modGuide.example}{" "}
+                  <span className="select-all text-[var(--b-text-primary)]">
+                    “{prompt}”
+                  </span>
+                </>
+              )}
+            </p>
             <AppModList
               list={tasks.map((task) => task.mod)}
               summaries={summaries}
