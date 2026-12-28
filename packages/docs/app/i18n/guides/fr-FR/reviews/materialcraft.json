@@ -81,8 +81,8 @@
       "t": "Blocs reliés et carreau vert émaillé sur un cube arrondi dans MaterialCraft sur Mac"
     },
     "rev:materialcraft:perf": {
-      "h": "a4449f3cffef",
-      "t": "**Designer a terminé les trois tâches plus tôt.** Après le changement d’une valeur, la carte de couleurs s’est mise à jour en environ une demi-seconde dans Designer et en une seconde et demie dans MaterialCraft."
+      "h": "407c464604ff",
+      "t": "**Designer a terminé les trois tâches plus tôt que l’application Mac de MaterialCraft.** Après le changement d’une valeur, la carte de couleurs s’est mise à jour en environ une demi-seconde dans Designer et en une seconde et demie dans MaterialCraft. Material Maker n’a pas de note de vitesse ici, car sa comparaison utilisait la version web de MaterialCraft."
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -385,8 +385,8 @@
       "t": "Un matériau en pierre dans Substance 3D Designer, représenté sous forme de blocs reliés, sur un cylindre et comme image à plat"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "a4449f3cffef",
-      "t": "**Designer a terminé les trois tâches plus tôt.** Après le changement d’une valeur, la carte de couleurs s’est mise à jour en environ une demi-seconde dans Designer et en une seconde et demie dans MaterialCraft."
+      "h": "407c464604ff",
+      "t": "**Designer a terminé les trois tâches plus tôt que l’application Mac de MaterialCraft.** Après le changement d’une valeur, la carte de couleurs s’est mise à jour en environ une demi-seconde dans Designer et en une seconde et demie dans MaterialCraft. Material Maker n’a pas de note de vitesse ici, car sa comparaison utilisait la version web de MaterialCraft."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "c6f60f9b9ed8",
@@ -397,8 +397,8 @@
       "t": "Nous avons exécuté Substance 3D Designer 16.1.2 et MaterialCraft 0.5.0 sur un Mac M4 doté de 16 Go de mémoire et de macOS 26.6.2 le 27 décembre 2026. Les deux applications travaillaient en 4,096 × 4,096 pixels. Nous avons alterné l’ordre de passage sur trois séries et retenu le temps médian pour chaque tâche. Nous avons chronométré la modification depuis la touche qui applique le nombre jusqu’à la mise à jour finale de la carte de couleurs. Il s’agissait de Return dans Designer et du chiffre lui-même dans MaterialCraft."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "9321c3cc2986",
-      "t": "MaterialCraft démarre avec un aperçu de 512 pixels. Nous l’avons augmenté pour correspondre à Designer, MaterialCraft peut donc paraître plus rapide avec son réglage par défaut. Nous avons exclu les séries antérieures effectuées à d’autres résolutions. La note de Material Maker provient d’un test Linux distinct face à MaterialCraft."
+      "h": "0b6c7ea4325f",
+      "t": "MaterialCraft démarre avec un aperçu de 512 pixels. Nous l’avons augmenté pour correspondre à Designer, MaterialCraft peut donc paraître plus rapide avec son réglage par défaut. Nous avons exclu les séries antérieures effectuées à d’autres résolutions. Nous avons testé Material Maker face à la version web de MaterialCraft sous Linux. Le test Designer utilisait l’application Mac de MaterialCraft, nous ne pouvons donc pas placer Material Maker sur la même échelle."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",

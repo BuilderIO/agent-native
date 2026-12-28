@@ -325,8 +325,8 @@
       "t": "Um material de pedra no Substance 3D Designer, mostrado como blocos conectados, em um cilindro e como imagem plana"
     },
     "orig:substance-3d-designer:perf.summary": {
-      "h": "a4449f3cffef",
-      "t": "**O Designer terminou as três tarefas mais cedo.** Depois que mudamos um valor, o mapa de cores foi atualizado em cerca de meio segundo no Designer e em um segundo e meio no MaterialCraft."
+      "h": "407c464604ff",
+      "t": "**O Designer terminou as três tarefas mais cedo do que o app para Mac do MaterialCraft.** Depois que mudamos um valor, o mapa de cores foi atualizado em cerca de meio segundo no Designer e em um segundo e meio no MaterialCraft. O Material Maker não tem nota de velocidade aqui porque sua comparação usou a versão web do MaterialCraft."
     },
     "orig:substance-3d-designer:perf.scope": {
       "h": "c6f60f9b9ed8",
@@ -337,8 +337,8 @@
       "t": "Executamos o Substance 3D Designer 16.1.2 e o MaterialCraft 0.5.0 em um Mac M4 com 16 GB de memória e macOS 26.6.2 em 27 de dezembro de 2026. Os dois trabalharam a 4,096 × 4,096 pixels. Alternamos qual app começava ao longo de três rodadas e usamos o tempo do meio para cada tarefa. Cronometramos a edição desde a tecla que aplicou o número até a atualização final do mapa de cores. Isso foi Return no Designer e o próprio dígito no MaterialCraft."
     },
     "orig:substance-3d-designer:perf.limits": {
-      "h": "9321c3cc2986",
-      "t": "O MaterialCraft começa com uma prévia de 512 pixels. Aumentamos para combinar com o Designer, por isso o MaterialCraft pode parecer mais rápido em sua configuração padrão. Deixamos de fora execuções anteriores com resoluções diferentes. A nota do Material Maker vem de um teste separado no Linux contra o MaterialCraft."
+      "h": "0b6c7ea4325f",
+      "t": "O MaterialCraft começa com uma prévia de 512 pixels. Aumentamos para combinar com o Designer, por isso o MaterialCraft pode parecer mais rápido em sua configuração padrão. Deixamos de fora execuções anteriores com resoluções diferentes. Testamos o Material Maker contra a versão web do MaterialCraft no Linux. O teste do Designer usou o app para Mac do MaterialCraft, por isso não podemos colocar o Material Maker na mesma escala."
     },
     "orig:substance-3d-designer:perf.evidence": {
       "h": "807d499e54d6",
@@ -453,12 +453,12 @@
       "t": "GitHub, 2026"
     },
     "cmp:substance-3d-designer:trial.summary": {
-      "h": "a4449f3cffef",
-      "t": "**O Designer terminou as três tarefas mais cedo.** Depois que mudamos um valor, o mapa de cores foi atualizado em cerca de meio segundo no Designer e em um segundo e meio no MaterialCraft."
+      "h": "407c464604ff",
+      "t": "**O Designer terminou as três tarefas mais cedo do que o app para Mac do MaterialCraft.** Depois que mudamos um valor, o mapa de cores foi atualizado em cerca de meio segundo no Designer e em um segundo e meio no MaterialCraft. O Material Maker não tem nota de velocidade aqui porque sua comparação usou a versão web do MaterialCraft."
     },
     "cmp:substance-3d-designer:trial.method": {
-      "h": "9f29b3a37618",
-      "t": "Executamos o Substance 3D Designer 16.1.2 e o MaterialCraft 0.5.0 em um Mac M4 com 16 GB de memória e macOS 26.6.2 em 27 de dezembro de 2026. Os dois trabalharam a 4,096 × 4,096 pixels. Alternamos qual app começava ao longo de três rodadas e usamos o tempo do meio para cada tarefa. Cronometramos a edição desde a tecla que aplicou o número até a atualização final do mapa de cores. Isso foi Return no Designer e o próprio dígito no MaterialCraft. O MaterialCraft começa com uma prévia de 512 pixels. Aumentamos para combinar com o Designer, por isso o MaterialCraft pode parecer mais rápido em sua configuração padrão. Deixamos de fora execuções anteriores com resoluções diferentes. A nota do Material Maker vem de um teste separado no Linux contra o MaterialCraft."
+      "h": "f15b633342b6",
+      "t": "Executamos o Substance 3D Designer 16.1.2 e o MaterialCraft 0.5.0 em um Mac M4 com 16 GB de memória e macOS 26.6.2 em 27 de dezembro de 2026. Os dois trabalharam a 4,096 × 4,096 pixels. Alternamos qual app começava ao longo de três rodadas e usamos o tempo do meio para cada tarefa. Cronometramos a edição desde a tecla que aplicou o número até a atualização final do mapa de cores. Isso foi Return no Designer e o próprio dígito no MaterialCraft. O MaterialCraft começa com uma prévia de 512 pixels. Aumentamos para combinar com o Designer, por isso o MaterialCraft pode parecer mais rápido em sua configuração padrão. Deixamos de fora execuções anteriores com resoluções diferentes. Testamos o Material Maker contra a versão web do MaterialCraft no Linux. O teste do Designer usou o app para Mac do MaterialCraft, por isso não podemos colocar o Material Maker na mesma escala."
     },
     "cmp:substance-3d-designer:qa[0][0]": {
       "h": "b15c561718ba",
@@ -581,8 +581,8 @@
       "t": "Material Maker 1.8 criando um material de madeira, com blocos Warp e Blend conectados no meio, a biblioteca de blocos à esquerda, e a textura da madeira em um cubo arredondado na pré-visualização 3D no canto inferior direito"
     },
     "cmp:substance-3d-designer:add[0].summary": {
-      "h": "8efadeb4a751",
-      "t": "**O Material Maker parece bem mais ágil ao ajustar um material** uma mudança por vez. Ajustar os níveis atualiza quase instantaneamente ali, enquanto o MaterialCraft pode pausar por quase nove segundos.\n\nO Material Maker também abre projetos e exporta texturas prontas mais rápido. O Substance 3D Designer não está incluído aqui, e os resultados podem diferir em outros grafos."
+      "h": "324b04e9e6c1",
+      "t": "**O Material Maker responde mais rápido do que a versão web do MaterialCraft** quando você muda um valor por vez. Ajustar os níveis atualiza quase instantaneamente ali, enquanto o MaterialCraft pode pausar por quase nove segundos.\n\nO Material Maker também abre projetos e exporta texturas prontas mais rápido. O Substance 3D Designer não está incluído aqui, e os resultados podem diferir em outros grafos."
     },
     "cmp:substance-3d-designer:trial.scope": {
       "h": "c6f60f9b9ed8",
