@@ -121,8 +121,8 @@
       "t": "Roadmap"
     },
     "rev:shotcut:method[1][6]": {
-      "h": "33498b70e546",
-      "t": ". Dazu gehören automatische Transkription, automatisches Ducking, der Audio Mixing Assistant, Reframe und die Schnittliste, von denen wir nichts selbst ausgeführt haben. Wir haben Motion Tracker auf einem Clip ausgeführt, aber keinen Text daran angehängt. In Shotcut 26.11.15 für Mac importierten wir eine UTF-8-SRT-Datei, während der Abspielkopf in einem 30-fps-Projekt bei 10 Sekunden stand. Die exportierten Untertitel behielten Akzente, Zeichensetzung, Zeilenumbrüche und Dauern bei. Jede Start- und Endzeit verschob sich um 10 Sekunden nach vorn. Nach dem Beenden von Shotcut und erneutem Öffnen des Projekts waren die Untertitel noch da."
+      "h": "aee8c82534ab",
+      "t": ". Dazu gehören automatische Transkription, automatisches Ducking, der Audio Mixing Assistant, Reframe und die Schnittliste, von denen wir nichts selbst ausgeführt haben. Wir haben Motion Tracker auf einem Clip ausgeführt, aber keinen Text daran angehängt. In Shotcut 26.11.15 für Mac importierten wir eine UTF-8-SRT-Datei, während der Abspielkopf in einem 30-fps-Projekt bei 10 Sekunden stand. Die exportierten Untertitel behielten Akzente, Zeichensetzung, Zeilenumbrüche und Dauern bei. Jede Start- und Endzeit verschob sich um 10 Sekunden nach vorn. Nach dem Beenden von Shotcut und erneutem Öffnen des Projekts waren die Untertitel noch da. In einem neuen Projekt mit demselben Video und derselben SRT-Datei bewegten wir den Abspielkopf vor dem Import auf null. Alle drei Untertitel behielten beim Export exakt Text, Startzeiten und Endzeiten bei."
     },
     "rev:shotcut:method[2][0]": {
       "h": "00a4cfb6d8ee",
@@ -437,8 +437,8 @@
       "t": "Beide Programme haben Lautheitsmesser. Wir haben in keiner der beiden Apps einen Mix gemessen."
     },
     "rev:shotcut:note:srt": {
-      "h": "7e95cc059ad5",
-      "t": "Wir haben in beiden Programmen SRT-Dateien importiert und exportiert. Shotcut behielt Text, Zeilenumbrüche und Dauern bei, aber jeder Untertitel begann in unserem Export 10 Sekunden später."
+      "h": "eac732d7dae7",
+      "t": "Beide Programme haben SRT-Dateien importiert und exportiert. Bewegen Sie den Abspielkopf in Shotcut vor dem Import an den Anfang, um die ursprünglichen Untertitelzeiten zu behalten."
     },
     "orig:premiere-pro:plans": {
       "h": "f4c5c7565026",
