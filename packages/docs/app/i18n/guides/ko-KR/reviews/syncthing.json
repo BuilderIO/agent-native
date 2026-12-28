@@ -105,8 +105,8 @@
       "t": "Earth from Above 폴더의 제외 패턴. /Archive와 *.tmp가 각각 별도 줄에 표시됨"
     },
     "rev:syncthing:perf": {
-      "h": "5ffed6bd6b3f",
-      "t": "Syncthing이 작은 파일 400개 작업에서 가장 빨랐습니다. Dropbox가 큰 파일 하나와 그 파일 편집 작업에서 가장 빨랐습니다. Google Drive가 세 가지 작업 모두에서 가장 느렸습니다. Syncthing은 이전 테스트에서는 Nextcloud와만 비교했지만 이번 테스트에서는 Dropbox와 Google Drive와 비교하기 때문에 A (100)에서 B (76.6)로 내려갔습니다."
+      "h": "eedc17126d17",
+      "t": "Syncthing이 작은 파일 400개 작업에서 가장 빨랐습니다. Dropbox가 큰 파일 하나와 그 파일 편집 작업에서 가장 빨랐습니다. Google Drive가 세 가지 작업 모두에서 가장 느렸습니다."
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -453,28 +453,28 @@
       "t": "Dropbox에서 삭제한 파일 복원하기"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing은 작은 파일 400개를 약 12초 만에 두 번째 폴더로 전송했습니다. Nextcloud는 44초가 걸렸습니다. 1 GiB 파일을 추가할 때는 Syncthing이 약 16초, Nextcloud가 42초 걸렸습니다.\n\n이 파일의 가운데 부분에서 8 MiB만 변경해도 파일 전체를 전송할 때와 거의 같은 시간이 걸렸습니다. Syncthing은 16초, Nextcloud는 41초가 걸렸습니다."
+      "h": "eedc17126d17",
+      "t": "Syncthing이 작은 파일 400개 작업에서 가장 빨랐습니다. Dropbox가 큰 파일 하나와 그 파일 편집 작업에서 가장 빨랐습니다. Google Drive가 세 가지 작업 모두에서 가장 느렸습니다."
     },
     "orig:dropbox:perf.scope": {
-      "h": "b2dbdd7905a0",
-      "t": "두 번째 폴더에 전체 사본이 생길 때까지 걸린 시간의 중앙값, 5회 측정 · 2026년 12월 26일"
+      "h": "d63962c323e7",
+      "t": "작업당 세 번의 라운드 중앙값 · Mac · 2026년 12월 27일"
     },
     "orig:dropbox:perf.method": {
-      "h": "0a12eddb47e3",
-      "t": "파일을 한 폴더에 넣은 순간부터 두 번째 데스크톱에 전체 사본이 생길 때까지 Syncthing 2.2.0과 Nextcloud Desktop 35.0.7의 시간을 측정했습니다. 체크섬으로 각 파일을 두 번 확인했습니다. 양쪽 기기는 논리 CPU 6개와 메모리 24 GiB씩 할당한 Linux 컴퓨터 한 대에서 실행했습니다. Nextcloud Server 35.0.4, MariaDB 12.3.4, Redis 8.12.2도 받는 쪽의 할당량을 함께 사용했습니다."
+      "h": "436e9a7f1f6e",
+      "t": "2026년 12월 27일, 동일한 네트워크에 연결된 두 대의 M4 Mac mini 사이에서, macOS 26.6.2에서 27.2로 파일을 동기화했습니다. 두 번째 Mac에 완전하고 동일한 복사본이 생길 때까지 각 저장을 측정했습니다. 모든 파일은 SHA-256 체크로 검증했습니다. 20개 폴더에 16 KiB 파일 400개, 256 MiB 파일 하나, 그리고 그 파일 중간을 바꾼 8 MiB 변경을 사용했습니다. 순서는 번갈아 적용했고 세 라운드의 중간 시간을 사용했습니다. 인터넷 연결은 업로드 약 750 Mbps, 다운로드 775 Mbps에서 845 Mbps였습니다."
     },
     "orig:dropbox:perf.limits": {
-      "h": "e13a6acecb0d",
-      "t": "실행 순서를 번갈아 바꾸고 각 작업 전 대기 시간도 달리했습니다. Syncthing은 직접 연결을 사용했고, 전역 검색, 릴레이, NAT 통과, 사용량 보고서, 오류 보고서는 껐습니다. 확인 간격은 기본값으로 두었습니다. Syncthing은 로컬 변경 사항을 묶기 위해 10초를 기다립니다. Nextcloud Desktop은 기본적으로 30초마다 서버의 변경 사항을 확인합니다. 다음 확인 직전에 변경하면 직후에 변경했을 때보다 훨씬 빨리 도착할 수 있습니다."
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0는 직접 연결되었습니다. 동기화 전에 기본으로 대기하는 약 10초도 포함됩니다. Dropbox Basic 283.4.6250과 Google Drive 135.0은 각자의 서버를 사용했습니다. Drive는 파일을 스트리밍하므로 시간을 측정할 때 파일을 열 때 다운로드하는 시간도 포함됩니다. 네트워크 경로는 이 시간에 영향을 줍니다."
     },
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "측정 방법과 전체 실행 결과"
+      "t": "측정 방법과 전체 측정 결과"
     },
     "orig:dropbox:perf.note": {
       "h": "76a68dc7e25e",
-      "t": "5회 측정에서 파일 400개는 Syncthing에서 12.0~13.9초, Nextcloud에서 32.4~55.8초 걸렸습니다. 1 GiB 파일은 Syncthing에서 15.6~18.4초, Nextcloud에서 30.1~54.1초 걸렸습니다. 파일을 수정한 뒤에는 Syncthing이 15.94~15.96초, Nextcloud가 28.6~52.6초 걸렸습니다."
+      "t": "5회 측정에서 파일 400개를 보내는 데 Syncthing은 12.0~13.9초, Nextcloud는 32.4~55.8초가 걸렸습니다. 1 GiB 파일은 Syncthing에서 15.6~18.4초, Nextcloud에서 30.1~54.1초가 걸렸습니다. 파일을 수정한 뒤에는 Syncthing이 15.94~15.96초, Nextcloud가 28.6~52.6초 걸렸습니다."
     },
     "orig:dropbox:perf.short[3520c80bba8b]": {
       "h": "715146fe9aae",

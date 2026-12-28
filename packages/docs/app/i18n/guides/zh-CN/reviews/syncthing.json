@@ -105,8 +105,8 @@
       "t": "Earth from Above 文件夹的忽略规则，/Archive 和 *.tmp 分列两行"
     },
     "rev:syncthing:perf": {
-      "h": "5ffed6bd6b3f",
-      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。Syncthing 从 A (100) 变成了 B (76.6)，因为先前的测试只把它和 Nextcloud 比较，而这次测试把它和 Dropbox、Google Drive 一起比较。"
+      "h": "eedc17126d17",
+      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。"
     },
     "rev:syncthing:method[0][0]": {
       "h": "9f750f89f4b3",
@@ -453,28 +453,28 @@
       "t": "Dropbox，恢复已删除的文件"
     },
     "orig:dropbox:perf.summary": {
-      "h": "29ef619ed14d",
-      "t": "Syncthing 将 400 个小文件同步到第二个文件夹用了约 12 秒，而 Nextcloud 用了 44 秒。添加一个 1 GiB 文件，Syncthing 用了约 16 秒，Nextcloud 用了 42 秒。\n\n只修改该文件中间的 8 MiB，耗时几乎和发送整个文件一样长。Syncthing 用了 16 秒，Nextcloud 用了 41 秒。"
+      "h": "eedc17126d17",
+      "t": "400 个小文件时 Syncthing 最快。单个大文件以及对该文件的修改，Dropbox 最快。三个任务里 Google Drive 都最慢。"
     },
     "orig:dropbox:perf.scope": {
-      "h": "b2dbdd7905a0",
-      "t": "第二个文件夹获得完整副本所需时间的中位数，测试 5 轮 · 2026 年 12 月 26 日"
+      "h": "d63962c323e7",
+      "t": "每项任务三轮的中位数 · Mac · 2026年12月27日"
     },
     "orig:dropbox:perf.method": {
-      "h": "0a12eddb47e3",
-      "t": "我们测试了 Syncthing 2.2.0 和 Nextcloud Desktop 35.0.7。从把文件放入一个文件夹开始计时，直到第二台电脑上有完整副本为止。我们通过校验和对每个文件检查了两次。两端都运行在同一台 Linux 机器上，每端分配 6 个逻辑 CPU 和 24 GiB 内存。Nextcloud Server 35.0.4、MariaDB 12.3.4 和 Redis 8.12.2 与接收端共享资源配额。"
+      "h": "436e9a7f1f6e",
+      "t": "2026 年 12 月 27 日，我们在同一网络上的两台 M4 Mac mini 之间同步文件，从 macOS 26.6.2 到 27.2。我们对每次保存计时，直到第二台 Mac 有了一份完整且相同的副本为止。我们用 SHA-256 校验和检查了每个文件。我们用了 20 个文件夹里的 400 个 16 KiB 文件、一个 256 MiB 文件，以及该文件中间 8 MiB 的一处修改。我们轮换顺序，并取三轮的中间时间。互联网连接上行约 750 Mbps，下行 775 到 845 Mbps。"
     },
     "orig:dropbox:perf.limits": {
-      "h": "e13a6acecb0d",
-      "t": "我们交替安排先运行的应用，并调整每次任务开始前的等待时间。Syncthing 使用直连，关闭了全局发现、中继、NAT 穿透、使用情况报告和崩溃报告。检查间隔保持默认设置。Syncthing 会等待 10 秒，将本地更改合并处理。Nextcloud Desktop 默认每 30 秒检查一次服务器上的更改。如果更改刚好发生在下一次检查之前，就可能比刚好发生在检查之后更快同步。"
+      "h": "6f2269c53db8",
+      "t": "Syncthing 2.2.0 直接连接。它同步前约 10 秒的默认等待时间也计入在内。Dropbox Basic 283.4.6250 和 Google Drive 135.0 使用了各自的服务器。Drive 是流式传输文件，所以它的时间包括打开时下载文件的时间。网络路径会影响这些时间。"
     },
     "orig:dropbox:perf.evidence": {
       "h": "807d499e54d6",
-      "t": "计时方法和每次测试结果"
+      "t": "计时方法与每轮测试结果"
     },
     "orig:dropbox:perf.note": {
       "h": "76a68dc7e25e",
-      "t": "5 轮测试中，400 个文件在 Syncthing 中耗时 12.0 到 13.9 秒，在 Nextcloud 中耗时 32.4 到 55.8 秒。1 GiB 文件在 Syncthing 中耗时 15.6 到 18.4 秒，在 Nextcloud 中耗时 30.1 到 54.1 秒。编辑后，Syncthing 耗时 15.94 到 15.96 秒，Nextcloud 耗时 28.6 到 52.6 秒。"
+      "t": "五轮测试中，Syncthing 同步 400 个文件用了 12.0 到 13.9 秒，Nextcloud 用了 32.4 到 55.8 秒。同步 1 GiB 文件，Syncthing 用了 15.6 到 18.4 秒，Nextcloud 用了 30.1 到 54.1 秒。修改文件后，Syncthing 用了 15.94 到 15.96 秒，Nextcloud 用了 28.6 到 52.6 秒。"
     },
     "orig:dropbox:perf.short[3520c80bba8b]": {
       "h": "715146fe9aae",
@@ -486,7 +486,7 @@
     },
     "orig:dropbox:perf.short[56fe05ee2cbb]": {
       "h": "7a0e9c553655",
-      "t": "编辑 8 MiB"
+      "t": "8 MiB 修改"
     },
     "gr:reviews/syncthing:Dropbox:Compatibility.s": {
       "h": "5fce415a8fff",
