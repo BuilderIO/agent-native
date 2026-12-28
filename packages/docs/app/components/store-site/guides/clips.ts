@@ -345,6 +345,15 @@ export const codeServerQuickOpen: StudyClip = {
   alt: "VS Code editor on slots.ts where Cmd+P Quick Open filters to SlotPicker.tsx, clicking it switches the editor to that file and scrolls inside it, then closing the tab returns to slots.ts",
 };
 
+export const codeServerOpenFiles: StudyClip = {
+  src: "/store-preview/guides/code-server/code-server-open-files.mp4?v=09783d6da7",
+  poster:
+    "/store-preview/guides/code-server/code-server-open-files.webp?v=ea81b25635",
+  width: 1280,
+  height: 800,
+  alt: "code-server 4.151.0 loopback with six open shop-app tabs where Command-P Quick Open lists every open file and typing .test narrows it to cart.test.ts and tax.test.ts, then Escape and clicking cart.ts restores the starting tabs",
+};
+
 export const wordcraftItalic: StudyClip = {
   src: "/store-preview/guides/word/wordcraft-italic-clip.mp4?v=e7ce7f8907",
   poster: "/store-preview/guides/word/wordcraft-italic-clip.webp?v=293d13e80b",
