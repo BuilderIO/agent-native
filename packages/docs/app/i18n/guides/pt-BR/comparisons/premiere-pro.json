@@ -1007,6 +1007,14 @@
     "cmp:premiere-pro:add[0].method": {
       "h": "2a4e098c5e40",
       "t": "28 de dezembro de 2026 · Testamos a edição gratuita do DaVinci Resolve 21.2.2, o Shotcut 26.11.15, o Kdenlive 26.12.0 e o Concat 0.2.14 para Mac, além da edição web do FilmCraft da versão Get do Desktop 0.2.2425 no Chrome 159.0.8154.113. Todos rodaram em um Mac com chip M2, 16 GB de memória e macOS 26.6.2. A importação foi repetida cinco vezes e as outras tarefas, três. Vale o tempo do meio. Refizemos a segunda rodada de importação nos cinco apps após um problema com a janela de arquivos do Concat. Com a primeira tentativa, o tempo de importação do meio do FilmCraft seria de 2,02 segundos em vez de 2,27. A tarefa pedia áudio a 44,1 kHz. Resolve, Concat e FilmCraft exportaram a 48 kHz, e mantivemos os tempos de exportação deles. Os saltos no Resolve ficaram a até cinco quadros do alvo. Não verificamos isso nos outros apps. Premiere Pro, Final Cut Pro e CapCut não estavam neste teste, e estes tempos não definem nenhuma nota."
+    },
+    "cmp:premiere-pro:add[0].img[0].alt": {
+      "h": "f7824d7ffc76",
+      "t": "DaVinci Resolve mostrando a linha do tempo da Noruega Ártica e um título de duas linhas sobre a cachoeira."
+    },
+    "cmp:premiere-pro:add[0].img[0].cap": {
+      "h": "80a4617a2194",
+      "t": "DaVinci Resolve 21.2.2 com a mesma edição, exceto por cortes secos em vez de fusões, sem títulos de abertura ou encerramento (apenas o título de duas linhas sobre a cachoeira) e com a cor ajustada apenas aproximadamente."
     }
   }
 }

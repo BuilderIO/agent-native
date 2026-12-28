@@ -1003,6 +1003,14 @@
     "cmp:final-cut-pro:add[1].method": {
       "h": "2a4e098c5e40",
       "t": "2026年12月28日 · 我們測試了 Mac 版 DaVinci Resolve 21.2.2 免費版、Shotcut 26.11.15、Kdenlive 26.12.0 和 Concat 0.2.14，以及來自 Desktop 0.2.2425 Get 版本的 FilmCraft 網頁版（執行於 Chrome 159.0.8154.113）。全部在同一台配備 M2 晶片、16 GB 記憶體、macOS 26.6.2 的 Mac 上執行。匯入測了五次，其他任務各三次，取中間時間。由於 Concat 的檔案視窗出現問題，我們在五款軟體上都重跑了第二輪匯入。若採用第一次的結果，FilmCraft 匯入的中間時間為 2.02 秒，而非 2.27 秒。任務要求 44.1 kHz 音訊，Resolve、Concat 和 FilmCraft 匯出為 48 kHz，我們保留了它們的匯出時間。Resolve 的跳轉與目標相差不超過五格，其他軟體未作檢查。本次測試不包括 Premiere Pro、Final Cut Pro 和 CapCut，這些時間不決定任何評級。"
+    },
+    "cmp:final-cut-pro:add[1].img[0].alt": {
+      "h": "f7824d7ffc76",
+      "t": "DaVinci Resolve 顯示北極挪威時間軸，以及瀑布上方的兩行標題。"
+    },
+    "cmp:final-cut-pro:add[1].img[0].cap": {
+      "h": "80a4617a2194",
+      "t": "DaVinci Resolve 21.2.2 採用相同的剪輯，但以直接剪接取代溶鏡轉場、沒有片頭或片尾字幕（僅有瀑布上方的兩行標題），且色彩僅大致匹配。"
     }
   }
 }
