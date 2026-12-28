@@ -105,8 +105,8 @@
       "t": "**DesignCraft fait gagner le plus de temps lors de l'envoi d'épreuves.** Exporter un PDF de livre complet a semblé environ six fois plus rapide que dans InDesign.\n\nDesignCraft a aussi ouvert un long livre nettement plus vite, tandis qu'un rechercher-remplacer sur tout le livre a semblé rapide dans les deux."
     },
     "rev:designcraft:method[0][0]": {
-      "h": "1d026c8652d5",
-      "t": "Sur Mac, nous avons ouvert proof.indd de Kenneth Ormandy dans l’édition web de DesignCraft 0.22.0 installée via Get. Le fichier comportait une page de texte et aucune image. DesignCraft a conservé le format de page et le texte, et a signalé deux polices manquantes qu’il a remplacées. Nous avons modifié le texte, enregistré une copie .designcraft et l’avons rouverte dans DesignCraft. La modification était toujours là. Nous avons vérifié l'import .indd et le PDF/X avec l'outil en ligne de commande séparé 0.23.0. Les quatre fichiers .indd s'y sont ouverts, mais chacun a perdu du texte : sans les polices originales, le texte ne tenait plus en 24 endroits dans un prospectus, et même avec les polices et images originales, trois cadres tronquaient du texte dans un livret de 28 pages. Dans un test séparé, nous avons ouvert le prospectus Neddy d’OpenPreserve dans DesignCraft 0.23.0 pour Linux. Quatre polices manquaient. Nous avons utilisé les commandes de l’application pour remplacer « Neddy » par « Proof » dans un titre, enregistré une copie .designcraft et l’avons rouverte. La modification était toujours là. Avec des polices de substitution, l’application a signalé un débordement dans les 28 blocs de texte."
+      "h": "0f6d23ddbeaf",
+      "t": "Sur Mac, nous avons ouvert proof.indd de Kenneth Ormandy dans l’édition web de DesignCraft 0.22.0 installée via Get. Le fichier comportait une page de texte et aucune image. DesignCraft a conservé le format de page et le texte, et a signalé deux polices manquantes qu’il a remplacées. Nous avons modifié le texte, enregistré une copie .designcraft et l’avons rouverte dans DesignCraft. La modification était toujours là. Une brochure de huit pages s’est ouverte avec ses huit pages et ses images. La première page correspondait au PDF de référence. DesignCraft a remplacé six polices et a conservé notre modification après que nous avons enregistré et rouvert son propre fichier. Notre session automatisée n’a produit ni fichier PDF ni fichier IDML. Nous n’avons pas vérifié ces exports manuellement. Nous avons vérifié l’import .indd et le PDF/X avec l’outil en ligne de commande séparé 0.23.0. Les quatre fichiers .indd s’y sont ouverts, mais chacun a perdu du texte : sans les polices originales, le texte ne tenait plus en 24 endroits dans un prospectus, et même avec les polices et images originales, trois cadres tronquaient du texte dans un livret de 28 pages. Dans un test séparé, nous avons ouvert le prospectus Neddy d’OpenPreserve dans DesignCraft 0.23.0 pour Linux. Quatre polices manquaient. Nous avons utilisé les commandes de l’application pour remplacer « Neddy » par « Proof » dans un titre, enregistré une copie .designcraft et l’avons rouverte. La modification était toujours là. Avec des polices de substitution, l’application a signalé un débordement dans les 28 blocs de texte."
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -285,8 +285,8 @@
       "t": "Puis-je ouvrir mes anciennes mises en page dans DesignCraft après avoir résilié InDesign ?"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "e9b001caeb0f",
-      "t": "**Testez une copie avant de résilier.** Sur Mac, DesignCraft a ouvert un modèle .indd et a conservé notre modification de texte lorsque nous avons rouvert la copie DesignCraft. Deux polices manquaient. Les quatre fichiers .indd que nous avons essayés séparément avec l’outil en ligne de commande ont perdu du texte, et DesignCraft supprime les notes de fin sans avertissement."
+      "h": "34d0665c483e",
+      "t": "**Testez une copie avant de résilier.** Sur Mac, DesignCraft a conservé nos modifications apportées à un modèle de texte et à une brochure de huit pages. Il a remplacé les polices manquantes dans les deux. Les quatre fichiers .indd que nous avons essayés séparément avec l’outil en ligne de commande ont perdu du texte, et DesignCraft supprime les notes de fin sans avertissement."
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -505,8 +505,8 @@
       "t": "Import IDML"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "f897af3cddf2",
-      "t": "Demandez aussi une copie IDML. Sur Mac, nous avons pu modifier le texte dans un modèle .indd, mais DesignCraft a dû remplacer deux polices. Vérifiez les sauts de ligne avant d’imprimer."
+      "h": "d1f92005b7aa",
+      "t": "Demandez aussi une copie IDML. DesignCraft a remplacé les polices manquantes dans les deux fichiers .indd que nous avons ouverts sur Mac. Vérifiez les sauts de ligne avant d’imprimer."
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",

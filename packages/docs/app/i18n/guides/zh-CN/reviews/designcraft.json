@@ -105,8 +105,8 @@
       "t": "**你要发送校样时，DesignCraft 省时最多。** 导出整本书的 PDF 的感觉大约比在 InDesign 里快六倍。\n\nDesignCraft 打开长书也明显更快，整本书查找替换在两款里都感觉很快。"
     },
     "rev:designcraft:method[0][0]": {
-      "h": "1d026c8652d5",
-      "t": "在 Mac 上，我们在通过 Get 安装的 DesignCraft 0.22.0 网页版中打开了 Kenneth Ormandy 的 proof.indd。该文件包含单页文字，没有图片。DesignCraft 保留了页面大小和文字，并标出了它替换的两种缺失字体。我们编辑了文字，保存为 .designcraft 副本后在 DesignCraft 中重新打开，修改依然存在。我们用单独的0.23.0命令行工具检查了 .indd 导入和 PDF/X。四个 .indd 文件都在那里打开了，但每个都丢了文字：一份传单没有原字体时有24处文字放不下，即便有了原字体和图片，一本28页的小册子仍有三个框架截断了文字。在另一项测试中，我们在 Linux 版 DesignCraft 0.23.0 中打开了 OpenPreserve 的 Neddy 传单。缺少四种字体。我们使用应用内的控件将一处标题中的“Neddy”替换为“Proof”，保存为 .designcraft 副本后重新打开，修改依然存在。使用替代字体时，应用在全部 28 个文本块中都标出了溢出。"
+      "h": "0f6d23ddbeaf",
+      "t": "在 Mac 上，我们在通过 Get 安装的 DesignCraft 0.22.0 网页版中打开了 Kenneth Ormandy 的 proof.indd。该文件包含单页文字，没有图片。DesignCraft 保留了页面大小和文字，并标出了它替换的两种缺失字体。我们编辑了文字，保存为 .designcraft 副本后在 DesignCraft 中重新打开，修改依然存在。一份八页小册子打开了全部八页及其图片。第一页与参考 PDF 一致。DesignCraft 替换了六种字体，在我们保存并重新打开其专属文件后保留了修改。我们的自动化会话既未生成 PDF 也未生成 IDML 文件。我们尚未手动检查这些导出项。我们用单独的 0.23.0 命令行工具检查了 .indd 导入和 PDF/X。四个 .indd 文件都在那里打开了，但每个都丢了文字：一份传单没有原字体时有 24 处文字放不下，即便有了原字体和图片，一本 28 页的小册子仍有三个框架截断了文字。在另一项测试中，我们在 Linux 版 DesignCraft 0.23.0 中打开了 OpenPreserve 的 Neddy 传单。缺少四种字体。我们使用应用内的控件将一处标题中的“Neddy”替换为“Proof”，保存为 .designcraft 副本后重新打开，修改依然存在。使用替代字体时，应用在全部 28 个文本块中都标出了溢出。"
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -285,8 +285,8 @@
       "t": "取消 InDesign 后，我可以在 DesignCraft 中打开旧版面吗？"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "e9b001caeb0f",
-      "t": "**在取消前先拿副本试一下。** 在 Mac 上，DesignCraft 打开了一份 .indd 模板，当我们重新打开 DesignCraft 副本时，所做的文字修改依然存在。缺少两种字体。我们用命令行工具单独测试的全部四份 .indd 文件都丢失了文字，而且 DesignCraft 会在不提醒的情况下丢弃尾注。"
+      "h": "34d0665c483e",
+      "t": "**在取消前先拿副本试一下。** 在 Mac 上，DesignCraft 保留了我们对一份文字模板和一份八页小册子的修改。它在这两份文件中都替换了缺失的字体。我们用命令行工具单独测试的全部四份 .indd 文件都丢失了文字，而且 DesignCraft 会在不提醒的情况下丢弃尾注。"
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -505,8 +505,8 @@
       "t": "IDML 导入"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "f897af3cddf2",
-      "t": "请同时索要 IDML 副本。在 Mac 上，我们可以编辑一份 .indd 模板中的文字，但 DesignCraft 不得不替换两种字体。打印前请检查换行。"
+      "h": "d1f92005b7aa",
+      "t": "请同时索要 IDML 副本。我们在 Mac 上打开的两份 .indd 文件中，DesignCraft 均替换了缺失的字体。打印前请检查换行。"
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",

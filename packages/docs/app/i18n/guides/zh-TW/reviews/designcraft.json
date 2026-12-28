@@ -105,8 +105,8 @@
       "t": "**寄出校樣時，DesignCraft 最省時間。** 匯出一本完整書籍的 PDF，感覺約比 InDesign 快六倍。\n\nDesignCraft 開啟一本長書也明顯更快，整本書的尋找與取代在兩款中都感覺很快。"
     },
     "rev:designcraft:method[0][0]": {
-      "h": "1d026c8652d5",
-      "t": "在 Mac 上，我們在透過 Get 安裝的網頁版 DesignCraft 0.22.0 中開啟了 Kenneth Ormandy 的 proof.indd。該檔案有一頁文字且沒有圖片。DesignCraft 保留了頁面大小與文字，並標示了它所替換的兩種缺少字型。我們編輯了文字，儲存為 .designcraft 複本並在 DesignCraft 中重新開啟。修改仍在。我們用獨立的 0.23.0 命令列工具查核了 .indd 匯入和 PDF/X。四個 .indd 檔案都能在那裡開啟，但每個都遺失了文字：沒有原始字型時，在一份傳單中有 24 處文字不再合適，即使有原始字型和圖片，一本 28 頁的小冊子中仍有三個文字框截斷了文字。在另一項測試中，我們在 Linux 版 DesignCraft 0.23.0 中開啟了 OpenPreserve 的 Neddy 傳單。缺少四種字型。我們使用應用程式的控制項將一處標題中的「Neddy」改為「Proof」，儲存為 .designcraft 複本並重新開啟，修改仍在。使用替代字型時，應用程式在全部 28 個文字區塊都標示了溢位。"
+      "h": "0f6d23ddbeaf",
+      "t": "在 Mac 上，我們在透過 Get 安裝的網頁版 DesignCraft 0.22.0 中開啟了 Kenneth Ormandy 的 proof.indd。該檔案有一頁文字且沒有圖片。DesignCraft 保留了頁面大小與文字，並標示了它所替換的兩種缺少字型。我們編輯了文字，儲存為 .designcraft 複本並在 DesignCraft 中重新開啟。修改仍在。一份八頁小冊子開啟時完整顯示了全部八頁與其圖片。第一頁與參考 PDF 一致。DesignCraft 替換了六種字型，且在我們儲存並重新開啟其專屬檔案後保留了我們的修改。我們的自動化作業階段既未產生 PDF 也未產生 IDML 檔案。我們尚未手動檢查這些匯出成果。我們用獨立的 0.23.0 命令列工具查核了 .indd 匯入和 PDF/X。四個 .indd 檔案都能在那裡開啟，但每個都遺失了文字：沒有原始字型時，在一份傳單中有 24 處文字不再合適，即使有原始字型和圖片，一本 28 頁的小冊子中仍有三個文字框截斷了文字。在另一項測試中，我們在 Linux 版 DesignCraft 0.23.0 中開啟了 OpenPreserve 的 Neddy 傳單。缺少四種字型。我們使用應用程式的控制項將一處標題中的「Neddy」改為「Proof」，儲存為 .designcraft 複本並重新開啟，修改仍在。使用替代字型時，應用程式在全部 28 個文字區塊都標示了溢位。"
     },
     "rev:designcraft:method[1][0]": {
       "h": "efc4a616a151",
@@ -285,8 +285,8 @@
       "t": "取消 InDesign 後，我可以在 DesignCraft 中開啟舊版面嗎？"
     },
     "rev:designcraft:qa[3][1]": {
-      "h": "e9b001caeb0f",
-      "t": "**在取消前請先試用複本。** 在 Mac 上，DesignCraft 開啟了一份 .indd 範本，且在我們重新開啟 DesignCraft 複本時保留了文字修改。缺少兩種字型。我們另外使用命令列工具測試的全部四份 .indd 檔案都遺失了文字，且 DesignCraft 會在未警告下丟棄章節附註。"
+      "h": "34d0665c483e",
+      "t": "**在取消前請先試用複本。** 在 Mac 上，DesignCraft 保留了我們對文字範本與八頁小冊子的修改。它在兩份檔案中都替換了缺少的字型。我們另外使用命令列工具測試的全部四份 .indd 檔案都遺失了文字，且 DesignCraft 會在未警告下丟棄章節附註。"
     },
     "rev:designcraft:qa[3][2]": {
       "h": "6e8cc8039d9e",
@@ -505,8 +505,8 @@
       "t": "IDML匯入"
     },
     "rev:designcraft:story:open-indd.b[4].t[0]": {
-      "h": "f897af3cddf2",
-      "t": "請另外索取 IDML 複本。在 Mac 上，我們可以編輯一份 .indd 範本中的文字，但 DesignCraft 必須替換兩種字型。列印前請檢查換行情況。"
+      "h": "d1f92005b7aa",
+      "t": "請另外索取 IDML 複本。我們在 Mac 上開啟的兩份 .indd 檔案中，DesignCraft 都替換了缺少的字型。列印前請檢查換行情況。"
     },
     "rev:designcraft:story:print-pdf.clip.alt": {
       "h": "9306a3a3c589",
