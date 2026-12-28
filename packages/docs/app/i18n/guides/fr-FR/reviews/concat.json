@@ -41,8 +41,8 @@
       "t": "**Une étiquette ne suivra pas quelqu’un toute seule.** CapCut peut le faire automatiquement, mais dans Concat, vous posez vous-même les images-clés de la position ou l’étiquette reste en place pendant que le sujet s’éloigne. Ne vous laissez pas tromper par le réglage Tracking sous Text, qui ne change que l’espace entre les lettres."
     },
     "rev:concat:takeaway": {
-      "h": "fc8e7fa5f04c",
-      "t": "**Nous passerions à Concat pour corriger les sous-titres d’une voix off.** Concat vous permet de corriger les sous-titres, de mettre les mots à l'écran et de conserver un fichier de sous-titres séparé pour la version suivante.\n\n**La qualité audio et la synchronisation ne sont pas encore vérifiées.** Nous n'avons pas écouté un mixage terminé, jugé la réduction de bruit à l'oreille ni vérifié la synchronisation labiale.\n\n**Gardez CapCut si vous montez sur un iPhone, si vous comptez sur ses modèles pour téléphone, si vous avez besoin d'un suivi de mouvement automatique ou si vous partagez des projets modifiables avec d'autres utilisateurs de CapCut.**"
+      "h": "f85cdfdaccdb",
+      "t": "**Nous passerions à Concat pour corriger les sous-titres d’une voix off.** Concat vous permet de corriger les sous-titres, de mettre les mots à l’écran et de conserver un fichier de sous-titres séparé pour la version suivante.\n\n**Vérifiez votre mixage avant de partager.** Les trois prises ont été lues aux bons moments dans un export. Nous avons mesuré le minutage sans écouter ni vérifier la synchronisation labiale.\n\n**Gardez CapCut si vous montez sur un iPhone, si vous comptez sur ses modèles pour téléphone, si vous avez besoin d’un suivi de mouvement automatique ou si vous partagez des projets modifiables avec d’autres utilisateurs de CapCut.**"
     },
     "rev:concat:activity": {
       "h": "bc5306fae533",
@@ -53,8 +53,8 @@
       "t": "Concat convient aux personnes qui montent et sous-titrent leurs propres vidéos gratuitement. Gardez CapCut si vous montez sur un iPhone ou si vous partez de modèles prêts à l’emploi."
     },
     "rev:concat:v.intro": {
-      "h": "5562f3487b3c",
-      "t": "Accélérez la narration dans **Concat** et les sous-titres suivront. Le clip suivant peut rester en place en laissant un vide."
+      "h": "6d7c5d57b4bd",
+      "t": "**Concat** facilite le découpage et le sous-titrage de courtes vidéos sur votre ordinateur. CapCut convient mieux si vous montez sur votre téléphone ou commencez à partir de modèles."
     },
     "rev:concat:v.good[0]": {
       "h": "b45d0b8a2937",
@@ -153,8 +153,8 @@
       "t": "Six extraits vidéo n’avaient pas de piste audio et six avaient des pistes silencieuses. La machine Linux n’avait aucune sortie audio."
     },
     "rev:concat:method[5][0]": {
-      "h": "c9f0cbb5e9ee",
-      "t": "Nous avons réglé les fondus, mélangé la musique à la narration et activé Reduce noise, mais nous n’avons pas pu écouter le mixage ni évaluer la réduction du bruit."
+      "h": "4d1bb7d8a25a",
+      "t": "Dans un projet CapCut séparé avec de l’audio dans les clips sources, Concat a exporté un MP4 de 20.28 secondes qui correspondait à son aperçu en quatre points. Le clip à double vitesse manquait. Lorsque les vidéos sources n’avaient pas de piste audio, ce même montage n’a pas pu être exporté.\n\nSur Mac, Concat 0.2.14 a maintenu les trois prises de parole à moins de 0.1 ms de leurs positions prévues avec les effets désactivés. Dans un export séparé d’un seul clip avec Reduce noise activé, l’audio avait 25 ms de retard tout du long. Nous n’avons pas isolé la cause ni écouté le mixage."
     },
     "rev:concat:method[6][0]": {
       "h": "c5e8cd65bd4c",
@@ -237,8 +237,8 @@
       "t": "Puis-je continuer à travailler sur un projet CapCut dans Concat ?"
     },
     "rev:concat:compat.body": {
-      "h": "e9a0baac79b5",
-      "t": "**Vérifiez la timeline importée.** Les effets, les filtres, les transitions, les autocollants, les images clés et les masques restent derrière, et nous n’avons trouvé aucun moyen de renvoyer une timeline modifiable à CapCut.\n\n**Sélectionnez le dossier du projet individuel.** Choisir son dossier parent donne une erreur."
+      "h": "458a7ba658a7",
+      "t": "**Vérifiez la timeline importée.** Dans un projet séparé, Concat a conservé les deux clips à vitesse normale, les mots du titre et le minutage de la musique. Il a supprimé le clip à double vitesse, le filtre, le flou, les deux transitions, les fondus musicaux et le style du titre. Nous n’avons trouvé aucun moyen de renvoyer une timeline modifiable vers CapCut.\n\n**Sélectionnez le dossier du projet individuel.** Choisir son dossier parent donne une erreur."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -269,8 +269,8 @@
       "t": "Importation à sens unique"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "077e8a7d5cf7",
-      "t": "Les coupes, les changements de vitesse, la musique et l’image dans l’image ont survécu. Vérifiez les titres et les transitions avant d’exporter."
+      "h": "7a8353d25985",
+      "t": "Les coupes simples ont survécu. Dans un montage plus complexe, le clip lu à double vitesse a disparu."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -353,8 +353,8 @@
       "t": "Peut-on placer une image par-dessus sa vidéo dans Concat ?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "27e7ded720af",
-      "t": "**Oui, avec une photo ou une seconde vidéo.** Notre masque photo circulaire est resté en place après réouverture.\n\nÀ l’aide des outils MCP de Concat, nous avons placé une vidéo plus petite dans le coin supérieur droit d’une autre. La disposition a résisté à la réouverture et les deux vidéos ont été lues dans le MP4 exporté. Nous n’avons pas testé de webcam en direct.\n\n**Ne comptez pas sur Concat pour nettoyer un fond inégal.** L'incrustation couleur a laissé des traînées le long des bords sur un ciel inégal dans notre test, et nous n'avons pas essayé un vrai fond vert ni un détourage automatique de personne."
+      "h": "cf46b24c2c89",
+      "t": "**Oui, avec une photo ou une seconde vidéo.** Notre masque photo circulaire est resté en place après réouverture.\n\nÀ l’aide des outils MCP de Concat, nous avons placé une vidéo plus petite dans le coin supérieur droit d’une autre. La disposition a résisté à la réouverture et les deux vidéos ont été lues dans le MP4 exporté. Nous n’avons pas testé de webcam en direct.\n\n**Ne comptez pas sur Concat pour nettoyer un fond inégal.** L’incrustation couleur a laissé des traînées le long des bords sur un ciel inégal dans notre test, bien que nous ayons pu supprimer un fond vert dans un export séparé. Le détourage automatique a également isolé une personne."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -465,32 +465,32 @@
       "t": "CapCut a demandé Pro lorsque nous avons essayé d'exporter avec la courbe de vitesse Montage sur Mac. La courbe de vitesse Hero de Concat a raccourci la narration et décalé automatiquement les sous-titres. La courbe Montage a raccourci un clip et laissé un espace avant la photo suivante."
     },
     "rev:concat:note:green": {
-      "h": "915889fbf1f9",
-      "t": "CapCut a supprimé un fond vert lors d’un export gratuit sur Mac. La clé chromatique de Concat a laissé des traînées dans un ciel bleu irrégulier. Nous n’avons pas testé de véritable fond vert."
+      "h": "1d35e4c6c4b6",
+      "t": "CapCut a supprimé un fond vert lors d’un export gratuit sur Mac. Concat a supprimé un fond vert dans la vidéo exportée, mais sa clé chromatique a laissé des traînées sur un ciel bleu irrégulier."
     },
     "rev:concat:note:cutout": {
-      "h": "8a4cab7cb0a6",
-      "t": "CapCut a supprimé l’arrière-plan d’une image fixe dans l’aperçu mais a demandé Pro pour l’exporter. Nous n’avons pas essayé le détourage automatique de Concat sur des personnes."
+      "h": "54954968a764",
+      "t": "CapCut a supprimé l’arrière-plan d’une image fixe dans l’aperçu mais a demandé Pro pour l’exporter. Concat a isolé une personne dans la vidéo exportée."
     },
     "rev:concat:note:color": {
       "h": "bb96495f795c",
       "t": "Concat dispose de roues Lift, Gamma et Gain sous Adjust. Nous n’y avons trouvé aucun scope. Les scopes de CapCut sont gratuits, mais l’exportation avec les roues chromatiques nécessite Pro."
     },
     "rev:concat:note:noise": {
-      "h": "120fd16225df",
-      "t": "CapCut a demandé Pro pour exporter avec Reduce noise. Nous avons activé la réduction du bruit dans Concat, mais nous n’avons pas écouté le résultat."
+      "h": "04d132298251",
+      "t": "CapCut a demandé Pro pour exporter avec Reduce noise. Nous avons mesuré moins de bruit dans l’export de Concat mais nous n’avons pas jugé le son à l’oreille."
     },
     "rev:concat:note:steady": {
-      "h": "b6678732c533",
-      "t": "CapCut a demandé Pro pour exporter une vidéo stabilisée sur Mac. Nous n’avons pas essayé la stabilisation de Concat sur des séquences filmées à main levée."
+      "h": "77b635a62162",
+      "t": "CapCut a demandé Pro pour exporter une vidéo stabilisée sur Mac. Concat a réduit les tremblements dans notre clip de test exporté."
     },
     "rev:concat:note:tracking": {
       "h": "389b8b944e50",
       "t": "CapCut exigeait Pro pour exporter une vidéo avec un autocollant suivant un objet en mouvement. Dans Concat, le réglage Tracking ne fait que modifier l’espacement des lettres. Nous n’avons trouvé aucun suivi automatique des mouvements pour les autocollants, les titres ou les masques. Utilisez plutôt des images clés de position."
     },
     "rev:concat:note:tts": {
-      "h": "8028caab58af",
-      "t": "CapCut pour Mac a exporté gratuitement la voix générée. Nous n’avons pas évalué la qualité de la voix ni essayé la synthèse vocale dans Concat."
+      "h": "a99997c15840",
+      "t": "CapCut pour Mac a exporté gratuitement la voix générée. Concat a généré de la voix après un téléchargement vocal de 366 Mo. Nous n’avons pas évalué la qualité de la voix."
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",

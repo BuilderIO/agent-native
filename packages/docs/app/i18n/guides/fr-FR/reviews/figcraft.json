@@ -9,8 +9,8 @@
       "t": "Vérifié en décembre 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "Votre équipe change la couleur d’un bouton utilisé dans une douzaine de créations. **Chaque copie sera-t-elle mise à jour**, même dans un autre fichier ?"
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft vous permet de concevoir des écrans et de les relier dans un prototype hors ligne. Vous aurez besoin de Figma pour modifier à plusieurs en temps réel."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft est une application de design gratuite et open source qui fonctionne hors ligne. Elle permet de dessiner, de créer des prototypes et de transmettre des éléments aux développeurs, mais une copie Figma peut perdre des commentaires et des remplissages à motif."
     },
     "rev:figcraft:v.intro": {
-      "h": "45df225a7a34",
-      "t": "Essayez une copie avant de passer un projet Figma hors ligne. Les fichiers complexes peuvent faire planter **FigCraft** pendant l’import."
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft** fonctionne mieux pour les designs que vous commencez vous-même. Essayez d’abord une copie d’un projet Figma existant, car les fichiers complexes peuvent planter lors de l’importation."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",

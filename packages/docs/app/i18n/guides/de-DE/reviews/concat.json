@@ -41,8 +41,8 @@
       "t": "**Eine Beschriftung folgt einer Person nicht von selbst.** CapCut kann das automatisch, aber in Concat setzen Sie die Position selbst per Keyframe, andernfalls bleibt die Beschriftung stehen, während sich das Motiv entfernt. Lassen Sie sich nicht von der Tracking-Einstellung unter Text irreführen, die nur den Abstand zwischen Buchstaben ändert."
     },
     "rev:concat:takeaway": {
-      "h": "fc8e7fa5f04c",
-      "t": "**Wir würden zu Concat wechseln, um Untertitel für ein Voiceover zu korrigieren.** Mit Concat kannst du die Untertitel korrigieren, die Wörter auf den Bildschirm bringen und eine separate Untertiteldatei für die nächste Version behalten.\n\n**Audioqualität und Synchronität sind noch nicht überprüft.** Wir haben keine fertige Mischung angehört, die Rauschunterdrückung nach Gehör beurteilt oder die Lippensynchronität geprüft.\n\n**Behalte CapCut, wenn du auf einem iPhone schneidest, dich auf seine Handy-Vorlagen verlässt, automatisches Motion Tracking brauchst oder bearbeitbare Projekte mit anderen CapCut-Nutzern teilst.**"
+      "h": "f85cdfdaccdb",
+      "t": "**Wir würden zu Concat wechseln, um Untertitel für ein Voiceover zu korrigieren.** Mit Concat kannst du die Untertitel korrigieren, die Wörter auf den Bildschirm bringen und eine separate Untertiteldatei für die nächste Version behalten.\n\n**Prüfe deine Mischung vor dem Teilen.** Alle drei Takes wurden in einem Export zur richtigen Zeit abgespielt. Wir haben das Timing gemessen, ohne anzuhören oder die Lippensynchronität zu prüfen.\n\n**Behalte CapCut, wenn du auf einem iPhone schneidest, dich auf seine Handy-Vorlagen verlässt, automatisches Motion Tracking brauchst oder bearbeitbare Projekte mit anderen CapCut-Nutzern teilst.**"
     },
     "rev:concat:activity": {
       "h": "bc5306fae533",
@@ -53,8 +53,8 @@
       "t": "Concat eignet sich für alle, die ihre Videos selbst kostenlos schneiden und mit Untertiteln versehen. Wenn Sie auf einem iPhone schneiden oder mit fertigen Vorlagen arbeiten, bleiben Sie bei CapCut."
     },
     "rev:concat:v.intro": {
-      "h": "5562f3487b3c",
-      "t": "Beschleunigen Sie die Erzählstimme in **Concat**, und die Untertitel folgen. Der nächste Clip kann an Ort und Stelle bleiben und eine Lücke hinterlassen."
+      "h": "6d7c5d57b4bd",
+      "t": "**Concat** macht es einfach, kurze Videos auf Ihrem Computer zu schneiden und zu untertiteln. CapCut eignet sich besser, wenn Sie auf Ihrem Smartphone schneiden oder mit Vorlagen beginnen."
     },
     "rev:concat:v.good[0]": {
       "h": "b45d0b8a2937",
@@ -153,8 +153,8 @@
       "t": "Sechs Videoausschnitte hatten keine Audiospur, sechs hatten stumme Audiospuren. Der Linux-Rechner hatte keine Audioausgabe."
     },
     "rev:concat:method[5][0]": {
-      "h": "c9f0cbb5e9ee",
-      "t": "Wir haben Überblendungen eingestellt, Musik mit Sprechertext gemischt und Reduce noise aktiviert. Den Mix konnten wir nicht anhören und die Rauschunterdrückung nicht beurteilen."
+      "h": "4d1bb7d8a25a",
+      "t": "In einem separaten CapCut-Projekt mit Audio in den Quellclips exportierte Concat eine 20,28 Sekunden lange MP4-Datei, die an vier Stellen mit der Vorschau übereinstimmte. Der Clip mit doppelter Geschwindigkeit fehlte. Wenn die Quellvideos keine Audiospur hatten, schlug der Export desselben Schnitts fehl.\n\nAuf dem Mac hielt Concat 0.2.14 bei ausgeschalteten Effekten alle drei Sprachaufnahmen innerhalb von 0,1 ms ihrer erwarteten Positionen. In einem separaten Einzelclip-Export mit aktiviertem „Reduce noise“ war der Ton durchgehend um 25 ms verzögert. Wir haben die Ursache nicht isoliert und die Mischung nicht angehört."
     },
     "rev:concat:method[6][0]": {
       "h": "c5e8cd65bd4c",
@@ -237,8 +237,8 @@
       "t": "Kann ich ein CapCut-Projekt in Concat weiterbearbeiten?"
     },
     "rev:concat:compat.body": {
-      "h": "e9a0baac79b5",
-      "t": "**Prüfen Sie die importierte Zeitleiste.** Effekte, Filter, Übergänge, Sticker, Keyframes und Masken bleiben zurück, und wir fanden keinen Weg, eine bearbeitbare Zeitleiste an CapCut zurückzusenden.\n\n**Wählen Sie den einzelnen Projektordner aus.** Die Auswahl des übergeordneten Ordners führt zu einem Fehler."
+      "h": "458a7ba658a7",
+      "t": "**Prüfen Sie die importierte Zeitleiste.** In einem separaten Projekt behielt Concat die beiden Clips mit normaler Geschwindigkeit, die Titelwörter und das Musik-Timing bei. Es verwarf den Clip mit doppelter Geschwindigkeit, den Filter, die Unschärfe, beide Übergänge, Musiküberblendungen und das Titel-Styling. Wir fanden keinen Weg, eine bearbeitbare Zeitleiste an CapCut zurückzusenden.\n\n**Wählen Sie den einzelnen Projektordner aus.** Die Auswahl des übergeordneten Ordners führt zu einem Fehler."
     },
     "rev:concat:compat.evidence": {
       "h": "c2e260c1f9ba",
@@ -269,8 +269,8 @@
       "t": "Einseitiger Import"
     },
     "rev:concat:compat.table.row[0].c[1]": {
-      "h": "077e8a7d5cf7",
-      "t": "Schnitte, Geschwindigkeitsänderungen, Musik und Bild-in-Bild blieben erhalten. Prüfen Sie Titel und Übergänge, bevor Sie exportieren."
+      "h": "7a8353d25985",
+      "t": "Einfache Schnitte blieben erhalten. In einer komplexeren Bearbeitung verschwand der Clip, der mit doppelter Geschwindigkeit abgespielt wurde."
     },
     "rev:concat:compat.table.row[1].c[0]": {
       "h": "01aa68a7f543",
@@ -353,8 +353,8 @@
       "t": "Können Sie in Concat ein Bild über Ihr Video legen?"
     },
     "rev:concat:story:background-removal.body": {
-      "h": "27e7ded720af",
-      "t": "**Ja, mit einem Foto oder einem zweiten Video.** Unsere runde Fotomaske blieb nach dem erneuten Öffnen an ihrem Platz.\n\nMit den MCP-Tools von Concat platzierten wir ein kleineres Video in der oberen rechten Ecke eines anderen. Das Layout überstand das erneute Öffnen, und beide Videos spielten in der exportierten MP4-Datei ab. Eine Live-Webcam haben wir nicht getestet.\n\n**Verlassen Sie sich nicht darauf, dass Concat einen unebenen Hintergrund bereinigt.** Color Keying hinterließ in unserem Test Streifen entlang der Kanten an einem unebenen Himmel, und wir haben weder einen echten Green Screen noch ein automatisches Freistellen von Personen ausprobiert."
+      "h": "cf46b24c2c89",
+      "t": "**Ja, mit einem Foto oder einem zweiten Video.** Unsere runde Fotomaske blieb nach dem erneuten Öffnen an ihrem Platz.\n\nMit den MCP-Tools von Concat platzierten wir ein kleineres Video in der oberen rechten Ecke eines anderen. Das Layout überstand das erneute Öffnen, und beide Videos spielten in der exportierten MP4-Datei ab. Eine Live-Webcam haben wir nicht getestet.\n\n**Verlassen Sie sich nicht darauf, dass Concat einen unebenen Hintergrund bereinigt.** Color Keying hinterließ in unserem Test Streifen entlang der Kanten an einem unebenen Himmel, obwohl wir einen grünen Hintergrund in einem separaten Export entfernen konnten. Die automatische Freistellung isolierte ebenfalls eine Person."
     },
     "rev:concat:story:background-removal.img[0].alt": {
       "h": "3c84f964edc5",
@@ -465,32 +465,32 @@
       "t": "CapCut verlangte Pro, als wir auf dem Mac versuchten, mit der Montage-Geschwindigkeitskurve zu exportieren. Die Hero-Geschwindigkeitskurve von Concat verkürzte die Erzählspur und passte die Untertitel automatisch an. Die Montage-Kurve verkürzte einen Clip und ließ vor dem nächsten Foto eine Lücke."
     },
     "rev:concat:note:green": {
-      "h": "915889fbf1f9",
-      "t": "CapCut entfernte einen grünen Hintergrund in einem kostenlosen Mac-Export. Bei Concat hinterließ der Chroma-Key Streifen in einem ungleichmäßigen blauen Himmel. Einen echten Greenscreen haben wir nicht getestet."
+      "h": "1d35e4c6c4b6",
+      "t": "CapCut entfernte einen grünen Hintergrund in einem kostenlosen Mac-Export. Concat entfernte einen grünen Hintergrund im exportierten Video, aber sein Farbschlüssel hinterließ Streifen bei ungleichmäßig blauem Himmel."
     },
     "rev:concat:note:cutout": {
-      "h": "8a4cab7cb0a6",
-      "t": "CapCut entfernte den Hintergrund eines Standbilds in der Vorschau, verlangte für den Export aber Pro. Die automatische Freistellung von Concat haben wir nicht mit Personen ausprobiert."
+      "h": "54954968a764",
+      "t": "CapCut entfernte den Hintergrund eines Standbilds in der Vorschau, verlangte für den Export aber Pro. Concat isolierte eine Person im exportierten Video."
     },
     "rev:concat:note:color": {
       "h": "bb96495f795c",
       "t": "Concat hat Lift-, Gamma- und Gain-Räder unter Adjust. Scopes fanden wir dort nicht. Die Scopes von CapCut sind kostenlos, aber der Export mit den Farbrädern erfordert Pro."
     },
     "rev:concat:note:noise": {
-      "h": "120fd16225df",
-      "t": "CapCut verlangte für den Export mit „Reduce noise“ Pro. Wir haben die Rauschentfernung in Concat eingeschaltet, das Ergebnis aber nicht angehört."
+      "h": "04d132298251",
+      "t": "CapCut verlangte für den Export mit „Reduce noise“ Pro. Wir haben weniger Rauschen in Concats Export gemessen, den Ton aber nicht nach Gehör beurteilt."
     },
     "rev:concat:note:steady": {
-      "h": "b6678732c533",
-      "t": "CapCut verlangte Pro, um stabilisiertes Video auf dem Mac zu exportieren. Die Stabilisierung von Concat haben wir mit Aufnahmen aus der Hand nicht getestet."
+      "h": "77b635a62162",
+      "t": "CapCut verlangte Pro, um stabilisiertes Video auf dem Mac zu exportieren. Concat reduzierte das Verwackeln in unserem exportierten Testclip."
     },
     "rev:concat:note:tracking": {
       "h": "389b8b944e50",
       "t": "CapCut erforderte Pro, um ein Video mit einem Sticker zu exportieren, der einem bewegten Objekt folgt. Die Tracking-Einstellung von Concat ändert nur den Zeichenabstand. Eine automatische Bewegungsverfolgung für Sticker, Titel oder Masken haben wir nicht gefunden. Verwenden Sie stattdessen Positions-Keyframes."
     },
     "rev:concat:note:tts": {
-      "h": "8028caab58af",
-      "t": "CapCut für Mac hat generierte Sprache kostenlos exportiert. Wir haben die Stimmqualität nicht bewertet und Text-to-Speech in Concat nicht ausprobiert."
+      "h": "a99997c15840",
+      "t": "CapCut für Mac hat generierte Sprache kostenlos exportiert. Concat generierte Sprache nach einem 366 MB großen Stimmen-Download. Die Stimmqualität haben wir nicht bewertet."
     },
     "rev:concat:note:phone": {
       "h": "3175d3c3aaea",

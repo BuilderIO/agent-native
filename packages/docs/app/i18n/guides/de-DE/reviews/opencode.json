@@ -57,8 +57,8 @@
       "t": "Mit OpenCode kannst du im Terminal oder in der Desktop-App zwischen lokalen und gehosteten KI-Modellen wechseln."
     },
     "rev:opencode:v.intro": {
-      "h": "0b4c881ee397",
-      "t": "Eine spätere Regel kann eine in **OpenCode** gesetzte Berechtigung aufheben. Die letzte passende Regel gewinnt."
+      "h": "9ae449fb9f26",
+      "t": "**OpenCode** lässt dich für jede Programmieraufgabe ein anderes Modell wählen. Wenn du deinen Code auf deinem Computer behalten möchtest, musst du ein lokales Modell einrichten."
     },
     "rev:opencode:v.good[0]": {
       "h": "6b2956f61b22",

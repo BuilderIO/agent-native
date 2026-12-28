@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · Frühe Alpha-Version"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**Können Sie einem Kunden eine PSD-Datei zurückgeben**, in der Text, Freisteller und Effekte für eine weitere Überarbeitung bereit sind?"
+      "h": "66d4558f4982",
+      "t": "Mit PhotoCraft können Sie ebenenbasierte Photoshop-Dateien kostenlos mit vertrauten Werkzeugen und Tastaturkürzeln bearbeiten. Es befindet sich noch in der Alpha-Phase, arbeiten Sie daher an einer Kopie."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft bringt das Layout, die Tastenkürzel und den PSD-Workflow von Photoshop in einen kostenlosen Editor in der frühen Alpha-Phase. Photoshop-Plug-ins, Generatives Füllen und saubere Freistellungen mit einem Klick fehlen jedoch."
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "Eine Überschrift kann in Photoshop bearbeitbar bleiben und sich auf dem Rückweg von **PhotoCraft** doch aus ihrer Position verschieben."
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** eignet sich gut für persönliche Fotobearbeitungen. Behalten Sie Photoshop, wenn Sie auf dessen Plug-ins angewiesen sind oder die PSD-Datei eines Kunden exakt stimmen muss."
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",

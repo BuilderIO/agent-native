@@ -9,8 +9,8 @@
       "t": "Geprüft im Dezember 2026 · Ghostty 1.4.0 · Mac und Linux"
     },
     "rev:ghostty:intro": {
-      "h": "ecb16f7c4561",
-      "t": "Ghostty ist ein kostenloses Terminal, das direkt mit Ihrer Shell startet und Tabs, Bereiche und eine Suchfunktion bietet. Den Rest überlässt es Ihnen. **Ob sich das angenehm oder spartanisch anfühlt, hängt davon ab, wie viel Warp Ihnen heute abnimmt.**"
+      "h": "5470035104bf",
+      "t": "Ghostty ist ein kostenloses Terminal, das direkt in die Befehlszeile öffnet. Sie können das Fenster in Bereiche unterteilen und ohne Konto mit der Arbeit beginnen."
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -57,8 +57,8 @@
       "t": "Ghostty ist ein kostenloses Terminal mit Tabs, geteilten Bereichen und Suche. Erfahren Sie, wie es sich bei alltäglichen Befehlen und Team-Workflows mit Warp vergleicht."
     },
     "rev:ghostty:v.intro": {
-      "h": "a2da5deda771",
-      "t": "**Ghostty** hebt jeden sichtbaren Treffer in einem Log hervor. Welchen Befehl du als Nächstes versuchen willst, musst du selbst herausfinden."
+      "h": "7715dc10bc58",
+      "t": "**Ghostty** eignet sich für Personen, die ihre Shell bereits kennen. Bleibe bei Warp, wenn du auf integrierte Befehlsvorschläge angewiesen bist oder Links zu Befehlsausgaben mit Teammitgliedern teilst."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",

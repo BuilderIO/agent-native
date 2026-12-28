@@ -185,8 +185,8 @@
       "t": "**Agrupa los clips antes de mover una escena.** Coloca una toma en un grupo con sus títulos y su música, y todo seguirá alineado cuando la muevas. Si te olvidas, se quedarán atrás."
     },
     "alt:final-cut-pro:app:kdenlive.rev.bad[1]": {
-      "h": "0fef17b75c98",
-      "t": "**Los subtítulos y los recortes requieren configuración adicional.** Kdenlive necesita Python y descargas adicionales para convertir el habla en subtítulos o recortar a una persona."
+      "h": "b590291c0dd5",
+      "t": "**Recortar a una persona requirió más que la configuración integrada.** Object Mask se cerró inesperadamente en Mac hasta que instalamos paquetes más antiguos en Terminal."
     },
     "alt:final-cut-pro:app:kdenlive.rev.q[0].text": {
       "h": "3743298fb2d2",
@@ -245,8 +245,8 @@
       "t": "¿Puedo configurar subtítulos automáticos en un Mac?"
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].a": {
-      "h": "62b92a2c1be3",
-      "t": "**No pudimos confirmar la configuración en Mac.** Kdenlive solo ofrece instrucciones para instalar Python en Windows y Linux.\n\nSi ya tiene subtítulos, su editor de subtítulos admite archivos SRT."
+      "h": "82539cbd86dc",
+      "t": "**Sí.** Instala el plugin Speech to Text y añade un modelo VOSK. Tuvimos que añadir el modelo desde un ZIP. Elige Sequence > Subtitles > Speech Recognition.\n\nSi ya tienes subtítulos, su editor de subtítulos admite archivos SRT."
     },
     "alt:final-cut-pro:app:kdenlive.rev.qa[2].sources[0]": {
       "h": "e467b323d035",
@@ -689,20 +689,20 @@
       "t": "No encontramos ninguna herramienta multicámara en Shotcut."
     },
     "cmp:final-cut-pro:row:captions.note": {
-      "h": "d474f6e54bd8",
-      "t": "Kdenlive necesita Python y un modelo de voz, pero no ofrece instrucciones para instalar Python en Mac. Shotcut incluye un descargador de modelos en la aplicación. El reconocimiento de voz está desactivado en FilmCraft."
+      "h": "6e16f5b13d09",
+      "t": "Kdenlive exportó subtítulos en Mac después de que instaláramos el plugin Speech to Text y añadiéramos un modelo VOSK desde un ZIP. Shotcut incluye un descargador de modelos en la aplicación. El reconocimiento de voz está desactivado en FilmCraft."
     },
     "cmp:final-cut-pro:row:find.note": {
       "h": "0d65657f22ad",
       "t": "Apple indica que Visual Search está disponible para Mac con Apple silicon en inglés de EE. UU. No encontramos búsquedas equivalentes por contenido visual en Kdenlive, FilmCraft ni Shotcut."
     },
     "cmp:final-cut-pro:row:tracking.note": {
-      "h": "7a0e944b79d9",
-      "t": "Los controles de FilmCraft incluyen seguimiento de máscaras. No pudimos confirmar cómo vincular un título o una imagen a un objeto en movimiento."
+      "h": "b71d1ae5b5ef",
+      "t": "El cuadro de seguimiento de Kdenlive siguió al objeto en la exportación. En una comprobación con script, FilmCraft siguió una máscara a lo largo de los 45 fotogramas con decodificación por software. Con WebCodecs se detuvo en el fotograma 17. No vinculamos ningún título en ninguno de los editores."
     },
     "cmp:final-cut-pro:row:cutout.note": {
-      "h": "b7ab811ca92d",
-      "t": "Kdenlive necesita Python y un modelo aparte. No encontramos una función para recortar automáticamente al sujeto en Shotcut, y FilmCraft no tiene máscaras de objetos."
+      "h": "5d217f400c24",
+      "t": "Object Mask de Kdenlive se cerró inesperadamente en Mac hasta que instalamos paquetes más antiguos en Terminal. No probamos con una persona en movimiento. No encontramos ningún recorte automático de sujetos en Shotcut ni en FilmCraft."
     },
     "cmp:final-cut-pro:row:srt.note": {
       "h": "5d698944889f",
@@ -717,8 +717,8 @@
       "t": "Final Cut Pro llama audiciones a estas funciones. No encontramos ninguna herramienta equivalente en Kdenlive, FilmCraft ni Shotcut."
     },
     "cmp:final-cut-pro:row:ramps.note": {
-      "h": "104c070158d9",
-      "t": "Un clip configurado para ralentizarse gradualmente se reprodujo a velocidad normal en FilmCraft, tanto en la vista previa como en el MOV exportado."
+      "h": "3a8e0e9decdd",
+      "t": "Time Remap de Kdenlive cambió la velocidad gradualmente con Smooth seleccionado. Linear nos dio un salto brusco. Un clip configurado para ralentizarse gradualmente se reprodujo a velocidad normal en FilmCraft, tanto en la vista previa como en el MOV exportado."
     },
     "cmp:final-cut-pro:row:autoframe.note": {
       "h": "1337b7f0a5e1",

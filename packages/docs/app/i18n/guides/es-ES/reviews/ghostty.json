@@ -9,8 +9,8 @@
       "t": "Comprobado en diciembre de 2026 · Ghostty 1.4.0 · Mac y Linux"
     },
     "rev:ghostty:intro": {
-      "h": "ecb16f7c4561",
-      "t": "Ghostty es un terminal gratuito que se abre directamente en el shell, con pestañas, paneles y búsqueda. El resto depende de usted. **Que le resulte sencillo o escueto depende de cuánto haga Warp por usted hoy.**"
+      "h": "5470035104bf",
+      "t": "Ghostty es un terminal gratuito que se abre directamente en la línea de comandos. Puedes dividir la ventana en paneles y empezar a trabajar sin necesidad de una cuenta."
     },
     "rev:ghostty:choice": {
       "h": "3b70a85d663a",
@@ -57,8 +57,8 @@
       "t": "Ghostty es un terminal gratuito con pestañas, paneles divididos y búsqueda. Vea cómo se compara con Warp para los comandos habituales y el trabajo en equipo."
     },
     "rev:ghostty:v.intro": {
-      "h": "a2da5deda771",
-      "t": "**Ghostty** resalta cada coincidencia visible en un registro. Decidir qué comando probar después depende de ti."
+      "h": "7715dc10bc58",
+      "t": "**Ghostty** se adapta a quienes ya conocen su shell. Quédate con Warp si dependes de las sugerencias integradas de comandos o compartes enlaces a los resultados de comandos con compañeros de equipo."
     },
     "rev:ghostty:v.good[0]": {
       "h": "83a7d15fd1de",

@@ -53,8 +53,8 @@
       "t": "يفتح VS Code (OSS) مشاريعك الحالية داخل Agent-Native، لكن كتالوج الإضافات فيه يفتقد بعضًا من أشهر أدوات Microsoft."
     },
     "rev:code-server:v.intro": {
-      "h": "53b3c743d251",
-      "t": "يمكن أن تتبعك اختصاراتك إلى **VS Code (OSS)**. قد تبقى بعض إضافات Microsoft الخاصة بك خلفك."
+      "h": "fef3dd38c186",
+      "t": "يفتح **VS Code (OSS)** مشاريعك الحالية في Agent-Native. تحقق من Open VSX قبل التبديل، نظرًا لأن بعض إضافات Microsoft مفقودة."
     },
     "rev:code-server:v.good[0]": {
       "h": "da67e840fbf0",

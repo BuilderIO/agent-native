@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026 · Alpha"
     },
     "rev:figcraft:intro": {
-      "h": "139f8388c29a",
-      "t": "Su equipo cambia el color de un botón que se usa en una docena de diseños. **¿Se actualizarán todas las copias**, incluso en otro archivo?"
+      "h": "89ba8a1a89f7",
+      "t": "FigCraft te permite diseñar pantallas y enlazarlas en un prototipo sin conexión. Necesitarás Figma para editar en equipo en tiempo real."
     },
     "rev:figcraft:choice": {
       "h": "49a6d049000b",
@@ -57,8 +57,8 @@
       "t": "FigCraft es una aplicación de diseño gratuita y de código abierto que funciona sin conexión. Incluye herramientas de dibujo, prototipos y entrega a desarrolladores, pero al importar un archivo de Figma se pueden perder notas y rellenos de patrón."
     },
     "rev:figcraft:v.intro": {
-      "h": "45df225a7a34",
-      "t": "Prueba una copia antes de llevar un proyecto de Figma sin conexión. Los archivos complejos pueden hacer fallar a **FigCraft** durante la importación."
+      "h": "4a9c71c4eada",
+      "t": "**FigCraft** funciona mejor para diseños que empiezas tú mismo. Prueba primero con una copia de un proyecto de Figma existente, ya que los archivos complejos pueden cerrarse de forma inesperada al importar."
     },
     "rev:figcraft:v.good[0]": {
       "h": "1ca5f18d4161",

@@ -57,8 +57,8 @@
       "t": "LightCraft tiene una distribución familiar para quienes usan Lightroom. Las exportaciones RAW grandes bloquearon la versión web que probamos, así que hemos pausado Get por ahora."
     },
     "rev:lightcraft:v.intro": {
-      "h": "a1eff1c18d05",
-      "t": "Un ajuste preestablecido de Lightroom puede producir colores distintos en **LightCraft** si depende de un perfil de Adobe."
+      "h": "b52737e12e47",
+      "t": "**LightCraft** te ofrece controles familiares de Lightroom para editar fotos RAW. Hemos pausado las descargas aquí porque las exportaciones grandes pueden hacer que la aplicación se cierre inesperadamente."
     },
     "rev:lightcraft:v.good[0]": {
       "h": "ef3a42ccd28d",

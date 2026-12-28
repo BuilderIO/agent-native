@@ -57,8 +57,8 @@
       "t": "OpenClaw führt einen KI-Assistenten auf einem Computer aus, den Sie verwalten. Welche Edition Sie wählen, entscheidet darüber, ob er nach einem Zeitplan arbeiten kann."
     },
     "rev:openclaw:v.intro": {
-      "h": "d1f94eb4f88d",
-      "t": "Berichte über Nacht brauchen einen Computer, der wach bleibt. Die Agent-Native-Edition von **OpenClaw** deaktiviert Zeitplanung vollständig."
+      "h": "2a4396fa450c",
+      "t": "**OpenClaw** lässt dich einen KI-Assistenten auf deinem eigenen Computer ausführen und dessen Gedächtnis in normalen Dateien bearbeiten. Für geplante Aufgaben hole dir OpenClaw direkt vom Entwickler."
     },
     "rev:openclaw:v.good[0]": {
       "h": "0b5ad8bb01c5",

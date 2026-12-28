@@ -53,8 +53,8 @@
       "t": "Open Slide crea nuevas presentaciones panorámicas, ya sea a mano en Agent-Native o con Claude Code y Codex desde un terminal, sin importar archivos de PowerPoint (.pptx) existentes."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "Una presentación creada en **Open Slide** puede estar lista para presentar y aun así ser difícil de actualizar en PowerPoint, sobre todo los gráficos."
+      "h": "c76623f801e5",
+      "t": "**Open Slide** te permite crear una nueva presentación a mano o con un agente de código. No puede abrir una presentación de PowerPoint existente."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

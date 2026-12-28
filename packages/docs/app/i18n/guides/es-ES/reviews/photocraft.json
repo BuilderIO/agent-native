@@ -9,8 +9,8 @@
       "t": "Revisado en diciembre de 2026 · Alfa temprana"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**¿Puede entregar un PSD a un cliente** con el texto, los recortes y los efectos listos para otra revisión?"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft te permite editar archivos de Photoshop por capas de forma gratuita con herramientas y atajos conocidos. Todavía está en fase alfa, así que trabaja sobre una copia."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft lleva la distribución, los atajos y el flujo de trabajo con PSD de Photoshop a un editor gratuito en fase alfa temprana, pero no incluye plugins de Photoshop, Relleno generativo ni recortes limpios con un solo clic."
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "Un titular puede seguir siendo editable en Photoshop y aun así desplazarse de su sitio al volver de **PhotoCraft**."
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** es una buena opción para ediciones de fotos personales. Conserva Photoshop si dependes de sus complementos o necesitas que el PSD de un cliente se vea exactamente igual."
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",

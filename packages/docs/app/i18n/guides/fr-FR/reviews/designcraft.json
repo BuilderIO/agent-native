@@ -9,8 +9,8 @@
       "t": "Évalué en décembre 2026 · Pré-alpha"
     },
     "rev:designcraft:intro": {
-      "h": "ec7c8b677616",
-      "t": "Un article de magazine tient exactement dans sa dernière colonne. **Le texte entier tiendra-t-il toujours** lorsqu’un autre graphiste rouvrira la mise en page dans InDesign ?"
+      "h": "13ca3a14deed",
+      "t": "DesignCraft vous permet de mettre en page des bulletins d’information, des magazines et des livres sans abonnement Adobe. Partager une mise en page modifiable demande plus d’attention que d’envoyer un PDF."
     },
     "rev:designcraft:choice": {
       "h": "478375e0146a",
@@ -57,8 +57,8 @@
       "t": "DesignCraft est une alternative gratuite à InDesign pour les newsletters, les magazines et les livres. L’application est idéale pour publier un PDF, mais le partage de mises en page modifiables est plus difficile."
     },
     "rev:designcraft:v.intro": {
-      "h": "55df6c2730fd",
-      "t": "Un paragraphe peut faire dépasser à un livre sa limite de pages. La liaison manuelle des blocs de texte dans **DesignCraft** vous donne plus de contrôle."
+      "h": "ef7e2cc3050e",
+      "t": "Utilisez **DesignCraft** si vous fournissez un PDF final. Si un autre graphiste doit modifier le fichier, vérifiez la mise en page dans InDesign avant de le transmettre."
     },
     "rev:designcraft:v.good[0]": {
       "h": "7db000aded2b",

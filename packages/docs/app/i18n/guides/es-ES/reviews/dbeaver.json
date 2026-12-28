@@ -53,8 +53,8 @@
       "t": "DBeaver Community es un editor SQL gratuito que reúne varias bases de datos en una sola ventana. Dibuja relaciones entre tablas y muestra las ediciones como SQL antes de ejecutarlas. Cambiar el nombre de una columna en varias consultas requiere cuidado, y los gráficos de resultados de consultas son una función de pago."
     },
     "rev:dbeaver:v.intro": {
-      "h": "1b4058f89bd2",
-      "t": "Tu consulta puede estar terminada aunque **DBeaver** parezca congelado. Los resultados grandes pueden tardar en mostrarse."
+      "h": "6ef7124d0d4f",
+      "t": "**DBeaver Community** te permite explorar varias bases de datos y editar SQL en una sola ventana de forma gratuita. Los gráficos de los resultados de tus consultas tienen un coste adicional."
     },
     "rev:dbeaver:v.good[0]": {
       "h": "07918c6c7162",

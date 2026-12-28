@@ -53,8 +53,8 @@
       "t": "ONLYOFFICE te permite editar archivos de Word sin conexión y gratis. Comprobamos qué pasó con los saltos de página, los comentarios y el control de cambios al guardar una copia para alguien que usa Word."
     },
     "rev:onlyoffice:v.intro": {
-      "h": "56c5225d7ebd",
-      "t": "El número de páginas puede mantenerse igual aunque los comentarios pierdan su lugar en un documento guardado por **ONLYOFFICE Document Editor**."
+      "h": "bc419a47d55a",
+      "t": "**ONLYOFFICE Document Editor** te permite trabajar en archivos de Word sin conexión y gratis. Para editar en equipo, necesitarás un servicio o servidor conectado."
     },
     "rev:onlyoffice:v.good[0]": {
       "h": "5178c65ea000",

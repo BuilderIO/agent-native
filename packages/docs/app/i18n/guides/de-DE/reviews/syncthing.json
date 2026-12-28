@@ -53,8 +53,8 @@
       "t": "Syncthing synchronisiert Ordner kostenlos zwischen Ihren eigenen Geräten. Beide Geräte müssen gleichzeitig online sein. Außerdem gibt es keinen Link wie bei Dropbox, den Sie an einen Kunden senden können."
     },
     "rev:syncthing:v.intro": {
-      "h": "7b12492c42d3",
-      "t": "Klappe deinen Laptop zu früh zu und dein Desktop behält vielleicht den gestrigen Entwurf. **Syncthing** braucht beide Computer gleichzeitig online."
+      "h": "1b8e152e0aa2",
+      "t": "**Syncthing** synchronisiert Ordner direkt zwischen deinen eigenen Geräten. Sie müssen gleichzeitig online sein, damit Änderungen übertragen werden."
     },
     "rev:syncthing:v.good[0]": {
       "h": "c803e199c7c8",

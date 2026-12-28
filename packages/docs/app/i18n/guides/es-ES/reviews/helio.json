@@ -49,8 +49,8 @@
       "t": "Helio es una aplicación gratuita para escribir melodías y acordes en una misma cuadrícula de notas. Para grabar voces o guitarra y mezclar, necesitas otra aplicación."
     },
     "rev:helio:v.intro": {
-      "h": "2b4ed74a8a5a",
-      "t": "Detecta una nota equivocada antes de oírla. **Helio** resalta tu escala elegida tras la melodía y el bajo."
+      "h": "0a58d7d991d0",
+      "t": "**Helio** coloca melodías, acordes y bajos en una sola cuadrícula para que puedas componer las partes juntas. Necesitarás otra aplicación para grabar voces o guitarras."
     },
     "rev:helio:v.good[0]": {
       "h": "6f358b664f83",

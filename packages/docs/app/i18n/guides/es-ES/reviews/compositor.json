@@ -57,8 +57,8 @@
       "t": "Compositor es ideal si tiene un Mac reciente, quiere un editor de fotos sencillo y suele compartir las imágenes terminadas. Siga usando Photoshop si intercambia archivos PSD con capas."
     },
     "rev:compositor:v.intro": {
-      "h": "5afb05a95703",
-      "t": "Un titular que aún puedes editar en **Compositor** puede volverse píxeles cuando envías el cartel a Photoshop."
+      "h": "b5ee04383d2a",
+      "t": "**Compositor** es una buena opción para retoques rápidos de fotos en un Mac con Apple silicon. Quédate con Photoshop si un cliente necesita editar el texto en tu PSD."
     },
     "rev:compositor:v.good[0]": {
       "h": "62e667f35c5d",

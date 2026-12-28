@@ -53,8 +53,8 @@
       "t": "Open Slide erstellt neue Präsentationen im Breitbildformat, entweder manuell in Agent-Native oder über Claude Code und Codex im Terminal. Bestehende PowerPoint-Dateien (.pptx) lassen sich nicht importieren."
     },
     "rev:openslide:v.intro": {
-      "h": "6efc2ba4fa98",
-      "t": "Ein in **Open Slide** erstelltes Deck kann präsentationsbereit sein und sich in PowerPoint doch schwer aktualisieren lassen, besonders die Diagramme."
+      "h": "c76623f801e5",
+      "t": "**Open Slide** lässt dich eine neue Präsentation manuell oder mit einem Coding-Agenten erstellen. Es kann keine bestehende PowerPoint-Präsentation öffnen."
     },
     "rev:openslide:v.good[0]": {
       "h": "776978049b7c",

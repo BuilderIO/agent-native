@@ -77,8 +77,8 @@
       "t": "**Für gemeinsame Projekte eignet es sich schlecht.** Unsere Premiere-Pro-Projekte ließen sich in Kdenlive nicht öffnen, und keine der Timelines, die wir zwischen den beiden Programmen übertragen haben, kam intakt zurück. Auch bei Kdenlive-eigenen Timelines können Titel und Farben in anderen Editoren verloren gehen."
     },
     "rev:kdenlive:v.bad[2]": {
-      "h": "7e6126a15a3c",
-      "t": "**Automatische Untertitel und Freistellungen erfordern zusätzliche Einrichtung.** Beide nutzen Python 3. Laden Sie ein Sprachmodell für Untertitel und ein Objekterkennungsmodell für Freistellungen herunter."
+      "h": "691e43d0dfcd",
+      "t": "**Automatische Untertitel benötigen ein Plugin und ein Sprachmodell.** Object Mask stürzte mit den Paketen ab, die Kdenlive auf dem Mac installierte."
     },
     "rev:kdenlive:win.alt": {
       "h": "e4c5037343b6",
@@ -117,8 +117,8 @@
       "t": "Die meisten Einträge in der Funktionstabelle stammen aus dem Kdenlive-Handbuch 26.12 sowie von Seiten von Adobe oder Frame.io und verlinken jeweils auf ihre Quelle. Wir haben nicht tagelang mit Kdenlive geschnitten. Wir haben fertige Kurzfilme geöffnet, einzelne Schnitte verschoben und auf einem Mac die Farbräder und Scopes, die Untertitelspur und fertige Timelines angesehen."
     },
     "rev:kdenlive:method[4][0]": {
-      "h": "b96f72669e0e",
-      "t": "In Kdenlive 26.12.0 auf einem Mac beließ Automatic (VideoToolBox) den Proxy trotz einer eingestellten Breite von 640 Pixeln bei 4K. Der Wechsel zu x264 lieferte eine Kopie mit 640 × 360. Wir legten sie auf die Timeline und exportierten mit ausgeschaltetem Use Proxy Clips. Der 4K-Export behielt die feinen Streifen des Originals, die im Proxy verschwunden waren.\n\nWir haben Object Mask in Kdenlive 26.12.0 auf einem Mac eingeschaltet. Der Modell-Installer stoppte bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab. Sprach-Untertitel haben wir nicht ausprobiert. Für die Backup-Prüfung speicherten wir ein Projekt mit einem Clip, fügten einen zweiten Clip auf einer weiteren Spur hinzu und speicherten erneut. Das Backup stimmte Byte für Byte mit dem ersten Speicherstand überein. Das Öffnen ließ die zweite Datei auf der Festplatte unverändert. In einem separaten sechs Sekunden langen Projekt klickten wir während der Wiedergabe mit dem Multicam Tool zwischen zwei Einstellungen hin und her. Wir prüften die Schnitte in der gespeicherten Timeline und verglichen Einzelbilder aus dem exportierten 1280 × 720 MP4. Zifferntasten und automatische Ausrichtung haben wir nicht getestet. Wir planten 20 verschiedene Timelines mit öffentlichen Videoclips und bauten sie per Skript."
+      "h": "270f8cf7d0f7",
+      "t": "In Kdenlive 26.12.0 auf einem Mac beließ Automatic (VideoToolBox) den Proxy trotz einer eingestellten Breite von 640 Pixeln bei 4K. Der Wechsel zu x264 lieferte eine Kopie mit 640 × 360. Wir legten sie auf die Timeline und exportierten mit ausgeschaltetem Use Proxy Clips. Der 4K-Export behielt die feinen Streifen des Originals, die im Proxy verschwunden waren.\n\nWir haben Object Mask in Kdenlive 26.12.0 auf einem Mac eingeschaltet. Der Modell-Installer stoppte bei „opencv-python required“. Ein erneuter Versuch schloss die Einrichtung nicht ab. In einem frischen Profil schlug der Modell-Download ebenfalls fehl. Nachdem wir das Modell manuell hinzugefügt hatten, stürzte die Maskenerstellung ab, bis wir ältere Pakete im Terminal installierten.\n\nFür Untertitel installierten wir das Speech-to-Text-Plugin mit VOSK und fügten ein kleines englisches Modell aus einer ZIP-Datei hinzu, nachdem der Download in der App fehlgeschlagen war. Die exportierte MP4-Datei zeigte bei synthetischer Sprache „sailing“ statt „sailings“ und „key as“ statt „kiosk“. Ein kurzer Clip erzeugte keine Untertitel, bis wir am Ende Stille hinzufügten.\n\nBei einem Clip mit simulierter Verwacklung sank die Bewegung zwischen den Einzelbildern nach der Stabilisierung von 16,1 auf 0,4 Pixel. Aufnahmen aus der Hand haben wir nicht getestet.\n\nFür die Backup-Prüfung speicherten wir ein Projekt mit einem Clip, fügten einen zweiten Clip auf einer weiteren Spur hinzu und speicherten erneut. Das Backup stimmte Byte für Byte mit dem ersten Speicherstand überein. Das Öffnen ließ die zweite Datei auf der Festplatte unverändert. In einem separaten sechs Sekunden langen Projekt klickten wir während der Wiedergabe mit dem Multicam Tool zwischen zwei Einstellungen hin und her. Wir prüften die Schnitte in der gespeicherten Timeline und verglichen Einzelbilder aus dem exportierten 1280 × 720 MP4. Zifferntasten und automatische Ausrichtung haben wir nicht getestet. Wir planten 20 verschiedene Timelines mit öffentlichen Videoclips und bauten sie per Skript."
     },
     "rev:kdenlive:method[5][0]": {
       "h": "ffc882595843",
@@ -273,8 +273,8 @@
       "t": "sich Ihr Video anhören und die Untertitel erstellen"
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[1].t[2]": {
-      "h": "91cdd6e03926",
-      "t": "auf Ihrem eigenen Computer. Diesen Teil haben wir allerdings nicht ausprobiert."
+      "h": "85e633f41dbf",
+      "t": "auf Ihrem eigenen Computer. Wir haben sie in der exportierten MP4-Datei gesehen."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[2].t[0]": {
       "h": "bd99d039d245",
@@ -285,8 +285,8 @@
       "t": "**Sie sehen jeden Untertitel passend zum Filmmaterial angeordnet.** Wählen Sie einen aus, dann werden Text und Timing neben der Timeline geöffnet und können direkt bearbeitet werden."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.b[4].t[0]": {
-      "h": "9d15d9abf919",
-      "t": "**Richten Sie zuerst Python 3 ein und laden Sie ein Sprachmodell herunter.** Premiere Pro kann Sprache ebenfalls transkribieren, aber Sie müssen einige Wörter korrigieren."
+      "h": "5f609b3ad477",
+      "t": "**Installieren Sie zuerst das Speech-to-Text-Plugin und ein Sprachmodell.** Wir mussten das Modell aus einer ZIP-Datei hinzufügen. Prüfen Sie die Wörter vor dem Exportieren."
     },
     "rev:kdenlive:story:can-kdenlive-add-captions-for-you.credit[0]": {
       "h": "1e549c5316aa",
@@ -381,16 +381,16 @@
       "t": "Kann Kdenlive eine Person ohne Greenscreen freistellen?"
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[0].t[0]": {
-      "h": "4ff448e68dc6",
-      "t": "**Theoretisch mit einem Tool namens Object Mask.** Wir konnten die Einrichtung auf einem Mac nicht abschließen. Es ist dafür gedacht, eine Person anzuklicken oder einen Rahmen um sie zu ziehen."
+      "h": "38dafea11c4d",
+      "t": "**Das Standard-Setup auf dem Mac schlug in unserem Test fehl.** Object Mask stürzte ab, als wir versuchten, eine Freistellung zu erstellen."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[1].t[0]": {
-      "h": "370694f2b441",
-      "t": "Du kannst einen übersehenen Bereich hinzufügen oder einen auslassen, bevor du die Maske erstellst. Wenn du einen Greenscreen hast, gibt es dafür eigene Werkzeuge."
+      "h": "07ff69a3985d",
+      "t": "Wir erhielten erst eine Maske, nachdem wir ältere Pakete im Terminal installiert hatten. Wir haben keine sich bewegende Person getestet."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[2].t[0]": {
-      "h": "7e5ae47c7882",
-      "t": "**Installieren Sie zuerst Python 3 und ein Objekterkennungsmodell.** Wir konnten die Einrichtung von Object Mask auf einem Mac nicht abschließen und haben daher keine fertige Freistellung gesehen."
+      "h": "d4d9fb158f12",
+      "t": "**Wenn Sie einen Greenscreen haben, verwenden Sie stattdessen Chroma Key.** Der Ersatzhintergrund war in unserer exportierten MP4-Datei zu sehen."
     },
     "rev:kdenlive:story:can-kdenlive-cut-out-a-person-without-a-green-screen.b[3].t[0]": {
       "h": "db464b947f86",
@@ -485,16 +485,16 @@
       "t": "Mit Kdenlive können Sie eine Sequenz als Clip in einer anderen Sequenz verwenden."
     },
     "rev:kdenlive:note:captions": {
-      "h": "6556eb2519cd",
-      "t": "Premiere Pro hat Sprache transkribiert, einige Korrekturen waren nötig. Kdenlive benötigt zuerst Python 3 und ein Sprachmodell."
+      "h": "1bcf13f31d37",
+      "t": "Premiere Pro hat Sprache transkribiert, einige Korrekturen waren nötig. Kdenlive exportierte Untertitel auf dem Mac, nachdem wir das Speech-to-Text-Plugin installiert und ein VOSK-Modell aus einer ZIP-Datei hinzugefügt hatten."
     },
     "rev:kdenlive:note:steady": {
-      "h": "6b47343cc7f6",
-      "t": "Kdenlive bietet den Befehl „Stabilize“. Wir haben ihn nicht an verwackeltem Filmmaterial getestet."
+      "h": "02fe1e2d2a5f",
+      "t": "Kdenlive reduzierte simulierte Kamerabewegungen durch Zuschneiden und Heranzoomen."
     },
     "rev:kdenlive:note:cutout": {
-      "h": "eaefb456b573",
-      "t": "Premiere Pro hat eine Person in einem einzelnen Bild umrissen. Die Verfolgung haben wir nicht getestet. Kdenlives Object Mask benötigt Python 3 und ein Objekterkennungsmodell."
+      "h": "3afae1157f1e",
+      "t": "Premiere Pro hat eine Person in einem einzelnen Bild umrissen. Die Verfolgung haben wir nicht getestet. Kdenlives Object Mask stürzte auf dem Mac ab, bis wir ältere Pakete im Terminal installierten. Wir haben keine sich bewegende Person getestet."
     },
     "rev:kdenlive:note:mixer": {
       "h": "194c5cdc06db",

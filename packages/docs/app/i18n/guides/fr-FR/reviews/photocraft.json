@@ -9,8 +9,8 @@
       "t": "Évalué en décembre 2026 · Alpha précoce"
     },
     "rev:photocraft:intro": {
-      "h": "8b5081f0210a",
-      "t": "**Pouvez-vous remettre un PSD à un client** avec le texte, les détourages et les effets prêts pour une nouvelle retouche ?"
+      "h": "66d4558f4982",
+      "t": "PhotoCraft vous permet de modifier gratuitement des fichiers Photoshop avec calques grâce à des outils et des raccourcis familiers. Il est encore en version alpha, travaillez donc sur une copie."
     },
     "rev:photocraft:choice": {
       "h": "8b24839d118a",
@@ -61,8 +61,8 @@
       "t": "PhotoCraft reprend la disposition, les raccourcis et la gestion des fichiers PSD de Photoshop dans un éditeur gratuit en alpha précoce, sans les plug-ins Photoshop, Remplissage génératif ni les détourages nets en un clic."
     },
     "rev:photocraft:v.intro": {
-      "h": "e0f24ef831bd",
-      "t": "Un titre peut rester modifiable dans Photoshop tout en se déplaçant de sa place au retour de **PhotoCraft**."
+      "h": "4190e8de6d61",
+      "t": "**PhotoCraft** convient bien pour des retouches photo personnelles. Gardez Photoshop si vous dépendez de ses modules complémentaires ou si le PSD d’un client doit s’afficher de manière parfaitement exacte."
     },
     "rev:photocraft:v.good[0]": {
       "h": "8d4d66e248dc",

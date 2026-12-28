@@ -53,8 +53,8 @@
       "t": "DeckCraft ist ein kostenloser Open-Source-Editor für Vorträge, die Sie selbst erstellen. Die Registerkarten, Miniaturansichten und Sprechernotizen sind dort, wo PowerPoint-Nutzer sie erwarten. Videos in einem Vortrag und komplexe Animationen müssen Sie vorher testen. Die Webversion kann keine Schriftarten verwenden, die auf Ihrem Computer installiert sind."
     },
     "rev:deckcraft:v.intro": {
-      "h": "bdf94d63dfdf",
-      "t": "Das Einfügen einer Gliederung in **DeckCraft** im Web kann Links und Fettdruck entfernen oder eine markierte Überschrift ersetzen."
+      "h": "daf140be2341",
+      "t": "**DeckCraft** platziert Folien und Vortragsnotizen dort, wo PowerPoint-Nutzer sie erwarten. Probe vor der Präsentation, besonders wenn das Deck benutzerdefinierte Schriftarten oder Animationen verwendet."
     },
     "rev:deckcraft:v.good[0]": {
       "h": "5574ede02ceb",

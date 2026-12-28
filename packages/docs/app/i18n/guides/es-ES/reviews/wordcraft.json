@@ -53,8 +53,8 @@
       "t": "WordCraft es un procesador de textos gratuito con las pestañas, los estilos y las herramientas de revisión de Word, pensado para documentos que escribes y editas por tu cuenta. No puede ejecutar macros de Word ni editar documentos en directo con otras personas."
     },
     "rev:wordcraft:v.intro": {
-      "h": "42b0f63af8e7",
-      "t": "Revisa los saltos de página antes de enviar un informe. Las tablas largas pueden añadir páginas a los PDF creados con la herramienta de línea de comandos de **WordCraft**."
+      "h": "4d347f9ee239",
+      "t": "**WordCraft** ofrece gratis herramientas conocidas de Word a quienes escriben por su cuenta. Conserva Word para macros o para editar un documento con compañeros de equipo en tiempo real."
     },
     "rev:wordcraft:v.good[0]": {
       "h": "ce9bb7a76d4a",

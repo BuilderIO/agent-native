@@ -53,8 +53,8 @@
       "t": "Agent-Native Calendar fügt die Planung über mehrere Konten, die Suche nach freien Zeiten und Buchungslinks auf Google Calendar hinzu. Sieh dir an, was die App hinzufügt und wo Google Calendar gewinnt."
     },
     "rev:calendar:v.intro": {
-      "h": "9b97c60ed3f6",
-      "t": "Terminplanung über Zeitzonen hinweg? **Agent-Native Calendar** zeigt beide Städteuhren nebeneinander und behält Termine in Google Calendar."
+      "h": "c8b7ff402761",
+      "t": "**Agent-Native Calendar** hilft dir, am Schreibtisch eine passende Zeit über mehrere Google-Kalender hinweg zu finden. Behalte Google Calendar auf deinem Smartphone für Benachrichtigungen."
     },
     "rev:calendar:v.good[0]": {
       "h": "6c04f3692d0e",

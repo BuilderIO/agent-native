@@ -57,8 +57,8 @@
       "t": "MarkText ist ein kostenloser Open-Source-Markdown-Editor, der deinen Text wie Typora direkt beim Schreiben formatiert. Er eignet sich für einfache Notizen. Prüfe Tabellen vor dem Speichern, und beachte, dass die Sicherheitsprüfung auf dem Mac den Download ablehnt."
     },
     "rev:marktext:v.intro": {
-      "h": "d2860e05cd95",
-      "t": "**MarkText** kann Text verlieren, wenn eine Tabelle mit einem senkrechten Strich in einer Zelle gespeichert wird. Mache zuerst eine Kopie."
+      "h": "8a817e3b4270",
+      "t": "**MarkText** eignet sich für kurze Notizen, wenn du die Live-Formatierung von Typora kostenlos nutzen möchtest. Sichere Tabellen vor dem Bearbeiten, besonders wenn eine Zelle einen senkrechten Strich enthält."
     },
     "rev:marktext:v.good[0]": {
       "h": "aa8cb93075af",
