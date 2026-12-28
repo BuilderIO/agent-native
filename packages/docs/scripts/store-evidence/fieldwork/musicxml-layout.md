@@ -2,14 +2,14 @@
 
 One AI judge saw 121 pages without app names. Sibelius First supplied print previews. The other programs supplied PDFs. The second set excludes files 09, 10 and 11, which originated in MuseScore.
 
-| App | Files | Good | Fair | Poor | First |
-| --- | ---: | ---: | ---: | ---: | ---: |
-| MuseScore Studio | 13 | 6 | 5 | 2 | 8 |
-| Sibelius First | 13 | 4 | 7 | 2 | 5 |
-| LilyPond | 10 | 2 | 3 | 5 | 0 |
-| MuseScore Studio excluding 09–11 | 10 | 4 | 5 | 1 | 7 |
-| Sibelius First excluding 09–11 | 10 | 2 | 6 | 2 | 3 |
-| LilyPond excluding 09–11 | 8 | 2 | 2 | 4 | 0 |
+| App                              | Files | Good | Fair | Poor | First |
+| -------------------------------- | ----: | ---: | ---: | ---: | ----: |
+| MuseScore Studio                 |    13 |    6 |    5 |    2 |     8 |
+| Sibelius First                   |    13 |    4 |    7 |    2 |     5 |
+| LilyPond                         |    10 |    2 |    3 |    5 |     0 |
+| MuseScore Studio excluding 09–11 |    10 |    4 |    5 |    1 |     7 |
+| Sibelius First excluding 09–11   |    10 |    2 |    6 |    2 |     3 |
+| LilyPond excluding 09–11         |     8 |    2 |    2 |    4 |     0 |
 
 MuseScore Studio preserved notes, rhythm, lyrics, dynamics, keys and time signatures across all 13 files. File 01 lost “Moderato”. All 13 exported to MusicXML, MIDI and PDF.
 
