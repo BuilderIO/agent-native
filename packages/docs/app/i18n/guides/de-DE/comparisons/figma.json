@@ -185,8 +185,8 @@
       "t": "**Ändere die Farbe eines Buttons an einer Stelle.** Alle vier verknüpften Kopien übernahmen die neue Farbe."
     },
     "alt:figma:app:figcraft.rev.bad[0]": {
-      "h": "480668e975b8",
-      "t": "**Ein Kunde sieht einen einfacheren Prototyp.** Beim Export der Webseite fehlen Scrollen und Overlays."
+      "h": "c142b766058b",
+      "t": "**Kunden sehen einen einfacheren Prototyp.** Der Web-Export von FigCraft 0.21.0 lässt Sie einen hohen Bildschirm scrollen, verzichtet aber auf Overlays und das Scrollen innerhalb eines Bildschirmbereichs."
     },
     "alt:figma:app:figcraft.rev.bad[1]": {
       "h": "2cc58f3e565f",
@@ -457,8 +457,8 @@
       "t": "Abspielbar, einfacher"
     },
     "alt:figma:compat.table.row[0].c[2]": {
-      "h": "c00b54b3b562",
-      "t": "Die .fig-Datei **verliert außerdem Kommentare, Maße und Entwicklerhinweise**. Der Web-Prototyp überspringt Scrollen und Overlays."
+      "h": "fb1d52572583",
+      "t": "Die .fig-Datei **verliert außerdem Kommentare, Maße und Entwicklerhinweise**. Im separaten Web-Export funktionierten Navigation und Back, nicht aber Overlays und das Scrollen innerhalb eines Bildschirms. Ein ganzer hoher Bildschirm ließ sich in 0.21.0 scrollen, in 0.20.0 jedoch nicht."
     },
     "alt:figma:compat.table.row[1].c[0]": {
       "h": "433a21e503da",

@@ -165,8 +165,8 @@
       "t": ". Não executamos nenhum dos dois servidores. O aplicativo de linha de comando do FigCraft executa o servidor local junto com o aplicativo de desktop ou sem uma janela, separadamente das instalações de Get no aplicativo web."
     },
     "rev:figcraft:method[7][0]": {
-      "h": "f407c60eee4f",
-      "t": "Verificamos quebra de linha, redimensionamento de camadas, visualização de desenvolvedor (incluindo espaçamento), alteração em um componente principal e um protótipo vinculado nos nossos próprios designs. Em um teste separado no FigCraft 0.21.0 para Mac, digitamos uma nova largura no inspetor para um frame importado do Figma. O inspetor mostrou Fill para ambas as dimensões após a importação. O botão Wrap parecia desligado, mas os itens quebraram de linha. Com Clip content ativado, o frame cresceu de 100 para apenas 104 pixels de altura, pouco demais para a terceira linha. Nossas descrições de protótipos exportados, comentários, aba Agent no desktop, plugins e histórico de versões vêm de "
+      "h": "92328019924d",
+      "t": "Verificamos quebra de linha, redimensionamento de camadas, visualização de desenvolvedor (incluindo espaçamento), alteração em um componente principal e um protótipo vinculado nos nossos próprios designs. Em um teste separado no FigCraft 0.21.0 para Mac, digitamos uma nova largura no inspetor para um frame importado do Figma. O inspetor mostrou Fill para ambas as dimensões após a importação. O botão Wrap parecia desligado, mas os itens quebraram de linha. Com Clip content ativado, o frame cresceu de 100 para apenas 104 pixels de altura, pouco demais para a terceira linha. Comparamos um protótipo no editor para Mac com sua página web exportada nas versões 0.20.0 e 0.21.0. Verificamos navegação, Back, sobreposições, rolagem dentro de uma tela e rolagem da tela inteira. Nossas descrições de comentários, aba Agent no desktop, plugins e histórico de versões vêm de "
     },
     "rev:figcraft:method[7][1]": {
       "h": "e9b967e26f7b",
@@ -221,8 +221,8 @@
       "t": "Mais simples que no Figma"
     },
     "rev:figcraft:compat.table.row[2].c[1]": {
-      "h": "19e53ba9b967",
-      "t": "Os protótipos exportados não incluem rolagem nem sobreposições. Não testamos esse recurso."
+      "h": "7238784d7a9d",
+      "t": "Navegação e Back funcionaram nas duas exportações web. Sobreposições e rolagem dentro de uma tela funcionaram apenas no editor. Uma tela inteira mais alta que seu frame rolou na exportação da 0.21.0, mas não na 0.20.0."
     },
     "rev:figcraft:story:back-in-figma.heading": {
       "h": "3332dad4e1bb",
@@ -337,8 +337,8 @@
       "t": "**O FigCraft dá conta de conferir a ordem das telas.** Vincule um botão à tela que ele deve abrir e, depois, reproduza o fluxo para encontrar uma etapa que esteja faltando antes de começar o desenvolvimento."
     },
     "rev:figcraft:story:clickable-prototype.b[1].t[0]": {
-      "h": "20138b5ee994",
-      "t": "É uma opção pior para um protótipo que você vai enviar a outra pessoa. Continue usando o Figma se um cliente precisar testar a rolagem ou as sobreposições, pois o FigCraft não inclui nenhum dos dois na exportação."
+      "h": "ce4c15f2f85d",
+      "t": "É uma escolha mais fraca para um protótipo que você envia a outra pessoa. Fique no Figma se um cliente precisar abrir sobreposições ou rolar dentro de parte de uma tela. O FigCraft 0.21.0 permite rolar uma tela alta inteira na exportação web."
     },
     "rev:figcraft:story:clickable-prototype.b[2].img[0].alt": {
       "h": "95a2a1fef4e8",
@@ -421,8 +421,8 @@
       "t": "O que o FigCraft mantém em um arquivo do Figma"
     },
     "rev:figcraft:note:prototypes": {
-      "h": "0995645c0960",
-      "t": "Vincule telas no FigCraft para percorrer um protótipo. A versão exportada não inclui rolagem nem sobreposições."
+      "h": "2ee1a73c9407",
+      "t": "Conecte telas no FigCraft para testar um protótipo. Na exportação web da 0.21.0, uma tela alta rolou por inteiro, mas faltaram sobreposições e rolagem dentro de uma tela."
     },
     "rev:figcraft:note:plugins": {
       "h": "4eb321b6a878",
