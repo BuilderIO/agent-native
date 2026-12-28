@@ -41,8 +41,8 @@
       "t": "**QCAD Community 最適合獨立完整的圖面。** 你可以修剪邊緣、為圓環加上剖面線，並繞著中心旋轉副本。\n\n連結其他圖面、儲存具名標註樣式，或在圖紙上增加視埠，都需要 Professional。\n\n缺失的許多列都是 AutoCAD 用於 3D 工作、連結表格和多圖紙專案的工具。"
     },
     "rev:qcad:takeaway": {
-      "h": "6ae9b304e50f",
-      "t": "**獨立完整的 DXF 圖面和單張圖紙 PDF，請使用 QCAD Community。** 你可以輸入座標、重複細節，並自行設定比例。\n\nProfessional 試用結束後，DWG 支援和到其他圖面的連結就會消失。\n\n它的「Features」評級反映與 AutoCAD 的比較，包括 3D 建模和圖紙組。簡單的 2D 圖面可以沒有那些功能。\n\n**如果工作必須以 DWG 傳回，請保留 AutoCAD。** 我們儲存的 DXF 遺失了符號與其數值之間的連結，圖紙也遺失了平面圖影像。"
+      "h": "81e4598678be",
+      "t": "**獨立完整的 DXF 圖面和單張圖紙 PDF，請使用 QCAD Community。** 你可以輸入座標、重複細節，並自行設定比例。\n\nProfessional 試用結束後，DWG 支援和到其他圖面的連結就會消失。如果偶爾需要 DWG，QCAD Professional 一次性費用為 $48。\n\n它的「Features」評級反映與 AutoCAD 的比較，包括 3D 建模和圖紙組。簡單的 2D 圖面可以沒有那些功能。\n\n**如果工作必須以 DWG 傳回，請保留 AutoCAD。** 我們儲存的 DXF 遺失了符號與其數值之間的連結，圖紙也遺失了平面圖影像。"
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",

@@ -185,28 +185,28 @@
       "t": "**MailCraft 適合懷念傳統 Outlook 的人**，真正要考驗的是您的工作場所是否允許它登入。"
     },
     "alt:outlook:app:mailcraft.rev.good[0]": {
-      "h": "2724c5f44386",
-      "t": "**請保留您原本的 Outlook 封存檔。** 透過 Agent-Native 安裝的 MailCraft 0.19.0 在 Mac 上拒絕了我們的合成 .pst 檔案。獨立的命令列工具在先前測試中曾成功匯入郵件。"
-    },
-    "alt:outlook:app:mailcraft.rev.good[1]": {
       "h": "f5efc8799459",
       "t": "**您可以在桌面應用程式中安排會議。** MailCraft 表示，使用 Microsoft 365 工作帳戶時，您可以傳送和回覆邀請、查看同事何時有空，並附上 Teams 連結。"
+    },
+    "alt:outlook:app:mailcraft.rev.good[1]": {
+      "h": "6f341c10bade",
+      "t": "**它是逃離新版 Outlook 的出口。**它保留經典版面，免費，並可在 Windows、Mac 和 Linux 上執行。"
     },
     "alt:outlook:app:mailcraft.rev.good[2]": {
       "h": "6f341c10bade",
       "t": "**它是逃離新版 Outlook 的出口。**它保留經典版面，免費，並可在 Windows、Mac 和 Linux 上執行。"
     },
     "alt:outlook:app:mailcraft.rev.bad[0]": {
-      "h": "d99ad76daa3e",
-      "t": "**你的公司可能不讓它進來。**有一人的工作帳戶拒絕了它，因為雇主不允許外部應用程式。請先問 IT 團隊。"
+      "h": "c8847e4ad9b6",
+      "t": "**它還很新。**MailCraft 最早於 2026 年 10 月推出。"
     },
     "alt:outlook:app:mailcraft.rev.bad[1]": {
-      "h": "8317456cf415",
-      "t": "**有些 Outlook.com 帳戶會讓寄出郵件卡在寄件匣中。** MailCraft 的開發商警告會有此情況。"
+      "h": "44fcf9429045",
+      "t": "**請保留原本的 Outlook 封存檔。**Agent-Native 中的 MailCraft 0.19.0 在 Mac 上拒絕了我們測試用的 .pst 檔。獨立的命令列工具在較早前的測試中成功匯入了郵件。"
     },
     "alt:outlook:app:mailcraft.rev.bad[2]": {
-      "h": "5c948ee38f15",
-      "t": "**有些日常工具還缺少。**沒有延後處理按鈕、快速步驟或專注收件匣，而且無法把郵件再存成 .pst。"
+      "h": "d99ad76daa3e",
+      "t": "**你的公司可能不讓它進來。**有一人的工作帳戶拒絕了它，因為雇主不允許外部應用程式。請先問 IT 團隊。"
     },
     "alt:outlook:app:mailcraft.rev.q[0].text": {
       "h": "330ad7bd855a",
@@ -615,6 +615,14 @@
     "alt:outlook:orig.rev.qa[0].sources[0]": {
       "h": "fc263971e9d7",
       "t": "適用於 Thunderbird 的 Quick Steps"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[3]": {
+      "h": "8317456cf415",
+      "t": "**有些 Outlook.com 帳戶會讓寄出郵件卡在寄件匣中。** MailCraft 的開發商警告會有此情況。"
+    },
+    "alt:outlook:app:mailcraft.rev.bad[4]": {
+      "h": "5c948ee38f15",
+      "t": "**有些日常工具還缺少。**沒有延後處理按鈕、快速步驟或專注收件匣，而且無法把郵件再存成 .pst。"
     }
   }
 }

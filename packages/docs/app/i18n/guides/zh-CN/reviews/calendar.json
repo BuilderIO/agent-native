@@ -397,8 +397,8 @@
       "t": "Google 在部分方案中提供此功能，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 会向预约者发送提醒邮件。"
     },
     "rev:calendar:note:questions": {
-      "h": "a35a93131730",
-      "t": "Agent-Native Calendar 的预约页面也支持自定义问题。在 Google Calendar 中，您可以为预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。"
+      "h": "d8f445658d77",
+      "t": "Agent-Native Calendar 的代码支持自定义预约问题。我们尚未实际试用。在 Google Calendar 中，您可以为预约页面添加问题。Workspace Frontline 和 Essentials 不包含预约页面。"
     },
     "rev:calendar:note:payments": {
       "h": "51db7d381423",
@@ -469,8 +469,8 @@
       "t": "Agent-Native Calendar 的周视图，两个时区旁边有三个日程：Studio planning、Review new concepts 和 Design workshop"
     },
     "rev:calendar:perf": {
-      "h": "6d7e8494cf11",
-      "t": "**Agent-Native Calendar 只用了几秒就导入了整个日历。Thunderbird 几乎花了三分钟。**在同一台 Mac 上，Agent-Native Calendar 切换月份也更快，而 Thunderbird 在查找活动方面稍快一些。"
+      "h": "4c05a5453748",
+      "t": "**Agent-Native Calendar 找到五个已知活动所用的时间约为 Google Calendar 的三分之一。**"
     },
     "rev:calendar:story:week-planning.b[0].t[0]": {
       "h": "6ea373b478fc",

@@ -69,20 +69,20 @@
       "t": "**针对 Microsoft 365 工作账户的会议安排。**其桌面应用会检查同事的空闲时间、发送带 Teams 链接的邀请、跟踪回复并建议另一个时间，不过你无法预订会议室。"
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "b3d378f3e0de",
-      "t": "**在 Mac 之外，Get 打开的浏览器收件箱无法连接实时邮件。** 它读取示例邮件和本地 .eml 或 .mbox 文件。在 Mac 上，Get 从源代码构建原生应用，并保留浏览器邮箱不变。该版本中的实时账户仍未经验证。"
+      "h": "eecec752a817",
+      "t": "**在 Mac 之外，Get 打开的浏览器收件箱无法连接实时邮件。** 在 Mac 上，它会构建 Mac 应用，而我们尚未在其中测试实时账户。"
     },
     "rev:mailcraft:v.bad[1]": {
+      "h": "c8847e4ad9b6",
+      "t": "**它还很新。** MailCraft 首次发布于 2026 年 10 月。"
+    },
+    "rev:mailcraft:v.bad[2]": {
       "h": "169567419b96",
       "t": "**你的工作账户或 Outlook.com 账户可能会拦截登录或发送。**雇主可能需要在 Microsoft 365 中允许第三方应用，而且 MailCraft 的作者提醒，许多较新的 Outlook.com 账户能收邮件但不能发邮件。"
     },
-    "rev:mailcraft:v.bad[2]": {
+    "rev:mailcraft:v.bad[3]": {
       "h": "db6f640e14c9",
       "t": "**缺少 Focused Inbox、Quick Steps 和 Snooze。**在桌面应用中，Gmail 账户保留 Gmail 的分组，其他账户的规则则需要你自己制定。"
-    },
-    "rev:mailcraft:v.bad[3]": {
-      "h": "6663c1cbe7c0",
-      "t": "**关着时很安静，手机覆盖有限。**提醒和新邮件通知只在 MailCraft 运行时出现（有一项设置可让它在后台运行），定时邮件若它不在运行就会晚发；它没有 iPhone 应用，Android 只支持 Microsoft 账户。"
     },
     "rev:mailcraft:win.alt": {
       "h": "85e53decaec4",
@@ -467,6 +467,10 @@
     "rev:mailcraft:quickTake": {
       "h": "ed4bd5031984",
       "t": "切换之前先确认版本。在 Mac 之外，获取会在没有实时邮件的浏览器里打开 **MailCraft**。"
+    },
+    "rev:mailcraft:v.bad[4]": {
+      "h": "6663c1cbe7c0",
+      "t": "**关着时很安静，手机覆盖有限。**提醒和新邮件通知只在 MailCraft 运行时出现（有一项设置可让它在后台运行），定时邮件若它不在运行就会晚发；它没有 iPhone 应用，Android 只支持 Microsoft 账户。"
     }
   }
 }

@@ -413,8 +413,8 @@
       "t": "**文字、大小和位置全都是滤镜。**一位评测者表示这些需要花时间学习，并建议在 YouTube 上快速搜索诸如为人脸打码之类的操作教程。"
     },
     "alt:premiere-pro:app:shotcut.rev.bad[1]": {
-      "h": "e0bdf42616f8",
-      "t": "**它的剪辑列表太简单，不适合交接。** Shotcut 的剪辑决策列表（EDL）只包含一个视频轨道，通常不包含标题、效果和调色调整。"
+      "h": "034ced982e8f",
+      "t": "**退出前请先关闭项目。** 每次我们未关闭项目就直接退出时，Shotcut 都会崩溃。"
     },
     "alt:premiere-pro:app:shotcut.rev.q[0].text": {
       "h": "977b5d63b7e2",
@@ -609,12 +609,12 @@
       "t": "Kevin MacLeod"
     },
     "orig:premiere-pro:ch[0].fit": {
-      "h": "fb2893e3e94f",
-      "t": "适合在 Linux 上使用完整的剪辑软件"
+      "h": "69c06f9593bf",
+      "t": "适合在一款免费应用中完成剪辑、调色和音频处理，非开源"
     },
     "orig:premiere-pro:ch[1].fit": {
-      "h": "766c3c92273a",
-      "t": "适合剪辑长录音且不损失画质"
+      "h": "fb2893e3e94f",
+      "t": "适合在 Linux 上使用完整的剪辑软件"
     },
     "orig:premiere-pro:st:filmcraft-vertical.heading": {
       "h": "228118e75f65",
@@ -941,8 +941,8 @@
       "t": "Kdenlive 的打开和导入时间包括它自己的小提示，这些提示在全部加载完成后才消失。去掉这些提示，Kdenlive 会得 D（30.1）。"
     },
     "cmp:premiere-pro:trial.summary": {
-      "h": "6edfcfd71ff1",
-      "t": "2026 年 12 月 27 日，我们在同一台 Mac 上用相同的片段为四款编辑器计时。没有看到任何时间的 AI 模型检查了每一步在哪里结束。Premiere Pro 的第四轮在最后一个计时步骤之后停止，我们保留了这一轮的时间。Premiere Pro 跑了五轮，另外三款编辑器各跑三轮。评级采用中间时间。Premiere Pro 打开项目时，有两轮用了约 1.5 秒，另外三轮用了约 6 秒。如果只算前三轮，它的评级是 C（62.0）。项目打开约五秒后，Premiere Pro 的“Progress Dashboard”图标会再变化一次。我们没有计入这第二次变化。如果计入，Premiere Pro 会得 D（38.1）。Kdenlive 的打开和导入时间包括它自己的小提示，这些提示在全部加载完成后才消失。去掉这些提示，Kdenlive 会得 D（30.1）。 这里的评分来自包含 Premiere Pro 的四款编辑器测试。我们在 FilmCraft、Kdenlive 和 Shotcut 的评测中采用了之前的 CapCut 测试结果，那次比较的编辑器组合不同。"
+      "h": "9fc4ca0e7c69",
+      "t": "**FilmCraft 打开项目最快，不到半秒，而 Premiere Pro 需要约六秒。** 四款应用都在 10 秒内导出了一分钟的 H.264 视频。这里的评级来自包含 Premiere Pro 的测试。FilmCraft、Kdenlive 和 Shotcut 的评测使用了另一项测试。"
     },
     "cmp:premiere-pro:trial.gn[FilmCraft]": {
       "h": "ad9a71298879",
@@ -987,6 +987,18 @@
     "cmp:premiere-pro:speed[FilmCraft]": {
       "h": "2c7bfd805ca5",
       "t": "FilmCraft 在我们与 CapCut 的测试中获得了速度字母评级。Premiere Pro 未包含在该测试中。FilmCraft 的速度评级适用于 Mac 应用。Get 安装的是网页版，因此感受可能不同。CapCut 从主屏幕启动，必须构建其编辑器。FilmCraft、Shotcut 和 Kdenlive 启动时已打开一个空编辑器。"
+    },
+    "alt:premiere-pro:app:shotcut.rev.bad[2]": {
+      "h": "e0bdf42616f8",
+      "t": "**它的剪辑列表太简单，不适合交接。** Shotcut 的剪辑决策列表（EDL）只包含一个视频轨道，通常不包含标题、效果和调色调整。"
+    },
+    "orig:premiere-pro:ch[2].fit": {
+      "h": "766c3c92273a",
+      "t": "适合剪辑长录音且不损失画质"
+    },
+    "alt:premiere-pro:app:filmcraft.rev.bad[3]": {
+      "h": "ec8351968a80",
+      "t": "**处理 4K 素材时可能会中断。** FilmCraft 在处理 4K 片段时中断了两次，其中一次发生在导出结束时。"
     }
   }
 }

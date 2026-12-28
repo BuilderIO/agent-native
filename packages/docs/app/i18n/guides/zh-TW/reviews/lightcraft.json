@@ -365,8 +365,8 @@
       "t": "**使用 Mac 應用程式匯入 Lightroom 目錄。** 網頁版無法匯入目錄或選取預設檔案，而且大型 RAW 檔案的匯出屢次導致程式當機。\n\n並排的日出比較畫面顯示的是 Mac 應用程式，圖庫備份訊息則來自網頁版。"
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Agent-Native 版本有何不同"
+      "h": "ad5ba8b6faee",
+      "t": "下載 LightCraft 桌面版應用程式"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",

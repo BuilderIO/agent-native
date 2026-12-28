@@ -45,8 +45,8 @@
       "t": "**在 ComfyUI 中，您可以根据任务选择模型**，无论是画漫画、放大照片还是制作视频。在 Midjourney 中，您可以输入几个词开始创作，再通过给图片排序来调整风格。"
     },
     "rev:comfyui:takeaway": {
-      "h": "6f20fcc29a38",
-      "t": "**在整个目录里重复做同样的编辑，或要让客户图片留在你电脑上，选 ComfyUI。** 已保存的工作流可以让每张照片共用同样的步骤。\n\n**想从提示词探索想法而不是挑模型，保留 Midjourney。** 本地生成需要 Apple silicon 和足够内存（Mac 上推荐 16 GB），而不是 Midjourney 每月 $10 的 Basic 套餐。\n\n如果你想本地生成且表单更简单、有引导式入门模型，另一个免费选择是 InvokeAI。"
+      "h": "74e4cccfb421",
+      "t": "**在整个目录里重复做同样的编辑，选 ComfyUI**，或当你需要让客户图片留在自己电脑上时也适合它。已保存的工作流可以让每张照片共用同样的步骤。\n\n**想从提示词探索想法而不是挑模型，保留 Midjourney。** 本地生成需要较新的显卡，或配备 16 GB 内存的 Apple silicon Mac，而不是 Midjourney 每月 $10 的 Basic 套餐。\n\n如果你想本地生成且表单更简单、有引导式入门模型，另一个免费选择是 InvokeAI。"
     },
     "rev:comfyui:feedback": {
       "h": "cc2c8a9399ec",

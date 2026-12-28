@@ -181,12 +181,12 @@
       "t": "**笔记在 Memos 外也能读。** 它的导出格式每条存 Markdown 文件，附件单独存。"
     },
     "alt:apple-notes:app:memos.rev.bad[0]": {
-      "h": "688d8fbc17e9",
-      "t": "**共享清单很弱。** 一位 Memos 用户报告，和他共享清单的人点不了勾。"
+      "h": "5ab98dfe40d0",
+      "t": "**写长笔记需要修改设置。** 默认情况下，单条备忘录上限为 8 KiB，管理员可以提高该限制。"
     },
     "alt:apple-notes:app:memos.rev.bad[1]": {
-      "h": "3f03cbdf7d16",
-      "t": "**得你自己守着它跑。** 更新前数据库和附件备份很重要，导出还丢账户和设置。"
+      "h": "688d8fbc17e9",
+      "t": "**共享清单很弱。** 一位 Memos 用户报告，和他共享清单的人点不了勾。"
     },
     "alt:apple-notes:app:memos.rev.q[0].text": {
       "h": "0925073638b3",
@@ -591,6 +591,22 @@
     "gr:alternatives/apple-notes:Apple Notes:Overall.st": {
       "h": "6cd49c0652e4",
       "t": "暂时无法测试"
+    },
+    "alt:apple-notes:app:memos.rev.bad[2]": {
+      "h": "3f03cbdf7d16",
+      "t": "**得你自己守着它跑。** 更新前数据库和附件备份很重要，导出还丢账户和设置。"
+    },
+    "orig:apple-notes:ch[0].fit": {
+      "h": "d6e8178a6e17",
+      "t": "适合在设备上以 Markdown 文件形式保存免费笔记，非开源"
+    },
+    "orig:apple-notes:ch[1].fit": {
+      "h": "53aecb435330",
+      "t": "适合可在多设备间同步的免费开源笔记"
+    },
+    "orig:apple-notes:ch[2].fit": {
+      "h": "c2249043c094",
+      "t": "适合免费快速记录与共享清单，非开源"
     }
   }
 }

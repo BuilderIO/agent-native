@@ -5,8 +5,8 @@
       "t": "**Thunderbird 可以編輯你的 Google 日程。** 你的公開預約頁面和付款留在應用之外。"
     },
     "alt:google-calendar:quickTake": {
-      "h": "9667196964ab",
-      "t": "**Google Calendar** 適合客戶預約或你按時間收費時。**Thunderbird** 在桌面免費顯示同一批日程。**Agent-Native Calendar** 處理訪客選時間；收款未確認。"
+      "h": "821937283989",
+      "t": "**保留 Google Calendar** 以在符合資格的方案中使用付費預約。**Thunderbird** 讓你在桌面上編輯 Google 活動。**Agent-Native Calendar** 讓訪客自行挑選時間。"
     },
     "alt:google-calendar:overview": {
       "h": "c0503cb92edf",
@@ -197,8 +197,8 @@
       "t": "**邀請對象可以自行選擇時間。**他們可以從 Agent-Native Calendar 中選擇你開放預約的時段。"
     },
     "alt:google-calendar:app:calendar.rev.bad[0]": {
-      "h": "32ac46b937d4",
-      "t": "**收款與自訂問題尚未確認。** 我們無法確認 Agent-Native Calendar 是否讓你收款或向賓客提出你自己的問題。"
+      "h": "b00d82490b23",
+      "t": "**訪客可能會看到無法預約的時段。**在我們的本機副本中，有兩個時段看似空閒，但預約時卻顯示已被占用。我們尚未檢查即時 Google 同步或代管預約。"
     },
     "alt:google-calendar:app:calendar.rev.qa[0].q": {
       "h": "a0004c7e5575",
@@ -325,8 +325,8 @@
       "t": "Google 在部分方案中提供這些通知，例如 Google One Premium 和 Workspace Business Standard。Agent-Native Calendar 會寄送提醒給預約者。Thunderbird 桌面日曆沒有預約頁面。Appointment 會在訪客預約或變更預約時寄送電子郵件。我們沒有在 Appointment 中找到會議前的提醒郵件。"
     },
     "cmp:google-calendar:row:questions.note": {
-      "h": "f90eba39ed98",
-      "t": "Agent-Native Calendar 的預約頁面也能設定自訂問題。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。Thunderbird 桌面日曆沒有預約頁面。Appointment 只會向預約者詢問姓名、電子郵件地址、時區和語言，沒有設定自訂問題的選項。"
+      "h": "a1290fd01aca",
+      "t": "Agent-Native Calendar 的程式碼支援自訂預約問題，我們尚未實際測試。在 Google Calendar 中，您可以為預約頁面新增問題。Workspace Frontline 和 Essentials 不包含預約頁面。Thunderbird 桌面日曆沒有預約頁面。Appointment 只會向預約者詢問姓名、電子郵件地址、時區和語言，沒有設定自訂問題的選項。"
     },
     "cmp:google-calendar:row:payments.note": {
       "h": "cbec70e4f702",
@@ -583,6 +583,14 @@
     "cmp:google-calendar:add[1].gn[Thunderbird]": {
       "h": "36b8afe0db88",
       "t": "我們將 Thunderbird 行事曆與 Agent-Native Calendar 進行計時比較。其郵件結果來自另一項測試。"
+    },
+    "alt:google-calendar:app:calendar.rev.bad[1]": {
+      "h": "3abc55b7e469",
+      "t": "**沒有收款、工作清單或手機應用程式。** 若需要這些功能，請繼續使用 Google Calendar。"
+    },
+    "alt:google-calendar:app:calendar.rev.bad[2]": {
+      "h": "d7ad789d8f94",
+      "t": "**無法從檔案匯入重複活動。** 我們嘗試的四個檔案全都被拒絕了。"
     }
   }
 }

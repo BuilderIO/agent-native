@@ -65,8 +65,8 @@
       "t": "**你可以在多台设备上共用同一套配置。** 如果你自行托管 code-server，就能通过另一台笔记本电脑或连接键盘的 iPad 使用这些工具。"
     },
     "rev:code-server:v.good[2]": {
-      "h": "6914a8eac1c2",
-      "t": "**你可以修改编辑器本身。** Coder 会发布 code-server 的源代码，因此你可以按需调整并托管自己的副本。"
+      "h": "dff21d1d6f00",
+      "t": "**你可以修改编辑器本身。** 开发 code-server 的 Coder 公开了其源代码，因此你可以按需调整并托管自己的副本。"
     },
     "rev:code-server:v.bad[0]": {
       "h": "7e9efcdb2a25",

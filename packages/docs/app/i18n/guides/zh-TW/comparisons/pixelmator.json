@@ -457,8 +457,8 @@
       "t": "適合在瀏覽器中快速編輯 PSD"
     },
     "orig:pixelmator:perf.summary": {
-      "h": "25dbcb63f643",
-      "t": "**Pixelmator Pro 開啟並調整我們大型 PSD 尺寸的速度更快**，因此開始編輯前的等待時間更短。兩款應用程式都在不到三秒內匯出了 PNG。\n\n速度等級涵蓋 Compositor 1.9.5 與 Pixelmator Pro。本頁多數 Compositor 功能來自 2.1.1。\n\n對於 PhotoCraft，速度等級反映的是在獨立比較中使用的另一張圖片。"
+      "h": "8f6fb8848041",
+      "t": "**Pixelmator Pro 開啟並調整我們大型 PSD 尺寸的速度更快**，因此開始編輯前的等待時間更短。在該張圖片上，兩款應用程式都在不到三秒內匯出了 PNG。\n\n速度等級涵蓋 Compositor 1.9.5 與 Pixelmator Pro。本頁多數 Compositor 功能來自 2.1.1。\n\n對於 PhotoCraft，速度等級反映的是在獨立比較中使用的另一張圖片。"
     },
     "orig:pixelmator:perf.scope": {
       "h": "ed9fc251a7ba",
@@ -665,8 +665,8 @@
       "t": "Hacker News，2026"
     },
     "cmp:pixelmator:trial.summary": {
-      "h": "25dbcb63f643",
-      "t": "**Pixelmator Pro 開啟並調整我們大型 PSD 尺寸的速度更快**，因此開始編輯前的等待時間更短。兩款應用程式都在不到三秒內匯出了 PNG。\n\n速度等級涵蓋 Compositor 1.9.5 與 Pixelmator Pro。本頁多數 Compositor 功能來自 2.1.1。\n\n對於 PhotoCraft，速度等級反映的是在獨立比較中使用的另一張圖片。"
+      "h": "8f6fb8848041",
+      "t": "**Pixelmator Pro 開啟並調整我們大型 PSD 尺寸的速度更快**，因此開始編輯前的等待時間更短。在該張圖片上，兩款應用程式都在不到三秒內匯出了 PNG。\n\n速度等級涵蓋 Compositor 1.9.5 與 Pixelmator Pro。本頁多數 Compositor 功能來自 2.1.1。\n\n對於 PhotoCraft，速度等級反映的是在獨立比較中使用的另一張圖片。"
     },
     "cmp:pixelmator:trial.method": {
       "h": "f663d16ca270",
@@ -765,20 +765,20 @@
       "t": "PhotoCraft 匯出完整 PNG 最快。Compositor 儲存圖層 PSD 最快。這些結果未計入主要評級。"
     },
     "cmp:pixelmator:add[0].method": {
-      "h": "57e32749c31c",
-      "t": "我們在配備 48 GB 記憶體、執行 macOS 27.2 的 M5 Mac 上開啟同一份三圖層 PSD。開啟過程中包含選取另一圖層，並確認 PhotoCraft 的記憶體提示。計時範圍涵蓋從儲存對話框顯示到最後檔案寫入完成之間的工作。九份已儲存的 PSD 重新開啟後，三個具名圖層都完整保留。"
+      "h": "8c56fd6b0512",
+      "t": "我們在配備 48 GB 記憶體、執行 macOS 27.2 的 M5 Mac 上開啟同一份三圖層 PSD。開啟過程中包含選取另一圖層，並確認 PhotoCraft 的記憶體提示。計時範圍涵蓋從儲存對話框顯示到最後檔案寫入完成之間的工作。九份已儲存的 PSD 重新開啟後，三個具名圖層都完整保留。這項測試的評級取決於是否計入儲存視窗期間的工作：若不計入，Pixelmator Pro 將獲得 A (100)，Compositor (74.5) 與 PhotoCraft (73.9) 則獲得 C。"
     },
     "cmp:pixelmator:add[0].gn[Pixelmator Pro]": {
-      "h": "3fae2434e436",
-      "t": "這個評級取決於計時範圍。Pixelmator Pro 和 PhotoCraft 在儲存視窗開啟時仍持續運作，而我們將這段時間計入。若不計入這段時間，Pixelmator Pro 將獲得 A (100)，Compositor (74.5) 與 PhotoCraft (73.9) 則獲得 C。我們無法確定使用者實際需要等待其中多少處理時間。"
+      "h": "272e81a301ff",
+      "t": "計時包含應用程式在儲存視窗開啟時所做的工作。"
     },
     "cmp:pixelmator:add[0].gn[Compositor]": {
-      "h": "3fae2434e436",
-      "t": "這個評級取決於計時範圍。Pixelmator Pro 和 PhotoCraft 在儲存視窗開啟時仍持續運作，而我們將這段時間計入。若不計入這段時間，Pixelmator Pro 將獲得 A (100)，Compositor (74.5) 與 PhotoCraft (73.9) 則獲得 C。我們無法確定使用者實際需要等待其中多少處理時間。"
+      "h": "272e81a301ff",
+      "t": "計時包含應用程式在儲存視窗開啟時所做的工作。"
     },
     "cmp:pixelmator:add[0].gn[PhotoCraft]": {
-      "h": "3fae2434e436",
-      "t": "這個評級取決於計時範圍。Pixelmator Pro 和 PhotoCraft 在儲存視窗開啟時仍持續運作，而我們將這段時間計入。若不計入這段時間，Pixelmator Pro 將獲得 A (100)，Compositor (74.5) 與 PhotoCraft (73.9) 則獲得 C。我們無法確定使用者實際需要等待其中多少處理時間。"
+      "h": "272e81a301ff",
+      "t": "計時包含應用程式在儲存視窗開啟時所做的工作。"
     }
   }
 }

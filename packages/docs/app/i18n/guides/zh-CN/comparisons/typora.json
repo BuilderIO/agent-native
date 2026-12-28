@@ -153,8 +153,8 @@
       "t": "**保存 Word 文件需要额外设置。** MarkText 需要另行安装一款名为 Pandoc 的免费工具，并在设置中启用它的菜单。"
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "ba8bf97b8b00",
-      "t": "**你的 Mac 可能一开始会拦住 MarkText。** Mac 下载包没有签名，所以在你允许之前，macOS 可能会拒绝打开它。"
+      "h": "03f141af9790",
+      "t": "**我们的 Mac 拦住了 MarkText 的下载包。** 它没有签名，所以在打开前你可能需要手动允许。"
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",

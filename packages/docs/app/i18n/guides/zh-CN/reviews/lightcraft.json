@@ -365,8 +365,8 @@
       "t": "**请使用 Mac 应用导入 Lightroom 目录。** 网页版应用无法导入目录，也无法选择预设文件，而且大型 RAW 文件导出时多次崩溃。\n\n并排日出对比图展示的是 Mac 应用。图库备份提示消息来自网页版应用。"
     },
     "rev:lightcraft:qa[5][2]": {
-      "h": "5f82c8293a8e",
-      "t": "Agent-Native 版本有何不同"
+      "h": "ad5ba8b6faee",
+      "t": "下载 LightCraft 桌面应用"
     },
     "rev:lightcraft:rep:fb[0].love": {
       "h": "0c16ef8d9df6",

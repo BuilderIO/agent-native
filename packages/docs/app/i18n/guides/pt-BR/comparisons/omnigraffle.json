@@ -417,8 +417,8 @@
       "t": "Aceita apenas texto DOT"
     },
     "alt:omnigraffle:compat.table.row[1].c[2]": {
-      "h": "426e49e6dc8e",
-      "t": "Não é possível arrastar caixas no Graphviz Online, então edite o texto DOT ou troque o layout. O OmniGraffle lista importação parcial de DOT, **mas o arquivo que testamos não abriu**."
+      "h": "e2b3aa70d4fd",
+      "t": "Não é possível arrastar caixas no Graphviz Online, então edite o texto DOT ou troque o layout. O OmniGraffle 7.26.1 importou nosso arquivo DOT com seus rótulos, embora leia apenas parte da linguagem."
     },
     "orig:omnigraffle:win.alt": {
       "h": "49189b596706",

@@ -69,20 +69,20 @@
       "t": "**適用於 Microsoft 365 工作帳號的會議排程。** 它的桌面應用程式會檢查同事的空閒時間、寄出附 Teams 連結的邀請、追蹤回覆，並建議另一個時間，不過你無法預訂會議室。"
     },
     "rev:mailcraft:v.bad[0]": {
-      "h": "b3d378f3e0de",
-      "t": "**在 Mac 之外，Get 會開啟一個無法連接到即時郵件的瀏覽器收件匣。** 它會讀取範例訊息和本機的 .eml 或 .mbox 檔案。在 Mac 上，Get 會從原始碼建置原生應用程式，並保留你的瀏覽器信箱不動。該版本中的即時帳戶仍未經查證。"
+      "h": "eecec752a817",
+      "t": "**在 Mac 之外，Get 會開啟一個沒有即時郵件的瀏覽器收件匣。**在 Mac 上，它會建置 Mac 應用程式，但我們尚未在其中測試即時帳戶。"
     },
     "rev:mailcraft:v.bad[1]": {
+      "h": "c8847e4ad9b6",
+      "t": "**它還很新。**MailCraft 最早於 2026 年 10 月推出。"
+    },
+    "rev:mailcraft:v.bad[2]": {
       "h": "169567419b96",
       "t": "**你的工作帳號或 Outlook.com 帳號可能會封鎖登入或寄信。** 雇主可能需要在 Microsoft 365 中允許第三方應用程式，而 MailCraft 的製作者警告，許多較新的 Outlook.com 帳號能收信，但無法寄信。"
     },
-    "rev:mailcraft:v.bad[2]": {
+    "rev:mailcraft:v.bad[3]": {
       "h": "db6f640e14c9",
       "t": "**缺少 Focused Inbox、Quick Steps 和 Snooze。** 在桌面應用程式中，Gmail 帳號保留 Gmail 的分組，其他帳號的規則則要由你自己建立。"
-    },
-    "rev:mailcraft:v.bad[3]": {
-      "h": "6663c1cbe7c0",
-      "t": "**關閉後很安靜，手機涵蓋也有限。** 提醒和新郵件警示只會在 MailCraft 執行時出現（有一個設定能讓它在背景繼續執行），若沒有執行，排程郵件會晚寄，而且沒有 iPhone 應用程式；Android 只支援 Microsoft 帳號。"
     },
     "rev:mailcraft:win.alt": {
       "h": "85e53decaec4",
@@ -467,6 +467,10 @@
     "rev:mailcraft:quickTake": {
       "h": "ed4bd5031984",
       "t": "切換之前先確認版本。在 Mac 之外，取得會在沒有即時郵件的瀏覽器裡開啟 **MailCraft**。"
+    },
+    "rev:mailcraft:v.bad[4]": {
+      "h": "6663c1cbe7c0",
+      "t": "**關閉後很安靜，手機涵蓋也有限。** 提醒和新郵件警示只會在 MailCraft 執行時出現（有一個設定能讓它在背景繼續執行），若沒有執行，排程郵件會晚寄，而且沒有 iPhone 應用程式；Android 只支援 Microsoft 帳號。"
     }
   }
 }

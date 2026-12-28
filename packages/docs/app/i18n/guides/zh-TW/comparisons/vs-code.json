@@ -5,8 +5,8 @@
       "t": "**你應該保留檔案的哪個版本？** 合併時，VS Code 將衝突的雙方放在結果上方。"
     },
     "alt:vs-code:quickTake": {
-      "h": "4580a0a2b877",
-      "t": "**VS Code** 適合目錄規模、Copilot、Live Share 和筆記本。**VS Code (OSS)** 適合沒有內建 Copilot 的 Open VSX 代理。**Zed** 適合速度、Vim 和即時協作。"
+      "h": "6600b1a6bd85",
+      "t": "**VS Code** 適合目錄規模、Copilot、Live Share 和筆記本。**VS Code (OSS)** 適合 Open VSX 代理。**Zed** 適合速度、Vim 和即時協作。"
     },
     "alt:vs-code:overview": {
       "h": "27fa375708e3",
@@ -225,8 +225,8 @@
       "t": "這和 VSCodium 有什麼不同？"
     },
     "alt:vs-code:app:code-server.rev.qa[3].a": {
-      "h": "0e487ca45e27",
-      "t": "**「應用程式與模組」中的 VS Code (OSS) 會在 Agent-Native 內開啟；VSCodium 則會在自己的視窗中開啟。** 兩者都以 VS Code 的開放核心為基礎建置。"
+      "h": "3c39192aaaa0",
+      "t": "**「應用程式與模組」中的版本是 Coder 的 code-server，會在 Agent-Native 內開啟；VSCodium 則會在自己的視窗中開啟。** 兩者都以 VS Code 的開放核心為基礎建置。"
     },
     "alt:vs-code:app:code-server.rev.qa[3].sources[0]": {
       "h": "56d02bcd0129",
@@ -733,12 +733,12 @@
       "t": "VS Code (OSS) 可以執行這些擴充功能，但它從名為 Open VSX 的開放市集取得擴充功能，而非 Microsoft 的市集。多數熱門擴充功能都找得到。Zed 無法執行這些擴充功能。Cursor 也使用 Open VSX，並以自家的擴充功能取代部分 Microsoft 擴充功能。"
     },
     "cmp:vs-code:row:ai.note": {
-      "h": "3d60bd33d491",
-      "t": "VS Code 內建 Copilot。Zed 和 Cursor 有自己的代理。VS Code (OSS) 沒有內建 Copilot。Microsoft 沒有開放 Copilot 後端服務的原始碼，而 OSS 版本也沒有 Microsoft 登入功能可供使用。"
+      "h": "fca0bc088688",
+      "t": "VS Code 內建 Copilot。Zed 和 Cursor 有自己的代理。我們無法確認 Copilot 是否能在 Get 安裝的 VS Code (OSS) 版本中運作。"
     },
     "cmp:vs-code:row:predictions.note": {
-      "h": "47b725dcec29",
-      "t": "在 VS Code 中，Copilot 會建議您接下來的編輯內容。Zed 可讓您選擇服務商。Cursor Tab 也有這項功能，還能跨檔案提供建議。VS Code (OSS) 沒有 Copilot，因此沒有自己的編輯預測功能。"
+      "h": "99c9c20102a4",
+      "t": "在 VS Code 中，Copilot 會建議您接下來的編輯內容。Zed 可讓您選擇服務商。Cursor Tab 也有這項功能，還能跨檔案提供建議。我們無法確認 VS Code (OSS) 是否提供這些功能。"
     },
     "cmp:vs-code:row:tests.note": {
       "h": "84914aacfa3c",
@@ -821,8 +821,8 @@
       "t": "VS Code、VS Code (OSS) 和 Zed 都能透過 Ollama 等工具使用在自己電腦上執行的模型。VS Code (OSS) 使用的是執行它的那台電腦，免費的 Cline 擴充功能則負責連接模型。Cline 在 Cursor 中也能使用。"
     },
     "cmp:vs-code:row:ai-off.note": {
-      "h": "1c532545612f",
-      "t": "VS Code 和 Zed 各有一項設定，可關閉內建的 AI 工具。VS Code (OSS) 沒有隨附 Copilot，因此沒有內建 AI 工具需要關閉；您可以在設定中關閉它的聊天檢視。在 Cursor 中，您可以關閉 Tab 建議。"
+      "h": "efb836a2ce05",
+      "t": "VS Code 和 Zed 各有一項設定，可隱藏內建的 AI 工具。在 VS Code (OSS) 中，您可以在設定中關閉聊天檢視。在 Cursor 中，您可以關閉 Tab 建議。"
     },
     "cmp:vs-code:row:browser.note": {
       "h": "9bdc16054579",

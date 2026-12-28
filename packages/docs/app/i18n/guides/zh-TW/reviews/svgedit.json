@@ -109,8 +109,8 @@
       "t": "我們使用 SVG-Edit 7.5.0。Illustrator 將 21 張已發佈的圖稿匯出為 SVG。我們逐一在 SVG-Edit 中開啟每個 SVG，確認外觀正確後修改一個部分並儲存，再檢查能否在 Illustrator 中重新開啟，且不出現修復提示、修改內容仍在，外觀也正確。其中一張圖稿原本就無法正常使用，因此我們沒有在 Illustrator 中開啟它。我們不計入 Illustrator 自己的 SVG 版本也會出現的差異。這項判斷影響了兩張圖稿。兩個不同的 AI 模型比較了圖片。若兩者意見不同，另一位讀者會使用其中一個模型做出判斷。我們排除了一張圖稿，因為它也包含在這組的另一張圖稿中，最後留下 20 張。"
     },
     "rev:svgedit:compat.heading": {
-      "h": "22587656045c",
-      "t": "SVG-Edit 能開啟 Illustrator 檔案嗎？"
+      "h": "7874849bdb71",
+      "t": "Illustrator 圖稿存成 SVG 後能保持完整嗎？"
     },
     "rev:svgedit:compat.body": {
       "h": "8472478d89f8",

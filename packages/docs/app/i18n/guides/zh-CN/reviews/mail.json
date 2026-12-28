@@ -37,32 +37,32 @@
       "t": "功能"
     },
     "rev:mail:tradeoff": {
-      "h": "66cc84487fe6",
-      "t": "**Agent-Native Mail 把多个 Gmail 账户集中到你电脑上的一个收件箱里，并能用一次查询搜索所有账户。**在电脑上使用 Gmail 时你需要切换账户，而 Gmail 的手机应用已经有「All inboxes」视图。\n\n**你需要放弃 Chrome 和手机应用中的 Gmail 离线模式。**两个应用打开的是同一个 Gmail 邮箱，所以不换地址也能试用 Agent-Native Mail。"
+      "h": "95dbe8a89cf4",
+      "t": "**Agent-Native Mail 把多个 Gmail 账户集中到你电脑上的一个收件箱里。**在电脑上使用 Gmail 时你需要切换账户，而 Gmail 的手机应用已经有「All inboxes」视图。\n\n**你需要放弃 Chrome 和手机应用中的 Gmail 离线模式。**两个应用打开的是同一个 Gmail 邮箱，所以不换地址也能试用 Agent-Native Mail。"
     },
     "rev:mail:takeaway": {
-      "h": "05b06e55c195",
-      "t": "**如果你在电脑上同时用多个 Gmail 账户，可以试试 Agent-Native Mail**，它能一次搜索所有账户、通过键盘分拣，并自定义收件箱分栏，无需更换 Gmail 地址。\n\n**如果你依赖 Chrome 中的离线访问，或同一款应用需跨手机和桌面使用，请继续用 Gmail。**如果你只是想减少单个收件箱的杂乱，先关掉 Gmail 的 Promotions 和 Social 标签页。"
+      "h": "b0ec1a8a5cc5",
+      "t": "**如果你在电脑上同时用多个 Gmail 账户，可以试试 Agent-Native Mail**，它支持键盘分拣和自定义收件箱分栏，且无需更换 Gmail 地址。\n\n**如果你依赖 Chrome 中的离线访问，或同一款应用需跨手机和桌面使用，请继续用 Gmail。**如果你只是想减少单个收件箱的杂乱，先关掉 Gmail 的 Promotions 和 Social 标签页。"
     },
     "rev:mail:feedback": {
-      "h": "40dd5ad95e59",
-      "t": "Builder.io 制作 Agent-Native Mail 并运营此网站。我们按照与其他应用相同的规则为自己的应用评级。\n\n在 Linux 上，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。我们只用一个已连接的 Gmail 账户测试了搜索功能，因此无法判断它如何对跨账户匹配结果进行排序。兼容性评分涵盖打开已保存的 .eml 和 .mbox 文件。我们没有测试 Gmail 的规则、签名或设置是否会一并迁移。我们没有测试图中展示的 mods（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 的功能说明来自 Google 的帮助页面。"
+      "h": "1720b37a0859",
+      "t": "Builder.io 制作 Agent-Native Mail 并运营此网站。我们按照与其他应用相同的规则为自己的应用评级。\n\n在 Linux 上，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。一次搜索返回了两个测试账户的匹配结果。我们尚未检查 Mail 在真实 Gmail 账户之间如何对结果排序。兼容性评分涵盖打开已保存的 .eml 和 .mbox 文件。我们没有测试 Gmail 的规则、签名或设置是否会一并迁移。我们没有测试图中展示的 mods（Priority Inbox、Docked Compose、Unanswered questions 和 Split Reading Pane）。Gmail 的功能说明来自 Google 的帮助页面。"
     },
     "rev:mail:desc": {
-      "h": "6c6045fda8c9",
-      "t": "Agent-Native Mail 将多个 Gmail 账户集中到一个以键盘为先的收件箱中，并能一次搜索所有账户。看看它与 Gmail 并排时能处理什么。"
+      "h": "a3f43285b355",
+      "t": "Agent-Native Mail 将多个 Gmail 账户集中到一个以键盘为先的收件箱中。看看它与 Gmail 并排时能处理什么。"
     },
     "rev:mail:v.intro": {
       "h": "923274ca1ed6",
       "t": "**Agent-Native Mail** 在你的电脑上把 Gmail 账号放在一起。手机提醒仍然需要 Gmail。"
     },
     "rev:mail:v.good[0]": {
-      "h": "d01a08b8a55b",
-      "t": "**一次搜索多个 Gmail 账户。**一个收件箱把已连接的 Gmail 账户集中在一起，一次查询即可覆盖所有账户，而不是像电脑上的 Gmail 那样切换标签页。"
-    },
-    "rev:mail:v.good[1]": {
       "h": "eaa71d40f8fc",
       "t": "**用键盘处理邮件。**用 j 和 k 或方向键逐条浏览对话，一次按键即可标记完成或稍后处理，并在对话旁直接回复。"
+    },
+    "rev:mail:v.good[1]": {
+      "h": "5bd685717423",
+      "t": "**打造你自己的收件箱分栏和规则。**保留你的 Gmail 标签，用 Add Split 添加自定义标签页，并用通俗语言写规则，对收到的邮件自动打标签、归档、加星标或删除。"
     },
     "rev:mail:v.bad[0]": {
       "h": "e78c140d0cc4",
@@ -89,8 +89,8 @@
       "t": "我们确认 Gmail 网页版在 5 个月里有更新。Google 的公告没有说明每次推送具体何时全部完成。"
     },
     "rev:mail:method[1][0]": {
-      "h": "51483465a260",
-      "t": "我们核查了其上架页面、模板代码和截图。在 Linux 上，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。我们只用一个已连接的 Gmail 账户测试了搜索功能，因此无法判断它如何对跨账户匹配结果进行排序。我们没有测试图中展示的 mods。"
+      "h": "bc450fcd2257",
+      "t": "我们核查了其上架页面、模板代码和截图。在 Linux 上，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。一次搜索返回了两个测试账户的匹配结果。我们尚未检查 Mail 在真实 Gmail 账户之间如何对结果排序。我们没有测试图中展示的 mods。"
     },
     "rev:mail:method[2][0]": {
       "h": "ab74ace2eaf3",
@@ -105,8 +105,8 @@
       "t": "Gmail 是 Google LLC 的商标。本评测未经 Google 认可，也与 Google 没有任何关联。"
     },
     "rev:mail:compat.heading": {
-      "h": "3f6d8008a5d6",
-      "t": "Agent-Native Mail 支持 Outlook 或多个账号吗？"
+      "h": "5f012a6cc619",
+      "t": "你可以迁入哪些邮件和账户？"
     },
     "rev:mail:compat.body": {
       "h": "ec96cc250fae",
@@ -149,12 +149,12 @@
       "t": "只能连接 Gmail，不能连接 Outlook、iCloud 或 Yahoo。"
     },
     "rev:mail:compat.table.row[2].c[0]": {
-      "h": "81e4c28f6dc9",
-      "t": "已使用模拟账户测试"
+      "h": "53fb71a5127c",
+      "t": "两个模拟账户"
     },
     "rev:mail:compat.table.row[2].c[1]": {
-      "h": "9f6b7498c617",
-      "t": "**在一个列表中阅读多个账户的邮件。** 在 Linux 上，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。我们只用一个已连接的 Gmail 账户测试了搜索功能，因此无法判断它如何对跨账户匹配结果进行排序。"
+      "h": "e560484ef1fd",
+      "t": "**在一个列表中阅读多个账户的邮件。** 在 Linux 上，Agent-Native Mail 将两个模拟 Gmail 账户合并到了同一个收件箱中。一次搜索返回了两个测试账户的匹配结果。我们尚未检查 Mail 在真实 Gmail 账户之间如何对结果排序。"
     },
     "rev:mail:qa[0][0]": {
       "h": "242dec3ccd0c",
@@ -373,16 +373,16 @@
       "t": "我们的 Mail 页面说明你可以继续使用现有的 Gmail 账号。"
     },
     "rev:mail:v.good[2]": {
-      "h": "5bd685717423",
-      "t": "**打造你自己的收件箱分栏和规则。**保留你的 Gmail 标签，用 Add Split 添加自定义标签页，并用通俗语言写规则，对收到的邮件自动打标签、归档、加星标或删除。"
+      "h": "eea49f399ec1",
+      "t": "**一次搜索即可覆盖所有已连接的收件箱。** 我们在本地测试服务器上看到了来自两个账户的结果。"
     },
     "rev:mail:story:multi-account-search.heading": {
       "h": "087204d8109b",
       "t": "我能一次搜索多个 Gmail 账户吗？"
     },
     "rev:mail:story:multi-account-search.body": {
-      "h": "a7b729e791a7",
-      "t": "**Mail 的文档说明，一次搜索就能覆盖所有已连接的 Gmail 账号。** 你可以用 Gmail 筛选条件来缩小结果范围，比如 from: 和 is:unread。\n\n按主题搜索时，在我们连接的那个邮箱里找到了正确的会话。不过，我们还没有测试同时跨两个账号搜索的效果。"
+      "h": "bcaf13a1d7ce",
+      "t": "**Mail 的文档说明，一次搜索就能覆盖所有已连接的 Gmail 账号。** 你可以用 Gmail 筛选条件来缩小结果范围，比如 from: 和 is:unread。\n\n按主题搜索时，在我们连接的那个邮箱里找到了正确的会话。我们也在本地服务器上通过一次搜索找到了来自两个模拟账号的匹配结果。"
     },
     "rev:mail:story:keyboard-triage.heading": {
       "h": "fc40a42d19cd",
@@ -409,8 +409,8 @@
       "t": "Agent-Native Mail 中的“新建拆分收件箱”表单，标签页名称为 Studio reviews，主题筛选条件为“Studio review”"
     },
     "rev:mail:perf": {
-      "h": "674f1ac1d06d",
-      "t": "**Gmail 显示收件箱的速度大约快了半秒。** 两款应用从直接链接打开一封长会话都用了约两秒。12 月 27 日的修复把 Agent-Native Mail 收件箱首批邮件的等待时间从近 18 秒缩短到约一秒半。"
+      "h": "04f8ff3d62ea",
+      "t": "**Gmail 显示收件箱的速度大约快了半秒。** 两款应用从直接链接打开一封长会话都用了约两秒。"
     },
     "rev:mail:slides[1].alt": {
       "h": "dc801212e924",

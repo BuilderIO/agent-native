@@ -5,8 +5,8 @@
       "t": "**您可以保留圖紙，卻仍遺失需要列印的圖紙頁部分。** 從 AutoCAD 切換後，客戶會收到什麼？"
     },
     "alt:autocad:quickTake": {
-      "h": "fb6188fd7565",
-      "t": "需要可編輯 DWG 與跨檔案圖紙集時用 **AutoCAD**。單人 DXF 圖紙用 **CADCraft**。需要重複使用符號的免費單頁用 **LibreCAD**。"
+      "h": "bf02403a0f24",
+      "t": "若是以 PDF 交付的 DXF 平面圖，可使用 **CADCraft**，但它目前仍處於 pre-alpha 階段。若客戶需要回傳可編輯的圖面，請繼續使用 **AutoCAD**。"
     },
     "alt:autocad:overview": {
       "h": "d018850a2c08",
@@ -21,8 +21,8 @@
       "t": "**把圖留在 DWG。**客戶要可編輯的 AutoCAD 檔案傳回時，你能在原始格式工作。Autodesk 的 eTransmit 工具會把圖和它的連結檔案打包在一起。"
     },
     "alt:autocad:orig.bad": {
-      "h": "a1e112a3a8ab",
-      "t": "**訂閱累積起來。**Autodesk 列出美國一個席位每年 $2,095 或每月 $260。它也提供 15 天試用。"
+      "h": "4f8976bb24bb",
+      "t": "**訂閱費用累積可觀。** 美國單一席位每年 $2,095。僅支援 2D 的 AutoCAD LT 每年 $540，符合資格的學生與教師則可免費使用 AutoCAD。"
     },
     "alt:autocad:orig.slides[0].alt": {
       "h": "9e414883459a",
@@ -45,8 +45,8 @@
       "t": "**跨圖管理圖紙。**Autodesk 的 Sheet Set Manager 把整個專案的圖紙分組，即使它們住在不同檔案。"
     },
     "alt:autocad:orig.rev.bad[0]": {
-      "h": "a1e112a3a8ab",
-      "t": "**訂閱累積起來。**Autodesk 列出美國一個席位每年 $2,095 或每月 $260。它也提供 15 天試用。"
+      "h": "4f8976bb24bb",
+      "t": "**訂閱費用累積可觀。** 美國單一席位每年 $2,095。僅支援 2D 的 AutoCAD LT 每年 $540，符合資格的學生與教師則可免費使用 AutoCAD。"
     },
     "alt:autocad:orig.rev.bad[1]": {
       "h": "f5f426a6f921",
@@ -121,8 +121,8 @@
       "t": "**以比例顯示計畫。**CADCraft 的指南說明如何把圖的縮放檢視放在圖紙上。"
     },
     "alt:autocad:app:cadcraft.bad": {
-      "h": "d91eb9341d58",
-      "t": "**此處取得的版本需要使用 DXF 處理 AutoCAD 圖面。** 它無法開啟 DWG，也沒有自動儲存，因此關閉分頁可能遺失未儲存的工作。"
+      "h": "59c179a0cf89",
+      "t": "**它仍處於 pre-alpha 階段，於 2026 年 10 月首次發布。** 開發者建議不要將其用於客戶專案。"
     },
     "alt:autocad:app:cadcraft.slides[0].alt": {
       "h": "3bd69a56820d",
@@ -153,20 +153,20 @@
       "t": "**填滿面板時，不要遮住孔洞。** 我們面板上的圖案以黑色列印，並在儲存的 DXF 中保持可編輯。"
     },
     "alt:autocad:app:cadcraft.rev.bad[0]": {
+      "h": "59c179a0cf89",
+      "t": "**它仍處於 pre-alpha 階段，於 2026 年 10 月首次發布。** 開發者建議不要將其用於客戶專案。"
+    },
+    "alt:autocad:app:cadcraft.rev.bad[1]": {
       "h": "d91eb9341d58",
       "t": "**此處取得的版本需要使用 DXF 處理 AutoCAD 圖面。** 它無法開啟 DWG，也沒有自動儲存，因此關閉分頁可能遺失未儲存的工作。"
     },
-    "alt:autocad:app:cadcraft.rev.bad[1]": {
+    "alt:autocad:app:cadcraft.rev.bad[2]": {
       "h": "f7c73f1d03b6",
       "t": "**連結的圖面需要使用桌面應用程式。** 網頁應用程式拒絕了 DWG 附件，並在另一個分頁中開啟連結的 DXF，而非在平面圖中顯示它。"
     },
-    "alt:autocad:app:cadcraft.rev.bad[2]": {
-      "h": "5a8bdf22aa2e",
-      "t": "**AutoCAD 繪圖樣式無法延續。** CADCraft 無法讀取二進位 CTB 或 STB 檔案，而這些檔案控制線條在紙上的外觀。"
-    },
     "alt:autocad:app:cadcraft.rev.q[0].text": {
-      "h": "01a433e00a87",
-      "t": "它現在是我自己專案的日常主力"
+      "h": "3a0a4972d5a8",
+      "t": "功能確實比較少，但除了不支援寫入 .dwg 之外，它能滿足我所有的需求。它現在是我自己專案的日常主力，我預計今年會是我最後一年為商業工作付費購買 AutoCAD 授權。"
     },
     "alt:autocad:app:cadcraft.rev.q[0].source": {
       "h": "dd17cd69c905",
@@ -461,8 +461,8 @@
       "t": "DWG 檔案該選 QCAD Community 還是 LibreCAD？"
     },
     "alt:autocad:app:qcad.rev.qa[2].a": {
-      "h": "18b9d1b4811d",
-      "t": "**LibreCAD 和 QCAD Community 都無法開啟我們的 DWG 檔案。** 存回 DWG 需要使用其他應用程式，例如 AutoCAD。"
+      "h": "a3942447af32",
+      "t": "**兩者都無法開啟我們的 DWG 檔案。** LibreCAD 的常見問題建議使用免費的 ODA File Converter。先將圖面轉成 DXF 編輯，再轉回 DWG，如果可以的話請在 AutoCAD 中檢查結果。"
     },
     "alt:autocad:app:qcad.rev.qa[2].sources[0]": {
       "h": "efd84f76d98e",
@@ -729,8 +729,8 @@
       "t": "一位使用者能在 AutoCAD 中開啟 CADCraft 存的 DWG，但只能切換版面一次。另一位回報在 CADCraft 中縮小時讀標籤有困難。"
     },
     "cmp:autocad:fb[1].q[0].text": {
-      "h": "01a433e00a87",
-      "t": "它現在是我自己專案的日常主力"
+      "h": "3a0a4972d5a8",
+      "t": "功能確實比較少，但除了不支援寫入 .dwg 之外，它能滿足我所有的需求。它現在是我自己專案的日常主力，我預計今年會是我最後一年為商業工作付費購買 AutoCAD 授權。"
     },
     "cmp:autocad:fb[1].q[0].source": {
       "h": "dd17cd69c905",
@@ -827,6 +827,10 @@
     "cmp:autocad:qa[4][2]": {
       "h": "6e95123e96bd",
       "t": "CADCraft 的路線圖"
+    },
+    "alt:autocad:app:cadcraft.rev.bad[3]": {
+      "h": "5a8bdf22aa2e",
+      "t": "**AutoCAD 繪圖樣式無法延續。** CADCraft 無法讀取二進位 CTB 或 STB 檔案，而這些檔案控制線條在紙上的外觀。"
     }
   }
 }

@@ -153,8 +153,8 @@
       "t": "**匯出 Word 檔需要額外設定。** MarkText 需要另外安裝名為 Pandoc 的免費工具，並在設定中啟用它的選單。"
     },
     "alt:typora:app:marktext.rev.bad[3]": {
-      "h": "ba8bf97b8b00",
-      "t": "**你的 Mac 一開始可能封鎖 MarkText。** Mac 下載版未簽章，所以 macOS 可能拒絕開啟，直到你允許為止。"
+      "h": "03f141af9790",
+      "t": "**我們的 Mac 封鎖了 MarkText 下載檔。** 它未經簽章，因此你可能得先允許它才能開啟。"
     },
     "alt:typora:app:marktext.rev.q[0].text": {
       "h": "857efd17d06e",

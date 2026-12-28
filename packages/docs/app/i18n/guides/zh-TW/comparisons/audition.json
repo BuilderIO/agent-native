@@ -659,6 +659,22 @@
     "cmp:audition:fb[1].q[1].source": {
       "h": "0a1dccdc95a6",
       "t": "Audacity Forum，2026"
+    },
+    "orig:audition:ch[0].fit": {
+      "h": "539a71332cc8",
+      "t": "適合完整的多軌錄音室環境，個人與小型企業使用為 $60；它並非開源"
+    },
+    "orig:audition:ch[1].fit": {
+      "h": "308fff605e67",
+      "t": "適合使用影片剪輯軟體內建的免費 Fairlight 音訊工具；它並非開源"
+    },
+    "orig:audition:ch[2].fit": {
+      "h": "d1c727b2d195",
+      "t": "適合快速編輯單一檔案，免費但非開源"
+    },
+    "orig:audition:ch[3].fit": {
+      "h": "6d10a1cc5a50",
+      "t": "適合在 Mac 上錄音與混音，免費但非開源"
     }
   }
 }

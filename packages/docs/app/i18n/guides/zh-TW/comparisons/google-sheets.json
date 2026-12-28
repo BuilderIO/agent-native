@@ -701,12 +701,12 @@
       "t": "Google Sheets 最好的免費替代方案是什麼？"
     },
     "cmp:google-sheets:qa[0][1]": {
-      "h": "2f178ca04764",
-      "t": "**GridCraft 適合個人工作**，不過試算表的外觀可能會改變。Google Sheets 本來就免費供團隊使用。\n\nUniver Sheets 讓開發者能將試算表建置進自家應用程式。"
+      "h": "2bd7e04a281a",
+      "t": "**LibreOffice Calc 適合處理私密的 Excel 檔案**，而 GridCraft 則是個人工作時容易上手的替代方案。Google Sheets 本來就免費供團隊使用。\n\nUniver Sheets 讓開發者能將試算表建置進自家應用程式。"
     },
     "cmp:google-sheets:qa[0][2]": {
-      "h": "bebed331b4f3",
-      "t": "取得 GridCraft"
+      "h": "a88643bac6ce",
+      "t": "下載 LibreOffice"
     },
     "cmp:google-sheets:qa[1][0]": {
       "h": "effda9384632",

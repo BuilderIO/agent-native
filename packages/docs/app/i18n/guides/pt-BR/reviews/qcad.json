@@ -41,8 +41,8 @@
       "t": "**O QCAD Community funciona melhor para um desenho autônomo.** Você pode aparar bordas, hachurar um anel e rotacionar cópias em torno de um centro.\n\nVocê precisa do Professional para vincular outros desenhos, salvar estilos de cota nomeados ou adicionar viewports a uma folha.\n\nMuitas das linhas ausentes são ferramentas do AutoCAD para trabalho 3D, tabelas vinculadas e projetos com muitas folhas."
     },
     "rev:qcad:takeaway": {
-      "h": "6ae9b304e50f",
-      "t": "**Use o QCAD Community para desenhos DXF autônomos e PDFs de uma única folha.** Você pode digitar coordenadas, repetir detalhes e definir a escala você mesmo.\n\nO suporte a DWG e links para outros desenhos desaparecem quando o teste do Professional termina.\n\nSua nota de Recursos reflete a comparação com o AutoCAD, incluindo modelagem 3D e conjuntos de folhas. Você pode viver sem isso para um plano 2D simples.\n\n**Mantenha o AutoCAD para trabalhos que precisam voltar como DWG.** Nossos DXFs salvos perderam links entre símbolos e seus valores, e as folhas perderam suas imagens de planta."
+      "h": "81e4598678be",
+      "t": "**Use o QCAD Community para desenhos DXF autônomos e PDFs de uma única folha.** Você pode digitar coordenadas, repetir detalhes e definir a escala você mesmo.\n\nO suporte a DWG e links para outros desenhos desaparecem quando o teste do Professional termina. Se você precisar de DWG de vez em quando, o QCAD Professional custa $48 em pagamento único.\n\nSua nota de Recursos reflete a comparação com o AutoCAD, incluindo modelagem 3D e conjuntos de folhas. Você pode viver sem isso para um plano 2D simples.\n\n**Mantenha o AutoCAD para trabalhos que precisam voltar como DWG.** Nossos DXFs salvos perderam links entre símbolos e seus valores, e as folhas perderam suas imagens de planta."
     },
     "rev:qcad:feedback": {
       "h": "0a4451d54522",

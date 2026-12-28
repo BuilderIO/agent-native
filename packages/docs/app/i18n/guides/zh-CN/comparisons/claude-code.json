@@ -281,8 +281,8 @@
       "t": "**部分熟悉的控制方式可以沿用。**它会读取项目说明文件 AGENTS.md，让你选择审批和沙盒设置，并在终端中列出技能、辅助代理、已连接的工具、钩子和插件。"
     },
     "alt:claude-code:app:codex-cli.rev.bad[0]": {
-      "h": "4d4aae12f39d",
-      "t": "**文件编辑无法撤销。** 按两次 Esc 可在聊天中回退，但无法还原文件。请将工作保存在 Git 中，并逐项检查更改。一次尝试中，一个小型本地模型破坏了代码，直到后续编辑才通过测试。"
+      "h": "709fe48c24bb",
+      "t": "**文件编辑无法撤销。** 按两次 Esc 可在聊天中回退，但无法还原文件。请将工作保存在 Git 中，并逐项检查更改。"
     },
     "alt:claude-code:app:codex-cli.rev.bad[1]": {
       "h": "5f1e0ee0001c",
@@ -755,6 +755,14 @@
     "alt:claude-code:app:opencode.rev.clip.alt": {
       "h": "424dd7fdf5a2",
       "t": "打开虚构 Summit Studio 项目的 OpenCode 网页版。在消息框中输入 @src/ 会打开文件提及选择器并滚动浏览 TypeScript 和 CSS 文件，随后关闭选择器并清空输入框。"
+    },
+    "orig:claude-code:ch[1].fit": {
+      "h": "20cd4534d173",
+      "t": "适合使用自选模型并将每次修改自动提交到 Git 的免费开源终端助手"
+    },
+    "orig:claude-code:ch[2].fit": {
+      "h": "6a1059012a0e",
+      "t": "适合搭配自选模型使用的免费开源智能体"
     }
   }
 }

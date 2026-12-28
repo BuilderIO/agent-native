@@ -5,8 +5,8 @@
       "t": "**渐进减速可能在 FilmCraft 中消失。** 发送剪辑前，请在导出中检查速度变化。"
     },
     "alt:capcut:quickTake": {
-      "h": "d70daabeca0b",
-      "t": "**Concat** 在你的设备上制作带字幕短片。**Kdenlive** 适合需要镜头间色彩一致的访谈。**CapCut** 留给 iPhone 剪辑和手机模板。"
+      "h": "d24bd0bcdc7e",
+      "t": "**Concat** 在你的设备上制作带字幕短片。**Kdenlive** 适合需要镜头间色彩一致的访谈。如需手机剪辑和模板，请继续使用 **CapCut**。"
     },
     "alt:capcut:overview": {
       "h": "ea05809a63bd",
@@ -569,8 +569,8 @@
       "t": "如何从 CapCut 保存字幕"
     },
     "alt:capcut:compat.table.takeaway": {
-      "h": "7d7ce03cffe2",
-      "t": "只有 Concat 打开了我们的 CapCut 项目。10 个中有 7 个保留了我们检查的全部内容。"
+      "h": "0f064f39b646",
+      "t": "只有 **Concat** 打开了我们的 CapCut 项目。简单剪辑得以保留，但部分特效和转场丢失了。"
     },
     "alt:capcut:compat.table.caption": {
       "h": "e5cecd7ddea4",
@@ -721,8 +721,8 @@
       "t": "在 Mac 上未登录状态下，CapCut 免费生成了字幕，但导出带字幕的视频需要 Pro。Concat 会在您的设备上转录，生成可校正的文字。Shotcut 提供可下载的语音模型。Kdenlive 也需要 Python。FilmCraft 的语音识别功能已关闭。"
     },
     "cmp:capcut:row:vertical.note": {
-      "h": "623341f0f064",
-      "t": "竖屏项目在每个替代品中都能打开。Concat 还能把项目在竖屏、方形和横屏之间切换，并导出竖屏视频。"
+      "h": "349bcb16503f",
+      "t": "CapCut 免费导出了无水印的 1080 × 1920 视频。竖屏项目在每个替代品中都能打开。Concat 还能把项目在竖屏、方形和横屏之间切换，并导出竖屏视频。"
     },
     "cmp:capcut:row:steady.note": {
       "h": "7006b0b4983e",
@@ -737,16 +737,16 @@
       "t": "在 Mac 上，CapCut 在预览中移除了背景，但在导出时要求 Pro。我们在时间线上使用的是静态图片，因此无法说明它如何处理动态画面。Kdenlive 需要 Python 和单独下载的软件。我们没有在 Shotcut 中找到自动抠像功能，该功能仍在计划中；FilmCraft 也没有。"
     },
     "cmp:capcut:row:dissolves.note": {
-      "h": "103e2f3a1acd",
-      "t": "交叉淡化在每个替代品中都能打开并导出，镜头在导出中融合。CapCut 把这个效果称作溶解。"
+      "h": "544a2e7f74bd",
+      "t": "CapCut 在 1080p 下免费导出了 Dissolve 效果，过渡到一半时两段素材会同时出现。每个替代品也都能导出交叉淡化。"
     },
     "cmp:capcut:row:watermark.note": {
       "h": "67c498aa00cf",
       "t": "在未登录状态下，我们在 Mac 上导出了 1080p 和 4K 的普通片段，没有水印或片尾卡片。CapCut 表示其网站上的免费 4K 导出可能带有水印。我们没有测试网页版。我们在 Concat 的标准导出和一段六秒的 4K 片段中都没有看到水印，在 Kdenlive 和 Shotcut 的桌面导出中也没有看到，在 FilmCraft 的免费 720p 导出中同样没有。"
     },
     "cmp:capcut:row:templates.note": {
-      "h": "bceb87bc5e78",
-      "t": "CapCut 在手机上提供完整的模板库，在桌面端提供官方模板。Concat 一开始的素材库是空的。你可以用新素材复用自己剪好的项目，而且仍然可以修改标题和叠化。Kdenlive 提供可复用的标题，Shotcut 有动态文字和转场，FilmCraft 有图形模板。"
+      "h": "bbaab7711bb8",
+      "t": "在 Mac 版 CapCut 中，我们选择了 Save preset，并在新项目中通过 Media > Yours > My presets 复用了这些片段，导出免费。我们没有试用现成模板。Concat 一开始的素材库是空的。你可以用新素材复用自己剪好的项目，而且仍然可以修改标题和叠化。Kdenlive 提供可复用的标题，Shotcut 有动态文字和转场，FilmCraft 有图形模板。"
     },
     "cmp:capcut:row:phone.note": {
       "h": "57bd40ce9a31",
@@ -761,8 +761,8 @@
       "t": "CapCut 允许我们在 Mac 上应用其 Montage 变速曲线，但在导出时提示需要 Pro。Concat 的 Hero 变速曲线会缩短旁白并让字幕随之移动，而 Montage 曲线会缩短片段，并可能在下一个片段前留下空隙。当我们在 FilmCraft 中把一个片段设为逐渐减速时，它仍以正常速度播放。"
     },
     "cmp:capcut:row:color.note": {
-      "h": "8dfaf41fe184",
-      "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 色轮，但没有波形图。CapCut 文档记载了色轮，波形图在那里也未获确认。Kdenlive 两者都有。Shotcut 和 FilmCraft 有波形图，各自开发方的文档记载了色轮。"
+      "h": "ff60de982a13",
+      "t": "Concat 的 Adjust 面板有 Lift、Gamma 和 Gain 色轮，但没有波形图。CapCut 的波形图免费，使用色轮导出则需要 Pro。Kdenlive 两者都有。Shotcut 和 FilmCraft 有波形图，各自开发方的文档记载了色轮。"
     },
     "cmp:capcut:row:tracking.note": {
       "h": "306ef9ec6fb7",
