@@ -97,8 +97,8 @@
       "t": "Immich 照片檢視器中開啟的一座林木茂密岬角上的燈塔"
     },
     "rev:immich:method[0][0]": {
-      "h": "3331a04c6315",
-      "t": "我們依照完整版本 Immich 4.0.1 的指南操作。我們尚未試用 immich-go 搬移 Google Photos 相片庫；這是 Immich 推薦的獨立命令列工具。"
+      "h": "150be99952dc",
+      "t": "在模擬的 Android 14 手機上，即使關閉應用程式，Immich 應用程式也會將新照片備份到標準 Immich 伺服器。我們沒有測試實體手機、iPhone、關閉螢幕時的備份，或重新啟動手機後的備份。\n\n我們使用 immich-go 將模擬的 Google Takeout 資料夾匯入 Immich 4.0.1。瀏覽器的完整下載逐位元組還原了 21 張不重複原圖中的 20 張。編輯後的副本與原圖堆疊在一起。該次下載僅傳回原圖，但相簿下載同時包含兩者。我們沒有嘗試分開堆疊。來源照片未內嵌日期或位置資訊。"
     },
     "rev:immich:method[1][0]": {
       "h": "2563d97d3ad6",
@@ -117,8 +117,8 @@
       "t": "可以將 Google 相簿的相片庫搬到 Immich 嗎？"
     },
     "rev:immich:compat.body": {
-      "h": "8d5ab79008c4",
-      "t": "**Google Takeout 匯出可能分成多次下載。**一位 Google Photos 使用者回報，Takeout 漏掉了照片。"
+      "h": "681475762ae3",
+      "t": "**請檢查堆疊中的已編輯照片。**在我們的測試樣本中，immich-go 會將編輯後的照片與原圖歸為一組。透過瀏覽器下載整個相片庫時，該組照片只會下載到原圖；下載相簿則會同時包含兩者。"
     },
     "rev:immich:compat.evidence": {
       "h": "b8373b0a951a",
@@ -129,8 +129,8 @@
       "t": "匯入內容"
     },
     "rev:immich:compat.table.takeaway": {
-      "h": "4fa580356668",
-      "t": "**我們尚未測試從 Google Photos 遷移。**我們不知道每一張照片、每個相簿和每則說明是否都能轉移到 Immich。"
+      "h": "f5e0db21201f",
+      "t": "**在您檢查完照片、相簿與說明前，請先保留 Google 相片庫。**我們的範例使用的是模擬的 Takeout 資料夾。"
     },
     "rev:immich:compat.table.col[0]": {
       "h": "6e7d50e84f47",
@@ -153,8 +153,8 @@
       "t": "immich-go 列明支援兩者"
     },
     "rev:immich:compat.table.row[1].c[1]": {
-      "h": "1afff0df43ab",
-      "t": "我們沒有試過；immich-go 的指南列明支援兩者。在 Immich 中建立的相簿和姓名儲存在其資料庫中，因此請**將資料庫與照片一起備份**。"
+      "h": "552733797ac0",
+      "t": "匯入工具列明支援兩者。我們沒有檢查人物姓名。在 Immich 中建立的相簿和姓名儲存在其資料庫中，因此請**將資料庫與照片一起備份**。"
     },
     "rev:immich:story:find-a-photo.heading": {
       "h": "0fd71ae2f0e7",
@@ -181,8 +181,8 @@
       "t": "**手機自動備份需要完整的 Immich 伺服器。**你的手機無法連線到這裡取得的副本。"
     },
     "rev:immich:story:phone-backup.b[1].t[0]": {
-      "h": "c177a1a86002",
-      "t": "你開啟手機應用程式時，它會備份選取的相簿，並且定期在背景備份，預設透過 Wi-Fi 進行。iPhone 會決定背景應用程式何時可以執行，有些 Android 手機會暫停它們以省電。"
+      "h": "6d8a4184e275",
+      "t": "選擇要備份的相簿。在模擬的 Android 14 手機上，即使關閉應用程式，新照片也能傳送到標準 Immich 伺服器。實體手機可能會限制背景上傳以節省電力。"
     },
     "rev:immich:story:share-an-album.heading": {
       "h": "f743e750ab48",
@@ -269,8 +269,8 @@
       "t": "Agent-Native 版的 Immich 是完整版本嗎？"
     },
     "rev:immich:qa[5][1]": {
-      "h": "f7cd23cd3256",
-      "t": "**不行，它需要在 Intel 或 AMD Linux 電腦上安裝 Docker，而且不接受其他裝置的連線。**依描述搜尋、人臉群組和地圖功能都已停用，我們也沒有在此版本中測試手機備份或共用相簿。"
+      "h": "09b2d3a4cb53",
+      "t": "**不行，它需要在 Intel 或 AMD Linux 電腦上安裝 Docker，而且不接受其他裝置的連線。**它無法備份您的手機。依描述搜尋、人臉群組和地圖功能都已停用。我們尚未在此版本中測試共用相簿。"
     },
     "rev:immich:qa[5][2]": {
       "h": "5f82c8293a8e",
@@ -393,8 +393,8 @@
       "t": "未測試"
     },
     "rev:immich:note:automatic-phone-backup": {
-      "h": "6b1dcade3a9b",
-      "t": "兩款應用程式都能在 iPhone 和 Android 上自動備份相片，而 Immich 讓您選擇相簿。您需要使用完整版本的 Immich，因為您的手機無法連線到這裡提供的副本。"
+      "h": "552372244bef",
+      "t": "若要自動備份，請使用 Google Photos，或將 Immich 手機應用程式連線到標準 Immich 伺服器。您的手機無法連線到透過 Get 安裝的版本。"
     },
     "rev:immich:note:timeline": {
       "h": "41dbc0415520",

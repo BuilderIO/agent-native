@@ -369,8 +369,8 @@
       "t": "A versão do Agent-Native do Immich faz backup do meu celular?"
     },
     "alt:google-photos:app:immich.rev.qa[2].a": {
-      "h": "ad354baaadb3",
-      "t": "**Não, ele funciona em um computador e não foi configurado para conexões com celulares.** Não testamos o backup do celular nem os álbuns compartilhados na versão Agent-Native."
+      "h": "2c1552faee9d",
+      "t": "**Não. Seu celular não consegue acessar a versão que o Get instala.** Use o servidor completo do Immich para backup do celular. Em um celular Android 14 emulado, novas fotos fizeram backup mesmo com o app fechado."
     },
     "alt:google-photos:app:immich.rev.qa[2].sources[0]": {
       "h": "5d96070bf410",
@@ -401,8 +401,8 @@
       "t": "**Mantenha a cópia do Google até conferir as datas, legendas e os álbuns** na nova biblioteca."
     },
     "alt:google-photos:compat.table.caption": {
-      "h": "eb307b0c1bed",
-      "t": "Os resultados seguem o guia de importação de cada criador. Não rodamos uma importação completa do Takeout em nenhum dos dois apps para este guia."
+      "h": "5f8fe1113073",
+      "t": "Usamos uma biblioteca simulada do Takeout, não uma exportação de uma conta do Google."
     },
     "alt:google-photos:compat.table.col[0]": {
       "h": "0595bf97573a",
@@ -425,8 +425,8 @@
       "t": "Álbuns vivem em seu banco de dados"
     },
     "alt:google-photos:compat.table.row[0].c[2]": {
-      "h": "afa6fc8f0819",
-      "t": "immich-go é uma ferramenta comunitária separada que lê os arquivos de detalhes ao lado das suas fotos. **Faça backup do banco de dados junto com as fotos**."
+      "h": "7c877d529638",
+      "t": "Use o immich-go e **faça backup do banco de dados junto com as fotos**. Se uma foto e sua edição estiverem empilhadas, confira as duas cópias. Nosso download do álbum incluiu ambas, mas o download completo pelo navegador incluiu apenas a original."
     },
     "alt:google-photos:compat.table.row[1].c[0]": {
       "h": "e73e62123f59",
@@ -437,8 +437,8 @@
       "t": "O desktop exporta álbuns como pastas"
     },
     "alt:google-photos:compat.table.row[1].c[2]": {
-      "h": "8c3dc772626b",
-      "t": "Cada foto precisa ficar ao lado do arquivo de detalhes que o Google criou para ela. **O aplicativo web não consegue exportar álbuns.**"
+      "h": "67ed71251d80",
+      "t": "No aplicativo para computador do Ente, escolha **Separate albums**. Todos os quatro álbuns de exemplo foram importados de um ZIP ou pasta. Mantenha cada foto ao lado do arquivo de detalhes. O site não consegue exportar álbuns."
     },
     "alt:google-photos:cred[0].text": {
       "h": "351cb7e54b99",
@@ -489,12 +489,12 @@
       "t": "**Continue usando o Google Photos para backups automáticos da família** se você se sente bem em pagar pelo armazenamento e quer deixar a manutenção por conta de outra pessoa.\n\n**Escolha o Ente Photos para fazer backups criptografados sem administrar um servidor.** O plano hospedado começa com 10 GB gratuitos, e depois você pode migrar para seu próprio servidor.\n\n**Escolha o Immich para armazenar uma biblioteca grande em suas próprias unidades.** Planeje ter uma segunda cópia em outro lugar desde o primeiro dia.\n\nOs dois aplicativos completos oferecem cronologia, álbuns e grupos por rosto familiares. Use a opção escolhida junto com o Google Photos por alguns meses antes de decidir."
     },
     "cmp:google-photos:method": {
-      "h": "70693a298c80",
-      "t": "Comparamos o Immich e o Ente Photos com o Google Fotos usando os guias dos desenvolvedores, o código público e os detalhes dos planos. O Ente Photos não está disponível no Agent-Native, então consideramos integralmente as versões completas hospedadas e auto-hospedadas quando elas oferecem o recurso. A versão do Immich que você instala aqui aceita conexões apenas do mesmo computador. O backup do celular e os álbuns compartilhados não ganharam pontos. Conferimos as configurações do servidor sem enviar fotos de um celular nem convidar ninguém. O Immich é avaliado pela versão que você instala aqui.\n\nAs imagens do Google Fotos são do próprio Google, na página do Google Fotos. Recortamos a principal. Capturamos as duas imagens do Ente Photos em 24 de dezembro de 2026, no aplicativo web, conectado a uma cópia do servidor do Ente que executamos por conta própria. As fotos nelas têm licenças abertas.\n\nNos recursos, um sim completo vale um ponto, parcial vale meio ponto e não vale zero. O Google Fotos marca 13.5 de 16. O Immich marca 9.5 de 16. O Ente Photos marca 12.5 de 16.\n\nAs fontes de feedback dos usuários de cada aplicativo estão listadas junto com seus relatórios. Um produto precisa de pelo menos 3 relatos para receber uma nota. Não transformamos listas públicas de bugs em notas, pois as pessoas as usam para relatar problemas.\n\nUm modelo Gemini ajudou a classificar as avaliações de usuários desta página. A empresa que o criou, o Google, também desenvolve o Google Fotos.\n\nGoogle Fotos é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma.\n\nPara a lista de recursos desta página, confirmamos 13 de 16 recursos completos para o Google Fotos, cinco completos e quatro parciais para o Immich, e nove completos e sete parciais para o Ente Photos."
+      "h": "d1a51cee6432",
+      "t": "Comparamos o Immich e o Ente Photos com o Google Photos usando os guias dos desenvolvedores, o código público e os detalhes dos planos. O Ente Photos não está disponível no Agent-Native, então suas versões completas hospedadas e auto-hospedadas contam integralmente onde cumprem a tarefa. O Immich é avaliado pela versão que você instala aqui, que aceita conexões apenas do mesmo computador. O backup do celular e os álbuns compartilhados não ganharam pontos. Conferimos as configurações do servidor local sem convidar ninguém. Em um celular Android 14 emulado, o app do Immich fez backup de novas fotos para um servidor padrão do Immich mesmo com o app fechado. Não testamos um celular físico, um iPhone, um backup com a tela desligada nem um backup após reiniciar o celular.\n\nImportamos uma pasta simulada do Google Takeout com o immich-go para o Immich 4.0.1. O download completo pelo navegador retornou 20 de 21 originais distintos byte a byte. A cópia editada ficou empilhada com a original. Apenas a original veio nesse download, mas o download do álbum incluiu ambas. Não tentamos separar a pilha. As fotos de origem não tinham datas nem localizações incorporadas. O Ente Photos para computador 2.0.1 em um servidor local restaurou todos os quatro álbuns a partir de um ZIP ou pasta com Separate albums selecionado. Sua exportação preservou todos os 22 arquivos byte a byte, incluindo uma duplicata, com pastas de álbuns e arquivos auxiliares JSON.\n\nAs imagens do Google Fotos são do próprio Google, na página do Google Fotos. Recortamos a principal. Capturamos as duas imagens do Ente Photos em 24 de dezembro de 2026, no aplicativo web, conectado a uma cópia do servidor do Ente que executamos por conta própria. As fotos nelas têm licenças abertas.\n\nNos recursos, um sim completo vale um ponto, parcial vale meio ponto e não vale zero. O Google Fotos marca 13.5 de 16. O Immich marca 9.5 de 16. O Ente Photos marca 12.5 de 16.\n\nAs fontes de feedback dos usuários de cada aplicativo estão listadas junto com seus relatórios. Um produto precisa de pelo menos 3 relatos para receber uma nota. Não transformamos listas públicas de bugs em notas, pois as pessoas as usam para relatar problemas.\n\nUm modelo Gemini ajudou a classificar as avaliações de usuários desta página. A empresa que o criou, o Google, também desenvolve o Google Fotos.\n\nGoogle Fotos é uma marca registrada da Google LLC. Este guia não é endossado nem afiliado ao Google de forma alguma.\n\nPara a lista de recursos desta página, confirmamos 13 de 16 recursos completos para o Google Fotos, cinco completos e quatro parciais para o Immich, e nove completos e sete parciais para o Ente Photos."
     },
     "cmp:google-photos:row:automatic-phone-backup.note": {
-      "h": "b527b9429e96",
-      "t": "O Google Fotos e a versão completa do Immich podem fazer backup automático de fotos no iPhone e no Android depois que você ativa o backup. No Immich, você escolhe quais álbuns incluir. Seu celular não consegue se conectar à cópia do Immich instalada pelo Get. O Ente Photos faz backup dos álbuns selecionados do celular em segundo plano, com a qualidade original, mas o Ente diz que a sincronização em segundo plano ainda não é consistente no iOS e em alguns celulares Android, e que talvez seja necessário manter o aplicativo aberto durante um primeiro backup grande no iPhone."
+      "h": "f5ec5cbe459f",
+      "t": "Ative o backup no Google Photos ou escolha os álbuns no app de celular do Immich. Em um celular Android 14 emulado, novas fotos chegaram a um servidor padrão do Immich mesmo com o app fechado. Seu celular não consegue acessar a versão que o Get instala. O Ente Photos faz backup dos álbuns selecionados do celular em segundo plano, com a qualidade original, mas o Ente diz que a sincronização em segundo plano ainda não é consistente no iOS e em alguns celulares Android, e que talvez seja necessário manter o aplicativo aberto durante um primeiro backup grande no iPhone."
     },
     "cmp:google-photos:row:timeline.note": {
       "h": "20fe233009e4",
