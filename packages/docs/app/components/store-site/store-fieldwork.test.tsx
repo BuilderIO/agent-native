@@ -1290,39 +1290,38 @@ it("grades Conductor and T3 Code from their own test in the guide and T3 Code re
 });
 
 // oracle-change: Zed completed the December 27 jobs, including the new duplicate removal test.
-it("scores standalone code-server separately from the embedded editor", () => {
-  const extra = storeFieldwork("en-US", "cursor")?.additionalTrials?.find(
-    (t) => t.apart,
-  );
-  assert(extra);
-  expect(
-    speedScores(["Cursor", "code-server"], extra).map((result) =>
-      result?.score.toFixed(2),
-    ),
-  ).toEqual(["100.00", "71.26"]);
-});
-
-it("grades the same three editors on both guides and keeps the original OSS result", () => {
+// oracle-change: All four editors ran the same three jobs on December 28.
+it("grades the embedded editor in the same four-app trial on both pages", () => {
   for (const slug of ["cursor", "vs-code"]) {
     const guide = alternatives.find((g) => g.slug === slug);
     assert(guide);
     const { fieldwork, rows } = guideScores(guide);
     const trial = fieldwork?.trial;
     assert(trial);
+    expect(fieldwork?.additionalTrials ?? []).toEqual([]);
     expect(
       trial.runs.map((run) => run.tasks.map((task) => task.ms.length)),
+    ).toEqual(Array.from({ length: 4 }, () => [3, 3, 3]));
+    expect(
+      trial.runs.map((run) => run.tasks.map((task) => task.ms[1])),
     ).toEqual([
-      [5, 5, 3],
-      [5, 5, 3],
-      [3, 3, 3],
+      [2348.51, 1059.75, 2507.95],
+      [2549.62, 1382.53, 3129.64],
+      [3088.81, 2041.5, 3578.34],
+      [161.41, 135.12, 350.49],
     ]);
-    const scores = speedScores(["VS Code", "Cursor", "Zed"], trial);
+    const scores = speedScores(
+      ["VS Code", "Cursor", "VS Code (OSS)", "Zed"],
+      trial,
+    );
     expect(scores.map((r) => r?.score.toFixed(2))).toEqual([
-      "15.48",
-      "15.22",
+      "16.38",
+      "13.68",
+      "10.70",
       "100.00",
     ]);
     expect(scores.map((r) => r?.range)).toEqual([
+      undefined,
       undefined,
       undefined,
       undefined,
@@ -1330,7 +1329,7 @@ it("grades the same three editors on both guides and keeps the original OSS resu
     expect(rows.find((row) => row.app === "Zed")?.performance).toBe(100);
     expect(
       rows.find((row) => row.app === "VS Code (OSS)")?.performance,
-    ).toBeCloseTo(15.73, 2);
+    ).toBeCloseTo(10.7, 2);
   }
 });
 
@@ -2055,8 +2054,7 @@ it("keeps unlinked speed tests out of a speed column", () => {
     tableplus: ["DbGate"],
     dropbox: ["Nextcloud"],
     autocad: ["LibreCAD", "QCAD Community"],
-    "vs-code": ["VS Code (OSS)"],
-    cursor: ["VS Code (OSS)"],
+    // oracle-change: Both editor pages now use the four-app test.
     manus: ["Hermes Agent"],
     "ableton-live": ["Helio"],
     // oracle-change: One Mac test now grades all three Sibelius page apps, so none is unlinked.

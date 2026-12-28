@@ -7,11 +7,11 @@ export const cursorTrial = {
   scope: "Three rounds per job · Mac · December 28, 2026",
   gradeNotes: {
     "VS Code":
-      "VS Code took 2.3 seconds to sort 800,000 lines and save. Zed took 0.2.",
+      "VS Code sorted and saved 800,000 lines faster than Cursor or VS Code (OSS), but Zed finished first.",
     Cursor:
-      "Cursor took 2.5 seconds to sort 800,000 lines and save. Zed took 0.2. Cursor took between 9% and 30% longer than VS Code.",
+      "Cursor took between 9% and 30% longer than VS Code on these large edits.",
     "VS Code (OSS)":
-      "VS Code (OSS) took 3.1 seconds to sort 800,000 lines and save. VS Code took 2.3 and Zed took 0.2.",
+      "VS Code (OSS) took about a third longer than VS Code to sort and save 800,000 lines.",
   },
   method:
     "December 28, 2026 · We tested Microsoft VS Code 1.151.1, Cursor (now Grok Build) 3.36.4, Zed 1.33.0 and VS Code (OSS), which is code-server 4.150.0 running inside Agent-Native 0.2.2050. All four ran on one M4 Mac mini with 16 GB of memory and macOS 26.6.2, signed out, with made-up text files of 27 and 49 MB. We didn’t measure startup, opening files, typing, AI or projects with many files. Small files may give different results.\n\nWe used the same keyboard shortcuts in all four apps and saved straight after each command. The clock ran from just before the shortcut to the last change to the file on disk. Every saved file matched the expected result. The apps took turns going first. VS Code, Cursor and Zed restarted with a fresh profile before each job. VS Code (OSS) kept one server session open, and we opened a new file for each job. It warned that each file was large, and we chose Open Anyway before the clock started without changing any settings. Agent-Native also stayed open, hidden, while we timed the other three.\n\nWe repeated round 2 for all four apps because other processes used 11.6% of the processor just before Zed removed duplicate lines, compared with 0.1% to 0.3% for the other apps. Our limit is a 10-point difference between apps on the same job. The script repeated all three jobs, but only duplicate removal exceeded the limit. We kept the original sorting and uppercase times. The excluded duplicate-removal times in milliseconds were 2,501.75 for VS Code, 3,127.18 for Cursor, 3,623.45 for VS Code (OSS) and 342.50 for Zed. These times replace our December 24 and December 27 tests.",
