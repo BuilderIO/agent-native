@@ -49,7 +49,7 @@ export const zen: AppGuide = {
     "different-sign-ins-side-by-side":
       "Choose a different container for each Zen space.",
     "folders-for-tabs": "Zen keeps folders in the sidebar.",
-    "old-tabs-cleared-away": "Zen needs the Archive idle tabs mod for this.",
+    "old-tabs-cleared-away": "Zen keeps old tabs open until you close them.",
     "peek-at-a-link-without-leaving-the-page": "Zen calls this Glance.",
     "links-that-open-in-the-right-space":
       "Click a link that matches a rule and Zen switches to the space you chose.",

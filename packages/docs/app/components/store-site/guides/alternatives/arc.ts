@@ -158,13 +158,7 @@ export const arcAlternatives: AlternativesGuide = {
         questions: [
           {
             q: "Does Zen clear away old tabs like Arc did?",
-            a: "**Not by itself.** Pinned tabs and loose tabs are kept apart, but the loose ones stay until you close them. Our Archive idle tabs mod finds the ones you haven’t used and puts them away once you agree.",
-            sources: [
-              [
-                "Archive idle tabs",
-                "https://www.agent-native.com/apps/mods/zen-tab-cleanup/",
-              ],
-            ],
+            a: "**Not by itself.** Pinned tabs and loose tabs are kept apart, but the loose ones stay until you close them.",
           },
           {
             q: "How well does Zen keep work and personal browsing apart?",
