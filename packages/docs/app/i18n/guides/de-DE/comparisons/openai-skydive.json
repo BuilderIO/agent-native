@@ -14,8 +14,8 @@
       "t": "Skydive ist die Sprach- und Bildschirm-Ebene von OpenAI in der ChatGPT Desktop-App. Sie sprechen oder tippen, und Skydive klickt, tippt und wechselt zwischen Apps, während Sie zuschauen, mit Zeichnungen und Notizen, die über Ihrem Bildschirm liegen. **Auf einem Mac hat Skydive alle neun Versuche mit einem Bestellformular für eine Bäckerei am 27. Dezember 2026 abgeschlossen. Freefall schaffte 8 von 9, Opensky 6, LocalDive 3 und DeskDive 0.** Wir haben jede App drei Mal gebeten, eine Bestellung auszuwählen, ein Kästchen anzukreuzen und eine Liefernotiz zu speichern. Eine Aufgabe haben wir nur gezählt, wenn die App genau das getan hat, worum wir sie gebeten hatten, und die gespeicherte Notiz ein Neuladen überlebt hat.\n\n**In unseren Tests vom 26. Dezember 2026 auf gemieteten Linux-Rechnern mit lokalen Modellen hat keine der vier unten aufgeführten kostenlosen Optionen die angeforderte Zelle in einer erfundenen Tabelle korrekt geändert.** DeskDives einziger sichtbarer Erfolg war eine Markierung auf der Zelle, also eine Anleitung, keine Bearbeitung.\n\nOpenAI begrenzt Skydive nach Tarif und pro Woche: etwa 5 Stunden pro Woche bei Pro 100, 10 bei Pro 200 und 25 bei Pro 500 bei Standardgeschwindigkeit, aus demselben Kontingent wie ChatGPT und Codex. **Wenn dieses Kontingent das Problem ist, ist die Antwort, wie jede kostenlose Option Ihre eigene Modellzeit nutzt, nicht ein längeres Kontingent.**"
     },
     "alt:openai-skydive:orig.intro": {
-      "h": "75abf65d9ade",
-      "t": "Skydive ist ChatGPTs Computer-Nutzungsmodus für Mac und Windows. Sie beschreiben eine Aufgabe per Sprache oder Text und sehen zu, wie sie auf Ihrem Bildschirm ausgeführt wird."
+      "h": "c4d73b391bce",
+      "t": "Skydive ist ChatGPTs Computer-Nutzungsmodus für Mac und Windows. Sie beschreiben eine Aufgabe per Sprache oder Text und sehen zu, wie sie auf Ihrem Bildschirm ausgeführt wird. Die Agenten, die am 4. Januar 2027 ihren Betrieb einstellen, gehören zu skydive.com, einem anderen Produkt als Skydive von OpenAI."
     },
     "alt:openai-skydive:orig.rev.intro": {
       "h": "f75f1c538289",

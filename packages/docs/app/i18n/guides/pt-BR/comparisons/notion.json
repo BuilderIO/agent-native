@@ -13,8 +13,8 @@
       "t": "O AppFlowy mantém tabelas, quadros e calendários no seu próprio computador, enquanto o AFFiNE combina cada página com um quadro branco. Migrar um espaço de trabalho existente do Notion exige cuidado, pois **nenhum dos dois aplicativos trouxe as páginas de volta intactas**."
     },
     "alt:notion:orig.intro": {
-      "h": "1c3400f64789",
-      "t": "O Notion é um espaço de trabalho compartilhado em que **notas, planos e bancos de dados são criados com os mesmos blocos básicos**."
+      "h": "12e56f0c8789",
+      "t": "O Notion é um espaço de trabalho compartilhado em que **notas, planos e bancos de dados são criados com os mesmos blocos básicos**. Os espaços de trabalho gratuitos do Notion têm um limite de blocos, mesmo para quem trabalha só. Ao atingir o limite, excluir blocos não abre espaço para novos."
     },
     "alt:notion:orig.slides[0].alt": {
       "h": "60bad08db572",

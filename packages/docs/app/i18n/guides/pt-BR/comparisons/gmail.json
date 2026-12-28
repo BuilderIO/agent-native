@@ -13,8 +13,8 @@
       "t": "O Thunderbird é um aplicativo gratuito para desktop que se conecta à sua conta do Gmail, funciona offline e reúne várias contas. O Agent-Native Mail é uma opção web mais leve e ainda está em alfa.\n\nSe você depende dos aplicativos do Gmail no celular, há menos motivos para mudar."
     },
     "alt:gmail:orig.intro": {
-      "h": "93ef853db50b",
-      "t": "O Gmail é o e-mail gratuito do Google, com filtragem de spam, marcadores e organização automática incluídos."
+      "h": "9f3153435bb3",
+      "t": "O Gmail é o e-mail gratuito do Google, com filtragem de spam, marcadores e organização automática incluídos. Em janeiro de 2027, o Gmail na web deixará de oferecer o Gmailify e de buscar e-mails de outros provedores via POP. Você ainda poderá consultar essas contas separadamente no app Gmail para celular."
     },
     "alt:gmail:orig.slides[0].alt": {
       "h": "948dadb090a2",

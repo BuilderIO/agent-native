@@ -11,7 +11,7 @@ export const notionAlternatives: AlternativesGuide = {
     "AppFlowy keeps tables, boards and calendars on your own computer, while AFFiNE pairs every page with a whiteboard. Moving an existing Notion workspace takes care, because **neither app brought pages over and back intact**.",
   original: {
     intro:
-      "Notion is a shared workspace where **notes, plans and databases are all made from the same building blocks**.",
+      "Notion is a shared workspace where **notes, plans and databases are all made from the same building blocks**. Free Notion workspaces have a block limit, even if you work alone. Once you reach it, deleting blocks won’t make room for new ones.",
     slides: [
       {
         src: "/store-preview/guides/notion/official-notion.webp",

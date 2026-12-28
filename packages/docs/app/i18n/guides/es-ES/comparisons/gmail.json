@@ -13,8 +13,8 @@
       "t": "Thunderbird es una aplicación de escritorio gratuita que se conecta a su cuenta de Gmail, funciona sin conexión y reúne varias cuentas. Agent-Native Mail es la opción web más ligera y todavía está en fase alfa.\n\nSi depende de las aplicaciones de Gmail para el móvil, tiene menos motivos para cambiarse."
     },
     "alt:gmail:orig.intro": {
-      "h": "93ef853db50b",
-      "t": "Gmail es el correo gratuito de Google, con filtro de spam, etiquetas y ordenación automática integrados."
+      "h": "9f3153435bb3",
+      "t": "Gmail es el correo gratuito de Google, con filtro de spam, etiquetas y ordenación automática integrados. En enero de 2027, Gmail en la web dejará de ofrecer Gmailify y de recoger correo de otros proveedores mediante POP. Podrás seguir consultando esas cuentas por separado en la aplicación móvil de Gmail."
     },
     "alt:gmail:orig.slides[0].alt": {
       "h": "948dadb090a2",
