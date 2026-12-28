@@ -294,7 +294,7 @@ function ReviewContent({
 
               <div className="flex flex-wrap items-center gap-5">
                 {listed && !englishTextExplainsPause(listed.id) && (
-                  <StoreActions type="app" id={listed.id} />
+                  <StoreActions guide type="app" id={listed.id} />
                 )}
                 {outside && (
                   <Button variant="cta" href={outside.href}>

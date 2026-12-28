@@ -62,3 +62,16 @@ Still limited on the web, as in upstream v0.21.0:
 - A picture is refused, because the browser offers a PNG and WordCraft only reads raw pixels.
 - **Keep Text Only** in the right-click menu inserts WordCraft's own last copy, even if something newer was copied elsewhere.
 - A paste is ignored, without a message, while nothing inside WordCraft has the browser's focus. Clicking the page fixes that.
+
+## What `005-web-table-clipboard.patch` changes
+
+WordCraft already exports a selection as both HTML and plain text. The web
+adapter sent only text, so other editors received the cell values without
+the table. During a browser Copy or Cut event, write the table HTML alongside
+the plain text. This does not grant access to read the system clipboard.
+The ribbon still uses the existing text path outside a clipboard event.
+
+To check it, insert a two-by-two table with distinct values below a paragraph.
+Select the document and copy it into a rich text editor. Verify the paragraph
+and all four cells, then paste into a plain text editor and check the values.
+Repeat with Cut and use Undo to restore the original table.

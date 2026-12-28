@@ -699,6 +699,15 @@ const esES = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "Pulsa un atajo, habla y Handy pega tus palabras donde estés escribiendo. El modelo de voz se ejecuta en tu ordenador.\n\nGet instala Handy en Macs con Apple silicon. Handy pide acceso al micrófono y a accesibilidad, y descarga el modelo de voz que elijas antes del primer dictado.\n\nLos fragmentos de voz y el formato hablado trabajan sobre una copia del texto que pegas desde el historial de Handy. Los fragmentos sustituyen una frase guardada. El formato convierte “new line” y “new paragraph” en saltos. Ninguno cambia lo que Handy escribe mientras dictas.",
+        features: {
+          "0": "Dicta en la app en la que estás escribiendo",
+          "1": "Elige un modelo de voz local",
+          "2": "Copia una transcripción reciente del historial",
+        },
+      },
       openwhispr: {
         overview:
           "Dicta directamente en la aplicación en la que escribes o convierte una grabación en texto. Elige un modelo de reconocimiento de voz local para que el audio se quede en tu ordenador o conecta un servicio en la nube.\n\n«Get» instala OpenWhispr en los Mac con chip de Apple. El vídeo muestra la aplicación para Linux.\n\nCuando transcribimos una grabación de 10,7 segundos con Ribbon, el subtítulo exportado en formato SRT solo cubría los tres primeros segundos.",
@@ -950,6 +959,8 @@ const esES = {
       "zen-tab-cleanup": "Archivar pestañas inactivas",
       "zen-website-redesign": "Estilos de lectura del sitio",
       "brave-ask-my-tabs": "Comparar pestañas seleccionadas",
+      "drawio-loose-connectors": "Revisar conectores sueltos",
+      "drawio-compare-revisions": "Comparar versiones",
       "rustyfiles-compare-folders": "Comparar carpetas",
       "syncthing-sync-help": "Copiar un informe de sincronización",
       "syncthing-test-ignores": "Probar exclusiones",
@@ -1187,6 +1198,10 @@ const esES = {
         "Marca solo la fecha límite en amarillo sin dividir un párrafo en cuadros separados.",
       "excalidraw-insert-equation":
         "Escribe una fracción en LaTeX y obtén una ecuación nítida que puedes volver a abrir y editar en la pizarra.",
+      "drawio-loose-connectors":
+        "Encuentra desde la barra de menús extremos sueltos cerca de formas en un diagrama guardado.",
+      "drawio-compare-revisions":
+        "Revisa desde la barra de menús los cambios de etiquetas y conexiones entre dos diagramas guardados.",
       "rustyfiles-compare-folders":
         "Encuentra los archivos que faltan o han cambiado en dos carpetas desde la barra de menús.",
       "univer-agent-mentions":
@@ -1591,6 +1606,8 @@ const esES = {
     scrollMod: "Agarra las barras de desplazamiento con facilidad.",
     craftTagline: "Alternativa de código abierto a {{product}}",
     summaries: {
+      handy:
+        "Dicta en cualquier app con reconocimiento de voz en tu ordenador.",
       openwhispr: "Dicta texto o transcribe una grabación en tu equipo.",
       meetily:
         "Convierte una grabación de reunión en una transcripción y un resumen.",
@@ -1609,6 +1626,7 @@ const esES = {
       lapce: "Edita código en un editor rápido escrito en Rust.",
       musescore: "Escribe partituras, escúchalas e imprime cada parte.",
       opendaw: "Crea ritmos y canciones con instrumentos integrados.",
+      drawio: "Dibuja diagramas de flujo y de red sin conexión.",
       rustyfiles: "Un gestor de archivos rápido escrito en Rust.",
       storybook: "Previsualiza y ajusta componentes en tu Storybook local.",
       appflowy: "Planifica proyectos con notas y bases de datos.",
@@ -4051,6 +4069,15 @@ const esES = {
     setupApp: "{{app}} a tu manera",
     setupIntro: "Añade funciones y adapta {{app}} a tu forma de trabajar.",
     getVia: "Obtener con Agent-Native",
+    customizeApp:
+      "Personaliza {{app}} y añade funciones describiendo lo que quieres.",
+    appOnly: "Solo la app",
+    appOnlyNote:
+      "Descarga {{app}} sin las herramientas de personalización de Agent-Native.",
+    viaTitle: "Obtener {{app}} con Agent-Native",
+    viaSetup:
+      "Instala primero Agent-Native. Luego añade {{app}} y pídele a la IA que lo personalice.",
+    finishSetup: "Termina de configurar {{app}}",
     standard: "¿Prefieres la versión estándar?",
     downloadFrom: "Descargar desde {{host}}",
     openListing: "Ver la ficha de {{app}}",
@@ -4067,6 +4094,7 @@ const esES = {
     downloading: "Descargando Agent-Native",
     mobileTitle: "Continúa en tu ordenador",
     shareDesktop: "Compartir enlace de descarga",
+    mailApp: "Enviar el enlace con tu app de correo",
     emailTitle: "Descarga Agent-Native para ordenador",
     emailHint:
       "Introduce tu correo electrónico para recibir un enlace de descarga para tu ordenador.",

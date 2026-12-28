@@ -7,6 +7,11 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
     overview: enUS.store.listing.hex.overview,
     features: Object.values(enUS.store.listing.hex.features),
   },
+  handy: {
+    alternative: "Wispr Flow",
+    overview: enUS.store.listing.handy.overview,
+    features: Object.values(enUS.store.listing.handy.features),
+  },
   meetily: {
     alternative: "Granola",
     overview: enUS.store.listing.meetily.overview,
@@ -116,6 +121,17 @@ export const listings: Readonly<Record<string, Listing | undefined>> = {
       "Edit melodies in the piano roll",
       "Mix tracks with synthesizers and samplers",
       "Trim quiet passages with Strip silence",
+    ],
+  },
+  drawio: {
+    overview:
+      "Draw flowcharts and network diagrams offline on an Apple silicon Mac running macOS 13 or later. Diagrams stay in files on your Mac.",
+    features: [
+      "Shape libraries for flowcharts and networks",
+      "Connectors that follow shapes as you move them",
+      "Multiple pages in one diagram",
+      "Import from Visio (.vsdx)",
+      "Export to PNG, SVG and PDF",
     ],
   },
   rustyfiles: {

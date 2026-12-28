@@ -65,3 +65,7 @@ These apply when writing or checking listings, mods, reviews, comparisons, ranki
 - Show one useful, available mod early when a recording demonstrates it. Make it clear what the mod adds. Keep other choices discoverable without repeating the clip.
 - Give measurements their actual weight and explain missing evidence in the grade details. A measured zero and a missing observation are different. Use the shared calculator for rankings, reviews and text exports. Keep evidence dates and sources with the evidence.
 - After a template change, check every affected page for the same defect. Inspect examples on a phone and desktop, including pages with little evidence. Check the visible result, the text version and translated pages. Update tests that preserve superseded behavior.
+
+## Guide downloads
+
+Use the shared guide actions (`<StoreActions guide type="app" ... />`) for reviews, comparisons and prices. Verify the publisher’s download URL for the edition readers need. Keep App only pointed at the publisher and explain Agent-Native customization before installation. Use “Open in Agent-Native” for the handoff. Name Apps & Mods only when directing readers to that specific section. Rewrite former Store references in context. Keep web links, source code and downloads distinct. If the tested and offered editions differ, explain any difference that affects the decision.

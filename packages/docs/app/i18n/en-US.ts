@@ -706,6 +706,15 @@ const enUS = {
           "2": "Add names to your vocabulary",
         },
       },
+      handy: {
+        overview:
+          "Press a shortcut, speak, and Handy pastes your words where you’re typing. The speech model runs on your computer.\n\nGet installs Handy on Macs with Apple silicon. Handy asks for microphone and accessibility access, and downloads the speech model you choose before your first dictation.\n\nVoice snippets and Spoken formatting work on a copy of text you paste from Handy’s History. Snippets expand a saved phrase. Formatting turns “new line” and “new paragraph” into breaks. Neither one changes what Handy types while you dictate.",
+        features: {
+          "0": "Dictate into the app you’re typing in",
+          "1": "Choose a local speech model",
+          "2": "Copy a recent transcript from History",
+        },
+      },
       openwhispr: {
         overview:
           "Dictate into the app you’re writing in or turn a recording into text. Choose a local speech model to keep the audio on your computer, or connect a cloud provider.\n\nGet installs OpenWhispr on Macs with Apple silicon. The video shows the Linux app.\n\nWhen we transcribed a 10.7-second recording with Ribbon, the exported SRT caption covered only the first three seconds.",
@@ -946,6 +955,8 @@ const enUS = {
       "zen-tab-cleanup": "Archive idle tabs",
       "zen-website-redesign": "Site reading styles",
       "brave-ask-my-tabs": "Compare selected tabs",
+      "drawio-loose-connectors": "Check loose connectors",
+      "drawio-compare-revisions": "Compare revisions",
       "rustyfiles-compare-folders": "Compare folders",
       "syncthing-sync-help": "Copy a sync report",
       "syncthing-test-ignores": "Test ignores",
@@ -1179,6 +1190,10 @@ const enUS = {
         "Mark just the deadline in yellow without breaking a paragraph into separate boxes.",
       "excalidraw-insert-equation":
         "Type a LaTeX fraction and get a sharp equation you can reopen and edit on the board.",
+      "drawio-loose-connectors":
+        "Find loose ends near shapes in a saved diagram from the menu bar.",
+      "drawio-compare-revisions":
+        "Review label and connection changes between two saved diagrams from the menu bar.",
       "rustyfiles-compare-folders":
         "Find missing and changed files in two folders from the menu bar.",
       "univer-agent-mentions":
@@ -1572,6 +1587,7 @@ const enUS = {
     summaries: {
       hex: "Turn speech into text offline with Hex.",
       meetily: "Turn a meeting recording into a transcript and summary.",
+      handy: "Dictate into any app with speech recognition on your computer.",
       openwhispr: "Dictate text or transcribe a recording locally.",
       opendesign: "Pin feedback to individual parts of a prototype.",
       pireel: "Trim clips, add captions and export an MP4.",
@@ -1586,6 +1602,7 @@ const enUS = {
       lapce: "Edit code in a fast editor written in Rust.",
       musescore: "Write sheet music, hear it back and print every part.",
       opendaw: "Make beats and songs with built-in instruments.",
+      drawio: "Draw flowcharts and network diagrams offline.",
       rustyfiles: "A fast file manager written in Rust.",
       storybook: "Preview and adjust components in your local Storybook.",
       appflowy: "Plan projects with notes and databases.",
@@ -3976,6 +3993,14 @@ const enUS = {
     setupApp: "{{app}}, your way",
     setupIntro: "Add new features and tailor {{app}} to how you work.",
     getVia: "Get via Agent-Native",
+    customizeApp:
+      "Customize {{app}} and add features by describing what you want.",
+    appOnly: "App only",
+    appOnlyNote: "Download {{app}} without Agent-Native’s customization tools.",
+    viaTitle: "Get {{app}} via Agent-Native",
+    viaSetup:
+      "Install Agent-Native first. Then add {{app}} and ask AI to customize it.",
+    finishSetup: "Finish setting up {{app}}",
     standard: "Prefer the standard version?",
     downloadFrom: "Download from {{host}}",
     openListing: "Open {{app}}’s listing",
@@ -3991,6 +4016,7 @@ const enUS = {
     downloading: "Downloading Agent-Native",
     mobileTitle: "Continue on your computer",
     shareDesktop: "Share download link",
+    mailApp: "Email the link with your mail app",
     emailTitle: "Get Agent-Native for desktop",
     emailHint: "Enter your email to get a download link for your computer.",
     emailSend: "Email me the link",

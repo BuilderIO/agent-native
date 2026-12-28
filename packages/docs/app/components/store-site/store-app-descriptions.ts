@@ -2,6 +2,10 @@ import enUS from "../../i18n/en-US";
 
 // English editorial edition. Other locales use the translated Store listing.
 export const appDescriptions: Partial<Record<string, readonly string[]>> = {
+  drawio: [
+    "**Map a process or a network in files you keep**, on an Apple silicon Mac. Connectors stay attached while you move boxes, and one file can hold several pages.",
+    "You can import Visio files and export PNG, SVG or PDF. Keep the original Visio file, and check the imported pages before you rely on them.",
+  ],
   hex: [
     "**Dictate a message or a draft** on an Apple silicon Mac running macOS 15 or later.",
     ...enUS.store.listing.hex.overview.split("\n\n").slice(1),

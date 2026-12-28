@@ -644,6 +644,15 @@ const messages = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "按下快速鍵開口說話，Handy 會把文字貼到你正在輸入的位置。語音模型在你的電腦上執行。\n\n點按「Get」即可在配備 Apple 晶片的 Mac 上安裝 Handy。Handy 會要求麥克風和輔助使用權限，並在第一次聽寫前下載你選擇的語音模型。\n\n語音片段和口述格式處理的是你從 Handy 歷史記錄貼上的文字副本。片段會展開儲存的詞句。格式功能把「new line」和「new paragraph」變成換行。兩者都不會改變聽寫時 Handy 輸入的內容。",
+        features: {
+          "0": "直接在正在輸入的應用程式中聽寫",
+          "1": "選擇本機語音模型",
+          "2": "從歷史記錄複製最近的轉寫",
+        },
+      },
       openwhispr: {
         overview:
           "你可以直接在撰寫文字的 App 裡聽寫，也可以將錄音轉成文字。選用本機語音辨識模型，音訊就不會離開電腦。你也可以連接雲端服務。\n\n在搭載 Apple 晶片的 Mac 上，按一下「Get」即可安裝 OpenWhispr。影片展示的是 Linux 版。\n\n我們用 Ribbon 將一段 10.7 秒的錄音轉成文字，匯出的 SRT 字幕只涵蓋前 3 秒。",
@@ -892,6 +901,8 @@ const messages = {
       "zen-tab-cleanup": "封存閒置分頁",
       "zen-website-redesign": "網站閱讀樣式",
       "brave-ask-my-tabs": "比對選取的分頁",
+      "drawio-loose-connectors": "檢查鬆脫的連接線",
+      "drawio-compare-revisions": "比較版本",
       "rustyfiles-compare-folders": "比對資料夾",
       "syncthing-sync-help": "複製同步報告",
       "syncthing-test-ignores": "測試忽略規則",
@@ -1096,6 +1107,10 @@ const messages = {
         "只把截止日期標成黃色，不必將段落拆成多個文字方塊。",
       "excalidraw-insert-equation":
         "輸入 LaTeX 分數，即可得到可在白板上重新開啟並編輯的清晰公式。",
+      "drawio-loose-connectors":
+        "從選單列尋找已儲存圖表中靠近圖形卻未連接的線端。",
+      "drawio-compare-revisions":
+        "從選單列檢視兩個已儲存圖表之間的標籤和連接變更。",
       "rustyfiles-compare-folders":
         "透過選單列找出兩個資料夾中缺少和已變更的檔案。",
       "univer-agent-mentions":
@@ -1452,6 +1467,7 @@ const messages = {
     scrollMod: "讓捲軸更容易拖曳。",
     craftTagline: "{{product}} 的開放原始碼替代方案",
     summaries: {
+      handy: "用電腦上的語音辨識向任何應用程式聽寫。",
       openwhispr: "在電腦上聽寫或將錄音轉成文字。",
       meetily: "將會議錄音轉換為文字記錄和摘要。",
       hex: "使用 Hex 將語音離線轉換為文字。",
@@ -1468,6 +1484,7 @@ const messages = {
       lapce: "在以 Rust 撰寫的快速編輯器中編輯程式碼。",
       musescore: "編寫樂譜、試聽效果，並列印每份分譜。",
       opendaw: "用內建樂器製作節拍和歌曲。",
+      drawio: "離線繪製流程圖和網路圖。",
       rustyfiles: "一款以 Rust 撰寫的快速檔案管理員。",
       storybook: "在本機 Storybook 中預覽和調整元件。",
       appflowy: "用筆記和資料庫規劃專案。",
@@ -3788,6 +3805,13 @@ const messages = {
     setupApp: "打造專屬的 {{app}}",
     setupIntro: "新增功能，讓 {{app}} 更符合你的工作習慣。",
     getVia: "透過 Agent-Native 取得",
+    customizeApp: "透過描述你的需求，自訂 {{app}} 並新增功能。",
+    appOnly: "僅應用程式",
+    appOnlyNote: "不使用 Agent-Native 的自訂工具，直接下載 {{app}}。",
+    viaTitle: "透過 Agent-Native 取得 {{app}}",
+    viaSetup:
+      "先安裝 Agent-Native，再加入 {{app}}，然後告訴 AI 你想做哪些調整。",
+    finishSetup: "完成 {{app}} 的設定",
     standard: "偏好標準版嗎？",
     downloadFrom: "從 {{host}} 下載",
     openListing: "開啟 {{app}} 的頁面",
@@ -3803,6 +3827,7 @@ const messages = {
     downloading: "正在下載 Agent-Native",
     mobileTitle: "在電腦上繼續",
     shareDesktop: "分享下載連結",
+    mailApp: "透過郵件 App 傳送連結",
     emailTitle: "取得 Agent-Native 桌面版",
     emailHint: "輸入電子郵件地址，即可收到電腦版下載連結。",
     emailSend: "以電子郵件接收連結",

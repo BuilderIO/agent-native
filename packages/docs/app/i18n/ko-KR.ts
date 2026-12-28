@@ -685,6 +685,15 @@ const koKR = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "단축키를 누르고 말하면 Handy가 입력 중인 위치에 말한 내용을 붙여넣습니다. 음성 모델은 컴퓨터에서 실행됩니다.\n\nGet을 누르면 Apple silicon Mac에 Handy가 설치됩니다. Handy는 마이크와 손쉬운 사용 권한을 요청하고, 첫 받아쓰기 전에 선택한 음성 모델을 내려받습니다.\n\n음성 스니펫과 말로 하는 서식은 Handy 기록에서 붙여넣은 텍스트의 사본에서 작동합니다. 스니펫은 저장한 문구를 펼칩니다. 서식은 “new line”과 “new paragraph”를 줄 바꿈으로 바꿉니다. 둘 다 받아쓰는 동안 Handy가 입력하는 내용은 바꾸지 않습니다.",
+        features: {
+          "0": "입력 중인 앱에 받아쓰기",
+          "1": "로컬 음성 모델 선택",
+          "2": "기록에서 최근 전사문 복사",
+        },
+      },
       openwhispr: {
         overview:
           "글을 쓰는 앱에 바로 음성으로 입력하거나 녹음을 텍스트로 바꿀 수 있습니다. 오디오를 컴퓨터 밖으로 보내지 않으려면 로컬 음성 인식 모델을 선택하세요. 클라우드 서비스에 연결할 수도 있습니다.\n\nApple Silicon이 탑재된 Mac에서 ‘Get’을 누르면 OpenWhispr가 설치됩니다. 동영상은 Linux 버전의 화면입니다.\n\nRibbon으로 10.7초짜리 녹음을 텍스트로 변환해 보니 내보낸 SRT 자막은 처음 3초에만 표시됐습니다.",
@@ -934,6 +943,8 @@ const koKR = {
       "zen-tab-cleanup": "비활성 탭 보관",
       "zen-website-redesign": "사이트 읽기 스타일",
       "brave-ask-my-tabs": "선택한 탭 비교",
+      "drawio-loose-connectors": "떨어진 연결선 확인",
+      "drawio-compare-revisions": "버전 비교",
       "rustyfiles-compare-folders": "폴더 비교",
       "syncthing-sync-help": "동기화 보고서 복사",
       "syncthing-test-ignores": "무시 규칙 테스트",
@@ -1168,6 +1179,10 @@ const koKR = {
         "문단을 별도 상자로 나누지 않고 마감 기한만 노란색으로 표시합니다.",
       "excalidraw-insert-equation":
         "LaTeX 분수를 입력하면 보드에서 다시 열어 편집할 수 있는 선명한 수식이 만들어집니다.",
+      "drawio-loose-connectors":
+        "저장한 다이어그램에서 도형 근처의 연결되지 않은 끝을 메뉴 막대에서 찾습니다.",
+      "drawio-compare-revisions":
+        "저장한 두 다이어그램 사이의 라벨과 연결 변경을 메뉴 막대에서 검토합니다.",
       "rustyfiles-compare-folders":
         "메뉴 막대에서 두 폴더의 누락되거나 변경된 파일을 찾습니다.",
       "univer-agent-mentions":
@@ -1565,6 +1580,7 @@ const koKR = {
     scrollMod: "스크롤 막대를 더 쉽게 잡으세요.",
     craftTagline: "{{product}}의 오픈 소스 대안",
     summaries: {
+      handy: "컴퓨터의 음성 인식으로 어떤 앱에든 받아쓰세요.",
       openwhispr: "컴퓨터에서 음성으로 입력하거나 녹음을 텍스트로 변환하세요.",
       meetily: "회의 녹음을 텍스트와 요약으로 변환합니다.",
       hex: "Hex를 사용해 음성을 오프라인 텍스트로 변환하세요.",
@@ -1581,6 +1597,7 @@ const koKR = {
       lapce: "Rust로 작성된 빠른 에디터에서 코드를 편집하세요.",
       musescore: "악보를 쓰고 들어 본 뒤 파트보를 모두 인쇄하세요.",
       opendaw: "내장 악기로 비트와 노래를 만드세요.",
+      drawio: "오프라인에서 순서도와 네트워크 다이어그램을 그립니다.",
       rustyfiles: "Rust로 작성된 빠른 파일 관리자입니다.",
       storybook: "로컬 Storybook에서 구성 요소를 미리 보고 조정하세요.",
       appflowy: "노트와 데이터베이스로 프로젝트를 계획하세요.",
@@ -3960,6 +3977,14 @@ const koKR = {
     setupApp: "나만의 {{app}}",
     setupIntro: "새 기능을 추가하고 작업 방식에 맞게 {{app}} 앱을 꾸며 보세요.",
     getVia: "Agent-Native로 받기",
+    customizeApp:
+      "원하는 내용을 설명해 {{app}}를 맞춤 설정하고 기능을 추가하세요.",
+    appOnly: "앱만 사용",
+    appOnlyNote: "Agent-Native 맞춤 설정 도구 없이 {{app}}를 다운로드하세요.",
+    viaTitle: "Agent-Native로 {{app}} 받기",
+    viaSetup:
+      "먼저 Agent-Native를 설치하세요. 그런 다음 {{app}} 앱을 추가하고 AI에게 원하는 변경 사항을 알려 주세요.",
+    finishSetup: "{{app}} 설정 마치기",
     standard: "기본 버전을 원하시나요?",
     downloadFrom: "{{host}}에서 다운로드",
     openListing: "{{app}} 페이지 열기",
@@ -3975,6 +4000,7 @@ const koKR = {
     downloading: "Agent-Native 다운로드 중",
     mobileTitle: "컴퓨터에서 계속하기",
     shareDesktop: "다운로드 링크 공유",
+    mailApp: "메일 앱으로 링크 보내기",
     emailTitle: "데스크톱용 Agent-Native 다운로드",
     emailHint: "이메일 주소를 입력하면 컴퓨터용 다운로드 링크를 보내드립니다.",
     emailSend: "이메일로 링크 받기",

@@ -1180,7 +1180,7 @@ function AppSections({
             : undefined;
         const get = edition &&
           !(english && englishTextExplainsPause(edition.id)) && (
-            <StoreActions type="app" id={edition.id} link />
+            <StoreActions guide type="app" id={edition.id} link />
           );
         const actions = (
           <>
@@ -1573,7 +1573,7 @@ function Guide({ guide, page }: { guide: Comparison; page: Page }) {
             primary &&
             !isPaused(primary.id) && (
               <div className="flex flex-wrap items-center gap-5 self-start">
-                <StoreActions type="app" id={primary.id} />
+                <StoreActions guide type="app" id={primary.id} />
                 {page.locale === "en-US" && primary.source && (
                   <a className={link} href={primary.source}>
                     {article.sourceCode}

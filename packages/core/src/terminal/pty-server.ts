@@ -9,6 +9,11 @@ import os from "os";
 import path from "path";
 
 import {
+  isLocalhostOrigin,
+  isTrustedNativeAppOrigin,
+} from "../server/cors-origins.js";
+import { isExplicitCorsAllowedOrigin } from "../shared/mcp-embed-headers.js";
+import {
   CLI_REGISTRY,
   isAllowedCommand,
   resolveCommandPath,
@@ -134,6 +139,44 @@ async function killProcessTree(
   }, 500);
 }
 
+// The app and terminal listen on different ports. Check the destination
+// independently of the browser origin, before invoking any session hooks.
+function acceptsTerminalRequest(req: IncomingMessage, hasAuthCheck: boolean) {
+  const { host, origin } = req.headersDistinct;
+  const port = req.socket.localPort;
+  if (!port || host?.length !== 1) return false;
+  const destination = host[0].toLowerCase();
+  const matchesHost = (name: string) =>
+    destination === `${name}:${port}` || (port === 80 && destination === name);
+  const local = ["localhost", "127.0.0.1", "[::1]"].some(matchesHost);
+
+  // Originless clients still need a local destination and any configured auth.
+  if (origin === undefined) return local;
+  if (origin.length !== 1) return false;
+  const value = origin[0];
+  if (isTrustedNativeAppOrigin(value)) {
+    return local || matchesHost("tauri.localhost");
+  }
+  try {
+    const url = new URL(value);
+    if (
+      (url.protocol !== "http:" && url.protocol !== "https:") ||
+      url.origin !== value
+    )
+      return false;
+    if (isLocalhostOrigin(value) || url.hostname === "[::1]") return local;
+    // A reverse proxy can preserve its explicitly trusted browser hostname
+    // or forward the loopback destination. Authentication must still succeed.
+    return (
+      hasAuthCheck &&
+      isExplicitCorsAllowedOrigin(value) &&
+      (local || matchesHost(url.hostname))
+    );
+  } catch {
+    return false;
+  }
+}
+
 export interface PtyServerOptions {
   appDir?: string;
   command?: string;
@@ -192,17 +235,7 @@ export async function createPtyWebSocketServer(
 
   const resolvedAppDir = path.resolve(appDir);
 
-  const server = createHttpServer((req, res) => {
-    res.setHeader("Access-Control-Allow-Origin", "*");
-    res.setHeader("Access-Control-Allow-Methods", "GET, POST, OPTIONS");
-    res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
-    if (req.method === "OPTIONS") {
-      res.writeHead(204);
-      res.end();
-      return;
-    }
-
+  const server = createHttpServer((_req, res) => {
     res.writeHead(404);
     res.end();
   });
@@ -216,7 +249,12 @@ export async function createPtyWebSocketServer(
       return;
     }
 
-    const url = new URL(req.url || "/", `http://${req.headers.host}`);
+    if (!acceptsTerminalRequest(req, Boolean(authCheck))) {
+      socket.end("HTTP/1.1 403 Forbidden\r\nConnection: close\r\n\r\n");
+      return;
+    }
+
+    const url = new URL(req.url || "/", "http://localhost");
     if (url.pathname !== "/ws") {
       socket.write("HTTP/1.1 404 Not Found\r\n\r\n");
       socket.destroy();
@@ -268,7 +306,7 @@ export async function createPtyWebSocketServer(
       return;
     }
 
-    const url = new URL(req.url || "", `http://${req.headers.host}`);
+    const url = new URL(req.url || "", "http://localhost");
     const command = url.searchParams.get("command") || defaultCommand;
     const extraFlags = url.searchParams.get("flags") || "";
     const context = readPtySessionContext(url);

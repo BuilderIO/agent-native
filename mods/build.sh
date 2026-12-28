@@ -8,6 +8,18 @@ binaryen=version_131
 binaryen_sha=b5bf1f0eaf17c63ee588ff7a5954dc8f6ce2c26989051c66f24dfe9ece3e46db
 trunk_version=
 case "$1" in
+  designcraft|cadcraft)
+    trunk_version=0.22.2
+    trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
+    fonts=b076417b5880bd4154bd22f00695b1d28c6bea83
+    if [[ "$1" == designcraft ]]; then
+      rev=d1cedf0989c950dabd1204e6e343b40510f42feb
+      version=0.22.0
+    else
+      rev=8c0f7658a3cadea9c9b303bd1cc80b5108328bc6
+      version=0.21.0
+    fi
+    ;;
   gridcraft)
     trunk_version=0.22.2
     trunk_sha=26fca8a9952e46cd7d8b8b9a2e2c1786c090fc14b8e10b6678ab4d0f9f1a385f
@@ -163,6 +175,11 @@ elif [[ "$app" == notecraft ]]; then
   cargo metadata --locked --no-deps --format-version 1 |
     jq -e '.packages[] | select(.name == "notecraft-ui-egui") | .version == "0.0.42" and .license == "MIT OR Apache-2.0"'
 fi
+if compgen -G "$mods/$app/*-file-window.patch" >/dev/null; then
+  git apply "$mods/shared/001-file-window.patch"
+  rustc --edition=2024 --test crates/ui-egui/src/file_window.rs -o "$work/test-picker"
+  "$work/test-picker"
+fi
 for patch in "$mods/$app/"*.patch; do
   IFS= read -r first < "$patch" || exit 1
   [[ "$first" == "diff --git "* ]] || exit 1
@@ -201,7 +218,15 @@ else
   )
   dist=dist/web
   if [[ "$app" == notecraft ]]; then dist=apps/notecraft-web/dist; fi
-  if [[ "$app" == gridcraft ]]; then
+  if [[ "$app" == designcraft || "$app" == cadcraft ]]; then
+    grep -Fq "id=\"${app}_canvas\"" "$dist/index.html"
+    for asset in "$dist"/*.js "$dist"/*.wasm; do
+      test -s "$asset"
+      grep -Fq "${asset##*/}" "$dist/index.html"
+    done
+    cp docs/brand/LICENSE-brand.txt "$dist/"
+    printf '%s\n' "$version" > "$dist/VERSION"
+  elif [[ "$app" == gridcraft ]]; then
     grep -Fq 'id="gridcraft_canvas"' "$dist/index.html"
     for asset in "$dist"/*.js "$dist"/*.wasm; do
       test -s "$asset"
@@ -281,7 +306,10 @@ EOF
     sed 's/ | Jpan,Latn | / | Jpan,Hans,Latn | /' > "$out/fonts/manifest.txt"
   grep -Fq ' | Jpan,Hans,Latn | ' "$out/fonts/manifest.txt"
 fi
-if test -f ATTRIBUTION.md; then
+if [[ "$app" == designcraft ]]; then
+  cp NOTICE LICENSE-* ASSETS.md "$out/"
+  cp ASSETS.md "$out/ATTRIBUTION.md"
+elif test -f ATTRIBUTION.md; then
   cp NOTICE LICENSE-* ATTRIBUTION.md "$out/"
 else
   cp NOTICE LICENSE-* assets/ATTRIBUTION.md "$out/"
@@ -298,7 +326,7 @@ if [[ -n "${CRAFT_I18N_DIR:-}" ]]; then
   mkdir -p "$out/i18n-notices"
   cp "$CRAFT_I18N_DIR"/{ATTRIBUTION.md,LICENSE-*} "$out/i18n-notices/"
 fi
-if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == pdfcraft || "$app" == lightcraft ]]; then
+if [[ "$app" == gridcraft || "$app" == deckcraft || "$app" == wordcraft || "$app" == pdfcraft || "$app" == lightcraft || "$app" == designcraft || "$app" == cadcraft ]]; then
   for notice in NOTICE LICENSE-MIT LICENSE-APACHE LICENSE-brand.txt ATTRIBUTION.md font-notices/ATTRIBUTION.md; do
     test -s "$out/$notice"
   done

@@ -688,6 +688,15 @@ const jaJP = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "ショートカットを押して話すと、Handy が入力中の場所に言葉を貼り付けます。音声認識モデルはお使いのパソコン上で動きます。\n\n「Get」で Apple シリコン搭載の Mac に Handy をインストールできます。Handy はマイクとアクセシビリティの許可を求め、最初の音声入力の前に選んだモデルをダウンロードします。\n\n音声スニペットと音声書式は、Handy の履歴から貼り付けたテキストのコピーに対して働きます。スニペットは保存した語句を展開します。書式は「new line」と「new paragraph」を改行にします。どちらも、音声入力中に Handy が打ち込む内容は変えません。",
+        features: {
+          "0": "入力中のアプリに音声で入力",
+          "1": "ローカルの音声認識モデルを選ぶ",
+          "2": "履歴から最近の文字起こしをコピー",
+        },
+      },
       openwhispr: {
         overview:
           "作業中のアプリに直接音声で入力したり、録音をテキストに変換したりできます。音声をパソコンの外に送らずに処理するには、ローカルの音声認識モデルを選びます。クラウドサービスに接続することもできます。\n\n「Get」で Apple シリコン搭載の Mac に OpenWhispr をインストールできます。動画は Linux 版の画面です。\n\n10.7 秒の録音を Ribbon で文字起こししたところ、書き出した SRT 字幕は冒頭の 3 秒間しか表示されませんでした。",
@@ -938,6 +947,8 @@ const jaJP = {
       "zen-tab-cleanup": "非アクティブなタブをアーカイブ",
       "zen-website-redesign": "サイト閲覧スタイル",
       "brave-ask-my-tabs": "選択したタブの比較",
+      "drawio-loose-connectors": "外れたコネクタを確認",
+      "drawio-compare-revisions": "バージョンを比較",
       "rustyfiles-compare-folders": "フォルダーの比較",
       "syncthing-sync-help": "同期レポートをコピー",
       "syncthing-test-ignores": "除外設定のテスト",
@@ -1170,6 +1181,10 @@ const jaJP = {
         "段落を個別のボックスに分けずに、締め切りだけを黄色でマークできます。",
       "excalidraw-insert-equation":
         "LaTeX の分数を入力すると、ボード上で再び開いて編集できる鮮明な数式が得られます。",
+      "drawio-loose-connectors":
+        "保存した図で、図形の近くにある未接続の端をメニューバーから見つけます。",
+      "drawio-compare-revisions":
+        "保存した2つの図の間で、ラベルと接続の変更をメニューバーから確認します。",
       "rustyfiles-compare-folders":
         "メニューバーから、2 つのフォルダにある不足ファイルと変更されたファイルを確認できます。",
       "univer-agent-mentions":
@@ -1569,6 +1584,7 @@ const jaJP = {
     scrollMod: "スクロールバーをつかみやすくします。",
     craftTagline: "{{product}} に代わるオープンソースアプリ",
     summaries: {
+      handy: "パソコン上の音声認識で、どのアプリにも音声入力できます。",
       openwhispr: "音声入力や録音の文字起こしをパソコン上で行えます。",
       meetily: "会議の録音を文字起こしと要約に変換します。",
       hex: "Hexで音声をオフラインでテキストに変換します。",
@@ -1586,6 +1602,7 @@ const jaJP = {
       lapce: "Rust で書かれた高速なエディターでコードを編集できます。",
       musescore: "楽譜を書き、再生して確かめ、各パートを印刷できます。",
       opendaw: "内蔵の楽器でビートや曲を作れます。",
+      drawio: "オフラインでフローチャートやネットワーク図を作成できます。",
       rustyfiles: "Rust で書かれた高速なファイルマネージャーです。",
       storybook: "ローカルの Storybook でコンポーネントを確認、調整できます。",
       appflowy: "ノートとデータベースでプロジェクトを計画。",
@@ -3991,6 +4008,15 @@ const jaJP = {
     setupIntro:
       "新しい機能を追加して、作業スタイルに合わせて {{app}} をカスタマイズできます。",
     getVia: "Agent-Native で入手",
+    customizeApp:
+      "希望を伝えるだけで、{{app}} をカスタマイズして機能を追加できます。",
+    appOnly: "アプリのみ",
+    appOnlyNote:
+      "Agent-Native のカスタマイズツールなしで {{app}} をダウンロードします。",
+    viaTitle: "Agent-Native で {{app}} を入手",
+    viaSetup:
+      "まず Agent-Native をインストールします。次に {{app}} を追加し、変更したい点を AI に伝えます。",
+    finishSetup: "{{app}} の設定を完了",
     standard: "通常版をご希望ですか？",
     downloadFrom: "{{host}} からダウンロード",
     openListing: "{{app}} のページを開く",
@@ -4006,6 +4032,7 @@ const jaJP = {
     downloading: "Agent-Native をダウンロード中",
     mobileTitle: "パソコンで続ける",
     shareDesktop: "ダウンロードリンクを共有",
+    mailApp: "メールアプリでリンクを送信",
     emailTitle: "パソコン版 Agent-Native を入手",
     emailHint:
       "メールアドレスを入力すると、パソコン用のダウンロードリンクが届きます。",

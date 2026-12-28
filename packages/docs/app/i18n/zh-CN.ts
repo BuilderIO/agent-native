@@ -644,6 +644,15 @@ const zhCN = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "按下快捷键开口说话，Handy 会把文字粘贴到你正在输入的位置。语音模型在你的电脑上运行。\n\n点按“Get”即可在搭载 Apple 芯片的 Mac 上安装 Handy。Handy 会请求麦克风和辅助功能权限，并在第一次听写前下载你选择的语音模型。\n\n语音片段和口述格式处理的是你从 Handy 历史记录粘贴的文本副本。片段会展开保存的短语。格式功能把“new line”和“new paragraph”变成换行。两者都不会改变听写时 Handy 输入的内容。",
+        features: {
+          "0": "直接在正在输入的应用中听写",
+          "1": "选择本地语音模型",
+          "2": "从历史记录复制最近的转写",
+        },
+      },
       openwhispr: {
         overview:
           "在写作时直接向当前应用听写，也可以把录音转成文字。选择本地语音识别模型，音频就不会离开电脑。你也可以连接云服务。\n\n在搭载 Apple 芯片的 Mac 上，点击“Get”即可安装 OpenWhispr。视频展示的是 Linux 版。\n\n我们用 Ribbon 转写了一段 10.7 秒的录音，导出的 SRT 字幕只覆盖了前 3 秒。",
@@ -888,6 +897,8 @@ const zhCN = {
       "zen-tab-cleanup": "归档闲置标签页",
       "zen-website-redesign": "网站阅读样式",
       "brave-ask-my-tabs": "对比所选标签页",
+      "drawio-loose-connectors": "检查松脱的连接线",
+      "drawio-compare-revisions": "比较版本",
       "rustyfiles-compare-folders": "对比文件夹",
       "syncthing-sync-help": "复制同步报告",
       "syncthing-test-ignores": "测试忽略规则",
@@ -1090,6 +1101,10 @@ const zhCN = {
         "只把截止日期标成黄色，无需将段落拆成多个文本框。",
       "excalidraw-insert-equation":
         "输入 LaTeX 分数，即可得到可在白板上重新打开并编辑的清晰公式。",
+      "drawio-loose-connectors":
+        "从菜单栏查找已保存图表中靠近图形却未连接的线端。",
+      "drawio-compare-revisions":
+        "从菜单栏查看两个已保存图表之间的标签和连接变化。",
       "rustyfiles-compare-folders":
         "通过菜单栏查找两个文件夹中缺失和已更改的文件。",
       "univer-agent-mentions":
@@ -1438,6 +1453,7 @@ const zhCN = {
     scrollMod: "让滚动条更容易拖动。",
     craftTagline: "{{product}} 的开源替代品",
     summaries: {
+      handy: "用电脑上的语音识别向任何应用听写。",
       openwhispr: "在本机听写或将录音转成文字。",
       meetily: "将会议录音转换为文字记录和摘要。",
       hex: "使用 Hex 将语音离线转换为文本。",
@@ -1454,6 +1470,7 @@ const zhCN = {
       lapce: "在用 Rust 编写的快速编辑器中编写代码。",
       musescore: "编写乐谱、试听效果，并打印每个分谱。",
       opendaw: "用内置乐器制作节拍和歌曲。",
+      drawio: "离线绘制流程图和网络图。",
       rustyfiles: "一款用 Rust 编写的快速文件管理器。",
       storybook: "在本地 Storybook 中预览和调整组件。",
       appflowy: "用笔记和数据库规划项目。",
@@ -3772,6 +3789,13 @@ const zhCN = {
     setupApp: "打造专属的 {{app}}",
     setupIntro: "添加新功能，让 {{app}} 更符合你的工作习惯。",
     getVia: "通过 Agent-Native 获取",
+    customizeApp: "通过描述你的需求，自定义 {{app}} 并添加功能。",
+    appOnly: "仅应用",
+    appOnlyNote: "不使用 Agent-Native 的自定义工具，直接下载 {{app}}。",
+    viaTitle: "通过 Agent-Native 获取 {{app}}",
+    viaSetup:
+      "先安装 Agent-Native，再添加 {{app}}，然后告诉 AI 你想做哪些调整。",
+    finishSetup: "完成 {{app}} 的设置",
     standard: "更喜欢标准版？",
     downloadFrom: "从 {{host}} 下载",
     openListing: "打开 {{app}} 的页面",
@@ -3786,6 +3810,7 @@ const zhCN = {
     downloading: "正在下载 Agent-Native",
     mobileTitle: "在电脑上继续",
     shareDesktop: "分享下载链接",
+    mailApp: "通过邮件应用发送链接",
     emailTitle: "获取 Agent-Native 桌面版",
     emailHint: "输入邮箱地址，即可收到电脑版下载链接。",
     emailSend: "通过邮件接收链接",

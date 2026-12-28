@@ -698,6 +698,15 @@ const deDE = {
       },
     },
     listing: {
+      handy: {
+        overview:
+          "Drücken Sie ein Tastenkürzel, sprechen Sie, und Handy fügt Ihre Worte dort ein, wo Sie gerade schreiben. Das Sprachmodell läuft auf Ihrem Computer.\n\nÜber „Get“ installieren Sie Handy auf Macs mit Apple Chip. Handy fragt nach Zugriff auf Mikrofon und Bedienungshilfen und lädt vor dem ersten Diktat das gewählte Sprachmodell herunter.\n\nSprachbausteine und gesprochene Formatierung arbeiten mit einer Kopie von Text, den Sie aus dem Verlauf von Handy einfügen. Sprachbausteine ersetzen eine gespeicherte Wendung. Die Formatierung macht aus „new line“ und „new paragraph“ Umbrüche. Beides ändert nicht, was Handy während des Diktierens schreibt.",
+        features: {
+          "0": "Direkt in die App diktieren, in der Sie schreiben",
+          "1": "Ein lokales Sprachmodell wählen",
+          "2": "Ein aktuelles Transkript aus dem Verlauf kopieren",
+        },
+      },
       openwhispr: {
         overview:
           "Diktieren Sie direkt in der App, in der Sie schreiben, oder wandeln Sie eine Aufnahme in Text um. Mit einem lokalen Sprachmodell bleibt die Aufnahme auf Ihrem Computer. Alternativ können Sie einen Cloud-Dienst verbinden.\n\nÜber „Get“ installieren Sie OpenWhispr auf Macs mit Apple Chip. Das Video zeigt die Linux-App.\n\nAls wir eine 10,7 Sekunden lange Aufnahme mit Ribbon transkribierten, deckte der exportierte SRT-Untertitel nur die ersten drei Sekunden ab.",
@@ -948,6 +957,8 @@ const deDE = {
       "zen-tab-cleanup": "Inaktive Tabs archivieren",
       "zen-website-redesign": "Lesestile für Websites",
       "brave-ask-my-tabs": "Ausgewählte Tabs vergleichen",
+      "drawio-loose-connectors": "Lose Verbinder prüfen",
+      "drawio-compare-revisions": "Versionen vergleichen",
       "rustyfiles-compare-folders": "Ordner vergleichen",
       "syncthing-sync-help": "Synchronisationsbericht kopieren",
       "syncthing-test-ignores": "Ignorierregeln testen",
@@ -1186,6 +1197,10 @@ const deDE = {
         "Markiere nur die Frist gelb, ohne den Absatz in einzelne Textfelder zu zerlegen.",
       "excalidraw-insert-equation":
         "Gib einen LaTeX-Bruch ein und erhalte eine gestochen scharfe Gleichung, die du auf dem Board wieder öffnen und bearbeiten kannst.",
+      "drawio-loose-connectors":
+        "Lose Enden nahe an Formen in einem gespeicherten Diagramm über die Menüleiste finden.",
+      "drawio-compare-revisions":
+        "Änderungen an Beschriftungen und Verbindungen zwischen zwei gespeicherten Diagrammen über die Menüleiste prüfen.",
       "rustyfiles-compare-folders":
         "Finde fehlende und geänderte Dateien in zwei Ordnern über die Menüleiste.",
       "univer-agent-mentions":
@@ -1592,6 +1607,7 @@ const deDE = {
     scrollMod: "Scrollleisten leichter greifen.",
     craftTagline: "Open-Source-Alternative zu {{product}}",
     summaries: {
+      handy: "Mit Spracherkennung auf Ihrem Computer in jede App diktieren.",
       openwhispr: "Text diktieren oder eine Aufnahme lokal transkribieren.",
       meetily:
         "Verwandeln Sie eine Besprechungsaufnahme in ein Transkript und eine Zusammenfassung.",
@@ -1612,6 +1628,7 @@ const deDE = {
       lapce: "Bearbeite Code in einem schnellen, in Rust geschriebenen Editor.",
       musescore: "Schreibe Noten, höre sie dir an und drucke jede Stimme.",
       opendaw: "Mache Beats und Songs mit integrierten Instrumenten.",
+      drawio: "Flussdiagramme und Netzwerkpläne offline zeichnen.",
       rustyfiles: "Ein schneller Dateimanager, geschrieben in Rust.",
       storybook:
         "Sieh dir Komponenten in deinem lokalen Storybook an und passe sie an.",
@@ -4066,6 +4083,15 @@ const deDE = {
     setupIntro:
       "Füge neue Funktionen hinzu und passe {{app}} an deine Arbeitsweise an.",
     getVia: "Über Agent-Native laden",
+    customizeApp:
+      "Passe {{app}} an und füge Funktionen hinzu, indem du beschreibst, was du willst.",
+    appOnly: "Nur App",
+    appOnlyNote:
+      "Lade {{app}} ohne die Anpassungstools von Agent-Native herunter.",
+    viaTitle: "{{app}} über Agent-Native laden",
+    viaSetup:
+      "Installiere zuerst Agent-Native. Füge dann {{app}} hinzu und sag der KI, was du ändern möchtest.",
+    finishSetup: "Schließe die Einrichtung von {{app}} ab",
     standard: "Lieber die Standardversion?",
     downloadFrom: "Von {{host}} herunterladen",
     openListing: "Seite von {{app}} ansehen",
@@ -4082,6 +4108,7 @@ const deDE = {
     downloading: "Agent-Native wird heruntergeladen",
     mobileTitle: "Am Computer fortfahren",
     shareDesktop: "Downloadlink teilen",
+    mailApp: "Link mit deiner E-Mail-App senden",
     emailTitle: "Agent-Native für den Desktop herunterladen",
     emailHint:
       "Gib deine E-Mail-Adresse ein, um einen Download-Link für deinen Computer zu erhalten.",

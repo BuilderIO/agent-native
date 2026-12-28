@@ -67,6 +67,16 @@ export const apps: App[] = [
     icon: "hex.svg",
   },
   {
+    id: "handy",
+    name: "Handy",
+    category: "Audio",
+    aliases: ["dictation", "speech to text"],
+    source: "https://github.com/cjpais/Handy",
+    url: "",
+    version: "0.10.3",
+    icon: "handy.png",
+  },
+  {
     id: "meetily",
     name: meetilyName,
     category: "Audio",
@@ -179,6 +189,17 @@ export const apps: App[] = [
     url: "https://github.com/gelenmedya/rustyfiles",
     version: "1.3.0",
     icon: "rustyfiles.svg",
+  },
+  {
+    id: "drawio",
+    publisherDownload:
+      "https://github.com/jgraph/drawio-desktop/releases/latest",
+    name: "draw.io Desktop", // i18n-ignore: upstream product name
+    category: "Design",
+    source: "https://github.com/jgraph/drawio-desktop",
+    url: "https://www.drawio.com/",
+    version: "32.8.8",
+    icon: "drawio.svg",
   },
   {
     id: "storybook",
@@ -947,6 +968,10 @@ const shotSizes: Partial<Record<string, readonly Shot[]>> = {
     [1133, 686],
     [1450, 900],
   ],
+  drawio: [
+    [2440, 1436],
+    [2440, 1436],
+  ],
   rustyfiles: [
     [2176, 1360],
     [2176, 1360],
@@ -1024,6 +1049,18 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
       src: "/store-preview/guides/wispr-flow/hex-settings.webp",
       width: 1960,
       height: 1472,
+    },
+  ],
+  handy: [
+    {
+      src: "/store-preview/apps/handy-mac-history.png",
+      width: 720,
+      height: 632,
+    },
+    {
+      src: "/store-preview/apps/handy-mac-settings.png",
+      width: 720,
+      height: 632,
     },
   ],
   meetily: [
@@ -1184,6 +1221,7 @@ export const appGroups = [
       "openpencil",
       "opendesign",
       "excalidraw",
+      "drawio",
       "vectorcraft",
       "lightcraft",
       "designcraft",
@@ -1220,6 +1258,7 @@ export const appGroups = [
       "opendaw",
       "musescore",
       "hex",
+      "handy",
       "meetily",
       "openwhispr",
       "helio",
