@@ -27,7 +27,6 @@ import {
   rankedFrom,
   rankingNote,
   testedText,
-  testingNote,
   unrankedNote,
   type RankedApp,
   type Weights,
@@ -66,9 +65,9 @@ const text = {
     "Development is the share of recent months with a release. Each app’s page shows its months.",
   overall: "{{n}} overall",
   testedMeans:
-    "“80% tested” means the grades we have make up 80% of the full weight. Missing grades share their weight among the rest, so an app we’ve tested less can still score high. An app gets a rank once it’s at least " +
+    "Apps enter the rankings once we've tested at least " +
     rankedFrom +
-    "% tested.",
+    "% of their weighted score.",
   empty: "No apps match these filters.",
   clear: "Clear filters",
   open: "See its grades",
@@ -567,14 +566,6 @@ function TestingHeading({ hidden }: { hidden: boolean }) {
         className={rule + " pt-8 pb-4 text-start"}
       >
         <span className="block text-lg font-medium">{text.testing}</span>
-        <span
-          className={
-            "mt-1 block max-w-[74ch] text-sm leading-relaxed font-normal " +
-            muted
-          }
-        >
-          {testingNote}
-        </span>
       </th>
       <td
         colSpan={everyColumn.length}
@@ -642,10 +633,7 @@ function Row({
             {pendingText({ ...r, why: r.whyMissing }, r.app)}
           </span>
         )}
-        <span className={r.testing ? "block " + fine : "sr-only"}>
-          {" "}
-          {testedText(r.measured)}
-        </span>
+        <span className="sr-only"> {testedText(r.measured)}</span>
       </td>
       {everyColumn.map((column) => {
         const { field } = column;
