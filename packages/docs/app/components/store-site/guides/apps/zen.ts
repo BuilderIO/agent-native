@@ -58,7 +58,8 @@ export const zen: AppGuide = {
     "change-how-a-site-looks": "Zen also calls this Boosts.",
     "netflix-and-other-protected-video":
       "A protected test video played in Zen 1.28b on a Mac. We didn’t try Netflix itself. Zen said protected video didn’t work in 1.27.1b.",
-    "Zen says its importer includes pinned tabs. We didn’t verify the transfer.",
+    "pinned-tabs-that-stay-put":
+      "Zen says its importer includes pinned tabs. We didn’t verify the transfer.",
   },
   comparison: "Features",
   tradeoff:
