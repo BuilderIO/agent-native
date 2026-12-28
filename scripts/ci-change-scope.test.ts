@@ -917,6 +917,51 @@ test("runs guards for a docs-app cache-header change", () => {
   assert.equal(scope.checks.build, true);
 });
 
+test("routes Store mod packages to the CLI and site, including pinned READMEs", () => {
+  const patch = "mods/photocraft/003-large-psd.patch";
+  const index = "packages/docs/public/mods/index.json";
+  for (const paths of [
+    [patch, index],
+    [patch],
+    [index],
+    ["mods/photocraft/photocraft-smooth-brush/README.md"],
+    ["mods/source-lock.json"],
+    ["mods/build.sh"],
+    ["packages/mods/src/native-apps.ts"],
+    ["packages/mods/desktop/store/storeTiers.ts"],
+  ]) {
+    const scope = classifyChangedPaths(paths);
+    assert.equal(scope.full, false, paths.join(", "));
+    assert.equal(scope.docsOnly, false);
+    assert.equal(scope.docsChanged, true);
+    assert.deepEqual(scope.workspaceFilters, [
+      "...{packages/docs}...",
+      "...{packages/mods}...",
+      "!./community-templates/**",
+    ]);
+    assert.deepEqual(scope.testWorkspaceFilters, [
+      "...{packages/docs}",
+      "...{packages/mods}",
+      "!./community-templates/**",
+    ]);
+    assert.ok(scope.checks.lint && scope.checks.guards);
+    assert.ok(
+      scope.checks.fast_tests && scope.checks.typecheck && scope.checks.build,
+    );
+    assert.equal(scope.checks.content_convergence, false);
+    assert.equal(scope.checks.design_canvas_core_regression, false);
+    assert.equal(scope.checks.slides_authoring_e2e, false);
+  }
+
+  assert.equal(classifyChangedPaths(["mods/README.md"]).docsOnly, true);
+  const mixed = classifyChangedPaths([patch, "packages/core/src/db/client.ts"]);
+  assert.ok(mixed.checks.content_db);
+  assert.ok(mixed.testWorkspaceFilters.includes("...{packages/core}"));
+  assert.ok(classifyChangedPaths([patch, "scripts/release.ts"]).full);
+  const unknown = classifyChangedPaths([patch, "new-root-config.ts"]);
+  assert.ok(unknown.full && unknown.checks.content_convergence);
+});
+
 test("runs cold-request query budgets for framework and template changes", () => {
   const core = classifyChangedPaths(["packages/core/src/db/client.ts"]);
   const coreRequestPaths = [
