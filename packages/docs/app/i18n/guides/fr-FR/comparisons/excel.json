@@ -761,12 +761,12 @@
       "t": "LibreOffice Calc en exécute certaines si vous l’autorisez dans ses paramètres de sécurité. GenOffice Sheets et GridCraft ne peuvent pas exécuter les macros Excel. Leurs outils en ligne de commande ont conservé les macros dans les fichiers que nous avons modifiés."
     },
     "cmp:excel:fb[0].love": {
-      "h": "6d51866c851d",
-      "t": "**Essayer une idée rapidement.** Une personne dit que rien ne vaut la façon dont vous pouvez réfléchir, faire un changement et voir le résultat."
+      "h": "2abac4dd76d4",
+      "t": "**Tester rapidement une idée** et voir le résultat à mesure que les chiffres changent."
     },
     "cmp:excel:fb[0].miss": {
-      "h": "78c6b14d6ad3",
-      "t": "**Des macros qui fonctionnent sur tous les ordinateurs.** Une personne dit que les macros de collègues sous Windows cassent régulièrement sur son Mac."
+      "h": "48099d2e300c",
+      "t": "**Des macros compatibles entre plateformes.** Les macros Windows peuvent casser sur Mac."
     },
     "cmp:excel:fb[0].q[0].text": {
       "h": "60ea0c5d885a",
@@ -789,8 +789,8 @@
       "t": "Qu’il **traite les tableurs du quotidien**. Certains disent aussi qu’il peut ouvrir leurs fichiers Excel."
     },
     "cmp:excel:fb[1].miss": {
-      "h": "ca532b4fa634",
-      "t": "**Des fonctionnalités Excel absentes**, et une interface plus simple. Une personne a trouvé Calc lent et sujet aux plantages sur de grandes feuilles."
+      "h": "23035ed0d9d0",
+      "t": "**Plus de fonctions Excel**, une interface plus simple et une meilleure stabilité sur les gros fichiers."
     },
     "cmp:excel:fb[2].love": {
       "h": "8bbf03ac22c4",
@@ -809,20 +809,20 @@
       "t": "Avis sur la logithèque Linux, 2026"
     },
     "cmp:excel:fb[3].love": {
-      "h": "b931b7b42315",
-      "t": "Un blogueur l’utilise souvent et aime ses **graphiques et PivotTables**."
+      "h": "78d163552e47",
+      "t": "**Les graphiques et tableaux croisés dynamiques** pour synthétiser les données."
     },
     "cmp:excel:fb[3].miss": {
-      "h": "d4ba7d23d99e",
-      "t": "**Des graphiques qui tiennent dans un PDF.** Une personne a vu un graphique coupé lorsqu’elle a transformé un classeur en PDF avec l’outil en ligne de commande de GenOffice."
+      "h": "4b869b5e9457",
+      "t": "**Des exports PDF qui gardent les graphiques intacts.** La conversion en ligne de commande peut couper un graphique."
     },
     "cmp:excel:fb[4].love": {
-      "h": "885598f6cf7b",
-      "t": "Un développeur qui construit avec lui le dit **très puissant**."
+      "h": "04deac0d9a64",
+      "t": "**Un moteur de tableur puissant** pour les développeurs."
     },
     "cmp:excel:fb[4].miss": {
-      "h": "89e671744d23",
-      "t": "Le même développeur l’a trouvé difficile à utiliser et souhaitait **une meilleure documentation**."
+      "h": "1061dff6ede3",
+      "t": "**Une documentation plus claire** pour intégrer le moteur."
     },
     "cmp:excel:fb[4].q[0].text": {
       "h": "9e7f746b9979",

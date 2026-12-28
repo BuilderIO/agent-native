@@ -500,10 +500,6 @@
       "h": "1b5091353396",
       "t": "Descargas de Shotcut para Mac"
     },
-    "alt:final-cut-pro:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "Visitar Kdenlive"
-    },
     "alt:final-cut-pro:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "Visitar Shotcut"
@@ -729,8 +725,8 @@
       "t": "Los editores destacan **lo rápido que pueden editar**. Quienes llevan años usando el programa también valoran que una sola compra incluya las actualizaciones."
     },
     "cmp:final-cut-pro:fb[0].miss": {
-      "h": "2af3262ff00b",
-      "t": "Un desarrollador informó de **un cierre al importar XML** cuando el archivo que generó no coincidía con lo que espera Final Cut Pro."
+      "h": "f0d849ae30e3",
+      "t": "**Importaciones XML más tolerantes.** Los informes incluyen un cierre inesperado con una estructura de archivo imprevista."
     },
     "cmp:final-cut-pro:fb[0].q[0].text": {
       "h": "e2863c338989",
@@ -757,12 +753,12 @@
       "t": "Hacker News, 2025, sobre la generación de XML"
     },
     "cmp:final-cut-pro:fb[1].love": {
-      "h": "ef075543f8b9",
-      "t": "Un editor cuenta que ha usado Kdenlive para **unos cuantos documentales al año** durante siete años."
+      "h": "a407c35c7f44",
+      "t": "**Un editor capaz de soportar años de trabajo documental.**"
     },
     "cmp:final-cut-pro:fb[1].miss": {
-      "h": "5466ed1502c8",
-      "t": "Algunos editores informan de **cierres inesperados y vistas previas entrecortadas**. Uno dijo que incluso los efectos sencillos dificultaban avanzar por el material."
+      "h": "473ed00e5efe",
+      "t": "**Vistas previas más fluidas y menos cierres inesperados.** Desplazarse por los efectos puede dar tirones."
     },
     "cmp:final-cut-pro:fb[1].q[0].text": {
       "h": "3743298fb2d2",
@@ -789,12 +785,12 @@
       "t": "Tienda de aplicaciones de Linux, enero de 2026"
     },
     "cmp:final-cut-pro:fb[2].love": {
-      "h": "9d46d10325f0",
-      "t": "A un editor que venía de Premiere le gustaron **los controles familiares**. Otro usó la línea de comandos de FilmCraft para crear vídeos de productos a partir de grabaciones del móvil."
+      "h": "d61d167b773d",
+      "t": "**Controles familiares para usuarios de Premiere** y la opción de crear vídeos desde la línea de comandos."
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "c75410aff5b7",
-      "t": "Un reseñador de ProVideo Coalition **no pudo volver a conectar los archivos multimedia que faltaban**."
+      "h": "4e1f2f5244c3",
+      "t": "**Una forma fiable de reconectar material perdido.**"
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -821,12 +817,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:final-cut-pro:fb[3].love": {
-      "h": "43a53133b3f9",
-      "t": "Dos editores elogiaron **Shotcut en portátiles antiguos**, uno en un MacBook Pro y otro en un ThinkPad."
+      "h": "40d02cbc2ee7",
+      "t": "**Edición fluida en portátiles antiguos.**"
     },
     "cmp:final-cut-pro:fb[3].miss": {
-      "h": "462b55756ecd",
-      "t": "Un antiguo usuario de Final Cut Pro echó de menos los **efectos prediseñados**. Una persona comentó que la reproducción iba a tirones después de añadir texto o efectos. Otra informó de bloqueos y cierres inesperados frecuentes."
+      "h": "52ff04f57bca",
+      "t": "**Más efectos listos para usar** y menos bloqueos o problemas de reproducción tras añadir efectos y texto."
     },
     "cmp:final-cut-pro:fb[3].q[0].text": {
       "h": "934da52ea031",

@@ -500,10 +500,6 @@
       "h": "1b5091353396",
       "t": "Shotcut 的 Mac 下載項目"
     },
-    "alt:final-cut-pro:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "前往 Kdenlive"
-    },
     "alt:final-cut-pro:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "前往 Shotcut"
@@ -729,8 +725,8 @@
       "t": "剪輯者讚賞**剪輯速度很快**。長期使用者也重視一次購買即可享有後續更新。"
     },
     "cmp:final-cut-pro:fb[0].miss": {
-      "h": "2af3262ff00b",
-      "t": "一位開發者回報，**匯入 XML 時發生當機**，原因是他們產生的檔案與 Final Cut Pro 預期的格式不符。"
+      "h": "f0d849ae30e3",
+      "t": "**容錯率更高的 XML 匯入。**有回報指出遇到非預期檔案結構時會當機。"
     },
     "cmp:final-cut-pro:fb[0].q[0].text": {
       "h": "e2863c338989",
@@ -757,12 +753,12 @@
       "t": "Hacker News，2025，談產生 XML"
     },
     "cmp:final-cut-pro:fb[1].love": {
-      "h": "ef075543f8b9",
-      "t": "一位剪輯者表示，七年來每年都用 Kdenlive 製作**幾部紀錄片**。"
+      "h": "a407c35c7f44",
+      "t": "**能承載數年紀錄片製作專案的剪輯軟體。**"
     },
     "cmp:final-cut-pro:fb[1].miss": {
-      "h": "5466ed1502c8",
-      "t": "有些剪輯者回報**當機和預覽不流暢**。一位使用者表示，即使是簡單的效果，也讓影片素材難以拖曳瀏覽。"
+      "h": "473ed00e5efe",
+      "t": "**更流暢的預覽與更少的當機。**拖曳檢視特效時容易卡頓。"
     },
     "cmp:final-cut-pro:fb[1].q[0].text": {
       "h": "3743298fb2d2",
@@ -789,12 +785,12 @@
       "t": "Linux app store，2026 年 1 月"
     },
     "cmp:final-cut-pro:fb[2].love": {
-      "h": "9d46d10325f0",
-      "t": "一位從 Premiere 轉來的剪輯者喜歡**熟悉的控制項**。另一位則使用 FilmCraft 的命令列，將手機錄影製作成產品影片。"
+      "h": "d61d167b773d",
+      "t": "**讓 Premiere 使用者感到熟悉的操作介面**，以及從指令列製作影片的選項。"
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "c75410aff5b7",
-      "t": "ProVideo Coalition 的評論者**無法重新連結遺失的媒體檔案**。"
+      "h": "4e1f2f5244c3",
+      "t": "**可靠地重新連結遺失素材的方法。**"
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -821,12 +817,12 @@
       "t": "Hacker News，2026"
     },
     "cmp:final-cut-pro:fb[3].love": {
-      "h": "43a53133b3f9",
-      "t": "兩位剪輯師稱讚 **Shotcut 在較舊的筆電上也很好用**，一位使用 MacBook Pro，另一位使用 ThinkPad。"
+      "h": "40d02cbc2ee7",
+      "t": "**在舊筆電上也能流暢剪輯。**"
     },
     "cmp:final-cut-pro:fb[3].miss": {
-      "h": "462b55756ecd",
-      "t": "一位曾使用 Final Cut Pro 的使用者表示少了**現成效果**。一位評論者表示，加入文字或效果後播放會卡頓。另一位評論者表示，程式經常凍結和崩潰。"
+      "h": "52ff04f57bca",
+      "t": "**更多現成特效**，以及加入特效與文字後更少的卡頓或播放問題。"
     },
     "cmp:final-cut-pro:fb[3].q[0].text": {
       "h": "934da52ea031",

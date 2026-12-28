@@ -500,10 +500,6 @@
       "h": "1b5091353396",
       "t": "Shotcut-Downloads für Mac"
     },
-    "alt:final-cut-pro:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "Kdenlive ansehen"
-    },
     "alt:final-cut-pro:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "Shotcut ansehen"
@@ -729,8 +725,8 @@
       "t": "Editoren loben, **wie schnell sie schneiden können**. Langjährige Nutzer schätzen auch die Updates, die im einmaligen Kauf enthalten sind."
     },
     "cmp:final-cut-pro:fb[0].miss": {
-      "h": "2af3262ff00b",
-      "t": "Ein Entwickler berichtete von **einem Absturz beim XML-Import**, als die von ihm erzeugte Datei nicht den Erwartungen von Final Cut Pro entsprach."
+      "h": "f0d849ae30e3",
+      "t": "**Fehlertolerantere XML-Importe.** Berichte erwähnen einen Absturz bei einer unerwarteten Dateistruktur."
     },
     "cmp:final-cut-pro:fb[0].q[0].text": {
       "h": "e2863c338989",
@@ -757,12 +753,12 @@
       "t": "Hacker News, 2025, zum Erzeugen von XML"
     },
     "cmp:final-cut-pro:fb[1].love": {
-      "h": "ef075543f8b9",
-      "t": "Ein Editor sagt, er habe Kdenlive sieben Jahre lang für **einige Dokumentarfilme pro Jahr** verwendet."
+      "h": "a407c35c7f44",
+      "t": "**Ein Schnittprogramm, das jahrelange Dokumentararbeit bewältigt.**"
     },
     "cmp:final-cut-pro:fb[1].miss": {
-      "h": "5466ed1502c8",
-      "t": "Einige Editoren berichten von **Abstürzen und ruckelnden Vorschauen**. Ein Nutzer sagte, selbst einfache Effekte erschwerten das Durchsuchen des Filmmaterials."
+      "h": "473ed00e5efe",
+      "t": "**Flüssigere Vorschauen und weniger Abstürze.** Beim Durchscrollen durch Effekte kann es ruckeln."
     },
     "cmp:final-cut-pro:fb[1].q[0].text": {
       "h": "3743298fb2d2",
@@ -789,12 +785,12 @@
       "t": "Linux App Store, Januar 2026"
     },
     "cmp:final-cut-pro:fb[2].love": {
-      "h": "9d46d10325f0",
-      "t": "Ein Editor, der von Premiere kam, mochte **die vertrauten Steuerelemente**. Ein anderer nutzte FilmCrafts Befehlszeile, um aus Handyaufnahmen Produktvideos zu erstellen."
+      "h": "d61d167b773d",
+      "t": "**Vertraute Bedienung für Premiere-Nutzer** und die Option, Videos über die Befehlszeile zu erstellen."
     },
     "cmp:final-cut-pro:fb[2].miss": {
-      "h": "c75410aff5b7",
-      "t": "Ein Rezensent von ProVideo Coalition **konnte fehlende Medien nicht erneut verknüpfen**."
+      "h": "4e1f2f5244c3",
+      "t": "**Eine zuverlässige Möglichkeit, fehlendes Filmmaterial erneut zu verknüpfen.**"
     },
     "cmp:final-cut-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -821,12 +817,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:final-cut-pro:fb[3].love": {
-      "h": "43a53133b3f9",
-      "t": "Zwei Cutter lobten **Shotcut auf älteren Laptops**, einer auf einem MacBook Pro und einer auf einem ThinkPad."
+      "h": "40d02cbc2ee7",
+      "t": "**Flüssige Bearbeitung auf älteren Laptops.**"
     },
     "cmp:final-cut-pro:fb[3].miss": {
-      "h": "462b55756ecd",
-      "t": "Ein ehemaliger Final Cut Pro-Nutzer vermisste **vorgefertigte Effekte**. Ein Rezensent berichtete von ruckelnder Wiedergabe nach dem Hinzufügen von Text oder Effekten. Ein anderer berichtete von häufigem Einfrieren und Abstürzen."
+      "h": "52ff04f57bca",
+      "t": "**Mehr vorgefertigte Effekte** und weniger Hänger oder Wiedergabeprobleme nach dem Hinzufügen von Effekten und Text."
     },
     "cmp:final-cut-pro:fb[3].q[0].text": {
       "h": "934da52ea031",

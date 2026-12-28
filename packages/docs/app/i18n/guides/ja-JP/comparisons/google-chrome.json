@@ -277,16 +277,16 @@
       "t": "**Zen は Chrome 拡張機能の代わりに Firefox のアドオンが必要で、スマートフォンアプリもありません。**"
     },
     "alt:google-chrome:app:zen.slides[0].alt": {
-      "h": "a5115b13e8f0",
-      "t": "Zen で2ページが並び、1つは地球全体の写真、もう1つは月の上の地球で、左にサイドバーのタブがあります"
+      "h": "c773bac31abb",
+      "t": "Zen Split View は Zion と Yellowstone 国立公園のガイドを並べて表示します。"
     },
     "alt:google-chrome:app:zen.slides[0].credit[0]": {
-      "h": "0ab9772f2aab",
-      "t": "NASA／アポロ17号乗組員"
+      "h": "5a09f629c258",
+      "t": "ザイオン国立公園 · Wikivoyage の投稿者"
     },
     "alt:google-chrome:app:zen.slides[0].credit[1]": {
-      "h": "23a3bd8b5611",
-      "t": "NASA／ビル・アンダース"
+      "h": "7af0ef53ae3a",
+      "t": "イエローストーン国立公園 · Wikivoyage の投稿者"
     },
     "alt:google-chrome:app:zen.rev.intro": {
       "h": "6180040cb71b",
@@ -305,14 +305,10 @@
       "t": "**場所を失わずにリンクを確認できます。** Glance は今いるページの上に開きます。閉じるか、タブとして保持します。最大4ページも並べられます。"
     },
     "alt:google-chrome:app:zen.rev.bad[0]": {
-      "h": "2af3a84e8fff",
-      "t": "**乗り換える前にお使いの配信サービスを試してください。** Mac の Zen で保護された動画が再生されましたが、Netflix は確認していません。"
-    },
-    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "21f735352c6d",
       "t": "**Zen の電話アプリはありません。** 電話では同じ Mozilla アカウントで Firefox を使えます。"
     },
-    "alt:google-chrome:app:zen.rev.bad[2]": {
+    "alt:google-chrome:app:zen.rev.bad[1]": {
       "h": "fe236be93f16",
       "t": "**ある人については Zen でインタラクティブなサイトの見え方がおかしく、別の人については Zen がメモリを消費することがありました。**"
     },
@@ -451,10 +447,6 @@
     "alt:google-chrome:compat.table.takeaway": {
       "h": "ba98345ac5af",
       "t": "**Brave、Zen、Firefox は Chrome のブックマークを取り込めます。** Zen と Firefox は、テスト用の保存パスワードも引き継ぎました。"
-    },
-    "alt:google-chrome:compat.table.caption": {
-      "h": "08c088797943",
-      "t": "Zen の開いているタブについては確認できていません。"
     },
     "alt:google-chrome:compat.table.col[0]": {
       "h": "ef02b11f8d9e",
@@ -601,8 +593,8 @@
       "t": "Google Chrome：非常に目立つ広告のみです。Firefox：既知のトラッカーは自動的にブロックされますが、広告のブロックにはアドオンが必要です。Zen では利用できる場合、セットアップ中に無料アドオンの uBlock Origin があらかじめ選択されています。選択しないこともできます。"
     },
     "cmp:google-chrome:row:netflix-and-other-protected-video.note": {
-      "h": "9e8bc7ad5a24",
-      "t": "Mac の Chrome、Brave、Zen で保護された動画が再生されました。Brave では先に Widevine をオンにしてください。Google は Firefox が対応していると掲載しています。Netflix は確認していません。"
+      "h": "5aba42757cb5",
+      "t": "Chrome、Brave、Zenは保護された動画サンプルを再生できました。Braveでは先にWidevineを有効にしてください。GoogleはFirefoxも対応ブラウザーとして記載しています。"
     },
     "cmp:google-chrome:row:private-windows.note": {
       "h": "dd23d59fb0de",
@@ -629,8 +621,8 @@
       "t": "Google Chrome：Gemini。Brave：Leo。Zen は Firefox に付属するチャットボットをオフにします。Firefox：サイドバーで ChatGPT、Claude、Gemini などのプロバイダーを選び、設定でオフにできます。"
     },
     "cmp:google-chrome:fb[0].love": {
-      "h": "0cb195343ca9",
-      "t": "**人々はサイトがそのまま動くことを気に入っています。** ある人はパスワード同期のために使い続けています。"
+      "h": "4fba28da2d4f",
+      "t": "**問題なく動作するサイト**と同期が維持されるパスワード管理。"
     },
     "cmp:google-chrome:fb[0].miss": {
       "h": "af47186501af",
@@ -865,12 +857,12 @@
       "t": "お好み焼きのレシピの上に浮かぶ Firefox のピクチャーインピクチャーウィンドウで再生中の Spring。"
     },
     "alt:google-chrome:app:zen.slides[1].alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser で National Park Service のイエローストーンガイドをスクロールしています。"
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
     },
     "alt:google-chrome:app:zen.slides[1].clip.alt": {
-      "h": "075fedb677a3",
-      "t": "Zen Browser で National Park Service のイエローストーンガイドをスクロールしています。"
+      "h": "0b287a7056cd",
+      "t": "Zen で Yosemite ガイドの上に Glance パネルでリンクを開き、その後閉じる様子。"
     },
     "cmp:google-chrome:add[0].summary": {
       "h": "5a8a86ccb52d",

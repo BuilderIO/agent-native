@@ -453,12 +453,12 @@
       "t": "Collaborer dans Zed"
     },
     "rev:zed:rep:fb[0].love": {
-      "h": "65229a9bcb35",
-      "t": "Les utilisateurs apprécient **la rapidité et la légèreté de Zed**. Un développeur passé de VS Code a aimé pouvoir désactiver l’IA."
+      "h": "c0c214077ef1",
+      "t": "**Un éditeur rapide et léger** avec la possibilité de désactiver l’IA."
     },
     "rev:zed:rep:fb[0].miss": {
-      "h": "d55c3f8152dc",
-      "t": "**Les extensions qu’ils utilisent dans VS Code.** Un développeur n’a pas pu récupérer un outil destiné aux concepteurs de puces. Un autre a trouvé fatigant de passer en revue de nombreux fichiers modifiés dans une seule vue."
+      "h": "0f669574270d",
+      "t": "**Davantage d’extensions VS Code** et un moyen plus simple de relire les changements sur de nombreux fichiers."
     },
     "rev:zed:rep:fb[0].q[0].text": {
       "h": "97bf9c94b3a3",
@@ -489,8 +489,8 @@
       "t": "Les utilisateurs apprécient **la facilité avec laquelle ils peuvent ajouter la prise en charge d’un autre langage** et ouvrir un projet sur un serveur via SSH."
     },
     "rev:zed:rep:fb[1].miss": {
-      "h": "9fb4caf8a4f8",
-      "t": "**Un éditeur qui reste réactif.** Un développeur passe parfois à Sublime Text pendant quelques jours quand VS Code ralentit son ordinateur."
+      "h": "8b23450e9af1",
+      "t": "**Un éditeur qui reste réactif** sans ralentir le reste de l’ordinateur."
     },
     "rev:zed:rep:fb[1].q[0].text": {
       "h": "f47b8eaf31c9",
@@ -517,12 +517,12 @@
       "t": "Hacker News, avril 2024"
     },
     "rev:zed:rep:fb[2].love": {
-      "h": "1a406dceaae6",
-      "t": "Les développeurs apprécient les **suggestions Tab de Cursor**. L’un d’eux garde l’éditeur et la fenêtre des agents ouverts sur le même projet."
+      "h": "7413c8bd5dba",
+      "t": "**Les suggestions par tabulation** pendant l’écriture de code."
     },
     "rev:zed:rep:fb[2].miss": {
-      "h": "8b6bb04f8836",
-      "t": "**L’interface familière de VS Code.** Un développeur envisageait de quitter Cursor à cause de ce changement."
+      "h": "163d7a4d21f6",
+      "t": "**L’agencement familier de VS Code.**"
     },
     "rev:zed:rep:fb[2].q[0].text": {
       "h": "b856ab1cf972",

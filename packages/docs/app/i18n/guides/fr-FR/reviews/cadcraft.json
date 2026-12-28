@@ -317,12 +317,12 @@
       "t": "Quels mods sont disponibles"
     },
     "rev:cadcraft:rep:fb[0].love": {
-      "h": "7deb7eecac5b",
-      "t": "Un utilisateur apprécie de **saisir des commandes** tout en dessinant."
+      "h": "409523258a74",
+      "t": "**Le dessin par commandes saisies au clavier.**"
     },
     "rev:cadcraft:rep:fb[0].miss": {
-      "h": "d7755201afb4",
-      "t": "Après deux jours de tutoriels, un débutant se sentait toujours **perdu**."
+      "h": "5a546433c334",
+      "t": "**Des débuts plus simples** pour les personnes qui apprennent la CAO."
     },
     "rev:cadcraft:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -341,12 +341,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:cadcraft:rep:fb[1].love": {
-      "h": "21d06e843ac7",
-      "t": "Un utilisateur de CADCraft l’a choisi pour ses projets personnels. Un autre explique qu’il dessine avec un agent d’IA."
+      "h": "76b2360fc50b",
+      "t": "**Les projets de dessin personnels**, y compris les plans réalisés avec un assistant IA."
     },
     "rev:cadcraft:rep:fb[1].miss": {
-      "h": "11db2c1f1c37",
-      "t": "Un utilisateur a pu ouvrir dans AutoCAD un DWG enregistré par CADCraft, mais n’a pu changer de présentation qu’une seule fois. Un autre a signalé des difficultés à lire les étiquettes quand il dézoome dans CADCraft."
+      "h": "72edf5ed5b6a",
+      "t": "**Des libellés plus lisibles** en vue dézoomée et un changement de présentation fiable après l’ouverture d’un fichier DWG dans AutoCAD."
     },
     "rev:cadcraft:rep:fb[1].q[0].text": {
       "h": "3a0a4972d5a8",

@@ -90,6 +90,7 @@ const selections: Partial<Record<string, readonly [string, string, string]>> = {
   musescore: ["midi-entry", "pdf-parts", "sib-files"],
   audacity: ["recording", "wav-mix", "macros"],
   hyperframes: ["titles", "mattes", "mp4"],
+  kdenlive: ["trims", "multicam", "captions"],
   filmcraft: ["trims", "multicam", "captions"],
   soundcraft: ["fades", "wav-mix", "mp3"],
   effectcraft: ["open-aep", "mattes", "mp4"],
@@ -354,65 +355,67 @@ const charts: Partial<Record<string, Chart>> = {
 // Short paraphrases of the reports in each review. The full review links to the sources.
 const feedback: Partial<Record<string, string>> = {
   figcraft:
-    "Designers used AI to turn brand guidelines into reusable layouts. Two people ran into errors sharing their work online.",
+    "Designers like turning brand guidelines into reusable layouts with AI. Sharing those designs online can fail.",
   photocraft:
-    "Photoshop users found the controls familiar. Some noticed lag while drawing, and one saw sharp corners in curved brush strokes.",
+    "Photoshop users find the controls familiar, but report lag and uneven curves when drawing with a brush.",
   vectorcraft:
     "Early users like the familiar Illustrator controls. Some report missed pen strokes.",
   immich:
-    "One user liked backing up to home storage. Another struggled to share public links.",
+    "The appeal is backing up photos at home. Sharing them by public link and keeping the server up to date can be tricky.",
   openpencil:
-    "One user replaced Figma with OpenPencil. Another found it sluggish for sketching.",
+    "OpenPencil covers everyday Figma work for some designers, but sketching can feel sluggish.",
   lightcraft:
-    "One user liked the familiar Lightroom layout. Another was disappointed by the masking.",
+    "Lightroom users say the color controls feel familiar. Masking draws criticism.",
   comfyui:
     "Users like reusing workflows. Some find it hard to choose a model their computer can run.",
   squoosh:
-    "One user more than halved a JPEG’s size with no visible loss. Another worried the web app was neglected.",
+    "Smaller JPEGs with little visible change are a draw. Some worry about ongoing maintenance.",
   solidcraft:
-    "One user turned a sketch into a 3D model in minutes. Another ran into slowdowns and bugs.",
+    "Users like turning sketches into printable parts. Bugs and slowdowns can interrupt the work.",
   svgedit:
-    "In older reviews, one user liked it for occasional drawings. Another found the controls awkward.",
+    "Older reviews describe a handy tool for occasional drawings with awkward controls.",
   compositor:
-    "One user got a requested filter tool in a day. Another couldn’t run it on macOS 15.",
+    "Early reviews praise quick responses to feature requests. Compatibility reports flag trouble launching on macOS 15.",
   "code-server":
-    "One user coded on a low-powered tablet. Another had trouble with proprietary extensions.",
-  zed: "One user liked searching and replacing across files. Another found TypeScript checks slow.",
+    "Users like coding in a browser on a modest tablet. Some proprietary extensions are hard to use there.",
+  zed: "Users like searching and replacing text across files, though TypeScript checks can be slow.",
   ghostty:
-    "One user liked the uncluttered terminal. Another reported frequent crashes on Linux.",
+    "Users like the uncluttered terminal. Linux reports include crashes.",
   opencode:
-    "One user liked coding with local models. Another said their small server froze at startup.",
+    "Local models are a draw, but starting OpenCode can overwhelm a small server.",
   openclaw:
-    "One user shared daily trip plans in WhatsApp, which is disabled in the Agent-Native version. Another reported a costly first day with Opus.",
+    "People use it for daily planning, but model costs can add up quickly. The Agent-Native edition disables WhatsApp.",
   musescore:
-    "One user liked hearing notes played back. Another found the strict bar lengths frustrating.",
+    "Composers like hearing notes as they write. Having to fill each bar exactly can get in the way of trying ideas.",
   hyperframes:
-    "One developer got a useful first cut of a demo. Another found editing slow on Linux.",
+    "Users like getting a first draft of a demo quickly. Editing the timeline can feel slow on Linux.",
+  kdenlive:
+    "Editors like having more tools than iMovie offers. Some report choppy previews after adding effects.",
   filmcraft:
-    "One user edited video without trouble. Another couldn’t reconnect the footage.",
+    "Premiere users say the layout feels familiar. Some editors had trouble reconnecting missing footage.",
   effectcraft:
-    "One user kept working on an older Mac. Another saw video memory use climb with each frame.",
+    "Support for older Macs is a draw. Video memory use can climb as each frame renders.",
   appflowy:
-    "One user liked planning projects in lists. Another said an update broke the app for them.",
+    "Users like planning projects in lists. Some people couldn't open the app after an update. Keep copies of anything important.",
   wordcraft:
-    "One user reported no crashes. Another saw a crash when making a heading on an M4 MacBook.",
+    "Reports on stability are mixed. Changing a heading on a Mac has triggered a crash.",
   gridcraft:
-    "One user found the app responsive. Another noticed lag selecting cells in large sheets.",
+    "Users say everyday sheets feel responsive, though selecting cells in a large workbook can lag.",
   stackedit:
-    "One user liked the simple Markdown editor. Another ran into bugs editing on a phone.",
+    "Writers like the simple Markdown editor and live preview. Editing on a phone can be unreliable.",
   dbeaver:
-    "One user joined local files with DuckDB. Another found data buried deep in the sidebar.",
+    "Users like connecting to different databases and local files. Finding data in the crowded sidebar can take too many clicks.",
   posthog:
-    "One user liked building dashboards by asking questions. Another reported slow queries.",
-  zen: "One user recommended Zen as a close substitute for Arc. Another reported occasional spikes in memory use.",
+    "Users like building dashboards by asking questions. Queries can be slow.",
+  zen: "The sidebar and workspaces appeal to people switching from Arc. High memory use and slowdowns also come up.",
   brave:
-    "One user stopped seeing ads. Another saw more checks asking them to prove they were human.",
+    "People like blocking ads without extra setup. Some sites ask for more checks to prove you’re human.",
   syncthing:
-    "One user replaced Dropbox for folder syncing. Another saw more conflicts than with iCloud Drive.",
+    "Users like syncing folders directly between computers. Conflicting edits can leave extra copies to sort out.",
   "open-webui":
-    "One user found it easy to set up and maintain. Another disliked the large Docker images.",
+    "Running your own chat server gets praise for easy upkeep. Large Docker downloads make setup heavier.",
   "super-productivity":
-    "One user liked planning and tracking time. Another reported a crash when minimizing in focus mode.",
+    "People like planning their day and tracking time in one app. Minimizing the app in focus mode has triggered a crash.",
 };
 const advice: Partial<Record<string, string>> = {
   t3: "You can reply from your phone, but the computer running your agents has to stay awake.",
@@ -440,7 +443,7 @@ const advice: Partial<Record<string, string>> = {
   soundcraft:
     "Mix voices separately. On Mac, a sample rate mismatch cut a long recording short.",
   memos:
-    "Keep recipes and checklists together. One user said others couldn’t tick off shared items.",
+    "Keep recipes and checklists together. Check that others can tick off items before relying on a shared list.",
   univer:
     "Embed a spreadsheet in a web page. Excel import and export in a finished product cost extra.",
   deckcraft:
@@ -460,27 +463,27 @@ const advice: Partial<Record<string, string>> = {
 };
 
 const userNotes: Partial<Record<string, string>> = {
-  t3: "One user liked seeing chats only when they needed attention. Another missed features from Claude Code Desktop.",
+  t3: "People like seeing which chats need attention and checking in from a phone. Some find the workflow awkward or miss Claude Code Desktop features.",
   designcraft:
-    "One user liked making fillable PDF forms. Another reported freezes when adding pictures and text.",
+    "Fillable PDF forms are a draw. Adding pictures and text can make the editor freeze.",
   cadcraft:
-    "One user draws with an AI assistant. Another struggled to switch layouts after opening a drawing in AutoCAD.",
+    "Drawing with an AI assistant gets praise. Switching layouts in AutoCAD can be difficult after moving a drawing over.",
   texturecraft:
-    "One Windows user couldn’t launch the app. A pen user found it hard to drag in a straight line.",
+    "Early reports flag trouble starting on Windows and controlling the brush with a pen.",
   audacity:
     "People like how quickly they can trim a recording, but some have lost recordings.",
   univer:
-    "One developer liked the spreadsheet engine’s power but wanted clearer documentation.",
+    "Users say the spreadsheet engine is powerful, but the documentation can be hard to follow.",
   deckcraft:
-    "One user liked how well it ran on a modest laptop. Another saw private presenter notes appear on the shared screen.",
+    "Users say DeckCraft runs well on modest laptops. A concern for presenters is that private notes can appear on the shared screen.",
   openslide:
-    "One user liked how exported slides looked but found the tables hard to edit in PowerPoint.",
+    "Users like how exported slides look, but tables can be hard to edit in PowerPoint.",
   pdfcraft:
-    "One user cancelled Acrobat after switching. Others reported blurry text or trouble printing.",
+    "Users like replacing an Acrobat subscription. Complaints include blurry text and trouble printing.",
   drawdb:
-    "One user imported every table from a SQLite database, but the views were missing.",
+    "SQLite imports can bring over tables but leave out views. Large diagrams can also be hard to navigate.",
   mailcraft:
-    "One user connected a test account to the desktop app. Another couldn’t sign in because their employer blocked third-party apps.",
+    "Workplace policies can block Microsoft 365 sign-in. Most reports come from people who ran into problems, so they don’t tell us how often this happens.",
 };
 
 function reviewNote({ id, name }: AppGuide): ReviewSample["note"] {

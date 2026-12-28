@@ -283,8 +283,8 @@ export const deckcraft: AppGuide = {
   reports: [
     {
       name: "DeckCraft",
-      love: "One user likes how DeckCraft runs on a weak laptop. Another appreciates being able to script it.",
-      miss: "One presenter reported that the audience could see their speaker notes. This GitHub issue isn’t included in the count above.",
+      love: "**Running on a modest laptop** and the option to script edits.",
+      miss: "**Private presenter notes.** A GitHub report describes notes appearing on the shared screen. It isn’t included in the count above.",
       quotes: [
         {
           text: "I have to do powerpoint presentations all the time on a weak laptop and I can say that Deckcraft runs much better than LibreOffice",

@@ -847,6 +847,8 @@ const frFR = {
       "pireel-correct-all": "Rechercher et remplacer",
       "musescore-find-parallels": "Trouver les parallèles",
       "musescore-check-page-turns": "Vérifier les tournes",
+      "kdenlive-cut-pauses": "Couper les pauses",
+      "kdenlive-vertical-copy": "Créer une copie verticale",
       "audacity-detect-plosives": "Détecter les plosives",
       "audacity-tame-sibilance": "Atténuer les sifflantes",
       "figcraft-classic-tools": "Interface classique",
@@ -1150,6 +1152,10 @@ const frFR = {
         "Trouvez les quintes et octaves parallèles là où deux parties jouent des notes seules qui commencent ensemble.",
       "musescore-check-page-turns":
         "Trouvez les tournes de page qui laissent trop peu de temps au musicien.",
+      "kdenlive-cut-pauses":
+        "Créez une copie plus resserrée de votre timeline sans les silences.",
+      "kdenlive-vertical-copy":
+        "Transformez un projet large en une copie 9:16 encore ajustable plan par plan.",
       "audacity-detect-plosives":
         "Repère les pops et les bruits sourds d'un enregistrement vocal pour pouvoir corriger chacun d'eux.",
       "audacity-tame-sibilance":
@@ -1620,6 +1626,10 @@ const frFR = {
       presenton:
         "Préparez des diapositives à la main ou avec le modèle d’IA de votre choix.",
 
+      anarlog:
+        "Prenez des notes de réunion et transcrivez la parole sur un Mac Apple Silicon sous macOS 26 ou ultérieur.",
+      kdenlive:
+        "Montez vos vidéos sur une timeline multipiste sur un Mac Apple Silicon.",
       audacity: "Nettoyez et montez podcasts, interviews et voix off.",
       "chrome-devtools": "Inspectez des pages locales dans Chromium.",
       codeedit: "Modifiez vos projets dans un éditeur natif en Swift.",
@@ -5042,6 +5052,8 @@ const frFR = {
         "Des améliorations sont arrivées pendant seulement {{busy}} mois sur {{total}}.",
       monthLeast:
         "Des améliorations sont arrivées pendant au moins {{busy}} mois sur {{total}}.",
+      monthGaps:
+        "Nous avons trouvé {{found}} améliorations pendant {{busy}} mois sur {{total}}. Nous n’avons pas pu consulter {{unread}} mois, il y a donc peut-être d’autres améliorations.",
       monthFixes: "Seuls des correctifs sont sortis, sans améliorations.",
       monthNone:
         "Aucune amélioration n’a été annoncée pendant ces {{total}} mois.",
@@ -5084,6 +5096,8 @@ const frFR = {
     },
     weekOf: "Semaine du {{date}}. Changements comptés : {{count}}",
     inMonth: "{{date}}. Améliorations : {{count}}",
+    similarScores:
+      "Des nombres très différents peuvent donner des scores proches. Au-delà d’une certaine quantité, d’autres changements ou améliorations n’ajoutent rien, et la régularité du travail compte aussi.",
     weeklyChanges: "Changements comptés par semaine, du {{from}} au {{to}}.",
     can: "Ce que {{app}} sait faire",
     half: "Une prise en charge partielle ou un mod compte pour moitié.",

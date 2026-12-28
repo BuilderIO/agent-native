@@ -337,12 +337,12 @@
       "t": "Téléchargements de Zettlr"
     },
     "rev:zettlr:rep:fb[0].love": {
-      "h": "db8405d96e6c",
-      "t": "**Rédiger un mémoire.** Une personne a utilisé Zettlr pour rédiger tout son mémoire de master. Une autre a quitté Typora et apprécie que Zettlr soit gratuit et open source."
+      "h": "5d2ae8a89a0a",
+      "t": "**Les longs travaux universitaires**, notamment les thèses, dans un éditeur gratuit et open source."
     },
     "rev:zettlr:rep:fb[0].miss": {
-      "h": "390723bef95d",
-      "t": "**Mise à jour des fichiers ouverts.** Une personne signale des plantages lorsqu’un autre programme modifie un fichier ouvert. Un utilisateur de la version Linux Flatpak a eu besoin d’un autre outil pour ouvrir des dossiers situés hors de Documents."
+      "h": "fa1df89dfa5a",
+      "t": "**Garder les fichiers à jour** sans planter lorsqu’un autre programme les modifie. L’ouverture de dossiers peut aussi demander des étapes supplémentaires sous Linux."
     },
     "rev:zettlr:rep:fb[0].q[0].text": {
       "h": "5bd30bc708b6",

@@ -315,8 +315,8 @@ export const librecad: AppGuide = {
   reports: [
     {
       name: "AutoCAD",
-      love: "One AutoCAD user especially likes **drafting from the keyboard**.",
-      miss: "Another felt overwhelmed after two days of tutorials.",
+      love: "**Drafting from the keyboard.**",
+      miss: "**An easier start** for beginners learning the tools.",
       quotes: [
         {
           emphasis: "love the keyboard/commandline integration",
@@ -335,7 +335,7 @@ export const librecad: AppGuide = {
     {
       name: "LibreCAD",
       love: "Users describe **drawing house plans** and adding measurements to a downloaded drawing without an account.",
-      miss: "One user couldn’t open an architect’s DWG. Another wanted **better block and text tools**.",
+      miss: "**Better DWG support** and more tools for blocks and text.",
       quotes: [
         {
           emphasis: "No account, no background service",

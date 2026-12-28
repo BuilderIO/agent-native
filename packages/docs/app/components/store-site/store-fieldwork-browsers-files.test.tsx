@@ -285,7 +285,11 @@ it("uses the same hosted inbox for Gmail and Mail and borrows Thunderbird’s gr
   // oracle-change: Thunderbird’s letter now comes from the ordinary-mailbox test on the Outlook page.
   expect(
     comparison.rows.find((row) => row.app === "Thunderbird")?.performance,
-  ).toBeCloseTo(57.03873, 4);
+  ).toBeCloseTo(
+    // oracle-change: Two more start rounds on the Outlook test make five, which moves these speed scores slightly.
+    57.71221,
+    4,
+  );
   expect(reviewReport(review).score.performance).toBeCloseTo(90.8428, 4);
 });
 

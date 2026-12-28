@@ -537,8 +537,8 @@
       "t": "**A la gente le encanta que Audacity sea rápido, gratis y esté siempre disponible.** Algunas personas lo usan para recortar, limpiar o grabar audio, y varias llevan diez años o más utilizándolo."
     },
     "cmp:audition:fb[1].miss": {
-      "h": "0d8cda13d874",
-      "t": "**La gente quiere más estabilidad y una interfaz más clara.** Hablan de cierres inesperados y trabajo perdido. Una persona quiso volver a la versión 3 después de probar Audacity 4."
+      "h": "0c8c0485821f",
+      "t": "**Mayor estabilidad y controles más claros.** Los informes incluyen cierres inesperados y pérdida de trabajo."
     },
     "cmp:audition:fb[1].q[0].text": {
       "h": "4c55ad386e12",
@@ -549,8 +549,8 @@
       "t": "Hacker News, 2025, antes de Audacity 4"
     },
     "cmp:audition:fb[2].love": {
-      "h": "bb39a15ae494",
-      "t": "**Una persona dice que su conexión con los agentes de IA funciona sin problemas.**"
+      "h": "c5ff83cad8f3",
+      "t": "**Una conexión fluida con agentes de IA.**"
     },
     "cmp:audition:fb[2].miss": {
       "h": "38e42465ea43",

@@ -148,8 +148,8 @@ export const manus: GuideData = {
   feedback: [
     {
       name: "Manus",
-      love: "**Exploring ideas and making reports.** One person used it for that “for months”.",
-      miss: "**A lower price.** One person says it “ends up being expensive”.",
+      love: "**Exploring ideas and preparing reports.**",
+      miss: "**A lower price** for repeated use.",
       quotes: [
         {
           text: "used it for months for exploring ideas, making reports",
@@ -167,8 +167,8 @@ export const manus: GuideData = {
     },
     {
       name: "OpenClaw",
-      love: "**Small daily chores and a memory they own.** One person uses it for to-do lists and Chinese vocabulary, and “now it uses about 25¢ per week”.\n\nAnother keeps it on an old MacBook for weekly summaries, and likes that you “send one message from my phone and it does something probably productive”.",
-      miss: "**Reliability and restraint.** One person who gave up on it and on Hermes, a similar agent, says “it seems to fall apart when you give it any real work”.\n\nOf a first day with an expensive model, another says “it costs me ~$500”.",
+      love: "**Routine tasks and personal memory.** Uses range from vocabulary practice to weekly summaries.",
+      miss: "**More dependable results and predictable costs.** Expensive models can run up a large bill quickly.",
       quotes: [
         {
           text: "now it uses about 25¢ per week",

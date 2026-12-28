@@ -480,10 +480,6 @@
       "h": "bd69ee94c954",
       "t": "Shotcut의 오디오 조절 기능"
     },
-    "alt:premiere-pro:out:kdenlive.action": {
-      "h": "6c92b940bba1",
-      "t": "Kdenlive 방문하기"
-    },
     "alt:premiere-pro:out:shotcut.action": {
       "h": "3dc0436583f9",
       "t": "Shotcut 방문하기"
@@ -693,12 +689,12 @@
       "t": "무료 편집기 세 가지 모두 저희가 시도한 Premiere 프로젝트를 열지 못했습니다."
     },
     "cmp:premiere-pro:fb[0].love": {
-      "h": "568645fcf03c",
-      "t": "편집자들은 **Adobe 앱 간 작업**을 중요하게 생각합니다. 한 편집자는 Premiere를 쓰는 유일한 이유가 Premiere 사용자들과 함께 작업하기 위해서라고 말합니다."
+      "h": "e800837c72c1",
+      "t": "특히 공유 프로젝트에서 **Adobe 앱 간 연동 작업**."
     },
     "cmp:premiere-pro:fb[0].miss": {
-      "h": "bc04b803aeec",
-      "t": "한 편집자는 Premiere가 **불안정해서** 앱을 바꿨고, Kdenlive에서는 작업 손실이 더 드물었다고 합니다."
+      "h": "02e51f05e793",
+      "t": "**더 나은 안정성.** 충돌이 발생하면 편집 내용이 사라질 수 있습니다."
     },
     "cmp:premiere-pro:fb[0].q[0].text": {
       "h": "7e895d32b4ab",
@@ -733,8 +729,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:premiere-pro:fb[1].love": {
-      "h": "023dc9fcc32a",
-      "t": "한 편집자는 Kdenlive가 Resolve의 가파른 학습 곡선 없이도 **iMovie보다 한 단계 낫다**고 느꼈습니다."
+      "h": "b0d0f47ff34e",
+      "t": "**iMovie보다 확장 여지가 크고**, Resolve보다 배우기 완만합니다."
     },
     "cmp:premiere-pro:fb[1].miss": {
       "h": "7d8640454fc8",
@@ -773,8 +769,8 @@
       "t": "Linux 앱 스토어, 2026년 1월"
     },
     "cmp:premiere-pro:fb[2].love": {
-      "h": "d9d86a00a138",
-      "t": "한 편집자는 이 앱으로 영상을 편집하면서 **문제가 없었다**고 합니다."
+      "h": "c360d3f8e7de",
+      "t": "**익숙한 Premiere 스타일 컨트롤**과 직관적인 편집."
     },
     "cmp:premiere-pro:fb[2].q[0].text": {
       "h": "21b0c0b6b232",
@@ -797,8 +793,8 @@
       "t": "편집자들은 2014년형 MacBook Pro를 포함해 **구형 노트북에서 편집할 때 버벅인다고** 말합니다."
     },
     "cmp:premiere-pro:fb[3].miss": {
-      "h": "3e9d8357af49",
-      "t": "일부 사용자는 **멈춤과 충돌**을 보고했습니다. 한 사용자는 텍스트나 효과를 추가한 뒤 끊김이 생겼다고 했습니다."
+      "h": "ef93c05a4995",
+      "t": "특히 텍스트와 효과를 미리 볼 때 **더 적은 멈춤과 충돌**."
     },
     "cmp:premiere-pro:fb[3].q[0].text": {
       "h": "934da52ea031",
@@ -921,8 +917,8 @@
       "t": "**여러 카메라로 촬영한다면 Shotcut은 먼저 제외하세요.** Shotcut에는 멀티캠 도구가 없었고, 나머지 세 앱에는 있었습니다.\n\n자막은 반대입니다. Shotcut은 앱 안에서 음성으로 자막을 만들 수 있고, Kdenlive는 플러그인과 모델이 필요하며, FilmCraft에서는 직접 텍스트를 입력해야 합니다."
     },
     "cmp:premiere-pro:fb[2].miss": {
-      "h": "90018ef24921",
-      "t": "또 다른 사용자는 FilmCraft가 자매 앱인 PhotoCraft만큼 **완성도가 높지 않아** DaVinci Resolve Studio에 남기로 했습니다."
+      "h": "4e1f2f5244c3",
+      "t": "**누락된 영상을 안정적으로 다시 연결하는 방법.**"
     },
     "cmp:premiere-pro:trial.scope": {
       "h": "eeb2145dde0d",

@@ -285,12 +285,12 @@
       "t": "PostHog in Apps & Mods"
     },
     "rev:posthog:rep:fb[0].love": {
-      "h": "dc100fcf3fb3",
-      "t": "Ein Unternehmen brachte **das ganze Team dazu, Amplitude zu nutzen**, von der Entwicklung bis zum Design. Ein anderer Nutzer schätzte den großzügigen kostenlosen Tarif."
+      "h": "20023a886500",
+      "t": "**Ein großzügiger kostenloser Tarif** und Werkzeuge, die sowohl zu Entwicklern als auch zu Designern passen."
     },
     "rev:posthog:rep:fb[0].miss": {
-      "h": "a007ae32033f",
-      "t": "Eine Person fand den **Preissprung** hoch. Eine andere stellte fest, dass Teilsuchen nach Namen keine Ergebnisse lieferten, obwohl passende Treffer vorhanden waren."
+      "h": "d581222ffb1f",
+      "t": "**Besser planbare Preise** und eine Suche, die auch Teilnamen findet."
     },
     "rev:posthog:rep:fb[0].q[0].text": {
       "h": "604cdff3bf02",
@@ -317,12 +317,12 @@
       "t": "Amplitude-Community, 2026, zur Personensuche"
     },
     "rev:posthog:rep:fb[1].love": {
-      "h": "7d66d288fc23",
-      "t": "Ein Startup verlässt sich auf **den kostenlosen Tarif**. Ein anderer Nutzer mochte die KI von PostHog, obwohl er KI-Erweiterungen in anderen Produkten normalerweise nicht mag."
+      "h": "2cb762f7407f",
+      "t": "**Der kostenlose Tarif** und Hilfe bei der Datenanalyse mit KI."
     },
     "rev:posthog:rep:fb[1].miss": {
-      "h": "bde89502ea6d",
-      "t": "Ein Nutzer hatte Schwierigkeiten, **die benötigten Tools zu finden**. Ein anderer wechselte zu PostHog Cloud, nachdem er Probleme hatte, PostHog auf eigenen Servern zu betreiben."
+      "h": "12a682b13908",
+      "t": "**Einfachere Navigation** und eine unkompliziertere Möglichkeit, PostHog auf eigenen Servern zu betreiben."
     },
     "rev:posthog:rep:fb[1].q[0].text": {
       "h": "8d3f75dd3325",

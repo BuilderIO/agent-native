@@ -333,12 +333,12 @@
       "t": "Google Calendar에는 iPhone 및 Android 앱이 있습니다. Agent-Native Calendar에는 자체 휴대전화 앱이 없습니다. Thunderbird에는 Android 앱이 있지만 iPhone 앱은 아직 개발 중입니다. 알림을 받으려면 휴대전화에서 Google Calendar를 사용하세요."
     },
     "cmp:google-calendar:fb[0].love": {
-      "h": "e9b8a2bab1de",
-      "t": "**캘린더 공유.** 한 사용자는 공유 Google Calendar가 이전에 쓰던 것보다 “훨씬 잘 작동한다”고 말합니다."
+      "h": "8722bd0d0fbb",
+      "t": "다른 사람과 **캘린더 공유하기**."
     },
     "cmp:google-calendar:fb[0].miss": {
-      "h": "8be37ca07b0a",
-      "t": "**Outlook과 일정 동기화.** 회사에서는 Outlook을, 집에서는 Google Calendar를 사용하는 한 사용자는 HTTP로 두 캘린더를 동기화하는 것이 “완전히 믿을 수 없다”고 말합니다."
+      "h": "1cdf1935a9ad",
+      "t": "업무용과 개인용 캘린더 전반에서 **Outlook과의 더 안정적인 동기화**."
     },
     "cmp:google-calendar:fb[0].q[0].text": {
       "h": "70a5693832da",

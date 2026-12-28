@@ -183,7 +183,7 @@ export const tinypng: GuideData = {
   feedback: [
     {
       name: "TinyPNG",
-      love: "One user likes **how well TinyPNG compresses PNGs**.",
+      love: "**Smaller PNGs** with good image quality.",
       quotes: [
         {
           text: "You also have things like https://tinypng.com which do (basically) lossy PNG for you. Works pretty well.",
@@ -195,8 +195,8 @@ export const tinypng: GuideData = {
     },
     {
       name: "Squoosh",
-      love: "One user likes **comparing one format with another**. Another loves the layout for shrinking large pictures.",
-      miss: "One user says **the number of settings can feel overwhelming**.",
+      love: "**Comparing formats side by side** while shrinking large images.",
+      miss: "**Simpler controls.** The number of settings can be overwhelming.",
       quotes: [
         {
           text: "https://squoosh.app/ has long been my go-to. UI is fantastic for letting me do the thing I most often am looking for, shrinking down large image files.",

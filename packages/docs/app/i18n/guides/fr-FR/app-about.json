@@ -1695,6 +1695,38 @@
     "app:anicraft:features.3": {
       "h": "1e50a7ade8ae",
       "t": "Créez automatiquement des mouvements entre les poses clés"
+    },
+    "app:kdenlive:overview": {
+      "h": "2063849a1267",
+      "t": "Montez vos vidéos sur une timeline multipiste sur un Mac Apple Silicon."
+    },
+    "app:kdenlive:features.0": {
+      "h": "f1a6bcfe265d",
+      "t": "Monter la vidéo sur plusieurs pistes"
+    },
+    "app:kdenlive:features.1": {
+      "h": "bb6d20f88c63",
+      "t": "Mixer dialogues et musique"
+    },
+    "app:kdenlive:features.2": {
+      "h": "39e62054e902",
+      "t": "Ajouter des sous-titres"
+    },
+    "app:anarlog:overview": {
+      "h": "2a38be3d3018",
+      "t": "Prenez des notes à côté d’une transcription de réunion sur un Mac Apple Silicon sous macOS 26 ou ultérieur."
+    },
+    "app:anarlog:features.0": {
+      "h": "f775ebad5697",
+      "t": "Prendre des notes pendant l’enregistrement"
+    },
+    "app:anarlog:features.1": {
+      "h": "bc649e1cf2b3",
+      "t": "Lire la transcription"
+    },
+    "app:anarlog:features.2": {
+      "h": "2b49de5edeff",
+      "t": "Résumer une réunion"
     }
   }
 }

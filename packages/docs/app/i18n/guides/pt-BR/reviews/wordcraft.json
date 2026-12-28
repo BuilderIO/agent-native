@@ -369,12 +369,12 @@
       "t": "WordCraft no Apps & Mods"
     },
     "rev:wordcraft:rep:fb[0].love": {
-      "h": "ee97806779fa",
-      "t": "**Ver em tempo real as alterações de quem edita com você.** Uma pessoa gosta de ver cada alteração aparecer no momento em que é feita."
+      "h": "e19e4ba5bbb5",
+      "t": "**Ver as edições dos coautores** em tempo real."
     },
     "rev:wordcraft:rep:fb[0].miss": {
-      "h": "b15526addb35",
-      "t": "**Mover imagens sem ter que adivinhar.** Uma pessoa usa o Word há quase a vida inteira e ainda não sabe explicar quais são as regras."
+      "h": "423ef8091023",
+      "t": "**Mover imagens** sem bagunçar o resto da página."
     },
     "rev:wordcraft:rep:fb[0].q[0].text": {
       "h": "66d8140cc5bf",
@@ -393,12 +393,12 @@
       "t": "Hacker News, 2026"
     },
     "rev:wordcraft:rep:fb[1].love": {
-      "h": "279892f4a551",
-      "t": "**Escrever com outras pessoas.** Uma pessoa prefere os comentários e a edição em tempo real do WordCraft aos do Word."
+      "h": "ad3f25b112b8",
+      "t": "**Comentários e edição ao vivo** com outros autores."
     },
     "rev:wordcraft:rep:fb[1].miss": {
-      "h": "6563687a1252",
-      "t": "**Concluir a formatação.** Uma pessoa costuma levar documentos para outro aplicativo, como o LibreOffice, para formatá-los."
+      "h": "3c56bea8cafe",
+      "t": "**Mais controle sobre o layout final** sem precisar levar o documento para outro app."
     },
     "rev:wordcraft:rep:fb[1].q[0].text": {
       "h": "c5b81f817644",
@@ -417,12 +417,12 @@
       "t": "Hacker News, 2020"
     },
     "rev:wordcraft:rep:fb[2].love": {
-      "h": "e1bd407c87c7",
-      "t": "**Uma pessoa relata que não teve travamentos.** Ela estima que o WordCraft já tem 90% dos recursos necessários."
+      "h": "7b1c93993776",
+      "t": "**Uma ampla variedade de ferramentas de edição.** Os relatos sobre estabilidade variam."
     },
     "rev:wordcraft:rep:fb[2].miss": {
-      "h": "dd28b4c7cd6d",
-      "t": "**Menos travamentos e problemas de formatação.** O aplicativo de uma pessoa travou quando ela transformou um trecho em título. Outra não conseguiu remover o espaço depois dos parágrafos."
+      "h": "9225b4815ad5",
+      "t": "**Formatação mais confiável.** Os relatos incluem travamentos ao mudar títulos e dificuldade para ajustar o espaçamento entre parágrafos."
     },
     "rev:wordcraft:rep:fb[2].q[0].text": {
       "h": "3c068a6a74db",

@@ -345,12 +345,12 @@
       "t": "Sitio del proyecto QCAD"
     },
     "rev:qcad:rep:fb[0].love": {
-      "h": "3813888f4ad1",
-      "t": "A un usuario de AutoCAD le gusta especialmente **dibujar con el teclado**."
+      "h": "8916baefecee",
+      "t": "**Dibujo técnico desde el teclado.**"
     },
     "rev:qcad:rep:fb[0].miss": {
-      "h": "31cdc1e6854b",
-      "t": "Otra persona se sintió abrumada tras dos días de tutoriales."
+      "h": "8de5aafedb3f",
+      "t": "**Un comienzo más fácil** para principiantes que están aprendiendo a usar las herramientas."
     },
     "rev:qcad:rep:fb[0].q[0].text": {
       "h": "1335e5a7dfb7",
@@ -369,12 +369,12 @@
       "t": "Hacker News, 2025"
     },
     "rev:qcad:rep:fb[1].love": {
-      "h": "772b1e89842b",
-      "t": "A un usuario de QCAD le gusta **todo lo que se puede hacer escribiendo**. A otra persona le pareció sencillo. Ninguno especificó la edición."
+      "h": "8765b09ee286",
+      "t": "**Dibujo técnico directo con el teclado.** Los informes no especifican qué edición."
     },
     "rev:qcad:rep:fb[1].miss": {
-      "h": "9bfedababb00",
-      "t": "El mismo usuario al que le gustó el precio echó en falta el **modelado 3D**. A un arquitecto que venía de otros programas CAD **le resultó poco familiar el flujo de trabajo**."
+      "h": "936b349184a1",
+      "t": "**Modelado 3D** y un flujo de trabajo más familiar para quienes cambian de herramienta CAD."
     },
     "rev:qcad:rep:fb[1].q[0].text": {
       "h": "eb76f137959c",

@@ -409,8 +409,8 @@
       "t": "El motor de dibujo incluido en Graphviz Online"
     },
     "rev:graphviz:rep:fb[0].love": {
-      "h": "298bd96656fa",
-      "t": "**Control y acabado.** Un usuario dice que es su favorita para organizar diagramas a mano. Otro la echa de menos desde que dejó el Mac."
+      "h": "69870d204703",
+      "t": "**Control preciso** al organizar diagramas a mano."
     },
     "rev:graphviz:rep:fb[0].miss": {
       "h": "e02f3df4b51b",
@@ -453,8 +453,8 @@
       "t": "**Respuestas rápidas.** Pegue una lista y vea el dibujo, sin tener que pensar dónde va cada elemento."
     },
     "rev:graphviz:rep:fb[1].miss": {
-      "h": "8dc5fde29d3d",
-      "t": "**Compatibilidad con diagramas grandes.** En 2022, una persona informó de que un diagrama grande daba error en el editor web."
+      "h": "dfb4076f40a6",
+      "t": "**Compatibilidad con diagramas grandes.** Un informe anterior describe un fallo al cargar un diagrama grande en el editor web."
     },
     "rev:graphviz:rep:fb[1].q[0].text": {
       "h": "c3f1a2e4d8e7",

@@ -361,12 +361,12 @@
       "t": "RustyFiles 的說明文件"
     },
     "rev:rustyfiles:rep:fb[0].love": {
-      "h": "2b9b9054350c",
-      "t": "一位 Windows 使用者喜歡**捲動時照片縮圖顯示得很快**。"
+      "h": "77da2029247a",
+      "t": "在 Windows 上捲動資料夾時呈現**快速的照片縮圖**。"
     },
     "rev:rustyfiles:rep:fb[0].miss": {
-      "h": "d7865753d03c",
-      "t": "在 Windows 11 上，有人偶爾**無法開始拖曳檔案或資料夾**。"
+      "h": "68a11a19ed3d",
+      "t": "在 Windows 11 上**可靠地拖曳**檔案與資料夾。"
     },
     "rev:rustyfiles:rep:fb[0].q[0].text": {
       "h": "ecd655053235",

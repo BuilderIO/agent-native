@@ -363,8 +363,8 @@ export const drawdb: AppGuide = {
   reports: [
     {
       name: "dbdiagram.io",
-      love: "**Text that’s easy to pick up.** One person liked agreeing on a design with others and changing it as they talked.",
-      miss: "**Export without signing in.** One user points out that dbdiagram.io requires a login to export.",
+      love: "**An easy-to-learn text format** for planning and revising database designs together.",
+      miss: "**Export without signing in.**",
       quotes: [
         {
           emphasis: "super simple to change things",
@@ -388,8 +388,8 @@ export const drawdb: AppGuide = {
     },
     {
       name: "drawDB",
-      love: "**Importing tables.** One user’s SQLite tables came through intact.",
-      miss: "**Smoother imports.** The same import left out the views.",
+      love: "**Importing SQLite tables** intact.",
+      miss: "**Views alongside tables** when importing from SQLite.",
       quotes: [
         {
           emphasis: "the views were ignored",

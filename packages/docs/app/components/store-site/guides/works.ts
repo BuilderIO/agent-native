@@ -214,14 +214,30 @@ export const works = {
     href: "https://code.visualstudio.com/docs/sourcecontrol/staging-commits",
     license: by30Us,
   },
-  // These sources ask for their name rather than a license.
-  blueMarble: {
-    text: "NASA/Apollo 17 crew",
-    href: "https://commons.wikimedia.org/wiki/File:The_Earth_seen_from_Apollo_17.jpg",
+  photosynthesis: {
+    text: "Photosynthesis · Wikipedia contributors",
+    href: "https://en.wikipedia.org/wiki/Photosynthesis",
+    license: bySa40,
   },
-  earthrise: {
-    text: "NASA/Bill Anders",
-    href: "https://commons.wikimedia.org/wiki/File:NASA-Apollo8-Dec24-Earthrise.jpg",
+  zionPark: {
+    text: "Zion National Park · Wikivoyage contributors",
+    href: "https://en.wikivoyage.org/wiki/Zion_National_Park",
+    license: bySa40,
+  },
+  yellowstonePark: {
+    text: "Yellowstone National Park · Wikivoyage contributors",
+    href: "https://en.wikivoyage.org/wiki/Yellowstone_National_Park",
+    license: bySa40,
+  },
+  yosemitePark: {
+    text: "Yosemite National Park · Wikivoyage contributors",
+    href: "https://en.wikivoyage.org/wiki/Yosemite_National_Park",
+    license: bySa40,
+  },
+  halfDome: {
+    text: "Half Dome · Wikipedia contributors",
+    href: "https://en.wikipedia.org/wiki/Half_Dome",
+    license: bySa40,
   },
   earthAtNight: {
     text: "NASA",

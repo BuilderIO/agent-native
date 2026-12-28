@@ -844,6 +844,8 @@ const deDE = {
       "pireel-correct-all": "Suchen und ersetzen",
       "musescore-find-parallels": "Parallelen finden",
       "musescore-check-page-turns": "Seitenwechsel prüfen",
+      "kdenlive-cut-pauses": "Pausen herausschneiden",
+      "kdenlive-vertical-copy": "Hochformat-Kopie erstellen",
       "audacity-detect-plosives": "Plosive erkennen",
       "audacity-tame-sibilance": "Zischlaute bändigen",
       "figcraft-classic-tools": "Klassische UI",
@@ -1146,6 +1148,10 @@ const deDE = {
         "Finde parallele Quinten und Oktaven, wo zwei Stimmen gleichzeitig beginnende Einzelnoten spielen.",
       "musescore-check-page-turns":
         "Finde Stellen, an denen zum Umblättern zu wenig Zeit bleibt.",
+      "kdenlive-cut-pauses":
+        "Erstelle eine straffere Kopie deiner Zeitleiste ohne stille Lücken.",
+      "kdenlive-vertical-copy":
+        "Wandle ein Breitbild-Projekt in eine 9:16-Kopie um, die du Clip für Clip weiter anpassen kannst.",
       "audacity-detect-plosives":
         "Pops und Wummern in einer Sprachaufnahme markieren, damit du jeden einzeln beheben kannst.",
       "audacity-tame-sibilance":
@@ -1611,6 +1617,10 @@ const deDE = {
       presenton:
         "Entwirf Folien von Hand oder mit einem KI-Modell deiner Wahl.",
 
+      anarlog:
+        "Erstelle Besprechungsnotizen und transkribiere Sprache auf einem Mac mit Apple Silicon ab macOS 26.",
+      kdenlive:
+        "Bearbeite Videos auf einer Mehrspur-Zeitleiste auf einem Mac mit Apple Silicon.",
       audacity:
         "Bereinige und schneide Podcasts, Interviews und Sprachaufnahmen.",
       "chrome-devtools": "Untersuche lokale Webseiten in Chromium.",
@@ -5007,6 +5017,8 @@ const deDE = {
       monthFew: "Nur in {{busy}} von {{total}} Monaten gab es Verbesserungen.",
       monthLeast:
         "In mindestens {{busy}} von {{total}} Monaten gab es Verbesserungen.",
+      monthGaps:
+        "Wir haben {{found}} Verbesserungen in {{busy}} von {{total}} Monaten gefunden. {{unread}} Monate konnten wir nicht auswerten, es können also mehr sein.",
       monthFixes: "Es erschienen nur Fehlerbehebungen, keine Verbesserungen.",
       monthNone:
         "In diesen {{total}} Monaten wurden keine Verbesserungen angekündigt.",
@@ -5048,6 +5060,8 @@ const deDE = {
     },
     weekOf: "Woche ab {{date}}. Gezählte Änderungen: {{count}}",
     inMonth: "{{date}}. Verbesserungen: {{count}}",
+    similarScores:
+      "Sehr unterschiedliche Zahlen können ähnliche Punktzahlen ergeben. Ab einer bestimmten Menge bringen weitere Änderungen oder Verbesserungen nichts mehr, und auch stetige Arbeit zählt.",
     weeklyChanges: "Gezählte Änderungen pro Woche, {{from}} bis {{to}}.",
     can: "Was {{app}} kann",
     half: "Teilweise Unterstützung oder ein Mod zählt als halb.",

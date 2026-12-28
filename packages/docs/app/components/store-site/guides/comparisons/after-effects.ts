@@ -172,8 +172,8 @@ export const afterEffects: GuideData = {
   feedback: [
     {
       name: "Adobe After Effects",
-      love: "**Motion graphics nothing else matches.** Two people say no other app comes close. Another says its plug-ins, tutorials and templates are too useful to ignore.",
-      miss: "**More speed.** One person calls it “super slow” and says newer computers don’t seem to help much.",
+      love: "**Motion graphics** backed by a wide choice of plug-ins and tutorials.",
+      miss: "**Faster performance**, even on newer hardware.",
       quotes: [
         {
           text: "Replacing After Effects, no one has ever accomplished, even remotely close.",
@@ -197,8 +197,8 @@ export const afterEffects: GuideData = {
     },
     {
       name: "EffectCraft",
-      love: "**A way back in on an older Mac.** One person’s macOS can’t run newer versions of After Effects, and they call EffectCraft a game changer.",
-      miss: "**One reviewer’s wiggle expression broke a layer.** EffectCraft pointed it out, and they rewrote it with plain math.",
+      love: "**Support for older Macs** that can’t run recent versions of After Effects.",
+      miss: "**More reliable support for expressions**, including wiggle effects.",
       quotes: [
         {
           text: "EffectCraft has been a game changer for those of us working on older macOS versions who can't run newer versions of After Effects.",
@@ -216,8 +216,8 @@ export const afterEffects: GuideData = {
     },
     {
       name: "HyperFrames",
-      love: "**A useful first draft.** One person said the first version made the job feel possible, though it still needed a lot of polishing.",
-      miss: "**Faster timeline editing.** One person on Linux found it painfully slow, though still useful for small edits.",
+      love: "**A useful first draft** that gives editors somewhere to start.",
+      miss: "**Faster timeline editing** on Linux.",
       quotes: [
         {
           text: "It needed a lot of polishing after that, but the start was the 80% I needed to make this feel possible.",

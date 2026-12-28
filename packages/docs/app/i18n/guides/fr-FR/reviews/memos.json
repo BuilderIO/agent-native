@@ -401,12 +401,12 @@
       "t": "À propos des mods"
     },
     "rev:memos:rep:fb[0].love": {
-      "h": "7add24cebd5c",
-      "t": "**Apple Notes synchronise facilement un iPhone, un iPad et un Mac, et simplifie le partage.** Une personne dit que l’application « fonctionnait parfaitement sur tous ses appareils », et une autre trouve le partage « très simple, contrairement aux autres outils »."
+      "h": "b7df40721730",
+      "t": "**Un partage et une synchronisation simples** entre iPhone, iPad et Mac."
     },
     "rev:memos:rep:fb[0].miss": {
-      "h": "d6e3a1d848e1",
-      "t": "**Modifications simultanées de listes et bugs des tableaux.** Une personne dit qu’une liste de courses partagée « est mise en pièces » lorsque deux personnes la modifient en même temps, et une autre signale que des lignes de tableau disparaissent sur ordinateur."
+      "h": "d41eeb0aaef4",
+      "t": "**Des listes et tableaux partagés fiables.** Les modifications simultanées peuvent perturber une liste et des lignes de tableau peuvent disparaître."
     },
     "rev:memos:rep:fb[0].q[0].text": {
       "h": "69e1fb16e09c",
@@ -441,12 +441,12 @@
       "t": "Bluesky, avril 2024"
     },
     "rev:memos:rep:fb[1].love": {
-      "h": "caa959342571",
-      "t": "**Memos met le temps au premier plan et reste facile à auto-héberger.** Un utilisateur dit que c’est la première application de notes qu’il adopte pleinement où le temps est une fonctionnalité à part entière. Une autre personne la trouve « agréable pour prendre rapidement des notes et noter ses idées »."
+      "h": "5c125b62326d",
+      "t": "**Des notes chronologiques** dans une application assez légère pour être hébergée chez soi."
     },
     "rev:memos:rep:fb[1].miss": {
-      "h": "ce942a93958b",
-      "t": "**Listes de contrôle partagées, exportation et recherche d’anciennes notes.** Une personne dit que les autres ne peuvent pas cocher les éléments d’une liste partagée, une autre a eu du mal à comprendre comment exporter ses notes, et une troisième trouve difficile de retrouver d’anciennes notes dans un fil qui défile à l’infini."
+      "h": "1c181cb462a9",
+      "t": "**De meilleures listes de contrôle partagées**, des exports plus simples et un moyen plus rapide de retrouver d’anciennes notes."
     },
     "rev:memos:rep:fb[1].q[0].text": {
       "h": "2dddb04b6d00",

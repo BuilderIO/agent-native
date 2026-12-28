@@ -273,12 +273,12 @@
       "t": "Muse Sounds 설치 방법"
     },
     "rev:musescore:rep:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**한 음악가는 Finale를 수년간 사용한 뒤 Sibelius가 더 쉽다고 느꼈습니다.**"
+      "h": "f34b53e4985a",
+      "t": "**Finale에서의 더 수월한 전환.**"
     },
     "rev:musescore:rep:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**악보를 옮기는 일은 어려울 수 있습니다.** 한 음악가는 Sibelius와 MuseScore 사이에서 MusicXML 파일을 양방향으로 주고받는 데 문제가 있었다고 전했습니다."
+      "h": "79010bf73f28",
+      "t": "MuseScore와의 **더 안정적인 MusicXML 교환**."
     },
     "rev:musescore:rep:fb[0].q[0].text": {
       "h": "ea5fb2afb8f1",
@@ -289,12 +289,12 @@
       "t": "Hacker News, 2022년 2월 26일"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**유료 프로그램 대신 사용하기에 충분할 수 있습니다.** 한 사용자는 상용 프로그램을 써 본 뒤 MuseScore로 돌아왔습니다."
+      "h": "361677855b48",
+      "t": "상용 악보 소프트웨어를 대체하는 **무료 대안**."
     },
     "rev:musescore:rep:fb[1].miss": {
-      "h": "e75917739d85",
-      "t": "**박자를 세다 보면 스케치가 끊길 수 있습니다.** 한 음악가는 마디마다 음표 길이를 정확히 맞추면서 자유롭게 시도하기가 어렵다고 느꼈습니다."
+      "h": "69957c000c5e",
+      "t": "각 마디를 정확히 채우지 않고도 **멜로디를 자유롭게 스케치하기**."
     },
     "rev:musescore:rep:fb[1].q[0].text": {
       "h": "82bf0b0f0525",

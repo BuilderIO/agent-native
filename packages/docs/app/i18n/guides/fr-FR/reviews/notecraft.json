@@ -381,12 +381,8 @@
       "t": "NoteCraft Desktop 0.0.42 avec un carnet fictif de cinq pages ouvert où taper Aurora dans Search all pages ouvre la liste déroulante des résultats à côté de la page en surlignant l’extrait closing-notes correspondant parmi cinq correspondances, puis effacer la recherche revient à la page ouverte"
     },
     "rev:notecraft:story:searching-in-notecraft.img[1].alt": {
-      "h": "03f599ab0018",
-      "t": "Champ de recherche NoteCraft 0.0.44 avec QUERCUS saisi, affichant la seule note correspondante Bench Scan sous Bench Notebook > General avec l’extrait quercus 1 1"
-    },
-    "rev:notecraft:story:searching-in-notecraft.img[1].detail": {
-      "h": "3c8b445822ff",
-      "t": "Résultat de recherche de texte imprimé"
+      "h": "304d8eb5e07c",
+      "t": "Champ de recherche NoteCraft avec QUERCUS saisi, affichant l’unique note correspondante Bench Scan sous Bench Notebook > General avec l’extrait quercus 1 1"
     },
     "rev:notecraft:v.bad[4]": {
       "h": "056e50b9d2f0",

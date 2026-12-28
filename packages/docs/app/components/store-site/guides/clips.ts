@@ -812,12 +812,12 @@ export const zedChanges: StudyClip = {
   alt: "Zed editor with a fictional schedule.ts file where editing rounds from 6 to 8 and saving lights the git gutter, opening git diff shows Uncommitted Changes side by side, then undoing and saving restores rounds 6",
 };
 
-export const zenScroll: StudyClip = {
-  src: "/store-preview/apps/zen-clip.mp4?v=6cdebf0be3",
-  poster: "/store-preview/apps/zen-clip.webp?v=21109b9b5a",
+export const zenGlance: StudyClip = {
+  src: "/store-preview/apps/zen-clip.mp4?v=6af5d2800c",
+  poster: "/store-preview/apps/zen-clip.webp?v=4827d0c072",
   width: 1280,
   height: 800,
-  alt: "Scrolling the National Park Service Yellowstone guide in Zen Browser.",
+  alt: "Opening a link in a Glance panel over a Yosemite guide in Zen, then closing it.",
 };
 
 export const notecraftDrag: StudyClip = {

@@ -813,12 +813,12 @@
       "t": "O Google Docs precisa de uma Conta do Google para criar um documento. Os quatro apps para desktop abrem e salvam arquivos sem uma. O GenOffice Docs precisa de uma conta de IA só para seu assistente."
     },
     "cmp:google-docs:fb[0].love": {
-      "h": "f34f141b6132",
-      "t": "**Escrever junto.** Uma pessoa prefere seus comentários e edição ao vivo aos do Word. Outra gosta de não enviar arquivos de um lado para outro."
+      "h": "cb606bb9eecc",
+      "t": "**Edições e comentários ao vivo** sem ficar trocando cópias de um documento."
     },
     "cmp:google-docs:fb[0].miss": {
-      "h": "a234b9b5c3b3",
-      "t": "**Manter a formatação.** Uma pessoa chama isso de \"uma enorme dor de cabeça\"."
+      "h": "1aec1861edd9",
+      "t": "**Formatação que se mantém intacta** ao trocar documentos."
     },
     "cmp:google-docs:fb[0].q[0].text": {
       "h": "c5b81f817644",
@@ -845,12 +845,12 @@
       "t": "Hacker News, 2024"
     },
     "cmp:google-docs:fb[1].love": {
-      "h": "eed55aa4110b",
-      "t": "Uma pessoa diz que o WordCraft **não travou com ela** e estima que já tem 90% dos recursos."
+      "h": "7b1c93993776",
+      "t": "**Uma ampla variedade de ferramentas de edição.** Os relatos sobre estabilidade variam."
     },
     "cmp:google-docs:fb[1].miss": {
-      "h": "5989982aa5b1",
-      "t": "Um usuário de Mac diz que o WordCraft **travou** quando mudou uma linha de texto para um título."
+      "h": "8b0cd8d97277",
+      "t": "**Formatação mais confiável.** Transformar texto em título já provocou travamentos no Mac."
     },
     "cmp:google-docs:fb[1].q[0].text": {
       "h": "3c068a6a74db",
@@ -877,12 +877,12 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[2].love": {
-      "h": "6a9c66b66505",
-      "t": "Duas pessoas elogiam o LibreOffice Writer para **trabalho longo**: uma para um romance, outra para uma dissertação inteira. Outra **troca arquivos com usuários do Word** e raramente tem problema."
+      "h": "05c9c7e0de5a",
+      "t": "**Documentos longos**, de romances a dissertações. Alguns autores também trocam arquivos com usuários do Word sem problemas."
     },
     "cmp:google-docs:fb[2].miss": {
-      "h": "cba560d69a6e",
-      "t": "Várias pessoas tiveram problemas **trocando arquivos com o Word**. Uma diz que seus arquivos do Word ainda parecem diferentes no LibreOffice. Uma pequena empresa familiar voltou atrás porque seus documentos saíram desalinhados. A cópia na Mac App Store custa $8.99. O download no site próprio do LibreOffice é gratuito."
+      "h": "2d05552bd8a8",
+      "t": "**Formatação consistente** ao mover documentos entre o Writer e o Word."
     },
     "cmp:google-docs:fb[2].q[0].text": {
       "h": "1a4af8dce540",
@@ -921,8 +921,8 @@
       "t": "As pessoas gostam de **como ele lida com arquivos do Word** e de como podem escrever juntos."
     },
     "cmp:google-docs:fb[3].miss": {
-      "h": "70cd1c124d40",
-      "t": "Uma pessoa saiu depois de **perder vários dias de trabalho** há alguns anos."
+      "h": "53687e9ac815",
+      "t": "**Proteção contra perda de trabalho.** Um relato antigo descreve a perda de vários dias de edições."
     },
     "cmp:google-docs:fb[3].q[0].text": {
       "h": "6f61e63a9cee",
@@ -949,8 +949,8 @@
       "t": "Hacker News, 2026"
     },
     "cmp:google-docs:fb[4].miss": {
-      "h": "0525b877ef54",
-      "t": "Um leitor viu **cabeçalhos e rodapés mudarem** ao converter arquivos .doc antigos para .docx."
+      "h": "7c103785747e",
+      "t": "**Cabeçalhos e rodapés que não saem do lugar** ao converter arquivos .doc antigos para .docx."
     },
     "cmp:google-docs:fb[4].q[0].text": {
       "h": "d578361c59a0",

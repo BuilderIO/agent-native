@@ -343,7 +343,7 @@ export const designcraft: AppGuide = {
     {
       name: "Adobe InDesign",
       love: "**Control over long documents and good-looking text.**",
-      miss: "**A fair price for occasional use, and fewer crashes.** One person still has their InDesign files but can no longer open them.",
+      miss: "**A better price for occasional use** and fewer crashes.",
       quotes: [
         {
           text: "All the documents I created in InDesign are as good as gone. I still have the files, but they're locked behind proprietary software that I couldn't use even if I wanted to.",
@@ -356,7 +356,7 @@ export const designcraft: AppGuide = {
     {
       name: "DesignCraft",
       love: "**Getting a simple layout or a fillable PDF form done** without paying.",
-      miss: "**Smoother editing.** One user described the app freezing while they added pictures and text, making it hard to move frames.",
+      miss: "**Smoother layout editing.** Adding pictures and text can cause freezes that make it hard to move frames.",
       quotes: [
         {
           text: "I've used it for a few things, mostly making form fillable pdfs with designcraft. Seems pretty cool.",

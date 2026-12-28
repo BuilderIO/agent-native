@@ -613,8 +613,8 @@
       "t": "O Google Sheets tem apps para iPhone, iPad e Android, embora uma pessoa tenha achado difícil usá-lo no celular. O LibreOffice Viewer para Android oferece edição experimental. GridCraft e Univer Sheets não têm app para celular."
     },
     "cmp:google-sheets:fb[0].love": {
-      "h": "7fe0e958c8b5",
-      "t": "**As pessoas gostam de compartilhar uma planilha com outras pessoas**. Algumas usam o app para tarefas, orçamentos ou planos de viagem. Uma pessoa gosta de não precisar instalar nada nem salvar manualmente."
+      "h": "7af9b7f6b1c7",
+      "t": "**Editar uma planilha compartilhada** para orçamentos, tarefas e planos de viagem sem instalar nada."
     },
     "cmp:google-sheets:fb[0].miss": {
       "h": "55e17c98e66e",
@@ -633,8 +633,8 @@
       "t": "Que **dá conta das planilhas do dia a dia**. Algumas pessoas também dizem que é rápido."
     },
     "cmp:google-sheets:fb[1].miss": {
-      "h": "b51d4b6c3c27",
-      "t": "**Recursos do Excel que ainda não estão disponíveis** e fontes que não aparecem na lista. Algumas pessoas dizem que arquivos grandes ficam lentos ou congelam a janela. Uma pessoa perdeu trabalho."
+      "h": "b9c9e714c4d5",
+      "t": "**Mais recursos do Excel e melhor suporte a fontes.** Os relatos também mencionam congelamentos em planilhas grandes e perda de trabalho."
     },
     "cmp:google-sheets:fb[1].q[0].text": {
       "h": "783e323325be",
@@ -645,12 +645,12 @@
       "t": "Avaliações da loja de aplicativos do Linux, 2026"
     },
     "cmp:google-sheets:fb[2].love": {
-      "h": "885598f6cf7b",
-      "t": "Um desenvolvedor que cria ferramentas com ele o chama de **muito poderoso**."
+      "h": "04deac0d9a64",
+      "t": "**Um motor de planilhas poderoso** para desenvolvedores."
     },
     "cmp:google-sheets:fb[2].miss": {
-      "h": "89e671744d23",
-      "t": "O mesmo desenvolvedor achou difícil de usar e queria **uma documentação melhor**."
+      "h": "1061dff6ede3",
+      "t": "**Documentação mais clara** para integrar o motor."
     },
     "cmp:google-sheets:fb[2].q[0].text": {
       "h": "9e7f746b9979",
@@ -665,8 +665,8 @@
       "t": "As pessoas usam o Calc para **planilhas do dia a dia** e dizem que ele abre arquivos do Excel."
     },
     "cmp:google-sheets:fb[3].miss": {
-      "h": "e6f821656e13",
-      "t": "Algumas pessoas sentem falta de **recursos do Excel**. Uma pessoa relatou lentidão e falhas com planilhas grandes."
+      "h": "8d51dffbdc6e",
+      "t": "**Mais recursos do Excel** e menos lentidão ou travamentos em planilhas grandes."
     },
     "cmp:google-sheets:trial.scope": {
       "h": "beb1853941bc",

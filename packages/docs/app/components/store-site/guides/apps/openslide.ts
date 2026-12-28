@@ -150,7 +150,7 @@ export const openslide: AppGuide = {
       body: "**Open Slide works better for taking turns than for editing together.** You can pin a comment beside the words you want changed, but in Agent-Native the comments stay on your computer.\n\nChoose Google Slides if everyone needs to work on the deck at once. In the terminal version of Open Slide, a coding agent can work through several pinned comments together.",
       images: [
         {
-          label: "Open Slide 2.6.0 · Agent-Native version",
+          label: "Open Slide in Agent-Native",
           src: "/store-preview/guides/openslide-review/coast-walk-comment.png",
           alt: "A comment saying Add the meeting point pinned to the title of our Coast walk slide in Open Slide",
           width: 1440,
@@ -271,7 +271,7 @@ export const openslide: AppGuide = {
   reports: [
     {
       name: "Open Slide",
-      love: "One user likes **how the exported slides look**, even though the tables are hard to edit.",
+      love: "**The look of exported slides.**",
       miss: "People want **PowerPoint exports that keep their tables and animations**, and steadier control on video calls. The reports we quote come from Open Slide’s public issue list, where people go when something breaks.",
       quotes: [
         {

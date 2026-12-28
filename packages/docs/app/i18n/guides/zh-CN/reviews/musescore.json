@@ -273,12 +273,12 @@
       "t": "如何安装 Muse Sounds"
     },
     "rev:musescore:rep:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**一位音乐人发现，Sibelius 更容易上手**，此前他已使用 Finale 多年。"
+      "h": "f34b53e4985a",
+      "t": "**从 Finale 更平滑地过渡。**"
     },
     "rev:musescore:rep:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**迁移乐谱可能很麻烦。**一位音乐人表示，在 Sibelius 和 MuseScore 之间双向交换 MusicXML 文件时遇到了问题。"
+      "h": "79010bf73f28",
+      "t": "与 MuseScore 之间**更可靠的 MusicXML 交换**。"
     },
     "rev:musescore:rep:fb[0].q[0].text": {
       "h": "ea5fb2afb8f1",
@@ -289,12 +289,12 @@
       "t": "Hacker News，2022 年 2 月 26 日"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**它完全可以满足您对付费软件的需求。**有人试用过商业软件后，又回到了 MuseScore。"
+      "h": "361677855b48",
+      "t": "商业制谱软件的**免费替代品**。"
     },
     "rev:musescore:rep:fb[1].miss": {
-      "h": "e75917739d85",
-      "t": "**计算拍数可能会打断创作。**一位音乐人发现，想随意尝试的同时还要确保每小节长度正确，很不容易。"
+      "h": "69957c000c5e",
+      "t": "**自由勾勒旋律**，不必精确填满每一小节。"
     },
     "rev:musescore:rep:fb[1].q[0].text": {
       "h": "82bf0b0f0525",

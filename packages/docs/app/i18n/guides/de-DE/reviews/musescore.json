@@ -273,12 +273,12 @@
       "t": "So installieren Sie Muse Sounds"
     },
     "rev:musescore:rep:fb[0].love": {
-      "h": "f037aed5b27d",
-      "t": "**Ein Musiker fand Sibelius einfacher zu bedienen**, nachdem er jahrelang mit Finale gearbeitet hatte."
+      "h": "f34b53e4985a",
+      "t": "**Ein einfacherer Umstieg von Finale.**"
     },
     "rev:musescore:rep:fb[0].miss": {
-      "h": "e0fcea4e6131",
-      "t": "**Ein Partiturwechsel kann schwierig sein.** Ein Musiker berichtete von Problemen beim Austausch von MusicXML-Dateien zwischen Sibelius und MuseScore in beide Richtungen."
+      "h": "79010bf73f28",
+      "t": "**Zuverlässigerer MusicXML-Austausch** mit MuseScore."
     },
     "rev:musescore:rep:fb[0].q[0].text": {
       "h": "ea5fb2afb8f1",
@@ -289,12 +289,12 @@
       "t": "Hacker News, 26. Februar 2022"
     },
     "rev:musescore:rep:fb[1].love": {
-      "h": "23dfe22cfbf0",
-      "t": "**Als Ergänzung zu kostenpflichtigen Programmen kann es ausreichen.** Eine Person hat kommerzielle Programme ausprobiert und ist zu MuseScore zurückgekehrt."
+      "h": "361677855b48",
+      "t": "**Eine kostenlose Alternative** zu kommerzieller Notationssoftware."
     },
     "rev:musescore:rep:fb[1].miss": {
-      "h": "e75917739d85",
-      "t": "**Das Zählen der Schläge kann eine Skizze unterbrechen.** Ein Musiker fand es schwierig, zu experimentieren und dabei jeden Takt auf die richtige Länge zu bringen."
+      "h": "69957c000c5e",
+      "t": "**Freiheit, eine Melodie zu skizzieren**, ohne jeden Takt exakt füllen zu müssen."
     },
     "rev:musescore:rep:fb[1].q[0].text": {
       "h": "82bf0b0f0525",
