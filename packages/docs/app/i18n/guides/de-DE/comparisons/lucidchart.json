@@ -989,8 +989,8 @@
       "t": "Die Geschwindigkeitsnote von Excalidraw stammt aus unserem Sitzplan-Test mit tldraw. Beide Editoren liefen offline auf unseren eigenen Testseiten mit jeweils 3.240 Plätzen pro Diagramm. Lucidchart war in diesem Test nicht dabei."
     },
     "cmp:lucidchart:speed[drawDB]": {
-      "h": "89f102a4bbb4",
-      "t": "drawDB erhielt seine Geschwindigkeitsnote in unserem Test mit ChartDB. Lucidchart war in diesem Test nicht dabei. Beide Geschwindigkeitsnoten sind knappe Entscheidungen, und wir haben nach dem Test eine Regel geändert. Zunächst stoppten wir die Uhr, wenn das Diagramm vorhanden war und die Seite zum ersten Mal reagierte. Dann sahen wir, dass die Seite von drawDB nach einem Import für etwa 22 Sekunden erneut nicht mehr reagiert. Wir haben geprüft, dass dies auch ohne unsere Aufzeichnung geschieht. Jetzt stoppt die Uhr nur, wenn innerhalb von zwei Sekunden keine längere Einfrierung folgt, und zwar für beide Apps und alle drei Aufgaben. Ein KI-Modell, das weder die Apps noch die Zeiten kannte, empfahl diese Regel. Nach der ersten Regel würde drawDB ein A und ChartDB ein D erhalten. Wenn wir nur eine Sekunde auf eine weitere Einfrierung gewartet hätten, würde drawDB ein A und ChartDB ein C erhalten."
+      "h": "2878530682f7",
+      "t": "drawDB erhielt seine Geschwindigkeitsnote in unserem Test mit ChartDB. Lucidchart nahm an diesem Test nicht teil."
     },
     "cmp:lucidchart:add[0].scope": {
       "h": "8415a66a196a",
