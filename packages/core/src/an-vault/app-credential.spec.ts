@@ -71,10 +71,20 @@ class FakeVault {
   readonly calls: string[] = [];
   /** Lets a test drop a response after the vault handled it. */
   dropNext: string | undefined;
+  /** Lets a test refuse the connection before the vault sees the request. */
+  refuseNext: string | undefined;
 
   fetch: typeof fetch = async (input, init) => {
     const url = new URL(String(input));
     const route = `${init?.method ?? "GET"} ${url.pathname}`;
+    if (this.refuseNext === route) {
+      this.refuseNext = undefined;
+      throw new TypeError("fetch failed", {
+        cause: Object.assign(new Error("connect ECONNREFUSED"), {
+          code: "ECONNREFUSED",
+        }),
+      });
+    }
     this.calls.push(route);
     const body = typeof init?.body === "string" ? init.body : "";
     const headers = new Headers(init?.headers);
@@ -333,8 +343,11 @@ function client(
   return createAnVaultClient(config, {
     fetchImpl: vault.fetch,
     now: () => new Date(vault.now),
-    // Yields so instances waiting on the lease interleave with its holder.
-    sleep: () => new Promise((done) => setImmediate(done)),
+    // Advances the fake clock and yields, so lease waiters interleave with the holder and still time out.
+    sleep: (ms) => {
+      vault.now += ms;
+      return new Promise((done) => setImmediate(done));
+    },
     keyDir,
     log: (message) => logs.push(message),
   });
@@ -569,6 +582,75 @@ describe("static flow", () => {
   });
 });
 
+describe("lost enrollment answers", () => {
+  it("never redeems a deployed app's code again after its enroll got no answer", async () => {
+    const { config } = deployedApp();
+    vault.dropNext = "POST /v1/auth/enroll";
+    expect(
+      await failure(client(config).request("GET", "/v1/items/x")),
+    ).toMatchObject({ reason: "locked", vaultCode: "enrollment_unanswered" });
+    vault.now += 60 * 60_000;
+    const error = await failure(client(config).request("GET", "/v1/items/x"));
+    expect((error as Error).message).toContain("Re-enroll the app");
+    expect(vault.count("POST /v1/auth/enroll")).toBe(1);
+    expect(vault.app("dispatch").status).toBe("active");
+  });
+
+  it("retries an enroll that never reached the vault", async () => {
+    const { config } = deployedApp();
+    vault.refuseNext = "POST /v1/auth/enroll";
+    const app = client(config);
+    await failure(app.request("GET", "/v1/items/x"));
+    vault.now += 5_001;
+    await expect(app.request("GET", "/v1/items/x")).resolves.toMatchObject({
+      appId: "dispatch",
+    });
+    expect(vault.count("POST /v1/auth/enroll")).toBe(1);
+  });
+
+  it("makes a new key and code when a branch enroll got no answer", async () => {
+    vault.dropNext = "POST /v1/auth/enroll";
+    const app = client(branchConfig());
+    await failure(app.request("GET", "/v1/items/x"));
+    vault.now += 5_001;
+    await expect(app.request("GET", "/v1/items/x")).resolves.toMatchObject({
+      appId: "dispatch--austral-3fa9c1d2e4",
+    });
+    expect(vault.count("POST /v1/manage/apps")).toBe(2);
+  });
+});
+
+describe("shared databases", () => {
+  it("keeps each vault app's tokens apart when deployments share a database", async () => {
+    const prod = deployedApp();
+    await client(prod.config).request("GET", "/v1/items/x");
+    const previewKey = generateAppKey();
+    const previewCode = vault.register(
+      "dispatch-preview",
+      "ws_1",
+      previewKey.publicKeyB64,
+    );
+    const preview = staticConfig({
+      appId: "dispatch-preview",
+      privateKeyB64: previewKey.privateKeyB64,
+      enrollmentCode: previewCode,
+    });
+    await client(preview).request("GET", "/v1/items/x");
+    vault.now += ACCESS_TTL_MS;
+    await client(prod.config).request("GET", "/v1/items/x");
+    await client(preview).request("GET", "/v1/items/x");
+    expect(vault.count("POST /v1/auth/enroll")).toBe(2);
+    expect(vault.app("dispatch").status).toBe("active");
+    const { rows } = await pglite.db.query(
+      "SELECT vault_app_id FROM an_vault_app_tokens ORDER BY vault_app_id",
+    );
+    expect(rows).toEqual([
+      { vault_app_id: "dispatch" },
+      { vault_app_id: "dispatch-preview" },
+    ]);
+  });
+});
+
 describe("forked databases", () => {
   it("drops tokens stored for another app id and never refreshes them", async () => {
     await client(branchConfig("parent-0000000001")).request(
@@ -589,7 +671,7 @@ describe("forked databases", () => {
       "dispatch--child-0000000002",
     );
     expect(logs.join("\n")).toContain(
-      "Dropping AN Vault tokens stored for dispatch--parent-0000000001",
+      "Dropped AN Vault tokens stored for dispatch--parent-0000000001",
     );
     expect(vault.apps.get("dispatch--parent-0000000001")?.status).toBe(
       "active",

@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 
 import { writeTextFileAtomically } from "../cli/atomic-json-file.js";
@@ -24,12 +25,12 @@ import {
 import {
   anVaultAppTokensStore,
   claimLease,
-  readTokensRow,
+  dropOtherVaultApps,
+  readCredential,
   releaseLease,
   renewLease,
   writeCredential,
   type StoredCredential,
-  type TokensRow,
   type VaultIdentity,
 } from "./tokens-store.js";
 
@@ -41,7 +42,7 @@ const REFRESH_MARGIN_MS = 60_000;
  * which returns the successor the dead holder never saved.
  */
 const LEASE_MS = 20_000;
-const CALL_TIMEOUT_MS = 8_000;
+const CALL_TIMEOUT_MS = 10_000;
 /** Retries a refresh that got no answer, inside the vault's 30 s grace period. */
 const REFRESH_RETRY_WINDOW_MS = 20_000;
 const REFRESH_ATTEMPTS = 3;
@@ -59,6 +60,18 @@ const REUSE_CODES = new Set(["refresh_token_reused", "enrollment_code_reused"]);
  * container enrolls again with a new key, and the vault refuses ids it blocked.
  */
 const BRANCH_REENROLL_CODES = new Set(["app_unavailable", "invalid_signature"]);
+/**
+ * A deployed app's enroll that got no answer may still have redeemed the code,
+ * and redeeming it again trips reuse detection, so it isn't retried unless the
+ * request never left: these are refusals to connect.
+ */
+const NEVER_SENT_CODES = new Set([
+  "ECONNREFUSED",
+  "ENOTFOUND",
+  "EAI_AGAIN",
+  "UND_ERR_CONNECT_TIMEOUT",
+]);
+const ENROLLMENT_UNANSWERED = "enrollment_unanswered";
 /** Data-plane refusals worth renewing the access token for once. */
 const RENEW_CODES = new Set([
   "invalid_token",
@@ -101,7 +114,12 @@ export interface AnVaultClientDeps {
   fetchImpl?: typeof fetch;
   now?: () => Date;
   sleep?: (ms: number) => Promise<void>;
-  /** Where a branch container keeps its app keys. Default: `.agent-native/an-vault` in the working directory. */
+  /**
+   * Where a branch container keeps its app keys. Default:
+   * `~/.agent-native/an-vault`, the same for every process in the container
+   * whatever its working directory: a process that found no key would re-key
+   * the app and stop everyone else's tokens.
+   */
   keyDir?: string;
   log?: (message: string) => void;
 }
@@ -143,8 +161,7 @@ export function createAnVaultClient(
     fetchImpl: deps.fetchImpl ?? fetch,
     now: deps.now ?? (() => new Date()),
     sleep: deps.sleep ?? ((ms) => new Promise((done) => setTimeout(done, ms))),
-    keyDir:
-      deps.keyDir ?? path.resolve(process.cwd(), ".agent-native", "an-vault"),
+    keyDir: deps.keyDir ?? path.join(os.homedir(), ".agent-native", "an-vault"),
     log: deps.log ?? ((message) => console.warn(`[an-vault] ${message}`)),
   });
 }
@@ -174,6 +191,7 @@ class AppCredential implements AnVaultClient {
       vaultUrl: config.url,
       workspaceId: this.workspaceId,
       vaultAppId: this.appId,
+      appId: config.frameworkAppId,
     };
   }
 
@@ -237,19 +255,19 @@ class AppCredential implements AnVaultClient {
 
   async #renew(rejected: string | undefined): Promise<Session> {
     await anVaultAppTokensStore.ready();
-    const key = this.#config.frameworkAppId;
-    const ready = this.#usable(await readTokensRow(key), rejected);
+    const id = this.#identity;
+    const ready = this.#usable(await readCredential(id), rejected);
     if (ready) return ready;
     const deadline = this.#now() + LEASE_WAIT_MS;
     for (;;) {
       const owner = randomUUID();
       const now = this.#now();
-      const claimed = await claimLease(key, owner, now, now + LEASE_MS);
-      if (claimed) {
+      const claimed = await claimLease(id, owner, now, now + LEASE_MS);
+      if (claimed !== "held") {
         try {
-          return await this.#underLease(claimed, owner, rejected);
+          return await this.#underLease(claimed.credential, owner, rejected);
         } finally {
-          await releaseLease(key, owner).catch((error: unknown) => {
+          await releaseLease(id, owner).catch((error: unknown) => {
             this.#deps.log(
               `Could not release the token lease for ${this.appId}; it expires on its own: ${String(error)}`,
             );
@@ -257,7 +275,7 @@ class AppCredential implements AnVaultClient {
         }
       }
       await this.#deps.sleep(LEASE_POLL_MS);
-      const settled = this.#usable(await readTokensRow(key), rejected);
+      const settled = this.#usable(await readCredential(id), rejected);
       if (settled) return settled;
       if (this.#now() >= deadline) {
         throw new AnVaultCredentialError(
@@ -268,14 +286,12 @@ class AppCredential implements AnVaultClient {
     }
   }
 
-  /** The stored session, if it is this app's, for the current key, and fresh. */
+  /** The stored session, if it is for the current key and fresh. */
   #usable(
-    row: TokensRow | null,
+    stored: StoredCredential | null,
     rejected: string | undefined,
   ): Session | undefined {
-    const stored = row?.credential;
     if (!stored?.tokens || stored.lockedReason) return undefined;
-    if (!sameIdentity(stored, this.#identity)) return undefined;
     const privateKeyB64 = this.#currentKey();
     if (!privateKeyB64 || publicKeyOf(privateKeyB64) !== stored.publicKey) {
       return undefined;
@@ -287,22 +303,22 @@ class AppCredential implements AnVaultClient {
   }
 
   async #underLease(
-    row: TokensRow,
+    stored: StoredCredential | null,
     owner: string,
     rejected: string | undefined,
   ): Promise<Session> {
-    let stored = row.credential;
-    if (stored && !sameIdentity(stored, this.#identity)) {
-      this.#deps.log(
-        `Dropping AN Vault tokens stored for ${stored.vaultAppId} in ${stored.workspaceId}: this app is ${this.appId} in ${this.workspaceId}. They are never refreshed here.`,
-      );
-      await this.#write(owner, null);
-      stored = null;
-    }
     const flow = this.#config.flow;
-    return flow.kind === "static"
-      ? this.#staticFlow(flow, stored, owner, rejected)
-      : this.#branchFlow(flow, stored, owner, rejected);
+    if (flow.kind === "static") {
+      return this.#staticFlow(flow, stored, owner, rejected);
+    }
+    // A forked branch database carries the parent branch's tokens.
+    const dropped = await dropOtherVaultApps(this.#identity);
+    if (dropped.length) {
+      this.#deps.log(
+        `Dropped AN Vault tokens stored for ${dropped.join(", ")}: this app is ${this.appId}. They are never refreshed here.`,
+      );
+    }
+    return this.#branchFlow(flow, stored, owner, rejected);
   }
 
   async #staticFlow(
@@ -330,7 +346,9 @@ class AppCredential implements AnVaultClient {
         "no_enrollment_code",
       );
     }
-    return this.#enroll(flow.privateKeyB64, flow.enrollmentCode, owner);
+    return this.#enroll(flow.privateKeyB64, flow.enrollmentCode, owner, {
+      lockIfUnanswered: true,
+    });
   }
 
   async #branchFlow(
@@ -408,7 +426,6 @@ class AppCredential implements AnVaultClient {
       }
     }
     await this.#write(owner, {
-      ...this.#identity,
       publicKey,
       tokens,
       lockedReason: null,
@@ -420,6 +437,7 @@ class AppCredential implements AnVaultClient {
     privateKeyB64: string,
     code: string,
     owner: string,
+    options: { lockIfUnanswered: boolean },
   ): Promise<Session> {
     const publicKey = publicKeyOf(privateKeyB64);
     await this.#renewLease(owner);
@@ -432,10 +450,14 @@ class AppCredential implements AnVaultClient {
       if (error instanceof AnVaultError && REUSE_CODES.has(error.code)) {
         throw await this.#lock(owner, publicKey, error.code);
       }
+      const unanswered =
+        !(error instanceof AnVaultError) || error.status >= 500;
+      if (options.lockIfUnanswered && unanswered && !neverSent(error)) {
+        throw await this.#lock(owner, publicKey, ENROLLMENT_UNANSWERED);
+      }
       throw error;
     }
     await this.#write(owner, {
-      ...this.#identity,
       publicKey,
       tokens,
       lockedReason: null,
@@ -449,10 +471,11 @@ class AppCredential implements AnVaultClient {
     owner: string,
   ): Promise<Session> {
     const key = generateAppKey();
+    // Only the lease holder may replace the key file.
+    await this.#renewLease(owner);
     writeKeyFile(this.#keyFile(), key.privateKeyB64);
     // Whatever tokens were stored belong to a key that is gone now.
     await this.#write(owner, {
-      ...this.#identity,
       publicKey: key.publicKeyB64,
       tokens: null,
       lockedReason: null,
@@ -468,7 +491,10 @@ class AppCredential implements AnVaultClient {
       },
       { fetchImpl: this.#timedFetch },
     );
-    return this.#enroll(key.privateKeyB64, enrollmentCode, owner);
+    // A lost answer here costs nothing: the next attempt makes a new key and code.
+    return this.#enroll(key.privateKeyB64, enrollmentCode, owner, {
+      lockIfUnanswered: false,
+    });
   }
 
   async #lock(
@@ -476,16 +502,18 @@ class AppCredential implements AnVaultClient {
     publicKey: string,
     code: string,
   ): Promise<AnVaultCredentialError> {
-    await this.#write(owner, {
-      ...this.#identity,
-      publicKey,
-      tokens: null,
-      lockedReason: code,
-    });
+    await this.#write(owner, { publicKey, tokens: null, lockedReason: code });
     return this.#locked(code);
   }
 
   #locked(code: string): AnVaultCredentialError {
+    if (code === ENROLLMENT_UNANSWERED) {
+      return new AnVaultCredentialError(
+        `AN Vault didn't answer ${this.appId}'s enrollment, so its code may already be redeemed, and redeeming it again would lock the app. Re-enroll the app with the deploy command.`,
+        "locked",
+        code,
+      );
+    }
     const recovery =
       this.#config.flow.kind === "static"
         ? "Once its owners know why, re-enroll the app with the deploy command."
@@ -509,12 +537,9 @@ class AppCredential implements AnVaultClient {
     return path.join(this.#deps.keyDir, `${this.appId}.key`);
   }
 
-  async #write(
-    owner: string,
-    credential: StoredCredential | null,
-  ): Promise<void> {
+  async #write(owner: string, credential: StoredCredential): Promise<void> {
     const kept = await writeCredential(
-      this.#config.frameworkAppId,
+      this.#identity,
       owner,
       credential,
       this.#now(),
@@ -524,7 +549,7 @@ class AppCredential implements AnVaultClient {
 
   async #renewLease(owner: string): Promise<void> {
     const kept = await renewLease(
-      this.#config.frameworkAppId,
+      this.#identity,
       owner,
       this.#now() + LEASE_MS,
     );
@@ -580,12 +605,11 @@ function fresh(session: Session, now: number): boolean {
   return session.accessTokenExpiresAt - REFRESH_MARGIN_MS > now;
 }
 
-function sameIdentity(a: VaultIdentity, b: VaultIdentity): boolean {
-  return (
-    a.vaultUrl === b.vaultUrl &&
-    a.workspaceId === b.workspaceId &&
-    a.vaultAppId === b.vaultAppId
-  );
+/** True when the request never reached the vault, so retrying can't redeem anything twice. */
+function neverSent(error: unknown): boolean {
+  const code = (error as { cause?: { code?: unknown } } | undefined)?.cause
+    ?.code;
+  return typeof code === "string" && NEVER_SENT_CODES.has(code);
 }
 
 /** The vault's answer as tokens, or a refusal: a body without them must never be stored. */
