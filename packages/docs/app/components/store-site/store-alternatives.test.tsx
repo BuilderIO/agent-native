@@ -1746,6 +1746,18 @@ async function germanSpeedPage(slug: string) {
   return { page, html, checkLinks, renderPage };
 }
 
+// oracle-change: Conductor and TablePlus each have one session covering all three apps.
+it.each(["conductor", "tableplus"])(
+  "links all three German %s grades to the shared session",
+  async (slug) => {
+    const { page, html } = await germanSpeedPage(slug);
+    expect(page.separateTests).toBeFalsy();
+    const grades = html.split("<tbody")[1]?.split("</tbody>")[0];
+    expect(grades?.match(/href="#performance"/g)).toHaveLength(3);
+    expect(html).not.toContain("war in zwei Tests dabei");
+    expect(html).not.toContain("kommt in zwei Vergleichen vor");
+  },
+);
 
 // oracle-change: One Mac session on December 28 now grades all three apps, Material Maker included.
 it("links German Designer timings for all three apps", async () => {

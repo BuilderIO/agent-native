@@ -307,7 +307,6 @@ it("keeps every guide complete, with its products, pictures and Markdown edition
       );
       expect(
         pages.find((p) => p.path === path)?.markdown?.split(text),
-        path,
       ).toHaveLength(2);
     }
   }
