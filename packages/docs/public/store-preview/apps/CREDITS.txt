@@ -3346,3 +3346,7 @@ guides/stackedit/stackedit-live-preview-clip.webp
 guides/memos/memos-share-a-list.mp4
 guides/memos/memos-share-a-list.webp
   Memos 26.11.3 on a Mac with a fictional camping checklist; sped up slightly from stepped captures.
+
+guides/drawdb-review/drawdb-sql.mp4
+guides/drawdb-review/drawdb-sql.webp
+  drawDB web editor importing a fictional PostgreSQL schema; captured frame by frame and sped up.

@@ -583,6 +583,10 @@
     "rev:drawdb:story:share.clip.alt": {
       "h": "a531c3f8988c",
       "t": "在 drawDB 中，「Export as」選單會開啟 DBML 選項，適用於航班資料庫。"
+    },
+    "rev:drawdb:story:sql.clip.alt": {
+      "h": "56caf2e9145a",
+      "t": "drawDB 網頁編輯器匯入一個包含三張表和一個檢視的虛構 PostgreSQL 檔案，顯示 Tables (3)、Views (0) 和 Problems 0 且沒有任何警告，然後全部清除回到空白畫布"
     }
   }
 }

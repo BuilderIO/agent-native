@@ -583,6 +583,10 @@
     "rev:drawdb:story:share.clip.alt": {
       "h": "a531c3f8988c",
       "t": "Das Menü Export as in drawDB öffnet die DBML-Option für eine Datenbank mit Flügen."
+    },
+    "rev:drawdb:story:sql.clip.alt": {
+      "h": "56caf2e9145a",
+      "t": "Der drawDB-Webeditor importiert eine fiktive PostgreSQL-Datei mit drei Tabellen und einer Ansicht, zeigt Tables (3), Views (0) und Problems 0 ohne Warnung und löscht dann alles zurück zur leeren Leinwand."
     }
   }
 }
