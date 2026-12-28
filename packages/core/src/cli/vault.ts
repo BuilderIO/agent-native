@@ -113,7 +113,8 @@ Commands:
                ${AN_VAULT_ENV.appId}__<APP> and ${AN_VAULT_ENV.appKey}__<APP>
                to the env file, plus ${AN_VAULT_ENV.url} for a --url other than
                the default. <APP> is the app's folder name in a workspace, else
-               AGENT_NATIVE_APP_ID or the package name, in capitals with "_"
+               the env file's AGENT_NATIVE_WORKSPACE_APP_ID or
+               AGENT_NATIVE_APP_ID, else the package name, in capitals with "_"
                for other characters (MY_APP for my-app). Names an older connect
                wrote without __<APP> are still read, and renamed on the next write.
     --app <id>          App id (default: package.json name)
@@ -225,7 +226,13 @@ function frameworkAppId(
   values: Partial<Record<string, string>>,
 ): string {
   if (findWorkspaceRoot(cwd)) return path.basename(cwd);
-  const configured = ["AGENT_NATIVE_APP_ID", "APP_ID", "AGENT_APP"]
+  const configured = [
+    "AGENT_NATIVE_WORKSPACE_APP_ID",
+    "VITE_AGENT_NATIVE_WORKSPACE_APP_ID",
+    "AGENT_NATIVE_APP_ID",
+    "APP_ID",
+    "AGENT_APP",
+  ]
     .map((name) => values[name]?.trim())
     .find(Boolean);
   return configured ?? defaultAppId(cwd) ?? path.basename(cwd);

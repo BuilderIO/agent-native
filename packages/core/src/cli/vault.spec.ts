@@ -402,6 +402,19 @@ describe("vault connect env names", () => {
     expect(out.join("\n")).toMatch(/App: +mail$/m);
   });
 
+  it("prefers AGENT_NATIVE_WORKSPACE_APP_ID, as the runtime does", async () => {
+    fs.writeFileSync(
+      path.join(dir, ".env"),
+      "AGENT_NATIVE_APP_ID=acme-mail\nAGENT_NATIVE_WORKSPACE_APP_ID=mail-app\n",
+    );
+    vault.pollAnswers.push(APPROVED);
+    await run("connect", ...connectArgs);
+    expect(err).toEqual([]);
+    expect(env()).toMatch(
+      new RegExp(`^${anVaultStaticEnvNames("mail-app").appId}=mail$`, "m"),
+    );
+  });
+
   it("enrolls with the unsuffixed names an older connect wrote, then renames them, keeping the key", async () => {
     vault.pollAnswers.push({ ...APPROVED, activatesAt: later(86_400_000) });
     await run("connect", ...connectArgs);
