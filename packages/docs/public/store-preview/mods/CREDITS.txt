@@ -230,9 +230,8 @@ vectorcraft-flag-fractional-edges-result.webp
 vectorcraft-flag-fractional-edges-result-800.webp
   Recorded in VectorCraft 0.25.3 (MIT or Apache-2.0), Agent-Native web edition, with our Flag fractional edges mod, using a made-up sheet of 18 icons. A smooth wipe compares recorded before and flagged frames.
 
-squoosh-crop-freely.mp4
 squoosh-crop-freely-result.webp
-  Squoosh with Crop freely on a photo. The poster is the finished result from the clip.
+  Squoosh with Crop freely on a photo. The picture shows the finished result.
   Photo by Tingwei Zhang on Unsplash. Cropped.
   https://unsplash.com/photos/majestic-snow-capped-matterhorn-peak-under-a-clear-blue-sky-3GQEHUHzghw
 
@@ -889,7 +888,6 @@ audacity-detect-plosives-result.webp
 audacity-detect-plosives-result-800.webp
   Recorded in Audacity 4.0.2 (GPL-3.0) with the Detect plosives mod, using a synthetic voice recording with three low thumps. We captured it frame by frame and sped it up.
 
-audacity-tame-sibilance.mp4
 audacity-tame-sibilance-result.webp
 audacity-tame-sibilance-result-800.webp
   Recorded in Audacity 4.0.2 (GPL-3.0) with the Tame sibilance mod, using synthetic harmonic voice tones with three harsh sibilant bursts. We captured it frame by frame and sped it up.
