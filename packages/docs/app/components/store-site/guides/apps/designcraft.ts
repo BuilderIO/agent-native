@@ -284,7 +284,7 @@ export const designcraft: AppGuide = {
     "contents-indexes-and-multi-file-books":
       "DesignCraft can join chapters into a book and make one table of contents. It can’t build one index across the book.",
     "personalized-copies-from-a-spreadsheet":
-      "Both apps call this Data Merge. You can’t choose a spreadsheet here, so use InDesign or DesignCraft’s separate desktop app for a mailing.",
+      "For personalized letters, use InDesign. In DesignCraft’s web edition, we couldn’t select our address list in Data Merge.",
     "indesign-plug-ins-and-scripts":
       "DesignCraft supports its own scripts and AI assistants. InDesign plug-ins and scripts won’t run there.",
     "open-and-save-idml":
