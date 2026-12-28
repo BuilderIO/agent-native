@@ -81,8 +81,8 @@
       "t": "Mac पर MaterialCraft में जुड़े हुए ब्लॉक्स और गोल घन पर चमकदार हरी टाइल"
     },
     "rev:materialcraft:perf": {
-      "h": "8efadeb4a751",
-      "t": "**एक-एक करके सामग्री बदलते समय Material Maker कहीं अधिक चुस्त महसूस होता है**। वहाँ स्तरों को समायोजित करने से लगभग तुरंत अपडेट होता है, जबकि MaterialCraft लगभग नौ सेकंड तक रुक सकता है।\n\nMaterial Maker प्रोजेक्ट भी तेज़ी से खोलता है और तैयार टेक्सचर तेज़ी से निर्यात करता है। Substance 3D Designer इसमें शामिल नहीं है, और अन्य ग्राफ़ों पर परिणाम भिन्न हो सकते हैं।"
+      "h": "a4449f3cffef",
+      "t": "**Designer ने तीनों काम जल्दी पूरे किए।** एक value बदलने के बाद, color map Designer में करीब आधे सेकंड में और MaterialCraft में डेढ़ सेकंड में update हुआ।"
     },
     "rev:materialcraft:method[0][0]": {
       "h": "1692883ed0a6",
@@ -419,14 +419,6 @@
     "gr:reviews/materialcraft:MaterialCraft:User feedback.st": {
       "h": "a1854e1350e4",
       "t": "रिपोर्ट बहुत कम हैं"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.s": {
-      "h": "e4a540ddbd6b",
-      "t": "हमने Substance 3D Designer का समय नहीं मापा। उसमें Adobe में साइन इन करना ज़रूरी है, इसलिए Linux के हमारे परीक्षण में इसे शामिल नहीं किया गया।"
-    },
-    "gr:reviews/materialcraft:Substance 3D Designer:Performance.st": {
-      "h": "51e3a01219f2",
-      "t": "जाँच नहीं की"
     },
     "rev:materialcraft:slides[0].alt": {
       "h": "748949bf1687",

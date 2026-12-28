@@ -329,8 +329,8 @@
       "t": "A edição paga Ultimate. Sibelius é uma marca registrada da Avid, que não tem ligação com este guia."
     },
     "orig:sibelius:perf.summary": {
-      "h": "dc48d34def3f",
-      "t": "O MuseScore Studio transpos 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. A comparação no Mac com o Sibelius First usa uma partitura muito mais longa, então os tempos não são diretamente comparáveis."
+      "h": "9f18c19c9e3e",
+      "t": "O MuseScore Studio foi muito mais rápido que o Frescobaldi nas três tarefas no Linux, mas um erro no nosso arquivo de partitura fez os tempos do Frescobaldi ficarem longos demais. A comparação no Mac com o Sibelius First usa uma partitura bem mais longa, por isso os tempos não são diretamente comparáveis."
     },
     "orig:sibelius:perf.scope": {
       "h": "03bc245795bc",
@@ -341,8 +341,8 @@
       "t": "Cronometramos o MuseScore Studio 4.7.8 e o LilyPond 2.24.3 com o Frescobaldi 3.3.0 em 26 de dezembro de 2026, na mesma máquina Linux (8 núcleos). Cada aplicativo fez três rodadas, alternando qual começava, após rodadas de prática sem cronometragem; consideramos o tempo intermediário. Cada aplicativo recebe um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um dos aplicativos levou um segundo ou mais. Para a abertura, contamos desde a confirmação da entrada (Run na importação de MusicXML do Frescobaldi, Return na janela de abertura do MuseScore Studio) até as páginas prontas aparecerem pela primeira vez na gravação de tela e permanecerem inalteradas por dois segundos; esses dois segundos não entram na contagem. Para a transposição, contamos desde OK na janela de transposição dos dois aplicativos até o mesmo ponto final na tela; no Frescobaldi, o clique extra em Engrave após a reescrita entra nesse tempo. Para a exportação como MIDI, contamos desde o clique final até o arquivo exportado parar de mudar. Conferimos as páginas prontas em todas as rodadas e verificamos que cada arquivo MIDI continha as mesmas 7.680 notas transpostas."
     },
     "orig:sibelius:perf.limits": {
-      "h": "1604d52e925b",
-      "t": "Para transpor no Frescobaldi, é preciso mais um clique (Engrave) antes de as novas páginas aparecerem, e esse clique entra no tempo cronometrado. A tela foi gravada durante as duas primeiras tarefas nos dois aplicativos, o que deixou a gravação da partitura no Frescobaldi cerca de 6% mais lenta; sem esse efeito, a nota seria 6,1, ainda um D."
+      "h": "e0e379501fcf",
+      "t": "A transposição no Frescobaldi exige um clique a mais (Engrave) antes que as novas páginas apareçam, e esse clique está dentro da tarefa cronometrada. A tela foi gravada durante as duas primeiras tarefas nos dois apps, o que deixou a gravação no Frescobaldi cerca de 6% mais lenta; sem esse efeito, ele ainda receberia um D. Nosso arquivo de partitura tinha um erro. Ele dava a cada nota quatro vezes a duração correta. O MuseScore Studio ainda diagramou 240 compassos, mas o Frescobaldi diagramou 960 e teve mais páginas para produzir, por isso seus tempos estão longos demais. Mesmo com metade desses tempos, ele ainda receberia um D. Estamos repetindo esse teste com um arquivo corrigido."
     },
     "orig:sibelius:perf.evidence": {
       "h": "807d499e54d6",
@@ -465,12 +465,12 @@
       "t": "**Elas sentem falta de uma entrada de notas mais fluida.**"
     },
     "cmp:sibelius:trial.summary": {
-      "h": "dc48d34def3f",
-      "t": "O MuseScore Studio transpos 240 compassos em 0.33 segundos no Linux, contra 13.47 segundos no Frescobaldi. A comparação no Mac com o Sibelius First usa uma partitura muito mais longa, então os tempos não são diretamente comparáveis."
+      "h": "9f18c19c9e3e",
+      "t": "O MuseScore Studio foi muito mais rápido que o Frescobaldi nas três tarefas no Linux, mas um erro no nosso arquivo de partitura fez os tempos do Frescobaldi ficarem longos demais. A comparação no Mac com o Sibelius First usa uma partitura bem mais longa, por isso os tempos não são diretamente comparáveis."
     },
     "cmp:sibelius:trial.method": {
-      "h": "ea528d36eca6",
-      "t": "Cronometramos o MuseScore Studio 4.7.8 e o LilyPond 2.24.3 com o Frescobaldi 3.3.0 em 26 de dezembro de 2026, na mesma máquina Linux, com 8 núcleos. Cada app passou por três rodadas, alternando qual começou primeiro, após rodadas de prática sem cronometragem; usamos o tempo intermediário. Cada app recebe um décimo de segundo por tarefa sem desconto, e a tarefa só conta se pelo menos um app levou um segundo ou mais. O tempo de abertura vai desde a confirmação da entrada (Run na importação de MusicXML do Frescobaldi, Return na janela de abertura do MuseScore Studio) até as páginas prontas aparecerem pela primeira vez em uma gravação da tela e permanecerem sem mudanças por dois segundos; esses dois segundos não entram na contagem. O tempo de transposição vai de OK na janela de transposição nos dois apps até o mesmo ponto final na tela; no Frescobaldi, o clique extra em Engrave após a nova gravação da partitura entra nesse tempo. O tempo de exportação como MIDI vai do último clique até o arquivo exportado parar de mudar. Conferimos as páginas prontas em todas as rodadas e verificamos que cada arquivo MIDI continha as mesmas 7,680 notas transpostas. Transpor no Frescobaldi exige mais um clique em Engrave antes de as novas páginas aparecerem, e esse clique entra no tempo da tarefa. Gravamos a tela durante as duas primeiras tarefas nos dois apps, o que tornou a gravação da partitura no Frescobaldi cerca de 6% mais lenta; sem esse efeito, sua nota seria 6.1, ainda um D."
+      "h": "72aaaffe6293",
+      "t": "Cronometramos o MuseScore Studio 4.7.8 e o LilyPond 2.24.3 com o Frescobaldi 3.3.0 em 26 de dezembro de 2026, na mesma máquina Linux (8 núcleos). Cada app realizou três rodadas, alternando qual app começava, após passagens de prática sem cronômetro, e vale o tempo do meio. Cada app tem um décimo de segundo por tarefa sem desconto, e uma tarefa só conta se pelo menos um app precisou de um segundo ou mais. A abertura vai do comando de confirmação (Run na importação de MusicXML do Frescobaldi, Return na caixa de diálogo de abertura do MuseScore Studio) até as páginas finalizadas aparecerem pela primeira vez em uma gravação de tela e depois permanecerem inalteradas por dois segundos; esses dois segundos não são contados. A transposição vai do OK na caixa de diálogo de transposição nos dois apps até o mesmo fim na tela; no Frescobaldi, o clique extra em Engrave depois da reescrita está dentro desse tempo. A exportação como MIDI vai do clique final até o arquivo exportado parar de mudar. Conferimos as páginas finalizadas em cada rodada e se cada arquivo MIDI continha as mesmas 7,680 notas transpostas. A transposição no Frescobaldi exige um clique a mais (Engrave) antes que as novas páginas apareçam, e esse clique está dentro da tarefa cronometrada. A tela foi gravada durante as duas primeiras tarefas nos dois apps, o que deixou a gravação no Frescobaldi cerca de 6% mais lenta; sem esse efeito, ele ainda receberia um D. Nosso arquivo de partitura tinha um erro. Ele dava a cada nota quatro vezes a duração correta. O MuseScore Studio ainda diagramou 240 compassos, mas o Frescobaldi diagramou 960 e teve mais páginas para produzir, por isso seus tempos estão longos demais. Mesmo com metade desses tempos, ele ainda receberia um D. Estamos repetindo esse teste com um arquivo corrigido."
     },
     "cmp:sibelius:trial.dn[LilyPond and Frescobaldi]": {
       "h": "a7014e5879b5",
