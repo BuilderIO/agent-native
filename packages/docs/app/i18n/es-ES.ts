@@ -4815,6 +4815,7 @@ const esES = {
     otherFilesCount:
       "{{passed}} de {{total}} archivos distintos · Solo apertura",
     fileCount: "{{passed}} de {{total}} archivos",
+    bookmarkCount: "{{passed}} de {{total}} marcadores",
     notYetGraded: "Aún sin nota",
     noLongerAvailable: "Ya no está disponible",
     doesNotApply: "No se aplica",
