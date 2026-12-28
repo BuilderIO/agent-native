@@ -547,6 +547,15 @@ export const opendawPlay: StudyClip = {
   alt: "A made-up eight-note hi-hat pattern in openDAW Studio. Pressing play moves the playhead across the timeline and piano roll while the level meter rises, then playback stops and rewinds to bar one.",
 };
 
+export const opendawEditMelody: StudyClip = {
+  src: "/store-preview/guides/opendaw/opendaw-edit-a-melody.mp4?v=10828d6324",
+  poster:
+    "/store-preview/guides/opendaw/opendaw-edit-a-melody.webp?v=da28787cba",
+  width: 1280,
+  height: 800,
+  alt: "openDAW Studio note editor showing a five-note melody where the middle E3 note is dragged down to C3 while the other notes stay in place, then dragged back to E3",
+};
+
 export const plannotatorComment: StudyClip = {
   src: "/store-preview/apps/plannotator-clip.mp4?v=088f437c1a",
   poster: "/store-preview/apps/plannotator-clip.webp?v=316c9232ba",
