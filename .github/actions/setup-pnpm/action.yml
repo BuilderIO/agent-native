@@ -38,9 +38,7 @@ inputs:
   restore-dist-cache:
     description: >-
       Restore packages/*/dist and tsbuildinfo before installing. Must happen
-      before the install so the postinstall build chain finds the cached dist
-      instead of rebuilding it; that ordering is the reason this lives here
-      rather than in the calling workflow.
+      before the install so postinstall can rebuild incrementally.
     required: false
     default: "false"
 
@@ -92,14 +90,15 @@ runs:
 
     - name: Restore dist + tsBuildInfo cache
       if: inputs.restore-dist-cache == 'true'
-      uses: actions/cache@5a3ec84eff668545956fd18022155c47e93e2684 # v4.2.3
+      id: dist
+      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
       with:
         path: |
           packages/*/dist
           packages/*/node_modules/.cache/tsbuildinfo
         key: dist-${{ hashFiles('packages/*/src/**', 'packages/*/package.json', 'scripts/prebuild-workspace-packages.ts', 'pnpm-lock.yaml') }}
-        # A PR that edits package source misses the exact key; a stale dist still lets the postinstall tsc rebuild incrementally from the cached tsbuildinfo.
-        restore-keys: dist-
+        # A prefix match helps PRs rebuild incrementally, but can carry deleted files into a shared cache.
+        restore-keys: ${{ github.ref != 'refs/heads/main' && 'dist-' || '' }}
 
     - name: Identify test bundle inputs
       id: bundles
@@ -156,6 +155,19 @@ runs:
         else
           pnpm install --frozen-lockfile "${filter[@]}"
         fi
+
+    - name: Save incremental build outputs before running checks
+      if: >-
+        steps.dist.outputs.cache-primary-key != '' &&
+        steps.dist.outputs.cache-hit != 'true' &&
+        inputs.install == 'full' && inputs.filter == '' &&
+        (github.event_name != 'pull_request' || inputs.ci-bundles == 'publish')
+      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: |
+          packages/*/dist
+          packages/*/node_modules/.cache/tsbuildinfo
+        key: ${{ steps.dist.outputs.cache-primary-key }}
 
     - name: Save test bundles before running checks
       if: inputs.ci-bundles == 'publish' && steps.bundles.outputs.key != '' && steps.tsup.outputs.cache-hit != 'true' && hashFiles('.tmp/ci-tsup/manifest') != ''
