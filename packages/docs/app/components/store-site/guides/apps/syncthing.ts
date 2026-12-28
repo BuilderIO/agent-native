@@ -203,6 +203,18 @@ export const syncthing: AppGuide = {
             "One Obsidian user describes sorting out conflicting notes by hand. Dropbox describes the same problem when two people edit offline: a conflicted copy to sort out.",
           ],
         },
+        {
+          images: [
+            {
+              label: "Syncthing",
+              detail: "Recent Changes",
+              src: "/store-preview/guides/dropbox/syncthing-sync-conflict.webp?v=e37c871de0",
+              alt: "Syncthing Recent Changes in the Workshop Notes folder listing both meeting-notes.md from Desk Mac and the conflicting copy meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md from Studio Laptop.",
+              width: 1450,
+              height: 435,
+            },
+          ],
+        },
       ],
     },
     {

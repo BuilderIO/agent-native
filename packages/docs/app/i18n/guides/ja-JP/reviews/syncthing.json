@@ -583,6 +583,14 @@
     "rev:syncthing:story:can-i-get-back-a-file-i-deleted.clip.alt": {
       "h": "4bee27557942",
       "t": "架空のフォルダー Studio drafts を一覧表示する Syncthing のメインページで、Edit と File Versioning タブを開き Simple File Versioning を選択すると Keep Versions のオプションが表示され、閉じるとメインページに戻ります"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].alt": {
+      "h": "115e5197ac66",
+      "t": "Syncthing の Workshop Notes フォルダーの最近の変更で、Desk Mac の meeting-notes.md と、競合するコピー meeting-notes.sync-conflict-20261227-212341-LFOHIJ3.md（Studio Laptop から）の両方が一覧表示されています"
+    },
+    "rev:syncthing:story:can-two-people-edit-the-same-file.b[3].img[0].detail": {
+      "h": "d053d72a81a0",
+      "t": "最近の変更"
     }
   }
 }

@@ -3738,3 +3738,6 @@ guides/open-webui/open-webui-extra-setup.webp
 guides/designcraft/designcraft-data-merge.mp4
 guides/designcraft/designcraft-data-merge.webp
   DesignCraft web with a fictional Autumn Studio Preview invitation; sped up slightly from stepped captures.
+
+guides/dropbox/syncthing-sync-conflict.webp
+  Syncthing 2.2.0 with a fictional Workshop Notes folder; cropped from a genuine Recent Changes capture.
