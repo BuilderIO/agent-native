@@ -103,7 +103,6 @@ export type Feedback = {
     reviewYears?: string;
     /** Passed the last check, so a page can show its count without a grade. */
     finalCheck?: boolean;
-    countsOnly?: boolean;
   }[];
   bugReports?: Record<string, number>;
   love?: string;

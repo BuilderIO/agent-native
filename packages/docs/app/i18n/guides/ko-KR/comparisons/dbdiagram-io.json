@@ -675,14 +675,6 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "이 C 등급은 아슬아슬합니다. dbdiagram.io는 74.4점을 받았고 B 등급은 75점부터 시작합니다. 라운드 중 하나를 빼면 74.2점에서 74.8점 사이가 됩니다."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "2bea91673a3a",
-      "t": "보고 13건 중 10건이 G2 리뷰인데, G2 양식은 모든 작성자에게 싫은 점을 묻기 때문에 등급 문자를 매기지 않습니다."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "f83d298e6751",
-      "t": "등급 없음"
     }
   }
 }

@@ -803,6 +803,10 @@ it("separates PhotoCraft reopening checks from Photoshop handoff", async () => {
       "smart-filters",
       /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L151-L154$/,
     ],
+    [
+      "history",
+      /^https:\/\/github\.com\/storytold\/photocraft\/blob\/[0-9a-f]{40}\/README\.md#L167$/,
+    ],
   ] as const) {
     const row = rows.find((item) => item.id === id);
     ok(row);

@@ -675,14 +675,6 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "この C は際どい結果です。dbdiagram.io は74.4点で、B は75点からです。いずれか1ラウンドを除くと、74.2点から74.8点になります。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "2bea91673a3a",
-      "t": "13 件の報告のうち 10 件は G2 のレビューで、G2 のフォームは投稿者全員に不満点を尋ねるため、評価の文字は付けません。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "f83d298e6751",
-      "t": "評価なし"
     }
   }
 }

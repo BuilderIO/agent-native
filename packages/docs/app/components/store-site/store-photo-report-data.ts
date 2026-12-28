@@ -121,73 +121,25 @@ const reports: Partial<Record<string, Report>> = {
         adjustments,
       ],
       [
-        "cutout",
-        "Cut out a subject",
-        "partial",
+        "history",
+        "Compare edits",
         "verified",
-        "On our owl photo, Photoshop kept the feathers in one click. PhotoCraft for Mac left much of the background; drawing a box helped but clipped some feathers.",
-        evidenceUrl.replace(
-          "/README.md",
-          "/fieldwork/visual/cutouts-and-removal.md",
-        ),
-        evidenceUrl.replace(
-          "/README.md",
-          "/fieldwork/visual/cutouts-and-removal.md",
-        ),
-      ],
-      [
-        "object-removal",
-        "Remove large objects",
-        "partial",
         "verified",
-        "On our bus photo, Photoshop’s result was mostly believable. PhotoCraft for Mac repeated rock patches and left an outline.",
-        evidenceUrl.replace(
-          "/README.md",
-          "/fieldwork/visual/cutouts-and-removal.md",
-        ),
-        evidenceUrl.replace(
-          "/README.md",
-          "/fieldwork/visual/cutouts-and-removal.md",
-        ),
-      ],
-      [
-        "generative-fill",
-        "Generative Fill",
-        "partial",
-        "verified",
-        "PhotoCraft has no Generative Fill of its own. The free OpenFill beta plug-in can fill a selection from a prompt on a recent graphics card or an Apple silicon Mac.",
-        "/apps/reviews/photocraft/",
+        "PhotoCraft’s guide lists Toggle Last State for switching between edits. Photoshop lets you revisit snapshots in the History panel.",
+        photo + "#L167",
         adobe +
-          "create-open-import-images/create-images/edit-images-with-generative-fill.html",
+          "get-started/set-up-toolbars-panels/history-panel-overview.html",
       ],
       [
-        "raw",
-        "Open camera RAW photos",
+        "divider",
+        "Before and after slider",
+        "mod",
         "verified",
-        "verified",
-        "PhotoCraft developed one RAW photo in the web edition and ten with the Mac app’s command-line tool.",
-        "/apps/reviews/photocraft/",
-        "https://helpx.adobe.com/camera-raw/desktop/get-started/overview-and-setup/navigate-open-save-images-camera.html",
-      ],
-      [
-        "brushes",
-        "Brush size and hardness",
-        "partial",
-        "verified",
-        "In the PhotoCraft web edition you install here, changing the brush size or hardness didn’t change the line. In the Mac app, a big soft brush gave smooth curves.",
-        "/apps/reviews/photocraft/",
+        "In Photoshop, choose View > Quick Compare and drag the divider to see what changed since you opened the image. PhotoCraft’s History wipe mod lets you pick an earlier edit.",
+        "/apps/mods/photocraft-history-wipe/",
         adobe +
-          "apply-painting-techniques/brushes-presets/paint-with-brush-or-pencil-tool.html",
-      ],
-      [
-        "layer-styles",
-        "Layer styles",
-        "verified",
-        "verified",
-        "PhotoCraft’s guide lists drop shadow, glow, bevel, stroke and overlay styles on any layer.",
-        photo + "#L108-L113",
-        adobe +
-          "create-manage-layers/apply-layer-effects/add-layer-styles.html",
+          "get-started/learn-the-basics/compare-edits-with-quick-compare.html",
+        "History wipe",
       ],
       [
         "psd-handoff",
@@ -360,13 +312,10 @@ export function featureReport(
           ? [0, 1, 2]
           : id === "psd-handoff"
             ? [0, 1]
-            : id === "cutout" || id === "object-removal"
-              ? [0, 1, 2]
-              : editing.includes(id) ||
-                  (slug === "figma" && ["shapes", "pdf"].includes(id)) ||
-                  ["raw", "brushes"].includes(id)
-                ? [0]
-                : [];
+            : editing.includes(id) ||
+                (slug === "figma" && ["shapes", "pdf"].includes(id))
+              ? [0]
+              : [];
       if (slug === "photoshop" && id === "smart-filters") tested.push(2);
       if (
         gimp &&
@@ -375,6 +324,8 @@ export function featureReport(
           "masks",
           "curves",
           "smart-filters",
+          "history",
+          "divider",
           "psd-handoff",
         ].includes(id)
       )

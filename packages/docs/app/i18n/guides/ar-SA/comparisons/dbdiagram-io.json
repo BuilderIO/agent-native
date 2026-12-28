@@ -675,14 +675,6 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "هذه الدرجة C قريبة جدًا. حصل dbdiagram.io على 74.4 نقطة، وتبدأ درجة B عند 75. ويؤدي استبعاد أي جولة واحدة إلى نتيجة بين 74.2 و74.8."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "2bea91673a3a",
-      "t": "عشرة من التقارير الـ13 مراجعات على G2، ونموذج G2 يطلب من كل مراجع ذكر أمر لم يعجبه، لذلك لا نمنح حرفًا."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "f83d298e6751",
-      "t": "لم يتم التقييم"
     }
   }
 }

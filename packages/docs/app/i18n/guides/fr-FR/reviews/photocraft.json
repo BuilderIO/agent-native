@@ -149,8 +149,8 @@
       "t": "Étapes et résultats"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "64d01d312b80",
-      "t": "La note des fonctionnalités compte si le détourage, la suppression d’objets, Generative Fill et les pinceaux fonctionnent entièrement ou en partie seulement. Le remplacement d’images dans les objets dynamiques ne compte pas. Si vous en avez besoin, évaluez-les selon vos propres critères."
+      "h": "f8b74d54423d",
+      "t": "Les détourages, la suppression d’objets, le remplacement d’images dans les objets dynamiques, les coups de pinceau et Generative Fill ne comptent pas dans la note des fonctionnalités. Si vous en avez besoin, évaluez-les selon vos propres critères."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",

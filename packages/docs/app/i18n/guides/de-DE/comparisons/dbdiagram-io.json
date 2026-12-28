@@ -675,14 +675,6 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "Diese C-Bewertung ist knapp. dbdiagram.io erreichte 74,4 Punkte, und eine B beginnt bei 75. Lässt man eine beliebige Runde weg, ergibt das 74,2 bis 74,8."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "2bea91673a3a",
-      "t": "Zehn der 13 Berichte sind G2-Bewertungen, und das Formular von G2 fragt alle nach etwas, das ihnen nicht gefällt. Deshalb vergeben wir keinen Buchstaben."
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "f83d298e6751",
-      "t": "Nicht bewertet"
     }
   }
 }

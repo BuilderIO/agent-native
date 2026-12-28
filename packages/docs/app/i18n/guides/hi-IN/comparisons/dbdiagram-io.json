@@ -675,14 +675,6 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "यह C बहुत करीबी है। dbdiagram.io को 74.4 अंक मिले, और B 75 से शुरू होता है। किसी भी एक राउंड को छोड़ देने पर 74.2 से 74.8 तक अंक मिलते हैं।"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "2bea91673a3a",
-      "t": "13 में से 10 रिपोर्ट G2 समीक्षाएँ हैं, और G2 का फ़ॉर्म हर समीक्षक से कोई नापसंद बात पूछता है, इसलिए हम कोई अक्षर नहीं देते।"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "f83d298e6751",
-      "t": "ग्रेड नहीं दिया गया"
     }
   }
 }

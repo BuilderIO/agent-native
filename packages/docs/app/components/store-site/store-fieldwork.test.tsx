@@ -783,7 +783,8 @@ it("grades the five timed apps on CapCut and names the different starting screen
     "Shotcut",
   ]);
   const speed = (app: string) => timed.find((row) => row.app === app);
-  expect(speed("Concat")?.performance).toBeCloseTo(56.16, 2);
+  // oracle-change: Import ends when all eleven clips appear, before the notice clears.
+  expect(speed("Concat")?.performance).toBeCloseTo(90.27, 2);
   expect(speed("FilmCraft")?.performance).toBeCloseTo(85.27, 2);
   expect(speed("Shotcut")?.performance).toBeCloseTo(23.93, 2);
   expect(speed("Kdenlive")?.performance).toBeCloseTo(14.98, 2);

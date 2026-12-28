@@ -149,8 +149,8 @@
       "t": "절차와 결과"
     },
     "rev:photocraft:method[6][0]": {
-      "h": "64d01d312b80",
-      "t": "기능 등급은 오려내기, 개체 제거, Generative Fill, 브러시가 온전히 작동하는지 일부만 작동하는지를 셉니다. Smart Object 교체는 반영하지 않습니다. 이 기능이 중요하다면 직접 평가해 보세요."
+      "h": "f8b74d54423d",
+      "t": "오려내기, 개체 제거, Smart Object 교체, 브러시 선과 Generative Fill은 기능 등급에 반영하지 않습니다. 이 기능이 중요하다면 직접 평가해 보세요."
     },
     "rev:photocraft:method[7][0]": {
       "h": "42b2b046748a",

@@ -675,14 +675,6 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "這個 C 級是險險過關。dbdiagram.io 得到 74.4 分，而 B 級是從 75 分開始。只要去掉任何一輪，成績就會落在 74.2 到 74.8 之間。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "2bea91673a3a",
-      "t": "13 則回報中有 10 則是 G2 評論，而 G2 的表單要求每位評論者都填寫不喜歡的地方，因此我們不給字母評級。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "f83d298e6751",
-      "t": "未評級"
     }
   }
 }

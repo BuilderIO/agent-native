@@ -260,8 +260,7 @@ it("keeps app links and visible switching advice in the generated guides", async
   // oracle-change: Mods link to their own pages.
   expect(html).toContain("/apps/mods/photocraft-history-wipe/");
   expect(html).toContain("Partial");
-  // oracle-change: Compare edits left the graded Photoshop rows.
-  expect(html).toContain("Brush size and hardness");
+  expect(html).toContain("Toggle Last State");
   // oracle-change: The feature summary keeps the version and method in the linked evidence.
   // oracle-change: The file count moved from the feature note to PSD compatibility.
   // oracle-change: The files now run in both Mac apps, so the grade names each app's count.

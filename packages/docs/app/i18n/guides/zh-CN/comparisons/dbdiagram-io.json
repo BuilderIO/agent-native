@@ -675,14 +675,6 @@
     "cmp:dbdiagram-io:trial.gn[dbdiagram.io]": {
       "h": "b33ee17b64ae",
       "t": "这个 C 级属于险之又险。dbdiagram.io 得到了 74.4 分，而 B 级从 75 分开始。去掉任意一轮，结果为 74.2 到 74.8 分。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.s": {
-      "h": "2bea91673a3a",
-      "t": "13 条反馈中有 10 条是 G2 评价，而 G2 的表单要求每位评价者都填写不喜欢的地方，因此我们不给字母评级。"
-    },
-    "gr:alternatives/dbdiagram-io:ChartDB:User feedback.st": {
-      "h": "f83d298e6751",
-      "t": "未评分"
     }
   }
 }

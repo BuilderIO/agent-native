@@ -193,13 +193,7 @@ export const gradeReasons: Partial<
   },
   "alternatives/dbdiagram-io": {
     drawDB: {},
-    ChartDB: {
-      "User feedback": {
-        sentence:
-          "Ten of the 13 reports are G2 reviews, and G2’s form asks every reviewer for a dislike, so we don’t give a letter.",
-        status: "Not graded",
-      },
-    },
+    ChartDB: {},
   },
   "alternatives/dropbox": {
     Dropbox: {
