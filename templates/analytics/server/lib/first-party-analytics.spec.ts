@@ -1947,23 +1947,31 @@ describe("scopedAnalyticsSql", () => {
         [`rec-${index}`, userId],
       );
     }
-    const count = async (sql: string, includeTestIdentities?: boolean) => {
+    const count = async (
+      sql: string,
+      options?: { includeTestIdentities: boolean },
+    ) => {
       const scoped = scopedAnalyticsSql(
         sql,
         { userEmail: "alice@example.com", orgId: null },
         "2026-07-01",
-        { includeTestIdentities },
+        options,
       );
-      const result = (await client.query(scoped.sql, scoped.args)) as {
-        rows: Array<{ n: number }>;
-      };
-      return Number(result.rows[0]!.n);
+      const { rows } = await client.query<{ n: number }>(
+        scoped.sql,
+        scoped.args,
+      );
+      const row = rows.at(0);
+      if (!row) throw new Error("COUNT returned no row");
+      return Number(row.n);
     };
 
     expect(await count("SELECT COUNT(*) AS n FROM analytics_events")).toBe(2);
     expect(await count("SELECT COUNT(*) AS n FROM session_recordings")).toBe(2);
     expect(
-      await count("SELECT COUNT(*) AS n FROM analytics_events", true),
+      await count("SELECT COUNT(*) AS n FROM analytics_events", {
+        includeTestIdentities: true,
+      }),
     ).toBe(4);
   });
 
