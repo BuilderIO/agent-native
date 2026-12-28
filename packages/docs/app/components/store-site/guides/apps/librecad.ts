@@ -119,7 +119,7 @@ export const librecad: AppGuide = {
       kind: "images",
       id: "stretch-dimensions",
       heading: "Will a part keep its shape if I stretch it?",
-      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nIn a separate test, we stretched two copies of a 100 mm rectangle to 120 mm. The label stayed at 100 mm when we left its right reference point outside the selection. When we included that point, the label changed to 120 mm. Both labels stayed that way after we reopened the files.",
+      body: "**Stretching distorted our part even though the dimension updated.** With the dimension points included, the measurement changed from 37 to 47, but square shoulders turned into slopes.\n\nInclude the dimension’s reference point when you stretch a drawing. We stretched two identical rectangles from 100 mm to 120 mm. The label stayed at 100 mm on the copy where we left the right reference point out of the selection. On the other copy, we included it and the label changed to 120 mm. Both labels stayed that way after we reopened the files.",
       images: [
         {
           label: "LibreCAD, before stretching",
