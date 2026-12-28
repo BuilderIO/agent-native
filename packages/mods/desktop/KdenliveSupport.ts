@@ -136,7 +136,7 @@ export function kdenliveEditPrompt(
 Ask the user to save first. Both tools read the last saved .kdenlive file and leave unsaved timeline changes out of the copy. Ask which file to use if unclear.
 Cut the pauses: ${run("cut-pauses/cut_pauses.mjs")} --dry-run, then without --dry-run. Options: --min-pause, --threshold, --padding, --voice-track A1 when music plays under the voice (music is then cut at the same places).
 Vertical copy: ${run("vertical-copy/vertical_copy.mjs")}, with --focus 0..1 or --clip-focus CLIP=FOCUS to move the crop. Tell the user which clips are listed in checkByHand.
-When the tool returns an output path, give the exact filename and path and explain how to open the copy with File > Open. A null output means no copy was made. To undo, reopen the original. Never edit, overwrite or delete the original, never close, quit or relaunch Kdenlive, and never claim to have changed the open window. If a script reports an error, explain it; do not edit the project by hand to get around it.`;
+When the tool returns an output path, give the exact filename and path and explain how to open the copy with File > Open. If Kdenlive asks about unsaved changes, tell the user to choose Cancel to keep those edits on screen. Do Not Save discards them. A null output means no copy was made. To return to the original, reopen it after saving any edits you want to keep. Never edit, overwrite or delete the original, never close, quit or relaunch Kdenlive, and never claim to have changed the open window. If a script reports an error, explain it; do not edit the project by hand to get around it.`;
 }
 
 const VERSION = "26.12";
