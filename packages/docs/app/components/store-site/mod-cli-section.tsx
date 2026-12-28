@@ -76,6 +76,8 @@ export function ModCliSection() {
     install: `npx an-mod@latest ${repo === "t3" ? "t3-code" : repo} ${id}`,
     skill: `/an-mod ${repo === "t3" ? "t3-code" : repo} ${id}`,
   }));
+  const active = slides[step];
+  if (!active) return null;
   const pause = () => setCopies((count) => count + 1);
   const label =
     "m-0 flex items-center gap-2 text-sm font-medium text-[var(--b-text-secondary)]";
@@ -120,7 +122,7 @@ export function ModCliSection() {
           <div className="mod-cli-example">
             <h3 className={label}>
               <IconDeviceDesktop size={18} aria-hidden />
-              Agent-Native Desktop
+              {t("store.cliDesktop")}
             </h3>
             <div>
               <DesktopDownload />
@@ -153,7 +155,7 @@ export function ModCliSection() {
                         ? t("common.copyCode")
                         : t("siteContent.copyPrompt")
                     }
-                    value={slides[step]![kind]}
+                    value={active[kind]}
                     onCopy={pause}
                   />
                 </div>

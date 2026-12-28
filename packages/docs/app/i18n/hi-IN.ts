@@ -139,6 +139,7 @@ const hiIN = {
       "Clips में Copy chapters मॉड पाँच अध्यायों के शीर्षक और उनके शुरू होने का समय दिखाता है।",
     clipsLoopAlt:
       "Clips में Loop selection मॉड ट्रांसक्रिप्ट में हाइलाइट किए गए हिस्से को बार-बार चलाता है।",
+    cliDesktop: "Agent-Native डेस्कटॉप",
     cliDownload: "{{platform}} के लिए डाउनलोड करें",
     cliTitle: "ऐप में मॉड लगाने के तीन तरीके",
     cliBody:

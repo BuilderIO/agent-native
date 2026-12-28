@@ -126,6 +126,7 @@ const zhCN = {
       "Clips 的“Copy chapters”模组显示五个章节的标题和起始时间。",
     clipsLoopAlt:
       "Clips 的“Loop selection”模组循环播放转写文本中高亮显示的片段。",
+    cliDesktop: "Agent-Native 桌面版",
     cliDownload: "下载 {{platform}} 版",
     cliTitle: "修改应用的三种方式",
     cliBody:

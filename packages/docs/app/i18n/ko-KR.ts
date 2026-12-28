@@ -154,6 +154,7 @@ const koKR = {
       "Clips의 Copy chapters 모드에 표시된 챕터 5개의 제목과 시작 시간.",
     clipsLoopAlt:
       "Clips의 Loop selection 모드가 대본에서 강조 표시된 구간을 반복 재생하는 모습.",
+    cliDesktop: "Agent-Native 데스크톱",
     cliDownload: "{{platform}}용 다운로드",
     cliTitle: "앱을 수정하는 세 가지 방법",
     cliBody:

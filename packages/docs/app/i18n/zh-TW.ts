@@ -124,6 +124,7 @@ const messages = {
       "Clips 的「Copy chapters」模組顯示五個章節的標題和開始時間。",
     clipsLoopAlt:
       "Clips 的「Loop selection」模組會重複播放逐字稿中反白選取的片段。",
+    cliDesktop: "Agent-Native 桌面版",
     cliDownload: "下載 {{platform}} 版",
     cliTitle: "修改應用程式的三種方式",
     cliBody:

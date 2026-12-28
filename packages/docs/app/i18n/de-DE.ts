@@ -164,6 +164,7 @@ const deDE = {
       "Die Mod „Copy chapters“ in Clips zeigt fünf Kapitel mit Titel und Startzeit.",
     clipsLoopAlt:
       "Die Mod „Loop selection“ in Clips wiederholt den markierten Teil des Transkripts.",
+    cliDesktop: "Agent-Native Desktop-App",
     cliDownload: "Für {{platform}} herunterladen",
     cliTitle: "Drei Wege, eine App anzupassen",
     cliBody:

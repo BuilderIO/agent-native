@@ -146,6 +146,7 @@ const arSA = {
       "يعرض تعديل «Copy chapters» في Clips عناوين خمسة فصول ووقت بدء كل منها.",
     clipsLoopAlt:
       "يكرّر تعديل «Loop selection» في Clips المقطع المظلّل في النص المفرّغ.",
+    cliDesktop: "تطبيق Agent-Native لسطح المكتب",
     cliDownload: "تنزيل لـ {{platform}}",
     cliTitle: "ثلاث طرق لتعديل تطبيق",
     cliBody:

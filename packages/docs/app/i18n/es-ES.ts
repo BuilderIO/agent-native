@@ -165,6 +165,7 @@ const esES = {
       "El mod «Copy chapters» de Clips muestra los títulos y las horas de inicio de cinco capítulos.",
     clipsLoopAlt:
       "El mod «Loop selection» de Clips repite la parte resaltada de la transcripción.",
+    cliDesktop: "Agent-Native para escritorio",
     cliDownload: "Descargar para {{platform}}",
     cliTitle: "Tres formas de modificar una aplicación",
     cliBody:

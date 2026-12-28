@@ -164,6 +164,7 @@ const enUS = {
       "The Copy chapters mod in Clips shows five chapter titles and their start times.",
     clipsLoopAlt:
       "The Loop selection mod in Clips repeats the highlighted part of a transcript.",
+    cliDesktop: "Agent-Native Desktop",
     cliDownload: "Download for {{platform}}",
     cliTitle: "Three ways to mod an app",
     cliBody:
