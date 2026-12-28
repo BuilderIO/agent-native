@@ -789,8 +789,8 @@
       "t": "درجة سرعة LibreOffice Calc تأتي من اختبارنا مقابل Excel. لم يكن Google Sheets مشاركاً في ذلك الاختبار."
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "7483c769b5ce",
-      "t": "تأتي درجة سرعة GridCraft من اختبارنا مقابل Excel. كما شاركت نسخته على الويب في اختبارنا المنفصل مقابل Google Sheets. هذه الدرجة مخصّصة لتطبيق GridCraft على Mac. وحصلت نسخة الويب التي يثبّتها Get أيضًا على الدرجة D مقابل Excel for Mac."
+      "h": "2878ce38b1e8",
+      "t": "تأتي درجة سرعة GridCraft من اختبارنا ضد Excel. كما عمل إصدار الويب الخاص به في اختبارنا المنفصل ضد Google Sheets. تغطي هذه الدرجة الفتح واللصق والحفظ في إصدار الويب من GridCraft. وهي تستثني إعادة الحساب والتصفية والفرز وجداول PivotTable. حدّث Agent-Native Desktop إلى الإصدار 0.2.2395 أو أحدث قبل لصق جداول كبيرة. في الإصدارات الأقدم، قد يُسقط Command-V معظم الصفوف من دون إظهار أي خطأ."
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",

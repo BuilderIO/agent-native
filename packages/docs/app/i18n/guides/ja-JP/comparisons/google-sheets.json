@@ -789,8 +789,8 @@
       "t": "LibreOffice Calc の速度評価は Excel とのテストで得たものです。Google Sheets はそのテストには含まれていません。"
     },
     "cmp:google-sheets:speed[GridCraft]": {
-      "h": "7483c769b5ce",
-      "t": "GridCraft の速度グレードは Excel との比較テストに基づくものです。その Web 版は Google Sheets との別テストでも実行しました。このグレードは GridCraft の Mac アプリに対するものです。Get でインストールされる Web 版も、Excel for Mac との比較で D でした。"
+      "h": "2878ce38b1e8",
+      "t": "GridCraftの速度評価はExcelとの比較テストによるものです。ウェブ版はGoogle Sheetsとの別テストでも実行しました。このグレードは、GridCraft のウェブ版における開く、貼り付ける、保存する作業を対象としています。再計算、フィルタ、並べ替え、PivotTable は除外されています。GridCraft に大きな表を貼り付ける前に、Agent-Native Desktop を 0.2.2395 以降に更新してください。古いバージョンでは、Command-V で貼り付けると、エラーが表示されないまま大半の行が抜け落ちることがあります。"
     },
     "alt:google-sheets:app:libreoffice.slides[1].alt": {
       "h": "39ac72f3ca9c",
