@@ -703,7 +703,7 @@ const frFR = {
     listing: {
       handy: {
         overview:
-          "Appuyez sur un raccourci, parlez, et Handy colle vos mots là où vous écrivez. Le modèle vocal s’exécute sur votre ordinateur.\n\nGet installe Handy sur les Mac avec puce Apple. Handy demande l’accès au micro et à l’accessibilité, puis télécharge le modèle vocal choisi avant votre première dictée.\n\nLes extraits vocaux et la mise en forme dictée travaillent sur une copie du texte que vous collez depuis l’historique de Handy. Les extraits remplacent une expression enregistrée. La mise en forme transforme « new line » et « new paragraph » en sauts. Aucun des deux ne modifie ce que Handy écrit pendant la dictée.\n\nLes images montrent l’application Linux.",
+          "Appuyez sur un raccourci, parlez, et Handy colle vos mots là où vous écrivez. Le modèle vocal s’exécute sur votre ordinateur.\n\nGet installe Handy sur les Mac avec puce Apple. Handy demande l’accès au micro et à l’accessibilité, puis télécharge le modèle vocal choisi avant votre première dictée.\n\nLes extraits vocaux et la mise en forme dictée travaillent sur une copie du texte que vous collez depuis l’historique de Handy. Les extraits remplacent une expression enregistrée. La mise en forme transforme « new line » et « new paragraph » en sauts. Aucun des deux ne modifie ce que Handy écrit pendant la dictée.",
         features: {
           "0": "Dicter dans l’application où vous écrivez",
           "1": "Choisir un modèle vocal local",

@@ -708,7 +708,7 @@ const enUS = {
       },
       handy: {
         overview:
-          "Press a shortcut, speak, and Handy pastes your words where you’re typing. The speech model runs on your computer.\n\nGet installs Handy on Macs with Apple silicon. Handy asks for microphone and accessibility access, and downloads the speech model you choose before your first dictation.\n\nVoice snippets and Spoken formatting work on a copy of text you paste from Handy’s History. Snippets expand a saved phrase. Formatting turns “new line” and “new paragraph” into breaks. Neither one changes what Handy types while you dictate.\n\nThe pictures show the Linux app.",
+          "Press a shortcut, speak, and Handy pastes your words where you’re typing. The speech model runs on your computer.\n\nGet installs Handy on Macs with Apple silicon. Handy asks for microphone and accessibility access, and downloads the speech model you choose before your first dictation.\n\nVoice snippets and Spoken formatting work on a copy of text you paste from Handy’s History. Snippets expand a saved phrase. Formatting turns “new line” and “new paragraph” into breaks. Neither one changes what Handy types while you dictate.",
         features: {
           "0": "Dictate into the app you’re typing in",
           "1": "Choose a local speech model",

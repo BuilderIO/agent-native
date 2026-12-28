@@ -700,7 +700,7 @@ const deDE = {
     listing: {
       handy: {
         overview:
-          "Drücken Sie ein Tastenkürzel, sprechen Sie, und Handy fügt Ihre Worte dort ein, wo Sie gerade schreiben. Das Sprachmodell läuft auf Ihrem Computer.\n\nÜber „Get“ installieren Sie Handy auf Macs mit Apple Chip. Handy fragt nach Zugriff auf Mikrofon und Bedienungshilfen und lädt vor dem ersten Diktat das gewählte Sprachmodell herunter.\n\nSprachbausteine und gesprochene Formatierung arbeiten mit einer Kopie von Text, den Sie aus dem Verlauf von Handy einfügen. Sprachbausteine ersetzen eine gespeicherte Wendung. Die Formatierung macht aus „new line“ und „new paragraph“ Umbrüche. Beides ändert nicht, was Handy während des Diktierens schreibt.\n\nDie Bilder zeigen die Linux-App.",
+          "Drücken Sie ein Tastenkürzel, sprechen Sie, und Handy fügt Ihre Worte dort ein, wo Sie gerade schreiben. Das Sprachmodell läuft auf Ihrem Computer.\n\nÜber „Get“ installieren Sie Handy auf Macs mit Apple Chip. Handy fragt nach Zugriff auf Mikrofon und Bedienungshilfen und lädt vor dem ersten Diktat das gewählte Sprachmodell herunter.\n\nSprachbausteine und gesprochene Formatierung arbeiten mit einer Kopie von Text, den Sie aus dem Verlauf von Handy einfügen. Sprachbausteine ersetzen eine gespeicherte Wendung. Die Formatierung macht aus „new line“ und „new paragraph“ Umbrüche. Beides ändert nicht, was Handy während des Diktierens schreibt.",
         features: {
           "0": "Direkt in die App diktieren, in der Sie schreiben",
           "1": "Ein lokales Sprachmodell wählen",
