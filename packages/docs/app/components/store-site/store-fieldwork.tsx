@@ -477,12 +477,18 @@ function joinedRows(
       const job = jobs.get(row.task.trim());
       const here = jobTimes(row.series, without(0)).at(row.names.indexOf(via));
       if (!job || here === undefined) throw new Error("Missing linked time");
-      const [shared = 0, ...times] = jobTimes(job.series, without(i + 1));
-      return apps.map((app, j) => ({
-        app,
-        ms: ((times[j] ?? 0) * here) / shared,
-        series: { ...job.series[j + 1]!, addedMs: 0 },
-      }));
+      const [shared, ...times] = jobTimes(job.series, without(i + 1));
+      return apps.map((app, j) => {
+        const series = job.series.at(j + 1);
+        const time = times.at(j);
+        if (!series || time === undefined || !shared)
+          throw new Error("Missing linked time");
+        return {
+          app,
+          ms: (time * here) / shared,
+          series: { ...series, addedMs: 0 },
+        };
+      });
     });
     return {
       actions: row.actions,
@@ -528,12 +534,15 @@ function testScores(
     if (!via) continue;
     const shared = names.indexOf(via);
     const at = unlinked.findIndex(({ ratios }) => ratios[shared] != null);
-    const anchor = unlinked[at];
+    if (at < 0) continue;
+    const anchor = unlinked.at(at);
+    const group = joins.at(at);
     const apps = names.filter(
       (name, i) => !taken.has(name) && linked.ratios[i] != null,
     );
-    if (!anchor || linked.ratios[shared] == null || !apps.length) continue;
-    joins[at]!.push(joinFor(via, apps, linked, anchor));
+    if (!anchor || !group || linked.ratios[shared] == null || !apps.length)
+      continue;
+    group.push(joinFor(via, apps, linked, anchor));
     apps.forEach((app) => taken.add(app));
   }
   return unlinked.map(({ rows }, i) => {

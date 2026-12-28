@@ -92,9 +92,10 @@ it("uses each Excel file result on the guide and the reviews", () => {
   expect(result.score).not.toBeNull();
   // oracle-change: Calc’s speed on the Sheets page now comes from its December 28 run beside GridCraft.
   expect(result.values[2]).toBeCloseTo(54.86, 2);
-  expect(result.values.toSpliced(2, 1)).toEqual([
+  expect(result.values.filter((_, index) => index !== 2)).toEqual([
     81.25,
-    ...reference.values.slice(1).toSpliced(1, 1),
+    reference.values[1],
+    ...reference.values.slice(3),
   ]);
   expect(result.values.every((value) => typeof value === "number")).toBe(true);
   expect(result.compatibility).toMatchObject({
