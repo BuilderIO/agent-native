@@ -3698,3 +3698,7 @@ guides/notecraft/notecraft-search-five-pages.webp
 guides/univer/univer-what-costs-extra.mp4
 guides/univer/univer-what-costs-extra.webp
   Univer Sheets v1.6.3 on loopback with a fictional Regional sales table; the free Quick pivot add-on totals 3,767 on a new sheet, then Undo restores the source.
+
+guides/pdfcraft-review/pdfcraft-forms.mp4
+guides/pdfcraft-review/pdfcraft-forms.webp
+  PdfCraft web 0.23.2 with a fictional WorkshopPermit.pdf permit form; captured frame by frame and sped up.

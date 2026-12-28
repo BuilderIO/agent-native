@@ -631,6 +631,10 @@
     "rev:pdfcraft:story:redaction.clip.alt": {
       "h": "bdc1a389c1be",
       "t": "O PdfCraft web 0.23.2 em loopback com um PDF sintético de relatório de campo onde desenhar uma marca de tarjamento sobre o código de conta fictício PINE-4082 e aplicar os tarjamentos o cobre com uma barra preta sólida, e desfazer duas vezes remove a marca e restaura a página"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Preencher e assinar em um formulário fictício WorkshopPermit.pdf onde digitar um nome, endereço, data e assinatura digitada inventados nos quatro campos do formulário preenche o formulário em branco e desfazer limpa cada campo de volta"
     }
   }
 }

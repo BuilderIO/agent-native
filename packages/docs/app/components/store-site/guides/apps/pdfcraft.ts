@@ -8,6 +8,7 @@ import {
   pdfcraftRotate,
   pdfcraftRedaction,
   pdfcraftRedact,
+  pdfcraftForms,
 } from "../clips";
 import type { AppGuide } from "../types";
 import { creditParts, works } from "../works";
@@ -208,6 +209,7 @@ export const pdfcraft: AppGuide = {
           href: "https://github.com/storytold/pdfcraft/blob/v0.23.2/docs/gaps.md",
         },
       ],
+      clip: pdfcraftForms,
     },
     {
       kind: "images",

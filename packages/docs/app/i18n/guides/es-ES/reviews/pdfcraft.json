@@ -631,6 +631,10 @@
     "rev:pdfcraft:story:redaction.clip.alt": {
       "h": "bdc1a389c1be",
       "t": "PdfCraft web 0.23.2 en bucle local con un PDF sintético de informe de campo donde dibujar una marca de ocultación sobre el código de cuenta ficticio PINE-4082 y aplicar las ocultaciones lo cubre con una barra negra sólida, y luego deshacer dos veces quita la marca y restaura la página"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft web 0.23.2 Rellenar y firmar en un formulario ficticio WorkshopPermit.pdf donde escribir un nombre, una dirección, una fecha y una firma tecleada inventados en los cuatro campos del formulario rellena el formulario en blanco y deshacer borra cada campo de nuevo"
     }
   }
 }

@@ -631,6 +631,10 @@
     "rev:pdfcraft:story:redaction.clip.alt": {
       "h": "bdc1a389c1be",
       "t": "루프백의 PdfCraft 웹 0.23.2에서 합성 현장 보고서 PDF를 보여주며 가상의 Account code PINE-4082 위에 레댁션 표시를 그리고 레댁션을 적용하면 검은 막대로 덮이고, 두 번 실행 취소하면 표시가 사라져 페이지로 복원됩니다"
+    },
+    "forms": {
+      "h": "baf2be633c1c",
+      "t": "PdfCraft 웹 0.23.2의 채우기 및 서명에서 가상의 WorkshopPermit.pdf 양식에 가상 이름, 주소, 날짜와 입력한 서명을 네 개의 양식 필드에 입력하면 빈 양식이 채워지고 실행 취소하면 모든 필드가 다시 비워집니다"
     }
   }
 }

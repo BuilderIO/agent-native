@@ -1568,6 +1568,15 @@ export const pdfcraftEditText: StudyClip = {
   alt: "PdfCraft web 0.23.2 on loopback with a synthetic one-line PDF reading The quick invented fox visits the harbor where double-clicking and dragging over invented and typing curious replaces the word in place, then one undo restores invented",
 };
 
+export const pdfcraftForms: StudyClip = {
+  src: "/store-preview/guides/pdfcraft-review/pdfcraft-forms.mp4?v=e40f4a1d52",
+  poster:
+    "/store-preview/guides/pdfcraft-review/pdfcraft-forms.webp?v=86932fe507",
+  width: 1280,
+  height: 800,
+  alt: "PdfCraft web 0.23.2 Fill and Sign on a fictional WorkshopPermit.pdf permit form where typing a fictional name, address, date and typed signature into the four form fields fills the blank form, then undoing clears every field back to blank",
+};
+
 export const pdfcraftRedaction: StudyClip = {
   src: "/store-preview/guides/pdfcraft-review/pdfcraft-redaction.mp4?v=d74ea7d5de",
   poster:
