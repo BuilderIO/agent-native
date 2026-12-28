@@ -827,6 +827,30 @@
     "cmp:powerpoint:add[1].metric": {
       "h": "d1cbf09da438",
       "t": "Öffnen, Duplizieren und Speichern einer Präsentation mit 31 Folien in der Mac-App von DeckCraft"
+    },
+    "orig:powerpoint:perf.summary": {
+      "h": "490015143c5a",
+      "t": "**PowerPoint speichert eine Präsentation mit 465 Folien in wenigen Sekunden als PDF, während die Web-Edition von DeckCraft fast vier Minuten braucht.** DeckCraft dupliziert alle Folien in etwa einem Fünftel der Zeit, die PowerPoint benötigt. PowerPoint öffnet die Präsentation etwa eine Sekunde früher."
+    },
+    "orig:powerpoint:perf.scope": {
+      "h": "15bf56ebb1cc",
+      "t": "Fünf Runden für jede Aufgabe · Mac · 27. Dezember 2026"
+    },
+    "orig:powerpoint:perf.evidence": {
+      "h": "807d499e54d6",
+      "t": "So haben wir gemessen, mit allen Durchläufen"
+    },
+    "orig:powerpoint:perf.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "27. Dezember 2026 · Wir haben PowerPoint für Mac 16.118 und die Web-Edition 0.20.0 von DeckCraft in Chrome verwendet, lokal ausgeführt auf einem Mac mit M4 Max. Beide Apps haben frische Kopien derselben Präsentation mit 465 Folien geöffnet, und wir haben abgewechselt, welche App zuerst startete. Für jede Aufgabe haben wir den mittleren Wert verwendet.\n\nDas Öffnen besteht aus zwei gemessenen Schritten zusammen: Datei öffnen, dann End drücken, bis Folie 465 dargestellt war. Das Duplizieren begann mit Command-D in PowerPoint und einem Klick auf „Duplicate Selected Slides“ in DeckCraft und endete, als sich auf dem Bildschirm nichts mehr änderte. Das PDF war fertig, sobald die Datei vollständig gespeichert war. Jedes PDF hatte 465 Seiten.\n\nPowerPoint bietet zwei Arten von PDFs. Wir haben „Best for printing“ gezählt, das auf dem Mac erstellt wird. In fünf früheren Durchläufen hat unser Klick diese Option verfehlt, und Microsofts Online-Dienst hat die Datei in 20 bis 58 Sekunden erstellt. Diese Zeiten zählen wir nicht mit, und beide Bewertungen wären mit ihnen gleich geblieben.\n\nAuf diesem Mac liefen noch andere Aufgaben, daher haben wir einen Job nur gestartet, wenn der Prozessor mindestens zur Hälfte im Leerlauf war. Wir haben fünf Durchläufe gemacht, weil die Zeiten um mehr als 15 % schwankten. Die Spannweite, geteilt durch den Median, betrug 43,2 % für das Duplizieren in PowerPoint, 20,6 % für DeckCraft und 15,5 % für das PDF in PowerPoint. Speichern und Rückgängig dauerten in beiden Apps unter einer Sekunde, zu kurz für eine Bewertung."
+    },
+    "orig:powerpoint:perf.limits": {
+      "h": "09db5ae70134",
+      "t": "Dies ist eine lange, bildlastige Präsentation. Mit 31 Folien öffneten PowerPoint und die Mac-App von DeckCraft in etwa der gleichen Zeit. Das Abspielen einer Diashow haben wir nicht verglichen."
+    },
+    "cmp:powerpoint:trial.method": {
+      "h": "a7ff47a8dd3e",
+      "t": "27. Dezember 2026 · Wir haben PowerPoint für Mac 16.118 und die Web-Edition 0.20.0 von DeckCraft in Chrome verwendet, lokal ausgeführt auf einem Mac mit M4 Max. Beide Apps haben frische Kopien derselben Präsentation mit 465 Folien geöffnet, und wir haben abgewechselt, welche App zuerst startete. Für jede Aufgabe haben wir den mittleren Wert verwendet.\n\nDas Öffnen besteht aus zwei gemessenen Schritten zusammen: Datei öffnen, dann End drücken, bis Folie 465 dargestellt war. Das Duplizieren begann mit Command-D in PowerPoint und einem Klick auf „Duplicate Selected Slides“ in DeckCraft und endete, als sich auf dem Bildschirm nichts mehr änderte. Das PDF war fertig, sobald die Datei vollständig gespeichert war. Jedes PDF hatte 465 Seiten.\n\nPowerPoint bietet zwei Arten von PDFs. Wir haben „Best for printing“ gezählt, das auf dem Mac erstellt wird. In fünf früheren Durchläufen hat unser Klick diese Option verfehlt, und Microsofts Online-Dienst hat die Datei in 20 bis 58 Sekunden erstellt. Diese Zeiten zählen wir nicht mit, und beide Bewertungen wären mit ihnen gleich geblieben.\n\nAuf diesem Mac liefen noch andere Aufgaben, daher haben wir einen Job nur gestartet, wenn der Prozessor mindestens zur Hälfte im Leerlauf war. Wir haben fünf Durchläufe gemacht, weil die Zeiten um mehr als 15 % schwankten. Die Spannweite, geteilt durch den Median, betrug 43,2 % für das Duplizieren in PowerPoint, 20,6 % für DeckCraft und 15,5 % für das PDF in PowerPoint. Speichern und Rückgängig dauerten in beiden Apps unter einer Sekunde, zu kurz für eine Bewertung."
     }
   }
 }
