@@ -56,6 +56,7 @@ Always open it with this command. Opened from the Dock, it doesn't use this sett
 - Your shell needs Ghostty's shell integration, which is on by default for zsh. Otherwise `@` is an ordinary character.
 - Press ⌘K at an empty prompt to tag the last agent again. Press it once more to clear the screen.
 - Escape while typing gives you back the text you typed. Escape while waiting cancels the request.
+- If the signed-in agent has hit its usage limit, the card says so and suggests waiting for it to reset or signing in with another account in that CLI. Ghostty Tag never switches accounts for you.
 
 ## Follow up
 
