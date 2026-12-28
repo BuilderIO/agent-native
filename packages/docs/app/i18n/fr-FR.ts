@@ -4104,6 +4104,7 @@ const frFR = {
     metaTitle: "Télécharger Agent-Native pour ordinateur",
     metaDescription:
       "Installez des applications open source et personnalisez-les avec des mods. Vérifiez la disponibilité de l’application pour Mac, Windows et Linux.",
+    downloadApp: "Télécharger {{app}}",
     getApp: "Obtenir {{app}}",
     alreadyInstalled: "Vous avez déjà Agent-Native ?",
     makeMod: "Créer votre propre mod",

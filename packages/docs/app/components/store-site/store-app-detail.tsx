@@ -23,6 +23,7 @@ import {
   appScreenshots,
   storeApps,
   isListed,
+  isReleased,
 } from "./store-content";
 import { GuideLinks } from "./store-guide-links";
 import { Highlights } from "./store-highlights";
@@ -173,7 +174,7 @@ export function AppDetail({ app }: { app: App }) {
                       {t("store.builtWith")}
                     </Link>
                   )}
-                  {canOpenInDesktop && isListed(app.id) && (
+                  {canOpenInDesktop && isReleased(app.id) && (
                     <StoreInstallCount
                       kind="app"
                       item={officialStoreInstallItem(app.id)}

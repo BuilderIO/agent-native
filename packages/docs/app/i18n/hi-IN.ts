@@ -3945,6 +3945,7 @@ const hiIN = {
     metaTitle: "Agent-Native डेस्कटॉप डाउनलोड करें",
     metaDescription:
       "ओपन सोर्स ऐप इंस्टॉल करें और उन्हें मॉड से बदलें। देखें कि डेस्कटॉप ऐप Mac, Windows और Linux के लिए उपलब्ध है या नहीं।",
+    downloadApp: "{{app}} डाउनलोड करें",
     getApp: "{{app}} पाएँ",
     alreadyInstalled: "क्या आपके पास पहले से Agent-Native है?",
     makeMod: "अपना मॉड बनाएँ",
