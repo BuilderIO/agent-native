@@ -1,4 +1,4 @@
-import { clipSlide, immichLandscapes } from "../clips";
+import { clipSlide, immichLandscapes, immichShareAlbum } from "../clips";
 import { googlePhotosPerformance } from "../google-photos-performance";
 import type { AppGuide } from "../types";
 
@@ -219,6 +219,7 @@ export const immich: AppGuide = {
           ],
         },
       ],
+      clip: immichShareAlbum,
       credit: [
         { text: "Immich", href: "https://docs.immich.app/features/sharing" },
       ],

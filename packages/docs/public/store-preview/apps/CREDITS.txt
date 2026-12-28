@@ -3714,3 +3714,7 @@ guides/posthog/posthog-signup-funnel.webp
 guides/mail/mail-keyboard-triage.mp4
 guides/mail/mail-keyboard-triage.webp
   Agent-Native Mail with a fictional inbox; captured frame by frame and sped up.
+
+guides/immich/immich-share-an-album.mp4
+guides/immich/immich-share-an-album.webp
+  Self-hosted Immich 4.0.1 on Linux with a fictional Coastal Lights album; sped up slightly from stepped captures.

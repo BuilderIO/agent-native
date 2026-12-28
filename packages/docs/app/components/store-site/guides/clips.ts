@@ -1763,6 +1763,15 @@ export const mailKeyboardTriage: StudyClip = {
   alt: "Agent-Native Mail inbox on a fictional account where pressing j moves down the inbox by keyboard, pressing h opens the Remind me menu with next week highlighted, then pressing Escape closes the menu back to the inbox",
 };
 
+export const immichShareAlbum: StudyClip = {
+  src: "/store-preview/guides/immich/immich-share-an-album.mp4?v=63fe814f31",
+  poster:
+    "/store-preview/guides/immich/immich-share-an-album.webp?v=c7fbaf4e43",
+  width: 1280,
+  height: 800,
+  alt: "Self-hosted Immich 4.0.1 showing a fictional Coastal Lights album where opening Share and Options and scrolling through the create link form shows password, expiry, metadata, download and upload options, then canceling returns to the album without creating a link",
+};
+
 export const cadcraftPlan: StudyClip = {
   src: "/store-preview/guides/cadcraft/plan-cadcraft-clip.mp4?v=e21b41f4ed",
   poster: "/store-preview/guides/cadcraft/plan-cadcraft-clip.webp?v=b4dd618b34",
