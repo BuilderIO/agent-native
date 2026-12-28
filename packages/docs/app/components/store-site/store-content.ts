@@ -1038,12 +1038,12 @@ const guideShots: Partial<Record<string, readonly Screenshot[]>> = {
   ],
   handy: [
     {
-      src: "/store-preview/guides/wispr-flow/handy-document.webp",
-      width: 2560,
-      height: 1600,
+      src: "/store-preview/guides/wispr-flow/handy-settings.webp",
+      width: 1440,
+      height: 1200,
     },
     {
-      src: "/store-preview/guides/wispr-flow/handy-settings.webp",
+      src: "/store-preview/guides/wispr-flow/handy-models.webp",
       width: 1440,
       height: 1200,
     },
